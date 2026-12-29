@@ -5,6 +5,9 @@
 #include "NiObject.h"
 #include "Setting.h"
 #include "NiRefObject.h"
+#include "MemoryManager.h"
+#include "NiPoint4.h"
+#include "NiAVObject.h"
 
 // @f4 0x141c751a0
 namespace ns_NiPSysPlanarCollider_CreateClone {
@@ -30,20 +33,6 @@ public:
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-class MemoryManager
-{
-public:
-    static MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apManager, unsigned int* apState);
-};
 
 inline void* operator new(size_t auiSize)
 {
@@ -67,11 +56,6 @@ public:
     float m_fConstant;
 };
 
-class __declspec(align(16)) NiPoint4
-{
-public:
-    float x, y, z, w; // field names are guesses
-};
 
 
 
@@ -86,7 +70,6 @@ class BSGeometry;
 class NiSwitchNode;
 class BSFadeNode;
 class NiCloningProcess;
-class NiAVObject;
 class NiPSysSpawnModifier;
 
 // Layout from the NiPSysCollider constructor (0x141c812b0) and CopyMembers (0x141c80c40); field names unknown.
@@ -196,7 +179,6 @@ extern const NiPoint3 NiPoint3_UNIT_X; // NiPoint3::UNIT_X
 extern const NiPoint3 NiPoint3_UNIT_Y; // NiPoint3::UNIT_Y
 
 class NiPSysSpawnModifier;
-class NiAVObject;
 
 class NiPSysCollider : public NiObject {
 private:

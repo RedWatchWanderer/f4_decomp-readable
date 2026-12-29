@@ -2,18 +2,13 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <math.h>
+#include "hkbContext.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x1418a98f0
 namespace ns_hkbPhysicsUtils_computeRadialComVelocity {
 class hkbGenerator;
-class hkbContext;
 
-// Havok 4-float vector.  src: Havok SDK (hkVector4f)
-class hkVector4f {
-public:
-    float& operator()(int i) { return reinterpret_cast<float*>(&m_quad)[i]; }
-    __m128 m_quad;
-};
 
 namespace hkMath {
     // src: Havok SDK (hkMath::sqrt, SSE path)

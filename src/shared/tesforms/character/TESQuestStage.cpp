@@ -16,6 +16,8 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
+#include "TESObjectREFR.h"
+#include "TESForm.h"
 
 // @f4 0x1405f8d70
 namespace ns_TESQuestStage_lambda_3917b636_operator_call {
@@ -658,8 +660,6 @@ void TESQuestStageItem_SetConditions(Self* self, const Local* a2)
 namespace ns_TESQuestStageItem_Resolve {
 // src: PC_PDB_2019 0x1405f96b0
 
-class TESObjectREFR;
-class TESForm;
 class TESQuest;
 class TESQuestStage;
 class TESQuestStageItem;

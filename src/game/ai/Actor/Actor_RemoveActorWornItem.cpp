@@ -5,6 +5,8 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "shared/BGSEquipIndex.h"
+#include "ActorState.h"
 
 class Actor;
 class AIProcess;
@@ -28,10 +30,6 @@ public:
 };
 }
 
-class BGSEquipIndex {
-public:
-    unsigned int uiIndex;
-};
 
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle {
@@ -368,12 +366,6 @@ public:
     void* postUpdateActions;
 };
 
-class ActorState {
-public:
-    virtual ~ActorState();
-    unsigned int movementFlags;
-    unsigned int actionFlags;
-};
 
 class IPostAnimationChannelUpdateFunctor {
 public:

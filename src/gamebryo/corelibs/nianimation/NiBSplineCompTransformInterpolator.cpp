@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "shared/NiQuaternion.h"
 
 // @f4 0x141c37dd0
 namespace ns_NiBSplineCompTransformInterpolator_CopyMembers {
@@ -170,12 +171,6 @@ Object* NiBSplineCompTransformInterpolator_ctor(Object* apThis, unsigned __int64
 
 // @f4 0x141c38080
 namespace ns_NiBSplineCompTransformInterpolator_ctor_NiQuatTransform {
-struct NiQuaternion {
-    float m_fW;
-    float m_fX;
-    float m_fY;
-    float m_fZ;
-};
 
 class NiQuatTransform {
 public:

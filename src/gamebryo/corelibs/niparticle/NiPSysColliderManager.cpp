@@ -7,6 +7,10 @@
 #include "NiPoint3.h"
 #include <stddef.h>
 #include "MemoryManager.h"
+#include "NiPointer.h"
+#include "NiObject.h"
+#include "NiAVObject.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x141c6d1d0
 namespace ns_NiPSysColliderManager_CopyMembers {
@@ -105,48 +109,7 @@ void NiPSysColliderManager_LoadBinary(NiPSysColliderManager* self, NiStream* str
 
 // @f4 0x141c6d270
 namespace ns_NiPSysColliderManager_LinkObject {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
 
-	void IncRefCount() { _InterlockedIncrement(&m_refCount); }
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer& operator=(T* a_object)
-	{
-		T* old = m_object;
-		if (old != a_object) {
-			if (a_object) {
-				a_object->IncRefCount();
-			}
-			m_object = a_object;
-			if (old) {
-				old->DecRefCount();
-			}
-		}
-		return *this;
-	}
-
-	T* m_object;
-};
 
 struct LoadSource;
 
@@ -250,18 +213,6 @@ namespace ns_NiPSysColliderManager_IsEqual {
 // NiPSysColliderManager::IsEqual (vtable slot 31): equal when the base
 // modifier data matches and both collider chains are equal (or both empty).
 
-struct NiObject
-{
-	virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-	virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-	virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-	virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-	virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-	virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-	virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-	virtual void v28(); virtual void v29(); virtual void v30();
-	virtual bool IsEqual(NiObject* other);  // slot 31
-};
 
 struct NiPSysColliderManager
 {
@@ -369,68 +320,15 @@ uint64_t * NiPSysColliderManager_ctor_char(uint64_t *argument1,uint64_t argument
 
 // @f4 0x141c6d4f0
 namespace ns_NiPSysColliderManager_Update {
-class NiAVObject;
 class NiNode;
 class NiStream;
 class NiCloningProcess;
-class NiColorA;
 class NiPSysData;
 class NiPSysModifier;
 class NiPSysSpawnModifier;
 struct NiRTTI;
 
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* AsNode();
-    virtual const NiNode* AsNode() const;
-    virtual NiObject* AsSwitchNode();
-    virtual NiObject* AsFadeNode();
-    virtual NiObject* AsMultiBoundNode();
-    virtual NiObject* AsGeometry();
-    virtual NiObject* AsTriStrips();
-    virtual NiObject* AsTriShape();
-    virtual NiObject* AsDynamicTriShape();
-    virtual NiObject* AsMeshLODTriShape();
-    virtual NiObject* QueryType13();
-    virtual NiObject* AsSubIndexTriShape();
-    virtual NiObject* QueryType15();
-    virtual NiObject* QueryType16();
-    virtual NiObject* QueryType17();
-    virtual NiObject* QueryType18();
-    virtual NiObject* QueryType19();
-    virtual NiObject* QueryType20();
-    virtual NiObject* QueryType21();
-    virtual NiObject* QueryType22();
-    virtual NiObject* QueryType23();
-    virtual NiObject* QueryType24();
-    virtual NiObject* QueryType25();
-    virtual NiObject* CreateClone(NiCloningProcess& cloning);
-    virtual void LoadBinary(NiStream& stream);
-    virtual void LinkObject(NiStream& stream);
-    virtual bool RegisterStreamables(NiStream& stream);
-    virtual void SaveBinary(NiStream& stream);
-    virtual bool IsEqual(NiObject* other);
-    virtual void ProcessClone(NiCloningProcess& cloning);
-    virtual void PostLinkObject(NiStream& stream);
-    virtual bool StreamCanSkip() const;
-    virtual const NiRTTI* GetStreamableRTTI() const;
-    virtual void* GetControllerManager();
-    virtual void* GetStreamableBlock();
-    virtual void LinkStreamableBlock(NiStream& stream);
-    virtual void* GetGroup() const;
-};
 
-template <class T> class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 class NiParticleInfo
 {

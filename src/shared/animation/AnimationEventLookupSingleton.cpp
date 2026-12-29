@@ -17,6 +17,13 @@
 #include "shared/KeyReference.h"
 #include "shared/ManagedObject.h"
 #include "shared/PolymorphicObject.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "BSFixedString.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "BSTArray_inst.h"
+#include "shared/Extra.h"
 
 // @f4 0x14002acc0
 namespace ns_ImportantEventData_ctor_AnimationEventLookupSingleton {
@@ -481,8 +488,6 @@ enum BSEventNotifyControl {
 
 struct AnimationDataCleanupEvent {};
 
-template <class T>
-class BSTEventSource;
 
 class BSFixedString {
 public:
@@ -703,11 +708,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& arCRC, unsigned __int64 auiData, unsigned int auiSeed);
 }
 
-class BSFixedString
-{
-public:
-    void* pData;
-};
 
 namespace BSContainer
 {
@@ -848,7 +848,6 @@ struct BehaviorSpecificData
     BSFixedString kRemappedBehaviorName;
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy
 {
     unsigned int operator()(const Key& arKey) const
@@ -858,7 +857,6 @@ template <class Key> struct BSTScatterTableDefaultHashPolicy
         return uiHash;
     }
 };
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
 struct BSTScatterTableTraits
 {
@@ -1567,10 +1565,7 @@ uint32_t Find_BSTEventSink_BSTGlobalEvent_KillSDMEvent(BSTEventSinkBSTGlobalEven
 
 // @f4 0x14002c3f0
 namespace ns_Find_ImportantEventData {
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
-class BSFixedString { const char* data; };
 
 template<class T, unsigned Count>
 class BSTSmallArray {
@@ -2514,10 +2509,6 @@ S* BSTSmallArray_BSFixedString_1_ctor_AnimationEventLookupSingleton_2(S* self) {
 
 // @f4 0x14002d5c0
 namespace ns_BehaviorGraphSpecificData_ctor_AnimationEventLookupSingleton {
-struct Extra
-{
-    uint64_t unk00;
-};
 
 struct SwapArray
 {
@@ -2727,11 +2718,6 @@ struct AnimationDataCleanupEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBa
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<AnimationDataCleanupEvent>
 struct AnimationDataCleanupEventSource {
@@ -2787,11 +2773,6 @@ struct AnimationDataSetupEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<AnimationDataSetupEvent>
 struct AnimationDataSetupEventSource {
@@ -2888,10 +2869,6 @@ extern void* BSTSingletonSDMBase_pinstanceS_AnimationDataCleanupEvent;
 void BSTEventSource_AnimationDataCleanupEvent_dtor(void*);
 
 namespace BSTGlobalEvent { struct KillSDMEvent {}; }
-template<class T> class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-};
 
 typedef BSTEventSink<BSTGlobalEvent::KillSDMEvent> Sink;
 
@@ -2909,10 +2886,6 @@ extern void* BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent;
 void BSTEventSource_AnimationDataSetupEvent_dtor(void*);
 
 namespace BSTGlobalEvent { struct KillSDMEvent {}; }
-template<class T> class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-};
 
 typedef BSTEventSink<BSTGlobalEvent::KillSDMEvent> Sink;
 
@@ -4188,16 +4161,7 @@ enum BSEventNotifyControl {
     BSEventNotifyControl_Stop = 1
 };
 
-template <class Event>
-class BSTEventSource;
 
-// Receives events of one type.  src: RTTI
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 struct AnimationDataSetupEvent;
 

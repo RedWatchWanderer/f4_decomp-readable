@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hclOperator.h"
 
 // @f4 0x141ebbc40
 namespace ns_hclMeshBoneDeformOperator_ctor_hclMeshBoneDeformOperatorCpu {
@@ -116,20 +117,7 @@ void hclMeshBoneDeformOperator_getBufferUsage(Object* apThis, unsigned __int64 a
 
 // @f4 0x141ebbd50
 namespace ns_hclMeshBoneDeformOperator_getTransformSetUsage {
-template <class T, class Allocator>
-class hkArray
-{
-public:
-    T& operator[](int i) { return m_data[i]; }
-    const T& operator[](int i) const { return m_data[i]; }
-    int getSize() const { return m_size; }
 
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-struct hkContainerHeapAllocator;
 
 struct hclTransformSetUsage
 {
@@ -147,21 +135,6 @@ public:
     char m_transformSetTransformUsage[0x10];
 };
 
-class hclOperator
-{
-public:
-    virtual ~hclOperator();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void getTransformSetUsage(hclTransformSetUsageTracker& tracker) const;
-
-    char pad08[0x18];
-};
 
 class hclMeshBoneDeformOperator : public hclOperator
 {

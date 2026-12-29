@@ -13,6 +13,11 @@
 #include "BSIntrusiveRefCounted.h"
 #include <new>
 #include "shared/IProcedureTreeExecState.h"
+#include "shared/HandleManager.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BGSTypedItem.h"
+#include "shared/BSPathingRequest.h"
 
 // @f4 0x140028070
 namespace ns_BGSProcedureStayAwayExecState_GetClosestAvoidedRef {
@@ -73,8 +78,6 @@ public:
   };
 };
 
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -317,7 +320,6 @@ public:
                                    bool abDiffZHeight) const throw();
 };
 
-class HandleManager;
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>
     RefrHandles;
 typedef BSPointerHandle<TESObjectREFR> RefrHandle;
@@ -325,21 +327,6 @@ typedef BSPointerHandle<TESObjectREFR> RefrHandle;
 extern const RefrHandle BSUntypedPointerHandle_21_5_hNull;
 extern const float real_7f7fffff;
 
-struct BSTArrayIteratorBase {
-  ~BSTArrayIteratorBase() {}
-};
-template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
-  T *current;
-  explicit BSTArrayIterator(T *p) : current(p) {}
-  T &operator*() const { return *current; }
-  BSTArrayIterator &operator++() {
-    ++current;
-    return *this;
-  }
-  bool operator!=(const BSTArrayIterator &other) const {
-    return current != other.current;
-  }
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -375,9 +362,7 @@ public:
   }
 };
 
-template <class T, class Base> class BGSTypedItem : public Base {};
 
-class BSPathingRequest;
 
 class BGSProcedureStayAwayExecState
     : public BGSTypedItem<BGSProcedureStayAwayExecState,

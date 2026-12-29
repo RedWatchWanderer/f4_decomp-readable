@@ -7,7 +7,7 @@
 #endif
 #define hkPackedUnitVector_m_offset hkPackedUnitVector_m_offset_2
 #include "hkPlanarPrelude.h"
-struct hkAabb16;
+#include "hkAabb16.h"
 class hkRefCountedProperties;
 class hknpBody;
 struct hknpBodyId;
@@ -21,13 +21,6 @@ struct hknpMaterialIdBaseDiscriminant;
 struct hknpMotionId;
 struct hknpMotionIdBaseDiscriminant;
 class hknpShape;
-struct hkAabb16
-{
-	unsigned short m_min[3];
-	unsigned short m_key;
-	unsigned short m_max[3];
-	unsigned short m_key1;
-};
 struct hknpBodyId : public hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>
 {
 	hknpBodyId() {}

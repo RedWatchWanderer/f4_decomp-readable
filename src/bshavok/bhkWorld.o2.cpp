@@ -71,40 +71,7 @@ inline bool compareAndSwap(T* address, const T& oldValue, const T& newValue) {
 }
 }
 
-// src: Havok 2014.1.0 SDK
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-// src: Havok 2014.1.0 SDK
-class hkReferencedObject : public hkBaseObject {
-public:
-    virtual const hkClass* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
-
-    int getMemorySizeAndFlags() const {
-        return (m_memSizeAndRefCount >> 16) & 0xFFFF;
-    }
-
-    void removeReference() const {
-        if (getMemorySizeAndFlags() != 0) {
-            unsigned int* addr = const_cast<unsigned int*>(&m_memSizeAndRefCount);
-            unsigned int oldVal, newVal;
-            do {
-                oldVal = *addr;
-                newVal = (oldVal & 0xFFFF0000) | (((oldVal & 0xFFFF) - 1) & 0xFFFF);
-            } while (!hkAtomic::compareAndSwap<unsigned int>(addr, oldVal, newVal));
-
-            if ((newVal & 0xFFFF) == 0) {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    unsigned int m_memSizeAndRefCount;
-};
 
 // src: Havok 2014.1.0 SDK
 template <class TYPE>
@@ -466,15 +433,7 @@ void init_bhkWorld_WindActionPoolA()
 
 // @f4 0x142af7480
 namespace ns_init_bhkWorld_bFindContactPointsOnAddS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -571,15 +530,7 @@ void init_DeferredPhysicsWorld_ThreadRegisterationLock()
 
 // @f4 0x142af7580
 namespace ns_init_bDebugMultithreaded {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -603,15 +554,7 @@ void InitINISetting_bDebugMultithreaded_HAVOK()
 
 // @f4 0x142af75e0
 namespace ns_init_bEnableContactCaching {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -666,15 +609,7 @@ __int64 init_bEnableThreadSafetyChecks()
 
 // @f4 0x142af76a0
 namespace ns_init_bUseWorldLockS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -721,15 +656,7 @@ void init_spBodyQualityLibrary()
 
 // @f4 0x142af7880
 namespace ns_init_BSClothJobs_uNumSimSettleSteps {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -860,16 +787,7 @@ void atexit_bhkWorld_WindActionPoolA(void)
 
 // @f4 0x142bffac0
 namespace ns_atexit_bhkWorld_bFindContactPointsOnAddS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bhkWorld_bFindContactPointsOnAddS;
@@ -1063,16 +981,7 @@ void atexit_TheadLocalColObjDeferredReleaseA()
 
 // @f4 0x142bffcb0
 namespace ns_atexit_bDebugMultithreaded {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bDebugMultithreaded;
@@ -1092,16 +1001,7 @@ void DestroyINISetting_bDebugMultithreaded_HAVOK()
 
 // @f4 0x142bffcf0
 namespace ns_atexit_bEnableContactCaching {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bEnableContactCaching;
@@ -1121,16 +1021,7 @@ void DestroyINISetting_bEnableContactCaching_HAVOK()
 
 // @f4 0x142bffd30
 namespace ns_atexit_bEnableThreadSafetyChecks {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bEnableThreadSafetyChecks;
@@ -1150,16 +1041,7 @@ void DestroyINISetting_bEnableThreadSafetyChecks_HAVOK()
 
 // @f4 0x142bffd70
 namespace ns_atexit_bUseWorldLockS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bUseWorldLockS;
@@ -1220,16 +1102,7 @@ void atexit_spBodyQualityLibrary()
 
 // @f4 0x142bffed0
 namespace ns_atexit_BSClothJobs_uNumSimSettleSteps {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* BSClothJobs_uNumSimSettleSteps;

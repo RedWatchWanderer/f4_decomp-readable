@@ -10,12 +10,18 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <float.h>
+#include "shared/HandleManager.h"
+#include "BSHandleRefObject.h"
+#include "NiPointer.h"
+#include "BSTArray_inst.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "IAnimationGraphManagerHolder.h"
 
 // @f4 0x14037abb0
 namespace ns_BGSLoadedReferenceCollection_lambda_b7509ea5_operator_call {
 class TBO_InstanceData;
 class TESObjectREFR;
-class HandleManager;
 
 template <int A, int B>
 class BSUntypedPointerHandle
@@ -39,35 +45,7 @@ public:
     }
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-    long uiRefCount;
-};
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : pObject(0) {}
-    ~NiPointer()
-    {
-        if (pObject) {
-            pObject->DecRefCount();
-        }
-    }
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
-    T* pObject;
-};
 
 template <class T, class M>
 class BSPointerHandleManagerInterface
@@ -418,7 +396,6 @@ BSContainer::ForEachResult BGSLoadedReferenceCollection_lambda_b7509ea5_operator
 
 // @f4 0x14037c5c0
 namespace ns_RunEnumRefsFunc_operator_call {
-class HandleManager;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -437,23 +414,6 @@ public:
     BSPointerHandle(const BSPointerHandle& arOther) { this->m_handle = arOther.m_handle; }
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: PC_PDB_2019 (NiPoint3)
 class NiPoint3
@@ -602,47 +562,7 @@ BSContainer::ForEachResult RunEnumRefsFunc::operator()(unsigned int, BSPointerHa
 
 // @f4 0x14037c720
 namespace ns_RunEnumRefsSimplifiedFunc_operator_call {
-class HandleManager;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        T* pObject = m_pObject;
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* const& apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-};
 class NiPoint3
 {
 public:
@@ -662,34 +582,9 @@ struct __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSTArray<BSTEventSink<Event>*> Sinks;               // +00 guess
-    BSTArray<BSTEventSink<Event>*> PendingRegisters;    // +18 guess
-    BSTArray<BSTEventSink<Event>*> PendingUnregisters;  // +30 guess
-    BSSpinLock Lock;                                    // +48 guess
-    bool bNotifying;                                    // +50 guess
-};
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 

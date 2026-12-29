@@ -10,6 +10,8 @@
 #include "shared/IPackageData.h"
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
+#include "MemoryManager.h"
+#include "shared/IBSTCreator.h"
 
 // @f4 0x1406b2350
 namespace ns_BGSPackageDataTopic_lambda_3763db3e_ctor {
@@ -81,13 +83,6 @@ public:
     void* pData;
 };
 
-// src: PC_PDB_2019 (IPackageData)
-class IPackageData
-{
-public:
-    virtual ~IPackageData();
-    virtual bool Compare(const IPackageData* apCompare) const;
-};
 
 // src: PC_PDB_2019 (BGSNamedPackageData<T>: the name at 0x8)
 template <class T>
@@ -263,7 +258,6 @@ void BGSPackageDataTopic_GetDescription(Object* apArg1)
 // @f4 0x1406b25b0
 namespace ns_BGSPackageDataTopic_InitSDM {
 class BGSPackageDataTopic; // src: RTTI
-class IPackageData;        // src: RTTI
 
 class BSFixedString // src: RTTI
 {
@@ -585,7 +579,6 @@ extern "C" void BGSPackageDataTopic_dtor(BGSNamedPackageData* self)
 
 // @f4 0x1406b2b60
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSPackageDataTopic {
-class IPackageData;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -619,7 +612,6 @@ IBSTCreator<IPackageData>* AutoRegisterCreator_BGSPackageDataTopic_BSTCreateFact
 
 // @f4 0x1406b2bb0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageDataTopic {
-class IPackageData;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -653,7 +645,6 @@ IBSTCreator<IPackageData>* AutoRegisterFactory_BSTDerivedCreator_BGSPackageDataT
 
 // @f4 0x1406b2c00
 namespace ns_BSTDerivedCreator_BGSPackageDataTopic_IPackageData_scalar_deleting_dtor {
-class IPackageData;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -730,7 +721,6 @@ void* BGSPackageDataTopic_scalar_deleting_dtor(PackageData* self, uint32_t flags
 
 // @f4 0x1406b2cd0
 namespace ns_BSTDerivedCreator_BGSPackageDataTopic_IPackageData_Create {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -767,12 +757,6 @@ private:
     BGSTopicSubtypeUnion Data;
 };
 
-template<class Base>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator();
-    virtual Base* Create() const = 0;
-};
 
 template<class Derived, class Base>
 class BSTDerivedCreator : public IBSTCreator<Base> {

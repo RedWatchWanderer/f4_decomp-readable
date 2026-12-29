@@ -3,6 +3,7 @@
 #include "Actor.h"
 #include "NiPointer_NiTexture.h"
 #include "Setting.h"
+#include "shared/HandleManager.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ReferenceHandle;
 
@@ -102,7 +103,6 @@ private:
     TESObjectREFR* m_pObject;
 };
 
-class HandleManager;
 
 // src: PDB 1.10.155
 template <class UntypedHandle>

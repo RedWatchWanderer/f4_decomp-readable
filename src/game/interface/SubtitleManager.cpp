@@ -16,6 +16,8 @@
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
 #include "shared/SortedRange.h"
+#include "NiPointer.h"
+#include "shared/Form.h"
 
 // @f4 0x1412b2ed0
 namespace ns_SubtitleManager_lambda_3917b636_operator_call {
@@ -262,21 +264,6 @@ bool SubtitleManager_lambda_28f16390_operator_call(LookupContext* self, unsigned
 
 // @f4 0x1412b3a80
 namespace ns_SubtitleManager_lambda_a9ed18cf_operator_call {
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t& handle, NiPointer<TESObjectREFR>& ref) throw();  // look up a reference by its handle
 
@@ -433,14 +420,6 @@ int SubtitleManager_lambda_2ce740c6_operator_call(void* apArg1)
 
 // @f4 0x1412b3df0
 namespace ns_SubtitleManager_lambda_4b61fa80_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -488,7 +467,6 @@ namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_ForEach_lambda_28f16390
 // src: PC_PDB_2019 0x1412b4380
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
 
-class TESObjectREFR;
 template <int A, int B> class BSUntypedPointerHandle
 {
 public:

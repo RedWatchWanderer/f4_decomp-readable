@@ -2,16 +2,10 @@
 #include "f4_common.h"
 #include <math.h>
 #include "NiPoint3.h"
+#include "NiPoint3A.h"
 
 // @f4 0x14256a320
 namespace ns_MovementArbitrationVectorAdd_Arbitrate {
-// src: PDB 1.10.155
-struct __declspec(align(16)) NiPoint3A
-{
-    float x;
-    float y;
-    float z;
-};
 
 // src: PDB 1.10.155
 struct __declspec(align(16)) MovementVector

@@ -13,6 +13,11 @@
 #include "shared/BGSAIWorldLocation.h"
 #include "shared/BGSSaveLoadBuffer.h"
 #include "shared/BGSTypedItem.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "shared/IAIWorldLocation.h"
+#include "NiMatrix3.h"
+#include "NiTransform.h"
 
 // @f4 0x140008b10
 namespace ns_BGSAIWorldLocationPrimitive_Clone {
@@ -40,8 +45,6 @@ class BGSInventoryList;
 struct LOADED_REF_DATA;
 class TESWorldSpace;
 
-template <class T, class Handle>
-class BSPointerHandle;
 template <int I, int J>
 class BSUntypedPointerHandle;
 
@@ -132,10 +135,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -148,9 +147,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -320,8 +316,6 @@ IAIWorldLocation* BGSAIWorldLocationPrimitive::Clone() const
 
 // @f4 0x140008bd0
 namespace ns_BGSAIWorldLocationPrimitive_GetRefDistanceSqFrom {
-class HandleManager;
-class IAIWorldLocation;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -493,10 +487,6 @@ public:
     unsigned int iBits;
 };
 
-// src: PC_PDB_2019 (BSPointerHandle)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -545,8 +535,6 @@ public:
     };
 };
 
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
@@ -694,10 +682,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -710,9 +694,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -769,19 +750,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 }
 
 
-// A 3x3 rotation matrix.  src: PC_PDB_2019 NiMatrix3
-class NiMatrix3 {
-public:
-    float entry[3][4];
-};
 
-// A rotation, translation and scale.  src: PC_PDB_2019 NiTransform
-class NiTransform {
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
 // A shape used for AI locations.  src: PC_PDB_2019 BGSPrimitive
 class BGSPrimitive {
@@ -824,30 +793,7 @@ TESWorldSpace* BGSAIWorldLocationPrimitive::GetWorldSpace() const
 
 // @f4 0x140009090
 namespace ns_BGSAIWorldLocationPrimitive_GetRadius {
-// A reference-counted object that handles can point to; the low 10 bits of the count are references.  src: modding community
-class BSHandleRefObject {
-public:
-    virtual void Unk00();
-    virtual void DeleteThis();
 
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long refCount;
-};
-
-class TESForm {
-public:
-    virtual void Unk00();
-    uint64_t unk08;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 // A counted pointer to a reference.  src: modding community
 template <class T>
@@ -969,10 +915,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -985,9 +927,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -1043,19 +982,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     return spSmartPointerOut.m_pObject != nullptr;
 }
 
-// A 3x3 rotation matrix.  src: PC_PDB_2019 NiMatrix3
-class NiMatrix3 {
-public:
-    float entry[3][4];
-};
 
-// A rotation, translation and scale.  src: PC_PDB_2019 NiTransform
-class NiTransform {
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
 // A shape used for AI locations.  src: PC_PDB_2019 BGSPrimitive
 class BGSPrimitive {
@@ -1095,7 +1022,6 @@ bool BGSAIWorldLocationPrimitive::IsMobile() const
 
 // @f4 0x140009190
 namespace ns_BGSAIWorldLocationPrimitive_GetPathingShouldOrientAtEnd {
-class HandleManager;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -1113,24 +1039,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members; IsHeadingMarker in virtual slot 1E)
@@ -1336,10 +1244,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -1352,9 +1256,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -1410,19 +1311,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     return spSmartPointerOut.m_pObject != nullptr;
 }
 
-// A 3x3 rotation matrix.  src: PC_PDB_2019 NiMatrix3
-class NiMatrix3 {
-public:
-    float entry[3][4];
-};
 
-// A rotation, translation and scale.  src: PC_PDB_2019 NiTransform
-class NiTransform {
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
 // A shape used for AI locations.  src: PC_PDB_2019 BGSPrimitive
 class BGSPrimitive {
@@ -1532,10 +1421,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class Untyped>
-class BSPointerHandle : public Untyped
-{
-};
 
 // src: PDB 1.10.155 (Entry with its members, IsValid, IsInUse, QAge)
 template <class Handle>
@@ -1672,37 +1557,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 
 class BGSLoadFormBuffer;
 
-// src: PDB 1.10.155 (the virtual destructor, slots 1 to 23, SaveGame and LoadGame in slots 24 and 25; the size, 0x8)
-class BGSAIWorldLocation
-{
-public:
-    virtual ~BGSAIWorldLocation();
-    virtual void unknownVirtual008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const;
-    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
-};
 
 // src: PDB 1.10.155 (members, SaveGame; the size, 0x80)
 class BGSAIWorldLocationPrimitive : public BGSAIWorldLocation

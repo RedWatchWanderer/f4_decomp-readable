@@ -19,6 +19,13 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
 #include "BSFixedString.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "TESForm.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/IProcedureTreeExecState.h"
+#include "shared/IBSTCreator.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x1406e3dd0
 namespace ns_BGSProcedureHoldPosition_lambda_3763db3e_ctor {
@@ -97,47 +104,7 @@ struct Record {
     volatile uint32_t flags;
 };
 
-// Receiver at 0x100 inside the dispatcher.
-struct DispatchSink {
-    uint32_t unk00;
-};
 
-// Global dispatcher; only the sink at 0x100 is used here.
-struct Dispatcher {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
-    uint64_t unkC8;
-    uint64_t unkD0;
-    uint64_t unkD8;
-    uint64_t unkE0;
-    uint64_t unkE8;
-    uint64_t unkF0;
-    uint64_t unkF8;
-    DispatchSink sink;
-};
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -233,7 +200,6 @@ void BGSProcedureHoldPosition::Process(BGSProcessContext & arContext) const
 // @f4 0x1406e4040
 namespace ns_BGSProcedureHoldPosition_InitSDM {
 class BGSProcedureHoldPosition; // src: RTTI
-class IProcedure;               // src: RTTI
 
 class BSFixedString // src: RTTI
 {
@@ -454,13 +420,6 @@ void BGSProcedureHoldPositionExecState_RecycleChildren(int64_t argument1)
 
 // @f4 0x1406e42c0
 namespace ns_BGSProcedureHoldPositionExecState_SaveGame {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // src: symbol map (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
@@ -508,14 +467,6 @@ public:
 
 class CustomActorPackageData;
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    volatile long m_refCount;   // 08
-};
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
@@ -594,18 +545,6 @@ public:
     virtual void SaveGame(BGSSaveFormBuffer* buffer) const;       // slot 24
 };
 
-// src: PC_PDB_2019 (IProcedureTreeExecState)
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, CustomActorPackageData* apCustomData);   // slot 6
-};
 
 // src: PC_PDB_2019 (BGSProcedureHoldPositionExecState)
 class BGSProcedureHoldPositionExecState : public IProcedureTreeExecState
@@ -708,13 +647,6 @@ public:
     virtual void LoadGame(BGSLoadFormBuffer* buffer);
 };
 
-// src: symbol map (IBSTCreator<IAIWorldLocation>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const;          // slot 1
-};
 
 // src: symbol map (BSTFactoryManager<BSFixedString, IBSTCreator<T>, 16, BSTSingletonImplicit>)
 template <class Key, class Creator, int N, template <class> class Singleton>
@@ -765,24 +697,9 @@ public:
     Entry* m_entries;           // 1a0
 };
 
-// src: symbol map (BSTSingletonImplicit<T>::QInstance)
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IAIWorldLocation>, 16, BSTSingletonImplicit> AIWorldLocationFactory;
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    volatile long m_refCount;   // 08
-};
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
@@ -801,19 +718,6 @@ struct BSTSmartPointer
     T* m_pointer;
 };
 
-// src: PC_PDB_2019 (IProcedureTreeExecState)
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, CustomActorPackageData* apCustomData);   // slot 7
-};
 
 // src: PC_PDB_2019 (BGSProcedureHoldPositionExecState)
 class BGSProcedureHoldPositionExecState : public IProcedureTreeExecState
@@ -1184,10 +1088,8 @@ int BGSProcedureHoldPosition_lambda_33f53dbf_operator_call(TypeMatcher* matcher,
 // @f4 0x1406e4b80
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureHoldPosition {
 class BGSProcedureHoldPosition;
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class IProcedure;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
 template <class T>
@@ -1392,7 +1294,6 @@ BGSProcedureHoldPosition* BGSProcedureHoldPosition::BGSProcedureHoldPosition_cto
 
 // @f4 0x1406e4d20
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureHoldPosition {
-class IProcedure;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1478,7 +1379,6 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureHoldPositionParamTypes(vo
 
 // @f4 0x1406e4e20
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureHoldPosition {
-class IProcedure;
 
 // Interface for factory creators producing objects of type T.
 template <class T>

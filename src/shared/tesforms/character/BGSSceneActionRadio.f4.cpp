@@ -6,10 +6,13 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "shared/TESCondition.h"
+#include "shared/HandleManager.h"
+#include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "shared/BGSSceneAction.h"
 
 // @f4 0x1402c76a0
 namespace ns_BGSSceneActionRadio_EndAction {
-class HandleManager;
 class TESTopic;
 class BGSSoundDescriptorForm;
 class BGSSoundOutput;
@@ -34,24 +37,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 class ExtraSayToTopicInfo;
 
@@ -327,10 +312,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -343,9 +324,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -403,7 +381,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 
 class BGSLoadFormBuffer;
 class BGSScenePhase;
-class BGSSceneAction;
 
 // A NiPointer that takes its object from a handle.  src: PC_PDB_2019 BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR,HandleManager> >
 template <class Interface>
@@ -452,20 +429,6 @@ public:
     bool bShouldNotRotateToTrack;
 };
 
-// One action of a scene.  src: PC_PDB_2019 BGSSceneAction
-class BGSSceneAction {
-public:
-    virtual ~BGSSceneAction();
-    virtual void InitLoadGame(BGSScene* apParentScene, BGSLoadFormBuffer* apBuffer);
-
-    uint32_t iActorID;
-    uint16_t iStartPhase;
-    uint16_t iEndPhase;
-    uint32_t iFlags;
-    bool bActive : 1;
-    bool bActionComplete : 1;
-    uint32_t iUniqueID : 30;
-};
 
 class TESTopic;
 class BGSKeyword;

@@ -2,11 +2,11 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <math.h>
+#include "shared/INavmeshSearchFilterSet.h"
 
 // @f4 0x14251a600
 namespace ns_BSNavmeshSearch_BuildNodePath {
 struct BSFastNavmeshEdgeHandle;
-struct INavmeshSearchFilterSet;
 class BSNavmesh {
   public:
     virtual ~BSNavmesh();

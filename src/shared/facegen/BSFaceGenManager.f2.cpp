@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <math.h>
+#include "NiBound.h"
 
 // @f4 0x14067b640
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -12,17 +13,6 @@ namespace ns_ComputeModelBound {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-// A bounding sphere: centre and radius (PC_PDB_2019 layout, 16 bytes).
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;   // 0x0
-    union
-    {
-        float m_fRadius;      // 0xc
-        int m_iRadiusAsInt;   // 0xc
-    };
-};
 
 // Walks NiPoint3 positions spread through a vertex buffer (PC_PDB_2019 layout, 24 bytes).
 template <class T>

@@ -3,10 +3,10 @@
 #include "havok_base.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "shared/hknpStaticCompoundShapeInternals.h"
 
 // src: PC_PDB_2019 0x141571d30
 
-class hkTransformf;
 
 extern __m128 hkMath_hkSse_floatThree;    // 1.5  (rsqrt Newton constant)
 extern __m128 hkMath_hkSse_floatHalf;    // 0.5  (rsqrt Newton constant)
@@ -44,9 +44,6 @@ struct hknpCollisionResult
     hkVector4f m_payload50;    // 0x50
 };
 
-class hknpStaticCompoundShapeInternals
-{
-};
 
 template <class TR>
 class hknpCompoundShapeInternals_Target

@@ -3,6 +3,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "havok_base.h"
 
 // @f4 0x141f84b50
 namespace ns_hclConvexPlanesShape_ctor_hkAabb {
@@ -100,11 +101,6 @@ Object* hclConvexPlanesShape_ctor_hkArray(Object* object, Source* source, const 
 
 // @f4 0x141f84c60
 namespace ns_hclConvexPlanesShape_dtor {
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() throw() {}
-};
 
 class hkMemoryAllocator {
 public:

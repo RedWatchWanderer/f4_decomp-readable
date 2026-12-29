@@ -15,6 +15,8 @@
 #include "shared/PolymorphicObject.h"
 #include "shared/ScrapBuffer.h"
 #include "shared/ValueChainNode.h"
+#include "BSFixedString.h"
+#include "MemoryManager.h"
 
 // @f4 0x1402eaba0
 namespace ns_BGSDebris_lambda_3917b636_operator_call {
@@ -469,14 +471,6 @@ public:
     uint8_t pad08[0x30 - 0x08];
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string);
-    const char* BSFixedString_QString() const;                            // the string (c_str)
-
-    const char* m_data;
-};
 
 class TESTexture
 {
@@ -771,7 +765,6 @@ Node_BGSDebrisData_ctor* Owner::BGSDebris_AddDebrisData_char(uint8_t flagA, cons
 
 // @f4 0x1402eb7f0
 namespace ns_BGSDebris_AddDebrisData_BGSDebrisData {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);

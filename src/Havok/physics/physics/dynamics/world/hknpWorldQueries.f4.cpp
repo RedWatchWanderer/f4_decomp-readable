@@ -6,6 +6,7 @@
 #include "havok_base.h"
 #include <type_traits>
 #include "hkAabb16.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x14151f340
 namespace ns_hknpWorld_setShapeTagCodec {
@@ -36,86 +37,7 @@ struct hknpWriteAccessGuard
     }
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void virtualSlot1();
-    virtual void virtualSlot2();
-    virtual void virtualSlot3();
 
-    __forceinline void addReference()
-    {
-        if (m_flags == 0)
-        {
-            return;
-        }
-        for (;;)
-        {
-            unsigned int oldWord = m_word;
-            unsigned int newWord = (oldWord & 0xffff0000u) | ((oldWord + 1u) & 0xffffu);
-            if (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_word), newWord, oldWord) == oldWord)
-            {
-                break;
-            }
-        }
-    }
-
-    __forceinline void removeReference()
-    {
-        if (m_flags == 0)
-        {
-            return;
-        }
-        for (;;)
-        {
-            unsigned int oldWord = m_word;
-            unsigned int newWord = (oldWord & 0xffff0000u) | ((oldWord - 1u) & 0xffffu);
-            if (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_word), newWord, oldWord) == oldWord)
-            {
-                if (static_cast<short>(newWord & 0xffffu) == 0)
-                {
-                    virtualSlot3();
-                }
-                break;
-            }
-        }
-    }
-
-private:
-    union
-    {
-        struct
-        {
-            unsigned short m_refCount;
-            unsigned short m_flags;
-        };
-        unsigned int m_word;
-    };
-};
-
-template <class T>
-class hkRefPtr
-{
-public:
-    __forceinline hkRefPtr& operator=(T* p)
-    {
-        T* const newPtr = p;
-        if (newPtr)
-        {
-            newPtr->addReference();
-        }
-        if (m_pntr)
-        {
-            m_pntr->removeReference();
-        }
-        m_pntr = newPtr;
-        return *this;
-    }
-
-private:
-    T* m_pntr;
-};
 
 class hknpShapeTagCodec : public hkReferencedObject
 {
@@ -260,18 +182,8 @@ public:
 //      hknpShapeQueryInfo, hknpCollisionQueryContext layouts). The hknp headers are not among our held SDKs: the trivial inline
 //      constructors below are written from those layouts, not transcribed.
 struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyId : public hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant>
-{
-    hknpBodyId() {}
-};
 
 struct hknpMaterialIdBaseDiscriminant;
-struct hknpMaterialId : public hkHandle<hkUint16, 0xffff, hknpMaterialIdBaseDiscriminant>
-{
-    hknpMaterialId() {}
-    explicit hknpMaterialId(int value) : hkHandle<hkUint16, 0xffff, hknpMaterialIdBaseDiscriminant>(value) {}
-    static hknpMaterialId invalid() { return hknpMaterialId(0xffff); }
-};
 
 struct hknpCollisionQueryType
 {
@@ -405,7 +317,6 @@ public:
     virtual void decode(hknpCollisionQueryType::Enum queryType, const hknpBody* body, const hknpShape* rootShape, hknpQueryFilterData* filterDataOut) const = 0;
 };
 
-class hknpTriangleShape;
 class hknpCollisionQueryDispatcherBase;
 
 // src: PC_PDB_2019 hknpCollisionQueryContext (layout); hknpCollisionQueryContext(hknpTriangleShape*, hknpTriangleShape*), ~hknpCollisionQueryContext (inline)
@@ -699,14 +610,10 @@ extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[];
 
 class hknpWorld;
-class hknpBody;
-struct hknpBodyId;
 struct hknpBodyIdPair;
 class hknpCollisionQueryCollector;
-class hknpSimulationThreadContext;
 class hknpSimulationContext;
 struct hkTaskGraph;
-struct hkAabb16;
 struct hknpRayCastQuery;
 class hknpSolverVelocity;
 class hknpSolverSumVelocity;

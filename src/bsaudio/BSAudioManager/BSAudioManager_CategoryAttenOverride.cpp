@@ -1,6 +1,9 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "shared/BSISoundCategory.h"
+#include "shared/BSISoundOutputModel.h"
+#include "shared/BSIAudioEffectChain.h"
 
 namespace BSCRC32 { void GenerateCRC(unsigned&, unsigned, unsigned); }
 
@@ -59,9 +62,6 @@ public:
 // `anonymous namespace'::CategoryChangeCrossfade::GetCurrentAttenuation (no bindable symbol)
 unsigned short CategoryChangeCrossfade_GetCurrentAttenuation(CategoryChangeCrossfade* pCrossfade);
 
-struct BSISoundCategory;
-struct BSISoundOutputModel;
-struct BSIAudioEffectChain;
 class BSAudioDataSrcBase;
 struct BSGameSoundMonitors { uint64_t uiUnknown0, uiUnknown1, uiUnknown2, uiUnknown3, uiUnknown4; };
 struct BSGameSoundID { uint64_t uiUnknown0, uiUnknown1; };

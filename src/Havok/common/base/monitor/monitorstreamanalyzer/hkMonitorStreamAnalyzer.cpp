@@ -17,6 +17,10 @@
 #include "shared/ValueBuffer.h"
 #include "shared/hkCachedHashMap.h"
 #include "shared/hkStringMapOperations.h"
+#include "hknpCollisionTypes.h"
+#include "havok_base.h"
+#include "shared/hkbEventBase.h"
+#include "shared/hkbEventProperty.h"
 
 // @f4 0x141a9e400
 namespace ns_hkMonitorStreamStringMap_ctor_hkMonitorStreamAnalyzer {
@@ -440,7 +444,6 @@ void hkMonitorStreamAnalyzer::resetNumThreads(int numThreads, int numSpus)
 
 // @f4 0x141a9f140
 namespace ns_hkMonitorStreamAnalyzer_reset {
-class hkStringPtr { public: ~hkStringPtr(); const char* m_stringAndFlag; };
 template <class T>
 class hkArray {
 public:
@@ -789,7 +792,6 @@ hkMonitorStreamAnalyzer::Node* hkMonitorStreamAnalyzer_navigateMonitors(const hk
 
 // @f4 0x141aa09f0
 namespace ns_hkMonitorStreamAnalyzer_Node_setTimers_TimerCommand {
-class hkStringPtr { public: const char* m_stringAndFlag; };
 struct hkMonitorStreamFrameInfo {
     enum AbsoluteTimeCounter { ABSOLUTE_TIME_TIMER_0 = 0, ABSOLUTE_TIME_TIMER_1 = 1, ABSOLUTE_TIME_NOT_TIMED = 0xffffffff };
     hkStringPtr m_heading;            // 00
@@ -798,10 +800,6 @@ struct hkMonitorStreamFrameInfo {
     unsigned m_absoluteTimeCounter;   // 10
     float m_timerFactor0;             // 14
     float m_timerFactor1;             // 18
-};
-class hkMonitorStream {
-public:
-    struct TimerCommand { const char* m_commandAndMonitor; unsigned m_time0; unsigned m_time1; };
 };
 class hkMonitorStreamAnalyzer {
 public:
@@ -841,36 +839,10 @@ namespace ns_hkMonitorStreamAnalyzer_Node_setTimers_MultiTimerCommand {
 typedef uint32_t hkUint32;
 typedef uint16_t hkUint16;
 
-class hkStringPtr
-{
-public:
-    const char* m_stringAndFlag;
-};
 
-template<typename ENUM, typename STORAGE>
-class hkEnum
-{
-public:
-    STORAGE m_storage;
-};
 
-template<typename BITS, typename STORAGE>
-class hkFlags
-{
-public:
-    STORAGE m_storage;
-};
 
-struct hkContainerHeapAllocator;
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 struct hkMonitorStreamFrameInfo
 {
@@ -959,24 +931,6 @@ namespace hkString
 	int strLen(const char* str);
 }
 
-template <class T>
-class hkArray
-{
-public:
-	int getSize() const
-	{
-		return size;
-	}
-
-	T& operator[](int i)
-	{
-		return data[i];
-	}
-
-	T* data;
-	int size;
-	int capacityAndFlags;
-};
 
 class hkMonitorStreamAnalyzer
 {
@@ -1029,39 +983,10 @@ namespace ns_hkMonitorStreamAnalyzer_traverseCompleteTreeToFindTotalCallCounts {
 typedef uint32_t hkUint32;
 typedef uint16_t hkUint16;
 
-class hkStringPtr
-{
-public:
-    const char* m_stringAndFlag;
-};
 
-template<typename ENUM, typename STORAGE>
-class hkEnum
-{
-public:
-    STORAGE m_storage;
-};
 
-template<typename BITS, typename STORAGE>
-class hkFlags
-{
-public:
-    STORAGE m_storage;
-};
 
-struct hkContainerHeapAllocator;
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    T& operator[](int i) const { return m_data[i]; }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 struct hkMonitorStreamFrameInfo
 {
@@ -1841,13 +1766,6 @@ namespace ns_hkFindChildByName {
 // src: PC_PDB_2019 0x141aa3dd0
 namespace hkString { int strCmp(const char* string1, const char* string2); }
 
-class hkBool
-{
-public:
-    hkBool(bool b) : m_bool(b) {}
-    operator bool() const { return m_bool != 0; }
-    char m_bool;
-};
 
 class hkxNode
 {
@@ -1878,7 +1796,6 @@ hkxNode* hkFindChildByName(hkxNode* node, const char* name, hkBool returnFirstIf
 namespace ns_hkFindNextChildByName {
 namespace hkString { int strCmp(const char*, const char*); }
 struct NamedObject { char objectState[0x80]; const char* name; };
-template<class T> struct hkArray { T* data; int size; unsigned capacity; int getSize() const { return size; } const T& operator[](int i) const { return data[i]; } };
 struct ObjectCollection { char collectionState[0x60]; hkArray<NamedObject*> objects; NamedObject* hkFindNextChildByName(const char*, NamedObject*) const; };
 NamedObject* ObjectCollection::hkFindNextChildByName(const char* name, NamedObject* previous) const {
     const int initialCount = objects.getSize();
@@ -1899,9 +1816,6 @@ namespace ns_printSingleNodeValues {
 // src: PC_PDB_2019 0x141aa4460
 // Havok/Common/Base/Monitor/MonitorStreamAnalyzer/hkMonitorStreamAnalyzer.cpp
 
-struct hkOstream {
-    void printf(const char* fmt, ...);
-};
 
 namespace hkString {
 int snprintf(char* buffer, int count, const char* fmt, ...);
@@ -2351,15 +2265,7 @@ void hkArrayUtil_construct_hkMonitorStreamFrameInfo(int64_t argument1,uint32_t a
 
 // @f4 0x141aa57a0
 namespace ns_hkArrayUtil_destruct_hkMonitorStreamAnalyzer_Node {
-class hkContainerHeapAllocator;
 
-template <class Element, class Allocator>
-class hkArray
-{
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkMonitorStreamAnalyzer
 {
@@ -2430,14 +2336,6 @@ void hkArrayUtil_destruct_hkMonitorStreamAnalyzer_TimerCollector(hkMonitorStream
 
 // @f4 0x141aa5830
 namespace ns_hkArrayUtil_destruct_hkMonitorStreamFrameInfo {
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-
-private:
-    const char* m_string;
-};
 
 struct hkMonitorStreamFrameInfo
 {
@@ -2492,13 +2390,6 @@ public:
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 namespace hkTrait
 {
@@ -2572,15 +2463,7 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-class hkMemoryAllocator
-{
-};
 
-class hkMemoryRouter
-{
-public:
-    static void* easyAlloc(hkMemoryAllocator& allocator, int numBytes);
-};
 
 struct hkThreadLocalAllocator
 {
@@ -2713,9 +2596,6 @@ begin:
 namespace ns_hkStringMap_ctor_hkMonitorStreamAnalyzerPrintByTypeInfo {
 // src: PC_PDB_2019 0x141aa61b0
 
-struct hkContainerHeapAllocator
-{
-};
 
 struct hkMonitorStreamAnalyzerPrintByTypeInfo
 {
@@ -2840,13 +2720,6 @@ hkMonitorStreamAnalyzerPrintByTypeInfo::hkMonitorStreamAnalyzerPrintByTypeInfo()
 namespace ns_hkArray_double_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141aa6360)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -2878,13 +2751,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_hkMonitorStreamAnalyzer_Node_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141aa63c0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -2916,13 +2782,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_dtor_hkMonitorStreamAnalyzerPrintByTypeInfo {
 // src: PC_PDB_2019 0x140060630 (twin 0x141aa6420)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerTempAllocator_s_alloc;
 
@@ -3010,13 +2869,6 @@ template hkArrayOut<hkMonitorStreamAnalyzer::Node, hkContainerHeapAllocator>::~h
 namespace ns_hkArray_hkMonitorStream_TimerCommand_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141aa6510)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -3103,14 +2955,6 @@ struct hkContainerTempAllocator
     }
 };
 
-template <typename T>
-class hkArrayBase
-{
-protected:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <typename T, typename Allocator>
 class hkArray : public hkArrayBase<T>
@@ -3142,14 +2986,6 @@ hkArray<hkMonitorStreamAnalyzer_TimerCollector, hkContainerTempAllocator>::~hkAr
 
 // @f4 0x141aa6600
 namespace ns_hkArray_hkMonitorStreamFrameInfo_hkContainerHeapAllocator_dtor {
-// src: PC_PDB_2019 0x141aa6600
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 class hkContainerHeapAllocator
 {
@@ -3234,13 +3070,6 @@ public:
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 struct FrameInfo
 {
@@ -3308,13 +3137,6 @@ template hkArrayOut<hkArrayIn<FrameInfo, hkContainerHeapAllocator>, hkContainerH
 namespace ns_hkInplaceArray_dtor_hkMonitorStreamAnalyzer_6 {
 // src: PC_PDB_2019 0x140060630 (twin 0x141aa6800)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -3346,13 +3168,6 @@ template struct hkArray<Elem>;
 namespace ns_hkInplaceArray_dtor_hkMonitorStreamAnalyzer_16 {
 // src: PC_PDB_2019 0x140060630 (twin 0x141aa6860)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -3384,13 +3199,6 @@ template struct hkArray<Elem>;
 namespace ns_hkInplaceArray_dtor_hkMonitorStream {
 // src: PC_PDB_2019 0x140060630 (twin 0x141aa68c0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -3498,48 +3306,11 @@ void hkMonitorStreamAnalyzerPrintByTypeInfo_operator_new(void)
 namespace ns_hkArrayBase_hkMonitorStreamFrameInfo_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(uintptr_t)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    uint32_t m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {
@@ -3645,13 +3416,6 @@ void hkMonitorStreamFrameInfo_operator_delete(void* object)
 
 // @f4 0x141aa6d40
 namespace ns_hkArray_operator_assign_hkMonitorStreamAnalyzer {
-struct hkMemoryAllocator {
-    virtual void f00();
-    virtual void f08();
-    virtual void f10();
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 extern "C" {
     extern char hkContainerHeapAllocator_s_alloc[];
@@ -3906,13 +3670,6 @@ namespace ns_hkMonitorStreamAnalyzerPrintByTypeInfo_scalar_deleting_dtor {
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
 class hkMemoryRouter
 {
@@ -4123,18 +3880,6 @@ struct TraitBool
 };
 }
 
-struct hkResult
-{
-    enum hkResultEnum
-    {
-        HK_SUCCESS,
-        HK_FAILURE
-    };
-
-    hkResult(hkResultEnum e) : m_enum(e) {}
-
-    hkResultEnum m_enum;
-};
 
 struct hkArrayUtil
 {
@@ -4235,10 +3980,6 @@ __forceinline void hkArrayBase<T>::_setSize(hkMemoryAllocator& alloc, int n, con
 // The container heap allocator's shared instance.
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator
-{
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
 template <class T, class Allocator>
 class hkArray : public hkArrayBase<T>
@@ -4366,13 +4107,6 @@ public:
 	virtual void Free(void* p, int numBytes);
 };
 
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 struct hkMonitorStreamFrameInfo
 {
@@ -4415,60 +4149,8 @@ namespace ns_hkArrayBase_clearAndDeallocate_hkMonitorStreamFrameInfo {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual void __first_virtual_table_function__();
-    virtual const void* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
 
-    hkUint16 getMemorySizeAndFlags() const { return static_cast<hkUint16>(m_memSizeAndRefCount >> 16); }
-
-    // The low 16 bits are the reference count; objects without a memory size are not counted.
-    // (Havok declares this HK_FORCE_INLINE.)
-    __forceinline void removeReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            hkUint32 oldValue;
-            hkUint32 newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
-                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
-            if ((newValue & 0xffff) == 0)
-            {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    mutable hkUint32 m_memSizeAndRefCount;
-};
-
-template<typename T>
-class hkRefPtr
-{
-public:
-    __forceinline ~hkRefPtr()
-    {
-        if (m_pntr)
-        {
-            m_pntr->removeReference();
-        }
-        m_pntr = 0;
-    }
-
-    T* m_pntr;
-};
 
 class hkMemoryAllocator
 {
@@ -4530,39 +4212,14 @@ public:
     int m_capacityAndFlags;
 };
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
-struct hkBool
-{
-    char m_bool;
-};
 
 class hkbEventPayload : public hkReferencedObject
 {
 };
 
-class hkbEventBase
-{
-public:
-    int                       m_id;
-    hkRefPtr<hkbEventPayload> m_payload;
-};
 
-class hkbEventProperty : public hkbEventBase
-{
-};
 
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-
-    const char* m_stringAndFlag;
-};
 
 struct hkContainerHeapAllocator
 {
@@ -4616,22 +4273,8 @@ template void hkArrayBase<hkArray<hkMonitorStreamFrameInfo, hkContainerHeapAlloc
 
 // @f4 0x141aa7790
 namespace ns_hkArrayBase_hkMonitorStreamAnalyzer_Node_expandBy {
-class hkMemoryAllocator;
 
-// src: reasoned name
-struct hkResult
-{
-    hkResult() {}
 
-    int m_enum; // src: reasoned name
-};
-
-class hkArrayUtil
-{
-public:
-    // src: PC_PDB_2019 0x1414d7140
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
 
 // src: reasoned name
 template <class T>
@@ -4718,9 +4361,6 @@ namespace ns_hkArrayBase_hkMonitorStreamAnalyzer_Node_insertAt {
 // hkArrayBase<hkMonitorStreamAnalyzer::Node*>::_insertAt
 // Inserts one element at the given index by forwarding to the counted overload.
 
-class hkMemoryAllocator
-{
-};
 
 class hkMonitorStreamAnalyzer
 {
@@ -4794,13 +4434,10 @@ public:
 };
 extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-struct hkResult { hkResult() {} hkResult(int e) : m_enum(e) {} int m_enum; };
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
     static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
 };
-struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };   // hkContainerTempAllocator::s_alloc
-struct hkContainerTempAllocator { static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; } };
 namespace hkArrayUtilC {
 template <class T> inline void construct(T* t, int n, const T& tcopy) {
     for (int i = 0; i < n; ++i)
@@ -4825,28 +4462,6 @@ public:
     T* m_data;
     int m_size;
     int m_capacityAndFlags;
-};
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T> {
-public:
-    hkResult reserve(int n) {
-        const int cap = this->getCapacity();
-        if (cap < n) {
-            int cc = (n < 2 * cap) ? 2 * cap : n;
-            return hkArrayUtil::_reserve(Allocator::get(), this, cc, sizeof(T));
-        }
-        return hkResult(0);
-    }
-    ~hkArray() {
-        this->m_size = 0;
-        releaseMemory();
-    }
-    void releaseMemory() {
-        if ((this->m_capacityAndFlags & hkArrayBase<T>::DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get().bufFree(this->m_data, this->getCapacity() * sizeof(T));
-        this->m_data = 0;
-        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-    }
 };
 class hkMonitorStreamAnalyzer { public: struct Node; };
 
@@ -5109,7 +4724,6 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 // @f4 0x141aa7b90
 namespace ns_hkArrayBase_hkMonitorStreamAnalyzer_Node_reserveExactly {
 // src: placeholder name hkArrayBase_hkMonitorStreamAnalyzer_Node_reserveExactly (the real member is an hkArray method; shape and callee from local disassembly)
-class hkMemoryAllocator;
 struct hkResult { int res; hkResult(int r) : res(r) {} };
 struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator &allocator, void *array, int numElem, int sizeElem); };
 struct hkArrayStub {
@@ -5196,18 +4810,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 
 // @f4 0x141aa7cc0
 namespace ns_hkArrayBase_setSize_hkMonitorStreamFrameInfo {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 class hkMemoryAllocator
 {
@@ -5334,13 +4937,6 @@ public:
     }
 };
 
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-
-    const char* m_stringAndFlag;
-};
 
 struct hkMonitorStreamFrameInfo
 {
@@ -5367,29 +4963,13 @@ template void hkArrayBase<hkArray<hkMonitorStreamFrameInfo, hkContainerHeapAlloc
 
 // @f4 0x141aa7e00
 namespace ns_hkArrayBase_hkMonitorStreamAnalyzer_Node_spliceInto {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 namespace hkMemUtil
 {
     void memMove(void* dst, const void* src, int nbytes);
 }
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -5538,13 +5118,6 @@ void hkArrayBaseTimerCollector::hkArrayBase_hkMonitorStreamAnalyzer_TimerCollect
 
 // @f4 0x141aa8010
 namespace ns_hkArrayBase_hkMonitorStreamFrameInfo_clear {
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-
-    const char* m_stringAndFlag;
-};
 
 namespace hkArrayUtil
 {
@@ -5592,60 +5165,8 @@ namespace ns_hkArrayBase_clear_hkMonitorStreamFrameInfo {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual void __first_virtual_table_function__();
-    virtual const void* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
 
-    hkUint16 getMemorySizeAndFlags() const { return static_cast<hkUint16>(m_memSizeAndRefCount >> 16); }
-
-    // The low 16 bits are the reference count; objects without a memory size are not counted.
-    // (Havok declares this HK_FORCE_INLINE.)
-    __forceinline void removeReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            hkUint32 oldValue;
-            hkUint32 newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
-                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
-            if ((newValue & 0xffff) == 0)
-            {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    mutable hkUint32 m_memSizeAndRefCount;
-};
-
-template<typename T>
-class hkRefPtr
-{
-public:
-    __forceinline ~hkRefPtr()
-    {
-        if (m_pntr)
-        {
-            m_pntr->removeReference();
-        }
-        m_pntr = 0;
-    }
-
-    T* m_pntr;
-};
 
 class hkMemoryAllocator
 {
@@ -5707,39 +5228,14 @@ public:
     int m_capacityAndFlags;
 };
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
-struct hkBool
-{
-    char m_bool;
-};
 
 class hkbEventPayload : public hkReferencedObject
 {
 };
 
-class hkbEventBase
-{
-public:
-    int                       m_id;
-    hkRefPtr<hkbEventPayload> m_payload;
-};
 
-class hkbEventProperty : public hkbEventBase
-{
-};
 
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-
-    const char* m_stringAndFlag;
-};
 
 struct hkContainerHeapAllocator
 {
@@ -5903,13 +5399,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_clearAndDeallocate_hkMonitorStreamAnalyzerPrintByTypeInfo {
 // src: PC_PDB_2019 0x140060630 (twin 0x141aa8270)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerTempAllocator_s_alloc;
 
@@ -5997,13 +5486,6 @@ template hkArrayOut<hkMonitorStreamAnalyzer::Node, hkContainerHeapAllocator>::~h
 namespace ns_hkArray_clearAndDeallocate_hkMonitorStream {
 // src: PC_PDB_2019 0x140060630 (twin 0x141aa8360)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -6011,22 +5493,6 @@ struct Elem {
     uint64_t f[2];
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkMonitorStream
@@ -6078,14 +5544,6 @@ void TimerCollectorArray::hkArray_clearAndDeallocate_hkMonitorStreamAnalyzer_Tim
 
 // @f4 0x141aa8450
 namespace ns_hkArray_clearAndDeallocate_hkMonitorStreamFrameInfo_hkContainerHeapAllocator_hkMonitorStreamAnalyzer {
-// src: PC_PDB_2019 0x141aa8450
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 class hkContainerHeapAllocator
 {
@@ -6170,13 +5628,6 @@ public:
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 struct FrameInfoB
 {
@@ -6284,11 +5735,6 @@ hkArrayBase* target(hkArrayBase* self, hkMemoryAllocator& alloc, const hkArrayBa
 namespace ns_hkArray_hkMonitorStreamAnalyzer_Node_hkContainerDebugAllocator_expandBy {
 class hkMemoryAllocator;
 
-struct hkResult
-{
-    hkResult() throw() {}
-    int m_enum;
-};
 
 struct hkArrayUtil
 {
@@ -6297,8 +5743,6 @@ struct hkArrayUtil
 
 extern hkMemoryAllocator hkContainerDebugAllocator_s_alloc;     // hkContainerDebugAllocator singleton
 
-struct hkContainerHeapAllocator {};
-struct hkContainerDebugAllocator {};
 
 template <typename T>
 class hkArrayBase
@@ -6366,49 +5810,11 @@ hkMonitorStreamAnalyzer::Node* hkArray<hkMonitorStreamAnalyzer::Node, hkContaine
 namespace ns_hkPointerMap_char_unsigned_int_hkContainerHeapAllocator_get {
 typedef unsigned __int64 hkUlong;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
 
-    bool operator==(hkResultEnum e) const { return m_enum == e; }
 
-    hkResultEnum m_enum;
-};
 
-struct hkContainerHeapAllocator;
 
-template<typename KEY>
-struct hkMapOperations
-{
-};
-
-template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
-class hkMapBase
-{
-public:
-    struct Pair
-    {
-        KEY key;
-        VAL val;
-    };
-
-    hkResult get(KEY key, VAL* out) const;
-
-    Pair* m_elem;
-    int   m_numElems;
-    int   m_hashMod;
-};
-
-template<typename KEY, typename VAL, typename OPS, typename Allocator>
-class hkMap : public hkMapBase<KEY, VAL, OPS>
-{
-};
 
 template<typename K, typename V, typename Allocator>
 class hkPointerMap
@@ -6439,49 +5845,11 @@ template hkResult hkPointerMap<ConstCharPtr, unsigned int, hkContainerHeapAlloca
 namespace ns_hkPointerMap_void_char_hkContainerHeapAllocator_get {
 typedef unsigned __int64 hkUlong;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
 
-    bool operator==(hkResultEnum e) const { return m_enum == e; }
 
-    hkResultEnum m_enum;
-};
 
-struct hkContainerHeapAllocator;
 
-template<typename KEY>
-struct hkMapOperations
-{
-};
-
-template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
-class hkMapBase
-{
-public:
-    struct Pair
-    {
-        KEY key;
-        VAL val;
-    };
-
-    hkResult get(KEY key, VAL* out) const;
-
-    Pair* m_elem;
-    int   m_numElems;
-    int   m_hashMod;
-};
-
-template<typename KEY, typename VAL, typename OPS, typename Allocator>
-class hkMap : public hkMapBase<KEY, VAL, OPS>
-{
-};
 
 template<typename K, typename V, typename Allocator>
 class hkPointerMap
@@ -6812,13 +6180,6 @@ struct LocalAlloc {
 struct Elem {
     uint8_t unk00[1];
 };
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {
 public:
@@ -7018,10 +6379,6 @@ __int64 Indenter_right(__int64 a0)
 // @f4 0x141aa8fd0
 namespace ns_hkArray_char_hkContainerDebugAllocator_setSize {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -7031,13 +6388,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[1];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {
@@ -7061,10 +6411,6 @@ void hkArray<Elem, LocalAlloc>::setSize(int n) {
 // @f4 0x141aa9030
 namespace ns_hkArray_hkMonitorStreamAnalyzer_Node_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -7074,13 +6420,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[8];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {
@@ -7104,10 +6443,6 @@ void hkArray<Elem, LocalAlloc>::setSize(int n) {
 // @f4 0x141aa9090
 namespace ns_hkArray_hkMonitorStream_TimerCommand_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -7117,13 +6452,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[16];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {

@@ -1,6 +1,7 @@
 // Functions of bsmain/BSCullingProcess in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x141ccdac0
 namespace ns_BSCullingGroup_ProcessNodeCuller {
@@ -406,14 +407,6 @@ public:
     bool GetFlag14() const { return (uiFlags >> 14) & 1; }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (NiTObjectArray<NiPointer<NiAVObject> > at NiNode +0x120)
 template <class T>

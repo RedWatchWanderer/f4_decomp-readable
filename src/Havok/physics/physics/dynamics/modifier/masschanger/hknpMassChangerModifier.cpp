@@ -5,34 +5,13 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include <cstddef>
+#include "hknpCollisionTypes.h"
 
 // @f4 0x14177e840
 namespace ns_hknpMassChangerModifier_manifoldProcessCallback {
-class hknpSimulationThreadContext;
-class hknpModifierSharedData;
 
-class hkHalf {
-public:
-    operator float() const
-    {
-        int bits = static_cast<int>(m_value) << 16;
-        return *reinterpret_cast<const float*>(&bits);
-    }
 
-    int16_t m_value;
-};
 
-struct hknpMaterial {
-    uint8_t unk00[0x24];
-    uint8_t m_massChangerCategory;      // +0x24
-    uint8_t unk25;
-    hkHalf m_massChangerHeavyObjectFactor; // +0x26
-};
-
-struct hknpCdBody {
-    void* unk00[4];
-    const hknpMaterial* m_material; // +0x20
-};
 
 struct hknpManifold {
     uint8_t unk00[0xe0];
@@ -40,10 +19,6 @@ struct hknpManifold {
     __m128 m_massChangerScaleB; // +0xF0
 };
 
-class hknpModifier {
-public:
-    virtual ~hknpModifier();
-};
 
 class hknpMassChangerModifier : public hknpModifier {
 public:

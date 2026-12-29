@@ -9,6 +9,10 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
+#include "TESForm.h"
+#include "shared/BGSOpenCloseForm.h"
+#include "IKeywordFormBase.h"
+#include "CHUNK_ID.h"
 
 // @f4 0x140306f60
 namespace ns_BGSTerminal_MenuItem_ctor_2 {
@@ -48,7 +52,6 @@ public:
     BGSLocalizedString(const BGSLocalizedString& arString) : BSFixedStringCS(arString) {}
 };
 
-class TESForm;
 class TESTexture;
 class BGSTerminal;
 
@@ -260,8 +263,6 @@ struct __declspec(novtable) BGSEquipType:BaseFormComponent {virtual ~BGSEquipTyp
 unsigned __int64 field8;
 void BGSEquipType_ctor();BGSEquipType(){BGSEquipType_ctor();}};
 struct BGSPropertySheet:BaseFormComponent {virtual ~BGSPropertySheet();void* field8;BGSPropertySheet():field8(0){}};
-struct BGSOpenCloseForm:BaseFormComponent {virtual ~BGSOpenCloseForm();BGSOpenCloseForm(){}};
-struct __declspec(novtable) IKeywordFormBase {virtual ~IKeywordFormBase();virtual bool HasKeyword(const BGSKeyword*,const TBO_InstanceData*)const;virtual void CollectAllKeywords(BSScrapArray<const BGSKeyword*>&,const TBO_InstanceData*)const;};
 // BGSKeywordForm is a vptr-prefix view, not a complete class-size declaration.
 // KeywordComponent holds the complete verified 0x20-byte layout and invokes its original constructor.
 struct __declspec(novtable) BGSKeywordForm {virtual ~BGSKeywordForm();};
@@ -336,8 +337,6 @@ BGSTerminal::~BGSTerminal(){BGSTerminal_ClearData();}
 
 // @f4 0x140307650
 namespace ns_BGSTerminal_Load {
-// Partial layouts and member names: src: PDB 1.10.155
-enum CHUNK_ID : int {};
 struct FORM {
     char recordHeader[0x14];
     uint16_t sFormVersion;
@@ -503,15 +502,6 @@ public:
     void* fileName;
 };
 
-class MemoryManager {
-public:
-    class AutoScrapBuffer {
-    public:
-        AutoScrapBuffer(size_t, size_t);
-        ~AutoScrapBuffer();
-        void* pPtr;
-    };
-};
 
 bool BSTArrayBase_SetAllocSize(BSTArrayBase*, const BSTArrayBase::IAllocatorFunctor&, unsigned int,
                    unsigned int, unsigned int);

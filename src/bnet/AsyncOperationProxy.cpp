@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <windows.h>
+#include "shared/RefBase.h"
 
 // @f4 0x1425ada40
 namespace ns_bnet_AsyncOperationProxy_ctor {
@@ -263,11 +264,6 @@ struct LockState
     void bnet_impl_Mutex_unlock();
 };
 
-struct RefBase
-{
-    uint64_t m_strongCount;
-    uint64_t m_weakCount;
-};
 
 struct SharedState : RefBase, LockState
 {

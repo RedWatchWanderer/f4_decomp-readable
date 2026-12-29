@@ -8,6 +8,9 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/TESDataHandler.h"
 
 // @f4 0x140cdaf60
 namespace ns_BGSSaveLoadFormIDMap_ctor {
@@ -107,9 +110,7 @@ protected:
     static void UpdateInitState(char* storage, unsigned int* initState);
 };
 
-struct BSTScatterTableDefaultKVStorage;
 template <class Key> struct BSTScatterTableDefaultHashPolicy;
-template <class Entry> struct BSTScatterTableHeapAllocator;
 
 template <class Key, class Value, class Storage> struct BSTScatterTableEntry {
     Key key;
@@ -213,15 +214,12 @@ extern "C" void BGSSaveLoadFormIDMap_ClearMaps(void* self, uint8_t flag)
 
 // @f4 0x140cdb160
 namespace ns_BGSSaveLoadFormIDMap_AddFormID {
-class TESDataHandler;
 extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern bool TESDataHandler_IsFormIDCreated(TESDataHandler *self, unsigned aiFormID);
 extern void BSCRC32_GenerateCRC_2(unsigned &aiCRC, unsigned auiData,
                           unsigned aInitialValue);
 extern void BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton(void *self);
-struct BSTScatterTableDefaultKVStorage {};
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
-template <class E> struct BSTScatterTableHeapAllocator {};
 template <class K, class V, class Storage> struct BSTScatterTableEntry {
   K key;
   V value;

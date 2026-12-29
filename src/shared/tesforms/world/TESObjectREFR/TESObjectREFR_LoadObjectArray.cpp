@@ -1,10 +1,12 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount.h"
+#include "TESForm.h"
+#include "SEX.h"
+#include "shared/BGSObjectInstance.h"
 
 class TESRace;
 class TESObjectARMO;
-class TESForm;
 class BSFaceGenNiNode;
 class TESNPC;
 
@@ -15,11 +17,6 @@ public:
     virtual ~TESBoundObject();
 };
 
-enum SEX
-{
-    SEX_MALE = 0,
-    SEX_FEMALE = 1,
-};
 
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T, class Allocator>
@@ -29,13 +26,6 @@ public:
     T& operator[](unsigned int auiIndex) { return static_cast<T*>(Allocator::data)[auiIndex]; }
 };
 
-// src: PC_PDB_2019 (BGSObjectInstance: an object and its instance data)
-class BGSObjectInstance
-{
-public:
-    TESForm* pObject;          // 0x00
-    void* spInstanceData;      // 0x08
-};
 
 // src: PC_PDB_2019 (BipedAnim)
 class BipedAnim

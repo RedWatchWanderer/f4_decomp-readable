@@ -7,6 +7,10 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/FormFactoryBase.h"
 #include "BSFixedString.h"
+#include "shared/QueuedFile.h"
+#include "TESForm.h"
+#include "MemoryManager.h"
+#include "shared/BGSPreloadable.h"
 
 // @f4 0x1404ac860
 namespace ns_BGSImpactDataSet_CreateDefaultImpactDataSet {
@@ -268,7 +272,6 @@ public:
     uint32_t uiPrevious;
 };
 
-class QueuedFile;
 class TBO_InstanceData;
 
 enum IO_TASK_PRIORITY
@@ -292,13 +295,6 @@ public:
     void QueueTextureSet(IO_TASK_PRIORITY aePriority, QueuedFile* apQueuedFile, bool abNow) const;
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    char pad08[0x20 - 0x08];
-};
 
 class BGSImpactData : public TESForm, public TESModel
 {
@@ -601,7 +597,6 @@ template void ConcreteFormFactory<BGSImpactDataSet, 104>::ConcreteObjectFormFact
 
 // @f4 0x1404af410
 namespace ns_ConcreteFormFactory_BGSImpactDataSet_104_Create {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
@@ -618,10 +613,6 @@ public:
     unsigned iFormFlags, iFormID;
     unsigned short sInGameFormFlags;
     unsigned char cFormType;
-};
-class __declspec(novtable) BGSPreloadable {
-public:
-    virtual void QueueModels();
 };
 
 extern const char BSTScatterTableKernel_deadbeef_BGSImpactData;

@@ -23,6 +23,8 @@
 #include "BSIntrusiveRefCounted.h"
 #include <type_traits>
 #include <new>
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
 
 // src: PC_PDB_2019 0x140ebf4a0 (function name, parameter and locals)
 // src: PDB 1.10.155 (class, struct, member, method, enumeration, parameter and layout of the stand-in types; template
@@ -168,27 +170,6 @@ protected:
     const T* pCurrent;
 };
 
-// src: PDB 1.10.155 (class template BSTArrayIterator: the base, the protected constructor the array uses, the
-// destructor, the dereference and the increment)
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-    template <class TElement, class TArrayAllocator>
-    friend class BSTArray;
-
-protected:
-    BSTArrayIterator(T* apItem) : BSTArrayConstIterator<T>(apItem) {}
-
-public:
-    ~BSTArrayIterator() {}
-
-    T& operator*() const { return *const_cast<T*>(this->pCurrent); }
-    BSTArrayIterator& operator++()
-    {
-        ++this->pCurrent;
-        return *this;
-    }
-};
 
 // src: PDB 1.10.155 (class template BSTArray over the kit's allocator and base: the constructors and their parameters,
 // the destructor, begin, end, operator[], AddUninitialized, Add, Clear and InitialReserve)
@@ -256,13 +237,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (the read-lock policy: its two static members and their parameter)
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& aLock) { aLock.LockForRead(); }
-    static void Unlock(T& aLock) { aLock.UnlockRead(); }
-};
 
 // src: PDB 1.10.155 (policy tag template parameter and BSTSmartPointer)
 template <class T>

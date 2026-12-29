@@ -21,6 +21,17 @@
 #include "shared/HashMap.h"
 #include "shared/ManagedObject.h"
 #include "shared/Member10_Object.h"
+#include "shared/NiTMallocInterface.h"
+#include "Actor.h"
+#include "NiPointer.h"
+#include "BSTSingletonSDM.h"
+#include "shared/ScatterEntry.h"
+#include "shared/HashEntry.h"
+#include "shared/HashTable.h"
+#include "BSReadWriteLock.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "shared/Form.h"
 
 // @f4 0x141083fd0
 namespace ns_CombatManager_lambda_3763db3e_ctor {
@@ -159,7 +170,6 @@ uint64_t CombatManager_dtor(uint64_t arg1)
 
 // @f4 0x1410841d0
 namespace ns_CombatManager_InitializeData {
-class MemoryManager;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence) throw();
 extern void *MemoryManager_Allocate(MemoryManager *self, size_t aSize,
                            unsigned auiAlignment, bool abAlignmentRequired) throw();
@@ -295,21 +305,12 @@ void CombatManager::InitializeData() {
 
 // @f4 0x141084740
 namespace ns_CombatManager_UpdateMainThread {
-class MemoryManager;
-class Actor;
 
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence) throw();  // MemoryManager::UpdateInitState
 extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem, bool abAlignmentRequired) throw();  // MemoryManager::Deallocate
 
-class BSReadWriteLock {
-public:
-  void LockForWrite() throw();
-  void UnlockWrite() throw();
-  unsigned int uiWriterThread;
-  volatile unsigned int uiLockCount;
-};
 
 class BSAutoWriteLock {
 public:
@@ -329,7 +330,6 @@ public:
   }
 };
 
-template <class T> class NiTMallocInterface {};
 
 template <class T, class TAlloc> class NiTArray {
 public:
@@ -368,7 +368,6 @@ template <unsigned int B, unsigned int A> class BSUntypedPointerHandle {
 public:
   unsigned int uiHandle;
 };
-template <class T, class H> class BSPointerHandle : public H {};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 extern void BSTScatterTableKernel_NoOpFunctor_int64(const ActorHandle &arKey, const __int64 &arValue) throw();  // BSTScatterTableKernel<...>::NoOpFunctor
@@ -928,7 +927,6 @@ namespace ns_CombatManager_GetHostileToActorsTargets {
 // src: PC_PDB_2019 0x141085440
 
 class Actor;
-class HandleManager;
 struct TargetArray;
 
 template <int A, int B> class BSUntypedPointerHandle {
@@ -938,12 +936,6 @@ public:
     unsigned int bits;
 };
 
-template <class T, class H> class BSPointerHandle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& other) : handle(other.handle) {}
-    H handle;
-};
 
 struct HandleRefObject {
     void** vptr;
@@ -1893,14 +1885,6 @@ int CombatManager_lambda_36575a21_operator_call(void* apArg1)
 
 // @f4 0x1410879a0
 namespace ns_CombatManager_lambda_7c2ea3d2_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -2590,8 +2574,6 @@ class CombatGroup;
 
 void* NiMalloc_uint64(size_t size);
 
-template <class T>
-class NiTMallocInterface {};
 
 template <class T, class Allocator>
 class NiTArray {
@@ -2687,23 +2669,7 @@ namespace ns_BSTArray_NiPointer_Actor_BSTSmallArrayHeapAllocator_1024_dtor {
 // BSTArrayBase destructor (not declared by the shared header yet).
 void BSTArrayBase_dtor(BSTArrayBase* base);
 
-class Actor : public TESObjectREFR
-{
-};
 
-// src: modding community (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore)
 class BSTSmallArrayHeapAllocatorCore
@@ -2935,7 +2901,6 @@ namespace ns_NiTPrimitiveArray_CombatGroup_scalar_deleting_dtor {
 // NiTArray<CombatGroup*, NiTMallocInterface<CombatGroup*>> teardown entry point (virtual slot 0).
 class CombatGroup;
 
-template <class T> class NiTMallocInterface {};
 
 template <class T, class Allocator>
 class NiTArray {
@@ -3318,23 +3283,7 @@ namespace ns_BSTArray_NiPointer_Actor_BSTSmallArrayHeapAllocator_1024_Clear {
 // void BSTArray<NiPointer<Actor>, BSTSmallArrayHeapAllocator<1024> >::Clear(bool abFreeMemory)
 // (Game/AI/Combat/CombatManager.cpp): releases the actors and, when asked, frees the storage.
 
-class Actor : public TESObjectREFR
-{
-};
 
-// src: modding community (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore)
 class BSTSmallArrayHeapAllocatorCore
@@ -3463,11 +3412,6 @@ struct BSTSingletonSDMOpStaticBuffer {
     static T* Create();
 };
 
-// src: PC_PDB_2019 0x141089390
-template <class T, template <class> class Operation>
-struct BSTSingletonSDM : Operation<T> {
-    bool initialized; // src: reasoned from the singleton base layout
-};
 
 class CombatDialogueManager
     : public BSTSingletonSDM<CombatDialogueManager, BSTSingletonSDMOpStaticBuffer> {
@@ -4406,12 +4350,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint32_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 // src: modding community
 struct BSTScatterTable;
@@ -4568,21 +4506,7 @@ void* BSTScatterTableBase_RemoveImpl_int64(UnkMap* map, const uint32_t* key)
 
 // @f4 0x14108a110
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_CombatManager_2 {
-struct HashEntry
-{
-    uint32_t key;
-    uintptr_t value;
-    HashEntry* next;
-};
 
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
 
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_int64(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);

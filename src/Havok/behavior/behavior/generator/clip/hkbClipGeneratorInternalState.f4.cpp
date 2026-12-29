@@ -1,5 +1,6 @@
 // Functions of Havok/behavior/behavior/generator/clip/hkbClipGeneratorInternalState in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "havok_base.h"
 
 // @f4 0x1419ac790
 namespace ns_hkbClipGeneratorInternalState_scalar_deleting_dtor {
@@ -76,11 +77,6 @@ struct Element
     uint8_t unk00[0x10];
 };
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {

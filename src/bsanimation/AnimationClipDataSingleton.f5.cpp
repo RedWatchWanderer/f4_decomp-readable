@@ -11,6 +11,7 @@
 #include <new>
 #include <stdlib.h>
 #include <string.h>
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141611860
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -237,17 +238,6 @@ namespace ns_ReadBoundAnimDataPlainText {
 extern const float NiPoint3_ZERO_y,NiPoint3_ZERO_z;
 namespace BSStringUtilities { char* Rstrip(char*); }
 
-class NiBinaryStream {
-public:
-    virtual void unknown00()=0;
-    virtual void unknown08()=0;
-    virtual void unknown10()=0;
-    virtual void unknown18()=0;
-    virtual void unknown20()=0;
-    virtual size_t DoRead(void*,size_t)=0;
-    size_t m_uiAbsoluteCurrentPos;
-
-};
 namespace BSResource { class Stream; }
 class BSResourceNiBinaryStream : public NiBinaryStream {
     struct BufferType;

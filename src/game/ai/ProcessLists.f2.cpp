@@ -4,6 +4,14 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include <float.h>
+#include "AIProcess.h"
+#include "shared/ActorHandle.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "BSHandleRefObject.h"
+#include "TESObjectREFR.h"
+#include "Actor.h"
+#include "shared/BSPointerHandleManagerInterface.h"
 
 // @f4 0x140f04b50
 namespace ns_ProcessLists_UpdateMiddleLowList {
@@ -40,11 +48,6 @@ struct BSHandleRefObject {
     volatile long m_uiRefCount;  // manipulated atomically  // src: PDB 1.10.155
 };
 
-// AIProcess fields touched by this function.  // src: PDB 1.10.155
-struct AIProcess {
-    char pad0[0x48];
-    float fHourLastProcessed;
-};
 
 // Actor fields touched by this function.  // src: PDB 1.10.155
 struct Actor {
@@ -60,9 +63,6 @@ struct Actor {
     AIProcess* pCurrentProcess;
 };
 
-struct ActorHandle {
-    unsigned int handle;
-};
 
 // BSPointerHandle<Actor> array.  // src: PDB 1.10.155
 struct ActorHandleArray {
@@ -190,19 +190,12 @@ template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned value;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() { value = 0; }
-
-  BSPointerHandle(const BSPointerHandle &h) { value = h.value; }
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 struct HandleEntry {
   unsigned state;
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool
@@ -355,27 +348,9 @@ void ProcessLists_SetSystemTimeClock(uint64_t a1,float a2)
 
 // @f4 0x140f11310
 namespace ns_ProcessLists_ActorAndProcess_ctor_BSPointerHandleSmartPointer {
-class BSHandleRefObject
-{
-public:
-    void* vtbl;
-    volatile long uiRefCount;
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-};
 
-class TESObjectREFR
-{
-public:
-    uint8_t pad0[0x20];
-    BSHandleRefObject handleRef;
-    void IncRefCount() { handleRef.IncRefCount(); }
-};
 
-class Actor : public TESObjectREFR
-{
-};
 
-class HandleManager;
 
 template <class T>
 class NiPointer
@@ -391,17 +366,12 @@ public:
     }
 };
 
-template <class T, class M>
-class BSPointerHandleManagerInterface
-{
-};
 
 template <class I>
 class BSPointerHandleSmartPointer : public NiPointer<Actor>
 {
 };
 
-class AIProcess;
 
 class VATS
 {
@@ -447,22 +417,6 @@ namespace ns_ProcessLists_DoUpdateLowList {
 class Actor;
 struct AIProcess;
 
-// Reference counted sub-object every reference keeps alive.  src: CommonLibF4
-class BSHandleRefObject
-{
-public:
-    virtual void Unk_00();      // 0x00
-    virtual void DeleteThis();  // 0x08
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long m_uiRefCount;  // 0x08
-};
 
 // Movement and animation state of an actor.  src: CommonLibF4
 struct ActorState
@@ -705,13 +659,6 @@ public:
     }
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle
-{
-public:
-    BSPointerHandle() { this->iBits = 0; }
-    BSPointerHandle(const BSPointerHandle& arOther) { this->iBits = arOther.iBits; }
-};
 
 class TESObjectREFR
 {

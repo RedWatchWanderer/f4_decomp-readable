@@ -6,6 +6,8 @@
 #include <stdlib.h>
 #include <new>
 #include <intrin.h>
+#include "BSHandleRefObject.h"
+#include "shared/BGSEquipIndex.h"
 
 #define VSLOT(n) virtual void VirtualSlot##n();
 
@@ -121,15 +123,6 @@ namespace BSScript
     };
 }
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(reinterpret_cast<long*>(&m_uiRefCount), -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 template <class T>
 class NiPointer
@@ -216,11 +209,6 @@ class BGSObjectInstanceT : public BGSObjectInstance
 
 class TESObjectWEAP;
 
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 enum COMBAT_WEAPON_TYPE
 {

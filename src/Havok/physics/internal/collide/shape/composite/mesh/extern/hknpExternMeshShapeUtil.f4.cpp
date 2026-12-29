@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "shared/ContainerAllocator.h"
 #include "shared/HeapAllocator.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141606470
 namespace ns_hkcdTreeQueries_closest_hknpExternMeshShapeInternals {
@@ -72,18 +73,6 @@ __forceinline hkMemoryAllocator& hkContainerHeapAllocator::get() const
     return hkContainerHeapAllocator_s_alloc;
 }
 
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    __forceinline hkArrayBase()
-        : m_data(nullptr), m_size(0), m_capacityAndFlags(static_cast<int>(0x80000000u))
-    {
-    }
-};
 
 template <typename T, typename Allocator = hkContainerHeapAllocator>
 class hkArray : public hkArrayBase<T> {
@@ -128,19 +117,7 @@ public:
     }
 };
 
-class hkVector4f {
-public:
-    __m128 m_quad;
 
-    __forceinline void operator=(const hkVector4f& o) { m_quad = o.m_quad; }
-};
-
-class hkSimdFloat32 {
-public:
-    __m128 m_real;
-
-    __forceinline void operator=(const hkSimdFloat32& o) { m_real = o.m_real; }
-};
 
 class hkAabb {
 public:

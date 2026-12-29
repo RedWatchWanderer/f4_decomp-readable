@@ -22,6 +22,10 @@
 #include "MagicTarget.h"
 #include "ActorState.h"
 #include <intrin.h>
+#include "shared/HandleManager.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSTArrayIterator.h"
+#include "BSTEventSource.h"
 
 // @f4 0x140f058c0
 #pragma push_macro("BSSIMPLELIST_SPECIAL_MEMBERS")
@@ -250,7 +254,6 @@ void ProcessLists::DisableExcessDeadActors(float afDeltaTime) {
 namespace ns_ProcessLists_GetActorRefInHigh_TESFaction {
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 
-class HandleManager;
 class PlayerCharacter;
 class TESActorBase;
 class TESFaction;
@@ -266,63 +269,8 @@ namespace ActorValueEvents {
     struct ActorValueChangedEvent;
 }
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
 
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-    BSTArrayConstIterator(const BSTArrayConstIterator& arOther) : pCurrent(arOther.pCurrent) {}
-    ~BSTArrayConstIterator() {}
-
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-protected:
-    const T* pCurrent;
-};
-
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-public:
-    BSTArrayIterator(T* apCurrent) : BSTArrayConstIterator<T>(apCurrent) {}
-    BSTArrayIterator(const BSTArrayIterator& arOther) : BSTArrayConstIterator<T>(arOther) {}
-    ~BSTArrayIterator() {}
-
-    T& operator*() const { return const_cast<T&>(*this->pCurrent); }
-    BSTArrayIterator& operator++()
-    {
-        ++this->pCurrent;
-        return *this;
-    }
-};
 
 template <class T, class TAllocator>
 class BSTArray : public TAllocator, public BSTArrayBase
@@ -334,16 +282,6 @@ public:
     BSTArrayConstIterator<T> end() const { return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->data) + size); }
 };
 
-template <class TEvent>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<TEvent>*, BSTArrayHeapAllocator> pSinksA;
-    BSTArray<BSTEventSink<TEvent>*, BSTArrayHeapAllocator> pPendingRegistersA;
-    BSTArray<BSTEventSink<TEvent>*, BSTArrayHeapAllocator> pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 
 template <class T, class TManager>
 class BSPointerHandleManagerInterface
@@ -617,7 +555,6 @@ BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ProcessLists::GetActorRef
 
 // @f4 0x140f0eb90
 namespace ns_ProcessLists_DistanceListCompareFn {
-class HandleManager;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -635,23 +572,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20; its own members are not used here)
 class TESObjectREFR : public TESForm, public BSHandleRefObject

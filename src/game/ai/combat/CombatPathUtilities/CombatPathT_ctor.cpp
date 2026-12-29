@@ -1,10 +1,9 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "shared/CombatCoveredPath.h"
+#include "shared/CombatPathRequestMultiGoal.h"
 
-// Combat path specializations used as template arguments.  src: RTTI (class keys in the executable)
-class CombatCoveredPath { public: virtual void slot0(); };
-class CombatPathRequestMultiGoal {};
 class CombatPathDestinationLocations {};
 
 // Covered combat path with multiple goals and a list of destination locations.  src: RTTI (vtable/class key)

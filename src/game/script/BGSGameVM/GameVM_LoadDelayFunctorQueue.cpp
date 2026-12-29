@@ -1,6 +1,7 @@
 #include "BSScrapArray.h"
 #include <intrin.h>
 #include <new>
+#include "shared/BSStorage.h"
 
 class GameVM;
 struct BSFixedString;
@@ -45,14 +46,6 @@ private:
 };
 } // namespace BSScript
 
-class BSStorage {
-public:
-  virtual ~BSStorage();
-  virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual int Read(unsigned __int64 auiBytes, unsigned char *apBuffer) const;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy> class BSTSmartPointer {

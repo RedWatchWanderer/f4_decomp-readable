@@ -6,13 +6,13 @@
 #include <new>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "NiAVObject.h"
 
 // @f4 0x141dce330
 namespace ns_BSPistonController_CreateClone {
 // src: PC_PDB_2019 0x141dce330
 
 class NiObject;
-class NiAVObject;
 class NiCloningProcess;
 class BSPistonController;
 

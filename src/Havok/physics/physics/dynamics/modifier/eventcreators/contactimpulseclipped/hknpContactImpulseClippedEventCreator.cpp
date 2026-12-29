@@ -5,16 +5,14 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include <cstddef>
+#include "hknpCollisionTypes.h"
 
 // @f4 0x14177e490
 namespace ns_hknpContactImpulseClippedEventCreator_manifoldCreatedCallback {
 class hknpSimulationThreadContext;
 class hknpModifierSharedData;
-class hknpBody;
 class hknpMotion;
 class hknpShape;
-class hknpBodyQuality;
-struct hknpManifold;
 struct hknpContactJacobian;
 
 // src: reasoned partial material layout and contact impulse fields
@@ -152,22 +150,7 @@ public:
     virtual void exec(const hkCommand& command);
 };
 
-// src: PC_PDB_2019 (hknpBodyId)
-struct hknpBodyId
-{
-    hknpBodyId() {}
 
-    unsigned int m_serialAndIndex;
-};
-
-// src: PC_PDB_2019 (hknpContactSolverType)
-struct hknpContactSolverType
-{
-    enum Enum
-    {
-        STABILIZED = 0
-    };
-};
 
 struct hknpContactJacobian;
 

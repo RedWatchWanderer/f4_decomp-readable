@@ -7,6 +7,8 @@
 #include "hkAabb16.h"
 #include <intrin.h>
 #include <stddef.h>
+#include "hknpCollisionTypes.h"
+#include "shared/hknpDeactivationState.h"
 
 // @f4 0x141a7b0d0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -266,11 +268,7 @@ struct hknpBodyIdBaseDiscriminant;
 struct hknpSolverIdDiscriminant;
 struct hknpMotionPropertiesIdBaseDiscriminant;
 struct hknpWorld;
-struct hknpMaterial;
-struct hknpMotionProperties;
-struct hknpModifierManager;
 struct hknpShapeTagCodec;
-class hknpTriangleShape;
 class hknpDeactivationThreadData;
 class hknpSolverStepInfo;
 class hknpDeactivationStepInfo;
@@ -282,15 +280,7 @@ class hknpIdxRange;
 class hkRefCountedProperties;
 template <typename T> class hknpGrid;
 
-// src: PC_PDB_2019 0x141751e70
-struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
-{
-};
 
-// src: PC_PDB_2019 0x141751e70
-struct hknpMotionPropertiesId : public hkHandle<unsigned short, 65535, hknpMotionPropertiesIdBaseDiscriminant>
-{
-};
 
 extern const hkVector4f hkIntVector_setConvertF32toS32_two31; // 2^31 in each lane for signed saturation.
 extern const hkVector4f hkIntSpaceUtil_s_aabb16Max; // Maximum quantized coordinate
@@ -331,21 +321,6 @@ public:
     hkAabb m_aabb;
 };
 
-// src: PC_PDB_2019 0x141751e70
-class __declspec(align(16)) hknpShape : public hkReferencedObject
-{
-public:
-    virtual int getType() const;
-    virtual int calcSize() const;
-    virtual void calcAabb(const hkTransformf& transform, hkAabb& aabbOut) const;
-
-    hkUint16 m_flags;
-    hkUint8 m_numShapeKeyBits;
-    hkUint8 m_dispatchType;
-    float m_convexRadius;
-    hkUint64 m_userData;
-    hkRefCountedProperties* m_properties;
-};
 
 // src: PC_PDB_2019 0x141751e70
 class hknpBody
@@ -394,27 +369,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 0x141751e70
-class hknpMotion
-{
-public:
-    hkVector4f m_centerOfMassAndMassFactor;
-    hkQuaternionf m_orientation;
-    hkHalf m_inverseInertia[4];
-    hknpBodyId m_firstAttachedBodyId;
-    hkHandle<unsigned int, 2147483647, hknpSolverIdDiscriminant> m_solverId;
-    hkHalf m_linearVelocityCage[3];
-    hkHalf m_integrationFactor;
-    hknpMotionPropertiesId m_motionPropertiesId;
-    hkHalf m_maxLinearAccelerationDistancePerStep;
-    hkHalf m_maxRotationToPreventTunneling;
-    hkUint8 m_cellIndex;
-    hkUint8 m_spaceSplitterWeight;
-    hkVector4f m_linearVelocity;
-    hkVector4f m_angularVelocity;
-    hkVector4f m_previousStepLinearVelocity;
-    hkVector4f m_previousStepAngularVelocity;
-};
 
 // src: PC_PDB_2019 0x141751e70
 class hknpBodyQuality
@@ -554,11 +508,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 0x141751e70
-struct __declspec(align(16)) hknpInplaceTriangleShape
-{
-    hkUint8 m_storage[240];
-};
 
 // src: PC_PDB_2019 0x141751e70
 class hknpSimulationThreadContext
@@ -623,7 +572,6 @@ class hknpSolverVelocity;
 class hknpConstraint;
 class hknpCsAbstractJacGrid;
 class hknpSolverSumVelocity;
-class hknpDeactivationState;
 
 class hknpSpaceSplitter
 {

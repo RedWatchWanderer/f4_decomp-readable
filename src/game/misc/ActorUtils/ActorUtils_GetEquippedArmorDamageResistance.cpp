@@ -2,6 +2,7 @@
 #include "Actor.h"
 #include "ActorValue.h"
 #include "BSSpinLock.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
 
 // BSReadWriteLock.h declares the layout without its out-of-line lock methods.
 void BSReadWriteLock_LockForRead(BSReadWriteLock* apLock); // BSReadWriteLock::LockForRead
@@ -33,13 +34,6 @@ public:
     uint32_t unk18c; // 0x18c
 };
 
-// src: PC_PDB_2019
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& arLock) { BSReadWriteLock_LockForRead(&arLock); }
-    static void Unlock(T& arLock) { BSReadWriteLock_UnlockRead(&arLock); }
-};
 
 // src: PC_PDB_2019
 template <class T>

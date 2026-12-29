@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <type_traits>
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1418eba90
 namespace ns_hknpTriggerCollisionCache_construct {
@@ -18,22 +19,9 @@ namespace ns_hknpTriggerCollisionCache_construct {
 // src: PC_PDB_2019 0x1418eba90
 
 class hknpWorld;
-class hknpShape;
 
-class hkTransformf {
-public:
-    __m128 m_packed[4];
-};
 
-class hknpCollisionFlags {
-public:
-    unsigned int m_packed;
-};
 
-class hkAabb16 {
-public:
-    __m128 m_packed;
-};
 
 class hknpBody {
 public:

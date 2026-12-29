@@ -3,6 +3,7 @@
 #include "PowerUtils_GridConnection.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 extern "C" const unsigned char std_Func_impl_vftable_lambda_9656ec23[];
 
@@ -17,10 +18,6 @@ namespace BSContainer
     };
 }
 
-struct BSTObjectArenaScrapAllocBase
-{
-    void* pScrapHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase
 {

@@ -10,6 +10,9 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "BSTArray_inst.h"
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x1410bfd60
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -298,32 +301,8 @@ struct BSTScatterTableDefaultHashPolicy<BSFixedString>
     }
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* pObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != pObject)
-        {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 class CombatBehaviorThread;
 class CombatController;
@@ -624,7 +603,6 @@ void CombatBehaviorController::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
 
 // @f4 0x1410c0ca0
 namespace ns_CombatBehaviorController_GetCurrentAttacker {
-class HandleManager;
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -666,32 +644,6 @@ class Actor : public TESObjectREFR
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class BSPointerHandleManagerEntry
 {

@@ -27,12 +27,13 @@
 #include "IKeywordFormBase.h"
 #include "OBJ_REFR.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
+#include "shared/HandleManager.h"
+#include "shared/BGSEquipIndex.h"
 
 class BGSLoadFormBuffer;
 class BGSPreviewTransform;
 class BGSSaveFormBuffer;
 class BGSSoundTagComponent;
-class BSFixedString;
 struct FORM;
 struct FORM_GROUP;
 class TBO_InstanceData;
@@ -153,7 +154,6 @@ public:
 
 class TESObjectREFR;
 class Actor;
-class HandleManager;
 class Projectile;
 class MagicItem;
 class MagicCaster;
@@ -374,11 +374,6 @@ template<class T> class BGSObjectInstanceT : public BGSObjectInstance
 {
 };
 
-class BGSEquipIndex
-{
-public:
-    unsigned int iIndex;
-};
 
 // src: PC_PDB_2019 (TESBoundObject: the base instance data slot)
 class TESBoundObject : public TESForm

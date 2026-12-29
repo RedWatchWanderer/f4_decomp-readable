@@ -17,6 +17,14 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "shared/NiQuaternion.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
+#include "shared/InputEvent.h"
+#include "shared/BSInputEventUser.h"
+#include "shared/HandleManager.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "AIProcess.h"
 
 // @f4 0x141250d70
 namespace ns_ThirdPersonState_Begin {
@@ -30,95 +38,11 @@ public:
     float y;
 };
 
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-    NiPoint3& operator=(const NiPoint3& arPt)
-    {
-        x = arPt.x;
-        y = arPt.y;
-        z = arPt.z;
-        return *this;
-    }
 
-    float x;
-    float y;
-    float z;
-};
 
-class NiQuaternion
-{
-public:
-    float w;
-    float x;
-    float y;
-    float z;
-};
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
 
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    long DecRefCount()
-    {
-        long lCount = _InterlockedDecrement(&uiRefCount);
-        if (lCount == 0)
-            DeleteSelf();
-        return lCount;
-    }
 
-    volatile long uiRefCount;   // +08
-};
-
-// The low 10 bits of the count are references, the rest are handle data.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3FF) == 0)
-            DeleteSelf();
-    }
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* pObject)
-    {
-        if (m_pObject != pObject)
-        {
-            T* pOld = m_pObject;
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-class NiAVObject : public NiRefObject
-{
-};
 
 class NiNode;
 
@@ -128,89 +52,6 @@ public:
     static NiAVObject* GetObjectByName(NiAVObject* apRoot, const BSFixedString& arName, bool abArg1, bool abArg2);   // param names are guesses
 };
 
-class TESForm
-{
-public:
-    // Unused virtual slots: placeholders that only keep the vtable layout.
-    virtual ~TESForm();
-    virtual void UnknownVirtual8();
-    virtual void UnknownVirtual10();
-    virtual void UnknownVirtual18();
-    virtual void UnknownVirtual20();
-    virtual void UnknownVirtual28();
-    virtual void UnknownVirtual30();
-    virtual void UnknownVirtual38();
-    virtual void UnknownVirtual40();
-    virtual void UnknownVirtual48();
-    virtual void UnknownVirtual50();
-    virtual void UnknownVirtual58();
-    virtual void UnknownVirtual60();
-    virtual void UnknownVirtual68();
-    virtual void UnknownVirtual70();
-    virtual void UnknownVirtual78();
-    virtual void UnknownVirtual80();
-    virtual void UnknownVirtual88();
-    virtual void UnknownVirtual90();
-    virtual void UnknownVirtual98();
-    virtual void UnknownVirtualA0();
-    virtual void UnknownVirtualA8();
-    virtual void UnknownVirtualB0();
-    virtual void UnknownVirtualB8();
-    virtual void UnknownVirtualC0();
-    virtual void UnknownVirtualC8();
-    virtual void UnknownVirtualD0();
-    virtual void UnknownVirtualD8();
-    virtual void UnknownVirtualE0();
-    virtual void UnknownVirtualE8();
-    virtual void UnknownVirtualF0();
-    virtual void UnknownVirtualF8();
-    virtual void UnknownVirtual100();
-    virtual void UnknownVirtual108();
-    virtual void UnknownVirtual110();
-    virtual void UnknownVirtual118();
-    virtual void UnknownVirtual120();
-    virtual void UnknownVirtual128();
-    virtual void UnknownVirtual130();
-    virtual void UnknownVirtual138();
-    virtual void UnknownVirtual140();
-    virtual void UnknownVirtual148();
-    virtual void UnknownVirtual150();
-    virtual void UnknownVirtual158();
-    virtual void UnknownVirtual160();
-    virtual void UnknownVirtual168();
-    virtual void UnknownVirtual170();
-    virtual void UnknownVirtual178();
-    virtual void UnknownVirtual180();
-    virtual void UnknownVirtual188();
-    virtual void UnknownVirtual190();
-    virtual void UnknownVirtual198();
-    virtual void UnknownVirtual1A0();
-    virtual void UnknownVirtual1A8();
-    virtual void UnknownVirtual1B0();
-    virtual void UnknownVirtual1B8();
-    virtual void UnknownVirtual1C0();
-    virtual void UnknownVirtual1C8();
-    virtual void UnknownVirtual1D0();
-    virtual void UnknownVirtual1D8();
-    virtual void UnknownVirtual1E0();
-    virtual void UnknownVirtual1E8();
-    virtual void UnknownVirtual1F0();
-    virtual void UnknownVirtual1F8();
-    virtual void UnknownVirtual200();
-    virtual void UnknownVirtual208();
-    virtual void UnknownVirtual210();
-    virtual void UnknownVirtual218();
-    virtual void UnknownVirtual220();
-    virtual void UnknownVirtual228();
-    virtual void UnknownVirtual230();
-    virtual void UnknownVirtual238();
-    virtual void UnknownVirtual240();
-    virtual void UnknownVirtual248();
-
-    uint64_t uiUnknown8;    // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -805,7 +646,6 @@ public:
 
 extern PlayerCharacter* pPlayer_2;   // the player
 
-class InputEvent;
 class KinectEvent;
 class DeviceConnectEvent;
 class ThumbstickEvent;
@@ -814,21 +654,6 @@ class MouseMoveEvent;
 class CharacterEvent;
 class ButtonEvent;
 
-class BSInputEventUser
-{
-public:
-    virtual ~BSInputEventUser();
-    virtual bool ShouldHandleEvent(const InputEvent* apEvent);
-    virtual void OnKinectEvent(const KinectEvent* apEvent);
-    virtual void OnDeviceConnectEvent(const DeviceConnectEvent* apEvent);
-    virtual void OnThumbstickEvent(const ThumbstickEvent* apEvent);
-    virtual void OnCursorMoveEvent(const CursorMoveEvent* apEvent);
-    virtual void OnMouseMoveEvent(const MouseMoveEvent* apEvent);
-    virtual void OnCharacterEvent(const CharacterEvent* apEvent);
-    virtual void OnButtonEvent(const ButtonEvent* apEvent);
-
-    bool bInputEventHandlingEnabled;   // name is a guess
-};
 
 
 class PlayerCamera
@@ -949,21 +774,6 @@ namespace ns_ThirdPersonState_End {
 // vtable; NiPointer, BSTSmartPointer and BSHandleRefObject reference counting). The release keeps its new count in a
 // named local, as CommonLibF4 spells it (that spelling decides the stack slots; library note L0211, chaosen3).
 
-// The part of a reference that counts handles to it: the low 10 bits of its count.  src: modding community
-class BSHandleRefObject {
-public:
-    virtual void Unk00();
-    virtual void DeleteThis();  // 08
-
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&refCount, -1) - 1) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long refCount;  // 08
-};
 
 // A placed object in the world (only its handle reference count is used here).  src: RTTI
 struct LocalTESObjectREFR {
@@ -1092,7 +902,6 @@ namespace ns_ThirdPersonState_UpdateTranslation_NiMatrix3 {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class HandleManager;
 class BGSKeyword;
 class TBO_InstanceData;
 class NiNode;
@@ -1110,18 +919,6 @@ public:
 };
 
 
-class NiAVObject {
-public:
-    virtual ~NiAVObject();
-
-    uint64_t uiUnk08;   // 0x8
-    uint64_t uiUnk10;   // 0x10
-    uint64_t uiUnk18;   // 0x18
-    uint64_t uiUnk20;   // 0x20
-    NiNode* m_pkParent;      // 0x28
-    NiTransform m_kLocal;    // 0x30
-    NiTransform m_kWorld;    // 0x70
-};
 
 class ExtraDataList {
 public:
@@ -1142,7 +939,6 @@ public:
 class TESObjectREFRSink30 { public: virtual ~TESObjectREFRSink30(); };
 class TESObjectREFRSink38 { public: virtual ~TESObjectREFRSink38(); };
 class TESObjectREFRSink40 { public: virtual ~TESObjectREFRSink40(); };
-class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
 
 class IKeywordFormBase {
 public:
@@ -1678,13 +1474,8 @@ template <unsigned Bits, unsigned Age> class BSUntypedPointerHandle {
 public:
   unsigned value;
 };
-template <class T, class H> class BSPointerHandle : public H {
-public:
-  BSPointerHandle(const BSPointerHandle &other) { this->value = other.value; }
-};
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
-class AIProcess;
 
 class Actor;
 struct ActorMethods {
@@ -1837,7 +1628,6 @@ void ThirdPersonState::UpdateRotation() {
 
 // @f4 0x141255850
 namespace ns_ThirdPersonState_lambda_e67d1fa2_operator_call {
-class HandleManager;
 class TESObjectCELL;
 class Actor;
 class TESObjectREFR;
@@ -1858,24 +1648,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: RTTI (TESBoundObject: TESForm at 0; the base object a reference is made from)
 class TESBoundObject : public TESForm
@@ -1941,10 +1713,6 @@ public:
     bool bPredestroyed;                     // 10b
 };
 
-// src: PC_PDB_2019 (AIProcess)
-class AIProcess
-{
-};
 
 // src: PC_PDB_2019 (Actor: its TESObjectREFR base is at 0, the members start at 2d0)
 class Actor : public TESObjectREFR

@@ -11,6 +11,8 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/VtableObject.h"
 #include "BSFixedString.h"
+#include "TESForm.h"
+#include "shared/IFormFactory.h"
 
 // @f4 0x140566000
 namespace ns_BGSHeadPart_lambda_3917b636_operator_call {
@@ -170,22 +172,6 @@ extern "C" void BGSHeadPart_InitializeData(Cls* self)
 
 // @f4 0x140566300
 namespace ns_BGSHeadPart_ClearData {
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual unsigned int GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-};
-class TESForm : public BaseFormComponent {
-public:
-    unsigned char formState[24];
-    virtual void InitComponent();
-    virtual void CopyComponent(BaseFormComponent*,TESForm*);
-    virtual void CopyComponent(BaseFormComponent*);
-    virtual void InitializeData();
-    virtual void ClearData();
-};
 namespace BSResource { struct ID; }
 class TESModel : public BaseFormComponent {
 public:
@@ -937,7 +923,6 @@ Obj* BSTArray_BGSHeadPart_BSTArrayHeapAllocator_ctor(Obj* self)
 
 // @f4 0x140567140
 namespace ns_ConcreteFormFactory_BGSHeadPart_15_ctor {
-class TESForm;
 class BGSHeadPart;
 
 // Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
@@ -1058,26 +1043,8 @@ void BGSHeadPartPtrArray::BSTArray_BGSHeadPart_BSTArrayHeapAllocator_dtor()
 
 // @f4 0x140567220
 namespace ns_ConcreteFormFactory_BGSHeadPart_15_dtor {
-class TESForm;
 class BGSHeadPart;
 
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -1263,7 +1230,6 @@ inline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer_global;
 }
 
-class TESForm;
 
 // BGSHeadPart: a form class (0x178 bytes).
 class BGSHeadPart {

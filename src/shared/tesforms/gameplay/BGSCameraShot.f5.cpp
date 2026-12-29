@@ -28,6 +28,9 @@
 #include <xmmintrin.h>
 #include <DirectXMath.h>
 #include "shared/NiFrustum.h"
+#include "NiObjectNET.h"
+#include "shared/TESCameraState.h"
+#include "shared/TESCondition.h"
 
 // @f4 0x1404a4050
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -109,13 +112,6 @@ class NiNode;
 class NiCollisionObject;
 class NiTimeController;
 class NiExtraDataContainer;
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;                  // 0x10
-    NiTimeController* m_spControllers;      // 0x18
-    NiExtraDataContainer* pExtra;           // 0x20
-};
 class NiCamera;
 class NiUpdateData;
 class NiAVObject : public NiObjectNET
@@ -426,7 +422,6 @@ public:
     TESImageSpaceModifier* pFormImageSpaceModifying;   // 0x8
 };
 
-class TESCameraState;
 class TESCamera
 {
 public:
@@ -477,7 +472,6 @@ NiCamera* Main_WorldRootCamera();   // Main::MenuRootCamera
 
 // src: PC_PDB_2019 TESCondition
 class TESConditionItem;
-class TESCondition { public: TESConditionItem* pHead; };
 
 // src: PDB 1.10.155 (BGSCameraShot, its enumerations, CAMERA_SHOT_DATA)
 class BGSCameraShot : public TESForm, public TESModel, public TESImageSpaceModifiableForm

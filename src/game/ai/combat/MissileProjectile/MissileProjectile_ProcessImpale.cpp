@@ -16,16 +16,17 @@
 #include "BSPointerHandle.h"
 #include "TESObjectREFR.h"
 #include "Actor.h"
+#include "AIProcess.h"
+#include "shared/HandleManager.h"
+#include "shared/BSTArrayIteratorBase.h"
 
 class NiNode;
 class NiTimeController;
 class NiExtraDataContainer;
 class NiCamera;
-class AIProcess;
 class ExtraDataList;
 class ProcessLists;
 class TaskQueueInterface;
-class HandleManager;
 class hknpBSWorld;
 struct bhkIAddToWorld;
 class bhkNPCollisionObject;
@@ -155,11 +156,6 @@ class NiNode : public NiAVObject
 void NiObjectNET_SetName(NiObjectNET* apObject, const BSFixedString& arName);   // NiObjectNET::SetName
 void NiAVObject_Update(NiAVObject* apObject, NiUpdateData& arData);       // NiAVObject::Update
 
-class BSTArrayIteratorBase
-{
-public:
-    ~BSTArrayIteratorBase() {}
-};
 
 template <class T>
 class BSTArray<T, BSTArrayHeapAllocator> : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -250,10 +246,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >
-{
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];

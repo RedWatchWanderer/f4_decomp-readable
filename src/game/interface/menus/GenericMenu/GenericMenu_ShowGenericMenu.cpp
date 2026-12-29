@@ -9,7 +9,6 @@ namespace BSStringPool
 }
 
 class BSFixedString;
-class TESObjectREFR;
 class PipboyManager;
 
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;      // guard of the empty string

@@ -7,6 +7,7 @@
 #include "shared/GameObject.h"
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
+#include "shared/AllocatorVtable.h"
 
 // @f4 0x14192d150
 namespace ns_hkpStiffSpringConstraintData_ctor {
@@ -15,13 +16,6 @@ namespace ns_hkpStiffSpringConstraintData_ctor {
 
 extern void* hkpStiffSpringConstraintData_vftable[];
 
-struct hkBool
-{
-    hkBool(bool b) { m_bool = b; }
-    hkBool& operator=(bool e) { m_bool = e; return *this; }
-
-    char m_bool;
-};
 
 struct hkEnum
 {
@@ -292,13 +286,6 @@ extern unsigned hkMemoryRouter_s_memoryRouter;               // hkMemoryRouter::
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
-// Allocator vtable (Havok memory allocator interface)
-struct AllocatorVtable
-{
-    void* reserved;
-    void* (__fastcall* allocate)(void* allocator, unsigned __int64 size);
-    void (__fastcall* deallocate)(void* allocator, void* p, unsigned __int64 size);
-};
 
 // Allocator object (vtable pointer + implementation data)
 struct Allocator

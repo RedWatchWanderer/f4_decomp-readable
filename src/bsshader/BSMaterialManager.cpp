@@ -19,7 +19,6 @@ namespace ns_BSMaterialManager_ctor {
 class BSMaterialManager;
 extern BSMaterialManager* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
 extern bool bActive;
-template<class T> class BSTSingletonSDMOpStaticBuffer {};
 template<class T,class Op> struct BSTSDMTraits {typedef T Singleton;typedef Op Operations;static void Register(T* value){BSTSingletonSDMBase_pinstanceS_BSMaterialManager=value;}};
 template<class Traits> struct BSTSingletonSDMBase:public Traits,public Traits::Operations {BSTSingletonSDMBase(){Traits::Register(static_cast<typename Traits::Singleton*>(this));}};
 template<class T,template<class>class Op> class BSTSingletonSDM:public BSTSingletonSDMBase<BSTSDMTraits<T,Op<T> > > {};

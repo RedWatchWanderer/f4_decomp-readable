@@ -3,39 +3,13 @@
 #include "ActorPackage.h"
 #include "TESForm.h"
 #include "Actor.h"
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : pObject(0) {}
-    ~NiPointer()
-    {
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (pObject != apObject) {
-            if (apObject)
-                apObject->IncRefCount();
-            T* pOld = pObject;
-            pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
 
-    T* pObject;
-};
-
-class HandleManager;
 
 // One slot of the engine's handle table.
 struct HandleEntry

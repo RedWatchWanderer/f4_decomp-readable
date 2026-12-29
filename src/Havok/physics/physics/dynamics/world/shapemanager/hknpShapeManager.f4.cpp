@@ -1,6 +1,8 @@
 // Functions of Havok/physics/physics/dynamics/world/shapemanager/hknpShapeManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x14174fb40
 namespace ns_hknpShapeManager_dtor {
@@ -9,13 +11,6 @@ namespace ns_hknpShapeManager_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct hkMemoryAllocator {
-    virtual void dtor_0() {}
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 struct hkMemoryRouter {
     char f00[0x58];
@@ -77,18 +72,7 @@ hknpShapeManager::~hknpShapeManager() {
 
 // @f4 0x14174fc90
 namespace ns_hknpShapeManager_registerBodyWithMutableShape {
-class hknpShape;
-struct hknpBodyId {
-    unsigned int m_value;
-};
 
-class hknpBody {
-public:
-    unsigned char m_motionAndBounds[0x48];
-    const hknpShape* m_shape;
-    unsigned char m_collisionProperties[0x10];
-    hknpBodyId m_id;
-};
 
 class hknpShapeManager {
 public:

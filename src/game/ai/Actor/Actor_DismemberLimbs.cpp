@@ -4,18 +4,19 @@
 #include "BSIntrusiveRefCounted.h"
 #include "NiPointer.h"
 #include "BSTArray.h"
+#include "TESForm.h"
+#include "NiAVObject.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 namespace BGSBodyPartDefs {
 enum CAUSE_OF_DEATH : int;
 }
 using BGSBodyPartDefs::CAUSE_OF_DEATH;
 class TESRace;
-class TESForm;
 class TBO_InstanceData;
 class SpellItem;
 class TESBoundObject;
 class Explosion;
-class NiAVObject;
 class ActorValueInfo;
 class BGSBodyPartData;
 class BGSObjectInstance;
@@ -136,12 +137,6 @@ struct WeaponInstance {
     }
 };
 
-class BSTObjectArenaScrapAllocBase {
-    void *scrapHeap;
-
-  public:
-    BSTObjectArenaScrapAllocBase();
-};
 class ChunkQueue : private BSTObjectArenaScrapAllocBase {
   public:
     struct Page {

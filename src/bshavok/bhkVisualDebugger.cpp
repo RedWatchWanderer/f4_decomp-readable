@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "Setting.h"
 
 // @f4 0x141dc92b0
 namespace ns_bhkVisualDebugger_KillSDM {
@@ -341,15 +342,7 @@ void init_WorldLock()
 
 // @f4 0x142af8cc0
 namespace ns_init_bhavokDebugS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -373,15 +366,7 @@ void InitINISetting_bHavokDebug_HAVOK()
 
 // @f4 0x142af8d20
 namespace ns_init_bregisterAllVDBViewersS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -405,15 +390,7 @@ void InitINISetting_bRegisterAllVDBViewers_HAVOK()
 
 // @f4 0x142af8d80
 namespace ns_init_bshowDisabledAsserts {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -509,16 +486,7 @@ void atexit_LocalProcessA()
 
 // @f4 0x142c007c0
 namespace ns_atexit_bhavokDebugS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bhavokDebugS;
@@ -538,16 +506,7 @@ void DestroyINISetting_bHavokDebug_HAVOK()
 
 // @f4 0x142c00800
 namespace ns_atexit_bregisterAllVDBViewersS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bregisterAllVDBViewersS;
@@ -567,16 +526,7 @@ void DestroyINISetting_bRegisterAllVDBViewers_HAVOK()
 
 // @f4 0x142c00840
 namespace ns_atexit_bshowDisabledAsserts {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bshowDisabledAsserts;

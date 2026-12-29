@@ -5,6 +5,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "havok_base.h"
 
 // @f4 0x141e09400
 namespace ns_finishLoadedObjecthknpVehicleDefaultTransmission {
@@ -86,12 +87,6 @@ Object* hknpVehicleTransmission_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
 
 // @f4 0x141e09460
 namespace ns_hknpVehicleDefaultTransmission_dtor {
-// src: reasoned 0x141e09460
-class hkMemoryAllocator {
-public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void bufFree(void* p, int size);
-};
 extern char hkContainerHeapAllocator_s_alloc[];
 class hkBaseObject {
 public:

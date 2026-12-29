@@ -13,6 +13,7 @@
 #include "MagicTarget.h"
 #include "MemoryManager.h"
 #include <new>
+#include "shared/TESMagicTargetForm.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
@@ -60,10 +61,6 @@ public:
 class TESBoundObject : public TESForm {
 };
 
-class TESMagicTargetForm {
-public:
-    virtual ~TESMagicTargetForm();
-};
 
 
 class BaseExtraList {

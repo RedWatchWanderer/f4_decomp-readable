@@ -5,6 +5,10 @@
 #include <new>
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "shared/BSTArrayIterator.h"
+#include "BSFixedString.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTSetKeyValuePolicy.h"
 
 // @f4 0x140bbf8e0
 namespace ns_StartMenuBase_SaveControls {
@@ -380,26 +384,6 @@ public:
     const T* pCurrent;
 };
 
-// src: PDB 1.10.155 (class BSTArrayIterator: the base, the protected constructor the array uses, the destructor,
-// operator* and operator++)
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-    template <class TElement, class TAllocator> friend class BSTArray;
-
-protected:
-    BSTArrayIterator(T* apItem) : BSTArrayConstIterator<T>(apItem) {}
-
-public:
-    ~BSTArrayIterator() {}
-
-    T& operator*() const { return *const_cast<T*>(this->pCurrent); }
-    BSTArrayIterator& operator++()
-    {
-        ++this->pCurrent;
-        return *this;
-    }
-};
 
 // src: PDB 1.10.155 (class BSTArray over the kit's allocator and base: begin and end)
 template <class T, class TAllocator>
@@ -984,13 +968,6 @@ namespace UIUtils {
     void CreateManagedString(Scaleform::GFx::Movie& movie, Scaleform::GFx::Value* value, const char* string);
 }
 
-// The engine's shared string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound name)
-    const char* QString() const;
-    void* pData;
-};
 
 // The engine's shared string that keeps the case.  src: PC_PDB_2019 (class name)
 class BSFixedStringCS {
@@ -1005,7 +982,6 @@ public:
 
 // The hash table templates.  src: PC_PDB_2019 (template names from the decorated names)
 template <class Key> struct BSTScatterTableDefaultHashPolicy;
-template <class Entry> struct BSTScatterTableHeapAllocator;
 template <class Key> struct BSTSetKeyValuePolicy;
 template <class Key, class T, template <class> class KeyValuePolicy> struct BSTScatterTableEntry;
 
@@ -1155,7 +1131,6 @@ struct BSTScatterTableHeapAllocator
 	void* pEntries;
 };
 
-struct BSTSetKeyValuePolicy;
 
 template <class Key, class Value, class KeyValuePolicy, class HashPolicy, class Allocator, int MinSize> class BSTScatterTable
 {

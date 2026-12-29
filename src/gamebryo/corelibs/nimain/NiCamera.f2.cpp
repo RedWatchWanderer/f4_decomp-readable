@@ -8,6 +8,9 @@
 #include "NiPoint3.h"
 #include <cmath>
 #include <math.h>
+#include "NiExtraData.h"
+#include "BSFixedString.h"
+#include "NiObjectNET.h"
 
 // @f4 0x141bac250
 namespace ns_NiCamera_IsEqual {
@@ -34,9 +37,7 @@ class NiControllerManager;
 class NiAlphaProperty;
 class NiCullingProcess;
 class NiTimeController;
-class NiExtraData;
 class PerformOpFunc;
-class BSFixedString;
 
 // Four-float row of the engine's rotation matrix; copies go through Set.
 class NiPoint4
@@ -87,13 +88,6 @@ public:
     unsigned int m_uiFadeNodeDepth;
 };
 
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString* m_pName;
-    NiTimeController* m_spControllers;
-    NiExtraData* m_ppkExtra;
-};
 
 class NiAVObject : public NiObjectNET
 {

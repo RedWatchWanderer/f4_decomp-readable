@@ -9,6 +9,10 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include <xmmintrin.h>
+#include "NiBound.h"
+#include "shared/NiColorA.h"
+#include "NiPoint2.h"
+#include "NiObject.h"
 
 // @f4 0x141bae260
 namespace ns_NiGeometryData_LoadBinary {
@@ -26,13 +30,6 @@ struct NiBinaryStream
     uint64_t m_uiRead;
 };
 
-struct NiBound
-{
-    float m_x;
-    float m_y;
-    float m_z;
-    float m_radius;
-};
 
 class NiGeometryData
 {
@@ -713,10 +710,6 @@ void NiGeometryData_ClearColors(Object* apThis)
 
 // @f4 0x141baf120
 namespace ns_NiGeometryData_CreateColors {
-class NiColorA {
-public:
-    float r, g, b, a;
-};
 
 extern "C" const NiColorA NiColorA_BLACK;
 
@@ -843,9 +836,6 @@ void NiGeometryData::AppendTextureSet(NiPoint2* pkSet)
 
 // @f4 0x141baf350
 namespace ns_NiGeometryData_Replace {
-class NiPoint3;
-class NiPoint2;
-class NiColorA;
 
 class NiBound {
 public:
@@ -856,24 +846,9 @@ private:
     float radius;
 };
 
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-class MemoryManager {
-public:
-    void Deallocate(void* allocation, bool aligned);
-
-    static MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer;
-    }
-
-protected:
-    static void UpdateInitState(char* storage, unsigned int* state);
-};
 
 inline void NiFree(void* allocation)
 {
@@ -1081,25 +1056,8 @@ void Holder::NiGeometryData_SetAdditionalGeometryData(RefObject* other)
 
 // @f4 0x141baf590
 namespace ns_NiGeometryData_SetData {
-// src: PDB 1.10.155
-struct NiPoint2 {
-    float x;
-    float y;
-};
 
-// src: PDB 1.10.155
-struct NiColorA {
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
-// src: PDB 1.10.155
-struct NiBound {
-    NiPoint3 center;
-    float radius;
-};
 
 // src: PDB 1.10.155
 template <typename T>
@@ -1110,11 +1068,6 @@ struct TPtrAllocation {
 // src: PDB 1.10.155
 struct NiAdditionalGeometryData;
 
-// src: PDB 1.10.155
-struct NiObject {
-    void **vtbl;
-    void *refData; // pad to 0x10
-};
 
 // src: PDB 1.10.155
 class NiGeometryData : public NiObject {

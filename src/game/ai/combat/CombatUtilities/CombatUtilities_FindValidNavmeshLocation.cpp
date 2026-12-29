@@ -13,14 +13,14 @@
 #include <math.h>
 #include <float.h>
 #include <new>
+#include "BSTArray_inst.h"
+#include "shared/FindTriangleForLocationFilter.h"
 
 // src: PC_PDB_2019 0x1410b32f0 (function name, parameter and local names, BSPathingLocation layout)
 // Private stand-ins for the navmesh and combat maths types include/ lacks; layouts from the offsets this function reads.
 
 class BSNavmeshInfo;
 class BSPathingCell;
-class BSTArrayHeapAllocator;
-template <class T0, class T1> class BSTArray;
 
 template <class TFirst, class TSecond>
 struct BSTTuple
@@ -225,10 +225,6 @@ public:
     BSNavmeshTriangle* pTriangles;   // 0x28
 };
 
-struct FindTriangleForLocationFilter
-{
-    virtual bool CheckTriangle(const BSNavmesh* apNavmesh, unsigned short ausTriangle) const;
-};
 
 struct FindTriangleForLocationFilterCheckDeltaZ : public FindTriangleForLocationFilter
 {

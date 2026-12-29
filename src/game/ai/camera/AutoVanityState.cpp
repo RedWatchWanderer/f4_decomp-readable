@@ -8,6 +8,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "shared/TESCamera.h"
 
 // @f4 0x141241b50
 namespace ns_AutoVanityState_lambda_3917b636_operator_call {
@@ -354,7 +355,6 @@ public:
     float z;
 };
 
-class TESCamera;
 
 // src: RTTI (TESCameraState); camera after CommonLibF4 TESCamera.h
 class TESCameraState

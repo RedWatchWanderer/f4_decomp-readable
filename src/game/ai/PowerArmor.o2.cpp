@@ -6,6 +6,7 @@
 #include "Actor.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include <intrin.h>
+#include "shared/TESLeveledList.h"
 
 // @f4 0x1409d5820
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -63,7 +64,6 @@ struct CALCED_OBJECT {
   ContainerItemExtra itemExtra;
   INSTANCE_FILTER instanceFilter;
 };
-class TESLeveledList {};
 class TESLevItem : public TESBoundObject {
 public:
   char objectData[0x68 - sizeof(TESBoundObject)];

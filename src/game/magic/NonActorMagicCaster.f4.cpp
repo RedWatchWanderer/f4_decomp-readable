@@ -13,6 +13,18 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "TESObjectREFR.h"
+#include "BSTSingletonSDM.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "TESForm.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "NiPoint3A.h"
+#include "OBJ_REFR.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "shared/HandleManager.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140c77730
 namespace ns_NonActorMagicCaster_Manager_Add {
@@ -59,7 +71,6 @@ void Owner::NonActorMagicCaster_Manager_Add(Source* source)
 
 // @f4 0x140c777e0
 namespace ns_NonActorMagicCaster_Manager_Remove {
-class TESObjectREFR;
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > ObjectRefHandle;   // src: reasoned (short name for the PDB handle type)
 
@@ -78,19 +89,10 @@ struct MemoryContextScope {   // src: reasoned (save/set/restore of the context 
     uint32_t saved;
 };
 
-// src: PC_PDB_2019 BSTSDMTraits / BSTSingletonSDMOpStaticBuffer / BSTSingletonSDMBase / BSTSingletonSDM (empty, size 1)
-template <class T> struct BSTSingletonSDMOpStaticBuffer {};
-template <class T, class Op> struct BSTSDMTraits {};
 template <class Traits> struct BSTSingletonSDMBase;
 template <class T, class Op>
 struct BSTSingletonSDMBase<BSTSDMTraits<T, Op> > : BSTSDMTraits<T, Op>, Op {};
-template <class T, template <class> class Op>
-struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Op<T> > > {};
 
-// an array walk position: an empty base with a user-declared destructor, so the position stays in memory
-struct BSTArrayIteratorBase {   // src: reasoned (iterator base of the engine's array); Q14: the user-declared destructor keeps the position in memory
-    ~BSTArrayIteratorBase() {}
-};
 template <class T>
 struct BSTArrayIterator : BSTArrayIteratorBase {   // src: reasoned (iterator of the engine's array)
     explicit BSTArrayIterator(T* p) : ptr(p) {}
@@ -235,9 +237,6 @@ inline bool BSPointerHandleManagerInterface<T, M>::GetSmartPointer(
   return spSmartPointerOut.m_pObject != 0;
 }
 
-struct BSTArrayIteratorBase {
-  ~BSTArrayIteratorBase() {}
-};
 template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
   T *current;
   explicit BSTArrayIterator(T *p) : current(p) {}
@@ -350,20 +349,6 @@ void NonActorMagicCaster::Manager::Update(float aDelta, BSJobs::JobList *apJobLi
 
 // @f4 0x140c77b50
 namespace ns_UpdateNonActorMagicCasterJob {
-// The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    // Form flag 0x20 marks a deleted form.
-    bool IsDeleted() const { return (formFlags >> 5) & 1; }
-
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -383,39 +368,15 @@ public:
 };
 
 
-// Event sink interface.  src: RTTI
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 // A BSTArray of event sinks on the heap allocator.
 struct Unknown_SinkArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
-// An event source.  src: PC_PDB_2019 (BSTEventSource layout)
-template <class T>
-struct BSTEventSource {
-    BSSpinLock lock;
-    Unknown_SinkArray sinks;
-    Unknown_SinkArray pendingRegisters;
-    Unknown_SinkArray pendingUnregisters;
-    int8_t notifying;
-};
 
-// A NiPoint3 aligned to 16 bytes.  src: PC_PDB_2019 NiPoint3A
-class __declspec(align(16)) NiPoint3A : public NiPoint3 {
-};
 
 class TESBoundObject;
 
-// The placement of a reference.  src: PC_PDB_2019 OBJ_REFR
-struct OBJ_REFR {
-    NiPoint3A Angle;
-    NiPoint3A Location;
-    TESBoundObject* pObjectReference;
-};
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
@@ -437,11 +398,6 @@ public:
     T* pObj;
 };
 
-// src: PC_PDB_2019 IAnimationGraphManagerHolder
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 
@@ -519,10 +475,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -535,9 +487,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -594,12 +543,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 }
 
 
-// Locks a BSReadWriteLock for reading.  src: PC_PDB_2019 (BSAutoLockReadLockPolicy)
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
 
 
@@ -669,18 +612,7 @@ void UpdateNonActorMagicCasterJob(void* apData)
 
 // @f4 0x140c77c70
 namespace ns_NonActorMagicCaster_lambda_ada12217_operator_call {
-class HandleManager;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 template <class T>
 class NiPointer
 {
@@ -836,7 +768,6 @@ BSContainer::ForEachResult lambda_ada1221760370fee7fc2d726353515a2::operator()(
 
 // @f4 0x140c780d0
 namespace ns_BSTArray_ConditionalRemove_lambda_78559810 {
-class TESObjectREFR;  // src: PC_PDB_2019 0x140c780d0
 
 // src: PC_PDB_2019 0x140c780d0
 template <unsigned IndexBits, unsigned AgeBits>
@@ -845,9 +776,6 @@ public:
     uint32_t value;  // src: reasoned name for the packed handle value
 };
 
-// src: PC_PDB_2019 0x140c780d0
-template <class Object, class Handle>
-class BSPointerHandle : public Handle {};
 
 // src: PC_PDB_2019 0x140c780d0
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ReferenceHandle;

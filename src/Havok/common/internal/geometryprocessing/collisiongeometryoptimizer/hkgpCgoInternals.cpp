@@ -11,6 +11,8 @@
 #include <intrin.h>
 #include "shared/HashSlot.h"
 #include "shared/ValueBuffer.h"
+#include "shared/Less.h"
+#include "shared/AllocatorVtable.h"
 
 // @f4 0x1419ef240
 namespace ns_hkMath_quadCos_hkgpCgoInternals {
@@ -939,24 +941,6 @@ inline void copyElements(T* dst, const T* src, int count)
     int n = count; while (n > 0) { *dst++ = *src++; --n; }
 }
 
-template <class T>
-struct hkArrayBase
-{
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    T& back() { return m_data[m_size - 1]; }
-
-    void removeAt(int i)
-    {
-        m_size--;
-        if (m_size != i)
-        {
-            copyElements(m_data + i, m_data + m_size, 1);
-        }
-    }
-};
 
 struct hkgpCgoInternal
 {
@@ -1133,12 +1117,6 @@ int hkMath_min2_int_int_hkgpCgoInternals(int apArg1, int apArg2)
 namespace ns_computeUnionOfSortedArray_hkgpCgoInternal_HTriangle {
 // src: PC_PDB_2019 0x1419f4660
 
-struct hkResult {
-    int m_value;
-
-    hkResult() {}
-    hkResult(const hkResult& other) : m_value(other.m_value) {}
-};
 
 class hkMemoryAllocator {
 public:
@@ -1406,11 +1384,6 @@ namespace ns_hkAlgorithm_quickSort_hkgpCgo {
 // The element the sort orders.
 struct HTriangle;
 
-// The comparison functor the sort carries along.
-struct Less
-{
-    unsigned char m_pad; // 0x00
-};
 
 // The engine's recursive sorter, called by its original address.
 extern void hkAlgorithm_quickSortRecursive_hkgpCgo(HTriangle* pArr, int lo, int hi, Less cmpLess);
@@ -1432,8 +1405,6 @@ public:
     void* m_triangle;
 };
 
-class Less {
-};
 
 extern void hkAlgorithm_quickSortRecursive_hkgpCgoInternal(HTriangle* pArr, int iFirst, int iLast, Less cmpLess);
 
@@ -1722,13 +1693,6 @@ void hkInplaceArray_float_128_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
 namespace ns_hkgpCgoInternal_ErrorCollector_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419f56d0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1736,22 +1700,6 @@ struct Elem {
     uint32_t f;
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkgpCgoInternal_ErrorCollector_dtor
@@ -1760,15 +1708,6 @@ template struct hkArray<Elem>;
 namespace ns_hkgpCgoInternal_ProcessConfig_dtor {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-class hkMemoryAllocator
-{
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void bufFree(void* p, int numBytes);
-};
 
 struct hkVector4f_9f5740
 {
@@ -1800,7 +1739,6 @@ struct hkArray
     }
 };
 
-struct hkSimdFloat32;
 enum hkgpCgoInternal_Action;
 
 namespace hkgpCgoInternal
@@ -1854,13 +1792,6 @@ extern unsigned hkMemoryRouter_s_memoryRouter;               // hkMemoryRouter::
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
-// Allocator vtable (Havok memory allocator interface)
-struct AllocatorVtable
-{
-    void* reserved;
-    void* (__fastcall* allocate)(void* allocator, unsigned __int64 size);
-    void (__fastcall* deallocate)(void* allocator, void* p, unsigned __int64 size);
-};
 
 // Allocator object (vtable pointer + implementation data)
 struct Allocator
@@ -1909,41 +1840,10 @@ void hkgpIndexedMesh_EdgeBarrier_operator_delete(int64_t argument1)
 namespace ns_hkgpCgoInternal_ICollapse_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(uintptr_t)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    uint32_t m_refObjLocalStore;
-};
 
 void hkgpCgoInternal_ICollapse_operator_delete(void* p)
 {
@@ -2143,11 +2043,6 @@ uint64_t * hkgpCgoInternal_ICollapse_scalar_deleting_dtor(uint64_t *argument1,ui
 
 // @f4 0x1419f5c90
 namespace ns_hkArrayBase_hkgpCgoInternal_TriangleInfo_expandOne {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -2198,11 +2093,6 @@ template hkgpCgoInternal::TriangleInfo& hkArrayBase<hkgpCgoInternal::TriangleInf
 
 // @f4 0x1419f5ce0
 namespace ns_hkArrayBase_hkgpCgoInternal_EdgeInfo_pushBack {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -2302,7 +2192,6 @@ HashSlot* hkArrayBase_hkgpCgoInternal_EdgeInfo_reserve(HashTable* table, HashSlo
 
 // @f4 0x1419f5de0
 namespace ns_hkArrayBase_hkgpIndexedMeshDefinitions_Edge_reserve {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -2337,7 +2226,6 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 
 // @f4 0x1419f5e30
 namespace ns_hkArrayBase_hkgpCgoInternal_EdgeInfo_reserve_hkgpCgoInternals_2 {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -2554,10 +2442,6 @@ LocalHashSlot* hkArrayBase_hkAabb_reserve(LocalHashTable* table, LocalHashSlot* 
 // @f4 0x1419f6010
 namespace ns_hkArrayBase_hkgpCgoInternal_EdgeInfo_setSize_hkgpCgoInternals {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -2588,18 +2472,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 
 // @f4 0x1419f6070
 namespace ns_hkArrayBase_hkgpCgoInternal_EdgeInfo_setSize_hkgpCgoInternals_2 {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 class hkMemoryAllocator
 {
@@ -2709,22 +2582,6 @@ inline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
     return hkContainerHeapAllocator_s_alloc;
 }
 
-template<typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    hkArray()
-    {
-        this->m_data = 0;
-        this->m_size = 0;
-        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-    }
-
-    ~hkArray()
-    {
-        this->_clearAndDeallocate(Allocator::get(this));
-    }
-};
 
 namespace hkgpCgoInternal
 {
@@ -2755,10 +2612,6 @@ template void hkArrayBase<hkgpCgoInternal::EdgeInfo>::_setSize(hkMemoryAllocator
 // @f4 0x1419f6100
 namespace ns_hkArrayBase_hkgpCgoInternal_Set_setSize {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -2789,14 +2642,6 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 
 // @f4 0x1419f6160
 namespace ns_hkArrayBase_hkgpCgoInternal_TriangleInfo_setSize {
-class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
 struct Elem {
     uint8_t unk00[64];
 };
@@ -2824,10 +2669,6 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 
 // @f4 0x1419f61c0
 namespace ns_hkArrayBase_hkgpCgoInternal_VertexInfo_setSize {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 struct hkResult {
     hkResult() {}
@@ -2908,24 +2749,8 @@ template void hkArrayBase<hkgpCgoInternal::VertexInfo>::_setSize(hkMemoryAllocat
 
 // @f4 0x1419f62b0
 namespace ns_hkArrayBase_hkAabb_setSize {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
 
-    hkResultEnum m_enum;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -2978,31 +2803,13 @@ public:
 };
 
 
-class hkVector4f
-{
-public:
-    void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
 
-    __m128 m_quad;
-};
-
-class hkAabb
-{
-public:
-    hkVector4f m_min;
-    hkVector4f m_max;
-};
 
 template void hkArrayBase<hkAabb>::_setSize(hkMemoryAllocator& alloc, int n, hkAabb const& fill);
 }   // namespace ns_hkArrayBase_hkAabb_setSize
 
 // @f4 0x1419f63e0
 namespace ns_hkArray_hkgpCgoInternal_TriangleInfo_hkContainerHeapAllocator_expandOne {
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
 class hkgpCgoInternal
 {
@@ -3021,7 +2828,6 @@ public:
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator {};
 
 class hkArrayUtil
 {
@@ -3029,14 +2835,6 @@ public:
     static void _reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
 };
 
-template <class Element>
-class hkArrayBase
-{
-protected:
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class Element, class Allocator>
 class hkArray : public hkArrayBase<Element>
@@ -3109,14 +2907,6 @@ namespace ns_hkgpCgoInternal_Action_isLocked {
 // hkgpCgoInternal::Action::isLocked: an action counts as locked while it is
 // neither flipped nor collapsed.
 
-// Havok's boolean value type.
-class hkBool
-{
-public:
-	hkBool(bool a_value) : m_bool(a_value) {}
-
-	char m_bool;
-};
 
 namespace hkgpCgoInternal
 {
@@ -3795,17 +3585,6 @@ struct hkArrayUtil {
     static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
 };
 struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };   // hkContainerTempAllocator::s_alloc
-struct hkContainerTempAllocator { static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; } };
-template <typename T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    void clear() { m_size = 0; }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 template <typename T, typename Allocator>
 class hkArray : public hkArrayBase<T> {
 public:
@@ -3854,13 +3633,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[16];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {
@@ -3925,10 +3697,6 @@ HashSlotCopy* hkArray_hkgpCgoInternal_HTriangle_hkContainerHeapAllocator_reserve
 // @f4 0x1419f6e70
 namespace ns_hkArray_hkgpCgoInternal_EdgeInfo_hkContainerHeapAllocator_setSize_hkgpCgoInternals {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -3938,13 +3706,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[8];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {
@@ -3968,10 +3729,6 @@ void hkArray<Elem, LocalAlloc>::setSize(int n) {
 // @f4 0x1419f6f60
 namespace ns_hkArray_hkgpCgoInternal_Set_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -3981,13 +3738,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[8];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {
@@ -4011,10 +3761,6 @@ void hkArray<Elem, LocalAlloc>::setSize(int n) {
 // @f4 0x1419f6fc0
 namespace ns_hkArray_hkgpCgoInternal_TriangleInfo_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -4024,13 +3770,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[64];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {
@@ -4059,15 +3798,6 @@ class hkMemoryAllocator;
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
 
-// src: Havok (hkResult)
-class hkResult
-{
-public:
-    hkResult() {}
-    hkResult(int value) : m_enum(value) {}
-
-    int m_enum;
-};
 
 // src: Havok (hkArrayUtil::_reserve)
 hkResult hkArrayUtil_reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);

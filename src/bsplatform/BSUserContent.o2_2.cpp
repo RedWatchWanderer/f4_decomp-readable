@@ -7,11 +7,11 @@
 #include <new>
 #include <stdint.h>
 #include "havok_base.h"
+#include "shared/DynamicMemoryManagementPol.h"
 
 // @f4 0x14256cda0
 namespace ns_BSPlatform_BSUserContent_ctor {
 extern const char str_empty[];
-class DynamicMemoryManagementPol;
 template<class T,int N,class P> class BSStringT {
     T* data; unsigned short size,capacity;
 public:

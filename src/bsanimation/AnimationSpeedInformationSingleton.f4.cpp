@@ -7,6 +7,12 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/SubgraphIdentifier.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
+#include "BSTSingletonSDM.h"
+#include "shared/NiBinaryStream.h"
+#include "shared/BSStaticStringT.h"
+#include "shared/BSAnimationDBData.h"
 
 // @f4 0x14164bd40
 namespace ns_AnimationSpeedInformationHelperSingleton_AddSpeedInformationForSubgraph {
@@ -22,21 +28,7 @@ namespace BSCRC32
 }
 
 
-// src: PDB 1.10.155 (struct template BSAutoLockReadLockPolicy: Lock and Unlock)
-template <class TLockObj>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(TLockObj& aLock) { aLock.LockForRead(); }
-    static void Unlock(TLockObj& aLock) { aLock.UnlockRead(); }
-};
 
-// src: PDB 1.10.155 (struct template BSAutoLockWriteLockPolicy: Lock and Unlock)
-template <class TLockObj>
-struct BSAutoLockWriteLockPolicy
-{
-    static void Lock(TLockObj& aLock) { aLock.LockForWrite(); }
-    static void Unlock(TLockObj& aLock) { aLock.UnlockWrite(); }
-};
 
 // src: PDB 1.10.155 (struct template BSTScatterTableDefaultHashPolicy: Hash)
 template <class TLookup>
@@ -50,20 +42,7 @@ struct BSTScatterTableDefaultHashPolicy
     }
 };
 
-// src: PDB 1.10.155 (struct template BSTScatterTableEntry: its members)
-template <class TLookup, class TStored, class TKVStorage>
-struct BSTScatterTableEntry
-{
-    TLookup Key;
-    TStored Value;
-    BSTScatterTableEntry* pNext;
-};
 
-// src: PDB 1.10.155 (struct template BSTScatterTableHeapAllocator)
-template <class TEntry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 // src: PDB 1.10.155 (struct template BSTScatterTableTraits; the typedef names are ours)
 template <class TLookup, class TStored, class TKVStorage, class THashPolicy, class TAllocator, unsigned int uiMinSize>
@@ -178,18 +157,7 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored, TTab
 {
 };
 
-// src: PDB 1.10.155 (struct template BSTSingletonSDMOpStaticBuffer)
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer
-{
-};
 
-// src: PDB 1.10.155 (struct template BSTSDMTraits; the typedef names are ours)
-template <class T, class TOperations>
-struct BSTSDMTraits
-{
-    typedef TOperations OperationsType;
-};
 
 // src: PDB 1.10.155 (struct template BSTSingletonSDMBase: its traits base and its private storage-operations base)
 template <class TTraits>
@@ -197,11 +165,6 @@ struct BSTSingletonSDMBase : public TTraits, private TTraits::OperationsType
 {
 };
 
-// src: PDB 1.10.155 (struct template BSTSingletonSDM: the singleton base)
-template <class T, template <class> class TOperations>
-struct BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T, TOperations<T> > >
-{
-};
 
 // src: PDB 1.10.155 (base, members; the size, 0x40)
 class AnimationSpeedInformationHelperSingleton : public BSTSingletonSDM<AnimationSpeedInformationHelperSingleton, BSTSingletonSDMOpStaticBuffer>
@@ -250,13 +213,6 @@ namespace BSResource {
 
 typedef BSTSmartPointer<BSResource::Stream> ResourceStreamPtr;
 
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-
-private:
-    size_t absoluteCurrentPos;
-};
 
 class BSResourceNiBinaryStream : public NiBinaryStream {
 public:
@@ -273,17 +229,6 @@ private:
 
 extern "C" const char str_empty[];
 
-template <unsigned int N>
-class BSStaticStringT {
-public:
-    BSStaticStringT() : data(nullptr), length(0) {}
-    const char* c_str() const { return data ? data : str_empty; }
-
-private:
-    char buffer[N];
-    const char* data;
-    unsigned int length;
-};
 
 namespace FilePathUtilities {
     bool SplitPath(const char*, BSStaticStringT<260>& directory, BSStaticStringT<260>& filename);
@@ -320,13 +265,6 @@ public:
 
 extern AnimationSpeedInformationHelperSingleton* BSTSingletonSDMBase_pinstanceS_AnimationSpeedInformationHelperSingleton;
 
-class BSAnimationDBData {
-public:
-    virtual ~BSAnimationDBData();
-
-private:
-    virtual bool LoadImpl(const char*, ResourceStreamPtr&) = 0;
-};
 
 class AnimationSpeedInformationDBData : public BSAnimationDBData {
 private:
@@ -456,14 +394,7 @@ public:
                                                  8> > mTable;
 };
 
-template <class T, class Op>
-class BSTSingletonSDM
-{
-public:
-    T* pInstance;
-};
 
-struct BSTSingletonSDMOpStaticBuffer;
 
 class AnimationSpeedInformationHelperSingleton
     : public BSTSingletonSDM<AnimationSpeedInformationHelperSingleton, BSTSingletonSDMOpStaticBuffer>

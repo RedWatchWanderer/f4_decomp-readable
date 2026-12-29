@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hclOperator.h"
 
 // @f4 0x141eb0060
 namespace ns_hclBlendSomeVerticesOperator_ctor_hclBlendSomeVerticesOperatorCpu {
@@ -147,15 +148,6 @@ public:
     unsigned int m_currentShadowIndex;  // 0x100
 };
 
-// Base of the cloth operators.
-// src: PC_PDB_2019 (layout)
-class hclOperator : public hkReferencedObject
-{
-protected:
-    hkStringPtr m_name;
-    unsigned int m_operatorID;
-    unsigned int m_type;
-};
 
 // The game's Havok monitor stream, whose timer commands bracket the operator body: the write pointer may not reach the
 // last 16 bytes of the buffer, and a timer command is the command name, its start and its end time.
@@ -529,15 +521,6 @@ namespace ns_hclBlendSomeVerticesOperator_blend_vectors_1 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 
-// Base of the cloth operators; only its size and the fields below matter here.
-// src: PC_PDB_2019 (layout)
-class hclOperator : public hkReferencedObject
-{
-protected:
-    hkStringPtr m_name;
-    unsigned int m_operatorID;
-    unsigned int m_type;
-};
 
 // Blends the vertices of buffer A with those of buffer B into buffer C.
 // src: PC_PDB_2019 (layout)

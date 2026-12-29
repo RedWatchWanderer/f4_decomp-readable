@@ -18,6 +18,8 @@
 #include "shared/PoolOwner.h"
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableEntry.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x140568740
 namespace ns_BGSKeyword_ctor {
@@ -114,7 +116,6 @@ public:
     BSFixedString cFormEditorID; // 0x20
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy {};
@@ -269,10 +270,6 @@ struct AttractionRuleEntry
     AttractionRuleEntry* next;      // 10
 };
 
-// src: PC_PDB_2019 (BSTScatterTableKernel<...>::NoOpPreviousValueFunctor)
-struct NoOpPreviousValueFunctor
-{
-};
 
 // src: PC_PDB_2019 (BSTHashMap<const BGSKeyword*, BGSAttractionRule*>; layout from the code)
 struct AttractionRuleMap
@@ -1546,13 +1543,6 @@ void* ConcreteFormFactory_BGSKeyword_4_GetFormName(UnkObject* self) {
 
 // @f4 0x14056a0f0
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSAttractionRule {
-// One bucket of a chained scatter table: the key, its value, and the link to the next
-// bucket holding a colliding key. A null link marks the bucket as free.
-struct ScatterTableEntry {
-    uint64_t key;              // +0x00
-    uint64_t value;            // +0x08
-    ScatterTableEntry* next;   // +0x10
-};
 
 // Header of a chained scatter table: the bucket count, how many buckets are still free,
 // the cursor the free-bucket scan starts from, the end-of-chain marker and the buckets.

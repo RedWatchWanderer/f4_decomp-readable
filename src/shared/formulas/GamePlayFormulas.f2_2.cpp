@@ -3,6 +3,8 @@
 #include "BaseFormComponent.h"
 #include <math.h>
 #include "Setting.h"
+#include "BSTSingletonImplicit.h"
+#include "Actor.h"
 
 // @f4 0x1406650e0
 namespace ns_GamePlayFormulas_CalculateItemHealthDamageBonus {
@@ -72,12 +74,6 @@ public:
 	void*   keyword;  // B28
 };
 
-template <class T>
-class BSTSingletonImplicit  // src: symbol registry
-{
-public:
-	static T& QInstance();
-};
 
 float GamePlayFormulas_CalculateItemHealthArmorBonus(float a_value, Actor* a_actor, void* a_data)
 {
@@ -102,7 +98,6 @@ float GamePlayFormulas_CalculateItemHealthArmorBonus(float a_value, Actor* a_act
 
 // @f4 0x140665370
 namespace ns_GamePlayFormulas_GetAdjustedScrapCount {
-class Actor;
 class PlayerCharacter;
 
 

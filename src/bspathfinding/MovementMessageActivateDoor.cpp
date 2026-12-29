@@ -9,6 +9,12 @@
 #include <cstdint>
 #include "shared/Factory.h"
 #include "shared/MovementMessage.h"
+#include "shared/Tail.h"
+#include "shared/IPathFollowerAction.h"
+#include "NiPoint3A.h"
+#include "shared/BSPathingRequest.h"
+#include "BSFixedString.h"
+#include "shared/BSTDerivedCreator.h"
 
 // @f4 0x142534ac0
 namespace ns_MovementMessageDoor_dtor {
@@ -370,14 +376,6 @@ extern const float NiPoint3_ZERO_y;
 extern const float NiPoint3_ZERO_z;
 extern const float real_3f800000;
 
-class NiPoint3A
-{
-public:
-	float x;
-	float y;
-	float z;
-	float pad;
-};
 
 class BSPathingSolution
 {
@@ -386,7 +384,6 @@ public:
 	                     float& arfParameter, NiPoint3A& arPoint, float afTime) const;
 };
 
-class BSPathingRequest;
 
 template <class T>
 class BSTSmartPointer
@@ -645,13 +642,9 @@ Counted** BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_ctor_
 
 // @f4 0x142535170
 namespace ns_AutoRegisterCreator_ctor_MovementMessageActivateDoor {
-class MovementMessage;
 class MovementMessageActivateDoor;
-class BSFixedString;
 
 // src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator;
 
 // The key-to-creator map; its layout is not known yet.
 struct CreatorMap
@@ -804,13 +797,11 @@ Factory* AutoRegisterPathing_ctor_MovementMessageActivateDoor(Factory* factory, 
 // @f4 0x142535380
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementMessageActivateDoor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementMessage;
 
 // src: RTTI (IBSTCreator<MovementMessage>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -838,13 +829,11 @@ void* IBSTCreator<MovementMessage>::AutoRegisterCreator_scalar_deleting_dtor_Mov
 // @f4 0x1425353d0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementMessageActivateDoor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementMessage;
 
 // src: RTTI (IBSTCreator<MovementMessage>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -872,13 +861,11 @@ void* IBSTCreator<MovementMessage>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 // @f4 0x142535420
 namespace ns_AutoRegisterPathing_scalar_deleting_dtor_MovementMessageActivateDoor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementMessage;
 
 // src: RTTI (IBSTCreator<MovementMessage>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1053,11 +1040,6 @@ struct Header
     uint32_t unk08;
 };
 
-struct Tail
-{
-    Tail() throw() : unk10(0) {}
-    uint64_t unk10;
-};
 
 class __declspec(novtable) MovementMessage : public Header
 {
@@ -1073,11 +1055,6 @@ public:
     uint64_t unk10;
 };
 
-class __declspec(novtable) IPathFollowerAction
-{
-public:
-    virtual void a0() {}
-};
 
 class MovementMessageActivateDoor : public MovementMessageDoor, public IPathFollowerAction
 {

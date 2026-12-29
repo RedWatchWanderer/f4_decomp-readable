@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "BSNonReentrantSpinLock.h"
 
 // @f4 0x14067ef30
 namespace ns_BSFaceGenModel_ApplyMorphToExistingMesh {
@@ -112,10 +113,6 @@ public:
     NiPointer<BSFaceGenMorphDataHead> spMorphData;
 };
 
-class BSNonReentrantSpinLock
-{
-    long uiUnknown00;
-};
 
 class BSFaceGenModel : public NiRefObject
 {

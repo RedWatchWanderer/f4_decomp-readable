@@ -13,6 +13,8 @@
 #include <windows.h>
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/BSTScatterTableEntry.h"
 
 // @f4 0x1402b14b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -335,11 +337,6 @@ namespace BSDismember
     struct BoneMapEntry;
 }
 
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();
-    void* pScrapHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {
@@ -393,10 +390,6 @@ struct BSTScatterTableDefaultHashPolicy
 {
 };
 
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-};
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, int SIZE>
 struct BSTScatterTableTraits

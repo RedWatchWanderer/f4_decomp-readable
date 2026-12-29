@@ -5,6 +5,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSTEventSource.h"
 
 // @f4 0x1400f4cc0
 namespace ns_TES_dtor {
@@ -28,7 +29,6 @@ static inline void HeapFree(void* memory)
 namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
 struct PositionPlayerEvent;
 
-template <class Event> class BSTEventSource;
 template <class Event>
 class BSTEventSink {
 public:

@@ -8,6 +8,9 @@
 #include "shared/BSInputEventUser.h"
 #include "shared/SWFToCodeFunctionHandler.h"
 #include "BSFixedString.h"
+#include "shared/NiColor.h"
+#include "BSTEventSink.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1412afd00
 namespace ns_SitWaitMenu_ctor {
@@ -51,14 +54,6 @@ enum HUDColorTypes {
 enum BackgroundColorTypes {
     kBackgroundColor_Normal = 0,
     kBackgroundColor_HUD = 1,
-};
-// A colour.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class NiColor {
-public:
-    NiColor(float r, float g, float b) : r(r), g(g), b(b) {}
-    float r;
-    float g;
-    float b;
 };
 
 // A display object drawn with the game's shader effects.  src: PC_PDB_2019 (class name)
@@ -153,12 +148,6 @@ public:
     uint8_t pad90[0x50];
 };
 
-// A receiver of one kind of event.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 // The names of the game's menus.  src: PC_PDB_2019 (namespace name)
 namespace InterfaceStrings {
@@ -238,23 +227,10 @@ SitWaitMenu::SitWaitMenu(const UIMessage&)
 namespace ns_SitWaitMenu_OnEnterFurniture {
 class BGSDefaultObjectManager;
 class BGSKeyword;
-class BSFixedString;
 class PlayerCharacter;
 class TESFurniture;
 class UIMessageQueue;
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long *>(&refCount)); }
-    void DecRefCount() {
-        unsigned count = _InterlockedDecrement(reinterpret_cast<long *>(&refCount));
-        if ((count & 0x3ff) == 0)
-            DeleteThis();
-    }
-    unsigned refCount;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:

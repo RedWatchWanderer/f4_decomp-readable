@@ -3,16 +3,10 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "TESForm.h"
 
 // @f4 0x140a92350
 namespace ns_HUDQuickContainerDataModel_OnActivate {
-class TESForm {
-public:
-    virtual ~TESForm();
-
-private:
-    unsigned char formData[0x18];
-};
 
 class BSHandleRefObject {
 public:

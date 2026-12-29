@@ -1,8 +1,8 @@
 #include "f4_common.h"
 #include "BSSimpleList.h"
 #include <string.h>
+#include "MemoryManager.h"
 
-class MemoryManager;
 extern void MemoryManager_UpdateInitState(char * apInstanceBuffer, unsigned int * apuiInitFence);
 extern void * MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired);
 extern char MemoryManager_Instance_cbuffer[];

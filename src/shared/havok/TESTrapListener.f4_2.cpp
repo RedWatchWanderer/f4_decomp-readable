@@ -5,6 +5,9 @@
 #include <emmintrin.h>
 #include <intrin.h>
 #include "Setting.h"
+#include "BSHandleRefObject.h"
+#include "shared/HandleManager.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x140641870
 #pragma push_macro("VSLOT")
@@ -29,9 +32,6 @@ public:
     long m_uiRefCount;
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 template <class T>
 class NiPointer
@@ -64,7 +64,6 @@ class BSPointerHandle : public Handle
 {
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -269,12 +268,6 @@ public:
     BGSKeyword* pMustStopKeyword;
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 class BGSDestructibleObjectForm
 {

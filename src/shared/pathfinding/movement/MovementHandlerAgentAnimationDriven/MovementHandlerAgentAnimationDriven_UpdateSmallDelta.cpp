@@ -13,6 +13,7 @@
 #include "IAnimationGraphManagerHolder.h"
 #include "IKeywordFormBase.h"
 #include "TESForm.h"
+#include "shared/HandleManager.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
@@ -26,8 +27,6 @@ class TESObjectCELL;
 namespace BGSInventoryListEvent {
     struct Event;
 }
-template<class T0> class BSTEventSink;
-template<class T0> class BSTEventSource;
 template<class T0, template<class> class T1> class BSTSmartPointer;
 template<class T0> struct BSTSmartPointerIntrusiveRefCount;
 
@@ -106,7 +105,6 @@ public:
     T* m_pObject;
 };
 
-class HandleManager;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefrHandle;
 
 // One slot of the global reference handle table (names are guesses).

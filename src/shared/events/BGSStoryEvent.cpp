@@ -10,6 +10,10 @@
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
+#include "TESForm.h"
+#include "Actor.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x1407ec4e0
 namespace ns_BGSStoryEvent_ctor {
@@ -178,13 +182,6 @@ int32_t BGSStoryEvent_AssignNextID_Id::BGSStoryEvent_AssignNextID()
 
 // @f4 0x1407ec760
 namespace ns_BGSStoryEvent_SaveGame {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject
@@ -207,10 +204,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 };
 
-// src: RTTI (Actor)
-class Actor : public TESObjectREFR
-{
-};
 
 // src: symbol map (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ActorHandle& handle, Actor*& actor);
@@ -329,13 +322,6 @@ public:
 
 class BGSStoryEventManager;
 
-// src: symbol map (BSTSingletonImplicit<BGSStoryEventManager>)
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 // src: PC_PDB_2019 (BGSStoryEventManager)
 class BGSStoryEventManager : public BSTSingletonImplicit<BGSStoryEventManager>
@@ -463,7 +449,6 @@ public:
 	Handle handle;
 };
 
-class HandleManager;
 
 template <class T, class Manager = HandleManager>
 class BSPointerHandleManagerInterface
@@ -512,12 +497,6 @@ public:
 	BSTArray<BGSStoryEventMember>* members;
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-	static T& QInstance();
-};
 
 class BGSStoryEventManager : public BSTSingletonImplicit<BGSStoryEventManager>
 {

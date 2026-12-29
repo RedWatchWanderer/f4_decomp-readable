@@ -512,25 +512,8 @@ hkaNURBS::Point hkaNURBS::Point::Max(const hkaNURBS::Point& a, const hkaNURBS::P
 
 // @f4 0x141fc1d90
 namespace ns_hkaNURBS_CurvePoint {
-struct hkContainerHeapAllocator
-{
-};
 
-template <class T>
-class hkArrayBase
-{
-public:
-    const T& operator[](int i) const { return m_data[i]; }
 
-    T* m_data;                 // 0x00
-    int m_size;                // 0x08
-    int m_capacityAndFlags;    // 0x0C
-};
-
-template <class T, class Allocator>
-class hkArray : public hkArrayBase<T>
-{
-};
 
 class hkaNURBS
 {
@@ -931,23 +914,8 @@ uint32_t hkaNURBS_Factorial(int32_t n)
 
 // @f4 0x141fc66f0
 namespace ns_hkaNURBS_UniqueKnot {
-class hkBool
-{
-public:
-    hkBool() {}
-    operator bool() const { return m_bool != 0; }
-    char m_bool;
-};
 
-struct hkContainerHeapAllocator;
 
-template <class T, class A> class hkArray
-{
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkaNURBS
 {
@@ -1218,11 +1186,6 @@ ItemArray* hkArray_int_hkContainerHeapAllocator_ctor(ItemArray* array, int count
 namespace ns_hkArray_hkBool_hkContainerHeapAllocator_ctor_int {
 // Names and layouts of the Havok container types.  // src: PDB 1.10.155
 
-class hkBool
-{
-public:
-	unsigned char m_bool;
-};
 
 class hkMemoryAllocator
 {
@@ -1292,12 +1255,6 @@ hkArray* hkArray_hkBool_hkContainerHeapAllocator_ctor_int(hkArray* array, int n,
 
 // @f4 0x141fc73f0
 namespace ns_hkaMatrix_float_ctor_hkaNURBS {
-// The outcome of a library operation.  src: Havok SDK naming
-struct hkResult {
-    hkResult() {}
-
-    int m_enum;
-};
 
 // The allocator the arrays use.
 extern void* hkContainerHeapAllocator_s_alloc;
@@ -1366,15 +1323,6 @@ namespace ns_hkaMatrix_float_ctor_int_hkaNURBS {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
 
-// src: Havok (hkResult)
-class hkResult
-{
-public:
-    hkResult() {}
-    hkResult(int value) : m_enum(value) {}
-
-    int m_enum;
-};
 
 // src: Havok (hkArrayUtil::_reserve)
 hkResult hkArrayUtil_reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
@@ -1425,14 +1373,6 @@ namespace ns_hkaMatrix_float_ctor_int_hkaNURBS_2 {
 
 class hkMemoryAllocator;
 
-// src: Havok (hkResult)
-struct hkResult
-{
-    hkResult() {}
-    hkResult(int value) : m_enum(value) {}
-
-    int m_enum;
-};
 
 // src: Havok (hkArrayUtil::_reserve)
 hkResult hkArrayUtil_reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
@@ -2183,7 +2123,6 @@ void ArrayStorage::hkArrayBase_hkaNURBS_Point_clearAndDeallocate(BlockAllocator*
 
 // @f4 0x141fc8410
 namespace ns_hkArrayBase_hkaNURBS_Point_reserve {
-class hkMemoryAllocator;
 
 // Havok's result code; its constructor makes functions return it through a hidden pointer.
 struct hkResult {
@@ -2221,17 +2160,7 @@ namespace ns_hkArrayBase_hkaNURBS_Point_setSize {
 // capacity) through hkArrayUtil::_reserve when needed, constructs the new elements (each set to (0, 0, 0, 0) by
 // hkaNURBS_Point_ctor) and sets the size to n.
 
-class hkMemoryAllocator;
 
-// src: Havok (hkResult)
-class hkResult
-{
-public:
-    hkResult() {}
-    hkResult(int value) : m_enum(value) {}
-
-    int m_enum;
-};
 
 struct Element
 {

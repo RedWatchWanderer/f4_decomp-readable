@@ -9,6 +9,11 @@
 #include "BSTArray_inst.h"
 #include "BSFixedString.h"
 #include "Setting.h"
+#include "BSHandleRefObject.h"
+#include "shared/HandleManager.h"
+#include "AIProcess.h"
+#include "shared/TESCondition.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140f59490
 namespace ns_SpectatorPackage_Update {
@@ -17,13 +22,6 @@ extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 extern float fAISpectatorRememberThreatTimer_uValue_str;
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        if ((_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 template <class T> class NiPointer {
 public:
@@ -63,7 +61,6 @@ public:
         NiPointer<BSHandleRefObject> spPointer;
     };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -233,7 +230,6 @@ public:
     bool IsDeleted() const { return ((iFormFlags >> 5) & 1) != 0; }
 };
 
-class AIProcess;
 enum DETECTION_PRIORITY { DETECTION_PRIORITY_3 = 3 };
 class Actor : public TESObjectREFR {
 public:
@@ -438,7 +434,6 @@ public:
         NiPointer<BSHandleRefObject> spPointer;
     };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -572,7 +567,6 @@ void SpectatorPackage::MakeCombatComment(Actor* apActor, bool bflag)
 // @f4 0x140f59dd0
 namespace ns_SpectatorPackage_AddThreatFromActorToCombatTarget {
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
-class HandleManager;
 template<class T> class NiPointer {
 public:
     T* m_pObject;
@@ -673,9 +667,6 @@ struct PackageEventAction
     unsigned int uiUnknown08; // meaning unknown
     BGSTopicSubtypeUnion uiUnknown0C; // meaning unknown
 };
-class TESCondition {
-    class TESConditionItem* uiUnknown00; // meaning unknown
-};
 enum PACKAGE_PROCEDURE_TYPE : int;
 
 class TESPackage : public TESForm
@@ -740,28 +731,8 @@ void SpectatorPackage::AddThreatFromActorToCombatTarget(Actor& aSourceActor)
 
 // @f4 0x140f5a0b0
 namespace ns_SpectatorPackage_RemoveActorAsThreatSourceOrTarget {
-// src: RTTI and the packed reference count used by actor handles
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        const unsigned int count =
-            _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if ((count & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
-// src: RTTI, reference-counting base follows TESForm
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
-// src: PC_PDB_2019 (Actor: its TESObjectREFR base is at 0)
-class Actor : public TESObjectREFR
-{
-};
 
 class NiNode;
 template <class T> class NiPointer;
@@ -909,7 +880,6 @@ public:
 // src: reasoned name (the handle manager's entry table)
 extern BSPointerHandleManagerEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface

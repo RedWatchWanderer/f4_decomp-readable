@@ -172,23 +172,8 @@ void hkbTransformVectorModifier_modify(LocalObject* object)
 namespace ns_hkbTransformVectorModifier_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141ef6560
 
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_finishing;
-};
 
-class hkQuaternionf
-{
-public:
-    float m_vec[4];
-};
 
-class hkVector4f
-{
-public:
-    float m_quad[4];
-};
 
 class hkbNode
 {
@@ -244,25 +229,7 @@ namespace ns_hkbTransformVectorModifier_operator_new {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsSlot);
 extern unsigned int hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter's thread-local slot index
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);   // +0x08
-};
 
-struct hkMemoryRouter
-{
-    static hkMemoryRouter& getInstance()
-    {
-        return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    }
-
-    hkMemoryAllocator& heap() { return *m_heap; }
-
-    char m_stack[0x58];
-    hkMemoryAllocator* m_heap;   // +0x58
-};
 
 // src: PC_PDB_2019, Havok Behavior (hkbTransformVectorModifier.obj)
 class hkbTransformVectorModifier

@@ -10,6 +10,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include <math.h>
+#include "shared/NiQuaternion.h"
 
 // @f4 0x141cfe910
 namespace ns_BSLagBoneController_CopyMembers {
@@ -105,13 +106,6 @@ public:
     int unk44;
 };
 
-struct NiQuaternion
-{
-    float x;
-    float y;
-    float z;
-    float w;
-};
 
 class BSLagBoneController : public NiTimeController
 {

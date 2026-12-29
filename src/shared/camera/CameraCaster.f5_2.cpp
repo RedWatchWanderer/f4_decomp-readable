@@ -12,6 +12,9 @@
 #include "BSPointerHandle.h"
 #include <intrin.h>
 #include "shared/hknpThreadSafetyCheck.h"
+#include "hknpCollisionTypes.h"
+#include "Actor.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140823130
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -129,12 +132,6 @@ struct hknpShapeCastQuery : hknpCollisionQuery {
     setEndPoints(m_ray, start, end, hkSimdFloat32::getConstant<HK_QUADREAL_1>());
   }
 };
-struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {
-  typedef hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> Base;
-  hknpBodyId() {}
-  explicit hknpBodyId(unsigned v) : Base(v) {}
-  static hknpBodyId invalid() { return hknpBodyId(0x7fffffff); }
-};
 struct hknpCollisionResult {
   struct BodyInfo {
     hknpBodyId m_bodyId;
@@ -212,10 +209,6 @@ public:
   char objectHeader[0x10];
   NiAVObject *m_pkSceneObject;
 };
-struct hknpBody {
-  char m_bodyData[0x88];
-  hkUlong m_userData;
-};
 class hknpWorld {
 public:
   char m_header[0x20];
@@ -282,8 +275,6 @@ public:
   char objectData[0xbc];
   float worldBoundRadius;
 };
-class Actor;
-class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 extern const ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;
 extern const float fBS2HkScaleSC_CameraCaster;

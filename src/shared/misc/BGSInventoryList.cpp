@@ -23,6 +23,14 @@
 #include "shared/ReadWriteLock.h"
 #include "shared/SourceStruct.h"
 #include "shared/TableEntry.h"
+#include "BSTArray_inst.h"
+#include "TESForm.h"
+#include "shared/HashEntry.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "shared/BGSChangeFlags.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1401aafd0
 namespace ns_BGSInventoryList_lambda_3763db3e_ctor {
@@ -424,24 +432,7 @@ void BGSInventoryList::AddItem(const BGSInventoryItem& arItem)  // src: PC_PDB_2
 namespace ns_BGSInventoryList_FindItemIndex {
 class TESBoundObject;
 
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the writing thread's id, then the lock count).
-class BSReadWriteLock
-{
-public:
-	void LockForRead();
-	void UnlockRead();
 
-	uint32_t uiWriterThread;
-	volatile uint32_t uiLockCount;
-};
-
-// src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSAutoLockReadLockPolicy>: the read-lock policy of the scoped guard).
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-	static void Lock(T& arLock) { arLock.LockForRead(); }
-	static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
 class ExtraDataList
 {
@@ -458,19 +449,7 @@ public:
 	const T& operator[](uint32_t uiIndex) const { return ((const T*)this->data)[uiIndex]; }
 };
 
-template <class Event> class BSTEventSink;
 
-// src: PC_PDB_2019 (BSTEventSource<Event>, 0x58 bytes: three sink arrays, the lock, the notifying flag).
-template <class Event>
-class BSTEventSource
-{
-public:
-	BSTArray<BSTEventSink<Event>*> Sinks;
-	BSTArray<BSTEventSink<Event>*> PendingRegisters;
-	BSTArray<BSTEventSink<Event>*> PendingUnregisters;
-	BSSpinLock Lock;
-	bool bNotifying;
-};
 
 namespace BGSInventoryListEvent { struct Event; }
 
@@ -739,9 +718,6 @@ namespace ns_BGSInventoryList_EnchantObject {
 class TESBoundObject;
 class EnchantmentItem;
 
-struct BSReadWriteLock {
-    uint8_t data[8];
-};
 
 struct BGSInventoryItem {
     TESBoundObject* target;
@@ -923,7 +899,6 @@ struct ReadLocker
     BSReadWriteLock* lock;
 };
 
-class TESForm;
 
 // src: RTTI
 class BGSInventoryItem
@@ -1003,7 +978,6 @@ void InventoryList::BGSInventoryList_SetItemOwnership(TESBoundObject* item, uint
 // @f4 0x1401acb20
 namespace ns_BGSInventoryList_SaveGame {
 class BGSSaveFormBuffer;
-class TESForm;
 class TESBoundObject;
 
 // src: PC_PDB_2019 0x1401a65e0
@@ -1053,17 +1027,7 @@ public:
 };
 
 // src: modding community
-template <class Event>
-class BSTEventSink;
 
-template <class Event>
-class BSTEventSource {
-    BSSpinLock lock;
-    BSTArray<BSTEventSink<Event>*> sinks;
-    BSTArray<BSTEventSink<Event>*> pendingRegisters;
-    BSTArray<BSTEventSink<Event>*> pendingUnregisters;
-    bool notifying;
-};
 
 namespace BGSInventoryListEvent {
     struct Event; // src: PC_PDB_2019 0x1401acb20
@@ -1100,10 +1064,6 @@ private:
     uint32_t position;
 };
 
-// src: PC_PDB_2019 0x140d09510
-struct BGSChangeFlags {
-    uint32_t bits;
-};
 
 // src: PC_PDB_2019 0x1401acb20 for the header type. Field names follow the change-form record.
 #pragma pack(push, 1)
@@ -1125,12 +1085,6 @@ public:
 };
 
 
-// src: reasoned name for the scoped lock's read operations.
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
 // src: PC_PDB_2019 0x1401acb20 for the class and fields.
 class BGSInventoryList : public BSTEventSource<BGSInventoryListEvent::Event> {
@@ -1172,7 +1126,6 @@ void BGSInventoryList::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 namespace ns_BGSInventoryList_RemoveQuestAlias {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-class TESObjectREFR;
 class BGSRefAlias;
 
 template <uint32_t Bits, uint32_t Gen>
@@ -1184,12 +1137,6 @@ public:
     uint32_t uiHandle;
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() : Handle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) : Handle(arOther) {}
-};
 
 
 struct BSAutoReadLock {
@@ -2621,7 +2568,6 @@ public:
 };
 
 class TESBoundObject;
-class TESObjectREFR;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>
@@ -2768,12 +2714,6 @@ uint32_t ElementArray::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_l
 
 // @f4 0x1401aef50
 namespace ns_BGSInventoryList_ForEach_lambda_338a4e1f {
-// Engine reader/writer lock.
-struct ReadWriteLock
-{
-    uint32_t owningThread;
-    volatile long lockCount;
-};
 
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock) throw();
@@ -3849,7 +3789,6 @@ namespace BSContainer
 }
 
 class TESBoundObject;
-class TESObjectREFR;
 
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -4258,22 +4197,8 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A form.  src: RTTI
-class TESForm;
 
 // A base object that can be placed in the world.  src: RTTI
 class TESBoundObject;
@@ -4441,22 +4366,8 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A form.  src: RTTI
-class TESForm;
 
 // A base object that can be placed in the world.  src: RTTI
 class TESBoundObject;
@@ -4880,11 +4791,6 @@ struct BGSInventoryListEvent_EventSinkPtrArray : BSTArrayHeapAllocator, BSTArray
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<BGSInventoryListEvent::Event>
 struct BGSInventoryListEvent_EventSource {
@@ -5467,12 +5373,6 @@ namespace ns_BGSRefAlias_QDisplayName {
 // Anonymous-namespace hash map lookup: opens with a bucket scan.
 // src: string in the executable (staging neighbours) + verified twin 0x1400dabf0
 
-struct HashEntry
-{
-    unsigned long long key;
-    unsigned long long value;
-    HashEntry* next;
-};
 
 struct HashMap
 {

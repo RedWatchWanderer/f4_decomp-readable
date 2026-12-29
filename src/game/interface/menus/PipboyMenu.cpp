@@ -12,6 +12,8 @@
 #include "BSSimpleList.h"
 #include <intrin.h>
 #include "shared/ManagedObject.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
 
 // @f4 0x140b92f20
 namespace ns_PipboyMenu_lambda_3917b636_operator_call {
@@ -1021,13 +1023,6 @@ class GameMenuBase : public SWFToCodeFunctionHandler
 struct MenuOpenCloseEvent;
 struct IdleInputEvent;
 
-// src: PC_PDB_2019 (event-sink bases)
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 class PipboyMenu : public GameMenuBase,
                    public BSTEventSink<MenuOpenCloseEvent>,
@@ -1270,10 +1265,8 @@ extern "C" void* InterfaceStrings_QTerminalMenu();
 extern "C" void IMenu_SetMenuCanBeVisible(void*, bool);
 extern "C" int atexit(void (*)());
 
-template <class T> class BSTEventSource;
 enum BSEventNotifyControl { kContinue = 0 };
 class MenuOpenCloseEvent { public: BSFixedString MenuName; bool bOpening; };
-template <class T> class BSTEventSource { public: char pad[88]; };
 class PipboyMenu {
 public:
     virtual BSEventNotifyControl ProcessEvent(MenuOpenCloseEvent const& arEvent, BSTEventSource<MenuOpenCloseEvent>*);

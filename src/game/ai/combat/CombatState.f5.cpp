@@ -12,6 +12,11 @@
 #include "TESForm.h"
 #include "AITimeStamp.h"
 #include "shared/CombatEvent.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/HandleManager.h"
+#include "TESObjectREFR.h"
+#include "BSPointerHandle.h"
+#include "shared/CombatEventT.h"
 
 // @f4 0x14108e230
 namespace ns_CombatState_UpdateThreatRatio {
@@ -31,22 +36,7 @@ public:
     ActorValueInfo* pAggression;
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class Actor
 {
@@ -59,7 +49,6 @@ public:
 
 bool Actor_IsPathing(Actor* apActor);
 
-class HandleManager;
 
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
@@ -234,19 +223,7 @@ void CombatState::UpdateThreatRatio()
 
 // @f4 0x14108e4d0
 namespace ns_CombatState_CheckShouldHide {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    unsigned char pad08[0x18];
-};
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    unsigned char pad30[0x90];
-    OBJ_REFR data;   // +0xc0
-};
 
 class Actor : public TESObjectREFR
 {
@@ -281,7 +258,6 @@ public:
 
 float MapRangeClamped(float afValue, float afMinIn, float afMaxIn, float afMinOut, float afMaxOut);
 
-class HandleManager;
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -524,7 +500,6 @@ namespace ns_CombatState_ModifyUnreachableTargetDistance {
 // src: PC_PDB_2019 0x14108e9c0 (function name and parameter names)
 // src: PDB 1.10.155 (class, member, method and parameter names, bases and layouts of the stand-in types)
 
-class HandleManager;
 
 // src: PDB 1.10.155 (the handle class template, its zeroing default constructor, its copy constructor and the bits member)
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
@@ -537,10 +512,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 class Actor;
 
 // src: PDB 1.10.155 (the smart pointer: members, the constructor, the destructor, the assignment from a pointer,
@@ -706,10 +677,6 @@ public:
     AITimeStamp fTimeStamp;
 };
 
-template <class T>
-class CombatEventT : public CombatEvent
-{
-};
 
 // src: PDB 1.10.155 (class, members and the constructor with its parameters; the size, 0x10)
 class CombatUnreachableTargetAddedEvent : public CombatEventT<CombatUnreachableTargetAddedEvent>

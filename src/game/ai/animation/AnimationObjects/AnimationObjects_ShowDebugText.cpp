@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include <intrin.h>
+#include "BSIntrusiveRefCounted.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -112,14 +113,6 @@ public:
     virtual bool ClearText(int, int, DEBUGTEXT_JUSTIFY) = 0;
 };
 
-// src: PDB 1.10.155 (member, IncRef and DecRef)
-struct BSIntrusiveRefCounted
-{
-    unsigned int IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
-
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155 (Acquire and Release with their parameters)
 template <class T>

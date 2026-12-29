@@ -9,10 +9,11 @@
 #include "Workshop_ContextData.h"
 #include "MemoryManager.h"
 #include "Setting.h"
+#include "shared/HandleManager.h"
+#include "BSTEventSource.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-class HandleManager;
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
 {
@@ -85,7 +86,6 @@ namespace Workshop {
         bool Start;
     };
 }
-template<class T> class BSTEventSource;
 template<> class BSTEventSource<Workshop::WorkshopModeEvent> {
 public:
     void Notify(const Workshop::WorkshopModeEvent& arEvent);   // 0x1402478c0

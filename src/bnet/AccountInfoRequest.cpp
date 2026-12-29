@@ -3,12 +3,12 @@
 #include <memory>
 #include <new>
 #include <stdint.h>
+#include "shared/CbBase.h"
 
 // @f4 0x1426604e0
 namespace ns_bnet_AccountInfoRequest_ctor {
 extern const void* bnet_ENDPOINT_9;
 
-struct CbBase {};
 
 void bnet_BaseHttpRequest_AddBNETorBEAMKey(void* request);
 void bnet_BaseHttpRequest_AddFingerprint(void* request);

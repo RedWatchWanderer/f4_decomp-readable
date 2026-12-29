@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <immintrin.h>
+#include "shared/Point3.h"
 
 // @f4 0x142812cc0
 namespace ns_ShadowSceneNode_ComputeAverageLightPos {
@@ -283,9 +284,6 @@ bool BoundLightRadiusTest(const Float4* aBoundCenter, float aBoundRadius, const 
 
 // @f4 0x1428160a0
 namespace ns_ShadowSceneNode_UpdateQueuedObjectLightingT_1 {
-struct Point3 {
-  float x, y, z;
-};
 struct __declspec(align(16)) SceneVector {
   float x, y, z;
   SceneVector(float a, float b, float c) : x(a), y(b), z(c) {}
@@ -446,9 +444,6 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingT_1(FadeNode *geometry, RenderSce
 
 // @f4 0x142816460
 namespace ns_ShadowSceneNode_UpdateQueuedObjectLightingT_0 {
-struct Point3 {
-  float x, y, z;
-};
 struct __declspec(align(16)) SceneVector {
   float x, y, z;
   SceneVector(float a, float b, float c) : x(a), y(b), z(c) {}

@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
+#include "SEX.h"
 
 namespace BSStringPool
 {
@@ -76,11 +77,6 @@ enum DIALOGUE_SUBTYPE
     kSubtype_RefuseOwned = 0x16
 };
 
-enum SEX
-{
-    kSex_Male = 0,
-    kSex_Female = 1
-};
 
 class BGSAnimationSubGraphDataSingleton
 {

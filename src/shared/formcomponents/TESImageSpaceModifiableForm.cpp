@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <string.h>
 #include "shared/PolymorphicObject.h"
+#include "BaseFormComponent.h"
 
 // @f4 0x14015af70
 namespace ns_TESImageSpaceModifiableForm_ctor {
@@ -130,8 +131,7 @@ void TESImageSpaceModifiableForm_InitComponent(Object* obj, Form* form)
 
 // @f4 0x14015b040
 namespace ns_TESImageSpaceModifiableForm_CopyComponent {
-// src: FO4 RTTI identifies BaseFormComponent and TESImageSpaceModifiableForm.
-class BaseFormComponent{public:virtual ~BaseFormComponent();};class TESImageSpaceModifiableForm:public BaseFormComponent{public:void* imageSpace;void CopyComponent(BaseFormComponent*);};void TESImageSpaceModifiableForm::CopyComponent(BaseFormComponent* value){TESImageSpaceModifiableForm* other=dynamic_cast<TESImageSpaceModifiableForm*>(value);if(other)imageSpace=other->imageSpace;}
+class TESImageSpaceModifiableForm:public BaseFormComponent{public:void* imageSpace;void CopyComponent(BaseFormComponent*);};void TESImageSpaceModifiableForm::CopyComponent(BaseFormComponent* value){TESImageSpaceModifiableForm* other=dynamic_cast<TESImageSpaceModifiableForm*>(value);if(other)imageSpace=other->imageSpace;}
 }   // namespace ns_TESImageSpaceModifiableForm_CopyComponent
 
 // @f4 0x14015b090

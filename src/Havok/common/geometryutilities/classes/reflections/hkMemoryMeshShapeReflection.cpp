@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141df0320
 namespace ns_finishLoadedObjecthkMemoryMeshShapeSection {
@@ -55,13 +56,6 @@ namespace ns_getVtablehkMemoryMeshShape {
 // Returns the vtable pointer a freshly constructed memory mesh shape carries in its
 // first word.
 
-class hkFinishLoadedObjectFlag
-{
-public:
-    hkFinishLoadedObjectFlag() : m_finishLoadedObject(0) {}
-
-    int m_finishLoadedObject;
-};
 
 class hkMemoryMeshShape
 {

@@ -465,13 +465,6 @@ extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 class ScrapHeap;
 
-// The allocator of a BSScrapArray.  src: RTTI (BSScrapArrayAllocator)
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* pScrapHeap;
-    void* data;
-    uint32_t capacity;
-};
 
 // A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
 struct Unknown_Functor {
@@ -832,14 +825,6 @@ void BGSRefAlias_ClearExternalQuest(S* self)
 
 // @f4 0x1402ac950
 namespace ns_BSTArray_InitialReserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {

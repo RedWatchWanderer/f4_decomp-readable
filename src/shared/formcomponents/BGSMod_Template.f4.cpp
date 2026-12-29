@@ -11,6 +11,10 @@
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
 #include "BSExtraData.h"
+#include "BaseFormComponent.h"
+#include "TESForm.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
 
 // @f4 0x140050720
 namespace ns_BGSMod_Template_Item_ctor_Data {
@@ -32,7 +36,6 @@ public:
     const char* pString; // 0x00
 };
 
-class BaseFormComponent;
 
 class TESFullName
 {
@@ -468,7 +471,6 @@ namespace ns_BGSMod_Template_Items_CreateInstanceDataForObjectAndExtra {
 
 class BGSKeyword;
 class TESBoundObject;
-class TESForm;
 struct INSTANCE_FILTER;
 class TBO_InstanceData;
 
@@ -490,21 +492,7 @@ struct BSTTuple
 };
 
 
-// src: PDB 1.10.155 (the read lock policy of the scoped lock: its two static calls)
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
-// src: PDB 1.10.155 (the write lock policy of the scoped lock: its two static calls)
-template <class T>
-struct BSAutoLockWriteLockPolicy
-{
-    static void Lock(T& lock) { lock.LockForWrite(); }
-    static void Unlock(T& lock) { lock.UnlockWrite(); }
-};
 
 // src: PDB 1.10.155 (enumeration MEM_CONTEXT, the enumerator used here)
 enum MEM_CONTEXT
@@ -617,12 +605,6 @@ public:
     BSReadWriteLock ExtraRWLock;
 };
 
-// src: PDB 1.10.155 (the size, 0x20)
-class TESForm
-{
-public:
-    uint8_t unknown000[0x20];
-};
 
 // src: PDB 1.10.155 (the base and the size, 0x68)
 class TESBoundObject : public TESForm

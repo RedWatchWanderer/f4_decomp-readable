@@ -5,8 +5,10 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "Actor.h"
+#include "shared/HandleManager.h"
+#include "NiPointer.h"
+#include "BSTArray_inst.h"
 
-class HandleManager;
 template<class T>
 __forceinline T* arr_begin(BSTArray<T, BSTArrayHeapAllocator>& ar) {
     if (!ar.size) return 0;
@@ -19,20 +21,7 @@ __forceinline T* arr_end(BSTArray<T, BSTArrayHeapAllocator>& ar) {
 }
 
 
-template<class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* m_pObject;
-};
 
-template<class T0, class T1> class BSTArray;
 class CombatGroup;
 class CombatBlackboard;
 class CombatTarget

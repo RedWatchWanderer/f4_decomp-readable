@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "Setting.h"
+#include "NiObjectNET.h"
 
 // @f4 0x1428bcdf0
 namespace ns_BSMeshLODTriShape_CreateClone {
@@ -39,12 +40,6 @@ private:
 template<class Storage> struct NiTFlags {
     Storage bits;
     void Set(Storage mask) { bits |= mask; }
-};
-class NiObjectNET : public NiObject {
-public:
-    const char* name;
-    class NiTimeController* controllers;
-    class NiExtraDataContainer* extra;
 };
 class NiAVObject : public NiObjectNET {
 public:

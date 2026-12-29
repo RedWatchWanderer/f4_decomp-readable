@@ -1,6 +1,8 @@
 // Functions of Havok/common/base/system/io/writer/vdbcommand/hkVdbCommandWriter in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141a9df50
 namespace ns_hkVdbCommandWriter_ctor {
@@ -25,52 +27,9 @@ public:
 
 extern hkMemoryAllocator hkContainerDebugAllocator_s_alloc;
 
-struct hkContainerDebugAllocator
-{
-    static hkMemoryAllocator& get() { return hkContainerDebugAllocator_s_alloc; }
-};
 
-template <typename T>
-class hkArrayBase
-{
-public:
-    enum { DONT_DEALLOCATE_FLAG = 0x80000000 };
-    hkArrayBase() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    explicit hkArray(int n)
-    {
-        int size = n;
-        this->m_data = n ? Allocator::get()._bufAlloc<T>(n) : 0;
-        this->m_size = size;
-        this->m_capacityAndFlags = n ? n : hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-    }
-};
-class hkReferencedObject
-{
-public:
-    hkReferencedObject() { m_refAndSize = 0xffff0001; }
-    virtual ~hkReferencedObject();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void deleteThisReferencedObject();
 
-    long m_refAndSize;
-};
-
-class hkStreamWriter : public hkReferencedObject
-{
-public:
-    hkStreamWriter() {}
-    virtual ~hkStreamWriter();
-};
 
 class hkVdbCommandWriter : public hkStreamWriter
 {
@@ -102,17 +61,6 @@ public:
     char m_bool;
 };
 
-class hkStreamWriter {
-public:
-    virtual ~hkStreamWriter() {}
-    virtual void hkUnused0() {}
-    virtual void hkUnused1() {}
-    virtual void hkUnused2() {}
-    virtual void hkUnused4() {}
-    virtual int write(const void* buffer, int length) { (void)buffer; return length; }
-    virtual void hkUnused3() {}
-    int m_refCount;
-};
 
 class hkOArchive {
 public:

@@ -5,6 +5,8 @@
 #include "BSScrapArray.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "NiAVObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140b0b070
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -17,9 +19,7 @@ public:
   virtual ~TBO_InstanceData();
   long refCount;
 };
-class NiAVObject;
 class TESWaterForm;
-template <class T> class NiPointer;
 class TESObject : public TESForm {
 public:
   virtual bool IsBoundAnimObject();

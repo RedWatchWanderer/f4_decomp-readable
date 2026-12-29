@@ -13,6 +13,11 @@
 #include "shared/HashMap.h"
 #include "shared/OwnedRef.h"
 #include "shared/ScatterEntry.h"
+#include "NiAVObject.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "BSTArray_inst.h"
+#include "NiPointer.h"
+#include "shared/NiRefObj.h"
 
 // @f4 0x140738da0
 namespace ns_BSTempEffectWeaponBlood_lambda_b4f61d57_operator_call {
@@ -236,24 +241,7 @@ namespace BSContainer
     };
 }
 
-// src: modding community (NiRefObject)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount()
-    {
-        long lCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lCount == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;   // 08
-};
-
-class NiAVObject;
 
 // src: modding community (NiPointer<T>)
 template <class T>
@@ -282,7 +270,6 @@ public:
     static void ClearAllEffects();
 };
 
-struct BSTScatterTableDefaultKVStorage;
 
 // src: PC_PDB_2019 (BSTScatterTableDefaultHashPolicy<Key>)
 template <class Key>
@@ -626,31 +613,9 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
 
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
-
-// A pointer that holds a reference on its object.  src: RTTI (NiPointer); layout src: reasoned
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return ptr; }
-
-    T* ptr;
-};
 
 // An object in the scene graph.  src: RTTI
-class NiAVObject;
 
 // A blood effect of a weapon.  src: RTTI
 class BSTempEffectWeaponBlood;
@@ -878,11 +843,6 @@ void HashMap::BSTScatterTableBase_KillTable_BSTempEffectWeaponBlood(void (*a_vis
 
 // @f4 0x1407398c0
 namespace ns_BSTScatterTableKernel_SetAt_NiAVObject_NiPointer_BSTempEffectWeaponBlood_NoOpPreviousValueFunctor {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    volatile long refCount;
-};
 
 struct NiPtr {
     NiRefObj* ptr;

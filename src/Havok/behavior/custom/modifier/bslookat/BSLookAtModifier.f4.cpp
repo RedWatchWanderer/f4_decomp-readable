@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "havok_base.h"
 #include <new>
+#include "shared/hkbGeneratorPartitionInfo.h"
 
 // @f4 0x141f6cae0
 namespace ns_BSLookAtModifier_ctor {
@@ -132,7 +133,6 @@ struct BSLookAtModifierBoneData {
 };
 void BSLookAtModifierUtils_GetBoneAngleOffsetFwd(BSLookAtModifierBoneData*,float*,BSLookAtModifierBoneData*,float*,float*);
 void BSLookAtModifierUtils_GetBoneAngleOffsetVert(BSLookAtModifierBoneData*,float*,BSLookAtModifierBoneData*,float*,float*);
-struct hkBool{char value;hkBool& operator=(bool v){value=v;return *this;}operator bool()const{return value!=0;}};
 struct BoneArray{BSLookAtModifierBoneData*data;int size,capacity;};
 class BSLookAtModifier {public:
  virtual void activate(const hkbContext&);
@@ -205,7 +205,6 @@ public:
 };
 
 extern hkArray<hkQsTransformf> &hkaPose_accessUnsyncedPoseLocalSpace(hkaPose *self);
-class hkbGeneratorPartitionInfo;
 class hkbGeneratorOutput {
 public:
   enum StandardTracks {
@@ -399,18 +398,7 @@ void BSLookAtModifier::modify(const hkbContext &context,
 
 // @f4 0x141f6f1c0
 namespace ns_hkArrayBase_BSLookAtModifierBoneData_copyFromArray {
-// Havok's allocator interface.
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-};
 
-// The success flag of a Havok operation.
-struct hkResult {
-    hkResult() {}
-
-    int m_enum;
-};
 
 namespace hkTrait {
 template <int B>

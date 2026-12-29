@@ -10,6 +10,7 @@
 #include "shared/IAIWorldLocation.h"
 #include "shared/ManagedObject.h"
 #include "shared/SavedContext.h"
+#include "shared/BGSAIWorldLocation.h"
 
 // @f4 0x140007240
 namespace ns_BGSAIWorldLocationCell_lambda_3763db3e_ctor {
@@ -591,11 +592,6 @@ void AutoMemContext_dtor(uint32_t* p)
 
 // @f4 0x1400079b0
 namespace ns_BGSAIWorldLocationInteriorCell_dtor {
-class BGSAIWorldLocation : public IAIWorldLocation
-{
-public:
-    virtual ~BGSAIWorldLocation();
-};
 
 // Q14: the game's destructor is the implicit one, which stores no vtable; novtable gives the
 // written-out definition the same behaviour.

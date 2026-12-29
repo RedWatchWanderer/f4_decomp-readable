@@ -2,6 +2,7 @@
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdPlanarGeometry
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1414b56f0
 #pragma push_macro("HK_MASKTOCMP_F")
@@ -25,9 +26,6 @@ __forceinline void convertF32toS32(hkIntVector& out, const hkVector4f& v)
 struct hknpBodyIdBaseDiscriminant;
 struct hknpMotionIdBaseDiscriminant;
 
-struct hknpBodyId : public hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant>
-{
-};
 
 struct hknpMotionId : public hkHandle<hkUint32, 0x7fffffff, hknpMotionIdBaseDiscriminant>
 {
@@ -94,12 +92,6 @@ public:
 
 class hknpCollisionFilter;
 
-class hknpShape
-{
-public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
-    virtual void calcAabb(const hkTransformf& transform, hkAabb& aabbOut) const;
-};
 
 class hknpBody
 {

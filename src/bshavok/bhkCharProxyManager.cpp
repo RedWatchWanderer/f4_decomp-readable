@@ -14,6 +14,12 @@
 #include "shared/ScatterEntry.h"
 #include "shared/ScatterTable.h"
 #include "shared/TableEntry.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/ScatterTableEntry.h"
+#include "shared/HashEntry.h"
+#include "shared/hkTimerCommand.h"
 
 // @f4 0x141dd1f70
 namespace ns_bhkCharProxyManager_RegisterCharProxyController {
@@ -24,10 +30,7 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned __int64 pointer, unsigned int seed);
 }
 
-struct BSTScatterTableDefaultKVStorage;
 template <class Key> struct BSTScatterTableDefaultHashPolicy;
-template <class Key, class Value, class Storage> struct BSTScatterTableEntry;
-template <class Entry> struct BSTScatterTableHeapAllocator;
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned InitialSize>
 struct BSTScatterTableTraits {
@@ -666,12 +669,6 @@ uint32_t BSCRC32_CRC_bhkCharProxyController_BSIntToType(uint64_t* source, uint32
 
 // @f4 0x141dd29c0
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_bhkCharProxyController {
-struct ScatterTableEntry
-{
-    uint64_t key;
-    uint32_t value;
-    ScatterTableEntry* next;
-};
 
 struct ScatterTable
 {
@@ -760,12 +757,6 @@ uint32_t Find_bhkCharProxyController_NiPointer_BSTArray(BSTEventSinkMovementMess
 
 // @f4 0x141dd2b60
 namespace ns_BSTScatterTableKernel_GetAt_bhkCharProxyController_NoOpPreviousValueFunctor {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
 
 struct HashTableHeader
 {
@@ -1301,12 +1292,6 @@ void BSTArray_bhkCharProxyController_BSTArrayHeapAllocator_MoveItems(CharPtrArra
 
 // @f4 0x141dd36b0
 namespace ns_BSTScatterTableKernel_QContainsKey_bhkCharProxyController {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
 
 struct HashTableHeader
 {
@@ -1342,7 +1327,6 @@ bool BSTScatterTableKernel_QContainsKey_bhkCharProxyController(HashTableHeader* 
 namespace ns_BSTScatterTableBase_QContainsKeyImpl_bhkCharProxyController {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
-struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
 
 struct ScatterTable {
     uint32_t pad0;
@@ -1832,10 +1816,6 @@ extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;   // thread flag 
 extern const char str_TtbhkCharProxyManager_CharProxyBeforeWho_2[];              // timer begin tag
 extern const char str_Et[];              // timer end tag
 
-struct hkTimerCommand {
-    const char* m_commandAndMonitor;
-    unsigned int m_time0;
-};
 
 struct hkMonitorStream {
     // Field names follow the Havok monitor stream layout (assumed).

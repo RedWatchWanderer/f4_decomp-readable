@@ -4,6 +4,10 @@
 #include <intrin.h>
 #include <string.h>
 #include <new>
+#include "BSPointerHandle.h"
+#include "TESForm.h"
+#include "shared/HandleManager.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x1407ed030
 namespace ns_BGSStoryEventManager_dtor {
@@ -77,8 +81,6 @@ public:
       : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle>
-class BSPointerHandle : public Handle {};
 
 class BSHandleRefObject {
 public:
@@ -97,19 +99,6 @@ struct FormMethods {
   const char *(*GetFormEditorID)(const void *);
 };
 
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *sourceFiles;
-  unsigned int formFlags;
-  unsigned int formID;
-  unsigned short inGameFormFlags;
-  unsigned char formType;
-  const char *GetFormEditorID() const {
-    return (*reinterpret_cast<const FormMethods *const *>(this))
-        ->GetFormEditorID(this);
-  }
-};
 class BGSKeyword : public TESForm {};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
@@ -145,8 +134,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
@@ -232,10 +219,6 @@ public:
 extern TESForm *BGSStoryEvent_QKeyword(const BGSStoryEvent *self,
                               unsigned auiMemberIndex);
 
-template <class T> class BSTSingletonImplicit {
-public:
-  static T &QInstance();
-};
 
 class BGSStoryEventManager
     : public BSTSingletonImplicit<BGSStoryEventManager> {

@@ -13,6 +13,8 @@
 #include "shared/Pointer.h"
 #include "shared/TableType.h"
 #include "shared/TargetStruct.h"
+#include "shared/HandleManager.h"
+#include "shared/VirtualObject.h"
 
 // @f4 0x14242ff30
 namespace ns_Scaleform_HashSetBase_GetAlt_VectorGlyphShape {
@@ -1671,7 +1673,6 @@ public:
     virtual void unk60(void* block);
 };
 
-class HandleManager;
 extern LocalHandleManager* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Render_Fence_Release(void* object);
@@ -3094,7 +3095,6 @@ public:
     virtual void unk60(void* block);
 };
 
-class HandleManager;
 
 extern HandleManager* Scaleform_Memory_pGlobalHeap;
 
@@ -3123,12 +3123,6 @@ void Scaleform_HashSetBase_Clear_VectorGlyphShape(Table** self)
 
 // @f4 0x142433a40
 namespace ns_Scaleform_HashsetCachedEntry_Clear_VectorGlyphShape {
-struct VirtualObject
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-};
 
 struct ChildObject
 {
@@ -3845,12 +3839,6 @@ unsigned __int64 Scaleform_Render_GlyphCache_FindGlyph(Object* apThis, unsigned 
 
 // @f4 0x142434ba0
 namespace ns_Scaleform_HashsetCachedEntry_Free_VectorGlyphShape {
-struct VirtualObject
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-};
 
 struct ChildObject
 {

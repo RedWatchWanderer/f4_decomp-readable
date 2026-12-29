@@ -29,6 +29,7 @@
 #include <iterator>
 #include "shared/Details.h"
 #include "shared/NonscalarPtrIteratorTag.h"
+#include "shared/Alloc.h"
 
 // @f4 0x142674990
 namespace ns_std_vector_Umove_JsonBuilder {
@@ -2520,11 +2521,6 @@ namespace ns_std_Destroy_range_Fulfillment {
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* handle);
 
-struct Details {
-    ~Details();
-
-    char data[0x250];
-};
 
 struct HandleBuffer {
     ~HandleBuffer()
@@ -2749,11 +2745,6 @@ namespace ns_std_Wrap_alloc_destroy_Fulfillment {
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* handle);
 
-struct Details {
-    ~Details();
-
-    char data[0x250];
-};
 
 struct HandleBuffer {
     ~HandleBuffer()
@@ -2801,11 +2792,6 @@ namespace ns_std_allocator_traits_destroy_Fulfillment {
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* handle);
 
-struct Details {
-    ~Details();
-
-    char data[0x250];
-};
 
 struct HandleBuffer {
     ~HandleBuffer()
@@ -7817,7 +7803,6 @@ struct Elem16
     uint64_t b;
 };
 
-struct Alloc { int unk; };
 
 Elem16* std_Uninit_move_BasicSubString_char(Elem16* first, Elem16* last, Elem16* dest, Alloc& al)
 {

@@ -1,7 +1,7 @@
 #include "f4_common.h"
+#include "TESForm.h"
 typedef uint64_t vfunc_t(...);
 
-class TESForm;
 class TESLeveledList;
 namespace BSScript {
 class IVirtualMachine;

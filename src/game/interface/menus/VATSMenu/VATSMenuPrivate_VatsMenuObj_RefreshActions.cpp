@@ -26,6 +26,7 @@
 #include <memory>
 #include "NiPointer.h"
 #include <DirectXMath.h>
+#include "shared/BGSEquipIndex.h"
 
 extern const __m128 DirectX_g_XMInfinity;   // infinity in every lane
 
@@ -63,7 +64,6 @@ class ActorCause;
 class ActorValueInfo;
 class BGSAnimationSequencer;
 class BGSDialogueBranch;
-class BGSEquipIndex;
 class BGSEquipSlot;
 class BGSLocation;
 class BGSObjectInstance;
@@ -948,16 +948,6 @@ public:
     virtual ~TBO_InstanceData();
 };
 
-// src: PDB 1.10.155 (class, member, the constructor, QIndex, QValid and the members)
-class BGSEquipIndex
-{
-public:
-    BGSEquipIndex(unsigned int auiIndex);
-    unsigned int QIndex() const;
-    bool QValid() const;
-
-    unsigned int uiIndex;  // 00
-};
 
 class TESAmmo;
 

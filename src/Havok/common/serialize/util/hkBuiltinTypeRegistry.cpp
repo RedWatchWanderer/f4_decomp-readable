@@ -13,6 +13,8 @@
 #include "shared/ValueBuffer.h"
 #include "shared/hkObj.h"
 #include "shared/hkStringMapOperations.h"
+#include "havok_base.h"
+#include "shared/hkCachedHashMap.h"
 
 // @f4 0x1415054a0
 namespace ns_hkBuiltinTypeRegistry_addType {
@@ -69,17 +71,7 @@ namespace ns_hkStringMap_hkClass_hkContainerHeapAllocator_ctor {
 
 class hkClass;
 
-struct hkContainerHeapAllocator
-{
-};
 
-// The hash table a string map is built on.
-template <typename OPS, typename ALLOC>
-struct hkCachedHashMap
-{
-public:
-	hkCachedHashMap(OPS a_ops);
-};
 
 template <typename KEY, typename ALLOC>
 class hkStringMap : public hkCachedHashMap<hkStringMapOperations, ALLOC>
@@ -124,7 +116,6 @@ namespace ns_hkDefaultClassNameRegistry_ctor {
 // addr: 0x141505760
 // src: reasoned name -- hkDefaultClassNameRegistry constructor
 
-struct hkStringMapOperations {};
 
 struct hkCachedHashMap {
     void* impl;
@@ -158,9 +149,6 @@ LocalHkDefaultClassNameRegistry* hkDefaultClassNameRegistry_ctor(LocalHkDefaultC
 namespace ns_hkDynamicClassNameRegistry_ctor {
 extern const void* const hkDynamicClassNameRegistry_vftable[];
 
-struct hkContainerHeapAllocator
-{
-};
 
 struct hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator
 {
@@ -841,11 +829,6 @@ template class hkArrayBase<const hkClass*>;
 
 // @f4 0x141505f80
 namespace ns_hkArrayBase_hkClass_pushBack {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -895,13 +878,6 @@ template void hkArrayBase<const hkClass*>::_pushBack(hkMemoryAllocator& alloc, c
 namespace ns_hkArray_hkClass_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x141505fe0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -909,22 +885,6 @@ struct Elem {
     uint64_t f;
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkClass_hkContainerHeapAllocator_clearAndDeallocate
@@ -1024,8 +984,6 @@ void* hkDefaultBuiltinTypeRegistry_getClassNameRegistry()
 
 // @f4 0x1415060e0
 namespace ns_hkDynamicClassNameRegistry_getClasses {
-// Havok 2014.1 hkCachedHashMap.h
-struct hkStringMapOperations {};
 
 template <typename Operations, typename Allocator = hkContainerHeapAllocator>
 class hkCachedHashMap
@@ -1440,8 +1398,6 @@ void* hkStringMap_hkClass_hkContainerHeapAllocator_isValid(void* apArg1, void* a
 
 // @f4 0x1415065a0
 namespace ns_hkDynamicClassNameRegistry_merge_hkStringMap {
-// Havok 2014.1 hkCachedHashMap.h
-struct hkStringMapOperations {};
 
 template <typename Operations, typename Allocator = hkContainerHeapAllocator>
 class hkCachedHashMap
@@ -1745,40 +1701,6 @@ void hkTypeInfoRegistry_registerList(Receiver* receiver, ItemLink* item)
 
 // @f4 0x141506aa0
 namespace ns_hkSingleton_hkTypeInfoRegistry_replaceInstance {
-// src: PC_PDB_2019 0x141506aa0
-class hkReferencedObject
-{
-public:
-    virtual void V0();
-    virtual void V1();
-    virtual void V2();
-    virtual void deleteThisReferencedObject() const; // slot 3
-    void removeReference() const
-    {
-        if (m_memSizeAndFlags != 0)
-        {
-            long updated;
-            for (;;)
-            {
-                long old = m_countAndSize;
-                updated = ((old - 1) ^ old) & 0xFFFF ^ old;
-                if (_InterlockedCompareExchange(&m_countAndSize, updated, old) == old)
-                    break;
-            }
-            if ((unsigned short)updated == 0)
-                deleteThisReferencedObject();
-        }
-    }
-    union
-    {
-        mutable volatile long m_countAndSize;
-        struct
-        {
-            unsigned short m_referenceCount;
-            unsigned short m_memSizeAndFlags;
-        };
-    };
-};
 
 class hkTypeInfoRegistry : public hkReferencedObject
 {
@@ -1806,40 +1728,6 @@ namespace ns_hkSingleton_hkVtableClassRegistry_replaceInstance {
 // Havok/Common/Serialize/Util/hkBuiltinTypeRegistry.cpp: swaps the vtable class registry singleton, dropping
 // the reference the old instance held.
 
-// src: Havok (hkReferencedObject, reduced: 16-bit reference count in the low half of the word at +8, memory size
-// and flags in the high half; a size of 0 marks an object that is never freed)
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void deleteThisReferencedObject() const;   // slot 3
-
-    void removeReference() const
-    {
-        if (m_memSizeAndFlags != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_countAndSize;
-                newValue = ((oldValue - 1) ^ oldValue) & 0xffff ^ oldValue;
-            } while (_InterlockedCompareExchange(&m_countAndSize, newValue, oldValue) != oldValue);
-            if ((short)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union
-    {
-        mutable volatile long m_countAndSize;   // 08
-        struct
-        {
-            short m_referenceCount;             // 08
-            unsigned short m_memSizeAndFlags;   // 0a
-        };
-    };
-};
 
 // src: PC_PDB_2019 (hkSingleton<T>)
 template <class T>

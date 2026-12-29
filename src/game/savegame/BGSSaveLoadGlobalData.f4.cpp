@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include <string.h>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
 
 // @f4 0x140ce50b0
 namespace ns_BGSSaveLoadGlobalData_LoadGlobalData_BGSSaveLoadFile_2 {
@@ -79,7 +80,6 @@ public:
     bool TestBoolFlag(unsigned int auiBit) const { return ((iFormFlags >> auiBit) & 1) != 0; }
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 
 template <class K>
 struct BSTScatterTableDefaultHashPolicy {};

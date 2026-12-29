@@ -3,10 +3,11 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <intrin.h>
+#include "shared/hkbVariableBindingSet.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
 
 // @f4 0x142020300
 namespace ns_hkbCpuUtils_canGenerateOnSpu {
-class hkbVariableBindingSet;
 class hkbNodeInfo;
 class hkbGeneratorSyncInfo;
 class hkbModifier;
@@ -29,13 +30,6 @@ public:
     hkbNodeInfo* m_nodeInfo;
 };
 class hkbModifier : public hkbNode {};
-class hkbGeneratorPartitionInfo {
-public:
-    hkUint32 m_boneMask[8];
-    hkUint32 m_partitionMask;
-    hkInt16 m_numBones;
-    hkInt16 m_numMaxPartitions;
-};
 class hkbGenerator : public hkbNode {
 public:
     hkbGeneratorPartitionInfo m_partitionInfo;

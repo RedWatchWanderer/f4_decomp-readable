@@ -18,6 +18,7 @@
 #include "shared/PointerBlockPool.h"
 #include "shared/PoolBlock.h"
 #include "shared/QueueNode.h"
+#include "shared/ForEachReferenceFunc.h"
 
 // @f4 0x140754f70
 namespace ns_PrecomputedNavmeshInfoPathMap_ctor {
@@ -434,10 +435,6 @@ class TESObjectCELL;
 
 struct FindRoadMarkersFunctor;
 
-template <class F>
-struct ForEachReferenceFunc {
-    const F& rFunc;
-};
 
 class TESWorldSpace {
 public:
@@ -1291,14 +1288,6 @@ uint32_t BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Add_Precompute
 
 // @f4 0x1407562f0
 namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_AddUninitialized_PrecomputedNavmeshInfoPath {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {

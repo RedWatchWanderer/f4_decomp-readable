@@ -2,6 +2,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
 #include "hkPlanarPrelude.h"
+#include "shared/hknpCompressedMeshShapeTreeDataRunData.h"
 extern int hkcdStaticMeshTreeBase_Primitive_g_typeToNumTriangles[4];   // per-type triangle counts (game data)
 
 template<class T0, class T1> struct hkcdStaticMeshTree;
@@ -29,7 +30,6 @@ namespace hkcdStaticTree {
     class DynamicStorage5;
 }
 struct hknpCompressedMeshShapeTreeDataRun;
-struct hknpCompressedMeshShapeTreeDataRunData;
 namespace hkcdStaticTree {
     struct Codec3Axis
     {
@@ -87,10 +87,6 @@ namespace hkcdStaticTree {
         hkAabb m_domain;
     };
 }
-struct hknpCompressedMeshShapeTreeDataRunData
-{
-    unsigned short m_data;
-};
 struct hkcdStaticMeshTreeBase : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>
 {
     struct CodecParameters;

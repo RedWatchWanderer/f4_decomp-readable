@@ -9,6 +9,7 @@
 #include "hkPlanarPrelude.h"
 #include "BSTArray.h"
 #include "shared/BShkNonTransformController.h"
+#include "BSFixedString.h"
 
 // @f4 0x14171c1b0
 namespace ns_BShkVisibilityControllerForceRef {
@@ -20,10 +21,8 @@ void BShkVisibilityControllerForceRef()
 
 // @f4 0x14171c1c0
 namespace ns_AutoRegisterCreator_ctor_BShkVisibilityController {
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class BShkNonTransformController;
 class BShkVisibilityController;
 
 // The interface of a factory that creates objects of type T.  src: RTTI

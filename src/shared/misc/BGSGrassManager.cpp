@@ -30,6 +30,14 @@
 #include "shared/ScatterTableEntry.h"
 #include "shared/SlotBlock.h"
 #include "shared/TableEntry.h"
+#include "MemoryManager.h"
+#include "NiPointer.h"
+#include "shared/VolInt.h"
+#include "shared/Extra.h"
+#include "shared/ResourceId.h"
+#include "shared/RefCountedObject.h"
+#include "shared/HeldObject.h"
+#include "shared/OwnedObject.h"
 
 // @f4 0x14018f7d0
 namespace ns_BGSGrassManager_lambda_3917b636_operator_call {
@@ -180,7 +188,6 @@ extern bool BSMultiStreamInstanceTriShape_bQueuedGroupAttach;
 extern const void *BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void *BSTArrayBase_IAllocatorFunctor_vftable[];
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
-class MemoryManager;
 extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator *);
 extern void BSTArrayBase_ctor(void *);
@@ -620,12 +627,6 @@ void BGSGrassManager::UpdateGrassRadius() {
 
 // @f4 0x140191dc0
 namespace ns_BGSGrassManager_CreateCellGrassDirectory {
-struct ResourceId
-{
-    uint32_t fileHash;
-    uint32_t extension;
-    uint32_t directoryHash;
-};
 
 struct FileNameHash
 {
@@ -809,28 +810,12 @@ bool BGSGrassManager_lambda_ab5d7a4d_helper_func_cdecl(ManagedObject* const& obj
 // @f4 0x1401936c0
 namespace ns_BSResource_REntryCache_Acquire_NiNode_BSModelDB {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-class MemoryManager {
-public:
-  void *Allocate(size_t, unsigned, bool);
-};
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager *, int *);
 void *BSResource_DAP_Allocate(unsigned);
 void BSResource_DAP_Deallocate(void *);
 
-template <class T> struct BSTAtomicValue {
-  T value;
-  unsigned compareExchange(T expected, T desired) {
-    return _InterlockedCompareExchange((long *)&value, desired, expected);
-  }
-  void releaseWriter(T desired) {
-    _mm_mfence();
-    _InterlockedExchange((long *)&value, desired);
-  }
-  void decrement() { _InterlockedDecrement((long *)&value); }
-  void increment() { _InterlockedIncrement((long *)&value); }
-};
 struct BSSafeSleep {
   unsigned attempts;
   BSSafeSleep() : attempts(0) {}
@@ -1026,10 +1011,6 @@ ResourceEntry *Cache::Acquire<void(const ResourceEntry &)>(
 // @f4 0x140193a50
 namespace ns_BSResource_REntryCache_Acquire_lambda_94f3b8e4 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-class MemoryManager {
-public:
-  void *Allocate(size_t, unsigned, bool);
-};
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager *, int *);
@@ -1247,12 +1228,6 @@ ResourceEntry *Cache::Acquire<lambda_94f3b8e40301ab4a3ff1ae6b97e1f822>(
 
 // @f4 0x140193e00
 namespace ns_BSTArray_Add_BSInstanceTriShape {
-// Intrusively reference-counted object (count at +8).
-class RefCountedObject {
-public:
-    virtual ~RefCountedObject();
-    long refCount;
-};
 
 // Smart pointer that adds a reference when built from a raw pointer.
 template <class T>
@@ -1560,8 +1535,6 @@ void BSTScatterTableBase_KillTable_uint64_GrassType_BSTScatterTableHeapAllocator
 
 // @f4 0x1401942f0
 namespace ns_BSTScatterTableBase_KillTable_uint64_GrassType_BSContainer {
-struct HeldObject;
-struct OwnedObject;
 
 // One chained hash-table slot.
 struct HashEntry
@@ -2826,10 +2799,6 @@ Holder &Holder::operator=(Holder &aOther)
 namespace ns_BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2 {
 class NiNode;
 
-template <class T> class NiPointer {
-public:
-    T* m_pObject;
-};
 
 namespace BSModelDB {
     struct DBTraits {};
@@ -3204,7 +3173,6 @@ struct ObjectPointer
     RefCountedObject* object;
 };
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -3358,7 +3326,6 @@ template<class N, class T> class Entry { public: void* m[2]; };
 template<class E> class EntryQueue { public: void* m[3]; void Push(E*); };
 }
 
-template<class N> class NiPointer { public: void* p; };
 
 typedef BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs> ModelEntry;
 typedef BSResource::EntryQueue<ModelEntry> ModelQueue;
@@ -3486,11 +3453,6 @@ public:
 
 class NiNode;
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 namespace BSModelDB {
 struct DBTraits {};
@@ -3613,10 +3575,6 @@ Entry* BSResource_REntryCache_AcquireIfExistImpl_NiNode(void* a_map, const Key* 
 
 // @f4 0x140196130
 namespace ns_BSResource_REntryCache_AcquireReadCtrl_NiNode {
-struct VolInt {
-    volatile long v;
-    explicit VolInt(long x) : v(x) {}
-};
 
 extern "C" {
 extern void (__stdcall *imp_Sleep)(uint32_t ms);
@@ -3885,54 +3843,6 @@ void* Unsigned___int64GrassTypeEntryAllocator::BSTScatterTableHeapAllocator_Allo
 // @f4 0x140196590
 namespace ns_BSGeometry_AttachProperty_NiShadeProperty {
 
-// The engine's counted pointer: a private stand-in. It releases its object through its own Release member.
-// src: PDB 1.10.155 (class name, member names, Acquire, Release and their parameter name)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(NULL) {}
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject)
-    {
-        if (m_pObject)
-        {
-            m_pObject->IncRefCount();
-        }
-    }
-    ~NiPointer() { Release(m_pObject); }
-
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-        {
-            apObject->IncRefCount();
-        }
-        return apObject;
-    }
-    void Release(T* apObject)
-    {
-        if (apObject)
-        {
-            apObject->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOld);
-        }
-        return *this;
-    }
-
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 
 class BSGeometry;
@@ -4045,11 +3955,6 @@ Cursor* BSTObjectArena_Begin_NiNode(Container* container, Cursor* result)
 namespace ns_BSResource_EntryDBBase_CallWaitForEntry_BSModelDB {
 struct Target;
 
-// A pointer-sized value passed by value.
-struct Extra
-{
-    void* pointer;
-};
 void BSResource_EntryDBBaseUtil_WaitForEntry(Target* target, bool flag, uint32_t value, Extra extra);
 
 struct Forwarder

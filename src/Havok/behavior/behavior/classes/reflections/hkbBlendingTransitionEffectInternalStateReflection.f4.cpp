@@ -1,6 +1,7 @@
 // Functions of Havok/behavior/behavior/classes/reflections/hkbBlendingTransitionEffectInternalStateReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "havok_base.h"
 
 // @f4 0x141de06e0
 namespace ns_hkbBlendingTransitionEffectInternalState_scalar_deleting_dtor {
@@ -77,11 +78,6 @@ struct Element
     uint8_t unk00[0x30];
 };
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {

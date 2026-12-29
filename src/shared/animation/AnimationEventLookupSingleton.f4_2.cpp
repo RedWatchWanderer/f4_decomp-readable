@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "BSTEventSink.h"
 
 // @f4 0x14002d460
 namespace ns_BSTGlobalEvent_EventSource_AnimationDataCleanupEvent_ctor {
@@ -16,12 +17,6 @@ namespace BSTGlobalEvent {
 }
 struct AnimationDataCleanupEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();

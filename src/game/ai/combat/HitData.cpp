@@ -19,6 +19,15 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/TESEnchantableForm.h"
+#include "shared/TESObjectWEAP.h"
+#include "NiRefObject.h"
+#include "NiPointer.h"
+#include "BSTArray_inst.h"
+#include "shared/RefCountedObject.h"
+#include "TESObjectREFR.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/Output.h"
+#include "Actor.h"
 
 // @f4 0x140fbdd80
 namespace ns_HitData_lambda_3917b636_operator_call {
@@ -342,7 +351,6 @@ public:
     virtual ~TBOInstanceData() throw() {}
     volatile long refCount;
 };
-class TESObjectWEAP;
 template <class T> class BGSObjectInstanceT {
 public:
     ~BGSObjectInstanceT() throw()
@@ -354,7 +362,6 @@ public:
     void* pObject;
     TBOInstanceData* spInstanceData;
 };
-class BGSEquipIndex { public: uint32_t index; };
 class BSHandleRefObject {
 public:
     virtual ~BSHandleRefObject() throw() {}
@@ -464,38 +471,11 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    long m_uiRefCount;
-};
-
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* pObject) {
-        T* pOld = m_pObject;
-        if (pOld != pObject) {
-            m_pObject = pObject;
-            if (pOld && _InterlockedDecrement(&pOld->m_uiRefCount) == 0) {
-                pOld->DeleteThis();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // Havok-to-game world scale.
 extern __m128 vHk2BSScaleSC_HitData;  // vHk2BSScaleSC
 
-class NiPoint3A : public NiPoint3 {
-public:
-    float fPad;
-};
 
 inline void HkToNi(const hkVector4f& arVector, NiPoint3& arPoint) {
     const __m128 v = _mm_mul_ps(arVector.m_quad, vHk2BSScaleSC_HitData);
@@ -649,9 +629,6 @@ class bhkNPCollisionObject;
 class SpellItem;
 class TESAmmo;
 class VATSCommand;
-class BSTArrayHeapAllocator;
-template <class TArrayElement, class TArrayAllocator>
-class BSTArray;
 template <class TTupleFirst, class TTupleSecond>
 struct BSTTuple;
 namespace BGSTypedFormValuePair
@@ -1010,12 +987,6 @@ void HitData_InitializeHitData_float(Target* target, void* sourceA, void* source
 
 // @f4 0x140fbee30
 namespace ns_HitData_InitializeExplosionData_Explosion {
-// Intrusively reference-counted object (count at +8, deleting destructor in slot 0).
-class RefCountedObject {
-public:
-    virtual ~RefCountedObject();
-    long refCount;
-};
 
 // Object pointer plus a counted owner reference; released by hand.
 struct SharedTarget {
@@ -1098,8 +1069,6 @@ class Actor : public ActorBase, public ActorValueOwner {
 public:
   BSPointerHandle<Actor> GetActorHandle();
 };
-class TESObjectREFR;
-class TESObjectWEAP;
 class TESAmmo;
 class BGSExplosion;
 class BGSObjectInstance {
@@ -1703,12 +1672,6 @@ public:
     ActorValueInfo* avB;            // 0x1d0
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 class EffectSetting
 {
@@ -1979,14 +1942,6 @@ int HitData_lambda_697a13eb_operator_call(void* apArg1)
 
 // @f4 0x140fc2950
 namespace ns_HitData_lambda_a8ec8d4f_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -2087,7 +2042,6 @@ struct Node {
 };
 
 struct Owner {};
-struct Output {};
 
 Node* ExtraDataList_GetInstanceData(Owner* owner);
 void* ExtraDataList_GetEnchantment(Owner* owner);
@@ -2152,7 +2106,6 @@ struct BSTTuple
 };
 
 class ActorValueInfo;
-class TESObjectREFR;
 class SpellItem;
 
 enum { kFormType_DMGT = 0x0C };
@@ -2249,7 +2202,6 @@ void BGSTypedFormValuePair_ForEachPair_lambda_86cde355(void* self, Arr* arr) {
 
 // @f4 0x140fc2d60
 namespace ns_HitData_MultLimbDamage {
-class Actor;
 class BGSBodyPartData;
 
 struct BGSBodyPart

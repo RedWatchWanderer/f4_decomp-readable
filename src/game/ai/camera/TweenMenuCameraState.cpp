@@ -4,21 +4,16 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "shared/TESCamera.h"
+#include "shared/NiQuaternion.h"
+#include "MemoryManager.h"
 
 // @f4 0x141255cf0
 namespace ns_TweenMenuCameraState_ctor {
 
-struct NiQuaternion {
-    float w;
-    float x;
-    float y;
-    float z;
-};
 
 extern NiQuaternion NiQuaternion_IDENTITY; // identity rotation
 extern NiPoint2 NiPoint2_ZERO;     // zero vector
 
-class TESCamera;
 
 class BSIntrusiveRefCounted
 {
@@ -199,7 +194,6 @@ void TweenMenuCameraState_ZoomInAndCloseCamera(char* arg0)
 // @f4 0x141256290
 namespace ns_TweenMenuCameraState_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);

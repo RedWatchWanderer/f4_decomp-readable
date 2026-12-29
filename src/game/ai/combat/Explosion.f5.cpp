@@ -25,6 +25,7 @@
 #include "BSTArray_inst.h"
 #include "BSPointerHandle.h"
 #include "Setting.h"
+#include "shared/BGSPreloadable.h"
 
 // @f4 0x140faa9c0
 #pragma push_macro("BSSIMPLELIST_SPECIAL_MEMBERS")
@@ -564,9 +565,6 @@ class TESEnchantableForm : public BaseFormComponent
     EnchantmentItem *formEnchanting;
     short castingType;
     unsigned short amountOfEnchantment;
-};
-class BGSPreloadable : public BaseFormComponent
-{
 };
 class TESImageSpaceModifiableForm : public BaseFormComponent
 {

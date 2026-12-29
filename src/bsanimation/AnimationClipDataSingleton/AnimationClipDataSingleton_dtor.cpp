@@ -5,6 +5,7 @@
 #include "BSTEventSource.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "shared/SubgraphIdentifier.h"
 struct AnimationDataSetupEvent;
 struct AnimationDataCleanupEvent;
 class AnimationClipDataSingleton;
@@ -35,10 +36,6 @@ inline void FreeAnimationMemory(void* data)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Deallocate(data, false);
 }
-struct SubgraphIdentifier
-{
-    unsigned __int64 ulIdentifier;
-};
 struct LoadedGraphData
 {
     ~LoadedGraphData();

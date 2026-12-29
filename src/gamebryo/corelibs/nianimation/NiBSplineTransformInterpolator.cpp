@@ -8,6 +8,7 @@
 #include <stddef.h>
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "shared/NiQuaternion.h"
 
 // @f4 0x141c393a0
 namespace ns_NiBSplineTransformInterpolator_CopyMembers {
@@ -226,25 +227,7 @@ Created_NiBSplineTransformInterpolator_ctor_NiBSplineData* NiBSplineTransformInt
 
 // @f4 0x141c396a0
 namespace ns_NiBSplineTransformInterpolator_ctor_NiBSplineData {
-class NiPoint3
-{
-public:
-	NiPoint3& operator=(const NiPoint3& pt)
-	{
-		x = pt.x;
-		y = pt.y;
-		z = pt.z;
-		return *this;
-	}
 
-	float x, y, z;
-};
-
-class NiQuaternion
-{
-public:
-	float m_fW, m_fX, m_fY, m_fZ;
-};
 
 extern const NiPoint3 NiQuatTransform_INVALID_TRANSLATE;     // NiQuatTransform::INVALID_TRANSLATE
 extern const NiQuaternion NiQuatTransform_INVALID_ROTATE; // NiQuatTransform::INVALID_ROTATE
@@ -452,11 +435,6 @@ void NiBSplineTransformInterpolator_SetPoseScale(StandInStruct* obj, float value
 namespace ns_NiBSplineTransformInterpolator_SetPoseValue {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class NiQuaternion
-{
-public:
-    float m_fW, m_fX, m_fY, m_fZ;
-};
 
 class NiQuatTransform
 {

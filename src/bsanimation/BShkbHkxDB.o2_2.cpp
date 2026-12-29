@@ -8,6 +8,7 @@
 #include <windows.h>
 #include <new>
 #include "shared/ScatterEntry.h"
+#include "havok_base.h"
 
 // @f4 0x1414ae0b0
 namespace ns_BSTIntrusiveRBTree_Search_BSAnimationDBData {
@@ -305,12 +306,6 @@ namespace ns_hkArrayBase_hkResource_pushBack {
 // it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
 // stand-ins until include/ has them.
 
-// src: Havok 2014.1.0 SDK, Common/Base/Memory/Allocator/hkMemoryAllocator.h
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the plain-data overload)
 struct hkArrayUtil

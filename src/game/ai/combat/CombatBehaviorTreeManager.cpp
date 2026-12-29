@@ -540,10 +540,6 @@ public:
     bool ValidateTree() const;
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-};
 
 class CombatBehaviorTreeManager : public BSTSingletonImplicit<CombatBehaviorTreeManager>
 {
@@ -766,10 +762,6 @@ public:
     bool ValidateTree() const;
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-};
 
 class CombatBehaviorTreeManager : public BSTSingletonImplicit<CombatBehaviorTreeManager>
 {

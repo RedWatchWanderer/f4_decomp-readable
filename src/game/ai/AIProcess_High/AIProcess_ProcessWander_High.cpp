@@ -8,12 +8,13 @@
 #include "BSPointerHandle.h"
 #include <intrin.h>
 #include <math.h>
+#include "TESObjectREFR.h"
+#include "shared/BSPathingActorAttributes.h"
+#include "shared/TESDataHandler.h"
 
-class Actor;
 class BSPathingAvoidNodeArray;
 class TESBoundObject : public TESForm {};
 class TESObjectCELL;
-class TESObjectREFR;
 class TESWorldSpace;
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
@@ -112,14 +113,6 @@ struct BSPathingGoal {
     float fNormalizedSpeedAtGoal;
 };
 
-struct BSPathingActorAttributes {
-    float fRadius;
-    float fHeight;
-    float fFloatHeight;
-    void *spLockData;
-    unsigned uiData;
-    unsigned char ucTraversalFlags;
-};
 
 class __declspec(novtable) BSPathingRequest {
   public:
@@ -170,7 +163,6 @@ template <class T> class BSPathfindingTemporary : public T {
 };
 
 class Pathing;
-class TESDataHandler;
 class PackageLocation;
 class ActorMover;
 

@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1424da5d0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -27,21 +28,6 @@ class NavMeshInfo : public NiRefObject
 {
 };
 
-// A counted pointer to a NiRefObject.
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-        {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>

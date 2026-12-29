@@ -7,6 +7,8 @@
 #include <stdint.h>
 #include <emmintrin.h>
 #include "shared/NiFrustum.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x1428c9200
 namespace ns_BSShadowLight_ctor {
@@ -274,25 +276,6 @@ namespace ns_BSShadowLight_SetShadowMapCount {
 // src: PC_PDB_2019 0x1428c9460 (function name, parameter name)
 // src: PDB 1.10.155 (class, member and method names, layouts)
 
-// src: PDB 1.10.155 (members, virtual slots 0 and 1, DecRefCount); the decremented count in a named local; a private
-// stand-in until include/ has it
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-protected:
-    unsigned int m_uiRefCount;
-};
 
 class BSShaderAccumulator : public NiRefObject
 {
@@ -300,28 +283,6 @@ class BSShaderAccumulator : public NiRefObject
 
 class BSCullingProcess;
 
-// src: PDB 1.10.155 (member, assignment and its parameter): takes a reference to the new object before it lets go of
-// the old one
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        T* previous = m_pObject;
-        if (previous != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: element access, SetSize)
 template <class T, class BlockAllocator>
@@ -401,7 +362,6 @@ public:
   char cameraAndTransform[0x160];
   NiFrustum m_kViewFrustum;
 };
-class NiAVObject : public NiRefObject {};
 class NiAccumulator;
 class NiLight;
 class BSLight : public NiRefObject {
@@ -461,14 +421,6 @@ extern BSGraphics::State BSGraphics_gState;
 extern BSGraphics::RenderTargetManager BSGraphics_gRenderTargetManager;
 template <class T> struct NiRect {
   T m_left, m_right, m_top, m_bottom;
-};
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
 };
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -782,24 +734,6 @@ void BSTArray_BSShadowLight_ShadowMapData_BSTArrayHeapAllocator_dtor(Object* apA
 
 // @f4 0x1428c9cb0
 namespace ns_BSShadowLight_ShadowMapData_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer

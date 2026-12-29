@@ -21,6 +21,13 @@
 #include "shared/PoolBlock.h"
 #include "shared/QueueNode.h"
 #include "BSFixedString.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
+#include "Actor.h"
+#include "BSNonReentrantSpinLock.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
+#include "shared/BSTMessageQueue.h"
 
 // @f4 0x140d4aed0
 namespace ns_BSTArray_AddUninitialized_MainStatus {
@@ -428,11 +435,6 @@ void BSTTupleFloatBSPointerHandleActorBSUntypedPointerHandle215Array::Clear(bool
 
 // @f4 0x140d4b3e0
 namespace ns_BSTArray_Clear_MovementControllerActiveSetDescription_Description {
-struct BSFixedString_dtor_
-{
-	~BSFixedString_dtor_() throw();
-	const char* data;
-};
 
 struct Pair
 {
@@ -1743,7 +1745,6 @@ void EntryArray::BSTArray_SubtitleInfo_BSTArrayHeapAllocator_DestructItems(uint3
 
 // @f4 0x140d4cce0
 namespace ns_BSTArray_DestructItems_BSInputEnableLayer {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
@@ -1935,16 +1936,6 @@ struct BSPackedTaskNode
     BSPackedTask value;      // 08
 };
 
-template <class T>
-class BSTMessageQueue
-{
-public:
-    virtual ~BSTMessageQueue();
-    virtual bool Push(const T& message);
-    virtual bool TryPush(const T& message);
-    virtual bool Pop(T& message);
-    virtual bool TryPop(T& message);
-};
 
 template <class T>
 class BSTCommonMessageQueue : public BSTMessageQueue<T>
@@ -7931,16 +7922,7 @@ enum BSEventNotifyControl {
     BSEventNotify_Stop = 1
 };
 
-template <class T>
-class BSTEventSource;
 
-// Event sink interface.  src: RTTI
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const T& arEvent, BSTEventSource<T>* source) = 0;
-};
 
 // Sent when the player is moved.  src: PC_PDB_2019 (PositionPlayerEvent)
 struct PositionPlayerEvent {
@@ -8041,17 +8023,7 @@ class TESSleepStopEvent;
 class TESWaitStartEvent;
 class TESWaitStopEvent;
 
-template <class T>
-class BSTEventSource
-{
-};
 
-template <class T>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 class BSPathManager
 {
@@ -8223,17 +8195,7 @@ struct TESWaitStopEvent
     bool bInterrupted;
 };
 
-template <class T>
-class BSTEventSource
-{
-};
 
-template <class T>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 class BSPathManager
 {
@@ -8427,7 +8389,6 @@ uint32_t PlayerSleepWaitMovementControllerAdapter_ProcessEvent_TESWaitStartEvent
 
 // @f4 0x140d51c70
 namespace ns_PlayerSleepWaitMovementControllerAdapter_ProcessEvent_TESWaitStopEvent {
-class Actor;
 
 // A handle to a reference: index and age bits.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int INDEX_BITS, int AGE_BITS>
@@ -8451,16 +8412,7 @@ enum BSEventNotifyControl {
     BSEventNotify_Stop = 1
 };
 
-template <class T>
-class BSTEventSource;
 
-// Event sink interface.  src: RTTI
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const T& arEvent, BSTEventSource<T>* source) = 0;
-};
 
 struct TESSleepStartEvent;
 struct TESSleepStopEvent;
@@ -8575,47 +8527,8 @@ namespace ns_BSTCommonMessageQueue_BSPackedTask_Push {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);   // __imp_Sleep 0x142c175b8
 
 
-// 4 bytes, one word: 0 free, 1 taken. Both halves are inline in the game; Lock below is byte for byte the
-// out-of-line copy at 0x140004c90.
-class BSNonReentrantSpinLock {
-public:
-    void Lock() {
-        uint32_t tries = 0;
-        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&word), 1, 0) != 0) {
-            if (tries < 10000) {
-                ++tries;
-                Sleep(0);
-            } else {
-                Sleep(1);
-            }
-        }
-        _mm_mfence();
-    }
-    void Unlock() {
-        _mm_mfence();
-        _InterlockedExchange(reinterpret_cast<long*>(&word), 0);
-    }
 
-    uint32_t word;
-};
 
-// The scoped guard BSAutoLock<T, Policy> and its BSAutoLockDefaultPolicy come from the shared BSSpinLock.h (kit
-// 2026-11-23.3; Q5 refuses private copies). Its reference constructor locks without a test, its pointer constructor
-// locks only a non-null lock, and its destructor unlocks only a non-null lock: the `test reg,reg; je` before every
-// unlock. Construct from the lock object (reference) where the game shows no test before the lock call.
-//
-// The read and write policies over BSReadWriteLock (BSAutoLock*Policy<M>::Lock in the symbols) are ours.
-template <class M>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(M& m) { m.LockForRead(); }
-    static void Unlock(M& m) { m.UnlockRead(); }
-};
-
-template <class M>
-struct BSAutoLockWriteLockPolicy {
-    static void Lock(M& m) { m.LockForWrite(); }
-    static void Unlock(M& m) { m.UnlockWrite(); }
-};
 
 typedef BSAutoLock<BSSpinLock> BSSpinLockGuard;
 typedef BSAutoLock<BSNonReentrantSpinLock> BSNonReentrantSpinLockGuard;
@@ -8642,15 +8555,6 @@ inline void UnlockWord(uint32_t& word) {
 
 struct BSPackedTask;
 
-template <class T>
-class BSTMessageQueue {
-public:
-    virtual ~BSTMessageQueue();
-    virtual bool Push(const T& message) = 0;
-    virtual bool TryPush(const T& message) = 0;
-    virtual bool Pop(T& message) = 0;
-    virtual bool TryPop(T& message) = 0;
-};
 
 template <class T>
 class BSTCommonMessageQueue : public BSTMessageQueue<T> {
@@ -9479,16 +9383,6 @@ struct BSPackedTask
     char pTaskDataA[128];
 };
 
-template <class T>
-class BSTMessageQueue
-{
-public:
-    virtual ~BSTMessageQueue();
-    virtual bool Push(const T& aMessage);
-    virtual bool TryPush(const T& aMessage);
-    virtual bool Pop(T& aMessage);
-    virtual bool TryPop(T& aMessage);
-};
 
 template <class T>
 class BSTCommonMessageQueue : public BSTMessageQueue<T>

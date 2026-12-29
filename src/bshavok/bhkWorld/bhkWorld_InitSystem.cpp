@@ -3,6 +3,7 @@
 #include "havok_base.h"
 #include "BSTArray.h"
 #include <new>
+#include "NiObject.h"
 
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -15,7 +16,6 @@ public:
     uint32_t uiPrevious;
 };
 
-class NiObject;
 
 class NiStream {
 public:
@@ -29,7 +29,6 @@ NiObject* CreateNS_BSClothExtraData_Create();
 
 int BSprintf(const char* apFormat, ...);
 
-class hkMemoryRouter;
 
 class hkMemorySystem {
 public:

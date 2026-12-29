@@ -12,6 +12,7 @@
 #include "BSTSingletonSDM.h"
 #include <intrin.h>
 #include <new>
+#include "shared/BSAutoLockWriteLockPolicy.h"
 
 enum MEM_CONTEXT
 {
@@ -102,12 +103,6 @@ struct PickRefUpdateEvent
     bool ConnectionTypeChange;
 };
 
-template <class T>
-struct BSAutoLockWriteLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForWrite(); }
-    static void Unlock(T& arLock) { arLock.UnlockWrite(); }
-};
 
 template <class T>
 class BSTArrayIterator

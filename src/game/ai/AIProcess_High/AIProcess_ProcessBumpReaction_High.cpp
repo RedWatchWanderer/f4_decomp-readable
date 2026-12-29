@@ -211,7 +211,6 @@ namespace PerkValueEvents {
     struct PerkValueChangedEvent;
 }
 template<class T0, class T1> class BSPointerHandle;
-template<class T0> class BSTEventSink;
 template<class T0> class BSTEventSource;
 template<class T0, int V1> class BSTSmallArray;
 template<class T0, template<class> class T1> class BSTSmartPointer;

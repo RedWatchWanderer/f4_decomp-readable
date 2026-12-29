@@ -2,14 +2,10 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
+#include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
 extern const unsigned BSUntypedPointerHandle_21_5_hNull;
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() throw() {
-        unsigned remaining = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (!(remaining & 0x3ff)) DeleteThis();
-    }
-};
 
 class TESObjectCELL;
 class TESWorldSpace;
@@ -71,7 +67,6 @@ public:
   BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectHandle;
 
 
@@ -82,7 +77,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {

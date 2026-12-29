@@ -4,6 +4,7 @@
 #include <cstdint>
 #include "shared/hkRefObj.h"
 #include "shared/hkbClipTrigger.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141a82270
 namespace ns_hkLoadUtil_ctor_char {
@@ -208,12 +209,6 @@ bool hkLoadUtil_toString(void* apLoader, hkStringBuf& arBuf) {
 
 // @f4 0x141a82850
 namespace ns_hkLoadUtil_toString_hkStringPtr {
-class hkStringPtr
-{
-public:
-    void set(const char* str, int size);
-    const char* m_stringAndFlag;
-};
 
 struct hkArrayTemp
 {

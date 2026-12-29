@@ -5,6 +5,11 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #endif
 #include "hkPlanarPrelude.h"
+#include "shared/hkPtrAndInt.h"
+#include "hkAabb16.h"
+#include "shared/hkDiagonalizedMassProperties.h"
+#include "shared/hkSignal.h"
+#include "shared/hkSlot.h"
 
 extern const unsigned int hknpShapeKeyPath_usedBitsMaskTable[];
 
@@ -16,10 +21,8 @@ namespace hkcdStaticTree {
     template<class T0> class Tree;
 }
 template<class T0> struct hkSignal1;
-template<class T0, class T1, int V2> class hkPtrAndInt;
 template<class T0> class hkRelArray;
 template<class T0> class hkBlockStream;
-struct hkAabb16;
 class hkBlockStreamAllocator;
 namespace hkBlockStreamBase {
     struct Block;
@@ -28,12 +31,9 @@ namespace hkBlockStreamBase {
     class Stream;
 }
 class hkClass;
-struct hkDiagonalizedMassProperties;
 struct hkGeometry;
 class hkRefCountedProperties;
-struct hkSignal;
 struct hkSignal0;
-struct hkSlot;
 struct hkcdFourAabb;
 namespace hkcdGsk {
     struct Cache;
@@ -320,21 +320,6 @@ struct hknpExternMeshShapeData : public hkReferencedObject
     hkcdSimdTree m_simdTree;   // 0x40
     hknpExternMeshShapeBuildContext* m_buildContext;   // 0x58
 };
-template<class T0, class T1, int V2> class hkPtrAndInt
-{
-public:
-    unsigned __int64 m_ptrAndInt;   // 0x0
-};
-struct hkSlot
-{
-    virtual ~hkSlot();
-    hkPtrAndInt<hkSlot,unsigned int,3> m_next;   // 0x8
-    void* m_object;   // 0x10
-};
-struct hkSignal
-{
-    hkPtrAndInt<hkSlot,unsigned int,3> m_slots;   // 0x0
-};
 struct hkSignal0 : public hkSignal
 {
 };
@@ -487,13 +472,6 @@ struct hknpShapeQueryInfo
     hkPadSpu<unsigned int> m_shapeScaleMode;   // 0x38
     hkVector4f m_shapeScale;   // 0x40
     hkVector4f m_shapeScaleOffset;   // 0x50
-};
-struct hkAabb16
-{
-    unsigned short m_min[3];   // 0x0
-    unsigned short m_key;   // 0x6
-    unsigned short m_max[3];   // 0x8
-    unsigned short m_key1;   // 0xe
 };
 struct hknpBodyId : public hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>
 {

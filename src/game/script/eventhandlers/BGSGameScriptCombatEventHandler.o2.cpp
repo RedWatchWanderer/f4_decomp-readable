@@ -11,6 +11,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/ScatterEntry.h"
+#include "shared/HashEntry.h"
 
 // @f4 0x141303580
 namespace ns_BSTHashMapBase_QSize_RadiationDamageRegistrationList {
@@ -864,7 +865,6 @@ void Array::BSTArray_GameScript_MagicEffectApplyFilter_BSTArrayHeapAllocator_Rem
 
 // @f4 0x1413040a0
 namespace ns_BSTHashMapBase_Remove_HitFilterSet {
-struct HashEntry;
 
 struct ScatterTable
 {
@@ -1893,7 +1893,6 @@ bool BSTScatterTableBase_RemoveImpl_BSScript_Object(HashMap* a_map, void** a_key
 
 // @f4 0x141304cc0
 namespace ns_BSTScatterTableBase_RemoveImpl_HitFilterSet {
-struct HashEntry;
 
 struct ScatterTable
 {

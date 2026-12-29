@@ -9,14 +9,6 @@
 
 // @f4 0x141efb750
 namespace ns_hkcdPlanarCsgOperand_dtor {
-class hkMemoryAllocator {
-public:
-    virtual void f00();
-    virtual void f08();
-    virtual void f10();
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 extern "C" char hkContainerHeapAllocator_s_alloc[];
 
@@ -26,39 +18,7 @@ struct hkContainerHeapAllocator {
     }
 };
 
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject {
-public:
-    virtual void vfn08();
-    virtual void vfn10();
-    virtual void deleteThis() const;
-
-    union {
-        long m_refCountAndSize;
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-    };
-
-    __forceinline void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long oldVal;
-            long nextVal;
-            do {
-                oldVal = m_refCountAndSize;
-                nextVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xFFFF);
-            } while (_InterlockedCompareExchange(const_cast<long*>(&m_refCountAndSize), nextVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(nextVal) == 0) {
-                deleteThis();
-            }
-        }
-    }
-};
 
 template <class T>
 struct hkRefPtr {
@@ -295,12 +255,7 @@ struct PolygonIdDiscriminant {};
 namespace hkcdPlanarGeometryPrimitives {
 struct PlaneIdDiscriminant {};
 }
-struct hkContainerHeapAllocator {};
 
-template <typename T, unsigned int N, typename D>
-struct hkHandle {
-    T value;
-};
 
 template <typename T, typename A>
 class hkArray {
@@ -358,11 +313,6 @@ public:
                    hkcdPlanarEntityDebugger* dbg);
 };
 
-class hkReferencedObject {
-public:
-    void** vftable;
-    char reserved[8];
-};
 
 class hkcdConvexCellsTree3D;
 
@@ -1810,9 +1760,6 @@ class hkcdPlanarGeometry
 {
 };
 
-struct hkContainerHeapAllocator
-{
-};
 
 struct hkcdPlanarGeometryPolygonCollection
 {
@@ -1821,20 +1768,7 @@ struct hkcdPlanarGeometryPolygonCollection
     };
 };
 
-template <typename T, unsigned int INVALID, typename DISC>
-struct hkHandle
-{
-    T m_value;
-};
 
-template <typename T, typename ALLOC>
-class hkArray
-{
-public:
-    T* m_data;
-    int32_t m_size;
-    int32_t m_capacity;
-};
 
 struct hkcdPlanarSolid
 {

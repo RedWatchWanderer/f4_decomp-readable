@@ -57,18 +57,6 @@ struct RegionDataHeader
 class TESRegion;
 class TESFile;
 
-class TESRegionData
-{
-public:
-    virtual ~TESRegionData();
-    virtual bool LoadHeader(const RegionDataHeader* header);      // slot 1  src: reasoned name
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
-};
 
 class TESRegionDataSound : public TESRegionData
 {

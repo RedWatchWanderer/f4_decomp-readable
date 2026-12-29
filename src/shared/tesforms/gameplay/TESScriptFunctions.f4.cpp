@@ -23,11 +23,26 @@
 #include "BSHandleRefObject.h"
 #include "BSScrapArray.h"
 #include <stdlib.h>
+#include "ScriptLocals.h"
+#include "SCRIPT_PARAMETER.h"
+#include "NiAVObject.h"
+#include "TESFileContainer.h"
+#include "BaseFormComponent.h"
+#include "Actor.h"
+#include "shared/BGSPackageDataList.h"
+#include "shared/ConditionCheckParams.h"
+#include "shared/HandleManager.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/BSTArrayIterator.h"
+#include "NiPointer.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "NiPoint3A.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1404ef090
 namespace ns_Script_MessageFunction {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
 class TESObjectREFR : public TESForm {
 public:
   bool HasFormFlag(unsigned bit) const { return (iFormFlags >> bit) & 1; }
@@ -501,8 +516,6 @@ void SendInventoryUpdateMessage(const Unknown_Handle& arRef, const TESBoundObjec
 
 extern TESObjectREFR* pPlayer_2;
 
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
 
 // A script.  src: PC_PDB_2019 Script, f4decomp_symbols.json
 class Script {
@@ -585,7 +598,6 @@ class BaseFormComponent;
 class TESFile;
 class BGSSaveFormBuffer;
 class BGSLoadFormBuffer;
-class BSFixedString;
 class BGSLocation;
 class DialogueResponse;
 class ActorCause;
@@ -600,24 +612,11 @@ template <class Key, class Value, class Table> class BSTHashMap;
 template<class T, class Alloc = BSTArrayHeapAllocator>
 class BSTArray : public Alloc, public BSTArrayBase {};
 
-class BSHandleRefObject : public NiRefObject {
-};
 
 template <int IndexBits, int AgeBits> class BSUntypedPointerHandle { public: uint32_t iBits; };
 template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public H {};
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
-template <class Event> class BSTEventSink { public: virtual ~BSTEventSink(); };
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*> pSinksA;
-    BSTArray<BSTEventSink<Event>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;
-    bool bNotifying;
-};
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
 
 struct OBJ_REFR
@@ -872,10 +871,7 @@ namespace ns_Script_DropMeFunction {
 void BSTArrayBase_ctor(void* object);
 void BSTArrayBase_dtor(void* object);
 
-class TESForm;
 class TESBoundObject;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
 class BSTSmallArrayHeapAllocatorCore {
 public:
@@ -972,12 +968,7 @@ bool Script::DropMeFunction(SCRIPT_PARAMETER const* apParameters, char const* ap
 
 // @f4 0x1404f09f0
 namespace ns_Script_ToggleMapMarkersFunction {
-class BSFixedString;
 class Script;
-class ScriptLocals;
-class TESForm;
-class TESObjectREFR;
-struct SCRIPT_PARAMETER;
 extern bool Script_ParseParameters(struct SCRIPT_PARAMETER const *arg0, char const *arg1,
                           unsigned int &arg2, class TESObjectREFR *arg3,
                           class TESObjectREFR *arg4, class Script *arg5,
@@ -1088,10 +1079,7 @@ bool Script::ToggleMapMarkersFunction(const SCRIPT_PARAMETER *apParameters,
 
 // @f4 0x1404f2640
 namespace ns_Script_KillAllActorsFunction {
-class HandleManager;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -1109,29 +1097,7 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
-
-// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20; its own members are not used here)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 // src: RTTI (Actor: its TESObjectREFR base is at 0)
 class Actor : public TESObjectREFR
@@ -1266,10 +1232,7 @@ bool Script::KillAllActorsFunction(const SCRIPT_PARAMETER* apParameters, const c
 
 // @f4 0x1404f2730
 namespace ns_Script_KillAllHostileFunction {
-class HandleManager;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -1287,29 +1250,7 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
-
-// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20; its own members are not used here)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 // src: RTTI (Actor: its TESObjectREFR base is at 0)
 class Actor : public TESObjectREFR
@@ -1460,7 +1401,6 @@ namespace ns_Script_EnableFunction {
 class TESObject;
 class TESObjectREFR;
 class Script;
-class HandleManager;
 
 enum SCRIPT_PARAM_TYPE { SCRIPT_PARAM_TYPE_NONE = 0 };
 enum ENUM_LOD_MULT { LOD_MULT_NONE = 0 };
@@ -1480,51 +1420,8 @@ public:
     void* m_pScriptEffectData;      // 0x20
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    volatile long m_uiRefCount;     // 0x08
-};
 
-// The low 10 bits of the count are the references; the rest belong to the handle.
-class BSHandleRefObject : public NiRefObject {
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
-
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
 class BSUntypedPointerHandle {
@@ -1608,12 +1505,6 @@ public:
     unsigned char cFormType;        // 0x1A
 };
 
-struct NiPoint3A {
-    float x;                        // 0x00
-    float y;                        // 0x04
-    float z;                        // 0x08
-    float w;                        // 0x0C
-};
 
 struct OBJ_REFR {
     NiPoint3A Angle;                // 0x00
@@ -1621,35 +1512,16 @@ struct OBJ_REFR {
     TESObject* pObjectReference;    // 0x20
 };
 
-// The interface bases of a reference; none of them is used here, they only place the fields below.
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 struct BGSInventoryListEvent_Event;
 struct ActorValueChangedEvent;
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 struct BSTSinkArray {
     BSTArrayHeapAllocator allocator;    // 0x00
     BSTArrayBase base;                  // 0x10
 };
 
-template <class Event>
-class BSTEventSource {
-public:
-    BSSpinLock lock;                    // 0x00
-    BSTSinkArray sinks;                 // 0x08
-    BSTSinkArray pendingRegisters;      // 0x20
-    BSTSinkArray pendingUnregisters;    // 0x38
-    bool bNotifying;                    // 0x50
-};
 
 class TESObjectCELL;
 
@@ -1815,7 +1687,6 @@ public:
     char pad00[8];
     unsigned char ucFlags;
 };
-struct SCRIPT_PARAMETER;
 class TESObjectREFR;
 
 class ConsoleLog;
@@ -1885,7 +1756,6 @@ public:
   BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectHandle;
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -2003,7 +1873,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -2047,7 +1916,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
   return spSmartPointerOut.m_pObject != 0;
 }
 
-class HandleManager;
 
 class Script {
 public:
@@ -2103,14 +1971,11 @@ bool Script::DisableFunction(const SCRIPT_PARAMETER *apParameters, const char *a
 
 // @f4 0x1404fab40
 namespace ns_Script_SayToFunction {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
 class TESTopicInfo;
 class BGSSoundOutput;
 class BGSSoundCategory;
 class Actor;
 class DialogueItem;
-template <class T> class BSSimpleList;
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
@@ -2135,7 +2000,6 @@ public:
     }
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -2498,9 +2362,6 @@ bool Script::SayToFunction(const SCRIPT_PARAMETER* apParameters, const char* apC
 namespace ns_Script_ModPCMiscStat {
 // src: PC_PDB_2019 0x1404fb160
 
-struct SCRIPT_PARAMETER;
-class TESObjectREFR;
-class ScriptLocals;
 class ConsoleLog;
 
 class BSFixedString
@@ -2580,13 +2441,6 @@ public:
     long refCount;
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void* formFields[3];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -2601,34 +2455,6 @@ public:
     AIProcess* pCurrentProcess;   // 0x300
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* object)
-    {
-        T* previous = m_pObject;
-        if (previous != object)
-        {
-            if (object)
-                object->IncRefCount();
-            m_pObject = object;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <int INDEX_BITS, int AGE_SHIFT>
 class BSUntypedPointerHandle
@@ -2708,8 +2534,6 @@ public:
 
 extern TESIdleManager* BSTSingletonSDMBase_pinstanceS_TESIdleManager;   // TESIdleManager::pinstance
 
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
 
 class Script
 {
@@ -2733,7 +2557,6 @@ bool Script::PickIdleFunction(SCRIPT_PARAMETER const* apParameters, char const* 
 // @f4 0x1404fea80
 namespace ns_Script_StopWaitingFunction {
 class ScriptLocals;
-struct SCRIPT_PARAMETER;
 class ExtraDataList;
 class TESPackage;
 class Actor;
@@ -2779,7 +2602,6 @@ public:
   BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
   unsigned iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 struct HandleEntry {
@@ -2788,7 +2610,6 @@ struct HandleEntry {
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   typedef T ObjectType;
@@ -2921,13 +2742,10 @@ bool Script::StopWaitingFunction(const SCRIPT_PARAMETER *apParameters, const cha
 
 // @f4 0x140502610
 namespace ns_Script_PlayMagicEffect {
-struct SCRIPT_PARAMETER;
 class Script;
-class ScriptLocals;
 class TESObjectCELL;
 class TESEffectShader;
 class BGSArtObject;
-class NiAVObject;
 
 // stand-in: the visuals that override an effect's own hit shader and art
 struct EffectSettingVisuals {
@@ -3122,8 +2940,6 @@ public:
 };
 
 class TESContainer;
-class Actor;
-class ScriptLocals;
 
 // src: PC_PDB_2019 (TESObjectREFR: form type at 0x1a, pInventoryList at 0xf8)
 class TESObjectREFR
@@ -3142,13 +2958,6 @@ public:
 
 TESContainer* TESObjectREFR_HasContainer(TESObjectREFR* apRef);   // TESObjectREFR::HasContainer
 
-// src: PC_PDB_2019 (SCRIPT_PARAMETER, 16 bytes)
-struct SCRIPT_PARAMETER
-{
-    const char* pParamName;
-    unsigned int eParamType;
-    bool bOptional;
-};
 
 // A heap string.  src: PC_PDB_2019 (BSStringT<char, -1, DynamicMemoryManagementPol>)
 class BSString
@@ -3242,8 +3051,6 @@ bool Script::ShowInventoryFunction(const SCRIPT_PARAMETER* apParameters, const c
 namespace ns_Script_PlaceLeveledActorAtMeFunction {
 #define NIPOINT3_SPECIAL_MEMBERS
 
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
 class TESBoundObject;
 class TESWorldSpace;
 class BGSEncounterZone;
@@ -3261,33 +3068,6 @@ class BSPointerHandle : public Handle
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            if (apObject)
-                apObject->IncRefCount();
-            T* pOld = m_pObject;
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 __declspec(noalias) bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandle<TESObjectREFR>& ahHandle, NiPointer<TESObjectREFR>& aspObject);
 
@@ -3328,16 +3108,6 @@ public:
     T* pObject;
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class TESForm
 {
@@ -3746,8 +3516,6 @@ public:
 };
 
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
 class BSAnimationGraphManager {
 public:
@@ -3873,8 +3641,6 @@ public:
 };
 
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
 class BSAnimationGraphManager {
 public:
@@ -3988,13 +3754,10 @@ struct MemoryContextScope {
 
 class BGSArtObject;
 class ModelReferenceEffect;
-class NiAVObject;
-class ScriptLocals;
 class ShaderReferenceEffect;
 class TESEffectShader;
 class TESObjectCELL;
 class TESObjectREFR;
-struct SCRIPT_PARAMETER;
 
 class TESObjectREFR {
 public:
@@ -4211,89 +3974,16 @@ bool Script::PlayReferenceEffect(const SCRIPT_PARAMETER *apParameters, const cha
 namespace ns_Script_GetGraphVariableIntFunction {
 struct FORM;
 struct FORM_GROUP;
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
 class TESFile;
 class TESFileArray;
-struct TESFileContainer { const TESFileArray* pSourceFiles; }; // member name inferred
-class BaseFormComponent;
 class BGSSaveFormBuffer;
 class BGSLoadFormBuffer;
 class BSFixedString;
 struct BSTDefaultScatterTable;
 template<class K, class V, class Table> class BSTHashMap;
 
-class TESForm
-{
-public:
-    // Unknown virtuals retain their offsets in the primary table.
-    virtual ~TESForm();
-    virtual void UnknownVirtual008();
-    virtual void UnknownVirtual010();
-    virtual void UnknownVirtual018();
-    virtual void UnknownVirtual020();
-    virtual void UnknownVirtual028();
-    virtual void CopyComponent(BaseFormComponent* component);
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual bool Load(TESFile* file);
-    virtual bool LoadPartial(TESFile* file);
-    virtual bool LoadEdit(TESFile* file);
-    virtual TESForm* CreateDuplicateForm(bool createEditorID, BSTHashMap<TESForm*, TESForm*, BSTDefaultScatterTable>* map);
-    virtual bool AddChange(int flags);
-    virtual void UnknownVirtual070();
-    virtual void UnknownVirtual078();
-    virtual bool CheckSaveGame(BGSSaveFormBuffer* buf) const;
-    virtual void SaveGame(BGSSaveFormBuffer* buf);
-    virtual void LoadGame(BGSLoadFormBuffer* buf);
-    virtual void InitLoadGame(BGSLoadFormBuffer* buf);
-    virtual void FinishLoadGame(BGSLoadFormBuffer* buf);
-    virtual void Revert(BGSLoadFormBuffer* buf);
-    virtual void InitItemImpl();
-    virtual void UnknownVirtual0B8();
-    virtual TESFile* GetFile(int index);
-    virtual void UnknownVirtual0C8();
-    virtual void GetFormDetailedString(char* buffer, unsigned int size) const;
-    virtual void UnknownVirtual0D8();
-    virtual void UnknownVirtual0E0();
-    virtual void UnknownVirtual0E8();
-    virtual void UnknownVirtual0F0();
-    virtual void UnknownVirtual0F8();
-    virtual void UnknownVirtual100();
-    virtual bool IsFlagged() const;
-    virtual bool GetObstacle() const;
-    virtual void UnknownVirtual118();
-    virtual void UnknownVirtual120();
-    virtual void UnknownVirtual128();
-    virtual void SetOnLocalMap(bool visible);
-    virtual void UnknownVirtual138();
-    virtual void SetDelete(bool deleted);
-    virtual void SetAltered(bool altered);
-    virtual void UnknownVirtual150();
-    virtual void UnknownVirtual158();
-    virtual void UnknownVirtual160();
-    virtual void UnknownVirtual168();
-    virtual void UnknownVirtual170();
-    virtual void UnknownVirtual178();
-    virtual void UnknownVirtual180();
-    virtual bool IsWater() const;
-    virtual void UnknownVirtual190();
-    virtual void UnknownVirtual198();
-    virtual void UnknownVirtual1A0();
-    virtual const char* GetTextForParsedSubTag(const BSFixedString& tag) const;
-    virtual void Copy(TESForm* src);
-    virtual bool BelongsInGroup(FORM* group, bool a, bool b);
-    virtual void CreateGroupData(FORM*, FORM_GROUP*);
-    virtual unsigned int GetFormEditorIDLength() const;
-    virtual const char* GetFormEditorID() const;
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-};
 class TESQuest;
 class BGSStoryEvent;
-class Actor;
-class BGSPackageDataList;
 namespace BGSMod { namespace Template { class Item; } }
 
 struct ConditionCheckParams {
@@ -4366,9 +4056,6 @@ bool Script::GetGraphVariableIntFunction(const SCRIPT_PARAMETER* apParameters, c
 
 // @f4 0x14050dfb0
 namespace ns_Script_GetGraphVariableFloatFunction {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
-struct ConditionCheckParams;
 
 class TESObjectREFR
 {
@@ -4438,10 +4125,6 @@ public:
     unsigned int formID;
 };
 
-struct ConditionCheckParams
-{
-    void* data[13];
-};
 
 class BSFixedString
 {
@@ -4514,10 +4197,6 @@ bool Script::GetGraphVariableFloatFunction(const SCRIPT_PARAMETER* apParameters,
 
 // @f4 0x14050e6b0
 namespace ns_Script_InterruptCastFunction {
-struct BSReadWriteLock {
-    void LockForRead();
-    void UnlockRead();
-};
 
 // Holds a read lock for the scope.  src: modding community (BSAutoReadLock)
 struct BSAutoReadLock {
@@ -4595,8 +4274,6 @@ public:
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
 
 template <class T>
 class NiPointer
@@ -4629,7 +4306,6 @@ public:
     H kHandle;
 };
 
-class HandleManager;
 
 template <class T, class M = HandleManager>
 class BSPointerHandleManagerInterface
@@ -4707,76 +4383,11 @@ namespace BSContainer {
 }
 
 struct FORM;
-class BaseFormComponent;
 class TESFile;
 class BGSSaveFormBuffer;
 class BGSLoadFormBuffer;
-class BSFixedString;
 template <class Key, class Value, class Table> class BSTHashMap;
 struct BSTDefaultScatterTable;
-class TESForm {
-public:
-    // unidentified TESForm virtuals; only the slot index matters here
-    virtual void UnknownVirtual00();
-    virtual void UnknownVirtual01();
-    virtual void UnknownVirtual02();
-    virtual void UnknownVirtual03();
-    virtual void UnknownVirtual04();
-    virtual void UnknownVirtual05();
-    virtual void CopyComponent(BaseFormComponent* component);
-    virtual void UnknownVirtual07();
-    virtual void ClearData();
-    virtual void UnknownVirtual09();
-    virtual void UnknownVirtual0A();
-    virtual bool LoadEdit(TESFile* file);
-    virtual TESForm* CreateDuplicateForm(bool createEditorID, BSTHashMap<TESForm*, TESForm*, BSTDefaultScatterTable>* map);
-    virtual bool AddChange(int flags);
-    virtual void UnknownVirtual0E();
-    virtual void UnknownVirtual0F();
-    virtual void UnknownVirtual10();
-    virtual void SaveGame(BGSSaveFormBuffer* buf);
-    virtual void LoadGame(BGSLoadFormBuffer* buf);
-    virtual void UnknownVirtual13();
-    virtual void FinishLoadGame(BGSLoadFormBuffer* buf);
-    virtual void UnknownVirtual15();
-    virtual void UnknownVirtual16();
-    virtual void UnknownVirtual17();
-    virtual void UnknownVirtual18();
-    virtual void UnknownVirtual19();
-    virtual void UnknownVirtual1A();
-    virtual void UnknownVirtual1B();
-    virtual void UnknownVirtual1C();
-    virtual void UnknownVirtual1D();
-    virtual void UnknownVirtual1E();
-    virtual void UnknownVirtual1F();
-    virtual void UnknownVirtual20();
-    virtual void UnknownVirtual21();
-    virtual void UnknownVirtual22();
-    virtual void UnknownVirtual23();
-    virtual void UnknownVirtual24();
-    virtual void UnknownVirtual25();
-    virtual void UnknownVirtual26();
-    virtual void UnknownVirtual27();
-    virtual void SetDelete(bool deleted);
-    virtual void SetAltered(bool altered);
-    virtual void UnknownVirtual2A();
-    virtual void UnknownVirtual2B();
-    virtual void UnknownVirtual2C();
-    virtual void UnknownVirtual2D();
-    virtual void UnknownVirtual2E();
-    virtual void UnknownVirtual2F();
-    virtual void UnknownVirtual30();
-    virtual void UnknownVirtual31();
-    virtual void UnknownVirtual32();
-    virtual void UnknownVirtual33();
-    virtual void UnknownVirtual34();
-    virtual const char* GetTextForParsedSubTag(const BSFixedString& tag) const;
-    virtual void Copy(TESForm* src);
-    virtual bool BelongsInGroup(FORM* group, bool a, bool b);
-    virtual void UnknownVirtual38();
-    virtual void UnknownVirtual39();
-    virtual const char* GetFormEditorID() const;   // slot 0x3A (0x1D0)
-};
 
 class TESBoundObject : public TESForm {};
 class BGSEquipSlot : public TESForm {};
@@ -4873,7 +4484,6 @@ BSContainer::ForEachResult BGSInventoryEquipSlots::ForEachEquipSlotIndex(
 // @f4 0x1405147f0
 namespace ns_BGSInventoryItem_ForEachExtraList_DisplayInventoryFunctor {
 class BSFixedString;
-class Actor;
 
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;      // guard of sEmpty
 extern BSFixedString BSFixedString_QEmptyString_empty;     // sEmpty
@@ -4905,7 +4515,6 @@ public:
 };
 
 // A string that keeps its own buffer.
-class DynamicMemoryManagementPol;
 
 template <class Char, int Size, class Policy>
 class BSStringT
@@ -5201,7 +4810,6 @@ struct BGSObjectInstance {
       delete held;
   }
 };
-struct Actor;
 extern bool Actor_CanUseWeapon(Actor *, const BGSObjectInstance &, bool) throw();
 struct BGSInventoryItem;
 struct WornLabels {
@@ -5327,7 +4935,6 @@ namespace BSContainer
     };
 }
 
-class HandleManager;
 class MapMarkerData;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -5346,19 +4953,6 @@ public:
     Handle kHandle;
 };
 
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* apItem) : pItem(apItem) {}
-    BSTArrayIterator(const BSTArrayIterator& arOther) : pItem(arOther.pItem) {}
-    ~BSTArrayIterator() {}
-    bool operator!=(const BSTArrayIterator& arOther) const { return pItem != arOther.pItem; }
-    T& operator*() const { return *pItem; }
-    BSTArrayIterator& operator++() { ++pItem; return *this; }
-
-    T* pItem;
-};
 
 // src: PC_PDB_2019 (BSTArray<T,Allocator>: the allocator first, then the element count)
 template <class T, class Allocator>
@@ -5386,21 +4980,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base owns the virtual functions and the count)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -5429,21 +5008,6 @@ namespace TravelMarkerStateChange
         bool abVisible);
 }
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface

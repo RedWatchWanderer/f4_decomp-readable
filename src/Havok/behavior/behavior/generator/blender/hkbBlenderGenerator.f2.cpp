@@ -90,12 +90,6 @@ void hkbBlenderGenerator::update(const hkbContext& context, float timestep)
 namespace ns_hkbBlenderGenerator_isValid {
 extern const char str_Non_parametric_blend_children_should_hav[];      // non-parametric blend weight message
 
-class hkStringPtr
-{
-public:
-    hkStringPtr& operator=(const char* string);
-    const char* m_stringAndFlag;
-};
 
 class hkbCharacter;
 

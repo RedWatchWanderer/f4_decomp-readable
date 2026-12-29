@@ -14,6 +14,7 @@
 #include "Setting.h"
 #include "shared/IDebugText.h"
 #include "shared/NiColorA.h"
+#include "NiPointer.h"
 
 // @f4 0x14211a5d0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -264,32 +265,6 @@ public:
 	NiNode* m_pkParent;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer& operator=(T* apObject)
-	{
-		if (m_pObject != apObject)
-		{
-			if (apObject)
-				apObject->IncRefCount();
-			if (m_pObject)
-			{
-				T* pOld = m_pObject;
-				m_pObject = apObject;
-				pOld->DecRefCount();
-			}
-			else
-				m_pObject = apObject;
-		}
-		return *this;
-	}
-	operator T*() const { return m_pObject; }
-	T* operator->() const { return m_pObject; }
-
-	T* m_pObject;
-};
 
 struct DebugTextData
 {
@@ -468,10 +443,6 @@ DebugText::~DebugText()
 
 // @f4 0x14211b100
 namespace ns_DebugText_Print {
-class NiColorA {
-public:
-  float r, g, b, a;
-};
 struct DrawText {
   virtual void Destroy();
   virtual void AddRef();
@@ -491,7 +462,6 @@ struct DebugTextData {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) unsigned etMemContextS;
-class MemoryManager;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
 extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 extern bool BSStringT_char_1_DynamicMemoryManagementPol_Set(void *, const char *, size_t);
@@ -800,10 +770,6 @@ public:
     unsigned int m_uiCount;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 struct DebugTextData;
 
@@ -1249,22 +1215,6 @@ public:
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 
 class NiNode : public NiRefObject {};
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  T *m_pObject;
-};
 class NiColorA {
 public:
   NiColorA() : r(0), g(0), b(0), a(0) {}
@@ -1391,23 +1341,7 @@ class NiNode : public NiRefObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
 
-    T* m_pObject;
-};
-
-struct NiColorA
-{
-    float r, g, b, a;
-};
 
 namespace Scaleform { namespace GFx { class DrawText; } }
 

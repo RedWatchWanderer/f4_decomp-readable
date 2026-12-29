@@ -26,6 +26,18 @@
 #include <string.h>
 #include "shared/BSIntToType.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/BSISoundOutputModel.h"
+#include "shared/BSISoundCategory.h"
+#include "NiPointer.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSIAudioEffectChain.h"
+#include "shared/BSTListHeapAllocator.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/Sound.h"
 
 // @f4 0x141ac96b0
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -295,11 +307,6 @@ struct IBSTCreator {
     virtual void Destroy(T* apObject) const = 0;
 };
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 template <class Key, class Creator, int N, template <class> class Singleton>
 class BSTFactoryManager {
@@ -554,8 +561,6 @@ namespace BSResource {
 struct ID;
 }
 
-class NiAVObject;
-class NiPoint3;
 class BSSoundMessage;
 struct RenderCommand;
 
@@ -658,8 +663,6 @@ namespace BSResource {
 struct ID;
 }
 
-class NiAVObject;
-class NiPoint3;
 class BSSoundMessage;
 struct RenderCommand;
 
@@ -753,18 +756,6 @@ namespace ns_BSAudioManager_KillAll {
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-};
 class BSSoundMessage {
 public:
   NiPoint3 position;
@@ -852,8 +843,6 @@ void BSAudioManager::KillAll(bool abWait, unsigned __int64 auiTimeout) {
 
 // @f4 0x141acad90
 namespace ns_BSAudioManager_SetOPMFrequencyOverride {
-class BSISoundOutputModel;
-class NiAVObject;
 
 enum MEM_CONTEXT { kAudioMemory = 0x2E };
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
@@ -1063,7 +1052,6 @@ bool BSAudioManager::IsPaused(unsigned int auiSoundID) const {
 
 // @f4 0x141acb890
 namespace ns_BSAudioManager_CategoryFade {
-class BSISoundCategory;
 
 namespace BSISoundCategoryUtils {
 enum FadeType : unsigned int;
@@ -1357,7 +1345,6 @@ void Target::Fn() {
 
 // @f4 0x141acc0a0
 namespace ns_BSAudioManager_SetFrequency {
-class NiAVObject;
 class BSSoundMessage;
 enum SOUND_MSG { SOUND_MSG_DUMMY };
 
@@ -1415,21 +1402,6 @@ inline void UnlockSpinLock(BSSpinLock* lock) {
     }
 }
 
-// Holds a spin lock for a scope.  src: modding community (BSAutoLock)
-struct BSAutoLock {
-    explicit BSAutoLock(BSSpinLock* lock) : lock(lock) {
-        if (lock) {
-            BSSpinLock_Lock(lock, 0);
-        }
-    }
-    ~BSAutoLock() {
-        if (lock) {
-            UnlockSpinLock(lock);
-        }
-    }
-
-    BSSpinLock* lock;
-};
 
 struct LockGuard {
     __forceinline explicit LockGuard(BSSpinLock* lock) : lock(lock) {
@@ -1473,7 +1445,6 @@ void AudioSystem::BSAudioManager_SetAtListener(uint32_t id, bool flag) {
 
 // @f4 0x141accc40
 namespace ns_BSAudioManager_CloneSound {
-class NiAVObject;
 enum SOUND_MSG {};
 struct RenderCommand {};
 class BSSoundMessage : public RenderCommand {};
@@ -1758,12 +1729,6 @@ struct MemoryContextScope {
   unsigned previous;
   MemoryContextScope() : previous(etMemContextS) { etMemContextS = 0x2f; }
   ~MemoryContextScope() { etMemContextS = previous; }
-};
-class BSTObjectArenaScrapAllocBase {
-  void *scrapHeap;
-
-public:
-  BSTObjectArenaScrapAllocBase();
 };
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 
@@ -2092,7 +2057,6 @@ public:
     virtual void Release(BSGameSound *);
 };
 extern SoundReleaser *tPlatformInstanceS;
-class NiAVObject : public NiRefObject {};
 template <class T> class NiPointer {
 public:
     T *ptr;
@@ -2204,9 +2168,6 @@ struct Callback {
     void *context;
 };
 extern SoundMapTable<Callback> CallBackMap;
-struct BSTArrayIteratorBase {
-    ~BSTArrayIteratorBase() {}
-};
 struct KeyIterator : BSTArrayIteratorBase {
     unsigned *current;
     KeyIterator(unsigned *p) : current(p) {}
@@ -2328,7 +2289,6 @@ template <class T> class NiPointer {
 public:
   T *ptr;
 };
-class BSISoundOutputModel;
 class BSSoundMessage {
 public:
   NiPoint3 position;
@@ -2571,9 +2531,6 @@ public:
     T* m_pObject;
 };
 
-class NiAVObject : public NiRefObject
-{
-};
 
 class BSSoundMessage
 {
@@ -2678,20 +2635,6 @@ BSSoundMessage* BSAudioManager::AcquireMessage(
 
 // @f4 0x141ad2230
 namespace ns_BSAudioManager_StopAudioThread {
-class NiPoint3 {
-public:
-    NiPoint3& operator=(const NiPoint3& point)
-    {
-        x = point.x;
-        y = point.y;
-        z = point.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 extern const NiPoint3 NiPoint3_ZERO;
 extern BSSpinLock MessageSpinLock;
@@ -2706,16 +2649,6 @@ private:
     unsigned int previous;
 };
 
-class NiAVObject;
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : object(nullptr) {}
-    ~NiPointer();
-
-private:
-    T* object;
-};
 
 enum SOUND_MSG { kStopAudioThread = 2 };
 
@@ -2863,9 +2796,6 @@ class BSTSmartPointer
 };
 
 class BSAudioDataSrcBase;
-class BSISoundCategory;
-class BSISoundOutputModel;
-class BSIAudioEffectChain;
 
 class BSGameSound
 {
@@ -2933,9 +2863,6 @@ struct BSTListIterator
     BSTListNode<T>* uiUnknown00;  // meaning unknown
 };
 
-class BSTListHeapAllocator
-{
-};
 
 template <class T, class A>
 class BSTList : public A
@@ -2983,8 +2910,6 @@ template <class K, class V, class T> struct BSTHashMapTraits {};
 template <class K, class V, template <class, class> class Table = BSTDefaultScatterTable>
 class BSTHashMap : public BSTHashMapTraits<K,V,Table<K,V> >, public Table<K,V> {};
 
-template<class T> class NiPointer;
-class NiAVObject;
 class SoundMessageStack;
 class BSSoundInfo;
 class BSMultisound;
@@ -3189,10 +3114,6 @@ protected:
 class BSGameSound;
 class BSMultisound;
 class BSSoundInfo;
-class BSISoundOutputModel;
-class NiAVObject;
-class NiPoint3;
-template <class T> class NiPointer;
 class SoundMessageList;
 class SoundMessageStack;
 namespace BSResource { struct ID; }
@@ -3244,7 +3165,6 @@ template <class K, class V, class T> struct BSTHashMapTraits {};
 template <class K, class V, template <class, class> class Table = BSTDefaultScatterTable>
 class BSTHashMap : public BSTHashMapTraits<K,V,Table<K,V> >, public Table<K,V> {};
 
-template <class T, class A> class BSTArray : public A, public BSTArrayBase {};
 template <class T, unsigned int N> class BSTSmallArray;
 
 template <class T>
@@ -3271,9 +3191,6 @@ struct BSTListIterator
     BSTListNode<T>* pNode;
 };
 
-class BSTListHeapAllocator
-{
-};
 
 template <class T, class A>
 class BSTList : public A
@@ -3443,17 +3360,11 @@ public:
     char pad00[0x20];
 };
 
-// src: PC_PDB_2019 (scatter-table trait types)
-struct BSTScatterTableDefaultKVStorage {};
 
 template <class K>
 struct BSTScatterTableDefaultHashPolicy {};
 
-template <class K, class V, class KVStorage>
-struct BSTScatterTableEntry {};
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator {};
 
 template <class K, class V, class KVStorage, class HashPolicy, class Allocator, unsigned int GrowSize>
 struct BSTScatterTableTraits {
@@ -3657,12 +3568,6 @@ void BSAudioManager::GetForwardingList(unsigned int auiSoundID, BSScrapArray<uns
 
 // @f4 0x141ad3330
 namespace ns_BSAudioManager_UpdateMultisounds {
-class BSTObjectArenaScrapAllocBase {
-  void *scrapHeap;
-
-public:
-  BSTObjectArenaScrapAllocBase() throw();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 
 template <class T, class Alloc, unsigned N>
@@ -3773,8 +3678,6 @@ public:
     uint32_t uiSaved;
 };
 
-class NiAVObject;
-class NiPoint3;
 
 // src: PC_PDB_2019 (BSAudio stream the sound streams from; only what this function touches)
 class BSAudioStreamSource
@@ -3923,7 +3826,6 @@ struct BSAutoLock {
 extern NiPoint3 NiPoint3_ZERO;
 extern BSSpinLock MessageSpinLock;
 
-struct Sound;
 struct SoundList;
 void BSGameSound_OpenResult(Sound* sound, uint64_t flags);
 void* BSAudioManager_AcquireMessage(struct AudioManager* manager, uint32_t type, uint64_t a, uint64_t b, Sound* sound, uint64_t c, const NiPoint3* position);
@@ -4026,9 +3928,6 @@ public:
     Entry* entries;
 };
 
-class BSISoundCategory;
-class BSISoundOutputModel;
-class BSIAudioEffectChain;
 
 class BSGameSound {
 public:
@@ -4173,7 +4072,6 @@ namespace BSContainer
     };
 }
 
-class BSISoundCategory;
 class NiAVObject;
 
 // src: PDB 1.10.155 (member, the constructors, the destructor, the conversion, the dereference and getPtr)
@@ -4773,10 +4671,6 @@ public:
     }
 };
 
-struct BSIntrusiveRefCounted
-{
-    long uiRefCount;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -5001,46 +4895,6 @@ BSSoundInfo* FreeSoundInfoStack::Pop(){
 
 // @f4 0x142bfcbf0
 namespace ns_atexit_NullMessageC {
-// Reference-counted pointer to a NiRefObject-derived object.
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& arOther) : m_pObject(arOther.m_pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    // Q14: the object is read into a local before the test. With the member tested directly, the release of
-    // a pointer that is already empty is dropped before the registers are assigned, and the function loses
-    // the rbx save and the second test of the old object that the game has.
-    ~NiPointer()
-    {
-        T* pObject = m_pObject;
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            m_pObject = apObject;
-            if (apObject)
-                apObject->IncRefCount();
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;   // 0x0
-};
 
 class NiObjectGarbage
 {

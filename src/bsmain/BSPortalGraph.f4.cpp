@@ -10,6 +10,7 @@
 #include <type_traits>
 #include "BSSpinLock.h"
 #include "BSNonReentrantSpinLock.h"
+#include "NiAVObject.h"
 
 // @f4 0x141cbbce0
 namespace ns_BSPortalGraphEntry_ctor {
@@ -208,9 +209,6 @@ public:
     long m_uiRefCount;
 };
 
-class NiAVObject : public NiObject
-{
-};
 
 class NiNode : public NiAVObject
 {
@@ -220,26 +218,6 @@ class BSMultiBoundRoom;
 class BSOcclusionShape;
 class BSPortal;
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    NiPointer& operator=(T* pObject)
-    {
-        if (m_pObject != pObject)
-        {
-            T* pOld = m_pObject;
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 template <class T>
 class NiTPointerList
@@ -388,9 +366,6 @@ struct BSAutoLockDefaultPolicy<BSNonReentrantSpinLock>
     }
 };
 
-class NiAVObject : public NiRefObject
-{
-};
 
 // src: PC_PDB_2019 (BSPortalGraph: the always-render children queued for attaching at 0x78 and for detaching at 0x90)
 class BSPortalGraph
@@ -439,90 +414,11 @@ void BSPortalGraph::ProcessQueue()
 
 // @f4 0x141cbd340
 namespace ns_BSPortalGraph_DetachSafeQAlwaysRenderChild {
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  long refCount;
-  void DecRefCount() throw() {
-    unsigned int uiNewCount = _InterlockedDecrement(&refCount);
-    if (uiNewCount == 0)
-      DeleteThis();
-  }
-};
-class NiObject : public NiRefObject {
-public:
-  virtual void Unk02();
-  virtual void Unk03();
-  virtual void Unk04();
-  virtual void Unk05();
-  virtual void Unk06();
-  virtual void Unk07();
-  virtual void Unk08();
-  virtual void Unk09();
-  virtual void Unk0A();
-  virtual void Unk0B();
-  virtual void Unk0C();
-  virtual void Unk0D();
-  virtual void Unk0E();
-  virtual void Unk0F();
-  virtual void Unk10();
-  virtual void Unk11();
-  virtual void Unk12();
-  virtual void Unk13();
-  virtual void Unk14();
-  virtual void Unk15();
-  virtual void Unk16();
-  virtual void Unk17();
-  virtual void Unk18();
-  virtual void Unk19();
-  virtual void Unk1A();
-  virtual void Unk1B();
-  virtual void Unk1C();
-  virtual void Unk1D();
-  virtual void Unk1E();
-  virtual void Unk1F();
-  virtual void Unk20();
-  virtual void Unk21();
-  virtual void Unk22();
-  virtual void Unk23();
-  virtual void Unk24();
-  virtual void Unk25();
-  virtual void Unk26();
-  virtual void Unk27();
-  virtual void Unk28();
-  virtual void Unk29();
-  virtual void Unk2A();
-  virtual void Unk2B();
-  virtual void Unk2C();
-};
-class NiAVObject : public NiObject {
-public:
-  virtual void SetAppCulled(bool abAppCulled);
-};
 class NiNode;
 class BSOcclusionShape;
 class BSPortal;
 class BSMultiBoundRoom;
 
-template <class T> class NiPointer {
-public:
-  T *ptr;
-  NiPointer(T *p) throw() : ptr(p) {
-    if (ptr)
-      _InterlockedIncrement(&ptr->refCount);
-  }
-  NiPointer(const NiPointer &rhs) throw() : ptr(rhs.ptr) {
-    if (ptr)
-      _InterlockedIncrement(&ptr->refCount);
-  }
-  ~NiPointer() throw() {
-    if (ptr)
-      ptr->DecRefCount();
-  }
-  operator T *() const throw() { return ptr; }
-  T *operator->() const throw() { return ptr; }
-};
 
 template <class T> struct NiTPointerList {
   void *vtable;

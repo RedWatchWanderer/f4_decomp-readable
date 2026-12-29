@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include "shared/IFormFactory.h"
+#include "shared/ScrapBuffer.h"
 
 // @f4 0x1404bc6f0
 namespace ns_BGSReverbParameters_lambda_b4f61d57_operator_call {
@@ -173,13 +174,6 @@ public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
 
-struct ScrapBuffer
-{
-    void MemoryManager_AutoScrapBuffer_ctor_uint64(uint32_t size, uint32_t alignment);       // constructor: allocates the buffer
-    void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
-
-    char* m_data;
-};
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
@@ -508,15 +502,6 @@ namespace ns_BGSReverbParameters_DoGetDecayTime {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-// Private stand-ins until include/ has the types.
-// src: RTTI (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned char unknown008[0x18];
-};
 
 // src: CommonLibF4 FormComponents.h (slots 00-0A)
 class BSIReverbType
@@ -563,15 +548,6 @@ namespace ns_BGSReverbParameters_DoGetDecayHFRatio {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-// Private stand-ins until include/ has the types.
-// src: RTTI (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned char unknown008[0x18];
-};
 
 // src: CommonLibF4 FormComponents.h (slots 00-0A)
 class BSIReverbType
@@ -633,15 +609,6 @@ namespace ns_BGSReverbParameters_DoGetReflectionDelay {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-// Private stand-ins until include/ has the types.
-// src: RTTI (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned char unknown008[0x18];
-};
 
 // src: CommonLibF4 FormComponents.h (slots 00-0A)
 class BSIReverbType
@@ -704,15 +671,6 @@ namespace ns_BGSReverbParameters_DoGetReverbDelay {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-// Private stand-ins until include/ has the types.
-// src: RTTI (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned char unknown008[0x18];
-};
 
 // src: CommonLibF4 FormComponents.h (slots 00-0A)
 class BSIReverbType
@@ -759,15 +717,6 @@ namespace ns_BGSReverbParameters_DoGetDiffusion {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-// Private stand-ins until include/ has the types.
-// src: RTTI (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned char unknown008[0x18];
-};
 
 // src: CommonLibF4 FormComponents.h (slots 00-0A)
 class BSIReverbType
@@ -814,15 +763,6 @@ namespace ns_BGSReverbParameters_DoGetDensity {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-// Private stand-ins until include/ has the types.
-// src: RTTI (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned char unknown008[0x18];
-};
 
 // src: CommonLibF4 FormComponents.h (slots 00-0A)
 class BSIReverbType
@@ -869,15 +809,6 @@ namespace ns_BGSReverbParameters_DoGetHFReference {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-// Private stand-ins until include/ has the types.
-// src: RTTI (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned char unknown008[0x18];
-};
 
 // src: CommonLibF4 FormComponents.h (slots 00-0A)
 class BSIReverbType

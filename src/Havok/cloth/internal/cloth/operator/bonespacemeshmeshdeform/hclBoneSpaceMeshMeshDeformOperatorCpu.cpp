@@ -6,6 +6,7 @@
 #include "havok_base.h"
 #include "shared/MethodIGNORE.h"
 #include "shared/MethodINVERT.h"
+#include "shared/hclOperator.h"
 
 // @f4 0x141f7eec0
 namespace ns_hclBoneSpaceMeshMeshDeformOperator_ctor_hclOperatorType {
@@ -288,18 +289,8 @@ public:
     uint32_t m_currentShadowIndex;
 };
 
-class hclOperator
-{
-public:
-    void* m_vtable;
-    uint64_t m_unk08;
-    uint64_t m_unk10;
-    uint64_t m_unk18;
-};
 
 struct MethodAPPLY;
-struct MethodIGNORE;
-struct MethodINVERT;
 
 class hclBoneSpaceMeshMeshDeformOperator : public hclOperator
 {
@@ -601,21 +592,7 @@ public:
 	hkUint32 m_currentShadowIndex;
 };
 
-class hclOperator : public hkReferencedObject
-{
-public:
-	const char* m_name;
-	hkUint32 m_operatorID;
-	hkUint32 m_type;
-};
 
-struct MethodIGNORE
-{
-	static __forceinline void scaleNormal(hkVector4f& normal)
-	{
-		normal.normalize<3, HK_ACC_12_BIT, HK_SQRT_SET_ZERO>();
-	}
-};
 
 struct MethodAPPLY
 {
@@ -624,15 +601,6 @@ struct MethodAPPLY
 	}
 };
 
-struct MethodINVERT
-{
-	static __forceinline void scaleNormal(hkVector4f& normal)
-	{
-		hkSimdReal invLengthSquared;
-		invLengthSquared.setReciprocal<HK_ACC_12_BIT, HK_DIV_IGNORE>(normal.lengthSquared<3>());
-		normal.mul(invLengthSquared);
-	}
-};
 
 template <typename METHOD>
 __forceinline void __calculateTriangleTransform(const hkVector4f& v0, const hkVector4f& v1, const hkVector4f& v2, hkMatrix4f& triangleTransform)
@@ -776,11 +744,6 @@ class hclBuffer : public hkReferencedObject {
     hclVectorBuffer m_positions;
     hclTriangleBuffer m_triangles;
 };
-class hclOperator : public hkReferencedObject {
-  public:
-    const char *m_name;
-    unsigned m_type;
-};
 class hclBoneSpaceMeshMeshDeformOperator : public hclOperator {
     unsigned m_inputBufferIdx, m_outputBufferIdx, m_scaleNormalBehaviour;
     hkArray<unsigned short> m_inputTrianglesSubset;
@@ -878,11 +841,6 @@ class hclBuffer : public hkReferencedObject {
   public:
     hclVectorBuffer m_positions;
     hclTriangleBuffer m_triangles;
-};
-class hclOperator : public hkReferencedObject {
-  public:
-    const char *m_name;
-    unsigned m_type;
 };
 class hclBoneSpaceMeshMeshDeformOperator : public hclOperator {
     unsigned m_inputBufferIdx, m_outputBufferIdx, m_scaleNormalBehaviour;

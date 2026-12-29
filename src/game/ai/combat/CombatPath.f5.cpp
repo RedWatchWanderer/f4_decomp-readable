@@ -7,6 +7,8 @@
 #include <float.h>
 #include <math.h>
 #include "shared/CombatEvent.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "BSPathingLocation.h"
 
 // @f4 0x1411db230
 namespace ns_CombatPath_GetSpeedName {
@@ -14,14 +16,12 @@ namespace ns_CombatPath_GetSpeedName {
 // src: PDB 1.10.155 (class, struct, member, method, parameter, local and enumeration names, bases, layouts,
 // virtual slots and template arguments of the stand-in types; untouched ranges are gaps named by their offset)
 
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 class CombatObjectSaveLoadManager;
 class CombatPath;
 class CombatPathController;
 class CombatPathingRequest;
 class HandleManager;
-class BSPathingLocation;
 class BSPathingRequest;
 class NiPoint3;
 class CombatController;

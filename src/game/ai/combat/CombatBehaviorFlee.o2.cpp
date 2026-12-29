@@ -26,6 +26,11 @@
 #include "shared/FixedString.h"
 #include "shared/KeyObject.h"
 #include "shared/Member20_Object.h"
+#include "shared/CombatBehaviorStack.h"
+#include "BSPointerHandle.h"
+#include "Actor.h"
+#include "shared/Visitor.h"
+#include "shared/CombatPathingSearchPolicyStandard.h"
 
 // @f4 0x14114b540
 namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee {
@@ -34,9 +39,6 @@ extern uint32_t CombatObjectBase_GenerateClassType(const char* name);
 extern uint32_t CombatPathDestinationNone_GetClassType_local_static_guard;
 extern uint32_t CombatPathDestinationNone_GetClassType_uiclassType;
 
-struct CombatPathDestinationNone {
-    uint32_t unk00;
-};
 
 struct CombatPathWithNoDestination {
     void* vtable;
@@ -976,7 +978,6 @@ namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextHide_LoadG
 // src: PC_PDB_2019 0x14114c2b0
 
 struct SingletonArray { unsigned char pad00[0x18]; unsigned int size; };
-struct CombatBehaviorStack { void* pBuffer; unsigned int uiBufferSize; unsigned int uiSize; };
 struct ObjectPtr { void* pThread; unsigned long long uiPosition; };
 struct CombatBehaviorThread {
     CombatBehaviorStack Stack;
@@ -1123,13 +1124,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFaceAngle_LoadGame(void*, Ar
 
 // @f4 0x14114c490
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlee_LoadGame {
-// src: PDB 1.10.155
-struct CombatBehaviorStack
-{
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize;
-    unsigned int uiSize;
-};
 
 // src: PDB 1.10.155
 struct CombatBehaviorThread
@@ -1499,15 +1493,7 @@ public:
     uint32_t m_handle;
 };
 
-// src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
 
-class Actor;
 
 class BGSLoadGameBuffer
 {
@@ -1780,15 +1766,7 @@ public:
     uint32_t m_handle;
 };
 
-// src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
 
-class Actor;
 
 class BGSLoadGameBuffer
 {
@@ -2048,15 +2026,7 @@ public:
     uint32_t m_handle;
 };
 
-// src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
 
-class Actor;
 
 class BGSLoadGameBuffer
 {
@@ -2314,15 +2284,7 @@ public:
     uint32_t m_handle;
 };
 
-// src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
 
-class Actor;
 
 class BGSLoadGameBuffer
 {
@@ -3297,7 +3259,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFleeToAlly_SaveGame(void* ow
 // @f4 0x14114d5b0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFleeToCover_SaveGame {
 struct Item;
-struct Visitor;
 
 void CombatObjectT_Save_CombatObject(Visitor* visitor, Item* item); // visits one item
 
@@ -3949,16 +3910,7 @@ public:
     bool GetGoalLocation(NiPoint3&) { return false; }
 };
 
-class CombatPathingSearchPolicyStandard {
-public:
-    uint8_t unk00[0x20];
-};
 
-template <class BasePolicy>
-class CombatPathingSearchPolicyTunnel {
-public:
-    uint8_t unk00[0x20];
-};
 
 template <class GoalPolicy, class SearchPolicy>
 class CombatNavmeshSearchT : public CombatNavmeshSearch, public GoalPolicy, public SearchPolicy {

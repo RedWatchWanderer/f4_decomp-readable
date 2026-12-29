@@ -14,6 +14,8 @@
 #include "shared/BlockTree.h"
 #include "shared/FixedString.h"
 #include "shared/TreeBlock.h"
+#include "BSFixedString.h"
+#include "shared/StringHandle.h"
 
 // @f4 0x1426eee40
 namespace ns_BSScript_Variable_SetToNone {
@@ -44,14 +46,6 @@ public:
     T* pObject;
 };
 
-// src: modding community (BSFixedString)
-class BSFixedString
-{
-public:
-    static const BSFixedString& QEmptyString();
-
-    void* pData;
-};
 
 namespace BSScript
 {
@@ -1212,9 +1206,6 @@ void BSScript_ErrorLogger_PostError_std_function_void_cdecl_BSFixedString(void* 
 
 // @f4 0x1426f1a70
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_312354d4 {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -1309,9 +1300,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_312354d4(Target* target, 
 
 // @f4 0x1426f1af0
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_37f85511 {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -1406,9 +1394,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_37f85511(Target* target, 
 
 // @f4 0x1426f1b70
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_4db643e3 {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -1503,9 +1488,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_4db643e3(Target* target, 
 
 // @f4 0x1426f1bf0
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_659ba9f0 {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -1600,9 +1582,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_659ba9f0(Target* target, 
 
 // @f4 0x1426f1c70
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_e0c11438 {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;

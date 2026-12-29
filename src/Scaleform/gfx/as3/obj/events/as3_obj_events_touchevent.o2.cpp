@@ -8,6 +8,11 @@
 #include "shared/RCntPtr.h"
 #include "shared/ScaleformHeap.h"
 #include "shared/TableType.h"
+#include "shared/RefCounted.h"
+#include "shared/HandleManager.h"
+#include "shared/ASStringManager.h"
+#include "shared/ASStringNode.h"
+#include "shared/Container.h"
 
 // @f4 0x14221be60
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_NetStatusEvent_scalar_deleting_dtor {
@@ -2591,7 +2596,6 @@ void Scaleform_ArrayStaticBuff_Clear(Container* container)
 // @f4 0x14221ddb0
 namespace ns_Scaleform_HashSetBase_Clear_fl_events {
 struct Manager;
-struct RefCounted;
 
 class MemoryManager {
 public:
@@ -2610,7 +2614,6 @@ public:
     virtual void unk60(void* block);
 };
 
-class HandleManager;
 
 extern Manager* Scaleform_Memory_pGlobalHeap;
 
@@ -15415,8 +15418,6 @@ void GestureEvent::phaseGet(ASString& result)
 
 // @f4 0x142228420
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_phaseSet {
-struct ASStringManager { char unk00[0x68]; char emptyNode[1]; };
-struct ASStringNode { const char* pData; ASStringManager* pManager; };
 struct ASString { ASStringNode* pNode; };
 class GestureEvent
 {
@@ -15811,7 +15812,6 @@ void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_relatedObjectSet(Binding* 
 
 // @f4 0x142228750
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_removeEventListener {
-struct Container;
 
 struct Context;
 struct Element;

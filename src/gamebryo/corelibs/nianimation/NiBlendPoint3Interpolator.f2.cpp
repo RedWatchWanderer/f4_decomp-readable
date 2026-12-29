@@ -1,5 +1,6 @@
 // Functions of gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiObjectNET.h"
 
 // @f4 0x141c32440
 namespace ns_NiBlendPoint3Interpolator_LoadBinary {
@@ -98,7 +99,6 @@ public:
     NiPoint3& operator=(const NiPoint3& pt) { x = pt.x; y = pt.y; z = pt.z; return *this; }
 };
 
-class NiObjectNET;
 
 class NiInterpolator
 {
@@ -221,7 +221,6 @@ struct NiPoint3 {
   }
 };
 extern const NiPoint3 NiPoint3_ZERO;
-struct NiObjectNET;
 struct NiInterpolator;
 struct InterpolatorMethods {
   void *objectMethods[42];

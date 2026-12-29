@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // Private stand-ins until include/ has the types.
 
@@ -12,25 +13,6 @@ inline void operator delete(void* apMemory)
     MemoryManager::Instance().Deallocate(apMemory, false);
 }
 
-// src: PDB 1.10.155 (members, constructor, destructor)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { Release(m_pObject); }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (the base chain, shortened to NiRefObject, which holds the reference count)
 class NiNode : public NiRefObject

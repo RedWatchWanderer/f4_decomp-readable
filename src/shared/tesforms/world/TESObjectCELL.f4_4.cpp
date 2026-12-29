@@ -4,13 +4,14 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSimpleList.h"
+#include "MemoryManager.h"
+#include "NiAVObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1403b8990
 #pragma push_macro("V16")
 #pragma push_macro("V4")
 namespace ns_TESObjectCELL_GetDestructibleObjectList {
-class MemoryManager;
-class NiAVObject;
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager instance
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager init fence
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence) throw();
@@ -31,18 +32,6 @@ static inline void *MemAlloc(unsigned __int64 aSize) throw() {
   return MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), aSize, 0, false);
 }
 
-struct BSHandleRefObject {
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-
-  void IncRefCount() throw() { _InterlockedIncrement(&uiRefCount); }
-  void DecRefCount() throw() {
-    if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-      DeleteThis();
-  }
-
-  volatile long uiRefCount;
-};
 
 #define V4(n) virtual void v##n##0(); virtual void v##n##1(); virtual void v##n##2(); virtual void v##n##3();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)

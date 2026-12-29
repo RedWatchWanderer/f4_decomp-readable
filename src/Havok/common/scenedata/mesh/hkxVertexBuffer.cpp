@@ -34,15 +34,7 @@ void hkxVertexBuffer_getVertexDataPtr(void)
 namespace ns_hkxVertexBuffer_getVertexDataPtr_2 {
 // src: PC_PDB_2019 0x141ab4f70
 
-template <typename ENUM, typename STORAGE>
-struct hkEnum {
-    STORAGE m_storage;
-    inline operator ENUM() const { return static_cast<ENUM>(m_storage); }
-};
 
-struct hkStringPtr {
-    const char* m_stringAndFlags;
-};
 
 template <typename T>
 struct hkArray {
@@ -51,11 +43,6 @@ struct hkArray {
     int m_capacityAndFlags;
 };
 
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject() {}
-    unsigned __int64 m_memSizeAndFlags;
-};
 
 class hkxVertexDescription {
 public:
@@ -408,7 +395,6 @@ int hkxVertexBuffer_VertexData_clear(Object* apArg1)
 namespace ns_hkxVertexBuffer_VertexData_setSize {
 // src: PC_PDB_2019 0x141ab53d0
 class hkMemoryAllocator { public: virtual void Slot0(); };
-struct hkResult { int res; hkResult() : res(0) {} };
 struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator& a, void* arr, int n, int elemSize); };
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
@@ -501,29 +487,6 @@ uint32_t * hkxVertexDescription_ElementDecl_ctor_hkxVertexBuffer(uint32_t *argum
 namespace ns_hkxVertexBuffer_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-class hkMemoryRouter {
-public:
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    hkMemoryAllocator* m_heap;   // 58
-};
 
 class hkReferencedObject {
 public:
@@ -583,7 +546,6 @@ namespace ns_hkArray_unsigned_short_hkContainerHeapAllocator_expandBy {
 // src: placeholder name hkArray_unsigned_short_hkContainerHeapAllocator_expandBy (the real member is an hkArray method; shape and callee from local disassembly)
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct hkResult { int res; hkResult(int r) : res(r) {} };
 struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator &allocator, void *array, int numElem, int sizeElem); };
 struct hkElemStub { char bytes[2]; };
 struct hkArrayStub {

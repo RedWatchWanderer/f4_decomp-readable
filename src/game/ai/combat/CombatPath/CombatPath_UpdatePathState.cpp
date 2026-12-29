@@ -5,32 +5,11 @@
 #include "BSFixedString.h"
 #include "IMovementInterface.h"
 #include <float.h>
-class HandleManager;
+#include "shared/HandleManager.h"
+#include "shared/CombatPathController.h"
+#include "NiPointer.h"
+#include "shared/BGSSaveGameBuffer.h"
 class BSPathingRequest;
-class CombatPathController;
-template<class T> class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-private:
-    T* m_pObject;
-};
 // src: reasoned layout (an entry of the HandleManager table: handle bits, then the object), as in the verified 0x14000aef0
 class BSPointerHandleManagerEntry
 {
@@ -149,7 +128,6 @@ BSTSmartPointer<MovementControllerNPC, BSTSmartPointerIntrusiveRefCount>& Actor_
 extern const BSFixedString IMovementQueryPathingState_TypeString;
 class CombatObjectBase : public NiRefObject {};
 class CombatObjectSaveLoadManager;
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 class CombatObject;
 template<class T, class Manager, class SaveBuffer, class LoadBuffer>

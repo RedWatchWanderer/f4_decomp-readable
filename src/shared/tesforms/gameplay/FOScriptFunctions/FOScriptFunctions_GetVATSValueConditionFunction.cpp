@@ -1,7 +1,9 @@
 #include "Actor.h"
 #include "TESForm.h"
 #include <stdint.h>
-class TESObjectREFR;
+#include "TESObjectREFR.h"
+#include "shared/ConditionCheckParams.h"
+#include "shared/BGSEquipIndex.h"
 
 template <class T> class NiPointer {
 public:
@@ -74,11 +76,6 @@ public:
   BGSProjectile *GetProjectile(bool);
 };
 class TESAmmo;
-struct ConditionCheckParams;
-class BGSEquipIndex {
-public:
-  unsigned uiIndex;
-};
 class MagicItem {
 public:
   struct Methods {

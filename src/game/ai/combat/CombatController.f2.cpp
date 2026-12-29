@@ -10,6 +10,12 @@
 #include "BSScrapArray.h"
 #include "TESForm.h"
 #include <string.h>
+#include "shared/HandleManager.h"
+#include "shared/CombatInventory.h"
+#include "shared/CombatState.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x14089d760
 namespace ns_CombatController_ChangeProcessLevel {
@@ -73,7 +79,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(
@@ -113,8 +118,6 @@ struct ActorRef {
     }
   }
 };
-class CombatInventory;
-class CombatState;
 class CombatGroup;
 class CombatBehaviorController;
 class TaskQueueInterface;
@@ -213,31 +216,7 @@ public:
 typedef BSPointerHandle<Actor> ActorHandle;
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount() {
-        if (_InterlockedDecrement(&uiRefCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long uiRefCount;
-};
-
-class BSHandleRefObject : public NiRefObject {
-public:
-    void IncRefCount() {
-        _InterlockedIncrement(&uiRefCount);
-    }
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 struct BSHandleEntry {
     uint32_t handle;
@@ -283,7 +262,6 @@ struct CombatHandlePtrProxy {
         , handle(cached ? BSUntypedPointerHandle_21_5_hNull : fallback) {}
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -616,17 +594,6 @@ public:
 struct BSTArrayIteratorBase {
   ~BSTArrayIteratorBase() throw() {}
 };
-template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
-  T *ptr;
-  BSTArrayIterator(T *p) throw() : ptr(p) {}
-
-  T &operator*() const { return *ptr; }
-  BSTArrayIterator &operator++() {
-    ++ptr;
-    return *this;
-  }
-  bool operator!=(const BSTArrayIterator &rhs) const { return ptr != rhs.ptr; }
-};
 template <class T>
 class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
 public:
@@ -917,7 +884,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(

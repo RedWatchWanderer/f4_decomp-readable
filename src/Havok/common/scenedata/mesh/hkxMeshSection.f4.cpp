@@ -30,12 +30,6 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 struct hkContainerHeapAllocator {
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
-// The result of a Havok operation.  src: modding community (Buffout 4 PDB)
-enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
-struct hkResult {
-    hkResult(hkResultEnum b) : m_enum(b) {}
-    hkResultEnum m_enum;
-};
 // Havok's untyped array helpers.  src: modding community (Buffout 4 PDB)
 struct hkArrayUtil {
     // src: PC_PDB_2019 (bound name)
@@ -45,108 +39,8 @@ struct hkArrayUtil {
 };
 // The thread-local slot of the thread's memory router.  src: reasoned
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-// The allocators of one thread.  src: modding community (Buffout 4 PDB)
-class hkMemoryRouter {
-public:
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-    // The stack, temp and solver allocators before the heap.  src: reasoned
-    uint8_t pad00[0x58];
-    hkMemoryAllocator* m_heap;
-};
 
-// The base of Havok's reference-counted objects.  src: modding community (Buffout 4 PDB)
-class hkReferencedObject {
-public:
-    // Slot order: src: reasoned (deleteThisReferencedObject is slot 3)
-    virtual ~hkReferencedObject();
-    virtual void* getClassType();
-    virtual void* __first_virtual_table_function__();
-    virtual void deleteThisReferencedObject();
 
-    hkReferencedObject(const hkReferencedObject&) : m_memSizeAndRefCount(0xffff0001) {}
-
-    // Havok objects come from the thread's heap.  src: reasoned
-    void* operator new(size_t numBytes) { return hkMemoryRouter::getInstance().heap().blockAlloc((int)numBytes); }
-
-    // Adds one reference (the count is the low 16 bits; objects with no size are static and never counted).
-    // src: reasoned
-    HK_FORCE_INLINE void addReference()
-    {
-        if (m_memSize != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
-        }
-    }
-    // Drops one reference.  src: reasoned
-    HK_FORCE_INLINE void removeReference()
-    {
-        if (m_memSize != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((newValue & 0xFFFF) == 0) {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    union {
-        long m_memSizeAndRefCount;
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSize;
-        };
-    };
-};
-
-// A counted reference to a Havok object.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkRefPtr {
-public:
-    hkRefPtr() : m_pntr(0) {}
-    HK_FORCE_INLINE hkRefPtr(const hkRefPtr& rp)
-    {
-        if (rp.m_pntr)
-            rp.m_pntr->addReference();
-        m_pntr = rp.m_pntr;
-    }
-    HK_FORCE_INLINE hkRefPtr& operator=(T* e)
-    {
-        if (e)
-            e->addReference();
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = e;
-        return *this;
-    }
-    HK_FORCE_INLINE hkRefPtr& operator=(const hkRefPtr& rp)
-    {
-        if (rp.m_pntr)
-            rp.m_pntr->addReference();
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = rp.m_pntr;
-        return *this;
-    }
-    HK_FORCE_INLINE void setAndDontIncrementRefCount(T* e)
-    {
-        if (m_pntr && m_pntr != e)
-            m_pntr->removeReference();
-        m_pntr = e;
-    }
-    T* val() const { return m_pntr; }
-    T* operator->() const { return m_pntr; }
-    operator T*() const { return m_pntr; }
-    T* m_pntr;
-};
 
 
 // The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
@@ -210,11 +104,6 @@ public:
     }
 };
 
-// A counted reference to a Havok object of any class.  src: modding community (Havok headers)
-class hkRefVariant : public hkRefPtr<hkReferencedObject> {
-public:
-    HK_FORCE_INLINE hkRefVariant(const hkRefVariant& v) : hkRefPtr<hkReferencedObject>(v) {}
-};
 class hkxVertexBuffer : public hkReferencedObject {
 };
 class hkxIndexBuffer : public hkReferencedObject {

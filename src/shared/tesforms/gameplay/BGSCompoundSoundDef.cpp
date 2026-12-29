@@ -22,6 +22,9 @@
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableCounts.h"
 #include "BSFixedString.h"
+#include "MemoryManager.h"
+#include "shared/IBSTCreator.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1402cdff0
 namespace ns_BGSCompoundSoundDef_ctor {
@@ -1405,19 +1408,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A sound descriptor.  src: RTTI
 class BGSSoundDescriptorForm {
@@ -1845,12 +1835,6 @@ public:
     }
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    char cFormData[0x18];
-};
 class BSISoundDescriptor
 {
 public:
@@ -1931,19 +1915,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A sound descriptor.  src: RTTI
 class BGSSoundDescriptorForm : public TESForm {
@@ -2072,19 +2043,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A sound descriptor.  src: RTTI
 class BGSSoundDescriptorForm {
@@ -3167,7 +3125,6 @@ void BSISoundDescriptor_Resolution_CopyTo(Object* apThis, Arg1* apArg1)
 
 // @f4 0x1402d0510
 namespace ns_BSTDerivedCreator_BGSCompoundSoundDef_BGSSoundDescriptor_Create {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
@@ -3202,11 +3159,6 @@ public:
     virtual ~BGSCompoundSoundDef();
 };
 
-template<class Base>
-class IBSTCreator {
-public:
-    virtual Base* Create() const = 0;
-};
 
 template<class Derived, class Base>
 class BSTDerivedCreator : public IBSTCreator<Base> {

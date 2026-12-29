@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
+#include "shared/InvInterfaceStateChangeEvent.h"
 
 // @f4 0x140b0e270
 namespace ns_ContainerMenuBase_lambda_626af7a8_operator_call {
@@ -400,14 +401,6 @@ bool ShouldPerformPartialUpdate(const TESBoundObject* apObject, const BSTArray<c
                                 bool abFirst, bool abSecond);
 }
 
-// src: PC_PDB_2019 (InvInterfaceStateChangeEvent)
-struct InvInterfaceStateChangeEvent
-{
-    InvInterfaceStateChangeEvent(uint32_t auiChangeType, uint32_t auiIndex) : uiChangeType(auiChangeType), uiIndex(auiIndex) {}
-
-    uint32_t uiChangeType;   // 00 (1: an entry was removed)
-    uint32_t uiIndex;        // 04
-};
 
 template <class Event>
 class BSTEventSource

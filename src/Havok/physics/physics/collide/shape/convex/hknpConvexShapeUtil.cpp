@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141870000
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -11,23 +12,7 @@ namespace ns_hknpConvexShapeUtil_getClosestPoints_hknpConvexShape_hkSimdFloat32 
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define g_vectorfConstants g_vectorfConstants_2
 
-class hkcdVertex : public hkVector4f {};
 class hkRefCountedProperties;
-struct __declspec(align(16)) hknpShape : hkReferencedObject {
-  unsigned short m_flags;
-  unsigned char m_numShapeKeyBits, m_dispatchType;
-  hkReal m_convexRadius;
-  hkUint64 m_userData;
-  hkRefCountedProperties *m_properties;
-  char m_padding[8];
-};
-template <class T> struct hkRelArray {
-  unsigned short m_size, m_offset;
-  const T *begin() const {
-    return reinterpret_cast<const T *>(reinterpret_cast<const char *>(this) +
-                                       m_offset);
-  }
-};
 class hknpConvexShape : public hknpShape {
 public:
   hkRelArray<hkcdVertex> m_vertices;
@@ -173,23 +158,7 @@ bool hknpConvexShapeUtil::getClosestPoints(
 namespace ns_hknpConvexShapeUtil_getClosestPoints_hknpQueryFilterData {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-class hkcdVertex : public hkVector4f {};
 class hkRefCountedProperties;
-struct __declspec(align(16)) hknpShape : hkReferencedObject {
-  unsigned short m_flags;
-  unsigned char m_numShapeKeyBits, m_dispatchType;
-  hkReal m_convexRadius;
-  hkUint64 m_userData;
-  hkRefCountedProperties *m_properties;
-  char m_padding[8];
-};
-template <class T> struct hkRelArray {
-  unsigned short m_size, m_offset;
-  const T *begin() const {
-    return reinterpret_cast<const T *>(reinterpret_cast<const char *>(this) +
-                                       m_offset);
-  }
-};
 class hknpConvexShape : public hknpShape {
 public:
   hkRelArray<hkcdVertex> m_vertices;
@@ -451,7 +420,6 @@ bool hknpConvexShapeUtil::getClosestPoints(
 namespace ns_hknpConvexShapeUtil_getClosestPointsUsingConvexHull {
 #define g_vectorfConstants g_vectorfConstants_2
 
-class hknpShape;
 struct hknpMaterialIdBaseDiscriminant;
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdBaseDiscriminant>
     hknpMaterialId;
@@ -500,23 +468,10 @@ struct hknpBody {
   hkUint16 m_aabb[8];
   hknpBodyId m_id;
 };
-class hkcdVertex : public hkVector4f {};
 namespace hknpShapeType {
 enum Enum : int;
 }
 class hknpShapeSignals;
-class hknpShape : public hkReferencedObject {
-public:
-  virtual hknpShapeType::Enum getType(void) const;
-  virtual int calcSize(void) const;
-  virtual void calcAabb(hkTransformf const &, hkAabb &) const;
-  virtual hknpShapeSignals *getMutationSignals(void);
-  virtual int getNumberOfSupportVertices(void) const;
-  virtual hkcdVertex const *getSupportVertices(hkcdVertex *, int) const;
-  hkUint16 m_flags;
-  hkUint8 m_numShapeKeyBits, m_dispatchType;
-  hkReal m_convexRadius;
-};
 struct hknpShapeQueryInfo {
   const hknpBody *m_body;
   const hknpShape *m_rootShape;

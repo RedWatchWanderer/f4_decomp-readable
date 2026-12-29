@@ -2,6 +2,7 @@
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #define HKVOLATILE_SPECIAL_MEMBERS
 #include "hkcdRay.h"
+#include "shared/hknpBodyIdDiscriminant.h"
 
 // Havok 2014.1 compressed mesh shape cast (hknpCompressedMeshShape.cpp): a leaf of the mesh tree is one primitive,
 // decoded into the context's target triangle (triangles and quads) or into a convex shape built on the stack
@@ -267,7 +268,6 @@ struct hknpShapeType
 	enum Enum { CONVEX };
 };
 
-struct hknpBodyIdDiscriminant;
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
 struct hknpMaterialIdDiscriminant;
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;

@@ -1,6 +1,7 @@
 // Functions of Havok/behavior/custom/modifier/bstimer/BSTimerModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "havok_base.h"
 
 // @f4 0x141f76120
 namespace ns_BSTimerModifier_dtor {
@@ -60,24 +61,7 @@ extern void* (__stdcall *imp_TlsGetValue)(unsigned long index);   // TlsGetValue
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter::s_memoryRouter (TLS index)
 
-// src: Havok SDK (hkMemoryAllocator virtual order)
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);     // 0x10
-};
 
-class hkMemoryRouter
-{
-public:
-    static hkMemoryRouter& getInstance() { return *(hkMemoryRouter*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-
-    char pad00[0x58];
-    hkMemoryAllocator* m_heap;          // 0x58
-};
 
 class Shared
 {

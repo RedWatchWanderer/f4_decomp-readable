@@ -3,6 +3,7 @@
 #include "TESForm.h"
 #include <float.h>
 #include <string.h>
+#include "shared/DynamicMemoryManagementPol.h"
 
 // @f4 0x14006cfe0
 namespace ns_EffectItem_Compare {
@@ -85,7 +86,6 @@ different:
 
 // @f4 0x14006df40
 namespace ns_EffectItemReplaceTagsFunc_operator_call {
-class DynamicMemoryManagementPol;
 template<class Char, int Limit, class Policy> class BSStringT {
 public:
     Char *pString;

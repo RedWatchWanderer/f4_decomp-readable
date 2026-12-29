@@ -46,22 +46,7 @@ namespace ns_hkDebugDisplay_ctor {
 extern void* (__stdcall *imp_TlsGetValue)(unsigned long index);   // TlsGetValue import slot
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter TLS index
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
-class hkMemoryRouter
-{
-public:
-    static hkMemoryRouter& getInstance() { return *(hkMemoryRouter*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-    char pad00[0x58];
-    hkMemoryAllocator* m_heap;
-};
 
 class hkCriticalSection
 {
@@ -189,26 +174,7 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCri
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc; // hkContainerHeapAllocator::s_alloc
 
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int elementSize);
-};
 
-template <class T> class hkArray
-{
-public:
-    int getCapacity() const { return m_capacityAndFlags & 0x3FFFFFFF; }
-    void pushBack(const T& e)
-    {
-        if (m_size == getCapacity())
-            hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(T));
-        m_data[m_size++] = e;
-    }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkCriticalSection
 {
@@ -317,28 +283,11 @@ struct CRITICAL_SECTION_STUB;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION_STUB* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION_STUB* cs);
 
-class hkResult
-{
-public:
-    hkResult() {}
-    int m_enum;
-};
 
 class hkCriticalSection;
 class hkDisplayGeometry;
 
-template <class T>
-struct hkArray
-{
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
-struct hkTransformf
-{
-    char pad[0x40];
-};
 
 class hkDebugDisplayHandler
 {
@@ -347,13 +296,6 @@ public:
     virtual hkResult addGeometry(const hkArray<hkDisplayGeometry*>& geometries, const hkTransformf& transform, unsigned __int64 id, int tag, unsigned __int64 shapeIdHint, int flags);
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    unsigned short m_memSizeAndFlags;
-    short m_referenceCount;
-};
 
 class hkDebugDisplay : public hkReferencedObject
 {
@@ -482,18 +424,7 @@ namespace ns_hkDebugDisplay_setGeometryPickable {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCriticalSection);
 
-struct hkResult
-{
-    hkResult() {}
 
-    int m_enum;
-};
-
-class hkBool
-{
-public:
-    char m_bool;
-};
 
 class hkCriticalSection
 {
@@ -514,17 +445,6 @@ public:
     virtual hkResult setGeometryPickable(hkBool isPickable, unsigned __int64 id, int tag);
 };
 
-template <typename T>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    T& operator[](int i) { return m_data[i]; }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkDebugDisplay
 {
@@ -551,12 +471,6 @@ struct CRITICAL_SECTION_STUB;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION_STUB* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION_STUB* cs);
 
-class hkResult
-{
-public:
-    hkResult() {}
-    int m_enum;
-};
 
 
 class hkCriticalSection;
@@ -572,13 +486,6 @@ public:
     virtual hkResult setGeometryColor(unsigned int color, unsigned __int64 id, int tag);
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    unsigned short m_memSizeAndFlags;
-    short m_referenceCount;
-};
 
 class hkDebugDisplay : public hkReferencedObject
 {
@@ -610,14 +517,7 @@ namespace ns_hkDebugDisplay_updateGeometry_hkTransformf {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCriticalSection);
 
-struct hkResult
-{
-    hkResult() {}
 
-    int m_enum;
-};
-
-class hkTransformf;
 
 class hkCriticalSection
 {
@@ -643,17 +543,6 @@ public:
     virtual hkResult updateGeometry(hkTransformf const& transform, unsigned __int64 id, int tag);
 };
 
-template <typename T>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    T& operator[](int i) { return m_data[i]; }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkDebugDisplay
 {
@@ -683,14 +572,7 @@ namespace ns_hkDebugDisplay_updateGeometry_hkMatrix4f {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCriticalSection);
 
-struct hkResult
-{
-    hkResult() {}
 
-    int m_enum;
-};
-
-class hkMatrix4f;
 
 class hkCriticalSection
 {
@@ -715,17 +597,6 @@ public:
     virtual hkResult updateGeometry(hkMatrix4f const& transform, unsigned __int64 id, int tag);
 };
 
-template <typename T>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    T& operator[](int i) { return m_data[i]; }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkDebugDisplay
 {
@@ -755,14 +626,7 @@ namespace ns_hkDebugDisplay_updateGeometry_hkQsTransformf {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCriticalSection);
 
-struct hkResult
-{
-    hkResult() {}
 
-    int m_enum;
-};
-
-class hkQsTransformf;
 
 class hkCriticalSection
 {
@@ -779,17 +643,6 @@ public:
     hkResult updateGeometry(const hkQsTransformf& transform, unsigned __int64 id, int tag);
 };
 
-template <typename T>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    T& operator[](int i) { return m_data[i]; }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkDebugDisplay
 {
@@ -825,8 +678,6 @@ public:
     char m_section[0x28];
 };
 
-struct hkResult { int m_enum; };
-class hkMatrix4f;
 
 class hkDebugDisplayHandler
 {
@@ -837,15 +688,6 @@ public:
     virtual hkResult skinGeometry(unsigned __int64* ids, int numIds, const hkMatrix4f* poseModel, int numPoseModel, const hkMatrix4f& worldFromModel, int tag);
 };
 
-template <class T> class hkArray
-{
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    int getSize() const { return m_size; }
-    T& operator[](int i) { return m_data[i]; }
-};
 
 class hkDebugDisplay
 {
@@ -880,8 +722,6 @@ public:
     char m_section[0x28];
 };
 
-struct hkResult { int m_enum; };
-class hkQsTransformf;
 
 class hkDebugDisplayHandler
 {
@@ -889,15 +729,6 @@ public:
     hkResult skinGeometry(unsigned __int64* ids, int numIds, const hkQsTransformf* poseModel, int numPoseModel, const hkQsTransformf& worldFromModel, int tag);
 };
 
-template <class T> class hkArray
-{
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    int getSize() const { return m_size; }
-    T& operator[](int i) { return m_data[i]; }
-};
 
 class hkDebugDisplay
 {
@@ -923,12 +754,6 @@ struct CRITICAL_SECTION_STUB;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION_STUB* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION_STUB* cs);
 
-class hkResult
-{
-public:
-    hkResult() {}
-    int m_enum;
-};
 
 class hkCriticalSection;
 
@@ -952,13 +777,6 @@ public:
     virtual hkResult removeGeometry(unsigned __int64 id, int tag, unsigned __int64 shapeIdHint);
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    unsigned short m_memSizeAndFlags;
-    short m_referenceCount;
-};
 
 class hkDebugDisplay : public hkReferencedObject
 {
@@ -985,112 +803,26 @@ void hkDebugDisplay::removeGeometry(unsigned __int64 id, int tag, unsigned __int
 namespace ns_hkDebugDisplay_updateCamera {
 typedef uint32_t hkUint32;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResultEnum m_enum;
-};
 
 namespace hkColor
 {
     typedef hkUint32 Argb;
 }
 
-class hkTransformf;
-class hkQsTransformf;
 
-class hkVector4f
-{
-public:
-    void setTransformedPos(const hkTransformf& t, const hkVector4f& v);
-    void setTransformedPos(const hkQsTransformf& t, const hkVector4f& v);
 
-    // (Havok declares these HK_FORCE_INLINE.)
-    __forceinline void setZero() { m_quad = _mm_setzero_ps(); }
-    __forceinline float& operator()(int i) { return m_quad.m128_f32[i]; }
-    __forceinline void setAdd(const hkVector4f& a, const hkVector4f& b) { m_quad = _mm_add_ps(a.m_quad, b.m_quad); }
-    __forceinline void setSub(const hkVector4f& a, const hkVector4f& b) { m_quad = _mm_sub_ps(a.m_quad, b.m_quad); }
 
-    __m128 m_quad;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    mutable hkUint32 m_memSizeAndRefCount;
-};
 
-struct hkContainerHeapAllocator;
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    T& operator[](int i) const { return m_data[i]; }
 
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
-class hkMatrix3f
-{
-public:
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-};
 
-class hkRotationf : public hkMatrix3f
-{
-};
-
-class hkTransformf
-{
-public:
-    hkRotationf m_rotation;
-    hkVector4f m_translation;
-};
-
-class hkQuaternionf
-{
-public:
-    hkVector4f m_vec;
-};
-
-class hkQsTransformf
-{
-public:
-    // hkQsTransformf::setFromTransformNoScale
-    void hkQsTransformf_setFromTransform_hkTransformf(const hkTransformf& t);
-
-    hkVector4f m_translation;
-    hkQuaternionf m_rotation;
-    hkVector4f m_scale;
-};
 
 class hkDisplayGeometry;
 
-template<typename T>
-class hkArrayBase
-{
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkCriticalSection
 {
@@ -1169,14 +901,7 @@ namespace ns_hkDebugDisplay_displayPoint {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCriticalSection);
 
-struct hkResult
-{
-    hkResult() {}
 
-    int m_enum;
-};
-
-class hkVector4f;
 
 class hkCriticalSection
 {
@@ -1209,17 +934,6 @@ public:
     virtual hkResult displayPoint(hkVector4f const& position, unsigned int color, int id, int tag);
 };
 
-template <typename T>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    T& operator[](int i) { return m_data[i]; }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkDebugDisplay
 {
@@ -1249,14 +963,7 @@ namespace ns_hkDebugDisplay_displayLine {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCriticalSection);
 
-struct hkResult
-{
-    hkResult() {}
 
-    int m_enum;
-};
-
-class hkVector4f;
 
 class hkCriticalSection
 {
@@ -1290,17 +997,6 @@ public:
     virtual hkResult displayLine(hkVector4f const& start, hkVector4f const& end, unsigned int color, int id, int tag);
 };
 
-template <typename T>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    T& operator[](int i) { return m_data[i]; }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkDebugDisplay
 {
@@ -1330,14 +1026,7 @@ namespace ns_hkDebugDisplay_displayTriangle {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCriticalSection);
 
-struct hkResult
-{
-    hkResult() {}
 
-    int m_enum;
-};
-
-class hkVector4f;
 
 class hkCriticalSection
 {
@@ -1372,17 +1061,6 @@ public:
     virtual hkResult displayTriangle(hkVector4f const& a, hkVector4f const& b, hkVector4f const& c, unsigned int color, int id, int tag);
 };
 
-template <typename T>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    T& operator[](int i) { return m_data[i]; }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkDebugDisplay
 {
@@ -1405,23 +1083,8 @@ void hkDebugDisplay::displayTriangle(hkVector4f const& a0, hkVector4f const& a1,
 
 // @f4 0x1418e80b0
 namespace ns_hkDebugDisplay_displayLineModelSpace_hkQsTransformf {
-class hkQsTransformf;
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
 
-    void setTransformedPos(const hkQsTransformf& worldFromModel, const hkVector4f& position);
-};
-
-class hkQsTransformf
-{
-public:
-    hkVector4f m_translation;
-    hkVector4f m_rotation;
-    hkVector4f m_scale;
-};
 
 class hkDebugDisplay
 {
@@ -1451,29 +1114,9 @@ namespace ns_hkDebugDisplay_displayLineModelSpace_hkTransformf {
 
 typedef __m128 hkQuadFloat32;
 
-class hkVector4f
-{
-public:
-    hkQuadFloat32 m_quad;
-};
 
-class hkQuaternionf
-{
-public:
-    hkVector4f m_vec;
-};
 
-class hkTransformf;
 
-class hkQsTransformf
-{
-public:
-    hkQsTransformf() {}
-
-    hkVector4f m_translation;
-    hkQuaternionf m_rotation;
-    hkVector4f m_scale;
-};
 
 class hkDebugDisplay
 {
@@ -1504,101 +1147,23 @@ void hkDebugDisplay::displayLineModelSpace(const hkTransformf& worldFromModel, c
 namespace ns_hkDebugDisplay_displayRay {
 typedef uint32_t hkUint32;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResultEnum m_enum;
-};
 
 namespace hkColor
 {
     typedef hkUint32 Argb;
 }
 
-class hkTransformf;
-class hkQsTransformf;
 
-class hkVector4f
-{
-public:
-    void setTransformedPos(const hkTransformf& t, const hkVector4f& v);
-    void setTransformedPos(const hkQsTransformf& t, const hkVector4f& v);
 
-    // (Havok declares these HK_FORCE_INLINE.)
-    __forceinline void setZero() { m_quad = _mm_setzero_ps(); }
-    __forceinline float& operator()(int i) { return m_quad.m128_f32[i]; }
-    __forceinline void setAdd(const hkVector4f& a, const hkVector4f& b) { m_quad = _mm_add_ps(a.m_quad, b.m_quad); }
-    __forceinline void setSub(const hkVector4f& a, const hkVector4f& b) { m_quad = _mm_sub_ps(a.m_quad, b.m_quad); }
 
-    __m128 m_quad;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    mutable hkUint32 m_memSizeAndRefCount;
-};
 
-struct hkContainerHeapAllocator;
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    T& operator[](int i) const { return m_data[i]; }
 
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
-class hkMatrix3f
-{
-public:
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-};
 
-class hkRotationf : public hkMatrix3f
-{
-};
-
-class hkTransformf
-{
-public:
-    hkRotationf m_rotation;
-    hkVector4f m_translation;
-};
-
-class hkQuaternionf
-{
-public:
-    hkVector4f m_vec;
-};
-
-class hkQsTransformf
-{
-public:
-    // hkQsTransformf::setFromTransformNoScale
-    void hkQsTransformf_setFromTransform_hkTransformf(const hkTransformf& t);
-
-    hkVector4f m_translation;
-    hkQuaternionf m_rotation;
-    hkVector4f m_scale;
-};
 
 class hkDebugDisplayHandler
 {
@@ -1677,29 +1242,9 @@ namespace ns_hkDebugDisplay_displayRayModelSpace_hkTransformf {
 
 typedef __m128 hkQuadFloat32;
 
-class hkVector4f
-{
-public:
-    hkQuadFloat32 m_quad;
-};
 
-class hkQuaternionf
-{
-public:
-    hkVector4f m_vec;
-};
 
-class hkTransformf;
 
-class hkQsTransformf
-{
-public:
-    hkQsTransformf() {}
-
-    hkVector4f m_translation;
-    hkQuaternionf m_rotation;
-    hkVector4f m_scale;
-};
 
 class hkDebugDisplay
 {
@@ -1769,33 +1314,13 @@ void hkDebugDisplay::displayArrow(const hkVector4f& from, const hkVector4f& dir,
 namespace ns_hkDebugDisplay_displayStar {
 typedef uint32_t hkUint32;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResultEnum m_enum;
-};
 
 namespace hkColor
 {
     typedef hkUint32 Argb;
 }
 
-class hkVector4f
-{
-public:
-    // (Havok declares these HK_FORCE_INLINE.)
-    __forceinline void setZero() { m_quad = _mm_setzero_ps(); }
-    __forceinline float& operator()(int i) { return m_quad.m128_f32[i]; }
-    __forceinline void setAdd(const hkVector4f& a, const hkVector4f& b) { m_quad = _mm_add_ps(a.m_quad, b.m_quad); }
-    __forceinline void setSub(const hkVector4f& a, const hkVector4f& b) { m_quad = _mm_sub_ps(a.m_quad, b.m_quad); }
-
-    __m128 m_quad;
-};
 
 class hkDebugDisplay
 {
@@ -1850,101 +1375,23 @@ void hkDebugDisplay::displayStarModelSpace(const hkQsTransformf& worldFromModel,
 namespace ns_hkDebugDisplay_displayStarModelSpace_hkTransformf {
 typedef uint32_t hkUint32;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResultEnum m_enum;
-};
 
 namespace hkColor
 {
     typedef hkUint32 Argb;
 }
 
-class hkTransformf;
-class hkQsTransformf;
 
-class hkVector4f
-{
-public:
-    void setTransformedPos(const hkTransformf& t, const hkVector4f& v);
-    void setTransformedPos(const hkQsTransformf& t, const hkVector4f& v);
 
-    // (Havok declares these HK_FORCE_INLINE.)
-    __forceinline void setZero() { m_quad = _mm_setzero_ps(); }
-    __forceinline float& operator()(int i) { return m_quad.m128_f32[i]; }
-    __forceinline void setAdd(const hkVector4f& a, const hkVector4f& b) { m_quad = _mm_add_ps(a.m_quad, b.m_quad); }
-    __forceinline void setSub(const hkVector4f& a, const hkVector4f& b) { m_quad = _mm_sub_ps(a.m_quad, b.m_quad); }
 
-    __m128 m_quad;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    mutable hkUint32 m_memSizeAndRefCount;
-};
 
-struct hkContainerHeapAllocator;
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    T& operator[](int i) const { return m_data[i]; }
 
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
-class hkMatrix3f
-{
-public:
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-};
 
-class hkRotationf : public hkMatrix3f
-{
-};
-
-class hkTransformf
-{
-public:
-    hkRotationf m_rotation;
-    hkVector4f m_translation;
-};
-
-class hkQuaternionf
-{
-public:
-    hkVector4f m_vec;
-};
-
-class hkQsTransformf
-{
-public:
-    // hkQsTransformf::setFromTransformNoScale
-    void hkQsTransformf_setFromTransform_hkTransformf(const hkTransformf& t);
-
-    hkVector4f m_translation;
-    hkQuaternionf m_rotation;
-    hkVector4f m_scale;
-};
 
 class hkDebugDisplayHandler
 {
@@ -1993,112 +1440,26 @@ void hkDebugDisplay::displayStarModelSpace(const hkTransformf& worldFromModel, c
 namespace ns_hkDebugDisplay_displayModelSpacePose {
 typedef uint32_t hkUint32;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResultEnum m_enum;
-};
 
 namespace hkColor
 {
     typedef hkUint32 Argb;
 }
 
-class hkTransformf;
-class hkQsTransformf;
 
-class hkVector4f
-{
-public:
-    void setTransformedPos(const hkTransformf& t, const hkVector4f& v);
-    void setTransformedPos(const hkQsTransformf& t, const hkVector4f& v);
 
-    // (Havok declares these HK_FORCE_INLINE.)
-    __forceinline void setZero() { m_quad = _mm_setzero_ps(); }
-    __forceinline float& operator()(int i) { return m_quad.m128_f32[i]; }
-    __forceinline void setAdd(const hkVector4f& a, const hkVector4f& b) { m_quad = _mm_add_ps(a.m_quad, b.m_quad); }
-    __forceinline void setSub(const hkVector4f& a, const hkVector4f& b) { m_quad = _mm_sub_ps(a.m_quad, b.m_quad); }
 
-    __m128 m_quad;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    mutable hkUint32 m_memSizeAndRefCount;
-};
 
-struct hkContainerHeapAllocator;
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    T& operator[](int i) const { return m_data[i]; }
 
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
-class hkMatrix3f
-{
-public:
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-};
 
-class hkRotationf : public hkMatrix3f
-{
-};
-
-class hkTransformf
-{
-public:
-    hkRotationf m_rotation;
-    hkVector4f m_translation;
-};
-
-class hkQuaternionf
-{
-public:
-    hkVector4f m_vec;
-};
-
-class hkQsTransformf
-{
-public:
-    // hkQsTransformf::setFromTransformNoScale
-    void hkQsTransformf_setFromTransform_hkTransformf(const hkTransformf& t);
-
-    hkVector4f m_translation;
-    hkQuaternionf m_rotation;
-    hkVector4f m_scale;
-};
 
 class hkDisplayGeometry;
 
-template<typename T>
-class hkArrayBase
-{
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkCriticalSection
 {
@@ -2182,7 +1543,6 @@ public:
 	uint8_t m_section[0x28];
 };
 
-class hkQsTransformf;
 
 class hkDebugDisplayHandler
 {
@@ -2221,12 +1581,6 @@ namespace ns_hkDebugDisplay_displayText {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCriticalSection);
 
-struct hkResult
-{
-    hkResult() {}
-
-    int m_enum;
-};
 
 class hkCriticalSection
 {
@@ -2262,17 +1616,6 @@ public:
     virtual hkResult displayText(char const* text, unsigned int color, int id, int tag);
 };
 
-template <typename T>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    T& operator[](int i) { return m_data[i]; }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkDebugDisplay
 {
@@ -2302,14 +1645,7 @@ namespace ns_hkDebugDisplay_display3dText {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCriticalSection);
 
-struct hkResult
-{
-    hkResult() {}
 
-    int m_enum;
-};
-
-class hkVector4f;
 
 class hkCriticalSection
 {
@@ -2346,17 +1682,6 @@ public:
     virtual hkResult display3dText(char const* text, hkVector4f const& pos, unsigned int color, int id, int tag);
 };
 
-template <typename T>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    T& operator[](int i) { return m_data[i]; }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkDebugDisplay
 {
@@ -2381,16 +1706,7 @@ void hkDebugDisplay::display3dText(char const* a0, hkVector4f const& a1, unsigne
 namespace ns_hkDebugDisplay_displayFrame_hkTransformf {
 typedef uint32_t hkUint32;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResultEnum m_enum;
-};
 
 namespace hkColor
 {
@@ -2398,7 +1714,6 @@ namespace hkColor
 }
 
 class hkTransformf;
-class hkQsTransformf;
 
 class hkVector4f
 {
@@ -2416,43 +1731,11 @@ public:
     __m128 m_quad;
 };
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    mutable hkUint32 m_memSizeAndRefCount;
-};
 
-struct hkContainerHeapAllocator;
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    T& operator[](int i) const { return m_data[i]; }
 
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
-class hkMatrix3f
-{
-public:
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-};
-
-class hkRotationf : public hkMatrix3f
-{
-};
 
 class hkTransformf
 {
@@ -2461,22 +1744,7 @@ public:
     hkVector4f m_translation;
 };
 
-class hkQuaternionf
-{
-public:
-    hkVector4f m_vec;
-};
 
-class hkQsTransformf
-{
-public:
-    // hkQsTransformf::setFromTransformNoScale
-    void hkQsTransformf_setFromTransform_hkTransformf(const hkTransformf& t);
-
-    hkVector4f m_translation;
-    hkQuaternionf m_rotation;
-    hkVector4f m_scale;
-};
 
 // hkColor::RED, hkColor::GREEN, hkColor::BLUE
 extern const hkColor::Argb hkColor_RED;
@@ -2546,16 +1814,7 @@ void hkDebugDisplay::displayFrame(const hkTransformf& worldFromLocal, float size
 namespace ns_hkDebugDisplay_displayFrame_hkQsTransformf {
 typedef uint32_t hkUint32;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResultEnum m_enum;
-};
 
 namespace hkColor
 {
@@ -2563,61 +1822,13 @@ namespace hkColor
 }
 
 class hkTransformf;
-class hkQsTransformf;
 
-class hkVector4f
-{
-public:
-    void setTransformedPos(const hkTransformf& t, const hkVector4f& v);
-    void setTransformedPos(const hkQsTransformf& t, const hkVector4f& v);
 
-    // (Havok declares these HK_FORCE_INLINE.)
-    __forceinline void setZero() { m_quad = _mm_setzero_ps(); }
-    __forceinline void set(float a, float b, float c, float d) { m_quad = _mm_setr_ps(a, b, c, d); }
-    __forceinline float& operator()(int i) { return m_quad.m128_f32[i]; }
-    __forceinline void setAdd(const hkVector4f& a, const hkVector4f& b) { m_quad = _mm_add_ps(a.m_quad, b.m_quad); }
-    __forceinline void setSub(const hkVector4f& a, const hkVector4f& b) { m_quad = _mm_sub_ps(a.m_quad, b.m_quad); }
 
-    __m128 m_quad;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    mutable hkUint32 m_memSizeAndRefCount;
-};
 
-struct hkContainerHeapAllocator;
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    T& operator[](int i) const { return m_data[i]; }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-class hkMatrix3f
-{
-public:
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-};
-
-class hkRotationf : public hkMatrix3f
-{
-};
 
 class hkTransformf
 {
@@ -2626,22 +1837,7 @@ public:
     hkVector4f m_translation;
 };
 
-class hkQuaternionf
-{
-public:
-    hkVector4f m_vec;
-};
 
-class hkQsTransformf
-{
-public:
-    // hkQsTransformf::setFromTransformNoScale
-    void hkQsTransformf_setFromTransform_hkTransformf(const hkTransformf& t);
-
-    hkVector4f m_translation;
-    hkQuaternionf m_rotation;
-    hkVector4f m_scale;
-};
 
 // hkColor::RED, hkColor::GREEN, hkColor::BLUE
 extern const hkColor::Argb hkColor_RED;
@@ -2711,112 +1907,26 @@ void hkDebugDisplay::displayFrame(const hkQsTransformf& worldFromLocal, float si
 namespace ns_hkDebugDisplay_displayGeometry_hkTransformf {
 typedef uint32_t hkUint32;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResultEnum m_enum;
-};
 
 namespace hkColor
 {
     typedef hkUint32 Argb;
 }
 
-class hkTransformf;
-class hkQsTransformf;
 
-class hkVector4f
-{
-public:
-    void setTransformedPos(const hkTransformf& t, const hkVector4f& v);
-    void setTransformedPos(const hkQsTransformf& t, const hkVector4f& v);
 
-    // (Havok declares these HK_FORCE_INLINE.)
-    __forceinline void setZero() { m_quad = _mm_setzero_ps(); }
-    __forceinline float& operator()(int i) { return m_quad.m128_f32[i]; }
-    __forceinline void setAdd(const hkVector4f& a, const hkVector4f& b) { m_quad = _mm_add_ps(a.m_quad, b.m_quad); }
-    __forceinline void setSub(const hkVector4f& a, const hkVector4f& b) { m_quad = _mm_sub_ps(a.m_quad, b.m_quad); }
 
-    __m128 m_quad;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    mutable hkUint32 m_memSizeAndRefCount;
-};
 
-struct hkContainerHeapAllocator;
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    T& operator[](int i) const { return m_data[i]; }
 
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
-class hkMatrix3f
-{
-public:
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-};
 
-class hkRotationf : public hkMatrix3f
-{
-};
-
-class hkTransformf
-{
-public:
-    hkRotationf m_rotation;
-    hkVector4f m_translation;
-};
-
-class hkQuaternionf
-{
-public:
-    hkVector4f m_vec;
-};
-
-class hkQsTransformf
-{
-public:
-    // hkQsTransformf::setFromTransformNoScale
-    void hkQsTransformf_setFromTransform_hkTransformf(const hkTransformf& t);
-
-    hkVector4f m_translation;
-    hkQuaternionf m_rotation;
-    hkVector4f m_scale;
-};
 
 class hkDisplayGeometry;
 
-template<typename T>
-class hkArrayBase
-{
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkCriticalSection
 {
@@ -2890,112 +2000,26 @@ void hkDebugDisplay::displayGeometry(const hkArrayBase<hkDisplayGeometry*>& geom
 namespace ns_hkDebugDisplay_displayGeometry {
 typedef uint32_t hkUint32;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResultEnum m_enum;
-};
 
 namespace hkColor
 {
     typedef hkUint32 Argb;
 }
 
-class hkTransformf;
-class hkQsTransformf;
 
-class hkVector4f
-{
-public:
-    void setTransformedPos(const hkTransformf& t, const hkVector4f& v);
-    void setTransformedPos(const hkQsTransformf& t, const hkVector4f& v);
 
-    // (Havok declares these HK_FORCE_INLINE.)
-    __forceinline void setZero() { m_quad = _mm_setzero_ps(); }
-    __forceinline float& operator()(int i) { return m_quad.m128_f32[i]; }
-    __forceinline void setAdd(const hkVector4f& a, const hkVector4f& b) { m_quad = _mm_add_ps(a.m_quad, b.m_quad); }
-    __forceinline void setSub(const hkVector4f& a, const hkVector4f& b) { m_quad = _mm_sub_ps(a.m_quad, b.m_quad); }
 
-    __m128 m_quad;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    mutable hkUint32 m_memSizeAndRefCount;
-};
 
-struct hkContainerHeapAllocator;
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    T& operator[](int i) const { return m_data[i]; }
 
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
-class hkMatrix3f
-{
-public:
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-};
 
-class hkRotationf : public hkMatrix3f
-{
-};
-
-class hkTransformf
-{
-public:
-    hkRotationf m_rotation;
-    hkVector4f m_translation;
-};
-
-class hkQuaternionf
-{
-public:
-    hkVector4f m_vec;
-};
-
-class hkQsTransformf
-{
-public:
-    // hkQsTransformf::setFromTransformNoScale
-    void hkQsTransformf_setFromTransform_hkTransformf(const hkTransformf& t);
-
-    hkVector4f m_translation;
-    hkQuaternionf m_rotation;
-    hkVector4f m_scale;
-};
 
 class hkDisplayGeometry;
 
-template<typename T>
-class hkArrayBase
-{
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkCriticalSection
 {
@@ -3069,121 +2093,27 @@ void hkDebugDisplay::displayGeometry(const hkArrayBase<hkDisplayGeometry*>& geom
 namespace ns_hkDebugDisplay_displayAabb {
 typedef uint32_t hkUint32;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResultEnum m_enum;
-};
 
 namespace hkColor
 {
     typedef hkUint32 Argb;
 }
 
-class hkTransformf;
-class hkQsTransformf;
 
-class hkVector4f
-{
-public:
-    void setTransformedPos(const hkTransformf& t, const hkVector4f& v);
-    void setTransformedPos(const hkQsTransformf& t, const hkVector4f& v);
 
-    // (Havok declares these HK_FORCE_INLINE.)
-    __forceinline void setZero() { m_quad = _mm_setzero_ps(); }
-    __forceinline float& operator()(int i) { return m_quad.m128_f32[i]; }
-    __forceinline const float& operator()(int i) const { return m_quad.m128_f32[i]; }
-    __forceinline void set(float a, float b, float c, float d = 0.0f) { m_quad = _mm_setr_ps(a, b, c, d); }
-    __forceinline void setAdd(const hkVector4f& a, const hkVector4f& b) { m_quad = _mm_add_ps(a.m_quad, b.m_quad); }
-    __forceinline void setSub(const hkVector4f& a, const hkVector4f& b) { m_quad = _mm_sub_ps(a.m_quad, b.m_quad); }
 
-    __m128 m_quad;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    mutable hkUint32 m_memSizeAndRefCount;
-};
 
-struct hkContainerHeapAllocator;
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    T& operator[](int i) const { return m_data[i]; }
 
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
-class hkMatrix3f
-{
-public:
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-};
 
-class hkRotationf : public hkMatrix3f
-{
-};
-
-class hkTransformf
-{
-public:
-    hkRotationf m_rotation;
-    hkVector4f m_translation;
-};
-
-class hkQuaternionf
-{
-public:
-    hkVector4f m_vec;
-};
-
-class hkQsTransformf
-{
-public:
-    // hkQsTransformf::setFromTransformNoScale
-    void hkQsTransformf_setFromTransform_hkTransformf(const hkTransformf& t);
-
-    hkVector4f m_translation;
-    hkQuaternionf m_rotation;
-    hkVector4f m_scale;
-};
 
 class hkDisplayGeometry;
 
-class hkAabb
-{
-public:
-    hkVector4f m_min;
-    hkVector4f m_max;
-};
 
-template<typename T>
-class hkArrayBase
-{
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkCriticalSection
 {

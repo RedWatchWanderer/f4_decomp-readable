@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <new>
+#include "havok_base.h"
 
 // @f4 0x141986440
 namespace ns_getVtablehkbStringEventPayload {
@@ -30,7 +31,6 @@ namespace ns_hkbNamedEventPayload_ctor {
 // src: PC_PDB_2019 0x1419864c0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-class hkFinishLoadedObjectFlag { public: int unk00; };
 
 class hkbEventPayload
 {
@@ -40,14 +40,6 @@ public:
     uint8_t pad08[0x8];
 };
 
-class hkStringPtr
-{
-public:
-    hkStringPtr(hkFinishLoadedObjectFlag);
-    ~hkStringPtr();
-
-    uint8_t data[0x8];
-};
 
 class hkbNamedEventPayload : public hkbEventPayload
 {
@@ -68,7 +60,6 @@ namespace ns_hkbStringEventPayload_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x1419865a0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-class hkFinishLoadedObjectFlag { public: int unk00; };
 
 class hkbEventPayload
 {
@@ -78,14 +69,6 @@ public:
     uint8_t pad08[0x8];
 };
 
-class hkStringPtr
-{
-public:
-    hkStringPtr(hkFinishLoadedObjectFlag);
-    ~hkStringPtr();
-
-    uint8_t data[0x8];
-};
 
 class hkbStringEventPayload : public hkbEventPayload
 {
@@ -109,15 +92,6 @@ namespace ns_hkbNamedEventPayload_scalar_deleting_dtor {
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 class hkMemoryRouter
 {
@@ -139,11 +113,6 @@ inline hkMemoryRouter& hkMemoryRouter::getInstance()
     return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
 }
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {
@@ -152,13 +121,6 @@ public:
     uint16_t m_memSizeAndFlags;
 };
 
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-
-    uint8_t unk00[0x8];
-};
 
 class __declspec(novtable) hkbNamedEventPayload : public hkReferencedObject
 {
@@ -195,15 +157,6 @@ namespace ns_hkbNamedStringEventPayload_scalar_deleting_dtor {
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 class hkMemoryRouter
 {
@@ -225,11 +178,6 @@ inline hkMemoryRouter& hkMemoryRouter::getInstance()
     return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
 }
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {
@@ -238,13 +186,6 @@ public:
     uint16_t m_memSizeAndFlags;
 };
 
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-
-    uint8_t unk00[0x8];
-};
 
 class __declspec(novtable) hkbNamedStringEventPayload : public hkReferencedObject
 {

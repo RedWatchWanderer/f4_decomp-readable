@@ -26,6 +26,8 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "shared/BGSEquipIndex.h"
+#include "shared/BGSSaveGameBuffer.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -436,7 +438,6 @@ class TESBoundObject;
 class TESPackage;
 class TESTopicInfo;
 class TrapEntry;
-class BGSEquipIndex;
 struct BGSEquipSlot;
 enum BIPED_OBJECT
 {
@@ -675,7 +676,6 @@ namespace BGSBodyPartDefs
 }
 
 
-class BGSSaveGameBuffer;
 class BGSSaveFormBuffer;
 class BGSImpactDataSet;
 class BGSMaterialType;
@@ -683,14 +683,6 @@ class TESAmmo;
 class TESObjectWEAP;
 class TBO_InstanceData;
 
-// src: PDB 1.10.155 (class, members, the size, 0x4, and SaveGame with its parameter)
-class BGSEquipIndex
-{
-public:
-    void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const;
-
-    unsigned int uiIndex;
-};
 
 // src: PDB 1.10.155 (class, members, the size, 0x18, GetActorCauseID and iActorCauseID)
 class ActorCause
@@ -727,68 +719,6 @@ public:
     char* pBuffer;
 };
 
-// src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, the SaveData overloads used here
-// and SaveSimpleData, SaveFormID and SaveVariableSizedValue, with their parameters); SaveData writes a value of its own
-// size directly and hands any other size to SaveDataEndian, and SaveSimpleData grows the buffer when needed, as the
-// game's own copies of them do
-class BGSSaveGameBuffer
-{
-public:
-    virtual ~BGSSaveGameBuffer();
-
-    void SaveDataEndian(const void* apData, unsigned int auiSize, unsigned int auiElementSize,
-                        unsigned int aiUnusuedMetaDataArg);
-
-    void SaveData(const float* apData, unsigned int auiSize, unsigned int aiUnusuedMetaDataArg)
-    {
-        if (auiSize == sizeof(float))
-            SaveSimpleData(*apData);
-        else
-            SaveDataEndian(apData, auiSize, sizeof(float), aiUnusuedMetaDataArg);
-    }
-    void SaveData(const int* apData, unsigned int auiSize, unsigned int aiUnusuedMetaDataArg)
-    {
-        if (auiSize == sizeof(int))
-            SaveSimpleData(*apData);
-        else
-            SaveDataEndian(apData, auiSize, sizeof(int), aiUnusuedMetaDataArg);
-    }
-    void SaveData(const unsigned __int64* apData, unsigned int auiSize, unsigned int aiUnusuedMetaDataArg)
-    {
-        if (auiSize == sizeof(unsigned __int64))
-            SaveSimpleData(*apData);
-        else
-            SaveDataEndian(apData, auiSize, sizeof(unsigned __int64), aiUnusuedMetaDataArg);
-    }
-    void SaveData(const NiPoint3* apData, unsigned int auiSize, unsigned int aiUnusuedMetaDataArg)
-    {
-        if (auiSize == sizeof(NiPoint3))
-            SaveSimpleData(*apData);
-        else
-            SaveDataEndian(apData, auiSize, sizeof(float), aiUnusuedMetaDataArg);
-    }
-    void SaveData(const NiMatrix3* apData, unsigned int auiSize, unsigned int aiUnusuedMetaDataArg);
-
-    template <class T>
-    void SaveSimpleData(T aData)
-    {
-        unsigned int newPosition = iBufferPosition + sizeof(T);
-        if (newPosition > iBufferSize)
-            ExpandBuffer(newPosition);
-        *reinterpret_cast<T*>(Buffer.pBuffer + iBufferPosition) = aData;
-        iBufferPosition = newPosition;
-    }
-
-    void SaveFormID(const TESForm* apForm, unsigned int aiUnusuedMetaDataArg);
-    void SaveVariableSizedValue(unsigned int aiVariableValue);
-
-protected:
-    void ExpandBuffer(unsigned int);
-
-    BGSSaveLoadBuffer Buffer;
-    unsigned int iBufferSize;
-    unsigned int iBufferPosition;
-};
 
 // src: PDB 1.10.155 (class, the base, the size, 0x30)
 class BGSSaveFormBuffer : public BGSSaveGameBuffer

@@ -6,6 +6,8 @@
 #include <windows.h>
 #include <new>
 #include "shared/hkObj.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141aaabd0
 namespace ns_hkDisplayMesh_ctor {
@@ -21,15 +23,7 @@ struct hkVector4f {
     __m128 m;
 };
 
-class hkQuaternionf {
-public:
-    float x, y, z, w;
-};
 
-class hkMatrix4f {
-public:
-    hkVector4f m_col[4];
-};
 
 struct hkRotationf {
     hkVector4f m_col[3];
@@ -395,12 +389,6 @@ hkRefPtr::~hkRefPtr() {
 namespace ns_hkDisplayMesh_operator_delete {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
 class hkMemoryRouter {
 public:

@@ -20,6 +20,11 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "shared/Position.h"
 #include "shared/ScatterTable.h"
+#include "Setting.h"
+#include "shared/HashTable.h"
+#include "NiAVObject.h"
+#include "shared/AlwaysMatchFunctor.h"
+#include "NiPointer.h"
 
 // @f4 0x142809160
 namespace ns_BSPreCulledObjects_UpdateIDto3DMap {
@@ -32,10 +37,6 @@ public:
     long m_uiRefCount; // 0x8
 };
 
-struct AlwaysMatchFunctor
-{
-    uint8_t unused;
-};
 
 extern unsigned char BSPreCulledObjects_bUsePreCulledObjects_uValue_str;
 extern unsigned char BSPreCulledObjects_IDto3Dmap_at_8[];
@@ -1068,9 +1069,6 @@ void AddToCullingGroup(BSCullingGroup &arCullingGroup,
 
 // @f4 0x14280a160
 namespace ns_BSPreCulledObjects_AddToShadowCullingGroup {
-struct NiBound {
-  float x, y, z, radius;
-};
 struct NiAVObject {
   char sceneState[0xb0];
   NiBound worldBound;
@@ -2435,48 +2433,7 @@ namespace BSCRC32
 void GenerateCRC(unsigned int& auiCRC, unsigned int auiData, unsigned int auiSeed);
 }
 
-class NiAVObject : public NiRefObject
-{
-};
 
-// src: PC_PDB_2019 (NiPointer<T>: the Gamebryo intrusive smart pointer)
-template <class T>
-class NiPointer
-{
-public:
-    // Q14: the initializer's store is repeated after the count, as in the game's copies (verified form of 0x14075fae0)
-    NiPointer(const NiPointer& arOther) : m_pObject(arOther.m_pObject)
-    {
-        T* pObject = arOther.m_pObject;
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* pObject)
-    {
-        if (m_pObject != pObject)
-        {
-            T* pOld = m_pObject;
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(const NiPointer& ptr)
-    {
-        return operator=(ptr.m_pObject);
-    }
-
-    T* m_pObject;
-};
 
 template <class Key, class Value, class Storage>
 struct BSTScatterTableEntry
@@ -3393,13 +3350,6 @@ struct HashEntry
     HashEntry* next;
 };
 
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-};
 
 // Finds an unused entry by scanning the table backwards from its free cursor; returns it, or null when none are free.
 HashEntry* BSTScatterTableKernel_GetNewEntry_BSTTuple_bool(HashTable* table, HashEntry* entries)
@@ -3428,13 +3378,6 @@ struct HashEntry
     HashEntry* next;
 };
 
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-};
 
 // Finds an unused entry by scanning the table backwards from its free cursor; returns it, or null when none are free.
 HashEntry* BSTScatterTableKernel_GetNewEntry_NiAVObject_BSTTuple(HashTable* table, HashEntry* entries)
@@ -3707,7 +3650,6 @@ namespace ns_BSTScatterTableKernel_QContainsKey_BSTTuple_bool {
 
 struct BGSFormChanges;
 
-struct BSTScatterTableDefaultKVStorage {};
 
 template <class T>
 struct BSTScatterTableDefaultHashPolicy {};
@@ -3718,8 +3660,6 @@ struct BSTScatterTableEntry {
     BSTScatterTableEntry* next;
 };
 
-template <class T>
-struct BSTScatterTableHeapAllocator {};
 
 template <class Traits>
 struct BSTScatterTableKernel {
@@ -3754,7 +3694,6 @@ bool BSTScatterTableKernel<int>::QContainsKey(BSTScatterTableEntry const* apTabl
 
 // @f4 0x14280d0c0
 namespace ns_BSTScatterTableKernel_QContainsKey_NiAVObject_BSTTuple {
-struct NiAVObject;
 struct ScatterEntry {
     NiAVObject* m_key;
     void* m_value[2];
@@ -3844,7 +3783,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& uiCRC, unsigned __int64 uiData, unsigned int uiSeed);
 }
 
-class NiAVObject;
 
 template <class T1, class T2>
 struct BSTTuple
@@ -3864,7 +3802,6 @@ struct BSTScatterTableDefaultHashPolicy
     }
 };
 
-struct BSTScatterTableDefaultKVStorage;
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
 struct BSTScatterTableTraits
@@ -4754,15 +4691,7 @@ void init_BSPreCulledObjects_VisibleTrackedObjSet()
 
 // @f4 0x142b4b4f0
 namespace ns_init_BSPreCulledObjects_bUsePreCulledObjects {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -4917,16 +4846,7 @@ void atexit_BSPreCulledObjects_VisibleTrackedObjSet() { BSTScatterTableBase_dtor
 
 // @f4 0x142c08f60
 namespace ns_atexit_BSPreCulledObjects_bUsePreCulledObjects {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* BSPreCulledObjects_bUsePreCulledObjects;

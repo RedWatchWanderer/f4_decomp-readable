@@ -6,6 +6,7 @@
 #include <windows.h>
 #include <xmmintrin.h>
 #include "shared/hknpApiCommand.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x14176fd80
 namespace ns_hknpApiCommandProcessor_print {
@@ -388,16 +389,7 @@ void hknpApiCommandProcessor::print(const Command& command, hkOstream& stream) c
 
 // @f4 0x1417706c0
 namespace ns_hknpAddBodyCommand_executeCommand {
-struct hknpBodyId
-{
-	unsigned int m_id;
-};
 
-class hkQuaternionf
-{
-public:
-	float m_floats[4];
-};
 
 class hknpActivationBehavior
 {
@@ -409,12 +401,6 @@ public:
 	};
 };
 
-template <class T, class U>
-class hkFlags
-{
-public:
-	U m_storage;
-};
 
 class hknpWorld
 {
@@ -488,16 +474,7 @@ void hknpAttachBodyCommand_executeCommand(const hknpAttachBodyCommand* self, Wor
 
 // @f4 0x141770a00
 namespace ns_hknpSetBodyOrientationCommand_executeCommand {
-struct hknpBodyId
-{
-	unsigned int m_id;
-};
 
-class hkQuaternionf
-{
-public:
-	float m_floats[4];
-};
 
 class hknpActivationBehavior
 {
@@ -509,12 +486,6 @@ public:
 	};
 };
 
-template <class T, class U>
-class hkFlags
-{
-public:
-	U m_storage;
-};
 
 class hknpWorld
 {
@@ -594,33 +565,8 @@ namespace ns_hknpAddBodyCommand_printCommand {
 // hknpAddBodyCommand::printCommand
 // src: PC_PDB_2019 0x141770d00 (Havok/Physics/Physics/Dynamics/World/Commands/hknpCommands.cpp)
 
-// src: Havok (hkBool, a one-byte bool)
-class hkBool
-{
-public:
-    char m_bool;
-};
 
-// src: Havok (hkOstream, reduced to the operators used here)
-class hkOstream
-{
-public:
-    hkOstream& operator<<(const char* str);
-    hkOstream& operator<<(unsigned int u);
-    hkOstream& operator<<(int i);
-    hkOstream& operator<<(char c);
-    hkOstream& operator<<(hkBool b);
-};
 
-// src: Havok (hkFlags<ENUM, STORAGE>)
-template <typename ENUM, typename STORAGE>
-class hkFlags
-{
-public:
-    STORAGE get() const { return m_storage; }
-
-    STORAGE m_storage;
-};
 
 class hknpWorld
 {
@@ -629,13 +575,6 @@ public:
     enum AdditionFlagsEnum { };
 };
 
-// src: Havok (hknpBodyId, a 32-bit handle)
-struct hknpBodyId
-{
-    unsigned int m_serialAndIndex;
-
-    unsigned int value() const { return m_serialAndIndex; }
-};
 
 // src: Havok (hkCommand header: size, type, filter bits)
 struct hkCommand
@@ -693,7 +632,6 @@ void hknpApplyAngularImpulseCommand_printCommand(const Command* command, void* w
 
 // @f4 0x141770df0
 namespace ns_hknpApplyLinearImpulseCommand_printCommand {
-class hkVector4f { public: float v[4]; };
 class hknpWorld;
 
 class hkOstream
@@ -1221,13 +1159,6 @@ void hknpSetBodyLinearVelocityCommand_printCommand(const Command* command, void*
 namespace ns_hknpSetBodyMassCommand_printCommand {
 class hknpWorld;
 
-class hkOstream
-{
-public:
-    hkOstream& operator<<(const char* str);
-    hkOstream& operator<<(unsigned int val);
-    hkOstream& operator<<(float val);
-};
 
 struct hknpSetBodyMassCommand : public hknpApiCommand
 {
@@ -1249,11 +1180,6 @@ void hknpSetBodyMassCommand::printCommand(hknpWorld* world, hkOstream& out) cons
 namespace ns_hknpSetBodyMaterialCommand_printCommand {
 class hknpWorld;
 
-class hkOstream
-{
-public:
-    uint8_t data[24];
-};
 
 hkOstream& hkOstream_operator_shl_char(hkOstream& out, uint8_t value);
 hkOstream& hkOstream_operator_shl_char_2(hkOstream& out, const char* text);
@@ -1410,12 +1336,6 @@ void hknpSetBodyPositionCommand::printCommand(hknpWorld* world, hkOstream& out) 
 namespace ns_hknpSetBodyQualityCommand_printCommand {
 struct hknpWorld;
 
-struct hkOstream
-{
-    hkOstream& operator<<(const char* text);
-    hkOstream& operator<<(unsigned int value);
-    hkOstream& operator<<(char value);
-};
 
 struct hknpSetBodyQualityCommand
 {
@@ -1477,32 +1397,13 @@ namespace ns_hknpSetBodyTransformCommand_printCommand {
 
 class hknpWorld;
 
-class hkTransformf
-{
-public:
-	float m_rotation[3][4];
-	float m_translation[4];
-};
 
-class hkOstream
-{
-public:
-	hkOstream& operator<<(const char* str);
-	hkOstream& operator<<(unsigned int value);
-	hkOstream& operator<<(int value);
-	hkOstream& operator<<(const hkTransformf& transform);
-};
 
 struct hknpActivationBehavior
 {
 	enum Enum { ACTIVATE, DO_NOT_ACTIVATE };
 };
 
-struct hknpBodyId
-{
-	unsigned int m_serialAndIndex;
-	unsigned int value() const { return m_serialAndIndex; }
-};
 
 struct hkCommand
 {
@@ -1512,9 +1413,6 @@ struct hkCommand
 	unsigned char m_primaryType;
 };
 
-struct hknpApiCommand : public hkCommand
-{
-};
 
 struct hknpSetBodyTransformCommand : public hknpApiCommand
 {
@@ -1619,13 +1517,6 @@ void hknpSetMaterialFrictionCommand::printCommand(hknpWorld* world, hkOstream_77
 namespace ns_hknpSetMaterialRestitutionCommand_printCommand {
 class hknpWorld;
 
-class hkOstream
-{
-public:
-    hkOstream& operator<<(const char* str);
-    hkOstream& operator<<(unsigned short val);
-    hkOstream& operator<<(float val);
-};
 
 struct hkHalf
 {
@@ -1643,10 +1534,6 @@ struct hkHalf
     int16_t m_value;
 };
 
-struct hknpMaterialId
-{
-    uint16_t m_value;
-};
 
 struct hknpApiCommand
 {
@@ -1671,10 +1558,6 @@ void hknpSetMaterialRestitutionCommand::printCommand(hknpWorld* world, hkOstream
 
 // @f4 0x1417719c0
 namespace ns_hknpSetPointVelocityCommand_printCommand {
-class hkVector4f {
-public:
-    __m128 m_quad;
-};
 
 class hkOstream {
 public:
@@ -1709,20 +1592,9 @@ void hknpSetPointVelocityCommand::printCommand(hknpWorld* world, hkOstream& out)
 
 // @f4 0x141771a40
 namespace ns_hknpSetWorldGravityCommand_printCommand {
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
 class hknpWorld;
 
-class hkOstream
-{
-public:
-    hkOstream& operator<<(const char* str);
-    hkOstream& operator<<(const hkVector4f& v);
-};
 
 struct hkCommand
 {
@@ -1732,9 +1604,6 @@ struct hkCommand
     uint16_t m_secondaryType;
 };
 
-struct hknpApiCommand : public hkCommand
-{
-};
 
 struct hknpSetWorldGravityCommand : public hknpApiCommand
 {
@@ -1771,12 +1640,6 @@ void hknpUpdateBodyCollisionCachesCommand_printCommand(int64_t argument1,uint64_
 namespace ns_hknpUpdateBodyFlagsCommand_printCommand {
 class hknpWorld;
 
-class hkOstream
-{
-public:
-    hkOstream& operator<<(const char* s);
-    hkOstream& operator<<(unsigned int i);
-};
 
 struct hknpApiCommand
 {

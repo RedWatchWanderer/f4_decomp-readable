@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <intrin.h>
 #include <type_traits>
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1414d4640
 namespace ns_hkArray_pushBack_2147483647_hknpConstraintIdDiscriminant {
@@ -72,11 +73,6 @@ void hkArray_hknpBodyId_hkContainerTempAllocator_pushBack(BodyIdArray* array, co
 namespace ns_hknpBodyManager_removeSingleBodyFromPendingAddLists {
 // src: PC_PDB_2019 0x1414d4740  hknpBodyManager::removeSingleBodyFromPendingAddLists (Havok 2014.1, hknpBodyManager.cpp)
 
-struct hknpBodyId
-{
-    hkUint32 m_serialAndIndex;
-    __forceinline int value() const { return (int)m_serialAndIndex; }
-};
 
 class hknpBodyManager
 {

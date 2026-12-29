@@ -4,6 +4,7 @@
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "NiPointer.h"
 #include <intrin.h>
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 enum IO_TASK_PRIORITY {};
 class QueuedFile {
@@ -126,10 +127,6 @@ template <class T, class DB> class RHandleType {
 };
 }
 
-struct BSTObjectArenaScrapAllocBase {
-    void *pHeap;
-    BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
     void *Allocate(unsigned) const;
 };

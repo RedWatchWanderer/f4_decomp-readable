@@ -58,11 +58,6 @@ struct hkUnpackedArray
     }
 };
 
-// hkStringPtr holds one pointer to a ref-counted string buffer.  // src: PDB 1.10.155
-struct hkStringPtr
-{
-    const char* m_string;
-};
 
 // src: PDB 1.10.155
 struct hclObjectSpaceSkinPNTBOperator

@@ -3,6 +3,11 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hkStringMapOperations.h"
 #include "shared/hkbEventBase.h"
+#include "shared/hkCachedHashMap.h"
+#include "shared/hkbClipTrigger.h"
+#include "hkbContext.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
+#include "shared/hkbVariableBindingSet.h"
 
 // @f4 0x1418b2bf0
 namespace ns_hkbBehaviorLinkingUtils_convertAnnotationsToTriggers_hkbClipGenerator {
@@ -66,7 +71,6 @@ namespace ns_hkbBehaviorLinkingUtils_convertAnnotationsToTriggers_hkbClipGenerat
 // Every field below is at its PDB offset; the checks at the end generate no code.
 
 template<class T0, class T1> class hkStringMap;
-template<class T0, class T1> class hkCachedHashMap;
 struct hkJob;
 class hkSemaphore;
 class hkaAnimatedReferenceFrame;
@@ -87,18 +91,14 @@ class hkbBehaviorLinkingUtils;
 class hkbBindable;
 class hkbBindableCollector;
 class hkbClipGenerator;
-class hkbClipTrigger;
 class hkbClipTriggerArray;
-class hkbContext;
 class hkbGenerator;
-class hkbGeneratorPartitionInfo;
 class hkbGeneratorSyncInfo;
 class hkbNode;
 struct hkbNodeChildInfo;
 struct hkbNodeInfo;
 class hkbSymbolIdMap;
 struct hkbSyncVariableSetup;
-class hkbVariableBindingSet;
 enum hkJobSpuType {};   // enumerators are not in the PDB facts
 enum hkJobType {};   // enumerators are not in the PDB facts
 enum hkbNodeType {};   // enumerators are not in the PDB facts
@@ -173,15 +173,6 @@ public:
     };
     hkaAnimationSampleOnlyJob::AnimationData* m_animData;   // 0x30
     int m_numAnims;   // 0x38
-};
-// havok/source/behavior/behavior/generator/hkbgeneratorpartitioninfo.h:16  (size 0x28)
-class hkbGeneratorPartitionInfo
-{
-public:
-    unsigned int m_boneMask[8];   // 0x0
-    unsigned int m_partitionMask[1];   // 0x20
-    short m_numBones;   // 0x24
-    short m_numMaxPartitions;   // 0x26
 };
 // havok/source/behavior/behavior/node/hkbbindable.h:30  (size 0x30)
 class hkbBindable : public hkReferencedObject
@@ -264,16 +255,6 @@ public:
     hkBool m_atEnd;   // 0x150
     hkBool m_ignoreStartTime;   // 0x151
     hkBool m_pingPongBackward;   // 0x152
-};
-// havok/source/behavior/behavior/variables/hkbvariablebindingset.h:25  (size 0x28)
-class hkbVariableBindingSet : public hkReferencedObject
-{
-public:
-    struct Binding;
-    hkArray<hkbVariableBindingSet::Binding,hkContainerHeapAllocator> m_bindings;   // 0x10
-    int m_indexOfBindingToEnable;   // 0x20
-    hkBool m_hasOutputBinding;   // 0x24
-    hkBool m_initializedOffsets;   // 0x25
 };
 // havok/source/behavior/behavior/node/hkbnodeinfo.h:52  (size 0x40)
 struct hkbNodeInfo

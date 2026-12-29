@@ -20,6 +20,9 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/RefCounted.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "BSTEventSink.h"
 
 // @f4 0x140ca24c0
 namespace ns_MenuTopic_lambda_3917b636_operator_call {
@@ -61,7 +64,6 @@ namespace ns_MenuTopicManager_ctor {
 
 class MenuOpenCloseEvent;
 struct PositionPlayerEvent;
-struct TESObjectREFR;
 struct BSInputEnableLayer;
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -567,15 +569,6 @@ void MenuTopicManager::ClearData()
 // @f4 0x140ca29a0
 namespace ns_MenuTopicManager_Initialize {
 extern const unsigned BSUntypedPointerHandle_21_5_hNull;
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() throw() {
-    unsigned remaining =
-        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(remaining & 0x3ff))
-      DeleteThis();
-  }
-};
 class BGSScene {
 public:
   char sceneData[0xb8];
@@ -671,7 +664,6 @@ public:
       : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectHandle;
 
@@ -682,8 +674,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
@@ -1153,13 +1143,6 @@ class BSInputEnableLayer;
 class BSTSmartPointerIntrusiveRefCount;
 class BSTSingletonSDMOpStaticBuffer;
 
-// src: symbol map (BSTEventSink<T>)
-template <class T>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 // src: symbol map (BSTSingletonSDM<T, BSTSingletonSDMOpStaticBuffer>)
 template <class T, class Op>
@@ -1823,14 +1806,6 @@ int MenuTopic_lambda_0a820ad1_operator_call(void* apArg1)
 
 // @f4 0x140ca4f20
 namespace ns_MenuTopic_lambda_6061ab7a_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 

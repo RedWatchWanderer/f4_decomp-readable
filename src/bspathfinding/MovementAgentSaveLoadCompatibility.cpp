@@ -504,13 +504,11 @@ CombatInventoryItem* CombatInventoryItem::MovementHandlerAgentTranslationControl
 // @f4 0x142530030
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementHandlerAgentAngleControllerLoadScrapper {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementAgent;
 
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -538,13 +536,11 @@ void* IBSTCreator<MovementAgent>::AutoRegisterCreator_scalar_deleting_dtor_Movem
 // @f4 0x142530080
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementHandlerAgentLargeDeltaLoadScrapper {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementAgent;
 
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -572,13 +568,11 @@ void* IBSTCreator<MovementAgent>::AutoRegisterCreator_scalar_deleting_dtor_Movem
 // @f4 0x1425300d0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementHandlerAgentTranslationControllerLoadScrapper {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementAgent;
 
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -630,13 +624,11 @@ void* AutoRegisterFactory_scalar_deleting_dtor_MovementHandlerAgentAngleControll
 // @f4 0x142530170
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementHandlerAgentLargeDeltaLoadScrapper {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementAgent;
 
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -664,13 +656,11 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 // @f4 0x1425301c0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementHandlerAgentTranslationControllerLoadScrapper {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementAgent;
 
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -698,13 +688,11 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 // @f4 0x142530210
 namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgentAngleControllerLoadScrapper {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementAgent;
 
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -732,13 +720,11 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 // @f4 0x142530260
 namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgentLargeDeltaLoadScrapper {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementAgent;
 
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -766,13 +752,11 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 // @f4 0x1425302b0
 namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgentTranslationControllerLoadScrapper {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementAgent;
 
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -799,7 +783,6 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 
 // @f4 0x142530300
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementHandlerAgentAngleControllerLoadScrapper {
-class MovementAgent;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -833,7 +816,6 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementHandlerAgentAngleControlle
 
 // @f4 0x142530350
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementHandlerAgentLargeDeltaLoadScrapper {
-class MovementAgent;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -868,13 +850,11 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementHandlerAgentLargeDeltaLoad
 // @f4 0x1425303a0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementHandlerAgentTranslationControllerLoadScrapper {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementAgent;
 
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>

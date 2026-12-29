@@ -17,6 +17,10 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "TESForm.h"
+#include "NiPointer.h"
+#include "shared/CombatBehaviorStack.h"
+#include "shared/IProcedureTreeExecState.h"
 
 // @f4 0x1410c5770
 namespace ns_CombatBehaviorResource_lambda_3917b636_operator_call {
@@ -738,7 +742,6 @@ void Owner_CombatBehaviorResource_ClearOwner::CombatBehaviorResource_ClearOwner(
 
 // @f4 0x1410c5f10
 namespace ns_CombatBehaviorResource_SaveGame {
-class TESForm;
 
 // src: PC_PDB_2019 (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
@@ -1137,15 +1140,6 @@ public:
     unsigned int flags;
 };
 
-// src: PC_PDB_2019 layout
-template <class T>
-class NiPointer {
-public:
-    T* operator->() const { return object; }
-
-private:
-    T* object;
-};
 
 // src: PC_PDB_2019 layout
 template <class T>
@@ -1222,14 +1216,6 @@ public:
 class CombatBehaviorTreeNode;
 class CombatBehaviorController;
 
-class CombatBehaviorStack
-{
-public:
-    // Names inferred from stack operations.
-    char* pBuffer;
-    unsigned uiCapacity;
-    unsigned uiUsed;
-};
 
 template <class T, class U> struct BSTTuple { T first; U second; };
 template <class T, unsigned N> class BSTSmallArray
@@ -1820,7 +1806,6 @@ unsigned int BSTArray_Add_CombatBehaviorThread(Object* apThis, unsigned int auiA
 
 // @f4 0x1410c6fb0
 namespace ns_FindFirstGreaterEqualSorted_CombatBehaviorResource {
-class IProcedureTreeExecState;
 
 class BGSProcedureTreeSimultaneousExecState {
 public:
@@ -1896,12 +1881,6 @@ template unsigned int FindFirstGreaterEqualSorted_CombatBehaviorThread<
 namespace ns_FindFirstGreaterEqualSorted_BSTTuple_uint_CombatBehaviorThread_TupleUtils_FirstObjectSortingFunctor_bool {
 class CombatBehaviorThread;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 template <class T1, class T2>
 struct BSTTuple

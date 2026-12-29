@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <type_traits>
 #include <stdint.h>
+#include "NiObject.h"
 
 // @f4 0x141c2ee00
 namespace ns_NiTransformData_LoadBinary {
@@ -237,12 +238,6 @@ void NiTransformData::SaveBinary(NiStream& stream)
 namespace ns_NiTransformData_IsEqual {
 // src: PC_PDB_2019 0x141c2f170
 
-// Base of the scene-graph objects; no data of its own.
-class NiObject : public NiRefObject
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);
-};
 
 class NiAnimationKey
 {

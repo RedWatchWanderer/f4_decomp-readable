@@ -1,5 +1,6 @@
 // Functions of lib/expat-2.1.0/xmlrole in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/Extra.h"
 
 // @f4 0x14244d110
 namespace ns_element6 {
@@ -130,11 +131,6 @@ __int64 element2(__int64 a1, int a2, __int64 a3, __int64 a4, QueryContext *a5)
 
 // @f4 0x14244dc80
 namespace ns_externalSubset0 {
-// An 8-byte value passed through unchanged.
-struct Extra
-{
-    void* value;
-};
 
 int externalSubset1(void** handler, int code, void* a, void* b, Extra c);
 

@@ -8,63 +8,8 @@
 
 // @f4 0x141ed2c10
 namespace ns_hkbEvaluateHandleModifier_dtor {
-// src: Havok (hkBaseObject)
-class hkBaseObject
-{
-public:
-	virtual ~hkBaseObject() {}
-};
 
-// src: Havok (hkReferencedObject, reduced: 16-bit reference count in the low half of the word at +8, memory size
-// and flags in the high half; a size of 0 marks an object that is never freed)
-class hkReferencedObject : public hkBaseObject
-{
-public:
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void deleteThisReferencedObject() const;   // slot 3
 
-	void removeReference() const
-	{
-		if (m_memSizeAndFlags != 0)
-		{
-			long oldValue;
-			long newValue;
-			do
-			{
-				oldValue = m_countAndSize;
-				newValue = ((oldValue - 1) ^ oldValue) & 0xffff ^ oldValue;
-			} while (_InterlockedCompareExchange(&m_countAndSize, newValue, oldValue) != oldValue);
-			if ((short)newValue == 0)
-				deleteThisReferencedObject();
-		}
-	}
-
-	union
-	{
-		mutable volatile long m_countAndSize;
-		struct
-		{
-			short m_referenceCount;
-			unsigned short m_memSizeAndFlags;
-		};
-	};
-};
-
-// src: Havok (hkRefPtr<T>)
-template <class T>
-class hkRefPtr
-{
-public:
-	~hkRefPtr()
-	{
-		if (m_pntr)
-			m_pntr->removeReference();
-		m_pntr = 0;
-	}
-
-	T* m_pntr;
-};
 
 class hkLocalFrame;
 class hkbCharacter;

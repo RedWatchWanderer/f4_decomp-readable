@@ -2,30 +2,10 @@
 #include "f4_common.h"
 #include "hkAabb16.h"
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1417907a0
 namespace ns_hknpHybridBroadPhaseUtils_addBody {
-struct hknpBodyId {
-  hkUint32 m_value;
-};
-class hknpShape;
-class hknpBody {
-public:
-  hkTransformf m_transform;
-  hkUint32 m_flags, m_collisionFilterInfo;
-  const hknpShape *m_shape;
-  hkAabb16 m_aabb;
-  hknpBodyId m_id, m_nextAttachedBodyId;
-  hkUint32 m_motionId, m_broadPhaseId;
-  hkUint16 m_materialId;
-  hkUint8 m_qualityId, m_timAngle;
-  hkUint16 m_maxTimDistance, m_maxContactDistance;
-  hkUint32 m_indexIntoActiveListOrDeactivatedIslandId;
-  hkHalf m_radiusOfComCenteredBoundingSphere;
-  hkUint8 m_spuFlags, m_shapeSizeDiv16;
-  hkInt16 m_motionToBodyRotation[4];
-  hkUint64 m_userData;
-};
 
 template <class Key, class Index, class Volume> class hknpHybridAabbTree {
 public:

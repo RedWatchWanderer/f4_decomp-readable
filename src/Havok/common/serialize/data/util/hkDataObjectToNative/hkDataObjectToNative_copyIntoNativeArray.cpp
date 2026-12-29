@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hkDataObject_Handle.h"
 
 // src: Havok 2014.1.0 SDK, Common/Serialize/Data/hkDataObjectImpl.h (hkDataRefCounted layout and reference operations)
 // src: Havok 2014.1.0 SDK, Common/Serialize/Data/hkDataObject.h (hkDataObject / hkDataArray wrapper layouts)
@@ -16,11 +17,6 @@ public:
 	struct Type;
 };
 
-struct hkDataObject_Handle
-{
-	void* p0;
-	void* p1;
-};
 
 struct hkStridedBasicArray;
 

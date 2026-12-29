@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include <math.h>
 #include <intrin.h>
+#include "MemoryManager.h"
 
 // @f4 0x1402af2d0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -106,7 +107,6 @@ void BGSDismembermentManager::AddDismembermentVelocityToLimb(Actor const& arActo
 
 // @f4 0x1402b20e0
 namespace ns_BSDismember_CloneBone {
-class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence) throw();
@@ -324,11 +324,6 @@ namespace ns_BSTArray_ForEach_lambda_49bfad98 {
 // addr: 0x1402b85f0
 // src: reasoned, PC_PDB_2019 0x1402b85f0 (BSTArray of BSSubIndexTriShape pointers, ForEach with a BSDismember lambda)
 
-class BSFixedString
-{
-public:
-    const char* data;
-};
 
 class BSGeometrySegmentData;
 

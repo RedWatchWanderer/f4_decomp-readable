@@ -1,8 +1,8 @@
 #include "f4_common.h"
+#include "BSExtraData.h"
 
 class BGSSoundCategory;
 class BGSSoundOutput;
-class BSExtraData;
 class DialogueItem;
 class ExtraDataList;
 class MemoryManager;

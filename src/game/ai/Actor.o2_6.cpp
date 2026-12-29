@@ -5,6 +5,8 @@
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
 #include <stdint.h>
+#include "shared/FACTION_RANK.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140d85d90
 namespace ns_Actor_ComputeOffsetForFollowers {
@@ -56,7 +58,6 @@ namespace ns_Actor_GetFactionMinorCrime {
 // addr: 0x140da2b30
 // src: public symbol Actor::GetFactionMinorCrime, PC_PDB_2019 0x140da2b30
 
-struct BSExtraData;
 struct ExtraDataList;
 
 // A faction record; the minor-crime reaction is at +0xf4.
@@ -155,7 +156,6 @@ namespace ns_Actor_GetFactionMajorCrime {
 // addr: 0x140da2c40
 // src: public symbol Actor::GetFactionMajorCrime, PC_PDB_2019 0x140da2c40
 
-struct BSExtraData;
 struct ExtraDataList;
 
 // A faction record; the major-crime value is at +0xf0.
@@ -252,9 +252,6 @@ int LocalActor::Actor_GetFactionMajorCrime()
 // @f4 0x140da3ac0
 namespace ns_Actor_SetFactionRank {
 class TESFaction;
-struct FACTION_RANK;
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 typedef BSTArray<FACTION_RANK, BSTArrayHeapAllocator> FactionRanks;
 class ExtraDataList {
 public:

@@ -5,6 +5,9 @@
 #include <new>
 #include "shared/BSTIteratorBase.h"
 #include "shared/IDebugText.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/NiColorA.h"
+#include "MemoryManager.h"
 
 // @f4 0x14211afc0
 namespace ns_DebugText_ClearText {
@@ -24,7 +27,6 @@ enum DEBUGTEXT_JUSTIFY
     DEBUGTEXT_JUSTIFY_LEFT = 0
 };
 
-class DynamicMemoryManagementPol;
 
 // src: PC_PDB_2019 (BSStringT<char,-1,DynamicMemoryManagementPol>; Set bound in the shared map)
 template <class CharT, int N, class Policy>
@@ -104,13 +106,6 @@ public:
     void* pAllocator;
 };
 
-// src: PC_PDB_2019 (IDebugText: the interface, one vftable pointer)
-class IDebugText
-{
-public:
-    virtual ~IDebugText();
-    virtual bool ClearText(int aiXPos, int aiYPos, DEBUGTEXT_JUSTIFY aeJustify) = 0;
-};
 
 // src: PC_PDB_2019 (DebugText, 0x60 bytes)
 class DebugText : public IDebugText
@@ -168,10 +163,6 @@ bool DebugText::ClearText(int aiXPos, int aiYPos, DEBUGTEXT_JUSTIFY aeJustify)
 
 // @f4 0x14211b2f0
 namespace ns_DebugText_Print_float {
-class NiColorA {
-public:
-  float r, g, b, a;
-};
 struct DrawText {
   virtual void Destroy();
   virtual void AddRef();
@@ -191,7 +182,6 @@ struct DebugTextData {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) unsigned etMemContextS;
-class MemoryManager;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
 extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 extern void ResizeDrawText(DrawText &, float, float, int);

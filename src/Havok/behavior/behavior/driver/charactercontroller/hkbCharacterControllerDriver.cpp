@@ -13,18 +13,8 @@
 
 // @f4 0x14198bf70
 namespace ns_hkbCharacterControllerDriver_ctor {
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject();
-};
-class hkReferencedObject : public hkBaseObject {
-public:
-    hkReferencedObject() : m_memSizeAndRefCount(0xffff0001) {}
-    uint32_t m_memSizeAndRefCount;
-};
 class hkbCharacterController;
 template <class T> struct hkRefPtr { T* ptr; hkRefPtr() : ptr(0) {} };
-class hkVector4f { public: __m128 m_quad; hkVector4f() {} hkVector4f(const hkVector4f& other) : m_quad(other.m_quad) {} };
 extern hkVector4f g_vectorfConstants_2_m128_f32_0;
 class hkbCharacterControllerDriver : public hkReferencedObject {
 public:
@@ -240,10 +230,6 @@ bool hkbCharacterControllerDriver_isIntegratedWithPhysics(const hkbCharacterCont
 namespace ns_hkbCharacterControllerDriver_getLinearVelocity {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-struct hkVector4f
-{
-    uint8_t unknown000[0x30];
-};
 
 struct hkbCharacterControllerDriver
 {
@@ -323,14 +309,6 @@ struct Object
     void hkbCharacterControllerDriver_reset();
 };
 
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf2();
-    virtual void vf1();
-    virtual void vf3() throw();
-    unsigned int m8;
-};
 
 static inline void HkRemoveReference(void* p)
 {
@@ -477,48 +455,6 @@ void hkbCharacterControllerDriver_operator_delete(GameObject* object, uint64_t i
 
 // @f4 0x14198c750
 namespace ns_hkRefPtr_hkbCharacterController_operator_assign {
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void calcContentStatistics();
-    virtual void getClassType();
-    virtual void deleteObj();
-
-    union {
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        long m_memSizeAndRefCount;
-    };
-
-    void addReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal + 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-        }
-    }
-
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(newVal) == 0) {
-                const_cast<hkReferencedObject*>(this)->deleteObj();
-            }
-        }
-    }
-};
 
 class Obj : public hkReferencedObject {};
 
@@ -573,36 +509,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x14198c880
 namespace ns_hkRefPtr_hkbCharacterController_setAndDontIncrementRefCount {
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void calcContentStatistics();
-    virtual void getClassType();
-    virtual void deleteObj();
-
-    union {
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        long m_memSizeAndRefCount;
-    };
-
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(newVal) == 0) {
-                const_cast<hkReferencedObject*>(this)->deleteObj();
-            }
-        }
-    }
-};
 
 struct Obj : public hkReferencedObject {};
 

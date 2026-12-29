@@ -9,6 +9,7 @@
 #include <new>
 #include "shared/BSTArrayIterator.h"
 #include "shared/ManagedObject.h"
+#include "shared/ScatterEntry.h"
 
 // @f4 0x140bbf720
 namespace ns_StartMenuBase_SendInputMappings {
@@ -871,12 +872,6 @@ namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSTSetKeyVa
 // Folds an eight-byte value into a CRC-32 hash, writing the result.
 void BSCRC32_GenerateCRC_uint64(unsigned int* a_result, unsigned __int64 a_value, unsigned int a_seed);
 
-// One entry of the scatter table (16 bytes, as BSTScatterTableKernel_SetAtIfNotPresent_BSFixedString_BSTSetKeyValuePolicy indexes them): the key and the next entry of the chain.
-struct ScatterEntry
-{
-	unsigned __int64 m_key;           // 00
-	ScatterEntry* m_next;   // 08
-};
 
 // A scatter (open hash) table keyed by an eight-byte value, its entries at +0x20.
 struct ScatterTable

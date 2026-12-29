@@ -2,6 +2,9 @@
 #include "NiRefObject.h"
 #include <float.h>
 #include <intrin.h>
+#include "MemoryManager.h"
+#include "NiPointer.h"
+#include "NiObject.h"
 
 // src: PC_PDB_2019 0x141c298c0 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
@@ -10,22 +13,6 @@ class NiCloningProcess;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-// src: PDB 1.10.155 (Instance, Allocate, UpdateInitState and their parameters); the main heap's instance buffer and
-// init fence are the placeholders of Instance's statics
-class MemoryManager
-{
-public:
-    static MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired);
-
-protected:
-    static void UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence);
-};
 
 // src: PDB 1.10.155 (the game's global array new over the memory manager, and its parameter)
 inline void* operator new[](unsigned __int64 aSize)
@@ -34,71 +21,7 @@ inline void* operator new[](unsigned __int64 aSize)
 }
 
 
-// src: PDB 1.10.155 (member); the assignment takes the new object, stores it, then releases the old one, as the game
-// does
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
 
-    NiPointer& operator=(T* pObject)
-    {
-        T* previous = m_pObject;
-        if (previous != pObject)
-        {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
-
-// src: PDB 1.10.155 (base, slot 26 CreateClone and its parameter); the slots this function does not call are named by
-// their vtable offsets
-class NiObject : public NiRefObject
-{
-public:
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual NiObject* CreateClone(NiCloningProcess& kCloning);
-};
 
 // src: PDB 1.10.155 (base, CopyMembers and its parameters)
 class NiInterpolator : public NiObject

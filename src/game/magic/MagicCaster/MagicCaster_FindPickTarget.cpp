@@ -28,6 +28,9 @@
 #include <new>
 #include <xmmintrin.h>
 #include <DirectXMath.h>
+#include "MagicTarget.h"
+#include "shared/HandleManager.h"
+#include "shared/hknpQueryFilterData.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -42,7 +45,6 @@ inline void operator delete(void* apPtr)
 
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
-class MagicTarget;
 class NiNode;
 class TBO_InstanceData : public BSIntrusiveRefCounted
 {
@@ -96,7 +98,6 @@ class EffectItem;
 enum { ACHR_ID = 0x41 };
 
 // src: PDB 1.10.155 (the handle manager interface, GetSmartPointer; the size, 0x1)
-class HandleManager;
 template <class HandleType> class BSPointerHandleManager;
 template <> class BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >
 {
@@ -532,14 +533,6 @@ struct hknpRayCastQueryResult : public hknpCollisionResult
 {
 };
 
-// src: PDB 1.10.155 (struct hknpCollisionQuery: the filter info at its offset, the size, 0x20)
-struct hknpQueryFilterData
-{
-    unsigned int m_materialId;  // 00
-    unsigned int m_collisionFilterInfo;  // 04
-    unsigned int unk08;  // 08
-    unsigned int unk0c;  // 0c
-};
 struct hknpCollisionQuery
 {
     void* m_filter;  // 00

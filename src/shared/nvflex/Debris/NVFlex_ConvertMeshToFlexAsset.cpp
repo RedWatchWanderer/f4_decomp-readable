@@ -15,6 +15,7 @@
 #include "NiTransform.h"
 #include <DirectXPackedVector.h>
 #include <new>
+#include "NiExtraData.h"
 
 class BSTriShape;
 
@@ -68,7 +69,6 @@ namespace BSGraphics {
 }
 
 class NiTimeController;
-class NiExtraData;
 class NiNode;
 class NiCollisionObject;
 static_assert(sizeof(NiAVObject) == 288, "NiAVObject layout");

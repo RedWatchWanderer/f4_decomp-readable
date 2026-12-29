@@ -25,6 +25,11 @@
 #include "shared/TableEntry.h"
 #include "shared/TraversalChildren.h"
 #include "shared/TraversalNode.h"
+#include "Setting.h"
+#include "shared/NiColorA.h"
+#include "shared/NiColor.h"
+#include "NiPointer.h"
+#include "shared/OwnedObject.h"
 
 // @f4 0x1427d4dd0
 namespace ns_BSShaderManager_GetShader {
@@ -294,10 +299,6 @@ void BSShaderManager_RegisterStreamables(){
 
 // @f4 0x1427d5ef0
 namespace ns_BSShaderManager_State_ctor {
-// Game types used by this constructor (src: PDB 1.10.155).
-struct NiColorA {
-    float r, g, b, a;
-};
 
 
 
@@ -651,14 +652,6 @@ void BSShaderManager_SetRenderMode(uint32_t index)
 
 // @f4 0x1427d6420
 namespace ns_BSShaderManager_SetFlatAmbientColor {
-class NiColor {
-public:
-    float r, g, b;
-};
-class NiColorA {
-public:
-    float r, g, b, a;
-};
 class NiPoint4 {
 public:
     float x, y, z, w;
@@ -1334,12 +1327,6 @@ void BSShaderManager::FinishInstancing()
 // @f4 0x1427d7350
 namespace ns_BSShaderManager_ctor {
 class NiTexture:public NiRefObject {};
-template<class T> class NiPointer {
-public:
-    T* m_pObject;
-    NiPointer& operator=(T* object){T* old=m_pObject;if(old!=object){if(object)object->IncRefCount();m_pObject=object;if(old)old->DecRefCount();}return *this;}
-};
-class NiColor {public:float r,g,b;};
 class BSShaderManager {
     BSShaderManager();
 public:static void SetFlatAmbientColor(const NiColor&);
@@ -1752,7 +1739,6 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void BSShaderManager_lambda_76939555_operator_call(EntryOwner* owner, void* key, uint64_t value);
 void MemoryManager_UpdateInitState(uint64_t* global, int* flag);
-struct OwnedObject;
 void MemoryManager_Deallocate(uint64_t* global, OwnedObject* block, int mode);
 
 // Hands every chained entry to the owner, then frees the bucket block when asked to.
@@ -3490,10 +3476,6 @@ void* BSTScatterTableEntry_QValue_BSGeometry(UnkObject* self) {
 
 // @f4 0x1427d9580
 namespace ns_BSTScatterTableBase_Rehash_BSTArray_BSGeometry {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
 
 struct ScatterEntry
 {
@@ -4061,16 +4043,7 @@ void atexit_BSShaderManager_spMainCamera()
 
 // @f4 0x142c08d60
 namespace ns_atexit_iTrilinearThreshold {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* iTrilinearThreshold;

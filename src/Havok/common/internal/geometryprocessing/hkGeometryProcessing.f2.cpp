@@ -1,5 +1,6 @@
 // Functions of Havok/common/internal/geometryprocessing/hkGeometryProcessing in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141803790
 namespace ns_hkGeometryProcessing_IsoVertex_solveTriangle {
@@ -73,17 +74,6 @@ int hkGeometryProcessing::IsoVertex::solveTriangle(const float values[3], IsoVer
 namespace ns_hkGeometryProcessing_SurfaceSampler_searchElement {
 struct hkContainerHeapAllocator;
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    const T& operator[](int i) const { return m_data[i]; }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 namespace hkGeometryProcessing
 {

@@ -6,6 +6,8 @@
 #include <type_traits>
 #include "shared/ObjectSlot.h"
 #include "shared/TwoPointers.h"
+#include "shared/Resource.h"
+#include "shared/AllocInfo.h"
 
 // @f4 0x1424728b0
 namespace ns_Scaleform_HashSetBase_GetAlt_GlyphParamHash {
@@ -2933,9 +2935,6 @@ void Scaleform_Render_GlyphQueue_UnpinAllSlots(uint64_t arg1)
 
 // @f4 0x142474c50
 namespace ns_Scaleform_Render_GlyphQueue_UnpinSlot {
-struct Resource {
-    uint8_t unk00[8];
-};
 
 struct ResourceRef {
     Resource* resource;     // +0
@@ -5662,10 +5661,6 @@ void GlyphQueue::releaseSlot(GlyphSlot* slot)
 
 // @f4 0x142476140
 namespace ns_Scaleform_HashSetBase_setRawCapacity_GlyphParamHash {
-// src: modding community (Scaleform heap interface)
-struct AllocInfo {
-    uint32_t statId;
-};
 
 // The unmodeled methods preserve the positions of the two heap operations.
 class MemoryHeap {

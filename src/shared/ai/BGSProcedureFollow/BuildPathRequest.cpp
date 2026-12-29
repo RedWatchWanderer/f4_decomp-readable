@@ -8,6 +8,7 @@
 #include <float.h>
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "BSPathingLocation.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(size_t aSize)
@@ -26,7 +27,6 @@ inline void operator delete(void* apPtr)
 // virtual slots of the stand-in types; untouched ranges are gaps named by their offset)
 
 class BSPathingCell;
-class BSPathingLocation;
 class BSPathingStreamRead;
 class BSPathingStreamWrite;
 class BSPathingAvoidNodeArray;
@@ -172,20 +172,6 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (members at their offsets, the size, 0x30)
-class BSPathingLocation
-{
-public:
-    NiPoint3 Location;                                             // 00
-    uint8_t unknown00c[0x4];
-    const BSNavmeshInfo* pNavMesh;                                 // 10
-    const BSTArray<const BSNavmeshInfo*, BSTArrayHeapAllocator>* pNavMeshes;  // 18
-    BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> spCell;  // 20
-    unsigned short usTriangle;                                     // 28
-    unsigned char uiFlags;                                         // 2a
-    unsigned char uiClientData;                                    // 2b
-    uint8_t unknown02c[0x4];
-};
 
 
 // src: PDB 1.10.155 (enumerations FACE_TARGET_TYPE and GOAL_RADIUS_TYPE and their enumerators, members at their

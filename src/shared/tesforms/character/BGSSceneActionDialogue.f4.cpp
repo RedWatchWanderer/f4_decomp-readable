@@ -20,6 +20,12 @@
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include "shared/TESCondition.h"
+#include "AIProcess.h"
+#include "shared/HandleManager.h"
+#include "ActorState.h"
+#include "ACTOR_CRITICAL_STAGE.h"
+#include "ActorValueStorage.h"
+#include "shared/BGSSceneAction.h"
 
 // @f4 0x140598b30
 namespace ns_BGSSceneActionDialogue_QFaceHeadTrackTarget {
@@ -239,7 +245,6 @@ bool BGSSceneActionDialogue::QFaceHeadTrackTarget(const BGSScene* apParentScene)
 
 // @f4 0x140598c10
 namespace ns_BGSSceneActionDialogue_StartAction {
-class AIProcess;
 class Actor;
 class BGSKeyword;
 class BGSScene;
@@ -678,7 +683,6 @@ class ModelLoader;
 class BGSStoryTeller;
 class MenuTopicManager;
 class PlayerCharacter;
-class HandleManager;
 
 enum DIALOGUE_TYPE {};
 enum DIALOGUE_SUBTYPE {};
@@ -1541,14 +1545,6 @@ public:
 };
 
 
-class ActorState
-{
-public:
-    virtual ~ActorState();
-
-    unsigned int uiUnknown08; // meaning unknown
-    unsigned int uiUnknown0C; // meaning unknown
-};
 
 
 template <class T>
@@ -1695,15 +1691,8 @@ class TESPackage;
 class CombatController;
 class TESFaction;
 class BGSDialogueBranch;
-enum ACTOR_CRITICAL_STAGE : int;
 template<class A, class B> struct BSTTuple;
 struct Modifiers;
-class ActorValueStorage {
-public:
-    BSTArray<BSTTuple<unsigned int, float> > BaseValuesA;
-    BSTArray<BSTTuple<unsigned int, Modifiers> > ModifiersA;
-    BSReadWriteLock AVLock;
-};
 class BSMovementDataChangedEvent;
 class BSTransformDeltaEvent;
 class BSSubGraphActivationUpdate;
@@ -1892,10 +1881,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -1908,9 +1893,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -1968,7 +1950,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 
 class BGSLoadFormBuffer;
 class BGSScenePhase;
-class BGSSceneAction;
 
 // A NiPointer that takes its object from a handle.  src: PC_PDB_2019 BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR,HandleManager> >
 template <class Interface>
@@ -2017,20 +1998,6 @@ public:
     bool bShouldNotRotateToTrack;
 };
 
-// One action of a scene.  src: PC_PDB_2019 BGSSceneAction
-class BGSSceneAction {
-public:
-    virtual ~BGSSceneAction();
-    virtual void InitLoadGame(BGSScene* apParentScene, BGSLoadFormBuffer* apBuffer);
-
-    uint32_t iActorID;
-    uint16_t iStartPhase;
-    uint16_t iEndPhase;
-    uint32_t iFlags;
-    bool bActive : 1;
-    bool bActionComplete : 1;
-    uint32_t iUniqueID : 30;
-};
 
 class TESTopic;
 class BGSKeyword;
@@ -2089,14 +2056,6 @@ public:
     long m_uiRefCount;
 };
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 template <class Event>
 class BSTEventSink
@@ -2177,14 +2136,6 @@ public:
 };
 
 
-class ActorState
-{
-public:
-    virtual ~ActorState();
-
-    unsigned int uiFlags01;  // +08 guess; bits 17-20 hold the life state
-    unsigned int uiFlags02;  // +0C guess
-};
 
 template <class T> class NiPointer {
 public:

@@ -8,22 +8,19 @@
 #include "NiPoint3.h"
 #include <float.h>
 #include <math.h>
+#include "shared/HandleManager.h"
+#include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "AIProcess.h"
+#include "shared/BSPathingLockData.h"
+#include "shared/BGSPackageDataList.h"
 
 // @f4 0x1406ecdc0
 namespace ns_BGSProcedurePatrol_StartTravelToRef {
 class Actor;
 class AIProcess;
 class TESObjectREFR;
-class HandleManager;
 
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() throw() {
-    if ((_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) &
-         0x3ff) == 0)
-      DeleteThis();
-  }
-};
 template <class T> class NiPointer {
 public:
   NiPointer() throw() : m_pObject(nullptr) {}
@@ -68,7 +65,6 @@ public:
   unsigned int iBits;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 
@@ -80,8 +76,6 @@ public:
   };
 };
 
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -373,16 +367,7 @@ namespace ns_BGSProcedurePatrol_StartTravelToRefLow {
 class Actor;
 
 class TESObjectREFR;
-class HandleManager;
 
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() throw() {
-    if ((_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) &
-         0x3ff) == 0)
-      DeleteThis();
-  }
-};
 template <class T> class NiPointer {
 public:
   template <class Handle> explicit NiPointer(const Handle &h) throw();
@@ -425,12 +410,6 @@ public:
   unsigned int iBits;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() {}
-  template <class U>
-  BSPointerHandle(const BSPointerHandle<U, Handle> &rhs) : Handle(rhs) {}
-};
 
 template <class Handle> class BSPointerHandleManager {
 public:
@@ -440,8 +419,6 @@ public:
   };
 };
 
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -761,16 +738,7 @@ namespace ns_BGSProcedurePatrol_TravelingToNextRefLow {
 class Actor;
 
 class TESObjectREFR;
-class HandleManager;
 
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() throw() {
-    if ((_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) &
-         0x3ff) == 0)
-      DeleteThis();
-  }
-};
 template <class T> class NiPointer {
 public:
   NiPointer() throw() : m_pObject(nullptr) {}
@@ -813,12 +781,6 @@ public:
   unsigned int iBits;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() {}
-  template <class U>
-  BSPointerHandle(const BSPointerHandle<U, Handle> &rhs) : Handle(rhs) {}
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 
@@ -830,8 +792,6 @@ public:
   };
 };
 
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -877,7 +837,6 @@ public:
   NiPoint3 Location;
   bool HasFormFlag(unsigned bit) const { return (iFormFlags >> bit) & 1; }
 };
-class AIProcess;
 class Actor : public TESObjectREFR {
 public:
   char movementData[0x300 - sizeof(TESObjectREFR)];
@@ -935,10 +894,6 @@ public:
   unsigned short usTriangle;
   unsigned char uiFlags, uiClientData;
   ~BSPathingLocation() throw();
-};
-class BSPathingLockData {
-public:
-  virtual ~BSPathingLockData() throw();
 };
 class PathingLockData : public BSPathingLockData {
 public:
@@ -1196,7 +1151,6 @@ public:
   float fCurrentTimeAtReference;
   RefHandle GetCurrentReference() throw();
 };
-class BGSPackageDataList;
 class IPackageData {
 public:
   char header[8];

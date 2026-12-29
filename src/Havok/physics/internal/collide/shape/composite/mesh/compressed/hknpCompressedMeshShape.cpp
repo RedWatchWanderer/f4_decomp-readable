@@ -57295,17 +57295,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 
 // @f4 0x1415db430
 namespace ns_hkArrayBase_setSize_DynamicTree {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
-enum hkResult
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
 extern void hkArrayUtil_reserve(hkResult* result, hkMemoryAllocator& alloc, void* array, int capacity, int elementSize);
 

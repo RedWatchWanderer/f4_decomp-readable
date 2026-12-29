@@ -29,14 +29,6 @@ float hkVariantDataUtil_getReal(int type, const void* data)
 
 // @f4 0x1419326c0
 namespace ns_hkVariantDataUtil_setReal {
-struct hkClassMember
-{
-    enum Type
-    {
-        TYPE_REAL = 11,
-        TYPE_HALF = 32
-    };
-};
 
 struct hkVariantDataUtil
 {
@@ -127,16 +119,6 @@ namespace ns_hkVariantDataUtil_getInt_2 {
 // Havok variant-data utility types. The shared headers do not declare them.
 // src: PC_PDB_2019 0x1419327a0
 
-class hkClassMember
-{
-public:
-    enum Type
-    {
-        TYPE_VOID = 0x00,
-        TYPE_ENUM = 0x18,
-        TYPE_FLAGS = 0x1f
-    };
-};
 
 struct hkVariantDataUtil
 {
@@ -229,22 +211,7 @@ unsigned long long hkVariantDataUtil_getString(int code, void* p) {
 namespace ns_hkVariantDataUtil_setString {
 // src: PC_PDB_2019 0x141932890
 
-class hkClassMember
-{
-public:
-    enum Type
-    {
-        TYPE_VOID = 0,
-        TYPE_CSTRING = 0x1d,
-        TYPE_STRINGPTR = 0x21
-    };
-};
 
-class hkStringPtr
-{
-public:
-    hkStringPtr& operator=(const char* value);
-};
 
 struct hkVariantDataUtil
 {
@@ -270,14 +237,6 @@ namespace ns_hkVariantDataUtil_needsConstruction {
 typedef uint8_t hkUint8;
 typedef uint32_t hkUint32;
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-
-    char m_bool;
-};
 
 template<typename ENUM, typename STORAGE>
 class hkEnum
@@ -328,16 +287,6 @@ public:
     CleanupLoadedObjectFunction m_cleanupLoadedObjectFunction;
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void __first_virtual_table_function__();
-    virtual const void* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
-
-    mutable hkUint32 m_memSizeAndRefCount;
-};
 
 class hkTypeInfoRegistry : public hkReferencedObject
 {
@@ -495,11 +444,6 @@ public:
     virtual const hkTypeInfo* getTypeInfo(const char* name) const;
 };
 
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    int m_memSizeAndFlags;
-};
 
 class hkTypeInfo : public hkReferencedObject {
 public:
@@ -703,52 +647,7 @@ namespace ns_hkVariantDataUtil_deleteArray_hkClassMember {
 class hkTypeInfoRegistry;
 class hkClass;
 
-class hkClassMember {
-public:
-    enum Type {
-        TYPE_VOID = 0,
-        TYPE_BOOL = 1,
-        TYPE_CHAR = 2,
-        TYPE_INT8 = 3,
-        TYPE_UINT8 = 4,
-        TYPE_INT16 = 5,
-        TYPE_UINT16 = 6,
-        TYPE_INT32 = 7,
-        TYPE_UINT32 = 8,
-        TYPE_INT64 = 9,
-        TYPE_UINT64 = 10,
-        TYPE_REAL = 11,
-        TYPE_VECTOR4 = 12,
-        TYPE_QUATERNION = 13,
-        TYPE_MATRIX3 = 14,
-        TYPE_ROTATION = 15,
-        TYPE_QSTRANSFORM = 16,
-        TYPE_MATRIX4 = 17,
-        TYPE_TRANSFORM = 18,
-        TYPE_ZERO = 19,
-        TYPE_POINTER = 20,
-        TYPE_FUNCTIONPOINTER = 21,
-        TYPE_ARRAY = 22,
-        TYPE_INPLACEARRAY = 23,
-        TYPE_ENUM = 24,
-        TYPE_STRUCT = 25,
-        TYPE_SIMPLEARRAY = 26,
-        TYPE_HOMOGENEOUSARRAY = 27,
-        TYPE_VARIANT = 28,
-        TYPE_CSTRING = 29,
-        TYPE_ULONG = 30,
-        TYPE_FLAGS = 31,
-        TYPE_HALF = 32,
-        TYPE_STRINGPTR = 33,
-        TYPE_RELARRAY = 34,
-        TYPE_MAX = 35
-    };
-};
 
-class hkStringPtr {
-public:
-    ~hkStringPtr();
-};
 
 class hkVariantDataUtil {
 public:
@@ -812,12 +711,6 @@ struct hkContainerHeapAllocator
     static hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 };
 
-struct hkResult
-{
-    hkResult() {}
-
-    int m_enum;
-};
 
 class hkArrayUtil
 {
@@ -825,30 +718,10 @@ public:
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int elemSize);
 };
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
-    T* begin() { return m_data; }
-    void setSizeUnchecked(int n) { m_size = n; }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkClass;
 class hkTypeInfoRegistry;
 
-class hkClassMember
-{
-public:
-    enum Type
-    {
-    };
-};
 
 class hkVariantDataUtil
 {
@@ -906,11 +779,6 @@ namespace ns_hkVariantDataUtil_reserveArray {
 // addr: 0x141932fb0
 // src: reasoned
 
-struct hkResult
-{
-    int m_enum;
-    hkResult();
-};
 
 extern uint8_t hkContainerHeapAllocator_s_alloc;
 
@@ -946,49 +814,6 @@ uint64_t hkVariantDataUtil_calcElementSize(int argument1,uint64_t argument2)
 
 // @f4 0x141933030
 namespace ns_hkVariantDataUtil_calcNumReals {
-class hkClassMember
-{
-public:
-    enum Type
-    {
-        TYPE_VOID,
-        TYPE_BOOL,
-        TYPE_CHAR,
-        TYPE_INT8,
-        TYPE_UINT8,
-        TYPE_INT16,
-        TYPE_UINT16,
-        TYPE_INT32,
-        TYPE_UINT32,
-        TYPE_INT64,
-        TYPE_UINT64,
-        TYPE_REAL,
-        TYPE_VECTOR4,
-        TYPE_QUATERNION,
-        TYPE_MATRIX3,
-        TYPE_ROTATION,
-        TYPE_QSTRANSFORM,
-        TYPE_MATRIX4,
-        TYPE_TRANSFORM,
-        TYPE_ZERO,
-        TYPE_POINTER,
-        TYPE_FUNCTIONPOINTER,
-        TYPE_ARRAY,
-        TYPE_INPLACEARRAY,
-        TYPE_ENUM,
-        TYPE_STRUCT,
-        TYPE_SIMPLEARRAY,
-        TYPE_HOMOGENEOUSARRAY,
-        TYPE_VARIANT,
-        TYPE_CSTRING,
-        TYPE_ULONG,
-        TYPE_FLAGS,
-        TYPE_HALF,
-        TYPE_STRINGPTR,
-        TYPE_RELARRAY,
-        TYPE_MAX
-    };
-};
 
 class hkVariantDataUtil
 {
@@ -1029,31 +854,7 @@ namespace ns_hkVariantDataUtil_setReals {
 typedef int16_t hkInt16;
 typedef float hkReal;
 
-class hkHalf
-{
-public:
-    void operator=(const float& f)
-    {
-        union
-        {
-            float f;
-            int i;
-        } u;
-        u.f = f;
-        m_value = hkInt16(u.i >> 16);
-    }
 
-    hkInt16 m_value;
-};
-
-class hkClassMember
-{
-public:
-    enum Type
-    {
-        TYPE_HALF = 32
-    };
-};
 
 class hkVariantDataUtil
 {
@@ -1092,77 +893,12 @@ typedef uint8_t hkUint8;
 typedef int16_t hkInt16;
 typedef float hkReal;
 
-class hkMemoryAllocator;
 
-struct hkContainerHeapAllocator
-{
-    // hkContainerHeapAllocator::s_alloc
-    static hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-};
 
-struct hkResult
-{
-    hkResult() {}
 
-    int m_enum;
-};
 
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int elemSize);
-};
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
-    T* begin() { return m_data; }
 
-    // (Havok declares this HK_FORCE_INLINE.)
-    __forceinline void setSize(int n)
-    {
-        const int cap = getCapacity();
-        if (cap < n)
-        {
-            const int cap2 = 2 * cap;
-            const int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil::_reserve(Allocator::hkContainerHeapAllocator_s_alloc, this, newSize, sizeof(T));
-        }
-        m_size = n;
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-class hkHalf
-{
-public:
-    operator float() const
-    {
-        union
-        {
-            int i;
-            float f;
-        } u;
-        u.i = (m_value << 16);
-        return u.f;
-    }
-
-    hkInt16 m_value;
-};
-
-class hkClassMember
-{
-public:
-    enum Type
-    {
-        TYPE_HALF = 32
-    };
-};
 
 class hkVariantDataUtil
 {
@@ -1199,22 +935,7 @@ class hkClass;
 class hkVtableClassRegistry;
 class hkClassNameRegistry;
 
-struct hkVariant
-{
-    void* m_object;
-    const hkClass* m_class;
-};
 
-class hkClassMember
-{
-public:
-    enum Type
-    {
-        TYPE_POINTER = 20,
-        TYPE_STRUCT = 25,
-        TYPE_VARIANT = 28
-    };
-};
 
 class hkVariantDataUtil
 {
@@ -1281,54 +1002,6 @@ public:
     hkBool hasVtable() const;
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void deleteThisReferencedObject();   // 0x18
-
-    void addReference()
-    {
-        if (m_memSizeAndFlags)
-        {
-            long expected;
-            long updated;
-            do
-            {
-                expected = m_refAndSize;
-                updated = (((expected + 1) ^ expected) & 0xffff) ^ expected;
-            } while (_InterlockedCompareExchange(&m_refAndSize, updated, expected) != expected);
-        }
-    }
-
-    void removeReference()
-    {
-        if (m_memSizeAndFlags)
-        {
-            long expected;
-            long updated;
-            do
-            {
-                expected = m_refAndSize;
-                updated = (((expected - 1) ^ expected) & 0xffff) ^ expected;
-            } while (_InterlockedCompareExchange(&m_refAndSize, updated, expected) != expected);
-            if ((updated & 0xffff) == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union
-    {
-        volatile long m_refAndSize;
-        struct
-        {
-            unsigned short m_referenceCount;
-            unsigned short m_memSizeAndFlags;
-        };
-    };
-};
 
 struct hkVariantDataUtil {
     static void setPointer(const hkClass& cls, void* obj, void** dst, hkBool isReferenced);
@@ -1377,16 +1050,6 @@ typedef size_t hk_size_t;
 
 class hkClass;
 
-class hkClassMember
-{
-public:
-    enum Type
-    {
-        TYPE_ARRAY = 22,
-        TYPE_ENUM = 24,
-        TYPE_FLAGS = 31
-    };
-};
 
 class hkVariantDataUtil
 {
@@ -1423,22 +1086,6 @@ namespace ns_hkVariantDataUtil_convertTypeToInt32Array {
 // src: PC_PDB_2019 0x141933700
 // src: PC_PDB_2019 0x141933700
 
-class hkBool;
-struct hkClassMember {
-    enum Type {
-        TYPE_VOID = 0,
-        TYPE_BOOL = 1,
-        TYPE_CHAR = 2,
-        TYPE_INT8 = 3,
-        TYPE_UINT8 = 4,
-        TYPE_INT16 = 5,
-        TYPE_UINT16 = 6,
-        TYPE_INT32 = 7,
-        TYPE_UINT32 = 8,
-        TYPE_INT64 = 9,
-        TYPE_UINT64 = 10
-    };
-};
 
 extern "C" void __cdecl hkString_memCpy(void* dst, const void* src, int numBytes);
 
@@ -1622,23 +1269,7 @@ typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 typedef uint64_t hkUint64;
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
 
-    operator bool() const { return m_bool != 0; }
-
-    char m_bool;
-};
-
-template<typename ENUM, typename STORAGE>
-class hkEnum
-{
-public:
-    STORAGE m_storage;
-};
 
 class hkString
 {
@@ -1647,25 +1278,6 @@ public:
     static void hkString_memCpy(void* dst, const void* src, int n);
 };
 
-class hkClassMember
-{
-public:
-    enum Type
-    {
-        TYPE_VOID,
-        TYPE_BOOL
-    };
-
-    struct TypeProperties
-    {
-        hkEnum<Type, hkUint8> m_type;
-        const char* m_name;
-        short m_size;
-        short m_align;
-    };
-
-    static const TypeProperties& getClassMemberTypeProperties(Type type);
-};
 
 class hkVariantDataUtil
 {
@@ -1727,20 +1339,7 @@ typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 typedef uint64_t hkUint64;
 
-class hkBool
-{
-public:
-    operator bool() const { return m_bool != 0; }
 
-    char m_bool;
-};
-
-template<typename ENUM, typename STORAGE>
-class hkEnum
-{
-public:
-    STORAGE m_storage;
-};
 
 class hkString
 {
@@ -1749,25 +1348,6 @@ public:
     static void hkString_memCpy(void* dst, const void* src, int n);
 };
 
-class hkClassMember
-{
-public:
-    enum Type
-    {
-        TYPE_VOID,
-        TYPE_BOOL
-    };
-
-    struct TypeProperties
-    {
-        hkEnum<Type, hkUint8> m_type;
-        const char* m_name;
-        short m_size;
-        short m_align;
-    };
-
-    static const TypeProperties& getClassMemberTypeProperties(Type type);
-};
 
 class hkVariantDataUtil
 {
@@ -1996,28 +1576,6 @@ void hkVariantDataUtil::stridedCopy(const void* src, int srcStride, void* dst, i
 namespace ns_hkVariantDataUtil_convertArray {
 // src: PC_PDB_2019 0x141934500
 
-struct hkClassMember
-{
-    enum Type
-    {
-        TYPE_VOID = 0,
-        TYPE_BOOL,
-        TYPE_CHAR,
-        TYPE_INT,
-        TYPE_FLOAT,
-        TYPE_STRUCT,
-        TYPE_ARRAY,
-        TYPE_CLASS
-    };
-
-    struct TypeProperties
-    {
-        char m_padding[0x10];
-        short m_size;
-    };
-
-    static TypeProperties const& getClassMemberTypeProperties(Type type);
-};
 
 struct hkStridedBasicArray
 {
@@ -2028,17 +1586,7 @@ struct hkStridedBasicArray
     int m_stride;
 };
 
-struct hkResult
-{
-    int m_enum;
-    int m_pad;
-    hkResult() : m_enum(0), m_pad(0) {}
-    hkResult(hkResult const& other) : m_enum(other.m_enum), m_pad(other.m_pad) {}
-};
 
-class hkMemoryAllocator
-{
-};
 
 extern "C" char hkContainerTempAllocator_s_alloc[];
 
@@ -2053,10 +1601,6 @@ struct AllocHeader
     AllocVTable* m_vtable;
 };
 
-struct hkArrayUtil
-{
-    static hkResult _reserve(hkMemoryAllocator& allocator, void* buffer, int count, int elemSize);
-};
 
 struct TempBuffer
 {

@@ -13,6 +13,8 @@
 #include "BSFixedString.h"
 #include "Setting.h"
 #include "shared/DispatchObject.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // @f4 0x141cc2f80
 namespace ns_BSMultiStreamInstanceTriShape_CopyMembers {
@@ -46,24 +48,6 @@ public:
     BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&count); }
 };
 
-class NiObjectNET : public NiObject {
-public:
-    const char* name;
-    class NiTimeController* controllers;
-    class NiExtraDataContainer* extra;
-};
-class NiAVObject : public NiObjectNET {
-public:
-    class NiNode* parent;
-    NiTransform local, world;
-    NiBound worldBound;
-    NiTransform previousWorld;
-    class NiCollisionObject* collisionObject;
-    uint64_t flags;
-    uintptr_t userData;
-    float fadeAmount;
-    int8_t multType, meshLODFadingLevel, currentMeshLODLevel, previousMeshLODLevel;
-};
 
 class BSGeometry : public NiAVObject {
 public:

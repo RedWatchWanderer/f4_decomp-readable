@@ -7,6 +7,7 @@
 #include "shared/Factory.h"
 #include "shared/PolymorphicObject.h"
 #include "shared/VtableObject.h"
+#include "shared/BSPathingRequest.h"
 
 // @f4 0x140798090
 namespace ns_PathingRequestRotate_ctor {
@@ -98,7 +99,6 @@ int PathingRequestRotate_GetClassType()
 
 // @f4 0x1407981c0
 namespace ns_AutoRegisterCreator_ctor_PathingRequestRotate {
-class BSPathingRequest;
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
 class PathingRequestRotate;
@@ -349,7 +349,6 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 
 // @f4 0x140798470
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_PathingRequestRotate {
-class BSPathingRequest;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -440,10 +439,6 @@ namespace ns_BSTDerivedCreator_PathingRequestRotate_BSPathingRequest_Destroy {
 
 #ifndef BSPathingRequest_DESTRUCTOR_DECLARED
 #define BSPathingRequest_DESTRUCTOR_DECLARED
-class BSPathingRequest {
-public:
-    virtual ~BSPathingRequest();
-};
 #endif
 
 void BSTDerivedCreator_PathingRequestRotate_BSPathingRequest_Destroy(void*, BSPathingRequest* product)

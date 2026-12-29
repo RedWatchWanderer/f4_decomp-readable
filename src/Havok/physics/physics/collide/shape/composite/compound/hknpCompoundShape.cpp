@@ -16,6 +16,11 @@
 #include "shared/Handler.h"
 #include "shared/HashSlot.h"
 #include "shared/ThreadData.h"
+#include "shared/HashTable.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hkFixedInplaceArray.h"
+#include "hknpSolverInfo.h"
+#include "hkbGeneratorOutput.h"
 
 // @f4 0x141659f80
 namespace ns_hknpCompoundShapeCinfo_ctor {
@@ -113,27 +118,13 @@ struct hknpShapeInstanceIdDiscriminant
 {
 };
 
-template <typename T, int MAXIMUM, typename DISCRIMINANT>
-struct hkHandle
-{
-    T m_value;
-};
 
 struct hkVector4
 {
     float m_quad[4];
 };
 
-struct hkAabb
-{
-    hkVector4 m_min;
-    hkVector4 m_max;
-};
 
-struct hkBool
-{
-    char m_value;
-};
 
 template <typename T>
 class hkSignal1
@@ -272,18 +263,12 @@ private:
     void* m_slotHeads[2];
 };
 struct hknpShapeKeyMask;
-struct hknpCdBody;
 class hknpShapeProperties;
-class hkcdVertex;
 template <typename T>
 class hkBlockStream
 {
 public:
     class Writer;
-};
-struct hknpShapeType
-{
-    enum Enum : int;
 };
 struct hkcdGsk
 {
@@ -390,7 +375,6 @@ public:
     hknpScaledConvexShapeBase(const hknpConvexShape*, const hkVector4f&, hknpShape::ScaleMode) throw();
     virtual ~hknpScaledConvexShapeBase();
 };
-class hknpTriangleShape;
 extern const unsigned int hknpShapeKeyPath_usedBitsMaskTable[33];
 struct hknpShapeKeyPath
 {
@@ -414,18 +398,6 @@ struct hknpShapeTagPathEntry
     const hknpShape* m_parentShape;
     unsigned int m_shapeKey;
     const hknpShape* m_shape;
-};
-template <typename T, int Capacity>
-class hkFixedInplaceArray
-{
-public:
-    T& expandOne()
-    {
-        return m_elements[m_size++];
-    }
-private:
-    T m_elements[Capacity];
-    int m_size;
 };
 struct hknpShapeCollector
 {
@@ -637,7 +609,6 @@ namespace ns_hknpCompoundShape_getShapeKeys {
 struct hknpShapeCollector;
 namespace hknpShapeType { enum Enum : int; }
 class hknpShapeSignals;
-class hkcdVertex;
 struct hkcdGsk { struct Cache; };
 template<class T> class hkBlockStream { public: class Writer; };
 struct __declspec(align(16)) hknpShape : hkReferencedObject {
@@ -773,11 +744,6 @@ void* hknpCompoundShape_getClassType()
 
 // @f4 0x14165b090
 namespace ns_hknpCompoundShape_ctor_hkFinishLoadedObjectFlag {
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_finishing;
-};
 
 class hknpShape
 {
@@ -834,16 +800,7 @@ hknpCompoundShape::hknpCompoundShape(hkFinishLoadedObjectFlag flag)
 
 // @f4 0x14165b0e0
 namespace ns_hknpCompoundShape_selectLevelOfDetail {
-struct hkSimdFloat32
-{
-    __m128 m_real;
-};
 
-struct hknpSolverInfo
-{
-    char pad00[0x70];
-    hkSimdFloat32 m_linearTimToDistance;
-};
 
 struct hknpShapeHeader
 {
@@ -937,34 +894,13 @@ hkMassElement* hkAllocateStack<hkMassElement>(int n, const char* what)
 
 // @f4 0x14165b300
 namespace ns_hkDeallocateStack_hkMassElement {
-struct hkLifoAllocator;
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* p, int numBytes);
 
-struct hkLifoAllocator {
-    void* vtable;
-    void* m_impl;
-    int m_slabSize;
-    char* m_cur;
-    char* m_end;
-    char* m_firstNonLifoEnd;
 
-
-    void fastBlockFree(char* p, int numBytes) {
-        int rounded = (numBytes + 15) & ~15;
-        if (numBytes <= m_slabSize && p + rounded == m_cur && m_firstNonLifoEnd != p) {
-            m_cur = p;
-            return;
-        }
-        hkLifoAllocator_slowBlockFree(this, p, rounded);
-    }
-};
-
-struct hkLifoAllocator;
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* p, int numBytes);  // src: reasoned
 
 extern DWORD hkMemoryRouter_s_memoryRouter;  // src: reasoned
 
-struct hkbGeneratorOutput { char d[144]; };
 
 // src: PC_PDB_2019 0x14165b300
 void hkDeallocateStack_hkMassElement(hkbGeneratorOutput* ptr, int n) {
@@ -992,135 +928,14 @@ public:
 };
 // hkContainerHeapAllocator::s_alloc  // src: reasoned (the allocator hkArray grows through)
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-// The allocator Havok containers use.  src: modding community (Buffout 4 PDB)
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-// The result of a Havok operation.  src: modding community (Buffout 4 PDB)
-enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
-struct hkResult {
-    hkResult(hkResultEnum b) : m_enum(b) {}
-    hkResultEnum m_enum;
-};
-// Havok's untyped array helpers.  src: modding community (Buffout 4 PDB)
-struct hkArrayUtil {
-    // src: PC_PDB_2019 (bound name)
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-    // src: PC_PDB_2019 (bound name)
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
 // The thread-local slot of the thread's memory router.  src: reasoned
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-// The allocators of one thread.  src: modding community (Buffout 4 PDB)
-class hkMemoryRouter {
-public:
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-    // The stack, temp and solver allocators before the heap.  src: reasoned
-    uint8_t pad00[0x58];
-    hkMemoryAllocator* m_heap;
-};
 
-// The base of Havok's reference-counted objects.  src: modding community (Buffout 4 PDB)
-class hkReferencedObject {
-public:
-    // Slot order: src: reasoned (deleteThisReferencedObject is slot 3)
-    virtual ~hkReferencedObject();
-    virtual void* getClassType();
-    virtual void* __first_virtual_table_function__();
-    virtual void deleteThisReferencedObject() const;
 
-    hkReferencedObject(const hkReferencedObject&) : m_memSizeAndRefCount(0xffff0001) {}
-
-    // Havok objects come from the thread's heap.  src: reasoned
-    void* operator new(size_t numBytes) { return hkMemoryRouter::getInstance().heap().blockAlloc((int)numBytes); }
-
-    // Adds one reference (the count is the low 16 bits; objects with no size are static and never counted).
-    // src: reasoned
-    HK_FORCE_INLINE void addReference() const
-    {
-        if (m_memSize != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(const_cast<long*>(&m_memSizeAndRefCount), newValue, oldValue) != oldValue);
-        }
-    }
-    // Drops one reference.  src: reasoned
-    HK_FORCE_INLINE void removeReference() const
-    {
-        if (m_memSize != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(const_cast<long*>(&m_memSizeAndRefCount), newValue, oldValue) != oldValue);
-            if ((newValue & 0xFFFF) == 0) {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    union {
-        long m_memSizeAndRefCount;
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSize;
-        };
-    };
-};
-
-// A counted reference to a Havok object.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkRefPtr {
-public:
-    hkRefPtr() : m_pntr(0) {}
-    HK_FORCE_INLINE hkRefPtr(const hkRefPtr& rp)
-    {
-        if (rp.m_pntr)
-            rp.m_pntr->addReference();
-        m_pntr = rp.m_pntr;
-    }
-    HK_FORCE_INLINE hkRefPtr& operator=(T* e)
-    {
-        if (e)
-            e->addReference();
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = e;
-        return *this;
-    }
-    HK_FORCE_INLINE hkRefPtr& operator=(const hkRefPtr& rp)
-    {
-        if (rp.m_pntr)
-            rp.m_pntr->addReference();
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = rp.m_pntr;
-        return *this;
-    }
-    HK_FORCE_INLINE void setAndDontIncrementRefCount(T* e)
-    {
-        if (m_pntr && m_pntr != e)
-            m_pntr->removeReference();
-        m_pntr = e;
-    }
-    T* val() const { return m_pntr; }
-    T* operator->() const { return m_pntr; }
-    operator T*() const { return m_pntr; }
-    T* m_pntr;
-};
 
 // Havok's four-float vector.  src: modding community (Buffout 4 PDB)
 struct hkVector4f {
     __m128 m_quad;
-};
-// A rotation.  src: modding community (Buffout 4 PDB)
-struct hkQuaternionf {
-    hkVector4f m_vec;
 };
 class hknpShape;
 // A rotation matrix as three columns.  src: modding community (Buffout 4 PDB)
@@ -1346,29 +1161,9 @@ namespace ns_hknpCompoundShape_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsSlot);
 extern unsigned int hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter's thread-local slot index
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(unsigned int numBytes);              // +0x08
-    virtual void blockFree(void* memory, unsigned int numBytes);   // +0x10
-};
 
-struct hkMemoryRouter
-{
-    static hkMemoryRouter& getInstance()
-    {
-        return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    }
-
-    hkMemoryAllocator& heap() { return *m_heap; }
-
-    char m_stack[0x58];
-    hkMemoryAllocator* m_heap;   // +0x58
-};
 
 struct hknpShapeInstance;
-struct hkAabb { float m_min[4]; float m_max[4]; };
 struct hknpShapeSignals { void* m_slots[3]; };
 
 // src: PC_PDB_2019 (hknpCompoundShape: hknpCompositeShape plus the instance array, bounds,
@@ -1416,42 +1211,6 @@ void* hknpCompoundShape_scalar_deleting_dtor(hknpCompoundShape* self, unsigned i
 
 // @f4 0x14165b940
 namespace ns_hkFreeListArray_clear_hknpShapeInstance_hkHandle_short_32767_hknpShapeInstanceIdDiscriminant_8_hkTrait {
-// src: PC_PDB_2019 0x14165b940
-class hkReferencedObject
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void DeleteThis() const;
-
-	union
-	{
-		mutable volatile long m_memSizeAndRefCount;
-		struct
-		{
-			unsigned short m_refCount;
-			unsigned short m_memSize;
-		};
-	};
-
-	void removeReference() const
-	{
-		if (m_memSize == 0)
-			return;
-		for (;;)
-		{
-			long old = m_memSizeAndRefCount;
-			long value = (long)((((unsigned int)old - 1) ^ (unsigned int)old) & 0xFFFF) ^ old;
-			if (_InterlockedCompareExchange(&m_memSizeAndRefCount, value, old) == old)
-			{
-				if ((unsigned short)value == 0)
-					DeleteThis();
-				break;
-			}
-		}
-	}
-};
 
 struct ShapeEntry
 {
@@ -1491,36 +1250,10 @@ void ShapeList::_clear()
 
 // @f4 0x14165ba00
 namespace ns_hkArrayBase_hkFreeListArrayElement_hknpShapeInstance_clearAndDeallocate {
-// src: PC_PDB_2019 0x0x
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Free(void* p, int numBytes);
-};
 
-class hkContainerTempAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Free(void* p, int numBytes);
-};
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 class hkMemoryAllocator
 {
@@ -1748,42 +1481,6 @@ hkResult hkGeometry::appendGeometry(const hkGeometry& geometry, const hkTransfor
 
 // @f4 0x14165bd70
 namespace ns_hkFreeListArray_clear_hknpCompoundShape {
-// src: PC_PDB_2019 0x14165bd70
-class hkReferencedObject
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void DeleteThis() const;
-
-	union
-	{
-		mutable volatile long m_memSizeAndRefCount;
-		struct
-		{
-			unsigned short m_refCount;
-			unsigned short m_memSize;
-		};
-	};
-
-	void removeReference() const
-	{
-		if (m_memSize == 0)
-			return;
-		for (;;)
-		{
-			long old = m_memSizeAndRefCount;
-			long value = (long)((((unsigned int)old - 1) ^ (unsigned int)old) & 0xFFFF) ^ old;
-			if (_InterlockedCompareExchange(&m_memSizeAndRefCount, value, old) == old)
-			{
-				if ((unsigned short)value == 0)
-					DeleteThis();
-				break;
-			}
-		}
-	}
-};
 
 struct ShapeEntry
 {
@@ -1977,8 +1674,6 @@ void hkSignal0_fire_hknpCompoundShape_2(uint64_t* head)
 
 // @f4 0x14165c240
 namespace ns_hkArray_reserveExactly_hknpShapeInstance {
-struct HashSlot;
-struct HashTable;
 
 struct SourceStruct
 {
@@ -2011,8 +1706,6 @@ namespace ns_hknpShapeInstance_setEmpty {
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
 class hkRefCountedProperties;
-struct hknpCollisionDispatchType;
-class hknpShape;
 struct hknpShapeInstance;
 struct hknpShapeInstance
 {
@@ -2023,22 +1716,6 @@ struct hknpShapeInstance
 	unsigned short m_shapeTag;
 	unsigned short m_destructionTag;
 	unsigned char m_padding[30];
-};
-struct hknpCollisionDispatchType
-{
-	enum Enum {};
-};
-class hknpShape : public hkReferencedObject
-{
-public:
-	enum FlagsEnum {};
-	hkFlags<hknpShape::FlagsEnum,unsigned short> m_flags;
-	unsigned char m_numShapeKeyBits;
-	hkEnum<hknpCollisionDispatchType::Enum,unsigned char> m_dispatchType;
-	float m_convexRadius;
-	unsigned __int64 m_userData;
-	hkRefCountedProperties* m_properties;
-	unsigned char pad_0028[0x8];
 };
 extern "C" int hkString_memSet(void const * buf1, void const * buf2, int n);
 extern __declspec(align(16)) const hkVector4f g_vectorfConstants_29_m128_f32_0;

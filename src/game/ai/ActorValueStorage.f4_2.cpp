@@ -7,30 +7,21 @@
 #include <new>
 #include <stdint.h>
 #include "Setting.h"
+#include "TESFileContainer.h"
+#include "TESForm.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
+#include "shared/BSTArrayIterator.h"
+#include "Modifiers.h"
 
 // @f4 0x140e25c40
 namespace ns_ActorValueStorage_SetBaseActorValue {
 class TESFile;
-struct TESFileContainer {
-    TESFile** files;
-};
 
 
-class TESForm : public BaseFormComponent {
-public:
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-};
 
 class ActorValueInfo : public TESForm {};
 
 
-template <class T>
-struct BSAutoLockWriteLockPolicy {
-    static void Lock(T& lock) { lock.LockForWrite(); }
-    static void Unlock(T& lock) { lock.UnlockWrite(); }
-};
 
 template <class First, class Second>
 struct BSTTuple {
@@ -39,19 +30,6 @@ struct BSTTuple {
     Second second;
 };
 
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    BSTArrayIterator(const BSTArrayIterator& aRhs) : pEntry(aRhs.pEntry) {}
-    ~BSTArrayIterator() {}
-    bool operator!=(const BSTArrayIterator& aRhs) const { return pEntry != aRhs.pEntry; }
-    BSTArrayIterator& operator++() { ++pEntry; return *this; }
-    T& operator*() const { return *pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -65,7 +43,6 @@ public:
 
 };
 
-struct Modifiers;
 
 class ActorValueStorage {
 public:

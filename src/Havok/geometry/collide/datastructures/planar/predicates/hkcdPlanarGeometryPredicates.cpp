@@ -62,16 +62,7 @@ struct hkSimdInt128 {
     __m128i m_value;
 };
 
-struct hkInt128Vector4 {
-    hkSimdInt128 m_x;
-    hkSimdInt128 m_y;
-    hkSimdInt128 m_z;
-    hkSimdInt128 m_w;
-};
 
-struct hkVector4fComparison {
-    __m128 m_mask;
-};
 
 extern "C" void hkSimdInt_128_setSub(void* result, const void* a, const void* b);
 

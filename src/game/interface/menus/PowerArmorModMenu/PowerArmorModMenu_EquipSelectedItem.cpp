@@ -15,6 +15,10 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <new>
+#include "shared/BGSEquipIndex.h"
+#include "shared/BGSObjectInstance.h"
+#include "BSFixedString.h"
+#include "shared/BSInputEventUser.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -30,16 +34,13 @@ class ActorCause;
 class ActorValueInfo;
 class BGSAnimationSequencer;
 class BGSDialogueBranch;
-class BGSEquipIndex;
 class BGSEquipSlot;
 class BGSLocation;
-class BGSObjectInstance;
 class BGSObjectInstanceExtra;
 class BGSOutfit;
 class BGSScene;
 class BGSSoundDescriptorForm;
 class BSFaceGenNiNode;
-class BSFixedString;
 class ButtonEvent;
 class DialogueResponse;
 class MagicCaster;
@@ -769,14 +770,6 @@ namespace PowerArmor
                             BSTSmartPointer<const ExtraDataList, BSTSmartPointerIntrusiveRefCount> aspItemExtra);
 }
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x10)
-class BSInputEventUser
-{
-public:
-    virtual ~BSInputEventUser();
-
-    uint8_t unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (virtual slots 0 to 2; the size, 0x10)
 class SWFToCodeFunctionHandler

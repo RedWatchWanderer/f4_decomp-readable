@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include <windows.h>
 #include <xmmintrin.h>
+#include "havok_base.h"
 
 // @f4 0x141578260
 namespace ns_hknpSphereShape_createSphereShape {
@@ -174,7 +175,6 @@ void hknpSphereShape_buildMassProperties(Object* self, void* arg, void* extra)
 
 // @f4 0x141578640
 namespace ns_hkArrayBase_hkVector4f_reserve {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -239,11 +239,6 @@ void* hknpConvexShape_allocateConvexShape(int numVertices, int sizeOfBaseClass, 
 
 // @f4 0x141578730
 namespace ns_hkArray_hkVector4f_hkContainerHeapAllocator_reserve {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
 struct hkResult
 {
@@ -312,13 +307,6 @@ public:
 };
 
 
-class hkVector4f
-{
-public:
-    void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
-
-    __m128 m_quad;
-};
 
 struct hkContainerHeapAllocator
 {

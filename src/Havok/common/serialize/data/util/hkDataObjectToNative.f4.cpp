@@ -1,6 +1,7 @@
 // Functions of Havok/common/serialize/data/util/hkDataObjectToNative in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkDataObject_Handle.h"
 
 // @f4 0x14193b780
 namespace ns_hkDataObjectToNative_fillNativeSimpleMember_hkDataArray_Value {
@@ -20,7 +21,6 @@ public:
     int m_count;
 };
 
-struct hkDataObject_Handle { void *p0, *p1; };
 class hkDataObjectImpl : public hkDataRefCounted {
 public:
     virtual hkDataObject_Handle getHandle() const = 0;
@@ -242,9 +242,6 @@ class hkDataClassImpl;
 class hkClassNameRegistry;
 class hkDataArrayImpl;
 class hkDataObject_Value;
-struct hkDataObject_Handle {
-  void *p0, *p1;
-};
 struct hkDataObject_MemberHandle;
 
 class hkDataObjectImpl {

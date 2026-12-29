@@ -13,6 +13,10 @@
 #include "shared/FactoryBase.h"
 #include "shared/FactoryCreator.h"
 #include "shared/MovementAgent.h"
+#include "shared/BSPathingSolution.h"
+#include "BSFixedString.h"
+#include "MemoryManager.h"
+#include "shared/BSTDerivedCreator.h"
 
 // @f4 0x14254b2c0
 namespace ns_MovementPathManagerAgentAvoidBox_dtor {
@@ -594,7 +598,6 @@ namespace ns_MovementPathManagerAgentAvoidBox_ProcessDoorOnPath {
 
 struct BSPathingDoor;
 struct BSPathingLockData;
-struct BSPathingSolution;
 struct IMovementQueryPathFollowing;
 struct IMovementControllerRegisterInterface;
 struct IMovementMessageInterface;
@@ -851,10 +854,8 @@ bool BSPathingStreamWrite_Write_BSTSmartPointer(SaveStream& stream, SavedObject*
 
 // @f4 0x14254c770
 namespace ns_AutoRegisterCreator_ctor_MovementPathManagerAgentAvoidBox {
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class MovementAgent;
 class MovementPathManagerAgentAvoidBox;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
@@ -1104,7 +1105,6 @@ BSContainer::ForEachResult IsTeleportDoorOnPath::operator()(const BSPathingNode&
 
 // @f4 0x14254cdc0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementPathManagerAgentAvoidBox {
-class MovementAgent;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1139,13 +1139,11 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementPathManagerAgentAvoidBox
 // @f4 0x14254ce10
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementPathManagerAgentAvoidBox {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementAgent;
 
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1173,13 +1171,11 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 // @f4 0x14254ce60
 namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementPathManagerAgentAvoidBox {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementAgent;
 
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1206,7 +1202,6 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 
 // @f4 0x14254ceb0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementPathManagerAgentAvoidBox {
-class MovementAgent;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1356,21 +1351,15 @@ void* CreateByName(const BSFixedString& name)
 
 // @f4 0x14254d0c0
 namespace ns_BSTDerivedCreator_MovementPathManagerAgentAvoidBox_MovementAgent_Create {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-class MovementAgent;
 
 class MovementPathManagerAgentAvoidBox;
 
-template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 MovementAgent* MovementPathManagerAgentAvoidBox_ctor(void* memory);  // MovementPathManagerAgentAvoidBox's constructor; returns the new object

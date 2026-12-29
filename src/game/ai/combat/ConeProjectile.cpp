@@ -24,6 +24,13 @@
 #include "shared/ManagedObject.h"
 #include "shared/Resource.h"
 #include "shared/ResourceSlot.h"
+#include "BSTEventSink.h"
+#include "BSHandleRefObject.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "hknpCollisionTypes.h"
+#include "hkcdRay.h"
+#include "shared/hknpQueryFilterData.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140fa7660
 namespace ns_ConeProjectile_lambda_3917b636_operator_call {
@@ -69,11 +76,6 @@ namespace BGSInventoryListEvent {
     struct Event;
 }
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual void DummySink();
-};
 
 class TESForm {
 public:
@@ -83,21 +85,8 @@ public:
     uint8_t pad1B[5];
 };
 
-class BSHandleRefObject {
-public:
-    virtual void DummyHandleRef();
-    uint64_t pad08;
-};
 
-class IAnimationGraphManagerHolder {
-public:
-    virtual void DummyAnimGraph();
-};
 
-class IKeywordFormBase {
-public:
-    virtual void DummyKeyword();
-};
 
 
 
@@ -176,33 +165,9 @@ private:
     char          m_pad1[5];
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
 
-private:
-    char m_pad0[8];
-};
 
-template <class T>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
-
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 
 
@@ -408,7 +373,6 @@ void ConeProjectile_Process3D(int64_t *argument1)
 // @f4 0x140fa7cd0
 namespace ns_ConeProjectile_SaveGame {
 class BGSSaveFormBuffer;
-class TESForm;
 
 struct NiPoint3
 {
@@ -694,54 +658,10 @@ struct MemoryContextScope
 
 extern const float fBS2HkScaleSC_ConeProjectile;   // fBS2HkScale
 
-// src: Havok (hkVector4f)
-class hkVector4f
-{
-public:
-    float m_quad[4];
-};
 
 extern const hkVector4f g_vectorfConstants_2_m128_f32_0;   // the zero vector (sphere centre)
 
-// src: Havok (hkReferencedObject: 16-bit reference count in the low half of the word at +8, memory size
-// and flags in the high half; a size of 0 marks an object that is never freed)
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void deleteThisReferencedObject() const throw();   // slot 3
 
-    __forceinline void removeReference() const
-    {
-        if (m_memSizeAndFlags != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_countAndSize;
-                newValue = ((oldValue - 1) ^ oldValue) & 0xffff ^ oldValue;
-            } while (_InterlockedCompareExchange(&m_countAndSize, newValue, oldValue) != oldValue);
-            if ((short)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union
-    {
-        mutable volatile long m_countAndSize;   // 08
-        struct
-        {
-            short m_referenceCount;             // 08
-            unsigned short m_memSizeAndFlags;   // 0a
-        };
-    };
-};
-
-// src: Havok (hknpShape / hknpSphereShape)
-class hknpShape : public hkReferencedObject
-{
-};
 
 class hknpSphereShape : public hknpShape
 {
@@ -749,22 +669,6 @@ public:
     static hknpSphereShape* createSphereShape(const hkVector4f& center, float radius) throw();
 };
 
-// src: Havok (hkRefPtr<T>)
-template <class T>
-class hkRefPtr
-{
-public:
-    __forceinline void setAndDontIncrementRefCount(T* e)
-    {
-        if (m_pntr && m_pntr != e)
-            m_pntr->removeReference();
-        m_pntr = e;
-    }
-
-    T* val() const { return m_pntr; }
-
-    T* m_pntr;
-};
 
 // src: PC_PDB_2019 (ConeProjectile, reduced to the fields used here)
 class ConeProjectile
@@ -888,7 +792,6 @@ public:
     bool bAnimationsLoaded;     // 0x269
 };
 
-struct hknpBodyId { uint32_t value; };
 
 class ConeProjectile : public Projectile
 {
@@ -941,16 +844,8 @@ namespace ns_ConeProjectile_DoPick {
 typedef hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> hknpBodyId;
 typedef hkHandle<unsigned short, 0xffff, struct hknpMaterialIdBaseDiscriminant> hknpMaterialId;
 
-struct hkcdRay {
-    hkVector4f m_origin, m_direction, m_invDirection;
-};
 
 class hknpCollisionFilter;
-struct hknpQueryFilterData {
-    hknpMaterialId m_materialId;
-    hkPadSpu<unsigned> m_collisionFilterInfo;
-    hkPadSpu<hkUlong> m_userData;
-};
 struct hknpCollisionQuery {
     hkPadSpu<hknpCollisionFilter *> m_filter;
     hknpQueryFilterData m_filterData;
@@ -1063,7 +958,6 @@ template <class T> struct NiPointer {
 template <unsigned IndexBits, unsigned AgeBits> struct BSUntypedPointerHandle {
     unsigned iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(ObjectRefHandle &handle, NiPointer<TESObjectREFR> &spSmartPointerOut) throw();
 class Projectile : public TESObjectREFR {

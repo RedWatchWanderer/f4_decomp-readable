@@ -18,15 +18,17 @@
 #include "BSTArray_inst.h"
 #include "shared/BSTArrayConstIterator.h"
 #include "shared/IMovementControllerRegisterInterface.h"
+#include "shared/MovementAgent.h"
+#include "shared/MovementArbiter.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/BSPathingStreamRead.h"
+#include "shared/IBSTCreator.h"
 
 // @f4 0x1424ec480
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_MovementControllerAI_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class MovementAgent;
-class MovementArbiter;
-struct IMovementInterface;
 struct MovementHandlerOutputDataSmallDelta;
 struct MovementHandlerOutputDataLargeDelta;
 struct MovementTweenerOutputData;
@@ -40,13 +42,6 @@ private:
     unsigned int refCount;  // src: reasoned name for the intrusive reference count
 };
 
-// src: PC_PDB_2019, controller base and registration methods
-class IMovementControllerRegisterInterface {
-public:
-    virtual ~IMovementControllerRegisterInterface() {}
-    virtual const IMovementInterface* GetInterface(const BSFixedString& name) const = 0;
-    virtual void UnregisterInterface(const BSFixedString& name) = 0;
-};
 
 // src: PC_PDB_2019, inline-capacity controller arrays
 template <unsigned int InlineBytes>
@@ -64,8 +59,6 @@ private:
     };
 };
 
-template <class T, class Allocator>
-class BSTArray : private Allocator, private BSTArrayBase {};
 
 template <class T, unsigned int Capacity>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * Capacity> > {};
@@ -94,11 +87,6 @@ public:
 
 class MovementControllerNullDataTracker : public IMovementControllerDataTracker {};
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();  // src: PC_PDB_2019 0x1424f2bd0
-};
 
 // src: PC_PDB_2019, controller layout and virtual methods
 class MovementControllerAI : public IMovementControllerRegisterInterface, public BSIntrusiveRefCounted {
@@ -214,9 +202,6 @@ struct MovementUpdateDataSmallDelta {
     MovementTweenerOutputData tweenerOutput;
 };
 
-class BSFixedString;
-struct IMovementControllerRegisterInterface;
-struct IMovementInterface;
 struct MovementHandlerOutputDataLargeDelta;
 
 class MovementArbiter {
@@ -418,10 +403,7 @@ namespace ns_MovementControllerAI_LoadSet {
 
 // src: PC_PDB_2019 0x1424ecb00 (function name, parameter and local names, layouts)
 
-class IMovementControllerRegisterInterface;
-class IMovementState;
 class IMovementDebugRenderingInterface;
-class BSPathingStreamRead;
 class BSPathingStreamWrite;
 
 struct BSTSmartPointerIntrusiveRefCount
@@ -696,13 +678,6 @@ struct MovementControllerLoadedSetDescription
     BSTSmallArray<BSFixedString, 32> Agents;
 };
 
-template <class T>
-class IBSTCreator
-{
-public:
-    virtual ~IBSTCreator();
-    virtual T* Create();
-};
 
 // The creator table of the agent factory manager (a scatter table with 64 entries in place).  src: reasoned
 struct AgentFactoryEntry
@@ -996,23 +971,6 @@ struct BSTTuple
     TSecondElement Second;
 };
 
-// src: PDB 1.10.155 (class template: the pointer, the comparison, the dereference and the increment)
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
-    ~BSTArrayConstIterator() {}
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-    const T* pCurrent;
-};
 
 // A private stand-in for the scrap array until include/ has the full template; the base and allocator are the shared ones.
 template <class ElementType, class AllocatorType>
@@ -1902,15 +1860,7 @@ namespace ns_MovementUpdateDataLargeDelta_ctor {
 // src: PC_PDB_2019 0x1424f0c70 (function name, parameter name)
 // src: PDB 1.10.155 (class, member, enumerator and parameter names, the members' constructors, layouts)
 
-class BSFixedString;
 
-// src: PDB 1.10.155 (the array over the shared BSTArray.h base types and its default constructor)
-template <class T, class BlockAllocator>
-class BSTArray : protected BlockAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-};
 
 // src: PDB 1.10.155 (members, the update types, the constructor); a private stand-in until include/ has it
 struct MovementPathManagerUpdateData

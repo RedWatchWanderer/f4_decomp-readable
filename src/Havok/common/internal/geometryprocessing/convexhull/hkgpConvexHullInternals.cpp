@@ -609,13 +609,6 @@ void hkgpConvexHullImpl::computeProjectionPlane(const hkVector4f* points, int nu
 
 // @f4 0x141981cf0
 namespace ns_hkArrayBase_hkgpConvexHullImpl_Vertex_copy {
-class hkVector4f
-{
-public:
-    void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
-
-    __m128 m_quad;
-};
 
 class hkgpConvexHull
 {

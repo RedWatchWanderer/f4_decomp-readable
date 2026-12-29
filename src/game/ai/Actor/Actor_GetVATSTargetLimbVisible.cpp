@@ -7,16 +7,11 @@
 #include "Actor.h"
 #include "hkcdRay.h"
 #include "havok_base.h"
+#include "shared/hknpQueryFilterData.h"
+#include "AIProcess.h"
+#include "shared/BGSEquipIndex.h"
 
 class hknpCollisionFilter;
-struct hknpQueryFilterData {
-    hkHandle<unsigned short, 0xffff, struct MaterialTag> m_materialId;
-    hkPadSpu<unsigned> m_collisionFilterInfo;
-    hkPadSpu<hkUlong> m_userData;
-    hknpQueryFilterData()
-        : m_materialId(hkHandle<unsigned short, 0xffff, struct MaterialTag>::invalid()), m_collisionFilterInfo(0),
-          m_userData(0) {}
-};
 struct hknpCollisionQuery {
     hkPadSpu<hknpCollisionFilter *> m_filter;
     hknpQueryFilterData m_filterData;
@@ -154,7 +149,6 @@ class bhkNPCollisionObject {
     CFilter GetCollisionFilterInfo() const;
 };
 
-class AIProcess;
 class bhkWorld;
 class TESObjectCELL {
   public:
@@ -177,10 +171,6 @@ class VATSCommand {
     NiAVObject *GetAimAtObject() const { return spAimAtObj; }
     char commandData[16];
     NiAVObject *spAimAtObj;
-};
-class BGSEquipIndex {
-  public:
-    unsigned iIndex;
 };
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 extern VATS *BSTSingletonSDMBase_pinstanceS_VATS;

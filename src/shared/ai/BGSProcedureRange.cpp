@@ -41,6 +41,26 @@
 #include "shared/RefCounted.h"
 #include "shared/ValueChainNode.h"
 #include "BSFixedString.h"
+#include "shared/HashEntry.h"
+#include "shared/HashTable.h"
+#include "Setting.h"
+#include "shared/IProcedure.h"
+#include "shared/BGSProcedureParamInfo.h"
+#include "shared/ScatterTableEntry.h"
+#include "shared/AlwaysMatchFunctor.h"
+#include "shared/RefObject.h"
+#include "shared/HashMapEntry.h"
+#include "shared/Form.h"
+#include "shared/IProcedureTreeExecState.h"
+#include "TESObjectREFR.h"
+#include "shared/IPackageData.h"
+#include "BSHandleRefObject.h"
+#include "shared/BGSTypedItem.h"
+#include "NiPointer.h"
+#include "shared/BSPathingRequest.h"
+#include "BSTEventSink.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x140014a00
 namespace ns_BGSProcedureRange_lambda_3763db3e_ctor {
@@ -392,11 +412,7 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 
 class BGSProcessParams;
-class IProcedureTreeExecState;
-class Actor;
-class TESObjectREFR;
 class TESWorldSpace;
-class IPackageData;
 class PathingRequest;
 
 class BGSProcessContext {
@@ -646,8 +662,6 @@ void BGSProcedureRange_InitExecState(void*, Arg2* arg2)
 
 // @f4 0x140017a80
 namespace ns_BGSProcedureRange_InitSDM {
-class BGSProcedureRange; // src: RTTI
-class IProcedure;        // src: RTTI
 
 class BSFixedString // src: RTTI
 {
@@ -749,14 +763,6 @@ void RegisterProcedureRangeFactory() // src: RTTI
 namespace ns_BGSProcedureRangeExecState_dtor {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() {
-    long count = _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(count & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESForm {
 public:
   virtual ~TESForm();
@@ -812,7 +818,6 @@ public:
       : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 
 template <class Handle> class BSPointerHandleManager {
 public:
@@ -924,7 +929,6 @@ class IProcedureTreeExecState {
 public:
   virtual ~IProcedureTreeExecState() {}
 };
-template <class T, class Base> class BGSTypedItem : public Base {};
 class BGSProcedureRangeExecState
     : public BGSTypedItem<BGSProcedureRangeExecState, IProcedureTreeExecState>,
       public BSTEventSink<MovementMessageUpdateRequestImmediate> {
@@ -1033,47 +1037,8 @@ public:
     long m_uiRefCount;
 };
 
-class TESObjectREFR
-{
-public:
-    virtual void Unused0();
 
-    unsigned long long unk08;
-    unsigned long long unk10;
-    unsigned long long unk18;
-    BSHandleRefObject handleRef;
-};
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* p)
-    {
-        if (m_pObject != p)
-        {
-            T* old = m_pObject;
-            m_pObject = p;
-            if (old)
-            {
-                BSHandleRefObject* pRef = &old->handleRef;
-                if ((_InterlockedDecrement(&pRef->m_uiRefCount) & 0x3ff) == 0)
-                    pRef->DeleteThis();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
-
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    long m_refCount;
-};
 
 class MovementParameters
 {
@@ -1300,7 +1265,6 @@ struct BSTSmartPointer
     T* m_pointer;
 };
 
-class BSPathingRequest;
 
 // src: RTTI (BSPathingStreamWrite)
 class BSPathingStreamWrite
@@ -1351,18 +1315,6 @@ struct AITimeStamp
     float m_time;
 };
 
-// src: PC_PDB_2019 (IProcedureTreeExecState)
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, CustomActorPackageData*);   // slot 6
-};
 
 // src: PC_PDB_2019 (BSTEventSink<MovementMessageUpdateRequestImmediate>)
 class MovementMessageUpdateRequestImmediateSink
@@ -1435,13 +1387,11 @@ extern float real_42800000;
 
 class BGSLoadFormBuffer;
 class NiNode;
-class TESObjectREFR;
 class BSPathingCell;
 class BSNavmeshInfo;
 class BSNavmesh;
 class BSActorPathingMessageQueue;
 class Actor;
-class HandleManager;
 class MovementMessageUpdateRequestImmediate;
 
 // src: reasoned from the virtual destructor and intrusive reference count
@@ -1523,10 +1473,6 @@ class BSUntypedPointerHandle {
     unsigned int value;
 };
 
-template <class T, class Handle>
-class BSPointerHandle {
-    Handle handle;
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -1535,11 +1481,6 @@ public:
                                 NiPointer<T>& result);
 };
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 template <class Event>
 class BSTEventSource {
@@ -1547,10 +1488,6 @@ public:
     void RegisterSink(BSTEventSink<Event>* sink);
 };
 
-// src: PC_PDB_2019 (location and filter types)
-struct FindTriangleForLocationFilter {
-    virtual bool IsValidTri(const NiPoint3&, const BSNavmesh&, unsigned short, const NiPoint3&) = 0;
-};
 
 struct FindTriangleForLocationTraversableFilter : FindTriangleForLocationFilter {
     FindTriangleForLocationTraversableFilter(unsigned char traversal, float minHeight, float maxHeight);
@@ -1635,16 +1572,6 @@ extern void atexit_BSPathManager_QInstance_instance();
 
 unsigned char* InitializeFields8And10And19And0(unsigned char* manager);
 
-// src: modding community (handle reference count and mask)
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount()
-    {
-        const long count = _InterlockedExchangeAdd(reinterpret_cast<long*>(&m_uiRefCount), -1) - 1;
-        if ((count & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 // src: reasoned from the actor handle and immediate movement event source
 class Actor {
@@ -1677,13 +1604,7 @@ class BSNavmeshWaypoint {
     unsigned short triangle;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
-class IProcedureTreeExecState {
-public:
-    virtual void InitLoadGame(BGSLoadFormBuffer*) = 0;
-};
 
 class BGSProcedureRangeExecState : public IProcedureTreeExecState,
                                    public BSTEventSink<MovementMessageUpdateRequestImmediate> {
@@ -1777,20 +1698,6 @@ public:
     bool CheckRangeWaypointIdleTimer() const;
 };
 
-struct BSHandleRefObject
-{
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    long refCount;
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-        {
-            DeleteThis();
-        }
-    }
-};
 
 class Actor
 {
@@ -2139,9 +2046,6 @@ public:
     static __declspec(noalias) bool GetSmartPointer(BSPointerHandle<T>& a_handle, NiPointer<T>& a_ptr);
 };
 
-// The engine's hash table (BSTScatterTable). The shared headers do not carry it yet, so this is the part
-// SaveGame uses; the constructor, the destructor, Kernel::SetAt and Rehash are the game's own functions.
-struct BSTScatterTableDefaultKVStorage {};
 
 // A slot of the table: the key, the value and the chain pointer (null while the slot is empty)
 template <class K, class V, class S>
@@ -2156,7 +2060,6 @@ struct BSTScatterTableEntry
 // The table's hash policy: a CRC of the key
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
 
-template <class E> struct BSTScatterTableHeapAllocator {};
 
 template <class K, class V, class S, class H, class A, unsigned int GROW = 8>
 struct BSTScatterTableTraits
@@ -2738,14 +2641,6 @@ int BGSProcedureRange_lambda_ab1a202e_operator_call(void** self)
 
 // @f4 0x14001bf30
 namespace ns_BGSProcedureRange_lambda_fecbe090_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -4600,20 +4495,8 @@ Sea60* BSPointerHandleSmartPointer_ctor_Actor_BGSProcedureRange_2(Sea60* self, v
 
 // @f4 0x14001eac0
 namespace ns_BSTArray_ctor_BGSProcedureRangeExecState_WaypointRecord_uint {
-class BSTArrayHeapAllocator;
 
-class BSTArrayBase final {
-public:
-    struct __declspec(align(8)) IAllocatorFunctor {
-        virtual ~IAllocatorFunctor() throw() {}
-    };
-};
 
-template <class T> struct __declspec(align(8)) BSTArrayAllocatorFunctor : public BSTArrayBase::IAllocatorFunctor {
-public:
-    BSTArrayAllocatorFunctor(T* a) : allocator(a) {}
-    T* allocator;
-};
 
 extern "C" void BSTArrayHeapAllocator_ctor(void*);
 extern "C" void BSTArrayBase_ctor(void*);
@@ -4886,7 +4769,6 @@ void* SettingCollectionMapCtor(Obj* self) {
 
 // @f4 0x14001ef70
 namespace ns_SettingT_GameSettingCollection_ctor_uint {
-class GameSettingCollection;
 
 // Interface of the global settings collection: slot 1 takes a setting that registers itself.
 class SettingRegistry {
@@ -6115,9 +5997,7 @@ void ItemQueue::BSTObjectArena_dtor_BSNavmesh()
 
 // @f4 0x1400200d0
 namespace ns_SettingCollectionList_Setting_dtor {
-class Setting;
 struct SettingCollectionVTable;
-struct MemoryManager;
 
 struct SettingListNode
 {
@@ -6196,7 +6076,6 @@ void* SettingCollectionMap_Setting_dtor(S* self)
 
 // @f4 0x1400201e0
 namespace ns_SettingT_GameSettingCollection_dtor {
-class GameSettingCollection { public: virtual void f(); };
 template<class T> class SettingT { public: virtual void f(); };
 struct VT { void* pad[2]; void (*fn)(void*, void*); };
 struct Global { VT* vtable; };
@@ -6216,7 +6095,6 @@ void* SettingT_GameSettingCollection_dtor(void* self)
 
 // @f4 0x140020220
 namespace ns_SettingT_INISettingCollection_dtor {
-class INISettingCollection { public: virtual void f(); };
 template<class T> class SettingT { public: virtual void f(); };
 struct VT { void* pad[2]; void (*fn)(void*, void*); };
 struct Global { VT* vtable; };
@@ -6331,10 +6209,7 @@ void ConstructFindTriangleForLocationFilter(FindTriangleForLocationFilter* objec
 
 // @f4 0x140020330
 namespace ns_GameSettingCollection_dtor {
-// src: RTTI vtables ??_7?$SettingCollectionMap@VSetting@@@@6B@ and ??_7?$SettingCollection@VSetting@@@@6B@
-class Setting {};
 template<class T> class SettingCollectionMap { char pad[0x118]; public: virtual void f() {} };
-template<class T> class SettingCollection { char pad[0x118]; public: virtual void f() {} };
 
 extern "C" void BSTBTreePolicy_dtor_Setting(void*);
 
@@ -6735,7 +6610,6 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
-class IProcedure;
 #ifndef IBST_CREATOR_DECLARED
 #define IBST_CREATOR_DECLARED
 template<class Product>
@@ -6767,7 +6641,6 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
-class IProcedure;
 #ifndef IBST_CREATOR_DECLARED
 #define IBST_CREATOR_DECLARED
 template<class Product>
@@ -6938,7 +6811,6 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
-class IProcedure;
 #ifndef IBST_CREATOR_DECLARED
 #define IBST_CREATOR_DECLARED
 template<class Product>
@@ -7181,8 +7053,6 @@ void MemoryManager_Deallocate(void* a, void* b, int c);
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 
-class Setting { public: virtual void f(); };
-template<class T> class SettingCollection { public: virtual void f(); };
 template<class T> class SettingCollectionMap { public: virtual void f(); };
 
 void* SettingCollectionMap_Setting_scalar_deleting_dtor(void* self, int flag)
@@ -7212,7 +7082,6 @@ void MemoryManager_Deallocate(void* a, void* b, int c);
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 
-class GameSettingCollection { public: virtual void f(); };
 template<class T> class SettingT { public: virtual void f(); virtual void g(); virtual void h(); };
 
 struct VT { void* pad[2]; void (*fn)(void*, void*); };
@@ -7248,7 +7117,6 @@ void MemoryManager_Deallocate(void* a, void* b, int c);
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 
-class INISettingCollection { public: virtual void f(); };
 template<class T> class SettingT { public: virtual void f(); virtual void g(); virtual void h(); };
 
 struct VT { void* pad[2]; void (*fn)(void*, void*); };
@@ -7275,7 +7143,6 @@ void* SettingT_INISettingCollection_scalar_deleting_dtor(void* self, int flag)
 // @f4 0x1400217b0
 namespace ns_BGSProcedureRange_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -7363,8 +7230,6 @@ void MemoryManager_Deallocate(void* a, void* b, int c);
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 
-class Setting { public: virtual void f(); };
-template<class T> class SettingCollection { public: virtual void f(); };
 template<class T> class SettingCollectionMap { public: virtual void f(); };
 
 void* GameSettingCollection_scalar_deleting_dtor(void* self, int flag)
@@ -7864,13 +7729,6 @@ void BSPointerHandleActorBSUntypedPointerHandle215Array::Clear(bool freeMemory)
 
 // @f4 0x140022640
 namespace ns_BSTObjectArena_Clear_BSNavmesh {
-// Reference-counted object with a virtual destructor.
-class RefObject {
-public:
-    virtual ~RefObject() throw();
-
-    volatile long refCount;
-};
 
 struct DequeEntry {
     RefObject* object;
@@ -8718,12 +8576,6 @@ bool BSTHashMapBase_GetAt_Setting(Holder* self, void* arg2, void* arg3)
 
 // @f4 0x140022fd0
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_3 {
-struct HashMapEntry
-{
-    uint32_t key;
-    uint8_t unknown004[0xc];
-    HashMapEntry* next;
-};
 
 struct HashMap
 {
@@ -8760,7 +8612,6 @@ HashMapEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_
 
 // @f4 0x140023030
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_4 {
-struct Form;
 
 struct FormEntry {
     uint32_t formId;
@@ -9438,12 +9289,6 @@ public:
 	volatile long m_uiRefCount;	// 0x08
 };
 
-class TESForm
-{
-public:
-	virtual void Unk_00();
-	char pad08[0x18];	// 0x08
-};
 
 // A reference keeps its handle-counted part at 0x20.
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -9506,10 +9351,6 @@ public:
 	uint32_t uiHandle;	// 0x00
 };
 
-template <class T, class Untyped>
-class BSPointerHandle : public Untyped
-{
-};
 
 struct HandleEntry
 {
@@ -9558,10 +9399,6 @@ bool BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(Hand
 
 // @f4 0x140023870
 namespace ns_BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2 {
-struct TESForm {
-    virtual ~TESForm();
-    uint8_t baseFormBytes[0x18];
-};
 
 struct BSHandleRefObject {
     virtual ~BSHandleRefObject();
@@ -10299,12 +10136,6 @@ void* SettingT_INISettingCollection_QCollection()
 
 // @f4 0x1400249a0
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureRangeParamTypes {
-struct BGSProcedureParamInfo
-{
-    const char* name;    // 0x00
-    uint64_t unk08;
-    uint64_t unk10;
-};
 
 extern const BGSProcedureParamInfo kProcedureRangeParamTypes_2[];
 
@@ -10844,12 +10675,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint32_t, 8-byte value> (24-byte entry)  // src: modding community
-struct ScatterTableEntry {
-    uint32_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-};
 
 struct BSTScatterTable;
 extern "C" void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_3(
@@ -10931,12 +10756,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint32_t, 8-byte value> (24-byte entry)  // src: modding community
-struct ScatterTableEntry {
-    uint32_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-};
 
 struct BSTScatterTable;
 extern "C" void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_4(
@@ -11304,7 +11123,6 @@ void SimpleList::BSSimpleList_Setting_RemoveAll(NodeCallback callback, void* arg
 
 // @f4 0x140025830
 namespace ns_BSTArray_RemoveAt_Actor {
-class Actor;
 
 // The packed index and age of a handle.  src: PC_PDB_2019 (class name)
 template <int IndexBits, int AgeBits>
@@ -11314,13 +11132,6 @@ public:
     uint32_t handle;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (class name)
-template <class T, class Handle>
-class BSPointerHandle
-{
-public:
-    Handle handle;
-};
 
 // Points at one element of a BSTArray.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -11546,12 +11357,8 @@ void BSTArray_RemoveFast_MovementMessageUpdateRequestImmediate(void* storage, ui
 
 // @f4 0x140025b50
 namespace ns_BSTArray_RemoveFast_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_BSTArrayIterator {
-class Actor;
 template<unsigned Bits, unsigned AgeShift> class BSUntypedPointerHandle {
     unsigned value;
-};
-template<class T, class Handle> class BSPointerHandle {
-    Handle handle;
 };
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
@@ -11706,10 +11513,6 @@ namespace ns_BSTScatterTableBase_RemoveImpl_RangeFollowerInfo {
 // BSCRC32::GenerateCRC  // src: PDB 1.10.155
 void __cdecl BSCRC32_GenerateCRC_2(uint32_t* crcOut, uint32_t key, uint32_t init);
 
-// AlwaysMatchFunctor  // src: PDB 1.10.155
-struct AlwaysMatchFunctor {
-    char unused;
-};
 
 // BSTScatterTableKernel<...>::ConditionalRemoveAt  // src: PDB 1.10.155
 bool __cdecl BSTScatterTableKernel_ConditionalRemoveAt_RangeFollowerInfo(void* table, void* pTable, uint32_t crc,
@@ -11823,21 +11626,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointe
 
 // @f4 0x140026010
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_4 {
-struct HashEntry
-{
-    uint32_t key;
-    uintptr_t value;
-    HashEntry* next;
-};
 
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
 
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_RangeLeaderInfo(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);

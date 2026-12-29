@@ -10,6 +10,7 @@
 #include <emmintrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "shared/BGSSaveGameBuffer.h"
 
 // The engine's global allocation and deallocation, written inline over the memory manager.
 // src: PC_PDB_2019 0x1400030d0
@@ -22,7 +23,6 @@ class BSPathingAvoidNode;
 class CombatPath;
 class CombatTargetLocationSearch;
 class CombatFlankingSearchData;
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 
 template <unsigned int IndexBits, unsigned int AgeBits> class BSUntypedPointerHandle;

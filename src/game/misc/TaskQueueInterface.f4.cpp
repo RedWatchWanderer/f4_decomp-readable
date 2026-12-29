@@ -21,6 +21,14 @@
 #include "BSTArray.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/Hazard.h"
+#include "shared/RefObject.h"
+#include "BSPointerHandle.h"
+#include "shared/RefCounted.h"
+#include "BSExtraData.h"
+#include "shared/HandleManager.h"
+#include "shared/TESObjectWEAP.h"
+#include "shared/BGSObjectInstanceT.h"
+#include "shared/BSTMessageQueue.h"
 
 // @f4 0x140d586f0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -627,16 +635,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern bool TaskQueueInterface_bActive;              // tasks may be queued
 extern uint32_t TaskQueueInterface_ThreadID;          // main thread id
 extern BSSpinLock ActiveQueueLock;        // task queue lock
-class Actor {
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    volatile long m_uiRefCount;   // 28
-};
 struct BSPackedTask {
     BSPackedTask() { memset(this, 0, sizeof(*this)); }
     uint32_t eType;          // 00
@@ -946,10 +944,6 @@ struct BSAutoLock {
     BSSpinLock* lock;
 };
 
-struct RefCounted {
-    uint64_t unk00;
-    volatile long refCount;
-};
 
 struct GameEvent {
     uint32_t type;
@@ -1231,10 +1225,6 @@ public:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetHandle();
 };
 
-struct RefObject {
-    uint64_t unk00;
-    volatile long refCount;   // +0x08
-};
 
 struct BSPackedTask {
     uint32_t type;
@@ -2260,7 +2250,6 @@ extern bool TaskQueueInterface_bActive;
 extern unsigned long TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
 
-class BSExtraData;
 class BaseExtraList {
 public:
     BSExtraData* GetExtraData(unsigned char type) const;
@@ -2286,11 +2275,6 @@ public:
     unsigned int handle;
 };
 
-template <typename T, typename U>
-class BSPointerHandle {
-public:
-    U handle;
-};
 
 class TESObjectREFR {
 public:
@@ -2645,7 +2629,6 @@ public:
 
 typedef BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5> > HazardHandle;
 
-class HandleManager;
 template <class T, class M>
 class BSPointerHandleManagerInterface {
 public:
@@ -2731,7 +2714,6 @@ public:
 
 typedef BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5> > HazardHandle;
 
-class HandleManager;
 template <class T, class M>
 class BSPointerHandleManagerInterface {
 public:
@@ -2817,7 +2799,6 @@ public:
 
 typedef BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5> > HazardHandle;
 
-class HandleManager;
 template <class T, class M>
 class BSPointerHandleManagerInterface {
 public:
@@ -2906,7 +2887,6 @@ public:
 
 typedef BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5> > HazardHandle;
 
-class HandleManager;
 template <class T, class M>
 class BSPointerHandleManagerInterface {
 public:
@@ -3605,11 +3585,8 @@ void TaskQueueInterface::QueueActorDisarm(const uint32_t& a_arg1, const uint32_t
 
 // @f4 0x140d5ddc0
 namespace ns_TaskQueueInterface_QueueWeaponKillForce {
-class HandleManager;
-class Actor;
 class Projectile;
 class BGSAttackData;
-class TESObjectWEAP;
 class TBO_InstanceData;
 class SpellItem;
 class VATSCommand;
@@ -3631,23 +3608,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members)
@@ -3797,15 +3757,6 @@ public:
     void* spCollisionObject;                                // 30  NiPointer<bhkNPCollisionObject>
 };
 
-// src: PC_PDB_2019 (BGSObjectInstanceT<TESObjectWEAP>)
-// src: modding-community layout (the object, then its instance data)
-template <class T>
-class BGSObjectInstanceT
-{
-public:
-    T* pObject;                         // 00
-    TBO_InstanceData* spInstanceData;   // 08  BSTSmartPointer<TBO_InstanceData>
-};
 
 // src: PC_PDB_2019 (HitData; 0xe0 bytes, the members with their names; enum and smart pointer members are written
 // as their plain value types)
@@ -3870,15 +3821,6 @@ struct BSPackedTask
 
 static_assert(sizeof(BSPackedTask) == 0x80, "BSPackedTask is 0x80 bytes");
 
-// src: PC_PDB_2019 (BSTMessageQueue<BSPackedTask>)
-template <class T>
-class BSTMessageQueue
-{
-public:
-    virtual ~BSTMessageQueue();
-    // src: PC_PDB_2019 0x140d51cd0 (BSTCommonMessageQueue<BSPackedTask>::Push, slot 1 of the queue tables)
-    virtual bool Push(const T& arMessage);
-};
 
 // src: PC_PDB_2019 (BSPackedTaskQueue, the class of the three queues of TaskQueueInterface)
 // src: reasoned layout (a message queue of packed tasks)
@@ -4190,10 +4132,6 @@ void TaskQueueInterface::QueueVATSEffectHighlight(Counted0* const& a_first, Coun
 namespace ns_TaskQueueInterface_QueueTintScenegraph {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-struct RefObject {
-    uint64_t unk00;
-    volatile long refCount;   // +0x08
-};
 
 struct BSPackedTask {
     uint32_t type;
@@ -4380,17 +4318,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 template <class T> class BSUntypedPointerHandle_ {};
 template <unsigned A, unsigned B> class BSUntypedPointerHandle { public: uint32_t handle; };
-template <class T, class H>
-class BSPointerHandle {
-public:
-    BSPointerHandle(const BSPointerHandle& a_other) : handle(a_other.handle) {}
-    H handle;
-};
 
-class TESObjectREFR {
-public:
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetHandle();
-};
 
 struct Ref {
     uint8_t unk00[0x28];

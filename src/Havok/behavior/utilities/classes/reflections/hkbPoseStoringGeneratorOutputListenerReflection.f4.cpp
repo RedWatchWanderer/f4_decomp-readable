@@ -1,6 +1,8 @@
 // Functions of Havok/behavior/utilities/classes/reflections/hkbPoseStoringGeneratorOutputListenerReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141deee30
 namespace ns_hkbPoseStoringGeneratorOutputListener_StoredPose_scalar_deleting_dtor {
@@ -69,20 +71,7 @@ public:
     int m_capacityAndFlags;  // 0C
 };
 
-// src: Havok (hkQsTransformf: translation, rotation quaternion, scale)
-struct __declspec(align(16)) hkQsTransformf
-{
-    float m_translation[4];  // 00
-    float m_rotation[4];     // 10
-    float m_scale[4];        // 20
-};
 
-// src: Havok (hkBaseObject)
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
 // src: Havok (hkReferencedObject)
 class __declspec(novtable) hkReferencedObject : public hkBaseObject

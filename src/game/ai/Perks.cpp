@@ -15,6 +15,8 @@
 #include "shared/PointerEntry.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "Actor.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x1409c87e0
 namespace ns_Perks_lambda_3917b636_operator_call {
@@ -131,7 +133,6 @@ void Perks_dtor(int64_t *argument1)
 
 // @f4 0x1409c8a00
 namespace ns_Perks_AddPerk {
-class Actor;
 class BGSPerk;
 class PerkRankData;
 class ReferenceCountedPerk;
@@ -264,7 +265,6 @@ extern "C" void Perks_RemovePerk(Obj* self, void* a2, void* a3)
 
 // @f4 0x1409c8b80
 namespace ns_Perks_AddTemporaryPerk {
-class Actor;
 class BGSPerk;
 
 struct ReferenceCountedPerk {
@@ -280,14 +280,6 @@ struct ArrayFunctor {
     BSTArrayHeapAllocator* allocator;
 };
 
-template <class T> class BSTArrayIterator {
-public:
-    T* current;
-    BSTArrayIterator(T* p) : current(p) {}
-    bool operator!=(const BSTArrayIterator& o) const { return current != o.current; }
-    BSTArrayIterator& operator++() { ++current; return *this; }
-    T& operator*() const { return *current; }
-};
 
 template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -425,7 +417,6 @@ public:
     }
 };
 
-class Actor;
 class BGSPerk;
 struct PerkRankData;
 struct ReferenceCountedPerk;
@@ -472,7 +463,6 @@ void Perks::ApplyPerksFromBase(Actor& arOwner)
 
 // @f4 0x1409c8e50
 namespace ns_Perks_DoRemovePerk {
-class Actor;
 class BGSPerk;
 
 struct ReferenceCountedPerk {
@@ -482,14 +472,6 @@ struct ReferenceCountedPerk {
 
 extern bool FindReferenceCountedPerk(const ReferenceCountedPerk* self, BGSPerk* apPerk);
 
-template <class T> class BSTArrayIterator {
-public:
-    T* current;
-    BSTArrayIterator(T* p) : current(p) {}
-    bool operator!=(const BSTArrayIterator& o) const { return current != o.current; }
-    BSTArrayIterator& operator++() { ++current; return *this; }
-    T& operator*() const { return *current; }
-};
 
 template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -559,13 +541,6 @@ void Perks::DoRemovePerk(Actor& arOwner, BGSPerk* apPerk, bool abTemporary) {
 
 // @f4 0x1409c9020
 namespace ns_Perks_SaveGame {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 class BGSPerk : public TESForm
 {

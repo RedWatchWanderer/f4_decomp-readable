@@ -18,27 +18,15 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "shared/CombatBehaviorAction.h"
+#include "shared/CombatBehaviorContextChild.h"
 
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
 
 
-// The reference counted object behind a pointer handle: the low bits of the count are the count,
-// the rest belongs to the handle manager.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    unsigned int DecRefCount()
-    {
-        const unsigned int uiCount = static_cast<unsigned int>(
-            _InterlockedExchangeAdd(reinterpret_cast<long*>(&m_uiRefCount), -1) - 1);
-
-        if ((uiCount & 0x3ff) == 0)
-            DeleteThis();
-
-        return uiCount;
-    }
-};
 
 // src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
 template <class T>
@@ -457,7 +445,6 @@ public:
     T Flags;
 };
 
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 
 // src: PC_PDB_2019 CombatObject  (game/ai/combat/combatobject.h)
@@ -790,14 +777,7 @@ public:
 extern unsigned int CombatBehaviorTrackedFlightAction_uiActiveCount;
 extern unsigned int CombatBehaviorTrackedFlightAction_CombatBehaviorLand_uiActiveCount;
 
-class CombatBehaviorAction
-{
-};
 
-template <class TContext, class TParent>
-class CombatBehaviorContextChild : public TParent
-{
-};
 
 template <class TContext>
 class CombatBehaviorContextAction

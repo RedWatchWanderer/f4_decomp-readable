@@ -19,6 +19,9 @@
 #include "shared/ScatterEntry.h"
 #include "shared/ScatterTable.h"
 #include "shared/TableEntry.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/FixedString.h"
+#include "shared/CombatBlackboardMemberBase.h"
 
 // @f4 0x141001360
 namespace ns_CombatBlackboardMemberBase_ctor {
@@ -444,9 +447,6 @@ public:
     void AddFlag(const CombatBlackboardFlag* apFlag);
 };
 
-class NoOpPreviousValueFunctor
-{
-};
 
 void __cdecl BSCRC32_GenerateCRC_2(int* crcOut, int key, int zero);
 bool __cdecl BSTScatterTableKernel_SetAt_CombatBlackboardFlag_NoOpPreviousValueFunctor(FlagScatterTable* table, void* buckets, unsigned int hash, unsigned int* key, const CombatBlackboardFlag** value, NoOpPreviousValueFunctor* previous);
@@ -805,10 +805,6 @@ BSContainer::ForEachResult CopyBlackboardMemberFunctor::CombatBlackboard_lambda_
 
 // @f4 0x141001f10
 namespace ns_CombatBlackboard_lambda_32632f4d_operator_call {
-struct FixedString
-{
-    const char* text;
-};
 
 struct SaveBuffer
 {
@@ -1557,12 +1553,7 @@ extern "C" void CombatBehaviorStack_Clear(Cls* self)
 // @f4 0x141002d40
 namespace ns_BSTScatterTableKernel_ConstructEntry_CombatBlackboardMemberBase {
 // src: PDB 1.10.155
-struct CombatBlackboardMemberBase;
 
-// src: PDB 1.10.155 -- Bethesda ref-counted string, a single data pointer.
-struct BSFixedString {
-    const void* data;
-};
 
 // src: PDB 1.10.155 -- BSFixedString::BSFixedString(BSFixedString* dst, const BSFixedString* src)
 extern void BSFixedString_ctor_2(BSFixedString* dst, const BSFixedString* src);
@@ -1904,12 +1895,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint32_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 // src: modding community
 struct BSTScatterTable;
@@ -2069,12 +2054,6 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BSFixedString_CombatBlackboardM
 
 // @f4 0x1410034c0
 namespace ns_BSTScatterTableKernel_SetAt_CombatBlackboardFlag_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

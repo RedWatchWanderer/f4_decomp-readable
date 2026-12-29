@@ -1,6 +1,7 @@
 // Functions of Scaleform/kernel/heappt/HeapPT_MemoryHeap in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <windows.h>
+#include "shared/ListNode.h"
 
 // @f4 0x142120120
 namespace ns_Scaleform_MemoryHeapPT_Alloc_HeapPT_MemoryHeap {
@@ -2075,7 +2076,6 @@ void MemoryHeapPT::SetLimit(UPInt newLimit)
 
 // @f4 0x142121140
 namespace ns_Scaleform_MemoryHeapPT_checkIntegrity {
-struct ListNode { ListNode* prev; ListNode* next; };
 struct Item {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();

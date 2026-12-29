@@ -1,6 +1,7 @@
 // Functions of Havok/cloth/cloth/constraint/stretchlink/hclStretchLinkConstraintSetMxCpu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hclConstraintSet.h"
 
 // @f4 0x141f8d940
 namespace ns_hclStretchLinkConstraintSetMx_solveBatches {
@@ -99,13 +100,6 @@ struct hclMxBatchReaderCpu
 	const BATCH* m_batch;
 };
 
-class hclConstraintSet : public hkReferencedObject
-{
-public:
-	hkStringPtr m_name;
-	hkUint32 m_constraintId;
-	int m_type;
-};
 
 class hclStretchLinkConstraintSetMx : public hclConstraintSet
 {

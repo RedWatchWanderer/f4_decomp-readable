@@ -1,12 +1,12 @@
 #include "f4_common.h"
 #include "BSPointerHandle.h"
 #include "TESObjectREFR.h"
-template <class T> class NiPointer;
 #include "Workshop_WorkshopMenuNode.h"
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
 
 class BGSComponent;
 class BGSSoundDescriptorForm;
-class HandleManager;
 
 // src: RTTI and the recipe's component layout
 class BGSPickupPutdownSounds : public BaseFormComponent

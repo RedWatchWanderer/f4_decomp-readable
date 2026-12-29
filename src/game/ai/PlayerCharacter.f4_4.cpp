@@ -9,6 +9,9 @@
 #include <float.h>
 #include <type_traits>
 #include "shared/DFALL.h"
+#include "BSHandleRefObject.h"
+#include "ActorValueOwner.h"
+#include "ActorState.h"
 
 // @f4 0x140e97440
 namespace ns_PlayerCharacter_ctor {
@@ -178,12 +181,6 @@ public:
     uint64_t unk18;
 };
 
-// src: symbol map (the vtable names of PlayerCharacter)
-class __declspec(novtable) BSHandleRefObject {
-public:
-    virtual void Unk0();
-    uint32_t refCount;
-};
 
 // src: symbol map (the vtable names of PlayerCharacter)
 class __declspec(novtable) IAnimationGraphManagerHolder {
@@ -197,11 +194,6 @@ public:
     virtual void Unk0();
 };
 
-// src: symbol map (the vtable names of PlayerCharacter)
-class __declspec(novtable) ActorValueOwner {
-public:
-    virtual void Unk0();
-};
 
 // src: symbol map (the vtable names of PlayerCharacter)
 class __declspec(novtable) MagicTarget {
@@ -211,12 +203,6 @@ public:
     void* unk10;
 };
 
-// src: symbol map (the vtable names of PlayerCharacter)
-class __declspec(novtable) ActorState {
-public:
-    virtual void Unk0();
-    uint64_t unk08;
-};
 
 // src: symbol map (the vtable names of PlayerCharacter)
 class __declspec(novtable) IPostAnimationChannelUpdateFunctor {

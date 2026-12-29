@@ -6,6 +6,10 @@
 #include <type_traits>
 #include <intrin.h>
 #include "shared/BSTValueEventSink.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
+#include "shared/BSTOptional.h"
+#include "shared/BSTValueRequestEvent.h"
 
 // @f4 0x140ab1500
 namespace ns_HUDRollover_ctor {
@@ -109,18 +113,10 @@ public:
 };
 
 struct ApplyColorUpdateEvent;
-template <class Event> class BSTEventSource;
 enum BSEventNotifyControl {
     kContinue = 0,
 };
 
-// A receiver of one event type.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 enum BackgroundColorTypes {
     kBackgroundColorDefault = 0,
@@ -356,10 +352,6 @@ public:
     typedef bool ValueType;
 };
 
-template <class Event> class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 template <class Event>
 class BSTValueEventSink : public BSTEventSink<Event> {
@@ -442,12 +434,6 @@ namespace BSTGlobalEvent {
 class HUDRolloverStateEvent;
 template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -519,12 +505,6 @@ namespace BSTGlobalEvent {
 class MultiActivateUseRolloverEvent;
 template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -595,12 +575,6 @@ namespace BSTGlobalEvent {
 }
 class HUDRolloverStateEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -671,12 +645,6 @@ namespace BSTGlobalEvent {
 }
 class MultiActivateUseRolloverEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -740,63 +708,10 @@ namespace ns_BSTValueEventSink_HUDRolloverStateEvent_dtor {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
-// Holds a spin lock for its lifetime.  src: modding community (CommonLibF4)
-struct BSAutoLock {
-    explicit BSAutoLock(BSSpinLock& spinLock) : lock(&spinLock) { BSSpinLock_Lock(lock, 0); }
-    ~BSAutoLock()
-    {
-        if (lock) {
-            lock->Unlock();
-        }
-    }
 
-    BSSpinLock* lock;
-};
-
-// A value that may be absent.  src: modding community (Buffout 4 PDB)
-template <class T>
-struct BSTOptional {
-    BSTOptional() : hasValue(false) {}
-    ~BSTOptional() { Reset(); }
-
-    bool operator==(const T& other) const { return HasValue() && GetValue() == other; }
-    bool HasValue() const { return hasValue; }
-
-    BSTOptional& operator=(T& other)
-    {
-        if (HasValue()) {
-            GetValue() = other;
-        } else {
-            new (storage) T(other);
-            hasValue = true;
-        }
-        return *this;
-    }
-
-    // Destroys the value, if any.  src: modding community (CommonLibF4)
-    void Reset()
-    {
-        if (hasValue) {
-            GetValue().~T();
-            hasValue = false;
-        }
-    }
-
-    T& GetValue() { return *reinterpret_cast<T*>(storage); }
-    const T& GetValue() const { return *reinterpret_cast<const T*>(storage); }
-
-    // The value's storage (a T only while hasValue is set).  src: reasoned
-    union {
-        uint8_t storage[sizeof(T)];
-        void* alignment;
-    };
-    bool hasValue;
-};
 
 // src: modding community (Buffout 4 PDB)
 class HUDRolloverStateEvent;
-template <class Event>
-struct BSTValueRequestEvent;
 
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>

@@ -1,26 +1,10 @@
 #include "f4_common.h"
+#include "shared/MemoryHeap.h"
 
 // Deleting destructor of a Scaleform AS3 object holding one garbage-collected reference: releases the reference (a
 // tagged pointer with bit 0 set is only untagged), runs the base destructor and returns the object to the global
 // heap when asked to.  The classes are stand-ins (the real ones are unknown).
 
-class MemoryHeap
-{
-public:
-	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
-	virtual void Unk04();
-	virtual void Unk05();
-	virtual void Unk06();
-	virtual void Unk07();
-	virtual void Size();
-	virtual void Unk09();
-	virtual void Unk0A();
-	virtual void Unk0B();
-	virtual void Free(void* a_memory);  // slot 12
-};
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;  // the global heap
 

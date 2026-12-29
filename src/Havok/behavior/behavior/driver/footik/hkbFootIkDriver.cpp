@@ -17,6 +17,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkFixedArray.h"
 #include "shared/hkObj.h"
+#include "shared/HkReferencedObject.h"
 
 // @f4 0x141723bf0
 namespace ns_hkMath_quadCos_hkbFootIkDriver {
@@ -265,13 +266,7 @@ namespace ns_hkbFootIkDriver_getErrorOutTranslation {
 // src: PC_PDB_2019 0x1417262a0
 // Havok/Behavior/Behavior/Driver/FootIk/hkbFootIkDriver.cpp
 
-struct hkVector4f {
-    __m128 m_quad;
-};
 
-struct hkQuaternionf {
-    hkVector4f m_vec;
-};
 
 class hkbFootIkDriver {
 public:
@@ -295,13 +290,7 @@ namespace ns_hkbFootIkDriver_getAlignWithGroundRotation {
 // src: PC_PDB_2019 0x1417262b0
 // Havok/Behavior/Behavior/Driver/FootIk/hkbFootIkDriver.cpp
 
-struct hkVector4f {
-    __m128 m_quad;
-};
 
-struct hkQuaternionf {
-    hkVector4f m_vec;
-};
 
 class hkbFootIkDriver {
 public:
@@ -379,25 +368,8 @@ float Obj::hkbFootIkDriver_getWorldFromModelFeedback()
 
 // @f4 0x141726320
 namespace ns_hkbFootIkDriver_reset {
-struct hkContainerHeapAllocator {};
 
-template <class T, class A = hkContainerHeapAllocator>
-class hkArray
-{
-public:
-    T& operator[](int i) { return m_data[i]; }
-    int getSize() const { return m_size; }
 
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-struct hkVector4f
-{
-    __m128 m_quad;
-    void setZero4() { m_quad = _mm_setzero_ps(); }
-};
 
 class hkaFootPlacementIkSolver
 {
@@ -405,13 +377,6 @@ public:
     virtual ~hkaFootPlacementIkSolver();
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    int m_memSizeAndFlags;
-    int m_referenceCount;
-};
 
 class hkbFootIkDriver : public hkReferencedObject
 {
@@ -498,11 +463,6 @@ struct HkBitField
     void* m_unk10;  // 0x10
 };
 
-struct HkReferencedObject
-{
-    void* m_unk00;  // 0x00
-    void* m_unk08;  // 0x08
-};
 
 void hkbFootIkDriver_disableFootIk(HkbFootIkDriver* apDriver);
 
@@ -591,13 +551,6 @@ void hkbFootIkDriver_disableFootIk(void)
 
 // @f4 0x141728c20
 namespace ns_hkbFootIkDriver_calcCentroid {
-// src: PC_PDB_2019 0x141728c20
-class hkVector4f
-{
-public:
-    void add(const hkVector4f& a) { m_quad = _mm_add_ps(a.m_quad, m_quad); }
-    __m128 m_quad;
-};
 
 class hkbFootIkDriver
 {
@@ -850,13 +803,6 @@ void* hkQuaternionf_ctor_hkVector4f(void* apArg1)
 namespace ns_hkArray_hkbFootIkDriver_InternalLegData_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1417294d0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -864,22 +810,6 @@ struct Elem {
     uint64_t f[6];
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    ~hkArray() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkbFootIkDriver_InternalLegData_hkContainerHeapAllocator_dtor
@@ -997,13 +927,6 @@ extern "C" void hkLocalBuffer_bool_dtor(hkLocalBuffer<bool>* pBuffer) {
 namespace ns_hkMatrixfNm_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141729620)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1011,22 +934,6 @@ struct Elem {
     uint64_t f[2];
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkMatrixfNm_dtor
@@ -1238,13 +1145,6 @@ void hkArrayBase_hkQuaternionf_setSize(hkArray16* self, void* alloc, int numElem
 
 // @f4 0x141729be0
 namespace ns_hkArray_clearAndDeallocate_hkbFootIkDriver {
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
 struct hkArray48 {

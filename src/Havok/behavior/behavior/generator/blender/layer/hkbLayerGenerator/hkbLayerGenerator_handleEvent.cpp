@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hkbContext.h"
+#include "shared/hkbEventBase.h"
 
 class hkbBehaviorGraph;
 class hkbBoneWeightArray;
@@ -34,12 +35,6 @@ public:
     void requestUpdateActiveNodes(const hkbContext& context, hkbNode* node, bool force);
 };
 
-class hkbEventBase
-{
-public:
-    int m_id;                     // 0x0
-    hkbEventPayload* m_payload;   // 0x8
-};
 
 class hkbEvent : public hkbEventBase
 {

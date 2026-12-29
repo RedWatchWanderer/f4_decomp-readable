@@ -1,16 +1,12 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
 
 // src: PDB 1.10.155 (class and members)
 struct hknpBodyIdBaseDiscriminant;
-struct hknpManifoldCollisionCache;
 struct hknpSolverVelocity;
 
-// src: PDB 1.10.155 (class, base, size <0x4> and members)
-struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
-{
-};
 
 // src: PDB 1.10.155 (class and members)
 struct hknpStreamContactJacobian

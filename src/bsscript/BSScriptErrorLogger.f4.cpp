@@ -6,6 +6,11 @@
 #include "Setting.h"
 #include <windows.h>
 #include <new>
+#include "BSTArray_inst.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x14270a430
 namespace ns_BSScript_ErrorLogger_GetThreadWarningCount {
@@ -142,13 +147,6 @@ protected:
     static void UpdateInitState(char* pBuffer, unsigned int* pFence);
 };
 
-template<class T> class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {};
-template<class E> class BSTEventSink;
-template<class E> class BSTEventSource {
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<E>*> pSinksA, pPendingRegistersA, pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 
 template<class K, class V> struct BSTScatterTableDefaultKVStorage {
     K key;
@@ -159,7 +157,6 @@ struct BSTScatterTableEntry : Storage<K,V> {
     BSTScatterTableEntry* pNext;
 };
 template<class K> struct BSTScatterTableDefaultHashPolicy {};
-template<class Entry> struct BSTScatterTableHeapAllocator {};
 template<class K, class V, template<class,class> class Storage, class Hash, class Alloc, unsigned N>
 struct BSTScatterTableTraits {
     typedef K Key;
@@ -565,10 +562,6 @@ public:
   const char *QString() const;
 };
 
-struct BSTObjectArenaScrapAllocBase {
-  void *heap;
-  BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
   void *Allocate(unsigned) const;
 };

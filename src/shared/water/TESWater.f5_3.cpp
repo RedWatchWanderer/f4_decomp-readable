@@ -18,6 +18,7 @@
 #include <float.h>
 #include <math.h>
 #include <new>
+#include "shared/NiFrustum.h"
 
 // @f4 0x1407de5a0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -603,11 +604,6 @@ namespace BSTextureDB
     bool ExistsIn(const char* apName);
 }
 
-class NiFrustum
-{
-public:
-    float m_fLeft;
-};
 
 class NiCamera : public NiAVObject
 {

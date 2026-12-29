@@ -12,6 +12,8 @@
 #include "NiRefObject.h"
 #include "OBJ_REFR.h"
 #include <intrin.h>
+#include "shared/DetectionLevels.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x140f53c40
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -553,15 +555,6 @@ public:
     float fTimeStamp;
 };
 
-// src: PDB 1.10.155 (class, the constructor with its parameters, the destructor, members; the size, 0x58)
-class DetectionLevels
-{
-public:
-    DetectionLevels(int aiVisualLevel, int aiSoundLevel);
-
-    short sVisualLevel;
-    short sSoundLevel;
-};
 
 // src: PDB 1.10.155 (base, the destructor, the constructor, members; the size, 0x58)
 class DetectionState : public NiRefObject
@@ -688,12 +681,6 @@ struct ActorMethods {
   void *precedingMethods[0xfe];
   bool (*IsInCombat)(Actor *);
 };
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formState[0x12];
-  unsigned char cFormType;
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {};
 extern Actor *TESObjectREFR_pPlayerRefr;
@@ -720,14 +707,12 @@ template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned value;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 struct HandleEntry {
   unsigned state;
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool
@@ -876,7 +861,6 @@ namespace BSContainer
 }
 
 class TESObjectREFR;
-class HandleManager;
 
 // src: PDB 1.10.155 (base over the shared NiRefObject, IncRefCount, DecRefCount and QHandleEntryIndex)
 class BSHandleRefObject : public NiRefObject

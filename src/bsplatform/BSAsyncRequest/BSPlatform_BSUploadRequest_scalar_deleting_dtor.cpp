@@ -2,6 +2,7 @@
 #include "MemoryManager.h"
 #include <memory>
 #include <functional>
+#include "shared/BSStorage.h"
 
 extern char MemoryManager_Instance_cbuffer[];                                  // MemoryManager::cbuffer (PC_PDB_2019 data name)
 extern unsigned int MemoryManager_Instance_uiinitFence;                            // MemoryManager::uiinitFence
@@ -17,11 +18,6 @@ inline MemoryManager& QMemoryManager()
 inline void __cdecl operator delete(void* apMemory) throw() { QMemoryManager().Deallocate(apMemory, false); }
 inline void __cdecl operator delete[](void* apMemory) throw() { QMemoryManager().Deallocate(apMemory, false); }
 
-class BSStorage
-{
-public:
-    virtual ~BSStorage();
-};
 
 namespace BSPlatform
 {

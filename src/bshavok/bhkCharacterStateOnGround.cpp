@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "Setting.h"
 
 // @f4 0x141e15860
 namespace ns_bhkCharacterStateOnGround_ctor {
@@ -120,16 +121,7 @@ void init_bhkConvert_vBS2HkScaleSC_bhkCharacterStateOnGround()
 
 // @f4 0x142c00960
 namespace ns_atexit_bUseUnsupportedCastS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bUseUnsupportedCastS;
@@ -149,16 +141,7 @@ void DestroyINISetting_bUseUnsupportedCast_HAVOK()
 
 // @f4 0x142c009a0
 namespace ns_atexit_fUnsupportCastLengthS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fUnsupportCastLengthS;
@@ -178,16 +161,7 @@ void DestroyINISetting_fUnsupportCastLength_HAVOK()
 
 // @f4 0x142c009e0
 namespace ns_atexit_fUnsupportedGravMultS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fUnsupportedGravMultS;

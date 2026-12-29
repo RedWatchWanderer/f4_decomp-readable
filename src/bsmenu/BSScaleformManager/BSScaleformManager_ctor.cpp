@@ -3,6 +3,7 @@
 #include "Setting.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "BSTEventSink.h"
 
 // src: PC_PDB_2019 0x142110430 (function name and the locals translationFile, spfileOpenerBase and parser)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types)
@@ -759,14 +760,6 @@ struct SFRendererInitializedEvent
 {
 };
 
-// src: PDB 1.10.155 (class template BSTEventSink: the event handler base)
-template <class TEvent>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(const TEvent&, BSTEventSource<TEvent>*) = 0;
-};
 
 // src: PC_PDB_2019 (class template BSTEventSource: RegisterSink 0x142113680); src: PDB 1.10.155 (the lock, the three
 // sink arrays named by offset, and the notifying flag)

@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include "NiObject.h"
 #include "NiRefObject.h"
+#include "NiObjectNET.h"
+#include "NiPointer.h"
 
 // @f4 0x141c1eea0
 namespace ns_NiColorInterpolator_IsEqual {
@@ -122,15 +124,7 @@ public:
                               unsigned int& uiLastIdx, unsigned char ucSize);
 };
 
-class NiObjectNET;
 
-template <class T> class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class NiColorData : public NiObject
 {
@@ -262,41 +256,6 @@ public:
 extern const NiColorA NiInterpolator_INVALID_COLORA;
 
 
-// src: PDB 1.10.155 (member, the assignment, Acquire, Release and their parameters); the assignment takes the new
-// object, stores it, then releases the old one, as the game does
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* previous = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(previous);
-        }
-        return *this;
-    }
-
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (base)
 // src: PDB 1.10.155 (member, KeyType)

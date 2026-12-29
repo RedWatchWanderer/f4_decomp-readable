@@ -11,6 +11,8 @@
 #include "NiObject.h"
 #include "Setting.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
 
 // @f4 0x141b97360
 namespace ns_NiObjectNET_CopyMembers {
@@ -262,56 +264,7 @@ namespace ns_NiObjectNET_RemoveController {
 // NiObjectNET::RemoveController: unlinks a controller from the object's controller list.
 // src: symbol map (?RemoveController@NiObjectNET@@QEAAXPEAVNiTimeController@@@Z)
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* pObject) : m_pObject(pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* pObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != pObject)
-        {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiTimeController : public NiRefObject
 {
@@ -413,19 +366,6 @@ void NiExtraDataContainer_Add(Obj* self, RefObj* obj) {
 // @f4 0x141b982b0
 namespace ns_NiExtraDataContainer_FindExtra {
 namespace BSStringPool { struct Entry; }
-template<class T> class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& o) { T* p = o.m_pObject; if (p) p->IncRefCount(); m_pObject = p; }
-    NiPointer(T* p) : m_pObject(p) { if (m_pObject) m_pObject->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
-template<class T> struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
 template<class T, class A = BSTArrayHeapAllocator> class BSTArray : public A, public BSTArrayBase {
 public:

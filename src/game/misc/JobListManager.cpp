@@ -19,6 +19,8 @@
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
 #include "shared/RefCounted.h"
+#include "NiAVObject.h"
+#include "Setting.h"
 
 // @f4 0x140cbc160
 namespace ns_JobListManager_lambda_3917b636_operator_call {
@@ -1440,7 +1442,6 @@ bool JobListManager_PlayerClothFilter(uint64_t arg1)
 namespace ns_JobListManager_NonPlayerClothFilter {
 extern void* pPlayer_2;
 
-class NiAVObject;
 
 class TESObjectREFR
 {
@@ -3313,15 +3314,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_JobListManager()
 
 // @f4 0x142a9b640
 namespace ns_init_JobListManager_bMultiThreadMovement {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -3834,7 +3827,6 @@ namespace ns_atexit_JobListManager_bMultiThreadMovement {
 // atexit_JobListManager_bMultiThreadMovement: exit-time destruction of a static INI setting. Removes the setting from the INI
 // setting collection, then runs the Setting base teardown.
 
-class INISettingCollection;
 template <class T> class SettingT;
 
 class SettingCollection

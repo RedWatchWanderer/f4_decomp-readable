@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141f814d0
 namespace ns_hclCompressibleLinkConstraintSet_apply {
@@ -15,15 +16,6 @@ namespace ns_hclCompressibleLinkConstraintSet_apply {
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
-// src: Havok 2014.1.0 SDK, Common/Base/Thread/Thread/hkThreadLocalData.h (Win32)
-template <typename T>
-class hkThreadLocalData
-{
-public:
-    __forceinline T getData() const { return (T)TlsGetValue(m_slotID); }
-
-    unsigned long m_slotID;
-};
 
 // src: Havok 2014.1.0 SDK, Common/Base/Monitor/hkMonitorStream.h and .inl
 class hkMonitorStream
@@ -86,14 +78,6 @@ public:
     hkMonitorStream* m_streamPtr;
 };
 
-// src: Havok 2014.1.0 SDK, Common/Base/Math/Vector/hkSimdFloat32.h, Sse/hkSseSimdReal.inl
-class hkSimdFloat32
-{
-public:
-    __forceinline hkSimdFloat32(const float& x) { m_real = _mm_set1_ps(x); }
-
-    __m128 m_real;
-};
 
 struct LinkBuffers
 {

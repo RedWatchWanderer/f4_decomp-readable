@@ -32,12 +32,6 @@ struct hkBool
     uint8_t pad01[0xf];
 };
 
-struct hkVector4f
-{
-    hkVector4f(__m128 aunk00) : unk00(aunk00) {}
-
-    __m128 unk00;   // 00
-};
 
 class hkbPlaneDockingTarget : public hkbDockingTarget
 {

@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <windows.h>
 #include <new>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141deea40
 namespace ns_finishLoadedObjecthkbPinBonesGenerator {
@@ -37,11 +38,6 @@ void cleanupLoadedObjecthkbPinBonesGenerator(Object* apArg1)
 
 // @f4 0x141deea70
 namespace ns_getVtablehkbPinBonesGenerator {
-class hkFinishLoadedObjectFlag {
-public:
-    int m_finishing;
-    hkFinishLoadedObjectFlag() : m_finishing(0) {}
-};
 
 class hkbPinBonesGenerator {
 public:

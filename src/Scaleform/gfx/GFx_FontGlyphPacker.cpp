@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include <string.h>
 #include "shared/Matrix3x4.h"
+#include "shared/HandleManager.h"
+#include "shared/MemoryHeap.h"
 
 // @f4 0x14239e310
 namespace ns_Scaleform_Ptr_Scaleform_Render_Image_operator_assign_RawImage {
@@ -926,7 +928,6 @@ void Scaleform_HashSetBase_dtor_FontGlyphPacker(Object* object)
 
 // @f4 0x14239ef40
 namespace ns_Scaleform_GFx_FontGlyphPacker_dtor {
-class HandleManager;
 
 class Manager
 {
@@ -1429,24 +1430,6 @@ void Scaleform_Hash_Clear_GFx(Object* object)
 
 // @f4 0x14239f420
 namespace ns_Scaleform_HashSetBase_Clear_FontGlyphPacker {
-// Scaleform memory heap; Free is its thirteenth virtual function.
-class MemoryHeap
-{
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Free(void* memory);
-};
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 

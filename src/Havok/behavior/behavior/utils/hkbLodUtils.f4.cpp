@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
+#include "hkbGeneratorOutput.h"
 
 // @f4 0x1418a6420
 namespace ns_hkbLodUtils_initPoseFromPartialPoseLocal_hkbGeneratorOutput_hkbGeneratorPartitionInfo {
@@ -12,7 +14,6 @@ namespace ns_hkbLodUtils_initPoseFromPartialPoseLocal_hkbGeneratorOutput_hkbGene
 
 class hkaSkeleton;
 class hkbGeneratorOutput;
-class hkbGeneratorPartitionInfo;
 
 // Havok/behavior/behavior/utils/hkblodutils.h:21  (size 0x1)
 class hkbLodUtils
@@ -143,7 +144,6 @@ void hkbLodUtils::initPoseFromPartialPoseLocal(hkbGeneratorOutput const & output
 // @f4 0x1418a6620
 namespace ns_hkbLodUtils_initPoseFromPartialPoseLocal_hkQsTransformf_float {
 class hkaSkeleton;
-class hkbGeneratorPartitionInfo;
 
 template <class T>
 class hkLocalArray : public hkArray<T>
@@ -169,47 +169,6 @@ public:
     int m_initialCapacity;
 };
 
-class hkbGeneratorOutput
-{
-public:
-    enum { TRACK_POSE = 2 };
-    enum { TRACK_FLAG_SPARSE = 1 << 4 };
-
-    struct TrackHeader
-    {
-        hkInt16 m_capacity;
-        hkInt16 m_numData;
-        hkInt16 m_dataOffset;
-        hkInt16 m_elementSizeBytes;
-        hkReal m_onFraction;
-        hkInt8 m_flags;
-        hkInt8 m_type;
-    };
-
-    struct Tracks
-    {
-        hkInt32 m_numBytes;
-        hkInt32 m_numTracks;
-        hkInt8 m_unused[8];
-        TrackHeader m_trackHeaders[1];
-    };
-
-    bool trackExists(int trackId) const { return m_tracks->m_numTracks > trackId; }
-    const TrackHeader& getTrackHeader(int trackId) const { return m_tracks->m_trackHeaders[trackId]; }
-    const hkQsTransform* getPoseLocal() const
-    {
-        return reinterpret_cast<const hkQsTransform*>(reinterpret_cast<const char*>(m_tracks) + m_tracks->m_trackHeaders[TRACK_POSE].m_dataOffset);
-    }
-    int getNumPoseLocal() const { return m_tracks->m_trackHeaders[TRACK_POSE].m_numData; }
-    const hkReal* getBoneWeights() const
-    {
-        const TrackHeader& header = m_tracks->m_trackHeaders[TRACK_POSE];
-        const hkQsTransform* data = reinterpret_cast<const hkQsTransform*>(reinterpret_cast<const char*>(m_tracks) + header.m_dataOffset);
-        return reinterpret_cast<const hkReal*>(data + header.m_numData);
-    }
-
-    Tracks* m_tracks;
-};
 
 class hkbLodUtils
 {

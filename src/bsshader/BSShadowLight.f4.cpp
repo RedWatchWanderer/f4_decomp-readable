@@ -5,6 +5,8 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "NiAVObject.h"
+#include "NiPointer.h"
 
 // @f4 0x1428c9580
 namespace ns_BSShadowLight_AccumulateShadowMap {
@@ -60,11 +62,6 @@ public:
     void SetUseExistingVis(bool use) { bUseExistingVis = use; }
 };
 
-class NiAVObject {
-public:
-    char objectAndTransforms[0xb0];
-    NiBound m_kWorldBound;
-};
 class NiAccumulator {
 public:
     char refObject[16];
@@ -143,19 +140,6 @@ void BSShadowLight::AccumulateShadowMap(ShadowMapData& aData, BSCullingGroup* ap
 // @f4 0x1428c9e00
 namespace ns_BSTArray_BSShadowLight_ShadowMapData_BSTArrayHeapAllocator_Clear {
 
-// A smart pointer that drops its reference when it goes away (layout inferred from how this function uses it).
-template <class T>
-class NiPointer {
-public:
-	~NiPointer()
-	{
-		if (m_pObject) {
-			m_pObject->DecRefCount();
-		}
-	}
-
-	T* m_pObject;
-};
 
 class BSShadowLight {
 public:
@@ -277,19 +261,6 @@ void BSTArray<BSShadowLight::ShadowMapData, BSTArrayHeapAllocator>::ConstructDef
 // @f4 0x1428ca090
 namespace ns_BSTArray_BSShadowLight_ShadowMapData_BSTArrayHeapAllocator_SetSize {
 
-template <class T>
-class NiPointer {
-public:
-	NiPointer() : m_pObject(0) {}
-	~NiPointer()
-	{
-		if (m_pObject) {
-			m_pObject->DecRefCount();
-		}
-	}
-
-	T* m_pObject;
-};
 
 class BSShadowLight {
 public:

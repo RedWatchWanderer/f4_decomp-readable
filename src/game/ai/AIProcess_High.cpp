@@ -27,6 +27,19 @@
 #include "shared/ManagedObject.h"
 #include "shared/Point3.h"
 #include "shared/SubgraphIdentifier.h"
+#include "TESObjectREFR.h"
+#include "BSPointerHandle.h"
+#include "shared/RefBase.h"
+#include "shared/TargetStruct.h"
+#include "BSHandleRefObject.h"
+#include "NiPoint3A.h"
+#include "OBJ_REFR.h"
+#include "shared/HandleManager.h"
+#include "shared/SubgraphHandle.h"
+#include "ActorState.h"
+#include "IKeywordFormBase.h"
+#include "BSSoundHandle.h"
+#include "shared/Part.h"
 
 // @f4 0x140e34a20
 namespace ns_AIProcess_High_lambda_3917b636_operator_call {
@@ -1254,13 +1267,6 @@ void AIProcess_SetLastSeenLocation(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x140e360b0
 namespace ns_AIProcess_GetLastSeenLocation {
-struct TargetStruct
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    uint64_t unk08;
-    uint64_t unk10;
-};
 
 extern "C" uint64_t AIProcess_GetLastSeenLocation(TargetStruct* self)
 {
@@ -1359,24 +1365,10 @@ void AIProcess_CallVampireFeedAttack(Object* apArg1, void* apArg2)
 // @f4 0x140e37560
 namespace ns_AIProcess_ProcessCannibal {
 extern const unsigned BSUntypedPointerHandle_21_5_hNull;
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() throw() {
-    unsigned remaining =
-        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(remaining & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESBoundObject;
 class BGSAction;
 class TESPackage;
 class AIProcess;
-class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
-struct OBJ_REFR {
-  NiPoint3A Angle, Location;
-  TESBoundObject *pObjectReference;
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char referenceComponents[0x90];
@@ -1456,7 +1448,6 @@ public:
       : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectHandle;
 
@@ -1467,8 +1458,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
@@ -2007,8 +1996,6 @@ extern "C" void AIProcess_ResetTalkTimer(AIProcess_ResetTalkTimer_Object* self) 
 
 // @f4 0x140e38100
 namespace ns_AIProcess_ClearSubGraphs {
-class Actor;
-struct SubgraphHandle;
 
 class BSTSmallArrayHeapAllocatorCore {
 public:
@@ -2225,34 +2212,14 @@ namespace ns_AIProcess_LoadInstantInteractionAnimations {
 // addr: 0x140e38740
 // src: reasoned from PC_PDB_2019 0x140e38740 (AIProcess::LoadInstantInteractionAnimations)
 
-class NiPoint3;
 class TESObjectCELL;
 class SubgraphHandleArray;
 
 enum IO_TASK_PRIORITY { kPriorityDefault = 0 };
 enum Role { kRoleFurniture = 2 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis() throw();
 
-    long m_uiRefCount;
-};
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
-
-class IKeywordFormBase {
-public:
-    void* vtbl;
-};
 
 class TESObjectREFR {
 public:
@@ -2367,7 +2334,6 @@ bool HasOptionalByteAt8Offset4B8(const uint8_t* const* fields) {
 // @f4 0x140e38aa0
 namespace ns_AIProcess_IsCurrentFurnitureSubgraphFinishedLoading {
 class TESObjectCELL;
-class NiPoint3;
 enum IO_TASK_PRIORITY : int;
 class TES {
 public:
@@ -2386,7 +2352,6 @@ public:
     TESObjectCELL* GetParentCell() const { return FieldAt<TESObjectCELL*>(this, 0xb8); }
 };
 class Actor : public TESObjectREFR {};
-struct SubgraphHandle { uint64_t value; };
 template <class T, unsigned N>
 struct SmallArrayStorage {
     uint32_t capacityAndFlags;
@@ -2432,7 +2397,6 @@ bool AIProcess::IsCurrentFurnitureSubgraphFinishedLoading(const Actor& actor) co
 
 // @f4 0x140e38b20
 namespace ns_AIProcess_IsDefaultSubgraphFinishedLoading {
-class NiPoint3;
 enum IO_TASK_PRIORITY : int;
 class TES {
 public:
@@ -2440,7 +2404,6 @@ public:
 };
 extern TES* tes_2;
 
-struct SubgraphHandle { uint64_t value; };
 template <class T, unsigned N>
 struct SmallArrayStorage {
     uint32_t capacityAndFlags;
@@ -2673,7 +2636,6 @@ bool HasOptionalDwordAt8Offset308(const uint32_t* const* fields) {
 
 // @f4 0x140e38d40
 namespace ns_AIProcess_IsWeaponSubgraphFinishedLoading {
-class NiPoint3;
 enum IO_TASK_PRIORITY : int;
 class TES {
 public:
@@ -2681,7 +2643,6 @@ public:
 };
 extern TES* tes_2;
 
-struct SubgraphHandle { uint64_t value; };
 template <class T, unsigned N>
 struct SmallArrayStorage {
     uint32_t capacityAndFlags;
@@ -2734,7 +2695,6 @@ namespace ns_AIProcess_RequestLoadAnimationsForWeaponChange {
 // equipped weapon needs other animations, releases the weapon subgraphs held so far and requests the new ones at the
 // actor's cell priority (the player's at the highest).
 
-class NiPoint3;
 
 // src: PC_PDB_2019 (IO_TASK_PRIORITY)
 enum IO_TASK_PRIORITY
@@ -2749,11 +2709,6 @@ public:
     IO_TASK_PRIORITY GetCellPriority(const TESObjectCELL* apCell, NiPoint3* apPosition);
 };
 
-// src: PC_PDB_2019 (SubgraphHandle)
-struct SubgraphHandle
-{
-    unsigned __int64 uiHandle;
-};
 
 // src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore)
 class BSTSmallArrayHeapAllocatorCore
@@ -3160,7 +3115,6 @@ void AIProcess_SetPCapLineFailed(Obj* self, unsigned char v) { if (self->m_value
 
 // @f4 0x140e39170
 namespace ns_AIProcess_LoadFurnitureSubGraph {
-class NiPoint3;
 class TESObjectCELL;
 class SubgraphHandleArray;
 
@@ -4254,7 +4208,6 @@ void Owner::Remove(void* obj)
 
 // @f4 0x140e39c40
 namespace ns_AIProcess_AddSpokenToActor {
-class Actor;
 
 template <unsigned int FREE_LIST_BITS, unsigned int AGE_BITS>
 class BSUntypedPointerHandle
@@ -4265,13 +4218,6 @@ public:
     uint32_t iBits;
 };
 
-template <class T, class Base>
-class BSPointerHandle : public Base
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& o) : Base(o) {}
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
@@ -4833,7 +4779,6 @@ bool Handler::AIProcess_CheckIfThereSomeoneTalkWith(Actor* actor)
 // @f4 0x140e39f20
 namespace ns_AIProcess_SendRandomDialogue {
 namespace BSContainer {enum ForEachResult {Stop,Continue};}
-class Actor;
 template<unsigned IndexBits,unsigned AgeBits>class BSUntypedPointerHandle {public:unsigned iBits;BSUntypedPointerHandle(const BSUntypedPointerHandle&o):iBits(o.iBits){}};
 template<class T,class H=BSUntypedPointerHandle<21,5> >class BSPointerHandle:public H {public:BSPointerHandle(const BSPointerHandle&o):H(o){}};
 typedef BSPointerHandle<Actor> ActorHandle;
@@ -5823,10 +5768,6 @@ public:
   BSPathingAvoidNodeArray *CreateAvoidNodeArray() const throw();
   NiPoint3 GetEventCenter() const throw();
 };
-struct ActorState {
-  void *state;
-  unsigned flags[2];
-};
 struct TESRace : TESForm {
   char raceData[0x1a0 - 0x20];
   unsigned dataFlags;
@@ -6479,7 +6420,6 @@ void AIProcess_SetCurrentRetrieveTarget(__int64 obj, __int64 value, __int64 valu
 // @f4 0x140e3b250
 namespace ns_AIProcess_SetQueuedDialogueTarget {
 // src: RTTI (class key)
-class Actor;
 
 // A handle into the object handle table: index and age bits.  src: modding community (Buffout 4 PDB)
 template <int IndexBits, int AgeBits>
@@ -7108,7 +7048,6 @@ class Actor;
 class TESNPC;
 class TESPackage;
 class FleePackage;
-class NiAVObject;
 struct TESObjectCELL;
 struct MiddleHighProcessData;
 struct HighProcessData;
@@ -7119,11 +7058,6 @@ struct BSPointerHandle
 	unsigned int uiHandle;
 };
 
-// An interned string; the pointer is the string pool entry.
-struct BSFixedString
-{
-	const void* pData;
-};
 
 // The virtual functions of Actor this code reaches.
 struct ActorVtbl
@@ -7558,10 +7492,6 @@ protected:
     uint16_t DoGetMoveMode() const;
 };
 
-class TESObjectREFR : public TESForm
-{
-    uint64_t pad020[(0x110 - 0x20) / sizeof(uint64_t)];
-};
 
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
@@ -9050,7 +8980,6 @@ uint64_t AIProcess_GetWeaponLastPos(uint64_t arg1, uint64_t arg2)
 // @f4 0x140e3caf0
 namespace ns_AIProcess_SetLastGreeted {
 // src: RTTI (class key)
-class TESObjectREFR;
 
 // A handle into the object handle table: index and age bits.  src: modding community (Buffout 4 PDB)
 template <int IndexBits, int AgeBits>
@@ -11060,17 +10989,6 @@ public:
     ReaderFormContext formContext;
 };
 typedef BGSLoadFormBuffer SaveReader;
-struct Point3 {
-    Point3() {}
-    float x, y, z;
-    Point3(const Point3& point) : x(point.x), y(point.y), z(point.z) {}
-    Point3& operator=(const Point3& point) {
-        x = point.x;
-        y = point.y;
-        z = point.z;
-        return *this;
-    }
-};
 struct __declspec(align(16)) AlignedPoint { float x, y, z, w; };
 struct MovementOutput {
     AlignedPoint movementRotation, rotationSpeed;
@@ -11523,7 +11441,6 @@ static_assert(sizeof(EquippedItem) == 0x28, "Equipped item layout");
 
 extern void BGSLoadGameBuffer_LoadFormID(SaveReader*, void*);
 struct PackageState;
-struct MemoryManager;
 extern __declspec(thread) int32_t etMemContextS;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -11535,7 +11452,6 @@ extern void ActorPackage_LoadGame(void*, SaveReader*);
 extern void BGSLoadGameBuffer_LoadDataEndian(SaveReader*, void*, uint32_t, uint32_t);
 extern float fEssentialDeathTime_uValue_str;
 
-class TESForm { public: virtual ~TESForm(); unsigned char formData[0x18]; };
 class TESBoundObject : public TESForm {};
 class BGSListForm : public TESForm {};
 class TESObjectREFR : public TESForm, public RefObject {};
@@ -12209,9 +12125,7 @@ void AIProcess::LoadGame(Actor& arActor, BGSLoadFormBuffer* apLoadGameBuffer)
 namespace ns_AIProcess_StartNewPackage {
 // src: PC_PDB_2019 0x140e438f0
 
-class Actor;
 class TESPackage;
-class TESObjectREFR;
 class TESTopicInfo;
 class TESIdleForm;
 class AIProcess;
@@ -13367,8 +13281,6 @@ void AIProcess_SetDefaultHeadTrackTarget(int64_t arg1,uint64_t arg2,uint64_t arg
 
 // @f4 0x140e45250
 namespace ns_AIProcess_SetActionHeadTrackTarget {
-class Actor;
-class TESObjectREFR;
 class HighProcessData;
 class MiddleHighProcessData;
 
@@ -13863,8 +13775,6 @@ float AIProcess::GetDetectionModifierTimer() // src: PDB 1.10.155
 
 // @f4 0x140e45b70
 namespace ns_AIProcess_RemoveHeadTrackTarget {
-class Actor;
-class HandleManager;
 class TESObjectREFR;
 struct MiddleLowProcessData;
 
@@ -14053,7 +13963,6 @@ extern "C" bool AIProcess_CanSetCombatHeadTrackTarget(TargetStruct* self)
 namespace ns_AIProcess_GetCurrentHeadTrackTarget_AIProcess_High {
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 
-class TESObjectREFR;
 
 template <unsigned int FreeListBits, unsigned int AgeShift>
 class BSUntypedPointerHandle {
@@ -14121,14 +14030,9 @@ ObjectRefHandle AIProcess::GetCurrentHeadTrackTarget() const
 
 // @f4 0x140e45db0
 namespace ns_AIProcess_GetCurrentHeadTrackTarget_HEAD_TRACK_TYPE {
-class TESObjectREFR;
 template<int IndexBits, int AgeBits> class BSUntypedPointerHandle {
 public:
     unsigned int value;
-};
-template<class T, class Handle> class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle(const BSPointerHandle& other) { this->value = other.value; }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectHandle;
 class MiddleLowProcessData;
@@ -14942,7 +14846,6 @@ uint32_t* AIProcess_GetPathLookAtTarget(Holder* self, uint32_t* out)
 // @f4 0x140e46320
 namespace ns_AIProcess_SetPathLookAtTarget {
 // src: RTTI (class key)
-class TESObjectREFR;
 
 // A handle into the object handle table: index and age bits.  src: modding community (Buffout 4 PDB)
 template <int IndexBits, int AgeBits>
@@ -15547,21 +15450,6 @@ namespace ns_AIProcess_FindAttackData {
 // src: public symbol PC_PDB_2019 0x140e47340
 // AIProcess::FindAttackData(Actor*, const BSFixedString&, NiPointer<BGSAttackData>&)
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        long lRef = _InterlockedDecrement(&m_uiRefCount);
-        if (lRef == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;
-};
 
 template <class T>
 class LocalNiPointer {
@@ -16400,7 +16288,6 @@ void AIProcess_SetEventID(AIProcess* aThis, unsigned int aiID)
 // @f4 0x140e47c50
 namespace ns_AIProcess_SetDialogueTarget {
 // src: RTTI (class key)
-class Actor;
 
 // A handle into the object handle table: index and age bits.  src: modding community (Buffout 4 PDB)
 template <int IndexBits, int AgeBits>
@@ -16473,14 +16360,6 @@ extern "C" void AIProcess_InvalidateReanimateData(AIProcess_InvalidateReanimateD
 
 // @f4 0x140e47ca0
 namespace ns_AIProcess_GetReanimateCaster {
-class RefBase
-{
-public:
-	virtual void v0();
-	virtual void Destroy();
-
-	volatile long refCount;     // 0x08
-};
 
 struct Object
 {
@@ -19371,13 +19250,6 @@ public:
 };
 
 
-class BSSoundHandle
-{
-public:
-    unsigned int uiID;
-    bool bAssumeSuccess;
-    int eState;
-};
 
 // One line of dialogue: its text, the face animation it uses and its voice file.
 class DialogueResponse
@@ -19793,11 +19665,6 @@ uint64_t AIProcess_SetWeaponSubgraph(uint64_t arg1, uint64_t arg2, uint64_t arg3
 
 // @f4 0x140e4ba40
 namespace ns_AIProcess_QKnowledgeLock {
-// AIProcess_QKnowledgeLock: returns the address of the part at +0x300 of the object held at +0x10.
-// src: reasoned (name unknown)
-struct Part {
-    uint64_t unk00;  // 00
-};
 
 struct Inner {
     uint64_t unk00;  // 00
@@ -19915,11 +19782,6 @@ Part* Object::AIProcess_QKnowledgeLock()
 
 // @f4 0x140e4ba60
 namespace ns_AIProcess_QKnowledgeArray {
-// AIProcess_QKnowledgeArray: returns the address of the part at +0x2E8 of the object held at +0x10.
-// src: reasoned (name unknown)
-struct Part {
-    uint64_t unk00;  // 00
-};
 
 struct Inner {
     uint64_t unk00;  // 00
@@ -20062,7 +19924,6 @@ public:
   }
 };
 class BGSLocation;
-class NiPoint3;
 class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -20108,7 +19969,6 @@ public:
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;
-class HandleManager;
 struct HandleEntry {
   unsigned state;
   BSHandleRefObject *object;
@@ -20419,7 +20279,6 @@ struct HandleEntry {
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool
@@ -20716,7 +20575,6 @@ void AIProcess::ProcessFleeNonCombat_High(Actor *apActor) throw() {
 
 // @f4 0x140e59ac0
 namespace ns_AIProcess_ProcessEatOneHour_High {
-class Actor;
 
 enum SIT_SLEEP_STATE
 {
@@ -21105,7 +20963,6 @@ void AIProcess::ProcessClearPowerArmorExit_High(Actor *apActor) {
 namespace ns_AIProcess_ProcessGreetDead_High {
 // AIProcess::ProcessGreetDead_High  // src: PC_PDB_2019 0x140e5c830
 
-struct Actor;
 struct TESObjectREFR;
 struct BGSDialogueBranch;
 

@@ -3,6 +3,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "shared/FixedString.h"
 
 // @f4 0x141c80810
 namespace ns_NiPSysModifierBoolCtlr_CopyMembers {
@@ -208,10 +209,6 @@ void NiPSysModifierBoolCtlr_CreateBlendInterpolator(void* object, uint32_t index
 
 // @f4 0x141c80b40
 namespace ns_NiPSysModifierBoolCtlr_ctor_char {
-struct FixedString
-{
-    const char* text;
-};
 
 struct ParticleModifierController
 {

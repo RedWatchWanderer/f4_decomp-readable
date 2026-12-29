@@ -14,6 +14,8 @@
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
+#include "shared/Form.h"
+#include "Setting.h"
 
 // @f4 0x141256350
 namespace ns_VATSCameraState_lambda_3917b636_operator_call {
@@ -376,14 +378,6 @@ int32_t AppendEntryVisitor::VATSCameraState_lambda_9c27e995_operator_call(const 
 
 // @f4 0x141257570
 namespace ns_VATSCameraState_lambda_553c362c_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -586,16 +580,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VAT
 
 // @f4 0x142bf0300
 namespace ns_atexit_fCameraCasterMinTargetHeight_G {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fCameraCasterMinTargetHeight_G;

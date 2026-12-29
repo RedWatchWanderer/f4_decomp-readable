@@ -7,6 +7,18 @@
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "shared/Vector4.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hkBitFieldBase.h"
+#include "shared/hkBitFieldStorage.h"
+#include "shared/hkFixedArray.h"
+#include "shared/hkPtrAndInt.h"
+#include "shared/hkSignal2.h"
+#include "hkAabb16.h"
+#include "shared/hkSignal.h"
+#include "shared/hkSlot.h"
+#include "shared/hknpBroadPhase.h"
+#include "shared/hknpConstraintIdDiscriminant.h"
+#include "shared/hknpDeactivationState.h"
 
 // @f4 0x1417a9120
 namespace ns_hkMath_quadReciprocal_hknpMxContactSolver {
@@ -66,11 +78,6 @@ public:
     uint16_t m_value;
 };
 
-// src: Havok (four floats in one SSE register)
-class hkVector4f {
-public:
-    __m128 m_quad;
-};
 
 // src: PC_PDB_2019 (hkHalf8Util: packs eight halves into 16 bytes and back)
 class hkHalf8Util {
@@ -88,8 +95,6 @@ void hkHalf8Util::unpackSecond(const hkHalf16* packedHalf8, hkVector4f& v1) {
 
 // @f4 0x1417a91c0
 namespace ns_hkHalf8Util_unpackInterleaved_hknpMxContactSolver {
-class hkVector4f { public: __m128 m_quad; };
-class hkIntVector { public: __m128i m_quad; };
 
 // addr: 0x141997c40
 // src: reasoned from instruction sequence matching
@@ -326,14 +331,7 @@ void hknpMxContactSolver::flushInjectors(hknpCsContactJacInjector** injectors, i
 
 // @f4 0x1417aaed0
 namespace ns_hknpMxContactSolver_initInjector {
-class hknpBody;
 
-class hknpMotion
-{
-public:
-    hkVector4f m_centerOfMassAndMassFactor;
-    hkQuaternionf m_orientation;
-};
 
 struct hknpMxContactSolverSetup
 {
@@ -483,7 +481,6 @@ void hknpMxContactSolver_resetHintUsingSameBodies(void* apArg1, Object* apArg2)
 namespace ns_hknpMxContactSolver_moveCrossGridRanges {
 extern const uint8_t hknpSpaceSplitter_s_cellPairToLinkIdlookup[];
 
-class hknpSimulationThreadContext;
 
 class hkBlockStreamBase {
 public:
@@ -621,17 +618,10 @@ namespace ns_hknpMxContactSolver_copyCrossGridJacobians {
 #endif
 template<class T0> class hkBlockStream;
 template<class T0> class hknpGrid;
-template<class T0> class hkBitFieldBase;
-template<class T0> struct hkBitFieldStorage;
-template<class T0> class hkFixedArray;
-template<class T0, class T1, int V2> class hkPtrAndInt;
-template<class T0> class hkRelArray;
 template<class T0> struct hkSignal1;
-template<class T0, class T1> struct hkSignal2;
 template<class T0, class T1, class T2> struct hkSignal3;
 struct _RTL_CRITICAL_SECTION;
 struct _RTL_CRITICAL_SECTION_DEBUG;
-struct hkAabb16;
 class hkBitField;
 class hkBlockStreamAllocator;
 namespace hkBlockStreamBase {
@@ -659,39 +649,26 @@ class hkIntSpaceUtil;
 class hkPrimaryCommandDispatcher;
 class hkRefCountedProperties;
 class hkSecondaryCommandDispatcher;
-struct hkSignal;
-struct hkSlot;
 class hkThreadLocalBlockStreamAllocator;
 class hkUnionFind;
-class hkcdVertex;
 class hknpActionManager;
-class hknpBody;
 struct hknpBodyCinfo;
-struct hknpBodyId;
 struct hknpBodyIdBaseDiscriminant;
 class hknpBodyManager;
-class hknpBodyQuality;
 class hknpBodyQualityLibrary;
-class hknpBroadPhase;
 class hknpBroadPhaseConfig;
 class hknpCollisionCacheManager;
 class hknpCollisionDetector;
-struct hknpCollisionDispatchType;
 class hknpCollisionDispatcher;
 class hknpCollisionFilter;
-struct hknpCollisionFlags;
 class hknpCollisionQueryDispatcherBase;
 class hknpCommandGrid;
 class hknpConstraint;
 class hknpConstraintAtomSolver;
 class hknpConstraintCinfo;
-struct hknpConstraintIdDiscriminant;
 class hknpConstraintManager;
 class hknpConstraintSolver;
 class hknpContactConstraintSolver;
-struct hknpContactSolverType;
-class hknpConvexPolytopeShape;
-class hknpConvexShape;
 class hknpCsAbstractJacGrid;
 class hknpCsContactJacGrid;
 struct hknpCsContactJacInjector;
@@ -700,18 +677,12 @@ class hknpCsContactJacWriter;
 class hknpCsJacAndTempsRange;
 class hknpCsJacRange;
 class hknpDeactivationManager;
-struct hknpDeactivationState;
 class hknpDeactivationStepInfo;
 struct hknpDeactivationThreadData;
 class hknpEventDispatcher;
 struct hknpIdxRange;
-class hknpInplaceTriangleShape;
 class hknpInternalCommandProcessor;
-class hknpMaterial;
 class hknpMaterialLibrary;
-class hknpModifier;
-class hknpModifierManager;
-class hknpMotion;
 struct hknpMotionCinfo;
 struct hknpMotionId;
 struct hknpMotionIdBaseDiscriminant;
@@ -812,15 +783,6 @@ public:
 	unsigned char m_filterBits;
 	hkEnum<hkCommand::PrimaryType,unsigned char> m_primaryType;
 	unsigned short m_secondaryType;
-};
-struct hknpContactSolverType
-{
-	enum Enum {};
-};
-class hknpInplaceTriangleShape
-{
-public:
-	unsigned char m_buffer[240];
 };
 class hknpSimulationThreadContext
 {

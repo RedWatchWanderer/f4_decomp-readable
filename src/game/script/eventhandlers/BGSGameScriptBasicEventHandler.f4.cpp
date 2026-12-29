@@ -20,6 +20,10 @@
 #include "shared/SmallBufGuard.h"
 #include "shared/SmartPtr.h"
 #include "shared/VarType.h"
+#include "shared/Form.h"
+#include "shared/FixedString.h"
+#include "BSTEventSource.h"
+#include "BSFixedString.h"
 
 // @f4 0x141458a60
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSLocationLoadedEvent {
@@ -52,10 +56,6 @@ struct HandlePolicy {
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
-struct Form {
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-};
 
 struct Event {
     Form* form;
@@ -116,10 +116,6 @@ struct HandlePolicy {
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
-struct Form {
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-};
 
 struct Event {
     Form* form;
@@ -151,18 +147,6 @@ uint32_t BasicEventHandler::ProcessEvent(const Event& ev, void* source) {
 
 // @f4 0x141458e40
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSOnPlayerEnterVertibirdEvent {
-struct ScrapFunc {
-    void* storage[3];
-    FuncBase* impl;
-
-    ScrapFunc() : impl(0) {}
-    ~ScrapFunc() {
-        if (impl) {
-            impl->Delete_this(impl != reinterpret_cast<FuncBase*>(storage));
-            impl = 0;
-        }
-    }
-};
 
 struct RefTarget {
     virtual void v0() = 0;
@@ -218,10 +202,6 @@ struct SingleArg {
     }
 };
 
-struct Form {
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-};
 
 struct BasicEventHandler {
     uint8_t pad00[0x1e8];
@@ -253,18 +233,6 @@ uint32_t BasicEventHandler::ProcessEvent(const void* ev, void* source) {
 
 // @f4 0x1414592b0
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSOnPlayerHealTeammateEvent {
-struct ScrapFunc {
-    void* storage[3];
-    FuncBase* impl;
-
-    ScrapFunc() : impl(0) {}
-    ~ScrapFunc() {
-        if (impl) {
-            impl->Delete_this(impl != reinterpret_cast<FuncBase*>(storage));
-            impl = 0;
-        }
-    }
-};
 
 struct RefTarget {
     virtual void v0() = 0;
@@ -320,10 +288,6 @@ struct SingleArg {
     }
 };
 
-struct Form {
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-};
 
 struct BasicEventHandler {
     uint8_t pad00[0x1d0];
@@ -385,10 +349,6 @@ struct HandlePolicy {
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
-struct Form {
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-};
 
 struct Event {
     Form* form;
@@ -421,18 +381,6 @@ uint32_t BasicEventHandler::ProcessEvent(const Event& ev, void* source) {
 
 // @f4 0x141459860
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSOnPlayerUseWorkBenchEvent {
-struct ScrapFunc {
-    void* storage[3];
-    FuncBase* impl;
-
-    ScrapFunc() : impl(0) {}
-    ~ScrapFunc() {
-        if (impl) {
-            impl->Delete_this(impl != reinterpret_cast<FuncBase*>(storage));
-            impl = 0;
-        }
-    }
-};
 
 struct RefTarget {
     virtual void v0() = 0;
@@ -488,10 +436,6 @@ struct SingleArg {
     }
 };
 
-struct Form {
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-};
 
 struct BasicEventHandler {
     uint8_t pad00[0x1a8];
@@ -523,18 +467,6 @@ uint32_t BasicEventHandler::ProcessEvent(const void* ev, void* source) {
 
 // @f4 0x1414599d0
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_BGSOnSpeechChallengeAvailable {
-struct ScrapFunc {
-    void* storage[3];
-    FuncBase* impl;
-
-    ScrapFunc() : impl(0) {}
-    ~ScrapFunc() {
-        if (impl) {
-            impl->Delete_this(impl != reinterpret_cast<FuncBase*>(storage));
-            impl = 0;
-        }
-    }
-};
 
 struct RefTarget {
     virtual void v0() = 0;
@@ -590,10 +522,6 @@ struct SingleArg {
     }
 };
 
-struct Form {
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-};
 
 struct BasicEventHandler {
     uint8_t pad00[0x1a0];
@@ -785,18 +713,6 @@ int BasicEventHandler::GameScript_BasicEventHandler_ProcessEvent_RadioManager(co
 
 // @f4 0x141459e50
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESActivateEvent {
-struct ScrapFunc {
-    void* storage[3];
-    FuncBase* impl;
-
-    ScrapFunc() : impl(0) {}
-    ~ScrapFunc() {
-        if (impl) {
-            impl->Delete_this(impl != reinterpret_cast<FuncBase*>(storage));
-            impl = 0;
-        }
-    }
-};
 
 struct RefTarget {
     virtual void v0() = 0;
@@ -851,10 +767,6 @@ struct SingleArg {
     }
 };
 
-struct Form {
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-};
 
 struct Event {
     Form* form;
@@ -931,9 +843,6 @@ class Object;
 }
 struct ScriptObjectPtr {
   BSScript::Object *ptr;
-};
-struct FixedString {
-  const char *data;
 };
 extern FixedString sOnReadEventC;
 extern bool BSScript_ZeroFunctionArguments(Arguments &);
@@ -1021,7 +930,6 @@ struct MemoryContext {
   }
   void restore() const { etMemContextS = previous; }
 };
-template <class T> class BSTEventSource;
 enum BSEventNotifyControl { Continue, Stop };
 
 // src: RTTI GameScript::BasicEventHandler, event string "OnRead".
@@ -1090,10 +998,6 @@ struct HandlePolicy {
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
-struct Form {
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-};
 
 struct Event {
     Form* form;
@@ -1163,10 +1067,6 @@ struct HandlePolicy {
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
-struct Form {
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-};
 
 struct Event {
     Form* form;
@@ -1227,10 +1127,6 @@ struct HandlePolicy {
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
-struct Form {
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-};
 
 struct Event {
     Form* form;
@@ -1262,18 +1158,6 @@ uint32_t BasicEventHandler::ProcessEvent(const Event& ev, void* source) {
 
 // @f4 0x14145b020
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESDeferredKillEvent {
-struct ScrapFunc {
-    void* storage[3];
-    FuncBase* impl;
-
-    ScrapFunc() : impl(0) {}
-    ~ScrapFunc() {
-        if (impl) {
-            impl->Delete_this(impl != reinterpret_cast<FuncBase*>(storage));
-            impl = 0;
-        }
-    }
-};
 
 struct RefTarget {
     virtual void v0() = 0;
@@ -1328,10 +1212,6 @@ struct SingleArg {
     }
 };
 
-struct Form {
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-};
 
 struct Event {
     Form* form;
@@ -1396,10 +1276,6 @@ struct HandlePolicy {
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
-struct Form {
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-};
 
 struct Event {
     Form* form;
@@ -1460,10 +1336,6 @@ struct HandlePolicy {
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
-struct Form {
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-};
 
 struct Event {
     Form* form;
@@ -1524,10 +1396,6 @@ struct HandlePolicy {
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
-struct Form {
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-};
 
 struct Event {
     Form* form;
@@ -1588,10 +1456,6 @@ struct HandlePolicy {
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
-struct Form {
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-};
 
 struct Event {
     Form* form;
@@ -1623,18 +1487,6 @@ uint32_t BasicEventHandler::ProcessEvent(const Event& ev, void* source) {
 
 // @f4 0x14145b7d0
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESExitFurnitureEvent {
-struct ScrapFunc {
-    void* storage[3];
-    FuncBase* impl;
-
-    ScrapFunc() : impl(0) {}
-    ~ScrapFunc() {
-        if (impl) {
-            impl->Delete_this(impl != reinterpret_cast<FuncBase*>(storage));
-            impl = 0;
-        }
-    }
-};
 
 struct RefTarget {
     virtual void v0() = 0;
@@ -1689,10 +1541,6 @@ struct SingleArg {
     }
 };
 
-struct Form {
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-};
 
 struct Event {
     Form* form;
@@ -1728,18 +1576,6 @@ uint32_t BasicEventHandler::ProcessEvent(const Event& ev, void* source) {
 
 // @f4 0x14145b940
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESFurnitureEvent {
-struct ScrapFunc {
-    void* storage[3];
-    FuncBase* impl;
-
-    ScrapFunc() : impl(0) {}
-    ~ScrapFunc() {
-        if (impl) {
-            impl->Delete_this(impl != reinterpret_cast<FuncBase*>(storage));
-            impl = 0;
-        }
-    }
-};
 
 struct RefTarget {
     virtual void v0() = 0;
@@ -1795,21 +1631,7 @@ struct SingleArg {
     }
 };
 
-struct SmartPtr {
-    CallbackObj* ptr;
-    SmartPtr() : ptr(0) {}
-    ~SmartPtr() {
-        CallbackObj* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
-            p->Destroy(1);
-        }
-    }
-};
 
-struct Form {
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-};
 
 struct Event {
     Form* form;
@@ -1882,10 +1704,6 @@ struct HandlePolicy {
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
-struct Form {
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-};
 
 struct Event {
     Form* form;
@@ -1921,13 +1739,11 @@ uint32_t BasicEventHandler::ProcessEvent(const Event& ev, void* source) {
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESLimbCrippleEvent {
 typedef unsigned __int64 VMHandle;
 enum BSEventNotifyControl { kContinue, kStop };
-template <class E> class BSTEventSource;
 template <class E> class BSTEventSink {
 public:
   virtual ~BSTEventSink();
   virtual BSEventNotifyControl ProcessEvent(const E &, BSTEventSource<E> *);
 };
-class BSFixedString;
 class GameVM;
 class TESForm {
 public:
@@ -2150,10 +1966,6 @@ struct HandlePolicy {
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
-struct Form {
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-};
 
 struct Event {
     Form* form;
@@ -2283,10 +2095,6 @@ struct HandlePolicy {
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
-struct Form {
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-};
 
 struct Event {
     Form* form;
@@ -2347,10 +2155,6 @@ struct HandlePolicy {
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
-struct Form {
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-};
 
 struct Event {
     Form* form;
@@ -2382,18 +2186,6 @@ uint32_t BasicEventHandler::ProcessEvent(const Event& ev, void* source) {
 
 // @f4 0x14145c880
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESOpenCloseEvent {
-struct ScrapFunc {
-    void* storage[3];
-    FuncBase* impl;
-
-    ScrapFunc() : impl(0) {}
-    ~ScrapFunc() {
-        if (impl) {
-            impl->Delete_this(impl != reinterpret_cast<FuncBase*>(storage));
-            impl = 0;
-        }
-    }
-};
 
 struct RefTarget {
     virtual void v0() = 0;
@@ -2448,21 +2240,7 @@ struct SingleArg {
     }
 };
 
-struct SmartPtr {
-    CallbackObj* ptr;
-    SmartPtr() : ptr(0) {}
-    ~SmartPtr() {
-        CallbackObj* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
-            p->Destroy(1);
-        }
-    }
-};
 
-struct Form {
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-};
 
 struct Event {
     Form* form;
@@ -2529,10 +2307,6 @@ struct HandlePolicy {
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
-struct Form {
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-};
 
 struct Event {
     Form* form;
@@ -2860,10 +2634,6 @@ struct HandlePolicy {
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
-struct Form {
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-};
 
 struct Event {
     Form* form;
@@ -2895,18 +2665,6 @@ uint32_t BasicEventHandler::ProcessEvent(const Event& ev, void* source) {
 
 // @f4 0x14145d660
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESTriggerEnterEvent {
-struct ScrapFunc {
-    void* storage[3];
-    FuncBase* impl;
-
-    ScrapFunc() : impl(0) {}
-    ~ScrapFunc() {
-        if (impl) {
-            impl->Delete_this(impl != reinterpret_cast<FuncBase*>(storage));
-            impl = 0;
-        }
-    }
-};
 
 struct RefTarget {
     virtual void v0() = 0;
@@ -2961,10 +2719,6 @@ struct SingleArg {
     }
 };
 
-struct Form {
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-};
 
 struct Event {
     Form* form;
@@ -3000,18 +2754,6 @@ uint32_t BasicEventHandler::ProcessEvent(const Event& ev, void* source) {
 
 // @f4 0x14145d7c0
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESTriggerLeaveEvent {
-struct ScrapFunc {
-    void* storage[3];
-    FuncBase* impl;
-
-    ScrapFunc() : impl(0) {}
-    ~ScrapFunc() {
-        if (impl) {
-            impl->Delete_this(impl != reinterpret_cast<FuncBase*>(storage));
-            impl = 0;
-        }
-    }
-};
 
 struct RefTarget {
     virtual void v0() = 0;
@@ -3066,10 +2808,6 @@ struct SingleArg {
     }
 };
 
-struct Form {
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-};
 
 struct Event {
     Form* form;
@@ -3107,13 +2845,11 @@ uint32_t BasicEventHandler::ProcessEvent(const Event& ev, void* source) {
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_ItemDestroyedEvent {
 typedef unsigned __int64 VMHandle;
 enum BSEventNotifyControl { kContinue, kStop };
-template <class E> class BSTEventSource;
 template <class E> class BSTEventSink {
 public:
   virtual ~BSTEventSink();
   virtual BSEventNotifyControl ProcessEvent(const E &, BSTEventSource<E> *);
 };
-class BSFixedString;
 class GameVM;
 class TESForm {
 public:
@@ -3304,13 +3040,11 @@ BasicEventHandler::ProcessEvent(const Workshop::ItemDestroyedEvent &arEvt,
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_ItemMovedEvent {
 typedef unsigned __int64 VMHandle;
 enum BSEventNotifyControl { kContinue, kStop };
-template <class E> class BSTEventSource;
 template <class E> class BSTEventSink {
 public:
   virtual ~BSTEventSink();
   virtual BSEventNotifyControl ProcessEvent(const E &, BSTEventSource<E> *);
 };
-class BSFixedString;
 class GameVM;
 class TESForm {
 public:
@@ -3496,13 +3230,11 @@ BasicEventHandler::ProcessEvent(const Workshop::ItemMovedEvent &arEvt,
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_ItemPlacedEvent {
 typedef unsigned __int64 VMHandle;
 enum BSEventNotifyControl { kContinue, kStop };
-template <class E> class BSTEventSource;
 template <class E> class BSTEventSink {
 public:
   virtual ~BSTEventSink();
   virtual BSEventNotifyControl ProcessEvent(const E &, BSTEventSource<E> *);
 };
-class BSFixedString;
 class GameVM;
 class TESForm {
 public:
@@ -3688,13 +3420,11 @@ BasicEventHandler::ProcessEvent(const Workshop::ItemPlacedEvent &arEvt,
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_ItemRepairedEvent {
 typedef unsigned __int64 VMHandle;
 enum BSEventNotifyControl { kContinue, kStop };
-template <class E> class BSTEventSource;
 template <class E> class BSTEventSink {
 public:
   virtual ~BSTEventSink();
   virtual BSEventNotifyControl ProcessEvent(const E &, BSTEventSource<E> *);
 };
-class BSFixedString;
 class GameVM;
 class TESForm {
 public:
@@ -3880,13 +3610,11 @@ BasicEventHandler::ProcessEvent(const Workshop::ItemRepairedEvent &arEvt,
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_ItemGrabbedEvent {
 typedef unsigned __int64 VMHandle;
 enum BSEventNotifyControl { kContinue, kStop };
-template <class E> class BSTEventSource;
 template <class E> class BSTEventSink {
 public:
   virtual ~BSTEventSink();
   virtual BSEventNotifyControl ProcessEvent(const E &, BSTEventSource<E> *);
 };
-class BSFixedString;
 class GameVM;
 class TESForm {
 public:
@@ -4099,10 +3827,6 @@ struct HandlePolicy {
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
-struct Form {
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-};
 
 struct Event {
     Form* form;
@@ -4136,18 +3860,6 @@ uint32_t BasicEventHandler::ProcessEvent(const Event& ev, void* source) {
 
 // @f4 0x14145e5b0
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_PowerOnEvent {
-struct ScrapFunc {
-    void* storage[3];
-    FuncBase* impl;
-
-    ScrapFunc() : impl(0) {}
-    ~ScrapFunc() {
-        if (impl) {
-            impl->Delete_this(impl != reinterpret_cast<FuncBase*>(storage));
-            impl = 0;
-        }
-    }
-};
 
 struct RefTarget {
     virtual void v0() = 0;
@@ -4201,21 +3913,7 @@ struct SingleArg {
     }
 };
 
-struct SmartPtr {
-    CallbackObj* ptr;
-    SmartPtr() : ptr(0) {}
-    ~SmartPtr() {
-        CallbackObj* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
-            p->Destroy(1);
-        }
-    }
-};
 
-struct Form {
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-};
 
 struct Event {
     Form* form;
@@ -4255,13 +3953,11 @@ uint32_t BasicEventHandler::ProcessEvent(const Event& ev, void* source) {
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_WorkshopModeEvent {
 typedef unsigned __int64 VMHandle;
 enum BSEventNotifyControl { kContinue, kStop };
-template <class E> class BSTEventSource;
 template <class E> class BSTEventSink {
 public:
   virtual ~BSTEventSink();
   virtual BSEventNotifyControl ProcessEvent(const E &, BSTEventSource<E> *);
 };
-class BSFixedString;
 class GameVM;
 class TESForm {
 public:
@@ -4463,7 +4159,6 @@ struct MemoryContextTracker
     int savedContext;
 };
 
-class BSScrapArrayAllocator;
 
 namespace BSScript
 {
@@ -5087,7 +4782,6 @@ public:
     FormType formType;
 };
 
-class TESObjectREFR;
 
 // src: RTTI (event type), reasoned names (fields)
 struct TESSpellCastEvent

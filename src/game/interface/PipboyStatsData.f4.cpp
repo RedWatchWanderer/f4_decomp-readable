@@ -3,6 +3,9 @@
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include <functional>
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "shared/PipboyDataGroup.h"
 
 // @f4 0x140c40690
 namespace ns_PipboyStatsData_Populate {
@@ -21,12 +24,6 @@ inline void* HeapAllocate(size_t auiSize)
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiSize, 0, false);
 }
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 namespace ActorValueEvents
 {
@@ -50,22 +47,6 @@ namespace BGSInventoryItemEvent
     struct Event;
 }
 
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSSpinLock Lock;            // 00
-    void* pSinks;               // 08
-    uint32_t uiSinksCapacity;   // 10
-    uint32_t uiSinksSize;       // 14
-    void* pPendingRegisters;    // 18
-    uint32_t uiRegCapacity;     // 20
-    uint32_t uiRegSize;         // 24
-    void* pPendingUnregisters;  // 28
-    uint32_t uiUnregCapacity;   // 30
-    uint32_t uiUnregSize;       // 34
-    bool bNotifying;            // 38
-};
 
 void BSTEventSource_ActorValueEvents_ActorValueChangedEvent_RegisterSink(BSTEventSource<ActorValueEvents::ActorValueChangedEvent>* apSource,
                    BSTEventSink<ActorValueEvents::ActorValueChangedEvent>* apSink);
@@ -203,27 +184,6 @@ namespace nsStatsMenuUtils
     };
 }
 
-class PipboyDataGroup
-{
-public:
-    virtual ~PipboyDataGroup();
-    virtual void Populate(bool abUpdateUI);
-
-    BSTEventSource<void> ValueChangedSource;   // 08
-    void* pThrottleManager;                    // 48
-    PipboyValue* pRootValue;                   // 50
-    BSSpinLock DataLock;                       // 58
-    void* pRebuildCallbacks;                   // 60
-    uint32_t uiCallbacksCapacity;              // 68
-    uint32_t uiCallbacksSize;                  // 6c
-    void* pThrottledValues;                    // 70
-    uint32_t uiThrottledCapacity;              // 78
-    uint32_t uiThrottledSize;                  // 7c
-    float fLastUpdate;                         // 80
-    bool bPopulated;                           // 84
-    void* pUserData;                           // 88
-    void* pReserved;                           // 90
-};
 
 class PipboyStatsData : public PipboyDataGroup,
                         public BSTEventSink<ActorValueEvents::ActorValueChangedEvent>,

@@ -1,15 +1,11 @@
 // Functions of shared/havok/HeightFieldCaster in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140064bc0
 namespace ns_HeightFieldCaster_ctor {
 class ScrapHeap;
-struct BSTObjectArenaScrapAllocBase
-{
-    ScrapHeap* pScrapHeap;
-    BSTObjectArenaScrapAllocBase();
-};
 class BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {public:void* Allocate(unsigned int bytes) const;};
 class WarnedReferenceSet : public BSTObjectArenaScrapAlloc
 {

@@ -5,6 +5,9 @@
 #include "BSTArray_inst.h"
 #include "BSTEventSink.h"
 #include "BSReadWriteLock.h"
+#include "shared/HandleManager.h"
+#include "BSTSingletonSDM.h"
+#include "shared/BSSemaphore.h"
 
 // src: PC_PDB_2019 (NiPointer<Actor>, the one member); the special members are the engine's usual intrusive
 // reference counting, written out here.
@@ -55,7 +58,6 @@ struct HandleEntry
 
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -221,9 +223,6 @@ namespace
 }
 
 struct PositionPlayerEvent;
-struct BSTSingletonSDMOpStaticBuffer {};
-template <class T, class Op> struct BSTSingletonSDM { Op Storage; };
-struct BSSemaphore { void* pHandle; };
 
 // src: PC_PDB_2019 (bases and members up to the high-process array, at their offsets)
 class ProcessLists : public BSTEventSink<PositionPlayerEvent>, public BSTSingletonSDM<ProcessLists, BSTSingletonSDMOpStaticBuffer>

@@ -16,6 +16,7 @@
 #include "shared/NiColorA.h"
 #include "shared/RefCounted.h"
 #include "shared/Vector3.h"
+#include "shared/BSShapeConstructor.h"
 
 // @f4 0x141ce1f20
 namespace ns_BSGeometryConstructor_ctor {
@@ -214,10 +215,6 @@ uint64_t BSGeometryConstructor_AddCone(uint64_t arg1, float arg2, float arg3, fl
 // @f4 0x141ce24c0
 namespace ns_BSGeometryConstructor_AddRoundedCone {
 
-class BSShapeConstructor {
-public:
-    const void* const* vtable;
-};
 
 extern "C" const void* const BSSupportedShapeConstructor_BSRoundedConeSupportFunctor_vftable[];
 
@@ -444,11 +441,6 @@ struct Point3 {
     Point3(const Point3& a, const Point3& b) : x(b.x - a.x), y(b.y - a.y), z(b.z - a.z) {}
 };
 
-class BSShapeConstructor {
-public:
-    virtual ~BSShapeConstructor() throw();
-    virtual void Unk01();
-};
 
 class BSArrowConstructor : public BSShapeConstructor {
 public:
@@ -648,12 +640,6 @@ void BSGeometryConstructor_AddTriangle(void* self, NiPoint3 const* apVerts, NiCo
 
 // @f4 0x141ce32a0
 namespace ns_BSGeometryConstructor_AddWireTriangle {
-struct NiColorA {
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 
 class BSNiLinesConstructor {
@@ -715,14 +701,6 @@ namespace ns_BSGeometryConstructor_AddQuad {
 class NiNode;
 
 
-// src: PDB 1.10.155
-struct NiColorA
-{
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 // src: PDB 1.10.155
 struct BSNiTriShapeConstructor
@@ -807,11 +785,6 @@ public:
     float x, y, z;
 };
 
-class NiColorA
-{
-public:
-    float r, g, b, a;
-};
 
 
 class BSNiLinesConstructor

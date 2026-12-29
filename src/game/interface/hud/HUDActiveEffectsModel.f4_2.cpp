@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSTEventSink.h"
 
 // @f4 0x140a0ba50
 namespace ns_BSTGlobalEvent_EventSource_EndLoadGameEvent_ctor {
@@ -15,12 +16,6 @@ namespace BSTGlobalEvent {
 }
 struct EndLoadGameEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();

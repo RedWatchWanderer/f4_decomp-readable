@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "NiPointer_NiTexture.h"
+#include "shared/BSTAtomicValue.h"
 
 class TESWaterForm;
 class NiTexture;
@@ -36,9 +37,6 @@ static __forceinline void AssignDefault(NiPointer<NiTexture>& slot, const NiPoin
   }
 }
 
-template <class T> struct BSTAtomicValue {
-  T value;
-};
 
 struct TextureEntry {
   unsigned file, ext, dir;

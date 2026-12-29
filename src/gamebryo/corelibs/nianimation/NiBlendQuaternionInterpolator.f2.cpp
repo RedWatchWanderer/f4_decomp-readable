@@ -4,6 +4,10 @@
 #include "NiRefObject.h"
 #include <math.h>
 #include <cmath>
+#include "shared/NiQuaternion.h"
+#include "shared/NiColorA.h"
+#include "NiObjectNET.h"
+#include "NiPoint3.h"
 
 // @f4 0x141c32d50
 namespace ns_NiBlendQuaternionInterpolator_IsEqual {
@@ -55,14 +59,6 @@ bool IsEqual(NiBlendQuaternionInterpolator* object, NiBlendQuaternionInterpolato
 
 // @f4 0x141c32fe0
 namespace ns_NiBlendQuaternionInterpolator_StoreSingleValue {
-// src: modding community (NiQuaternion)
-struct NiQuaternion
-{
-    float w;
-    float x;
-    float y;
-    float z;
-};
 
 extern NiQuaternion NiInterpolator_INVALID_QUATERNION; // NiQuaternion::IDENTITY
 extern float        NiBlendInterpolator_INVALID_TIME; // INVALID_TIME (-FLT_MAX)
@@ -174,16 +170,13 @@ class BSSegmentedTriShape;
 class BSSubIndexTriShape;
 class BSTriShape;
 class NiCloningProcess;
-class NiColorA;
 class NiControllerManager;
 class NiGeometry;
 class NiLight;
 class NiNode;
 class NiObjectGroup;
-class NiObjectNET;
 class NiParticles;
 class NiParticleSystem;
-class NiPoint3;
 class NiQuatTransform;
 class NiRTTI;
 class NiStream;

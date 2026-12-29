@@ -27,6 +27,11 @@
 #include "shared/SourceStruct.h"
 #include "shared/VolInt.h"
 #include "BSFixedString.h"
+#include "shared/QueuedFile.h"
+#include "shared/BSIntToType.h"
+#include "shared/Vector3.h"
+#include "shared/NoOpFunctor.h"
+#include "shared/FixedString.h"
 
 // @f4 0x141c81450
 namespace ns_BSStaticTriShapeDB_CpuBuffer_ctor_uint64 {
@@ -590,11 +595,6 @@ struct Block {
 
 Block* BSTObjectArenaHeapAlloc_Allocate(void* owner, uint32_t size, uint8_t flag);
 
-struct Vector3 {
-    uint32_t x;
-    uint32_t y;
-    uint32_t z;
-};
 
 struct Chain {
     void* unk00;
@@ -1622,10 +1622,6 @@ Entry* REntryCache::Acquire(const LocalID& arID, void (&arFunctor)(const Entry&)
 // @f4 0x141c84930
 namespace ns_BSResource_REntryCache_Acquire_lambda_4efdf1a5 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-class MemoryManager {
-public:
-  void *Allocate(size_t, unsigned, bool);
-};
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager *, int *);
@@ -2402,12 +2398,6 @@ void BSTBTreePolicy_ClearNode_BSSHA1_BSStaticTriShapeDB(NodePool* pool, TreeNode
 
 // @f4 0x141c84f80
 namespace ns_BSTBTreePolicy_ClearNode_lambda_c0639b6d {
-class MemoryManager {
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-public:
-    void Deallocate(void* p, bool aligned);
-};
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 
@@ -4681,10 +4671,6 @@ namespace ns_BSStaticTriShapeDB_Reader_ctor {
 // written as plain classes for this one instance (the game's are templates). Private stand-ins until include/ has
 // them; the lock callee after F4SE 0.6.23 GameTypes.h.
 
-struct BSReadWriteLock
-{
-    uint8_t unknown000[8];
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);  // BSReadWriteLock::LockForRead (src: F4SE 0.6.23 GameTypes.h)
 
@@ -5504,9 +5490,6 @@ void StaticTriShapeManager::BSStaticTriShapeDB_Manager_dtor()
 
 // @f4 0x141c87c40
 namespace ns_BSStaticTriShapeDB_Reader_dtor {
-struct BSReadWriteLock {
-    uint32_t data[2];
-};
 
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 
@@ -5570,11 +5553,6 @@ void LocalFn(Obj1c87c40* self) {
 
 // @f4 0x141c87ce0
 namespace ns_BSStaticTriShapeDB_Writer_dtor {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
 
 struct LockHolder {
     uint8_t unk00[0x20];
@@ -5849,25 +5827,6 @@ bool BSSHA1_Value_operator_gt(const void* a, const void* b)
 
 // @f4 0x141c88268
 namespace ns_BSQueuedResourceCollection_vector_deleting_dtor_BSStaticTriShapeDB {
-// src: RTTI, primary base of BSQueuedResourceCollection
-// Only the extent of QueuedFile is known here.
-class QueuedFile {
-public:
-    virtual ~QueuedFile();
-
-private:
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-};
 
 // src: RTTI, secondary base of BSQueuedResourceCollection
 namespace BSResource {
@@ -7457,7 +7416,6 @@ extern "C" void BSStaticTriShapeDB_Index_CursorInsert(void* self, void* a, void*
 
 // @f4 0x141c89b30
 namespace ns_BSBTreeFile_BPTree_CursorInsertAt_BSStaticTriShapeDB {
-template<int Value> struct BSIntToType {};
 
 namespace BSResource
 {
@@ -10921,9 +10879,6 @@ struct BTreePolicy
     BTreePolicyNode* pAvailNodes;
 };
 
-struct NoOpFunctor
-{
-};
 
 extern "C" void* BSTObjectArenaHeapAlloc_Allocate(BTreePolicy* allocator, unsigned int size);
 extern "C" bool BSTBTreePolicy_InsertEntry_BSSHA1_Value_BSStaticTriShapeDB_BSStaticTriShapeDB_2(BTreePolicy* policy, BTreePolicyNode** root, const void* key, const void* value, NoOpFunctor* functor, bool allowReplace);
@@ -11266,10 +11221,6 @@ void init_BSStaticTriShapeDB_CExtC()
 
 // @f4 0x142af4260
 namespace ns_init_BSStaticTriShapeDB_ExtC {
-struct FixedString
-{
-    const char* text;
-};
 
 extern FixedString BSStaticTriShapeDB_ExtC;
 void BSResource_ID_ctor_char_BSResourceID(FixedString* destination, const char* text);

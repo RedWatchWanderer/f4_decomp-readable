@@ -1,8 +1,8 @@
 #include "f4_common.h"
+#include "TESObjectREFR.h"
 
 class BGSChargenUtils;
 class MemoryManager;
-class TESObjectREFR;
 namespace LooksMenuUtils { void PreCacheCharGenData(); }
 class BGSChargenUtils {
 public:

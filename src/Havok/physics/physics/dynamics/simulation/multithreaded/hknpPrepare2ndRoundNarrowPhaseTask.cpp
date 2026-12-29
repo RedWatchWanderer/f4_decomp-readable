@@ -331,7 +331,6 @@ LocalHashSlot* hkArrayBase_hknpNarrowPhaseTask_NewPairSubTask_reserve(LocalHashT
 
 // @f4 0x1418fd290
 namespace ns_hkArrayBase_hknpCollisionCacheRange_reserve {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}

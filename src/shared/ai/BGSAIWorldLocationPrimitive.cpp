@@ -16,6 +16,8 @@
 #include "shared/ManagedObject.h"
 #include "shared/PolymorphicObject.h"
 #include "shared/RefCounted.h"
+#include "shared/BGSTypedItem.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1400089f0
 namespace ns_BGSAIWorldLocationPrimitive_ctor {
@@ -407,7 +409,6 @@ public:
 };
 
 class BGSAIWorldLocation : public IAIWorldLocation {};
-template <class T, class Base> class BGSTypedItem : public Base {};
 
 class BGSPrimitive;
 
@@ -617,12 +618,6 @@ bool BGSAIWorldLocationPrimitive_lambda_4634837b_helper_func_cdecl(void** handle
 
 // @f4 0x140009eb0
 namespace ns_BGSLoadGameBuffer_LoadFormID_TESObjectREFR {
-// RTTI type descriptors present in the executable; stand-in class shapes only
-// need to be polymorphic for the dynamic_cast.  src: RTTI (type descriptors)
-class TESForm {
-public:
-    virtual void v00();
-};
 
 // Stand-in owner of BGSLoadGameBuffer_LoadFormID_TESObjectREFR.  src: reasoned (staging file, no RTTI for it yet)
 class ResolveHelper {
@@ -688,7 +683,6 @@ bool BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(void
 
 // @f4 0x140009fb0
 namespace ns_BGSSaveGameBuffer_SaveFormID_TESObjectREFR_BSUntypedPointerHandle_21_5 {
-class HandleManager;
 
 class TESForm {
 public:
@@ -726,12 +720,6 @@ public:
 	uint32_t m_bits;
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-public:
-	BSPointerHandle() {}
-	BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -1374,12 +1362,6 @@ public:
 	volatile long m_uiRefCount;	// 0x08
 };
 
-class TESForm
-{
-public:
-	virtual void Unk_00();
-	char pad08[0x18];	// 0x08
-};
 
 // A reference keeps its handle-counted part at 0x20.
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -1438,10 +1420,6 @@ public:
 	uint32_t uiHandle;	// 0x00
 };
 
-template <class T, class Untyped>
-class BSPointerHandle : public Untyped
-{
-};
 
 struct HandleEntry
 {

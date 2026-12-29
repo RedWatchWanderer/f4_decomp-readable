@@ -14,6 +14,9 @@
 #include "shared/OwnedObject.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
+#include "NiPoint3.h"
+#include "shared/HandleManager.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x1407779a0
 namespace ns_PathingDoor_dtor {
@@ -214,7 +217,6 @@ void PathingDoor_FixupNumericID_Owner::PathingDoor_FixupNumericID(PathingDoor_Fi
 namespace ns_PathingDoor_GetOtherSideDoorLoc {
 class TESObjectCELL;
 class TESWorldSpace;
-class NiPoint3;
 class TESObjectREFR;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 template <int Bits, int Age> class BSUntypedPointerHandle {
@@ -268,8 +270,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -360,9 +360,6 @@ static inline BSPointerHandle<TESObjectREFR> GetHandle(TESObjectREFR *apObject) 
   return BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::CreateHandle(apObject);
 }
 
-struct BSIntrusiveRefCounted {
-  mutable unsigned refCount;
-};
 class BSPathingDoor : public BSIntrusiveRefCounted {
 public:
   virtual ~BSPathingDoor();
@@ -994,7 +991,6 @@ public:
     bool operator==(const BSUntypedPointerHandle<21, 5>& arOther) const { return this->iHandle == arOther.iHandle; }
 };
 
-class HandleManager;
 
 template <class T, class M>
 class BSPointerHandleManagerInterface {

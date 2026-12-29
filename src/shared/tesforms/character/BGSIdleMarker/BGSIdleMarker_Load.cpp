@@ -1,4 +1,6 @@
 #include "f4_common.h"
+#include "shared/ScrapBuffer.h"
+#include "BSFixedString.h"
 
 enum ChunkID
 {
@@ -44,13 +46,6 @@ public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
 
-struct ScrapBuffer
-{
-    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, size_t alignment);       // constructor: allocates the buffer
-    void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
-
-    char* m_data;
-};
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
@@ -160,14 +155,6 @@ public:
     uint8_t pad08[0x30 - 0x08];
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string);
-    const char* BSFixedString_QString() const;                            // the string (c_str)
-
-    const char* m_data;
-};
 
 class TESTexture
 {

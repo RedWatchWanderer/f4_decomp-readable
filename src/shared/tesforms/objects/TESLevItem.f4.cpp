@@ -3,6 +3,7 @@
 #include <new>
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
+#include "MemoryManager.h"
 
 // @f4 0x14031d500
 namespace ns_ConcreteObjectFormFactory_TESLevItem_56_18_1_ctor {
@@ -82,7 +83,6 @@ template void ConcreteFormFactory<TESLevItem, 56>::ConcreteObjectFormFactory_TES
 
 // @f4 0x14031d980
 namespace ns_ConcreteFormFactory_TESLevItem_56_Create {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);

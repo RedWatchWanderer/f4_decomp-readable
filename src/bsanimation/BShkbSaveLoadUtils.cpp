@@ -23,6 +23,9 @@
 #include "shared/ManagedObject.h"
 #include "shared/SharedObject.h"
 #include "shared/hkObj.h"
+#include "shared/SubgraphIdentifier.h"
+#include "hkbContext.h"
+#include "shared/PoolBlock.h"
 
 // @f4 0x14172d000
 namespace ns_BShkbUtils_SavedStateMachineData_ctor_char {
@@ -159,33 +162,6 @@ template<class T, class A, unsigned N> class BSTObjectArena { public: char pad[1
 template<class T, class A, unsigned N>
 unsigned int AddUnique(BSTObjectArena<T, A, N>& arr, const T& v) throw();
 
-class hkReferencedObject {
-public:
-    virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void deleteThisInternal();
-    long m_refDword;
-    void addReference()
-    {
-        if ((short)(m_refDword >> 16)) {
-            long cur, nxt;
-            do {
-                cur = m_refDword;
-                nxt = cur ^ (((cur + 1) ^ cur) & 0xffff);
-            } while (_InterlockedCompareExchange(&m_refDword, nxt, cur) != cur);
-        }
-    }
-    void removeReference()
-    {
-        if ((short)(m_refDword >> 16)) {
-            long cur, nxt;
-            do {
-                cur = m_refDword;
-                nxt = cur ^ (((cur - 1) ^ cur) & 0xffff);
-            } while (_InterlockedCompareExchange(&m_refDword, nxt, cur) != cur);
-            if ((short)nxt == 0)
-                deleteThisInternal();
-        }
-    }
-};
 struct IdleNode { char pad0[0x30]; unsigned char flags; char pad1[0x43 - 0x31]; unsigned char type; char pad2[0x90 - 0x44]; unsigned long long name; };
 struct IdleEntry { void* pad; IdleNode* node; };
 struct IdleArray { IdleEntry** data; int size; };
@@ -391,10 +367,6 @@ int GetIDFromIdentifier(uint8_t *a1,int64_t a2,int64_t *a3, uint8_t *a4)
 
 // @f4 0x14172f840
 namespace ns_GetSubgraphNodeIDPrefix {
-// Private minimal layouts: the shared headers do not define these yet.
-struct SubgraphIdentifier {
-    uint64_t ulIdentifier;
-};
 
 void SubgraphIdentifier_ctor_BSSubGraphDataTypes(SubgraphIdentifier* self); // SubgraphIdentifier::SubgraphIdentifier
 
@@ -882,7 +854,6 @@ class BSTScrapHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BST
 {
 };
 
-class hkbContext;
 
 class BGSGamebryoSequenceGenerator
 {
@@ -1388,11 +1359,6 @@ extern "C" void GetIdentifierForStateID(void* self, void* ptr, uint32_t value, v
 namespace ns_CreateIntervalSaveInformationHelper {
 // CreateIntervalSaveInformationHelper  // src: PC_PDB_2019 0x141730840
 
-// A string handle whose storage is interned. // src: PDB 1.10.155
-struct BSFixedString
-{
-    const char* m_handle;
-};
 
 extern "C" void BSFixedString_ctor(BSFixedString* self); // BSFixedString::BSFixedString
 extern "C" void BSFixedString_ctor_2(BSFixedString* self, const BSFixedString* source); // copy ctor
@@ -1747,7 +1713,6 @@ struct SavedManualSelectorGeneratorData
 };
 }
 
-struct BSTScatterTableDefaultKVStorage {};
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
 template <class K, class V, class S> struct BSTScatterTableEntry
 {
@@ -1755,7 +1720,6 @@ template <class K, class V, class S> struct BSTScatterTableEntry
     V value;                                       // 0x08
     BSTScatterTableEntry* pNext;                   // 0x18
 };
-template <class E> class BSTScatterTableScrapAllocator {};
 template <class K, class V, class S, class H, class A, int N> struct BSTScatterTableTraits
 {
     typedef K key_type;
@@ -2881,71 +2845,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void hkbStateMachine_ActiveTransitionInfo_operator_delete(void* p)
@@ -2970,71 +2876,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
 void hkbPoseMatchingGeneratorInternalState_operator_delete(void* p, hk_size_t nbytes)
@@ -3049,11 +2897,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkbStateMachine_ActiveTransitionInfo_dtor(void* p);
 
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 struct hkMemoryRouter {
     uint64_t unk00[11];
     hkMemoryAllocator* m_heap;
@@ -3550,9 +3393,6 @@ template class BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::ClipGeneratorS
 
 // @f4 0x141734020
 namespace ns_BSTObjectArena_Reserve_SavedDirectAtModifierData {
-struct PoolBlock {
-    uint8_t unk0000[0x90];
-};
 
 struct PoolChunk {
     uint8_t unk0000[0x1200];
@@ -4264,7 +4104,6 @@ template class BSTObjectArena<BShkbUtils::SavedLayerData, BSTObjectArenaScrapAll
 
 // @f4 0x1417346a0
 namespace ns_hkArrayBase_hkbStateMachine_ActiveTransitionInfo_expandOne {
-class hkMemoryAllocator;
 class hkbTransitionEffect;
 class hkbNodeInternalStateInfo;
 
@@ -4431,10 +4270,6 @@ public:
 class hkbTransitionEffect;
 class hkbNodeInternalStateInfo;
 
-struct hkBool
-{
-    char m_bool;
-};
 
 class hkbStateMachine
 {

@@ -19,6 +19,12 @@
 #include "shared/LookupKey.h"
 #include "shared/SortList.h"
 #include "shared/Sorter.h"
+#include "shared/AStarNode.h"
+#include "shared/AStarSearchBase.h"
+#include "shared/BSFastNavmeshTriHandle.h"
+#include "shared/BSPrecisionTimer.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x1424cc740
 namespace ns_BSPathSmootherPOVSearch_ctor {
@@ -528,10 +534,6 @@ struct AngleSinCosArc {
 
 class BSNavmesh;
 
-struct BSFastNavmeshTriHandle {
-    BSNavmesh* uiUnknown00;  // meaning unknown
-    uint16_t uiUnknown08;  // meaning unknown
-};
 
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
     NiPoint3 Location;
@@ -573,7 +575,6 @@ struct IPathingNodeGenerator {
     virtual bool GenerateNodesForSegment(const BSFastNavmeshEdgeLocation&, const BSFastNavmeshEdgeLocation&) = 0;
 };
 
-template<class N, class E> class AStarNode;
 
 template<class T, class Alloc, unsigned PageSize>
 class BSTObjectArena : public Alloc {
@@ -615,10 +616,6 @@ class AStarQueue {
     AStarNode<N, E>* uiUnknown08[20];  // meaning unknown; queue buckets
 };
 
-class BSPrecisionTimer {
-    uint64_t uiUnknown00;  // meaning unknown
-    uint64_t uiUnknown08;  // meaning unknown
-};
 
 template<int Bytes>
 class BSTSmallArrayHeapAllocator {
@@ -632,13 +629,6 @@ class BSTSmallArrayHeapAllocator {
 template<class T, unsigned Capacity>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * Capacity> > {};
 
-class AStarSearchBase {
-public:
-    virtual ~AStarSearchBase();
-
-private:
-    uint32_t uiUnknown08;  // meaning unknown
-};
 
 template<class N, class E, int Connections>
 class AStarSearch : public AStarSearchBase {
@@ -658,7 +648,6 @@ public:
     virtual ~AStarSearch();
 };
 
-class BSPathingRequest;
 struct IPathSmootherRayCast;
 struct ISmoothingRayValidator;
 
@@ -1154,7 +1143,6 @@ BSTObjectArena<AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>, BSTObjec
 namespace ns_ArrayPartitionRecursive_AngleSinCosArc {
 class ScrapHeap;
 
-struct AngleSinCos { float fCos, fSin; };
 enum ANGLE_DIRECTION : int;
 struct AngleSinCosArc {
     AngleSinCos Start, End;
@@ -1655,23 +1643,6 @@ namespace BSContainer {
     };
 }
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-private:
-    T* pCurrent;
-};
 
 // src: PC_PDB_2019 (class and member names)
 template <class T, class Allocator>
@@ -1713,13 +1684,6 @@ public:
     void Deallocate(void* pBlock);
 };
 
-// The scrap-heap block of a BSTArray: its heap, then the data and capacity.  src: PC_PDB_2019 (class name)
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* pScrapHeap;
-    void* data;
-    uint32_t capacity;
-};
 
 namespace BSContainer {
     // Deletes each element it visits.  src: PC_PDB_2019 (class name)
@@ -2322,18 +2286,13 @@ bool BTreeNode::Search(const unsigned __int64& arKey, unsigned __int64** out)
 namespace ns_AStarSearch_Search_BSPathSmootherPOVNode {
 struct BSPathSmootherPOVNode;
 struct BSPathSmootherPOVLink;
-class BSScrapArrayAllocator;
 
 namespace BSPathManagerUtils
 {
 	bool QIsTaskletThread();
 }
 
-template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
-template <class Node, class Link> class AStarNode;
 
 template <class Node, class Link, int N> class AStarSearch
 {
@@ -2490,8 +2449,6 @@ private:
     unsigned int Size;
 };
 
-template <class SearchNode, class SearchLink>
-class AStarNode;
 
 // src: PDB 1.10.155 (member, the constructor, as the game's own copy 0x1424d2fe0 builds it)
 template <class SearchNode, class SearchLink, unsigned int ArenaItems>
@@ -4046,12 +4003,6 @@ struct BSPathSmootherPOVLink
     char data[96];
 };
 
-template <class N, class L>
-class AStarNode
-{
-public:
-    char data[152];
-};
 
 template <class N, class L>
 class AStarQueue
@@ -4070,11 +4021,6 @@ public:
     __int64 TimeLimit;      // 0x08
 };
 
-class AStarSearchBase
-{
-public:
-    unsigned int state;
-};
 
 template <class N, class L, int Size>
 class AStarSearch : public AStarSearchBase
@@ -4541,9 +4487,6 @@ struct BSPathSmootherPOVLink
     BSFastNavmeshEdgeLocation EntryLocation;  // +0x38
 };
 
-struct BSTObjectArenaHeapAlloc
-{
-};
 
 template <class TNode, class TLink>
 class AStarNode;

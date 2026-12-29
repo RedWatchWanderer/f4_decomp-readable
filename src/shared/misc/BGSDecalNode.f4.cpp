@@ -8,6 +8,15 @@
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "NiRefObject.h"
+#include "NiPointer.h"
+#include "NiObjectNET.h"
+#include "shared/NiTFlags.h"
+#include "NiAVObject.h"
+#include "shared/NiTObjectArray.h"
+#include "shared/BSTAtomicValue.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x14018a690
 namespace ns_BGSDecalNode_ctor_NiNode {
@@ -131,48 +140,7 @@ BGSDecalNode::BGSDecalNode(NiNode* apNode, bool abSkinnedNode)
 
 // @f4 0x14018a790
 namespace ns_BGSDecalNode_dtor {
-// PC_PDB_2019 measured layouts: Mathisto edec9b8, lane2
-// library/600-decal274-layout0..3.json. Array bases use the current shared header.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    unsigned int m_uiRefCount;
-    void DecRefCount() {
-        unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0) DeleteThis();
-    }
-};
-template<class T> class NiPointer {
-public:
-    T* pObject;
-    ~NiPointer() { T* object=pObject; if(object) object->DecRefCount(); }
-    T* operator->() const { return pObject; }
-};
 class NiTimeController; class NiExtraDataContainer; class NiNode; class NiCollisionObject;
-class NiObjectNET : public NiObject {
-public: BSFixedString m_kName; NiPointer<NiTimeController> m_spControllers; NiExtraDataContainer* pExtra;
-};
-template<class T,class Owner> class NiTFlags { public:T m_ulFlags; };
-class NiAVObject : public NiObjectNET {
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal,m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiPointer<NiCollisionObject> m_spCollisionObject;
-    NiTFlags<unsigned __int64,NiAVObject> m_uFlags;
-    unsigned __int64 uiUserData;
-    float fFadeAmount;
-    unsigned char eMultType,cMeshLODFadingLevel,ucCurrentMeshLODLevel,ucPreviousMeshLODLevel;
-};
-template<class T> class NiTObjectArray {
-public:
-    virtual ~NiTObjectArray();
-    T* m_pBase;
-    unsigned short m_usMaxSize,m_usSize,m_usESize,m_usGrowBy;
-};
-template<class T> struct BSTAtomicValue { T Value; };
 class NiNode : public NiAVObject {
 public:
     NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;
@@ -186,26 +154,6 @@ public: float fLifetime; TESObjectCELL* pCell; float fAge; bool bInitialized; un
 };
 void BSTArrayBase_dtor(BSTArrayBase*);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
-// Real iterator hierarchy from PC_PDB_2019, bscore/bstarray.h:915/963.
-// L0393 is an inferred/proposed lead for the nontrivial iterator lifetime.
-template<class T> class BSTArrayConstIterator {
-protected: const T* pCurrent;
-public:
-    explicit BSTArrayConstIterator(const T* value=0):pCurrent(value){}
-    BSTArrayConstIterator(const BSTArrayConstIterator& other):pCurrent(other.pCurrent){}
-    ~BSTArrayConstIterator() {}
-    const T& operator*()const{return *pCurrent;}
-    BSTArrayConstIterator& operator++(){++pCurrent;return *this;}
-    bool operator!=(const BSTArrayConstIterator& other)const{return pCurrent!=other.pCurrent;}
-};
-template<class T> class BSTArrayIterator : public BSTArrayConstIterator<T> {
-public:
-    explicit BSTArrayIterator(T* value=0):BSTArrayConstIterator<T>(value){}
-    BSTArrayIterator(const BSTArrayIterator& other):BSTArrayConstIterator<T>(other){}
-    ~BSTArrayIterator() {}
-    T& operator*()const{return const_cast<T&>(*this->pCurrent);}
-    BSTArrayIterator& operator++(){++this->pCurrent;return *this;}
-};
 template<class T,class Allocator=BSTArrayHeapAllocator> class BSTArray : public Allocator, public BSTArrayBase {
 public:
     typedef BSTArrayIterator<T> iterator;

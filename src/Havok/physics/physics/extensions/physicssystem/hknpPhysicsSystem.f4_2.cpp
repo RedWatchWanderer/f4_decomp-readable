@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include <new>
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1414db9e0
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
@@ -34,11 +35,6 @@ struct hknpReadAccess
 };
 
 struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyId : public hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant>
-{
-    __forceinline hknpBodyId() {}
-    __forceinline explicit hknpBodyId(int i) { m_value = (hkUint32)i; }
-};
 
 struct hknpMotionIdBaseDiscriminant;
 struct hknpMotionId : public hkHandle<hkUint32, 0x7fffffff, hknpMotionIdBaseDiscriminant>
@@ -48,10 +44,6 @@ struct hknpMotionId : public hkHandle<hkUint32, 0x7fffffff, hknpMotionIdBaseDisc
 };
 
 struct hknpMaterialIdBaseDiscriminant;
-struct hknpMaterialId : public hkHandle<hkUint16, 0xffff, hknpMaterialIdBaseDiscriminant>
-{
-    __forceinline hknpMaterialId() {}
-};
 
 struct hknpMotionPropertiesIdBaseDiscriminant;
 struct hknpMotionPropertiesId : public hkHandle<hkUint16, 0xffff, hknpMotionPropertiesIdBaseDiscriminant>
@@ -92,13 +84,6 @@ struct hknpMotion
     hkUint8 m_pad3a[0x46];
 };
 
-class hknpMaterial
-{
-public:
-    hknpMaterial(const hknpMaterial& other);
-
-    hkUint8 m_data[0x50];
-};
 
 class __declspec(align(16)) hknpMotionProperties
 {

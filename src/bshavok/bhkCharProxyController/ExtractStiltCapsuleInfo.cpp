@@ -1,19 +1,8 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "hkPlanarPrelude.h"
 
-class hkVector4f
-{
-public:
-    void setTransformedPos(const class hkTransformf& t, const hkVector4f& v);
-    __m128 m_quad;
-};
 
-class hkTransformf
-{
-public:
-    char pad00[0x30];
-    hkVector4f m_translation;
-};
 
 class hknpCapsuleShape
 {

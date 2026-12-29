@@ -20,6 +20,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include <intrin.h>
 #include <new>
+#include "shared/BGSPackageDataList.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager (declared only here).
 
@@ -333,7 +334,6 @@ namespace BGSMod { namespace Template
 {
     class Item;
 }}
-class BGSPackageDataList;
 class BGSStoryEvent;
 
 // src: PDB 1.10.155 (members, the constructors and copy assignment, the size, 0x68)

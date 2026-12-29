@@ -314,43 +314,7 @@ hkcdBspBooleanImpl::hkcdBspBooleanImpl() : m_operandToMerge(0), m_regions(0), m_
 
 // @f4 0x141fed690
 namespace ns_hkcdBspBooleanImpl_dtor {
-class hkReferencedObject
-{
-public:
-    virtual void vf0() {}
-    virtual void vf1() {}
-    virtual void vf2() {}
-    virtual void deleteThisReferencedObject() const {}
 
-    unsigned short m_memSizeAndFlags;
-    short m_referenceCount;
-};
-
-template <typename T>
-class hkRefPtr
-{
-public:
-    T* m_pntr;
-    ~hkRefPtr()
-    {
-        T* ptr = m_pntr;
-        if (ptr != 0 && ptr->m_referenceCount != 0)
-        {
-            long* word = (long*)&ptr->m_memSizeAndFlags;
-            long oldVal, newVal;
-            do
-            {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-            if ((newVal & 0xffff) == 0)
-            {
-                ptr->deleteThisReferencedObject();
-            }
-        }
-        m_pntr = 0;
-    }
-};
 
 class hkcdPlanarCsgOperand : public hkReferencedObject
 {

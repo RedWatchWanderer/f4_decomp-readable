@@ -9,13 +9,16 @@
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include "shared/IProcedureTreeExecState.h"
+#include "shared/BGSTypedItem.h"
+#include "BSTEventSink.h"
+#include "shared/HandleManager.h"
+#include "BSHandleRefObject.h"
+#include "AIProcess.h"
 
 // @f4 0x140709830
 namespace ns_BGSProcedureUseIdleMarkerExecState_ctor {
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
-template<class Derived, class Base> class BGSTypedItem : public Base {};
 struct TESPickNewIdleEvent;
-template<class Event> class BSTEventSink { public: virtual ~BSTEventSink(); };
 void TESObjectREFR_Events_RegisterForPickNewIdleEvent(BSTEventSink<TESPickNewIdleEvent>*);
 struct RefHandle {
     unsigned int value;
@@ -54,7 +57,6 @@ BGSProcedureUseIdleMarkerExecState::BGSProcedureUseIdleMarkerExecState()
 namespace ns_BGSProcedureUseIdleMarkerExecState_UpdateMovingToTarget {
 class AIProcess;
 class BGSLocation;
-class HandleManager;
 class TESIdleForm;
 class TESObjectCELL;
 
@@ -74,23 +76,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -469,9 +454,6 @@ public:
   }
 };
 
-class AIProcess {
-public:
-};
 
 class Actor : public TESObjectREFR {
 public:

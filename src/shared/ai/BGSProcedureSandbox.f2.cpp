@@ -8,6 +8,8 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <float.h>
+#include "shared/HandleManager.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1406f3d40
 namespace ns_BGSProcedureSandbox_Process {
@@ -157,16 +159,7 @@ namespace ns_BGSProcedureSandboxExecState_ShouldPickNewProcedure {
 class Actor;
 
 class TESObjectREFR;
-class HandleManager;
 
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() throw() {
-    if ((_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) &
-         0x3ff) == 0)
-      DeleteThis();
-  }
-};
 template <class T> class NiPointer {
 public:
   NiPointer() throw() : m_pObject(nullptr) {}
@@ -225,8 +218,6 @@ public:
   };
 };
 
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];

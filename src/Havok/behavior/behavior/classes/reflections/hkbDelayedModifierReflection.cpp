@@ -1,6 +1,7 @@
 // Functions of Havok/behavior/behavior/classes/reflections/hkbDelayedModifierReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141de1850
 namespace ns_finishLoadedObjecthkbDelayedModifier {
@@ -34,14 +35,6 @@ void cleanupLoadedObjecthkbDelayedModifier(Object* apArg1)
 
 // @f4 0x141de1880
 namespace ns_getVtablehkbDelayedModifier {
-// The flag a Havok object constructor is given for a plain construction.
-class hkFinishLoadedObjectFlag
-{
-public:
-    hkFinishLoadedObjectFlag() : m_flag(0) {}
-
-    int m_flag;   // 0x00
-};
 
 // A behavior graph modifier: the first member is its table pointer.
 class hkbDelayedModifier

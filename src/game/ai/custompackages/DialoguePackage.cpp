@@ -14,6 +14,9 @@
 #include "shared/NiRefObj.h"
 #include "shared/ReferenceHandle.h"
 #include "shared/TwoPointers.h"
+#include "BSPointerHandle.h"
+#include "Actor.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x140f52820
 namespace ns_DialoguePackage_lambda_3763db3e_ctor {
@@ -149,20 +152,8 @@ public:
     uint32_t m_handle;
 };
 
-// src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
 
-// src: PC_PDB_2019
-class Actor : public TESObjectREFR
-{
-};
 
-class HandleManager;
 
 // src: PC_PDB_2019 (NiPointer<T>; released explicitly here)
 template <class T>

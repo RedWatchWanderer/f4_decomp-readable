@@ -24,6 +24,15 @@
 #include "shared/TESChildCell.h"
 #include "shared/hkTypeIsClass.h"
 #include "shared/hkTypeIsPod.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/IOTask.h"
+#include "NiObject.h"
+#include "shared/QueuedFile.h"
+#include "NiPointer.h"
+#include "hknpCollisionTypes.h"
+#include "shared/TESDataHandler.h"
+#include "shared/hknpConstraintIdDiscriminant.h"
+#include "shared/hknpBodyIdDiscriminant.h"
 
 // @f4 0x14039ef40
 namespace ns_TESObjectLAND_OutputToFile {
@@ -47,7 +56,6 @@ protected:
     static void UpdateInitState(char* storage, unsigned int* state);
 };
 
-class DynamicMemoryManagementPol;
 
 template <class Char, int Capacity, class Policy>
 class BSStringT {
@@ -394,7 +402,6 @@ public:
   NiColorA() : r(0.0f), g(0.0f), b(0.0f), a(1.0f) {}
   NiColorA(float fr, float fg, float fb, float fa) : r(fr), g(fg), b(fb), a(fa) {}
 };
-class NiPoint2;
 
 extern SettingT<GameSettingCollection> fBSUnitsPerFoot;
 extern SettingT<INISettingCollection> fLandBorderHeightFt;
@@ -840,14 +847,6 @@ public:
     uint32_t uiPrevious;
 };
 
-class IOTask {
-public:
-    virtual ~IOTask();
-
-    uint8_t pad08[0x28];
-    volatile long iRefCount;
-    uint8_t pad34[0xc];
-};
 
 class QueuedFile : public IOTask {
 public:
@@ -1106,7 +1105,6 @@ public:
     BGSTerrainBlock* pBlock;
 };
 
-class NiObject;
 
 class TESForm {
 public:
@@ -1210,15 +1208,12 @@ namespace ns_TESObjectLAND_CreateLandscape {
 
 // Private stand-ins until include/ has the types.
 class BSTriShape;
-class INISettingCollection;
 class NiNode;
-class QueuedFile;
 class TESLandTexture;
 class TESObjectCELL;
 class TESWorldSpace;
 struct FORM;
 struct FORM_GROUP;
-template <class T0> class SettingT;
 
 // src: PDB 1.10.155 (the enumerator this function uses, with its literal value)
 enum MEM_CONTEXT
@@ -1265,28 +1260,8 @@ struct CHAR_NORM
     char cZ;
 };
 
-// src: PDB 1.10.155 (the class template, from its instance NiPointer<QueuedFile> (the parameter names are ours), the size, 0x8)
-template <class T0>
-class NiPointer
-{
-public:
-    NiPointer(const NiPointer<T0>& arPtr);
-    NiPointer(T0* apObject);
-    NiPointer();
-    ~NiPointer();
-    NiPointer<T0>& operator=(const NiPointer<T0>& arPtr);
-
-    T0* m_pObject;
-};
 
 
-// src: PDB 1.10.155 (the destructor, virtual slot 1, the size, 0x8)
-class TESChildCell
-{
-public:
-    virtual ~TESChildCell();
-    virtual TESObjectCELL* GetSaveParentCell() const = 0;
-};
 
 // src: PDB 1.10.155 (method with its parameter; a private stand-in until include/ has the type)
 class TESWorldSpace
@@ -1589,39 +1564,6 @@ struct MemoryContextScope
     uint32_t uiPrevious;
 };
 
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        T* pObject = m_pObject;
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSTriShape, a NiAVObject; only its reference count is used here)
 class BSTriShape : public NiRefObject
@@ -1629,7 +1571,6 @@ class BSTriShape : public NiRefObject
 };
 
 class TESLandTexture;
-class hknpShape;
 
 // src: PC_PDB_2019 (NiObjectGarbage: objects released later instead of at once)
 class NiObjectGarbage
@@ -1638,13 +1579,6 @@ public:
     static bool Add(const NiPointer<NiRefObject>& arspObject);   // 0x141ba5830
 };
 
-// Only the member this function reads.  src: PC_PDB_2019 (TESDataHandler)
-class TESDataHandler
-{
-public:
-    char pad0000[0x100d];
-    bool bClearingData;   // 0x100d  src: reasoned name (set while the loaded data is torn down)
-};
 
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;   // the TESDataHandler singleton
 
@@ -1695,9 +1629,6 @@ public:
     };
 };
 
-class hknpShape : public hkReferencedObject
-{
-};
 
 // src: PC_PDB_2019 0x1403a7e40
 TESObjectLAND::LoadedLandData::~LoadedLandData()
@@ -1733,74 +1664,8 @@ public:
 };
 // hkContainerHeapAllocator::s_alloc  // src: reasoned (the allocator hkArray grows through)
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-// The allocator Havok containers use.  src: modding community (Buffout 4 PDB)
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-// The result of a Havok operation.  src: modding community (Buffout 4 PDB)
-enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
-struct hkResult {
-    hkResult(hkResultEnum b) : m_enum(b) {}
-    hkResultEnum m_enum;
-};
-// Havok's untyped array helpers.  src: modding community (Buffout 4 PDB)
-struct hkArrayUtil {
-    // src: PC_PDB_2019 (bound name)
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-    // src: PC_PDB_2019 (bound name)
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
-// Havok's stack-like allocator for short-lived blocks.  src: modding community (Buffout 4 PDB)
-class hkLifoAllocator : public hkMemoryAllocator {
-protected:
-    // src: PC_PDB_2019 (bound name)
-    void* allocateFromNewSlab(int nbytes);
-    // src: PC_PDB_2019 (bound name)
-    void slowBlockFree(void* p, int nbytes);
-public:
-
-    // Takes the next block of the current slab when it fits.  src: modding community (Havok headers)
-    HK_FORCE_INLINE void* fastBlockAlloc(int numBytesIn)
-    {
-        const int numBytes = (numBytesIn + 15) & ~15;
-        void* ret = m_cur;
-        void* nextPtr = static_cast<char*>(ret) + numBytes;
-        if (numBytes <= m_slabSize && nextPtr <= m_end) {
-            m_cur = nextPtr;
-            return ret;
-        }
-        return allocateFromNewSlab(numBytes);
-    }
-    // Gives back the top block of the current slab by moving the top back.  src: modding community (Havok headers)
-    HK_FORCE_INLINE void fastBlockFree(void* p, int numBytesIn)
-    {
-        const int numBytes = (numBytesIn + 15) & ~15;
-        if (numBytesIn <= m_slabSize && static_cast<char*>(p) + numBytes == m_cur && m_firstNonLifoEnd != p) {
-            m_cur = p;
-        } else {
-            slowBlockFree(p, numBytes);
-        }
-    }
-
-    void* m_impl;               // +08
-    int m_slabSize;             // +10
-    void* m_cur;                // +18
-    void* m_end;                // +20
-    void* m_firstNonLifoEnd;    // +28
-};
 // The thread-local slot of the thread's memory router.  src: reasoned
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-// The allocators of one thread.  src: modding community (Buffout 4 PDB)
-class hkMemoryRouter {
-public:
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-    hkLifoAllocator& stack() { return m_stack; }
-    hkMemoryAllocator& heap() { return *m_heap; }
-    hkLifoAllocator m_stack;    // +00
-    // The temp and solver allocators before the heap.  src: reasoned
-    unsigned char pad30[0x28];
-    hkMemoryAllocator* m_heap;  // +58
-};
 // Stack blocks for n elements, in 128-byte steps.  src: modding community (Havok headers)
 template <class T>
 HK_FORCE_INLINE T* hkAllocateStack(int n)
@@ -1813,220 +1678,22 @@ HK_FORCE_INLINE void hkDeallocateStack(T* p, int n)
     hkMemoryRouter::getInstance().stack().fastBlockFree(p, (n * (int)sizeof(T) + 127) & ~127);
 }
 
-// The root of Havok's classes with virtual functions.  src: modding community (Buffout 4 PDB)
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
 
-// The base of Havok's reference-counted objects.  src: modding community (Buffout 4 PDB)
-class hkReferencedObject : public hkBaseObject {
-public:
-    // Slot order: src: reasoned (deleteThisReferencedObject is slot 3)
-    virtual ~hkReferencedObject() {}
-    virtual void* getClassType();
-    virtual void* __first_virtual_table_function__();
-    virtual void deleteThisReferencedObject() const;
 
-    // A new object holds one reference and has no size of its own until the heap gives one.  src: reasoned
-    HK_FORCE_INLINE hkReferencedObject() : m_memSizeAndRefCount(0xffff0001) {}
-
-    // Adds one reference (the count is the low 16 bits; objects with no size are static and never counted).
-    // src: reasoned
-    HK_FORCE_INLINE void addReference() const
-    {
-        if (m_memSize != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(const_cast<long*>(&m_memSizeAndRefCount), newValue, oldValue) != oldValue);
-        }
-    }
-
-    // Drops one reference (the count is the low 16 bits; objects with no size are static and never counted).
-    // src: reasoned
-    HK_FORCE_INLINE void removeReference() const
-    {
-        if (m_memSize != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(const_cast<long*>(&m_memSizeAndRefCount), newValue, oldValue) != oldValue);
-            if ((newValue & 0xFFFF) == 0) {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    union {
-        long m_memSizeAndRefCount;
-        struct {
-            unsigned short m_referenceCount;
-            unsigned short m_memSize;
-        };
-    };
-};
-
-// A counted reference to a Havok object.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkRefPtr {
-public:
-    hkRefPtr() : m_pntr(0) {}
-    HK_FORCE_INLINE hkRefPtr(const hkRefPtr& rp)
-    {
-        if (rp.m_pntr)
-            rp.m_pntr->addReference();
-        m_pntr = rp.m_pntr;
-    }
-    HK_FORCE_INLINE hkRefPtr& operator=(T* e)
-    {
-        if (e)
-            e->addReference();
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = e;
-        return *this;
-    }
-    HK_FORCE_INLINE hkRefPtr& operator=(const hkRefPtr& rp)
-    {
-        if (rp.m_pntr)
-            rp.m_pntr->addReference();
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = rp.m_pntr;
-        return *this;
-    }
-    HK_FORCE_INLINE void setAndDontIncrementRefCount(T* e)
-    {
-        if (m_pntr && m_pntr != e)
-            m_pntr->removeReference();
-        m_pntr = e;
-    }
-    HK_FORCE_INLINE ~hkRefPtr()
-    {
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = 0;
-    }
-    T* val() const { return m_pntr; }
-    T* operator->() const { return m_pntr; }
-    operator T*() const { return m_pntr; }
-    T* m_pntr;
-};
 
 template <class T> struct hkIsPodType { typedef hkTypeIsClass type; };
 
-// A typed integer id with a reserved invalid value.  src: modding community (Havok headers)
-template <typename TYPE, TYPE INVALID_VALUE, typename DISCRIMINANT>
-struct hkHandle {
-    HK_FORCE_INLINE bool isValid() const { return m_value != INVALID_VALUE; }
-    TYPE m_value;
-};
 template <typename TYPE, TYPE INVALID_VALUE, typename DISCRIMINANT>
 struct hkIsPodType<hkHandle<TYPE, INVALID_VALUE, DISCRIMINANT> > { typedef hkTypeIsPod type; };
 
-struct hknpConstraintIdDiscriminant;
-struct hknpBodyIdDiscriminant;
 // src: modding community (Havok headers)
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
-// src: modding community (Havok headers)
-struct hknpBodyId : public hkHandle<unsigned int, 0x7fffffff, hknpBodyIdDiscriminant> {
-};
 
-// Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-template <class T, class Allocator = hkContainerHeapAllocator>
-class hkArray {
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    HK_FORCE_INLINE hkArray() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
-    HK_FORCE_INLINE ~hkArray() { clearAndDeallocate(); }
-    HK_FORCE_INLINE int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    // Destroys the elements, last first.  src: modding community (Havok headers)
-    HK_FORCE_INLINE void clear()
-    {
-        destruct(m_data, m_size);
-        m_size = 0;
-    }
-    // Destroys n elements, last first.  src: modding community (Havok headers)
-    static HK_FORCE_INLINE void destruct(T* p, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-            p[i].~T();
-    }
-    HK_FORCE_INLINE void clearAndDeallocate()
-    {
-        clear();
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get().bufFree(m_data, getCapacity() * (int)sizeof(T));
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-    HK_FORCE_INLINE int getSize() const { return m_size; }
-    HK_FORCE_INLINE T* begin() { return m_data; }
-    HK_FORCE_INLINE const T& operator[](int i) const { return m_data[i]; }
-    HK_FORCE_INLINE T& operator[](int i) { return m_data[i]; }
-    // Adds an element without growing.  src: modding community (Havok headers)
-    HK_FORCE_INLINE void pushBackUnchecked(const T& t)
-    {
-        constructWithCopy(m_data + m_size, 1, t, typename hkIsPodType<T>::type());
-        m_size++;
-    }
-    // Copies t into n places.  src: modding community (Havok headers)
-    static HK_FORCE_INLINE void constructWithCopy(T* p, int n, const T& t, hkTypeIsPod)
-    {
-        for (int i = 0; i < n; ++i)
-            p[i] = t;
-    }
-    static HK_FORCE_INLINE void constructWithCopy(T* p, int n, const T& t, hkTypeIsClass)
-    {
-        for (int i = 0; i < n; ++i)
-            new (p + i) T(t);
-    }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
-// Havok's string pointer (the low bit marks an owned copy).  src: modding community (Buffout 4 PDB)
-class hkStringPtr {
-public:
-    // src: PC_PDB_2019 (bound name)
-    ~hkStringPtr();
-    const char* m_stringAndFlag;
-};
 
-// Havok's four-float vector.  src: modding community (Buffout 4 PDB)
-class hkVector4f {
-public:
-    __m128 m_quad;
-};
 
-// A counted reference to any Havok object.  src: modding community (Buffout 4 PDB)
-class hkRefVariant : public hkRefPtr<hkReferencedObject> {
-};
 
-// An enum kept in a smaller integer.  src: modding community (Havok headers)
-template <typename ENUM, typename STORAGE>
-class hkEnum {
-public:
-    HK_FORCE_INLINE hkEnum() {}
-    HK_FORCE_INLINE hkEnum(ENUM e) : m_storage(static_cast<STORAGE>(e)) {}
-    STORAGE m_storage;
-};
 
-// Havok's one-byte bool.  src: modding community (Buffout 4 PDB)
-class hkBool {
-public:
-    HK_FORCE_INLINE hkBool() {}
-    HK_FORCE_INLINE hkBool(bool b) { m_bool = static_cast<char>(b); }
-    HK_FORCE_INLINE hkBool& operator=(bool e) { m_bool = static_cast<char>(e); return *this; }
-    HK_FORCE_INLINE operator bool() const { return m_bool != 0; }
-    char m_bool;
-};
 // One of Bethesda's physics materials.  src: PC_PDB_2019 (type name); fields not needed here
 struct hknpBSMaterial {
     virtual ~hknpBSMaterial();

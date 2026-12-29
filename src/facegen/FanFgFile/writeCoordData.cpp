@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <vector>
+#include "MemoryManager.h"
 
 // src: PDB 1.10.155
 class FutBinaryFileC {
@@ -27,19 +28,6 @@ extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 }
 
-// src: PDB 1.10.155
-class MemoryManager {
-protected:
-    static void UpdateInitState(char*, unsigned*);
-public:
-    void Deallocate(void*, bool);
-
-    static MemoryManager& Instance() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-};
 
 template <>
 inline void std::allocator<short>::deallocate(short* ptr, size_t) {

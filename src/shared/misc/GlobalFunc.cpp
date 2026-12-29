@@ -18,6 +18,11 @@
 #include "shared/TraversalChildren.h"
 #include "shared/TraversalNode.h"
 #include "shared/VtableObject.h"
+#include "shared/FixedString.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "shared/NiTNewInterface.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x1401ce9f0
 namespace ns_GlobalFunc_lambda_3763db3e_ctor {
@@ -94,10 +99,6 @@ struct NiTimeController;
 
 extern "C" NiTimeController* NiObjectNET_GetController(void* obj, const void* type);
 
-struct NiAVObject
-{
-	uint8_t pad00[0x120];
-};
 
 struct PriorityEntry
 {
@@ -514,13 +515,6 @@ public:
     virtual const NiNode* AsNode() const;
 };
 
-template <class T> class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 class NiObjectNET : public NiObject {
 public:
@@ -549,7 +543,6 @@ class NiAVObject : public NiObjectNET {
     uint8_t m_ucPreviousMeshLODLevel;
 };
 
-template <class T> class NiTNewInterface;
 template <class T, class Allocator> class NiTArray {
 public:
     virtual ~NiTArray();
@@ -1107,10 +1100,6 @@ void CullChildMarkersOn3D_GlobalFunc(void *object, unsigned char value) {
 namespace ns_GlobalFunc_lambda_96f0f7dd_operator_call {
 void* AllocateDefaultAlignedBytes(uint64_t size) throw();
 
-struct RefCounted {
-    void** vtbl;
-    long refCount;      // 0x08
-};
 
 struct SharedDataBlock {
     char pad00[0x10];
@@ -3239,10 +3228,6 @@ struct NiTimeController;
 struct NiExtraDataContainer;
 struct NiCollisionObject;
 
-struct FixedString
-{
-    const void* entry;
-};
 
 
 

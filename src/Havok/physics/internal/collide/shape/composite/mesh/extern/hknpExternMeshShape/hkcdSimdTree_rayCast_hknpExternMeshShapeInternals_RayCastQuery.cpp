@@ -2,6 +2,8 @@
 #define HK_DISABLE_ALL_MATH_CONSTRUCTORS
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #include "hkcdRay.h"
+#include "shared/hknpBodyIdDiscriminant.h"
+#include "shared/hknpCollisionQueryContext.h"
 
 // Havok 2014.1: hknpExternMeshShape.cpp (Physics/Collide/Shape/Composite/Mesh/Extern) queries.
 
@@ -203,7 +205,6 @@ struct hknpCollisionQueryType
     };
 };
 
-struct hknpBodyIdDiscriminant;
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
 
 class hknpBody
@@ -249,14 +250,6 @@ public:
 
 class hknpCollisionQueryDispatcherBase;
 
-struct hknpCollisionQueryContext
-{
-    const hknpCollisionQueryDispatcherBase* m_dispatcher;
-    const hknpShapeTagCodec* m_shapeTagCodec;
-    hknpTriangleShape* m_queryTriangle;
-    hknpTriangleShape* m_targetTriangle;
-    unsigned int m_externallyAllocatedTriangles;
-};
 
 struct hknpCollisionQuery
 {

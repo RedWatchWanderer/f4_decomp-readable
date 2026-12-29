@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "hkPlanarPrelude.h"
 
 // src: PC_PDB_2019 0x1416f5220
 // `anonymous namespace'::SubGraphCharacterPropertySymbolMap::getExternal (BSAnimation/BSBehaviorGraphSwapSingleton.cpp):
@@ -18,13 +19,6 @@ bool operator==(const BSFixedString& arLHS, const char* apRHS);
 
 extern const char str_empty[];   // ""
 
-// src: Havok (hkStringPtr: the low bit of the pointer is the ownership flag)
-struct hkStringPtr
-{
-    const char* cString() const { return (const char*)((unsigned __int64)m_stringAndFlag & ~(unsigned __int64)1); }
-
-    const char* m_stringAndFlag;
-};
 
 // src: Havok (hkArray<hkStringPtr>, reduced)
 struct hkStringPtrArray

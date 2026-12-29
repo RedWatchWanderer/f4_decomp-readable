@@ -1,7 +1,7 @@
 #include "f4_common.h"
+#include "NiPoint3.h"
 
 class DoorTeleportData;
-class NiPoint3;
 class TES;
 class TESObjectCELL;
 class TESObjectREFR;

@@ -1,10 +1,10 @@
 // Functions of bnet/GameAccountLinkRequest in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <type_traits>
+#include "shared/CbBase.h"
 
 // @f4 0x1426c74f0
 namespace ns_bnet_GameAccountLinkRequest_ctor {
-struct CbBase { virtual ~CbBase(); };
 struct JsonWriter { void BeginObject(); };
 
 namespace bnet {

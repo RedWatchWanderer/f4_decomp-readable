@@ -1,6 +1,6 @@
 #include "f4_common.h"
+#include "BSExtraData.h"
 
-class BSExtraData;
 class ExtraDataList;
 class ExtraDismemberedLimbs;
 class MemoryManager;

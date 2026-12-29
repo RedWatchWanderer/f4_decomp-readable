@@ -4,6 +4,7 @@
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hknpHeightFieldShape
 #define HKMASKALIGN_SPECIAL_MEMBERS
 #include "hkcdRay.h"
+#include "shared/hkDiagonalizedMassProperties.h"
 
 // src: PC_PDB_2019 0x1414f6b50. The related unscaled traversal is at 0x1414f7840.
 // Shared ray and SIMD types come from hkcdRay.h. These partial query and
@@ -19,7 +20,6 @@ class hknpCollisionFilter;
 
 struct hkcdVertex;
 struct hkGeometry;
-struct hkDiagonalizedMassProperties;
 struct hknpCdBody;
 struct hknpShapeQueryInfo;
 struct hknpQueryFilterData;

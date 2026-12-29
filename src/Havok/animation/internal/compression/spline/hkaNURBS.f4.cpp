@@ -340,13 +340,6 @@ void hkArrayUtil_construct_hkaNURBS_Point(Type* items, int count)
 
 // @f4 0x141fc8170
 namespace ns_hkaCGSolver_float_SolveOneColumn {
-class hkBool
-{
-public:
-	hkBool(bool b) { m_bool = static_cast<char>(b); }
-
-	char m_bool;
-};
 
 template <typename FT>
 class hkaMatrix

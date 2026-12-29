@@ -11,6 +11,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "shared/RefPtr.h"
 
 // @f4 0x14030c560
 namespace ns_TESAmmo_lambda_3763db3e_ctor {
@@ -2213,11 +2214,6 @@ ConcreteFormFactory<TESAmmo, 44>::ConcreteFormFactory(const char* name)
 
 // @f4 0x14030e090
 namespace ns_bhkUtilFunctions_SystemIndexData_ctor_TESAmmo {
-// Reference-counted pointer member: its assignment operator keeps the count in
-// the header ahead of the pointee.
-struct RefPtr {
-    void* pointee;
-};
 
 // Assigns the reference-counted pointer member at offset 8 from another object.
 void BSTArray_unsigned_int_BSScrapArrayAllocator_ctor_BSDismemberUtils(RefPtr* self, const RefPtr* rhs);
@@ -2822,14 +2818,6 @@ uint8_t TESAmmo_HasCountBased3D(Obj* self)
 
 // @f4 0x14030e840
 namespace ns_BSTArray_InitialReserve_bhkUtilFunctions {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {

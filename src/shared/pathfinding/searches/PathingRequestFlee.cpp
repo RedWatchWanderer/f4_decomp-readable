@@ -9,6 +9,7 @@
 #include "shared/Factory.h"
 #include "shared/FixedString.h"
 #include "shared/PolymorphicObject.h"
+#include "shared/BSPathingRequest.h"
 
 // @f4 0x140791ee0
 namespace ns_PathingRequestFlee_ctor {
@@ -232,7 +233,6 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Pat
 
 // @f4 0x140792110
 namespace ns_AutoRegisterFactory_ctor_PathingRequestFlee {
-class BSPathingRequest;
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
 class PathingRequestFlee;
@@ -413,7 +413,6 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 
 // @f4 0x140792370
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_PathingRequestFlee {
-class BSPathingRequest;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -510,10 +509,6 @@ namespace ns_BSTDerivedCreator_PathingRequestFlee_BSPathingRequest_Destroy {
 
 #ifndef BSPathingRequest_DESTRUCTOR_DECLARED
 #define BSPathingRequest_DESTRUCTOR_DECLARED
-class BSPathingRequest {
-public:
-    virtual ~BSPathingRequest();
-};
 #endif
 
 void BSTDerivedCreator_PathingRequestFlee_BSPathingRequest_Destroy(void*, BSPathingRequest* product)

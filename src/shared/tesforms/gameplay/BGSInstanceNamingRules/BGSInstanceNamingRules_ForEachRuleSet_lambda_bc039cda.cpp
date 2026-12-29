@@ -2,6 +2,7 @@
 #include "BSTArray.h"
 #include "BaseFormComponent.h"
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 namespace BSContainer
 {
@@ -50,7 +51,6 @@ public:
     }
 };
 
-class TESForm;
 
 // src: PC_PDB_2019 (BGSKeywordForm, a BaseFormComponent; 0x20 bytes)
 class BGSKeywordForm : public BaseFormComponent

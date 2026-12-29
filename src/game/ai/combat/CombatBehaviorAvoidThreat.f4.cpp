@@ -26,6 +26,25 @@
 #include "shared/CombatPathT.h"
 #include "shared/CombatPathingGoalPolicyStandard.h"
 #include "shared/CombatStaticBlackboardMemberArray.h"
+#include "shared/CombatBehaviorStaticBlackboardBase.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/CombatStaticBlackboard.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "NiPointer.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/CombatPathingGoalPolicyAvoidThreat.h"
+#include "shared/CombatPathingSearchPolicyStandard.h"
+#include "shared/HandleManager.h"
+#include "shared/CombatBehaviorContext.h"
+#include "shared/BSPointerHandleManagerInterface.h"
+#include "shared/BSPathingSolution.h"
+#include "shared/CombatInventory.h"
+#include "shared/CombatBehaviorStack.h"
+#include "shared/CombatPathingGoalPolicy.h"
+#include "shared/CombatPathBuilder.h"
+#include "shared/OwnedObject.h"
+#include "shared/Handler.h"
+#include "shared/IBSTCreator.h"
 
 // @f4 0x1410e0190
 namespace ns_CombatBehaviorContextAvoidThreat_CheckShouldEvade {
@@ -75,11 +94,6 @@ public:
   unsigned iBits;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() {}
-  template <class U> BSPointerHandle(const BSPointerHandle<U, Handle> &aRhs) { this->iBits = aRhs.iBits; }
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 struct HandleEntry {
@@ -88,7 +102,6 @@ struct HandleEntry {
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   typedef BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > HandleType;
@@ -113,11 +126,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const HandleTy
 }
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
 
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formData[0x18];
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char refData[0x128 - 0x30];
@@ -231,7 +239,6 @@ struct TargetingState {
 };
 extern TargetingState *BSTSingletonSDMBase_pinstanceS_VATS;
 
-template <class T> class CombatBehaviorContext {};
 class CombatBehaviorContextAvoidThreat : public CombatBehaviorContext<CombatBehaviorContextAvoidThreat> {
 public:
   NiPointer<CombatThreat> spThreat;
@@ -305,11 +312,6 @@ public:
   unsigned iBits;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() {}
-  template <class U> BSPointerHandle(const BSPointerHandle<U, Handle> &aRhs) { this->iBits = aRhs.iBits; }
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 struct HandleEntry {
@@ -318,7 +320,6 @@ struct HandleEntry {
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   typedef BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > HandleType;
@@ -343,11 +344,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const HandleTy
 }
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
 
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formData[0x18];
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char refData[0x128 - 0x30];
@@ -431,7 +427,6 @@ namespace BSRandom {
 float Float0To1() throw();
 }
 
-template <class T> class CombatBehaviorContext {};
 class CombatBehaviorContextAvoidThreat : public CombatBehaviorContext<CombatBehaviorContextAvoidThreat> {
 public:
   NiPointer<CombatThreat> spThreat;
@@ -456,7 +451,6 @@ bool CombatBehaviorContextAvoidThreat::CheckShouldAvoid() const {
 
 // @f4 0x1410e06d0
 namespace ns_CombatBehaviorContextAvoidThreat_CheckShouldUseCover {
-class HandleManager;
 
 // src: PDB 1.10.155 (enumeration COVER_TYPE: the enumerator the function uses)
 enum COVER_TYPE
@@ -854,32 +848,9 @@ void CombatBehaviorEvadeThreat::Update() {
 namespace ns_CombatBehaviorAvoidThreat_SaveGame {
 class BGSSaveGameBuffer;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    volatile long m_uiRefCount;     // 0x08
-};
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
-
-class Actor : public TESObjectREFR
-{
-};
 
 template <class T> class NiPointer
 {
@@ -901,17 +872,8 @@ public:
     uint32_t uiHandle;
 };
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public H
-{
-};
 
-class HandleManager;
 
-template <class T, class M> class BSPointerHandleManagerInterface
-{
-public:
-    static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arSmartPointer) throw();
-};
 
 // BSPointerHandleManagerInterface<Actor,HandleManager>::GetSmartPointer (out: an owning reference)
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >& arHandle, Actor** appActor) throw();
@@ -971,7 +933,6 @@ class CombatTargetSelector : public CombatObject
 {
 };
 
-class BSPathingSolution;
 class BSTSmartPointerIntrusiveRefCount;
 template <class T, class R> class BSTSmartPointer
 {
@@ -1060,22 +1021,6 @@ namespace ns_CombatBehaviorAvoidThreatCover_Enter {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
 
-// The reference counted object behind a pointer handle: the low bits of the count are the count,
-// the rest belongs to the handle manager.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    __forceinline unsigned int DecRefCount()
-    {
-        const unsigned int uiCount = static_cast<unsigned int>(
-            _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-
-        if ((uiCount & 0x3ff) == 0)
-            DeleteThis();
-
-        return uiCount;
-    }
-};
 
 // src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
 template <class T>
@@ -1114,18 +1059,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle() { }
-    BSPointerHandle(const BSPointerHandle& arHandle) : H(arHandle) { }
-    BSPointerHandle& operator=(const BSPointerHandle& arHandle)
-    {
-        H::operator=(arHandle);
-        return *this;
-    }
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
@@ -1337,7 +1270,6 @@ public:
 };
 
 class CombatState;
-class CombatInventory;
 class CombatBehaviorController;
 class TESCombatStyle;
 
@@ -1380,14 +1312,6 @@ public:
     bool bFirstUpdate;                               // +0x188
 };
 
-// src: PC_PDB_2019 CombatBehaviorStack  (game/ai/combat/combatbehaviorstack.h)
-class CombatBehaviorStack
-{
-public:
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize;
-    unsigned int uiSize;
-};
 
 // src: PC_PDB_2019 BSTTuple<T1,T2>  (bscore/bsttuple.h)
 template <class T1, class T2>
@@ -1555,7 +1479,6 @@ public:
 };
 
 class CombatPath;
-class BSPathingRequest;
 
 // src: PC_PDB_2019 BSTSmartPointer<T,M>  (bscore/bstsmartpointer.h)
 template <class T, class M>
@@ -1735,60 +1658,6 @@ public:
     }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0)
-    {
-        if (apObject)
-        {
-            apObject->IncRefCount();
-        }
-        m_pObject = apObject;
-    }
-
-    NiPointer(const NiPointer& arPointer)
-    {
-        T* pObject = arPointer.m_pObject;
-        if (pObject)
-        {
-            pObject->IncRefCount();
-        }
-        m_pObject = pObject;
-    }
-
-    ~NiPointer()
-    {
-        if (m_pObject)
-        {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(const NiPointer& arPointer)
-    {
-        T* pOld = m_pObject;
-        if (pOld != arPointer.m_pObject)
-        {
-            if (arPointer.m_pObject)
-            {
-                arPointer.m_pObject->IncRefCount();
-            }
-            m_pObject = arPointer.m_pObject;
-            if (pOld)
-            {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // Q14: stand-in for AITimeStamp::operator float() const, which AITimeStamp.h does not declare
 static inline float ToFloat(const AITimeStamp& arTimeStamp)
@@ -1872,10 +1741,6 @@ public:
     char pad[0x110];
 };
 // src: RTTI
-class CombatPathingGoalPolicyAvoidThreat {};
-// src: RTTI
-class CombatPathingSearchPolicyStandard {};
-// src: RTTI
 template<class B, class G, class S> class CombatPathBuilderT : public B {
 public:
     CombatPathBuilderT(const NiPointer<NiRefObject>& actor, void* data) : B(actor, data) {}
@@ -1913,8 +1778,6 @@ public:
     char pad[0x1c8];
 };
 // src: RTTI
-class CombatPathingSearchPolicyStandard {};
-// src: RTTI
 template<class B, class G, class S> class CombatPathBuilderT : public B {
 public:
     CombatPathBuilderT(const NiPointer<NiRefObject>& actor, void* data) : B(actor, data) {}
@@ -1929,7 +1792,6 @@ CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, C
 
 // @f4 0x1410e63f0
 namespace ns_CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyAvoidThreat {
-class Actor;
 class CombatPath;
 class CombatPathingRequest;
 class CombatNavmeshSearch;
@@ -1955,16 +1817,7 @@ public:
     T Flags;
 };
 
-class CombatPathingGoalPolicy {
-public:
-    unsigned __int64 uiUnknown00;   // meaning unknown
-};
 
-class CombatPathingGoalPolicyAvoidThreat : public CombatPathingGoalPolicy {
-public:
-    float fCurrentThreatScore;   // +08
-    float fActorHealth;          // +0C
-};
 
 class CombatPathingSearchPolicyStandard {
 public:
@@ -2026,7 +1879,6 @@ public:
 };
 
 class CombatNavmeshSearch;
-class CombatPathBuilder;
 
 class CombatPathingRequest
 {
@@ -2106,7 +1958,6 @@ namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyAvoidThreat {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
-struct OwnedObject;
 
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t alignment, bool aligned);    // src: symbol map (MemoryManager::Allocate)
@@ -2178,7 +2029,6 @@ struct Source {
 };
 
 struct Queue;
-struct Handler;
 
 extern Queue* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 extern Handler* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
@@ -2346,7 +2196,6 @@ public:
     bool bBackwardSearch, bLargeActor, bCanWalk, bCanSwim, bCanFloat;
 };
 
-class CombatPathDestinationNone {};
 
 typedef CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyAvoidThreat, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone> SharedPath;
 
@@ -2376,7 +2225,6 @@ CombatObjectBase* BSTDerivedCreator<SharedPath, CombatObjectBase>::Create() cons
 
 // @f4 0x1410ebaf0
 namespace ns_BSTDerivedCreator_Create_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorAvoidThreat {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -2424,16 +2272,9 @@ public:
     bool bBackwardSearch, bLargeActor, bCanWalk, bCanSwim, bCanFloat;
 };
 
-class CombatPathDestinationNone {};
 
 typedef CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyAvoidThreat, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone> SharedPath;
 
-template<class Base>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator();
-    virtual Base* Create() const = 0;
-};
 
 template<class Derived, class Base>
 class BSTDerivedCreator : public IBSTCreator<Base> {
@@ -2514,22 +2355,13 @@ public:
 };
 
 // src: modding community (Buffout 4 PDB)
-class CombatBehaviorContextBase;
 // src: RTTI (class key)
 class CombatBehaviorContextAvoidThreat;
 
 // src: modding community (Buffout 4 PDB)
-template <class Context, class Base>
-class CombatBehaviorStaticBlackboardBase;
 
 typedef CombatBehaviorStaticBlackboardBase<CombatBehaviorContextAvoidThreat, CombatBehaviorContextBase> ContextBlackboard;
 
-// A singleton made on first use.  src: modding community (Buffout 4 PDB)
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T* QInstance();
-};
 
 // The singleton holding the context's blackboard layout.  src: modding community (Buffout 4 PDB)
 template <>
@@ -2541,15 +2373,6 @@ public:
     static CombatStaticBlackboardMemberArray<ContextBlackboard>* QInstance() { return BSTSingletonImplicit_QInstance_CombatBehaviorContextAvoidThreat(); }
 };
 
-// The blackboard part of a context.  src: modding community (Buffout 4 PDB)
-template <class Blackboard>
-class CombatStaticBlackboard {
-public:
-    CombatStaticBlackboard() { CombatStaticBlackboard_ctor_CombatBehaviorContextAvoidThreat(); }
-
-    // CombatStaticBlackboard<...AvoidThreat...>::CombatStaticBlackboard(void)  // src: modding community (Buffout 4 PDB)
-    CombatStaticBlackboard* CombatStaticBlackboard_ctor_CombatBehaviorContextAvoidThreat();
-};
 
 // The context CombatBehaviorContextAvoidThreat behaviors run in.  src: RTTI (name); layout src: reasoned (8 bytes)
 class CombatBehaviorContextAvoidThreat : public CombatStaticBlackboard<ContextBlackboard> {
@@ -2617,14 +2440,7 @@ public:
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class CombatBehaviorTreeNode;
 
-template <class DerivedT, class BaseT>
-class CombatBehaviorStaticBlackboardBase {};
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 template <class T>
 class CombatStaticBlackboard {
@@ -2633,7 +2449,6 @@ public:
     void LoadGame(BGSLoadGameBuffer* apBuffer);
 };
 
-class BGSSaveGameBuffer;
 class CombatObjectSaveLoadManager;
 class CombatObjectSharedSaveLoadManager;
 
@@ -2766,49 +2581,8 @@ class BGSLoadGameBuffer {
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 };
 
-class BGSSaveGameBuffer;
 
-// A reference-counted object.  src: RTTI (NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount));
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
-
-// A counted reference.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-
-    NiPointer& operator=(T* object)
-    {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            m_pObject = object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public NiRefObject {
@@ -2920,7 +2694,6 @@ public:
 class CombatAimController : public CombatObject {
 };
 
-class BSPathingRequest;
 
 // A smart pointer with an intrusive reference count.  src: PC_PDB_2019 BSTSmartPointer
 template <class T>
@@ -3082,16 +2855,6 @@ public:
     long m_uiRefCount;
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 template <class T>
 class NiPointer
@@ -3242,8 +3005,6 @@ public:
     BSPointerHandle<Actor> hActor;
 };
 
-class CombatPathingGoalPolicyAvoidThreat;
-class CombatPathingSearchPolicyStandard;
 template <class GoalPolicy, class SearchPolicy> class CombatPathingRequestGeneric;
 
 template <class T>

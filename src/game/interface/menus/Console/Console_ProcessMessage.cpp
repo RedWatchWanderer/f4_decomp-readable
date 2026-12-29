@@ -7,6 +7,7 @@
 #include <new>
 #include "Setting.h"
 #include "Scaleform_GFx_Value.h"
+#include "shared/NiBinaryStream.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 
@@ -140,7 +141,6 @@ class Movie {
 
 enum UI_MESSAGE_RESULTS { UI_MESSAGE_HANDLED = 0, UI_MESSAGE_IGNORE = 1, UI_MESSAGE_PASS = 2 };
 
-class NiBinaryStream;
 class ScriptCompiler;
 class ControlMap;
 

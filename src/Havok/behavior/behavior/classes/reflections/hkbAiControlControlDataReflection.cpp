@@ -1,6 +1,7 @@
 // Functions of Havok/behavior/behavior/classes/reflections/hkbAiControlControlDataReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <cstdint>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141de8a60
 namespace ns_hkbAiControlControlDataBlendable_staticClass {
@@ -76,8 +77,6 @@ void cleanupLoadedObjecthkbAiControlControlDataNonBlendable() {
 
 // @f4 0x141de8af0
 namespace ns_hkbAiControlControlData_ctor {
-// src: PC_PDB_2019 0x141de8af0
-class hkFinishLoadedObjectFlag { public: int m_finishing; };
 class hkbAiControlControlDataNonBlendable {
 public:
     hkbAiControlControlDataNonBlendable(class hkFinishLoadedObjectFlag);
@@ -90,8 +89,6 @@ hkbAiControlControlDataNonBlendable::hkbAiControlControlDataNonBlendable(class h
 
 // @f4 0x141de8b00
 namespace ns_hkbAiControlControlDataBlendable_ctor {
-// src: PC_PDB_2019 0x141de8b00
-class hkFinishLoadedObjectFlag { public: int m_finishing; };
 class hkbAiControlControlDataBlendable {
 public:
     hkbAiControlControlDataBlendable(class hkFinishLoadedObjectFlag);

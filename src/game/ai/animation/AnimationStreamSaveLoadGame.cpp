@@ -9,6 +9,7 @@
 #include <string.h>
 #include <new>
 #include "shared/IAnimationStreamWrite.h"
+#include "shared/BGSSaveLoadBuffer.h"
 
 // @f4 0x140f8f910
 namespace ns_AnimationStreamLoadGame_dtor {
@@ -553,11 +554,6 @@ bool AnimationStreamSaveGame_WriteImpl_uchar(BufferOwner* self, const uint8_t* v
 
 // @f4 0x140f8fee0
 namespace ns_AnimationStreamSaveGame_WriteImpl_bool {
-// src: PDB 1.10.155
-struct BGSSaveLoadBuffer
-{
-    char* pBuffer;
-};
 
 // src: PDB 1.10.155
 class BGSSaveGameBuffer

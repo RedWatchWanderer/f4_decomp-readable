@@ -14,6 +14,8 @@
 #include "NiPoint3A.h"
 #include <string.h>
 #include "shared/NiFrustum.h"
+#include "shared/NiTFlags.h"
+#include "shared/NiRect.h"
 
 // @f4 0x141cc8a50
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -55,8 +57,6 @@ class bhkLimitedHingeConstraint;
 class bhkNPCollisionObject;
 // src: CommonLibF4 NiObject family; PC OBB and sphere tables independently place GetPointWithin at slot 0x2F.
 struct NiRTTI; struct NiCloningProcess;
-template<class T, class Owner> class NiTFlags { public: T m_uFlags; };
-template<class T> class NiRect { public: T m_left,m_right,m_top,m_bottom; };
 // src: NiAVObject, PC PDB; fields after m_kWorld also determine the camera-frustum offset.
 static_assert(sizeof(NiBound)==0x10 && sizeof(NiAVObject)==0x120,"PC base scene layout");
 class NiCamera : public NiAVObject {

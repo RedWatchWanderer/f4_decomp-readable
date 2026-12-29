@@ -3,6 +3,8 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "NiTransform.h"
+#include "BSSoundHandle.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4-second-body 0x140003110
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
@@ -19,13 +21,6 @@ __forceinline void operator delete(void* apPtr)
 // Shared/TESForms/Objects/BGSAddonNode.cpp
 
 
-// src: PDB 1.10.155 (class BSSoundHandle: its three fields; the size, 0x8)
-struct BSSoundHandle {
-    unsigned int iSoundID;      // 00
-    bool bAssumeSuccess;        // 04
-    unsigned char eState;       // 05
-    unsigned char unknown006[0x2];
-};
 
 class NiAVObject;
 
@@ -98,8 +93,6 @@ struct ScatterTableEntry {
     ScatterTableEntry* pNext;            // 0x10
 };
 
-struct NoOpPreviousValueFunctor {
-};
 
 // src: PC_PDB_2019 0x141b10830 (GenerateCRC)
 namespace BSCRC32

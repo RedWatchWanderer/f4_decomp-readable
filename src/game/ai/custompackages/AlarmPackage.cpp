@@ -22,6 +22,14 @@
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
 #include "shared/RefCounted.h"
+#include "TESObjectREFR.h"
+#include "Actor.h"
+#include "TESFileContainer.h"
+#include "shared/ProcessLists.h"
+#include "shared/TESDataHandler.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "shared/ActorHandle.h"
 
 // @f4 0x140f4fea0
 namespace ns_AlarmPackage_lambda_3917b636_operator_call {
@@ -158,23 +166,9 @@ public:
     BSPointerHandle(const BSPointerHandle& aRhs) : Handle(aRhs) {}
 };
 
-class TESObjectREFR;
-class Actor;
 class TESFaction;
 
 class TESFile;
-struct TESFileContainer {
-    TESFile** files;
-};
-// src: PC_PDB_2019 (layout)
-class TESForm : public BaseFormComponent {
-public:
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 class TESBoundObject : public TESForm {
 };
 
@@ -373,14 +367,11 @@ Crime::Crime(PackageNS::CRIME_TYPE aeCrime, BSPointerHandle<TESObjectREFR> ahTar
 
 // @f4 0x140f501a0
 namespace ns_Crime_dtor {
-class Actor;
 class Crime;
 class ExtraDataList;
-class ProcessLists;
 class TESFaction;
 class TESObjectREFR;
 class TESBoundObject;
-class TESForm;
 
 class StopActorsRespondingToCrimeVisitor {
 public:
@@ -401,10 +392,6 @@ extern void Actor_SetAngryAtPlayer(Actor *self, bool abFlag) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase *self) throw();
 extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator *self) throw();
 
-struct TESDataHandler {
-    char pad[0x100d];
-    bool bClearingData;
-};
 extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
@@ -416,15 +403,6 @@ struct PlayerCharacter {
 };
 extern PlayerCharacter *pPlayer_2;
 
-struct BSHandleRefObject {
-    virtual void v0();
-    virtual void DeleteThis();
-    long count;
-    void DecRefCount() throw() {
-        if (!(_InterlockedDecrement(&count) & 0x3ff))
-            DeleteThis();
-    }
-};
 
 class TESObjectREFR {
 public:
@@ -533,9 +511,7 @@ struct BSAutoReadLock {
     ~BSAutoReadLock() { if (lock) lock->UnlockRead(); }
 };
 
-class Actor;
 template <int A, int B> class BSUntypedPointerHandle { public: uint32_t handle; BSUntypedPointerHandle(const BSUntypedPointerHandle& r) : handle(r.handle) {} };
-template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public H {};
 
 class Crime {
 public:
@@ -626,9 +602,7 @@ template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned value;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle,
@@ -1049,7 +1023,6 @@ typedef uint64_t vfunc_t(...);
 
 class AlarmPackage;
 class MemoryManager;
-class TESForm;
 class AlarmPackage {
 public:
     virtual void Copy(TESForm * apCopy);
@@ -1061,10 +1034,6 @@ public:
     void Deallocate(void *, bool);
 protected:
     static void UpdateInitState(char *, unsigned int *);
-};
-class TESForm {
-public:
-    virtual void Copy(TESForm *);
 };
 
 extern uint8_t TESForm_RTTI_Type_Descriptor;
@@ -1634,14 +1603,6 @@ int AlarmPackage_lambda_f94c3867_operator_call(void* apArg1)
 
 // @f4 0x140f51a40
 namespace ns_AlarmPackage_lambda_085aacb3_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -1666,37 +1627,15 @@ uint32_t AlarmPackage_lambda_085aacb3_operator_call(Functor* self, Form** form)
 
 // @f4 0x140f51a80
 namespace ns_ProcessLists_ForAllProcessArrays_StopActorsRespondingToCrimeVisitor {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();
 void MemoryManager_Deallocate(MemoryManager*, void*, bool) throw();
 void BSSimpleList_Crime_RemoveAll(void*, int, int) throw();
 
-struct BSHandleRefObject {
-    virtual void v0() throw();
-    virtual void DeleteThis() throw();
-    long count;
-    __forceinline void DecRefCount() {
-        if (!(_InterlockedDecrement(&count) & 0x3ff))
-            DeleteThis();
-    }
-};
 
-struct Actor {
-    char pad[0x20];
-    BSHandleRefObject refs;
-};
 
-template <class T> struct NiPointer {
-    T* m_pObject;
-    NiPointer() : m_pObject(0) {}
-    __forceinline ~NiPointer() { if (m_pObject) m_pObject->refs.DecRefCount(); }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-};
 
-struct ActorHandle { unsigned value; };
 
 __declspec(noalias) void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const ActorHandle*, NiPointer<Actor>&) throw();
 

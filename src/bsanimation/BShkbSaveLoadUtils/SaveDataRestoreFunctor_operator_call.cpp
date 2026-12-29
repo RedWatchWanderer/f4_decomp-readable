@@ -1,6 +1,10 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hkbContext.h"
+#include "shared/hkbEvent.h"
+#include "hkbGeneratorOutput.h"
+#include "shared/BSIntToType.h"
+#include "shared/BSTScatterTableScrapAllocator.h"
 
 // src: PC_PDB_2019 0x141732110 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -10,9 +14,6 @@
 class hkbBehaviorGraph;
 class hkbBindableCollector;
 class hkbCharacter;
-class hkbContext;
-class hkbEvent;
-class hkbGeneratorOutput;
 class hkbNodeInternalStateInfo;
 class hkbNodeInfo;
 struct hkbNodeChildInfo;
@@ -87,11 +88,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 }
 
-// src: PDB 1.10.155 (struct template BSIntToType)
-template <int TypeValue>
-struct BSIntToType
-{
-};
 
 namespace BSCRC32
 {
@@ -207,20 +203,6 @@ protected:
     EntryType* pTerminator;
 };
 
-// src: PDB 1.10.155 (struct template BSTScatterTableScrapAllocator: the static member, the member and the methods)
-template <class TEntry>
-struct BSTScatterTableScrapAllocator
-{
-    BSTScatterTableScrapAllocator();
-    ~BSTScatterTableScrapAllocator();
-
-    TEntry* Allocate(unsigned int auiCount) const;
-    void Deallocate(TEntry* apEntry) const;
-
-    static const bool bAllocatorFreeMemoryOnClearC;
-
-    ScrapHeap* pThreadScrapHeap;
-};
 
 // src: PDB 1.10.155 (class template BSTScatterTableBase: the bases, the table and GetAtImpl)
 template <class TTraits>

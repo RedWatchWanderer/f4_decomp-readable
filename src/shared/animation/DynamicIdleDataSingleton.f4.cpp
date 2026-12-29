@@ -9,6 +9,8 @@
 #include "MemoryManager.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/FixedLengthMemoryManagementPol.h"
+#include "BSTSingletonSDM.h"
+#include "BSTEventSink.h"
 
 // @f4 0x1400382a0
 namespace ns_BSTArray_ConstructItems_DynamicIdleDataSingletonHelper {
@@ -229,12 +231,10 @@ BSResource::ErrorCode HkxEntryDBBase::BSResource_EntryDBBase_DirectoryForEachStr
 namespace ns_DynamicIdleDataSingletonHelper_ctor {
 class DynamicIdleDataSingletonHelper;
 extern DynamicIdleDataSingletonHelper* BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper;
-template<class T> struct BSTSingletonSDMOpStaticBuffer {};
 template<class T, class Op> struct BSTSDMTraits {typedef T Object;typedef Op Allocator;};
 template<class Traits> struct BSTSingletonSDMBase : public Traits, public Traits::Allocator { BSTSingletonSDMBase() { BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper=static_cast<typename Traits::Object*>(this); } };
 template<class T,template<class> class Operation> struct BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T,Operation<T> > > {};
 struct AnimationDataSetupEvent; struct AnimationDataCleanupEvent;
-template<class T> class BSTEventSink {public: virtual ~BSTEventSink();};
 template<class T> class BSTEventSource {public: void RegisterSink(BSTEventSink<T>*);};
 namespace BSTGlobalEvent {
 template<class T> struct EventSource {unsigned char lifetimeState[16];BSTEventSource<T> Source;};

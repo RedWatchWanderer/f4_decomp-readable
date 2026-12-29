@@ -7,6 +7,9 @@
 #include "BSScrapArray.h"
 #include <float.h>
 #include <new>
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "shared/BSPathingLockData.h"
 
 // @f4 0x140768f60
 namespace ns_Pathing_FindClosePointViaNavMesh {
@@ -291,13 +294,6 @@ public:
     unsigned handle;
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& o) { handle = o.handle; }
-    bool operator==(const BSPointerHandle& o) const { return handle == o.handle; }
-};
 
 class TESForm { public: virtual ~TESForm(); char record[0x18]; };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
@@ -337,7 +333,6 @@ struct HandleEntry {
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
 public:
@@ -468,7 +463,6 @@ struct BSScrapNavmeshInfoPath {
         BSTArrayBase_dtor(&meshes);
     }
 };
-class BSPathingLockData;
 class BSPathing {
 public:
     enum DOOR_LOCK_DISPOSITION { kDefaultLockDisposition };

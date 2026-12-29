@@ -14,6 +14,7 @@
 #include "NiPointer.h"
 #include "NiPoint3A.h"
 #include "OBJ_REFR.h"
+#include "shared/BSPathingRequest.h"
 // src: PC_PDB_2019 0x1406f72b0 (function name, parameter names and locals)
 // src: PDB 1.10.155 (class, struct, member and layout names of the stand-in types; untouched ranges are gaps named by their offset)
 namespace BGSSandbox
@@ -267,7 +268,6 @@ public:
     unsigned int uiCurrentPathToMarkerID;
     uint8_t unknown044[0xc];
 };
-class BSPathingRequest;
 // src: PDB 1.10.155 (members at their offsets, the static procedures table, IsActivityActive and SelectNextProcedure, the size, 0xf0)
 extern int BGSProcedureSandboxExecState_ProceduresForActivities[];
 class BGSProcedureSandboxExecState

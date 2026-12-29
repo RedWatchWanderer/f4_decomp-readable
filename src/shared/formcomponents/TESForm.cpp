@@ -13,6 +13,17 @@
 #include <windows.h>
 #include <stddef.h>
 #include <intrin.h>
+#include "shared/TESDataHandler.h"
+#include "shared/ScatterTableEntry.h"
+#include "shared/PolymorphicObject.h"
+#include "shared/HashEntry.h"
+#include "shared/ScatterTableCounts.h"
+#include "shared/ScatterGrowSlot.h"
+#include "shared/ManagedObject.h"
+#include "BSTArray_inst.h"
+#include "shared/ScatterEntry.h"
+#include "shared/MapEntry.h"
+#include "shared/BSFixedString_dtor_.h"
 
 // @f4 0x140151af0
 namespace ns_IFormFactory_dtor {
@@ -1113,16 +1124,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& aResult, unsigned int aValue, unsigned int aSeed);
 }
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    unsigned int m_unk00;   // +0x00
-    unsigned int m_unk04;   // +0x04
-};
 
 struct FormTableEntry
 {
@@ -1309,14 +1310,6 @@ TESForm* TESForm::GetFormByEditorID(BSFixedString const& arSearchID)
 
 // @f4 0x140152e70
 namespace ns_TESForm_GetFormByEditorID_BSFixedStringCS {
-// A temporary BSFixedString: constructed by BSFixedString_ctor_BSFixedStringCS (which returns the string), destroyed by BSFixedString_dtor.
-class BSFixedString_dtor_
-{
-public:
-    ~BSFixedString_dtor_() throw();
-
-    const char* data;
-};
 
 BSFixedString_dtor_* BSFixedString_ctor_BSFixedStringCS(BSFixedString_dtor_* self, const char* string) throw();
 void* TESForm_GetFormByEditorID_BSFixedString(BSFixedString_dtor_* name) throw();
@@ -1423,10 +1416,6 @@ void TESForm::ReserveUnloadedFormID(unsigned int aID)
 
 // @f4 0x140152fb0
 namespace ns_TESForm_ReleaseUnloadedFormID {
-struct BSReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lock;
-};
 
 extern BSReadWriteLock ReservedUnloadedFormSetLock;
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
@@ -2840,7 +2829,6 @@ void TESForm_SetFireOff(TESForm* form, bool enabled)
 // @f4 0x140153f00
 namespace ns_TESForm_SetTemporary {
 class TESForm;
-class TESDataHandler;
 
 extern TESDataHandler* pSaveLoadGame;
 
@@ -4031,7 +4019,6 @@ KeyedEntry* BGSTypedFormValuePair_GetFormValuePair(KeyedEntryArray* array, void*
 
 // @f4 0x140154f60
 namespace ns_BGSTypedFormValuePair_GetFormValue {
-class TESForm;
 
 template <class First, class Second>
 struct BSTTuple {
@@ -4179,7 +4166,6 @@ __forceinline MemoryManager& GetMemoryManager() {
     return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
 }
 
-class TESForm;
 
 class BGSTypedFormValuePair {
 public:
@@ -4471,7 +4457,6 @@ void BGSTypedFormValuePair_ModValues(ValueTable* values, const ScaledValue* modi
 
 // @f4 0x140155b50
 namespace ns_BGSTypedFormValuePair_ChangeIntToFloat {
-class TESForm;
 
 template <class First, class Second>
 struct BSTTuple {
@@ -4720,12 +4705,6 @@ bool TESForm_lambda_5094b736_helper_func_cdecl(void* const& item)
 
 // @f4 0x140155f90
 namespace ns_TESForm_lambda_e02b1662_operator_call {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
 
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
@@ -5192,19 +5171,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // The save and load manager.  src: RTTI
 class BGSSaveLoadGame {
@@ -5551,18 +5517,6 @@ bool BSTScatterTableKernel_SetAt_TESForm(HashTable* table, HashEntry* entries, u
 
 // @f4 0x140156b40
 namespace ns_BSTScatterTableKernel_SetAt_TESForm_2 {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-struct ScatterTableEntry {
-    uint64_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-
-    void Set(const uint64_t& newKey, const uint64_t& newValue, ScatterTableEntry* nextEntry) {
-        key   = newKey;
-        value = newValue;
-        next  = nextEntry;
-    }
-};
 
 struct BSTScatterTable;
 
@@ -6551,9 +6505,6 @@ extern char IFormFactory_IFactoryVisitor_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* IFormFactory_IFactoryVisitor_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -6617,9 +6568,6 @@ extern char IFormFactory_IFactoryVisitor_vftable;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct PolymorphicObject {
-    void* vtable;
-};
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* ObjectTypeFinder_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -7078,12 +7026,6 @@ bool BSTScatterTableBase_GetAtImpl_uint_BSTSetKeyValuePolicy(const void* table, 
 namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_TESForm {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
 
 struct HashMap
 {
@@ -7455,23 +7397,10 @@ extern bool BSTScatterTableKernel_SetAt_TESForm_4(unsigned char* table, void* en
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
-struct ScatterTableCounts {
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-};
 #endif
 
 #ifndef F4_SCATTER_GROW_SLOT_DEFINED
 #define F4_SCATTER_GROW_SLOT_DEFINED
-template <class Key, size_t PayloadSize>
-struct ScatterGrowSlot {
-    union {
-        Key key;
-        unsigned char item[PayloadSize];
-    };
-    ScatterGrowSlot* next;
-};
 #endif
 
 void BSTScatterTableBase_Rehash_TESForm_BSTScatterTableHeapAllocator(unsigned char* table)
@@ -7740,7 +7669,6 @@ bool BSTSetBase_RemoveElement_uint(UnkOwner* a_this, const uint32_t* a_key)
 
 // @f4 0x140158de0
 namespace ns_BSTArray_RemoveFast_BSTTuple_TESForm_BGSTypedFormValuePair_SharedVal_BSTArrayIterator {
-class TESForm;
 namespace BGSTypedFormValuePair {
 union SharedVal {
     unsigned i;
@@ -7942,12 +7870,6 @@ void BSTTupleTESFormBGSTypedFormValuePair_SharedValArray::SetAllocSize(uint32_t 
 
 // @f4 0x1401590e0
 namespace ns_BSTScatterTableKernel_SetAt_TESForm_3 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -8055,12 +7977,6 @@ bool BSTScatterTableKernel_SetAt_TESForm_4(HashTable* table, HashEntry* entries,
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_TESForm_BSTScatterTableHeapAllocator {
 void BSCRC32_GenerateCRC_2(uint32_t& crc, uint32_t key, uint32_t seed);
 
-struct MapEntry
-{
-    uint32_t key;
-    void* value;
-    MapEntry* next;
-};
 
 struct InsertHint
 {

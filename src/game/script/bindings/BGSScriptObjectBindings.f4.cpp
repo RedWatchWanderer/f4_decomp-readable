@@ -16,6 +16,11 @@
 #include "shared/ScriptTypeInfo.h"
 #include "shared/ScriptVirtualMachine.h"
 #include "shared/VMRefHandle.h"
+#include "BSIntrusiveRefCounted.h"
+#include "Actor.h"
+#include "TESForm.h"
+#include "shared/TESObjectWEAP.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1413d66c0
 namespace ns_GameScript_mem_ScriptObject_AddInventoryEventFilter {
@@ -2202,7 +2207,6 @@ public:
 };
 } // namespace BSScript
 
-class TESForm;
 
 extern BSScript::IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
@@ -7043,12 +7047,9 @@ class TESAmmo { public: enum { kTypeID = 0x2C }; };
 class TESNPC { public: enum { kTypeID = 0x2D }; };
 class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
 class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESObjectWEAP { public: enum { kTypeID = 0x2B }; };
 class TESLevItem { public: enum { kTypeID = 0x38 }; };
 class TESWeather { public: enum { kTypeID = 0x39 }; };
 class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
-class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
-class Actor { public: enum { kTypeID = 0x41 }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
 class TESEffectShader { public: enum { kTypeID = 0x57 }; };
@@ -8987,12 +8988,10 @@ class TESAmmo { public: enum { kTypeID = 0x2C }; };
 class TESNPC { public: enum { kTypeID = 0x2D }; };
 class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
 class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESObjectWEAP { public: enum { kTypeID = 0x2B }; };
 class TESLevItem { public: enum { kTypeID = 0x38 }; };
 class TESWeather { public: enum { kTypeID = 0x39 }; };
 class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
-class Actor { public: enum { kTypeID = 0x41 }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
 class TESEffectShader { public: enum { kTypeID = 0x57 }; };
@@ -9380,15 +9379,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BSTSmartPointer(Unknown_Self*
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_Object_bool {
 // src: PC_PDB_2019 0x1413e2b40
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -9404,7 +9395,6 @@ public:
     T* p;
 };
 
-class Actor;
 class ActorValueInfo;
 class BGSComponent;
 class BGSEncounterZone;
@@ -9418,7 +9408,6 @@ class BGSSoundDescriptorForm;
 class IngredientItem;
 class SpellItem;
 class TESFaction;
-class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
@@ -9838,15 +9827,7 @@ template bool NativeFunction0<BSScript::Object, bool>::StubHandler<bool, false, 
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_Object_bool_BSFixedString {
 // src: PC_PDB_2019 0x1413e2c00
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -9862,7 +9843,6 @@ public:
     T* p;
 };
 
-class Actor;
 class ActorValueInfo;
 class BGSComponent;
 class BGSEncounterZone;
@@ -9876,7 +9856,6 @@ class BGSSoundDescriptorForm;
 class IngredientItem;
 class SpellItem;
 class TESFaction;
-class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
@@ -10296,15 +10275,7 @@ template bool NativeFunction1<BSScript::Object, bool, BSFixedString const &>::St
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Object_bool_BSFixedString_ArrayWrapper {
 // src: PC_PDB_2019 0x1413e2cd0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -10320,7 +10291,6 @@ public:
     T* p;
 };
 
-class Actor;
 class ActorValueInfo;
 class BGSComponent;
 class BGSEncounterZone;
@@ -10334,7 +10304,6 @@ class BGSSoundDescriptorForm;
 class IngredientItem;
 class SpellItem;
 class TESFaction;
-class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
@@ -10754,15 +10723,7 @@ template bool NativeFunction2<BSScript::Object, bool, BSFixedString const &, BSS
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Object_bool_BSFixedString_BGSScriptObjectBindings {
 // src: PC_PDB_2019 0x1413e2df0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -10778,7 +10739,6 @@ public:
     T* p;
 };
 
-class Actor;
 class ActorValueInfo;
 class BGSComponent;
 class BGSEncounterZone;
@@ -10792,7 +10752,6 @@ class BGSSoundDescriptorForm;
 class IngredientItem;
 class SpellItem;
 class TESFaction;
-class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
@@ -11218,9 +11177,6 @@ public:
     ~BSFixedString();
 };
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -11236,7 +11192,6 @@ public:
     T* p;
 };
 
-class Actor;
 class ActorValueInfo;
 class BGSComponent;
 class BGSEncounterZone;
@@ -11250,7 +11205,6 @@ class BGSSoundDescriptorForm;
 class IngredientItem;
 class SpellItem;
 class TESFaction;
-class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
@@ -11676,9 +11630,6 @@ public:
     ~BSFixedString();
 };
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -11694,7 +11645,6 @@ public:
     T* p;
 };
 
-class Actor;
 class ActorValueInfo;
 class BGSComponent;
 class BGSEncounterZone;
@@ -11708,7 +11658,6 @@ class BGSSoundDescriptorForm;
 class IngredientItem;
 class SpellItem;
 class TESFaction;
-class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;

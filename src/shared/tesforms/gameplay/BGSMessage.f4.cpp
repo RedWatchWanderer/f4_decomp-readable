@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x1404b59f0
 namespace ns_BGSMessage_GetConvertedDescription {
@@ -91,15 +92,6 @@ public:
 
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 
-// src: modding community layout
-class TESForm {
-    void* vtable;
-    void* sourceFiles;
-    unsigned int formFlags;
-    unsigned int formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
-};
 
 // src: modding community layout
 class TESFullName {

@@ -24,6 +24,10 @@
 #include "shared/QueueNode.h"
 #include "shared/ValueBuffer.h"
 #include "BSFixedString.h"
+#include "Setting.h"
+#include "havok_base.h"
+#include "shared/hkbEventBase.h"
+#include "shared/hkbEvent.h"
 
 // @f4 0x141643b90
 namespace ns_BSTScatterTableBase_Rehash_ClipGeneratorSaveData {
@@ -131,9 +135,6 @@ struct SavedDirectAtModifierData {
 
 }
 
-// src: PC_PDB_2019
-struct BSTScatterTableDefaultKVStorage {
-};
 
 // src: PC_PDB_2019
 template <class Key>
@@ -3794,70 +3795,12 @@ namespace ns_hkArrayBase_hkaSkeleton_LocalFrameOnBone_clearAndDeallocate {
 // hkMemoryAllocator), whose HK_FORCE_INLINE is __forceinline on this compiler; private stand-ins of those classes until
 // include/ has them.
 
-// src: Havok 2014.1.0 SDK, Common/Base/Memory/Allocator/hkMemoryAllocator.h
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
-// src: Havok 2014.1.0 SDK, Common/Base/Object/hkBaseObject.h
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 // src: Havok 2014.1.0 SDK, Common/Base/Object/hkReferencedObject.h and .inl
 class hkClass;
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual const hkClass* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
 
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-
-    void removeReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            long* addr = reinterpret_cast<long*>(const_cast<uint32_t*>(&m_memSizeAndRefCount));
-            uint32_t oldVal, newVal;
-            do
-            {
-                oldVal = *addr;
-                newVal = (oldVal & 0xFFFF0000) | (((oldVal & 0xFFFF) - 1) & 0xFFFF);
-            } while (_InterlockedCompareExchange(addr, newVal, oldVal) != (long)oldVal);
-
-            if ((newVal & 0xFFFF) == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    uint32_t m_memSizeAndRefCount;
-};
-
-// src: Havok 2014.1.0 SDK, Common/Base/Types/hkRefPtr.h and .inl
-template <class TYPE>
-class hkRefPtr
-{
-public:
-    __forceinline ~hkRefPtr()
-    {
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = 0;
-    }
-
-    TYPE* m_pntr;
-};
 
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the class-type overload)
 struct hkArrayUtil
@@ -3920,13 +3863,6 @@ template void hkArrayBase<Entry>::_clearAndDeallocate(hkMemoryAllocator& alloc);
 
 // @f4 0x141647fd0
 namespace ns_hkArrayBase_hkaSkeleton_Partition_clearAndDeallocate {
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 namespace hkaSkeleton
 {
@@ -3976,56 +3912,8 @@ template class hkArrayBase<hkaSkeleton::Partition>;
 
 // @f4 0x141648060
 namespace ns_hkArrayBase_hkRefPtr_hkbAssetBundle_clearAndDeallocate {
-// The base of Havok's reference-counted objects.  src: modding community (Buffout 4 PDB)
-class hkReferencedObject {
-public:
-    // Slot order: src: reasoned (deleteThisReferencedObject is slot 3)
-    virtual ~hkReferencedObject();
-    virtual void* getClassType();
-    virtual void* __first_virtual_table_function__();
-    virtual void deleteThisReferencedObject();
-
-    // Drops one reference (the count is the low 16 bits; objects with no size are static and never counted).
-    // src: reasoned
-    void removeReference()
-    {
-        if (m_memSize != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((newValue & 0xFFFF) == 0) {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    union {
-        long m_memSizeAndRefCount;
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSize;
-        };
-    };
-};
 
 
-// A counted reference to a Havok object.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkRefPtr {
-public:
-    ~hkRefPtr()
-    {
-        if (m_pntr) {
-            m_pntr->removeReference();
-        }
-        m_pntr = 0;
-    }
-
-    T* m_pntr;
-};
 
 
 // src: RTTI (class key)
@@ -4039,27 +3927,7 @@ struct TraitBool {
 };
 }
 
-// Havok's untyped array helpers.  src: modding community (Buffout 4 PDB)
-struct hkArrayUtil {
-    template <class T>
-    static void destruct(T* elements, int count, hkTrait::TraitBool<0> hasTrivialDestructor)
-    {
-        for (int i = count - 1; i >= 0; i--) {
-            elements[i].~T();
-        }
-    }
-};
 
-// Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
-class hkMemoryAllocator {
-public:
-    // Slot order: src: reasoned (bufFree is slot 4)
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* block, int numBytes);
-    virtual void* bufAlloc(int& numBytes);
-    virtual void bufFree(void* buffer, int numBytes);
-};
 
 // The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -4175,22 +4043,7 @@ void hkArrayBase_hkStringPtr_clearAndDeallocate(Container* self, Allocator* allo
 
 // @f4 0x141648210
 namespace ns_hkArrayBase_hkaBone_clearAndDeallocate {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);           // 0x20
-};
 
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-    const char* m_stringAndFlag;
-};
 
 class hkaBone
 {
@@ -4600,56 +4453,8 @@ CursorPair CursorRange::BSTObjectArena_begin_SavedLayerData() {
 
 // @f4 0x141648ae0
 namespace ns_hkArrayBase_hkaSkeleton_LocalFrameOnBone_clear {
-// The base of Havok's reference-counted objects.  src: modding community (Buffout 4 PDB)
-class hkReferencedObject {
-public:
-    // Slot order: src: reasoned (deleteThisReferencedObject is slot 3)
-    virtual ~hkReferencedObject();
-    virtual void* getClassType();
-    virtual void* __first_virtual_table_function__();
-    virtual void deleteThisReferencedObject();
-
-    // Drops one reference (the count is the low 16 bits; objects with no size are static and never counted).
-    // src: reasoned
-    void removeReference()
-    {
-        if (m_memSize != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((newValue & 0xFFFF) == 0) {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    union {
-        long m_memSizeAndRefCount;
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSize;
-        };
-    };
-};
 
 
-// A counted reference to a Havok object.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkRefPtr {
-public:
-    ~hkRefPtr()
-    {
-        if (m_pntr) {
-            m_pntr->removeReference();
-        }
-        m_pntr = 0;
-    }
-
-    T* m_pntr;
-};
 
 
 // src: RTTI (class key)
@@ -4670,27 +4475,7 @@ struct TraitBool {
 };
 }
 
-// Havok's untyped array helpers.  src: modding community (Buffout 4 PDB)
-struct hkArrayUtil {
-    template <class T>
-    static void destruct(T* elements, int count, hkTrait::TraitBool<0> hasTrivialDestructor)
-    {
-        for (int i = count - 1; i >= 0; i--) {
-            elements[i].~T();
-        }
-    }
-};
 
-// Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
-class hkMemoryAllocator {
-public:
-    // Slot order: src: reasoned (bufFree is slot 4)
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* block, int numBytes);
-    virtual void* bufAlloc(int& numBytes);
-    virtual void bufFree(void* buffer, int numBytes);
-};
 
 // The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -4742,56 +4527,8 @@ void hkArrayBase_hkaSkeleton_Partition_clear(hkArrayBasePartition* self) {
 
 // @f4 0x141648be0
 namespace ns_hkArrayBase_hkRefPtr_hkbAssetBundle_clear {
-// The base of Havok's reference-counted objects.  src: modding community (Buffout 4 PDB)
-class hkReferencedObject {
-public:
-    // Slot order: src: reasoned (deleteThisReferencedObject is slot 3)
-    virtual ~hkReferencedObject();
-    virtual void* getClassType();
-    virtual void* __first_virtual_table_function__();
-    virtual void deleteThisReferencedObject();
-
-    // Drops one reference (the count is the low 16 bits; objects with no size are static and never counted).
-    // src: reasoned
-    void removeReference()
-    {
-        if (m_memSize != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((newValue & 0xFFFF) == 0) {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    union {
-        long m_memSizeAndRefCount;
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSize;
-        };
-    };
-};
 
 
-// A counted reference to a Havok object.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkRefPtr {
-public:
-    ~hkRefPtr()
-    {
-        if (m_pntr) {
-            m_pntr->removeReference();
-        }
-        m_pntr = 0;
-    }
-
-    T* m_pntr;
-};
 
 
 // src: RTTI (class key)
@@ -4805,27 +4542,7 @@ struct TraitBool {
 };
 }
 
-// Havok's untyped array helpers.  src: modding community (Buffout 4 PDB)
-struct hkArrayUtil {
-    template <class T>
-    static void destruct(T* elements, int count, hkTrait::TraitBool<0> hasTrivialDestructor)
-    {
-        for (int i = count - 1; i >= 0; i--) {
-            elements[i].~T();
-        }
-    }
-};
 
-// Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
-class hkMemoryAllocator {
-public:
-    // Slot order: src: reasoned (bufFree is slot 4)
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* block, int numBytes);
-    virtual void* bufAlloc(int& numBytes);
-    virtual void bufFree(void* buffer, int numBytes);
-};
 
 // The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -4874,13 +4591,6 @@ void PtrArr::hkArrayBase_hkStringPtr_clear() throw()
 
 // @f4 0x141648cf0
 namespace ns_hkArrayBase_hkaBone_clear {
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-
-    const char* m_stringAndFlag;
-};
 
 namespace hkArrayUtil
 {
@@ -5050,42 +4760,6 @@ inline hkMemoryAllocator& getAllocator()
     return hkContainerHeapAllocator_s_alloc;
 }
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void unknown08();
-    virtual void unknown10();
-    virtual void deleteThisReferencedObject();
-
-    void removeReference()
-    {
-        if (m_memSize != 0)
-        {
-            unsigned int newValue;
-            long oldValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((unsigned short)newValue == 0)
-            {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    union
-    {
-        volatile long m_memSizeAndRefCount;
-        struct
-        {
-            unsigned short m_refCount;
-            unsigned short m_memSize;
-        };
-    };
-};
 
 struct Entry
 {
@@ -5487,18 +5161,6 @@ struct TraitBool
 };
 }
 
-struct hkResult
-{
-    enum hkResultEnum
-    {
-        HK_SUCCESS,
-        HK_FAILURE
-    };
-
-    hkResult(hkResultEnum e) : m_enum(e) {}
-
-    hkResultEnum m_enum;
-};
 
 struct hkArrayUtil
 {
@@ -5599,10 +5261,6 @@ __forceinline void hkArrayBase<T>::_setSize(hkMemoryAllocator& alloc, int n, con
 // The container heap allocator's shared instance.
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator
-{
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
 template <class T, class Allocator>
 class hkArray : public hkArrayBase<T>
@@ -5697,89 +5355,11 @@ IntArray* hkArrayBase_float_copyFromArray(IntArray* self, Allocator* allocator, 
 
 // @f4 0x141649720
 namespace ns_hkArrayBase_hkaSkeleton_LocalFrameOnBone_copyFromArray {
-class hkMemoryAllocator {};
 
-struct hkResult {
-    int32_t m_enum;
-    hkResult() {}
-};
 
-struct hkArrayUtil {
-    static hkResult __cdecl _reserve(hkMemoryAllocator& a, void* array, int32_t reqElem, int32_t sizeElem);
-};
 
-class hkStringPtr {
-public:
-    const char* m_stringAndFlag;
-    hkStringPtr();
-    hkStringPtr(const hkStringPtr& other);
-    ~hkStringPtr();
-    hkStringPtr& operator=(const hkStringPtr& other);
-};
 
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject() {}
-    virtual void calcContentStatistics(void*, void*) const {}
-    virtual void pad2() {}
-    virtual void deleteThis() const = 0;
 
-    union RefCountWord {
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        volatile long m_word;
-    };
-    mutable RefCountWord m_refCount;
-
-    __forceinline void addReference() const
-    {
-        if (m_refCount.m_memSizeAndFlags != 0) {
-            long cur, next;
-            do {
-                cur = m_refCount.m_word;
-                next = (((cur + 1) ^ cur) & 0xffff) ^ cur;
-            } while (_InterlockedCompareExchange(&m_refCount.m_word, next, cur) != cur);
-        }
-    }
-
-    __forceinline void removeReference() const
-    {
-        if (m_refCount.m_memSizeAndFlags != 0) {
-            long cur, next;
-            do {
-                cur = m_refCount.m_word;
-                next = (((cur - 1) ^ cur) & 0xffff) ^ cur;
-            } while (_InterlockedCompareExchange(&m_refCount.m_word, next, cur) != cur);
-            if (static_cast<uint16_t>(next) == 0) {
-                deleteThis();
-            }
-        }
-    }
-};
-
-template <typename T>
-class hkRefPtr {
-public:
-    T* m_pntr;
-
-    __forceinline hkRefPtr(const hkRefPtr& rp)
-    {
-        if (rp.m_pntr) {
-            rp.m_pntr->addReference();
-        }
-        m_pntr = rp.m_pntr;
-    }
-
-    __forceinline ~hkRefPtr()
-    {
-        if (m_pntr) {
-            m_pntr->removeReference();
-        }
-        m_pntr = 0;
-    }
-};
 
 namespace hkTrait {
 template <bool B>
@@ -5860,32 +5440,8 @@ struct hkTrait {
     template <bool B> struct TraitBool {};
 };
 
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
-struct hkVector4f {
-    __m128 m_quad;
-    __forceinline hkVector4f& operator=(const hkVector4f& o) { m_quad = o.m_quad; return *this; }
-};
 
-class __declspec(align(16)) hkQsTransformf {
-public:
-    hkVector4f m_translation;
-    hkVector4f m_rotation;
-    hkVector4f m_scale;
-    __forceinline hkQsTransformf& operator=(const hkQsTransformf& o) {
-        m_translation = o.m_translation;
-        m_rotation = o.m_rotation;
-        m_scale = o.m_scale;
-        return *this;
-    }
-};
 
 template <class T>
 class hkArrayBase {
@@ -5924,17 +5480,9 @@ hkArrayBase<hkQsTransformf>& hkArrayBase<hkQsTransformf>::copyFromArray(hkMemory
 namespace ns_hkQueue_hkbEvent_enqueue {
 // src: PC_PDB_2019 0x14164a090
 
-class hkbEventBase {
-public:
-    unsigned char m_reserved[16];
-};
 
 struct hkbNode;
 
-class hkbEvent : public hkbEventBase {
-public:
-    hkbNode* m_sender;
-};
 
 template <typename T>
 class hkQueue {
@@ -6583,47 +6131,6 @@ void hkQueue_hkbEvent_setCapacity(RingBuffer* buffer, int requested)
 
 // @f4 0x14164aca0
 namespace ns_hkbCharacter_setProjectData {
-// src: reasoned (Havok hkReferencedObject: the low 16 bits of the word count references, the high 16 bits hold the
-// memory size, 0 for objects that are not reference counted)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void deleteThisReferencedObject();
-
-    void addReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-        }
-    }
-
-    void removeReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((uint16_t)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union {
-        volatile long memSizeAndRefCount;
-        struct {
-            uint16_t refCount;
-            uint16_t memSize;
-        };
-    };
-};
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
 struct LocalHkRefPtr {
@@ -6718,15 +6225,7 @@ void InitializeIStateFixedString()
 
 // @f4 0x142ae0170
 namespace ns_init_bAlwaysSaveAllInfoS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -6750,15 +6249,7 @@ void InitINISetting_bAlwaysSaveAllInfo_Animation()
 
 // @f4 0x142ae01d0
 namespace ns_init_bDrawAnimPoseInVDB {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -6782,15 +6273,7 @@ void InitINISetting_bDrawAnimPoseInVDB_Animation()
 
 // @f4 0x142ae0230
 namespace ns_init_bDrawRagdollPoseInVDB {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -6814,15 +6297,7 @@ void InitINISetting_bDrawRagdollPoseInVDB_Animation()
 
 // @f4 0x142ae0290
 namespace ns_init_bDriveRagdollWithGraphS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -6846,15 +6321,7 @@ void InitINISetting_bDriveRagdollWithGraph_Animation()
 
 // @f4 0x142ae02f0
 namespace ns_init_bFootIKS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -6878,15 +6345,7 @@ void InitINISetting_bFootIK_Animation()
 
 // @f4 0x142ae0350
 namespace ns_init_bHandIKS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -7103,16 +6562,7 @@ void atexit_StateIDVariableNameSC() { BSFixedString_dtor(&StateIDVariableNameSC)
 
 // @f4 0x142bfc150
 namespace ns_atexit_bAlwaysSaveAllInfoS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bAlwaysSaveAllInfoS;
@@ -7132,16 +6582,7 @@ void DestroyINISetting_bAlwaysSaveAllInfo_Animation()
 
 // @f4 0x142bfc190
 namespace ns_atexit_bDrawAnimPoseInVDB {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bDrawAnimPoseInVDB;
@@ -7161,16 +6602,7 @@ void DestroyINISetting_bDrawAnimPoseInVDB_Animation()
 
 // @f4 0x142bfc1d0
 namespace ns_atexit_bDrawRagdollPoseInVDB {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bDrawRagdollPoseInVDB;
@@ -7190,16 +6622,7 @@ void DestroyINISetting_bDrawRagdollPoseInVDB_Animation()
 
 // @f4 0x142bfc210
 namespace ns_atexit_bDriveRagdollWithGraphS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bDriveRagdollWithGraphS;
@@ -7219,16 +6642,7 @@ void DestroyINISetting_bDriveRagdollWithGraph_Animation()
 
 // @f4 0x142bfc250
 namespace ns_atexit_bFootIKS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bFootIKS;
@@ -7248,16 +6662,7 @@ void DestroyINISetting_bFootIK_Animation()
 
 // @f4 0x142bfc290
 namespace ns_atexit_bHandIKS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bHandIKS;
@@ -7277,16 +6682,7 @@ void DestroyINISetting_bHandIK_Animation()
 
 // @f4 0x142bfc2d0
 namespace ns_atexit_fAnimInterpFarDistS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fAnimInterpFarDistS;
@@ -7306,16 +6702,7 @@ void DestroyINISetting_fAnimInterpFarDist_Animation()
 
 // @f4 0x142bfc310
 namespace ns_atexit_fAnimInterpMaxTimeS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fAnimInterpMaxTimeS;
@@ -7335,16 +6722,7 @@ void DestroyINISetting_fAnimInterpMaxTime_Animation()
 
 // @f4 0x142bfc350
 namespace ns_atexit_fAnimInterpMinTimeS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fAnimInterpMinTimeS;
@@ -7364,16 +6742,7 @@ void DestroyINISetting_fAnimInterpMinTime_Animation()
 
 // @f4 0x142bfc390
 namespace ns_atexit_fAnimInterpNearDistS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fAnimInterpNearDistS;
@@ -7393,16 +6762,7 @@ void DestroyINISetting_fAnimInterpNearDist_Animation()
 
 // @f4 0x142bfc3d0
 namespace ns_atexit_fAnimInterpSlopS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fAnimInterpSlopS;

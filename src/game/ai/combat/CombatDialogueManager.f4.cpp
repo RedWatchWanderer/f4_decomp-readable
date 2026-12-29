@@ -11,13 +11,14 @@
 #include "BSTSingletonSDM.h"
 #include "NiPointer_NiTexture.h"
 #include "TESForm.h"
+#include "TESObjectREFR.h"
+#include "shared/CombatBlackboardKey.h"
 
 // @f4 0x141022f20
 namespace ns_CombatDialogueManager_StartDialogue_TESTopicInfo {
 class Actor;
 class CombatBlackboard;
 class CombatController;
-class TESObjectREFR;
 class TESTopic;
 class TESTopicInfo;
 
@@ -46,8 +47,6 @@ public:
     float fTargetTime; // 0x04
 };
 
-template <class T>
-class CombatBlackboardKey;
 
 struct CombatDialogueTopicData;
 

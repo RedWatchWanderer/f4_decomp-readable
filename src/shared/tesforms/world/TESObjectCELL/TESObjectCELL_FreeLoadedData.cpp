@@ -16,6 +16,8 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "shared/BSIntToType.h"
+#include "BSFixedString.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -219,10 +221,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& aiCRC, unsigned int auiData, unsigned int aInitialValue);
 }
 
-template <int TypeValue>
-struct BSIntToType
-{
-};
 
 namespace BSCRC32
 {
@@ -517,7 +515,6 @@ class PerformOpFunc;
 class NiAlphaProperty;
 class NiCullingProcess;
 class NiRTTI;
-class BSFixedString;
 
 // src: PDB 1.10.155 (members, GetSize, GetAt and its parameter)
 template <class T, class TInterface>

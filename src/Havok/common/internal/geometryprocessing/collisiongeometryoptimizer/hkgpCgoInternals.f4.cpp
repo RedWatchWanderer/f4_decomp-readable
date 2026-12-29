@@ -2,6 +2,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x1419efdc0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -1660,37 +1661,8 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIn
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;  // hkMemoryRouter::s_memoryRouter (TLS slot of the thread's router)
 
-// src: Havok (hkMemoryAllocator)
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) throw();
-};
 
-// src: Havok (hkMemoryRouter, one per thread, found through a TLS slot)
-class hkMemoryRouter
-{
-public:
-    static hkMemoryRouter& getInstance() { return *(hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter); }
-    hkMemoryAllocator& heap() { return *m_heap; }
 
-    void* m_stack[11];          // 00 hkMemoryRouter::Stack, not used here
-    hkMemoryAllocator* m_heap;  // 58
-};
-
-// src: Havok (hkInplaceArray<T, N>: an hkArray using N elements of inline storage)
-template <class T, int N>
-class hkInplaceArray
-{
-public:
-    hkInplaceArray() : m_data(m_storage), m_size(0), m_capacityAndFlags(N | 0x80000000) {}
-
-    T* m_data;                  // 00
-    int m_size;                 // 08
-    int m_capacityAndFlags;     // 0C
-    T m_storage[N];             // 10
-};
 
 class hkgpCgoInternal
 {

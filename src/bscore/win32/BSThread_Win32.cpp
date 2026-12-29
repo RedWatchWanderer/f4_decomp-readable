@@ -1,5 +1,6 @@
 // Functions of bscore/win32/BSThread_Win32 in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/CriticalSection.h"
 
 // @f4 0x141b15970
 namespace ns_SetThreadName {
@@ -137,15 +138,6 @@ bool BSThread::Initialize(StackSize aeStackSize, const char* apName)
 
 // @f4 0x141b15b20
 namespace ns_BSThread_Close {
-// A critical section, as the Windows API lays it out.  src: Win32
-struct CriticalSection {
-    void* debugInfo;               // 0x00
-    long lockCount;                // 0x08
-    long recursionCount;           // 0x0c
-    void* owningThread;            // 0x10
-    void* lockSemaphore;           // 0x18
-    unsigned long long spinCount;  // 0x20
-};
 
 // Takes the critical section.  src: Win32
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection* section);

@@ -21,6 +21,11 @@
 #include "shared/ThreadData.h"
 #include "shared/ValueBuffer.h"
 #include "shared/hkFixedArray.h"
+#include "shared/hkStridedVertices.h"
+#include "shared/Edge.h"
+#include "hkbGeneratorOutput.h"
+#include "shared/Less.h"
+#include "shared/hkArr.h"
 
 // @f4 0x141811850
 namespace ns_hkgpConvexHull_BuildConfig_ctor {
@@ -393,12 +398,6 @@ void hkgpConvexHull_build_hkVector4f(int64_t argument1,uint64_t argument2,uint64
 
 // @f4 0x141811b90
 namespace ns_hkgpConvexHull_build_hkStridedVertices {
-struct hkStridedVertices
-{
-    const hkReal* m_vertices;
-    int m_numVertices;
-    int m_striding;
-};
 
 class hkgpConvexHull : public hkReferencedObject
 {
@@ -739,14 +738,7 @@ bool* hkgpConvexHull_isPointInside(Holder* holder, bool* result, void* arg, bool
 
 // @f4 0x141818dd0
 namespace ns_hkgpConvexHull_clipLine {
-class hkBool
-{
-public:
-    hkBool(bool b) : m_bool(b) {}
-    char m_bool;
-};
 
-class hkVector4f { public: __m128 m_quad; };
 
 class hkgpConvexHullImpl
 {
@@ -754,7 +746,6 @@ public:
     bool clipLine(const hkVector4f& a, const hkVector4f& b, float& t0, float& t1, float epsilon) const;
 };
 
-class hkReferencedObject { public: virtual ~hkReferencedObject(); int m_a; int m_b; };
 
 class hkgpConvexHull : public hkReferencedObject
 {
@@ -822,14 +813,7 @@ void hkgpConvexHull_getOrientedBoundingBox(Object* apArg1)
 
 // @f4 0x141819240
 namespace ns_hkgpConvexHull_getOrientedRectangle {
-struct hkVector4f {
-  __m128 m_quad;
-};
 
-struct hkTransformf {
-  hkVector4f m_rotation[3];
-  hkVector4f m_translation;
-};
 
 struct hkgpConvexHullImpl;
 void hkgpConvexHullImpl_getOrientedRectangle(hkgpConvexHullImpl* a_impl, hkVector4f* a_result, hkVector4f const* a_projection, hkVector4f* a_halfExtents, hkTransformf* a_transform);
@@ -899,11 +883,6 @@ struct Object2
     uint8_t m1ee;
 };
 
-class hkErrStream
-{
-public:
-    virtual ~hkErrStream();
-};
 
 void hkErrStream_ctor(void* stream, void* buffer, int size);
 int hkError_messageError(int id, void* buffer, const char* file, int line);
@@ -1442,27 +1421,7 @@ inline void hkVector4f::zeroComponent<3>()
     m_quad = _mm_castsi128_ps(_mm_srli_si128(_mm_slli_si128(_mm_castps_si128(m_quad), 4), 4));
 }
 
-class hkSimdFloat32
-{
-public:
-    hkSimdFloat32() {}
-    hkSimdFloat32(const hkSimdFloat32& other) : m_real(other.m_real) {}
-    hkSimdFloat32 operator-(const hkSimdFloat32& r) const
-    {
-        hkSimdFloat32 out;
-        out.m_real = _mm_sub_ps(m_real, r.m_real);
-        return out;
-    }
-    __m128 m_real;
-};
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    int m_a;
-    int m_b;
-};
 
 class hkgpConvexHull : public hkReferencedObject
 {
@@ -1485,11 +1444,6 @@ hkSimdFloat32 hkgpConvexHull::getWidth(const hkVector4f& direction) const
 namespace ns_hkgpConvexHull_getMinWidth {
 // src: PC_PDB_2019 0x141819940
 
-class hkSimdFloat32
-{
-public:
-    __m128 m_real;
-};
 
 class hkgpConvexHull
 {
@@ -1590,23 +1544,8 @@ void hkgpConvexHull_getWidthBounds(Obj* obj, __m128* minOut, __m128* maxOut)
 
 // @f4 0x141819ab0
 namespace ns_hkgpConvexHull_getMinimumDistanceFromPlane {
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
-class hkSimdFloat32
-{
-public:
-    __m128 m_real;
-};
 
-class hkReferencedObject
-{
-public:
-    int m_pad[4];
-};
 
 class hkgpConvexHullImpl;
 
@@ -2036,11 +1975,6 @@ namespace ns_hkgpConvexHull_getSphericity {
 extern float real_3f2aaaab;
 extern float real_409ac050;
 
-class hkSimdFloat32
-{
-public:
-    __m128 m_real;
-};
 
 class hkgpConvexHull
 {
@@ -2666,21 +2600,8 @@ hkVector4f hkgpConvexHull::getBestProjectionPlane() const
 
 // @f4 0x14181a990
 namespace ns_hkgpConvexHull_computeLocalTransform {
-class hkVector4f {
-public:
-    __m128 m_quad;
-};
 
-class hkRotationf {
-public:
-    hkVector4f m_col[3];
-};
 
-class hkTransformf {
-public:
-    hkRotationf m_rotation;
-    hkVector4f m_translation;
-};
 
 class hkgpConvexHullImpl {
 public:
@@ -3992,39 +3913,9 @@ hkgpConvexHull::Side hkgpConvexHullImpl::classify<hkgpConvexHullImpl::PositionAs
 
 // @f4 0x14181fe90
 namespace ns_hkArrayUtil_destruct_hkArray_int_hkContainerHeapAllocator {
-// src: PC_PDB_2019 0x14181fe90
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Free(void* p, int numBytes);
-};
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-template <typename T, typename A>
-class hkArray
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	~hkArray()
-	{
-		m_size = 0;
-		if (m_capacityAndFlags >= 0)
-		{
-			hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-			alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-		}
-		m_data = 0;
-		m_capacityAndFlags = 0x80000000;
-	}
-};
 
 struct CellLike
 {
@@ -4072,10 +3963,6 @@ public:
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkVector4f
-{
-	char m_pad[16];
-};
 
 template <typename T, typename A>
 class hkArray
@@ -5419,34 +5306,13 @@ void* hkAllocateStack_hkMxVector_4(int count)
 
 // @f4 0x141821900
 namespace ns_hkDeallocateStack_VertexInfo {
-struct hkLifoAllocator;
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* p, int numBytes);
 
-struct hkLifoAllocator {
-    void* vtable;
-    void* m_impl;
-    int m_slabSize;
-    char* m_cur;
-    char* m_end;
-    char* m_firstNonLifoEnd;
 
-
-    void fastBlockFree(char* p, int numBytes) {
-        int rounded = (numBytes + 15) & ~15;
-        if (numBytes <= m_slabSize && p + rounded == m_cur && m_firstNonLifoEnd != p) {
-            m_cur = p;
-            return;
-        }
-        hkLifoAllocator_slowBlockFree(this, p, rounded);
-    }
-};
-
-struct hkLifoAllocator;
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* p, int numBytes);  // src: reasoned
 
 extern DWORD hkMemoryRouter_s_memoryRouter;  // src: reasoned
 
-struct hkbGeneratorOutput { char d[48]; };
 
 // src: PC_PDB_2019 0x141821900
 void hkDeallocateStack_VertexInfo(hkbGeneratorOutput* ptr, int n) {
@@ -5464,25 +5330,6 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;  // hkMemoryRouter::s_memory
 
 void hkLifoAllocator_slowBlockFree(void* allocator, void* p, int numBytes);  // hkLifoAllocator::slowBlockFree
 
-struct hkLifoAllocator {
-    void* vtable;              // 00
-    void* m_impl;              // 08
-    int m_slabSize;            // 10
-    char unk14[4];
-    void* m_cur;               // 18
-    void* m_end;               // 20
-    void* m_firstNonLifoEnd;   // 28
-
-    void fastBlockFree(void* p, int numBytesIn)
-    {
-        int numBytes = (numBytesIn + 15) & ~15;
-        if (numBytesIn <= m_slabSize && (char*)p + numBytes == m_cur && m_firstNonLifoEnd != p) {
-            m_cur = p;
-        } else {
-            hkLifoAllocator_slowBlockFree(this, p, numBytes);
-        }
-    }
-};
 
 struct Element {
     char bytes[0x40];
@@ -5588,11 +5435,6 @@ namespace ns_hkAlgorithm_quickSort_SortByPlaneId {
 // The element the sort orders.
 struct SortData;
 
-// The comparison functor the sort carries along.
-struct Less
-{
-    unsigned char m_pad; // 0x00
-};
 
 // The engine's recursive sorter, called by its original address.
 extern void hkAlgorithm_quickSortRecursive_hkgpConvexHullImpl(SortData* pArr, int lo, int hi, Less cmpLess);
@@ -5852,11 +5694,6 @@ begin:
 namespace ns_VertexInfo_tryMaximizeDeterminant_1 {
 // src: PC_PDB_2019 0x1418232f0
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
 class hkgpConvexHull
 {
@@ -6148,11 +5985,6 @@ struct hkContainerHeapAllocator
     static Allocator hkContainerHeapAllocator_s_alloc;
 };
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
 template<typename T>
 class hkArrayBase
@@ -6215,8 +6047,6 @@ template hkArray<hkArray<hkVector4f, hkContainerHeapAllocator>, hkContainerHeapA
 
 // @f4 0x141823ad0
 namespace ns_hkArray_hkAabb_hkContainerTempAllocator_ctor_hkgpConvexHull {
-class hkVector4f { public: __m128 m_quad; };
-class hkAabb { public: hkVector4f m_min; hkVector4f m_max; };
 
 class hkMemoryAllocator
 {
@@ -6388,10 +6218,6 @@ namespace ns_hkLocalBuffer_hkMxVector_4_ctor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-template <int M>
-class hkMxVector {
-    __m128 m_vec[M];
-};
 
 class hkLifoAllocator {
 public:
@@ -6416,12 +6242,6 @@ private:
     char* m_end;
 };
 
-template <class T>
-class hkFixedArray {
-protected:
-    T* m_data;
-    int m_size;
-};
 
 template <class T>
 class hkLocalBuffer : public hkFixedArray<T> {
@@ -6676,13 +6496,6 @@ PoolD2::~PoolD2()
 namespace ns_hkArray_hkgpConvexHullImpl_Triangle_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418243f0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -6714,13 +6527,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_hkgpConvexHullImpl_Vertex_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141824450)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -6817,13 +6623,6 @@ template class hkArray<hkgpConvexHullImpl::Edge, hkContainerHeapAllocator>;
 namespace ns_hkArray_EdgeCollapseData_hkContainerTempAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141824510)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerTempAllocator_s_alloc;
 
@@ -6855,13 +6654,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_EdgeData_hkContainerTempAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141824570)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerTempAllocator_s_alloc;
 
@@ -6931,13 +6723,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_hkgpConvexHullImpl_SortedTriangle_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141824630)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -7007,13 +6792,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_VertexInfo_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1418246f0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -7047,13 +6825,6 @@ namespace ns_hkArray_dtor_int_hkContainerHeapAllocator {
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void V1() = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 struct InnerArr {
     void* m_data;
@@ -7145,13 +6916,6 @@ void hkArray_dtor_hkVector4f(ListArray* array)
 namespace ns_hkArray_hkFourTransposedPointsf_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1418248d0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -7183,13 +6947,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_hkSphere_hkContainerTempAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141824930)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerTempAllocator_s_alloc;
 
@@ -7230,15 +6987,6 @@ public:
 	virtual void Free(void* p, int numBytes);
 };
 
-class hkContainerTempAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Free(void* p, int numBytes);
-};
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 extern hkContainerTempAllocator hkContainerTempAllocator_s_alloc;
@@ -7371,10 +7119,6 @@ public:
     ~hkLocalBuffer();
 };
 
-template <int M>
-class hkMxVector {
-    __m128 m_vec[M];
-};
 
 // src: PC_PDB_2019 0x141824b80
 template <>
@@ -7528,10 +7272,6 @@ public:
     int m_capacityAndFlags;     // 0x0c
 };
 
-struct hkVector4f
-{
-    float m_quad[4];
-};
 
 // Three transposed points held as three 16-byte vectors.
 struct hkFourTransposedPointsf
@@ -7652,48 +7392,11 @@ void hkgpConvexHullImpl_operator_new(void)
 namespace ns_hkArrayBase_hkVector4f_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(uintptr_t)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    uint32_t m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {
@@ -7940,11 +7643,6 @@ struct TlsBlock {
     TlsAlloc* alloc58;
 };
 
-struct hkArr {
-    void* data;
-    uint32_t size;
-    uint32_t capAndFlags;
-};
 
 hkArr* target(hkArr* self, uint32_t flags) {
     uint32_t cap = self->capAndFlags;
@@ -8027,12 +7725,6 @@ void* hkgpAbstractMesh_scalar_deleting_dtor_hkgpConvexHullImpl(Object* apArg1, i
 namespace ns_hkgpConvexHull_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
 class hkMemoryRouter {
 public:
@@ -8141,8 +7833,6 @@ struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
     static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
 };
-struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };   // hkContainerTempAllocator::s_alloc
-struct hkContainerTempAllocator { static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; } };
 template <typename T>
 class hkArrayBase {
 public:
@@ -8164,20 +7854,6 @@ public:
     T* m_data;
     int m_size;
     int m_capacityAndFlags;
-};
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T> {
-public:
-    ~hkArray() {
-        this->m_size = 0;
-        releaseMemory();
-    }
-    void releaseMemory() {
-        if ((this->m_capacityAndFlags & hkArrayBase<T>::DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get().bufFree(this->m_data, this->getCapacity() * sizeof(T));
-        this->m_data = 0;
-        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-    }
 };
 
 // src: PC_PDB_2019 0x1418256b0
@@ -8496,13 +8172,6 @@ namespace ns_hkArrayBase_hkArray_int_hkContainerHeapAllocator_clearAndDeallocate
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void V1() = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 struct Elem {
     void* m_data;
@@ -8560,11 +8229,6 @@ struct Item {
     uint64_t unk08;
 };
 
-struct ItemList {
-    Item* data;   // 0x00
-    uint32_t size;          // 0x08
-    uint32_t capacity;      // 0x0C
-};
 
 struct ListArray {
     ItemList* data;   // 0x00
@@ -8750,17 +8414,10 @@ namespace ns_hkArrayBase_hkSphere_expandOne {
 // addr: 0x1414f8f70
 // src: reasoned name -- Havok array expand-by-one for a 16-byte element type
 
-class hkMemoryAllocator;
 
 // Grows the array storage when it is full.
 void hkArrayUtil_reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
 
-struct hkVector4f {
-    float x;
-    float y;
-    float z;
-    float w;
-};
 
 struct hkArrayBase {
     hkVector4f* m_data;
@@ -9082,7 +8739,6 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 
 // @f4 0x1418260a0
 namespace ns_hkArrayBase_VertexInfo_reserve {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -9167,8 +8823,6 @@ struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
     static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
 };
-struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };   // hkContainerTempAllocator::s_alloc
-struct hkContainerTempAllocator { static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; } };
 template <typename T>
 class hkArrayBase {
 public:
@@ -9178,20 +8832,6 @@ public:
     T* m_data;
     int m_size;
     int m_capacityAndFlags;
-};
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T> {
-public:
-    ~hkArray() {
-        this->m_size = 0;
-        releaseMemory();
-    }
-    void releaseMemory() {
-        if ((this->m_capacityAndFlags & hkArrayBase<T>::DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get().bufFree(this->m_data, this->getCapacity() * sizeof(T));
-        this->m_data = 0;
-        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-    }
 };
 class hkSphere { public: __m128 m_pos; };
 
@@ -9266,11 +8906,6 @@ HashSlot* hkArrayBase_hkgpConvexHullImpl_SortedTriangle_reserveExactly(HashTable
 
 // @f4 0x1418262f0
 namespace ns_hkArrayBase_VertexInfo_setSize {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 struct hkResult
 {
@@ -9342,13 +8977,6 @@ namespace ns_hkArrayBase_hkArray_int_hkContainerHeapAllocator_setSize {
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void V1() = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 struct CellData {
     void* m_data;
@@ -9367,9 +8995,6 @@ struct CellData {
     }
 };
 
-struct hkResult {
-    int m_enum;
-};
 
 extern "C" void hkArrayUtil_reserve(hkResult* out, hkMemoryAllocator& alloc, void* arr, int reqCap, int elemSize);
 
@@ -9933,19 +9558,7 @@ void* hkgpConvexHullImpl_buildMassProperties(void* apArg1, void* apArg2)
 
 // @f4 0x141826e60
 namespace ns_VertexInfo_calculateDeterminant {
-// `anonymous namespace'::VertexInfo::calculateDeterminant
-// src: PC_PDB_2019 0x141826e60
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
-class hkSimdFloat32
-{
-public:
-    __m128 m_real;
-};
 
 class hkgpConvexHull
 {
@@ -10109,39 +9722,9 @@ PoolD2::~PoolD2()
 
 // @f4 0x141827400
 namespace ns_hkArrayBase_hkArray_int_hkContainerHeapAllocator_clear {
-// src: PC_PDB_2019 0x141827400
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Free(void* p, int numBytes);
-};
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-template <typename T, typename A>
-class hkArray
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	~hkArray()
-	{
-		m_size = 0;
-		if (m_capacityAndFlags >= 0)
-		{
-			hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-			alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-		}
-		m_data = 0;
-		m_capacityAndFlags = 0x80000000;
-	}
-};
 
 struct CellLike
 {
@@ -10174,44 +9757,10 @@ template class hkArrayBase<CellLike>;
 
 // @f4 0x1418274a0
 namespace ns_hkArrayBase_hkArray_hkVector4f_hkContainerHeapAllocator_clear {
-// src: PC_PDB_2019 0x1418274a0
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Free(void* p, int numBytes);
-};
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-template <typename T, typename A>
-class hkArray
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
 
-	~hkArray()
-	{
-		m_size = 0;
-		if (m_capacityAndFlags >= 0)
-		{
-			hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-			alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-		}
-		m_data = 0;
-		m_capacityAndFlags = 0x80000000;
-	}
-};
-
-struct Edge
-{
-	char m_pad[16];
-};
 
 template <typename T>
 class hkArrayBase
@@ -10241,13 +9790,6 @@ template class hkArrayBase<hkArray<Edge, hkContainerHeapAllocator> >;
 namespace ns_hkArray_clearAndDeallocate_hkgpConvexHullImpl_Triangle {
 // src: PC_PDB_2019 0x140060630 (twin 0x141827560)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -10255,22 +9797,6 @@ struct Elem {
     uint64_t f;
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkgpConvexHullImpl_Triangle
@@ -10370,13 +9896,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_EdgeCollapseData_hkContainerTempAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x141827680)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerTempAllocator_s_alloc;
 
@@ -10408,13 +9927,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_EdgeData_hkContainerTempAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418276e0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerTempAllocator_s_alloc;
 
@@ -10484,13 +9996,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_clearAndDeallocate_SortedTriangle {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418277a0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -10560,13 +10065,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_VertexInfo_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141827860)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -10600,13 +10098,6 @@ namespace ns_hkArray_clearAndDeallocate_int_hkContainerHeapAllocator {
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void V1() = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 struct InnerArr {
     void* m_data;
@@ -10698,13 +10189,6 @@ void hkArray_clearAndDeallocate_hkVector4f(ListArray* array)
 namespace ns_hkArray_clearAndDeallocate_hkFourTransposedPointsf {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141827a40)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -10736,13 +10220,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_hkSphere_hkContainerTempAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x141827aa0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerTempAllocator_s_alloc;
 
@@ -10827,12 +10304,6 @@ struct hkgpConvexHullImpl {
     };
 };
 
-template <typename T>
-struct hkArrayBase {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <typename T, typename Allocator>
 struct hkArray : hkArrayBase<T> {
@@ -11650,14 +11121,6 @@ public:
     static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
 };
 
-template <class T> class hkArrayBase {
-public:
-    int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
-
-    T* m_data;              // +0x00
-    int m_size;             // +0x08
-    int m_capacityAndFlags; // +0x0C
-};
 
 template <class T, class Allocator> class hkArray : public hkArrayBase<T> {
 public:
@@ -11841,8 +11304,6 @@ namespace ns_hkArray_hkVector4f_hkContainerTempAllocator_pushBack {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 
-class hkContainerHeapAllocator;
-class hkContainerTempAllocator;
 
 class hkArrayUtil
 {
@@ -11850,26 +11311,8 @@ public:
     static void _reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
 };
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
-class hkQuaternionf
-{
-public:
-    hkVector4f m_vec;
-};
 
-template <class Element>
-class hkArrayBase
-{
-protected:
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class Element, class Allocator>
 class hkArray : public hkArrayBase<Element>
@@ -12021,45 +11464,7 @@ public:
 };
 extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-struct hkResult { hkResult() {} hkResult(int e) : m_enum(e) {} int m_enum; };
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
 struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };   // hkContainerTempAllocator::s_alloc
-struct hkContainerTempAllocator { static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; } };
-template <typename T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    void clear() { m_size = 0; }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T> {
-public:
-    hkResult reserve(int n) {
-        const int cap = this->getCapacity();
-        if (cap < n) {
-            int cc = (n < 2 * cap) ? 2 * cap : n;
-            return hkArrayUtil::_reserve(Allocator::get(), this, cc, sizeof(T));
-        }
-        return hkResult(0);
-    }
-    ~hkArray() {
-        this->m_size = 0;
-        releaseMemory();
-    }
-    void releaseMemory() {
-        if ((this->m_capacityAndFlags & hkArrayBase<T>::DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get().bufFree(this->m_data, this->getCapacity() * sizeof(T));
-        this->m_data = 0;
-        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-    }
-};
 namespace hkgpConvexHullImpl { struct Vertex { uint8_t m_data[0x40]; }; }
 namespace hkGeometryProcessing {
 template <class T, int N, class Allocator>
@@ -12547,13 +11952,6 @@ struct LocalAlloc {
 struct Elem {
     uint8_t unk00[1];
 };
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {
 public:
@@ -12623,13 +12021,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[8];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {
@@ -12708,13 +12099,6 @@ struct LocalAlloc {
 struct Elem {
     uint8_t unk00[32];
 };
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {
 public:
@@ -12750,13 +12134,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[16];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {
@@ -13315,7 +12692,6 @@ public:
     virtual void bufFree(void* p, int numBytes);
 };
 
-struct hkContainerHeapAllocator {};
 
 struct hkResult
 {
@@ -13395,21 +12771,10 @@ void* hkGeometryProcessing_tetrahedronVolume6(void* object, __m128* base, __m128
 
 // @f4 0x14182ee10
 namespace ns_hkgpConvexHullImpl_translateInertia {
-class hkVector4f { public: __m128 m_quad; };
-class hkSimdFloat32 { public: __m128 m_real; };
 
 struct PackedVector3;
 void AccumulateScaledPackedVector3(PackedVector3* apOut, const __m128* apScale, const PackedVector3* apIn);
 
-class hkMatrix3f
-{
-public:
-	void setCrossSkewSymmetric(const hkVector4f& r);
-	void setMul(const hkMatrix3f& a, const hkMatrix3f& b);
-	void transpose();
-	void sub(const hkMatrix3f& m);  // subtract
-	hkVector4f m_col0, m_col1, m_col2;
-};
 
 class hkgpConvexHullImpl
 {

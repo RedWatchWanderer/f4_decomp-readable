@@ -6,13 +6,17 @@
 #include <new>
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
+#include "TESObjectREFR.h"
+#include "shared/NiTMallocInterface.h"
+#include "shared/NiTArray.h"
+#include "shared/NiTPrimitiveArray.h"
+#include "shared/TESCondition.h"
 
 // @f4 0x14049f370
 namespace ns_BGSCameraPath_dtor {
 class BGSCameraPath;
 class BGSCameraPathManager;
 class NiFormArray;
-class TESForm;
 extern void BGSCameraPath_ClearData(BGSCameraPath *self);
 extern unsigned int NiFormArray_GetIndexForForm(NiFormArray const *self, class TESForm * apForm);
 extern void BGSCameraPath_RemoveChildAtIndex(BGSCameraPath *self, unsigned int aiIndex);
@@ -20,11 +24,6 @@ extern class NiFormArray * BGSCameraPathManager_GetRootPathArray(BGSCameraPathMa
 extern class TESForm * NiFormArray_GetFormAt(NiFormArray const *self, unsigned int aiIndex);
 extern class TESForm * NiTLargeArray_TESForm_NiTMallocInterface_TESForm_RemoveAt(void *self, unsigned int uiIndex);
 extern void NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact(void *self);
-class TESForm {
-public:
-    virtual ~TESForm();
-    char formFields[24];
-};
 class NiFormArray {
 public:
     virtual ~NiFormArray();
@@ -105,9 +104,7 @@ class BGSCameraPath;
 class BGSCameraShot;
 class TESConditionItem;
 class TESFile;
-class TESObjectREFR;
 
-template<class T0> class NiTMallocInterface {};
 
 template<class T0, class T1> class NiTLargeArray {
 public:
@@ -128,26 +125,12 @@ public:
     TESForm* GetFormAt(unsigned int aiIndex) const;
 };
 
-template<class T0, class T1> class NiTArray {
-public:
-    virtual ~NiTArray();
-    T0* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
 
-template<class T0> class NiTPrimitiveArray : public NiTArray<T0, NiTMallocInterface<T0> > {};
 
 struct PATH_DATA {
     unsigned char cFlags;
 };
 
-class TESCondition {
-public:
-    TESConditionItem* pHead;
-};
 
 class BGSCameraPath : public TESForm {
 public:
@@ -420,8 +403,6 @@ public:
   }
 };
 
-class TESObjectREFR;
-class TESCondition { void* head; };
 extern bool TESCondition_IsTrue_TESObjectREFR(TESCondition const*, TESObjectREFR*, TESObjectREFR*);
 extern unsigned BSRandom_UnsignedInt_uint(unsigned);
 class TESForm {

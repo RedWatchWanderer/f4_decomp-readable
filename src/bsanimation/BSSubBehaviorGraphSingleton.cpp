@@ -23,6 +23,10 @@
 #include "shared/ScatterEntry.h"
 #include "shared/ScatterTable.h"
 #include "shared/TableEntry.h"
+#include "shared/SubgraphIdentifier.h"
+#include "shared/BSAnimationDBData.h"
+#include "NiPointer.h"
+#include "shared/OwnedObject.h"
 
 // @f4 0x141710800
 namespace ns_SharedBehaviorGraphData_ctor {
@@ -33,7 +37,6 @@ extern const unsigned char BSTScatterTableKernel_deadbeef_hkbStateMachine;
 // BSTArrayBase::BSTArrayBase() (0x141b10d00); BSTArray.h does not declare it yet, so it is called by placeholder.
 void BSTArrayBase_ctor(BSTArrayBase* apArray);
 
-class BSFixedString;
 class hkbAnimationBindingWithTriggers;
 class hkbBehaviorGraph;
 class hkbStateMachine;
@@ -450,7 +453,6 @@ enum ForEachResult {
 };
 }
 
-class BSAnimationDBData;
 
 namespace BShkbHkxDB {
 struct DBTraits {};
@@ -1343,28 +1345,6 @@ public:
     volatile long m_uiRefCount;   // 30
 };
 
-// src: PC_PDB_2019 (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(const NiPointer& ptr)
-    {
-        T* pObject = ptr.m_pObject;
-        T* pOld = m_pObject;
-        if (pOld != pObject)
-        {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019
 struct SubgraphHandle
@@ -2410,7 +2390,6 @@ void DestroyPagedQueue(PagedQueue* q) {
 
 // @f4 0x141713670
 namespace ns_BSTScatterTableBase_dtor_SubgraphHandle {
-struct OwnedObject;
 
 struct RefObject
 {
@@ -5308,14 +5287,6 @@ namespace ns_BSSubBehaviorGraphSingletonData_Run {
 // Queues the files a sub-behavior graph needs: its speed, stance and clip data, its behavior file and every
 // extra behavior file registered for the subgraph, then queues the load itself.
 
-// A reference-counted engine string.  src: modding community
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 0x141b41fe0
-    const char* QString() const;
-
-    void* data;  // 00
-};
 
 // The engine's dynamic array.  src: modding community
 template <class T, class Allocator>
@@ -5346,10 +5317,6 @@ public:
 
 }  // namespace BShkbHkxDB
 
-// Identifies one sub-behavior graph.  src: PC_PDB_2019 (class name)
-struct SubgraphIdentifier {
-    uint64_t unk00;
-};
 
 namespace AnimationSpeedInformationSingleton {
 // src: PC_PDB_2019 0x14164af30

@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x1419b39a0
 namespace ns_finishLoadedObjecthkaMeshBindingMapping {
@@ -23,15 +25,6 @@ public:
 	virtual void Free(void* p, int numBytes);
 };
 
-class hkContainerTempAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Free(void* p, int numBytes);
-};
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 extern hkContainerTempAllocator hkContainerTempAllocator_s_alloc;
@@ -142,15 +135,6 @@ public:
 	virtual void Free(void* p, int numBytes);
 };
 
-class hkContainerTempAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Free(void* p, int numBytes);
-};
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 extern hkContainerTempAllocator hkContainerTempAllocator_s_alloc;
@@ -204,48 +188,11 @@ template void hkArray<Unnamed, hkContainerHeapAllocator>::clearAndDeallocate();
 namespace ns_hkaMeshBinding_Mapping_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(uintptr_t)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    uint32_t m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {
@@ -287,23 +234,7 @@ public:
 extern hkContainerAllocator hkContainerHeapAllocator_s_alloc;
 inline hkContainerAllocator& hkContainerAllocator::get() { return hkContainerHeapAllocator_s_alloc; }
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
-class hkMemoryRouter
-{
-public:
-    static hkMemoryRouter& getInstance() { return *(hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-
-    char pad00[0x58];
-    hkMemoryAllocator* m_heap;
-};
 
 struct hkArrayShort
 {

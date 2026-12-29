@@ -11,6 +11,10 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "ENUM_FORM_ID.h"
+#include "Actor.h"
+#include "TESForm.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x140c846c0
 namespace ns_StimpakEffect_lambda_3917b636_operator_call {
@@ -288,9 +292,7 @@ namespace ns_TESDataHandler_ForEachFormOfType_lambda_f958ac1b {
 // TESDataHandler::ForEachFormOfType<<lambda_f958ac1b9a50e8ca60b992ac0668e1d6> >
 // src: PC_PDB_2019 0x140c84b70
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
-enum ENUM_FORM_ID { kNONE = 0 };
 
-class Actor;
 class ActorValueInfo
 {
 public:
@@ -299,7 +301,6 @@ public:
     int iType;              // +0x170
     bool IsFlag1() const { return (uiFlags >> 1) & 1; }
 };
-class TESForm;
 
 class ValueModifierEffect
 {
@@ -545,7 +546,6 @@ namespace ns_StimpakEffect_ModifyActorValue {
 // src: PC_PDB_2019 0x140c84e20
 // src: public symbol name, PC_PDB_2019 0x140c84e20
 
-class Actor;
 class ActorValueInfo;
 
 struct ActorValueInfoArray
@@ -563,12 +563,6 @@ struct SingletonTag
 {
 };
 
-template <class T>
-class BSTSingletonImplicit : public SingletonTag
-{
-public:
-    static T& QInstance();
-};
 
 class ActorValue : public BSTSingletonImplicit<ActorValue>
 {

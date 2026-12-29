@@ -1,26 +1,9 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "hkPlanarPrelude.h"
 
-class hkSimdFloat32 {
-public:
-    __m128 m_real;
-};
 
-class hkVector4f {
-public:
-    __m128 m_quad;
-};
 
-class hkMatrix4f {
-public:
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-    hkVector4f m_col3;
-
-    template <int I, int J>
-    const hkSimdFloat32 getElement() const;
-};
 
 // src: PC_PDB_2019 0x14197de00
 template <>

@@ -8,14 +8,13 @@
 #include "BSFixedString.h"
 #include "BSTEventSink.h"
 #include <new>
+#include "BSTEventSource.h"
 
 // @f4 0x1412c9fa0
 namespace ns_GameScript_Internal_AnimationCallbacks_dtor {
-class BSFixedString;
 class TESForm;
 class BSAnimationGraphManager;
 struct BSAnimationGraphEvent;
-template <class Event> class BSTEventSource;
 
 namespace GameScript { namespace Internal { class CallbackList; } }
 

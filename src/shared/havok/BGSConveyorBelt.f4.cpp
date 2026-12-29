@@ -9,6 +9,8 @@
 #include "NiAVObject.h"
 #include "NiRefObject.h"
 #include "hkPlanarPrelude.h"
+#include "BSReadWriteLock.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140057080
 namespace ns_BGSConveyorBelt_Remove {
@@ -73,9 +75,6 @@ uint32_t ExtraOwner::BGSConveyorBelt_Remove() {
 
 // @f4 0x140057120
 namespace ns_BGSConveyorBelt_HasConveyorBelt {
-struct BSReadWriteLock {
-    uint32_t data[2];
-};
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
@@ -124,9 +123,6 @@ bool LocalFn(Obj0057120* self) {
 
 // @f4 0x140057380
 namespace ns_BGSConveyorBelt_IsOn {
-struct BSReadWriteLock {
-    uint32_t data[2];
-};
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
@@ -384,12 +380,6 @@ public:
     uint8_t data[0x8];
 };
 
-struct hkVector4f
-{
-    hkVector4f(__m128 aunk00) : unk00(aunk00) {}
-
-    __m128 unk00;   // 00
-};
 
 namespace BGSConveyorBelt {
 class ConveyorBelt : public InitActionI
@@ -441,13 +431,6 @@ void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
 void BSTArrayHeapAllocator_ctor(void* allocator);
 
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
 
 // Makes objects of a class derived from Base.  src: modding community (Buffout 4 PDB)
 template <class T, class Base>

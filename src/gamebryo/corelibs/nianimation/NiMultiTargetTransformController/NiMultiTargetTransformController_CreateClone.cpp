@@ -1,5 +1,7 @@
 #include "f4_common.h"
 #include "NiObject.h"
+#include "MemoryManager.h"
+#include "NiAVObject.h"
 
 // src: PC_PDB_2019 0x141c1c0e0 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, enumerators)
@@ -8,22 +10,6 @@ class NiCloningProcess;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-// src: PDB 1.10.155 (Instance, Allocate, UpdateInitState and their parameters); the main heap's instance buffer and
-// init fence are the placeholders of Instance's statics
-class MemoryManager
-{
-public:
-    static MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired);
-
-protected:
-    static void UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence);
-};
 
 // src: PDB 1.10.155 (the game's global new over the memory manager, and its parameter)
 inline void* operator new(unsigned __int64 aSize)
@@ -73,7 +59,6 @@ protected:
 };
 
 class NiBlendTransformInterpolator;
-class NiAVObject;
 
 // src: PDB 1.10.155 (base, members, the constructor, CreateClone, CopyMembers and their parameters)
 class NiMultiTargetTransformController : public NiInterpController

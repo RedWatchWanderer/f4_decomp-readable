@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "hkbContext.h"
 #include <intrin.h>
+#include "hkPlanarPrelude.h"
+#include "hkbGeneratorOutput.h"
 
 // @f4 0x141f42c70
 namespace ns_hkbAlignBoneModifier_modify {
@@ -12,14 +14,6 @@ extern const float real_3f800000;
 extern const float real_3b8efa35;
 }
 
-class __declspec(align(16)) hkSimdFloat32 {
-public:
-    float m_v[4];
-    hkSimdFloat32(float f) {
-        __m128 t = _mm_set1_ps(f);
-        _mm_store_ps(m_v, t);
-    }
-};
 
 class __declspec(align(16)) hkQuaternionf {
 public:
@@ -28,16 +22,7 @@ public:
     void setSlerp(const hkQuaternionf& a, const hkQuaternionf& b, const hkSimdFloat32& t);
 };
 
-class __declspec(align(16)) hkVector4f {
-public:
-    float m_v[4];
-};
 
-class hkbGeneratorOutput {
-public:
-    void* m_tracks;
-    bool m_deleteTracks;
-};
 
 class hkbUtils {
 public:

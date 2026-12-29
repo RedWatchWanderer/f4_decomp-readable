@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <new>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x14176b1e0
 namespace ns_hknpSimulationThreadContext_init {
@@ -10,16 +12,6 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 
 class hkThreadLocalBlockStreamAllocator;
 
-template <typename T>
-struct hkPadSpu {
-    hkPadSpu() {}
-    hkPadSpu(T v) : m_storage(v) {}
-    hkPadSpu& operator=(T v) { m_storage = v; return *this; }
-    operator T() const { return m_storage; }
-    T operator->() const { return m_storage; }
-    T val() const { return m_storage; }
-    T m_storage;
-};
 
 struct hknpThreadSafetyCheck {
     void acquireWriteAccess();   // acquireWriteAccess
@@ -28,10 +20,6 @@ struct hknpThreadSafetyCheck {
     void releaseReadAccess();   // releaseReadAccess
 };
 
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-};
 
 struct hkMemoryRouter {
     static inline hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }

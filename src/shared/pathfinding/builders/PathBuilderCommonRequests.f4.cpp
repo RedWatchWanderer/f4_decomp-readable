@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
+#include "shared/IPathBuilderFactoryBase.h"
 
 // @f4 0x140799fe0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -113,12 +114,6 @@ namespace
     };
 }
 
-class IPathBuilderFactoryBase
-{
-public:
-    virtual ~IPathBuilderFactoryBase() {}
-    virtual bool BuildPath(const BSTSmartPointer<BSPathingRequest>& aspRequest, BSTSmartPointer<BSPathingSolution> aspRetSolution) const = 0;
-};
 
 // AutoRegisterPathBuilderFactory<PathingRequestRotate, PathBuilderRotatePath>: the builder's own BuildPath is inlined
 class RotatePathBuilderFactory : public IPathBuilderFactoryBase, public PathBuilderRotatePath

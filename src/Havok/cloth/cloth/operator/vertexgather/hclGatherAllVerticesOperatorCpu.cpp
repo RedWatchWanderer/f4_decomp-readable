@@ -8,6 +8,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "shared/Member10_Object.h"
+#include "shared/hclOperator.h"
 
 // @f4 0x141e25d50
 namespace ns_hclGatherAllVerticesOperator_ctor_hclGatherAllVerticesOperatorCpu {
@@ -293,16 +294,6 @@ public:
     uint32_t m_currentShadowIndex;
 };
 
-class hclOperator
-{
-public:
-    virtual ~hclOperator();
-
-    uint64_t m_memSizeAndRefCount;
-    const char* m_name;
-    uint32_t m_operatorID;
-    uint32_t m_type;
-};
 
 class hclGatherAllVerticesOperator : public hclOperator
 {
@@ -368,11 +359,6 @@ public:
     hkMatrix4f m_meshFromWorld;
 };
 
-class hclOperator : public hkReferencedObject
-{
-    hkStringPtr uiUnknown10; // meaning unknown
-    hkUint32 uiUnknown18; // meaning unknown
-};
 
 class hclGatherAllVerticesOperator : public hclOperator
 {
@@ -443,11 +429,6 @@ public:
     hkMatrix4f m_meshFromWorld;
 };
 
-class hclOperator : public hkReferencedObject
-{
-    hkStringPtr operatorName; // Inferred from construction with the operator name.
-    hkUint32 operatorKind; // Inferred from the CPU dispatcher.
-};
 
 class hclGatherAllVerticesOperator : public hclOperator
 {
@@ -514,11 +495,6 @@ public:
   hkMatrix4f m_worldFromMesh, m_meshFromWorld;
 };
 enum hclOperatorType {};
-class hclOperator : public hkReferencedObject {
-protected:
-  hkStringPtr m_name;
-  hkEnum<hclOperatorType, unsigned> m_type;
-};
 class hclGatherAllVerticesOperator : public hclOperator {
 protected:
   hkArray<short> m_vertexInputFromVertexOutput;

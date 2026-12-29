@@ -9,32 +9,19 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/SubgraphIdentifier.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x1416aca50
 namespace ns_AnimationStanceDataHelperSingleton_AddStanceDataForSubgraph {
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-struct BSAutoLockWriteLockPolicy {
-    static void Lock(T& lock) { lock.LockForWrite(); }
-    static void Unlock(T& lock) { lock.UnlockWrite(); }
-};
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& arCRC, unsigned __int64 aData, unsigned int auiStart);
 }
 
-// src: PC_PDB_2019 (class name)
-struct SubgraphIdentifier {
-    uint64_t ulIdentifier;  // +0x0
-};
 
 class IAnimationStanceData;
 
@@ -62,12 +49,6 @@ struct BSTScatterTableDefaultHashPolicy {
     }
 };
 
-template <class K, class V, class Storage>
-struct BSTScatterTableEntry {
-    K key;
-    V value;
-    BSTScatterTableEntry* pNext;
-};
 
 template <class K, class V, class Storage, class Hash, class Alloc, unsigned int N>
 struct BSTScatterTableTraits {
@@ -146,14 +127,7 @@ public:
     BSTScatterTableKernel<Traits> kTable;
 };
 
-struct BSTSingletonSDMOpStaticBuffer {
-};
 
-template <class T, class Op>
-class BSTSingletonSDM {
-public:
-    char unk00;
-};
 
 // src: PC_PDB_2019 (class name)
 class AnimationStanceDataHelperSingleton

@@ -1,10 +1,10 @@
 // Functions of gamebryo/corelibs/nicollision/NiSegment in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "shared/Point3.h"
 
 // @f4 0x141c07660
 namespace ns_NiSegment_GetPoint {
-struct Point3 { float x,y,z; };
 struct Segment { Point3 origin,direction; Point3 NiSegment_GetPoint(float distance); };
 // Evaluates origin plus a scaled direction.
 Point3 Segment::NiSegment_GetPoint(float distance) {

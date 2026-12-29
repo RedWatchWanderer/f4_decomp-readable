@@ -15,6 +15,11 @@
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "NiObjectNET.h"
+#include "shared/NiTNewInterface.h"
+#include "shared/NiBoundingVolume.h"
 
 // @f4 0x141bdc230
 namespace ns_NiCollisionTraversals_IFindIntersections_ctor {
@@ -127,18 +132,6 @@ namespace ns_NiCollisionTraversals_CheckForCollisionData {
 class NiCollisionObject;
 class NiNode;
 
-class NiAVObject {
-public:
-    virtual ~NiAVObject();
-    virtual void vfn_01();
-    virtual void vfn_02();
-    virtual void vfn_03();
-    virtual NiNode* IsNode();
-
-    uint8_t pad_08[0xF8];
-    NiCollisionObject* m_spCollisionObject;
-    uint8_t pad_108[0x18];
-};
 
 class NiNode : public NiAVObject {
 public:
@@ -904,38 +897,10 @@ class NiRTTI;
 class NiTimeController;
 class NiCollisionObject;
 class NiExtraDataContainer;
-template <class T> class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
-
-class NiObjectNET : public NiObject {
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* m_pExtraData;
-};
 
 
-class NiAVObject : public NiObjectNET {
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiPointer<NiCollisionObject> m_spCollisionObject;
-    uint64_t m_uFlags;
-    uint64_t m_userData;
-    float m_fFadeAmount;
-    uint8_t m_eMultType;
-    uint8_t m_cMeshLODFadingLevel;
-    uint8_t m_ucCurrentMeshLODLevel;
-    uint8_t m_ucPreviousMeshLODLevel;
-};
 
-template <class T> class NiTNewInterface;
+
 template <class T, class Allocator> class NiTArray {
 public:
     virtual ~NiTArray();
@@ -1101,20 +1066,9 @@ class NiAVObject;
 class NiNode;
 class NiCollisionObject;
 class NiTimeController;
-class NiBoundingVolume;
 class NiOBBRoot;
 class NiRTTI;
 
-// src: PC_PDB_2019 NiPointer<T> (T* m_pObject)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 NiTObjectArray<NiPointer<NiAVObject> > (NiTArray layout: m_pBase at +8, m_usSize at +18)
 // src: Gamebryo 2.6 CoreLibs/NiMain/NiTArray.h, CoreLibs/NiMain/NiTArray.inl:43,135
@@ -1133,16 +1087,6 @@ public:
     unsigned short m_usGrowBy;
 };
 
-// Virtual order from the game's NiObject vftable: GetRTTI at slot 2, the
-// IsNode overload group at slots 3-4 (const first in the table).
-// src: PC_PDB_2019 NiObject::IsNode 0x140037620 (returns 0) and NiNode::IsNode 0x14018b390 (returns this)
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;                        // 0x10
-    NiPointer<NiTimeController> m_spControllers;  // 0x18
-    void* pExtra;                                 // 0x20
-};
 
 // src: PC_PDB_2019 NiAVObject (0x120); m_spCollisionObject at 0x100
 // src: Gamebryo 2.6 CoreLibs/NiMain/NiAVObject.h:136,275, CoreLibs/NiMain/NiAVObject.inl:325-328
@@ -1497,7 +1441,6 @@ int FindCollisions(float fDeltaTime,Record& kRecord0,Record& kRecord1) {
 
 // @f4 0x141bdd5a0
 namespace ns_NiCollisionTraversals_FindCollisionsForRecord0 {
-class NiAVObject;
 
 struct NiPointer
 {
@@ -1581,7 +1524,6 @@ int NiCollisionTraversals::FindCollisionsForRecord0(NiNode* pkNode, float fDelta
 namespace ns_NiCollisionTraversals_FindCollisionsForRecord1 {
 // Gamebryo scene-graph and collision types used by the traversal helpers.
 // src: PDB 1.10.155
-struct NiAVObject;
 
 template <class T>
 struct NiPointer {
@@ -1675,16 +1617,6 @@ private:
 // NiSwitchNode::ms_RTTI (src: PDB 1.10.155), a static member the shared map does not name
 extern const NiRTTI NiSwitchNode_ms_RTTI;
 
-// src: PDB 1.10.155 (member)
-template <class Pointee>
-class NiPointer
-{
-public:
-    operator Pointee*() const { return m_pObject; }
-
-private:
-    Pointee* m_pObject;
-};
 
 // src: PDB 1.10.155 (virtual slots 0 to 4, members, GetCollisionObject): only the collision object is used here
 class NiAVObject
@@ -1898,16 +1830,6 @@ private:
 // NiSwitchNode::ms_RTTI (src: PDB 1.10.155), a static member the shared map does not name
 extern const NiRTTI NiSwitchNode_ms_RTTI;
 
-// src: PDB 1.10.155 (member)
-template <class Pointee>
-class NiPointer
-{
-public:
-    operator Pointee*() const { return m_pObject; }
-
-private:
-    Pointee* m_pObject;
-};
 
 // src: PDB 1.10.155 (virtual slots 0 to 4, members, GetCollisionObject): only the collision object is used here
 class NiAVObject
@@ -2367,16 +2289,6 @@ namespace ns_NiCollisionTraversals_Find_OBBvsABV {
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
 class NiCollisionData;
 
-// src: PDB 1.10.155 (member)
-template <class Pointee>
-class NiPointer
-{
-public:
-    operator Pointee*() const { return m_pObject; }
-
-private:
-    Pointee* m_pObject;
-};
 
 // src: PDB 1.10.155 (class): only its size is known here
 class NiCollisionObject
@@ -3360,30 +3272,8 @@ namespace ns_NiPick_Record_ctor {
 // src: PC_PDB_2019 0x141bdede0 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
 
-// src: PDB 1.10.155 (members, virtual slots 0 and 1, IncRefCount, DecRefCount); the decremented count in a named local
-// as CommonLibF4 NiRefObject.h spells it
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-    unsigned int m_uiRefCount;
-};
 
 
-// src: PDB 1.10.155 (base)
-class NiAVObject : public NiRefObject
-{
-};
 
 // src: PDB 1.10.155 (base)
 class NiNode : public NiRefObject

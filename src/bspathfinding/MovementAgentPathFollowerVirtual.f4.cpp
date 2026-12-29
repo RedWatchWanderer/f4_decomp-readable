@@ -6,6 +6,7 @@
 #include "shared/IMovementPathManagerAgent.h"
 #include "shared/IMovementPlannerAgent.h"
 #include "shared/IMovementQueryPathFollowing.h"
+#include "shared/MovementAgent.h"
 
 // @f4 0x142542f70
 namespace ns_MovementAgentPathFollowerVirtual_StopMoving {
@@ -65,12 +66,6 @@ public:
     T* pPtr;
 };
 
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-    void* pUnknown08;
-    void* pUnknown10;
-};
 
 class IMovementSetPathFollowing {
 public:

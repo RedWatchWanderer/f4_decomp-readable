@@ -27,6 +27,20 @@
 #include "shared/OwnedRef.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
+#include "NiPointer.h"
+#include "MemoryManager.h"
+#include "shared/BGSProcedureParamInfo.h"
+#include "shared/BGSPackageDataList.h"
+#include "BSTArray_inst.h"
+#include "BSTEventSource.h"
+#include "shared/BSStringT.h"
+#include "shared/IProcedureTreeExecState.h"
+#include "shared/ReferenceHandle.h"
+#include "shared/IBSTCreator.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/BSPathingStreamRead.h"
+#include "AITimeStamp.h"
+#include "shared/Form.h"
 
 // @f4 0x14070ecc0
 namespace ns_BGSProcedureUseWeapon_lambda_3763db3e_ctor {
@@ -193,7 +207,6 @@ extern "C" void BGSProcedureUseWeapon_Process(void* self, void* arg)
 // @f4 0x14070f1d0
 namespace ns_BGSProcedureUseWeapon_InitSDM {
 class BGSProcedureUseWeapon; // src: RTTI
-class IProcedure;            // src: RTTI
 
 class BSFixedString // src: RTTI
 {
@@ -298,7 +311,6 @@ namespace ns_BGSProcedureUseWeapon_ProcessLow {
 // and template arguments of the stand-in types; template parameter names (T0, TSecond, ...) and the typedef names are
 // ours; bytes no member names are gaps named by their offset)
 
-class BGSPackageDataList;
 class BGSListForm;
 class BGSProcessContext;
 class TESObjectCELL;
@@ -320,9 +332,6 @@ class TESFile;
 class TESForm;
 class WeaponFiredEvent;
 enum BSEventNotifyControl;
-template <class T0, class TSecond> class BSTArray;
-template <class T0> class BSTEventSource;
-template <class T0, int I1, template <class, class> class T2> class BSStringT;
 template <class T0, class TPolicy> class DynamicMemoryManagementPol;
 template <class T0> struct BSTSmartPointerIntrusiveRefCount;
 class PathingRequest;
@@ -590,15 +599,6 @@ public:
     virtual void InitLoadGame(BGSLoadFormBuffer*);
 };
 
-// src: PDB 1.10.155 (class template BGSTypedItem: base, the static TypeName, virtual slot 5 override, the size, 0x8)
-template <class T0, class TSecond>
-class BGSTypedItem : public TSecond
-{
-public:
-    virtual const BSFixedString& QType() const;
-
-    static BSFixedString TypeName;
-};
 
 // the travel exec state's type name (BGSTypedItem<BGSProcedureTravelExecState, IProcedureTreeExecState>::TypeName, src: PDB 1.10.155), read through its placeholder
 extern BSFixedString BGSTypedItem_TypeName_BGSProcedureTravelExecState;
@@ -876,20 +876,7 @@ void BGSProcedureUseWeapon::ProcessLow(BGSProcessContext& arContext) const
 namespace ns_BGSProcedureUseWeaponExecState_ctor {
 class WeaponFiredEvent;
 
-// src: RTTI (vtable ??_7?$BSTEventSink@VWeaponFiredEvent@@@@6B@)
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink() throw() {}
-    virtual int ProcessEvent(const Event* event, void* source) = 0;
-};
 
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState() throw() {}
-};
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
@@ -1131,9 +1118,6 @@ public:
 
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {};
 
-struct TESForm {
-  char formData[0x20];
-};
 extern void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer *, TESForm *, bool);
 extern void BGSSaveGameBuffer_SaveString(BGSSaveGameBuffer *, const char *, bool);
 struct TypeName;
@@ -1171,9 +1155,6 @@ struct ResolvedReference {
     if (old)
       old->handle.release();
   }
-};
-struct ReferenceHandle {
-  unsigned value;
 };
 extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const ReferenceHandle &, ObjectReference *&);
 class BGSProcedureUseWeaponExecState {
@@ -1280,15 +1261,6 @@ public:
 
 class TESObjectREFR;
 
-// src: symbol map (BSTArray<T, BSTArrayHeapAllocator>::SetSize)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    bool SetSize(uint32_t size);
-
-    T& operator[](uint32_t index) const { return static_cast<T*>(data)[index]; }
-};
 
 // src: symbol map (BGSLoadGameBuffer)
 class BGSLoadGameBuffer
@@ -1323,14 +1295,6 @@ class IPackageDataAIWorldLocationHandle : public IPackageDataAIWorldLocationHand
 {
 };
 
-// src: PC_PDB_2019 (BGSPackageDataList)
-class BGSPackageDataList
-{
-public:
-    IPackageData* GetByUID(uint8_t uid) const;
-
-    uint8_t pad00[0x18];
-};
 
 // src: PC_PDB_2019 (CustomActorPackageData)
 class CustomActorPackageData
@@ -1374,13 +1338,6 @@ public:
     virtual void LoadGame(BGSLoadFormBuffer* buffer);
 };
 
-// src: symbol map (IBSTCreator<IAIWorldLocation>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const;          // slot 1
-};
 
 // src: symbol map (BSTFactoryManager<BSFixedString, IBSTCreator<T>, 16, BSTSingletonImplicit>)
 template <class Key, class Creator, int N, template <class> class Singleton>
@@ -1441,14 +1398,6 @@ public:
 
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IAIWorldLocation>, 16, BSTSingletonImplicit> AIWorldLocationFactory;
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    volatile long m_refCount;   // 08
-};
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
@@ -1473,26 +1422,6 @@ struct BSTSmartPointer
     T* m_pointer;
 };
 
-// src: RTTI (BSPathingStreamRead)
-class BSPathingStreamRead
-{
-public:
-    virtual void vf00();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void vf0a();
-    virtual void vf0b();
-    virtual void vf0c();
-    // src: reasoned name (slot 13, reads a pathing request smart pointer)
-    virtual void ReadRequest(BSTSmartPointer<BSPathingRequest>& request);
-};
 
 // src: symbol map (PathingStreamLoadGame); constructor and destructor are out of line
 struct PathingStreamLoadGame
@@ -1506,13 +1435,6 @@ struct PathingStreamLoadGame
     BGSLoadGameBuffer* m_buffer;    // 08
 };
 
-// src: PC_PDB_2019 (AITimeStamp)
-struct AITimeStamp
-{
-    void LoadGame(BGSLoadGameBuffer* buffer);
-
-    float m_time;
-};
 
 // src: PC_PDB_2019 (IProcedureTreeExecState)
 class IProcedureTreeExecState
@@ -2199,14 +2121,6 @@ int BGSProcedureUseWeapon_lambda_6ced74c9_operator_call(void* apArg1)
 
 // @f4 0x140712bc0
 namespace ns_BGSProcedureUseWeapon_lambda_447064fa_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -2637,10 +2551,8 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_BGS
 // @f4 0x140713190
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureUseWeapon {
 class BGSProcedureUseWeapon;
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class IProcedure;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
 template <class T>
@@ -3140,65 +3052,6 @@ EquippedItem& EquippedItem::operator=(const EquippedItem& rhs)
 // @f4 0x140713620
 namespace ns_EquippedWeapon_operator_assign {
 
-// The engine's counted pointer: a private stand-in. It releases its object through its own Release member.
-// src: PDB 1.10.155 (class name, member names, Acquire, Release and their parameter name)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(NULL) {}
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject)
-    {
-        if (m_pObject)
-        {
-            m_pObject->IncRefCount();
-        }
-    }
-    ~NiPointer() { Release(m_pObject); }
-
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-        {
-            apObject->IncRefCount();
-        }
-        return apObject;
-    }
-    void Release(T* apObject)
-    {
-        if (apObject)
-        {
-            apObject->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(const NiPointer& rhs)
-    {
-        if (m_pObject != rhs.m_pObject)
-        {
-            T* pOld = m_pObject;
-            m_pObject = Acquire(rhs.m_pObject);
-            Release(pOld);
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOld);
-        }
-        return *this;
-    }
-
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class EquippedItemData;
 
@@ -3353,8 +3206,6 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureUseWeaponExecState(Polymorph
 
 // @f4 0x140713810
 namespace ns_BSTDerivedCreator_BGSProcedureUseWeapon_IProcedure_scalar_deleting_dtor {
-class IProcedure;
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
@@ -3555,20 +3406,6 @@ uint32_t BSTTupleNiPointerBGSAttackDataFloatArrayScrap::AddUninitialized()
 // @f4 0x140713a60
 namespace ns_BSTArray_Clear_BGSAttackData {
 
-// A counted reference to an object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 // src: PC_PDB_2019 (class name)
 class BGSAttackData : public NiRefObject
@@ -3583,16 +3420,6 @@ struct BSTTuple
     T2 second;
 };
 
-// The block of a BSTArray taken from a thread's scrap heap.  src: PC_PDB_2019 (class name)
-class BSScrapArrayAllocator
-{
-public:
-    void Deallocate();
-
-    uint64_t unk00;
-    void* data;
-    uint32_t capacity;
-};
 
 // The engine's dynamic array: the allocator's block followed by the element count.  src: PC_PDB_2019 (class name)
 template <class T, class Allocator>
@@ -3644,16 +3471,6 @@ namespace ns_BSTArray_DestructItems_BGSAttackData {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
 
-template <class T> class NiPointer {
-public:
-    ~NiPointer() {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-
-private:
-    T* ptr;
-};
 
 class BGSAttackData : public NiRefObject {};
 template <class First, class Second> struct BSTTuple {
@@ -3875,12 +3692,6 @@ void BSTArray_MoveItems_NiPointer(char* apThis, uint32_t auiDest, uint32_t auiSo
 
 // @f4 0x140713d70
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureUseWeaponParamTypes {
-struct BGSProcedureParamInfo
-{
-    const char* name;    // 0x00
-    uint64_t unk08;
-    uint64_t unk10;
-};
 
 extern const BGSProcedureParamInfo kProcedureUseWeaponParamTypes_2[];
 
@@ -4002,16 +3813,6 @@ namespace ns_BSTArray_RemoveFast_BGSAttackData {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
 
-template <class T> class NiPointer {
-public:
-    ~NiPointer() {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-
-private:
-    T* ptr;
-};
 
 class BGSAttackData : public NiRefObject {};
 template <class First, class Second> struct BSTTuple {

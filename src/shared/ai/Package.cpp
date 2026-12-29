@@ -15,6 +15,10 @@
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/TESPackageData.h"
+#include "TESObjectREFR.h"
+#include "shared/Form.h"
+#include "shared/HandleManager.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140717500
 namespace ns_Package_lambda_3917b636_operator_call {
@@ -141,16 +145,8 @@ struct FormTypeScope
     uint32_t m_saved;
 };
 
-class TESObjectREFR;
 class TESObjectCELL;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // src: symbol map (PTYPE)
 enum PTYPE
@@ -877,13 +873,6 @@ PackageLocation* TESPackage::GetPackageSecondLocation()
 
 // @f4 0x140717f60
 namespace ns_TESPackage_GetPackageSearchLocation {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // src: PC_PDB_2019 (PACKAGE_DATA)
 struct PACKAGE_DATA
@@ -910,7 +899,6 @@ public:
     PACK_LOC_TYPE GetLocType() const;
 };
 
-class TESPackageData;
 
 class TESPackage : public TESForm
 {
@@ -965,14 +953,6 @@ struct PACKAGE_DATA
     uint16_t packageSpecificFlags;    // A
 };
 
-// src: RTTI (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned char unknown008[0x18];
-};
 
 // src: RTTI (TESDialoguePackageData; TESPackageData first); fields are named by their offset
 class TESDialoguePackageData : public TESPackageData
@@ -1065,14 +1045,6 @@ struct PACKAGE_DATA
     uint16_t packageSpecificFlags;    // A
 };
 
-// src: RTTI (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned char unknown008[0x18];
-};
 
 // src: RTTI (TESDialoguePackageData; TESPackageData first); fields are named by their offset
 class TESDialoguePackageData : public TESPackageData
@@ -1411,13 +1383,6 @@ __forceinline MemoryManager& GetMemoryManager()
 // src: symbol map (AllocateDefaultAlignedBytes)
 void* AllocateDefaultAlignedBytes(size_t size);
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // src: PC_PDB_2019 (PACKAGE_DATA)
 struct PACKAGE_DATA
@@ -1790,13 +1755,6 @@ __forceinline MemoryManager& GetMemoryManager()
 // src: symbol map (AllocateDefaultAlignedBytes)
 void* AllocateDefaultAlignedBytes(size_t size);
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // src: PC_PDB_2019 (PACKAGE_DATA)
 struct PACKAGE_DATA
@@ -1870,13 +1828,6 @@ __forceinline MemoryManager& GetMemoryManager()
 // src: symbol map (AllocateDefaultAlignedBytes)
 void* AllocateDefaultAlignedBytes(size_t size);
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // src: PC_PDB_2019 (PACKAGE_DATA)
 struct PACKAGE_DATA
@@ -1953,13 +1904,6 @@ __forceinline MemoryManager& GetMemoryManager()
 // src: symbol map (AllocateDefaultAlignedBytes)
 void* AllocateDefaultAlignedBytes(size_t size);
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // src: PC_PDB_2019 (PACKAGE_DATA)
 struct PACKAGE_DATA
@@ -2277,16 +2221,6 @@ void* AllocateDefaultAlignedBytes(size_t size);
 // src: reasoned name (thread flag read by InitializeData)
 extern __declspec(thread) bool TESDataHandler_bSaveLoad;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x10 - 0x08];
-    uint32_t iFormFlags;        // 10
-    uint32_t iFormID;           // 14
-    uint8_t pad18[0x20 - 0x18];
-};
 
 // src: symbol map (TESDataHandler)
 class TESDataHandler
@@ -2513,7 +2447,6 @@ class TESCombatStyle : public TESForm
 {
 };
 
-class TESObjectREFR;
 
 // src: PC_PDB_2019 (PackageLocation)
 class PackageLocation
@@ -2776,13 +2709,6 @@ __forceinline MemoryManager& GetMemoryManager()
 // src: symbol map (AllocateDefaultAlignedBytes)
 void* AllocateDefaultAlignedBytes(size_t size);
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // src: PC_PDB_2019 (PACKAGE_DATA)
 struct PACKAGE_DATA
@@ -2926,17 +2852,8 @@ struct PACKAGE_DATA
     uint16_t packageSpecificFlags;    // A
 };
 
-// src: RTTI (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned char unknown008[0x18];
-};
 
 // src: RTTI (TESPackageData)
-class TESPackageData;
 
 // src: RTTI (TESPackage), members after CommonLibF4 TESPackages.h
 class TESPackage : public TESForm
@@ -2994,22 +2911,6 @@ public:
 
 class TESFile;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void vf01(); virtual void vf02(); virtual void vf03(); virtual void vf04(); virtual void vf05();
-    virtual void vf06(); virtual void vf07(); virtual void vf08(); virtual void vf09(); virtual void vf0a();
-    virtual void vf0b(); virtual void vf0c();
-    // src: reasoned name (slot 13, sets change flags)
-    virtual void AddChange(uint32_t aiChangeFlags);
-    // src: reasoned name (slot 14, clears change flags)
-    virtual void RemoveChange(uint32_t aiChangeFlags);
-
-    uint8_t pad08[0x14 - 0x08];
-    uint32_t iFormID;           // 14
-    uint8_t pad18[0x20 - 0x18];
-};
 
 class BGSKeyword;
 
@@ -3033,7 +2934,6 @@ public:
     T* m_pObject;
 };
 
-class HandleManager;
 
 // src: symbol map (BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>)
 template <class T, class Manager>
@@ -3140,28 +3040,9 @@ public:
 
 class TESFile;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void vf01(); virtual void vf02(); virtual void vf03(); virtual void vf04(); virtual void vf05();
-    virtual void vf06(); virtual void vf07(); virtual void vf08(); virtual void vf09(); virtual void vf0a();
-    virtual void vf0b(); virtual void vf0c();
-    // src: reasoned name (slot 13, sets change flags)
-    virtual void AddChange(uint32_t aiChangeFlags);
-    // src: reasoned name (slot 14, clears change flags)
-    virtual void RemoveChange(uint32_t aiChangeFlags);
-
-    uint8_t pad08[0x14 - 0x08];
-    uint32_t iFormID;           // 14
-    uint8_t pad18[0x1a - 0x18];
-    uint8_t cFormType;          // 1a
-    uint8_t pad1b[0x20 - 0x1b];
-};
 
 class BGSKeyword;
 class TESPackage;
-class TESForm;
 
 // src: PC_PDB_2019 (TESObjectCELL)
 class TESObjectCELL;
@@ -3317,7 +3198,6 @@ TESObjectCELL* TESPackage::GetLocationCell(Actor* apActor)
 
 // @f4 0x14071a5e0
 namespace ns_TESPackage_GetLocationCoord {
-class HandleManager;
 class BGSKeyword;
 class BGSLocation;
 class DoorTeleportData;
@@ -3340,27 +3220,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (adds one reference, as IncRefCount does on the engine's other counted classes)
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes, the members of TESPackage start at 20)
 // src: modding-community layout (the members)
@@ -3831,7 +3690,6 @@ unsigned int TESPackage_GetLocationBoundingRadius(Object* apThis)
 
 // @f4 0x14071b0e0
 namespace ns_TESPackage_GetSecondLocationCoord {
-class HandleManager;
 class BGSKeyword;
 class BGSLocation;
 class TESPackage;
@@ -3853,24 +3711,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes, the members of TESPackage start at 20)
 // src: modding-community layout (the members)
@@ -4327,24 +4167,6 @@ public:
 
 class TESFile;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void vf01(); virtual void vf02(); virtual void vf03(); virtual void vf04(); virtual void vf05();
-    virtual void vf06(); virtual void vf07(); virtual void vf08(); virtual void vf09(); virtual void vf0a();
-    virtual void vf0b(); virtual void vf0c();
-    // src: reasoned name (slot 13, sets change flags)
-    virtual void AddChange(uint32_t aiChangeFlags);
-    // src: reasoned name (slot 14, clears change flags)
-    virtual void RemoveChange(uint32_t aiChangeFlags);
-
-    uint8_t pad08[0x14 - 0x08];
-    uint32_t iFormID;           // 14
-    uint8_t pad18[0x1a - 0x18];
-    uint8_t cFormType;          // 1a
-    uint8_t pad1b[0x20 - 0x1b];
-};
 
 class BGSKeyword;
 class TESPackage;
@@ -5094,14 +4916,6 @@ struct PACKAGE_DATA
     uint16_t packageSpecificFlags;    // A
 };
 
-// src: RTTI (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned char unknown008[0x18];
-};
 
 // src: RTTI (TESEscortPackageData)
 class TESEscortPackageData : public TESPackageData
@@ -5711,13 +5525,6 @@ public:
     PACK_SCHED_DATA SchedData;  // 00
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 class TESPackage : public TESForm
 {
@@ -5791,15 +5598,6 @@ bool TESPackage::IsitDayofTheWeek(bool bTestPreviousDay)
 
 // @f4 0x14071d990
 namespace ns_TESPackage_SaveGame {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x14 - 0x08];
-    uint32_t iFormID;   // 14
-    uint8_t pad18[0x20 - 0x18];
-};
 
 // src: PC_PDB_2019 (TESDataHandler)
 class TESDataHandler
@@ -5949,15 +5747,6 @@ __forceinline MemoryManager& GetMemoryManager()
 }
 
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x14 - 0x08];
-    uint32_t iFormID;   // 14
-    uint8_t pad18[0x20 - 0x18];
-};
 
 // src: PC_PDB_2019 (TESDataHandler)
 class TESDataHandler
@@ -6159,24 +5948,6 @@ public:
 
 class TESFile;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void vf01(); virtual void vf02(); virtual void vf03(); virtual void vf04(); virtual void vf05();
-    virtual void vf06(); virtual void vf07(); virtual void vf08(); virtual void vf09(); virtual void vf0a();
-    virtual void vf0b(); virtual void vf0c();
-    // src: reasoned name (slot 13, sets change flags)
-    virtual void AddChange(uint32_t aiChangeFlags);
-    // src: reasoned name (slot 14, clears change flags)
-    virtual void RemoveChange(uint32_t aiChangeFlags);
-
-    uint8_t pad08[0x14 - 0x08];
-    uint32_t iFormID;           // 14
-    uint8_t pad18[0x1a - 0x18];
-    uint8_t cFormType;          // 1a
-    uint8_t pad1b[0x20 - 0x1b];
-};
 
 class BGSKeyword;
 class TESPackage;
@@ -7321,14 +7092,6 @@ int Package_lambda_a86ae0e6_operator_call(void* apArg1)
 
 // @f4 0x14071f0f0
 namespace ns_Package_lambda_f61600cd_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 

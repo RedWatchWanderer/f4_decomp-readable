@@ -25,6 +25,11 @@
 #include "shared/PointerBlockPool.h"
 #include "shared/PoolBlock.h"
 #include "shared/QueueNode.h"
+#include "BSTEventSource.h"
+#include "shared/PipboyDataGroup.h"
+#include "shared/PipboyValue.h"
+#include "shared/BSIntToType.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140c35000
 namespace ns_PipboyQuestData_lambda_3917b636_operator_call {
@@ -238,16 +243,10 @@ namespace TESQuestEvent {
 struct Event;
 }
 enum BSEventNotifyControl { Continue };
-template <class T> class BSTEventSource;
 template <class T> class BSTEventSink {
 public:
   virtual ~BSTEventSink();
   virtual BSEventNotifyControl ProcessEvent(const T &, BSTEventSource<T> *) = 0;
-};
-class PipboyDataGroup {
-public:
-  virtual ~PipboyDataGroup();
-  unsigned char groupData[0x90];
 };
 class PipboyObject;
 class PipboyArray;
@@ -430,16 +429,6 @@ struct BSTTuple {
     }
 };
 
-class PipboyValue {
-public:
-    virtual ~PipboyValue();
-
-private:
-    unsigned int uiId;
-    bool dirtyToGame;
-    bool dirtyToCompanion;
-    PipboyValue* parent;
-};
 
 class PipboyMemberMap {
     struct MemberEntry {
@@ -1319,10 +1308,6 @@ uint32_t BSCRC32_CRC_BSTTuple_TESQuest_unsigned_int64(Object* object, uint32_t v
 
 // @f4 0x140c38790
 namespace ns_BSCRC32_CRC_BSTTuple_TESQuest_unsigned_int64_BSIntToType_16 {
-// src: modding community (Buffout 4 PDB)
-template <uint32_t N>
-struct BSIntToType {
-};
 
 // BSTTuple<TESQuest*,unsigned___int64> (stand-in)
 struct BSTTupleTESQuestUInt64;
@@ -2497,8 +2482,6 @@ void GenerateCRC(unsigned int& aCRC, const void* __restrict apData, unsigned int
 class TESQuest;
 class BGSInstancedQuestObjective;
 
-template <class T, class Allocator>
-class BSTArray;
 
 template <class T1, class T2>
 struct BSTTuple {

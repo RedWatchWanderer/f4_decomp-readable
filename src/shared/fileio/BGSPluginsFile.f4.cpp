@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include <stdio.h>
 #include <new>
+#include "shared/FixedLengthMemoryManagementPol.h"
 
 // @f4 0x140046610
 namespace ns_PluginsFile_CollectFiles {
@@ -19,7 +20,6 @@ private:
     BSStringPool::Entry* pData;
 };
 
-class FixedLengthMemoryManagementPol;
 
 template <class T, int N, class Policy>
 class BSStringT {

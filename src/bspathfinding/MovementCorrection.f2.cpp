@@ -11,6 +11,7 @@
 #include "Setting.h"
 #include <math.h>
 #include <xmmintrin.h>
+#include "BSPathingLocation.h"
 
 // @f4 0x142537360
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -63,7 +64,6 @@ inline AlignedPoint Transform(const NiTransform& t, const NiPoint3& kPoint)
     return kResult;
 }
 
-class BSPathingLocation;
 
 // src: PC_PDB_2019 (bspathfinding/imovementstate.h; slot names as in the verified 0x1425528f0)
 struct IMovementState : public IMovementInterface

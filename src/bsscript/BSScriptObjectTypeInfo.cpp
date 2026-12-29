@@ -26,6 +26,7 @@
 #include "shared/ScatterTable.h"
 #include "shared/SortedRange.h"
 #include "shared/TableEntry.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1426f3140
 namespace ns_BSScript_ObjectTypeInfo_dtor {
@@ -115,13 +116,6 @@ namespace BSStringPool {
 class Entry;
 }
 
-class BSFixedString {
-public:
-    const char* QString() const;
-
-private:
-    BSStringPool::Entry* entry;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -133,9 +127,6 @@ class BSTSmartPointer {
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
 
-struct BSIntrusiveRefCounted {
-    mutable volatile uint32_t refCount;
-};
 
 namespace BSScript {
 class TypeInfo {
@@ -256,11 +247,6 @@ uint32_t BSScript_ObjectTypeInfo_GetUserFlagValue(Object* apArg1, void* apArg2, 
 namespace ns_BSScript_ObjectTypeInfo_HasVariable {
 // src: PC_PDB_2019 0x1426f32b0
 
-class BSFixedString {
-public:
-    void* pData;
-    char const* QString() const;
-};
 
 namespace BSScript {
     class ObjectTypeInfo {
@@ -460,13 +446,6 @@ namespace BSStringPool {
 class Entry;
 }
 
-class BSFixedString {
-public:
-    const char* QString() const;
-
-private:
-    BSStringPool::Entry* entry;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -478,9 +457,6 @@ class BSTSmartPointer {
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
 
-struct BSIntrusiveRefCounted {
-    mutable volatile uint32_t refCount;
-};
 
 namespace BSScript {
 class TypeInfo {
@@ -655,17 +631,7 @@ enum LinkValidState
     kLinkedValid = 3
 };
 
-// Reference count of an object several owners may share.  src: PDB 1.10.155
-struct BSIntrusiveRefCounted
-{
-    uint32_t uiRefCount;  // 0x00
-};
 
-// A counted string handle.  src: PDB 1.10.155
-struct BSFixedString
-{
-    const char* pStr;  // 0x00
-};
 
 // Refcount policy of a smart pointer that counts through the object.  src: PDB 1.10.155
 struct BSTSmartPointerIntrusiveRefCount
@@ -680,11 +646,6 @@ public:
     T* pPtr;  // 0x00
 };
 
-// A dynamic array: the allocator's block, and the element count.  src: PDB 1.10.155
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 namespace BSScript
 {
@@ -805,11 +766,6 @@ namespace ns_BSScript_ObjectTypeInfo_HasProperty {
 // src: PC_PDB_2019 0x1426f38d0
 struct PropertyInfoX;
 void* BSScript_ObjectTypeInfo_BinarySearch_PropertyInfo(const void* self, void* base, unsigned int count, const char* name);
-class BSFixedString {
-public:
-    const char* QString() const;
-    void* pData;
-};
 namespace BSScript {
 class IComplexType { public: virtual ~IComplexType(); int pad; };
 class ObjectTypeInfo : public IComplexType {
@@ -886,11 +842,6 @@ Result_BSScript_ObjectTypeInfo_GetProperty* Grid_BSScript_ObjectTypeInfo_GetProp
 namespace ns_BSScript_ObjectTypeInfo_PropertyHasUserFlag {
 // src: PC_PDB_2019 0x1426f3a40
 
-class BSFixedString {
-public:
-    const char* QString() const;
-    void* pData;
-};
 
 namespace BSScript {
 
@@ -1113,11 +1064,6 @@ bool ObjectTypeInfo::GetStaticFunction(const BSFixedString& name,FunctionPointer
 namespace ns_BSScript_ObjectTypeInfo_StaticFunctionHasUserFlag {
 // src: PC_PDB_2019 0x1426f3d70
 
-class BSFixedString {
-public:
-    const char* QString() const;
-    void* pData;
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -1698,9 +1644,6 @@ void BSScript_ObjectTypeInfo_GetVariableHash(ChainNode* self, void* target, bool
 namespace ns_BSScript_ObjectTypeInfo_GetVariableNameArray {
 // src: PC_PDB_2019 0x1426f43a0
 
-class BSFixedString {
-    const void* entry;
-};
 
 class BSScrapArrayAllocator {
 public:
@@ -2409,7 +2352,6 @@ NamedEntry* NameIndex::BSScript_ObjectTypeInfo_BinarySearch_NamedStateInfo(Named
 
 // @f4 0x1426f83d0
 namespace ns_BSScript_ObjectTypeInfo_BinarySearch_PropertyInfo {
-struct BSFixedString { void* p; };
 const char* BSFixedString_QString(const BSFixedString*);
 struct Entry { BSFixedString name; char pad[0x40]; };
 struct Finder {

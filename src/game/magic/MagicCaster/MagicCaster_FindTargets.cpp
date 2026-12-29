@@ -27,12 +27,16 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <DirectXMath.h>
+#include "NiAVObject.h"
+#include "shared/HandleManager.h"
+#include "shared/MagicItemTraversalFunctor.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSTArrayIterator.h"
 class TESBoundObject;
 class TESObjectCELL;
 class AlchemyItem;
 class MagicTarget;
 class Actor;
-class NiAVObject;
 class Projectile;
 class EffectItem;
 namespace BSContainer
@@ -45,7 +49,6 @@ namespace BSContainer
 }
 class MagicItem;
 class BGSProjectile;
-class HandleManager;
 template<> class BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> > : public BSUntypedPointerHandle<21,5>
 {
 public:
@@ -660,12 +663,6 @@ namespace EffectArchetypes
   enum ArchetypeID {};
   ENUM_FORM_ID GetAssociatedFormType(ArchetypeID aeArchetype);
 }
-class MagicItemTraversalFunctor
-{
-public:
-  virtual ~MagicItemTraversalFunctor() {}
-  virtual int operator()(EffectItem* apEffect) = 0;
-};
 template<class T> class HeapArray : public BSTArray<T, BSTArrayHeapAllocator>
 {
 public:
@@ -830,31 +827,6 @@ public:
   float fExplosionArea;
   unsigned int pad044;
   bool bLargeActor;
-};
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-  BSTArrayConstIterator() : pCurrent(0) {}
-  BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-  BSTArrayConstIterator(const BSTArrayConstIterator& arRhs) : pCurrent(arRhs.pCurrent) {}
-  ~BSTArrayConstIterator() {}
-  const BSTArrayConstIterator& operator=(const BSTArrayConstIterator& arRhs) { pCurrent = arRhs.pCurrent; return *this; }
-  bool operator!=(const BSTArrayConstIterator& arRhs) const { return pCurrent != arRhs.pCurrent; }
-  const T& operator*() const { return *pCurrent; }
-  BSTArrayConstIterator& operator++() { ++pCurrent; return *this; }
-  const T* pCurrent;
-};
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-public:
-  BSTArrayIterator() : BSTArrayConstIterator<T>() {}
-  BSTArrayIterator(T* apCurrent) : BSTArrayConstIterator<T>(apCurrent) {}
-  BSTArrayIterator(const BSTArrayIterator& arRhs) : BSTArrayConstIterator<T>(arRhs) {}
-  ~BSTArrayIterator() {}
-  T& operator*() const { return *const_cast<T*>(this->pCurrent); }
-  BSTArrayIterator& operator++() { ++this->pCurrent; return *this; }
 };
 template<class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {

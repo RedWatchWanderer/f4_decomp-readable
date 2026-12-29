@@ -1,12 +1,14 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #include "hkPlanarPrelude.h"
+#include "shared/hknpBodyIdDiscriminant.h"
+#include "shared/hknpMaterialIdDiscriminant.h"
+#include "shared/hknpCollisionQueryContext.h"
 
 // Havok 2014.1 compressed mesh shape AABB query (hknpCompressedMeshShape.cpp): every primitive of a section whose
 // box overlaps the query AABB is reported, after the shape key mask and the collision filter, either as a key in an
 // hkArray or as a full hit to a collector.
 
-struct hknpBodyIdDiscriminant;
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
 
 class hknpBody
@@ -17,7 +19,6 @@ class hknpBody
 		hknpBodyId m_id;
 };
 
-struct hknpMaterialIdDiscriminant;
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
 typedef hkUint32 hknpShapeKey;
 
@@ -121,14 +122,6 @@ class hknpShapeTagCodec : public hkReferencedObject
 class hknpCollisionQueryDispatcherBase;
 class hknpTriangleShape;
 
-struct hknpCollisionQueryContext
-{
-	const hknpCollisionQueryDispatcherBase* m_dispatcher;
-	const hknpShapeTagCodec* m_shapeTagCodec;
-	hknpTriangleShape* m_queryTriangle;
-	hknpTriangleShape* m_targetTriangle;
-	unsigned int m_externallyAllocatedTriangles;
-};
 
 struct hknpCollisionQuery
 {

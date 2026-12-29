@@ -22,10 +22,17 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/BSTScatterTableTraits.h"
 #include "shared/BSTSetKeyValuePolicy.h"
+#include "shared/HandleManager.h"
+#include "BSFixedString.h"
+#include "shared/CombatBehaviorStack.h"
+#include "shared/CombatTarget.h"
+#include "shared/CombatMember.h"
+#include "shared/CombatPtr.h"
+#include "shared/HandlePolicy.h"
+#include "shared/CombatBlackboardKey.h"
 
 // @f4 0x140ffb880
 namespace ns_CombatAreaShape_SetupPathingRequest {
-class HandleManager;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -285,16 +292,6 @@ void CombatAreaShape::SetupPathingRequest(CombatPathingRequest* apRequest) const
 namespace ns_CombatAreaShape_SetShape {
 class HandleManager;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 // Only the members this function needs.
 class TESFile;
@@ -497,16 +494,10 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 {
 };
 
-class BSFixedString;
 class CombatDelegateBase;
 template <class T, int N> class BSTSmallArray;
 class CombatBehaviorTree;
 
-class AITimer
-{
-public:
-    float fStartTime, fDuration;  // names inferred
-};
 
 class CombatEventSource
 {
@@ -613,16 +604,6 @@ void CombatAreaShape::SetShape(const CombatMathUtilities::GenericShape& arShape)
 namespace ns_CombatAreaShape_SetShapeLocation {
 class HandleManager;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 // Only the members this function needs.
 class TESFile;
@@ -826,16 +807,10 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 {
 };
 
-class BSFixedString;
 class CombatDelegateBase;
 template <class T, int N> class BSTSmallArray;
 class CombatBehaviorTree;
 
-class AITimer
-{
-public:
-    float fStartTime, fDuration;  // names inferred
-};
 
 class CombatEventSource
 {
@@ -977,7 +952,6 @@ public:
     unsigned int value;
 };
 template<class T,class Base=BSUntypedPointerHandle<21,5> > class BSPointerHandle;
-class HandleManager;
 template<class T,class Manager> class BSPointerHandleManagerInterface {
 public:
     static BSPointerHandle<T> CreateHandle(T*);
@@ -1050,11 +1024,6 @@ struct BlackboardReadGuard {
       lock->UnlockRead();
   }
 };
-struct CombatBehaviorStack {
-  unsigned char *pBuffer;
-  unsigned uiBufferSize;
-  unsigned uiSize;
-};
 
 class CombatBlackboard {
 public:
@@ -1063,8 +1032,6 @@ public:
   BSReadWriteLock Lock;
 };
 
-class CombatTarget;
-class CombatMember;
 class CombatCluster;
 class CombatGroupDetectionListener;
 
@@ -1098,8 +1065,6 @@ public:
   GenericShape() : ucType(255) {}
 };
 } // namespace CombatMathUtilities
-class TESForm;
-class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 extern unsigned BSUntypedPointerHandle_21_5_hNull, hPlayer_2;
 extern float AITimer_fTimer;
@@ -1195,11 +1160,6 @@ extern unsigned CombatEventT_CombatHoldPositionAreaInvalidatedEvent_uiEventID, C
 // The lookup passes the key by address and forwards the returned set directly to the membership test.
 extern void *CombatBlackboard_Get_TESObjectREFR(const CombatBlackboard *board, void *key);
 extern bool BSTSetBase_GetIsElement_TESObjectREFR(void *set, const RefHandle &handle);
-class CombatPtr {
-public:
-  const void *pPointer;
-  unsigned uiOffset;
-};
 
 class CombatDelegateBase {
 public:
@@ -1266,7 +1226,6 @@ CombatAreaHoldPosition::CombatAreaHoldPosition(CombatController *apCombatControl
 
 // @f4 0x140ffceb0
 namespace ns_CombatAreaHoldPosition_Update {
-class HandleManager;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -1288,10 +1247,6 @@ public:
     Handle m_handle;
 };
 
-// src: PC_PDB_2019 (Actor: its TESObjectREFR base is at 0)
-class Actor : public TESObjectREFR
-{
-};
 
 // src: PC_PDB_2019 (NiPointer<Actor>)
 // Q14: this stand-in has no destructor; the reference it holds is dropped by BSScopedHandleRef below.
@@ -1517,7 +1472,6 @@ void CombatAreaHoldPosition::Update()
 
 // @f4 0x140ffd4e0
 namespace ns_CombatAreaHoldPosition_CheckActiveAreaValid {
-class HandleManager;
 
 class BSHandleRefObject : public NiRefObject
 {
@@ -1559,30 +1513,6 @@ class Actor : public TESObjectREFR, public BSHandleRefObject
 public:
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer(T* apObject = 0) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-	~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-	NiPointer& operator=(T* apObject)
-	{
-		if (m_pObject != apObject)
-		{
-			T* pOld = m_pObject;
-			if (apObject)
-				apObject->IncRefCount();
-			m_pObject = apObject;
-			if (pOld)
-				pOld->DecRefCount();
-		}
-		return *this;
-	}
-	operator T*() const { return m_pObject; }
-	T* operator->() const { return m_pObject; }
-
-	T* m_pObject;
-};
 
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
 class BSUntypedPointerHandle
@@ -1946,9 +1876,6 @@ struct HandleStorage {
   void *allocator;
   Entry *entries;
 };
-struct HandlePolicy {
-  void *policy;
-};
 struct HandleSet : HandlePolicy, HandleStorage {
   __forceinline void Insert(const ReferenceHandle &k) { Add(k); }
 };
@@ -2085,7 +2012,6 @@ protected:
   void InvalidateActiveArea();
 };
 extern void CombatGroup_NotifyMembers_CombatHoldPositionAreaInvalidatedEvent(const CombatGroup *, const CombatHoldPositionAreaInvalidatedEvent &, Actor *);
-template <class T> class CombatBlackboardKey;
 extern CombatBlackboardKey<HandleSet> CombatAreaInvalidatedAreaSetKey;
 // The blackboard takes the address of its set key and returns the handle set by reference.
 extern HandleSet &CombatBlackboard_GetData_TESObjectREFR(CombatBlackboard *, const CombatBlackboardKey<HandleSet> &);
@@ -2266,7 +2192,6 @@ class CombatAIFormulas {
 public:
   static float Interpolate(float, float, float);
 };
-template <class T> class CombatBlackboardKey;
 class CombatBlackboard {
 public:
   template <class T> T GetValue(const CombatBlackboardKey<T> &) const;
@@ -2403,10 +2328,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -2419,9 +2340,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -2477,9 +2395,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     return spSmartPointerOut.m_pObject != nullptr;
 }
 
-// src: RTTI (Actor)
-class Actor : public TESObjectREFR {
-};
 
 // What a container's visitor tells the loop after one item.  src: PC_PDB_2019 BSContainer::ForEachResult
 namespace BSContainer {
@@ -2533,7 +2448,6 @@ BSContainer::ForEachResult Unknown_Lambda::CombatArea_lambda_7ac1b119_operator_c
 
 // @f4 0x140ffe890
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_7ac1b119 {
-class HandleManager;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>

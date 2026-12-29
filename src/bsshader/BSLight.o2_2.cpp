@@ -8,6 +8,8 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include "shared/NiFrustum.h"
+#include "shared/NiColorA.h"
+#include "shared/BSShader.h"
 
 // @f4 0x14285c3c0
 namespace ns_BSLight_InsertUnusedFence {
@@ -378,7 +380,6 @@ struct NiBound {
         m_fRadius = radius;
     }
 };
-class NiColorA { public: float r, g, b, a; };
 class BSGeometry {
 public:
     virtual ~BSGeometry();
@@ -393,7 +394,6 @@ public:
     NiBound ModelBound;
     void SetModelBound(const NiBound& bound) { ModelBound.Set(bound.m_kCenter, bound.m_fRadius); }
 };
-class BSShader;
 class BSDFLightShader {
 public:
     char shaderState[0x120];

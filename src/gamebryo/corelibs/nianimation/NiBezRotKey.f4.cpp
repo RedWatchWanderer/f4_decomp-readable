@@ -115,7 +115,6 @@ NiAnimationKey* NiBezRotKey::CreateArray(unsigned int uiNumKeys) throw()
 
 // @f4 0x141c4ca10
 namespace ns_NiBezRotKey_Insert {
-class MemoryManager;
 class NiAnimationKey;
 
 extern unsigned MemoryManager_Instance_uiinitFence;

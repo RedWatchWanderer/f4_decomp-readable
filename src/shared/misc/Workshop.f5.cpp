@@ -8,6 +8,11 @@
 #include <intrin.h>
 #include <cstdint>
 #include "BSSpinLock.h"
+#include "BSExtraData.h"
+#include "NiAVObject.h"
+#include "shared/HandleManager.h"
+#include "BSPointerHandle.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140207eb0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -18,15 +23,11 @@ namespace ns_Workshop_FinishDestroyItem {
 
 class ActorValueInfo;
 class BGSKeyword;
-class BSExtraData;
 class BaseExtraList;
-class NiAVObject;
 class TESObjectCELL;
 class hknpBSWorld;
 class TESObjectREFR;
-class HandleManager;
 template <int I, int J> class BSUntypedPointerHandle;
-template <class T, class Handle> class BSPointerHandle;
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock *self);
 extern BSExtraData *BaseExtraList_GetExtraData(BaseExtraList const *self, unsigned char acType);
@@ -63,18 +64,6 @@ public:
 };
 class BGSKeyword : public TESForm {};
 
-class BSHandleRefObject {
-public:
-  virtual void v00();
-  virtual void DeleteThis();
-  unsigned m_uiRefCount;
-  char pad0c[4];
-  void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long *>(&m_uiRefCount)); }
-  void DecRefCount() {
-    if ((_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) & 0x3ff) == 0)
-      DeleteThis();
-  }
-};
 class IKeywordFormBase {
 public:
   virtual void v00();
@@ -280,7 +269,6 @@ public:
   BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefrHandle;
 
 template <class Handle> class BSPointerHandleManager {

@@ -1,5 +1,6 @@
 #include <new>
 #include <stddef.h>
+#include "BaseFormComponent.h"
 class SpellItem;
 class TESLevSpell;
 class TESShout;
@@ -30,7 +31,6 @@ inline void* operator new[](size_t size, SpellAllocation) {
     return spellMemory().MemoryManager_Allocate(size, 0, false);
 }
 
-class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 class TESSpellList : public BaseFormComponent {
 public:
     SpellListData* data;

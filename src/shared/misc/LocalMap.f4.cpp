@@ -12,10 +12,16 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "Setting.h"
+#include "MemoryManager.h"
+#include "NiPointer.h"
+#include "shared/NiFrustum.h"
+#include "shared/TESCameraState.h"
+#include "shared/NiColor.h"
+#include "shared/ImageSpaceEffectParam.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1401dc830
 namespace ns_LocalMapCamera_ctor {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
@@ -84,11 +90,6 @@ public:
     typedef void (*Attach)(NiNode *, NiCamera *, bool);
     (*reinterpret_cast<Attach **>(this))[58](this, camera, first);
   }
-};
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
 };
 extern const NiPoint3 NiPoint3_ZERO;
 class TESCamera;
@@ -165,30 +166,7 @@ LocalMapCamera::LocalMapCamera()
 
 // @f4 0x1401dcab0
 namespace ns_LocalMapCamera_dtor {
-// Gamebryo's reference-counted base: a vtable and a count.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long refCount;
-};
 
-// A counted pointer to a Gamebryo object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        T* held = object;
-        if (held) {
-            long count = _InterlockedDecrement(&held->refCount);
-            if (count == 0) {
-                held->DeleteThis();
-            }
-        }
-    }
-    T* object;
-};
 
 // An object counted by the engine's intrusive count at +0x10.  src: reasoned
 class RefCountedObject {
@@ -251,12 +229,6 @@ public:
     float m_fConstant;
     NiPlane();
 };
-class NiFrustum {
-public:
-    float m_fLeft, m_fRight, m_fTop, m_fBottom, m_fNear, m_fFar;
-    bool m_bOrtho;
-    NiFrustum(float,float,float,float,float,float,bool);
-};
 class NiFrustumPlanes {
 public:
     NiPlane m_akCullingPlanes[6];
@@ -314,7 +286,6 @@ public:
  virtual ~BSCullingProcess();
  void SetAccumulator(NiAccumulator*);
 };
-class TESCameraState;
 template<class T> struct MapSmartPointer {T* pObject;};
 class TESCamera {
 public:
@@ -333,14 +304,12 @@ public:
  float fZRotation;
  LocalMapCamera();virtual ~LocalMapCamera();
 };
-class NiColor { public:float r,g,b; };
 class NiColorA {
 public:
  float r,g,b,a;
  NiColorA(const NiColor& color,float alpha):r(color.r),g(color.g),b(color.b),a(alpha) {}
 };
 template<class T> class MapInputArray {public:virtual ~MapInputArray();T* data;unsigned short maxSize,size,effectiveSize,growBy;};
-class ImageSpaceEffectParam {public:virtual ~ImageSpaceEffectParam();};
 class ImageSpaceShaderParam : public ImageSpaceEffectParam {
 public:
  int iFiltermode;bool bClear;
@@ -429,24 +398,6 @@ public:
     volatile long m_uiRefCount;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    static void DecRef(T*& rpObject)
-    {
-        if (rpObject)
-            rpObject->DecRefCount();
-    }
-
-    ~NiPointer()
-    {
-        T* pObject = m_pObject;
-        DecRef(pObject);
-    }
-
-    T* m_pObject;
-};
 
 class BSShaderAccumulator : public NiRefObject
 {
@@ -742,10 +693,6 @@ inline TES* TES::GetSingleton() {
 }
 
 class ScrapHeap;
-struct BSTObjectArenaScrapAllocBase {
-    BSTObjectArenaScrapAllocBase();
-    ScrapHeap* pScrapHeap;
-};
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {};
 template <class T, class Alloc, int N> class BSTObjectArena : public Alloc {
 public:

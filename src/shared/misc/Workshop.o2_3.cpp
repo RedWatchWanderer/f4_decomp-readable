@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "Setting.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1429bab90
 namespace ns_init_Workshop_WorkshopUseMinimumBuildRadiusKW {
@@ -35,15 +37,7 @@ void init_Workshop_WorkshopWallMaterialTypes()
 
 // @f4 0x1429bac10
 namespace ns_init_Workshop_bInfiniteItems {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -67,15 +61,7 @@ void InitINISetting_bInfiniteItems_Workshop()
 
 // @f4 0x1429bac70
 namespace ns_init_Workshop_bUseAutoDrop {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -99,15 +85,7 @@ void InitINISetting_bUseAutoDrop_Workshop()
 
 // @f4 0x1429bacd0
 namespace ns_init_Workshop_bUseDropProxy {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -131,15 +109,7 @@ void InitINISetting_bUseDropProxy_Workshop()
 
 // @f4 0x1429bad90
 namespace ns_init_bWorkshopForceGreenDefaultShader {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -163,15 +133,7 @@ void InitINISetting_bWorkshopForceGreenDefaultShader_Workshop()
 
 // @f4 0x1429bae50
 namespace ns_init_bWorkshopShaderOutlineByDefault {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -195,15 +157,7 @@ void InitINISetting_bWorkshopShaderOutlineByDefault_Workshop()
 
 // @f4 0x1429baeb0
 namespace ns_init_Workshop_bWorkshopShowItemsUsedMessage {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -238,7 +192,6 @@ void init_bhkConvert_fBS2HkScaleSC_Workshop()
 
 // @f4 0x1429baf30
 namespace ns_init_fCreatedScrapplePhysicsRadius {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -276,7 +229,6 @@ void InitINISetting_fCreatedScrapplePhysicsRadius_Havok()
 
 // @f4 0x1429bafa0
 namespace ns_init_Workshop_fDropModeCastDist {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -314,7 +266,6 @@ void InitINISetting_fDropModeCastDist_Workshop()
 
 // @f4 0x1429bb010
 namespace ns_init_Workshop_Budget_fEffectShaderDrawCountPerGeometry {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -352,7 +303,6 @@ void InitINISetting_fEffectShaderDrawCountPerGeometry_Workshop()
 
 // @f4 0x1429bb080
 namespace ns_init_Workshop_fItemHoldDistantSpeed {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -390,7 +340,6 @@ void InitINISetting_fItemHoldDistantSpeed_Workshop()
 
 // @f4 0x1429bb0f0
 namespace ns_init_Workshop_fItemPlacementRadius {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -428,7 +377,6 @@ void InitINISetting_fItemPlacementRadius_Workshop()
 
 // @f4 0x1429bb160
 namespace ns_init_Workshop_fItemRotationSpeed {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -488,7 +436,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 
 // @f4 0x1429bb210
 namespace ns_init_Workshop_fMaxPushAwayDistance {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -526,7 +473,6 @@ void InitGameSetting_fMaxPushAwayDistance()
 
 // @f4 0x1429bb280
 namespace ns_init_Workshop_fMinIntersectToleranceMult {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -564,7 +510,6 @@ void InitINISetting_fMinIntersectToleranceMult_Workshop()
 
 // @f4 0x1429bb2f0
 namespace ns_init_Workshop_fPlayerOutsideBuildAreaTimerDuration {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -602,7 +547,6 @@ void InitGameSetting_fPlayerOutsideBuildAreaTimerDuration()
 
 // @f4 0x1429bb360
 namespace ns_init_Workshop_fPointInFrustumRadius {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -640,7 +584,6 @@ void InitINISetting_fPointInFrustumRadius_Workshop()
 
 // @f4 0x1429bb3d0
 namespace ns_init_Workshop_fRecalculateResourcesMaxTime {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -700,7 +643,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_Workshop()
 
 // @f4 0x1429bb480
 namespace ns_init_Workshop_fSnapHorizontalUnits {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -738,7 +680,6 @@ void InitINISetting_fSnapHorizontalUnits_Workshop()
 
 // @f4 0x1429bb4f0
 namespace ns_init_Workshop_fSnapRotationDegrees {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -776,7 +717,6 @@ void InitINISetting_fSnapRotationDegrees_Workshop()
 
 // @f4 0x1429bb560
 namespace ns_init_Workshop_fSnapVerticalUnits {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -814,7 +754,6 @@ void InitINISetting_fSnapVerticalUnits_Workshop()
 
 // @f4 0x1429bb5d0
 namespace ns_init_fWireConnectEffectColorB {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -852,7 +791,6 @@ void InitINISetting_fWireConnectEffectColorB_Workshop()
 
 // @f4 0x1429bb640
 namespace ns_init_fWireConnectEffectColorG {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -890,7 +828,6 @@ void InitINISetting_fWireConnectEffectColorG_Workshop()
 
 // @f4 0x1429bb6b0
 namespace ns_init_fWireConnectEffectColorR {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -928,7 +865,6 @@ void InitINISetting_fWireConnectEffectColorR_Workshop()
 
 // @f4 0x1429bb720
 namespace ns_init_Workshop_fWorkshopBuildBaseTimer {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -966,7 +902,6 @@ void InitGameSetting_fWorkshopBuildBaseTimer()
 
 // @f4 0x1429bb790
 namespace ns_init_Workshop_fWorkshopBuildResourceTimer {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -1004,7 +939,6 @@ void InitGameSetting_fWorkshopBuildResourceTimer()
 
 // @f4 0x1429bb800
 namespace ns_init_fWorkshopDropProxyMaxZDelta {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -1042,7 +976,6 @@ void InitINISetting_fWorkshopDropProxyMaxZDelta_Workshop()
 
 // @f4 0x1429bb870
 namespace ns_init_fWorkshopExperienceBase {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -1080,7 +1013,6 @@ void InitGameSetting_fWorkshopExperienceBase()
 
 // @f4 0x1429bb8e0
 namespace ns_init_fWorkshopExperienceMax {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -1118,7 +1050,6 @@ void InitGameSetting_fWorkshopExperienceMax()
 
 // @f4 0x1429bb950
 namespace ns_init_fWorkshopExperienceMult {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -1156,7 +1087,6 @@ void InitGameSetting_fWorkshopExperienceMult()
 
 // @f4 0x1429bb9c0
 namespace ns_init_Workshop_fWorkshopForwardCastMaxXYBound {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -1194,7 +1124,6 @@ void InitINISetting_fWorkshopForwardCastMaxXYBound_Workshop()
 
 // @f4 0x1429bba30
 namespace ns_init_Workshop_fWorkshopItemConnectPointQueryRadius {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -1232,7 +1161,6 @@ void InitINISetting_fWorkshopItemConnectPointQueryRadius_Workshop()
 
 // @f4 0x1429bbaa0
 namespace ns_init_fWorkshopItemWouldBeSnappedDistance {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -1270,7 +1198,6 @@ void InitINISetting_fWorkshopItemWouldBeSnappedDistance_Workshop()
 
 // @f4 0x1429bbb10
 namespace ns_init_Workshop_fWorkshopRepairComponentMult {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -1308,7 +1235,6 @@ void InitGameSetting_fWorkshopRepairComponentMult()
 
 // @f4 0x1429bbb80
 namespace ns_init_Workshop_fWorkshopRestrictedBuildMaxFloraRadius {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -1346,7 +1272,6 @@ void InitGameSetting_fWorkshopRestrictedBuildMaxFloraRadius()
 
 // @f4 0x1429bbbf0
 namespace ns_init_Workshop_fWorkshopRestrictedBuildMaxKeywordRadius {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -1384,7 +1309,6 @@ void InitGameSetting_fWorkshopRestrictedBuildMaxKeywordRadius()
 
 // @f4 0x1429bbc60
 namespace ns_init_Workshop_fWorkshopRestrictedBuildMaxTurretRadius {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -1422,7 +1346,6 @@ void InitGameSetting_fWorkshopRestrictedBuildMaxTurretRadius()
 
 // @f4 0x1429bbcd0
 namespace ns_init_Workshop_fWorkshopRestrictedBuildSpacing {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -1460,7 +1383,6 @@ void InitGameSetting_fWorkshopRestrictedBuildSpacing()
 
 // @f4 0x1429bbd40
 namespace ns_init_fWorkshopShaderOutlineBurstAmount {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -1498,7 +1420,6 @@ void InitINISetting_fWorkshopShaderOutlineBurstAmount_Workshop()
 
 // @f4 0x1429bbe20
 namespace ns_init_Workshop_fWorkshopShapeCastMinNormal {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -1536,7 +1457,6 @@ void InitINISetting_fWorkshopShapeCastMinNormal_Workshop()
 
 // @f4 0x1429bbe90
 namespace ns_init_Workshop_fWorkshopShelterCheckHeight {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -1574,7 +1494,6 @@ void InitINISetting_fWorkshopShelterCheckHeight_Workshop()
 
 // @f4 0x1429bbf70
 namespace ns_init_Workshop_fWorkshopSnapIntersectOffset {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -1612,7 +1531,6 @@ void InitINISetting_fWorkshopSnapIntersectOffset_Workshop()
 
 // @f4 0x1429bbfe0
 namespace ns_init_Workshop_fWorkshopSnapIntersectTolerance {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -1650,7 +1568,6 @@ void InitINISetting_fWorkshopSnapIntersectTolerance_Workshop()
 
 // @f4 0x1429bc130
 namespace ns_init_Workshop_fWorkshopSupportedItemBoundsMult {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -1688,7 +1605,6 @@ void InitINISetting_fWorkshopSupportedItemBoundsMult_Workshop()
 
 // @f4 0x1429bc1a0
 namespace ns_init_Workshop_fWorkshopSupportedItemRayCastLength {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -1726,7 +1642,6 @@ void InitINISetting_fWorkshopSupportedItemRayCastLength_Workshop()
 
 // @f4 0x1429bc210
 namespace ns_init_Workshop_fWorkshopSupportedItemRayCastStart {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -1764,7 +1679,6 @@ void InitINISetting_fWorkshopSupportedItemRayCastStart_Workshop()
 
 // @f4 0x1429bc280
 namespace ns_init_Workshop_fWorkshopThinItemCeilingCheckHeight {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -2501,15 +2415,7 @@ void init_Workshop_spSharedScrappableNPSystemData()
 
 // @f4 0x1429bcf70
 namespace ns_init_Workshop_uWorkshopBudgetDrawCount {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -2533,15 +2439,7 @@ void InitINISetting_uWorkshopBudgetDrawCount_Workshop()
 
 // @f4 0x1429bcfd0
 namespace ns_init_Workshop_uWorkshopBudgetTriangleCount {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -2599,20 +2497,6 @@ void init_bhkConvert_vHk2BSScaleSC_Workshop()
 
 // @f4 0x142b5e910
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Workshop {
-// src: RTTI (BSHandleRefObject); the low 10 bits of the reference count are the strong references
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    volatile long refCount;
-};
 
 // one slot of a table of 0x200000 handle entries (16 bytes each)
 struct HandleTableEntry {
@@ -6650,12 +6534,6 @@ void atexit_Workshop_spSharedScrappableNPSystemData()
 
 // @f4 0x142b60a80
 namespace ns_atexit_Workshop_uWorkshopBudgetDrawCount {
-// src: CommonLibF4 (RE::Setting / RE::SettingCollection)
-class Setting
-{
-public:
-    virtual ~Setting();
-};
 
 // src: CommonLibF4 (RE::SettingCollection: destructor, Add, Remove)
 class SettingCollection

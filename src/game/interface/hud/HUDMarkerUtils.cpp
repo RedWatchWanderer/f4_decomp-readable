@@ -15,6 +15,8 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
+#include "BSTSingletonImplicit.h"
+#include "TESForm.h"
 
 // @f4 0x140a3bcd0
 namespace ns_HUDMarkerUtils_lambda_3917b636_operator_call {
@@ -109,12 +111,6 @@ public:
     ActorValueInfo* pPerception;  // 170
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 // src: PC_PDB_2019 (vtable order)
 class ActorValueOwner
@@ -431,15 +427,6 @@ uint32_t HUDMarkerUtils_lambda_ac010ba8_helper_func_cdecl(SlotSixObject* object)
 
 // @f4 0x140a3cd00
 namespace ns_HUDMarkerUtils_lambda_67e68ebd_operator_call {
-// A form.
-class TESForm {
-public:
-    virtual void Unk00() throw();
-
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
 
 // The counted part of an object that handles can refer to; the low ten bits of the count are the holders.
 class BSHandleRefObject {

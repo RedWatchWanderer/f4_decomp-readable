@@ -11,6 +11,9 @@
 #include "Setting.h"
 #include "shared/DFALL.h"
 #include "shared/IOTask.h"
+#include "shared/HandleManager.h"
+#include "shared/TESModel.h"
+#include "shared/NiTMapItem.h"
 
 // @f4 0x140139650
 namespace ns_BGSDestructibleObjectForm_LoadChunk {
@@ -219,7 +222,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool
@@ -405,7 +407,6 @@ public:
     static ENUM_LOD_MULT GetLODMult(TESObject* apObject);
 };
 
-class TESModel;
 
 namespace BSModelDB {
     struct DBTraits {
@@ -578,7 +579,6 @@ public:
     Handle m_kHandle;
 };
 
-class HandleManager {};
 
 template <class ObjectType, class Manager>
 class BSPointerHandleManagerInterface {
@@ -599,8 +599,6 @@ public:
     void* refrState[28];
 };
 
-template <class T1, class T2>
-class NiTMapItem {};
 
 template <class Allocator, class Key, class Value>
 class NiTMapBase {

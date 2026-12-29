@@ -2,7 +2,6 @@
 #include "Setting.h"
 
 class Actor;
-class GameSettingCollection;
 
 class CombatState
 {

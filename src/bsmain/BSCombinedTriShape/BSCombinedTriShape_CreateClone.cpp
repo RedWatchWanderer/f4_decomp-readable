@@ -1,9 +1,9 @@
 #include "f4_common.h"
+#include "NiObject.h"
 
 class BSCombinedTriShape;
 class MemoryManager;
 class NiCloningProcess;
-class NiObject;
 class BSCombinedTriShape {
 public:
     virtual ::NiObject * CreateClone(::NiCloningProcess & kCloning);

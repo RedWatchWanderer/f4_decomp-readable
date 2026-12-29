@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/NiTransformController in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiMatrix3.h"
+#include "shared/NiQuaternion.h"
 
 // @f4 0x141c26520
 namespace ns_NiTransformController_CreatePoseInterpolator {
@@ -141,10 +142,6 @@ public:
     float x, y, z;
 };
 
-class NiQuaternion {
-public:
-    float m_fW, m_fX, m_fY, m_fZ;
-};
 
 extern const NiPoint3 NiQuatTransform_INVALID_TRANSLATE;      // NiQuatTransform::INVALID_TRANSLATE
 extern const NiQuaternion NiQuatTransform_INVALID_ROTATE;  // NiQuatTransform::INVALID_ROTATE

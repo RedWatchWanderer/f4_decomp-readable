@@ -23,6 +23,15 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "shared/QUEST_DATA.h"
+#include "NiPointer.h"
+#include "BSTEventSink.h"
+#include "shared/PipboyDataGroup.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/PipboyValue.h"
+#include "shared/BGSLocalizedString.h"
+#include "TESObjectREFR.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x140c35120
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -166,23 +175,9 @@ public:
     uint8_t unknown000[0x7d8];
     BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator> listObjectives;    // 7d8
 };
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 // The player's smart pointer (pPlayer), kept as a placeholder global.
 extern NiPointer<PlayerCharacter> pPlayer_2;
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 namespace PlayerCharacterQuestEvent
 {
@@ -204,14 +199,6 @@ public:
     void Clear();
 };
 
-class PipboyDataGroup
-{
-public:
-    virtual ~PipboyDataGroup();
-    virtual void Populate(bool abForce) = 0;
-
-    uint8_t unknown008[0x98 - 0x08];
-};
 
 class PipboyQuestData : public PipboyDataGroup, public BSTEventSink<PlayerCharacterQuestEvent::Event>, public BSTEventSink<TESQuestEvent::Event>
 {
@@ -284,19 +271,12 @@ struct Event {
   TESQuest *pQuest;
 };
 } // namespace TESQuestEvent
-template <class T> class BSTEventSource;
 template <class T> class BSTEventSink {
 public:
   virtual ~BSTEventSink();
   virtual BSEventNotifyControl ProcessEvent(const T &, BSTEventSource<T> *) = 0;
 };
-class PipboyDataGroup {
-public:
-  virtual ~PipboyDataGroup();
-  char groupData[0x90];
-};
 class PipboyObject;
-class BSFixedString;
 template <class T, class U> struct BSTTuple {
   T first;
   U second;
@@ -318,11 +298,6 @@ class PipboyArray {
 public:
   char header[24];
   PipboyObject **elements;
-};
-class BSTObjectArenaScrapAllocBase {
-public:
-  void *heap;
-  BSTObjectArenaScrapAllocBase();
 };
 class BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {};
 
@@ -656,15 +631,6 @@ public:
     BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator> listObjectives;
 };
 
-// src: PDB 1.10.155 (the pointer member and operator->)
-template<class ReferencedType>
-class NiPointer
-{
-public:
-    ReferencedType* operator->() const { return pPtr; }
-
-    ReferencedType* pPtr;
-};
 
 extern NiPointer<PlayerCharacter> pPlayer;
 extern BSTTuple<TESQuest*, unsigned __int64> PipboyQuestData_MiscQuestKeySC;                 // PipboyQuestData::MiscQuestKeySC, src: PC_PDB_2019 (static member)
@@ -990,15 +956,6 @@ public:
     static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 };
 
-class PipboyValue {
-public:
-    virtual ~PipboyValue();
-
-    unsigned int uiId;
-    bool IsDirtyToGame;
-    bool IsDirtyToCompanion;
-    PipboyValue* pParentValue;
-};
 
 template <class T>
 class PipboyPrimitiveValue : public PipboyValue {
@@ -1034,10 +991,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-class BGSLocalizedString {
-public:
-    BSFixedStringCS StringData;
-};
 
 class BGSStoryManagerTreeForm : public TESForm {
 public:
@@ -1061,7 +1014,6 @@ class BGSQuestInstanceText;
 class BGSBaseAlias;
 class BGSLocation;
 class TESGlobal;
-class TESObjectREFR;
 template <class T, int N> class BSTSmallArray;
 
 class TESQuest : public BGSStoryManagerTreeForm, public TESFullName {
@@ -1105,13 +1057,6 @@ public:
     RTL_CRITICAL_SECTION uiUnknown00;  // meaning unknown
 };
 
-class PipboyDataGroup : public BSTEventSource<PipboyValueChangedEvent> {
-public:
-    virtual ~PipboyDataGroup();
-    BSCriticalSection uiUnknown60;  // meaning unknown
-    PipboyThrottleManager& uiUnknown88;  // meaning unknown
-    PipboyValue& uiUnknown90;  // meaning unknown
-};
 
 class PipboyQuestData : public PipboyDataGroup,
                         public BSTEventSink<PlayerCharacterQuestEvent::Event>,
@@ -1158,12 +1103,6 @@ void PipboyQuestData::RemoveQuest(const BGSInstancedQuestObjective* apQuestObjec
 
 // @f4 0x140c37140
 namespace ns_PipboyQuestData_AddObjectiveToQuest {
-class BSTObjectArenaScrapAllocBase {
-  void *scrapHeap;
-
-public:
-  BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 
 template <class T, class Alloc, unsigned N>
@@ -1498,12 +1437,6 @@ public:
     }
 };
 
-struct QUEST_DATA {
-    float fQuestDelayTime;
-    uint16_t usFlags;
-    uint8_t ucPriority;
-    uint8_t ucQuestType;
-};
 
 class TESQuest {
 public:
@@ -2148,7 +2081,6 @@ inline void Free(void* memory)
 // The empty string.
 extern const char str_empty[];
 
-class DynamicMemoryManagementPol;
 
 template <class CharT, int MAX_LENGTH, class Policy>
 class BSStringT {
@@ -2493,7 +2425,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(BSPointerHandle<T> &aHandle, NiPointer<T> &spSmartPointerOut) {
@@ -2669,7 +2600,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(BSPointerHandle<T> &aHandle, NiPointer<T> &spSmartPointerOut) {

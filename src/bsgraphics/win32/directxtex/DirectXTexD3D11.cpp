@@ -4,6 +4,8 @@
 #include <new>
 #include <algorithm>
 #include <windows.h>
+#include "shared/ScopedObject.h"
+#include "shared/TexMetadata.h"
 
 // @f4 0x141d47600
 namespace ns_DirectX_IsSupportedTexture {
@@ -953,24 +955,6 @@ struct ID3D11DeviceContext : public ID3D11DeviceChild {
     virtual void ResolveSubresource(ID3D11Resource* pDstResource, uint32_t DstSubresource, ID3D11Resource* pSrcResource, uint32_t SrcSubresource, DXGI_FORMAT Format);
 };
 
-template <class T>
-class ScopedObject {
-public:
-    explicit ScopedObject(T* p = 0) : _pointer(p) {}
-    ~ScopedObject() {
-        if (_pointer) {
-            _pointer->Release();
-            _pointer = 0;
-        }
-    }
-
-    T* Get() const { return _pointer; }
-    T* operator->() const { return _pointer; }
-    T** operator&() { return &_pointer; }
-
-private:
-    T* _pointer;
-};
 
 namespace DirectX {
 
@@ -1193,18 +1177,6 @@ long CaptureTexture(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, ID3D11
 
 // @f4 0x141d48380
 namespace ns_DirectX_Capture {
-// Layout of the texture description passed to the capture routine.  // src: PDB 1.10.155
-struct TexMetadata
-{
-    size_t width;
-    size_t height;
-    size_t depth;
-    size_t arraySize;
-    size_t mipLevels;
-    unsigned int miscFlags;
-    int format;
-    int dimension;
-};
 
 enum TexDimension
 {

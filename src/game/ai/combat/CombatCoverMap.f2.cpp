@@ -10,6 +10,7 @@
 #include "BSPointerHandle.h"
 #include <new>
 #include <string.h>
+#include "Actor.h"
 
 // @f4 0x141003ba0
 namespace ns_CombatCoverSegment_CheckOffset_CombatCoverMap {
@@ -338,7 +339,6 @@ namespace ns_CombatCoverReservation_ReserveCoverSegment {
 // src: PC_PDB_2019 0x141004a40 (function name, parameters)
 // src: PDB 1.10.155 (class, struct, member, enumeration and layout names of the stand-in types; gaps named by offset)
 
-class Actor;
 class CombatObject;
 struct BSFastNavmeshEdgeHandle;
 class BSNavmeshInfo;

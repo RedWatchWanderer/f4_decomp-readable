@@ -186,15 +186,6 @@ struct AngleSinCosArc
     ANGLE_DIRECTION direction;  // 0x10
 };
 
-class BSScrapArrayAllocator
-{
-public:
-    virtual void* Allocate(uint32_t count, uint32_t itemSize);
-    virtual void Deallocate();
-
-    void* data;         // 0x08
-    uint32_t capacity;  // 0x10
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -266,15 +257,6 @@ struct PathEdgeVert
     BSFastNavmeshEdgeHandle edge;   // 0x10
 };
 
-class BSScrapArrayAllocator
-{
-public:
-    virtual void* Allocate(uint32_t count, uint32_t itemSize);
-    virtual void Deallocate();
-
-    void* data;         // 0x08
-    uint32_t capacity;  // 0x10
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase

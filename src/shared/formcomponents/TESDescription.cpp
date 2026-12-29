@@ -13,10 +13,10 @@
 #include <string.h>
 #include <stdint.h>
 #include <intrin.h>
+#include "shared/BGSLocalizedStringDL.h"
 
 // @f4 0x14014fa00
 namespace ns_TESDescription_ctor {
-struct BGSLocalizedStringDL { uint32_t id; };
 extern void BGSLocalizedStringDL_ctor(BGSLocalizedStringDL *string);
 class TESDescription {
 public:

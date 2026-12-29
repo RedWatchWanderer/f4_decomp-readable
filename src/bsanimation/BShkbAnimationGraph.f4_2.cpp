@@ -5,10 +5,12 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
+#include "hkbContext.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
+#include "BSScrapArray.h"
 
 // @f4 0x14161c1b0
 namespace ns_BShkbAnimationGraph_PushSpeedContour {
-class hkbContext;
 class hkbStateMachine;
 struct ContourID;
 extern void SubgraphIdentifier_ctor_BSSubGraphDataTypes(ContourID *) throw();
@@ -294,10 +296,6 @@ struct BSTObjectArenaScrapAlignAlloc : public BSTObjectArenaScrapAllocBase {
     }
 };
 
-struct BSTObjectArenaHeapAlloc {
-    void* Allocate(uint32_t auiSize) const;
-    void Deallocate(void* apMemory) const;
-};
 
 template <class T, class AllocT, uint32_t PageCount>
 class BSTObjectArena : public AllocT {
@@ -425,15 +423,6 @@ struct BSTArrayBaseOwner : BSTArrayBase
 
 class ScrapHeap;
 
-class BSScrapArrayAllocator
-{
-public:
-    void Deallocate();
-
-    ScrapHeap* pAllocator;
-    void* data;
-    unsigned int capacity;
-};
 
 template <class T>
 class BSScrapArray

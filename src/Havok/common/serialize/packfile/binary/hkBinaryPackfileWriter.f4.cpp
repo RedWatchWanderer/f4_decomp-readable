@@ -877,18 +877,7 @@ hkBinaryPackfileWriter::SaveContext::SaveContext(const Options& opts)
 
 // @f4 0x1417e1f50
 namespace ns_hkArrayBase_hkPackfileSectionHeader_setSize {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 class hkMemoryAllocator
 {
@@ -998,22 +987,6 @@ inline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
     return hkContainerHeapAllocator_s_alloc;
 }
 
-template<typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    hkArray()
-    {
-        this->m_data = 0;
-        this->m_size = 0;
-        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-    }
-
-    ~hkArray()
-    {
-        this->_clearAndDeallocate(Allocator::get(this));
-    }
-};
 
 // An unnamed memset wrapper (count passed as 32 bits).
 void hkString_memSet(void* dst, int value, int count);

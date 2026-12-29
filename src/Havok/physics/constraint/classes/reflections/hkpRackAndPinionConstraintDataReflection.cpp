@@ -4,6 +4,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141df2db0
 namespace ns_finishLoadedObjecthkpRackAndPinionConstraintDataAtoms {
@@ -55,14 +56,6 @@ void cleanupLoadedObjecthkpRackAndPinionConstraintData(Object* apArg1)
 namespace ns_getVtablehkpRackAndPinionConstraintData {
 // src: PC_PDB_2019 0x141df2e10
 
-// The flag a Havok object is built with when it is created from loaded data.
-class hkFinishLoadedObjectFlag
-{
-public:
-    hkFinishLoadedObjectFlag() : m_flag(0) {}
-
-    int m_flag;
-};
 
 // The constraint data base; its constructor is external.
 class hkpConstraintData

@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "shared/IPathFollowerState.h"
+#include "shared/IMovementPlayIdleResult.h"
 
 // @f4 0x142567c00
 namespace ns_PathFollowerStatePlayIdle_Init_NiPoint3 {
@@ -38,7 +39,6 @@ public:
   unsigned int uiIdleID;
 };
 
-class IMovementPlayIdleResult;
 
 template <class T> struct BSTSmartPointerIntrusiveRefCount {
   static void Release(T *apPtr);

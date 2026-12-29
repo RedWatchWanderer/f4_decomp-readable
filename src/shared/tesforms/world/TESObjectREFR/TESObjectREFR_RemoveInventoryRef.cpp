@@ -3,6 +3,9 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "NiPoint3.h"
+#include "OBJ_REFR.h"
 
 class TESBoundObject : public TESForm {};
 template <unsigned Bits, unsigned Age> class BSUntypedPointerHandle {
@@ -19,10 +22,6 @@ extern ObjectRefHandle BSPointerHandleManagerInterface_TESObjectREFR_HandleManag
 class ExtraDataList {
 public:
   ObjectRefHandle GetOriginalReferenceHandle() const throw();
-};
-template <class T> struct BSAutoLockReadLockPolicy {
-  static void Lock(T &lock) { lock.LockForRead(); }
-  static void Unlock(T &lock) { lock.UnlockRead(); }
 };
 class BGSInventoryItem {
 public:
@@ -80,14 +79,8 @@ struct StackIndices : StackIndexAllocator, BSTArrayBase {
   }
 };
 enum ITEM_REMOVE_REASON { RemoveNone, DropInWorld = 3, MoveToContainer = 4 };
-class NiPoint3;
 class TESObjectCELL;
 struct LOADED_REF_DATA;
-struct OBJ_REFR {
-  float Angle[4], Location[4];
-  TESBoundObject *pObjectReference;
-  char alignTail[8];
-};
 class TESObjectREFR : public TESForm {
 public:
   struct RemoveItemData {

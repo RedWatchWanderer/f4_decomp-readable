@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <cstdint>
 #include "shared/hkTypeInfo.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141e12690
 namespace ns_hkaAngularReferenceFrame_staticClass {
@@ -46,11 +47,6 @@ void cleanupLoadedObjecthkaAngularReferenceFrame(Object* apArg1)
 
 // @f4 0x141e126d0
 namespace ns_getVtablehkaAngularReferenceFrame {
-class hkFinishLoadedObjectFlag {
-public:
-    int m_finishing;
-    hkFinishLoadedObjectFlag() : m_finishing(0) {}
-};
 
 class hkaAngularReferenceFrame {
 public:

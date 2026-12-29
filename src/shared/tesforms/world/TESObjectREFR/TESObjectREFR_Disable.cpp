@@ -3,6 +3,7 @@
 #include "BSPathingLocation.h"
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
+#include "shared/ProcessLists.h"
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 
@@ -54,7 +55,6 @@ class BaseExtraList;
 class ExtraDataList;
 class Pathing;
 class PlayerCharacter;
-class ProcessLists;
 class TESFurniture;
 class TaskQueueInterface;
 extern bool BaseExtraList_HasExtra(BaseExtraList const *self, unsigned char acType);

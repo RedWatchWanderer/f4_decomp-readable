@@ -1,9 +1,10 @@
 // Functions of bsshader/ImageSpaceEffectDepthOfFieldSplitScreen in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/NiTMallocInterface.h"
+#include "shared/ImageSpaceEffectParam.h"
 
 // @f4 0x1428d1680
 namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_ctor {
-template <class T> class NiTMallocInterface {};
 
 template <class T, class Alloc>
 class NiTArray {
@@ -34,7 +35,6 @@ public:
 };
 
 class BSTriShape;
-class ImageSpaceEffectParam;
 class ImageSpaceManager;
 class ImageSpaceEffect;
 

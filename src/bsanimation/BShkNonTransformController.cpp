@@ -9,10 +9,10 @@
 #include <xmmintrin.h>
 #include "shared/FactoryCreator.h"
 #include "shared/TableEntry.h"
+#include "NiAVObject.h"
 
 // @f4 0x1416e6880
 namespace ns_BShkNonTransformController_ConstructionInfo_ParseName {
-class NiAVObject;
 class BShkNonTransformController {
 public:
     class ConstructionInfo {
@@ -220,10 +220,8 @@ Handler* BShkNonTransformController_Create_ConstructionInfo(Context* context)
 
 // @f4 0x1416e6bd0
 namespace ns_BShkNonTransformController_FindTarget_char {
-class BSFixedString;
 class BSUtilities;
 class BShkNonTransformController;
-class NiAVObject;
 class BSUtilities {
 public:
     static NiAVObject * GetObjectByName(NiAVObject *, BSFixedString const &, bool, bool);

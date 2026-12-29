@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSTAlignedHeapArrayAllocatorBase.h"
 #include <new>
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141d741b0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -24,7 +25,6 @@ struct AllocationContextScope {
 };
 class hknpWorld : public hkReferencedObject { hkUint8 other[1728]; };
 class hknpBSWorld : public hknpWorld { hkUint8 worldFields[96]; };
-struct hknpBodyId : hkHandle<hkUint32,0x7fffffff,struct hknpBodyIdBaseDiscriminant> {};
 class hkCommand {
 public:
     hkUint16 m_sizePaddedTo16;
@@ -49,7 +49,6 @@ struct hknpSetBodyVelocityCommand : hknpApiCommand {
 struct hknpSetBodyMassCommand : hknpApiCommand {
     float m_massOrNegativeDensity;
 };
-class hknpShape : public hkReferencedObject { hkUint8 shapeFields[32]; };
 class hknpScaledConvexShapeBase : public hknpShape { hkUint8 scaleFields[48]; };
 class hknpScaledConvexShape : public hknpScaledConvexShapeBase { hkUint8 m_mutationSignals[16]; };
 namespace DeferredPhysicsWorld {

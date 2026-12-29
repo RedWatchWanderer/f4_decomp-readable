@@ -25,6 +25,10 @@
 #include "Setting.h"
 #include "shared/BSTArrayIteratorBase.h"
 #include "shared/NiColorA.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/NiRect.h"
+#include "shared/BSShader.h"
+#include "NiAVObject.h"
 
 // @f4 0x14284df50
 #pragma push_macro("BSTALIGNEDHEAPARRAYALLOCATOR_SPECIAL_MEMBERS")
@@ -938,34 +942,8 @@ void MainAccum() {
 
 // @f4 0x142850100
 namespace ns_DrawWorld_Restore1stPersonToWorld {
-class NiPoint3 {
-public:
-    NiPoint3& operator=(const NiPoint3& kOther)
-    {
-        x = kOther.x;
-        y = kOther.y;
-        z = kOther.z;
-        return *this;
-    }
-
-    float x, y, z;
-};
 
 
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiAVObject : public NiRefObject {
 public:
@@ -977,16 +955,6 @@ public:
     unsigned __int64 m_uFlags;   // 108
 };
 
-template <class T>
-class BSTArrayIterator : public BSTArrayIteratorBase {
-public:
-    BSTArrayIterator(T* p) : m_p(p) {}
-    T& operator*() const { return *m_p; }
-    BSTArrayIterator& operator++() { ++m_p; return *this; }
-    bool operator!=(const BSTArrayIterator& kOther) const { return m_p != kOther.m_p; }
-
-    T* m_p;
-};
 
 // A BSTArray of scene objects kept by DrawWorld.
 struct ObjectArray {
@@ -1141,16 +1109,6 @@ public:
         : BSTArray<T, BSScrapArrayAllocator>(auiInitialReserve) {}
 };
 
-// src: PC_PDB_2019 (layouts)
-template <class T>
-class NiRect
-{
-public:
-    T m_left;
-    T m_right;
-    T m_top;
-    T m_bottom;
-};
 
 class NiCamera
 {
@@ -1399,11 +1357,6 @@ public:
     static BSGeometry* GenerateBox(float afX, float afY, float afZ, NiColorA akColor, bool abWireframe);
 };
 
-class BSShader
-{
-public:
-    char pad_000[0x118];
-};
 
 class BSDFCompositeShader : public BSShader
 {
@@ -1624,19 +1577,6 @@ public:
     float m_fConstant;
 };
 
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    bool operator!=(const BSTArrayIterator& aRhs) const { return pEntry != aRhs.pEntry; }
-    BSTArrayIterator& operator++() { ++pEntry; return *this; }
-    // Guess: the assignment operator tests for self-assignment.
-    BSTArrayIterator& operator=(const BSTArrayIterator& aRhs) { if (this != &aRhs) pEntry = aRhs.pEntry; return *this; }
-    T& operator*() const { return *pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -1804,12 +1744,6 @@ public:
 };
 }
 
-template <class T>
-class NiRect
-{
-public:
-    T left, right, top, bottom;
-};
 
 class NiCamera
 {
@@ -1826,7 +1760,6 @@ class NiAccumulator {};
 class NiBackToFrontAccumulator : public NiAccumulator {};
 class NiAlphaAccumulator : public NiBackToFrontAccumulator {};
 class BSShaderAccumulator : public NiAlphaAccumulator {};
-class NiAVObject;
 
 class BSCullingProcess
 {

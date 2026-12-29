@@ -14,6 +14,12 @@
 #include "shared/BSStorage.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "BSIntrusiveRefCounted.h"
+#include "shared/BSTScatterTableScrapAllocator.h"
+#include "BSHandleRefObject.h"
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x14131bee0
 namespace ns_GameScript_ObjectBindPolicy_InitScripts {
@@ -197,7 +203,6 @@ public:
     };
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
 
 template <class K, class V, class S>
@@ -208,7 +213,6 @@ struct BSTScatterTableEntry
     BSTScatterTableEntry* pNext;
 };
 
-template <class E> struct BSTScatterTableHeapAllocator {};
 
 template <class K, class V, class S, class H, class A, unsigned int N>
 struct BSTScatterTableTraits
@@ -411,10 +415,7 @@ struct MemoryContextScope {
 namespace GameScript { class ObjectBindPolicy; }
 
 template <class T> class BSTSmallSharedArray {};
-struct BSTScatterTableDefaultKVStorage {};
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
-template <class K, class V, class S> struct BSTScatterTableEntry {};
-template <class E> struct BSTScatterTableHeapAllocator {};
 template <class K, class V, class S, class H, class A, unsigned N> struct BSTScatterTableTraits {};
 
 template <class Traits>
@@ -682,13 +683,6 @@ struct BSTScatterTableDefaultHashPolicy {
     }
 };
 
-// src: PC_PDB_2019 (class name)
-template <class K, class V, class Storage>
-struct BSTScatterTableEntry {
-    K key;
-    V value;
-    BSTScatterTableEntry* pNext;
-};
 
 // src: PC_PDB_2019 (class name)
 template <class K, class V, class Storage, class Hash, class Alloc, unsigned int N>
@@ -980,18 +974,9 @@ public:
 };
 extern "C" GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 
-struct BSTScatterTableDefaultKVStorage {};
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
 
-template <class K, class V, class S>
-struct BSTScatterTableEntry
-{
-    K key;
-    V value;
-    BSTScatterTableEntry* pNext;
-};
 
-template <class E> struct BSTScatterTableHeapAllocator {};
 
 template <class K, class V, class S, class H, class A, unsigned int N>
 struct BSTScatterTableTraits
@@ -1183,10 +1168,7 @@ struct MemoryContextScope {
 namespace GameScript { class ObjectBindPolicy; }
 
 template <class T> class BSTSmallSharedArray {};
-struct BSTScatterTableDefaultKVStorage {};
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
-template <class K, class V, class S> struct BSTScatterTableEntry {};
-template <class E> struct BSTScatterTableHeapAllocator {};
 template <class K, class V, class S, class H, class A, unsigned N> struct BSTScatterTableTraits {};
 
 template <class Traits>
@@ -1575,11 +1557,6 @@ struct MemoryContextScope
     uint32_t uiPrevious;
 };
 
-class BSIntrusiveRefCounted
-{
-public:
-    volatile uint32_t uiRefCount;
-};
 
 class BSStorage : public BSIntrusiveRefCounted
 {
@@ -2146,22 +2123,6 @@ namespace BSStorageDefs
     };
 }
 
-// src: PDB 1.10.155 (class, the base, the members, the virtual functions GetSize, GetPosition, Seek, Read and Write)
-class BSStorage : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~BSStorage();
-    virtual unsigned __int64 GetSize() const = 0;
-    virtual unsigned __int64 GetPosition() const = 0;
-    virtual BSStorageDefs::ErrorCode Seek(__int64 aiOffset, BSStorageDefs::SeekMode aeMode) const = 0;
-    virtual BSStorageDefs::ErrorCode Read(unsigned __int64 auiSize, unsigned char* apBuffer) const = 0;
-    virtual BSStorageDefs::ErrorCode Write(unsigned __int64 auiSize, const unsigned char* apBuffer) = 0;
-
-    uint8_t unknown004[0x4];
-    std::unique_ptr<BSStorageDefs::StreamBuffer, std::default_delete<BSStorageDefs::StreamBuffer> > upStreamBuffer;
-    bool UseStreamBuffer;
-    uint8_t unknown019[0x7];
-};
 
 // src: PDB 1.10.155 (class, the constructor, the destructor, the assignment and the dereference)
 template <class TSmartPointerTarget>
@@ -2775,21 +2736,11 @@ namespace BSScript
 
 }
 
-template <class Key, class Value, class KVStorage>
-struct BSTScatterTableEntry;
 
-struct BSTScatterTableDefaultKVStorage {};
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy {};
 
-template <class Entry>
-class BSTScatterTableScrapAllocator
-{
-public:
-    unsigned __int64 pad00;
-    Entry* entries;
-};
 
 template <class Key, class Value, class KVStorage, class HashPolicy, class Allocator, int N>
 struct BSTScatterTableTraits
@@ -3704,41 +3655,8 @@ public:
     Handle kHandle;
 };
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPointer) : m_pObject(arPointer.m_pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-class HandleManager;
 
 // src: PC_PDB_2019 (TESObjectREFR: its BSHandleRefObject at 0x20)
 class TESObjectREFR

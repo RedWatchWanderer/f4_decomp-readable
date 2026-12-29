@@ -5,8 +5,8 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include <intrin.h>
+#include "Actor.h"
 
-class Actor;
 class Calendar;
 class ActorPackageData;
 

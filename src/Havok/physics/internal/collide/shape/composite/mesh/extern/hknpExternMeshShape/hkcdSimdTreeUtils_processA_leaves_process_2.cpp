@@ -1,3 +1,5 @@
+#include "hknpCollisionTypes.h"
+#include "shared/hknpCollisionQueryContext.h"
 // src: PC_PDB_2019 0x14167d460
 #define HK_DISABLE_MATH_CONSTRUCTORS
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hkcdSimdTreeOutOfLine[64]; }
@@ -39,8 +41,6 @@ struct hknpCollisionQueryType
 	};
 };
 
-class hknpBody;
-class hknpShape;
 
 struct hknpQueryFilterData
 {
@@ -127,11 +127,6 @@ public:
 		const FilterInput& inputB) const;
 };
 
-struct hknpCollisionQueryContext
-{
-	void* m_pad0;
-	const hknpShapeTagCodec* m_shapeTagCodec;
-};
 
 struct hknpAabbQuery
 {

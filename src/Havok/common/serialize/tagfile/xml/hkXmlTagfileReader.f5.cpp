@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hkDataObject_Handle.h"
 #include "shared/hkStringMapOperations.h"
+#include "shared/hkCachedHashMap.h"
 
 // @f4 0x1417ed300
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
@@ -25,7 +26,6 @@ namespace ns_Reader_parseRoot {
 int __cdecl hkError_messageWarning(int id, const char* description, const char* file, int line);
 
 template<class T0, class T1> class hkStringMap;
-template<class T0, class T1> class hkCachedHashMap;
 class hkParserBuffer;
 class hkStreamReader;
 class hkXmlLexAnalyzer;

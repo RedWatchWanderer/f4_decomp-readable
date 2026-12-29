@@ -22,6 +22,13 @@
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/hkObj.h"
+#include "havok_base.h"
+#include "shared/HandleTarget.h"
+#include "shared/Form.h"
+#include "TESForm.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpShapeQueryInfo.h"
+#include "hknpSolverInfo.h"
 
 // @f4 0x140633160
 namespace ns_HavokStream_lambda_3763db3e_ctor {
@@ -909,14 +916,6 @@ int HavokStream_lambda_010a5987_operator_call(void* apArg1)
 
 // @f4 0x140634230
 namespace ns_HavokStream_lambda_59c4bc86_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -1078,71 +1077,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
 void* hkError_operator_new(hk_size_t nbytes)
@@ -1164,71 +1105,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
 void* hkFileSystem_operator_new(hk_size_t nbytes)
@@ -1250,71 +1133,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
 void* hkStreamWriter_operator_new(hk_size_t nbytes)
@@ -1527,71 +1352,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void hknpModifier_operator_delete(void* p)
@@ -1616,11 +1383,6 @@ public:
     const char* pData;
 };
 
-class TESForm
-{
-public:
-    char pad00[0x20];
-};
 
 class BGSCollisionLayer : public TESForm
 {
@@ -1694,71 +1456,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 extern void HavokError_dtor(hkReferencedObject* self);   // the class's destructor, out of line
 
@@ -1802,11 +1506,6 @@ struct OwnedStream
     virtual void DeleteThis(unsigned int a_flags);
 };
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
 class HavokFileStreambufReader
 {
@@ -1919,11 +1618,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIn
 
 extern unsigned long hkMemoryRouter_s_memoryRouter; // hkMemoryRouter thread-local index
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {
@@ -1932,13 +1626,6 @@ public:
     uint16_t m_memSizeAndFlags;
 };
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
 struct hkMemoryRouter {
     char m_stackState[0x58];
@@ -2172,71 +1859,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 class hknpModifier
 {
@@ -2262,8 +1891,6 @@ namespace ns_HavokError_KillArray {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryAllocator {
-};
 
 class hkMemoryRouter {
 public:
@@ -2273,24 +1900,7 @@ public:
     static void easyFree(hkMemoryAllocator& a, void* p);
 };
 
-struct hkContainerHeapAllocator {
-};
 
-template <class T, class Allocator = hkContainerHeapAllocator>
-class hkArray {
-public:
-    T* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-
-    int32_t getSize() const {
-        return m_size;
-    }
-
-    T& operator[](int32_t i) {
-        return m_data[i];
-    }
-};
 
 class HavokError {
 public:
@@ -2813,9 +2423,6 @@ extern "C" int hkStreamReader_isSeekTellSupported()
 
 // @f4 0x140635980
 namespace ns_hknpModifier_manifoldCreatedCallback {
-class hknpSimulationThreadContext;
-class hknpModifierSharedData;
-struct hknpCdBody;
 
 class hknpModifier
 {
@@ -2841,10 +2448,6 @@ void hknpModifier::manifoldCreatedCallback(hknpSimulationThreadContext const& tl
 // @f4 0x140635990
 namespace ns_hknpModifier_manifoldDestroyedCallback {
 // Minimal declarations of the types named in the callback signature.
-class hknpSimulationThreadContext;
-class hknpModifierSharedData;
-struct hknpCdBody;
-struct hknpManifold;
 
 class hknpModifier
 {
@@ -2869,10 +2472,6 @@ void hknpModifier::manifoldDestroyedCallback(hknpSimulationThreadContext const& 
 
 // @f4 0x1406359a0
 namespace ns_hknpModifier_manifoldProcessCallback {
-class hknpSimulationThreadContext;
-class hknpModifierSharedData;
-struct hknpCdBody;
-struct hknpManifold;
 
 class hknpModifier
 {
@@ -2984,12 +2583,6 @@ hkFileSystemResult hkFileSystem::mkdir(char const* path) {
 
 // @f4 0x140635ab0
 namespace ns_hknpModifier_modifyMotionGravity {
-class hknpSimulationThreadContext;
-struct hknpMotionId
-{
-    unsigned int m_id;   // 0x00
-};
-class hkVector4f;
 
 class hknpModifier
 {
@@ -3035,10 +2628,7 @@ uint64_t HavokStreambufFactory_openWriter(uint64_t arg1, uint64_t arg2)
 namespace ns_hknpModifier_postCompositeQueryAabb {
 // src: PC_PDB_2019 0x140635b00
 
-class hknpSimulationThreadContext;
-class hknpModifierSharedData;
 struct hknpAabbQuery;
-struct hknpShapeQueryInfo;
 
 class hknpModifier
 {
@@ -3070,10 +2660,6 @@ int hknpModifier::postCompositeQueryAabb(
 
 // @f4 0x140635b10
 namespace ns_hknpModifier_postConstraintExport {
-class hknpSimulationThreadContext;
-struct hknpSolverInfo;
-struct hknpCdBodyBase;
-struct hknpManifoldCollisionCache;
 struct hknpStreamContactJacobian;
 
 class hknpModifier
@@ -3100,7 +2686,6 @@ void hknpModifier::postContactJacobianReused(hknpSimulationThreadContext const& 
 
 // @f4 0x140635b20
 namespace ns_hknpModifier_postContactImpulseClipped {
-class hknpSimulationThreadContext;
 
 class hknpModifier
 {
@@ -3123,8 +2708,6 @@ void hknpModifier::postContactImpulseClipped(hknpSimulationThreadContext const& 
 
 // @f4 0x140635b30
 namespace ns_hknpModifier_postContactJacobianReused {
-class hknpSimulationThreadContext;
-class hkVector4f;
 
 class hknpModifier
 {
@@ -3147,11 +2730,6 @@ void hknpModifier::postContactSolve(hknpSimulationThreadContext const& tl,
 
 // @f4 0x140635b40
 namespace ns_hknpModifier_postContactJacobianSetup {
-class hknpSimulationThreadContext;
-struct hknpSolverInfo;
-struct hknpCdBodyBase;
-struct hknpManifoldCollisionCache;
-struct hknpManifold;
 struct hknpContactJacobian;
 
 class hknpModifier
@@ -3264,56 +2842,7 @@ int Obj::hkFileSystem_remove()
 
 // @f4 0x140635c50
 namespace ns_hkSingleton_hkError_replaceInstance {
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void unk08();
-    virtual void unk10();
 
-protected:
-    virtual void deleteThisReferencedObject() const;
-
-public:
-    uint16_t GetMemorySize() const { return m_memSize; }
-
-    void removeReference() const
-    {
-        if (GetMemorySize() != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                RefCountWord word;
-                word.raw = static_cast<uint32_t>(oldValue);
-                word.bits.count = word.bits.count - 1;
-                newValue = static_cast<long>(word.raw);
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount), newValue, oldValue) != oldValue);
-            if (static_cast<uint16_t>(newValue) == 0) {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    // Lower half: reference count; upper half: allocation size (0 for objects that are not heap allocated).
-    union RefCountWord {
-        uint32_t raw;
-        struct {
-            uint32_t count : 16;
-            uint32_t size : 16;
-        } bits;
-    };
-
-    union {
-        mutable uint32_t m_memSizeAndRefCount;  // 08
-        struct {
-            uint16_t m_refCount;  // 08
-            uint16_t m_memSize;   // 0A
-        };
-    };
-};
-
-class hkError : public hkReferencedObject {
-};
 
 // hkSingleton<hkError>::s_instance
 extern hkError* hkSingleton_hkError_s_instance;
@@ -3337,51 +2866,8 @@ void hkSingleton<hkError>::replaceInstance(hkError* p)
 
 // @f4 0x140635cb0
 namespace ns_hkSingleton_hkFileSystem_replaceInstance {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytes);
-    virtual void bufFree(void* p, int numBytes);
-};
 
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void v1();
-    virtual void v2();
-    virtual void deleteThisReferencedObject() const;   // 18
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long lOld, lNew;
-            do {
-                lOld = m_refCountWord;
-                lNew = (((lOld - 1) ^ lOld) & 0xffff) ^ lOld;
-            } while (_InterlockedCompareExchange(&m_refCountWord, lNew, lOld) != lOld);
-            if (static_cast<uint16_t>(lNew) == 0)
-                deleteThisReferencedObject();
-        }
-    }
-    union {
-        mutable volatile long m_refCountWord;
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-    };
-};
 
-template <class T>
-class hkRefPtr {
-public:
-    ~hkRefPtr() {
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = 0;
-    }
-    T* m_pntr;
-};
 
 class hkFileSystem : public hkReferencedObject {};
 extern hkFileSystem* hkSingleton_hkFileSystem_s_instance;   // hkSingleton<hkFileSystem>::s_instance
@@ -3517,7 +3003,6 @@ void HavokError::warningMessage()
 
 // @f4 0x1429d93f0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HavokStream {
-struct HandleTarget;
 
 struct HandleEntry
 {

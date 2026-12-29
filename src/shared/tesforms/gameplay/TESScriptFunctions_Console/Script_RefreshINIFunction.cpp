@@ -1,8 +1,8 @@
 #include "Setting.h"
+#include "SCRIPT_PARAMETER.h"
+#include "TESObjectREFR.h"
+#include "ScriptLocals.h"
 
-struct SCRIPT_PARAMETER;
-class TESObjectREFR;
-class ScriptLocals;
 class ConsoleLog {
 public:
     void PrintLine(const char* apFormat, ...);

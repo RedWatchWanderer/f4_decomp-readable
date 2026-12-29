@@ -7,10 +7,10 @@
 #include "Setting.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "MemoryManager.h"
 
 // @f4 0x140678580
 namespace ns_BSFaceGenManager_ctor {
-class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);

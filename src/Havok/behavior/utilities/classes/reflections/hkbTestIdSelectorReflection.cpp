@@ -6,6 +6,7 @@
 #include "shared/GameObject.h"
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141def510
 namespace ns_finishLoadedObjecthkbTestIdSelector {
@@ -89,7 +90,6 @@ namespace ns_hkbTestIdSelector_ctor {
 // addr: 0x141a98a50
 // src: RTTI (hkxVertexAnimation constructor)
 
-class hkFinishLoadedObjectFlag { public: int m_finishing; };
 
 extern const void* const hkbTestIdSelector_vftable[];
 

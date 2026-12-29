@@ -24,6 +24,17 @@
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
+#include "BSTArray_inst.h"
+#include "NiPointer.h"
+#include "BSPointerHandle.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "NiAVObject.h"
+#include "shared/HandleManager.h"
+#include "shared/BSPointerHandleManagerInterface.h"
+#include "MagicTarget.h"
+#include "NiObjectNET.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/Form.h"
 
 // @f4 0x140c52310
 namespace ns_ActorMagicCaster_lambda_3763db3e_ctor {
@@ -274,22 +285,18 @@ namespace MagicSystem{enum CannotCastReason{UnknownReason};enum CastingSource{So
 enum DEFAULT_OBJECT{NoDefaultObject=394};
 namespace SourceActionMap{bool DoAction(TESObjectREFR*,DEFAULT_OBJECT);}
 extern DEFAULT_OBJECT gSourceActionMap[][4];
-template<class T,class A>class BSTArray:public A,public BSTArrayBase{};
-template<class T>class NiPointer{public:T* pObject;};
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class P=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer{public:T* pPtr;};
 template<unsigned int A,unsigned int B>class BSUntypedPointerHandle{public:unsigned int value;};
-template<class T,class H>class BSPointerHandle:public H{};
 // src: modding community, CommonLibF4 MagicCaster virtual interface
 class MagicCaster{
 public:virtual ~MagicCaster();virtual void Unk01();virtual void CastSpellImmediate(MagicItem*,bool,TESObjectREFR*,float,bool,float,Actor*);virtual void Unk03();virtual void Unk04();virtual bool StartChargeImpl();virtual void Unk06();virtual void Unk07();virtual void Unk08();virtual void Unk09();virtual void Unk0A();virtual bool CheckCast(MagicItem*,bool,float*,MagicSystem::CannotCastReason*,bool);virtual TESObjectREFR* GetCasterStatsObject()const;virtual Actor* GetCasterAsActor()const;
  BSTArray<BSSoundHandle,BSTArrayHeapAllocator> hSounds;BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > hDesiredTarget;MagicItem* pCurrentSpell;unsigned int eState;float fCastingTimer,fCurrentSpellCost,fMagnitudeOverride,fNextTargetUpdate,fProjectileTimer;
  void FinishCast();void StartReady();void InterruptCast(bool);
 };
-class IAnimationGraphManagerHolder{public:virtual ~IAnimationGraphManagerHolder();};
 class BSAnimationGraphManager;class SimpleAnimationGraphManagerLoadingTask;
 class SimpleAnimationGraphManagerHolder:public IAnimationGraphManagerHolder{public:BSTSmartPointer<BSAnimationGraphManager> spAnimationGraphManager;NiPointer<SimpleAnimationGraphManagerLoadingTask> spLoadingTask;};
-template<class E>class BSTEventSink{public:virtual ~BSTEventSink();};struct BSAnimationGraphEvent;
+struct BSAnimationGraphEvent;
 struct RefAttachTechniqueInput{unsigned char attachTechniqueInput[32];TESObjectREFR* pObject;TESRace* pRace;bhkWorld* pHavokWorld;unsigned int uiCollisionGroup;BSFixedString TechniqueSuffix;};
 class BGSLoadGameSubBuffer{public:unsigned char Buffer[8];};
 class ActorMagicCaster:public MagicCaster,public SimpleAnimationGraphManagerHolder,public BSTEventSink<BSAnimationGraphEvent>{
@@ -881,7 +888,6 @@ class ActorValueInfo;
 // src: RTTI
 class EffectSetting;
 // src: RTTI
-class NiAVObject;
 // src: RTTI
 class TESImageSpaceModifier;
 
@@ -2230,13 +2236,6 @@ public:
     uint32_t m_handle;
 };
 
-// src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
 
 // src: PC_PDB_2019
 class TESForm
@@ -2257,7 +2256,6 @@ public:
     static void SaveControllerManager(NiControllerManager* apManager, BGSSaveGameBuffer* apSaveGameBuffer, float afTime);
 };
 
-class HandleManager;
 
 // src: PC_PDB_2019 (NiPointer<T>; released explicitly here)
 template <class T>
@@ -2269,13 +2267,6 @@ public:
     T* m_pObject;
 };
 
-// src: symbol map (BSPointerHandleManagerInterface<T, HandleManager>)
-template <class T, class Manager>
-class BSPointerHandleManagerInterface
-{
-public:
-    static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arPointer);
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
@@ -2503,15 +2494,6 @@ void ActorMagicCaster::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 
 // @f4 0x140c54210
 namespace ns_ActorMagicCaster_LoadGame {
-// src: PC_PDB_2019
-class MemoryManager
-{
-public:
-    void Deallocate(void* apMemory, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apInstance, uint32_t* apState);
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;     // the memory manager singleton
 extern uint32_t MemoryManager_Instance_uiinitFence;          // its initialization fence (2 = ready)
@@ -2582,12 +2564,6 @@ public:
     char* pBuffer;      // 00
 };
 
-// src: PC_PDB_2019
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 // src: PC_PDB_2019
 class SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder
@@ -3602,8 +3578,6 @@ typedef uint64_t vfunc_t(...);
 class BSAudioManager;
 class BSSoundHandle;
 class ImageSpaceModifierInstanceForm;
-class NiAVObject;
-class NiPoint3;
 namespace BSISoundDescriptor {
 struct ExtraResolutionData;
 }
@@ -3726,14 +3700,11 @@ class MagicItem;
 class Actor;
 class NiNode;
 class TESObjectREFR;
-class MagicTarget;
 class BGSArtObject;
 class IOManager;
 namespace MagicSystem {
 enum CannotCastReason;
 }
-class NiObjectNET : public NiRefObject {};
-class NiAVObject : public NiObjectNET {};
 class NiNode : public NiAVObject {};
 class MagicCaster {
 public:
@@ -3982,7 +3953,6 @@ int32_t ActorMagicCaster_lambda_019470d1_operator_call(void** owner)
 // @f4 0x140c550b0
 namespace ns_SourceActionMap_DoAction {
 class TESFile;
-class TESObjectREFR;
 
 enum DEFAULT_OBJECT : int; // src: PC_PDB_2019
 
@@ -3990,13 +3960,6 @@ enum DEFAULT_OBJECT : int; // src: PC_PDB_2019
 class BGSKeyword : public TESForm {};
 class BGSAction : public BGSKeyword {};
 
-// src: PC_PDB_2019 0x14006b2a0
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 // src: modding community default object manager layout
 class BGSDefaultObjectManager : public TESForm, public BSTSingletonImplicit<BGSDefaultObjectManager>
@@ -4310,14 +4273,6 @@ int ActorMagicCaster_lambda_2c86464a_operator_call(void* apArg1)
 
 // @f4 0x140c556e0
 namespace ns_ActorMagicCaster_lambda_321ee459_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -4548,7 +4503,6 @@ public:
     const char* data;
 };
 
-class Actor;
 class ActorWardHealthChannel;
 
 // Intrusive reference count base.  src: reasoned (zeroed before the vtable store, i.e. by a base constructor)
@@ -4618,10 +4572,6 @@ extern "C" char BSAnimationGraphChannel_vftable[];
 // Copies a fixed string.  src: symbol (??0BSFixedString@@QEAA@AEBV0@@Z)
 extern "C" void BSFixedString_ctor_2(void* pDestination, const void* pSource);
 
-// The engine's fixed string.  src: RTTI (BSFixedString)
-struct BSFixedString {
-    uint8_t m_pad00[0x08];
-};
 
 // The animation graph channel.  src: RTTI (BSAnimationGraphChannel)
 struct BSAnimationGraphChannel {

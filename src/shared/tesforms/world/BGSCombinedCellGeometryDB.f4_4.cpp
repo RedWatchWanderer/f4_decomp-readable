@@ -6,20 +6,13 @@
 #include "BSTSmallArrayHeapAllocator_48.h"
 #include <intrin.h>
 #include <new>
+#include "shared/BSTAtomicValue.h"
 
 // @f4 0x14035c540
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BGSCombinedCellGeometryDB_ModelDB_QueuedHandles_AddRequest_char {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-template <class T> struct BSTAtomicValue {
-  T value;
-  unsigned compareExchange(T expected, T desired) {
-    return _InterlockedCompareExchange(&value, desired, expected);
-  }
-  void decrement() { _InterlockedDecrement(&value); }
-  void increment() { _InterlockedIncrement(&value); }
-};
 struct BSSafeSleep {
   unsigned attempts;
   BSSafeSleep() : attempts(0) {}

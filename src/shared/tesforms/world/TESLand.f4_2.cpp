@@ -5,6 +5,8 @@
 #include "BSSimpleList.h"
 #include <intrin.h>
 #include "shared/TESChildCell.h"
+#include "TESFileContainer.h"
+#include "NiPointer.h"
 
 // @f4 0x1403a2be0
 namespace ns_TESObjectLAND_PreloadGrassData {
@@ -118,10 +120,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 TESFileContainer
-struct TESFileContainer {
-    const TESFileArray* pArray;
-};
 
 // src: PC_PDB_2019 TESForm (layout)
 class TESForm : public BaseFormComponent {
@@ -326,26 +324,6 @@ public:
 
 static_assert(sizeof(BGSQueuedGrassModelHandles) == 208, "BGSQueuedGrassModelHandles");
 
-// A reference-counting pointer.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // BGSQueuedGrassModelHandles::BGSQueuedGrassModelHandles(aePriority, apParent).  src: PC_PDB_2019 0x14018f870
 BGSQueuedGrassModelHandles* BGSQueuedGrassModelHandles_ctor(void* apThis, IO_TASK_PRIORITY aePriority, QueuedFile* apParent) throw();

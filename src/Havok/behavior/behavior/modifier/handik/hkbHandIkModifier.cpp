@@ -11,6 +11,7 @@
 #include "shared/HkReferencedObject.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "shared/hkbVariableBindingSet.h"
 
 // @f4 0x141ee16b0
 namespace ns_hkMath_quadCos_hkbHandIkModifier {
@@ -479,12 +480,6 @@ namespace ns_hkbHandIkModifier_isValid {
 
 class hkbCharacter;
 
-class hkbVariableBindingSet : public hkReferencedObject
-{
-public:
-    struct Binding;
-    const Binding* findBindingByMemberPath(const char* memberPath) const;
-};
 
 class hkbBindable : public hkReferencedObject
 {
@@ -831,13 +826,7 @@ namespace ns_hkbHandIkModifier_ctor_hkFinishLoadedObjectFlag {
 typedef int8_t hkInt8;
 typedef int16_t hkInt16;
 
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_finishing;
-};
 
-struct hkContainerHeapAllocator;
 
 template<typename T, typename Allocator>
 class hkArray
@@ -853,22 +842,8 @@ public:
     int m_capacityAndFlags;
 };
 
-template<typename ENUM, typename STORAGE>
-class hkEnum
-{
-public:
-    STORAGE m_storage;
-};
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
 
-    uint32_t m_memSizeAndRefCount;
-};
-
-class hkbVariableBindingSet;
 class hkbBindable;
 
 class hkbBindable : public hkReferencedObject
@@ -1004,13 +979,6 @@ public:
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 namespace hkbHandIkModifier
 {
@@ -1299,13 +1267,6 @@ public:
 	virtual void Free(void* p, int numBytes);
 };
 
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 struct Hand
 {
@@ -1420,11 +1381,6 @@ LocalHashSlot* hkArrayBase_hkbHandIkModifier_InternalHandData_reserve(LocalHashT
 namespace ns_hkArrayBase_hkbHandIkModifier_Hand_clear {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-struct hkStringPtr
-{
-    uint8_t unknown000[8];
-    ~hkStringPtr();
-};
 
 namespace hkbHandIkDriverInfo
 {
@@ -1467,13 +1423,6 @@ public:
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 struct Elem
 {
@@ -1519,36 +1468,8 @@ namespace ns_hkArrayBase_hkbHandIkModifier_Hand_copy {
 // src: PC_PDB_2019 0x141ee51a0
 // hkArrayBase<hkbHandIkModifier::Hand>::copy
 
-struct hkVector4f
-{
-    __m128 m_quad;
 
-    hkVector4f& operator=(const hkVector4f& rhs)
-    {
-        m_quad = rhs.m_quad;
-        return *this;
-    }
-};
 
-struct hkQuaternionf
-{
-    __m128 m_vec;
-
-    hkQuaternionf& operator=(const hkQuaternionf& rhs)
-    {
-        m_vec = rhs.m_vec;
-        return *this;
-    }
-};
-
-class hkStringPtr
-{
-public:
-    hkStringPtr& operator=(const hkStringPtr& rhs);
-
-private:
-    const char* m_stringAndFlag;
-};
 
 typedef unsigned char hkBool;
 

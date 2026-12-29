@@ -9,6 +9,8 @@
 #include <cstdint>
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140cfc9f0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -256,10 +258,6 @@ struct BSTScatterTableDefaultHashPolicy
 {
 };
 
-template <class K, class V, class KVStorage>
-struct BSTScatterTableEntry
-{
-};
 
 template <class K, class V, class KVStorage, class HashPolicy, class Allocator, int Size>
 struct BSTScatterTableTraits
@@ -291,8 +289,6 @@ public:
 
 class BGSCellNumericIDArrayMap;
 
-template <class T, class Allocator>
-class BSTArray;
 
 typedef BSTScatterTableTraits<unsigned int, unsigned int, BSTScatterTableDefaultKVStorage,
     BSTScatterTableDefaultHashPolicy<unsigned int>,
@@ -354,23 +350,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    BSTArray() {}
-
-    static void* operator new(size_t, void* memory) { return memory; }
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
-
-    uint32_t Add(const T& item)
-    {
-        uint32_t index = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), this->capacity, sizeof(T));
-        if (index != 0xffffffff)
-            new (static_cast<T*>(this->data) + index) T(item);
-        return index;
-    }
-};
 
 struct BSTScatterTableDefaultKVStorage {
     template <class E>

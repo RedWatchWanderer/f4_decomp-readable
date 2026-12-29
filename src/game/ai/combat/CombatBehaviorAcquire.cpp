@@ -48,6 +48,22 @@
 #include "shared/ReadWriteLock.h"
 #include "shared/Registrant.h"
 #include "shared/SortedRange.h"
+#include "shared/FixedString.h"
+#include "Actor.h"
+#include "shared/CombatState.h"
+#include "shared/CombatInventory.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "NiPointer.h"
+#include "shared/BGSObjectInstance.h"
+#include "BSHandleRefObject.h"
+#include "shared/HandleManager.h"
+#include "shared/CombatBehaviorAction.h"
+#include "TESObjectREFR.h"
+#include "shared/Form.h"
+#include "AIProcess.h"
+#include "BaseFormComponent.h"
+#include "shared/Less.h"
+#include "shared/CombatBehaviorStaticBlackboardBase.h"
 
 // @f4 0x1410cc4e0
 namespace ns_CombatBehaviorAcquire_lambda_3917b636_operator_call {
@@ -306,30 +322,8 @@ class BGSLoadGameBuffer {
 // A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 };
-class BGSSaveGameBuffer;
 
 
-// A counted reference.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* object)
-    {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            m_pObject = object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public NiRefObject {
@@ -349,7 +343,6 @@ public:
 class CombatPath : public CombatObject {
 };
 
-class TESForm;
 class TBO_InstanceData;
 
 // A handle to a reference.  src: PC_PDB_2019 BSPointerHandle
@@ -357,11 +350,6 @@ struct Unknown_RefHandle {
     uint32_t uiHandle;
 };
 
-// An object and its instance data.  src: PC_PDB_2019 BGSObjectInstance
-struct BGSObjectInstance {
-    TESForm* pObject;
-    TBO_InstanceData* spInstanceData;
-};
 
 // The object an actor goes to pick up.  src: PC_PDB_2019 CombatAcquireObject
 class CombatAcquireObject {
@@ -555,19 +543,6 @@ struct ActorVirtuals {
     void (*ExitFurniture)(Actor* actor);
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    long refCount;
-
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 class Actor {
 public:
@@ -618,7 +593,6 @@ public:
     explicit BSPointerHandle(uint32_t value) : Handle(value) {}
 };
 
-class HandleManager;
 
 template <class T, class Manager = HandleManager>
 class BSPointerHandleManagerInterface {
@@ -748,7 +722,6 @@ private:
     float duration;
 };
 
-class CombatBehaviorAction {};
 
 class CombatBehaviorUseTurret : public CombatBehaviorAction {
 public:
@@ -825,7 +798,6 @@ public:
     CombatObjectBase() {}
 };
 
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 class CombatObjectSaveLoadManager;
 
@@ -904,39 +876,9 @@ void CombatAcquireSearchDebugData_dtor(Object* apThis)
 
 // @f4 0x1410d0a70
 namespace ns_CombatAcquireSearchDebugData_SaveGame {
-class TESForm
-{
-public:
-    virtual ~TESForm();
 
-    uint8_t pad08[0x20 - 0x08];
-};
 
-// stand-in: BSHandleRefObject (the refcount of a reference)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();          // 08
 
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&m_refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long m_refCount;           // 08
-};
-
-// src: RTTI (TESObjectREFR)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
-
-// src: RTTI (Actor)
-class Actor : public TESObjectREFR
-{
-};
 
 // src: symbol map (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ActorHandle& handle, Actor*& actor);
@@ -1561,14 +1503,6 @@ int CombatBehaviorAcquire_lambda_3305ca87_operator_call(Object* apArg1, Object2*
 
 // @f4 0x1410d2ab0
 namespace ns_CombatBehaviorAcquire_lambda_ee113a09_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -1796,7 +1730,6 @@ public:
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-class TESForm;
 class TBO_InstanceData;
 
 class BGSObjectInstance
@@ -1878,7 +1811,6 @@ void CombatBehaviorMemberFunc_operator_cast_bool_bool_AIProcess(void* self) {
 namespace ns_BSTArray_Add_BSTTuple_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_float_BSScrapArrayAllocator {
 // src: PC_PDB_2019 0x1410d3050
 
-class TESObjectREFR;
 
 // A handle's packed index/age bits.  src: PC_PDB_2019 (name)
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
@@ -2466,12 +2398,7 @@ bool OpEquals::Apply<unsigned int, CombatBehaviorMemberFunc<CombatBehaviorContex
 
 // @f4 0x1410d3af0
 namespace ns_ArrayPartitionRecursive_CombatBehaviorFindObject {
-class TESForm;
 class TBO_InstanceData;
-class BGSObjectInstance {
-    TESForm* pObject;
-    TBO_InstanceData* spInstanceData;
-};
 class CombatAcquireObject {
     unsigned hRef;
     BGSObjectInstance Object;
@@ -2642,8 +2569,6 @@ void BSTArray<Entry, BSScrapArrayAllocator>::ConstructItems<RefHandle, float>(
 
 // @f4 0x1410d3f50
 namespace ns_CombatBehaviorTree_CreateConditionalNode_AIProcess {
-class AIProcess {};
-struct MemoryManager;
 struct StringEntry;
 struct BehaviorNode;
 
@@ -3519,7 +3444,6 @@ void Collection::BGSInventoryList_ForEach_ActorUtils_ArmorRatingVisitor(void* ar
 // @f4 0x1410d4820
 namespace ns_TESContainer_ForEachContainerObject_lambda_0fdc3fe5 {
 namespace BSContainer { enum ForEachResult {kStop,kContinue}; }
-class BaseFormComponent {public:virtual ~BaseFormComponent();};
 class TESBoundObject;
 class ExtraDataList;
 class BSIntrusiveRefCounted {public:unsigned int uiRefCount;};
@@ -3765,8 +3689,6 @@ void QuickSort_CombatBehaviorFindObject(CountedList* list, void* key) {
 
 // @f4 0x1410d4e40
 namespace ns_QuickSort_CombatBehaviorFindObject_ObjectData_BSTArrayHeapAllocator {
-// The empty ordering functor passed by address.  src: reasoned name
-struct Less {};
 
 // An array sorted in place; the element count sits at +0x10.  src: reasoned name
 struct SortedArray {
@@ -3855,7 +3777,6 @@ namespace ns_AutoRegisterCreator_ctor_CombatAcquireSearchDebugData {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatAcquireSearchDebugData;
-class CombatObjectBase;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
 template <class T>
@@ -4251,10 +4172,6 @@ namespace ns_CombatBehaviorTreeNodeObject3_ctor_CombatBehaviorAcquireResource {
 struct StringEntry;
 struct BehaviorNode;
 
-struct FixedString
-{
-    StringEntry* entry;
-};
 
 struct AcquireResourceNode
 {
@@ -4577,7 +4494,6 @@ namespace ns_CombatAcquireObject_ctor_CombatBehaviorAcquire_2 {
 // field types, their members after offsets)
 
 class TBO_InstanceData;
-class TESForm;
 
 struct BSPointerHandle_TESObjectREFR_BSUntypedPointerHa_606f
 {
@@ -4685,7 +4601,6 @@ Object* CombatBehaviorAcquireFurniture_ctor_CombatAcquireObject(Object* apThis, 
 
 // @f4 0x1410d58b0
 namespace ns_CombatBehaviorAcquireFurniture_ctor {
-struct TESForm;  // src: PDB 1.10.155
 
 // src: PDB 1.10.155 - NiPoint3
 struct NiPoint3
@@ -4715,12 +4630,6 @@ struct NiPointer
 struct CombatPath;
 struct CombatAimController;
 
-// src: PDB 1.10.155 - BGSObjectInstance
-struct BGSObjectInstance
-{
-    TESForm* pObject;
-    void* spInstanceData;
-};
 
 // src: PDB 1.10.155 - BGSObjectInstance::BGSObjectInstance
 extern "C" void BGSObjectInstance_ctor_TESForm(BGSObjectInstance* apThis, void* apObject, void* apInstanceData);
@@ -4758,10 +4667,6 @@ struct CombatBehavior : CombatBehaviorAccessors
 {
 };
 
-// src: PDB 1.10.155 - CombatBehaviorAction
-struct CombatBehaviorAction : CombatBehavior
-{
-};
 
 // src: PDB 1.10.155 - CombatBehaviorAcquireFurniture
 struct CombatBehaviorAcquireFurniture : CombatBehaviorAction
@@ -4811,12 +4716,6 @@ public:
     void* spInstanceData;
 };
 
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& pt) : x(pt.x), y(pt.y), z(pt.z) {}
-    float x, y, z;
-};
 
 class CombatAcquireObject
 {
@@ -4912,7 +4811,6 @@ public:
 };
 extern const NiPoint3 NiPoint3_ZERO; // NiPoint3::ZERO
 
-class TESForm;
 class TBO_InstanceData;
 
 class BGSObjectInstance
@@ -4923,7 +4821,6 @@ public:
     TBO_InstanceData* pInstanceData;
 };
 
-template <class T, class B> class CombatBehaviorStaticBlackboardBase {};
 template <class T> class CombatBehaviorContext : public CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<T, CombatBehaviorContextBase> >
 {
 };
@@ -5136,7 +5033,6 @@ void* CombatBehaviorFindObject_ObjectData_ctor(Object2* apArg1, Object* apArg2, 
 
 // @f4 0x1410d5cd0
 namespace ns_CombatBehaviorFindObject_ObjectData_ctor_CombatBehaviorAcquire {
-class TESForm;
 class TBO_InstanceData;
 
 class NiPoint3
@@ -5529,24 +5425,6 @@ void CombatBehaviorAcquireFurniture_dtor(const ObservedLayout1* typed1)
 
 // @f4 0x1410d6240
 namespace ns_CombatBehaviorAcquireItem_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -7633,10 +7511,6 @@ void CombatBehaviorTreeNodeObject1_CombatBehaviorRepeat_float_Enter(RepeatNode_1
 
 // @f4 0x1410d7bb0
 namespace ns_CombatBehaviorTreeNodeObject3_Enter_CombatBehaviorAcquireResource {
-struct FixedString
-{
-    const void* entry;
-};
 
 struct ResourceAcquisition
 {
@@ -7851,24 +7725,8 @@ public:
 };
 
 // src: RTTI (class key)
-class Actor;
 
-// The combat state of an actor.  src: RTTI
-class CombatState {
-public:
-    // CombatState::GetUnreachableTargetDistance(Actor*)  // src: modding community (Buffout 4 PDB)
-    float CombatState_GetUnreachableTargetDistance(Actor* target);
 
-    uint8_t pad000[0x6D];
-    bool fleeing;  // src: reasoned (set when a flee context starts)
-};
-
-// The items an actor uses in combat.  src: RTTI
-class CombatInventory {
-public:
-    // CombatInventory::ForceEquipmentUpdate(void)  // src: modding community (Buffout 4 PDB)
-    void CombatInventory_ForceEquipmentUpdate();
-};
 
 // Runs an actor's combat.  src: RTTI
 class CombatController {
@@ -7972,12 +7830,6 @@ namespace ns_CombatBehaviorTreeCreateContextNode_Exit_CombatBehaviorContextAcqui
 
 struct CombatBehaviorThread;
 
-struct CombatBehaviorStack                     // src: PDB 1.10.155
-{
-    uint8_t* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiSize;
-};
 
 struct CombatBehaviorObjectPtr                 // src: PDB 1.10.155
 {
@@ -8720,18 +8572,6 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorUseTurret_GetType()
 // @f4 0x1410d8770
 namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorContextAcquireObject {
 struct CombatBehaviorTreeNode;
-struct BehaviorFrame {
-    const CombatBehaviorTreeNode* node;
-    unsigned int offset;
-};
-struct BehaviorFrames {
-    unsigned int capacity;
-    union { BehaviorFrame* heap; BehaviorFrame local[16]; } storage;
-    unsigned int size;
-    const BehaviorFrame* data() const {
-        return (capacity & 0x80000000) ? storage.local : storage.heap;
-    }
-};
 class CombatBehaviorThread {
 public:
     struct ObjectPtr {

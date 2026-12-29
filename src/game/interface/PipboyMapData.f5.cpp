@@ -7,6 +7,8 @@
 #include "BSTEventSource.h"
 #include "TESObjectREFR.h"
 #include <math.h>
+#include "shared/HandleManager.h"
+#include "shared/PipboyDataGroup.h"
 
 // @f4 0x140c24a60
 namespace ns_PipboyMapData_ProcessEvent_ActorValueEvents {
@@ -38,7 +40,6 @@ public:
 };
 
 struct MapMarkerData;
-class HandleManager;
 
 template<class T>
 class NiPointer
@@ -118,12 +119,6 @@ public:
     T* GetMember(const BSFixedString& arName);
 };
 
-class PipboyDataGroup
-{
-public:
-    virtual ~PipboyDataGroup();
-    unsigned char pad_08[0x90];
-};
 
 extern "C"
 {

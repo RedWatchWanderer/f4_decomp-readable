@@ -10,6 +10,13 @@
 #include "BSSpinLock.h"
 #include "shared/BGSTypedItem.h"
 #include "shared/IProcedureTreeExecState.h"
+#include "shared/IAIWorldLocation.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/BSPathingSolution.h"
+#include "shared/ActorHandle.h"
+#include "shared/HandleManager.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x1406d0110
 namespace ns_BGSProcedureEscortExecState_ctor {
@@ -39,12 +46,8 @@ public:
     T* pObject;
 };
 
-class IAIWorldLocation;
 class PathingRequest;
-class BSPathingRequest;
 class BSActorPathingMessageQueue;
-class BSPathingSolution;
-struct ActorHandle;
 
 class AITimeStamp
 {
@@ -165,8 +168,6 @@ public:
   };
 };
 
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -237,21 +238,6 @@ namespace TESObjectREFR_Events {
 void SendEscortWaitStop(const NiPointer<TESObjectREFR> &ahActor) throw();
 }
 
-struct BSTArrayIteratorBase {
-  ~BSTArrayIteratorBase() {}
-};
-template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
-  T *current;
-  explicit BSTArrayIterator(T *p) : current(p) {}
-  T &operator*() const { return *current; }
-  BSTArrayIterator &operator++() {
-    ++current;
-    return *this;
-  }
-  bool operator!=(const BSTArrayIterator &other) const {
-    return current != other.current;
-  }
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -285,16 +271,8 @@ struct BGSProcedureCleanUpContext {
   Actor *pActor;
 };
 
-class IProcedureTreeExecState {
-public:
-  virtual ~IProcedureTreeExecState();
-protected:
-  virtual void CleanUp(BGSProcedureCleanUpContext &arContext);
-};
 
-template <class T, class Base> class BGSTypedItem : public Base {};
 
-class IAIWorldLocation;
 class PathingRequest;
 
 class BGSProcedureEscortExecState

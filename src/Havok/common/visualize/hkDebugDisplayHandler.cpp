@@ -20,26 +20,9 @@ namespace ns_hkDebugDisplayHandler_updateGeometry {
 typedef unsigned __int64 hkUlong;
 typedef __m128 hkQuadFloat32;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult() {}
-    hkResult(hkResultEnum b) { m_enum = b; }
 
-    hkResultEnum m_enum;
-};
-
-class hkBool;
-class hkTransformf;
-class hkQsTransformf;
 class hkDisplayGeometry;
-template <typename T>
-class hkArrayBase;
 
 class hkColor
 {
@@ -56,25 +39,7 @@ struct hkGeometry
     };
 };
 
-class hkVector4f
-{
-public:
-    hkQuadFloat32 m_quad;
-};
 
-class hkMatrix4f
-{
-public:
-    hkMatrix4f() {}
-
-    // src: PC_PDB_2019 0x14197d8d0
-    void set(const hkQsTransformf& qt);
-
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-    hkVector4f m_col3;
-};
 
 class hkDebugDisplayHandler
 {
@@ -117,27 +82,9 @@ namespace ns_hkDebugDisplayHandler_updateGeometries {
 typedef unsigned __int64 hkUlong;
 typedef __m128 hkQuadFloat32;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult() {}
-    hkResult(hkResultEnum b) { m_enum = b; }
 
-    bool operator==(hkResultEnum e) const { return m_enum == e; }
-
-    hkResultEnum m_enum;
-};
-
-class hkBool;
-class hkMatrix4f;
 class hkDisplayGeometry;
-template <typename T>
-class hkArrayBase;
 
 class hkColor
 {
@@ -154,30 +101,9 @@ struct hkGeometry
     };
 };
 
-class hkVector4f
-{
-public:
-    hkQuadFloat32 m_quad;
-};
 
-class hkMatrix3f
-{
-public:
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-};
 
-class hkRotationf : public hkMatrix3f
-{
-};
 
-class hkTransformf
-{
-public:
-    hkRotationf m_rotation;
-    hkVector4f m_translation;
-};
 
 class hkDebugDisplayHandler
 {
@@ -253,102 +179,23 @@ hkResult hkDebugDisplayHandler::skinGeometry(hkUint64* ids, int numIds, const hk
 namespace ns_hkDebugDisplayHandler_displayFrame_hkQsTransformf {
 typedef uint32_t hkUint32;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResultEnum m_enum;
-};
 
 namespace hkColor
 {
     typedef hkUint32 Argb;
 }
 
-class hkTransformf;
-class hkQsTransformf;
 
-class hkVector4f
-{
-public:
-    void setTransformedPos(const hkTransformf& t, const hkVector4f& v);
-    void setTransformedPos(const hkQsTransformf& t, const hkVector4f& v);
 
-    // (Havok declares these HK_FORCE_INLINE.)
-    __forceinline void setZero() { m_quad = _mm_setzero_ps(); }
-    __forceinline void set(float a, float b, float c, float d) { m_quad = _mm_setr_ps(a, b, c, d); }
-    __forceinline float& operator()(int i) { return m_quad.m128_f32[i]; }
-    __forceinline void setAdd(const hkVector4f& a, const hkVector4f& b) { m_quad = _mm_add_ps(a.m_quad, b.m_quad); }
-    __forceinline void setSub(const hkVector4f& a, const hkVector4f& b) { m_quad = _mm_sub_ps(a.m_quad, b.m_quad); }
 
-    __m128 m_quad;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    mutable hkUint32 m_memSizeAndRefCount;
-};
 
-struct hkContainerHeapAllocator;
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    T& operator[](int i) const { return m_data[i]; }
 
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
-class hkMatrix3f
-{
-public:
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-};
 
-class hkRotationf : public hkMatrix3f
-{
-};
-
-class hkTransformf
-{
-public:
-    hkRotationf m_rotation;
-    hkVector4f m_translation;
-};
-
-class hkQuaternionf
-{
-public:
-    hkVector4f m_vec;
-};
-
-class hkQsTransformf
-{
-public:
-    // hkQsTransformf::setFromTransformNoScale
-    void setFromTransform(const hkTransformf& t);
-
-    hkVector4f m_translation;
-    hkQuaternionf m_rotation;
-    hkVector4f m_scale;
-};
 
 // hkColor::RED, hkColor::GREEN, hkColor::BLUE
 extern const hkColor::Argb hkColor_RED;
@@ -419,101 +266,23 @@ void hkDebugDisplayHandler::displayFrame(const hkQsTransformf& worldFromLocal, f
 namespace ns_hkDebugDisplayHandler_displayFrame_hkTransformf {
 typedef uint32_t hkUint32;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResultEnum m_enum;
-};
 
 namespace hkColor
 {
     typedef hkUint32 Argb;
 }
 
-class hkTransformf;
-class hkQsTransformf;
 
-class hkVector4f
-{
-public:
-    void setTransformedPos(const hkTransformf& t, const hkVector4f& v);
-    void setTransformedPos(const hkQsTransformf& t, const hkVector4f& v);
 
-    // (Havok declares these HK_FORCE_INLINE.)
-    __forceinline void setZero() { m_quad = _mm_setzero_ps(); }
-    __forceinline float& operator()(int i) { return m_quad.m128_f32[i]; }
-    __forceinline void setAdd(const hkVector4f& a, const hkVector4f& b) { m_quad = _mm_add_ps(a.m_quad, b.m_quad); }
-    __forceinline void setSub(const hkVector4f& a, const hkVector4f& b) { m_quad = _mm_sub_ps(a.m_quad, b.m_quad); }
 
-    __m128 m_quad;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    mutable hkUint32 m_memSizeAndRefCount;
-};
 
-struct hkContainerHeapAllocator;
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    T& operator[](int i) const { return m_data[i]; }
 
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
-class hkMatrix3f
-{
-public:
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-};
 
-class hkRotationf : public hkMatrix3f
-{
-};
-
-class hkTransformf
-{
-public:
-    hkRotationf m_rotation;
-    hkVector4f m_translation;
-};
-
-class hkQuaternionf
-{
-public:
-    hkVector4f m_vec;
-};
-
-class hkQsTransformf
-{
-public:
-    // hkQsTransformf::setFromTransformNoScale
-    void setFromTransform(const hkTransformf& t);
-
-    hkVector4f m_translation;
-    hkQuaternionf m_rotation;
-    hkVector4f m_scale;
-};
 
 class hkDebugDisplayHandler
 {
@@ -620,33 +389,13 @@ void hkDebugDisplayHandler::displayArrow(const hkVector4f& from, const hkVector4
 namespace ns_hkDebugDisplayHandler_displayStar {
 typedef uint32_t hkUint32;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResultEnum m_enum;
-};
 
 namespace hkColor
 {
     typedef hkUint32 Argb;
 }
 
-class hkVector4f
-{
-public:
-    // (Havok declares these HK_FORCE_INLINE.)
-    __forceinline void setZero() { m_quad = _mm_setzero_ps(); }
-    __forceinline float& operator()(int i) { return m_quad.m128_f32[i]; }
-    __forceinline void setAdd(const hkVector4f& a, const hkVector4f& b) { m_quad = _mm_add_ps(a.m_quad, b.m_quad); }
-    __forceinline void setSub(const hkVector4f& a, const hkVector4f& b) { m_quad = _mm_sub_ps(a.m_quad, b.m_quad); }
-
-    __m128 m_quad;
-};
 
 class hkDebugDisplayHandler
 {
@@ -775,66 +524,20 @@ namespace ns_hkDebugDisplayHandler_addGeometryHash {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
 
-struct hkResult
-{
-    int m_enum;
-};
 
 namespace hkColor
 {
     typedef hkUint32 Argb;
 }
 
-class hkReferencedObject;
 class hkDisplayGeometryBuilder;
 
-class hkVector4f
-{
-public:
-    hkVector4f() {}
-    hkVector4f(const hkVector4f& v) : m_quad(v.m_quad) {}
-    hkVector4f& operator=(const hkVector4f& v)
-    {
-        m_quad = v.m_quad;
-        return *this;
-    }
 
-    // (Havok declares this HK_FORCE_INLINE.)
-    __forceinline void setNeg4(const hkVector4f& v)
-    {
-        __m128i mask = _mm_insert_epi16(_mm_setzero_si128(), 0x8000, 1);
-        mask = _mm_shuffle_epi32(mask, 0);
-        m_quad = _mm_xor_ps(_mm_castsi128_ps(mask), v.m_quad);
-    }
-
-    __m128 m_quad;
-};
-
-class hkTransformf
-{
-public:
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-    hkVector4f m_translation;
-};
 
 // hkVector4f constant HK_QUADREAL_MAX and hkTransformf::getIdentity()
 extern const hkVector4f g_vectorfConstants_33_m128_f32_0;
 extern const hkTransformf g_vectorfConstants_29_m128_f32_0;
 
-class hkAabb
-{
-public:
-    void setEmpty()
-    {
-        m_min = g_vectorfConstants_33_m128_f32_0;
-        m_max.setNeg4(g_vectorfConstants_33_m128_f32_0);
-    }
-
-    hkVector4f m_min;
-    hkVector4f m_max;
-};
 
 class hkDebugDisplayHandler
 {
@@ -949,10 +652,6 @@ protected:
     void* m_firstNonLifoEnd;
 };
 
-struct hkMatrix4f
-{
-    float m[16];
-};
 
 template<typename T>
 void hkDeallocateStack(T* ptr, int n);
@@ -971,9 +670,6 @@ namespace ns_hkLocalBuffer_hkMatrix4f_ctor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-class hkMatrix4f {
-    float elements[16];
-};
 
 class hkLifoAllocator {
 public:
@@ -998,12 +694,6 @@ private:
     char* m_end;
 };
 
-template <class T>
-class hkFixedArray {
-protected:
-    T* m_data;
-    int m_size;
-};
 
 template <class T>
 class hkLocalBuffer : public hkFixedArray<T> {
@@ -1024,13 +714,6 @@ hkLocalBuffer<hkMatrix4f>::hkLocalBuffer(int capacity, const char*) {
 namespace ns_hkArray_hkDisplayGeometry_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419d0a20)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1062,13 +745,6 @@ template struct hkArray<Elem>;
 namespace ns_hkInplaceArray_hkDisplayGeometry_1_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419d0a90)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1100,13 +776,6 @@ template struct hkArray<Elem>;
 namespace ns_hkInplaceArray_hkDisplayGeometry_8_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419d0af0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1172,9 +841,6 @@ public:
     ~hkLocalBuffer();
 };
 
-class hkMatrix4f {
-    float elements[16];
-};
 
 // src: PC_PDB_2019 0x1419d0b50
 template <>
@@ -1219,13 +885,6 @@ void hkArrayBase_hkDisplayGeometry_clearAndDeallocate(ValueBuffer* buffer, Alloc
 namespace ns_hkArray_hkDisplayGeometry_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419d0c90)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 

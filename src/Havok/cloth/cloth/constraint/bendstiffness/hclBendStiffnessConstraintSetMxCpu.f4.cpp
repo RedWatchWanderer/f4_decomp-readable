@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hclConstraintSet.h"
 
 // @f4 0x141f7c220
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -70,10 +71,6 @@ public:
     int m_initialCapacity;
 };
 
-class hclConstraintSet : public hkReferencedObject {
-    hkStringPtr m_name;
-    unsigned m_type;
-};
 
 // The reader member and next method names are ours.
 template <class Batch>

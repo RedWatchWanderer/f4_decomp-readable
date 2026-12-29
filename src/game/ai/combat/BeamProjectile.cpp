@@ -23,6 +23,11 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/SharedObject.h"
+#include "NiObjectNET.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "NiTransform.h"
+#include "Setting.h"
 
 // @f4 0x140fa4180
 namespace ns_BeamProjectile_lambda_3917b636_operator_call {
@@ -710,14 +715,7 @@ struct NiRTTI {
 
 class NiTimeController;
 
-class NiObjectNET : public NiRefObject {
-public:
-    const char* name;
-    NiTimeController* controllers;
-};
 
-class NiAVObject : public NiObjectNET {
-};
 
 class NiTimeController : public NiRefObject {
 public:
@@ -736,24 +734,7 @@ public:
 
 struct BSProceduralGeomEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class Event>
-class BSTEventSource {
-public:
-    BSSpinLock lock;
-    BSTArrayHeapAllocator sinksAlloc;
-    BSTArrayBase sinksBase;
-    BSTArrayHeapAllocator pendingRegAlloc;
-    BSTArrayBase pendingRegBase;
-    BSTArrayHeapAllocator pendingUnregAlloc;
-    BSTArrayBase pendingUnregBase;
-    bool notifying;
-};
 
 class BSProceduralLightningController : public NiTimeController {
 public:
@@ -936,14 +917,6 @@ namespace ns_ScaleBeamUtil_UpdateBound {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 (NiTransform, 0x40 bytes)
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;      // 0x00
-    NiPoint3 m_Translate;    // 0x30
-    float m_fScale;          // 0x3c
-};
 
 // src: reasoned layout (NiBound, 0x10 bytes: center and radius; the radius slot also has an int view, as the game
 // copies it with an integer load and store)
@@ -958,32 +931,7 @@ public:
     };                    // 0xc
 };
 
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;      // 0x10
-    void* m_spControllers;      // 0x18
-    void* m_spExtra;            // 0x20
-};
 
-// src: PC_PDB_2019 (NiAVObject; only the members used here are named)
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiAVObject* m_pkParent;              // 0x28
-    NiTransform m_kLocal;                // 0x30
-    NiTransform m_kWorld;                // 0x70
-    NiBound m_kWorldBound;               // 0xb0
-    NiTransform m_kPreviousWorld;        // 0xc0
-    void* m_spCollisionObject;           // 0x100
-    unsigned __int64 m_uFlags;           // 0x108
-    unsigned __int64 uiUserData;         // 0x110
-    float fFadeAmount;                   // 0x118
-    unsigned char eMultType;             // 0x11c
-    unsigned char cMeshLODFadingLevel;   // 0x11d
-    unsigned char ucCurrentMeshLODLevel; // 0x11e
-    unsigned char ucPreviousMeshLODLevel;// 0x11f
-};
 
 // src: PC_PDB_2019 (BSGeometry; only the model bound is used here)
 class BSGeometry : public NiAVObject
@@ -1741,14 +1689,7 @@ struct NiRTTI {
 
 class NiTimeController;
 
-class NiObjectNET : public NiRefObject {
-public:
-    const char* name;
-    NiTimeController* controllers;
-};
 
-class NiAVObject : public NiObjectNET {
-};
 
 class NiTimeController : public NiRefObject {
 public:
@@ -1767,24 +1708,7 @@ public:
 
 struct BSProceduralGeomEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class Event>
-class BSTEventSource {
-public:
-    BSSpinLock lock;
-    BSTArrayHeapAllocator sinksAlloc;
-    BSTArrayBase sinksBase;
-    BSTArrayHeapAllocator pendingRegAlloc;
-    BSTArrayBase pendingRegBase;
-    BSTArrayHeapAllocator pendingUnregAlloc;
-    BSTArrayBase pendingUnregBase;
-    bool notifying;
-};
 
 class BSProceduralLightningController : public NiTimeController {
 public:
@@ -2568,15 +2492,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BeamProjectile()
 
 // @f4 0x142ab4950
 namespace ns_init_cBeamMaxRaycastResults {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -2740,16 +2656,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BeamProjectile()
 
 // @f4 0x142be8460
 namespace ns_atexit_cBeamMaxRaycastResults {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* cBeamMaxRaycastResults;

@@ -7,6 +7,7 @@
 #include "hkMultiMap.h"
 #include "shared/HashSlot.h"
 #include "shared/hkObj.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141a767a0
 namespace ns_hknpRagdollKeyFrameHierarchyController_ctor_hkArrayBase {
@@ -228,14 +229,6 @@ void hknpRagdollKeyFrameHierarchyController::updateControlData(
 
 // @f4 0x141a76a20
 namespace ns_hknpRagdollKeyFrameHierarchyController_reinitialize {
-struct hknpBodyId
-{
-    enum { INVALID = 0x7fffffff };
-    bool isValid() const { return m_value != INVALID; }
-    bool operator!=(const hknpBodyId& o) const { return m_value != o.m_value; }
-    static hknpBodyId invalid() { hknpBodyId b; b.m_value = INVALID; return b; }
-    uint32_t m_value;
-};
 
 class hknpWorld;
 
@@ -339,59 +332,8 @@ class hkMemoryAllocator;
 // Shared heap allocator used by the container classes.
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-// src: reasoned name
-struct hkResult
-{
-    hkResult() {}
 
-    int m_enum; // src: reasoned name
-};
 
-class hkArrayUtil
-{
-public:
-    // src: PC_PDB_2019 0x1414d7140
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-
-// src: reasoned name
-template <class T>
-class hkArray
-{
-public:
-    // src: reasoned name
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF
-    };
-
-    T* begin() { return m_data; }
-    int getSize() const { return m_size; }
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    T& operator[](int i) { return m_data[i]; }
-
-    // src: reasoned name
-    void reserve(int n)
-    {
-        if (getCapacity() < n)
-        {
-            int cap2 = 2 * getCapacity();
-            int newSize = n < cap2 ? cap2 : n;
-            hkArrayUtil::_reserve(hkContainerHeapAllocator_s_alloc, this, newSize, sizeof(T));
-        }
-    }
-
-    // src: reasoned name
-    void setSize(int n)
-    {
-        reserve(n);
-        m_size = n;
-    }
-
-    T* m_data;              // src: reasoned name
-    int m_size;             // src: reasoned name
-    int m_capacityAndFlags; // src: reasoned name
-};
 
 // src: reasoned name
 struct hkaBone
@@ -717,18 +659,7 @@ public:
 extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
 struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };
-struct hkResult { hkResult() {} hkResult(int e) : m_enum(e) {} int m_enum; };
 struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem); };   // hkContainerTempAllocator::s_alloc
-struct hkContainerTempAllocator { static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; } };
-template <typename T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 template <typename T, typename Allocator>
 class hkArray : public hkArrayBase<T> {
 public:

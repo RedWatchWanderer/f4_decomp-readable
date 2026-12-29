@@ -3,6 +3,8 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "TESForm.h"
+#include "shared/TESDataHandler.h"
+#include "NiPointer.h"
 
 inline BaseFormComponent::~BaseFormComponent() {}
 class BSFixedStringCS : public BSFixedString {
@@ -21,10 +23,6 @@ public:
 struct TES {
   char state[0x18];
   GridCellArray *pGridCellA;
-};
-struct TESDataHandler {
-  char state[0x100d];
-  bool bClearingData;
 };
 struct CellGrassData;
 class TESRegionList {
@@ -54,9 +52,6 @@ public:
 };
 class TESObjectLAND : public TESForm {};
 class NavMesh;
-template <class T> class NiPointer {
-  T *ptr;
-};
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {

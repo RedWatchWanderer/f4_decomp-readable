@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "shared/Factory.h"
 #include "shared/MovementMessage.h"
+#include "MemoryManager.h"
 
 // @f4 0x142536860
 namespace ns_MovementMessageBlocked_ctor {
@@ -120,7 +121,6 @@ AutoRegisterCreator_ctor_MovementMessageBlocked_Registrar* AutoRegisterCreator_c
 namespace ns_AutoRegisterFactory_ctor_MovementMessageBlocked {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
-class MovementMessage;
 class MovementMessageBlocked;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
@@ -213,13 +213,11 @@ Factory* AutoRegisterPathing_ctor_MovementMessageBlocked(Factory* factory, uint3
 // @f4 0x142536b00
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementMessageBlocked {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementMessage;
 
 // src: RTTI (IBSTCreator<MovementMessage>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -247,13 +245,11 @@ void* IBSTCreator<MovementMessage>::AutoRegisterCreator_scalar_deleting_dtor_Mov
 // @f4 0x142536b50
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementMessageBlocked {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementMessage;
 
 // src: RTTI (IBSTCreator<MovementMessage>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -310,13 +306,11 @@ void *CreatorStub::Destroy(unsigned char flag)
 // @f4 0x142536bf0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementMessageBlocked {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementMessage;
 
 // src: RTTI (IBSTCreator<MovementMessage>, vtable slot 0 is its scalar deleting destructor)
 template <class T>

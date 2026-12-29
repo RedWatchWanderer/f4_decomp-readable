@@ -16,6 +16,18 @@
 #include "shared/CombatPathT.h"
 #include "shared/CombatPathingGoalPolicyStandard.h"
 #include "BSFixedString.h"
+#include "NiPointer.h"
+#include "shared/CombatCoverEdgeLocation.h"
+#include "shared/HandleManager.h"
+#include "BSHandleRefObject.h"
+#include "shared/CombatPathingGoalPolicyFindCover.h"
+#include "shared/CombatPathingSearchPolicyStandard.h"
+#include "shared/CombatPathBuilder.h"
+#include "shared/OwnedObject.h"
+#include "shared/Handler.h"
+#include "shared/CombatPathDestinationNone.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "shared/IBSTCreator.h"
 
 // @f4 0x141009a60
 namespace ns_CombatCoverSearchData_dtor {
@@ -39,19 +51,6 @@ struct HeapArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 
-// A counted reference to a NiRefObject.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 // src: PC_PDB_2019 (class name); layout src: reasoned (the destructor's code)
 class CombatCoverSearchData {
@@ -184,12 +183,6 @@ struct CombatCoverEdgeSegment {
     float fLOSOffsetArray[2];
 };
 
-// A place along a stretch of cover.  src: PC_PDB_2019 (CombatCoverEdgeLocation layout)
-struct CombatCoverEdgeLocation {
-    uint16_t usCoverEdgeIndex;
-    uint16_t usCoverEdgeSegmentIndex;
-    float fCoverOffset;
-};
 
 // The zero point.  src: PC_PDB_2019 (NiPoint3::ZERO)
 extern Unknown_Point NiPoint3_ZERO;
@@ -278,24 +271,6 @@ CombatCoverSearch::CombatCoverSearch(const CombatCoverSearchData& arSearchData)
 
 // @f4 0x14100ae70
 namespace ns_CombatCoverSearch_SetCoverLocation {
-// src: PC_PDB_2019 (class name)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-    uint32_t unk0C;
-};
 
 // src: PC_PDB_2019 (class name)
 template <class T>
@@ -823,13 +798,7 @@ void CombatCoverUtilities::GetConnectedCoverHeight(const CombatCoverEdge& arStar
 
 // @f4 0x141010ce0
 namespace ns_CombatCoverUtilities_GetDynamicCoverUpdateTimeStamp {
-class NiRefObject {public:virtual ~NiRefObject();virtual void DeleteThis();
- // src: PC_PDB_2019 NiRefObject::m_uiRefCount at8.
- long m_uiRefCount;
- void DecRefCount(){unsigned int newRefCount=_InterlockedDecrement(&m_uiRefCount);if(newRefCount==0)DeleteThis();}
-};
 class BSNavmeshObstacleData:public NiRefObject {public:unsigned __int64 LastUpdateTime()const{return *reinterpret_cast<const unsigned __int64*>(reinterpret_cast<const char*>(this)+272);}};
-template<class T>class NiPointer {T*pObject;public:NiPointer():pObject(0){}~NiPointer(){if(pObject)pObject->DecRefCount();}T*operator->()const{return pObject;}};
 class BSNavmesh {public:bool GetObstacleForTriangle(unsigned short,NiPointer<BSNavmeshObstacleData>&)const;};
 class AITimeStamp {public:float fTimeStamp;AITimeStamp():fTimeStamp(-FLT_MAX){}};
 extern unsigned __int64 appTimer_uiLastTime;
@@ -918,28 +887,6 @@ public:
     unsigned long long pad_0010;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class CombatCoverUtilities
 {
@@ -1017,19 +964,6 @@ struct HeapArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 
-// A counted reference to a NiRefObject.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 // src: PC_PDB_2019 (class name; destructor bound)
 class CombatObjectBase {
@@ -1057,7 +991,6 @@ CombatMantlePathController::~CombatMantlePathController()
 namespace ns_CombatMantlePathController_Update {
 // src: PC_PDB_2019 0x141013370
 
-class HandleManager;
 class CombatCoverLocation;
 
 template <int IndexBits, int AgeBits>
@@ -1075,35 +1008,7 @@ public:
     BSPointerHandle(const BSPointerHandle& arOther) : H(arOther) {}
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&uiRefCount, -1) - 1) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-    long uiRefCount;
-};
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : pObject(0) {}
-    ~NiPointer()
-    {
-        if (pObject) {
-            pObject->DecRefCount();
-        }
-    }
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
-    T* pObject;
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -1366,23 +1271,6 @@ public:
     Handle kHandle;
 };
 
-// NiRefObject's reference count with the handle index above its low ten bits: the object is deleted when they reach zero.
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer
@@ -1587,10 +1475,6 @@ public:
     char pad[0x110];
 };
 // src: RTTI
-class CombatPathingGoalPolicyFindCover {};
-// src: RTTI
-class CombatPathingSearchPolicyStandard {};
-// src: RTTI
 template<class B, class G, class S> class CombatPathBuilderT : public B {
 public:
     CombatPathBuilderT(const NiPointer<NiRefObject>& actor, void* data) : B(actor, data) {}
@@ -1628,8 +1512,6 @@ public:
     char pad[0x1c8];
 };
 // src: RTTI
-class CombatPathingSearchPolicyStandard {};
-// src: RTTI
 template<class B, class G, class S> class CombatPathBuilderT : public B {
 public:
     CombatPathBuilderT(const NiPointer<NiRefObject>& actor, void* data) : B(actor, data) {}
@@ -1657,7 +1539,6 @@ public:
 };
 
 class CombatNavmeshSearch;
-class CombatPathBuilder;
 
 class CombatPathingRequest {
 public:
@@ -1760,7 +1641,6 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicy
 // @f4 0x1410184f0
 namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyStandard {
 // src: PC_PDB_2019 0x1410184f0
-class CombatPathBuilder;
 class CombatNavmeshSearch;
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer { public: T* pPtr; };
@@ -1934,7 +1814,6 @@ namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyFindCover {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
-struct OwnedObject;
 
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t alignment, bool aligned);    // src: symbol map (MemoryManager::Allocate)
@@ -2006,7 +1885,6 @@ struct Source {
 };
 
 struct Queue;
-struct Handler;
 
 extern Queue* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 extern Handler* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
@@ -2175,7 +2053,6 @@ public:
     bool bBackwardSearch, bLargeActor, bCanWalk, bCanSwim, bCanFloat;
 };
 
-class CombatPathDestinationNone {};
 
 typedef CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone> SharedPath;
 
@@ -2205,7 +2082,6 @@ CombatObjectBase* BSTDerivedCreator<SharedPath, CombatObjectBase>::Create() cons
 
 // @f4 0x14101d0d0
 namespace ns_BSTDerivedCreator_CombatCoverSearchDebugData_CombatObjectBase_Create {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -2227,7 +2103,6 @@ public:
 };
 
 class CombatObjectSaveLoadManager;
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 template<class T, class Manager, class Save, class Load>
 class CombatObjectT : public CombatObjectBase {};
@@ -2267,12 +2142,6 @@ public:
     virtual ~CombatCoverSearchDebugData();
 };
 
-template<class Base>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator();
-    virtual Base* Create() const = 0;
-};
 
 template<class Derived, class Base>
 class BSTDerivedCreator : public IBSTCreator<Base> {
@@ -2382,32 +2251,8 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence) throw();
 
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  volatile long refCount;
-};
 class CombatObject : public NiRefObject {};
 
-template <class T> class NiPointer {
-public:
-  T *object;
-  NiPointer &operator=(T *p) {
-    T *old = object;
-    if (old != p) {
-      if (p)
-        _InterlockedIncrement(&p->refCount);
-      object = p;
-      if (old) {
-        unsigned int uiCount = _InterlockedDecrement(&old->refCount);
-        if (uiCount == 0)
-          old->DeleteThis();
-      }
-    }
-    return *this;
-  }
-};
 
 class BSPathingSolution;
 extern void BSPathingSolution_dtor(BSPathingSolution *self) throw();
@@ -2494,7 +2339,6 @@ public:
 extern CombatPathManager *BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
 class CombatObjectSaveLoadManager;
-class BGSSaveGameBuffer;
 template <class T, class M, class S, class L> class CombatObjectT {
 public:
   static T *Load(L *apLoadGameBuffer) throw();
@@ -2541,7 +2385,6 @@ public:
   void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) throw();
   char pad[0x18];
 };
-class CombatPathingGoalPolicyFindCover;
 
 template <class G, class S> class CombatPathingRequestGeneric;
 template <class T> class CombatPathRequest {
@@ -2596,32 +2439,8 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence) throw();
 
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  volatile long refCount;
-};
 class CombatObject : public NiRefObject {};
 
-template <class T> class NiPointer {
-public:
-  T *object;
-  NiPointer &operator=(T *p) {
-    T *old = object;
-    if (old != p) {
-      if (p)
-        _InterlockedIncrement(&p->refCount);
-      object = p;
-      if (old) {
-        unsigned int uiCount = _InterlockedDecrement(&old->refCount);
-        if (uiCount == 0)
-          old->DeleteThis();
-      }
-    }
-    return *this;
-  }
-};
 
 class BSPathingSolution;
 extern void BSPathingSolution_dtor(BSPathingSolution *self) throw();
@@ -2708,7 +2527,6 @@ public:
 extern CombatPathManager *BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
 class CombatObjectSaveLoadManager;
-class BGSSaveGameBuffer;
 template <class T, class M, class S, class L> class CombatObjectT {
 public:
   static T *Load(L *apLoadGameBuffer) throw();
@@ -2744,14 +2562,12 @@ public:
   char pad[0x98 - sizeof(T)];
 };
 
-class CombatPathDestinationNone {};
 
 class CombatPathingSearchPolicyStandard {
 public:
   void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) throw();
   char pad[0x18];
 };
-class CombatPathingGoalPolicyFindCover;
 
 template <class G, class S> class CombatPathingRequestGeneric;
 template <class T> class CombatPathRequest {
@@ -2805,32 +2621,8 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence) throw();
 
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  volatile long refCount;
-};
 class CombatObject : public NiRefObject {};
 
-template <class T> class NiPointer {
-public:
-  T *object;
-  NiPointer &operator=(T *p) {
-    T *old = object;
-    if (old != p) {
-      if (p)
-        _InterlockedIncrement(&p->refCount);
-      object = p;
-      if (old) {
-        unsigned int uiCount = _InterlockedDecrement(&old->refCount);
-        if (uiCount == 0)
-          old->DeleteThis();
-      }
-    }
-    return *this;
-  }
-};
 
 class BSPathingSolution;
 extern void BSPathingSolution_dtor(BSPathingSolution *self) throw();
@@ -2917,7 +2709,6 @@ public:
 extern CombatPathManager *BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
 class CombatObjectSaveLoadManager;
-class BGSSaveGameBuffer;
 template <class T, class M, class S, class L> class CombatObjectT {
 public:
   static T *Load(L *apLoadGameBuffer) throw();
@@ -2961,7 +2752,6 @@ public:
   void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) throw();
   char pad[0x18];
 };
-class CombatPathingGoalPolicyFindCover;
 
 template <class G, class S> class CombatPathingRequestGeneric;
 template <class T> class CombatPathRequest {
@@ -3016,32 +2806,8 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence) throw();
 
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  volatile long refCount;
-};
 class CombatObject : public NiRefObject {};
 
-template <class T> class NiPointer {
-public:
-  T *object;
-  NiPointer &operator=(T *p) {
-    T *old = object;
-    if (old != p) {
-      if (p)
-        _InterlockedIncrement(&p->refCount);
-      object = p;
-      if (old) {
-        unsigned int uiCount = _InterlockedDecrement(&old->refCount);
-        if (uiCount == 0)
-          old->DeleteThis();
-      }
-    }
-    return *this;
-  }
-};
 
 class BSPathingSolution;
 extern void BSPathingSolution_dtor(BSPathingSolution *self) throw();
@@ -3128,7 +2894,6 @@ public:
 extern CombatPathManager *BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
 class CombatObjectSaveLoadManager;
-class BGSSaveGameBuffer;
 template <class T, class M, class S, class L> class CombatObjectT {
 public:
   static T *Load(L *apLoadGameBuffer) throw();
@@ -3169,7 +2934,6 @@ public:
   void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) throw();
   char pad[0x18];
 };
-class CombatPathingGoalPolicyFindCover;
 
 template <class G, class S> class CombatPathingRequestGeneric;
 template <class T> class CombatPathRequest {
@@ -3232,16 +2996,6 @@ public:
     void* pBuffer;                  // 0x00
 };
 
-// The buffer a save file is written through.
-class BGSSaveGameBuffer
-{
-public:
-    virtual void Unused00();
-
-    BGSSaveLoadBuffer Buffer;       // 0x08
-    unsigned int iBufferSize;       // 0x10
-    unsigned int iBufferPosition;   // 0x14
-};
 
 // A pathing object that carries its own reference count after its vtable.
 class BSPathingRequest
@@ -3407,16 +3161,6 @@ public:
     long m_uiRefCount;
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 template <class T>
 class NiPointer
@@ -3567,8 +3311,6 @@ public:
     BSPointerHandle<Actor> hActor;
 };
 
-class CombatPathingGoalPolicyFindCover;
-class CombatPathingSearchPolicyStandard;
 template <class GoalPolicy, class SearchPolicy> class CombatPathingRequestGeneric;
 
 template <class T>

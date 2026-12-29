@@ -6,6 +6,8 @@
 #include <new>
 #include "BSSpinLock.h"
 #include "shared/UIShaderColors.h"
+#include "shared/UsesBSGFXFunctionHandler.h"
+#include "BSTEventSink.h"
 
 // @f4 0x1420f1770
 namespace ns_BSGFxShaderFXTarget_ctor_Scaleform_Value {
@@ -48,9 +50,6 @@ private:
 };
 
 class BSGFxFunctionBase;
-class UsesBSGFXFunctionHandler {
-    BSTArray<BSGFxFunctionBase*> functions;
-};
 
 class BSGFxObject : public Scaleform::GFx::Value, public UsesBSGFXFunctionHandler {
 public:
@@ -201,9 +200,6 @@ private:
 };
 
 class BSGFxFunctionBase;
-class UsesBSGFXFunctionHandler {
-    BSTArray<BSGFxFunctionBase*> functions;
-};
 
 class BSGFxObject : public Scaleform::GFx::Value, public UsesBSGFXFunctionHandler {
 public:
@@ -354,9 +350,6 @@ private:
 };
 
 class BSGFxFunctionBase;
-class UsesBSGFXFunctionHandler {
-    BSTArray<BSGFxFunctionBase*> functions;
-};
 
 class BSGFxObject : public Scaleform::GFx::Value, public UsesBSGFXFunctionHandler {
 public:
@@ -507,9 +500,6 @@ private:
 };
 
 class BSGFxFunctionBase;
-class UsesBSGFXFunctionHandler {
-    BSTArray<BSGFxFunctionBase*> functions;
-};
 
 class BSGFxObject : public Scaleform::GFx::Value, public UsesBSGFXFunctionHandler {
 public:
@@ -631,12 +621,6 @@ namespace BSTGlobalEvent {
 }
 struct ApplyColorUpdateEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();

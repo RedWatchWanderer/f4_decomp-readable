@@ -1,5 +1,6 @@
 // Functions of game/magic/DualValueModifierEffect in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x140c5cdc0
 namespace ns_DualValueModifierEffect_IsCausingHealthDamage {
@@ -12,11 +13,6 @@ public:
     ActorValueInfo* pHealth;  // D8
 };
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 // src: PC_PDB_2019 (class name).  Reasoned layout.
 class EffectSetting {

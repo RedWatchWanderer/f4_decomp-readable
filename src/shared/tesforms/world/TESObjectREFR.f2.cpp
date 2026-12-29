@@ -22,11 +22,22 @@
 #include <new>
 #include <algorithm>
 #include "shared/Vector3.h"
+#include "BSTSingletonImplicit.h"
+#include "BSHandleRefObject.h"
+#include "NiAVObject.h"
+#include "BSReadWriteLock.h"
+#include "BSIntrusiveRefCounted.h"
+#include "AIProcess.h"
+#include "NiPoint3A.h"
+#include "OBJ_REFR.h"
+#include "ActorValueStorage.h"
+#include "TESObjectREFR.h"
+#include "Actor.h"
+#include "shared/NiColor.h"
 
 // @f4 0x1403eebb0
 namespace ns_TESObjectREFR_UpdateSoundCallBack {
 class Actor;
-class AIProcess;
 class ExtraDataList;
 class BGSSoundOutput;
 class BGSSoundCategory;
@@ -399,9 +410,6 @@ struct LOADED_REF_DATA {
     NiAVObject* data3D;   // 0x08  src: modding community
 };
 
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject {
-};
 
 class TESObjectREFR;
 
@@ -565,8 +573,6 @@ class DialogueResponse;
 class ExtraDataList;
 class ExtraSayToTopicInfo;
 class MenuTopicManager;
-class NiAVObject;
-class NiPoint3;
 class PlayerCamera;
 class PlayerCharacter;
 class TESObjectREFR;
@@ -616,10 +622,6 @@ extern void MenuTopicManager_SpeakerShutMenu(MenuTopicManager *self, class TESOb
                           class BGSScene *apCurrentScene,
                           bool abShutMenu) throw();
 
-class NiPoint3 {
-public:
-  float x, y, z;
-};
 struct __declspec(align(16)) AlignedPoint : NiPoint3 {
   float w;
 };
@@ -1223,18 +1225,7 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-// src: PDB 1.10.155
-class __declspec(align(16)) NiPoint3A : public NiPoint3
-{
-};
 
-// src: PDB 1.10.155
-struct __declspec(align(16)) OBJ_REFR
-{
-    NiPoint3A Angle;                   // 0x00
-    NiPoint3A Location;                // 0x10
-    TESBoundObject* pObjectReference;  // 0x20
-};
 
 // src: PDB 1.10.155
 struct PlayerCharacter
@@ -1625,8 +1616,6 @@ float TESObjectREFR::GetWeightInContainer()
 // @f4 0x140400830
 namespace ns_TESObjectREFR_ModBaseActorValue {
 struct ActorValueInfo;
-struct ActorValueStorage;
-struct TESObjectREFR;
 struct ActorValueEventSource;
 
 struct ActorValueChangeEvent
@@ -1641,12 +1630,6 @@ struct ReferenceDispatch
     void (*addChange)(TESObjectREFR*, uint32_t);
 };
 
-struct TESObjectREFR
-{
-    const ReferenceDispatch* dispatch;
-
-    void AddChange(uint32_t flags) { dispatch->addChange(this, flags); }
-};
 
 struct ReferenceActorValueOwner
 {
@@ -1692,30 +1675,7 @@ struct TESObjectREFR;
 struct ActorValueInfo;
 struct ActorValueModifiers;
 struct ActorValueEventSource;
-struct Actor;
 
-struct TESForm
-{
-    virtual ~TESForm();
-    virtual void InitializeComponent();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void VisitComponent();
-    virtual void CopyComponentFrom();
-    virtual void CopyComponent();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual bool Load();
-    virtual bool LoadPartial();
-    virtual bool LoadEdit();
-    virtual TESForm* CreateDuplicateForm();
-    virtual bool AddChange(uint32_t changeFlags);
-
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formId;
-    uint64_t formRuntimeData;
-};
 
 struct ReferenceInterfaces
 {
@@ -1832,22 +1792,6 @@ void ActorValueOwner::TESObjectREFR_ModActorValue(int32_t modifier, ActorValueIn
 
 // @f4 0x140401df0
 namespace ns_TESObjectREFR_GetLookingAtLocation {
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-    NiPoint3(const NiPoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) {}
-
-    NiPoint3 operator+(const NiPoint3& arPoint) const { return NiPoint3(x + arPoint.x, y + arPoint.y, z + arPoint.z); }
-    NiPoint3 operator*(float afScalar) const { return NiPoint3(x * afScalar, y * afScalar, z * afScalar); }
-    bool operator==(const NiPoint3& arPoint) const { return x == arPoint.x && y == arPoint.y && z == arPoint.z; }
-    bool operator!=(const NiPoint3& arPoint) const { return !operator==(arPoint); }
-
-    float x;
-    float y;
-    float z;
-};
 
 // A NiPoint3 padded to 16 bytes for SIMD math.
 __declspec(align(16)) class NiPoint3A
@@ -2078,11 +2022,6 @@ namespace ns_TESObjectREFR_GetSplineGenerationParams {
 
 extern float fBendableSplineSagPct_uValue_str;
 
-struct NiColor {
-    float r;
-    float g;
-    float b;
-};
 
 struct SplineGenerationParams {
     NiPoint3 kStart;            // 0x00
@@ -2172,17 +2111,6 @@ namespace ns_TESObjectREFR_SetAngleOnReference {
 // TESObjectREFR::SetAngleOnReference (Shared/TESForms/World/TESObjectREFR.cpp): sets the reference's rotation and
 // marks the change for the save game.
 
-// src: PC_PDB_2019 (NiPoint3)
-class NiPoint3
-{
-public:
-    bool operator==(const NiPoint3& pt) const { return x == pt.x && y == pt.y && z == pt.z; }
-    bool operator!=(const NiPoint3& pt) const { return !(*this == pt); }
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: PC_PDB_2019 (OBJ_REFR: the reference's angle, then its location)
 struct OBJ_REFR
@@ -2207,7 +2135,6 @@ enum FormType
 
 extern float DEG_360_TESObjectREFR;   // 2 pi
 
-class Actor;
 
 // src: RTTI / CommonLibF4 (TESForm vtable: slot 13 AddChange)
 class TESForm
@@ -2469,19 +2396,6 @@ extern void TESWorldSpace_RemoveFromPersistentRefData(TESWorldSpace *self, TESOb
 extern void TESObjectREFR_EnsureStartingPosition(TESObjectREFR *self);
 extern void TESWorldSpace_AddToPersistentRefData(TESWorldSpace *self, TESObjectREFR *apRef);
 
-class NiPoint3 {
-public:
-    float x, y, z;
-    bool operator!=(const NiPoint3& rhs) const {
-        return x != rhs.x || y != rhs.y || z != rhs.z;
-    }
-    NiPoint3& operator=(const NiPoint3& rhs) {
-        x = rhs.x;
-        y = rhs.y;
-        z = rhs.z;
-        return *this;
-    }
-};
 
 struct TESObjectCELL {
     unsigned char components[0x40];
@@ -2561,7 +2475,6 @@ public:
     char attributes[0xd0];
     ActorValueInfo* pMORALITY;
 };
-template<class T> class BSTSingletonImplicit { public: static T& QInstance(); };
 class ActorValueOwner {
 public:
     virtual ~ActorValueOwner();
@@ -2854,21 +2767,6 @@ float WorldReference::TESObjectREFR_GetDistanceFromReference(const WorldReferenc
 #pragma push_macro("VPAD4")
 namespace ns_TESObjectREFR_TransChangeCallback {
 
-class NiPoint3 {
-public:
-    float x, y, z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-    NiPoint3& operator=(const NiPoint3& p)
-    {
-        x = p.x;
-        y = p.y;
-        z = p.z;
-        return *this;
-    }
-    bool operator!=(const NiPoint3& p) const { return x != p.x || y != p.y || z != p.z; }
-};
 
 __declspec(align(16)) class NiPoint3A : public NiPoint3 {
 public:
@@ -3007,19 +2905,6 @@ public:
     bool SetThreadAllowChanges(bool abValue) throw();
 };
 
-struct BSHandleRefObject {
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long uiRefCount;
-};
 
 struct LOADED_REF_DATA {
     char pad00[0x20];
@@ -3313,19 +3198,6 @@ float TESObjectREFR::GetRelevantWaterHeight() const {
 
 // @f4 0x140410fc0
 namespace ns_TESObjectREFR_UpdateMultiboundShapeTransformsRecursive {
-class NiPoint3 {
-public:
-  float x, y, z;
-
-  NiPoint3() {}
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-};
 
 struct __declspec(align(16)) NiRow {
   float x, y, z, w;
@@ -3520,8 +3392,6 @@ bool TESObjectREFR::UpdateMultiboundShapeTransformsRecursive(
 
 // @f4 0x1404114c0
 namespace ns_TESObjectREFR_AttachEnchantmentVisuals {
-class NiAVObject;
-class TESForm;
 class TESEffectShader;
 class ShaderReferenceEffect;
 
@@ -3854,14 +3724,6 @@ void TESObjectREFR::AttachEnchantmentVisuals(NiAVObject* ap3D, TESForm* apItemOv
 namespace ns_TESObjectREFR_CheckActorValueStorage {
 // src: PC_PDB_2019 0x140412400
 
-// Minimal declarations of the engine types this function touches.
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-};
 
 
 class BaseExtraList {
@@ -4136,7 +3998,6 @@ namespace BSContainer {
     enum ForEachResult { Stop, Continue, SkipChildren };
 }
 
-class TESForm {};
 class TESBoundObject : public TESForm {};
 class TBO_InstanceData;
 class ExtraDataList {
@@ -4157,10 +4018,6 @@ public:
     T* ptr;
 };
 
-class BSIntrusiveRefCounted {
-public:
-    unsigned int uiRefCount;
-};
 
 class BGSInventoryItem {
 public:

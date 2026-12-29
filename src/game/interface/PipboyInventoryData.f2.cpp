@@ -10,6 +10,10 @@
 #include <stddef.h>
 #include "BSFixedString.h"
 #include "shared/BSIntToType.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSTArrayIterator.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
 
 // @f4 0x140c0b750
 namespace ns_PipboyInventoryUtils_GetComparisonDiff {
@@ -302,51 +306,7 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored, TTab
 {
 };
 
-// src: PDB 1.10.155 (class template BSTArrayConstIterator: the comparison, the dereference
-// and the increment)
-template <class T>
-class BSTArrayConstIterator
-{
-    template <class TElement, class TArrayAllocator>
-    friend class BSTArray;
 
-public:
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-protected:
-    BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
-
-    const T* pCurrent;
-};
-
-// src: PDB 1.10.155 (class template BSTArrayIterator: the comparison, the dereference
-// and the increment)
-template <class T>
-class BSTArrayIterator
-{
-    template <class TElement, class TArrayAllocator>
-    friend class BSTArray;
-
-public:
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-protected:
-    BSTArrayIterator(T* apItem) : pCurrent(apItem) {}
-
-    T* pCurrent;
-};
 
 // src: PDB 1.10.155 (class template BSTArray: the allocator and base bases, QSize, begin, end and operator[])
 template <class T, class TAllocator>
@@ -381,26 +341,7 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {
 };
 
-// src: PDB 1.10.155 (class template BSTEventSink: the virtual destructor and the unnamed second slot)
-template <class T>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-    virtual void unknown008();
-};
 
-// src: PDB 1.10.155 (class template BSTEventSource: members)
-template <class TEvent>
-class BSTEventSource
-{
-private:
-    BSSpinLock mLock;                                                     // 00
-    BSTArray<BSTEventSink<TEvent>*, BSTArrayHeapAllocator> pSinksA;        // 08
-    BSTArray<BSTEventSink<TEvent>*, BSTArrayHeapAllocator> pPendingRegistersA;   // 20
-    BSTArray<BSTEventSink<TEvent>*, BSTArrayHeapAllocator> pPendingUnregistersA; // 38
-    unsigned char cNotifying;                                             // 50
-};
 
 // src: PDB 1.10.155 (class PipboyValue: virtual slots 0..4 and members; size 0x18)
 class PipboyValue

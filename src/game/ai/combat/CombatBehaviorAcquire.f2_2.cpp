@@ -6,6 +6,8 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <math.h>
+#include "BSPointerHandle.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
 
 // @f4 0x1410cff60
 namespace ns_CombatBehaviorAcquireFurniture_Update {
@@ -63,21 +65,6 @@ public:
   unsigned iBits;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() {}
-  template <class U> BSPointerHandle(const BSPointerHandle<U, Handle> &aRhs) {
-    this->iBits = aRhs.iBits;
-  }
-  template <class U>
-  bool operator==(const BSPointerHandle<U, Handle> &aRhs) const {
-    return this->iBits == aRhs.iBits;
-  }
-  template <class U>
-  bool operator!=(const BSPointerHandle<U, Handle> &aRhs) const {
-    return this->iBits != aRhs.iBits;
-  }
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;
@@ -168,10 +155,6 @@ public:
   }
 };
 
-template <class T> struct BSAutoLockReadLockPolicy {
-  static void Lock(T &lock) { lock.LockForRead(); }
-  static void Unlock(T &lock) { lock.UnlockRead(); }
-};
 typedef BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> BSAutoReadLock;
 
 struct BGSInventoryItem {
@@ -814,10 +797,6 @@ namespace ns_CombatBehaviorFindObject_SearchData_CheckLocation {
 // CombatBehaviorFindObject::SearchData::CheckLocation(arWorldLocation, afDistanceSquared)
 
 
-class NiPoint3 {
-public:
-    float x, y, z;
-};
 
 class BGSWorldLocation {
 public:

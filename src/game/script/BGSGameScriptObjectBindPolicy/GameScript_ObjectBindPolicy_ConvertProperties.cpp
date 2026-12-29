@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
 
 // Converts a merged bound script's saved property values into script variables for a game object.
 
@@ -66,9 +67,6 @@ void SwapValue(TSwapValue& a, TSwapValue& b)
 // The scatter table's empty-chain sentinel.
 extern char BSTScatterTableKernel_deadbeef_SimpleValue;
 
-// src: PC_PDB_2019 (class name)
-struct BSTScatterTableDefaultKVStorage {
-};
 
 // src: PC_PDB_2019 (class name)
 template <class THashKey>

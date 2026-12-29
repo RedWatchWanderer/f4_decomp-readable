@@ -19,27 +19,14 @@
 #include <intrin.h>
 #include "Setting.h"
 #include <stdlib.h>
+#include "shared/QueuedFile.h"
+#include "shared/BSTAtomicValue.h"
 
 // @f4 0x14018f8e0
 namespace ns_BGSQueuedGrassModelHandles_AddRequest {
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(BSFixedString&&);
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 class NiNode;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* pObject;
-};
 
 template <class T, class Policy>
 class BSTSmartPointer
@@ -285,9 +272,6 @@ namespace BSResource
     };
 }
 
-class QueuedFile
-{
-};
 
 class BSQueuedResourceCollectionBase : public QueuedFile
 {
@@ -1119,16 +1103,6 @@ struct MemoryContext {
     ~MemoryContext() { etMemContextS = previous; }
 };
 
-template <class T> class NiPointer {
-  public:
-    T *m_pObject;
-    operator T *() const { return m_pObject; }
-    T *operator->() const { return m_pObject; }
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-};
 
 class BGSGrassManager : public BSTSingletonSDM<BGSGrassManager, BSTSingletonSDMOpStaticBuffer> {
     bool bSavingData;
@@ -1323,18 +1297,6 @@ void BGSGrassManager::Clear()
 namespace ns_BGSGrassManager_ProcessAttachQueue {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);   // Windows API
 
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;   // 0x0
-};
 
 class NiAVObject : public NiRefObject {};
 class BSInstanceTriShape : public NiAVObject {};
@@ -1363,14 +1325,9 @@ public:
 
 class GrassType;
 
-// src: PC_PDB_2019 BSTSDMTraits / BSTSingletonSDMOpStaticBuffer / BSTSingletonSDMBase / BSTSingletonSDM (empty, size 1)
-template <class T> struct BSTSingletonSDMOpStaticBuffer {};
-template <class T, class Op> struct BSTSDMTraits {};
 template <class Traits> struct BSTSingletonSDMBase;
 template <class T, class Op>
 struct BSTSingletonSDMBase<BSTSDMTraits<T, Op> > : BSTSDMTraits<T, Op>, Op {};
-template <class T, template <class> class Op>
-struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Op<T> > > {};
 
 // src: PC_PDB_2019 class layouts BSTHashMap / BSTHashMapBase / BSTScatterTable / BSTScatterTableBase / BSTScatterTableKernel
 // (empty traits, hash policy and allocator bases; the kernel's counters and the table pointer)
@@ -1491,18 +1448,6 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 void *BSResource_DAP_Allocate(unsigned);
 void BSResource_DAP_Deallocate(void *);
 
-template <class T> struct BSTAtomicValue {
-  T value;
-  unsigned compareExchange(T expected, T desired) {
-    return _InterlockedCompareExchange((long *)&value, desired, expected);
-  }
-  void releaseWriter(T desired) {
-    _mm_mfence();
-    _InterlockedExchange((long *)&value, desired);
-  }
-  void decrement() { _InterlockedDecrement((long *)&value); }
-  void increment() { _InterlockedIncrement((long *)&value); }
-};
 struct BSSafeSleep {
   unsigned attempts;
   BSSafeSleep() : attempts(0) {}
@@ -1796,23 +1741,9 @@ ErrorCode BGSGrassManagerDemandGrassModel(const ID &id, EntryHandle &handle) {
 
 // @f4 0x1401961c0
 namespace ns_BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_Add_bool {
-class BSFixedString
-{
-public:
-    BSFixedString(BSFixedString&& amOther);
-    ~BSFixedString();
-
-    struct BSStringPoolEntry* pData;
-};
 
 class NiNode;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 namespace BSModelDB
 {
@@ -2044,18 +1975,8 @@ template void ModelCollection::Add(ModelCollection::HandleType&&, bool, BSFixedS
 
 // @f4 0x140196e80
 namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BSModelDB_NiPointer_NiNode_IEntryDB {
-class BSFixedString {
-public:
-    void* pData;
-    BSFixedString();
-    ~BSFixedString();
-};
 
 class NiNode;
-template <class T> class NiPointer {
-public:
-    T* m_pObject;
-};
 namespace BSModelDB {
     struct DBTraits {
         struct ArgsType {
@@ -2176,18 +2097,6 @@ void BSResource::EntryDBBase<ModelTraits>::ForceLoadEntry(ModelEntry* apEntry, I
 
 // @f4 0x140197ac0
 namespace ns_BSResource_EntryDBBase_QueueToStreamer_BSModelDB {
-// The name half of an extra-data key: eight bytes, one pointer to the interned string. This
-// unit builds one in storage it owns and releases it again, so both ends are explicit calls.
-class BSFixedString
-{
-public:
-    BSFixedString(const char* name);
-    BSFixedString(const BSFixedString& copy);
-    ~BSFixedString();
-
-private:
-    const char* m_str;
-};
 
 // The record the caller names the entry with: the form's own identity, and one bit per part of
 // it the search should honour.
@@ -2291,10 +2200,6 @@ namespace ns_BSResource_Streamer_Request_NiNode {
 namespace BSStringPool { class Entry; }
 
 class NiNode;
-template<class T> class NiPointer {
-public:
-    T* m_pObject;
-};
 
 namespace BSModelDB {
     struct DBTraits {

@@ -18,10 +18,16 @@
 #include "havok_base.h"
 #include "Actor.h"
 #include "shared/TESCameraState.h"
+#include "BSTSingletonSDM.h"
+#include "BSTEventSink.h"
+#include "MemoryManager.h"
+#include "shared/HandleManager.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141248a50
 namespace ns_PlayerCamera_ctor {
-class Actor;
 class TESObjectREFR;
 class TESCameraState;
 struct IdleInputEvent;
@@ -115,7 +121,6 @@ public:
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 template <class T> struct BSTSDMTraits {};
-template <class Traits> struct BSTSingletonSDMOpStaticBuffer {};
 template <class Traits> struct BSTSingletonSDMBase : public Traits {};
 
 // The single instance is registered by the base constructor.
@@ -129,12 +134,6 @@ enum BSEventNotifyControl { BSEventNotifyControl_Continue, BSEventNotifyControl_
 
 template <class Event> class BSTEventSource;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 template <class Event>
 class BSTEventSource {
@@ -271,9 +270,6 @@ void PlayerCamera::PlayerCamera_dtor(){
 // @f4 0x141248ee0
 namespace ns_PlayerCamera_SetCameraRoot {
 class TESCamera;
-struct MemoryManager {
-  void *Allocate(size_t aSize, unsigned aAlignment, bool abAligned);
-};
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *, int *);
@@ -648,7 +644,6 @@ class BSPointerHandle : public Handle
 {
 };
 
-class HandleManager;
 
 // src: PDB 1.10.155 (Entry with its members, IsValid, IsInUse, QAge)
 template <class Handle>
@@ -886,7 +881,6 @@ bool PlayerCamera::GetCameraPosition(NiPoint3& arPosition, bool abAddPlayerPos)
 
 // @f4 0x14124a090
 namespace ns_PlayerCamera_UpdateCameraHeading {
-class HandleManager;
 
 // vtable stand-ins: only the slots this function calls are named
 class TESForm {
@@ -1352,7 +1346,6 @@ template <unsigned A, unsigned B> class BSUntypedPointerHandle {
 public:
   unsigned value;
 };
-template <class T, class Base> class BSPointerHandle : public Base {};
 
 class BSHandleRefObject {
 public:
@@ -1434,7 +1427,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   typedef BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > H;
@@ -1546,7 +1538,6 @@ public:
   BSUntypedPointerHandle() {}
   BSUntypedPointerHandle(const BSUntypedPointerHandle &o) : value(o.value) {}
 };
-template <class T, class Base> class BSPointerHandle : public Base {};
 
 class BSHandleRefObject {
 public:
@@ -1607,7 +1598,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   typedef BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> H;
@@ -1811,7 +1801,6 @@ public:
     T* m_pObject;
 };
 
-class NiAVObject;
 
 // src: PC_PDB_2019 (TESForm)
 class TESForm
@@ -1974,10 +1963,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -1990,9 +1975,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -2028,7 +2010,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 }
 
 
-class NiAVObject;
 class NiNode;
 
 // src: PC_PDB_2019 (BSFixedString)
@@ -2253,9 +2234,6 @@ extern Setting bDisableAutoVanityMode_G;
 // The handle manager's invalid handle.
 extern BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > BSUntypedPointerHandle_21_5_hNull;
 
-class Actor;
-class HandleManager;
-class NiAVObject;
 class NiNode;
 class TESCamera;
 
@@ -2592,12 +2570,6 @@ template <unsigned A, unsigned B> class BSUntypedPointerHandle {
 public:
   unsigned value;
 };
-template <class T, class Base> class BSPointerHandle : public Base {
-public:
-  BSPointerHandle(unsigned v = BSUntypedPointerHandle_21_5_hNull) { this->value = v; }
-  BSPointerHandle(const BSPointerHandle &h) { this->value = h.value; }
-  bool valid() const { return this->value != BSUntypedPointerHandle_21_5_hNull; }
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> Handle;
 
 class BSHandleRefObject {
@@ -2654,7 +2626,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   typedef BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> H;
@@ -3195,18 +3166,7 @@ public:
     }
 };
 
-template<class T> class NiPointer
-{
-public:
-    T* m_pObject;
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-};
 
-class HandleManager;
 template<class T, class M> class BSPointerHandleManagerInterface
 {
 public:
@@ -3387,7 +3347,6 @@ struct CameraTarget
 
 class Actor;
 template<int IndexBits,int AgeBits> class BSUntypedPointerHandle { unsigned int value; };
-template<class T,class H> class BSPointerHandle { H handle; };
 typedef BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > ActorHandle;
 
 class CameraStateRef {
@@ -3437,7 +3396,6 @@ public:
     NiPointer() : ptr(0) {}
     ~NiPointer() { if (ptr) ptr->refBase.DecRef(); }
 };
-class HandleManager;
 template<class T,class Manager> class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(const ActorHandle&, NiPointer<T>&);
@@ -3569,23 +3527,12 @@ struct hknpMotionIdDiscriminant;
 struct hknpBodyQualityIdBaseDiscriminant;
 struct hknpMaterialIdBaseDiscriminant;
 struct hknpMotionPropertiesIdBaseDiscriminant;
-struct hknpBodyId : hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant> {};
-struct hknpMotionId : hkHandle<hkUint32, 0x7fffffff, hknpMotionIdDiscriminant> {};
 typedef hkHandle<hkUint8, 0xff, hknpBodyQualityIdBaseDiscriminant> hknpBodyQualityId;
-struct hknpMaterialId : hkHandle<hkUint16, 0xffff, hknpMaterialIdBaseDiscriminant> {};
 typedef hkHandle<hkUint16, 0xffff, hknpMotionPropertiesIdBaseDiscriminant> hknpMotionPropertiesId;
 
 
 class hkLocalFrame : public hkReferencedObject {};
-class hknpShape;
-class hknpBody {
-public:
-    enum SpuFlagsEnum { DEFAULT_SPU_FLAGS = 0 };
-};
 
-struct hknpCollisionFlags {
-    hkUint32 m_storage;
-};
 
 struct hknpBodyCinfo {
     hknpBodyCinfo(const hknpBodyCinfo&);

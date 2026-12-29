@@ -12,6 +12,7 @@
 #include "OBJ_REFR.h"
 #include "TESForm.h"
 #include <string.h>
+#include "shared/HandleManager.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
@@ -25,8 +26,6 @@ class TESObjectCELL;
 namespace BGSInventoryListEvent {
     struct Event;
 }
-template<class T0> class BSTEventSink;
-template<class T0> class BSTEventSource;
 template<class T0, template<class> class T1> class BSTSmartPointer;
 template<class T0> struct BSTSmartPointerIntrusiveRefCount;
 
@@ -97,8 +96,6 @@ public:
     };
 };
 
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 

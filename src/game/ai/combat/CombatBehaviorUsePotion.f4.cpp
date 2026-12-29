@@ -14,6 +14,12 @@
 #include "shared/CombatBehaviorContextBase.h"
 #include "shared/CombatBehaviorStaticBlackboardBase.h"
 #include "shared/CombatStaticBlackboardMemberArray.h"
+#include "BSTEventSink.h"
+#include "ActorState.h"
+#include "BSFixedString.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/CombatStaticBlackboard.h"
+#include "shared/BGSSaveGameBuffer.h"
 
 // @f4 0x1411d72b0
 namespace ns_CombatBehaviorContextUsePotion_UsePotion {
@@ -89,12 +95,6 @@ public:
     T* pPtr;
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 template <class Event>
 class BSTEventSource
@@ -415,14 +415,6 @@ public:
 };
 
 
-class ActorState
-{
-public:
-    virtual ~ActorState();
-
-    unsigned int uiFlags01;  // +08 guess
-    unsigned int uiFlags02;  // +0C guess
-};
 
 class IPostAnimationChannelUpdateFunctor
 {
@@ -709,7 +701,6 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 {
 };
 
-class BSFixedString;
 class CombatDelegateBase;
 class CombatBehaviorTree;
 class CombatEventSource
@@ -947,22 +938,13 @@ public:
 };
 
 // src: modding community (Buffout 4 PDB)
-class CombatBehaviorContextBase;
 // src: RTTI (class key)
 class CombatBehaviorContextMagic;
 
 // src: modding community (Buffout 4 PDB)
-template <class Context, class Base>
-class CombatBehaviorStaticBlackboardBase;
 
 typedef CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMagic, CombatBehaviorContextBase> ContextBlackboard;
 
-// A singleton made on first use.  src: modding community (Buffout 4 PDB)
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T* QInstance();
-};
 
 // The singleton holding the context's blackboard layout.  src: modding community (Buffout 4 PDB)
 template <>
@@ -1067,13 +1049,10 @@ public:
 };
 
 // src: modding community (Buffout 4 PDB)
-class CombatBehaviorContextBase;
 // src: RTTI (class key)
 class CombatBehaviorContextMagic;
 
 // src: modding community (Buffout 4 PDB)
-template <class Context, class Base>
-class CombatBehaviorStaticBlackboardBase;
 
 typedef CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMagic, CombatBehaviorContextBase> ContextBlackboard;
 
@@ -1163,20 +1142,8 @@ public:
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class CombatBehaviorTreeNode;
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
-template <class T>
-class CombatStaticBlackboard {
-public:
-    CombatStaticBlackboard();
-    void LoadGame(BGSLoadGameBuffer* apBuffer);
-};
 
-class BGSSaveGameBuffer;
 class CombatObjectSaveLoadManager;
 class CombatObjectSharedSaveLoadManager;
 

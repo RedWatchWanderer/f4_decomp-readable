@@ -1,5 +1,8 @@
 #include <cstdint>
 #include <cstddef>
+#include "shared/BSStorage.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/BSStringT.h"
 #define _VARIADIC_MAX 10
 
 extern "C" {
@@ -22,18 +25,7 @@ void __cdecl operator delete(void* p) throw();
 #include "f4_common.h"
 #include "BSTArray.h"
 
-class BSStorage {
-public:
-    virtual ~BSStorage();
-};
 
-class DynamicMemoryManagementPol;
-template <class T, int N, class Alloc>
-class BSStringT {
-public:
-    bool Set(const char* apStr, size_t aLen);
-    void Clear() { Set(str_empty, 0); }
-};
 
 template <class T, class Alloc>
 class BSTArray : public Alloc {

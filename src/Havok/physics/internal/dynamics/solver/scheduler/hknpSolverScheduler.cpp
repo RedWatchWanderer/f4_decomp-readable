@@ -11,6 +11,7 @@
 #include "shared/StackAlloc.h"
 #include "shared/ValueBuffer.h"
 #include "shared/hkObj.h"
+#include "shared/HeapAllocator.h"
 
 // @f4 0x1419e0750
 namespace ns_hknpSolverSchedulerTask_process {
@@ -86,13 +87,6 @@ namespace ns_hknpSolverSchedulerTask_getName {
 // (Havok/Physics/Internal/Dynamics/Solver/Scheduler/hknpSolverScheduler.cpp): names the task for a dependency graph
 // dump as "<code>(<a>,<b>)" from its task data, and gives the graph node's shape attributes.
 
-// src: Havok (hkStringBuf)
-class hkStringBuf
-{
-public:
-    hkStringBuf& operator=(const char* s);
-    void printf(const char* fmt, ...);
-};
 
 // src: Havok (hkTask, reduced)
 class hkTask
@@ -722,13 +716,6 @@ hknpSolveTaskContext::hknpSolveTaskContext() : m_threadIndex(static_cast<int>(re
 namespace ns_hkArray_CellInfo_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419e2290)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -760,13 +747,6 @@ template struct hkArray<Elem>;
 namespace ns_hkInplaceArray_CellInfo_32_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419e2300)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -933,14 +913,6 @@ namespace ns_hkArray_CellInfo_hkContainerHeapAllocator_clearAndDeallocate {
 
 extern char hkContainerHeapAllocator_s_alloc[];
 
-class HeapAllocator {
-public:
-    virtual void Method0();
-    virtual void Method1();
-    virtual void Method2();
-    virtual void Method3();
-    virtual void Free(void* p, int size);
-};
 
 class CellInfo {
 public:

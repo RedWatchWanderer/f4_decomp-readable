@@ -6,6 +6,9 @@
 #include <new>
 #include <stdint.h>
 #include <xmmintrin.h>
+#include "havok_base.h"
+#include "shared/hclFloatVectorAccessor.h"
+#include "shared/hclConstraintSet.h"
 
 // @f4 0x141f78360
 namespace ns_hkMath_quadReciprocalSquareRoot_hclAntiPinchConstraintSetCpu {
@@ -189,33 +192,10 @@ void hclAntiPinchConstraintSet::hclAntiPinchConstraintSet_getBufferUsage(void* t
 
 // @f4 0x141f78750
 namespace ns_hclAntiPinchConstraintSet_apply {
-class hkMemoryAllocator;
 
-template <typename T>
-class hkArrayBase {
-public:
-    int getSize() const { return m_size; }
-    T& operator[](int i) { return m_data[i]; }
-    const T& operator[](int i) const { return m_data[i]; }
 
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
-struct hkContainerHeapAllocator;
 
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T> {
-};
-
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-
-    unsigned short m_memSizeAndFlags;
-    unsigned short m_referenceCount;
-};
 
 class hclBuffer {
 public:
@@ -256,24 +236,7 @@ public:
 };
 
 struct hclSimdVectorAccessor;
-struct hclFloatVectorAccessor;
 
-class hclConstraintSet : public hkReferencedObject {
-public:
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void apply(hclSimClothInstance* simClothInstance, const hclClothInstance* clothInstance, int index, float constraintStiffness, bool preserveVelocity) const = 0;
-
-    const char* m_name;
-    unsigned int m_constraintId;
-    unsigned int m_type;
-};
 
 class hclAntiPinchConstraintSet : public hclConstraintSet {
 public:
@@ -553,11 +516,6 @@ enum hclConstraintSetType {
     HCL_CONSTRAINTSET_INVALID = 0
 };
 
-class hclConstraintSet : public hkReferencedObject {
-public:
-    hkStringPtr m_name;
-    hkEnum<hclConstraintSetType, uint32_t> m_type;
-};
 
 class hclAntiPinchConstraintSet : public hclConstraintSet {
 public:
@@ -959,11 +917,6 @@ enum hclConstraintSetType {
     HCL_CONSTRAINTSET_INVALID = 0
 };
 
-class hclConstraintSet : public hkReferencedObject {
-public:
-    hkStringPtr m_name;
-    hkEnum<hclConstraintSetType, uint32_t> m_type;
-};
 
 class hclAntiPinchConstraintSet : public hclConstraintSet {
 public:
@@ -1121,13 +1074,6 @@ void hclAntiPinchConstraintSet::applyConstraintSetGeneric<hclSimdVectorAccessor>
 
 // @f4 0x141f79300
 namespace ns_hkArray_dtor_hclAntiPinchConstraintInstanceData {
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
 struct hkArray48 {
@@ -1151,7 +1097,6 @@ void hkArray_dtor_hclAntiPinchConstraintInstanceData(hkArray48* self) {
 namespace ns_hclAntiPinchConstraintInstanceData_dtor {
 // Reference: FNV hkxsparselyanimatedenumclass.cpp array destruction. Target contains three arrays; final base type from target vtable binding.
 struct Allocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void slot3();virtual void ReturnMemory(void*,int);};extern Allocator hkContainerHeapAllocator_s_alloc;
-struct hkBaseObject {virtual ~hkBaseObject(){};};
 template<class T>struct Array {T* data;int count,capacity;void Clear(Allocator& allocator){count=0;if((capacity&0x80000000)==0)allocator.ReturnMemory(data,(capacity&0x3fffffff)*sizeof(T));data=0;capacity=0x80000000;}};
 struct Object:hkBaseObject {unsigned __int64 field8;Array<int> first,second;Array<char> third;void hclAntiPinchConstraintInstanceData_dtor();};
 void Object::hclAntiPinchConstraintInstanceData_dtor(){third.Clear(hkContainerHeapAllocator_s_alloc);second.Clear(hkContainerHeapAllocator_s_alloc);first.Clear(hkContainerHeapAllocator_s_alloc);hkBaseObject::~hkBaseObject();}
@@ -1170,71 +1115,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
 void* hclAntiPinchConstraintInstanceData_operator_new(hk_size_t nbytes)
@@ -1256,71 +1143,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
 void hclAntiPinchConstraintInstanceData_operator_delete(void* p, hk_size_t nbytes)
@@ -1429,13 +1258,6 @@ void ByteArray::hkArrayBase_setSize_hkEnum(void* allocator, int n, const uint8_t
 
 // @f4 0x141f796e0
 namespace ns_hkArray_clearAndDeallocate_hclAntiPinchConstraintInstanceData {
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
 struct hkArray48 {

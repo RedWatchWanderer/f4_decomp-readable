@@ -6,6 +6,7 @@
 #include <new>
 #include "shared/hkTypeIsClass.h"
 #include "shared/hkTypeIsPod.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x1414b0880
 #pragma push_macro("HK_FORCE_INLINE")
@@ -47,13 +48,6 @@ enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
 struct hkResult {
     hkResult(hkResultEnum b) : m_enum(b) {}
     hkResultEnum m_enum;
-};
-// Havok's untyped array helpers.  src: modding community (Buffout 4 PDB)
-struct hkArrayUtil {
-    // src: PC_PDB_2019 (bound name)
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-    // src: PC_PDB_2019 (bound name)
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
 };
 // Havok's stack-like allocator for short-lived blocks.  src: modding community (Buffout 4 PDB)
 class hkLifoAllocator : public hkMemoryAllocator {
@@ -257,153 +251,6 @@ typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpCon
 struct hknpBodyId : public hkHandle<unsigned int, 0x7fffffff, hknpBodyIdDiscriminant> {
 };
 
-// Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-// The storage of Havok's dynamic array.  src: modding community (Havok headers)
-template <class T>
-class hkArrayBase {
-public:
-    HK_FORCE_INLINE hkArrayBase() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
-    HK_FORCE_INLINE hkArrayBase(T* buffer, int size, int capacityAndFlags) : m_data(buffer), m_size(size), m_capacityAndFlags(capacityAndFlags) {}
-    // Adds n copies of the given elements, growing through the allocator.  src: PC_PDB_2019 (bound name)
-    void _append(hkMemoryAllocator& alloc, const T* a, int numElems);
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-template <class T, class Allocator = hkContainerHeapAllocator>
-class hkArray : public hkArrayBase<T> {
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    HK_FORCE_INLINE hkArray() {}
-    // An array over a buffer it does not own.  src: modding community (Havok headers)
-    HK_FORCE_INLINE hkArray(T* buffer, int size, int capacity)
-        : hkArrayBase<T>(buffer, size, capacity | DONT_DEALLOCATE_FLAG) {}
-    // An array of n elements.  src: modding community (Havok headers)
-    HK_FORCE_INLINE explicit hkArray(int n)
-    {
-        int cap = n;
-        this->m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-        this->m_data = n ? Allocator::get().template _bufAlloc<T>(cap) : 0;
-        this->m_size = n;
-        this->m_capacityAndFlags = cap ? cap : DONT_DEALLOCATE_FLAG;
-        construct(this->m_data, n, typename hkIsPodType<T>::type());
-    }
-    // An array of n copies of fill.  src: modding community (Havok headers)
-    HK_FORCE_INLINE hkArray(int n, const T& fill)
-    {
-        int cap = n;
-        this->m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-        this->m_data = n ? Allocator::get().template _bufAlloc<T>(cap) : 0;
-        this->m_size = n;
-        this->m_capacityAndFlags = cap ? cap : DONT_DEALLOCATE_FLAG;
-        constructWithCopy(this->m_data, n, fill, typename hkIsPodType<T>::type());
-    }
-    // Default-constructs n elements.  src: modding community (Havok headers)
-    static HK_FORCE_INLINE void construct(T* p, int n, hkTypeIsPod) {}
-    static HK_FORCE_INLINE void construct(T* p, int n, hkTypeIsClass)
-    {
-        for (int i = 0; i < n; ++i)
-            new (p + i) T;
-    }
-    // Grows the storage when needed, at least doubling it.  src: modding community (Havok headers)
-    HK_FORCE_INLINE void setSize(int n)
-    {
-        const int cap = getCapacity();
-        if (cap < n) {
-            const int cap2 = 2 * cap;
-            const int newSize = n < cap2 ? cap2 : n;
-            hkArrayUtil::_reserve(Allocator::get(), this, newSize, sizeof(T));
-        }
-        this->m_size = n;
-    }
-    // Grows to n elements, filling the new ones with fill.  src: modding community (Havok headers)
-    HK_FORCE_INLINE void setSize(int n, const T& fill)
-    {
-        const int oldSize = this->m_size;
-        const int cap = getCapacity();
-        if (cap < n) {
-            const int cap2 = 2 * cap;
-            const int newSize = n < cap2 ? cap2 : n;
-            hkArrayUtil::_reserve(Allocator::get(), this, newSize, sizeof(T));
-        }
-        this->m_size = n;
-        for (int i = oldSize; i < n; i++)
-            this->m_data[i] = fill;
-    }
-    // Adds n elements at the end.  src: modding community (Havok headers)
-    HK_FORCE_INLINE void append(const T* a, int numElems) { this->_append(Allocator::get(), a, numElems); }
-    // A copy of another array.  src: modding community (Havok headers)
-    HK_FORCE_INLINE hkArray(const hkArray& a) { this->_append(Allocator::get(), a.m_data, a.m_size); }
-    // Makes room for n elements, at least doubling the storage.  src: modding community (Havok headers)
-    HK_FORCE_INLINE void reserve(int n)
-    {
-        const int cap = getCapacity();
-        if (cap < n) {
-            const int cap2 = 2 * cap;
-            const int newSize = n < cap2 ? cap2 : n;
-            hkArrayUtil::_reserve(Allocator::get(), this, newSize, sizeof(T));
-        }
-    }
-    // Adds one element at the end and returns it, without constructing it.  src: modding community (Havok headers)
-    HK_FORCE_INLINE T& expandOne()
-    {
-        if (this->m_size == getCapacity())
-            hkArrayUtil::_reserveMore(Allocator::get(), this, sizeof(T));
-        return this->m_data[this->m_size++];
-    }
-    // Adds an element at the end.  src: modding community (Havok headers)
-    HK_FORCE_INLINE void pushBack(const T& t)
-    {
-        if (this->m_size == getCapacity())
-            hkArrayUtil::_reserveMore(Allocator::get(), this, sizeof(T));
-        this->m_data[this->m_size] = t;
-        this->m_size++;
-    }
-    HK_FORCE_INLINE ~hkArray() { clearAndDeallocate(); }
-    HK_FORCE_INLINE int getCapacity() const { return this->m_capacityAndFlags & CAPACITY_MASK; }
-    // Destroys the elements, last first.  src: modding community (Havok headers)
-    HK_FORCE_INLINE void clear()
-    {
-        destruct(this->m_data, this->m_size);
-        this->m_size = 0;
-    }
-    // Destroys n elements, last first.  src: modding community (Havok headers)
-    static HK_FORCE_INLINE void destruct(T* p, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-            p[i].~T();
-    }
-    HK_FORCE_INLINE void clearAndDeallocate()
-    {
-        clear();
-        if ((this->m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get().bufFree(this->m_data, getCapacity() * (int)sizeof(T));
-        this->m_data = 0;
-        this->m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-    HK_FORCE_INLINE int getSize() const { return this->m_size; }
-    HK_FORCE_INLINE T* begin() { return this->m_data; }
-    HK_FORCE_INLINE const T& operator[](int i) const { return this->m_data[i]; }
-    HK_FORCE_INLINE T& operator[](int i) { return this->m_data[i]; }
-    // Adds an element without growing.  src: modding community (Havok headers)
-    HK_FORCE_INLINE void pushBackUnchecked(const T& t)
-    {
-        constructWithCopy(this->m_data + this->m_size, 1, t, typename hkIsPodType<T>::type());
-        this->m_size++;
-    }
-    // Copies t into n places.  src: modding community (Havok headers)
-    static HK_FORCE_INLINE void constructWithCopy(T* p, int n, const T& t, hkTypeIsPod)
-    {
-        for (int i = 0; i < n; ++i)
-            p[i] = t;
-    }
-    static HK_FORCE_INLINE void constructWithCopy(T* p, int n, const T& t, hkTypeIsClass)
-    {
-        for (int i = 0; i < n; ++i)
-            new (p + i) T(t);
-    }
-
-};
 
 // Havok's string pointer (the low bit marks an owned copy).  src: modding community (Buffout 4 PDB)
 class hkStringPtr {
@@ -436,15 +283,6 @@ public:
     STORAGE m_storage;
 };
 
-// Havok's one-byte bool.  src: modding community (Buffout 4 PDB)
-class hkBool {
-public:
-    HK_FORCE_INLINE hkBool() {}
-    HK_FORCE_INLINE hkBool(bool b) { m_bool = static_cast<char>(b); }
-    HK_FORCE_INLINE hkBool& operator=(bool e) { m_bool = static_cast<char>(e); return *this; }
-    HK_FORCE_INLINE operator bool() const { return m_bool != 0; }
-    char m_bool;
-};
 // Fills n bytes at dst with c.  The game's copy of Havok's hkString::memSet (src: modding community, Buffout 4
 // PDB); the shared symbol map does not bind that name, so it is called through its address placeholder.
 void hkString_memSet(void* dst, const int c, int n);

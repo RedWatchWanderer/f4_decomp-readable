@@ -29,6 +29,14 @@
 #include "shared/NiRefObj.h"
 #include "shared/RefCounted.h"
 #include "shared/ValueChainNode.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "BSTSingletonImplicit.h"
+#include "NiPointer.h"
+#include "MagicTarget.h"
+#include "BSHandleRefObject.h"
+#include "shared/HandleManager.h"
+#include "BSPointerHandle.h"
+#include "shared/BSISoundDescriptor.h"
 
 // @f4 0x140c4e190
 namespace ns_ActiveEffect_lambda_3917b636_operator_call {
@@ -73,19 +81,6 @@ bool ActiveEffect_lambda_4b841932_operator_call(void* context, Entry** item)
 // @f4 0x140c4e550
 namespace ns_ActiveEffect_dtor {
 
-// A counted reference to a scene object.  src: modding community
-template <class Type>
-class NiPointer {
-public:
-    ~NiPointer() throw()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    Type* object;
-};
 
 // A handle to a playing sound.
 struct SoundHandle {
@@ -405,9 +400,6 @@ unsigned char ActiveEffect_CheckTargetActorsOnly(Object* apThis)
 
 // @f4 0x140c4e860
 namespace ns_ActiveEffect_AdjustForPerks {
-class TESForm;
-class Actor;
-class MagicTarget;
 class MagicItem;
 class PlayerCharacter;
 class EffectItem;
@@ -1026,23 +1018,10 @@ public:
 
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {};
 
-class TESForm { char formState[32]; };
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    long references;
-    void DecRefCount() {
-        unsigned remaining = _InterlockedDecrement(&references);
-        if ((remaining & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 class Actor : public TESForm {
 public:
     BSHandleRefObject handleRef;
 };
-class MagicTarget;
 extern bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(void *aHandle, void *spSmartPointerOut);
 extern void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer *, TESForm const *, unsigned);
 extern unsigned MagicTarget_GetMagicTargetFormID(MagicTarget *);
@@ -1392,7 +1371,6 @@ void ActiveEffect::SaveActiveEffect(BGSSaveFormBuffer* apSaveGameBuffer) const
 
 // @f4 0x140c4fb60
 namespace ns_ActiveEffect_LoadActiveEffect {
-class Actor;
 class TESBoundObject;
 class TESForm {
 public:
@@ -1629,7 +1607,6 @@ void ActiveEffect::ForEachHitEffect(HitEffectVisitor& arVisitor)
 namespace ns_ActiveEffect_InRange {
 class Actor;
 class EffectItem;
-class HandleManager;
 class MagicItem;
 class MagicTarget;
 class NiNode;
@@ -1651,8 +1628,6 @@ class BSUntypedPointerHandle {
     uint32_t handle;
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle {};
 
 template <class T>
 class NiPointer {
@@ -1678,22 +1653,6 @@ public:
                                 NiPointer<T>& pointer) throw();
 };
 
-// src: RTTI and modding community
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis() throw();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & kReferenceCountMask) == 0)
-            DeleteThis();
-    }
-
-private:
-    enum { kReferenceCountMask = 0x3ff };
-    volatile long refCount;
-};
 
 // src: modding community and the position member access
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -1927,7 +1886,6 @@ public:
     unsigned char state;
     BSSoundHandle() : instance(~0u), assumeSuccess(false), state(0) {}
 };
-class BSISoundDescriptor {};
 class BGSSoundDescriptorForm { public: char base[0x20]; BSISoundDescriptor descriptor; };
 class Actor { public: BSSoundHandle PlayASound(const BGSSoundDescriptorForm &, bool); };
 class MagicTarget {
@@ -2934,7 +2892,6 @@ namespace ns_ActiveEffectReplaceTagsFunc_operator_call {
 // (rounded), the area, or the value of a named global; any other tag is kept
 // as it is. The result is written between the prefix and suffix and returned.
 
-class DynamicMemoryManagementPol;
 
 extern char str_empty[];
 
@@ -3009,12 +2966,6 @@ public:
     float       duration;
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 class ActorValue : public BSTSingletonImplicit<ActorValue>
 {

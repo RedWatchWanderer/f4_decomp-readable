@@ -8,6 +8,8 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "shared/HashSlot.h"
+#include "shared/hkBlockStreamBase.h"
+#include "havok_base.h"
 
 // @f4 0x14175dab0
 namespace ns_hkBlockStreamBase_Stream_initBlockStream {
@@ -386,10 +388,6 @@ void hkBlockStreamBase_Stream_freeBlockWithIndex(int64_t argument1,uint64_t argu
 
 // @f4 0x14175e0c0
 namespace ns_hkArrayUtil_construct_hkBlockStreamBase_Block {
-struct hkBlockStreamBase
-{
-    struct Block;
-};
 
 namespace hkTrait
 {
@@ -450,13 +448,6 @@ struct TraitBool
 
 }   // namespace hkTrait
 
-class hkBlockStreamBase
-{
-public:
-	struct Block
-	{
-	};
-};
 
 struct hkArrayUtil
 {
@@ -521,17 +512,7 @@ namespace ns_hkArrayBase_hkBlockStreamBase_Block_insertAt {
 // hkArrayBase<hkBlockStreamBase::Block*>::_insertAt
 // Inserts count elements at the given index through the splice path.
 
-class hkMemoryAllocator
-{
-};
 
-class hkBlockStreamBase
-{
-public:
-	struct Block
-	{
-	};
-};
 
 template <class T>
 class hkArrayBase
@@ -552,11 +533,6 @@ template void hkArrayBase<hkBlockStreamBase::Block*>::_insertAt(hkMemoryAllocato
 
 // @f4 0x14175e180
 namespace ns_hkArrayBase_hkBlockStreamBase_Block_pushBack {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -639,29 +615,13 @@ LocalHashSlot* hkArrayBase_hkBlockStreamBase_Block_reserve(LocalHashTable* table
 
 // @f4 0x14175e220
 namespace ns_hkArrayBase_hkBlockStreamBase_Block_spliceInto {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 namespace hkMemUtil
 {
     void memMove(void* dst, const void* src, int nbytes);
 }
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -744,21 +704,8 @@ class hkMemoryAllocator
 {
 };
 
-struct hkContainerHeapAllocator
-{
-};
 
-struct hkContainerTempAllocator
-{
-};
 
-class hkBlockStreamBase
-{
-public:
-	struct Block
-	{
-	};
-};
 
 // The engine's allocator instances.
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;

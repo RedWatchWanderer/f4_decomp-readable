@@ -3,6 +3,7 @@
 #include "Setting.h"
 #include <new>
 #include "shared/NiTPrimitiveArray.h"
+#include "shared/ImageSpaceEffectParam.h"
 
 // @f4 0x142899e70
 namespace ns_ImageSpaceEffectRadialBlur_Setup {
@@ -42,7 +43,6 @@ public:
     uint8_t unk00[0x90];
 };
 
-class ImageSpaceEffectParam;
 
 // src: PC_PDB_2019 (class name)
 class ImageSpaceEffect {

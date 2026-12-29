@@ -2,18 +2,14 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include "hkbContext.h"
 
 // @f4 0x141f75b40
 namespace ns_BSSpeedSamplerModifier_ctor {
 enum hkbNodeType { HKB_NODE_TYPE_BS_SPEED_SAMPLER = 0x7a };
 
-struct hkBool
-{
-    hkBool() {}
-    hkBool(bool b) { m_bool = (char)b; }
-    hkBool& operator=(bool b) { m_bool = (char)b; return *this; }
-    char m_bool;
-};
 
 class hkbNode
 {
@@ -96,11 +92,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* BSSpeedSamplerModifier_ctor(void* mem, void* arg);
 
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
 struct hkMemoryRouter {
     uint64_t unk00[11];
@@ -119,15 +110,6 @@ void* AllocAndConstruct(void* arg) {
 namespace ns_BSSpeedSamplerModifier_update {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-// src: Havok (HK_THREAD_LOCAL on Windows: a TLS slot read with TlsGetValue)
-template <class T>
-class hkThreadLocalData
-{
-public:
-	T getData() const { return (T)(__int64)TlsGetValue(m_slotID); }
-
-	unsigned long m_slotID;
-};
 
 class hkMonitorStream;
 // hkMonitorStream::m_instance
@@ -170,7 +152,6 @@ public:
 	char* m_capacityMinus16;    // 18
 };
 
-class hkbContext;
 
 // src: reasoned (game-side callback the behavior modifier asks for the sampled speed)
 class BSSpeedSamplerCallback
@@ -280,71 +261,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
 void* BSSpeedSamplerModifier_operator_new(hk_size_t nbytes)

@@ -16,6 +16,8 @@
 #include "shared/OptionalEventValue.h"
 #include "shared/OptionalSourceValue.h"
 #include "shared/ShowingExperienceEvent.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
 
 // @f4 0x140a71ef0
 namespace ns_BSTEventSource_HUDQuestVaultBoySwfName_Notify {
@@ -527,15 +529,7 @@ public:
     BSSpinLock* lock;
 };
 
-template <class Event> class BSTEventSource;
 
-// src: RTTI (BSTEventSink<Event>): receives events of one type.
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 // src: RTTI (BSTValueEventSource<Event>, a BSTEventSink<BSTValueRequestEvent<Event>>): holds the current value of
 // an event under a lock and answers requests for it (the destructor is specialized per event below).

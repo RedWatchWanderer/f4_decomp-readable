@@ -15,6 +15,10 @@
 #include "shared/RCntPtr.h"
 #include "shared/StringView.h"
 #include "shared/WeakProxy.h"
+#include "shared/RefCounted.h"
+#include "shared/SlotInfo.h"
+#include "shared/CheckResult.h"
+#include "shared/MemoryHeap.h"
 
 // @f4 0x1420cdae0
 namespace ns_Scaleform_Hash_Set_ASString_ASStringHashFunctor {
@@ -4648,12 +4652,6 @@ void Scaleform_GFx_AS3_AvmBitmap_SetResourceMovieDef(Object* apArg1, void* apArg
 
 // @f4 0x1420d21a0
 namespace ns_Scaleform_GFx_AS3_Stage_SetRoot {
-struct RefCounted
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t refCount;
-};
 
 struct Owner
 {
@@ -5053,7 +5051,6 @@ struct Value;
 struct Multiname;
 struct VTable;
 struct VM;
-struct SlotInfo;
 
 struct CheckResult
 {
@@ -15786,12 +15783,6 @@ Error* Scaleform_GFx_AS3_VM_Error_ctor(Error* error, int32_t id, VM& vm);
 struct TypeInfo;
 extern TypeInfo Scaleform_GFx_AS3_fl_VerifyErrorTI;
 
-class CheckResult
-{
-public:
-    CheckResult(bool value) : result(value) {}
-    bool result;
-};
 
 class Callable
 {
@@ -19182,24 +19173,6 @@ int Scaleform_GFx_AS3_VM_exec_ifstricteq(Object3* apArg1, int apArg2)
 
 // @f4 0x1420e7500
 namespace ns_Scaleform_GFx_AS3_VM_exec_ifstrictne {
-// The global memory heap; only the free slot is used here.
-class MemoryHeap
-{
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Free(void* memory);    // 0x60
-};
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 

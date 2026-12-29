@@ -3,6 +3,8 @@
 #include "hkPlanarPrelude.h"
 #include <windows.h>
 #include <xmmintrin.h>
+#include "shared/hclConstraintSet.h"
+#include "havok_base.h"
 
 // @f4 0x141f79da0
 namespace ns_hclBendLinkConstraintSetMx_solveBatches {
@@ -47,13 +49,6 @@ public:
     int m_size;
 };
 
-class hclConstraintSet : public hkReferencedObject
-{
-public:
-    hkStringPtr m_name;
-    hkUint32 m_constraintId;
-    int m_type;
-};
 
 template <typename BATCH>
 class hclMxBatchReaderCpu
@@ -207,17 +202,6 @@ public:
     virtual void bufFree(void* p, int numBytes);
 };
 
-struct hkContainerHeapAllocator
-{
-    struct Allocator : public hkMemoryAllocator
-    {
-    };
-
-    static hkMemoryAllocator& get(const void*) { return hkContainerHeapAllocator_s_alloc; }
-
-    // hkContainerHeapAllocator::s_alloc
-    static Allocator hkContainerHeapAllocator_s_alloc;
-};
 
 class hkLifoAllocator : public hkMemoryAllocator
 {
@@ -293,61 +277,8 @@ __forceinline void hkDeallocateStack(T* p, int n)
     hkMemoryRouter::getInstance().stack().fastBlockFree(p, n * int(sizeof(T)));
 }
 
-template<int M>
-class hkMxVectorf
-{
-public:
-    __m128 m_vec[M];
-};
 
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
 
-    hkArrayBase() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    static __forceinline void destruct(T* t, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-            t[i].~T();
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template<typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    // (Havok declares these HK_FORCE_INLINE.)
-    __forceinline hkArray() {}
-
-    __forceinline ~hkArray() { releaseMemory(); }
-
-    __forceinline void clear()
-    {
-        this->m_size = 0;
-    }
-
-    __forceinline void releaseMemory()
-    {
-        clear();
-        if ((this->m_capacityAndFlags & hkArrayBase<T>::DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get(this).bufFree(this->m_data, this->getCapacity() * int(sizeof(T)));
-        this->m_data = 0;
-        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-    }
-};
 
 template<typename T>
 class hkLocalArray : public hkArray<T, hkContainerHeapAllocator>

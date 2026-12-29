@@ -25,6 +25,11 @@
 #include "shared/MovementAgent.h"
 #include "shared/PolymorphicObject.h"
 #include "shared/Vector3.h"
+#include "IMovementState.h"
+#include "TESObjectREFR.h"
+#include "MemoryManager.h"
+#include "BSFixedString.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x140280b80
 namespace ns_MovementHandlerAgentAnimationDriven_ctor {
@@ -377,8 +382,6 @@ public:
 };
 
 
-class IMovementState;
-class TESObjectREFR;
 
 // A part of a movement controller.  src: PC_PDB_2019 MovementAgent
 class MovementAgent : public BSIntrusiveRefCounted {
@@ -1199,7 +1202,6 @@ template void InstantiateVtable<MovementHandlerAgentAnimationDriven>();
 
 // @f4 0x140281f30
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementHandlerAgentAnimationDriven {
-class MovementAgent;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1233,7 +1235,6 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementHandlerAgentAnimationDri
 
 // @f4 0x140281f80
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementHandlerAgentAnimationDriven {
-class MovementAgent;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -1296,7 +1297,6 @@ void* AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgent
 
 // @f4 0x140282020
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementHandlerAgentAnimationDriven {
-class MovementAgent;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1353,7 +1353,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_MovementAgent(void* apArg1, int 
 
 // @f4 0x1402820d0
 namespace ns_IBSTCreator_MovementAgent_scalar_deleting_dtor {
-class MovementAgent;
 
 // Interface of a factory that creates products of one type.
 template <class Product>
@@ -1362,7 +1361,6 @@ struct IBSTCreator
     virtual ~IBSTCreator() {}
 };
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
 
@@ -1591,8 +1589,6 @@ namespace ns_BSTSingletonImplicit_QInstance_MovementAgent {
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-class MovementAgent;
-class BSFixedString { const char* m_data; };
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_MovementAgent;
@@ -1800,13 +1796,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
 
 // @f4 0x140282840
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerAgentAnimationDri_2 {
-struct MovementAgent;
-struct BSFixedString;
 struct IBSTCreator;
-struct NoOpPreviousValueFunctor
-{
-    uint8_t unused;
-};
 
 struct BSTScatterTableBase_282840
 {

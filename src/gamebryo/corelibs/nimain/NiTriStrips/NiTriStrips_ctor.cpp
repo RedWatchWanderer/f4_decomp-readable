@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "shared/NiColorA.h"
 
 // src: PC_PDB_2019 0x141bd7a60
 // NiTriStrips constructor: allocates the strip data for the given vertices and
@@ -23,14 +24,6 @@ inline void* operator new(size_t uiSize)
 }
 
 
-class NiColorA
-{
-public:
-    float r;   // 0x00
-    float g;   // 0x04
-    float b;   // 0x08
-    float a;   // 0x0c
-};
 
 class NiGeometryData
 {

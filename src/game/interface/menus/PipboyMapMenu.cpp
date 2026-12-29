@@ -18,6 +18,11 @@
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
+#include "TESForm.h"
+#include "shared/FixedString.h"
+#include "shared/PipboyValue.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140b85990
 namespace ns_PipboyMapMenu_lambda_3917b636_operator_call {
@@ -1104,13 +1109,6 @@ LocalBSTEventSource* GetEventSource()
 
 // @f4 0x140b88aa0
 namespace ns_nsPipboy_LocalMap_GetLoadedAreaExtents_bool {
-class TESForm {
-public:
-    virtual ~TESForm();
-
-private:
-    unsigned char formData[0x18];
-};
 
 class TESWorldSpace : public TESForm {
 public:
@@ -1381,10 +1379,6 @@ void nsPipboy_LocalMap_DestroyRenderer()
 
 // @f4 0x140b88f50
 namespace ns_nsPipboy_LocalMap_RenderLocalMap {
-struct FixedString
-{
-    void* unk00;
-};
 
 struct Object
 {
@@ -1506,12 +1500,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned& crc, uint64_t value, unsigned seed);
 }
 
-// src: reasoned names for the Pip-Boy object member table
-class PipboyValue {
-    void* vtable;
-    unsigned id;
-    PipboyValue* parent;
-};
 
 template <class T>
 class PipboyPrimitiveValue : public PipboyValue {
@@ -1611,7 +1599,6 @@ protected:
 
 extern const char str_empty[];
 
-class DynamicMemoryManagementPol {};
 
 template <class Char, int MaxLength, class MemoryPolicy>
 class BSStringT {
@@ -2882,19 +2869,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // The data of a map marker.  src: RTTI
 struct MapMarkerData;

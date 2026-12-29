@@ -150,8 +150,7 @@ void TESRegionPointList_SetDistanceInsideAtMax(Owner* p, int value) { p->value =
 
 // @f4 0x140297670
 namespace ns_TESRegionPointList_RemoveRPL {
-// src: PC_PDB_2019 0x140297670
-struct NiPoint2{float x,y;};class TESRegionPoint{public:NiPoint2 Point;};
+class TESRegionPoint{public:NiPoint2 Point;};
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Heap MemoryManager_Instance_cbuffer;
 void BSSimpleList_TESRegionPoint_RemoveAll(BSSimpleList<TESRegionPoint*>*,bool,bool);void operator_delete_BGSAIWorldLocation(void*);
 class TESRegionPointList:public BSSimpleList<TESRegionPoint*>{public:void*pLastScaleResult;bool bOwnsPointMemory;NiPoint2 Minimums,Maximums;unsigned iDistanceInsideAtMax,iCount;TESRegionPoint*Find(TESRegionPoint*,float);bool RemoveRPL(TESRegionPoint*,float);};
@@ -380,11 +379,6 @@ extern unsigned MemoryManager_Instance_uiinitFence;
 
 struct TESRegionPoint;
 
-struct NiPoint2
-{
-    float x;
-    float y;
-};
 
 struct TESRegionPointList
 {
@@ -977,7 +971,6 @@ void BSSimpleList_TESRegionPoint_Remove(ListNode* list, void* const* item, NodeD
 
 // @f4 0x140298fc0
 namespace ns_BSSimpleList_TESRegionPoint_RemoveAll {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);

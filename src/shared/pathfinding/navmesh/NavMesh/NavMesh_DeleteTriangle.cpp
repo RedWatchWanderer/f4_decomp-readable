@@ -6,6 +6,9 @@
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
 #include <string.h>
+#include "shared/BSNavmeshEdgeExtraInfo.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/TESChildCell.h"
 
 class NavMesh;
 struct NAVMESH_PORTAL {
@@ -60,14 +63,6 @@ struct BSNavmeshTriangleDoorPortal {
     unsigned short iOwningTriangleIndex;
 };
 
-struct BSNavmeshEdgeExtraInfo {
-    unsigned int eType;
-    struct BSNavmeshTriangleEdgePortal {
-        unsigned int OtherMeshID;
-        unsigned short sTriangle;
-        unsigned char EdgeIndex;
-    } Portal;
-};
 struct BSNavmeshTriangle {
     unsigned short Vertices[3], Triangles[3];
     float fHeight;
@@ -108,7 +103,6 @@ struct CoverEntry {
     unsigned short key, value;
     CoverEntry* next;
 };
-struct NoOpPreviousValueFunctor {};
 struct CoverTable;
 // The cover insertion passes the table, entry buffer and hash before the two word references.
 extern bool BSTScatterTableKernel_SetAt_ushort_NoOpPreviousValueFunctor(CoverTable*, CoverEntry*, unsigned int, const unsigned short&,
@@ -224,10 +218,6 @@ public:
     void* pTriangleToObstacleMap;
     MeshArray<unsigned short> ObstaclePOVs;
     PrecutTable Precuts;
-};
-class TESChildCell {
-public:
-    virtual ~TESChildCell();
 };
 class NavMesh : public TESForm, public TESChildCell, public BSNavmesh {
 public:

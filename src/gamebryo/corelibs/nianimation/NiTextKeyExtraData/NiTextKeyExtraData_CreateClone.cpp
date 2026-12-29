@@ -1,8 +1,8 @@
 #include "f4_common.h"
+#include "NiObject.h"
 
 class MemoryManager;
 class NiCloningProcess;
-class NiObject;
 class NiTextKeyExtraData;
 class MemoryManager {
     friend class ::NiTextKeyExtraData;

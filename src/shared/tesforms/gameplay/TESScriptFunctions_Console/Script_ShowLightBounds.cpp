@@ -1,9 +1,9 @@
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "SCRIPT_PARAMETER.h"
+#include "ScriptLocals.h"
 
-struct SCRIPT_PARAMETER;
 class TESObjectREFR;
-class ScriptLocals;
 class NiNode;
 
 class NiAVObject {

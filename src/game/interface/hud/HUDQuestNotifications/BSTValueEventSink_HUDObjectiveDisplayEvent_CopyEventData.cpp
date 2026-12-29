@@ -1,4 +1,6 @@
 #include "BSSpinLock.h"
+#include "shared/BSTValueEvent.h"
+#include "BSTEventSink.h"
 
 inline void* operator new(size_t, void* a_where) { return a_where; }
 inline void operator delete(void*, void*) {}
@@ -58,19 +60,9 @@ public:
     bool hasValue;       // +0x10
 };
 
-template <class T>
-class BSTValueEvent {
-public:
-    BSTOptional<T> OptionalValue;
-};
 
 class HUDObjectiveDisplayEvent : public BSTValueEvent<nsHUDTypes::ObjectiveData> {};
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 template <class T>
 class BSTValueEventSink : public BSTEventSink<T> {

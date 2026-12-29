@@ -6,6 +6,10 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include <new>
+#include "shared/InputEvent.h"
+#include "BSTEventSink.h"
+#include "Actor.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140f42370
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -18,7 +22,6 @@ class MenuModeChangeEvent;
 struct TESFurnitureEvent;
 class UserEventEnabledEvent;
 class QuickContainerStateEvent;
-class InputEvent;
 class BSInputEventReceiver {
 public:
   virtual void PerformInputProcessing(const InputEvent *) = 0;
@@ -27,11 +30,6 @@ public:
 };
 enum BSEventNotifyControl { kContinue, kStop };
 template <class E> class BSTEventSource;
-template <class E> class BSTEventSink {
-public:
-  virtual ~BSTEventSink() {}
-  virtual BSEventNotifyControl ProcessEvent(const E &, BSTEventSource<E> *) = 0;
-};
 template <class E> class BSTEventSource {
 public:
   char sinkStorage[0x58];
@@ -93,12 +91,10 @@ extern QuickEventSource *BSTSingletonSDMBase_pinstanceS_EventSource_QuickContain
 extern
     __declspec(align(8)) unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_QuickContainerStateEvent[sizeof(QuickEventSource)];
 extern bool bAlwaysRunByDefault_G_uValue_str;
-class Actor;
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned value;
 };
-template <class T, class H> class BSPointerHandle : public H {};
 class PlayerInputHandler;
 class HeldStateHandler;
 class PlayerControls : public BSInputEventReceiver,

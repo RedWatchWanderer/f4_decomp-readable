@@ -12,6 +12,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "shared/hkaRaycastInterface.h"
 
 // @f4 0x14171eb60
 namespace ns_hkaRaycastInterface_castRay_hkaFootPlacementIkSolver {
@@ -105,7 +106,6 @@ namespace ns_hkaFootPlacementIkSolver_Input_ctor {
 // src: PC_PDB_2019 0x14171ec00 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-class hkaRaycastInterface;
 
 struct hkBool
 {
@@ -402,15 +402,6 @@ namespace ns_hkaFootPlacementIkSolver_setFootNotPlanted {
 // hkaFootPlacementIkSolver::setFootNotPlanted -- clear the planted-foot state and
 // refresh the ground normal / target position / ground height outputs.
 
-class hkVector4f { public: __m128 m_quad; };
-class hkSimdFloat32 { public: __m128 m_real; };
-class hkQuaternionf { public: __m128 m_quad; };
-class hkQsTransformf {
-public:
-    hkVector4f m_translation;
-    hkQuaternionf m_rotation;
-    hkVector4f m_scale;
-};
 
 class hkaFootPlacementIkSolver {
 public:

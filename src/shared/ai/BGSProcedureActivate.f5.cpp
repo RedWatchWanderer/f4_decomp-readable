@@ -10,6 +10,8 @@
 #include <emmintrin.h>
 #include <float.h>
 #include <math.h>
+#include "shared/HandleManager.h"
+#include "ActorPackage.h"
 
 // @f4 0x1406c4630
 namespace ns_BGSProcedureActivateExecState_ProcessHigh {
@@ -24,7 +26,6 @@ class TESWorldSpace;
 class TESIdleForm;
 class BSPathingAvoidNodeArray;
 class AIProcess;
-class HandleManager;
 
 // The engine's typed handle: a copy constructor of its own, so it is passed through a copy in memory.
 template<class T, class THandle> class BSPointerHandle : public THandle
@@ -93,19 +94,6 @@ public:
     uint32_t iPackFlags;   // 0x20
 };
 
-class ActorPackage
-{
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t unk20;
-    uint32_t iModifiedPackageFlag;   // 0x24
-    uint16_t iModifiedInterruptFlag;   // 0x28
-    uint8_t ucActorPackageFlags;   // 0x2a
-    uint8_t ucPreferredSpeed;   // 0x2b
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

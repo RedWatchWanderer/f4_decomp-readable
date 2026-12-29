@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <windows.h>
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x141b87fa0
 namespace ns_BSResource_GetModulePath {
@@ -140,10 +141,6 @@ extern "C" void BSAddTrailingSlash(char*, uint32_t);
 extern "C" void BSFixedString_ctor_char(void*, const char*);
 extern "C" void* BSResource_CacheDrive_ctor(void*, uint32_t, bool, bool);
 
-struct BSFixedString
-{
-    uint64_t value;
-};
 
 struct LooseFileLocation
 {

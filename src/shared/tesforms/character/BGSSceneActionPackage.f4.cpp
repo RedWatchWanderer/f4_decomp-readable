@@ -11,6 +11,10 @@
 #include "BSHandleRefObject.h"
 #include "NiRefObject.h"
 #include "TESObjectREFR.h"
+#include "AIProcess.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "TESForm.h"
 
 // @f4 0x14059bc50
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -103,7 +107,6 @@ void BGSSceneActionPackage::Copy(BGSSceneAction* apCopy)
 
 // @f4 0x14059bd40
 namespace ns_BGSSceneActionPackage_StartAction {
-class AIProcess;
 class Actor;
 class BGSScene;
 class TESObjectREFR;
@@ -114,7 +117,6 @@ template <unsigned Bits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned value;
 };
-template <class T, class Base> class BSPointerHandle : public Base {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectHandle;
 
 class TESQuest {
@@ -321,7 +323,6 @@ void BGSSceneActionPackage::StartAction(BGSScene *apParentScene) {
 
 // @f4 0x14059bf80
 namespace ns_BGSSceneActionPackage_UpdateAction {
-class HandleManager;
 class BGSScene;
 class BGSLocation;
 class TESObjectCELL;
@@ -342,23 +343,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members; 4a virtual functions, none of them used here, each carries its
@@ -780,13 +764,6 @@ void BGSSceneActionPackage::UpdateAction(BGSScene* apParentScene)
 namespace ns_BGSSceneActionPackage_IsPackageActive {
 
 class TESFileArray;
-class TESForm : public BaseFormComponent {
-    const TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:

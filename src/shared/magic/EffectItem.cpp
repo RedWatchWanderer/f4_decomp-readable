@@ -14,6 +14,8 @@
 #include <intrin.h>
 #include "shared/EffectItemData.h"
 #include "shared/ManagedObject.h"
+#include "shared/EffectSetting.h"
+#include "MemoryManager.h"
 
 // @f4 0x14006ca00
 namespace ns_EffectItem_lambda_3917b636_operator_call {
@@ -233,7 +235,6 @@ void* InitializeStateWithParameters(void* object, void* owner, float value,
 
 // @f4 0x14006cd60
 namespace ns_EffectItem_ctor_2 {
-class EffectSetting;
 class TESConditionItem;
 
 class TESCondition {
@@ -437,11 +438,6 @@ void EffectItem_SaveGame(FloatRecord* record, SaveBuffer* buffer)
 
 // @f4 0x14006d110
 namespace ns_EffectItem_LoadGame {
-class EffectSetting : public TESForm
-{
-public:
-    virtual ~EffectSetting();
-};
 
 struct Reader;
 
@@ -778,7 +774,6 @@ void SetMemberHandle(void* self, void* handle)
 
 // @f4 0x14006d480
 namespace ns_EffectItem_GetDescription {
-struct MemoryManager;
 struct LocalizedString;
 struct FormatArgument;
 struct FormatVariable;
@@ -1101,12 +1096,6 @@ bool EffectItem_lambda_04fde7f1_helper_func_cdecl(ManagedObject* const& object)
 
 // @f4 0x14006d9f0
 namespace ns_BGSLoadGameBuffer_LoadFormID_EffectSetting {
-// src: RTTI
-class EffectSetting : public TESForm
-{
-public:
-    virtual ~EffectSetting();
-};
 
 struct Stream
 {

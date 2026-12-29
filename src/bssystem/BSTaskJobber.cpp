@@ -12,6 +12,8 @@
 #include "BSFixedString.h"
 #include "NiObject.h"
 #include <memory>
+#include "shared/ListNode.h"
+#include "BSNonReentrantSpinLock.h"
 
 // @f4 0x141b60b10
 namespace ns_BSTaskJobber_Task_ctor {
@@ -286,10 +288,6 @@ void BSTaskJobber::ForceProcess(float afUpdateBudgetMS)
 
 // @f4 0x141b60fb0
 namespace ns_BSTaskJobber_YieldTask {
-struct ListNode {
-    void* data;
-    ListNode* next;
-};
 
 struct ListOwner {
     uint64_t unk00;
@@ -688,10 +686,6 @@ class JobList;
 
 void BSJobs_JobList_AddJob(BSJobs::JobList* apList, void (*apCallback)(void*), void* apData, const char* apName);
 
-struct BSNonReentrantSpinLock
-{
-	volatile long iLock;
-};
 
 class BSTaskJobber
 {

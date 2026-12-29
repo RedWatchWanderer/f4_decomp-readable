@@ -9,6 +9,9 @@
 #include <d3d11.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "shared/TableType.h"
+#include "shared/HandleManager.h"
+#include "shared/RefObject.h"
 
 // @f4 0x1422e3f30
 namespace ns_Scaleform_StringLH_HashNode_operator_eq_FontMap {
@@ -436,11 +439,6 @@ struct NoCaseKey
 
 uint64_t Scaleform_String_BernsteinHashFunctionCIS(const void* pdata, uint64_t size, uint64_t seed);
 
-struct TableType
-{
-    uint64_t EntryCount;
-    uint64_t SizeMask;
-};
 
 struct HashSet
 {
@@ -1277,13 +1275,8 @@ public:
     virtual void unk60(void* block);
 };
 
-class HandleManager;
 extern HandleManager* Scaleform_Memory_pGlobalHeap;
 
-struct RefObject {
-    void* unk00;
-    long refCount;
-};
 
 struct Slot {
     int64_t key;

@@ -11,6 +11,8 @@
 #include "NiPointer.h"
 #include <math.h>
 #include <new>
+#include "shared/HandleManager.h"
+#include "shared/ArrayEqualFunctor.h"
 
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -43,7 +45,6 @@ extern NiPointer<PlayerCharacter> pPlayer;
 extern uint64_t appTimer_uiLastTime;
 extern uint32_t uDirectionalHitIndicatorLifespan_uValue_str;
 
-class HandleManager;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 template <class T, class Manager>
@@ -90,8 +91,6 @@ struct PendingHit {
     ActorHandle hActor;    // +0x08
 };
 
-template <class A, class B>
-struct ArrayEqualFunctor {};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {

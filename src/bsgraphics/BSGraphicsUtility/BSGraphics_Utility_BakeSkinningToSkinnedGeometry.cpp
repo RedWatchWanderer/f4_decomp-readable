@@ -12,40 +12,17 @@
 #include <string.h>
 #include <DirectXMath.h>
 #include <DirectXPackedVector.h>
+#include "NiPoint3.h"
+#include "NiTransform.h"
+#include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // Private stand-ins until include/ has the types.
 
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
 
 
-// src: PDB 1.10.155 (members)
-class NiTransform
-{
-public:
-    uint8_t unknown000[0x30];
-    NiPoint3 m_Translate;  // 30
-};
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-// src: PDB 1.10.155 (the array's layout: the allocator's block, then the element count)
-template <class T, class Storage>
-class BSTArray : public Storage, public BSTArrayBase
-{
-};
 
 namespace BSSkin
 {

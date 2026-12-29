@@ -10,6 +10,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "havok_base.h"
 
 // @f4 0x141986080
 namespace ns_hkbStringEventPayload_staticClass {
@@ -224,13 +225,6 @@ void cleanupLoadedObjecthkbNamedEventPayload(Object* apArg1)
 namespace ns_getVtablehkbNamedEventPayload {
 // src: PC_PDB_2019 0x1419861e0
 
-class hkFinishLoadedObjectFlag
-{
-public:
-    hkFinishLoadedObjectFlag() : m_flag(0) {}
-
-    int m_flag;
-};
 
 class hkStringPtr
 {
@@ -391,18 +385,7 @@ void* getVtablehkbNamedRealEventPayload()
 
 // @f4 0x141986310
 namespace ns_finishLoadedObjecthkbNamedStringEventPayload {
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_finishing;
-};
 
-class hkStringPtr
-{
-public:
-    hkStringPtr(hkFinishLoadedObjectFlag flag) throw();
-    const char* m_stringAndFlag;
-};
 
 class hkReferencedObject
 {
@@ -466,10 +449,6 @@ namespace ns_getVtablehkbNamedStringEventPayload {
 // addr: 0x141986370
 // src: RTTI (hkbNamedStringEventPayload finish-constructed vtable getter)
 
-struct hkFinishLoadedObjectFlag
-{
-    int m_finishing;
-};
 
 struct NamedStringEventPayload
 {
@@ -575,12 +554,6 @@ void cleanupLoadedObjecthkbStringEventPayload(Object* apArg1)
 
 // @f4 0x1419864f0
 namespace ns_hkbNamedIntEventPayload_ctor {
-// src: PC_PDB_2019 0x1419864f0
-// hkbNamedRealEventPayload's constructor (the same code serves the int payload, whose vtable is stored last).
-class hkFinishLoadedObjectFlag {
-public:
-	int m_finishing;
-};
 
 class hkStringPtr {
 public:
@@ -624,9 +597,6 @@ extern "C" void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* self);
 extern const void* const hkbNamedEventPayload_vftable[];
 extern const void* const hkbNamedRealEventPayload_vftable[];
 
-struct hkFinishLoadedObjectFlag {
-    int m_finishing;
-};
 
 struct hkbNamedEventPayload {
     virtual ~hkbNamedEventPayload();
@@ -971,7 +941,6 @@ namespace ns_hkbNamedIntEventPayload_scalar_deleting_dtor {
 
 struct hkbNamedIntEventPayload;
 struct hkMemoryRouter;
-struct hkMemoryAllocator;
 
 struct hkbNamedIntEventPayload
 {
@@ -988,12 +957,6 @@ struct hkMemoryRouter
     hkMemoryAllocator* m_heap; // +0x58
 };
 
-struct hkMemoryAllocator
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void* blockFree(void*, int);
-};
 
 extern int hkMemoryRouter_s_memoryRouter;
 extern unsigned char hkBaseObject_vftable[];

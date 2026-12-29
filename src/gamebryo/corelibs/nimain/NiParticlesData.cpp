@@ -7,6 +7,11 @@
 #include "BSScrapArray.h"
 #include <stdint.h>
 #include <xmmintrin.h>
+#include "NiObject.h"
+#include "NiPoint4.h"
+#include "NiBound.h"
+#include "shared/NiColorA.h"
+#include "shared/NiQuaternion.h"
 
 // @f4 0x141bd2b30
 namespace ns_NiParticlesData_LinkObject {
@@ -54,7 +59,6 @@ struct NiBinaryStream {
     }
 };
 
-class NiObject;
 struct NiStream {
     struct Methods {
         void* preceding[11];
@@ -67,13 +71,6 @@ struct NiStream {
     void SaveLink(const NiObject* object) { methods->saveLink(this, object); }
 };
 
-class NiObject {
-public:
-    uint8_t objectData[0x10];
-};
-struct NiPoint4 { float x, y, z, w; };
-struct NiBound { NiPoint3 center; float radius; };
-struct NiColorA { float r, g, b, a; };
 
 void NiObject_SaveBinary(NiObject*, NiStream&);
 void NiBound_SaveBinary(const NiBound*, NiStream&);
@@ -663,15 +660,7 @@ void NiParticlesData_ReplaceSubTextureOffsets(Object* object, void* replacement,
 
 // @f4 0x141bd3770
 namespace ns_NiParticlesData_RemoveParticle {
-struct NiColorA
-{
-    float r, g, b, a;
-};
 
-struct NiQuaternion
-{
-    float m_fW, m_fX, m_fY, m_fZ;
-};
 
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
@@ -877,13 +866,6 @@ namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_SetSize {
 struct Ushort;  // ushort
 class ScrapHeap;
 
-// BSScrapArrayAllocator: a BSTArray block taken from a scrap heap.
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* heap;
-    void* data;
-    uint32_t capacity;
-};
 // BSScrapArrayAllocator::Allocate  // src: modding community (Buffout 4 PDB)
 bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* allocator, uint32_t count, uint32_t itemSize);
 // BSScrapArrayAllocator::Reallocate  // src: modding community (Buffout 4 PDB)

@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x14108dda0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -118,18 +119,6 @@ public:
   char threatData[0x54 - sizeof(NiRefObject)];
   ObjectRefHandle hSource;
   void Release() { DecRefCount(); }
-};
-template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
-  T *current;
-  explicit BSTArrayIterator(T *p) : current(p) {}
-  T &operator*() const { return *current; }
-  BSTArrayIterator &operator++() {
-    ++current;
-    return *this;
-  }
-  bool operator!=(const BSTArrayIterator &other) const {
-    return current != other.current;
-  }
 };
 
 template <class T>

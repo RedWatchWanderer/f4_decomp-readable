@@ -7,11 +7,12 @@
 #include "NiPoint3.h"
 #include "NiTransform.h"
 #include "ActorValue.h"
+#include "NiAVObject.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 extern const __m128 DirectX_g_XMMask3;
 extern const __m128 DirectX_g_XMIdentityR3;
 
-class NiAVObject;
 class TESBoundObject;
 class TESFurniture;
 class bhkNPCollisionObject;
@@ -235,10 +236,6 @@ public:
 };
 
 class ScrapHeap;
-struct BSTObjectArenaScrapAllocBase {
-  BSTObjectArenaScrapAllocBase();
-  ScrapHeap *pScrapHeap;
-};
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {};
 
 template <class T, class Alloc, unsigned N> class BSTObjectArena : public Alloc {

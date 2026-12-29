@@ -10,6 +10,8 @@
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "NiTransform.h"
+#include "BSSoundHandle.h"
+#include "shared/SubgraphIdentifier.h"
 
 class NiNode;
 class NiLight;
@@ -164,14 +166,6 @@ public:
     T* m_pObject;   // 0x0
 };
 
-// A sound the game plays through a handle.  src: PC_PDB_2019
-class BSSoundHandle
-{
-public:
-    int iSoundID;                  // 0x0
-    bool bAssumeSuccess;           // 0x4
-    unsigned char eState;          // 0x5
-};
 
 
 class CachedValues   // src: reasoned
@@ -181,11 +175,6 @@ public:
     unsigned int iFlags;   // 0x2c
 };
 
-// The identifier of one behavior graph subgraph.  src: PC_PDB_2019
-struct SubgraphIdentifier
-{
-    unsigned __int64 ulIdentifier;   // 0x0
-};
 
 // One behavior root of the graph an actor runs.  src: PC_PDB_2019
 struct BGSBehaviorRootData

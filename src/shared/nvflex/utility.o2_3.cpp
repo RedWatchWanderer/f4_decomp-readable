@@ -2,10 +2,10 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "hknpCollisionTypes.h"
 
 // @f4 0x140280010
 namespace ns_hknpConvexShape_calcAabbNoRadius {
-class hkcdVertex : public hkVector4f {};
 class hkRefCountedProperties;
 
 template <typename T>
@@ -24,15 +24,6 @@ private:
     hkUint16 m_offset;
 };
 
-class hknpShape : public hkReferencedObject
-{
-    hkUint16 m_flags;
-    hkUint8 m_numShapeKeyBits;
-    hkUint8 m_dispatchType;
-    hkReal m_convexRadius;
-    hkUint64 m_userData;
-    hkRefCountedProperties* m_properties;
-};
 
 class hknpConvexShape : public hknpShape
 {

@@ -1,6 +1,7 @@
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "shared/HandleManager.h"
 
 class Actor;
 class AIProcess;
@@ -107,8 +108,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 

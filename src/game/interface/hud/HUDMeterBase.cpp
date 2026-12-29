@@ -10,6 +10,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
+#include "BSTEventSink.h"
 
 // @f4 0x140a4e2c0
 namespace ns_HUDMeterBase_ctor {
@@ -47,11 +48,6 @@ protected:
 
 struct ApplyColorUpdateEvent;
 
-template <class Event>
-class __declspec(novtable) BSTEventSink {
-public:
-    virtual void ProcessEvent() = 0;
-};
 
 class BSGFxShaderFXTarget_ctor_Scaleform_Value_;
 

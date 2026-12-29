@@ -90,22 +90,10 @@ bool NiCapsuleBV_CapsuleSphereTestIntersect(float fraction, const CollisionCapsu
 
 // @f4 0x141bed080
 namespace ns_NiCapsuleBV_CapsuleCapsuleTestIntersect {
-class NiPoint3 {
-public:
-    float x,y,z;
-    NiPoint3() {}
-    NiPoint3(float a,float b,float c):x(a),y(b),z(c){}
-    NiPoint3(const NiPoint3& v):x(v.x),y(v.y),z(v.z){}
-    NiPoint3& operator=(const NiPoint3& v){x=v.x;y=v.y;z=v.z;return *this;}
-    NiPoint3 operator-(const NiPoint3& v)const{return NiPoint3(x-v.x,y-v.y,z-v.z);}
-    NiPoint3 operator*(float s)const{return NiPoint3(x*s,y*s,z*s);}
-    bool operator==(const NiPoint3& v)const{return x==v.x && y==v.y && z==v.z;}
-};
 extern "C" const NiPoint3 NiPoint3_ZERO;
 class NiSegment {public:NiPoint3 m_kOrigin,m_kDirection;};
 class NiParallelogram {public:NiPoint3 m_kOrigin,m_kEdge0,m_kEdge1;};
 class NiCapsule {public:NiSegment m_kSegment;float m_fRadius;};
-class NiBoundingVolume {public:virtual ~NiBoundingVolume();};
 class NiCapsuleBV:public NiBoundingVolume {
 public:
  NiPoint3 m_kCenter,m_kAxis;float m_fExtent;NiCapsule m_kCapsule;

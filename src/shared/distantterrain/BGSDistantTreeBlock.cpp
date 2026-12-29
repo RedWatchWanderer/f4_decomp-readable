@@ -33,6 +33,9 @@
 #include "shared/Token.h"
 #include "shared/TreeNode.h"
 #include "shared/VolInt.h"
+#include "shared/ScatterEntry.h"
+#include "NiPointer.h"
+#include "shared/ScatterTableEntry.h"
 
 // @f4 0x1407af6e0
 namespace ns_BGSBttDB_DBTraits_Destroy {
@@ -1401,21 +1404,6 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* apBuffer, uint32_t* apInitState);
-
-public:
-    void* Allocate(size_t auiSize, uint32_t auiAlign, bool abAligned);
-
-    static __forceinline MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager&>(MemoryManager_Instance_cbuffer);
-    }
-};
 
 template <class T>
 class BSTAtomicValue {
@@ -1464,12 +1452,6 @@ public:
     T* pPtr;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-    __forceinline NiPointer() : m_pObject(0) {}
-};
 
 class BGSDistantTreeBlock;
 namespace BGSBttDB { struct DBTraits {}; }
@@ -2638,12 +2620,6 @@ namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSDistantTreeBlock_TreeGroup_BS
 struct TableValue;
 struct InsertPolicy;
 
-struct ScatterEntry
-{
-    uint32_t key;
-    TableValue* value;
-    ScatterEntry* next;
-};
 
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
@@ -4779,19 +4755,6 @@ void BGSDistantTreeBlock_InstanceDataArray::Clear(bool freeMemory)
 // @f4 0x1407b4e30
 namespace ns_BSTArray_BGSDistantTreeBlock_TreeType_BSTArrayHeapAllocator_Clear {
 
-// A smart pointer that drops its reference when it goes away (layout inferred from how this function uses it).
-template <class T>
-class NiPointer {
-public:
-	~NiPointer()
-	{
-		if (m_pObject) {
-			m_pObject->DecRefCount();
-		}
-	}
-
-	T* m_pObject;
-};
 
 class BGSDistantTreeBlock {
 public:
@@ -6054,12 +6017,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint32_t, 8-byte value> (24-byte entry)  // src: modding community
-struct ScatterTableEntry {
-    uint32_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-};
 
 struct BSTScatterTable;
 extern "C" void BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_InstanceData_BSTScatterTableHeapAllocator(
@@ -6141,12 +6098,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint32_t, 8-byte value> (24-byte entry)  // src: modding community
-struct ScatterTableEntry {
-    uint32_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-};
 
 struct BSTScatterTable;
 extern "C" void BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_TreeGroup_BSTScatterTableHeapAllocator(
@@ -7366,12 +7317,6 @@ void BGSDistantTreeBlock_InstanceDataArray::SetAllocSize(uint32_t newSize)
 
 // @f4 0x1407b7fa0
 namespace ns_BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_InstanceData_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -7423,12 +7368,6 @@ bool BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_InstanceData_BSTScatterTabl
 
 // @f4 0x1407b80f0
 namespace ns_BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_TreeGroup_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

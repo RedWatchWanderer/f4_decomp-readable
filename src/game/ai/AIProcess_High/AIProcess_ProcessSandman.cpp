@@ -13,6 +13,7 @@
 #include "NiPoint3A.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "SEX.h"
 
 class Actor;
 class AIProcess;
@@ -25,9 +26,6 @@ class TESPackage;
 class TESRace;
 class TESWorldSpace;
 class BSPathingAvoidNodeArray;
-enum SEX
-{
-};
 
 extern unsigned int BSUntypedPointerHandle_21_5_hNull; // Null handle
 // the game passes and returns handles through memory, so the class has a user copy constructor

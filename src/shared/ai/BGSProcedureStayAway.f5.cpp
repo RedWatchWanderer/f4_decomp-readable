@@ -5,10 +5,10 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "shared/IProcedureTreeExecState.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x140027bb0
 namespace ns_BGSProcedureStayAwayExecState_ProcessHigh {
-class HandleManager;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>

@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "shared/Member38_Object.h"
+#include "shared/BSTPointDefaultOps.h"
 
 // @f4 0x1412452b0
 namespace ns_FreeCameraState_dtor {
@@ -505,11 +506,6 @@ public:
     T y;
 };
 
-// src: PDB 1.10.155
-template <class T>
-class BSTPointDefaultOps
-{
-};
 
 // src: PDB 1.10.155 (bases)
 template <class T, class Ops>

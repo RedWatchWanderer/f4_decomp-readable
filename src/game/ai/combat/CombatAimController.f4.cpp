@@ -27,6 +27,14 @@
 #include "shared/BSTScatterTableTraits.h"
 #include "shared/CombatAimControllerBase.h"
 #include "shared/CombatTargetPtrProxy.h"
+#include "shared/HandleManager.h"
+#include "NiPointer.h"
+#include "shared/CombatState.h"
+#include "shared/CombatInventory.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/Point3.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x140fef110
 namespace ns_CombatAimController_ctor {
@@ -40,12 +48,6 @@ public:
     volatile long m_uiRefCount;
 };
 
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) { }
-    float x, y, z;
-};
 
 extern NiPoint3 NiPoint3_ZERO;
 
@@ -116,7 +118,6 @@ public:
     uint32_t refCount;        // 0x08
 };
 
-struct Point3 { float x, y, z; };
 void CombatController_AddAimController(void* owner, void* self);
 
 // src: RTTI (vtable ??_7CombatAimController@@6B@)
@@ -175,7 +176,6 @@ public:
   char formData[0x20];
   HandleBase handle;
 };
-class NiPoint3;
 enum DETECTION_PRIORITY { DETECTION_PRIORITY_LOW = 0, DETECTION_PRIORITY_HIGH = 3 };
 class Actor : public TESObjectREFR {
 public:
@@ -210,22 +210,6 @@ struct ActorRef {
   }
 };
 
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) {
-    this->x = x;
-    this->z = z;
-    this->y = y;
-  }
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-};
-class CombatTargetPtrProxy {
-public:
-  ActorSource attacker;
-  TESObjectREFR *reference;
-  unsigned referenceHandle;
-};
 class CombatTargetPtr {
 public:
   TESObjectREFR *held, *ref;
@@ -312,7 +296,6 @@ public:
   char formData[0x20];
   HandleBase handle;
 };
-class NiPoint3;
 enum DETECTION_PRIORITY { DETECTION_PRIORITY_LOW = 0, DETECTION_PRIORITY_HIGH = 3 };
 class Actor : public TESObjectREFR {
 public:
@@ -347,22 +330,6 @@ struct ActorRef {
   }
 };
 
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) {
-    this->x = x;
-    this->z = z;
-    this->y = y;
-  }
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-};
-class CombatTargetPtrProxy {
-public:
-  ActorSource attacker;
-  TESObjectREFR *reference;
-  unsigned referenceHandle;
-};
 class CombatTargetPtr {
 public:
   TESObjectREFR *held, *ref;
@@ -434,20 +401,6 @@ bool CombatAimController::IsTargetSuspected(float afTime) const {
 
 // @f4 0x140ff0400
 namespace ns_CombatAimController_GetTargetLastAttackLocation {
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) {}
-    NiPoint3& operator=(const NiPoint3& arPoint)
-    {
-        x = arPoint.x;
-        y = arPoint.y;
-        z = arPoint.z;
-        return *this;
-    }
-
-    float x, y, z;
-};
 
 class TESWorldSpace;
 
@@ -469,24 +422,7 @@ public:
     BGSWorldLocation GetWorldLocation() const;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
 
-    T* m_pObject;
-};
-
-class CombatTargetPtrProxy
-{
-public:
-    unsigned char data[0x20];
-};
 
 class CombatTargetPtr
 {
@@ -547,18 +483,6 @@ bool CombatAimController::GetTargetLastAttackLocation(NiPoint3& arLocation) cons
 
 // @f4 0x140ff0530
 namespace ns_CombatAimController_GetTargetLastKnownLocation {
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;  // 0x00
-};
 
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
 class BSUntypedPointerHandle
@@ -572,21 +496,6 @@ class BSPointerHandle : public Handle
 {
 };
 
-class NiPoint3
-{
-public:
-    NiPoint3& operator=(const NiPoint3& arPoint)
-    {
-        x = arPoint.x;
-        y = arPoint.y;
-        z = arPoint.z;
-        return *this;
-    }
-
-    float x;  // 0x00
-    float y;  // 0x04
-    float z;  // 0x08
-};
 
 extern const NiPoint3 NiPoint3_ZERO;
 extern const float fCombatAimLastKnownLocationTimeLimit_uValue_str;
@@ -600,15 +509,6 @@ public:
     void* pUnknown10;    // 0x10 meaning unknown
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t uiUnknown08;  // 0x08 meaning unknown
-    uint64_t uiUnknown10;  // 0x10 meaning unknown
-    uint64_t uiUnknown18;  // 0x18 meaning unknown
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -710,18 +610,6 @@ bool CombatAimController::GetTargetLastKnownLocation(NiPoint3& arLocation) const
 
 // @f4 0x140ff0690
 namespace ns_CombatAimController_GetTargetLastSuspectedLocation {
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;  // 0x00
-};
 
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
 class BSUntypedPointerHandle
@@ -735,21 +623,6 @@ class BSPointerHandle : public Handle
 {
 };
 
-class NiPoint3
-{
-public:
-    NiPoint3& operator=(const NiPoint3& arPoint)
-    {
-        x = arPoint.x;
-        y = arPoint.y;
-        z = arPoint.z;
-        return *this;
-    }
-
-    float x;  // 0x00
-    float y;  // 0x04
-    float z;  // 0x08
-};
 
 extern const NiPoint3 NiPoint3_ZERO;
 extern const float fCombatAimLastKnownLocationTimeLimit_uValue_str;
@@ -763,15 +636,6 @@ public:
     void* pUnknown10;    // 0x10 meaning unknown
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t uiUnknown08;  // 0x08 meaning unknown
-    uint64_t uiUnknown10;  // 0x10 meaning unknown
-    uint64_t uiUnknown18;  // 0x18 meaning unknown
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -891,36 +755,7 @@ class BSPointerHandle : public Handle {
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = nullptr) : m_pObject(pObject) {}
-    ~NiPointer() {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
 
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& arPt) : x(arPt.x), y(arPt.y), z(arPt.z) {}
-    NiPoint3& operator=(const NiPoint3& arPt) {
-        x = arPt.x;
-        y = arPt.y;
-        z = arPt.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // NiPoint3::ZERO (bss).
 extern const NiPoint3 NiPoint3_ZERO;
@@ -960,13 +795,6 @@ public:
     CombatGroup* pCombatGroup;        // +0x40
 };
 
-class CombatTargetPtrProxy {
-public:
-    TESObjectREFR* pRef;
-    Actor* pActor;
-    ObjectRefHandle hHandle;
-    void* pUnknown18;
-};
 
 class CombatTargetPtr {
 public:
@@ -977,12 +805,6 @@ public:
     Actor* pActor;
 };
 
-class CombatAimControllerBase {
-public:
-    virtual ~CombatAimControllerBase();
-
-    void* pUnknown08;
-};
 
 class CombatAimController : public CombatAimControllerBase {
 public:
@@ -1231,7 +1053,6 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 {
 };
 
-class BSFixedString;
 class CombatDelegateBase;
 template <class T, int N> class BSTSmallArray;
 class CombatBehaviorTree;
@@ -1402,7 +1223,6 @@ extern const NiPoint2 NiPoint2_ZERO;   // NiPoint2::ZERO
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> > ActorHandle;
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;   // the invalid actor handle
 
-class HandleManager;
 
 template <class T, class M>
 class BSPointerHandleManagerInterface
@@ -1767,16 +1587,9 @@ public:
   char formData[0x20];
   HandleBase handle;
 };
-class Actor;
 struct ActorSource {
   Actor *direct;
   unsigned handle;
-};
-class CombatTargetPtrProxy {
-public:
-  ActorSource attacker;
-  TESObjectREFR *reference;
-  unsigned referenceHandle;
 };
 class CombatTargetPtr {
 public:
@@ -1934,12 +1747,6 @@ public:
     this->y = y;
   }
   NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-};
-class CombatTargetPtrProxy {
-public:
-  ActorSource attacker;
-  TESObjectREFR *reference;
-  unsigned referenceHandle;
 };
 class CombatTargetPtr {
 public:
@@ -2289,7 +2096,6 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 {
 };
 
-class BSFixedString;
 class CombatDelegateBase;
 template <class T, int N> class BSTSmallArray;
 class CombatBehaviorTree;
@@ -2430,7 +2236,6 @@ namespace ns_CombatProjectileAimController_CheckAim_NiPoint3_CombatAimController
 // ActorStance, BSTHashMap and its scatter table; exe vftable of CombatProjectileAimController (slot 11 = CheckExactAim).
 
 class HandleManager;
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 class CombatObjectSaveLoadManager;
 class CombatGroup;
@@ -2544,9 +2349,6 @@ public:
 // --- scatter table (src: PC_PDB_2019 BSTHashMap / BSTHashMapBase / BSTScatterTable / BSTScatterTableBase / kernel) ---
 template<class K, class V> struct BSTScatterTableEntry { K Key; V Value; BSTScatterTableEntry* pNext; };   // src: PC_PDB_2019
 template<class K> struct BSTScatterTableDefaultHashPolicy {};
-template<class E> struct BSTScatterTableHeapAllocator {};
-template<class K, class V> struct BSTScatterTableTraits {};
-template<class K, class V> struct BSTHashMapTraits {};
 template<class K, class V> class BSTScatterTableKernel : public BSTScatterTableTraits<K, V>, public BSTScatterTableDefaultHashPolicy<K>
 {
 public:
@@ -2701,7 +2503,6 @@ bool CombatProjectileAimController::CheckAim(const NiPoint3& arLocation, const N
 
 // @f4 0x140ff26f0
 namespace ns_CombatProjectileAimController_CheckAim_TESObjectREFR {
-class HandleManager;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -2724,33 +2525,8 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
 
-    long m_uiRefCount;                  // 08
-};
-
-// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20; 0x110 bytes)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
-
-// src: PC_PDB_2019 (Actor: its TESObjectREFR base is at 0)
-class Actor : public TESObjectREFR
-{
-};
 
 // src: PC_PDB_2019 (NiPointer<Actor>)
 // Q14: this stand-in has no destructor; the reference it holds is dropped by BSScopedHandleRef below.
@@ -2895,26 +2671,7 @@ public:
     T* pObject;                         // 08
 };
 
-// src: PC_PDB_2019 (NiPoint3)
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
 
-    float x;                            // 0
-    float y;                            // 4
-    float z;                            // 8
-};
-
-// src: PC_PDB_2019 (ActorStance)
-class ActorStance
-{
-public:
-    uint8_t ucStance;                   // 0
-    uint8_t ucStanceModifier;           // 1
-    bool bMirrored;                     // 2
-};
 
 // src: PC_PDB_2019 (ACTOR_LOS_LOCATION)
 // src: reasoned name (the enumerator: only its value 2 is known)
@@ -3191,7 +2948,6 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 {
 };
 
-class BSFixedString;
 class CombatDelegateBase;
 template <class T, int N> class BSTSmallArray;
 class CombatBehaviorTree;
@@ -3305,184 +3061,9 @@ bool CombatProjectileAimController::CheckExactAim(const ActorStance& arStance, c
 
 // @f4 0x140ff4d90
 namespace ns_CombatDisableAimController_SetAttackingDisabled {
-class HandleManager;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject {};
-class Actor : public TESObjectREFR
-{
-public:
-    uint64_t uiUnknown30;  // not used here
-    uint64_t uiUnknown38;  // not used here
-    uint64_t uiUnknown40;  // not used here
-    uint64_t uiUnknown48;  // not used here
-    uint64_t uiUnknown50;  // not used here
-    uint64_t uiUnknown58;  // not used here
-    uint64_t uiUnknown60;  // not used here
-    uint64_t uiUnknown68;  // not used here
-    uint64_t uiUnknown70;  // not used here
-    uint64_t uiUnknown78;  // not used here
-    uint64_t uiUnknown80;  // not used here
-    uint64_t uiUnknown88;  // not used here
-    uint64_t uiUnknown90;  // not used here
-    uint64_t uiUnknown98;  // not used here
-    uint64_t uiUnknownA0;  // not used here
-    uint64_t uiUnknownA8;  // not used here
-    uint64_t uiUnknownB0;  // not used here
-    uint64_t uiUnknownB8;  // not used here
-    uint64_t uiUnknownC0;  // not used here
-    uint64_t uiUnknownC8;  // not used here
-    uint64_t uiUnknownD0;  // not used here
-    uint64_t uiUnknownD8;  // not used here
-    uint64_t uiUnknownE0;  // not used here
-    uint64_t uiUnknownE8;  // not used here
-    uint64_t uiUnknownF0;  // not used here
-    uint64_t uiUnknownF8;  // not used here
-    uint64_t uiUnknown100;  // not used here
-    uint64_t uiUnknown108;  // not used here
-    uint64_t uiUnknown110;  // not used here
-    uint64_t uiUnknown118;  // not used here
-    uint64_t uiUnknown120;  // not used here
-    uint64_t uiUnknown128;  // not used here
-    uint64_t uiUnknown130;  // not used here
-    uint64_t uiUnknown138;  // not used here
-    uint64_t uiUnknown140;  // not used here
-    uint64_t uiUnknown148;  // not used here
-    uint64_t uiUnknown150;  // not used here
-    uint64_t uiUnknown158;  // not used here
-    uint64_t uiUnknown160;  // not used here
-    uint64_t uiUnknown168;  // not used here
-    uint64_t uiUnknown170;  // not used here
-    uint64_t uiUnknown178;  // not used here
-    uint64_t uiUnknown180;  // not used here
-    uint64_t uiUnknown188;  // not used here
-    uint64_t uiUnknown190;  // not used here
-    uint64_t uiUnknown198;  // not used here
-    uint64_t uiUnknown1A0;  // not used here
-    uint64_t uiUnknown1A8;  // not used here
-    uint64_t uiUnknown1B0;  // not used here
-    uint64_t uiUnknown1B8;  // not used here
-    uint64_t uiUnknown1C0;  // not used here
-    uint64_t uiUnknown1C8;  // not used here
-    uint64_t uiUnknown1D0;  // not used here
-    uint64_t uiUnknown1D8;  // not used here
-    uint64_t uiUnknown1E0;  // not used here
-    uint64_t uiUnknown1E8;  // not used here
-    uint64_t uiUnknown1F0;  // not used here
-    uint64_t uiUnknown1F8;  // not used here
-    uint64_t uiUnknown200;  // not used here
-    uint64_t uiUnknown208;  // not used here
-    uint64_t uiUnknown210;  // not used here
-    uint64_t uiUnknown218;  // not used here
-    uint64_t uiUnknown220;  // not used here
-    uint64_t uiUnknown228;  // not used here
-    uint64_t uiUnknown230;  // not used here
-    uint64_t uiUnknown238;  // not used here
-    uint64_t uiUnknown240;  // not used here
-    uint64_t uiUnknown248;  // not used here
-    uint64_t uiUnknown250;  // not used here
-    uint64_t uiUnknown258;  // not used here
-    uint64_t uiUnknown260;  // not used here
-    uint64_t uiUnknown268;  // not used here
-    uint64_t uiUnknown270;  // not used here
-    uint64_t uiUnknown278;  // not used here
-    uint64_t uiUnknown280;  // not used here
-    uint64_t uiUnknown288;  // not used here
-    uint64_t uiUnknown290;  // not used here
-    uint64_t uiUnknown298;  // not used here
-    uint64_t uiUnknown2A0;  // not used here
-    uint64_t uiUnknown2A8;  // not used here
-    uint64_t uiUnknown2B0;  // not used here
-    uint64_t uiUnknown2B8;  // not used here
-    uint64_t uiUnknown2C0;  // not used here
-    uint64_t uiUnknown2C8;  // not used here
-    uint64_t uiUnknown2D0;  // not used here
-    uint64_t uiUnknown2D8;  // not used here
-    uint64_t uiUnknown2E0;  // not used here
-    uint64_t uiUnknown2E8;  // not used here
-    uint64_t uiUnknown2F0;  // not used here
-    uint64_t uiUnknown2F8;  // not used here
-    uint64_t uiUnknown300;  // not used here
-    uint64_t uiUnknown308;  // not used here
-    uint64_t uiUnknown310;  // not used here
-    uint64_t uiUnknown318;  // not used here
-    uint64_t uiUnknown320;  // not used here
-    uint64_t uiUnknown328;  // not used here
-    uint64_t uiUnknown330;  // not used here
-    uint64_t uiUnknown338;  // not used here
-    uint64_t uiUnknown340;  // not used here
-    uint64_t uiUnknown348;  // not used here
-    uint64_t uiUnknown350;  // not used here
-    uint64_t uiUnknown358;  // not used here
-    uint64_t uiUnknown360;  // not used here
-    uint64_t uiUnknown368;  // not used here
-    uint64_t uiUnknown370;  // not used here
-    uint64_t uiUnknown378;  // not used here
-    uint64_t uiUnknown380;  // not used here
-    uint64_t uiUnknown388;  // not used here
-    uint64_t uiUnknown390;  // not used here
-    uint64_t uiUnknown398;  // not used here
-    uint64_t uiUnknown3A0;  // not used here
-    uint64_t uiUnknown3A8;  // not used here
-    uint64_t uiUnknown3B0;  // not used here
-    uint64_t uiUnknown3B8;  // not used here
-    uint64_t uiUnknown3C0;  // not used here
-    uint64_t uiUnknown3C8;  // not used here
-    uint64_t uiUnknown3D0;  // not used here
-    uint64_t uiUnknown3D8;  // not used here
-    uint64_t uiUnknown3E0;  // not used here
-    uint64_t uiUnknown3E8;  // not used here
-    uint64_t uiUnknown3F0;  // not used here
-    uint64_t uiUnknown3F8;  // not used here
-    uint64_t uiUnknown400;  // not used here
-    uint64_t uiUnknown408;  // not used here
-    uint64_t uiUnknown410;  // not used here
-    uint64_t uiUnknown418;  // not used here
-    uint64_t uiUnknown420;  // not used here
-    uint64_t uiUnknown428;  // not used here
-    uint64_t uiUnknown430;  // not used here
-    uint32_t uiUnknown438;  // not used here
-    unsigned int uiFlags;  // +0x43C in the full Actor layout
-};
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* const& apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-};
 
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle
@@ -3582,8 +3163,6 @@ public:
 };
 
 class CombatGroup;
-class CombatState;
-class CombatInventory;
 class CombatBlackboard;
 class CombatBehaviorController;
 class TESCombatStyle;
@@ -3700,7 +3279,6 @@ void CombatDisableAimController::SetAttackingDisabled(bool abValue)
 // @f4 0x140ff51d0
 namespace ns_CombatProjectileDebugData_SaveGame {
 class BGSSaveGameBuffer;
-class TESForm;
 extern void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer *self, unsigned auiMinSize);
 extern void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer *self, const TESForm *apForm,
                           unsigned aiUnusedMetaDataArg);
@@ -3728,17 +3306,6 @@ public:
   }
 };
 
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(const NiPoint3 &aPoint) : x(aPoint.x), y(aPoint.y), z(aPoint.z) {}
-  NiPoint3 &operator=(const NiPoint3 &aPoint) {
-    x = aPoint.x;
-    y = aPoint.y;
-    z = aPoint.z;
-    return *this;
-  }
-};
 
 struct BSHandleRefObject {
   virtual ~BSHandleRefObject();
@@ -3749,15 +3316,6 @@ struct BSHandleRefObject {
       DeleteThis();
   }
   long uiRefCount;
-};
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *pSourceFiles;
-  unsigned uiFormFlags;
-  unsigned uiFormID;
-  char formData[8];
-  unsigned GetFormID() const { return uiFormID; }
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
@@ -3794,7 +3352,6 @@ public:
       : iBits(aRhs.iBits) {}
   unsigned iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >
     ObjectRefHandle;
 
@@ -3803,7 +3360,6 @@ struct HandleEntry {
   BSHandleRefObject *pObject;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   typedef BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > HandleType;
@@ -3963,23 +3519,6 @@ namespace BSContainer {
     };
 }
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-private:
-    T* pCurrent;
-};
 
 // src: PC_PDB_2019 (class and member names)
 template <class T, class Allocator>
@@ -4030,46 +3569,9 @@ public:
     uint32_t uiHandle;
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {};
 
 
-// src: PC_PDB_2019 (class name).  The reference count's low 10 bits count references.
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long m_uiRefCount;
-};
-
-// src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    struct Adopt {
-    };
-
-    NiPointer(T* apObject, Adopt) : m_pObject(apObject) {}
-    ~NiPointer()
-    {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // BSTArrayBase::~BSTArrayBase and BSTArrayHeapAllocator::~BSTArrayHeapAllocator (shared code, called by placeholder as
 // BSTArray.h says)
@@ -4181,12 +3683,6 @@ public:
     unsigned int m_uiRefCount;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
 class BSUntypedPointerHandle
@@ -4197,10 +3693,6 @@ public:
     unsigned int uiHandle;
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle
-{
-};
 
 class AITimeStamp
 {

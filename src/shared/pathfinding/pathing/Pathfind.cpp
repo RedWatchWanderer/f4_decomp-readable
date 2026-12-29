@@ -45,6 +45,16 @@
 #include "shared/RemovedEntry.h"
 #include "shared/ScatterEntry.h"
 #include "shared/TESChildCell.h"
+#include "BSTSingletonSDM.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
+#include "shared/PathingCellInfo.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/CombatState.h"
+#include "shared/RefCounted.h"
+#include "BSHandleRefObject.h"
+#include "shared/SmartPtr.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140767ed0
 namespace ns_Pathfind_lambda_3917b636_operator_call {
@@ -89,7 +99,6 @@ bool Pathfind_lambda_4b841932_operator_call(void* context, Entry** item)
 
 // @f4 0x140767f70
 namespace ns_Pathing_ctor {
-class MemoryManager;
 class Pathing;
 class BSPathingCellManager;
 extern Pathing *BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -112,7 +121,6 @@ template <> struct SingletonSlot<BSPathingCellManager> {
   static BSPathingCellManager *&Get() throw() { return BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS; }
 };
 
-template <class T> struct BSTSingletonSDMOpStaticBuffer {};
 template <class T, class Storage> struct BSTSDMTraits {
   typedef T Value;
 };
@@ -144,18 +152,9 @@ public:
   void *movementData[7];
 };
 
-template <class T> struct BSTEventSource;
-template <class T> class BSTEventSink {
-public:
-  virtual ~BSTEventSink() {}
-  virtual unsigned ProcessEvent(const T &aEvent, BSTEventSource<T> *apSource) = 0;
-};
 struct CellAttachDetachEvent;
 
 class PathingCell;
-struct PathingCellInfo {
-  unsigned __int64 key;
-};
 template <class T> struct BSTSmartPointer {
   T *pointer;
 };
@@ -457,16 +456,6 @@ namespace BSContainer {
 enum ForEachResult { Stop, Continue };
 }
 
-template <class T>
-class BSTArrayIterator {
-public:
-    BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    bool operator!=(const BSTArrayIterator& aRhs) const { return pEntry != aRhs.pEntry; }
-    BSTArrayIterator& operator++() { ++pEntry; return *this; }
-    T& operator*() const { return *pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -543,11 +532,6 @@ class NiFogProperty;
 namespace BSResource { namespace Archive2 { struct StreamOpenedEvent; } }
 struct PositionPlayerEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>,
             public BSTEventSink<PositionPlayerEvent> {
@@ -1003,8 +987,6 @@ void Pathing_FindClosestPointOnNavmesh_Pathfind(unsigned __int64 auiArg0, unsign
 
 // @f4 0x140768e70
 namespace ns_Pathing_FindClosePoint {
-struct Point3 { float x, y, z; };
-struct CombatState;
 struct WorldSpace;
 struct HeightProvider;
 
@@ -1237,10 +1219,6 @@ struct PathSearch;
 struct PathActor;
 struct PathFilter;
 
-struct Point3
-{
-    float x, y, z;
-};
 
 struct PathArray
 {
@@ -2343,21 +2321,10 @@ protected:
     long refCount;
 };
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
 
-template <class Event> class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 template <class Event> class BSTEventSource {
     BSSpinLock lock;
@@ -2922,12 +2889,6 @@ namespace ns_BSTArray_Add_BSPathingAvoidNode_Pathfind {
 // src: PC_PDB_2019 0x14076d570
 // src: public symbol BSTArray Add of a pathing avoid node from a point and two floats
 
-struct NiPoint3
-{
-    float x;  // 0x00
-    float y;  // 0x04
-    float z;  // 0x08
-};
 
 struct BSPathingAvoidNode
 {
@@ -3361,15 +3322,6 @@ struct RefObj {
     volatile long refCount;
 };
 
-struct SmartPtr {
-    RefObj* ptr;
-    __forceinline ~SmartPtr() {
-        RefObj* p = ptr;
-        if (p && (_InterlockedExchangeAdd(&p->refCount, -1) - 1) == 0) {
-            delete p;
-        }
-    }
-};
 
 struct ScatterEntry {
     CellKey key;
@@ -3421,12 +3373,6 @@ bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, con
 // @f4 0x14076db30
 namespace ns_BSTArray_float_BSScrapArrayAllocator_ConstructItems_float {
 class ScrapHeap;
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* heap;
-    void* data;
-    unsigned capacity;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -3475,7 +3421,6 @@ void BSTArray_ConstructItems_ParentSpaceNode(Holder* self, uint32_t index, uint3
 
 // @f4 0x14076dc00
 namespace ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_ConstructItems_TeleportLink {
-class TESObjectREFR;
 
 // A point in 3D space: three floats, copied member by member (members and the copy
 // constructor inferred; same shape as the confirmed Library claim on the 3-float point).
@@ -4151,21 +4096,6 @@ protected:
     const T* item;
 };
 
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-public:
-    explicit BSTArrayIterator(T* item) : BSTArrayConstIterator<T>(item) {}
-    ~BSTArrayIterator() {}
-
-    T& operator*() const { return const_cast<T&>(BSTArrayConstIterator<T>::operator*()); }
-
-    BSTArrayIterator& operator++()
-    {
-        ++this->item;
-        return *this;
-    }
-};
 
 // src: PC_PDB_2019 template name and base classes
 template <class T, class Allocator>
@@ -4628,11 +4558,7 @@ public:
 
 class BSNavmeshInfo;
 class BSPathingCell;
-class BSScrapArrayAllocator;
 
-template <class T, class Allocator>
-class BSTArray;
-class BSTArrayHeapAllocator;
 
 template <class T>
 class BSTSmartPointerIntrusiveRefCount;
@@ -5169,14 +5095,6 @@ inline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-// An intrusively reference-counted object with a virtual destructor.
-class RefCountedObject
-{
-public:
-    virtual ~RefCountedObject();
-
-    long refCount;  // 08
-};
 
 // Smart pointer that releases its object when the last reference goes away.
 struct RefCountedPtr
@@ -6258,10 +6176,6 @@ extern "C" void* BSPathfindingTemporary_PathingRequestSafeStraightLine_vftable;
 extern "C" void BSPathingLocation_dtor(void* self);
 extern "C" void PathingRequest_dtor(void* self);
 
-struct RefCounted {
-    void* vtable;
-    volatile long refCount;
-};
 
 struct Cls {
     void* vtable;
@@ -6840,11 +6754,6 @@ uint32_t FetchNavmeshPtr_operator_call_BSTArray(FetchNavmeshPtr_operator_call_BS
 namespace ns_FetchNavmeshPtr_operator_call_BSTObjectArena {
 extern "C" void* BSTObjectArena_Reserve_BSNavmesh(void* self);
 
-struct RefCounted {
-    uint32_t unk00;
-    uint32_t unk04;
-    volatile long refCount;
-};
 
 extern "C" int32_t FetchNavmeshPtr_operator_call_BSTObjectArena(void** self, RefCounted** out)
 {
@@ -6866,7 +6775,6 @@ namespace ns_NavMeshArray_NonDeletedWrapper_operator_call_BSScrapArrayAllocator 
 // addr: 0x140773980
 // src: Fallout 4 PC_PDB_2019 0x140773980
 
-class BSScrapArrayAllocator;
 
 struct NiRefObject {
     virtual void DeleteThis(int aiFlags);
@@ -8130,14 +8038,6 @@ uint32_t BSTScatterTableDefaultHashPolicy_PathingCellInfo_Hash(void* unused, con
 
 // @f4 0x140774f50
 namespace ns_BSTArray_float_BSScrapArrayAllocator_InitialReserve {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -8179,14 +8079,6 @@ void Array::BSTArray_InitialReserve_uint64(uint32_t count)
 
 // @f4 0x140774fd0
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialReserve {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -8208,14 +8100,6 @@ void Array::BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialReserv
 
 // @f4 0x140775010
 namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_InitialReserve {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -8830,14 +8714,6 @@ void Array::BSTArray_TeleportLink_BSTArrayHeapAllocator_SetAllocSize(uint32_t co
 
 // @f4 0x140775af0
 namespace ns_BSTArray_PathingCoverLocation_BSScrapArrayAllocator_SetAllocSize {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -8858,12 +8734,6 @@ void Array::BSTArray_PathingCoverLocation_BSScrapArrayAllocator_SetAllocSize(uin
 
 // @f4 0x140775b50
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSNavmesh_Pathfind_2 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

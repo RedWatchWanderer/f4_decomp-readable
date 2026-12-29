@@ -4,6 +4,7 @@
 #include "havok_base.h"
 #include <new>
 #include <intrin.h>
+#include "shared/hkbGeneratorPartitionInfo.h"
 
 // @f4 0x141f51400
 #pragma push_macro("g_vectorfConstants")
@@ -11,10 +12,6 @@ namespace ns_hkbHoldFromBlendingTransitionEffect_generate {
 #define g_vectorfConstants g_vectorfConstants_2
 extern void hkString_memCpy(void *dst, const void *src, int bytes);
 extern void hkbLodUtils_fillWeights(int numWeightsBones, float *weightsInOut);
-class hkbGeneratorPartitionInfo {
-public:
-  hkbGeneratorPartitionInfo();
-};
 class hkbGeneratorOutput {
 public:
   struct TrackHeader {

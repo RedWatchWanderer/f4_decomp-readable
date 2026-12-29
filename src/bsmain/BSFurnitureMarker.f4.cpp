@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "NiObject.h"
 #include <stdlib.h>
+#include "NiExtraData.h"
 
 // @f4 0x141cc6bf0
 namespace ns_BSFurnitureMarkerNode_CreateObject {
@@ -137,12 +138,6 @@ struct HeapArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// src: PC_PDB_2019 (class name; destructor bound)
-class NiExtraData {
-public:
-    virtual ~NiExtraData();
-    uint8_t pad08[0x10];
-};
 
 // src: PC_PDB_2019 (class name); layout src: reasoned (the destructor's code)
 class BSFurnitureMarkerNode : public NiExtraData {

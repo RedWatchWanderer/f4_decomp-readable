@@ -6,6 +6,14 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "hkcdRay.h"
+#include "shared/hknpQueryFilterData.h"
+#include "shared/hkBitFieldStorage.h"
+#include "shared/hkBitFieldBase.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpBodyIdDiscriminant.h"
+#include "shared/hknpMaterialIdDiscriminant.h"
+#include "shared/hknpCollisionQueryContext.h"
+#include "shared/hkFixedInplaceArray.h"
 
 // @f4 0x1415807a0
 #pragma push_macro("g_vectorfConstants")
@@ -14,7 +22,6 @@ namespace ns_hknpCompressedMeshShapeUtil_getClosestPointsToConvex {
 
 struct hknpShapeTagCodec;
 struct hknpShapeKeyMask;
-struct hknpQueryFilterData;
 struct hknpCollisionQueryContext {
   void *m_dispatcher;
   hknpShapeTagCodec *m_shapeTagCodec;
@@ -283,21 +290,7 @@ namespace ns_hkcdStaticMeshTree_Utilities_buildStep3 {
 // Q14: the game's Havok library was built with this switch, kept for the bytes; 15374 B with it (exact), 15374 B without it with 4445 bytes differing
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-// src: Havok 2014.1.0 SDK, Common/Base/Container/BitField/hkBitField.h
-template <typename StorageT>
-struct hkBitFieldStorage
-{
-	StorageT m_words;
-	int m_numBits;
-};
 
-// src: Havok 2014.1.0 SDK, Common/Base/Container/BitField/hkBitField.h
-template <typename StorageT>
-class hkBitFieldBase
-{
-protected:
-	StorageT m_storage;
-};
 
 // src: Havok 2014.1.0 SDK, Common/Base/Container/BitField/hkBitField.h
 class hkBitField : public hkBitFieldBase< hkBitFieldStorage< hkArray<hkUint32> > > {};
@@ -2100,23 +2093,16 @@ struct hknpCollisionQueryType
 	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
-struct hknpCollisionDispatchType
-{
-	enum Enum { NONE, CONVEX, COMPOSITE, DISTANCE_FIELD, USER };
-};
 
 struct hknpShapeType
 {
 	enum Enum { CONVEX };
 };
 
-struct hknpBodyIdDiscriminant;
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
-struct hknpMaterialIdDiscriminant;
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
 typedef hkUint32 hknpShapeKey;
 
-class hknpBody;
 class hknpShape;
 class hknpCollisionQueryDispatcherBase;
 class hknpTriangleShape;
@@ -3197,23 +3183,16 @@ struct hknpCollisionQueryType
 	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
-struct hknpCollisionDispatchType
-{
-	enum Enum { NONE, CONVEX, COMPOSITE, DISTANCE_FIELD, USER };
-};
 
 struct hknpShapeType
 {
 	enum Enum { CONVEX };
 };
 
-struct hknpBodyIdDiscriminant;
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
-struct hknpMaterialIdDiscriminant;
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
 typedef hkUint32 hknpShapeKey;
 
-class hknpBody;
 class hknpShape;
 class hknpCollisionQueryDispatcherBase;
 class hknpTriangleShape;
@@ -4304,23 +4283,16 @@ struct hknpCollisionQueryType
 	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
-struct hknpCollisionDispatchType
-{
-	enum Enum { NONE, CONVEX, COMPOSITE, DISTANCE_FIELD, USER };
-};
 
 struct hknpShapeType
 {
 	enum Enum { CONVEX };
 };
 
-struct hknpBodyIdDiscriminant;
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
-struct hknpMaterialIdDiscriminant;
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
 typedef hkUint32 hknpShapeKey;
 
-class hknpBody;
 class hknpShape;
 class hknpHeightFieldShape;
 class hknpCollisionQueryDispatcherBase;
@@ -5369,23 +5341,16 @@ struct hknpCollisionQueryType
 	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
-struct hknpCollisionDispatchType
-{
-	enum Enum { NONE, CONVEX, COMPOSITE, DISTANCE_FIELD, USER };
-};
 
 struct hknpShapeType
 {
 	enum Enum { CONVEX };
 };
 
-struct hknpBodyIdDiscriminant;
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
-struct hknpMaterialIdDiscriminant;
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
 typedef hkUint32 hknpShapeKey;
 
-class hknpBody;
 class hknpShape;
 class hknpCollisionQueryDispatcherBase;
 class hknpTriangleShape;
@@ -6471,23 +6436,16 @@ struct hknpCollisionQueryType
 	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
-struct hknpCollisionDispatchType
-{
-	enum Enum { NONE, CONVEX, COMPOSITE, DISTANCE_FIELD, USER };
-};
 
 struct hknpShapeType
 {
 	enum Enum { CONVEX };
 };
 
-struct hknpBodyIdDiscriminant;
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
-struct hknpMaterialIdDiscriminant;
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
 typedef hkUint32 hknpShapeKey;
 
-class hknpBody;
 class hknpShape;
 class hknpCollisionQueryDispatcherBase;
 class hknpTriangleShape;
@@ -7580,23 +7538,16 @@ struct hknpCollisionQueryType
 	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
-struct hknpCollisionDispatchType
-{
-	enum Enum { NONE, CONVEX, COMPOSITE, DISTANCE_FIELD, USER };
-};
 
 struct hknpShapeType
 {
 	enum Enum { CONVEX };
 };
 
-struct hknpBodyIdDiscriminant;
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
-struct hknpMaterialIdDiscriminant;
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
 typedef hkUint32 hknpShapeKey;
 
-class hknpBody;
 class hknpShape;
 class hknpCollisionQueryDispatcherBase;
 class hknpTriangleShape;
@@ -8390,12 +8341,6 @@ namespace ns_hknpCompressedMeshShapeInternals_GetClosestPointsToMeshQueryBase_pr
 
 extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
 
-class hkcdVertex : public hkVector4f
-{
-public:
-	__forceinline void assign(const hkVector4f& v) { m_quad = v.m_quad; }
-	__forceinline hkcdVertex& operator=(const hkVector4f& v) { assign(v); return *this; }
-};
 
 namespace hkcdStaticTree
 {
@@ -9041,14 +8986,6 @@ public:
 		hknpQueryFilterData* filterDataInOut) const;
 };
 
-struct hknpCollisionQueryContext
-{
-	const hknpCollisionQueryDispatcherBase* m_dispatcher;
-	const hknpShapeTagCodec* m_shapeTagCodec;
-	hknpTriangleShape* m_queryTriangle;
-	hknpTriangleShape* m_targetTriangle;
-	unsigned int m_externallyAllocatedTriangles;
-};
 
 struct hknpCollisionQuery
 {
@@ -9967,11 +9904,6 @@ namespace ns_hknpCompressedMeshShapeInternals_GeometryProvider_getCustomPrimitiv
 #define HK_FLOAT_MAX 3.40282e+38f
 #define HK_REAL_MAX HK_FLOAT_MAX
 
-// src: PC_PDB_2019 (hknpShapeType::Enum, first enumerators)
-struct hknpShapeType
-{
-	enum Enum { CONVEX = 0, CONVEX_POLYTOPE = 1, SPHERE = 2, CAPSULE = 3 };
-};
 
 // src: Havok 2014.1 SDK, Common/Base/Container/RelArray/hkRelArray.h and hkRelArray.inl:26-29,41-44,53-56
 template <typename T>
@@ -10130,17 +10062,6 @@ class hknpConvexShapeUtil
 		static int __cdecl getNumberOfUniqueVertices(const hknpConvexShape* shape);
 };
 
-// src: Havok 2014.1 SDK, Common/Base/Container/Array/hkFixedInplaceArray.h:57,69
-template <typename T, int N>
-class hkFixedInplaceArray
-{
-	public:
-		__forceinline T& expandOne() { return m_data[m_size++]; }
-		__forceinline void pushBack(const T& e) { expandOne() = e; }
-
-		T m_data[N];
-		int m_size;
-};
 
 // src: PC_PDB_2019 hkcdStaticMeshTreeBase::BuildCustomInfos (size 0x40)
 struct hkcdStaticMeshTreeBase
@@ -10570,23 +10491,16 @@ struct hknpCollisionQueryType
 	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
-struct hknpCollisionDispatchType
-{
-	enum Enum { NONE, CONVEX, COMPOSITE, DISTANCE_FIELD, USER };
-};
 
 struct hknpShapeType
 {
 	enum Enum { CONVEX };
 };
 
-struct hknpBodyIdDiscriminant;
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
-struct hknpMaterialIdDiscriminant;
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
 typedef hkUint32 hknpShapeKey;
 
-class hknpBody;
 class hknpShape;
 class hknpCollisionQueryDispatcherBase;
 class hknpTriangleShape;
@@ -11615,23 +11529,16 @@ struct hknpCollisionQueryType
 	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
-struct hknpCollisionDispatchType
-{
-	enum Enum { NONE, CONVEX, COMPOSITE, DISTANCE_FIELD, USER };
-};
 
 struct hknpShapeType
 {
 	enum Enum { CONVEX };
 };
 
-struct hknpBodyIdDiscriminant;
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
-struct hknpMaterialIdDiscriminant;
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
 typedef hkUint32 hknpShapeKey;
 
-class hknpBody;
 class hknpShape;
 class hknpCollisionQueryDispatcherBase;
 class hknpTriangleShape;
@@ -12677,23 +12584,16 @@ struct hknpCollisionQueryType
 	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
-struct hknpCollisionDispatchType
-{
-	enum Enum { NONE, CONVEX, COMPOSITE, DISTANCE_FIELD, USER };
-};
 
 struct hknpShapeType
 {
 	enum Enum { CONVEX };
 };
 
-struct hknpBodyIdDiscriminant;
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
-struct hknpMaterialIdDiscriminant;
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
 typedef hkUint32 hknpShapeKey;
 
-class hknpBody;
 class hknpShape;
 class hknpCollisionQueryDispatcherBase;
 class hknpTriangleShape;

@@ -7,6 +7,10 @@
 #include <new>
 #include "shared/IAIWorldLocationHandle.h"
 #include "shared/IPackageData.h"
+#include "BSHandleRefObject.h"
+#include "shared/HandleManager.h"
+#include "shared/BGSPackageDataList.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x1406b13b0
 namespace ns_BGSPackageDataRef_GetObjectA {
@@ -33,23 +37,6 @@ public:
     Handle kHandle;
 };
 
-// NiRefObject's reference count with the handle index above its low ten bits: the object is deleted when they reach zero.
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer
@@ -195,9 +182,7 @@ TESBoundObject* BGSPackageDataRef::GetObjectA(AITargetContext& arContext) const
 
 // @f4 0x1406b15e0
 namespace ns_BGSPackageDataRef_IsRefAtLocation {
-class HandleManager;
 class TESQuest;
-class BGSPackageDataList;
 
 // src: reasoned name (switches the thread's memory context for its scope and restores the previous one)
 struct ScopedMemoryContext
@@ -228,26 +213,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (adds one reference)
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -421,12 +386,6 @@ struct IBSTCreator
 	virtual T* CreateImpl() const = 0;
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-	static T& QInstance();
-};
 
 template <class Key, class Creator, unsigned int N, template <class> class Singleton>
 class BSTFactoryManager : public Singleton<BSTFactoryManager<Key, Creator, N, Singleton> >
@@ -544,15 +503,7 @@ protected:
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-class IAIWorldLocationHandle {
-public:
-    virtual void* DeleteThis(uint32_t flags);
-};
 
-class IPackageData {
-public:
-    virtual void* DeleteThis(uint32_t flags);
-};
 
 class IPackageDataAIWorldLocationHandle : public IAIWorldLocationHandle, public IPackageData {
 };

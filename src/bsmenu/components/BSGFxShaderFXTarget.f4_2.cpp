@@ -6,6 +6,10 @@
 #include "BSTArray.h"
 #include <new>
 #include "shared/NiColorA.h"
+#include "shared/NiRect.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/BSGFxDisplayObject.h"
 
 // @f4 0x1420f1f40
 namespace ns_BSGFxShaderFXTarget_SetGameColors {
@@ -59,16 +63,6 @@ void BSGFxShaderFXTarget_SetGameColors(const ColorSettings* settings)
 namespace ns_BSGFxShaderFXTarget_GetColorQuads {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 (NiRect<float>, 16 bytes)
-template <class T>
-class NiRect
-{
-public:
-    T m_left;
-    T m_right;
-    T m_top;
-    T m_bottom;
-};
 
 // src: PC_PDB_2019 (struct UIShaderColors, 0x38 bytes); member names reasoned
 struct UIShaderColors
@@ -116,22 +110,6 @@ struct BSTAlignedHeapArrayAllocator
     };
 };
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArrayIterator
-{
-public:
-    explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    T& operator*() const { return *pEntry; }
-    BSTArrayIterator& operator++()
-    {
-        ++pEntry;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pEntry != arOther.pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -152,13 +130,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 (BSTObjectArenaScrapAllocBase: the scrap heap the arena allocates from; its constructor is bound in the map)
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();
-
-    void* pScrapHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {
@@ -222,12 +193,6 @@ public:
     unsigned int Size;
 };
 
-// src: PC_PDB_2019 (class BSGFxDisplayObject, 0x50 bytes); nothing of it is used here
-class BSGFxDisplayObject
-{
-protected:
-    char pad00[0x50];
-};
 
 class BSGFxShaderFXTarget : public BSGFxDisplayObject
 {

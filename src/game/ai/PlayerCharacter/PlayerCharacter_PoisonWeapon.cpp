@@ -16,6 +16,7 @@
 #include <intrin.h>
 #include <new>
 #include <math.h>
+#include "shared/BGSEquipIndex.h"
 
 // src: PC_PDB_2019 0x140ea0fd0 (function name and parameter)
 // src: PDB 1.10.155 (class, struct, member, method, parameter, enumeration and enumerator names, bases, layouts and virtual slots of the stand-in types; untouched ranges are gaps named by their offset)
@@ -283,16 +284,6 @@ public:
     T* QObject() const { return static_cast<T*>(pObject); }
 };
 
-// src: PDB 1.10.155 (class, member and QIndex; the size, 0x4)
-class BGSEquipIndex
-{
-public:
-    BGSEquipIndex(unsigned int aiIndex);
-
-    unsigned int QIndex() const { return uiIndex; }
-
-    unsigned int uiIndex;  // 00
-};
 
 // src: PDB 1.10.155 (members, Initialize, QAllocSize, QBuffer and Deallocate)
 class BSTSmallArrayHeapAllocatorCore

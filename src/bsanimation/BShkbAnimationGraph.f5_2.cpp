@@ -4,17 +4,16 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "hkAabb16.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpThreadSafetyCheck.h"
+#include "NiAVObject.h"
 
 // @f4 0x141627370
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_BShkbAnimationGraph_ChangeMotionOnAttachmentsImpl {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-class BSTObjectArenaScrapAllocBase {
-public:
-  void *pScrapHeap;
-  BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 template <class T, class Allocator, int PageSize>
 class BSTObjectArena : private Allocator {
@@ -77,8 +76,6 @@ private:
   unsigned Size;
 };
 
-struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {};
-struct hknpMotionId : hkHandle<unsigned, 0x7fffffff, struct hknpMotionIdDiscriminant> {};
 struct hknpMotionPropertiesId { enum Preset { DYNAMIC = 1 }; };
 
 class hknpBody {
@@ -99,19 +96,7 @@ public:
     hkHalf m_motionToBodyRotation[4];
     hkUlong m_userData;
 };
-class hknpMotion {
-public:
-    hkVector4f m_centerOfMass, m_orientation;
-    char inertia[8];
-    hknpBodyId m_firstAttachedBodyId;
-    char integrationAndVelocities[84];
-};
 
-class hknpThreadSafetyCheck {
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 class ScopedReadAccess {
     hknpThreadSafetyCheck& check;
 public:
@@ -156,7 +141,6 @@ public:
     hkbRagdollInterface* m_ragdollInterface;
     char characterRuntime[0x88];
 };
-class NiAVObject;
 class bhkNPCollisionObject {
 public:
     char baseData[24];

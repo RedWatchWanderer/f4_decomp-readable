@@ -547,52 +547,7 @@ namespace BSStringPool {
 class Entry;
 }
 
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    BSFixedString& operator=(const BSFixedString& other);
-    ~BSFixedString();
 
-    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
-
-    BSStringPool::Entry* pData;
-};
-
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* object = 0) : m_pObject(object)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& other)
-    {
-        if (m_pObject != other.m_pObject) {
-            T* previous = m_pObject;
-            m_pObject = other.m_pObject;
-            if (m_pObject)
-                m_pObject->IncRefCount();
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-
-    T* m_pObject;
-};
 
 struct BSTScatterTableDefaultKVStorage {
     template <class E>
@@ -804,7 +759,6 @@ public:
 
 class BGSEquipSlot;
 class TESRace;
-class TESForm;
 
 struct AttackData {
     uint32_t unk00[14];
@@ -1014,32 +968,6 @@ public:
     unsigned int m_uiRefCount;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& ptr)
-    {
-        if (m_pObject != ptr.m_pObject)
-        {
-            if (m_pObject)
-                m_pObject->DecRefCount();
-            m_pObject = ptr.m_pObject;
-            if (m_pObject)
-                m_pObject->IncRefCount();
-        }
-        return *this;
-    }
-    bool operator==(const NiPointer& ptr) const { return m_pObject == ptr.m_pObject; }
-
-    T* m_pObject;
-};
 
 class BSFixedString
 {
@@ -1092,16 +1020,6 @@ namespace BSStringPool {
 class Entry;
 }
 
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    BSFixedString& operator=(const BSFixedString& other);
-    ~BSFixedString();
-
-    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
-
-    BSStringPool::Entry* pData;
-};
 
 template <class T>
 class NiPointer {
@@ -1152,18 +1070,6 @@ public:
     T* m_pObject;
 };
 
-struct BSTScatterTableDefaultKVStorage {
-    template <class E>
-    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
-    template <class E>
-    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
-    template <class E, class K, class V>
-    static void Construct(E& entry, const K& key, const V& value)
-    {
-        new (&entry.first) K(key);
-        new (&entry.second) V(value);
-    }
-};
 
 template <class K, class V, class Storage>
 struct BSTScatterTableEntry {
@@ -1304,7 +1210,6 @@ public:
 
 class BGSEquipSlot;
 class TESRace;
-class TESForm;
 
 struct AttackData {
     float fDamageMult;
@@ -1372,46 +1277,8 @@ inline MemoryManager& MemoryManager::Instance()
     return MemoryManager_Instance_cbuffer;
 }
 
-// src: PC_PDB_2019
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 0x141b41e60
-    ~BSFixedString();
 
-    const char* data;
-};
 
-// src: PC_PDB_2019
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
-
-// src: PC_PDB_2019
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        T* held = object;
-        if (held) {
-            held->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 // src: PC_PDB_2019
 class BGSAttackData : public NiRefObject {
@@ -1514,40 +1381,11 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-class BSFixedString {
-public:
-    ~BSFixedString();
 
-    const char* data;
-};
-
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    volatile long m_uiRefCount;  // 08
-};
 
 class BGSAttackData : public NiRefObject {
 };
 
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        T* object = m_pObject;
-        if (object) {
-            long count = _InterlockedDecrement(&object->m_uiRefCount);
-            if (count == 0) {
-                object->DeleteThis();
-            }
-        }
-    }
-
-    T* m_pObject;
-};
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy {

@@ -4,6 +4,7 @@
 #include "BSReadWriteLock.h"
 #include <new>
 #include <stdlib.h>
+#include "shared/BSTArrayIterator.h"
 
 class BSFixedString {
 public:
@@ -54,14 +55,6 @@ public:
 };
 }}
 
-template <class T>
-struct BSTArrayIterator {
-    T *pCurrent;
-    explicit BSTArrayIterator(T *p) : pCurrent(p) {}
-    T &operator*() const { return *pCurrent; }
-    BSTArrayIterator &operator++() { ++pCurrent; return *this; }
-    bool operator!=(const BSTArrayIterator &arOther) const { return pCurrent != arOther.pCurrent; }
-};
 
 template <class T>
 struct ItemArray : BSTArrayHeapAllocator, BSTArrayBase {

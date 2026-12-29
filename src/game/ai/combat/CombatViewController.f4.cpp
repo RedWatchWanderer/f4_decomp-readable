@@ -5,6 +5,11 @@
 #include <float.h>
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "BSPointerHandle.h"
+#include "TESObjectREFR.h"
+#include "AITimer.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x1409bc4a0
 namespace ns_CombatViewControllerGlance_ctor_BSPointerHandle {
@@ -16,7 +21,7 @@ public:
  unsigned int m_uiRefCount;
  NiRefObject():m_uiRefCount(0) { _InterlockedIncrement(&NiRefObject_ms_uiObjects); }
 };
-class CombatObjectSaveLoadManager; class BGSSaveGameBuffer; class BGSLoadGameBuffer;
+class CombatObjectSaveLoadManager; class BGSLoadGameBuffer;
 template<class T,class Manager,class Save,class Load> class CombatObjectT : public NiRefObject {};
 class CombatObject : public CombatObjectT<CombatObject,CombatObjectSaveLoadManager,BGSSaveGameBuffer,BGSLoadGameBuffer> {};
 template<class T> class CombatFlagsT { public: T bits; CombatFlagsT():bits(0) {} };
@@ -27,8 +32,6 @@ template<int I,int A> class BSUntypedPointerHandle {
 public: unsigned int iBits;
  BSUntypedPointerHandle(const BSUntypedPointerHandle& other):iBits(other.iBits) {}
 };
-template<class T,class H> class BSPointerHandle : public H {};
-class TESObjectREFR;
 class AITimer {
 public:
  float fStartTime,fTargetTime;
@@ -94,10 +97,6 @@ struct BSPointerHandle {
     uint32_t uiHandle;
 };
 
-struct AITimer {
-    float fStart;
-    float fTarget;
-};
 
 struct LocalCombatViewControllerGlance {
     char pad00[0x30];
@@ -342,10 +341,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -429,12 +424,6 @@ public:
     T Flags;
 };
 
-// A timer.  src: PC_PDB_2019 AITimer
-class AITimer {
-public:
-    float fStartTime;
-    float fTargetTime;
-};
 
 // Where a combat actor looks.  src: PC_PDB_2019 CombatViewController
 class CombatViewController : public CombatObject {
@@ -575,7 +564,6 @@ typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 extern const BSUntypedPointerHandle<21, 5> BSUntypedPointerHandle_21_5_hNull;
 
 // src: PC_PDB_2019 HandleManager
-class HandleManager;
 
 // Turns handles into objects.  src: PC_PDB_2019 BSPointerHandleManagerInterface<Actor,HandleManager>
 template <class T, class Manager>

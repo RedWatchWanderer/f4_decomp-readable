@@ -5,26 +5,16 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "shared/NiColorA.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "shared/NiTMallocInterface.h"
 
 // @f4 0x141cc1920
 namespace ns_BSPSysArrayEmitter_ctor_char {
-class NiColorA {
-public:
-    float red;
-    float green;
-    float blue;
-    float alpha;
-};
 
-class NiAVObject;
 
-template <class T>
-class NiPointer {
-    T* object;
-};
 
-template <class T>
-class NiTMallocInterface;
 
 template <class T, class Allocator>
 class NiTArray {
@@ -109,55 +99,8 @@ namespace BSCRC32 {
     void GenerateCRC(unsigned int& aruiCRC, uint64_t auiData, unsigned int auiSize);
 }
 
-class NiAVObject : public NiObject {
-public:
-    virtual ~NiAVObject();
-};
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
 
-    __forceinline NiPointer(T* pObject = 0) : m_pObject(pObject) {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-
-    __forceinline NiPointer(const NiPointer& ptr) : m_pObject(ptr.m_pObject) {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-
-    __forceinline ~NiPointer() {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    __forceinline NiPointer& operator=(const NiPointer& ptr) {
-        if (m_pObject != ptr.m_pObject) {
-            if (ptr.m_pObject) {
-                ptr.m_pObject->IncRefCount();
-            }
-            if (m_pObject) {
-                m_pObject->DecRefCount();
-            }
-            m_pObject = ptr.m_pObject;
-        }
-        return *this;
-    }
-
-    __forceinline operator T*() const {
-        return m_pObject;
-    }
-};
-
-template <class T>
-class NiTMallocInterface {
-};
 
 template <class T, class TAlloc>
 class NiTArray {
@@ -332,60 +275,7 @@ void BSPSysArrayEmitter::ProcessClone(NiCloningProcess& arCloneData) {
 // @f4 0x141cc2a50
 namespace ns_NiTArray_SetSize_NiAVObject_NiTMallocInterface {
 
-// src: RTTI (class key)
-class NiAVObject : public NiRefObject {
-};
 
-// A counted reference to a NiRefObject.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* p = 0) : object(p)
-    {
-        if (object) {
-            object->IncRefCount();
-        }
-    }
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-    bool operator!=(const NiPointer& other) const { return object != other.object; }
-
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* old = object;
-        T* newObject = other.object;
-        if (old != newObject) {
-            if (newObject) {
-                newObject->IncRefCount();
-            }
-            object = newObject;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-    NiPointer& operator=(T* other)
-    {
-        T* old = object;
-        if (old != other) {
-            if (other) {
-                other->IncRefCount();
-            }
-            object = other;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* object;
-};
 
 // Gamebryo's heap.  src: PC_PDB_2019
 // NiMalloc  // src: PC_PDB_2019 0x141b3d6c0

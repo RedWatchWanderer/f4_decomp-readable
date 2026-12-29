@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <atomic>
+#include "shared/NiTMallocInterface.h"
 
 // @f4 0x142874cf0
 namespace ns_ImageSpaceEffectBokehDepthOfField_dtor {
@@ -322,10 +323,6 @@ NiTArray_bool* ConstructNiTPrimitiveArray_bool(NiTArray_bool* a, uint16_t maxSiz
 namespace ns_ImageSpaceEffectOption_ctor {
 void* NiMalloc_uint64(size_t bytes);      // NiAlloc
 
-template <class T>
-class NiTMallocInterface
-{
-};
 
 // Gamebryo NiTArray (src: Gamebryo SDK layout): sizes are 16-bit.
 template <class T, class Allocator>

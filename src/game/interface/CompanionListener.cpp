@@ -15,6 +15,8 @@
 #include "shared/NiRefObj.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
 
 // @f4 0x1409ff850
 namespace ns_CompanionListener_lambda_3917b636_operator_call {
@@ -1303,16 +1305,7 @@ enum BSEventNotifyControl {
     BSEventNotifyControl_Stop = 1
 };
 
-template <class Event>
-class BSTEventSource;
 
-// Receives events of one type.  src: RTTI
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 struct CompanionMenuEnabled;
 

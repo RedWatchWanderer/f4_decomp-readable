@@ -286,14 +286,6 @@ namespace ns_hkpLimitedHingeConstraintData_isValid {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
-// The base of Havok's reference-counted objects.  src: modding community (Buffout 4 PDB)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    // A new object holds one reference and has no size of its own until the heap gives one.  src: reasoned
-    HK_FORCE_INLINE hkReferencedObject() : m_memSizeAndRefCount(0xffff0001) {}
-    long m_memSizeAndRefCount;
-};
 
 // Entries of Havok's vector constant table: the unit vectors along x, y and z.  src: reasoned (values read from the
 // game's data; the symbol map has no names for them)
@@ -301,28 +293,6 @@ extern const __m128 g_vectorfConstants_29_m128_f32_0;
 extern const __m128 g_vectorfConstants_30_m128_f32_0;
 extern const __m128 g_vectorfConstants_31_m128_f32_0;
 
-// Havok's four-float vector.  src: modding community (Buffout 4 PDB)
-struct hkVector4f {
-    HK_FORCE_INLINE void setZero() { m_quad = _mm_setzero_ps(); }
-    __m128 m_quad;
-};
-// A 3x3 matrix as three columns.  src: modding community (Buffout 4 PDB)
-struct hkMatrix3f {
-    HK_FORCE_INLINE void setIdentity()
-    {
-        m_col0.m_quad = g_vectorfConstants_29_m128_f32_0;
-        m_col1.m_quad = g_vectorfConstants_30_m128_f32_0;
-        m_col2.m_quad = g_vectorfConstants_31_m128_f32_0;
-    }
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-};
-// A rotation matrix.  src: modding community (Buffout 4 PDB)
-struct hkRotationf : public hkMatrix3f {
-    // src: PC_PDB_2019 (bound name)
-    bool isOrthonormal(float epsilon = 1e-5f) const;
-};
 // A rotation and a translation.  src: modding community (Buffout 4 PDB)
 struct hkTransformf {
     HK_FORCE_INLINE void setIdentity()
@@ -332,15 +302,6 @@ struct hkTransformf {
     }
     hkRotationf m_rotation;
     hkVector4f m_translation;
-};
-// Havok's one-byte boolean.  src: modding community (Buffout 4 PDB)
-class hkBool {
-public:
-    HK_FORCE_INLINE hkBool() {}
-    HK_FORCE_INLINE hkBool(bool b) { m_bool = static_cast<char>(b); }
-    HK_FORCE_INLINE operator bool() const { return m_bool != 0; }
-    HK_FORCE_INLINE hkBool& operator=(bool e) { m_bool = static_cast<char>(e); return *this; }
-    char m_bool;
 };
 class hkpConstraintMotor;
 
@@ -717,18 +678,7 @@ hkEnum_hkpConstraintAtom_SolvingMethod_unsigned_char_ctor::hkEnum_hkpConstraintA
 namespace ns_hkpLimitedHingeConstraintData_Atoms_ctor {
 // src: PC_PDB_2019 0x14192af80
 
-struct hkBool {
-    char m_bool;
-    hkBool() {}
-    hkBool(bool b) : m_bool(b) {}
-    operator bool() const { return m_bool != 0; }
-};
 
-class hkUFloat8 {
-public:
-    uint8_t m_value;
-    hkUFloat8& operator=(const float& a_val);
-};
 
 struct hkpConstraintAtom {
     enum AtomType {
@@ -922,29 +872,6 @@ Object* hkpBallSocketConstraintAtom_ctor(Object* config)
 namespace ns_hkpConstraintData_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-class hkMemoryRouter {
-public:
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    hkMemoryAllocator* m_heap;   // 58
-};
 
 class hkReferencedObject {
 public:

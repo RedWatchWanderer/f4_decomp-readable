@@ -1,10 +1,10 @@
 // Functions of shared/misc/LipSynchAnim in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <math.h>
+#include "SEX.h"
 
 // @f4 0x1401d51f0
 namespace ns_LipSynchUtility_UpdateOldModifier {
-enum SEX { SEX_MALE = 0, SEX_FEMALE = 1 };
 
 struct ModifierTranslation { float values[54]; };
 extern ModifierTranslation pOldModifierTranslationTable[2][17];   // pOldModifierTranslationTable
@@ -34,10 +34,6 @@ void LipSynchUtility::UpdateOldModifier(unsigned int auiModifier, float const* a
 
 // @f4 0x1401d5ba0
 namespace ns_LipSynchAnim_GetPhonemesForTime {
-enum SEX {
-    SEX_MALE,
-    SEX_FEMALE,
-};
 
 namespace LipSynchUtility {
 void TranslateFrameFromOldLipToNewMorphs(const float* apSource, float* apDest, unsigned int auiNumChannels, SEX aeSex);

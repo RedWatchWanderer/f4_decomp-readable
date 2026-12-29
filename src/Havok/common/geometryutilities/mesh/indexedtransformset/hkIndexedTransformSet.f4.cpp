@@ -7,15 +7,6 @@
 
 // @f4 0x141ab6980
 namespace ns_hkIndexedTransformSet_ctor_hkIndexedTransformSetCinfo {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int) = 0;
-    virtual void blockFree(void*, int) = 0;
-    virtual void* bufAlloc(int&) = 0;
-    virtual void bufFree(void*, int) = 0;
-};
 
 struct hkAllocatorStorage;
 extern hkAllocatorStorage hkContainerHeapAllocator_s_alloc;
@@ -29,13 +20,7 @@ extern const __m128 g_vectorfConstants_30_m128_f32_0;
 extern const __m128 g_vectorfConstants_31_m128_f32_0;
 extern const __m128 g_vectorfConstants_32_m128_f32_0;
 
-struct hkResult
-{
-    hkResult();
-    int m_enum;
-};
 
-class hkMatrix4f;
 
 template<class T> struct hkArrayElementOperations
 {
@@ -77,15 +62,7 @@ struct hkArrayUtil
     }
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    unsigned int m_memSizeAndRefCount;
-    __forceinline hkReferencedObject() : m_memSizeAndRefCount(0xffff0001) {}
-};
 
-struct hkContainerHeapAllocator {};
 
 template<class T>
 class hkArrayBase
@@ -171,31 +148,7 @@ public:
     }
 };
 
-class hkStringPtr
-{
-public:
-    const char* m_string;
-    hkStringPtr();
-    ~hkStringPtr();
-    hkStringPtr& operator=(const hkStringPtr&);
-};
 
-class hkMatrix4f
-{
-public:
-    __m128 m_col0;
-    __m128 m_col1;
-    __m128 m_col2;
-    __m128 m_col3;
-
-    __forceinline void setIdentity()
-    {
-        m_col0 = g_vectorfConstants_29_m128_f32_0;
-        m_col1 = g_vectorfConstants_30_m128_f32_0;
-        m_col2 = g_vectorfConstants_31_m128_f32_0;
-        m_col3 = g_vectorfConstants_32_m128_f32_0;
-    }
-};
 
 struct hkMeshBoneIndexMapping
 {

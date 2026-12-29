@@ -42,7 +42,6 @@ float GameScript_st_Math_RadiansToDegrees(void*, void*, void*, float value)
 
 // @f4 0x1413d52a0
 namespace ns_GameScript_BindMathToScript {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised

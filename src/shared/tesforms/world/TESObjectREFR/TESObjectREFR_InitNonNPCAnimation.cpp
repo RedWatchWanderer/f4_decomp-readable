@@ -7,6 +7,17 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include <float.h>
+#include "NiObjectNET.h"
+#include "shared/NiTNewInterface.h"
+#include "shared/NiTArray.h"
+#include "shared/NiTObjectArray.h"
+#include "shared/BGSChangeFlags.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BGSObjectInstance.h"
+#include "MagicTarget.h"
+#include "shared/TESModel.h"
+#include "NiTransform.h"
+#include "shared/BSStaticStringT.h"
 
 class NiCamera;
 class NiUpdateData {
@@ -24,7 +35,6 @@ public:
   }
 };
 
-class NiObjectNET;
 class NiTimeController : public NiObject {
 public:
   unsigned short m_uFlags;
@@ -32,11 +42,6 @@ public:
   float m_fStartTime, m_fLastTime, m_fWeightedLastTime, m_fScaledTime;
   NiObjectNET *m_pkTarget;
   NiPointer<NiTimeController> m_spNext;
-};
-class NiObjectNET : public NiObject {
-public:
-  BSFixedString m_kName;
-  NiPointer<NiTimeController> m_spControllers;
 };
 class NiAVObject : public NiObjectNET {
 public:
@@ -56,14 +61,6 @@ public:
   bool Activate(char, bool, float, float, NiControllerSequence *, bool);
 };
 
-template<class T> class NiTNewInterface;
-template<class T, class Allocator> class NiTArray {
-public:
-  virtual ~NiTArray();
-  T *m_pBase;
-  unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
-};
-template<class T> class NiTObjectArray : public NiTArray<T, NiTNewInterface<T> > {};
 class NiControllerManager : public NiTimeController {
 public:
   NiTObjectArray<NiPointer<NiControllerSequence> > m_kSequenceArray;
@@ -72,10 +69,6 @@ public:
   void DeactivateAll(float);
 };
 class TESBoundObject : public TESForm {};
-class BGSChangeFlags {
-public:
-  int iFlags;
-};
 class BGSSaveLoadGame {
 public:
   char saveData[0x360];
@@ -132,9 +125,7 @@ class DialogueResponse;
 class BGSDialogueBranch;
 class ActorCause;
 class BGSOutfit;
-class BGSEquipIndex;
 class TrapData;
-class BGSObjectInstance;
 class BGSEquipSlot;
 class BGSInventoryItem {
 public:
@@ -145,14 +136,10 @@ enum ITEM_REMOVE_REASON : int;
 enum IO_TASK_PRIORITY : int;
 namespace MagicSystem { enum CastingSource : int; }
 class MagicCaster;
-class MagicTarget;
 class TESActorBase;
 class BSFaceGenNiNode;
-class TESModel;
 class TESRace;
-class NiTransform;
 struct BGSBehaviorRootData;
-template<unsigned N> class BSStaticStringT;
 
 // The reference layout omits the virtuals. Get3D dispatches through slot 140.
 class TESObjectREFRAnimation : public TESObjectREFR {

@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <cstdint>
 #include <new>
+#include "shared/NiAnimationKey.h"
 
 // @f4 0x141c4e350
 namespace ns_NiLinColorKey_RegisterLoader {
@@ -126,10 +127,6 @@ void NiLinColorKey_DeleteArray(void* apArg1)
 namespace ns_NiLinColorKey_Interpolate {
 // src: PC_PDB_2019 0x141c4e920
 
-class NiAnimationKey {
-public:
-    float m_fTime;                                          // 0x00
-};
 
 class NiColor {
 public:

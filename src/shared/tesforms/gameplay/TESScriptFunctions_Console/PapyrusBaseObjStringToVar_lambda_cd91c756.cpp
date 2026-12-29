@@ -1,9 +1,11 @@
 #include "f4_common.h"
 #include "BSScript_IVirtualMachine.h"
 #include "ScriptLocals.h"
+#include "TESForm.h"
+#include "shared/FixedLengthMemoryManagementPol.h"
+#include "shared/BSStringT.h"
 
 class BGSBaseAlias;
-class TESForm;
 
 namespace BSScript
 {
@@ -49,22 +51,7 @@ public:
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog; // src: PC_PDB_2019 ConsoleLog* pinstanceS
 
 // src: PC_PDB_2019 0x14042e5f0
-class FixedLengthMemoryManagementPol;
 
-template <class CharT, unsigned int Size, class Policy>
-class BSStringT
-{
-public:
-    BSStringT() : pData(nullptr), sLen(0), sMaxLen(0) {}
-
-    const char* c_str() const { return pData ? pData : ""; }
-    int SPrintF(const char* apFormat, ...);
-
-    CharT buffer[Size];
-    CharT* pData;
-    unsigned short sLen;
-    unsigned short sMaxLen;
-};
 
 namespace
 {

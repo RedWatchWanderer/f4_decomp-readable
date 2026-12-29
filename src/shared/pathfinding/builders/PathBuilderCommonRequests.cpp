@@ -7,6 +7,9 @@
 #include <type_traits>
 #include "BSSpinLock.h"
 #include "shared/PolymorphicObject.h"
+#include "shared/IPathBuilderFactoryBase.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x140799960
 namespace ns_BuildZeroLengthPath {
@@ -75,10 +78,6 @@ bool BuildZeroLengthPath(P9960Capture* capture, P9960Target** target)
 namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequest {
 extern const unsigned char AutoRegisterPathBuilderFactory_vftable_PathingRequest[];
 
-struct IPathBuilderFactoryBase
-{
-    const void* vftable;
-};
 
 // One slot of the factory scatter table: identifier -> factory, chained to the next slot.
 struct PathBuilderFactoryEntry
@@ -100,9 +99,6 @@ struct PathBuilderFactoryMap
     PathBuilderFactoryEntry* entries;
 };
 
-struct NoOpPreviousValueFunctor
-{
-};
 
 extern "C" void* BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase();
 extern "C" void BSCRC32_GenerateCRC_2(unsigned int* aiCRC, unsigned int aData, unsigned int aiCRCStart);
@@ -451,13 +447,6 @@ protected:
 };
 }  // namespace
 
-// src: RTTI
-class IPathBuilderFactoryBase {
-public:
-    virtual ~IPathBuilderFactoryBase();
-    virtual bool BuildPath(const BSTSmartPointer<BSPathingRequest>& aspRequest,
-                           BSTSmartPointer<BSPathingSolution> aspRetSolution) const throw() = 0;
-};
 
 // src: PC_PDB_2019
 template <class Request, class Builder>
@@ -588,10 +577,6 @@ int PathBuilderRotatePath_BuildPath(void* apArg1, Object* apArg2, void* apArg3)
 namespace ns_PathBuilderStopMovingPath_BuildPath {
 extern "C" bool BuildZeroLengthPath(void* self, void* arg);
 
-struct RefCounted {
-    void* vtable;
-    volatile long refCount;
-};
 
 struct Cls {
     RefCounted* ptr;

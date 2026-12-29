@@ -1,6 +1,9 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "shared/BSIntToType.h"
+#include "TESObjectREFR.h"
+#include "shared/EffectSetting.h"
 
 // src: PDB 1.10.155 (GameScript::GetFromMapCallAndClear<unsigned __int64,GameScript::Internal::MagicEffectApplyRegistrationList,<lambda_6ceeec5bb504410218d413efc75d68ec> >, parameters)
 // src: PDB 1.10.155 (class, struct, member, method, enumerator and layout of the stand-in types)
@@ -17,11 +20,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 }
 
-// src: PDB 1.10.155 (struct template BSIntToType)
-template <int TypeValue>
-struct BSIntToType
-{
-};
 
 namespace BSCRC32
 {
@@ -313,8 +311,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored, TTab
 {
 };
 
-class TESObjectREFR;
-class EffectSetting;
 
 namespace BSScript
 {

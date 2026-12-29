@@ -2,6 +2,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkStridedVertices.h"
 
 // @f4 0x1417baa50
 #pragma push_macro("g_vectorfConstants")
@@ -170,12 +171,6 @@ hkResult hknpShapeUtil::buildHullMassProperties(const hknpShape::MassConfig& mas
 // @f4 0x1417bb1e0
 namespace ns_hknpShapeUtil_createConvexHullGeometry_hkVector4f {
 struct hkGeometry;
-struct hkStridedVertices
-{
-    const hkReal* m_vertices;
-    int m_numVertices;
-    int m_striding;
-};
 
 class hkgpConvexHullImpl;
 

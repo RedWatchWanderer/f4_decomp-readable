@@ -11,6 +11,9 @@
 #include "TESObjectREFR.h"
 #include <new>
 #include <intrin.h>
+#include "SEX.h"
+#include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x1412be630
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -37,9 +40,6 @@ enum COMMAND_TYPE {
     COMMAND_ENTER = 12
 };
 
-enum SEX {
-    SEX_NONE = -1
-};
 
 enum {
     FORM_DOOR = 0x20,
@@ -685,15 +685,6 @@ namespace ns_HasNullMods {
 class BGSKeyword;
 class BGSLocation;
 
-template <class T> class NiPointer
-{
-public:
-    NiPointer(T* pObject = 0) : m_pObject(pObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    NiPointer(const NiPointer& ptr) : m_pObject(ptr.m_pObject) { T* p = ptr.m_pObject; if (p) p->IncRefCount(); m_pObject = p; }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 template <class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {
@@ -878,7 +869,6 @@ public:
 };
 
 class TESContainer;
-class TESForm;
 
 // src: PC_PDB_2019 (TESObjectREFR::pInventoryList at 0xf8)
 class TESObjectREFR
@@ -888,16 +878,6 @@ public:
     BGSInventoryList* pInventoryList;
 };
 
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
-
-    T* pObject;
-};
 
 TESContainer* TESObjectREFR_HasContainer(TESObjectREFR* apRef);   // TESObjectREFR::HasContainer
 

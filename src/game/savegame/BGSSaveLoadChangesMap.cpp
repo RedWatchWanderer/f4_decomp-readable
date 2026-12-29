@@ -12,6 +12,7 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/HashMap.h"
+#include "shared/BGSChangeFlags.h"
 
 // @f4 0x140cd7f70
 namespace ns_BGSSaveLoadChangesMap_ctor {
@@ -279,12 +280,6 @@ struct BSAutoWriteLock
     BSReadWriteLock* m_lock;
 };
 
-// src: PC_PDB_2019
-class BGSChangeFlags
-{
-public:
-    int32_t iFlags;             // 00
-};
 
 // src: PC_PDB_2019 (layout from the code)
 class BGSFormChanges
@@ -530,12 +525,6 @@ struct BSAutoWriteLock
     BSReadWriteLock* m_lock;
 };
 
-// src: PC_PDB_2019
-class BGSChangeFlags
-{
-public:
-    int32_t iFlags;             // 00
-};
 
 // src: PC_PDB_2019 (layout from the code)
 class BGSFormChanges
@@ -1175,7 +1164,6 @@ void BSTHashMapBase_QContainsKey_BGSFormChanges(Object* apArg1)
 namespace ns_BSTScatterTableKernel_QContainsKey_BGSFormChanges {
 struct BGSFormChanges;
 
-struct BSTScatterTableDefaultKVStorage {};
 
 template <class T>
 struct BSTScatterTableDefaultHashPolicy {};
@@ -1186,8 +1174,6 @@ struct BSTScatterTableEntry {
     BSTScatterTableEntry* next;
 };
 
-template <class T>
-struct BSTScatterTableHeapAllocator {};
 
 template <class Traits>
 struct BSTScatterTableKernel {

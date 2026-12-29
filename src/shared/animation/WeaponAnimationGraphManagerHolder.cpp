@@ -9,6 +9,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x1408223f0
 namespace ns_WeaponAnimationGraphManagerHolder_ctor {
@@ -47,11 +48,6 @@ extern "C" void* WeaponAnimationGraphManagerHolder_vftable_BSTEventSink;
 extern "C" void* BSTEventSink_BSAnimationGraphEvent_vftable;
 extern "C" void IAnimationGraphManagerHolder_dtor(void* self);
 
-struct RefCounted {
-    void* vtable;
-    volatile long refCount;
-    uint32_t pad0c;
-};
 
 struct WeaponAnimationGraphManagerHolder {
     void* vtable;

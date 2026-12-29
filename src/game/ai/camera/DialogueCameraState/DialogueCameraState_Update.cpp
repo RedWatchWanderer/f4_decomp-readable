@@ -16,12 +16,14 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "Actor.h"
+#include "NiAVObject.h"
+#include "shared/HandleManager.h"
+#include "shared/TESCamera.h"
 
 // Names and layouts: src: PC_PDB_2019
 
 class TESCameraState;
 class TESQuest;
-class NiAVObject;
 class NiNode;
 class bhkWorld;
 class ImageSpaceModifierInstanceForm;
@@ -46,7 +48,6 @@ public:
     T* pPtr;
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -228,11 +229,6 @@ public:
     bool bTogglePOV;            // 0x8a
 };
 
-class TESCamera
-{
-public:
-    virtual ~TESCamera();
-};
 
 class PlayerCamera : public TESCamera
 {

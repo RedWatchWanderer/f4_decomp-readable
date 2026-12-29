@@ -22,6 +22,14 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
 #include "shared/ReadWriteLock.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "TESObjectREFR.h"
+#include "shared/BGSTypedItem.h"
+#include "BSPointerHandle.h"
+#include "BSTArray_inst.h"
+#include "shared/BGSPackageDataList.h"
+#include "shared/IBSTCreator.h"
 
 // @f4 0x1406d1a50
 namespace ns_BGSProcedureFind_lambda_3763db3e_ctor {
@@ -100,47 +108,7 @@ struct Record {
     volatile uint32_t flags;
 };
 
-// Receiver at 0x100 inside the dispatcher.
-struct DispatchSink {
-    uint32_t unk00;
-};
 
-// Global dispatcher; only the sink at 0x100 is used here.
-struct Dispatcher {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
-    uint64_t unkC8;
-    uint64_t unkD0;
-    uint64_t unkD8;
-    uint64_t unkE0;
-    uint64_t unkE8;
-    uint64_t unkF0;
-    uint64_t unkF8;
-    DispatchSink sink;
-};
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -288,7 +256,6 @@ extern "C" void BGSProcedureFind_InitActorAnimPose(Cls* self, void* arg)
 // @f4 0x1406d2260
 namespace ns_BGSProcedureFind_InitSDM {
 class BGSProcedureFind; // src: RTTI
-class IProcedure;       // src: RTTI
 
 class BSFixedString // src: RTTI
 {
@@ -481,8 +448,6 @@ private:
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {};
 class BGSLoadFormBuffer;
 class CustomActorPackageData;
-class NiPoint3;
-class TESObjectREFR;
 class TESObjectCELL;
 class TESWorldSpace;
 
@@ -515,8 +480,6 @@ public:
     virtual void SaveGame(BGSSaveFormBuffer* buffer) const;
 };
 
-template <class T, class Base>
-class BGSTypedItem : public Base {};
 
 class BGSProcedureFindExecState : public BGSTypedItem<BGSProcedureFindExecState, IProcedureTreeExecState> {
 public:
@@ -566,25 +529,8 @@ public:
     uint32_t m_handle;
 };
 
-// src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
 
-class TESObjectREFR;
 
-// src: symbol map (BSTArray<T, BSTArrayHeapAllocator>::SetSize)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    bool SetSize(uint32_t size);
-
-    T& operator[](uint32_t index) const { return static_cast<T*>(data)[index]; }
-};
 
 // src: symbol map (BGSLoadGameBuffer)
 class BGSLoadGameBuffer
@@ -619,14 +565,6 @@ class IPackageDataAIWorldLocationHandle : public IPackageDataAIWorldLocationHand
 {
 };
 
-// src: PC_PDB_2019 (BGSPackageDataList)
-class BGSPackageDataList
-{
-public:
-    IPackageData* GetByUID(uint8_t uid) const;
-
-    uint8_t pad00[0x18];
-};
 
 // src: PC_PDB_2019 (CustomActorPackageData)
 class CustomActorPackageData
@@ -670,13 +608,6 @@ public:
     virtual void LoadGame(BGSLoadFormBuffer* buffer);
 };
 
-// src: symbol map (IBSTCreator<IAIWorldLocation>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const;          // slot 1
-};
 
 // src: symbol map (BSTFactoryManager<BSFixedString, IBSTCreator<T>, 16, BSTSingletonImplicit>)
 template <class Key, class Creator, int N, template <class> class Singleton>
@@ -737,18 +668,6 @@ public:
 
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IAIWorldLocation>, 16, BSTSingletonImplicit> AIWorldLocationFactory;
 
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, CustomActorPackageData* apCustomData);   // slot 7
-};
 
 // src: PC_PDB_2019 (BGSProcedureFindExecState)
 class BGSProcedureFindExecState : public IProcedureTreeExecState
@@ -1438,8 +1357,6 @@ uint32_t TESContainer_ForEachContainerObject_lambda_c4051fff(Array* array, Wrapp
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureFind {
 // src: RTTI (the vtables this constructor stores, from the shared symbol map)
 class BGSProcedureFind;
-class BSFixedString;
-class IProcedure;
 
 struct FactoryMap
 {
@@ -1454,10 +1371,6 @@ public:
     FactoryMap creators;
 };
 
-template <class T, class U>
-struct BSTDerivedCreator
-{
-};
 
 template <class Creator, class Manager>
 class AutoRegisterFactory
@@ -1578,11 +1491,6 @@ template BGSProcedureTyped<BGSProcedureBase, kProcedureFindParamTypes>::BGSProce
 namespace ns_BGSProcedureFind_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedureFind)
 
-struct BGSProcedureParamInfo
-{
-    const char* name;
-    uint32_t type;
-};
 
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -1768,7 +1676,6 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureFindParamTypes(void* apAr
 
 // @f4 0x1406d3940
 namespace ns_BSTDerivedCreator_BGSProcedureFind_IProcedure_scalar_deleting_dtor {
-class IProcedure;
 
 // Interface for factory creators producing objects of type T.
 template <class T>

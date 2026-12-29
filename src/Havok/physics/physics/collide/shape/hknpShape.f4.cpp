@@ -4,24 +4,14 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
+#include "havok_base.h"
 
 // @f4 0x1414d88a0
 namespace ns_hknpShape_convertVertexIdsToVertices {
-class hkcdVertex;
 class hkRefCountedProperties;
 
-class hkError {
-public:
-    static int messageError(int id, const char* msg, const char* file, int line);
-};
 
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-
-    int32_t memSizeAndFlags;
-    int32_t referenceCount;
-};
 
 class hknpShape : public hkReferencedObject {
 public:
@@ -35,22 +25,7 @@ public:
     hkRefCountedProperties* m_properties;
 };
 
-class hkOstream {
-public:
-    virtual ~hkOstream();
-    hkOstream& operator<<(const char* text);
 
-    void* m_writer;
-    char* m_buffer;
-    int32_t m_bufferSize;
-    int32_t m_length;
-};
-
-class hkErrStream : public hkOstream {
-public:
-    hkErrStream(void* buffer, int size);
-    virtual ~hkErrStream();
-};
 
 // src: PC_PDB_2019 0x1414d88a0
 void hknpShape::convertVertexIdsToVertices(unsigned char const* ids, int numIds, hkcdVertex* verticesOut) const
@@ -66,33 +41,9 @@ void hknpShape::convertVertexIdsToVertices(unsigned char const* ids, int numIds,
 
 // @f4 0x1414d8a60
 namespace ns_hknpShape_getSupportingFace {
-class hkOstream
-{
-public:
-    virtual ~hkOstream();
-    hkOstream& operator<<(const char* text);
 
-    char reserved[0x18];
-};
 
-class hkErrStream : public hkOstream
-{
-public:
-    hkErrStream(void* buf, int bufSize);
-    virtual ~hkErrStream();
-};
 
-class hkError
-{
-public:
-    static int messageError(int id, const char* description, const char* file, int line);
-};
-
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
 namespace hkcdGsk {
 struct Cache
@@ -147,10 +98,8 @@ namespace ns_hknpShape_getSignedDistanceContacts {
 typedef hkUint32 hknpShapeKey;
 typedef hkUint16 hknpShapeTag;
 
-class hknpBody;
 class hknpMotion;
 class hknpMaterial;
-class hknpBodyQuality;
 class hknpShapeKeyMask;
 class hkRefCountedProperties;
 class hknpShape;
@@ -647,19 +596,6 @@ extern void hkErrStream_ctor(void* stream, void* buf, int bufSize);
 extern void hkErrStream_dtor(void* stream);
 extern void* hkOstream_operator_shl_char_2(void* stream, const char* text);
 
-struct hkErrStream {
-    uint8_t data[0x20];
-    hkErrStream(void* buf, int bufSize) {
-        hkErrStream_ctor(this, buf, bufSize);
-    }
-    ~hkErrStream() {
-        hkErrStream_dtor(this);
-    }
-    hkErrStream& operator<<(const char* text) {
-        hkOstream_operator_shl_char_2(this, text);
-        return *this;
-    }
-};
 
 struct hknpShape {
     struct GetShapeKeysConfig {};
@@ -695,29 +631,8 @@ namespace ns_hknpShape_getLeafShapes {
 
 struct hknpShapeCollector;
 
-class hkOstream
-{
-public:
-	virtual ~hkOstream();
-	hkOstream& operator<<(const char* str);
-};
 
-class hkErrStream : public hkOstream
-{
-public:
-	hkErrStream(void* buf, int bufSize);
-	virtual ~hkErrStream();
 
-	void* m_buf;
-	int m_bufSize;
-	int m_pad;
-	void* m_reserved;
-};
-
-struct hkError
-{
-	static int messageError(int msgId, const char* description, const char* file, int line);
-};
 
 class hknpShape
 {
@@ -750,10 +665,8 @@ namespace ns_hknpShapeUtil_getSignedDistanceContactsImpl {
 typedef hkUint32 hknpShapeKey;
 typedef hkUint16 hknpShapeTag;
 
-class hknpBody;
 class hknpMotion;
 class hknpMaterial;
-class hknpBodyQuality;
 class hknpShapeKeyMask;
 class hkRefCountedProperties;
 class hknpShape;
@@ -1248,10 +1161,8 @@ namespace ns_hknpShapeUtil_getSignedDistanceContactsImpl_2 {
 typedef hkUint32 hknpShapeKey;
 typedef hkUint16 hknpShapeTag;
 
-class hknpBody;
 class hknpMotion;
 class hknpMaterial;
-class hknpBodyQuality;
 class hknpShapeKeyMask;
 class hkRefCountedProperties;
 class hknpShape;

@@ -4,6 +4,7 @@
 #include "BSFixedString.h"
 #include "BSTSingletonImplicit.h"
 #include <string.h>
+#include "shared/BGSDefaultObjectManager.h"
 
 enum DEFAULT_OBJECT : int;
 class BGSAction;
@@ -189,11 +190,6 @@ class TESActionData : public BGSActionData
     }
 };
 
-class BGSDefaultObjectManager : public TESForm
-{
-  public:
-    BGSAction* objects[394];
-};
 
 // These actor queries take the actor as their only argument.
 extern bool Actor_IsKnockedOut(Actor const* self); // IsKnockedOut

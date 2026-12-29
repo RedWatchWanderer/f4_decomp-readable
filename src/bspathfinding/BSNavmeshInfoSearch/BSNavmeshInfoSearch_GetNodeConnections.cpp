@@ -10,6 +10,8 @@
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include <new>
+#include "shared/BSTObjectArenaHeapAlloc.h"
+#include "shared/AStarSearchBase.h"
 
 template <class T, template <class> class Policy = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {
   public:
@@ -194,7 +196,6 @@ template <class T, int N> class BSTSmallArray : public BSTArray<T, BSTSmallArray
 };
 typedef BSTSmallArray<Node *, 22> Connections;
 
-struct BSTObjectArenaHeapAlloc;
 template <class T, class Allocator, unsigned N> class BSTObjectArena {
     struct Page;
     Page *pHead, **ppTail, *pCurr, *pAvail;
@@ -252,7 +253,6 @@ template <class Key, class Value, class Pair, class Allocator, int PageSize, int
     }
 };
 
-class AStarSearchBase : public BSIntrusiveRefCounted {};
 
 template <class Data, class Link, int N> class AStarSearch : public AStarSearchBase {
   public:

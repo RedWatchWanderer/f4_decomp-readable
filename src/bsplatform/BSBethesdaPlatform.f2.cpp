@@ -3,6 +3,7 @@
 #include "BSSpinLock.h"
 #include <map>
 #include <windows.h>
+#include "shared/DynamicMemoryManagementPol.h"
 
 // @f4 0x142576940
 namespace ns_BSPlatform_BSBethesdaPlatform_GetRequestProgress {
@@ -25,7 +26,6 @@ struct BSAutoLockDefaultPolicy<BSCriticalSection> {
     static void Unlock(BSCriticalSection& lock) { lock.Leave(); }
 };
 
-struct DynamicMemoryManagementPol {};
 
 template <class T, int N, class MemoryPolicy>
 class BSStringT

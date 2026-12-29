@@ -4,6 +4,11 @@
 #include "havok_base.h"
 #include <intrin.h>
 #include <new>
+#include "hkbGeneratorOutput.h"
+#include "shared/hkbProjectData.h"
+#include "shared/hkbSpatialQueryInterface.h"
+#include "shared/hkbEventBase.h"
+#include "shared/hkbEventProperty.h"
 
 // @f4 0x141ed8a80
 namespace ns_hkbFootIkModifier_ctor_2 {
@@ -97,14 +102,6 @@ hkbFootIkModifier::hkbFootIkModifier(const hkbFootIkModifier &mod)
 namespace ns_hkbFootIkModifier_dtor {
 // src: PC_PDB_2019 0x141ed8d40
 
-class hkMemoryAllocator {
-public:
-    virtual void f00();
-    virtual void f08();
-    virtual void f10();
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 extern "C" char hkContainerHeapAllocator_s_alloc[];
 
@@ -114,51 +111,8 @@ struct hkContainerHeapAllocator {
     }
 };
 
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject {
-public:
-    virtual void vfn08();
-    virtual void vfn10();
-    virtual void deleteThis() const;
 
-    union {
-        long m_refCountAndSize;
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-    };
-
-    __forceinline void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long oldVal;
-            long nextVal;
-            do {
-                oldVal = m_refCountAndSize;
-                nextVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xFFFF);
-            } while (_InterlockedCompareExchange(const_cast<long*>(&m_refCountAndSize), nextVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(nextVal) == 0) {
-                deleteThis();
-            }
-        }
-    }
-};
-
-template <class T>
-struct hkRefPtr {
-    T* m_pntr;
-
-    __forceinline ~hkRefPtr() {
-        if (m_pntr) {
-            m_pntr->removeReference();
-        }
-        m_pntr = 0;
-    }
-};
 
 template <class T>
 struct hkPodArray {
@@ -280,7 +234,6 @@ namespace ns_hkbFootIkModifier_setup {
 #undef s_memoryRouter
 
 class hkbAnimationBindingSet;
-class hkbGeneratorOutput;
 class hkbCharacter;
 class hkbBehaviorGraph;
 class hkbWorld;
@@ -292,8 +245,6 @@ class hkbCharacterControllerDriver;
 class hkbFootIkDriver;
 class hkbHandIkDriver;
 class hkbDockingDriver;
-class hkbProjectData;
-class hkbSpatialQueryInterface;
 class hkaBoneAttachment;
 class hkbEventQueue;
 class hkbProjectAssetManager;
@@ -468,17 +419,6 @@ class hkbContext
     ~hkbContext();
     const hkVector4f &getWorldUpWS() const;
 };
-// src: PC_PDB_2019 hkbEventBase
-class hkbEventBase
-{
-  public:
-    int m_id;
-    hkbEventPayload *m_payload;
-};
-// src: PC_PDB_2019 hkbEventProperty
-class hkbEventProperty : public hkbEventBase
-{
-};
 // src: PC_PDB_2019 hkaFootPlacementIkSolver
 class hkaFootPlacementIkSolver : public hkReferencedObject
 {
@@ -615,12 +555,6 @@ void hkbFootIkModifier::setup(const hkbContext &context, const hkaSkeleton &skel
 namespace ns_hkArray_hkbFootIkModifier_Leg_hkContainerHeapAllocator_operator_assign {
 class hkMemoryAllocator;
 
-struct hkResult
-{
-    hkResult() {}
-
-    int m_enum;
-};
 
 class hkArrayUtil
 {
@@ -748,89 +682,11 @@ LegArray& LegArray::operator=(const LegArray& a)
 
 // @f4 0x141edd700
 namespace ns_hkArrayBase_hkbFootIkModifier_Leg_copyFromArray {
-class hkMemoryAllocator {};
 
-struct hkResult {
-    int32_t m_enum;
-    hkResult() {}
-};
 
-struct hkArrayUtil {
-    static hkResult __cdecl _reserve(hkMemoryAllocator& a, void* array, int32_t reqElem, int32_t sizeElem);
-};
 
-class hkStringPtr {
-public:
-    const char* m_stringAndFlag;
-    hkStringPtr();
-    hkStringPtr(const hkStringPtr& other);
-    ~hkStringPtr();
-    hkStringPtr& operator=(const hkStringPtr& other);
-};
 
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject() {}
-    virtual void calcContentStatistics(void*, void*) const {}
-    virtual void pad2() {}
-    virtual void deleteThis() const = 0;
 
-    union RefCountWord {
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        volatile long m_word;
-    };
-    mutable RefCountWord m_refCount;
-
-    __forceinline void addReference() const
-    {
-        if (m_refCount.m_memSizeAndFlags != 0) {
-            long cur, next;
-            do {
-                cur = m_refCount.m_word;
-                next = (((cur + 1) ^ cur) & 0xffff) ^ cur;
-            } while (_InterlockedCompareExchange(&m_refCount.m_word, next, cur) != cur);
-        }
-    }
-
-    __forceinline void removeReference() const
-    {
-        if (m_refCount.m_memSizeAndFlags != 0) {
-            long cur, next;
-            do {
-                cur = m_refCount.m_word;
-                next = (((cur - 1) ^ cur) & 0xffff) ^ cur;
-            } while (_InterlockedCompareExchange(&m_refCount.m_word, next, cur) != cur);
-            if (static_cast<uint16_t>(next) == 0) {
-                deleteThis();
-            }
-        }
-    }
-};
-
-template <typename T>
-class hkRefPtr {
-public:
-    T* m_pntr;
-
-    __forceinline hkRefPtr(const hkRefPtr& rp)
-    {
-        if (rp.m_pntr) {
-            rp.m_pntr->addReference();
-        }
-        m_pntr = rp.m_pntr;
-    }
-
-    __forceinline ~hkRefPtr()
-    {
-        if (m_pntr) {
-            m_pntr->removeReference();
-        }
-        m_pntr = 0;
-    }
-};
 
 namespace hkTrait {
 template <bool B>

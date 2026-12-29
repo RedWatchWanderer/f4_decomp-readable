@@ -22,6 +22,10 @@
 #include "shared/IMovementSetPathFollowing.h"
 #include "shared/IMovementTweenerAgent.h"
 #include "shared/MovementPlannerUpdateDataSmallDelta.h"
+#include "shared/RefCountedObject.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/MovementAgent.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x142504a60
 namespace ns_MovementAgentPathFollowerStandard_UpdateSmallDelta_MovementPlannerUpdateDataSmallDelta {
@@ -526,13 +530,6 @@ public:
     BSReadWriteLock* lock;
 };
 
-// A reference-counted object freed through its virtual destructor.  src: reasoned name
-class RefCountedObject {
-public:
-    virtual ~RefCountedObject();
-
-    long refCount;
-};
 
 // src: PC_PDB_2019 (class name)
 class Container {
@@ -998,11 +995,6 @@ bool MovementAgentPathFollowerStandard::GetCurrentGoalAndRadius(NiPoint3& arRetG
 // @f4 0x142505e40
 namespace ns_MovementAgentPathFollowerStandard_HasCurrentGoalAngle {
 
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
 struct BSPathingNode {
     bool IsTeleportDoorNode() const;
@@ -1062,11 +1054,6 @@ public:
     T* get() const { return pPtr; }
 };
 
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-    uint64_t pad08[2];
-};
 
 class IMovementQueryPathFollowing {
 public:
@@ -1423,11 +1410,6 @@ public:
 };
 
 
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
@@ -2388,9 +2370,6 @@ public:
     static void RegisterSaveType(uint8_t saveType, const BSFixedString& name);
 };
 
-struct NoOpPreviousValueFunctor {
-    uint8_t dummy;
-};
 
 extern "C" {
 extern uint32_t S7_MovementAgentPathFollowerStandard;

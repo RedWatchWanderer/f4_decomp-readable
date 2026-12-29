@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <xmmintrin.h>
 #include "BSFixedString.h"
+#include "NiPointer.h"
 
 // @f4 0x14287c1b0
 namespace ns_BSSkyShaderProperty_PostLinkObject {
@@ -27,11 +28,6 @@ public:
 };
 class NiTexture;
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 class NiObjectNET {
 public:

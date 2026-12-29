@@ -32,6 +32,8 @@
 #include "shared/QueueNode.h"
 #include "shared/SetEntry.h"
 #include "shared/SetTable.h"
+#include "BSTEventSource.h"
+#include "Setting.h"
 
 // @f4 0x141afab40
 namespace ns_BSXAudio2GameSound_ctor {
@@ -104,7 +106,6 @@ public:
 
 struct IXAudio2VoiceCallback { virtual void OnVoiceProcessingPassStart(uint32_t); };
 struct BSXAudio2StreamEvent;
-template <class T> struct BSTEventSink { virtual ~BSTEventSink(); };
 struct IXAudio2SourceVoice;
 struct BSXAudio2StreamState;
 template <class T> struct BSTSmartPointer {
@@ -900,8 +901,6 @@ enum BSEventNotifyControl {
     BSEventNotify_Stop = 1
 };
 
-template <class T>
-class BSTEventSource;
 
 // Event sink interface.  src: RTTI
 template <class T>
@@ -1463,9 +1462,6 @@ public:
   unsigned GetSampleIndexForDataOffset(unsigned) const throw();
 };
 struct BSXAudio2StreamEvent;
-template <class T> struct BSTEventSink {
-  virtual ~BSTEventSink();
-};
 struct IXAudio2VoiceCallback {
   virtual void OnVoiceProcessingPassStart(unsigned) = 0;
 };
@@ -3986,15 +3982,7 @@ Cursor* BSTObjectArena_begin_BSISoundOutputModel(Container* container, Cursor* r
 
 // @f4 0x142aec1c0
 namespace ns_init_bShowMissingAudioWarnings {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -4018,16 +4006,7 @@ void InitINISetting_bShowMissingAudioWarnings_MESSAGES()
 
 // @f4 0x142bfcfe0
 namespace ns_atexit_bShowMissingAudioWarnings {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bShowMissingAudioWarnings;

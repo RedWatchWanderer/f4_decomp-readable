@@ -31,6 +31,15 @@
 #include "BSScrapArray.h"
 #include "MagicTarget.h"
 #include "shared/CombatBehaviorAction.h"
+#include "shared/HandleManager.h"
+#include "Actor.h"
+#include "shared/CombatBehaviorTree.h"
+#include "shared/CombatInventory.h"
+#include "shared/CombatViewController.h"
+#include "shared/CombatBehaviorStack.h"
+#include "shared/CombatBehaviorContext.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "BSPathingLocation.h"
 
 // @f4 0x14118b300
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -39,7 +48,6 @@ namespace ns_CombatBehaviorContextRangedMovement_CheckOutOfRange {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class HandleManager;
 
 // src: PDB 1.10.155 (class template BSUntypedPointerHandle: the member, the static hNull, and the default and value constructors, as their game copies 0x14000a0e0 and 0x140002aa0 have them)
 template <int iIndexBits, int iAgeBits>
@@ -65,44 +73,9 @@ public:
     BSPointerHandle(unsigned int aiVal) : TUntypedHandle(aiVal) {}
 };
 
-// src: PDB 1.10.155 (class Actor over TESObjectREFR, the size 0x490; only the base is needed here)
-class Actor : public TESObjectREFR
-{
-public:
-    unsigned char unknown110[0x380];
-};
 
 extern const NiPoint3 NiPoint3_INFINITY_POINT3;  // the compared point (its three floats are the compared globals)
 
-// src: PDB 1.10.155 (class template NiPointer: the member, the default and pointer constructors' work, the destructor, assignment from a pointer, the dereference and the conversion)
-template <class TObject>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(TObject* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            TObject* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator TObject*() const { return m_pObject; }
-    TObject* operator->() const { return m_pObject; }
-
-    TObject* m_pObject;
-};
 
 // src: PDB 1.10.155 (the handle manager entry: the handle bits and the counted object pointer)
 struct HandleEntry
@@ -251,7 +224,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TMapKey, TMapValue, TT
 };
 
 class CombatDelegateBase;
-class CombatBehaviorTree;
 // src: PDB 1.10.155 (class CombatEventSource: the members at their offsets up to the counted base size)
 class CombatEventSource
 {
@@ -263,11 +235,9 @@ class CombatEventSource
 enum COMBAT_STANCE : int;
 class CombatGroup;
 class CombatState;
-class CombatInventory;
 class CombatBlackboard;
 class CombatBehaviorController;
 class CombatAimController;
-class CombatViewController;
 class CombatArea;
 class CombatTargetSelector;
 class CombatObject;
@@ -328,14 +298,6 @@ public:
     CombatController* pCombatController;
 };
 
-// src: PDB 1.10.155 (class CombatBehaviorStack: the members)
-class CombatBehaviorStack
-{
-public:
-    char* pBuffer;  // name inferred
-    unsigned uiCapacity;  // name inferred from buffer growth
-    unsigned uiUsed;  // name inferred from stack allocation
-};
 
 template <class TFirst, class TSecond>
 struct BSTTuple
@@ -433,8 +395,6 @@ public:
 };
 
 class CombatTrackTargetAimController;
-// src: PDB 1.10.155 (class CombatBehaviorContextRangedMovement over its templated base: CheckOutOfRange and the member)
-template <class TClass> class CombatBehaviorContext {};
 class CombatBehaviorContextRangedMovement : public CombatBehaviorContext<CombatBehaviorContextRangedMovement>
 {
 public:
@@ -886,7 +846,6 @@ public:
 // The combat position map singleton (CombatPositionMap::pinstanceS).
 extern CombatPositionMap* BSTSingletonSDMBase_pinstanceS_CombatPositionMap;
 
-class BGSSaveGameBuffer;
 class BGSLoadFormBuffer;
 
 class CombatPath : public NiRefObject
@@ -2500,7 +2459,6 @@ class CombatObject : public NiRefObject
 {
 };
 
-class BSPathingLocation;
 
 // src: PC_PDB_2019 CombatPath  (game/ai/combat/combatpath.h)
 class CombatPath : public CombatObject
@@ -2704,14 +2662,6 @@ public:
     float fDistance;                                 // +0x0a4
 };
 
-// src: PC_PDB_2019 CombatBehaviorStack  (game/ai/combat/combatbehaviorstack.h)
-class CombatBehaviorStack
-{
-public:
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize;
-    unsigned int uiSize;
-};
 
 template <class T1, class T2>
 struct BSTTuple

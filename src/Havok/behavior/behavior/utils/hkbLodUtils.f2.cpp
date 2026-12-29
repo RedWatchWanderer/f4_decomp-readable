@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
 
 // @f4 0x1418a6170
 namespace ns_hkbLodUtils_computeFullPoseModelFromPartialPoseLocal_int {
@@ -117,7 +118,6 @@ class hkaSkeleton;
 class hkaSkeletonMapper;
 class hkaSkeletonMapperData;
 class hkbGeneratorOutput;
-class hkbGeneratorPartitionInfo;
 class hkbLodUtils;
 // Havok/behavior/behavior/utils/hkblodutils.h:21  (size 0x1)
 class hkbLodUtils

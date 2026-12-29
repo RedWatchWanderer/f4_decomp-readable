@@ -16,6 +16,9 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include <new>
+#include "NiExtraData.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
 
 extern SettingT<INISettingCollection> bRenamePropertiesOnMaterialSwap;
 extern __declspec(thread) void* BSMeshCombinerUtility_pBuilder;
@@ -35,7 +38,6 @@ class NiNode;
 class NiAVObject;
 class NiObjectNET;
 class NiCollisionObject;
-class NiExtraData;
 class BSXFlags;
 class BaseExtraList;
 class ExtraCombinedRefs;
@@ -52,9 +54,6 @@ extern void* BSTObjectArenaScrapAlloc_Allocate(const void* self, unsigned int au
 extern void BSTObjectArenaScrapAlloc_Deallocate(const void* self, void* apBlock);
 extern void BSTObjectArenaScrapAllocBase_dtor(void* self);
 
-struct BSTObjectArenaScrapAllocBase {
-    void* pScrapHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
 };
@@ -124,7 +123,6 @@ public:
     void* Allocate(unsigned __int64 aSize, unsigned __int64 aAlignment);
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
 template <class K, class V, class S> struct BSTScatterTableEntry {
     K key;

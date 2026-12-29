@@ -1,13 +1,10 @@
 #include "f4_common.h"
+#include "shared/ASStringNode.h"
 
 struct CheckResult {
     bool Result;
 };
 
-struct ASStringNode {
-    uint8_t pad00[0x18];
-    uint32_t RefCount;
-};
 
 struct ASString {
     ASStringNode* pNode;

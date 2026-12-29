@@ -15,6 +15,9 @@
 #include "shared/ObjectArena.h"
 #include "shared/PoolBlock.h"
 #include "shared/ScrapBuffer.h"
+#include "shared/TESModel.h"
+#include "BSFixedString.h"
+#include "shared/IFormFactory.h"
 
 // @f4 0x1404bfb90
 namespace ns_BGSSoundOutput_ctor {
@@ -40,10 +43,6 @@ public:
     uint32_t unk1c;
 };
 
-class __declspec(novtable) BSISoundOutputModel {
-public:
-    virtual ~BSISoundOutputModel();
-};
 
 class BGSSoundOutput : public TESForm, public BSISoundOutputModel {
 public:
@@ -235,23 +234,7 @@ public:
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);                           // looks a form up by its form ID
 
-class TESModel
-{
-public:
-    virtual ~TESModel();
-    void TESModel_LoadModelChunk(TESFile* file);                            // loads MODL/MODT
 
-    uint8_t pad08[0x30 - 0x08];
-};
-
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string);
-    const char* BSFixedString_QString() const;                            // the string (c_str)
-
-    const char* m_data;
-};
 
 class TESTexture
 {
@@ -476,16 +459,6 @@ bool BGSSoundOutput::Load(TESFile* file)
 
 // @f4 0x1404c00b0
 namespace ns_BGSSoundOutput_InitItemImpl {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formId;
-    uint64_t formRuntimeData;
-};
 
 class BGSAudioEffectChain : public TESForm
 {
@@ -788,14 +761,6 @@ namespace ns_BGSSoundOutput_DoGetAudibility {
 
 // Private stand-ins until include/ has the types.
 
-// src: RTTI (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned char unknown008[0x18];
-};
 
 // src: CommonLibF4 FormComponents.h (slots 00-09)
 class BSISoundOutputModel
@@ -853,14 +818,6 @@ namespace ns_BGSSoundOutput_DoGetReverbSendLevel {
 
 // Private stand-ins until include/ has the types.
 
-// src: RTTI (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned char unknown008[0x18];
-};
 
 // src: CommonLibF4 FormComponents.h (slots 00-0A)
 class BSISoundOutputModel
@@ -1220,26 +1177,8 @@ void* BSTObjectArena_ctor_BSISoundOutputModel(void* apArg1)
 
 // @f4 0x1404c0d30
 namespace ns_ConcreteFormFactory_BGSSoundOutput_135_ctor {
-class TESForm;
 class BGSSoundOutput;
 
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -1323,7 +1262,6 @@ void BSTObjectArena_dtor_BSISoundOutputModel(ObjectArena* arena)
 
 // @f4 0x1404c0f70
 namespace ns_ConcreteFormFactory_BGSSoundOutput_135_dtor {
-class TESForm;
 class BGSSoundOutput;
 
 // Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI

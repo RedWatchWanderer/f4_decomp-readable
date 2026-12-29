@@ -3,6 +3,12 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiObject.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "NiPoint4.h"
+#include "NiMatrix3.h"
+#include "NiTransform.h"
 
 namespace BSContainer
 {
@@ -38,52 +44,12 @@ inline void operator delete(void* p)
 }
 
 
-class NiObject : public NiRefObject {};
-class NiAVObject;
 class NiNode;
 class TESObjectCELL;
 class BGSImpactData;
 class BGSDecalEmitter;
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* operator->() const { return m_pObject; }
-    NiPointer& operator=(T* pObject)
-    {
-        if (m_pObject != pObject)
-        {
-            T* pOld = m_pObject;
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* m_pObject;
-};
 
-class __declspec(align(16)) NiPoint4 { public: float x, y, z, w; };
-class NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3]; // Three rows of the rotation matrix.
-};
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
 // Field names are inferred from construction and update.
 class BSTempEffect : public NiObject

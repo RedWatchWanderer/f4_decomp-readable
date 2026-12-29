@@ -152,7 +152,6 @@ Object* BGSAction_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
 
 // @f4 0x14055af40
 namespace ns_ConcreteFormFactory_BGSAction_6_Create {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);

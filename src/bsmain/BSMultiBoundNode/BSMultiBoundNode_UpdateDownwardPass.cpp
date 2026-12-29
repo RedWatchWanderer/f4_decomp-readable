@@ -4,6 +4,10 @@
 #include "NiRefObject.h"
 #include "NiTransform.h"
 #include <xmmintrin.h>
+#include "BSFixedString.h"
+#include "shared/NiColorA.h"
+#include "NiObjectNET.h"
+#include "NiPointer.h"
 namespace DirectX {
     typedef __m128 XMVECTOR;
     typedef const XMVECTOR FXMVECTOR;
@@ -43,7 +47,6 @@ namespace DirectX {
 
 class BSDynamicTriShape;
 class BSFadeNode;
-class BSFixedString;
 class BSGeometry;
 class BSLines;
 class BSMultiBound;
@@ -56,7 +59,6 @@ class BSTriShape;
 class NiAlphaProperty;
 class NiBound;
 class NiCamera;
-class NiColorA;
 class NiCloningProcess;
 class NiControllerManager;
 class NiCullingProcess;
@@ -65,7 +67,6 @@ class NiGeometry;
 class NiLight;
 class NiNode;
 class NiObjectGroup;
-class NiObjectNET;
 class NiParticleSystem;
 class NiParticles;
 class NiRTTI;
@@ -164,43 +165,7 @@ public:
     T0 Flags;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
 
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-class NiObjectNET : public NiObject
-{
-public:
-    enum CopyType;
-
-protected:
-    NiObjectNET();
-
-public:
-    virtual ~NiObjectNET();
-
-    static const NiRTTI ms_RTTI;
-    static NiObjectNET::CopyType ms_eCopyType;
-    static char ms_cAppendCharacter;
-
-    unsigned char unknown010[0x18];
-};
 
 class NiAVObject : public NiObjectNET
 {

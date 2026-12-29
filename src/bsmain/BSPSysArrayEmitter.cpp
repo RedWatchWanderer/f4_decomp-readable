@@ -11,6 +11,11 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "Setting.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "shared/NiTArray.h"
+#include "NiExtraData.h"
+#include "shared/NiTMallocInterface.h"
 
 // @f4 0x141cc1620
 namespace ns_PArrayPoint_CreateClone {
@@ -95,19 +100,8 @@ void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
 class NiCloningProcess;
 
-class NiObject : public NiRefObject
-{
-public:
-    virtual NiObject* v2();
-};
 
-class NiAVObject;
 
-template <class T> class NiPointer
-{
-public:
-    T* ptr;
-};
 
 template <class T> class NiTArray
 {
@@ -202,17 +196,8 @@ NiObject* BSPSysArrayEmitter::CreateClone(NiCloningProcess& arCloneData)
 namespace ns_BSPSysArrayEmitter_CopyMembers {
 class NiCloningProcess;
 
-class NiAVObject;
 
-template <class T> class NiPointer {
-public:
-    T* ptr;
-};
 
-template <class T, class A> class NiTArray {
-public:
-    uint8_t data[0x80];
-};
 
 class NiPSysVolumeEmitter {
 public:
@@ -514,7 +499,6 @@ class NiTPrimitiveArray : public NiTArray<T, NiTMallocInterface<T> > {
 };
 
 class NiNode;
-class NiExtraData;
 
 class NiObject : public NiRefObject {
 public:
@@ -951,9 +935,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return MemoryManager_Instance_cbuffer;
 }
 
-class NiAVObject;
-template <class T> class NiPointer;
-template <class T> class NiTMallocInterface;
 
 void NiFree_NiMemoryDefines(void* block) throw(); // NiFree
 
@@ -1045,61 +1026,8 @@ namespace ns_NiTArray_Compact_NiPointer_NiAVObject {
 void* NiMalloc(size_t size);
 void NiFree(void* pMemory);
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
 
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    long DecRefCount()
-    {
-        long lCount = _InterlockedDecrement(&uiRefCount);
-        if (lCount == 0)
-            DeleteSelf();
-        return lCount;
-    }
 
-    long uiRefCount;
-};
-
-class NiAVObject : public NiObject
-{
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& aPointer)
-    {
-        if (m_pObject != aPointer.m_pObject)
-        {
-            T* pOld = m_pObject;
-            T* pNew = aPointer.m_pObject;
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    bool operator!=(const NiPointer& aPointer) const { return m_pObject != aPointer.m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 template <class T>
 class NiTMallocInterface
@@ -1403,7 +1331,6 @@ extern "C" {
     int atexit_atonexit(void (*)());
 }
 
-template <class Element> class NiTMallocInterface;
 template <class Element, class Allocator> class NiTArray;
 
 template <>

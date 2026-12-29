@@ -7,6 +7,9 @@
 #include "TESObjectREFR.h"
 #include <intrin.h>
 #include <new>
+#include "shared/FixedLengthMemoryManagementPol.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/SubgraphIdentifier.h"
 
 // The thread-local memory context the game switches around allocations.
 extern __declspec(thread) unsigned etMemContextS;
@@ -18,7 +21,6 @@ class MemoryContext {
 };
 // A null buffer returns the shared empty string.
 extern const char str_empty[];
-class FixedLengthMemoryManagementPol;
 template <class CharT, int N, class Pol> class BSStringT {
   public:
     CharT Buffer[N];
@@ -31,10 +33,6 @@ template <class CharT, int N, class Pol> class BSStringT {
 template <unsigned N>
 class BSStaticStringT : public BSStringT<char, N, FixedLengthMemoryManagementPol> {};
 
-struct BSTObjectArenaScrapAllocBase {
-    void *pScrapHeap;
-    BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
     void *Allocate(unsigned auiSize) const;
 };
@@ -171,9 +169,6 @@ template <class T> class BSAutoQueuedResourceCollection {
     }
 };
 
-struct SubgraphIdentifier {
-    uint64_t ulIdentifier;
-};
 // The initializer receives only the address of the new identifier.
 extern void SubgraphIdentifier_ctor_BSSubGraphDataTypes(SubgraphIdentifier *self);
 namespace BSSubBehaviorUtils {

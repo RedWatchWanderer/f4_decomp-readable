@@ -8,6 +8,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x1419971f0
 namespace ns_hkDefaultError_ctor {
@@ -191,13 +192,6 @@ int hkDefaultError_getMinimumMessageLevel::get() const
 
 // @f4 0x1419972f0
 namespace ns_hkDefaultError_message {
-class hkBool
-{
-public:
-    hkBool(bool b) : m_bool(b ? 1 : 0) {}
-    operator bool() const { return m_bool != 0; }
-    char m_bool;
-};
 
 struct hkArrayInt
 {

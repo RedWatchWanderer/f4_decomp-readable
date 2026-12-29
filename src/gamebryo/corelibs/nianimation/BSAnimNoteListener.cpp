@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include <float.h>
 #include <atomic>
+#include "shared/NiTMallocInterface.h"
 
 // @f4 0x141c26e00
 namespace ns_BSAnimNoteListener_ctor {
@@ -16,11 +17,6 @@ namespace BSAnimNoteListener
     struct BSAnimReceiverType;
 }
 
-// src: RTTI (vtable ??_7?$NiTMallocInterface@...)
-template <class T>
-class NiTMallocInterface
-{
-};
 
 // Gamebryo NiTArray (src: Gamebryo SDK layout): sizes are 16-bit.
 template <class T, class Allocator>
@@ -148,10 +144,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 }
 
-template <class T>
-class NiTMallocInterface
-{
-};
 
 template <class T, class Alloc>
 class NiTArray

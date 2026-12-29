@@ -3,6 +3,7 @@
 #include <windows.h>
 #include <cstdint>
 #include <stdint.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141e070a0
 namespace ns_finishLoadedObjecthclBufferLayoutBufferElement {
@@ -61,8 +62,6 @@ void* Obj::hclBufferLayout_BufferElement_ctor()
 
 // @f4 0x141e07110
 namespace ns_hclBufferLayout_Slot_ctor {
-// src: PC_PDB_2019 0x141e07110
-class hkFinishLoadedObjectFlag { public: int m_finishing; };
 namespace hclBufferLayout {
 class Slot {
 public:

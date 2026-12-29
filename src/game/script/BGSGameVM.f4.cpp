@@ -21,6 +21,11 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "BSTSingletonSDM.h"
+#include "shared/BSStorage.h"
+#include "shared/FixedLengthMemoryManagementPol.h"
 
 // @f4 0x141370d60
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -168,13 +173,6 @@ public:
 template <class Event>
 class BSTEventSource;
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& arEvent, BSTEventSource<Event>* apSource) = 0;
-};
 
 // src: modding community (member names)
 template <class Event>
@@ -1095,7 +1093,6 @@ void GameVM::UpdateTime()
 
 // @f4 0x1413726e0
 namespace ns_GameVM_OpenUserLog {
-class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
@@ -1962,28 +1959,8 @@ struct TESInitScriptEvent;
 struct TESResolveNPCTemplatesEvent;
 struct TESUniqueIDChangeEvent;
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class T>
-class BSTEventSource {
-    struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase {};
 
-    BSSpinLock lock;
-    SinkArray sinks;
-    SinkArray pendingRegistrations;
-    SinkArray pendingUnregistrations;
-    bool notifying;
-};
-
-class BSTSingletonSDMOpStaticBuffer;
-template <class T, class Storage>
-class BSTSingletonSDM {
-    bool singletonInitialized;
-};
 
 // src: PC_PDB_2019 0x141372be0, GameVM bases and VM implementation member.
 class GameVM :
@@ -2387,7 +2364,6 @@ public:
     const char* data;
 };
 
-class BSStorage;
 
 // The engine's main heap.
 extern char MemoryManager_Instance_cbuffer[];
@@ -3877,7 +3853,6 @@ public:
 	const char* pData;
 };
 
-class FixedLengthMemoryManagementPol;
 
 template <class CharT, int MAX_LENGTH, class MemoryPolicy>
 class BSStringT
@@ -4571,7 +4546,6 @@ extern uint32_t ScriptExtIDC_uiExt;
 template <class K, class V> struct BSTSetKeyValuePolicy;
 template <class K, class V, template<class, class> class P> struct BSTScatterTableEntry;
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
-template <class E> struct BSTScatterTableHeapAllocator {};
 template <class K, class V, template<class, class> class P, class H, class A, unsigned N>
 struct BSTScatterTableTraits
 {

@@ -8,6 +8,7 @@
 #include "shared/Pointer.h"
 #include "shared/TableType.h"
 #include "shared/TwoPointers.h"
+#include "shared/ObjectSlot.h"
 
 // @f4 0x14233a030
 namespace ns_Scaleform_HashSetBase_GetAlt_SourceFormatHash {
@@ -716,10 +717,6 @@ struct Object
     virtual void unknown008();
 };
 
-struct ObjectSlot
-{
-    Object* object;
-};
 
 ObjectSlot* Scaleform_Ptr_ID3D11InputLayout_ctor(ObjectSlot* slot, Object* object)
 {
@@ -738,10 +735,6 @@ struct Object
     virtual void unknown008();
 };
 
-struct ObjectSlot
-{
-    Object* object;
-};
 
 ObjectSlot* Scaleform_Ptr_ID3D11VertexShader_ctor(ObjectSlot* slot, Object* object)
 {

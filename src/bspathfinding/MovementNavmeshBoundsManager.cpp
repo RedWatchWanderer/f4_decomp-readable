@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include <string.h>
+#include "Setting.h"
 
 // @f4 0x142531d60
 namespace ns_MovementNavmeshBoundsManager_ctor {
@@ -653,15 +654,7 @@ void BSTSmartPointerIntrusiveRefCount_Release_NavmeshBoundsBuildObstacleOperatio
 
 // @f4 0x142b3c250
 namespace ns_init_iMaxObstacleBuildPerFrame {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -685,16 +678,7 @@ void InitINISetting_iMaxObstacleBuildPerFrame_Pathfinding()
 
 // @f4 0x142c030e0
 namespace ns_atexit_iMaxObstacleBuildPerFrame {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* iMaxObstacleBuildPerFrame;

@@ -3,6 +3,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
 #include "hkPlanarPrelude.h"
+#include "shared/hknpCompressedMeshShapeTreeDataRunData.h"
 extern int hkcdStaticMeshTreeBase_Primitive_g_typeToNumTriangles[4];   // per-type triangle counts (game data)
 
 template<class T0, class T1> struct hkcdStaticMeshTree;
@@ -30,7 +31,6 @@ namespace hkcdStaticTree {
     class DynamicStorage5;
 }
 struct hknpCompressedMeshShapeTreeDataRun;
-struct hknpCompressedMeshShapeTreeDataRunData;
 namespace hkcdStaticTree {
     // Havok/geometry/internal/datastructures/statictree/hkcdstatictreecodecs.h:32  (size 0x3)
     struct Codec3Axis
@@ -97,11 +97,6 @@ namespace hkcdStaticTree {
         hkAabb m_domain;   // 0x10
     };
 }
-// Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternals.h:31  (size 0x2)
-struct hknpCompressedMeshShapeTreeDataRunData
-{
-    unsigned short m_data;   // 0x0
-};
 // Havok/geometry/internal/datastructures/staticmeshtree/hkcdstaticmeshtree.h:40  (size 0x70)
 struct hkcdStaticMeshTreeBase : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>
 {

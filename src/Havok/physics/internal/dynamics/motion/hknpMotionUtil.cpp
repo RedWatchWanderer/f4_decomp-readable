@@ -9,6 +9,10 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 #include <new>
+#include "hknpCollisionTypes.h"
+#include "shared/hknpBodyIdDiscriminant.h"
+#include "shared/hknpMaterialIdDiscriminant.h"
+#include "havok_base.h"
 
 // @f4 0x141750d10
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
@@ -17,11 +21,8 @@ namespace ns_hknpMotionUtil_calcSweepExpansion {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 
-class hknpShape;
-struct hknpBodyIdDiscriminant;
 struct hknpMotionIdDiscriminant;
 struct hknpSolverIdDiscriminant;
-struct hknpMaterialIdDiscriminant;
 struct hknpBodyQualityIdDiscriminant;
 struct hknpMotionPropertiesIdDiscriminant;
 
@@ -33,55 +34,7 @@ typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
 typedef hkHandle<hkUint8, 0xff, hknpBodyQualityIdDiscriminant> hknpBodyQualityId;
 typedef hkHandle<hkUint16, 0xffff, hknpMotionPropertiesIdDiscriminant> hknpMotionPropertiesId;
 
-// src: PC_PDB_2019 0x141750d10
-class hknpBody
-{
-public:
-    enum SpuFlagsEnum : int;
 
-    hkTransformf m_transform;
-    hkUint32 m_flags;
-    hkUint32 m_collisionFilterInfo;
-    const hknpShape* m_shape;
-    hkAabb16 m_aabb;
-    hknpBodyId m_id;
-    hknpBodyId m_nextAttachedBodyId;
-    hknpMotionId m_motionId;
-    hkUint32 m_broadPhaseId;
-    hknpMaterialId m_materialId;
-    hknpBodyQualityId m_qualityId;
-    hkUint8 m_timAngle;
-    hkUint16 m_maxTimDistance;
-    hkUint16 m_maxContactDistance;
-    hkUint32 m_indexIntoActiveListOrDeactivatedIslandId;
-    hkHalf m_radiusOfComCenteredBoundingSphere;
-    hkFlags<SpuFlagsEnum, hkUint8> m_spuFlags;
-    hkUint8 m_shapeSizeDiv16;
-    hkPackedUnitVector<4> m_motionToBodyRotation;
-    hkUint64 m_userData;
-};
-
-// src: PC_PDB_2019 0x141750d10
-class hknpMotion
-{
-public:
-    hkVector4f m_centerOfMassAndMassFactor;
-    hkQuaternionf m_orientation;
-    hkHalf m_inverseInertia[4];
-    hknpBodyId m_firstAttachedBodyId;
-    hknpSolverId m_solverId;
-    hkHalf m_linearVelocityCage[3];
-    hkHalf m_integrationFactor;
-    hknpMotionPropertiesId m_motionPropertiesId;
-    hkHalf m_maxLinearAccelerationDistancePerStep;
-    hkHalf m_maxRotationToPreventTunneling;
-    hkUint8 m_cellIndex;
-    hkUint8 m_spaceSplitterWeight;
-    hkVector4f m_linearVelocity;
-    hkVector4f m_angularVelocity;
-    hkVector4f m_previousStepLinearVelocity;
-    hkVector4f m_previousStepAngularVelocity;
-};
 
 extern const float real_3f8147ae; // src: Rounding factor for approximate speeds.
 
@@ -156,7 +109,6 @@ namespace ns_hknpMotionUtil_calcSweptBodyAabb {
 extern const hkQuadFloat32 hkIntSpaceUtil_s_aabb16Max;    // hkIntSpaceUtil::s_aabb16Max: 32767.0f in every lane
 extern const hkQuadFloat32 hkIntVector_setConvertF32toS32_two31;    // two31, the overflow guard of hkIntVector::setConvertF32toS32
 
-class hknpMotion;
 
 // src: PDB 1.10.155
 class __declspec(align(16)) hknpShape
@@ -327,10 +279,6 @@ void hknpMotionUtil::calcSweptBodyAabb(hknpBody* body, const hknpMotion& motion,
 // @f4 0x141751480
 namespace ns_hknpMotionUtil_gatherSolverVelocities {
 struct hknpMotionIdBaseDiscriminant;
-struct hknpMotionId : hkHandle<unsigned, 0x7fffffff, hknpMotionIdBaseDiscriminant>
-{
-    explicit hknpMotionId(int value) : hkHandle(value) {}
-};
 
 class hknpMotion
 {
@@ -524,12 +472,6 @@ void hknpMotionUtil::gatherSolverVelocities(hknpSimulationThreadContext* tl, hkn
 
 // @f4 0x141751730
 namespace ns_hknpMotionUtil_integrateMotionTransform {
-class hknpMotion
-{
-public:
-	hkVector4f m_centerOfMassAndMassFactor;
-	hkQuaternionf m_orientation;
-};
 
 class hknpInternalMotionUtil
 {
@@ -650,9 +592,6 @@ extern const hkVector4f hkIntSpaceUtil_s_aabb16Max;	// hkIntSpaceUtil::s_aabb16M
 extern const hkIntVector g_intVectorConstants_8_0;	// 65535 in each component
 extern const hkUint32 hkPackedUnitVector_m_offset_2[4];	// hkPackedUnitVector's offset
 
-class hknpShape;
-class hknpMotion;
-class hknpSimulationThreadContext;
 class hknpWorld;
 class hknpMotionManager;
 class hknpBodyManager;
@@ -660,42 +599,11 @@ struct hknpBodyIdBaseDiscriminant;
 struct hknpMotionIdBaseDiscriminant;
 struct hknpMaterialIdBaseDiscriminant;
 struct hknpBodyQualityIdBaseDiscriminant;
-struct hkContainerHeapAllocator;
 
-// src: PDB 1.10.155 (class, base, members, methods, the size, 0x4)
-struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
-{
-	hknpBodyId(int i);
-	hknpBodyId();
-};
 
-// src: PDB 1.10.155 (class, base, members, methods, the size, 0x4)
-struct hknpMotionId : public hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant>
-{
-	hknpMotionId(int i);
-	hknpMotionId();
-};
 
-// src: PDB 1.10.155 (class, base, members, methods, the size, 0x2)
-struct hknpMaterialId : public hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>
-{
-	hknpMaterialId(int i);
-	hknpMaterialId();
-};
 
-// src: PDB 1.10.155 (class, base, members, methods, the size, 0x1)
-struct hknpBodyQualityId : public hkHandle<unsigned char, 255, hknpBodyQualityIdBaseDiscriminant>
-{
-	hknpBodyQualityId(int i) : hkHandle<unsigned char, 255, hknpBodyQualityIdBaseDiscriminant>(i) {}
-	hknpBodyQualityId();
-};
 
-// src: PDB 1.10.155 (class, base, the size, 0x4)
-struct hknpCollisionFlags : public hkFlags<void, int>
-{
-	hknpCollisionFlags(const int& other);
-	hknpCollisionFlags();
-};
 
 // src: PDB 1.10.155 (class, members, methods, the size, 0x90)
 class hknpBody
@@ -740,59 +648,7 @@ public:
 	}
 };
 
-// src: PDB 1.10.155 (class, members, methods, the size, 0x80)
-class hknpMotion
-{
-public:
-	hkVector4f m_centerOfMassAndMassFactor;
-	hkQuaternionf m_orientation;
-	hkHalf m_inverseInertia[4];
-	hknpBodyId m_firstAttachedBodyId;
-	hkHandle<unsigned int, 2147483647, struct hknpSolverIdDiscriminant> m_solverId;
-	hkHalf m_linearVelocityCage[3];
-	hkHalf m_integrationFactor;
-	struct hknpMotionPropertiesIdTag
-	{
-	};
-	unsigned char unknown0038[0x40 - 0x38];
-	hkVector4f m_linearVelocity;
-	hkVector4f m_angularVelocity;
-	hkVector4f m_previousStepLinearVelocity;
-	hkVector4f m_previousStepAngularVelocity;
-};
 
-// src: PDB 1.10.155 (class, nested enumeration, members, methods, the size, 0x10)
-class hknpBodyQuality
-{
-public:
-	enum FlagsEnum
-	{
-		DROP_MANIFOLD_CACHE = 1,
-		FORCE_GSK_EXECUTION = 2,
-		FORCE_GSK_SINGLE_POINT_MANIFOLD = 4,
-		ALLOW_INTERIOR_TRIANGLE_COLLISIONS = 8,
-		ENABLE_SILHOUETTE_MANIFOLDS = 0x10,
-		USE_HIGHER_QUALITY_CONTACT_SOLVING = 0x40,
-		ENABLE_NEIGHBOR_WELDING = 0x80,
-		ENABLE_MOTION_WELDING = 0x100,
-		ENABLE_TRIANGLE_WELDING = 0x200,
-		ANY_WELDING = 0x380,
-		ENABLE_CONTACT_CACHING = 0x400,
-		REQUEST_LINEAR_ONLY_COLLISION_LOOK_AHEAD = 0x800,
-		FORCE_LINEAR_ONLY_COLLISION_LOOK_AHEAD = 0x1000,
-		ENABLE_FRICTION_ESTIMATION = 0x2000,
-		CUSTOM_NO_SHAPE_KEY_IN_CACHE = 0x4000,
-		FIRST_NON_CACHABLE_FLAG = 0x10000,
-		CLIP_ANGULAR_VELOCITY = 0x10000,
-		USE_DISCRETE_AABB_EXPANSION = 0x20000,
-		MERGE_FRICTION_JACOBIANS = 0x40000
-	};
-
-	int m_priority;
-	hkFlags<enum hknpBodyQuality::FlagsEnum, unsigned int> m_supportedFlags;
-	hkFlags<enum hknpBodyQuality::FlagsEnum, unsigned int> m_requestedFlags;
-	float m_contactCachingRelativeMovementThreshold;
-};
 
 // src: Havok 2014.1.0 SDK, Common/Base/Types/Geometry/IntSpaceUtil/hkIntSpaceUtil.h and hkIntSpaceUtil.inl
 // src: PDB 1.10.155 (class, members, methods, the size, 0x60)
@@ -833,21 +689,6 @@ __forceinline void hkIntSpaceUtil::convertAabb(const hkAabb& aabbF, hkAabb16& aa
 	((hkIntVector&)aabbOut).setConvertU32ToU16(imi, ima);
 }
 
-// src: PDB 1.10.155 (class, members, methods, the size, 0x30)
-class hknpShape : public hkReferencedObject
-{
-public:
-	hkFlags<enum FlagsEnum, unsigned short> m_flags;
-	unsigned char m_numShapeKeyBits;
-	unsigned char unknown0013[0x14 - 0x13];
-	float m_convexRadius;
-	unsigned __int64 m_userData;
-	struct hkRefCountedProperties* m_properties;
-
-	virtual unsigned int getType() const;
-	virtual int calcSize() const;
-	virtual void calcAabb(const hkTransformf& aabbTransform, hkAabb& aabbOut) const;
-};
 
 // src: PDB 1.10.155 (class, members, methods)
 class hknpBodyQualityLibrary : public hkReferencedObject
@@ -1141,11 +982,7 @@ struct hknpBodyIdBaseDiscriminant;
 struct hknpSolverIdDiscriminant;
 struct hknpMotionPropertiesIdBaseDiscriminant;
 struct hknpWorld;
-struct hknpMaterial;
-struct hknpMotionProperties;
-struct hknpModifierManager;
 struct hknpShapeTagCodec;
-class hknpTriangleShape;
 class hknpDeactivationThreadData;
 class hknpSolverStepInfo;
 class hknpDeactivationStepInfo;
@@ -1157,15 +994,7 @@ class hknpIdxRange;
 class hkRefCountedProperties;
 template <typename T> class hknpGrid;
 
-// src: PC_PDB_2019 0x141751e70
-struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
-{
-};
 
-// src: PC_PDB_2019 0x141751e70
-struct hknpMotionPropertiesId : public hkHandle<unsigned short, 65535, hknpMotionPropertiesIdBaseDiscriminant>
-{
-};
 
 extern const hkVector4f hkIntSpaceUtil_s_aabb16Max; // Maximum quantized coordinate
 
@@ -1200,21 +1029,6 @@ public:
     hkAabb m_aabb;
 };
 
-// src: PC_PDB_2019 0x141751e70
-class __declspec(align(16)) hknpShape : public hkReferencedObject
-{
-public:
-    virtual int getType() const;
-    virtual int calcSize() const;
-    virtual void calcAabb(const hkTransformf& transform, hkAabb& aabbOut) const;
-
-    hkUint16 m_flags;
-    hkUint8 m_numShapeKeyBits;
-    hkUint8 m_dispatchType;
-    float m_convexRadius;
-    hkUint64 m_userData;
-    hkRefCountedProperties* m_properties;
-};
 
 // src: PC_PDB_2019 0x141751e70
 class hknpBody
@@ -1267,27 +1081,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 0x141751e70
-class hknpMotion
-{
-public:
-    hkVector4f m_centerOfMassAndMassFactor;
-    hkQuaternionf m_orientation;
-    hkHalf m_inverseInertia[4];
-    hknpBodyId m_firstAttachedBodyId;
-    hkHandle<unsigned int, 2147483647, hknpSolverIdDiscriminant> m_solverId;
-    hkHalf m_linearVelocityCage[3];
-    hkHalf m_integrationFactor;
-    hknpMotionPropertiesId m_motionPropertiesId;
-    hkHalf m_maxLinearAccelerationDistancePerStep;
-    hkHalf m_maxRotationToPreventTunneling;
-    hkUint8 m_cellIndex;
-    hkUint8 m_spaceSplitterWeight;
-    hkVector4f m_linearVelocity;
-    hkVector4f m_angularVelocity;
-    hkVector4f m_previousStepLinearVelocity;
-    hkVector4f m_previousStepAngularVelocity;
-};
 
 // src: PC_PDB_2019 0x141751e70
 class hknpBodyQuality
@@ -1325,11 +1118,6 @@ public:
     virtual void exec(const hknpBodyCommand& command);
 };
 
-// src: PC_PDB_2019 0x141751e70
-struct __declspec(align(16)) hknpInplaceTriangleShape
-{
-    hkUint8 m_storage[240];
-};
 
 // src: PC_PDB_2019 0x141751e70
 class hknpSimulationThreadContext
@@ -1612,40 +1400,11 @@ namespace ns_hknpMotionUtil_updateCellIdx {
 // Havok/Physics/Internal/Dynamics/Motion/hknpMotionUtil.cpp: moves a motion to the space-splitter cell its
 // center of mass is now in, re-registering it as active in the new cell and updating all attached bodies.
 
-// src: Havok (hkVector4f)
-class hkVector4f
-{
-public:
-    float m_quad[4];
-};
 
-// src: PC_PDB_2019 (hknpBodyId)
-struct hknpBodyId
-{
-    unsigned int m_serialAndIndex;
-    unsigned int value() const { return m_serialAndIndex; }
-    bool operator!=(const hknpBodyId& other) const { return m_serialAndIndex != other.m_serialAndIndex; }
-};
 
-// src: PC_PDB_2019 (hknpMotionId)
-struct hknpMotionId
-{
-    unsigned int m_value;
-};
 
 typedef unsigned char hknpCellIndex;
 
-// src: Havok (hkArray, reduced)
-template <typename T>
-class hkArray
-{
-public:
-    T& operator[](int i) { return m_data[i]; }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 // src: Havok (hkFlags<FlagsEnum, hkUint32>)
 struct hkFlags
@@ -1919,68 +1678,10 @@ __forceinline void unpackUnitVector(const hkPackedUnitVector<4>& packed, hkVecto
 struct hknpBodyIdBaseDiscriminant;
 struct hknpMotionIdBaseDiscriminant;
 
-struct hknpBodyId : public hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant>
-{
-};
 
-struct hknpMotionId : public hkHandle<hkUint32, 0x7fffffff, hknpMotionIdBaseDiscriminant>
-{
-};
 
-class hknpShape;
 
-class hknpBody
-{
-public:
-    // the local center of mass sits in the w components of the rotation columns
-    __forceinline void getCenterOfMassLocal(hkVector4f& comOut) const
-    {
-        comOut.set(m_transform.getColumn<0>().getComponent<3>(), m_transform.getColumn<1>().getComponent<3>(),
-                   m_transform.getColumn<2>().getComponent<3>(), m_transform.getColumn<2>().getComponent<3>());
-    }
 
-    hkTransformf m_transform;
-    hkUint32 m_flags;
-    hkUint32 m_collisionFilterInfo;
-    const hknpShape* m_shape;
-    hkAabb16 m_aabb;
-    hknpBodyId m_id;
-    hknpBodyId m_nextAttachedBodyId;
-    hknpMotionId m_motionId;
-    hkUint32 m_broadPhaseId;
-    hkUint16 m_materialId;
-    hkUint8 m_qualityId;
-    hkUint8 m_timAngle;
-    hkUint16 m_maxTimDistance;
-    hkUint16 m_maxContactDistance;
-    hkUint32 m_indexIntoActiveListOrDeactivatedIslandId;
-    hkHalf m_radiusOfComCenteredBoundingSphere;
-    hkUint8 m_spuFlags;
-    hkUint8 m_shapeSizeDiv16;
-    hkPackedUnitVector<4> m_motionToBodyRotation;
-    hkUint64 m_userData;
-};
-
-class hknpMotion
-{
-public:
-    hkVector4f m_centerOfMassAndMassFactor;
-    hkQuaternionf m_orientation;
-    hkHalf m_inverseInertia[4];
-    hknpBodyId m_firstAttachedBodyId;
-    hkUint32 m_solverId;
-    hkHalf m_linearVelocityCage[3];
-    hkHalf m_integrationFactor;
-    hkUint16 m_motionPropertiesId;
-    hkHalf m_maxLinearAccelerationDistancePerStep;
-    hkHalf m_maxRotationToPreventTunneling;
-    hkUint8 m_cellIndex;
-    hkUint8 m_spaceSplitterWeight;
-    hkVector4f m_linearVelocity;
-    hkVector4f m_angularVelocity;
-    hkVector4f m_previousStepLinearVelocity;
-    hkVector4f m_previousStepAngularVelocity;
-};
 
 class __declspec(align(16)) hknpSolverSumVelocity
 {
@@ -2158,7 +1859,6 @@ extern const hkVector4f hknpMotionUtil_piTo512;	// hknpMotionUtil_piTo512
 extern const hkVector4f hknpMotionUtil_nearlyOne;	// hknpMotionUtil_nearlyOne
 extern const hkVector4f hknpMotionUtil_max255;	// hknpMotionUtil_max255
 
-struct hknpSolverInfo;
 
 class hknpBody
 {
@@ -2205,12 +1905,6 @@ extern const __m128 g_vectorfConstants_2[];
 }
 #define g_vectorfConstants g_vectorfConstants_2
 
-class hknpMotion {
-public:
-    hkVector4f m_centerOfMassAndMassFactor;
-    hkQuaternionf m_orientation;
-    uint8_t _pad20[96];
-};
 
 class hknpInternalMotionUtil {
 public:
@@ -2290,7 +1984,6 @@ void hkMxQuaternionf_Implementation_setMulQH_1(hkMxQuaternionf<1>* self, const h
 namespace ns_hknpInternalMotionUtilFunctions2_updateBodyTransforms_1 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-class hknpShape;
 
 // src: PC_PDB_2019 0x141753d10
 class hknpBody
@@ -2342,13 +2035,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 0x141753d10
-class hknpMotion
-{
-public:
-    hkVector4f m_centerOfMassAndMassFactor;
-    hkQuaternionf m_orientation;
-};
 
 struct hknpInternalMotionUtilFunctions2
 {
@@ -2470,18 +2156,7 @@ class hknpSolverSumVelocity
 
 class hkMemoryAllocator;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-};
 
-struct hkResult
-{
-    hkResult() {}
-    hkResult(hkResultEnum b) { m_enum = b; }
-
-    hkResultEnum m_enum;
-};
 
 struct hkArrayUtil
 {
@@ -2527,10 +2202,6 @@ template void hkArrayBase<hknpSolverSumVelocity>::_setSize(hkMemoryAllocator& al
 // @f4 0x1417541a0
 namespace ns_hkArrayBase_hknpSolverVelocity_setSize {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -2564,28 +2235,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 namespace ns_hknpMotionUtil_sweepBodyAndCalcAabb {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-class hknpShape;
-class hknpMotion;
 
-// src: reasoned names (members at the offsets the code reads: m_timAngle 0x73, m_maxContactDistance 0x76)
-class hknpBody
-{
-public:
-    hkTransformf m_transform;
-    hkUint32 m_flags;
-    hkUint32 m_collisionFilterInfo;
-    const hknpShape* m_shape;
-    hkAabb16 m_aabb;
-    hkUint32 m_id;
-    hkUint32 m_nextAttachedBodyId;
-    hkUint32 m_motionId;
-    hkUint32 m_broadPhaseId;
-    hkUint16 m_materialId;
-    hkUint8 m_qualityId;
-    hkUint8 m_timAngle;
-    hkUint16 m_maxTimDistance;
-    hkUint16 m_maxContactDistance;
-};
 
 class hknpBodyQuality
 {
@@ -2773,10 +2423,6 @@ void hkMxQuaternionf_1_setMulQ(hkMxQuaternionf<1>* self, const hkMxQuaternionf<1
 // @f4 0x141754bc0
 namespace ns_hkArray_hknpSolverSumVelocity_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -2786,13 +2432,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[32];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {

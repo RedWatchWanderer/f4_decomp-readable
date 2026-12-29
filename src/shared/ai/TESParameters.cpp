@@ -10,15 +10,12 @@
 #include "shared/FUNCTION_DATA.h"
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
+#include "SCRIPT_PARAMETER.h"
+#include "BaseFormComponent.h"
+#include "TESForm.h"
 
 // @f4 0x14072d4a0
 namespace ns_TESParameters_InitItem {
-// src: modding community (script parameter layout)
-struct SCRIPT_PARAMETER {
-    const char* pParamName;
-    int32_t eParamType;
-    bool bOptional;
-};
 
 // One 0x50-byte entry of the script function table.  src: modding community
 struct SCRIPT_FUNCTION {
@@ -56,17 +53,6 @@ enum CONDITION_PARAM_TYPE {
 
 class TESFile;
 
-// src: PC_PDB_2019 (layout); virtual functions: modding community
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-};
 
 class TESForm : public BaseFormComponent {
 public:
@@ -201,12 +187,6 @@ void TESParameters::InitItem(TESForm* apOwner, FUNCTION_DATA* apFuncData, CONDIT
 
 // @f4 0x14072d830
 namespace ns_TESParameters_Copy {
-// src: modding community (script parameter layout)
-struct SCRIPT_PARAMETER {
-    const char* pParamName;
-    int32_t eParamType;
-    bool bOptional;
-};
 
 // One 0x50-byte entry of the script function table.  src: modding community
 struct SCRIPT_FUNCTION {
@@ -244,51 +224,7 @@ enum CONDITION_PARAM_TYPE {
 
 class TESFile;
 
-// src: PC_PDB_2019 (layout); virtual functions: modding community
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-};
 
-class TESForm : public BaseFormComponent {
-public:
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void GetFormDetailedString(char* apBuffer, uint32_t auiSize);
-
-    TESFile* GetFile(int aiIndex);
-    static void AddCompileIndex(uint32_t& arFormID, TESFile* apFile);
-    static TESForm* GetFormByNumericID(uint32_t auiFormID);
-
-    void* SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 class MagicItem : public TESForm {
 };
@@ -425,12 +361,6 @@ enum SCRIPT_PARAM_TYPE
 	SCRIPT_PARAM_VM_REF_OR_ALIAS_SCRIPT = 0x53,
 };
 
-struct SCRIPT_PARAMETER
-{
-	const char* pParamName;
-	SCRIPT_PARAM_TYPE eParamType;
-	bool bOptional;
-};
 
 struct SCRIPT_FUNCTION
 {
@@ -448,11 +378,6 @@ struct SCRIPT_FUNCTION
 	bool bInvalidatesCellList;
 };
 
-struct FUNCTION_DATA
-{
-	unsigned short iFunction;
-	void* pParam[2];
-};
 
 extern "C" SCRIPT_FUNCTION scriptFunctions_2[];
 
@@ -515,12 +440,6 @@ uint32_t TESParameters_GetParamCount(uint64_t arg1)
 
 // @f4 0x14072db40
 namespace ns_TESParameters_GetParamDataIsRemapped {
-// src: modding community (script parameter layout)
-struct SCRIPT_PARAMETER {
-    const char* pParamName;
-    int32_t eParamType;
-    bool bOptional;
-};
 
 // One 0x50-byte entry of the script function table.  src: modding community
 struct SCRIPT_FUNCTION {
@@ -614,23 +533,10 @@ namespace ns_TESParameters_GetParamIsTESForm {
 // Script function tables are addressed relative to the module base: one SCRIPT_FUNCTION entry
 // per function id (stride 0x50), one SCRIPT_PARAMETER_DEF entry per SCRIPT_PARAM_TYPE (stride 8).
 
-// src: PDB 1.10.155
-struct FUNCTION_DATA
-{
-    unsigned short iFunction;
-    void* pParam[2];
-};
 
 // src: PDB 1.10.155
 typedef int SCRIPT_PARAM_TYPE;
 
-// src: PDB 1.10.155
-struct SCRIPT_PARAMETER
-{
-    const char* pParamName;
-    SCRIPT_PARAM_TYPE eParamType;
-    bool bOptional;
-};
 
 // src: PDB 1.10.155
 struct SCRIPT_PARAMETER_DEF

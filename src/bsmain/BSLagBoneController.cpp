@@ -9,6 +9,7 @@
 #include <string.h>
 #include "Setting.h"
 #include <stdlib.h>
+#include "shared/NiQuaternion.h"
 
 // @f4 0x141cfe9e0
 namespace ns_BSLagBoneController_LoadBinary {
@@ -176,14 +177,6 @@ void SaveBinary(BSLagBoneControllerStreamView* object, PairStream& stream)
 
 // @f4 0x141cfec90
 namespace ns_BSLagBoneController_ctor {
-// src: modding community (NiQuaternion)
-struct NiQuaternion
-{
-    float w;
-    float x;
-    float y;
-    float z;
-};
 
 extern NiQuaternion NiQuaternion_IDENTITY; // NiQuaternion::IDENTITY
 extern float NiPoint3_ZERO;        // NiPoint3::ZERO

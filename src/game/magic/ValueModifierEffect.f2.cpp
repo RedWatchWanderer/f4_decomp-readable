@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <cstdint>
 #include <math.h>
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x140c8ac70
 namespace ns_ValueModifierEffect_ShouldModifyOnStart {
@@ -85,11 +86,6 @@ public:
     const ActorValueInfo* pHealth;
 };
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class ActorValueOwner {
 public:

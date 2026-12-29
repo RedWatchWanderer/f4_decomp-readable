@@ -4,6 +4,7 @@
 #include "Actor.h"
 #include "BSFixedString.h"
 #include "NiPoint2.h"
+#include "shared/BGSEquipIndex.h"
 
 // @f4 0x140a23a10
 namespace ns_HUDCrosshair_ctor {
@@ -51,11 +52,6 @@ struct DisplayInfo
     float unk0c;
 };
 
-struct NiPoint2
-{
-    float x;
-    float y;
-};
 
 struct Movie
 {
@@ -264,11 +260,6 @@ struct BSSceneGraph
     float fCurrentFOV;                      // 0x15c
 };
 
-// src: PDB 1.10.155
-struct BGSEquipIndex
-{
-    unsigned int uiIndex;
-};
 
 // src: PC_PDB_2019 0x140a24010
 class BSFixedStringCS : public BSFixedString

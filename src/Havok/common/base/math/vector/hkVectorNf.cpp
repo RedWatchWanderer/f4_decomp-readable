@@ -5,18 +5,12 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 #include <cstdint>
+#include "havok_base.h"
 
 // @f4 0x1419b8b90
 namespace ns_hkVectorNf_setSub {
 typedef float hkReal;
 
-class hkBool
-{
-public:
-    hkBool(bool b) : m_bool(static_cast<char>(b)) {}
-
-    char m_bool;
-};
 
 namespace hkMath
 {
@@ -30,13 +24,6 @@ namespace hkMath
     }
 }
 
-class hkVector4f
-{
-public:
-    void setSub(const hkVector4f& a, const hkVector4f& b) { m_quad = _mm_sub_ps(a.m_quad, b.m_quad); }
-
-    __m128 m_quad;
-};
 
 class hkVectorNf
 {
@@ -76,13 +63,6 @@ void hkVectorNf::setSub(const hkVectorNf& a, const hkVectorNf& b)
 namespace ns_hkVectorNf_setAdd {
 typedef float hkReal;
 
-class hkBool
-{
-public:
-    hkBool(bool b) : m_bool(static_cast<char>(b)) {}
-
-    char m_bool;
-};
 
 namespace hkMath
 {
@@ -96,13 +76,6 @@ namespace hkMath
     }
 }
 
-class hkVector4f
-{
-public:
-    void setAdd(const hkVector4f& a, const hkVector4f& b) { m_quad = _mm_add_ps(a.m_quad, b.m_quad); }
-
-    __m128 m_quad;
-};
 
 class hkVectorNf
 {
@@ -176,13 +149,6 @@ void hkVectorNf::sub(const hkVectorNf& other)
 namespace ns_hkVectorNf_setMul {
 typedef float hkReal;
 
-class hkBool
-{
-public:
-    hkBool(bool b) : m_bool(static_cast<char>(b)) {}
-
-    char m_bool;
-};
 
 namespace hkMath
 {
@@ -196,19 +162,7 @@ namespace hkMath
     }
 }
 
-class hkSimdFloat32
-{
-public:
-    __m128 m_real;
-};
 
-class hkVector4f
-{
-public:
-    void setMul(const hkVector4f& a, const hkSimdFloat32& s) { m_quad = _mm_mul_ps(a.m_quad, s.m_real); }
-
-    __m128 m_quad;
-};
 
 class hkVectorNf
 {
@@ -267,17 +221,7 @@ void hkVectorNf_mul(Struct* array, const float* factors)
 
 // @f4 0x1419b8e10
 namespace ns_hkVectorNf_dot {
-class __declspec(align(16)) hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
-class __declspec(align(16)) hkSimdFloat32
-{
-public:
-    __m128 m_real;
-};
 
 class hkVectorNf
 {
@@ -311,13 +255,6 @@ hkSimdFloat32 hkVectorNf::dot(const hkVectorNf& rhs) const
 namespace ns_hkVectorNf_equals {
 typedef float hkReal;
 
-class hkBool
-{
-public:
-    hkBool(bool b) : m_bool(static_cast<char>(b)) {}
-
-    char m_bool;
-};
 
 namespace hkMath
 {
@@ -331,11 +268,6 @@ namespace hkMath
     }
 }
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
 class hkVectorNf
 {
@@ -377,13 +309,6 @@ hkBool hkVectorNf::equals(const hkVectorNf& v, hkReal epsilon) const
 namespace ns_hkVectorNf_equalsStrided {
 typedef float hkReal;
 
-class hkBool
-{
-public:
-    hkBool(bool b) : m_bool(static_cast<char>(b)) {}
-
-    char m_bool;
-};
 
 namespace hkMath
 {
@@ -397,11 +322,6 @@ namespace hkMath
     }
 }
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
 class hkVectorNf
 {
@@ -528,10 +448,6 @@ void hkVectorNf_setZero(Object* buffer)
 
 // @f4 0x1419b9220
 namespace ns_hkVectorNf_negate {
-class hkVector4f {
-public:
-    __m128 m_quad;
-};
 class hkVectorNf {
 public:
     void negate();
@@ -556,26 +472,6 @@ void hkVectorNf::negate() {
 namespace ns_hkVectorNf_ctor_int {
 extern "C" void* (__stdcall* imp_TlsGetValue)(unsigned long dwTlsIndex);   // TlsGetValue import
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-class hkMemoryAllocator;
-class hkMemoryRouter {
-public:
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(imp_TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-    static void* alignedAlloc(hkMemoryAllocator& b, int nbytes, int align);
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    hkMemoryAllocator* m_heap;   // 58
-};
-class hkVector4f { public: void setZero() { m_quad = _mm_setzero_ps(); } __m128 m_quad; };
 class hkVectorNf {
 public:
     enum { IS_ALLOCATED = 0x80000000 };
@@ -598,9 +494,6 @@ hkVectorNf::hkVectorNf(int size) : m_size(size), m_flags(0) {
 
 // @f4 0x1419b9460
 namespace ns_hkVectorNf_ctor {
-struct hkVector4f {
-    __m128 m_quad;
-};
 
 class hkVectorNf {
 public:
@@ -793,34 +686,9 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIn
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot of the thread's router)
 
-class hkMemoryAllocator;
 
-// src: Havok (hkMemoryRouter, reduced: the heap allocator at +0x58)
-class hkMemoryRouter
-{
-public:
-    static hkMemoryRouter& getInstance() { return *(hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter); }
-    hkMemoryAllocator& heap() { return *m_heap; }
 
-    static void alignedFree(hkMemoryAllocator& b, void* p);
 
-    char unk00[0x58];
-    hkMemoryAllocator* m_heap;   // +0x58
-};
-
-// src: Havok (hkSimdFloat32: one float broadcast over an SSE register)
-class hkSimdFloat32
-{
-public:
-    void setSubMul(const hkSimdFloat32& a, const hkSimdFloat32& b, const hkSimdFloat32& c)
-    {
-        m_real = _mm_sub_ps(a.m_real, _mm_mul_ps(b.m_real, c.m_real));
-    }
-
-    __m128 m_real;
-};
-
-class hkVector4f;
 
 // src: PC_PDB_2019 (hkVectorNf)
 class hkVectorNf
@@ -868,10 +736,6 @@ hkSimdFloat32 hkVectorNf::calcPlaneDistanceSquared(const hkVectorNf& p, hkVector
 
 // @f4 0x1419b9830
 namespace ns_hkVectorNf_setValues {
-struct hkVector4f
-{
-    __m128 m_quad;
-};
 
 extern const int hkVectorNf_s_zeroMask[];     // table of mask indices by (size & 3)
 extern const unsigned int hkVector4fComparison_maskToComparison_hkVectorNf[];     // table of 4-float masks
@@ -952,11 +816,6 @@ extern const int hkVectorNf_s_zeroMask[4];
 // The 16 lane masks (four 32-bit words each), indexed by their bit pattern.
 extern const unsigned int hkVector4fComparison_maskToComparison_hkVectorNf[64];
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
 class hkVectorNf
 {

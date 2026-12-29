@@ -8,6 +8,7 @@
 #include <stdio.h>
 #include <wchar.h>
 #include "BSFixedString.h"
+#include "IAnimationGraphManagerHolder.h"
 
 // @f4 0x140bf18c0
 namespace ns_WorkshopMenu_HandleEvent_MouseMoveEvent {
@@ -224,12 +225,6 @@ struct GFxValue
     } mValue;                // 0x10
 };
 
-// src: PDB 1.10.155
-class IAnimationGraphManagerHolder
-{
-public:
-    bool SetGraphVariable(const BSFixedString& arVariable, float afValue);
-};
 
 class WorkshopMenuGeometry;
 

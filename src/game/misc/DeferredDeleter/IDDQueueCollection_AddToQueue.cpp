@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <intrin.h>
+#include "shared/IGCQueue.h"
 
 // The thread's memory context (see Setting.h).
 extern __declspec(thread) uint32_t etMemContextS;
@@ -54,10 +55,6 @@ public:
     void Push(const T& aItem);
 };
 
-class IGCQueue {
-public:
-    virtual ~IGCQueue();
-};
 
 template <class Policy>
 struct DoNothingCleanupPolicy {};

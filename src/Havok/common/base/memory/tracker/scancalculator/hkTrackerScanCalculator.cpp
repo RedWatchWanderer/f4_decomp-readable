@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include <windows.h>
 #include "shared/ValueBuffer.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141ac0e80
 namespace ns_hkTrackerScanCalculator_createSnapshot {
@@ -91,22 +93,6 @@ struct hkContainerHeapAllocator
 	static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
 
-template <class T, class Allocator = hkContainerHeapAllocator> class hkArray
-{
-public:
-	enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
-	~hkArray()
-	{
-		m_size = 0;
-		if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-			Allocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T));
-		m_data = 0;
-		m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-	}
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-};
 
 class hkTrackerLayoutBlock
 {
@@ -312,13 +298,10 @@ public:
 };
 extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-struct hkResult { hkResult() {} hkResult(int e) : m_enum(e) {} int m_enum; };
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
     static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
 };
-struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };   // hkContainerTempAllocator::s_alloc
-struct hkContainerTempAllocator { static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; } };
 namespace hkArrayUtilC {
 template <class T> inline void construct(T* t, int n, const T& tcopy) {
     for (int i = 0; i < n; ++i)
@@ -343,28 +326,6 @@ public:
     T* m_data;
     int m_size;
     int m_capacityAndFlags;
-};
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T> {
-public:
-    hkResult reserve(int n) {
-        const int cap = this->getCapacity();
-        if (cap < n) {
-            int cc = (n < 2 * cap) ? 2 * cap : n;
-            return hkArrayUtil::_reserve(Allocator::get(), this, cc, sizeof(T));
-        }
-        return hkResult(0);
-    }
-    ~hkArray() {
-        this->m_size = 0;
-        releaseMemory();
-    }
-    void releaseMemory() {
-        if ((this->m_capacityAndFlags & hkArrayBase<T>::DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get().bufFree(this->m_data, this->getCapacity() * sizeof(T));
-        this->m_data = 0;
-        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-    }
 };
 struct hkTrackerLayoutBlock;
 

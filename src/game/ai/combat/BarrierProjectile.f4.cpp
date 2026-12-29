@@ -6,50 +6,22 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "TESForm.h"
+#include "BSHandleRefObject.h"
+#include "BSTEventSink.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x140fa2f20
 namespace ns_BarrierProjectile_dtor {
-class TESForm
-{
-public:
-    virtual ~TESForm();
 
-private:
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formId;
-    uint16_t loadFlags;
-    uint8_t formType;
-    uint8_t formState;
-    uint32_t changeFlags;
-};
-
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-
-private:
-    long referenceCount;
-};
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-    virtual uint32_t ProcessEvent(const Event& event, void* source);
-};
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 
@@ -327,8 +299,6 @@ struct HandleEntry {
     BSHandleRefObject* pObject;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-template<class T, class Handle> class BSPointerHandle : public Handle {};
-class HandleManager;
 template<class T, class Manager> class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut);

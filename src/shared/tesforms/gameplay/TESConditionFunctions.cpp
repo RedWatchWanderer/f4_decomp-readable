@@ -24,6 +24,21 @@
 #include "shared/ConsoleLog.h"
 #include "shared/DispatchSink.h"
 #include "shared/Dispatcher.h"
+#include "shared/ConditionCheckParams.h"
+#include "shared/Form.h"
+#include "shared/BGSPackageDataList.h"
+#include "SEX.h"
+#include "NiAVObject.h"
+#include "shared/EffectSetting.h"
+#include "AIProcess.h"
+#include "shared/FACTION_RANK.h"
+#include "shared/FixedString.h"
+#include "BSTEventSink.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "shared/HandleRefObject.h"
+#include "NiPointer.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/SmartPtr.h"
 
 // @f4 0x1404c6d20
 namespace ns_TESConditionFunctions_lambda_3917b636_operator_call {
@@ -93,11 +108,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -150,11 +160,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -215,11 +220,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -248,26 +248,6 @@ class ExtraDataList;
 class BGSEquipSlot;
 struct InstanceData;
 
-// stand-in: TESForm
-class TESForm {
-public:
-    virtual void vf000(); virtual void vf008(); virtual void vf010(); virtual void vf018();
-    virtual void vf020(); virtual void vf028(); virtual void vf030(); virtual void vf038();
-    virtual void vf040(); virtual void vf048(); virtual void vf050(); virtual void vf058();
-    virtual void vf060(); virtual void vf068(); virtual void vf070(); virtual void vf078();
-    virtual void vf080(); virtual void vf088(); virtual void vf090(); virtual void vf098();
-    virtual void vf0A0(); virtual void vf0A8(); virtual void vf0B0(); virtual void vf0B8();
-    virtual void vf0C0(); virtual void vf0C8(); virtual void vf0D0(); virtual void vf0D8();
-    virtual void vf0E0(); virtual void vf0E8(); virtual void vf0F0(); virtual void vf0F8();
-    virtual void vf100(); virtual void vf108(); virtual void vf110(); virtual void vf118();
-    virtual void vf120(); virtual void vf128(); virtual void vf130(); virtual void vf138();
-    virtual void vf140(); virtual void vf148(); virtual void vf150(); virtual void vf158();
-    virtual void vf160(); virtual void vf168(); virtual void vf170(); virtual void vf178();
-    virtual void vf180(); virtual void vf188(); virtual void vf190(); virtual void vf198();
-    virtual void vf1A0(); virtual void vf1A8(); virtual void vf1B0(); virtual void vf1B8();
-    virtual void vf1C0(); virtual void vf1C8();
-    virtual const char* GetFormEditorID() const;
-};
 
 // stand-in: TESObjectREFR (only the base object and the extra data are used here)
 class TESObjectREFR {
@@ -286,11 +266,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -356,11 +331,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -419,11 +389,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -749,11 +714,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -831,11 +791,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -871,11 +826,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -1019,7 +969,6 @@ public:
     virtual NiPoint3 GetStartingPosition();
 };
 
-struct ConsoleLog;
 
 // What a condition function is run on.
 struct ConditionSubject {
@@ -1107,7 +1056,6 @@ namespace ns_Script_GetMenuModeConditionFunction {
 
 
 // Private stand-ins until include/ has the types; layouts after CommonLibF4 and the code.
-class TESObjectREFR;
 
 class UI;
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;                              // UI::singleton (src: CommonLibF4 UI.h, id 548587)
@@ -1121,12 +1069,6 @@ public:
     uint32_t menuMode;                   // src: CommonLibF4 UI.h
 };
 
-// src: CommonLibF4 Script.h
-struct ConditionCheckParams
-{
-    TESObjectREFR* actionRef;
-    unsigned char unknown008[0x60];
-};
 
 class ConsoleLog;
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                      // ConsoleLog::singleton (src: CommonLibF4 Console.h, id 689441)
@@ -1152,7 +1094,6 @@ bool Script_GetMenuModeConditionFunction(ConditionCheckParams& data, void* param
 // @f4 0x1404c7c90
 namespace ns_Script_GetSecondsPassedConditionFunction {
 // stand-in: what a condition function is evaluated on
-struct ConditionCheckParams;
 
 // stand-in: the timer the seconds are counted on
 struct ConditionTimer {
@@ -1164,11 +1105,6 @@ struct ConditionTimer {
 
 extern float appTimer_fDelta;             // the seconds passed this frame
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -1220,11 +1156,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -1244,7 +1175,6 @@ bool Cmd_IsUnique_Eval(ConditionCheckParams& params, void* param1, void* param2,
 
 // @f4 0x1404c7da0
 namespace ns_Script_HasLoaded3DConditionFunction {
-struct NiAVObject;
 
 struct TESObjectREFR {
     virtual void VFunc000() = 0;
@@ -1464,11 +1394,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -1519,11 +1444,6 @@ struct ConditionCheckParams {
 
 inline Actor* AsActor(TESObjectREFR* ref) { return ref ? ref->AsActor() : 0; }
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -1624,11 +1544,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -1708,11 +1623,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -1740,7 +1650,6 @@ namespace ns_Script_GetCurrentTimeConditionFunction {
 
 
 // Private stand-ins until include/ has the types; layouts after CommonLibF4 and the code.
-class TESObjectREFR;
 
 class Calendar;
 extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;                        // Calendar::singleton (src: CommonLibF4 Calendar.h, id 1444952)
@@ -1752,12 +1661,6 @@ public:
     float GetHour();
 };
 
-// src: CommonLibF4 Script.h
-struct ConditionCheckParams
-{
-    TESObjectREFR* actionRef;
-    unsigned char unknown008[0x60];
-};
 
 class ConsoleLog;
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                      // ConsoleLog::singleton (src: CommonLibF4 Console.h, id 689441)
@@ -1857,11 +1760,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -2106,11 +2004,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -2205,11 +2098,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -2433,10 +2321,6 @@ bool Script_SameRaceConditionFunction(const ObjectReference* const* subject, con
 namespace ns_Script_SameSexConditionFunction {
 class TESNPC;
 
-enum SEX {
-    SEX_MALE = 0,
-    SEX_FEMALE = 1
-};
 
 // stand-in: TESForm (only the form type is used here)
 class TESForm {
@@ -2465,11 +2349,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -2564,11 +2443,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -2812,11 +2686,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -2863,11 +2732,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -2904,11 +2768,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -3016,11 +2875,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -3117,11 +2971,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -3198,11 +3047,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -3281,11 +3125,6 @@ struct SmartPtr
     }
 };
 
-struct Form
-{
-    char pad00[0x1a];
-    uint8_t formType;       // 0x1a
-};
 
 struct LocalActor : Form
 {
@@ -3384,7 +3223,6 @@ public:
 };
 
 // src: RTTI.
-class AIProcess;
 
 // src: RTTI and modding community.
 class Actor : public TESObjectREFR {
@@ -3496,11 +3334,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -3520,14 +3353,6 @@ bool Cmd_GetTalkedToPC_Eval(ConditionCheckParams& params, void* param1, void* pa
 
 // @f4 0x1404c9810
 namespace ns_Script_HasVMScriptConditionFunction {
-// stand-in: TESObjectREFR
-class TESObjectREFR {
-public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
-
-    uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
-};
 
 // stand-in: the script virtual machine
 class GameVM;
@@ -3580,7 +3405,6 @@ uint8_t Script_GetVMScriptVariableConditionFunction(uint64_t arg1, uint64_t arg2
 
 // @f4 0x1404c98e0
 namespace ns_Script_GetQuestRunningConditionFunction {
-class TESObjectREFR;
 
 // stand-in: TESQuest (only the fields used here)
 class TESQuest {
@@ -3594,16 +3418,7 @@ public:
     void* m_startingTask;               // 2d0 (set while the quest is still starting)
 };
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -3627,7 +3442,6 @@ namespace ns_Script_GetQuestCompletedConditionFunction {
 
 
 // Private stand-ins until include/ has the types; layouts after CommonLibF4, F4SE and the code.
-class TESObjectREFR;
 
 class TESQuest
 {
@@ -3638,12 +3452,6 @@ public:
     uint16_t flags;                      // src: F4SE GameForms.h
 };
 
-// src: CommonLibF4 Script.h
-struct ConditionCheckParams
-{
-    TESObjectREFR* actionRef;
-    unsigned char unknown008[0x60];
-};
 
 class ConsoleLog;
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                      // ConsoleLog::singleton (src: CommonLibF4 Console.h, id 689441)
@@ -3704,15 +3512,8 @@ namespace ns_Script_GetStageDoneConditionFunction {
 
 
 // Private stand-ins until include/ has the types.
-class TESObjectREFR;
 class TESQuest;
 
-// src: CommonLibF4 Script.h
-struct ConditionCheckParams
-{
-    TESObjectREFR* actionRef;
-    unsigned char unknown008[0x60];
-};
 
 class ConsoleLog;
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                      // ConsoleLog::singleton (src: CommonLibF4 Console.h, id 689441)
@@ -3763,11 +3564,6 @@ public:
 
 class TESFaction : public TESForm {};
 
-// a faction an actor base belongs to, with its rank
-struct FACTION_RANK {
-    TESFaction* m_faction;              // 00
-    int8_t m_rank;                      // 08
-};
 
 // stand-in: TESActorBaseData (only the faction list is used here)
 class TESActorBaseData {
@@ -3808,11 +3604,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -3872,11 +3663,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -4026,10 +3812,6 @@ struct Sky
 
 Sky* Sky_GetInstance();  // Sky singleton
 
-struct ConsoleLog
-{
-	void ConsoleLog_PrintLine(const char* a_format, ...);
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
@@ -4046,7 +3828,6 @@ bool Script_GetIsPleasantConditionFunction(void* a_subject, void* a_param1, void
 
 // @f4 0x1404c9d70
 namespace ns_Script_GetIsCloudyConditionFunction {
-class TESObjectREFR;
 
 // stand-in: TESWeather (only the flags are used here)
 class TESWeather {
@@ -4069,16 +3850,7 @@ public:
     float m_weatherTransition;          // 360 (0: last weather, 1: current weather)
 };
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -4106,13 +3878,7 @@ public:
 Sky* Sky_GetInstance();                   // the sky singleton
 
 // stand-in: what a condition function is evaluated on
-struct ConditionCheckParams;
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -4138,13 +3904,7 @@ public:
 Sky* Sky_GetInstance();                   // the sky singleton
 
 // stand-in: what a condition function is evaluated on
-struct ConditionCheckParams;
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -4232,7 +3992,6 @@ bool Script_GetWeatherPercentConditionFunction(void* a1, void* a2, void* a3, flo
 
 // @f4 0x1404ca010
 namespace ns_Script_GetIsCurrentWeatherConditionFunction {
-class TESObjectREFR;
 
 // stand-in: TESForm (only the form type is used here)
 class TESForm {
@@ -4255,16 +4014,7 @@ struct Sky {
 
 Sky* Sky_GetInstance();                   // the sky singleton
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -4320,11 +4070,6 @@ struct ConditionCheckParams {
 
 inline Actor* AsActor(TESObjectREFR* ref) { return ref ? ref->AsActor() : 0; }
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -4362,11 +4107,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -4384,7 +4124,6 @@ bool Cmd_CanProduceForWorkshop_Eval(ConditionCheckParams& params, void* param1, 
 // @f4 0x1404ca470
 namespace ns_Script_GetWorkshopObjectCountConditionFunction {
 // stand-in: what a condition function is evaluated on
-struct ConditionCheckParams;
 
 // stand-in: a workshop object form
 class TESBoundObject;
@@ -4392,11 +4131,6 @@ class TESBoundObject;
 uint32_t Workshop_GetObjectCount(TESBoundObject* object);     // how many of an object the current workshop holds
 bool Workshop_QEnabled();                   // whether the player is in workshop mode
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -4702,11 +4436,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -4727,18 +4456,8 @@ bool Cmd_GetAttacked_Eval(ConditionCheckParams& params, void* param1, void* para
 
 // @f4 0x1404ca5a0
 namespace ns_Script_GetIsCreatureConditionFunction {
-class TESObjectREFR;
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -4855,11 +4574,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -4911,11 +4625,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -4937,12 +4646,6 @@ bool Cmd_IsHostileToActor_Eval(ConditionCheckParams& params, void* param1, void*
 
 // @f4 0x1404ca7a0
 namespace ns_Script_GetShouldHelpConditionFunction {
-// src: PDB 1.10.155
-struct TESForm
-{
-    char pad00[0x1a];
-    unsigned char cFormType;
-};
 
 // src: PDB 1.10.155
 struct ConditionCheckParams
@@ -5034,11 +4737,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -5187,11 +4885,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -5258,11 +4951,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -5386,18 +5074,8 @@ bool Script_GetIsRaceConditionFunction(const ObjectReference* const* subject, co
 
 // @f4 0x1404caba0
 namespace ns_Script_GetIsCreatureTypeConditionFunction {
-class TESObjectREFR;
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -5414,10 +5092,6 @@ bool Cmd_GetIsCreatureType_Eval(ConditionCheckParams& params, void* param1, void
 
 // @f4 0x1404cac00
 namespace ns_Script_GetIsSexConditionFunction {
-enum SEX {
-    SEX_MALE = 0,
-    SEX_FEMALE = 1
-};
 
 // stand-in: TESForm (only the form type is used here)
 class TESForm {
@@ -5444,11 +5118,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -5503,10 +5172,6 @@ struct RaceForm {
     virtual bool IsPlayable(void* arg);
 };
 
-struct Form {
-    uint8_t field_00[0x1a];
-    uint8_t formType;
-};
 
 struct ActorBase : Form {
     uint8_t field_1b[0x1b8 - 0x1b];
@@ -5671,11 +5336,6 @@ extern TESFaction* pFaction;                   // faction
 extern TESObjectREFR* pInFactionRef;                // reference
 extern float fInFaction;                         // result
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -6048,10 +5708,6 @@ public:
 	virtual bool IsChild();  // 3F0
 };
 
-struct ConsoleLog
-{
-	void ConsoleLog_PrintLine(const char* a_format, ...);
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
@@ -6073,7 +5729,6 @@ bool Script_GetIsChildConditionFunction(ConditionSubject* a_subject, void* a_par
 
 // @f4 0x1404cb0c0
 namespace ns_Script_GetIsUsedItemConditionFunction {
-class TESObjectREFR;
 
 // stand-in: TESForm
 class TESForm {
@@ -6111,11 +5766,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -6308,11 +5958,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -6343,7 +5988,6 @@ namespace ns_Script_GetGlobalValueConditionFunction {
 
 
 // Private stand-ins until include/ has the types; layouts after CommonLibF4 and the code.
-class TESObjectREFR;
 
 class TESForm
 {
@@ -6360,12 +6004,6 @@ public:
     float value;                         // src: CommonLibF4 TESForms.h
 };
 
-// src: CommonLibF4 Script.h
-struct ConditionCheckParams
-{
-    TESObjectREFR* actionRef;
-    unsigned char unknown008[0x60];
-};
 
 class ConsoleLog;
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                      // ConsoleLog::singleton (src: CommonLibF4 Console.h, id 689441)
@@ -6397,14 +6035,7 @@ namespace ns_Script_GetRandomPercentConditionFunction {
 
 
 // Private stand-ins until include/ has the types; layouts after CommonLibF4 and the code.
-class TESObjectREFR;
 
-// src: CommonLibF4 Script.h
-struct ConditionCheckParams
-{
-    TESObjectREFR* actionRef;
-    unsigned char unknown008[0x60];
-};
 
 class ConsoleLog;
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                      // ConsoleLog::singleton (src: CommonLibF4 Console.h, id 689441)
@@ -6453,11 +6084,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -6490,13 +6116,7 @@ public:
 extern ProcessLists* tes_2;     // the process lists singleton
 
 // stand-in: what a condition function is evaluated on
-struct ConditionCheckParams;
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -6538,11 +6158,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -6666,11 +6281,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -6893,11 +6503,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -6921,15 +6526,6 @@ bool Cmd_IsFacingUp_Eval(ConditionCheckParams& params, void* param1, void* param
 
 // @f4 0x1404cbed0
 namespace ns_Script_IsLeftUpConditionFunction {
-struct Form
-{
-    const void* dispatch;
-    uint64_t sourceFiles;
-    uint32_t flags;
-    uint32_t formId;
-    uint16_t registrationState;
-    uint8_t formType;
-};
 
 struct ConditionSubject
 {
@@ -6938,7 +6534,6 @@ struct ConditionSubject
 
 struct ObjectReference;
 struct SceneObject;
-struct FixedString;
 struct ConditionLog;
 
 extern FixedString FixedStrings_strBip01Spine;
@@ -7007,11 +6602,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -7070,11 +6660,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -7096,7 +6681,6 @@ bool Cmd_GetKnockStateEnum_Eval(ConditionCheckParams& params, void* param1, void
 
 // @f4 0x1404cc0c0
 namespace ns_Script_GetAttackStateConditionFunction {
-class TESForm;
 
 // stand-in: TBO_InstanceData (refcounted instance data of an object)
 class TBO_InstanceData {
@@ -7143,11 +6727,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -7178,8 +6757,6 @@ namespace ns_Script_IsWeaponSkillTypeConditionFunction {
 class ActorValueInfo;
 class TESQuest;
 class BGSStoryEvent;
-class Actor;
-class BGSPackageDataList;
 
 // True while condition results are echoed to the console on this thread.
 extern __declspec(thread) bool Script_m_bSystemOutput;
@@ -7334,7 +6911,6 @@ struct TESPackage {
   char formAndPackageFlags[0x24];
   PackageType type;
 };
-struct AIProcess;
 struct Actor : TESObjectREFR {
   char actorData[0x300 - sizeof(TESObjectREFR)];
   AIProcess *currentProcess;
@@ -7643,11 +7219,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -7691,11 +7262,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -7860,11 +7426,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -8116,11 +7677,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -8289,11 +7845,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -8315,7 +7866,6 @@ bool Cmd_IsContinuingPackagePCNear_Eval(ConditionCheckParams& params, void* para
 
 // @f4 0x1404ccfe0
 namespace ns_Script_CanHaveFlamesConditionFunction {
-class NiAVObject;
 
 // stand-in: the flame data a 3D model can have
 struct FlameNodeData {
@@ -8483,11 +8033,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -8768,11 +8313,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -8808,7 +8348,6 @@ bool Cmd_GetIsCurrentPackage_Eval(ConditionCheckParams& params, void* param1, vo
 // @f4 0x1404cd2b0
 namespace ns_Script_GetDayOfWeekConditionFunction {
 // stand-in: what a condition function is evaluated on
-struct ConditionCheckParams;
 
 // stand-in: Calendar (the game time)
 class Calendar {
@@ -8818,11 +8357,6 @@ public:
 
 extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;         // the calendar singleton
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -8840,12 +8374,7 @@ bool Cmd_GetDayOfWeek_Eval(ConditionCheckParams& params, void* param1, void* par
 
 // @f4 0x1404cd320
 namespace ns_Script_IsPCSleepingConditionFunction {
-class TESObjectREFR;
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the player character (only the sleep flag is used here)
 struct PlayerCharacter {
@@ -8857,11 +8386,6 @@ struct PlayerCharacter {
 
 extern PlayerCharacter* pPlayer_2;              // the player
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -8880,7 +8404,6 @@ bool Cmd_IsPCSleeping_Eval(ConditionCheckParams& params, void* param1, void* par
 // @f4 0x1404cd3a0
 namespace ns_Script_IsPCAMurdererConditionFunction {
 // stand-in: what a condition function is evaluated on
-struct ConditionCheckParams;
 
 // stand-in: PlayerCharacter
 class PlayerCharacter {
@@ -8890,11 +8413,6 @@ public:
 
 extern PlayerCharacter* pPlayer_2;  // the player
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -8968,11 +8486,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -9127,11 +8640,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -9184,7 +8692,6 @@ bool Script_GetAmountStolenSoldConditionFunction(void* a1, void* a2, void* a3, f
 
 // @f4 0x1404cd7c0
 namespace ns_Script_IsInListConditionFunction {
-class TESForm;
 class ExtraDataList;
 
 // stand-in: TESObjectREFR
@@ -9209,11 +8716,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -9256,11 +8758,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -9279,7 +8776,6 @@ bool Cmd_GetDestroyed_Eval(ConditionCheckParams& params, void* param1, void* par
 
 // @f4 0x1404cdac0
 namespace ns_Script_HasMagicEffectConditionFunction {
-class EffectSetting;
 
 // stand-in: MagicTarget (what magic effects are applied to)
 class MagicTarget {
@@ -9432,11 +8928,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -9646,11 +9137,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -9704,11 +9190,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -9730,18 +9211,8 @@ bool Cmd_GetSpellUsageNum_Eval(ConditionCheckParams& params, void* param1, void*
 
 // @f4 0x1404cdd00
 namespace ns_Script_GetVATSModeConditionFunction {
-class TESObjectREFR;
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -9852,10 +9323,6 @@ bool Script::GetTotalPersuasionNumberConditionFunction(ConditionCheckParams& par
 
 // @f4 0x1404cdfd0
 namespace ns_Script_HasEquippedSpellConditionFunction {
-struct Form {
-    uint8_t pad0[0x1a];
-    uint8_t formType;
-};
 
 struct Holder {
     Form* form;
@@ -9985,11 +9452,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -10153,11 +9615,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -10210,11 +9667,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -10276,11 +9728,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -10306,10 +9753,8 @@ bool Cmd_SpellHasKeyword_Eval(ConditionCheckParams& params, void* param1, void* 
 
 // @f4 0x1404ce320
 namespace ns_Script_GetCannibalConditionFunction {
-class Actor;
 class TESQuest;
 struct BGSStoryEvent;
-class BGSPackageDataList;
 namespace BGSMod { namespace Template {
     class Item;
 }}
@@ -10635,13 +10080,7 @@ public:
 extern PlayerCharacter* pPlayer_2;  // the player
 
 // stand-in: what a condition function is evaluated on
-struct ConditionCheckParams;
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -10681,7 +10120,6 @@ struct TESForm
     uint8_t formType;      // 1a
 };
 
-class Actor;
 
 bool Actor_GetGhost(Actor* actor);                        // the actor's ghost test
 void ConsoleLog_PrintLine(void* console, const char* format, ...);   // console print
@@ -10719,13 +10157,7 @@ extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;         // the calenda
 bool Calendar_CheckTimeSpan(uint32_t span, float hour);      // whether an hour lies in a time span (0 sunrise ... 8 any day)
 
 // stand-in: what a condition function is evaluated on
-struct ConditionCheckParams;
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -10753,13 +10185,7 @@ extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;         // the calenda
 bool Calendar_CheckTimeSpan(uint32_t span, float hour);      // whether an hour lies in a time span (0 sunrise ... 8 any day)
 
 // stand-in: what a condition function is evaluated on
-struct ConditionCheckParams;
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -10787,13 +10213,7 @@ extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;         // the calenda
 bool Calendar_CheckTimeSpan(uint32_t span, float hour);      // whether an hour lies in a time span (0 sunrise ... 8 any day)
 
 // stand-in: what a condition function is evaluated on
-struct ConditionCheckParams;
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -10821,13 +10241,7 @@ extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;         // the calenda
 bool Calendar_CheckTimeSpan(uint32_t span, float hour);      // whether an hour lies in a time span (0 sunrise ... 8 any day)
 
 // stand-in: what a condition function is evaluated on
-struct ConditionCheckParams;
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -10855,13 +10269,7 @@ extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;         // the calenda
 bool Calendar_CheckTimeSpan(uint32_t span, float hour);      // whether an hour lies in a time span (0 sunrise ... 8 any day)
 
 // stand-in: what a condition function is evaluated on
-struct ConditionCheckParams;
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -10889,13 +10297,7 @@ extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;         // the calenda
 bool Calendar_CheckTimeSpan(uint32_t span, float hour);      // whether an hour lies in a time span (0 sunrise ... 8 any day)
 
 // stand-in: what a condition function is evaluated on
-struct ConditionCheckParams;
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -10945,13 +10347,7 @@ extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;         // the calenda
 bool Calendar_CheckTimeSpan(uint32_t span, float hour);      // whether an hour lies in a time span (0 sunrise ... 8 any day)
 
 // stand-in: what a condition function is evaluated on
-struct ConditionCheckParams;
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -11041,11 +10437,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -11089,20 +10480,6 @@ bool Script::IsActorUsingATorchConditionFunction(ConditionCheckParams& params, v
 
 // @f4 0x1404cf530
 namespace ns_Script_GetPCMiscStatConditionFunction {
-// src: PC_PDB_2019 0x1404cf530
-struct ConditionCheckParams
-{
-    void* pActionRef;
-    void* pTargetRef;
-    const void* pScopeQuest;
-    const void* pScopeEvent;
-    void* pScopeActor;
-    const void* pRunningPackageData;
-    void* pObjectTemplateItem;
-    const void* pExtraForms[40];
-    uint32_t uiExtraFormCount;
-    bool bOutDispFailure;
-};
 
 class Script
 {
@@ -11207,11 +10584,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -11450,11 +10822,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -11813,18 +11180,8 @@ bool Script_IsPlayersLastRiddenMountConditionFunction(ConditionSubject** a_subje
 
 // @f4 0x1404cfa60
 namespace ns_Script_IsXboxConditionFunction {
-class TESObjectREFR;
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -11841,18 +11198,8 @@ bool Cmd_IsXBox_Eval(ConditionCheckParams& params, void* param1, void* param2, f
 
 // @f4 0x1404cfac0
 namespace ns_Script_IsPS3ConditionFunction {
-class TESObjectREFR;
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -11869,18 +11216,8 @@ bool Cmd_IsPS3_Eval(ConditionCheckParams& params, void* param1, void* param2, fl
 
 // @f4 0x1404cfb20
 namespace ns_Script_IsPCConditionFunction {
-class TESObjectREFR;
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -12380,11 +11717,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -12567,11 +11899,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -12699,7 +12026,6 @@ extern "C" bool Script_GetFactionCombatReactionConditionFunction(void* unused_rc
 namespace ns_Script_GetIsMovingConditionFunction {
 class TESQuest;
 class BGSStoryEvent;
-class BGSPackageDataList;
 class Actor;
 namespace BGSMod { namespace Template {
     class Item;
@@ -13325,11 +12651,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -13381,11 +12702,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -13433,11 +12749,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -13488,11 +12799,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -13516,18 +12822,8 @@ bool Cmd_GetPlayerTeammate_Eval(ConditionCheckParams& params, void* param1, void
 
 // @f4 0x1404d0890
 namespace ns_Script_GetPlayerTeammateCountConditionFunction {
-class TESObjectREFR;
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -13632,11 +12928,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -13833,11 +13124,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -13880,11 +13166,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -13927,11 +13208,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -13977,11 +13253,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -14025,11 +13296,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -14072,11 +13338,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -14119,11 +13380,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -14226,11 +13482,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -14273,11 +13524,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -14320,11 +13566,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -14366,15 +13607,9 @@ bool Script_GetIgnoreCrimeConditionFunction(void* unk1, void* unk2, void* unk3, 
 // @f4 0x1404d1570
 namespace ns_Script_IsGoreDisabledConditionFunction {
 // stand-in: what a condition function is evaluated on
-struct ConditionCheckParams;
 
 extern bool bDisableAllGore_uValue_str;              // gore is disabled (low violence build)
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -14393,18 +13628,8 @@ bool Cmd_IsGoreDisabled_Eval(ConditionCheckParams& params, void* param1, void* p
 
 // @f4 0x1404d15e0
 namespace ns_Script_GetActorsInHighConditionFunction {
-class TESObjectREFR;
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -14431,18 +13656,8 @@ bool Cmd_GetActorsInHigh_Eval(ConditionCheckParams& params, void* param1, void* 
 
 // @f4 0x1404d1650
 namespace ns_Script_GetFullyEnabledActorsInHighConditionFunction {
-class TESObjectREFR;
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -14498,11 +13713,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -14553,11 +13763,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -14608,11 +13813,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -14643,38 +13843,13 @@ namespace ns_Script_HasKeywordConditionFunction {
 class BGSKeyword;
 class TBO_InstanceData;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
 
-    unsigned char unknown008[0x18];
-};
-
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-
-    unsigned char unknown008[0x8];
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
 class BGSInventoryListEvent;
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 class IKeywordFormBase
 {
@@ -14778,11 +13953,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -14833,11 +14003,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -14871,7 +14036,6 @@ namespace ns_Script_HasRefTypeConditionFunction {
 
 
 // Private stand-ins until include/ has the types; layouts after CommonLibF4, F4SE and the code.
-class TESObjectREFR;
 class BGSLocationRefType;
 
 // src: CommonLibF4 Script.h
@@ -14915,13 +14079,6 @@ namespace ns_Script_LocationHasKeywordConditionFunction {
 class BGSKeyword;
 class TBO_InstanceData;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned char unknown008[0x18];
-};
 
 class TESFullName
 {
@@ -14948,7 +14105,6 @@ class BGSLocation : public TESForm, public TESFullName, public BGSKeywordForm
 {
 };
 
-class TESObjectREFR;
 
 // src: CommonLibF4 Script.h
 struct ConditionCheckParams
@@ -15034,11 +14190,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -15075,11 +14226,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -15121,11 +14267,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -15148,7 +14289,6 @@ bool Cmd_LocationAllowsReset_Eval(ConditionCheckParams& params, void* param1, vo
 
 // @f4 0x1404d1eb0
 namespace ns_Script_GetInLocationConditionFunction {
-class TESObjectREFR;
 
 // stand-in: BGSLocation
 class BGSLocation {
@@ -15161,11 +14301,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -15218,7 +14353,6 @@ bool Script_GetInCurrentLocationConditionFunction(const ConditionSubject& subjec
 
 // @f4 0x1404d1fb0
 namespace ns_Script_GetInCurrentLocFormListConditionFunction {
-class TESObjectREFR;
 
 // src: PC_PDB_2019 BGSLocation
 class BGSLocation : public TESForm {
@@ -15389,7 +14523,6 @@ public:
     bool IsAliasedRef(unsigned int a_aliasID, const RefHandle& a_handle);
 };
 
-class ConsoleLog;
 
 extern __declspec(thread) TESQuest* Script_pScopeQuest;
 extern __declspec(thread) bool Script_m_bSystemOutput;
@@ -15449,7 +14582,6 @@ bool Script_GetInAliasLocConditionFunction(ObjectReference* const* subject, uint
 
 // @f4 0x1404d22c0
 namespace ns_Script_IsInSameLocAsRefConditionFunction {
-class TESObjectREFR;
 
 bool CompareRefFilteredEditorLocations(TESObjectREFR* ref, TESObjectREFR* other);  // whether two references have the same editor location
 
@@ -15458,11 +14590,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -15934,11 +15061,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -15976,11 +15098,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -16007,16 +15124,9 @@ namespace ns_Script_GetKeywordDataForLocationConditionFunction {
 
 
 // Private stand-ins until include/ has the types; layouts after CommonLibF4, F4SE and the code.
-class TESObjectREFR;
 class BGSLocation;
 class BGSKeyword;
 
-// src: CommonLibF4 Script.h
-struct ConditionCheckParams
-{
-    TESObjectREFR* actionRef;
-    unsigned char unknown008[0x60];
-};
 
 class ConsoleLog;
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                      // ConsoleLog::singleton (src: CommonLibF4 Console.h, id 689441)
@@ -16044,7 +15154,6 @@ bool Script_GetKeywordDataForLocationConditionFunction(ConditionCheckParams& dat
 
 // @f4 0x1404d28e0
 namespace ns_Script_GetKeywordDataForLocAliasConditionFunction {
-class TESObjectREFR;
 class BGSKeyword;
 
 
@@ -16062,16 +15171,7 @@ public:
 
 extern __declspec(thread) TESQuest* Script_pScopeQuest;  // the quest the condition runs for
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -16094,7 +15194,6 @@ bool Cmd_GetKeywordDataForAlias_Eval(ConditionCheckParams& params, void* param1,
 
 // @f4 0x1404d2980
 namespace ns_Script_LocAliasHasKeywordConditionFunction {
-class TESObjectREFR;
 class BGSKeyword;
 class TBO_InstanceData;
 
@@ -16120,16 +15219,7 @@ public:
 
 extern __declspec(thread) TESQuest* Script_pScopeQuest;  // the quest the condition runs for
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -16189,11 +15279,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -16231,7 +15316,6 @@ struct Actor : TESForm {
 
 struct ActorBase;
 struct RelationshipHolder;
-struct ConsoleLog;
 
 // The value a condition function reports: a float that is cleared through its bits.
 union ConditionResult {
@@ -16306,11 +15390,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -16360,11 +15439,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -16419,13 +15493,6 @@ namespace ns_Script_GetEquippedItemTypeConditionFunction {
 class Actor;
 class BGSEquipSlot;
 
-// stand-in: TESForm (only the form type is used here)
-class TESForm {
-public:
-    void* m_vtable;                     // 00
-    uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
-};
 
 int16_t BGSEquipType_GetEquipTypeID(TESForm* item);              // the item type a condition reports for a form
 
@@ -16485,11 +15552,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -16647,11 +15709,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -16676,7 +15733,6 @@ bool Cmd_IsInScene_Eval(ConditionCheckParams& params, void* param1, void* param2
 // @f4 0x1404d3480
 namespace ns_Script_GetRefTypeDeadCountConditionFunction {
 // stand-in: what a condition function is evaluated on
-struct ConditionCheckParams;
 
 class BGSLocationRefType;
 
@@ -16686,11 +15742,6 @@ public:
     uint32_t GetRefTypeFlagValueCount(BGSLocationRefType* refType, uint32_t flags, bool dead, void* filter, bool checkChildren);  // how many references of a type in the location are dead or alive
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -16711,7 +15762,6 @@ bool Cmd_GetRefTypeDeadCount_Eval(ConditionCheckParams& params, void* param1, vo
 // @f4 0x1404d3510
 namespace ns_Script_GetRefTypeAliveCountConditionFunction {
 // stand-in: what a condition function is evaluated on
-struct ConditionCheckParams;
 
 class BGSLocationRefType;
 
@@ -16721,11 +15771,6 @@ public:
     uint32_t GetRefTypeFlagValueCount(BGSLocationRefType* refType, uint32_t flags, bool dead, void* filter, bool checkChildren);  // how many references of a type in the location are dead or alive
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -16774,11 +15819,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -16801,12 +15841,7 @@ bool Cmd_GetInContainer_Eval(ConditionCheckParams& params, void* param1, void* p
 
 // @f4 0x1404d3650
 namespace ns_Script_IsLocationLoadedConditionFunction {
-class TESObjectREFR;
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: BGSLocation (only the fields used here)
 struct BGSLocation {
@@ -16816,11 +15851,6 @@ struct BGSLocation {
     bool m_cleared;                     // 134
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -16842,7 +15872,6 @@ bool Cmd_IsLocationLoaded_Eval(ConditionCheckParams& params, BGSLocation* locati
 // @f4 0x1404d36c0
 namespace ns_Script_IsLocAliasLoadedConditionFunction {
 // stand-in: what a condition function is evaluated on
-struct ConditionCheckParams;
 
 // stand-in: BGSLocation
 class BGSLocation {
@@ -16861,11 +15890,6 @@ public:
 
 extern __declspec(thread) TESQuest* Script_pScopeQuest;  // the quest the running condition belongs to
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -16889,12 +15913,7 @@ bool Cmd_IsLocationAliasLoaded_Eval(ConditionCheckParams& params, void* param1, 
 
 // @f4 0x1404d3750
 namespace ns_Script_GetLocationClearedConditionFunction {
-class TESObjectREFR;
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: BGSLocation (only the fields used here)
 struct BGSLocation {
@@ -16904,11 +15923,6 @@ struct BGSLocation {
     bool m_cleared;                     // 134
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -16930,7 +15944,6 @@ bool Cmd_GetLocationCleared_Eval(ConditionCheckParams& params, BGSLocation* loca
 // @f4 0x1404d37c0
 namespace ns_Script_GetLocAliasClearedConditionFunction {
 // stand-in: what a condition function is evaluated on
-struct ConditionCheckParams;
 
 // stand-in: BGSLocation
 class BGSLocation {
@@ -16949,11 +15962,6 @@ public:
 
 extern __declspec(thread) TESQuest* Script_pScopeQuest;  // the quest the running condition belongs to
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -16977,8 +15985,6 @@ bool Cmd_GetLocationAliasCleared_Eval(ConditionCheckParams& params, void* param1
 
 // @f4 0x1404d3850
 namespace ns_Script_GetLocAliasRefTypeDeadCountConditionFunction {
-class TESObjectREFR;
-class TESForm;
 class BGSKeyword;
 class BGSLocationRefType;
 
@@ -16997,16 +16003,7 @@ public:
 
 extern __declspec(thread) TESQuest* Script_pScopeQuest;  // the quest the condition runs for
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -17031,8 +16028,6 @@ bool Cmd_GetLocationAliasRefTypeDeadCount_Eval(ConditionCheckParams& params, voi
 
 // @f4 0x1404d3910
 namespace ns_Script_GetLocAliasRefTypeAliveCountConditionFunction {
-class TESObjectREFR;
-class TESForm;
 class BGSKeyword;
 class BGSLocationRefType;
 
@@ -17051,16 +16046,7 @@ public:
 
 extern __declspec(thread) TESQuest* Script_pScopeQuest;  // the quest the condition runs for
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -17259,7 +16245,6 @@ bool Script_InDialogueWithPlayerConditionFunction(ConditionCheckParams& data, vo
 // @f4 0x1404d3d20
 namespace ns_Script_IsInDialogueCameraConditionFunction {
 // stand-in: what a condition function is evaluated on
-struct ConditionCheckParams;
 
 // stand-in: PlayerCamera
 class PlayerCamera {
@@ -17269,11 +16254,6 @@ public:
 
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;     // the player camera singleton
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -17293,7 +16273,6 @@ bool Cmd_IsInDialogueCamera_Eval(ConditionCheckParams& params, void* param1, voi
 // @f4 0x1404d3da0
 namespace ns_Script_UseLeftSideCameraConditionFunction {
 // stand-in: what a condition function is evaluated on
-struct ConditionCheckParams;
 
 // stand-in: PlayerCharacter
 class PlayerCharacter {
@@ -17304,11 +16283,6 @@ public:
 extern PlayerCharacter* pPlayer_2;  // the player
 extern bool bTestLeftSideCameras_uValue_str;              // left side camera forced on
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -17393,11 +16367,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -17445,32 +16414,7 @@ public:
   char pad1b[5];
 };
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  void DoDeleteThis() throw() { DeleteThis(); }
 
-  void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount)); }
-  void DecRefCount() {
-    if ((_InterlockedDecrement(reinterpret_cast<long *>(&uiRefCount)) & 0x3ff) == 0)
-      DoDeleteThis();
-  }
-
-  unsigned int uiRefCount;
-};
-
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() throw() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  T *operator->() const { return m_pObject; }
-
-  T *m_pObject;
-};
 
 class Actor : public TESForm, public BSHandleRefObject {
 public:
@@ -17546,11 +16490,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -17658,11 +16597,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -18432,11 +17366,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -18482,11 +17411,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -18594,7 +17518,6 @@ bool Script_GetIsNullPackageDataConditionFunction(const ConditionSubject* condit
 
 // @f4 0x1404d4c50
 namespace ns_Script_GetNumericPackageDataConditionFunction {
-class TESObjectREFR;
 
 // stand-in: BSFixedString (an interned string, compared by its data pointer)
 class BSFixedString {
@@ -18637,16 +17560,7 @@ extern const BSFixedString kPackageDataFloatTypeName;           // the type name
 extern const BSFixedString kPackageDataBoolTypeName;           // the type name of bool package data
 extern __declspec(thread) TESPackage* Script_pScopePackageDataList;    // the package whose conditions are being evaluated
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -18680,7 +17594,6 @@ struct ConditionCheckParams {
     TESObjectREFR* pActionRef;
 };
 
-struct BGSPackageDataList;  // src: PDB 1.10.155
 struct TESQuest;            // src: PDB 1.10.155
 
 // src: PDB 1.10.155
@@ -18893,11 +17806,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -18976,11 +17884,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -19273,11 +18176,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -19316,11 +18214,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -19350,15 +18243,6 @@ bool Cmd_GetDaysInJail_Eval(ConditionCheckParams& params, void* param1, void* pa
 
 // @f4 0x1404d5bd0
 namespace ns_Script_IsCastingConditionFunction {
-struct Form
-{
-    void* dispatch;
-    void* sourceFiles;
-    uint32_t flags;
-    uint32_t formId;
-    uint16_t revision;
-    uint8_t formType;
-};
 
 struct Actor : Form {};
 struct ConditionReference
@@ -19391,15 +18275,6 @@ bool Script_IsCastingConditionFunction(const ConditionReference* reference, cons
 
 // @f4 0x1404d5c60
 namespace ns_Script_IsInFavorStateConditionFunction {
-struct Form
-{
-    void* vtable;
-    void* sourceFiles;
-    uint32_t flags;
-    uint32_t formId;
-    uint16_t revision;
-    uint8_t formType;
-};
 
 struct Actor : Form {};
 struct ConditionReference
@@ -19472,11 +18347,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -19534,11 +18404,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -19680,11 +18545,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -19873,7 +18733,6 @@ bool Cmd_IsAttacking_Eval(ConditionCheckParams& params, void* param1, void* para
 
 // @f4 0x1404d65e0
 namespace ns_Script_IsPowerAttackingConditionFunction {
-class Actor;
 
 // Only the form type byte is needed here.
 class TESForm {
@@ -20143,10 +19002,6 @@ struct FormHeader {
     uint8_t type;
 };
 
-struct HandleRefObject {
-    const void* dispatch;
-    uint32_t refCount;
-};
 
 struct SinkArrayStorage {
     void** data;
@@ -20199,7 +19054,6 @@ struct TESObjectREFR {
     bool predestroyed;
 };
 
-struct AIProcess;
 struct BGSLocation;
 struct SpellDispelData;
 
@@ -20561,10 +19415,6 @@ bool Script_EPAlchemy_GetEffectHasKeywordConditionFunction(ConditionContext* con
 
 // @f4 0x1404d6bf0
 namespace ns_Script_IsFleeingConditionFunction {
-struct Form {
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-};
 
 extern "C" {
 extern __declspec(thread) uint8_t Script_m_bSystemOutput;
@@ -20609,13 +19459,7 @@ public:
 extern PlayerCharacter* pPlayer_2;  // the player
 
 // stand-in: what a condition function is evaluated on
-struct ConditionCheckParams;
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -20646,13 +19490,7 @@ public:
 extern PlayerCharacter* pPlayer_2;  // the player
 
 // stand-in: what a condition function is evaluated on
-struct ConditionCheckParams;
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -20781,30 +19619,6 @@ namespace ns_Script_HasSpellConditionFunction {
 class Actor;
 class TESNPC;
 
-// stand-in: TESForm (virtuals up to the editor ID getter)
-class TESForm {
-public:
-    virtual ~TESForm();
-    virtual void vf008(); virtual void vf010(); virtual void vf018(); virtual void vf020();
-    virtual void vf028(); virtual void vf030(); virtual void vf038(); virtual void vf040();
-    virtual void vf048(); virtual void vf050(); virtual void vf058(); virtual void vf060();
-    virtual void vf068(); virtual void vf070(); virtual void vf078(); virtual void vf080();
-    virtual void vf088(); virtual void vf090(); virtual void vf098(); virtual void vf0A0();
-    virtual void vf0A8(); virtual void vf0B0(); virtual void vf0B8(); virtual void vf0C0();
-    virtual void vf0C8(); virtual void vf0D0(); virtual void vf0D8(); virtual void vf0E0();
-    virtual void vf0E8(); virtual void vf0F0(); virtual void vf0F8(); virtual void vf100();
-    virtual void vf108(); virtual void vf110(); virtual void vf118(); virtual void vf120();
-    virtual void vf128(); virtual void vf130(); virtual void vf138(); virtual void vf140();
-    virtual void vf148(); virtual void vf150(); virtual void vf158(); virtual void vf160();
-    virtual void vf168(); virtual void vf170(); virtual void vf178(); virtual void vf180();
-    virtual void vf188(); virtual void vf190(); virtual void vf198(); virtual void vf1A0();
-    virtual void vf1A8(); virtual void vf1B0(); virtual void vf1B8(); virtual void vf1C0();
-    virtual void vf1C8();
-    virtual const char* GetFormEditorID();  // 1d0
-
-    uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
-};
 
 // stand-in: TESFullName (only the name getter is used here)
 class TESFullName {
@@ -20851,11 +19665,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -20953,11 +19762,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -21005,11 +19809,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -21041,8 +19840,6 @@ struct TESForm
     uint8_t formType;
 };
 
-struct Actor;
-struct ConsoleLog;
 
 struct ConditionValue
 {
@@ -21090,11 +19887,6 @@ public:
     TESObjectREFR* m_baseObject;        // e0
 };
 
-// stand-in: the actor's AI process (only the flags used here)
-struct AIProcess {
-    uint8_t pad00[0x3c];
-    uint32_t m_flags3C;                 // 3c (bit 8: requesting blocked idles)
-};
 
 // stand-in: Actor
 class Actor : public TESObjectREFR {
@@ -21158,11 +19950,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -21454,11 +20241,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -21516,11 +20298,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -21673,11 +20450,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -21740,7 +20512,6 @@ bool Script_IsUndeadConditionFunction(const ConditionSubject* subject, const voi
 
 // @f4 0x1404d7e40
 namespace ns_Script_GetRealHoursPassedConditionFunction {
-class TESObjectREFR;
 
 extern "C" __declspec(dllimport) uint64_t __stdcall GetTickCount64();
 
@@ -21775,16 +20546,7 @@ public:
 
 extern PlayerCharacter* pPlayer_2;  // the player
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -22051,12 +20813,7 @@ bool Script::IsPoisonConditionFunction(ConditionCheckParams& arData, void* apPar
 
 // @f4 0x1404d8040
 namespace ns_Script_GetPlayerDialogueInPutConditionFunction {
-class TESObjectREFR;
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the player character (only the dialogue input is used here)
 struct PlayerCharacter {
@@ -22066,11 +20823,6 @@ struct PlayerCharacter {
 
 extern PlayerCharacter* pPlayer_2;              // the player
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -22243,11 +20995,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -22293,11 +21040,6 @@ struct ConditionCheckParams {
 
 inline Actor* AsActor(TESObjectREFR* ref) { return ref ? ref->AsActor() : 0; }
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -22337,7 +21079,6 @@ struct ConditionValue {
     float value;
 };
 
-struct ConsoleLog;
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern __declspec(thread) bool Script_m_bSystemOutput;
@@ -22527,12 +21268,7 @@ bool Script::GetMovementIdleMatchesConditionFunction(ConditionCheckParams& arPar
 
 // @f4 0x1404d8500
 namespace ns_Script_GetActionDataConditionFunction {
-class TESObjectREFR;
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the action being evaluated (its 4-byte data word read as float, int, 2 shorts or 4 bytes)
 struct ActionInput {
@@ -22558,12 +21294,7 @@ bool Cmd_GetActionData_Eval(ConditionCheckParams& params, uint32_t index, void* 
 
 // @f4 0x1404d8540
 namespace ns_Script_GetActionDataIntConditionFunction {
-class TESObjectREFR;
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the action being evaluated (its 4-byte data word read as float, int, 2 shorts or 4 bytes)
 struct ActionInput {
@@ -22589,12 +21320,7 @@ bool Cmd_GetActionDataInt_Eval(ConditionCheckParams& params, uint32_t index, voi
 
 // @f4 0x1404d8580
 namespace ns_Script_GetActionDataShortConditionFunction {
-class TESObjectREFR;
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the action being evaluated (its 4-byte data word read as float, int, 2 shorts or 4 bytes)
 struct ActionInput {
@@ -22621,12 +21347,7 @@ bool Cmd_GetActionDataShort_Eval(ConditionCheckParams& params, uint32_t index, v
 
 // @f4 0x1404d85d0
 namespace ns_Script_GetActionDataByteConditionFunction {
-class TESObjectREFR;
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the action being evaluated (its 4-byte data word read as float, int, 2 shorts or 4 bytes)
 struct ActionInput {
@@ -22815,7 +21536,6 @@ bool ExecuteTypeofCommand(void** input, void* context, void* arguments, void* re
 // @f4 0x1404d8a40
 namespace ns_Script_GetSpeechChallengeSuccessConditionFunction {
 // stand-in: what a condition function is evaluated on
-struct ConditionCheckParams;
 
 // stand-in: the speech challenge data of an info
 class SpeechChallenge {
@@ -22838,11 +21558,6 @@ public:
 
 extern PlayerCharacter* pPlayer_2;  // the player
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -22911,7 +21626,6 @@ bool GetInIronSights(AimContext* context, void* event, void* data, float& zoom)
 
 // @f4 0x1404d8b50
 namespace ns_Script_GetLoadedAmmoCountConditionFunction {
-class TESForm;
 
 // stand-in: TBO_InstanceData (refcounted instance data of an object)
 class TBO_InstanceData {
@@ -22959,11 +21673,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -22992,7 +21701,6 @@ bool Cmd_GetLoadedAmmoCount_Eval(ConditionCheckParams& params, void* param1, voi
 // @f4 0x1404d8c40
 namespace ns_Script_GetInfoChallengeSuccessConditionFunction {
 // stand-in: what a condition function is evaluated on
-struct ConditionCheckParams;
 
 // stand-in: TESTopicInfo
 class TESTopicInfo {
@@ -23008,11 +21716,6 @@ public:
 
 extern PlayerCharacter* pPlayer_2;  // the player
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -23078,11 +21781,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -23156,15 +21854,6 @@ class TESObjectWEAP : public TESForm
 {
 };
 
-// Which equipped item an attack uses.
-class BGSEquipIndex
-{
-public:
-    BGSEquipIndex() : uiIndex(0) {}
-    explicit BGSEquipIndex(unsigned int auiIndex) : uiIndex(auiIndex) {}
-
-    unsigned int uiIndex;
-};
 
 class Actor : public TESObjectREFR
 {
@@ -23428,11 +22117,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -23624,7 +22308,6 @@ unsigned char Script_IsMyDialogueTargetActorConditionFunction(__int64 a0, __int6
 // @f4 0x1404d9220
 namespace ns_Script_GetDialogueTargetDistanceConditionFunction {
 class ConsoleLog;
-struct SmartPtr;
 class TESObjectREFR;
 bool ResolveHandle(unsigned int const *, SmartPtr &);
 bool Script_GetDialogueTargetDistanceConditionFunction(uint8_t *a1,uint8_t *a2,uint8_t *a3,float *a4);
@@ -23680,15 +22363,6 @@ bool Script_GetDialogueTargetDistanceConditionFunction(uint8_t *a1,uint8_t *a2,u
 
 // @f4 0x1404d9300
 namespace ns_Script_IsSeatOccupiedConditionFunction {
-struct Form
-{
-    const void* dispatch;
-    uint64_t sourceFiles;
-    uint32_t flags;
-    uint32_t formId;
-    uint16_t registrationState;
-    uint8_t formType;
-};
 
 struct ConditionSubject
 {
@@ -23757,11 +22431,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -23813,11 +22482,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -23873,11 +22537,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -23957,11 +22616,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -24071,11 +22725,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -24117,11 +22766,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -24142,15 +22786,6 @@ bool Cmd_WouldRefuseCommand_Eval(ConditionCheckParams& params, void* param1, voi
 
 // @f4 0x1404d9860
 namespace ns_Script_GetNoteTypeConditionFunction {
-struct Form
-{
-    const void* dispatch;
-    uint64_t sourceFiles;
-    uint32_t flags;
-    uint32_t formId;
-    uint16_t registrationState;
-    uint8_t formType;
-};
 
 struct Note
 {
@@ -24224,11 +22859,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -24268,11 +22898,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -24330,11 +22955,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -24432,7 +23052,6 @@ bool Cmd_IsWeaponChargeAttack_Eval(ConditionCheckParams& params, void* param1, v
 // @f4 0x1404d9d70
 namespace ns_Script_IsInWorkshopModeConditionFunction {
 // stand-in: what a condition function is evaluated on
-struct ConditionCheckParams;
 
 // stand-in: the workshop mode state
 class WorkshopModeState {
@@ -24443,11 +23062,6 @@ public:
 extern WorkshopModeState* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;    // the workshop mode state singleton
 void* InterfaceStrings_QWorkshopMenu();                  // the workshop menu
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -24644,11 +23258,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -24749,11 +23358,6 @@ public:
     TESObjectREFR* m_baseObject;        // e0
 };
 
-// stand-in: the actor's AI process (only the flags used here)
-struct AIProcess {
-    uint8_t pad00[0x3c];
-    uint32_t m_flags3C;                 // 3c (bit 8: requesting blocked idles)
-};
 
 // stand-in: Actor
 class Actor : public TESObjectREFR {
@@ -24899,7 +23503,6 @@ struct Actor : TESForm {
     ActorProcess* process;
 };
 
-struct ConsoleLog;
 
 // What a condition function is run on.
 struct ConditionSubject {
@@ -24937,24 +23540,9 @@ bool UseFastTurnInPlaceFunction(ConditionSubject* subject, void* param1, void* p
 
 // @f4 0x1404da420
 namespace ns_Script_EPIsCalculatingBaseDamageConditionFunction {
-// stand-in: TESObjectREFR (only the form fields used here)
-class TESObjectREFR {
-public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
-
-    void* m_vtable;                     // 00
-    uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
-    uint8_t pad1b[0xe0 - 0x1b];
-    TESObjectREFR* m_baseObject;        // e0
-};
 
 extern __declspec(thread) bool HitData_bPredictingBaseDamage;     // set while an entry point computes base damage
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // src: string in the executable (console command table: EPIsCalculatingBaseDamage, condition function)
 bool Cmd_EPIsCalculatingBaseDamage_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)
@@ -24994,11 +23582,6 @@ struct ConditionCheckParams {
 
 inline Actor* AsActor(TESObjectREFR* ref) { return ref ? ref->AsActor() : 0; }
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -25052,11 +23635,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread

@@ -9,17 +9,6 @@
 
 // @f4 0x1429777b0
 namespace ns_BSParabolicCullingProcess_TestBaseVisibility_NiBound {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float px, float py, float pz) : x(px), y(py), z(pz) {}
-    NiPoint3 operator-(const NiPoint3& other) const { return NiPoint3(x - other.x, y - other.y, z - other.z); }
-    float Dot(const NiPoint3& other) const { return x * other.x + y * other.y + z * other.z; }
-    float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
 
 struct NiBound {
     NiPoint3 center;

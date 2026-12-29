@@ -6,6 +6,7 @@
 #include "BSTAlignedHeapArrayAllocator_16.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
+#include "shared/BSTArrayConstIterator.h"
 extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison_AnimationStanceData[64];
 
 // @f4 0x1416b1940
@@ -26,16 +27,6 @@ public:
     float m_fZ;
 };
 
-template <class T>
-class BSTArrayConstIterator {
-public:
-    BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++() { ++pCurrent; return *this; }
-private:
-    const T* pCurrent;
-};
 
 template <class T, class TAllocator>
 class BSTArray : protected TAllocator, public BSTArrayBase {

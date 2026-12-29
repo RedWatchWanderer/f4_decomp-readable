@@ -13,6 +13,12 @@
 #include "shared/hkStringMapOperations.h"
 #include "shared/hkbEventBase.h"
 #include "shared/hkbVariableValue.h"
+#include "shared/hkbEvent.h"
+#include "hkbGeneratorOutput.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
+#include "shared/hkbVariableBindingSet.h"
+#include "shared/hkbVariableBounds.h"
+#include "shared/hkCachedHashMap.h"
 
 // @f4 0x141f54ed0
 namespace ns_hkVariableTweakingHelper_ctor_hkbBehaviorGraph {
@@ -115,13 +121,10 @@ class hkbBehaviorGraphStringData;
 class hkbBehaviorJob;
 class hkbBindable;
 class hkbCustomIdSelector;
-class hkbEvent;
 class hkbEventInfo;
 class hkbGenerateNodesJob;
 struct hkbGenerateNodesJobNodeSetup;
 class hkbGenerator;
-class hkbGeneratorOutput;
-class hkbGeneratorPartitionInfo;
 class hkbGeneratorSyncInfo;
 class hkbNode;
 struct hkbNodeChildInfo;
@@ -130,8 +133,6 @@ struct hkbNodePartitionInfo;
 class hkbStateListener;
 class hkbStateMachine;
 class hkbSymbolIdMap;
-class hkbVariableBindingSet;
-struct hkbVariableBounds;
 class hkbVariableInfo;
 class hkbVariableValueSet;
 enum hkJobSpuType {};   // enumerators are not in the PDB facts
@@ -186,15 +187,6 @@ public:
     hkArray<int,hkContainerHeapAllocator> m_intIndices;   // 0x58
     hkArray<int,hkContainerHeapAllocator> m_realIndices;   // 0x68
     hkArray<int,hkContainerHeapAllocator> m_vector4Indices;   // 0x78
-};
-// havok/source/behavior/behavior/generator/hkbgeneratorpartitioninfo.h:16  (size 0x28)
-class hkbGeneratorPartitionInfo
-{
-public:
-    unsigned int m_boneMask[8];   // 0x0
-    unsigned int m_partitionMask[1];   // 0x20
-    short m_numBones;   // 0x24
-    short m_numMaxPartitions;   // 0x26
 };
 // havok/source/behavior/behavior/node/hkbbindable.h:30  (size 0x30)
 class hkbBindable : public hkReferencedObject
@@ -278,16 +270,6 @@ public:
     hkBool m_checkNodeValidity;   // 0x1ae
     hkBool m_stateOrTransitionChanged;   // 0x1af
 };
-// havok/source/behavior/behavior/variables/hkbvariablebindingset.h:25  (size 0x28)
-class hkbVariableBindingSet : public hkReferencedObject
-{
-public:
-    struct Binding;
-    hkArray<hkbVariableBindingSet::Binding,hkContainerHeapAllocator> m_bindings;   // 0x10
-    int m_indexOfBindingToEnable;   // 0x20
-    hkBool m_hasOutputBinding;   // 0x24
-    hkBool m_initializedOffsets;   // 0x25
-};
 // havok/source/behavior/behavior/node/hkbnodeinfo.h:52  (size 0x40)
 struct hkbNodeInfo
 {
@@ -331,12 +313,6 @@ public:
     hkBool m_isAdditive;   // 0x8f
     hkbGeneratorSyncInfo::ActiveInterval m_activeInterval;   // 0x90
     float m_nativePlaybackSpeed;   // 0xa4
-};
-// havok/source/behavior/behavior/event/hkbevent.h:82  (size 0x18)
-class hkbEvent : public hkbEventBase
-{
-public:
-    hkbNode* m_sender;   // 0x10
 };
 // Havok/behavior/behavior/statemachine/hkbstatemachine.h:44  (size 0x148)
 class hkbStateMachine : public hkbGenerator
@@ -435,14 +411,6 @@ class hkbBehaviorJob : public hkJob
 public:
     hkbBehaviorGraph::GenerateWorkingData* m_behaviorGenerateData;   // 0x10
     unsigned char pad_0018[0x8];
-};
-// havok/source/behavior/behavior/generator/hkbgeneratoroutput.h:18  (size 0x10)
-class hkbGeneratorOutput
-{
-public:
-    struct Tracks;
-    hkbGeneratorOutput::Tracks* m_tracks;   // 0x0
-    bool m_deleteTracks;   // 0x8
 };
 // Havok/behavior/behavior/multithreaded/hkbbehaviorjob.h:127  (size 0x80)
 class hkbGenerateNodesJob : public hkbBehaviorJob
@@ -851,14 +819,6 @@ void hkVariableTweakingHelper_setTweakOn(int64_t *argument1,uint64_t argument2,u
 
 // @f4 0x141f55d80
 namespace ns_hkArrayUtil_destruct_hkVariableTweakingHelper_BoolVariableInfo {
-// src: PC_PDB_2019 0x141f55d80
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 class hkUnnamedElement
 {
@@ -894,14 +854,6 @@ template void hkArrayUtil::destruct<hkUnnamedElement>(hkUnnamedElement* p, int n
 
 // @f4 0x141f55dc0
 namespace ns_hkArrayUtil_destruct_hkVariableTweakingHelper_IntVariableInfo {
-// src: PC_PDB_2019 0x141f55dc0
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 class hkUnnamedElement
 {
@@ -937,14 +889,6 @@ template void hkArrayUtil::destruct<hkUnnamedElement>(hkUnnamedElement* p, int n
 
 // @f4 0x141f55e00
 namespace ns_hkArrayUtil_destruct_hkVariableTweakingHelper_RealVariableInfo {
-// src: PC_PDB_2019 0x141f55e00
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 class hkUnnamedElement
 {
@@ -982,14 +926,6 @@ template void hkArrayUtil::destruct<hkUnnamedElement>(hkUnnamedElement* p, int n
 namespace ns_hkArrayUtil_destruct_hkVariableTweakingHelper_Vector4VariableInfo {
 typedef int hkBool;
 
-// A plain pointer to a constant string; its destructor lives in another unit.
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-
-    const char* m_pString;           // 0x00
-};
 
 namespace hkTrait {
 
@@ -1219,7 +1155,6 @@ public:
 };
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
 struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };
-class hkStringPtr { public: ~hkStringPtr(); const char* m_stringAndFlag; };
 template <typename T, typename Allocator>
 class hkArray {
 public:
@@ -1261,14 +1196,6 @@ hkArray<V4Info, hkContainerHeapAllocator>::~hkArray() {
 
 // @f4 0x141f56430
 namespace ns_hkArrayBase_hkVariableTweakingHelper_BoolVariableInfo_clearAndDeallocate {
-// src: PC_PDB_2019 0x141f56430
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 namespace hkVariableTweakingHelper
 {
@@ -1321,14 +1248,6 @@ template class hkArrayBase<hkVariableTweakingHelper::BoolVariableInfo>;
 
 // @f4 0x141f564c0
 namespace ns_hkArrayBase_hkVariableTweakingHelper_IntVariableInfo_clearAndDeallocate {
-// src: PC_PDB_2019 0x141f564c0
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 namespace hkVariableTweakingHelper
 {
@@ -1381,14 +1300,6 @@ template class hkArrayBase<hkVariableTweakingHelper::IntVariableInfo>;
 
 // @f4 0x141f56550
 namespace ns_hkArrayBase_hkVariableTweakingHelper_RealVariableInfo_clearAndDeallocate {
-// src: PC_PDB_2019 0x141f56550
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 namespace hkVariableTweakingHelper
 {
@@ -1441,26 +1352,9 @@ template class hkArrayBase<hkVariableTweakingHelper::RealVariableInfo>;
 
 // @f4 0x141f565e0
 namespace ns_hkArrayBase_clearAndDeallocate_hkVariableTweakingHelper {
-// src: PC_PDB_2019 0x141f565e0
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Free(void* p, int numBytes);
-};
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 class hkMemoryAllocator
 {
@@ -1679,13 +1573,6 @@ void hkArrayBase_hkVariableTweakingHelper_Vector4VariableInfo_pushBack(EntryArra
 
 // @f4 0x141f56840
 namespace ns_hkArrayBase_hkVariableTweakingHelper_BoolVariableInfo_clear {
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-
-    const char* m_stringAndFlag;
-};
 
 namespace hkArrayUtil
 {
@@ -1727,12 +1614,6 @@ template void hkArrayBase<hkVariableTweakingHelper::BoolVariableInfo>::clear();
 
 // @f4 0x141f56890
 namespace ns_hkArrayBase_hkVariableTweakingHelper_IntVariableInfo_clear {
-struct hkStringPtr
-{
-    const char* m_stringAndFlag;
-
-    ~hkStringPtr();
-};
 
 namespace hkVariableTweakingHelper
 {
@@ -1765,13 +1646,6 @@ void hkArrayBase<hkVariableTweakingHelper::IntVariableInfo>::clear()  // src: PC
 
 // @f4 0x141f568e0
 namespace ns_hkArrayBase_hkVariableTweakingHelper_RealVariableInfo_clear {
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-
-    const char* m_stringAndFlag;
-};
 
 namespace hkArrayUtil
 {
@@ -1813,45 +1687,11 @@ template void hkArrayBase<hkVariableTweakingHelper::RealVariableInfo>::clear();
 
 // @f4 0x141f56930
 namespace ns_hkArrayBase_hkVariableTweakingHelper_Vector4VariableInfo_clear {
-// src: PC_PDB_2019 0x0x
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Free(void* p, int numBytes);
-};
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkStringPtr
-{
-public:
-	void* m_ptr;
 
-	~hkStringPtr();
-};
 
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Free(void* p, int numBytes);
-};
-
-template <typename OPS, typename ALLOC>
-class hkCachedHashMap
-{
-public:
-	~hkCachedHashMap();
-
-	char m_pad[24];
-};
 
 namespace hkTrait
 {
@@ -1908,12 +1748,6 @@ template class hkArrayBase<Elem>;
 
 // @f4 0x141f56980
 namespace ns_hkArray_clearAndDeallocate_BoolVariableInfo {
-class hkStringPtr
-{
-public:
-	~hkStringPtr();
-	const char* m_stringAndFlag;
-};
 
 class hkVariableTweakingHelper
 {
@@ -1996,12 +1830,6 @@ struct hkContainerHeapAllocator
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 inline hkMemoryAllocator& hkContainerHeapAllocator::get() { return hkContainerHeapAllocator_s_alloc; }
 
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-    const char* m_stringAndFlag;
-};
 
 struct hkVariableTweakingHelper
 {
@@ -2013,16 +1841,6 @@ struct hkVariableTweakingHelper
     };
 };
 
-template <class T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class T, class A>
 class hkArray : public hkArrayBase<T>

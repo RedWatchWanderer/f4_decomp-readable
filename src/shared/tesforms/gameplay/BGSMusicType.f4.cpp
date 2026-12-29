@@ -353,18 +353,6 @@ public:
     uint32_t eTypeStatus;
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    void* pSourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-    uint8_t cPad1B;
-    uint32_t uiPad1C;
-};
 
 class BGSMusicType : public TESForm, public BSIMusicType {
 private:

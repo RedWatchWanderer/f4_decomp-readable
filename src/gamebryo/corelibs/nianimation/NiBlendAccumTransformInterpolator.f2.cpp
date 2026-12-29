@@ -13,6 +13,9 @@
 #include <string.h>
 #include <cmath>
 #include "shared/NiQuaternion.h"
+#include "NiObjectNET.h"
+#include "NiMatrix3.h"
+#include "shared/NiTFlags.h"
 
 // @f4 0x141c27cf0
 namespace ns_NiBlendAccumTransformInterpolator_Update_NiQuatTransform {
@@ -356,15 +359,6 @@ void NiBlendAccumTransformInterpolator::RemoveInterpInfo(uint8_t index)
 
 // @f4 0x141c28120
 namespace ns_NiBlendAccumTransformInterpolator_StoreSingleValue {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &rhs) {
-    x = rhs.x;
-    y = rhs.y;
-    z = rhs.z;
-    return *this;
-  }
-};
 extern const NiPoint3 NiQuatTransform_INVALID_TRANSLATE;
 extern const NiQuaternion NiQuatTransform_INVALID_ROTATE;
 extern const float NiQuatTransform_INVALID_SCALE, NiBlendInterpolator_INVALID_TIME;
@@ -432,7 +426,6 @@ namespace ns_NiBlendAccumTransformInterpolator_BlendValues {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-class NiObjectNET;
 
 // Both zero initialization and weighting call the four-float constructor out of line.
 class NiQuaternion;
@@ -612,15 +605,6 @@ bool NiBlendAccumTransformInterpolator::BlendValues(float, NiObjectNET *pkInterp
 
 // @f4 0x141c28b00
 namespace ns_NiBlendAccumTransformInterpolator_CalculateSingleValue {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &rhs) {
-    x = rhs.x;
-    y = rhs.y;
-    z = rhs.z;
-    return *this;
-  }
-};
 extern const NiPoint3 NiQuatTransform_INVALID_TRANSLATE;
 extern const NiQuaternion NiQuatTransform_INVALID_ROTATE;
 extern const float NiQuatTransform_INVALID_SCALE;
@@ -715,9 +699,7 @@ public:
 protected:
     float m_fLastTime;
 };
-class NiObjectNET;
 
-class NiMatrix3;
 
 class NiQuaternion
 {
@@ -764,18 +746,6 @@ public:
     float scale;
 };
 
-class __declspec(align(16)) NiMatrix3
-{
-public:
-    NiPoint3 operator*(const NiPoint3& p) const
-    {
-        return NiPoint3(
-            rows[0][0] * p.x + rows[1][0] * p.y + rows[2][0] * p.z,
-            rows[0][1] * p.x + rows[1][1] * p.y + rows[2][1] * p.z,
-            rows[0][2] * p.x + rows[1][2] * p.y + rows[2][2] * p.z);
-    }
-    float rows[3][4];
-};
 
 struct AccumArrayItem
 {
@@ -819,16 +789,7 @@ static __forceinline void SetFrame(const NiQuatTransform& accumulated, const NiQ
     inverse.ToRotation(out);
 }
 
-template<class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-private:
-    T* m_pObject;
-};
 
-template<class Storage, class Owner> struct NiTFlags { Storage bits; };
 
 class NiBlendInterpolator : public NiInterpolator
 {

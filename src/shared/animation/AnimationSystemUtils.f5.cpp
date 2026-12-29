@@ -9,6 +9,9 @@
 #include <float.h>
 #include <intrin.h>
 #include "shared/SubgraphIdentifier.h"
+#include "NiPoint4.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "IAnimationGraphManagerHolder.h"
 
 // @f4 0x140800740
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -19,10 +22,6 @@ namespace ns_AnimationSystemUtils_GetDeltaTransform {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-class __declspec(align(16)) NiPoint4 {
-public:
-    float x, y, z, w;
-};
 class NiQuaternion {
 public:
     float m_fW, m_fX, m_fY, m_fZ;
@@ -45,10 +44,6 @@ struct AnimationGraphData {
     };
 };
 
-struct BSTObjectArenaScrapAllocBase {
-    void *pScrapHeap;
-    BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {};
 
 template <class T, class A, int N> class BSTObjectArena : public A {
@@ -119,7 +114,6 @@ public:
     operator bool() const { return pPointer != 0; }
 };
 
-class IAnimationGraphManagerHolder;
 // view of IAnimationGraphManagerHolder's slot 4, which the shared header leaves unresolved
 class AnimationGraphManagerSource {
 public:

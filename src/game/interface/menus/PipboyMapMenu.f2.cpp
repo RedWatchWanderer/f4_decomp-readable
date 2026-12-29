@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "MemoryManager.h"
 
 // @f4 0x140b88720
 namespace ns_nsPipboy_LocalMap_GetLocalMapCameraExtents {
@@ -151,7 +152,6 @@ public:
     static void operator delete(void*) throw();
 };
 class NiTexture;
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char*, unsigned*) throw();

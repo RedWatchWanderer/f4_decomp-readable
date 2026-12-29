@@ -243,31 +243,8 @@ public:
     virtual void BlockFree(void* memory, int bytes);   // 0x10
 };
 
-struct hkMemoryRouter
-{
-    char pad00[0x58];
-    LocalHkMemoryAllocator* heap;   // 0x58
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    static void operator delete(void* memory, size_t bytes)
-    {
-        hkReferencedObject* object = static_cast<hkReferencedObject*>(memory);
-        int size = object->memSizeAndFlags == 0xffff ? (int)bytes : object->memSizeAndFlags;
-        static_cast<hkMemoryRouter*>(imp_TlsGetValue(hkMemoryRouter_s_memoryRouter))->heap->BlockFree(memory, size);
-    }
-
-    uint16_t referenceCount;    // 0x08
-    uint16_t memSizeAndFlags;   // 0x0A
-};
 
 class hkTask : public hkReferencedObject
 {
@@ -280,26 +257,6 @@ struct hknpBodyIdPair
     uint32_t b;
 };
 
-template <typename T>
-class hkArray
-{
-public:
-    ~hkArray() throw()
-    {
-        m_size = 0;
-        if (m_capacityAndFlags >= 0)
-        {
-            hkMemoryAllocator& allocator = hkContainerHeapAllocator_s_alloc;
-            allocator.Free(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(T));
-        }
-        m_data = 0;
-        m_capacityAndFlags = 0x80000000;
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <typename T>
 class hkBlockStream

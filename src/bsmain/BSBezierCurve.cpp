@@ -214,10 +214,6 @@ struct BSBezierCurveSample
     float fApproximateDistance;
 };
 
-template <class T, class Allocator>
-struct BSTArray : Allocator, BSTArrayBase
-{
-};
 
 // src: PDB 1.10.155
 struct BSBezierCurve
@@ -254,14 +250,6 @@ void* BSTArray_BSBezierCurve_Sample_BSTArrayHeapAllocator_ctor(void* array)
 
 // @f4 0x141cf8a00
 namespace ns_BSTArray_BSBezierCurve_Sample_BSTArrayHeapAllocator_Add {
-// A point in 3D space.  src: modding community (Buffout 4 PDB)
-struct NiPoint3 {
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 // The zero point.  src: reasoned (.data, copied into new samples)
 extern NiPoint3 NiPoint3_ZERO;

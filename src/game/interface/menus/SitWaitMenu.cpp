@@ -10,6 +10,7 @@
 #include "shared/FixedString.h"
 #include "shared/HandleOwner.h"
 #include "shared/ManagedObject.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1412afc60
 namespace ns_SitWaitMenu_lambda_3917b636_operator_call {
@@ -280,10 +281,6 @@ uint32_t SitWaitMenu_OnExitFurniture()
 
 // @f4 0x1412b0310
 namespace ns_SitWaitMenu_UpdateSitWaitVisibility {
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 enum UI_MESSAGE_TYPE
 {

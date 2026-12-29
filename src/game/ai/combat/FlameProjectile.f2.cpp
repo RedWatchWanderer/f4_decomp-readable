@@ -4,6 +4,9 @@
 #include "havok_base.h"
 #include <intrin.h>
 #include <math.h>
+#include "BSFixedString.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x140fb6f60
 namespace ns_FlameProjectile_FindFlameConeAngle {
@@ -317,7 +320,6 @@ public:
     float GetHitFraction() const throw();
 };
 
-class BSFixedString;
 class TESObjectCELL;
 class bhkWorld;
 class BGSProjectile {
@@ -387,11 +389,6 @@ public:
     BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : iBits(aRhs.iBits) {}
     unsigned iBits;
 };
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle(const BSPointerHandle& aRhs) : Handle(aRhs) {}
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 template <class Handle>
 class BSPointerHandleManager {
@@ -401,7 +398,6 @@ public:
         NiPointer<BSHandleRefObject> spPointer;
     };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {

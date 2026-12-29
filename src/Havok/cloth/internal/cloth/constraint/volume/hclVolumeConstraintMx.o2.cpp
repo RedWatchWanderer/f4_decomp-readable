@@ -2,6 +2,7 @@
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclVolumeConstraintMx
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hclConstraintSet.h"
 extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hclVolumeConstraintMx[16*4];
 
 // @f4 0x1420113b0
@@ -14,14 +15,6 @@ extern "C" const hkVector4f g_vectorfConstants_35_m128_f32_0;   // g_vectorfCons
 
 void hkMatrix3f_add(hkMatrix3f& m, const hkMatrix3f& a);   // hkMatrix3f::add
 
-// src: PC_PDB_2019 0x1420113b0 (layouts from the same symbols)
-class hclConstraintSet : public hkReferencedObject
-{
-public:
-    const char* m_name;         // 10
-    hkUint32 m_constraintId;    // 18
-    int m_type;                 // 1c
-};
 
 class hclVolumeConstraintMx : public hclConstraintSet
 {

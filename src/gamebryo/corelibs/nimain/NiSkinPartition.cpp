@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 #include "shared/NiBinaryStream.h"
+#include "NiPointer.h"
 
 // @f4 0x141bca800
 namespace ns_NiSkinPartition_LinkObject {
@@ -137,13 +138,6 @@ namespace ns_NiSkinPartition_IsEqual {
 // NiSkinPartition equality: the base NiObject comparison, the partition count, then every
 // partition's scalars, bones, vertex map, weights, triangles or strips, and bone palette.
 
-class NiObject
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);
-
-    void* m_pUnk08;                         // 0x08
-};
 
 class NiSkinPartition : public NiObject
 {
@@ -455,12 +449,6 @@ void NiSkinPartition::Partition::SaveBinary(NiStream& stream, uint32_t) const
 namespace ns_NiSkinPartition_Partition_IsEqual {
 class BSGeometrySegmentData;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 class NiSkinPartition
 {

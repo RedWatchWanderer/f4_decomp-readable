@@ -15,31 +15,16 @@
 #include <new>
 #include <stdint.h>
 #include "shared/RefBase.h"
+#include "NiPointer.h"
+#include "NiObjectNET.h"
+#include "shared/NiColor.h"
+#include "NiAVObject.h"
 
 // @f4 0x1412b6090
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_UI3DSceneManager_dtor {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-template <class T> class NiPointer {
-public:
-  T *ptr;
-  static void Release(T *old) {
-    if (old)
-      old->DecRefCount();
-  }
-  ~NiPointer() { Release(ptr); }
-  NiPointer &operator=(T *rhs) {
-    if (ptr != rhs) {
-      T *old = ptr;
-      if (rhs)
-        rhs->IncRefCount();
-      ptr = rhs;
-      Release(old);
-    }
-    return *this;
-  }
-};
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -625,16 +610,6 @@ public:
     unsigned int FadeNodeDepth;
 };
 
-class NiObjectNET
-{
-public:
-    virtual ~NiObjectNET();
-
-    unsigned int m_uiRefCount;
-    const char* m_kName;
-    void* m_spControllers;
-    void* m_spExtraDataList;
-};
 
 class NiAVObject : public NiObjectNET
 {
@@ -649,15 +624,6 @@ class NiCamera : public NiAVObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class UI3DSceneManager
 {
@@ -713,16 +679,6 @@ public:
     float fMaxFarNearRatio;        // 0x180
 };
 
-// Gamebryo NiPointer<T>: a reference-counted pointer that converts to T*.
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // The 3D scene the interface renders into (288 bytes). Layout from the PDB up to the camera; the base
 // (BSTSingletonSDM<UI3DSceneManager, BSTSingletonSDMOpStaticBuffer>) keeps its size as an unnamed field until its
@@ -794,14 +750,6 @@ public:
     float m_fMaxFarNearRatio;   // 0x180
 };
 
-template <class T> class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (UI3DSceneManager, 288 bytes; only the members used here)
 class UI3DSceneManager
@@ -1240,78 +1188,10 @@ template <class T> struct NiPointer
     T* pObject;
 };
 
-struct NiColor
-{
-    float r, g, b;
-};
 
-class NiAVObject;
 class NiNode;
 class NiLight;
 
-// NiAVObject's interface as the image lays out its vtable: the 58 slots a node inherits.
-class NiAVObject
-{
-public:
-    virtual void Destroy();                              // 0
-    virtual void DeleteThis();                           // 1
-    virtual const void* GetRTTI() const;                 // 2
-    virtual void Unused3();
-    virtual void Unused4();
-    virtual void Unused5();
-    virtual void Unused6();
-    virtual void Unused7();
-    virtual void Unused8();
-    virtual void Unused9();
-    virtual void Unused10();
-    virtual int ReturnZero11();
-    virtual void Unused12();
-    virtual void Unused13();
-    virtual void Unused14();
-    virtual void Unused15();
-    virtual void Unused16();
-    virtual void Unused17();
-    virtual void Unused18();
-    virtual void Unused19();
-    virtual void Unused20();
-    virtual int ReturnZero21();
-    virtual void Unused22();
-    virtual int ReturnZero23();
-    virtual void Unused24();
-    virtual void Unused25();
-    virtual void Unused26();
-    virtual void LoadBinary();                           // 27
-    virtual void LinkObject();                           // 28
-    virtual bool RegisterStreamables();                  // 29
-    virtual void SaveBinary();                           // 30
-    virtual bool IsEqual(NiAVObject* pObject);           // 31
-    virtual void ProcessClone();                         // 32
-    virtual void PostLinkObject();                       // 33
-    virtual void Unused34();
-    virtual const void* GetStreamableRTTI() const;       // 35
-    virtual void Unused36();
-    virtual void Unused37();
-    virtual void Unused38();
-    virtual void Unused39();
-    virtual void Unused40();
-    virtual void Unused41();
-    virtual void Unused42();
-    virtual void Unused43();
-    virtual void Unused44();
-    virtual void SetAppCulled(bool bCulled);             // 45
-    virtual void Unused46();
-    virtual void SetSelectiveUpdateFlags(bool& a, bool b, bool c);   // 47
-    virtual void Unused48();
-    virtual void UpdateSelectedDownwardPass();           // 49
-    virtual void Unused50();
-    virtual void Unused51();
-    virtual void UpdateWorldData();                      // 52
-    virtual void Unused53();
-    virtual void UpdateTransforms();                     // 54
-    virtual void Unused55();
-    virtual void Unused56();
-    virtual void OnVisible();                            // 57
-};
 
 // The node interface proper: the children operations follow NiAVObject's slots.
 class NiNode : public NiAVObject
@@ -1847,31 +1727,7 @@ void INTERFACE_LIGHT_SCHEMEArray::MoveItems(uint32_t destIndex, uint32_t srcInde
 namespace ns_BSTArray_Remove_ImageSpaceModifierInstance {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount() {
-        const unsigned newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
-
-template <class T> class NiPointer {
-public:
-    ~NiPointer() {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-
-private:
-    T* ptr;
-};
 
 class ImageSpaceModifierInstance : public NiRefObject {};
 template <class T, class Allocator> class BSTArray;
@@ -2042,7 +1898,6 @@ bool PointerArray::BSTArray_MenuLight_BSTArrayHeapAllocator_SetSize(uint32_t new
 
 // @f4 0x142acf9d0
 namespace ns_init_UI3DSceneManager_fBookLightDimmerValue {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -2080,7 +1935,6 @@ void InitINISetting_fBookLightDimmerValue_Interface()
 
 // @f4 0x142acfa40
 namespace ns_init_UI3DSceneManager_fBookLightRadius {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -2118,7 +1972,6 @@ void InitINISetting_fBookLightRadius_Interface()
 
 // @f4 0x142acfab0
 namespace ns_init_UI3DSceneManager_fBookLightX {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -2156,7 +2009,6 @@ void InitINISetting_fBookLightX_Interface()
 
 // @f4 0x142acfb20
 namespace ns_init_UI3DSceneManager_fBookLightY {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -2194,7 +2046,6 @@ void InitINISetting_fBookLightY_Interface()
 
 // @f4 0x142acfb90
 namespace ns_init_UI3DSceneManager_fBookLightZ {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -2232,16 +2083,7 @@ void InitINISetting_fBookLightZ_Interface()
 
 // @f4 0x142bf57c0
 namespace ns_atexit_UI3DSceneManager_fBookLight2DiffuseColorB {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* UI3DSceneManager_fBookLight2DiffuseColorB;
@@ -2261,16 +2103,7 @@ void DestroyINISetting_fBookLight2DiffuseColorB_Interface()
 
 // @f4 0x142bf5800
 namespace ns_atexit_UI3DSceneManager_fBookLight2DiffuseColorG {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* UI3DSceneManager_fBookLight2DiffuseColorG;
@@ -2297,7 +2130,6 @@ void SettingT_INISettingCollection_InitCollection();
 void Setting_dtor(void* obj);
 }
 
-class INISettingCollection {};
 template <class T> class SettingT {
 public:
     virtual void Unk0() {}
@@ -2319,16 +2151,7 @@ void atexit_UI3DSceneManager_fBookLight2DiffuseColorR()
 
 // @f4 0x142bf5880
 namespace ns_atexit_UI3DSceneManager_fBookLight2DimmerValue {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* UI3DSceneManager_fBookLight2DimmerValue;
@@ -2348,16 +2171,7 @@ void DestroyINISetting_fBookLight2DimmerValue_Interface()
 
 // @f4 0x142bf58c0
 namespace ns_atexit_UI3DSceneManager_fBookLight2Radius {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* UI3DSceneManager_fBookLight2Radius;
@@ -2377,16 +2191,7 @@ void DestroyINISetting_fBookLight2Radius_Interface()
 
 // @f4 0x142bf5900
 namespace ns_atexit_UI3DSceneManager_fBookLight2X {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* UI3DSceneManager_fBookLight2X;
@@ -2406,16 +2211,7 @@ void DestroyINISetting_fBookLight2X_Interface()
 
 // @f4 0x142bf5940
 namespace ns_atexit_UI3DSceneManager_fBookLight2Y {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* UI3DSceneManager_fBookLight2Y;
@@ -2435,16 +2231,7 @@ void DestroyINISetting_fBookLight2Y_Interface()
 
 // @f4 0x142bf5980
 namespace ns_atexit_UI3DSceneManager_fBookLight2Z {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* UI3DSceneManager_fBookLight2Z;
@@ -2464,16 +2251,7 @@ void DestroyINISetting_fBookLight2Z_Interface()
 
 // @f4 0x142bf59c0
 namespace ns_atexit_UI3DSceneManager_fBookLightDiffuseColorB {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* UI3DSceneManager_fBookLightDiffuseColorB;
@@ -2493,16 +2271,7 @@ void DestroyINISetting_fBookLightDiffuseColorB_Interface()
 
 // @f4 0x142bf5a00
 namespace ns_atexit_UI3DSceneManager_fBookLightDiffuseColorG {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* UI3DSceneManager_fBookLightDiffuseColorG;
@@ -2522,16 +2291,7 @@ void DestroyINISetting_fBookLightDiffuseColorG_Interface()
 
 // @f4 0x142bf5a40
 namespace ns_atexit_UI3DSceneManager_fBookLightDiffuseColorR {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* UI3DSceneManager_fBookLightDiffuseColorR;
@@ -2551,16 +2311,7 @@ void DestroyINISetting_fBookLightDiffuseColorR_Interface()
 
 // @f4 0x142bf5a80
 namespace ns_atexit_UI3DSceneManager_fBookLightDimmerValue {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* UI3DSceneManager_fBookLightDimmerValue;
@@ -2580,16 +2331,7 @@ void DestroyINISetting_fBookLightDimmerValue_Interface()
 
 // @f4 0x142bf5ac0
 namespace ns_atexit_UI3DSceneManager_fBookLightRadius {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* UI3DSceneManager_fBookLightRadius;
@@ -2609,16 +2351,7 @@ void DestroyINISetting_fBookLightRadius_Interface()
 
 // @f4 0x142bf5b00
 namespace ns_atexit_UI3DSceneManager_fBookLightX {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* UI3DSceneManager_fBookLightX;
@@ -2638,16 +2371,7 @@ void DestroyINISetting_fBookLightX_Interface()
 
 // @f4 0x142bf5b40
 namespace ns_atexit_UI3DSceneManager_fBookLightY {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* UI3DSceneManager_fBookLightY;
@@ -2667,16 +2391,7 @@ void DestroyINISetting_fBookLightY_Interface()
 
 // @f4 0x142bf5b80
 namespace ns_atexit_UI3DSceneManager_fBookLightZ {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* UI3DSceneManager_fBookLightZ;

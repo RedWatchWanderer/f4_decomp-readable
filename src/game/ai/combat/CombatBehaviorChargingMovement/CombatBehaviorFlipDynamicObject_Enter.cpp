@@ -20,6 +20,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <math.h>
+#include "shared/CombatBehaviorAction.h"
 
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
@@ -937,7 +938,6 @@ class CombatTrackTargetAimController;
 class CombatActorHitEvent;
 class CombatMeleeAttackEvent;
 class CombatNonSupportContactEvent;
-class CombatBehaviorAction;
 
 template <class TContext>
 class CombatBehaviorContext

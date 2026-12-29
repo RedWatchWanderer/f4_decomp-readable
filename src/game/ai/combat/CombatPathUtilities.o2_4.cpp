@@ -8,6 +8,11 @@
 #include <intrin.h>
 #include "shared/BSPathingRequest.h"
 #include "shared/Vector3.h"
+#include "BSPointerHandle.h"
+#include "Actor.h"
+#include "shared/CombatPathDestinationNone.h"
+#include "shared/CombatPathRequestStraightPath.h"
+#include "shared/CombatPathDestinationLocation.h"
 
 // @f4 0x141227a10
 namespace ns_CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs {
@@ -174,11 +179,6 @@ void* CombatPathT_GetPathDestination_CombatPath_CombatPathRequestFlight_CombatPa
 
 // @f4 0x141227c40
 namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone {
-// Combat path destination with no target point.
-struct CombatPathDestinationNone
-{
-    uint64_t data;
-};
 
 // Combat path assembled from a request part and a destination part (CombatPathT<...>).
 struct CombatPathFlyingAttack
@@ -2508,8 +2508,6 @@ void CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathReque
 namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation {
 // src: PC_PDB_2019 0x141229fb0
 class CombatCoveredPath;
-class CombatPathRequestStraightPath;
-class CombatPathDestinationLocation;
 
 template <class Path>
 class CombatSharedPathT
@@ -7485,15 +7483,7 @@ public:
     uint32_t m_handle;
 };
 
-// src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
 
-class Actor;
 
 class BGSLoadGameBuffer
 {
@@ -9800,15 +9790,7 @@ public:
     uint32_t m_handle;
 };
 
-// src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
 
-class Actor;
 
 class BGSLoadGameBuffer
 {

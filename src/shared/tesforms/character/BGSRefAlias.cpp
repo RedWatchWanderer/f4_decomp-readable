@@ -25,6 +25,16 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/PoolEntry.h"
 #include "shared/PoolOwner.h"
+#include "shared/HashEntry.h"
+#include "shared/HashTable.h"
+#include "shared/KeyObject.h"
+#include "shared/ScatterTableEntry.h"
+#include "BSTArray_inst.h"
+#include "TESObjectREFR.h"
+#include "shared/TESCondition.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "shared/ScatterEntry.h"
 
 // @f4 0x140579de0
 namespace ns_BGSRefAlias_lambda_3917b636_operator_call {
@@ -174,13 +184,6 @@ void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
 void BSTArrayHeapAllocator_ctor(void* allocator);
 
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
 
 // A string kept once in the engine's string table.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 class BSFixedString {
@@ -242,13 +245,6 @@ void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
 void BSTArrayHeapAllocator_ctor(void* allocator);
 
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
 
 // A string kept once in the engine's string table.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 class BSFixedString {
@@ -305,12 +301,6 @@ BGSRefAlias::BGSRefAlias(TESQuest* quest, uint32_t aliasID, BSFixedString& name)
 
 // @f4 0x14057aaf0
 namespace ns_BGSRefAlias_KillSDM {
-struct HashEntry
-{
-    void* key;
-    void* value;
-    HashEntry* next;
-};
 
 struct HashTable
 {
@@ -410,7 +400,6 @@ void BGSRefAlias_KillSDM()
 // @f4 0x14057b8d0
 namespace ns_BGSRefAlias_GetLinkedRef {
 class BGSKeyword;
-class TESObjectREFR;
 class TESQuest;
 class BGSRefAlias;
 
@@ -619,7 +608,6 @@ inline unsigned TESPackage::resolvedOwnerID() {
     TESForm_AddCompileIndex(ownerID, TESForm_GetFile(this, -1));
     return ownerID;
 }
-struct TESCondition;
 extern void TESCondition_InitItem(TESCondition *, TESQuest *);
 
 template <class T> static inline void resolve(T *&value, TESForm *context, unsigned &id) {
@@ -1115,7 +1103,6 @@ public:
 };
 
 template <unsigned int I, unsigned int G> class BSUntypedPointerHandle { public: unsigned int value; };
-template <class T, class U> class BSPointerHandle : public U {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
 template <class T> class NiPointer {
@@ -1126,7 +1113,6 @@ public:
     operator T*() const throw() { return m_pObject; }
 };
 
-class HandleManager;
 template <class T, class M> class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(RefHandle& h, NiPointer<T>& out) throw();
@@ -2103,13 +2089,6 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
 
 // @f4 0x14057f200
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSVoiceType {
-// A hash table entry: key, value and the next entry of its chain (null while the slot is free).
-struct ScatterEntry
-{
-    uint64_t key;
-    void* value;
-    ScatterEntry* next;
-};
 
 // Table bookkeeping: capacity is a power of two; the sentinel ends every chain.
 struct ScatterTable
@@ -3129,21 +3108,7 @@ void BSTScatterTableBase_KillTable_BGSBaseAlias_BSTArray(Table* table, int unuse
 
 // @f4 0x1405801c0
 namespace ns_BSTScatterTableKernel_SetAt_BGSRefAlias_BSTArray_SpellItem_NoOpPreviousValueFunctor {
-struct HashEntry
-{
-    uint64_t key;
-    uintptr_t value;
-    HashEntry* next;
-};
 
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t pad0c;
-    HashEntry* chainEnd;
-};
 
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_SpellItem(HashTable* table, HashEntry* entries);
 
@@ -3203,21 +3168,7 @@ bool BSTScatterTableKernel_SetAt_BGSRefAlias_BSTArray_SpellItem_NoOpPreviousValu
 
 // @f4 0x140580340
 namespace ns_BSTScatterTableKernel_SetAt_BGSRefAlias_BSTArray_TESFaction_NoOpPreviousValueFunctor {
-struct HashEntry
-{
-    uint64_t key;
-    uintptr_t value;
-    HashEntry* next;
-};
 
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t pad0c;
-    HashEntry* chainEnd;
-};
 
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSRefAlias_TESFaction(HashTable* table, HashEntry* entries);
 
@@ -3277,21 +3228,7 @@ bool BSTScatterTableKernel_SetAt_BGSRefAlias_BSTArray_TESFaction_NoOpPreviousVal
 
 // @f4 0x1405804c0
 namespace ns_BSTScatterTableKernel_SetAt_BGSRefAlias_BSTArray_TESPackage_NoOpPreviousValueFunctor {
-struct HashEntry
-{
-    uint64_t key;
-    uintptr_t value;
-    HashEntry* next;
-};
 
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t pad0c;
-    HashEntry* chainEnd;
-};
 
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESPackage(HashTable* table, HashEntry* entries);
 
@@ -3351,21 +3288,7 @@ bool BSTScatterTableKernel_SetAt_BGSRefAlias_BSTArray_TESPackage_NoOpPreviousVal
 
 // @f4 0x140580640
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSRefAlias_BSTArray_BGSRefAlias {
-struct HashEntry
-{
-    uint64_t key;
-    uintptr_t value;
-    HashEntry* next;
-};
 
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t pad0c;
-    HashEntry* chainEnd;
-};
 
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSRefAlias_BGSKeyword(HashTable* table, HashEntry* entries);
 
@@ -3425,21 +3348,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSRefAlias_BSTArray_BGSR
 
 // @f4 0x1405807c0
 namespace ns_BSTScatterTableKernel_SetAt_BGSRefAlias_BGSKeywordForm_NoOpPreviousValueFunctor {
-struct HashEntry
-{
-    uint64_t key;
-    uintptr_t value;
-    HashEntry* next;
-};
 
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t pad0c;
-    HashEntry* chainEnd;
-};
 
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSRefAlias_BGSKeywordForm(HashTable* table, HashEntry* entries);
 
@@ -3499,21 +3408,7 @@ bool BSTScatterTableKernel_SetAt_BGSRefAlias_BGSKeywordForm_NoOpPreviousValueFun
 
 // @f4 0x140580940
 namespace ns_BSTScatterTableKernel_SetAt_BGSRefAlias_BGSMessage_NoOpPreviousValueFunctor {
-struct HashEntry
-{
-    uint64_t key;
-    uintptr_t value;
-    HashEntry* next;
-};
 
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t pad0c;
-    HashEntry* chainEnd;
-};
 
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSMessage(HashTable* table, HashEntry* entries);
 
@@ -3573,21 +3468,7 @@ bool BSTScatterTableKernel_SetAt_BGSRefAlias_BGSMessage_NoOpPreviousValueFunctor
 
 // @f4 0x140580ac0
 namespace ns_BSTScatterTableKernel_SetAt_BGSRefAlias_BGSOverridePackCollection_NoOpPreviousValueFunctor {
-struct HashEntry
-{
-    uint64_t key;
-    uintptr_t value;
-    HashEntry* next;
-};
 
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t pad0c;
-    HashEntry* chainEnd;
-};
 
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSOverridePackCollection(HashTable* table, HashEntry* entries);
 
@@ -3647,21 +3528,7 @@ bool BSTScatterTableKernel_SetAt_BGSRefAlias_BGSOverridePackCollection_NoOpPrevi
 
 // @f4 0x140580c40
 namespace ns_BSTScatterTableKernel_SetAt_BGSRefAlias_BGSVoiceType_NoOpPreviousValueFunctor {
-struct HashEntry
-{
-    uint64_t key;
-    uintptr_t value;
-    HashEntry* next;
-};
 
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t pad0c;
-    HashEntry* chainEnd;
-};
 
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSVoiceType(HashTable* table, HashEntry* entries);
 
@@ -3721,21 +3588,7 @@ bool BSTScatterTableKernel_SetAt_BGSRefAlias_BGSVoiceType_NoOpPreviousValueFunct
 
 // @f4 0x140580dc0
 namespace ns_BSTScatterTableKernel_SetAt_BGSRefAlias_TESContainer_NoOpPreviousValueFunctor {
-struct HashEntry
-{
-    uint64_t key;
-    uintptr_t value;
-    HashEntry* next;
-};
 
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t pad0c;
-    HashEntry* chainEnd;
-};
 
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSRefAlias_TESContainer(HashTable* table, HashEntry* entries);
 
@@ -3795,21 +3648,7 @@ bool BSTScatterTableKernel_SetAt_BGSRefAlias_TESContainer_NoOpPreviousValueFunct
 
 // @f4 0x140580f40
 namespace ns_BSTScatterTableKernel_SetAt_BGSRefAlias_TESLevItem_NoOpPreviousValueFunctor {
-struct HashEntry
-{
-    uint64_t key;
-    uintptr_t value;
-    HashEntry* next;
-};
 
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t pad0c;
-    HashEntry* chainEnd;
-};
 
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSRefAlias_TESLevItem(HashTable* table, HashEntry* entries);
 
@@ -3925,7 +3764,6 @@ void Hash_InsertEntry(HashTable* self, HashKey* key, void* arg3, void* arg4)
 
 // @f4 0x140581200
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSRefAlias_BSTArray_TESPackage_BSTScatterTableKernel {
-struct KeyObject;
 struct MappedObject;
 
 struct Entry
@@ -7000,12 +6838,6 @@ namespace ns_BGSRefAlias_QLinkedAliasArray {
 // Anonymous-namespace hash map lookup: opens with a bucket scan.
 // src: string in the executable (staging neighbours) + verified twin 0x1400dabf0
 
-struct HashEntry
-{
-    unsigned long long key;
-    unsigned long long value;
-    HashEntry* next;
-};
 
 struct HashMap
 {
@@ -8234,12 +8066,6 @@ void BSTHashMapBase_Remove_BGSRefAlias_BGSKeywordForm(char* apThis, unsigned __i
 
 // @f4 0x1405866f0
 namespace ns_BSTHashMapBase_Remove_BGSMessage {
-// The engine's scatter hash table: bucket heads are entries themselves; a chain ends at the table's sentinel entry.
-struct ScatterTableEntry {
-    uint64_t key;
-    uint64_t value;
-    ScatterTableEntry* next;
-};
 
 struct ScatterTable {
     uint32_t unknown00;

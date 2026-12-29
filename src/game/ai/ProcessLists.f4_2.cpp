@@ -6,6 +6,8 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
+#include "NiPointer.h"
+#include "shared/BGSSaveLoadScrapBuffer.h"
 
 // @f4 0x140f0fdb0
 namespace ns_ProcessLists_LoadTempEffects {
@@ -30,30 +32,6 @@ struct BSTArrayBasePart : BSTArrayBase {
 };
 
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T, class Allocator>
 class BSTArray : public BSTArrayHeapAllocatorPart, public BSTArrayBasePart {
@@ -75,12 +53,6 @@ public:
     bool AppendTo(BSTArray<U, A>& arDest) const;
 };
 
-class BGSSaveLoadScrapBuffer {
-public:
-    void* pBuffer;
-    uint64_t unk08;
-    uint64_t unk10;
-};
 
 class BGSLoadGameBuffer {
 public:

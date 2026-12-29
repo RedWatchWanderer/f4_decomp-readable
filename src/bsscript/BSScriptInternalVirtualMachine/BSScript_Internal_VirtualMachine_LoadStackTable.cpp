@@ -20,6 +20,7 @@ inline void operator delete(void* apPtr)
 #include "BSScript_ErrorLogger.h"
 #include <intrin.h>
 #include <string.h>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
 
 enum MEM_CONTEXT
 {
@@ -143,9 +144,6 @@ public:
     void Deallocate(void* apMemory);
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
 
 template <class TKey>
 struct BSTScatterTableDefaultHashPolicy
@@ -657,7 +655,6 @@ public:
     uint8_t unknown00c[0x14];
 };
 
-class BSFixedString;
 struct BSTObjectArenaScrapAlloc;
 namespace BSJobs { class JobList; }
 namespace BSScript

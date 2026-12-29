@@ -1,6 +1,7 @@
 // Functions of Havok/common/geometryutilities/mesh/memory/hkMemoryMeshShape in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141f5c0f0
 namespace ns_hkMemoryMeshShape_dtor {
@@ -16,59 +17,15 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
 
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
-template <typename T, typename Allocator>
-class hkArray {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    __forceinline ~hkArray() {
-        clear();
-        releaseMemory();
-    }
-    static void destruct(T* p, int n) {
-        for (int i = n - 1; i >= 0; --i)
-            p[i].~T();
-    }
-    void clear() {
-        destruct(m_data, m_size);
-        m_size = 0;
-    }
-    void releaseMemory() {
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T));
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject {
-public:
-    virtual ~hkReferencedObject() {}
-    uint16_t m_memSizeAndFlags;   // 08
-    int16_t m_referenceCount;     // 0a
-};
 
 class hkMeshShape : public hkReferencedObject {
 public:
     virtual ~hkMeshShape() {}
 };
 
-class hkStringPtr {
-public:
-    ~hkStringPtr();
-    const char* m_stringAndFlag;
-};
 
 class hkMemoryMeshShape : public hkMeshShape {
 public:

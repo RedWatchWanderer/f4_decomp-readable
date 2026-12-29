@@ -7,6 +7,7 @@
 #include "IAnimationGraphManagerHolder.h"
 #include "BSHandleRefObject.h"
 #include "OBJ_REFR.h"
+#include "shared/HandleManager.h"
 
 class Actor;
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
@@ -38,7 +39,6 @@ enum PACKAGE_OBJECT_TYPE {};
 TESContainer* TESObjectREFR_HasContainer(TESObjectREFR* pRef); // TESObjectREFR::HasContainer
 void TESContainer_ForEachContainerObject_lambda_c4051fff(TESContainer* pContainer, const void* pLambda); // TESContainer::ForEachContainerObject
 
-class TESForm;
 class TESBoundObject : public TESForm
 {
 public:
@@ -85,7 +85,6 @@ template<class RefClass, class HandleClass> class BSPointerHandle : public Handl
 public:
 };
 
-class HandleManager;
 template<class RefClass, class ManagerClass> class BSPointerHandleManagerInterface
 {
 public:

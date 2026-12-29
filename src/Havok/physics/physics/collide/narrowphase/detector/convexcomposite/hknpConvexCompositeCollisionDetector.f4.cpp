@@ -4,21 +4,20 @@
 #include "hkPlanarPrelude.h"
 #include "hkAabb16.h"
 #include "hknpSolverInfo.h"
+#include "shared/hknpCollisionQueryContext.h"
+#include "shared/hknpQueryFilterData.h"
+#include "shared/hknpShapeQueryInfo.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141782e50
 namespace ns_hknpConvexCompositeCollisionDetector_queryAabbWithNmp {
 struct hknpAabbQuery;
-struct hknpCollisionQueryContext;
 struct hknpPointQuery;
-struct hknpQueryFilterData;
 struct hknpRayCastQuery;
 struct hknpShapeCollector;
 struct hknpShapeKeyMask;
-struct hknpShapeQueryInfo;
-class hkcdVertex;
 class hknpCollisionQueryCollector;
 class hknpShapeSignals;
-struct hknpCdBody;
 
 namespace hknpShapeType
 {
@@ -250,7 +249,6 @@ namespace ns_hknpConvexCompositeCollisionDetector_collideWithChildren {
 typedef hkUint32 hknpShapeKey;
 
 class hknpWorld;
-class hknpBodyQuality;
 class hknpMotionProperties;
 class hknpCollisionFilter;
 class hknpWeldingModifier;
@@ -1062,16 +1060,6 @@ public:
     hkPadSpu<hkIntSpaceUtil*> m_intSpaceUtil;         // 40
 };
 
-// hknpManifold.h
-struct hkcdManifold4
-{
-    int m_numPoints;                // 00
-    float m_minimumDistance;        // 04
-    hkVector4 m_normal;             // 10
-    hkVector4 m_weldNormal;         // 20
-    float m_distances[4];           // 30
-    hkVector4 m_positions[4];       // 40
-};
 
 struct hknpManifoldBase : public hkcdManifold4
 {

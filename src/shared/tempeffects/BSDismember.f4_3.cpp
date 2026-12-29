@@ -8,6 +8,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include <Windows.h>
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x1402afa50
 namespace ns_BGSDismembermentManager_DismemberState_dtor {
@@ -34,18 +35,6 @@ public:
 };
 
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 class NiNode : public NiRefObject
 {

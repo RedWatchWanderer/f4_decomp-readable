@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "shared/DispatchObject.h"
+#include "shared/BSFastNavmeshTriHandle.h"
 
 // @f4 0x14251a590
 namespace ns_BSNavmeshSearch_ctor {
@@ -69,10 +70,6 @@ bool BSNavmeshSearch_IsGoalNode(BSNavmeshSearch* object, const char* entry)
 namespace ns_BSNavmeshSearch_GetSearchedTriangles {
 class BSNavmesh;
 class ScrapHeap;
-struct BSFastNavmeshTriHandle {
-    BSNavmesh* mesh;
-    unsigned short triangle;
-};
 // BSTArrayBase::SetAllocSize is not yet declared by the shared header.
 extern "C" bool BSTArrayBase_SetAllocSize(BSTArrayBase*, const BSTArrayBase::IAllocatorFunctor&, unsigned, unsigned, unsigned);
 template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
@@ -445,14 +442,6 @@ uint32_t BSTArray_BSFastNavmeshTriHandle_BSScrapArrayAllocator_AddUninitialized(
 
 // @f4 0x14251b210
 namespace ns_BSTArray_BSFastNavmeshTriHandle_BSScrapArrayAllocator_SetAllocSize {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {

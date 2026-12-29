@@ -3,6 +3,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "shared/FixedString.h"
 
 // @f4 0x141c802f0
 namespace ns_NiPSysFieldModifier_CopyMembers {
@@ -219,10 +220,6 @@ void NiPSysFieldModifier::LocalSaveBinary(NiStream* stream)
 
 // @f4 0x141c805c0
 namespace ns_NiPSysFieldModifier_ctor_char {
-struct FixedString
-{
-    const char* text;
-};
 
 struct SceneObject;
 class NiPSysFieldModifier;

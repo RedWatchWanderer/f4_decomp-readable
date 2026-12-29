@@ -9,6 +9,7 @@
 #include <float.h>
 #include "shared/BSPathingStreamRead.h"
 #include "shared/DispatchObject.h"
+#include "shared/IPathFollowerState.h"
 
 // @f4 0x142568fe0
 namespace ns_PathFollowerStateKeepLastDirection_ctor {
@@ -170,12 +171,6 @@ namespace BSPathingStream {
     };
 }
 
-// A state of a path follower.  src: PC_PDB_2019 IPathFollowerState
-class IPathFollowerState {
-public:
-    virtual ~IPathFollowerState();
-    virtual void LoadGame(BSPathingStreamRead& arStream, const ICheckEndReachedFunctorMapper& arFunctorMapper);
-};
 
 // Keeps moving in the last direction.  src: PC_PDB_2019 PathFollowerStateKeepLastDirection
 class PathFollowerStateKeepLastDirection : public IPathFollowerState {

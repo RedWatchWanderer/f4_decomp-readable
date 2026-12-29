@@ -9,6 +9,11 @@
 #include <intrin.h>
 #include "shared/FixedString.h"
 #include "shared/MovementAgent.h"
+#include "BSPathingLocation.h"
+#include "BSFixedString.h"
+#include "IMovementInterface.h"
+#include "shared/IMovementControllerRegisterInterface.h"
+#include "shared/BSTDerivedCreator.h"
 
 // @f4 0x1425509b0
 namespace ns_MovementHandlerAgentStorePlannerOutput_ctor {
@@ -224,7 +229,6 @@ public:
     float fSpeed;
 };
 
-class BSPathingLocation;
 
 // src: PDB 1.10.155 (virtual slots 0-4, GetEulerAngles and its parameter)
 struct IMovementState
@@ -254,7 +258,6 @@ struct IPipelineStageInterface
     virtual ~IPipelineStageInterface();
 };
 
-class BSFixedString;
 struct MovementHandlerUpdateDataSmallDelta;
 struct MovementHandlerOutputDataSmallDelta;
 
@@ -280,11 +283,6 @@ class MovementHandlerAgent : public MovementAgent, public IMovementHandlerAgent
 {
 };
 
-// src: PDB 1.10.155 (destructor)
-struct IMovementInterface
-{
-    virtual ~IMovementInterface();
-};
 
 // src: PDB 1.10.155 (base)
 class IMovementQueryDesiredDeltas : public IMovementInterface
@@ -299,7 +297,6 @@ struct MovementHandlerUpdateDataSmallDelta
     NiPoint3 Angle;
 };
 
-class IMovementControllerRegisterInterface;
 
 // src: PDB 1.10.155 (bases, members, UpdateSmallDelta's access)
 class MovementHandlerAgentStorePlannerOutput : public MovementHandlerAgent, public IMovementQueryDesiredDeltas
@@ -480,10 +477,8 @@ void Output::MovementHandlerAgentStorePlannerOutput_LoadGame(Stream* stream)
 
 // @f4 0x142550e80
 namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentStorePlannerOutput {
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class MovementAgent;
 class MovementHandlerAgentStorePlannerOutput;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
@@ -551,12 +546,8 @@ AutoRegisterCreator<MovementHandlerAgentStorePlannerOutput, BSTCreateFactoryMana
 
 // @f4 0x142550ed0
 namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentStorePlannerOutput {
-class BSFixedString;
-class MovementAgent;
 class MovementHandlerAgentStorePlannerOutput;
 
-template <class Product, class Base>
-struct BSTDerivedCreator {};
 
 template <class Key, class Product, int Buckets>
 class BSTCreateFactoryManager
@@ -672,7 +663,6 @@ void Object::MovementHandlerAgentStorePlannerOutput_dtor()
 
 // @f4 0x142551080
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementHandlerAgentStorePlannerOutput {
-class MovementAgent;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -712,7 +702,6 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementAgent;
 
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -745,7 +734,6 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementAgent;
 
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -772,7 +760,6 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 
 // @f4 0x142551170
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementHandlerAgentStorePlannerOutput {
-class MovementAgent;
 
 // Interface for factory creators producing objects of type T.
 template <class T>

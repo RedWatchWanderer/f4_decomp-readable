@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "shared/FixedString.h"
 #include "shared/Member28_Object.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141b2cfe0
 namespace ns_ButtonEvent_ctor_BSInputEvent {
@@ -117,10 +118,6 @@ void ButtonEvent_Init(Object* apArg1, int apArg2, int apArg3, int apArg4, float 
 
 // @f4 0x141b2d0e0
 namespace ns_MouseMoveEvent_Init {
-struct FixedString
-{
-    const char* entry;
-};
 
 extern FixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
@@ -602,11 +599,6 @@ void* Queue::BSInputEventQueue_GetQueueHead(uint32_t& arTimeCount) {
 
 // @f4 0x141b2d810
 namespace ns_BSInputEventQueue_PushOntoInputQueue {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 
@@ -663,9 +655,6 @@ void BSInputEventQueue_PushOntoInputQueue(Obj* self, Node* node) {
 
 // @f4 0x141b2d8b0
 namespace ns_BSInputEventQueue_GetCachedEvent_ButtonEvent {
-struct BSReadWriteLock {
-    uint8_t data[8];
-};
 
 extern "C" {
     void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
@@ -747,9 +736,6 @@ InputEvent* BSInputEventQueue::GetCachedEvent(uint32_t eventType, InputEvent* ca
 
 // @f4 0x141b2d9b0
 namespace ns_BSInputEventQueue_GetCachedEvent_CharacterEvent {
-struct BSReadWriteLock {
-    uint8_t data[8];
-};
 
 extern "C" {
     void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
@@ -831,9 +817,6 @@ InputEvent* BSInputEventQueue::GetCachedEvent(uint32_t eventType, InputEvent* ca
 
 // @f4 0x141b2dac0
 namespace ns_BSInputEventQueue_GetCachedEvent_CursorMoveEvent {
-struct BSReadWriteLock {
-    uint8_t data[8];
-};
 
 extern "C" {
     void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
@@ -1109,9 +1092,6 @@ KinectEvent* BSInputEventQueue::BSInputEventQueue_GetCachedEvent_KinectEvent(uin
 
 // @f4 0x141b2ddd0
 namespace ns_BSInputEventQueue_GetCachedEvent_MouseMoveEvent {
-struct BSReadWriteLock {
-    uint8_t data[8];
-};
 
 extern "C" {
     void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
@@ -1193,9 +1173,6 @@ InputEvent* BSInputEventQueue::GetCachedEvent(uint32_t eventType, InputEvent* ca
 
 // @f4 0x141b2ded0
 namespace ns_BSInputEventQueue_GetCachedEvent_ThumbstickEvent {
-struct BSReadWriteLock {
-    uint8_t data[8];
-};
 
 extern "C" {
     void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);

@@ -10,14 +10,10 @@
 #include <xmmintrin.h>
 #include "shared/MethodIGNORE.h"
 #include "shared/MethodINVERT.h"
+#include "shared/hclOperator.h"
 
 // @f4 0x141f88350
 namespace ns_hclObjectSpaceMeshMeshDeformOperator_ctor_hclOperatorType {
-// Havok types (not in shared headers) // src: PDB 1.10.155
-struct hkStringPtr
-{
-    const char *m_string;
-};
 
 // hkStringPtr constructors and assignment
 hkStringPtr *__fastcall hkStringPtr_ctor_char(hkStringPtr *thisPtr, const char *str);
@@ -140,11 +136,6 @@ struct DeformVertex
     uint8_t bytes[64];
 };
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() throw() {}
-};
 
 class hclOperator : public hkBaseObject
 {
@@ -184,13 +175,6 @@ void hclObjectSpaceMeshMeshDeformOperator_dtor(hclObjectSpaceMeshMeshDeformOpera
 
 // @f4 0x141f884f0
 namespace ns_hclObjectSpaceMeshMeshDeformOperator_spuSupported {
-// Havok boolean (non-POD: returned through a hidden pointer).
-struct hkBool
-{
-    hkBool() {}
-    hkBool(bool b) : m_bool(b) {}
-    char m_bool;
-};
 
 struct Item
 {
@@ -294,11 +278,6 @@ class hclBuffer : public hkReferencedObject {
     hkMatrix4f m_worldFromMesh;
 };
 enum hclOperatorType {};
-class hclOperator : public hkReferencedObject {
-  public:
-    hkStringPtr m_name;
-    hkEnum<hclOperatorType, unsigned> m_type;
-};
 
 class hclObjectSpaceDeformer {
   public:
@@ -577,21 +556,7 @@ public:
 	hkUint32 m_currentShadowIndex;
 };
 
-class hclOperator : public hkReferencedObject
-{
-public:
-	const char* m_name;
-	hkUint32 m_operatorID;
-	hkUint32 m_type;
-};
 
-struct MethodIGNORE
-{
-	static __forceinline void scaleNormal(hkVector4f& normal)
-	{
-		normal.normalize<3, HK_ACC_12_BIT, HK_SQRT_SET_ZERO>();
-	}
-};
 
 struct MethodAPPLY
 {
@@ -600,15 +565,6 @@ struct MethodAPPLY
 	}
 };
 
-struct MethodINVERT
-{
-	static __forceinline void scaleNormal(hkVector4f& normal)
-	{
-		hkSimdReal invLengthSquared;
-		invLengthSquared.setReciprocal<HK_ACC_12_BIT, HK_DIV_IGNORE>(normal.lengthSquared<3>());
-		normal.mul(invLengthSquared);
-	}
-};
 
 template <typename METHOD>
 __forceinline void __calculateTriangleTransform(const hkVector4f& v0, const hkVector4f& v1, const hkVector4f& v2, hkMatrix4f& triangleTransform)
@@ -752,11 +708,6 @@ class hclBuffer : public hkReferencedObject {
     hclVectorBuffer m_positions;
     hclTriangleBuffer m_triangles;
 };
-class hclOperator : public hkReferencedObject {
-  public:
-    const char *m_name;
-    unsigned m_type;
-};
 class hclObjectSpaceMeshMeshDeformOperator : public hclOperator {
     unsigned m_inputBufferIdx, m_outputBufferIdx, m_scaleNormalBehaviour;
     hkArray<unsigned short> m_inputTrianglesSubset;
@@ -854,11 +805,6 @@ class hclBuffer : public hkReferencedObject {
   public:
     hclVectorBuffer m_positions;
     hclTriangleBuffer m_triangles;
-};
-class hclOperator : public hkReferencedObject {
-  public:
-    const char *m_name;
-    unsigned m_type;
 };
 class hclObjectSpaceMeshMeshDeformOperator : public hclOperator {
     unsigned m_inputBufferIdx, m_outputBufferIdx, m_scaleNormalBehaviour;

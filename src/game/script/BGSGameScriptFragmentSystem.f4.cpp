@@ -9,6 +9,8 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
 
 // @f4 0x1412d4b40
 namespace ns_GameScript_FragmentSystem_SetQuestFragment {
@@ -2033,7 +2035,6 @@ public:
   BSFixedString(const BSFixedString &);
   const char *text;
 };
-class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) unsigned etMemContextS;
@@ -2094,7 +2095,6 @@ public:
     }
   }
 };
-struct BSTScatterTableDefaultKVStorage {};
 template <class T> struct BSTScatterTableDefaultHashPolicy {};
 template <class K, class V, class Storage> struct BSTScatterTableEntry {
   K key;
@@ -2106,7 +2106,6 @@ template <class K, class V, class Storage> struct BSTScatterTableEntry {
     next = link;
   }
 };
-template <class E> struct BSTScatterTableHeapAllocator {};
 template <class K, class V, class S, class H, class A, unsigned N>
 struct BSTScatterTableTraits {
   typedef BSTScatterTableEntry<K, V, S> Entry;
@@ -4963,10 +4962,7 @@ public:
     }
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 template <class T> struct BSTScatterTableDefaultHashPolicy {};
-template <class T> struct BSTScatterTableHeapAllocator {};
-template <class K, class V, class S> struct BSTScatterTableEntry {};
 template <class K, class V, class S, class H, class A, unsigned int N> struct BSTScatterTableTraits {};
 
 namespace GameScript {
@@ -5107,10 +5103,7 @@ public:
     }
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 template <class T> struct BSTScatterTableDefaultHashPolicy {};
-template <class T> struct BSTScatterTableHeapAllocator {};
-template <class K, class V, class S> struct BSTScatterTableEntry {};
 template <class K, class V, class S, class H, class A, unsigned int N> struct BSTScatterTableTraits {};
 
 namespace GameScript {
@@ -5251,10 +5244,7 @@ public:
     }
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 template <class T> struct BSTScatterTableDefaultHashPolicy {};
-template <class T> struct BSTScatterTableHeapAllocator {};
-template <class K, class V, class S> struct BSTScatterTableEntry {};
 template <class K, class V, class S, class H, class A, unsigned int N> struct BSTScatterTableTraits {};
 
 namespace GameScript {

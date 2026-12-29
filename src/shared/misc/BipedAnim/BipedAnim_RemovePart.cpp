@@ -1,5 +1,9 @@
 #include "f4_common.h"
 #include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "NiExtraData.h"
+#include "shared/TESModel.h"
+#include "shared/ProcessLists.h"
 
 class TESObjectREFR;
 template <>
@@ -20,7 +24,6 @@ public:
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-class HandleManager;
 
 template <class T>
 class NiPointer
@@ -120,7 +123,6 @@ public:
     }
 };
 
-class NiExtraData;
 class NiTimeController;
 class NiNode;
 class BSFadeNode;
@@ -248,7 +250,6 @@ public:
 };
 
 class TESObjectARMA;
-class TESModel;
 class BGSTextureSet;
 
 class ModelReferenceEffect : public NiRefObject
@@ -341,7 +342,6 @@ public:
     void AddFinalizeDismembermentObject(ObjectRefHandle ahRef, NiAVObject* apObject, bool abRetarget, bool abExtra);
 };
 
-class ProcessLists;
 
 class BSTempEffectWeaponBlood
 {

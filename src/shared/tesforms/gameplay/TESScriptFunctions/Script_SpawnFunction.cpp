@@ -5,6 +5,8 @@
 #include "NiPoint3.h"
 #include "NiPoint4.h"
 #include <xmmintrin.h>
+#include "TESForm.h"
+#include "shared/HandleManager.h"
 
 class NiMatrix3
 {
@@ -71,7 +73,6 @@ public:
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
 
-class TESForm;
 class TESObject : public TESForm
 {
 };
@@ -272,7 +273,6 @@ struct HandleEntry
 
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 template<class T, class U> class BSPointerHandleManagerInterface
 {
 public:
@@ -310,7 +310,6 @@ public:
     }
 };
 
-class ScriptLocals;
 class Script : public TESForm
 {
 public:

@@ -3,6 +3,8 @@
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
+#include "NiPointer.h"
 
 namespace BSContainer
 {
@@ -70,34 +72,7 @@ public:
     Handle kHandle;
 };
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 
 class TESContainer;

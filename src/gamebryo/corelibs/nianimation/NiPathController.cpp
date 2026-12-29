@@ -12,6 +12,10 @@
 #include <stddef.h>
 #include "shared/NiBinaryStream.h"
 #include "shared/VirtualObject.h"
+#include "NiPointer.h"
+#include "NiObject.h"
+#include "NiObjectNET.h"
+#include "shared/NiTFlags.h"
 
 // @f4 0x141c402a0
 namespace ns_NiPathController_CreateClone {
@@ -168,12 +172,6 @@ namespace ns_NiPathController_CopyMembers {
 
 class NiCloningProcess;
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long refCount;
-};
 
 class NiObject : public NiRefObject {
 protected:
@@ -207,23 +205,6 @@ public:
     virtual NiObject* CreateClone(NiCloningProcess&);
 };
 
-template<class T> class NiPointer {
-public:
-    operator T*() const { return ptr; }
-    T* operator->() const { return ptr; }
-    void operator=(T* value) {
-        T* old = ptr;
-        if (old != value) {
-            if (value)
-                _InterlockedIncrement(&value->refCount);
-            ptr = value;
-            if (old && _InterlockedDecrement(&old->refCount) == 0)
-                old->DeleteThis();
-        }
-    }
-private:
-    T* ptr;
-};
 
 
 class NiPosData : public NiObject
@@ -834,86 +815,8 @@ public:
     unsigned int FadeNodeDepth;
 };
 
-// src: PDB 1.10.155 (base over the shared NiRefObject, virtual slots 2 to 39 (overload groups in descending slot
-// order), static member, the size, 0x10)
-class NiObject : public NiRefObject
-{
-public:
-    virtual ~NiObject();
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-    virtual NiTriStrips* IsTriStrips();
-    virtual BSTriShape* IsTriShape();
-    virtual BSDynamicTriShape* IsDynamicTriShape();
-    virtual BSSegmentedTriShape* IsSegmentedTriShape();
-    virtual BSSubIndexTriShape* IsSubIndexTriShape();
-    virtual NiGeometry* IsNiGeometry();
-    virtual NiTriBasedGeom* IsNiTriBasedGeom();
-    virtual NiTriShape* IsNiTriShape();
-    virtual NiParticles* IsParticlesGeom();
-    virtual NiParticleSystem* IsParticleSystem();
-    virtual BSLines* IsLinesGeom();
-    virtual NiLight* IsLight();
-    virtual bhkNiCollisionObject* IsBhkNiCollisionObject();
-    virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();
-    virtual bhkRigidBody* IsBhkRigidBody() const;
-    virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();
-    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
-    virtual NiObject* CreateClone(NiCloningProcess&);
-    virtual void LoadBinary(NiStream&);
-    virtual void LinkObject(NiStream&);
-    virtual bool RegisterStreamables(NiStream& stream);
-    virtual void SaveBinary(NiStream&);
-    virtual bool IsEqual(NiObject* pObject);
-    virtual void ProcessClone(NiCloningProcess& kCloning);
-    virtual void PostLinkObject(NiStream&);
-    virtual bool StreamCanSkip();
-    virtual const NiRTTI* GetStreamableRTTI() const;
-    virtual unsigned int GetBlockAllocationSize() const;
-    virtual NiObjectGroup* GetGroup() const;
-    virtual void SetGroup(NiObjectGroup*);
-    virtual NiControllerManager* IsNiControllerManager();
 
-    static const NiRTTI ms_RTTI;
-};
 
-// src: PDB 1.10.155 (the class template, from its instance NiPointer<NiPosData> (the parameter names are ours),
-// members at their offsets, the size, 0x8)
-template <class T0>
-class NiPointer
-{
-public:
-    T0* operator->() const { return m_pObject; }
-    operator T0*() const { return m_pObject; }
-
-    T0* m_pObject;
-};
-
-// src: PDB 1.10.155 (base, the destructor, virtual slots 27 to 39 overrides, members at their offsets, static
-// member, the size, 0x28)
-class NiObjectNET : public NiObject
-{
-public:
-    virtual ~NiObjectNET();
-    virtual void LoadBinary(NiStream&);
-    virtual void LinkObject(NiStream&);
-    virtual bool RegisterStreamables(NiStream& stream);
-    virtual void SaveBinary(NiStream&);
-    virtual bool IsEqual(NiObject* pObject);
-    virtual void ProcessClone(NiCloningProcess& kCloning);
-    virtual void PostLinkObject(NiStream&);
-
-    static const NiRTTI ms_RTTI;
-
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
 
 // src: PDB 1.10.155 (the class template, from its instance NiTFlags<unsigned short, NiTimeController> (the
 // parameter names are ours); the size, 0x2)
@@ -1565,22 +1468,8 @@ public:
     virtual ~NiTimeController_ctor_() throw();
     char data08[0x48 - 0x8];
 };
-class NiObject
-{
-public:
-    virtual ~NiObject() throw();
-    void IncRefCount() throw() { _InterlockedIncrement(&m_uiRefCount); }
-    volatile long m_uiRefCount;
-};
 class NiPosData : public NiObject {};
 class NiFloatData : public NiObject {};
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* pObject = 0) throw() : m_pObject(pObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    T* m_pObject;
-};
 struct NiTFlags_u16
 {
     NiTFlags_u16() throw() : m_uiFlags(0) {}
@@ -1665,12 +1554,6 @@ public:
     T* ptr;
 };
 
-template<class T, class Owner> class NiTFlags
-{
-public:
-    T bits;
-    bool Get(unsigned int shift) const { return ((bits >> shift) & 1) != 0; }
-};
 
 class NiTimeController { unsigned char controllerState[72]; };
 class NiFloatData;
@@ -1804,12 +1687,6 @@ public:
 // src: RTTI (class key)
 class NiPathController;
 
-// Bit flags stored in a T, owned by class Owner.  src: modding community (Buffout 4 PDB)
-template <class T, class Owner>
-class NiTFlags {
-public:
-    T flags;
-};
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
 template <class T>

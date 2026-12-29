@@ -26,6 +26,11 @@
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableEntry.h"
 #include "shared/TableEntry.h"
+#include "shared/FixedString.h"
+#include "shared/StringView.h"
+#include "shared/HeldObject.h"
+#include "shared/OwnedObject.h"
+#include "shared/StringData.h"
 
 // @f4 0x1416e8770
 namespace ns_AnimationFileLookupSingleton_InitSDM {
@@ -191,7 +196,6 @@ HelperObject* AnimationFileLookupSingletonHelper_ctor(HelperObject* self)
 namespace ns_AnimationFileLookupSingletonHelper_ProcessEvent_AnimationDataSetupEvent {
 struct EventSource;
 struct EventListener;
-struct FixedString;
 struct EventRegistry
 {
     // Only the registry address is used here.
@@ -206,11 +210,6 @@ struct EventBinding
         : source(eventSource), listener(eventListener) {}
 };
 
-struct StringView
-{
-    const char* text;
-    uint32_t length;
-};
 
 struct Registration
 {
@@ -991,8 +990,6 @@ void BSTScatterTableBase_KillTable_BSFixedString_BSTArray(Container* container, 
 
 // @f4 0x1416e99b0
 namespace ns_BSTScatterTableBase_KillTable_SubgraphIdentifier_BSTArray_BSContainer {
-struct HeldObject;
-struct OwnedObject;
 
 // One chained hash-table slot.
 struct HashEntry
@@ -1060,13 +1057,8 @@ void BSTScatterTableBase_KillTable_SubgraphIdentifier_BSTArray_BSContainer(HashT
 
 // @f4 0x1416e9a80
 namespace ns_BSTScatterTableBase_KillTable_BSFixedString_BSTArray_BSContainer_HashMapDeleter {
-struct MemoryManager;
-struct StringData;
 struct StringArray;
 
-struct FixedString {
-    StringData* data;
-};
 
 StringArray* BSTArray_BSFixedString_BSTArrayHeapAllocator_scalar_deleting_dtor(StringArray* array, uint32_t destructionFlags);
 void BSFixedString_dtor(FixedString* string);

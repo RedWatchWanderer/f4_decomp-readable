@@ -10,6 +10,7 @@
 #include <emmintrin.h>
 #include <intrin.h>
 #include "hkAabb16.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141910a00
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -63,74 +64,9 @@ namespace ns_hknpCollision2dUtil_computePlanesInA {
 #endif
 
 
-class hkcdVertex : public hkVector4f
-{
-public:
-};
 class hknpShapeSignals;
 class hknpShapeKeyMask;
-struct hknpCollisionDispatchType
-{
-    enum Enum {};
-};
-struct hknpShapeType
-{
-    enum Enum {};
-};
 class hkRefCountedProperties;
-template<class T0> class hkRelArray
-{
-public:
-    inline const T0& operator[](int index) const { return ((const T0*)((const char*)this + m_offset))[index]; }
-    unsigned short m_size;
-    unsigned short m_offset;
-};
-class hknpShape : public hkReferencedObject
-{
-public:
-    enum FlagsEnum {};
-    virtual hknpShapeType::Enum getType() const;
-    virtual int calcSize() const;
-    virtual void calcAabb(hkTransformf const & transform, hkAabb & aabbOut) const;
-    virtual hknpShapeSignals * getMutationSignals();
-    virtual int getNumberOfSupportVertices() const;
-    virtual hkcdVertex const * getSupportVertices(hkcdVertex * vertexBuffer, int bufferSize) const;
-    virtual void getSupportingVertex(hkVector4f const & direction, hkcdVertex * vertexBufferOut) const;
-    virtual void convertVertexIdsToVertices(unsigned char const * ids, int numIds, hkcdVertex * verticesOut) const;
-    virtual int getNumberOfFaces() const;
-    virtual void getFaceInfo(int faceId, hkVector4f & planeOut, int & minAngleOut) const;
-    hkFlags<hknpShape::FlagsEnum,unsigned short> m_flags;
-    unsigned char m_numShapeKeyBits;
-    hkEnum<hknpCollisionDispatchType::Enum,unsigned char> m_dispatchType;
-    float m_convexRadius;
-    unsigned __int64 m_userData;
-    hkRefCountedProperties* m_properties;
-    unsigned char pad_0028[0x8];
-};
-class hknpConvexShape : public hknpShape
-{
-public:
-    hkRelArray<hkcdVertex> m_vertices;
-    unsigned char pad_0034[0xc];
-};
-class hknpConvexPolytopeShape : public hknpConvexShape
-{
-public:
-    struct Face
-    {
-        unsigned short m_firstIndex;
-        unsigned char m_numIndices;
-        unsigned char m_minHalfAngle;
-    };
-    inline void getFaceInfo(int faceId, hkVector4f & planeOut, int & minAngleOut) const
-    {
-        planeOut = m_planes[faceId];
-        minAngleOut = m_faces[faceId].m_minHalfAngle;
-    }
-    hkRelArray<hkVector4f> m_planes;
-    hkRelArray<hknpConvexPolytopeShape::Face> m_faces;
-    hkRelArray<unsigned char> m_indices;
-};
 typedef char sz_shape[sizeof(hknpConvexPolytopeShape) == 80 ? 1 : -1];
 typedef char off_planes[offsetof(hknpConvexPolytopeShape, m_planes) == 64 ? 1 : -1];
 
@@ -166,12 +102,7 @@ void hknpCollision2dUtil_computePlanesInA(int bothShapesAreConvexPolytope, hknpS
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_setupManifoldAndCvxManifoldCache {
 #define HK_DISABLE_MATH_CONSTRUCTORS
-struct hknpCollisionFlags : hkFlags<void, int> {};
 
-struct hknpBody {
-  hkTransformf m_transform;
-  hknpCollisionFlags m_flags;
-};
 
 struct hknpBodyQuality {
   int m_priority;
@@ -431,33 +362,6 @@ namespace ns_hknpCollision2DFastProcessUtil_faceFaceIntersect {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 
-struct hknpManifoldUtilVertices
-{
-    hkVector4f m_normalWs;
-    hkVector4f m_uAxisWs;
-    hkVector4f m_vAxisWs;
-    hkVector4f m_pos0Ws;
-    hkSimdFloat32 m_minDistance;
-    hkVector4f m_distancesB[5];
-    hkVector4fComparison m_isValid[12];
-    float m_distancesABB[48];
-    hk4xVector2f m_verticesB[5];
-    float m_verticesABB_u[48];
-    float m_verticesABB_v[48];
-    int m_debugNumContactPoints;
-
-    __forceinline void get4VerticesAbb(int i, hk4xVector2f& vertsOut) const
-    {
-        vertsOut.m_x.load<4>(&m_verticesABB_u[i]);
-        vertsOut.m_y.load<4>(&m_verticesABB_v[i]);
-    }
-
-    __forceinline void set4VerticesAbb(int i, const hk4xVector2f& verts)
-    {
-        verts.m_x.store<4>(&m_verticesABB_u[i]);
-        verts.m_y.store<4>(&m_verticesABB_v[i]);
-    }
-};
 
 extern const hkVector4f hknpFullManifoldUtil_onePlusEpsilon;   // hknpFullManifoldUtil_onePlusEpsilon
 extern const hkVector4f hknpFullManifoldUtil_minusEpsilon;   // hknpFullManifoldUtil_minusEpsilon
@@ -747,11 +651,6 @@ void computeMinMax4(const hk4xVector2f& verticesA, const hk4xVector2f& vertsB, c
 
 // @f4 0x141913a90
 namespace ns_hkVector4UtilImpl_float_dot4xyz1_1vs4 {
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
 template<typename FT>
 class hkVector4UtilImpl
@@ -1153,28 +1052,8 @@ void hknpFullManifoldUtil::faceFaceIntersect_2D_4(hknpManifoldUtilVertices* __re
 namespace ns_findBestQuad {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-// src: PC_PDB_2019 0x141914f40
-class hkcdVertex : public hkVector4f
-{
-};
 
-// src: PC_PDB_2019 0x141914f40
-struct hknpManifoldCollisionCache
-{
-    std::aligned_storage<80, 16>::type m_manifoldData; // src: opaque base layout
-};
 
-// src: PC_PDB_2019 0x141914f40
-struct hknpConvexConvexManifoldCollisionCache : hknpManifoldCollisionCache
-{
-    hkPackedUnitVector<3> m_normal;
-    unsigned short m_faceIndices;
-    unsigned char m_bestQuad[4];
-    unsigned char m_angularTim;
-    unsigned char m_angularTimPadding;
-    unsigned char m_startPointIndex;
-    unsigned short m_contactCacheLinearTim;
-};
 
 // src: PC_PDB_2019 0x141914f40
 int findBestQuad(unsigned char* __restrict selectedVertices, int numSelectedVertices,
@@ -1316,35 +1195,8 @@ void hknpConvexShapeUtil::getSupportingFace(const hkVector4f* __restrict planeA,
 
 // @f4 0x1419154f0
 namespace ns_hknpCollision2DFastProcessUtil_checkIfBestQuadIsStillValid {
-class hknpModifierSharedData
-{
-public:
-    hkPadSpu<void*> m_lastFrameContactData;   // 0x00
-    hkPadSpu<void*> m_spaceSplitter;   // 0x08
-    hkPadSpu<unsigned int> m_spaceSplitterSize;   // 0x10
-    hkPadSpu<const hknpSolverInfo*> m_solverInfo;   // 0x18
-    hkSimdFloat32 m_collisionTolerance;   // 0x20
-};
 
-struct hknpConvexConvexManifoldCollisionCache
-{
-    hkUint8 m_manifoldCollisionCache[0x50];   // 0x00 hknpManifoldCollisionCache base
-    hkUint16 m_normal[3];   // 0x50
-    hkUint16 m_faceIndices;   // 0x56
-    hkUint8 m_bestQuad[4];   // 0x58
-};
 
-struct hknpManifoldUtilVertices
-{
-    hkVector4f m_normalWs;   // 0x00
-    hkVector4f m_uAxisWs;   // 0x10
-    hkVector4f m_vAxisWs;   // 0x20
-    hkVector4f m_pos0Ws;   // 0x30
-    hkSimdFloat32 m_minDistance;   // 0x40
-    hkVector4f m_distancesB[5];   // 0x50
-    hkVector4fComparison m_isValid[12];   // 0xa0
-    float m_distancesABB[48];   // 0x160
-};
 
 // src: PC_PDB_2019 0x1419154f0 (inlined)
 static __forceinline int vertexIsValid(const hknpManifoldUtilVertices& vertices, int index)
@@ -1462,32 +1314,8 @@ struct hknpManifoldUtilVertices {
   }
 };
 
-struct hknpBody {
-  hkTransformf m_transform;
-  unsigned m_flags, m_collisionFilterInfo;
-  const struct hknpShape *m_shape;
-  hkAabb16 m_aabb;
-  unsigned m_id, m_nextAttachedBodyId, m_motionId, m_broadPhaseId;
-  unsigned short m_materialId;
-  unsigned char m_qualityId, m_timAngle;
-  unsigned short m_maxTimDistance, m_maxContactDistance;
-  unsigned m_indexIntoActiveListOrDeactivatedIslandId;
-  hkHalf m_radiusOfComCenteredBoundingSphere;
-};
 
-struct hknpCdBodyBase {
-  const hknpBody *m_body;
-  const struct hknpBodyQuality *m_quality;
-  const struct hknpMotion *m_motion;
-  const hknpShape *m_rootShape;
-  const struct hknpMaterial *m_material;
-  unsigned m_shapeKey;
-};
 
-struct hknpCdBody : hknpCdBodyBase {
-  const hknpShape *m_leafShape;
-  const hkTransformf *m_transform;
-};
 
 struct hknpCollisionCache {
   unsigned m_bodyA, m_bodyB;
@@ -1645,11 +1473,6 @@ namespace ns_hkVector4UtilImpl_float_setXAtVectorMax {
 
 #define HK_FORCE_INLINE __forceinline
 
-class hkVector4fComparison
-{
-public:
-    __m128 m_mask;
-};
 
 class hkVector4f
 {

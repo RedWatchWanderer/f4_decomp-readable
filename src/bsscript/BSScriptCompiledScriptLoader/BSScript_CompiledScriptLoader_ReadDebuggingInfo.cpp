@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include "BSScript_ICachedErrorMessage.h"
 #include <new>
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 inline BSFixedString::operator const char*() const { return QString(); }
 inline bool operator==(const BSFixedString& lhs, const BSFixedString& rhs) { return lhs.pData == rhs.pData; }
 inline const BSFixedString& BSShaderDataEmptyPath() {
@@ -95,10 +96,6 @@ public:
 };
 template <>
 BSScrapArray<BSFixedString>::~BSScrapArray();
-struct BSTObjectArenaScrapAllocBase {
-    BSTObjectArenaScrapAllocBase();
-    ScrapHeap* pScrapHeap;
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
     void* Allocate(unsigned int size) const;
 };

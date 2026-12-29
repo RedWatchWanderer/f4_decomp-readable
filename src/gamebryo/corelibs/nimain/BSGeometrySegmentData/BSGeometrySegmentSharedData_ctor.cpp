@@ -1,6 +1,6 @@
 #include <float.h>
+#include "MemoryManager.h"
 
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *apInstanceBuffer, unsigned *apuiInitFence) throw();

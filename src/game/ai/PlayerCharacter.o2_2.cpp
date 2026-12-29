@@ -13,6 +13,10 @@
 #include "shared/HashEntry.h"
 #include "shared/RefBase.h"
 #include "shared/TableEntry.h"
+#include "havok_base.h"
+#include "shared/HashTable.h"
+#include "MemoryManager.h"
+#include "shared/NiTMapItem.h"
 
 // @f4 0x140ee02f0
 namespace ns_BSTArray_AddUninitialized_FatmanDeaths {
@@ -2985,47 +2989,6 @@ void BSTArray_DestructItems_NiLight(BSTArray_DestructItems_NiLight_Array* array,
 
 // @f4 0x140ee2760
 namespace ns_BSTArray_DestructItems_hknpBSMouseSpringAction {
-// src: reasoned (Havok hkReferencedObject: the low 16 bits of the word count references, the high 16 bits hold the
-// memory size, 0 for objects that are not reference counted)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void deleteThisReferencedObject();
-
-    void addReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-        }
-    }
-
-    void removeReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((uint16_t)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union {
-        volatile long memSizeAndRefCount;
-        struct {
-            uint16_t refCount;
-            uint16_t memSize;
-        };
-    };
-};
 
 // An hkArray of hkRefPtr<T>: only its data pointer is used here.  src: reasoned
 struct hkRefPtrArray {
@@ -4203,20 +4166,7 @@ BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerVatsEffectTa
 
 // @f4 0x140ee3540
 namespace ns_BSTScatterTableKernel_GetNewEntry_PlayerCharacter_2 {
-struct HashEntry
-{
-    uint32_t key;
-    void* value;
-    HashEntry* next;
-};
 
-struct HashTable
-{
-    uint32_t flags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-};
 
 HashEntry* BSTScatterTableKernel_GetNewEntry_PlayerCharacter_2(HashTable* table, HashEntry* entries)
 {
@@ -5345,7 +5295,6 @@ void BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_MoveItems(BSTArrayBase* 
 
 // @f4 0x140ee4640
 namespace ns_NiTMap_unsigned_int_unsigned_char_NewItem {
-class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -5357,13 +5306,6 @@ extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32
 template <class Key, class Value>
 class NiTMap;
 
-template <class Key, class Value>
-class NiTMapItem {
-public:
-    NiTMapItem* next;
-    Key first;
-    Value second;
-};
 
 // src: RTTI and modding community, map item allocation.
 NiTMapItem<uint32_t, uint8_t>* NiTMap_unsigned_int_unsigned_char_NewItem(NiTMap<uint32_t, uint8_t>*)

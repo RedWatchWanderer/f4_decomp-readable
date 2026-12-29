@@ -16,12 +16,11 @@
 #include <math.h>
 
 #include "NiPointer.h"
+#include "shared/hknpThreadSafetyCheck.h"
+#include "NiAVObject.h"
+#include "shared/hknpQueryFilterData.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
-struct hknpThreadSafetyCheck
-{
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 class hknpBody
 {
@@ -95,7 +94,6 @@ public:
 };
 class MagicItem;
 class BGSExplosion;
-class NiAVObject;
 class NiNode;
 class PlayerCharacter : public Actor
 {
@@ -127,15 +125,6 @@ public:
     uint32_t filter;
 };
 
-struct hknpQueryFilterData
-{
-    hknpQueryFilterData() : m_materialId(0xffff), m_collisionFilterInfo(0), m_userData(0) {}
-
-    unsigned short m_materialId;
-    uint16_t unk02;
-    unsigned int m_collisionFilterInfo;
-    unsigned __int64 m_userData;
-};
 
 struct hknpCollisionFilter;
 
@@ -290,12 +279,6 @@ public:
     NiAVObject* sceneObject;
 };
 
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-    void* heap;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {

@@ -1,5 +1,7 @@
 // Functions of gamebryo/corelibs/nicollision/NiUnionBV in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/NiBoundingVolume.h"
+#include "NiTransform.h"
 
 // @f4 0x141bf1e90
 namespace ns_NiUnionBV_CreateFromStream {
@@ -134,12 +136,6 @@ public:
     virtual ~NiTPrimitiveArray();
 };
 
-class NiBoundingVolume
-{
-public:
-    NiBoundingVolume() {}
-    virtual ~NiBoundingVolume();
-};
 
 // src: RTTI
 class NiUnionBV : public NiBoundingVolume
@@ -242,7 +238,6 @@ public:
         : NiTArray<T, NiTMallocInterface<T> >(maxSize, growBy) {}
 };
 
-class NiTransform;
 
 class NiBoundingVolume
 {

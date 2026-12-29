@@ -5,6 +5,9 @@
 #include <string.h>
 #include <new>
 #include "BSFixedString.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "NiPointer.h"
+#include "BSScaleformExternalTexture.h"
 
 // @f4 0x1422e58f0
 namespace ns_BSScaleformImageLoader_LoadProtocolImage {
@@ -23,18 +26,6 @@ void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 unsigned int GenerateCRC(unsigned int& crc, const char* __restrict str, ForceCaseMode mode, unsigned int seed);
 }
 
-struct BSTScatterTableDefaultKVStorage {
-    template <class E>
-    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
-    template <class E>
-    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
-    template <class E, class K, class V>
-    static void Construct(E& entry, const K& key, const V& value)
-    {
-        entry.first = key;
-        entry.second = value;
-    }
-};
 
 template <class K, class V, class Storage>
 struct BSTScatterTableEntry {
@@ -658,20 +649,7 @@ public:
 
 class NiTexture;
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
-class BSScaleformExternalTexture {
-public:
-    const char* GetTextureName() const;
-
-    NiPointer<NiTexture> spGamebryoTexture;
-    unsigned int uiRenderTarget;
-    BSFixedString TexturePath;
-};
 
 class BSScaleformImageLoader : public Scaleform::GFx::ImageCreator {
 public:

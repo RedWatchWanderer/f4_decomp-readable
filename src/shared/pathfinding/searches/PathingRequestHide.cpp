@@ -9,6 +9,8 @@
 #include "shared/Factory.h"
 #include "shared/FixedString.h"
 #include "shared/PolymorphicObject.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/IBSTCreator.h"
 
 // @f4 0x1407965d0
 namespace ns_PathingRequestHide_ctor {
@@ -329,7 +331,6 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Pat
 
 // @f4 0x140796870
 namespace ns_AutoRegisterFactory_ctor_PathingRequestHide {
-class BSPathingRequest;
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
 class PathingRequestHide;
@@ -487,7 +488,6 @@ void Object::PathingRequestHide_dtor()
 
 // @f4 0x140796a00
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PathingRequestHide {
-class BSPathingRequest;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -632,7 +632,6 @@ extern "C" void* PathingRequestHide_scalar_deleting_dtor(void* self, uint32_t fl
 
 // @f4 0x140796bb0
 namespace ns_BSTDerivedCreator_PathingRequestHide_BSPathingRequest_Create {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -679,12 +678,6 @@ public:
     virtual ~PathingRequestHide();
 };
 
-template<class Base>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator();
-    virtual Base* Create() const = 0;
-};
 
 template<class Derived, class Base>
 class BSTDerivedCreator : public IBSTCreator<Base> {
@@ -712,10 +705,6 @@ namespace ns_BSTDerivedCreator_PathingRequestHide_BSPathingRequest_Destroy {
 
 #ifndef BSPathingRequest_DESTRUCTOR_DECLARED
 #define BSPathingRequest_DESTRUCTOR_DECLARED
-class BSPathingRequest {
-public:
-    virtual ~BSPathingRequest();
-};
 #endif
 
 void BSTDerivedCreator_PathingRequestHide_BSPathingRequest_Destroy(void*, BSPathingRequest* product)

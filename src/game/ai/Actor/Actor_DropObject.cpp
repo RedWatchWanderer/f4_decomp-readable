@@ -1,6 +1,7 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "BSReadWriteLock.h"
 
 class AIProcess;
 class Actor;
@@ -8,7 +9,6 @@ class ActorEquipManager;
 class BGSEquipSlot;
 class BGSInventoryInterface;
 class BGSObjectInstance;
-class BSReadWriteLock;
 class ExtraDataList;
 class HandleManager;
 class NiAVObject;
@@ -244,11 +244,6 @@ inline TESAmmo* GetAmmo(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon)
     return static_cast<TESObjectWEAP*>(arWeapon.pObject)->pAmmo;
 }
 
-class BSReadWriteLock {
-public:
-    void LockForRead() { BSReadWriteLock_LockForRead(this); }
-    void UnlockRead() { BSReadWriteLock_UnlockRead(this); }
-};
 
 class BSAutoReadLock {
 public:

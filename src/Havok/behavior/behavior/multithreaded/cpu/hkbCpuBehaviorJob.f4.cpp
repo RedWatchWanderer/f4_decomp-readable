@@ -1,6 +1,8 @@
 // Functions of Havok/behavior/behavior/multithreaded/cpu/hkbCpuBehaviorJob in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkbGeneratorOutput.h"
+#include "havok_base.h"
 
 // @f4 0x141fafb60
 namespace ns_hkbCpuBehaviorJob_computeChildren {
@@ -130,7 +132,6 @@ public:
     hkbNodePartitionInfo* m_nodePartitionInfo;
 };
 
-class hkbGeneratorOutput;
 
 class hkbBehaviorGraph::GenerateWorkingData
 {
@@ -357,31 +358,7 @@ public:
 // hkContainerHeapAllocator::s_alloc  // src: reasoned (the allocator ~hkArray frees through)
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-// The allocator Havok containers use.  src: modding community (Buffout 4 PDB)
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
-// Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkArray {
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
-
-    ~hkArray()
-    {
-        m_size = 0;
-        if (m_capacityAndFlags >= 0) {
-            hkContainerHeapAllocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(T)));
-        }
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 // An hkArray whose first block comes from the thread's stack allocator.  src: modding community (Buffout 4 PDB)
 template <class T>

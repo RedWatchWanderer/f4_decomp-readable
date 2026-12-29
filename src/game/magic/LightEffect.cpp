@@ -8,6 +8,8 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "NiAVObject.h"
+#include "shared/RefObject.h"
 
 // @f4 0x140c61830
 namespace ns_LightEffect_lambda_3917b636_operator_call {
@@ -453,7 +455,6 @@ void LightEffect_Finish(Object* apThis)
 namespace ns_LightEffect_AttachLight {
 // src: PC_PDB_2019 0x140c61c60
 
-class NiAVObject {};
 class NiLight {};
 class BSLight {};
 class TESObjectREFR {
@@ -474,7 +475,6 @@ public:
 };
 
 struct Owner {};
-struct RefObject {};
 
 void AddWeightedReference(Owner* owner, RefObject* ref);
 
@@ -1236,56 +1236,6 @@ namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
 }
 
-class NiAVObject {
-public:
-    virtual void ReservedSlot0();
-    virtual void ReservedSlot1();
-    virtual void ReservedSlot2();
-    virtual void ReservedSlot3();
-    virtual void ReservedSlot4();
-    virtual void ReservedSlot5();
-    virtual void ReservedSlot6();
-    virtual void ReservedSlot7();
-    virtual void ReservedSlot8();
-    virtual void ReservedSlot9();
-    virtual void ReservedSlot10();
-    virtual void ReservedSlot11();
-    virtual void ReservedSlot12();
-    virtual void ReservedSlot13();
-    virtual void ReservedSlot14();
-    virtual void ReservedSlot15();
-    virtual void ReservedSlot16();
-    virtual void ReservedSlot17();
-    virtual void ReservedSlot18();
-    virtual void ReservedSlot19();
-    virtual void ReservedSlot20();
-    virtual void ReservedSlot21();
-    virtual void ReservedSlot22();
-    virtual void ReservedSlot23();
-    virtual void ReservedSlot24();
-    virtual void ReservedSlot25();
-    virtual void ReservedSlot26();
-    virtual void ReservedSlot27();
-    virtual void ReservedSlot28();
-    virtual void ReservedSlot29();
-    virtual void ReservedSlot30();
-    virtual void ReservedSlot31();
-    virtual void ReservedSlot32();
-    virtual void ReservedSlot33();
-    virtual void ReservedSlot34();
-    virtual void ReservedSlot35();
-    virtual void ReservedSlot36();
-    virtual void ReservedSlot37();
-    virtual void ReservedSlot38();
-    virtual void ReservedSlot39();
-    virtual void ReservedSlot40();
-    virtual void ReservedSlot41();
-    virtual void ReservedSlot42();
-    virtual void ReservedSlot43();
-    virtual void ReservedSlot44();
-    virtual void ReservedSlot45();
-    virtual NiAVObject* GetObjectByName(const BSFixedString& name);
-};
 
 class ReferenceEffect {
 public:

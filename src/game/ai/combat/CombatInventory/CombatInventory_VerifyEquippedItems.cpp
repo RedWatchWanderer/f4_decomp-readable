@@ -2,11 +2,12 @@
 #include "Actor.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "shared/TESObjectWEAP.h"
+#include "shared/HandleManager.h"
 
 class BGSEquipSlot;
 class CombatController;
 class EquipSlotData;
-class TESObjectWEAP;
 
 template <class T>
 class NiPointer
@@ -38,7 +39,6 @@ public:
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface

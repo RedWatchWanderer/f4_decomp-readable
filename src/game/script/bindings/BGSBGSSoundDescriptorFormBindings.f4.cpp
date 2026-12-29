@@ -12,10 +12,13 @@
 #include "shared/ScriptVirtualMachine.h"
 #include "shared/VMRefHandle.h"
 #include "BSFixedString.h"
+#include "NiAVObject.h"
+#include "BSIntrusiveRefCounted.h"
+#include "Actor.h"
+#include "TESForm.h"
 
 // @f4 0x14144d480
 namespace ns_GameScript_mem_Sound_Play {
-class NiAVObject;
 
 class BSFixedString
 {
@@ -558,15 +561,7 @@ ScriptNativeFunction1_A* ScriptNativeFunction1_A::BSScript_NativeFunction1_BGSSo
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundDescriptorForm_TESObjectREFR_0 {
 // src: PC_PDB_2019 0x14144e400
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -582,7 +577,6 @@ public:
     T* p;
 };
 
-class Actor;
 class ActorValueInfo;
 class BGSComponent;
 class BGSEncounterZone;
@@ -596,7 +590,6 @@ class BGSSoundDescriptorForm;
 class IngredientItem;
 class SpellItem;
 class TESFaction;
-class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;

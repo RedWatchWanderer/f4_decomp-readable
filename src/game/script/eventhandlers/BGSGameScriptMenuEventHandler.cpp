@@ -33,6 +33,13 @@
 #include "shared/ScriptArrayCallbackFunction.h"
 #include "shared/StringHandle.h"
 #include "shared/ThreadScrapAllocatorCopy.h"
+#include "shared/FixedLengthMemoryManagementPol.h"
+#include "shared/BSStringT.h"
+#include "shared/ScatterEntry.h"
+#include "BSTEventSink.h"
+#include "BSTSingletonSDM.h"
+#include "BSScrapArray.h"
+#include "shared/ScatterTableEntry.h"
 
 // @f4 0x141336580
 namespace ns_BGSGameScriptMenuEventHandler_lambda_3917b636_operator_call {
@@ -502,32 +509,14 @@ class MenuOpenCloseEvent;
 class LooksMenuEvent;
 class TutorialEvent;
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
 };
 
-template <class T>
-struct BSTSDMTraits
-{
-};
 
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer
-{
-};
 
-template <class T, template <class> class Buffer>
-struct BSTSingletonSDM : public BSTSDMTraits<T>, public Buffer<T>
-{
-};
 
 namespace GameScript
 {
@@ -1347,7 +1336,6 @@ private:
 };
 struct VarAccess { static void cleanup(Variable& v) { v.Cleanup(); } };
 }
-class BSScrapArrayAllocator {};
 template<class T, class A>
 class BSTArray {
 public:
@@ -2068,7 +2056,6 @@ bool BGSGameScriptMenuEventHandler_lambda_7acb2a14_operator_call(uint64_t arg1, 
 
 // @f4 0x141338d10
 namespace ns_BGSGameScriptMenuEventHandler_lambda_d1eaaa89_operator_call {
-struct ScatterTableEntry;
 
 struct ScatterTable {
     uint8_t reserved[0x10];
@@ -2449,9 +2436,6 @@ public:
     const char* data;
 };
 
-class FixedLengthMemoryManagementPol
-{
-};
 
 template <class CharT, uint32_t Size, class Policy>
 class BSStringT
@@ -2542,11 +2526,6 @@ bool BGSGameScriptMenuEventHandler_lambda_ea62e13a_operator_call(unsigned int* a
 
 // @f4 0x141339590
 namespace ns_BSScript_Internal_CreateVarFromValue_BGSMessage {
-// A pooled string handle.
-struct BSFixedString
-{
-    const char* data;                // 0x00
-};
 
 // Returns the handle's text.
 const char* BSFixedString_QString(const BSFixedString* string);
@@ -3422,12 +3401,6 @@ namespace GameScript
 	}
 }
 
-// src: PDB 1.10.155 - the interned string handle held in every scatter-table slot.
-class BSFixedString
-{
-public:
-	const char* pString;   // 00
-};
 
 // src: PDB 1.10.155 - the handler the recorded events belong to.
 class EventHandlerPrefixSource
@@ -3573,12 +3546,6 @@ namespace GameScript
 	}
 }
 
-// src: PDB 1.10.155 - the interned string handle held in every scatter-table slot.
-class BSFixedString
-{
-public:
-	const char* pString;   // 00
-};
 
 // src: PDB 1.10.155 - the handler the recorded events belong to.
 class EventHandlerPrefixSource
@@ -3898,7 +3865,6 @@ struct lambda_641fe83ae00fadf93497ef97a39c3a2f {
 template<class T> class BSTSmartPointerIntrusiveRefCount;
 template<class T, template<class> class Policy> struct BSTSmartPointer { T* ptr; };
 template<class T> class BSTScatterTableDefaultHashPolicy;
-template<class T> class BSTScatterTableHeapAllocator;
 template<class K, class V> class BSTSetKeyValuePolicy;
 template<class K, class V, template<class,class> class Policy>
 struct BSTScatterTableEntry {
@@ -4467,9 +4433,6 @@ void BSScript_ErrorLogger_PostError_lambda_cf9010ab(void* logger, void* lambda, 
 
 // @f4 0x14133c2f0
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_4cddb4c3 {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -4854,20 +4817,8 @@ void BSFixedString_ctor_2(FixedStr* dst, const FixedStr* src);
 void BSTSmartPointer_operator_assign_GameScript_Internal_EventRegistrationObjectList_BGSGameScriptMenuEventHandler(SmartPtr* dst, const SmartPtr* src);
 }
 
-struct ScatterEntry;
 extern "C" void BSTScatterTableKernel_ConstructEntry_EventRegistrationObjectList(ScatterEntry* dst, ScatterEntry* next, const FixedStr* key, const SmartPtr* value);
 
-struct ScatterEntry {
-    FixedStr key;
-    SmartPtr value;
-    ScatterEntry* next;
-
-    __forceinline ScatterEntry(ScatterEntry* nextEntry, const FixedStr& newKey, const SmartPtr& newValue)
-        : value(newValue) {
-        BSFixedString_ctor_2(&key, &newKey);
-        next = nextEntry;
-    }
-};
 
 struct FixedStrWrap {
     void* pData;
@@ -5370,7 +5321,6 @@ void BSTScatterTableDefaultKVStorage_dtor_EventRegistrationObjectList(OwnerHandl
 
 // @f4 0x14133d480
 namespace ns_BSTSmartPointer_dtor_EventRegistrationObjectList {
-struct MemoryManager;
 
 struct RefCounted
 {
@@ -5567,7 +5517,6 @@ ScriptValueHandle& BSTSmartPointer_operator_assign_GameScript_Internal_EventRegi
 // @f4 0x14133d870
 namespace ns_BSTEventSink_LooksMenuEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -5601,7 +5550,6 @@ void* BSTEventSink<LooksMenuEvent>::BSTEventSink_LooksMenuEvent_scalar_deleting_
 // @f4 0x14133d8c0
 namespace ns_BSTEventSink_TutorialEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -6235,21 +6183,7 @@ public:
     BSFixedString& operator=(char const* aText) throw();
 };
 
-class FixedLengthMemoryManagementPol {
-public:
-};
 
-template <class T, int N, class Policy>
-class BSStringT {
-public:
-    T m_buffer[N];
-    T* pString;
-    unsigned short sLen;
-    unsigned short sMaxLen;
-    BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
-    ~BSStringT() {}
-    int SPrintF(const char*, ...);
-};
 
 typedef BSStringT<char, 1024, FixedLengthMemoryManagementPol> Buffer;
 
@@ -6396,10 +6330,6 @@ Result* BSScript_TypeTraits_BGSMessage_QTypeInfo_BGSGameScriptMenuEventHandler(R
 
 // @f4 0x14133e870
 namespace ns_BSTScatterTableBase_Rehash_EventRegistrationObjectList {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
 
 struct ScatterEntry
 {
@@ -6773,12 +6703,6 @@ bool BSTScatterTableBase_RemoveImpl_EventRegistrationObjectList(HashMap* a_map, 
 
 // @f4 0x14133ece0
 namespace ns_BSTScatterTableBase_ReserveImpl_EventRegistrationObjectList {
-struct ScatterEntry
-{
-    void* key;
-    void* value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -6791,7 +6715,6 @@ struct ScatterTable
     ScatterEntry* entries;
 };
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -7131,7 +7054,6 @@ struct ManagedObject
     ObjectDispatch* dispatch;
 };
 
-struct MemoryManager;
 struct ObjectHeap;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;

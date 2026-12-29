@@ -17,6 +17,10 @@
 #include "hkAabb16.h"
 #include "BSTArray_inst.h"
 #include "shared/hkaNpRagdollRaycastInterface.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpMaterialIdDiscriminant.h"
+#include "NiPoint3A.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x1406372c0
 namespace ns_LoadedAreaBound_KillSDM {
@@ -30,40 +34,6 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void deleteThisReferencedObject();   // 0x18
-
-    void removeReference()
-    {
-        if (m_memSizeAndFlags)
-        {
-            long expected;
-            long updated;
-            do
-            {
-                expected = m_refAndSize;
-                updated = (((expected - 1) ^ expected) & 0xffff) ^ expected;
-            } while (_InterlockedCompareExchange(&m_refAndSize, updated, expected) != expected);
-            if ((updated & 0xffff) == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union
-    {
-        volatile long m_refAndSize;
-        struct
-        {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-    };
-};
 
 extern hkReferencedObject* spUnitBoxShapeS;   // spUnitBoxShapeS
 
@@ -154,8 +124,6 @@ class hknpShape : public hkReferencedObject {
 public:
     enum ScaleMode { SCALE_SURFACE, SCALE_VERTICES };
 };
-class hknpConvexShape : public hknpShape {
-};
 class hknpScaledConvexShape : public hknpShape {
 public:
     hknpScaledConvexShape(const hknpConvexShape* childShape, const hkVector4f& scale, ScaleMode mode);
@@ -163,21 +131,7 @@ public:
 };
 
 struct hknpBodyQualityIdDiscriminant;
-struct hknpBodyQualityId : hkHandle<hkUint8, 0xff, hknpBodyQualityIdDiscriminant> {
-    hknpBodyQualityId() {}
-    explicit hknpBodyQualityId(int value) : hkHandle<hkUint8, 0xff, hknpBodyQualityIdDiscriminant>(value) {}
-};
-struct hknpMaterialIdDiscriminant;
-struct hknpMaterialId : hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> {
-    hknpMaterialId() {}
-    explicit hknpMaterialId(int value) : hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant>(value) {}
-};
 struct hknpMotionIdDiscriminant;
-struct hknpMotionId : hkHandle<hkUint32, 0x7fffffff, hknpMotionIdDiscriminant> {
-    hknpMotionId() {}
-    explicit hknpMotionId(int value) : hkHandle<hkUint32, 0x7fffffff, hknpMotionIdDiscriminant>(value) {}
-    static hknpMotionId invalid() { return hknpMotionId(InvalidValue); }
-};
 
 enum hknpBodyFlags { HKNP_BODY_FLAG_BOUND = 0x10 };
 
@@ -231,9 +185,6 @@ public:
     char systemState[0x28];
 };
 
-struct hknpBodyId {
-    hkUint32 m_value;
-};
 
 class bhkNPCollisionObject {
 public:
@@ -416,8 +367,6 @@ void LoadedAreaBound::Create(TESObjectCELL& arCell, const hkAabb& arboundAABB)
 namespace ns_LoadedAreaBound_WarpPhysicsBody {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hknpBodyId
-    : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {};
 struct hknpBody {
   hkTransformf m_transform;
   unsigned m_flags, m_collisionFilterInfo;
@@ -481,7 +430,6 @@ class TESObjectCELL : public TESForm {
 public:
   bool TestFlag(unsigned bit) const { return ((iFormFlags >> bit) & 1) != 0; }
 };
-struct __declspec(align(16)) NiPoint3A : NiPoint3 {};
 #define FOUR_SLOTS(n) virtual void n##A(); virtual void n##B(); virtual void n##C(); virtual void n##D();
 #define SIXTEEN_SLOTS(n) FOUR_SLOTS(n##A) FOUR_SLOTS(n##B) FOUR_SLOTS(n##C) FOUR_SLOTS(n##D)
 class TESObjectREFR : public TESForm {
@@ -570,9 +518,6 @@ namespace DirectX {
     extern const XMVECTORI32 g_XMMask3,g_XMMaskW;
 }
 
-struct hknpBodyId : hkHandle<hkUint32, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {
-    explicit __forceinline hknpBodyId(int id = 0x7fffffff) : hkHandle(id) {}
-};
 
 typedef hkArray<hknpBodyId, hkContainerHeapAllocator> BodyIds;
 
@@ -595,11 +540,7 @@ public:
     }
 };
 
-struct hknpMotionId : hkHandle<hkUint32, 0x7fffffff, struct hknpMotionIdBaseDiscriminant> {
-    explicit __forceinline hknpMotionId(int id = 0x7fffffff) : hkHandle(id) {}
-};
 
-class hknpShape;
 
 class hknpBody {
 public:
@@ -615,14 +556,6 @@ public:
     unsigned char m_remaining[32];
 };
 
-class hknpMotion {
-public:
-    hkVector4f m_centerOfMassAndMassFactor;
-    hkQuaternionf m_orientation;
-    unsigned char m_inverseInertia[8];
-    hknpBodyId m_firstAttachedBodyId;
-    unsigned char m_remaining[84];
-};
 
 class hknpThreadSafetyCheck {
     unsigned char m_state[56];
@@ -1104,41 +1037,10 @@ struct hknpBodyId
     int m_value;
 };
 
-struct hkVector4f
-{
-    float m_x;
-    float m_y;
-    float m_z;
-    float m_w;
-};
 
-struct hkRotationf
-{
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-};
 
-struct hkTransformf
-{
-    hkRotationf m_rotation;
-    hkVector4f m_translation;
-};
 
-struct hknpBody
-{
-    hkTransformf m_transform;
-    unsigned char m_padding40_90[0x90 - 0x40];
-};
 
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-
-    unsigned char m_padding00_40[0x40];
-};
 
 struct hknpReadAccessGuard
 {
@@ -1187,12 +1089,6 @@ hkTransformf const& hknpWorld::getBodyTransform(hknpBodyId bodyId) const
 namespace ns_hknpWorld_isBodyAdded {
 // src: PC_PDB_2019 0x14063ad70  hknpWorld::isBodyAdded (Havok 2014.1, hknpWorld.inl)
 
-struct hknpBodyId
-{
-    hkUint32 m_serialAndIndex;
-    __forceinline int value() const { return (int)m_serialAndIndex; }
-    __forceinline bool isValid() const { return m_serialAndIndex != 0x7fffffff; }
-};
 
 class hknpBody
 {
@@ -1208,13 +1104,6 @@ public:
     hkUint8 m_pad70[0x90 - 0x70];
 };
 
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-    hkUint8 m_state[0x10];
-};
 
 struct hknpReadScope
 {

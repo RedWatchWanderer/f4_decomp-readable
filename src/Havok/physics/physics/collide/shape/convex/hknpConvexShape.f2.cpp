@@ -2,6 +2,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x14164ed40
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -11,16 +12,7 @@ namespace ns_hknpConvexShape_getSupportingFace {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 class hkRefCountedProperties;
-class hkAabb;
 
-// src: havokstuff\2014SDK\hk2014_1_0_r1\Source\Geometry\Internal\Types\hkcdVertex.h (hkcdVertex)
-class hkcdVertex : public hkVector4f
-{
-	public:
-		__forceinline const hkcdVertex& operator=( const hkcdVertex& p ) { assign(p); return *this; }
-		__forceinline void assign( hkVector4fParameter p ) { m_quad = p.m_quad; }
-		__forceinline int getId() const { return getInt16W(); }
-};
 
 // src: havokstuff\2014SDK\hk2014_1_0_r1\Source\Geometry\Internal\Algorithms\Gsk\hkcdGskData.h (hkcdGsk::Cache)
 namespace hkcdGsk
@@ -58,29 +50,6 @@ protected:
     hkUint16 m_offset;
 };
 
-class __declspec(align(16)) hknpShape : public hkReferencedObject
-{
-public:
-    virtual int getType() const;
-    virtual int calcSize() const;
-    virtual void calcAabb(const hkTransformf& transform, hkAabb& aabbOut) const;
-    virtual void* getMutationSignals();
-    virtual int getNumberOfSupportVertices() const;
-    virtual const hkcdVertex* getSupportVertices(hkcdVertex* vertexBuffer, int bufferSize) const;
-    virtual void getSupportingVertex(const hkVector4f& direction, hkcdVertex* svOut) const;
-    virtual void convertVertexIdsToVertices(const hkUint8* ids, int numIds, hkcdVertex* verticesOut) const;
-    virtual int getNumberOfFaces() const;
-    virtual void getFaceInfo(int index, hkVector4f& planeOut, int& minAngleOut) const;
-    virtual int getFaceVertices(int faceIndex, hkVector4f& planeOut, hkcdVertex* vertexBuffer) const;
-    virtual int getSupportingFace(const hkVector4f& direction, const hkVector4f& surfacePoint, const hkcdGsk::Cache* gskCache, bool useB, unsigned int prevFaceId, hkVector4f& planeOut, int& minAngleOut) const;
-
-    unsigned short m_flags;
-    unsigned char m_numShapeKeyBits;
-    unsigned char m_dispatchType;
-    float m_convexRadius;
-    unsigned long long m_userData;
-    hkRefCountedProperties* m_properties;
-};
 
 class __declspec(align(16)) hknpConvexShape : public hknpShape
 {

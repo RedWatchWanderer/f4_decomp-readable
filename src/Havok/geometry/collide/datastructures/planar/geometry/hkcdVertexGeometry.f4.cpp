@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141fdd9d0
 namespace ns_hkcdVertexGeometry_ctor {
@@ -9,62 +10,7 @@ namespace ns_hkcdVertexGeometry_ctor {
 
 class hkcdPlanarEntityDebugger;
 
-// Havok's reference-counted base object. The reference count and the
-// memory-size flags share one 32-bit word at +0x8.
-class hkReferencedObject
-{
-public:
-    hkReferencedObject()
-    {
-        m_referenceCount = 1;
-        m_memSizeAndFlags = 0xffff;
-    }
 
-    virtual ~hkReferencedObject();
-    virtual void getClassType();
-    virtual void calcContentStatistics();
-    virtual void deleteThisReferencedObject();
-
-    void addReference()
-    {
-        if (m_memSizeAndFlags == 0)
-            return;
-
-        long oldValue;
-        long newValue;
-        do
-        {
-            oldValue = m_referenceCountAndFlags;
-            newValue = (long)(((unsigned long)oldValue & 0xffff0000UL) |
-                              (((unsigned long)oldValue + 1) & 0xffffUL));
-        } while (_InterlockedCompareExchange(&m_referenceCountAndFlags, newValue, oldValue) != oldValue);
-    }
-
-    union
-    {
-        long m_referenceCountAndFlags;   // 0x08
-        struct
-        {
-            unsigned short m_referenceCount;
-            unsigned short m_memSizeAndFlags;
-        };
-    };
-};
-
-// A counted pointer to a Havok object; keeping one adds a reference.
-template <typename T>
-class hkRefPtr
-{
-public:
-    hkRefPtr(T* p)
-    {
-        if (p != 0)
-            p->addReference();
-        m_pntr = p;
-    }
-
-    T* m_pntr;
-};
 
 // The plane collection a vertex geometry is built from.
 class hkcdPlanarGeometryPlanesCollection : public hkReferencedObject
@@ -94,20 +40,6 @@ public:
     hkRefPtr<hkcdPlanarEntityDebugger> m_debugger;   // 0x10
 };
 
-// A growable array; the top bit of the capacity word marks storage it does not own.
-template <typename T>
-class hkArray
-{
-public:
-    hkArray()
-        : m_data(0), m_size(0), m_capacityAndFlags((int)0x80000000)
-    {
-    }
-
-    T* m_data;                  // 0x00
-    int m_size;                 // 0x08
-    int m_capacityAndFlags;     // 0x0c
-};
 
 // The polygon collection's base; its constructor is out of line.
 class _hkcdVertexGeometry_VPolygonCollectionBase_ctor
@@ -172,14 +104,6 @@ hkcdVertexGeometry::hkcdVertexGeometry(hkcdPlanarGeometryPlanesCollection* plane
 namespace ns_hkcdVertexGeometry_dtor {
 // src: PC_PDB_2019 0x141fddac0
 
-class hkMemoryAllocator {
-public:
-    virtual void f00();
-    virtual void f08();
-    virtual void f10();
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 extern "C" char hkContainerHeapAllocator_s_alloc[];
 
@@ -189,51 +113,8 @@ struct hkContainerHeapAllocator {
     }
 };
 
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject {
-public:
-    virtual void vfn08();
-    virtual void vfn10();
-    virtual void deleteThis() const;
 
-    union {
-        long m_refCountAndSize;
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-    };
-
-    __forceinline void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long oldVal;
-            long nextVal;
-            do {
-                oldVal = m_refCountAndSize;
-                nextVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xFFFF);
-            } while (_InterlockedCompareExchange(const_cast<long*>(&m_refCountAndSize), nextVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(nextVal) == 0) {
-                deleteThis();
-            }
-        }
-    }
-};
-
-template <class T>
-struct hkRefPtr {
-    T* m_pntr;
-
-    __forceinline ~hkRefPtr() {
-        if (m_pntr) {
-            m_pntr->removeReference();
-        }
-        m_pntr = 0;
-    }
-};
 
 template <class T>
 struct hkPodArray {

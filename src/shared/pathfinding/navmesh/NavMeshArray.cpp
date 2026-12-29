@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "BSReadWriteLock.h"
 
 // @f4 0x14074b4e0
 namespace ns_NavMeshArray_GetNonDeletedNavMeshCount {
@@ -168,11 +169,6 @@ void NavMeshArray_RemoveNavMeshByIndex(void* apArg1, int apArg2)
 
 // @f4 0x14074b700
 namespace ns_NavMeshArray_ClearAllMeshes {
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 class BSNavmesh;
 
@@ -658,14 +654,6 @@ uint32_t ItemArray::BSTArray_ForEach_lambda_6350d609()
 
 // @f4 0x14074bf10
 namespace ns_NavMeshArray_GetNavMeshIndex_uint {
-struct BSReadWriteLock
-{
-    void LockForRead() throw();
-    void UnlockRead() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct BSAutoReadLock
 {

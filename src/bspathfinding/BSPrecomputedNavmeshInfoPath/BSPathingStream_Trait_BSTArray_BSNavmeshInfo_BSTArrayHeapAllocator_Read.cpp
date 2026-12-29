@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <new>
+#include "shared/BSPathingStreamRead.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(size_t aSize)
@@ -21,7 +22,6 @@ inline void operator delete(void* apPtr)
 // src: PDB 1.10.155 (class, member and layout of the stand-in types)
 
 class BSNavmeshInfo;
-class BSPathingStreamRead;
 
 // src: PDB 1.10.155 (class BSTArray over the kit's allocator and base: the constructor, the destructor, operator[] and Clear)
 template <class T, class TAllocator>

@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "shared/EntryManager.h"
 #include "shared/ManagedObject.h"
+#include "shared/Handler.h"
 
 // @f4 0x140d0b160
 namespace ns_MemoryManager_RegisterMemoryManager {
@@ -599,7 +600,6 @@ struct Queue {
     volatile long current;
 };
 
-struct Handler;
 
 void BSResource_EntryDBBase_ReleaseEntry_LipSynchAnimDB(Handler* handler, Node* node, uint32_t bucketIndex);
 

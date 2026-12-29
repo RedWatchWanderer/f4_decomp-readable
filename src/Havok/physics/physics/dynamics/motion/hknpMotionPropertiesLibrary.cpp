@@ -12,6 +12,10 @@
 #include <stdlib.h>
 #include "shared/Vector4.h"
 #include "shared/hkObj.h"
+#include "havok_base.h"
+#include "shared/hknpThreadSafetyCheck.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hkPtrAndInt.h"
 
 // @f4 0x1416e6f40
 namespace ns_hkMath_quadReciprocalSquareRoot_hknpMotionPropertiesLibrary {
@@ -27,14 +31,6 @@ __m128 hkMath_quadReciprocalSquareRoot_hknpMotionPropertiesLibrary(const Vector4
 
 // @f4 0x1416e6f70
 namespace ns_hknpMotionPropertiesLibrary_ctor_int {
-class hkReferencedObject {
-public:
-    hkReferencedObject() throw() : m_referenceCount(1), m_memSizeAndFlags(0xffff) {}
-    virtual ~hkReferencedObject();
-
-    uint16_t m_referenceCount;
-    uint16_t m_memSizeAndFlags;
-};
 
 struct hkSignal {
     hkSignal() throw() : slots(0) {}
@@ -98,11 +94,6 @@ namespace ns_hknpMotionPropertiesLibrary_initialize {
 extern const __m128 hkMath_hkSse_floatThree;
 extern const __m128 hkMath_hkSse_floatHalf;
 
-class hknpThreadSafetyCheck {
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 class hknpWorld {
 public:
@@ -181,9 +172,6 @@ void hknpMotionPropertiesLibrary::initialize(const hknpWorld* world)
 // @f4 0x1416e7140
 namespace ns_hknpMotionPropertiesLibrary_addEntry {
 struct hknpMotionPropertiesIdBaseDiscriminant;
-struct hknpMotionPropertiesId : hkHandle<hkUint16, 65535, hknpMotionPropertiesIdBaseDiscriminant> {
-    explicit hknpMotionPropertiesId(int index) { m_value = static_cast<hkUint16>(index); }
-};
 
 template <class Arg>
 class hkSignal1 {
@@ -333,13 +321,11 @@ namespace ns_hknpMotionPropertiesLibrary_updateEntry {
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
 template<class T0> struct hkSignal1;
-template<class T0, class T1, int V2> class hkPtrAndInt;
 template<class T0, class T1, int V2, class T3> struct hkFreeListArray;
 template<class T0> struct hkFreeListArrayElement;
 struct hkSignal;
 struct hkSlot;
 class hknpMotionProperties;
-struct hknpMotionPropertiesId;
 struct hknpMotionPropertiesIdBaseDiscriminant;
 class hknpMotionPropertiesLibrary;
 class hknpMotionProperties
@@ -393,12 +379,6 @@ struct hkSignal
 };
 template<> struct hkSignal1<hknpMotionPropertiesId> : public hkSignal
 {
-};
-struct hknpMotionPropertiesId : public hkHandle<unsigned short,65535,hknpMotionPropertiesIdBaseDiscriminant>
-{
-	hknpMotionPropertiesId() {}
-	explicit hknpMotionPropertiesId(int value) : hkHandle<unsigned short,65535,hknpMotionPropertiesIdBaseDiscriminant>(value) {}
-	hknpMotionPropertiesId(const hkHandle<unsigned short,65535,hknpMotionPropertiesIdBaseDiscriminant>& handle) : hkHandle<unsigned short,65535,hknpMotionPropertiesIdBaseDiscriminant>(handle) {}
 };
 class hknpMotionPropertiesLibrary : public hkReferencedObject
 {
@@ -898,71 +878,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
 void hknpMotionPropertiesLibrary_operator_delete(void* p, hk_size_t nbytes)

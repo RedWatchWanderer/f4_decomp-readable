@@ -1,5 +1,6 @@
 #include <stddef.h>
 #include <stdint.h>
+#include "shared/RefCountedObject.h"
 
 // The block move from the C runtime; declared here so it binds to this image.
 extern "C" void* memmove(void* dst, const void* src, size_t count);
@@ -15,11 +16,6 @@ inline void operator delete(void*, void*) throw()
 {
 }
 
-// A reference counted object whose count sits after its header.  src: reasoned name
-struct RefCountedObject {
-    unsigned char unknown00[8];
-    long refCount;  // +0x08
-};
 
 // A pointer that adds a reference when copied.  src: reasoned name
 struct RefPointer {

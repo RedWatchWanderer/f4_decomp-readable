@@ -1,5 +1,8 @@
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiRefObject.h"
+#include "MemoryManager.h"
+#include "NiPointer.h"
 
 // src: PC_PDB_2019 0x141c197d0
 // NiControllerSequence::InterpArrayItem's vector deleting destructor: walk the
@@ -7,30 +10,7 @@
 // the block through the memory manager.
 
 
-class NiRefObject
-{
-public:
-    virtual void Unk00();
-    virtual void DeleteThis();
 
-    volatile long m_uiRefCount;         // +0x08
-
-    void DecRefCount()
-    {
-        long remaining = _InterlockedDecrement(&m_uiRefCount);
-        if (remaining == 0)
-            DeleteThis();
-    }
-};
-
-class MemoryManager
-{
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-
-public:
-    void Deallocate(void* apBlock, bool abFreeMemory);
-};
 
 // A derived helper reaches the protected static function without changing MemoryManager itself.
 class MemoryManagerAccess : public MemoryManager
@@ -53,17 +33,6 @@ inline void operator delete(void* apBlock) throw()
     ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(apBlock, false);
 }
 
-template <class T> class NiPointer
-{
-public:
-    T* m_pObject;
-
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-};
 
 namespace NiControllerSequence {
 

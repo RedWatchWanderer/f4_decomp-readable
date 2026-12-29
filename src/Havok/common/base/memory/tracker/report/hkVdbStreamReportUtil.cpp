@@ -148,7 +148,6 @@ struct hkResult
     hkResultEnum m_enum;
 };
 
-struct hkContainerHeapAllocator;
 
 template<typename KEY>
 struct hkMapOperations

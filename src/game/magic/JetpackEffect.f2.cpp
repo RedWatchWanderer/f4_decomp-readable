@@ -5,6 +5,8 @@
 #include "BSTEventSink.h"
 #include "NiPoint3.h"
 #include <math.h>
+#include "NiPoint3A.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x140c60970
 namespace ns_JetpackEffect_HandleEvent {
@@ -401,7 +403,6 @@ public:
     virtual void ModBaseActorValue(const ActorValueInfo&, float);
     virtual void ModActorValue(unsigned, const ActorValueInfo&, float);
 };
-class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
 class bhkCharacterController {
 public:
     void SetVelocityModifier(const NiPoint3A&, float);
@@ -423,7 +424,6 @@ public:
     ActorValueInfo* actorValues[48];
     ActorValueInfo* pPOWER_ARMOR_BATTERY;
 };
-template<class T> class BSTSingletonImplicit { public: static T& QInstance(); };
 namespace PowerArmor {
     bool QActorInPowerArmor(const Actor&);
     ActorValueInfo* GetBatteryDamageRateValue();

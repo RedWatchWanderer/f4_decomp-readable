@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "TESForm.h"
 #include <typeinfo>
+#include "MemoryManager.h"
 
 // @f4 0x140049d80
 namespace ns_BGSForcedLocRefType_ctor {
@@ -122,7 +123,6 @@ void* TESForm_DefaultFormIDResolver_BGSLocationRefType_operator_call(void* a, ui
 
 // @f4 0x140049f50
 namespace ns_BGSForcedLocRefType_scalar_deleting_dtor {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 

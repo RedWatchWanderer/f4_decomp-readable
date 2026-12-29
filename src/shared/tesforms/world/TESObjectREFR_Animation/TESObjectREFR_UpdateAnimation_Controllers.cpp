@@ -3,8 +3,10 @@
 #include "NiRefObject.h"
 #include "OBJ_REFR.h"
 #include "TESForm.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "NiObjectNET.h"
 
-class NiAVObject;
 class TESObjectCELL;
 
 namespace BSStringPool
@@ -17,41 +19,10 @@ class TESBoundObject : public TESForm
 {
 };
 
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiTimeController;
 
-// src: PC_PDB_2019 (NiObjectNET: the name and the controller list)
-class NiObjectNET : public NiRefObject
-{
-public:
-    BSFixedString m_kName;                          // 0x10
-    NiPointer<NiTimeController> m_spControllers;    // 0x18
-};
 
-// src: PC_PDB_2019 (NiAVObject, a NiObjectNET)
-class NiAVObject : public NiObjectNET
-{
-};
 
 // src: PC_PDB_2019 (NiTimeController); the flag mask and accessors are Gamebryo's
 class NiTimeController : public NiRefObject

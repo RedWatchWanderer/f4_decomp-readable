@@ -24,6 +24,8 @@
 #endif
 #include <DirectXMath.h>
 #include <xmmintrin.h>
+#include "shared/HandleManager.h"
+#include "BSTEventSource.h"
 
 // A row of a matrix.
 // src: PDB 1.10.155 (NiPoint4, its members, constructor, Set and operator=)
@@ -224,7 +226,6 @@ public:
 };
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 // The object of a handle, or null when the handle is empty or its entry is in use by another object.
 // src: PDB 1.10.155 (BSPointerHandleManagerInterface::GetSmartPointer)
 template <class T, class Manager>
@@ -274,7 +275,6 @@ struct hknpCharacterState
     enum hknpCharacterStateType { };
 };
 class BSTransformDeltaEvent;
-template <class T> class BSTEventSource;
 
 // src: PDB 1.10.155 (CharacterData)
 struct CharacterData

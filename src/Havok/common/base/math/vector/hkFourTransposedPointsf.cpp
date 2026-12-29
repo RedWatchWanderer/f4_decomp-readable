@@ -151,40 +151,9 @@ void hkFourTransposedPointsf_copyVertexData(const hkVector4f* src, int numVerts,
 
 // @f4 0x1418028e0
 namespace ns_hkArrayBase_hkFourTransposedPointsf_expandBy {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
 
-    hkResultEnum m_enum;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqElem, int sizeElem);
-
-    // Copies tcopy into n elements (the POD path assigns).
-    template<typename T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            t[i] = tcopy;
-        }
-    }
-};
 
 template<typename T>
 class hkArrayBase
@@ -236,7 +205,6 @@ template hkFourTransposedPointsf* hkArrayBase<hkFourTransposedPointsf>::_expandB
 
 // @f4 0x141802950
 namespace ns_hkArrayBase_hkFourTransposedPointsf_reserve {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -338,18 +306,7 @@ void hkFourTransposedPointsf_setTransformedInversePos_2(void* object, Actor* act
 
 // @f4 0x141802b80
 namespace ns_hkArray_hkFourTransposedPointsf_hkContainerHeapAllocator_expandBy {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 class hkMemoryAllocator
 {

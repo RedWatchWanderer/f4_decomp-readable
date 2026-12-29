@@ -8,6 +8,8 @@
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
+#include "shared/HandleManager.h"
+#include "shared/HandleRefObject.h"
 
 // @f4 0x140ca6be0
 namespace ns_ActorUtils_GetSynchronizedAnimationPartner {
@@ -19,14 +21,7 @@ template <class T, class U>
 class BSPointerHandle { public: BSPointerHandle() {} BSPointerHandle(const BSPointerHandle& o) : m_Handle(o.m_Handle) {} U m_Handle; };
 
 class TESObjectREFR;
-class HandleManager;
 
-struct HandleRefObject
-{
-    virtual void Unknown00();
-    virtual void DeleteThis();
-    volatile long refCount;
-};
 
 class TESObjectREFR
 {

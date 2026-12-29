@@ -13,6 +13,8 @@
 #include "shared/ScriptVirtualMachine.h"
 #include "shared/VMRefHandle.h"
 #include "shared/VarType.h"
+#include "Actor.h"
+#include "TESForm.h"
 
 // @f4 0x1413b37e0
 namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSBGSRefCollectionAliasBindings {
@@ -180,35 +182,7 @@ struct ScriptStateScope
 
 ScriptTypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(void* a_objectType, bool a_isArray);
 
-// Smart pointer to an object type, released by hand.
-struct ScriptObjectTypePtr
-{
-	ScriptObjectTypeInfo* m_object;
 
-	ScriptObjectTypePtr() : m_object(0) {}
-	~ScriptObjectTypePtr()
-	{
-		ScriptObjectTypeInfo* object = m_object;
-		if (object && _InterlockedDecrement(&object->m_refCount) == 0) {
-			delete object;
-		}
-	}
-};
-
-// The script virtual machine: looks up the object type bound to a form type.
-struct ScriptVirtualMachine
-{
-	virtual void FUN_Unknown00();
-	virtual void FUN_Unknown08();
-	virtual void FUN_Unknown10();
-	virtual void FUN_Unknown18();
-	virtual void FUN_Unknown20();
-	virtual void FUN_Unknown28();
-	virtual void FUN_Unknown30();
-	virtual void FUN_Unknown38();
-	virtual void FUN_Unknown40();
-	virtual bool GetScriptObjectType(unsigned int a_formType, ScriptObjectTypePtr& a_type);
-};
 
 extern const void* BSScript_NativeFunction1_BGSRefCollectionAlias_int_TESObjectREFR_vftable;
 
@@ -687,11 +661,6 @@ template bool NativeFunction1<BGSRefCollectionAlias, int, TESObjectREFR*>::StubH
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSRefCollectionAlias_0_BGSBGSRefCollectionAliasBindings {
 // src: PC_PDB_2019 0x1413b41e0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 
 template <class T>
@@ -708,7 +677,6 @@ public:
     T* p;
 };
 
-class Actor;
 class ActorValueInfo;
 class BGSComponent;
 class BGSEncounterZone;
@@ -722,7 +690,6 @@ class BGSSoundDescriptorForm;
 class BGSRefCollectionAlias;
 class SpellItem;
 class TESFaction;
-class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;

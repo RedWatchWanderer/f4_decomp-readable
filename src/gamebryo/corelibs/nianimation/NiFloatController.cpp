@@ -5,6 +5,7 @@
 #include <new>
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "NiRefObject.h"
 
 // @f4 0x141c566a0
 namespace ns_NiFloatController_CopyMembers {
@@ -315,24 +316,6 @@ bool NiFloatController_IsEqual(const NiFloatController* controller, const NiFloa
 
 // @f4 0x141c56880
 namespace ns_NiFloatController_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer

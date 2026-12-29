@@ -5,6 +5,8 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "NiPoint3.h"
+#include "shared/NiBinaryStream.h"
+#include "NiObject.h"
 
 // @f4 0x141c3e0b0
 namespace ns_NiLookAtInterpolator_CopyMembers {
@@ -241,23 +243,6 @@ public:
     unsigned char unknown008[0x8];
 };
 
-// Gamebryo's binary stream (layout after CommonLibF4 NiBinaryStream.h).
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual size_t DoWrite(const void* buffer, size_t bytes);   // src: CommonLibF4 NiBinaryStream.h, slot 06
-
-    // Writes the bytes and advances the stream's position by what was written.
-    void Write(const void* buffer, size_t bytes) { absoluteCurrentPos += DoWrite(buffer, bytes); }
-
-    size_t absoluteCurrentPos;   // src: CommonLibF4 NiBinaryStream.h
-};
 
 // Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
@@ -461,24 +446,6 @@ namespace ns_NiLookAtInterpolator_IsEqual {
 // slots all have to agree.
 
 
-// Base class of every game object: a vtable pointer and the reference count.
-// The engine's object base declares thirty virtual functions ahead of IsEqual,
-// so IsEqual sits in slot 31 (vtable offset 0xf8).
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void vBase01(); virtual void vBase02(); virtual void vBase03(); virtual void vBase04(); virtual void vBase05();
-    virtual void vBase06(); virtual void vBase07(); virtual void vBase08(); virtual void vBase09(); virtual void vBase10();
-    virtual void vBase11(); virtual void vBase12(); virtual void vBase13(); virtual void vBase14(); virtual void vBase15();
-    virtual void vBase16(); virtual void vBase17(); virtual void vBase18(); virtual void vBase19(); virtual void vBase20();
-    virtual void vBase21(); virtual void vBase22(); virtual void vBase23(); virtual void vBase24(); virtual void vBase25();
-    virtual void vBase26(); virtual void vBase27(); virtual void vBase28(); virtual void vBase29(); virtual void vBase30();
-    virtual bool IsEqual(NiObject* pkObject);
-
-    uint32_t m_uiRefCount;      // 0x08
-    uint32_t m_uiUnknown;       // 0x0c
-};
 
 // Base class of the interpolators: a plain NiObject with animation state.
 class NiInterpolator : public NiObject
@@ -587,53 +554,6 @@ class bhkNPCollisionObject;
 class NiCloningProcess;
 class NiStream;
 
-// Gamebryo's base object: its virtual slots 00-1F after CommonLibF4 NiObject.h and NiRefObject.h.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-    virtual NiTriStrips* IsTriStrips();
-    virtual BSTriShape* IsTriShape();
-    virtual BSDynamicTriShape* IsDynamicTriShape();
-    virtual BSSegmentedTriShape* IsSegmentedTriShape();
-    virtual BSSubIndexTriShape* IsSubIndexTriShape();
-    virtual NiGeometry* IsNiGeometry();
-    virtual NiTriBasedGeom* IsNiTriBasedGeom();
-    virtual NiTriShape* IsNiTriShape();
-    virtual NiParticles* IsParticlesGeom();
-    virtual NiParticleSystem* IsParticleSystem();
-    virtual BSLines* IsLinesGeom();
-    virtual NiLight* IsLight();
-    virtual bhkNiCollisionObject* IsBhkNiCollisionObject();
-    virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();
-    virtual bhkRigidBody* IsBhkRigidBody() const;
-    virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();
-    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
-    virtual NiObject* CreateClone(NiCloningProcess& cloneData);
-    virtual void LoadBinary(NiStream& stream);
-    virtual void LinkObject(NiStream& stream);
-    virtual bool RegisterStreamables(NiStream& stream);
-    virtual void SaveBinary(NiStream& stream);
-    virtual bool IsEqual(NiObject* object);
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-
-    unsigned char unknown008[0x8];
-};
 
 // src: RTTI (NiInterpolator)
 class NiInterpolator : public NiObject
@@ -848,53 +768,6 @@ class NiStream;
 class NiObjectGroup;
 class NiControllerManager;
 
-// Gamebryo's base object: its virtual slots 00-27 after CommonLibF4 NiObject.h and NiRefObject.h.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-    virtual NiTriStrips* IsTriStrips();
-    virtual BSTriShape* IsTriShape();
-    virtual BSDynamicTriShape* IsDynamicTriShape();
-    virtual BSSegmentedTriShape* IsSegmentedTriShape();
-    virtual BSSubIndexTriShape* IsSubIndexTriShape();
-    virtual NiGeometry* IsNiGeometry();
-    virtual NiTriBasedGeom* IsNiTriBasedGeom();
-    virtual NiTriShape* IsNiTriShape();
-    virtual NiParticles* IsParticlesGeom();
-    virtual NiParticleSystem* IsParticleSystem();
-    virtual BSLines* IsLinesGeom();
-    virtual NiLight* IsLight();
-    virtual bhkNiCollisionObject* IsBhkNiCollisionObject();
-    virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();
-    virtual bhkRigidBody* IsBhkRigidBody() const;
-    virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();
-    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
-    virtual NiObject* CreateClone(NiCloningProcess& cloneData);
-    virtual void LoadBinary(NiStream& stream);
-    virtual void LinkObject(NiStream& stream);
-    virtual bool RegisterStreamables(NiStream& stream);
-    virtual void SaveBinary(NiStream& stream);
-    virtual bool IsEqual(NiObject* object);
-    virtual void ProcessClone(NiCloningProcess& cloning);
-    virtual void PostLinkObject(NiStream& stream);
-    virtual bool StreamCanSkip();
-    virtual const NiRTTI* GetStreamableRTTI() const;
-    virtual uint32_t GetBlockAllocationSize() const;
-    virtual NiObjectGroup* GetGroup() const;
-    virtual void SetGroup(NiObjectGroup* group);
-    virtual NiControllerManager* IsNiControllerManager();
-
-    uint32_t refCount;   // 008
-};
 
 // src: RTTI (NiInterpolator); slots after NiObject's by their vtable offset
 class NiInterpolator : public NiObject

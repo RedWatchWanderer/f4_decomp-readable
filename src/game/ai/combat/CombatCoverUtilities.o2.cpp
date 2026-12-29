@@ -25,6 +25,15 @@
 #include "shared/KeyObject.h"
 #include "shared/Point3.h"
 #include "shared/RefCounted.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "NiPointer.h"
+#include "shared/CombatPathingGoalPolicy.h"
+#include "shared/BSPathingLockData.h"
+#include "shared/BSPathingActorAttributes.h"
+#include "Actor.h"
+#include "shared/BSPathingSolution.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/CombatObjectBase.h"
 
 // @f4 0x14101f4e0
 namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
@@ -555,10 +564,6 @@ struct CombatPathRequestData {
     char data[0x1e0];
 };
 
-// the search policy base subobject.  src: reasoned (named by the type string below)
-struct CombatPathingSearchPolicy {
-    uint32_t unk00;
-};
 
 struct CombatPathRequest : CombatPathRequestData, CombatPathingSearchPolicy {
 };
@@ -704,30 +709,8 @@ void Array::BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_InitialReserve
 namespace ns_CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyFindCover {
 // A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
 class BGSLoadGameBuffer;
-class BGSSaveGameBuffer;
 
 
-// A counted reference.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* object)
-    {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            m_pObject = object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public NiRefObject {
@@ -749,11 +732,6 @@ class CombatCoverSearch : public CombatObject {
 
 class CombatPathingRequest;
 
-// The head of every pathing goal policy.  src: PC_PDB_2019 CombatPathingGoalPolicy
-class CombatPathingGoalPolicy {
-public:
-    CombatNavmeshSearch* pSearch;
-};
 
 // Goal policy: find cover.  src: PC_PDB_2019 CombatPathingGoalPolicyFindCover
 class CombatPathingGoalPolicyFindCover : public CombatPathingGoalPolicy {
@@ -836,7 +814,6 @@ public:
 
 
 
-class BSPathingLockData;
 class BSPathingAvoidNodeArray;
 class IMovementParameters;
 
@@ -883,15 +860,6 @@ struct BSPathingRestrictions {
     BSPathingSearchAreaRestrictions AreaRestrictions;
 };
 
-// The actor a path is for.  src: PC_PDB_2019 BSPathingActorAttributes
-struct BSPathingActorAttributes {
-    float fRadius;
-    float fHeight;
-    float fFloatHeight;
-    BSTSmartPointer<BSPathingLockData> spLockData;
-    uint32_t uiData;
-    uint8_t ucTraversalFlags;
-};
 
 // A BSTSmallArray<unsigned int, 1>.  src: PC_PDB_2019 BSTSmallArray layout
 struct Unknown_SmallArray {
@@ -937,9 +905,6 @@ public:
 };
 
 class BGSLoadGameBuffer;
-class BGSSaveGameBuffer;
-class Actor;
-class BSPathingSolution;
 class CombatPathingSearchArea;
 
 // A handle to an actor.  src: PC_PDB_2019 BSPointerHandle
@@ -957,27 +922,6 @@ public:
 };
 
 
-// A counted reference.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* object)
-    {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            m_pObject = object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public NiRefObject {
@@ -1011,11 +955,6 @@ public:
     BSTSmartPointer<BSPathingSolution> spUpdatingPath;
 };
 
-// The head of every pathing goal policy.  src: PC_PDB_2019 CombatPathingGoalPolicy
-class CombatPathingGoalPolicy {
-public:
-    CombatNavmeshSearch* pSearch;
-};
 
 // Goal policy: find cover.  src: PC_PDB_2019 CombatPathingGoalPolicyFindCover
 class CombatPathingGoalPolicyFindCover : public CombatPathingGoalPolicy {
@@ -3256,11 +3195,6 @@ public:
     uint8_t unk00[0x20];
 };
 
-template <class BasePolicy>
-class CombatPathingSearchPolicyTunnel {
-public:
-    uint8_t unk00[0x20];
-};
 
 template <class GoalPolicy, class SearchPolicy>
 class CombatNavmeshSearchT : public CombatNavmeshSearch, public GoalPolicy, public SearchPolicy {
@@ -4738,8 +4672,6 @@ void atexit_CombatCurrentCoverLocationKey() { CombatBlackboardMemberBase_dtor(&C
 
 // @f4 0x142bea0e0
 namespace ns_atexit_autoRegisterCombatPathingRequestFindCover {
-class BSPathingRequest;
-class CombatObjectBase;
 
 // Creates objects of one kind for a factory.
 template <class T>
@@ -4770,7 +4702,6 @@ void atexit_autoRegisterCombatPathingRequestFindCover()
 
 // @f4 0x142bea120
 namespace ns_atexit_registerCombatCoverLocation {
-class CombatObjectBase;
 
 // Creates objects of one kind for a factory.
 template <class T>

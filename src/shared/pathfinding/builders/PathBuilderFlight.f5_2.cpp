@@ -7,6 +7,9 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include <new>
+#include "NiPointer.h"
+#include "SEX.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x14079fe60
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -65,16 +68,8 @@ public:
     __forceinline ~BSScrapArray() {}
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 enum DEFAULT_OBJECT {};
-enum SEX {};
 
 struct Vec3 {
     Vec3() {}
@@ -85,7 +80,6 @@ struct Vec3 {
 };
 
 class TESRace;
-class IKeywordFormBase;
 struct EVENT_COLLECT_FILTER;
 
 class TESObjectREFR : public TESForm {

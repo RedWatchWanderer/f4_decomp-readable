@@ -6,6 +6,8 @@
 #include "Setting.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/DynamicMemoryManagementPol.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
 
 // @f4 0x142111000
 namespace ns_BSScaleformManager_ProcessEvent {
@@ -15,16 +17,7 @@ enum BSEventNotifyControl {
     BSEventNotify_Stop = 1
 };
 
-template <class T>
-class BSTEventSource;
 
-// Event sink interface.  src: RTTI
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const T& arEvent, BSTEventSource<T>* source) = 0;
-};
 
 // Sent once the Scaleform renderer exists.  src: PC_PDB_2019 (SFRendererInitializedEvent)
 struct SFRendererInitializedEvent;

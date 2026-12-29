@@ -22,21 +22,6 @@ inline void UnlockSpinLock(BSSpinLock* lock) {
     }
 }
 
-// Holds a spin lock for a scope.  src: modding community (BSAutoLock)
-struct BSAutoLock {
-    explicit BSAutoLock(BSSpinLock* lock) : lock(lock) {
-        if (lock) {
-            BSSpinLock_Lock(lock, 0);
-        }
-    }
-    ~BSAutoLock() {
-        if (lock) {
-            UnlockSpinLock(lock);
-        }
-    }
-
-    BSSpinLock* lock;
-};
 
 struct LockGuard {
     __forceinline explicit LockGuard(BSSpinLock* lock) : lock(lock) {

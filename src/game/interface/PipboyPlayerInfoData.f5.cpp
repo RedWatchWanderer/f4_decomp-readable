@@ -5,6 +5,7 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "TESForm.h"
 
 // @f4 0x140c3c870
 namespace ns_PipboyPlayerInfoData_UpdateCarryWeightData {
@@ -287,7 +288,6 @@ public:
     BSTHashMap<BSFixedString, PipboyValue*, BSTDefaultScatterTable> MemberMap;
 };
 
-class TESForm;
 class TBO_InstanceData
 {
 public:

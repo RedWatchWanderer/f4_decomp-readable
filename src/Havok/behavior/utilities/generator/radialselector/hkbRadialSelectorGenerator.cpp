@@ -12,6 +12,8 @@
 #include "shared/ThreadData.h"
 #include "shared/hkFixedArray.h"
 #include "shared/hkObj.h"
+#include "hkbGeneratorOutput.h"
+#include "shared/hkbEvent.h"
 
 // @f4 0x141f53110
 namespace ns_hkbRadialSelectorGenerator_ctor {
@@ -192,25 +194,11 @@ void hkbRadialSelectorGenerator::getChildren(
 // @f4 0x141f53900
 namespace ns_hkbRadialSelectorGenerator_isValid {
 extern const char str_One_of_the_generator_pairs_does_not_have[];   // error string for a null generator
-class hkStringPtr {
-public:
-    hkStringPtr& operator=(const char* s);
-    const char* m_stringAndFlag;
-};
 class hkbCharacter;
 class hkbGenerator {
 public:
     virtual ~hkbGenerator();
     virtual bool isValid(const hkbCharacter* character, hkStringPtr& errorString) const;
-};
-template <class T>
-class hkArrayBase {
-public:
-    int getSize() const { return m_size; }
-    const T& operator[](int i) const { return m_data[i]; }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 class hkbRadialSelectorGenerator : public hkbGenerator {
 public:
@@ -279,7 +267,6 @@ void hkbRadialSelectorGenerator_cloneNode(uint64_t argument1)
 // @f4 0x141f539c0
 namespace ns_hkbRadialSelectorGenerator_generate {
 class hkaSkeleton;
-class hkbGeneratorOutput;
 
 class hkbCharacterSetup { public: char pad[0x20]; hkaSkeleton* m_animationSkeleton; };
 class hkbCharacter { public: char pad[0x78]; hkbCharacterSetup* m_setup; };
@@ -356,12 +343,6 @@ class hkbNode;
 class hkbGenerator;
 class hkbEventPayload;
 
-class hkbEvent {
-public:
-  int m_id;
-  hkbEventPayload *m_payload;
-  hkbNode *m_sender;
-};
 
 template <typename T>
 class hkQueue {
@@ -626,10 +607,6 @@ namespace ns_hkbRadialSelectorGenerator_ctor_hkFinishLoadedObjectFlag {
 extern char hkbGenerator_vftable[];
 extern char hkbRadialSelectorGenerator_vftable[];
 
-struct hkFinishLoadedObjectFlag
-{
-    int m_finishing;
-};
 
 struct hkbNode
 {
@@ -720,13 +697,6 @@ hkLocalBuffer<hkbGeneratorSyncInfo*>::hkLocalBuffer(int capacity, const char*)
 namespace ns_hkArray_dtor_hkbRadialSelectorGenerator {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141f54160)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -949,7 +919,6 @@ void hkArrayBase_hkbRadialSelectorGenerator_GeneratorPair_clearAndDeallocate(Buf
 
 // @f4 0x141f544f0
 namespace ns_hkArrayBase_hkbRadialSelectorGenerator_GeneratorPair_reserve {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -1022,32 +991,12 @@ template struct hkArray<Elem>;
 
 // @f4 0x141f54610
 namespace ns_hkArrayBase_hkbRadialSelectorGenerator_GeneratorPair_copyFromArray {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int32_t numBytes) = 0;
-    virtual void blockFree(void* p, int32_t numBytes) = 0;
-    virtual void* bufAlloc(int32_t& reqNumBytesInOut) = 0;
-    virtual void bufFree(void* p, int32_t numBytes) = 0;
-};
 
-struct hkResult {
-    int32_t m_enum;
-    hkResult() {}
-};
 
 struct hkArrayUtil {
     static hkResult __cdecl _reserve(hkMemoryAllocator& a, void* array, int32_t reqElem, int32_t sizeElem);
 };
 
-class hkStringPtr {
-public:
-    const char* m_stringAndFlag;
-    hkStringPtr();
-    hkStringPtr(const hkStringPtr& other);
-    ~hkStringPtr();
-    hkStringPtr& operator=(const hkStringPtr& other);
-};
 
 namespace hkTrait {
 template <bool B>

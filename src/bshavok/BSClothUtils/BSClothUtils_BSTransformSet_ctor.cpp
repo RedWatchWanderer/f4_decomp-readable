@@ -24,6 +24,7 @@
 #include <new>
 #include <DirectXMath.h>
 #include "NiPointer.h"
+#include "shared/BSTAtomicValue.h"
 
 // src: PC_PDB_2019 0x141dab860 (function name, parameters and recorded locals)
 // src: PDB 1.10.155 (class, struct, member, method, enumeration and layout of the stand-in types)
@@ -315,13 +316,6 @@ class hclOperator;
 class hclAction;
 class hclBuffer;
 
-// src: PC_PDB_2019 BSTAtomicValue<unsigned int> (the member, the size, 0x4)
-template <class T>
-class BSTAtomicValue
-{
-public:
-    T Value;   // 0x0
-};
 
 // src: PC_PDB_2019 NiTFlags<unsigned __int64,NiAVObject> (the member, the size, 0x8)
 template <class T, class Owner>

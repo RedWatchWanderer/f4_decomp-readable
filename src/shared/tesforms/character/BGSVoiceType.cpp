@@ -265,7 +265,6 @@ void* BGSVoiceType_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1405a1770
 namespace ns_ConcreteFormFactory_BGSVoiceType_101_Create {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);

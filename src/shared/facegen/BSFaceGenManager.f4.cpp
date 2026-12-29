@@ -22,6 +22,15 @@
 #include "TESObjectREFR.h"
 #include "shared/BSTArrayConstIterator.h"
 #include "shared/NiColor.h"
+#include "BSNonReentrantSpinLock.h"
+#include "NiPointer.h"
+#include "NiObjectNET.h"
+#include "SEX.h"
+#include "shared/BSTAtomicValue.h"
+#include "shared/IOTask.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "shared/QueuedFile.h"
 
 // @f4 0x1406788d0
 namespace ns_BSFaceGenManager_GetFaceGenModel {
@@ -71,10 +80,6 @@ public:
     T* pPtr;
 };
 
-class BSNonReentrantSpinLock
-{
-    long uiUnknown00; // meaning unknown
-};
 
 class BSFaceGenModelMeshData;
 class BSFaceGenModel;
@@ -139,8 +144,6 @@ void BSFaceGenManager::GetFaceGenModel(const char* apNIFFilename, const char* ap
 
 // @f4 0x140678e40
 namespace ns_BSFaceGenManager_RefreshMeshFromBaseMorphExtraData {
-class BSFixedString;
-class NiPoint3;
 class BSDynamicTriShape;
 class ScrapHeap
 {
@@ -267,54 +270,6 @@ void BSFaceGenManager::RefreshMeshFromBaseMorphExtraData(BSTriShape* shape)
 namespace ns_BSFaceGenManager_OverrideHeadPartTextures {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    // src: PC_PDB_2019 0x140106ae0
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(const NiPointer& arOther)
-    {
-        T* pOld = m_pObject;
-        if (pOld != arOther.m_pObject)
-        {
-            T* pNew = arOther.m_pObject; // Q14: Keep the source pointer load on the assignment path.
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 class NiTexture : public NiObject
 {
@@ -325,13 +280,6 @@ public:
 class NiTimeController;
 class NiExtraDataContainer;
 
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
 
 class NiProperty : public NiObjectNET {};
 class NiShadeProperty : public NiProperty {};
@@ -746,7 +694,6 @@ extern const BSTSmartPointer<BSTextureDB::QueuedHandles> &
 BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_operator_arrow(BSAutoQueuedResourceCollection<BSTextureDB::QueuedHandles> *);
 extern void BSTextureDB_QueuedHandles_AddRequest_char(BSTextureDB::QueuedHandles *, const char *, bool,
                           bool, unsigned, bool, bool, bool);
-enum SEX { SEX_MALE, SEX_FEMALE };
 extern SEX TESActorBase_GetSex(const TESActorBase *);
 extern const BSTSmartPointer<BSFaceGenDB::TRI::QueuedHandles> &
 BSAutoQueuedResourceCollection_operator_arrow_BSFaceGenDB(BSAutoQueuedResourceCollection<BSFaceGenDB::TRI::QueuedHandles> *);
@@ -849,18 +796,7 @@ class NiExtraDataContainer; class AIProcess; class QueuedFile; class BSFaceGenPe
 namespace BSStringPool { class Entry; }
 struct BSTSmartPointerIntrusiveRefCount {};
 template<class T,class Policy> class BSTSmartPointer { public: T *pObject; };
-template<class T> class BSTAtomicValue { public: T value; };
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        unsigned int count = static_cast<unsigned int>(_InterlockedExchangeAdd(
-            reinterpret_cast<long *>(&m_uiRefCount),-1)) - 1;
-        if (!(count & 0x3ff)) DeleteThis();
-    }
-};
 // src: PC_PDB_2019 NiPointer<T>, 8B; this function only default constructs borrowed output wrappers.
 template<class T> class NiPointer
 {
@@ -918,18 +854,6 @@ public:
 // src: PC_PDB_2019 IOTask/QueuedFile. Attach only uses the derived fields beyond this prefix.
 enum BS_TASK_STATE : int {};
 enum MEM_CONTEXT : int {};
-class IOTask
-{
-public:
-    virtual ~IOTask();
-    void DecRefCount();
-    unsigned __int64 iKey;
-    IOTask *pLeft,*pRight,**ppRoot;
-    unsigned __int64 uiParentAndBlack;
-    volatile int iRefCount;
-    BS_TASK_STATE eState;
-    const bool bPausable;
-};
 class QueuedChildren;
 class QueuedFile : public IOTask
 {
@@ -940,14 +864,6 @@ public:
     volatile unsigned int uiState;
 };
 
-// src: PC_PDB_2019 scene graph prefixes. Unused transform ranges retain their observed extent.
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer *pExtra;
-};
 class NiUpdateData
 {
 public:
@@ -1232,7 +1148,6 @@ public:
 class AIProcess { public: void ClearAll3DUpdateFlags(); };
 // src: PC_PDB_2019 resource entry/queue/handle layouts. Stream smart-pointer representation only is used.
 namespace BSModelDB { struct DBTraits; }
-class BSNonReentrantSpinLock { public: unsigned int uiLock; };
 namespace BSResource
 {
     class Stream;
@@ -1508,10 +1423,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -1524,9 +1435,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -1585,31 +1493,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 class TESNPC;
 class BSFaceGenNiNode;
 
-// A task of the IO manager.  src: PC_PDB_2019 IOTask (layout)
-class IOTask {
-public:
-    virtual ~IOTask();
 
-    uint64_t iKey;
-    IOTask* pLeft;
-    IOTask* pRight;
-    IOTask** ppRoot;
-    uint64_t uiParentAndBlack;
-    int32_t iRefCount;
-    uint32_t eState;
-    bool bPausable;
-};
-
-// A file queued for loading.  src: PC_PDB_2019 QueuedFile (layout)
-class QueuedFile : public IOTask {
-public:
-    virtual void PostProcess();
-
-    uint32_t eContext;
-    QueuedFile* spParent;
-    void* pChildren;
-    uint32_t uiState;
-};
 
 // A model resource handle.  src: PC_PDB_2019 BSResource::RHandleType (one pointer)
 struct Unknown_ModelHandle {
@@ -1743,13 +1627,6 @@ public:
 	volatile long m_uiRefCount;
 };
 
-class TESForm
-{
-public:
-	virtual ~TESForm();
-
-	unsigned char pad08[0x20 - 8];
-};
 
 class TESNPC : public TESForm
 {
@@ -1796,7 +1673,6 @@ public:
 	HANDLE Handle;
 };
 
-class HandleManager;
 
 template <class T, class MANAGER>
 class BSPointerHandleManagerInterface
@@ -2017,19 +1893,6 @@ template bool BSTArray<TESNPC*, BSTArrayHeapAllocator>::AppendTo<TESNPC*, BSTArr
 namespace ns_BSFaceGenUtils_FaceGenData_dtor {
 class NiTexture;
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (NiTexture)
 class NiTexture : public NiRefObject
@@ -2138,11 +2001,6 @@ namespace BSFaceGenUtils
 namespace ns_BSTArray_Clear_BSFaceGenDB {
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class R> class BSTSmartPointer { public: T* pObject; };
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BSFaceGenDB { namespace TRI { struct DBTraits {}; class TriData; } }
 
@@ -2249,11 +2107,6 @@ void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<48> >::Clear(bool abDeallocat
 // @f4 0x14067de70
 namespace ns_BSTArray_DestructItems_BSFaceGenDB {
 namespace BSFaceGenDB { namespace TRI { struct DBTraits; }}
-class BSFixedString {
-    const char* data;
-public:
-    ~BSFixedString();
-};
 
 namespace BSResource {
     struct EntryBase;

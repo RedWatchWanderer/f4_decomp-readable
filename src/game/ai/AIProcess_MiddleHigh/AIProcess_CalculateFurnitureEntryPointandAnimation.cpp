@@ -12,6 +12,7 @@
 #include "BSReadWriteLock.h"
 #include <math.h>
 #include <float.h>
+#include "SEX.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
 
@@ -153,7 +154,6 @@ extern bool TESObjectREFR_IsPerch(const TESObjectREFR* self);
 extern ActorHandle* TESObjectREFR_GetMarkerUser(const TESObjectREFR* self, ActorHandle* result, unsigned index, bool ignoreReservations);
 extern void AIProcess_LoadFurnitureSubGraph(AIProcess* self, const Actor& actor, TESObjectREFR& furniture, bool resetPlayed);
 extern void AIProcess_CalculateAndStoreWalkingFurnitureEntryInfo(AIProcess* self, float leftTime, float rightTime);
-enum SEX : int;
 extern SEX Actor_GetAnimationSex(const Actor* self);
 extern bool InteractionUtils_GetAllAvailableEntryPoints(TESObjectREFR& arInteractingObject, const TESRace& arInteractingRace,
                           SEX aInteractingSex, bool abForPlayer, bool abCollideWithPlayer,

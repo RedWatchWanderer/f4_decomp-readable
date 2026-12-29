@@ -1,6 +1,8 @@
 // Functions of game/interface/companionapp/commands/FastTravelCommand in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1409f8790
 namespace ns_FastTravelCommand_DoExecute {
@@ -14,7 +16,6 @@ inline MemoryManager &GetMemoryManager() {
   return *(MemoryManager *)&MemoryManager_Instance_cbuffer;
 }
 
-class DynamicMemoryManagementPol;
 
 template <class T, int N, class Policy> class BSStringT {
 public:
@@ -43,7 +44,6 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
 
-class TESObjectREFR;
 
 extern "C" BSUntypedPointerHandle<21, 5> BSUntypedPointerHandle_21_5_hNull;
 

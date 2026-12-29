@@ -6,6 +6,7 @@
 #include <math.h>
 #include "shared/NavmeshSearchEdgeLengthFilter.h"
 #include "shared/NavmeshSearchLedgeFilter.h"
+#include "shared/INavmeshSearchFilterSet.h"
 
 // @f4 0x14078c250
 namespace ns_NavMeshSearchMaxCost_BuildNodePath {
@@ -136,10 +137,6 @@ struct NavmeshSearchAvoidNodeFilter {
   }
 };
 class BSPathingRequest;
-class INavmeshSearchFilterSet {
-public:
-  virtual ~INavmeshSearchFilterSet();
-};
 class BSNavmeshSearchFilters : public INavmeshSearchFilterSet {
 public:
   BSNavmeshSearchFilters(

@@ -2,6 +2,9 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
+#include "havok_base.h"
+#include "shared/hkbVariableBindingSet.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
 
 // @f4 0x1418dfa00
 namespace ns_hkaDefaultAnimationControl_update {
@@ -112,43 +115,11 @@ typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    mutable hkUint32 m_memSizeAndRefCount;
-};
 
-class hkStringPtr
-{
-public:
-    const char* m_stringAndFlag;
-};
 
-class hkBool
-{
-public:
-    char m_bool;
-};
 
-template<typename ENUM, typename STORAGE>
-class hkEnum
-{
-public:
-    STORAGE m_storage;
-};
 
-template<typename BITS, typename STORAGE>
-class hkFlags
-{
-public:
-    STORAGE m_storage;
-};
 
 template<typename T>
 class hkRefPtr
@@ -157,21 +128,8 @@ public:
     T* m_pntr;
 };
 
-struct hkContainerHeapAllocator;
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    T& operator[](int i) const { return m_data[i]; }
 
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-class hkbVariableBindingSet;
 class hkbNodeInfo;
 class hkbGeneratorSyncInfo;
 class hkbEventPayload;
@@ -204,14 +162,6 @@ public:
     hkbNodeInfo* m_nodeInfo;
 };
 
-class hkbGeneratorPartitionInfo
-{
-public:
-    hkUint32 m_boneMask[8];
-    hkUint32 m_partitionMask[1];
-    hkInt16 m_numBones;
-    hkInt16 m_numMaxPartitions;
-};
 
 class hkbGenerator : public hkbNode
 {
@@ -227,11 +177,6 @@ class hkaDefaultAnimationControlMapperData;
 class hkaAnimationBinding;
 class hkaAnimationControlListener;
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
 namespace hkMath
 {

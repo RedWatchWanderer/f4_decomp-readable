@@ -449,12 +449,6 @@ void hkbGetHandleOnBoneModifier_cloneNode(uint64_t argument1)
 
 // @f4 0x141ede090
 namespace ns_hkbGetHandleOnBoneModifier_operator_new {
-class hkMemoryAllocator
-{
-public:
-	virtual void Unk00();
-	virtual void* blockAlloc(int32_t a_numBytes);
-};
 
 struct hkMemoryRouter
 {

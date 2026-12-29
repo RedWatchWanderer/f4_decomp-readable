@@ -1,9 +1,9 @@
 // Functions of shared/nvflex/Debris in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 // @f4 0x14025ea30
 namespace ns_NVFlex_GetDebris {
-struct BSFixedString {};
 
 namespace NVFlex
 {

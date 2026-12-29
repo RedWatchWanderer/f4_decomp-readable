@@ -12,6 +12,9 @@
 #include "shared/FixedString.h"
 #include "shared/IFormFactory.h"
 #include "shared/ManagedObject.h"
+#include "BSTArray_inst.h"
+#include "MemoryManager.h"
+#include "shared/BGSLocalizedString.h"
 
 // @f4 0x1402d25a0
 namespace ns_BGSInstanceNamingRules_lambda_3917b636_operator_call {
@@ -779,13 +782,6 @@ public:
     uint8_t aucUnk08[0x18];   // 0x08
 };
 
-// The engine's dynamic array: the allocator's block comes first, the element count after it.
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T* GetData() { return static_cast<T*>(Allocator::data); }
-};
 
 class LocalBGSInstanceNamingRules;
 
@@ -1573,11 +1569,6 @@ namespace ns_BGSInstanceNamingRules_lambda_eec7ad35_operator_call {
 // id, number, localized text, list entry, kind name, value) into a scratch
 // buffer and sends it to the output stream, then a line break.
 
-class MemoryManager
-{
-public:
-    void* Allocate(uint64_t size, uint32_t alignment, bool aligned);
-};
 
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1891,23 +1882,8 @@ struct BSFixedStringCS
     const char* pString;
 };
 
-// BGSLocalizedString  // src: PDB 1.10.155
-struct BGSLocalizedString
-{
-    BSFixedStringCS StringData;
-};
 
-// BaseFormComponent  // src: PDB 1.10.155
-struct BaseFormComponent
-{
-    void* __vftable;
-};
 
-// IKeywordFormBase  // src: PDB 1.10.155
-struct IKeywordFormBase
-{
-    void* __vftable;
-};
 
 // BGSKeywordForm : BaseFormComponent, IKeywordFormBase  // src: PDB 1.10.155
 struct BGSKeywordForm : BaseFormComponent, IKeywordFormBase

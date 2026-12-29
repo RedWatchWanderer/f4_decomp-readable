@@ -6,6 +6,8 @@
 #include <stdlib.h>
 #include <type_traits>
 #include "BSTArray.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/BSStringT.h"
 
 // @f4 0x1425c3f60
 namespace ns_BSPlatform_BSCreationClubManager_ctor {
@@ -39,15 +41,6 @@ class BSTArray : public BSTArrayAllocatorPart<Allocator>, public BSTArrayBasePar
 };
 
 // src: PC_PDB_2019 (BSStringT<char,-1,DynamicMemoryManagementPol>, reduced)
-class DynamicMemoryManagementPol;
-template <class T, int N, class Policy>
-class BSStringT
-{
-public:
-    T* pString;          // 00
-    uint16_t usLen;      // 08
-    uint16_t usMaxLen;   // 0a
-};
 
 namespace BSPlatform
 {

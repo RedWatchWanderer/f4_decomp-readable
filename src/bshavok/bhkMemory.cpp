@@ -161,12 +161,6 @@ void bhkThreadMemoryRouter::Init()
 namespace ns_bhkThreadMemoryRouter_Quit {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-struct hkResult
-{
-	hkResult() {}
-
-	int m_enum;
-};
 
 namespace hkBaseSystem
 {
@@ -233,35 +227,7 @@ public:
 	uint64_t unk1B0;
 };
 
-class hkMemoryRouter
-{
-public:
-	uint64_t unk00;
-	uint64_t unk08;
-	uint64_t unk10;
-	uint64_t unk18;
-	uint64_t unk20;
-	uint64_t unk28;
-	uint64_t unk30;
-	uint64_t unk38;
-	uint64_t unk40;
-	uint64_t unk48;
-	uint64_t unk50;
-	uint64_t unk58;
-	uint64_t unk60;
-	uint64_t unk68;
-	uint64_t unk70;
-	uint64_t unk78;
-};
 
-template <class Bits, class Storage>
-class hkFlags
-{
-public:
-	hkFlags(Bits aValue) : m_storage(static_cast<Storage>(aValue)) {}
-
-	Storage m_storage;
-};
 
 class hkMemorySystem
 {
@@ -769,15 +735,7 @@ void bhkMemorySystem::threadInit(Target* obj, void* unused, Opts o)
 
 // @f4 0x141dd6af0
 namespace ns_bhkMemorySystem_threadQuit {
-class hkMemoryAllocator;
 
-class hkLifoAllocator
-{
-public:
-    void quit(hkMemoryAllocator* allocators[]);
-
-    void* unk00[10];
-};
 
 class hkMemoryRouter
 {

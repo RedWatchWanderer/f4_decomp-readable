@@ -32,6 +32,11 @@
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "AIProcess.h"
+#include "ActorPackage.h"
+#include "shared/BGSLocalizedString.h"
+#include "NiPointer.h"
+#include "shared/NiTFlags.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
@@ -57,7 +62,6 @@ namespace PerkValueEvents {
     struct PerkEntryUpdatedEvent;
     struct PerkValueChangedEvent;
 }
-class AIProcess;
 struct ActorCPMEvent;
 class ActorMagicCaster;
 class ActorMover;
@@ -93,55 +97,8 @@ struct SpecialRefData;
 struct UniqueNPCData;
 template<class T0, class T1> struct BSTTuple;
 
-// src: PC_PDB_2019 ActorPackage (0x30)
-class ActorPackage {
-public:
-    BSSpinLock PackageLock;   // 0x0
-    TESPackage* pPackage;   // 0x8
-    ActorPackageData* pData;   // 0x10
-    BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > hTarget;   // 0x18
-    int iCurrentProcedureIndex;   // 0x1c
-    float fPackageStartTime;   // 0x20
-    unsigned int iModifiedPackageFlag;   // 0x24
-    unsigned short iModifiedInterruptFlag;   // 0x28
-    unsigned char ucActorPackageFlags;   // 0x2a
-    unsigned char ucPreferredSpeed;   // 0x2b
-};
 
 
-// src: PC_PDB_2019 AIProcess (fields up to the last one used)
-class AIProcess {
-public:
-    MiddleLowProcessData* pMiddleLow;   // 0x0
-    MiddleHighProcessData* pMiddleHigh;   // 0x8
-    HighProcessData* pHigh;   // 0x10
-    ActorPackage CurrentPackage;   // 0x18
-    float fHourLastProcessed;   // 0x48
-    float fTimeAdjustmentsMade;   // 0x4c
-    unsigned int iDateLastProcessed;   // 0x50
-    CachedValues* pCachedValues;   // 0x58
-    int iNumberItemsActivate;   // 0x60
-    BSSimpleList<ObjectstoAcquire *> ObjectList;   // 0x68
-    BSSimpleList<TESObjectREFR *> GenericLocationsList;   // 0x78
-    ObjectstoAcquire* pAcquireObject;   // 0x88
-    ObjectstoAcquire* pSavedAcquireObject;   // 0x90
-    float fEssentialDownTimer;   // 0x98
-    float fDeathTime;   // 0x9c
-    float fTrackedDamage;   // 0xa0
-    TESBoundObject* pItemBeingUsed;   // 0xa8
-    AITimer fCombatDelayTimer;   // 0xb0
-    BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > hFollowTarget;   // 0xb8
-    BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > hTarget;   // 0xbc
-    BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > hGenericLocation;   // 0xc0
-    BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > hGenericSecondLocation;   // 0xc4
-    BGSListForm* pTargetFormList;   // 0xc8
-    unsigned int CurrentSpeakingTopicID;   // 0xd0
-    BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > hPatrolLocation;   // 0xd4
-    BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > hIdleTarget;   // 0xd8
-    short sFormListNumb;   // 0xdc
-    unsigned char ucLowProcessFlags;   // 0xde
-    unsigned char ucProcessLevel;   // 0xdf
-};
 
 // src: PC_PDB_2019 BSFixedStringCS (0x8)
 class BSFixedStringCS {
@@ -149,11 +106,6 @@ public:
     BSStringPool::Entry* pData;   // 0x0
 };
 
-// src: PC_PDB_2019 BGSLocalizedString (0x8)
-class BGSLocalizedString {
-public:
-    BSFixedStringCS StringData;   // 0x0
-};
 
 // src: PC_PDB_2019 TESFullName (0x10)
 class TESFullName : public BaseFormComponent {
@@ -168,12 +120,6 @@ public:
     unsigned int uiNumKeywords;   // 0x18
 };
 
-// src: PC_PDB_2019 NiPointer<T> (0x8)
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;   // 0x0
-};
 
 // src: PC_PDB_2019 BGSLocation (fields up to the last one used)
 class BGSLocation : public TESForm, public TESFullName, public BGSKeywordForm {
@@ -243,12 +189,6 @@ public:
     bool bPredestroyed;   // 0x10b
 };
 
-// src: PC_PDB_2019 NiTFlags<unsigned int,Actor> (0x4)
-template <class T, class Owner>
-class NiTFlags {
-public:
-    T Flags;   // 0x0
-};
 
 // game/ai/actor.h:552 (flag-only copy of Actor.h, fields up to the last one used)
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState, public BSTEventSink<BSMovementDataChangedEvent>, public BSTEventSink<BSTransformDeltaEvent>, public BSTEventSink<BSSubGraphActivationUpdate>, public BSTEventSink<bhkCharacterMoveFinishEvent>, public BSTEventSink<bhkNonSupportContactEvent>, public BSTEventSink<bhkCharacterStateChangeEvent>, public IPostAnimationChannelUpdateFunctor, public BSTEventSource<MovementMessageUpdateRequestImmediate>, public BSTEventSource<PerkValueEvents::PerkValueChangedEvent>, public BSTEventSource<PerkValueEvents::PerkEntryUpdatedEvent>, public BSTEventSource<ActorCPMEvent>

@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
+#include "hknpCollisionTypes.h"
 
 // @f4 0x14176bab0
 namespace ns_hknpCompositeCollisionDetector_moveAndConsumeChildCachesZeroJacobianPointers {
@@ -128,40 +129,17 @@ extern "C" void hknpCompositeCollisionDetector_moveAndConsumeChildCachesZeroJaco
 namespace ns_hknpCompositeCollisionDetector_destructAndKillJacobian {
 // Havok types (not in shared headers, flagged Q5)
 
-struct hknpCollisionCacheDestructReason {
-    enum Enum {};
-};
 
-struct hknpCollisionCache {
-    unsigned int m_bodyA;
-    unsigned int m_bodyB;
-    unsigned char m_type;
-    unsigned char m_sizeDiv16;
-    unsigned char m_scratch;
-    unsigned short m_linearTim;
-    unsigned short m_qualityFlagsOrTriggerFlags;
-};
 
 struct hknpCollisionCacheStream {};
 
-struct hknpCdBodyBase {
-    void *m_body;
-    void *m_quality;
-    void *m_motion;
-    void *m_rootShape;
-    void *m_material;
-    unsigned int m_shapeKey;
-    char pad_2c[4];
-};
 
-struct hknpModifierManager {};
 
 struct hknpSimulationThreadContext {
     char pad_0[0x30];
     hknpModifierManager *m_modifierManager;
 };
 
-struct hknpModifierSharedData {};
 
 struct hknpCollisionDetector {
     virtual ~hknpCollisionDetector() {}
@@ -246,8 +224,6 @@ void hknpCompositeCollisionDetector::destructAndKillJacobian(  // src: PC_PDB_20
 
 // @f4 0x14176bd80
 namespace ns_hknpCompositeCollisionDetector_moveChildCachesWithoutConsuming {
-struct hknpSimulationThreadContext;
-struct hknpCollisionCache;
 
 struct __declspec(align(16)) CacheLine
 {
@@ -474,20 +450,7 @@ void target(void* unused, Context_176b* ctx, void* arg2, uint8_t* arg3,
 // @f4 0x14176c000
 namespace ns_hknpShapeKeyArrayCacheCdDetector_destructCollisionCache {
 // Minimal declarations needed for the target's signature. Only the target is defined.
-class hknpSimulationThreadContext;
-class hknpModifierSharedData;
-struct hknpCollisionCache;
 class hknpCollisionCacheStream;
-struct hknpCdBodyBase;
-struct hknpCollisionCacheDestructReason {
-	enum Enum {
-		INVALID = -1,
-		REMOVED,
-		DESTROYED,
-		SHAPE_CHANGED,
-		NUM_TYPES
-	};
-};
 
 class hknpShapeKeyArrayCacheCdDetector {
 public:
@@ -700,17 +663,6 @@ void const* hkBlockStream_Consumer_consumeAndAccessNext_int(hkBlockStreamBase::C
 
 // @f4 0x14176c0f0
 namespace ns_hkBlockStream_Consumer_consumeAndAccessNext_hknpCollisionDetector {
-// hknpCollisionCache: layout from the build's debug information.
-struct hknpCollisionCache
-{
-    int m_bodyA;                              // 0x00
-    int m_bodyB;                              // 0x04
-    unsigned char m_type;                     // 0x08
-    unsigned char m_sizeDiv16;                // 0x09
-    unsigned short m_scratch;                 // 0x0A
-    unsigned short m_linearTim;               // 0x0C
-    unsigned short m_qualityFlagsOrTriggerFlags; // 0x0E
-};
 
 class hkBlockStreamBase
 {
@@ -799,16 +751,6 @@ void hkBlockStream_Consumer_setToRange(void)
 
 // @f4 0x14176c160
 namespace ns_hkBlockStream_Writer_write16_hknpCollisionCache {
-struct hknpCollisionCache
-{
-    unsigned int m_bodyA;
-    unsigned int m_bodyB;
-    unsigned char m_type;
-    unsigned char m_sizeDiv16;
-    unsigned short m_scratch;
-    unsigned short m_linearTim;
-    unsigned short m_qualityFlagsOrTriggerFlags;
-};
 
 struct hkBlockStreamBase
 {
@@ -870,10 +812,6 @@ hknpCollisionCache* hkBlockStream<hknpCollisionCache>::Writer::write16(const hkn
 
 // @f4 0x14176c1e0
 namespace ns_hkBlockStream_Writer_write16_hknpCollisionCache_int {
-struct hknpCollisionCache
-{
-    char m_data[0x10];
-};
 
 class Writer
 {

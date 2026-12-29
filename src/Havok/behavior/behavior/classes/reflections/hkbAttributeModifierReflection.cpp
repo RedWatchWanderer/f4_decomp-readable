@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141ddfcf0
 namespace ns_cleanupLoadedObjecthkbAttributeModifierAssignment {
@@ -42,14 +43,6 @@ void cleanupLoadedObjecthkbAttributeModifier(Object* apArg1)
 
 // @f4 0x141ddfd30
 namespace ns_getVtablehkbAttributeModifier {
-// The flag a Havok object constructor is given for a plain construction.
-class hkFinishLoadedObjectFlag
-{
-public:
-    hkFinishLoadedObjectFlag() : m_flag(0) {}
-
-    int m_flag;   // 0x00
-};
 
 // A behavior graph attribute modifier: the first member is its table pointer.
 class hkbAttributeModifier

@@ -378,7 +378,6 @@ uint32_t hkFlags_hkClassMember_FlagValues_unsigned_short_anyIsSet(const uint16_t
 
 // @f4 0x1417c5250
 namespace ns_hkClassMember_getFlags {
-template<class Enum, class Storage> class hkFlags { public: Storage value; };
 class hkClassMember { public:
  enum FlagValues { FLAG_NONE = 0 };
  const char* m_name; const void* m_class; const void* m_enum;

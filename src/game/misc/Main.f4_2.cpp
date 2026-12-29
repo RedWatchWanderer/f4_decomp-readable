@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "BSTEventSink.h"
 
 // @f4 0x140d41170
 namespace ns_PreloadCellsOnPath {
@@ -265,7 +266,6 @@ namespace ns_BGSImpactManager_ctor {
 struct BGSFootstepEvent;
 struct BGSCombatImpactEvent;
 struct BGSCollisionSoundEvent;
-template<class Event> class BSTEventSink { public: BSTEventSink() {} virtual ~BSTEventSink(); };
 class BGSImpactManager;
 extern BGSImpactManager* BSTSingletonSDMBase_pinstanceS_BGSImpactManager;
 struct ImpactSingletonStorage { unsigned char storage; };

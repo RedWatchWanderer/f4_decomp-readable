@@ -16,6 +16,8 @@
 #include "shared/PointerPair.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "TESForm.h"
+#include "Actor.h"
 
 // @f4 0x140842090
 namespace ns_AimModel_lambda_3917b636_operator_call {
@@ -849,18 +851,10 @@ public:
     BSContainer::ForEachResult ForEach(const F& functor) const;
 };
 
-// src: PC_PDB_2019 (TESForm: the form type at 0x1a)
-class TESForm
-{
-public:
-    char cTESForm[0x1a];
-    unsigned char cFormType;
-};
 
 class TBO_InstanceData;
 class BGSEquipSlot;
 
-class Actor;
 
 // src: PC_PDB_2019 (BGSEntryPoint::HandleEntryPoint)
 class BGSEntryPoint

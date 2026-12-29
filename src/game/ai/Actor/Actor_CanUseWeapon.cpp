@@ -6,10 +6,10 @@
 #include "BSIntrusiveRefCounted.h"
 #include "TESObjectREFR.h"
 #include "Actor.h"
+#include "BSTArray_inst.h"
 
 class BGSKeywordForm;
 
-template<class T, class A> class BSTArray;
 template<> class BSTArray<const IKeywordFormBase*, BSScrapArrayAllocator> : public BSScrapArrayAllocator, public BSTArrayBase
 {
 public:

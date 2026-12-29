@@ -31,6 +31,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "BSExtraData.h"
 template <class T>
 class BSTArrayConstIterator
 {
@@ -248,7 +249,6 @@ namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class BGSInventoryList;
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
-class BSExtraData;
 class ExtraDataList;
 struct LOADED_REF_DATA;
 class TESObjectCELL;

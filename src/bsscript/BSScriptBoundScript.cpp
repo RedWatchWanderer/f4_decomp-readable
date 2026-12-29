@@ -15,6 +15,12 @@
 #include "shared/BlockTree.h"
 #include "shared/FixedString.h"
 #include "shared/TreeBlock.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableScrapAllocator.h"
+#include "shared/NoOpFunctor.h"
+#include "BSTArray_inst.h"
+#include "shared/NameString.h"
+#include "TESForm.h"
 
 // @f4 0x1426fd2f0
 namespace ns_BSScript_BoundScript_SimpleValue_ctor_TypeInfo {
@@ -382,7 +388,6 @@ public:
     void Deallocate(void* apMem);
 };
 
-struct BSTScatterTableDefaultKVStorage;
 template <class K> struct BSTScatterTableDefaultHashPolicy;
 
 template <class K, class V, class S>
@@ -393,8 +398,6 @@ struct BSTScatterTableEntry
     BSTScatterTableEntry* pNext;
 };
 
-template <class E>
-class BSTScatterTableScrapAllocator;
 
 template <class K, class V, class S, class H, class A, unsigned int N>
 struct BSTScatterTableTraits
@@ -530,20 +533,10 @@ extern "C" long _InterlockedDecrement(long volatile *);
 
 extern __declspec(thread) int etMemContextS;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(MemoryManager *, uint32_t *) throw();
 extern void *BSScript_BoundScript_scalar_deleting_dtor(void *, unsigned) throw();
 
-class MemoryManager {
-public:
-  static MemoryManager &Instance() throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-  }
-  void *Allocate(size_t size, uint32_t alignment, bool aligned) throw();
-};
 
 class BSFixedString {
 public:
@@ -971,9 +964,6 @@ struct LookupResult
     uint64_t value;
 };
 
-struct NoOpFunctor
-{
-};
 
 void BSTScatterTableKernel_NoOpFunctor_SimpleValue(TargetEntry* entry, TargetDetail* detail);
 void BSScript_BoundScript_SimpleValue_DestructValue(TargetDetail* detail);
@@ -1653,19 +1643,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->pData); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->pData) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 namespace BSScript {
 // A script bound to an object.  src: modding community (Buffout 4 PDB, name)
@@ -2229,10 +2206,6 @@ void NamedEntry::BSScript_StructElement_dtor()
 
 // @f4 0x142700c80
 namespace ns_BSScript_BoundScript_operator_new {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -2275,10 +2248,6 @@ void* BSTBTreePolicy_EntryAccum_operator_assign_BSFixedString_BSTScrapSet(void* 
 
 // @f4 0x142700d50
 namespace ns_BSScript_BoundScript_PropertySetting_operator_assign {
-struct BSFixedString
-{
-    uint8_t data[8];
-};
 
 namespace BSScript {
 namespace BoundScript {
@@ -2339,10 +2308,6 @@ uint64_t BSScript_StructElement_operator_assign(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x142700e10
 namespace ns_BSScript_StructElement_operator_assign_BSScriptBoundScript_2 {
-// Stand-ins for the engine types; the shared headers do not define them yet.
-struct NameString {
-    unsigned char bytes[8];
-};
 
 struct SimpleValue {
     unsigned char bytes[8];
@@ -2420,7 +2385,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return MemoryManager_Instance_cbuffer;
 }
 
-class TESForm;
 struct ContainerItemExtra;
 
 namespace BSScript {
@@ -2806,7 +2770,6 @@ void BSTBTreePolicy_DeleteNode_BSFixedString_BSTScrapSet(void* apArg1, void* apA
 
 // @f4 0x1427014d0
 namespace ns_BSTArray_DestructItems_PropertySetting {
-class BSFixedString { const void* entry; };
 
 namespace BSScript {
     class BoundScript {

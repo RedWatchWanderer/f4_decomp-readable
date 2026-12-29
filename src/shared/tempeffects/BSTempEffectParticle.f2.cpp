@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include "NiMatrix3.h"
 #include "NiTransform.h"
+#include "NiPointer.h"
 
 // @f4 0x140734bf0
 namespace ns_BSTempEffectParticle_GetControllerLifetime {
@@ -15,16 +16,6 @@ namespace ns_BSTempEffectParticle_GetControllerLifetime {
 class NiNode;
 class NiAVObject;
 
-// src: Gamebryo (NiPointer, reduced)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (NiTimeController, reduced)
 class NiTimeController : public NiRefObject

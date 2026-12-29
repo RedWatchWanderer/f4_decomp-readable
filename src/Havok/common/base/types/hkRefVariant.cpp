@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include <cstdint>
 #include <intrin.h>
+#include "havok_base.h"
 
 // @f4 0x1418e1ea0
 namespace ns_hkRefVariant_ctor_hkVariant {
@@ -43,32 +44,6 @@ RefPtr* hkRefVariant_ctor(RefPtr* self, Object** source)
 namespace ns_hkRefVariant_ctor_hkClass {
 class hkClass;
 
-// A reference-counted object: the reference count in the low 16 bits, the memory size and flags in the high 16 bits.
-class hkReferencedObject
-{
-public:
-	virtual ~hkReferencedObject();
-
-	uint16_t getMemorySizeAndFlags() const { return m_memSizeAndFlags; }
-
-	void addReference() const
-	{
-		long oldValue;
-		long newValue;
-		do {
-			oldValue = m_memSizeAndRefCount;
-			newValue = (oldValue & 0xFFFF0000) | ((oldValue + 1) & 0xFFFF);
-		} while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
-	}
-
-	union {
-		mutable volatile long m_memSizeAndRefCount;  // 08
-		struct {
-			uint16_t m_referenceCount;   // 08
-			uint16_t m_memSizeAndFlags;  // 0A
-		};
-	};
-};
 
 // A variant holding a reference to a Havok object.
 class hkRefVariant
@@ -92,48 +67,6 @@ hkRefVariant::hkRefVariant(void* o, hkClass const* k)
 
 // @f4 0x1418e1f40
 namespace ns_hkRefVariant_set {
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void calcContentStatistics();
-    virtual void getClassType();
-    virtual void deleteObj();
-
-    union {
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        long m_memSizeAndRefCount;
-    };
-
-    void addReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal + 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-        }
-    }
-
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(newVal) == 0) {
-                const_cast<hkReferencedObject*>(this)->deleteObj();
-            }
-        }
-    }
-};
 
 class Obj : public hkReferencedObject {};
 

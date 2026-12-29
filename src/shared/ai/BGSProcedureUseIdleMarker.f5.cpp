@@ -6,13 +6,14 @@
 #include <float.h>
 #include <new>
 #include <intrin.h>
+#include "Actor.h"
+#include "AIProcess.h"
 
 // @f4 0x14070a300
 namespace ns_BGSProcedureUseIdleMarkerExecState_StartMoving {
 class TESObjectCELL;
 class TESWorldSpace;
 
-class Actor;
 class TESObjectREFR;
 
 struct BSHandleRefObject {
@@ -241,18 +242,7 @@ public:
   }
 };
 
-class AIProcess {
-public:
-  void SetTarget(Actor *apActor, ObjectRefHandle ahRef) throw();
-};
 
-class Actor : public TESObjectREFR {
-public:
-  char actorData[0x2d0 - 0xe8];
-  unsigned uiFlags2d0; // 0x2d0
-  char pad2d4[0x300 - 0x2d4];
-  AIProcess *currentProcess; // 0x300
-};
 
 class BGSProcessContext {
 public:

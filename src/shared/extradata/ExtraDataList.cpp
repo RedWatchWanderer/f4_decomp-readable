@@ -21,6 +21,18 @@
 #include "shared/ManagedObject.h"
 #include "shared/ReferenceHandle.h"
 #include "shared/SavedContext.h"
+#include "shared/ListNode.h"
+#include "BSPointerHandle.h"
+#include "BSFixedString.h"
+#include "Actor.h"
+#include "BSIntrusiveRefCounted.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
+#include "BSTArray_inst.h"
+#include "shared/ReadWriteLock.h"
+#include "shared/FACTION_RANK.h"
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
+#include "shared/BSPointerHandleManagerInterface.h"
 
 // @f4 0x14007fc10
 namespace ns_ExtraDataList_lambda_3917b636_operator_call {
@@ -185,7 +197,6 @@ public:
     void* Allocate(size_t size, uint32_t alignment, bool aligned) throw();
 };
 
-struct BSExtraData;
 
 struct ExtraFlags
 {
@@ -615,10 +626,6 @@ ExtraListNode* BaseExtraList_GetExtraData(ExtraListHolder* self, uint8_t type)
 
 // @f4 0x1400806e0
 namespace ns_BaseExtraList_ItemsInList {
-struct ListNode {
-    char pad08[8];
-    ListNode* next;
-};
 
 struct ListHolder {
     ListNode* head;
@@ -979,15 +986,6 @@ class BSUntypedPointerHandleBase {};
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle : public BSUntypedPointerHandleBase {};
 
-// src: PC_PDB_2019 (BSPointerHandle, reduced)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    BSPointerHandle() : uiHandle(0) {}
-
-    uint32_t uiHandle;
-};
 
 // src: PC_PDB_2019 (TESObjectREFR, reduced)
 class TESObjectREFR
@@ -1098,15 +1096,6 @@ void ExtraDataList_AddCulledBone(ExtraDataList* list, void* a, Param* b)
 namespace ns_ExtraDataList_RemoveCulledBone {
 extern __declspec(thread) uint32_t etMemContextS;
 
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 struct WriteLockScope
 {
@@ -1183,17 +1172,9 @@ void ItemRegistry::ExtraDataList_RemoveCulledBone(void* item)
 namespace ns_ExtraDataList_RemoveCulledBonesForParent {
 typedef uint64_t vfunc_t(...);
 
-class BSExtraData;
-class BSFixedString;
-class BSReadWriteLock;
 class BaseExtraList;
 class ExtraCulledBone;
 class ExtraDataList;
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 class BaseExtraList {
 public:
     BSExtraData * UnlinkExtra(unsigned char);
@@ -1256,7 +1237,6 @@ public:
     void* Allocate(size_t size, uint32_t alignment, bool aligned) throw();
 };
 
-struct BSExtraData;
 struct REFR_LIGHT;
 
 struct ExtraLight
@@ -1929,7 +1909,6 @@ void ExtraDataList_SetSeedIndex(ExtraDataList* list, uint8_t value)
 
 // @f4 0x140087cd0
 namespace ns_ExtraDataList_SetOriginalReferenceHandle {
-struct MemoryManager;
 struct ExtraDataList;
 
 class BSExtraData
@@ -2021,7 +2000,6 @@ void ExtraDataList_SetOriginalReferenceHandle(ExtraDataList* list, const Referen
 
 // @f4 0x140087dd0
 namespace ns_ExtraDataList_SetContainerReferenceHandle {
-class TESObjectREFR;
 
 template <uint32_t Bits, uint32_t GenBits>
 class BSUntypedPointerHandle
@@ -2033,13 +2011,6 @@ public:
     BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : handle(other.handle) {}
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
-};
 
 class BSExtraData
 {
@@ -2168,7 +2139,6 @@ struct MemoryContextScope
     uint32_t saved;
 };
 
-class BSExtraData;
 class ExtraLeveledItem;
 class ExtraDataList;
 
@@ -2176,14 +2146,6 @@ BSExtraData* ExtraDataList_GetExtraData(ExtraDataList* list, uint8_t type) throw
 void ExtraDataList_AddExtra(ExtraDataList* list, BSExtraData* extra) throw();
 ExtraLeveledItem* ExtraLeveledItem_ctor(ExtraLeveledItem* extra, uint32_t levItemFormID) throw();
 
-class BSExtraData
-{
-public:
-    void*        vtable;    // 00
-    BSExtraData* next;      // 08
-    uint16_t     flags;     // 10
-    uint8_t      type;      // 12
-};
 
 // src: RTTI (ExtraLeveledItem, extra data type 0x2E).
 class ExtraLeveledItem : public BSExtraData
@@ -2409,14 +2371,6 @@ public:
     void* Allocate(size_t size, uint32_t alignment, bool aligned) throw();
 };
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData() throw();
-    BSExtraData* pNext;
-    uint16_t flags;
-    uint8_t type;
-};
 
 class ExtraDistantData : public BSExtraData
 {
@@ -2582,7 +2536,6 @@ void ExtraDataList_SetOutfitItemExtra(ExtraDataList* list, Source* source)
 
 // @f4 0x140089110
 namespace ns_ExtraDataList_HasFollower {
-class Actor;
 
 template <int Bits, int Shift>
 class BSUntypedPointerHandle
@@ -2591,10 +2544,6 @@ public:
 	uint32_t iBits;	// 00
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle
-{
-};
 
 
 // Takes the read lock and keeps its address for the matching unlock.  src: reasoned
@@ -2619,11 +2568,6 @@ struct ExtraFollowerHandle
 	uint32_t pad04;	// 04
 };
 
-class BSExtraData
-{
-public:
-	char pad00[0x18];
-};
 
 // The extra data block that holds the follower handles of an extra data list.
 class ExtraFollower : public BSExtraData
@@ -2716,25 +2660,9 @@ namespace ns_ExtraDataList_RemoveFollower {
 
 extern __declspec(thread) uint32_t etMemContextS;
 
-class BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;
-};
 
 
-template <class T>
-struct BSAutoLockWriteLockPolicy {
-    static void Lock(T& lock) { lock.LockForWrite(); }
-    static void Unlock(T& lock) { lock.UnlockWrite(); }
-};
 
-struct BSExtraData {
-    virtual ~BSExtraData() throw();
-    BSExtraData* next;    // +0x08
-    uint16_t flags;       // +0x10
-    uint8_t type;         // +0x12
-    uint8_t pad13[5];     // +0x13
-};
 
 class BaseExtraList {
 public:
@@ -2759,7 +2687,6 @@ public:
     BSPointerHandle(const BSPointerHandle& o) throw() : handle(o.handle) {}
 };
 
-class Actor;
 
 class ExtraDataList : public BSIntrusiveRefCounted {
 public:
@@ -2863,7 +2790,6 @@ extern "C" BSFixedStringCS BSFixedStringCS_QEmptyString_empty;
 class TESQuest;
 class BGSMessage;
 
-struct BSIntrusiveRefCounted { unsigned int refCount; };
 struct BaseExtraList { void* pData; char pad[0x10]; };
 
 struct ExtraTextDisplayData {
@@ -3149,26 +3075,7 @@ namespace ns_ExtraDataList_AddLargeRefOwnerCell {
 class TESObjectCELL : public TESForm {};
 class ExtraDataList;
 
-struct BSExtraData
-{
-    BSExtraData(unsigned char aType);
-    virtual ~BSExtraData();
 
-    void* unk08;
-    uint16_t unk10;
-    unsigned char type;
-    uint8_t unk13;
-    uint32_t unk14;
-};
-
-template <class T, class Allocator>
-class BSTArray
-{
-public:
-    T* data;
-    uint32_t size;
-    uint32_t capacity;
-};
 
 struct ExtraLargeRefOwnerCells
 {
@@ -3241,7 +3148,6 @@ public:
     ~BSAutoReadLock() { if (pLock) pLock->UnlockRead(); }
     BSReadWriteLock* pLock;
 };
-class BSIntrusiveRefCounted { public: unsigned uiRefCount; };
 class BSExtraData
 {
 public:
@@ -3568,7 +3474,6 @@ TBO_InstanceData* ExtraDataList::GetInstanceData() const
 
 // @f4 0x14008a5e0
 namespace ns_ExtraDataList_SetFavorite {
-struct MemoryManager;
 
 struct BSExtraData
 {
@@ -3812,10 +3717,6 @@ public:
     void* Allocate(size_t size, uint32_t alignment, bool aligned) throw();
 };
 
-struct BSExtraData
-{
-    char pad00[0x18];
-};
 
 class ExtraDataList
 {
@@ -3884,7 +3785,6 @@ bool RemoveFriendHitsExtraData(ExtraDataList* list)
 // @f4 0x14008aa90
 namespace ns_ExtraDataList_GetHeadTrackTargetExtra {
 // src: RTTI (class key)
-class TESObjectREFR;
 
 // src: modding community (Buffout 4 PDB)
 template <unsigned int A, unsigned int B>
@@ -3909,14 +3809,6 @@ public:
 // The handle that points at nothing.  src: reasoned (returned when the entry is missing)
 extern const BSPointerHandle<TESObjectREFR> BSUntypedPointerHandle_21_5_hNull;
 
-// One entry of an object's extra data.  src: RTTI
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* next;
-    uint8_t pad010[0x8];
-};
 
 // An extra-data entry that holds the head-tracking target handle (type 0x45).  src: reasoned (class name unknown)
 class ExtraReferenceHandleEntry : public BSExtraData {
@@ -4023,7 +3915,6 @@ BSExtraData* GetRefractionPropertyExtraData(const ExtraDataList* list)
 // @f4 0x14008acc0
 namespace ns_ExtraDataList_GetOriginalReference {
 // src: RTTI (class key)
-class TESObjectREFR;
 
 // src: modding community (Buffout 4 PDB)
 template <unsigned int A, unsigned int B>
@@ -4048,14 +3939,6 @@ public:
 // The handle that points at nothing.  src: reasoned (returned when the entry is missing)
 extern const BSPointerHandle<TESObjectREFR> BSUntypedPointerHandle_21_5_hNull;
 
-// One entry of an object's extra data.  src: RTTI
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* next;
-    uint8_t pad010[0x8];
-};
 
 // The extra data that records the reference an object was made from.  src: RTTI
 class ExtraOriginalReference : public BSExtraData {
@@ -4222,7 +4105,6 @@ void* ExtraDataList_GetOwnerFaction(void* a) { void* r = ExtraDataList_GetExtraD
 
 // @f4 0x14008afa0
 namespace ns_ExtraDataList_GetOwner {
-class BSExtraData;
 class TESNPC;
 
 // Partial form layout. src: PC_PDB_2019 0x14008afa0
@@ -4516,10 +4398,6 @@ struct Handle_14008b4a0
     uint8_t flags1;             // 0x05
 };
 
-struct BSExtraData
-{
-    char pad00[0x18];
-};
 
 struct ExtraHandle_14008b4a0 : public BSExtraData
 {
@@ -4675,7 +4553,6 @@ void* ExtraDataList_GetPackageStartLocation(void* unused)
 // @f4 0x14008b620
 namespace ns_ExtraDataList_GetOriginalReferenceHandle {
 // src: RTTI (class key)
-class TESObjectREFR;
 
 // src: modding community (Buffout 4 PDB)
 template <unsigned int A, unsigned int B>
@@ -4700,14 +4577,6 @@ public:
 // The handle that points at nothing.  src: reasoned (returned when the entry is missing)
 extern const BSPointerHandle<TESObjectREFR> BSUntypedPointerHandle_21_5_hNull;
 
-// One entry of an object's extra data.  src: RTTI
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* next;
-    uint8_t pad010[0x8];
-};
 
 // The extra-data entry of type 0x1C: the original reference and the container reference.  src: reasoned (class name unknown)
 class ExtraReferenceHandleEntry : public BSExtraData {
@@ -4736,7 +4605,6 @@ BSPointerHandle<TESObjectREFR> ExtraDataList::GetOriginalReferenceHandle() const
 // @f4 0x14008b660
 namespace ns_ExtraDataList_GetContainerReferenceHandle {
 // src: RTTI (class key)
-class TESObjectREFR;
 
 // src: modding community (Buffout 4 PDB)
 template <unsigned int A, unsigned int B>
@@ -4761,14 +4629,6 @@ public:
 // The handle that points at nothing.  src: reasoned (returned when the entry is missing)
 extern const BSPointerHandle<TESObjectREFR> BSUntypedPointerHandle_21_5_hNull;
 
-// One entry of an object's extra data.  src: RTTI
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* next;
-    uint8_t pad010[0x8];
-};
 
 // The extra-data entry of type 0x1C: the original reference and the container reference.  src: reasoned (class name unknown)
 class ExtraReferenceHandleEntry : public BSExtraData {
@@ -5178,12 +5038,6 @@ inline void DeleteNode(RunOnceList* node)
     FreeMemory(node);
 }
 
-struct BSExtraData
-{
-    void* vtable;
-    BSExtraData* next;
-    uint8_t type;
-};
 
 struct ExtraRunOncePacks : BSExtraData
 {
@@ -5314,7 +5168,6 @@ bool ExtraDataList_IsInRunOnceDayPackageList(void* owner, void* target) {
 // @f4 0x14008bea0
 namespace ns_ExtraDataList_GetDistantDataNormal {
 struct ExtraDataList;
-struct BSExtraData;
 
 extern "C" BSExtraData* ExtraDataList_GetExtraData(ExtraDataList*, uint8_t);
 
@@ -5910,11 +5763,6 @@ struct BSUntypedPointerHandle {
     unsigned int iBits;
 };
 
-template <class T>
-struct BSSimpleList {
-    T m_item;
-    BSSimpleList<T>* m_pkNext;
-};
 
 
 // Extra data record 0x39: the list of items this reference has dropped.  // src: PDB 1.10.155
@@ -6137,17 +5985,8 @@ public:
     uint32_t handle;
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
-class HandleManager;
 
-template <class T, class Manager>
-class BSPointerHandleManagerInterface {
-public:
-    static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& handle, NiPointer<T>& result) throw();
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 typedef BSSimpleList<ObjectRefHandle> DroppedItemList;
@@ -6162,13 +6001,6 @@ enum ExtraDataType {
     kDroppedItemList = 0x39
 };
 
-struct BSExtraData {
-    virtual ~BSExtraData();
-
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-};
 
 class ExtraDroppedItemList : public BSExtraData {
 public:
@@ -6327,13 +6159,6 @@ struct ContextSave
     uint32_t old;
 };
 
-struct BSExtraData
-{
-    virtual ~BSExtraData();
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-};
 
 // Extra data holding a list of pointers.
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase
@@ -6395,12 +6220,6 @@ void ExtraDataList_AddLocationRefType(ExtraDataList* list, void* item)
 namespace ns_ExtraDataList_RemoveLocationRefType {
 class BGSLocationRefType;
 
-struct BSExtraData
-{
-    void* vtable;
-    BSExtraData* next;
-    uint8_t type;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -6639,7 +6458,6 @@ void ExtraDataList_SetLeveledItemBase(void* owner, void* payload)
 
 // @f4 0x14008da30
 namespace ns_ExtraDataList_GetOrCreateMissingIDExtra {
-struct MemoryManager;
 
 extern __declspec(thread) int32_t etMemContextS;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -6805,13 +6623,6 @@ public:
     T* operator->() const throw() { return m_pObject; }
 };
 
-struct BSExtraData {
-    void* vtbl;
-    BSExtraData* next;
-    unsigned short flags;
-    unsigned char type;
-    char pad13[5];
-};
 
 class ExtraAshPileRef {
 public:
@@ -6990,7 +6801,6 @@ public:
     bool operator==(const BSPointerHandle& o) const throw() { return this->uiHandle == o.uiHandle; }
 };
 
-class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 class BGSKeyword;
@@ -7713,14 +7523,6 @@ struct ActivateRefChild
     static void* operator new(size_t size) throw() { return MemoryManagerAllocate(size); }
 };
 
-class BSExtraData
-{
-public:
-    void* vfptr;
-    BSExtraData* next;
-    uint32_t pad10;
-    uint32_t pad14;
-};
 
 class ExtraActivateRefChildren : public BSExtraData
 {
@@ -7873,21 +7675,6 @@ struct MemoryContextScope
     uint32_t saved;
 };
 
-// src: modding community (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<IndexBits, AgeBits>)
 template <int IndexBits, int AgeBits>
@@ -7907,7 +7694,6 @@ class BSPointerHandle : public Handle
 {
 };
 
-class HandleManager;
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<T, Manager>)
 template <class T, class Manager>
@@ -8788,17 +8574,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
-struct BSExtraData
-{
-    void* vtable;
-    BSExtraData* next;
-    uint16_t unk10;
-    uint8_t type;
-    uint8_t unk13;
-    uint32_t unk14;
-};
 
-class TESObjectREFR;
 
 // src: RTTI
 struct ExtraMultiBoundRef : BSExtraData
@@ -9409,12 +9185,6 @@ struct MemoryContextGuard
     }
 };
 
-struct BSExtraData
-{
-    void* vftable;
-    BSExtraData* pNext;
-    uint8_t cType;
-};
 
 struct ReflectedByArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
@@ -9459,15 +9229,6 @@ void ExtraDataList::RemoveAllReflectedByRefs()
 
 // @f4 0x1400932e0
 namespace ns_ExtraDataList_GetWaterLightRefs {
-// Base of every extra-data entry attached to a reference (0x18 bytes).
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* next;  // 0x08
-    uint8_t type;       // 0x10
-};
 
 // Interface implemented by the extra-data entry of type 0x80.
 class ExtraDataInterface
@@ -9505,7 +9266,6 @@ void* ExtraDataList_GetLitWaterRefs(void* a)
 
 // @f4 0x140093340
 namespace ns_ExtraDataList_SetWaterLightRef {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *, int *) throw();
@@ -9531,7 +9291,6 @@ template <class T> struct BSSimpleList {
     return false;
   }
 };
-struct TESObjectREFR;
 typedef BSSimpleList<TESObjectREFR *> WaterLights;
 struct BSExtraData {
   BSExtraData *next;
@@ -9801,11 +9560,6 @@ public:
     void* Allocate(size_t size, uint32_t alignment, bool aligned) throw();
 };
 
-class BSExtraData
-{
-public:
-    char pad00[0x18];
-};
 
 class TESTopic;
 
@@ -10308,11 +10062,6 @@ struct ExtraDataRecords
     const uint8_t* presenceBits;
 };
 
-struct ReadWriteLock
-{
-    uint32_t ownerThread;
-    uint32_t state;
-};
 
 struct ExtraDataList
 {
@@ -11194,8 +10943,6 @@ void* ExtraDataList_GetSavedAnimation(void* self)
 namespace ns_ExtraDataList_RestoreSavedAnimation {
 extern __declspec(thread) int32_t etMemContextS; // current allocation context of this thread
 
-class TESForm;
-class TESObjectREFR;
 
 class BGSLoadGameSubBuffer
 {
@@ -11203,14 +10950,6 @@ public:
     void* pBuffer;
 };
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint8_t ucType;
-};
 
 // Extra data holding a saved animation graph state.
 class ExtraAnimGraphPreload : public BSExtraData
@@ -11602,7 +11341,6 @@ bool RemoveEditorIDExtraData(ExtraDataList* list)
 
 // @f4 0x140095f90
 namespace ns_ExtraDataList_SetEditorID {
-struct MemoryManager;
 struct ExtraDataList;
 
 // Pooled, reference-counted string.
@@ -12161,17 +11899,7 @@ inline void* AllocateExtra(size_t size)
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
-template <class T, class A>
-class BSTArray : public A, public BSTArrayBase
-{
-};
 
-struct FACTION_RANK
-{
-    void* faction;
-    int8_t rank;
-    uint8_t pad09[7];
-};
 
 class TESFaction;
 
@@ -12737,17 +12465,6 @@ float ExtraDataList_GetFavorCost(void* a) { void* r = ExtraDataList_GetExtraData
 namespace ns_ExtraDataList_GetUniqueID {
 // Reads the two values of the list's type-0x9F extra data, or zeroes when the list has none.
 
-class BSExtraData
-{
-public:
-	virtual void Unk00();
-
-	BSExtraData* next;  // 08
-	uint16_t unk10;     // 10
-	uint8_t type;       // 12
-	uint8_t unk13;      // 13
-	uint32_t unk14;     // 14
-};
 
 class ExtraValuePair : public BSExtraData
 {
@@ -13114,14 +12831,7 @@ struct BaseExtraList {
     }
 };
 
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-    void LockForRead();
-    void UnlockRead();
-};
 
-struct BSIntrusiveRefCounted { uint32_t uiRefCount; };
 
 struct BSAutoLockRead {
     BSReadWriteLock* pLock;
@@ -13442,13 +13152,6 @@ namespace ns_ExtraDataList_IsInAlias {
 class BGSRefAlias;
 class TESQuest;
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-    BSExtraData* next;
-    unsigned short flags;
-    unsigned char type;
-};
 
 struct BGSRefAliasInstanceData {
     TESQuest* quest;
@@ -13708,7 +13411,6 @@ struct NameExtra
     BSFixedString name;     // 0x20
 };
 
-struct BSExtraData;
 
 class ExtraDataList
 {
@@ -13981,10 +13683,6 @@ public:
     void* Allocate(size_t size, uint32_t alignment, bool aligned) throw();
 };
 
-struct BSExtraData
-{
-    char pad00[0x18];
-};
 
 class ExtraDataList
 {
@@ -14242,14 +13940,6 @@ public:
     T* object;
 };
 
-struct BSExtraData
-{
-    virtual ~BSExtraData() throw();
-
-    BSExtraData* next;      // 0x08
-    uint16_t flags;         // 0x10
-    uint8_t type;           // 0x12
-};
 
 // src: RTTI (class name)
 class ExtraWaterData : public BSExtraData

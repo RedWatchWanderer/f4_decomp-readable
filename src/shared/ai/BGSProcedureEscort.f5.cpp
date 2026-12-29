@@ -12,6 +12,8 @@
 #include "AIProcess.h"
 #include "BSPathingLocation.h"
 #include "BSIntrusiveRefCounted.h"
+#include "shared/BGSPackageDataList.h"
+#include "shared/BSTArrayIteratorBase.h"
 
 // @f4 0x1406ce7c0
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -26,7 +28,6 @@ namespace ns_BGSProcedureEscort_ProcessLow {
 class TESWorldSpace;
 class TESObjectCELL;
 class BSPathingAvoidNodeArray;
-class BGSPackageDataList;
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 
@@ -211,9 +212,6 @@ public:
   float value;
 };
 
-struct BSTArrayIteratorBase {
-  ~BSTArrayIteratorBase() {}
-};
 class EscortIterator : public BSTArrayIteratorBase {
   ActorHandle *p;
 

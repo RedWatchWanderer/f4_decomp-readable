@@ -11,54 +11,11 @@
 #include "shared/ThreadData.h"
 #include "shared/ValueBuffer.h"
 #include "shared/hkObj.h"
+#include "shared/hkbVariableBounds.h"
+#include "shared/hkbVariableValue.h"
 
 // @f4 0x1419af870
 namespace ns_hkbBehaviorGraphData_setStringData {
-class hkBaseObject { public: virtual ~hkBaseObject() {} };
-class __declspec(novtable) hkReferencedObject : public hkBaseObject {
-public:
-    virtual ~hkReferencedObject() {}
-    virtual void v1();
-    virtual void v2();
-    virtual void deleteThisReferencedObject() const;   // 18
-    void addReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long lOld, lNew;
-            do {
-                lOld = m_refCountWord;
-                lNew = (((lOld + 1) ^ lOld) & 0xffff) ^ lOld;
-            } while (_InterlockedCompareExchange(&m_refCountWord, lNew, lOld) != lOld);
-        }
-    }
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long lOld, lNew;
-            do {
-                lOld = m_refCountWord;
-                lNew = (((lOld - 1) ^ lOld) & 0xffff) ^ lOld;
-            } while (_InterlockedCompareExchange(&m_refCountWord, lNew, lOld) != lOld);
-            if (static_cast<uint16_t>(lNew) == 0)
-                deleteThisReferencedObject();
-        }
-    }
-    union {
-        mutable long m_refCountWord;
-        struct { uint16_t m_referenceCount; uint16_t m_memSizeAndFlags; };
-    };
-};
-template <class T>
-class hkRefPtr {
-public:
-    __forceinline hkRefPtr& operator=(T* e) {
-        if (e)
-            e->addReference();
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = e;
-        return *this;
-    }
-    T* m_pntr;
-};
 class hkbBehaviorGraphStringData : public hkReferencedObject {};
 class hkbBehaviorGraphData {
 public:
@@ -165,11 +122,6 @@ class hkbEventInfo
     hkUint32 m_flags;
 };
 
-struct hkbVariableBounds
-{
-    hkbVariableValue m_min;
-    hkbVariableValue m_max;
-};
 
 class hkbBehaviorGraphData : public hkReferencedObject
 {
@@ -209,13 +161,6 @@ void hkbBehaviorGraphData::removeLastVariable()
 namespace ns_hkArray_hkbVariableBounds_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419afe50)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -223,22 +168,6 @@ struct Elem {
     uint64_t f;
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkbVariableBounds_hkContainerHeapAllocator_dtor
@@ -330,48 +259,6 @@ void hkbBehaviorGraphData_operator_delete(GameObject* object, uint64_t index)
 
 // @f4 0x1419affe0
 namespace ns_hkRefPtr_hkbBehaviorGraphStringData_operator_assign {
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void calcContentStatistics();
-    virtual void getClassType();
-    virtual void deleteObj();
-
-    union {
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        long m_memSizeAndRefCount;
-    };
-
-    void addReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal + 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-        }
-    }
-
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(newVal) == 0) {
-                const_cast<hkReferencedObject*>(this)->deleteObj();
-            }
-        }
-    }
-};
 
 class Obj : public hkReferencedObject {};
 
@@ -454,15 +341,6 @@ void hkArrayBase_hkbVariableBounds_clearAndDeallocate(ValueBuffer* buffer, Alloc
 
 // @f4 0x1419b0140
 namespace ns_hkArrayBase_hkbEventInfo_clearAndDeallocate {
-class hkMemoryAllocator
-{
-public:
-	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
-	virtual void bufFree(void* p, int numBytes);  // 20
-};
 
 class hkbEventInfo
 {
@@ -498,13 +376,6 @@ void hkArrayBase<hkbEventInfo>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 namespace ns_hkArray_hkbVariableBounds_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419b01b0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -577,12 +448,6 @@ struct ContainerHeap
     hkMemoryAllocator& get(const void*) { return hkContainerHeapAllocator_s_alloc; }
 };
 
-struct hkbVariableValue
-{
-    hkBool::CompileTimeTrueType operator==(const hkTrait::TypeIsPod&) const;
-
-    hkInt32 m_value;
-};
 
 class hkbVariableValueSet : public hkReferencedObject
 {

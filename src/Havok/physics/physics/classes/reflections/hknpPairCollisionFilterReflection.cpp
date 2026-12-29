@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <new>
 #include <stdint.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141e06dd0
 namespace ns_cleanupLoadedObjecthknpPairCollisionFilterMapPairFilterKeyOverrideType {
@@ -42,14 +43,6 @@ void cleanupLoadedObjecthknpPairCollisionFilter(Object* apArg1)
 namespace ns_getVtablehknpPairCollisionFilter {
 // src: PC_PDB_2019 0x141e06e10
 
-// The Havok flag a class instance is built with when it is created from a loaded object.
-class hkFinishLoadedObjectFlag
-{
-public:
-    hkFinishLoadedObjectFlag() : m_flag(0) {}
-
-    int m_flag;
-};
 
 // The pair collision filter. Only its constructor call and its vtable pointer are used here.
 class hknpPairCollisionFilter

@@ -11,6 +11,11 @@
 #include <string.h>
 #include <new>
 #include "shared/IMenu.h"
+#include "shared/BSISoundCategory.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "BSTArray_inst.h"
+#include "shared/SWFToCodeFunctionHandler.h"
+#include "shared/BSInputEventUser.h"
 
 // @f4 0x1412a07e0
 namespace ns_MainMenu_ProcessMessage {
@@ -122,7 +127,6 @@ public:
 }
 }
 
-class BSISoundCategory;
 
 class BSSoundCategoryHandle {
 public:
@@ -206,9 +210,6 @@ void MainMenu_UserValidatedCB(unsigned __int64 auiFreeSpace);
 void MainMenu_lambda_c9ce6a58_helper_func_cdecl(bool abSuccess);
 void AppResourceCaching_Resume();
 
-class DynamicMemoryManagementPol;
-template <class T, class Allocator>
-class BSTArray;
 template <class CharT, int N, class Policy>
 class BSStringT;
 
@@ -282,19 +283,7 @@ extern BSFixedString MainMenu_RefreshUserNameAndIconFS;
 extern BSFixedString MainMenu_ValidateUserFinishedFS;
 extern BSFixedString MainMenu_LoadSaveListFinishedFS;
 
-class __declspec(novtable) SWFToCodeFunctionHandler {
-public:
-    virtual ~SWFToCodeFunctionHandler();
 
-    uint64_t unk08;
-};
-
-class __declspec(novtable) BSInputEventUser {
-public:
-    virtual ~BSInputEventUser();
-
-    uint64_t unk18;
-};
 
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 public:
@@ -1208,21 +1197,7 @@ private:
     MEM_CONTEXT previousContext;
 };
 
-class SWFToCodeFunctionHandler {
-public:
-    virtual ~SWFToCodeFunctionHandler();
 
-private:
-    unsigned int refCount;
-};
-
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser();
-
-private:
-    bool inputEnabled;
-};
 
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 protected:
@@ -1795,7 +1770,6 @@ namespace UIUtils {
     void CreateManagedString(Scaleform::GFx::Movie& movie, Scaleform::GFx::Value* value, const char* string);
 }
 
-class DynamicMemoryManagementPol;
 // The engine's string.  src: PC_PDB_2019 (class name and layout)
 template <class C, int N, class Policy>
 class BSStringT {

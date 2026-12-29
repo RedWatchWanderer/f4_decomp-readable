@@ -6,6 +6,9 @@
 #include <intrin.h>
 #include <string.h>
 #include <new>
+#include "BSTArray_inst.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 namespace BSCRC32
 {
@@ -22,20 +25,6 @@ public:
 };
 }
 
-// src: PC_PDB_2019 (BSTArray<T, Allocator>: the allocator's block first, then the count)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    ~BSTArray()
-    {
-        if (Allocator::QBuffer())
-        {
-            Allocator::Deallocate();
-            size = 0;
-        }
-    }
-};
 
 namespace GameScript
 {
@@ -110,9 +99,6 @@ struct BSTScatterTableEntry
     BSTScatterTableEntry* pNext;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -125,10 +111,6 @@ struct BSTScatterTableDefaultHashPolicy
     }
 };
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
 struct BSTScatterTableTraits

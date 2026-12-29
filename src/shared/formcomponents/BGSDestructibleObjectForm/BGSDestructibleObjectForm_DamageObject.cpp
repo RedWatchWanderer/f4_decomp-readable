@@ -14,6 +14,7 @@
 #define NDEBUG // a release build: the argument checks of DirectXMath are off
 #endif
 #include <DirectXMath.h>
+#include "BSTEventSink.h"
 
 // Q14: the game moves these point locals with aligned 16-byte moves; the kit NiPoint3A declares no alignment
 struct __declspec(align(16)) AlignedPoint3A : public NiPoint3A
@@ -529,7 +530,6 @@ struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
-template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 template<class T> class BSTEventSource { public: virtual ~BSTEventSource(); unsigned char unknown008[0x50]; };
 class IAnimationGraphManagerHolder
 {

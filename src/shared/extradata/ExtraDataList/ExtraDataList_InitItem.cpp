@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "shared/HandleManager.h"
 
 // src: PC_PDB_2019 0x140084700  ExtraDataList::InitItem (Shared/ExtraData/ExtraDataList.cpp)
 // Turns the form IDs that the list's extra data read from the file into pointers and handles, and removes the
@@ -22,7 +23,6 @@ extern "C" TESFile* TESForm_GetFile(TESForm*, int);          // TESForm::GetFile
 extern "C" void TESForm_SetInGameFormFlags(TESForm*, unsigned short, bool);   // TESForm::SetInGameFormFlags
 
 // src: PDB 1.10.155 (names)
-class HandleManager;
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public Handle
 {
 public:

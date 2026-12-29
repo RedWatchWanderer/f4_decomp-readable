@@ -4,6 +4,9 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "Setting.h"
+#include "MemoryManager.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140730ab0
 namespace ns_BSTempEffectGeometryDecal_dtor {
@@ -121,7 +124,6 @@ struct MemoryContext {
     MemoryContext() : previous(etMemContextS) { etMemContextS = 0x3b; }
     ~MemoryContext() { etMemContextS = previous; }
 };
-class MemoryManager;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);
 extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem, bool abAlignmentRequired);
 extern BSFadeNode *BSFadeNode_FindParentFadeNode(NiAVObject *apObject);
@@ -167,10 +169,6 @@ public:
   }
 };
 
-class NiAVObject : public NiRefObject {
-public:
-  char objectState[0x30];
-};
 class BSGeometrySegmentData {
 public:
   char pad00[0x34];
@@ -309,38 +307,6 @@ class BSTriShape : public BSGeometry
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            m_pObject = apObject;
-            if (apObject)
-                apObject->IncRefCount();
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class BSTempEffect : public NiObject
 {

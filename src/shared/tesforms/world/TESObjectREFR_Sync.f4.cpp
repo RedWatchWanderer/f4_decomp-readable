@@ -9,6 +9,7 @@
 #include "NiTransform.h"
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
+#include "NiAVObject.h"
 
 // @f4 0x140487670
 namespace ns_TESObjectREFRSync_REFRSyncController_CreateClone {
@@ -45,9 +46,7 @@ private:
 };
 
 class NiCloningProcess;
-class NiAVObject;
 class bhkNPCollisionObject;
-class TESObjectREFR;
 
 class NiTimeController : public NiObject {
 public:

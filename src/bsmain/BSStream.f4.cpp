@@ -5,6 +5,13 @@
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
+#include "NiPointer.h"
+#include "shared/NiTNewInterface.h"
+#include "shared/NiTMapItem.h"
+#include "NiAVObject.h"
+#include "shared/NiBinaryStream.h"
+#include "NiObjectNET.h"
+#include "shared/BSStreamHeader.h"
 
 // @f4 0x141cdff60
 namespace ns_BSStream_RegisterSaveObject {
@@ -44,46 +51,6 @@ public:
     BSFixedString m_kName;   // +10
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& arOther) : m_pObject(arOther.m_pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(const NiPointer& arOther) { return operator=(arOther.m_pObject); }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    bool operator==(const T* apObject) const { return m_pObject == apObject; }
-    bool operator!=(const T* apObject) const { return m_pObject != apObject; }
-    bool operator==(const NiPointer& arOther) const { return m_pObject == arOther.m_pObject; }
-    bool operator!=(const NiPointer& arOther) const { return m_pObject != arOther.m_pObject; }
-    T* m_pObject;
-};
 
 class BSStream;
 
@@ -102,8 +69,6 @@ protected:
     bool AddParentRef(BSStream& arStream, NiObject* apObject);
 };
 
-template <class T>
-class NiTNewInterface;
 
 template <class T, class TAlloc>
 class NiTLargeArray
@@ -150,13 +115,6 @@ public:
 template <class T>
 class NiTPointerAllocator;
 
-template <class TKEY, class TVAL>
-struct NiTMapItem
-{
-    NiTMapItem* m_pkNext;   // +00
-    TKEY m_key;             // +08
-    TVAL m_val;             // +10
-};
 
 template <class TAlloc, class TKEY, class TVAL>
 class NiTMapBase
@@ -237,54 +195,9 @@ bool BSStream::RegisterSaveObject(NiObject* apObject)
 
 // @f4 0x141ce0980
 namespace ns_BSStream_SaveStream {
-class NiAVObject;
 class NiObjectGroup;
 class NiSearchPath;
-class NiBinaryStream;
-class NiObjectNET;
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-        {
-            m_pObject->IncRefCount();
-        }
-    }
-
-    ~NiPointer()
-    {
-        if (m_pObject)
-        {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
-            if (apObject)
-            {
-                apObject->IncRefCount();
-            }
-            m_pObject = apObject;
-            if (pOld)
-            {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiObject : public NiRefObject
 {
@@ -341,14 +254,6 @@ public:
     NiTPrimitiveArray<NiAVObject*> RefNodeA;
 };
 
-struct BSStreamHeader
-{
-    unsigned int uiVersion;
-    char pAuthor[64];
-    char pProcessScript[64];
-    char pExportScript[64];
-    char pMaxFilePath[260];
-};
 
 template <class T, unsigned int N>
 class BSTSmallArray

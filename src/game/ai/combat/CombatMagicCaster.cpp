@@ -20,6 +20,17 @@
 #include "shared/HandleManager.h"
 #include "shared/Member20_Object.h"
 #include "shared/Member28_Object.h"
+#include "shared/BSPointerHandleManagerInterface.h"
+#include "shared/CombatState.h"
+#include "shared/CombatViewController.h"
+#include "Actor.h"
+#include "BSFixedString.h"
+#include "shared/CombatBlackboardKey.h"
+#include "shared/EffectItemData.h"
+#include "shared/TESCondition.h"
+#include "BSTSingletonSDM.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/EffectSetting.h"
 
 // @f4 0x141053a70
 namespace ns_CombatMagicCaster_lambda_3917b636_operator_call {
@@ -75,7 +86,6 @@ public:
         return reinterpret_cast<Query>(const_cast<void*>(methods[107]))(this);
     }
 };
-class Actor;
 class EffectItem;
 class CombatController;
 class CombatMagicEffectData;
@@ -141,11 +151,6 @@ public:
   ActorValueInfo *GetPrimaryActorValue() const { return data.pPrimaryAV; }
 };
 
-struct EffectItemData {
-  float fMagnitude;
-  int iArea;
-  int iDuration;
-};
 
 class EffectItem {
 public:
@@ -216,11 +221,6 @@ public:
 
 class MagicItem;
 class CombatController;
-class Actor;
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-};
 
 class CombatMagicItemData : public MagicItemTraversalFunctor {
 public:
@@ -422,15 +422,7 @@ float AttackInfo::CombatMagicItemData_CalculateCost() {
 
 // @f4 0x141054140
 namespace ns_CombatMagicItemData_AddEffect {
-struct EffectItemData
-{
-    unsigned char pad00[0x10];
-};
 
-struct TESCondition
-{
-    unsigned char pad00[8];
-};
 
 struct MagicItem
 {
@@ -553,11 +545,6 @@ struct BSTSingletonSDMOpStaticBuffer
 {
 };
 
-// src: PDB 1.10.155 (struct template BSTSDMTraits)
-template <class TManager, class TSingletonOp>
-struct BSTSDMTraits
-{
-};
 
 // src: PDB 1.10.155 (struct template BSTSingletonSDMBase)
 template <class TTraits>
@@ -773,7 +760,6 @@ class TESForm;
 class EffectItem;
 class MagicItem;
 class CombatController;
-class Actor;
 template <class TSettingData> struct SettingT;
 class GameSettingCollection;
 
@@ -1938,28 +1924,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 class BGSSaveFormBuffer;
 
 
-// A counted reference.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* object)
-    {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            m_pObject = object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (CombatObjectSaveLoadManager)
 class CombatObjectSaveLoadManager;
@@ -2108,10 +2072,6 @@ class ActorValueInfo;
 class ActorValue {
 public:
   ActorValueInfo *pABSORB_CHANCE, *pACTION_POINTS;
-};
-template <class T> class BSTSingletonImplicit {
-public:
-  static T &QInstance();
 };
 template <class T> class NiPointer {
 public:
@@ -2384,28 +2344,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 class BGSSaveFormBuffer;
 
 
-// A counted reference.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* object)
-    {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            m_pObject = object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (CombatObjectSaveLoadManager)
 class CombatObjectSaveLoadManager;
@@ -2586,7 +2524,6 @@ unsigned int CombatMagicCasterRestore_GetCategory(const CombatMagicCasterRestore
 
 // @f4 0x1410560a0
 namespace ns_CombatMagicCasterRestore_CheckStartCast {
-class HandleManager;
 class ActorValueInfo;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -2605,15 +2542,7 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (Actor: its TESObjectREFR base is at 0; its own members are not used here)
-class Actor : public TESObjectREFR
-{
-};
 
-// src: RTTI (EffectSetting: TESForm at 0; its own members are not used here)
-class EffectSetting : public TESForm
-{
-};
 
 // src: PC_PDB_2019 (NiPointer<Actor>)
 // Holds the pointer only: the reference it stands for is dropped by the caller.
@@ -2678,11 +2607,6 @@ public:
     float fTargetTime;          // 04
 };
 
-// src: PC_PDB_2019 (CombatBlackboardKey<AITimer>)
-template <class T>
-class CombatBlackboardKey
-{
-};
 
 // src: PC_PDB_2019 (CombatBlackboard)
 class CombatBlackboard
@@ -3308,11 +3232,6 @@ inline bool AITimer::IsFinished() const {
     return (AITimer_fTimer - fStartTime) >= fTimer;
 }
 
-template <class T>
-class CombatBlackboardKey {
-public:
-    uint32_t uiKey;
-};
 
 extern CombatBlackboardKey<AITimer> MagicStaggerRestrictionTimerKey;
 
@@ -3659,7 +3578,6 @@ public:
     return AITimer_fTimer - fStartTime >= fTargetTime;
   }
 };
-template <class T> class CombatBlackboardKey;
 class CombatBlackboard {
 public:
   template <class T>
@@ -3943,14 +3861,6 @@ public:
 
 class CombatHandlePtr;
 
-// src: PDB 1.10.155
-template <class T, class Manager>
-class BSPointerHandleManagerInterface
-{
-public:
-    static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 3> > &a_handle,
-                                NiPointer<T> &a_spObject);
-};
 
 // src: PDB 1.10.155
 class BSHandleRefObject
@@ -4336,35 +4246,18 @@ int CombatMagicCasterBoundItem_GetCategory(Object* apObject)
 namespace ns_CombatMagicCasterBoundItem_CheckShouldEquip {
 class CombatController;
 class CombatGroup;
-class CombatState;
 class CombatInventory;
 class CombatBlackboard;
 class CombatBehaviorController;
 class CombatInventoryItemMagic;
 class CombatAimController;
-class CombatViewController;
 class CombatArea;
 class CombatTargetSelector;
 class CombatObject;
 class TESCombatStyle;
 class MagicItem;
 class TESAmmo;
-class HandleManager;
 
-// src: modding community, handle-managed reference counting on world references
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    long refCount;
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 // src: modding community for the form type and weapon ammunition
 class TESForm {
@@ -4382,9 +4275,6 @@ public:
     FormType formType;
 };
 
-// src: RTTI and modding community, the handle reference-counting base
-class TESObjectREFR : public TESForm, public BSHandleRefObject {};
-class Actor : public TESObjectREFR {};
 
 // src: PC_PDB_2019 0x140023870
 template <class T>
@@ -4706,7 +4596,6 @@ int CombatMagicCasterArmor_GetCategory(Object* apObject)
 namespace ns_CombatMagicCasterArmor_CheckShouldEquip {
 class TESObjectCELL;
 
-class BSFixedString;
 
 class HandleManager;
 class BSHandleRefObject {
@@ -4977,14 +4866,6 @@ public:
 
 class CombatHandlePtr;
 
-// src: PDB 1.10.155
-template <class T, class Manager>
-class BSPointerHandleManagerInterface
-{
-public:
-    static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 3> > &a_handle,
-                                NiPointer<T> &a_spObject);
-};
 
 // src: PDB 1.10.155
 class BSHandleRefObject
@@ -5554,7 +5435,6 @@ public:
   float fStartTime, fTargetTime;
   bool IsExpired() const throw() { return AITimer_fTimer - fStartTime >= fTargetTime; }
 };
-template <class T> class CombatBlackboardKey;
 class CombatBlackboard {
 public:
   template <class T> T GetValue(const CombatBlackboardKey<T> &arKey) const throw();

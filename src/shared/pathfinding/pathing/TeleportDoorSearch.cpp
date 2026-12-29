@@ -14,6 +14,10 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
+#include "shared/BSPathingLockData.h"
+#include "BSTArray_inst.h"
+#include "TESObjectREFR.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
 
 // @f4 0x14077c8a0
 namespace ns_TeleportDoorSearch_ctor {
@@ -111,7 +115,6 @@ public:
     bool bWorldMapOnly;         // 48
 };
 
-class BSPathingLockData;
 
 enum TELEPORT_DOOR_PATH_RESTRICTION {
     kRestrictionNone = 0,
@@ -470,9 +473,6 @@ template void ArrayReverse<ParentSpaceNode, BSTArrayHeapAllocator>(BSTArray<Pare
 
 // @f4 0x14077d610
 namespace ns_ArrayReverse_TeleportLink_BSTArrayHeapAllocator {
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
 struct TeleportLink
 {
@@ -706,7 +706,6 @@ bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, Unknown_Functor& functor, uin
 
 class TESWorldSpace;
 class TESObjectCELL;
-class TESObjectREFR;
 
 // A point in space.  src: PC_PDB_2019 NiPoint3
 class NiPoint3 {
@@ -2253,9 +2252,6 @@ public:
     AStarNode* pNextNode;         // +0x50
 };
 
-struct BSTObjectArenaHeapAlloc
-{
-};
 
 // Fixed-size arena of preallocated nodes.
 template <class Item, class Alloc, unsigned int BlockSize>
@@ -2364,9 +2360,6 @@ public:
     AStarNode* pNextNode;         // +0x50
 };
 
-struct BSTObjectArenaHeapAlloc
-{
-};
 
 template <class Item, class Alloc, unsigned int BlockSize>
 class AStarNodeHeap;

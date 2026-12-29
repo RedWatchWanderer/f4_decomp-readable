@@ -5,6 +5,9 @@
 #include <new>
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
+#include "MemoryManager.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
 
 // @f4 0x140a01e60
 namespace ns_FlatScreenModel_dtor {
@@ -510,7 +513,6 @@ void BSTGlobalEvent_EventSource_UIAdvanceMenusFunctionCompleteEvent_dtor(void *p
 // @f4 0x140a026f0
 namespace ns_BSTEventSink_UIAdvanceMenusFunctionCompleteEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -723,16 +725,7 @@ enum BSEventNotifyControl {
     BSEventNotifyControl_Stop = 1
 };
 
-template <class Event>
-class BSTEventSource;
 
-// Receives events of one type.  src: RTTI
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 struct UIAdvanceMenusFunctionCompleteEvent;
 

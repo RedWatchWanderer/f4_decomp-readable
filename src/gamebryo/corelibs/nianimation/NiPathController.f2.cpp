@@ -7,6 +7,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <cmath>
+#include "shared/NiTFlags.h"
 
 // @f4 0x141c408d0
 namespace ns_NiPathController_IsEqual {
@@ -313,11 +314,6 @@ public:
     T* ptr;
 };
 
-template<class T, class Owner> class NiTFlags
-{
-public:
-    T bits;
-};
 
 class NiTimeController { unsigned char controllerState[72]; };
 class NiFloatData;
@@ -395,11 +391,6 @@ public:
     T* ptr;
 };
 
-template<class T, class Owner> class NiTFlags
-{
-public:
-    T bits;
-};
 
 class NiTimeController { unsigned char controllerState[72]; };
 class NiFloatData;

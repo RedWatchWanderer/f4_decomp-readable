@@ -26,6 +26,8 @@
 #include "shared/PoolOwner.h"
 #include "shared/ScatterEntry.h"
 #include "shared/ScatterTableEntry.h"
+#include "shared/NavMeshInfo.h"
+#include "Setting.h"
 
 // @f4 0x14074da80
 namespace ns_NavMeshInfoMap_dtor {
@@ -136,14 +138,6 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& crc, uint32_t value, uint32_t seed);
 }
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t writerThread;
-    volatile uint32_t lockValue;
-};
 
 // Read lock held through a pointer (released only when set).
 struct ReadLockScope {
@@ -276,7 +270,6 @@ BSNavmeshInfo* NavMeshInfoMap::GetNavMeshInfoFixID(unsigned int auiNavMeshID)
 
 // @f4 0x14074ed20
 namespace ns_NavMeshInfoMap_GetNavmeshInfo {
-class NavMeshInfo;
 
 struct BSReadWriteLock {
     uint32_t threadID;
@@ -1117,12 +1110,6 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
 
 // @f4 0x140751720
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSTArray_BSNavmeshInfo {
-struct ScatterTableEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterTableEntry* next;
-};
 
 struct ScatterTable
 {
@@ -2539,7 +2526,6 @@ uint32_t BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Add_NavMeshInfoMap(Pointer
 // @f4 0x1407531f0
 namespace ns_BSTArray_NavMeshInfo_BSScrapArrayAllocator_Add {
 class ScrapHeap;    // src: PDB 1.10.155
-class NavMeshInfo;  // src: PDB 1.10.155
 
 // BSScrapArrayAllocator  // src: PDB 1.10.155
 struct BSScrapArrayAllocator
@@ -2612,14 +2598,6 @@ uint32_t BSTArray_unsigned_int64_BSScrapArrayAllocator_Add(ScrapArray* array, vo
 
 // @f4 0x1407532b0
 namespace ns_BSTArray_AddUninitialized_BSNavmeshInfo_BSScrapArrayAllocator {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -3647,12 +3625,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint32_t, 8-byte value> (24-byte entry)  // src: modding community
-struct ScatterTableEntry {
-    uint32_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-};
 
 struct BSTScatterTable;
 extern "C" void BSTScatterTableKernel_SetAt_NavMeshInfo_BSTScatterTableHeapAllocator(
@@ -4184,12 +4156,6 @@ void Array::BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_SetAllocSize_NavMeshInf
 
 // @f4 0x140754920
 namespace ns_BSTScatterTableKernel_SetAt_NavMeshInfo_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -4476,15 +4442,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_NavMeshInfoMap()
 
 // @f4 0x142a64c30
 namespace ns_init_bFixNavmeshInfosOnLoadSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -4508,15 +4466,7 @@ void InitINISetting_bFixNavmeshInfosOnLoad_Pathfinding()
 
 // @f4 0x142a64c90
 namespace ns_init_bUseTaskletsToRecomputeBoundsSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton

@@ -3,6 +3,7 @@
 #include <new>
 #include <limits.h>
 #include <stdint.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141ac7990
 namespace ns_hkVertexFormat_Element_getText {
@@ -53,26 +54,7 @@ void* hkVertexFormat_ctor_hkMeshVertexBuffer_2(void* apThis)
 namespace ns_hkVertexFormat_operator_eq {
 typedef unsigned char hkUint8;
 
-template<typename ENUM, typename STORAGE>
-class hkEnum
-{
-public:
-    bool operator==(ENUM e) const { return m_storage == static_cast<STORAGE>(e); }
-    bool operator!=(ENUM e) const { return m_storage != static_cast<STORAGE>(e); }
-    operator ENUM() const { return static_cast<ENUM>(m_storage); }
 
-    STORAGE m_storage;
-};
-
-template<typename BITS, typename STORAGE>
-class hkFlags
-{
-public:
-    STORAGE get() const { return m_storage; }
-    bool operator==(const hkFlags& f) const { return f.m_storage == m_storage; }
-
-    STORAGE m_storage;
-};
 
 struct hkVertexFormat
 {

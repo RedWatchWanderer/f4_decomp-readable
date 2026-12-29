@@ -20,16 +20,16 @@
 #include "shared/ScatterGrowSlot.h"
 #include "shared/ScatterTableCounts.h"
 #include "shared/ScrapBuffer.h"
+#include "TESFileContainer.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/IFormFactory.h"
+#include "MemoryManager.h"
 
 // @f4 0x1402d62f0
 namespace ns_BGSMaterialSwap_ctor {
-class BSFixedString;
 class TESFileArray;
 
 
-struct TESFileContainer {
-    const TESFileArray* files;
-};
 
 class TESForm : public BaseFormComponent {
 public:
@@ -43,10 +43,8 @@ protected:
     uint8_t cFormType;
 };
 
-struct BSTScatterTableDefaultKVStorage;
 template <class Key, class Value, class Storage> struct BSTScatterTableEntry;
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 template <class Key, class Value> class BSTScatterTableKernel
     : BSTScatterTableTraits<Key, Value>, BSTScatterTableDefaultHashPolicy<Key> {
@@ -324,9 +322,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& crc, uint64_t key, uint32_t seed);
 }
 
-struct NoOpPreviousValueFunctor
-{
-};
 
 // src: RTTI (BGSMaterialSwap)
 class BGSMaterialSwap : public TESForm
@@ -905,12 +900,6 @@ public:
     }
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // src: PC_PDB_2019
 class BGSMaterialSwap : public TESForm
@@ -1092,7 +1081,6 @@ public:
     };
 };
 
-struct BSTScatterTableDefaultKVStorage;
 
 template <class Key, class Value, class Storage>
 struct BSTScatterTableEntry {
@@ -1102,7 +1090,6 @@ struct BSTScatterTableEntry {
 };
 
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 template <class Key, class Value, class Storage, class Hash, class Allocator,
           unsigned int InitialSize>
@@ -1518,26 +1505,8 @@ Destination::Destination(void* owner, const BSFixedString& name, const CountedSt
 
 // @f4 0x1402d7d50
 namespace ns_ConcreteFormFactory_BGSMaterialSwap_145_ctor {
-class TESForm;
 class BGSMaterialSwap;
 
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -1676,7 +1645,6 @@ void BSTScatterTableEntry_dtor_BGSMaterialSwap(Object* obj)
 
 // @f4 0x1402d7f60
 namespace ns_ConcreteFormFactory_BGSMaterialSwap_145_dtor {
-class TESForm;
 class BGSMaterialSwap;
 
 // Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
@@ -1733,10 +1701,6 @@ void* BGSMaterialSwap_Entry_operator_assign(void* apArg1, void* apArg2)
 
 // @f4 0x1402d8080
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSMaterialSwap {
-// BSFixedString: a single reference-counted string handle.  // src: F4SE
-struct BSFixedString {
-    void* m_data;
-};
 
 // BGSMaterialSwap::Entry, the mapped value stored in the material swap table.  // src: PDB 1.10.155
 struct BGSMaterialSwapEntry {
@@ -2099,7 +2063,6 @@ void BSTScatterTableKernel_ConstructEntry_BGSMaterialSwap(MaterialSwapTableEntry
 
 // @f4 0x1402d8510
 namespace ns_ConcreteFormFactory_BGSMaterialSwap_145_Create {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
@@ -2119,7 +2082,6 @@ public:
     unsigned char formType;
 };
 
-class BSFixedString;
 extern char BSTScatterTableKernel_deadbeef_BGSMaterialSwap;
 
 template<class Key, class Value>

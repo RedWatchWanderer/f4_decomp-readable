@@ -5,6 +5,8 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hkDataObject_Handle.h"
 #include "shared/hkStringMapOperations.h"
+#include "havok_base.h"
+#include "shared/hkCachedHashMap.h"
 
 // @f4 0x1417e8790
 namespace ns_Writer_MemberWriteFlags_ctor {
@@ -31,7 +33,6 @@ Writer::MemberWriteFlags::MemberWriteFlags(int nm)
 
 // @f4 0x1417e8850
 namespace ns_Writer_ctor {
-class hkStreamWriter;
 class hkTagfileWriter {
 public:
   class AddDataObjectListener;
@@ -44,7 +45,6 @@ public:
   hkOArchive(hkStreamWriter *, hkBool);
 };
 
-struct hkStringMapOperations {};
 struct StringMap;
 extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(StringMap *, hkStringMapOperations);
 struct StringMap {
@@ -54,10 +54,6 @@ struct StringMap {
   void *m_allocator;
 };
 extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(void *, unsigned __int64, unsigned __int64);
-struct hkDataObject_Handle {
-  void *p0;
-  void *p1;
-};
 struct ObjectMap {
   void *m_elem;
   int m_numElems, m_hashMod;
@@ -141,21 +137,6 @@ struct hkContainerHeapAllocator
     static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; }
 };
 
-// src: Havok (hkLifoAllocator, reduced)
-class hkLifoAllocator
-{
-public:
-    void* m_vtable;                 // 00
-    void* m_impl;                   // 08
-    int m_slabSize;                 // 10
-    void* m_cur;                    // 18
-    void* m_end;                    // 20
-    void* m_firstNonLifoEnd;        // 28
-    void* m_cachedEmptySlab;        // 30
-    void* m_slabAllocator;          // 38
-    void* m_internalAllocator;      // 40
-    void* m_externalAllocator;      // 48
-};
 
 // src: Havok (hkMemoryRouter, one per thread, found through a TLS slot)
 class hkMemoryRouter
@@ -899,7 +880,6 @@ void Writer::_writeArrayItems(const hkDataArray& arr, int asize)
 namespace ns_Writer_writeMembersCommon {
 class hkDataClassImpl;
 class hkDataWorld;
-struct hkDataObject_Handle;
 class hkDataObjectImpl;
 class hkTypeManager { public: struct Type; };
 struct hkDataClass_MemberInfo {
@@ -1542,18 +1522,6 @@ class hkOArchive : public hkReferencedObject
 		hkBool m_byteSwap;
 };
 
-template <typename OPS, typename ALLOC>
-class hkCachedHashMap
-{
-	public:
-
-		hkUlong getWithDefault( hkUlong key, hkUlong def ) const;
-
-		void* m_elem;
-		int m_numElems;
-		int m_hashMod;
-		OPS m_ops;
-};
 
 template <typename MapValue, typename ALLOC=hkContainerHeapAllocator>
 class hkStringMap
@@ -2209,18 +2177,6 @@ class hkOArchive : public hkReferencedObject
 		hkBool m_byteSwap;
 };
 
-template <typename OPS, typename ALLOC>
-class hkCachedHashMap
-{
-	public:
-
-		hkUlong getWithDefault( hkUlong key, hkUlong def ) const;
-
-		void* m_elem;
-		int m_numElems;
-		int m_hashMod;
-		OPS m_ops;
-};
 
 template <typename MapValue, typename ALLOC=hkContainerHeapAllocator>
 class hkStringMap

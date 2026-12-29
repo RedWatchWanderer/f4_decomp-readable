@@ -5,6 +5,9 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include <string.h>
+#include "shared/TableEntry.h"
+#include "shared/HandleManager.h"
+#include "shared/ScaleformHeap.h"
 
 // @f4 0x142323070
 namespace ns_Scaleform_Render_Viewport_GetClippedRect_int {
@@ -501,12 +504,6 @@ public:
 
 extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
 
-struct TableEntry
-{
-    unsigned long long key;
-    void* value;
-    void* next;
-};
 
 struct TableData
 {
@@ -560,12 +557,6 @@ public:
 
 extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
 
-struct TableEntry
-{
-    unsigned long long key;
-    void* value;
-    void* next;
-};
 
 struct TableData
 {
@@ -619,12 +610,6 @@ public:
 
 extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
 
-struct TableEntry
-{
-    unsigned long long key;
-    void* value;
-    void* next;
-};
 
 struct TableData
 {
@@ -678,12 +663,6 @@ public:
 
 extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
 
-struct TableEntry
-{
-    unsigned long long key;
-    void* value;
-    void* next;
-};
 
 struct TableData
 {
@@ -737,12 +716,6 @@ public:
 
 extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
 
-struct TableEntry
-{
-    unsigned long long key;
-    void* value;
-    void* next;
-};
 
 struct TableData
 {
@@ -796,12 +769,6 @@ public:
 
 extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
 
-struct TableEntry
-{
-    unsigned long long key;
-    void* value;
-    void* next;
-};
 
 struct TableData
 {
@@ -916,7 +883,6 @@ void Scaleform_Render_MeshKeyManager_dtor(Teardown* self)
 
 // @f4 0x142323ff0
 namespace ns_Scaleform_Render_PrimitiveFillManager_dtor {
-class HandleManager;
 
 class Manager
 {
@@ -938,12 +904,6 @@ public:
 
 extern HandleManager* Scaleform_Memory_pGlobalHeap;
 
-struct TableEntry
-{
-    int64_t key;
-    uint64_t unk08;
-    uint64_t unk10;
-};
 
 struct Table
 {
@@ -1158,17 +1118,6 @@ UnkObject *Scaleform_Render_HALNotify_scalar_deleting_dtor(UnkObject *object, un
 
 // @f4 0x142324480
 namespace ns_Scaleform_Render_MeshKeyManager_scalar_deleting_dtor {
-struct ScaleformHeap
-{
-    enum { kFreeSlot = 12 };
-    const void* const* dispatch;
-
-    void Free(void* memory)
-    {
-        typedef void (*FreeFunction)(ScaleformHeap*, void*);
-        reinterpret_cast<FreeFunction>(dispatch[kFreeSlot])(this, memory);
-    }
-};
 
 struct ResourceState;
 

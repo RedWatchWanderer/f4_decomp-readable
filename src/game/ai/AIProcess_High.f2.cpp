@@ -17,6 +17,15 @@
 #include "BSScrapArray.h"
 #include <new>
 #include <utility>
+#include "NiAVObject.h"
+#include "BSTSingletonImplicit.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "ActorPackage.h"
+#include "BSHandleRefObject.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "shared/ArrayEqualFunctor.h"
 
 // @f4 0x140e3bf70
 namespace ns_AIProcess_DelayPackAndProcEval {
@@ -210,7 +219,6 @@ extern "C" void AIProcess_FadeAndDelete(Cls* self, void* obj)
 
 // @f4 0x140e44cd0
 namespace ns_AIProcess_FadeUpdate {
-class NiAVObject;
 class TESBoundObject;
 class Actor;
 
@@ -410,11 +418,6 @@ bool AIProcess::FadeUpdate(Actor* actor, float fadeSeconds)
 namespace ns_AIProcess_SetRegenDelay {
 class ActorValueInfo;
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class ActorValue : public BSTSingletonImplicit<ActorValue> {
 public:
@@ -777,7 +780,6 @@ public:
   BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 
 template <class Handle> class BSPointerHandleManager {
 public:
@@ -786,7 +788,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -848,12 +849,6 @@ public:
     BSSimpleList<ActorHandle> EscortedActors;
     int GetNumEscortedActorsOfType(Actor *,TESBoundObject *);
     void AddEscortedActor(ActorHandle);
-};
-class ActorPackage {
-public:
-    char packageState[0x20];
-    float fPackageStartTime;
-    char flags[12];
 };
 class MiddleHighProcessData {
 public:
@@ -1377,12 +1372,6 @@ class ActorValueInfo;
 // Only the members this function needs. The layouts follow the PC_PDB_2019 base lists; names marked
 // "guess" are reasoned. Virtual slots named SlotXX are not called here and were not identified.
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 // The ActorValue singleton holds one ActorValueInfo pointer per actor value.
 class ActorValue : public BSTSingletonImplicit<ActorValue>
@@ -1422,16 +1411,7 @@ public:
     unsigned char cFormType;          // +1A
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-};
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 class IAnimationGraphManagerHolder
 {
@@ -1447,21 +1427,7 @@ public:
     virtual float GetActorValue(const ActorValueInfo& arInfo) const;  // parameter name is a guess
 };
 
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-};
 
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSTArray<BSTEventSink<Event>*> Sinks;               // +00 guess
-    BSTArray<BSTEventSink<Event>*> PendingRegisters;    // +18 guess
-    BSTArray<BSTEventSink<Event>*> PendingUnregisters;  // +30 guess
-    BSSpinLock Lock;                                    // +48 guess
-    bool bNotifying;                                    // +50 guess
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -1930,11 +1896,6 @@ namespace AnimationSpeedInformationTypes {
     };
 }
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
-template<class T, class U> struct ArrayEqualFunctor {
-    bool operator()(const T& lhs, const U& rhs) const { return lhs == rhs; }
-};
 
 template<class T, class F, class A, class U>
 unsigned Find(const BSTArray<T,A>&, const U&, unsigned, const F&);

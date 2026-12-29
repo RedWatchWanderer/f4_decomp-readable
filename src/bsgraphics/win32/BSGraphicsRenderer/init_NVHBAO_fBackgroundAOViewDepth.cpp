@@ -1,11 +1,7 @@
 #include "f4_common.h"
 #include "Setting.h"
+#include "shared/SettingLifetime.h"
 
-// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
-struct SettingLifetime
-{
-    ~SettingLifetime();
-};
 
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.

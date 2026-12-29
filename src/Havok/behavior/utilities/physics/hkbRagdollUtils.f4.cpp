@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <new>
 #include <string.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x1418a7320
 namespace ns_hkbRagdollUtils_setAnimationSkeletonClone {
@@ -29,25 +30,6 @@ __forceinline hkMemoryAllocator &hkContainerHeapAllocator::get(const void *)
     return *reinterpret_cast<hkMemoryAllocator *>(&hkContainerHeapAllocator_s_alloc);
 }
 
-class hkBool
-{
-  public:
-    unsigned char m_bool;
-    __forceinline hkBool()
-    {
-    }
-    __forceinline hkBool(bool value) : m_bool(value)
-    {
-    }
-    __forceinline void operator=(bool value)
-    {
-        m_bool = value;
-    }
-    __forceinline operator bool() const
-    {
-        return m_bool != 0;
-    }
-};
 
 enum hkResultEnum
 {

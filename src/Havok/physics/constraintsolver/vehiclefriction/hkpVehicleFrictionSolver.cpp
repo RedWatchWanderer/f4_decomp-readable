@@ -3,6 +3,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include <math.h>
+#include "shared/hkpVehicleFrictionStatus.h"
 
 // @f4 0x142011690
 namespace ns_hkVehicleFrictionDescriptionInitValues {
@@ -138,22 +139,6 @@ struct hkpVehicleFrictionAxisTmp
 	hkReal m_restForwardSlipImpulse;
 };
 
-// src: PDB 1.10.155
-struct hkpVehicleFrictionStatus
-{
-	struct AxisStatus
-	{
-		hkReal m_forward_slip_velocity;
-		hkReal m_side_slip_velocity;
-		hkReal m_skid_energy_density;
-		hkReal m_side_force;
-		hkReal m_delayed_forward_impulse;
-		hkReal m_sideRhs;
-		hkReal m_forwardRhs;
-		hkReal m_relativeSideForce;
-		hkReal m_relativeForwardForce;
-	};
-};
 
 // src: PDB 1.10.155
 struct hkpVehicleFrictionDescription

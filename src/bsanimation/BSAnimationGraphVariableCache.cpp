@@ -9,6 +9,10 @@
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "shared/ManagedObject.h"
+#include "Setting.h"
+#include "shared/hkbVariableValue.h"
+#include "shared/OwnedObject.h"
+#include "BSScrapArray.h"
 
 // @f4 0x141721220
 namespace ns_BSAnimationGraphVariableCacheNS_InitSDM {
@@ -258,10 +262,6 @@ bool BSAnimationGraphVariableCache::GetGraphVariable(unsigned int index, bool& o
 
 // @f4 0x1417217b0
 namespace ns_BSAnimationGraphVariableCache_GetGraphVariable_uint_int {
-struct hkbVariableValue
-{
-    int m_value;
-};
 
 struct VariableArray
 {
@@ -465,7 +465,6 @@ void BSTArray_ConstructItems_AnimVariableCacheInfo(Owner* owner, uint32_t index,
 
 // @f4 0x141721aa0
 namespace ns_Find_AnimVariableCacheInfo {
-struct hkbVariableValue;
 
 struct AnimVariableCacheInfo {
     BSFixedString VariableName;   // src: PDB 1.10.155
@@ -631,10 +630,6 @@ namespace ns_AnimVariableCacheInfo_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
-struct OwnedObject
-{
-    void* vtable;              // 0x00
-};
 
 void BSFixedString_dtor(OwnedObject* object);
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
@@ -691,15 +686,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base);                 // BSTArrayBase::~BS
 // The thread scrap-heap allocator. Its constructor is inline in the game (three zero stores); Deallocate is out of
 // line (0x141b114b0, bound by name). No destructor runs for it.  src: RTTI (class key), PC_PDB_2019 (Deallocate)
 class ScrapHeap;
-class BSScrapArrayAllocator {
-public:
-    BSScrapArrayAllocator() : heap(0), data(0), capacity(0) {}
-    void Deallocate();
-
-    ScrapHeap* heap;
-    void* data;
-    uint32_t capacity;
-};
 
 // Allocator-specific halves of the BSTArray constructor and destructor (overloads, so no traits types are needed).
 inline void BSTArrayConstructAllocator(BSTArrayHeapAllocator* allocator) { BSTArrayHeapAllocator_ctor(allocator); }
@@ -930,7 +916,6 @@ void BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_InitialReserve(Object*
 
 // @f4 0x141722490
 namespace ns_BSTArray_hkbVariableValue_BSTArrayHeapAllocator_SetSize {
-class hkbVariableValue;
 
 extern "C" bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 extern "C" bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount,
@@ -992,15 +977,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSAnimationGraphVariableCache()
 
 // @f4 0x142ae1330
 namespace ns_init_bUseVariableCacheS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -1024,16 +1001,7 @@ void InitINISetting_bUseVariableCache_Animation()
 
 // @f4 0x142bfc9e0
 namespace ns_atexit_bUseVariableCacheS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bUseVariableCacheS;

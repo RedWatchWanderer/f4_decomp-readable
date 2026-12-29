@@ -18,6 +18,8 @@
 #include "shared/PoolEntry.h"
 #include "shared/PoolOwner.h"
 #include "shared/TableEntry.h"
+#include "TESForm.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140b14ba0
 namespace ns_ExamineConfirmMenu_InitData_ctor {
@@ -95,7 +97,6 @@ uint64_t ExamineConfirmMenu_InitDataScrap_ctor(uint64_t arg1, uint64_t arg2, uin
 
 // @f4 0x140b14d40
 namespace ns_ExamineConfirmMenu_InitDataRepairFailure_ctor {
-class TESForm;
 class TESBoundObject;
 class BSTDefaultScatterTable;
 class BSScatterTable;
@@ -112,7 +113,6 @@ template <class T1, class T2> struct BSTTuple {
     T2 second;
 };
 
-template <class T, class Alloc> class BSTArray;
 
 // An interned string and its case-sensitive twin; both hold a pointer into the string table.
 class BSFixedString {
@@ -1609,7 +1609,6 @@ public:
     void* pData;
 };
 
-class TESForm;
 class TESBoundObject;
 struct BGSTypedFormValuePair { union SharedVal { unsigned int i; float f; }; };
 template <class A, class B> struct BSTTuple { A first; B second; };

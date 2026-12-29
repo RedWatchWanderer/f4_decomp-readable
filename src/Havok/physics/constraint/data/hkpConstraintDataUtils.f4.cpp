@@ -6,31 +6,11 @@
 
 // @f4 0x1417bf7b0
 namespace ns_hkpConstraintDataUtils_convertToPowered {
-class hkOstream
-{
-public:
-    virtual ~hkOstream();
-    hkOstream& operator<<(const char* text);
 
-    char reserved[0x18];
-};
-
-class hkErrStream : public hkOstream
-{
-public:
-    hkErrStream(void* buf, int bufSize);
-    virtual ~hkErrStream();
-};
 
 extern const char str_Cannot_convert_constraint_data_to_a_powe[];
 void hkError_messageWarning(int id, const char* description, const char* file, int line);
 
-class hkBool
-{
-public:
-    hkBool(bool b) : m_bool(b) {}
-    char m_bool;
-};
 
 struct hkpConstraintRuntime;
 
@@ -619,11 +599,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 extern "C" void hkString_memCpy(void* dst, const void* src, int nbytes);
 
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-};
 
 struct hkMemoryRouter {
     unsigned char pad[0x58];

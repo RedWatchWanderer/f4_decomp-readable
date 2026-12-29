@@ -12,6 +12,10 @@
 #include "MemoryManager.h"
 #include "shared/InstancePool.h"
 #include "shared/PoolState.h"
+#include "NiBound.h"
+#include "NiObject.h"
+#include "NiAVObject.h"
+#include "shared/TargetStruct.h"
 
 // @f4 0x140396300
 namespace ns_ImageSpaceModifierInstance_UpdateAge {
@@ -377,7 +381,6 @@ public:
   InstanceList modifiers;
 };
 extern TES *tes_2;
-class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void *NiPointer_ImageSpaceModifierInstance_operator_assign_TES(void *, void *);
@@ -864,11 +867,6 @@ extern char ImageSpaceModifierInstanceDOF_vftable[];
 extern void NiObject_ctor(void* apObject);
 extern void ImageSpaceManager_GetDepthOfFieldParamsFromWorldBound(const void* apBound, float* apParams);
 
-struct NiBound
-{
-    float center[3];
-    float radius;
-};
 
 struct NiAVObject
 {
@@ -878,11 +876,6 @@ struct NiAVObject
     NiBound worldBound;
 };
 
-struct NiPoint2
-{
-    float x;
-    float y;
-};
 
 struct ImageSpaceModData
 {
@@ -973,7 +966,6 @@ void ImageSpaceModifierInstanceDOF::PrintInfo(char* buffer)
 
 // @f4 0x1403975b0
 namespace ns_ImageSpaceModifierInstanceDOF_Trigger {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) unsigned etMemContextS;
@@ -1100,7 +1092,6 @@ ImageSpaceModifierInstanceDOF *ImageSpaceModifierInstanceDOF_Trigger(float dista
 
 // @f4 0x1403977f0
 namespace ns_ImageSpaceModifierInstanceDOF_Trigger_NiAVObject {
-class MemoryManager;
 extern void MemoryManager_UpdateInitState(char*, unsigned*) throw();
 extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool) throw();
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -1118,18 +1109,6 @@ static inline void* Allocate(size_t size) throw() {
     return MemoryManager_Allocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), size, 0, false);
 }
 
-class NiObject {
-protected:
-    NiObject() throw();
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-    void IncRefCount() throw() { _InterlockedIncrement(&m_uiRefCount); }
-    void Destroy() throw() { DeleteThis(); }
-    void DecRefCount() throw() { unsigned count = _InterlockedDecrement(&m_uiRefCount); if (!count) Destroy(); }
-};
-class NiAVObject : public NiObject {};
 template<class T> class NiPointer {
 public:
     T* ptr;
@@ -1240,7 +1219,6 @@ int ImageSpaceModifierInstanceRB_PrintInfo(TransformInfo* info, char* buffer)
 
 // @f4 0x140397d70
 namespace ns_ImageSpaceModifierInstanceRB_Trigger_NiPoint2 {
-class MemoryManager;
 extern void MemoryManager_UpdateInitState(char*, unsigned*) throw();
 extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool) throw();
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -1269,7 +1247,6 @@ public:
     void Destroy() throw() { DeleteThis(); }
     void DecRefCount() throw() { unsigned count = _InterlockedDecrement(&m_uiRefCount); if (!count) Destroy(); }
 };
-class NiAVObject : public NiObject {};
 template<class T> class NiPointer {
 public:
     T* ptr;
@@ -1781,11 +1758,6 @@ const NiRTTI* ImageSpaceModifierInstance_GetRTTI(const ImageSpaceModifierInstanc
 
 // @f4 0x140398660
 namespace ns_BSSimpleList_NiPointer_ImageSpaceModifierInstance_IsEmpty {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
 
 extern "C" bool BSSimpleList_NiPointer_ImageSpaceModifierInstance_IsEmpty(TargetStruct* self)
 {

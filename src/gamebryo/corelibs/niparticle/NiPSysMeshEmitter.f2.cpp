@@ -9,6 +9,7 @@
 #include <xmmintrin.h>
 #include <math.h>
 #include <cmath>
+#include "shared/Point3.h"
 
 // @f4 0x141c58cc0
 namespace ns_NiPSysMeshEmitter_IsEqual {
@@ -363,9 +364,6 @@ struct GeometryData {
   unsigned char *weights;
 };
 extern void *BSPositionData_TagS;
-struct Point3 {
-  float x, y, z;
-};
 extern const Point3 NiPoint3_ZERO;
 extern float DirectX_PackedVector_XMConvertHalfToFloat(unsigned short);
 static inline void readPoint(Point &point, const unsigned short *stream) {

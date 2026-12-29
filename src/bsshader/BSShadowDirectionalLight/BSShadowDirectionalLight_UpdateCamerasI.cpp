@@ -20,6 +20,8 @@
 #include <intrin.h>
 #include <immintrin.h>
 #include <math.h>
+#include "NiObject.h"
+#include "shared/PointerList.h"
 
 using namespace DirectX;
 
@@ -235,7 +237,6 @@ class NiControllerManager;
 class NiGeometry;
 class NiLight;
 class NiNode;
-class NiObject;
 class NiObjectGroup;
 class NiParticleSystem;
 class NiParticles;
@@ -416,13 +417,6 @@ public:
 enum BATCHRENDERER_CREATION_MODE { BCM_DEFAULT = 99 };
 namespace BSShaderManager { enum etRenderMode { ShadowMapMode = 16 }; }
 
-// List, index table and array view names are local to this file.
-struct PointerList
-{
-    void* m_pkHead;
-    void* m_pkTail;
-    unsigned m_kAllocator;
-};
 struct FadeNodeList : PointerList { void* pFence; };
 struct SunOcclusionTest
 {

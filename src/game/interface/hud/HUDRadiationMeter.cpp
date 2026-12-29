@@ -14,6 +14,11 @@
 #include "shared/NiRefObj.h"
 #include "shared/OptionalEventValue.h"
 #include "shared/OwnerStandIn.h"
+#include "shared/FixedLengthMemoryManagementPol.h"
+#include "MemoryManager.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
+#include "shared/BSTValueRequestEvent.h"
 
 // @f4 0x140aa7590
 namespace ns_HUDRadiationMeter_UpdateDisplayObject {
@@ -1043,7 +1048,6 @@ namespace ns_BSStringT_char_16_FixedLengthMemoryManagementPol_operator_eq {
 // src: PC_PDB_2019 0x140aa8970
 // BSStringT<char,16,FixedLengthMemoryManagementPol>::operator==
 
-struct FixedLengthMemoryManagementPol;
 
 extern const char str_empty;
 
@@ -1101,7 +1105,6 @@ bool NamedObject::BSStringT_char_16_FixedLengthMemoryManagementPol_operator_ne(c
 // @f4 0x140aa8ab0
 namespace ns_BSTEventSink_CurrentRadsDisplayMagnitude_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -1748,19 +1751,8 @@ enum BSEventNotifyControl {
     BSEventNotifyControl_Stop = 1
 };
 
-template <class Event>
-class BSTEventSource;
 
-// Receives events of one type.  src: RTTI
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(Event& event, BSTEventSource<Event>* source) = 0;
-};
 
-template <class T0>
-class BSTValueRequestEvent;
 struct CurrentRadsDisplayMagnitude;
 
 namespace BSTGlobalEvent {

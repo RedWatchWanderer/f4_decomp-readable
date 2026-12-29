@@ -6,6 +6,8 @@
 #include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // src: PC_PDB_2019 0x1403b3600 (function name, the local's name)
 // src: PDB 1.10.155 (class, struct, member and template names of the stand-in types; template parameter names are
@@ -15,12 +17,6 @@
 void BSReadWriteLock_LockForRead(BSReadWriteLock* apLock);
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* apLock);
 
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& arLock) { BSReadWriteLock_LockForRead(&arLock); }
-    static void Unlock(T& arLock) { BSReadWriteLock_UnlockRead(&arLock); }
-};
 
 typedef BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> BSAutoReadLock;
 
@@ -86,11 +82,6 @@ struct BSTScatterTableEntry : public TStorage<TLookup, TStored>
     BSTScatterTableEntry* pNext;
 };
 
-// src: PDB 1.10.155 (struct template BSTScatterTableHeapAllocator; empty)
-template <class TEntry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 // src: PDB 1.10.155 (struct template BSTScatterTableTraits; the typedef names are ours)
 template <class TLookup, class TStored, template <class, class> class TStorage, class THashPolicy, class TAllocator,

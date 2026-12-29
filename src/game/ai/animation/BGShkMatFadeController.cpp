@@ -2,14 +2,15 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BSFixedString.h"
+#include "shared/BShkNonTransformController.h"
+#include "shared/BSTDerivedCreator.h"
 
 // @f4 0x140f9a690
 namespace ns_AutoRegisterCreator_ctor_BGShkMatFadeController {
 class BGShkMatFadeController;
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class BShkNonTransformController;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
 template <class T>
@@ -384,13 +385,7 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 
 class BGShkMatFadeController;
 
-template <class TDerived, class TBase> struct BSTDerivedCreator;
 
-// src: RTTI (.?AVBShkNonTransformController@@)
-class BShkNonTransformController {
-public:
-    virtual ~BShkNonTransformController() {}
-};
 
 // src: RTTI (slot 2 of BSTDerivedCreator<BGShkMatFadeController, BShkNonTransformController>'s vtable, shared by the factory classes built on it). Destroys an object
 // this creator made: deletes it through its virtual destructor.

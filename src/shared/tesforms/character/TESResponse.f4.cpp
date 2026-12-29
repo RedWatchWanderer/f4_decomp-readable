@@ -1,6 +1,7 @@
 // Functions of shared/tesforms/character/TESResponse in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "shared/SaveSource.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140612680
 namespace ns_TESResponse_GetSpeakerIdle {
@@ -9,17 +10,6 @@ class TESIdleForm;
 // src: modding community (Buffout 4 PDB); class key unknown (no RTTI)
 class TESResponse;
 
-// A lock that many readers or one writer can hold.  src: modding community (Buffout 4 PDB)
-class BSReadWriteLock {
-public:
-    // BSReadWriteLock::LockForRead  // src: modding community (Buffout 4 PDB)
-    void LockForRead();
-    // BSReadWriteLock::UnlockRead  // src: modding community (Buffout 4 PDB)
-    void UnlockRead();
-
-    uint32_t writerThread;
-    long lockCount;
-};
 
 // Holds a read lock for its lifetime.  src: modding community (Buffout 4 PDB)
 struct BSAutoReadLock {
@@ -106,17 +96,6 @@ class TESIdleForm;
 // src: modding community (Buffout 4 PDB); class key unknown (no RTTI)
 class TESResponse;
 
-// A lock that many readers or one writer can hold.  src: modding community (Buffout 4 PDB)
-class BSReadWriteLock {
-public:
-    // BSReadWriteLock::LockForRead  // src: modding community (Buffout 4 PDB)
-    void LockForRead();
-    // BSReadWriteLock::UnlockRead  // src: modding community (Buffout 4 PDB)
-    void UnlockRead();
-
-    uint32_t writerThread;
-    long lockCount;
-};
 
 // Holds a read lock for its lifetime.  src: modding community (Buffout 4 PDB)
 struct BSAutoReadLock {
@@ -203,17 +182,6 @@ class BGSSoundDescriptorForm;
 // src: modding community (Buffout 4 PDB); class key unknown (no RTTI)
 class TESResponse;
 
-// A lock that many readers or one writer can hold.  src: modding community (Buffout 4 PDB)
-class BSReadWriteLock {
-public:
-    // BSReadWriteLock::LockForRead  // src: modding community (Buffout 4 PDB)
-    void LockForRead();
-    // BSReadWriteLock::UnlockRead  // src: modding community (Buffout 4 PDB)
-    void UnlockRead();
-
-    uint32_t writerThread;
-    long lockCount;
-};
 
 // Holds a read lock for its lifetime.  src: modding community (Buffout 4 PDB)
 struct BSAutoReadLock {
@@ -300,17 +268,6 @@ class BGSCameraPath;
 // src: modding community (Buffout 4 PDB); class key unknown (no RTTI)
 class TESResponse;
 
-// A lock that many readers or one writer can hold.  src: modding community (Buffout 4 PDB)
-class BSReadWriteLock {
-public:
-    // BSReadWriteLock::LockForRead  // src: modding community (Buffout 4 PDB)
-    void LockForRead();
-    // BSReadWriteLock::UnlockRead  // src: modding community (Buffout 4 PDB)
-    void UnlockRead();
-
-    uint32_t writerThread;
-    long lockCount;
-};
 
 // Holds a read lock for its lifetime.  src: modding community (Buffout 4 PDB)
 struct BSAutoReadLock {
@@ -395,17 +352,6 @@ namespace ns_TESResponse_GetCameraTargetAlias {
 // src: modding community (Buffout 4 PDB); class key unknown (no RTTI)
 class TESResponse;
 
-// A lock that many readers or one writer can hold.  src: modding community (Buffout 4 PDB)
-class BSReadWriteLock {
-public:
-    // BSReadWriteLock::LockForRead  // src: modding community (Buffout 4 PDB)
-    void LockForRead();
-    // BSReadWriteLock::UnlockRead  // src: modding community (Buffout 4 PDB)
-    void UnlockRead();
-
-    uint32_t writerThread;
-    long lockCount;
-};
 
 // Holds a read lock for its lifetime.  src: modding community (Buffout 4 PDB)
 struct BSAutoReadLock {
@@ -490,17 +436,6 @@ namespace ns_TESResponse_GetCameraLocationAlias {
 // src: modding community (Buffout 4 PDB); class key unknown (no RTTI)
 class TESResponse;
 
-// A lock that many readers or one writer can hold.  src: modding community (Buffout 4 PDB)
-class BSReadWriteLock {
-public:
-    // BSReadWriteLock::LockForRead  // src: modding community (Buffout 4 PDB)
-    void LockForRead();
-    // BSReadWriteLock::UnlockRead  // src: modding community (Buffout 4 PDB)
-    void UnlockRead();
-
-    uint32_t writerThread;
-    long lockCount;
-};
 
 // Holds a read lock for its lifetime.  src: modding community (Buffout 4 PDB)
 struct BSAutoReadLock {
@@ -585,17 +520,6 @@ namespace ns_TESResponse_GetStopOnSceneEnd {
 // src: modding community (Buffout 4 PDB); class key unknown (no RTTI)
 class TESResponse;
 
-// A lock that many readers or one writer can hold.  src: modding community (Buffout 4 PDB)
-class BSReadWriteLock {
-public:
-    // BSReadWriteLock::LockForRead  // src: modding community (Buffout 4 PDB)
-    void LockForRead();
-    // BSReadWriteLock::UnlockRead  // src: modding community (Buffout 4 PDB)
-    void UnlockRead();
-
-    uint32_t writerThread;
-    long lockCount;
-};
 
 // Holds a read lock for its lifetime.  src: modding community (Buffout 4 PDB)
 struct BSAutoReadLock {

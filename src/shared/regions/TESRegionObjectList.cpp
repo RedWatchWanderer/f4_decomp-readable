@@ -746,7 +746,6 @@ struct ListNode
     ListNode* next;
 };
 
-struct MemoryManager;
 
 typedef void (*DisposeNode)(ListNode* node, void* context);
 

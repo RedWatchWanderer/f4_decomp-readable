@@ -17,6 +17,10 @@
 #include <intrin.h>
 #include <new>
 #include "shared/NiTFlags.h"
+#include "AIProcess.h"
+#include "ACTOR_CRITICAL_STAGE.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "ActorState.h"
 
 // @f4 0x140d6e9a0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -45,7 +49,6 @@ namespace PerkValueEvents {
 struct ActorCPMEvent;
 
 class BGSLocation;
-class AIProcess;
 class ActorMover;
 class BGSKeyword;
 class MovementControllerNPC;
@@ -60,9 +63,6 @@ class CastPowerItem;
 class TESRace;
 class BipedAnim;
 
-enum ACTOR_CRITICAL_STAGE {
-    ACS_NONE = 0
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -334,7 +334,6 @@ class TESBoundObject;
 class LOADED_REF_DATA;
 class BGSInventoryList;
 class BGSLocation;
-class AIProcess;
 class ActorValueInfo;
 
 template <int IndexBits, int AgeBits>
@@ -469,12 +468,6 @@ template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
 
 
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
 
 class Actor;
@@ -672,14 +665,6 @@ public:
 };
 
 
-class ActorState
-{
-public:
-    virtual ~ActorState();
-
-    uint32_t uiUnknown08;   // meaning unknown
-    uint32_t uiUnknown0C;   // meaning unknown
-};
 
 class IPostAnimationChannelUpdateFunctor
 {
@@ -893,7 +878,6 @@ public:
 class TESBoundObject;
 class TESObjectCELL;
 class ExtraDataList;
-class NiPoint3;
 
 // src: PC_PDB_2019 (BGSInventoryItem, 16 bytes)
 class BGSInventoryItem

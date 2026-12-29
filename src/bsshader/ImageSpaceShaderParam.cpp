@@ -4,13 +4,11 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <string.h>
+#include "NiPointer.h"
 
 // @f4 0x14282c200
 namespace ns_ImageSpaceShaderParam_ctor {
 class NiTexture;
-template <class T> class NiPointer {
-    T* pointer;
-};
 
 namespace BSGraphics {
 enum TextureFilterMode { UnknownTextureFilterMode };
@@ -575,7 +573,6 @@ void* NiTPrimitiveArray_BSGraphics_TextureFilterMode_scalar_deleting_dtor(ArrayO
 // @f4 0x14282c9b0
 namespace ns_ImageSpaceEffectParam_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -610,9 +607,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void NiFree(void* memory) throw();
 
 class NiTexture;
-template <class T> class NiPointer {
-    T* pointer;
-};
 
 namespace BSGraphics {
 enum TextureFilterMode { UnknownTextureFilterMode };

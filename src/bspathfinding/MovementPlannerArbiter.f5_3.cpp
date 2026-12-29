@@ -12,6 +12,7 @@
 #include "IMovementInterface.h"
 #include <math.h>
 #include <new>
+#include "BSPathingLocation.h"
 
 // @f4 0x14253c3a0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -160,7 +161,6 @@ namespace MovementUtils {
 bool ComputeTimeAndDistanceToStop(float afSpeed, float afDeceleration, float& arfTime, float& arfDistance);
 }
 
-class BSPathingLocation;
 
 // src: PDB 1.10.155 (IMovementState: the first pure virtuals in slot order, as in the verified 0x1425528f0; the map's
 // non-virtual GetDirectionVector and GetMinSpeed)

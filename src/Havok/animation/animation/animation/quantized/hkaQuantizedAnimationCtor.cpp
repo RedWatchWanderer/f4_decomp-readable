@@ -91,15 +91,6 @@ void hkaQuantizedAnimation_dtor(QuantizedAnimation* object)
 namespace ns_hkaQuantizedAnimation_getSizeInBytes {
 class hkaSkeleton;
 
-template <class T>
-struct hkArray
-{
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    int getSize() const { return m_size; }
-};
 
 class hkaAnimation
 {
@@ -363,13 +354,6 @@ Object2* hkaQuantizedAnimationBuilder_ctor(Object2* apArg1, Object* apArg2)
 
 // @f4 0x141fa9a60
 namespace ns_hkaQuantizedAnimationBuilder_getRange_Range {
-class hkSimdFloat32 {
-public:
-    float m_x;
-    float m_y;
-    float m_z;
-    float m_w;
-};
 
 class hkaQuantizedAnimationBuilder {
 public:
@@ -396,11 +380,6 @@ namespace ns_hkaQuantizedAnimationBuilder_getRange_hkSimdFloat32 {
 extern __m128 g_vectorfConstants_33_m128_f32_0; // ( FLT_MAX x4)
 extern __m128 g_vectorfConstants_38_m128_f32_0; // (-FLT_MAX x4)
 
-class hkSimdFloat32
-{
-public:
-    __m128 m_real;
-};
 
 class hkaQuantizedAnimationBuilder
 {
@@ -601,47 +580,11 @@ public:
 // The heap allocator behind hkContainerHeapAllocator (unnamed in the symbol map).
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
-class hkArrayUtil {
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
 
-template <typename T, typename Allocator>
-class hkArray {
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getSize() const { return m_size; }
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    const T& operator[](int i) const { return m_data[i]; }
-
-    static void construct(T* p, int n, const T& e)
-    {
-        for (int i = 0; i < n; ++i)
-            p[i] = e;
-    }
-
-    void pushBack(const T& t)
-    {
-        if (m_size == getCapacity())
-            hkArrayUtil::_reserveMore(Allocator::get(), this, sizeof(T));
-        construct(m_data + m_size, 1, t);
-        m_size++;
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkaSkeleton;
 namespace hkaAnimation { enum AnimationType {}; }
-template <typename E, typename S>
-class hkEnum { S m_storage; };
 
 // Writes quantized animation data into caller-owned storage.  src: PC_PDB_2019
 class hkaQuantizedAnimationBuilder {
@@ -817,25 +760,8 @@ void hkaQuantizedAnimationBuilder_appendValues_StaticRotation(void* writer, Sour
 
 // @f4 0x141faa410
 namespace ns_hkaQuantizedAnimationBuilder_appendRangeMinimums {
-// src: PC_PDB_2019 0x141faa410
-class hkSimdFloat32
-{
-public:
-    float getReal() const { return _mm_cvtss_f32(m_real); }
-    __m128 m_real;
-};
 
-struct hkContainerHeapAllocator;
 
-template <class T, class A> class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    const T& operator[](int i) const { return m_data[i]; }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkaQuantizedAnimationBuilder
 {
@@ -1609,7 +1535,6 @@ template void hkArrayBase<hknpMotionId>::_pushBack(hkMemoryAllocator& alloc, con
 
 // @f4 0x141fab210
 namespace ns_hkArrayBase_hkaQuantizedAnimationBuilder_DynamicScalar_pushBack {
-struct hkMemoryAllocator;
 
 namespace hkaQuantizedAnimationBuilder
 {
@@ -1660,12 +1585,8 @@ namespace ns_hkArrayBase_hkaQuantizedAnimationBuilder_StaticRotation_pushBack {
 // addr: 0x1418a6030
 // src: reasoned from the exported symbol name and instruction flow
 
-class hkMemoryAllocator;
 
 struct hkArrayUtilBase {};
-struct hkArrayUtil : hkArrayUtilBase {
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int elemSize);
-};
 
 struct Entry
 {
@@ -1701,12 +1622,8 @@ namespace ns_hkArrayBase_hkaQuantizedAnimationBuilder_StaticScalar_pushBack {
 // addr: 0x1418a6030
 // src: reasoned from the exported symbol name and instruction flow
 
-class hkMemoryAllocator;
 
 struct hkArrayUtilBase {};
-struct hkArrayUtil : hkArrayUtilBase {
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int elemSize);
-};
 
 struct Entry
 {
@@ -2056,9 +1973,6 @@ namespace ns_hkArray_pushBack_DynamicScalar {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator
-{
-};
 
 class hkArrayUtil
 {
@@ -2075,14 +1989,6 @@ public:
     };
 };
 
-template <class Element>
-class hkArrayBase
-{
-protected:
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class Element, class Allocator>
 class hkArray : public hkArrayBase<Element>

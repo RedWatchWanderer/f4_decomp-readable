@@ -2,6 +2,8 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
+#include "NiPoint3.h"
 
 // @f4 0x140783120
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -24,11 +26,6 @@ public:
     };
 };
 
-// src: modding community (BSTArray over an allocator and the shared base)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 // src: PC_PDB_2019 (BSNavmeshFlagFilters: the filters, then the traversal flags at 0x54)
 struct BSNavmeshFlagFilters
@@ -88,16 +85,6 @@ namespace ns_CopyConstructNodeHelper_Create_BSFastNavmeshTriLocation {
 // Reserves an A* node in the arena and copy-constructs it from the stored
 // triangle location.
 
-struct NiPoint3
-{
-    float x;    // +0x00
-    float y;    // +0x04
-    float z;    // +0x08
-
-    NiPoint3(const NiPoint3& arOther)
-        : x(arOther.x), y(arOther.y), z(arOther.z) // member-wise copy
-    { }
-};
 
 #define LocalBSFastNavmeshTriLocation BSFastNavmeshTriLocation
 struct LocalBSFastNavmeshTriLocation

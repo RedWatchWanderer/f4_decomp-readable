@@ -17,6 +17,8 @@
 #include "shared/BGSOpenCloseForm.h"
 #include "shared/ScrapBuffer.h"
 #include "shared/TESMagicTargetForm.h"
+#include "shared/BGSAimModel.h"
+#include "shared/IFormFactory.h"
 
 // @f4 0x1402e4940
 namespace ns_BGSAimModel_ctor {
@@ -263,14 +265,6 @@ namespace ns_BGSAimModel_ClearData {
 // Names from the PDB (src: PDB 1.10.155): BGSAimModel with ClearData and AimModelData, BGSAimModel::Data with its
 // members and its own constructor; class names also from RTTI. The types are private stand-ins until include/ has them.
 
-// src: RTTI
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t unknown008[0x18];
-};
 
 // src: RTTI; members from PDB 1.10.155
 class BGSAimModel : public TESForm
@@ -700,8 +694,6 @@ void TESFile_GetChunkDataStruct_BGSAimModel_Data(void* apArg1, void* apArg2)
 
 // @f4 0x1402e4f40
 namespace ns_ConcreteFormFactory_BGSAimModel_141_ctor {
-class TESForm;
-class BGSAimModel;
 
 // Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
 class IFormFactory {
@@ -744,26 +736,7 @@ ConcreteFormFactory<BGSAimModel, 141>::ConcreteFormFactory(const char* name)
 
 // @f4 0x1402e4fb0
 namespace ns_ConcreteFormFactory_BGSAimModel_141_dtor {
-class TESForm;
-class BGSAimModel;
 
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);

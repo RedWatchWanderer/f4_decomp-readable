@@ -214,7 +214,6 @@ void MovementMessageWarpToLocation_FixupNumericID(MovementMessageWarpToLocation*
 namespace ns_AutoRegisterCreator_ctor_MovementMessageWarpToLocation {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
-class MovementMessage;
 class MovementMessageWarpToLocation;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
@@ -377,13 +376,11 @@ Factory* AutoRegisterPathing_ctor_MovementMessageWarpToLocation(Factory* factory
 // @f4 0x142535b00
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementMessageWarpToLocation {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementMessage;
 
 // src: RTTI (IBSTCreator<MovementMessage>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -411,13 +408,11 @@ void* IBSTCreator<MovementMessage>::AutoRegisterCreator_scalar_deleting_dtor_Mov
 // @f4 0x142535b50
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementMessageWarpToLocation {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementMessage;
 
 // src: RTTI (IBSTCreator<MovementMessage>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -445,13 +440,11 @@ void* IBSTCreator<MovementMessage>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 // @f4 0x142535ba0
 namespace ns_AutoRegisterPathing_scalar_deleting_dtor_MovementMessageWarpToLocation {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementMessage;
 
 // src: RTTI (IBSTCreator<MovementMessage>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -479,13 +472,11 @@ void* IBSTCreator<MovementMessage>::AutoRegisterPathing_scalar_deleting_dtor_Mov
 // @f4 0x142535bf0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementMessageWarpToLocation {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementMessage;
 
 // src: RTTI (IBSTCreator<MovementMessage>, vtable slot 0 is its scalar deleting destructor)
 template <class T>

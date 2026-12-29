@@ -5,6 +5,9 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "OBJ_REFR.h"
+#include "BSIntrusiveRefCounted.h"
+#include "shared/BGSObjectInstance.h"
+#include "shared/BGSEquipIndex.h"
 
 // src: PC_PDB_2019 0x1401c3900 (function name, parameter name)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumerator names, enumerator values, bases, layouts
@@ -19,14 +22,6 @@ inline void operator delete(void* apPtr)
 class TESObjectREFR;
 class HandleManager;
 
-// src: PDB 1.10.155 (member, IncRef and DecRef)
-struct BSIntrusiveRefCounted
-{
-    unsigned int IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
-
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155 (Acquire and Release with their parameter)
 template <class T>
@@ -160,7 +155,6 @@ class BGSAnimationSequencer;
 class BGSDialogueBranch;
 class BGSEquipSlot;
 class BGSLocation;
-class BGSObjectInstance;
 class BGSOutfit;
 class BGSScene;
 class BGSTopicInfo;
@@ -177,7 +171,6 @@ class ActorCause;
 struct TargetEntry;
 struct TrapData;
 struct TrapEntry;
-class BGSEquipIndex;
 namespace BGSInventoryItem
 {
     struct Stack;

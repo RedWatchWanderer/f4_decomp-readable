@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include "Setting.h"
 #include "shared/NiBinaryStream.h"
+#include "NiExtraData.h"
 
 // @f4 0x141baa230
 namespace ns_BSPositionData_CreateClone {
@@ -367,7 +368,6 @@ static uint16_t FloatToHalf(float value)
   return static_cast<uint16_t>(sign | magnitude);
 }
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *, int *);
@@ -382,11 +382,6 @@ struct VertexLayout {
 struct SkinVertex {
   unsigned short weights[4];
   unsigned char indices[4];
-};
-struct NiExtraData {
-  virtual ~NiExtraData();
-  unsigned refCount;
-  const char *name;
 };
 struct BSPositionData : NiExtraData {
   unsigned short *data;

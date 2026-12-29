@@ -25,6 +25,10 @@
 #include <xmmintrin.h>
 #include "shared/BSIntToType.h"
 #include "shared/NiColorA.h"
+#include "SEX.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "NiPointer.h"
+#include "shared/BGSLocalizedString.h"
 
 // @f4 0x1405b1900
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -35,7 +39,6 @@ namespace ns_TESNPC_FillBoneScaleMap {
 #define NIPOINT2_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-class NiAVObject;
 class TESRace;
 
 extern float NiPoint3_UNIT_ALL;
@@ -43,11 +46,6 @@ extern float NiPoint3_UNIT_ALL_y;
 extern float NiPoint3_UNIT_ALL_z;
 extern char BSTScatterTableKernel_deadbeef_BSFixedString_NiPoint3;
 
-enum SEX
-{
-    SEX_MALE = 0,
-    SEX_FEMALE = 1
-};
 
 void* AllocateDefaultAlignedBytes(size_t auiSize);
 
@@ -131,9 +129,6 @@ struct BoneScaleEntry
     BoneScaleEntry* pNext;
 };
 
-struct NoOpPreviousValueFunctor
-{
-};
 
 class BoneScaleTable;
 void BSTScatterTableKernel_NoOpFunctor_BSFixedString_NiPoint3(const BSFixedString& arKey, const NiPoint3& arValue); // the kernel's NoOpFunctor
@@ -219,13 +214,6 @@ public:
 
 typedef BSTHashMap<BSFixedString, NiPoint3, BSTDefaultScatterTable> BoneScaleMap;
 
-template <class T> class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    T* m_pObject;
-};
 
 class BSFlattenedBoneRef
 {
@@ -452,14 +440,6 @@ namespace BSContainer
     };
 }
 
-template<class T> class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 namespace BGSCharacterTint
 {
@@ -535,11 +515,6 @@ public:
     BGSAttackDataMap* pAttackDataMap;
 };
 
-enum SEX
-{
-    SEX_MALE = 0,
-    SEX_FEMALE = 1
-};
 
 class TESRace : public TESForm
 {
@@ -987,12 +962,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored, TTab
 {
 };
 
-// src: PDB 1.10.155 (class BGSLocalizedString, the size 8)
-class BGSLocalizedString
-{
-public:
-    unsigned char unknown000[0x8];
-};
 
 namespace BGSCharacterMorph
 {

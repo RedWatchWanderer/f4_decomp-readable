@@ -13,6 +13,10 @@
 #include "shared/ArrayCount.h"
 #include "shared/OwnedRef.h"
 #include "BSFixedString.h"
+#include "BSSpinLock.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "shared/RefPtr.h"
 
 // @f4 0x1400f70a0
 namespace ns_TES_PurgeBufferedCells {
@@ -964,11 +968,6 @@ struct CellAttachDetachEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<CellAttachDetachEvent>
 struct CellAttachDetachEventSource {
@@ -1024,11 +1023,6 @@ struct LoadingStatusChanged_EventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayB
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<LoadingStatusChanged::Event>
 struct LoadingStatusChanged_EventSource {
@@ -1172,7 +1166,6 @@ void GatherQueuedRefFunctor_dtor(Arr* self)
 // @f4 0x140106830
 namespace ns_TES_ParticleObjectCache_dtor {
 
-class NiAVObject : public NiRefObject {};
 
 // src: PC_PDB_2019 0x141b0f2e0, 0x141b0f450
 class MemoryManager {
@@ -1196,35 +1189,6 @@ inline MemoryManager* MemoryManager::GetSingleton()
     return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
 }
 
-// src: modding community
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(T* object)
-    {
-        if (m_pObject != object) {
-            T* previous = m_pObject;
-            m_pObject = object;
-            if (object) {
-                object->IncRefCount();
-            }
-            if (previous) {
-                previous->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-private:
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 0x140106830
 class TES {
@@ -1477,9 +1441,6 @@ Object* SettingT_INIPrefSettingCollection_operator_assign_uint(Object* object, u
 
 // @f4 0x140106b40
 namespace ns_BSResource_EntryDBTraits_CArgs_operator_assign_BSMaterialDB {
-struct RefPtr {
-    void* pointee;
-};
 
 void BSFixedString_operator_assign(RefPtr* self, const RefPtr* rhs);
 

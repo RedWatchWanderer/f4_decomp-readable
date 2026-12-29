@@ -2,6 +2,8 @@
 #include "hkPlanarPrelude.h"
 #include "hkbContext.h"
 #include "hkbGeneratorOutput.h"
+#include "shared/hkbProjectData.h"
+#include "shared/hkbSpatialQueryInterface.h"
 
 class hkbBehaviorGraph;
 class hkbCharacter;
@@ -299,9 +301,7 @@ class hkbFootIkDriver : public hkReferencedObject {};
 class hkbHandIkDriver : public hkReferencedObject {};
 class hkbDockingDriver : public hkReferencedObject {};
 class hkbCharacterSetup : public hkReferencedObject {};
-class hkbProjectData : public hkReferencedObject {};
 class hkbAnimationBindingSet : public hkReferencedObject {};
-class hkbSpatialQueryInterface;
 class hkbWorld;
 class hkaBoneAttachment;
 class hkbEventQueue;

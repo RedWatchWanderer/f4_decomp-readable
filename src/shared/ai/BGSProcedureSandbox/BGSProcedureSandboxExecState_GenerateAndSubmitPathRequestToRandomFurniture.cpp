@@ -15,8 +15,11 @@ inline void* operator new(unsigned __int64 aSize) { return MemoryManager::Instan
 inline void operator delete(void* apPtr) { MemoryManager::Instance().Deallocate(apPtr, false); }
 #include <new.h>
 #include "NiPointer.h"
+#include "SEX.h"
+#include "shared/HandleManager.h"
+#include "shared/IAIWorldLocation.h"
+#include "shared/IProcedureTreeExecState.h"
 
-enum SEX { SEX_Unknown = 0 };
 
 template<class T, template<class> class Traits> class BSTSmartPointer;
 template<class T> struct BSTSmartPointerIntrusiveRefCount;
@@ -26,7 +29,6 @@ class TESRace;
 class TESWorldSpace;
 class BSPathingAvoidNodeArray;
 class BSActorPathingMessageQueue;
-class HandleManager;
 class BSPathingRequest;
 
 extern float fAIMarkerDestinationRadius_uValue_str;
@@ -706,9 +708,7 @@ struct SandboxFurnitureInfo
     }
 };
 
-class IAIWorldLocation;
 class PackageTarget;
-class IProcedureTreeExecState;
 
 class BGSProcedureSandboxExecState
 {

@@ -14,6 +14,8 @@
 #include "shared/FixedString.h"
 #include "shared/IBSTCreator.h"
 #include "shared/StreamBuffer.h"
+#include "BSTSingletonImplicit.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x141aeb9b0
 namespace ns_BSIAudioEffectChain_dtor {
@@ -157,13 +159,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& aruiCRC, unsigned int auiData, unsigned int auiSeed);
 }
 
-// src: PC_PDB_2019 (BSTSingletonImplicit)
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 // src: PC_PDB_2019 (BSTFactoryManager: the creators by class id, in a hash map; capacity at 0x0c, the end-of-chain entry at
 // 0x18, the entries at 0xe0)
@@ -222,13 +217,6 @@ public:
     Entry* pEntries;           // 0xe0
 };
 
-// src: PC_PDB_2019 (BSIAudioEffectParameters)
-class BSIAudioEffectParameters
-{
-public:
-    virtual ~BSIAudioEffectParameters();
-    virtual BSIAudioEffectParameters* Clone() const = 0;
-};
 
 typedef BSTFactoryManager<unsigned int, IBSTCreator<BSIAudioEffectParameters>, 3, BSTSingletonImplicit> AudioEffectFactory;
 
@@ -568,12 +556,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& arCRC, unsigned int auiValue, unsigned int auiInitialCRC);
 }
 
-class BSIAudioEffectParameters
-{
-public:
-    virtual ~BSIAudioEffectParameters();
-    virtual BSIAudioEffectParameters* Clone() const = 0;
-};
 
 struct IBSTCreator_AudioParams
 {
@@ -755,11 +737,6 @@ namespace BSStorageDefs
     };
 }
 
-class BSIntrusiveRefCounted
-{
-public:
-    volatile int iRefCount;
-};
 
 class BSStorage
 {
@@ -1035,19 +1012,7 @@ unsigned int GenerateCRC(unsigned int& crc, const char* __restrict text, ForceCa
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed); // src: PC_PDB_2019 0x141b107a0
 }
 
-// src: RTTI and PC_PDB_2019 0x141aed920
-template <class Product>
-struct IBSTCreator {
-    virtual ~IBSTCreator();
-    virtual Product* Create() const = 0;
-};
 
-// src: PC_PDB_2019 0x1402cb120
-template <class Singleton>
-class BSTSingletonImplicit {
-public:
-    static Singleton& QInstance();
-};
 
 // src: PC_PDB_2019 0x1402cb120
 template <class Key, class Creator, int CapacityBits, template <class> class Singleton>
@@ -1243,11 +1208,6 @@ public:
   }
 };
 
-class BSIAudioEffectParameters {
-public:
-  virtual ~BSIAudioEffectParameters();
-  virtual bool Serialize(BSStorage &arBuffer) const = 0;
-};
 
 namespace BSAudioEffects {
 class BSDelayEffectParams : public BSIAudioEffectParameters {
@@ -1327,12 +1287,6 @@ public:
     char pad08[0x18];
 };
 
-class BSIAudioEffectParameters
-{
-public:
-    virtual ~BSIAudioEffectParameters();
-    virtual bool Deserialize(const BSStorage& arBuffer) = 0;
-};
 
 namespace BSAudioEffects
 {
@@ -1626,7 +1580,6 @@ namespace BSAudioEffects
 {
     class BSDelayEffectParams;
 }
-class BSIAudioEffectParameters;
 
 struct AudioEffectFactoryMap;
 typedef BSTDerivedCreator<BSAudioEffects::BSDelayEffectParams, BSIAudioEffectParameters> DelayEffectCreator;
@@ -1719,7 +1672,6 @@ namespace BSAudioEffects
 {
     class BSStateVariableFilterParams;
 }
-class BSIAudioEffectParameters;
 
 struct AudioEffectFactoryMap;
 typedef BSTDerivedCreator<BSAudioEffects::BSStateVariableFilterParams, BSIAudioEffectParameters> StateVariableFilterCreator;
@@ -2584,7 +2536,6 @@ void Anonymous_namespace_EffectIDDataPtrArray::Clear(bool freeMemory)
 
 // @f4 0x141aed920
 namespace ns_BSTDerivedCreator_Create_BSDelayEffectParams {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -2608,12 +2559,6 @@ private:
 };
 }
 
-template<class Base>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator();
-    virtual Base* Create() const = 0;
-};
 
 template<class Derived, class Base>
 class BSTDerivedCreator : public IBSTCreator<Base> {
@@ -3119,14 +3064,11 @@ void init_EffectIDA()
 
 // @f4 0x142aeb720
 namespace ns_init_BSAudioEffects_sBSDelayEffectParamsCreator {
-class BSIAudioEffectParameters;
 namespace BSAudioEffects {
 class BSDelayEffectParams;
 }
 
 // src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator;
 
 template <class Creator, class Manager>
 class AutoRegisterFactory;
@@ -3249,14 +3191,11 @@ void InitializeBSDelayEffectFixedString()
 
 // @f4 0x142aeb860
 namespace ns_init_BSAudioEffects_sBSOverdriveParamsCreator {
-class BSIAudioEffectParameters;
 namespace BSAudioEffects {
 class BSOverdriveParams;
 }
 
 // src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator;
 
 template <class Creator, class Manager>
 class AutoRegisterFactory;
@@ -3379,14 +3318,11 @@ void InitializeBSOverdriveFixedString()
 
 // @f4 0x142aeb9a0
 namespace ns_init_BSAudioEffects_sBSStateVariableFilterParamsCreator {
-class BSIAudioEffectParameters;
 namespace BSAudioEffects {
 class BSStateVariableFilterParams;
 }
 
 // src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator;
 
 template <class Creator, class Manager>
 class AutoRegisterFactory;

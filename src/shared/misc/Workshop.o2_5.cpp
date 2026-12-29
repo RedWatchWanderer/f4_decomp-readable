@@ -19,6 +19,24 @@
 #include "shared/DispatchField.h"
 #include "shared/DispatchSource.h"
 #include "shared/Point3.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "BSReadWriteLock.h"
+#include "Actor.h"
+#include "BSHandleRefObject.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "ActorValueOwner.h"
+#include "shared/ReferenceHandle.h"
+#include "hkPlanarPrelude.h"
+#include "shared/hknpQueryFilterData.h"
+#include "shared/HandleManager.h"
+#include "BSPointerHandle.h"
+#include "shared/BSPointerHandleManagerInterface.h"
+#include "BSTArray_inst.h"
+#include "shared/RefBase.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x1401edcb0
 namespace ns_hkMath_quadAsin_Workshop {
@@ -659,14 +677,6 @@ struct DataHandler
     }
 };
 
-struct BSReadWriteLock
-{
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-
-    void LockForWrite(); // LockForWrite
-    void UnlockWrite(); // UnlockWrite
-};
 
 extern DataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern BSReadWriteLock Workshop_RecalculateResourcesALock;
@@ -749,7 +759,6 @@ uint8_t Workshop_HasRecipe(Owner* self)
 // @f4 0x1401f4960
 namespace ns_Workshop_IsReferenceWithinBuildableArea {
 class TESWorldSpace;
-class NiPoint3;
 class TESObjectCELL {
 public:
     TESWorldSpace* GetWorldSpace() const {
@@ -1009,7 +1018,6 @@ bool DispatchToCurrentObserver(void *object) {
 #pragma push_macro("REFERENCE_VIRTUAL_SLOT")
 #pragma push_macro("REFERENCE_VIRTUAL_TEN")
 namespace ns_Workshop_WorkshopCanCreateRef {
-class Actor;
 class BGSKeyword;
 class TBO_InstanceData;
 
@@ -1028,43 +1036,20 @@ public:
 };
 
 class TESBoundObject : public TESForm {};
-class BSHandleRefObject {
-protected:
-    virtual ~BSHandleRefObject();
-    long refCount;
-};
 
-template <class T> class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class T> class BSTEventSource {
-    BSSpinLock lock;
-    struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase {};
-    SinkArray sinks, pendingRegisters, pendingUnregisters;
-    bool notifying;
-};
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 
-class IAnimationGraphManagerHolder {
-protected:
-    virtual ~IAnimationGraphManagerHolder();
-};
 class IKeywordFormBase {
 public:
     virtual ~IKeywordFormBase();
     virtual bool HasKeyword(const BGSKeyword*, const TBO_InstanceData*) const;
 };
 
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
 
 class TESObjectCELL;
 struct OBJ_REFR {
@@ -1196,10 +1181,6 @@ struct WorldReference
     HandleRefObject handle;
 };
 
-struct ReferenceHandle
-{
-    uint32_t id;
-};
 
 extern ReferenceHandle Workshop_hPlacementItem;
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const ReferenceHandle* handle, WorldReference** result);
@@ -1331,18 +1312,6 @@ struct hknpShapeKeyPath {
     int m_size;
 };
 
-// stand-in: hkPadSpu<T> (a plain wrapper on PC)
-template <class T>
-class hkPadSpu {
-public:
-    hkPadSpu() {}
-    hkPadSpu(T v) : m_storage(v) {}
-    operator T() const { return m_storage; }
-    T operator->() const { return m_storage; }
-
-private:
-    T m_storage;
-};
 
 // stand-in: hknpShapeQueryInfo
 struct hknpShapeQueryInfo {
@@ -1374,11 +1343,6 @@ struct hknpShapeQueryInfo {
     hkVector4 m_shapeScaleOffset;       // 50
 };
 
-// stand-in: the target of the query and its filter data
-struct hknpQueryFilterData {
-    uint64_t q0;
-    uint64_t q1;
-};
 
 struct QueryTarget {
     uint64_t q00;                       // 00
@@ -1551,30 +1515,16 @@ public:
         return formType == T::FORM_ID ? static_cast<const T*>(this) : 0;
     }
 };
-class BSHandleRefObject : public NiRefObject {};
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
     const T* begin() const { return size ? static_cast<const T*>(data) : 0; }
     const T* end() const { return size ? static_cast<const T*>(data) + size : 0; }
 };
-template <class Event> class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
-class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
-template <class Event> class BSTEventSource {
-    BSSpinLock lock;
-    BSTArray<BSTEventSink<Event>*> sinks;
-    BSTArray<BSTEventSink<Event>*> pendingRegisters;
-    BSTArray<BSTEventSink<Event>*> pendingUnregisters;
-    uint8_t notifying;
-};
 class TESObjectCELL;
 class TESBoundObject;
 struct NiPoint3A { __m128 value; };
@@ -1909,7 +1859,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
   }
   return spSmartPointerOut.ptr != 0;
 }
-class HandleManager;
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>
     ReferenceHandles;
 extern const __m128 DirectX_g_XMNegateX, DirectX_g_XMIdentityR2;
@@ -2129,11 +2078,6 @@ struct BSUntypedPointerHandle
     unsigned int m_handle;
 };
 
-// src: PDB 1.10.155
-template <class T, class Handle>
-struct BSPointerHandle : Handle
-{
-};
 
 // src: PDB 1.10.155
 struct BSHandleRefObject : NiRefObject
@@ -2176,11 +2120,6 @@ struct HandleManager
 {
 };
 
-// src: PDB 1.10.155
-template <class T, class Manager>
-struct BSPointerHandleManagerInterface
-{
-};
 
 // src: PDB 1.10.155
 template <class T>
@@ -2200,11 +2139,6 @@ struct EmptySplineFunctor
 {
 };
 
-// src: PDB 1.10.155
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 extern "C"
 {
@@ -2308,12 +2242,6 @@ extern "C" uint32_t Workshop_lambda_1f28c847_helper_func_cdecl(Cls* self)
 
 // @f4 0x14020fb20
 namespace ns_Workshop_CheckStackItem {
-struct RefBase
-{
-    virtual void Reserved();
-    virtual void Destroy();
-    uint32_t refCount;          // 0x08
-};
 
 struct Object
 {
@@ -2600,21 +2528,6 @@ public:
     unsigned int uiSize;
 };
 
-template <class T>
-class BSTArrayIterator
-{
-public:
-    explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    T& operator*() const { return *pEntry; }
-    BSTArrayIterator& operator++()
-    {
-        ++pEntry;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pEntry != arOther.pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -2677,13 +2590,6 @@ struct BSTScatterTableDefaultHashPolicy
     }
 };
 
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key key;
-    Value value;
-    BSTScatterTableEntry* pNext;
-};
 
 template <class Entry>
 struct BSTScatterTableHeapAllocator
@@ -2925,10 +2831,7 @@ int Workshop_lambda_2d05d3c4_operator_call(Object* apArg1, Object3* apArg2)
 
 // @f4 0x140212c30
 namespace ns_Workshop_ClearItemRecipeMaps {
-struct BSTScatterTableDefaultKVStorage;
 template <class Key> struct BSTScatterTableDefaultHashPolicy;
-template <class Key, class Value, class Storage> struct BSTScatterTableEntry;
-template <class Entry> struct BSTScatterTableHeapAllocator;
 template <class Key, class Value, class Storage, class Hash, class Allocator, unsigned int Minimum>
 struct BSTScatterTableTraits {
     typedef Key KeyType;

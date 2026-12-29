@@ -16,15 +16,15 @@
 #include <memory>
 #include "TESForm.h"
 #include "shared/IMenu.h"
+#include "shared/BSInputEventUser.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "BSHandleRefObject.h"
+#include "shared/HandleManager.h"
+#include "TESObjectREFR.h"
+#include "BSTEventSink.h"
 
 // @f4 0x140c00ab0
 namespace ns_Workshop_CaravanMenu_ctor {
-class BSFixedString {
-public:
-    const char* QString() const;
-private:
-    const void* data;
-};
 
 namespace Scaleform {
 template<class T> class Ptr { T* pObject; };
@@ -50,12 +50,6 @@ public:
     virtual ~SWFToCodeFunctionHandler();
 private:
     long RefCount;
-};
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser();
-private:
-    bool inputEventHandlingEnabled;
 };
 // Menu member names are inferred from their use.
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
@@ -148,7 +142,6 @@ public:
 private:
     T* pPtr;
 };
-class DynamicMemoryManagementPol;
 template<class Char, int Max, class Policy>
 class BSStringT {
 public:
@@ -322,7 +315,6 @@ namespace Scaleform
     }
 }
 
-class DynamicMemoryManagementPol {};
 
 template <class CharT, int Size, class Policy>
 class BSStringT
@@ -334,26 +326,7 @@ public:
     const CharT* c_str() const { return pData ? pData : ""; }
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    uint8_t pad8[0x18];
-};
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -389,7 +362,6 @@ public:
     Handle handle;
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -476,14 +448,12 @@ UI_MESSAGE_RESULTS Workshop_CaravanMenu::ProcessMessage(UIMessage& arMessage)
 namespace ns_Workshop_CaravanMenu_Call {
 // src: PC_PDB_2019 0x140c00f70
 
-class BSFixedString;
 class TESForm {
 public:
   static TESForm* GetFormByNumericID(uint32_t auiID);
 };
 class BGSLocation : public TESForm {};
 class BGSKeyword;
-class TESObjectREFR;
 
 namespace Scaleform {
 namespace GFx {
@@ -548,41 +518,12 @@ struct Params {
 }
 }
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
 
-  void DecRefCount() {
-    if ((_InterlockedDecrement(&iRefCount) & 0x3ff) == 0)
-      DeleteThis();
-  }
-
-  volatile long iRefCount;  // 0x08
-};
-
-template <class T>
-class NiPointer {
-public:
-  NiPointer() : pObject(0) {}
-  ~NiPointer() {
-    if (pObject)
-      reinterpret_cast<BSHandleRefObject*>(reinterpret_cast<char*>(pObject) + 0x20)->DecRefCount();
-  }
-
-  T* pObject;
-};
 
 template <int N, int M>
 class BSUntypedPointerHandle {};
 
-template <class T, class H>
-class BSPointerHandle {
-public:
-  uint32_t uiHandle;
-};
 
-class HandleManager;
 
 template <class T, class M>
 class BSPointerHandleManagerInterface {
@@ -803,11 +744,6 @@ protected:
 
 struct ApplyColorUpdateEvent;
 
-template <class Event>
-class __declspec(novtable) BSTEventSink {
-public:
-    virtual void ProcessEvent() = 0;
-};
 
 class BSGFxShaderFXTarget_ctor_Scaleform_Value_;
 
@@ -881,7 +817,6 @@ namespace ns_nsWS_Caravan_ShowMenu {
 class BGSKeyword;
 class BGSLocation;
 class BGSListForm;
-class TESObjectREFR;
 
 enum UI_MESSAGE_TYPE
 {
@@ -1111,8 +1046,6 @@ bool nsWS_Caravan::ShowMenu(const BSPointerHandle<TESObjectREFR, BSUntypedPointe
 
 // @f4 0x140c01630
 namespace ns_nsWS_Caravan_CanShowMenu {
-class BSFixedString;
-class TESObjectREFR;
 class BGSKeyword;
 class BGSLocation;
 class BGSListForm;
@@ -1326,7 +1259,6 @@ unsigned int nsWS_Caravan::CanShowMenu(const BSPointerHandle<TESObjectREFR>& ahR
 
 // @f4 0x140c03860
 namespace ns_nsWS_Caravan_ForEachValidWorkshop_lambda_830a8caa {
-class HandleManager;
 class BGSKeyword;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -1345,23 +1277,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: PC_PDB_2019 (BGSLocation: TESForm at 0; only the function used here)
 class BGSLocation : public TESForm

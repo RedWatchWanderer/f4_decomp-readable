@@ -3,24 +3,11 @@
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x141c550a0
 namespace ns_NiExtraDataController_dtor {
 
-// A counted reference to a NiRefObject.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        T* held = object;
-        if (held) {
-            held->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 // src: PC_PDB_2019 (class name; destructor bound)
 class NiTimeController {

@@ -1,9 +1,11 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hkbVariableBindingSet.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
+#include "shared/hkbVariableValue.h"
 
 class hkbBehaviorGraphData;
 class hkbGeneratorSyncInfo;
-class hkbVariableBindingSet;
 struct hkbNodeInfo;
 
 class hkbBindable : public hkReferencedObject
@@ -24,13 +26,6 @@ class hkbNode : public hkbBindable
     hkbNodeInfo* m_nodeInfo;
 };
 
-struct hkbGeneratorPartitionInfo
-{
-    hkUint32 m_boneMask[8];
-    hkUint32 m_partitionMask[1];
-    hkInt16 m_numBones;
-    hkInt16 m_numMaxPartitions;
-};
 
 class hkbGenerator : public hkbNode
 {
@@ -46,11 +41,6 @@ public:
     virtual int getInternal(int externalId) const;
 };
 
-class hkbVariableValue
-{
-public:
-    int m_value;
-};
 
 class hkbVariableValueSet : public hkReferencedObject
 {

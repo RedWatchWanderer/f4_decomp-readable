@@ -3,12 +3,12 @@
 #include "Actor.h"
 #include "NiPointer.h"
 #include "AITimer.h"
+#include "shared/CombatPtr.h"
+#include "shared/CombatRange.h"
 
 class CombatSuppressiveFireRequest;
 class CombatCoverSearchResult;
-class CombatPtr;
 class CombatController;
-class CombatRange { public: float fMin, fMax; };
 
 class CombatCoverLocation {
 public:
@@ -129,11 +129,6 @@ protected:
     void UpdateCoveredPath();
 };
 
-class CombatPtr {
-public:
-    CombatCoveredPath* pObject;
-    unsigned uiID;
-};
 // The delegate passes its embedded pointer as the constructor destination.
 extern CombatPtr* CombatPtr_ctor(CombatPtr*, CombatCoveredPath*);
 class CombatDelegateBase {

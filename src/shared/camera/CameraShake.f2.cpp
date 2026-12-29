@@ -12,6 +12,7 @@
 #include "NiTransform.h"
 #include "BSFixedString.h"
 #include <xmmintrin.h>
+#include "shared/NiTObjectArray.h"
 
 // @f4 0x14082dbe0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -63,23 +64,6 @@ public:
     NiPoint3 kLocalTranslate;   // 0x60
 };
 
-template <class T>
-class NiTObjectArray {
-public:
-    T GetAt(unsigned int auiIndex) const
-    {
-        if (m_usSize <= auiIndex)
-            return 0;
-        return m_pBase[auiIndex];
-    }
-
-    void* pVtable;                // 0x0
-    T* m_pBase;                   // 0x8
-    unsigned short m_usMaxSize;   // 0x10
-    unsigned short m_usSize;      // 0x12
-    unsigned short m_usESize;     // 0x14
-    unsigned short m_usGrowBy;    // 0x16
-};
 
 class NiNode : public NiAVObject {
 public:

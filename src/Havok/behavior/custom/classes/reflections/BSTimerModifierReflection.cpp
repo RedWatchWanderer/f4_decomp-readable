@@ -1,5 +1,6 @@
 // Functions of Havok/behavior/custom/classes/reflections/BSTimerModifierReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141df2ba0
 namespace ns_finishLoadedObjectBSTimerModifier {
@@ -33,11 +34,6 @@ void cleanupLoadedObjectBSTimerModifier(Object* apArg1)
 
 // @f4 0x141df2bd0
 namespace ns_getVtableBSTimerModifier {
-class hkFinishLoadedObjectFlag {
-public:
-    int m_finishing;
-    hkFinishLoadedObjectFlag() : m_finishing(0) {}
-};
 
 class BSTimerModifier {
 public:

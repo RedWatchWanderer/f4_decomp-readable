@@ -6,6 +6,9 @@
 #include "TESObjectREFR.h"
 #include <math.h>
 #include <string.h>
+#include "hknpCollisionTypes.h"
+#include "shared/hknpThreadSafetyCheck.h"
+#include "NiAVObject.h"
 
 // @f4 0x1407d6eb0
 #pragma push_macro("g_vectorfConstants")
@@ -26,22 +29,8 @@ struct MemoryContext {
     void Restore() const { etMemContextS = previous; }
 };
 
-struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {};
-struct hknpMotionId : hkHandle<unsigned, 0x7fffffff, struct hknpMotionIdBaseDiscriminant> {};
 
-class hknpThreadSafetyCheck {
-  public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
-class hknpShape : public hkReferencedObject {
-  public:
-    // The two slots preceding calcAabb follow the inherited reference methods.
-    virtual void slot4();
-    virtual void slot5();
-    virtual void calcAabb(const hkTransformf &transform, hkAabb &aabbOut) const = 0;
-};
 class hknpBody {
   public:
     hkTransformf m_transform;
@@ -109,7 +98,6 @@ class hknpWorld {
 };
 
 class hknpBSWorld : public hknpWorld {};
-class NiAVObject;
 class bhkNPCollisionObject {
   public:
     static bhkNPCollisionObject *Getbhk(const hknpBody &);

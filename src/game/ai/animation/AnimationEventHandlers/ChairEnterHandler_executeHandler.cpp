@@ -4,11 +4,11 @@
 #include "BSPointerHandle.h"
 #include "BSHandleRefObject.h"
 #include <intrin.h>
+#include "shared/HandleManager.h"
 
 class BGSKeyword;
 class TBO_InstanceData;
 class PlayerCharacter;
-class HandleManager;
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -101,10 +101,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >
-{
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];

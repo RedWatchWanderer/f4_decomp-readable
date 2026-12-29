@@ -12,6 +12,8 @@
 #include "shared/ScatterEntry.h"
 #include "shared/ScatterTable.h"
 #include "shared/TableEntry.h"
+#include "shared/NoOpFunctor.h"
+#include "shared/FixedString.h"
 
 // @f4 0x141b2f9b0
 namespace ns_BSInputDevice_GetButtonNameFromID {
@@ -363,7 +365,6 @@ struct InputButton
     char rest[0x38];
 };
 
-struct NoOpFunctor { char pad[8]; };
 void BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_uint(void* entry, void* value) throw();
 
 struct ButtonEntry
@@ -1022,12 +1023,7 @@ void BSInputDevice_InputButtonClearFunctor_operator_call(void*, void*, void* obj
 
 // @f4 0x141b30a60
 namespace ns_BSInputDevice_InputButton_scalar_deleting_dtor {
-struct FixedString
-{
-    const char* text;
-};
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -1491,12 +1487,6 @@ void BSTScatterTableBase_Rehash_BSFixedStringCS_uint(ScatterTable* table)
 
 // @f4 0x141b311e0
 namespace ns_BSTScatterTableKernel_SetAt_BSInputDevice_InputButton_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

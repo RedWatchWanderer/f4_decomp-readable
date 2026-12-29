@@ -13,6 +13,8 @@
 #include <intrin.h>
 #include <new>
 #include <utility>
+#include "shared/BSTArrayIteratorBase.h"
+#include "BSTEventSink.h"
 
 extern "C" void BSScript_ICachedErrorMessage_ctor(void*);
 extern "C" void BSScript_ICachedErrorMessage_dtor(void*);
@@ -93,13 +95,6 @@ public:
 
 #include "BSTArray_inst.h"
 
-// src: PDB 1.10.155 (class template BSScrapArray over the kit's BSTArray and scrap allocator: the constructor, the
-// destructor and QSize; the size, 0x20)
-class BSTArrayIteratorBase
-{
-public:
-    ~BSTArrayIteratorBase() {}
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
@@ -331,7 +326,6 @@ class BSTScrapHashMap : public BSTHashMapBase<BSTHashMapTraits<TKey, TValue, BST
 template <class T0, template <class> class T1> class BSTSet;
 template <class T0, class T1, unsigned int T2> class BSTObjectArena;
 template <class T0> class BSTThreadScrapFunction;
-template <class T0> class BSTEventSink;
 struct BSTObjectArenaScrapAlloc;
 namespace BSJobs { class JobList; }
 

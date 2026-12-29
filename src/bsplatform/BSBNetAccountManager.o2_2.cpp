@@ -11,6 +11,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1425b2790
 namespace ns_BSPlatform_BSBNetAccountManager_ctor {
@@ -2361,8 +2362,6 @@ uint64_t Manager::SubmitAsync(const char* apStr, Func aCallback) {
 
 // @f4 0x1425b57b0
 namespace ns_BSPlatform_BSBNetAccountManager_GetLegalDocumentsListAsync {
-template <class T, class Allocator>
-class BSTArray;
 
 extern const char str_TXT[];
 extern const char str_empty;

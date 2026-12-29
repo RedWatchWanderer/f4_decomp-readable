@@ -20,6 +20,10 @@
 #include "shared/ScatterGrowSlot.h"
 #include "shared/ScatterTableCounts.h"
 #include "shared/ValueChainNode.h"
+#include "BSIntrusiveRefCounted.h"
+#include "shared/SyncQueueObj.h"
+#include "shared/FixedString.h"
+#include "shared/ListNode.h"
 
 // @f4 0x1400ad5b0
 namespace ns_BSTArrayIterator_operator_mul_RefrInteraction {
@@ -756,7 +760,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_ExtraAnimSounds(void* object, un
 // @f4 0x1400add50
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_NiPoint3 {
 // The game's heap and the state of its one-time construction.
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -821,10 +824,6 @@ void* BSTSmartPointer_scalar_deleting_dtor_RefrInteraction(void** self, uint32_t
 
 // @f4 0x1400ade20
 namespace ns_BSTTuple_BSFixedString_BSFixedString_scalar_deleting_dtor {
-struct MemoryManager;
-struct FixedString {
-    const char* text;
-};
 struct StringPair {
     FixedString first;
     FixedString second;
@@ -895,7 +894,6 @@ void* BGSDecalGroup_scalar_deleting_dtor(void* object, unsigned int flags)
 
 // @f4 0x1400adf50
 namespace ns_BGSObjectInstance_scalar_deleting_dtor {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int32_t* state);
@@ -1248,7 +1246,6 @@ extern char MemoryManager_Instance_cbuffer;
 void BSSimpleList_dtor(void* a);
 void MemoryManager_UpdateInitState(void* a, void* b);
 void MemoryManager_Deallocate(void* a, void* b, int c);
-class BSExtraData { public: virtual void f() {} char pad[8]; };
 BSExtraData* ExtraAttachRefChildren_scalar_deleting_dtor(BSExtraData* self, uint32_t flags)
 {
     BSSimpleList_dtor((char*)self + 0x60);
@@ -1381,7 +1378,6 @@ extern char MemoryManager_Instance_cbuffer;
 void TESTexture_dtor(void* a);
 void MemoryManager_UpdateInitState(void* a, void* b);
 void MemoryManager_Deallocate(void* a, void* b, int c);
-class BSExtraData { public: virtual void f() {} char pad[8]; };
 BSExtraData* ExtraCellWaterEnvMap_scalar_deleting_dtor(BSExtraData* self, uint32_t flags)
 {
     TESTexture_dtor((char*)self + 0x18);
@@ -1432,7 +1428,6 @@ extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* a, void* b);
 void MemoryManager_Deallocate(void* a, void* b, int c);
 class ExtraCollisionData { public: virtual void f() {} char pad[8]; };
-class BSExtraData { public: virtual void g() {} char pad[8]; };
 char* ExtraCollisionData_scalar_deleting_dtor(char* self, uint32_t flags)
 {
     void* p = *(void**)(self + 0x18);
@@ -1490,7 +1485,6 @@ void BSTArrayHeapAllocator_dtor(void* a);
 void BSTScatterTableBase_dtor_BGSAnimationSubGraphDataSingleton(void* a);
 void MemoryManager_UpdateInitState(void* a, void* b);
 void MemoryManager_Deallocate(void* a, void* b, int c);
-class BSExtraData { public: virtual void f() {} char pad[8]; };
 char* ExtraCombinedRefs_scalar_deleting_dtor(char* self, uint32_t flags)
 {
     BSTScatterTableBase_dtor_TESObjectREFR_BSTSetKeyValuePolicy(self + 0x68);
@@ -1626,7 +1620,6 @@ extern char MemoryManager_Instance_cbuffer;
 void BSFixedString_dtor(void* a);
 void MemoryManager_UpdateInitState(void* a, void* b);
 void MemoryManager_Deallocate(void* a, void* b, int c);
-class BSExtraData { public: virtual void f() {} char pad[8]; };
 BSExtraData* ExtraEditorID_scalar_deleting_dtor(BSExtraData* self, uint32_t flags)
 {
     BSFixedString_dtor((char*)self + 0x18);
@@ -1958,7 +1951,6 @@ void MemoryManager_UpdateInitState(void*, void*);
 void MemoryManager_Deallocate(void*, void*, int);
 
 class ExtraGIDBuffer { public: virtual ~ExtraGIDBuffer() {} };
-class BSExtraData { public: virtual ~BSExtraData() {} };
 
 struct S {
     char pad[0x18];
@@ -2201,7 +2193,6 @@ void* ExtraIgnoredAttractKeywords_scalar_deleting_dtor(S* self, uint32_t flags)
 
 // @f4 0x1400af080
 namespace ns_ExtraInteriorLODWorldspace_scalar_deleting_dtor {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
 
@@ -2353,7 +2344,6 @@ struct BSExtraData
     const void* dispatch;
 };
 
-struct MemoryManager;
 
 extern const char BSExtraData_vftable;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2912,7 +2902,6 @@ void* ExtraOutfitItem_scalar_deleting_dtor(PolymorphicObject* object, uint32_t f
 
 // @f4 0x1400af8d0
 namespace ns_ExtraOwnership_scalar_deleting_dtor {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -3273,7 +3262,6 @@ BSExtraData* ExtraRadioRepeater_scalar_deleting_dtor(BSExtraData* object, unsign
 
 // @f4 0x1400afd70
 namespace ns_ExtraRadius_scalar_deleting_dtor {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -3698,7 +3686,6 @@ struct ExtraTimeLeft : BSExtraData
     ExtraTimeLeft* ExtraTimeLeft_scalar_deleting_dtor(uint32_t deletionFlags);
 };
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -4549,7 +4536,6 @@ void BSSimpleList_RunOncePackage_AddHead(ValueChainNode* head, void** source, Va
 
 // @f4 0x1400b0eb0
 namespace ns_BSSimpleList_Crime_AddHead {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -5708,14 +5694,7 @@ void SmallArray::BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_Clear(boo
 
 // @f4 0x1400b1c50
 namespace ns_BSTArray_Clear_RefrInteraction {
-// Ref-counted base with the intrusive count at offset 8 // src: PDB 1.10.155
-struct BSIntrusiveRefCounted
-{
-    virtual ~BSIntrusiveRefCounted() {}
-    long uiRefCount;
-};
 
-struct SyncQueueObj : BSIntrusiveRefCounted {};   // src: PDB 1.10.155
 struct RefrInteraction : SyncQueueObj {};        // src: PDB 1.10.155
 
 // BSTSmartPointer<RefrInteraction,BSTSmartPointerIntrusiveRefCount>  // src: PDB 1.10.155
@@ -8982,11 +8961,6 @@ void ListNode::BSSimpleList_ExtraFollowerSwimBreadcrumb_RemoveAll(void (*a_func)
 
 // @f4 0x1400b49c0
 namespace ns_BSSimpleList_REF_ACTIVATE_DATA_RemoveAll {
-struct ListNode
-{
-    void* item;
-    ListNode* next;
-};
 
 struct ItemList
 {
@@ -9017,11 +8991,6 @@ void BSSimpleList_REF_ACTIVATE_DATA_RemoveAll(ItemList* list, NodeCallback callb
 
 // @f4 0x1400b4a50
 namespace ns_BSSimpleList_RunOncePackage_RemoveAll {
-struct ListNode
-{
-    void* item;
-    ListNode* next;
-};
 
 struct ItemList
 {
@@ -9052,11 +9021,6 @@ void BSSimpleList_RunOncePackage_RemoveAll(ItemList* list, NodeCallback callback
 
 // @f4 0x1400b4ae0
 namespace ns_BSSimpleList_Crime_RemoveAll {
-struct ListNode
-{
-    void* item;
-    ListNode* next;
-};
 
 struct ItemList
 {
@@ -9445,10 +9409,6 @@ void ExtraPowerLinks_ElementArray::BSTArray_ExtraPowerLinks_Element_BSTArrayHeap
 // @f4 0x1400b50f0
 namespace ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
 class TESFaction;
-struct FACTION_RANK {
-    TESFaction* faction;
-    int8_t rank;
-};
 
 template<class T> class BSTArrayIterator {
 public:
@@ -9700,7 +9660,6 @@ void RefPointerArray::BSTArray_RemoveFast_BSTSmartPointer_RefrInteraction(uint32
 
 // @f4 0x1400b5490
 namespace ns_BSSimpleList_REF_ACTIVATE_DATA_RemoveHead {
-struct MemoryManager;
 struct ListItem;
 
 struct ListNode
@@ -9746,7 +9705,6 @@ void BSSimpleList_REF_ACTIVATE_DATA_RemoveHead(ListNode* head, DestroyListNode d
 
 // @f4 0x1400b5510
 namespace ns_BSSimpleList_RemoveHead_TESObjectREFR {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 

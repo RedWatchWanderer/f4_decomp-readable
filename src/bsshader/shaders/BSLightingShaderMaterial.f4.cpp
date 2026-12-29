@@ -7,6 +7,7 @@
 #include <new>
 #include "Setting.h"
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x142826550
 namespace ns_BSLightingShaderMaterialBase_LoadTextureSet {
@@ -41,22 +42,6 @@ struct BSNonReentrantSpinLock {
 class NiTexture : public NiRefObject {};
 class BSTextureSet : public NiRefObject {};
 
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  operator T *() const { return m_pObject; }
-  NiPointer &operator=(T *pObject) {
-    T *pOld = m_pObject;
-    if (pOld != pObject) {
-      if (pObject)
-        pObject->IncRefCount();
-      m_pObject = pObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-};
 
 namespace BSTextureDB {
 struct DBTraits;

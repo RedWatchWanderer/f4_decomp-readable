@@ -5,6 +5,8 @@
 #include <new>
 #include <cstdint>
 #include <windows.h>
+#include "hknpCollisionTypes.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x14176e300
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -13,9 +15,6 @@ namespace ns_hknpCollisionCacheManager_filterBodyPairs {
 
 struct hknpBodyIdBaseDiscriminant;
 
-struct hknpBodyId : public hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant>
-{
-};
 
 struct hknpBodyIdPair
 {
@@ -23,13 +22,6 @@ struct hknpBodyIdPair
     hknpBodyId m_bodyB;
 };
 
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-    char m_data[0x10];
-};
 
 struct hknpBody
 {
@@ -164,11 +156,6 @@ namespace ns_hknpCollisionCacheManager_ctor {
 class hkMemoryAllocator;
 class hkThreadLocalBlockStreamAllocator;
 
-struct hkResult
-{
-    int m_enum;
-    hkResult() {}
-};
 
 struct hkArrayUtil
 {
@@ -609,18 +596,7 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 
 // @f4 0x14176f210
 namespace ns_hkArrayBase_hkBlockStreamBase_Range_setSize {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 class hkMemoryAllocator
 {
@@ -730,22 +706,6 @@ inline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
     return hkContainerHeapAllocator_s_alloc;
 }
 
-template<typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    hkArray()
-    {
-        this->m_data = 0;
-        this->m_size = 0;
-        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-    }
-
-    ~hkArray()
-    {
-        this->_clearAndDeallocate(Allocator::get(this));
-    }
-};
 
 class hkBlockStreamBase
 {
@@ -815,18 +775,7 @@ template struct hkArray<Elem>;
 
 // @f4 0x14176f310
 namespace ns_hkArray_hkBlockStreamBase_Range_hkContainerHeapAllocator_setSize {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 class hkMemoryAllocator
 {

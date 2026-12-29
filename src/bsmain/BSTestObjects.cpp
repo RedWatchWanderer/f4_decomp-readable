@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "BSSpinLock.h"
 #include "shared/NiColorA.h"
+#include "NiAVObject.h"
 
 // @f4 0x141cdea80
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -60,10 +61,6 @@ public:
     T* m_pObject;
 };
 
-class NiAVObject {
-public:
-    char avObject[0x120];
-};
 class BSGeometry : public NiAVObject {
 public:
     float kModelBound[4];
@@ -144,22 +141,7 @@ NiAVObject* BSTestObjects::CreateBox(const NiPoint3& arExtents, const NiColorA* 
 namespace ns_BSTestObjects_CreateBox_float {
 // src: PC_PDB_2019 0x141cdee90
 
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
 
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-};
-
-class NiAVObject
-{
-public:
-    virtual ~NiAVObject();
-};
 
 extern "C" NiAVObject* BSTestObjects_CreateBox(const NiPoint3& arMin, const NiPoint3& arMax, float afBottom, float afTop,
                                      float afLeft, float afRight, const NiColorA* apColor, const NiColorA* apColor2);
@@ -180,15 +162,9 @@ NiAVObject* BSTestObjects::CreateBox(const NiPoint3& arCenter, float afRadius, c
 
 // @f4 0x141cdf890
 namespace ns_BSTestObjects_CreateSphere {
-class NiColorA
-{
-public:
-	float r, g, b, a;
-};
 
 extern const NiColorA NiColorA_WHITE; // the default sphere colour
 
-class NiAVObject;
 class NiNode;
 
 class BSShaderUtil

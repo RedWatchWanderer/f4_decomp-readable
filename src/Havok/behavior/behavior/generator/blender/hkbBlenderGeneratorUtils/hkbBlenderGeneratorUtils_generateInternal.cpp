@@ -7,6 +7,8 @@
 #define hkQsTransformf_identityStorage hkQsTransformf_identityStorage_2
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hkbVariableBindingSet.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
 
 class hkMonitorStream;
 extern "C" hkThreadLocalData<hkMonitorStream*> hkMonitorStream_m_instance;
@@ -82,7 +84,6 @@ public:
 
 class hkaSkeleton;
 class hkbNodeInfo;
-class hkbVariableBindingSet;
 class hkbGeneratorSyncInfo;
 
 class hkaAnimationBinding
@@ -91,14 +92,6 @@ public:
     enum BlendHint { NORMAL = 0, ADDITIVE_DEPRECATED = 1, ADDITIVE = 2 };
 };
 
-class hkbGeneratorPartitionInfo
-{
-public:
-    hkUint32 m_boneMask[8];
-    hkUint32 m_partitionMask[1];
-    hkInt16 m_numBones;
-    hkInt16 m_numMaxPartitions;
-};
 
 class hkbBindable : public hkReferencedObject
 {

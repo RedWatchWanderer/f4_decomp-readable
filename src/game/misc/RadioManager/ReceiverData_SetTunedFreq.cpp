@@ -1,8 +1,8 @@
 #include "f4_common.h"
 #include "BSPointerHandle.h"
 #include <math.h>
+#include "TESObjectREFR.h"
 
-class TESObjectREFR;
 
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer

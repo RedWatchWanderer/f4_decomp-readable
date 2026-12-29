@@ -12,6 +12,7 @@
 #include "BSPathingLocation.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
+#include "shared/MovementMessage.h"
 
 // @f4 0x1411e2f40
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -316,7 +317,6 @@ public:
 };
 
 // The action a path node carries.  // src: PC_PDB_2019
-class MovementMessage;
 
 // One waypoint of a built path: where it is and how it leaves.  // src: PC_PDB_2019
 class BSPathingNode

@@ -10,6 +10,7 @@
 #include "MemoryManager.h"
 #include "BSScript_IVirtualMachine.h"
 #include <intrin.h>
+#include "shared/BSTArrayIteratorBase.h"
 
 typedef BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> VMPtr;
 extern const char str_Papyrus[];
@@ -27,7 +28,6 @@ public:
 };
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
-struct BSTArrayIteratorBase { ~BSTArrayIteratorBase() {} };
 template<class T>
 struct NameIterator : BSTArrayIteratorBase {
     T* current;

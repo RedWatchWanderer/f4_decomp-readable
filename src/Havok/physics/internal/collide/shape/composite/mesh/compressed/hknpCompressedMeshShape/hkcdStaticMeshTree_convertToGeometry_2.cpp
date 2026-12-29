@@ -1,6 +1,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hknpCompressedMeshShapeTreeDataRunData.h"
 
 struct hkGeometry : hkReferencedObject {
     struct Triangle {
@@ -95,9 +96,6 @@ struct hkcdStaticMeshTreeBase : hkcdStaticTree::Tree<hkcdStaticTree::DynamicStor
 };
 
 template <class Packed, class Shared, int PackedBits, int SharedBits> struct hkcdStaticMeshTreeCommonConfig {
-};
-struct hknpCompressedMeshShapeTreeDataRunData {
-    hkUint16 m_data;
 };
 struct hknpCompressedMeshShapeTreeDataRun {
     hknpCompressedMeshShapeTreeDataRunData m_value;

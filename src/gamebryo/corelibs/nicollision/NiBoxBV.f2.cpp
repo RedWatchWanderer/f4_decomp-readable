@@ -7,6 +7,7 @@
 #include <float.h>
 #include "NiPoint3.h"
 #include "shared/Vector3.h"
+#include "shared/NiBoundingVolume.h"
 
 // @f4 0x141be2b10
 namespace ns_NiBoxBV_BoxSphereTestIntersect {
@@ -162,14 +163,6 @@ public:
     float m_afExtent[3];
 };
 
-// src: PDB 1.10.155 (slot 2 is the destructor; the other slots are not used here)
-class NiBoundingVolume
-{
-public:
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual ~NiBoundingVolume();
-};
 
 // src: PC_PDB_2019 0x141be2d00 (class and function names)
 // src: PDB 1.10.155 (base, member, accessors, parameter names)
@@ -692,14 +685,6 @@ public:
     float m_afExtent[3];
 };
 
-// src: PDB 1.10.155 (slot 2 is the destructor; the other slots are not used here)
-class NiBoundingVolume
-{
-public:
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual ~NiBoundingVolume();
-};
 
 // src: PC_PDB_2019 0x141be4250 (class and function names)
 // src: PDB 1.10.155 (base, member, accessors, parameter names)
@@ -1416,14 +1401,6 @@ public:
     float m_afExtent[3];
 };
 
-// src: PDB 1.10.155 (slot 2 is the destructor; the other slots are not used here)
-class NiBoundingVolume
-{
-public:
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual ~NiBoundingVolume();
-};
 
 // src: PC_PDB_2019 0x141be5540 (class and function names); the shared symbol map (RefinePoint)
 // src: PDB 1.10.155 (base, member, accessors, RefinePoint's and this function's parameter names)
@@ -2826,14 +2803,6 @@ public:
 
 class NiStream;
 
-// src: PDB 1.10.155 (class and members; the slots after the destructor are not used here)
-class NiBoundingVolume
-{
-public:
-    virtual void LoadBinary(NiStream&);
-    virtual void SaveBinary(NiStream&);
-    virtual ~NiBoundingVolume();
-};
 
 // src: PC_PDB_2019 0x141be8ab0 (class and function names)
 // src: PDB 1.10.155 (base, member, accessors, parameter names)

@@ -6,6 +6,8 @@
 #include "MagicTarget.h"
 #include "OBJ_REFR.h"
 #include "ActorState.h"
+#include "NiPointer.h"
+#include "AIProcess.h"
 
 // src: PC_PDB_2019 0x140d96070 (function name)
 // src: PDB 1.10.155 (class, member, method, enumerator and layout names of the stand-in types; untouched ranges are gaps named by their offset)
@@ -46,17 +48,7 @@ public:
     uint8_t unknown074[0x4];
 };
 
-// src: PDB 1.10.155 (member and dereference)
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-class AIProcess;
 class BGSScene;
 
 // src: PDB 1.10.155 (bases, members, virtual slots 74 to 92; the size, 0x110)

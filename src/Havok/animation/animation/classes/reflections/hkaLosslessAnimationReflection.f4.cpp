@@ -3,17 +3,10 @@
 #include <new>
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "havok_base.h"
 
 // @f4 0x141e133e0
 namespace ns_hkaLosslessCompressedAnimation_dtor {
-class hkMemoryAllocator {
-public:
-    virtual void f00();
-    virtual void f08();
-    virtual void f10();
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 extern "C" char hkContainerHeapAllocator_s_alloc[];
 

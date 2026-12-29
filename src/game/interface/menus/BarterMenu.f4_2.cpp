@@ -19,6 +19,12 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "shared/BSIntToType.h"
+#include "Actor.h"
+#include "shared/BSGFxShaderFXTarget.h"
+#include "BSFixedString.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSInputEventUser.h"
 
 // @f4 0x140afb3f0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -27,9 +33,7 @@ namespace ns_BarterMenu_DoItemTransfer {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class Actor;
 class BGSSoundDescriptorForm;
-class BSGFxShaderFXTarget;
 class ButtonEvent;
 class ExtraAliasInstanceArray;
 class ExtraDataList;
@@ -51,7 +55,6 @@ enum UI_MESSAGE_RESULTS {};
 
 void* operator new(size_t auiSize);
 
-class BSFixedString { public: BSStringPool::Entry* pData; };
 
 namespace Scaleform
 {
@@ -197,37 +200,7 @@ public:
     }
 };
 
-template <class T>
-class BSTArrayConstIterator
-{
-    template <class TElement, class TArrayAllocator> friend class BSTArray;
-public:
-    BSTArrayConstIterator() : pCurrent(0) {}
-    BSTArrayConstIterator(const BSTArrayConstIterator& arOther) : pCurrent(arOther.pCurrent) {}
-    ~BSTArrayConstIterator() {}
-    const BSTArrayConstIterator& operator=(const BSTArrayConstIterator& arOther) { pCurrent = arOther.pCurrent; return *this; }
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++() { ++pCurrent; return *this; }
-protected:
-    BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
-    const T* pCurrent;
-};
 
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-    template <class TElement, class TArrayAllocator> friend class BSTArray;
-public:
-    BSTArrayIterator() : BSTArrayConstIterator<T>() {}
-    BSTArrayIterator(const BSTArrayIterator& arOther) : BSTArrayConstIterator<T>(arOther) {}
-    ~BSTArrayIterator() {}
-    const BSTArrayIterator& operator=(const BSTArrayIterator& arOther) { BSTArrayConstIterator<T>::operator=(arOther); return *this; }
-    T& operator*() const { return *const_cast<T*>(this->pCurrent); }
-    BSTArrayIterator& operator++() { BSTArrayConstIterator<T>::operator++(); return *this; }
-protected:
-    BSTArrayIterator(T* apItem) : BSTArrayConstIterator<T>(apItem) {}
-};
 
 struct BarterStackTransferVisit;
 struct BarterZeroQuantityPred;
@@ -661,7 +634,6 @@ public:
 template <class TLookup, class TStored, template <class, class> class TTable = BSTDefaultScatterTable>
 class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored, TTable<TLookup, TStored> > > {};
 
-class BSInputEventUser { public: virtual ~BSInputEventUser(); uint8_t unknown008[0x8]; };
 class SWFToCodeFunctionHandler { public: virtual ~SWFToCodeFunctionHandler(); virtual void Call(const Scaleform::GFx::FunctionHandler::Params&); virtual void MapCodeObjectFunctions(); uint8_t unknown008[0x8]; };
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser
 {

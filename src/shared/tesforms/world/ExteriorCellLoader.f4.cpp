@@ -10,6 +10,14 @@
 #include "shared/BSIntToType.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/QueuedFile.h"
+#include "NiPointer.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/HandleManager.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140391390
 namespace ns_CellLoaderTask_ctor_int {
@@ -61,7 +69,6 @@ public:
 };
 
 class ExteriorCellLoader;
-class QueuedFile;
 
 template <class T> class NiPointer
 {
@@ -153,11 +160,6 @@ private:
 
 class CellLoaderTask;
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 struct QueuedCellEntry {
     unsigned int key;
@@ -258,18 +260,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
-struct BSTScatterTableDefaultKVStorage {
-    template <class E>
-    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
-    template <class E>
-    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
-    template <class E, class K, class V>
-    static void Construct(E& entry, const K& key, const V& value)
-    {
-        entry.first = key;
-        entry.second = value;
-    }
-};
 
 template <class K, class V, class Storage>
 struct BSTScatterTableEntry {
@@ -467,53 +457,6 @@ public:
     volatile long iRefCount;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = 0) : m_pObject(pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* object = m_pObject;
-        T* target = other.m_pObject;
-        if (object != target) {
-            if (target)
-                target->IncRefCount();
-            m_pObject = target;
-            if (object)
-                object->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(T* pOther)
-    {
-        T* object = m_pObject;
-        if (object != pOther) {
-            if (pOther)
-                pOther->IncRefCount();
-            m_pObject = pOther;
-            if (object)
-                object->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 class ExteriorCellLoader {
 public:
@@ -680,16 +623,6 @@ public:
 class IOManager { public: bool AddTask(IOTask *); };
 extern IOManager *pIOManager_2;
 
-template<class T> struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T &lock) { lock.LockForRead(); }
-    static void Unlock(T &lock) { lock.UnlockRead(); }
-};
-template<class T> struct BSAutoLockWriteLockPolicy
-{
-    static void Lock(T &lock) { lock.LockForWrite(); }
-    static void Unlock(T &lock) { lock.UnlockWrite(); }
-};
 namespace BSCRC32 { void GenerateCRC(unsigned int &, unsigned int, unsigned int); }
 
 // src: PC_PDB_2019 BSTScatterTableDefaultKVStorage<unsigned int,NiPointer<CellLoaderTask>>
@@ -707,7 +640,6 @@ struct BSTScatterTableEntry : public Storage<K,V>
     BSTScatterTableEntry *pNext;
 };
 template<class K> struct BSTScatterTableDefaultHashPolicy { static unsigned int Hash(const K &key) { unsigned int result; BSCRC32::GenerateCRC(result, key, 0); return result; } };
-template<class Entry> struct BSTScatterTableHeapAllocator {};
 template<class K, class V, template<class,class> class Storage, class Hash, class Allocator, int Initial>
 struct BSTScatterTableTraits
 {
@@ -947,13 +879,6 @@ class TESObjectCELL;
 class TESWorldSpace;
 
 
-// src: PDB 1.10.155 (the write-lock policy: its two static members)
-template <class T>
-struct BSAutoLockWriteLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForWrite(); }
-    static void Unlock(T& arLock) { arLock.UnlockWrite(); }
-};
 
 // the thread-local iteration flag of ExteriorCellLoader.cpp (bExteriorCellIteration, src: PDB 1.10.155)
 extern __declspec(thread) bool bExteriorCellIteration;
@@ -1455,11 +1380,6 @@ struct Cursor : ScatterIteratorBase {
   }
 };
 
-class BSTObjectArenaScrapAllocBase {
-public:
-  void *pScrapHeap;
-  BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
   void *Allocate(unsigned) const;
 };
@@ -1667,7 +1587,6 @@ namespace BSCRC32 {
 
 class TESWorldSpace;
 class TESObjectCELL;
-class QueuedFile;
 class ExteriorCellLoader;
 
 // src: PC_PDB_2019 IOTask
@@ -1962,42 +1881,7 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
-struct BSTScatterTableDefaultKVStorage {
-    template <class E>
-    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
-    template <class E>
-    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
-    template <class E, class K, class V>
-    static void Construct(E& entry, const K& key, const V& value)
-    {
-        entry.first = key;
-        entry.second = value;
-    }
-};
 
-template <class K, class V, class Storage>
-struct BSTScatterTableEntry {
-    bool IsEmpty() const { return !next; }
-    const K& GetKey() const { return Storage::GetKey(*this); }
-    V& GetValue() { return Storage::GetValue(*this); }
-    BSTScatterTableEntry* GetNext() const { return next; }
-    void SetNext(BSTScatterTableEntry* entry) { next = entry; }
-    void Construct(const K& key, const V& value, BSTScatterTableEntry* nextEntry)
-    {
-        Storage::Construct(*this, key, value);
-        next = nextEntry;
-    }
-    void Destroy()
-    {
-        next = 0;
-        second.~V();
-    }
-    void Relocate(const BSTScatterTableEntry& other) { memcpy_s(this, sizeof(BSTScatterTableEntry), &other, sizeof(other)); }
-
-    K first;
-    V second;
-    BSTScatterTableEntry* next;
-};
 
 template <class K>
 struct BSTScatterTableDefaultHashPolicy {
@@ -2136,53 +2020,6 @@ public:
     volatile long iRefCount;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = 0) : m_pObject(pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* object = m_pObject;
-        T* target = other.m_pObject;
-        if (object != target) {
-            if (target)
-                target->IncRefCount();
-            m_pObject = target;
-            if (object)
-                object->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(T* pOther)
-    {
-        T* object = m_pObject;
-        if (object != pOther) {
-            if (pOther)
-                pOther->IncRefCount();
-            m_pObject = pOther;
-            if (object)
-                object->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 class ExteriorCellLoader {
 public:
@@ -2212,10 +2049,6 @@ namespace BSCRC32 {
 }
 
 
-template<class LockType> struct BSAutoLockWriteLockPolicy {
-    static void Lock(LockType& lock) { lock.LockForWrite(); }
-    static void Unlock(LockType& lock) { lock.UnlockWrite(); }
-};
 
 class CellLoaderTask {
     void *unk08, *unk10, *unk18, *unk20, *unk28;
@@ -2224,12 +2057,6 @@ public:
     virtual ~CellLoaderTask();
     void DecRefCount() { if (_InterlockedDecrement(&refCount) == 0) delete this; }
 };
-template<class T> class NiPointer {
-    T* m_pObject;
-public:
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-};
-struct BSTScatterTableDefaultKVStorage;
 template<class K> struct BSTScatterTableDefaultHashPolicy {
     static unsigned int GetHash(const K& key) {
         unsigned int hash;
@@ -2237,7 +2064,6 @@ template<class K> struct BSTScatterTableDefaultHashPolicy {
         return hash;
     }
 };
-template<class E> struct BSTScatterTableHeapAllocator;
 template<class K, class V, class S> struct BSTScatterTableEntry {
     K key;
     V value;
@@ -2315,7 +2141,6 @@ void ExteriorCellLoader::RemoveCell(const unsigned int auiInteriorID) {
 
 // @f4 0x140393e90
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_67051cf4 {
-class HandleManager;
 class DoorTeleportData;
 
 // src: PC_PDB_2019 (BSContainer::ForEachResult, the answer of a for-each callback)
@@ -2345,24 +2170,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
 class TESObjectREFR : public TESForm, public BSHandleRefObject

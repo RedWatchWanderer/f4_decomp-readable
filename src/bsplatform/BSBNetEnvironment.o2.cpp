@@ -8,6 +8,7 @@
 #include <utility>
 #include <chrono>
 #include <type_traits>
+#include "MemoryManager.h"
 
 // @f4 0x1425b2070
 namespace ns_BSPlatform_BSBNetEnvironment_SetToTesting {
@@ -241,10 +242,6 @@ namespace ns_BSPlatform_BSBNetEnvironment_ApplyINIOverrides {
 extern const char str_empty[];
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
-class MemoryManager {
-public:
-    void* Allocate(size_t bytes, unsigned alignment, bool aligned);
-};
 extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence);
 extern void MemoryManager_Deallocate(MemoryManager* self, void* apMem, bool abAlignmentRequired);
 

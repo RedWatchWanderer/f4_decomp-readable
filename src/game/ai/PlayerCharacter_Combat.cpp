@@ -23,6 +23,14 @@
 #include "shared/PointerList.h"
 #include "shared/RefCounted.h"
 #include "shared/TwoPointers.h"
+#include "NiAVObject.h"
+#include "TESForm.h"
+#include "shared/HandleManager.h"
+#include "shared/BSPathingSolution.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "shared/IMovementPlayerControlsFilter.h"
+#include "shared/BGSEquipIndex.h"
 
 // @f4 0x140efaff0
 namespace ns_PlayerCharacter_Combat_lambda_3763db3e_ctor {
@@ -1121,27 +1129,8 @@ int PlayerCharacter_GetNumberActorsInCombat(Obj* self) { return self->m_value ? 
 // @f4 0x140efe5b0
 namespace ns_PlayerCharacter_GetAutoAimActor {
 class Actor;
-class NiAVObject;
 class TESObjectREFR;
 
-// src: RTTI
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis(); // src: modding community
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    void DecRefCount()
-    {
-        const long refCountMask = 0x3ff; // src: reference count bits in the handle object
-        if ((_InterlockedDecrement(&refCount) & refCountMask) == 0)
-            DeleteThis();
-    }
-
-private:
-    volatile long refCount; // src: modding community
-};
 
 // src: reasoned names for virtual methods preceding the scene object query
 template <size_t Count, class Base>
@@ -1157,14 +1146,6 @@ protected:
     virtual ~BaseFormVirtuals();
 };
 
-// src: RTTI
-class TESForm : public ReferenceVirtualSlots<73, BaseFormVirtuals> {
-    void* sourceFiles; // src: modding community
-    uint32_t formFlags; // src: modding community
-    uint32_t formID; // src: modding community
-    uint16_t inGameFlags; // src: modding community
-    uint8_t formType; // src: modding community
-};
 
 // src: RTTI
 class TESObjectREFR : public ReferenceVirtualSlots<66, TESForm>, public BSHandleRefObject {
@@ -1232,7 +1213,6 @@ class BSPointerHandle {
     Handle handle;
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -1262,7 +1242,6 @@ class AlchemyItem;
 class BGSActorCellEvent;
 class BGSActorDeathEvent;
 class BGSNote;
-class BSPathingSolution;
 class DialoguePackage;
 class MenuModeChangeEvent;
 class MenuOpenCloseEvent;
@@ -1271,7 +1250,6 @@ class PickRefUpdateEvent;
 class PositionPlayerEvent;
 class TESClass;
 class TESFaction;
-class TESForm;
 class TESHitEvent;
 class TESObjectCELL;
 class TESQuestStageItem;
@@ -1282,24 +1260,8 @@ namespace PerkValueEvents {
 struct PerkEntryUpdatedEvent;
 }
 
-// src: RTTI
-template <class Event>
-class BSTEventSink {
-protected:
-    virtual ~BSTEventSink();
-};
 
-// src: RTTI
-template <class Event>
-class BSTEventSource {
-    std::aligned_storage<88, 8>::type eventSourceData;
-};
 
-// src: RTTI
-class IMovementPlayerControlsFilter {
-protected:
-    virtual ~IMovementPlayerControlsFilter();
-};
 
 // src: PC_PDB_2019 0x140efe5b0
 struct __declspec(align(16)) NiPoint3A {
@@ -1512,10 +1474,6 @@ float PlayerCharacter_GetAutoAimDistance(Object* object)
 namespace ns_PlayerCharacter_StopIronSightsImageSpace {
 extern "C" void ImageSpaceModifierInstance_Stop(void* self);
 
-struct RefCounted {
-    void* vtable;
-    volatile long refCount;
-};
 
 struct Obj {
     uint8_t unk00[0xA20];
@@ -1729,10 +1687,6 @@ struct BSTSmartPointer
     T* ptr;
 };
 
-struct BGSEquipIndex
-{
-    uint32_t index;
-};
 
 struct PlayerCharacterVTable;
 
@@ -2024,7 +1978,6 @@ class BGSProjectile;
 class TESAmmo;
 class TESFile;
 class Actor;
-class BGSEquipIndex;
 template <class T> class BGSObjectInstanceT;
 
 // src: PC_PDB_2019 0x140effe20
@@ -2122,11 +2075,6 @@ public:
     T* GetObject() const { return static_cast<T*>(object); }
 };
 
-// src: PC_PDB_2019 0x140dffd00
-class BGSEquipIndex {
-public:
-    unsigned int index;
-};
 
 class Actor : public TESObjectREFR {
 public:

@@ -13,6 +13,12 @@
 #include "ActorValueStorage.h"
 #include "BSNonReentrantSpinLock.h"
 #include "BSPointerHandle.h"
+#include "shared/BGSPackageDataList.h"
+#include "shared/BSPathingSearchParameters.h"
+#include "shared/BSPathingActorAttributes.h"
+#include "shared/FindMatchingEdgeFunctorUseHandles.h"
+#include "TESForm.h"
+#include "shared/IProcedureTreeExecState.h"
 class Actor;
 // Q14: The actor handle needs a nontrivial copy for the two by-address formation arguments.
 template <> class BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > : public BSUntypedPointerHandle<21, 5>
@@ -44,12 +50,10 @@ typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 #include <xmmintrin.h>
 #include <stdlib.h>
 class AIProcess;
-class BGSPackageDataList;
 class BSNavmeshInfo;
 class BSPathingAvoidNodeArray;
 class BSPathingCell;
 class TESObjectCELL;
-class TESObjectREFR;
 class TESWorldSpace;
 
 // Names for inline helpers, enum values, constants, layout views and unbound calls
@@ -249,24 +253,6 @@ public:
     BSPathingAvoidNodeArray *spAvoidNodeArray;
     BSPathingSearchAreaRestrictions AreaRestrictions;
 };
-class BSPathingSearchParameters
-{
-public:
-    float fPreferredCostFactor;
-    float fTangentSmoothingFactor;
-    unsigned short uiRetryCount;
-    unsigned short uiFlags;
-};
-class BSPathingActorAttributes
-{
-public:
-    float fRadius;
-    float fHeight;
-    float fFloatHeight;
-    void *spLockData;
-    unsigned int uiData;
-    unsigned char ucTraversalFlags;
-};
 class MovementActorAvoidanceParameters
 {
 public:
@@ -446,7 +432,6 @@ struct BSFastNavmeshEdgeLocation : public BSFastNavmeshEdge
     NiPoint3 kLocation;
 };
 
-struct FindMatchingEdgeFunctorUseHandles {};
 struct NullEdgeTraversalFunctor {};
 
 class BSNavmeshRaycast
@@ -580,7 +565,6 @@ class MovementMessageUpdateRequestImmediate;
 class Perks;
 class SpellItem;
 class TESFaction;
-class TESForm;
 class TESPackage;
 class TESRace;
 class bhkCharacterMoveFinishEvent;
@@ -771,11 +755,6 @@ public:
     int iProcessLevel;
 };
 
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
-};
 
 class BGSProcessContext
 {

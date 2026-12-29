@@ -8,7 +8,6 @@ namespace ns_hkaAnimationBinding_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x1418b8cd0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-class hkFinishLoadedObjectFlag { public: int unk00; };
 
 class hkReferencedObject
 {
@@ -18,14 +17,6 @@ public:
     uint8_t pad08[0x8];
 };
 
-class hkStringPtr
-{
-public:
-    hkStringPtr(hkFinishLoadedObjectFlag);
-    ~hkStringPtr();
-
-    uint8_t data[0x8];
-};
 
 class hkaAnimationBinding : public hkReferencedObject
 {

@@ -16,6 +16,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "shared/BSGFxDisplayObject.h"
 
 // @f4 0x140a211c0
 namespace ns_HUDCompassMarker_lambda_3917b636_operator_call {
@@ -543,14 +544,6 @@ Ptr* __fastcall Ptr::MoveAssign(Ptr* rhs) {
 namespace ns_HUDCompassDirectionMarker_vector_deleting_dtor {
 // src: RTTI, display state inferred from the event sink's position
 struct ApplyColorUpdateEvent;
-class BSGFxDisplayObject : public Scaleform::GFx::Value
-{
-public:
-    virtual ~BSGFxDisplayObject();
-
-    BSGFxDisplayObject* parent;
-    Scaleform::GFx::Value displayInfo;
-};
 
 class HUDCompassDirectionMarker : public BSGFxDisplayObject,
                                   public BSTEventSink<ApplyColorUpdateEvent>

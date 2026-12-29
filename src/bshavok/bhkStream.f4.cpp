@@ -8,6 +8,17 @@
 #include "BSTArray_inst.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "shared/NiBinaryStream.h"
+#include "hknpCollisionTypes.h"
+#include "NiPointer.h"
+#include "shared/NiTLargeObjectArray.h"
+#include "shared/NiTNewInterface.h"
+#include "shared/NiTLargeArray.h"
+#include "shared/NiTMallocInterface.h"
+#include "shared/NiTMapItem.h"
+#include "shared/BSStreamHeader.h"
+#include "NiObject.h"
+#include "shared/hkTypeInfo.h"
 
 // @f4 0x141db9c60
 namespace ns_bhkStream_LoadBinary_uint {
@@ -23,26 +34,6 @@ public:
     uint32_t uiSaved;
 };
 
-// src: Gamebryo NiBinaryStream (only the read path used here)
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual void Unk_08();
-    virtual void Unk_10();
-    virtual void Unk_18();
-    virtual void Unk_20();
-    virtual size_t DoRead(void* apvBuffer, size_t auiBytes);
-
-    size_t Read(void* apvBuffer, size_t auiBytes)
-    {
-        size_t uiBytesRead = DoRead(apvBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytesRead;
-        return uiBytesRead;
-    }
-
-    size_t m_uiAbsoluteCurrentPos;   // 08
-};
 
 // src: Gamebryo NiStream (only the input stream used here)
 class NiStream
@@ -82,17 +73,6 @@ int bhkStream::LoadBinary(NiStream& arStream, hkArray<unsigned int, hkContainerH
 
 // @f4 0x141db9fb0
 namespace ns_bhkStream_LoadBinary_hknpShape {
-class NiBinaryStream {
-public:
-    struct Methods {
-        void* operations[5];
-        size_t (*read)(NiBinaryStream*, void*, size_t);
-    } *methods;
-    size_t absolutePosition;
-    void Read(void* destination, size_t bytes) throw() {
-        absolutePosition += methods->read(this, destination, bytes);
-    }
-};
 class NiStream {
 public:
     char streamState[0x398];
@@ -107,7 +87,6 @@ struct MemoryContext {
     ~MemoryContext() { etMemContextS = previous; }
 };
 
-class hknpShape;
 namespace hkSerializeUtil {
 struct ErrorDetails;
 }
@@ -245,20 +224,11 @@ namespace ns_bhkStream_LoadBinary_hkClass {
 // src: PC_PDB_2019 0x141dba610
 
 template<class T0, int V1> class BSTSmallArray;
-template<class T0> class NiPointer;
-template<class T0> class NiTLargeObjectArray;
-template<class T0> class NiTNewInterface;
-template<class T0, class T1> class NiTLargeArray;
 template<class T0> class NiTLargePrimitiveArray;
-template<class T0> class NiTMallocInterface;
 template<class T0, class T1> class NiTPointerMap;
 template<class T0> class NiTPointerAllocator;
 template<class T0, class T1, class T2> class NiTMapBase;
-template<class T0, class T1> class NiTMapItem;
 class BSPointerAllocator;
-struct BSStreamHeader;
-class NiBinaryStream;
-class NiObject;
 class NiObjectGroup;
 class NiSearchPath;
 class NiStream;
@@ -269,16 +239,7 @@ class hkObjectResource;
 class hkClassNameRegistry;
 class hkTypeInfoRegistry;
 class hkVtableClassRegistry;
-class hkTypeInfo;
 
-struct BSStreamHeader
-{
-    unsigned int uiVersion;
-    char pAuthor[64];
-    char pProcessScript[64];
-    char pExportScript[64];
-    char pMaxFilePath[260];
-};
 
 template<> class BSTSmallArrayHeapAllocator<32>
 {
@@ -388,26 +349,6 @@ template<> class NiTPointerMap<NiObject const*, unsigned int> : public NiTMapBas
 public:
 };
 
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual operator bool() const = 0;
-    virtual void Seek(__int64 iNumBytes) = 0;
-    virtual unsigned __int64 GetPosition() const;
-    virtual void GetBufferInfo(void* kInfo);
-    virtual unsigned __int64 DoRead(void* pvBuffer, unsigned __int64 uiBytes) = 0;
-    virtual unsigned __int64 DoWrite(const void* pvBuffer, unsigned __int64 uiBytes) = 0;
-
-    inline unsigned __int64 Read(void* pvBuffer, unsigned __int64 uiBytes)
-    {
-        unsigned __int64 uiBytesRead = DoRead(pvBuffer, uiBytes);
-        m_uiAbsoluteCurrentPos += uiBytesRead;
-        return uiBytesRead;
-    }
-
-    unsigned __int64 m_uiAbsoluteCurrentPos;
-};
 
 class NiStream
 {

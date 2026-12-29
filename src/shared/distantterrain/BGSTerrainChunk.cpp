@@ -34,6 +34,9 @@
 #include "shared/StreamRequestKey.h"
 #include "shared/TreeNode.h"
 #include "shared/VolInt.h"
+#include "MemoryManager.h"
+#include "NiPointer.h"
+#include "shared/Sink.h"
 
 // @f4 0x1407b86b0
 namespace ns_BGSTerrainChunk_lambda_3763db3e_ctor {
@@ -2595,21 +2598,6 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* apBuffer, uint32_t* apInitState);
-
-public:
-    void* Allocate(size_t auiSize, uint32_t auiAlign, bool abAligned);
-
-    static __forceinline MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager&>(MemoryManager_Instance_cbuffer);
-    }
-};
 
 template <class T>
 class BSTAtomicValue {
@@ -2658,12 +2646,6 @@ public:
     T* pPtr;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-    __forceinline NiPointer() : m_pObject(0) {}
-};
 
 class BGSTerrainChunk;
 namespace BGSBtrDB { struct DBTraits {}; }
@@ -4455,7 +4437,6 @@ SlotTable::SlotTable()
 // @f4 0x1407bc630
 namespace ns_BSResource_Streamer_ctor_BGSTerrainChunk {
 class BGSTerrainChunk;class BGSTerrainNode;class NiTexture;
-template<class T> class NiPointer;
 class BSFixedString {public: BSFixedString();const char* data;};
 namespace BSResource {
 template<class Traits> class EntryDB;
@@ -5208,10 +5189,6 @@ struct Outer
     Inner* inner;             // 0x20
 };
 
-struct Sink
-{
-    char pad00[0x20];
-};
 
 const char* BSFixedString_QString(const void* name);
 void NiBinaryStream_PutS(void* target, void* text);

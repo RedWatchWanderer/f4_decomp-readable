@@ -19,6 +19,15 @@
 #include "shared/IMovementSetTweener.h"
 #include "shared/MovementArbiter.h"
 #include "shared/StaticObject.h"
+#include "shared/IMovementTweenerAgent.h"
+#include "shared/IMovementControllerRegisterInterface.h"
+#include "shared/BSPathingStreamRead.h"
+#include "BSIntrusiveRefCounted.h"
+#include "IMovementState.h"
+#include "NiTransform.h"
+#include "MemoryManager.h"
+#include "shared/BSTDerivedCreator.h"
+#include "Setting.h"
 
 // @f4 0x1424f6470
 namespace ns_MovementTweenerArbiter_ctor {
@@ -614,14 +623,6 @@ public:
     virtual void* QueryInterface(const void* apID);
 };
 
-// src: PC_PDB_2019 (MovementArbiter, reduced)
-class MovementArbiter
-{
-public:
-    virtual ~MovementArbiter();
-
-    char unk08[0x18 - 0x08];
-};
 
 // src: PC_PDB_2019 (MovementCorrection, reduced; field names reasoned from use)
 struct MovementCorrection
@@ -682,7 +683,6 @@ private:
     T* pPtr;
 };
 
-struct IMovementTweenerAgent;
 
 // src: RTTI for MovementAgent. The interface lookup uses the arbiter type as its key.
 class MovementAgent {
@@ -703,9 +703,6 @@ private:
     std::aligned_storage<16, 8>::type arbiterData;
 };
 
-struct IMovementSetTweener {
-    virtual ~IMovementSetTweener();
-};
 
 struct IMovementQueryTweener {
     virtual ~IMovementQueryTweener();
@@ -728,7 +725,6 @@ public:
     }
 };
 
-struct IMovementControllerRegisterInterface;
 struct MovementTweenerAgentOutputData;
 template <class Agent, class Output> class IMovementAgentDataTracker;
 
@@ -792,7 +788,6 @@ public:
     }
 };
 
-class IMovementTweenerAgent;
 
 class MovementAgent
 {
@@ -919,20 +914,8 @@ void MovementTweenerArbiter::SaveGame(Stream* stream)
 
 // @f4 0x1424f6db0
 namespace ns_MovementTweenerArbiter_LoadGame {
-// A stream a pathing object is read from.  src: RTTI (BSPathingStreamRead), f4decomp_symbols.json (BSPathingStream::Trait<float>::Read)
-class BSPathingStreamRead {
-public:
-    virtual ~BSPathingStreamRead();
-    virtual bool ReadFloat(float& arValue);
-};
 
-// A reference count kept in the object.  src: PC_PDB_2019 BSIntrusiveRefCounted
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
-class IMovementState;
 
 // A part of a movement controller that decides on the movement.  src: PC_PDB_2019 MovementArbiter
 class MovementArbiter : public BSIntrusiveRefCounted {
@@ -987,8 +970,6 @@ public:
     float fTotalTime;
 };
 
-class IMovementTweenerAgent;
-class IMovementControllerRegisterInterface;
 class MovementTweenerAgentOutputData;
 
 // The data tracker of the tweener agents.  src: PC_PDB_2019 IMovementAgentDataTracker
@@ -1205,13 +1186,6 @@ public:
     NiPoint4 m_pEntry[3];
 };
 
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
 struct MovementData
 {
@@ -1272,7 +1246,6 @@ public:
     virtual ~IMovementQueryTweener();
 };
 
-class IMovementControllerRegisterInterface;
 
 class MovementCorrection
 {
@@ -1541,10 +1514,8 @@ uint32_t Find(IMovementTweenerAgentPtrArray& array, IMovementTweenerAgent*& key)
 
 // @f4 0x1424f74b0
 namespace ns_AutoRegisterCreator_ctor_MovementTweenerArbiter {
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class MovementArbiter;
 class MovementTweenerArbiter;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
@@ -1737,13 +1708,11 @@ void IMovementTweenerAgentPtrArray::BSTArray_IMovementTweenerAgent_BSTArrayHeapA
 // @f4 0x1424f7860
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementTweenerArbiter {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementArbiter;
 
 // src: RTTI (IBSTCreator<MovementArbiter>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1771,13 +1740,11 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterCreator_scalar_deleting_dtor_Mov
 // @f4 0x1424f78b0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementTweenerArbiter {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementArbiter;
 
 // src: RTTI (IBSTCreator<MovementArbiter>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1805,13 +1772,11 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 // @f4 0x1424f7900
 namespace ns_AutoRegisterMovementArbiterCreator_scalar_deleting_dtor_MovementTweenerArbiter {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementArbiter;
 
 // src: RTTI (IBSTCreator<MovementArbiter>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1838,7 +1803,6 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterMovementArbiterCreator_scalar_de
 
 // @f4 0x1424f7950
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementTweenerArbiter {
-class MovementArbiter;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1966,7 +1930,6 @@ void* IMovementQueryTweener::IMovementQueryTweener_scalar_deleting_dtor(unsigned
 // @f4 0x1424f7aa0
 namespace ns_IMovementSetTweener_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -2118,21 +2081,15 @@ void IMovementTweenerAgentPtrArray::Clear(bool freeMemory)
 
 // @f4 0x1424f7cb0
 namespace ns_BSTDerivedCreator_MovementTweenerArbiter_MovementArbiter_Create {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-class MovementArbiter;
 
 class MovementTweenerArbiter;
 
-template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 MovementArbiter* MovementTweenerArbiter_ctor(void* memory);  // MovementTweenerArbiter's constructor; returns the new object
@@ -2339,15 +2296,7 @@ void init_DEG_1_MovementTweenerArbiter()
 
 // @f4 0x142b3a220
 namespace ns_init_bUseTweenedAnimationsSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -2437,16 +2386,7 @@ void atexit_autoRegisterMovementTweenerArbiter()
 
 // @f4 0x142c025e0
 namespace ns_atexit_bUseTweenedAnimationsSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bUseTweenedAnimationsSC;

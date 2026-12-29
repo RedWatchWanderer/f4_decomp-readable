@@ -4,6 +4,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hknpSolverInfo.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpShapeQueryInfo.h"
 
 // @f4 0x1419996e0
 namespace ns_hknpSolverIntegrator_subIntegrate {
@@ -23,14 +25,7 @@ class hknpModifier;
 struct hknpMotionIdBaseDiscriminant;
 struct hknpMotionPropertiesIdBaseDiscriminant;
 struct hknpAabbQuery;
-struct hknpCdBody;
-struct hknpCdBodyBase;
-struct hknpCollisionCache;
 class hknpContactJacobian;
-struct hknpManifold;
-struct hknpManifoldCollisionCache;
-class hknpModifierSharedData;
-struct hknpShapeQueryInfo;
 struct hknpStreamContactJacobian;
 class hkpSolverResults;
 class hknpWeldingModifier;
@@ -42,31 +37,7 @@ namespace hknpCollisionCacheDestructReason
     enum Enum;
 }
 
-// src: PDB 1.10.155 (base, the preset enumerators, the size, 0x4)
-struct hknpMotionId : public hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant>
-{
-    enum Preset
-    {
-        INVALID = 0x7fffffff,
-        PRESET_STATIC = 0,
-        NUM_PRESETS = 1
-    };
-};
 
-// src: PDB 1.10.155 (base, the preset enumerators, the size, 0x2)
-struct hknpMotionPropertiesId : public hkHandle<unsigned short, 65535, hknpMotionPropertiesIdBaseDiscriminant>
-{
-    enum Preset
-    {
-        INVALID = 0xffff,
-        PRESET_STATIC = 0,
-        PRESET_DYNAMIC = 1,
-        PRESET_KEYFRAMED = 2,
-        PRESET_FROZEN = 3,
-        PRESET_DEBRIS = 4,
-        NUM_PRESETS = 5
-    };
-};
 
 // src: PDB 1.10.155 (the members used, at their offsets, the size, 0x30, gaps named by their offset)
 struct hknpSolverStep
@@ -86,41 +57,6 @@ struct hknpCollisionFlags : public hkFlags<void, int>
     operator int() const { return get(); }
 };
 
-// src: PDB 1.10.155 (the enumerators and members at their offsets, the size, 0x40)
-class hknpMotionProperties
-{
-public:
-    enum FlagsEnum
-    {
-        NEVER_REBUILD_MASS_PROPERTIES = 0x2,
-        ENABLE_GRAVITY_MODIFICATION = 0x20000000,
-        ENABLE_TIME_FACTOR = 0x40000000,
-        FLAGS_MASK = 0xE0000000,
-        AUTO_FLAGS_MASK = 0x3F00000
-    };
-
-    unsigned int m_isExclusive;                  // 0x00
-    hkFlags<FlagsEnum, unsigned int> m_flags;    // 0x04
-    float m_gravityFactor;                       // 0x08
-    float m_timeFactor;                          // 0x0c
-    float m_maxLinearSpeed;                      // 0x10
-    float m_maxAngularSpeed;                     // 0x14
-    float m_linearDamping;                       // 0x18
-    float m_angularDamping;                      // 0x1c
-    float m_solverStabilizationSpeedThreshold;  // 0x20
-    float m_solverStabilizationSpeedReduction;  // 0x24
-    float m_maxDistSqrd;                               // 0x28
-    float m_maxRotSqrd;                                // 0x2c
-    float m_invBlockSize;                              // 0x30
-    short m_pathingUpperThreshold;                     // 0x34
-    short m_pathingLowerThreshold;                     // 0x36
-    unsigned char m_numDeactivationFrequencyPasses;    // 0x38
-    unsigned char m_deactivationVelocityScaleSquare;   // 0x39
-    unsigned char m_minimumPathingVelocityScaleSquare; // 0x3a
-    unsigned char m_spikingVelocityScaleThresholdSquared;    // 0x3b
-    unsigned char m_minimumSpikingVelocityScaleSquared;      // 0x3c
-    unsigned char unknown03d[3];                       // 0x3d
-};
 
 // src: PDB 1.10.155 (members at their offsets, the size, 0x20)
 class hknpSolverVelocity
@@ -436,7 +372,6 @@ extern const hkVector4f hknpMotionUtil_piTo512_hknpSolverIntegrator;	// hknpMoti
 extern const hkVector4f hknpMotionUtil_nearlyOne_hknpSolverIntegrator;	// hknpMotionUtil_nearlyOne
 extern const hkVector4f hknpMotionUtil_max255_hknpSolverIntegrator;	// hknpMotionUtil_max255
 
-struct hknpSolverInfo;
 
 class hknpBody
 {
@@ -480,31 +415,6 @@ namespace ns_hknpSolverIntegrator_fixupNansAndClipVelocities_4 {
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #define HK_SIMDFLOAT32_MEMBER_COMPARISONS
 
-// Motion limits of one body (hknpMotionProperties, 0x40 bytes).
-struct hknpMotionProperties
-{
-    unsigned int m_isExclusive;       // 0x00
-    unsigned int m_flags;             // 0x04
-    float m_gravityFactor;            // 0x08
-    float m_timeFactor;               // 0x0c
-    float m_maxLinearSpeed;           // 0x10
-    float m_maxAngularSpeed;          // 0x14
-    float m_linearDamping;            // 0x18
-    float m_angularDamping;           // 0x1c
-    float m_solverStabilizationSpeedThreshold;   // 0x20
-    float m_solverStabilizationSpeedReduction;   // 0x24
-    float m_maxDistSqrd;              // 0x28
-    float m_maxRotSqrd;               // 0x2c
-    float m_invBlockSize;             // 0x30
-    short m_pathingUpperThreshold;    // 0x34
-    short m_pathingLowerThreshold;    // 0x36
-    unsigned char m_numDeactivationFrequencyPasses;        // 0x38
-    unsigned char m_deactivationVelocityScaleSquare;       // 0x39
-    unsigned char m_minimumPathingVelocityScaleSquare;     // 0x3a
-    unsigned char m_spikingVelocityScaleThresholdSquared;  // 0x3b
-    unsigned char m_minimumSpikingVelocityScaleSquared;    // 0x3c
-    unsigned char padding[3];
-};
 
 class hknpSolverIntegrator
 {
@@ -652,37 +562,11 @@ namespace ns_hknpSolverIntegrator_stabilize_4 {
 #endif
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
-class hknpMotionProperties;
 class hknpSolverIntegrator;
 class hknpSolverIntegrator
 {
 public:
 	template<int V0> static void _stabilize(hknpSolverInfo const & solverInfo, hknpMotionProperties const * __restrict * const motionProperties, hkMxVector<4> & velInOut);
-};
-class hknpMotionProperties
-{
-public:
-	enum FlagsEnum {};
-	unsigned int m_isExclusive;
-	hkFlags<hknpMotionProperties::FlagsEnum,unsigned int> m_flags;
-	float m_gravityFactor;
-	float m_timeFactor;
-	float m_maxLinearSpeed;
-	float m_maxAngularSpeed;
-	float m_linearDamping;
-	float m_angularDamping;
-	float m_solverStabilizationSpeedThreshold;
-	float m_solverStabilizationSpeedReduction;
-	float m_maxDistSqrd;
-	float m_maxRotSqrd;
-	float m_invBlockSize;
-	short m_pathingUpperThreshold;
-	short m_pathingLowerThreshold;
-	unsigned char m_numDeactivationFrequencyPasses;
-	unsigned char m_deactivationVelocityScaleSquare;
-	unsigned char m_minimumPathingVelocityScaleSquare;
-	unsigned char m_spikingVelocityScaleThresholdSquared;
-	unsigned char m_minimumSpikingVelocityScaleSquared;
 };
 template<> void hknpSolverIntegrator::_stabilize<4>(hknpSolverInfo const & solverInfo, hknpMotionProperties const * __restrict * const motionProperties, hkMxVector<4> & velInOut)
 {
@@ -723,29 +607,7 @@ namespace ns_calcLinearVelocityLimits_forEntireFrame_4 {
 
 class hknpSolverVelocity;
 class hknpSolverSumVelocity;
-class hknpMotionProperties;
 
-// src: PDB 1.10.155 (class hknpMotion: the members at their offsets, the size, 0x80; the identifier members are plain integers here, the PDB's are hknpBodyId, a handle and hknpMotionPropertiesId)
-class hknpMotion
-{
-public:
-	hkVector4f m_centerOfMassAndMassFactor;
-	hkQuaternionf m_orientation;
-	hkHalf m_inverseInertia[4];
-	unsigned int m_firstAttachedBodyId;
-	unsigned int m_solverId;
-	hkHalf m_linearVelocityCage[3];
-	hkHalf m_integrationFactor;
-	unsigned short m_motionPropertiesId;
-	hkHalf m_maxLinearAccelerationDistancePerStep;
-	hkHalf m_maxRotationToPreventTunneling;
-	unsigned char m_cellIndex;
-	unsigned char m_spaceSplitterWeight;
-	hkVector4f m_linearVelocity;
-	hkVector4f m_angularVelocity;
-	hkVector4f m_previousStepLinearVelocity;
-	hkVector4f m_previousStepAngularVelocity;
-};
 
 // src: Havok 2014.1.0 SDK, hkMxUnroll.h
 template<int START, int END, int STEP = 1>
@@ -830,12 +692,6 @@ void hkMxVectorf_4_scatter_128(hkMxVectorf<4>* self, hkVector4f* dst, const int*
 namespace ns_hknpInternalMotionUtil_integrateMotionTransform {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-class hknpMotion {
-public:
-    hkVector4f m_centerOfMassAndMassFactor;
-    hkQuaternionf m_orientation;
-    char inertiaAndVelocity[0x60];
-};
 
 class hknpInternalMotionUtil {
 public:

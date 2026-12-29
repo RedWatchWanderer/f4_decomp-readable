@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include "shared/CheckResult.h"
 #include "shared/Subject.h"
+#include "shared/ThunkInfo.h"
 
 // @f4 0x1423b96b0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_fl_media {
@@ -97,7 +98,6 @@ struct UnboxArgV3 : UnboxArgV2 {
     }
 };
 
-struct ThunkInfo {};
 
 struct ThunkFunc3 {
     static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);

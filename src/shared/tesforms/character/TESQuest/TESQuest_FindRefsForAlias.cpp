@@ -22,6 +22,10 @@
 #include "OBJ_REFR.h"
 #include "TESForm.h"
 #include <float.h>
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 class Actor;
 struct BSActiveGraphIfInactiveEvent;
@@ -71,29 +75,7 @@ namespace BSCRC32
 
 // ---- arrays ----
 
-template <class T> class BSTArrayConstIterator
-{
-public:
-    explicit BSTArrayConstIterator(const T* apItem) : pItem(apItem) {}
-    const T& operator*() const { return *pItem; }
-    BSTArrayConstIterator& operator++() { ++pItem; return *this; }
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pItem != arOther.pItem; }
 
-protected:
-    const T* pItem;
-};
-
-template <class T> class BSTArrayIterator
-{
-public:
-    explicit BSTArrayIterator(T* apItem) : ConstIterator(apItem) {}
-    T& operator*() const { return const_cast<T&>(*ConstIterator); }
-    BSTArrayIterator& operator++() { ++ConstIterator; return *this; }
-    bool operator!=(const BSTArrayIterator& arOther) const { return ConstIterator != arOther.ConstIterator; }
-
-protected:
-    BSTArrayConstIterator<T> ConstIterator;
-};
 
 template <class T, class TAllocator> class BSTArray : public TAllocator, public BSTArrayBase
 {
@@ -196,7 +178,6 @@ typedef BSTSmallArray<ObjectRefHandle, 1> ObjectRefHandleSmallArray;
 // ---- hash tables and scrap sets ----
 
 struct BSTSetKeyValuePolicy {};
-struct BSTScatterTableDefaultKVStorage {};
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
 template <class K, class V, class P> struct BSTScatterTableEntry
 {
@@ -312,12 +293,6 @@ public:
     FormIDSetTable Table;               // 0x8
 };
 
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();
-
-    void* pScrapHeap;                   // 0x0
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {

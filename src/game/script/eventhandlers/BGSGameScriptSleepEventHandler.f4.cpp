@@ -3,6 +3,11 @@
 #include <new>
 #include <intrin.h>
 #include <utility>
+#include "TESObjectREFR.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
+#include "BSFixedString.h"
+#include "BSScrapArray.h"
 
 // @f4 0x141353d80
 namespace ns_GameScript_SleepEventHandler_ProcessEvent_TESSleepStartEvent {
@@ -49,7 +54,6 @@ struct BSTThreadScrapSTLAllocator
     int state;   // set by the default constructor; copies leave it unset
 };
 
-class TESObjectREFR;
 
 // src: PC_PDB_2019
 struct TESSleepStartEvent
@@ -57,7 +61,6 @@ struct TESSleepStartEvent
     bool bInterrupted;   // 00
 };
 
-template <class Event> class BSTEventSource;
 
 // src: PC_PDB_2019
 enum BSEventNotifyControl
@@ -66,14 +69,6 @@ enum BSEventNotifyControl
     BSEventNotifyControl_Stop = 1
 };
 
-// src: PC_PDB_2019 (BSTEventSink<Event>)
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(const Event& arEvent, BSTEventSource<Event>* apSource) = 0;
-};
 
 struct TESSleepStartEvent;
 struct BSTSmartPointerIntrusiveRefCount;
@@ -94,7 +89,6 @@ namespace BSScript
 }
 
 template <class T> class BSScrapArray;
-class BSFixedString;
 
 // src: PC_PDB_2019 (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
@@ -271,7 +265,6 @@ struct BSTThreadScrapSTLAllocator
     int state;   // set by the default constructor; copies leave it unset
 };
 
-class TESObjectREFR;
 
 // src: PC_PDB_2019
 struct TESSleepStopEvent
@@ -279,7 +272,6 @@ struct TESSleepStopEvent
     bool bInterrupted;   // 00
 };
 
-template <class Event> class BSTEventSource;
 
 // src: PC_PDB_2019
 enum BSEventNotifyControl
@@ -316,7 +308,6 @@ namespace BSScript
 }
 
 template <class T> class BSScrapArray;
-class BSFixedString;
 
 // src: PC_PDB_2019 (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
@@ -448,7 +439,6 @@ BSEventNotifyControl GameScript::SleepEventHandler::ProcessEvent(const TESSleepS
 
 // @f4 0x141354200
 namespace ns_BGSGameScriptSleepEventHandler_lambda_54a6f70c_operator_call {
-class TESObjectREFR;
 
 namespace BSScript {
 
@@ -501,7 +491,6 @@ public:
 
 }
 
-class BSScrapArrayAllocator;
 
 void BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptSleepEventHandler(BSScript::Variable& arVar, TESObjectREFR* apValue, const void* apVM);
 

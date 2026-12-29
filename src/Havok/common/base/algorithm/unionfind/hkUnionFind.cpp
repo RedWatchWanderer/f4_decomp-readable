@@ -5,18 +5,12 @@
 #include <stdint.h>
 #include "havok_base.h"
 #include <windows.h>
+#include "shared/hkFixedArray.h"
 
 // @f4 0x1418e3870
 namespace ns_hkUnionFind_ctor {
 // src: PC_PDB_2019 0x1418e3870
 
-template <class T>
-class hkFixedArray
-{
-public:
-	T*  m_data;  // 00
-	int m_size;  // 08
-};
 
 template <class T>
 class hkDebugOnlyMember
@@ -260,14 +254,6 @@ int hkUnionFind::findRootOfNode(int i)
 namespace ns_hkUnionFind_unionRoots {
 // addr: 0x1418e4030
 
-template <class T>
-class hkArray {
-public:
-    T& operator[](int i) { return m_data[i]; }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 class hkUnionFind {
 public:
     void hkUnionFind_unionRoots(int r1, int r2);
@@ -376,14 +362,6 @@ int hkUnionFind::collapseTree()
 namespace ns_hkUnionFind_unionRoots_2 {
 // addr: 0x1418e4030
 
-template <class T>
-class hkArray {
-public:
-    T& operator[](int i) { return m_data[i]; }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 class hkUnionFind {
 public:
     void hkUnionFind_unionRoots_2(int r1, int r2);
@@ -450,20 +428,7 @@ LocalHashSlot* hkArray_int_hkContainerHeapAllocator_trySetSize(LocalHashTable* t
 
 // @f4 0x1418e4380
 namespace ns_hkArray_int_hkContainerTempAllocator_trySetSize {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult() {}
-    hkResult(hkResultEnum value) : m_enum(value) {}
-    bool operator!=(hkResultEnum value) const { return m_enum != value; }
-
-    hkResultEnum m_enum;
-};
 
 class hkMemoryAllocator;
 
@@ -481,18 +446,6 @@ struct hkContainerTempAllocator
     static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; }
 };
 
-template <class T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class T, class Allocator>
 class hkArray : public hkArrayBase<T>

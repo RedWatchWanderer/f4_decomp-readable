@@ -8,6 +8,7 @@
 #include <atomic>
 #include <intrin.h>
 #include "shared/BSTObjectArenaHeapAlloc.h"
+#include "shared/AStarSearchBase.h"
 
 // @f4 0x140785810
 namespace ns_NavMeshSearchFitSphere_ctor {
@@ -2021,10 +2022,6 @@ public:
     void AddNode(AStarNode<Data, Link>*);
 };
 
-class AStarSearchBase
-{
-    unsigned refCount;
-};
 
 template<class Data, class Link, int N>
 class AStarSearch : public AStarSearchBase

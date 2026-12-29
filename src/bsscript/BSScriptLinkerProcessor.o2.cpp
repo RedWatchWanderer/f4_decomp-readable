@@ -415,7 +415,6 @@ void BSTThreadScrapSTLAllocator_deallocate_lambda_42508bb0(ScrapAllocator*, void
 
 // @f4 0x1427ac6a0
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_ba854661 {
-struct MemoryManager;
 struct Heap;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;

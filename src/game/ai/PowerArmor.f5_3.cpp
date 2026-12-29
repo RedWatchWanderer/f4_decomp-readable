@@ -2,6 +2,11 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSPointerHandle.h"
+#include "TESObjectREFR.h"
+#include "TESForm.h"
+#include "BSScrapArray.h"
+#include "shared/BSTSmallArrayHeapAllocatorCore.h"
 
 // @f4 0x1409cfa50
 namespace ns_PowerArmor_BatteryModifiedCallback {
@@ -9,16 +14,8 @@ template <int A, int B> class BSUntypedPointerHandle {
   public:
     unsigned handle;
 };
-template <class T, class U> class BSPointerHandle {
-  public:
-    unsigned handle;
-    BSPointerHandle() : handle(0) {}
-    BSPointerHandle(const BSPointerHandle &o) : handle(o.handle) {}
-};
-class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-class TESForm;
 class TESObject;
 class TESBoundObject;
 class BGSKeyword;
@@ -26,8 +23,6 @@ class BGSSoundDescriptorForm;
 class ExtraDataList;
 class PlayerCharacter;
 class ActorValueInfo;
-class BSScrapArrayAllocator;
-class BSTSmallArrayHeapAllocatorCore;
 
 extern void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator *self);
 extern void BSTArrayBase_ctor(BSTArrayBase *self);
@@ -36,13 +31,6 @@ extern bool BSTArrayBase_InitialReserve(BSTArrayBase *self, BSTArrayAllocatorFun
                           unsigned auiReserveSize, unsigned auiElemSize);
 extern void BSTSmallArrayHeapAllocatorCore_Deallocate(BSTSmallArrayHeapAllocatorCore *self);
 
-class BSScrapArrayAllocator {
-  public:
-    void *heap;
-    void *data;
-    unsigned capacity;
-    void Deallocate() { BSScrapArrayAllocator_Deallocate(this); }
-};
 template <class T> class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
   public:
     BSScrapArray(unsigned reserve, unsigned elemSize) {

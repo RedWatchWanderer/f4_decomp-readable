@@ -7,6 +7,8 @@
 #include <stddef.h>
 #include <intrin.h>
 #include "shared/ManagedObject.h"
+#include "TESForm.h"
+#include "BaseFormComponent.h"
 
 // @f4 0x14013f3b0
 namespace ns_BGSEquipType_ctor {
@@ -77,21 +79,7 @@ namespace ns_BGSEquipType_CopyComponent {
 
 
 // Private stand-ins until include/ has the types.
-class TESForm;
 
-// Slots 00-06 after CommonLibF4 FormComponents.h (the CopyComponent overloads declared in reverse, the order
-// Visual C++ gives their slots).
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual uint32_t GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void CopyComponent(BaseFormComponent* copy, TESForm* owner);
-    virtual void CopyComponent(BaseFormComponent* copy);
-};
 
 class BGSEquipSlot;
 class TBO_InstanceData;
@@ -192,7 +180,6 @@ void* BGSEquipType_GetEquipSlotForForm(TESForm* form, TESForm* target)
 
 // @f4 0x14013f670
 namespace ns_BGSEquipType_GetEquipSlot_BGSObjectInstance {
-class TESForm;
 class TBO_InstanceData;
 class BGSEquipSlot;
 

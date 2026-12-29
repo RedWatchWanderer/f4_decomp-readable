@@ -13,6 +13,7 @@
 #include "shared/PapyrusVariable.h"
 #include "shared/RefObject.h"
 #include "shared/Sink.h"
+#include "shared/Form.h"
 
 // @f4 0x1413e9df0
 namespace ns_BGSTESFactionBindings_lambda_3917b636_operator_call {
@@ -1124,7 +1125,6 @@ void GameScript_BindTESFactionTypeToScript(Holder* holder)
 
 // @f4 0x1413ea7b0
 namespace ns_GameScript_BindTESFactionToScript {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
@@ -1602,14 +1602,6 @@ int BGSTESFactionBindings_lambda_f5fcbb33_operator_call(void* apArg1)
 
 // @f4 0x1413eb970
 namespace ns_BGSTESFactionBindings_lambda_84840066_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 

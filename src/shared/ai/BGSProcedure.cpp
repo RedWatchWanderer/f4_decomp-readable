@@ -23,6 +23,9 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
+#include "shared/IProcedureTreeExecState.h"
+#include "shared/IPackageData.h"
+#include "BSFixedString.h"
 
 // @f4 0x1406c0290
 namespace ns_BGSProcedure_lambda_3763db3e_ctor {
@@ -502,7 +505,6 @@ public:
     struct BGSPackageDataList* pDataList;   // 0x10
 };
 
-class IProcedureTreeExecState;
 
 class BGSProcessContext
 {
@@ -528,11 +530,6 @@ public:
     virtual IAIWorldLocation* GetLocation(AILocationContext& context);   // 0x08 of vtable
 };
 
-class IPackageData
-{
-public:
-    virtual void p0();
-};
 
 class IPackageDataAIWorldLocationHandle : public IAIWorldLocationHandle, public IPackageData
 {
@@ -544,11 +541,6 @@ struct BGSPackageDataList
     IPackageData* GetByUID(uint8_t uid) const;
 };
 
-class IProcedure
-{
-public:
-    virtual void p0();
-};
 
 class BGSProcedureBase : public IProcedure
 {
@@ -996,7 +988,6 @@ void BGSProcedureDone_Process(void*, Arg1* apArg1)
 // @f4 0x1406c0d90
 namespace ns_BGSProcedureDone_InitSDM {
 class BGSProcedureDone; // src: RTTI
-class IProcedure;       // src: RTTI
 
 class BSFixedString // src: RTTI
 {
@@ -1355,8 +1346,6 @@ namespace ns_AutoRegisterCreator_ctor_BGSProcedureDone {
 // The constructor of the creator that registers BGSProcedureDone with the procedure factory manager under its
 // name (class names from RTTI).
 
-class BSFixedString;
-class IProcedure;
 class BGSProcedureDone;
 
 template <class Derived, class Base>
@@ -1492,11 +1481,6 @@ template BGSProcedureTyped<BGSProcedureBase, kProcedureDoneParamTypes>::BGSProce
 namespace ns_BGSProcedureDone_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedureDone)
 
-struct BGSProcedureParamInfo
-{
-    const char* name;
-    uint32_t type;
-};
 
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -1549,7 +1533,6 @@ BGSProcedureDone::BGSProcedureDone()
 
 // @f4 0x1406c1580
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureDone {
-class IProcedure;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1638,7 +1621,6 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureDoneParamTypes(void* apAr
 
 // @f4 0x1406c1680
 namespace ns_BSTDerivedCreator_BGSProcedureDone_IProcedure_scalar_deleting_dtor {
-class IProcedure;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1750,12 +1732,6 @@ uint8_t BGSProcedureTyped_GetParamRequired_kProcedureDoneParamTypes(const void*,
 
 // @f4 0x1406c1860
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureDoneParamTypes {
-struct BGSProcedureParamInfo
-{
-    const char* name;    // 0x00
-    uint64_t unk08;
-    uint64_t unk10;
-};
 
 extern const BGSProcedureParamInfo kProcedureDoneParamTypes_2[];
 

@@ -16,9 +16,13 @@
 #include "NiPointer.h"
 #include <DirectXMath.h>
 #include <DirectXPackedVector.h>
+#include "shared/NiTFlags.h"
+#include "shared/NiColorA.h"
+#include "shared/NiTNewInterface.h"
+#include "shared/NiTArray.h"
+#include "shared/NiTObjectArray.h"
 
 
-template<class T, class Owner> class NiTFlags { public: T Flags; };
 class NiTimeController;
 class NiExtraDataContainer;
 class NiBinaryExtraData : public NiExtraData
@@ -82,7 +86,6 @@ public:
     NiParticleSystem* m_pkTarget;
     bool m_bActive;
 };
-class NiColorA { public: float r, g, b, a; };
 class NiPSysEmitter : public NiPSysModifier
 {
 public:
@@ -100,18 +103,6 @@ public:
     float m_fLifeSpanVar;
     float m_fScale;
 };
-template<class T> class NiTNewInterface {};
-template<class T, class Policy> class NiTArray
-{
-public:
-    virtual ~NiTArray();
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
-template<class T> class NiTObjectArray : public NiTArray<T, NiTNewInterface<T> > {};
 class NiGeometry;
 class NiPSysMeshEmitter : public NiPSysEmitter
 {

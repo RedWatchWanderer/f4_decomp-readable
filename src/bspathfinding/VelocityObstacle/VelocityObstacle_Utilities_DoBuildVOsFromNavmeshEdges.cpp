@@ -1,10 +1,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <new>
-class BSPathingLocation {
-public:
-  NiPoint3 Location;
-};
+#include "BSPathingLocation.h"
 class ScrapHeap;
 extern void ScrapHeap_Deallocate(ScrapHeap *, void *) throw();
 extern void BSTArrayBase_ctor(BSTArrayBase *) throw();

@@ -20,6 +20,12 @@
 #include <windows.h>
 #include <intrin.h>
 #include "shared/IMenu.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "BSScaleformExternalTexture.h"
+#include "shared/FixedLengthMemoryManagementPol.h"
+#include "shared/FixedString.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSStaticStringT.h"
 
 // @f4 0x140b46840
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -29,7 +35,6 @@ namespace ns_CreationClubMenu_Call {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class DynamicMemoryManagementPol;
 
 template <class T, int N, class P>
 class BSStringT {
@@ -589,7 +594,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-class FixedLengthMemoryManagementPol;
 
 template <class T, int N, class Policy>
 class BSStringT {
@@ -1361,15 +1365,6 @@ public:
     void (*authenticateCallback)(int result);   // +A8
 };
 
-// A texture the game gives to Scaleform movies by name.  src: PC_PDB_2019 (class name)
-class BSScaleformExternalTexture {
-public:
-    // src: PC_PDB_2019 (bound names)
-    BSScaleformExternalTexture();
-    ~BSScaleformExternalTexture();
-
-    void* pad00[3];
-};
 
 namespace BSPlatform {
     // The result of a Bethesda.net request.  src: PC_PDB_2019 (enum name)
@@ -1715,7 +1710,6 @@ public:
 // src: PC_PDB_2019 (bound name)
 void* AllocateDefaultAlignedBytes(size_t size);
 
-class DynamicMemoryManagementPol;
 // The engine's string.  src: PC_PDB_2019 (class name and layout)
 template <class C, int N, class Policy>
 class BSStringT {
@@ -1728,7 +1722,6 @@ public:
 // The engine's dynamic array.  src: PC_PDB_2019 (class name)
 template <class T, class Allocator>
 class BSTArray;
-class BSTArrayHeapAllocator;
 
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 
@@ -1927,30 +1920,6 @@ void CreationClub::onLoginSuccess()
 // @f4 0x140b4c570
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_DoStandardLogin {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
 
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
@@ -2142,7 +2111,6 @@ protected:
     static void UpdateInitState(char* storage, unsigned int* fence);
 };
 
-class DynamicMemoryManagementPol; // src: PC_PDB_2019
 
 // src: PC_PDB_2019
 template <class Char, int MaxLength, class MemoryPolicy>
@@ -2617,30 +2585,6 @@ void CreationClub::AddCreationInfoToMap(const BSPlatform::BSCreation& arModInfo)
 // @f4 0x140b4ea40
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_GetCreationDetails {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
 
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
@@ -2779,7 +2723,6 @@ public:
 // src: PC_PDB_2019 (bound name)
 void* AllocateDefaultAlignedBytes(size_t size);
 
-class DynamicMemoryManagementPol;
 // The engine's string.  src: PC_PDB_2019 (class name and layout)
 template <class C, int N, class Policy>
 class BSStringT {
@@ -3351,7 +3294,6 @@ namespace UIUtils {
     void CreateManagedString(Scaleform::GFx::Movie& movie, Scaleform::GFx::Value* value, const char* string);
 }
 
-class DynamicMemoryManagementPol;
 // The engine's string.  src: PC_PDB_2019 (class name and layout)
 template <class C, int N, class Policy>
 class BSStringT {
@@ -3510,30 +3452,6 @@ void CreationClub::PopulateEULA(bool ignoreSizeZero)
 // @f4 0x140b4f120
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_AcceptLegalDocument {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
 
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
@@ -3615,30 +3533,6 @@ void CreationClub::AcceptLegalDocument(int aiLegalDocIndex)
 // @f4 0x140b4f7d0
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_LoadThumbnail {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
 
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
@@ -3777,7 +3671,6 @@ public:
 // src: PC_PDB_2019 (bound name)
 void* AllocateDefaultAlignedBytes(size_t size);
 
-class DynamicMemoryManagementPol;
 // The engine's string.  src: PC_PDB_2019 (class name and layout)
 template <class C, int N, class Policy>
 class BSStringT {
@@ -4060,7 +3953,6 @@ public:
 // src: PC_PDB_2019 (bound name)
 void* AllocateDefaultAlignedBytes(size_t size);
 
-class DynamicMemoryManagementPol;
 // The engine's string.  src: PC_PDB_2019 (class name and layout)
 template <class C, int N, class Policy>
 class BSStringT {
@@ -4557,7 +4449,6 @@ public:
 // src: PC_PDB_2019 (bound name)
 void* AllocateDefaultAlignedBytes(size_t size);
 
-class DynamicMemoryManagementPol;
 // The engine's string.  src: PC_PDB_2019 (class name and layout)
 template <class C, int N, class Policy>
 class BSStringT {
@@ -4568,9 +4459,6 @@ public:
     uint16_t sMaxLen;
 };
 // The engine's dynamic array.  src: PC_PDB_2019 (class name)
-template <class T, class Allocator>
-class BSTArray;
-class BSTArrayHeapAllocator;
 
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 
@@ -5060,7 +4948,6 @@ extern ModService* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 extern const char* CreationClub_strCKMDownloadFolder;
 uint64_t BSPlatform_BSBethesdaPlatform_DownloadBinaryDataAsync(ModService*, const char*, int32_t, int32_t, const char*, uint64_t, DownloadCallback);
 
-struct FixedString { const char* text; };
 void BSFixedString_ctor(FixedString*);
 void BSFixedString_dtor(FixedString*);
 const char* BSFixedString_QString(FixedString*);
@@ -5139,30 +5026,6 @@ void CreationClub_DownloadCreation(MovieValue* mod) {
 // @f4 0x140b50ea0
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_DoDeleteCreation {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
 
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
@@ -5390,30 +5253,6 @@ void CreationClub::DoDeleteCreation(Scaleform::GFx::Value& arModEntry)
 // @f4 0x140b51830
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_RemoveFromNeedsUpdateCategory {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
 
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
@@ -5559,30 +5398,6 @@ void CreationClub::RemoveFromNeedsUpdateCategory(Scaleform::GFx::Value& mod)
 // @f4 0x140b51ae0
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_PopulateLibraryPluginList {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
 
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
@@ -6011,7 +5826,6 @@ public:
 // src: PC_PDB_2019 (bound name)
 void* AllocateDefaultAlignedBytes(size_t size);
 
-class DynamicMemoryManagementPol;
 // The engine's string.  src: PC_PDB_2019 (class name and layout)
 template <class C, int N, class Policy>
 class BSStringT {
@@ -6350,30 +6164,6 @@ int ManifestVisitor::CreationClubMenu_lambda_102b55c0_operator_call(const char* 
 // @f4 0x140b551f0
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_PurchaseMod {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
 
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
@@ -6512,7 +6302,6 @@ public:
 // src: PC_PDB_2019 (bound name)
 void* AllocateDefaultAlignedBytes(size_t size);
 
-class DynamicMemoryManagementPol;
 // The engine's string.  src: PC_PDB_2019 (class name and layout)
 template <class C, int N, class Policy>
 class BSStringT {
@@ -6786,21 +6575,6 @@ public:
 }  // namespace Scaleform
 
 
-template <class T>
-class BSTArrayIterator {
-public:
-    BSTArrayIterator(T* item) : current(item) {}
-    BSTArrayIterator(const BSTArrayIterator& other) : current(other.current) {}
-    ~BSTArrayIterator() {}
-    T& operator*() const { return *current; }
-    BSTArrayIterator& operator++()
-    {
-        ++current;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return current != other.current; }
-    T* current;
-};
 
 // The engine's dynamic array.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -6901,30 +6675,6 @@ void CreationClub::CleanupRequests()
 // @f4 0x140b55890
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_WaitingOnAsyncTask {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
 
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
@@ -7144,30 +6894,6 @@ bool CreationClub::WaitingOnAsyncTask(ASYNC_REQUEST_TYPE aType)
 // @f4 0x140b56b80
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_HandleQueuedActions {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
 
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
@@ -7300,7 +7026,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-class DynamicMemoryManagementPol;
 // The engine's string.  src: PC_PDB_2019 (class name)
 template <class C, int N, class Policy>
 class BSStringT {
@@ -7364,30 +7089,6 @@ void CreationClub::HandleQueuedActions()
 // @f4 0x140b56cf0
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_UnregisterImage {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
 
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
@@ -7862,26 +7563,6 @@ protected:
     const TIterElem* pCurrent;
 };
 
-// src: PDB 1.10.155 (class template BSTArrayIterator)
-template <class TIterElem>
-class BSTArrayIterator : public BSTArrayConstIterator<TIterElem>
-{
-    template <class TArrItem, class TArrAlloc>
-    friend class BSTArray;
-
-public:
-    ~BSTArrayIterator() {}
-
-    TIterElem& operator*() const { return *const_cast<TIterElem*>(this->pCurrent); }
-    BSTArrayIterator& operator++()
-    {
-        ++this->pCurrent;
-        return *this;
-    }
-
-protected:
-    BSTArrayIterator(TIterElem* apItem) : BSTArrayConstIterator<TIterElem>(apItem) {}
-};
 
 // src: PDB 1.10.155 (class template BSTArray: kit BSTArray_inst.h omits Clear/destructor/iterator bodies)
 template <class TArrElem, class TArrAlloc>
@@ -8117,16 +7798,6 @@ namespace BSContainer {
 enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 
-// A fixed-capacity string with its own buffer.  src: PC_PDB_2019 (FilePathUtilities::Join's parameter type)
-template <int N> class BSStaticStringT {
-public:
-  BSStaticStringT() : pString(0), uiLength(0) {}
-  const char *c_str() const { return pString ? pString : ""; }
-
-  char Buffer[N];
-  char *pString;
-  uint32_t uiLength;
-};
 
 namespace FilePathUtilities {
 bool Join(const char *apPath, const char *apName, BSStaticStringT<MAX_PATH> &arResult);
@@ -8223,7 +7894,6 @@ void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator) throw();
 void BSTArrayBase_ctor(BSTArrayBase* base) throw();
 bool BSTArrayBase_InitialReserve(BSTArrayBase* base, Unknown_Functor& functor, uint32_t count, uint32_t itemSize);
 
-class DynamicMemoryManagementPol;
 
 // The engine's string.  src: PC_PDB_2019 0x140b59bb0 (BSStringT<char,-1,DynamicMemoryManagementPol>)
 template <class T, int MaxLength, class Policy>
@@ -8705,30 +8375,6 @@ IMenu* TMenuFactory<CreationClubMenu, &g_pCreationClubMenuName>::CreateMenu(UIMe
 // @f4 0x140b5d3f0
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_DownloadedTextureData_FreeTexture {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
 
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
@@ -8869,15 +8515,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// A texture the game gives to Scaleform movies by name.  src: PC_PDB_2019 (class name)
-class BSScaleformExternalTexture {
-public:
-    // src: PC_PDB_2019 (bound names)
-    const char* GetTextureName() const;
-    void ReleaseTexture();
-
-    uint8_t pad00[0x18];
-};
 
 // The mod manager menu's functions.  src: PC_PDB_2019 (namespace name)
 namespace CreationClub {

@@ -4,6 +4,9 @@
 #include "Setting.h"
 #include "shared/IPackageData.h"
 #include "shared/IProcedureTreeExecState.h"
+#include "shared/HandleManager.h"
+#include "Actor.h"
+#include "shared/BGSPackageDataList.h"
 
 // @f4 0x1406dae30
 namespace ns_BGSProcedureFollowTo_Process {
@@ -90,7 +93,6 @@ public:
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
-class HandleManager;
 struct HandleEntry
 {
     uint32_t uiBits;             // +0x00 age bits and the in-use bit, as in a handle
@@ -130,9 +132,7 @@ public:
     }
 };
 
-class Actor;
 class TESQuest;
-class BGSPackageDataList;
 class BGSVisitProceduresInitActorLocation;
 
 class BGSPackageDataBool : public IPackageData

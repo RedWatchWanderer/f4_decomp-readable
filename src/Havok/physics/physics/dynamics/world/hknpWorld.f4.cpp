@@ -3816,7 +3816,6 @@ struct hkTaskQueue::GraphIdDiscriminant
 {
 };
 
-struct hknpStepInput;
 class hknpSolverData;
 
 class hknpWorld

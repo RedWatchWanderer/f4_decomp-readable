@@ -10,6 +10,10 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "AIProcess.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BGSObjectInstance.h"
+#include "shared/BGSObjectInstanceT.h"
 
 // src: PC_PDB_2019 0x140d7c920 (function name, parameter and local)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -19,7 +23,6 @@
 
 enum ACTOR_LIFE_STATE;
 enum ACTOR_LOS_LOCATION;
-class AIProcess;
 class ActiveEffectList;
 class Actor;
 struct ActorCPMEvent;
@@ -32,12 +35,10 @@ class BGSAnimationSequencer;
 struct BGSBehaviorRootData;
 class BGSDecalGroup;
 class BGSDialogueBranch;
-class BGSEquipIndex;
 class BGSEquipSlot;
 class BGSKeyword;
 class BGSLoadFormBuffer;
 class BGSLocation;
-class BGSObjectInstance;
 class BGSOutfit;
 class BGSSaveFormBuffer;
 class BGSScene;
@@ -127,7 +128,6 @@ namespace PerkValueEvents
     struct PerkEntryUpdatedEvent;
     struct PerkValueChangedEvent;
 }
-template <class T0> class BGSObjectInstanceT;
 template <class T0, class TSecond> class BSPointerHandle;
 template <class T0, class TSecond> class BSPointerHandleManagerInterface;
 template <class T0> class BSPointerHandleSmartPointer;

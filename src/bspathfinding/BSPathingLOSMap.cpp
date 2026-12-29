@@ -9,6 +9,7 @@
 #include "shared/BSTHashMapTraits.h"
 #include "shared/BSTScatterTableTraits.h"
 #include "shared/Member38_Object.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x14251f740
 namespace ns_BSPathingLOSMap_ctor {
@@ -378,7 +379,6 @@ template <class Key, class Value> struct BSTScatterTableEntry {
     BSTScatterTableEntry* next;
 };
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 template <class Key, class Value> class BSTScatterTableKernel :
     BSTScatterTableTraits<Key, Value>, BSTScatterTableDefaultHashPolicy<Key> {
 protected:
@@ -573,7 +573,6 @@ template <class Key, class Value> struct BSTScatterTableEntry {
     BSTScatterTableEntry* next;
 };
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 template <class Key, class Value> class BSTScatterTableKernel :
     BSTScatterTableTraits<Key, Value>, BSTScatterTableDefaultHashPolicy<Key> {
 protected:

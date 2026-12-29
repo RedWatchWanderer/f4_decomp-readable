@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "shared/IMemoryStore.h"
 extern void* imp_EnterCriticalSection;
 extern void* imp_LeaveCriticalSection;
 class BSCriticalSection
@@ -36,11 +37,6 @@ public:
     friend class ::BSSmallBlockAllocator;
 };
 }
-class IMemoryStore
-{
-public:
-    virtual ~IMemoryStore();
-};
 class BSSmallBlockAllocator : public IMemoryStore
 {
 public:

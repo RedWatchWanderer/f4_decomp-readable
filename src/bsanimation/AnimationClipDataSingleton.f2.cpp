@@ -87,9 +87,6 @@ namespace {
 // @f4 0x141612d80
 namespace ns_ArrayPartitionRecursive_BSFixedString_FirstObjectSortingFunctor {
 class ScrapHeap;
-class BSFixedString {
-    const char* data;
-};
 
 template <class K, class V>
 struct BSTTuple {

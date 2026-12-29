@@ -9,6 +9,7 @@
 #include "hkAabb16.h"
 #include <hkPlanarPrelude.h>
 #include <hkcdRay.h>
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1414e4cf0
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -39,8 +40,6 @@ struct hknpCollisionResult;
 struct hknpQueryFilterData;
 struct hknpRayCastQuery;
 struct hknpShapeQueryInfo;
-template <typename TMapValue, typename TMapAllocator> class hkArray;
-struct hkContainerHeapAllocator;
 
 class hkcdVertex : public hkVector4f
 {
@@ -1058,7 +1057,6 @@ namespace hknpShapeType {
 enum Enum : int;
 }
 class hknpShapeSignals;
-class hkcdVertex;
 struct hkcdGsk {
     struct Cache;
 };
@@ -1321,7 +1319,6 @@ namespace hknpShapeType {
 enum Enum : int;
 }
 class hknpShapeSignals;
-class hkcdVertex;
 struct hkcdGsk {
   struct Cache;
 };

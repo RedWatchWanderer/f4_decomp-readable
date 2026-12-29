@@ -8,6 +8,8 @@
 #include "BSTEventSink.h"
 #include "BSFixedString.h"
 #include <intrin.h>
+#include "BSPointerHandle.h"
+#include "BSNonReentrantSpinLock.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -27,15 +29,6 @@ namespace BGSInventoryListEvent
     struct Event;
 }
 
-// src: PDB 1.10.155 (base, the copy constructor and the default constructor): a private stand-in
-// because the shared header declares the layout only, with no constructors
-template <class T, class Handle>
-class BSPointerHandle : public Handle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) : Handle(arOther) {}
-};
 template <class T> class BSScrapArray;
 
 // src: PDB 1.10.155 (member, the default and pointer constructors, the destructor, the assignment from
@@ -188,29 +181,6 @@ public:
     unsigned int uiCounter;
 };
 
-// src: PDB 1.10.155 (member, Lock and Unlock): a private stand-in because the shared header declares
-// only the lock word; the bodies are the engine's spinlock form
-class BSNonReentrantSpinLock
-{
-public:
-    void Lock()
-    {
-        BSSafeSleep sleeper;
-        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&uiLock), 1, 0) != 0)
-        {
-            sleeper.Sleep();
-        }
-        _mm_mfence();
-    }
-
-    void Unlock()
-    {
-        _mm_mfence();
-        _InterlockedExchange(reinterpret_cast<long*>(&uiLock), 0);
-    }
-
-    unsigned int uiLock;
-};
 
 // src: PDB 1.10.155 (struct templates: the singleton's storage operations, its traits and its base)
 template <class T>

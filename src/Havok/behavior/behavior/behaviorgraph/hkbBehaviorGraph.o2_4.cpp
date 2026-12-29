@@ -36,7 +36,6 @@ class hkbNodeInfo;
 class hkbNodeInternalStateInfo;
 
 template <class K, class V, class A> class hkPointerMap;
-struct hkContainerHeapAllocator;
 
 class hkbCharacter
 {
@@ -183,31 +182,6 @@ void hkbBehaviorGraph_handleEvent(void* context, CheckData* check, ValueData* so
 
 // @f4 0x14173b9c0
 namespace ns_hkbBehaviorGraph_deactivate {
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void v1();
-    virtual void v2();
-    virtual void deleteThisReferencedObject() const;   // 18
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long lOld, lNew;
-            do {
-                lOld = m_refCountWord;
-                lNew = (((lOld - 1) ^ lOld) & 0xffff) ^ lOld;
-            } while (_InterlockedCompareExchange(&m_refCountWord, lNew, lOld) != lOld);
-            if (static_cast<uint16_t>(lNew) == 0)
-                deleteThisReferencedObject();
-        }
-    }
-    union {
-        mutable volatile long m_refCountWord;
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-    };
-};
 template <class T>
 class hkRefPtr {
 public:

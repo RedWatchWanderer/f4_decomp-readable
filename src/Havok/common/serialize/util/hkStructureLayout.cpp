@@ -8,6 +8,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "shared/ValueBuffer.h"
+#include "havok_base.h"
 
 // @f4 0x1417fa0a0
 namespace ns_hkStructureLayout_ctor {
@@ -167,13 +168,6 @@ void s_setOffset(Obj* p, short v)
 namespace ns_hkArray_hkClass_hkContainerTempAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1417fa8b0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerTempAllocator_s_alloc;
 
@@ -181,22 +175,6 @@ struct Elem {
     uint64_t f;
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerTempAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkClass_hkContainerTempAllocator_dtor
@@ -235,9 +213,6 @@ namespace ns_hkArrayBase_hkClass_insertAt_hkStructureLayout {
 // hkArrayBase<hkClass*>::_insertAt
 // Inserts one element at the given index by forwarding to the counted overload.
 
-class hkMemoryAllocator
-{
-};
 
 class hkClass;
 
@@ -264,7 +239,6 @@ namespace ns_hkArrayBase_hkClass_insertAt_hkStructureLayout_2 {
 // No name is bound to this address in the shared symbol map, so the entry keeps
 // its placeholder name.
 
-class hkMemoryAllocator;
 class hkClass;
 
 // The engine's dynamic array base: the storage, its size and its capacity with
@@ -326,29 +300,13 @@ LocalHashSlot* hkArrayBase_hkClass_reserve_hkStructureLayout(LocalHashTable* tab
 
 // @f4 0x1417faa20
 namespace ns_hkArrayBase_hkClass_spliceInto {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 namespace hkMemUtil
 {
     void memMove(void* dst, const void* src, int nbytes);
 }
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -511,18 +469,7 @@ struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
     static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
 };
-struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };   // hkContainerTempAllocator::s_alloc
 struct hkContainerTempAllocator { static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; } };
-template <typename T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    void clear() { m_size = 0; }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 template <typename T, typename Allocator>
 class hkArray : public hkArrayBase<T> {
 public:

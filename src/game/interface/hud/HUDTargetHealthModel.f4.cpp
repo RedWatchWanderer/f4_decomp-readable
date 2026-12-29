@@ -9,6 +9,9 @@
 #include "NiRefObject.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x140ad9b30
 #pragma push_macro("DEFER")
@@ -45,21 +48,6 @@ private:
     void* sinkVtable;
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedExchangeAdd(&referenceCount, -1) - 1 & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-private:
-    volatile long referenceCount;
-};
 
 class TESObjectREFR {
 public:
@@ -309,7 +297,6 @@ typedef Deferred<bool, AngleCapture> AngleTest;
 
 struct CrosshairCapture {};
 typedef Deferred<RefHandle, CrosshairCapture> CrosshairHandle;
-class NiAVObject;
 typedef Deferred<NiAVObject*, SelectedActorCapture> SelectedNode;
 
 struct SelectedNodeTestCapture {
@@ -591,16 +578,7 @@ public:
     H m_Handle;
 };
 
-template <class T> class NiPointer
-{
-public:
-    NiPointer(T* p = 0) : m_pObject(p) { if (m_pObject) m_pObject->IncRefCount(); }
-    NiPointer(const NiPointer& sp) : m_pObject(sp.m_pObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    T* m_pObject;
-};
 
-class HandleManager;
 
 template <class T, class M> class BSPointerHandleManagerInterface
 {

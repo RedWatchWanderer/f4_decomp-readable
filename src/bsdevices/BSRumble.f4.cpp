@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x141b26070
 namespace ns_Rumble_AddDiscreteRumble {
@@ -72,20 +73,6 @@ void AddDiscreteRumble(RUMBLE_TYPE aeType, float afIntensity, float afTime) {
 
 // @f4 0x141b26390
 namespace ns_Rumble_ModifyContinuous {
-template <class T>
-class BSTArrayIterator : public BSTArrayIteratorBase {
-public:
-    explicit BSTArrayIterator(T* a_ptr) : ptr(a_ptr) {}
-    T& operator*() const { return *ptr; }
-    BSTArrayIterator& operator++()
-    {
-        ++ptr;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& a_other) const { return ptr != a_other.ptr; }
-
-    T* ptr;
-};
 
 template <class T>
 struct Array {

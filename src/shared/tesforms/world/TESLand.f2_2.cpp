@@ -3,6 +3,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <math.h>
+#include "MemoryManager.h"
 
 // @f4 0x1403a63a0
 namespace ns_TESObjectLAND_InitDistantTextureBlending {
@@ -175,7 +176,6 @@ void TESObjectLAND_InitDistantTextureBlending(TESObjectLAND *land) {
 
 // @f4 0x1403a7190
 namespace ns_TESObjectLAND_LoadedLandData_InitSDM {
-class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *) throw();

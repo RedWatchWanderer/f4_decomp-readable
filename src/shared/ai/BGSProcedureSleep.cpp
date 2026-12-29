@@ -21,6 +21,19 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
 #include "BSFixedString.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "TESForm.h"
+#include "shared/BGSPackageDataList.h"
+#include "shared/BGSTypedItem.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/RefCountedObject.h"
+#include "shared/IAIWorldLocation.h"
+#include "BSPointerHandle.h"
+#include "BSTArray_inst.h"
+#include "shared/IBSTCreator.h"
+#include "shared/BSPathingStreamRead.h"
+#include "AITimeStamp.h"
 
 // @f4 0x1406febf0
 namespace ns_BGSProcedureSleep_lambda_3763db3e_ctor {
@@ -99,47 +112,7 @@ struct Record {
     volatile uint32_t flags;
 };
 
-// Receiver at 0x100 inside the dispatcher.
-struct DispatchSink {
-    uint32_t unk00;
-};
 
-// Global dispatcher; only the sink at 0x100 is used here.
-struct Dispatcher {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
-    uint64_t unkC8;
-    uint64_t unkD0;
-    uint64_t unkD8;
-    uint64_t unkE0;
-    uint64_t unkE8;
-    uint64_t unkF0;
-    uint64_t unkF8;
-    DispatchSink sink;
-};
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -332,21 +305,10 @@ bool BGSProcedureSit_ValidateExecState(void* context, Object* object)
 
 // @f4 0x1406ff200
 namespace ns_BGSProcedureSit_InitExecState {
-class TESForm;
 class TESFile;
 class BGSPackageDataValidationContext;
-class IPackageData {
-public:
-    virtual ~IPackageData();
-    virtual void InitItem(TESForm* owner) = 0;
-    virtual void Load(TESFile* file) = 0;
-    virtual void CopyFrom(IPackageData* source) = 0;
-    virtual bool Compare(const IPackageData* other) const = 0;
-    virtual bool Validate(BGSPackageDataValidationContext& context) const = 0;
-};
 class IPackageDataAIWorldLocationHandle : public IAIWorldLocationHandle, public IPackageData {};
 class IAITarget : public IPackageDataAIWorldLocationHandle {};
-class BGSPackageDataList;
 
 class TESPackage {
 public:
@@ -358,10 +320,8 @@ private:
     BGSPackageDataList* packageData;
 };
 
-template <class T, class Base> class BGSTypedItem : public Base {};
 template <class T, class RefCount> class BSTSmartPointer { T* object; };
 struct BSTSmartPointerIntrusiveRefCount;
-class BSPathingRequest;
 
 class BGSProcedureSitSleepExecState : public BGSTypedItem<BGSProcedureSitSleepExecState, IProcedureTreeExecState> {
 public:
@@ -394,7 +354,6 @@ private:
     ParameterArray parameters;
 };
 
-struct BGSProcedureParamInfo;
 extern const BGSProcedureParamInfo kProcedureSitParamTypes[];
 template <class Base, const BGSProcedureParamInfo* Parameters> class BGSProcedureTyped : public Base {};
 class BGSProcedureSit : public BGSProcedureTyped<BGSProcedureBase, kProcedureSitParamTypes> {
@@ -428,17 +387,7 @@ namespace ns_BGSProcedureSit_Process {
 // BGSProcedureSit::Process  // src: PDB 1.10.155
 // Resolves the furniture target once, then lets the sleep state's processing level do the work.
 
-// src: PDB 1.10.155
-struct IAIWorldLocationHandle
-{
-    void* __vftable;
-};
 
-// src: PDB 1.10.155
-struct IPackageData
-{
-    void* __vftable;
-};
 
 // src: PDB 1.10.155
 struct IPackageDataAIWorldLocationHandle : IAIWorldLocationHandle, IPackageData
@@ -451,8 +400,6 @@ struct IAITarget : IPackageDataAIWorldLocationHandle
 };
 
 struct BGSProcedureActivateExecState;
-struct BGSPackageDataList;
-struct IProcedureTreeExecState;
 struct TESQuest;
 
 // src: PDB 1.10.155
@@ -553,7 +500,6 @@ void BGSProcedureSit::Process(BGSProcessContext* arContext)
 // @f4 0x1406ff4f0
 namespace ns_BGSProcedureSit_InitSDM {
 class BGSProcedureSit; // src: RTTI
-class IProcedure;      // src: RTTI
 
 class BSFixedString // src: RTTI
 {
@@ -958,7 +904,6 @@ void BGSProcedureSleep_Process(uint8_t* self, uint8_t* a1)
 // @f4 0x1406ffc70
 namespace ns_BGSProcedureSleep_InitSDM {
 class BGSProcedureSleep; // src: RTTI
-class IProcedure;        // src: RTTI
 
 class BSFixedString // src: RTTI
 {
@@ -1165,12 +1110,6 @@ public:
     virtual void Release(KeyedObject* object);  // slot 2
 };
 
-class RefCountedObject
-{
-public:
-    virtual ~RefCountedObject();
-    long refCount;  // 08
-};
 
 struct RefPointer
 {
@@ -1306,13 +1245,6 @@ namespace ns_BGSProcedureSitSleepExecState_dtor {
 // BGSProcedureSitSleepExecState_dtor: BGSProcedureSitSleepExecState destructor body. Stops the sit/sleep state,
 // releases the furniture reference and unwinds to IProcedureTreeExecState.
 
-class RefCountedObject
-{
-public:
-    virtual ~RefCountedObject() throw();
-
-    volatile long refCount;
-};
 
 struct ObjectRef
 {
@@ -1437,13 +1369,6 @@ extern "C" void BGSProcedureSitSleepExecState_Process(void* self, void* arg)
 
 // @f4 0x140700150
 namespace ns_BGSProcedureSitSleepExecState_SaveGame {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // src: symbol map (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
@@ -1491,14 +1416,6 @@ public:
 
 class CustomActorPackageData;
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    volatile long m_refCount;   // 08
-};
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
@@ -1545,37 +1462,6 @@ struct PathingStreamSaveGame
     BGSSaveGameBuffer* m_buffer;    // 08
 };
 
-// src: RTTI (IAIWorldLocation)
-class IAIWorldLocation
-{
-public:
-    virtual ~IAIWorldLocation();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void vf0a();
-    virtual void vf0b();
-    virtual void vf0c();
-    virtual void vf0d();
-    virtual void vf0e();
-    virtual void vf0f();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    // src: reasoned name (slot 23, the type name saved before the location)
-    virtual const BSFixedString& GetSaveTypeName() const;
-    virtual void SaveGame(BGSSaveFormBuffer* buffer) const;       // slot 24
-};
 
 // stand-in: the base of IAITarget ahead of its IPackageData part
 class IAITargetBase
@@ -1712,25 +1598,9 @@ public:
     uint32_t m_handle;
 };
 
-// src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
 
 class TESObjectREFR;
 
-// src: symbol map (BSTArray<T, BSTArrayHeapAllocator>::SetSize)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    bool SetSize(uint32_t size);
-
-    T& operator[](uint32_t index) const { return static_cast<T*>(data)[index]; }
-};
 
 // src: symbol map (BGSLoadGameBuffer)
 class BGSLoadGameBuffer
@@ -1752,12 +1622,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer
 {
 };
 
-// src: RTTI (IPackageData)
-class IPackageData
-{
-public:
-    virtual ~IPackageData();
-};
 
 // stand-in: the base of IPackageDataAIWorldLocationHandle ahead of its IPackageData part
 class IPackageDataAIWorldLocationHandleBase
@@ -1801,46 +1665,7 @@ public:
     void* pProcedureExecState;          // 20
 };
 
-// src: RTTI (IAIWorldLocation)
-class IAIWorldLocation
-{
-public:
-    virtual ~IAIWorldLocation();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void vf0a();
-    virtual void vf0b();
-    virtual void vf0c();
-    virtual void vf0d();
-    virtual void vf0e();
-    virtual void vf0f();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    // src: reasoned name (slot 25, reads the location back)
-    virtual void LoadGame(BGSLoadFormBuffer* buffer);
-};
 
-// src: symbol map (IBSTCreator<IAIWorldLocation>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const;          // slot 1
-};
 
 // src: symbol map (BSTFactoryManager<BSFixedString, IBSTCreator<T>, 16, BSTSingletonImplicit>)
 template <class Key, class Creator, int N, template <class> class Singleton>
@@ -1901,14 +1726,6 @@ public:
 
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IAIWorldLocation>, 16, BSTSingletonImplicit> AIWorldLocationFactory;
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    volatile long m_refCount;   // 08
-};
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
@@ -1933,26 +1750,6 @@ struct BSTSmartPointer
     T* m_pointer;
 };
 
-// src: RTTI (BSPathingStreamRead)
-class BSPathingStreamRead
-{
-public:
-    virtual void vf00();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void vf0a();
-    virtual void vf0b();
-    virtual void vf0c();
-    // src: reasoned name (slot 13, reads a pathing request smart pointer)
-    virtual void ReadRequest(BSTSmartPointer<BSPathingRequest>& request);
-};
 
 // src: symbol map (PathingStreamLoadGame); constructor and destructor are out of line
 struct PathingStreamLoadGame
@@ -1967,13 +1764,6 @@ struct PathingStreamLoadGame
 };
 
 
-// src: PC_PDB_2019 (AITimeStamp)
-struct AITimeStamp
-{
-    void LoadGame(BGSLoadGameBuffer* buffer);
-
-    float m_time;
-};
 
 // src: PC_PDB_2019 (IProcedureTreeExecState)
 class IProcedureTreeExecState
@@ -2655,11 +2445,6 @@ template BGSProcedureTyped<BGSProcedureBase, kProcedureSleepParamTypes>::BGSProc
 namespace ns_BGSProcedureSit_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedureSit)
 
-struct BGSProcedureParamInfo
-{
-    const char* name;
-    uint32_t type;
-};
 
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -2714,11 +2499,6 @@ BGSProcedureSit::BGSProcedureSit()
 namespace ns_BGSProcedureSleep_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedureSleep)
 
-struct BGSProcedureParamInfo
-{
-    const char* name;
-    uint32_t type;
-};
 
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -2771,7 +2551,6 @@ BGSProcedureSleep::BGSProcedureSleep()
 
 // @f4 0x1407018e0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureSit {
-class IProcedure;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -2967,7 +2746,6 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureSitSleepExecState(Polymorphi
 
 // @f4 0x140701b30
 namespace ns_BSTDerivedCreator_BGSProcedureSit_IProcedure_scalar_deleting_dtor {
-class IProcedure;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -3001,7 +2779,6 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureSit_ScalarDeletingDestruc
 
 // @f4 0x140701b80
 namespace ns_BSTDerivedCreator_BGSProcedureSleep_IProcedure_scalar_deleting_dtor {
-class IProcedure;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -3217,12 +2994,6 @@ const char* BGSProcedureTyped_QExpectedParamName_kProcedureSitParamTypes(const v
 
 // @f4 0x140701f10
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureSleepParamTypes {
-struct BGSProcedureParamInfo
-{
-    const char* name;    // 0x00
-    uint64_t unk08;
-    uint64_t unk10;
-};
 
 extern const BGSProcedureParamInfo kProcedureSleepParamTypes_2[];
 

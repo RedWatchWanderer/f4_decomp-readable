@@ -25,6 +25,12 @@
 #include "BSTArray.h"
 #include "shared/INavmeshSearchFilterSet.h"
 #include "shared/NavmeshSearchEdgeLengthFilter.h"
+#include "shared/BSPathingStreamRead.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/MovementMessage.h"
+#include "shared/BSFastNavmeshTriHandle.h"
+#include "shared/BSTArrayConstIterator.h"
 
 // @f4 0x14248d0a0
 namespace ns_BSPathing_ComputeApproxPathLengthFromInfoSearchResults {
@@ -46,7 +52,6 @@ public:
     unsigned char uiFlags, uiClientData;
 };
 class BSPathingStreamWrite;
-class BSPathingStreamRead;
 class BSPathingNumericIDVisitor;
 class BSPathingDoor {
 public:
@@ -626,19 +631,6 @@ struct BSNavmeshEdgeVertices {
   const BSNavmeshVertex *pVertex2;
 };
 
-struct BSTArrayIteratorBase {
-  ~BSTArrayIteratorBase() {}
-};
-template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
-  T *pCurrent;
-  explicit BSTArrayIterator(T *apCurrent) : pCurrent(apCurrent) {}
-  T &operator*() const { return *pCurrent; }
-  BSTArrayIterator &operator++() {
-    ++pCurrent;
-    return *this;
-  }
-  bool operator!=(const BSTArrayIterator &arOther) const { return pCurrent != arOther.pCurrent; }
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class NavmeshArray : public BSTArray<T, Allocator> {
@@ -1270,7 +1262,6 @@ namespace ns_BSPathing_ComputePathTangents {
 #define NIPOINT3A_SPECIAL_MEMBERS
 
 // src: PC_PDB_2019 BSPathingSolution and nested types
-class MovementMessage;
 template <> class BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount>
 {
   public:
@@ -1396,11 +1387,6 @@ class FindMatchingEdgeFunctorKeepSmartPointers
   public:
     explicit FindMatchingEdgeFunctorKeepSmartPointers(MeshArray &meshes) : rKeepMeshes(meshes) {}
     MeshArray &rKeepMeshes;
-};
-struct BSFastNavmeshTriHandle
-{
-    BSNavmesh *pNavMesh;
-    unsigned short usTriangle;
 };
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle
 {
@@ -2140,17 +2126,6 @@ public:
     long iRefCount;
 };
 
-// BSTArray and its const iterator (names: PC_PDB_2019 symbols; kit base types from BSTArray.h).
-template <class T>
-class BSTArrayConstIterator {
-public:
-    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++() { ++pCurrent; return *this; }
-    bool operator!=(const BSTArrayConstIterator& arIter) const { return pCurrent != arIter.pCurrent; }
-
-    const T* pCurrent;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {

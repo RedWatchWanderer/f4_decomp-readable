@@ -205,7 +205,6 @@ void hknpVehicleData::init(const hkArray<hknpVehicleSuspension::SuspensionWheelP
 
 // @f4 0x141f95650
 namespace ns_hkArrayBase_signed_char_reserve {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -240,13 +239,9 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 
 // @f4 0x141f956a0
 namespace ns_hkArrayBase_signed_char_setSize {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
 struct Elem {
     uint8_t unk00[1];
@@ -276,10 +271,6 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 // @f4 0x141f95700
 namespace ns_hkArray_signed_char_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };

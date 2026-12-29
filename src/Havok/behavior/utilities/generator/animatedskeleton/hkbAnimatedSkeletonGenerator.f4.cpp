@@ -4,6 +4,8 @@
 #include "havok_base.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "shared/hkbGeneratorPartitionInfo.h"
+#include "hkbContext.h"
 
 // @f4 0x141f42ed0
 namespace ns_hkbAnimatedSkeletonGenerator_ctor {
@@ -38,17 +40,6 @@ public:
     void* m_nodeInfo;                     // 48
 };
 
-// src: Havok (hkbGeneratorPartitionInfo)
-class hkbGeneratorPartitionInfo
-{
-public:
-    hkbGeneratorPartitionInfo();
-
-    uint32_t m_boneMask[8];               // 00
-    uint32_t m_partitionMask[1];          // 20
-    int16_t m_numBones;                   // 24
-    int16_t m_numMaxPartitions;           // 26
-};
 
 // src: Havok (hkbGenerator)
 class hkbGenerator : public hkbNode
@@ -135,7 +126,6 @@ public:
   int m_initialCapacity;
 };
 
-class hkbContext;
 class hkaSkeleton {
 public:
   char referencePoseAndFloats[88];
@@ -201,41 +191,6 @@ void hkbAnimatedSkeletonGenerator::generate(const hkbContext& context,const hkbG
 
 // @f4 0x141f43560
 namespace ns_hkbAnimatedSkeletonGenerator_dtor {
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void v1();
-    virtual void v2();
-    virtual void deleteThisReferencedObject() const;   // 18
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long lOld, lNew;
-            do {
-                lOld = m_refCountWord;
-                lNew = (((lOld - 1) ^ lOld) & 0xffff) ^ lOld;
-            } while (_InterlockedCompareExchange(&m_refCountWord, lNew, lOld) != lOld);
-            if (static_cast<uint16_t>(lNew) == 0)
-                deleteThisReferencedObject();
-        }
-    }
-    union {
-        mutable volatile long m_refCountWord;
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-    };
-};
-template <class T>
-class hkRefPtr {
-public:
-    ~hkRefPtr() {
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = 0;
-    }
-    T* m_pntr;
-};
 class hkaAnimatedSkeleton : public hkReferencedObject {};
 class hkbGenerator {
 public:

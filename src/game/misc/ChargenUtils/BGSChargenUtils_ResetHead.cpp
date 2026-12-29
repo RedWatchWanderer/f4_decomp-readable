@@ -1,10 +1,10 @@
 #include "f4_common.h"
+#include "SEX.h"
 typedef uint64_t vfunc_t(...);
 
 class BGSChargenUtils;
 class BGSColorForm;
 class BGSHeadPart;
-enum SEX {};
 class TESActorBase;
 class TESNPC;
 class TESRace;

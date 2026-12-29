@@ -3,6 +3,10 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <new>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include "shared/hkbEventBase.h"
+#include "shared/hkbEventProperty.h"
 
 // @f4 0x1419b45b0
 namespace ns_hkArrayUtil_destruct_hkbAssetBundleStringData {
@@ -19,13 +23,6 @@ public:
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 namespace hkTrait
 {
@@ -87,16 +84,7 @@ namespace ns_hkbCharacterStringData_FileNameMeshNamePair_ctor {
 // src: PC_PDB_2019 0x1419b46c0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-class hkFinishLoadedObjectFlag { public: int unk00; };
 
-class hkStringPtr
-{
-public:
-    hkStringPtr(hkFinishLoadedObjectFlag);
-    ~hkStringPtr();
-
-    uint8_t data[0x8];
-};
 
 namespace hkbCharacterStringData {
 class FileNameMeshNamePair
@@ -121,7 +109,6 @@ namespace ns_hkbCharacterStringData_ctor {
 // src: PC_PDB_2019 0x1419b46f0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-class hkFinishLoadedObjectFlag { public: int unk00; };
 
 class hkReferencedObject
 {
@@ -131,14 +118,6 @@ public:
     uint8_t pad08[0x8];
 };
 
-class hkStringPtr
-{
-public:
-    hkStringPtr(hkFinishLoadedObjectFlag);
-    ~hkStringPtr();
-
-    uint8_t data[0x8];
-};
 
 class hkbCharacterStringData : public hkReferencedObject
 {
@@ -184,13 +163,6 @@ public:
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 namespace hkbCharacterStringData
 {
@@ -268,13 +240,6 @@ public:
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 template <typename T, typename A>
 class hkArrayIn
@@ -355,11 +320,6 @@ struct hkContainerHeapAllocator {
     }
 };
 
-class hkStringPtr {
-public:
-    ~hkStringPtr();
-    const char* m_stringAndFlag;
-};
 
 template <class T>
 struct hkObjArray {
@@ -382,15 +342,7 @@ struct hkObjArray {
     }
 };
 
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject {
-public:
-    uint64_t unk08;
-};
 
 class hkbCharacterStringData : public hkReferencedObject {
 public:
@@ -443,13 +395,6 @@ public:
 	virtual void Free(void* p, int numBytes);
 };
 
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 namespace hkbCharacterStringData
 {
@@ -532,21 +477,6 @@ public:
     mutable hkUint32 m_memSizeAndRefCount;
 };
 
-template<typename T>
-class hkRefPtr
-{
-public:
-    __forceinline ~hkRefPtr()
-    {
-        if (m_pntr)
-        {
-            m_pntr->removeReference();
-        }
-        m_pntr = 0;
-    }
-
-    T* m_pntr;
-};
 
 class hkMemoryAllocator
 {
@@ -608,39 +538,14 @@ public:
     int m_capacityAndFlags;
 };
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
-struct hkBool
-{
-    char m_bool;
-};
 
 class hkbEventPayload : public hkReferencedObject
 {
 };
 
-class hkbEventBase
-{
-public:
-    int                       m_id;
-    hkRefPtr<hkbEventPayload> m_payload;
-};
 
-class hkbEventProperty : public hkbEventBase
-{
-};
 
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-
-    const char* m_stringAndFlag;
-};
 
 struct hkContainerHeapAllocator
 {
@@ -680,13 +585,6 @@ template void hkArrayBase<hkbAssetBundleStringData>::_clearAndDeallocate(hkMemor
 
 // @f4 0x1419b51a0
 namespace ns_hkArrayBase_hkbCharacterStringData_FileNameMeshNamePair_clear {
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-
-    const char* m_stringAndFlag;
-};
 
 namespace hkArrayUtil
 {
@@ -770,21 +668,6 @@ public:
     mutable hkUint32 m_memSizeAndRefCount;
 };
 
-template<typename T>
-class hkRefPtr
-{
-public:
-    __forceinline ~hkRefPtr()
-    {
-        if (m_pntr)
-        {
-            m_pntr->removeReference();
-        }
-        m_pntr = 0;
-    }
-
-    T* m_pntr;
-};
 
 class hkMemoryAllocator
 {
@@ -846,39 +729,14 @@ public:
     int m_capacityAndFlags;
 };
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
-struct hkBool
-{
-    char m_bool;
-};
 
 class hkbEventPayload : public hkReferencedObject
 {
 };
 
-class hkbEventBase
-{
-public:
-    int                       m_id;
-    hkRefPtr<hkbEventPayload> m_payload;
-};
 
-class hkbEventProperty : public hkbEventBase
-{
-};
 
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-
-    const char* m_stringAndFlag;
-};
 
 struct hkContainerHeapAllocator
 {
@@ -931,13 +789,6 @@ public:
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 namespace hkbCharacterStringData
 {
@@ -1015,13 +866,6 @@ public:
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 template <typename T, typename A>
 class hkArrayIn

@@ -8,6 +8,12 @@
 #include "BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount.h"
 #include "MemoryManager.h"
 #include "TESObjectREFR.h"
+#include "NiPoint3.h"
+#include "shared/BGSEquipIndex.h"
+#include "MagicTarget.h"
+#include "shared/TESModel.h"
+#include "NiObjectNET.h"
+#include "shared/ProcessLists.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
 typedef NiPointer<TESObjectREFR> RefPointer;
@@ -47,16 +53,13 @@ class BGSScene;
 class BGSAnimationSequencer;
 class BGSDialogueBranch;
 class ActorCause;
-class NiPoint3;
 class BGSOutfit;
 class ExtraDataList;
-class BGSEquipIndex;
 class TrapData;
 class TESBoundObject;
 class BGSObjectInstance;
 class BGSEquipSlot;
 class MagicCaster;
-class MagicTarget;
 class TESActorBase;
 class BSFaceGenNiNode;
 enum BIPED_OBJECT : int { BIPED_OBJECT_QUIVER = 40 };
@@ -161,14 +164,12 @@ class TESAmmo : public TESForm {
 public:
   enum { FormType = 0x2c };
 };
-class TESModel;
 class TBO_InstanceData;
 class BGSObjectInstance {
 public:
   TESForm *pObject;
   TBO_InstanceData *spInstanceData;
 };
-class NiObjectNET : public NiRefObject {};
 class NiAVObject : public NiObjectNET {};
 struct BIPOBJECT {
   BGSObjectInstance Parent;
@@ -202,7 +203,6 @@ public:
     MemoryManager::Instance().Deallocate(memory, false);
   }
 };
-class ProcessLists;
 // SuspendReferenceTempEffects takes an indirect copy of the handle.
 extern void ProcessLists_SuspendReferenceTempEffects_BSPointerHandle(ProcessLists *, const Handle &);
 extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;

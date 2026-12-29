@@ -11,6 +11,9 @@
 #include <float.h>
 #include <intrin.h>
 #include <string.h>
+#include "SEX.h"
+#include "NiPointer.h"
+#include "BSExtraData.h"
 
 class BGSWorldLocation
 {
@@ -132,7 +135,6 @@ struct MarkerData
 
 }
 
-enum SEX { kMale, kFemale };
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -205,35 +207,6 @@ enum ACQUIRE_RESULT
 class CombatController;
 class CombatPath;
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : pRef(nullptr) {}
-    ~NiPointer()
-    {
-        if (pRef)
-            static_cast<BSHandleRefObject*>(pRef)->DecRefCount();
-    }
-    operator T*() const { return pRef; }
-
-    NiPointer& operator=(T* pointer)
-    {
-        T* previous = pRef;
-        if (previous != pointer)
-        {
-            if (pointer)
-                static_cast<BSHandleRefObject*>(pointer)->IncRefCount();
-            pRef = pointer;
-            if (previous)
-                static_cast<BSHandleRefObject*>(previous)->DecRefCount();
-        }
-        return *this;
-    }
-
-private:
-    T* pRef;
-};
 
 class CombatBehaviorFindObject
 {
@@ -474,7 +447,6 @@ struct ContainerArmorVisitor
 };
 
 class TESContainer;
-class BSExtraData;
 extern TESContainer* TESObjectREFR_HasContainer(const TESObjectREFR*);
 extern BSContainer::ForEachResult TESContainer_ForEachContainerObject_lambda_0fdc3fe5(TESContainer*, const ContainerArmorVisitor&);
 extern BSExtraData* ExtraDataList_GetExtraData(ExtraDataList*, unsigned char);

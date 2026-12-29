@@ -2,6 +2,9 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "Actor.h"
+#include "shared/CombatBehaviorFunc.h"
+#include "shared/CombatBehaviorIdle.h"
 
 // src: PC_PDB_2019 0x14084ff80
 // CombatBehaviorTreeChargingCloseMovement::Initialize
@@ -47,7 +50,6 @@ public:
     unsigned int uiPad24;
 };
 
-class Actor;
 
 class CombatBehaviorTree
 {
@@ -101,14 +103,6 @@ public:
     TExpression kExpression;
 };
 
-template <class TFunc>
-class CombatBehaviorFunc
-{
-public:
-    CombatBehaviorFunc(TFunc aFunc) : pFunc(aFunc) { }
-
-    TFunc pFunc;
-};
 
 template <class TFunc, class TArg1>
 class CombatBehaviorFunc1
@@ -202,7 +196,6 @@ public:
 };
 
 // game/ai/combat/combatbehaviormisc.h â€” the behaviours the nodes run
-class CombatBehaviorIdle;
 class CombatBehaviorBackoff;
 class CombatBehaviorCircle;
 class CombatBehaviorFallback;

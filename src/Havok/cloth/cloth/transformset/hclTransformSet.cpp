@@ -15,14 +15,6 @@ public:
     virtual ~hkMemoryAllocator();
 };
 
-// Result of a Havok operation. It is returned in memory, so _reserve takes the result buffer as a
-// hidden first argument.
-struct hkResult
-{
-    hkResult() : m_result(0) {}
-    hkResult(const hkResult& other) : m_result(other.m_result) {}
-    int m_result;
-};
 
 // Memory services shared by the array types.
 struct hkArrayUtil
@@ -34,11 +26,6 @@ struct hkArrayUtil
 // The heap allocator the transform arrays reserve through.
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-// A packed four-float SIMD vector.
-struct __declspec(align(16)) hkVector4f
-{
-    __m128 m_quad;
-};
 
 // The row an affine matrix ends with: 0, 0, 0, 1.
 extern __m128 g_vectorfConstants_32_m128_f32_0;
@@ -51,12 +38,6 @@ struct hkMatrix4f
     void transpose();
 };
 
-// A rotation followed by a translation; laid out exactly like the 4x4 matrix above.
-class hkTransformf : public hkMatrix4f
-{
-public:
-    void setInverse(const hkTransformf& other);
-};
 
 // Growable array: storage pointer, element count and capacity (low 30 bits) plus flags.
 template <typename T>
@@ -83,12 +64,6 @@ public:
     int     m_capacityAndFlags; // +12
 };
 
-// Object with a 16-byte reference-count header; it precedes the transform arrays.
-class hkReferencedObject
-{
-public:
-    char m_pad[16];
-};
 
 // The transforms a cloth deforms, plus their cached inverse transposes.
 class hclTransformSet : public hkReferencedObject
@@ -155,34 +130,12 @@ namespace ns_hclTransformSet_updateInverseTransposesOrthonormal_hkBitField {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
 
-// src: Havok (hkResult)
-struct hkResult
-{
-    hkResult() {}
-    hkResult(int value) : m_enum(value) {}
 
-    int m_enum;
-};
 
-// src: Havok (hkArrayUtil::_reserve)
-struct hkArrayUtil
-{
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-};
-
-// src: Havok (hkVector4f)
-class hkVector4f
-{
-public:
-    hkVector4f& operator=(const hkVector4f& v) { m_quad = v.m_quad; return *this; }
-
-    __m128 m_quad;
-};
 
 // src: Havok (g_vectorfConstants[HK_QUADREAL_0001])
 extern const hkVector4f g_vectorfConstants_32_m128_f32_0;
 
-class hkTransformf;
 
 // src: Havok (hkMatrix4f, column major)
 class hkMatrix4f
@@ -197,40 +150,7 @@ public:
     hkVector4f m_col3;
 };
 
-// src: Havok (hkTransformf)
-class hkTransformf
-{
-public:
-    void setInverse(const hkTransformf& t);
 
-    hkVector4f m_rotation[3];
-    hkVector4f m_translation;
-};
-
-// src: Havok (hkArray<T, hkContainerHeapAllocator>)
-template <class T>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
-    T& operator[](int i) { return m_data[i]; }
-    const T& operator[](int i) const { return m_data[i]; }
-
-    void setSize(int n)
-    {
-        if (getCapacity() < n) {
-            int capacity2 = 2 * getCapacity();
-            int newCapacity = (n < capacity2) ? capacity2 : n;
-            hkArrayUtil::_reserve(hkContainerHeapAllocator_s_alloc, this, newCapacity, sizeof(T));
-        }
-        m_size = n;
-    }
-
-    T* m_data;                 // 00
-    int m_size;                // 08
-    int m_capacityAndFlags;    // 0c
-};
 
 // src: Havok (hkBitField)
 class hkBitField
@@ -242,14 +162,6 @@ public:
     int m_numBits;                   // 10
 };
 
-// src: Havok (hkReferencedObject)
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-
-    unsigned int m_memSizeAndRefCount;   // 08
-};
 
 // src: PC_PDB_2019 (hclTransformSet)
 class hclTransformSet : public hkReferencedObject

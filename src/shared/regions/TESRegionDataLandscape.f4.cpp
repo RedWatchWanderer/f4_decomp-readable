@@ -1,16 +1,12 @@
 // Functions of shared/regions/TESRegionDataLandscape in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BaseFormComponent.h"
+#include "BSFixedString.h"
 
 // @f4 0x14028cd30
 namespace ns_TESRegionDataLandscape_ctor_2 {
-class BSFixedString;
 class MemoryManager;
 uint8_t * TESRegionDataLandscape_ctor_2(uint8_t *self,uint8_t *a1);
-class BSFixedString {
-public:
-    char const * QString() const;
-};
 class MemoryManager {
     friend uint8_t * TESRegionDataLandscape_ctor_2(uint8_t *self,uint8_t *a1);
 public:

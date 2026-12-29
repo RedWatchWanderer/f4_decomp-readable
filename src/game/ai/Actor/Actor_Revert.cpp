@@ -4,6 +4,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSPointerHandle.h"
+#include "shared/BGSEquipIndex.h"
 
 class TESObjectREFR;
 
@@ -199,12 +200,6 @@ class TESActorBase : public TESBoundAnimObject, public TESActorBaseData, public 
 {
 };
 
-// src: PDB 1.10.155 (the equip index, passed by value)
-class BGSEquipIndex
-{
-public:
-    unsigned int iIndex;
-};
 
 namespace BSContainer
 {
@@ -522,7 +517,6 @@ class BGSAnimationSequencer;
 struct BGSBehaviorRootData;
 class BGSDecalGroup;
 class BGSDialogueBranch;
-class BGSEquipIndex;
 class BGSEquipSlot;
 class BGSKeyword;
 class BGSLocation;

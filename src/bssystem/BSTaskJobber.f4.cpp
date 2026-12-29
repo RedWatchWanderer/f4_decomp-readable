@@ -1,9 +1,9 @@
 // Functions of bssystem/BSTaskJobber in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 // @f4 0x141b60c80
 namespace ns_BSTaskJobber_Initialize {
-class BSFixedString;
 class BSTaskJobber;
 class MemoryManager;
 class BSTaskJobber {

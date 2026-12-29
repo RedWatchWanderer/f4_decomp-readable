@@ -18,62 +18,9 @@ public:
 
 extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 
-// src: Havok (class name)
-struct hkContainerTempAllocator {
-    static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; }
-};
 
-// src: Havok (class name)
-template <class T, class Allocator>
-class hkArray {
-public:
-    enum {
-        CAPACITY_MASK = 0x3FFFFFFF,          // src: Havok
-        DONT_DEALLOCATE_FLAG = 0x80000000    // src: Havok
-    };
 
-    ~hkArray() { clearAndDeallocate(); }
 
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void clearAndDeallocate()
-    {
-        m_size = 0;
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0) {
-            Allocator::get().bufFree(m_data, getCapacity() * int(sizeof(T)));
-        }
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// src: Havok (class name)
-template <class T, unsigned N, class Allocator>
-class hkInplaceArray : public hkArray<T, Allocator> {
-public:
-    hkInplaceArray()
-    {
-        this->m_data = m_storage;
-        this->m_size = 0;
-        this->m_capacityAndFlags = N | hkArray<T, Allocator>::DONT_DEALLOCATE_FLAG;
-    }
-
-    T m_storage[N];
-};
-
-// src: Havok (class name)
-class hkStringBuf {
-public:
-    hkStringBuf()
-    {
-        m_string.m_size = 1;
-        m_string.m_data[0] = 0;
-    }
-
-    hkInplaceArray<char, 128, hkContainerTempAllocator> m_string;  // src: Havok
-};
 
 // src: Havok (class name)
 class hkSubString {

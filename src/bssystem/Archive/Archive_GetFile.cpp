@@ -3,12 +3,16 @@
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
+#include "shared/BSSystemFile.h"
+#include "shared/BSStringT.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "NiPointer.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSTArrayIterator.h"
+#include "BSTArray_inst.h"
 
 class Archive;
 class BSFileEntry;
-class BSSystemFile;
-template <class TChar, int ICapacity, template <class, class> class TPolicy> class BSStringT;
-template <class TUnit, class TAllocatorRoot> class DynamicMemoryManagementPol;
 
 // src: PDB 1.10.155 (class, members and method names)
 class BSHash
@@ -78,123 +82,9 @@ public:
     BSDirectoryEntry* pDirectories;
 };
 
-// src: PDB 1.10.155 (class template, member and method names with their parameters)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
 
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            T* pObject = m_pObject;
-            m_pObject = apObject;
-            if (pObject)
-                pObject->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(const NiPointer& arPtr)
-    {
-        if (m_pObject != arPtr.m_pObject)
-        {
-            if (arPtr.m_pObject)
-                arPtr.m_pObject->IncRefCount();
-            T* pObject = m_pObject;
-            m_pObject = arPtr.m_pObject;
-            if (pObject)
-                pObject->DecRefCount();
-        }
-        return *this;
-    }
 
-    operator T*() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-    T* operator->() const { return m_pObject; }
-    bool operator==(T* apObject) const { return m_pObject == apObject; }
-    bool operator!=(T* apObject) const { return m_pObject != apObject; }
-    T* getPtr() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-// src: PDB 1.10.155 (member, the constructors and the destructor with their parameters); the copy
-// constructor member-wise and the destructor empty
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-    BSTArrayConstIterator(const BSTArrayConstIterator& aIt) : pCurrent(aIt.pCurrent) {}
-    ~BSTArrayConstIterator() {}
-
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-protected:
-    const T* pCurrent;
-};
-
-// src: PDB 1.10.155 (base, the constructors, the destructor and dereference with their parameters); the copy
-// constructor member-wise and the destructor empty
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-public:
-    BSTArrayIterator(T* apCurrent) : BSTArrayConstIterator<T>(apCurrent) {}
-    BSTArrayIterator(const BSTArrayIterator& aIt) : BSTArrayConstIterator<T>(aIt) {}
-    ~BSTArrayIterator() {}
-
-    T& operator*() const { return const_cast<T&>(*this->pCurrent); }
-    BSTArrayIterator& operator++()
-    {
-        ++this->pCurrent;
-        return *this;
-    }
-};
-
-// src: PDB 1.10.155 (the array over the shared BSTArray.h base types: QEmpty, begin, end and GetIndex with
-// aWhere); an empty array gives a null iterator
-template <class T, class BlockAllocator>
-class BSTArray : protected BlockAllocator, public BSTArrayBase
-{
-public:
-    bool QEmpty() const { return size == 0; }
-
-    BSTArrayIterator<T> begin() { return BSTArrayIterator<T>(QEmpty() ? 0 : static_cast<T*>(this->QBuffer())); }
-    BSTArrayIterator<T> end() { return BSTArrayIterator<T>(QEmpty() ? 0 : static_cast<T*>(this->QBuffer()) + size); }
-
-    unsigned int GetIndex(BSTArrayIterator<T> aWhere)
-    {
-        return static_cast<unsigned int>(&*aWhere - static_cast<T*>(this->QBuffer()));
-    }
-
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-};
 
 // src: PDB 1.10.155 (class, virtual slots 0 to 6, the size 0x10, gaps named by their offset)
 class NiBinaryStream

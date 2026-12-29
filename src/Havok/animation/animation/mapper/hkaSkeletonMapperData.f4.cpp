@@ -1,6 +1,7 @@
 // Functions of Havok/animation/animation/mapper/hkaSkeletonMapperData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141988900
 namespace ns_hkaSkeletonMapperData_dtor {
@@ -57,17 +58,6 @@ public:
     }
 };
 
-template <class T>
-struct hkRefPtr {
-    T* m_pntr;
-
-    __forceinline ~hkRefPtr() {
-        if (m_pntr) {
-            m_pntr->removeReference();
-        }
-        m_pntr = 0;
-    }
-};
 
 template <class T>
 struct hkPodArray {

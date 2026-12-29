@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <emmintrin.h>
+#include "Setting.h"
 
 // @f4 0x141b25df0
 namespace ns_Rumble_AutoRumblePause_ctor {
@@ -1049,16 +1050,7 @@ void atexit_SmallMotorPatternA()
 
 // @f4 0x142bfd660
 namespace ns_atexit_fBigVibrationFactor {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fBigVibrationFactor;
@@ -1078,16 +1070,7 @@ void DestroyINISetting_fBigVibrationFactor_Controls()
 
 // @f4 0x142bfd6a0
 namespace ns_atexit_fSmallVibrationFactor {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fSmallVibrationFactor;

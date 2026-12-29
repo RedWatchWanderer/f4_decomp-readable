@@ -18,19 +18,8 @@ public:
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 
-// The allocators the containers below use (heap and temp).
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
-struct hkContainerTempAllocator {
-    static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; }
-};
 
-class hkArrayUtil {
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
 
 template <typename T>
 inline void hkConstructWithCopy(T* p, int n, const T& t)
@@ -48,45 +37,7 @@ inline void hkConstructWithCopy(T** p, int n, T* const& t)
     }
 }
 
-template <typename T, typename Allocator = hkContainerHeapAllocator>
-class hkArray {
-public:
-    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(int(0x80000000)) {}
-    ~hkArray()
-    {
-        m_size = 0;
-        if ((m_capacityAndFlags & int(0x80000000)) == 0) {
-            hkMemoryAllocator& alloc = Allocator::get();
-            alloc.bufFree(m_data, getCapacity() * int(sizeof(T)));
-        }
-        m_data = 0;
-        m_capacityAndFlags = int(0x80000000);
-    }
-    int getSize() const { return m_size; }
-    int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
-    T& operator[](int index) { return m_data[index]; }
-    void pushBack(const T& t)
-    {
-        if (m_size == getCapacity()) {
-            hkArrayUtil::_reserveMore(Allocator::get(), this, sizeof(T));
-        }
-        hkConstructWithCopy(m_data + m_size, 1, t);
-        m_size++;
-    }
 
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-class hkStringPtr {
-public:
-    hkStringPtr();
-    hkStringPtr(const hkStringPtr& other);
-    ~hkStringPtr();
-
-    const char* m_stringAndFlag;
-};
 
 class hkbCharacter;
 class hkbPhysicsInterface;
@@ -542,10 +493,6 @@ protected:
 	void slowBlockFree(void* p, int numBytes);
 };
 
-template <typename K>
-struct hkMapOperations
-{
-};
 
 template <typename K, typename V, typename OPS>
 class hkMapBase

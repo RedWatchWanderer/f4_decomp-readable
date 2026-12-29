@@ -20,6 +20,9 @@
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "shared/CFilter.h"
 
 // @f4 0x140fb8880
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -311,23 +314,7 @@ class BSTArray : public Allocator, public BSTArrayBase
 {
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*> pSinksA;
-    BSTArray<BSTEventSink<Event>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 
 class IAnimationGraphManagerHolder
 {
@@ -516,11 +503,6 @@ public:
     static float GetGrenadeBounceTime(ActorValueOwner* apOwner);
 };
 
-class CFilter
-{
-public:
-    uint32_t uiFilterInfo;   // name is a guess
-};
 
 struct hknpBodyId
 {

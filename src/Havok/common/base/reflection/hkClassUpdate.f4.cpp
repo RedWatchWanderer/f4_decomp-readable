@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include <new>
+#include "havok_base.h"
 
 // @f4 0x1419437b0
 namespace ns_hkClass_updateMetadataInplace_hkClassUpdate {
@@ -15,34 +16,9 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator
-{
-};
 
-template <class K>
-struct hkMapOperations
-{
-};
 
-template <class K, class V, class Ops>
-class hkMapBase
-{
-public:
-    ~hkMapBase();
-    void clearAndDeallocate(hkMemoryAllocator& alloc);
 
-    void* m_elem;
-    int m_numElems;
-    int m_hashMod;
-};
-
-template <class K, class V, class A>
-class hkPointerMap : public hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64> >
-{
-public:
-    hkPointerMap() { m_elem = 0; m_numElems = 0; m_hashMod = -1; }
-    ~hkPointerMap() { clearAndDeallocate(hkContainerHeapAllocator_s_alloc); }
-};
 
 class hkClass
 {

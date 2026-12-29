@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include <math.h>
 #include <new>
+#include "BSTEventSink.h"
 
 // @f4 0x140a01430
 namespace ns_ButtonHintBar_ctor_char {
@@ -56,12 +57,6 @@ public:
 
 struct ApplyColorUpdateEvent;
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual void ProcessEvent() = 0;
-};
 
 class BSGFxShaderFXTarget : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent>
 {

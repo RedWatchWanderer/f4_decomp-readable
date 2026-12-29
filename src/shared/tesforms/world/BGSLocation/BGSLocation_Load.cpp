@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include "BSPointerHandle.h"
 #include <new>
+#include "shared/NoOpPreviousValueFunctor.h"
 
 extern __declspec(thread) unsigned etMemContextS;
 
@@ -110,8 +111,6 @@ extern unsigned int BSTArray_SpecialRefData_BSTArrayHeapAllocator_Add(BSTArray<S
 extern unsigned int BSTArray_UnloadedRefData_BSTArrayHeapAllocator_Add(BSTArray<UnloadedRefData, BSTArrayHeapAllocator>* self, const UnloadedRefData& aValue);  // BSTArray<UnloadedRefData, BSTArrayHeapAllocator>::Add
 extern void AllocateSufficient_UnloadedRefData_BSTArrayHeapAllocator(BSTArray<UnloadedRefData, BSTArrayHeapAllocator>& arArray, unsigned int auiNumToAdd);  // AllocateSufficient<UnloadedRefData> (kept copy)
 
-struct NoOpPreviousValueFunctor {
-};
 struct EnableParentEntry { unsigned refID, parentID; unsigned char flags; };
 struct EnableParentData {
     EnableParentData() {}

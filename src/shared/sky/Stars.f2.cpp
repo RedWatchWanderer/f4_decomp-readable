@@ -3,6 +3,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <math.h>
+#include "NiMatrix3.h"
 
 // @f4 0x140658fd0
 namespace ns_Stars_Update {
@@ -39,11 +40,6 @@ public:
     T *p;
 };
 
-class NiMatrix3 {
-public:
-    void MakeRotation(float fAngle, float x, float y, float z);
-    float m[9];
-};
 
 class BSGeometry : public NiRefObject {
 public:

@@ -9,6 +9,8 @@
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/RefBase.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x1407d1020
 namespace ns_BGSAutoWater_lambda_3763db3e_ctor {
@@ -763,17 +765,7 @@ void ScrapArr::BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_Clear(b
 
 // @f4 0x1407d2910
 namespace ns_BoundBuilder_Coalesce {
-template <class T>
-class BSTArrayConstIterator {
-public:
-    const T* pEntry;
-};
 
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T> {
-public:
-    T& operator*() const { return *const_cast<T*>(this->pEntry); }
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {

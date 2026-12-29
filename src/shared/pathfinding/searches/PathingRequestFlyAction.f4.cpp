@@ -3,6 +3,8 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "TESForm.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x1407932e0
 namespace ns_PathingRequestFlyAction_Write {
@@ -22,16 +24,6 @@ public:
     virtual void WriteNumericID(unsigned int) = 0;
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    void *sourceFiles;
-    unsigned int formFlags;
-    unsigned int formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
-    unsigned int GetFormID() const { return formID; }
-};
 class TESIdleForm : public TESForm {};
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 template <int Bits, int Age> class BSUntypedPointerHandle {
@@ -85,8 +77,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 template <class T, class Manager> class BSPointerHandleManagerInterface {

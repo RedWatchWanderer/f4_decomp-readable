@@ -70,6 +70,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hkMultiMap.h"
+#include "shared/hkStringMapOperations.h"
+#include "shared/hkTypeInfo.h"
 
 template<class T0, class T1> class hkStringMap;
 template<class T0, class T1> class hkCachedHashMap;
@@ -90,9 +92,7 @@ class hkPackfileWriter;
 namespace hkSerializeUtil {
     struct SaveOptions;
 }
-struct hkStringMapOperations;
 class hkStructureLayout;
-class hkTypeInfo;
 class hkTypeInfoRegistry;
 class hkTypeManager;
 class hkVtableClassRegistry;
@@ -157,10 +157,6 @@ public:
     int m_numElems;   // 0x8
     int m_hashMod;   // 0xc
     T0 m_ops;   // 0x10
-};
-// Havok/common/base/container/stringmap/hkstringmap.h:14  (size 0x1)
-struct hkStringMapOperations
-{
 };
 // generic: one definition for 6 instance(s) here (hkStringMap<hkClass const *,hkContainerHeapAllocator>; hkStringMap<int,hkContainerHeapAllocator>; hkStringMap<unsigned int,hkContainerHeapAllocator>; hkStringMap<hkTypeInfo const *,hkContainerHeapAllocator>; hkStringMap<hkDataClassNative *,hkContainerHeapAllocator>; hkStringMap<hkTypeManager::Type *)
 // Havok/common/base/container/stringmap/hkstringmap.h:36  (size 0x18)

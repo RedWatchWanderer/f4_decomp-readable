@@ -11,6 +11,9 @@
 #include <utility>
 #include "shared/ArrayCount.h"
 #include "shared/BSTObjectArenaHeapAlloc.h"
+#include "NiAVObject.h"
+#include "BSTArray_inst.h"
+#include "shared/Vector3.h"
 
 // @f4 0x14286e550
 namespace ns_BSDynamicObjectQueryManager_SetEnabled {
@@ -308,7 +311,6 @@ enum ForEachResult
 };
 }
 
-class NiAVObject;
 
 namespace BSDynamicObjectQueryManager
 {
@@ -1108,13 +1110,6 @@ struct MemoryContextScope
     uint32_t saved;
 };
 
-// src: PC_PDB_2019 (BSTArray<T, Allocator>, the members used here)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    uint32_t GetSize() const { return size; }
-};
 
 class NiAVObject;
 class NiCamera;
@@ -1317,13 +1312,6 @@ struct MemoryContextScope
     uint32_t saved;
 };
 
-// src: PC_PDB_2019 (BSTArray<T, Allocator>, the members used here)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    uint32_t GetSize() const { return size; }
-};
 
 class NiAVObject;
 class NiCamera;
@@ -2600,7 +2588,6 @@ void BSDynamicObjectQueryManager_RemoveFencedLightsTask_Execute(Inner** holder)
 // @f4 0x1428706b0
 namespace ns_BSDynamicObjectQueryManager_JobData_Init {
 struct ObjectRecord { char pad[0x10]; };
-struct Vector3 { float x, y, z; };
 
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t newCapacity, uint32_t itemSize);
 

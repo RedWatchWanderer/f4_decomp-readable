@@ -17,6 +17,9 @@
 #include <intrin.h>
 #include <math.h>
 #include <new>
+#include "shared/BSTArrayConstIterator.h"
+#include "BSTArray_inst.h"
+#include "BSTEventSource.h"
 
 // src: PC_PDB_2019 0x140db1240 (function name, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts and
@@ -244,100 +247,8 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (class template, member, the destructor, the comparison, the dereference and the increment)
-template <class T>
-class BSTArrayConstIterator
-{
-    template <class TElement, class TArrayAllocator>
-    friend class BSTArray;
 
-public:
-    ~BSTArrayConstIterator() {}
 
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-protected:
-    BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
-
-    const T* pCurrent;
-};
-
-// src: PDB 1.10.155 (class over the kit's allocator and base: the constructor, the destructor, begin, end,
-// operator[], AddUninitialized, Add, Clear with its parameter and the member template ForEach)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-    ~BSTArray() { Clear(true); }
-
-    BSTArrayConstIterator<T> begin() const { return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer())); }
-    BSTArrayConstIterator<T> end() const
-    {
-        return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer()) + size);
-    }
-
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-
-    unsigned int AddUninitialized()
-    {
-        return BSTArrayBase::AddUninitialized(BSTArrayAllocatorFunctor<TAllocator>(this), this->QAllocSize(), sizeof(T));
-    }
-
-    unsigned int Add(const T& arItem)
-    {
-        const unsigned int uiIndex = AddUninitialized();
-        if (uiIndex != 0xffffffff) new (&(*this)[uiIndex]) T(arItem);
-        return uiIndex;
-    }
-
-    void Clear(bool abFreeMemory)
-    {
-        T* pElement = static_cast<T*>(this->QBuffer());
-        if (pElement)
-        {
-            const unsigned int uiCount = size;
-            for (unsigned int uiElement = 0; uiElement < uiCount; ++uiElement)
-            {
-                pElement->~T();
-                ++pElement;
-            }
-            if (abFreeMemory) this->Deallocate();
-            size = 0;
-        }
-    }
-
-    template <class TFunctor>
-    BSContainer::ForEachResult ForEach(const TFunctor& arFunctor) const
-    {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
-        for (BSTArrayConstIterator<T> iter = begin(), iterEnd = end(); iter != iterEnd; ++iter)
-        {
-            eResult = arFunctor(*iter);
-            if (eResult != BSContainer::Continue) break;
-        }
-        return eResult;
-    }
-};
-
-// src: PDB 1.10.155 (members)
-template <class TEvent>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<TEvent>*, BSTArrayHeapAllocator> pSinksA;
-    BSTArray<BSTEventSink<TEvent>*, BSTArrayHeapAllocator> pPendingRegistersA;
-    BSTArray<BSTEventSink<TEvent>*, BSTArrayHeapAllocator> pPendingUnregistersA;
-    unsigned char cNotifying;
-    uint8_t unknown051[0x7];
-};
 
 class Actor;
 class TESBoundObject;

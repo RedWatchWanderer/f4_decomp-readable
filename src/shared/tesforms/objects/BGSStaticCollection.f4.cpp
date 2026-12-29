@@ -19,6 +19,10 @@
 #include "TESForm.h"
 #include "havok_base.h"
 #include "shared/FormFactoryBase.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "hknpCollisionTypes.h"
+#include "NiAVObject.h"
+#include "shared/QueuedFile.h"
 
 // @f4 0x1402fce40
 namespace ns_BGSStaticCollection_InitItemImpl {
@@ -131,8 +135,6 @@ public:
     Entry* pTable;
 };
 
-template <class T>
-class BSSimpleList;
 
 class TESBoundObject;
 
@@ -850,12 +852,6 @@ NiExtraData* NiObjectNET::GetOrCreateExtraData(const BSFixedString& arKey, const
 }
 void NiObjectNET_SetName_2(NiObjectNET* apObject, const BSFixedString& arName);   // NiObjectNET::SetName
 
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();
-
-    void* pScrapHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {
@@ -1021,27 +1017,6 @@ public:
     bool bCombined;   // 0x30
 };
 
-class hknpMaterial
-{
-public:
-    hknpMaterial();
-
-    hkStringPtr m_name;   // 0x00
-    uint32_t m_isExclusive;   // 0x08
-    int32_t m_flags;   // 0x0c
-    uint8_t m_triggerType;   // 0x10
-    uint8_t m_triggerManifoldTolerance;   // 0x11
-    hkHalf m_dynamicFriction;   // 0x12
-    hkHalf m_staticFriction;   // 0x14
-    hkHalf m_restitution;   // 0x16
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-};
 
 class TESBoundObject : public TESForm
 {
@@ -1312,37 +1287,6 @@ class NiNode : public NiRefObject {
 class BSFadeNode : public NiNode {
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-
-    NiPointer() : m_pObject(0) {}
-
-    ~NiPointer() {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(T* apObject) {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
-                apObject->IncRefCount();
-            }
-            m_pObject = apObject;
-            if (pOld) {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(const NiPointer& arPtr) {
-        return operator=(arPtr.m_pObject);
-    }
-};
 
 namespace BSModelDB {
     struct DBTraits {};
@@ -1549,22 +1493,7 @@ struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
 };
 
 
-// A pointer that holds a reference to a Gamebryo object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-    T* object;
-};
 
-// src: PC_PDB_2019 (class name)
-class NiAVObject : public NiRefObject {
-};
 
 // An arena of objects in pages of N items, used as a queue: items are added at the back and removed from the front.
 // src: PC_PDB_2019 (class name)
@@ -1744,8 +1673,6 @@ template hkLocalArray<hknpBodyCinfo>::~hkLocalArray();
 namespace ns_QueuedBGSStaticCollection_dtor {
 class NiNode;
 
-template <class T>
-class NiPointer;   // NiPointer.h (Gamebryo): the counted node pointer, at global scope
 
 enum IO_TASK_PRIORITY;
 enum BS_TASK_STATE;
@@ -1840,19 +1767,6 @@ namespace BSResource
     };
 }
 
-// The queued file behind a resource request (QueuedFile.h: an IOTask with a parent) and the queued-resource collection
-// that groups requests (BSQueuedResourceCollection.h). The task's own slots are not modelled here. Not in include/ yet.
-class QueuedFile
-{
-public:
-    virtual ~QueuedFile();   // 0x141ca7c70
-    virtual void Finish();   // 0x141ca7ef0 (slot 3)
-    virtual void Cancel(BS_TASK_STATE aeState, void* apResult);   // 0x141ca7f90 (slot 4)
-    virtual void Requeue(IO_TASK_PRIORITY aePriority);   // 0x141ca7f00 (slot 7)
-
-private:
-    unsigned char unk08[0x58];   // IOTask and QueuedFile fields
-};
 
 class BSQueuedResourceCollectionBase : public QueuedFile, public BSResource::IEntryDB::PostFlushNotify
 {

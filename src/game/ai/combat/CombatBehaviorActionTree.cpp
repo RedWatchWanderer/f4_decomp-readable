@@ -24,6 +24,10 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/OpNot.h"
+#include "shared/CombatBehaviorContextBase.h"
+#include "shared/CombatBehaviorStaticBlackboardBase.h"
+#include "BSTSingletonImplicit.h"
+#include "NiPointer.h"
 
 // @f4 0x1410d9590
 namespace ns_CombatBehaviorActionTree_lambda_3763db3e_ctor {
@@ -1896,13 +1900,6 @@ public:
     Function function; // 0x00
 };
 
-// src: RTTI
-template <class Func>
-class CombatBehaviorExpression
-{
-public:
-    Func func;
-};
 
 typedef CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, bool (CombatBehaviorEquipContext::*)() const> >
     LocalExpression;
@@ -2330,9 +2327,6 @@ public:
 
 class __single_inheritance CombatBehaviorEquipContext;
 
-// Logical not.  src: RTTI
-struct OpNot {
-};
 
 // A member function of a context, called to get a value.  src: RTTI
 template <class Context, class Function>
@@ -3811,13 +3805,6 @@ void CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorSpawnParallel(uint8_t *se
 
 // @f4 0x1410deb50
 namespace ns_CombatBehaviorTreeNodeObject_Enter_ValueChildSelector {
-// src: PDB 1.10.155
-struct CombatBehaviorStack
-{
-    unsigned char* pBuffer;     // 0x00
-    unsigned int uiBufferSize;  // 0x08
-    unsigned int uiSize;        // 0x0c
-};
 
 // src: PDB 1.10.155
 struct CombatBehaviorThread
@@ -4074,8 +4061,6 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorEquipContext>::EnterConte
 
 // @f4 0x1410dedc0
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorEquipContext_Exit {
-class CombatBehaviorContextBase;
-template <class T, class Base> class CombatBehaviorStaticBlackboardBase;
 template <class T> class CombatStaticBlackboardMemberArray;
 
 class CombatBehaviorEquipContext
@@ -4092,12 +4077,6 @@ public:
     uint32_t uiSize;            // 0x18
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 class CombatBehaviorStack
 {
@@ -4872,10 +4851,6 @@ BSFixedString* GetCombatBehaviorTreeNodeObjectString()
 
 // @f4 0x1410df690
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSpawnParallel_GetType {
-struct FixedString
-{
-    const char* text;
-};
 
 extern FixedString CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorSpawnParallel;
 extern uint32_t CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorSpawnParallel;
@@ -4900,18 +4875,6 @@ FixedString* CombatBehaviorTreeNodeObjectBase_CombatBehaviorSpawnParallel_GetTyp
 // @f4 0x1410df6f0
 namespace ns_CombatBehaviorTreeValueNodeT_GetValue_COMBAT_WEAPON_TYPE {
 struct CombatBehaviorTreeNode;
-struct BehaviorFrame {
-    const CombatBehaviorTreeNode* node;
-    unsigned int offset;
-};
-struct BehaviorFrames {
-    unsigned int capacity;
-    union { BehaviorFrame* heap; BehaviorFrame local[16]; } storage;
-    unsigned int size;
-    const BehaviorFrame* data() const {
-        return (capacity & 0x80000000) ? storage.local : storage.heap;
-    }
-};
 class CombatBehaviorThread {
 public:
     struct ObjectPtr {
@@ -4928,11 +4891,6 @@ extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurren
 inline CombatBehaviorThread* CombatBehaviorThread::Current(){return CombatBehaviorController_pCurrentThread;}
 enum COMBAT_WEAPON_TYPE { kCOMBAT_WEAPON_TYPE };
 class CombatInventoryItem;
-template<class T> class NiPointer {
-public:
-    T* pObject;
-    operator T*() const { return pObject; }
-};
 class CombatBehaviorEquipContext {};
 template<class Context, class FunctionType> class CombatBehaviorMemberFunc {
 public:
@@ -4972,18 +4930,6 @@ unsigned int CombatBehaviorTreeValueNodeT<unsigned int, CombatBehaviorExpression
 // @f4 0x1410df750
 namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorEquipContext_TYPE {
 struct CombatBehaviorTreeNode;
-struct BehaviorFrame {
-    const CombatBehaviorTreeNode* node;
-    unsigned int offset;
-};
-struct BehaviorFrames {
-    unsigned int capacity;
-    union { BehaviorFrame* heap; BehaviorFrame local[16]; } storage;
-    unsigned int size;
-    const BehaviorFrame* data() const {
-        return (capacity & 0x80000000) ? storage.local : storage.heap;
-    }
-};
 class CombatBehaviorThread {
 public:
     struct ObjectPtr {
@@ -5037,18 +4983,6 @@ unsigned int CombatBehaviorTreeValueNodeT<unsigned int, CombatBehaviorExpression
 // @f4 0x1410df7a0
 namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorUnaryExpression_CombatBehaviorEquipContext {
 struct CombatBehaviorTreeNode;
-struct BehaviorFrame {
-    const CombatBehaviorTreeNode* node;
-    unsigned int offset;
-};
-struct BehaviorFrames {
-    unsigned int capacity;
-    union { BehaviorFrame* heap; BehaviorFrame local[16]; } storage;
-    unsigned int size;
-    const BehaviorFrame* data() const {
-        return (capacity & 0x80000000) ? storage.local : storage.heap;
-    }
-};
 class CombatBehaviorThread {
 public:
     struct ObjectPtr {

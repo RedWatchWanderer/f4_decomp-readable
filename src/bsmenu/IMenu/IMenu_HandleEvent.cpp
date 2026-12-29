@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "shared/SWFToCodeFunctionHandler.h"
 class BSFixedString {
     const char *text;
 
@@ -68,11 +69,6 @@ struct MenuMethods {
     void *reserved[14];
     bool (*useRawEvent)(IMenu *, const ButtonEvent *);
     bool (*onRelease)(IMenu *, const BSFixedString &);
-};
-class SWFToCodeFunctionHandler {
-  public:
-    virtual ~SWFToCodeFunctionHandler();
-    void *state;
 };
 class BSInputEventUser {
   public:

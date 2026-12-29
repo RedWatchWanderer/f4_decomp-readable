@@ -6,6 +6,7 @@
 #include <stddef.h>
 #include <d3d11.h>
 #include "shared/ArrData.h"
+#include "shared/ObjectSlot.h"
 
 // @f4 0x142142490
 namespace ns_Scaleform_ArrayBase_ctor_ID3D11Resource {
@@ -200,10 +201,6 @@ struct Object
     virtual void unknown008();
 };
 
-struct ObjectSlot
-{
-    Object* object;
-};
 
 ObjectSlot* Scaleform_Ptr_ID3D11Device_ctor(ObjectSlot* slot, Object* object)
 {

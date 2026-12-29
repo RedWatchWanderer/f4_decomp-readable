@@ -22,6 +22,11 @@
 #include "shared/ScrapFunc.h"
 #include "shared/SmallBufGuard.h"
 #include "shared/SmartPtr.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "BSTSingletonSDM.h"
+#include "shared/TESCondition.h"
+#include "shared/BGSLocalizedStringDL.h"
 
 // @f4 0x141349720
 namespace ns_GameScript_QuestCallbackMgr_ctor {
@@ -55,7 +60,6 @@ public:
 struct TESQuestStageItemDoneEvent;
 struct TESQuestStartStopEvent;
 struct BGSEventProcessedEvent;
-template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 class InitializingSpinLock : public BSSpinLock {
 public:
     InitializingSpinLock() {
@@ -950,8 +954,6 @@ enum BSEventNotifyControl
     BSEventNotifyControl_kStop = 1
 };
 
-template <class Event>
-class BSTEventSource;
 
 namespace GameScript
 {
@@ -1029,14 +1031,7 @@ namespace ns_GameScript_QuestCallbackMgr_ProcessEvent_TESQuestStageItemDoneEvent
 // src: PC_PDB_2019 return type of the BSTEventSink<T>::ProcessEvent overrides (decorated W4BSEventNotifyControl)
 enum BSEventNotifyControl { kContinue, kStop };   // src: reasoned (0 = keep notifying)
 
-template <class T0> class BSTEventSource;
 
-// src: PC_PDB_2019 BSTEventSink<T> (flag-only copy of BSTEventSink.h, with the ProcessEvent slot the overrides name)
-template <class T0> class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const T0& arEvt, BSTEventSource<T0>* apSource) = 0;   // src: PC_PDB_2019 (overrides' declaration; apSource reasoned)
-};
 
 // src: PC_PDB_2019 TESQuestStageItemDoneEvent
 struct TESQuestStageItemDoneEvent {
@@ -1180,11 +1175,6 @@ typedef BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTSmartPointer<
 template <>
 inline StageItemTableBase::~BSTScatterTableBase() { KillTable(BSTScatterTableKernel_NoOpFunctor_WaitingOnQuestStageItemScripts, true); }   // src: reasoned (the release callback does nothing)
 
-// src: PC_PDB_2019 BSIntrusiveRefCounted (uiRefCount 0x0)
-class BSIntrusiveRefCounted {
-public:
-    unsigned int uiRefCount;
-};
 
 namespace GameScript {
 namespace QuestMgrInternal {
@@ -1234,9 +1224,7 @@ public:
 };
 
 template <class T0, class T1> struct BSTSDMTraits { typedef T1 OpType; };   // src: PC_PDB_2019 (empty; OpType src: reasoned)
-template <class T0> struct BSTSingletonSDMOpStaticBuffer {};             // src: PC_PDB_2019 (empty)
 template <class Tr> struct BSTSingletonSDMBase : public Tr, public Tr::OpType {};   // src: PC_PDB_2019 (traits at 0, the op at 1)
-template <class T0, template <class> class T1> struct BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T0, T1<T0> > > {};   // src: PC_PDB_2019
 
 namespace GameScript {
 
@@ -1730,8 +1718,6 @@ enum BSEventNotifyControl
     BSEventNotifyControl_kStop = 1
 };
 
-template <class Event>
-class BSTEventSource;
 
 struct BGSEventProcessedEvent
 {
@@ -2977,8 +2963,6 @@ public:
 
 
 class TESQuest;
-class TESCondition { class TESConditionItem* head; };
-class BGSLocalizedStringDL { unsigned int stringID; };
 
 // Field names inferred from stage-item construction, loading and lookup.
 class TESQuestStageItem {
@@ -3552,7 +3536,6 @@ private:
     BSTSmartPointer &operator=(const BSTSmartPointer &);
 };
 
-struct BSTScatterTableDefaultKVStorage;
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
 template <class K, class V, class Storage> struct BSTScatterTableEntry {
     K key;

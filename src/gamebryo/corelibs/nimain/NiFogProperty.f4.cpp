@@ -3,6 +3,7 @@
 #include "NiRefObject.h"
 #include <new>
 #include <stddef.h>
+#include "NiObject.h"
 
 // @f4 0x141bd1fa0
 namespace ns_NiFogProperty_CreateObject {
@@ -38,9 +39,6 @@ struct MemoryContextScope {
     uint32_t saved;
 };
 
-// The base of Gamebryo's streamable objects.  src: RTTI
-class NiObject {
-};
 
 // src: RTTI
 class NiFogProperty : public NiObject {

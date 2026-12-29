@@ -24,6 +24,11 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/TreeBlock.h"
 #include "shared/XMMATRIX.h"
+#include "shared/ProcessLists.h"
+#include "BSSoundHandle.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "NiMatrix3.h"
+#include "shared/NiTObjectArray.h"
 
 // @f4 0x140734370
 namespace ns_BSTempEffectParticle_lambda_3917b636_operator_call {
@@ -141,7 +146,6 @@ public:
                                             NiMatrix3 &arResult);
 };
 class TESObjectCELL;
-class NiAVObject;
 class BSTempEffectParticle {
 public:
   static BSTempEffectParticle *Spawn(TESObjectCELL *apCell, float afLifetime,
@@ -188,7 +192,6 @@ namespace ns_BSTempEffectParticle_Spawn_NiMatrix3 {
 class NiNode;
 class BGSImpactData;
 class BGSDecalEmitter;
-class ProcessLists;
 
 // src: PC_PDB_2019 0x140734770
 class TESFullName : public BaseFormComponent
@@ -386,11 +389,6 @@ public:
     unsigned int uiEffectID;
 };
 
-struct BSSoundHandle
-{
-    unsigned int id;
-    unsigned int state;
-};
 
 // src: PC_PDB_2019 0x140734770
 class BSTempEffectParticle : public BSTempEffect
@@ -894,29 +892,6 @@ public:
     NiTransform m_world;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            T* pOld = m_pObject;
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class BGSParticleObjectCloneTask;
 class NiNode;
@@ -1028,9 +1003,6 @@ public:
     T* m_pObject;   // 0x0
 };
 
-class NiAVObject : public NiRefObject
-{
-};
 
 class NiNode : public NiAVObject
 {
@@ -1327,7 +1299,6 @@ void* BSTempEffectParticle_ctor(BSTempEffectParticle* apThis, void* apCell, floa
 
 // @f4 0x1407354c0
 namespace ns_BSTempEffectParticle_ResetGravity {
-class NiAVObject;
 extern __declspec(thread) unsigned int etMemContextS;
 extern const __m128 DirectX_g_XMNegateZ, DirectX_g_XMIdentityR1;
 extern void DirectX_XMScalarSinCos(float *pSin, float *pCos, float Value) throw();
@@ -1364,11 +1335,6 @@ struct NiMatrix3 {
   }
 };
 
-class BSTObjectArenaScrapAllocBase {
-public:
-  BSTObjectArenaScrapAllocBase() throw();
-  void *pArena;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
   void *Allocate(unsigned int auiSize) const throw();
@@ -1612,13 +1578,6 @@ class NiExtraDataContainer;
 class NiCollisionObject;
 
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-    operator T*() const { return m_pObject; }
-};
 
 class NiObject : public NiRefObject
 {
@@ -1644,13 +1603,6 @@ public:
     NiExtraDataContainer* m_pkExtraData;
 };
 
-struct NiMatrix3 { float m_pEntry[3][4]; };  // three four-float rows
-struct NiTransform
-{
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
 class NiAVObject : public NiObjectNET
 {
@@ -1667,14 +1619,6 @@ public:
     unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel, ucPreviousMeshLODLevel;
 };
 
-template<class T> class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-    T* m_pBase;
-    uint16_t m_usMaxSize;
-    uint16_t m_usSize;
-};
 
 
 class NiNode : public NiAVObject

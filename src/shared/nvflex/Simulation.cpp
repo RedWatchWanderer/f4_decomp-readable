@@ -9,6 +9,10 @@
 #include "shared/DispatchView.h"
 #include "shared/ManagedObject.h"
 #include "shared/PolymorphicObject.h"
+#include "Setting.h"
+#include "NiRefObject.h"
+#include "NiPointer.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x14026b180
 namespace ns_Simulation_lambda_3917b636_operator_call {
@@ -1737,38 +1741,7 @@ void BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_dtor(NiAVObject* apA
 
 // @f4 0x14026f4f0
 namespace ns_BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_dtor {
-// The base of the engine's reference-counted objects.  src: PC_PDB_2019 (class name)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
-
-// A counted reference to an object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 class NVFlex
 {
@@ -3308,12 +3281,6 @@ bool NiPoint4Array::SetSize(uint32_t newSize)
 
 // @f4 0x140270cb0
 namespace ns_hknpWorld_getBodyIterator {
-class hknpThreadSafetyCheck
-{
-public:
-	void acquireReadAccess();
-	void releaseReadAccess();
-};
 
 struct hknpBody
 {
@@ -3574,7 +3541,6 @@ float init_bhkConvert_fBS2HkScaleSC_Simulation()
 
 // @f4 0x1429bdec0
 namespace ns_init_NVFlex_fKillRadius0 {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INIPrefSettingCollection_InitCollection();
@@ -3612,7 +3578,6 @@ void InitINIPrefSetting_fKillRadius0_NVFlex()
 
 // @f4 0x1429bdf30
 namespace ns_init_NVFlex_fKillRadius1 {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INIPrefSettingCollection_InitCollection();
@@ -3650,7 +3615,6 @@ void InitINIPrefSetting_fKillRadius1_NVFlex()
 
 // @f4 0x1429bdfa0
 namespace ns_init_NVFlex_fKillRadius2 {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INIPrefSettingCollection_InitCollection();
@@ -3721,15 +3685,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_Simulation()
 
 // @f4 0x1429be070
 namespace ns_init_NVFlex_iMaxNeighbors0 {
-class Setting;
 
-// src: RTTI (INIPrefSettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INIPrefSettingCollection
-{
-public:
-    virtual ~INIPrefSettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;   // the INIPrefSettingCollection singleton
@@ -3753,15 +3709,7 @@ void InitINIPrefSetting_iMaxNeighbors0_NVFlex()
 
 // @f4 0x1429be0d0
 namespace ns_init_NVFlex_iMaxNeighbors1 {
-class Setting;
 
-// src: RTTI (INIPrefSettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INIPrefSettingCollection
-{
-public:
-    virtual ~INIPrefSettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;   // the INIPrefSettingCollection singleton
@@ -3785,15 +3733,7 @@ void InitINIPrefSetting_iMaxNeighbors1_NVFlex()
 
 // @f4 0x1429be130
 namespace ns_init_NVFlex_iMaxNeighbors2 {
-class Setting;
 
-// src: RTTI (INIPrefSettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INIPrefSettingCollection
-{
-public:
-    virtual ~INIPrefSettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;   // the INIPrefSettingCollection singleton
@@ -3817,15 +3757,7 @@ void InitINIPrefSetting_iMaxNeighbors2_NVFlex()
 
 // @f4 0x1429be190
 namespace ns_init_NVFlex_iMaxParticles0 {
-class Setting;
 
-// src: RTTI (INIPrefSettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INIPrefSettingCollection
-{
-public:
-    virtual ~INIPrefSettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;   // the INIPrefSettingCollection singleton
@@ -3849,15 +3781,7 @@ void InitINIPrefSetting_iMaxParticles0_NVFlex()
 
 // @f4 0x1429be1f0
 namespace ns_init_NVFlex_iMaxParticles1 {
-class Setting;
 
-// src: RTTI (INIPrefSettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INIPrefSettingCollection
-{
-public:
-    virtual ~INIPrefSettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;   // the INIPrefSettingCollection singleton
@@ -3881,15 +3805,7 @@ void InitINIPrefSetting_iMaxParticles1_NVFlex()
 
 // @f4 0x1429be250
 namespace ns_init_NVFlex_iMaxParticles2 {
-class Setting;
 
-// src: RTTI (INIPrefSettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INIPrefSettingCollection
-{
-public:
-    virtual ~INIPrefSettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;   // the INIPrefSettingCollection singleton
@@ -3913,15 +3829,7 @@ void InitINIPrefSetting_iMaxParticles2_NVFlex()
 
 // @f4 0x1429be2b0
 namespace ns_init_NVFlex_iQuality {
-class Setting;
 
-// src: RTTI (INIPrefSettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INIPrefSettingCollection
-{
-public:
-    virtual ~INIPrefSettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;   // the INIPrefSettingCollection singleton

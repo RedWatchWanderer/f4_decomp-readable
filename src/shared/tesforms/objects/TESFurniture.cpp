@@ -29,6 +29,7 @@
 #include "shared/ScatterTableCounts.h"
 #include "shared/ScatterTableEntry.h"
 #include "shared/TableEntry.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x140314140
 namespace ns_TESFurniture_lambda_3763db3e_ctor {
@@ -365,12 +366,6 @@ class BSFurnitureMarker;
 extern "C" BGSKeyword* PowerArmor_GetFurnitureKeyword();
 extern "C" void BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_ForEach_lambda_cfdfa0f9(unsigned int* markers, void* visitor);
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 class BGSDefaultObjectManager
 {
@@ -3066,7 +3061,6 @@ ConcreteBoundObjectFormFactory_TESFurniture_42_22_3_ctor_Factory* ConcreteBoundO
 
 // @f4 0x140318a50
 namespace ns_ConcreteFormFactory_TESFurniture_42_ctor {
-class TESForm;
 class TESFurniture;
 
 // Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
@@ -3362,7 +3356,6 @@ void BSTScatterTableBase_dtor_TESFurniture(Collection* object)
 
 // @f4 0x140318ee0
 namespace ns_ConcreteFormFactory_TESFurniture_42_dtor {
-class TESForm;
 class TESFurniture;
 
 // Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
@@ -4760,14 +4753,6 @@ uint32_t BSTScatterTableDefaultHashPolicy_TESFurniture_Hash(Context* context, Ke
 
 // @f4 0x140319e60
 namespace ns_BSTArray_char_BSScrapArrayAllocator_InitialReserve {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -4789,14 +4774,6 @@ void Array::BSTArray_char_BSScrapArrayAllocator_InitialReserve(uint32_t count)
 
 // @f4 0x140319ea0
 namespace ns_BSTArray_InitialReserve_BSFurnitureMarkerSaveStruct {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -4818,14 +4795,6 @@ void Array::BSTArray_InitialReserve_BSFurnitureMarkerSaveStruct(uint32_t count)
 
 // @f4 0x140319ee0
 namespace ns_BSTArray_InitialReserve_BSFurnitureMarkerSaveStruct_BeforeVersion125 {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {

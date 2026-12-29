@@ -83,10 +83,6 @@ void TESPatrolPackageData::Copy(TESPackageData* source, TESForm* owner)
 namespace ns_TESPatrolPackageData_Compare {
 // src: PC_PDB_2019 0x140723980
 
-class TESPackageData {
-public:
-    virtual void Dummy();
-};
 
 class TESPatrolPackageData : public TESPackageData {
 public:

@@ -17,6 +17,8 @@
 #include "BSHandleRefObject.h"
 #include "OBJ_REFR.h"
 #include <intrin.h>
+#include "shared/BSAutoLockWriteLockPolicy.h"
+#include "shared/BGSPackageDataList.h"
 
 inline void* operator new(size_t, void* where) { return where; }
 inline void operator delete(void*, void*) {}
@@ -95,12 +97,6 @@ public:
 };
 
 
-template <class T>
-struct BSAutoLockWriteLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForWrite(); }
-    static void Unlock(T& arLock) { arLock.UnlockWrite(); }
-};
 
 class BaseExtraList
 {
@@ -369,7 +365,6 @@ public:
 class TESQuest;
 class BGSStoryEvent;
 class Actor;
-class BGSPackageDataList;
 namespace BGSMod { namespace Template { class Item; } }
 
 // src: PC_PDB_2019 (ConditionCheckParams, size 0x68)

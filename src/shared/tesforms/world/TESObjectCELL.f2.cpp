@@ -18,6 +18,13 @@
 #include <string.h>
 #include "BSScrapArray.h"
 #include "TESObjectREFR.h"
+#include "NiPoint3A.h"
+#include "NiPointer.h"
+#include "BSTArray_inst.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTScatterTableBase.h"
 
 // @f4 0x1403ad0e0
 namespace ns_TESObjectCELL_Load {
@@ -444,9 +451,6 @@ void TESObjectCELL_GetOverlappedCells(const NiPoint3 &minimum, const NiPoint3 &m
 
 // @f4 0x1403b58e0
 namespace ns_TESObjectCELL_GetHideLand_NiPoint3A {
-struct NiPoint3A : NiPoint3
-{
-};
 
 class TESObjectCELL
 {
@@ -495,13 +499,6 @@ public:
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-// The scrap heap block of a BSScrapArray.
-class BSScrapArrayAllocator {
-public:
-    void* pScrapHeap;
-    void* data;
-    uint32_t capacity;
-};
 
 // A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
 struct ScrapArrayFunctor {
@@ -758,7 +755,6 @@ namespace ns_TESObjectCELL_GetDistanceFromPoint {
 
 class ExtraDataList;
 class TESObjectLAND;
-class TESObjectREFR;
 class NavMeshArray;
 class TESWorldSpace;
 class LOADED_CELL_DATA;
@@ -797,32 +793,13 @@ public:
     T* pPtr;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
-template <class T, class A = BSTArrayHeapAllocator>
-class BSTArray : public A, public BSTArrayBase {
-};
 
-struct BSTScatterTableDefaultKVStorage {};
 
 template <class K>
 struct BSTScatterTableDefaultHashPolicy {};
 
-template <class K, class V, class Storage>
-struct BSTScatterTableEntry {
-    K key;
-    V value;
-    BSTScatterTableEntry* next;
-};
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator {
-    uint64_t m_allocState;
-};
 
 template <class K, class V, class Storage, class HashPolicy, class Allocator, unsigned int MinSize>
 struct BSTScatterTableTraits {
@@ -831,17 +808,6 @@ struct BSTScatterTableTraits {
     typedef BSTScatterTableEntry<K, V, Storage> entry_type;
 };
 
-template <class Traits>
-class BSTScatterTableBase {
-public:
-    uint32_t m_size;
-    uint32_t m_capacity;
-    uint32_t m_freeCount;
-    uint32_t m_freeIdx;
-    typename Traits::entry_type* m_sentinel;
-    uint64_t m_allocator;
-    typename Traits::entry_type* m_entries;
-};
 
 template <class K, class HashPolicy>
 class BSTSet : public BSTScatterTableBase<
@@ -1351,7 +1317,6 @@ namespace ns_BuildTeleportDoorsA_operator_call {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
 class TESWorldSpace;
-template <class T0, class T1> class BSTArray;
 
 namespace BSContainer
 {

@@ -2,6 +2,7 @@
 #include "NiRefObject.h"
 #include "BSSimpleList.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 extern char MemoryManager_Instance_cbuffer[];          // cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
@@ -28,41 +29,6 @@ inline void operator delete(void* p)
 }
 
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* pObject = 0) : m_pObject(pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(const NiPointer& ptr);
-    NiPointer& operator=(T* pObject)
-    {
-        if (m_pObject != pObject)
-        {
-            T* pOld = m_pObject;
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class ImageSpaceModifierInstance : public NiRefObject
 {

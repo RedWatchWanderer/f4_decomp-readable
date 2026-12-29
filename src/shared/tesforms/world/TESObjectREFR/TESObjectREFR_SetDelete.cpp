@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "BSReadWriteLock.h"
 #include "BSPointerHandle.h"
+#include "shared/TESDataHandler.h"
 
 class TESBoundObject;
 class TESContainer;
@@ -12,13 +13,6 @@ class ExtraDataList;
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
-// the data handler's flags (src: PC_PDB_2019 layout, bClearingData at 0x100d)
-class TESDataHandler
-{
-public:
-	unsigned char pad_0000[0x100d];
-	bool bClearingData;
-};
 
 // the save/load manager's global flags (src: PC_PDB_2019 layout)
 class BGSSaveLoadGame

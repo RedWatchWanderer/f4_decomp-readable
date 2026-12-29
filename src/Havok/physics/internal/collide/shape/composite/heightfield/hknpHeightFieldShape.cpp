@@ -1664,12 +1664,6 @@ namespace ns_hknpHeightFieldShapeUtils_descendQuadTreeWithRay {
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
 
-struct hkcdRay
-{
-	hkVector4f m_origin;   // 0x0
-	hkVector4f m_direction;   // 0x10
-	hkVector4f m_invDirection;   // 0x20
-};
 
 namespace hknpHeightFieldShapeUtils {
 struct QuadTreeWalkerStackElement
@@ -3186,11 +3180,6 @@ hkVector4f& hkArrayBase_hkVector4f_expandOne(hkArrayBase* array, hkMemoryAllocat
 
 // @f4 0x1414f8fc0
 namespace ns_hkArrayBase_unsigned_int_pushBack {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -5090,12 +5079,6 @@ void hknpMinMaxQuadTree::getMinMax(int level, int x, int z, hkVector4f* __restri
 
 // @f4 0x1414fdb00
 namespace ns_hkcdIntersectRayBundleAabb {
-struct hkcdRay  // src: PC_PDB_2019 0x1414fdb00
-{
-    hkVector4f m_origin;
-    hkVector4f m_direction;
-    hkVector4f m_invDirection;
-};
 
 extern const hkVector4f g_vectorfConstants_2_m128_f32_0;
 

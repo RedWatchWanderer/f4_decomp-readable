@@ -3,6 +3,7 @@
 #include "Setting.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "shared/TESChildCell.h"
 
 class TESFile {
 public:
@@ -57,10 +58,6 @@ struct BSNavmesh {
     long refCount;
 };
 
-class TESChildCell {
-public:
-    virtual ~TESChildCell();
-};
 
 class NavMesh : public TESForm, public TESChildCell, public BSNavmesh {};
 

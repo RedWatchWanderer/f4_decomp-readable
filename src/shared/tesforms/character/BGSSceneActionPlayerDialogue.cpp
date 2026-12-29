@@ -13,6 +13,11 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "shared/BGSSceneAction.h"
+#include "shared/HandleManager.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "AIProcess.h"
+#include "Actor.h"
 
 // @f4 0x1402c40d0
 namespace ns_BGSSceneActionPlayerDialogue_lambda_3917b636_operator_call {
@@ -246,15 +251,6 @@ inline bool FixupForm(T*& form, BGSScene* scene)
     }
     return true;
 }
-class BGSSceneAction
-{
-public:
-    virtual ~BGSSceneAction();
-    virtual bool Load(TESFile* file);
-    virtual void InitItem(BGSScene* scene);                       // slot 2
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // src: RTTI (BGSSceneActionConversationBase)
 class BGSSceneActionConversationBase : public BGSSceneAction
@@ -563,8 +559,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -623,16 +617,6 @@ extern TESObjectREFR *TESObjectREFR_pPlayerRefr;
 extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 void EvaluateSpeechChallengeText(TESTopicInfo *apInfo, unsigned char byActionType,
                                  TESTopicInfo *apResponse, TESQuest *apParentQuest) throw();
-class BGSSceneAction {
-public:
-  virtual ~BGSSceneAction();
-  unsigned iActorID;
-  unsigned short iStartPhase, iEndPhase;
-  unsigned iFlags;
-  unsigned char bActive : 1;
-  unsigned char bActionComplete : 1;
-  unsigned iUniqueID;
-};
 class BGSSceneActionConversationBase : public BGSSceneAction {
 public:
   char conversationData[0x90 - 0x20];
@@ -970,7 +954,6 @@ extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence) throw();
 extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem, bool abAlignmentRequired) throw();
 
-class DynamicMemoryManagementPol {};
 template <class Char, int Max, class Policy> class BSStringT : public Policy {
 public:
   BSStringT() throw() : pString(0), sLen(0), sMaxLen(0) {}
@@ -1039,7 +1022,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
@@ -1079,24 +1061,17 @@ public:
   unsigned char formType;
 };
 class ExtraDataList;
-class AIProcess;
 class DialogueItem {
 public:
   char data[0x18];
   class TESTopicInfo *pInfo;
 };
-class Actor;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   virtual void Refr0();
   char refData[0x100 - 0x30];
   ExtraDataList *spExtraList;
   Actor *AsActor() throw() { return formType == 0x41 ? reinterpret_cast<Actor *>(this) : 0; }
-};
-class Actor : public TESObjectREFR {
-public:
-  char actorData[0x300 - 0x108];
-  AIProcess *pCurrentProcess;
 };
 class MenuTopicManager {
 public:

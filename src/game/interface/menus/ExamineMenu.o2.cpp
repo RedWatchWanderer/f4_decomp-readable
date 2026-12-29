@@ -4,6 +4,12 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "shared/SWFToCodeFunctionHandler.h"
+#include "shared/BSInputEventUser.h"
+#include "BSIntrusiveRefCounted.h"
+#include "shared/BSTArrayConstIterator.h"
 
 // @f4 0x140b1f7c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -14,19 +20,8 @@ namespace ns_ExamineMenu_GetCurrent3DLoaded {
 // src: PDB 1.10.155 (class, struct, member and method names and the layouts of the stand-in types; untouched ranges are gaps
 // named by their offset)
 
-class NiAVObject;
 class NiNode;
 
-// src: PDB 1.10.155 (class template, member, the conversion)
-template <class TObject>
-class NiPointer
-{
-public:
-    operator TObject*() const { return m_pObject; }
-
-protected:
-    TObject* m_pObject;
-};
 
 // src: PDB 1.10.155 (class template over the shared allocator and base: operator[] and GetLast)
 template <class TElement, class TAllocator>
@@ -155,23 +150,7 @@ struct LoadedInventoryModel : public BaseLoadedInventoryModel
     uint8_t unknown040[0x60];
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x10)
-class SWFToCodeFunctionHandler
-{
-public:
-    virtual ~SWFToCodeFunctionHandler();
 
-    uint8_t unknown008[0x8];
-};
-
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x10)
-class BSInputEventUser
-{
-public:
-    virtual ~BSInputEventUser();
-
-    uint8_t unknown008[0x8];
-};
 
 // src: PC_PDB_2019 0x14128b450 (GetModelAvailable); src: PDB 1.10.155 (base, member, GetLastInventoryModel; the size, 0x140)
 class Inventory3DManager : public BSInputEventUser
@@ -280,14 +259,6 @@ namespace BSContainer
     };
 }
 
-// src: PDB 1.10.155 (member, IncRef and DecRef)
-struct BSIntrusiveRefCounted
-{
-    unsigned int IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
-
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155 (Acquire and Release with their parameter): the count is the object's reference-counted base
 template <class T>
@@ -371,26 +342,6 @@ class BGSKeyword
 
 class ExamineMenu;
 
-template <class T>
-class BSTArrayConstIterator
-{
-    template <class TElement, class TArrayAllocator>
-    friend class BSTArray;
-
-public:
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-protected:
-    BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
-
-    const T* pCurrent;
-};
 
 // src: PDB 1.10.155 (class BSTArray over the kit's allocator and base: the count and the iterator range)
 template <class T, class TAllocator>
@@ -481,14 +432,6 @@ namespace BSContainer
     };
 }
 
-// src: PDB 1.10.155 (member, IncRef and DecRef)
-struct BSIntrusiveRefCounted
-{
-    unsigned int IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
-
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155 (Acquire and Release with their parameter): the count is the object's reference-counted base
 template <class T>
@@ -605,27 +548,6 @@ namespace BGSMod
     }
 }
 
-// src: PDB 1.10.155 (class and members)
-template <class T>
-class BSTArrayConstIterator
-{
-    template <class TElement, class TArrayAllocator>
-    friend class BSTArray;
-
-public:
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-protected:
-    BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
-
-    const T* pCurrent;
-};
 
 // src: PDB 1.10.155 (class BSTArray over the kit's allocator and base: the count and the iterator range)
 template <class T, class TAllocator>

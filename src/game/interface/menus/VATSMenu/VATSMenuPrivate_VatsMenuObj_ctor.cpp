@@ -7,6 +7,7 @@
 #include "Scaleform_GFx_Value.h"
 #include <new>
 #include <xmmintrin.h>
+#include "shared/BGSEquipIndex.h"
 
 template<class T> class NiPointer {
     T *m_pObject;
@@ -22,7 +23,6 @@ public:
 class BSInputEnableManager;
 class PlayerControls;
 class VATS;
-class BGSEquipIndex;
 class TESObjectWEAP;
 template<class T> class BGSObjectInstanceT;
 class PlayerCharacter : public Actor {};
@@ -264,7 +264,6 @@ public:
     }
 };
 
-class BGSEquipIndex { public: unsigned index; };
 class TESObjectWEAP {
 public:
     unsigned char formData[408];

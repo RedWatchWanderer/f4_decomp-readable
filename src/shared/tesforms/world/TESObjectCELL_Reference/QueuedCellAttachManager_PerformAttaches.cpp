@@ -13,6 +13,9 @@
 #include <memory>
 #include <windows.h>
 #include <atomic>
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
 
 // src: PC_PDB_2019 0x1403e43c0 (function name); src: PDB 1.10.155 (class, member, method and parameter names, layouts)
 
@@ -20,24 +23,7 @@ class TESObjectREFR;
 class NiNode;
 class HandleManager;
 
-// src: PDB 1.10.155 (class template: the array, its iterator, the destructor and Clear as the game's own copies have them)
-struct BSTArrayIteratorBase
-{
-    ~BSTArrayIteratorBase() {}
-};
 
-template <class T>
-class BSTArrayIterator : public BSTArrayIteratorBase
-{
-public:
-    BSTArrayIterator() : pCurrent(0) {}
-    BSTArrayIterator(T* apItem) : pCurrent(apItem) {}
-    T& operator*() const { return *pCurrent; }
-    T* operator->() const { return pCurrent; }
-    BSTArrayIterator& operator++() { ++pCurrent; return *this; }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    T* pCurrent;
-};
 
 template <class T, class TAllocator>
 class BSTArrayConstIterator
@@ -246,10 +232,6 @@ inline void operator delete(void* apPtr)
     MemoryManager::Instance().Deallocate(apPtr, false);
 }
 
-// src: PDB 1.10.155 (class template: the arena over the queued attach data; its destructor is the game's)
-struct BSTObjectArenaHeapAlloc
-{
-};
 
 namespace
 {

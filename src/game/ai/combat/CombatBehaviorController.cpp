@@ -96,8 +96,6 @@ inline bool ArrayBase_BSTArrayBase_ctor::InitialReserve(IAllocatorFunctor& alloc
 class CombatBehaviorThread;
 class CombatController;
 
-template <class T, class Allocator>
-class BSTArray;
 
 template <>
 class BSTArray<CombatBehaviorThread*, BSTArrayHeapAllocator> : public Alloc_BSTArrayHeapAllocator_ctor, public ArrayBase_BSTArrayBase_ctor
@@ -569,7 +567,6 @@ void Owner::CombatBehaviorController_AbortThreads(void* key)
 
 // @f4 0x1410bfc60
 namespace ns_CombatBehaviorController_AddThread {
-class BSFixedString;
 class CombatBehaviorResource;
 class CombatController;
 class CombatBehaviorThread;
@@ -3337,9 +3334,6 @@ void CombatBehaviorThreadPtrArray::Clear(bool freeMemory)
 namespace ns_BSTScatterTableKernel_ConstructEntry_CombatBehaviorResource {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-struct BSFixedString {
-    void* data;
-};
 
 struct Target {
     BSFixedString str;
@@ -4288,12 +4282,6 @@ void Array::BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_SetAllocSize(uin
 
 // @f4 0x1410c30c0
 namespace ns_BSTScatterTableKernel_SetAt_CombatBehaviorController_2 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

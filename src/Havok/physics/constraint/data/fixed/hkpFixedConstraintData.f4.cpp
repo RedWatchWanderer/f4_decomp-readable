@@ -1,6 +1,7 @@
 // Functions of Havok/physics/constraint/data/fixed/hkpFixedConstraintData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x14192b430
 #pragma push_macro("HK_FORCE_INLINE")
@@ -25,44 +26,6 @@ extern const __m128 g_vectorfConstants_29_m128_f32_0;
 extern const __m128 g_vectorfConstants_30_m128_f32_0;
 extern const __m128 g_vectorfConstants_31_m128_f32_0;
 
-// Havok's four-float vector.  src: modding community (Buffout 4 PDB)
-struct hkVector4f {
-    HK_FORCE_INLINE void setZero() { m_quad = _mm_setzero_ps(); }
-    __m128 m_quad;
-};
-// A 3x3 matrix as three columns.  src: modding community (Buffout 4 PDB)
-struct hkMatrix3f {
-    HK_FORCE_INLINE void setIdentity()
-    {
-        m_col0.m_quad = g_vectorfConstants_29_m128_f32_0;
-        m_col1.m_quad = g_vectorfConstants_30_m128_f32_0;
-        m_col2.m_quad = g_vectorfConstants_31_m128_f32_0;
-    }
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-};
-// A rotation matrix.  src: modding community (Buffout 4 PDB)
-struct hkRotationf : public hkMatrix3f {
-};
-// A rotation and a translation.  src: modding community (Buffout 4 PDB)
-struct hkTransformf {
-    HK_FORCE_INLINE void setIdentity()
-    {
-        m_rotation.setIdentity();
-        m_translation.setZero();
-    }
-    hkRotationf m_rotation;
-    hkVector4f m_translation;
-};
-// Havok's one-byte boolean.  src: modding community (Buffout 4 PDB)
-class hkBool {
-public:
-    HK_FORCE_INLINE hkBool() {}
-    HK_FORCE_INLINE hkBool(bool b) { m_bool = static_cast<char>(b); }
-    HK_FORCE_INLINE hkBool& operator=(bool e) { m_bool = static_cast<char>(e); return *this; }
-    char m_bool;
-};
 class hkpConstraintMotor;
 
 // The base of constraint data.  src: modding community (Buffout 4 PDB)
@@ -72,29 +35,12 @@ public:
     unsigned __int64 m_userData;    // +10
 };
 
-// The constraint atoms used here.  src: modding community (Havok headers); offsets src: reasoned (from the stores)
-// An unsigned float packed into one byte.  src: modding community (Buffout 4 PDB)
-class hkUFloat8 {
-public:
-    // src: PC_PDB_2019 (bound name)
-    hkUFloat8& operator=(const float& fv);
-    unsigned char m_value;
-};
 
 // The largest float value Havok uses as "no limit", and the square root of it.  src: modding community (Havok
 // headers)
 #define HK_REAL_MAX 3.40282e+38f
 #define HK_REAL_HIGH 1.8446726e+19f
 
-// Havok's enum stored in a smaller integer.  src: modding community (Havok headers)
-template <typename ENUM, typename STORAGE>
-class hkEnum {
-public:
-    HK_FORCE_INLINE hkEnum() {}
-    HK_FORCE_INLINE hkEnum(ENUM e) : m_storage(static_cast<STORAGE>(e)) {}
-    HK_FORCE_INLINE hkEnum& operator=(ENUM e) { m_storage = static_cast<STORAGE>(e); return *this; }
-    STORAGE m_storage;
-};
 
 // The constraint atoms used here.  src: modding community (Havok headers); offsets src: reasoned (from the stores)
 struct hkpConstraintAtom {

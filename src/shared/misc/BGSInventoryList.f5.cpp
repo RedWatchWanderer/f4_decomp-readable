@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <new>
 #include <windows.h>
+#include "TESObjectREFR.h"
 
 // @f4 0x1401ad640
 namespace ns_BGSInventoryList_AddItem_PostLock {
@@ -15,7 +16,6 @@ extern CRITICAL_SECTION BGSInventoryItem_InventoryCS;
 extern uint32_t hPlayer_2;
 extern float BGSInventoryList_fPreviousPlayerInventoryWeight;
 
-class TESObjectREFR;
 class TESBoundObject;
 class ExtraDataList;
 

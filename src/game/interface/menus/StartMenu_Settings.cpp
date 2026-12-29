@@ -3,6 +3,8 @@
 #include "MemoryManager.h"
 #include "Setting.h"
 #include "shared/BSISoundCategory.h"
+#include "TESForm.h"
+#include "ENUM_FORM_ID.h"
 
 // @f4 0x140bc3700
 #pragma push_macro("SF_INLINE")
@@ -142,7 +144,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-class TESForm;
 
 // What a visitor returns.  src: PC_PDB_2019 (enum name BSContainer::ForEachResult); values src: reasoned
 namespace BSContainer {
@@ -152,9 +153,6 @@ namespace BSContainer {
     };
 }
 
-// A form type.  src: PC_PDB_2019 (enum name)
-enum ENUM_FORM_ID {
-};
 
 // The game's loaded data.  src: PC_PDB_2019 (class name); layout src: reasoned (one array of forms per form type from
 // +68)
@@ -285,30 +283,6 @@ void StartMenuBase::SendAudioOptions(Scaleform::GFx::Value& arOptionArray)
 // @f4 0x140bc44b0
 #pragma push_macro("SF_INLINE")
 namespace ns_nsStartMenu_Settings_MarkAsShownFunctor_operator_call {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
 
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
@@ -459,7 +433,6 @@ public:
 }  // namespace Scaleform
 
 class TESFile;
-class TESForm;
 // A part of a form.  src: PC_PDB_2019 (class name); virtual functions src: modding community (CommonLibF4)
 class BaseFormComponent {
 public:
@@ -473,16 +446,6 @@ public:
     virtual void CopyComponent(BaseFormComponent* component, TESForm* owner);
 };
 
-// A form.  src: PC_PDB_2019 (class name and layout)
-class TESForm : public BaseFormComponent {
-public:
-    uint64_t SourceFiles;            // +08 (a TESFileContainer)
-    unsigned int iFormFlags;         // +10
-    unsigned int iFormID;            // +14
-    unsigned short sInGameFormFlags; // +18
-    unsigned char cFormType;         // +1A
-    uint8_t pad1B[0x5];
-};
 
 // A form's name.  src: PC_PDB_2019 (class name); virtual functions src: modding community (CommonLibF4)
 class TESFullName : public BaseFormComponent {

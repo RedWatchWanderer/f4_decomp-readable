@@ -11,6 +11,7 @@
 #include "TESObjectREFR.h"
 #include <stddef.h>
 #include "shared/IFormFactory.h"
+#include "shared/ScrapBuffer.h"
 
 // @f4 0x1405a3c00
 namespace ns_TESEyes_ctor {
@@ -132,13 +133,6 @@ public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
 
-struct ScrapBuffer
-{
-    void MemoryManager_AutoScrapBuffer_ctor_uint64(uint32_t size, uint32_t alignment);       // constructor: allocates the buffer
-    void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
-
-    char* m_data;
-};
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
@@ -345,26 +339,8 @@ ConcreteFormFactory<TESEyes, 16>::ConcreteFormFactory(const char* name)
 
 // @f4 0x1405a4050
 namespace ns_ConcreteFormFactory_TESEyes_16_dtor {
-class TESForm;
 class TESEyes;
 
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);

@@ -1,6 +1,9 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "BSPointerHandle.h"
+#include "shared/hknpThreadSafetyCheck.h"
+#include "shared/HandleManager.h"
 
 template <int I, int J> class BSUntypedPointerHandle {
 public:
@@ -8,10 +11,6 @@ public:
   BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs)
       : iBits(aRhs.iBits) {}
   unsigned iBits;
-};
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() {}
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;
@@ -28,11 +27,6 @@ public:
 struct hknpBodyId
     : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {};
 
-class hknpThreadSafetyCheck {
-public:
-  void acquireReadAccess() throw();
-  void releaseReadAccess() throw();
-};
 
 struct hknpBody {
   hkTransformf m_transform;
@@ -120,8 +114,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 

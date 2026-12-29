@@ -12,13 +12,19 @@
 #include "Setting.h"
 #include "shared/IPackageData.h"
 #include "shared/IProcedureTreeExecState.h"
+#include "Actor.h"
+#include "shared/HandleManager.h"
+#include "NiPointer.h"
+#include "AIProcess.h"
+#include "shared/BGSPackageDataList.h"
+#include "BSPointerHandle.h"
+#include "shared/IAIWorldLocation.h"
+#include "shared/IProcedure.h"
+#include "shared/IBSTCreator.h"
 
 // @f4 0x1406da600
 namespace ns_BGSProcedureFollow_InitExecState {
-class TESObjectREFR;
 class TESPackage;
-class Actor;
-class HandleManager;
 
 template <uint32_t IndexBits = 21, uint32_t AgeBits = 5>
 class BSUntypedPointerHandle {
@@ -36,66 +42,9 @@ public:
     BSPointerHandle(const BSPointerHandle& arOther) : Handle(arOther) {}
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() {
-        _InterlockedIncrement(&m_uiRefCount);
-    }
 
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
 
-    volatile long m_uiRefCount;
-};
-
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-public:
-};
-
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(T* apObject) {
-        if (m_pObject != apObject) {
-            if (apObject) {
-                apObject->IncRefCount();
-            }
-            T* pOld = m_pObject;
-            m_pObject = apObject;
-            if (pOld) {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    operator T*() const {
-        return m_pObject;
-    }
-
-    T* m_pObject;
-};
 
 struct HandleEntry {
     volatile uint32_t uiFlags;
@@ -167,7 +116,6 @@ public:
     }
 };
 
-class AIProcess;
 void AIProcess_SetFollowTarget(AIProcess* apProcess, BSPointerHandle<TESObjectREFR> ahTarget);
 
 struct ActorBodyBlock {
@@ -175,25 +123,6 @@ struct ActorBodyBlock {
     uint64_t f40, f48, f50, f58, f60, f68, f70, f78;
 };
 
-class Actor : public TESObjectREFR {
-public:
-    ActorBodyBlock block030;
-    ActorBodyBlock block0B0;
-    ActorBodyBlock block130;
-    ActorBodyBlock block1B0;
-    ActorBodyBlock block230;
-    uint64_t unk2B0;
-    uint64_t unk2B8;
-    uint64_t unk2C0;
-    uint64_t unk2C8;
-    uint64_t unk2D0;
-    uint64_t unk2D8;
-    uint64_t unk2E0;
-    uint64_t unk2E8;
-    uint64_t unk2F0;
-    uint64_t unk2F8;
-    AIProcess* pCurrentProcess;
-};
 
 class BGSProcedureTargetContext {
 public:
@@ -321,23 +250,9 @@ void BGSProcedureFollow::InitExecState(BGSProcessContext& arContext) const {
 
 // @f4 0x1406da820
 namespace ns_BGSProcedureFollow_Process {
-class HandleManager;
-class Actor;
 class TESQuest;
 class IPackageData;
-class BGSPackageDataList;
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
@@ -493,7 +408,6 @@ void BGSProcedureFollow::Process(BGSProcessContext& arContext) const
 namespace ns_BGSProcedureFollowTo_InitExecState {
 class Actor;
 class TESPackage;
-class BGSPackageDataList;
 
 template <class T> class NiPointer {
 public:
@@ -523,7 +437,6 @@ public:
   BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectHandle;
 
 template <class Handle> class BSPointerHandleManager {
@@ -533,7 +446,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -614,7 +526,6 @@ public:
 };
 class TargetData : public IAITarget, public IPackageData {};
 
-class IAIWorldLocation;
 class BGSProcedureFollowToExecState {
 public:
   void *vtable;
@@ -866,7 +777,6 @@ BGSProcedureBase* BSTDerivedCreator_BGSProcedureFollow_IProcedure_Create()
 
 // @f4 0x1406e0780
 namespace ns_BSTDerivedCreator_BGSProcedureFollowTo_IProcedure_Create {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
@@ -887,10 +797,6 @@ public:
 };
 
 class BGSPackageFlagOverrides;
-class __declspec(novtable) IProcedure {
-public:
-    virtual ~IProcedure();
-};
 class BGSProcedureBase : public IProcedure {
     struct ParameterArray {
         struct Parameter;
@@ -911,10 +817,6 @@ public:
     virtual ~BGSProcedureFollowTo();
 };
 
-template<class Base> class IBSTCreator {
-public:
-    virtual Base* Create() const = 0;
-};
 template<class Derived, class Base> class BSTDerivedCreator : public IBSTCreator<Base> {
 public:
     virtual Base* Create() const;

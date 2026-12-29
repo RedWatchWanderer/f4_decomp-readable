@@ -4,6 +4,8 @@
 #include "BSSpinLock.h"
 #include <new>
 #include "shared/FixedString.h"
+#include "shared/PipboyDataGroup.h"
+#include "BSTEventSource.h"
 
 // @f4 0x140c4bb20
 namespace ns_PipboyRadioData_ProcessEvent_PipboyFrequencyDetectionEvent {
@@ -129,17 +131,9 @@ public:
     } mElements;
 };
 
-class PipboyDataGroup {
-public:
-    virtual ~PipboyDataGroup();
-    void LockDataGroup();
-    void UnlockDataGroup();
-    unsigned char pad[0x90];
-};
 
 enum BSEventNotifyControl { BSEventNotifyControl_Continue = 0, BSEventNotifyControl_Stop = 1 };
 
-template <class T> class BSTEventSource;
 
 template <class T>
 class BSTEventSink {
@@ -309,11 +303,6 @@ struct PipboyRadioTuningEvent
     bool temporary;
 };
 
-struct PipboyDataGroup
-{
-    virtual ~PipboyDataGroup();
-    uint8_t eventSourceState[0x90];
-};
 
 struct FrequencyDetectionSink
 {

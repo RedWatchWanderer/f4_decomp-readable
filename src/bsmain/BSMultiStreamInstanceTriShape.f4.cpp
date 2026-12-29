@@ -15,6 +15,8 @@
 #include "NiRefObject.h"
 #include "BSSpinLock.h"
 #include <type_traits>
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // @f4 0x141cc2e90
 namespace ns_BSMultiStreamInstanceTriShape_CreateClone {
@@ -45,30 +47,7 @@ private:
     unsigned int previous;
 };
 
-template <class T, class Allocator> class BSTArray {
-public:
-    Allocator allocator;
-    BSTArrayBase count;
-};
 
-class NiObjectNET : public NiObject {
-public:
-    const char* name;
-    class NiTimeController* controllers;
-    class NiExtraDataContainer* extra;
-};
-class NiAVObject : public NiObjectNET {
-public:
-    class NiNode* parent;
-    NiTransform local, world;
-    NiBound worldBound;
-    NiTransform previousWorld;
-    class NiCollisionObject* collisionObject;
-    uint64_t flags;
-    uintptr_t userData;
-    float fadeAmount;
-    int8_t multType, meshLODFadingLevel, currentMeshLODLevel, previousMeshLODLevel;
-};
 
 class BSGeometry : public NiAVObject {
 public:
@@ -193,24 +172,11 @@ public:
 class BSGeometry;
 extern "C" void BSGeometry_SetVertexDesc(BSGeometry*, uint64_t);
 
-struct NiBound { float center[3], radius; };
 class NiObjectNET : public NiObject {
 public:
     const char* name;
     class NiTimeController* controllers;
     class NiExtraDataContainer* extra;
-};
-class NiAVObject : public NiObjectNET {
-public:
-    class NiNode* parent;
-    NiTransform local, world;
-    NiBound worldBound;
-    NiTransform previousWorld;
-    class NiCollisionObject* collisionObject;
-    uint64_t flags;
-    uintptr_t userData;
-    float fadeAmount;
-    int8_t multType, meshLODFadingLevel, currentMeshLODLevel, previousMeshLODLevel;
 };
 
 class BSGeometry : public NiAVObject {
@@ -509,12 +475,6 @@ public:
 };
 
 struct NiBound { float center[3], radius; };
-class NiObjectNET : public NiObject {
-public:
-    const char* name;
-    class NiTimeController* controllers;
-    class NiExtraDataContainer* extra;
-};
 class NiAVObject : public NiObjectNET {
 public:
     class NiNode* parent;
@@ -681,12 +641,6 @@ public:
 };
 
 struct NiBound { float center[3], radius; };
-class NiObjectNET : public NiObject {
-public:
-    const char* name;
-    class NiTimeController* controllers;
-    class NiExtraDataContainer* extra;
-};
 class NiAVObject : public NiObjectNET {
 public:
     class NiNode* parent;
@@ -834,12 +788,6 @@ public:
 };
 
 struct NiBound { float center[3], radius; };
-class NiObjectNET : public NiObject {
-public:
-    const char* name;
-    class NiTimeController* controllers;
-    class NiExtraDataContainer* extra;
-};
 class NiAVObject : public NiObjectNET {
 public:
     class NiNode* parent;
@@ -1226,12 +1174,6 @@ public:
 };
 
 struct NiBound { float center[3], radius; };
-class NiObjectNET : public NiObject {
-public:
-    const char* name;
-    class NiTimeController* controllers;
-    class NiExtraDataContainer* extra;
-};
 class NiAVObject : public NiObjectNET {
 public:
     class NiNode* parent;

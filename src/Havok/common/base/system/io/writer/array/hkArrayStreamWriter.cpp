@@ -13,6 +13,8 @@
 #include "shared/ThreadData.h"
 #include "shared/ValueBuffer.h"
 #include "shared/hkObj.h"
+#include "shared/HashSlot.h"
+#include "shared/HashTable.h"
 
 // @f4 0x1418e2ac0
 namespace ns_hkMemoryTrack_dtor {
@@ -91,10 +93,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 extern char hkContainerHeapAllocator_s_alloc;
 
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-};
 
 struct LocalHkMemoryRouter {
     uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;
@@ -528,8 +526,6 @@ int Obj::hkMemoryTrackStreamReader_skip()
 
 // @f4 0x1418e31a0
 namespace ns_hkArrayStreamWriter_clear {
-struct HashSlot;
-struct HashTable;
 
 struct ByteBuffer
 {
@@ -646,29 +642,9 @@ int hkArrayStreamWriter::write(void const* mem, int size)
 
 // @f4 0x1418e32e0
 namespace ns_hkArrayStreamWriter_seek {
-class hkMemoryAllocator;
 
-// src: Havok (hkResultEnum)
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-// src: Havok (hkResult)
-struct hkResult
-{
-    hkResult() {}
-    hkResult(hkResultEnum b) : m_enum(b) {}
 
-    hkResultEnum m_enum;
-};
-
-// src: Havok (hkArrayUtil)
-struct hkArrayUtil
-{
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-};
 
 template <class T>
 inline void constructWithCopy(T* p, int n, const T& fill)
@@ -677,53 +653,7 @@ inline void constructWithCopy(T* p, int n, const T& fill)
         p[i] = fill;
 }
 
-// src: Havok (hkArrayBase<T>, reduced to what seek uses)
-template <class T>
-class hkArrayBase
-{
-public:
-    int getSize() const { return m_size; }
-    int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
 
-    void reserve(hkMemoryAllocator& alloc, int n)
-    {
-        if (getCapacity() < n)
-        {
-            int cap2 = 2 * getCapacity();
-            int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
-        }
-    }
-
-    void _setSize(hkMemoryAllocator& alloc, int n, const T& fill)
-    {
-        reserve(alloc, n);
-        constructWithCopy(m_data + m_size, n - m_size, fill);
-        m_size = n;
-    }
-
-    void setSizeUnchecked(int n) { m_size = n; }
-
-    T* m_data;                  // 00
-    int m_size;                 // 08
-    int m_capacityAndFlags;     // 0c
-};
-
-// src: Havok (hkStreamWriter)
-class hkStreamWriter
-{
-public:
-    enum SeekWhence
-    {
-        STREAM_SET = 0,
-        STREAM_CUR = 1,
-        STREAM_END = 2
-    };
-
-    virtual ~hkStreamWriter();
-
-    int m_memSizeAndFlags;      // 08
-};
 
 // src: PC_PDB_2019 0x1418e32e0
 class hkArrayStreamWriter : public hkStreamWriter
@@ -806,13 +736,6 @@ void hkDeallocateChunk_unsigned_char(uint64_t argument1,uint32_t argument2)
 namespace ns_hkArray_unsigned_char_hkContainerHeapAllocator_dtor_hkArrayStreamWriter {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418e34d0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -916,7 +839,6 @@ void hkArrayBase_unsigned_char_clearAndDeallocate_hkArrayStreamWriter(ValueBuffe
 
 // @f4 0x1418e3660
 namespace ns_hkArrayBase_unsigned_char_pushBack_hkArrayStreamWriter {
-class hkMemoryAllocator;
 
 // src: PC_PDB_2019 (hkArrayUtil::_reserveMore)
 struct hkArrayUtil
@@ -963,13 +885,6 @@ template void hkArrayBase<unsigned char*>::_pushBack(hkMemoryAllocator& alloc, u
 namespace ns_hkArray_unsigned_char_hkContainerHeapAllocator_clearAndDeallocate_hkArrayStreamWriter {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418e36c0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -999,13 +914,6 @@ template struct hkArray<Elem>;
 
 // @f4 0x1418e3780
 namespace ns_hkMemoryTrackStreamReader_isOk {
-// Private layouts, since the shared headers do not define these types yet.
-struct hkBool {
-    char m_bool;
-
-    hkBool(bool value) : m_bool(value) {}
-    hkBool(const hkBool& other) : m_bool(other.m_bool) {}
-};
 
 struct hkMemoryTrack {
     int m_scale;

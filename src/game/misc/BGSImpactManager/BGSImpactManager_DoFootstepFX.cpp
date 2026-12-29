@@ -8,6 +8,7 @@
 
 #include "Actor.h"
 #include "NiTransform.h"
+#include "shared/CFilter.h"
 
 // The primary table calls Get3D at slot 140, beyond the declared form virtuals.
 struct ReferenceDispatch {
@@ -65,10 +66,6 @@ struct SpawnExplosionData {
 namespace BGSBodyPartDefs {
 enum LIMB_ENUM { LeftFoot = 23, RightFoot = 24 };
 }
-class CFilter {
-public:
-  unsigned layer;
-};
 class bhkPickData {
 public:
   char queryAndHitPosition[0x70];

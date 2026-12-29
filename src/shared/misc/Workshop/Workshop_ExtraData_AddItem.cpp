@@ -4,6 +4,9 @@
 #include "f4_common.h"
 #include "BSExtraData.h"
 #include "TESObjectREFR.h"
+#include "BSTSingletonImplicit.h"
+#include "ActorValue.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 namespace Workshop
 {
@@ -28,32 +31,10 @@ enum ForEachResult
 
 class ActorValueInfo;
 
-// src: PDB 1.10.155 (class template BSTSingletonImplicit and its QInstance)
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
-// src: PDB 1.10.155 (base and the member at its offset)
-class ActorValue : public BSTSingletonImplicit<ActorValue>
-{
-public:
-    uint8_t unknown000[0x348];
-    ActorValueInfo* pPOWER_RADIATION;   // 0x348
-    uint8_t unknown350[0x128];
-};
 
 class ScrapHeap;
 
-// src: PDB 1.10.155 (class and member)
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();
-
-    ScrapHeap* pScrapHeap;
-};
 
 // src: PDB 1.10.155 (base, Allocate and its parameter)
 struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase

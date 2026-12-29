@@ -14,6 +14,7 @@
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #include "hkPlanarPrelude.h"
 #include <float.h>
+#include "shared/hkpVehicleFrictionStatus.h"
 
 // src: Havok 2014.1.0 SDK, Physics/ConstraintSolver/VehicleFriction/hkpVehicleFriction.h
 struct hkpVehicleStepInfo
@@ -45,24 +46,6 @@ public:
     AxisDescription m_axleDescr[2];
 };
 
-// src: Havok 2014.1.0 SDK, Physics/ConstraintSolver/VehicleFriction/hkpVehicleFriction.h
-struct hkpVehicleFrictionStatus
-{
-    struct AxisStatus
-    {
-        float m_forward_slip_velocity;
-        float m_side_slip_velocity;
-        float m_skid_energy_density;
-        float m_side_force;
-        float m_delayed_forward_impulse;
-        float m_sideRhs;
-        float m_forwardRhs;
-        float m_relativeSideForce;
-        float m_relativeForwardForce;
-    };
-
-    AxisStatus m_axis[2];
-};
 
 // src: Havok 2014.1.0 SDK, Physics/ConstraintSolver/Accumulator/hkpVelocityAccumulator.h
 class hkpVelocityAccumulator

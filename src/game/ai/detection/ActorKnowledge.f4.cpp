@@ -15,13 +15,16 @@
 #include "TESObjectREFR.h"
 #include <new>
 #include "shared/BSTIteratorBase.h"
+#include "Actor.h"
+#include "shared/HandleManager.h"
+#include "NiPointer.h"
+#include "shared/RefObject.h"
 
 // @f4 0x140f5d220
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_ActorKnowledge_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-struct Actor;
 struct DetectionState;
 struct DetectionListener;
 
@@ -113,10 +116,6 @@ struct InitializedSpinLock : BSSpinLock
     }
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 extern long NiRefObject_ms_uiObjects;   // NiRefObject::ms_uiObjects
 
@@ -154,7 +153,6 @@ public:
 
 extern const BSPointerHandle<Actor> BSUntypedPointerHandle_21_5_hNull;   // the null handle
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -214,7 +212,6 @@ ActorKnowledge::ActorKnowledge(Actor* apActor, Actor* apTarget) :
 
 // @f4 0x140f5d3b0
 namespace ns_ActorKnowledge_AddDetectionListener {
-class Actor;
 class ActorKnowledge;
 
 // The current AI time (bss, runtime-initialized)
@@ -247,31 +244,6 @@ struct DetectionPriorityTimes
 };
 extern const DetectionPriorityTimes fPriorityThresholds[];
 
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& arPointer) : m_pObject(arPointer.m_pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (DetectionListener : NiRefObject, 16 bytes; vtable 0x142d42200)
 class DetectionListener : public NiRefObject
@@ -452,7 +424,6 @@ void ActorKnowledge::UpdateQueuedDetectionListeners()
 
 // @f4 0x140f5d8a0
 namespace ns_ActorKnowledge_SaveGame {
-class Actor : public TESObjectREFR {};
 
 class BGSSaveGameBuffer {
 public:
@@ -512,7 +483,6 @@ public:
   BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 
 template <class Handle> class BSPointerHandleManager {
 public:
@@ -521,7 +491,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -628,11 +597,6 @@ struct AutoLock
     BSSpinLock* lock;
 };
 
-struct RefObject
-{
-    void* vtbl;
-    long refCount;
-};
 
 // A counted pointer: taking a copy adds a reference.
 struct Ptr
@@ -687,7 +651,6 @@ namespace ns_ActorKnowledge_UpdateDetectionListeners {
 // src: PDB 1.10.155 (class, struct, member, method, enumeration and layout of the stand-in types; untouched
 // ranges are gaps named by their offset)
 
-class Actor;
 class ActorKnowledge;
 class DetectionListener;
 class DetectionState;
@@ -725,26 +688,6 @@ public:
     float fTimeStamp;
 };
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the conversion and the dereference)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (class template, member, the destructor, the comparison, the dereference and the increment)
 template <class T>
@@ -1027,36 +970,8 @@ public:
     Handle kHandle;
 };
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-class HandleManager;
 class Actor;
 
 enum FIGHT_REACTION
@@ -1128,36 +1043,8 @@ public:
     Handle kHandle;
 };
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-class HandleManager;
 class Actor;
 
 enum FIGHT_REACTION
@@ -1343,21 +1230,6 @@ public:
     virtual void DetectionListenerRemoved(ActorKnowledge* apKnowledge);         // slot 4
 };
 
-// src: PC_PDB_2019 (NiPointer<DetectionListener>)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // The closure of the lambda in ActorKnowledge::UpdateDetectionListeners (0x140f5dbc0): it asks each listener for its
 // priority, keeps the highest, and removes the listeners that are done (or all of them when bclearAll is set).

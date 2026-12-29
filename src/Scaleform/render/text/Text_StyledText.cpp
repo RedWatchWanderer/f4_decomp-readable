@@ -3,6 +3,9 @@
 #include <new>
 #include <string.h>
 #include "BSSpinLock.h"
+#include "shared/RefCounted.h"
+#include "MemoryManager.h"
+#include "shared/RefCountedBlock.h"
 
 // @f4 0x142275860
 namespace ns_Scaleform_MsgFormat_FormatD1_Scaleform_String {
@@ -1932,11 +1935,6 @@ void Scaleform_NewOverrideBase_74_operator_delete(void* apArg1)
 
 // @f4 0x1422770c0
 namespace ns_Scaleform_Ptr_Scaleform_Render_Text_HTMLImageTagDesc_operator_assign_Text_StyledText {
-struct RefCounted
-{
-    uint8_t unknown000[8];
-    int32_t refCount;
-};
 
 struct Holder
 {
@@ -2051,8 +2049,6 @@ int64_t * Scaleform_Ptr_Scaleform_Render_Text_ParagraphFormat_operator_assign_Te
 
 // @f4 0x142277210
 namespace ns_Scaleform_Ptr_Scaleform_Render_Text_ParagraphFormat_operator_assign_Text_StyledText_3 {
-struct MemoryManager;
-struct RefCountedBlock;
 
 struct MemoryManagerVtbl;
 
@@ -2168,8 +2164,6 @@ int64_t * Scaleform_Ptr_Scaleform_Render_Text_TextFormat_operator_assign_Text_St
 
 // @f4 0x142277350
 namespace ns_Scaleform_Ptr_Scaleform_Render_Text_TextFormat_operator_assign_Text_StyledText_3 {
-struct MemoryManager;
-struct RefCountedBlock;
 
 struct MemoryManagerVtbl;
 

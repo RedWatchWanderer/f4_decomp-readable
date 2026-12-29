@@ -7,11 +7,6 @@
 namespace ns_hkArrayBase_hkbBlenderGenerator_ChildInternalState_operator_index {
 // src: PC_PDB_2019 0x1418d1390
 
-class hkBool
-{
-public:
-    char m_bool;
-};
 
 class hkbBlenderGenerator
 {

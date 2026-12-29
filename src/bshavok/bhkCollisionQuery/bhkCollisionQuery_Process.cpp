@@ -6,6 +6,10 @@
 #include "BSTArray_inst.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
+#include "shared/hkSlot.h"
+#include "shared/hkPtrAndInt.h"
+#include "shared/hkSignal.h"
+#include "shared/hkBitFieldStorage.h"
 
 // bhkCollisionQuery::Process: runs the queued physics query batches (ray casts, shape casts and
 // closest-point queries) against the Havok world, under the query buffer write lock and a
@@ -472,22 +476,7 @@ public:
 
 template <> class hkBlockStream<char> : public hkBlockStreamBase::Stream {};
 
-class hkSlot;
-template <typename T, typename INT, int MASK>
-class hkPtrAndInt {
-public:
-    hkUint64 m_ptrAndInt;
-};
-class hkSignal {
-public:
-    hkPtrAndInt<hkSlot, unsigned int, 3> m_slots;
-};
 
-template <class Storage>
-struct hkBitFieldStorage {
-    Storage m_words;
-    int m_numBits;
-};
 class hkBitField {
 public:
     hkBitFieldStorage<hkArray<hkUint32, hkContainerHeapAllocator> > m_storage;

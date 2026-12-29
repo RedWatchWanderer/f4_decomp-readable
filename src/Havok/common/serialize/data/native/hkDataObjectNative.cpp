@@ -13,6 +13,9 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "shared/hkStringMapOperations.h"
+#include "shared/LookupKey.h"
+#include "shared/Scratch.h"
+#include "shared/hkCachedHashMap.h"
 
 // @f4 0x1417d8c20
 namespace ns_hkDataWorldNative_getContents {
@@ -808,17 +811,7 @@ namespace ns_hkStringMap_hkDataClassNative_hkContainerHeapAllocator_ctor {
 
 class hkDataClassNative;
 
-struct hkContainerHeapAllocator
-{
-};
 
-// The hash table a string map is built on.
-template <typename OPS, typename ALLOC>
-struct hkCachedHashMap
-{
-public:
-	hkCachedHashMap(OPS a_ops);
-};
 
 template <typename KEY, typename ALLOC>
 class hkStringMap : public hkCachedHashMap<hkStringMapOperations, ALLOC>
@@ -938,10 +931,6 @@ uint64_t * hkDataObjectNative_ctor(uint64_t *argument1,uint64_t *argument2,int64
 namespace ns_hkDataObjectNative_ctor_hkVariant {
 extern const void* const hkDataObjectNative_vftable;
 
-struct hkVariant {
-    void* m_object;
-    const void* m_class;
-};
 
 struct hkClassAccessor_7d9540 {
     uint64_t data[2];
@@ -1076,48 +1065,6 @@ void hkDataWorldNative_operator_delete(GameObject* object, uint64_t index)
 
 // @f4 0x1417d9750
 namespace ns_hkRefPtr_hkClassNameRegistry_operator_assign {
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void calcContentStatistics();
-    virtual void getClassType();
-    virtual void deleteObj();
-
-    union {
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        long m_memSizeAndRefCount;
-    };
-
-    void addReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal + 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-        }
-    }
-
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(newVal) == 0) {
-                const_cast<hkReferencedObject*>(this)->deleteObj();
-            }
-        }
-    }
-};
 
 class Obj : public hkReferencedObject {};
 
@@ -1143,48 +1090,6 @@ void hkRefPtr<Obj>::operator=(Obj* e) {
 
 // @f4 0x1417d97e0
 namespace ns_hkRefPtr_hkTypeInfoRegistry_operator_assign {
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void calcContentStatistics();
-    virtual void getClassType();
-    virtual void deleteObj();
-
-    union {
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        long m_memSizeAndRefCount;
-    };
-
-    void addReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal + 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-        }
-    }
-
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(newVal) == 0) {
-                const_cast<hkReferencedObject*>(this)->deleteObj();
-            }
-        }
-    }
-};
 
 class Obj : public hkReferencedObject {};
 
@@ -1210,48 +1115,6 @@ void hkRefPtr<Obj>::operator=(Obj* e) {
 
 // @f4 0x1417d9870
 namespace ns_hkRefPtr_hkVtableClassRegistry_operator_assign {
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void calcContentStatistics();
-    virtual void getClassType();
-    virtual void deleteObj();
-
-    union {
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        long m_memSizeAndRefCount;
-    };
-
-    void addReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal + 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-        }
-    }
-
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(newVal) == 0) {
-                const_cast<hkReferencedObject*>(this)->deleteObj();
-            }
-        }
-    }
-};
 
 class Obj : public hkReferencedObject {};
 
@@ -1583,11 +1446,6 @@ void hkDataClassNative_getAllMemberHandles(Container* container, NodeList* list)
 
 // @f4 0x1417d9cb0
 namespace ns_hkArrayBase_hkDataClassImpl_pushBack {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -1682,7 +1540,6 @@ void hkDataArrayNative_setAll_hkClassMember(Object* object, int mode, void* data
 namespace ns_hkDataObjectNative_accessByName {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
-class hkClassMember;
 struct _hkDataObject_MemberHandle;
 class hkDataObjectImpl;
 
@@ -1906,15 +1763,7 @@ class hkVtableClassRegistry;
 class hkClassNameRegistry;
 class hkDataObjectImpl;
 
-class hkClassMember {
-public:
-    enum Type { TYPE_VOID };
-};
 
-struct hkVariant {
-    void* m_object;
-    const hkClass* m_class;
-};
 
 class hkVariantDataUtil {
 public:
@@ -1998,12 +1847,6 @@ public:
     unsigned char m_type;           // 18
 };
 
-// src: Havok (hkVariant)
-struct hkVariant
-{
-    void* m_object;
-    const hkClass* m_class;
-};
 
 // src: Havok (hkVariantDataUtil)
 class hkVariantDataUtil
@@ -2121,28 +1964,8 @@ void hkDataObjectNative_asReal(Config* owner, Config* config)
 
 // @f4 0x1417da4a0
 namespace ns_hkDataArrayNative_asStridedBasicArray {
-enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
 
-struct hkResult
-{
-    hkResult() {}
-    hkResult(hkResultEnum b) { m_enum = b; }
-    hkResultEnum m_enum;
-};
 
-struct hkClassMember
-{
-    enum Type
-    {
-        TYPE_VOID, TYPE_BOOL, TYPE_CHAR, TYPE_INT8, TYPE_UINT8, TYPE_INT16, TYPE_UINT16,
-        TYPE_INT32, TYPE_UINT32, TYPE_INT64, TYPE_UINT64, TYPE_REAL, TYPE_VECTOR4,
-        TYPE_QUATERNION, TYPE_MATRIX3, TYPE_ROTATION, TYPE_QSTRANSFORM, TYPE_MATRIX4,
-        TYPE_TRANSFORM, TYPE_ZERO, TYPE_POINTER, TYPE_FUNCTIONPOINTER, TYPE_ARRAY,
-        TYPE_INPLACEARRAY, TYPE_ENUM, TYPE_STRUCT, TYPE_SIMPLEARRAY, TYPE_HOMOGENEOUSARRAY,
-        TYPE_VARIANT, TYPE_CSTRING, TYPE_ULONG, TYPE_FLAGS, TYPE_HALF, TYPE_STRINGPTR,
-        TYPE_RELARRAY, TYPE_MAX
-    };
-};
 
 struct hkStridedBasicArray
 {
@@ -2515,11 +2338,6 @@ void hkDataObjectNative_assign_float_int(Object* apArg1, Object2* apArg2, void* 
 
 // @f4 0x1417da8e0
 namespace ns_hkDataObjectNative_assign_hkHalf {
-struct hkClassMember {
-    enum Type {
-        TYPE_VOID = 0
-    };
-};
 
 struct hkDataWorldNative;
 struct _hkDataObject_MemberHandle;
@@ -3318,7 +3136,6 @@ void* Unk::hkDataClassNative_getWorld() {
 
 // @f4 0x1417daed0
 namespace ns_hkDataObjectNative_hasMember {
-struct LookupKey;
 struct LookupResult;
 
 struct Source
@@ -3334,10 +3151,6 @@ struct Work
     uint64_t unk08;
 };
 
-struct Scratch
-{
-    uint64_t unk00;
-};
 
 void hkClassMemberAccessor_ctor_hkVariant(void* output, void* input, void* arg);
 uint8_t* hkClassMemberAccessor_isOk(LookupKey*,LookupResult*);
@@ -3606,24 +3419,6 @@ void hkDataArrayNative_setAll_signed(Object* object, void* source, int count)
 namespace ns_hkDataArrayNative_setAll_char {
 // src: PC_PDB_2019 0x1417db150
 
-class hkClassMember
-{
-public:
-    enum Type
-    {
-        TYPE_VOID = 0,
-        TYPE_BOOL,
-        TYPE_CHAR
-    };
-
-    struct TypeProperties
-    {
-        char m_pad0[0x10];
-        short m_size;
-    };
-
-    static const TypeProperties& getClassMemberTypeProperties(Type type);
-};
 
 // hkString::memSet at 0x1416550a0, called with the source bytes and a length.
 void hkString_memCpy(void* p, const void* source, int numBytes);
@@ -3670,23 +3465,6 @@ void hkDataArrayNative::setAll(char const* v, int n)
 
 // @f4 0x1417db1b0
 namespace ns_hkDataArrayNative_setAll_uchar {
-struct hkClassMember
-{
-    enum Type
-    {
-        TYPE_VOID = 0,
-        TYPE_BOOL = 1,
-        TYPE_CHAR = 2,
-        TYPE_INT8 = 3,
-        TYPE_UINT8 = 4
-    };
-    struct TypeProperties
-    {
-        char pad[0x10];
-        short m_size;
-    };
-    static const TypeProperties& getClassMemberTypeProperties(Type type);
-};
 
 void hkString_memCpy(void* dst, const unsigned char* src, int n);
 
@@ -3967,26 +3745,8 @@ void hkDataArrayNative_setAll_float(Source* source, void* target, uint32_t scale
 
 // @f4 0x1417db410
 namespace ns_hkDataArrayNative_setAll_hkBool {
-struct hkClassMember
-{
-    enum Type
-    {
-        TYPE_VOID = 0,
-        TYPE_BOOL = 1,
-        TYPE_CHAR = 2,
-        TYPE_INT8 = 3,
-        TYPE_UINT8 = 4
-    };
-    struct TypeProperties
-    {
-        char pad[0x10];
-        short m_size;
-    };
-    static const TypeProperties& getClassMemberTypeProperties(Type type);
-};
 
 void hkString_memCpy(void* dst, const uint16_t* src, int32_t n);
-struct hkBool { char m_bool; };
 
 struct hkDataWorldNative;
 struct hkClass;
@@ -4202,22 +3962,7 @@ namespace hkTypeManager
 struct Type;
 }
 
-// The member kinds of the reflection classes.
-class hkClassMember
-{
-public:
-    enum Type
-    {
-        TYPE_VOID
-    };
-};
 
-// A 16-bit floating point value.
-class hkHalf
-{
-public:
-    short m_value; // 0x00
-};
 
 // The reflection helpers that write one element of a native array.
 class hkVariantDataUtil
@@ -4353,14 +4098,6 @@ namespace ns_hkDataArrayNative_setVec {
 class hkClass;
 class hkDataWorldNative;
 
-class hkClassMember
-{
-public:
-    enum Type
-    {
-        TYPE_VOID = 0
-    };
-};
 
 namespace hkTypeManager
 {
@@ -4373,13 +4110,6 @@ public:
     static void setReals(hkClassMember::Type type, int tupleSize, const float* src, void* dst, int numReals = -1);
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-
-    uint32_t m_memSizeAndRefCount;
-};
 
 class hkDataArrayImpl : public hkReferencedObject
 {

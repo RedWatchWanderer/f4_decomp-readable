@@ -4,6 +4,8 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <new>
+#include "NiBound.h"
+#include "NiAVObject.h"
 
 // @f4 0x142977b10
 namespace ns_BSGeometryListCullingProcess_dtor {
@@ -81,7 +83,6 @@ void BSGeometryListCullingProcess_dtor(Object* apThis)
 // @f4 0x142977c50
 namespace ns_BSGeometryListCullingProcess_AppendVirtual {
 class BSGeometry;
-struct NiBound;
 
 class NiBoundPtrArray {
 public:
@@ -423,7 +424,6 @@ namespace ns_BSGeometryListCullingProcess_ResetCollectedGeometryArray {
 // Original source file: BSMain/BSGeometryListCullingProcess.cpp
 // src: PC_PDB_2019 0x142978040
 
-class NiAVObject;
 
 extern "C" {
     bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* self, unsigned int count, unsigned int itemSize);

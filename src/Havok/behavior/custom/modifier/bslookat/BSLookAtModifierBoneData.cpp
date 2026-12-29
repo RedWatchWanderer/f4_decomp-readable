@@ -39,53 +39,9 @@ typedef unsigned char hkBool;
 extern const __m128 g_vectorfConstants_32_m128_f32_0;   // (0, 0, 0, 1)
 extern const __m128 g_vectorfConstants_3_m128_f32_0;   // (1, 1, 1, 1)
 
-struct __declspec(align(16)) hkVector4f
-{
-    __m128 m_quad;
-
-    hkVector4f() {}
-
-    hkVector4f(float x, float y, float z, float w)
-    {
-        m_quad = _mm_set_ps(w, z, y, x);
-    }
-
-    void set(float x, float y, float z, float w)
-    {
-        m_quad = _mm_set_ps(w, z, y, x);
-    }
-
-    void setZero()
-    {
-        m_quad = _mm_setzero_ps();
-    }
-
-    void setIdentityRotation()
-    {
-        m_quad = g_vectorfConstants_32_m128_f32_0;
-    }
-
-    void setOnes()
-    {
-        m_quad = g_vectorfConstants_3_m128_f32_0;
-    }
-};
 
 typedef hkVector4f hkQuaternionf;
 
-struct __declspec(align(16)) hkQsTransformf
-{
-    hkVector4f m_translation;
-    hkQuaternionf m_rotation;
-    hkVector4f m_scale;
-
-    void setIdentity()
-    {
-        m_translation.setZero();
-        m_rotation.setIdentityRotation();
-        m_scale.setOnes();
-    }
-};
 
 enum AXIS_COLOR
 {
@@ -255,25 +211,7 @@ namespace ns_BSLookAtModifierBoneData_Reset {
 // (0, 0, 0, 1)
 extern const __m128 g_vectorfConstants_32_m128_f32_0;
 
-class hkVector4f
-{
-public:
-    hkVector4f& operator=(const hkVector4f& other)
-    {
-        m_quad = other.m_quad;
-        return *this;
-    }
 
-    __m128 m_quad;
-};
-
-class hkQuaternionf
-{
-public:
-    void setIdentity() { m_vec.m_quad = g_vectorfConstants_32_m128_f32_0; }
-
-    hkVector4f m_vec;
-};
 
 struct BSLookAtModifierBoneData
 {

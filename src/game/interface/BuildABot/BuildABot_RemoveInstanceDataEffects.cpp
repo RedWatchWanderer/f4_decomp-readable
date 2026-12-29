@@ -4,6 +4,8 @@
 #include "TESForm.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
+#include "BSTArray.h"
+#include "NiAVObject.h"
 
 // src: PC_PDB_2019 0x1409ea9d0 (function name and parameter)
 // src: PDB 1.10.155 (namespace, class, struct, enumeration, member, method and parameter names and the layouts of
@@ -21,14 +23,12 @@ namespace BSContainer
 }
 
 class Actor;
-class BSTArrayHeapAllocator;
 class EnchantmentItem;
 class MagicItem;
 class ActiveEffect;
 class BGSMaterialSwap;
 class BGSBlockBashData;
 class BGSKeywordForm;
-class NiAVObject;
 template <class TFirst, class TSecond> struct BSTTuple;
 namespace BGSTypedFormValuePair
 {

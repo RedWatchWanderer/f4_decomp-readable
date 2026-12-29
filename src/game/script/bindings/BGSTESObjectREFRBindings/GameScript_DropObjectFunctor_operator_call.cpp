@@ -3,6 +3,8 @@
 #include "BSPointerHandle.h"
 #include "BSTArray.h"
 #include "TESObjectREFR.h"
+#include "TESForm.h"
+#include "shared/HandleManager.h"
 
 namespace BSScript {
 class ICachedErrorMessage {
@@ -42,7 +44,6 @@ public:
 };
 }
 class BSTSmallArrayHeapAllocatorCore;
-class TESForm;
 extern class TESForm *TESForm_GetFormByNumericID(unsigned int aiSearchID);
 extern void BSScript_IVirtualMachine_PostErrorToLogger_char_26(void *self, const char *aFunctorOrString, unsigned int aStackID, int aSeverity);
 extern void GameScript_LogFormError_TESForm(class TESForm const *apObj, char const *apError, void *apVM,
@@ -114,7 +115,6 @@ public:
     return *this;
   }
 };
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,

@@ -12,6 +12,8 @@
 #include "BSTArray.h"
 #include "OBJ_REFR.h"
 #include <new>
+#include "BSHandleRefObject.h"
+#include "IAnimationGraphManagerHolder.h"
 
 namespace BSStringPool
 {
@@ -46,9 +48,6 @@ public:
 
 class ExtraDataList;
 
-// src: PC_PDB_2019 vtable bases of TESObjectREFR
-class BSHandleRefObject : public NiRefObject {};
-class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }

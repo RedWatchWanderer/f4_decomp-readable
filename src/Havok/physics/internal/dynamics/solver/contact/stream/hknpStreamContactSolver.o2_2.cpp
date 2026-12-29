@@ -7,43 +7,19 @@
 #include "havok_base.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1416b2ae0
 namespace ns_hknpStreamContactJacobianUtil_getProjVelDiff {
-struct hknpBodyId {
-    unsigned int m_value;
-};
 
-struct hknpManifoldCollisionCache;
 
 struct hkPackedUnitVector3 {
     unsigned short m_values[3];
 };
 
-struct hknpMotionPropertiesId {
-    unsigned short m_value;
-};
 
 struct hknpSolverIdDiscriminant {};
 
-class hknpMotion { public:
-    hkVector4f m_centerOfMassAndMassFactor;
-    hkQuaternionf m_orientation;
-    hkHalf m_inverseInertia[4];
-    hknpBodyId m_firstAttachedBodyId;
-    hkHandle<unsigned int, 2147483647u, hknpSolverIdDiscriminant> m_solverId;
-    hkHalf m_linearVelocityCage[3];
-    hkHalf m_integrationFactor;
-    hknpMotionPropertiesId m_motionPropertiesId;
-    hkHalf m_maxLinearAccelerationDistancePerStep;
-    hkHalf m_maxRotationToPreventTunneling;
-    unsigned char m_cellIndex;
-    unsigned char m_spaceSplitterWeight;
-    hkVector4f m_linearVelocity;
-    hkVector4f m_angularVelocity;
-    hkVector4f m_previousStepLinearVelocity;
-    hkVector4f m_previousStepAngularVelocity;
-};
 
 struct hknpStreamContactJacobian {
     unsigned char m_type;

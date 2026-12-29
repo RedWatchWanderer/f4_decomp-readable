@@ -76,6 +76,25 @@
 #include "shared/Params.h"
 #include "shared/PathSource.h"
 #include "shared/PopStackObject.h"
+#include "NiPointer.h"
+#include "shared/CombatBehaviorContextBase.h"
+#include "shared/CombatBehaviorStaticBlackboardBase.h"
+#include "Actor.h"
+#include "TESForm.h"
+#include "shared/HandleManager.h"
+#include "BSFixedString.h"
+#include "shared/CombatBehaviorTree.h"
+#include "shared/InternedString.h"
+#include "shared/CombatCoveredPath.h"
+#include "shared/CombatSharedPathT.h"
+#include "shared/CombatPathRequestFlight.h"
+#include "shared/CombatPathingGoalPolicySearch.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/CombatPathingGoalPolicy.h"
+#include "shared/CombatPathingGoalPolicyFindAttackLocation.h"
+#include "shared/CombatPathingGoalPolicyCharge.h"
+#include "shared/CombatPathRequestGeneric.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1410f71a0
 namespace ns_CombatBehaviorCloseMovement_lambda_3763db3e_ctor {
@@ -368,32 +387,8 @@ class BGSLoadGameBuffer {
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 };
 
-class BGSSaveGameBuffer;
 
 
-// A counted reference.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-
-    NiPointer& operator=(T* object)
-    {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            m_pObject = object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public NiRefObject {
@@ -421,14 +416,7 @@ class CombatTrackTargetAimController : public CombatObject {
 class CombatTargetLocation : public CombatObject {
 };
 
-// src: PC_PDB_2019 (CombatBehaviorContextBase)
-class CombatBehaviorContextBase {
-};
 
-// The static blackboard data of a behavior context.  src: PC_PDB_2019 CombatBehaviorStaticBlackboardBase
-template <class Context, class Base>
-class CombatBehaviorStaticBlackboardBase : public Base {
-};
 
 // A blackboard of static members.  src: PC_PDB_2019 CombatStaticBlackboard
 template <class Base>
@@ -467,8 +455,6 @@ void CombatBehaviorContextCloseMovement::LoadGame(BGSLoadFormBuffer* apLoadGameB
 
 // @f4 0x1410f8180
 namespace ns_CombatBehaviorAdvance_Update {
-class Actor;
-class TESForm;
 class CombatTargetLocation : public NiRefObject {};
 template<class T> class NiPointer {
 public:
@@ -719,32 +705,8 @@ class BGSLoadGameBuffer {
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 };
 
-class BGSSaveGameBuffer;
 
 
-// A counted reference.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-
-    NiPointer& operator=(T* object)
-    {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            m_pObject = object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public NiRefObject {
@@ -914,7 +876,6 @@ namespace ns_CombatBehaviorFallback_Enter {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class HandleManager;
 
 namespace Private
 {
@@ -1144,9 +1105,7 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 };
 }
 
-class BSFixedString;
 class CombatDelegateBase;
-class CombatBehaviorTree;
 class CombatEventSource
 {
     Private::BSTHashMap<unsigned, Private::BSTSmallArray<CombatDelegateBase, 2>*> Map;  // +00
@@ -1234,13 +1193,6 @@ public:
     CombatController* pCombatController;
 };
 
-class CombatBehaviorStack
-{
-public:
-    char* pBuffer;  // name inferred
-    unsigned uiCapacity;  // name inferred from buffer growth
-    unsigned uiUsed;  // name inferred from stack allocation
-};
 
 class CombatBehaviorThread
 {
@@ -2257,10 +2209,6 @@ void* CombatBehaviorTree_AddValueNode_CombatBehaviorContextCloseMovement_bool(vo
 // @f4 0x1410fcd20
 namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextCloseMovement_bool {
 struct BehaviorNode;
-struct InternedString
-{
-    const char* text;
-};
 
 struct CombatBehaviorContextCloseMovement {};
 typedef bool (CombatBehaviorContextCloseMovement::*MovementPredicate)() const;
@@ -2283,7 +2231,6 @@ struct BehaviorValueNode
 };
 
 struct BehaviorBuilder;
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -3214,11 +3161,7 @@ Request* CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyRetreat_Co
 
 // @f4 0x1410fdd50
 namespace ns_CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyRetreat_CombatPathDestinationNone {
-class Actor;
 class CombatPath;
-class CombatPathDestinationNone;
-class CombatPathingGoalPolicyRetreat;
-class CombatPathingSearchPolicyStandard;
 
 template <typename T>
 class CombatFlagsT;
@@ -4388,10 +4331,6 @@ struct CombatPathingRequest
     const RequestVtable* vtable; // +0x00
 };
 
-struct CombatPathingGoalPolicy
-{
-    void* pSearch; // +0x00
-};
 
 struct CombatPathingGoalPolicyRetreat : CombatPathingGoalPolicy
 {
@@ -4666,12 +4605,6 @@ struct CombatPathingGoalPolicyRetreat {
     uint32_t field_14;
 };
 
-// src: PDB 1.10.155
-struct CombatPathingSearchPolicyStandard {
-    uint64_t field_0;
-    uint64_t field_8;
-    uint64_t field_10;
-};
 
 // src: PDB 1.10.155
 struct SPRequest {
@@ -4827,12 +4760,6 @@ public:
     char data[sizeof(Path) + 0x50];
 };
 
-// src: RTTI (CombatPathRequestFlight)
-class CombatPathRequestFlight {
-public:
-    void* request;
-    CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
-};
 
 // Search goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathSearchGoalData {
@@ -4840,11 +4767,6 @@ struct CombatPathSearchGoalData {
     char data[0x50];
 };
 
-// src: RTTI (CombatPathingGoalPolicySearch)
-class CombatPathingGoalPolicySearch {
-public:
-    CombatPathSearchGoalData search;
-};
 
 // src: RTTI (CombatPathRequestGeneric<Goal, Search>)
 template <class Goal, class Search>
@@ -4975,13 +4897,6 @@ public:
     char data[0x38];
 };
 
-// src: RTTI (CombatCoveredPath)
-class __declspec(novtable) CombatCoveredPath {
-public:
-    virtual ~CombatCoveredPath();
-    CombatCoveredPath(void* a, void* b) { CombatCoveredPath_ctor_Actor(this, a, b); }
-    char data[0x70];
-};
 
 // src: RTTI (CombatSharedPathT<Path>: a path plus shared data; the real constructor per Path)
 template <class Path>
@@ -4994,12 +4909,6 @@ public:
     char data[sizeof(Path) + 0x50];
 };
 
-// src: RTTI (CombatPathRequestFlight)
-class CombatPathRequestFlight {
-public:
-    void* request;
-    CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
-};
 
 // Search goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathSearchGoalData {
@@ -5007,11 +4916,6 @@ struct CombatPathSearchGoalData {
     char data[0x50];
 };
 
-// src: RTTI (CombatPathingGoalPolicySearch)
-class CombatPathingGoalPolicySearch {
-public:
-    CombatPathSearchGoalData search;
-};
 
 // src: RTTI (CombatPathRequestGeneric<Goal, Search>)
 template <class Goal, class Search>
@@ -5073,23 +4977,7 @@ public:
     char data[0x70];
 };
 
-// src: RTTI (CombatSharedPathT<Path>: a path plus shared data; the real constructor per Path)
-template <class Path>
-class __declspec(novtable) CombatSharedPathT {
-public:
-    virtual ~CombatSharedPathT();
-    CombatSharedPathT(void* a, void* b) { Construct(this, a, b); }
-    static void Construct(CombatSharedPathT<CombatPath>* path, void* a, void* b) { CombatSharedPathT_CombatPath_ctor_Actor(path, a, b); }
-    static void Construct(CombatSharedPathT<CombatCoveredPath>* path, void* a, void* b) { CombatSharedPathT_CombatCoveredPath_ctor_Actor(path, a, b); }
-    char data[sizeof(Path) + 0x50];
-};
 
-// src: RTTI (CombatPathRequestFlight)
-class CombatPathRequestFlight {
-public:
-    void* request;
-    CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
-};
 
 // Search goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathSearchGoalData {
@@ -5097,11 +4985,6 @@ struct CombatPathSearchGoalData {
     char data[0x50];
 };
 
-// src: RTTI (CombatPathingGoalPolicySearch)
-class CombatPathingGoalPolicySearch {
-public:
-    CombatPathSearchGoalData search;
-};
 
 // Attack-location goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathAttackGoalData {
@@ -5109,11 +4992,6 @@ struct CombatPathAttackGoalData {
     void* data[19];
 };
 
-// src: RTTI (CombatPathingGoalPolicyFindAttackLocation)
-class CombatPathingGoalPolicyFindAttackLocation {
-public:
-    CombatPathAttackGoalData attack;
-};
 
 // Follow goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathFollowGoalData {
@@ -5130,22 +5008,10 @@ public:
 // src: RTTI (goal policies whose request copy is not inlined)
 class CombatPathingGoalPolicyReturnToCombatArea;
 class CombatPathingGoalPolicyInvestigateLocation;
-class CombatPathingGoalPolicyCharge;
-class CombatPathingSearchPolicyCharge;
 class CombatPathingGoalPolicyDistract;
-class CombatPathingSearchPolicyDistract;
 class CombatPathingGoalPolicyFindTargetLocation;
 class CombatPathingGoalPolicyFlank;
-class CombatPathingSearchPolicyFlank;
 
-// src: RTTI (CombatPathRequestGeneric<Goal, Search>)
-template <class Goal, class Search>
-class CombatPathRequestGeneric {
-public:
-    CombatPathSmartPointer request;
-    Goal goal;
-    Search search;
-};
 
 // src: RTTI (CombatPathRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea, ...>: its copy constructor is a call)
 template <>
@@ -5270,23 +5136,7 @@ public:
     char data[0x70];
 };
 
-// src: RTTI (CombatSharedPathT<Path>: a path plus shared data; the real constructor per Path)
-template <class Path>
-class __declspec(novtable) CombatSharedPathT {
-public:
-    virtual ~CombatSharedPathT();
-    CombatSharedPathT(void* a, void* b) { Construct(this, a, b); }
-    static void Construct(CombatSharedPathT<CombatPath>* path, void* a, void* b) { CombatSharedPathT_CombatPath_ctor_Actor(path, a, b); }
-    static void Construct(CombatSharedPathT<CombatCoveredPath>* path, void* a, void* b) { CombatSharedPathT_CombatCoveredPath_ctor_Actor(path, a, b); }
-    char data[sizeof(Path) + 0x50];
-};
 
-// src: RTTI (CombatPathRequestFlight)
-class CombatPathRequestFlight {
-public:
-    void* request;
-    CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
-};
 
 // Search goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathSearchGoalData {
@@ -5294,11 +5144,6 @@ struct CombatPathSearchGoalData {
     char data[0x50];
 };
 
-// src: RTTI (CombatPathingGoalPolicySearch)
-class CombatPathingGoalPolicySearch {
-public:
-    CombatPathSearchGoalData search;
-};
 
 // src: RTTI (CombatPathRequestGeneric<Goal, Search>)
 template <class Goal, class Search>
@@ -5549,31 +5394,8 @@ public:
     char data[0x38];
 };
 
-// src: RTTI (CombatCoveredPath)
-class __declspec(novtable) CombatCoveredPath {
-public:
-    virtual ~CombatCoveredPath();
-    CombatCoveredPath(void* a, void* b) { CombatCoveredPath_ctor_Actor(this, a, b); }
-    char data[0x70];
-};
 
-// src: RTTI (CombatSharedPathT<Path>: a path plus shared data; the real constructor per Path)
-template <class Path>
-class __declspec(novtable) CombatSharedPathT {
-public:
-    virtual ~CombatSharedPathT();
-    CombatSharedPathT(void* a, void* b) { Construct(this, a, b); }
-    static void Construct(CombatSharedPathT<CombatPath>* path, void* a, void* b) { CombatSharedPathT_CombatPath_ctor_Actor(path, a, b); }
-    static void Construct(CombatSharedPathT<CombatCoveredPath>* path, void* a, void* b) { CombatSharedPathT_CombatCoveredPath_ctor_Actor(path, a, b); }
-    char data[sizeof(Path) + 0x50];
-};
 
-// src: RTTI (CombatPathRequestFlight)
-class CombatPathRequestFlight {
-public:
-    void* request;
-    CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
-};
 
 // Search goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathSearchGoalData {
@@ -5581,11 +5403,6 @@ struct CombatPathSearchGoalData {
     char data[0x50];
 };
 
-// src: RTTI (CombatPathingGoalPolicySearch)
-class CombatPathingGoalPolicySearch {
-public:
-    CombatPathSearchGoalData search;
-};
 
 // src: RTTI (CombatPathRequestGeneric<Goal, Search>)
 template <class Goal, class Search>
@@ -7053,11 +6870,6 @@ struct BSScrapArray : BSScrapArrayAllocator, BSTArrayBase {
 
 struct BSNavmesh;
 
-// src: PDB 1.10.155
-struct BSFastNavmeshTriHandle {
-    BSNavmesh* pNavMesh;
-    uint16_t usTriangle;
-};
 
 // src: PDB 1.10.155
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
@@ -7918,9 +7730,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextCloseMovement>::En
 
 // @f4 0x1411020f0
 namespace ns_CombatBehaviorTreeCreateContextNode_Exit_CombatBehaviorContextCloseMovement {
-class CombatBehaviorContextBase;
 class CombatBehaviorTreeNode;
-template <class T, class Base> class CombatBehaviorStaticBlackboardBase;
 
 class CombatBehaviorContextCloseMovement
 {
@@ -7936,12 +7746,6 @@ public:
     uint32_t uiSize;            // 0x18
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 template <class A, class B>
 struct BSTTuple
@@ -9414,18 +9218,6 @@ void CombatPathingRequestGeneric_GetType_CombatPathingGoalPolicyRetreat(void)
 // @f4 0x141103f50
 namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorContextCloseMovement_bool {
 struct CombatBehaviorTreeNode;
-struct BehaviorFrame {
-    const CombatBehaviorTreeNode* node;
-    unsigned int offset;
-};
-struct BehaviorFrames {
-    unsigned int capacity;
-    union { BehaviorFrame* heap; BehaviorFrame local[16]; } storage;
-    unsigned int size;
-    const BehaviorFrame* data() const {
-        return (capacity & 0x80000000) ? storage.local : storage.heap;
-    }
-};
 class CombatBehaviorThread {
 public:
     struct ObjectPtr {
@@ -9546,12 +9338,6 @@ class BGSLoadFormBuffer;
 class CombatBehaviorCircleDistant;
 class CombatBehaviorThread;
 
-class CombatBehaviorStack {
-public:
-    void* pBuffer;
-    unsigned char pad8[4];
-    unsigned int uiSize;
-};
 
 class CombatBehaviorThread {
 public:
@@ -9748,15 +9534,7 @@ public:
     uint32_t m_handle;
 };
 
-// src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
 
-class Actor;
 
 class BGSLoadGameBuffer
 {
@@ -10024,15 +9802,7 @@ public:
     uint32_t m_handle;
 };
 
-// src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
 
-class Actor;
 
 class BGSLoadGameBuffer
 {
@@ -10287,15 +10057,7 @@ public:
     uint32_t m_handle;
 };
 
-// src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
 
-class Actor;
 
 class BGSLoadGameBuffer
 {
@@ -12120,10 +11882,6 @@ namespace ns_CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyRetr
 // src: PDB 1.10.155
 
 class CombatNavmeshSearch;
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3& operator=(const NiPoint3& o) { x = o.x; y = o.y; z = o.z; return *this; }
-};
 struct GoalPol {
     uint64_t f00;
     NiPoint3 pos;

@@ -1,4 +1,6 @@
 #include "f4_common.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 struct DumpFunctor;
 
@@ -74,9 +76,7 @@ public:
     }
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 template <class T> struct BSTScatterTableDefaultHashPolicy {};
-template <class T> struct BSTScatterTableHeapAllocator {};
 
 struct DumpFunctor {
     unsigned __int64 value;

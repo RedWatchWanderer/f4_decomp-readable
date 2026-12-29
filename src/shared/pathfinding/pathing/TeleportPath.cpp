@@ -11,6 +11,7 @@
 #include <cstdint>
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x14077ff40
 namespace ns_TeleportPath_ctor {
@@ -373,7 +374,6 @@ bool BSTArray<ParentSpaceNode, BSTArrayHeapAllocator>::CopyTo<ParentSpaceNode, B
 
 // @f4 0x140780690
 namespace ns_BSTArray_CopyTo_TeleportLink {
-class TESObjectREFR;
 
 // The game's NiPoint3 has its own copy assignment; the shared header leaves it out, so it is written here.
 inline void AssignPoint(NiPoint3& arDest, const NiPoint3& arSource)

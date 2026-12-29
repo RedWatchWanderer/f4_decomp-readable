@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BSTArray.h"
+#include "shared/BSPathingStreamRead.h"
 
 // @f4 0x142519600
 namespace ns_BSPathingAvoidNode_Write {
@@ -43,15 +44,6 @@ namespace ns_BSPathingAvoidNode_Read {
 // src: PC_PDB_2019 0x1425196a0
 // BSPathingAvoidNode::Read: reads the node's two points, radius, cost and type from a pathing stream.
 
-class BSPathingStreamRead
-{
-public:
-    virtual ~BSPathingStreamRead();
-    virtual void ReadFloat(float& arValue);
-    virtual void v02();
-    virtual void v03();
-    virtual void ReadUInt32(unsigned int& arValue);
-};
 
 inline void ReadPoint(BSPathingStreamRead& arStream, NiPoint3& arPoint)
 {

@@ -3,6 +3,7 @@
 #include "hknpSolverInfo.h"
 #include "hkPlanarPrelude.h"
 #include <type_traits>
+#include "hknpCollisionTypes.h"
 
 // @f4 0x14177fbf0
 namespace ns_hknpManifoldEventCreator_manifoldCreatedCallback {
@@ -10,13 +11,6 @@ typedef unsigned char hkUint8;
 typedef unsigned short hkUint16;
 typedef unsigned int hkUint32;
 
-struct hknpBodyId
-{
-    hknpBodyId() {}
-    hknpBodyId(const hknpBodyId& other) : m_serialAndIndex(other.m_serialAndIndex) {}
-    void operator=(const hknpBodyId& other) { m_serialAndIndex = other.m_serialAndIndex; }
-    hkUint32 m_serialAndIndex;
-};
 
 struct hkCommand
 {
@@ -40,11 +34,6 @@ struct hkSecondaryCommandDispatcher
     virtual void exec(const hkCommand& command);
 };
 
-struct hknpBody
-{
-    char pad0[0x60];
-    hknpBodyId m_id;
-};
 
 struct hknpManifoldCollisionCache
 {
@@ -52,12 +41,6 @@ struct hknpManifoldCollisionCache
     hkUint8 m_bodyAndMaterialFlags;
 };
 
-struct hknpCdBody
-{
-    const hknpBody* m_body;
-    char pad8[0x20];
-    hkUint32 m_shapeKey;
-};
 
 class hknpSimulationThreadContext
 {
@@ -68,7 +51,6 @@ public:
     void execCommand(const hkCommand& command) const { m_commandDispatcher->exec(command); }
 };
 
-class hknpModifierSharedData;
 
 struct hknpEvent : public hkCommand
 {
@@ -142,13 +124,6 @@ void hknpManifoldEventCreator::manifoldCreatedCallback(const hknpSimulationThrea
 
 // @f4 0x14177fc70
 namespace ns_hknpManifoldEventCreator_manifoldProcessCallback {
-struct hknpBodyId
-{
-    hknpBodyId() {}
-    hknpBodyId(const hknpBodyId& other) : m_serialAndIndex(other.m_serialAndIndex) {}
-    void operator=(const hknpBodyId& other) { m_serialAndIndex = other.m_serialAndIndex; }
-    hkUint32 m_serialAndIndex;
-};
 
 struct hkCommand
 {
@@ -172,11 +147,6 @@ struct hkSecondaryCommandDispatcher
     virtual void exec(const hkCommand& command);
 };
 
-struct hknpBody
-{
-    char pad0[0x60];
-    hknpBodyId m_id;
-};
 
 struct hknpManifoldCollisionCache
 {
@@ -184,12 +154,6 @@ struct hknpManifoldCollisionCache
     hkUint8 m_bodyAndMaterialFlags;
 };
 
-struct hknpCdBody
-{
-    const hknpBody* m_body;
-    char pad8[0x20];
-    hkUint32 m_shapeKey;
-};
 
 class hknpSimulationThreadContext
 {
@@ -200,7 +164,6 @@ public:
     void execCommand(const hkCommand& command) const { m_commandDispatcher->exec(command); }
 };
 
-class hknpModifierSharedData;
 
 struct hknpEvent : public hkCommand
 {
@@ -218,16 +181,6 @@ struct hknpBinaryBodyEvent : public hknpEvent
     hknpBodyId m_bodyIds[2];
 };
 
-struct hknpManifoldBase
-{
-    int m_numPoints;
-    float m_minimumDistance;
-    hkVector4f m_normal;
-    hkVector4f m_gskPosition;
-    void* m_shapeA;
-    void* m_shapeB;
-    hkVector4f m_positions[4];
-};
 
 struct hknpManifold : public hknpManifoldBase
 {
@@ -252,17 +205,6 @@ struct hknpManifoldStatusEvent : public hknpBinaryBodyEvent
     char pad28[8];
 };
 
-class hknpModifier
-{
-public:
-    struct ManifoldCreatedCallbackInput
-    {
-        hknpManifoldCollisionCache* m_collisionCache;
-        hknpManifoldCollisionCache* m_collisionCacheInMainMemory;
-        void* m_manifold;
-    };
-    virtual ~hknpModifier() {}
-};
 
 struct hknpManifoldProcessedEvent : public hknpBinaryBodyEvent
 {
@@ -313,13 +255,6 @@ typedef unsigned char hkUint8;
 typedef unsigned short hkUint16;
 typedef unsigned int hkUint32;
 
-struct hknpBodyId
-{
-    hknpBodyId() {}
-    hknpBodyId(const hknpBodyId& other) : m_serialAndIndex(other.m_serialAndIndex) {}
-    void operator=(const hknpBodyId& other) { m_serialAndIndex = other.m_serialAndIndex; }
-    hkUint32 m_serialAndIndex;
-};
 
 struct hkCommand
 {
@@ -343,11 +278,6 @@ struct hkSecondaryCommandDispatcher
     virtual void exec(const hkCommand& command);
 };
 
-struct hknpBody
-{
-    char pad0[0x60];
-    hknpBodyId m_id;
-};
 
 struct hknpManifoldCollisionCache
 {
@@ -355,12 +285,6 @@ struct hknpManifoldCollisionCache
     hkUint8 m_bodyAndMaterialFlags;
 };
 
-struct hknpCdBodyBase
-{
-    const hknpBody* m_body;
-    char pad8[0x20];
-    hkUint32 m_shapeKey;
-};
 
 class hknpSimulationThreadContext
 {
@@ -371,12 +295,7 @@ public:
     void execCommand(const hkCommand& command) const { m_commandDispatcher->exec(command); }
 };
 
-class hknpModifierSharedData;
 
-struct hknpCollisionCacheDestructReason
-{
-    enum Enum { UNKNOWN };
-};
 
 struct hknpEvent : public hkCommand
 {
@@ -409,17 +328,6 @@ struct hknpManifoldStatusEvent : public hknpBinaryBodyEvent
     char pad28[8];
 };
 
-class hknpModifier
-{
-public:
-    struct ManifoldCreatedCallbackInput
-    {
-        hknpManifoldCollisionCache* m_collisionCache;
-        hknpManifoldCollisionCache* m_collisionCacheInMainMemory;
-        void* m_manifold;
-    };
-    virtual ~hknpModifier() {}
-};
 
 class hknpManifoldEventCreator : public hknpModifier
 {
@@ -451,8 +359,6 @@ void hknpManifoldEventCreator::manifoldDestroyedCallback(const hknpSimulationThr
 // @f4 0x14177fe00
 namespace ns_hknpManifoldEventCreator_postContactJacobianReused {
 class hknpWorld;
-class hknpBodyQuality;
-class hknpModifierManager;
 class hknpShapeTagCodec;
 class hknpDeactivationThreadData;
 class hknpSolverStepInfo;
@@ -460,11 +366,6 @@ class hknpDeactivationStepInfo;
 class hknpSpaceSplitterData;
 class hkThreadLocalBlockStreamAllocator;
 class hknpCsContactJacInjector;
-class hknpTriangleShape;
-class hknpShape;
-class hknpMotion;
-struct hknpMaterial;
-struct hknpMotionProperties;
 struct hknpIdxRange;
 struct hknpStreamContactJacobian;
 template <class T> class hknpGrid;
@@ -523,32 +424,9 @@ public:
 
 // src: Reasoned body prefix and body ID from the manifold event payload.
 struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyId : hkHandle<uint32_t, 0x7fffffff, hknpBodyIdBaseDiscriminant> {};
 
-class hknpBody {
-public:
-    hkTransformf m_transform;
-    std::aligned_storage<16, 16>::type m_aabb;
-    const hknpShape* m_shape;
-    uint32_t m_flags;
-    uint32_t m_motionId;
-    hknpBodyId m_id;
-};
 
-// src: PC_PDB_2019 0x14177fe00
-struct hknpCdBodyBase {
-    const hknpBody* m_body;
-    const hknpBodyQuality* m_quality;
-    const hknpMotion* m_motion;
-    const hknpShape* m_rootShape;
-    const hknpMaterial* m_material;
-    uint32_t m_shapeKey;
-};
 
-// src: PC_PDB_2019 0x14177fe00
-struct hknpGskCollisionCache {
-    std::aligned_storage<32, 16>::type m_gskData;
-};
 
 struct hknpManifoldCollisionCache : hknpGskCollisionCache {
     enum CollisionFlag { ENABLE_MANIFOLD_PROCESSED_EVENTS = 0x40 };

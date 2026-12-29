@@ -12,13 +12,13 @@
 #include "Workshop_PlacementItemData.h"
 #include "Workshop_WorkshopMenuNode.h"
 #include <intrin.h>
+#include "Actor.h"
+#include "shared/BGSNavmeshableObject.h"
 
-class Actor;
 class ActorValueInfo;
 class BGSKeyword;
 class BGSLocation;
 class BGSLocationRefType;
-class BGSNavmeshableObject;
 class BGSSoundDescriptorForm;
 class DynamicNavmesh;
 class NavMeshObstacleManager;

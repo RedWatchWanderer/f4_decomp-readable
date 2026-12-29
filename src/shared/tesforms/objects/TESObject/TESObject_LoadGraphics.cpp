@@ -2,6 +2,8 @@
 #include "NiTransform.h"
 #include "NiRefObject.h"
 #include "TESObjectREFR.h"
+#include "NiPointer.h"
+#include "NiObject.h"
 
 struct BSMaterialObject
 {
@@ -14,7 +16,6 @@ struct MaterialHolder
     BSMaterialObject material;
 };
 class TESWaterForm;
-template <class T> class NiPointer;
 
 extern __declspec(thread) uint32_t etMemContextS;
 extern bool bLoadMarkers_uValue_str;
@@ -57,7 +58,6 @@ struct bhkLimitedHingeConstraint;
 class bhkNPCollisionObject;
 struct bhkNiCollisionObject;
 struct bhkRigidBody;
-class NiObject;
 class NiAlphaProperty;
 class NiUpdateData;
 class PerformOpFunc;

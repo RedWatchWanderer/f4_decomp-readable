@@ -1,5 +1,6 @@
 // Functions of shared/extradata/ExtraDataObjects in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1400ba180
 namespace ns_ExtraLinkedRef_InitItem {
@@ -67,7 +68,6 @@ RemoveLinkedReference* RemoveLinkedReference::ExtraDataObjects_lambda_72dbd5e1_c
 // @f4 0x1400c96f0
 namespace ns_ExtraDataObjects_lambda_72dbd5e1_operator_call {
 class TESFile;
-class TESObjectREFR;
 
 class TESForm
 {

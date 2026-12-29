@@ -26,6 +26,11 @@
 #include "shared/ScatterTableEntry.h"
 #include "shared/TESCondition.h"
 #include "shared/TableEntry.h"
+#include "shared/ScrapBuffer.h"
+#include "shared/TESModel.h"
+#include "shared/BGSLocalizedStringDL.h"
+#include "shared/BSTArrayIterator.h"
+#include "ENUM_FORM_ID.h"
 
 // @f4 0x1402e74c0
 namespace ns_BGSConstructibleObject_lambda_3763db3e_ctor {
@@ -283,17 +288,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
 	return MemoryManager_Instance_cbuffer;
 }
 
-// Base classes: their destructors are called by address.  src: RTTI (class names)
-class __declspec(novtable) TESForm
-{
-public:
-	~TESForm() { TESForm_dtor(); }
-	void TESForm_dtor() throw();
-
-	virtual void Unk00();
-
-	uint8_t unk08[0x18];
-};
 
 class __declspec(novtable) BGSPickupPutdownSounds
 {
@@ -515,13 +509,6 @@ public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
 
-struct ScrapBuffer
-{
-    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, uint32_t alignment);       // constructor: allocates the buffer
-    void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
-
-    char* m_data;
-};
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
@@ -622,14 +609,6 @@ public:
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);                           // looks a form up by its form ID
 
-class TESModel
-{
-public:
-    virtual ~TESModel();
-    void TESModel_LoadModelChunk(TESFile* file);                            // loads MODL/MODT
-
-    uint8_t pad08[0x30 - 0x08];
-};
 
 class TESTexture
 {
@@ -844,7 +823,6 @@ public:
   bool empty() const { return uiSize == 0; }
   TESForm **end() { return empty() ? 0 : pFormsData + uiSize; }
 };
-class TESCondition;
 class BGSConstructibleObject;
 extern void BGSTypedFormValuePair_InitItem(void *arpPairs, TESForm *apOwner);
 extern void TESCondition_InitItem(TESCondition *self, TESForm *apOwner);
@@ -1538,10 +1516,6 @@ public:
     BGSSoundDescriptorForm* pPutdownSound;
 };
 
-class BGSLocalizedStringDL {
-public:
-    uint32_t uiID;
-};
 
 class TESDescription : public BaseFormComponent {
 public:
@@ -1557,16 +1531,6 @@ public:
     unsigned int uiSize;
 };
 
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* apCur = 0) : pCur(apCur) {}
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCur != arOther.pCur; }
-    BSTArrayIterator& operator++() { ++pCur; return *this; }
-    T& operator*() const { return *pCur; }
-
-    T* pCur;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -2230,7 +2194,6 @@ void Collection::BGSInventoryList_ForEach_ComponentFinder(void* argument)
 
 // @f4 0x1402e9220
 namespace ns_TESDataHandler_ForEachFormOfType_RecipeFinder {
-enum ENUM_FORM_ID {};
 namespace BSContainer {enum ForEachResult {Stop,Continue};}
 class TESForm {public:unsigned char FormType()const{return *reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this)+26);}};
 class BGSListForm:public TESForm {public:int GetItemIndex(const TESForm*)const;};
@@ -2324,7 +2287,6 @@ void BGSTypedFormValuePair_ForEachPair_lambda_8bb27b98(void* self, Arr* arr) {
 
 // @f4 0x1402e93a0
 namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_b5ffa131 {
-class TESForm;
 class BGSInventoryList;
 struct ItemTupleArray;
 unsigned int GetWorkshopComponentCount(bool,unsigned int);

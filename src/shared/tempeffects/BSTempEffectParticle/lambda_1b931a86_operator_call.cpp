@@ -6,6 +6,7 @@
 #include "NiPoint4.h"
 #include "NiMatrix3.h"
 #include "NiTransform.h"
+#include "NiExtraData.h"
 
 namespace BSContainer
 {
@@ -18,7 +19,6 @@ namespace BSContainer
 
 class NiNode;
 class NiTimeController;
-class NiExtraData;
 
 // Scene graph object: only the members this code reads.
 class NiAVObject : public NiRefObject

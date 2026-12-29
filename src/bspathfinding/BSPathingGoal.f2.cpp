@@ -7,16 +7,6 @@
 
 // @f4 0x142503660
 namespace ns_BSPathingGoal_GetZAngle {
-// src: RTTI
-class NiPoint3
-{
-public:
-    float GetZAngleFromVector() const; // heading of the vector
-
-    float x;
-    float y;
-    float z;
-};
 
 struct Target
 {

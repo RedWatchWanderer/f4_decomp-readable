@@ -21,6 +21,9 @@
 #include "shared/ScriptArrayCallbackFunction.h"
 #include "shared/StringHandle.h"
 #include "shared/ThreadScrapAllocatorCopy.h"
+#include "shared/StreamBuffer.h"
+#include "shared/BSBitReader.h"
+#include "shared/BSTSmallArrayHeapAllocatorCore.h"
 
 // @f4 0x14276e230
 namespace ns_BSScript_Internal_CodeTasklet_ctor {
@@ -98,11 +101,6 @@ namespace ns_BSScript_Internal_CodeTasklet_SaveTasklet {
 // Writes the object's byte field (+0x28) to a stream: straight into the stream's buffer when it is buffered,
 // otherwise through the stream's virtual write. Returns true on success. Real name unknown.
 
-struct StreamBuffer
-{
-    char unk00[0x10];
-    uint8_t* cursor;   // 10
-};
 
 class Stream;
 int BSStorage_PrepareStreamBuffer(Stream* stream, size_t size);   // makes room for size bytes; 0 on success
@@ -160,10 +158,6 @@ namespace BSStorageDefs
     enum ErrorCode { kSuccess = 0 };
     enum SeekMode { kBegin, kCurrent, kEnd };
 }
-struct BSIntrusiveRefCounted
-{
-    mutable unsigned int refCount;
-};
 
 class BSStorage : public BSIntrusiveRefCounted
 {
@@ -249,10 +243,6 @@ struct AllocationContextScope
     }
 };
 
-struct FixedString
-{
-    const char* text;
-};
 
 // A script value: a type word and one payload word.
 struct ScriptVariable
@@ -934,12 +924,6 @@ public:
     const char* m_pData;
 };
 
-class BSBitReader
-{
-public:
-    unsigned __int64* pPtr;
-    unsigned __int64 uiBitOffset;
-};
 
 struct BSTSmartPointerIntrusiveRefCount
 {
@@ -1284,12 +1268,6 @@ public:
     const char* m_pData;
 };
 
-class BSBitReader
-{
-public:
-    unsigned __int64* pPtr;
-    unsigned __int64 uiBitOffset;
-};
 
 struct BSTSmartPointerIntrusiveRefCount
 {
@@ -1802,7 +1780,6 @@ bool BSScript_Internal_CodeTasklet_SetVariable_BSScriptInternalCodeTasklet_2(BSS
 
 // @f4 0x142778d10
 namespace ns_BSScript_Internal_CodeTasklet_ConvertArgument {
-struct FixedString { const char* text; };
 struct Argument { int kind; unsigned payload; };
 struct TypeInfo {
     union { uintptr_t raw; unsigned type; };
@@ -3672,10 +3649,6 @@ void* BSScriptInternalCodeTasklet_lambda_c78f3e46_ctor(void* apArg1, void* apArg
 namespace ns_BSScriptInternalCodeTasklet_lambda_c78f3e46_operator_call {
 struct LocalizationService;
 
-struct FixedString
-{
-    const void* entry;
-};
 
 struct ScriptMessageOwner
 {
@@ -4082,10 +4055,6 @@ void BSScript_ErrorLogger_PostError_lambda_0036e789(void* logger, void* lambda, 
 // @f4 0x14277da30
 namespace ns_BSScript_ErrorLogger_PostError_lambda_03f40d5b {
 struct ScriptLog;
-struct FixedString
-{
-    const char* text;
-};
 
 struct CachedErrorMessage
 {
@@ -4234,10 +4203,6 @@ void BSScript_ErrorLogger_PostError_lambda_135c095b(void* logger, void* lambda, 
 // @f4 0x14277dcb0
 namespace ns_BSScript_ErrorLogger_PostError_lambda_1f3d803f {
 struct ScriptLog;
-struct FixedString
-{
-    const char* text;
-};
 
 struct CachedErrorMessage
 {
@@ -4814,10 +4779,6 @@ void BSScript_ErrorLogger_PostError_lambda_6cc2429a(void* logger, void* lambda, 
 // @f4 0x14277e630
 namespace ns_BSScript_ErrorLogger_PostError_lambda_713d9943 {
 struct ScriptLog;
-struct FixedString
-{
-    const char* text;
-};
 
 struct CachedErrorMessage
 {
@@ -4879,10 +4840,6 @@ void BSScript_ErrorLogger_PostError_lambda_71627b81(void* logger, void* lambda, 
 // @f4 0x14277e730
 namespace ns_BSScript_ErrorLogger_PostError_lambda_732bf4c6 {
 struct ScriptLog;
-struct FixedString
-{
-    const char* text;
-};
 
 struct CachedErrorMessage
 {
@@ -5294,10 +5251,6 @@ void BSScript_ErrorLogger_PostError_lambda_ab282576(void* logger, void* lambda, 
 // @f4 0x14277ee30
 namespace ns_BSScript_ErrorLogger_PostError_lambda_b223b0b0 {
 struct ScriptLog;
-struct FixedString
-{
-    const char* text;
-};
 
 struct CachedErrorMessage
 {
@@ -7143,10 +7096,6 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e6f311dd_ctor {
 struct ErrorContext;
 struct CachedErrorMessage;
 
-struct FixedString
-{
-    const char* text;
-};
 
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_e6f311dd_vftable[];
 
@@ -11071,13 +11020,8 @@ CachedErrorMessageImpl_9685fa74* CachedErrorMessageImpl_9685fa74::ScalarDeleting
 
 // @f4 0x1427835d0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_99f4dfdd {
-struct MemoryManager;
 struct StringEntry;
 
-struct FixedString
-{
-    StringEntry* entry;
-};
 
 struct CachedErrorMessage
 {
@@ -11218,12 +11162,7 @@ CachedErrorMessageImpl_aa90b4a2* CachedErrorMessageImpl_aa90b4a2::ScalarDeleting
 
 // @f4 0x142783720
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_ab282576 {
-struct MemoryManager;
 struct ManagedObject;
-struct FixedString
-{
-    const char* text;
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -13012,15 +12951,6 @@ namespace ns_BSScript_Array_ClearElements {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
-// src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore)
-class BSTSmallArrayHeapAllocatorCore
-{
-public:
-    void Deallocate();
-
-    unsigned int uiCapacity : 31;    // 00
-    unsigned int bLocal : 1;
-};
 
 // src: PC_PDB_2019 (BSTSmallArrayHeapAllocator<N>)
 template <unsigned int N>

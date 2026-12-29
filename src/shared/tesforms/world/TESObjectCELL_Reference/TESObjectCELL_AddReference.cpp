@@ -6,6 +6,10 @@
 #include "BSTArray.h"
 #include "BSTSingletonImplicit.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSExtraData.h"
+#include "NiPoint3.h"
+#include "shared/BSTSetKeyValuePolicy.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 template<class T0, class T1> class BSPointerHandle : public T1 {
 public:
     BSPointerHandle() {}
@@ -18,10 +22,8 @@ public:
 #include <intrin.h>
 inline void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 
-struct BSExtraData;
 class BSCullingProcess;
 class NiNode;
-class NiPoint3;
 class TESObjectREFR;
 class TESObjectCELL;
 class TESWorldSpace;
@@ -51,7 +53,6 @@ struct ExtraDataList {
     void SetPersistentCell(TESObjectCELL* apCell);
 };
 
-struct BSTSetKeyValuePolicy {};
 
 template <class T>
 struct BSTScatterTableDefaultHashPolicy {
@@ -68,8 +69,6 @@ struct BSTScatterTableEntry {
     BSTScatterTableEntry* pNext;
 };
 
-template <class T>
-struct BSTScatterTableHeapAllocator {};
 
 template <class K, class T, class Policy, class HashPolicy, class Allocator, int MinSize>
 struct BSTScatterTableTraits {

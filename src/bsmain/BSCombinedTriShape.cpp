@@ -23,6 +23,8 @@
 #include "shared/OwnedRef.h"
 #include "shared/PoolState.h"
 #include "shared/RefCountedBlock.h"
+#include "BSTArray_inst.h"
+#include "NiPointer.h"
 
 // @f4 0x141cff910
 namespace ns_BSCombinedTriShape_TextureArrayDescription_Initialize {
@@ -122,31 +124,8 @@ static __forceinline void MemoryManagerFree(void* apMem, bool abAligned) throw()
     reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Deallocate(apMem, abAligned);
 }
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(const NiPointer& rhs) throw()
-    {
-        T* pOld = m_pObject;
-        T* pNew = rhs.m_pObject;
-        if (pOld != pNew) {
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* m_pObject;
-};
 
 class BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefManager>
@@ -481,24 +460,6 @@ public:
 };
 
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* pNew)
-    {
-        T* pOld = m_pObject;
-        if (pOld != pNew) {
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* m_pObject;
-};
 
 namespace BSGraphics
 {

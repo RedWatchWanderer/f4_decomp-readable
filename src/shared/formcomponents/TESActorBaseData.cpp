@@ -23,6 +23,12 @@
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableEntry.h"
 #include "shared/TableEntry.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/Form.h"
+#include "shared/FACTION_RANK.h"
+#include "MemoryManager.h"
+#include "shared/NiTMapItem.h"
+#include "Setting.h"
 
 // @f4 0x140147d40
 namespace ns_TESActorBaseData_lambda_3917b636_operator_call {
@@ -144,18 +150,6 @@ public:
     };
 };
 
-template<class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* p) : m_p(p) {}
-    T& operator*() { return *m_p; }
-    const T& operator*() const { return *m_p; }
-    BSTArrayIterator& operator++() { ++m_p; return *this; }
-    bool operator!=(const BSTArrayIterator& other) const { return m_p != other.m_p; }
-private:
-    T* m_p;
-};
 
 template<> class BSTArray<FACTION_RANK, BSTArrayHeapAllocator> : public BSTArrayHeapAllocator, public BSTArrayBase
 {
@@ -841,13 +835,6 @@ enum ENUM_FORM_ID
     LVLN_ID = 0x2E
 };
 
-// src: RTTI; member from PDB 1.10.155
-class TESForm
-{
-public:
-    uint8_t unknown000[0x1A];
-    uint8_t cFormType;   // 1A
-};
 
 // src: PDB 1.10.155 (member)
 struct ACTOR_BASE_DATA
@@ -1211,15 +1198,6 @@ bool TESActorBaseData_IsActorBaseInTemplateHierarchy(Node* self, Container* cont
 
 // @f4 0x140149690
 namespace ns_TESActorBaseData_GetLeveledTemplateForFlagInHierarchy {
-struct Form
-{
-    void* vtable;
-    void* sourceFiles;
-    uint32_t flags;
-    uint32_t formId;
-    uint16_t runtimeFlags;
-    uint8_t formType;
-};
 
 struct TemplatedForm : Form
 {
@@ -1540,17 +1518,6 @@ void SetFormComponentWord6(void *component, uint16_t value) {
 
 // @f4 0x140149910
 namespace ns_TESActorBaseData_GetFactionReaction {
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* apEntry) throw() : pEntry(apEntry) {}
-
-    T& operator*() const throw() { return *pEntry; }
-    BSTArrayIterator& operator++() throw() { ++pEntry; return *this; }
-    bool operator!=(const BSTArrayIterator& arRhs) const throw() { return pEntry != arRhs.pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -1852,7 +1819,6 @@ void TESActorBaseData_RemoveChangeFlags(Rec* self, uint32_t mask)
 
 // @f4 0x140149cf0
 namespace ns_TESActorBaseData_SaveGame {
-class TESForm;
 class TESFaction;
 
 class BGSSaveGameBuffer {
@@ -2158,10 +2124,6 @@ void TESActorBaseData_ClearFactions(GuardObject* self)
 namespace ns_TESActorBaseData_CopyFactions {
 extern __declspec(thread) int32_t etMemContextS;
 
-struct FACTION_RANK {
-    uint32_t faction;
-    uint8_t rank;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -2191,7 +2153,6 @@ struct ACTOR_BASE_DATA {
 
 class TESLevItem;
 class BGSVoiceType;
-class TESForm;
 class TESGlobal;
 
 class TESActorBaseData : public BaseFormComponent {
@@ -2239,7 +2200,6 @@ void TESActorBaseData::CopyFactions(TESActorBaseData const& arCopyFrom) {
 
 // @f4 0x14014a320
 namespace ns_TESActorBaseData_lambda_8357fd8f_operator_call {
-struct TESForm;
 struct FormMap;
 
 struct FormEntry
@@ -3928,8 +3888,6 @@ void DFALL_NiTMapItem_TESForm_bool_Deallocate(void*, void* block)
 
 // @f4 0x14014bc50
 namespace ns_NiTMap_TESForm_bool_DeleteItem {
-class TESForm;
-class MemoryManager;
 
 template<class Key, class Value>
 struct NiTMapItem {
@@ -3964,12 +3922,6 @@ void NiTMap<TESForm*, bool>::DeleteItem(NiTMapItem<TESForm*, bool>* item)
 // @f4 0x14014bcb0
 namespace ns_BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_DestructItems {
 class ScrapHeap;
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* heap;
-    void* data;
-    unsigned capacity;
-};
 
 extern void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator*) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase*) throw();
@@ -3989,7 +3941,6 @@ private:
 };
 
 class TESBoundObject;
-class TESForm;
 class TESGlobal;
 class BGSKeyword;
 class ContainerItemExtra;
@@ -4267,14 +4218,6 @@ uint32_t BSTScatterTableDefaultHashPolicy_TESLevCharacter_Hash(Context* context,
 
 // @f4 0x14014c030
 namespace ns_BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_InitialReserve {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -4347,7 +4290,6 @@ extern "C" void BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_MoveItems(Ar
 
 // @f4 0x14014c100
 namespace ns_NiTMap_TESForm_bool_NewItem {
-class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -4355,17 +4297,9 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-class TESForm;
 template <class Key, class Value>
 class NiTMap;
 
-template <class Key, class Value>
-class NiTMapItem {
-public:
-    NiTMapItem* next;
-    Key first;
-    Value second;
-};
 
 // src: RTTI and modding community, map item allocation.
 NiTMapItem<TESForm*, bool>* NiTMap_TESForm_bool_NewItem(NiTMap<TESForm*, bool>*)
@@ -4814,7 +4748,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESActorBaseData(void
 
 // @f4 0x1429ab2e0
 namespace ns_init_TESActorBaseData_fAlignEvilMaxKarma {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -4852,7 +4785,6 @@ void InitGameSetting_fAlignEvilMaxKarma()
 
 // @f4 0x1429ab3c0
 namespace ns_init_TESActorBaseData_fAlignVeryEvilMaxKarma {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -4890,7 +4822,6 @@ void InitGameSetting_fAlignVeryEvilMaxKarma()
 
 // @f4 0x1429ab430
 namespace ns_init_TESActorBaseData_fAlignVeryGoodMinKarma {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -5198,7 +5129,6 @@ void DestroyGameSetting_fAlignEvilMaxKarma()
 
 // @f4 0x142b57670
 namespace ns_atexit_TESActorBaseData_fAlignGoodMinKarma {
-class GameSettingCollection {};
 
 template <class T>
 struct SettingT {

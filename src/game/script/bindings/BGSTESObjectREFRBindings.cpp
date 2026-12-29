@@ -44,6 +44,22 @@
 #include "shared/ReadWriteLock.h"
 #include "shared/StreamBuffer.h"
 #include "shared/UniqueIDCompareFunctor.h"
+#include "shared/Form.h"
+#include "shared/StringHandle.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "BSPointerHandle.h"
+#include "shared/BSStorage.h"
+#include "shared/RefObject.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "NiAVObject.h"
+#include "BSTSingletonImplicit.h"
+#include "TESFileContainer.h"
+#include "BSTArray_inst.h"
+#include "shared/HandlePolicy.h"
+#include "shared/hknpThreadSafetyCheck.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1413fb5d0
 namespace ns_BGSTESObjectREFRBindings_lambda_3917b636_operator_call {
@@ -109,7 +125,6 @@ namespace ns_GameScript_GetItemCount {
 struct Inventory;
 struct ScriptVM;
 
-struct Form {};
 struct ObjectReference : Form {};
 
 Inventory* TESObjectREFR_HasContainer(ObjectReference* reference);
@@ -192,23 +207,6 @@ namespace BSContainer {
     };
 }
 
-// src: PC_PDB_2019 iterator type
-template <class T>
-class BSTArrayConstIterator {
-public:
-    explicit BSTArrayConstIterator(const T* position) : position(position) {}
-
-    const T& operator*() const { return *position; }
-    bool operator!=(const BSTArrayConstIterator& other) const { return position != other.position; }
-
-    BSTArrayConstIterator& operator++() {
-        ++position;
-        return *this;
-    }
-
-private:
-    const T* position;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -231,36 +229,13 @@ public:
     }
 };
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
-
-template <class Event>
-class BSTEventSource {
-    BSTArray<BSTEventSink<Event>*> sinks;
-    BSTArray<BSTEventSink<Event>*> pendingRegisters;
-    BSTArray<BSTEventSink<Event>*> pendingUnregisters;
-    BSSpinLock lock;
-    bool notifying;
-};
-
-class BSHandleRefObject : public NiRefObject {};
-
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 
 
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
+
+
+
 
 class BGSInventoryItem {
 public:
@@ -565,8 +540,6 @@ protected:
 };
 
 template <int A, int B> class BSUntypedPointerHandle { public: unsigned int h; };
-template <class T, class U> class BSPointerHandle { public: unsigned int h; };
-class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 namespace GameScript {
@@ -639,7 +612,6 @@ public:
     volatile long iRefCount;
 };
 
-class TESObjectREFR;
 template <int A, int B> class BSUntypedPointerHandle { public: unsigned int uiHandle; };
 template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public H {};
 
@@ -2417,9 +2389,7 @@ bool EnableFunctor::LoadImpl(VM* vm, void* unused, void* arg) {
 
 // @f4 0x141400590
 namespace ns_GameScript_DisableFunctor_SaveImpl {
-class TESObjectREFR;
 template <int N, int M> class BSUntypedPointerHandle { public: unsigned int uiHandle; };
-template <class T, class U> class BSPointerHandle { public: U kHandle; };
 namespace BSStorageDefs
 {
 enum ErrorCode { kNone = 0, kError = 1 };
@@ -2599,8 +2569,6 @@ void DeleteFunctorBody::GameScript_DeleteFunctor_SaveImpl(FunctorReceiver* a_rec
 namespace ns_GameScript_DeleteFunctor_LoadImpl {
 // src: PC_PDB_2019 0x141400880
 
-class BSStorage;
-class TESObjectREFR;
 
 template <int A, int B>
 class BSUntypedPointerHandle;
@@ -3205,11 +3173,6 @@ bool GameScript_SetAngleFunctor_LoadImpl(Object* apArg1, Object5* apArg2, int ap
 
 // @f4 0x141401220
 namespace ns_GameScript_DropObjectFunctor_SaveImpl {
-struct StreamBuffer {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t* cursor;
-};
 
 class Stream {
 public:
@@ -3483,7 +3446,6 @@ public:
     }
 };
 
-struct HandlePolicy;
 bool GameScript_LoadObjectReferenceHandle(LoadBuffer* buffer, uint64_t* handle, HandlePolicy* policy) throw();
 
 // The script system; it owns the counted object the functor keeps a reference to.
@@ -3601,7 +3563,6 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointe
 {
 };
 
-class TESObjectREFR;
 
 namespace GameScript
 {
@@ -3782,13 +3743,6 @@ struct hknpMotionId
     int m_value;
 };
 
-// Havok hknpThreadSafetyCheck.
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 // Holds a read check of the world for its scope.
 class hknpReadLock
@@ -3813,14 +3767,6 @@ public:
     char cData6C[0x90 - 0x6c];
 };
 
-// Havok hknpMotion (0x80 bytes).
-class hknpMotion
-{
-public:
-    char cData00[0x20];
-    hkHalf m_inverseInertia[4];      // 0x20 (the fourth is the inverse mass)
-    char cData28[0x80 - 0x28];
-};
 
 // Havok hknpWorld.
 class hknpWorld
@@ -4089,14 +4035,6 @@ bool ForceAddRemoveRagdollFunctor::GameScript_WaitFor3DFunctor_SaveImpl(RagdollR
 
 // @f4 0x141402480
 namespace ns_GameScript_WaitFor3DFunctor_LoadImpl {
-class BSStorage {
-public:
-    virtual ~BSStorage();
-    virtual void Pad08();
-    virtual void Pad10();
-    virtual void Pad18();
-    virtual uint32_t Read(uint32_t auiSize, void* apData) const;
-};
 
 struct Handle {
     uint32_t uiHandle;
@@ -4617,15 +4555,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
 	return MemoryManager_Instance_cbuffer;
 }
 
-class BSReadWriteLock
-{
-public:
-	void LockForWrite() throw();  // lock for writing
-	void UnlockWrite() throw();
-
-	uint32_t writerThread;  // 00
-	uint32_t lockCount;     // 04
-};
 
 struct BSWriteLockGuard
 {
@@ -4695,25 +4624,6 @@ namespace ns_GameScript_mem_ObjectReference_AddToMap {
 // the Papyrus ObjectReference.AddToMap native; shows the marker on the map (optionally fast-travel enabled) and
 // announces newly added markers on the HUD.
 
-// src: PC_PDB_2019 (TESForm, reduced; slot 13 is AddChange)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void VirtualSlot01();
-    virtual void VirtualSlot02();
-    virtual void VirtualSlot03();
-    virtual void VirtualSlot04();
-    virtual void VirtualSlot05();
-    virtual void VirtualSlot06();
-    virtual void VirtualSlot07();
-    virtual void VirtualSlot08();
-    virtual void VirtualSlot09();
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual bool AddChange(int aiChangeFlags);   // 13
-};
 
 // src: PC_PDB_2019 (MapMarkerData, reduced)
 class MapMarkerData
@@ -4884,11 +4794,6 @@ public:
 };
 
 
-// A 4-float vector.  src: reasoned
-struct hkVector4f
-{
-    __m128 m_quad;
-};
 
 // The conveyor-belt add.  src: PC_PDB_2019
 extern "C" int BGSConveyorBelt_Add_BSFixedString(TESObjectREFR* apSelf, const BSFixedString* arg1,
@@ -5950,12 +5855,6 @@ public:
 	TESObjectREFR* GetLinkedRef(BGSKeyword* apKeyword) throw();
 };
 
-struct BSTObjectArenaScrapAllocBase
-{
-	BSTObjectArenaScrapAllocBase();
-
-	void* pAllocator;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {
@@ -6059,10 +5958,6 @@ void GameScript_mem_ObjectReference_DisableNoWait(void* a1, int a2, void* a3, un
 
 // @f4 0x141405240
 namespace ns_GameScript_latentMem_ObjectReference_DropFirstObject {
-struct Form {
-    uint8_t unk00[0x1a];
-    uint8_t formType;
-};
 
 struct Data {
     uint8_t unk00[0x20];
@@ -6119,25 +6014,6 @@ void GameScript_latentMem_ObjectReference_Enable(void* owner, int32_t value, voi
 
 // @f4 0x141405530
 namespace ns_GameScript_mem_ObjectReference_EnableFastTravel {
-// src: reasoned (a reference with a change-flag setter in slot 13)
-class TESObjectREFR
-{
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void AddChange(uint32_t flags); // slot 13
-};
 
 void* TESObjectREFR_GetMapMarkerData(TESObjectREFR* ref);                    // the map marker data, or NULL
 void  MapMarkerData_SetTravelLoc(void* marker, bool flag);                         // sets the marker's flag
@@ -6182,12 +6058,6 @@ public:
 	TESObjectREFR* GetLinkedRef(BGSKeyword* apKeyword) throw();
 };
 
-struct BSTObjectArenaScrapAllocBase
-{
-	BSTObjectArenaScrapAllocBase();
-
-	void* pAllocator;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {
@@ -6296,62 +6166,7 @@ namespace ns_BGSTESObjectREFRBindings_lambda_f0f57a00_operator_call {
 // Collector body of the reference-binding pass: appends every bound object whose form
 // the pass visits to the caller's array, and always continues the walk.
 
-// Element vtable slots of the form hierarchy up to IsBoundObject (slot 0x2E, first at the
-// base component's destructor).  src: PDB 1.10.155
-class BaseFormComponent {
-public:
-    virtual void Destroy(bool a_delete);      // 00
-    virtual uint32_t GetFormComponentType();  // 01
-    virtual void InitializeDataComponent();   // 02
-    virtual void ClearDataComponent();        // 03
-    virtual void InitComponent();             // 04
-    virtual void CopyComponent();             // 05
-    virtual void CopyComponentTo();           // 06
-};
 
-class TESForm : public BaseFormComponent {
-public:
-    virtual void InitializeData();                             // 07
-    virtual void ClearData();                                  // 08
-    virtual bool Load(void* apFile);                           // 09
-    virtual bool LoadPartial(void* apFile);                    // 0A
-    virtual bool LoadEdit(void* apFile);                       // 0B
-    virtual TESForm* CreateDuplicateForm(bool a_newEditorID);  // 0C
-    virtual bool AddChange(uint32_t a_flags);                  // 0D
-    virtual void RemoveChange(uint32_t a_flags);               // 0E
-    virtual bool FindInFileFast(void* apFile);                  // 0F
-    virtual bool CheckSaveGame(void* apBuffer);                 // 10
-    virtual void SaveGame(void* apBuffer);                      // 11
-    virtual void LoadGame(void* apBuffer);                      // 12
-    virtual void InitLoadGame(void* apBuffer);                  // 13
-    virtual void FinishLoadGame(void* apBuffer);                // 14
-    virtual void Revert(void* apBuffer);                        // 15
-    virtual void InitItemImpl();                                // 16
-    virtual void* GetRevertFile();                              // 17
-    virtual void* GetDescriptionOwnerFile();                    // 18
-    virtual int32_t GetSavedFormType();                         // 19
-    virtual void GetFormDetailedString(char* apDest, uint32_t a_size);  // 1A
-    virtual bool GetKnown();                                    // 1B
-    virtual bool GetRandomAnim();                               // 1C
-    virtual bool GetPlayable(void* apData);                     // 1D
-    virtual bool IsHeadingMarker();                             // 1E
-    virtual bool IsHeadtrackMarker();                           // 1F
-    virtual bool GetDangerous();                                // 20
-    virtual bool QHasCurrents();                                // 21
-    virtual bool GetObstacle();                                 // 22
-    virtual bool QIsLODLandObject();                            // 23
-    virtual bool GetOnLocalMap();                               // 24
-    virtual bool GetMustUpdate();                               // 25
-    virtual void SetOnLocalMap(bool a_val);                      // 26
-    virtual bool GetIgnoredBySandbox();                         // 27
-    virtual void SetDelete(bool a_deleted);                      // 28
-    virtual void SetAltered(bool a_altered);                     // 29
-    virtual void SaveObjectBound();                              // 2A
-    virtual void LoadObjectBound(void* apFile);                  // 2B
-    virtual void SavePreviewTransform(int32_t a_chunk);           // 2C
-    virtual void LoadPreviewTransform(void* apFile);              // 2D
-    virtual bool IsBoundObject();                                // 2E
-};
 
 // BSTArray<TESBoundObject*, BSScrapArrayAllocator>; its layout is the callee's business.
 class BSTArrayScrapBoundObjects;
@@ -6517,7 +6332,6 @@ extern "C" void BSTArrayBase_dtor(BSTArrayBase* base);
 extern char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern char GameScript_LinkParentFunctor_lambda_10580ac7_vftable[];
 
-struct Actor;
 struct BGSKeyword;
 
 struct TESObjectREFR {
@@ -6694,7 +6508,6 @@ extern "C" void BSTArrayBase_dtor(BSTArrayBase* base);
 extern char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern char GameScript_LinkParentFunctor_lambda_e776a429_vftable[];
 
-struct Actor;
 struct BGSKeyword;
 
 struct TESObjectREFR {
@@ -6966,19 +6779,7 @@ bool Owner::GameScript_mem_ObjectReference_GetAnimationVariableBool(int arg, Con
 namespace ns_GameScript_mem_ObjectReference_GetAnimationVariableInt {
 int FormatTextBuffer(char* apBuffer, size_t auiBufferSize, const char* apFormat, ...);
 
-class BSHandleRefObject
-{
-public:
-	virtual ~BSHandleRefObject();
 
-	volatile long m_uiRefCount;
-};
-
-template <class Event> class BSTEventSink
-{
-public:
-	virtual ~BSTEventSink();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -8202,16 +8003,12 @@ struct WrappedVar {
 
 // Shared scratch slot: script variable, visitor and cached error all use 16 bytes.
 struct ScrapArray;
-struct Actor;
 
 struct WorkSlot {
     ScrapArray* rArray;
     Actor* rOwner;
 };
 
-struct BSFixedString {
-    void* data;
-};
 
 struct ScrapArray {
     void* buffer;
@@ -8484,12 +8281,6 @@ public:
     BSTSmartPointer<Stack> spStackData;
 };
 
-// src: PC_PDB_2019 (BSTObjectArenaScrapAllocBase)
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    void* pScrapHeap;
-};
 
 // src: PC_PDB_2019 (BSTObjectArenaScrapAlloc)
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
@@ -8861,10 +8652,6 @@ uint32_t ReferenceSearch::GameScript_IsAnyMarkerUsedFunctor_operator_call(uint32
 
 // @f4 0x141408ca0
 namespace ns_GameScript_mem_ObjectReference_IsFurnitureInUse {
-struct ReadWriteLock
-{
-    uint64_t lockData;
-};
 
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock) throw();
@@ -8965,11 +8752,6 @@ public:
     uint32_t handle;
 };
 
-template <class T, class U>
-class BSPointerHandle {
-public:
-    uint32_t handle;
-};
 
 class TESForm {
 public:
@@ -9076,7 +8858,6 @@ bool GameScript_mem_ObjectReference_IsMapMarkerVisible(void* vm, uint32_t stackI
 // @f4 0x141408f10
 namespace ns_GameScript_mem_ObjectReference_IsOwnedBy {
 namespace BSScript { class IVirtualMachine; }
-class Actor;
 class TESObjectREFR
 {
 public:
@@ -9652,19 +9433,7 @@ class BGSLocation;
 class BGSListForm;
 template <int HandleType, int HandleBits>
 class BSUntypedPointerHandle {};
-template <class T, class Handle>
-class BSPointerHandle {
-public:
-    uint64_t value;
-};
 
-class TESForm {
-public:
-    uint64_t formIdentity;
-    uint64_t formFlags;
-    uint64_t formIdAndType;
-    uint64_t formData;
-};
 
 class TESFullName {
 public:
@@ -9804,9 +9573,6 @@ uint32_t GameScript_mem_ObjectReference_RaidTargetsAvailable(uint8_t *a1,uint32_
 namespace ns_GameScript_latentMem_ObjectReference_PlayAnimationAndWait {
 // src: PC_PDB_2019 0x14140bb10
 
-struct BSFixedString {
-    const char* data;
-};
 
 struct FixedStringBuffer260 {
     char text[0x108];
@@ -9992,7 +9758,6 @@ extern const char* animGroupInfo;
 extern char str_has_no_animation_controller_manager_and;
 extern char str_has_no_3d_and_cannot_have_an_animation_p;
 
-struct NiAVObject;
 struct NiControllerManager;
 struct VirtualMachine;
 class NiControllerSequence;
@@ -10300,7 +10065,6 @@ namespace ActorValueEvents
 class BSAnimationGraphManager;
 class BSAnimationGraphChannel;
 class BShkbAnimationGraph;
-class NiAVObject;
 template <class T> class BSScrapArray;
 template <class T, template <class> class TRefCountPolicy> class BSTSmartPointer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
@@ -11597,7 +11361,6 @@ public:
     bool bUseStreamBuffer;                 // +0x18
 };
 
-class TESObjectREFR;
 template <int A, int B> class BSUntypedPointerHandle { public: unsigned int uiHandle; };
 template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public H {};
 
@@ -11820,10 +11583,6 @@ void GameScript_mem_ObjectReference_SetLocRefType(VirtualMachine* virtualMachine
 
 // @f4 0x14140f330
 namespace ns_GameScript_SetMotionTypeFunctor_SaveImpl {
-struct StreamBuffer {
-    uint8_t unk00[0x10];
-    uint8_t* cursor;
-};
 
 class SaveStream {
 public:
@@ -13356,11 +13115,6 @@ bool BGSTESObjectREFRBindings_lambda_02d69a04_operator_call(unsigned int* apValu
 
 // @f4 0x141416aa0
 namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSTESObjectREFRBindings {
-// A pooled string handle.
-struct BSFixedString
-{
-    const char* data;                // 0x00
-};
 
 // Returns the handle's text.
 const char* BSFixedString_QString(const BSFixedString* string);
@@ -13703,11 +13457,6 @@ bool BGSTESObjectREFRBindings_lambda_b62b0ff5_helper_func_cdecl(ManagedObject* c
 
 // @f4 0x141417150
 namespace ns_BSScript_Internal_CreateVarFromValue_Actor_BGSTESObjectREFRBindings {
-// A pooled string handle.
-struct BSFixedString
-{
-    const char* data;                // 0x00
-};
 
 // Returns the handle's text.
 const char* BSFixedString_QString(const BSFixedString* string);
@@ -14544,9 +14293,6 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSTESObjectREFRBindings(Wrappe
 
 // @f4 0x141418cd0
 namespace ns_BSScript_Internal_BindCObject_TESForm_BGSTESObjectREFRBindings {
-struct BSFixedString {
-    const char* data;
-};
 
 struct NiRefObject {
     virtual ~NiRefObject();
@@ -15318,14 +15064,6 @@ void __fastcall Self::ApplyValue(void* key, Ctx* ctx, Target* tgt) {
 namespace ns_BSScript_Internal_BindCObject_BGSVoiceType {
 struct ScriptValue;
 
-// Intrusively counted object (NiRefObject): deleted through its virtual destructor on the last release.
-class RefObject
-{
-public:
-    virtual ~RefObject();
-
-    volatile long refCount;  // 0x08
-};
 
 // Holder of a counted object, with the identifying data at 0x10.
 class DataObject : public RefObject
@@ -15535,17 +15273,6 @@ enum ForEachResult
 
 class TESActorBase;
 
-// src: PC_PDB_2019 (TESForm)
-class TESForm
-{
-public:
-    void* pVTable;
-    void* SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 // src: PC_PDB_2019 (ExtraDataList)
 class ExtraDataList
@@ -15630,14 +15357,6 @@ int BGSTESObjectREFRBindings_lambda_a840b857_operator_call(Source* source, Conte
 
 // @f4 0x141419960
 namespace ns_BGSTESObjectREFRBindings_lambda_e3ea3abe_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -15662,10 +15381,6 @@ uint32_t BGSTESObjectREFRBindings_lambda_e3ea3abe_operator_call(Functor* self, F
 
 // @f4 0x1414199c0
 namespace ns_BGSTESObjectREFRBindings_lambda_ec1a0ce4_operator_call {
-struct Form {
-    uint8_t unk00[0x1a];
-    uint8_t formType;
-};
 
 struct ValueSlot {
     Form** target;
@@ -16128,17 +15843,6 @@ enum ForEachResult
 };
 } // namespace BSContainer
 
-// src: PC_PDB_2019 (TESForm)
-class TESForm
-{
-public:
-    void* pVTable;
-    void* SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 // src: PC_PDB_2019 (ExtraDataList)
 class ExtraDataList
@@ -17298,16 +17002,6 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -17355,7 +17049,6 @@ public:
 class TESBoundObject;
 
 class TESContainer;
-class TESForm;
 
 class TESBoundObject
 {
@@ -17529,16 +17222,6 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -17582,7 +17265,6 @@ public:
 class TESBoundObject;
 
 class TESContainer;
-class TESForm;
 
 class TESBoundObject
 {
@@ -17748,16 +17430,6 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -17801,7 +17473,6 @@ public:
 class TESBoundObject;
 
 class TESContainer;
-class TESForm;
 
 class TESBoundObject
 {
@@ -18124,13 +17795,7 @@ void ActorValue_ForEachActorValue_lambda_a27eebe4(const Lambda& arFunctor, int a
 // @f4 0x14141ceb0
 namespace ns_ActorValue_ForEachActorValue_lambda_e7061bee {
 class ActorValueInfo;
-class TESForm;
 
-// src: PC_PDB_2019 (BSTSingletonImplicit<T>)
-template <class T>
-struct BSTSingletonImplicit {
-    static T& QInstance();
-};
 
 // src: PC_PDB_2019 (BSTArray<T> as used here: storage, capacity, count)
 template <class T>
@@ -19109,13 +18774,6 @@ extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 class ScrapHeap;
 class TESFile;
 
-// The allocator of a BSScrapArray.  src: RTTI (BSScrapArrayAllocator)
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* pScrapHeap;
-    void* data;
-    uint32_t capacity;
-};
 
 // A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
 struct Unknown_Functor {
@@ -19123,23 +18781,7 @@ struct Unknown_Functor {
     BSScrapArrayAllocator* allocator;
 };
 
-// The files that define a form.  src: PC_PDB_2019 TESForm (field type)
-class TESFileContainer {
-public:
-    TESFile** pArray;
-};
 
-// src: PC_PDB_2019 TESForm (layout)
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    TESFileContainer SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 // A position in a BSTArray.
 template <class T>
@@ -19428,12 +19070,6 @@ public:
     static TESLeveledList* AddCalcedObject(BSScrapArray<CALCED_OBJECT>& arCalcedObjects, TESBoundObject* apObject, int aiCount, const ContainerItemExtra* apExtra, const INSTANCE_FILTER* apFilter, const char* apName);
 };
 
-class TESForm
-{
-public:
-    virtual void vf000();
-    bool IsBoundObject() const { return (*(bool (**)(const TESForm*))((*(char**)this) + 0x170))(this); }
-};
 
 struct Functor
 {
@@ -19767,19 +19403,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A form.  src: RTTI
 class TESForm;
@@ -20084,15 +19707,6 @@ uint32_t BGSInventoryItem_ForEachStack_lambda_5dee284a(Container* container, Tar
 namespace ns_BGSInventoryItem_ForEachStack_lambda_0ec14f25 {
 struct ExtraDataList;
 
-struct Form
-{
-    void** dispatch;
-    void* sourceFiles;
-    uint32_t flags;
-    uint32_t formId;
-    uint16_t version;
-    uint8_t formType;
-};
 
 struct InventoryStack
 {
@@ -20455,9 +20069,6 @@ void ReportScriptErrorText(ScriptErrorSink* sink, const char* text, uint32_t sev
 
 // @f4 0x14141ed40
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_23_BGSTESObjectREFRBindings {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;

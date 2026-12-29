@@ -4,6 +4,7 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include <new>
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c46890
 namespace ns_NiTextKeyExtraData_CopyMembers {
@@ -129,25 +130,6 @@ public:
     void* data;
 };
 
-// A Gamebryo stream over a file or buffer.  src: PC_PDB_2019 (class name)
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual size_t DoRead(void* buffer, size_t bytes);  // src: reasoned name
-
-    size_t Read(void* buffer, size_t bytes)
-    {
-        size_t read = DoRead(buffer, bytes);
-        absoluteCurrentPos += read;
-        return read;
-    }
-
-    size_t absoluteCurrentPos;  // src: reasoned name
-};
 
 // src: PC_PDB_2019 (class name)
 class NiStream {

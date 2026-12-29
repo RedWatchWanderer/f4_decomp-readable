@@ -9,6 +9,7 @@
 #include "MemoryManager.h"
 #include "Actor.h"
 #include "AITimer.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 template <class T> class NiPointer {
 public:
@@ -178,11 +179,6 @@ extern char LastFleeDoorKey;
 // The blackboard fills the tuple through a hidden second argument.
 extern DoorTimeTuple &CombatBlackboard_GetValue_BSTTuple_TESObjectREFR_AITimeStamp(CombatBlackboard const *self, DoorTimeTuple &out, const void *arKey);
 
-struct BSTObjectArenaScrapAllocBase {
-  void *pAllocator;
-  void BSTObjectArenaScrapAllocBase_ctor();
-  BSTObjectArenaScrapAllocBase() { BSTObjectArenaScrapAllocBase_ctor(); }
-};
 template <class T> struct DoorArena {
   struct Chunk {
     T entries[32];

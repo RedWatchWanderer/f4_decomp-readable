@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include <intrin.h>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
 
 // @f4 0x141accf10
 namespace ns_BSAudioManager_GetListenerDistance {
@@ -49,12 +50,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
-struct BSTScatterTableDefaultKVStorage {
-    template <class E>
-    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
-    template <class E>
-    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
-};
 
 template <class K, class V, class Storage>
 struct BSTScatterTableEntry {

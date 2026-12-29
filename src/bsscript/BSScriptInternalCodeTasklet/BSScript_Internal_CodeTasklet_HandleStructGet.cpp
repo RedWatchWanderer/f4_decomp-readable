@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "shared/BSBitReader.h"
 
 class BSFixedString {
 public:
@@ -12,11 +13,6 @@ public:
     const char* m_pData;
 };
 
-class BSBitReader {
-public:
-    unsigned __int64* pPtr;
-    unsigned __int64 uiBitOffset;
-};
 
 struct BSTSmartPointerIntrusiveRefCount {};
 

@@ -12,6 +12,7 @@
 #include <string.h>
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "shared/NiColorA.h"
 
 // @f4 0x14288bc50
 namespace ns_BSWaterShader_ctor {
@@ -173,9 +174,6 @@ struct NiColor {
     }
 };
 
-struct NiColorA {
-    float r, g, b, a;
-};
 
 struct ClipVolume {
     NiPoint3 kMin;

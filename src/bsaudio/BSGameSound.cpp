@@ -10,6 +10,8 @@
 #include "BSSimpleList.h"
 #include "NiPoint3.h"
 #include "shared/RefObject.h"
+#include "shared/BSIAudioEffectChain.h"
+#include "shared/BSISoundCategory.h"
 
 // @f4 0x141aeeaf0
 namespace ns_BSGameSound_OpenResult {
@@ -1244,9 +1246,7 @@ bool Owner::BSGameSound_IsInCategory() const
 
 // @f4 0x141aef850
 namespace ns_BSGameSound_SetOutputModel {
-class BSIAudioEffectChain;
 class BSAudioDataSrcBase;
-class BSISoundCategory;
 class BSSoundMessage;
 
 namespace BSResource

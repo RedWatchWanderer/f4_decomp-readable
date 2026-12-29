@@ -414,26 +414,6 @@ namespace hkMemUtil
     }
 }
 
-// src: Havok (hkArray: data, size, capacity and flags)
-template <class T>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    T& operator[](int i) { return m_data[i]; }
-
-    void removeAt(int index)
-    {
-        m_size--;
-        if (m_size != index) {
-            hkMemUtil::memCpyOneAligned<sizeof(T), 8>(m_data + index, m_data + m_size);
-        }
-    }
-
-    T* m_data;                  // 00
-    int m_size;                 // 08
-    int m_capacityAndFlags;     // 0C
-};
 
 // src: PC_PDB_2019 (hkOArchive; the pack names these callees write8u/write32u/write64u, which
 // are bound elsewhere or unbound, so they are called by address)
@@ -555,7 +535,6 @@ hkInspectProcess::hkInspectProcess(const Contexts& contexts) {
 // @f4 0x141a8e690
 namespace ns_myTrackedObjectCallback {
 class hkClass;
-class hkBool { public: operator bool() const { return m_bool != 0; } char m_bool; };
 class hkInspectProcess {
 public:
     int addTopLevelObject(void* obj, const hkClass& klass, unsigned __int64 tag);
@@ -817,17 +796,10 @@ namespace ns_hkArrayBase_hkInspectProcess_ObjectPair_expandOne {
 // addr: 0x1414f8f70
 // src: reasoned name -- Havok array expand-by-one for a 16-byte element type
 
-class hkMemoryAllocator;
 
 // Grows the array storage when it is full.
 void hkArrayUtil_reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
 
-struct hkVector4f {
-    float x;
-    float y;
-    float z;
-    float w;
-};
 
 struct hkArrayBase {
     hkVector4f* m_data;

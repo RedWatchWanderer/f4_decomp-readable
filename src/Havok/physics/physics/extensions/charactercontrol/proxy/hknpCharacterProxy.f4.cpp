@@ -4,6 +4,8 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <intrin.h>
+#include "hknpCollisionTypes.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x141a6c310
 #pragma push_macro("hkSse_DP1")
@@ -164,14 +166,6 @@ hknpCharacterProxy::hknpCharacterProxy(const hknpCharacterProxyCinfo &info)
 
 // @f4 0x141a6c670
 namespace ns_hknpCharacterProxy_dtor {
-class hkMemoryAllocator {
-public:
-    virtual void f00();
-    virtual void f08();
-    virtual void f10();
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 extern "C" char hkContainerHeapAllocator_s_alloc[];
 
@@ -181,39 +175,7 @@ struct hkContainerHeapAllocator {
     }
 };
 
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject {
-public:
-    virtual void vfn08();
-    virtual void vfn10();
-    virtual void deleteThis() const;
-
-    union {
-        long m_refCountAndSize;
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-    };
-
-    __forceinline void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long oldVal;
-            long nextVal;
-            do {
-                oldVal = m_refCountAndSize;
-                nextVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xFFFF);
-            } while (_InterlockedCompareExchange(const_cast<long*>(&m_refCountAndSize), nextVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(nextVal) == 0) {
-                deleteThis();
-            }
-        }
-    }
-};
 
 template <class T>
 struct hkPodArray {
@@ -292,24 +254,12 @@ hknpCharacterProxy::~hknpCharacterProxy() {
 namespace ns_hknpCharacterProxyInternals_addPhantom {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-class hknpShape;
 // src: Havok SDK (hkLocalFrame.h)
 class hkLocalFrame : public hkReferencedObject
 {
 };
 
-// src: Havok SDK (hknpTypes.h)
-struct hknpBodyId
-{
-    hknpBodyId() {}
-    hkUint32 m_serialAndIndex;
-};
 
-struct hknpMotionId
-{
-    hknpMotionId() {}
-    hkUint32 m_value;
-};
 
 // src: Havok SDK (hknpBody.h)
 struct hknpBody
@@ -465,19 +415,7 @@ namespace ns_hknpWorld_getBodyProperty_hknpCharacterProxyProperty {
 
 class hkLocalFrame;
 
-struct hknpBodyId {
-    __forceinline hkUint32 value() const { return m_serialAndIndex; }
 
-    hkUint32 m_serialAndIndex;
-};
-
-class hknpThreadSafetyCheck {
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-
-    hkUint32 m_state;
-};
 
 struct hknpReadAccessScope {
     __forceinline hknpReadAccessScope(hknpThreadSafetyCheck* check) : m_check(check) { m_check->acquireReadAccess(); }
@@ -626,31 +564,7 @@ public:
 // hkContainerHeapAllocator::s_alloc  // src: reasoned (the allocator ~hkArray frees through)
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-// The allocator Havok containers use.  src: modding community (Buffout 4 PDB)
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
-// Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkArray {
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
-
-    ~hkArray()
-    {
-        m_size = 0;
-        if (m_capacityAndFlags >= 0) {
-            hkContainerHeapAllocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(T)));
-        }
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 // An hkArray whose first block comes from the thread's stack allocator.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -764,31 +678,7 @@ public:
 // hkContainerHeapAllocator::s_alloc  // src: reasoned (the allocator ~hkArray frees through)
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-// The allocator Havok containers use.  src: modding community (Buffout 4 PDB)
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
-// Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkArray {
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
-
-    ~hkArray()
-    {
-        m_size = 0;
-        if (m_capacityAndFlags >= 0) {
-            hkContainerHeapAllocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(T)));
-        }
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 // An hkArray whose first block comes from the thread's stack allocator.  src: modding community (Buffout 4 PDB)
 template <class T>

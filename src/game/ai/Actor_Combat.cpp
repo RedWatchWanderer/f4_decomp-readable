@@ -39,6 +39,19 @@
 #include "shared/RefCounted.h"
 #include "shared/TESEnchantableForm.h"
 #include "shared/TwoPointers.h"
+#include "shared/BGSAimModel.h"
+#include "NiPoint2.h"
+#include "BSTSingletonImplicit.h"
+#include "NiAVObject.h"
+#include "shared/BGSObjectInstance.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "BSReadWriteLock.h"
+#include "shared/TESObjectWEAP.h"
+#include "NiPointer.h"
+#include "shared/Output.h"
+#include "havok_base.h"
+#include "BSScrapArray.h"
+#include "shared/StringHandle.h"
 
 // @f4 0x140dfc920
 namespace ns_Actor_Combat_lambda_3917b636_operator_call {
@@ -928,10 +941,6 @@ public:
     uint16_t capacity;
 };
 
-// Interned string handle.
-struct StringHandle {
-    const char* value;
-};
 
 // Scene graph object; only the two virtuals used here are named.
 class SceneNode {
@@ -1471,9 +1480,7 @@ namespace ns_Actor_CalculateDamagePerSecond {
 // unit Actor_Combat.obj (Game/AI/Actor_Combat.cpp)
 
 class Actor;
-class TESForm;
 class TESRace;
-class AIProcess;
 class CombatController;
 class CombatInventory;
 class TBO_InstanceData;
@@ -2063,20 +2070,10 @@ extern "C" unsigned __int64 TESObjectREFR_pPlayerRefr;
 extern "C" unsigned __int64 pPlayer_2;
 extern "C" unsigned char NiPoint3_ZERO[];
 
-struct BGSEquipIndex {
-    unsigned int uiIndex;
-}; // src: PDB 1.10.155
 
 struct NiNode;
 
 
-struct NiAVObject : NiRefObject {
-    unsigned char pad_0010[0x18];
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    unsigned char pad_00b0[0x70];
-}; // src: PDB 1.10.155
 
 struct BoneBasePointer {
     NiAVObject* m_pObject;
@@ -2174,10 +2171,6 @@ const NiPoint3 ActorWeaponPosition::GetWeaponPosition(BGSEquipIndex aEquipIndex)
 
 // @f4 0x140dffc20
 namespace ns_Actor_GetWeaponMovement {
-struct BGSEquipIndex
-{
-    uint32_t index;
-};
 
 struct NiPoint3
 {
@@ -2197,7 +2190,6 @@ struct NiPoint3
 
 extern NiPoint3 NiPoint3_ZERO;
 
-struct AIProcess;
 struct Actor;
 
 const NiPoint3& AIProcess_GetWeaponLastPos(const AIProcess* process, BGSEquipIndex equipIndex);
@@ -2444,10 +2436,6 @@ extern "C" float Actor_GetCurrentWeaponHealthPct(void* self)
 namespace ns_Actor_GetCurrentTorch {
 extern "C" void* Actor_GetCurrentItem_TESObjectLIGH_34(void* self, void* out, uint32_t arg);
 
-struct RefCounted {
-    void* vtable;
-    volatile long refCount;
-};
 
 extern "C" void* Actor_GetCurrentTorch(void* self, uint32_t arg)
 {
@@ -2897,7 +2885,6 @@ void Owner::Update()
 namespace ns_Actor_GetAttackState {
 void BGSObjectInstance_ctor_TESForm(void*, int, int);
 
-struct AIProcess;
 struct EquippedWeapon;
 
 bool AIProcess_GetEquippedWeapon(AIProcess* apProcess, int aEquipIndex, EquippedWeapon& aWeapon) throw();
@@ -3115,7 +3102,6 @@ void Actor_SetAttackState(ActorStandIn* actor, BGSEquipIndex equipIndex, uint32_
 namespace ns_Actor_IsAttacking {
 class BGSKeyword;
 class BGSLocation;
-class TESForm;
 struct ActorCPMEvent;
 struct BSMovementDataChangedEvent;
 struct BSSubGraphActivationUpdate;
@@ -3239,11 +3225,6 @@ bool Actor::IsAttacking(BGSEquipIndex aEquipIndex) const
 
 // @f4 0x140e00ae0
 namespace ns_Actor_IsMidAttack {
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;
-};
 
 enum ATTACK_STATE_ENUM : uint32_t
 {
@@ -3442,11 +3423,6 @@ bool Actor_IsMidMeleeAttack(const Object* obj)
 
 // @f4 0x140e00c70
 namespace ns_Actor_IsRangedAttacking {
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;
-};
 
 enum ATTACK_STATE_ENUM : uint32_t
 {
@@ -3815,11 +3791,6 @@ inline const T& FieldAt(const void* object, size_t offset)
     return *reinterpret_cast<const T*>(static_cast<const char*>(object) + offset);
 }
 
-class BGSEquipIndex
-{
-public:
-    uint32_t index;
-};
 
 enum ATTACK_STATE_ENUM { kNoAttack = 0, kAttackState13 = 13, kAttackState17 = 17 };
 
@@ -4043,11 +4014,6 @@ bool Actor_CanEquip(FlagQueryOwner* owner)
 // @f4 0x140e01170
 namespace ns_Actor_StopAttack {
 class Actor;
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;
-};
 
 enum ATTACK_STATE_ENUM : uint32_t
 {
@@ -4087,9 +4053,6 @@ void Actor::StopAttack(BGSEquipIndex aEquipIndex)
 
 // @f4 0x140e012e0
 namespace ns_Actor_StartMeleeAttack {
-struct BGSEquipIndex {
-    uint32_t uiIndex;
-};
 
 struct BGSAttackData {
     uint8_t pad00[0x28];
@@ -4101,7 +4064,6 @@ struct NiPointer {
     T* m_pObject;
 };
 
-struct TESObjectWEAP;
 
 struct BGSObjectInstanceT_TESObjectWEAP {
     uint8_t data[0x10];
@@ -4146,12 +4108,7 @@ void Actor::StartMeleeAttack(BGSEquipIndex aEquipIndex, NiPointer<BGSAttackData>
 
 // @f4 0x140e01370
 namespace ns_Actor_AnticipateMeleeAttack {
-struct BGSEquipIndex
-{
-    uint32_t uiIndex;
-};
 
-struct TESObjectWEAP;
 
 template<class T>
 struct BGSObjectInstanceT
@@ -4160,7 +4117,6 @@ struct BGSObjectInstanceT
     uint64_t handle;
 };
 
-struct AIProcess;
 struct Actor;
 
 struct RefCountedWeaponInstance
@@ -4209,10 +4165,6 @@ void Actor::AnticipateMeleeAttack(BGSEquipIndex aEquipIndex)
 
 // @f4 0x140e01410
 namespace ns_Actor_MeleeAttack {
-// Which hand or slot an item is equipped in.  src: modding community (Buffout 4 PDB)
-struct BGSEquipIndex {
-    uint32_t index;
-};
 
 class Actor;
 
@@ -4495,11 +4447,6 @@ void TrackedActor::Actor_HandleHealthDamage(InventoryItemOwner* item, float amou
 
 // @f4 0x140e015c0
 namespace ns_Actor_CalculateCachedDPS {
-template <class T> struct NiPointer
-{
-	operator T*() const { return m_pObject; }
-	T* m_pObject;
-};
 
 struct Object;
 struct Type1_300;
@@ -4542,13 +4489,8 @@ void Actor_CalculateCachedDPS(Object* apThis)
 
 // @f4 0x140e01600
 namespace ns_Actor_GetAimModel {
-// Which hand or slot an item is equipped in.  src: modding community (Buffout 4 PDB)
-struct BGSEquipIndex {
-    uint32_t index;
-};
 
 class TESAmmo;
-class BGSAimModel;
 
 // An actor's AI state.  src: modding community (Buffout 4 PDB)
 class AIProcess {
@@ -5319,13 +5261,6 @@ namespace ns_Actor_GetCurrentFireLocation {
 // full stance feed the per-limb fire offset, which is rotated by the actor's rotation
 // and finally added to the actor's world position.
 
-// Private stand-ins until include/ has these types (Q5).
-class NiPoint2
-{
-public:
-    float x; // 0x00
-    float y; // 0x04
-};
 
 class NiPoint3
 {
@@ -5363,22 +5298,7 @@ public:
     float z; // 0x08
 };
 
-// Returned by value through a hidden slot.
-class ActorStance
-{
-public:
-    ActorStance(const ActorStance&);
 
-    uint8_t m_bStance;       // 0x00
-    uint8_t m_bCombatStance; // 0x01
-    uint8_t m_bWeaponDrawn;  // 0x02
-};
-
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex; // 0x00
-};
 
 // The shared zero point and zero aim angles the game keeps for defaults.
 extern NiPoint2 NiPoint2_ZERO;
@@ -5537,7 +5457,6 @@ namespace ns_Actor_GetFireLocationVerticalOffset {
 // addr: 0x140e04b60
 // src: Fallout 4 PC_PDB_2019 0x140e04b60 (Actor::GetFireLocationVerticalOffset(aEquipIndex, arStance))
 
-struct TESForm;
 
 struct TBO_InstanceData {
     virtual void DeleteThis(unsigned int flags) throw();
@@ -5585,14 +5504,7 @@ struct EquippedWeapon {
     LocalEquippedWeaponData* data;
 };
 
-struct BGSEquipIndex {
-    unsigned int uiIndex;
-};
 
-struct ActorStance {
-    unsigned char ucStance;
-    unsigned char ucStanceModifier;
-};
 
 struct LocalAIProcess;
 
@@ -5709,7 +5621,6 @@ inline NiPoint3 operator+(const NiPoint3& arA, const NiPoint3& arB)
     return kResult;
 }
 
-class ActorStance;
 
 enum ACTOR_STANCE_LOCATION
 {
@@ -5830,12 +5741,6 @@ enum GUN_STATE
     GUN_STATE_NONE = 0
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 class BGSDefaultObjectManager
 {
@@ -6175,7 +6080,6 @@ void Actor_UpdateBleedout_Object::Actor_UpdateBleedout()
 // @f4 0x140e07860
 namespace ns_Actor_HandleBleedoutHealthModification {
 float ReadOptionalFloatAt8Offset438(const float* const* apProcess);   // AIProcess::GetBleedoutMaxHealth (shared symbol name)
-class AIProcess;
 class Actor {
 public:
     void SetEssentialDown(bool abDown);
@@ -6854,7 +6758,6 @@ uint8_t Outer::Actor_Combat_lambda_41f4d82f_operator_call() {
 // @f4 0x140e07ed0
 namespace ns_CombatSpellApplySuccessCallback {
 class TESFile;
-class TESObjectREFR;
 class BGSTransform;
 class BGSSoundTagSet;
 
@@ -7246,11 +7149,6 @@ public:
     BGSAction* pObjectArray[1];
 };
 
-template <class T> class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 // src: RTTI
 class __declspec(novtable) ActionInput
@@ -7859,14 +7757,6 @@ uint32_t Actor_Combat_lambda_8b7375a5_operator_call(Outer* outer, Source* source
 
 // @f4 0x140e09460
 namespace ns_Actor_Combat_lambda_1ddcb5f4_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -7979,16 +7869,13 @@ void* Actor_Combat_lambda_747b3f9c_ctor(void** self, void* value) { *self = valu
 // @f4 0x140e09880
 namespace ns_Actor_Combat_lambda_747b3f9c_operator_call {
 namespace BSContainer {enum ForEachResult {kStop,kContinue};}
-class TESBoundObject;class TBO_InstanceData;class BGSEquipSlot;class TESAmmo;class AimModel;class MuzzleFlash;class NiAVObject;
-template<class T>class NiPointer {public:T* pObject;};
+class TESBoundObject;class TBO_InstanceData;class BGSEquipSlot;class TESAmmo;class AimModel;class MuzzleFlash;template<class T>class NiPointer {public:T* pObject;};
 class EquippedItemData:public NiRefObject {};
 enum ATTACK_STATE_ENUM {AttackStateNone=0};
 class EquippedWeaponData:public EquippedItemData {
 public:TESAmmo* pAmmo;unsigned int uiAmmoCount;AimModel* pAimModel;MuzzleFlash* pMuzzleFlash;NiAVObject* pFireNode;ATTACK_STATE_ENUM eAttackState;
     static bool StopsTraversal(unsigned int state){return state>=8 && state<=17;}
 };
-class BGSObjectInstance {public:TESBoundObject* object;TBO_InstanceData* data;};
-class BGSEquipIndex {public:unsigned int value;};
 class EquippedItem {
 public:BGSObjectInstance Item;const BGSEquipSlot* pEquipSlot;BGSEquipIndex EquipIndex;NiPointer<EquippedItemData> spData;
 };
@@ -8441,20 +8328,6 @@ enum ForEachResult {
 };
 }
 
-// Read-only iterator over a BSTArray.
-template <class T>
-class BSTArrayConstIterator {
-public:
-    BSTArrayConstIterator(const T* apItem) : pItem(apItem) {}
-    const T& operator*() const { return *pItem; }
-    BSTArrayConstIterator& operator++() {
-        ++pItem;
-        return *this;
-    }
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pItem != arOther.pItem; }
-
-    const T* pItem;
-};
 
 // The engine's dynamic array (only what this unit uses).
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -8693,25 +8566,10 @@ public:
     BSContainer::ForEachResult ForEach(const F& functor) const;
 };
 
-// src: PC_PDB_2019 (TESForm: the form type at 0x1a)
-class TESForm
-{
-public:
-    char cTESForm[0x1a];
-    unsigned char cFormType;
-};
 
 class TBO_InstanceData;
 class BGSEquipSlot;
 
-// src: PC_PDB_2019 (BGSEquipIndex)
-class BGSEquipIndex
-{
-public:
-    BGSEquipIndex(const BGSEquipIndex& arIndex) : uiIndex(arIndex.uiIndex) {}
-
-    unsigned int uiIndex;
-};
 
 extern BGSEquipIndex BGSEquipIndex_INVALID;   // the invalid equip index
 
@@ -9041,25 +8899,10 @@ public:
     BSContainer::ForEachResult ForEach(const F& functor) const;
 };
 
-// src: PC_PDB_2019 (TESForm: the form type at 0x1a)
-class TESForm
-{
-public:
-    char cTESForm[0x1a];
-    unsigned char cFormType;
-};
 
 class TBO_InstanceData;
 class BGSEquipSlot;
 
-// src: PC_PDB_2019 (BGSEquipIndex)
-class BGSEquipIndex
-{
-public:
-    BGSEquipIndex(const BGSEquipIndex& arIndex) : uiIndex(arIndex.uiIndex) {}
-
-    unsigned int uiIndex;
-};
 
 extern BGSEquipIndex BGSEquipIndex_INVALID;   // the invalid equip index
 
@@ -9436,25 +9279,10 @@ public:
     BSContainer::ForEachResult ForEach(const F& functor) const;
 };
 
-// src: PC_PDB_2019 (TESForm: the form type at 0x1a)
-class TESForm
-{
-public:
-    char cTESForm[0x1a];
-    unsigned char cFormType;
-};
 
 class TBO_InstanceData;
 class BGSEquipSlot;
 
-// src: PC_PDB_2019 (BGSEquipIndex)
-class BGSEquipIndex
-{
-public:
-    BGSEquipIndex(const BGSEquipIndex& arIndex) : uiIndex(arIndex.uiIndex) {}
-
-    unsigned int uiIndex;
-};
 
 extern BGSEquipIndex BGSEquipIndex_INVALID;   // the invalid equip index
 
@@ -9535,10 +9363,6 @@ template BSContainer::ForEachResult BSTArray<EquippedItem>::ForEach<lambda_edd8c
 
 // @f4 0x140e0a970
 namespace ns_AIProcess_ForEachActorKnowledge_lambda_affc49e4 {
-struct BSReadWriteLock
-{
-    uint8_t data[0x10];
-};
 
 struct KnowledgeTarget
 {
@@ -9784,7 +9608,6 @@ int __fastcall Actor::ForEachAttackState(void* arArg) {
 
 // @f4 0x140e0aef0
 namespace ns_Actor_ForEachAttackState_lambda_cc6d2370 {
-class TESForm;
 
 class TBO_InstanceData {
 public:
@@ -9826,11 +9649,6 @@ struct EquippedItem {
 
 struct EquippedItemArray;
 
-class AIProcess {
-public:
-    BSSpinLock* GetEquippedItemLock();
-    EquippedItemArray* GetEquippedItemArray();
-};
 
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(AIProcess* apProcess);
 EquippedItemArray* AIProcess_GetEquippedItemArray(AIProcess* apProcess);
@@ -9900,7 +9718,6 @@ BSContainer::ForEachResult Actor_ForEachAttackState_lambda_cc6d2370(const Actor*
 
 // @f4 0x140e0b050
 namespace ns_Actor_ForEachAttackState_lambda_ef2f45a6 {
-class TESForm;
 
 class TBO_InstanceData {
 public:
@@ -9942,11 +9759,6 @@ struct EquippedItem {
 
 struct EquippedItemArray;
 
-class AIProcess {
-public:
-    BSSpinLock* GetEquippedItemLock();
-    EquippedItemArray* GetEquippedItemArray();
-};
 
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(AIProcess* apProcess);
 EquippedItemArray* AIProcess_GetEquippedItemArray(AIProcess* apProcess);
@@ -10015,7 +9827,6 @@ namespace ns_Actor_ForEachAttackState_lambda_f8e9fa3a {
 
 uint64_t AIProcess_ForEachEquippedItem_lambda_be16747a(uint64_t, uint8_t, uint8_t*);
 
-class TESForm;
 class TBO_InstanceData;
 
 struct RefCounted
@@ -10086,7 +9897,6 @@ struct Node {
 };
 
 struct Owner {};
-struct Output {};
 
 Node* ExtraDataList_GetInstanceData(Owner* owner);
 void* ExtraDataList_GetEnchantment(Owner* owner);
@@ -11432,71 +11242,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void hknpBSIgnorePoseBoundForActorsInFurnitureCollector_operator_delete(void* p)
@@ -11700,15 +11452,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base);                 // BSTArrayBase::~BS
 // The thread scrap-heap allocator. Its constructor is inline in the game (three zero stores); Deallocate is out of
 // line (0x141b114b0, bound by name). No destructor runs for it.  src: RTTI (class key), PC_PDB_2019 (Deallocate)
 class ScrapHeap;
-class BSScrapArrayAllocator {
-public:
-    BSScrapArrayAllocator() : heap(0), data(0), capacity(0) {}
-    void Deallocate();
-
-    ScrapHeap* heap;
-    void* data;
-    uint32_t capacity;
-};
 
 // Allocator-specific halves of the BSTArray constructor and destructor (overloads, so no traits types are needed).
 inline void BSTArrayConstructAllocator(BSTArrayHeapAllocator* allocator) { BSTArrayHeapAllocator_ctor(allocator); }
@@ -11860,15 +11603,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base);                 // BSTArrayBase::~BS
 // The thread scrap-heap allocator. Its constructor is inline in the game (three zero stores); Deallocate is out of
 // line (0x141b114b0, bound by name). No destructor runs for it.  src: RTTI (class key), PC_PDB_2019 (Deallocate)
 class ScrapHeap;
-class BSScrapArrayAllocator {
-public:
-    BSScrapArrayAllocator() : heap(0), data(0), capacity(0) {}
-    void Deallocate();
-
-    ScrapHeap* heap;
-    void* data;
-    uint32_t capacity;
-};
 
 // Allocator-specific halves of the BSTArray constructor and destructor (overloads, so no traits types are needed).
 inline void BSTArrayConstructAllocator(BSTArrayHeapAllocator* allocator) { BSTArrayHeapAllocator_ctor(allocator); }
@@ -12007,8 +11741,6 @@ uint32_t BSTArray_AddUninitialized_Bleedout(BhkNPCollisionObjectPtrArray* array)
 namespace ns_BSTArray_AddUninitialized_ContractedDisease {
 namespace ContractedDisease { struct Event; }
 
-template <class Event>
-class BSTEventSink;
 
 template <class T, class Allocator>
 class BSTArray
@@ -12136,12 +11868,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 (BSTEventSink<T>)
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 // src: PC_PDB_2019 (BSTArray<T,BSTArrayHeapAllocator>)
 template <class T, class Alloc>
@@ -13189,26 +12915,7 @@ public:
     }
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    uint64_t uiUnknown08, uiUnknown10;
-    uint16_t uiUnknown18;
-    uint8_t cFormType;
-    uint8_t ucUnknown1B;
-    uint32_t uiUnknown1C;
-};
 
-class TESObjectREFR : public TESForm
-{
-public:
-    uint64_t uiUnknown20, uiUnknown28, uiUnknown30, uiUnknown38, uiUnknown40, uiUnknown48;
-    uint64_t uiUnknown50, uiUnknown58, uiUnknown60, uiUnknown68, uiUnknown70, uiUnknown78;
-    uint64_t uiUnknown80, uiUnknown88, uiUnknown90, uiUnknown98, uiUnknownA0, uiUnknownA8;
-    uint64_t uiUnknownB0, uiUnknownB8, uiUnknownC0, uiUnknownC8, uiUnknownD0, uiUnknownD8;
-    uint64_t uiUnknownE0, uiUnknownE8, uiUnknownF0, uiUnknownF8, uiUnknown100, uiUnknown108;
-};
 
 
 enum SIT_SLEEP_STATE

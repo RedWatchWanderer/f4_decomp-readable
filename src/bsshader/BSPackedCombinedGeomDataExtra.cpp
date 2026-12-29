@@ -24,6 +24,11 @@
 #include "shared/ScatterEntry.h"
 #include "shared/ScatterTable.h"
 #include "shared/TableEntry.h"
+#include "shared/HashEntry.h"
+#include "shared/HashTable.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/Visitor.h"
+#include "shared/OwnedObject.h"
 
 // @f4 0x142843080
 namespace ns_BSPackedCombinedGeomDataExtra_LinkObject {
@@ -160,16 +165,6 @@ void* BSPackedCombinedGeomDataExtra_CreateObject()
 
 // @f4 0x142845520
 namespace ns_BSPackedCombinedGeomDataExtra_ShouldUseMergeInstancing {
-template <class T>
-class BSTArrayConstIterator {
-public:
-    explicit BSTArrayConstIterator(const T* item) : current(item) {}
-    const T& operator*() const { return *current; }
-    BSTArrayConstIterator& operator++() { ++current; return *this; }
-    bool operator!=(const BSTArrayConstIterator& rhs) const { return current != rhs.current; }
-private:
-    const T* current;
-};
 
 class BSPackedCombinedGeomDataExtra {
 public:
@@ -979,16 +974,6 @@ unsigned BSPackedCombinedGeomDataExtra_lambda_5b59a855_operator_call(const MeshO
 
 // @f4 0x142846a60
 namespace ns_BSPackedCombinedGeomDataExtra_lambda_53e3c4f4_operator_call {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-};
 struct NiMatrix3 {
   float entry[3][4];
   NiPoint3 Rotate(const NiPoint3 &v) const {
@@ -1848,11 +1833,6 @@ uint32_t BSCRC32_CRC_BSGraphics_TriShape_BSIntToType(uint64_t* source, uint32_t 
 
 // @f4 0x142847e40
 namespace ns_BSTArray_ConstructItems_NiBound {
-class NiPoint3 {
-    float x, y, z;
-public:
-    NiPoint3(const NiPoint3& rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-};
 class NiBound {
     NiPoint3 m_kCenter;
     union { float m_fRadius; int m_iRadiusAsInt; };
@@ -2078,7 +2058,6 @@ void Traverse(Table* table, Visitor* vis) {
 
 // @f4 0x142848130
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_53e3c4f4 {
-struct Visitor;
 uint32_t BSPackedCombinedGeomDataExtra_lambda_53e3c4f4_operator_call(Visitor* visitor, void* key, uint32_t value);
 
 // One slot of the map: the key, its value and the chain link, which is null while the slot is free.
@@ -2252,27 +2231,6 @@ namespace BSGraphics
     class TriShape;
 }
 
-// src: PDB 1.10.155 (member, the constructors, the destructor and the comparison with their parameters)
-template <class T>
-class BSTArrayConstIterator
-{
-    template <class TElement, class TArrayAllocator>
-    friend class BSTArray;
-
-public:
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-protected:
-    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-
-    const T* pCurrent;
-};
 
 // src: PDB 1.10.155 (class template over the kit's allocator and base: the index operators with their parameter)
 template <class T, class TAllocator>
@@ -2793,7 +2751,6 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void BSPackedCombinedGeomDataExtra_lambda_39f59bf9_operator_call(EntryOwner* owner, void* key, uint32_t value);
 void MemoryManager_UpdateInitState(uint64_t* global, int* flag);
-struct OwnedObject;
 void MemoryManager_Deallocate(uint64_t* global, OwnedObject* block, int mode);
 
 // Hands every chained entry to the owner, then frees the bucket block when asked to.
@@ -3530,20 +3487,7 @@ bool BSTScatterTableBase_GetAtImpl_BSGraphics(uint8_t* self, const uint64_t* key
 
 // @f4 0x1428497a0
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSStaticTriShapeDB {
-struct HashEntry
-{
-    uint64_t key;
-    void* value;
-    HashEntry* next;
-};
 
-struct HashTable
-{
-    uint32_t flags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-};
 
 HashEntry* BSTScatterTableKernel_GetNewEntry_BSStaticTriShapeDB(HashTable* table, HashEntry* entries)
 {
@@ -3664,10 +3608,6 @@ bool ReserveAlignedArrayFor60ByteEntries(uint8_t* fields, uint32_t count) {
 
 // @f4 0x142849a10
 namespace ns_BSTScatterTableBase_Rehash_BSStaticTriShapeDB {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
 
 struct ScatterEntry
 {
@@ -3742,10 +3682,6 @@ void BSTScatterTableBase_Rehash_BSStaticTriShapeDB(ScatterTable* table)
 
 // @f4 0x142849b20
 namespace ns_BSTScatterTableBase_Rehash_TriShape {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
 
 struct ScatterEntry
 {

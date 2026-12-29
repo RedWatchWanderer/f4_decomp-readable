@@ -15,6 +15,16 @@
 #include "BSHandleRefObject.h"
 #include "NiPoint3.h"
 #include "shared/TESMagicTargetForm.h"
+#include "BSPointerHandle.h"
+#include "TESForm.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "shared/BGSOpenCloseForm.h"
+#include "shared/BGSNavmeshableObject.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
+#include "NiPointer.h"
 
 // @f4 0x14047d4e0
 namespace ns_TESObjectREFR_MakeReceiver {
@@ -70,9 +80,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public Handle
-{
-};
 
 class BGSSoundOutput;
 
@@ -148,14 +155,6 @@ public:
     BSReadWriteLock ExtraRWLock;
 };
 
-// src: PC_PDB_2019 (TESForm)
-class TESForm
-{
-public:
-    void* pVTable;
-    char pad08[0x12];
-    unsigned char cFormType;
-};
 
 // src: PC_PDB_2019 (TESObjectACTI)
 class TESObjectACTI : public TESForm
@@ -294,29 +293,6 @@ namespace RadioManager
 bool SetReceiverActive(BSPointerHandle<TESObjectREFR> aReceiver, bool abActive);
 }
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    // UnknownVirtual slots: not used here, kept only for the vtable layout.
-    virtual void UnknownVirtual08();
-    virtual void UnknownVirtual10();
-    virtual void UnknownVirtual18();
-    virtual void UnknownVirtual20();
-    virtual void UnknownVirtual28();
-    virtual void UnknownVirtual30();
-    virtual void UnknownVirtual38();
-    virtual void UnknownVirtual40();
-    virtual void UnknownVirtual48();
-    virtual void UnknownVirtual50();
-    virtual void UnknownVirtual58();
-    virtual void UnknownVirtual60();
-    virtual bool AddChange(int aiChangeFlags);
-    void* SourceFiles;                // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags;  // +18
-    unsigned char cFormType;          // +1A
-};
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
@@ -331,34 +307,10 @@ public:
     T* pPtr;  // guess
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
-
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSTArray<BSTEventSink<Event>*> Sinks;               // +00 guess
-    BSTArray<BSTEventSink<Event>*> PendingRegisters;    // +18 guess
-    BSTArray<BSTEventSink<Event>*> PendingUnregisters;  // +30 guess
-    BSSpinLock Lock;                                    // +48 guess
-    bool bNotifying;                                    // +50 guess
-};
 
 
-class BSHandleRefObject : public NiRefObject
-{
-};
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
+
 
 
 
@@ -489,9 +441,6 @@ public:
     DestructibleObjectData* pData;  // +08 guess
 };
 
-class BGSOpenCloseForm : public BaseFormComponent
-{
-};
 
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
 {
@@ -518,9 +467,6 @@ public:
     BGSTerminal* pTerminal;  // +08 guess
 };
 
-class BGSNavmeshableObject
-{
-};
 class TESObjectACTI : public TESBoundAnimObject,
                       public TESFullName,
                       public BGSModelMaterialSwap,
@@ -567,17 +513,7 @@ public:
 };
 
 
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
-template <class T>
-struct BSAutoLockWriteLockPolicy {
-    static void Lock(T& lock) { lock.LockForWrite(); }
-    static void Unlock(T& lock) { lock.UnlockWrite(); }
-};
 
 typedef BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> ReadGuard;
 typedef BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> WriteGuard;
@@ -757,14 +693,6 @@ public:
     BSReadWriteLock ExtraRWLock;
 };
 
-// src: PC_PDB_2019 (TESForm)
-class TESForm
-{
-public:
-    void* pVTable;
-    char pad08[0x12];
-    unsigned char cFormType;
-};
 
 // src: PC_PDB_2019 (TESObjectACTI)
 class TESObjectACTI : public TESForm
@@ -975,14 +903,6 @@ public:
     BSReadWriteLock ExtraRWLock;
 };
 
-// src: PC_PDB_2019 (TESForm)
-class TESForm
-{
-public:
-    void* pVTable;
-    char pad08[0x12];
-    unsigned char cFormType;
-};
 
 // src: PC_PDB_2019 (TESObjectACTI)
 class TESObjectACTI : public TESForm
@@ -1078,25 +998,6 @@ bool TESObjectREFR::SetReceiverVolume(float afVolume)
 namespace ns_TESObjectREFR_DetachFromParentRef3D {
 // src: PC_PDB_2019 0x1404824f0
 
-template<class T> class NiPointer
-{
-public:
-    NiPointer(T* p = nullptr) : m_pObject(p) { if (p) p->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    NiPointer& operator=(T* p)
-    {
-        if (m_pObject != p) {
-            T* pOld = m_pObject;
-            if (p) p->IncRefCount();
-            m_pObject = p;
-            if (pOld) pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 
 struct NiMatrixRow

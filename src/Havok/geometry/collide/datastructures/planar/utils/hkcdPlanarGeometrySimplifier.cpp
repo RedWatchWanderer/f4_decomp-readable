@@ -9,10 +9,10 @@
 #include "shared/HkReferencedObject.h"
 #include "shared/StackAlloc.h"
 #include "shared/ValueBuffer.h"
+#include "havok_base.h"
 
 // @f4 0x141feebb0
 namespace ns_hkndPlanarSimplificationImpl_Simplifier_ctor {
-struct hkContainerHeapAllocator {};
 class hkcdPlanarGeometryPlanesCollection;
 class hkcdPlanarEntityDebugger;
 class hkcdVertexGeometry;
@@ -23,15 +23,6 @@ template <typename T, T invalid, typename D> struct hkHandle { hkHandle() : m_va
 
 template <class T> struct hkRefPtr { T* m_pntr; };
 
-template <class T, class A>
-class hkArray
-{
-public:
-    hkArray() throw() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkcdPlanarEntity
 {
@@ -297,83 +288,15 @@ namespace ns_hkndPlanarSimplificationImpl_Simplifier_extractBoundaryPlanes {
 
 class hkMemoryAllocator;
 
-// src: Havok (hkResult)
-struct hkResult
-{
-    hkResult() {}
 
-    int m_enum;
-};
-
-// src: Havok (hkArrayUtil)
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-};
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
 
-// src: Havok (hkContainerHeapAllocator)
-struct hkContainerHeapAllocator
-{
-};
 
-// src: Havok (hkArray<T>, reduced)
-template <class T, class Allocator>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
-    T& operator[](int i) { return m_data[i]; }
-    const T& operator[](int i) const { return m_data[i]; }
 
-    void reserve(int n)
-    {
-        if (getCapacity() < n) {
-            int capacity2 = 2 * getCapacity();
-            int newCapacity = (n < capacity2) ? capacity2 : n;
-            hkArrayUtil::_reserve(hkContainerHeapAllocator_s_alloc, this, newCapacity, sizeof(T));
-        }
-    }
-
-    void setSize(int n)
-    {
-        reserve(n);
-        m_size = n;
-    }
-
-    T* m_data;                 // 00
-    int m_size;                // 08
-    int m_capacityAndFlags;    // 0c
-};
-
-// src: Havok (hkIntVector, reduced)
-class hkIntVector
-{
-public:
-    template <int I>
-    int getComponent() const
-    {
-        if (I == 0)
-            return _mm_cvtsi128_si32(m_quad);
-        return _mm_cvtsi128_si32(_mm_shuffle_epi32(m_quad, (I << 6) | (I << 4) | (I << 2) | I));
-    }
-
-    __m128i m_quad;
-};
 
 struct PlaneIdDiscriminant;
 
-// src: Havok (hkHandle: an id with an invalid value; plane ids keep a flip flag in bit 28)
-template <class T, T INVALID, class Discriminant>
-struct hkHandle
-{
-    T value() const { return m_value; }
-
-    T m_value;
-};
 
 namespace hkcdPlanarGeometryPrimitives
 {
@@ -492,27 +415,8 @@ void hkDeallocateStack_PolygonIdDiscriminant(void* ptr, int n) {
 namespace ns_hkAlgorithm_quickSortRecursive_EdgePolyPair {
 // src: PC_PDB_2019 0x141ff0120
 
-class hkBool {
-    char m_bool;
-public:
-    __forceinline hkBool() {}
-    __forceinline hkBool(bool b) : m_bool(static_cast<char>(b)) {}
-    __forceinline operator bool() const { return m_bool != 0; }
-};
 
-template <typename TYPE, uint32_t INVALID_VALUE, typename DISCRIMINANT>
-struct hkHandle {
-    TYPE m_value;
-    __forceinline hkHandle() {}
-    __forceinline hkHandle& operator=(hkHandle other) {
-        m_value = other.m_value;
-        return *this;
-    }
-};
 
-struct __declspec(align(16)) hkVector4f {
-    __m128 m_quad;
-};
 
 struct hkcdVertexGeometry { struct EdgeIdDiscriminant {}; };
 namespace hkndPlanarSimplificationImpl { struct EdgePolyPair { hkHandle<uint32_t, 4294967295U, hkcdVertexGeometry::EdgeIdDiscriminant> m_edgeId; uint32_t m_vPolyIdx; }; }
@@ -577,27 +481,8 @@ begin:
 namespace ns_hkAlgorithm_quickSortRecursive_PolyMtlPair {
 // src: PC_PDB_2019 0x141ff02d0
 
-class hkBool {
-    char m_bool;
-public:
-    __forceinline hkBool() {}
-    __forceinline hkBool(bool b) : m_bool(static_cast<char>(b)) {}
-    __forceinline operator bool() const { return m_bool != 0; }
-};
 
-template <typename TYPE, uint32_t INVALID_VALUE, typename DISCRIMINANT>
-struct hkHandle {
-    TYPE m_value;
-    __forceinline hkHandle() {}
-    __forceinline hkHandle& operator=(hkHandle other) {
-        m_value = other.m_value;
-        return *this;
-    }
-};
 
-struct __declspec(align(16)) hkVector4f {
-    __m128 m_quad;
-};
 
 struct hkcdVertexGeometry { struct VPolygonCollectionBase { struct VPolygonIdDiscriminant {}; }; };
 namespace hkndPlanarSimplificationImpl { struct PolyMtlPair { uint32_t m_materialId; hkHandle<uint32_t, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant> m_vPolyId; }; }
@@ -713,13 +598,6 @@ hkLocalArray::hkLocalArray(int32_t capacity)
 namespace ns_hkArray_dtor_EdgePolyPair {
 // src: PC_PDB_2019 0x140060630 (twin 0x141ff05d0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -751,13 +629,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_dtor_PolyMtlPair {
 // src: PC_PDB_2019 0x140060630 (twin 0x141ff0630)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1210,14 +1081,6 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 
 // @f4 0x141ff0ca0
 namespace ns_hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair_setSize {
-class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
 struct Elem {
     uint8_t unk00[8];
 };
@@ -1247,13 +1110,6 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 namespace ns_hkArray_clearAndDeallocate_EdgePolyPair {
 // src: PC_PDB_2019 0x140060630 (twin 0x141ff0d40)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1285,13 +1141,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_clearAndDeallocate_PolyMtlPair {
 // src: PC_PDB_2019 0x140060630 (twin 0x141ff0da0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1455,10 +1304,6 @@ HashSlot* hkArray_reserve_hkcdVertexGeometry(HashTable* table, HashSlot* slot, i
 // @f4 0x141ff1050
 namespace ns_hkArray_setSize_VPolygonCollectionBase {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -1468,13 +1313,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[4];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {
@@ -1498,10 +1336,6 @@ void hkArray<Elem, LocalAlloc>::setSize(int n) {
 // @f4 0x141ff10b0
 namespace ns_hkArray_setSize_hkndPlanarSimplificationImpl {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -1511,13 +1345,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[8];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {

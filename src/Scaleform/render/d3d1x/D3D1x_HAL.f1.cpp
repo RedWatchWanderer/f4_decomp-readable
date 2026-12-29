@@ -6,6 +6,7 @@
 #include <d3d11_1.h>
 #include <math.h>
 #include <d3d11.h>
+#include "shared/RefCounted.h"
 
 // @f4 0x142149550
 namespace ns_Scaleform_Render_operator_mul_Matrix2x4 {
@@ -2316,11 +2317,6 @@ void Scaleform_Render_HAL_RenderTargetEntry_operator_assign(RenderTargetEntry* d
 void Scaleform_ArrayDataBase_ResizeNoConstruct_RenderTargetEntry(RenderTargetArray* array, const void* source, uint64_t count);
 void Scaleform_Render_HAL_RenderTargetEntry_ctor_D3D1x_HAL(RenderTargetEntry* destination, const RenderTargetEntry* source);
 
-struct RefCounted {
-    virtual void unk00() = 0;
-    virtual void addRef() = 0;
-    virtual void release() = 0;
-};
 
 struct RenderTargetState {
     uint8_t unk00[0x20];

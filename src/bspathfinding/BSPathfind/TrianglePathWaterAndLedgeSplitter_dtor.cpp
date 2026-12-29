@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "shared/BSPathingRequest.h"
 
 // src: PC_PDB_2019 (ScrapHeap::Deallocate)
 class ScrapHeap
@@ -35,7 +36,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {
 };
 
-class BSPathingRequest;
 
 // src: PC_PDB_2019 (ISmoothingRayValidator, IPathingNodeGenerator: made on the scrap heap, destroyed through their
 // virtual destructors)

@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <xmmintrin.h>
+#include "havok_base.h"
 
 // @f4 0x141dfdbf0
 namespace ns_cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPNTBOperator {
@@ -63,13 +64,6 @@ hclObjectSpaceMeshMeshDeformPNTBOperator::hclObjectSpaceMeshMeshDeformPNTBOperat
 
 // @f4 0x141dfdcd0
 namespace ns_hkArray_dtor_hclObjectSpaceDeformer_LocalBlockPNTB {
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
 struct hkArray48 {
@@ -270,13 +264,6 @@ void hkArray::hkArrayBase_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockUn
 
 // @f4 0x141dfdf50
 namespace ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockPNTB {
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
 struct hkArray48 {

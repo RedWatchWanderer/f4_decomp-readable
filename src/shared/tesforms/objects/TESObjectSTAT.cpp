@@ -9,6 +9,10 @@
 #include "shared/ManagedObject.h"
 #include "shared/PoolState.h"
 #include "shared/ScrapBuffer.h"
+#include "shared/BGSNavmeshableObject.h"
+#include "BSFixedString.h"
+#include "BaseFormComponent.h"
+#include "TESForm.h"
 
 // @f4 0x140346230
 namespace ns_TESObjectSTATData_LoadFrom {
@@ -101,12 +105,6 @@ public:
     unsigned char pad08[8];
 };
 
-class BGSNavmeshableObject
-{
-public:
-    BGSNavmeshableObject() throw() : pNavmesh(0) {}
-    void* pNavmesh;
-};
 
 struct TESObjectSTATData
 {
@@ -340,14 +338,6 @@ public:
     float m_colorRemappingIndex;        // 38 MODC
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string);
-    const char* BSFixedString_QString() const;                            // the string (c_str)
-
-    const char* m_data;
-};
 
 class TESTexture
 {
@@ -654,13 +644,7 @@ extern "C" void TESObjectSTAT_Clone3D(Cls* self, void* a2, void** a3)
 namespace ns_GetComponentsTESObjectSTAT {
 // GetComponentsTESObjectSTAT  // src: PDB 1.10.155
 
-struct BaseFormComponent {
-    void* vtable;
-};
 
-struct TESForm : BaseFormComponent {
-    void* sourceFiles;  // 0x08
-};
 
 BaseFormComponent* __fastcall GetComponentsTESObjectSTAT(TESForm* apForm, unsigned int auiType)
 {

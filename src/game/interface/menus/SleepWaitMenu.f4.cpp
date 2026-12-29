@@ -19,6 +19,9 @@
 #include "shared/BSInputEventUser.h"
 #include "shared/IMenu.h"
 #include "shared/SWFToCodeFunctionHandler.h"
+#include "shared/NiColor.h"
+#include "MemoryManager.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x1412b0ba0
 namespace ns_SleepWaitMenu_ctor {
@@ -63,14 +66,6 @@ enum HUDColorTypes {
 enum BackgroundColorTypes {
     kBackgroundColor_Normal = 0,
     kBackgroundColor_HUD = 1,
-};
-// A colour.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class NiColor {
-public:
-    NiColor(float r, float g, float b) : r(r), g(g), b(b) {}
-    float r;
-    float g;
-    float b;
 };
 
 // A display object drawn with the game's shader effects.  src: PC_PDB_2019 (class name)
@@ -179,12 +174,6 @@ public:
     uint8_t pad90[0x50];
 };
 
-// A receiver of one kind of event.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 // A mode of the HUD.  src: PC_PDB_2019 (class name)
 namespace HUDMode {
@@ -362,18 +351,6 @@ SleepWaitMenu::SleepWaitMenu(const UIMessage&)
 
 // @f4 0x1412b0df0
 namespace ns_SleepWaitMenu_dtor {
-class SWFToCodeFunctionHandler {
-  unsigned refs;
-
-public:
-  virtual ~SWFToCodeFunctionHandler();
-};
-class BSInputEventUser {
-  bool inputEnabled;
-
-public:
-  virtual ~BSInputEventUser();
-};
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
   char menuState[0x50];
 };
@@ -396,7 +373,6 @@ struct BSPauseRequester {
 extern BSPauseRequester *BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent;
 class BSInputEnableLayer;
 class HUDModeType;
-class MemoryManager;
 extern void BSTEventSource_BGSAppPausedEvent_UnregisterSink(void *self, void *pSink);
 extern HUDModeType const &HUDMode_QSleepWaitMode();
 extern void SendHUDMessage_PopHudMode(HUDModeType const &arHUDMode);
@@ -435,7 +411,6 @@ template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned value;
 };
-class TESObjectREFR;
 template <class T, class Base> class BSPointerHandle : public Base {
 public:
   BSPointerHandle(const BSPointerHandle &other) { value = other.value; }
@@ -499,8 +474,6 @@ enum UI_MESSAGE_RESULTS
     kHandled = 0
 };
 
-class TESObjectREFR;
-class HandleManager;
 
 template <unsigned int IndexBits, unsigned int GenerationBits>
 class BSUntypedPointerHandle
@@ -508,11 +481,6 @@ class BSUntypedPointerHandle
     uint32_t packedHandle;
 };
 
-template <class T, class Storage>
-class BSPointerHandle
-{
-    Storage handle;
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -772,14 +740,7 @@ class GameMenuBase : public IMenu
 
 class BGSAppPausedEvent;
 
-template <class T>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-class BSGFxShaderFXTarget;
 
 class SleepWaitMenu : public GameMenuBase, public BSTEventSink<BGSAppPausedEvent>
 {
@@ -873,8 +834,6 @@ UI_MESSAGE_RESULTS SleepWaitMenu::ProcessMessage(UIMessage& message)
 
 // @f4 0x1412b1510
 namespace ns_SleepWaitMenu_ToggleOpenSleepWaitMenu {
-class BSFixedString;
-class TESObjectREFR;
 
 template <unsigned int IndexBits, unsigned int GenerationBits>
 class BSUntypedPointerHandle {
@@ -1027,7 +986,6 @@ private:
 }
 }
 
-class TESObjectREFR;
 
 template <unsigned IndexBits, unsigned GenerationBits>
 class BSUntypedPointerHandle {

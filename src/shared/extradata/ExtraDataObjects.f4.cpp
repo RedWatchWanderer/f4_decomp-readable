@@ -32,6 +32,20 @@
 #include "hkPlanarPrelude.h"
 #include "shared/BGSSaveLoadBuffer.h"
 #include "shared/BSAutoLockWriteLockPolicy.h"
+#include "BSSoundHandle.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "TESFileContainer.h"
+#include "NiPoint3A.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "OBJ_REFR.h"
+#include "shared/QUEST_DATA.h"
+#include "TESObjectREFR.h"
+#include "shared/HandleManager.h"
+#include "NiAVObject.h"
+#include "hknpCollisionTypes.h"
+#include "shared/SubgraphIdentifier.h"
 
 // @f4 0x1400b71e0
 namespace ns_ExtraAnimGraphManager_dtor {
@@ -243,14 +257,6 @@ struct MemoryContextScope {
     uint32_t uiSaved;
 };
 
-// src: PC_PDB_2019 (class name)
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint32_t unk10;
-};
 
 // src: PC_PDB_2019 (class name)
 class ExtraUsedMarkers : public BSExtraData {
@@ -379,13 +385,6 @@ struct MarkerUsedData {
     float fReservedUntil;               // 0x8
 };
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;                 // 0x08
-    uint8_t ucType;                     // 0x10 (guess)
-};
 
 class ExtraReservedMarkers : public BSExtraData {
 public:
@@ -503,10 +502,6 @@ done:
 namespace ns_ExtraLinkedRef_SetLinkedRef {
 class BGSKeyword;
 
-// src: PC_PDB_2019 (TESObjectREFR)
-class TESObjectREFR : public TESForm
-{
-};
 
 // src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore: the allocated size and whether the local buffer is in use)
 class BSTSmallArrayHeapAllocatorCore
@@ -541,15 +536,6 @@ public:
     T* end() { return size == 0 ? 0 : static_cast<T*>(this->QBuffer()) + size; }
 };
 
-// src: PC_PDB_2019 (BSExtraData: 0x18 bytes)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;          // 0x08
-    char cData10[0x18 - 0x10];
-};
 
 extern BGSKeyword* WorkshopStackedItemParentObject_pForm;   // a default keyword whose links are saved by form id
 extern BGSKeyword* WorkshopAcousticSpaceKeyword_DO_pForm;   // a second one
@@ -717,7 +703,6 @@ protected:
     TObject* m_pObject;
 };
 
-class HandleManager;
 
 
 // src: PDB 1.10.155 (the class template, its nested class Entry: the members, IsValid, QAge and IsInUse)
@@ -886,7 +871,6 @@ public:
 template <int N, int M>
 class BSUntypedPointerHandle {};
 
-class TESObjectREFR;
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -1128,7 +1112,6 @@ public:
 template <int N, int M>
 class BSUntypedPointerHandle {};
 
-class TESObjectREFR;
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -1324,12 +1307,6 @@ public:
     }
 };
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    uint32_t uiType;
-};
 
 class ExtraFriendHits : public BSExtraData {
 public:
@@ -1399,13 +1376,6 @@ public:
     uint32_t Add(A1, A2);
 };
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint64_t unk010;
-};
 
 class ExtraFactionChanges : public BSExtraData {
 public:
@@ -1481,10 +1451,6 @@ template<class T> struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {
             new (static_cast<T*>(data) + index) T(value);
     }
 };
-class TESForm : public BaseFormComponent {
-public:
-    char formState[24];
-};
 class TESBoundAnimObject : public TESForm {
 public:
     char boundState[0x48];
@@ -1496,12 +1462,6 @@ public:
 };
 class TESActorBase : public TESBoundAnimObject, public TESActorBaseData {};
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    char cType[8];
-};
 class ExtraFactionChanges : public BSExtraData {
 public:
     bool bRemoveCrimeFaction;
@@ -1955,15 +1915,6 @@ namespace BSResource
     };
 }
 
-// Handle of a playing sound. The type and its 8-byte size are from PC_PDB_2019 (ExtraSayToTopicInfo::SoundHandle);
-// the field names are reasoned.
-class BSSoundHandle
-{
-public:
-    uint32_t uiSoundID;
-    bool bAssumeSuccess;
-    uint8_t eState;
-};
 
 // Base of every piece of extra data attached to a reference. // src: RTTI (??_7BSExtraData@@6B@)
 // Its 0x18-byte size follows from ExtraSayToTopicInfo's first field; the field names are reasoned.
@@ -2165,16 +2116,6 @@ struct BGSRefAliasInstanceData
     const BSTArray<TESPackage*, BSTArrayHeapAllocator>* pPackArrayA;
 };
 
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes; the field names are reasoned).
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
-};
 
 // Write-lock policy for the engine's scoped lock guard (the name is a guess).
 template <class T>
@@ -2194,15 +2135,6 @@ public:
     uint32_t uiPrevious;
 };
 
-// The base of every extra data entry (the field names are reasoned).
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint8_t ucType;
-};
 
 class ExtraAliasInstanceArray : public BSExtraData
 {
@@ -2242,14 +2174,6 @@ void ExtraAliasInstanceArray::AddAlias(TESQuest* apQuest, const BGSRefAlias* apA
 
 // @f4 0x1400bf330
 namespace ns_ExtraAliasInstanceArray_ForEachAlias {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 class BSAutoReadLock {
 public:
@@ -2305,13 +2229,6 @@ public:
     }
 };
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint64_t unk010;
-};
 
 class ExtraAliasInstanceArray : public BSExtraData {
 public:
@@ -2336,20 +2253,9 @@ void ExtraAliasInstanceArray::ForEachAlias(TESObjectREFRDef::IAliasFunctor& arkF
 
 // @f4 0x1400bf3e0
 namespace ns_ExtraAliasInstanceArray_FindCurrentPackage {
-class Actor;
 class TESQuest;
 class BGSRefAlias;
 
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -2402,15 +2308,6 @@ struct BGSRefAliasInstanceData
     BSTArray<TESPackage*>* pInstancedPackagesA;
 };
 
-// src: PC_PDB_2019 (BSExtraData, 24 bytes)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    unsigned int uiType;
-};
 
 // src: PC_PDB_2019 (ExtraAliasInstanceArray, 56 bytes: pAliasArrayA at 0x18, AliasArrayLock at 0x30)
 class ExtraAliasInstanceArray : public BSExtraData
@@ -2458,16 +2355,6 @@ public:
     T& operator[](uint32_t auiIndex) { return ((T*)this->data)[auiIndex]; }
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead() throw();
-    void UnlockRead() throw();
-
-    uint32_t uiWriterThread;     // 00
-    uint32_t uiLock;             // 04
-};
 
 // src: PC_PDB_2019 (BSAutoReadLock: holds a read lock for its scope)
 class BSAutoReadLock
@@ -2479,70 +2366,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-// src: PC_PDB_2019 (TESForm; only the editor-ID virtual, slot 58)
-class TESForm
-{
-public:
-    virtual void VirtualSlot00();
-    virtual void VirtualSlot01();
-    virtual void VirtualSlot02();
-    virtual void VirtualSlot03();
-    virtual void VirtualSlot04();
-    virtual void VirtualSlot05();
-    virtual void VirtualSlot06();
-    virtual void VirtualSlot07();
-    virtual void VirtualSlot08();
-    virtual void VirtualSlot09();
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
-    virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
-    virtual void VirtualSlot21();
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
-    virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
-    virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
-    virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
-    virtual void VirtualSlot44();
-    virtual void VirtualSlot45();
-    virtual void VirtualSlot46();
-    virtual void VirtualSlot47();
-    virtual void VirtualSlot48();
-    virtual void VirtualSlot49();
-    virtual void VirtualSlot50();
-    virtual void VirtualSlot51();
-    virtual void VirtualSlot52();
-    virtual void VirtualSlot53();
-    virtual void VirtualSlot54();
-    virtual void VirtualSlot55();
-    virtual void VirtualSlot56();
-    virtual void VirtualSlot57();
-    virtual const char* GetFormEditorID() const throw();
-};
 
 class TESQuest : public TESForm
 {
@@ -2680,22 +2503,7 @@ public:
     }
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
 
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
-
-template <class T>
-struct BSAutoLockWriteLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForWrite(); }
-    static void Unlock(T& arLock) { arLock.UnlockWrite(); }
-};
 
 class BGSLoadGameBuffer
 {
@@ -2719,14 +2527,6 @@ struct BGSRefAliasInstanceData
     void* pInstancedPackages;
 };
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint8_t ucType;
-};
 
 class ExtraAliasInstanceArray : public BSExtraData
 {
@@ -2777,32 +2577,8 @@ public:
     BSPointerHandle() {}
 };
 
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes).
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
 
-    uint32_t uiWriterThread;      // meaning reasoned
-    volatile uint32_t uiLockCount; // meaning reasoned
-};
 
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
-
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint16_t usFlags;
-    uint8_t cEtype;
-};
 
 class BaseExtraList {
 public:
@@ -2844,57 +2620,12 @@ public:
     T& operator[](uint32_t auiIndex) { return static_cast<T*>(QBuffer())[auiIndex]; }
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 class TESFileArray;
-struct TESFileContainer { const TESFileArray* pSourceFiles; };  // member name inferred
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;               // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags; // +18
-    unsigned char cFormType;          // +1A
-};
 
-class __declspec(align(16)) NiPoint3A : public NiPoint3
-{
-};
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*> pSinksA;
-    BSTArray<BSTEventSink<Event>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 
@@ -2904,12 +2635,6 @@ namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class TESObjectCELL;
 class TESBoundObject;
-struct OBJ_REFR
-{
-    NiPoint3A Angle;                    // +00 guess
-    NiPoint3A Location;                 // +10 guess
-    TESBoundObject* pObjectReference;   // +20 name guess
-};
 
 class LOADED_REF_DATA;
 class BGSInventoryList;
@@ -2934,10 +2659,6 @@ public:
     BSTSmartPointer<ExtraDataList> spExtraList; // +100
 };
 
-struct QUEST_DATA {
-    float fQuestDelayTime;
-    uint16_t usFlags;
-};
 
 class TESQuest : public TESForm {
 public:
@@ -3037,7 +2758,6 @@ void ExtraAliasInstanceArray::FinishLoadGame(TESObjectREFR* apRef)
 
 // @f4 0x1400bff60
 namespace ns_ExtraAliasInstanceArray_SaveGame {
-class TESForm;
 
 class BGSBaseAlias {
 public:
@@ -3053,21 +2773,7 @@ struct BGSRefAliasInstanceData {
     uint64_t unk10;
 };
 
-class BSReadWriteLock {
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
 
-    void LockForRead();
-    void UnlockRead();
-};
-
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
 class BGSSaveGameBuffer {
 public:
@@ -3112,12 +2818,6 @@ public:
     TESForm* pForm;
 };
 
-class BSExtraData {
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -3200,13 +2900,6 @@ public:
     }
 };
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint64_t unk010;
-};
 
 class ExtraAliasInstanceArray : public BSExtraData {
 public:
@@ -3491,15 +3184,6 @@ public:
     }
 };
 
-// The base of every extra data entry.  src: PC_PDB_2019 BSExtraData (layout)
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint16_t usFlags;
-    uint8_t cEtype;
-};
 
 // src: PC_PDB_2019 ExtraTextDisplayData (layout)
 class ExtraTextDisplayData : public BSExtraData {
@@ -3667,10 +3351,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class Untyped>
-class BSPointerHandle : public Untyped
-{
-};
 
 // src: PDB 1.10.155 (Entry with its members, IsValid, IsInUse, QAge)
 template <class Handle>
@@ -3694,7 +3374,6 @@ public:
 // instance of a class-template static the shared map does not name, read through its placeholder
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 
 // src: PDB 1.10.155 (GetSmartPointer and its parameters)
 template <class T, class Manager>
@@ -3737,15 +3416,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x20)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-private:
-    uint8_t unknown008[0x18];
-};
 
 // src: PDB 1.10.155 (bases)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -4366,10 +4036,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class Untyped>
-class BSPointerHandle : public Untyped
-{
-};
 
 // src: PDB 1.10.155 (Entry with its members, IsValid, IsInUse, QAge)
 template <class Handle>
@@ -4393,7 +4059,6 @@ public:
 // instance of a class-template static the shared map does not name, read through its placeholder
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 
 // src: PDB 1.10.155 (GetSmartPointer and its parameters)
 template <class T, class Manager>
@@ -4436,15 +4101,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x20)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-private:
-    uint8_t unknown008[0x18];
-};
 
 // src: PDB 1.10.155 (bases)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -4599,10 +4255,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class Untyped>
-class BSPointerHandle : public Untyped
-{
-};
 
 // src: PDB 1.10.155 (Entry with its members, IsValid, IsInUse, QAge)
 template <class Handle>
@@ -4626,7 +4278,6 @@ public:
 // instance of a class-template static the shared map does not name, read through its placeholder
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 
 // src: PDB 1.10.155 (GetSmartPointer and its parameters)
 template <class T, class Manager>
@@ -4669,15 +4320,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x20)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-private:
-    uint8_t unknown008[0x18];
-};
 
 // src: PDB 1.10.155 (bases)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -4798,10 +4440,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class Untyped>
-class BSPointerHandle : public Untyped
-{
-};
 
 // src: PDB 1.10.155 (Entry with its members, IsValid, IsInUse, QAge)
 template <class Handle>
@@ -4825,7 +4463,6 @@ public:
 // instance of a class-template static the shared map does not name, read through its placeholder
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 
 // src: PDB 1.10.155 (GetSmartPointer and its parameters)
 template <class T, class Manager>
@@ -4868,15 +4505,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x20)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-private:
-    uint8_t unknown008[0x18];
-};
 
 // src: PDB 1.10.155 (bases)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -5010,57 +4638,6 @@ extern const BSFixedString DestructionNodeNameSC;  // the node name breakable ob
 
 void* AllocateDefaultAlignedBytes(size_t stSize);
 
-// src: PC_PDB_2019 (class and member names).  Reasoned virtual slot.
-class NiAVObject {
-public:
-    virtual ~NiAVObject();
-    virtual void Virtual001();
-    virtual void Virtual002();
-    virtual void Virtual003();
-    virtual void Virtual004();
-    virtual void Virtual005();
-    virtual void Virtual006();
-    virtual void Virtual007();
-    virtual void Virtual008();
-    virtual void Virtual009();
-    virtual void Virtual010();
-    virtual void Virtual011();
-    virtual void Virtual012();
-    virtual void Virtual013();
-    virtual void Virtual014();
-    virtual void Virtual015();
-    virtual void Virtual016();
-    virtual void Virtual017();
-    virtual void Virtual018();
-    virtual void Virtual019();
-    virtual void Virtual020();
-    virtual void Virtual021();
-    virtual void Virtual022();
-    virtual void Virtual023();
-    virtual void Virtual024();
-    virtual void Virtual025();
-    virtual void Virtual026();
-    virtual void Virtual027();
-    virtual void Virtual028();
-    virtual void Virtual029();
-    virtual void Virtual030();
-    virtual void Virtual031();
-    virtual void Virtual032();
-    virtual void Virtual033();
-    virtual void Virtual034();
-    virtual void Virtual035();
-    virtual void Virtual036();
-    virtual void Virtual037();
-    virtual void Virtual038();
-    virtual void Virtual039();
-    virtual void Virtual040();
-    virtual void Virtual041();
-    virtual void Virtual042();
-    virtual void Virtual043();
-    virtual void Virtual044();
-    virtual void Virtual045();
-    virtual NiAVObject* GetObjectByName(const BSFixedString& arName);
-};
 
 
 
@@ -5421,8 +4998,6 @@ public:
 };
 
 class hknpBody;
-class hknpMotion;
-class hknpShape;
 class hknpBSWorld;
 class hknpWorld;
 class hknpMotionManager;
@@ -5432,19 +5007,7 @@ struct hknpBodyIdBaseDiscriminant {};
 struct hknpMotionIdBaseDiscriminant {};
 struct hknpMotionPropertiesIdBaseDiscriminant {};
 
-// src: PDB 1.10.155 (the handle base and the two constructors)
-struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
-{
-	hknpBodyId() {}
-	explicit hknpBodyId(int i) : hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>(i) {}
-};
 
-// src: PDB 1.10.155 (the handle base and the two constructors)
-struct hknpMotionId : public hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant>
-{
-	hknpMotionId() {}
-	explicit hknpMotionId(int i) : hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant>(i) {}
-};
 
 // src: PDB 1.10.155 (the handle base and the enumerators)
 struct hknpMotionPropertiesId : public hkHandle<unsigned short, 65535, hknpMotionPropertiesIdBaseDiscriminant>
@@ -5475,14 +5038,6 @@ public:
 	uint8_t unknown06c[0x90 - 0x6c];
 };
 
-// src: PDB 1.10.155 (the member used and the size, 0x80)
-class hknpMotion
-{
-public:
-	uint8_t unknown000[0x38];
-	hknpMotionPropertiesId m_motionPropertiesId; // +0x38
-	uint8_t unknown03a[0x80 - 0x3a];
-};
 
 // src: PDB 1.10.155 (the two access methods and the size, 0x38)
 class hknpThreadSafetyCheck
@@ -5817,9 +5372,7 @@ namespace ns_ExtraFurnitureEntryData_ctor {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class IKeywordFormBase;
 enum IO_TASK_PRIORITY : int;
-struct SubgraphIdentifier { uint64_t ulIdentifier; };
 class QueuedFile {
 public:
     virtual ~QueuedFile();
@@ -5942,13 +5495,6 @@ extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 class ScrapHeap;
 
-// The allocator of a BSScrapArray.  src: RTTI (BSScrapArrayAllocator)
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* pScrapHeap;
-    void* data;
-    uint32_t capacity;
-};
 
 // A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
 struct Unknown_Functor {
@@ -5956,13 +5502,6 @@ struct Unknown_Functor {
     BSScrapArrayAllocator* allocator;
 };
 
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString::QString)
-class BSFixedString {
-public:
-    const char* QString() const;
-
-    const char* data;
-};
 
 // The in-place buffer of a fixed-length string.  src: PC_PDB_2019 FixedLengthMemoryManagementPol<char,260>
 struct Unknown_Buffer {
@@ -6684,7 +6223,6 @@ public:
     Handle kHandle;
 };
 
-class HandleManager;
 
 struct HandleTableEntry {
     uint32_t iBits;
@@ -7269,7 +6807,6 @@ struct Unknown_Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-class TESForm;
 
 // A pair of values.  src: PC_PDB_2019 BSTTuple<BSFixedString,TESForm*>
 template <class T1, class T2>

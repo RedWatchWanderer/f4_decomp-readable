@@ -6,6 +6,8 @@
 #include <new>
 #include <stddef.h>
 #include <intrin.h>
+#include "NiMatrix3.h"
+#include "shared/FixedString.h"
 
 // @f4 0x141c1a730
 namespace ns_BSMultiTargetTreadTransfController_LoadBinary {
@@ -437,15 +439,11 @@ struct NiPoint3 {
     z = p.z;
   }
 };
-struct NiMatrix3;
 struct NiQuaternion {
   void ToRotation(NiMatrix3 &result) const;
   float w, x, y, z;
   void Slerp(float weight, const NiQuaternion &from,
                      const NiQuaternion &to);
-};
-struct NiMatrix3 {
-  __declspec(align(16)) float rows[3][4];
 };
 extern const NiPoint3 NiQuatTransform_INVALID_TRANSLATE;
 extern const NiQuaternion NiQuatTransform_INVALID_ROTATE;
@@ -559,10 +557,6 @@ uint64_t BSMultiTargetTreadTransfController_GetInterpolatorID(uint64_t arg1, uin
 // @f4 0x141c1af60
 namespace ns_BSMultiTargetTreadTransfController_GetInterpolatorIndex {
 struct StringEntry;
-struct FixedString
-{
-    StringEntry* entry;
-};
 
 struct NamedObject
 {

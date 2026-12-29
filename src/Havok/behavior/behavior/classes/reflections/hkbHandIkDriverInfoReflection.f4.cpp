@@ -3,6 +3,8 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <new>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x1419b59f0
 namespace ns_hkbHandIkDriverInfo_dtor {
@@ -27,13 +29,6 @@ struct hkContainerHeapAllocator
 	};
 };
 
-class hkStringPtr
-{
-public:
-	~hkStringPtr();
-
-	const char* m_stringAndFlag;
-};
 
 namespace hkArrayUtil
 {
@@ -47,59 +42,8 @@ namespace hkArrayUtil
 	}
 }
 
-template <typename T, typename Allocator = hkContainerHeapAllocator>
-class hkArray
-{
-public:
-	enum
-	{
-		CAPACITY_MASK = 0x3fffffff,
-		DONT_DEALLOCATE_FLAG = 0x80000000
-	};
 
-	__forceinline ~hkArray()
-	{
-		clear();
-		releaseMemory();
-	}
 
-	__forceinline int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-	__forceinline void clear()
-	{
-		hkArrayUtil::destruct<T>(m_data, m_size);
-		m_size = 0;
-	}
-
-	__forceinline void releaseMemory()
-	{
-		if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-		{
-			Allocator::Allocator::get(&m_data).bufFree(m_data, getCapacity() * sizeof(T));
-		}
-		m_data = 0;
-		m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-	}
-
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-};
-
-class hkBaseObject
-{
-public:
-	virtual ~hkBaseObject() {}
-};
-
-class hkReferencedObject : public hkBaseObject
-{
-public:
-	virtual ~hkReferencedObject() {}
-
-	unsigned short m_memSizeAndFlags;
-	short m_referenceCount;
-};
 
 struct hkbHandIkDriverInfoHand
 {

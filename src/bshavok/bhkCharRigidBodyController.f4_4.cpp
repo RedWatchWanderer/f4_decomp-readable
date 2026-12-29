@@ -9,6 +9,10 @@
 #include "BSScrapArray.h"
 #include <new>
 #include "shared/BSTArrayIteratorBase.h"
+#include "shared/hknpThreadSafetyCheck.h"
+#include "hknpCollisionTypes.h"
+#include "NiPointer.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x141dcb6a0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -17,17 +21,7 @@ namespace ns_bhkCharRigidBodyController_GetCurrentCollisionsImpl {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class hknpThreadSafetyCheck {
-public:
-  void acquireReadAccess();
-  void releaseReadAccess();
-};
-struct hknpBody {
-  char data[0x90];
-};
 struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, hknpBodyIdBaseDiscriminant> {
-};
 struct hknpBodyManager {
   char bodyPoolState[0x10];
   hkArray<hknpBody> m_bodies;
@@ -58,29 +52,7 @@ public:
   hknpWorld *GetWorldNP() const { return spWorldNP.val(); }
 };
 
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  T *operator->() const { return m_pObject; }
-  operator T *() const { return m_pObject; }
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-};
 
-template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
-  T *current;
-  explicit BSTArrayIterator(T *p) : current(p) {}
-  T &operator*() const { return *current; }
-  BSTArrayIterator &operator++() {
-    ++current;
-    return *this;
-  }
-  bool operator!=(const BSTArrayIterator &other) const {
-    return current != other.current;
-  }
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {

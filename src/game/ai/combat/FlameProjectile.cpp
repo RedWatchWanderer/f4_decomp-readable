@@ -11,6 +11,9 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "BSTEventSink.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140fb6d60
 namespace ns_FlameProjectile_lambda_3917b636_operator_call {
@@ -114,32 +117,9 @@ public:
     char pad1b[0x20 - 0x1b];
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual void RefSlot0() = 0;
-    uint32_t refCount;                  // 0x28
-    uint32_t pad2c;
-};
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual void SinkSlot0() = 0;
-};
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual void HolderSlot0() = 0;
-};
 
-class IKeywordFormBase
-{
-public:
-    virtual void KeywordSlot0() = 0;
-};
 
 class Projectile_ctor_ProjectileLaunchData_ : public TESForm, public BSHandleRefObject,
     public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>,

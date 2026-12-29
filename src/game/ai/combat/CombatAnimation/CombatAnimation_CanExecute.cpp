@@ -1,6 +1,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
+#include "BSTSingletonImplicit.h"
 
 class TESForm;
 class TESObjectREFR;
@@ -151,12 +152,6 @@ public:
     TESForm* pObjects[1];
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 class TESIdleManager
 {

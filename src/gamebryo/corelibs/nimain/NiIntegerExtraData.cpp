@@ -7,6 +7,8 @@
 #include <stddef.h>
 #include <new>
 #include <xmmintrin.h>
+#include "NiExtraData.h"
+#include "MemoryManager.h"
 
 // @f4 0x141bb5460
 namespace ns_NiIntegerExtraData_CreateClone {
@@ -310,14 +312,6 @@ namespace ns_NiIntegerExtraData_IsEqual {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-// Private stand-ins until include/ has the types.
-// src: RTTI (NiObject)
-// src: RTTI (NiExtraData); name after CommonLibF4 NiExtraData.h
-class NiExtraData : public NiObject
-{
-public:
-    BSFixedString name;   // 010
-};
 
 // src: RTTI (NiIntegerExtraData); the field as the NIF format names it (src: nif.xml (NifTools), Integer Data).
 class NiIntegerExtraData : public NiExtraData
@@ -343,10 +337,6 @@ namespace ns_NiIntegerExtraData_CreateObject {
 // The per-thread allocation context id.  src: reasoned name
 extern __declspec(thread) uint32_t etMemContextS;
 
-// The engine's heap.  src: reasoned name
-struct MemoryManager {
-    char unknown000[1];
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;

@@ -3,6 +3,8 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "BSReadWriteLock.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
 
 // @f4 0x14037fe10
 namespace ns_BGSLocation_SetKeywordData {
@@ -12,35 +14,9 @@ extern __declspec(thread) uint32_t etMemContextS;
 
 // src: PC_PDB_2019 (class name)
 
-class BSReadWriteLock {
-
-public:
-
-    // src: PC_PDB_2019 0x141b109b0
-
-    void LockForWrite();
-
-    // src: PC_PDB_2019 0x141b10c00
-
-    void UnlockWrite();
-
-    uint32_t unk00;
-
-    uint32_t unk04;
-
-};
 
 // src: PC_PDB_2019 (class name)
 
-template <class T>
-
-struct BSAutoLockWriteLockPolicy {
-
-    static void Lock(T& lock) { lock.LockForWrite(); }
-
-    static void Unlock(T& lock) { lock.UnlockWrite(); }
-
-};
 
 // Sets the thread's memory-context id for its lifetime.
 

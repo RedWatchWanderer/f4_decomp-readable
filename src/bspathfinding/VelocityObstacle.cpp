@@ -862,20 +862,6 @@ namespace VelocityObstacle
 
 // @f4 0x142564310
 namespace ns_VelocityObstacle_Utilities_BuildVOForMovingSphere_float {
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3& operator=(const NiPoint3& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 namespace VelocityObstacle {
 
@@ -941,11 +927,6 @@ extern "C" uint32_t BSTObjectArena_Add_VelocityObstacle(BSTObjectArena_Add_BSSub
 
 // @f4 0x142564ec0
 namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_ConstructItems_NiPoint3 {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-};
 
 template<unsigned N>
 class BSTSmallArrayHeapAllocator {

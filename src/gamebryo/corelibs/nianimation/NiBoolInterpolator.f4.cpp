@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x141c33d60
 namespace ns_NiBoolInterpolator_CreateClone {
@@ -19,27 +20,6 @@ public:
 
 class NiCloningProcess;
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject) {}
-    NiPointer& operator=(const NiPointer& arPointer)
-    {
-        if (m_pObject != arPointer.m_pObject)
-        {
-            T* pOld = m_pObject;
-            T* pNew = arPointer.m_pObject;
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* m_pObject;
-};
 
 class NiObject : public NiRefObject
 {

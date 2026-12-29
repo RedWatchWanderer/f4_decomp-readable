@@ -24,6 +24,13 @@
 #include "shared/BSTScatterTableTraits.h"
 #include "shared/CombatBehaviorAction.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "shared/CombatState.h"
+#include "shared/CombatInventory.h"
+#include "shared/CombatBehaviorEventSink.h"
+#include "BSFixedString.h"
+#include "shared/BGSSaveGameBuffer.h"
 
 // @f4 0x14116d280
 namespace ns_CombatBehaviorFaceAngle_Update {
@@ -96,23 +103,7 @@ class BSTArray : public Allocator, public BSTArrayBase
 {
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*> pSinksA;
-    BSTArray<BSTEventSink<Event>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 
 class IAnimationGraphManagerHolder
 {
@@ -273,10 +264,8 @@ public:
 };
 
 class CombatBehaviorController;
-class CombatState;
 class CombatGroup;
 
-class CombatInventory;
 class CombatBlackboard;
 class TESCombatStyle;
 
@@ -452,7 +441,6 @@ namespace ns_CombatBehaviorCheckUnreachableTarget_Update {
 
 class CombatBehaviorController;
 class CombatGroup;
-class CombatInventory;
 
 template <class T, template<class> class RefManager = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {
 public:
@@ -795,10 +783,8 @@ public:
 extern float fCombatUnreachableTargetCheckTime_uValue_str;
 extern float fCombatUnreachableTargetCurrentScoreMult_uValue_str;
 extern float fCombatUnreachableTargetPlayerScoreMult_uValue_str;
-class CombatBehaviorAction {};
 class CombatUnreachableTargetAddedEvent;
 class CombatAreaChangedEvent;
-template <class T, class Event> class CombatBehaviorEventSink {};
 class CombatBehaviorCheckUnreachableTarget
     : public CombatBehaviorAction,
       public CombatBehaviorEventSink<CombatBehaviorCheckUnreachableTarget, const CombatUnreachableTargetAddedEvent>,
@@ -1161,7 +1147,6 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 {
 };
 
-class BSFixedString;
 class CombatDelegateBase;
 class CombatBehaviorTree;
 class CombatEventSource
@@ -1270,7 +1255,6 @@ public:
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 
 // Pathing request types (layouts from the PC_PDB_2019 types in other packs; only the members up to the goal).
@@ -1629,7 +1613,6 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 {
 };
 
-class BSFixedString;
 class CombatDelegateBase;
 class CombatBehaviorTree;
 class CombatEventSource
@@ -1738,7 +1721,6 @@ public:
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 
 // Pathing request types (layouts from the PC_PDB_2019 types in other packs; only the members up to the goal).

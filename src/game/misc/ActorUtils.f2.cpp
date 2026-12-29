@@ -7,6 +7,12 @@
 #include "NiRefObject.h"
 #include <new>
 #include <emmintrin.h>
+#include "shared/Handler.h"
+#include "BSTSingletonImplicit.h"
+#include "TESForm.h"
+#include "BSHandleRefObject.h"
+#include "BSTEventSink.h"
+#include "IAnimationGraphManagerHolder.h"
 
 // @f4 0x140ca67a0
 namespace ns_ActorUtils_ApplyActorRotation {
@@ -132,11 +138,6 @@ float ActorUtils_GetActorAimLooking(Vec2* a, Vec2* b)
 
 // @f4 0x140ca6f90
 namespace ns_ActorUtils_ShouldFrenziedAttack {
-struct Handler
-{
-    virtual void vf0();
-    virtual float vf1(void* p);
-};
 
 struct Aggressor
 {
@@ -197,12 +198,6 @@ public:
     void* unk38;
 };
 
-template <class T>
-class BSTSingletonImplicit : public Base
-{
-public:
-    static T& QInstance();
-};
 
 class SubObj : public Base
 {
@@ -256,7 +251,6 @@ class ActorValueInfo;
 class MagicItem;
 class TESActorBase;
 class TESClass;
-class TESForm;
 class TESRace;
 
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
@@ -270,14 +264,6 @@ namespace BSContainer
     };
 }
 
-// src: PDB 1.10.155 (class; the size, 0x20)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t unknown008[0x18];
-};
 
 // src: PC_PDB_2019 0x140054d70 (GetPropertyValue); src: PDB 1.10.155 (class; the size, 0x10)
 class BGSPropertySheet
@@ -458,20 +444,7 @@ private:
     void* Reserve();
 };
 
-// src: PDB 1.10.155 (class; the size, 0x10)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-};
 
-// src: PDB 1.10.155 (class template; the size, 0x8)
-template <class TEvent>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
@@ -479,12 +452,6 @@ namespace BGSInventoryListEvent
 {
     struct Event;
 }
-// src: PDB 1.10.155 (class IAnimationGraphManagerHolder)
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 // src: PDB 1.10.155 (class and the first bases; the size, 0x110)
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>,

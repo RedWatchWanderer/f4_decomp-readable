@@ -15,16 +15,16 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "shared/NiFrustum.h"
+#include "TESObjectREFR.h"
+#include "ScriptLocals.h"
+#include "shared/ConsoleLog.h"
+#include "AIProcess.h"
+#include "shared/ActorHandle.h"
+#include "NiAVObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14051d240
 namespace ns_Script_SetClipDistFunction {
-struct SCRIPT_PARAMETER {
-    const char* pParamName;
-    uint32_t eParamType;
-    bool bOptional;
-};
-class TESObjectREFR;
-class ScriptLocals;
 
 class NiCamera {
 public:
@@ -205,16 +205,8 @@ bool Script::SetClipDistFunction(const SCRIPT_PARAMETER* apParameters, const cha
 
 // @f4 0x140523090
 namespace ns_Script_SetCameraFOV {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
@@ -293,11 +285,7 @@ bool Cmd_SetCameraFOV_Execute(const SCRIPT_PARAMETER* parameters, const char* co
 
 // @f4 0x1405266c0
 namespace ns_Script_ModifyFaceGen {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
-class ConsoleLog;
 class Script;
-class AIProcess;
 class Actor;
 class BSFaceGenNiNode {
 public:
@@ -332,9 +320,6 @@ public:
 struct FaceSettings {
   char settings[0x34f0];
   bool modified;
-};
-struct ActorHandle {
-  unsigned value;
 };
 extern FaceSettings *BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
 extern ConsoleLog *BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -438,16 +423,8 @@ bool Script::ModifyFaceGen(const SCRIPT_PARAMETER *apParameters,
 
 // @f4 0x140527710
 namespace ns_Script_SetBloodParam {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
@@ -457,7 +434,6 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
                    TESObjectREFR* refObject, TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals,
                    ...);
 
-class NiAVObject;
 
 // The reference class's virtual functions up to slot 140 (vtable offset 0x460); the earlier slots are not used here.
 class TESObjectREFRVirtuals140 {
@@ -1049,9 +1025,6 @@ bool Script::TestAimFunction(const SCRIPT_PARAMETER* apParameters, const char* a
 
 // @f4 0x14052fac0
 namespace ns_Script_UpdateGodraySettings {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
-class TESObjectREFR;
 
 class NiColor {
 public:
@@ -1386,8 +1359,6 @@ bool Script::UpdateGodraySettings(const SCRIPT_PARAMETER *apParameters, const ch
 
 // @f4 0x1405319e0
 namespace ns_Script_UpdateHBAOSettings {
-class TESObjectREFR;
-class ScriptLocals;
 
 // ---------------------------------------------------------------------------------------------------------------
 // NVIDIA HBAO+ 3.0 parameters (public GFSDK_SSAO.h shape; offsets checked against the listing)
@@ -1705,13 +1676,10 @@ bool Script::UpdateHBAOSettings(const SCRIPT_PARAMETER *apParameters, const char
 // @f4 0x14053c950
 namespace ns_ArrayPartitionRecursive_BSPointerHandle_TESObjectREFR {
 class ScrapHeap;
-class TESObjectREFR;
 template <unsigned IndexBits, unsigned AgeBits>
 class BSUntypedPointerHandle {
     unsigned handle;
 };
-template <class T, class Handle>
-class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ReferenceHandle;
 
 template <class K, class V>

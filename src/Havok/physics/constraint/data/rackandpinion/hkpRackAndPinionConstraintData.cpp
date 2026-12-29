@@ -215,20 +215,7 @@ int hkpRackAndPinionConstraintData::getType() const
 
 // @f4 0x141f76f80
 namespace ns_hkpRackAndPinionConstraintData_isValid {
-// src: PC_PDB_2019 0x141f76f80
-class hkBool
-{
-public:
-    hkBool(bool b) { m_bool = (char)b; }
-    char m_bool;
-};
 
-class hkRotationf
-{
-public:
-    bool isOrthonormal(float epsilon = 1e-5f) const;
-    __m128 m_col[3];
-};
 
 namespace hkMath
 {

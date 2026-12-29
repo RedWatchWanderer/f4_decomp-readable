@@ -1,5 +1,6 @@
 // Functions of Havok/common/base/classes/reflections/hkStringObjectReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141de5f90
 namespace ns_hkStringObject_scalar_deleting_dtor {
@@ -49,13 +50,6 @@ public:
     uint16_t m_memSizeAndFlags;
 };
 
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-
-    uint8_t unk00[0x8];
-};
 
 class __declspec(novtable) hkStringObject : public hkReferencedObject
 {

@@ -17,6 +17,9 @@
 #include "NiPoint3A.h"
 #include <DirectXMath.h>
 #include <intrin.h>
+#include "shared/FindTriangleForLocationFilter.h"
+#include "shared/BSNavmeshEdgeExtraInfo.h"
+#include "NiPointer.h"
 
 // @f4 0x1424b06b0
 namespace ns_BSNavmesh_ComputeLogicalBounds {
@@ -241,8 +244,6 @@ NiPoint3 BSNavmesh::GetClosestVertex(unsigned short apTriangle, unsigned short a
 
 // @f4 0x1424b2700
 namespace ns_BSNavmesh_FindTriangleForLocation_float {
-class NiPoint3;
-struct FindTriangleForLocationFilter;
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -659,10 +660,6 @@ public:
     bool FindRandomPointAroundRadius(const NiPoint3 &aStartLocation, float aRadius, NiPoint3 *apRet1);
 };
 
-// src: PDB 1.10.155
-struct FindTriangleForLocationFilter
-{
-};
 
 // src: PDB 1.10.155
 struct BSPathing
@@ -720,33 +717,7 @@ bool BSNavmesh::FindRandomPointAroundRadius(const NiPoint3 &aStartLocation, floa
 
 // @f4 0x1424b3900
 namespace ns_BSNavmesh_FindRandomPointWithinRadius {
-class NiPoint3 {
-public:
-    NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-    NiPoint3 operator+(const NiPoint3& a_rhs) const { return NiPoint3(x + a_rhs.x, y + a_rhs.y, z + a_rhs.z); }
-    NiPoint3& operator+=(const NiPoint3& a_rhs)
-    {
-        x += a_rhs.x;
-        y += a_rhs.y;
-        z += a_rhs.z;
-        return *this;
-    }
-    NiPoint3& operator=(const NiPoint3& a_rhs)
-    {
-        x = a_rhs.x;
-        y = a_rhs.y;
-        z = a_rhs.z;
-        return *this;
-    }
 
-    float x;
-    float y;
-    float z;
-};
-
-struct FindTriangleForLocationFilter {
-    virtual ~FindTriangleForLocationFilter();
-};
 
 struct FindTriangleForLocationFilterCheckDeltaZ : FindTriangleForLocationFilter {
     float maxDeltaUp;
@@ -816,9 +787,6 @@ public:
                                 const NiPoint3A &arLineEndC);
 };
 
-struct FindTriangleForLocationFilter {
-  virtual ~FindTriangleForLocationFilter();
-};
 struct FindTriangleForLocationFilterCheckDeltaZ
     : FindTriangleForLocationFilter {
   float fMaxDistAbove, fMaxDistBelow;
@@ -859,7 +827,6 @@ public:
       const NiPoint3 &aLoc,
       const BSTArray<unsigned short, BSTArrayHeapAllocator> *&apArray) const;
 };
-struct BSNavmeshEdgeExtraInfo;
 struct BSNavmeshTriangleDoorPortal;
 struct BSNavmeshClosedDoorInfo;
 struct BSNavmeshCoverEdge;
@@ -1111,23 +1078,6 @@ int BSNavmesh::FindExitEdge(unsigned short aTriIndex, const NiPoint3& arRayStart
 
 // @f4 0x1424b4a60
 namespace ns_BSNavmesh_FindInterectingEdge2 {
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3& operator=(const NiPoint3& point) {
-        x = point.x;
-        y = point.y;
-        z = point.z;
-        return *this;
-    }
-
-    bool operator==(const NiPoint3& point) const {
-        return x == point.x && y == point.y && z == point.z;
-    }
-    bool operator!=(const NiPoint3& point) const { return !(*this == point); }
-
-    float x, y, z;
-};
 
 struct BSNavmeshTriangle {
     uint16_t vertices[3];
@@ -1242,17 +1192,6 @@ int Mesh::BSNavmesh_FindIntersectingEdgeFast(unsigned short ausTri, int aIgnoreE
 
 // @f4 0x1424b5aa0
 namespace ns_BSNavmesh_IsTriangleOverlapped {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
-    NiPoint3 operator-(const NiPoint3& o) const { return NiPoint3(x - o.x, y - o.y, z - o.z); }
-    NiPoint3& operator+=(const NiPoint3& o) { x += o.x; y += o.y; z += o.z; return *this; }
-    NiPoint3& operator*=(float s) { x *= s; y *= s; z *= s; return *this; }
-    NiPoint3& operator=(const NiPoint3& o) { x = o.x; y = o.y; z = o.z; return *this; }
-};
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
 public:
@@ -1266,12 +1205,6 @@ public:
     NiPoint3A operator-(const NiPoint3A& p) const { return _mm_sub_ps(*this, p); }
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* object;
-    T* operator->() const { return object; }
-};
 
 class NiMatrix3 {
 public:

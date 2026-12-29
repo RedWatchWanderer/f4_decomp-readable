@@ -328,20 +328,6 @@ Vector3 CombatMathUtilities_CalculateSupport_HalfSpace_Cone(Object* first, Objec
 
 // @f4 0x14093f4e0
 namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_Point {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-    float Dot(const NiPoint3& point) const {
-        return x * point.x + y * point.y + z * point.z;
-    }
-    NiPoint3& operator+=(const NiPoint3& other) {
-        x += other.x;
-        y += other.y;
-        z += other.z;
-        return *this;
-    }
-};
 
 namespace CombatMathUtilities {
     class Point {
@@ -434,52 +420,6 @@ Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
 // @f4 0x14093f770
 namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Box {
 
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& r) : x(r.x), y(r.y), z(r.z) {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-    NiPoint3 operator+(const NiPoint3& rhs) const {
-        return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-    }
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-    NiPoint3& operator+=(const NiPoint3& rhs) {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-    NiPoint3 operator*(float s) const {
-        return NiPoint3(x * s, y * s, z * s);
-    }
-    float Dot(const NiPoint3& rhs) const {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-    float Unitize() {
-        float len = sqrtf(x * x + y * y + z * z);
-        if (len > 1e-6f) {
-            float inv = 1.0f / len;
-            x *= inv;
-            y *= inv;
-            z *= inv;
-        } else {
-            x = 0.0f;
-            y = 0.0f;
-            z = 0.0f;
-        }
-        return len;
-    }
-};
 
 namespace CombatMathUtilities {
 

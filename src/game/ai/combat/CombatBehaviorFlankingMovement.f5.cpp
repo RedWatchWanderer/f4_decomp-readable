@@ -16,6 +16,9 @@
 #include "Setting.h"
 #include <emmintrin.h>
 #include <xmmintrin.h>
+#include "shared/BSFastNavmeshTriHandle.h"
+#include "shared/BSPrecisionTimer.h"
+#include "shared/AStarSearchBase.h"
 
 // @f4 0x14111c2e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -77,10 +80,6 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
 }
 
 extern const float NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z;
-struct BSFastNavmeshTriHandle {
-    void *pNavMesh;
-    unsigned short usTriangle;
-};
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
     NiPoint3 Location;
 };
@@ -431,13 +430,7 @@ public:
     bool CheckStraightPath(BSPathingLocation&, BSPathingLocation&, bool);
 };
 
-// src: PC_PDB_2019 AStarSearch, AStarNodeHeap, AStarQueue, BSPrecisionTimer
-// Local views of the arena and map retain only the owning fields.
-struct BSPrecisionTimer {
-    __int64 iStartTime, iTargetTime;
-};
 
-class AStarSearchBase : public BSIntrusiveRefCounted {};
 
 template <class Node, class Link, int QueueCount>
 class AStarSearch : public AStarSearchBase {

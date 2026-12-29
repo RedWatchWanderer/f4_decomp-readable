@@ -8,21 +8,12 @@
 #include "BSSimpleList.h"
 #include "BSSpinLock.h"
 #include "shared/PolymorphicObject.h"
+#include "shared/Form.h"
 
 // @f4 0x140290d70
 namespace ns_TESRegionGrassObject_ctor {
 struct SourceFile;
 
-// Game form; only the type is read here.
-struct Form
-{
-    void* vtable;
-    void* unk08;
-    uint32_t flags;
-    uint32_t formID;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 // Loader of the file currently being read.
 class FileLoader

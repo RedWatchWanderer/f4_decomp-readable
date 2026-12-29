@@ -6,6 +6,8 @@
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSTArrayIterator.h"
 
 // src: PC_PDB_2019 0x142731ec0 (function name, parameter name and the locals)
 // src: PDB 1.10.155 (class, member, method and template argument names; layouts of the stand-in types;
@@ -64,37 +66,7 @@ public:
 }
 }
 
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator() { pCurrent[0] = 0; }
-    BSTArrayConstIterator(const T* apItem) { pCurrent[0] = apItem; }
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent[0] != arOther.pCurrent[0]; }
-    bool operator==(const BSTArrayConstIterator& arOther) const { return pCurrent[0] == arOther.pCurrent[0]; }
-    const T& operator*() const { return *pCurrent[0]; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent[0];
-        return *this;
-    }
-    const T* pCurrent[1];
-};
 
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-public:
-    BSTArrayIterator() : BSTArrayConstIterator<T>() {}
-    BSTArrayIterator(T* apItem) : BSTArrayConstIterator<T>(apItem) {}
-    BSTArrayIterator(const BSTArrayConstIterator<T>& arOther) : BSTArrayConstIterator<T>(arOther) {}
-    BSTArrayIterator& operator++()
-    {
-        ++this->pCurrent[0];
-        return *this;
-    }
-    T& operator*() const { return *const_cast<T*>(this->pCurrent[0]); }
-};
 
 template <class T, class TAllocator>
 class BSTArray : public TAllocator, public BSTArrayBase

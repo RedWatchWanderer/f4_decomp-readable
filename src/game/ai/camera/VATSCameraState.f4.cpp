@@ -1,11 +1,11 @@
 // Functions of game/ai/camera/VATSCameraState in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "Setting.h"
+#include "shared/TESCamera.h"
+#include "NiAVObject.h"
 
 // @f4 0x1412564b0
 namespace ns_VATSCameraState_ctor {
-class TESCamera;
-class NiAVObject;
 extern const float BSTPoint3_float_BSTPointDefaultOps_float_ZERO[];
 struct BSIntrusiveRefCounted {
     unsigned int uiRefCount;

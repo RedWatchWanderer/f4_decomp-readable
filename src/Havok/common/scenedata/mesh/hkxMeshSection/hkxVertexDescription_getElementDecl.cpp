@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "havok_base.h"
 
 // src: Havok 2014.1.0 SDK, Common/SceneData/Mesh/hkxVertexDescription.h and hkxVertexDescription.inl,
 // Common/Base/Container/Array/hkArray.h and hkArray.inl, Common/Base/Container/String/hkStringPtr.h,
@@ -36,7 +37,6 @@ private:
     const char* m_stringAndFlag;
 };
 
-struct hkContainerHeapAllocator;
 
 template <typename T>
 class hkArrayBase

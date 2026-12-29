@@ -12,6 +12,7 @@
 #include "BSTEventSource.h"
 #include <stdint.h>
 #include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x141b20890
 namespace ns_BSInputEnableManager_RegisterForUserEventEnabled {
@@ -161,14 +162,6 @@ namespace BSStringPool
     class Entry;
 }
 
-class BSFixedString
-{
-public:
-    static const BSFixedString& QEmptyString();
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 namespace BSStorageDefs
 {
@@ -990,17 +983,6 @@ struct LocalLambda   // src: reasoned (stands for <lambda_0f518b3e0ef6b254e04ff3
     }
 };
 
-template <class T>
-class BSTArrayIterator : public BSTArrayIteratorBase   // src: reasoned
-{
-public:
-    BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    BSTArrayIterator& operator++() { ++pCurrent; return *this; }
-    T& operator*() const { return *pCurrent; }
-
-    T* pCurrent;   // src: reasoned
-};
 
 template <class T, class A>
 class BSTArray : public A, public BSTArrayBase

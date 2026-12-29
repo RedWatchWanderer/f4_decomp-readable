@@ -1,12 +1,12 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "NiAVObject.h"
 typedef uint64_t vfunc_t(...);
 
 class Actor;
 class BGSBodyPart;
 class BGSBodyPartData;
 class BSUtilities;
-class NiAVObject;
 class NiNode;
 class TESObjectREFR;
 class TESRace;

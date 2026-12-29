@@ -9,6 +9,9 @@
 #include "shared/ByteBuffer.h"
 #include "shared/HashSlot.h"
 #include "shared/ValueBuffer.h"
+#include "hkAabb16.h"
+#include "havok_base.h"
+#include "shared/HeapAllocator.h"
 
 // @f4 0x141837e30
 namespace ns_hkMath_pow {
@@ -79,19 +82,7 @@ __declspec(align(16)) struct hkVector4f
     float x, y, z, w;
 };
 
-struct hkAabb
-{
-    hkVector4f m_min;
-    hkVector4f m_max;
-};
 
-struct hkAabb16
-{
-    unsigned short m_min[6];
-    unsigned short m_key;
-    unsigned short m_max[6];
-    unsigned short m_key1;
-};
 
 class hkIntSpaceUtil
 {
@@ -204,22 +195,7 @@ struct hkcdSimdTreeNode
     uint32_t m_data[4];             // 0x60
 };
 
-template <class T>
-struct hkArray
-{
-    T& operator[](int i) { return m_data[i]; }
-    const T& operator[](int i) const { return m_data[i]; }
 
-    T* m_data;                  // 0x00
-    int m_size;                 // 0x08
-    int m_capacityAndFlags;     // 0x0c
-};
-
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject();
-};
 
 class hkcdSimdTree : public hkBaseObject
 {
@@ -252,14 +228,8 @@ int hkcdSimdTree::countLeaves(int nodeIndex, bool recurse) const
 
 // @f4 0x141838770
 namespace ns_hkcdSimdTree_countLeaves_hkArray {
-struct hkResult
-{
-    hkResult() {}
-    int m_enum;
-};
 
 class hkMemoryAllocator;
-class hkContainerHeapAllocator;
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
@@ -306,11 +276,6 @@ struct hkcdSimdTreeNodes { char pad[0x70]; };
 
 int hkcdSimdTreeUtils_countLeavesRecurse(const hkcdSimdTreeNodes* nodes, int nodeIndex, int* counters);   // hkcdSimdTreeUtils::countLeavesRecurse
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject();
-};
 
 class hkcdSimdTree : public hkBaseObject
 {
@@ -545,47 +510,9 @@ public:
 // The heap allocator behind hkContainerHeapAllocator (unnamed in the symbol map).
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
-class hkArrayUtil {
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
 
-template <typename T, typename Allocator>
-class hkArray {
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
 
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    T& operator[](int i) { return m_data[i]; }
-
-    static void construct(T* p, int n, const T& e)
-    {
-        for (int i = 0; i < n; ++i)
-            p[i] = e;
-    }
-
-    void pushBack(const T& t)
-    {
-        if (m_size == getCapacity())
-            hkArrayUtil::_reserveMore(Allocator::get(), this, sizeof(T));
-        construct(m_data + m_size, 1, t);
-        m_size++;
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template <typename T, int N, typename Allocator>
-class hkInplaceArray : public hkArray<T, Allocator> {
-public:
-    T m_storage[N];
-};
 
 class hkcdSimdTree {
 public:
@@ -1045,12 +972,6 @@ namespace ns_hkcdSimdTreeUtils_Build_IRefit_getAabb_1_GetLeafAabbFromAabbs16 {
 #define g_vectorfConstants g_vectorfConstants_2
 #define g_vectordConstants g_vectordConstants_2
 
-struct hkAabb16 {
-    hkUint16 m_min[3];
-    hkUint16 m_key;
-    hkUint16 m_max[3];
-    hkUint16 m_key1;
-};
 
 class hkIntSpaceUtil {
 public:
@@ -1267,12 +1188,6 @@ namespace ns_hkcdSimdTreeUtils_Build_IRefit_getAabb_1_GetLeafAabbFromICustomRefi
 #define g_vectorfConstants g_vectorfConstants_2
 #define g_vectordConstants g_vectordConstants_2
 
-struct hkAabb16 {
-    hkUint16 m_min[3];
-    hkUint16 m_key;
-    hkUint16 m_max[3];
-    hkUint16 m_key1;
-};
 
 class hkIntSpaceUtil {
 public:
@@ -1489,12 +1404,6 @@ namespace ns_hkcdSimdTreeUtils_Build_IRefit_getAabb_2_GetLeafAabbFromAabbs16 {
 #define g_vectorfConstants g_vectorfConstants_2
 #define g_vectordConstants g_vectordConstants_2
 
-struct hkAabb16 {
-    hkUint16 m_min[3];
-    hkUint16 m_key;
-    hkUint16 m_max[3];
-    hkUint16 m_key1;
-};
 
 class hkIntSpaceUtil {
 public:
@@ -1711,12 +1620,6 @@ namespace ns_hkcdSimdTreeUtils_Build_IRefit_getAabb_2_GetLeafAabbFromICustomRefi
 #define g_vectorfConstants g_vectorfConstants_2
 #define g_vectordConstants g_vectordConstants_2
 
-struct hkAabb16 {
-    hkUint16 m_min[3];
-    hkUint16 m_key;
-    hkUint16 m_max[3];
-    hkUint16 m_key1;
-};
 
 class hkIntSpaceUtil {
 public:
@@ -1933,12 +1836,6 @@ namespace ns_hkcdSimdTreeUtils_Build_IRefit_getAabb_3_GetLeafAabbFromAabbs16 {
 #define g_vectorfConstants g_vectorfConstants_2
 #define g_vectordConstants g_vectordConstants_2
 
-struct hkAabb16 {
-    hkUint16 m_min[3];
-    hkUint16 m_key;
-    hkUint16 m_max[3];
-    hkUint16 m_key1;
-};
 
 class hkIntSpaceUtil {
 public:
@@ -2155,12 +2052,6 @@ namespace ns_hkcdSimdTreeUtils_Build_IRefit_getAabb_3_GetLeafAabbFromICustomRefi
 #define g_vectorfConstants g_vectorfConstants_2
 #define g_vectordConstants g_vectordConstants_2
 
-struct hkAabb16 {
-    hkUint16 m_min[3];
-    hkUint16 m_key;
-    hkUint16 m_max[3];
-    hkUint16 m_key1;
-};
 
 class hkIntSpaceUtil {
 public:
@@ -2377,12 +2268,6 @@ namespace ns_hkcdSimdTreeUtils_Build_IRefit_getAabb_0_GetLeafAabbFromAabbs16 {
 #define g_vectorfConstants g_vectorfConstants_2
 #define g_vectordConstants g_vectordConstants_2
 
-struct hkAabb16 {
-    hkUint16 m_min[3];
-    hkUint16 m_key;
-    hkUint16 m_max[3];
-    hkUint16 m_key1;
-};
 
 class hkIntSpaceUtil {
 public:
@@ -2599,12 +2484,6 @@ namespace ns_hkcdSimdTreeUtils_Build_IRefit_getAabb_0_GetLeafAabbFromICustomRefi
 #define g_vectorfConstants g_vectorfConstants_2
 #define g_vectordConstants g_vectordConstants_2
 
-struct hkAabb16 {
-    hkUint16 m_min[3];
-    hkUint16 m_key;
-    hkUint16 m_max[3];
-    hkUint16 m_key1;
-};
 
 class hkIntSpaceUtil {
 public:
@@ -2821,12 +2700,6 @@ namespace ns_hkcdSimdTreeUtils_Build_IRefit_refitBranch_GetClusterAabb_GetLeafAa
 #define g_vectorfConstants g_vectorfConstants_2
 #define g_vectordConstants g_vectordConstants_2
 
-struct hkAabb16 {
-    hkUint16 m_min[3];
-    hkUint16 m_key;
-    hkUint16 m_max[3];
-    hkUint16 m_key1;
-};
 
 class hkIntSpaceUtil {
 public:
@@ -3064,12 +2937,6 @@ namespace ns_hkcdSimdTreeUtils_Build_IRefit_refitBranch_GetClusterAabb_GetLeafAa
 #define g_vectorfConstants g_vectorfConstants_2
 #define g_vectordConstants g_vectordConstants_2
 
-struct hkAabb16 {
-    hkUint16 m_min[3];
-    hkUint16 m_key;
-    hkUint16 m_max[3];
-    hkUint16 m_key1;
-};
 
 class hkIntSpaceUtil {
 public:
@@ -3307,12 +3174,6 @@ namespace ns_hkcdSimdTreeUtils_Build_IRefit_refitBranch_GetLeafAabbFromAabbs16 {
 #define g_vectorfConstants g_vectorfConstants_2
 #define g_vectordConstants g_vectordConstants_2
 
-struct hkAabb16 {
-    hkUint16 m_min[3];
-    hkUint16 m_key;
-    hkUint16 m_max[3];
-    hkUint16 m_key1;
-};
 
 class hkIntSpaceUtil {
 public:
@@ -3574,12 +3435,6 @@ namespace ns_hkcdSimdTreeUtils_Build_IRefit_refitBranch_GetLeafAabbFromAabbs {
 #define g_vectorfConstants g_vectorfConstants_2
 #define g_vectordConstants g_vectordConstants_2
 
-struct hkAabb16 {
-    hkUint16 m_min[3];
-    hkUint16 m_key;
-    hkUint16 m_max[3];
-    hkUint16 m_key1;
-};
 
 class hkIntSpaceUtil {
 public:
@@ -3957,12 +3812,6 @@ namespace ns_hkcdSimdTreeUtils_Build_IRefit_refitNode_GetClusterAabb_GetLeafAabb
 #define g_vectorfConstants g_vectorfConstants_2
 #define g_vectordConstants g_vectordConstants_2
 
-struct hkAabb16 {
-    hkUint16 m_min[3];
-    hkUint16 m_key;
-    hkUint16 m_max[3];
-    hkUint16 m_key1;
-};
 
 class hkIntSpaceUtil {
 public:
@@ -4179,12 +4028,6 @@ namespace ns_hkcdSimdTreeUtils_Build_IRefit_refitNode_GetClusterAabb_GetLeafAabb
 #define g_vectorfConstants g_vectorfConstants_2
 #define g_vectordConstants g_vectordConstants_2
 
-struct hkAabb16 {
-    hkUint16 m_min[3];
-    hkUint16 m_key;
-    hkUint16 m_max[3];
-    hkUint16 m_key1;
-};
 
 class hkIntSpaceUtil {
 public:
@@ -4401,12 +4244,6 @@ namespace ns_hkcdSimdTreeUtils_Build_IRefit_refitNode_GetLeafAabbFromAabbs {
 #define g_vectorfConstants g_vectorfConstants_2
 #define g_vectordConstants g_vectordConstants_2
 
-struct hkAabb16 {
-    hkUint16 m_min[3];
-    hkUint16 m_key;
-    hkUint16 m_max[3];
-    hkUint16 m_key1;
-};
 
 class hkIntSpaceUtil {
 public:
@@ -4741,14 +4578,6 @@ namespace ns_hkArray_bool_hkContainerHeapAllocator_dtor {
 
 extern char hkContainerHeapAllocator_s_alloc[];
 
-class HeapAllocator {
-public:
-    virtual void Method0();
-    virtual void Method1();
-    virtual void Method2();
-    virtual void Method3();
-    virtual void Free(void* p, int size);
-};
 
 class BoolArray {
 public:
@@ -4834,12 +4663,6 @@ namespace ns_hkcdSimdTreeUtils_Build_IRefit_GetClusterAabb_operator_call_GetLeaf
 #define g_vectorfConstants g_vectorfConstants_2
 #define g_vectordConstants g_vectordConstants_2
 
-struct hkAabb16 {
-    hkUint16 m_min[3];
-    hkUint16 m_key;
-    hkUint16 m_max[3];
-    hkUint16 m_key1;
-};
 
 class hkIntSpaceUtil {
 public:
@@ -5044,23 +4867,7 @@ template void hkcdSimdTreeUtils::Build::IRefit::GetClusterAabb<hkcdSimdTreeUtils
 
 // @f4 0x141844f80
 namespace ns_hkcdSimdTreeUtils_Build_IRefit_GetClusterAabb_operator_call_GetLeafAabbFromICustomRefit {
-struct hkVector4f
-{
-    __m128 m_quad;
-    int getInt24W() const { return ((const int*)&m_quad)[3] & 0xc0ffffff; }
-};
 
-class hkAabb
-{
-public:
-    hkVector4f m_min;
-    hkVector4f m_max;
-    void includeAabb(const hkAabb& a)
-    {
-        m_min.m_quad = _mm_min_ps(m_min.m_quad, a.m_min.m_quad);
-        m_max.m_quad = _mm_max_ps(m_max.m_quad, a.m_max.m_quad);
-    }
-};
 
 class hkcdSimdTreeICustomRefit
 {
@@ -5290,16 +5097,6 @@ namespace ns_hkArrayBase_bool_clearAndDeallocate {
 // Common/Base/Memory/Allocator/hkMemoryAllocator.h
 // src: PC_PDB_2019 0x141845330 (void hkArrayBase<bool>::_clearAndDeallocate(class hkMemoryAllocator &))
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    // src: PC_PDB_2019 0x14174c9b0 (hkMemoryAllocator::bufFree)
-    virtual void bufFree(void* p, int numBytes);
-};
 
 template <typename T>
 class hkArrayBase
@@ -5336,40 +5133,9 @@ template void hkArrayBase<bool>::_clearAndDeallocate(hkMemoryAllocator& alloc);
 
 // @f4 0x141845390
 namespace ns_hkArrayBase_hkcdDynamicSimdTree_Location_expandBy {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
 
-    hkResultEnum m_enum;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqElem, int sizeElem);
-
-    // Copies tcopy into n elements (the POD path assigns).
-    template<typename T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            t[i] = tcopy;
-        }
-    }
-};
 
 template<typename T>
 class hkArrayBase
@@ -5417,40 +5183,9 @@ template hkcdDynamicSimdTree::Location* hkArrayBase<hkcdDynamicSimdTree::Locatio
 
 // @f4 0x141845400
 namespace ns_hkArrayBase_hkcdSimdTree_Node_expandBy {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
 
-    hkResultEnum m_enum;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqElem, int sizeElem);
-
-    // Copies tcopy into n elements (the POD path assigns).
-    template<typename T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            t[i] = tcopy;
-        }
-    }
-};
 
 template<typename T>
 class hkArrayBase
@@ -5564,7 +5299,6 @@ HashSlot* hkArrayBase_hkcdDynamicSimdTree_Location_reserve(HashTable* table, Has
 
 // @f4 0x141845510
 namespace ns_hkArrayBase_bool_reserve {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -5599,13 +5333,9 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 
 // @f4 0x141845560
 namespace ns_hkArrayBase_hkcdDynamicSimdTree_Location_setSize {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
 struct Elem {
     uint8_t unk00[4];
@@ -5672,18 +5402,6 @@ struct TraitBool
 };
 }
 
-struct hkResult
-{
-    enum hkResultEnum
-    {
-        HK_SUCCESS,
-        HK_FAILURE
-    };
-
-    hkResult(hkResultEnum e) : m_enum(e) {}
-
-    hkResultEnum m_enum;
-};
 
 struct hkArrayUtil
 {
@@ -5784,10 +5502,6 @@ __forceinline void hkArrayBase<T>::_setSize(hkMemoryAllocator& alloc, int n, con
 // The container heap allocator's shared instance.
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator
-{
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
 template <class T, class Allocator>
 class hkArray : public hkArrayBase<T>
@@ -5951,7 +5665,6 @@ namespace ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expan
 // src: placeholder name hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expandBy (the real member is an hkArray method; shape and callee from local disassembly)
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct hkResult { int res; hkResult(int r) : res(r) {} };
 struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator &allocator, void *array, int numElem, int sizeElem); };
 struct hkElemStub { char bytes[4]; };
 struct hkArrayStub {
@@ -5975,18 +5688,7 @@ hkElemStub *hkArrayStub::hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAll
 
 // @f4 0x141846ec0
 namespace ns_hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_expandBy {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 class hkMemoryAllocator
 {
@@ -6121,19 +5823,7 @@ int32_t* hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expandOne
 
 // @f4 0x141846f80
 namespace ns_hkcdDynamicSimdTree_findInsertionPoint {
-// src: PC_PDB_2019 (hkVector4f, reduced)
-struct hkVector4f
-{
-    __m128 m_quad;
-};
 
-// src: PC_PDB_2019 (hkAabb)
-class hkAabb
-{
-public:
-    hkVector4f m_min;   // 00
-    hkVector4f m_max;   // 10
-};
 
 // src: PC_PDB_2019 (hkcdSimdTree, reduced)
 struct hkcdSimdTree
@@ -6202,10 +5892,6 @@ int hkcdDynamicSimdTree::findInsertionPoint(const hkAabb& aabb, int nodeIndex) c
 
 // @f4 0x141847320
 namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitBranch_GetLeafAabbFromAabbs16 {
-struct hkVector4f
-{
-    __m128 m_quad;
-};
 
 namespace hkcdSimdTree
 {
@@ -6462,10 +6148,6 @@ void hkcdSimdTreeUtils_Build_EmptyRunnable_run()
 // @f4 0x14184b140
 namespace ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -6475,13 +6157,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[4];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {
@@ -6504,18 +6179,7 @@ void hkArray<Elem, LocalAlloc>::setSize(int n) {
 
 // @f4 0x14184b1a0
 namespace ns_hkArray_bool_hkContainerHeapAllocator_setSize_hkcdSimdTree {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 class hkMemoryAllocator
 {

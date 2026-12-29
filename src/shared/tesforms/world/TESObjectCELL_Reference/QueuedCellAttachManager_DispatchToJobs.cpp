@@ -23,6 +23,12 @@ inline void operator delete(void* apPtr)
 #include <memory>
 #include <string.h>
 #include <intrin.h>
+#include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "shared/BSPointerHandleManagerInterface.h"
+#include "shared/BSIntToType.h"
+#include "BSFixedString.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -86,40 +92,10 @@ protected:
     T* m_pObject;
 };
 
-// src: PDB 1.10.155 (base over the shared NiRefObject, IncRefCount and DecRefCount): the low
-// ten bits of the count are the references
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-// src: PDB 1.10.155 (base, the copy constructor)
-template <class T, class Handle>
-class BSPointerHandle : public Handle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) : Handle(arOther) {}
-
-    bool operator==(const BSPointerHandle& arOther) const { return iBits == arOther.iBits; }
-};
 
 class HandleManager;
 
-// src: PDB 1.10.155 (the interface: GetSmartPointer, the handle-reference overload at
-// 0x14000ab60 and its parameters)
-template <class T, class Manager>
-class BSPointerHandleManagerInterface
-{
-public:
-    static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arSmartPointer);
-};
 
 // src: PDB 1.10.155 (base over NiPointer<TESObjectREFR>, the constructor from the handle):
 // the constructor resolves the handle through the interface
@@ -163,10 +139,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& aiCRC, unsigned int auiData, unsigned int aInitialValue);
 }
 
-template <int TypeValue>
-struct BSIntToType
-{
-};
 
 namespace BSCRC32
 {
@@ -455,7 +427,6 @@ class PerformOpFunc;
 class NiAlphaProperty;
 class NiCullingProcess;
 class NiRTTI;
-class BSFixedString;
 
 // src: PDB 1.10.155 (members, the destructor, GetSize, GetAt and its parameter)
 template <class T, class TInterface>
@@ -517,7 +488,6 @@ public:
     T Flags;
 };
 
-class BSFixedString;
 
 // src: PDB 1.10.155 (base, virtual slots 40 to 57 with their parameters, members m_pkParent, m_uFlags and
 // fFadeAmount; the size, 0x120)
@@ -738,7 +708,6 @@ namespace BSJobs
     };
 }
 
-struct BSTObjectArenaHeapAlloc;
 
 template <class T, class Alloc, unsigned int Count>
 class BSTObjectArena

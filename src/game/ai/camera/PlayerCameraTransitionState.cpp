@@ -6,6 +6,7 @@
 #include <stddef.h>
 #include <float.h>
 #include "shared/RefCounted.h"
+#include "shared/TESCamera.h"
 
 // @f4 0x1412504e0
 namespace ns_PlayerCameraTransitionState_SetTargets {
@@ -207,7 +208,6 @@ namespace ns_PlayerCameraTransitionState_Begin {
 
 extern uint64_t appTimer_uiLastTime;   // a global time
 
-class TESCamera;
 
 // src: RTTI (TESCameraState); camera after CommonLibF4 TESCamera.h
 class TESCameraState

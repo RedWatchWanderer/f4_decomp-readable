@@ -7,6 +7,11 @@
 #include "shared/BGSNavmeshableObject.h"
 #include "shared/BGSOpenCloseForm.h"
 #include "shared/TESMagicTargetForm.h"
+#include "BaseFormComponent.h"
+#include "IKeywordFormBase.h"
+#include "BSReadWriteLock.h"
+#include "TESForm.h"
+#include "BSFixedString.h"
 
 // @f4 0x1402d1b70
 namespace ns_BGSDefaultObject_ctor {
@@ -40,11 +45,6 @@ public:
     TESBoundAnimObject();
     virtual ~TESBoundAnimObject();
 };
-// The base of the forms' parts.  src: PC_PDB_2019 (class name)
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 // A form's name.  src: PC_PDB_2019 (class name and field name)
 class TESFullName : public BaseFormComponent {
 public:
@@ -66,11 +66,6 @@ public:
     BGSDestructibleObjectForm();
     virtual ~BGSDestructibleObjectForm();
     void* data;
-};
-// The keyword lookups of a form.  src: PC_PDB_2019 (class name)
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
 };
 // A form with keywords.  src: PC_PDB_2019 (class name)
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
@@ -143,15 +138,6 @@ public:
     BSFixedString& operator=(BSFixedString&& other);
     const char* data;
 };
-// A lock that many readers or one writer can hold.  src: PC_PDB_2019 (class name); layout src: reasoned
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void LockForWrite();
-    void UnlockWrite();
-    uint32_t threadID;
-    volatile int lockValue;
-};
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
@@ -221,14 +207,6 @@ public:
     ~BSFixedString();
     const char* data;
 };
-class TESForm {
-public:
-    virtual ~TESForm();
-    void* SourceFiles;
-    unsigned int iFormFlags,iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 class BGSDefaultObject;
 struct DefaultObjectList : BSTArrayHeapAllocator, BSTArrayBase {
     __forceinline void Remove(BGSDefaultObject* object) {
@@ -272,7 +250,6 @@ class TESForm{public:virtual void slot0();virtual void slot1();virtual void slot
 void TESForm_LoadForm(TESForm*,TESFile*);void TESForm_SetInitialized(TESForm*,bool);void TESForm_LoadVMData(TESForm*,TESFile*);void TESForm_LoadSoundTagComponent(TESForm*,TESFile*);void BGSMod_Template_Items_Load(void*,TESFile*);
 extern __declspec(thread) int etMemContextS;class AllocationContext{public:int previous;AllocationContext():previous(etMemContextS){etMemContextS=98;}~AllocationContext(){etMemContextS=previous;}};
 class MemoryManager{public:class AutoScrapBuffer{public:void*data;AutoScrapBuffer(size_t,size_t);~AutoScrapBuffer();};};
-class BSFixedString{public:const char*data;BSFixedString(const char*);~BSFixedString();BSFixedString&operator=(const BSFixedString&);};
 bool TESFile_GetChunkData_char(TESFile*,char*);
 class BGSDefaultObject:public TESForm{public:TESForm*pForm;unsigned char eType;BSFixedString cFormEditorID;virtual bool Load(TESFile*);};
 bool BGSDefaultObject::Load(TESFile*apFile){if(apFile){TESForm_LoadForm(this,apFile);int chunk=TESFile_GetTESChunk(apFile);while(chunk){switch(chunk){

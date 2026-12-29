@@ -7,6 +7,10 @@
 #include "NiRefObject.h"
 #include <xmmintrin.h>
 #include "shared/NiBinaryStream.h"
+#include "BSFixedString.h"
+#include "NiObject.h"
+#include "NiObjectNET.h"
+#include "NiPointer.h"
 
 // @f4 0x141bb0890
 namespace ns_BSGeometry_CopyMembers {
@@ -697,7 +701,6 @@ class NiObjectGroup;
 class NiControllerManager;
 class PerformOpFunc;
 class NiAlphaProperty;
-class BSFixedString;
 class NiCullingProcess;
 
 class NiUpdateData {
@@ -722,51 +725,7 @@ public:
     T* m_pObject;
 };
 
-class NiObject : public NiRefObject {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-    virtual NiTriStrips* IsTriStrips();
-    virtual BSTriShape* IsTriShape();
-    virtual BSDynamicTriShape* IsDynamicTriShape();
-    virtual BSSegmentedTriShape* IsSegmentedTriShape();
-    virtual BSSubIndexTriShape* IsSubIndexTriShape();
-    virtual NiGeometry* IsNiGeometry();
-    virtual NiTriBasedGeom* IsNiTriBasedGeom();
-    virtual NiTriShape* IsNiTriShape();
-    virtual NiParticles* IsParticlesGeom();
-    virtual NiParticleSystem* IsParticleSystem();
-    virtual BSLines* IsLinesGeom();
-    virtual NiLight* IsLight();
-    virtual bhkNiCollisionObject* IsBhkNiCollisionObject();
-    virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();
-    virtual bhkRigidBody* IsBhkRigidBody() const;
-    virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();
-    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
-    virtual NiObject* CreateClone(NiCloningProcess&);
-    virtual void LoadBinary(NiStream&);
-    virtual void LinkObject(NiStream&);
-    virtual bool RegisterStreamables(NiStream&);
-    virtual void SaveBinary(NiStream&);
-    virtual bool IsEqual(NiObject*);
-    virtual void ProcessClone(NiCloningProcess&);
-    virtual void PostLinkObject(NiStream&);
-    virtual bool StreamCanSkip();
-    virtual const NiRTTI* GetStreamableRTTI() const;
-    virtual unsigned int GetBlockAllocationSize() const;
-    virtual NiObjectGroup* GetGroup() const;
-    virtual void SetGroup(NiObjectGroup*);
-    virtual NiControllerManager* IsNiControllerManager();
-};
 
-class NiObjectNET : public NiObject {
-    unsigned char nameControllersAndExtraData[0x18];
-};
 
 class NiAVObject : public NiObjectNET {
 public:
@@ -859,7 +818,6 @@ class NiObjectGroup;
 class NiControllerManager;
 class PerformOpFunc;
 class NiAlphaProperty;
-class BSFixedString;
 class NiCullingProcess;
 
 class NiUpdateData {
@@ -884,51 +842,7 @@ public:
     T* m_pObject;
 };
 
-class NiObject : public NiRefObject {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-    virtual NiTriStrips* IsTriStrips();
-    virtual BSTriShape* IsTriShape();
-    virtual BSDynamicTriShape* IsDynamicTriShape();
-    virtual BSSegmentedTriShape* IsSegmentedTriShape();
-    virtual BSSubIndexTriShape* IsSubIndexTriShape();
-    virtual NiGeometry* IsNiGeometry();
-    virtual NiTriBasedGeom* IsNiTriBasedGeom();
-    virtual NiTriShape* IsNiTriShape();
-    virtual NiParticles* IsParticlesGeom();
-    virtual NiParticleSystem* IsParticleSystem();
-    virtual BSLines* IsLinesGeom();
-    virtual NiLight* IsLight();
-    virtual bhkNiCollisionObject* IsBhkNiCollisionObject();
-    virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();
-    virtual bhkRigidBody* IsBhkRigidBody() const;
-    virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();
-    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
-    virtual NiObject* CreateClone(NiCloningProcess&);
-    virtual void LoadBinary(NiStream&);
-    virtual void LinkObject(NiStream&);
-    virtual bool RegisterStreamables(NiStream&);
-    virtual void SaveBinary(NiStream&);
-    virtual bool IsEqual(NiObject*);
-    virtual void ProcessClone(NiCloningProcess&);
-    virtual void PostLinkObject(NiStream&);
-    virtual bool StreamCanSkip();
-    virtual const NiRTTI* GetStreamableRTTI() const;
-    virtual unsigned int GetBlockAllocationSize() const;
-    virtual NiObjectGroup* GetGroup() const;
-    virtual void SetGroup(NiObjectGroup*);
-    virtual NiControllerManager* IsNiControllerManager();
-};
 
-class NiObjectNET : public NiObject {
-    uint64_t field10,field18,field20;
-};
 
 class NiAVObject : public NiObjectNET {
 public:
@@ -1512,25 +1426,6 @@ int BSGeometry_IsBSMergeInstancedTriShape(const BSGeometry*)
 // @f4 0x141bb14c0
 namespace ns_BSGeometry_SetSkinInstance {
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* pObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != pObject) {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiPoint4 {
 public:

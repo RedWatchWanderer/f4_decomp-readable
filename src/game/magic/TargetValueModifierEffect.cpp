@@ -16,6 +16,9 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "MagicTarget.h"
+#include "shared/HandleManager.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140c87da0
 namespace ns_TargetValueModifierEffect_lambda_3763db3e_ctor {
@@ -119,7 +122,6 @@ struct Context {
   Context(unsigned id) : previous(etMemContextS) { etMemContextS = id; }
   void restore() { etMemContextS = previous; }
 };
-struct MagicTarget;
 struct MagicItem;
 enum Archetype {
   Demoralize = 7,
@@ -821,7 +823,6 @@ public:
 template <int Bits1, int Bits2>
 class BSUntypedPointerHandle {};
 
-class HandleManager {};
 
 template <class T>
 class NiPointer {
@@ -851,22 +852,6 @@ public:
     Actor* GetTargetAsActor();
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() {
-        _InterlockedIncrement(&uiRefCount);
-    }
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long uiRefCount;
-};
 
 class TESForm {
 public:
@@ -1418,14 +1403,6 @@ int TargetValueModifierEffect_lambda_db47aaa1_operator_call(void* apArg1)
 
 // @f4 0x140c889c0
 namespace ns_TargetValueModifierEffect_lambda_c7fe4241_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 

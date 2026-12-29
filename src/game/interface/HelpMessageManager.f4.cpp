@@ -5,6 +5,8 @@
 #include <new>
 #include <intrin.h>
 #include <memory>
+#include "BSTEventSink.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x141276800
 namespace ns_HelpMessageManager_AddHelpMessage {
@@ -288,22 +290,9 @@ public:
     uint32_t uiCurrInputTimeCode;  // +0x08
 };
 
-// src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 struct ControlsRemappedEvent;
-struct BSTSingletonSDMOpStaticBuffer;
 
-// src: PC_PDB_2019 (class name)
-template <class T, class Buffer>
-class BSTSingletonSDM {
-public:
-    bool unk00;
-};
 
 // src: PC_PDB_2019 (class name)
 class HelpMessageManager : public BSTSingletonSDM<HelpMessageManager, BSTSingletonSDMOpStaticBuffer>,

@@ -2,6 +2,7 @@
 #include "TESForm.h"
 #include "MemoryManager.h"
 #include <stddef.h>
+#include "shared/TESChildCell.h"
 
 class TESFile {
 public:
@@ -61,10 +62,6 @@ public:
   BSNavmeshInfo *pNavmeshInfo;
   char WaypointsA[24];
   void Read(BSPathingStreamRead &);
-};
-class TESChildCell {
-public:
-  virtual ~TESChildCell();
 };
 class BSNavmeshInfo {
 public:

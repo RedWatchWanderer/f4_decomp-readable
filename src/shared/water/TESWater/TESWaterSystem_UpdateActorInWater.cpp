@@ -7,6 +7,10 @@
 #include "TESObjectREFR.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
+#include "shared/NiTMapItem.h"
+#include "BSFixedString.h"
 
 inline void* operator new(size_t auiSize)
 {
@@ -39,34 +43,6 @@ class BSPointerHandle : public H
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class Actor : public TESObjectREFR
 {
@@ -78,7 +54,6 @@ class PlayerCharacter : public Actor
 
 extern PlayerCharacter* pPlayer_2;   // the player
 
-class HandleManager;
 
 struct HandleEntry
 {
@@ -133,15 +108,6 @@ public:
     NiPoint3 fLastPosition;         // 0x10
 };
 
-// src: reasoned (hash map item: next link, key, value; Gamebryo-style member names)
-template <class TKEY, class TVAL>
-class NiTMapItem
-{
-public:
-    NiTMapItem* m_pkNext;
-    TKEY m_key;
-    TVAL m_val;
-};
 
 // src: reasoned (the map's item allocator)
 template <class T>
@@ -188,7 +154,6 @@ class NiTPointerMap : public NiTMapBase<NiTPointerAllocator<unsigned __int64>, T
 {
 };
 
-class BSFixedString;
 class NiNode;
 class TESWaterObject;
 class TESWaterReflections;

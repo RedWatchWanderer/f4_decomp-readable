@@ -1,13 +1,10 @@
 // Functions of game/interface/PipboyRadioController in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <float.h>
+#include "BSFixedString.h"
 
 // @f4 0x140c3f2c0
 namespace ns_PipboyRadioController_SetRadioStation {
-struct BSFixedString
-{
-    void* data;
-};
 
 struct PipboyRadioController
 {

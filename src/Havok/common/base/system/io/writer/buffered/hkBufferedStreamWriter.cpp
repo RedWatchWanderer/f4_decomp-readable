@@ -10,6 +10,8 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141897210
 namespace ns_hkBufferedStreamWriter_ctor_hkBool {
@@ -30,11 +32,6 @@ public:
     uint32_t m_memSizeAndRefCount;
 };
 
-class hkStreamWriter : public hkReferencedObject
-{
-public:
-    virtual ~hkStreamWriter();
-};
 
 class hkBufferedStreamWriter : public hkStreamWriter
 {
@@ -121,9 +118,6 @@ public:
     };
 };
 
-class hkStreamWriter : public hkReferencedObject
-{
-};
 
 class hkBufferedStreamWriter : public hkStreamWriter
 {
@@ -194,34 +188,9 @@ int hkBufferedStreamWriter_write(Object* buffer, const uint8_t* source, int size
 namespace ns_hkBufferedStreamWriter_flush {
 class hkClass;
 
-struct hkBool
-{
-    char m_bool;
-};
 
-class hkBaseObject
-{
-public:
-    virtual void __first_virtual_table_function__();
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual const hkClass* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
 
-    uint32_t m_memSizeAndRefCount;
-};
-
-class hkStreamWriter : public hkReferencedObject
-{
-public:
-    virtual hkBool isOk() const = 0;
-    virtual int write(const void* buf, int nbytes) = 0;
-    virtual void flush() {}
-};
 
 class hkBufferedStreamWriter : public hkStreamWriter
 {
@@ -349,56 +318,12 @@ namespace ns_hkBufferedStreamWriter_seek {
 // write it below, then check with `python3 f4check.py starter.cpp --pack .`
 
 
-// src: Havok (hkBool: a bool stored as a char)
-class hkBool
-{
-public:
-    char m_bool;
-};
 
-// src: Havok (hkResultEnum / hkResult)
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult() {}
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 class hkClass;
 class hkStatisticsCollector;
 
-// src: Havok (hkStreamWriter virtual interface)
-class hkStreamWriter
-{
-public:
-    enum SeekWhence
-    {
-        STREAM_SET = 0,
-        STREAM_CUR = 1,
-        STREAM_END = 2
-    };
-
-    virtual ~hkStreamWriter();
-    virtual void __first_virtual_table_function__();
-    virtual const hkClass* getClassType() const;
-    virtual void calcContentStatistics(hkStatisticsCollector* collector, const hkClass* cls) const;
-    virtual hkBool isOk() const = 0;
-    virtual int write(const void* buf, int nbytes) = 0;
-    virtual void flush();
-    virtual hkBool seekTellSupported() const;
-    virtual hkResult seek(int offset, SeekWhence whence);
-    virtual int tell() const;
-
-    unsigned int m_memSizeAndFlags;     // 08 hkReferencedObject
-    int m_referenceCount;
-};
 
 // src: PC_PDB_2019 0x1418974a0
 class hkBufferedStreamWriter : public hkStreamWriter
@@ -525,16 +450,7 @@ public:
     int m_referenceCount;
 };
 
-class hkStreamWriter : public hkReferencedObject {
-public:
-    virtual int write(const void* pBuffer, int iSizeInBytes);
-    virtual int writeString(const char* pString);
-};
 
-class hkBool {
-public:
-    char m_bool;
-};
 
 class hkBufferedStreamWriter : public hkStreamWriter {
 public:

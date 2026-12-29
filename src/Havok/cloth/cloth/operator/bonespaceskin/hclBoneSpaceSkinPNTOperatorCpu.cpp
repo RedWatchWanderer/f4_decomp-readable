@@ -7807,49 +7807,7 @@ void hclBoneSpaceDeformer::_boneSpaceDeformCpu<
 
 // @f4 0x141e71940
 namespace ns_hclBoneSpaceDeformer_boneSpaceDeformOneBlendBlock_LocalBlockPNT_PackedBlockData_FloatComponent {
-class hkVector4f {
-public:
-    __m128 m_quad;
 
-    __forceinline void operator=(const hkVector4f& v)
-    {
-        m_quad = v.m_quad;
-    }
-    template <int I>
-    __forceinline void setBroadcast(const hkVector4f& v)
-    {
-        m_quad = _mm_shuffle_ps(v.m_quad, v.m_quad, _MM_SHUFFLE(I, I, I, I));
-    }
-    __forceinline void setZero()
-    {
-        m_quad = _mm_setzero_ps();
-    }
-    __forceinline void add(const hkVector4f& a)
-    {
-        m_quad = _mm_add_ps(m_quad, a.m_quad);
-    }
-    __forceinline void setMul(const hkVector4f& a, const hkVector4f& b)
-    {
-        m_quad = _mm_mul_ps(a.m_quad, b.m_quad);
-    }
-    __forceinline void addMul(const hkVector4f& a, const hkVector4f& b)
-    {
-        m_quad = _mm_add_ps(m_quad, _mm_mul_ps(a.m_quad, b.m_quad));
-    }
-};
-
-struct hkPackedVector3 {
-    short m_values[4];
-
-    __forceinline void unpack(hkVector4f& vOut) const
-    {
-        __m128i zero = _mm_setzero_si128();
-        __m128i packed = _mm_castpd_si128(_mm_load_sd(reinterpret_cast<const double*>(m_values)));
-        __m128i unpacked = _mm_unpacklo_epi16(zero, packed);
-        __m128 scale = _mm_castsi128_ps(_mm_shuffle_epi32(unpacked, _MM_SHUFFLE(3, 3, 3, 3)));
-        vOut.m_quad = _mm_mul_ps(scale, _mm_cvtepi32_ps(unpacked));
-    }
-};
 
 class hkMatrix4f {
 public:
@@ -7884,12 +7842,6 @@ public:
     }
 };
 
-template <class T>
-struct hkArray {
-    T* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-};
 
 struct hclVectorBuffer {
     void* m_bufferStart;
@@ -8696,49 +8648,7 @@ template void hclBoneSpaceDeformer::_boneSpaceDeformOneBlendBlock<
 
 // @f4 0x141e720b0
 namespace ns_hclBoneSpaceDeformer_boneSpaceDeformOneBlendBlock_LocalBlockUnpackedPNT_UnpackedBlockData_FloatComponent {
-class hkVector4f {
-public:
-    __m128 m_quad;
 
-    __forceinline void operator=(const hkVector4f& v)
-    {
-        m_quad = v.m_quad;
-    }
-    template <int I>
-    __forceinline void setBroadcast(const hkVector4f& v)
-    {
-        m_quad = _mm_shuffle_ps(v.m_quad, v.m_quad, _MM_SHUFFLE(I, I, I, I));
-    }
-    __forceinline void setZero()
-    {
-        m_quad = _mm_setzero_ps();
-    }
-    __forceinline void add(const hkVector4f& a)
-    {
-        m_quad = _mm_add_ps(m_quad, a.m_quad);
-    }
-    __forceinline void setMul(const hkVector4f& a, const hkVector4f& b)
-    {
-        m_quad = _mm_mul_ps(a.m_quad, b.m_quad);
-    }
-    __forceinline void addMul(const hkVector4f& a, const hkVector4f& b)
-    {
-        m_quad = _mm_add_ps(m_quad, _mm_mul_ps(a.m_quad, b.m_quad));
-    }
-};
-
-struct hkPackedVector3 {
-    short m_values[4];
-
-    __forceinline void unpack(hkVector4f& vOut) const
-    {
-        __m128i zero = _mm_setzero_si128();
-        __m128i packed = _mm_castpd_si128(_mm_load_sd(reinterpret_cast<const double*>(m_values)));
-        __m128i unpacked = _mm_unpacklo_epi16(zero, packed);
-        __m128 scale = _mm_castsi128_ps(_mm_shuffle_epi32(unpacked, _MM_SHUFFLE(3, 3, 3, 3)));
-        vOut.m_quad = _mm_mul_ps(scale, _mm_cvtepi32_ps(unpacked));
-    }
-};
 
 class hkMatrix4f {
 public:
@@ -8773,12 +8683,6 @@ public:
     }
 };
 
-template <class T>
-struct hkArray {
-    T* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-};
 
 struct hclVectorBuffer {
     void* m_bufferStart;

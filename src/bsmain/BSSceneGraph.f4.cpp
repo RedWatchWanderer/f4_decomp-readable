@@ -8,6 +8,8 @@
 #include "NiRefObject.h"
 #include "Setting.h"
 #include "shared/NiFrustum.h"
+#include "NiPointer.h"
+#include "NiObjectNET.h"
 
 // @f4 0x141cde2d0
 namespace ns_BSSceneGraph_ctor {
@@ -89,34 +91,6 @@ public:
     T m_left, m_right, m_top, m_bottom;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* pObject = 0)
-    {
-        m_pObject = pObject;
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer& operator=(T* pObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != pObject)
-        {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiNode;
 class NiAVObject;
@@ -137,13 +111,6 @@ public:
     T m_uFlags;
 };
 
-class NiObjectNET : public NiRefObject
-{
-public:
-    BSFixedString m_kName;    // 0x10
-    void* m_spControllers;    // 0x18
-    void* m_pExtra;           // 0x20
-};
 
 class NiAVObject : public NiObjectNET
 {

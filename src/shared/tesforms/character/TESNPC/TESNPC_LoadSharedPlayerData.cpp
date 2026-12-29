@@ -6,6 +6,9 @@
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include <new>
+#include "SEX.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // The engine routes every heap allocation through its memory manager.
 inline void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
@@ -16,13 +19,6 @@ inline void operator delete[](void* pMemory) { MemoryManager::Instance().Dealloc
 extern uint32_t BSTScatterTableKernel_deadbeef_Transform;
 extern uint32_t BSTScatterTableKernel_deadbeef_uint_float;
 
-enum SEX
-{
-    SEX_NONE = -1,
-    SEX_MALE = 0,
-    SEX_FEMALE = 1,
-    SEX_COUNT = 2
-};
 
 namespace BSCRC32
 {
@@ -147,7 +143,6 @@ namespace BGSCharacterTint
     };
 }
 
-struct BSTScatterTableDefaultKVStorage;
 template <class Key> struct BSTScatterTableDefaultHashPolicy
 {
     unsigned int operator()(const Key& arKey) const
@@ -163,7 +158,6 @@ template <class Key, class Value, class Storage> struct BSTScatterTableEntry
     Value value;
     BSTScatterTableEntry* pNext;
 };
-template <class Entry> struct BSTScatterTableHeapAllocator;
 template <class Key, class Value, class Storage, class Hash, class Allocator, unsigned int N> struct BSTScatterTableTraits
 {
     typedef Key key_type;

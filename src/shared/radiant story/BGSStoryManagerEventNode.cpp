@@ -6,6 +6,7 @@
 #include <stddef.h>
 #include "MemoryManager.h"
 #include "shared/IFormFactory.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x1407f1890
 namespace ns_BGSStoryManagerEventNode_InitializeData {
@@ -107,12 +108,6 @@ public:
     const BGSRegisteredStoryEvent* GetEventData(uint32_t index) const throw();
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance() throw();
-};
 
 class BGSStoryManager
 {

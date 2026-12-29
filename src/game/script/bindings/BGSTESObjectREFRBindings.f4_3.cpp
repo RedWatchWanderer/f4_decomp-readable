@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "BSReadWriteLock.h"
 
 // @f4 0x141403c20
 #pragma push_macro("VF_PAD")
@@ -9,10 +10,6 @@
 namespace ns_GameScript_AttachRefHelper {
 // src: PC_PDB_2019 0x141403c20
 
-struct BSReadWriteLock {
-    void LockForRead();
-    void UnlockRead();
-};
 
 template <class T>
 struct BSAutoReadLockPolicy {

@@ -13,6 +13,7 @@
 #include "shared/ThreadData.h"
 #include "shared/ValueBuffer.h"
 #include "shared/hkObj.h"
+#include "hkbGeneratorOutput.h"
 
 // @f4 0x141eea350
 namespace ns_hkbLayerGenerator_collectBindables {
@@ -232,8 +233,6 @@ void hkbLayerGenerator_getActiveEvents(Container* container, void* stream)
 // @f4 0x141eeaf70
 namespace ns_hkbLayerGenerator_generate {
 class hkaSkeleton;
-class hkQsTransformf;
-class hkbGeneratorOutput;
 struct hkbPoseData {
     uint64_t unk00;
     uint64_t unk08;
@@ -539,11 +538,6 @@ void hkArrayBase_hkbLayer_clearAndDeallocate(ValueBuffer* buffer, Allocator* all
 
 // @f4 0x141eec1f0
 namespace ns_hkArrayBase_hkbLayer_pushBack {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -628,7 +622,6 @@ LocalHashSlot* hkArrayBase_hkbLayer_reserve(LocalHashTable* table, LocalHashSlot
 
 // @f4 0x141eec290
 namespace ns_hkArrayBase_hkbLayerGenerator_LayerInternalState_reserve {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -664,7 +657,6 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 // @f4 0x141eec2e0
 namespace ns_hkArrayBase_hkbLayer_reserveExactly {
 // src: placeholder name hkArrayBase_hkbLayer_reserveExactly (the real member is an hkArray method; shape and callee from local disassembly)
-class hkMemoryAllocator;
 struct hkResult { int res; hkResult(int r) : res(r) {} };
 struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator &allocator, void *array, int numElem, int sizeElem); };
 struct hkArrayStub {
@@ -749,18 +741,6 @@ struct TraitBool
 };
 }
 
-struct hkResult
-{
-    enum hkResultEnum
-    {
-        HK_SUCCESS,
-        HK_FAILURE
-    };
-
-    hkResult(hkResultEnum e) : m_enum(e) {}
-
-    hkResultEnum m_enum;
-};
 
 struct hkArrayUtil
 {
@@ -861,10 +841,6 @@ __forceinline void hkArrayBase<T>::_setSize(hkMemoryAllocator& alloc, int n, con
 // The container heap allocator's shared instance.
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator
-{
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
 template <class T, class Allocator>
 class hkArray : public hkArrayBase<T>
@@ -924,12 +900,7 @@ void hkArrayBase<hkbLayer*>::_setSize(hkMemoryAllocator& alloc, int n, hkbLayer*
 // @f4 0x141eec410
 namespace ns_hkArrayBase_hkbLayerGenerator_LayerInternalState_setSize {
 // src: PDB 1.10.155
-struct hkMemoryAllocator;
 
-// src: PDB 1.10.155
-struct hkResult {
-    uint32_t code;
-};
 
 extern "C" {
 // hkArrayUtil::_reserve  // src: PDB 1.10.155
@@ -1119,18 +1090,8 @@ namespace ns_hkArray_reserveExactly_hkbLayerGenerator {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkContainerHeapAllocator;
 
-enum hkResultEnum
-{
-    HK_SUCCESS
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum result) : m_enum(result) {}
-    hkResultEnum m_enum;
-};
 
 class hkArrayUtil
 {
@@ -1138,14 +1099,6 @@ public:
     static hkResult _reserve(hkMemoryAllocator& allocator, void* array, int capacity, int elementSize);
 };
 
-template <class Element>
-class hkArrayBase
-{
-protected:
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class Element, class Allocator>
 class hkArray : public hkArrayBase<Element>
@@ -1170,15 +1123,9 @@ hkResult hkArray<hkbLayerGenerator::LayerInternalState, hkContainerHeapAllocator
 
 // @f4 0x141eec610
 namespace ns_hkArray_hkbLayer_hkContainerHeapAllocator_setSize {
-struct hkResult
-{
-    hkResult() {}
-    int m_enum;
-};
 
 class hkMemoryAllocator;
 class hkbLayer;
-struct hkContainerHeapAllocator {};
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
@@ -1230,10 +1177,6 @@ template void hkArray<hkbLayer*, hkContainerHeapAllocator>::setSize(int, hkbLaye
 // @f4 0x141eec6b0
 namespace ns_hkArray_setSize_hkbLayerGenerator {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -1243,13 +1186,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[16];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {

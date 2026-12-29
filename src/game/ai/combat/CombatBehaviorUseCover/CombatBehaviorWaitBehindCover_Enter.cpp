@@ -8,14 +8,14 @@
 #include "NiPoint3.h"
 #include "AITimer.h"
 #include <intrin.h>
+#include "shared/TESObjectWEAP.h"
+#include "shared/HandleManager.h"
+#include "shared/CombatBehaviorStackFrame.h"
 
-class TESObjectWEAP;
 class CombatController;
 class CombatCoverLocation;
 class CombatAimController;
 class CombatPath;
-class HandleManager;
-class AIProcess;
 
 extern const BSUntypedPointerHandle<21, 5> BSUntypedPointerHandle_21_5_hNull;   // the invalid handle
 extern float AITimer_fTimer;
@@ -76,12 +76,6 @@ public:
 	Actor* GetCachedAttacker() const { return *reinterpret_cast<Actor* const*>(reinterpret_cast<const char*>(this) + 0x178); }
 };
 
-struct CombatBehaviorStackFrame
-{
-	uint64_t unknown000;
-	uint32_t uiDataOffset;
-	uint32_t unknown00c;
-};
 
 struct CombatBehaviorStack
 {

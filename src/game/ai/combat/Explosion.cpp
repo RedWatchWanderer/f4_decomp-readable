@@ -55,6 +55,11 @@
 #include "shared/hknpMaterialIdDiscriminant.h"
 #include "shared/hknpQueryFilterData.h"
 #include "shared/hknpShapeKeyPath.h"
+#include "Setting.h"
+#include "NiPointer.h"
+#include "BSTEventSink.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "shared/BSISoundDescriptor.h"
 
 // @f4 0x140fa9b50
 namespace ns_Explosion_lambda_3917b636_operator_call {
@@ -526,14 +531,6 @@ Explosion* Explosion_ctor(Explosion* apExplosion)
 namespace ns_Explosion_dtor {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-template <class T> class NiPointer {
-public:
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  T *m_pObject;
-};
 
 template <class T> class BSTSmartPointer {
 public:
@@ -636,33 +633,11 @@ struct MemoryContext {
   }
   ~MemoryContext() { etMemContextS = previous; }
 };
-class BSHandleRefObject : public NiRefObject {};
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
 struct Event;
 }
-template <class Event> class BSTEventSink {
-public:
-  virtual ~BSTEventSink();
-};
-class IAnimationGraphManagerHolder {
-public:
-  virtual ~IAnimationGraphManagerHolder();
-};
-class TESObjectREFR : public TESForm,
-                      public BSHandleRefObject,
-                      public BSTEventSink<BSActiveGraphIfInactiveEvent>,
-                      public BSTEventSink<BSAnimationGraphEvent>,
-                      public BSTEventSink<BGSInventoryListEvent::Event>,
-                      public IAnimationGraphManagerHolder,
-                      public IKeywordFormBase,
-                      public ActorValueOwner {
-  char referenceState[0xb0];
-
-protected:
-  virtual ~TESObjectREFR();
-};
 
 class hknpUniqueBodyIdHitCollector {
 public:
@@ -1761,14 +1736,7 @@ struct NiAVObject {
     NiPoint3 position;  // 0xa0
 };
 struct BGSSoundDescriptorForm;
-struct BSISoundDescriptor;
 
-// A sound handle: id, assumed-success flag and state.  src: PDB 1.10.155
-struct BSSoundHandle {
-    unsigned int iSoundID;
-    bool bAssumeSuccess;
-    unsigned char eState;
-};
 
 struct TESObjectREFR {
     char vftable[8];
@@ -3224,18 +3192,6 @@ struct hknpShapeKeyPath {
     int m_size;
 };
 
-// stand-in: hkPadSpu<T> (a plain wrapper on PC)
-template <class T>
-class hkPadSpu {
-public:
-    hkPadSpu() {}
-    hkPadSpu(T v) : m_storage(v) {}
-    operator T() const { return m_storage; }
-    T operator->() const { return m_storage; }
-
-private:
-    T m_storage;
-};
 
 // stand-in: hknpShapeQueryInfo
 struct hknpShapeQueryInfo {
@@ -3267,11 +3223,6 @@ struct hknpShapeQueryInfo {
     hkVector4 m_shapeScaleOffset;       // 50
 };
 
-// stand-in: the target of the query and its filter data
-struct hknpQueryFilterData {
-    uint64_t q0;
-    uint64_t q1;
-};
 
 struct QueryTarget {
     uint64_t q00;                       // 00
@@ -4195,14 +4146,6 @@ int Explosion_lambda_6c9791ba_operator_call(void* apArg1)
 
 // @f4 0x140fb3ae0
 namespace ns_Explosion_lambda_4249ffbd_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -4320,7 +4263,6 @@ int BSTBTreePolicy_ClearNode_hknpBodyId(Pool* pool, Node** slot, void* context, 
 
 // @f4 0x140fb3d90
 namespace ns_BSTArray_ConstructItems_Manager {
-class TESObjectREFR;
 
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
@@ -5707,7 +5649,6 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public H
 {
 };
-class TESObjectREFR;
 
 class Explosion
 {
@@ -7768,16 +7709,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Explosion()
 
 // @f4 0x142be8620
 namespace ns_atexit_fDebrisDecalTimer {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fDebrisDecalTimer;

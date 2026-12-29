@@ -7,8 +7,11 @@
 #include "BSTEventSource.h"
 #include "MemoryManager.h"
 #include "hkbContext.h"
+#include "shared/BShkNonTransformController.h"
+#include "NiAVObject.h"
+#include "hkbGeneratorOutput.h"
+#include "shared/BSIRagdollDriver.h"
 
-class BShkNonTransformController;
 class BSBoneLODSetting;
 class BSFlattenedBoneRef;
 class BSActiveGraphIfInactiveEvent;
@@ -16,8 +19,6 @@ class BSAnimationGraphEvent;
 class BSMovementDataChangedEvent;
 class BSSubGraphActivationUpdate;
 class BSTransformDeltaEvent;
-class NiAVObject;
-class hkbGeneratorOutput;
 class hkbEventPayload;
 template <class Key, class Value> struct BSTTuple;
 
@@ -62,12 +63,6 @@ private:
     unsigned __int64 : 64;
 };
 
-// src: PC_PDB_2019 (animation graph base layout)
-class BSIRagdollDriver
-{
-public:
-    virtual ~BSIRagdollDriver();
-};
 
 
 // src: PDB 1.10.155

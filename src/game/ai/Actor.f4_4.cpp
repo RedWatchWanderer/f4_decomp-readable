@@ -16,6 +16,18 @@
 #include "BSSimpleList.h"
 #include "BSFixedString.h"
 #include "NiObject.h"
+#include "NiPointer.h"
+#include "IMovementState.h"
+#include "ActorState.h"
+#include "IPostAnimationChannelUpdateFunctor.h"
+#include "BSTEventSource.h"
+#include "NiAVObject.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "ActorPackage.h"
+#include "shared/HandleManager.h"
+#include "hknpCollisionTypes.h"
+#include "hkAabb16.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x140d77690
 namespace ns_Actor_SetPosition {
@@ -179,7 +191,6 @@ class Actor;
 class BGSEquipSlot;
 class EquippedItemData;
 class EquippedWeaponData;
-class NiPoint3;
 class TESObjectWEAP;
 struct BSMovementDataChangedEvent;
 struct BSTransformDeltaEvent;
@@ -281,27 +292,6 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (template NiPointer: the constructors, the destructor, the conversion and the dereference)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        T* pObject = m_pObject; // Q14: temporary
-        if (pObject) pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (class BGSObjectInstance: members, the constructor with its parameters and operator==)
 class BGSObjectInstance
@@ -390,124 +380,20 @@ public:
     EquippedWeaponData* QData() const { return static_cast<EquippedWeaponData*>(EquippedItem::QData()); }
 };
 
-// src: PDB 1.10.155 (class IMovementState: virtual slots 0 to 16)
-class IMovementState
-{
-public:
-    virtual ~IMovementState();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual float DoGetLookingHeight() const = 0;
-};
-
-// src: PDB 1.10.155 (class ActorState: the base and the bit-field members; the size, 0x10)
-class ActorState : public IMovementState
-{
-public:
-    unsigned int nMoveMode : 14;
-    unsigned int nFlyState : 3;
-    unsigned int nLifeState : 4;
-    unsigned int nKnockState : 4;
-    unsigned int nMeleeAttackState : 3;
-    unsigned int bTalkingToPlayer : 1;
-    unsigned int bForceRun : 1;
-    unsigned int bForceSneak : 1;
-    unsigned int bHeadTracking : 1;
-    unsigned int bReanimating : 1;
-    unsigned int nWeaponState : 3;
-    unsigned int bWantBlocking : 1;
-    unsigned int bFlightBlocked : 1;
-    unsigned int nRecoil : 2;
-    unsigned int bAllowFlying : 1;
-    unsigned int bStaggered : 1;
-    unsigned int bInWrongProcessLevel : 1;
-    unsigned int nStance : 3;
-    unsigned int nGunState : 4;
-    unsigned int nInteractingState : 2;
-    unsigned int bHeadTrackRotation : 1;
-    unsigned int bInSyncAnim : 1;
-    unsigned int : 10;
-};
 
 
 
 
-// src: PDB 1.10.155 (class IPostAnimationChannelUpdateFunctor: the virtual destructor)
-class IPostAnimationChannelUpdateFunctor
-{
-public:
-    virtual ~IPostAnimationChannelUpdateFunctor();
-};
 
-// src: PDB 1.10.155 (class template BSTEventSource: the size)
-template <class TEvent>
-class BSTEventSource
-{
-public:
-    uint8_t unknown000[0x58];
-};
+
 
 class BSAnimationGraphManager;
 class BSAnimationGraphChannel;
 class BShkbAnimationGraph;
-class NiAVObject;
-class BSFixedString;
 template <class TElement> class BSScrapArray;
 template <class T, template <class> class TRef> class BSTSmartPointer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
-// Private declaration: the virtual functions are listed in vtable order with the PDB's access labels. The overloads of
-// GetGraphVariableImpl are declared in reverse, the order in which the compiler gives them the PDB's slots.
-// src: PDB 1.10.155 (class IAnimationGraphManagerHolder: the virtual functions and labels, the accessor and its parameters)
-class IAnimationGraphManagerHolder
-{
-public:
-    bool GetGraphVariable(unsigned int aGraphVarId, bool& arbOut) const { return GetGraphVariableImpl(aGraphVarId, arbOut); }
-
-protected:
-    virtual ~IAnimationGraphManagerHolder();
-    virtual void NotifyAnimationGraphImpl(const BSFixedString&);
-    virtual void EventSuccessfullyProcessed();
-
-private:
-    virtual void ModifyInitialAnimationStateImpl(const bool);
-    virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>&) const = 0;
-    virtual bool SetAnimationGraphManagerImpl(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>&) = 0;
-    virtual bool PopulateGraphNodesToTarget(BSScrapArray<NiAVObject*>&) const;
-    virtual bool ConstructAnimationGraph(BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>&) = 0;
-    virtual bool InitializeAnimationGraphVariables(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>&) const;
-    virtual bool SetupAnimEventSinks(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>&);
-    virtual void DoFailedToLoadGraph() const;
-    virtual bool CreateAnimationChannels(BSScrapArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount> >&);
-    virtual void PostCreateAnimationGraphManager(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>&);
-    virtual void PostChangeAnimationManager(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>&,
-                                             const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>&);
-    virtual bool ShouldUpdateAnimation() const;
-    virtual unsigned int GetGraphVariableCacheSize() const;
-    virtual bool GetGraphVariableImpl(const BSFixedString&, bool&) const;
-    virtual bool GetGraphVariableImpl(const BSFixedString&, int&) const;
-    virtual bool GetGraphVariableImpl(const BSFixedString&, float&) const;
-    virtual bool GetGraphVariableImpl(unsigned int, int&) const;
-    virtual bool GetGraphVariableImpl(unsigned int, bool&) const;
-    virtual bool GetGraphVariableImpl(unsigned int, float&) const;
-    virtual void PreUpdateAnimationGraphManager(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>&) const;
-    virtual void PostUpdateAnimationGraphManager(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>&) const;
-    virtual void PreLoadAnimationGraphManager(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>&);
-    virtual void PostLoadAnimationGraphManager(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>&);
-};
 
 class AIProcess
 {
@@ -769,13 +655,6 @@ struct SpinLockGuard {
     ~SpinLockGuard() { lock.Unlock(); }
 };
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 template <class T> class NiPointer {
 public:
@@ -814,16 +693,6 @@ template <class T, class Handle> inline NiPointer<T> BSPointerHandle<T, Handle>:
     return result;
 }
 
-template <class T> class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
-template <class T> class BSTEventSource {
-    struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase {};
-    BSSpinLock mLock;
-    SinkArray pSinksA, pPendingRegistersA, pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 
 class BaseFormComponent {
 public:
@@ -953,17 +822,6 @@ public:
 
 typedef BSPointerHandle<TESObjectREFR> RefHandle;
 typedef BSPointerHandle<Actor> ActorHandle;
-struct ActorPackage {
-    BSSpinLock PackageLock;
-    TESPackage* pPackage;
-    class ActorPackageData* pData;
-    RefHandle hTarget;
-    int iCurrentProcedureIndex;
-    float fPackageStartTime;
-    unsigned int iModifiedPackageFlag;
-    unsigned short iModifiedInterruptFlag;
-    unsigned char ucActorPackageFlags, ucPreferredSpeed;
-};
 class AIProcess {
 public:
     class MiddleLowProcessData* pMiddleLow;
@@ -1345,7 +1203,6 @@ class BSPointerHandle : public Handle {
 public:
 };
 
-class HandleManager;
 class Actor;
 
 template <class T, class Manager>
@@ -1371,7 +1228,6 @@ public:
     void SetExtraFlag(EXTRA_FLAGS_ENUM flag, bool value);
 };
 
-class NiAVObject;
 class TESObjectREFR;
 
 class TESForm {
@@ -1836,15 +1692,8 @@ void Actor::SetProcessMe(bool abFlags, bool abStopVoice)
 // @f4 0x140debcb0
 namespace ns_bhkWorld_IsBodyAdded {
 struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyId : hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant> {};
 struct hknpMotionIdDiscriminant;
-struct hknpMotionId : hkHandle<hkUint32, 0x7fffffff, hknpMotionIdDiscriminant> {};
-class hknpShape;
 
-struct hkAabb16 {
-    hkUint16 m_min[4];
-    hkUint16 m_max[4];
-};
 
 class hknpBody {
 public:
@@ -1887,11 +1736,6 @@ public:
     hkArray<hknpBody> m_bodies;
 };
 
-class hknpThreadSafetyCheck {
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 class hknpWorld : public hkReferencedObject {
 public:

@@ -8,6 +8,8 @@
 #include <string.h>
 #include "shared/Pointer.h"
 #include "shared/TargetStruct.h"
+#include "shared/RefCounted.h"
+#include "shared/AllocInfo.h"
 
 // @f4 0x1422fd370
 namespace ns_Scaleform_Render_Math2D_Distance {
@@ -688,11 +690,6 @@ void Scaleform_GFx_StaticTextRecordList_dtor(Object* apThis)
 
 // @f4 0x1422fe720
 namespace ns_Scaleform_Ptr_Scaleform_GFx_StaticTextCharacter_operator_assign {
-struct RefCounted
-{
-    uint8_t unknown000[8];
-    int32_t refCount;
-};
 
 struct Holder
 {
@@ -896,10 +893,6 @@ namespace ns_Scaleform_GFx_StaticTextRecordList_AddRecord {
 // Creates a new entry on the array's own heap (through the global heap's auto-heap allocation), default-initialises
 // it and appends it to the array; returns the entry, or null when the allocation fails.
 
-struct AllocInfo
-{
-	uint32_t statID;  // 00
-};
 
 class MemoryHeap
 {

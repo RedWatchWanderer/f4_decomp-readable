@@ -2,6 +2,9 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <type_traits>
+#include "shared/ImageSpaceEffectParam.h"
+#include "shared/NiTPrimitiveArray.h"
+#include "shared/NiTMallocInterface.h"
 
 // @f4 0x1428ce190
 namespace ns_ImageSpaceEffect_dtor {
@@ -111,7 +114,6 @@ extern __declspec(thread) int etMemContextS;  // render-pass marker  // src: PDB
 
 struct ImageSpaceEffect;
 struct ImageSpaceEffectVtbl;
-struct ImageSpaceEffectParam;
 struct BSTriShape;
 
 // NiTArray layout  // src: PDB 1.10.155
@@ -421,20 +423,9 @@ void ImageSpaceEffect_ApplyEffectTextures(Owner* owner, uint32_t index)
 // @f4 0x1428ce7e0
 namespace ns_ImageSpaceEffect_SetEffectCount {
 struct ImageSpaceEffect;
-struct ImageSpaceEffectParam;
 struct ImageSpaceTexture;
 struct EffectInput;
 
-// Fixed-size array of pointers the engine manages itself.  src: PDB 1.10.155
-template <class T>
-struct NiTPrimitiveArray {
-    void* vftable;
-    T* data;
-    uint16_t maxSize;
-    uint16_t size;
-    uint16_t elementSize;
-    uint16_t pad;
-};
 
 // One image-space post process pass and the render targets it feeds.  src: PDB 1.10.155
 struct ImageSpaceEffect {
@@ -924,7 +915,6 @@ namespace BSGraphics
     };
 }
 
-class ImageSpaceEffectParam;
 class ImageSpaceTexture;
 class MemoryManager;
 
@@ -953,18 +943,6 @@ protected:
     static void UpdateInitState(char* apBuffer, unsigned int* apuiInitState);
 };
 
-// A growable array of pointers that also tracks how far it has been filled in.
-template <class T>
-class NiTPrimitiveArray
-{
-public:
-    void* m_pVtbl;                    // +0x00
-    T* m_pBase;                       // +0x08
-    unsigned short m_usMaxSize;       // +0x10
-    unsigned short m_usSize;          // +0x12
-    unsigned short m_usESize;         // +0x14
-    unsigned short m_usGrowBy;        // +0x16
-};
 
 // An image-space effect: the inputs it reads and the textures it binds.
 class ImageSpaceEffect
@@ -1124,7 +1102,6 @@ namespace BSGraphics
     };
 }
 
-class ImageSpaceEffectParam;
 class ImageSpaceTexture;
 
 class MemoryManager
@@ -1141,17 +1118,6 @@ protected:
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-// A Gamebryo primitive array: a value array with a 16-bit size.
-template <class T>
-struct NiTPrimitiveArray
-{
-    void* m_pVTable;        // 0x00
-    T* m_pBase;             // 0x08
-    uint16_t m_usMaxSize;   // 0x10
-    uint16_t m_usSize;      // 0x12
-    uint16_t m_usESize;     // 0x14
-    uint16_t m_usGrowBy;    // 0x16
-};
 
 class ImageSpaceEffect
 {
@@ -1317,7 +1283,6 @@ void EntryTable::ImageSpaceEffect_SetVSTexture(uint32_t slot, IndexedEntry* entr
 // @f4 0x1428cf3b0
 namespace ns_ImageSpaceEffectOption_Render {
 class BSTriShape;
-class ImageSpaceEffectParam;
 class ImageSpaceTexture;
 class ImageSpaceManager;
 void ImageSpaceTexture_SetFilterMode(ImageSpaceTexture*, int);
@@ -1906,7 +1871,6 @@ void* NiTPrimitiveArray_ImageSpaceEffectParam_scalar_deleting_dtor(void** self, 
 
 // @f4 0x1428cfcd0
 namespace ns_NiTPrimitiveArray_ImageSpaceTexture_scalar_deleting_dtor {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -1925,10 +1889,6 @@ class ImageSpaceTexture;
 
 void NiFree_NiMemoryDefines(void* memory);
 
-// src: RTTI
-template <class T>
-class NiTMallocInterface {
-};
 
 // src: RTTI
 template <class T, class Allocator>

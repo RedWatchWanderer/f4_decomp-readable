@@ -19,6 +19,7 @@
 #include <DirectXMath.h>
 #include "NiPointer.h"
 #include "Setting.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 extern "C" float asinf(float);
 
@@ -44,15 +45,6 @@ public:
     unsigned int uiFilter;
 };
 
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-
-    uint64_t unk000, unk008, unk010, unk018, unk020, unk028;
-    uint64_t unk030;
-};
 
 class hknpShape;
 class hknpWorld;

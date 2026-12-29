@@ -12,22 +12,6 @@ extern "C" __declspec(dllimport) int BinkPause(BINK* handle, int pause);
 extern char MemoryManager_Instance_cbuffer[];         // src: PC_PDB_2019, cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;   // src: PC_PDB_2019, uiinitFence
 
-// src: PC_PDB_2019 0x141b0efd0
-class MemoryManager {
-public:
-    static MemoryManager& Instance() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* buffer, unsigned int* fence);
-};
 
 // src: PC_PDB_2019 0x1400078e0
 enum MEM_CONTEXT {

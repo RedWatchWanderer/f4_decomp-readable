@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "shared/Vector4.h"
+#include "Setting.h"
 
 // @f4 0x141e14dd0
 namespace ns_hkMath_quadReciprocalSquareRoot_bhkCharacterStateInAir {
@@ -101,16 +102,7 @@ void init_bhkConvert_vBS2HkScaleSC_bhkCharacterStateInAir()
 
 // @f4 0x142c00920
 namespace ns_atexit_fInAirFallingCharGravityMult {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fInAirFallingCharGravityMult;

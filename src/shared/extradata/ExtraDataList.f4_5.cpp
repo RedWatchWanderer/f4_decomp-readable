@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x1400863c0
 namespace ns_ExtraDataList_SetTeleportPtr {
@@ -246,21 +247,6 @@ enum EXTRA_DATA_TYPE {
 };
 
 
-// src: PC_PDB_2019 (class name).  The reference count's low 10 bits count references.
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long m_uiRefCount;
-};
 
 // src: PC_PDB_2019 (class name).  Reasoned layout.
 class TESObjectREFR {

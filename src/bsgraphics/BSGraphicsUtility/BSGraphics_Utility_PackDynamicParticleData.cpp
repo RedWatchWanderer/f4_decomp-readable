@@ -24,6 +24,12 @@
 #define g_XMSelect1110 DirectX_g_XMSelect1110
 #include <DirectXMath.h>
 #include <DirectXPackedVector.h>
+#include "shared/NiColorA.h"
+#include "shared/NiTFlags.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "shared/NiQuaternion.h"
+#include "shared/NiRect.h"
 #undef g_XMInfinity
 #undef g_XMQNaN
 #undef g_XMSelect1110
@@ -43,41 +49,10 @@ template <class T> class BSTArray<T, BSScrapArrayAllocator> : public BSScrapArra
     T& operator[](uint32_t auiIndex) { return static_cast<T*>(data)[auiIndex]; }
 };
 
-class NiColorA
-{
-  public:
-    float r, g, b, a;
-};
-template <class T, class Owner> class NiTFlags
-{
-  public:
-    T Flags;
-};
 class NiTimeController;
 class NiExtraDataContainer;
-class NiObjectNET : public NiObject
-{
-  public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
 class NiNode;
 class NiCollisionObject;
-class __declspec(align(16)) NiAVObject : public NiObjectNET
-{
-  public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiPointer<NiCollisionObject> m_spCollisionObject;
-    NiTFlags<unsigned __int64, NiAVObject> m_uFlags;
-    unsigned __int64 uiUserData;
-    float fFadeAmount;
-    unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel, ucPreviousMeshLODLevel;
-};
 
 class NiProperty;
 namespace BSSkin
@@ -97,7 +72,6 @@ class BSGeometry : public NiAVObject
 };
 
 extern NiColorA NiColorA_WHITE; // Default particle color
-class NiQuaternion;
 class NiParticleInfo
 {
   public:
@@ -179,11 +153,6 @@ struct ID3D11UnorderedAccessView;
 struct D3D11_VIEWPORT
 {
     float TopLeftX, TopLeftY, Width, Height, MinDepth, MaxDepth;
-};
-template <class T> class NiRect
-{
-  public:
-    T m_left, m_right, m_top, m_bottom;
 };
 
 namespace BSGraphics

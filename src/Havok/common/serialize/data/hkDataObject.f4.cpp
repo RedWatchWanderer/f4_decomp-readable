@@ -1,6 +1,7 @@
 // Functions of Havok/common/serialize/data/hkDataObject in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkDataClass.h"
 
 // @f4 0x1419387c0
 namespace ns_hkDataWorld_addClassMemberTypeExpression {
@@ -18,74 +19,9 @@ public:
 
 extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 
-// src: Havok (class name)
-struct hkContainerTempAllocator {
-    static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; }
-};
 
-// src: Havok (class name)
-template <class T, class Allocator>
-class hkArray {
-public:
-    enum {
-        CAPACITY_MASK = 0x3FFFFFFF,          // src: Havok
-        DONT_DEALLOCATE_FLAG = 0x80000000    // src: Havok
-    };
 
-    ~hkArray() { clearAndDeallocate(); }
 
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void releaseMemory()
-    {
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0) {
-            Allocator::get().bufFree(m_data, getCapacity() * int(sizeof(T)));
-        }
-    }
-
-    void clearAndDeallocate()
-    {
-        m_size = 0;
-        releaseMemory();
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// src: Havok (class name)
-template <class T, unsigned N, class Allocator>
-class hkInplaceArray : public hkArray<T, Allocator> {
-public:
-    hkInplaceArray()
-    {
-        this->m_data = m_storage;
-        this->m_size = 0;
-        this->m_capacityAndFlags = N | hkArray<T, Allocator>::DONT_DEALLOCATE_FLAG;
-    }
-
-    T m_storage[N];
-};
-
-// src: Havok (class name)
-class hkStringBuf {
-public:
-    hkStringBuf()
-    {
-        m_string.m_size = 1;
-        m_string.m_data[0] = 0;
-    }
-
-    const char* cString() const { return m_string.m_data; }
-
-    // src: PC_PDB_2019 0x14175c850
-    void append(const char* s, int len = -1);
-
-    hkInplaceArray<char, 128, hkContainerTempAllocator> m_string;  // src: Havok
-};
 
 // src: Havok (class name)
 class hkTypeManager {
@@ -98,7 +34,6 @@ public:
 };
 
 // src: Havok (class name)
-class hkDataClass;
 
 extern const char str_C[];  // "{"
 extern const char str_empty_32[];  // "}"

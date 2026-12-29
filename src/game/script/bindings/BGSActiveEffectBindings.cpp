@@ -16,6 +16,8 @@
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
 #include "shared/ScriptObjectRef.h"
+#include "Actor.h"
+#include "BSFixedString.h"
 
 // @f4 0x141384750
 namespace ns_BGSActiveEffectBindings_lambda_3917b636_operator_call {
@@ -104,7 +106,6 @@ namespace BSScript {
 class IVirtualMachine;
 }
 
-class Actor;
 class MagicTarget
 {
 public:
@@ -602,11 +603,6 @@ bool BGSActiveEffectBindings_lambda_1271dd50_helper_func_cdecl(ManagedObject* co
 
 // @f4 0x141385160
 namespace ns_BSScript_Internal_CreateVarFromValue_EffectSetting_BGSActiveEffectBindings {
-// A pooled string handle.
-struct BSFixedString
-{
-    const char* data;                // 0x00
-};
 
 // Returns the handle's text.
 const char* BSFixedString_QString(const BSFixedString* string);

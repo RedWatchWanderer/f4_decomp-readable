@@ -24,12 +24,6 @@ struct NiCapsule
     NiSegment m_kSegment;
     float m_fRadius;
 };
-class NiBoundingVolume
-{
-public:
-    NiBoundingVolume() throw() {}
-    virtual ~NiBoundingVolume();
-};
 
 class NiCapsuleBV : public NiBoundingVolume
 {

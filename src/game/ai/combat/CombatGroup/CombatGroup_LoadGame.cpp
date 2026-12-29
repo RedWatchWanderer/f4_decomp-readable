@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <float.h>
+#include "shared/CombatMember.h"
 
 class BSTSmartPointerIntrusiveRefCount;
 class CombatCluster;
@@ -137,10 +138,6 @@ struct CombatSearchDoor {
 class CombatTarget {
 public:
   char pad[0xd0];
-};
-class CombatMember {
-public:
-  char pad[0x18];
 };
 class CombatGroup;
 

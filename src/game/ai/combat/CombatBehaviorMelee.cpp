@@ -35,6 +35,12 @@
 #include "shared/Registrant.h"
 #include "shared/SourceStruct.h"
 #include "shared/ThreadStateOwner.h"
+#include "shared/FixedString.h"
+#include "shared/CombatBehaviorStaticBlackboardBase.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "NiPointer.h"
+#include "TESForm.h"
+#include "ActorState.h"
 
 // @f4 0x1411646d0
 namespace ns_CombatBehaviorMelee_lambda_3763db3e_ctor {
@@ -129,7 +135,6 @@ extern "C" void BSTArrayBase_ctor(BSTArrayBase*);
 class ArrayAllocatorConstructor:public BSTArrayHeapAllocator {public:ArrayAllocatorConstructor(){BSTArrayHeapAllocator_ctor(this);}};
 class ArrayBaseConstructor:public BSTArrayBase {public:ArrayBaseConstructor(){BSTArrayBase_ctor(this);}};
 template<class T> class BSTArray:public ArrayAllocatorConstructor,public ArrayBaseConstructor {};
-class CombatBehaviorContextBase;
 template<class T,class B> class CombatBehaviorStaticBlackboardBase;
 template<class B> class CombatStaticBlackboard {public:CombatStaticBlackboard();};
 template<class T,class B> class CombatBehaviorStaticBlackboard:public CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<T,B> > {};
@@ -338,8 +343,6 @@ public:
     T* m_pObject;
 };
 
-template <class T, class Base>
-class CombatBehaviorStaticBlackboardBase {};
 
 template <class T>
 class CombatStaticBlackboard {
@@ -419,7 +422,6 @@ public:
 };
 
 class CombatObjectSaveLoadManager;
-class BGSSaveGameBuffer;
 
 template <class T, class Manager, class SaveBuffer, class LoadBuffer>
 class CombatObjectT
@@ -432,26 +434,6 @@ class CombatMeleeAimController : public CombatObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 class AITimer
 {
@@ -490,7 +472,6 @@ public:
     unsigned int pad14;
 };
 
-class TESForm;
 class TBO_InstanceData;
 
 class BGSObjectInstance
@@ -502,14 +483,7 @@ public:
     TBO_InstanceData* pInstanceData;
 };
 
-class CombatBehaviorContextBase
-{
-};
 
-template <class T, class B>
-class CombatBehaviorStaticBlackboardBase : public B
-{
-};
 
 template <class B>
 class CombatStaticBlackboard : public B
@@ -659,13 +633,6 @@ void CombatBehaviorAttack_SaveGame(Object* apArg1, void* apArg2)
 
 // @f4 0x141167cb0
 namespace ns_CombatMeleeDebugData_SaveGame {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject
@@ -881,8 +848,6 @@ void Object::CombatMeleeDebugData_LoadGame(Buffer* b){CombatObjectT_LoadGame_Com
 // @f4 0x1411680f0
 namespace ns_CombatBehaviorTreeMelee_Initialize {
 struct BehaviorTree;
-struct MemoryManager;
-struct FixedString { const char* text; };
 struct TreeNode {
     const void* dispatch;
     FixedString name;
@@ -928,7 +893,6 @@ inline T* AllocateNode() {
 }
 
 struct ActorReference { virtual ~ActorReference(); };
-struct ActorState { virtual ~ActorState(); };
 struct Actor : ActorReference, ActorState { bool CanMeleeAttack() const; };
 struct ActorCondition { bool (Actor::*test)() const; };
 struct IdleNode : TreeNode { float duration; };
@@ -2712,7 +2676,6 @@ namespace ns_AutoRegisterCreator_ctor_CombatMeleeDebugData {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatMeleeDebugData;
-class CombatObjectBase;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
 template <class T>
@@ -5637,10 +5600,6 @@ uint32_t LocalCombatMeleeDebugData::CombatMeleeDebugData_GetObjectType()
 
 // @f4 0x14116c310
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttack_GetType {
-struct FixedString
-{
-    const char* text;
-};
 
 extern FixedString CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttack_GetClassType_type;
 extern uint32_t CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAttack;
@@ -5703,14 +5662,6 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorSpecialAttack_GetType()
 
 // @f4 0x14116c430
 namespace ns_BSTArray_InitialReserve_CombatAttackData {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {

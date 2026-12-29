@@ -1,12 +1,12 @@
 // Functions of game/script/bindings/BGSActorBindings in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "TESForm.h"
 
 // @f4 0x14138a870
 namespace ns_GameScript_mem_Actor_SetAlpha {
 namespace BSScript { class IVirtualMachine; }
 namespace BSScript { namespace ErrorLogger { enum Severity { kWarning = 1, kError = 2 }; } }
 
-class TESForm;
 
 namespace GameScript
 {

@@ -118,12 +118,8 @@ namespace ns_hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo_pushBack {
 // addr: 0x1418a6030
 // src: reasoned from the exported symbol name and instruction flow
 
-class hkMemoryAllocator;
 
 struct hkArrayUtilBase {};
-struct hkArrayUtil : hkArrayUtilBase {
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int elemSize);
-};
 
 struct Entry
 {

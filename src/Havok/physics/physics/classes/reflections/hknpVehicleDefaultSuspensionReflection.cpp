@@ -5,6 +5,8 @@
 #include "shared/GameObject.h"
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
+#include "havok_base.h"
+#include "shared/AllocatorVtable.h"
 
 // @f4 0x141e08df0
 namespace ns_cleanupLoadedObjecthknpVehicleDefaultSuspensionWheelSpringSuspensionParameters {
@@ -335,26 +337,7 @@ namespace ns_hknpVehicleDefaultSuspension_operator_delete {
 extern unsigned int hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter's thread-local slot index
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsSlot);
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(unsigned int numBytes);               // +0x08
-    virtual void blockFree(void* memory, unsigned int numBytes);    // +0x10
-};
 
-struct hkMemoryRouter
-{
-    static hkMemoryRouter& getInstance()
-    {
-        return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    }
-
-    hkMemoryAllocator& heap() { return *m_heap; }
-
-    char m_stack[0x58];
-    hkMemoryAllocator* m_heap;   // +0x58
-};
 
 class hknpVehicleDefaultSuspension
 {
@@ -401,13 +384,6 @@ extern unsigned hkMemoryRouter_s_memoryRouter;  // hkMemoryRouter::s_memoryRoute
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
-// Allocator vtable (Havok memory allocator interface)
-struct AllocatorVtable
-{
-    void* reserved;
-    void* (__fastcall* allocate)(void* allocator, unsigned __int64 size);
-    void (__fastcall* deallocate)(void* allocator, void* p, unsigned __int64 size);
-};
 
 // Allocator object (vtable pointer + implementation data)
 struct Allocator

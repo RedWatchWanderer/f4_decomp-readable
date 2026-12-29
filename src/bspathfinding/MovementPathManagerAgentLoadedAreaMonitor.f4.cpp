@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include <limits.h>
 #include "BSTArray.h"
+#include "shared/MovementMessage.h"
+#include "shared/BSPathingActorAttributes.h"
 
 // @f4 0x14253f360
 namespace ns_MovementPathManagerAgentLoadedAreaMonitor_PathManagerUpdate {
@@ -37,7 +39,6 @@ public:
   virtual ~BSIntrusiveRefCountedVirtual();
   long uiRefCount;
 };
-class MovementMessage : public BSIntrusiveRefCountedVirtual {};
 
 class BSPathingCell : public BSIntrusiveRefCountedVirtual {
 public:
@@ -69,15 +70,6 @@ public:
   float fZDelta;
   float fGoalRadius;
   float fNormalizedSpeedAtGoal;
-};
-class BSPathingActorAttributes {
-public:
-  float fRadius;
-  float fHeight;
-  float fFloatHeight;
-  void *spLockData;
-  unsigned int uiData;
-  unsigned char ucTraversalFlags;
 };
 class BSPathingRequest {
 public:

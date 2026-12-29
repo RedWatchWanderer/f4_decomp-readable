@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray_inst.h"
 #include "BSTSmartPointer_BSPathingCell_BSTSmartPointerIntrusiveRefCount.h"
+#include "shared/FindTriangleForLocationFilter.h"
 class BSNavmesh;
 class Pathing;
 class BSIntrusiveRefCounted
@@ -52,11 +53,6 @@ public:
     unsigned __int16 usAdjacentMeshCount;
     float fPreferredPercent;
     BSNavmesh* pNavMesh;
-};
-struct FindTriangleForLocationFilter
-{
-    FindTriangleForLocationFilter();
-    virtual bool IsValidTriangle(const NiPoint3& arPosition, const BSNavmesh* apNavMesh, unsigned __int16 ausTriangle, const NiPoint3& arTriangleCenter);
 };
 struct FindTriangleForLocationCheckDeltaZ : FindTriangleForLocationFilter
 {

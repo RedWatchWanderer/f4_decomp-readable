@@ -11,6 +11,10 @@
 #include <new>
 #include <intrin.h>
 #include "shared/hkaNpRagdollRaycastInterface.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141db5380
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -156,10 +160,6 @@ public:
   unsigned QSize() const { return size; }
 };
 
-struct BSTObjectArenaScrapAllocBase {
-  void *pScrapHeap;
-  BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
   void *Allocate(unsigned) const;
 };
@@ -273,36 +273,13 @@ private:
   unsigned uiSize;
 };
 
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  NiPointer() : m_pObject(0) {}
-  NiPointer &operator=(T *pObject) {
-    T *pOld = m_pObject;
-    if (pOld != pObject) {
-      if (pObject)
-        pObject->IncRefCount();
-      m_pObject = pObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-};
 
-class NiAVObject;
 class hkaSkeleton;
 class bhkRagdollSystem : public NiRefObject {
 public:
   const hkaSkeleton *GetSkeleton() const;
 };
 
-class hkaNpRagdollRaycastInterface {
-public:
-  virtual ~hkaNpRagdollRaycastInterface();
-  virtual hkBool castRay(const hkVector4f &arFromWS, const hkVector4f &arToWS,
-                         hkVector4f &arHitPointWS, hkVector4f &arHitNormalWS);
-};
 
 class hkaNpRagdollPenetrationDetector : public hkReferencedObject {
 public:
@@ -433,9 +410,6 @@ bool bhkRagdollPenetrationUtil::Initialize(NiAVObject *apRoot, int aiGroup) {
 // @f4 0x141db5aa0
 namespace ns_bhkRagdollPenetrationUtil_Update {
 class hknpBSWorld;
-struct hknpBodyId {
-  unsigned value;
-};
 class hknpPhysicsSystem {
 public:
   char systemState[0x18];
@@ -558,13 +532,6 @@ public:
   }
 };
 extern float BSPrecisionTimer_fFrequencyMSRecip;
-template <class T> class NiPointer {
-  T *ptr;
-
-public:
-  T *operator->() const { return ptr; }
-  operator T *() const { return ptr; }
-};
 class bhkRagdollPenetrationUtil {
 public:
   struct ConstrainedSystem {
@@ -835,18 +802,7 @@ ConstrainedSystem::~ConstrainedSystem()
 
 // @f4 0x141db6400
 namespace ns_bhkRagdollPenetrationUtil_ConstrainedSystem_ClearRagdollBodyCollideFlags {
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
 
-    T* m_pObject;
-};
-
-class NiAVObject;
 class hkaNpRagdollPenetrationDetector;
 
 // stand-in for the Bethesda hknpWorld subclass (only the members used here)

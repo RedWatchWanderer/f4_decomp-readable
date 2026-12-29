@@ -7,6 +7,7 @@
 #include "BSPointerHandle.h"
 #include "BSIntrusiveRefCounted.h"
 #include "NiPointer.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x1405b6050
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -272,7 +273,6 @@ struct HandleEntry {
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
 public:

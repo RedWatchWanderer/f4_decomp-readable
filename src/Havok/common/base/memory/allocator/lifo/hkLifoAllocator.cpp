@@ -106,14 +106,6 @@ void hkLifoAllocator_init(Result* result, uint64_t a, uint64_t b, Allocator* all
 namespace ns_hkLifoAllocator_quit {
 // src: PC_PDB_2019 0x141506c30
 
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 template <typename T>
 struct hkArrayBase {
@@ -314,12 +306,6 @@ public:
     void* m_end;               // 20
     void* m_firstNonLifoEnd;   // 28
 };
-class hkMemoryRouter {
-public:
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-    hkLifoAllocator& stack() { return m_stack; }
-    hkLifoAllocator m_stack;
-};
 
 // src: PC_PDB_2019 0x141506e00
 void hkLifoAllocator::bufFree(void* p, int numBytes) {
@@ -434,12 +420,6 @@ void* Lifo::hkLifoAllocator_allocateFromNewSlab(int nbytes) {
 namespace ns_hkLifoAllocator_slowBlockFree {
 // src: PC_PDB_2019 0x141507190
 
-struct hkMemoryAllocator
-{
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytesIn) = 0;
-    virtual void blockFree(void* p, int numBytesIn) = 0;
-};
 
 struct LifoImplementation
 {
@@ -592,9 +572,6 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
 
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
 
 // src: PC_PDB_2019 0x141507550
@@ -648,20 +625,8 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 
 // @f4 0x141507600
 namespace ns_hkArrayBase_hkLifoAllocator_Implementation_NonLifoFree_expandAt {
-class hkMemoryAllocator;
 
-enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
-struct hkResult
-{
-    hkResult(hkResultEnum value) : m_enum(value) {}
-    hkResultEnum m_enum;
-};
 
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& allocator, void* array, int capacity, int elementSize);
-};
 
 namespace hkMemUtil
 {
@@ -715,12 +680,6 @@ hkLifoAllocator::Implementation::NonLifoFree* hkArrayBase<hkLifoAllocator::Imple
 
 // @f4 0x1415076b0
 namespace ns_hkArrayBase_hkLifoAllocator_Implementation_NonLifoFree_expandOne {
-// src: PC_PDB_2019 0x1415076b0
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-};
 
 class hkArrayUtil
 {
@@ -766,11 +725,6 @@ template class hkArrayBase<hkLifoAllocator::Implementation::NonLifoFree>;
 
 // @f4 0x141507700
 namespace ns_hkArrayBase_void_pushBack_hkLifoAllocator {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -889,11 +843,6 @@ int hkArrayBase_hkLifoAllocator_Implementation_NonLifoFree_getCapacity(Object* a
 
 // @f4 0x141507820
 namespace ns_hkLifoAllocator_getMemoryStatistics {
-class hkMemoryAllocator
-{
-public:
-    struct MemoryStatistics;
-};
 
 class hkLifoAllocator : public hkMemoryAllocator
 {

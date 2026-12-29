@@ -24,6 +24,13 @@
 #include "shared/ArrayCount.h"
 #include "shared/TraversalChildren.h"
 #include "shared/TraversalNode.h"
+#include "NiExtraData.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "NiMatrix3.h"
+#include "NiPointer.h"
+#include "shared/ScatterTableEntry.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // @f4 0x141ba13a0
 namespace ns_BSFlattenedBoneTree_GetBoneByTransform {
@@ -79,47 +86,8 @@ bool Manager::BSFlattenedBoneTree_GetBoneByTransform(void* value, Guard* guard)
 
 // @f4 0x141ba1420
 namespace ns_BSFlattenedBoneTree_GetBoneByName {
-// src: PC_PDB_2019 (NiRefObject, reduced)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis() throw();
 
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        long count0 = _InterlockedDecrement(&m_uiRefCount);
-        if (count0 == 0)
-            DeleteThis();
-    }
 
-    volatile long m_uiRefCount;
-};
-
-// src: PC_PDB_2019 (NiPointer<T>, reduced)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    NiPointer& operator=(T* pObject)
-    {
-        T* old = m_pObject;
-        if (old != pObject) {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
-
-class BSFixedString;
 
 // src: PC_PDB_2019 (NiAVObject, reduced)
 class NiAVObject : public NiRefObject
@@ -292,7 +260,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& a_crc, uint64_t a_data, unsigned int a_seed);   // 0x141b10830
 }
 
-struct ScatterTableEntry;
 
 // Stand-in for BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, int, ...>>: the bookkeeping of the bone
 // name map and the removal's `this` (0x141ba29f0 takes the entry array, the hash, the key and, by reference, a
@@ -754,41 +721,12 @@ namespace ns_BSFlattenedBoneTree_GetObjectByName {
 // Shared headers
 
 // Forward declarations
-class NiRefObject;
-class NiObjectNET;
-class NiAVObject;
 class NiNode;
-class BSFixedString;
 class FlattenedBone;
 
-// BSFixedString: a string reference (8 bytes)
-class BSFixedString {
-public:
-    void* pData; // BSStringPool::Entry*
-};
 
-// NiRefObject: the base of the Ni hierarchy
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-};
 
-// NiObject: empty extension of NiRefObject
-// NiObjectNET: adds name and controllers
-class NiObjectNET : public NiObject {
-public:
-    BSFixedString m_kName;
-    void* m_spControllers; // NiPointer<NiTimeController>
-    void* pExtra;          // NiExtraDataContainer*
-};
 
-// NiAVObject: adds transforms and bounds
-class NiAVObject : public NiObjectNET {
-public:
-    NiNode* m_pkParent;
-    // Other fields not used in this function
-};
 
 // NiNode: adds children list
 class NiNode : public NiAVObject {
@@ -1076,12 +1014,6 @@ public:
 #endif
   char pad8[0x68];
   NiTransform m_kWorld;
-};
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  operator T *() const { return m_pObject; }
-  T *operator->() const { return m_pObject; }
 };
 class NiNode : public NiAVObject {};
 class BSFlattenedBoneTree : public NiNode {
@@ -1492,7 +1424,6 @@ public:
     const char* data;
 };
 
-struct ScatterTableEntry;
 struct ScatterTable;
 
 bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries,
@@ -1967,52 +1898,11 @@ namespace ns_BSFlattenedBoneTree_FlattenedBone_operator_assign {
 // One bone of a flattened skeleton: local and world transforms, the tree links, the scene graph node and the
 // bone name. Copying it copies every member in order.
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        unsigned int uiNewRefCount = _InterlockedDecrement((long*)&m_uiRefCount);
-        if (uiNewRefCount == 0)
-            DeleteThis();
-    }
-
-    unsigned int m_uiRefCount;
-};
 
 class NiNode : public NiRefObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(const NiPointer& ptr)
-    {
-        return operator=(ptr.m_pObject);
-    }
-
-    NiPointer& operator=(T* pObject)
-    {
-        if (m_pObject != pObject)
-        {
-            T* pOld = m_pObject;
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 class BSFixedString
 {
@@ -2183,14 +2073,6 @@ void* BSFlattenedBoneTree_FlattenedBone_scalar_deleting_dtor(Object* apArg1, int
 
 // @f4 0x141ba3310
 namespace ns_BSTArray_ChildBoneAccum_BSScrapArrayAllocator_Add {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -2229,7 +2111,6 @@ uint32_t Anonymous_namespace_ChildBoneAccumArrayScrap::AddUninitialized()
 // @f4 0x141ba33b0
 namespace ns_CanBeCollapsed {
 class NiCollisionObject;
-class NiExtraData;
 class NiNode;
 class NiTimeController;
 
@@ -2240,15 +2121,8 @@ public:
     T* object;
 };
 
-class NiObject : public NiRefObject {};
 
 
-// src: PC_PDB_2019, read-lock policy for BSAutoLock.
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
 // src: PC_PDB_2019, NiExtraDataContainer member symbols.
 class NiExtraDataContainer {
@@ -2277,11 +2151,6 @@ public:
     NiExtraDataContainer* extraData;
 };
 
-// src: modding community, scene graph transform and bound layouts.
-class NiMatrix3 {
-public:
-    float rows[3][4];
-};
 
 class NiTransform {
 public:
@@ -2360,14 +2229,6 @@ const NiRTTI* BSFlattenedBoneTree::GetRTTI() const
 
 // @f4 0x141ba34a0
 namespace ns_BSTArray_ChildBoneAccum_BSScrapArrayAllocator_InitialReserve {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {

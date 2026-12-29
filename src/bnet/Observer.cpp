@@ -8,6 +8,7 @@
 #include <windows.h>
 #include <algorithm>
 #include <atomic>
+#include "shared/RefBase.h"
 
 // @f4 0x1425ad960
 namespace ns_bnet_impl_Observer_ctor {
@@ -182,11 +183,6 @@ struct LockState
     void bnet_impl_Mutex_unlock();
 };
 
-struct RefBase
-{
-    uint64_t m_strongCount;
-    uint64_t m_weakCount;
-};
 
 struct SharedState : RefBase, LockState
 {
@@ -280,11 +276,6 @@ struct LockState
     void bnet_impl_Mutex_unlock();
 };
 
-struct RefBase
-{
-    uint64_t m_strongCount;
-    uint64_t m_weakCount;
-};
 
 struct SharedState : RefBase, LockState
 {

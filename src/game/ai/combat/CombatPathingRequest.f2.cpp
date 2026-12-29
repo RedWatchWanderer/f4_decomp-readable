@@ -13,16 +13,14 @@
 #include "shared/PathPoint.h"
 #include "shared/SearchLimits.h"
 #include "shared/SearchSettings.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/CombatPathingGoalPolicy.h"
+#include "BSScrapArray.h"
+#include "shared/CombatPathingSearchPolicyStandard.h"
 
 // @f4 0x1411f0ab0
 namespace ns_Find_BSFastNavmeshTriLocation {
-class NiPoint3 {
-public:
-    float x, y, z;
-    bool operator==(const NiPoint3& point) const {
-        return x == point.x && y == point.y && z == point.z;
-    }
-};
 
 class BSNavmesh;
 struct BSFastNavmeshTriHandle {
@@ -201,33 +199,6 @@ struct lambda_e9f2ec19a750afb90d69d68b2b6cd245
     float &afRadius;
 };
 
-// src: PDB 1.10.155 (class template, members, operator!=, operator* and operator++)
-template <class T> class BSTArrayConstIterator
-{
-    template <class TElement, class TArrayAllocator> friend class BSTArray;
-
-  public:
-    bool operator!=(const BSTArrayConstIterator &arOther) const
-    {
-        return pCurrent != arOther.pCurrent;
-    }
-    const T &operator*() const
-    {
-        return *pCurrent;
-    }
-    BSTArrayConstIterator &operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-  protected:
-    BSTArrayConstIterator(const T *apItem) : pCurrent(apItem)
-    {
-    }
-
-    const T *pCurrent;
-};
 
 // src: PDB 1.10.155 (class template over the array allocator and base: begin, end and the member template ForEach)
 template <class T, class TAllocator> class BSTArray : protected TAllocator, public BSTArrayBase
@@ -320,10 +291,6 @@ template <class TLookup> struct BSTScatterTableDefaultHashPolicy
 {
 };
 
-// src: PDB 1.10.155 (struct template BSTScatterTableHeapAllocator)
-template <class TEntry> struct BSTScatterTableHeapAllocator
-{
-};
 
 // src: PDB 1.10.155 (struct template BSTScatterTableEntry: the storage policy base, the link, QKey and QValue)
 template <class TLookup, class TStored, template <class, class> class TStorage>
@@ -1617,10 +1584,6 @@ public:
                                            float, unsigned short, unsigned char,
                                            CombatFlagsT<char>) throw();
 };
-class CombatPathingGoalPolicy {
-protected:
-  CombatNavmeshSearch *pSearch;
-};
 class CombatPathingGoalPolicyMultiGoal : public CombatPathingGoalPolicy {
   BSFastNavmeshTriLocation GoalLocation;
 };
@@ -1640,10 +1603,6 @@ extern const float real_38d1b717;
 template <class V, class K> struct BSTTuple {
   V first;
   K second;
-};
-struct BSScrapArrayAllocator {
-  void *heap, *data;
-  unsigned capacity;
 };
 extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
@@ -1962,10 +1921,6 @@ public:
                                            float, unsigned short, unsigned char,
                                            CombatFlagsT<char>) throw();
 };
-class CombatPathingGoalPolicy {
-protected:
-  CombatNavmeshSearch *pSearch;
-};
 class CombatPathingGoalPolicyMultiGoal : public CombatPathingGoalPolicy {
   BSFastNavmeshTriLocation GoalLocation;
 };
@@ -1985,10 +1940,6 @@ extern const float real_38d1b717;
 template <class V, class K> struct BSTTuple {
   V first;
   K second;
-};
-struct BSScrapArrayAllocator {
-  void *heap, *data;
-  unsigned capacity;
 };
 extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
@@ -2179,7 +2130,6 @@ void BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(void* arr1a8, It
 }
 
 struct CombatPathingGoalPolicyMultiGoal {};
-struct CombatPathingSearchPolicyStandard {};
 template <class T0, class T1>
 struct CombatNavmeshSearchTunnel {
     uint8_t pad000[0x178];

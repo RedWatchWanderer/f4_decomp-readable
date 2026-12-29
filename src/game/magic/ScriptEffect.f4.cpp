@@ -7,6 +7,12 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "MemoryManager.h"
+#include "BSHandleRefObject.h"
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
+#include "TESObjectREFR.h"
+#include "MagicTarget.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140c7ec80
 namespace ns_ScriptEffect_Instantiate {
@@ -28,49 +34,9 @@ namespace BSContainer {
 enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-};
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() {
-        long lCount = _InterlockedExchangeAdd(&m_uiRefCount, -1) - 1;
-        if ((lCount & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    void* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
-};
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    NiPointer& operator=(const NiPointer& rhs) {
-        T* pOld = m_pObject;
-        if (pOld != rhs.m_pObject) {
-            if (rhs.m_pObject) rhs.m_pObject->IncRefCount();
-            m_pObject = rhs.m_pObject;
-            if (pOld) pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 template <int A, int B>
 class BSUntypedPointerHandle {
@@ -84,9 +50,7 @@ template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
 
 class BGSExplosion;
-class HandleManager;
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
 class Explosion : public TESObjectREFR {
 public:
@@ -137,16 +101,6 @@ BSContainer::ForEachResult FindExplosionFunctor::operator()(BSPointerHandle<Expl
 // @f4 0x140c7f980
 namespace ns_ScriptedRefEffect_CheckTarget {
 extern const unsigned BSUntypedPointerHandle_21_5_hNull;
-class MagicTarget;
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() throw() {
-    unsigned remaining =
-        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(remaining & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   struct Methods {
@@ -194,7 +148,6 @@ public:
       : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectHandle;
 
@@ -205,8 +158,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 

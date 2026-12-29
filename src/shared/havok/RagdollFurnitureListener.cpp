@@ -12,6 +12,7 @@
 #include "Setting.h"
 #include "havok_base.h"
 #include "NiRefObject.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x14063af40
 namespace ns_RagdollFurnitureModifier_manifoldProcessCallback {
@@ -20,7 +21,6 @@ namespace ns_RagdollFurnitureModifier_manifoldProcessCallback {
 // src: symbol map (?manifoldProcessCallback@RagdollFurnitureModifier@@UEAAX...@Z)
 
 class hknpSimulationThreadContext;
-class hknpModifierSharedData;
 
 struct hknpMotion
 {

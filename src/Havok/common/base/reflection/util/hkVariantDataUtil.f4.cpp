@@ -1,37 +1,15 @@
 // Functions of Havok/common/base/reflection/util/hkVariantDataUtil in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141932bc0
 namespace ns_hkVariantDataUtil_newArray_hkClassMember {
 class hkClass;
 class hkTypeInfoRegistry;
 
-class hkClassMember
-{
-public:
-    enum Type
-    {
-        TYPE_POINTER = 20,
-        TYPE_STRUCT = 25,
-        TYPE_VARIANT = 28,
-        TYPE_STRINGPTR = 33
-    };
-};
 
-struct hkVariant
-{
-    void* m_object;
-    const hkClass* m_class;
-};
 
-class hkStringPtr
-{
-public:
-    hkStringPtr();
-
-    const char* m_stringAndFlag;
-};
 
 class hkVariantDataUtil
 {

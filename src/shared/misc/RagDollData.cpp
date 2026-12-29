@@ -8,6 +8,9 @@
 #include <xmmintrin.h>
 #include "shared/CFilter.h"
 #include "shared/ManagedObject.h"
+#include "NiMatrix3.h"
+#include "NiPoint4.h"
+#include "NiPointer.h"
 
 // @f4 0x1401e3110
 namespace ns_RagDollData_ctor {
@@ -72,9 +75,6 @@ void RagDollData_dtor(ByteSizedBuffer* buffer)
 // @f4 0x1401e3420
 namespace ns_RagDollData_UpdateDataFromReference {
 class NiNode;
-class NiMatrix3 {
-    __declspec(align(16)) float rows[3][4];
-};
 class NiAVObject {
 public:
     struct Methods {
@@ -227,15 +227,6 @@ struct NiPoint3 {
     z = p.z;
     return *this;
   }
-};
-struct __declspec(align(16)) NiPoint4 {
-  float x, y, z, w;
-};
-class NiMatrix3 {
-public:
-  NiPoint4 entry[3];
-  bool ToEulerAnglesXYZ(float &rfXAngle, float &rfYAngle,
-                        float &rfZAngle) const;
 };
 struct NiTransform {
   NiMatrix3 rotate;
@@ -475,14 +466,6 @@ public:
     unsigned char pad_0110[0x10];
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T>
 class NiTObjectArray
@@ -601,9 +584,6 @@ bool RagDollData::UpdateNodeFromRagDollData(NiNode* apNode, unsigned int& aiBone
 
 // @f4 0x1401e3ff0
 namespace ns_RagDollData_UpdateRagDollDataFromBip01Node {
-struct NiMatrix3 {
-    float entry[3][4];
-};
 
 extern "C" bool NiMatrix3_ToEulerAnglesXYZ(const NiMatrix3* matrix, float* outX, float* outY, float* outZ);
 

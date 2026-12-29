@@ -4,14 +4,11 @@
 #include <math.h>
 #include <xmmintrin.h>
 #include "BSTArray.h"
+#include "NiPoint3A.h"
+#include "shared/ArrayEqualFunctor.h"
 
 // @f4 0x140a30ef0
 namespace ns_HUDExplosivesDataModel_lambda_e0dea8c4_operator_call {
-class __declspec(align(16)) NiPoint3A : public NiPoint3
-{
-public:
-    float w;
-};
 
 class BGSExplosion
 {
@@ -398,10 +395,6 @@ public:
     const T& operator[](unsigned i) const { return static_cast<const T*>(this->data)[i]; }
 };
 
-template <class T, class U>
-struct ArrayEqualFunctor {
-    bool operator()(const T& left, const U& right) const { return left == right; }
-};
 
 template <class T, class Compare, class A, class B>
 bool CompareArrays(const BSTArray<T, A>&, const BSTArray<T, B>&, const Compare&);

@@ -12,6 +12,8 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/PoolState.h"
+#include "MemoryManager.h"
+#include "shared/FixedString.h"
 
 // @f4 0x1412b92a0
 namespace ns_UIMessageData_lambda_3917b636_operator_call {
@@ -613,11 +615,6 @@ void* UIMessageDataFactory_CreateT_InventoryUpdateData(Object* __restrict apArg1
 
 // @f4 0x1412bb090
 namespace ns_UIMessageDataFactory_CreateT_LoadingMenuData {
-struct MemoryManager;
-struct FixedString
-{
-    const char* text;
-};
 struct UIMessage
 {
     const void* vtable;
@@ -899,7 +896,6 @@ ConstructedObject* TESFormUIData_ctor(ConstructedObject* object)
 // @f4 0x1412bb680
 namespace ns_DialogueMenuUtils_DialogueMessageData_dtor {
 struct BSFixedString { void* data; ~BSFixedString(); };
-struct MemoryManager { unsigned char pad[0x10]; void Deallocate(void*, bool); };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, PoolState*);

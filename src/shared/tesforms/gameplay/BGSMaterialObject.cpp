@@ -7,6 +7,9 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include "shared/RefBase.h"
+#include "TESForm.h"
+#include "shared/IFormFactory.h"
+#include "NiPointer.h"
 
 // @f4 0x1404b16a0
 namespace ns_BGSMaterialObject_ctor {
@@ -142,12 +145,6 @@ namespace ns_BGSMaterialObject_ClearData {
 
 extern __declspec(thread) unsigned int etMemContextS;
 
-class MemoryManager
-{
-public:
-    void Deallocate(void* pMemory, bool aligned);
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -624,26 +621,8 @@ void ScrapArr::BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_dtor() {
 
 // @f4 0x1404b2610
 namespace ns_ConcreteFormFactory_BGSMaterialObject_130_dtor {
-class TESForm;
 class BGSMaterialObject;
 
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -693,23 +672,6 @@ namespace ns_BGSMaterialObject_PropertyFreeFunc_operator_call {
 // src: PC_PDB_2019 0x1404b26e0
 // src: public symbol name BGSMaterialObject::PropertyFreeFunc::operator()
 
-// The reference-counted base of every engine object. The second vtable slot
-// frees the object once its last reference is gone.
-class NiRefObject
-{
-public:
-    virtual void Unused();     // vtable slot 0
-    virtual void DeleteThis(); // vtable slot 1
-
-    long refCount;             // 0x08
-
-    void DecRefCount()
-    {
-        long newCount = _InterlockedDecrement(&refCount);
-        if (newCount == 0)
-            DeleteThis();
-    }
-};
 
 // A pointer that keeps its target alive and releases it when the pointer dies.
 class NiPointer
@@ -1130,19 +1092,6 @@ namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Clear {
 class NiProperty : public NiRefObject {
 };
 
-// A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 // BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>
 struct NiPointerNiPropertyArray : BSTArrayHeapAllocator, BSTArrayBase {

@@ -9,12 +9,12 @@
 #include "ENUM_FORM_ID.h"
 #include "TESFileContainer.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 class BGSLoadFormBuffer;
 class BGSPreviewTransform;
 class BGSSaveFormBuffer;
 class BGSSoundTagComponent;
-class BSFixedString;
 struct FORM;
 struct FORM_GROUP;
 class TBO_InstanceData;

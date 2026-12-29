@@ -7,65 +7,11 @@
 
 // @f4 0x1418b7230
 namespace ns_hkbBehaviorLoadingUtils_loadBehavior {
-// src: PC_PDB_2019 (class name)
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject();
-    virtual void unk08();
-};
 
-// src: PC_PDB_2019 (class name)
-class hkReferencedObject : public hkBaseObject {
-public:
-    virtual const void* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
-
-    // Size of the object in the upper half; zero marks an object that is not reference counted.
-    uint16_t getMemorySizeAndFlags() const { return static_cast<uint16_t>(m_memSizeAndRefCount >> 16); }
-
-    // src: PC_PDB_2019 0x1400597d0
-    void addReference() const
-    {
-        if (getMemorySizeAndFlags() != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue + 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
-        }
-    }
-
-    // src: PC_PDB_2019 0x1400273b0
-    void removeReference() const
-    {
-        if (getMemorySizeAndFlags() != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if (static_cast<uint16_t>(newValue) == 0) {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    mutable long m_memSizeAndRefCount;
-};
 
 // src: PC_PDB_2019 (class name)
 class hkClass;
 
-// src: PC_PDB_2019 (class name)
-class hkBool {
-public:
-    hkBool() {}
-    operator bool() const { return m_bool != 0; }
-
-    char m_bool;
-};
 
 // src: Havok (class name)
 class hkMemoryAllocator {
@@ -79,46 +25,10 @@ public:
 
 extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 
-// src: PC_PDB_2019 (class name)
-struct hkContainerTempAllocator {
-    static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; }
-};
 
 // src: PC_PDB_2019 (class name)
-struct hkContainerHeapAllocator;
 
-// src: Havok (class name)
-template <class T>
-class hkArrayBase {
-public:
-    enum {
-        CAPACITY_MASK = 0x3FFFFFFF,          // src: Havok
-        DONT_DEALLOCATE_FLAG = 0x80000000    // src: Havok
-    };
 
-    hkArrayBase() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
-
-    int getSize() const { return m_size; }
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    T& operator[](int i) { return m_data[i]; }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// src: Havok (class name)
-template <class T, class Allocator>
-class hkArray : public hkArrayBase<T> {
-public:
-    ~hkArray()
-    {
-        this->m_size = 0;
-        if ((this->m_capacityAndFlags & hkArrayBase<T>::DONT_DEALLOCATE_FLAG) == 0) {
-            Allocator::get().bufFree(this->m_data, this->getCapacity() * int(sizeof(T)));
-        }
-    }
-};
 
 // The iterator type of Havok's hash maps.  src: PC_PDB_2019 (class name)
 class Dummy;
@@ -153,13 +63,6 @@ public:
     hkCachedHashMap<hkStringMapOperations, Allocator> m_map;
 };
 
-// src: PC_PDB_2019 (class name)
-class hkStringPtr {
-public:
-    const char* cString() const { return reinterpret_cast<const char*>(m_stringAndFlag & ~uint64_t(1)); }
-
-    uint64_t m_stringAndFlag;
-};
 
 // src: PC_PDB_2019 (class name)
 class hkbNode : public hkReferencedObject {
@@ -299,7 +202,6 @@ namespace ns_hkbBehaviorLoadingUtils_saveBehavior {
 extern const hkClass hkbBehaviorGraphClass;
 extern const hkClass hkbBehaviorReferenceGeneratorClass;
 
-struct hkStringMapOperations;
 
 // src: PC_PDB_2019 (hkCachedHashMap<OPS, Allocator>: string-keyed map with cached hashes)
 template <typename OPS, typename Allocator>
@@ -563,7 +465,6 @@ extern const hkClass hkbAssetBundleClass;
 extern const hkClass hkaAnimationBindingClass;
 
 class Dummy;
-struct hkStringMapOperations {};
 
 template <class Ops, class A> class hkCachedHashMap {
 public:
@@ -732,7 +633,6 @@ hkBool hkbBehaviorLoadingUtils::loadAnimations(const hkbCharacterStringData *str
 // @f4 0x1418b7ec0
 namespace ns_hkbBehaviorLoadingUtils_unloadAnimations {
 class Dummy;
-struct hkStringMapOperations {};
 
 template <typename OPS, typename A>
 class hkCachedHashMap {

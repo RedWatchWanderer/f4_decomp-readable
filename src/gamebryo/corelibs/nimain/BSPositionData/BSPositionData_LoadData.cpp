@@ -1,12 +1,12 @@
 #include "f4_common.h"
 #include "NiExtraData.h"
+#include "shared/NiBinaryStream.h"
 
 // src: PC_PDB_2019 0x141baaa40
 
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-class NiBinaryStream;
 class NiStream;
 
 class MemoryManager
@@ -30,27 +30,6 @@ inline void* operator new[](size_t uiSize)
     return MemoryManager::GetInstance()->Allocate(uiSize, 0, false);
 }
 
-// A binary stream's virtual read, wrapped so the position advances by the bytes read.
-class NiBinaryStream
-{
-public:
-    unsigned __int64 Read(void* pvBuffer, unsigned __int64 uiBytes)
-    {
-        unsigned __int64 uiRead = DoRead(pvBuffer, uiBytes);
-        m_uiPosition += uiRead;
-        return uiRead;
-    }
-
-private:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual unsigned __int64 DoRead(void* pvBuffer, unsigned __int64 uiBytes);
-
-    unsigned __int64 m_uiPosition;              // 0x08
-};
 
 class NiStream
 {

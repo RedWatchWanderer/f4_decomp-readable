@@ -7,6 +7,7 @@
 #include "NiMatrix3.h"
 #include "BSScrapArray.h"
 #include <math.h>
+#include "shared/NiQuaternion.h"
 
 // @f4 0x140285c90
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -21,10 +22,6 @@ template<class T> class BSScrapArray;
 namespace AnimationSystemUtils {
     struct UtilsClipData;
 }
-class NiQuaternion {
-public:
-    float m_fW, m_fX, m_fY, m_fZ;
-};
 extern bool AnimationSystemUtils_SumAnimationDataToTime(const BSScrapArray<AnimationSystemUtils::UtilsClipData> &arClipData,
                           float afTime, NiPoint3 &arTranslate, NiQuaternion &arRotation);
 extern void NiQuaternion_ToRotation(const NiQuaternion *self, NiMatrix3 &rot);

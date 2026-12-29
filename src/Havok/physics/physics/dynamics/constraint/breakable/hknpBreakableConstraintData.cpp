@@ -7,6 +7,7 @@
 #include "shared/Handler.h"
 #include "shared/HkReferencedObject.h"
 #include "shared/ThreadData.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x1418de6d0
 namespace ns_hknpBreakableConstraintData_ctor_hkpConstraintData {
@@ -199,17 +200,6 @@ public:
     char pad10[8];                      // 0x10
 };
 
-template <class T>
-struct hkRefPtr
-{
-    ~hkRefPtr() throw()
-    {
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = 0;
-    }
-    T* m_pntr;
-};
 
 // src: RTTI.
 class __declspec(novtable) hkpWrappedConstraintData : public hkpConstraintData

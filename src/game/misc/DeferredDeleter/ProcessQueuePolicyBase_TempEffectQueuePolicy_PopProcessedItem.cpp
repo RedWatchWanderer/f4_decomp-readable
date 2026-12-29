@@ -1,41 +1,11 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "NiPointer.h"
+#include "NiObject.h"
 
 
-// The engine's counted pointer: a private stand-in.
-// src: PDB 1.10.155 (class name, member name)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(NULL) {}
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject)
-    {
-        if (m_pObject)
-        {
-            m_pObject->IncRefCount();
-        }
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-        {
-            m_pObject->DecRefCount();
-        }
-    }
 
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-// Private stand-ins with the members this function uses.
-// src: PDB 1.10.155 (class names, member names, enumerators)
-class NiObject : public NiRefObject
-{
-};
 
 class BSTempEffect : public NiObject
 {

@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include <new>
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x141cd4b70
 namespace ns_BSSubIndexTriShape_CreateClone {
@@ -15,22 +16,6 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern "C" long _InterlockedIncrement(volatile long* addend);
 extern "C" long _InterlockedDecrement(volatile long* addend);
 
-class MemoryManager
-{
-public:
-    static MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    __declspec(nothrow) void* Allocate(size_t size, unsigned int alignment, bool aligned);
-    void Deallocate(void* memory, bool aligned);
-
-protected:
-    static __declspec(nothrow) void UpdateInitState(char* buffer, unsigned int* fence);
-};
 
 enum MEM_CONTEXT : int
 {
@@ -56,26 +41,6 @@ private:
     MEM_CONTEXT previousContext;
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(&m_uiRefCount);
-    }
-
-    bool DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        return count != 0;
-    }
-
-private:
-    volatile long m_uiRefCount;
-};
 
 class NiObject : public NiRefObject
 {
@@ -95,34 +60,6 @@ public:
 
 class NiCloningProcess;
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_ptr(nullptr) {}
-
-    NiPointer& operator=(T* fresh)
-    {
-        T* old = m_ptr;
-        if (old != fresh)
-        {
-            if (fresh)
-                fresh->IncRefCount();
-            m_ptr = fresh;
-            if (old && !old->DecRefCount())
-                old->DeleteThis();
-        }
-        return *this;
-    }
-
-    T* operator->() const
-    {
-        return m_ptr;
-    }
-
-private:
-    T* m_ptr;
-};
 
 class BSGeometrySegmentData : public NiObject
 {
@@ -298,30 +235,11 @@ BSSubIndexTriShape::BSSubIndexTriShape(void* apRendererData, unsigned __int64 au
 
 // @f4 0x141cd5090
 namespace ns_BSSubIndexTriShape_dtor {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-};
 
 class BSGeometrySegmentData : public NiRefObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        T* p = m_pObject;
-        if (p && _InterlockedDecrement(&p->m_uiRefCount) == 0)
-            p->DeleteThis();
-    }
-    T* m_pObject;
-};
 
 namespace BSGraphics
 {
@@ -382,18 +300,6 @@ public:
     }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-
-    T* m_pObject;
-};
 
 class NiExtraData : public NiRefObject
 {

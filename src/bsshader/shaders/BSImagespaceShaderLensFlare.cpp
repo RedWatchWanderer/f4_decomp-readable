@@ -7,6 +7,10 @@
 #include "BSFixedString.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
+#include "shared/ImageSpaceEffectParam.h"
+#include "shared/BSShader.h"
+#include "shared/NiColorA.h"
+#include "Setting.h"
 
 // @f4 0x142818510
 namespace ns_BSLensFlareSpriteRenderData_StartTextureLoad {
@@ -596,12 +600,6 @@ class BSShaderProperty;
 class BSLight;
 class BSGeometry {};
 class BSTriShape : public BSGeometry {};
-class ImageSpaceEffectParam;
-class BSShader {
-public:
-  virtual ~BSShader();
-  char shaderData[0x110];
-};
 class ImageSpaceEffect {
 public:
   virtual ~ImageSpaceEffect();
@@ -668,9 +666,6 @@ extern unsigned WriteMode, BSImagespaceShader_kAlphaBlendWriteMode;
 extern __declspec(thread) ID3D11DeviceContext *BSGraphics_pContext;
 extern __declspec(thread) BSGraphics::Context *BSGraphics_pCurContext;
 extern BSGraphics::Context *BSGraphics_pDefaultContext;
-struct NiColorA {
-  float r, g, b, a;
-};
 extern NiColorA LightPosData[16];
 // src: PC_PDB_2019 0x14281a180
 void BSImagespaceShaderLensFlareVisibility::Render(BSTriShape *apGeometry,
@@ -1187,16 +1182,7 @@ void atexit_BSImagespaceShaderLensFlare_SceneLights()
 
 // @f4 0x142c09090
 namespace ns_atexit_bLensFlare {
-class Setting;
 
-// src: RTTI (INIPrefSettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INIPrefSettingCollection
-{
-public:
-	virtual ~INIPrefSettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;
 extern void* bLensFlare;

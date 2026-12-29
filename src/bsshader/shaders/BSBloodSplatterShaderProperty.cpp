@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "NiRefObject.h"
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x1428326d0
 namespace ns_BSBloodSplatterShaderProperty_CopyMembers {
@@ -15,24 +16,6 @@ class NiCloningProcess;
 class NiSourceTexture : public NiRefObject {
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(const NiPointer& arPointer)
-    {
-        T* pOld = m_pObject;
-        T* pNew = arPointer.m_pObject;
-        if (pOld != pNew) {
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* m_pObject;
-};
 
 class BSShaderProperty {
 public:

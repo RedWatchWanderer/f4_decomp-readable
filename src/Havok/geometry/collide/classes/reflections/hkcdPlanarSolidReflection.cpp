@@ -9,6 +9,7 @@
 #include "shared/Geometry.h"
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
+#include "havok_base.h"
 
 // @f4 0x141de9af0
 namespace ns_hkcdPlanarSolid_staticClass {
@@ -347,16 +348,6 @@ public:
     };
 };
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    // src: PC_PDB_2019 0x14174c9b0 (hkMemoryAllocator::bufFree)
-    virtual void bufFree(void* p, int numBytes);
-};
 
 template <typename T>
 class hkArrayBase

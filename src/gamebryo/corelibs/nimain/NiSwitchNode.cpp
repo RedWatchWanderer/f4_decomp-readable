@@ -12,6 +12,10 @@
 #include "BSSpinLock.h"
 #include "shared/NiBinaryStream.h"
 #include "shared/Point3.h"
+#include "shared/NiTMallocInterface.h"
+#include "shared/RefObject.h"
+#include "BSFixedString.h"
+#include "shared/NiTFlags.h"
 
 // @f4 0x141ba72e0
 namespace ns_NiSwitchNode_CopyMembers {
@@ -259,11 +263,6 @@ bool NiSwitchNode::NiSwitchNode_IsEqual(NiObject* object)
 namespace ns_NiSwitchNode_ctor {
 void* NiMalloc_uint64(size_t bytes);      // NiAlloc
 
-// src: RTTI (vtable ??_7?$NiTMallocInterface@I@@)
-template <class T>
-class NiTMallocInterface
-{
-};
 
 // Gamebryo NiTArray (src: Gamebryo SDK layout): sizes are 16-bit.
 template <class T, class Allocator>
@@ -511,10 +510,6 @@ uint64_t NiSwitchNode_DetachChildAt(uint64_t arg1, uint64_t arg2)
 namespace ns_NiSwitchNode_DetachChildAt_NiPointer {
 // src: PC_PDB_2019 0x141ba7840
 
-struct RefObject {
-    void** vtbl;
-    volatile long refCount;
-};
 struct NiAVObject { void** vtbl; volatile long refCount; };
 
 static void ReleaseObj(NiAVObject* p)
@@ -907,7 +902,6 @@ public:
 
 class NiAlphaProperty;
 class PerformOpFunc;
-class BSFixedString;
 class NiNode;
 
 // src: RTTI (NiTimeController); next after the NIF format (NifTools nif.xml: Next Controller).
@@ -1086,7 +1080,6 @@ public:
 
 class NiAlphaProperty;
 class PerformOpFunc;
-class BSFixedString;
 class NiNode;
 
 // src: RTTI (NiTimeController); next after the NIF format (NifTools nif.xml: Next Controller).
@@ -1278,7 +1271,6 @@ public:
 
 class NiAlphaProperty;
 class PerformOpFunc;
-class BSFixedString;
 class NiNode;
 
 // src: RTTI (NiTimeController); next after the NIF format (NifTools nif.xml: Next Controller).
@@ -1613,12 +1605,6 @@ public:
 // src: RTTI (class key)
 class NiSwitchNode;
 
-// Bit flags stored in a T, owned by class Owner.  src: modding community (Buffout 4 PDB)
-template <class T, class Owner>
-class NiTFlags {
-public:
-    T flags;
-};
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -1905,10 +1891,6 @@ NiSwitchNode* NiSwitchNode_IsSwitchNode(NiSwitchNode* self)
 
 // @f4 0x141ba82f0
 namespace ns_NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_RemoveAt {
-// src: PC_PDB_2019 0x141ba82f0
-template <class T>
-class NiTMallocInterface {
-};
 
 // src: PC_PDB_2019 0x141ba82f0
 template <class T, class TAlloc>

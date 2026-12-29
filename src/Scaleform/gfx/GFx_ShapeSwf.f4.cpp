@@ -1,6 +1,7 @@
 // Functions of Scaleform/gfx/GFx_ShapeSwf in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <windows.h>
+#include "shared/MemoryHeap.h"
 
 // @f4 0x142319a10
 namespace ns_Scaleform_GFx_SwfShapeCharacterDef_dtor {
@@ -93,14 +94,6 @@ namespace ns_Scaleform_GFx_SwfShapeCharacterDef_scalar_deleting_dtor {
 extern const void* Scaleform_GFx_ShapeBaseCharacterDef_vftable[];
 extern const void* Scaleform_GFx_Resource_vftable[];
 
-// The engine-wide memory heap interface.
-class MemoryHeap {
-public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
-    virtual void V05(); virtual void V06(); virtual void V07(); virtual void V08(); virtual void V09();
-    virtual void V10(); virtual void V11();
-    virtual void Free(void* apMemory);
-};
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 

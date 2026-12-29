@@ -16,6 +16,7 @@
 #include <new>
 #include <cstdint>
 #include "shared/LuaState.h"
+#include "shared/Local.h"
 
 // @f4 0x141a39940
 namespace ns_hkbInternal_hks_debug_getmetatable {
@@ -6495,7 +6496,6 @@ int hkbInternal_hks_string_match(void* s) {
 
 // @f4 0x141a40a30
 namespace ns_hkbInternal_hks_addStringRepl {
-struct Local;
 
 extern "C" __declspec(dllimport) int isdigit(int c);
 

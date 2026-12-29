@@ -5,6 +5,10 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "hkcdRay.h"
+#include "BSTArray_inst.h"
+#include "BSPathingLocation.h"
+#include "shared/BSPathingSearchParameters.h"
+#include "shared/BSPathingActorAttributes.h"
 
 // @f4 0x142569090
 namespace ns_PathFollowerStateKeepLastDirection_Update {
@@ -57,20 +61,9 @@ public:
     void* uiUnknown08; // meaning unknown
 };
 
-template<class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 class BSPathingCell;
 class BSNavmeshInfo;
-class BSPathingLocation {
-public:
-    NiPoint3 Location;
-    const BSNavmeshInfo* pNavMesh;
-    const BSTArray<const BSNavmeshInfo*>* pNavMeshes;
-    BSTSmartPointer<BSPathingCell> spCell;
-    unsigned short usTriangle;
-    unsigned char uiFlags, uiClientData;
-};
 
 class BSPathingStart : public BSPathingLocation {
 public:
@@ -96,23 +89,7 @@ public:
     float uiUnknown14; // meaning unknown
 };
 
-class BSPathingSearchParameters {
-public:
-    float uiUnknown00; // meaning unknown
-    float uiUnknown04; // meaning unknown
-    unsigned short uiUnknown08; // meaning unknown
-    unsigned short uiUnknown0A; // meaning unknown
-};
 
-class BSPathingActorAttributes {
-public:
-    float uiUnknown00; // meaning unknown
-    float uiUnknown04; // meaning unknown
-    float uiUnknown08; // meaning unknown
-    void* uiUnknown10; // meaning unknown
-    unsigned uiUnknown18; // meaning unknown
-    unsigned char uiUnknown1C; // meaning unknown
-};
 
 class MovementActorAvoidanceParameters {
 public:

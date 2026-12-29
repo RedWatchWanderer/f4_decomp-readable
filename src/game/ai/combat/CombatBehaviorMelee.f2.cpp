@@ -8,6 +8,10 @@
 #include <new>
 #include <math.h>
 #include "shared/BGSEquipIndex.h"
+#include "BSTSingletonImplicit.h"
+#include "TESForm.h"
+#include "NiPointer.h"
+#include "shared/CombatBlackboardKey.h"
 
 // @f4 0x141164e50
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -68,9 +72,6 @@ public:
   ActorValueInfo *pFirst;
   ActorValueInfo *pActionPoints;
 };
-template <class T> struct BSTSingletonImplicit {
-  static T &QInstance() throw();
-};
 class ActorValueOwner {
 public:
   virtual float GetActorValueBase(const ActorValueInfo &arInfo) const throw();
@@ -82,7 +83,6 @@ public:
   virtual ~TBO_InstanceData() throw();
   volatile long uiRefCount;
 };
-class TESForm;
 class BGSObjectInstance {
 public:
   ~BGSObjectInstance() {
@@ -118,12 +118,6 @@ public:
   float fRecoveryTime;
 };
 extern float AITimer_fTimer;
-template <class T> class NiPointer {
-public:
-  operator T *() const { return pObject; }
-  T *operator->() const { return pObject; }
-  T *pObject;
-};
 class CombatAttackData {
 public:
   struct AttackTimer {
@@ -142,7 +136,6 @@ public:
   AttackTimer Timer;
 };
 
-template <class T> class CombatBlackboardKey;
 class CombatBlackboard {
 public:
   template <class T> T GetValue(const CombatBlackboardKey<T> &arKey) const throw();
@@ -370,7 +363,6 @@ public:
   }
 };
 
-class TESForm;
 class BGSWorldLocation {
 public:
   BGSWorldLocation(const NiPoint3 &p, TESForm *s) : pos(p), pSpace(s) {}

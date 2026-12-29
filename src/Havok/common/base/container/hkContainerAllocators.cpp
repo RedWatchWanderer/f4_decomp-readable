@@ -3,6 +3,7 @@
 #include <windows.h>
 #include <cstdint>
 #include <stdint.h>
+#include "havok_base.h"
 
 // @f4 0x141505020
 namespace ns_hkContainerHeapAllocator_Allocator_getAllocatedSize {
@@ -350,7 +351,6 @@ void hkMemoryAllocator::resetPeakMemoryStatistics()
 // @f4 0x141505490
 namespace ns_hkMemoryRouter_temp {
 // src: PC_PDB_2019 0x141505490
-class hkMemoryAllocator;
 class hkMemoryRouter {
 public:
     class hkMemoryAllocator & temp();

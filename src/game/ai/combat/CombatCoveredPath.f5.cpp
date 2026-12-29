@@ -12,6 +12,8 @@
 #include <intrin.h>
 #include <math.h>
 #include "shared/HandleManager.h"
+#include "ActorState.h"
+#include "shared/BGSSaveGameBuffer.h"
 
 // @f4 0x1408ab9a0
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -247,15 +249,6 @@ public:
     virtual float DoGetLookingHeight() const = 0;
 };
 
-// src: PDB 1.10.155 (base, GetLookingHeight)
-class ActorState : public IMovementState
-{
-public:
-    float GetLookingHeight() const { return DoGetLookingHeight(); }
-
-    unsigned int unknown008;
-    unsigned int unknown00c;
-};
 
 
 class CombatController;
@@ -519,7 +512,6 @@ public:
     virtual unsigned int GetObjectType() const = 0;
 };
 
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 
 // src: PDB 1.10.155 (base, the save and load slots)

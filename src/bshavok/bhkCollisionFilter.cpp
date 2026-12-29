@@ -9,6 +9,12 @@
 #include "hkPlanarPrelude.h"
 #include <type_traits>
 #include <stdint.h>
+#include "hknpCollisionTypes.h"
+#include "shared/CFilter.h"
+#include "shared/hknpSimulation.h"
+#include "shared/hknpBroadPhase.h"
+#include "shared/hknpQueryFilterData.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x141d88e60
 namespace ns_bhkCollisionFilter_IsCollisionEnabled {
@@ -142,11 +148,6 @@ bool bhkCollisionFilter::FindLayerByName(const BSFixedString& name, COL_LAYER& l
 
 // @f4 0x141d890b0
 namespace ns_bhkCollisionFilter_filterBodyPairs {
-// src: Reasoned representation of the 32-bit body index.
-struct hknpBodyId
-{
-    int m_value;
-};
 
 // src: PC_PDB_2019 0x141d890b0
 struct hknpBodyIdPair
@@ -155,12 +156,6 @@ struct hknpBodyIdPair
     hknpBodyId m_bodyB;
 };
 
-// src: PC_PDB_2019 0x141d88e60
-class CFilter
-{
-public:
-    unsigned int m_value;  // src: Reasoned name for the packed collision filter.
-};
 
 // src: Reasoned layout of the transform and collision filter within a physics body.
 class hknpBody
@@ -213,11 +208,8 @@ public:
     };
 };
 
-class hknpModifierManager;
 class hkBlockStreamAllocator;
-class hknpSimulation;
 class hknpSpaceSplitter;
-class hknpBroadPhase;
 class hknpCollisionCacheManager;
 class hknpCollisionDispatcher;
 class hknpCollisionQueryDispatcherBase;
@@ -1128,7 +1120,6 @@ void bhkCollisionFilter_SetMultiLayerCollision(Object* object, int index, uint64
 namespace ns_hknpBSCustomCollisionFilter_filterBodyPairs {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-class hknpShape;
 
 namespace hknpCollisionQueryType
 {
@@ -1138,13 +1129,6 @@ namespace hknpCollisionQueryType
     };
 }
 
-struct hknpQueryFilterData
-{
-    unsigned short m_materialId;
-    unsigned short m_pad2;
-    unsigned int m_collisionFilterInfo;
-    unsigned __int64 m_userData;
-};
 
 class CFilter
 {
@@ -1165,9 +1149,6 @@ static __forceinline CFilter SelectFilter(CFilter aFilterA, CFilter aFilterB)
 
 struct hknpBodyIdBaseDiscriminant;
 
-struct hknpBodyId : public hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant>
-{
-};
 
 struct hknpBodyIdPair
 {
@@ -1175,20 +1156,7 @@ struct hknpBodyIdPair
     hknpBodyId m_bodyB;
 };
 
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-    char m_data[0x10];
-};
 
-struct hknpBody
-{
-    char m_pad0[0x44];
-    unsigned int m_collisionFilterInfo;
-    char m_pad48[0x90 - 0x48];
-};
 
 struct ReadGuard
 {
@@ -1289,18 +1257,7 @@ namespace hknpCollisionQueryType {
 enum Enum : int;
 }
 
-struct hknpQueryFilterData {
-    hkUint16 m_materialId;
-    hkUint32 m_collisionFilterInfo;
-    hkUint64 m_userData;
-};
 
-class hknpBody {
-public:
-    hkTransformf m_transform;
-    hkUint32 m_flags;
-    hkUint32 m_collisionFilterInfo;
-};
 
 class hknpCollisionFilter : public hkReferencedObject {
 public:
@@ -1357,8 +1314,6 @@ bool hknpBSCustomCollisionFilter::isCollisionEnabled(
 
 // @f4 0x141d8b8d0
 namespace ns_hknpBSCustomCollisionFilter_isCollisionEnabled_bool {
-struct hknpBody;
-class hknpShape;
 
 namespace hknpCollisionQueryType
 {
@@ -1368,13 +1323,6 @@ namespace hknpCollisionQueryType
     };
 }
 
-struct hknpQueryFilterData
-{
-    unsigned short m_materialId;
-    unsigned short m_pad2;
-    unsigned int m_collisionFilterInfo;
-    unsigned __int64 m_userData;
-};
 
 class CFilter
 {
@@ -1448,18 +1396,7 @@ namespace hknpCollisionQueryType {
 enum Enum : int;
 }
 
-struct hknpQueryFilterData {
-    hkUint16 m_materialId;
-    hkUint32 m_collisionFilterInfo;
-    hkUint64 m_userData;
-};
 
-class hknpBody {
-public:
-    hkTransformf m_transform;
-    hkUint32 m_flags;
-    hkUint32 m_collisionFilterInfo;
-};
 
 class hknpCollisionFilter : public hkReferencedObject {
 public:

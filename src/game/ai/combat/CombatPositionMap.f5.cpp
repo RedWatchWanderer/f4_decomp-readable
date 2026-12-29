@@ -21,7 +21,6 @@ namespace ns_CombatPositionMap_CheckPosition_BSPointerHandle {
 
 extern SettingT<GameSettingCollection> fCombatPositionRadiusBuffer;
 
-class Actor;
 
 template <int V0, int V1>
 class BSUntypedPointerHandle

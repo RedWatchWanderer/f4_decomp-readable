@@ -22,6 +22,7 @@
 #include "NiTransform.h"
 #include "shared/CFilter.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/SetEntry.h"
 
 // @f4 0x141d96170
 #pragma push_macro("g_vectorfConstants")
@@ -1851,11 +1852,6 @@ struct __declspec(align(16)) DamageImpactData {
   NiPointer<bhkNPCollisionObject> spColObj;
 };
 
-struct SetEntry {
-  unsigned int key;
-  float expiration;
-  SetEntry *next;
-};
 
 struct MapEntry {
   bhkNPCollisionObject *key;

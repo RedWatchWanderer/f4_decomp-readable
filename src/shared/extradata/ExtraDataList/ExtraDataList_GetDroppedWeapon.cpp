@@ -5,8 +5,9 @@
 #include "BSSimpleList.h"
 
 #include "MemoryManager.h"
+#include "shared/HandleManager.h"
+#include "NiPointer.h"
 
-class HandleManager;
 
 // src: PC_PDB_2019 (TBO_InstanceData: reference counted instance data, 16 bytes)
 class TBO_InstanceData
@@ -19,50 +20,6 @@ public:
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(const NiPointer& arOther)
-    {
-        T* pOld = m_pObject;
-        if (pOld != arOther.m_pObject)
-        {
-            if (arOther.m_pObject)
-                arOther.m_pObject->IncRefCount();
-            m_pObject = arOther.m_pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // One slot of the handle manager's table: the age and in-use bits as in a handle, then the object.
 struct HandleEntry

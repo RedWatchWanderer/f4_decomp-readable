@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x140679c10
 namespace ns_BSFaceGenManager_UpdatePendingCustomizationTextures {
@@ -294,7 +295,6 @@ void AppearanceManager::BSFaceGenManager_UpdatePendingCustomizationTextures()
 
 // @f4 0x14067a630
 namespace ns_BSFaceGenManager_UpdateCustomizationTexturesForNPC {
-class NiAVObject;
 namespace BGSCharacterTint {
 struct Entry {
     virtual ~Entry() throw();

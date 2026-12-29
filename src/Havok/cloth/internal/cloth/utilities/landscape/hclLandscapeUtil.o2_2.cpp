@@ -5,6 +5,7 @@
 #include <type_traits>
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "shared/hclConstraintSet.h"
 
 // @f4 0x141fb8760
 namespace ns_hclLandscapeUtil_releaseStuckParticles_hclStandardLinkConstraintSet {
@@ -19,12 +20,6 @@ public:
 	hkArray<hkVector4f, hkContainerHeapAllocator> m_particlePositions;
 };
 
-class hclConstraintSet : public hkReferencedObject
-{
-public:
-	const char* m_name;
-	hkUint32 m_constraintId;
-};
 
 class hclStandardLinkConstraintSet : public hclConstraintSet
 {

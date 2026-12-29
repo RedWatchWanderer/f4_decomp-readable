@@ -23,6 +23,11 @@
 #include "shared/QueueNode.h"
 #include "shared/SortedRange.h"
 #include "shared/Vector3.h"
+#include "NiObjectNET.h"
+#include "shared/BSTPointDefaultOps.h"
+#include "shared/BSTPoint2.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/InputEvent.h"
 
 // @f4 0x1401dc720
 namespace ns_LocalMap_lambda_3763db3e_ctor {
@@ -231,13 +236,6 @@ public:
     T* m_pObject;
 };
 
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
 
 class NiAVObject : public NiObjectNET
 {
@@ -252,16 +250,7 @@ class NiNode : public NiAVObject
 {
 };
 
-template <class T>
-class BSTPointDefaultOps;
 
-template <class T, class Ops>
-class BSTPoint2
-{
-public:
-    T x;
-    T y;
-};
 
 template <class T, class Ops>
 class BSTPoint3
@@ -1170,11 +1159,6 @@ struct Unknown_Lambda {
     Unknown_Array* cells;
 };
 
-// The scrap-heap allocator of an object arena.  src: PC_PDB_2019 BSTObjectArenaScrapAllocBase
-class BSTObjectArenaScrapAllocBase {
-public:
-    ScrapHeap* pScrapHeap;
-};
 
 // src: PC_PDB_2019 BSTObjectArenaScrapAlloc
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
@@ -2663,7 +2647,6 @@ void TESCameraState::GetTranslation(NiPoint3& translation) const
 
 // @f4 0x1401e0720
 namespace ns_BSInputEventUser_HandleEvent_ButtonEvent {
-class InputEvent;
 class KinectEvent;
 class DeviceConnectEvent;
 class ThumbstickEvent;
@@ -2699,7 +2682,6 @@ void BSInputEventUser::OnButtonEvent(const ButtonEvent*)
 
 // @f4 0x1401e0730
 namespace ns_BSInputEventUser_HandleEvent_CharacterEvent {
-class InputEvent;
 class KinectEvent;
 class DeviceConnectEvent;
 class ThumbstickEvent;
@@ -2735,7 +2717,6 @@ void BSInputEventUser::OnCharacterEvent(const CharacterEvent*)
 
 // @f4 0x1401e0740
 namespace ns_BSInputEventUser_HandleEvent_CursorMoveEvent {
-class InputEvent;
 class KinectEvent;
 class DeviceConnectEvent;
 class ThumbstickEvent;
@@ -2771,7 +2752,6 @@ void BSInputEventUser::OnCursorMoveEvent(const CursorMoveEvent*)
 
 // @f4 0x1401e0750
 namespace ns_BSInputEventUser_HandleEvent_DeviceConnectEvent {
-class InputEvent;
 class KinectEvent;
 class DeviceConnectEvent;
 class ThumbstickEvent;
@@ -2809,7 +2789,6 @@ void BSInputEventUser::OnDeviceConnectEvent(const DeviceConnectEvent*)
 
 // @f4 0x1401e0760
 namespace ns_BSInputEventUser_HandleEvent_KinectEvent {
-class InputEvent;
 class KinectEvent;
 class DeviceConnectEvent;
 class ThumbstickEvent;
@@ -2847,7 +2826,6 @@ void BSInputEventUser::OnKinectEvent(const KinectEvent*)
 
 // @f4 0x1401e0770
 namespace ns_BSInputEventUser_HandleEvent_MouseMoveEvent {
-class InputEvent;
 class KinectEvent;
 class DeviceConnectEvent;
 class ThumbstickEvent;
@@ -2883,7 +2861,6 @@ void BSInputEventUser::OnMouseMoveEvent(const MouseMoveEvent*)
 
 // @f4 0x1401e0780
 namespace ns_BSInputEventUser_HandleEvent_ThumbstickEvent {
-class InputEvent;
 class KinectEvent;
 class DeviceConnectEvent;
 class ThumbstickEvent;

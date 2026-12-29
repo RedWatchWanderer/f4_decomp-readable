@@ -17,6 +17,12 @@
 #include "shared/IMovementHandlerAgent.h"
 #include "shared/ManagedObject.h"
 #include "shared/PolymorphicObject.h"
+#include "BSPointerHandle.h"
+#include "IMovementState.h"
+#include "TESObjectREFR.h"
+#include "BSFixedString.h"
+#include "shared/MovementAgent.h"
+#include "shared/BSTDerivedCreator.h"
 
 // @f4 0x140282b10
 namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_ctor {
@@ -56,12 +62,6 @@ public:
     BSUntypedPointerHandle(const BSUntypedPointerHandle& o) : handle(o.handle) {}
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const Handle& o) : Handle(o) {}
-};
 
 class TESObjectREFR {
 public:
@@ -234,10 +234,6 @@ const FixedString* MovementHandlerAgentGraphDrivenAnimationDriven_GetAgentType()
 // @f4 0x140282d10
 namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_QClassAgentType {
 struct StringEntry;
-struct FixedString
-{
-    StringEntry* entry;
-};
 
 extern FixedString typeString_MovementHandlerAgentGraphDrivenAnimation;
 extern uint32_t S2_MovementHandlerAgentGraphDrivenAnimation;
@@ -340,8 +336,6 @@ public:
 };
 
 
-class IMovementState;
-class TESObjectREFR;
 
 // A part of a movement controller.  src: PC_PDB_2019 MovementAgent
 class MovementAgent : public BSIntrusiveRefCounted {
@@ -520,12 +514,8 @@ void* BSPathingStreamRead_ReadEnum_MovementHandlerAgentGraphDrivenAnimationDrive
 
 // @f4 0x1402831a0
 namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentGraphDrivenAnimationDriven {
-class BSFixedString;
-class MovementAgent;
 class MovementHandlerAgentGraphDrivenAnimationDriven;
 
-template <class Product, class Base>
-struct BSTDerivedCreator {};
 
 template <class Key, class Product, int Buckets>
 class BSTCreateFactoryManager
@@ -602,7 +592,6 @@ const void** AutoRegisterFactory_MovementHandlerAgentGraphDrivenAnimationDriven(
 
 // @f4 0x140283240
 namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentGraphDrivenAnimationDriven {
-struct BSFixedString;   // src: PDB 1.10.155
 
 // BSTCreateFactoryManager<BSFixedString,MovementAgent,64> // src: PDB 1.10.155
 struct FactoryManager
@@ -642,7 +631,6 @@ Creator* AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentGraphDrivenAn
 
 // @f4 0x140283320
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementHandlerAgentGraphDrivenAnimationDriven {
-class MovementAgent;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -676,7 +664,6 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementHandlerAgentGraphDrivenA
 
 // @f4 0x140283370
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementHandlerAgentGraphDrivenAnimationDriven {
-class MovementAgent;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -738,8 +725,6 @@ void* AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgent
 
 // @f4 0x140283410
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementHandlerAgentGraphDrivenAnimationDriven {
-class MovementAgent;
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;

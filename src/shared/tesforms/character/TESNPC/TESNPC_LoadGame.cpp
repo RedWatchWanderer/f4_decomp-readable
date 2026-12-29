@@ -8,6 +8,8 @@
 #include "NiPoint3.h"
 #include "BaseFormComponent.h"
 #include <new>
+#include "SEX.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
 
 class TESNPC;
 class TESRace;
@@ -31,7 +33,6 @@ public:
 class TESClass : public TESForm {};
 class BGSHeadPart : public TESForm {};
 class BGSOutfit : public TESForm {};
-enum SEX { SEX_MALE, SEX_FEMALE };
 
 namespace BSCRC32 { void GenerateCRC(uint32_t& arHash, uint32_t auiValue, uint32_t auiSeed); }
 
@@ -167,7 +168,6 @@ public:
 };
 class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData {};
 
-struct BSTScatterTableDefaultKVStorage;
 template <class K, class V, class S> struct BSTScatterTableEntry
 {
     K key;

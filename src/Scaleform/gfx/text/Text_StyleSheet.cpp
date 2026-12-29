@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <windows.h>
 #include "shared/Member8_Object.h"
+#include "shared/StringData.h"
 
 // @f4 0x142453750
 namespace ns_Scaleform_HashSetBase_GetAlt_HashNode_GFx_Text_Text_StyleSheet {
@@ -4440,11 +4441,6 @@ void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_CSSToken(void* alloc, size_
 // @f4 0x142457170
 namespace ns_Scaleform_GFx_Text_StyleKey_Set {
 #pragma pack(push, 4)
-struct StringData
-{
-    uint64_t lengthAndFlags;    // 0x00
-    char chars[1];              // 0x0c in original; see below
-};
 #pragma pack(pop)
 
 struct StringData2

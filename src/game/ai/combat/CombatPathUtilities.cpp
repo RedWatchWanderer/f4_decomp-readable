@@ -59,6 +59,28 @@
 #include "shared/PathSource.h"
 #include "shared/RefCounted.h"
 #include "shared/Registrant.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/BSTDerivedCreator.h"
+#include "shared/CombatObjectBase.h"
+#include "shared/CombatCoveredPath.h"
+#include "shared/CombatPathT.h"
+#include "Actor.h"
+#include "TESForm.h"
+#include "shared/HandleManager.h"
+#include "TESObjectREFR.h"
+#include "shared/CombatPathRequestFlight.h"
+#include "BSPointerHandle.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "shared/MovementMessage.h"
+#include "NiRefObject.h"
+#include "NiPointer.h"
+#include "shared/Point3.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/CombatSharedPathT.h"
+#include "shared/CombatPathingGoalPolicyCharge.h"
+#include "shared/CombatPathRequestGeneric.h"
+#include "shared/CombatPathBuilder.h"
+#include "shared/RefCountedObject.h"
 
 // @f4 0x1411f7700
 namespace ns_CombatPathUtilities_lambda_3917b636_operator_call {
@@ -188,30 +210,8 @@ int CombatPathUtilities_lambda_8f076160_operator_call(Node** a, Node* b) {
 
 // @f4 0x1411f7920
 namespace ns_CombatPathUtilities_CreatePath_NiPoint3 {
-class TESForm;
 class CombatPath;
 
-// src: PDB 1.10.155
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-
-    NiPoint3(const NiPoint3& arOther) : x(arOther.x), y(arOther.y), z(arOther.z)
-    {
-    }
-
-    NiPoint3& operator=(const NiPoint3& arOther)
-    {
-        x = arOther.x;
-        y = arOther.y;
-        z = arOther.z;
-        return *this;
-    }
-};
 
 // src: PDB 1.10.155
 template <class T>
@@ -486,8 +486,6 @@ public:
     char data[0x40];
 };
 
-class CombatPathRequestStandard;
-class CombatPathRequestFlight;
 
 class CombatPathUtilities
 {
@@ -510,7 +508,6 @@ CombatPath* CombatPathUtilities::CreatePath(Actor* apActor, Actor* apTarget, flo
 // @f4 0x1411f7e40
 namespace ns_CombatPathUtilities_CreatePath_BSScrapArray_BSTTuple_BGSWorldLocation_2 {
 class Actor;
-class TESForm;
 class CombatPath;
 
 extern void BSTArrayBase_dtor(BSTArrayBase *self) throw();
@@ -593,8 +590,6 @@ public:
   virtual ~CombatPath() throw();
   long refCount;
 };
-class CombatPathRequestFlight;
-class CombatPathRequestStandard;
 class CombatPathRequestMultiGoal {
 public:
   ~CombatPathRequestMultiGoal() throw() {
@@ -687,7 +682,6 @@ public:
       : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >
     ObjectRefHandle;
 
@@ -860,7 +854,6 @@ public:
   virtual ~CombatPath() throw();
   long refCount;
 };
-class CombatPathRequestFlight;
 class CombatPathRequestStandard;
 class CombatPathRequestMultiGoal {
 public:
@@ -983,7 +976,6 @@ void* CombatPathUtilities_CreateStraightPath(void* apActor, Object* apDestinatio
 
 // @f4 0x1411f8520
 namespace ns_CombatPathUtilities_CreateRotatePath {
-class TESForm;
 
 // A world position and the cell or world it belongs to: NiPoint3 at 0, the form at 0x10, 0x18 bytes.
 class BGSWorldLocation
@@ -1012,7 +1004,6 @@ public:
     T Flags;
 };
 
-class CombatPathRequestRotatePath;
 
 // A path destination: the world location at 0, the radius at 0x18, 0x20 bytes.
 class CombatPathDestinationLocation
@@ -1050,7 +1041,6 @@ public:
     }
 };
 
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 
 class CombatPath
@@ -1121,9 +1111,6 @@ CombatPath* CombatPathUtilities::CreateRotatePath(
 // @f4 0x1411f8800
 namespace ns_CombatPathUtilities_CreateLandingPath_BGSWorldLocation {
 // src: PDB 1.10.155
-class TESObjectREFR;
-class Actor;
-class TESForm;
 
 class BGSWorldLocation
 {
@@ -1230,7 +1217,6 @@ namespace ns_CombatPathUtilities_CreateHoverPath {
 // src: PC_PDB_2019 0x1411f88b0
 
 
-class Actor;
 class CombatPath;
 
 template<class TFlag>
@@ -1246,16 +1232,7 @@ public:
 	void* unk00;
 };
 
-class BSScrapArrayAllocator
-{
-public:
-	void* vtbl;
-};
 
-template<class TItem, class TAllocator>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-};
 
 template<class TItem>
 class BSScrapArray : public BSTArray<TItem, BSScrapArrayAllocator>
@@ -1785,21 +1762,6 @@ namespace ns_CombatPathUtilities_CreateActorAvoidNode {
 extern float fAvoidNodeCostSC_uValue_str;
 extern float fAvoidNodeRadiusAddSC_uValue_str;
 
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-    NiPoint3& operator=(const NiPoint3& rhs) {
-        x = rhs.x;
-        y = rhs.y;
-        z = rhs.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 class ActorState {
 public:
@@ -1983,7 +1945,6 @@ namespace ns_CombatPathUtilities_CheckLocationNearPath_NiPoint3 {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
 
-class MovementMessage;
 class BSPathingSolution;
 
 // src: PDB 1.10.155 (node and action types); location is the node's first member
@@ -2369,7 +2330,6 @@ public:
     uint32_t handle;
 };
 
-class Actor;
 
 template <class T, class U>
 class BSPointerHandle : public U
@@ -2442,44 +2402,7 @@ void CombatFollowTargetPathController_Shutdown(void*, void* value)
 
 // @f4 0x1411faaa0
 namespace ns_CombatFollowTargetPathController_LoadGame {
-// Reference-counted base object.  src: reasoned (lock inc/dec at +8, DeleteThis via vtable slot 1)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&refCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&refCount));
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-    uint32_t refCount;
-};
-
-// Reference-counting smart pointer.  src: reasoned
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* object)
-    {
-        T* previous = _ptr;
-        if (previous != object) {
-            if (object)
-                object->IncRefCount();
-            _ptr = object;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* _ptr;
-};
 
 struct SaveGameBuffer;
 
@@ -2606,12 +2529,6 @@ struct ByteStream
 
 void BGSSaveGameBuffer_ExpandBuffer(ByteStream* stream, uint32_t required);
 
-struct Point3
-{
-    float x, y, z;
-
-    Point3(const Point3& other) : x(other.x), y(other.y), z(other.z) {}
-};
 
 // A point and a radius, written to a byte stream as four floats.
 struct PointRadius
@@ -2982,9 +2899,6 @@ void* CombatPathingTweener_ctor(Object* apArg1, void* apArg2, Object2* apArg3, f
 namespace ns_CombatPathingTweener_SaveGame {
 // src: PC_PDB_2019 0x1411fc050
 
-class Actor;
-class TESForm;
-class HandleManager;
 class CombatObject;
 class CombatObjectSaveLoadManager;
 class BGSSaveGameBuffer;
@@ -3039,12 +2953,6 @@ public:
     static bool GetSmartPointer(ActorPtrHandle& handle, NiPointer<Actor>& out) throw();
 };
 
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3() : x(0), y(0), z(0) {}
-    NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
-    NiPoint3& operator=(const NiPoint3& o) { x = o.x; y = o.y; z = o.z; return *this; }
-};
 
 class BGSSaveGameBuffer {
 public:
@@ -3673,14 +3581,6 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* base, Unknown_Functor& functor, u
 
 class TESWorldSpace;
 
-// src: PC_PDB_2019 NiPoint3
-struct NiPoint3 {
-    NiPoint3(const NiPoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 // A position in a world space.  src: PC_PDB_2019 BGSWorldLocation
 struct BGSWorldLocation {
@@ -3784,12 +3684,6 @@ Unknown_Array* Unknown_Array::BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayH
 
 // @f4 0x1411fcec0
 namespace ns_BSTArray_Add_BSTTuple3_NiPoint3 {
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
-    float x, y, z;
-};
 
 template <class T1, class T2, class T3>
 struct BSTTuple3
@@ -4138,18 +4032,7 @@ void BSTArray_ConditionalRemove_lambda_b995c300(HandleList &list, const Proximit
 
 // @f4 0x1411fd5c0
 namespace ns_BSTArray_ConstructItems_BSTTuple3_float_NiPoint3_CombatPathUtilities {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& pt) : x(pt.x), y(pt.y), z(pt.z) {}
-};
 
-template<class A, class B, class C>
-struct BSTTuple3 {
-    A first;
-    B second;
-    C third;
-};
 typedef BSTTuple3<unsigned, float, NiPoint3> PathTuple;
 
 template<class T, class Allocator>
@@ -4170,7 +4053,6 @@ void BSTArray<PathTuple, BSTArrayHeapAllocator>::ConstructItems<const PathTuple&
 
 // @f4 0x1411fd700
 namespace ns_BSTArray_ConstructItems_BSTTuple_BSPointerHandle_CombatPathUtilities {
-class TESObjectREFR;
 template<unsigned IndexBits, unsigned AgeBits>
 class BSUntypedPointerHandle {
 public:
@@ -4209,13 +4091,7 @@ void BSTArray<Entry, BSTArrayHeapAllocator>::ConstructItems<const Entry&>(
 
 // @f4 0x1411fd7c0
 namespace ns_BSTArray_ConstructItems_BSTTuple_BGSWorldLocation {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& pt) : x(pt.x), y(pt.y), z(pt.z) {}
-};
 
-class TESForm;
 class BGSWorldLocation {
 public:
     NiPoint3 Point;
@@ -4247,11 +4123,6 @@ void BSTArray<LocationTuple, BSTArrayHeapAllocator>::ConstructItems<const Locati
 
 // @f4 0x1411fd900
 namespace ns_BSTArray_ConstructItems_BSTTuple_NiPoint3_CombatPathUtilities {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-};
 
 template<class A, class B>
 struct BSTTuple {
@@ -4287,11 +4158,6 @@ void BSTArray<BSTTuple<NiPoint3, float>, BSScrapArrayAllocator>::ConstructItems<
 
 // @f4 0x1411fda10
 namespace ns_BSTArray_ConstructItems_BSTTuple3_float_NiPoint3_CombatPathUtilities_2 {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-};
 
 template<class A, class B, class C>
 struct BSTTuple3 {
@@ -5658,8 +5524,6 @@ struct Actor {
     CombatController* pCombatController;
 };
 
-struct CombatPathDestinationLocation {
-};
 
 struct CombatPathVTable {
     char _pad0[0xa8];
@@ -7079,7 +6943,6 @@ extern float real_3f800000; // the pooled 1.0f the floor adjustment subtracts
 // src: PDB 1.10.155 (class, base, member, method, parameter, local and enumerator names, layouts)
 
 class BSPathingSolution;
-class BSPathingLocation;
 template <class TMapValue> class BSScrapArray;
 template <class FirstType, class SecondType> struct BSTTuple;
 
@@ -7670,10 +7533,6 @@ struct FactoryManager
     FactoryScatterTable factories;
 };
 
-// Insert policy that discards the previous bucket value.  src: PDB 1.10.155
-struct NoOpPreviousValueFunctor
-{
-};
 
 bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryScatterTable* table, FactoryScatterEntry* entries, unsigned int crc,
                    const unsigned int* key, const void* const* value,
@@ -8404,10 +8263,6 @@ struct FactoryManager
     FactoryScatterTable factories;
 };
 
-// Insert policy that discards the previous bucket value.  src: PDB 1.10.155
-struct NoOpPreviousValueFunctor
-{
-};
 
 bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryScatterTable* table, FactoryScatterEntry* entries, unsigned int crc,
                    const unsigned int* key, const void* const* value,
@@ -12069,11 +11924,6 @@ struct __declspec(novtable) IBSTCreator
 	virtual Base* Create() = 0;
 };
 
-template <class Product, class Base>
-struct BSTDerivedCreator : public IBSTCreator<Base>
-{
-	virtual Base* Create();
-};
 
 template <class Creator, class Manager>
 class AutoRegisterFactory : public Creator
@@ -15287,16 +15137,10 @@ AutoRegisterCreator<CombatPathT<CombatCoveredPath, CombatPathRequestWeightedMult
 
 // @f4 0x141206260
 namespace ns_AutoRegisterCreator_ctor_CombatPathT_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs {
-class CombatObjectBase;
-class CombatCoveredPath;
 class CombatPathRequestWeightedMultiGoal;
 class CombatPathDestinationRefs;
 
-template <class Path, class Request, class Destinations>
-class CombatPathT;
 
-template <class Product, class Base>
-struct BSTDerivedCreator {};
 
 template <class Key, class Product, int Buckets>
 class BSTCreateFactoryManager
@@ -16673,12 +16517,8 @@ AutoRegisterCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFollow, C
 
 // @f4 0x1412068a0
 namespace ns_AutoRegisterCreator_ctor_CombatPathingRequestGeneric_CombatPathingGoalPolicyRetreat {
-class CombatPathingGoalPolicyRetreat;
-class CombatPathingSearchPolicyStandard;
-class BSPathingRequest;
 
 template<class Goal, class Search> class CombatPathingRequestGeneric;
-template<class Derived, class Base> struct BSTDerivedCreator;
 
 struct CreatorTable {};
 struct PathingFactoryManager
@@ -17117,13 +16957,6 @@ AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatCovere
 namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatPathUtilities_3 {
 // Exact-name template chain so the vptr store binds to
 // ??_7?$AutoRegisterFactory@U?$BSTDerivedCreator@V?$CombatPathT@V?$CombatSharedPathT@VCombatCoveredPath@@@@VCombatPathRequestFlight@@VCombatPathDestinationActor@@@@VCombatObjectBase@@@@V?$BSTCreateFactoryManager@IVCombatObjectBase@@$0CAA@@@@@6B@
-class CombatObjectBase;
-class CombatCoveredPath;
-class CombatPathRequestFlight;
-class CombatPathDestinationActor;
-template <class A, class B, class C> class CombatPathT;
-template <class A> class CombatSharedPathT;
-template <class A, class B> struct BSTDerivedCreator;
 template <class X, class T, unsigned int N> class BSTCreateFactoryManager;
 template <class C, class M> class AutoRegisterFactory;
 
@@ -18489,13 +18322,7 @@ AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath >
 // @f4 0x141207340
 namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath {
 class CombatPath;
-class CombatPathRequestRotatePath;
-class CombatPathDestinationLocation;
-class CombatObjectBase;
 
-template<class Path> class CombatSharedPathT;
-template<class SharedPath, class Request, class Destination> class CombatPathT;
-template<class Derived, class Base> struct BSTDerivedCreator;
 template<class Key, class Base, unsigned Capacity> class BSTCreateFactoryManager;
 
 typedef CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestRotatePath,
@@ -19469,13 +19296,7 @@ AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathR
 
 // @f4 0x141207930
 namespace ns_AutoRegisterFactory_ctor_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor {
-class CombatCoveredPath;
-class CombatPathRequestStandard;
-class CombatPathDestinationActor;
-class CombatObjectBase;
 
-template<class SharedPath, class Request, class Destination> class CombatPathT;
-template<class Derived, class Base> struct BSTDerivedCreator;
 template<class Key, class Base, unsigned Capacity> class BSTCreateFactoryManager;
 
 typedef CombatPathT<CombatCoveredPath, CombatPathRequestStandard,
@@ -21279,25 +21100,7 @@ void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator) throw();
 void BSTArrayBase_ctor(BSTArrayBase* base) throw();
 bool BSTArrayBase_InitialReserve(BSTArrayBase* base, Unknown_Functor& functor, uint32_t count, uint32_t itemSize);
 
-// A point in space.  src: PC_PDB_2019 (NiPoint3)
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& aPt) : x(aPt.x), y(aPt.y), z(aPt.z) {}
 
-    float x;
-    float y;
-    float z;
-};
-
-// Three values.  src: PC_PDB_2019 (BSTTuple3<unsigned int,float,NiPoint3>)
-template <class T1, class T2, class T3>
-struct BSTTuple3 {
-    BSTTuple3(const BSTTuple3& aRhs) : first(aRhs.first), second(aRhs.second), third(aRhs.third) {}
-
-    T1 first;
-    T2 second;
-    T3 third;
-};
 // A position in a BSTArray.
 template <class T>
 class Unknown_Iterator {
@@ -21519,14 +21322,6 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* base, Unknown_Functor& functor, u
 
 class TESWorldSpace;
 
-// src: PC_PDB_2019 NiPoint3
-struct NiPoint3 {
-    NiPoint3(const NiPoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 // A position in a world space.  src: PC_PDB_2019 BGSWorldLocation
 struct BGSWorldLocation {
@@ -21638,7 +21433,6 @@ void* BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_Combat
 
 // @f4 0x1412090d0
 namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard {
-class CombatPathBuilder;
 class CombatPathingRequest;
 class CombatNavmeshSearch;
 
@@ -21787,11 +21581,6 @@ DispatchObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyFollow(DispatchOb
 
 // @f4 0x1412092f0
 namespace ns_CombatPathRequestGeneric_ctor_CombatPathUtilities {
-// Reference-counted object header: a vtable pointer, then the reference count at offset 8.
-struct RefCountedObject {
-    void* vtable;
-    uint32_t refCount;
-};
 
 // Embedded sub-record that is copied by CombatPathingGoalPolicyFollow_ctor_CombatPathUtilities, 0x68 bytes at offset 8 of the shared record.
 struct SharedSubRecord {
@@ -21993,15 +21782,9 @@ namespace ns_CombatPathT_ctor_CombatPathUtilities_3 {
 // CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>). Constructor: the path base, then the request
 // part's fields (no target, position from the global default point, flags 0/1), then the final vtable.
 
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-    float x, y, z;
-};
 
 extern const NiPoint3 NiPoint3_ZERO;   // default point
 
-class CombatCoveredPath;
 
 template <class T> class __declspec(novtable) CombatSharedPathT;
 void CombatSharedPathT_CombatCoveredPath_ctor_CombatBehaviorChargingMovement(CombatSharedPathT<CombatCoveredPath>* path) throw();   // CombatSharedPathT<CombatCoveredPath>()
@@ -22017,8 +21800,6 @@ public:
     char unk08[0xd0 - 0x08];
 };
 
-class CombatPathingGoalPolicyRetreat;
-class CombatPathingSearchPolicyStandard;
 
 // src: RTTI (CombatPathRequestGeneric<Goal, Search>)
 template <class Goal, class Search>
@@ -22309,9 +22090,7 @@ void** CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFly
 
 // @f4 0x141209a90
 namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone_Actor {
-class CombatCoveredPath;
 class CombatPathRequestHover;
-class CombatPathDestinationNone;
 
 // src: modding community (NiRefObject: reference count at 0x08)
 struct LocalNiRefObject
@@ -22446,12 +22225,6 @@ public:
     char data[sizeof(Path) + 0x50];
 };
 
-// src: RTTI (CombatPathRequestFlight)
-class CombatPathRequestFlight {
-public:
-    void* request;
-    CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
-};
 
 // Search goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathSearchGoalData {
@@ -22492,7 +22265,6 @@ public:
 // src: RTTI (goal policies whose request copy is not inlined)
 class CombatPathingGoalPolicyReturnToCombatArea;
 class CombatPathingGoalPolicyInvestigateLocation;
-class CombatPathingGoalPolicyCharge;
 class CombatPathingSearchPolicyCharge;
 class CombatPathingGoalPolicyDistract;
 class CombatPathingSearchPolicyDistract;
@@ -22500,14 +22272,6 @@ class CombatPathingGoalPolicyFindTargetLocation;
 class CombatPathingGoalPolicyFlank;
 class CombatPathingSearchPolicyFlank;
 
-// src: RTTI (CombatPathRequestGeneric<Goal, Search>)
-template <class Goal, class Search>
-class CombatPathRequestGeneric {
-public:
-    CombatPathSmartPointer request;
-    Goal goal;
-    Search search;
-};
 
 // src: RTTI (CombatPathRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea, ...>: its copy constructor is a call)
 template <>
@@ -22682,7 +22446,6 @@ namespace ns_CombatPathT_ctor_CombatPathUtilities_7 {
 // CombatPathDestinationLocations>). Constructor: shared covered-path base, an empty goal pointer and an empty
 // location array, then the final vtable.
 
-class CombatCoveredPath;
 
 template <class T> class __declspec(novtable) CombatSharedPathT;
 void CombatSharedPathT_CombatCoveredPath_ctor_CombatBehaviorChargingMovement(CombatSharedPathT<CombatCoveredPath>* path) throw();   // CombatSharedPathT<CombatCoveredPath>()
@@ -22715,7 +22478,6 @@ struct HeapArray
     BSTArrayBase base;                 // 10
 };
 
-struct NiPoint3;
 
 // src: RTTI (CombatPathDestinationLocations)
 class CombatPathDestinationLocations
@@ -22823,12 +22585,6 @@ public:
     char data[sizeof(Path) + 0x50];
 };
 
-// src: RTTI (CombatPathRequestFlight)
-class CombatPathRequestFlight {
-public:
-    void* request;
-    CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
-};
 
 // Search goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathSearchGoalData {
@@ -22869,7 +22625,6 @@ public:
 // src: RTTI (goal policies whose request copy is not inlined)
 class CombatPathingGoalPolicyReturnToCombatArea;
 class CombatPathingGoalPolicyInvestigateLocation;
-class CombatPathingGoalPolicyCharge;
 class CombatPathingSearchPolicyCharge;
 class CombatPathingGoalPolicyDistract;
 class CombatPathingSearchPolicyDistract;
@@ -22877,14 +22632,6 @@ class CombatPathingGoalPolicyFindTargetLocation;
 class CombatPathingGoalPolicyFlank;
 class CombatPathingSearchPolicyFlank;
 
-// src: RTTI (CombatPathRequestGeneric<Goal, Search>)
-template <class Goal, class Search>
-class CombatPathRequestGeneric {
-public:
-    CombatPathSmartPointer request;
-    Goal goal;
-    Search search;
-};
 
 // src: RTTI (CombatPathRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea, ...>: its copy constructor is a call)
 template <>

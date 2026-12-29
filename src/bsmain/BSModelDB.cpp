@@ -18,6 +18,7 @@
 #include "shared/Group.h"
 #include "shared/ManagedObject.h"
 #include "shared/VolInt.h"
+#include "NiPointer.h"
 
 // @f4 0x141c8d6b0
 namespace ns_BSModelDB_NameContext_ctor {
@@ -192,12 +193,6 @@ extern "C" void BSModelDB_InitSDM()
 namespace ns_BSModelDB_KillSDM {
 class NiNode;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 namespace BSResource
 {
@@ -522,41 +517,6 @@ class NiNode : public NiRefObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(const NiPointer& arRhs)
-    {
-        if (m_pObject != arRhs.m_pObject)
-        {
-            T* pOld = m_pObject;
-            T* pNew = arRhs.m_pObject;
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            T* pOld = m_pObject;
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 namespace BSModelDB
 {
@@ -1109,16 +1069,6 @@ public:
     unsigned int uiCounter;
 };
 
-template <class T>
-struct BSTAtomicValue
-{
-    T CompareExchange(T aOld, T aNew)
-    {
-        return _InterlockedCompareExchange(&value, static_cast<long>(aNew), static_cast<long>(aOld));
-    }
-
-    T value;
-};
 
 struct ModelEntry
 {
@@ -1313,10 +1263,6 @@ void BSModelDB_lambda_bfaa8ed0_operator_call(void** apThis, void* apA, void* apB
 // @f4 0x141c8efd0
 namespace ns_BSResource_REntryCache_Acquire_lambda_5a6cca69 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-class MemoryManager {
-public:
-  void *Allocate(size_t, unsigned, bool);
-};
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager *, int *);
@@ -2184,13 +2130,6 @@ namespace ns_BSResource_EntryDBBase_ctor_BSModelDB {
 
 class NiNode;
 
-// src: PC_PDB_2019 (NiPointer<T>, reduced)
-template <class T>
-class NiPointer
-{
-public:
-    T* pObject;
-};
 
 // The cache lock: one volatile 4-byte word, zero when free (reasoned name).
 class BSNonReentrantSpinLock {

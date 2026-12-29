@@ -31,6 +31,17 @@
 #include "shared/Task.h"
 #include "shared/TraversalChildren.h"
 #include "shared/TraversalNode.h"
+#include "BSTEventSource.h"
+#include "TESObjectREFR.h"
+#include "BSPointerHandle.h"
+#include "TESForm.h"
+#include "shared/FixedString.h"
+#include "NiPointer.h"
+#include "shared/SWFToCodeFunctionHandler.h"
+#include "shared/BGSLocalizedString.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "Actor.h"
+#include "shared/BSStringT.h"
 
 // @f4 0x140bc6cd0
 namespace ns_TerminalMenu_lambda_3917b636_operator_call {
@@ -156,11 +167,6 @@ public:
 
 class Renderer;
 
-class SWFToCodeFunctionHandler {
-public:
-    virtual void handlerFn0();
-    void* pad08;
-};
 
 class BSInputEventUser {
 public:
@@ -793,7 +799,6 @@ class TESCondition {
 public:
     bool IsTrue(TESObjectREFR*, TESObjectREFR*) const;
 };
-struct BGSLocalizedString : BSFixedString {};
 extern const char* BGSLocalizedString_QString(const BGSLocalizedString*);
 struct BGSTerminal {
     struct BodyTextItem {
@@ -819,7 +824,6 @@ extern TESObjectREFR* pPlayer_2;
 extern const char str_empty[];
 extern const char str_disableInput[]; // disableInput
 extern ExtraTextDisplayData* ExtraDataList_GetTextData(const ExtraDataList*);
-class DynamicMemoryManagementPol;
 template<class Char, int Limit, class Policy>
 class BSStringT {
 public:
@@ -1233,10 +1237,8 @@ bool TerminalMenu_CanHandleWhenDisabled(char* arg0, char* arg1)
 
 // @f4 0x140bcac60
 namespace ns_TerminalMenu_OnHolotapeActivate {
-class MemoryManager;
 class MessageMenuManager;
 class BGSNote;
-class TESObjectREFR;
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
@@ -1768,14 +1770,6 @@ public:
     TESBoundObject* GetObjectReference() const { return objectReference; }
 };
 
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 extern NiPointer<TESObjectREFR> TerminalMenuUtils_spTerminalRef;  // the terminal reference
 
@@ -1886,15 +1880,9 @@ void UpdateCount()
 
 // @f4 0x140bcbbd0
 namespace ns_HackingGame_Reset {
-class Actor;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-class MemoryManager {
-public:
-  void *Allocate(size_t aSize, unsigned int auiAlignment, bool abAlignmentRequired);
-  void Deallocate(void *apMem, bool abAlignmentRequired);
-};
 template <class T, int N> class DynamicMemoryManagementPol {
 protected:
   size_t Allocate(size_t count, T *&buffer) {
@@ -2716,11 +2704,7 @@ int TerminalMenu_lambda_8a3e806b_operator_call(LambdaClosure* self, void* unused
 // @f4 0x140bce840
 namespace ns_TerminalMenu_lambda_3b6d3d39_operator_call {
 // src: PC_PDB_2019 (callee signatures)
-class BSFixedString;
-class DynamicMemoryManagementPol;
 class ExtraDataList;
-template <class Char, int MaxSize, class MemoryPolicy>
-class BSStringT;
 
 // src: RTTI and PC_PDB_2019 (PipboyValue::GetId)
 class PipboyValue
@@ -3142,7 +3126,6 @@ int TerminalMenu_lambda_515cab96_operator_call(void* apArg1)
 // @f4 0x140bcef50
 namespace ns_TerminalMenu_lambda_8ca1b96e_operator_call {
 class TESFile;
-class TESObjectREFR;
 class ContainerItemExtra;
 
 class TESForm
@@ -4059,7 +4042,6 @@ void Collection::BGSInventoryList_ForEach_lambda_bab6dcab(void* argument)
 
 // @f4 0x140bcfc90
 namespace ns_BSTArray_ForEach_lambda_de62e156 {
-class TESObjectREFR;
 
 namespace BSContainer {
     enum ForEachResult {
@@ -4198,21 +4180,6 @@ struct HasObjectFunctor {
     InventorySearchTarget*& rpTarget;
 };
 
-template <class T>
-class BSTEventSource {
-public:
-    void* pUnknown00;
-    void* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
-    void* pUnknown20;
-    void* pUnknown28;
-    void* pUnknown30;
-    void* pUnknown38;
-    void* pUnknown40;
-    void* pUnknown48;
-    void* pUnknown50;
-};
 
 class BGSInventoryListEvent {
 public:
@@ -4353,12 +4320,7 @@ template BSContainer::ForEachResult TESContainer::ForEachContainerObject<ForEach
 // @f4 0x140bcfef0
 namespace ns_TESContainer_ForEachContainerObject_lambda_4ef44d26 {
 namespace BSContainer { enum ForEachResult {kStop,kContinue}; }
-class TESObjectREFR;
 template<unsigned int Bits,unsigned int Flags>class BSUntypedPointerHandle {public:unsigned int value;};
-template<class T,class Handle>class BSPointerHandle:public Handle {
-public:BSPointerHandle(){}BSPointerHandle(const BSPointerHandle& other){value=other.value;}
- BSPointerHandle& operator=(const BSPointerHandle& other){value=other.value;return *this;}
-};
 class ExtraDataList {
 public:
  void GetUniqueID(unsigned short&,unsigned int&)const;
@@ -4366,9 +4328,6 @@ public:
 };
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Manager=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;T* operator->()const{return pPtr;} T* get()const{return pPtr;}};
-class TESForm:public BaseFormComponent {
-public:void* SourceFiles;unsigned int iFormFlags,iFormID;unsigned short sInGameFormFlags;unsigned char cFormType;
-};
 class TESBoundObject:public TESForm {};
 class BGSNote:public TESBoundObject {};
 class BGSInventoryItem {
@@ -4432,12 +4391,7 @@ BSContainer::ForEachResult TESContainer::ForEachContainerObject<ContainerQuestHo
 // @f4 0x140bcffb0
 namespace ns_TESContainer_ForEachContainerObject_lambda_8ca1b96e {
 namespace BSContainer { enum ForEachResult {kStop,kContinue}; }
-class TESObjectREFR;
 template<unsigned int Bits,unsigned int Flags>class BSUntypedPointerHandle {public:unsigned int value;};
-template<class T,class Handle>class BSPointerHandle:public Handle {
-public:BSPointerHandle(){}BSPointerHandle(const BSPointerHandle& other){value=other.value;}
- BSPointerHandle& operator=(const BSPointerHandle& other){value=other.value;return *this;}
-};
 class ExtraDataList {
 public:
  void GetUniqueID(unsigned short&,unsigned int&)const;
@@ -4445,9 +4399,6 @@ public:
 };
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Manager=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;T* operator->()const{return pPtr;} T* get()const{return pPtr;}};
-class TESForm:public BaseFormComponent {
-public:void* SourceFiles;unsigned int iFormFlags,iFormID;unsigned short sInGameFormFlags;unsigned char cFormType;
-};
 class TESBoundObject:public TESForm {};
 class BGSTerminal:public TESBoundObject {};
 class BGSInventoryItem {
@@ -5263,10 +5214,6 @@ char* HackingGame_WordMapping_ctor_TerminalMenu(char* arg0, char* arg1)
 
 // @f4 0x140bd1030
 namespace ns_HackingGame_WordMapping_ctor_BSFixedStringCS {
-struct FixedString
-{
-    const void* entry;
-};
 
 struct NamedEntry
 {
@@ -6597,14 +6544,6 @@ public:
     OBJ_REFR data;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class BGSNote
 {

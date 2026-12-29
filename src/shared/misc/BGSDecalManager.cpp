@@ -37,6 +37,11 @@
 #include "shared/TraversalChildren.h"
 #include "shared/TraversalNode.h"
 #include "shared/TwoPointers.h"
+#include "shared/RefCounted.h"
+#include "shared/Part.h"
+#include "NiPointer.h"
+#include "shared/BSTMessageQueue.h"
+#include "NiAVObject.h"
 
 // @f4 0x140180530
 namespace ns_BGSDecalManager_lambda_3917b636_operator_call {
@@ -325,15 +330,6 @@ class BSRenderPass;
 class BSTempEffect;
 class TESObjectREFR;
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiObject : public NiRefObject
 {
@@ -1675,20 +1671,6 @@ public:
     void* pParent;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -1827,27 +1809,6 @@ public:
     virtual const NiRTTI* GetRTTI() const;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class TESObjectCELL;
 
@@ -1927,12 +1888,6 @@ public:
 
 class BSTSingletonSDMOpStaticBuffer;
 
-template <class T>
-class BSTMessageQueue
-{
-public:
-    virtual ~BSTMessageQueue();
-};
 
 template <class T, unsigned int N>
 class BSTCommonStaticMessageQueue : public BSTMessageQueue<T>
@@ -2022,29 +1977,6 @@ public:
     unsigned int uiEffectID;   // 0x28
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* pObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != pObject)
-        {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(const NiPointer& ptr) { return operator=(ptr.m_pObject); }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -2871,32 +2803,7 @@ unsigned int BSTArray_Add_BSTempEffect(RefArray* array, RefCounted* item)
 
 // @f4 0x1401841d0
 namespace ns_BSLoadGameAVObject_NiAVObject {
-class NiRefObject {
-public:
-    virtual void v00();
-    virtual void DeleteThis();
-    volatile long refCount;
-};
 
-template <class T>
-struct NiPointer {
-    __forceinline NiPointer& operator=(T* rhs) {
-        T* old = object;
-        if (old != rhs) {
-            if (rhs) {
-                _InterlockedIncrement(&rhs->refCount);
-            }
-            object = rhs;
-            if (old) {
-                if (_InterlockedDecrement(&old->refCount) == 0) {
-                    old->DeleteThis();
-                }
-            }
-        }
-        return *this;
-    }
-    T* object;
-};
 
 struct Source;
 struct RawHolder {
@@ -2955,15 +2862,6 @@ namespace BSContainer
     };
 }
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // The placement a temporary decal effect was created with; only the members the overlap test reads (names assumed).
 struct DecalPlacement
@@ -3097,15 +2995,6 @@ namespace BSContainer
     };
 }
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // The placement a temporary decal effect was created with; only the members the overlap test reads (names assumed).
 struct DecalPlacement
@@ -3901,14 +3790,6 @@ struct RefHandle {
 };
 // The empty handle.  src: reasoned
 extern const RefHandle BSUntypedPointerHandle_21_5_hNull;
-// A counted pointer.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : pObject(0) {}
-    T* pObject;
-};
-class NiAVObject;
 
 class NiNode;
 class BGSTextureSet;
@@ -4058,13 +3939,6 @@ Point3 NiColor_ctor(float a_x, float a_y, float a_z)
 namespace ns_BGSDecalManager_PendingSkinnedDecal_ctor {
 // Copies a pair of counted references and a 32-bit value from a_source, adding a reference to each object.
 
-class RefCounted
-{
-public:
-	virtual void Unk00();
-
-	long refCount;  // 08
-};
 
 struct CountedRef
 {
@@ -4349,24 +4223,6 @@ void NiObject_dtor(Obj* self) { self->m_vt = &NiRefObject_vftable; _InterlockedD
 
 // @f4 0x140186140
 namespace ns_BGSDecalManager_PendingSkinnedDecal_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -4800,11 +4656,6 @@ int Owner::BSContainer_ArrayElementDeleter_BGSDecalEmitter_operator_call(Entry* 
 namespace ns_DoAddDecal_operator_call {
 // 0x140186730
 
-class BSFixedString {
-public:
-    const char* data;
-    const char* QString() const;
-};
 
 class IntrusiveSharedObject {
 public:
@@ -5233,7 +5084,6 @@ extern "C" void* BSMultiBoundAABB_scalar_deleting_dtor(void* self, uint8_t flags
 
 // @f4 0x140186c80
 namespace ns_BSMultiBoundOBB_scalar_deleting_dtor {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern long NiRefObject_ms_uiObjects;
@@ -6362,11 +6212,6 @@ bool NiAVObject_GetNoDecals(FlagHolder* holder) {
 
 // @f4 0x140187700
 namespace ns_BSTempEffectScreenSpaceDecal_GetOrigin {
-// BSTempEffectScreenSpaceDecal_GetOrigin: returns the address of the part at +0xA0 of the object held at +0x38.
-// src: reasoned (name unknown)
-struct Part {
-    uint64_t unk00;  // 00
-};
 
 struct Inner {
     uint64_t unk00;  // 00
@@ -7719,19 +7564,6 @@ namespace ns_BSTArray_NiPointer_BGSDecalNode_BSTArrayHeapAllocator_Remove {
 class BGSDecalNode : public NiRefObject {
 };
 
-// A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 // BSTArray<NiPointer<BGSDecalNode>, BSTArrayHeapAllocator>
 struct NiPointerBGSDecalNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -7769,19 +7601,6 @@ namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_Remove {
 class BSTempEffect : public NiRefObject {
 };
 
-// A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 // BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>
 struct NiPointerBSTempEffectArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -8573,28 +8392,7 @@ bool BSTCommonStaticMessageQueue_TryPop_BGSDecalManager(RealmOwner* self, void* 
 
 // @f4 0x140189330
 namespace ns_BSTCommonStaticMessageQueue_TryPush_BGSDecalManager {
-// src: PC_PDB_2019
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    long m_uiRefCount;
-};
 
-// Intrusive reference-counted pointer.  src: PC_PDB_2019
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject)
-    {
-        T* object = other.m_pObject;
-        if (object) {
-            _InterlockedIncrement(&object->m_uiRefCount);
-        }
-        m_pObject = object;
-    }
-
-    T* m_pObject;
-};
 
 class BSTempEffect : public NiRefObject {
 };
@@ -8626,14 +8424,6 @@ struct PendingSkinnedDecalPool {
     uint8_t FreeA[0x100];
 };
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class BSTMessageQueue {
-public:
-    virtual ~BSTMessageQueue();
-    virtual bool Push(const T& aMessage);
-    virtual bool TryPush(const T& aMessage);
-};
 
 // src: PC_PDB_2019
 template <class T, unsigned int N>
@@ -9491,15 +9281,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDecalManager(void)
 
 // @f4 0x1429ad930
 namespace ns_init_BGSDecalManager_bAllowDecalsOnAlpha {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -9523,15 +9305,7 @@ void InitINISetting_bAllowDecalsOnAlpha_Decals()
 
 // @f4 0x1429ad990
 namespace ns_init_BGSDecalManager_bDecalMultithreaded {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -9555,15 +9329,7 @@ void InitINISetting_bDecalMultithreaded_Decals()
 
 // @f4 0x1429ad9f0
 namespace ns_init_BGSDecalManager_bDecals {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -9587,15 +9353,7 @@ void InitINISetting_bDecals_Decals()
 
 // @f4 0x1429ada50
 namespace ns_init_BGSDecalManager_bForceAllDecals {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -9619,15 +9377,7 @@ void InitINISetting_bForceAllDecals_Decals()
 
 // @f4 0x1429adab0
 namespace ns_init_BGSDecalManager_bSkinnedDecals {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -9651,7 +9401,6 @@ void InitINISetting_bSkinnedDecals_Decals()
 
 // @f4 0x1429adb10
 namespace ns_init_BGSDecalManager_fDecalLifetime {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -9689,7 +9438,6 @@ void InitINISetting_fDecalLifetime_Display()
 
 // @f4 0x1429adb80
 namespace ns_init_BGSDecalManager_iMaxDecals {
-struct Setting;
 
 struct INIPrefSettingCollection
 {
@@ -9734,15 +9482,7 @@ int32_t init_BGSDecalManager_iMaxDecals()
 
 // @f4 0x1429adbe0
 namespace ns_init_BGSDecalManager_iMaxDecalsPerFrame {
-class Setting;
 
-// src: RTTI (INIPrefSettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INIPrefSettingCollection
-{
-public:
-    virtual ~INIPrefSettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;   // the INIPrefSettingCollection singleton
@@ -9766,15 +9506,7 @@ void InitINIPrefSetting_iMaxDecalsPerFrame_Display()
 
 // @f4 0x1429adc40
 namespace ns_init_BGSDecalManager_iMaxSkinDecalPerActor {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -9956,7 +9688,6 @@ void init_bhkConvert_fBS2HkScaleSC_BGSDecalManager()
 
 // @f4 0x1429ade20
 namespace ns_init_fDecalLODStart {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();

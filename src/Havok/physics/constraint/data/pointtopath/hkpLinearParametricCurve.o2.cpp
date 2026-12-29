@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "havok_base.h"
 
 // @f4 0x141f751a0
 namespace ns_hkpLinearParametricCurve_transformPoints {
@@ -59,16 +60,7 @@ public:
     int m_capacityAndFlags;
 };
 
-struct hkContainerHeapAllocator {};
 
-// A reference-counted Havok object.
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject() {}
-
-    uint16_t m_memSizeAndFlags;
-    int16_t m_referenceCount;
-};
 
 // A path a point-to-path constraint follows.
 class hkpParametricCurve : public hkReferencedObject {

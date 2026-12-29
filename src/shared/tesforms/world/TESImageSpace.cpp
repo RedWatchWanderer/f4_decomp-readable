@@ -4,6 +4,7 @@
 #include <new>
 #include <intrin.h>
 #include "shared/IFormFactory.h"
+#include "shared/NiColor.h"
 
 // @f4 0x1403995e0
 namespace ns_TESImageSpace_ctor {
@@ -16,12 +17,6 @@ extern void ImageSpaceBaseData_ctor(void* self);   // ImageSpaceBaseData constru
 extern void TESTexture_ctor(void* self);   // TESTexture constructor
 extern void* TESImageSpace_vftable[];            // TESImageSpace vftable
 
-struct NiColor
-{
-    float r;
-    float g;
-    float b;
-};
 
 struct ImageSpaceHDR
 {

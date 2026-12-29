@@ -7,6 +7,7 @@
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include "TESObjectREFR.h"
+#include "shared/HandleManager.h"
 
 // src: PC_PDB_2019 0x140411410
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
@@ -84,7 +85,6 @@ private:
     T* object_;
 };
 
-class HandleManager;
 
 template<class T, class Manager>
 class BSPointerHandleManagerInterface

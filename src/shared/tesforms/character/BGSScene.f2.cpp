@@ -8,13 +8,15 @@
 #include <float.h>
 #include <intrin.h>
 #include <math.h>
+#include "shared/HandleManager.h"
+#include "BSPointerHandle.h"
+#include "shared/BGSSceneAction.h"
 
 // @f4 0x14058d1b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_BGSScene_RunScene {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-class HandleManager;
 class BSHandleRefObject {
 public:
   virtual ~BSHandleRefObject() throw();
@@ -60,11 +62,6 @@ public:
   unsigned value;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  explicit BSPointerHandle(unsigned bits = 0) throw() { this->value = bits; }
-  BSPointerHandle(const BSPointerHandle &h) throw() { this->value = h.value; }
-};
 
 struct HandleEntry {
   unsigned state;
@@ -645,7 +642,6 @@ public:
 
 class TESQuest;
 class BGSScenePhase;
-class BGSSceneAction;
 
 class BGSScene
 {

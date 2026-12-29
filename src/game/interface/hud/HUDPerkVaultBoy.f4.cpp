@@ -7,6 +7,11 @@
 #include <intrin.h>
 #include "shared/BSGFxDisplayObject.h"
 #include "shared/BSTOptional.h"
+#include "shared/BSTValueEvent.h"
+#include "shared/ShowingPerkVaultBoyState.h"
+#include "shared/BSTValueRequestEvent.h"
+#include "BSTEventSink.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x140a76600
 namespace ns_HUDPerkVaultBoy_dtor {
@@ -17,13 +22,6 @@ struct HUDPerkVaultBoyData {
     const BGSSoundDescriptorForm* pSoundForm;
     bool VATSCritAppliedAnim,VATSCritFilledAnim,DialogueSpeechChallengeAnim;
 };
-template<class T>class BSTOptional {
-    typename std::aligned_storage<sizeof(T),__alignof(T)>::type storage;
-    bool initialized;
-public:
-    ~BSTOptional() {if(initialized){reinterpret_cast<T*>(&storage)->~T();initialized=false;}}
-};
-template<class T>class BSTValueEvent {BSTOptional<T> OptionalValue;};
 class HUDPerkVaultBoySwfDisplayEvent:public BSTValueEvent<HUDPerkVaultBoyData> {};
 class ShowingPerkVaultBoyState:public BSTValueEvent<bool> {};
 template<class T>class BSTEventSink {public:virtual ~BSTEventSink() {}};
@@ -147,7 +145,6 @@ public:
     bool bFlag12;                           // +12
 };
 
-class ShowingPerkVaultBoyState;
 
 template <class Event>
 class BSTValueEventSink
@@ -528,25 +525,8 @@ template void LocalUsesBSGFXFunctionHandler::UsesBSGFXFunctionHandler_AddFunctio
 
 // @f4 0x140a77da0
 namespace ns_BSTValueEventSource_ShowingPerkVaultBoyState_ctor {
-// The value this source holds: one byte (layout from this constructor).
-class ShowingPerkVaultBoyState
-{
-public:
-	unsigned char m_value;
-};
 
-template <class T>
-class BSTValueRequestEvent
-{
-};
 
-template <class Event>
-class BSTEventSink
-{
-public:
-	virtual ~BSTEventSink() {}
-	virtual int ProcessEvent(const Event* a_event, void* a_source);
-};
 
 // An optional value: storage for one T and a flag saying whether it holds one.
 template <class T>
@@ -634,12 +614,6 @@ namespace BSTGlobalEvent {
 class HUDPerkVaultBoySwfDisplayEvent;
 template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -708,15 +682,7 @@ namespace BSTGlobalEvent {
     struct KillSDMEvent;
     template <class T> class EventSource;
 }
-class ShowingPerkVaultBoyState;
-template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -787,12 +753,6 @@ namespace BSTGlobalEvent {
 }
 class HUDPerkVaultBoySwfDisplayEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -863,12 +823,6 @@ namespace BSTGlobalEvent {
 }
 class ShowingPerkVaultBoyState;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -932,18 +886,6 @@ namespace ns_BSTValueEventSink_BSTEventValueData_ctor_HUDPerkVaultBoySwfDisplayE
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
-// Holds a spin lock for its lifetime.  src: modding community (CommonLibF4)
-struct BSAutoLock {
-    explicit BSAutoLock(BSSpinLock& spinLock) : lock(&spinLock) { BSSpinLock_Lock(lock, 0); }
-    ~BSAutoLock()
-    {
-        if (lock) {
-            lock->Unlock();
-        }
-    }
-
-    BSSpinLock* lock;
-};
 
 // A value that may be absent.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -1094,10 +1036,6 @@ struct BSTSingletonSDMOpStaticBuffer
 {
 };
 
-template <class T, class Policy>
-struct BSTSDMTraits
-{
-};
 
 template <class Traits>
 struct BSTSingletonSDMBase : public Traits
@@ -1246,19 +1184,9 @@ public:
     bool hasValue;       // +0x18
 };
 
-template <class T>
-class BSTValueEvent {
-public:
-    BSTOptional<T> OptionalValue;
-};
 
 class HUDPerkVaultBoySwfDisplayEvent : public BSTValueEvent<HUDPerkVaultBoyData> {};
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 template <class T>
 class BSTValueEventSink : public BSTEventSink<T> {

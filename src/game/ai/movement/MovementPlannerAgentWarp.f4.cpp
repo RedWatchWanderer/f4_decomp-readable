@@ -14,6 +14,8 @@
 #include "shared/BSTFactoryManager.h"
 #include "shared/BSTScatterTable.h"
 #include "shared/IMovementPlannerAgent.h"
+#include "BSHandleRefObject.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x140f3d7e0
 namespace ns_MovementPlannerAgentWarp_OnPathFailed {
@@ -140,11 +142,6 @@ public:
     unsigned char cFormType;
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    long uiRefCount;
-};
 
 template <class Event>
 class BSTEventSink {
@@ -491,9 +488,6 @@ public:
     static void RegisterSaveType(uint8_t saveType, const BSFixedString& name);
 };
 
-struct NoOpPreviousValueFunctor {
-    uint8_t dummy;
-};
 
 extern "C" {
 extern uint32_t S19_MovementPlannerAgentWarp;

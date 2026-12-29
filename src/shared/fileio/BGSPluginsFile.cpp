@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include <stdarg.h>
 #include <stdio.h>
+#include "Setting.h"
 
 // @f4 0x1400462d0
 namespace ns_PluginsFile_GetPluginsFileAndPath {
@@ -509,15 +510,7 @@ void BSSystemFile_Write(S* self)
 
 // @f4 0x1429a2790
 namespace ns_init_strPluginsFileHeader {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton

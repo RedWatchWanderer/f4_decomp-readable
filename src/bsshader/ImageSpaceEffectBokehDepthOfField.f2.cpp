@@ -1,6 +1,8 @@
 // Functions of bsshader/ImageSpaceEffectBokehDepthOfField in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "shared/ImageSpaceEffectParam.h"
+#include "shared/NiTPrimitiveArray.h"
+#include "shared/NiColor.h"
 
 // @f4 0x142875340
 namespace ns_ImageSpaceEffectBokehDepthOfField_Render {
@@ -22,32 +24,6 @@ public:
     ImageSpaceTexture() : bForceAniso(false), pTexture(0), iRenderTarget(-1), iDepthBuffer(-1), iStencilBuffer(-1), iFilterMode(0), iClampMode(0), bAcquiredTarget(false) {}
 };
 
-// Gamebryo's pointer array: the element count is kept beside the highest used index.
-template <class T>
-class NiTPrimitiveArray {
-public:
-    virtual ~NiTPrimitiveArray();
-    T* m_pBase;
-    unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
-
-    void SetAt(unsigned short usIndex, const T& element)
-    {
-        if (usIndex >= m_usSize) {
-            m_usSize = usIndex + 1;
-            if (element != T(0))
-                m_usESize++;
-        } else {
-            if (element != T(0)) {
-                if (m_pBase[usIndex] == T(0))
-                    m_usESize++;
-            } else {
-                if (m_pBase[usIndex] != T(0))
-                    m_usESize--;
-            }
-        }
-        m_pBase[usIndex] = element;
-    }
-};
 
 class ImageSpaceEffect {
 public:
@@ -112,9 +88,6 @@ extern unsigned BSGraphics_gState_uiBackBufferWidth, BSGraphics_gState_uiBackBuf
 extern CameraState* BSShaderManager_spCamera;
 extern BSGraphics::RenderTargetManager BSGraphics_gRenderTargetManager;
 extern bool BSGraphics_gRenderTargetManager_bIsDynamicResolutionCurrentlyActivated;
-struct NiColor {
-    float r, g, b;
-};
 struct NiColorA {
     float r, g, b, a;
     NiColorA() {}

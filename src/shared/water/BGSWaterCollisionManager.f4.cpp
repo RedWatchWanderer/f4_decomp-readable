@@ -15,6 +15,13 @@
 #include "havok_base.h"
 #include "NiRefObject.h"
 #include "Setting.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "NiAVObject.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpThreadSafetyCheck.h"
+#include "shared/hknpMaterialIdDiscriminant.h"
+#include "NiPoint3A.h"
 
 // @f4 0x1407d7ee0
 namespace ns_BGSWaterCollisionManager_BGSWaterUpdateI_ResetAllWaterRefData {
@@ -138,10 +145,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -154,9 +157,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -227,7 +227,6 @@ public:
 };
 
 class TESWaterForm;
-class NiAVObject;
 
 // What a loaded reference keeps of its 3D.  src: PC_PDB_2019 LOADED_REF_DATA
 struct LOADED_REF_DATA {
@@ -343,13 +342,6 @@ public:
     unsigned int iBits;   // 0x0
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arHandle) : Handle(arHandle) {}
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -362,10 +354,6 @@ public:
 
 struct hknpBodyIdBaseDiscriminant;
 
-// The handle of a physics body (0x7FFFFFFF is the invalid id).
-struct hknpBodyId : public hkHandle<hkUint32, 0x7FFFFFFF, hknpBodyIdBaseDiscriminant>
-{
-};
 
 // One physics body (0x90 bytes); only the members used here.
 struct hknpBody
@@ -382,13 +370,6 @@ struct hknpBody
     unsigned char                    unk48[0x48];
 };
 
-// The thread-safety check of a physics world.
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 // Holds read access to a physics world for its scope.
 class hknpReadAccessScope
@@ -614,15 +595,7 @@ struct hknpEventHandlerInput;
 struct hknpEvent;
 struct bhkWorld;
 
-struct hkBool
-{
-    char m_bool;
-};
 
-struct hknpBodyId
-{
-    uint32_t m_serialAndIndex;
-};
 
 template <class P0, class P1>
 class hkSignal2;
@@ -746,10 +719,6 @@ struct WorldLock {
     }
 };
 
-class hknpShape : public hkReferencedObject {
-public:
-    enum ScaleMode { SCALE_SURFACE, SCALE_VERTICES };
-};
 class hknpConvexShape : public hknpShape {
 public:
     struct BuildConfig {
@@ -766,21 +735,7 @@ public:
     static hknpConvexShape* createFromAabb(const hkAabb&, float, const BuildConfig&);
 };
 struct hknpBodyQualityIdDiscriminant;
-struct hknpBodyQualityId : hkHandle<hkUint8, 0xff, hknpBodyQualityIdDiscriminant> {
-    hknpBodyQualityId() {}
-    explicit hknpBodyQualityId(int value) : hkHandle<hkUint8, 0xff, hknpBodyQualityIdDiscriminant>(value) {}
-};
-struct hknpMaterialIdDiscriminant;
-struct hknpMaterialId : hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> {
-    hknpMaterialId() {}
-    explicit hknpMaterialId(int value) : hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant>(value) {}
-};
 struct hknpMotionIdDiscriminant;
-struct hknpMotionId : hkHandle<hkUint32, 0x7fffffff, hknpMotionIdDiscriminant> {
-    hknpMotionId() {}
-    explicit hknpMotionId(int value) : hkHandle<hkUint32, 0x7fffffff, hknpMotionIdDiscriminant>(value) {}
-    static hknpMotionId invalid() { return hknpMotionId(InvalidValue); }
-};
 
 enum hknpBodyFlags { HKNP_BODY_FLAG_BOUND = 0x10 };
 
@@ -834,9 +789,6 @@ public:
     char systemState[0x28];
 };
 
-struct hknpBodyId {
-    hkUint32 m_value;
-};
 
 class bhkNPCollisionObject {
 public:
@@ -928,13 +880,7 @@ namespace ns_BGSWaterCollisionManager_ApplyCurrent {
 struct hknpBodyIdBaseDiscriminant;
 struct hknpMotionIdBaseDiscriminant;
 
-struct hknpBodyId : public hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant>
-{
-};
 
-struct hknpMotionId : public hkHandle<hkUint32, 0x7fffffff, hknpMotionIdBaseDiscriminant>
-{
-};
 
 class hknpThreadSafetyCheck
 {
@@ -967,13 +913,6 @@ public:
     hkUint8 m_pad72[0x90 - 0x72];
 };
 
-class hknpMaterial
-{
-public:
-    hkUint8 m_pad00[0x10];
-    hkUint8 m_triggerType;             // 10
-    hkUint8 m_pad11[0x50 - 0x11];
-};
 
 class hknpMaterialLibrary
 {
@@ -1109,11 +1048,6 @@ public:
     bhkWorld* GetHavokWorld();
 };
 
-class NiPoint3A
-{
-public:
-    float x, y, z, w;
-};
 
 struct OBJ_REFR
 {

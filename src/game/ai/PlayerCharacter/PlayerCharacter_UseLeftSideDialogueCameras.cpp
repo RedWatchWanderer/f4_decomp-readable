@@ -20,6 +20,8 @@
 #include <intrin.h>
 #include <new>
 #include <xmmintrin.h>
+#include "shared/BGSObjectInstance.h"
+#include "shared/BGSEquipIndex.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -43,7 +45,6 @@ class BGSScene;
 class BGSKeyword;
 class BGSScene;
 class BGSLocation;
-class BGSObjectInstance;
 class BGSOutfit;
 struct BGSBehaviorRootData;
 class BSFixedString;
@@ -73,7 +74,6 @@ class BGSInventoryList;
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 class ActorValueInfo;
-class BGSEquipIndex;
 class BGSEquipSlot;
 class TESFile;
 class TESNPC;
@@ -637,15 +637,6 @@ public:
     uint8_t unknown2d0[0x30];
 };
 
-// src: PDB 1.10.155 (class, members, the constructor and its parameters; the size, 0x10)
-class BGSObjectInstance
-{
-public:
-    BGSObjectInstance(TESForm* apObject, TBO_InstanceData* apInstanceData);
-
-    TESForm* pObject; // 0x0
-    BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> spInstanceData; // 0x8
-};
 
 // src: PDB 1.10.155 (class template, member, the destructor, begin, end, operator[] and Clear)
 template <class T>
@@ -928,12 +919,6 @@ public:
     uint8_t unknown000[0xb8];
 };
 
-// src: PDB 1.10.155 (class; the size, 0x4)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 // src: PC_PDB_2019 0x140f069f0 (GetActorTargetinganObject and its parameters), 0x140f0d2d0 (FindOwnerSellsObject and
 // its parameter); src: PDB 1.10.155 (class)

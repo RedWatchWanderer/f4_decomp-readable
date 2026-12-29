@@ -8,6 +8,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "havok_base.h"
 
 // @f4 0x141940b70
 namespace ns_hkObjectResource_getName {
@@ -26,9 +27,6 @@ void* Obj::hkObjectResource_getName()
 namespace ns_hkObjectResource_getImportsExports {
 // src: PC_PDB_2019 0x141940d00
 
-struct hkContainerHeapAllocator
-{
-};
 
 class hkResource
 {
@@ -46,28 +44,9 @@ public:
     char data[8];
 };
 
-template <class T>
-class hkArrayBase
-{
-    const T* m_data;
-    unsigned int m_size;
-};
 
-template <class T, class A>
-class hkArray : hkArrayBase<T>
-{
-};
 
-struct hkVariant
-{
-    unsigned char data[16];
-};
 
-template <class T>
-struct hkRefPtr
-{
-    T* m_p;
-};
 
 class hkClassNameRegistry
 {
@@ -311,15 +290,6 @@ void hkObjectResource_setTypeInfoRegistry(Object* apArg1, void* apArg2)
 
 // @f4 0x141940f00
 namespace ns_baseOrSameClass_hkObjectResource {
-class hkBool
-{
-public:
-	hkBool();
-	hkBool(bool b);
-	hkBool(const hkBool& b);
-	operator bool() const { return m_bool != 0; }
-	bool m_bool;
-};
 
 class hkClass
 {

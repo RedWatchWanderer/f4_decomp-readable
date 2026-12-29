@@ -3,10 +3,11 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "shared/XMMATRIX.h"
+#include "MemoryManager.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x141cdf900
 namespace ns_BSTestObjects_CreateCappedCylinder {
-class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
@@ -53,7 +54,6 @@ public:
   NiPoint3 m_Translate;
   float m_fScale;
 };
-class NiColorA;
 
 static inline XMMATRIX XMMatrixRotationX(float Angle) {
   float fSinAngle, fCosAngle;

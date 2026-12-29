@@ -27,6 +27,13 @@
 #include "shared/InitializedOwner.h"
 #include "shared/Member18_Object.h"
 #include "shared/Member20_Object.h"
+#include "shared/RefObj.h"
+#include "shared/SmartPtr.h"
+#include "Setting.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/BSPathingSolution.h"
+#include "shared/MovementMessage.h"
+#include "shared/FindMatchingEdgeFunctorUseHandles.h"
 
 // @f4 0x14248c370
 namespace ns_BSScrapNavmeshInfoPath_ctor {
@@ -539,13 +546,6 @@ public:
     T* pointer;
 };
 
-class BSPathingLocation
-{
-public:
-    bool ResolveNavMeshInfo();
-    bool GetNavMeshAndTriangle(BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>& spmesh,
-        unsigned short& itriangle) const;
-};
 
 class BSPathing
 {
@@ -766,9 +766,6 @@ void BSPathing::ForEachOpenEdgeWithinRadius(const BSTSmartPointer<BSNavmesh, BST
 
 // @f4 0x1424928e0
 namespace ns_BSPathing_PiecewiseSmoothPath_IPathSmootherRayCast_BSPathfind {
-// Forward declarations
-struct BSPathingRequest {};
-struct BSPathingSolution {};
 struct IPathSmootherRayCast {};
 struct BSFastNavmeshTriLocation {};
 struct BSFastNavmeshEdgeHandle {};
@@ -1155,7 +1152,6 @@ namespace ns_GatherTangentSmoothingData {
 #define NIPOINT3A_SPECIAL_MEMBERS
 
 // src: PC_PDB_2019 edec9b8, BSPathingSolution and nested types
-class MovementMessage;
 template<> class BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount> {
 public:
     MovementMessage* pPtr;
@@ -1552,12 +1548,6 @@ uint32_t BSTArray_Add_BSFastNavmeshEdgeLocation_BSNavmesh(ScrapArray* array, voi
 
 // @f4 0x1424958c0
 namespace ns_BSTArray_Add_BSFastNavmeshEdgeLocation_BSFastNavmeshEdgeHandle {
-struct NiPoint3
-{
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
-};
 
 struct BSFastNavmeshTriHandle
 {
@@ -1671,42 +1661,6 @@ void AllocateSufficient(BSFastNavmeshEdgeLocationArrayScrap& array, uint32_t cou
 
 // @f4 0x142495ae0
 namespace ns_BSNavmeshRaycast_Cast_bool {
-// A point or vector in game space.  src: modding community (Buffout 4 PDB)
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-
-    NiPoint3 operator+(const NiPoint3& other) const { return NiPoint3(x + other.x, y + other.y, z + other.z); }
-    NiPoint3 operator-(const NiPoint3& other) const { return NiPoint3(x - other.x, y - other.y, z - other.z); }
-    NiPoint3 operator*(float scale) const { return NiPoint3(x * scale, y * scale, z * scale); }
-    NiPoint3& operator+=(const NiPoint3& other)
-    {
-        x += other.x;
-        y += other.y;
-        z += other.z;
-        return *this;
-    }
-    NiPoint3& operator*=(float scale)
-    {
-        x *= scale;
-        y *= scale;
-        z *= scale;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // One navmesh triangle: its three vertex indices and the triangles across its three edges.
 struct BSNavmeshTriangle {
@@ -1778,13 +1732,6 @@ namespace BSNavmeshMath {
 bool LineSegmentToLine2DIntersection(NiPoint3& segmentStart, NiPoint3& segmentEnd, NiPoint3& lineStart, NiPoint3& lineEnd, float& t);
 }
 
-// Finds the matching edge of the neighbouring triangle through the edge handles.  src: modding community (Buffout 4 PDB)
-struct FindMatchingEdgeFunctorUseHandles {
-    bool operator()(BSFastNavmeshEdgeHandle& edge, BSFastNavmeshEdgeHandle& matchingEdge)
-    {
-        return BSNavmesh::BSNavmesh_GetMatchingEdge_BSFastNavmeshEdgeHandle(edge, matchingEdge);
-    }
-};
 
 // Finds the matching edge of the neighbouring triangle, keeping smart pointers to the navmeshes.
 // src: modding community (Buffout 4 PDB)
@@ -2351,11 +2298,6 @@ namespace ns_BSTArray_ConstructItems_FastNavMeshEdgeLocationProxy {
 // BSTArray<FastNavMeshEdgeLocationProxy,BSScrapArrayAllocator>::ConstructItems<FastNavMeshEdgeLocationProxy const&>
 // (BSPathfinding/BSPathfind.cpp)
 
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
-};
 
 class BSNavmesh;
 
@@ -2403,11 +2345,6 @@ template void BSTArray<FastNavMeshEdgeLocationProxy, BSScrapArrayAllocator>::Con
 
 // @f4 0x142496fa0
 namespace ns_BSTArray_ConstructItems_BSNavmesh {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& pt) : x(pt.x), y(pt.y), z(pt.z) {}
-};
 
 class BSNavmesh;
 struct BSFastNavmeshTriHandle {
@@ -2850,16 +2787,7 @@ unsigned int FindFirstGreaterEqualSorted<float, ArrayQuickSortFunctor<float>, BS
 namespace ns_FindFirstGreaterEqualSorted_float_BSScrapArrayAllocator {
 class ScrapHeap;
 
-// BSScrapArrayAllocator: a BSTArray block taken from a scrap heap.  src: RTTI
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* heap;
-    void* data;
-    uint32_t capacity;
-};
 
-template <class T, class Allocator>
-class BSTArray;
 
 // BSTArray<float, BSScrapArrayAllocator>
 template <>
@@ -4731,7 +4659,6 @@ void* FindClosestOpenEdgeFunctor_scalar_deleting_dtor(void** self, uint32_t flag
 // @f4 0x14249a6b0
 namespace ns_FindTriangleForLocationTraversableFilter_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -4761,7 +4688,6 @@ void* FindTriangleForLocationFilter::FindTriangleForLocationTraversableFilter_sc
 // @f4 0x14249a700
 namespace ns_FindTriangleForLocationWaterFilter_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -5364,11 +5290,6 @@ bool PathSmootherRayCastBuildNodesForLargeZDelta_CheckSegmentAgainstNavMesh(Obj*
 
 // @f4 0x14249af40
 namespace ns_BSNavmeshInfoPathBase_BSScrapArrayAllocator_Clear {
-struct BSScrapArrayAllocator {
-    void* heap;
-    void* data;
-    uint32_t capacity;
-};
 
 struct RefObj {
     virtual void* Delete(uint32_t flags);
@@ -5978,14 +5899,6 @@ void* ScatterTableFindValue(Owner* self, const uint32_t& key)
 
 // @f4 0x14249b8e0
 namespace ns_BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_InitialReserve {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -6052,14 +5965,6 @@ bool ReserveAlignedScrapArrayFor20ByteEntries(uint8_t* fields, uint32_t count) {
 
 // @f4 0x14249b9e0
 namespace ns_BSTArray_TrianglePathSegment_BSScrapArrayAllocator_InitialReserve {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -6102,14 +6007,6 @@ bool ScrapPointerArray::BSTArray_InitialReserve_BSNavmesh(uint32_t capacity)
 
 // @f4 0x14249ba60
 namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_InitialReserve {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -6288,14 +6185,6 @@ void BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Remove(void* self, 
 
 // @f4 0x14249be50
 namespace ns_BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_SetAllocSize {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -6316,14 +6205,6 @@ void Array::BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_SetAllocSiz
 
 // @f4 0x14249be90
 namespace ns_BSTArray_SetAllocSize_BSPathingDoor {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -6457,23 +6338,7 @@ bool __fastcall BSScrapArrayAllocator_Reallocate(void*, uint32_t, uint32_t, uint
 void __fastcall BSTArray_DestructItems_BSPathingDoor(void*, uint32_t, uint32_t);
 }
 
-struct RefObj {
-    virtual ~RefObj() = 0;
-    volatile long refCount;
-};
 
-struct SmartPtr {
-    RefObj* ptr;
-    __forceinline SmartPtr() : ptr(0) {}
-    __forceinline ~SmartPtr() {
-        RefObj* p = ptr;
-        if (p) {
-            if (_InterlockedDecrement(&p->refCount) == 0) {
-                delete p;
-            }
-        }
-    }
-};
 
 struct SmartPtrScrapAlloc {
     void* scrapHeap;
@@ -6600,16 +6465,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BSPathfind()
 
 // @f4 0x142c01ed0
 namespace ns_atexit_fFindClosestEdgesRadius {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fFindClosestEdgesRadius;
@@ -6629,16 +6485,7 @@ void DestroyINISetting_fFindClosestEdgesRadius_BSPathing()
 
 // @f4 0x142c01f10
 namespace ns_atexit_fLedgeJumpHeightBufferSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fLedgeJumpHeightBufferSC;
@@ -6658,16 +6505,7 @@ void DestroyINISetting_fLedgeJumpHeightBuffer_Pathfinding()
 
 // @f4 0x142c01f50
 namespace ns_atexit_fPseudoSweptSegmentMinObstacleWidth {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fPseudoSweptSegmentMinObstacleWidth;
@@ -6687,16 +6525,7 @@ void DestroyINISetting_fPseudoSweptSegmentMinObstacleWidth_BSPathing()
 
 // @f4 0x142c01f90
 namespace ns_atexit_fStaticPathTangentSmoothingFactorC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fStaticPathTangentSmoothingFactorC;

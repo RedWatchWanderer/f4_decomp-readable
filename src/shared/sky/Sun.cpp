@@ -5,6 +5,8 @@
 #include "shared/Dispatcher.h"
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
+#include "shared/FixedString.h"
+#include "Setting.h"
 
 // @f4 0x140659840
 namespace ns_Sun_lambda_b4f61d57_operator_call {
@@ -420,9 +422,6 @@ struct TypeNode {
 
 extern TypeNode BSSkyShaderProperty_ms_RTTI;
 
-struct FixedString {
-    uint64_t unk00;
-};
 
 extern FixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
@@ -789,7 +788,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sun(void) {
 
 // @f4 0x1429dbb70
 namespace ns_init_Sun_fSunAlphaTransTime {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -827,7 +825,6 @@ void InitGameSetting_fSunAlphaTransTime()
 
 // @f4 0x1429dbbe0
 namespace ns_init_Sun_fSunBaseSize {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -865,7 +862,6 @@ void InitINISetting_fSunBaseSize_Weather()
 
 // @f4 0x1429dbc50
 namespace ns_init_Sun_fSunGlareSize {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -903,7 +899,6 @@ void InitINISetting_fSunGlareSize_Weather()
 
 // @f4 0x1429dbcc0
 namespace ns_init_Sun_fSunMinimumGlareScale {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -941,7 +936,6 @@ void InitGameSetting_fSunMinimumGlareScale()
 
 // @f4 0x1429dbd30
 namespace ns_init_Sun_fSunReduceGlareSpeed {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -979,7 +973,6 @@ void InitGameSetting_fSunReduceGlareSpeed()
 
 // @f4 0x1429dbda0
 namespace ns_init_Sun_fSunShadowMinAngle {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -1017,7 +1010,6 @@ void InitGameSetting_fSunShadowMinAngle()
 
 // @f4 0x1429dbe10
 namespace ns_init_Sun_fSunShadowScale {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -1055,7 +1047,6 @@ void InitGameSetting_fSunShadowScale()
 
 // @f4 0x1429dbe80
 namespace ns_init_Sun_fSunXExtreme {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -1093,7 +1084,6 @@ void InitGameSetting_fSunXExtreme()
 
 // @f4 0x1429dbef0
 namespace ns_init_Sun_fSunYExtreme {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -1131,7 +1121,6 @@ void InitGameSetting_fSunYExtreme()
 
 // @f4 0x1429dbf60
 namespace ns_init_Sun_fSunZExtreme {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();

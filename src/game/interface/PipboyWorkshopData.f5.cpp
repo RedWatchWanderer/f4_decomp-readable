@@ -10,6 +10,7 @@
 #include "TESObjectREFR.h"
 #include "MemoryManager.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/PipboyDataGroup.h"
 
 // @f4 0x140c47e50
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -210,12 +211,6 @@ struct FunctionMap {
   FunctionKernel kernel;
 };
 
-class PipboyDataGroup {
-public:
-  virtual ~PipboyDataGroup();
-  virtual void Populate(bool);
-  char pad[0x90];
-};
 
 extern void Workshop_RegisterForWorkshopModeEvent(BSTEventSink<Workshop::WorkshopModeEvent> *apSink);
 extern ActorValue &BSTSingletonImplicit_ActorValue_QInstance();

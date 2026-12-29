@@ -11,6 +11,15 @@
 #include "shared/IAIWorldLocation.h"
 #include "shared/IBSTCreator.h"
 #include "shared/IProcedureTreeExecState.h"
+#include "shared/HandleManager.h"
+#include "AIProcess.h"
+#include "Actor.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
+#include "NiPointer.h"
+#include "TESObjectREFR.h"
+#include "shared/BSPathingRequest.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x1406c9800
 namespace ns_BGSProcedureDialogueActivate_Process {
@@ -67,7 +76,6 @@ public:
   BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectHandle;
 
 template <class Handle> class BSPointerHandleManager {
@@ -77,7 +85,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -122,13 +129,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 }
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefrHandles;
 
-class AIProcess;
-class Actor : public TESObjectREFR {
-public:
-  char padRef[0x300 - 0x30];
-
-  AIProcess *pCurrentProcess;
-};
 extern int Actor_GetProcessLevel(const Actor *self);
 
 class IAIWorldLocation {
@@ -236,79 +236,12 @@ public:
     BSPointerHandle() { this->uiHandle = 0; }
     BSPointerHandle(const BSPointerHandle& arSrc) { this->uiHandle = arSrc.uiHandle; }
 };
-class HandleManager;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    long m_uiRefCount;   // +0x08
-};
 
-// The low 10 bits of the count are references, the rest are handle data.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* const& apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
 
-    T* m_pObject;
-};
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t uiUnknown8;    // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
-
-class Actor : public TESObjectREFR
-{
-};
 
 // One slot of the global reference handle table (names are guesses).
 struct HandleEntry
@@ -360,7 +293,6 @@ public:
     uint32_t uiPrevious;
 };
 
-class BSPathingRequest;
 struct BSTSmartPointerIntrusiveRefCount;
 
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
@@ -511,7 +443,6 @@ struct HandleTableEntry
 
 extern HandleTableEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -594,12 +525,6 @@ struct IBSTCreator
     virtual void Destroy(const T* obj) const = 0;
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 template <class Key, class Creator, int Size, template <class> class Singleton>
 class BSTFactoryManager
@@ -679,7 +604,6 @@ void BGSProcedureDialogueActivateExecState::RecycleChildren()
 
 // @f4 0x1406ca0c0
 namespace ns_BGSProcedureDialogueActivateExecState_LoadGame {
-class Actor;
 class BGSProcedureDialogueExecState;
 
 // src: PC_PDB_2019 (BSFixedString, 8 bytes: pData); constructor and destructor are out of line
@@ -769,11 +693,6 @@ class BGSProcedureDialogueExecState : public BGSTypedItem<BGSProcedureDialogueEx
 {
 };
 
-template <class T> class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 // Fixed-capacity hash map of creators keyed by type name.
 template <class K, class V, unsigned int N>
@@ -1294,7 +1213,6 @@ public:
 };
 
 class BGSLocation;
-class AIProcess;
 class BSPathingAvoidNodeArray;
 
 // A placed reference.  src: PC_PDB_2019 (TESObjectREFR bases)
@@ -1356,10 +1274,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 BSPointerHandle<T,Handle>
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -1372,9 +1286,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -1465,12 +1376,6 @@ protected:
     uint32_t AddEvent(uint32_t auiEventIndex, const void* apEvent);
 };
 
-// src: PC_PDB_2019 BSTSingletonImplicit<T>
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 // The player.
 extern Actor* pPlayer_2;
@@ -1480,7 +1385,6 @@ class BGSTopicSubtypeUnion {
 public:
     uint64_t uiValue;
 };
-class BSPathingRequest;
 
 // src: PC_PDB_2019 BGSProcedureDialogueActivateExecState
 class BGSProcedureDialogueActivateExecState : public BGSTypedItem<BGSProcedureDialogueActivateExecState, IProcedureTreeExecState> {

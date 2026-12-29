@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
+#include "shared/hclOperator.h"
 
 // @f4 0x141e1ffc0
 namespace ns_hclFullClothJobCpu {
@@ -46,7 +47,6 @@ public:
     void* _getNextAvailableBuffer();
 };
 
-class hclOperator;
 class hclClothInstance;
 
 class hclOperatorExecutionData

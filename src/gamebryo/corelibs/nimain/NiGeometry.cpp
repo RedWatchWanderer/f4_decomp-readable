@@ -14,6 +14,10 @@
 #include <new>
 #include "shared/BSFixedStringIBSTCreatorIProcedureEntry.h"
 #include "shared/HashMap.h"
+#include "NiObject.h"
+#include "shared/Part.h"
+#include "shared/HashEntry.h"
+#include "shared/HashTable.h"
 
 // @f4 0x141bc69c0
 namespace ns_NiGeometry_CopyMembers {
@@ -394,7 +398,6 @@ struct BinaryOutput {
     }
 };
 
-class NiObject;
 
 class NiStream {
 public:
@@ -1509,7 +1512,6 @@ public:
     uint64_t flags;                      // src: CommonLibF4 NiAVObject.h
 };
 
-class NiObject;
 
 // src: RTTI (NiGeometry); geometryData named by its RTTI type (NiGeometryData).
 class NiGeometry : public NiAVObject
@@ -2221,11 +2223,6 @@ unsigned short NiGeometry_GetVertexCount(const Object* object)
 
 // @f4 0x141bc9590
 namespace ns_NiGeometry_GetVertices {
-// NiGeometry_GetVertices: returns the address of the part at +0x30 of the object held at +0x130.
-// src: reasoned (name unknown)
-struct Part {
-    uint64_t unk00;  // 00
-};
 
 struct Inner {
     uint64_t unk00;  // 00
@@ -2532,21 +2529,7 @@ void BSTScatterTableBase_Rehash_NiGeometry(Table_BSTScatterTableBase_Rehash_NiGe
 
 // @f4 0x141bc97e0
 namespace ns_BSTScatterTableKernel_SetAt_NiGeometry_VertexDist_BSTScatterTableHeapAllocator {
-struct HashEntry
-{
-    uint32_t key;
-    uintptr_t value;
-    HashEntry* next;
-};
 
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
 
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_NiGeometry(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);

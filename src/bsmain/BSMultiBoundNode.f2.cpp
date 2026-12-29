@@ -1,5 +1,6 @@
 // Functions of bsmain/BSMultiBoundNode in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/NiTObjectArray.h"
 
 // @f4 0x141cd8890
 namespace ns_BSMultiBoundNode_OnVisible {
@@ -60,17 +61,6 @@ public:
     uint64_t unk118;
 };
 
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-    T* m_pBase;              // +0x8
-    uint16_t m_usMaxSize;    // +0x10
-    uint16_t m_usSize;       // +0x12
-    uint16_t m_usESize;      // +0x14
-    uint16_t m_usGrowBy;     // +0x16
-};
 
 class NiNode : public NiAVObject
 {

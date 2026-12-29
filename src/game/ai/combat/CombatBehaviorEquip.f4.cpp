@@ -7,10 +7,15 @@
 #include "TESForm.h"
 #include "shared/CombatBehaviorStackFrame.h"
 #include "shared/CombatState.h"
+#include "shared/HandleManager.h"
+#include "shared/BGSEquipIndex.h"
+#include "NiPointer.h"
+#include "BSHandleRefObject.h"
+#include "IMovementState.h"
+#include "ActorState.h"
 
 // @f4 0x141106320
 namespace ns_CombatBehaviorEquipObject_Enter {
-class HandleManager;
 class TESObjectWEAP;
 
 class BSHandleRefObject : public NiRefObject
@@ -72,12 +77,6 @@ public:
 	unsigned int GetInventoryItemStack(const BGSObjectInstance& arInstance) const;
 };
 
-class BGSEquipIndex
-{
-public:
-	BGSEquipIndex& operator=(const BGSEquipIndex& a) { uiIndex = a.uiIndex; return *this; }
-	uint32_t uiIndex;
-};
 
 enum ATTACK_STATE_ENUM
 {
@@ -103,30 +102,6 @@ public:
 	BGSObjectInstance GetEquippedItem(const BGSEquipSlot* apSlot) const;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer(T* apObject = 0) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-	~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-	NiPointer& operator=(T* apObject)
-	{
-		if (m_pObject != apObject)
-		{
-			if (apObject)
-				apObject->IncRefCount();
-			T* pOld = m_pObject;
-			m_pObject = apObject;
-			if (pOld)
-				pOld->DecRefCount();
-		}
-		return *this;
-	}
-	operator T*() const { return m_pObject; }
-	T* operator->() const { return m_pObject; }
-
-	T* m_pObject;
-};
 
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
 class BSUntypedPointerHandle
@@ -396,46 +371,8 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount() {
-        long lCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lCount == 0) {
-            DeleteThis();
-        }
-    }
 
-    long m_uiRefCount;
-};
-
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        long lCount = _InterlockedDecrement(&m_uiRefCount);
-        if ((lCount & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
-
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = nullptr) : m_pObject(pObject) {}
-    ~NiPointer() {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class TESForm {
 public:
@@ -680,10 +617,6 @@ public:
 };
 
 
-class IMovementState {
-public:
-    virtual ~IMovementState();
-};
 
 class ActorState : public IMovementState {
 public:
@@ -778,7 +711,6 @@ public:
     AIProcess* currentProcess;    // +0x300
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -822,7 +754,6 @@ public:
     T* pPtr;
 };
 
-class CombatState;
 
 class CombatController {
 public:
@@ -989,10 +920,6 @@ void CombatBehaviorEquipObject::Update()
 // @f4 0x1411067d0
 namespace ns_CombatBehaviorEquipSpell_Enter {
 class TESObjectCELL;
-class BGSEquipIndex {
-public:
-  unsigned uiIndex;
-};
 
 class BSFixedString;
 
@@ -1054,13 +981,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char referenceState[0xb8 - 0x30];
   TESObjectCELL *parentCell;
-};
-class ActorState {
-public:
-  virtual ~ActorState() throw();
-  unsigned stateFlags1, stateFlags2;
-  unsigned GetStance() const { return (stateFlags2 >> 11) & 7; }
-  unsigned GetGunState() const { return (stateFlags2 >> 14) & 0xf; }
 };
 class Actor : public TESObjectREFR {
 public:

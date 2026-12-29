@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include <cstdint>
 #include "shared/HashSlot.h"
+#include "havok_base.h"
 
 // @f4 0x141a61300
 namespace ns_hkaAnimation_getNumDataChunks {
@@ -422,7 +423,6 @@ void* hkaAnnotationTrack_Annotation_operator_assign(Object2* apArg1, Object* apA
 
 // @f4 0x141a61dc0
 namespace ns_hkArrayBase_hkaAnnotationTrack_Annotation_reserve {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -487,12 +487,6 @@ HashSlot* hkArrayBase_hkaAnnotationTrack_reserve(HashTable* table, HashSlot* slo
 
 // @f4 0x141a61e60
 namespace ns_hkArrayBase_hkaAnnotationTrack_Annotation_copy {
-class hkStringPtr {
-public:
-    hkStringPtr& operator=(const hkStringPtr& string);
-
-    const char* m_stringAndFlag;  // 00
-};
 
 struct LocalAnnotation {
     float m_time;          // 00

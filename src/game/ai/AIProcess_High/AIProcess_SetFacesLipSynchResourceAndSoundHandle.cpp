@@ -8,6 +8,7 @@
 #include "Actor.h"
 #include "BSFixedString.h"
 #include "IAnimationGraphManagerHolder.h"
+#include "TESObjectREFR.h"
 
 class BGSListForm;
 class CachedValues;
@@ -15,7 +16,6 @@ struct MiddleHighProcessData;
 struct MiddleLowProcessData;
 struct ObjectstoAcquire;
 class TESBoundObject;
-class TESObjectREFR;
 
 class LipSynchAnim;
 

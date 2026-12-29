@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSTSingletonImplicit.h"
 
 // src: PC_PDB_2019 (BSFixedString: the pooled string pointer)
 class BSFixedString
@@ -126,13 +127,6 @@ struct BSTScatterTableEntry
     BSTScatterTableEntry* pNext;   // 0x10
 };
 
-// src: PC_PDB_2019 (BSTSingletonImplicit<T>::QInstance)
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 // src: PC_PDB_2019 BSTFactoryManager<BSFixedString,IBSTCreator<MovementAgent>,64,BSTSingletonImplicit>
 // (a static hash map from the name to its creator; same layout as the verified 32-entry manager)

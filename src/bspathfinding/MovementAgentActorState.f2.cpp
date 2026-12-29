@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include "shared/IMovementSetState.h"
+#include "shared/IMovementControllerRegisterInterface.h"
 
 // @f4 0x142502ca0
 namespace ns_MovementAgentActorState_CanIgnoreFaceTarget {
@@ -64,7 +65,6 @@ struct MovementParameters // src: PDB 1.10.155
     float fAngleAcceleration;
 };
 
-struct IMovementControllerRegisterInterface; // src: PDB 1.10.155
 
 
 struct BSPathingStreamRead // src: PDB 1.10.155

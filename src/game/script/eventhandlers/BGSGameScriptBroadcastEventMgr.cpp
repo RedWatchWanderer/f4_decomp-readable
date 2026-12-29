@@ -951,9 +951,6 @@ void BSScript_ErrorLogger_PostError_lambda_c45d90f3(void* logger, void* lambda, 
 
 // @f4 0x1412e9a20
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_b9860220 {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;

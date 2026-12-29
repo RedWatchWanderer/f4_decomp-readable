@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "shared/BSPathingStreamRead.h"
 
 class BSFixedString
 {
@@ -9,7 +10,6 @@ public:
     void* unk00;
 };
 
-struct BSPathingStreamRead { virtual void unk00base(); };
 
 class PathingStreamMasterFileRead
 {

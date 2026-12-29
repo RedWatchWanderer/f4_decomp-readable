@@ -14,6 +14,9 @@
 #include "shared/HashMap.h"
 #include "shared/TraversalChildren.h"
 #include "shared/TraversalNode.h"
+#include "NiAVObject.h"
+#include "NiExtraData.h"
+#include "shared/ScatterEntry.h"
 
 // @f4 0x141cdd430
 namespace ns_BSBoneMap_CreateClone {
@@ -67,7 +70,6 @@ void BSBoneMap_SaveBinary(void)
 
 // @f4 0x141cdd530
 namespace ns_BSBoneMap_IsEqual {
-class NiAVObject;
 
 namespace BSCRC32
 {
@@ -83,13 +85,6 @@ namespace BSContainer
     };
 }
 
-class NiExtraData : public NiObject
-{
-public:
-    virtual bool IsEqual(NiObject* apObject);
-
-    BSFixedString m_kName;
-};
 
 template <class Key, class Value>
 struct BSTScatterTableEntry
@@ -340,8 +335,6 @@ BoneMap* BoneMap::BSBoneMap_ctor()
 
 // @f4 0x141cdd760
 namespace ns_BSBoneMap_ctor_NiAVObject {
-class NiAVObject;
-class BSFixedString;
 
 extern "C" {
     extern const BSFixedString BSBoneMap_TagS;
@@ -729,12 +722,6 @@ void BSTScatterTableBase_ForEachImpl_BoneMapCompareFunc(Table* table, void* visi
 
 // @f4 0x141cddc40
 namespace ns_BSTScatterTableKernel_GetAt_NiAVObject_NoOpPreviousValueFunctor {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
 
 struct HashTableHeader
 {
@@ -1019,12 +1006,6 @@ void BSTHashMapBase_QContainsKey_BSFixedString_NiAVObject(Object* apArg1)
 
 // @f4 0x141cde100
 namespace ns_BSTScatterTableKernel_QContainsKey_BSFixedString_NiAVObject {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
 
 struct HashTableHeader
 {
@@ -1060,7 +1041,6 @@ bool BSTScatterTableKernel_QContainsKey_BSFixedString_NiAVObject(HashTableHeader
 namespace ns_BSTScatterTableBase_QContainsKeyImpl_BSFixedString_NiAVObject {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
-struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
 
 struct ScatterTable {
     uint32_t pad0;

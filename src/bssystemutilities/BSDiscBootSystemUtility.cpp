@@ -7,6 +7,7 @@
 #include <string>
 #include <sstream>
 #include <stdlib.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14292d8c0
 namespace ns_BSDiscBootSystemUtility_dtor {
@@ -76,13 +77,6 @@ void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
 void BSTArrayHeapAllocator_ctor(void* allocator);
 
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
 
 // Tells whether the game started from a disc.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 class BSDiscBootSystemUtility {

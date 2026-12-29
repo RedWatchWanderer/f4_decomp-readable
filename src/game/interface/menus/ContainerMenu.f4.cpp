@@ -30,6 +30,18 @@
 #include "shared/DisableHeavyItemsFunc.h"
 #include "shared/IMenu.h"
 #include "shared/SWFToCodeFunctionHandler.h"
+#include "shared/InvInterfaceStateChangeEvent.h"
+#include "AIProcess.h"
+#include "Actor.h"
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
+#include "shared/BGSObjectInstance.h"
+#include "shared/BSStringT.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/NiRect.h"
+#include "BSTArray_inst.h"
+#include "shared/BGSSaveGameBuffer.h"
 
 // @f4 0x141263750
 namespace ns_ContainerMenu_ctor {
@@ -116,13 +128,6 @@ public:
     uint8_t pad90[0x50];
 };
 
-// A receiver of one kind of event.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
-struct InvInterfaceStateChangeEvent;
 class MenuOpenCloseEvent;
 
 // The base of the container and barter menus.  src: PC_PDB_2019 (class name and bases)
@@ -587,7 +592,6 @@ namespace ns_ContainerMenu_TransferItem {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class AIProcess;
 class Actor;
 class BGSInventoryItem;
 class InventoryUserUIInterfaceEntry;
@@ -596,7 +600,6 @@ class BGSInventoryInterface;
 class BGSKeyword;
 class BGSListForm;
 class BGSSoundDescriptorForm;
-class BSFixedString;
 class TBO_InstanceData;
 class TESObjectREFR;
 class TESQuest;
@@ -1207,7 +1210,6 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 };
 
-class Actor;
 
 // The kinds of forms.  src: PC_PDB_2019 (enum name); value src: modding community (CommonLibF4)
 enum ENUM_FORM_ID {
@@ -1294,11 +1296,6 @@ __forceinline BSTGlobalEvent::EventSource<OpenContainerMenuEventData>* GetOpenCo
     return BSTSingletonSDMBase_pinstanceS_OpenContainerMenuEventData;
 }
 
-// A menu.  src: PC_PDB_2019 (class name)
-class IMenu {
-public:
-    virtual ~IMenu();
-};
 
 // The container menu.  src: PC_PDB_2019 (class name)
 class ContainerMenu : public IMenu {
@@ -1394,51 +1391,11 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 };
 
-class TESForm;
 class TBO_InstanceData;
 
-// A reference-counted object; the low 10 bits of the count are references from handles.  src: PC_PDB_2019 (class
-// name)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long refCount;
-};
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
-// A placed object.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4: BSHandleRefObject at
-// +20)
-class TESObjectREFR {
-public:
-    virtual ~TESObjectREFR();
-    uint8_t pad08[0x18];
-    BSHandleRefObject handleRef;   // +20
-};
 
-// A counted pointer to a scene object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : ptr(0) {}
-    ~NiPointer()
-    {
-        if (ptr) {
-            ptr->handleRef.DecRefCount();
-        }
-    }
-    T* ptr;
-};
 
-class HandleManager;
 // Finds objects by handle.  src: PC_PDB_2019 (class name)
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -1615,7 +1572,6 @@ namespace ns_ContainerMenu_UpdateItemPickpocketInfo {
 class Actor;
 class BGSAnimationSequencer;
 class BGSLocation;
-class BGSObjectInstance;
 class BGSOutfit;
 class BGSScene;
 class BGSEquipSlot;
@@ -1627,7 +1583,6 @@ class DialogueResponse;
 class NiAVObject;
 class TESActorBase;
 class BGSVoiceType;
-class BSFixedString;
 class TBO_InstanceData;
 class TESWaterForm;
 class BGSSoundDescriptorForm;
@@ -1638,8 +1593,6 @@ class MagicCaster;
 class TrapData;
 class BSFaceGenNiNode;
 class DynamicMemoryManagementPol;
-template <class T, int CharacterCount, class Policy>
-class BSStringT;
 namespace MagicSystem
 {
     enum CastingSource {};
@@ -1651,7 +1604,6 @@ namespace BGSInventoryListEvent
     struct Event;
 }
 enum BIPED_OBJECT {};
-enum BGSEquipIndex {};
 enum RESET_3D_FLAGS {};
 enum IO_TASK_PRIORITY {};
 enum MENU_RENDER_CONTEXT {};
@@ -1895,13 +1847,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (the read-lock policy: its two static members)
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
 // src: PDB 1.10.155 (class template, member, the destructor, the comparison, the dereference and the increment)
 template <class T>
@@ -2517,15 +2462,6 @@ public:
     virtual void Call(const Scaleform::GFx::FunctionHandler::Params&);
 };
 
-// src: PDB 1.10.155 (class, the destructor, member)
-class BSInputEventUser
-{
-public:
-    virtual ~BSInputEventUser();
-
-protected:
-    bool InputEventHandlingEnabled;   // 08
-};
 
 // src: PDB 1.10.155 (class, bases, the destructor, the virtual functions of the primary table in order, member MenuObj; the
 // members after it are one gap)
@@ -2703,11 +2639,8 @@ class InventoryUserUIInterfaceEntry;
 class MenuOpenCloseEvent;
 class TESBoundObject;
 class UIMessage;
-struct InvInterfaceStateChangeEvent;
 struct UIShaderFXInfo;
 
-template <class T>
-class NiRect;
 
 // src: PDB 1.10.155 (class template, member, the constructor; the destructor, the conversion, the dereference, the
 // assignment of a pointer and getPtr are header definitions after the class, where the debug data places them)
@@ -2997,11 +2930,6 @@ public:
 // a .data global with no name in the shared map: the player (pPlayer, src: PDB 1.10.155)
 extern NiPointer<PlayerCharacter> pPlayer_2;
 
-// src: PDB 1.10.155 (class template over the shared allocator and base)
-template <class Elem, class Store>
-class BSTArray : protected Store, public BSTArrayBase
-{
-};
 
 // src: PDB 1.10.155 (class, members; the base is one gap)
 class InventoryUserUIInterface
@@ -3148,15 +3076,6 @@ public:
     virtual void Call(const Params&);
 };
 
-// src: PDB 1.10.155 (class, the destructor, member)
-class BSInputEventUser
-{
-public:
-    virtual ~BSInputEventUser();
-
-protected:
-    bool InputEventHandlingEnabled;   // 08
-};
 
 // src: PDB 1.10.155 (enumeration, enumerators)
 enum UI_MESSAGE_RESULTS
@@ -3371,30 +3290,7 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 };
 
-// A reference-counted object; the low 10 bits of the count are references from handles.  src: PC_PDB_2019 (class
-// name)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long refCount;
-};
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&refCount, -1) - 1) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
-// A record of the game's data.  src: PC_PDB_2019 (class name)
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint8_t pad08[0x18];
-};
 
 // A placed object.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4: BSHandleRefObject at
 // +20)
@@ -3433,7 +3329,6 @@ public:
     T* ptr;
 };
 
-class HandleManager;
 // Finds objects by handle.  src: PC_PDB_2019 (class name)
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -3512,7 +3407,6 @@ public:
 extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 
 // A string the engine shares by pointer.  src: PC_PDB_2019 (class name)
-class BSFixedString;
 // The interface's menu names.  src: PC_PDB_2019 (namespace name)
 namespace InterfaceStrings {
     // src: PC_PDB_2019 (bound name)
@@ -4268,10 +4162,8 @@ bool ContainerMenu::GetCanEquipItem(int aItemIndex, bool aInContainer)
 
 // @f4 0x141265f40
 namespace ns_ContainerMenu_ToggleItemEquipped {
-struct BSFixedString;
 struct TESBoundObject;
 struct PlayerCharacter;
-struct AIProcess;
 struct UIMessageQueue;
 class BGSInventoryInterface;
 
@@ -5125,11 +5017,6 @@ void TESObjectREFR_ForEachInventoryItem_nsContainerMenu_BatteryCollector(Holder*
 
 // @f4 0x141268f20
 namespace ns_nsContainerMenu_ValidFunc_ctor {
-// The save-game writer.  src: f4decomp_symbols.json (BGSSaveGameBuffer::SaveFormID)
-class BGSSaveGameBuffer {
-public:
-    void SaveFormID(const TESForm* apForm, unsigned int auiFlags);
-};
 
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
@@ -5180,10 +5067,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -5196,9 +5079,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];

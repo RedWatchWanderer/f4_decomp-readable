@@ -16,6 +16,12 @@
 #include "shared/PoolOwner.h"
 #include "shared/RefCounted.h"
 #include "shared/Visitor.h"
+#include "BSReadWriteLock.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/Handler.h"
+#include "shared/BSPathingStreamRead.h"
+#include "shared/ScatterEntry.h"
 
 // @f4 0x14251b2f0
 namespace ns_BSPathingLOSGridMap_ctor {
@@ -174,22 +180,11 @@ public:
     virtual ~BSPathingLOSGrid();
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
 
-private:
-    unsigned int lockState[2];
-};
-
-struct BSTScatterTableDefaultKVStorage {};
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy {};
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator {};
 
 template <class Key, class Value, class Storage>
 struct BSTScatterTableEntry {
@@ -448,7 +443,6 @@ struct Request
     uint16_t slot;                      // 0x28: 0xffff when unassigned
 };
 
-struct Handler;
 
 struct HashEntry
 {
@@ -1716,7 +1710,6 @@ public:
     const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
 };
 
-class BSPathingStreamRead;
 class BSPathingStreamWrite;
 
 // One cell of a line-of-sight grid.
@@ -2883,12 +2876,6 @@ void Array::BSTArray_BSPathingLOSGridCell_BSTArrayHeapAllocator_SetAllocSize(uin
 
 // @f4 0x14251f180
 namespace ns_BSTScatterTableKernel_SetAt_BSPathingLOSGrid_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

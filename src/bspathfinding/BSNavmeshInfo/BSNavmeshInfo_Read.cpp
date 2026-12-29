@@ -9,6 +9,7 @@
 #include <new>
 #include <string.h>
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // src: PC_PDB_2019 0x140042ee0 (operator new[])
 inline void* __cdecl operator new[](unsigned __int64 aSize)
@@ -77,7 +78,6 @@ public:
   T* pPtr;
 };
 
-template <class TElement, class TAllocator> class BSTArray;
 
 template <class TElement>
 class BSTArray<TElement, BSScrapArrayAllocator> : public BSScrapArrayAllocator, public BSTArrayBase {

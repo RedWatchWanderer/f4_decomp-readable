@@ -23,6 +23,12 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTSetKeyValuePolicy.h"
 #include "shared/TESChildCell.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
+#include "hknpCollisionTypes.h"
+#include "NiPoint3A.h"
+#include "TESObjectREFR.h"
+#include "shared/ArrayEqualFunctor.h"
 
 // @f4 0x140757450
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -56,11 +62,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -394,11 +395,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -1625,7 +1621,6 @@ void NavMeshObstacleManager::OnLostCollisionObject(const bhkNPCollisionObject* a
 
 // @f4 0x140759170
 namespace ns_NavMeshObstacleManager_ProcessNewReferences {
-class TESObjectREFR;
 
 template <class T>
 class BSTArrayIterator {
@@ -1705,32 +1700,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& other)
-    {
-        if (m_pObject != other.m_pObject) {
-            T* old = m_pObject;
-            m_pObject = other.m_pObject;
-            if (m_pObject)
-                m_pObject->IncRefCount();
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-    bool operator==(const NiPointer& other) const { return m_pObject == other.m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -1792,18 +1761,6 @@ bool RemoveFirstEqualFast(BSTArray<T, Allocator>& array, const U& item)
     return index != 0xffffffff;
 }
 
-struct BSTScatterTableDefaultKVStorage {
-    template <class E>
-    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
-    template <class E>
-    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
-    template <class E, class K, class V>
-    static void Construct(E& entry, const K& key, const V& value)
-    {
-        entry.first = key;
-        entry.second = value;
-    }
-};
 
 template <class K, class V, class Storage>
 struct BSTScatterTableEntry {
@@ -1938,7 +1895,6 @@ public:
     BSTArray<NiPointer<BSNavmeshObstacleData>, BSTArrayHeapAllocator> ObstacleA;
 };
 
-class TESObjectREFR;
 
 class NavMeshObstacleManager {
 public:
@@ -2079,7 +2035,6 @@ void NavMeshObstacleManager::ProcessActivatedObstacles()
 // @f4 0x1407596e0
 namespace ns_NavMeshObstacleManager_ProcessDeactivatedObstacles {
 class bhkNPCollisionObject;
-class TESObjectREFR;
 class BSNavmeshReferenceObstacleArray;
 
 namespace BSCRC32
@@ -2094,51 +2049,6 @@ public:
     bool CheckMoved() const;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer& operator=(const NiPointer& arPointer)
-    {
-        if (m_pObject != arPointer.m_pObject)
-        {
-            T* pOld = m_pObject;
-            NiPointer kTemp(arPointer.m_pObject);
-            m_pObject = kTemp.m_pObject;
-            kTemp.m_pObject = pOld;
-        }
-        return *this;
-    }
-    bool operator==(const NiPointer& arPointer) const { return m_pObject == arPointer.m_pObject; }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -2177,12 +2087,6 @@ public:
     }
 };
 
-// Compares an array entry with the searched value.
-template <class T, class Value>
-struct ArrayEqualFunctor
-{
-    bool operator()(const T& arItem, const Value& arValue) const { return arItem == arValue; }
-};
 
 // Index of the first entry from auiStart on that the functor accepts, or -1.
 template <class T, class Functor, class Allocator, class Value>
@@ -2306,31 +2210,6 @@ namespace ns_NavMeshObstacleManager_ProcessAllObstacles {
 class BSNavmeshObstacleData : public NiRefObject {
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& other)
-    {
-        if (m_pObject != other.m_pObject) {
-            T* old = m_pObject;
-            m_pObject = other.m_pObject;
-            if (m_pObject)
-                m_pObject->IncRefCount();
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T>
 class BSTArray {
@@ -2624,42 +2503,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject)
-    {
-        Assign(other.m_pObject);
-    }
-    void Assign(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        m_pObject = apObject;
-    }
-    ~NiPointer()
-    {
-        T* object = m_pObject;
-        if (object)
-            object->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& other)
-    {
-        if (m_pObject != other.m_pObject) {
-            T* old = m_pObject;
-            m_pObject = other.m_pObject;
-            if (m_pObject)
-                m_pObject->IncRefCount();
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -3034,56 +2877,6 @@ void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 void GenerateCRC(unsigned int& crc, unsigned __int64 value, unsigned int seed);
 }
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject)
-    {
-        Assign(other.m_pObject);
-    }
-    void Assign(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        m_pObject = apObject;
-    }
-    ~NiPointer()
-    {
-        T* object = m_pObject;
-        if (object)
-            object->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& other)
-    {
-        if (m_pObject != other.m_pObject) {
-            T* old = m_pObject;
-            T* object = other.m_pObject;
-            if (object)
-                object->IncRefCount();
-            m_pObject = object;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            T* old = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    bool operator==(const NiPointer& other) const { return m_pObject == other.m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -3425,20 +3218,7 @@ bool RemoveFirstEqualFast(BSTArray<T, Allocator>& array, const U& item)
 
 class hknpBodyIdBaseDiscriminant;
 
-struct hknpBodyId {
-    bool isValid() const { return m_value != 0x7fffffff; }
 
-    unsigned int m_value;
-};
-
-class hknpBody {
-public:
-        bool IsFlag3() const { return bFlag3 != 0; }
-
-    uint64_t unk00[8];
-    unsigned int unk40_0 : 3;
-    unsigned int bFlag3 : 1;
-};
 
 class bhkNPCollisionObject {
 public:
@@ -3508,7 +3288,6 @@ public:
     BSTArray<NiPointer<BSNavmeshObstacleData>, BSTArrayHeapAllocator> ObstacleA;
 };
 
-class NiAVObject;
 
 class TESObjectREFR : public TESForm {
 public:
@@ -4066,56 +3845,6 @@ void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 void GenerateCRC(unsigned int& crc, unsigned __int64 value, unsigned int seed);
 }
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject)
-    {
-        Assign(other.m_pObject);
-    }
-    void Assign(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        m_pObject = apObject;
-    }
-    ~NiPointer()
-    {
-        T* object = m_pObject;
-        if (object)
-            object->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& other)
-    {
-        if (m_pObject != other.m_pObject) {
-            T* old = m_pObject;
-            T* object = other.m_pObject;
-            if (object)
-                object->IncRefCount();
-            m_pObject = object;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            T* old = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    bool operator==(const NiPointer& other) const { return m_pObject == other.m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -4469,11 +4198,6 @@ bool RemoveFirstEqualFast(BSTArray<T, Allocator>& array, const U& item)
 
 class hknpBodyIdBaseDiscriminant;
 
-struct hknpBodyId {
-    bool isValid() const { return m_value != 0x7fffffff; }
-
-    unsigned int m_value;
-};
 
 class hknpBody {
 public:
@@ -4552,7 +4276,6 @@ public:
     BSTArray<NiPointer<BSNavmeshObstacleData>, BSTArrayHeapAllocator> ObstacleA;
 };
 
-class NiAVObject;
 
 class TESObjectREFR : public TESForm {
 public:
@@ -4781,43 +4504,6 @@ void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 void GenerateCRC(unsigned int& crc, unsigned __int64 value, unsigned int seed);
 }
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject)
-    {
-        Assign(other.m_pObject);
-    }
-    void Assign(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        m_pObject = apObject;
-    }
-    ~NiPointer()
-    {
-        T* object = m_pObject;
-        if (object)
-            object->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& other)
-    {
-        if (m_pObject != other.m_pObject) {
-            T* old = m_pObject;
-            m_pObject = other.m_pObject;
-            if (m_pObject)
-                m_pObject->IncRefCount();
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    bool operator==(const NiPointer& other) const { return m_pObject == other.m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -5134,7 +4820,6 @@ public:
     BSTArray<NiPointer<BSNavmeshObstacleData>, BSTArrayHeapAllocator> ObstacleA;
 };
 
-class TESObjectREFR;
 
 class NavMeshObstacleManager {
 public:
@@ -5176,21 +4861,8 @@ void NavMeshObstacleManager::ReallyRemoveObstaclesForReference(unsigned int aiFo
 
 // @f4 0x14075bb10
 namespace ns_NavMeshObstacleManager_AddActivationListener {
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-
-    T* m_pObject;
-};
 
 struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyId : hkHandle<unsigned int, 0x7fffffff, hknpBodyIdBaseDiscriminant>
-{
-};
 
 struct hknpEventType
 {
@@ -5611,13 +5283,6 @@ public:
     NiPoint3 kBoundsMax;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class BSPathing {
 public:
@@ -5667,18 +5332,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
-struct BSTScatterTableDefaultKVStorage {
-    template <class E>
-    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
-    template <class E>
-    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
-    template <class E, class K, class V>
-    static void Construct(E& entry, const K& key, const V& value)
-    {
-        entry.first = key;
-        entry.second = value;
-    }
-};
 
 template <class K, class V, class Storage>
 struct BSTScatterTableEntry {
@@ -5844,15 +5497,9 @@ public:
     T* pPtr;
 };
 
-class NiAVObject;
 class BGSKeyword;
 class TBO_InstanceData;
 
-struct hknpBodyId {
-    bool isValid() const { return m_serialAndIndex != 0x7fffffff; }
-
-    unsigned int m_serialAndIndex;
-};
 
 class hknpBody {
 public:
@@ -6119,61 +5766,6 @@ void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 void GenerateCRC(unsigned int& crc, unsigned __int64 value, unsigned int seed);
 }
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject)
-    {
-        Assign(other.m_pObject);
-    }
-    void Assign(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        m_pObject = apObject;
-    }
-    ~NiPointer()
-    {
-        T* object = m_pObject;
-        if (object)
-            object->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& other)
-    {
-        if (m_pObject != other.m_pObject) {
-            T* old = m_pObject;
-            T* object = other.m_pObject;
-            if (object)
-                object->IncRefCount();
-            m_pObject = object;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            T* old = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    bool operator==(const NiPointer& other) const { return m_pObject == other.m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -6499,25 +6091,6 @@ public:
 
 class BSNavmeshInfo;
 
-class __declspec(align(16)) NiPoint3A {
-public:
-    NiPoint3A operator-(const NiPoint3A& other) const
-    {
-        NiPoint3A result;
-        result.m128 = _mm_sub_ps(m128, other.m128);
-        return result;
-    }
-
-    union {
-        __m128 m128;
-        struct {
-            float x;
-            float y;
-            float z;
-            float w;
-        };
-    };
-};
 
 class BSNavmesh : public NiRefObject {
 public:
@@ -6579,20 +6152,7 @@ bool RemoveFirstEqualFast(BSTArray<T, Allocator>& array, const U& item)
 
 class hknpBodyIdBaseDiscriminant;
 
-struct hknpBodyId {
-    bool isValid() const { return m_value != 0x7fffffff; }
 
-    unsigned int m_value;
-};
-
-class hknpBody {
-public:
-        bool IsFlag3() const { return bFlag3 != 0; }
-
-    uint64_t unk00[8];
-    unsigned int unk40_0 : 3;
-    unsigned int bFlag3 : 1;
-};
 
 class bhkNPCollisionObject {
 public:
@@ -6664,7 +6224,6 @@ public:
     BSTArray<NiPointer<BSNavmeshObstacleData>, BSTArrayHeapAllocator> ObstacleA;
 };
 
-class NiAVObject;
 
 class TESObjectCELL {
 public:
@@ -6960,92 +6519,8 @@ inline long AtomicDecrement(volatile long* v)
     return count;
 }
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void DecRefCount()
-    {
-        if (AtomicDecrement(&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-    volatile long m_uiRefCount;
-};
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& rhs);
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
-class TESForm {
-public:
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual void v29();
-    virtual void v30();
-    virtual void v31();
-    virtual void v32();
-    virtual void v33();
-    virtual void v34();
-    virtual void v35();
-    virtual void v36();
-    virtual void v37();
-    virtual void v38();
-    virtual void v39();
-    virtual void v40();
-    virtual void v41();
-    virtual void v42();
-    virtual void v43();
-    virtual void v44();
-    virtual void v45();
-    virtual void v46();
-    virtual void v47();
-    virtual void v48();
-    virtual void v49();
-    virtual void v50();
-    virtual void v51();
-    virtual void v52();
-    virtual void v53();
-    virtual void v54();
-    virtual void v55();
-    virtual void v56();
-    virtual void v57();
-    virtual const char* GetFormEditorID() const;   // slot 0x1d0/8
-    char pad08[0x14 - 0x8];
-    uint32_t formID;    // 0x14
-    uint32_t GetFormID() const { return formID; }
-};
 
 class Pathing {
 public:

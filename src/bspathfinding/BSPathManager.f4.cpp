@@ -25,6 +25,14 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/IPathBuilder.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/BSPathingSolution.h"
+#include "shared/BSPrecisionTimer.h"
+#include "shared/BSPathingRequest.h"
+#include "BSScrapArray.h"
+#include "NiPointer.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
 
 // @f4 0x1424a4660
 namespace ns_BSActorPathingMessageQueue_Pop {
@@ -67,7 +75,6 @@ public:
     const BSTSmartPointer& operator=(const BSTSmartPointer& a_rhs);
 };
 
-class BSPathingSolution;
 
 struct RefCountedObj {
     virtual ~RefCountedObj();
@@ -201,8 +208,6 @@ public:
     char unknown_00bc[0x5b80 - 0xbc];
 };
 
-// A timer pair the path manager owns (sizes from the PDB layout of BSPathManager).
-struct BSPrecisionTimer { char unknown_0000[0x10]; };
 struct BSPerformanceTimer { char unknown_0000[1]; };
 
 // src: PC_PDB_2019 (BSPathManager)
@@ -421,9 +426,6 @@ typedef BSTSmartPointer<BSPathingSolution> SolutionPtr;
 // The queued failure path calls the out-of-line assignment operator.
 extern const SolutionPtr &BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(SolutionPtr *self, const SolutionPtr &aRhs);
 
-struct BSPrecisionTimer {
-  long long iStartTime, iTargetTime;
-};
 
 struct BSPerformanceTimer {};
 
@@ -876,8 +878,6 @@ void PathingTaskData::Process() {
 namespace ns_PathingTaskData_ProcessPhysicsPathingTask {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-class BSPathingRequest;
-class BSPathingSolution;
 class BSActorPathingMessageQueue;
 class BSPathingNode;
 class PathManagerImpl;
@@ -1153,7 +1153,6 @@ public:
   }
 };
 class BSPathingNode;
-class BSScrapArrayAllocator;
 template <class T> class BSScrapArray;
 class BSPathingRequest {
 public:
@@ -1176,7 +1175,6 @@ struct BSRayCastPath {
 extern bool BSTArray_CopyTo_BSPathManager(void *, void *);
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
-class MemoryManager;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
 extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 template <class T> inline T *allocatePathObject() {
@@ -1292,7 +1290,6 @@ public:
   }
 };
 class BSPathingNode;
-class BSScrapArrayAllocator;
 template <class T> class BSScrapArray;
 class BSPathingRequest {
 public:
@@ -1316,7 +1313,6 @@ extern bool BSTArray_CopyTo_BSNavmeshEdgeLocation(const void *, void *);
 extern bool BSTArray_CopyTo_BSPathManager(void *, void *);
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
-class MemoryManager;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
 extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 template <class T> inline T *allocatePathObject() {
@@ -1734,20 +1730,6 @@ extern uint32_t BSPathManager_QInstance_local_static_guard;
 extern BSPathManager BSPathManager_QInstance_instance;
 void atexit_BSPathManager_QInstance_instance();
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiCamera;
 
@@ -2056,10 +2038,6 @@ void PathManagerImpl::Update(BSJobs::JobList* apPhysicsPathingJobList)
 // @f4 0x1424a75f0
 namespace ns_PathManagerImpl_GetRayCastPath {
 
-template <class T> struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
@@ -2079,9 +2057,7 @@ protected:
     static void UpdateInitState(char* storage, unsigned int* state);
 };
 
-class BSPathingLocation;
 class BSPathingNode;
-class BSPathingRequest;
 template <class T> class BSScrapArray;
 
 enum RAYCASTPATH_RESULT { kRayCastPathFailed = 2 };
@@ -2221,10 +2197,6 @@ RAYCASTPATH_RESULT PathManagerImpl::GetRayCastPath(const BSTSmartPointer<BSPathi
 // @f4 0x1424a7730
 namespace ns_PathManagerImpl_GetRayCastPathToNavmesh {
 
-template <class T> struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
@@ -2245,9 +2217,7 @@ protected:
 };
 
 struct BSNavmeshEdgeLocation;
-class BSPathingLocation;
 class BSPathingNode;
-class BSPathingRequest;
 template <class T> class BSScrapArray;
 
 enum RAYCASTPATH_RESULT { kRayCastPathFailed = 2 };
@@ -2389,10 +2359,6 @@ RAYCASTPATH_RESULT PathManagerImpl::GetRayCastPathToNavmesh(const BSTSmartPointe
 // @f4 0x1424a7880
 namespace ns_PathManagerImpl_QueueHavokPathRequest {
 
-template <class T> struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
@@ -2412,7 +2378,6 @@ protected:
     static void UpdateInitState(char* storage, unsigned int* state);
 };
 
-class BSPathingRequest;
 
 class PathingTaskData {
 public:
@@ -3071,7 +3036,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class BSPathingRequest;
 
 class PathingTaskData
 {
@@ -3118,10 +3082,6 @@ void PathManagerImpl::SetRequestPathBuilder(const BSTSmartPointer<BSPathingReque
 // @f4 0x1424a8170
 namespace ns_PathManagerImpl_GetRequestPathBuilder {
 
-template <class T> struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
@@ -3141,8 +3101,6 @@ protected:
     static void UpdateInitState(char* storage, unsigned int* state);
 };
 
-class IPathBuilder;
-class BSPathingRequest;
 
 class PathingTaskData {
 public:
@@ -3274,7 +3232,6 @@ IPathBuilder* PathManagerImpl::GetRequestPathBuilder(const BSTSmartPointer<BSPat
 
 // @f4 0x1424a8280
 namespace ns_PathManagerImpl_ProcessTaskletMessages {
-class BSPathingRequest;
 
 // The reference-count policy of an intrusive smart pointer: the count lives in the object's first word.
 // src: reasoned
@@ -3312,12 +3269,6 @@ public:
     unsigned int msgType;                                                           // 0x08
 };
 
-// src: reasoned
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase() throw();            // 0x141b13830
-    void* pScrapHeap;                                  // 0x00
-};
 
 // src: reasoned
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase
@@ -3442,13 +3393,6 @@ public:
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* apLock);   // BSReadWriteLock::LockForWrite
 void BSReadWriteLock_UnlockWrite(BSReadWriteLock* apLock);   // BSReadWriteLock::UnlockWrite
 
-// src: reasoned
-template <class T>
-struct BSAutoLockWriteLockPolicy
-{
-    static void Lock(T& aLock) { BSReadWriteLock_LockForWrite(&aLock); }
-    static void Unlock(T& aLock) { BSReadWriteLock_UnlockWrite(&aLock); }
-};
 
 // src: PC_PDB_2019 callee name
 namespace BSCRC32 {
@@ -3792,10 +3736,6 @@ protected:
     static void UpdateInitState(char* pBuffer, unsigned int* pFence);
 };
 
-struct BSIntrusiveRefCounted
-{
-    long uiRefCount;
-};
 
 struct BSTSmartPointerIntrusiveRefCount
 {

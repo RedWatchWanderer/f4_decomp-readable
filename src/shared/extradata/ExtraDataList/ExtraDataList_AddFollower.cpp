@@ -9,6 +9,7 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include <new>
+#include "shared/BSAutoLockWriteLockPolicy.h"
 
 // Private stand-ins until include/ has the types.
 
@@ -69,13 +70,6 @@ enum EXTRA_DATA_TYPE
 };
 
 
-// src: PDB 1.10.155 (Lock and Unlock with their parameter): the write-lock policy of the shared header's BSAutoLock
-template <class T>
-struct BSAutoLockWriteLockPolicy
-{
-    static void Lock(T& aLock) { aLock.LockForWrite(); }
-    static void Unlock(T& aLock) { aLock.UnlockWrite(); }
-};
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: QAllocSize, operator[], Add, AddUninitialized and
 // ConstructItems with their parameters); the inline members with their bodies as the template defines them

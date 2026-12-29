@@ -12,6 +12,12 @@
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
 #include "shared/ReferenceEffectController.h"
+#include "Actor.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "ActorState.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x140c8a960
 namespace ns_ValueModifierEffect_Instantiate {
@@ -41,7 +47,6 @@ struct MemoryContextGuard
     uint32_t uiOld;
 };
 
-class Actor;
 class MagicItem;
 class ActorValueInfo;
 
@@ -136,26 +141,11 @@ public:
     uint32_t uiRefCount;
 };
 
-// Event sink interface.  src: RTTI
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 // A BSTArray of event sinks on the heap allocator.
 struct Unknown_SinkArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
-// An event source.  src: PC_PDB_2019 (BSTEventSource layout)
-template <class T>
-struct BSTEventSource {
-    BSSpinLock lock;
-    Unknown_SinkArray sinks;
-    Unknown_SinkArray pendingRegisters;
-    Unknown_SinkArray pendingUnregisters;
-    int8_t notifying;
-};
 
 // A NiPoint3 aligned to 16 bytes.  src: PC_PDB_2019 NiPoint3A
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
@@ -241,32 +231,6 @@ public:
     virtual ~IMovementState();
 };
 
-// The state flags of an actor.  src: PC_PDB_2019 ActorState
-class ActorState : public IMovementState {
-public:
-    unsigned int nMoveMode : 14;
-    unsigned int nFlyState : 3;
-    unsigned int nLifeState : 4;
-    unsigned int nKnockState : 4;
-    unsigned int nMeleeAttackState : 3;
-    unsigned int bTalkingToPlayer : 1;
-    unsigned int bForceRun : 1;
-    unsigned int bForceSneak : 1;
-    unsigned int bHeadTracking : 1;
-    unsigned int bReanimating : 1;
-    unsigned int nWeaponState : 3;
-    unsigned int bWantBlocking : 1;
-    unsigned int bFlightBlocked : 1;
-    unsigned int nRecoil : 2;
-    unsigned int bAllowFlying : 1;
-    unsigned int bStaggered : 1;
-    unsigned int bInWrongProcessLevel : 1;
-    unsigned int nStance : 3;
-    unsigned int nGunState : 4;
-    unsigned int nInteractingState : 2;
-    unsigned int bHeadTrackRotation : 1;
-    unsigned int bInSyncAnim : 1;
-};
 
 // src: RTTI (Actor), PC_PDB_2019 (bases)
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState {
@@ -336,10 +300,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -352,9 +312,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];

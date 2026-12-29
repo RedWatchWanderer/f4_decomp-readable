@@ -5,6 +5,7 @@
 #include "BSScrapArray.h"
 #include "PowerUtils_GridConnection.h"
 #include "ActorValue.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 template <class T> class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
 public:
@@ -108,11 +109,6 @@ static __forceinline PowerGrid *FindGrid(const Workshop::ExtraData &extra, TESOb
   }
   return result;
 }
-class BSTObjectArenaScrapAllocBase {
-public:
-  BSTObjectArenaScrapAllocBase();
-  void *pArena;
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 extern void *BSTObjectArenaScrapAlloc_Allocate(BSTObjectArenaScrapAlloc const *self, unsigned int auiSize);
 struct RefSet;

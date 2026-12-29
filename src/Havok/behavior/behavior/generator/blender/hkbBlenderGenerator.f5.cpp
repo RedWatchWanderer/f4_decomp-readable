@@ -1,6 +1,9 @@
 // Functions of Havok/behavior/behavior/generator/blender/hkbBlenderGenerator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkbGeneratorOutput.h"
+#include "shared/hkbVariableBindingSet.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
 
 // @f4 0x1418cbf70
 namespace ns_hkbBlenderGenerator_updateSync {
@@ -19,7 +22,6 @@ class hkbContext;
 class hkbDockingDriver;
 class hkbEventQueue;
 class hkbFootIkDriver;
-class hkbGeneratorOutput;
 class hkbGeneratorOutputListener;
 class hkbHandIkDriver;
 class hkbNodeInfo;
@@ -27,7 +29,6 @@ class hkbPhysicsInterface;
 class hkbRagdollDriver;
 class hkbRagdollInterface;
 class hkbSharedEventQueue;
-class hkbVariableBindingSet;
 struct hkbNodeInternalStateInfo;
 struct hkbSyncVariableSetup;
 class hkbAttachmentManager;
@@ -64,14 +65,6 @@ class hkLocalArray : public hkArray<T>
         int m_initialCapacity;
 };
 
-class hkbGeneratorPartitionInfo
-{
-public:
-	unsigned int m_boneMask[8];
-	unsigned int m_partitionMask[1];
-	short m_numBones;
-	short m_numMaxPartitions;
-};
 
 class hkbGeneratorSyncInfo
 {

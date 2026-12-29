@@ -20,6 +20,9 @@
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableCounts.h"
 #include "shared/ScatterTableEntry.h"
+#include "BaseFormComponent.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "MemoryManager.h"
 
 // @f4 0x140055000
 namespace ns_BGSSoundTagComponent_ctor {
@@ -36,12 +39,6 @@ BGSSoundTagComponent::BGSSoundTagComponent()
 
 // @f4 0x140055020
 namespace ns_BGSSoundTagComponent_dtor {
-class BaseFormComponent
-{
-public:
-    BaseFormComponent() {}
-    virtual void unknown000();
-};
 
 class BGSSoundTagComponent
 {
@@ -276,10 +273,6 @@ struct SoundTagSetEntry
     SoundTagSetEntry* next;             // 10
 };
 
-// src: PC_PDB_2019 (BSTScatterTableKernel::NoOpPreviousValueFunctor)
-struct NoOpPreviousValueFunctor
-{
-};
 
 // src: PC_PDB_2019 (the BSTScatterTableKernel of the component's tag-set map; layout from the code)
 struct SoundTagSetTable
@@ -312,12 +305,6 @@ struct SoundTagSetTable
 extern SoundTagSetTable ComponentMap_at_8;  // the component -> tag set map
 extern BSSpinLock ComponentMapLock;        // its lock
 
-// src: PC_PDB_2019
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 // src: PC_PDB_2019
 class BGSSoundTagComponent : public BaseFormComponent
@@ -553,17 +540,6 @@ void BGSSoundTagComponent_CopyComponent()
 
 // @f4 0x1400557c0
 namespace ns_BGSSoundTagComponent_CopyComponent_TESForm {
-class TESForm;
-class BaseFormComponent {
-public:
-  virtual ~BaseFormComponent();
-  virtual unsigned GetFormComponentType() const;
-  virtual void InitializeDataComponent();
-  virtual void ClearDataComponent();
-  virtual void InitComponent(TESForm *);
-  virtual void CopyComponent(BaseFormComponent *);
-  virtual void CopyComponent(BaseFormComponent *, TESForm *);
-};
 class BGSSoundTagComponent : public BaseFormComponent {
 public:
   virtual void CopyComponent(BaseFormComponent *apCopyFC, TESForm *apOwner);
@@ -693,12 +669,6 @@ uint32_t BSCRC32_CRC_BGSSoundTagComponent_BSIntToType(uint64_t* source, uint32_t
 
 // @f4 0x140055a30
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSSoundTagComponent {
-struct ScatterTableEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterTableEntry* next;
-};
 
 struct ScatterTable
 {
@@ -983,12 +953,6 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSSoundTagComponent_BGSSoundT
 
 // @f4 0x140056090
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSSoundTagComponent {
-struct HashEntry
-{
-    uint64_t key;
-    uint64_t value;
-    HashEntry* chain;
-};
 
 struct HashMap
 {
@@ -1437,7 +1401,6 @@ void* BSTScatterTableEntry_QValue_BGSSoundTagComponent(ValueCell* self)
 
 // @f4 0x140056870
 namespace ns_BSTScatterTableBase_Rehash_BGSSoundTagComponent {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
 

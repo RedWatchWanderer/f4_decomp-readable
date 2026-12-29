@@ -4,6 +4,7 @@
 #include <new>
 #include "TESForm.h"
 #include "shared/TESChildCell.h"
+#include "BSFixedString.h"
 
 // @f4 0x1402f7940
 namespace ns_BGSNavmeshableObject_LoadEmbeddedNavmesh {
@@ -101,7 +102,6 @@ public:
     T* object;
 };
 
-class BSFixedString;
 class TESFile;
 
 // Reads pathing data from a stream.  src: PC_PDB_2019 (vtable)

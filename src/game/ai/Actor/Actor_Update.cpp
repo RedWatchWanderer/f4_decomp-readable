@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
+#include "shared/BSAudioManager.h"
 // src: PC_PDB_2019 0x140e2a2a0. The shared layout lacks the by-value handle copy constructor.
 template<class T> class BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > : public BSUntypedPointerHandle<21, 5>
 {
@@ -65,7 +66,6 @@ namespace PerkValueEvents {
     struct PerkEntryUpdatedEvent;
     struct PerkValueChangedEvent;
 }
-template<class T0, class T1> class BSPointerHandle;
 template<class T0> class BSTEventSink;
 template<class T0> class BSTEventSource;
 template<class T0, int V1> class BSTSmallArray;
@@ -158,7 +158,6 @@ class ActorValueInfo;
 class BGSAction;
 class BGSInventoryList;
 class BGSScene;
-class BSAudioManager;
 class NiNode;
 class SpellItem;
 class TESActionData;
@@ -412,10 +411,6 @@ class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor
 {
 };
 
-// src: PC_PDB_2019 (BSAudioManager)
-class BSAudioManager
-{
-};
 
 // src: PC_PDB_2019 (ExtraDataList)
 class ExtraDataList

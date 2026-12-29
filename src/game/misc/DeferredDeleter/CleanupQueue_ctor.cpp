@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "NiPointer.h"
 
 // CleanupQueue<TempEffectQueuePolicy, DoNothingCleanupPolicy, TempEffectProcessPolicy,
 // DoNothingPostCleanupPolicy>::CleanupQueue() -- Game/Misc/DeferredDeleter.cpp
@@ -6,12 +7,6 @@
 class BSTempEffect;
 class IDDQueueCollection;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 extern void* BSTSingletonSDMBase_pinstanceS_TempEffectQueuePolicy;                       // BSTSingletonSDM<CleanupQueue<TempEffect...>>::pinstanceS
 extern IDDQueueCollection* BSTSingletonExplicit_IDDQueueCollection_QinstancePtr_pInstanceS;         // IDDQueueCollection::pInstanceS

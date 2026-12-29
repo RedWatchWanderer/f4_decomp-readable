@@ -1,13 +1,16 @@
 // Functions of game/misc/TESTrackedEvents in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "shared/HandleManager.h"
+#include "BSFixedString.h"
+#include "BSHandleRefObject.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
 
 // @f4 0x140d68b30
 namespace ns_ChestLootedToMiscStatHandler_ProcessEvent {
-class HandleManager;
 class BGSKeyword;
 class TBO_InstanceData;
-class BSFixedString;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -25,24 +28,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members)
@@ -181,17 +166,7 @@ namespace ChestLooted
     };
 }
 
-template <class Event>
-class BSTEventSource;
 
-// src: PC_PDB_2019 (BSTEventSink<ChestLooted::Event>)
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(const Event& arEvent, BSTEventSource<Event>* apSource) = 0;
-};
 
 // src: reasoned name (the keyword a container needs for its looting to count)
 extern BGSKeyword* LootableChestKeyword_DO_pForm;

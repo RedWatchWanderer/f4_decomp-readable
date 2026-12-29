@@ -9,6 +9,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "shared/hkDiagonalizedMassProperties.h"
 
 // @f4 0x14151e670
 namespace ns_hknpTriangleShape_createEmptyTriangleShape {
@@ -16,11 +17,6 @@ namespace ns_hknpTriangleShape_createEmptyTriangleShape {
 
 extern "C" DWORD hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-};
 
 typedef struct {
     char pad[0x58];
@@ -60,11 +56,6 @@ hknpTriangleShape* hknpTriangleShape::createEmptyTriangleShape(float radius) {
 
 // @f4 0x14151e6e0
 namespace ns_hknpTriangleShape_ctor_hkFinishLoadedObjectFlag {
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_finishing;
-};
 
 class hknpShape
 {
@@ -206,7 +197,6 @@ int Obj::hknpTriangleShape_calcSize()
 
 // @f4 0x14151e9c0
 namespace ns_hknpTriangleShape_buildMassProperties {
-struct hkDiagonalizedMassProperties { float m_volume,m_mass; unsigned __int64 m_padding; hkVector4f m_centerOfMass,m_inertiaTensor; hkQuaternionf m_majorAxisSpace; };
 class hknpShape:public hkReferencedObject {
 public:
  struct MassConfig { unsigned int m_quality; float m_inertiaFactor,m_massOrNegativeDensity; };
@@ -392,7 +382,6 @@ hkResult::hkResult()
 
 // @f4 0x14151eb80
 namespace ns_hknpTriangleShape_ctor_float {
-class hkVector4f;
 
 template <typename T>
 class hkRelArray

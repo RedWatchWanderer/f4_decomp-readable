@@ -8,6 +8,11 @@
 #include <new>
 #include "shared/BSTFactoryManager.h"
 #include "shared/BSTScatterTable.h"
+#include "shared/IMovementTweenerAgent.h"
+#include "TESObjectREFR.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/HandleManager.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x140f3eee0
 namespace ns_MovementTweenerAgentNodeFollower_ctor {
@@ -25,9 +30,6 @@ private:
 struct MovementHandlerOutputDataSmallDelta;
 struct MovementTweenerAgentOutputData;
 
-struct IMovementTweenerAgent {
-    virtual void Update(const MovementHandlerOutputDataSmallDelta&, MovementTweenerAgentOutputData&) = 0;
-};
 
 class MovementTweenerAgent : public MovementAgent, public IMovementTweenerAgent {
 public:
@@ -80,7 +82,6 @@ private:
     T* pointer;
 };
 
-class TESObjectREFR;
 
 class MovementTweenerAgentNodeFollower : public MovementTweenerAgent, public ITweenerNodeFollowerSetup {
 public:
@@ -120,12 +121,6 @@ template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
 
 
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
 class NiRefObject
 {
@@ -244,7 +239,6 @@ public:
 
 class Actor : public TESObjectREFR {};
 
-class HandleManager;
 struct HandleEntry
 {
     uint32_t uiBits;             // +0x00 age bits and the in-use bit, as in a handle
@@ -426,9 +420,6 @@ public:
     static void RegisterSaveType(uint8_t saveType, const BSFixedString& name);
 };
 
-struct NoOpPreviousValueFunctor {
-    uint8_t dummy;
-};
 
 extern "C" {
 extern uint32_t S2_MovementTweenerAgentNodeFollower;

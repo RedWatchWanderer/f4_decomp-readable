@@ -6,6 +6,8 @@
 #include <intrin.h>
 #include <Windows.h>
 #include "BSSpinLock.h"
+#include "TESObjectREFR.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140109010
 namespace ns_BSResource_Streamer_AcquireEntry_BSShaderData {
@@ -145,17 +147,6 @@ uint32_t BSTArray_TESObjectREFR_BSTArrayHeapAllocator_Add(PointerArray* array, v
 
 // @f4 0x1401091f0
 namespace ns_BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_Add {
-class TESObjectREFR
-{
-public:
-    void IncRefCount()
-    {
-        _InterlockedIncrement(&m_refCount);
-    }
-
-    unsigned char m_pad_0000[0x28];         // +0x00
-    long m_refCount;                        // +0x28
-};
 
 template <class T>
 class NiPointer
@@ -164,14 +155,6 @@ public:
     T* m_pObject;                           // +0x00
 };
 
-class BSScrapArrayAllocator
-{
-public:
-    unsigned __int64 m_owner;               // +0x00
-    void* data;                             // +0x08
-    unsigned int capacity;                  // +0x10
-    unsigned int m_pad_0014;                // +0x14
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -597,20 +580,6 @@ public:
     uint8_t unknown008[0x18];
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    long refCount;
-};
 
 class Reference : public FormPart, public BSHandleRefObject
 {

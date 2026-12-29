@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <math.h>
 #include "NiPoint3.h"
+#include "NiTransform.h"
 
 // @f4 0x1427d0ba0
 namespace ns_BSFadeNode_OnVisible_NiCullingProcess {
@@ -71,11 +72,6 @@ class NiAVObject;
 struct SceneMethods {
   void *objectMethods[57];
   void (*OnVisible)(NiAVObject *, NiCullingProcess &);
-};
-struct NiTransform {
-  NiMatrix3 m_Rotate;
-  NiPoint3 m_Translate;
-  float m_fScale;
 };
 struct SceneBase { virtual ~SceneBase(); };
 class NiAVObject : public SceneBase {

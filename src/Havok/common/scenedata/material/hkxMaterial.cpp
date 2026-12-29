@@ -12,46 +12,9 @@ namespace ns_hkxMaterial_addProperty {
 class hkMemoryAllocator { public: virtual void Slot0(); };
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator singleton
 
-struct hkResult {
-    hkResult(int e = 0) : m_enum(e) {}
-    int m_enum;
-};
 
-struct hkArrayUtil
-{
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* arr, int numElem, int elemSize);
-};
 
-class hkBool
-{
-public:
-    operator bool() const { return m_bool != 0; }
-    char m_bool;
-};
 
-template <class T>
-struct hkArray
-{
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
-    hkResult reserve(int n)
-    {
-        if (getCapacity() < n) {
-            int c = getCapacity() * 2;
-            return hkArrayUtil::_reserve(hkContainerHeapAllocator_s_alloc, this, n < c ? c : n, sizeof(T));
-        }
-        return hkResult(0);
-    }
-    T* expandBy(int n)
-    {
-        int s = m_size;
-        reserve(n + s);
-        m_size += n;
-        return m_data + s;
-    }
-};
 
 class hkxMaterial
 {
@@ -121,13 +84,6 @@ unsigned int hkxMaterial::getProperty(int propertyName) const
 namespace ns_hkxMaterial_hasProperty {
 // src: PC_PDB_2019 0x141ab6060
 
-class hkBool
-{
-public:
-    hkBool(bool value) : m_bool(value ? 1 : 0) {}
-
-    char m_bool;
-};
 
 class hkxMaterial
 {
@@ -297,7 +253,6 @@ namespace ns_hkArray_hkxMaterial_Property_hkContainerHeapAllocator_expandBy {
 // src: placeholder name hkArray_hkxMaterial_Property_hkContainerHeapAllocator_expandBy (the real member is an hkArray method; shape and callee from local disassembly)
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct hkResult { int res; hkResult(int r) : res(r) {} };
 struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator &allocator, void *array, int numElem, int sizeElem); };
 struct hkElemStub { char bytes[8]; };
 struct hkArrayStub {

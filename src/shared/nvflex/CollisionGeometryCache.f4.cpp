@@ -12,6 +12,8 @@
 #include "hkAabb16.h"
 #include "BSTArray_inst.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x140255670
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -22,14 +24,12 @@ namespace ns_NVFlex_CollisionGeometryCache_Add {
 
 // src: PC_PDB_2019 0x141736ea0
 struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant> {};
 static_assert(sizeof(hknpBodyId) == 4, "body handle");
 
 namespace BSCRC32 {
     void GenerateCRC(unsigned int&, unsigned int, unsigned int);
 }
 
-struct BSTScatterTableDefaultKVStorage {};
 template<class Key> struct BSTScatterTableDefaultHashPolicy {
     static unsigned int Hash(const Key& key) {
         unsigned int hash;
@@ -543,11 +543,7 @@ template <class T> struct hkLocalArray : hkArray<T> {
 
 extern const char *NVFlex_shapeString(hknpShapeType::Enum);
 extern float fHk2BSScaleSC_CollisionGeometryCache;
-class NiPoint3;
-class NiPoint4;
 union FlexCollisionGeometry;
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 namespace NVFlex {
 namespace timer {
@@ -755,19 +751,13 @@ namespace ns_NVFlex_CollisionGeometryCache_GetCollisionGeometries {
 
 // src: PC_PDB_2019 0x141736ea0
 struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant> {};
 static_assert(sizeof(hknpBodyId) == 4, "body handle");
 
-class hknpShape;
 
-// src: PC_PDB_2019 0x1414dc300
-struct hknpCollisionFlags : public hkFlags<void, int> {};
 // src: PC_PDB_2019 0x14175a0d0
 struct hknpMotionIdBaseDiscriminant;
-struct hknpMotionId : public hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant> {};
 // src: PC_PDB_2019 0x1414b15c0
 struct hknpMaterialIdBaseDiscriminant;
-struct hknpMaterialId : public hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant> {};
 
 // src: PC_PDB_2019 0x1414b8e70
 class hknpBody {
@@ -798,11 +788,6 @@ public:
 static_assert(offsetof(hknpBody, m_flags) == 0x40, "collision flags");
 static_assert(offsetof(hknpBody, m_shape) == 0x48, "shape pointer");
 
-class hknpThreadSafetyCheck {
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 class hknpBSWorld {
 public:
@@ -859,7 +844,6 @@ namespace BSCRC32 {
     void GenerateCRC(unsigned int&, unsigned int, unsigned int);
 }
 
-struct BSTScatterTableDefaultKVStorage {};
 template<class Key> struct BSTScatterTableDefaultHashPolicy {
     static unsigned int Hash(const Key& key) {
         unsigned int hash;
@@ -942,8 +926,6 @@ private:
 };
 
 union FlexCollisionGeometry;
-struct NiPoint3;
-struct NiPoint4;
 
 namespace NVFlex {
 struct Quaternion;
@@ -1116,17 +1098,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiData, unsigned int auiSeed);
 }
 
-// src: PC_PDB_2019
-class hknpShape : public hkReferencedObject
-{
-public:
-    unsigned short m_flags;          // 10
-    unsigned char m_numShapeKeyBits; // 12
-    unsigned char m_dispatchType;    // 13
-    float m_convexRadius;            // 14
-    unsigned __int64 m_userData;     // 18
-    void* m_properties;              // 20
-};
 
 template <class TKey>
 struct BSTScatterTableDefaultHashPolicy

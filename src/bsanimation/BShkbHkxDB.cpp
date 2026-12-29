@@ -32,6 +32,10 @@
 #include "shared/QueuedFile.h"
 #include "shared/SlotBlock.h"
 #include "shared/ThreadData.h"
+#include "MemoryManager.h"
+#include "NiPointer.h"
+#include "BSTSingletonImplicit.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1414a5c00
 namespace ns_BShkbGlobalTransitionData_dtor {
@@ -400,12 +404,7 @@ void* BShkbHkxDB_ProjectDBData_QProjectData(void* value)
 namespace ns_BShkbHkxDB_ProjectDBData_BeginPopulateHandles {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
-class BSAnimationDBData;
 
 namespace BSResource
 {
@@ -1797,10 +1796,6 @@ ResourceEntry *Cache::Acquire<void(const ResourceEntry &)>(
 // @f4 0x1414a8100
 namespace ns_BSResource_REntryCache_Acquire_lambda_4bc9d576 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-class MemoryManager {
-public:
-  void *Allocate(size_t, unsigned, bool);
-};
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager *, int *);
@@ -1914,12 +1909,6 @@ public:
   template <class F> ResourceEntry *Acquire(const ID &, const F &);
 };
 } // namespace BSResource
-class BSAnimationDBData;
-template <class T> class NiPointer {
-public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
-};
 namespace BSModelDB {
 struct DBTraits;
 }
@@ -4266,7 +4255,6 @@ BSResource::RHandleType<HkxEntry, BSResource::EntryDB<BShkbHkxDB::DBTraits> >::o
 
 // @f4 0x1414aaab0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_ProjectDBData {
-class BSAnimationDBData;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -4665,7 +4653,6 @@ void* BSResource_EntryDB_BShkbHkxDB_DBTraits_scalar_deleting_dtor(void* apArg1, 
 
 // @f4 0x1414aae90
 namespace ns_IBSTCreator_BSAnimationDBData_scalar_deleting_dtor {
-class BSAnimationDBData;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5000,10 +4987,8 @@ BSResource::ErrorCode BSResource::EntryDBBase<BSResource::EntryDBTraits<BShkbHkx
 // @f4 0x1414ac1b0
 namespace ns_BSTCreateFactoryManager_BSFixedString_BSAnimationDBData_32_Destroy {
 // src: RTTI (class key)
-class BSAnimationDBData;
 
 // class key unknown (no RTTI)
-class BSFixedString;
 
 // Makes and destroys objects of type T.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -5017,8 +5002,6 @@ public:
 };
 
 // src: modding community (Buffout 4 PDB)
-template <class T>
-class BSTSingletonImplicit;
 
 // The creators registered for each key.  src: modding community (Buffout 4 PDB)
 template <class Key, class Factory, uint32_t Size, template <class> class Singleton>

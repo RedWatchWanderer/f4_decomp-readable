@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkDataObject_Handle.h"
 
 // Havok serialization types not yet in the shared headers.
 class hkClass
@@ -29,11 +30,6 @@ public:
     virtual void finishLoadedObject(void* object, const char* className) const;
 };
 
-struct hkDataObject_Handle
-{
-    __int64 m_p0;
-    __int64 m_p1;
-};
 
 struct LiveObjectInfo
 {

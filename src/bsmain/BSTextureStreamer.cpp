@@ -36,6 +36,15 @@
 #include "shared/Member20_Object.h"
 #include "shared/Position.h"
 #include "shared/ResourceId.h"
+#include "BSTArray_inst.h"
+#include "shared/SmartPtr.h"
+#include "NiPointer.h"
+#include "shared/BSIntToType.h"
+#include "NiAVObject.h"
+#include "BSTSingletonSDM.h"
+#include "BSTEventSource.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/BSTArrayConstIterator.h"
 
 // @f4 0x141caeb30
 namespace ns_BSTextureStreamer_ChunkDesc_ctor {
@@ -2137,13 +2146,6 @@ void BSTObjectArena_Allocate_BSTextureStreamer(void* object, const unsigned char
 
 // @f4 0x141cb06d0
 namespace ns_BSBTreeFile_PGFSEDL_ClearEach_BSTextureStreamer {
-// src: PC_PDB_2019 0x141cb06d0
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    void* pData;
-};
 
 namespace BSGraphics { struct TextureHeader; }
 namespace BSResource { struct ID { unsigned int iFile; unsigned int iExt; unsigned int iDir; }; }
@@ -2535,19 +2537,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 namespace BSResource {
 // The id of a resource file.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (12 bytes)
@@ -4691,10 +4680,6 @@ extern "C" void BSTLocklessQueue_ObjQueueBase_dtor_TextureRequest(void* self)
 
 // @f4 0x141cb3520
 namespace ns_BSTextureIndex_Index_Reader_dtor {
-struct BSFixedString
-{
-    ~BSFixedString();
-};
 
 void BSReadWriteLock_UnlockRead(void* object);
 
@@ -4808,10 +4793,6 @@ void BSTextureStreamer_TextureModifyBatchNoLimit_dtor(Object* apThis)
 
 // @f4 0x141cb36f0
 namespace ns_BSTextureIndex_Index_Writer_dtor {
-struct BSFixedString
-{
-    ~BSFixedString();
-};
 
 void BSReadWriteLock_UnlockWrite(void* object);
 
@@ -5518,7 +5499,6 @@ void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_TextureRequest(void* i
 // @f4 0x141cb4060
 namespace ns_BSTextureIndex_Index_AddDataFile {
 struct Stream { void* vtable; };
-struct SmartPtr { Stream* pPtr; };
 struct FileID
 {
 	unsigned int unk00;
@@ -5578,17 +5558,6 @@ namespace ns_BSTextureStreamer_TextureModifyBatchNoLimit_AllocRequest {
 class NiTexture : public NiRefObject {
 };
 
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer() {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    T* m_pObject;
-};
 
 struct BSTObjectArenaHeapAlloc {
     void* Allocate(unsigned int size) const;
@@ -6822,8 +6791,6 @@ void BSBTreeFile_BPTree_CursorBalancedInsert_BSTextureStreamer(uint64_t object, 
 namespace ns_BSBTreeFile_BPTree_CursorGetAt_BSTextureStreamer {
 // src: PC_PDB_2019 0x141cb5480
 
-template <uint32_t N>
-struct BSIntToType {};
 
 namespace BSResource {
 
@@ -7026,11 +6993,6 @@ struct TextureHeader {
 };
 }
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BSTextureStreamer {
 class Pager : public BSBTreeFile::MemoryPager {};
@@ -7486,10 +7448,6 @@ namespace ns_BSBTreeFile_BPTree_CursorInsertAt_BSTextureStreamer {
 // Source: disassembly of 0x141cb5690 + PC_PDB_2019 class layouts (BPTree, Cursor, PagePtr, PGFSEDL LeafNode,
 // NativeDesc, TextureDescHeader, TextureHeader, ChunkDesc, BSResource::ID/FileID, MemoryPager) and parameter names.
 
-// PC_PDB_2019 BSIntToType<1> (empty tag type)
-template <int N>
-struct BSIntToType {
-};
 
 // Layouts below: PC_PDB_2019 (bsresourceid.h, bstexturestreamertypes.h, bstbtreefile.h, bstexturestreamer.cpp)
 namespace BSResource {
@@ -7924,13 +7882,6 @@ namespace BSStringPool {
 class Entry;
 }
 
-// BSFixedString.h layout; private copy only to declare the destructor the header does not declare yet
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;   // 0x00
-};
 
 namespace BSResource {
 struct FileID {
@@ -8613,10 +8564,6 @@ struct MemoryContextScope {
   ~MemoryContextScope() throw() { etMemContextS = previous; }
 };
 
-class BSEventFlag {
-public:
-  void *hEvent;
-};
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock *lock) throw();
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock *lock) throw();
@@ -9041,11 +8988,6 @@ struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefCount>
 class BSTSmartPointer;
 
-// src: modding community (BSTArray over the shared allocator and base)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 namespace BSTextureStreamer
 {
@@ -9131,15 +9073,6 @@ namespace ns_BSTextureStreamer_Manager_GetDesc {
 // layouts of the stand-in types; untouched ranges are gaps named by their offset)
 
 class NiTexture;
-class BSFixedString
-{
-public:
-    BSFixedString() throw();
-    ~BSFixedString() throw();
-
-    void* pData;  // 00
-};
-class NiAVObject;
 class NiNode;
 class NiDefaultAVObjectPalette;
 
@@ -9343,24 +9276,7 @@ namespace BSTextureStreamer
     class Manager;
 }
 
-// src: PDB 1.10.155 (the class template, from its instance with the Manager argument (the parameter names are
-// ours); the size, 0x1)
-template <class T0, class T1>
-struct BSTSDMTraits
-{
-    unsigned char unknown000[0x1];
-};
 
-template <class T0>
-struct BSTSingletonSDMOpStaticBuffer
-{
-    BSTSingletonSDMOpStaticBuffer(const BSTSingletonSDMOpStaticBuffer<T0>&);
-    BSTSingletonSDMOpStaticBuffer();
-    ~BSTSingletonSDMOpStaticBuffer();
-    const BSTSingletonSDMOpStaticBuffer<T0>& operator=(const BSTSingletonSDMOpStaticBuffer<T0>&);
-
-    unsigned char unknown000[0x1];
-};
 
 template <class T0>
 struct BSTSingletonSDMBase : public T0, private BSTSingletonSDMOpStaticBuffer<BSTextureStreamer::Manager>
@@ -9373,74 +9289,11 @@ struct BSTSingletonSDMBase : public T0, private BSTSingletonSDMOpStaticBuffer<BS
     unsigned char unknown000[0x1];
 };
 
-template <class T0, template <class> class T1>
-struct BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T0, T1<T0> > >
-{
-    BSTSingletonSDM();
-    BSTSingletonSDM(const BSTSingletonSDM<T0, T1>&);
-    ~BSTSingletonSDM();
 
-    unsigned char unknown000[0x1];
-};
 
-// src: PDB 1.10.155 (the constructor, the destructor and the member; the size, 0x8)
-class BSEventFlag
-{
-public:
-    BSEventFlag(bool abManual, bool abInitialState, const char* apName);
-    ~BSEventFlag();
 
-    void* hEvent;  // 00
-};
 
-template <class T> class BSTEventSource;
 
-// src: PDB 1.10.155 (the read-lock policy: its two static members)
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
-
-// src: PDB 1.10.155 (the class template, the constructor, the destructor, the comparison, the dereference and the increment)
-template <class T>
-class BSTArrayConstIterator
-{
-    template <class TElement, class TArrayAllocator>
-    friend class BSTArray;
-
-public:
-    ~BSTArrayConstIterator() {}
-
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-protected:
-    BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
-
-    const T* pCurrent;
-};
-
-// src: PDB 1.10.155 (class BSTArray over the kit's allocator and base: the constructor, the destructor, begin, end,
-// operator[] and QSize)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-    ~BSTArray() {}
-
-    BSTArrayConstIterator<T> begin() const { return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer())); }
-    BSTArrayConstIterator<T> end() const { return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer()) + size); }
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-    unsigned int QSize() const { return size; }
-};
 
 // src: PC_PDB_2019 0x141b10930, 0x141b10bf0; src: PDB 1.10.155 (its members)
 class BSReadWriteLock
@@ -12804,11 +12657,6 @@ public:
     unsigned writerThread;
     volatile unsigned lockCount;
 };
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) throw() { lock.LockForRead(); }
-    static void Unlock(T& lock) throw() { lock.UnlockRead(); }
-};
 
 namespace BSResource {
 class Stream {
@@ -13266,11 +13114,6 @@ struct TextureHeader {
 };
 }
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BSTextureStreamer {
 class Pager;
@@ -13710,7 +13553,6 @@ void BSTextureStreamer_Manager_Unschedule(Object* apThis, unsigned __int64 auiAr
 // @f4 0x141cbb510
 namespace ns_BSTextureStreamer_Manager_WaitForStreamedHandle {
 class NiTexture;
-template<class T> class NiPointer;
 namespace BSTextureDB { struct DBTraits; }
 
 namespace BSResource {
@@ -13779,10 +13621,6 @@ namespace BSTLocklessQueue {
 struct RingQueue;
 void* RingQueuePop(RingQueue*);
 
-class BSEventFlag {
-public:
-    HANDLE hEvent;
-};
 
 namespace BSTextureStreamer {
     class Manager {
@@ -13960,12 +13798,6 @@ void init_BSTextureStreamer_DDSEXT()
 
 // @f4 0x142af4710
 namespace ns_init_BSTextureStreamer_DDXEXT {
-struct ResourceId
-{
-    uint32_t fileHash;
-    uint32_t extension;
-    uint32_t directoryHash;
-};
 
 extern ResourceId DDXEXT;
 ResourceId* BSResource_ID_ctor_char_BSResourceID(ResourceId* id, const char* path);

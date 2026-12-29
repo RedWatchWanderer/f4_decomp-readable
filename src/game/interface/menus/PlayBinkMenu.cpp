@@ -9,6 +9,9 @@
 #include "TESForm.h"
 #include "shared/ManagedObject.h"
 #include "shared/RegisteredObject.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
+#include "shared/HandleTarget.h"
 
 // @f4 0x140ba13b0
 namespace ns_PlayBinkMenu_dtor {
@@ -1023,16 +1026,7 @@ enum BSEventNotifyControl {
     BSEventNotifyControl_Stop = 1
 };
 
-template <class Event>
-class BSTEventSource;
 
-// Receives events of one type.  src: RTTI
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 struct BinkMovieStoppedPlayingEvent;
 
@@ -1291,7 +1285,6 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
 
 // @f4 0x142a89d10
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayBinkMenu {
-struct HandleTarget;
 
 struct HandleEntry
 {

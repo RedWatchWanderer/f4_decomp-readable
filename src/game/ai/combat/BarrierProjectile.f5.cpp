@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include "Setting.h"
 #include <new>
+#include "shared/BSTHashMapTraits.h"
 
 // @f4 0x140fa3000
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -202,8 +203,6 @@ public:
 	typename Traits::entry_type* pTable;         // 20
 };
 
-template <class K, class V>
-struct BSTHashMapTraits {};
 
 // src: reasoned (BSTHashMap over the default scatter table, 256 entries)
 template <class K, class V>

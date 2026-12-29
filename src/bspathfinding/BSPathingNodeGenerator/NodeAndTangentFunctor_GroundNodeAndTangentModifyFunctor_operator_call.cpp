@@ -3,10 +3,11 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "BSScrapArray.h"
+#include "shared/AngleSinCos.h"
 
 class BSNavmeshInfo;
 class BSPathingNode;
-class BSScrapArrayAllocator;
 
 // Which way round the circle an arc runs. The values are reasoned from the tangents this file builds: 0 gives the
 // counter-clockwise tangent (-sin, cos).
@@ -16,12 +17,6 @@ enum ANGLE_DIRECTION
     ANGLE_DIRECTION_CLOCKWISE = 1,
 };
 
-// src: PC_PDB_2019 (AngleSinCos)
-struct AngleSinCos
-{
-    float fCos;   // 0x00
-    float fSin;   // 0x04
-};
 
 // A centre and a radius (member names reasoned; the PDB block names only the type).
 struct Sphere

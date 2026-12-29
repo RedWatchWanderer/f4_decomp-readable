@@ -12,6 +12,9 @@
 #include "shared/BSTFactoryManager.h"
 #include "shared/BSTScatterTable.h"
 #include "shared/MovementPlannerUpdateDataSmallDelta.h"
+#include "shared/IMovementControllerRegisterInterface.h"
+#include "shared/IMovementSetState.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x142502960
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -161,7 +164,6 @@ public:
     float fSpeed;           // 10
 };
 
-class IMovementControllerRegisterInterface;
 
 // src: PC_PDB_2019 MovementPlannerAgentReturnDataSmallDelta (the fields used here)
 class MovementPlannerAgentReturnDataSmallDelta
@@ -194,10 +196,6 @@ class MovementPlannerAgent : public MovementAgent, public IMovementPlannerAgent
 {
 };
 
-struct IMovementSetState
-{
-    virtual ~IMovementSetState();
-};
 
 // src: PC_PDB_2019 IMovementQueryState (slot 2 is CanIgnoreFaceTarget, from MovementAgentActorState's table)
 struct IMovementQueryState
@@ -348,9 +346,6 @@ public:
     static void RegisterSaveType(uint8_t saveType, const BSFixedString& name);
 };
 
-struct NoOpPreviousValueFunctor {
-    uint8_t dummy;
-};
 
 extern "C" {
 extern uint32_t S4_MovementAgentActorState;

@@ -10,6 +10,7 @@
 #include "shared/hkCachedHashMap.h"
 #include "shared/hkObj.h"
 #include "shared/hkStringMapOperations.h"
+#include "havok_base.h"
 
 // @f4 0x141a5dab0
 namespace ns_hkbScriptAssetLoader_ctor {
@@ -344,15 +345,6 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkMemoryRouter
-{
-public:
-    static hkMemoryRouter& getInstance() { return *(hkMemoryRouter*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-
-    char pad00[0x58];
-    hkMemoryAllocator* m_heap;          // 0x58
-};
 
 class hkStringPtr
 {

@@ -6,16 +6,12 @@
 #include <new>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "TESForm.h"
+#include "shared/NiTMallocInterface.h"
 
 // @f4 0x1401e1fd0
 namespace ns_NiFormArray_InsertFormAt {
-class TESForm;
 
-// Allocation policy of a Gamebryo array using malloc/free.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiTMallocInterface
-{
-};
 
 // Gamebryo growable array with a 32-bit size.  src: PC_PDB_2019 (class name)
 template <class T, class TAlloc>
@@ -103,9 +99,6 @@ extern "C" __declspec(dllimport) void* __stdcall memmove(void* destination, cons
 
 class TESForm;
 
-template <class T>
-class NiTMallocInterface {
-};
 
 template <class T, class Allocator>
 class NiTLargeArray {

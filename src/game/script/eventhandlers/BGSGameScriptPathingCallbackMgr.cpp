@@ -13,6 +13,10 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include "shared/HashMap.h"
+#include "shared/RefObject.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "BSTSingletonSDM.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14133fc10
 namespace ns_GameScript_Internal_LatentPathingCallback_Save {
@@ -104,14 +108,6 @@ release:
 
 // @f4 0x14133fcd0
 namespace ns_GameScript_Internal_LatentPathingCallback_Load {
-// Reference-counted object: polymorphic (vptr at +0x00, deleting destructor in
-// slot 0) with an interlocked count at +0x08.
-class RefObject
-{
-public:
-    virtual ~RefObject();
-    volatile long refCount; // 0x08
-};
 
 // Object reached through the global pointer at BSTSingletonSDMBase_pinstanceS_GameVM; only the
 // pointer field at +0xB0 is read here.
@@ -333,7 +329,6 @@ class BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCoun
 };
 
 // src: PC_PDB_2019 scatter table type names and reasoned member names.
-struct BSTScatterTableDefaultKVStorage;
 
 template <class K, class V, class Storage>
 struct BSTScatterTableEntry {
@@ -398,13 +393,7 @@ private:
 
 struct BSPathEvent;
 
-// src: RTTI singleton base and storage policy.
-struct BSTSingletonSDMOpStaticBuffer {};
 
-template <class T, class StoragePolicy>
-struct BSTSingletonSDM {
-    StoragePolicy storagePolicy;
-};
 
 namespace GameScript {
 namespace Internal {
@@ -568,19 +557,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 namespace GameScript {
 namespace Internal {
@@ -1106,7 +1082,6 @@ BSContainer::ForEachResult LocalSavePathingCallbackFunctor::GameScript_SavePathi
 // @f4 0x141341440
 namespace ns_BSTEventSink_BSPathEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);

@@ -3,6 +3,7 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "shared/NiColorA.h"
+#include "NiObjectNET.h"
 
 // @f4 0x141c31b00
 namespace ns_NiBlendColorInterpolator_LoadBinary {
@@ -119,7 +120,6 @@ bool IsEqual(NiBlendColorInterpolator* object, NiBlendColorInterpolator* other)
 namespace ns_NiBlendColorInterpolator_StoreSingleValue {
 // src: PC_PDB_2019 0x141c31e80 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
-class NiObjectNET;
 
 // NiInterpolator::INVALID_COLORA and NiBlendInterpolator::INVALID_TIME (src: PDB 1.10.155), static members the
 // shared map does not name
@@ -278,7 +278,6 @@ struct NiColorA {
     return *this;
   }
 };
-struct NiObjectNET;
 struct NiInterpolator;
 struct InterpolatorMethods {
   void *objectMethods[41];

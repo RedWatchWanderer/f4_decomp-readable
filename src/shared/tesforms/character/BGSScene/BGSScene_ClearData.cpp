@@ -3,6 +3,8 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <string.h>
+#include "shared/BSTArrayIterator.h"
+#include "BSTEventSink.h"
 
 extern char MemoryManager_Instance_cbuffer[];       // MemoryManager cbuffer
 extern unsigned MemoryManager_Instance_uiinitFence;     // MemoryManager uiinitFence
@@ -30,17 +32,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiValue, unsigned int auiSeed);
 }
 
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    bool operator!=(const BSTArrayIterator& aRhs) const { return pEntry != aRhs.pEntry; }
-    BSTArrayIterator& operator++() { ++pEntry; return *this; }
-    T& operator*() const { return *pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -262,7 +253,6 @@ public:
     TESCondition RepeatConditions;
 };
 
-template <class Event> class BSTEventSink;
 
 template <class Event>
 class BSTEventSource

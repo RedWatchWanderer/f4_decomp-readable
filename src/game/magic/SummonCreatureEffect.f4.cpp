@@ -17,6 +17,14 @@
 #include "IAnimationGraphManagerHolder.h"
 #include "BSTEventSink.h"
 #include "shared/BGSSaveLoadBuffer.h"
+#include "AIProcess.h"
+#include "MagicTarget.h"
+#include "shared/HandleManager.h"
+#include "Actor.h"
+#include "BSFixedString.h"
+#include "NiAVObject.h"
+#include "BSTEventSource.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140c85af0
 namespace ns_SummonCreatureEffect_DoSummon {
@@ -49,19 +57,13 @@ template<unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
     unsigned value;
 };
-template<class T, class Storage> class BSPointerHandle : public Storage {
-public:
-    BSPointerHandle() {}
-};
 class TESObjectREFR;
 class Actor;
 class TESWorldSpace;
 class TESObjectCELL;
 class TESForm;
 class TESBoundObject;
-class AIProcess;
 class BGSDynamicPersistenceManager;
-class MagicTarget;
 class EffectSetting;
 class ActiveEffect;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
@@ -160,7 +162,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool
@@ -273,57 +274,6 @@ public:
     float x, y, z;
 };
 
-class TESForm
-{
-public:
-    virtual void FormSlot0();
-    virtual void FormSlot1();
-    virtual void FormSlot2();
-    virtual void FormSlot3();
-    virtual void FormSlot4();
-    virtual void FormSlot5();
-    virtual void FormSlot6();
-    virtual void FormSlot7();
-    virtual void FormSlot8();
-    virtual void FormSlot9();
-    virtual void FormSlot10();
-    virtual void FormSlot11();
-    virtual void FormSlot12();
-    virtual void FormSlot13();
-    virtual void FormSlot14();
-    virtual void FormSlot15();
-    virtual void FormSlot16();
-    virtual void FormSlot17();
-    virtual void FormSlot18();
-    virtual void FormSlot19();
-    virtual void FormSlot20();
-    virtual void FormSlot21();
-    virtual void FormSlot22();
-    virtual void FormSlot23();
-    virtual void FormSlot24();
-    virtual void FormSlot25();
-    virtual void FormSlot26();
-    virtual void FormSlot27();
-    virtual void FormSlot28();
-    virtual void FormSlot29();
-    virtual void FormSlot30();
-    virtual void FormSlot31();
-    virtual void FormSlot32();
-    virtual void FormSlot33();
-    virtual void FormSlot34();
-    virtual void FormSlot35();
-    virtual void FormSlot36();
-    virtual void FormSlot37();
-    virtual void FormSlot38();
-    virtual void FormSlot39();
-    virtual void FormSlot40();
-    virtual void FormSlot41();
-    virtual void FormSlot42();
-    virtual void FormSlot43();
-    virtual void FormSlot44();
-    virtual void FormSlot45();
-    virtual bool IsBoundObject() const;      // slot 46
-};
 
 class TESBoundObject : public TESForm
 {
@@ -741,15 +691,12 @@ namespace ns_SummonCreatureEffect_SaveGame {
 // src: PC_PDB_2019 0x140c86370 (function name, parameter and locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases and layouts of the stand-in types; untouched ranges are gaps named by their offset)
 
-class Actor;
-class HandleManager;
 
 struct BSAnimationGraphEvent;
 class BGSLoadGameBuffer;
 class BSDynamicTriShape;
 enum BSEventNotifyControl;
 class BSFadeNode;
-class BSFixedString;
 class BSGeometry;
 class BSLines;
 class BSMultiBoundNode;
@@ -759,7 +706,6 @@ class BSTempEffect;
 class BSTriShape;
 class BSAnimationGraphManager;
 class BShkbAnimationGraph;
-class NiAVObject;
 class NiCloningProcess;
 class NiControllerManager;
 class NiGeometry;
@@ -780,7 +726,6 @@ class bhkLimitedHingeConstraint;
 class bhkNPCollisionObject;
 class bhkNiCollisionObject;
 class bhkRigidBody;
-template <class T0> class BSTEventSource;
 template <class T0, template <class> class T1> class BSTSmartPointer;
 template <class T0> struct BSTSmartPointerIntrusiveRefCount;
 
@@ -900,19 +845,7 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (bases over the shared header types; the size, 0x110)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    uint8_t unknown030[0xe0];
-};
 
-// src: PDB 1.10.155 (base; the size, 0x490)
-class Actor : public TESObjectREFR
-{
-public:
-    uint8_t unknown110[0x380];
-};
 
 // src: PDB 1.10.155 (base, the virtual destructor and slots, ExpandBuffer, SaveDataEndian, SaveFormID and their parameters, the
 // SaveData overloads with their bodies as the game's own copies of them have them, members at their offsets, the size, 0x18)
@@ -988,7 +921,6 @@ public:
 };
 
 
-class MagicTarget;
 
 // src: PDB 1.10.155 (base, the destructor, virtual slots 1 to 26, parameter names, static member, the size, 0x98; untouched
 // ranges are gaps named by their offset)

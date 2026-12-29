@@ -8,6 +8,7 @@
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
 #include "BSFixedString.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1407fff40
 namespace ns_AnimationSystemUtils_GetTimesForClipDataFromEvent {
@@ -523,9 +524,6 @@ namespace ns_AnimationSystemUtils_CalculateSpeedAdjustToSyncAnimationCycles {
 // The index check rejects out-of-range values with an unsigned comparison.
 enum SyncPointTypes : unsigned;
 
-struct BSTObjectArenaScrapAllocBase {
-    void *pScrapHeap;
-};
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {};
 
 template <class T, class A, unsigned N> class BSTObjectArena : public A {

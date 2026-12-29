@@ -4,6 +4,7 @@
 #include <new>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "Actor.h"
 
 // @f4 0x140c59080
 namespace ns_CureEffect_InstantiateCureDisease {
@@ -98,7 +99,6 @@ inline MemoryManager& MemoryManager::Instance()
     return MemoryManager_Instance_cbuffer;
 }
 
-class Actor;
 class MagicItem;
 class EffectItem;
 
@@ -194,7 +194,6 @@ inline MemoryManager& MemoryManager::Instance()
     return MemoryManager_Instance_cbuffer;
 }
 
-class Actor;
 class MagicItem;
 class EffectItem;
 

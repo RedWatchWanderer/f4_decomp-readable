@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
+#include "NiObjectNET.h"
 
 namespace BSContainer
 {
@@ -61,7 +62,6 @@ public:
     explicit BSScrapArray(uint32_t auiReserve) : BSTArray<T, BSScrapArrayAllocator>(auiReserve) {}
 };
 
-class NiObjectNET;
 struct SkinAttachVisitor;
 
 // src: PC_PDB_2019 (NiNode)

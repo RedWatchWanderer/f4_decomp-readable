@@ -20,6 +20,9 @@
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableEntry.h"
 #include "shared/TableEntry.h"
+#include "BSTEventSource.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x140f4d2e0
 namespace ns_StaticAvoidNodeManager_ctor {
@@ -55,7 +58,6 @@ public:
     virtual ~IStaticAvoidNodeManager();
 };
 struct CellAttachDetachEvent;
-template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 struct AvoidSingletonTraits {};
 struct AvoidSingletonStaticBuffer {};
 template<class T> class AvoidSingleton : public AvoidSingletonTraits, public AvoidSingletonStaticBuffer {
@@ -129,7 +131,6 @@ enum BSEventNotifyControl { kContinue, kStop };
 class TESObjectCELL;
 class BSNavmeshInfo;
 struct StaticAvoidNodeArray;
-template<class T> class BSTEventSource;
 
 struct CellAttachDetachEvent {
     enum EVENT_TYPE { kDetach = 2 };
@@ -153,8 +154,6 @@ public:
 extern TES* tes_2;
 namespace BSCRC32 { void GenerateCRC(uint32_t&, uint64_t, uint32_t); }
 
-struct BSTScatterTableDefaultKVStorage;
-template<class E> struct BSTScatterTableHeapAllocator;
 template<class K, class V, class S> struct BSTScatterTableEntry {
     K key;
     V value;
@@ -572,12 +571,6 @@ uint32_t BSCRC32_CRC_BSNavmeshInfo_BSIntToType(Key** key, int flags, Context* co
 
 // @f4 0x140f4dfb0
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_StaticAvoidNodeArray {
-struct ScatterTableEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterTableEntry* next;
-};
 
 struct ScatterTable
 {
@@ -1922,13 +1915,6 @@ namespace ns_BSTArray_StaticAvoidNode_BSScrapArrayAllocator_SetSize {
 struct StaticAvoidNode;  // StaticAvoidNode
 class ScrapHeap;
 
-// BSScrapArrayAllocator: a BSTArray block taken from a scrap heap.
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* heap;
-    void* data;
-    uint32_t capacity;
-};
 // BSScrapArrayAllocator::Allocate  // src: modding community (Buffout 4 PDB)
 bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* allocator, uint32_t count, uint32_t itemSize);
 // BSScrapArrayAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
@@ -2006,16 +1992,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_StaticAvoidNod
 
 // @f4 0x142be6550
 namespace ns_atexit_fNodeDistanceThresholdSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fNodeDistanceThresholdSC;

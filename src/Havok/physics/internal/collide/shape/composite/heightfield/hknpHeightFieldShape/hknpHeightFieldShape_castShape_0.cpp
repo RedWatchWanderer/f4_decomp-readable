@@ -11,6 +11,7 @@
 #include "f4_common.h"
 #include "hkcdRay.h"
 #include "havok_base.h"
+#include "shared/hkDiagonalizedMassProperties.h"
 
 class hknpBody;
 class hknpShapeKeyMask;
@@ -31,7 +32,6 @@ struct hknpPointQuery;
 struct hknpAabbQuery;
 struct hknpCdBody;
 struct hkGeometry;
-struct hkDiagonalizedMassProperties;
 
 class __declspec(align(16)) hknpShape : public hkReferencedObject
 {

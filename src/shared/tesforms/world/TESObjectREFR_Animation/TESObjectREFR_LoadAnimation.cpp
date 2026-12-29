@@ -6,6 +6,9 @@
 #include <intrin.h>
 #include <string.h>
 #include <float.h>
+#include "shared/FixedLengthMemoryManagementPol.h"
+#include "NiObjectNET.h"
+#include "BSHandleRefObject.h"
 
 // src: PC_PDB_2019 0x140430040
 
@@ -31,8 +34,6 @@ protected:
     static void UpdateInitState(char* apBuffer, unsigned int* apFence);
 };
 
-class FixedLengthMemoryManagementPol {
-};
 
 template <class T, int N, class Policy>
 class BSStringT {
@@ -124,10 +125,6 @@ public:
     BGSLoadFormBuffer* pBuffer;
 };
 
-class NiObjectNET {
-public:
-    virtual ~NiObjectNET();
-};
 
 struct NiUpdateData {
     NiUpdateData(float afTime, uint32_t auiFlags) : fTime(afTime), pCamera(0), uiFlags(auiFlags), uiUpdateMask(0), uiRenderObjects(0) {}
@@ -393,12 +390,6 @@ public:
     BipedAnim* pBiped;
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-
-    uint32_t uiRefCount;
-};
 
 class BSTEventSink_FUN_A {
 public:

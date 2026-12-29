@@ -3,12 +3,12 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "shared/MovementArbiter.h"
 
 // @f4 0x1424ef550
 namespace ns_BSTArray_Add_ActiveArbiterSmartPtr_MovementArbiter {
 // src: PC_PDB_2019 0x1424ef550
 
-class MovementArbiter;
 struct BSTSmartPointerIntrusiveRefCount {};
 
 class MovementControllerAI {

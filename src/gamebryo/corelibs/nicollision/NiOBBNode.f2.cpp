@@ -1,5 +1,7 @@
 // Functions of gamebryo/corelibs/nicollision/NiOBBNode in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPoint4.h"
+#include "NiAVObject.h"
 
 // @f4 0x141c04140
 namespace ns_NiOBBNode_ComputeOBB {
@@ -46,12 +48,6 @@ inline NiPoint3 operator*(float scale, const NiPoint3& point)
     return NiPoint3(scale * point.x, scale * point.y, scale * point.z);
 }
 
-// src: PDB 1.10.155 (member)
-class NiPoint4
-{
-public:
-    float m_pt[4];
-};
 
 // src: PDB 1.10.155 (member, constructors, EigenSolveSymmetric)
 class NiMatrix3
@@ -262,7 +258,6 @@ namespace ns_NiOBBNode_BoxBoxCollision {
 // src: PC_PDB_2019 0x141c04fe0
 // NiOBBNode::BoxBoxCollision
 
-struct NiAVObject;
 
 struct NiPoint3
 {

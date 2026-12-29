@@ -12,10 +12,6 @@
 
 // @f4 0x14192f9f0
 namespace ns_hkpRagdollConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag {
-struct hkFinishLoadedObjectFlag
-{
-    int m_finishing;
-};
 
 struct hkpRagdollMotorConstraintAtom
 {
@@ -200,14 +196,6 @@ namespace ns_hkpRagdollConstraintData_setAsymmetricConeAngle {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
-// The base of Havok's reference-counted objects.  src: modding community (Buffout 4 PDB)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    // A new object holds one reference and has no size of its own until the heap gives one.  src: reasoned
-    HK_FORCE_INLINE hkReferencedObject() : m_memSizeAndRefCount(0xffff0001) {}
-    long m_memSizeAndRefCount;
-};
 
 // Entries of Havok's vector constant table: the unit vectors along x, y and z.  src: reasoned (values read from the
 // game's data; the symbol map has no names for them)
@@ -263,13 +251,6 @@ struct hkTransformf {
     }
     hkRotationf m_rotation;
     hkVector4f m_translation;
-};
-// Havok's one-byte boolean.  src: modding community (Buffout 4 PDB)
-class hkBool {
-public:
-    HK_FORCE_INLINE hkBool() {}
-    HK_FORCE_INLINE hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
 };
 class hkpConstraintMotor;
 
@@ -915,14 +896,6 @@ namespace ns_hkpRagdollConstraintData_Atoms_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
-// The base of Havok's reference-counted objects.  src: modding community (Buffout 4 PDB)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    // A new object holds one reference and has no size of its own until the heap gives one.  src: reasoned
-    HK_FORCE_INLINE hkReferencedObject() : m_memSizeAndRefCount(0xffff0001) {}
-    long m_memSizeAndRefCount;
-};
 
 // Entries of Havok's vector constant table: the unit vectors along x, y and z.  src: reasoned (values read from the
 // game's data; the symbol map has no names for them)
@@ -930,69 +903,14 @@ extern const __m128 g_vectorfConstants_29_m128_f32_0;
 extern const __m128 g_vectorfConstants_30_m128_f32_0;
 extern const __m128 g_vectorfConstants_31_m128_f32_0;
 
-// Havok's four-float vector.  src: modding community (Buffout 4 PDB)
-struct hkVector4f {
-    HK_FORCE_INLINE void setZero() { m_quad = _mm_setzero_ps(); }
-    __m128 m_quad;
-};
-// A 3x3 matrix as three columns.  src: modding community (Buffout 4 PDB)
-struct hkMatrix3f {
-    HK_FORCE_INLINE void setIdentity()
-    {
-        m_col0.m_quad = g_vectorfConstants_29_m128_f32_0;
-        m_col1.m_quad = g_vectorfConstants_30_m128_f32_0;
-        m_col2.m_quad = g_vectorfConstants_31_m128_f32_0;
-    }
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-};
-// A rotation matrix.  src: modding community (Buffout 4 PDB)
-struct hkRotationf : public hkMatrix3f {
-};
-// A rotation and a translation.  src: modding community (Buffout 4 PDB)
-struct hkTransformf {
-    HK_FORCE_INLINE void setIdentity()
-    {
-        m_rotation.setIdentity();
-        m_translation.setZero();
-    }
-    hkRotationf m_rotation;
-    hkVector4f m_translation;
-};
-// Havok's one-byte boolean.  src: modding community (Buffout 4 PDB)
-class hkBool {
-public:
-    HK_FORCE_INLINE hkBool() {}
-    HK_FORCE_INLINE hkBool(bool b) { m_bool = static_cast<char>(b); }
-    HK_FORCE_INLINE hkBool& operator=(bool e) { m_bool = static_cast<char>(e); return *this; }
-    char m_bool;
-};
 class hkpConstraintMotor;
 
-// The constraint atoms used here.  src: modding community (Havok headers); offsets src: reasoned (from the stores)
-// An unsigned float packed into one byte.  src: modding community (Buffout 4 PDB)
-class hkUFloat8 {
-public:
-    // src: PC_PDB_2019 (bound name)
-    hkUFloat8& operator=(const float& fv);
-    unsigned char m_value;
-};
 
 // The largest float value Havok uses as "no limit", and the square root of it.  src: modding community (Havok
 // headers)
 #define HK_REAL_MAX 3.40282e+38f
 #define HK_REAL_HIGH 1.8446726e+19f
 
-// Havok's enum stored in a smaller integer.  src: modding community (Havok headers)
-template <typename ENUM, typename STORAGE>
-class hkEnum {
-public:
-    HK_FORCE_INLINE hkEnum() {}
-    HK_FORCE_INLINE hkEnum(ENUM e) : m_storage(static_cast<STORAGE>(e)) {}
-    HK_FORCE_INLINE hkEnum& operator=(ENUM e) { m_storage = static_cast<STORAGE>(e); return *this; }
-    STORAGE m_storage;
-};
 
 // The constraint atoms used here.  src: modding community (Havok headers); offsets src: reasoned (from the stores)
 struct hkpConstraintAtom {
@@ -1150,22 +1068,12 @@ namespace ns_hkpRagdollConstraintData_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
 struct hkMemoryRouter {
     uint8_t pad00[0x58];
     hkMemoryAllocator* m_heap;
 };
 
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject();
-};
 
 class hkReferencedObject : public hkBaseObject {
 public:

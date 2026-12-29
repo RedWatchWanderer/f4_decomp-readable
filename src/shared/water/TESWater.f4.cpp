@@ -18,6 +18,15 @@
 #include <new>
 #include "Setting.h"
 #include "shared/BSTArrayConstIterator.h"
+#include "shared/NiColor.h"
+#include "shared/NiFrustum.h"
+#include "NiPointer.h"
+#include "Actor.h"
+#include "BSTArray_inst.h"
+#include "BSPointerHandle.h"
+#include "BSTEventSink.h"
+#include "BSFixedString.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x1407db7b0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -212,13 +221,6 @@ TESWaterReflections::TESWaterReflections(const NiPlane& arPlane, BSWaterShaderMa
 namespace ns_TESWaterReflections_Update {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 (NiColor)
-struct NiColor
-{
-    float r;
-    float g;
-    float b;
-};
 
 // src: PC_PDB_2019 (NiColorA); member-wise assignment as in Gamebryo
 struct NiColorA
@@ -241,18 +243,6 @@ struct NiColorA
 
 
 
-// src: PC_PDB_2019 (NiFrustum)
-class NiFrustum
-{
-public:
-    float m_fLeft;
-    float m_fRight;
-    float m_fTop;
-    float m_fBottom;
-    float m_fNear;
-    float m_fFar;
-    bool m_bOrtho;
-};
 
 
 // src: PC_PDB_2019 (NiPlane)
@@ -280,17 +270,6 @@ public:
     T m_uFlags;
 };
 
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* pObject);   // map: NiPointer<BSCubeMapCamera>::operator= 0x1407e3ef0
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (NiTObjectArray<T>: Gamebryo NiTArray layout)
 template <class T>
@@ -1149,34 +1128,6 @@ public:
     // The count of live objects (ms_uiObjects).  src: modding community (Gamebryo)
     static long NiRefObject_ms_uiObjects;
 };
-// A counted pointer to a scene object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : pObject(0) {}
-    ~NiPointer()
-    {
-        T* object = pObject;
-        if (object && _InterlockedDecrement(&object->refCount) == 0)
-            object->DeleteThis();
-    }
-    NiPointer& operator=(T* object)
-    {
-        T* old = pObject;
-        if (old != object) {
-            if (object)
-                _InterlockedIncrement(&object->refCount);
-            pObject = object;
-            if (old && _InterlockedDecrement(&old->refCount) == 0)
-                old->DeleteThis();
-        }
-        return *this;
-    }
-    NiPointer& operator=(const NiPointer& other) { return *this = other.pObject; }
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
-    T* pObject;
-};
 
 // A reference count kept in the object.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class BSIntrusiveRefCounted {
@@ -1325,7 +1276,6 @@ namespace ns_TESWaterSystem_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS
 // src: PC_PDB_2019 0x1407dcca0
 
-class Actor;
 class BGSWaterAudio;
 class BSTriShape;
 class NiCollisionObject;
@@ -1356,11 +1306,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-template <class T, class TAllocator = BSTArrayHeapAllocator>
-class BSTArray : public TAllocator, public BSTArrayBase {
-public:
-    ~BSTArray();
-};
 
 template <class T>
 class NiPointer {
@@ -1541,11 +1486,6 @@ public:
     unsigned int uiHandle;
 };
 
-template <class T, class THandle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle {
-public:
-    THandle kHandle;
-};
 
 void* NiMalloc(size_t auiSize);
 
@@ -1661,11 +1601,6 @@ namespace BSResource {
 }
 struct PositionPlayerEvent;
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 class TES
     : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>
@@ -1825,8 +1760,7 @@ TESWaterSystem::TESWaterSystem()
 // @f4 0x1407df1d0
 namespace ns_TESWaterSystem_RemoveWater {
 class TESWaterObject; class TESWaterReflections; class TESWaterNormals; class TESWaterDisplacement;
-class TESWaterForm; class TESObjectCELL; class TESWorldSpace; class BSFixedString;
-class NiAVObject; class NiNode; class BSMultiBoundAABB;
+class TESWaterForm; class TESObjectCELL; class TESWorldSpace; class NiAVObject; class NiNode; class BSMultiBoundAABB;
 class NiPlane {public:NiPoint3 m_kNormal;float m_fConstant;};
 
 template<class T>class NiPointer
@@ -1961,11 +1895,6 @@ class NiObjectGarbage
 public:static bool Add(const NiPointer<NiRefObject>&);
 };
 
-template<class T>class BSTSingletonSDMOpStaticBuffer;
-template<class T,template<class>class Op>class BSTSingletonSDM
-{
-public:unsigned char unk00;
-};
 class TESWaterSystem:public BSTSingletonSDM<TESWaterSystem,BSTSingletonSDMOpStaticBuffer>
 {
 public:
@@ -2080,19 +2009,6 @@ namespace ns_BSTArray_AppendTo_BSMultiBoundAABB {
 class BSTempEffect : public NiRefObject {
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& arSource) : m_pObject(arSource.m_pObject)
-    {
-        T* pObject = arSource.m_pObject;
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-
-    T* m_pObject;
-};
 
 typedef NiPointer<BSTempEffect> TempEffectPointer;
 

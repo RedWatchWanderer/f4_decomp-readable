@@ -7,6 +7,7 @@
 #include <stddef.h>
 #include "MemoryManager.h"
 #include "shared/NiBinaryStream.h"
+#include "shared/NiTFlags.h"
 
 // @f4 0x141c3c200
 namespace ns_NiLightColorController_CopyMembers {
@@ -260,15 +261,6 @@ private:
     char controllerState[64];
 };
 
-template <class T, class Owner>
-class NiTFlags
-{
-public:
-    NiTFlags() : flags(0) {}
-
-private:
-    T flags;
-};
 
 class NiLightColorController : public NiPoint3InterpController
 {
@@ -462,12 +454,6 @@ public:
 // src: RTTI (class key)
 class NiLightColorController;
 
-// Bit flags stored in a T, owned by class Owner.  src: modding community (Buffout 4 PDB)
-template <class T, class Owner>
-class NiTFlags {
-public:
-    T flags;
-};
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
 template <class T>

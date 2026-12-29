@@ -14870,7 +14870,7 @@
 },
 {
 "address":"0x14244dc80",
-"symbol":"?externalSubset0@ns_externalSubset0@@YAHPEAPEAXHPEAX1UExtra@1@@Z",
+"symbol":"?externalSubset0@ns_externalSubset0@@YAHPEAPEAXHPEAX1UExtra@@@Z",
 "size":49
 },
 {
@@ -14903,6 +14903,7 @@
 "?element7@ns_element6@@YAHPEAUprolog_state@1@HPEBD1PEBUencoding@1@@Z":"0x14244cda0",
 "?externalSubset0@ns_XmlPrologStateInitExternalEntity@@YAXPEAXK000@Z":"0x14244dc80",
 "?externalSubset1@ns_externalSubset0@@YAHPEAPEAXHPEAX1UExtra@1@@Z":"0x14244dbd0",
+"?externalSubset1@ns_externalSubset0@@YAHPEAPEAXHPEAX1UExtra@@@Z":"0x14244dbd0",
 "?str_PCDATA@ns_element2@@3QBDB":"0x143029c34",
 "?xmlrole_common@ns_element6@@YAHPEAUprolog_state@1@H@Z":"0x14244c9e0",
 "__ImageBase":"0x140000000",
@@ -33992,7 +33993,7 @@
 },
 {
 "address":"0x141022b80",
-"symbol":"?CombatDebugManager_lambda_6450b3a1_operator_call@ns_CombatDebugManager_lambda_6450b3a1_operator_call@@YAIPEAUFunctor@1@PEAPEAUForm@1@@Z",
+"symbol":"?CombatDebugManager_lambda_6450b3a1_operator_call@ns_CombatDebugManager_lambda_6450b3a1_operator_call@@YAIPEAUFunctor@1@PEAPEAUForm@@@Z",
 "size":45
 },
 {
@@ -34202,6 +34203,7 @@
 "?BSTArray_EquippedItem_BSScrapArrayAllocator_Add@ns_CombatDebugManager_lambda_c3e357c4_operator_call@@YAXPEAXPEBQEBX@Z":"0x140011500",
 "?BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add@ns_CombatDebugManager_lambda_63e13f2d_operator_call@@YAXPEAUTarget@1@@Z":"0x1400115b0",
 "?BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add@ns_CombatDebugManager_lambda_6450b3a1_operator_call@@YAXPEAXPEAPEAUForm@1@@Z":"0x1400115b0",
+"?BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add@ns_CombatDebugManager_lambda_6450b3a1_operator_call@@YAXPEAXPEAPEAUForm@@@Z":"0x1400115b0",
 "?BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add@ns_CombatDebugManager_lambda_89ddda00_operator_call@@YAXPEAX@Z":"0x1400115b0",
 "?BSTScatterTableBase_dtor_BSAttachTechniques@ns_atexit_BSAttachTechniques_AttachTechniqueM_CombatInventoryItem@@YAXPEAX@Z":"0x140173ae0",
 "?BSTScatterTableBase_dtor_BSAttachTechniques@ns_atexit_BSAttachTechniques_AttachTechniqueM_CombatMagicCaster@@YAXPEAX@Z":"0x140173ae0",

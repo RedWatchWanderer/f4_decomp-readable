@@ -4,19 +4,12 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSHandleRefObject.h"
+#include "BSFixedString.h"
 
 class HandleManager;
 
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 // Only the members this function needs. No virtual function of TESForm is called here.
 struct TESFileContainer
@@ -246,7 +239,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<Key, Value, Table<Key,
 {
 };
 
-class BSFixedString;
 class CombatDelegateBase;
 class CombatBehaviorTree;
 class CombatEventSource

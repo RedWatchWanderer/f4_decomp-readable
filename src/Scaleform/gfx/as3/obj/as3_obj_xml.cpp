@@ -15,6 +15,7 @@
 #include "shared/MemoryHeap.h"
 #include "shared/ObjectSlot.h"
 #include "shared/TableType.h"
+#include "shared/ThunkInfo.h"
 
 // @f4 0x142156460
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_int_toStringProto {
@@ -1745,15 +1746,6 @@ struct Value
     uint64_t unk48;
 };
 
-struct ThunkInfo
-{
-    uint64_t Method;
-    uint64_t ArgType;
-    uint64_t Name;
-    uint64_t NamespaceName;
-    uint64_t Flags;
-    uint64_t DefArgValue;
-};
 
 struct LocalVM
 {

@@ -3,6 +3,7 @@
 #include <new>
 #include <stdlib.h>
 #include "Setting.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x141b2c360
 namespace ns_BSInputEventQueue_ctor {
@@ -62,17 +63,7 @@ class BSInputEventQueue;
 // pinstanceS (src: PDB 1.10.155), QInstancePtr's local: the queue singleton; the shared map does not name it
 extern BSInputEventQueue* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 
-// src: PDB 1.10.155 (the singleton templates, QInstancePtr and the constructor); the template has one instance here,
-// so QInstancePtr's zero-initialized local is read through its placeholder
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer
-{
-};
 
-template <class T, class Op>
-struct BSTSDMTraits
-{
-};
 
 template <class Traits>
 struct BSTSingletonSDMBase;

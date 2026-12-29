@@ -8,6 +8,13 @@
 #include <intrin.h>
 #include <type_traits>
 #include "shared/BSTOptional.h"
+#include "BSTEventSink.h"
+#include "shared/ShowingLongSubtitleEvent.h"
+#include "shared/ShowingWideSubtitleEvent.h"
+#include "shared/ShowingExperienceEvent.h"
+#include "shared/BSTValueRequestEvent.h"
+#include "shared/UsesBSGFXFunctionHandler.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x140ad5170
 namespace ns_HUDSubtitleText_ctor {
@@ -60,10 +67,6 @@ public:
   char displayState[16];
 };
 struct ApplyColorUpdateEvent;
-template <class T> class BSTEventSink {
-public:
-  virtual ~BSTEventSink();
-};
 class BSGFxShaderFXTarget;
 struct Targets {
   BSTArrayHeapAllocator shaderAllocator;
@@ -91,10 +94,6 @@ public:
   char fadeState[12];
   HUDComponentBase(const FlashValue &, const char *, const HUDModeInitParams &);
 };
-class ShowingLongSubtitleEvent;
-class ShowingWideSubtitleEvent;
-class ShowingExperienceEvent;
-template <class T> class BSTValueRequestEvent {};
 template <class T>
 class BSTValueEventSource : public BSTEventSink<BSTValueRequestEvent<T>> {
 public:
@@ -357,8 +356,6 @@ private:
     BSSpinLock lock;
 };
 
-class ShowingLongSubtitleEvent;
-class ShowingWideSubtitleEvent;
 
 struct SubtitleVisibility {
     bool value;
@@ -555,10 +552,6 @@ public:
 } // namespace GFx
 } // namespace Scaleform
 
-class UsesBSGFXFunctionHandler {
-public:
-    uint64_t reserved[3];
-};
 
 class BSGFxObject : public Scaleform::GFx::Value, public UsesBSGFXFunctionHandler {
 public:
@@ -587,14 +580,7 @@ namespace BSTGlobalEvent {
     template <class T> class EventSource;
 }
 class HUDSubtitleDisplayEvent;
-template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -665,12 +651,6 @@ namespace BSTGlobalEvent {
 }
 class HUDSubtitleDisplayEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -734,63 +714,10 @@ namespace ns_BSTValueEventSink_HUDSubtitleDisplayEvent_dtor {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
-// Holds a spin lock for its lifetime.  src: modding community (CommonLibF4)
-struct BSAutoLock {
-    explicit BSAutoLock(BSSpinLock& spinLock) : lock(&spinLock) { BSSpinLock_Lock(lock, 0); }
-    ~BSAutoLock()
-    {
-        if (lock) {
-            lock->Unlock();
-        }
-    }
 
-    BSSpinLock* lock;
-};
-
-// A value that may be absent.  src: modding community (Buffout 4 PDB)
-template <class T>
-struct BSTOptional {
-    BSTOptional() : hasValue(false) {}
-    ~BSTOptional() { Reset(); }
-
-    bool operator==(const T& other) const { return HasValue() && GetValue() == other; }
-    bool HasValue() const { return hasValue; }
-
-    BSTOptional& operator=(T& other)
-    {
-        if (HasValue()) {
-            GetValue() = other;
-        } else {
-            new (storage) T(other);
-            hasValue = true;
-        }
-        return *this;
-    }
-
-    // Destroys the value, if any.  src: modding community (CommonLibF4)
-    void Reset()
-    {
-        if (hasValue) {
-            GetValue().~T();
-            hasValue = false;
-        }
-    }
-
-    T& GetValue() { return *reinterpret_cast<T*>(storage); }
-    const T& GetValue() const { return *reinterpret_cast<const T*>(storage); }
-
-    // The value's storage (a T only while hasValue is set).  src: reasoned
-    union {
-        uint8_t storage[sizeof(T)];
-        void* alignment;
-    };
-    bool hasValue;
-};
 
 // src: modding community (Buffout 4 PDB)
 class HUDSubtitleDisplayEvent;
-template <class Event>
-struct BSTValueRequestEvent;
 
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
@@ -887,8 +814,6 @@ namespace ns_HUDSubtitleText_dtor {
 class BSFixedStringCS { public: ~BSFixedStringCS(); const char* data; };
 struct HUDSubtitleDisplayData { BSFixedStringCS SpeakerName,SubtitleText; };
 class HUDSubtitleDisplayEvent;
-class ShowingLongSubtitleEvent;
-class ShowingWideSubtitleEvent;
 template<class T> class BSTEventSink { public: virtual ~BSTEventSink() {} };
 template<class T> class BSTEventSource { public: void UnregisterSink(BSTEventSink<T>*); };
 template<class T> class BSTValueEventSource {
@@ -1006,15 +931,7 @@ public:
     bool bNotifying;
 };
 
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer
-{
-};
 
-template <class T, class Policy>
-struct BSTSDMTraits
-{
-};
 
 template <class Traits>
 struct BSTSingletonSDMBase : public Traits

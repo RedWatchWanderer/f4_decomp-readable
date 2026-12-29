@@ -4,6 +4,7 @@
 #include "havok_base.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x141dc2100
 namespace ns_hknpBSMouseSpringAction_applyAction_bool {
@@ -16,12 +17,6 @@ void hknpBSWorld_markForWrite(hknpWorld* apWorld);  // read-lock the world
 void hknpBSWorld_unmarkForRead(hknpWorld* apWorld);  // release a write lock
 void hknpBSWorld_unmarkForWrite(hknpWorld* apWorld);  // release a read lock
 
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 // Holds read access to a thread-safety check for the lifetime of the scope.
 struct hknpReadAccessScope

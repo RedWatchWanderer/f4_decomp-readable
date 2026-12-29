@@ -1,6 +1,7 @@
 // Functions of shared/pathfinding/searches/NavMeshSearchMultipleGoals in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "shared/BSTSmallArrayHeapAllocatorCore.h"
 
 // @f4 0x14078cde0
 namespace ns_NavMeshSearchMultipleGoals_dtor {
@@ -23,15 +24,6 @@ public:
     unsigned int uiCapacity;// 10
 };
 
-// src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore)
-class BSTSmallArrayHeapAllocatorCore
-{
-public:
-    void Deallocate();
-
-    unsigned int uiCapacity : 31;    // 00
-    unsigned int bLocal : 1;
-};
 
 // src: PC_PDB_2019 (BSTSmallArrayHeapAllocator<N>: N bytes of local storage, heap beyond that)
 template <unsigned int N>

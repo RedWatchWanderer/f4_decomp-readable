@@ -3,6 +3,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "BSTArray.h"
+#include "Setting.h"
 
 // @f4 0x142895e70
 namespace ns_ImageSpaceEffectPipboyScreen_ctor {
@@ -341,16 +342,7 @@ void* ImageSpaceTexture_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x142c0b3a0
 namespace ns_atexit_fPAEffectColorR {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fPAEffectColorR;

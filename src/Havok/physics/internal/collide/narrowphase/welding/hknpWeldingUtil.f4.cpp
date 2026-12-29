@@ -2,6 +2,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141900c50
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -11,14 +12,9 @@ namespace ns_hknpWeldingUtil_neighborWeld {
 // src: PC_PDB_2019 (layouts of the types below)
 struct hknpShape;
 struct hknpShapeCollector;
-struct hknpBody;
-struct hknpBodyQuality;
 struct hknpMotion;
 struct hknpMaterial;
 
-class hkcdVertex : public hkVector4f
-{
-};
 
 namespace hkcdGsk
 {
@@ -91,21 +87,7 @@ struct hknpManifold : public hknpManifoldBase
 {
 };
 
-struct hknpCdBodyBase
-{
-	const hknpBody* m_body;            // 0x00
-	const hknpBodyQuality* m_quality;  // 0x08
-	const hknpMotion* m_motion;        // 0x10
-	const hknpShape* m_rootShape;      // 0x18
-	const hknpMaterial* m_material;    // 0x20
-	hkUint32 m_shapeKey;               // 0x28
-};
 
-struct hknpCdBody : public hknpCdBodyBase
-{
-	const hknpShape* m_leafShape;      // 0x30
-	const hkTransformf* m_transform;   // 0x38
-};
 
 // src: Havok 2014.1.0 hkLocalBuffer.h
 template <typename T>

@@ -6,13 +6,17 @@
 #include <type_traits>
 #include <new>
 #include "shared/BSTSmallArrayHeapAllocatorCore.h"
+#include "BSTSingletonSDM.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/SubgraphIdentifier.h"
 
 // @f4 0x140030140
 namespace ns_BGSAnimationSubGraphDataSingleton_ctor {
 class BGSAnimationSubGraphDataSingleton;
 extern BGSAnimationSubGraphDataSingleton* BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton;
 
-template <class T> struct BSTSingletonSDMOpStaticBuffer {};
 template <class T, class Policy> struct BSTSDMTraits { typedef Policy Storage; };
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Storage {};
 template <class T, template <class> class Storage>
@@ -32,11 +36,8 @@ BSTSingletonSDM<BGSAnimationSubGraphDataSingleton, BSTSingletonSDMOpStaticBuffer
     return BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton;
 }
 
-struct BSTScatterTableDefaultKVStorage {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-template <class Key, class Value, class Storage> struct BSTScatterTableEntry;
 template <class Key, class Value, class Storage, class Hash> struct BSTScatterTableTraits {};
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 typedef BSTScatterTableEntry<unsigned, unsigned, BSTScatterTableDefaultKVStorage> SubGraphIndexEntry;
 extern const SubGraphIndexEntry BSTScatterTableKernel_deadbeef;
@@ -467,11 +468,6 @@ BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8> >::~BSTArray();
 
 class BGSKeyword;
 
-// src: PC_PDB_2019 (SubgraphIdentifier, reduced)
-struct SubgraphIdentifier
-{
-    uint64_t uiID;
-};
 
 // src: PC_PDB_2019 (SubGraphData)
 struct SubGraphData
@@ -537,7 +533,6 @@ class BGSAnimationSubGraphDataSingleton {
 public:
     enum Role : int;
 };
-struct SubgraphIdentifier { unsigned __int64 identifier; };
 struct SubGraphData {
     SubgraphIdentifier Identifier;
     BSTSmallArray<const BGSKeyword*, 1> ActorKeywordA, TargetKeywordA;

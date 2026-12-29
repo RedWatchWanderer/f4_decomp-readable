@@ -12,6 +12,7 @@
 #include "shared/ListNode.h"
 #include "shared/TwoPointers.h"
 #include "shared/ValueChainNode.h"
+#include "shared/DynamicMemoryManagementPol.h"
 
 // @f4 0x1407253a0
 namespace ns_PackageList_ctor {
@@ -317,7 +318,6 @@ public:
 class TESPackage : public TESForm {
 };
 
-class DynamicMemoryManagementPol;
 
 // src: modding community
 template <class T, int N, class Policy>

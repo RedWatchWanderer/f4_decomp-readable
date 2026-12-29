@@ -5,6 +5,8 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSTArrayIterator.h"
 
 // src: PDB 1.10.155 (function name; class, base, member, method, parameter and enumerator names, the closure's members,
 // layouts)
@@ -102,39 +104,7 @@ private:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (member, the constructors, the destructor and the comparison with their parameters); the copy
-// constructor member-wise and the destructor empty
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-    BSTArrayConstIterator(const BSTArrayConstIterator& aIt) : pCurrent(aIt.pCurrent) {}
-    ~BSTArrayConstIterator() {}
 
-    bool operator!=(const BSTArrayConstIterator& aCIt) const { return pCurrent != aCIt.pCurrent; }
-
-protected:
-    const T* pCurrent;
-};
-
-// src: PDB 1.10.155 (base, the constructors, the destructor, dereference and increment with their parameters); the copy
-// constructor member-wise and the destructor empty
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-public:
-    BSTArrayIterator(T* apCurrent) : BSTArrayConstIterator<T>(apCurrent) {}
-    BSTArrayIterator(const BSTArrayIterator& aIt) : BSTArrayConstIterator<T>(aIt) {}
-    ~BSTArrayIterator() {}
-
-    T& operator*() const { return const_cast<T&>(*this->pCurrent); }
-    BSTArrayIterator& operator++()
-    {
-        ++this->pCurrent;
-        return *this;
-    }
-};
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: QEmpty, begin, end and the member template
 // ForEach with its parameter); the inline members with their bodies as the template defines them; an empty array

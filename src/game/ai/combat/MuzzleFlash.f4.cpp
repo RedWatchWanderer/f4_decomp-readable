@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <float.h>
 #include <intrin.h>
+#include "shared/BGSEquipIndex.h"
 
 // @f4 0x140fc6ef0
 namespace ns_MuzzleFlash_ctor_Projectile {
@@ -58,10 +59,6 @@ template <class T> class BGSObjectInstanceT : public BGSObjectInstance {
 public:
   BGSObjectInstanceT() : BGSObjectInstance(0, 0) {}
   BGSObjectInstanceT(const BGSObjectInstanceT &r) : BGSObjectInstance(r) {}
-};
-class BGSEquipIndex {
-public:
-  unsigned iIndex;
 };
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:

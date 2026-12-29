@@ -4,17 +4,13 @@
 #include <float.h>
 #include <math.h>
 #include <cmath>
+#include "NiObjectNET.h"
+#include "NiObject.h"
 
 // @f4 0x141ba6840
 namespace ns_NiTimeController_IsEqual {
 // Engine object-model types, declared with only what this translation unit needs.
-class NiObjectNET;
 
-class NiObject : public NiRefObject
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);
-};
 
 class NiTimeController : public NiObject
 {

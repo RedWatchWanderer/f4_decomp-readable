@@ -7,6 +7,7 @@
 #include "NiPoint2.h"
 #include "NiPoint3.h"
 #include <math.h>
+#include "shared/BSTArrayConstIterator.h"
 
 class ScrapHeap {
 public:
@@ -52,17 +53,6 @@ public:
   template <class T> class TPtrAllocation : public TConstPtrAllocation<T> {};
 };
 
-template <class T> class BSTArrayConstIterator {
-public:
-  BSTArrayConstIterator(const T *item) : pCurrent(item) {}
-  const T &operator*() const { return *pCurrent; }
-  BSTArrayConstIterator &operator++() {
-    ++pCurrent;
-    return *this;
-  }
-  bool operator!=(const BSTArrayConstIterator &other) const { return pCurrent != other.pCurrent; }
-  const T *pCurrent;
-};
 
 namespace BSProceduralGeometry {
 // Geometry occupies 80 bytes in the PDB. Its last two flags are at offsets 64 and 65.

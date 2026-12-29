@@ -15,6 +15,7 @@
 #include "shared/OwnedObject.h"
 #include "shared/ScatterEntry.h"
 #include "shared/ScatterTable.h"
+#include "shared/TESCondition.h"
 
 // @f4 0x14056a660
 namespace ns_BGSLocAlias_lambda_95457f20_operator_call {
@@ -135,10 +136,6 @@ struct TESQuest;
 struct BGSLocation;
 struct BGSKeyword;
 
-// TESCondition  // src: PDB 1.10.155
-struct TESCondition {
-    void* head; // +0x00
-};
 
 // Callee declarations
 extern "C" BSFixedString* BSFixedString_ctor_char(BSFixedString* a_string, const char* a_init); // BSFixedString::BSFixedString  src: PDB 1.10.155
@@ -207,7 +204,6 @@ BGSLocAlias::BGSLocAlias(TESQuest* apQuest, uint32_t aiID)
 
 // @f4 0x14056a870
 namespace ns_BGSLocAlias_ctor_BSFixedString {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);

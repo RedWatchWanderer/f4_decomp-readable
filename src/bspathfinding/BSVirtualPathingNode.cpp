@@ -4,6 +4,9 @@
 #include <intrin.h>
 #include <new>
 #include "shared/RefObject.h"
+#include "BSPathingLocation.h"
+#include "shared/MovementMessage.h"
+#include "MemoryManager.h"
 
 // @f4 0x1424fb4c0
 namespace ns_BSVirtualPathingNode_ctor {
@@ -136,16 +139,7 @@ public:
     T* pPtr;
 };
 
-class BSPathingLocation
-{
-public:
-    uint8_t pad00[40];
-    uint16_t usTriangle;
-    uint8_t uiFlags;
-    uint8_t uiClientData;
-};
 
-class MovementMessage;
 
 class BSVirtualPathingNode
 {
@@ -179,7 +173,6 @@ BSVirtualPathingNode::BSVirtualPathingNode(const BSPathingLocation& arLocation, 
 
 // @f4 0x1424fb6c0
 namespace ns_BSVirtualPathingNode_ctor_NiPoint3_BSTSmartPointer {
-struct MemoryManager;
 struct Door;
 struct DoorHandle;
 

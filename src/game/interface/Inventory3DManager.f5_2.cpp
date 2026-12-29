@@ -7,10 +7,10 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <float.h>
+#include "shared/InputEvent.h"
 
 // @f4 0x14128b8b0
 namespace ns_Inventory3DManager_HandleEvent_ThumbstickEvent {
-class InputEvent;
 class IDEvent;
 class ButtonEvent;
 class CharacterEvent;

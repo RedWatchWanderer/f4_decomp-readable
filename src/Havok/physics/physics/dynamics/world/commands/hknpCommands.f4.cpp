@@ -1,6 +1,7 @@
 // Functions of Havok/physics/physics/dynamics/world/commands/hknpCommands in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x14176f830
 namespace ns_hknpApiCommandProcessor_exec {
@@ -8,51 +9,11 @@ typedef unsigned char hkUint8;
 typedef unsigned short hkUint16;
 typedef unsigned int hkUint32;
 
-class __declspec(align(16)) hkVector4f
-{
-public:
-    float m_quad[4];
-};
-class hkQuaternionf
-{
-public:
-    hkVector4f m_vec;
-};
-class hkTransformf
-{
-public:
-    hkVector4f m_rotation[3];
-    hkVector4f m_translation;
-};
 class hknpShape;
 
-struct hkBool
-{
-    operator bool() const { return m_bool != 0; }
-    char m_bool;
-};
 
-template <typename BITS, typename STORAGE>
-class hkFlags
-{
-public:
-    STORAGE m_storage;
-};
 
-template <typename ENUM, typename STORAGE>
-class hkEnum
-{
-public:
-    operator ENUM() const { return (ENUM)m_storage; }
-    STORAGE m_storage;
-};
 
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-    const char* m_stringAndFlag;
-};
 
 struct hknpBodyId
 {
@@ -71,10 +32,6 @@ struct hknpMaterialId
 struct hknpMotionPropertiesId
 {
     hkUint16 m_value;
-};
-struct hknpBodyQualityId
-{
-    hkUint8 m_value;
 };
 struct hknpCollisionFlags
 {
@@ -574,24 +531,7 @@ void hknpApiCommandProcessor::exec(const hkCommand& command)
 namespace ns_hknpSetMaterialFrictionCommand_executeCommand {
 // src: PC_PDB_2019 0x141770ad0  hknpSetMaterialFrictionCommand::executeCommand (Havok 2014.1, hknpApiCommands)
 
-struct hknpMaterialId
-{
-    hkUint16 m_value;
-    __forceinline int value() const { return m_value; }
-};
 
-class hknpMaterial
-{
-public:
-    hknpMaterial(const hknpMaterial& other);
-
-    hkStringPtr m_name;
-    hkUint8 m_pad8[0x12 - 0x08];
-    hkHalf m_dynamicFriction;
-    hkUint8 m_pad14[0x16 - 0x14];
-    hkHalf m_restitution;
-    hkUint8 m_pad18[0x50 - 0x18];
-};
 
 class hknpMaterialLibrary
 {
@@ -676,24 +616,7 @@ void hknpSetMaterialFrictionCommand::executeCommand(hknpWorld* world) const
 namespace ns_hknpSetMaterialRestitutionCommand_executeCommand {
 // src: PC_PDB_2019 0x141770b90  hknpSetMaterialRestitutionCommand::executeCommand (Havok 2014.1, hknpApiCommands)
 
-struct hknpMaterialId
-{
-    hkUint16 m_value;
-    __forceinline int value() const { return m_value; }
-};
 
-class hknpMaterial
-{
-public:
-    hknpMaterial(const hknpMaterial& other);
-
-    hkStringPtr m_name;
-    hkUint8 m_pad8[0x12 - 0x08];
-    hkHalf m_dynamicFriction;
-    hkUint8 m_pad14[0x16 - 0x14];
-    hkHalf m_restitution;
-    hkUint8 m_pad18[0x50 - 0x18];
-};
 
 class hknpMaterialLibrary
 {

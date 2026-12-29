@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "shared/BSIntToType.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -44,11 +45,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 }
 
-// src: PDB 1.10.155 (struct template BSIntToType)
-template <int TypeValue>
-struct BSIntToType
-{
-};
 
 // src: PDB 1.10.155 (function templates CRC: the eight-byte form and the one that picks it by size)
 namespace BSCRC32

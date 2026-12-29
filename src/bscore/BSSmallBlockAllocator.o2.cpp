@@ -4,16 +4,10 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <stddef.h>
+#include "shared/CriticalSection.h"
 
 // @f4 0x141b1bec0
 namespace ns_BSSmallBlockAllocator_ctor {
-struct CriticalSection {
-  void *debugInfo;
-  long lockCount, recursionCount;
-  void *owner;
-  void *semaphore;
-  size_t spinCount;
-};
 extern "C" __declspec(dllimport) void
 InitializeCriticalSection(CriticalSection *);
 extern "C" __declspec(dllimport) void *

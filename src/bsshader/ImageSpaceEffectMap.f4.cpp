@@ -1,5 +1,9 @@
 // Functions of bsshader/ImageSpaceEffectMap in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/NiTMallocInterface.h"
+#include "shared/NiTArray.h"
+#include "shared/NiTPrimitiveArray.h"
+#include "shared/BSShader.h"
 
 // @f4 0x1428d4ea0
 namespace ns_ImageSpaceEffectMap_Setup {
@@ -22,56 +26,8 @@ protected:
     static void UpdateInitState(char* buffer, uint32_t* fence);
 };
 
-template <class T>
-class NiTMallocInterface
-{
-};
 
-template <class T, class Alloc>
-class NiTArray
-{
-public:
-    virtual ~NiTArray();
 
-    void SetSize(uint32_t uiMaxSize);
-
-    void SetAt(uint32_t uiIndex, const T& element)
-    {
-        if (uiIndex >= m_usSize)
-        {
-            m_usSize = (uint16_t)(uiIndex + 1);
-            if (element)
-                m_usESize++;
-        }
-        else
-        {
-            if (element)
-            {
-                if (!m_pBase[uiIndex])
-                    m_usESize++;
-            }
-            else
-            {
-                if (m_pBase[uiIndex])
-                    m_usESize--;
-            }
-        }
-        m_pBase[uiIndex] = element;
-    }
-
-    T GetAt(uint32_t uiIndex) const { return m_pBase[uiIndex]; }
-
-    T* m_pBase;          // +0x08
-    uint16_t m_usMaxSize; // +0x10
-    uint16_t m_usSize;    // +0x12
-    uint16_t m_usESize;   // +0x14
-    uint16_t m_usGrowBy;  // +0x16
-};
-
-template <class T>
-class NiTPrimitiveArray : public NiTArray<T, NiTMallocInterface<T> >
-{
-};
 
 class ImageSpaceManager;
 class ImageSpaceTexture;
@@ -156,45 +112,6 @@ public:
     NiTPrimitiveArray<ImageSpaceEffect*> pEffectList; // +0x10
 };
 
-class BSShader
-{
-public:
-    virtual ~BSShader();
-    uint64_t unk8;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unka0;
-    uint64_t unka8;
-    uint64_t unkb0;
-    uint64_t unkb8;
-    uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
-    uint64_t unkd8;
-    uint64_t unke0;
-    uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-};
 
 class BSImagespaceShader : public BSShader, public ImageSpaceEffect
 {

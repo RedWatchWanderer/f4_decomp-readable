@@ -12,6 +12,8 @@
 #include "shared/HashSlot.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "hknpCollisionTypes.h"
+#include "havok_base.h"
 
 // @f4 0x1414b1450
 namespace ns_hknpMaterialLibrary_addEntry_hknpMaterial {
@@ -23,12 +25,6 @@ struct hknpMaterialIdBaseDiscriminant {};
 
 typedef hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant> hknpMaterialIdBase;
 
-struct hknpMaterialId : public hknpMaterialIdBase
-{
-    hknpMaterialId() {}
-    explicit hknpMaterialId(int v) : hknpMaterialIdBase(v) {}
-    hknpMaterialId(const hknpMaterialIdBase& o) : hknpMaterialIdBase(o.m_value) {}
-};
 
 class hknpMaterial
 {
@@ -146,11 +142,6 @@ hknpMaterialId hknpMaterialLibrary::addEntry(hknpMaterial const& inMaterial) thr
 namespace ns_hknpMaterialLibrary_addEntry_hknpMaterialDescriptor {
 struct hknpMaterialId { unsigned short m_value; enum { INVALID = 0xffff }; };
 
-struct hkStringPtr {
-    int getLength() const;
-    operator const char*() const { return (const char*)((unsigned __int64)m_stringAndFlag & ~1ull); }
-    const char* m_stringAndFlag;
-};
 
 class hknpMaterial { public:
     char pad0[0x1c];
@@ -197,17 +188,7 @@ hknpMaterialId hknpMaterialLibrary::addEntry(const hknpMaterialDescriptor& descr
 
 // @f4 0x1414b1750
 namespace ns_hknpMaterialLibrary_removeEntry {
-// Minimal stand-ins for the Havok types this function touches.
-struct hknpMaterialId
-{
-    unsigned short m_value;
-};
 
-struct hkStringPtr
-{
-    char* m_chars;
-    ~hkStringPtr();
-};
 
 struct hknpMaterial
 {
@@ -236,12 +217,6 @@ struct hkFreeListArray_hknpMaterial
     int           m_reserved;   // +0x14
 };
 
-struct hkReferencedObject
-{
-    void* m_vtable;
-    int   m_refCount;
-    int   m_pad;
-};
 
 struct hknpMaterialLibrary : hkReferencedObject
 {
@@ -280,13 +255,6 @@ void hknpMaterialLibrary::removeEntry(hknpMaterialId id)
 namespace ns_hkArray_dtor_hknpMaterial {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1414b1970)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -488,14 +456,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x1414b1c90
 namespace ns_hkFreeListArray_clear_hknpMaterial_hknpMaterialId_1 {
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-    const char* m_stringAndFlag;
-};
 
-struct hknpMaterialId { unsigned char m_value; };
 
 class hknpMaterial
 {
@@ -510,7 +471,6 @@ public:
 
 namespace hkTrait { template <int B> struct TraitBool {}; }
 
-struct hkContainerHeapAllocator {};
 
 template <typename T, typename A>
 class hkArray
@@ -697,13 +657,6 @@ void* hkFreeListArray_allocate_hknpMaterial(Object* apArg1, Object3* apArg2, voi
 
 // @f4 0x1414b1f20
 namespace ns_hkFreeListArray_clear_hknpMaterial_hknpMaterialId_FreeListArrayOperations {
-// src: PC_PDB_2019 0x1414b1f20
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-    const char* m_stringAndFlag;
-};
 
 template <class T> class hkArray
 {
@@ -716,7 +669,6 @@ public:
     int m_capacityAndFlags;
 };
 
-struct hknpMaterialId { unsigned short m_value; };
 
 class hknpMaterial
 {
@@ -757,13 +709,6 @@ template void hkFreeListArray<hknpMaterial, hknpMaterialId, 8, hknpMaterial::Fre
 namespace ns_hkArray_clearAndDeallocate_hknpMaterial {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1414b1f90)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -903,15 +848,7 @@ int hkArrayBase_hknpMaterial_indexOf(const hkArrayBase<hknpMaterial>& arr, const
 
 // @f4 0x1414b2340
 namespace ns_hkFreeListArray_release_hknpMaterial {
-struct hknpMaterialId
-{
-    uint16_t m_value;
-};
 
-struct hkStringPtr
-{
-    void* m_ptr;
-};
 
 struct hknpMaterial
 {

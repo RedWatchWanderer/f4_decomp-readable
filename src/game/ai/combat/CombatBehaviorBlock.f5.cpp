@@ -9,10 +9,14 @@
 #include "Setting.h"
 #include "shared/BSTHashMapTraits.h"
 #include "shared/BSTScatterTableTraits.h"
+#include "shared/HandleManager.h"
+#include "AITimer.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "BSFixedString.h"
 
 // @f4 0x1410f2020
 namespace ns_CombatBehaviorBlockAttack_Exit {
-class HandleManager;
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -201,12 +205,6 @@ public:
     static bool Execute(Actor* apActor, ANIM aeAnim, ActionInput::Data aData);
 };
 extern float real_ff7fffff;
-class AITimer
-{
-public:
-    float fStartTime;
-    float fTargetTime;
-};
 class CombatBehaviorBlockAttack
 {
 public:
@@ -227,7 +225,6 @@ void CombatBehaviorBlockAttack::Exit()
 
 // @f4 0x1410f2430
 namespace ns_CombatBehaviorBlockThreat_Exit {
-class HandleManager;
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -416,12 +413,6 @@ public:
     static bool Execute(Actor* apActor, ANIM aeAnim, ActionInput::Data aData);
 };
 extern float real_ff7fffff;
-class AITimer
-{
-public:
-    float fStartTime;
-    float fTargetTime;
-};
 class CombatBehaviorBlockThreat
 {
 public:
@@ -471,12 +462,6 @@ public:
     }
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 class IAnimationGraphManagerHolder
 {
@@ -493,14 +478,6 @@ public:
     const T& operator[](unsigned int i) const { return GetData()[i]; }
 };
 
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*> pSinksA, pPendingRegistersA, pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -743,7 +720,6 @@ public:
 template <class T, int N>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * N> > {};
 
-class BSFixedString;
 class CombatDelegateBase;
 class CombatBehaviorTree;
 class CombatEventSource

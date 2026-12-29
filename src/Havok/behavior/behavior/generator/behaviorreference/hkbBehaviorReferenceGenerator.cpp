@@ -8,6 +8,14 @@
 #include "shared/HkReferencedObject.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "shared/hkPseudoRandomGenerator.h"
+#include "shared/hkbEvent.h"
+#include "shared/hkbEventBase.h"
+#include "hkbGeneratorOutput.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
+#include "shared/hkbVariableBindingSet.h"
+#include "shared/hkbVariableBounds.h"
+#include "shared/hkbVariableValue.h"
 
 // @f4 0x1418a99e0
 namespace ns_hkbBehaviorReferenceGenerator_ctor {
@@ -44,37 +52,7 @@ void* hkbBehaviorReferenceGenerator_ctor(Object* apArg1)
 
 // @f4 0x1418a9a40
 namespace ns_hkbBehaviorReferenceGenerator_ctor_2 {
-class hkReferencedObject
-{
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void Destroy();
 
-    uint16_t m_referenceCount;      // 0x08
-    uint16_t m_memSizeAndFlags;     // 0x0a
-
-    void addReference() throw()
-    {
-        if (m_memSizeAndFlags)
-        {
-            long old, desired;
-            do
-            {
-                old = *(long*)&m_referenceCount;
-                desired = old ^ (((old + 1) ^ old) & 0xffff);
-            } while (_InterlockedCompareExchange((long*)&m_referenceCount, desired, old) != old);
-        }
-    }
-};
-
-class hkStringPtr
-{
-public:
-    hkStringPtr(const hkStringPtr& other) throw();
-    const char* m_stringAndFlag;
-};
 
 class hkbNode_ctor_
 {
@@ -186,7 +164,6 @@ namespace ns_hkbBehaviorReferenceGenerator_getChildren {
 // source: Havok/Behavior/Behavior/Generator/BehaviorReference/hkbBehaviorReferenceGenerator.cpp (submit form: comments, line map and layout checks left out; full header: hklayout.h)
 class hkClass;
 struct hkJob;
-class hkPseudoRandomGenerator;
 class hkbBehaviorGraph;
 class hkbBehaviorGraphData;
 class hkbBehaviorGraphStringData;
@@ -194,15 +171,11 @@ class hkbBehaviorJob;
 class hkbBehaviorReferenceGenerator;
 class hkbBindable;
 class hkbCustomIdSelector;
-class hkbEvent;
-class hkbEventBase;
 class hkbEventInfo;
 class hkbEventPayload;
 class hkbGenerateNodesJob;
 struct hkbGenerateNodesJobNodeSetup;
 class hkbGenerator;
-class hkbGeneratorOutput;
-class hkbGeneratorPartitionInfo;
 class hkbGeneratorSyncInfo;
 class hkbNode;
 struct hkbNodeChildInfo;
@@ -211,22 +184,11 @@ struct hkbNodePartitionInfo;
 class hkbStateListener;
 class hkbStateMachine;
 class hkbSymbolIdMap;
-class hkbVariableBindingSet;
-struct hkbVariableBounds;
 class hkbVariableInfo;
-class hkbVariableValue;
 class hkbVariableValueSet;
 enum hkJobSpuType {};
 enum hkJobType {};
 enum hkbNodeType {};
-class hkbGeneratorPartitionInfo
-{
-public:
-	uint32_t m_boneMask[8];
-	unsigned int m_partitionMask[1];
-	short m_numBones;
-	short m_numMaxPartitions;
-};
 class hkbBindable : public hkReferencedObject
 {
 public:

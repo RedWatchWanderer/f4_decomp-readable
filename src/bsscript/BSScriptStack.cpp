@@ -17,6 +17,7 @@
 #include "shared/RefStub.h"
 #include "shared/SavedContext.h"
 #include "shared/Scratch.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x142701ac0
 namespace ns_BSScript_IStackCallbackFunctor_dtor {
@@ -809,7 +810,6 @@ bool Stack::PopFrame() {
 
 // @f4 0x142703d70
 namespace ns_BSScript_Stack_PushFrame {
-class BSFixedString;
 struct BSTSmartPointerIntrusiveRefCount;
 
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
@@ -818,16 +818,7 @@ public:
     T* pPtr;
 };
 
-class BSScrapArrayAllocator {
-public:
-    void* pAllocator;
-    void* pBuffer;
-    uint32_t uiBufferSize;
-};
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {

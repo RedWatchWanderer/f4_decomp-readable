@@ -4,6 +4,7 @@
 #include "shared/GameObject.h"
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141de8890
 namespace ns_finishLoadedObjecthkbTransformVectorModifierInternalState {
@@ -147,12 +148,6 @@ public:
     uint16_t m_memSizeAndFlags;  // +0x0A
 };
 
-struct hkVector4f {
-    float x;
-    float y;
-    float z;
-    float w;
-};
 
 class hkbTransformVectorModifierInternalState : public hkReferencedObject {
 public:

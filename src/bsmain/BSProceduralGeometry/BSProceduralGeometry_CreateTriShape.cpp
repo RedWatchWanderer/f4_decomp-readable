@@ -3,14 +3,15 @@
 #include "NiPoint2.h"
 #include "NiPoint3.h"
 #include "Setting.h"
+#include "shared/NiColorA.h"
+#include "shared/NiColor.h"
+#include "NiAVObject.h"
 
 // src: PC_PDB_2019 0x141cdbcc0 (function name and parameter names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names (T0, I0, ...) are ours; bytes with no
 // member names are gaps named by their offset)
 class BSTriShape;
-class NiColorA;
-class NiPoint3;
 namespace BSProceduralGeometry
 {
     class Geometry;
@@ -44,30 +45,6 @@ class TPtrAllocation : public NiGeometryData::TConstPtrAllocation<T0>
 
 
 // src: PDB 1.10.155 (the constructors, parameter names, members at their offsets, static members, the size, 0x10)
-class NiColor;
-class NiColorA
-{
-public:
-    NiColorA(const NiColorA&, float);
-    NiColorA(const NiColor&, float);
-    NiColorA(const NiColor& arColor);
-    NiColorA(float fR, float fG, float fB, float fA);
-
-    static const NiColorA WHITE;
-    static const NiColorA BLACK;
-    static const NiColorA GREY;
-    static const NiColorA RED;
-    static const NiColorA GREEN;
-    static const NiColorA BLUE;
-    static const NiColorA YELLOW;
-    static const NiColorA PURPLE;
-    static const NiColorA CYAN;
-
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 
 // src: PDB 1.10.155 (the destructor, the constructor, the members used, at their offsets, the size, 0x50, gaps named by their offset)
@@ -136,7 +113,6 @@ class BSLines;
 class BSMeshLODTriShape;
 class BSMultiStreamInstanceTriShape;
 class BSSubIndexTriShape;
-class NiAVObject;
 class NiDefaultAVObjectPalette;
 class NiNode;
 class NiPick;

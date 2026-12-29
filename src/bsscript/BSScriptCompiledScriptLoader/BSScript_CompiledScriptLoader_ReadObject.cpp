@@ -7,6 +7,8 @@
 #include <new>
 #include <string.h>
 #include <stdlib.h>
+#include "shared/BSIntToType.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
 
 extern "C" int atexit(void (*)(void));
 
@@ -47,7 +49,6 @@ extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_b541d19
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_53122849_vftable[];
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_17f62e19_vftable[];
 
-template <int N> struct BSIntToType { enum { value = N }; };
 namespace BSCRC32
 {
     void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiData, unsigned int auiStart);
@@ -330,9 +331,6 @@ namespace BSScript
     };
 }
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
 
 template <class TKey>
 struct BSTScatterTableDefaultHashPolicy

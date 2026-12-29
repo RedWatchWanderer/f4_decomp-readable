@@ -21,6 +21,12 @@
 #include "shared/BSIntToType.h"
 #include "shared/BSNavmeshEdgeExtraInfo.h"
 #include "shared/BSNavmeshTriangleEdgePortal.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTSetKeyValuePolicy.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x1424ace00
 namespace ns_BSNavmesh_DoClearNavMesh {
@@ -295,13 +301,6 @@ struct BSNavmeshTriangle
     void ClearEdgeExtraInfo(int aiEdge) { uiEdgeFlags &= ~(1 << aiEdge); }
 };
 
-// src: PC_PDB_2019 (BSNavmeshEdgeExtraInfo, 12 bytes)
-struct BSNavmeshEdgeExtraInfo
-{
-    int iType;                    // 0x00
-    unsigned int uiPortalFormID;  // 0x04
-    unsigned short usTriangle;    // 0x08
-};
 
 struct BSNavmeshVertex;
 
@@ -1307,47 +1306,8 @@ namespace ns_BSNavmesh_CloneTriangleSettings {
 
 class ScrapHeap;
 
-// src: PDB 1.10.155 (members, the constructor, QBuffer and Deallocate); a private stand-in until include/ has it
-class BSScrapArrayAllocator
-{
-public:
-    BSScrapArrayAllocator() : pScrapHeap(0), pBuffer(0), uiAllocSize(0) {}
 
-    void* QBuffer() { return pBuffer; }
-    void Deallocate();
 
-    ScrapHeap* pScrapHeap;
-    void* pBuffer;
-    unsigned int uiAllocSize;
-};
-
-// src: PDB 1.10.155 (member, the constructor and comparison)
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-
-    bool operator!=(const BSTArrayConstIterator& other) const { return pCurrent != other.pCurrent; }
-
-protected:
-    const T* pCurrent;
-};
-
-// src: PDB 1.10.155 (base, the constructor, dereference and increment)
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-public:
-    BSTArrayIterator(T* apCurrent) : BSTArrayConstIterator<T>(apCurrent) {}
-
-    T& operator*() const { return const_cast<T&>(*this->pCurrent); }
-    BSTArrayIterator& operator++()
-    {
-        ++this->pCurrent;
-        return *this;
-    }
-};
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: the constructor, the destructor, Clear, QEmpty,
 // begin, end and operator[] with their parameters); the inline members with their bodies as the template defines them;
@@ -1833,12 +1793,6 @@ public:
   int eState;
   NiPointer<BSNavmeshObstacleData> spObstacle;
 };
-class BSTObjectArenaScrapAllocBase {
-  void *scrapHeap;
-
-public:
-  BSTObjectArenaScrapAllocBase();
-};
 class BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
 public:
   void *Allocate(unsigned) const;
@@ -2237,7 +2191,6 @@ struct BSNavmeshClosedDoorInfo {
 
 struct BSNavmeshVertex;
 struct BSNavmeshTriangle;
-struct BSNavmeshEdgeExtraInfo;
 struct BSNavmeshTriangleDoorPortal;
 
 class BSNavmesh : public BSIntrusiveRefCounted {
@@ -3100,10 +3053,7 @@ public:
   };
 };
 
-struct BSTScatterTableDefaultKVStorage {};
-struct BSTSetKeyValuePolicy {};
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
-template <class E> struct BSTScatterTableHeapAllocator {};
 template <class K, class V, class S> struct BSTScatterTableEntry {
   K key;
   V value;

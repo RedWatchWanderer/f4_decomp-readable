@@ -15,6 +15,9 @@
 #include "shared/BGSOpenCloseForm.h"
 #include "shared/FormFactoryBase.h"
 #include "shared/TESMagicTargetForm.h"
+#include "NiPointer.h"
+#include "TESObjectREFR.h"
+#include "TESForm.h"
 
 // @f4 0x1404c2d70
 namespace ns_BGSTextureSet_ctor {
@@ -317,47 +320,7 @@ public:
     const char* data;
 };
 
-// src: PC_PDB_2019 (class name)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
-
-// A reference-counted pointer.  src: PC_PDB_2019
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* pointer)
-    {
-        T* previous = object;
-        if (previous != pointer) {
-            if (pointer) {
-                pointer->IncRefCount();
-            }
-            object = pointer;
-            if (previous) {
-                previous->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    operator T*() const { return object; }
-
-    T* object;
-};
 
 // A scene graph node.  src: PC_PDB_2019 (class name)
 class NiAVObject : public NiRefObject {
@@ -428,71 +391,7 @@ public:
 // Gives a scene graph object its name.  src: reasoned description
 void NiObjectNET_SetName_2(NiAVObject* object, const BSFixedString& name);
 
-class TESObjectREFR;
 
-// A form record.  src: PC_PDB_2019 (class name)
-class TESForm {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk1A();
-    virtual void Unk1B();
-    virtual void Unk1C();
-    virtual void Unk1D();
-    virtual void Unk1E();
-    virtual void Unk1F();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk2A();
-    virtual void Unk2B();
-    virtual void Unk2C();
-    virtual void Unk2D();
-    virtual void Unk2E();
-    virtual void Unk2F();
-    virtual void Unk30();
-    virtual void Unk31();
-    virtual void Unk32();
-    virtual void Unk33();
-    virtual void Unk34();
-    virtual void Unk35();
-    virtual void Unk36();
-    virtual void Unk37();
-    virtual void Unk38();
-    virtual void Unk39();
-    virtual const char* GetFormEditorID() const;   // src: reasoned name
-};
 
 // src: PC_PDB_2019 (class name)
 class BGSTextureSet : public TESForm {
@@ -872,7 +771,6 @@ template <class T> struct BSTSmartPointer {
 };
 
 enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_DEFAULT };
-class MemoryManager;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);
 extern void *MemoryManager_Allocate(MemoryManager *self, size_t aSize,
                            unsigned auiAlignment, bool abAlignmentRequired);
@@ -993,23 +891,6 @@ private:
     uint32_t previous;
 };
 
-class TESForm
-{
-public:
-    void SetFormID(uint32_t formID, bool updateFile)
-    {
-        typedef void (*SetFormIDFn)(TESForm*, uint32_t, bool);
-        const SetFormIDFn* methods = *reinterpret_cast<const SetFormIDFn* const*>(this);
-        methods[0x41](this, formID, updateFile);
-    }
-
-    void SetFormEditorID(const char* editorID)
-    {
-        typedef bool (*SetFormEditorIDFn)(TESForm*, const char*);
-        const SetFormEditorIDFn* methods = *reinterpret_cast<const SetFormEditorIDFn* const*>(this);
-        methods[0x3b](this, editorID);
-    }
-};
 
 class BGSTextureSet : public TESForm
 {

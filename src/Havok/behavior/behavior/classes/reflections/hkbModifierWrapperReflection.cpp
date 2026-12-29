@@ -7,6 +7,8 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141de5820
 namespace ns_finishLoadedObjecthkbModifierWrapper {
@@ -44,14 +46,6 @@ void cleanupLoadedObjecthkbModifierWrapper(Object* apArg1)
 namespace ns_getVtablehkbModifierWrapper {
 // src: PC_PDB_2019 0x141de5860
 
-// The flag a Havok object is built with when it is created from loaded data.
-class hkFinishLoadedObjectFlag
-{
-public:
-    hkFinishLoadedObjectFlag() : m_flag(0) {}
-
-    int m_flag;
-};
 
 // The constraint data base; its constructor is external.
 class hkbNode
@@ -106,64 +100,12 @@ void* hkbModifierWrapper_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
 namespace ns_hkRefPtr_hkbModifier_dtor {
 // src: PC_PDB_2019 0x141de58d0
 
-// Havok's reference-counted base object. The reference count and the
-// memory-size flags share one 32-bit word at +0x8.
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void getClassType();
-    virtual void calcContentStatistics();
-    virtual void deleteThisReferencedObject();
-
-    void removeReference()
-    {
-        if (m_memSizeAndFlags == 0)
-            return;
-
-        long oldValue;
-        long newValue;
-        do
-        {
-            oldValue = m_referenceCountAndFlags;
-            newValue = (long)(((unsigned long)oldValue & 0xffff0000UL) |
-                              (((unsigned long)oldValue - 1) & 0xffffUL));
-        } while (_InterlockedCompareExchange(&m_referenceCountAndFlags, newValue, oldValue) != oldValue);
-
-        if ((unsigned short)newValue == 0)
-            deleteThisReferencedObject();
-    }
-
-    union
-    {
-        long m_referenceCountAndFlags;   // 0x08
-        struct
-        {
-            unsigned short m_referenceCount;
-            unsigned short m_memSizeAndFlags;
-        };
-    };
-};
 
 // A behavior modifier; only the inherited reference handling is used here.
 class hkbModifier : public hkReferencedObject
 {
 };
 
-// A counted pointer to a Havok object; releasing it drops one reference.
-template <typename T>
-class hkRefPtr
-{
-public:
-    ~hkRefPtr()
-    {
-        if (m_pntr != 0)
-            m_pntr->removeReference();
-        m_pntr = 0;
-    }
-
-    T* m_pntr;
-};
 
 template class hkRefPtr<hkbModifier>;
 }   // namespace ns_hkRefPtr_hkbModifier_dtor

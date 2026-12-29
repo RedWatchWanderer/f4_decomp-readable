@@ -16,28 +16,13 @@ namespace ns_hkbDetectCloseToGroundModifier_createInternalState {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-};
 
 struct hkMemoryRouter {
     unsigned char m_pad[0x58];
     hkMemoryAllocator* m_heap;
 };
 
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject();
-};
 
-class hkReferencedObject : public hkBaseObject {
-public:
-    unsigned int m_memSizeAndRefCount;
-
-    hkReferencedObject() : m_memSizeAndRefCount(0xffff0001u) {}
-};
 
 class hkbDetectCloseToGroundModifierInternalState : public hkReferencedObject {
 public:

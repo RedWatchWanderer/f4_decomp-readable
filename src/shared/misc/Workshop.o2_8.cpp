@@ -4,6 +4,7 @@
 #include "NiTransform.h"
 #include "hkPlanarPrelude.h"
 #include "BSFixedString.h"
+#include "NiAVObject.h"
 
 // @f4 0x1401fe310
 namespace ns_Workshop_lambda_2bee5597_operator_call {
@@ -221,14 +222,6 @@ class bhkNPCollisionObject
   public:
     bool GetTransform(hkTransformf &arTransf) const;
 };
-class NiAVObject
-{
-  public:
-    char objectNet[0x28];
-    NiAVObject *m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-};
 
 static inline void FromPhysics(NiTransform &dest, const hkTransformf &body)
 {
@@ -279,9 +272,6 @@ void ComputeBodyTransf(NiAVObject *ap3D, const NiTransform &arCurTransf, const b
 
 // @f4 0x1401fec30
 namespace ns_ComputeBodyTransf_Workshop {
-struct NiTransform;
-struct NiAVObject;
-struct hkTransformf;
 
 struct bhkNPCollisionObject  // src: PDB 1.10.155
 {

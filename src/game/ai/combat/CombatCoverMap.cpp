@@ -22,6 +22,10 @@
 #include "shared/PoolEntry.h"
 #include "shared/PoolOwner.h"
 #include "shared/RemovedEntry.h"
+#include "shared/ScatterEntry.h"
+#include "shared/BSTArrayIterator.h"
+#include "BSTSingletonSDM.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x141003950
 namespace ns_CombatCoverMap_lambda_3917b636_operator_call {
@@ -669,19 +673,6 @@ public:
     static bool FixCoverEdge(CombatCoverEdge& arEdge);
 };
 
-template <class T>
-class BSTArrayIterator {
-public:
-    BSTArrayIterator(T* apPtr) : pPtr(apPtr) {}
-    T& operator*() const { return *pPtr; }
-    BSTArrayIterator& operator++()
-    {
-        ++pPtr;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& rhs) const { return pPtr != rhs.pPtr; }
-    T* pPtr;
-};
 
 template <class T>
 class SegmentArray {
@@ -790,7 +781,6 @@ class CombatCoverReservation;
 class CombatCoverMap;
 extern "C" CombatCoverMap* BSTSingletonSDMBase_pinstanceS_CombatCoverMap;
 
-template <class T> struct BSTSingletonSDMOpStaticBuffer {};
 template <class T, class Policy> struct BSTSDMTraits { typedef Policy Storage; };
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Storage {};
 template <class T> class BSTSingletonSDM
@@ -817,7 +807,6 @@ public:
 
 template <class Key, class Value> struct BSTScatterTableEntry;
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 template <class Key, class Value> class BSTScatterTableKernel
     : BSTScatterTableTraits<Key, Value>, BSTScatterTableDefaultHashPolicy<Key> {
@@ -2835,12 +2824,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint32_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 // src: modding community
 struct BSTScatterTable;
@@ -3100,12 +3083,6 @@ void* BSTScatterTableBase_RemoveImpl_CombatCoverReservation(UnkMap* map, const u
 
 // @f4 0x141007b80
 namespace ns_BSTScatterTableKernel_SetAt_CombatCoverReservation_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

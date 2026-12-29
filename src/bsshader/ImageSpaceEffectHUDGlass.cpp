@@ -9,6 +9,9 @@
 #include <new>
 #include "BSTArray.h"
 #include "shared/HandleOwner.h"
+#include "shared/ImageSpaceEffectParam.h"
+#include "shared/Shader.h"
+#include "Setting.h"
 
 // @f4 0x1428d65d0
 namespace ns_ImageSpaceEffectHUDGlass_KillSDM {
@@ -385,7 +388,6 @@ struct Context
 extern "C" __declspec(thread) BSGraphics::Context* BSGraphics_pCurContext; // BSGraphics::pCurrentContext  // src: PDB 1.10.155
 
 struct BSDynamicTriShape;
-struct ImageSpaceEffectParam;
 
 struct ImageSpaceManager
 {
@@ -961,9 +963,7 @@ void BSImagespaceShaderHUDGlassCopy::RestoreGeometry() {
 // @f4 0x1428d7660
 namespace ns_BSImagespaceShaderHUDGlassCopy_Render {
 struct BSTriShape;
-struct ImageSpaceEffectParam;
 
-struct Shader { uint64_t unk00; };
 struct GeometryProvider
 {
     uint64_t unk00, unk08, unk10, unk18, unk20, unk28;
@@ -1198,15 +1198,7 @@ int init_bDoHUDQuads()
 
 // @f4 0x142b500e0
 namespace ns_init_bDoHUDQuadsMerge {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -1259,16 +1251,7 @@ void atexit_Blur2Tex() { ImageSpaceTexture_dtor(&Blur2Tex); }
 
 // @f4 0x142c0bab0
 namespace ns_atexit_bDoHUDQuads {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bDoHUDQuads;
@@ -1288,16 +1271,7 @@ void DestroyINISetting_bDoHUDQuads_Display()
 
 // @f4 0x142c0baf0
 namespace ns_atexit_bDoHUDQuadsMerge {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bDoHUDQuadsMerge;
@@ -1317,16 +1291,7 @@ void DestroyINISetting_bDoHUDQuadsMerge_Display()
 
 // @f4 0x142c0bb30
 namespace ns_atexit_fHUDQuadsOffset {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fHUDQuadsOffset;

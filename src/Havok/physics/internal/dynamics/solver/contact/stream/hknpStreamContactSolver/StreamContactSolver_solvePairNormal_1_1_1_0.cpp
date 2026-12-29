@@ -1,12 +1,10 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
 
 struct hknpBodyIdBaseDiscriminant;
 struct hknpSolverVelocity;
 
-struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
-{
-};
 
 struct hknpStreamContactJacobian
 {

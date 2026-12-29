@@ -6,6 +6,7 @@
 #include <atomic>
 #include <stddef.h>
 #include <new>
+#include "shared/RefCounted.h"
 
 // @f4 0x141c348d0
 namespace ns_NiBoolTimelineInterpolator_LoadBinary {
@@ -178,11 +179,6 @@ extern "C" {
     void NiKeyBasedInterpolator_dtor(void* param);
 }
 
-struct RefCounted {
-    void* vtable;
-    int32_t refCount;
-    uint32_t pad;
-};
 
 struct RefCountedVTable {
     void* unk_0;

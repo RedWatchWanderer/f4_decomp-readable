@@ -11,6 +11,10 @@
 #include "shared/InstancePool.h"
 #include "shared/PoolState.h"
 #include "shared/Shared.h"
+#include "TESForm.h"
+#include "shared/RefObject.h"
+#include "shared/CombatObjectBase.h"
+#include "shared/CombatInventoryItemMagicT.h"
 
 // @f4 0x1410679c0
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterLight_TESForm {
@@ -84,7 +88,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_39 {
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -173,7 +176,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_41 {
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -262,7 +264,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_43 {
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -351,7 +352,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_45 {
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -440,7 +440,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagi
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -529,7 +528,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_47 {
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -618,7 +616,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagi
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -707,7 +704,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_49 {
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -858,7 +854,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagic
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -947,7 +942,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_51 {
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -1036,7 +1030,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_53 {
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -1125,7 +1118,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagic
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -1214,7 +1206,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagic
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -1303,7 +1294,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_55 {
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -1391,7 +1381,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagic
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -1480,7 +1469,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_57 {
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -1646,7 +1634,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_59 {
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -1735,7 +1722,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_61 {
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -1885,7 +1871,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagic
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -2023,7 +2008,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagic
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -2112,7 +2096,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagic
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -2201,7 +2184,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_63 {
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -2290,7 +2272,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagic
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -4653,14 +4634,6 @@ void Object::CombatInventoryItemPotion_dtor()
 
 // @f4 0x14106c3f0
 namespace ns_CombatInventoryItemScroll_dtor {
-// Reference-counted engine object (NiRefObject layout).
-class RefObject
-{
-public:
-    virtual ~RefObject();
-
-    volatile long refCount;  // 0x08
-};
 
 // Owner of a counted reference at 0x18.
 struct ReferenceHolder
@@ -5625,14 +5598,12 @@ void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterOffens
 
 // @f4 0x14106cf20
 namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterParalyze {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
-class CombatObjectBase;
 
 template <class Product>
 struct IBSTCreator
@@ -5874,8 +5845,6 @@ void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterSummon
 
 // @f4 0x14106d160
 namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterTargetEffect {
-// src: RTTI -- IBSTCreator<CombatObjectBase> vftable is the vtable installed into the created object.
-class CombatObjectBase {};
 template <class T> class IBSTCreator {
 public:
     virtual void Create();
@@ -7566,7 +7535,6 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 
 // @f4 0x14106d8b0
 namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster {
-class CombatObjectBase;
 
 template <class Object>
 class IBSTCreator {
@@ -7577,7 +7545,6 @@ public:
 template <class Object>
 IBSTCreator<Object>::~IBSTCreator() {}
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -8136,8 +8103,6 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 
 // @f4 0x14106db30
 namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterSummon {
-struct MemoryManager;
-class CombatObjectBase;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
@@ -8720,8 +8685,6 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 
 // @f4 0x14106ddb0
 namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_3 {
-class CombatObjectBase;
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -12153,7 +12116,6 @@ namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemMagic_C
 // with its factory manager on construction and unregisters when it is released.
 // src: RTTI (?$AutoRegisterCreator@... and its IBSTCreator<CombatObjectBase> base vtable).
 
-class CombatObjectBase;
 
 template <class T>
 class IBSTCreator {
@@ -12165,8 +12127,6 @@ public:
 class CombatInventoryItemMagic;
 class CombatMagicCasterDisarm;
 
-template <class TItem, class TCaster>
-class CombatInventoryItemMagicT;
 
 template <class T, uint32_t N>
 class BSTCreateFactoryManager;
@@ -14718,7 +14678,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 
 // @f4 0x14106f840
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterRestore {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -14752,7 +14711,6 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatInventoryItemMagicT_Com
 
 // @f4 0x14106f890
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterScript {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -14787,13 +14745,11 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatInventoryItemMagicT_Com
 // @f4 0x14106f8e0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterStagger {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -14821,13 +14777,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 // @f4 0x14106f930
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterSummon {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -14854,7 +14808,6 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 
 // @f4 0x14106f980
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect {
-class CombatObjectBase;
 
 template <class Object>
 class IBSTCreator {
@@ -14865,7 +14818,6 @@ public:
 template <class Object>
 IBSTCreator<Object>::~IBSTCreator() {}
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -14886,13 +14838,11 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_scalar_deleting_dtor_CombatIn
 // @f4 0x14106f9d0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterWard {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -14920,13 +14870,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 // @f4 0x14106fa20
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterArmor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -14953,7 +14901,6 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 
 // @f4 0x14106fa70
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterBoundItem {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -14987,7 +14934,6 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatInventoryItemMagicT_Com
 
 // @f4 0x14106fac0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterChameleon {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -15003,7 +14949,6 @@ inline void GameHeapFree(void* memory)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
 }
 
-class CombatObjectBase;
 
 // Factory interface for creating objects of type T.  src: RTTI
 template <class T>
@@ -15033,13 +14978,11 @@ CombatObjectCreator* CombatObjectCreator::AutoRegisterCreator_scalar_deleting_dt
 // @f4 0x14106fb10
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterCloak {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -15066,7 +15009,6 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 
 // @f4 0x14106fb60
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterDisarm {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -15101,13 +15043,11 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatInventoryItemMagicT_Com
 // @f4 0x14106fbb0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterInvisibility {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -15134,7 +15074,6 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 
 // @f4 0x14106fc00
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterLight {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -15168,7 +15107,6 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatInventoryItemMagicT_Com
 
 // @f4 0x14106fc50
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterOffensive {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -15203,13 +15141,11 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatInventoryItemMagicT_Com
 // @f4 0x14106fca0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterParalyze {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -15237,13 +15173,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 // @f4 0x14106fcf0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterReanimate {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -15271,13 +15205,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 // @f4 0x14106fd40
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterRestore {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -15304,8 +15236,6 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 
 // @f4 0x14106fd90
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterScript {
-class CombatObjectBase;
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
@@ -15345,7 +15275,6 @@ template class IBSTCreator<CombatObjectBase>;
 
 // @f4 0x14106fde0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterStagger {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -15379,7 +15308,6 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatInventoryItemMagicT_Com
 
 // @f4 0x14106fe30
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterSummon {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -15414,13 +15342,11 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatInventoryItemMagicT_Com
 // @f4 0x14106fe80
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -15447,7 +15373,6 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 
 // @f4 0x14106fed0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterWard {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -15481,7 +15406,6 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatInventoryItemMagicT_Com
 
 // @f4 0x14106ff20
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterArmor_CombatObjectBase {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -15515,7 +15439,6 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatMagicCasterArmor_Scalar
 
 // @f4 0x14106ff70
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterBoundItem_CombatObjectBase {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -15550,13 +15473,11 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatMagicCasterBoundItem_Sc
 // @f4 0x14106ffc0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterChameleon_CombatObjectBase {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -15583,7 +15504,6 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 
 // @f4 0x141070010
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterCloak_CombatObjectBase {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -15618,13 +15538,11 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatMagicCasterCloak_Scalar
 // @f4 0x141070060
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterDisarm_CombatObjectBase {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -15651,7 +15569,6 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 
 // @f4 0x1410700b0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterInvisibility_CombatObjectBase {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -15686,13 +15603,11 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatMagicCasterInvisibility
 // @f4 0x141070100
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterLight_CombatObjectBase {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -15719,7 +15634,6 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 
 // @f4 0x141070150
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterOffensive_CombatObjectBase {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -15754,13 +15668,11 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatMagicCasterOffensive_Sc
 // @f4 0x1410701a0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterParalyze_CombatObjectBase {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -15788,13 +15700,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 // @f4 0x1410701f0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterReanimate_CombatObjectBase {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -15850,13 +15760,11 @@ CombatObjectCreator* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterR
 // @f4 0x141070290
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterScript_CombatObjectBase {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -15883,7 +15791,6 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 
 // @f4 0x1410702e0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterStagger_CombatObjectBase {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -15927,7 +15834,6 @@ extern PoolState MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
 void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
 
-class CombatObjectBase;
 
 template <class T>
 class IBSTCreator
@@ -15987,13 +15893,11 @@ CombatMagicCasterTargetEffectCreator* AutoRegisterCreator_scalar_deleting_dtor_C
 // @f4 0x1410703d0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterWard_CombatObjectBase {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -16021,13 +15925,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 // @f4 0x141070420
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterArmor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -16055,13 +15957,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141070470
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterBoundItem {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -16089,13 +15989,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x1410704c0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterChameleon {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -16123,13 +16021,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141070510
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterCloak {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -16157,13 +16053,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141070560
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterDisarm {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -16191,13 +16085,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x1410705b0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterInvisibility {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -16225,13 +16117,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141070600
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterLight {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -16259,13 +16149,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141070650
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterOffensive {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -16292,8 +16180,6 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 
 // @f4 0x1410706a0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterParalyze {
-class CombatObjectBase;
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
@@ -16334,13 +16220,11 @@ template class IBSTCreator<CombatObjectBase>;
 // @f4 0x1410706f0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterReanimate {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -16368,13 +16252,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141070740
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterRestore {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -16402,13 +16284,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141070790
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterScript {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -16435,7 +16315,6 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 
 // @f4 0x1410707e0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterStagger {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -16451,7 +16330,6 @@ inline void GameHeapFree(void* memory)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
 }
 
-class CombatObjectBase;
 
 // Factory interface that creates objects of a base type.  src: RTTI
 template <class Base>
@@ -16484,13 +16362,11 @@ CombatObjectCreator* CombatObjectCreator::AutoRegisterFactory_scalar_deleting_dt
 // @f4 0x141070830
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterSummon {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -16518,13 +16394,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141070880
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterTargetEffect {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -16552,13 +16426,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x1410708d0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterWard {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -16586,13 +16458,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141070920
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterArmor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -16620,13 +16490,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141070970
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterBoundItem {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -16654,13 +16522,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x1410709c0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterChameleon {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -16688,13 +16554,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141070a10
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterCloak {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -16722,13 +16586,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141070a60
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterDisarm {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -16756,13 +16618,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141070ab0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterInvisibility {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -16790,13 +16650,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141070b00
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterLight {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -16824,13 +16682,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141070b50
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterOffensive {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -16857,7 +16713,6 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 
 // @f4 0x141070ba0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterParalyze {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -16890,13 +16745,11 @@ IBSTCreator<CombatObjectBase>* CombatObjectBaseCreator_ScalarDeletingDestructor(
 // @f4 0x141070bf0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterReanimate {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -16924,13 +16777,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141070c40
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterRestore {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -16958,13 +16809,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141070c90
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterScript {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -17021,7 +16870,6 @@ CombatObjectCreator* CombatObjectCreator::AutoRegisterFactory_scalar_deleting_dt
 
 // @f4 0x141070d30
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterSummon {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -17054,13 +16902,11 @@ IBSTCreator<CombatObjectBase>* AutoRegisterFactory_scalar_deleting_dtor_CombatIn
 // @f4 0x141070d80
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -17088,13 +16934,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141070dd0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterWard {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -17122,13 +16966,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141070e20
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterArmor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -17186,13 +17028,11 @@ template class IBSTCreator<CombatObjectBase>;
 // @f4 0x141070ec0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterChameleon {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -17220,13 +17060,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141070f10
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterCloak {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -17254,13 +17092,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141070f60
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterDisarm {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -17288,13 +17124,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141070fb0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterInvisibility {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -17322,13 +17156,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141071000
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterLight {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -17356,13 +17188,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141071050
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterOffensive {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -17444,13 +17274,11 @@ template AutoRegisterFactory<
 // @f4 0x1410710f0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterReanimate {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -17478,13 +17306,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141071140
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterRestore {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -17512,13 +17338,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141071190
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterScript {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -17546,13 +17370,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x1410711e0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterStagger {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -17580,13 +17402,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141071230
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterSummon {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -17614,13 +17434,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141071280
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -17648,13 +17466,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x1410712d0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterWard {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -17682,13 +17498,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141071320
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterArmor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -17716,13 +17530,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141071370
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterBoundItem {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -17770,13 +17582,11 @@ void* DeleteCombatObjectCreator(void* creator, unsigned int flags)
 // @f4 0x141071410
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterCloak {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -17804,13 +17614,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141071460
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterDisarm {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -17838,13 +17646,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x1410714b0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterInvisibility {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -17872,13 +17678,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141071500
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterLight {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -17906,13 +17710,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141071550
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterOffensive {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -17940,13 +17742,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x1410715a0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterParalyze {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -17974,13 +17774,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x1410715f0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterReanimate {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -18008,13 +17806,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141071640
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterRestore {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -18042,13 +17838,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141071690
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterScript {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -18076,13 +17870,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x1410716e0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterStagger {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -18110,13 +17902,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141071730
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterSummon {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -18144,13 +17934,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141071780
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -18177,14 +17965,12 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 
 // @f4 0x1410717d0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterWard {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
-class CombatObjectBase;
 
 template <class Product>
 class IBSTCreator
@@ -18211,13 +17997,11 @@ IBSTCreator<CombatObjectBase>* IBSTCreator<CombatObjectBase>::AutoRegisterFactor
 // @f4 0x141071820
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterArmor_CombatObjectBase {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -18245,13 +18029,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141071870
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterBoundItem_CombatObjectBase {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -18279,13 +18061,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x1410718c0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterChameleon_CombatObjectBase {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -18313,13 +18093,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141071910
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterCloak_CombatObjectBase {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -18347,13 +18125,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141071960
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterDisarm_CombatObjectBase {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -18381,13 +18157,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x1410719b0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterInvisibility_CombatObjectBase {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -18415,13 +18189,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141071a00
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterLight_CombatObjectBase {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -18448,7 +18220,6 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 
 // @f4 0x141071a50
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterOffensive_CombatObjectBase {
-class CombatObjectBase;
 
 extern int MemoryManager_Instance_uiinitFence;
 extern BSSpinLock MemoryManager_Instance_cbuffer;
@@ -18492,13 +18263,11 @@ void* LocalCreator::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterOf
 // @f4 0x141071aa0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterParalyze_CombatObjectBase {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -18526,13 +18295,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141071af0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterReanimate_CombatObjectBase {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>

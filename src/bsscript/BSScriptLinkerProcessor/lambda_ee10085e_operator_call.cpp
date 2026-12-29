@@ -7,6 +7,8 @@
 #include "BSScript_ICachedErrorMessage.h"
 #include "BSScrapArray.h"
 #include <new>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableScrapAllocator.h"
 
 class ScrapHeap {
 public:
@@ -343,9 +345,7 @@ extern "C" void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger_(
 
 namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
 
-struct BSTScatterTableDefaultKVStorage;
 template<class K> struct BSTScatterTableDefaultHashPolicy;
-template<class Entry> class BSTScatterTableScrapAllocator;
 template<class K, class V, class Store> struct BSTScatterTableEntry {
     K key;
     V value;

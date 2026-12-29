@@ -4,6 +4,8 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "shared/ReadWriteLock.h"
+#include "shared/TESEnchantableForm.h"
+#include "shared/Form.h"
 
 // @f4 0x14047e410
 namespace ns_TESObjectREFR_GetCurrentCharge {
@@ -37,10 +39,6 @@ public:
     virtual ~TESBoundObject();
 };
 
-class TESEnchantableForm {
-public:
-    virtual ~TESEnchantableForm();
-};
 
 
 struct BSExtraData {
@@ -255,12 +253,6 @@ extern float real_7f7fffff; // the "no value" marker
 
 float ExtraDataList_GetLightFade(void* value);
 
-// src: reasoned
-struct Form
-{
-    uint8_t unk00[0x1A];
-    uint8_t formType; // 0x1A
-};
 
 // src: reasoned
 struct Owner
@@ -289,12 +281,6 @@ float Owner::TESObjectREFR_GetFade(float base)
 
 // @f4 0x14047e9e0
 namespace ns_TESObjectREFR_GetEndDistanceCap {
-// src: PDB 1.10.155
-struct TESForm
-{
-    uint8_t pad00[0x1a];
-    uint8_t cFormType;
-};
 
 // src: PDB 1.10.155
 struct __declspec(align(16)) OBJ_REFR

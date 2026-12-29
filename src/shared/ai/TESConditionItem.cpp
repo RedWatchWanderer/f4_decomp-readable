@@ -9,6 +9,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
+#include "SCRIPT_PARAMETER.h"
 
 // @f4 0x14072bac0
 namespace ns_TESConditionItem_lambda_3917b636_operator_call {
@@ -294,12 +295,6 @@ public:
     uint32_t m_actualChunkSize;
 };
 
-// src: modding community (script parameter layout)
-struct SCRIPT_PARAMETER {
-    const char* pParamName;
-    uint32_t eParamType;
-    bool bOptional;
-};
 
 // One 0x50-byte entry of the script function table.  src: modding community
 struct SCRIPT_FUNCTION {

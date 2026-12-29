@@ -13,6 +13,11 @@
 #include "Setting.h"
 #include <math.h>
 #include <xmmintrin.h>
+#include "NiTransform.h"
+#include "NiExtraData.h"
+#include "NiPointer.h"
+#include "shared/BSInputEventUser.h"
+#include "BSScaleformExternalTexture.h"
 
 // @f4 0x141257b90
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -57,19 +62,12 @@ public:
     float m_fZ;
 };
 
-class NiTransform {
-public:
-    NiMatrix3 m_Rotate;      // 0x0
-    NiPoint3 m_Translate;    // 0x30
-    float m_fScale;          // 0x3c
-};
 
 
 class NiRTTI;
 class NiCamera;
 class NiNode;
 class NiTimeController;
-class NiExtraData;
 
 class NiUpdateData {
 public:
@@ -130,22 +128,6 @@ public:
     unsigned short m_usGrowBy;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        T* pTemp = m_pObject;
-        if (pTemp)
-            pTemp->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiNode : public NiAVObject {
 public:
@@ -333,12 +315,6 @@ public:
     int RefCount;            // 0x8 (Scaleform RefCountBase)
 };
 
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser();
-
-    bool bInputEventHandlingEnabled;   // 0x8
-};
 
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 public:
@@ -387,7 +363,6 @@ public:
 };
 
 struct BSAnimationGraphEvent;
-class BSScaleformExternalTexture;
 class BSGeometry;
 
 namespace JobListManager {

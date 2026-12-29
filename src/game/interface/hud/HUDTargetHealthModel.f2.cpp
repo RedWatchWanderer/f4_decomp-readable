@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include "BSSpinLock.h"
 #include <cstdint>
+#include "NiPointer.h"
 
 // @f4 0x140ada560
 namespace ns_HUDTargetHealthModel_GetAngleDeltaToPlayer {
@@ -41,13 +42,6 @@ public:
     NiPoint3A location;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class PlayerCamera
 {

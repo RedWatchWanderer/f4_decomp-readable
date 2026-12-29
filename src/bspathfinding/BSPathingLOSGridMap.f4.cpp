@@ -10,6 +10,9 @@
 #include "BSReadWriteLock.h"
 #include "BSPathingLocation.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSPathingStreamRead.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14251b6d0
 namespace ns_BSPathingLOSGridMap_SetLOSMapFromSeenTriangles {
@@ -253,7 +256,6 @@ public:
     char pad[0x28];
 };
 
-struct BSTScatterTableDefaultKVStorage;
 
 template <class Key, class Value, class Storage>
 struct BSTScatterTableEntry {
@@ -619,7 +621,6 @@ namespace ns_BSPathingLOSGrid_Setup_BSTSmartPointer {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 class BSNavmeshInfo;
-class BSPathingStreamRead;
 class BSPathingStreamWrite;
 
 class BSNavmesh;
@@ -1035,7 +1036,6 @@ public:
     char* GetArrayForNavMesh(unsigned int navmeshID);
 };
 
-class BSPathingStreamRead;
 class BSPathingLOSGridCell {
 public:
     virtual void Read(BSPathingStreamRead& stream);
@@ -1166,7 +1166,6 @@ public:
     long refCount;
 };
 
-class BSPathingStreamRead;
 class BSPathingStreamWrite;
 
 // One navmesh's part of a line-of-sight grid.  src: PC_PDB_2019
@@ -1415,13 +1414,6 @@ namespace ns_BSPathingLOSGrid_ctor_BSNavmeshInfo {
 // src: PC_PDB_2019 0x14251dc90 (function name, parameter name)
 // src: PDB 1.10.155 (class, member, method, parameter and local names, slots, layouts)
 
-// src: PDB 1.10.155 (the array over the shared BSTArray.h base types and its default constructor)
-template <class T, class BlockAllocator>
-class BSTArray : protected BlockAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-};
 
 // src: PDB 1.10.155 (member, DecRef)
 struct BSIntrusiveRefCounted
@@ -1466,7 +1458,6 @@ public:
 };
 
 class BSPathingLOSGridCell;
-class BSPathingStreamRead;
 class BSPathingStreamWrite;
 
 // src: PDB 1.10.155 (members, the constructor, Setup's two overloads, the virtual functions); a private stand-in
@@ -1567,11 +1558,8 @@ BSPathingLOSGrid::~BSPathingLOSGrid()
 namespace ns_BSPathingStream_Trait_BSPathingLOSGridCell_Read {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSPathingStreamRead;
 class BSNavmeshInfo;
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 class BSPathingLOSGridCell {
 public:

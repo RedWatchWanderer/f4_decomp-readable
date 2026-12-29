@@ -20,6 +20,14 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "shared/IMenu.h"
 #include "shared/SWFToCodeFunctionHandler.h"
+#include "NiPointer.h"
+#include "TESObjectREFR.h"
+#include "OBJ_REFR.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/TESObjectWEAP.h"
+#include "BSPointerHandle.h"
+#include "shared/BSTArrayConstIterator.h"
 
 // @f4 0x140bc94d0
 #pragma push_macro("SF_INLINE")
@@ -837,22 +845,6 @@ public:
   }
 };
 
-template <class T> class NiPointer {
-  T *m_pObject;
-
-public:
-  NiPointer(T *apObject = 0) : m_pObject(apObject) {
-    if (m_pObject)
-      m_pObject->IncRefCount();
-  }
-  ~NiPointer() {
-    T *pObject = m_pObject;
-    if (pObject)
-      pObject->DecRefCount();
-  }
-  operator T *() const { return m_pObject; }
-  T *operator->() const { return m_pObject; }
-};
 
 extern int BSTextureDB_Demand(char const *apNameText, NiPointer<NiTexture> &arResult,
                          bool abAllowSearch, bool abIsCubeMap,
@@ -1770,15 +1762,9 @@ enum LOCK_LEVEL
     LL_COUNT = 9
 };
 
-class TESObjectREFR;
 class TESObjectCELL;
 class LOADED_REF_DATA;
 class BGSInventoryList;
-// src: PDB 1.10.155 (struct OBJ_REFR: the size)
-struct OBJ_REFR
-{
-    unsigned char unknown000[0x30];
-};
 
 // src: PDB 1.10.155 (class TESObject: its base in TESForm)
 class TESObject : public TESForm
@@ -1820,39 +1806,7 @@ public:
     unsigned char unknown1a0[0x40];
 };
 
-// src: PDB 1.10.155 (class TESObjectREFR: its base in TESForm, the members after it, the size 0x110;
-// the untouched base range is a gap named by its offset; GetFormID is TESForm's accessor in the PDB,
-// declared here because the kit's TESForm does not declare it)
-class TESObjectREFR : public TESForm
-{
-public:
-    unsigned int GetFormID() const { return iFormID; }
 
-    unsigned char unknown020[0x98];
-    TESObjectCELL* pParentCell;
-    OBJ_REFR data;
-    LOADED_REF_DATA* pLoadedData;
-    BGSInventoryList* pInventoryList;
-    unsigned char unknown100[0x8];
-    unsigned short usRefScale;
-    unsigned char eModelState;
-    bool bPredestroyed;
-};
-
-// src: PDB 1.10.155 (class template NiPointer: the member and the conversion and dereference)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject) {}
-    ~NiPointer() {}
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 namespace BSStringPool
 {
@@ -2059,11 +2013,6 @@ public:
     ActorValueInfo *pIntelligence;
 };
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T &QInstance();
-};
 
 class ActorValueOwner {
 public:
@@ -2101,10 +2050,6 @@ private:
     const char *pData;
 };
 
-struct BSTObjectArenaScrapAllocBase {
-    BSTObjectArenaScrapAllocBase();
-    void *pScrapHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
     void *Allocate(unsigned auiSize) const;
@@ -2808,7 +2753,6 @@ void HackingGame::SetHighlight(int auiIndexMain, char const* apSelectionMain, in
 
 // @f4 0x140bcd500
 namespace ns_HackingGame_MakeSelection {
-class TESObjectWEAP;
 
 template <int A, int B> class BSUntypedPointerHandle {
 public:
@@ -3205,14 +3149,6 @@ extern PlayerCharacter* pPlayer_2;
 
 class PlayerCharacter : public TESObjectREFR {};
 
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // The terminal reference the menu shows.
 extern NiPointer<TESObjectREFR> TerminalMenuUtils_spTerminalRef;
@@ -3435,21 +3371,7 @@ public:
     unsigned int iBits;
 };
 
-// src: PDB 1.10.155 (base, the copy constructor and the assignment); the copy constructor member-wise
-template <class T, class HandleBase>
-class BSPointerHandle : public HandleBase
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& aHandle) : HandleBase(aHandle) {}
-    const BSPointerHandle& operator=(const BSPointerHandle& aHandle)
-    {
-        this->iBits = aHandle.iBits;
-        return *this;
-    }
-};
 
-class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectHandle;
 
 // src: PDB 1.10.155 (GetUniqueID and GetOriginalReference with their parameters), shared map names
@@ -3507,27 +3429,6 @@ public:
     BSTSmartPointer<Stack> spStackData;
 };
 
-// src: PDB 1.10.155 (member, the constructors and the destructor with their parameters); the copy constructor
-// member-wise and the destructor empty
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-    BSTArrayConstIterator(const BSTArrayConstIterator& aIt) : pCurrent(aIt.pCurrent) {}
-    ~BSTArrayConstIterator() {}
-
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-    bool operator!=(const BSTArrayConstIterator& aCIt) const { return pCurrent != aCIt.pCurrent; }
-
-protected:
-    const T* pCurrent;
-};
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: QEmpty, the const begin and end and the member
 // template ForEach with its parameter); the inline members with their bodies as the template defines them; an empty

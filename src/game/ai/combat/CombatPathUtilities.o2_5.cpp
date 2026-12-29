@@ -16,6 +16,13 @@
 #include "shared/CombatPathingSearchPolicyFlank.h"
 #include "shared/CombatPathingSearchPolicyTunnel.h"
 #include "shared/CombatPathingSearchPolicyWithdraw.h"
+#include "shared/CombatPathDestinationLocation.h"
+#include "shared/CombatPathRequestOrbit.h"
+#include "shared/CombatSharedPathT.h"
+#include "shared/CombatPathRequestFlight.h"
+#include "shared/CombatPathDestinationActor.h"
+#include "BSPointerHandle.h"
+#include "Actor.h"
 
 // @f4 0x14122e790
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack {
@@ -1580,15 +1587,7 @@ public:
     uint32_t m_handle;
 };
 
-// src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
 
-class Actor;
 
 class BGSLoadGameBuffer
 {
@@ -3704,15 +3703,7 @@ public:
     uint32_t m_handle;
 };
 
-// src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
 
-class Actor;
 
 class BGSLoadGameBuffer
 {
@@ -3970,13 +3961,7 @@ struct PathingStreamLoadGame {
     BGSLoadGameBuffer* apLoadGameBuffer;
 };
 
-struct CombatPathDestinationActor {
-    char pad[0x40];
-};
 
-struct CombatPathRequestFlight {
-    char pad[0x40];
-};
 
 struct CombatPath {
     void** vtable;
@@ -7950,13 +7935,8 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatPathRequestLanding_CombatPathD
 namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestOrbit {
 class BGSSaveFormBuffer;
 class CombatPath;
-class CombatPathDestinationLocation;
-class CombatPathRequestOrbit;
 class CombatPathManager;
-class MemoryManager;
 
-template <class Path>
-class CombatSharedPathT;
 
 template <class Base, class Request, class Destination>
 class CombatPathT {
@@ -8586,8 +8566,6 @@ public:
     uint64_t unk38;
 };
 
-class CombatPathRequestFlight;
-class CombatPathDestinationActor;
 
 // src: RTTI (CombatPathT<CombatPath, CombatPathRequestFlight, CombatPathDestinationActor> vtable, slot 3)
 template <class PathBase, class Request, class Destination>
@@ -9093,11 +9071,6 @@ public:
     uint8_t unk00[0x20];
 };
 
-template <class BasePolicy>
-class CombatPathingSearchPolicyTunnel {
-public:
-    uint8_t unk00[0x20];
-};
 
 template <class GoalPolicy, class SearchPolicy>
 class CombatNavmeshSearchT : public CombatNavmeshSearch, public GoalPolicy, public SearchPolicy {

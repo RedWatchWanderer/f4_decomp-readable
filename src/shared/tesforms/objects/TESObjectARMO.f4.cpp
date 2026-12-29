@@ -10,6 +10,7 @@
 #include "TESForm.h"
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
+#include "shared/BSDataBufferHeapAllocator.h"
 
 // @f4 0x140331c80
 namespace ns_TESObjectARMO_Load {
@@ -561,7 +562,6 @@ namespace ns_BGSObjectInstanceExtra_ForEachObjectModPropertyModAndRank_lambda_cf
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class BSDataBufferHeapAllocator;
 template <int N, class Allocator> class BSTDataBuffer {
   struct Header {
     unsigned bytes : 24;

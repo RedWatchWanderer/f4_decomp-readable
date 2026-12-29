@@ -7,6 +7,8 @@
 #include <math.h>
 #include <stddef.h>
 #include <cmath>
+#include "NiPointer.h"
+#include "NiExtraData.h"
 
 // @f4 0x141ba1910
 namespace ns_BSFlattenedBoneTree_GetOrCreateBoneNode_int {
@@ -52,27 +54,11 @@ struct NiRefObject {
     return remaining;
   }
 };
-template <class T> struct NiPointer {
-  T *ptr;
-  NiPointer &operator=(T *object) {
-    T *previous = ptr;
-    if (previous != object) {
-      if (object)
-        object->IncRefCount();
-      ptr = object;
-      if (previous)
-        previous->DecRefCount();
-    }
-    return *this;
-  }
-  operator T *() const { return ptr; }
-};
 struct ChildArray {
   void *methods;
   NiNode **data;
   unsigned short capacity, freeIndex, size, growBy;
 };
-struct NiExtraData;
 class NiNode : public NiRefObject {
 public:
   void AttachChild(NiNode *child, bool firstAvailable) {

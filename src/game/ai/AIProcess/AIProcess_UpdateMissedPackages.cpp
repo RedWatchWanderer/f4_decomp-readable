@@ -10,6 +10,7 @@
 #include "BSScrapArray.h"
 #include "NiPointer.h"
 #include "Setting.h"
+#include "shared/TESPackageData.h"
 
 // src: PC_PDB_2019 0x140e282a0 (function name, parameters and locals)
 // The package layout below is inferred from its use during the update; the visitor layout is the PDB's.
@@ -17,7 +18,6 @@ class TESWorldSpace;
 class TESQuest;
 class TESCombatStyle;
 class BGSIdleCollection;
-class TESPackageData;
 class TESConditionItem;
 class Calendar;
 class PlayerCharacter : public Actor {};

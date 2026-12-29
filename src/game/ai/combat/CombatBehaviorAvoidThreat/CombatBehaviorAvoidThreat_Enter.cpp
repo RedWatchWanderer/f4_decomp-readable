@@ -13,6 +13,7 @@
 #include "AITimer.h"
 #include "Actor.h"
 #include "MemoryManager.h"
+#include "shared/CombatPathDestinationNone.h"
 
 template <class T> class NiPointer {
 public:
@@ -272,7 +273,6 @@ struct CombatPathRequest {
       spRequest->Destroy(1);
   }
 };
-struct CombatPathDestinationNone {};
 // The request contains the intrusive owner, avoidance goal and standard search in that order.
 extern CombatPath *CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyAvoidThreat(Actor *, const CombatPathRequest &,
                                  const CombatPathDestinationNone &, CombatFlagsT<__int64>);

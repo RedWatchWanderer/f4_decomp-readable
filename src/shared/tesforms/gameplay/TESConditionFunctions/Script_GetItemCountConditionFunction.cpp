@@ -4,6 +4,9 @@
 #include "BSReadWriteLock.h"
 #include "BSScrapArray.h"
 #include "TESObjectREFR.h"
+#include "Actor.h"
+#include "shared/BGSPackageDataList.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
 
 namespace BSContainer {
     enum ForEachResult {
@@ -14,19 +17,11 @@ namespace BSContainer {
 
 class TESQuest;
 struct BGSStoryEvent;
-class Actor;
-class BGSPackageDataList;
 class TESContainer;
 namespace BGSMod { namespace Template {
     class Item;
 }}
 
-// Read-lock policy for BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy>.  src: PC_PDB_2019
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
 // Condition check parameters.  src: PC_PDB_2019
 struct ConditionCheckParams {

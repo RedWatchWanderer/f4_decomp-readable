@@ -1,5 +1,6 @@
 // Functions of Havok/common/base/memory/tracker/scancalculator/hkTrackerScanSnapshot in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141aba650
 namespace ns_hkTrackerScanSnapshot_ctor {
@@ -20,27 +21,7 @@ public:
     uint32_t memSizeAndRefCount;
 };
 
-template <typename T>
-class hkArray
-{
-public:
-    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template <typename K, typename V>
-class hkPointerMap
-{
-public:
-    hkPointerMap() : m_elem(0), m_numElems(0), m_hashMod(-1) {}
-
-    void* m_elem;
-    int m_numElems;
-    int m_hashMod;
-};
 
 class hkMemorySnapshot
 {

@@ -12,6 +12,15 @@
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include "shared/SyncQueueObj.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
+#include "NiPointer.h"
+#include "TESObjectREFR.h"
+#include "shared/HandleManager.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "shared/CFilter.h"
+#include "NiAVObject.h"
 
 // @f4 0x140e93ae0
 namespace ns_MountInteraction_BeginInteractionImpl {
@@ -34,73 +43,10 @@ class BSPointerHandle : public Handle
 {
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    long m_uiRefCount;   // +0x08
-};
 
-// The low 10 bits of the count are references, the rest are handle data.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* const& apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 class Actor : public TESObjectREFR
 {
@@ -108,7 +54,6 @@ public:
     void SetMountDismount(bool abMountDismount);
 };
 
-class HandleManager;
 
 // One slot of the global reference handle table (names are guesses).
 struct HandleEntry
@@ -276,29 +221,7 @@ SyncQueueObj::SYNC_STATUS MountInteraction::BeginInteractionImpl(TESActionData& 
 namespace ns_MountInteraction_EndInteractionImpl {
 // src: PC_PDB_2019 0x140e93c70
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&uiRefCountAndHandleBits) & 0x3FF) == 0) DeleteThis();
-    }
 
-    long uiRefCountAndHandleBits;
-};
-
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : pObject(0) {}
-    ~NiPointer() {
-        if (pObject) pObject->DecRefCount();
-    }
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
-
-    T* pObject;
-};
 
 struct BSTSmartPointerIntrusiveRefCount {};
 
@@ -393,7 +316,6 @@ public:
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {};
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -608,7 +530,6 @@ struct HandleEntry {
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut) throw();
@@ -685,7 +606,6 @@ bool MountInteraction::DesyncImpl(bool abEventSent, bool abDeleting)
 // @f4 0x140e941d0
 namespace ns_MountInteraction_QueuedSync {
 class Actor;
-class HandleManager;
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle {
@@ -695,33 +615,8 @@ class BSUntypedPointerHandle {
 template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
 class BSPointerHandle : private Handle {};
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCountAndHandle) & kRefCountMask) == 0)
-            DeleteThis();
-    }
 
-private:
-    enum { kRefCountMask = 0x3ff };
-    long refCountAndHandle;
-};
-
-class TESForm {
-protected:
-    virtual ~TESForm();
-
-private:
-    uint8_t formData[0x18];
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-    uint8_t referenceData[0xe0];
-};
 
 
 enum SIT_SLEEP_STATE {
@@ -1070,23 +965,7 @@ public:
     unsigned char cFormType;          // +1A
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;                                    // +00
-    BSTArray<BSTEventSink<Event>*> pSinksA;              // +08
-    BSTArray<BSTEventSink<Event>*> pPendingRegistersA;   // +20
-    BSTArray<BSTEventSink<Event>*> pPendingUnregistersA; // +38
-    char cNotifying;                                     // +50
-};
 
 class IAnimationGraphManagerHolder
 {
@@ -1165,13 +1044,6 @@ enum ENUM_FORM_ID
     FORM_TYPE_ACHR = 0x41   // enumerator name is a guess
 };
 
-class CFilter
-{
-public:
-    CFilter(const CFilter& aRhs) : uiFilter(aRhs.uiFilter) {}
-
-    unsigned int uiFilter;
-};
 
 class Actor : public TESObjectREFR
 {
@@ -1313,7 +1185,6 @@ public:
     void* pData;
 };
 
-class NiAVObject;
 class ExtraDataList;
 class BSAnimationGraphManager;
 class RefrInteraction;
@@ -1686,17 +1557,6 @@ public:
     long m_uiRefCount;   // +08
 };
 
-// The low 10 bits of the count are references, the rest are handle data.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 template <class T>
 class NiPointer
@@ -1731,23 +1591,7 @@ public:
     T* m_pObject;
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSTArray<BSTEventSink<Event>*> Sinks;               // +00 guess
-    BSTArray<BSTEventSink<Event>*> PendingRegisters;    // +18 guess
-    BSTArray<BSTEventSink<Event>*> PendingUnregisters;  // +30 guess
-    BSSpinLock Lock;                                    // +48 guess
-    bool bNotifying;                                    // +50 guess
-};
 
 class IAnimationGraphManagerHolder
 {
@@ -1845,7 +1689,6 @@ namespace ActorUtils
     NiAVObject* GetBodyPart3D(const Actor& arActor, const BGSBodyPartDefs::LIMB_ENUM& areLimb, bool abArg3, bool abArg4);
 }
 
-class HandleManager;
 
 // One slot of the global reference handle table (names are guesses).
 struct HandleEntry

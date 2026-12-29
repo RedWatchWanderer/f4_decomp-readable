@@ -14,6 +14,10 @@
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
 #include "shared/PipboyDataGroup.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
+#include "NiPointer.h"
+#include "ActorValue.h"
 
 // @f4 0x140c3f7f0
 namespace ns_PipboySpecialData_lambda_3917b636_operator_call {
@@ -50,12 +54,6 @@ bool PipboySpecialData_lambda_4b841932_operator_call(void* context, ManagedObjec
 
 // @f4 0x140c3f890
 namespace ns_PipboySpecialData_ctor {
-template <class Event> struct BSTEventSource;
-template <class Event> class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual int ProcessEvent(const Event& event, BSTEventSource<Event>* source);
-};
 
 struct ActorValueEvents { struct ActorValueChangedEvent; };
 
@@ -124,11 +122,6 @@ namespace ActorValueEvents {
     struct ActorValueChangedEvent;
 }
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 template <class Event>
 class BSTEventSource {
@@ -144,22 +137,9 @@ public:
     BSTEventSource<ActorValueEvents::ActorValueChangedEvent> actorValueChangedSource;  // 60
 };
 
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 extern NiPointer<PlayerCharacter> pPlayer_2;  // the player
 
-class PipboyDataGroup {
-public:
-    virtual ~PipboyDataGroup();
-    uint8_t unk008[0x98 - 0x8];
-};
 
 // src: RTTI
 class PipboySpecialData : public PipboyDataGroup, public BSTEventSink<ActorValueEvents::ActorValueChangedEvent> {
@@ -261,7 +241,6 @@ struct PipboyArray : PipboyValue {
   PipboyObject **items;
 };
 
-struct ActorValue;
 struct ValueOwner {
   virtual ~ValueOwner();
   virtual float current(const ActorValue *);

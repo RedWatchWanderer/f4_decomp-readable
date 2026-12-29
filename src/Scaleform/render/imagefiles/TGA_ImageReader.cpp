@@ -4,6 +4,7 @@
 #include <windows.h>
 #include "BSTArray.h"
 #include "shared/Member8_Object.h"
+#include "shared/RefCountedBlock.h"
 
 // @f4 0x14241fad0
 namespace ns_Scaleform_Render_FileHeaderReader_18_ctor {
@@ -54,10 +55,6 @@ Object* Scaleform_Render_TGA_TGAFileImageSource_ctor(Object* apThis, unsigned __
 
 // @f4 0x14241fbb0
 namespace ns_Scaleform_Render_TGA_TGAFileImageSource_dtor {
-struct RefCountedBlock
-{
-    long refCount;
-};
 
 struct Owner
 {

@@ -7,6 +7,7 @@
 #include <new>
 #include <math.h>
 #include "shared/ObjectSlot.h"
+#include "shared/TreeNode.h"
 
 // @f4 0x1421cc1a0
 namespace ns_Scaleform_Render_ContextImpl_Context_CreateEntry_TreeContainer_NonlocalCloneArg {
@@ -1452,7 +1453,6 @@ struct Context {
     Heap* pHeap;
 };
 
-struct TreeNode;
 
 struct NodeData;
 

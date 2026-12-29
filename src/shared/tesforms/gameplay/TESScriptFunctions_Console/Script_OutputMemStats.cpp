@@ -5,13 +5,13 @@
 #include "BSFixedString.h"
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
+#include "ScriptLocals.h"
+#include "TESObjectREFR.h"
+#include "SCRIPT_PARAMETER.h"
 class BSSystemFile;
 class ModelLoader;
 class NiBinaryStream;
 class Script;
-class ScriptLocals;
-class TESObjectREFR;
-struct SCRIPT_PARAMETER;
 extern int BSsprintf(char * apDest, unsigned __int64 auiSize, char const * apFormat, ...);
 extern void ModelLoader_OutputModelMapContents(ModelLoader *self, class NiBinaryStream * apFile, unsigned int auiMinReferences);
 extern unsigned __int64 NiBinaryStream_PutS(NiBinaryStream *self, char const * pBuffer);

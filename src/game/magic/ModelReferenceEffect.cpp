@@ -21,6 +21,14 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "NiObjectNET.h"
+#include "shared/HandleManager.h"
+#include "BSTEventSink.h"
+#include "TESForm.h"
+#include "NiPointer.h"
+#include "shared/BSPointerHandleManagerInterface.h"
+#include "NiAVObject.h"
+#include "shared/IAnimationStreamWrite.h"
 
 // @f4 0x140c747f0
 namespace ns_ModelReferenceEffect_lambda_3917b636_operator_call {
@@ -275,7 +283,6 @@ private:
     const char* text;
 };
 
-class NiObjectNET {};
 class NiAVObject : public NiObjectNET {};
 class TESFile;
 class TESObjectCELL;
@@ -287,20 +294,6 @@ class BGSArtObjectCloneTask;
 // src: RTTI class names. Unused virtual slots are reserved in these partial declarations.
 #define RESERVED_VIRTUAL(slot) virtual void ReservedVirtual##slot();
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis() throw();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 class TESForm {
     RESERVED_VIRTUAL(000) RESERVED_VIRTUAL(001) RESERVED_VIRTUAL(002) RESERVED_VIRTUAL(003) RESERVED_VIRTUAL(004)
@@ -374,12 +367,7 @@ class BSUntypedPointerHandle {
     unsigned int handle;
 };
 
-template <class T, class Handle>
-class BSPointerHandle {
-    Handle handle;
-};
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -427,11 +415,6 @@ class SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder {
     BSSpinLock animationGraphManagerLock;
 };
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 class NiControllerSequence {
     RESERVED_VIRTUAL(000) RESERVED_VIRTUAL(001) RESERVED_VIRTUAL(002) RESERVED_VIRTUAL(003) RESERVED_VIRTUAL(004)
@@ -739,22 +722,7 @@ public:
     uint32_t m_handle;
 };
 
-// src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
 
-// src: PC_PDB_2019
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // src: PC_PDB_2019
 class NiControllerManager;
@@ -766,25 +734,8 @@ public:
     static void SaveControllerManager(NiControllerManager* apManager, BGSSaveGameBuffer* apSaveGameBuffer, float afTime);
 };
 
-class HandleManager;
 
-// src: PC_PDB_2019 (NiPointer<T>; released explicitly here)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
 
-    T* m_pObject;
-};
-
-// src: symbol map (BSPointerHandleManagerInterface<T, HandleManager>)
-template <class T, class Manager>
-class BSPointerHandleManagerInterface
-{
-public:
-    static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arPointer);
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
@@ -847,8 +798,6 @@ public:
     uint32_t m_size;        // 14
 };
 
-class NiAVObject;
-class NiObjectNET;
 class BGSArtObject;
 
 // src: PC_PDB_2019
@@ -877,12 +826,6 @@ public:
 
 extern BGSSaveLoadGame* pSaveLoadGame;  // the save/load manager
 
-// src: PC_PDB_2019
-class IAnimationStreamWrite
-{
-public:
-    virtual ~IAnimationStreamWrite() {}
-};
 
 // src: PC_PDB_2019
 class AnimationStreamSaveGame : public IAnimationStreamWrite
@@ -1133,28 +1076,6 @@ class NiNode : public NiAVObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            T* pOld = m_pObject;
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 class IOTask
 {

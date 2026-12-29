@@ -22,6 +22,11 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiTNewInterface.h"
 #include "shared/OwnerStandIn.h"
+#include "NiPointer.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "NiExtraData.h"
 
 // @f4 0x140685150
 namespace ns_BSFaceGenNiNode_lambda_3917b636_operator_call {
@@ -67,48 +72,7 @@ bool BSFaceGenNiNode_lambda_4b841932_operator_call(void* unused, Record** record
 
 // @f4 0x1406852d0
 namespace ns_BSFaceGenNiNode_CopyMembers {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        unsigned int uiNewRefCount = _InterlockedDecrement((long*)&m_uiRefCount);
-        if (uiNewRefCount == 0)
-            DeleteThis();
-    }
-
-    unsigned int m_uiRefCount;
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(const NiPointer& ptr)
-    {
-        return operator=(ptr.m_pObject);
-    }
-
-    NiPointer& operator=(T* pObject)
-    {
-        if (m_pObject != pObject)
-        {
-            T* pOld = m_pObject;
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 // A matrix row. Assignment goes through the by-value setter: the game copies the first component through a general
 // register and the other three through SSE registers, which is how this forwarding compiles.
 class __declspec(align(16)) NiPoint4
@@ -144,32 +108,8 @@ public:
 class NiCloningProcess;
 class NiNode;
 
-class NiObjectNET : public NiRefObject
-{
-public:
-    const char* m_kName;
-    void* m_spControllers;
-    void* pExtra;
-};
 
 
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    void* m_spCollisionObject;
-    unsigned __int64 m_uFlags;
-    unsigned __int64 uiUserData;
-    float fFadeAmount;
-    unsigned char eMultType;
-    unsigned char cMeshLODFadingLevel;
-    unsigned char ucCurrentMeshLODLevel;
-    unsigned char ucPreviousMeshLODLevel;
-};
 
 // NiTObjectArray<NiPointer<NiAVObject> >
 class NiAVObjectArray
@@ -340,45 +280,10 @@ BSFaceGenNiNode::BSFaceGenNiNode()
 
 // @f4 0x1406854b0
 namespace ns_BSFaceGenNiNode_dtor {
-class NiAVObject;
 
 class NiMatrix3 { public: float m[9]; };
 
-class NiRefObject {
 
-public:
-
-    virtual ~NiRefObject();
-
-    virtual void DeleteThis();
-
-    volatile long m_uiRefCount;
-
-};
-
-template <class T> class NiPointer {
-
-public:
-
-    T* m_pObject;
-
-    ~NiPointer() {
-
-        T* p = m_pObject;
-
-        if (p) {
-
-            uint32_t newRefCount = _InterlockedDecrement(&p->m_uiRefCount);
-
-            if (newRefCount == 0)
-
-                p->DeleteThis();
-
-        }
-
-    }
-
-};
 
 class BSFaceGenAnimationData : public NiRefObject {
 
@@ -1175,8 +1080,6 @@ struct ScatterEntry {
 	ScatterEntry* pNext;
 };
 
-struct NoOpPreviousValueFunctor {
-};
 
 struct ScatterKernel {
 	unsigned int unk00;
@@ -1610,7 +1513,6 @@ class NiSwitchNode;
 class BSFadeNode;
 class BSMultiBoundNode;
 class BSGeometry;
-class BSFixedString;
 class NiAlphaProperty;
 
 // src: PC_PDB_2019 (BSVisit::BSVisitControl)
@@ -2252,21 +2154,7 @@ void BSFixedString_ctor_char(__int64, __int64);  // BSFixedString::BSFixedString
 void atexit_atonexit(__int64);           // atexit
 void atexit_BSFixedString_QEmptyString_empty();                  // the empty string's dynamic atexit destructor
 
-// An 8-byte string handle holding one const char*. // src: CommonLibF4
-class BSFixedString
-{
-public:
-	const char* _data;
-};
 
-// NiObject ends at 0x10, NiExtraData adds its name at 0x10. // src: F4SE
-class NiExtraData
-{
-public:
-	void* vfptr;             // the NiObject vtable
-	unsigned int refCount;   // NiRefObject's reference count // src: CommonLibF4
-	BSFixedString m_name;    // // src: F4SE
-};
 
 // Bone-name lookup data attached to face-gen models. // src: PDB 1.10.155
 class BSFaceGenModelExtraData : public NiExtraData

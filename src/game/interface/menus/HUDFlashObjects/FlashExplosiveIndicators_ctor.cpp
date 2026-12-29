@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <memory>
 #include <new>
+#include "BSTEventSink.h"
 
 extern SettingT<INISettingCollection> HUDNamespace_iMaxExplosiveIndicators;   // iMaxExplosiveIndicators:Interface
 
@@ -275,7 +276,6 @@ public:
 };
 
 struct ApplyColorUpdateEvent;
-template<class T> struct BSTEventSink { virtual ~BSTEventSink(); };
 
 class BSGFxShaderFXTarget : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent>
 {

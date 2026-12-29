@@ -4,18 +4,14 @@
 #include <new>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "TESForm.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140c59c40
 namespace ns_DamageEffect_AdjustForPerks {
-class TESForm {
-public:
-  char header[0x1a];
-  unsigned char cFormType;
-};
 class TBO_InstanceData;
 class MagicItem;
 class MagicTarget;
-class TESObjectREFR;
 class Actor;
 class BSIntrusiveRefCounted {
 public:

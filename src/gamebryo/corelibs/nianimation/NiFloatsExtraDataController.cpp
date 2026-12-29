@@ -7,6 +7,8 @@
 #include <stdint.h>
 #include "shared/InstancePool.h"
 #include "shared/PoolState.h"
+#include "BSFixedString.h"
+#include "shared/NameString.h"
 
 // @f4 0x141c3a370
 namespace ns_NiFloatsExtraDataController_CopyMembers {
@@ -173,10 +175,6 @@ void NiExtraDataController_ctor(void* self);                                    
 void BSFixedString_ctor_char(void* string, const char* value);                        // BSFixedString::BSFixedString
 }
 
-struct BSFixedString
-{
-    const char* m_pData;
-};
 
 struct NiFloatsExtraDataController          // src: PDB 1.10.155
 {
@@ -557,10 +555,6 @@ extern PoolState MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
 void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
 
-struct NameString
-{
-    void* data;
-};
 
 void BSFixedString_dtor(NameString* a_name);
 

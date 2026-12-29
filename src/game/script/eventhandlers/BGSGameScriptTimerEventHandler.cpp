@@ -19,6 +19,8 @@
 #include "shared/PointerEntry.h"
 #include "shared/RefObj.h"
 #include "shared/StringHandle.h"
+#include "BSTArray_inst.h"
+#include "shared/BSStorage.h"
 
 // @f4 0x14146c770
 namespace ns_BGSGameScriptTimerEventHandler_lambda_3917b636_operator_call {
@@ -695,11 +697,6 @@ public:
     T * pPtr;
 };
 
-// BSTArray<T,BSTArrayHeapAllocator>: the heap block, the element count, then the size.  src: PDB 1.10.155
-template <class T, class TAllocator>
-class BSTArray : public TAllocator, public BSTArrayBase
-{
-};
 
 // BSTBinaryHeap<T,TCompare,TAllocator>: a comparer and the heap's array.  src: PDB 1.10.155
 template <class T, class TCompare, class TAllocator>
@@ -750,17 +747,6 @@ namespace BSScript
     };
 }
 
-// BSStorage: the save-game byte stream.  src: PDB 1.10.155
-class BSStorage
-{
-public:
-    virtual ~BSStorage();
-    virtual unsigned __int64 GetSize();
-    virtual unsigned __int64 GetPosition();
-    virtual int Seek(__int64 aiOffset, int aeSeekMode);
-    virtual int Read(unsigned __int64 auiSize, unsigned __int8 * apBuffer) const;
-    virtual int Write(unsigned __int64 auiSize, const unsigned __int8 * apBuffer);
-};
 
 // BSScript::IVirtualMachine: the Papyrus virtual machine.  src: PDB 1.10.155
 namespace BSScript
@@ -3750,9 +3736,6 @@ void BSScript_ErrorLogger_PostError_lambda_be00e65b(void* logger, void* lambda, 
 
 // @f4 0x141471640
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_18 {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -3847,9 +3830,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_18(Target* target, char* te
 
 // @f4 0x1414716c0
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_2a1f1212 {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -3944,9 +3924,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_2a1f1212(Target* target, 
 
 // @f4 0x141471740
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_2f99d02b {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -4089,9 +4066,6 @@ void BSScript_ReportCachedErrorMessage(BSReportTarget* self, void* payload, uint
 
 // @f4 0x141471840
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_7e5af306 {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -4186,9 +4160,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_7e5af306(Target* target, 
 
 // @f4 0x1414718c0
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_914ba33a {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -4283,9 +4254,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_914ba33a(Target* target, 
 
 // @f4 0x141471940
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_92d8ddaf {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -4380,9 +4348,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_92d8ddaf(Target* target, 
 
 // @f4 0x1414719c0
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_9bb0063a {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -4477,9 +4442,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_9bb0063a(Target* target, 
 
 // @f4 0x141471a40
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_ad594db7 {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -4574,9 +4536,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_ad594db7(Target* target, 
 
 // @f4 0x141471ac0
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_f81463f1 {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;

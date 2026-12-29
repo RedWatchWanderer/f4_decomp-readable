@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include <new>
 #include "shared/HashSlot.h"
+#include "havok_base.h"
 
 // @f4 0x1417c2e10
 #pragma push_macro("g_vectorfConstants")
@@ -160,11 +161,6 @@ void hknpMinMaxQuadTree::updateRegion(int x0, int z0, int x1, int z1,
 namespace ns_hkArrayBase_hknpMinMaxQuadTree_MinMaxLevel_expandOne {
 typedef unsigned short hkUint16;
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -207,21 +203,7 @@ public:
     int m_capacityAndFlags;
 };
 
-struct hkContainerHeapAllocator;
 
-template<typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    enum { DONT_DEALLOCATE_FLAG = 0x80000000 };
-
-    hkArray()
-    {
-        this->m_data = 0;
-        this->m_size = 0;
-        this->m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-};
 
 class hknpMinMaxQuadTree
 {
@@ -282,21 +264,6 @@ struct hkArrayUtil {
     static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
 };
 
-template <typename T>
-class hkArrayBase {
-public:
-    enum {
-        CAPACITY_MASK = 0x3fffffff,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    hkArrayBase()
-        : m_data(nullptr), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <typename T, typename Allocator = hkContainerHeapAllocator>
 class hkArray : public hkArrayBase<T> {

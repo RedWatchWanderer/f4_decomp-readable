@@ -1,8 +1,6 @@
 #include "hkPlanarPrelude.h"
+#include "shared/hkbVariableValue.h"
 
-struct hkbVariableValue {
-    int m_value;
-};
 namespace hkTrait { template<> struct IsPodType<hkbVariableValue> : public TypeIsPod {}; }
 
 class hkbVariableValueSet : public hkReferencedObject {

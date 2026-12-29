@@ -158,7 +158,6 @@ void** hkClassMemberAccessor_asStringPtr(const PointerArray* array, int index)
 
 // @f4 0x141938a40
 namespace ns_hkClassMemberAccessor_asBool {
-class hkBool { public: unsigned char value; };
 class hkClassMemberAccessor { public: hkBool* address; hkBool& asBool(int index) const; };
 // src: PC_PDB_2019 0x141938a40
 hkBool& hkClassMemberAccessor::asBool(int index) const { return address[index]; }
@@ -182,12 +181,6 @@ int* hkClassMemberAccessor_asReal(const IntArray* self, int index)
 namespace ns_hkClassMemberAccessor_asHalf {
 // src: PC_PDB_2019 0x141938a70
 
-// A 16-bit float as the engine's classes store it.
-class hkHalf
-{
-public:
-    unsigned short m_value;  // 0x00
-};
 
 class hkClassMemberAccessor
 {

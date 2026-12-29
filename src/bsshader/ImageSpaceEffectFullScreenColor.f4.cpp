@@ -1,6 +1,7 @@
 // Functions of bsshader/ImageSpaceEffectFullScreenColor in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "shared/NiTPrimitiveArray.h"
+#include "shared/ImageSpaceEffectParam.h"
 
 // @f4 0x1428a0e80
 namespace ns_ImageSpaceEffectFullScreenColor_Setup {
@@ -41,7 +42,6 @@ public:
     uint8_t unk00[0x90];
 };
 
-class ImageSpaceEffectParam;
 
 // src: PC_PDB_2019 (class name)
 class ImageSpaceEffect {

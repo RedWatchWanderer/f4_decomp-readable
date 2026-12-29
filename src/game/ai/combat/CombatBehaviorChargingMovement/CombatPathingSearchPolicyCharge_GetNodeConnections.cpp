@@ -18,6 +18,9 @@
 #include <DirectXMath.h>
 #include <math.h>
 #include <new>
+#include "shared/BSPathingSearchParameters.h"
+#include "shared/BSPathingActorAttributes.h"
+#include "shared/BSPrecisionTimer.h"
 
 // src: PC_PDB_2019 0x140851e60 (function name, parameter and local names, the policy's layout)
 // Partial layouts use the PDB bases and fields needed here. Unused bases are folded into their derived types.
@@ -201,21 +204,7 @@ public:
     BSPathingSearchAreaRestrictions AreaRestrictions;
 };
 
-class BSPathingSearchParameters
-{
-public:
-    float fPreferredCostFactor, fTangentSmoothingFactor;
-    unsigned short uiRetryCount, uiFlags;
-};
 
-class BSPathingActorAttributes
-{
-public:
-    float fRadius, fHeight, fFloatHeight;
-    class BSPathingLockData* spLockData;
-    unsigned int uiData;
-    unsigned char ucTraversalFlags;
-};
 
 class CombatPathingRequest : public BSIntrusiveRefCounted
 {
@@ -272,10 +261,6 @@ struct SearchNodeTree
     Node* pAvailNodes;
 };
 
-struct BSPrecisionTimer
-{
-    int64_t iStartTime, iTargetTime;
-};
 
 template <class NODE, class LINK>
 struct AStarQueue

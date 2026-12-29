@@ -9,6 +9,11 @@
 #include "NiPoint3.h"
 #include "BSIntrusiveRefCounted.h"
 #include "shared/BSTIteratorBase.h"
+#include "TESObjectREFR.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSPointerHandleManagerInterface.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x140c6ac60
 namespace ns_ActiveEffectList_Insert {
@@ -110,7 +115,6 @@ namespace ns_MagicTarget_HasEffectWithKeyword {
 class BGSKeyword;
 class MagicItem;
 class ActiveEffect;
-class TESObjectREFR;
 struct Effect;
 class EffectItem;
 
@@ -225,19 +229,6 @@ extern void BSTArrayBase_dtor(BSTArrayBase* self) throw();
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase* self, BSTArrayBase::IAllocatorFunctor& arFunctor, unsigned int auiReserveSize, unsigned int auiElemSize) throw();
 extern void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self) throw();
 
-struct BSTArrayIteratorBase {
-    ~BSTArrayIteratorBase() throw() {}
-};
-template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
-    T* current;
-    explicit BSTArrayIterator(T* p) throw() : current(p) {}
-    T& operator*() const throw() { return *current; }
-    BSTArrayIterator& operator++() throw() {
-        ++current;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const throw() { return current != other.current; }
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -1031,21 +1022,6 @@ public:
     BSTSmartPointer<ActiveEffect> spEffect;
 };
 
-template <class T>
-class BSTArrayIterator : public BSTIteratorBase
-{
-public:
-    explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    T& operator*() const { return *pEntry; }
-    BSTArrayIterator& operator++()
-    {
-        ++pEntry;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pEntry != arOther.pEntry; }
-
-    T* pEntry;
-};
 
 template <>
 class BSTArray<BSTSmartPointer<ActiveEffect>, BSTArrayHeapAllocator> : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -1158,12 +1134,7 @@ public:
     unsigned int iBits;
 };
 
-template<class HandleType, class ManagerType> class BSPointerHandleManagerInterface;
 
-class HandleManager {
-public:
-    unsigned char unknown000;
-};
 
 template<class T, class H> class BSPointerHandle {
 public:
@@ -1615,7 +1586,6 @@ public:
 
 typedef BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> ActiveEffectPtr;
 
-struct BSTArrayIteratorBase { ~BSTArrayIteratorBase() {} };
 template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
 public:
     struct iterator : public BSTArrayIteratorBase {

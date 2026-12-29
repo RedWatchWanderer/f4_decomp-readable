@@ -16,6 +16,11 @@
 #include <new>
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
+#include "shared/HandleManager.h"
+#include "NiPoint3A.h"
+#include "OBJ_REFR.h"
 
 // @f4 0x1408bfa20
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -425,12 +430,6 @@ public:
 };
 
 
-// The read-lock policy of the engine's scoped lock guard.  src: PC_PDB_2019 (BSAutoLockReadLockPolicy<BSReadWriteLock>)
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& arCRC, unsigned __int64 auiData, unsigned int auiSeed);
@@ -691,15 +690,8 @@ public:
     BSPointerHandle(const BSPointerHandle& aRhs) : Handle(aRhs) {}
 };
 
-class Actor;
 
 
-// The write-lock policy of the engine's scoped lock guard.  src: PC_PDB_2019 (BSAutoLockWriteLockPolicy<BSReadWriteLock>)
-template <class T>
-struct BSAutoLockWriteLockPolicy {
-    static void Lock(T& arLock) { arLock.LockForWrite(); }
-    static void Unlock(T& arLock) { arLock.UnlockWrite(); }
-};
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& arCRC, unsigned __int64 auiData, unsigned int auiSeed);
@@ -801,7 +793,6 @@ void CombatPositionMap::UnreservePosition(BSPointerHandle<Actor> ahActor, POSITI
 
 // @f4 0x1408c1650
 namespace ns_CombatPositionMap_SaveGame {
-class HandleManager;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -859,10 +850,6 @@ private:
     BSScopedHandleRef& operator=(const BSScopedHandleRef&);
 };
 
-// src: RTTI (Actor: its TESObjectREFR base is at 0)
-class Actor : public TESObjectREFR
-{
-};
 
 // src: reasoned name (looks an actor up by its handle; the pointer comes back holding one reference)
 inline NiPointer<Actor> LookupActorByHandle(BSPointerHandle<Actor> handle)
@@ -995,22 +982,12 @@ public:
     EntryType* pTable;          // 20
 };
 
-// src: PC_PDB_2019 (BSTSingletonSDMOpStaticBuffer<T>)
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer
-{
-};
 
 // src: PC_PDB_2019 (BSTSingletonSDMBase)
 struct BSTSingletonSDMBase
 {
 };
 
-// src: PC_PDB_2019 (BSTSingletonSDM<T,Policy>)
-template <class T, template <class> class Policy>
-struct BSTSingletonSDM : public Policy<T>, public BSTSingletonSDMBase
-{
-};
 
 
 // src: PC_PDB_2019 (CombatPositionMap; 0x40 bytes, Map at 08, Lock at 38)
@@ -1099,25 +1076,7 @@ public:
     volatile long m_uiRefCount;   // 08
 };
 
-// src: PC_PDB_2019 (BSHandleRefObject: the low 10 bits of the count are references)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-// src: PC_PDB_2019 (TESForm, reduced)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    char unk08[0x20 - 0x08];
-};
 
 // src: PC_PDB_2019 (Actor, reduced: TESObjectREFR's BSHandleRefObject base at +0x20, data.location at +0xd0)
 class Actor : public TESForm, public BSHandleRefObject
@@ -1166,7 +1125,6 @@ public:
     Handle hHandle;
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -1311,7 +1269,6 @@ CombatPositionTracker::CombatPositionTracker(CombatController* apController) : h
 
 // @f4 0x1408c1e20
 namespace ns_CombatPositionTracker_dtor {
-class HandleManager;
 class CombatObject;
 class CombatEventSource;
 
@@ -1569,11 +1526,6 @@ CombatPositionTracker::~CombatPositionTracker()
 
 // @f4 0x1408c1f10
 namespace ns_CombatPositionTracker_ProcessEvent {
-class NiPoint3A // src: PDB 1.10.155
-{
-public:
-    float x, y, z, w;
-};
 
 class BSPathingLocation // src: PDB 1.10.155
 {
@@ -1590,21 +1542,7 @@ public:
     ~BSPathingLocation();
 };
 
-class OBJ_REFR // src: PDB 1.10.155
-{
-public:
-    NiPoint3A Angle;
-    NiPoint3 Location;
-    float LocationPad;
-    void* pObjectReference;
-};
 
-class Actor // src: PDB 1.10.155
-{
-public:
-    char unused[0xc0];
-    OBJ_REFR data;
-};
 
 class CombatFlagsT // src: PDB 1.10.155
 {

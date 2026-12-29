@@ -1,6 +1,7 @@
 // Functions of Havok/cloth/cloth/classes/reflections/hclObjectSpaceMeshMeshDeformPNTOperatorReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
+#include "havok_base.h"
 
 // @f4 0x141dfe080
 namespace ns_cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPNTOperator {
@@ -88,13 +89,6 @@ void hkArray_dtor_LocalBlockPNT(hkArray48* self) {
 
 // @f4 0x141dfe1c0
 namespace ns_hkArray_dtor_hclObjectSpaceDeformer_LocalBlockUnpackedPNT {
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
 struct hkArray48 {
@@ -253,16 +247,6 @@ void hkArrayBase_hclObjectSpaceDeformer_LocalBlockPNT_clearAndDeallocate(hkArray
 
 // @f4 0x141dfe350
 namespace ns_hkArrayBase_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockUnpackedPNT {
-// Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
-class hkMemoryAllocator {
-public:
-    // Slot order: src: reasoned (bufFree is slot 4)
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* block, int numBytes);
-    virtual void* bufAlloc(int& numBytes);
-    virtual void bufFree(void* buffer, int numBytes);
-};
 
 // class key unknown (no RTTI)
 class hclObjectSpaceDeformer {
@@ -329,13 +313,6 @@ void hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockPNT(hkArray48* 
 
 // @f4 0x141dfe420
 namespace ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockUnpackedPNT {
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
 struct hkArray48 {

@@ -4,6 +4,8 @@
 #include "BSTArray_inst.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "shared/SubgraphHandle.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 extern "C" {
 extern __declspec(thread) int etMemContextS;
@@ -59,9 +61,6 @@ inline void BSSpinLock::Lock(const char* apId)
     }
 }
 
-struct SubgraphHandle {
-    unsigned __int64 ulHandle;
-};
 
 class hkbBehaviorGraph {
 public:
@@ -83,10 +82,6 @@ struct BehaviorGraphSwapData {
     bool IsInUse() const { return ucUseCount > 0 || bWaitingForRemove; } // src: reasoned (inline test the code repeats)
 };
 
-struct BSTObjectArenaScrapAllocBase {
-    void* pScrapHeap;
-    BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 
 template <class T, class Allocator, unsigned int Count>

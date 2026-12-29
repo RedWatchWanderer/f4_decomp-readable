@@ -12,6 +12,11 @@
 #include "shared/EntryFilter.h"
 #include "shared/HandleOwner.h"
 #include "shared/ManagedObject.h"
+#include "BSHandleRefObject.h"
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
+#include "shared/FixedString.h"
+#include "shared/Form.h"
 
 // @f4 0x1411d7140
 namespace ns_CombatBehaviorUsePotion_lambda_3763db3e_ctor {
@@ -155,36 +160,8 @@ public:
     Handle kHandle;
 };
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-class HandleManager;
 class Actor;
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
@@ -438,8 +415,6 @@ int CombatBehaviorUsePotion_lambda_47e16576_operator_call(Target** slot)
 // @f4 0x1411d76a0
 namespace ns_CombatBehaviorTreeUsePotion_Initialize {
 struct BehaviorTree;
-struct MemoryManager;
-struct FixedString { const char* text; };
 struct TreeNode {
     const void* dispatch;
     FixedString name;
@@ -807,14 +782,6 @@ int CombatBehaviorUsePotion_lambda_a349c38f_operator_call(void* apArg1)
 
 // @f4 0x1411d7f70
 namespace ns_CombatBehaviorUsePotion_lambda_c27b6f7b_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 

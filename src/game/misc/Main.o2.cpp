@@ -8,6 +8,8 @@
 #include "NiPointer.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "Setting.h"
+#include "shared/FixedString.h"
 
 // @f4 0x142a9f310
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_Main {
@@ -505,15 +507,7 @@ void init_NiParticleSDMObject_Main()
 
 // @f4 0x142aa03f0
 namespace ns_init_bPauseOnAltTab {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -668,15 +662,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_Main()
 
 // @f4 0x142aa1930
 namespace ns_init_iFileLogging {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -754,7 +740,6 @@ void init_BSScript_Constants_sBaseObjectNameC_Main()
 
 // @f4 0x142aa2110
 namespace ns_init_sBasePathS {
-struct Setting;
 
 struct SettingCollection
 {
@@ -784,15 +769,7 @@ int init_sBasePathS()
 
 // @f4 0x142aa2290
 namespace ns_init_sCellResourceIndexFileList {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -831,15 +808,7 @@ void init_BSScript_Constants_sEmptyStateNameC_Main()
 
 // @f4 0x142aa25c0
 namespace ns_init_sGeometryPackageList {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -863,15 +832,7 @@ void InitINISetting_sGeometryPackageList_Archive()
 
 // @f4 0x142aa2740
 namespace ns_init_sResourceArchive2List {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -895,15 +856,7 @@ void InitINISetting_sResourceArchive2List_Archive()
 
 // @f4 0x142aa27a0
 namespace ns_init_sResourceArchiveList2 {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -927,15 +880,7 @@ void InitINISetting_sResourceArchiveList2_Archive()
 
 // @f4 0x142aa2800
 namespace ns_init_sResourceArchiveList {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -959,15 +904,7 @@ void InitINISetting_sResourceArchiveList_Archive()
 
 // @f4 0x142aa2860
 namespace ns_init_sResourceArchiveMemoryCacheList {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -991,15 +928,7 @@ void InitINISetting_sResourceArchiveMemoryCacheList_Archive()
 
 // @f4 0x142aa28c0
 namespace ns_init_sResourceArchiveRetainFileNameList {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -1052,15 +981,7 @@ void init_sResourceDataDirsFinal()
 
 // @f4 0x142aa2980
 namespace ns_init_sResourceIndexFileList {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -1084,15 +1005,7 @@ void InitINISetting_sResourceIndexFileList_Archive()
 
 // @f4 0x142aa29e0
 namespace ns_init_sResourceStartUpArchiveList {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -1148,10 +1061,6 @@ void init_BSScript_Constants_sStateVarNameC_Main()
 
 // @f4 0x142aa30a0
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_Main {
-struct FixedString
-{
-    const void* entry;
-};
 
 extern FixedString sUngroupedPropertyGroupNameC_Main;
 
@@ -1705,16 +1614,7 @@ void atexit_PositionPlayerJob_JList() { BSJobs_JobList_dtor(&PositionPlayerJob_J
 
 // @f4 0x142bda2e0
 namespace ns_atexit_bPauseOnAltTab {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bPauseOnAltTab;
@@ -1785,16 +1685,7 @@ void atexit_MainSinks_doorObstacleAdapter()
 
 // @f4 0x142bda7f0
 namespace ns_atexit_fAudioRumblePowerAttackAdj {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fAudioRumblePowerAttackAdj;
@@ -1862,16 +1753,7 @@ void DestroyGameSetting_fHavokTauRatio()
 
 // @f4 0x142bdabf0
 namespace ns_atexit_fMaxActorVegetationCollisionDistance {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fMaxActorVegetationCollisionDistance;
@@ -2028,16 +1910,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_Main() { BSFixedString_dtor(&sBa
 
 // @f4 0x142bdb520
 namespace ns_atexit_sBasePathS {
-class Setting;
 
-// src: RTTI (RegSettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class RegSettingCollection
-{
-public:
-	virtual ~RegSettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern RegSettingCollection* SettingT_RegSettingCollection_pCollection;
 extern void* sBasePathS;

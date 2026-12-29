@@ -6,6 +6,7 @@
 #include "shared/BGSTypedItem.h"
 #include "shared/IProcedureTreeExecState.h"
 #include "shared/IProcedureTreeItem.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1406b8720
 namespace ns_BGSProcedureTreeRandomExecState_ctor {
@@ -183,13 +184,6 @@ void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
 void BSTArrayHeapAllocator_ctor(void* allocator);
 
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
 
 // Makes objects of a class derived from Base.  src: modding community (Buffout 4 PDB)
 template <class T, class Base>

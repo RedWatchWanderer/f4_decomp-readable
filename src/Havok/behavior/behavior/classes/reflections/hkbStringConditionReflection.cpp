@@ -5,6 +5,8 @@
 #include "shared/GameObject.h"
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
+#include "hkPlanarPrelude.h"
+#include "shared/AllocatorVtable.h"
 
 // @f4 0x141de76b0
 namespace ns_hkbStringCondition_staticClass {
@@ -101,20 +103,7 @@ void* getVtablehkbStringCondition()
 namespace ns_hkbStringCondition_ctor {
 // src: PC_PDB_2019 0x141de7730
 
-class hkFinishLoadedObjectFlag
-{
-public:
-    unsigned char m_flag;   // 0x00
-};
 
-class hkStringPtr
-{
-public:
-    hkStringPtr(hkFinishLoadedObjectFlag flag);
-
-private:
-    void *m_ptr;   // 0x00
-};
 
 class hkbCondition
 {
@@ -189,10 +178,6 @@ __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 // Memory allocator reached through the thread-local block table.
 struct AllocatorBlock;
 
-struct AllocatorVtable {
-    void* reserved[2];
-    void (__fastcall* deallocate)(AllocatorBlock* self, void* object, unsigned int size);
-};
 
 struct AllocatorBlock {
     AllocatorVtable* vtable;

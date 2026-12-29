@@ -6,6 +6,7 @@
 #include <math.h>
 #include <string.h>
 #include <stddef.h>
+#include "shared/TargetStruct.h"
 
 // @f4 0x1423e8f50
 namespace ns_Scaleform_Alg_LowerBound_LineBuffer_Line {
@@ -1527,11 +1528,6 @@ extern "C" uint64_t Scaleform_Render_Text_LineBuffer_GetLine(TargetStruct* self,
 
 // @f4 0x1423ead10
 namespace ns_Scaleform_Render_Text_LineBuffer_GetLine_2 {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
 
 extern "C" uint64_t Scaleform_Render_Text_LineBuffer_GetLine_2(TargetStruct* self, uint32_t index)
 {

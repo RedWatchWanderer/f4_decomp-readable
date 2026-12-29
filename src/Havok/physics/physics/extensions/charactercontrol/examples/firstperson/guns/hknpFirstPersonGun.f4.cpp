@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkcdRay.h"
 #include "havok_base.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x141f8bc20
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
@@ -178,11 +179,6 @@ class hknpClosestHitCollector : public hknpCollisionQueryCollector {
     bool hasHit() const { return m_hasHit; }
     const hknpCollisionResult &getHit() const { return m_hit; }
     hkBool m_hasHit;
-};
-class hknpThreadSafetyCheck {
-  public:
-    void acquireReadAccess();
-    void releaseReadAccess();
 };
 struct hknpModifierManager {
     char m_modifiers[1512];

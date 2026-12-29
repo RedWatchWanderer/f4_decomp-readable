@@ -9,6 +9,7 @@
 #include "MemoryManager.h"
 #include "OBJ_REFR.h"
 #include <intrin.h>
+#include "shared/HandleManager.h"
 
 class Actor;
 class ActorEquipManager;
@@ -132,7 +133,6 @@ public:
         NiPointer<BSHandleRefObject> spPointer;
     };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];   // HandleManager::HandleEntries
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> ObjectRefHandleInterface;
 

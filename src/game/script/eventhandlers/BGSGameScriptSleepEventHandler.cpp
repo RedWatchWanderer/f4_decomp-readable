@@ -8,6 +8,8 @@
 #include "shared/HandleOwner.h"
 #include "shared/ManagedObject.h"
 #include "shared/Member20_Object.h"
+#include "BSScrapArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x141353b60
 namespace ns_GameScript_SleepEventHandler_ctor {
@@ -327,7 +329,6 @@ void GameScript_SleepEventHandler_DumpEventInformationToLog(Target* object, void
 // @f4 0x141354080
 namespace ns_BGSGameScriptSleepEventHandler_lambda_ea9bd934_operator_call {
 struct ArgsSource;
-class BSScrapArrayAllocator;
 template <class T, class Allocator> struct BSTArray;
 namespace BSScript { struct TypeInfo; class Variable; }
 bool BGSGameScriptSleepEventHandler_lambda_ea9bd934_operator_call(ArgsSource* arArgs, BSTArray<BSScript::Variable, BSScrapArrayAllocator>* a2);
@@ -356,7 +357,6 @@ private:
 
 } // namespace BSScript
 
-class BSScrapArrayAllocator {};
 
 template <class T, class Allocator>
 struct BSTArray {
@@ -484,11 +484,6 @@ bool BGSGameScriptSleepEventHandler_lambda_8b9a51f2_operator_call(unsigned int* 
 
 // @f4 0x141354470
 namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptSleepEventHandler {
-// A pooled string handle.
-struct BSFixedString
-{
-    const char* data;                // 0x00
-};
 
 // Returns the handle's text.
 const char* BSFixedString_QString(const BSFixedString* string);

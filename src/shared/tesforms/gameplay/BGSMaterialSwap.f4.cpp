@@ -17,16 +17,6 @@ extern const float real_7f7fffff;
 
 void BSCRC32_GenerateCRC_uint64(uint32_t& crc, uint64_t data, uint32_t seed) throw();    // BSCRC32::GenerateCRC
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& other);
-
-    void* pData;
-};
 
 struct Entry
 {
@@ -508,15 +498,6 @@ BSContainer::ForEachResult lambda_8b297e853be91dc3c22f6b8186142a5b::operator()(c
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BGSMaterialSwap_Entry_ctor {
 struct BSStringPool_Entry;
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    BSStringPool_Entry* pData;
-};
 
 namespace BGSMaterialSwap
 {

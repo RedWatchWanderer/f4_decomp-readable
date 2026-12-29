@@ -11,11 +11,11 @@
 #include "BSIntrusiveRefCounted.h"
 #include "TESForm.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
+#include "shared/HandleManager.h"
+#include "NiPointer.h"
+#include "shared/BSPointerHandleManagerInterface.h"
 
 class TESObjectCELL;
-class HandleManager;
-template <class T> class NiPointer;
-template <class T, class TManager> class BSPointerHandleManagerInterface;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefrHandle;
 typedef NiPointer<TESObjectREFR> RefrPtr;
 

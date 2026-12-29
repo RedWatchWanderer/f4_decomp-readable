@@ -4,6 +4,8 @@
 #include "BSSimpleList.h"
 #include "BSTSingletonSDM.h"
 #include "MemoryManager.h"
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
 
 // Collects the crimes whose yield window has passed: each one is taken off
 // its global list and the victim's player crime list, the victim and the
@@ -37,31 +39,7 @@ public:
 void Actor_SetAngryAtPlayer(Actor* apActor, bool abAngry);
 void BSSimpleList_Crime_dtor(BSSimpleList<Crime*>* apNode);
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { Release(m_pObject); }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-protected:
-    T* Acquire(T* apObject) { if (apObject) apObject->IncRefCount(); return apObject; }
-    void Release(T* apObject) { if (apObject) apObject->DecRefCount(); }
-    T* m_pObject;
-};
 
-class HandleManager;
 
 template <class HandleType> class BSPointerHandleManager;
 template <> class BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >

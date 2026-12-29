@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "havok_base.h"
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -6,22 +7,7 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 inline void* operator new(size_t, void* p) throw() { return p; }
 inline void operator delete(void*, void*) throw() {}
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-};
 
-class hkMemoryRouter
-{
-public:
-    static hkMemoryRouter& getInstance() { return *(hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-
-    char pad00[0x58];
-    hkMemoryAllocator* m_heap;          // 0x58
-};
 
 template <class T>
 struct hkArrayLite
@@ -32,14 +18,6 @@ struct hkArrayLite
     int m_capacityAndFlags;
 };
 
-class hkReferencedObject
-{
-public:
-    hkReferencedObject() : m_memSizeAndFlags(1), m_referenceCount(0xffff) {}
-    virtual ~hkReferencedObject();
-    unsigned short m_memSizeAndFlags;   // 0x08
-    unsigned short m_referenceCount;          // 0x0a
-};
 
 class hkbVariableValueSet : public hkReferencedObject
 {

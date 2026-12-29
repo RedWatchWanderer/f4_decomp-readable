@@ -9,6 +9,9 @@
 #include "BSSpinLock.h"
 #include <math.h>
 #include <new>
+#include "AIProcess.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
 
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
 namespace BSScript
@@ -29,7 +32,6 @@ class BGSKeyword;
 class BGSComponent;
 class TESContainer;
 class NiPoint3;
-class AIProcess;
 
 // enumerator names not in the PDB facts used here; the values are the game's
 enum ITEM_REMOVE_REASON {};
@@ -52,25 +54,6 @@ struct BSTTuple
     Second second;
 };
 
-// src: PC_PDB_2019 BSTArrayConstIterator<T> (bscore/bstarray.h:915)
-// proven body, kept copy 0x1400353f0 / 0x140035450 / 0x1400ad150
-// The copy constructor is new here: the kept copies that take an iterator by value (GetIndex 0x140074b70,
-// RemoveAt 0x140074e70, RemoveFast 0x1400b50f0) receive it by hidden reference, which this compiler does only for a
-// class with a user copy constructor (a user destructor alone leaves it in the register).
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    explicit BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-    BSTArrayConstIterator(const BSTArrayConstIterator& arOther) : pCurrent(arOther.pCurrent) {}
-    ~BSTArrayConstIterator() {}
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++() { ++pCurrent; return *this; }
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-
-protected:
-    const T* pCurrent;
-};
 
 // src: PC_PDB_2019 BSTArrayIterator<T> (bscore/bstarray.h:963)
 // proven body, kept copy 0x1400ad540 / 0x1400ad600
@@ -492,14 +475,6 @@ public:
     BGSTypedFormValuePair::FormValues* components;
 };
 
-// src: PC_PDB_2019 BSAutoLockReadLockPolicy<BSReadWriteLock> (used by BSAutoLock<BSReadWriteLock,BSAutoLockReadLockPolicy>,
-// constructor kept at 0x14001e990, destructor at 0x14001fb40)
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 class BGSInventoryItem
 {
 public:

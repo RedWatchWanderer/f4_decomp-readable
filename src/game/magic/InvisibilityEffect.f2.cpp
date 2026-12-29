@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include "BSTEventSink.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x140c60210
 namespace ns_InvisibilityEffect_Finish {
@@ -15,11 +16,6 @@ public:
     ActorValueInfo* pInvisibility;
 };
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class ActorValueOwner {
 public:

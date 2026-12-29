@@ -22,6 +22,7 @@
 #include "BSSpinLock.h"
 #include <xmemory>
 #include "shared/TextSpan.h"
+#include "shared/TextBuffer.h"
 
 // @f4 0x142608120
 namespace ns_bnet_JsonSubString_CopyTo_512 {
@@ -196,7 +197,6 @@ struct TextSpan
     uint64_t length;
 };
 
-class TextBuffer;
 
 uint64_t bnet_impl_StringUtil_UTF16toUTF8_10_1(const char* escape, uint64_t length, TextBuffer& output);
 char bnet_JsonSubString_GetSpecialChar(char escaped);

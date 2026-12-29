@@ -1,40 +1,21 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hknpQueryFilterData.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 namespace hknpCollisionQueryType { enum Enum { QUERY_UNKNOWN = 0 }; }
 namespace hknpGroupCollisionFilterTypes { template <int L, int S, int D, int G> struct Config {}; }
 
-struct hknpQueryFilterData {
-    unsigned int m_materialId;
-    hkPadSpu<unsigned int> m_collisionFilterInfo;
-    hkPadSpu<unsigned __int64> m_userData;
-};
 
-class hknpBody {
-public:
-    hkTransformf m_transform;
-    unsigned int m_flags;
-    unsigned int m_collisionFilterInfo;   // 0x44
-    hkUint8 m_rest[0x48];                 // to 0x90
-};
 
-struct hknpBodyId {
-    __forceinline hkUint32 value() const { return m_serialAndIndex; }
-    hkUint32 m_serialAndIndex;
-};
 
 struct hknpBodyIdPair {
     hknpBodyId m_bodyA;
     hknpBodyId m_bodyB;
 };
 
-class hknpThreadSafetyCheck {
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-    hkUint32 m_state;
-};
 
 struct hknpReadAccessScope {
     __forceinline hknpReadAccessScope(hknpThreadSafetyCheck* check) : m_check(check) { m_check->acquireReadAccess(); }

@@ -9,6 +9,8 @@
 #include "NiPoint4.h"
 #include "NiMatrix3.h"
 #include "Setting.h"
+#include "hknpCollisionTypes.h"
+#include "shared/CFilter.h"
 
 extern const float fBS2HkScaleSC_CameraCaster; // fBS2HkScaleSC
 extern SettingT<INISettingCollection> fCameraCollisionRigCastLength;
@@ -41,17 +43,6 @@ namespace MovementUtils
     float ComputeHeadingFromVector(const NiPoint3& pt);
 }
 
-class hknpShape : public hkReferencedObject
-{
-public:
-    hkUint16 m_flags;
-    hkUint8 m_numShapeKeyBits;
-    hkUint8 m_dispatchType;
-    hkReal m_convexRadius;
-    hkUint64 m_userData;
-    void* m_properties;
-    void* m_unk28;
-};
 
 class hknpSphereShape : public hknpShape
 {
@@ -148,10 +139,6 @@ namespace bhkCollisionQuery
     bhkCollisionQueryResultHandle RequestQuery(const bhkCollisionQueryRequest& request);
 }
 
-struct CFilter
-{
-    unsigned int uiFilter;
-};
 
 namespace BSSpring
 {

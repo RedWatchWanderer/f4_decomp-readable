@@ -6,6 +6,7 @@
 #include "BSTEventSource.h"
 #include "TESForm.h"
 #include "Actor.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
 
 // src: PDB 1.10.155  TBO_InstanceData, a form instance's data (an intrusive refcount at 0x8)
 class TBO_InstanceData;
@@ -210,11 +211,6 @@ struct lambda_cc268e977fe3c109bf528894bcc5ef68
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_cc268e97(BSTArray<BGSInventoryItem, BSTArrayHeapAllocator> *apArray,
     lambda_cc268e977fe3c109bf528894bcc5ef68 &arFunctor);
 
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& arLock) { BSReadWriteLock_LockForRead(&arLock); }
-    static void Unlock(T& arLock) { BSReadWriteLock_UnlockRead(&arLock); }
-};
 
 // src: PC_PDB_2019 0x140e1bcd0
 bool ActorEquipManager::EquipObject(Actor *apActor, const BGSObjectInstance &arObject, unsigned int auiStackID,

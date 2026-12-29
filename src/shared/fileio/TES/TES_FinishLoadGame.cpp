@@ -14,6 +14,9 @@
 #include "NiPointer.h"
 #include <intrin.h>
 #include <new>
+#include "shared/HandleManager.h"
+#include "shared/BSPointerHandleManagerInterface.h"
+#include "NiAVObject.h"
 
 extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
@@ -196,9 +199,7 @@ struct HeapArrayView : public BSTArray<T, BSTArrayHeapAllocator> {
     }
 };
 
-class HandleManager;
 
-template <class T, class Manager> class BSPointerHandleManagerInterface;
 
 // src: PC_PDB_2019 0x14000ab60
 // Q14: GetSmartPointer's initially empty NiPointer<TESObjectREFR>& output
@@ -234,7 +235,6 @@ extern bool TESObjectREFR_TracksLoadEvents(const TESObjectREFR* apRef);
 extern bool IAnimationGraphManagerHolder_RevertAnimationGraphManager(IAnimationGraphManagerHolder* apHolder, bool abKeepState);
 extern void AIProcess_InitActorAnimPose(AIProcess* apProcess, Actor* apActor);
 
-class NiAVObject;
 // src: PC_PDB_2019 0x140405e50 (TESObjectREFR::Get3D)
 typedef NiAVObject* (*Get3DFn)(const TESObjectREFR*);
 const unsigned int get3DSlot = 140;

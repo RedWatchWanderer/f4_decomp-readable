@@ -20,6 +20,19 @@
 #include <new>
 #include "shared/CombatBlackboardKey.h"
 #include "shared/NiTFlags.h"
+#include "NiPointer.h"
+#include "BSHandleRefObject.h"
+#include "shared/ActorHandle.h"
+#include "AIProcess.h"
+#include "ActorState.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "shared/BSPathingSolution.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "shared/BSPathingSearchParameters.h"
+#include "shared/BSPathingActorAttributes.h"
 
 // @f4 0x1409b97a0
 namespace ns_CombatTunnelPathController_dtor {
@@ -27,19 +40,7 @@ class CombatTargetSelector : public NiRefObject {};
 class CombatPath;
 class CombatEventSource;
 
-template <class T> class NiPointer {
-public:
-    T* m_pObject;
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-};
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    void DecRefCount() { if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0) DeleteThis(); }
-    volatile long refCount;
-};
 
 class CombatController;
 
@@ -51,7 +52,6 @@ public:
     CombatController* pCombatController;
 };
 
-struct ActorHandle { unsigned int uiHandle; };
 extern bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ActorHandle& aHandle, Actor*& spSmartPointerOut);
 
 class BSPathingSolution {
@@ -73,11 +73,6 @@ public:
     T* pObject;
 };
 
-class AITimer {
-public:
-    float fStartTime;
-    float fTargetTime;
-};
 
 class CombatObjectBase : public NiRefObject {
 public:
@@ -184,17 +179,6 @@ public:
     long m_uiRefCount;   // +0x08
 };
 
-// The low 10 bits of the count are references, the rest are handle data.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 template <class T>
 class NiPointer
@@ -234,7 +218,6 @@ class CombatController;
 template<class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
 class TESBoundObject;
-class AIProcess;
 class ActorMover;
 class BGSKeyword;
 class MovementControllerNPC;
@@ -312,14 +295,6 @@ public:
 };
 
 
-class ActorState
-{
-public:
-    virtual ~ActorState();
-
-    unsigned int uiFlags01;  // +08 guess
-    unsigned int uiFlags02;  // +0C guess
-};
 
 class IPostAnimationChannelUpdateFunctor
 {
@@ -523,7 +498,6 @@ public:
     uint32_t uiFlags;       // +0x144 (name is a guess)
 };
 
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 class BSPathingLocation;
 
@@ -619,17 +593,6 @@ public:
     long m_uiRefCount;   // +0x08
 };
 
-// The low 10 bits of the count are references, the rest are handle data.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 template <class T>
 class NiPointer
@@ -666,10 +629,7 @@ public:
 
 class TESFile;
 class CombatController;
-template<class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 class TESBoundObject;
-class AIProcess;
 class ActorMover;
 class BGSKeyword;
 class MovementControllerNPC;
@@ -684,23 +644,7 @@ public:
     T* pPtr;  // guess
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSTArray<BSTEventSink<Event>*> Sinks;               // +00 guess
-    BSTArray<BSTEventSink<Event>*> PendingRegisters;    // +18 guess
-    BSTArray<BSTEventSink<Event>*> PendingUnregisters;  // +30 guess
-    BSSpinLock Lock;                                    // +48 guess
-    bool bNotifying;                                    // +50 guess
-};
 class IAnimationGraphManagerHolder
 {
 public:
@@ -747,14 +691,6 @@ public:
 };
 
 
-class ActorState
-{
-public:
-    virtual ~ActorState();
-
-    unsigned int uiFlags01;  // +08 guess
-    unsigned int uiFlags02;  // +0C guess
-};
 
 class IPostAnimationChannelUpdateFunctor
 {
@@ -897,17 +833,12 @@ class CombatController : public CombatEventSource {};
 
 class CombatPath;
 class CombatTargetSelector : public NiRefObject {};
-class BSPathingSolution;
 class CombatObject : public NiRefObject {};
 class CombatPathController : public CombatObject {
 public:
     NiPointer<CombatPathController> spNext;  // inferred from AddPathController
 };
 
-class AITimer {
-public:
-    float fStartTime, fDuration;  // inferred
-};
 template<class T> class CombatFlagsT {
 public:
     T flags;  // inferred
@@ -939,15 +870,6 @@ void CombatTunnelPathController::Start(CombatPath*)
 // @f4 0x1409b9ac0
 namespace ns_CombatTunnelPathController_Update {
 extern const unsigned BSUntypedPointerHandle_21_5_hNull;
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() throw() {
-    unsigned remaining =
-        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(remaining & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
 template <class T> class NiPointer {
@@ -987,7 +909,6 @@ public:
       : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 
 template <class Handle> class BSPointerHandleManager {
 public:
@@ -996,8 +917,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
@@ -1058,7 +977,6 @@ public:
     fStartTime = -FLT_MAX;
   }
 };
-template <class T> class CombatBlackboardKey;
 class CombatBlackboard {
 public:
   template <class T> T GetValue(const CombatBlackboardKey<T> &) const;
@@ -1541,23 +1459,7 @@ struct BSPathingRestrictions
     float fUnknown14;  // meaning unknown
 };
 
-struct BSPathingSearchParameters
-{
-    float fUnknown00;  // meaning unknown
-    float fUnknown04;  // meaning unknown
-    uint16_t usUnknown08;  // meaning unknown
-    uint16_t usUnknown0A;  // meaning unknown
-};
 
-struct BSPathingActorAttributes
-{
-    float fUnknown00;  // meaning unknown
-    float fUnknown04;  // meaning unknown
-    float fUnknown08;  // meaning unknown
-    void* pUnknown10;  // meaning unknown
-    uint32_t uiUnknown18;  // meaning unknown
-    uint8_t ucUnknown1C;  // meaning unknown
-};
 
 template<> class BSTSmallArray<unsigned int, 1>
     : public BSTSmallArrayHeapAllocator<4>, public BSTArrayBase {};

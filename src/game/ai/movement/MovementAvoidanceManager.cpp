@@ -1983,14 +1983,6 @@ void IMovementAvoidanceManager_AvoidanceDataArray::Clear(bool freeMemory)
 
 // @f4 0x140f27140
 namespace ns_BSTArray_InitialReserve_IMovementAvoidanceManager {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -2012,14 +2004,6 @@ void Array::BSTArray_InitialReserve_IMovementAvoidanceManager(uint32_t count)
 
 // @f4 0x140f271c0
 namespace ns_BSTArray_SetAllocSize_IMovementAvoidanceManager_AvoidanceData_float {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {

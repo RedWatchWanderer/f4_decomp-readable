@@ -2,6 +2,7 @@
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 enum IO_TASK_PRIORITY { IO_PRIORITY_DEFAULT };
 #include "TESObjectREFR.h"
@@ -115,7 +116,6 @@ extern void BSCRC32_GenerateCRC_2(unsigned int &aiCRC, unsigned int auiData, uns
 struct QueueTable;
 struct QueueEntry;
 typedef NiPointer<QueuedReference> QueuedPointer;
-struct NoOpPreviousValueFunctor {};
 extern bool BSTScatterTableKernel_SetAt_ModelLoader(QueueTable *, QueueEntry *, unsigned, const Handle &, const QueuedPointer &,
                           NoOpPreviousValueFunctor &);
 extern void BSTScatterTableBase_Rehash_QueuedReference(void *self);

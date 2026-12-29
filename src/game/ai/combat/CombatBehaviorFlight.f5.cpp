@@ -22,6 +22,9 @@
 #include "NiPointer.h"
 #include <float.h>
 #include "AIProcess.h"
+#include "BSHandleRefObject.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "shared/CombatState.h"
 
 // @f4 0x14114f0c0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -40,19 +43,6 @@ namespace ns_CombatBehaviorHover_Enter {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 
-// The handled objects keep the free-list bits of their handle in the low bits of the count.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    __forceinline unsigned int DecRefCount()
-    {
-        const unsigned int uiCount = static_cast<unsigned int>(
-            _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-        if ((uiCount & 0x3ff) == 0)
-            DeleteThis();
-        return uiCount;
-    }
-};
 
 // src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
 template <class T>
@@ -192,18 +182,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle() { }
-    BSPointerHandle(const BSPointerHandle& arHandle) : H(arHandle) { }
-    BSPointerHandle& operator=(const BSPointerHandle& arHandle)
-    {
-        H::operator=(arHandle);
-        return *this;
-    }
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
@@ -499,7 +477,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return MemoryManager_Instance_cbuffer;
 }
 
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 
 // src: PC_PDB_2019 CombatObject  (game/ai/combat/combatobject.h)
@@ -1238,7 +1215,6 @@ struct ActorRef {
     }
 };
 
-struct CombatState;
 class CombatController {
 public:
     char behaviorState[0x48];

@@ -5,6 +5,7 @@
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "shared/RefCounted.h"
 
 // @f4 0x141c75330
 namespace ns_NiPSysPlanarCollider_CopyMembers {
@@ -383,10 +384,6 @@ struct NiRefObject {
     void* unk38;
 };
 
-struct RefCounted {
-    void* vtable;
-    volatile long refCount;
-};
 
 extern "C" void NiPSysCollider_dtor(NiRefObject* self)
 {
@@ -419,10 +416,6 @@ struct NiRefObject {
     void* unk38;
 };
 
-struct RefCounted {
-    void* vtable;
-    volatile long refCount;
-};
 
 extern "C" void NiPSysPlanarCollider_dtor(NiRefObject* self)
 {

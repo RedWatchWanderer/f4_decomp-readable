@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include "BSHandleRefObject.h"
 #include "TESForm.h"
+#include "shared/BSStorage.h"
 
 template<unsigned int INDEX_BITS, unsigned int AGE_BITS>
 class BSUntypedPointerHandle
@@ -38,7 +39,6 @@ inline void operator delete(void* apPtr)
 // src: PDB 1.10.155 (class, struct, member, method, parameter, enumeration and layout names of the stand-in
 // types; untouched ranges are gaps named by their offset)
 
-class BSStorage;
 class BSFixedString;
 class ExtraDataList;
 

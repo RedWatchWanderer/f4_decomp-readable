@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include <new>
 #include "MemoryManager.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x14146d670
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -26,10 +27,6 @@ struct AutoMemContext
     int iOld;
 };
 
-struct BSIntrusiveRefCounted
-{
-    volatile unsigned int uiRefCount;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
@@ -256,10 +253,6 @@ struct AutoMemContext
     int iOld;
 };
 
-struct BSIntrusiveRefCounted
-{
-    volatile unsigned int uiRefCount;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
@@ -486,10 +479,6 @@ struct AutoMemContext
     int iOld;
 };
 
-struct BSIntrusiveRefCounted
-{
-    volatile unsigned int uiRefCount;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>

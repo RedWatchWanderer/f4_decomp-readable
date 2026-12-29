@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <emmintrin.h>
+#include "shared/hkBitFieldStorage.h"
 
 // @f4 0x142020580
 namespace ns_hkbCpuUtils_canModifyOnSpu {
@@ -491,12 +492,6 @@ int hkbCpuUtils::computeMapperDataSizeForSpu(const hkbMapperData& mapperData, bo
 
 // @f4 0x142021170
 namespace ns_canRecycleOutput {
-template <typename ArrayType>
-struct hkBitFieldStorage
-{
-    ArrayType m_words;
-    int m_numBits;
-};
 
 // Forced inline: Havok HK_FORCE_INLINE SSE2 hkMath::countBitsSet
 static __forceinline int hkCountBitsSet(unsigned int value)

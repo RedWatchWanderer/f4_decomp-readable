@@ -19,6 +19,7 @@
 #include "shared/ScatterEntry.h"
 #include "shared/ScatterTable.h"
 #include "shared/TableEntry.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x141cc0a30
 namespace ns_BSAttachTechniques_AttachTechniqueInput_dtor {
@@ -163,9 +164,6 @@ namespace BSCRC32
 void GenerateCRC(unsigned int& arCRC, unsigned __int64 auiData, unsigned int auiSeed);
 }
 
-struct NoOpPreviousValueFunctor
-{
-};
 
 extern unsigned char AttachTechniqueM_at_8_BSAttachTechniques[];
 extern unsigned __int64 AttachTechniqueM_pTable;
@@ -810,10 +808,6 @@ BSFixedStringBSAttachTechniques_BSAttachTechniqueEntry* BSFixedStringBSAttachTec
 
 // @f4 0x141cc12f0
 namespace ns_BSTScatterTableBase_Rehash_BSAttachTechniques {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
 
 struct ScatterEntry
 {

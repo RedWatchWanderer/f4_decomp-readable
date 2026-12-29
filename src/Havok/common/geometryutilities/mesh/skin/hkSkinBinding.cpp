@@ -7,6 +7,8 @@
 #include "shared/GameObject.h"
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141f625e0
 namespace ns_hkSkinBinding_ctor_hkFinishLoadedObjectFlag {
@@ -181,27 +183,8 @@ namespace hkString {
     int strCmp(const char* a, const char* b);
 }
 
-// A string owned when the low bit of the pointer is set.
-class hkStringPtr {
-public:
-    const char* cString() const { return (const char*)((uintptr_t)m_stringAndFlag & ~(uintptr_t)1); }
 
-    const char* m_stringAndFlag;
-};
 
-template <class T, class Allocator>
-class hkArray {
-public:
-    int getSize() const { return m_size; }
-    const T& operator[](int i) const { return m_data[i]; }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-struct hkContainerHeapAllocator {};
-struct hkMatrix4f { float m[16]; };
 
 // The base shape class.  src: PC_PDB_2019
 class hkMeshShape {
@@ -210,11 +193,6 @@ public:
     uint32_t m_memSizeAndRefCount;
 };
 
-template <class T>
-class hkRefPtr {
-public:
-    T* m_pntr;
-};
 
 // A mesh shape with a skeleton binding.  src: PC_PDB_2019
 class hkSkinBinding : public hkMeshShape {
@@ -370,12 +348,6 @@ void hkSkinBinding_operator_delete(GameObject* object, uint64_t index)
 namespace ns_hkSkinBinding_scalar_deleting_dtor {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
 class hkMemoryRouter {
 public:

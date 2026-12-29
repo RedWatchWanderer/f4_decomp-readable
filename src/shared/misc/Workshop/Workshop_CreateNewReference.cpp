@@ -9,15 +9,12 @@
 #include "Workshop_ContextData.h"
 #include "Workshop_ExtraData.h"
 #include "Workshop_WorkshopMenuNode.h"
+#include "shared/HandleManager.h"
+#include "NiAVObject.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/BSTArrayConstIterator.h"
 
-class HandleManager;
-class NiAVObject;
 
-template <class LockType>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(LockType& lock) { lock.LockForRead(); }
-    static void Unlock(LockType& lock) { lock.UnlockRead(); }
-};
 
 class BaseExtraList {
 public:
@@ -186,14 +183,6 @@ inline const Workshop::ExtraData* GetWorkshopExtraData(const TESObjectREFR& ref)
     return static_cast<Workshop::ExtraData*>(extra.list.GetExtraData(kWorkshopExtraData));
 }
 
-template <class T>
-struct BSTArrayConstIterator {
-    const T* ptr;
-    explicit BSTArrayConstIterator(const T* p) : ptr(p) {}
-    bool operator!=(const BSTArrayConstIterator& other) const { return ptr != other.ptr; }
-    BSTArrayConstIterator& operator++() { ++ptr; return *this; }
-    const T& operator*() const { return *ptr; }
-};
 
 template <class T, class A>
 inline BSTArrayConstIterator<T> begin(const BSTArray<T, A>& arr) {

@@ -5,6 +5,8 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "NiPoint3.h"
+#include "NiPoint3A.h"
+#include "hknpCollisionTypes.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_utility[16 * 4]; }
 
 // @f4 0x14027a760
@@ -299,10 +301,6 @@ public:
     hkUint32 m_broadPhaseId;
 };
 
-class NiPoint3A : public NiPoint3 {
-public:
-    float pad;
-};
 
 class TESObjectCELL {
 public:
@@ -376,9 +374,6 @@ public:
     };
 };
 
-struct hknpBodyId {
-    hkUint32 m_value;
-};
 namespace TESHavokUtilities {
 TESObjectREFR* FindBodyIdRef(const hknpBSWorld& arWorld, hknpBodyId aBodyId);
 }

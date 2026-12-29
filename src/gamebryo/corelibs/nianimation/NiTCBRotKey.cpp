@@ -6,6 +6,8 @@
 #include "NiObject.h"
 #include <stddef.h>
 #include <new>
+#include "shared/NiAnimationKey.h"
+#include "shared/NiQuaternion.h"
 
 // @f4 0x141c53fc0
 namespace ns_NiTCBRotKey_RegisterLoader {
@@ -348,18 +350,7 @@ void NiTCBRotKey_Interpolate(float afArg0, Arg1* apArg1, Arg2* apArg2, unsigned 
 
 // @f4 0x141c54910
 namespace ns_NiTCBRotKey_FillDerivedVals {
-class NiAnimationKey {
-public:
-    float m_fTime;
-};
 
-class NiQuaternion {
-public:
-    float m_fW;
-    float m_fX;
-    float m_fY;
-    float m_fZ;
-};
 
 class NiRotKey : public NiAnimationKey {
 public:

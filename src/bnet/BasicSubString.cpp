@@ -420,11 +420,6 @@ TrimmedString* bnet_BasicSubString_char_RTrim_lambda_0c139dae(TrimmedString* str
 
 // @f4 0x1426ca070
 namespace ns_bnet_BasicSubString_char_RTrim_lambda_5e995de1 {
-struct StringView
-{
-    const char* data;
-    int64_t length;
-};
 
 StringView* bnet_BasicSubString_char_RTrim_lambda_5e995de1(StringView* text)
 {
@@ -444,11 +439,6 @@ StringView* bnet_BasicSubString_char_RTrim_lambda_5e995de1(StringView* text)
 
 // @f4 0x1426ca0d0
 namespace ns_bnet_BasicSubString_char_RTrim_lambda_7322c27f {
-struct StringView
-{
-    const char* data;
-    int64_t length;
-};
 
 StringView* bnet_BasicSubString_char_RTrim_lambda_7322c27f(StringView* text)
 {

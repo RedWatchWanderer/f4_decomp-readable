@@ -21,10 +21,15 @@
 #include "Setting.h"
 #include "shared/BSTArrayIteratorBase.h"
 #include "shared/BSTIteratorBase.h"
+#include "shared/Texture.h"
+#include "NiPointer.h"
+#include "shared/NiColor.h"
+#include "shared/BSTArrayIterator.h"
+#include "NiAVObject.h"
+#include "shared/NiFrustum.h"
 
 // @f4 0x14280ddc0
 namespace ns_BSDeferredDecal_BSDFDecal_ctor_float {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *, int *);
@@ -106,7 +111,6 @@ struct Bound {
   NiPointer<BSMultiBoundShape> shape;
 };
 extern Bound *BSMultiBound_ctor(void *);
-struct Texture;
 struct ReleaseQueue {
   char state[24];
 };
@@ -212,7 +216,6 @@ BSDeferredDecal::BSDFDecal::BSDFDecal(
 
 // @f4 0x14280e140
 namespace ns_BSDeferredDecal_BSDFDecal_ctor_DECAL_CREATION_DATA {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *, int *);
@@ -290,7 +293,6 @@ struct Bound {
   NiPointer<BSMultiBoundShape> shape;
 };
 extern Bound *BSMultiBound_ctor(void *);
-struct Texture;
 struct ReleaseQueue {
   char state[24];
 };
@@ -398,19 +400,6 @@ namespace ns_BSDeferredDecal_BSDFDecal_dtor {
 // object reference and the ten texture handles, and last the NiRefObject base
 // (the inline form of its destructor, enabled by the define above).
 
-// Reference-counted pointer to a NiRefObject-derived object.
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;   // 0x0
-};
 
 namespace BSResource
 {
@@ -521,10 +510,6 @@ namespace ns_ShadowSceneNode_ctor {
 extern __declspec(thread) uint32_t etMemContextS;   // the thread's memory context
 extern uint32_t BSShadowDirectionalLight_Compute_iDirShadowSplits_uValue_str;
 
-class NiColor {
-public:
-    float r, g, b;
-};
 
 extern NiPoint3 NiPoint3_ZERO;   // NiPoint3::ZERO
 extern NiColor NiColor_BLACK;    // NiColor::WHITE
@@ -540,27 +525,6 @@ public:
     unsigned int uiPrevious;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : pObject(0) {}
-    ~NiPointer() { if (pObject) pObject->DecRefCount(); }
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = pObject;
-        if (pOld != apObject) {
-            if (apObject)
-                apObject->IncRefCount();
-            pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return pObject; }
-
-    T* pObject;
-};
 
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -958,26 +922,6 @@ private:
 
 class NiLight;
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the conversion and the dereference)
-template <class TPointedObject>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(TPointedObject* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    operator TPointedObject*() const { return m_pObject; }
-    TPointedObject* operator->() const { return m_pObject; }
-
-    TPointedObject* m_pObject;
-};
 
 // src: PDB 1.10.155 (base, virtual destructor, the spLight member at its offset, GetLight; the size, 0x190)
 class BSLight : public NiRefObject
@@ -1119,23 +1063,7 @@ void ShadowSceneNode::RemoveLight(const NiPointer<BSLight>& apSSLight)
 // @f4 0x1428101e0
 namespace ns_ShadowSceneNode_ProcessQueuedLights {
 
-template <class T> class NiPointer {
-public:
-    T* m_pObject;
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-};
 
-template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
-    T* current;
-    explicit BSTArrayIterator(T* p) : current(p) {}
-    T& operator*() const { return *current; }
-    BSTArrayIterator& operator++() { ++current; return *this; }
-    bool operator!=(const BSTArrayIterator& other) const { return current != other.current; }
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -1260,7 +1188,6 @@ public:
     };
 };
 
-class NiAVObject;
 class BSLight;
 class BSPortalGraph;
 class BSPortalGraphEntry;
@@ -1432,10 +1359,6 @@ void ShadowSceneNode::UpdateQueuedLight(BSLight* apLight)
 namespace ns_ShadowSceneNode_SetSunLight {
 // src: PC_PDB_2019 0x142811360
 
-struct NiColor
-{
-    float r, g, b;
-};
 
 // The engine's allocation service. Its initialisation fence is the last datum of the block, so the service is
 // brought up the first time it is asked for and every later request only reads the fence.
@@ -1604,20 +1527,7 @@ class bhkNPCollisionObject;
 class bhkNiCollisionObject;
 class bhkRigidBody;
 
-// src: PDB 1.10.155 (virtual slots 0 to 39, the reference count)
-class NiTransform
-{
-public:
-    uint8_t unknown000[0x30];
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
-class NiFrustum
-{
-public:
-    uint8_t unknown000[0x1C];
-};
 
 // src: PDB 1.10.155 (members, the default constructor, out of line in the game)
 class NiPlane
@@ -1996,19 +1906,6 @@ public:
 
 };
 
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSLight, a NiRefObject); only the reference count is used here
 class BSLight : public NiRefObject
@@ -2138,21 +2035,6 @@ public:
 
 };
 
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSLight; only the field compared here)
 class BSLight : public NiRefObject

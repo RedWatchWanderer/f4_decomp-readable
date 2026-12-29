@@ -5,6 +5,10 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include <float.h>
+#include "NiObject.h"
+#include "shared/NiBinaryStream.h"
+#include "BSFixedString.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x141c36410
 namespace ns_NiBSplineColorInterpolator_CopyMembers {
@@ -51,38 +55,8 @@ namespace ns_NiBSplineColorInterpolator_LoadBinary {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-// Private stand-ins until include/ has the types.
-// Gamebryo's base object (only its size matters here).
-class NiObject
-{
-public:
-    virtual ~NiObject();
 
-    unsigned char unknown008[0x8];
-};
 
-// Gamebryo's binary stream (layout after CommonLibF4 NiBinaryStream.h).
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual size_t DoRead(void* buffer, size_t bytes);           // src: CommonLibF4 NiBinaryStream.h, slot 05
-    virtual size_t DoWrite(const void* buffer, size_t bytes);    // src: CommonLibF4 NiBinaryStream.h, slot 06
-
-    // Reads the bytes and advances the stream's position by what was read.
-    void Read(void* buffer, size_t bytes) { absoluteCurrentPos += DoRead(buffer, bytes); }
-
-    // Writes the bytes and advances the stream's position by what was written.
-    void Write(const void* buffer, size_t bytes) { absoluteCurrentPos += DoWrite(buffer, bytes); }
-
-    size_t absoluteCurrentPos;   // src: CommonLibF4 NiBinaryStream.h
-};
-
-class BSFixedString;
 
 // Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
@@ -173,38 +147,8 @@ namespace ns_NiBSplineColorInterpolator_SaveBinary {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-// Private stand-ins until include/ has the types.
-// Gamebryo's base object (only its size matters here).
-class NiObject
-{
-public:
-    virtual ~NiObject();
 
-    unsigned char unknown008[0x8];
-};
 
-// Gamebryo's binary stream (layout after CommonLibF4 NiBinaryStream.h).
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual size_t DoRead(void* buffer, size_t bytes);           // src: CommonLibF4 NiBinaryStream.h, slot 05
-    virtual size_t DoWrite(const void* buffer, size_t bytes);    // src: CommonLibF4 NiBinaryStream.h, slot 06
-
-    // Reads the bytes and advances the stream's position by what was read.
-    void Read(void* buffer, size_t bytes) { absoluteCurrentPos += DoRead(buffer, bytes); }
-
-    // Writes the bytes and advances the stream's position by what was written.
-    void Write(const void* buffer, size_t bytes) { absoluteCurrentPos += DoWrite(buffer, bytes); }
-
-    size_t absoluteCurrentPos;   // src: CommonLibF4 NiBinaryStream.h
-};
-
-class BSFixedString;
 
 // Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
@@ -290,13 +234,6 @@ namespace ns_NiBSplineColorInterpolator_ctor_NiColorA {
 // Constructor of NiBSplineColorInterpolator from a default color: no spline data or basis yet, the default value
 // copied, and the control-point handle invalid.  src: RTTI (class and vtable name)
 
-struct NiColorA
-{
-	float r;  // 00
-	float g;  // 04
-	float b;  // 08
-	float a;  // 0C
-};
 
 class __declspec(novtable) NiBSplineInterpolator
 {

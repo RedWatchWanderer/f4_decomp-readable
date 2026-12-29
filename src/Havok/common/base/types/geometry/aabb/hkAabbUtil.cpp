@@ -33,18 +33,9 @@ void calcAabb(hkVector4f const* vertexArray, int numVertices, hkAabb& aabbOut)
 
 // @f4 0x1417c3a70
 namespace ns_hkAabbUtil_calcAabb_hkVector4f_int_2 {
-struct hkVector4f
-{
-    __m128 m_quad;
-};
 
 extern "C" extern const hkVector4f g_vectorfConstants_33_m128_f32_0[]; // g_vectorfConstants[33]
 
-struct hkAabb
-{
-    hkVector4f m_min;
-    hkVector4f m_max;
-};
 
 struct hkAabbUtil
 {
@@ -335,10 +326,6 @@ struct LocalHkQuaternionf
     LocalHkVector4f m_vec;
 };
 
-struct hkSimdFloat32
-{
-    __m128 m_real;
-};
 
 struct LocalHkRotationf
 {

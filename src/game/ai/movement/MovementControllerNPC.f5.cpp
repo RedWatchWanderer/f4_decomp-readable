@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <float.h>
 #include <math.h>
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140f28370
 namespace ns_MovementControllerNPC_GetAdjustedSpeedForIdle {
@@ -23,12 +24,6 @@ public:
   SpeedQuery speedQuery;
 };
 extern void BSTObjectArenaScrapAllocBase_ctor(void *self);
-class BSTObjectArenaScrapAllocBase {
-  void *scrapHeap;
-
-protected:
-  BSTObjectArenaScrapAllocBase() { BSTObjectArenaScrapAllocBase_ctor(this); }
-};
 class ChunkQueue : private BSTObjectArenaScrapAllocBase {
   struct Page;
   Page *head, **next, *tail, *freePages;

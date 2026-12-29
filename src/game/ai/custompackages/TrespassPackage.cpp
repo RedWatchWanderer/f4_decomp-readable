@@ -545,14 +545,6 @@ int TrespassPackage_lambda_610e710a_operator_call(void* apArg1)
 
 // @f4 0x140f5c440
 namespace ns_TrespassPackage_lambda_81c0d4cd_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 

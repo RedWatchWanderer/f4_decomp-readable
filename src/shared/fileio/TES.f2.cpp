@@ -18,6 +18,12 @@
 #include "BSScrapArray.h"
 #include <xmmintrin.h>
 #include "shared/GridArray.h"
+#include "BSTArray_inst.h"
+#include "NiPointer.h"
+#include "BSTEventSink.h"
+#include "BSHandleRefObject.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "BSTEventSource.h"
 
 // @f4 0x1400f5d60
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
@@ -26,7 +32,6 @@ namespace ns_TES_HandleQueuedLoadedAreaShift {
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 
-class TESForm;
 class TESWorldSpace;
 class BGSLocation;
 
@@ -153,11 +158,6 @@ namespace BSTextureDB {
 
 enum MODEL_COUNT_TYPE {};
 
-// src: PC_PDB_2019 (BSTArray<T, Allocator>: the heap block, then the count)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-};
 
 extern bool bPreemptivelyUnloadCells_uValue_str;
 extern unsigned int iInteriorBufferSize_uValue_str;
@@ -916,11 +916,6 @@ class NiFogProperty;
 class TESRegion;
 class Sky;
 class ImageSpaceModifierInstance;
-template <class T> class NiPointer
-{
-public:
-    T* m_pObject;
-};
 struct PositionPlayerEvent;
 namespace BSResource { namespace Archive2 { struct StreamOpenedEvent; } }
 
@@ -935,15 +930,6 @@ public:
 };
 
 
-class TESForm : public BaseFormComponent
-{
-public:
-    void* pSourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class TESFullName : public BaseFormComponent
 {
@@ -1007,12 +993,6 @@ template <class F> struct ForEachReferenceFunc
     BSContainer::ForEachResult operator()(TESObjectCELL* pCell) const;
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>,
             public BSTEventSink<PositionPlayerEvent>
@@ -1164,11 +1144,6 @@ class NiFogProperty;
 class TESRegion;
 class Sky;
 class ImageSpaceModifierInstance;
-template <class T> class NiPointer
-{
-public:
-    T* m_pObject;
-};
 struct PositionPlayerEvent;
 namespace BSResource { namespace Archive2 { struct StreamOpenedEvent; } }
 
@@ -1183,15 +1158,6 @@ public:
 };
 
 
-class TESForm : public BaseFormComponent
-{
-public:
-    void* pSourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class TESFullName : public BaseFormComponent
 {
@@ -1255,12 +1221,6 @@ template <class F> struct ForEachReferenceFunc
     BSContainer::ForEachResult operator()(TESObjectCELL* pCell) const;
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>,
             public BSTEventSink<PositionPlayerEvent>
@@ -1412,11 +1372,6 @@ class NiFogProperty;
 class TESRegion;
 class Sky;
 class ImageSpaceModifierInstance;
-template <class T> class NiPointer
-{
-public:
-    T* m_pObject;
-};
 struct PositionPlayerEvent;
 namespace BSResource { namespace Archive2 { struct StreamOpenedEvent; } }
 
@@ -1431,15 +1386,6 @@ public:
 };
 
 
-class TESForm : public BaseFormComponent
-{
-public:
-    void* pSourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class TESFullName : public BaseFormComponent
 {
@@ -1503,12 +1449,6 @@ template <class F> struct ForEachReferenceFunc
     BSContainer::ForEachResult operator()(TESObjectCELL* pCell) const;
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>,
             public BSTEventSink<PositionPlayerEvent>
@@ -1660,11 +1600,6 @@ class NiFogProperty;
 class TESRegion;
 class Sky;
 class ImageSpaceModifierInstance;
-template <class T> class NiPointer
-{
-public:
-    T* m_pObject;
-};
 struct PositionPlayerEvent;
 namespace BSResource { namespace Archive2 { struct StreamOpenedEvent; } }
 
@@ -1679,15 +1614,6 @@ public:
 };
 
 
-class TESForm : public BaseFormComponent
-{
-public:
-    void* pSourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class TESFullName : public BaseFormComponent
 {
@@ -1751,12 +1677,6 @@ template <class F> struct ForEachReferenceFunc
     BSContainer::ForEachResult operator()(TESObjectCELL* pCell) const;
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>,
             public BSTEventSink<PositionPlayerEvent>
@@ -1908,11 +1828,6 @@ class NiFogProperty;
 class TESRegion;
 class Sky;
 class ImageSpaceModifierInstance;
-template <class T> class NiPointer
-{
-public:
-    T* m_pObject;
-};
 struct PositionPlayerEvent;
 namespace BSResource { namespace Archive2 { struct StreamOpenedEvent; } }
 
@@ -1927,15 +1842,6 @@ public:
 };
 
 
-class TESForm : public BaseFormComponent
-{
-public:
-    void* pSourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class TESFullName : public BaseFormComponent
 {
@@ -1999,12 +1905,6 @@ template <class F> struct ForEachReferenceFunc
     BSContainer::ForEachResult operator()(TESObjectCELL* pCell) const;
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>,
             public BSTEventSink<PositionPlayerEvent>
@@ -2156,11 +2056,6 @@ class NiFogProperty;
 class TESRegion;
 class Sky;
 class ImageSpaceModifierInstance;
-template <class T> class NiPointer
-{
-public:
-    T* m_pObject;
-};
 struct PositionPlayerEvent;
 namespace BSResource { namespace Archive2 { struct StreamOpenedEvent; } }
 
@@ -2175,15 +2070,6 @@ public:
 };
 
 
-class TESForm : public BaseFormComponent
-{
-public:
-    void* pSourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class TESFullName : public BaseFormComponent
 {
@@ -2247,12 +2133,6 @@ template <class F> struct ForEachReferenceFunc
     BSContainer::ForEachResult operator()(TESObjectCELL* pCell) const;
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>,
             public BSTEventSink<PositionPlayerEvent>
@@ -2412,19 +2292,10 @@ public:
 static inline float SqrXYLength(const NiPoint3& point) {
     return point.x * point.x + point.y * point.y;
 }
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
-template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
-class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
 class BGSKeyword;
 class TBO_InstanceData;
 class IKeywordFormBase { public: virtual ~IKeywordFormBase(); virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const; };
@@ -2433,11 +2304,6 @@ template<class T, class Allocator> class BSTArray : public Allocator, public BST
 public:
     unsigned int QSize() const { return size; }
     T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-};
-template<class Event> class BSTEventSource {
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*, BSTArrayHeapAllocator> pSinksA, pPendingRegistersA, pPendingUnregistersA;
-    unsigned char cNotifying;
 };
 struct OBJ_REFR {
     NiPoint3A Angle, Location;
@@ -2530,26 +2396,10 @@ static inline float SqrXYLength(const NiPoint3& point) {
     return point.x * point.x + point.y * point.y;
 }
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
-template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
-class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
-template<class Event> class BSTEventSource {
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*, BSTArrayHeapAllocator> pSinksA, pPendingRegistersA, pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 struct OBJ_REFR {
     NiPoint3A Angle, Location;
     TESBoundObject* pObjectReference;
@@ -2659,21 +2509,7 @@ static inline float SqrXYLength(const NiPoint3& point) {
 
 }
 
-class BSHandleRefObject : public NiRefObject {
 
-public:
-
-    void DecRefCount() {
-
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-
-            DeleteThis();
-
-    }
-
-};
-
-template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 
 struct BSActiveGraphIfInactiveEvent;
 
@@ -2683,22 +2519,10 @@ namespace BGSInventoryListEvent { struct Event; }
 
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 
-class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 
 
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
 
-template<class Event> class BSTEventSource {
 
-    BSSpinLock mLock;
-
-    BSTArray<BSTEventSink<Event>*, BSTArrayHeapAllocator> pSinksA, pPendingRegistersA, pPendingUnregistersA;
-
-    unsigned char cNotifying;
-
-};
 
 struct OBJ_REFR {
 
@@ -2863,21 +2687,7 @@ static inline float SqrXYLength(const NiPoint3& point) {
 
 }
 
-class BSHandleRefObject : public NiRefObject {
 
-public:
-
-    void DecRefCount() {
-
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-
-            DeleteThis();
-
-    }
-
-};
-
-template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 
 struct BSActiveGraphIfInactiveEvent;
 
@@ -2887,22 +2697,10 @@ namespace BGSInventoryListEvent { struct Event; }
 
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 
-class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 
 
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
 
-template<class Event> class BSTEventSource {
 
-    BSSpinLock mLock;
-
-    BSTArray<BSTEventSink<Event>*, BSTArrayHeapAllocator> pSinksA, pPendingRegistersA, pPendingUnregistersA;
-
-    unsigned char cNotifying;
-
-};
 
 struct OBJ_REFR {
 
@@ -3067,21 +2865,7 @@ static inline float SqrXYLength(const NiPoint3& point) {
 
 }
 
-class BSHandleRefObject : public NiRefObject {
 
-public:
-
-    void DecRefCount() {
-
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-
-            DeleteThis();
-
-    }
-
-};
-
-template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 
 struct BSActiveGraphIfInactiveEvent;
 
@@ -3091,22 +2875,10 @@ namespace BGSInventoryListEvent { struct Event; }
 
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 
-class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 
 
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
 
-template<class Event> class BSTEventSource {
 
-    BSSpinLock mLock;
-
-    BSTArray<BSTEventSink<Event>*, BSTArrayHeapAllocator> pSinksA, pPendingRegistersA, pPendingUnregistersA;
-
-    unsigned char cNotifying;
-
-};
 
 struct OBJ_REFR {
 
@@ -3251,25 +3023,10 @@ public:
 static inline float SqrXYLength(const NiPoint3& point) {
     return point.x * point.x + point.y * point.y;
 }
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
-template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
-class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
-template<class Event> class BSTEventSource {
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*, BSTArrayHeapAllocator> pSinksA, pPendingRegistersA, pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 struct OBJ_REFR {
     NiPoint3A Angle, Location;
     TESBoundObject* pObjectReference;

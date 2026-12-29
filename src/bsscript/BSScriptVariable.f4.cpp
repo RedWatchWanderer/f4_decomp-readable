@@ -12,13 +12,6 @@
 
 // @f4 0x1426ef070
 namespace ns_BSScript_Variable_FromString {
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& rhs);
-
-    const char* data;
-};
 
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -133,11 +126,6 @@ void BSScript::Variable::FromVar(BSScript::Variable const & apValue)
 namespace ns_BSScript_Variable_PreSave {
 // src: PC_PDB_2019 0x1426ef530
 
-// src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    void* pData;
-};
 
 namespace BSScript {
 // src: PC_PDB_2019 (class name)
@@ -327,11 +315,6 @@ void Variable::PreSave(IVMSaveLoadInterface& arSaveLoadInterface) const
 namespace ns_BSScript_Variable_WriteVariable {
 // src: PC_PDB_2019 0x1426ef6f0
 
-// src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    void* pData;
-};
 
 namespace BSStorageDefs {
 // src: PC_PDB_2019 (enum name)
@@ -659,12 +642,6 @@ struct MemoryContextScope {
     int32_t saved;
 };
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
 
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class RC = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {
@@ -1227,11 +1204,6 @@ void Variable::CastToString(char* asBuffer, unsigned int auiBufferSize, bool abQ
 namespace ns_BSScript_Variable_Cleanup {
 extern __declspec(thread) uint32_t etMemContextS;
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-    void* pData;
-};
 
 void* BSTSmartPointer_scalar_deleting_dtor_Object(void* apPointer, uint32_t auiFlags);
 void* BSTSmartPointer_scalar_deleting_dtor_Array(void* apPointer, uint32_t auiFlags);
@@ -1553,12 +1525,6 @@ namespace BSStringPool {
     class Entry;
 }
 
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& arOther);
-    ~BSFixedString();
-    BSStringPool::Entry* pData;
-};
 
 namespace BSScript {
     class Object {

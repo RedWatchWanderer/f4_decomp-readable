@@ -5,6 +5,9 @@
 #include <type_traits>
 #include "BSTArray.h"
 #include "shared/BSTOptional.h"
+#include "BSTSingletonSDM.h"
+#include "shared/BSTValueEvent.h"
+#include "BSTEventSink.h"
 
 // @f4 0x140ae0100
 namespace ns_HUDTutorialText_UpdateDisplayObject {
@@ -210,10 +213,6 @@ struct BSTSingletonSDMOpStaticBuffer
 {
 };
 
-template <class T, class Policy>
-struct BSTSDMTraits
-{
-};
 
 template <class Traits>
 struct BSTSingletonSDMBase : public Traits
@@ -340,19 +339,9 @@ public:
     bool hasValue;       // +0x08
 };
 
-template <class T>
-class BSTValueEvent {
-public:
-    BSTOptional<T> OptionalValue;
-};
 
 class HUDTutorialTextEvent : public BSTValueEvent<BSFixedString> {};
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 template <class T>
 class BSTValueEventSink : public BSTEventSink<T> {

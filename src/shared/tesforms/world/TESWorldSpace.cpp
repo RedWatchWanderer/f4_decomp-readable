@@ -39,6 +39,19 @@
 #include "shared/ScatterGrowSlot.h"
 #include "shared/ScatterTableCounts.h"
 #include "shared/Visitor.h"
+#include "shared/Form.h"
+#include "shared/ScatterEntry.h"
+#include "BSTArray_inst.h"
+#include "shared/BSStringT.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/NiColor.h"
+#include "TESObjectREFR.h"
+#include "NiPointer.h"
+#include "shared/FixedString.h"
+#include "shared/Point3.h"
+#include "BSHandleRefObject.h"
+#include "TESFileContainer.h"
+#include "shared/BGSLocalizedString.h"
 
 // @f4 0x140490160
 namespace ns_TESWorldSpace_lambda_3917b636_operator_call {
@@ -884,8 +897,6 @@ public:
     unsigned char unknown008[0x8];
 };
 
-template <class TStringElem, int TStringSize, template <class, class> class TStringPolicy> class BSStringT;
-template <class TMemPolicyElem, class TMemPolicySize> class DynamicMemoryManagementPol;
 
 // src: PDB 1.10.155 (base, the destructor, the constructor, virtual slots 7 to 9, the size, 0x10)
 class TESTexture : public BaseFormComponent
@@ -1252,12 +1263,6 @@ struct TESTexture {
     void* unk08;
 };
 
-// NiColor: an RGB triple.
-struct NiColor {
-    float red;
-    float green;
-    float blue;
-};
 
 // The form-state bits of TESForm::flags, read one at a time.
 struct TESFormFlagBits {
@@ -2245,12 +2250,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 {
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    char cFormData[0x18];
-};
 class TESFullName
 {
 public:
@@ -2574,18 +2573,12 @@ protected:
 };
 
 class TESObjectCELL;
-class TESObjectREFR;
 class BGSTerrainManager;
 class TESClimate;
 
 template <class T>
 class LocalBSSimpleList;
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 template <class T, class Allocator>
 class LocalBSTArray : public Allocator, public BSTArrayBase {};
@@ -2619,18 +2612,6 @@ struct ClearRefList {
     }
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    void* pSourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-    uint8_t cUnknown1B;
-    uint32_t uiUnknown1C;
-};
 
 class TESFullName {
 public:
@@ -2714,7 +2695,6 @@ inline long AtomicDecrement(volatile long* value)
 }
 
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *, int *);
@@ -2752,9 +2732,6 @@ struct BSPortalGraph : NiRefObject {
 };
 extern BSPortalGraph *BSPortalGraph_ctor(void *);
 extern NiNode *NiNode_ctor(void *, unsigned);
-struct FixedString {
-  const char *text;
-};
 extern FixedString *BSFixedString_ctor_char(FixedString *, const char *);
 extern void BSFixedString_dtor(FixedString *);
 extern void NiObjectNET_SetName_2(NiNode *, const FixedString *);
@@ -2939,9 +2916,6 @@ bool TESWorldSpace_IsFixedRef(const ObjectReference* reference)
 
 // @f4 0x1404957f0
 namespace ns_TESWorldSpace_FindClosestLandingZone {
-struct Point3 {
-    float x, y, z;
-};
 
 struct Reference;
 struct ReferenceSearch;
@@ -3782,7 +3756,6 @@ void TESWorldSpace::SetLocationForCellKey(uint32_t auiKey, BGSLocation* apLoc)
 // @f4 0x1404965f0
 namespace ns_TESWorldSpace_AddToSky {
 class BGSLocation;
-class TESForm;
 class TESObjectCELL;
 class TESObjectREFR;
 class TESWorldSpace;
@@ -3807,15 +3780,6 @@ public:
     void AddReference(TESObjectREFR* apRef, bool abOnTop) throw();
 };
 
-struct BSHandleRefObject {
-    virtual ~BSHandleRefObject() throw();
-    virtual void DeleteThis() throw();
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    void DecRefCount() {
-        if (((unsigned)_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0) DeleteThis();
-    }
-    long uiRefCount;
-};
 
 struct ReferenceMethods {
     void* formOperations[13];
@@ -3853,16 +3817,6 @@ public:
     static bool IsLargeRef(TESObjectREFR* apRef) throw();
 };
 
-template <class T> class NiPointer {
-public:
-    NiPointer(T* apObject) : m_pObject(apObject) {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer() {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-    T* m_pObject;
-};
 
 namespace TESObjectREFR_Events {
 void SendActorLocationChange(const NiPointer<TESObjectREFR>& ahRef, BGSLocation* apOldLoc, BGSLocation* apNewLoc) throw();
@@ -4186,7 +4140,6 @@ public:
 template <int N, int M>
 class BSUntypedPointerHandle {};
 
-class TESObjectREFR;
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -5315,17 +5268,7 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<Key, Value, Table<Key,
 };
 
 
-struct TESFileContainer { class TESFileArray* pFiles; };
-class TESForm : public BaseFormComponent
-{
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
-class BGSLocalizedString { BSFixedString cString; };
 class TESFullName : public BaseFormComponent { BGSLocalizedString cFullName; };
 class TESTexture : public BaseFormComponent { BSFixedString strTextureName; };
 
@@ -7669,7 +7612,6 @@ void BSTScatterTableBase_dtor_uint_BGSLocation(Collection* object)
 
 // @f4 0x14049b4a0
 namespace ns_ConcreteFormFactory_TESWorldSpace_74_dtor {
-class TESForm;
 class TESWorldSpace;
 
 // Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
@@ -7819,9 +7761,6 @@ public:
     }
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
 namespace BSContainer {
     enum ForEachResult { kForEachResult_Stop = 0, kForEachResult_Continue = 1 };
@@ -8112,13 +8051,6 @@ public:
     unsigned char cFlags;       // 0x8a
 };
 
-// The scrap-heap allocator of a BSTArray (not in the shared headers yet).
-class BSScrapArrayAllocator {
-public:
-    void* pScrapHeap;
-    void* data;                 // 0x08
-    uint32_t capacity;          // 0x10
-};
 
 template <class T>
 class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -9312,7 +9244,6 @@ Entry* ScatterTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSSimpleL
 
 // @f4 0x14049cbc0
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTArray_NiPointer_TESWorldSpace_2 {
-struct Form;
 
 struct FormEntry
 {
@@ -9843,12 +9774,6 @@ namespace ns_BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_InitialSetup {
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 bool BSTArrayBase_InitialReserve(void*, void*, int, int);
 
-class BSScrapArrayAllocator {
-public:
-    void* unk0;
-    void* data;
-    uint32_t capacity;
-};
 
 struct WorldSkyCellSaveData {
     void* m0;
@@ -10671,12 +10596,6 @@ void* BSTScatterTableBase_RemoveImpl_BGSLocation(UnkMap* map, const uint32_t* ke
 
 // @f4 0x14049dee0
 namespace ns_BSTScatterTableKernel_SetAt_int_TESObjectCELL {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -10728,12 +10647,6 @@ bool BSTScatterTableKernel_SetAt_int_TESObjectCELL(ScatterTable* table, ScatterE
 
 // @f4 0x14049e030
 namespace ns_BSTScatterTableKernel_SetAt_BSSimpleList_TESObjectREFR_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -10785,12 +10698,6 @@ bool BSTScatterTableKernel_SetAt_BSSimpleList_TESObjectREFR_BSTScatterTableHeapA
 
 // @f4 0x14049e180
 namespace ns_BSTScatterTableKernel_SetAt_BSTArray_NiPointer_TESObjectREFR_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -10842,12 +10749,6 @@ bool BSTScatterTableKernel_SetAt_BSTArray_NiPointer_TESObjectREFR_BSTScatterTabl
 
 // @f4 0x14049e2d0
 namespace ns_BSTScatterTableKernel_SetAt_BGSLocation_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -11618,15 +11519,7 @@ void init_WorldSpaceDLC03_DO()
 
 // @f4 0x1429ceb80
 namespace ns_init_bCheckCellOffsetsOnInit {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -11650,15 +11543,7 @@ void InitINISetting_bCheckCellOffsetsOnInit_General()
 
 // @f4 0x1429cebe0
 namespace ns_init_bDisableLargeRefs {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -11682,15 +11567,7 @@ void InitINISetting_bDisableLargeRefs_General()
 
 // @f4 0x1429cec40
 namespace ns_init_bExternalLODDataFiles {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -12268,15 +12145,7 @@ int RegisteruDefaultLevelZone09max() {
 
 // @f4 0x1429cf4e0
 namespace ns_init_uDefaultLevelZone09min {
-class Setting;
 
-// src: RTTI (GameSettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class GameSettingCollection
-{
-public:
-    virtual ~GameSettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;   // the GameSettingCollection singleton

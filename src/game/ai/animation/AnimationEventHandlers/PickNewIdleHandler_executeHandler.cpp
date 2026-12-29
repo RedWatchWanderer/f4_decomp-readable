@@ -8,11 +8,11 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSTArray_inst.h"
 #include <intrin.h>
+#include "shared/HandleManager.h"
 
 // src: PC_PDB_2019 0x140f6ce20 (function name, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, method and layout of the stand-in types; untouched ranges are gaps named by their offset)
 
-class HandleManager;
 class BSFurnitureMarker;
 class TESBoundObject;
 class AIProcess;

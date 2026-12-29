@@ -5,6 +5,11 @@
 #include "NiRefObject.h"
 #include <string.h>
 #include <new>
+#include "TESObjectREFR.h"
+#include "shared/hkbSpatialQueryInterface.h"
+#include "BSHandleRefObject.h"
+#include "NiAVObject.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x140807ab0
 namespace ns_BGSFootIkRaycastInterfaceDB_QueryFootIKGraphVar {
@@ -386,7 +391,6 @@ namespace
     };
 }
 
-class TESObjectREFR;
 
 template<int iIndexBits, int iAgeBits> class BSUntypedPointerHandle;
 
@@ -404,15 +408,6 @@ public:
     BSPointerHandle(const BSPointerHandle<THandleRef, THandleBase>& arHandle) : THandleBase(arHandle) {}
 };
 
-// src: PDB 1.10.155 (the spatial query interface: its virtual slots and castRay)
-class hkbSpatialQueryInterface
-{
-public:
-    virtual ~hkbSpatialQueryInterface();
-    virtual void unk08();
-    virtual hkBool castRay(const hkVector4f& arFromWS, const hkVector4f& arToWS, float& arHitFractionOut,
-                           hkVector4f& arNormalWSOut) = 0;
-};
 
 // src: PDB 1.10.155 (the cached ray data: its members at their offsets, castRay and ExtractCastInfo)
 class CachedRaycastData : public hkbSpatialQueryInterface
@@ -500,17 +495,6 @@ public:
     Handle kHandle;
 };
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 // src: Gamebryo (NiPointer)
 template <class T>
@@ -529,7 +513,6 @@ public:
     T* m_pObject;
 };
 
-class NiAVObject;
 
 // src: PC_PDB_2019 (CFilter: a collision filter; the system group in the high 16 bits)
 class CFilter
@@ -807,7 +790,6 @@ public:
     TESRace* pRace;   // 0x418
 };
 
-class HandleManager;
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface)
 template <class T, class Manager>

@@ -2,12 +2,8 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hkStridedVertices.h"
 
-struct hkStridedVertices {
-    const float *m_vertices;
-    int m_numVertices;
-    int m_striding;
-};
 
 class hkSphere {
   public:

@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <DirectXMath.h>
 #include <string.h>
+#include "NiObject.h"
 
 // @f4 0x1428bcf10
 namespace ns_BSMeshLODTriShape_CopyMembers {
@@ -139,7 +140,6 @@ void BSMeshLODTriShape_IsEqual(void)
 
 // @f4 0x1428bd030
 namespace ns_BSMeshLODTriShape_CreateObject {
-class NiObject;
 
 class MemoryManager {
 public:

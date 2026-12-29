@@ -10,6 +10,8 @@
 #include <stdint.h>
 #include "shared/NiBinaryStream.h"
 #include "shared/VirtualObject.h"
+#include "havok_base.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141db9990
 namespace ns_hkMath_quadFabs_bhkStream {
@@ -42,24 +44,6 @@ unsigned int bhkStream_GetSaveTargetLayout()
 namespace ns_bhkStream_SaveBinary_hkVector4f {
 // src: PC_PDB_2019 0x141db99d0
 
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual void VirtualSlot01();
-    virtual void VirtualSlot02();
-    virtual void VirtualSlot03();
-    virtual void VirtualSlot04();
-    virtual void VirtualSlot05();
-    virtual uint64_t DoWrite(const void* apBuffer, uint32_t auiBytes);
-
-    void Write(const void* apBuffer, uint32_t auiBytes)
-    {
-        m_uiAbsoluteCurrentPos += DoWrite(apBuffer, auiBytes);
-    }
-
-    uint64_t m_uiAbsoluteCurrentPos;
-};
 
 class NiStream
 {
@@ -69,36 +53,8 @@ public:
     NiBinaryStream* m_pkOstr;
 };
 
-class hkVector4f
-{
-public:
-    hkVector4f(const hkVector4f& arOther) : m_quad(arOther.m_quad) {}
 
-    __m128 m_quad;
-};
 
-struct hkContainerHeapAllocator
-{
-};
-
-template <class T, class Allocator>
-class hkArray
-{
-public:
-    int getSize() const
-    {
-        return m_size;
-    }
-
-    T& operator[](int i)
-    {
-        return m_data[i];
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class T>
 inline void NiStreamSaveBinary(NiStream& arStream, const T& arValue)
@@ -279,7 +235,6 @@ namespace hkSerializeUtil
         SaveOptions options = SAVE_DEFAULT) throw();
 }
 
-class hknpShape;
 
 extern "C" const hkClass* hknpShape_staticClass() throw();
 extern "C" const hkStructureLayout::LayoutRules hkStructureLayout_MsvcAmd64LayoutRules;
@@ -574,25 +529,6 @@ namespace ns_bhkStream_LoadBinary_hkQsTransformf {
 // void bhkStream::LoadBinary(NiStream& arStream, hkQsTransformf& arTransf) (BSHavok/bhkStream.cpp): reads a
 // translation, a rotation quaternion and a scale (three, four and three floats) from the stream.
 
-// src: RTTI (NiBinaryStream); virtual function names from Gamebryo
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    virtual operator bool() const;
-    virtual void Seek(__int64 aiOffset);
-    virtual unsigned __int64 GetPosition() const;
-    virtual void GetBufferInfo(void* apInfo);
-    virtual unsigned __int64 DoRead(void* apBuffer, unsigned __int64 auiBytes);
-
-    unsigned __int64 Read(void* apBuffer, unsigned __int64 auiBytes)
-    {
-        unsigned __int64 uiRead = DoRead(apBuffer, auiBytes);
-        uiAbsoluteCurrentPos += uiRead;
-        return uiRead;
-    }
-
-    unsigned __int64 uiAbsoluteCurrentPos;   // 08
-};
 
 // src: PC_PDB_2019 (NiStream, reduced)
 class NiStream {
@@ -640,11 +576,6 @@ public:
     NiBinaryStream* output;
 };
 
-// class key unknown (no RTTI)
-class hkVector4f {
-public:
-    uint8_t bytes[0x10];
-};
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
 template <class T>

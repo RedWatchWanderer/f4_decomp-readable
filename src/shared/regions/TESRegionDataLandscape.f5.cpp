@@ -1,6 +1,7 @@
 // Functions of shared/regions/TESRegionDataLandscape in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <math.h>
+#include "TESForm.h"
 
 // @f4 0x14028d140
 namespace ns_TESRegionDataLandscape_BlendInto {
@@ -38,7 +39,6 @@ private:
 };
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 
-class TESForm;
 enum REGION_DATA_ID { kLandscape = 5 };
 
 class TESRegionData {

@@ -4,6 +4,7 @@
 #include <new>
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "havok_base.h"
 
 // @f4 0x141f56e70
 namespace ns_hkSkinnedMeshShape_dbgOut {
@@ -564,14 +565,6 @@ struct hkArray_hkSkinnedMeshShape_Part_hkContainerHeapA_825a
     uint32_t unk0C;   // 0C
 };
 
-class hkStringPtr
-{
-public:
-    hkStringPtr(char const*);
-    ~hkStringPtr();
-
-    uint8_t data[0x8];
-};
 
 class hkStorageSkinnedMeshShape : public hkSkinnedMeshShape
 {
@@ -595,11 +588,6 @@ hkStorageSkinnedMeshShape::hkStorageSkinnedMeshShape()
 namespace ns_hkArrayBase_hkSkinnedMeshShape_BoneSection_expandOne {
 typedef unsigned short hkUint16;
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -644,12 +632,6 @@ public:
 
 class hkMeshShape;
 
-template<typename T>
-class hkRefPtr
-{
-public:
-    T* m_pntr;
-};
 
 class hkSkinnedMeshShape
 {
@@ -669,14 +651,8 @@ template hkSkinnedMeshShape::BoneSection& hkArrayBase<hkSkinnedMeshShape::BoneSe
 
 // @f4 0x141f59710
 namespace ns_hkArray_expandOne_hkSkinnedMeshShape {
-class hkMemoryAllocator;
-struct hkContainerHeapAllocator { char pad; };
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkArrayUtil
-{
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
 
 struct hkSkinnedMeshShape
 {

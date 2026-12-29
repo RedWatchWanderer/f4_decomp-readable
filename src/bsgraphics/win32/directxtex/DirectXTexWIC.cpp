@@ -11,44 +11,6 @@
 
 // @f4 0x141d3ce10
 namespace ns_DirectX_GetMetadataFromWICMemory {
-// DirectXTex (DirectXTexWIC.cpp and scoped.h of its 2013-2014 releases): the parts this function uses.
-template<class T> class ScopedObject
-{
-public:
-    explicit ScopedObject() : _pointer(nullptr) {}
-    explicit ScopedObject(T* p) : _pointer(p) {}
-    ~ScopedObject()
-    {
-        if (_pointer)
-        {
-            _pointer->Release();
-            _pointer = nullptr;
-        }
-    }
-
-    bool IsNull() const { return (!_pointer); }
-
-    T& operator*() { return *_pointer; }
-    T* operator->() { return _pointer; }
-    T** operator&() { return &_pointer; }
-
-    void Reset(T* p = 0)
-    {
-        if (_pointer)
-        {
-            _pointer->Release();
-        }
-        _pointer = p;
-    }
-
-    T* Get() const { return _pointer; }
-
-private:
-    ScopedObject(const ScopedObject&);
-    ScopedObject& operator=(const ScopedObject&);
-
-    T* _pointer;
-};
 
 namespace DirectX
 {
@@ -354,16 +316,6 @@ long DirectX_DecodeSingleFrame(unsigned long flags, const DirectX::TexMetadata& 
 long DirectX_DecodeMultiframe(unsigned long flags, const DirectX::TexMetadata& metadata, IWICBitmapDecoder* decoder,
                    DirectX::ScratchImage& image);
 
-template<class T> class ScopedObject {  // src: reasoned
-public:
-  explicit ScopedObject(T* p = 0) : _pointer(p) {}
-  ~ScopedObject() { if (_pointer) { _pointer->Release(); _pointer = 0; } }
-  T* Get() const { return _pointer; }
-  T** operator&() { return &_pointer; }
-  T* operator->() const { return _pointer; }
-private:
-  T* _pointer;
-};
 
 long DirectX_LoadFromWICMemory(const void* pSource, size_t size, unsigned long flags, DirectX::TexMetadata* metadata,
                    DirectX::ScratchImage& image)
@@ -517,16 +469,6 @@ long DirectX_DecodeSingleFrame(unsigned long flags, const DirectX::TexMetadata& 
 long DirectX_DecodeMultiframe(unsigned long flags, const DirectX::TexMetadata& metadata, IWICBitmapDecoder* decoder,
                    DirectX::ScratchImage& image);
 
-template<class T> class ScopedObject {  // src: reasoned
-public:
-  explicit ScopedObject(T* p = 0) : _pointer(p) {}
-  ~ScopedObject() { if (_pointer) { _pointer->Release(); _pointer = 0; } }
-  T* Get() const { return _pointer; }
-  T** operator&() { return &_pointer; }
-  T* operator->() const { return _pointer; }
-private:
-  T* _pointer;
-};
 
 long DirectX_LoadFromWICFile(const wchar_t* szFile, unsigned long flags, DirectX::TexMetadata* metadata,
                    DirectX::ScratchImage& image)
@@ -579,44 +521,6 @@ long DirectX_LoadFromWICFile(const wchar_t* szFile, unsigned long flags, DirectX
 
 // @f4 0x141d3d470
 namespace ns_DirectX_SaveToWICMemory_DirectXTexWIC {
-// DirectXTex (DirectXTexWIC.cpp and scoped.h of its 2013-2014 releases): the parts this function uses.
-template<class T> class ScopedObject
-{
-public:
-    explicit ScopedObject() : _pointer(nullptr) {}
-    explicit ScopedObject(T* p) : _pointer(p) {}
-    ~ScopedObject()
-    {
-        if (_pointer)
-        {
-            _pointer->Release();
-            _pointer = nullptr;
-        }
-    }
-
-    bool IsNull() const { return (!_pointer); }
-
-    T& operator*() { return *_pointer; }
-    T* operator->() { return _pointer; }
-    T** operator&() { return &_pointer; }
-
-    void Reset(T* p = 0)
-    {
-        if (_pointer)
-        {
-            _pointer->Release();
-        }
-        _pointer = p;
-    }
-
-    T* Get() const { return _pointer; }
-
-private:
-    ScopedObject(const ScopedObject&);
-    ScopedObject& operator=(const ScopedObject&);
-
-    T* _pointer;
-};
 
 namespace DirectX
 {

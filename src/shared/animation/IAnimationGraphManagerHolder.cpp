@@ -20,6 +20,10 @@
 #include "shared/QueueNode.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "shared/BSStaticStringT.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "NiAVObject.h"
+#include "shared/NiQuaternion.h"
 
 // @f4 0x14081cd10
 namespace ns_IAnimationGraphManagerHolder_lambda_3917b636_operator_call {
@@ -751,13 +755,6 @@ struct MemoryContext {
   MemoryContext(unsigned next) : previous(etMemContextS) { etMemContextS = next; }
   ~MemoryContext() { etMemContextS = previous; }
 };
-template <unsigned N> class BSStaticStringT {
-public:
-  char buffer[N];
-  char *data;
-  unsigned short length, capacity;
-  const char *c_str() const { return data ? data : str_empty; }
-};
 template <class T> class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
 public:
   const T &operator[](unsigned i) const { return static_cast<T *>(data)[i]; }
@@ -788,10 +785,6 @@ public:
     if (p && !_InterlockedDecrement(&p->refCount))
       delete p;
   }
-};
-struct BSTObjectArenaScrapAllocBase {
-  ScrapHeap *heap;
-  BSTObjectArenaScrapAllocBase();
 };
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
   void *Allocate(unsigned) const;
@@ -845,8 +838,6 @@ public:
   static void *operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 };
 typedef BSTSmartPointer<BSAnimationGraphManager> ManagerPointer;
-class BSFixedString;
-class NiAVObject;
 class BSAnimationGraphChannel;
 class IAnimationGraphManagerHolder {
 public:
@@ -910,7 +901,6 @@ namespace ns_IAnimationGraphManagerHolder_SetAnimationGraphTargets {
 // addr: 0x14081daa0
 // src: reasoned from disassembly; PC_PDB_2019 0x14081daa0 (LocalIAnimationGraphManagerHolder::SetAnimationGraphTargets)
 
-class NiAVObject;
 
 extern __declspec(thread) int etMemContextS;
 
@@ -1185,7 +1175,6 @@ namespace ns_IAnimationGraphManagerHolder_CreateAnimationGraph {
 class BShkbAnimationGraph;
 class BSAnimationGraphManager;
 class BSFixedString;
-class NiAVObject;
 template<class T> class BSScrapArray;
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -1199,16 +1188,6 @@ private:
     T* ptr;
 };
 
-template<unsigned int Capacity>
-class BSStaticStringT
-{
-public:
-    const char* c_str() const { return data ? data : ""; }
-
-private:
-    char buffer[Capacity];
-    const char* data;
-};
 
 class BShkbAnimationGraph
 {
@@ -2095,9 +2074,6 @@ extern "C" __declspec(thread) int etMemContextS;   // thread-local allocation ta
 extern "C" void BSSpinLock_Lock(BSSpinLock* lock, const void* id);  // BSSpinLock::Lock  // src: PDB 1.10.155
 extern "C" char BShkbAnimationGraph_SetVariableImpl_NiQuaternion(void* graph, const void* name, const void* value); // BShkbAnimationGraph::SetVariableImpl  // src: PDB 1.10.155
 
-struct NiQuaternion {
-    float x, y, z, w;
-};
 
 struct SetGraphVariableFunctor {       // src: PDB 1.10.155
     BSFixedString VariableName;        // 0x00
@@ -2381,8 +2357,6 @@ extern "C" __declspec(thread) int etMemContextS;   // thread-local allocation ta
 extern "C" void BSSpinLock_Lock(BSSpinLock* lock, const void* id);  // BSSpinLock::Lock  // src: PDB 1.10.155
 
 class BShkbAnimationGraph;
-class BSFixedString;
-class NiAVObject;
 struct BSAnimationGraphManager;
 class BSAnimationGraphChannel;
 template <class T> class BSTSmartPointer;
@@ -2556,7 +2530,6 @@ bool IAnimationGraphManagerHolder_GetGraphVariableHelper_int(Getter* self, void*
 // @f4 0x14081f4c0
 namespace ns_IAnimationGraphManagerHolder_GetGraphVariableHelper_float {
 // Forward declarations
-struct BSFixedString;
 
 struct IAnimationGraphManagerHolder
 {
@@ -3856,15 +3829,6 @@ uint32_t BSTObjectArena_Add_BShkbAnimationGraph_BSTSmartPointerIntrusiveRefCount
 
 // @f4 0x140820be0
 namespace ns_BSTArray_Clear_BSTSmartPointer_BSAnimationGraphChannel_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator {
-// The block of a BSTArray on the scrap heap: the heap, then the data.  src: RTTI (class key)
-class BSScrapArrayAllocator {
-public:
-    BSScrapArrayAllocator() : scrapHeap(0), data(0), capacity(0) {}
-
-    void* scrapHeap;
-    void* data;
-    uint32_t capacity;
-};
 
 // A reference-counted object deleted through its virtual destructor.
 class ScrapArrayRefObject {

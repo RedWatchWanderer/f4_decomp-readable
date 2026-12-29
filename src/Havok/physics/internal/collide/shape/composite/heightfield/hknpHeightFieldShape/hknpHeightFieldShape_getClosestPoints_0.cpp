@@ -9,6 +9,7 @@
 #include "havok_base.h"
 
 #include "hknpCollisionTypes.h"
+#include "shared/hknpSparseCompactMap.h"
 
 extern const unsigned hknpShapeKeyPath_usedBitsMaskTable[];
 namespace hknpCollisionQueryType {
@@ -147,11 +148,6 @@ struct hknpCollisionQuery {
     hkPadSpu<hknpCollisionFilter *> m_filter;
     hknpQueryFilterData m_filterData;
     unsigned char m_levelOfDetail;
-};
-template <class T> class hknpSparseCompactMap {
-    unsigned m_secondaryKeyMask, m_sencondaryKeyBits;
-    hkArray<hkUint16> m_primaryKeyToIndex;
-    hkArray<T> m_valueAndSecondaryKeys;
 };
 struct hknpMinMaxQuadTree {
     struct MinMaxLevel;

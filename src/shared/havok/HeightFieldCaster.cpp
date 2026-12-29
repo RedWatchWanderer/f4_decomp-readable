@@ -707,11 +707,6 @@ struct hknpShapeQueryInfo {
     hkVector4f m_shapeScaleOffset;       // 50
 };
 
-// stand-in: the target of the query and its filter data
-struct hknpQueryFilterData {
-    uint64_t q0;
-    uint64_t q1;
-};
 
 struct QueryTarget {
     uint64_t q00;                       // 00

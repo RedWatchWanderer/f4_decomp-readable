@@ -8,10 +8,14 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "ENUM_FORM_ID.h"
+#include "shared/BSTSmallArrayHeapAllocatorCore.h"
+#include "BaseFormComponent.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "Actor.h"
+#include "TESForm.h"
 
 // @f4 0x1403fa2b0
 namespace ns_TESObjectREFR_RemoveStolenItems {
-class BSTSmallArrayHeapAllocatorCore;
 extern void BSTSmallArrayHeapAllocatorCore_Deallocate(void *self) throw();
 extern void BSTArrayBase_ctor(BSTArrayBase *self) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase *self) throw();
@@ -417,7 +421,6 @@ void TESObjectREFR::RemoveStolenItems(TESObjectREFR *apOtherContainer) {
 // @f4 0x1403fa9c0
 namespace ns_TESObjectREFR_PayGoldToContainer {
 class TESBoundObject; // src: PDB 1.10.155
-class NiPoint3; // src: PDB 1.10.155
 
 // src: PDB 1.10.155
 enum ITEM_REMOVE_REASON
@@ -715,7 +718,6 @@ public:
   char pad70[0x8];
   BSReadWriteLock Lock;
 };
-class BaseFormComponent;
 class TESContainer;
 class TESForm {
 public:
@@ -799,7 +801,6 @@ void TESObjectREFR::RemoveOutfitItems(BGSOutfit *apOutfit) {
 
 // @f4 0x1403fd5a0
 namespace ns_TESObjectREFR_RemoveAllFromLeveledItem {
-class BSReadWriteLock;
 class TESForm;
 class BGSInventoryItem;
 struct TBO_InstanceData {
@@ -807,7 +808,6 @@ struct TBO_InstanceData {
     TESForm* ammo;
 };
 class BGSInventoryList;
-class BaseFormComponent;
 class TESBoundObject;
 class TESForm;
 class TESObjectREFR;
@@ -833,11 +833,6 @@ struct SmallArrayFunctor {
     void* allocator;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead() { BSReadWriteLock_LockForRead(this); }
-    void UnlockRead() { BSReadWriteLock_UnlockRead(this); }
-};
 
 class BSAutoReadLock {
 public:
@@ -1317,11 +1312,6 @@ public:
 };
 
 
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
 class BSScrapArrayAllocator {
 public:
@@ -1410,10 +1400,6 @@ struct LambdaCapture {
 extern "C" void* TESForm_GetFormComponent_2(TESForm* form, uint32_t componentId);
 extern "C" void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_aa46ac5a(void* invArray, LambdaCapture* lambda);
 
-class Actor {
-public:
-    void* vtable;
-};
 
 class TESObjectREFR : public TESForm {
 public:
@@ -1563,7 +1549,6 @@ public:
 };
 
 class TBO_InstanceData;
-class TESForm;
 class TESBoundObject;
 class InventoryScoringFunctor;
 

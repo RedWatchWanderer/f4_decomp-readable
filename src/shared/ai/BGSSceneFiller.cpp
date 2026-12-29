@@ -5,6 +5,9 @@
 #include <new>
 #include <intrin.h>
 #include "shared/ManagedObject.h"
+#include "Actor.h"
+#include "BSPointerHandle.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x140029e50
 namespace ns_BGSSceneFiller_lambda_3917b636_operator_call {
@@ -103,7 +106,6 @@ struct BGSSceneFillerMatchFunctor
 {
 };
 
-class Actor;
 
 class BGSSceneFillerSingleton
 {
@@ -178,12 +180,7 @@ public:
     uint32_t iHandle;
 };
 
-// A typed handle to a reference.  src: PC_PDB_2019 BSPointerHandle
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
-class Actor;
 
 // A save game being read.  src: f4decomp_symbols.json (BGSLoadGameBuffer members)
 class BGSLoadGameBuffer {
@@ -235,22 +232,12 @@ public:
     }
 };
 
-// The singleton bases.  src: RTTI (BSTSingletonSDM, BSTSingletonSDMBase, BSTSDMTraits, BSTSingletonSDMOpStaticBuffer)
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer {
-};
 
-template <class T, class Op>
-struct BSTSDMTraits {
-};
 
 template <class Traits, class Op>
 struct BSTSingletonSDMBase : Traits, Op {
 };
 
-template <class T, template <class> class Op>
-struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Op<T> >, Op<T> > {
-};
 
 // The actors that fill scenes.  src: PC_PDB_2019 BGSSceneFillerSingleton
 class BGSSceneFillerSingleton : public BSTSingletonSDM<BGSSceneFillerSingleton, BSTSingletonSDMOpStaticBuffer> {
@@ -429,7 +416,6 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
 
-class Actor;
 
 class BGSSceneFillerData {
 public:

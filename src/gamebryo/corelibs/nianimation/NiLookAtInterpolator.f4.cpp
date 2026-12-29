@@ -8,28 +8,14 @@
 #include <new>
 #include <stdlib.h>
 #include "shared/NiQuaternion.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
 
 // @f4 0x141c3dfe0
 namespace ns_NiLookAtInterpolator_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-class MemoryManager
-{
-public:
-    static MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    __declspec(nothrow) void* Allocate(size_t size, unsigned int alignment, bool aligned);
-    void Deallocate(void* memory, bool aligned);
-
-protected:
-    static __declspec(nothrow) void UpdateInitState(char* buffer, unsigned int* fence);
-};
 
 enum MEM_CONTEXT : int
 {
@@ -70,7 +56,6 @@ public:
 };
 
 class NiCloningProcess;
-class NiAVObject;
 
 class NiLookAtInterpolator : public NiObject
 {
@@ -125,7 +110,6 @@ struct MemAccess {
     static void Update() { MemoryManager::UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); }
 };
 
-class NiAVObject;
 class NiInterpolator : public NiObject {
 public:
     char pad1[8];
@@ -154,7 +138,6 @@ NiObject* NiLookAtInterpolator::CreateObject()
 
 // @f4 0x141c3e560
 namespace ns_NiLookAtInterpolator_ctor {
-class NiAVObject;
 class BSFixedString {
     const char* text;
 public:
@@ -255,12 +238,6 @@ public:
     float m_fLastTime;
     virtual ~NiInterpolator();
 };
-template<class T> class NiPointer {
-public:
-    T* pObject;
-    ~NiPointer() { T* object = pObject; if(object) object->DecRefCount(); }
-};
-class NiAVObject;
 struct NiQuatTransform { float rotation[4]; float translation[3]; float scale; };
 class NiLookAtInterpolator : public NiInterpolator {
 public:

@@ -102,11 +102,6 @@ void hkbAlignBoneModifier::update(const hkbContext& context, float deltaTime)
 
 // @f4 0x141f42d80
 namespace ns_hkbAlignBoneModifier_ctor_hkFinishLoadedObjectFlag {
-class hkFinishLoadedObjectFlag  // src: PDB 1.10.155
-{
-public:
-    int m_finishing;
-};
 
 struct hkbNode  // src: PDB 1.10.155
 {

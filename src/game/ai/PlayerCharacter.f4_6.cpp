@@ -11,6 +11,7 @@
 #include <string.h>
 #include <new>
 #include "shared/BSIntToType.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x140ea4e80
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -153,10 +154,6 @@ struct BSTScatterTableEntry : public TKVStorage<TLookup, TStored>
     BSTScatterTableEntry* pNext;
 };
 
-template <class TEntry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 template <class TLookup, class TStored, template <class, class> class TKVStorage, class THashPolicy, class TAllocator, unsigned int uiMinSize>
 struct BSTScatterTableTraits

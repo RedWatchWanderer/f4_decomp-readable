@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "shared/FixedString.h"
 
 // @f4 0x142a79080
 namespace ns_init_HUDCRC32_HDT_FLASH_METER {
@@ -189,7 +190,6 @@ void InitializeHdtQuestCompletedFixedString()
 
 // @f4 0x142a79280
 namespace ns_init_HUDCRC32_HDT_QUEST_FAILED {
-struct FixedString { const char* text; };
 extern FixedString HUDCRC32_HDT_QUEST_FAILED;
 void BSFixedString_ctor_char(FixedString* string, const char* text);
 

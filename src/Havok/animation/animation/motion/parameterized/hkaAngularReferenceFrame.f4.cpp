@@ -11,27 +11,7 @@ namespace ns_hkaAngularReferenceFrame_ctor_MotionExtractionOptions {
 // src: PC_PDB_2019 0x141f9dbb0
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-class hkMemoryAllocator { public: virtual ~hkMemoryAllocator(); virtual void* blockAlloc(int); };
 struct hkMemoryRouter { char state[0x58]; hkMemoryAllocator* heap; };
-struct hkReferencedObject {
-    virtual ~hkReferencedObject();
-    virtual void getClass();
-    virtual void getStatistics();
-    virtual void deleteThis();
-    union { volatile long references; struct { unsigned short count, allocatedSize; }; };
-    void removeReference() {
-        if (!allocatedSize) return;
-        long before,after;
-        do {
-            before=references;
-            union PackedCount { long word; struct { unsigned count : 16; unsigned allocation : 16; }; } next;
-            next.word = before;
-            --next.count;
-            after = next.word;
-        } while (_InterlockedCompareExchange(&references,after,before)!=before);
-        if (!static_cast<unsigned short>(after)) deleteThis();
-    }
-};
 class hkaAnimatedReferenceFrame : public hkReferencedObject {
 public: enum hkaReferenceFrameTypeEnum { Default=1,Angular=2 };
 };
@@ -139,35 +119,8 @@ inline hkMemoryAllocator& hkContainerHeapAllocator::get() { return hkContainerHe
 
 struct hkElem16 { char b[16]; };
 
-template <class T>
-struct hkArray
-{
-    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    ~hkArray()
-    {
-        m_size = 0;
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-            hkContainerHeapAllocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T));
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    unsigned short m_memSizeAndFlags;
-    short m_referenceCount;
-};
 
 class hkaReferenceFrame : public hkReferencedObject
 {
@@ -270,11 +223,6 @@ struct Element
     uint8_t unk00[0x10];
 };
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {

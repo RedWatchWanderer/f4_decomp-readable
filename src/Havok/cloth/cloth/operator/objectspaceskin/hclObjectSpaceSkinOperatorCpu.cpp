@@ -19,7 +19,6 @@ typedef unsigned short hkUint16;
 typedef unsigned int hkUint32;
 typedef int hkInt32;
 
-struct hkMatrix4f;
 
 class hkStringPtr
 {

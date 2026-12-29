@@ -11,6 +11,12 @@
 #include "shared/EntryManager.h"
 #include "shared/Form.h"
 #include "shared/ManagedObject.h"
+#include "shared/BGSEquipIndex.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "BSFixedString.h"
+#include "shared/Visitor.h"
+#include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x140e23970
 namespace ns_ActorStateManager_lambda_3917b636_operator_call {
@@ -129,7 +135,6 @@ void ActorStateManger_SetSitSleepState(Object* apThis, unsigned int auiArg1)
 
 // @f4 0x140e23a90
 namespace ns_ActorStateManager_TestAction {
-struct BGSEquipIndex { unsigned int index; };
 
 struct TESAmmo {
     char ammoData[0x16c];
@@ -390,11 +395,6 @@ struct TESForm
     uint8_t formType;
 };
 
-// src: RTTI and the reference's animation graph interface.
-struct IAnimationGraphManagerHolder
-{
-    const void* vtable;
-};
 
 // src: RTTI and the reference event sink interfaces.
 struct TESObjectREFR : TESForm
@@ -439,7 +439,6 @@ struct TESActionData
     void ActorStateManager_SetStatesBeforeAction();
 };
 
-struct BSFixedString;
 struct PlayerCharacter;
 
 extern const BSFixedString FixedStrings_strSyncLocomotionState;
@@ -1025,14 +1024,6 @@ int ActorStateManager_lambda_882a4197_operator_call(void* apArg1)
 
 // @f4 0x140e253f0
 namespace ns_ActorStateManager_lambda_ffd01c54_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -1155,7 +1146,6 @@ struct EntryArray
     uint32_t size;                  // 0x10
 };
 
-struct Visitor;
 
 int ActorStateManager_lambda_90ece5ea_operator_call(Visitor* visitor, Entry* entry) throw();
 
@@ -1243,22 +1233,8 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A form.  src: RTTI
-class TESForm;
 
 // A base object that can be placed in the world.  src: RTTI
 class TESBoundObject;

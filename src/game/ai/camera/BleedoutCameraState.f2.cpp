@@ -4,6 +4,8 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "Actor.h"
+#include "NiAVObject.h"
 
 // @f4 0x141242bf0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -14,8 +16,6 @@ namespace ns_BleedoutCameraState_UpdateTranslation {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class Actor;
-class NiAVObject;
 
 class NiPoint4 {
 public:

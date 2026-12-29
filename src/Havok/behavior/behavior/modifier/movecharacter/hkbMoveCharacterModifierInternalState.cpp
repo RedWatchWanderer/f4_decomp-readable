@@ -11,11 +11,6 @@ namespace ns_hkbMoveCharacterModifier_createInternalState {
 // src: PC_PDB_2019 0x141fd3470 hkbMoveCharacterModifierInternalState allocation helper (heap blockAlloc + placement construct)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-class hkMemoryAllocator {
-public:
-  virtual void v0();
-  virtual void* blockAlloc(int numBytes);
-};
 class hkbMoveCharacterModifierInternalState {
 public:
   virtual ~hkbMoveCharacterModifierInternalState();
@@ -42,7 +37,6 @@ void hkbMoveCharacterModifier_getInternalState(const Source* source, Destination
 
 // @f4 0x141fd34d0
 namespace ns_hkbMoveCharacterModifier_setInternalState {
-class hkReferencedObject { public: unsigned __int64 baseData[2]; };
 class hkbMoveCharacterModifierInternalState : public hkReferencedObject { public: unsigned int movementState; };
 class hkbMoveCharacterModifier { public: unsigned __int64 prefix[13]; unsigned int movementState; virtual void setInternalState(const hkReferencedObject& internalStateIn); };
 // src: PC_PDB_2019 0x141fd34d0

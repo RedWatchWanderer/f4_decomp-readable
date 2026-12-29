@@ -26,6 +26,15 @@
 #include "shared/RegisteredObject.h"
 #include "shared/SinkFlag.h"
 #include "shared/SinkLock.h"
+#include "shared/RolloverSuppressedEvent.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "TESObjectREFR.h"
+#include "Actor.h"
+#include "shared/HandleManager.h"
+#include "shared/BSPointerHandleManagerInterface.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/BGSEquipIndex.h"
 
 // @f4 0x140ab6060
 namespace ns_HUDRolloverModel_lambda_3917b636_operator_call {
@@ -248,15 +257,8 @@ private:
 
 struct TESCommandModeEnterEvent;
 struct TESCommandModeExitEvent;
-template <class Event> class BSTEventSource;
 enum BSEventNotifyControl : int;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 class HUDQuickContainerDataModel {
 public:
@@ -816,7 +818,6 @@ namespace ns_HUDRolloverModel_lambda_38c007ce_operator_call {
 // target (BSTCachedCalculation_lambda_e27444fe_operator_call, handle at +8), then the handle is resolved into a smart pointer (BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive, the
 // handle manager's GetSmartPointer). Real names unknown.
 
-struct TESObjectREFR;
 
 // src: modding community (NiPointer<T>; only construction is needed here)
 template <class T>
@@ -894,7 +895,6 @@ namespace ns_HUDRolloverModel_lambda_ce70b206_operator_call {
 // target (BSTCachedCalculation_lambda_e27444fe_operator_call, handle at +0xc), then the handle is resolved into a smart pointer (BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive, the
 // handle manager's GetSmartPointer). Real names unknown.
 
-struct TESObjectREFR;
 
 // src: modding community (NiPointer<T>; only construction is needed here)
 template <class T>
@@ -3234,13 +3234,7 @@ namespace ns_HUDRolloverModel_lambda_ffd5fc98_operator_call {
 // src: PDB 1.10.155 (class, struct, member, method and layout of the stand-in types; untouched ranges are gaps named by
 // their offset)
 
-class Actor;
-class HandleManager;
 
-// src: PDB 1.10.155 (class, the first base)
-class TESObjectREFR : public TESForm
-{
-};
 
 // src: PDB 1.10.155 0x140154ea0 (GetAsActor, the shared map has no name at this address)
 Actor* GetAsActor_TESForm(TESForm* apForm);
@@ -3277,8 +3271,6 @@ public:
     bool hasValue;
 };
 
-template <class T, class TManager>
-class BSPointerHandleManagerInterface;
 
 // src: PDB 1.10.155 (class template, the dereference and the conversion)
 template <class T>
@@ -5453,7 +5445,6 @@ __int64 lambda_b5fa502623b3fc2c6fdd19d9b5a412f6::operator()()
 
 // @f4 0x140abc080
 namespace ns_HUDRolloverModel_lambda_0dc22272_operator_call {
-class DynamicMemoryManagementPol;
 template<class C, int N, class Policy> class BSStringT {
 public:
     BSStringT& operator+=(const C*);
@@ -6681,14 +6672,6 @@ public:
     uint8_t unknown020[0x48];
 };
 
-class BGSEquipIndex
-{
-public:
-    BGSEquipIndex(unsigned int auiIndex) : uiIndex(auiIndex) {}
-    unsigned int QIndex() const { return uiIndex; }
-private:
-    unsigned int uiIndex;
-};
 
 class BGSObjectInstance
 {
@@ -10550,11 +10533,6 @@ BSTValueEventSink<QuickContainerStateRequiresUpdate>::BSTValueEventSink()
 
 // @f4 0x140ac2940
 namespace ns_BSTValueEventSink_RolloverSuppressedEvent_ctor {
-// Value event RolloverSuppressedEvent.  src: RTTI
-class RolloverSuppressedEvent {
-public:
-    bool value;
-};
 
 // Request sent to the value source asking it to resend its current value.  src: RTTI
 template <class T>
@@ -10744,16 +10722,7 @@ EventSource::EventSource()
 namespace ns_BSTValueEventSource_PlayerActivatePickRefEvent_ctor {
 class PlayerActivatePickRefEvent;
 
-template <class Event>
-class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink() {}
-    virtual void ProcessEvent();
-};
 
 template <class Event>
 class BSTEventSource
@@ -12572,7 +12541,6 @@ public:
     BSSpinLock* lock;
 };
 
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
@@ -12652,7 +12620,6 @@ public:
     BSSpinLock* lock;
 };
 
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
@@ -12727,7 +12694,6 @@ public:
     BSSpinLock* lock;
 };
 
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
@@ -12808,7 +12774,6 @@ public:
     BSSpinLock* lock;
 };
 
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
@@ -13547,7 +13512,6 @@ public:
     uint32_t m_Handle;      // 00
 };
 
-class TESObjectREFR;
 
 template <class T, class H>
 class BSPointerHandle

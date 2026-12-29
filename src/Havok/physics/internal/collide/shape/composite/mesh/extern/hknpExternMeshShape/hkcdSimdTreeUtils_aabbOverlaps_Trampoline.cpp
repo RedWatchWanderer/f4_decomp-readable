@@ -3,6 +3,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hknpCollisionQueryContext.h"
 
 // Tables and strings the shared map does not name; the PDB's names stand beside them.
 extern const char str_P_P4_Other_DevRel_Clients_Bethesda_Insti_2[];        // the path of the library's source file, for its error report
@@ -208,15 +209,6 @@ public:
 	const hknpExternMeshShapeData* m_boundingVolumeData;
 };
 
-// src: PDB 1.10.155 (struct and members)
-struct hknpCollisionQueryContext
-{
-	const hknpCollisionQueryDispatcherBase* m_dispatcher;
-	const hknpShapeTagCodec* m_shapeTagCodec;
-	hknpTriangleShape* m_queryTriangle;
-	hknpTriangleShape* m_targetTriangle;
-	hkUint32 m_externallyAllocatedTriangles;
-};
 
 // src: PDB 1.10.155 (struct and members)
 struct hknpCollisionQuery

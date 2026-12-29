@@ -6,6 +6,9 @@
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
+#include "OBJ_REFR.h"
+#include "TESObjectREFR.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_Actor[16 * 4]; }
 
 // @f4 0x140d77fd0
@@ -14,7 +17,6 @@ namespace ns_Actor_ForceUpdateCCPitchAndRollUsingNavmesh {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_Actor
 
 
-template <class T, class A> class BSTArray;
 
 class BSPathingLocation {
 public:
@@ -59,18 +61,6 @@ public:
 class AIProcess {
 public:
     bhkCharacterController *GetCharController();
-};
-struct __declspec(align(16)) OBJ_REFR {
-    NiPoint3 Angle;
-    float anglePadding;
-    NiPoint3 Location;
-    float locationPadding;
-    class TESBoundObject *pObjectReference;
-};
-class TESObjectREFR : public TESForm {
-public:
-    char referenceState[0xc0 - sizeof(TESForm)];
-    OBJ_REFR data;
 };
 class Actor : public TESObjectREFR {
 public:

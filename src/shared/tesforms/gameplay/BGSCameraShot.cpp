@@ -15,6 +15,11 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/ScrapBuffer.h"
+#include "BSFixedString.h"
+#include "MemoryManager.h"
+#include "shared/IFormFactory.h"
+#include "NiAVObject.h"
+#include "shared/FixedString.h"
 
 // @f4 0x1404a2b30
 namespace ns_BGSCameraShot_lambda_3917b636_operator_call {
@@ -395,14 +400,6 @@ public:
     uint8_t pad08[0x30 - 0x08];
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string);
-    const char* BSFixedString_QString() const;                            // the string (c_str)
-
-    const char* m_data;
-};
 
 class TESTexture
 {
@@ -627,7 +624,6 @@ struct CameraNodeRef {
     }
   }
 };
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager *, int *);
@@ -703,7 +699,6 @@ void BGSCameraShot::SetCameraTarget(CameraNode *target) {
 
 // @f4 0x1404a3c50
 namespace ns_BGSCameraShot_SetCameraLocationRef {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
@@ -1292,26 +1287,8 @@ void Object::IAnimationGraphManagerHolder_ForEachAnimationGraph_GetRagdollPoseAA
 
 // @f4 0x1404a5af0
 namespace ns_ConcreteFormFactory_BGSCameraShot_99_ctor {
-class TESForm;
 class BGSCameraShot;
 
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -1377,7 +1354,6 @@ struct NiPointer {
     }
 };
 
-struct NiAVObject;
 struct BSFixedString;
 extern BSFixedString* BSFixedString_ctor(BSFixedString* str);
 
@@ -1459,7 +1435,6 @@ SkyLightingState* SkyLightingState::BGSCameraShotContext_ctor() {
 
 // @f4 0x1404a5e90
 namespace ns_ConcreteFormFactory_BGSCameraShot_99_dtor {
-class TESForm;
 class BGSCameraShot;
 
 // Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
@@ -2159,10 +2134,6 @@ struct Pose
     }
 };
 
-struct FixedString
-{
-    const void* entry;
-};
 
 extern FixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;

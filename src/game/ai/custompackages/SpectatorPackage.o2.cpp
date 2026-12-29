@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140f59c70
 namespace ns_SpectatorPackage_LookAtCombatants {
@@ -15,7 +16,6 @@ public:
     volatile long refCount;
 };
 
-class TESObjectREFR;
 
 class Actor
 {

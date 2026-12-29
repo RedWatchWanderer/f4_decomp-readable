@@ -18,6 +18,12 @@
 #include "shared/ResultSlot.h"
 #include "shared/ResultValue.h"
 #include "shared/ScaleformVMState.h"
+#include "shared/ThunkInfo.h"
+#include "shared/CheckResult.h"
+#include "shared/ScaleformHeap.h"
+#include "shared/MemoryHeap.h"
+#include "shared/HandlerBaseA.h"
+#include "shared/HandlerBaseB.h"
 
 // @f4 0x1423d7320
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_filters_GlowFilter_2 {
@@ -3515,12 +3521,6 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_filters_DisplacementMapFilter(void* fi
 
 // @f4 0x1423d9390
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_BevelFilter_19 {
-// The outcome of a conversion.
-struct CheckResult {
-    CheckResult(bool ok) : result(ok) {}
-
-    bool result;
-};
 
 class ScriptObject;
 
@@ -3562,7 +3562,6 @@ struct VM {
     bool exception;
 };
 
-struct ThunkInfo;
 
 // The two bases of the script class.  Its member function pointers carry an adjustment of `this`, so the class has
 // more than one base; what they are is not known.
@@ -4185,15 +4184,7 @@ struct GFxValue
     ConvertResult Scaleform_GFx_AS3_Value_Convert2UInt32(uint32_t* out) const;
 };
 
-struct HandlerBaseA
-{
-    virtual ~HandlerBaseA();
-};
 
-struct HandlerBaseB
-{
-    virtual ~HandlerBaseB();
-};
 
 struct Handler : public HandlerBaseA, public HandlerBaseB
 {
@@ -4571,15 +4562,7 @@ struct GFxValue
     ConvertResult Scaleform_GFx_AS3_Value_Convert2UInt32(uint32_t* out) const;
 };
 
-struct HandlerBaseA
-{
-    virtual ~HandlerBaseA();
-};
 
-struct HandlerBaseB
-{
-    virtual ~HandlerBaseB();
-};
 
 struct Handler : public HandlerBaseA, public HandlerBaseB
 {
@@ -6272,17 +6255,12 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_DisplacementMapFilter_BitmapFilter(void* 
 
 // @f4 0x1423dadc0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_DropShadowFilter_7 {
-struct ThunkInfo;
 struct Instance;
 
 struct VM {
     bool IsException() const { return *(reinterpret_cast<const uint8_t*>(this) + 0xa8) != 0; }
 };
 
-struct CheckResult {
-    bool result;
-    CheckResult(bool r) : result(r) {}
-};
 
 struct Value {
     uint32_t flags;
@@ -6782,11 +6760,6 @@ void Scaleform_GFx_AS3_Value_Pick_GlowFilter(void* a_first, void* a_last, Less a
 
 // @f4 0x1423db520
 namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_fl_filters {
-struct Counted
-{
-    char pad00[0x20];
-    uint32_t refs;
-};
 
 struct Holder { char pad[1]; };
 struct Target { char pad[1]; };
@@ -9964,16 +9937,6 @@ struct GcPointer
     }
 };
 
-struct ScaleformHeap
-{
-    const void* const* dispatch;
-    void Free(void* memory)
-    {
-        enum { FreeSlot = 12 };
-        typedef void (*FreeFunction)(ScaleformHeap*, void*);
-        reinterpret_cast<FreeFunction>(dispatch[FreeSlot])(this, memory);
-    }
-};
 
 struct ScriptObject
 {
@@ -10574,24 +10537,6 @@ struct ClassTraits
     InstanceTraits* ITraits;
 };
 
-// Scaleform memory heap; Free is virtual slot 12 (offset 0x60).  // src: PDB 1.10.155
-class MemoryHeap
-{
-public:
-    virtual void Destroy() = 0;
-    virtual void CreateArena(unsigned __int64 arena, void* allocator) = 0;
-    virtual void DestroyArena(unsigned __int64 arena) = 0;
-    virtual bool ArenaIsEmpty(unsigned __int64 arena) = 0;
-    virtual MemoryHeap* CreateHeap(const char* name, const void* desc) = 0;
-    virtual void SetLimitHandler(void* handler) = 0;
-    virtual void SetLimit(unsigned __int64 limit) = 0;
-    virtual void AddRef() = 0;
-    virtual void Release() = 0;
-    virtual void* Alloc(unsigned __int64 size, unsigned __int64 align, const void* info) = 0;
-    virtual void* AllocNoAlign(unsigned __int64 size, const void* info) = 0;
-    virtual void* Realloc(void* pMem, unsigned __int64 size) = 0;
-    virtual void Free(void* pMem) = 0;
-};
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;  // src: PDB 1.10.155 pGlobalHeap
 
@@ -17429,15 +17374,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplacementMapFilter_6()
 
 // @f4 0x142b35730
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplacementMapFilter_BitmapData {
-struct HandlerBaseA
-{
-    virtual ~HandlerBaseA();
-};
 
-struct HandlerBaseB
-{
-    virtual ~HandlerBaseB();
-};
 
 // Handler class with two bases, so its member-function pointers carry a this adjustment.
 struct DualBaseHandler : HandlerBaseA, HandlerBaseB

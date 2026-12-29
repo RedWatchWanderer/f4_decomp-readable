@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <new>
 #include <stdlib.h>
+#include "NiPointer.h"
 
 // @f4 0x14000c5a0
 namespace ns_BGSDeferredPathHelper_BuildDeferredPath {
@@ -430,11 +431,6 @@ public:
     void* data;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 struct BSTSmartPointerIntrusiveRefCount {
     template <class T>
@@ -639,7 +635,6 @@ bool BSResource::EntryDBBase<
 // @f4 0x14000ebd0
 namespace ns_BSResource_Streamer_ReleaseRequestList_NiNode {
 class NiNode;
-template <class T> class NiPointer { public: T* m_pObject; };
 class BSFixedString {
 public:
     const char* data;

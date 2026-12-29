@@ -43,6 +43,19 @@
 #include "shared/BSTIteratorBase.h"
 #include "shared/NiQuaternion.h"
 #include "shared/SubgraphIdentifier.h"
+#include "BSTEventSource.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "BSTSingletonSDM.h"
+#include "shared/HandleManager.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "SEX.h"
+#include "shared/CFilter.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "NiPoint4.h"
+#include "shared/BSStaticStringT.h"
+#include "AIProcess.h"
 
 // @f4 0x14080bf60
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -168,14 +181,6 @@ namespace ns_BGSSynchronizedAnimationInstance_dtor {
 
 namespace BSStringPool { class Entry; }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 template <class T>
 class NiPointer
@@ -440,7 +445,6 @@ BGSAction* AnimationSystemUtils_GetDefaultObjectForActionInitializeToBaseState()
 extern const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > BSUntypedPointerHandle_21_5_hNull;   // compared with Actor::hMyKiller (the empty handle)
 
 class BSTransformDeltaEvent;
-template <class Event> class BSTEventSource;
 enum BSEventNotifyControl : int;
 
 struct CharacterData
@@ -561,10 +565,6 @@ public:
   char eventSinks[24];
   AnimationGraphHolder graphHolder;
 };
-class CFilter {
-public:
-  unsigned uiFilter;
-};
 class bhkNPCollisionObject {
 public:
   struct Methods {
@@ -609,11 +609,6 @@ template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() {}
-  BSPointerHandle(const BSPointerHandle &src) { this->iBits = src.iBits; }
-};
 template <class Handle> class BSPointerHandleManager {
 public:
   struct Entry {
@@ -621,8 +616,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
@@ -719,19 +712,6 @@ struct __declspec(align(16)) CharacterData {
   bool bMarkComputed, bLead, bAddedToScene, bRemovedEarly,
       bFlaggedForEarlyRemoval, bForcedTo3rdPerson;
 };
-struct BSTArrayIteratorBase {
-  ~BSTArrayIteratorBase() {}
-};
-template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
-  T *ptr;
-  explicit BSTArrayIterator(T *p) : ptr(p) {}
-  T &operator*() const { return *ptr; }
-  bool operator!=(const BSTArrayIterator &rhs) const { return ptr != rhs.ptr; }
-  BSTArrayIterator &operator++() {
-    ++ptr;
-    return *this;
-  }
-};
 template <class T> struct SceneArray : BSTArrayHeapAllocator, BSTArrayBase {
   BSTArrayIterator<T> begin() const {
     T *first = !size ? 0 : static_cast<T *>(data);
@@ -812,11 +792,7 @@ bool BGSSynchronizedAnimationInstance::AddCharactersToScene() {
 
 // @f4 0x14080ce90
 namespace ns_BGSSynchronizedAnimationInstance_ContainsCharacterRefr {
-class HandleManager;
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 // The engine's intrusive smart pointer.
 template <class T>
@@ -913,7 +889,6 @@ public:
     }
 };
 
-class Actor;
 
 
 // Holds a lock for reading for its scope.
@@ -1043,7 +1018,6 @@ extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 class ScrapHeap;
-class TESObjectREFR;
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
 class BSScrapArrayAllocator {
@@ -1106,10 +1080,6 @@ public:
     uint32_t iHandle;
 };
 
-// A typed handle.  src: PC_PDB_2019 BSPointerHandle
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > Unknown_Handle;
 
@@ -1238,10 +1208,6 @@ void BGSSynchronizedAnimationInstance::GetCharacters(BSScrapArray<Unknown_Handle
 
 // @f4 0x14080d150
 namespace ns_BGSSynchronizedAnimationInstance_PrintDebugText {
-class __declspec(align(16)) NiPoint4 {
-public:
-  float x, y, z, w;
-};
 class IDebugText {
 public:
   virtual void v0();
@@ -1347,14 +1313,6 @@ void BGSSynchronizedAnimationInstance::PrintDebugText(IDebugText &arText) const 
 
 // @f4 0x14080d310
 namespace ns_BGSSynchronizedAnimationInstance_LoadGame {
-class BSFixedString
-{
-public:
-    BSFixedString(const char* a_string);
-    ~BSFixedString();
-
-    void* data;
-};
 
 struct RefHandle
 {
@@ -1825,51 +1783,15 @@ void BGSSynchronizedAnimationInstance::SaveGame(BGSSaveGameBuffer* apSaveGameBuf
 namespace ns_BGSSynchronizedAnimationInstance_UpdateCurrentWorldSpacePosition {
 // src: PC_PDB_2019 0x14080e620
 
-class BSFixedString {
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-    BSFixedString& operator=(BSFixedString&& arString);
-    const char* QString() const;
-    unsigned int QLength() const;
-    void* pData;
-};
 
 struct ClipGen {
     char pad00[0x28];
     BSFixedString kAnimName;
 };
 
-class NiPoint4 {
-public:
-    float x, y, z, w;
-    NiPoint4& operator=(const NiPoint4& o) { float fW = o.w; float fZ = o.z; float fY = o.y; float fX = o.x; x = fX; y = fY; z = fZ; w = fW; return *this; }
-};
 
-class NiMatrix3 {
-public:
-    NiPoint4 m_pEntry[3];
-};
 
-class NiTransform {
-public:
-    NiTransform operator*(const NiTransform& arXform) const;
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    unsigned int uiRefCount;
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 class TESFormBase {
 public:
@@ -1882,14 +1804,6 @@ public:
     void GetTransform(NiTransform& arTransform) const;
 };
 
-template <class T> class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 template <int A, int B> class BSUntypedPointerHandle {
 public:
@@ -1899,22 +1813,12 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public H {
 };
 
-class HandleManager;
 
 template <class T, class M> class BSPointerHandleManagerInterface {
 public:
     __declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer);
 };
 
-template <unsigned int N> class BSStaticStringT {
-public:
-    BSStaticStringT() : pString(0), sLen(0), sMaxLen(0) {}
-    const char* c_str() const { return pString ? pString : ""; }
-    char cBuffer[N];
-    const char* pString;
-    unsigned short sLen;
-    unsigned short sMaxLen;
-};
 
 
 namespace FilePathUtilities {
@@ -1991,7 +1895,6 @@ namespace ns_BGSSynchronizedAnimationInstance_UpdateModelSpace {
 
 using namespace DirectX;
 
-class HandleManager;
 class BSTransformDeltaEvent;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -2176,14 +2079,6 @@ void BGSSynchronizedAnimationInstance::UpdateModelSpace()
 
 // @f4 0x14080f830
 namespace ns_BGSSynchronizedAnimationInstance_SetTransformDeltaSource {
-template<class T> struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
-template<class T> struct BSAutoLockWriteLockPolicy {
-    static void Lock(T& lock) { lock.LockForWrite(); }
-    static void Unlock(T& lock) { lock.UnlockWrite(); }
-};
 
 template<class T> class BSTArrayIterator {
 public:
@@ -2213,9 +2108,6 @@ public:
 };
 
 class BSTransformDeltaEvent;
-template<class T> class BSTEventSource;
-template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
-class __declspec(align(16)) NiPoint4 { public: float x, y, z, w; };
 
 template<int IndexBits, int AgeBits> class BSUntypedPointerHandle { public: unsigned uiHandle; };
 class TESObjectREFR;
@@ -2276,20 +2168,6 @@ void BGSSynchronizedAnimationInstance::SetTransformDeltaSource(Actor& arActor, B
 
 // @f4 0x1408102b0
 namespace ns_BGSSynchronizedAnimationInstance_ProcessEvent {
-class __declspec(align(16)) NiPoint4 {
-public:
-  float x, y, z, w;
-  void Set(float vx, float vy, float vz, float vw) {
-    x = vx;
-    y = vy;
-    z = vz;
-    w = vw;
-  }
-  NiPoint4 &operator=(const NiPoint4 &r) {
-    Set(r.x, r.y, r.z, r.w);
-    return *this;
-  }
-};
 struct NiTransform {
   NiPoint4 rotation[3];
   NiPoint3 translate;
@@ -2299,12 +2177,7 @@ class BSTransformDeltaEvent {
 public:
   NiTransform delta;
 };
-template <class T> class BSTEventSource;
 enum BSEventNotifyControl { Continue, Stop };
-class BSReadWriteLock {
-public:
-  unsigned writer, state;
-};
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock *);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock *);
 class ReadGuard {
@@ -2317,7 +2190,6 @@ public:
       BSReadWriteLock_UnlockRead(lock);
   }
 };
-class AIProcess;
 struct HandleBase {
   virtual ~HandleBase();
   virtual void DeleteThis();
@@ -2782,7 +2654,6 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 }
 
 class BGSAction;
-class ActorState;
 class ActionQueue;
 class BGSAnimationSequencer;
 class ActionInput {
@@ -2853,19 +2724,6 @@ static inline ObjectRefHandle GetHandle(TESObjectREFR *ref) {
     return ObjectRefHandle(BSUntypedPointerHandle_21_5_hNull);
   return BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(ref);
 }
-struct BSTArrayIteratorBase {
-  ~BSTArrayIteratorBase() {}
-};
-template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
-  T *ptr;
-  explicit BSTArrayIterator(T *p) : ptr(p) {}
-  T &operator*() const { return *ptr; }
-  bool operator!=(const BSTArrayIterator &rhs) const { return ptr != rhs.ptr; }
-  BSTArrayIterator &operator++() {
-    ++ptr;
-    return *this;
-  }
-};
 struct CharacterData {
   char animationData[0x108];
   Handle hRefr;
@@ -3166,13 +3024,6 @@ void BGSSynchronizedAnimationManager::ProcessesScenes()
 // @f4 0x140811690
 namespace ns_BGSSynchronizedAnimationManager_FindSceneCharacters {
 
-// src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSAutoLockReadLockPolicy>)
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-	static void Lock(T& arLock) { arLock.LockForRead(); }
-	static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
 template <int A, int B>
 class BSUntypedPointerHandle
@@ -3183,7 +3034,6 @@ public:
 	uint32_t iHandle;
 };
 
-class TESObjectREFR;
 
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H
@@ -3248,9 +3098,6 @@ public:
 	void GetCharacters(BSScrapArray<BSPointerHandle<TESObjectREFR> >& arCharacters) const;
 };
 
-template <class T, class P> class BSTSingletonSDM { char pad[8]; };
-struct BSTSingletonSDMOpStaticBuffer;
-template <class E> class BSTEventSink { public: virtual ~BSTEventSink(); };
 struct AnimationDataSetupEvent;
 struct AnimationDataCleanupEvent;
 
@@ -3289,13 +3136,6 @@ bool BGSSynchronizedAnimationManager::FindSceneCharacters(BSPointerHandle<TESObj
 // @f4 0x140811750
 namespace ns_BGSSynchronizedAnimationManager_PrintDebugText {
 
-// src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSAutoLockReadLockPolicy>)
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-	static void Lock(T& arLock) { arLock.LockForRead(); }
-	static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
 template <int A, int B>
 class BSUntypedPointerHandle
@@ -3311,7 +3151,6 @@ public:
 
 extern const BSUntypedPointerHandle<21, 5> BSUntypedPointerHandle_21_5_hNull;   // the invalid handle
 
-class TESObjectREFR;
 
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H
@@ -3388,9 +3227,6 @@ public:
 };
 
 
-template <class T, class P> class BSTSingletonSDM { char pad[8]; };
-struct BSTSingletonSDMOpStaticBuffer;
-template <class E> class BSTEventSink { public: virtual ~BSTEventSink(); };
 struct AnimationDataSetupEvent;
 struct AnimationDataCleanupEvent;
 
@@ -3431,13 +3267,6 @@ void BGSSynchronizedAnimationManager::PrintDebugText(IDebugText& arText, BSPoint
 // @f4 0x140811920
 namespace ns_BGSSynchronizedAnimationManager_PlayerSwitchedBehaviorGraphs {
 
-// src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSAutoLockReadLockPolicy>)
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-	static void Lock(T& arLock) { arLock.LockForRead(); }
-	static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
 template <int A, int B>
 class BSUntypedPointerHandle
@@ -3507,7 +3336,6 @@ public:
 
 template <class T, class P> class BSTSingletonSDM { char pad[8]; };
 struct BSTSingletonSDMOpStaticBuffer;
-template <class E> class BSTEventSink { public: virtual ~BSTEventSink(); };
 struct AnimationDataSetupEvent;
 struct AnimationDataCleanupEvent;
 
@@ -3545,13 +3373,6 @@ bool BGSSynchronizedAnimationManager::PlayerSwitchedBehaviorGraphs(Actor& arPlay
 // @f4 0x1408119e0
 namespace ns_BGSSynchronizedAnimationManager_FlagActorForEarlyExit {
 
-// src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSAutoLockReadLockPolicy>)
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-	static void Lock(T& arLock) { arLock.LockForRead(); }
-	static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
 template <int A, int B>
 class BSUntypedPointerHandle
@@ -3636,7 +3457,6 @@ public:
 
 template <class T, class P> class BSTSingletonSDM { char pad[8]; };
 struct BSTSingletonSDMOpStaticBuffer;
-template <class E> class BSTEventSink { public: virtual ~BSTEventSink(); };
 struct AnimationDataSetupEvent;
 struct AnimationDataCleanupEvent;
 
@@ -3681,7 +3501,6 @@ void BGSSynchronizedAnimationManager::FlagActorForEarlyExit(Actor& arActor)
 namespace ns_BGSSynchronizedAnimationManager_RemoveScenesContainingReference {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class HandleManager;
 class Actor;
 
 namespace BSContainer
@@ -3694,12 +3513,6 @@ namespace BSContainer
 }
 
 
-template <class T>
-struct BSAutoLockWriteLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForWrite(); }
-    static void Unlock(T& arLock) { arLock.UnlockWrite(); }
-};
 
 template <uint32_t uiBits, uint32_t uiAgeBits>
 class BSUntypedPointerHandle
@@ -3711,75 +3524,13 @@ public:
     uint32_t uiHandle;
 };
 
-template <class T, class HandleT = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public HandleT
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) : HandleT(arOther) {}
-};
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
 
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-        {
-            DeleteThis();
-        }
-    }
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 class Actor : public TESObjectREFR
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-        {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-            {
-                apObject->IncRefCount();
-            }
-            m_pObject = apObject;
-            if (pOld)
-            {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 struct BSHandleEntry
 {
@@ -3997,22 +3748,10 @@ public:
     uint32_t uiActiveCount;
 };
 
-template <class EventT>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 struct AnimationDataSetupEvent;
 struct AnimationDataCleanupEvent;
-struct BSTSingletonSDMOpStaticBuffer;
 
-template <class T, class OpT>
-struct BSTSingletonSDM
-{
-    uint64_t unk00;
-};
 
 class BGSSynchronizedAnimationManager
     : public BSTEventSink<AnimationDataSetupEvent>
@@ -4108,13 +3847,6 @@ void BGSSynchronizedAnimationManager::RemoveScenesContainingReference(
 // @f4 0x140811e50
 namespace ns_BGSSynchronizedAnimationManager_DisableSynchronizationForReference {
 
-// src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSAutoLockWriteLockPolicy>)
-template <class T>
-struct BSAutoLockWriteLockPolicy
-{
-	static void Lock(T& arLock) { arLock.LockForWrite(); }
-	static void Unlock(T& arLock) { arLock.UnlockWrite(); }
-};
 
 template <int A, int B>
 class BSUntypedPointerHandle
@@ -4125,7 +3857,6 @@ public:
 	uint32_t iHandle;
 };
 
-class TESObjectREFR;
 
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H
@@ -4171,9 +3902,6 @@ public:
 	iterator end() { return iterator(IsEmpty() ? 0 : (T*)this->data + QSize()); }
 };
 
-template <class T, class P> class BSTSingletonSDM { char pad[8]; };
-struct BSTSingletonSDMOpStaticBuffer;
-template <class E> class BSTEventSink { public: virtual ~BSTEventSink(); };
 struct AnimationDataSetupEvent;
 struct AnimationDataCleanupEvent;
 
@@ -4211,13 +3939,6 @@ bool BGSSynchronizedAnimationManager::DisableSynchronizationForReference(BSPoint
 // @f4 0x140811f00
 namespace ns_BGSSynchronizedAnimationManager_GetLeadForSceneContaining {
 
-// src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSAutoLockReadLockPolicy>)
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-	static void Lock(T& arLock) { arLock.LockForRead(); }
-	static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
 template <int A, int B>
 class BSUntypedPointerHandle
@@ -4233,7 +3954,6 @@ public:
 
 extern const BSUntypedPointerHandle<21, 5> BSUntypedPointerHandle_21_5_hNull;   // the invalid handle
 
-class TESObjectREFR;
 
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H
@@ -4308,9 +4028,6 @@ public:
 	SyncAnimLead* pLead;   // 0x48
 };
 
-template <class T, class P> class BSTSingletonSDM { char pad[8]; };
-struct BSTSingletonSDMOpStaticBuffer;
-template <class E> class BSTEventSink { public: virtual ~BSTEventSink(); };
 struct AnimationDataSetupEvent;
 struct AnimationDataCleanupEvent;
 
@@ -4353,13 +4070,6 @@ namespace ns_BGSSynchronizedAnimationManager_GetScenesForReference {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 
-// src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSAutoLockReadLockPolicy>)
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-	static void Lock(T& arLock) { arLock.LockForRead(); }
-	static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
 template <int A, int B>
 class BSUntypedPointerHandle
@@ -4375,7 +4085,6 @@ public:
 
 extern const BSUntypedPointerHandle<21, 5> BSUntypedPointerHandle_21_5_hNull;   // the invalid handle
 
-class TESObjectREFR;
 
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H
@@ -4455,9 +4164,6 @@ public:
 	unsigned int uiRefCount;   // 08
 };
 
-template <class T, class P> class BSTSingletonSDM { char pad[8]; };
-struct BSTSingletonSDMOpStaticBuffer;
-template <class E> class BSTEventSink { public: virtual ~BSTEventSink(); };
 struct AnimationDataSetupEvent;
 struct AnimationDataCleanupEvent;
 
@@ -4496,11 +4202,6 @@ bool BGSSynchronizedAnimationManager::GetScenesForReference(BSPointerHandle<TESO
 // @f4 0x140812280
 namespace ns_BGSSynchronizedAnimationManager_SaveGame {
 
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
 class BGSSaveGameBuffer {
 public:
@@ -4539,16 +4240,6 @@ public:
     T* pPtr;
 };
 
-template <class T>
-class BSTArrayIterator {
-public:
-    BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    bool operator!=(const BSTArrayIterator& aRhs) const { return pEntry != aRhs.pEntry; }
-    BSTArrayIterator& operator++() { ++pEntry; return *this; }
-    T& operator*() const { return *pEntry; }
-
-    T* pEntry;
-};
 
 class BGSSynchronizedAnimationManager {
 public:
@@ -5039,26 +4730,7 @@ namespace BSStringPool
     class Entry;
 }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& arOther);
-    ~BSFixedString();
-    const char* QString() const;
 
-private:
-    BSStringPool::Entry* pData;
-};
-
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-
-private:
-    void* pAllocator;
-};
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase
 {
@@ -5182,7 +4854,6 @@ public:
     BGSBehaviorGraphModel behaviorGraph[2];
 };
 
-enum SEX { SEX_MALE, SEX_FEMALE };
 
 class Actor
 {
@@ -5438,13 +5109,6 @@ struct BSTObjectArenaScrapAlignAlloc : public BSTObjectArenaScrapAllocBase {
     void Deallocate(void* block) { heap->Deallocate(block); }
 };
 
-// The engine's ref-counted string handle.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // BSFixedString::~BSFixedString  // src: PC_PDB_2019 0x141b41e60
-    ~BSFixedString();
-    void* data;
-};
 
 // A pair of values.  src: PC_PDB_2019 (class name)
 template <class T1, class T2>
@@ -5567,19 +5231,8 @@ namespace ns_BSTObjectArena_Add_SubgraphIdentifier_BGSSynchronizedAnimationManag
 // a slot, copy-constructs the element into it and returns the new element's index.
 
 
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arString);
-
-    const char* pData;
-};
 
 
-struct SubgraphIdentifier
-{
-    unsigned __int64 uiID;
-};
 
 struct __declspec(align(16)) NiTransform
 {
@@ -5659,20 +5312,8 @@ namespace ns_BSTObjectArena_Add_BGSSynchronizedAnimationManager {
 // a slot, copy-constructs the element into it and returns the new element's index.
 
 
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arString);
-    BSFixedString(BSFixedString&& arString);
-
-    const char* pData;
-};
 
 
-struct SubgraphIdentifier
-{
-    unsigned __int64 uiID;
-};
 
 struct __declspec(align(16)) NiTransform
 {
@@ -5752,20 +5393,8 @@ namespace ns_BSTObjectArena_Add_BGSSynchronizedAnimationManager_SceneEventData {
 // a slot, copy-constructs the element into it and returns the new element's index.
 
 
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arString);
-    BSFixedString(BSFixedString&& arString);
-
-    const char* pData;
-};
 
 
-struct SubgraphIdentifier
-{
-    unsigned __int64 uiID;
-};
 
 struct __declspec(align(16)) NiTransform
 {
@@ -5986,15 +5615,6 @@ namespace BSStringPool
 struct Entry;
 }
 
-// src: PDB 1.10.155 (member, the destructor)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-private:
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (members, QBuffer with the body of the game's own copy 0x1402bf7f0); a private stand-in until
 // include/ has it
@@ -6049,8 +5669,6 @@ private:
     void DestructItems(unsigned int aiStartIndex, unsigned int aiCount);
 };
 
-template <class Event>
-class BSTEventSource;
 class BSTransformDeltaEvent;
 
 // src: PDB 1.10.155 (the members with destructors; the transforms, the reference handle and the state after the

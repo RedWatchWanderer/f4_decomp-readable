@@ -233,10 +233,6 @@ void hkDataClass::getCinfo(Cinfo& cinfo) const
 
 // @f4 0x141938700
 namespace ns_hkDataWorld_renameClass {
-class hkDataClass {
-public:
-    void* m_impl;
-};
 
 class hkDataWorld {
 public:
@@ -292,16 +288,7 @@ void Obj::hkDataWorld_setClassParent()
 namespace ns_hkDataWorld_addClassMember {
 class hkDataObjectImpl;
 
-// src: reasoned (the temp allocator tag)
-struct hkContainerTempAllocator {
-};
 
-// src: PC_PDB_2019 (hkArray<T,Allocator>)
-template <class T, class Allocator>
-class hkArray {
-public:
-    uint8_t m_data[16];
-};
 
 // src: PC_PDB_2019 (hkDataWorld), 16 bytes
 class hkDataWorld {
@@ -320,16 +307,7 @@ void hkDataWorld::renameClassMember(hkDataClass& klass, const char* oldName, con
 namespace ns_hkDataWorld_setClassMemberDefault {
 class hkDataObjectImpl;
 
-// src: reasoned (the temp allocator tag)
-struct hkContainerTempAllocator {
-};
 
-// src: PC_PDB_2019 (hkArray<T,Allocator>)
-template <class T, class Allocator>
-class hkArray {
-public:
-    uint8_t m_data[16];
-};
 
 // src: PC_PDB_2019 (hkDataWorld), 16 bytes
 class hkDataWorld {
@@ -348,16 +326,7 @@ void hkDataWorld::setClassMemberDefault(hkDataClass& klass, const char* name, co
 namespace ns_hkDataWorld_renameClassMember {
 class hkDataObjectImpl;
 
-// src: reasoned (the temp allocator tag)
-struct hkContainerTempAllocator {
-};
 
-// src: PC_PDB_2019 (hkArray<T,Allocator>)
-template <class T, class Allocator>
-class hkArray {
-public:
-    uint8_t m_data[16];
-};
 
 // src: PC_PDB_2019 (hkDataWorld), 16 bytes
 class hkDataWorld {
@@ -376,16 +345,7 @@ void hkDataWorld::findObjectsByBaseClass(const char* baseClassName, hkArray<hkDa
 namespace ns_hkDataWorld_removeClassMember {
 class hkDataObjectImpl;
 
-// src: reasoned (the temp allocator tag)
-struct hkContainerTempAllocator {
-};
 
-// src: PC_PDB_2019 (hkArray<T,Allocator>)
-template <class T, class Allocator>
-class hkArray {
-public:
-    uint8_t m_data[16];
-};
 
 // src: PC_PDB_2019 (hkDataWorld), 16 bytes
 class hkDataWorld {
@@ -404,16 +364,7 @@ void hkDataWorld::removeClassMember(hkDataClass& klass, const char* name)
 namespace ns_hkDataWorld_findObjectsByBaseClass {
 class hkDataObjectImpl;
 
-// src: reasoned (the temp allocator tag)
-struct hkContainerTempAllocator {
-};
 
-// src: PC_PDB_2019 (hkArray<T,Allocator>)
-template <class T, class Allocator>
-class hkArray {
-public:
-    uint8_t m_data[16];
-};
 
 // src: PC_PDB_2019 (hkDataWorld), 16 bytes
 class hkDataWorld {
@@ -432,16 +383,7 @@ void hkDataWorld::castObject(hkDataObject& obj, const hkDataClass& objClass)
 namespace ns_hkDataWorld_findObjectsByExactClass {
 class hkDataObjectImpl;
 
-// src: reasoned (the temp allocator tag)
-struct hkContainerTempAllocator {
-};
 
-// src: PC_PDB_2019 (hkArray<T,Allocator>)
-template <class T, class Allocator>
-class hkArray {
-public:
-    uint8_t m_data[16];
-};
 
 // src: PC_PDB_2019 (hkDataWorld), 16 bytes
 class hkDataWorld {

@@ -5,6 +5,7 @@
 #include <new>
 #include "shared/hkTypeIsClass.h"
 #include "shared/hkTypeIsPod.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141802ce0
 #pragma push_macro("HK_FORCE_INLINE")
@@ -256,19 +257,6 @@ typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpCon
 struct hknpBodyId : public hkHandle<unsigned int, 0x7fffffff, hknpBodyIdDiscriminant> {
 };
 
-// Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-// The storage of Havok's dynamic array.  src: modding community (Havok headers)
-template <class T>
-class hkArrayBase {
-public:
-    HK_FORCE_INLINE hkArrayBase() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
-    HK_FORCE_INLINE hkArrayBase(T* buffer, int size, int capacityAndFlags) : m_data(buffer), m_size(size), m_capacityAndFlags(capacityAndFlags) {}
-    // Adds n copies of the given elements, growing through the allocator.  src: PC_PDB_2019 (bound name)
-    void _append(hkMemoryAllocator& alloc, const T* a, int numElems);
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 template <class T, class Allocator = hkContainerHeapAllocator>
 class hkArray : public hkArrayBase<T> {
 public:
@@ -431,15 +419,6 @@ public:
     STORAGE m_storage;
 };
 
-// Havok's one-byte bool.  src: modding community (Buffout 4 PDB)
-class hkBool {
-public:
-    HK_FORCE_INLINE hkBool() {}
-    HK_FORCE_INLINE hkBool(bool b) { m_bool = static_cast<char>(b); }
-    HK_FORCE_INLINE hkBool& operator=(bool e) { m_bool = static_cast<char>(e); return *this; }
-    HK_FORCE_INLINE operator bool() const { return m_bool != 0; }
-    char m_bool;
-};
 // Turns a point on the unfolded octahedron into a unit normal.  src: modding community (Buffout 4 PDB)
 struct hkGeometryProcessing {
     // src: PC_PDB_2019 (bound name)

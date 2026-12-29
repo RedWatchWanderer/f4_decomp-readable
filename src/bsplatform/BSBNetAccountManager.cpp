@@ -33,6 +33,7 @@
 #include "shared/RefStub.h"
 #include "shared/SortedRange.h"
 #include "shared/bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor.h"
+#include "shared/BSStringT.h"
 
 // @f4 0x1425b3760
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -61,17 +62,7 @@ extern bool BSPlatform_BSBethesdaPlatform_AddRequest(void* platform, uint64_t re
 extern void BSPlatform_BSBNetLogger_SubmitRequestForLogging(uint64_t reqId, const char* name);
 extern void bnet_impl_Observer_Release(void* op);
 
-class DynamicMemoryManagementPol;
 
-template <class T, int N, class Alloc>
-class BSStringT {
-public:
-    T* pString;
-    uint16_t sLen;
-    uint16_t sMaxLen;
-    uint32_t pad0c;
-    BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
-};
 
 template <class T, class Alloc = BSTArrayHeapAllocator>
 class BSTArray : public Alloc, public BSTArrayBase {
@@ -401,23 +392,8 @@ extern bool BSPlatform_BSBethesdaPlatform_AddRequest(void* platform, uint64_t re
 extern void BSPlatform_BSBNetLogger_SubmitRequestForLogging(uint64_t reqId, const char* name);
 extern void bnet_impl_Observer_Release(void* op);
 
-class DynamicMemoryManagementPol;
 
-template <class T, int N, class Alloc>
-class BSStringT {
-public:
-    T* pString;
-    uint16_t sLen;
-    uint16_t sMaxLen;
-    uint32_t pad0c;
-    BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
-};
 
-template <class T, class Alloc = BSTArrayHeapAllocator>
-class BSTArray : public Alloc, public BSTArrayBase {
-public:
-    BSTArray() : Alloc(), BSTArrayBase() {}
-};
 
 extern int32_t bnet_CountryStringToEnum(const char* s);
 extern int32_t bnet_LanguageStringToEnum(const char* s);
@@ -1100,7 +1076,6 @@ void BSPlatform_BSBNetAccountManager_VerifyCodeSyncCallback(void*, unsigned valu
 
 // @f4 0x1425b74d0
 namespace ns_BSPlatform_BSBNetAccountManager_GetLegalDocumentsListSyncCallback {
-class BSTArrayHeapAllocator;
 template <class T, class Allocator>
 class BSTArray
 {
@@ -1151,7 +1126,6 @@ void BSPlatform_BSBNetAccountManager_AcceptLegalDocumentSyncCallback(void*, unsi
 
 // @f4 0x1425b7510
 namespace ns_BSPlatform_BSBNetAccountManager_GetEntitlementsListSyncCallback {
-class BSTArrayHeapAllocator;
 template <class T, class Allocator>
 class BSTArray
 {
@@ -7269,7 +7243,6 @@ namespace _detail
 
 // @f4 0x1425bd3e0
 namespace ns_BSPlatform_BSEntitlement_ctor_BSBNetAccountManager {
-class DynamicMemoryManagementPol {};
 
 template <typename CharT, int Size, typename Policy>
 class BSStringT {
@@ -7820,13 +7793,6 @@ LegalCallback::~Callback() {
 
 // @f4 0x1425bd8b0
 namespace ns_bnet_Callback_dtor_Vector {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -7843,13 +7809,6 @@ Callback::~Callback() {
 
 // @f4 0x1425bd900
 namespace ns_bnet_Callback_dtor_AccountLinkingResult {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -7984,13 +7943,6 @@ LegalCallbackBind::~CallbackBind() {
 
 // @f4 0x1425bda30
 namespace ns_bnet_CallbackBind_dtor_Vector {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -9282,13 +9234,6 @@ extern "C" {
     void MemoryManager_Deallocate(void* mgr, void* p, int zero);
 }
 
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback() {
@@ -9321,13 +9266,6 @@ extern "C" {
     void MemoryManager_Deallocate(void* mgr, void* p, int zero);
 }
 
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback() {
@@ -9501,13 +9439,6 @@ extern "C" {
     void MemoryManager_Deallocate(void* mgr, void* p, int zero);
 }
 
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback() {
@@ -9540,13 +9471,6 @@ extern "C" {
     void MemoryManager_Deallocate(void* mgr, void* p, int zero);
 }
 
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback() {
@@ -9579,13 +9503,6 @@ extern "C" {
     void MemoryManager_Deallocate(void* mgr, void* p, int zero);
 }
 
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback() {
@@ -10750,25 +10667,6 @@ extern "C" {
     bool bnet_impl_OnAssertFail(const char* cond, const char* file, const char* func, int line);
 }
 
-struct CallbackMove {
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    CallbackMove() : m_ctx(0), m_fn(0) {}
-    void Take(void*& ctx, void (*&fn)(void*)) {
-        void (*tmp_fn)(void*) = fn;
-        fn = 0;
-        m_fn = tmp_fn;
-        void* tmp_ctx = ctx;
-        ctx = 0;
-        m_ctx = tmp_ctx;
-    }
-    ~CallbackMove() {
-        if (m_fn) {
-            m_fn(0);
-        }
-    }
-};
 
 struct CallbackBind {
     void* vftable;
@@ -12101,15 +11999,6 @@ Result Object::bnet_Callback_bool_bnet_HttpResponseInfo_MakePtr(void* a_arg1, vo
 namespace ns_bnet_CallbackBind_MakePtr_bnet_std_BSBNetAccountManager {
 class LocalCallbackBind;
 
-// bnet::UniquePtr of the callback interface, named after its destructor.
-class bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor
-{
-public:
-    ~bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor();
-
-    void* m_ptr;
-    void (*m_deleter)(void*);
-};
 
 // bnet::UniquePtr of the concrete callback.
 class CallbackBind_Ptr

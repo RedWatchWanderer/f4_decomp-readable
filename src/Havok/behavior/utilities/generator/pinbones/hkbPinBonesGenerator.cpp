@@ -95,35 +95,7 @@ hkbPinBonesGenerator::hkbPinBonesGenerator()
 
 // @f4 0x141f51de0
 namespace ns_hkbPinBonesGenerator_dtor {
-// src: PC_PDB_2019 0x141f51de0 hkbPinBonesGenerator::~hkbPinBonesGenerator
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void v1();
-    virtual void v2();
-    virtual void deleteThis();
-    long m_refDword;
-    void removeReference() {
-        if ((short)(m_refDword >> 16)) {
-            long cur, nxt;
-            do {
-                cur = m_refDword;
-                nxt = cur ^ (((cur - 1) ^ cur) & 0xffff);
-            } while (_InterlockedCompareExchange(&m_refDword, nxt, cur) != cur);
-            if ((short)nxt == 0)
-                deleteThis();
-        }
-    }
-};
 
-template <class T> class hkRefPtr {
-public:
-    T* m_pntr;
-    ~hkRefPtr() {
-        if (m_pntr) m_pntr->removeReference();
-        m_pntr = 0;
-    }
-};
 
 class hkbGenerator : public hkReferencedObject {
 public:
@@ -392,11 +364,6 @@ void hkbPinBonesGenerator_computePartitionInfo(int64_t argument1,int64_t *argume
 
 // @f4 0x141f52a80
 namespace ns_hkbPinBonesGenerator_ctor_hkFinishLoadedObjectFlag {
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_finishing;
-};
 
 class hkbNode_ctor_hkFinishLoadedObjectFlag_
 {

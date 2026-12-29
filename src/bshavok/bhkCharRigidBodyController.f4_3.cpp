@@ -7,6 +7,7 @@
 #include "havok_base.h"
 #include "NiPoint3.h"
 #include "BSTEventSource.h"
+#include "NiPointer.h"
 extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison_bhkCharRigidBodyController[16 * 4];
 
 // @f4 0x141dca1a0
@@ -69,7 +70,6 @@ public:
 
 class hknpSolverData;
 class bhkNPCollisionObject;
-template <class T> class NiPointer;
 
 // src: reasoned (64-byte contact record)
 class hknpCharacterRigidBody

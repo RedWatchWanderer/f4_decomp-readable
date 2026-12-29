@@ -1,6 +1,8 @@
 // Functions of game/ai/Actor_Magic in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "shared/ProcessLists.h"
+#include "AIProcess.h"
 
 // @f4 0x140e140f0
 namespace ns_Actor_WouldSpellKill {
@@ -159,8 +161,6 @@ bool Actor::WouldSpellKill(Actor *apCaster, MagicItem *apSpell, bool abDualCast,
 
 // @f4 0x140e147e0
 namespace ns_Actor_UpdateMagic {
-class ProcessLists;
-class AIProcess;
 class Actor;
 
 extern __declspec(thread) unsigned etMemContextS;

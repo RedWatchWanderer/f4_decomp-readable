@@ -3,6 +3,7 @@
 #include <new>
 #include <stdint.h>
 #include <intrin.h>
+#include "shared/hkTypeInfo.h"
 
 // @f4 0x141dea140
 namespace ns_finishLoadedObjecthkcdStaticAabbTree {
@@ -79,16 +80,6 @@ namespace ns_init_hkcdStaticAabbTreeTypeInfo {
 typedef void (*hkFinishLoadedObjectFunction)(void* object, int finishing);
 typedef void (*hkCleanupLoadedObjectFunction)(void* object);
 
-// Havok serialization type info.
-struct hkTypeInfo
-{
-    const char* typeName;
-    const char* scopedName;                           // 0x08
-    hkFinishLoadedObjectFunction finishLoadedObject;  // 0x10
-    hkCleanupLoadedObjectFunction cleanupLoadedObject; // 0x18
-    const void* vtable;                               // 0x20
-    size_t size;                                      // 0x28
-};
 
 extern hkTypeInfo hkcdStaticAabbTreeTypeInfo;
 

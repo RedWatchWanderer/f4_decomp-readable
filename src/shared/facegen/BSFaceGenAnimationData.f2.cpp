@@ -4,10 +4,10 @@
 #include "BSFixedString.h"
 #include <math.h>
 #include <string.h>
+#include "SEX.h"
 
 // @f4 0x140667e50
 namespace ns_BSFaceGenAnimationData_UpdateMorphsFromLip {
-enum SEX { Male, Female };
 class LipSynchAnim {
 public:
   bool IsOldVersion() const throw();

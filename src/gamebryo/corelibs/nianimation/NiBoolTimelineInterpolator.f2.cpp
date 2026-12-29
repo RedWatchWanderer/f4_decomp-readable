@@ -1,11 +1,12 @@
 // Functions of gamebryo/corelibs/nianimation/NiBoolTimelineInterpolator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiObjectNET.h"
+#include "NiPointer.h"
 
 // @f4 0x141c34a60
 namespace ns_NiBoolTimelineInterpolator_Update_bool {
 // src: PC_PDB_2019 0x141c34a60 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
-class NiObjectNET;
 
 // src: PDB 1.10.155 (members and the key types with their literal values)
 class NiAnimationKey
@@ -63,17 +64,6 @@ private:
     NiBoolKey* m_pkKeys;
     NiAnimationKey::KeyType m_eType;
     unsigned char m_ucKeySize;
-};
-// src: PDB 1.10.155 (member)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-private:
-    T* m_pObject;
 };
 
 // src: PDB 1.10.155 (members, the virtual destructor, TimeHasChanged)

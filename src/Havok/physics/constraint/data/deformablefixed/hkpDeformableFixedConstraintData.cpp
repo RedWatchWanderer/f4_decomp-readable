@@ -256,16 +256,6 @@ int Obj::hkpDeformableFixedConstraintData_getType()
 
 // @f4 0x14192c030
 namespace ns_hkpDeformableFixedConstraintData_isValid {
-class hkBool
-{
-public:
-    hkBool() : m_bool(0) {}
-    hkBool(char b) : m_bool(b) {}
-    hkBool(const hkBool& other) : m_bool(other.m_bool) {}
-    hkBool& operator=(const hkBool& other) { m_bool = other.m_bool; return *this; }
-
-    char m_bool;
-};
 
 class hkpDeformableFixedConstraintData
 {

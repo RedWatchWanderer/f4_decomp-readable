@@ -125,7 +125,6 @@ BSXAudio2DataSrc::BSXAudio2DataSrc() : RiffData(&XA2Format), pDPDSArray(0), eAsy
 
 // @f4 0x141af5bd0
 namespace ns_BSXAudio2DataSrc_dtor {
-class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char*, unsigned int*);

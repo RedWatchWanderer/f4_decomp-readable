@@ -5,6 +5,9 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "shared/ManagedObject.h"
+#include "BSReadWriteLock.h"
+#include "BSHandleRefObject.h"
+#include "shared/HandleEntry.h"
 
 // @f4 0x1401d4bf0
 namespace ns_HandleManager_KillSDM {
@@ -19,17 +22,7 @@ void HandleManager_KillSDM(void)
 
 // @f4 0x1401d4c00
 namespace ns_HandleManager_WarnForUndestroyedHandles {
-struct BSReadWriteLock {
-    void LockForRead();
-    void UnlockRead();
-};
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-
-    long refCount;
-};
 
 class TESForm {
 public:
@@ -297,13 +290,7 @@ void BSPointerHandleManager_BSUntypedPointerHandle_21_5_KillSDM()
 
 // @f4 0x1429b2390
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries {
-class BSHandleRefObject;
 
-struct HandleEntry
-{
-    BSHandleRefObject* object;
-    uint64_t unk08;
-};
 
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 

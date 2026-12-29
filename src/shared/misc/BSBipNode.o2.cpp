@@ -3,6 +3,7 @@
 #include "NiBound.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "NiTransform.h"
 
 // @f4 0x1401c9c60
 namespace ns_BSTransCon_RemoveControlledItems {
@@ -83,12 +84,6 @@ struct NiObject
     uint32_t referenceCount;
 };
 
-struct NiTransform
-{
-    float rotation[3][4];
-    float translation[3];
-    float scale;
-};
 
 
 struct NiAVObject : NiObject

@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "Actor.h"
+#include "shared/CombatRange.h"
 
 // @f4 0x14100b7f0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -63,7 +65,6 @@ class BSPointerHandle : public Handle
 {
 };
 
-class Actor;
 
 // src: reasoned layout (BSNavmeshTriHandle: the navmesh info and a triangle index; only offsets and widths are known)
 struct BSNavmeshTriHandle
@@ -115,13 +116,6 @@ public:
     float fLOSOffsetArray[2];
 };
 
-// src: PC_PDB_2019 (CombatRange)
-class CombatRange
-{
-public:
-    float fMin;
-    float fMax;
-};
 
 // src: PC_PDB_2019 (CombatCoverSearchData, 120 bytes; the members used here)
 class CombatCoverSearchData

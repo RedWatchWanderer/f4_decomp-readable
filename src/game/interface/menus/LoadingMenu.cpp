@@ -22,6 +22,10 @@
 #include "shared/SortedRange.h"
 #include "shared/Sorter.h"
 #include "BSFixedString.h"
+#include "shared/NiColor.h"
+#include "shared/ImageSpaceEffectParam.h"
+#include "shared/QueuedFile.h"
+#include "NiPointer.h"
 
 // @f4 0x1412965f0
 namespace ns_LoadingMenu_lambda_3917b636_operator_call {
@@ -629,15 +633,6 @@ struct NiPoint4 {
     return *this;
   }
 };
-struct NiColor {
-  float r, g, b;
-  NiColor &operator=(const NiColor &c) {
-    r = c.r;
-    g = c.g;
-    b = c.b;
-    return *this;
-  }
-};
 namespace BSGraphics {
 struct FogStateType {
   NiPoint4 rangeData;
@@ -715,7 +710,6 @@ public:
   void DrawWorld_And_UI(bool);
 };
 class ImageSpaceManager;
-class ImageSpaceEffectParam;
 struct LightRoot {
   struct Methods {
     void *nodeMethods[45];
@@ -1024,7 +1018,6 @@ void LoadingMenu_ReleaseSounds(Object* apThis)
 
 // @f4 0x1412984b0
 namespace ns_LoadingMenu_SetForegroundModel {
-class QueuedFile;
 class BGSModelMaterialSwap;
 struct NodeWrapper;
 
@@ -1068,7 +1061,6 @@ namespace BSModelDB {
 
 class NiNode;
 
-template <class T> class NiPointer {};
 
 namespace BSResource {
     template <class Traits> class EntryDB;
@@ -1153,12 +1145,6 @@ namespace ns_LoadingMenu_lambda_bb8dd456_operator_call {
 extern const float real_3727c5ac;
 extern float fLoadingModel_MinScreenThresholdX_uValue_str;
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 
 struct Source
 {

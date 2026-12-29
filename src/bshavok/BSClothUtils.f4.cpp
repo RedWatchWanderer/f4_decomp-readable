@@ -13,6 +13,11 @@
 #include <string.h>
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "shared/hkBitFieldStorage.h"
+#include "shared/hkBitFieldBase.h"
 
 // @f4 0x141dab060
 namespace ns_BSClothUtils_ScaleSkinBones {
@@ -757,26 +762,9 @@ inline MemoryManager& MemoryManager::Instance()
     return MemoryManager_Instance_cbuffer;
 }
 
-// src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    long refCount;
-};
 
-// src: RTTI
-class NiObject : public NiRefObject {
-};
 
-// src: RTTI
-class NiObjectNET : public NiObject {
-};
-
-// src: RTTI
-class NiAVObject : public NiObjectNET {
-};
 
 // src: RTTI
 class BSGeometry : public NiAVObject {
@@ -786,35 +774,8 @@ class BSGeometry : public NiAVObject {
 class BSTriShape : public BSGeometry {
 };
 
-// A counted reference to an object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        T* held = object;
-        if (held) {
-            uint32_t newRefCount = _InterlockedDecrement(&held->refCount);
-            if (newRefCount == 0) {
-                held->DeleteThis();
-            }
-        }
-    }
 
-    T* object;
-};
 
-// src: RTTI
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject();
-};
-
-// src: RTTI
-class hkReferencedObject : public hkBaseObject {
-public:
-    uint32_t memSizeAndRefCount;
-};
 
 // src: RTTI
 class hclBuffer : public hkReferencedObject {
@@ -907,43 +868,10 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
 
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
-template <typename T, typename Allocator>
-class hkArray {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    ~hkArray() { releaseMemory(); }
-    void releaseMemory() {
-        m_size = 0;
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T));
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject {
-public:
-    virtual ~hkReferencedObject() {}
-    uint16_t m_memSizeAndFlags;   // 08
-    int16_t m_referenceCount;     // 0a
-};
 
-class hkMatrix4f {
-public:
-    __m128 m_col0, m_col1, m_col2, m_col3;
-};
 
 class __declspec(novtable) hclTransformSet : public hkReferencedObject {
 public:
@@ -963,14 +891,6 @@ namespace ns_hkArray_operator_assign_hclTransformSetUsage {
 extern "C" unsigned char hkContainerHeapAllocator_s_alloc[];
 #define s_alloc hkContainerHeapAllocator_s_alloc
 
-template <typename T>
-struct hkBitFieldStorage
-{
-	hkBitFieldStorage& operator=(hkBitFieldStorage const&);
-	unsigned __int64 m_a;
-	unsigned __int64 m_b;
-	unsigned __int64 m_c;
-};
 
 namespace hclTransformSetUsage
 {
@@ -995,12 +915,6 @@ hkArray<hclTransformSetUsage::TransformTracker,hkContainerHeapAllocator>& hkArra
 
 // @f4 0x141db2740
 namespace ns_hclTransformSetUsage_operator_assign {
-template <typename Storage>
-struct hkBitFieldStorage {
-    Storage m_words;
-    int m_numBits;
-    hkBitFieldStorage& operator=(const hkBitFieldStorage& other);
-};
 
 struct hclTransformSetUsage {
     struct TransformTracker {
@@ -1027,24 +941,7 @@ hclTransformSetUsage& hclTransformSetUsage::operator=(const hclTransformSetUsage
 
 // @f4 0x141db3740
 namespace ns_hkArrayBase_hclTransformSetUsage_TransformTracker_copyFromArray {
-// hkBitFieldStorage is not part of the shared headers; its copy assignment is
-// compiled into the game, so only its declaration is needed here.
-// src: PDB 1.10.155
-template <typename T>
-struct hkBitFieldStorage
-{
-	hkBitFieldStorage& operator=(const hkBitFieldStorage& other);
 
-	hkArray<unsigned int, hkContainerHeapAllocator> m_words;
-	int m_numBits;
-};
-
-// src: PDB 1.10.155
-template <typename Storage>
-struct hkBitFieldBase
-{
-	Storage m_storage;
-};
 
 // src: PDB 1.10.155
 struct hkBitField : public hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator> > >

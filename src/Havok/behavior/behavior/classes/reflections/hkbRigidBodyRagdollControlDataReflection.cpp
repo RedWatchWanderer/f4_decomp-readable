@@ -69,8 +69,6 @@ void* Obj::hkbKeyFrameControlData_ctor()
 
 // @f4 0x141de96f0
 namespace ns_hkbRigidBodyRagdollControlData_ctor {
-// src: PC_PDB_2019 0x141de96f0
-class hkFinishLoadedObjectFlag { public: int m_finishing; };
 class hkbRigidBodyRagdollControlData {
 public:
     hkbRigidBodyRagdollControlData(class hkFinishLoadedObjectFlag);

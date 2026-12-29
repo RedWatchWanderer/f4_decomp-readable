@@ -7,6 +7,8 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "shared/CombatAimControllerBase.h"
+#include "BSScrapArray.h"
 
 // @f4 0x14115ef50
 namespace ns_CombatBehaviorContextMagic_ReadyCast {
@@ -359,7 +361,6 @@ template<class T, class Manager, class SaveBuffer, class LoadBuffer>
 class CombatObjectT : public CombatObjectBase {};
 class CombatObject : public CombatObjectT<CombatObject, class CombatObjectSaveLoadManager,
                                           class BGSSaveGameBuffer, class BGSLoadGameBuffer> {};
-class CombatAimControllerBase : public CombatObject {};
 class CombatAimController : public CombatAimControllerBase
 {
 public:
@@ -435,12 +436,6 @@ class BGSActionData : public ActionInput, public ActionOutput
 };
 class TESActionData : public BGSActionData {};
 
-class BSScrapArrayAllocator
-{
-    class ScrapHeap* pScrapHeap;  // name inferred
-    void* data;                   // name inferred
-    unsigned capacity;            // name inferred
-};
 template<class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
 namespace AnimationSystemUtils { struct UtilsClipData; }
 

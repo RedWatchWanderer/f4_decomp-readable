@@ -9,6 +9,9 @@
 #include "Setting.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "NiTransform.h"
+#include "BSHandleRefObject.h"
+#include "NiPointer.h"
 
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& arCRC, unsigned int auiValue, unsigned int auiStart);
@@ -30,11 +33,6 @@ class NiCollisionObject;
 class QueuedPromoteLargeReferencesTask;
 
 
-struct NiTransform {
-    NiMatrix3 rotate;
-    NiPoint3 translate;
-    float scale;
-};
 
 
 template <class T, class Owner>
@@ -135,17 +133,6 @@ public:
     float fPreviousMaxA;
 };
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void IncRefCount() {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-    void DecRefCount() {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 struct LOADED_REF_DATA {
     void* HandleList;
@@ -252,24 +239,6 @@ public:
     LOADED_REF_DATA* pLoadedData;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject) : m_pObject(apObject) {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-    ~NiPointer() {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class TESWorldSpace {
 public:

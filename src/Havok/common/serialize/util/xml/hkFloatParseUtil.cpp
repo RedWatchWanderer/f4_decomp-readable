@@ -101,14 +101,6 @@ void hkFloatParseUtil_calcFloatText(float a, hkStringBuf& buf)
 
 // @f4 0x141943500
 namespace ns_hkFloatParseUtil_calcFloatText_double {
-// Havok's growable string (layout from the pack: an in-place array of 128 chars).
-class hkStringBuf {
-public:
-    hkStringBuf& operator=(const char* s);
-    void printf(const char* fmt, ...);
-
-    char m_string[144];   // hkInplaceArray<char,128,hkContainerTempAllocator>
-};
 
 // src: PC_PDB_2019
 class hkFloatParseUtil {
@@ -136,17 +128,6 @@ void hkFloatParseUtil::calcFloatText(double a, hkStringBuf& buf)
 
 // @f4 0x141943560
 namespace ns_hkFloatParseUtil_calcFloatTextWithPoint_float {
-class hkStringBuf
-{
-public:
-    hkStringBuf& operator=(const char* s);
-    hkStringBuf& operator+=(const char* s);
-    int indexOf(char c, int startIndex, int endIndex) const;
-    void printf(const char* fmt, ...);
-
-    char* m_data;
-    char pad08[0x88];
-};
 
 class hkFloatParseUtil
 {
@@ -177,16 +158,6 @@ void hkFloatParseUtil::calcFloatTextWithPoint(float a, hkStringBuf& buf)
 
 // @f4 0x1419435f0
 namespace ns_hkFloatParseUtil_calcFloatTextWithPoint_double {
-class hkStringBuf
-{
-public:
-    hkStringBuf& operator=(const char* s);
-    hkStringBuf& operator+=(const char* s);
-    int indexOf(char c, int start, int end) const;
-    void printf(const char* fmt, ...);
-
-    char m_string[144];
-};
 
 class hkFloatParseUtil
 {

@@ -25,6 +25,15 @@
 #include "shared/DisableHeavyItemsFunc.h"
 #include "shared/InvInterfaceStateChangeEvent.h"
 #include "shared/UsesBSGFXFunctionHandler.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "BSTEventSource.h"
+#include "BSHandleRefObject.h"
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
+#include "shared/InputEvent.h"
+#include "shared/BSInputEventUser.h"
+#include "TESObjectREFR.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
 
 // @f4 0x140b09790
 namespace ns_DisableHeavyItemsFunc_FindEncumbrance {
@@ -45,36 +54,8 @@ public:
     Handle kHandle;
 };
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-class HandleManager;
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer)
 template <class T, class Manager>
@@ -551,7 +532,6 @@ enum UI_MESSAGE_TYPE {
     UIMT_COUNT
 };
 
-class InputEvent;
 
 class SWFToCodeFunctionHandler {
 public:
@@ -564,13 +544,6 @@ public:
     uint32_t uiRefCount;
 };
 
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser();
-    virtual bool ShouldHandleEvent(const InputEvent* apEvent);
-
-    bool bInputEventHandlingEnabled;
-};
 
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 public:
@@ -788,12 +761,6 @@ enum BSEventNotifyControl {
 template <class TSourceEvent>
 class BSTEventSource;
 
-template <class TSinkEvent>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(const TSinkEvent& aEvent, BSTEventSource<TSinkEvent>* apSource) = 0;
-};
 
 template <class TSourceEvent>
 class BSTEventSource {
@@ -1099,8 +1066,6 @@ ContainerMenuBase::~ContainerMenuBase()
 
 // @f4 0x140b0a3a0
 namespace ns_ContainerMenuBase_Call {
-class BSFixedString;
-class TESObjectREFR;
 
 namespace Scaleform {
 namespace GFx {
@@ -1531,12 +1496,6 @@ enum BSEventNotifyControl {
     BSEventNotifyControl_Continue = 0,   // src: reasoned
 };
 
-// A source of one kind of event.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSource {
-public:
-    uint8_t pad00[0x58];
-};
 // A receiver of one kind of event.  src: PC_PDB_2019 (class name)
 template <class Event>
 class BSTEventSink {
@@ -2002,8 +1961,6 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 };
 
-class TESForm;
-class TESObjectREFR;
 class TBO_InstanceData;
 // The player's handle.  src: reasoned
 extern BSPointerHandle<TESObjectREFR> hPlayer_2;
@@ -2374,23 +2331,6 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 };
 
-// A reference-counted object; the low 10 bits of the count are references from handles.  src: PC_PDB_2019 (class
-// name)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long refCount;
-};
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 // A placed object.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4: BSHandleRefObject at
 // +20)
@@ -2440,7 +2380,6 @@ public:
     T* ptr;
 };
 
-class HandleManager;
 // Finds objects by handle.  src: PC_PDB_2019 (class name)
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -2982,12 +2921,6 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// A receiver of one kind of event.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 struct ApplyColorUpdateEvent;
 
 // A movie object the game holds.  src: PC_PDB_2019 (class name, bases and size)
@@ -3222,7 +3155,6 @@ namespace ns_ContainerMenuBase_lambda_3dafc956_operator_call {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class TESObjectREFR;
 class TESBoundObject;
 
 template <int A, int B>
@@ -3472,7 +3404,6 @@ namespace ns_ContainerMenuBase_lambda_dfe16f1f_operator_call {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class TESObjectREFR;
 class TESBoundObject;
 
 template <int A, int B>
@@ -3772,23 +3703,7 @@ public:
     T* pPtr;
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*> pSinksA;
-    BSTArray<BSTEventSink<Event>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 
 class NiRefObject
 {
@@ -3799,17 +3714,6 @@ public:
     long m_uiRefCount;   // +0x08
 };
 
-// The low 10 bits of the count are references, the rest are handle data.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 template <class T>
 class NiPointer
@@ -3903,7 +3807,6 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle
 {
 };
-class HandleManager;
 struct HandleEntry
 {
     uint32_t uiBits;             // +0x00 age bits and the in-use bit, as in a handle
@@ -3952,12 +3855,6 @@ public:
 };
 
 
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
 class BGSInventoryList : public BSTEventSource<BGSInventoryListEvent::Event>
 {
@@ -4079,23 +3976,7 @@ public:
     T* pPtr;
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*> pSinksA;
-    BSTArray<BSTEventSink<Event>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 
 class NiRefObject
 {
@@ -4106,17 +3987,6 @@ public:
     long m_uiRefCount;   // +0x08
 };
 
-// The low 10 bits of the count are references, the rest are handle data.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 template <class T>
 class NiPointer
@@ -4210,7 +4080,6 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle
 {
 };
-class HandleManager;
 struct HandleEntry
 {
     uint32_t uiBits;             // +0x00 age bits and the in-use bit, as in a handle
@@ -4259,12 +4128,6 @@ public:
 };
 
 
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
 class BGSInventoryList : public BSTEventSource<BGSInventoryListEvent::Event>
 {
@@ -5130,28 +4993,6 @@ public:
     unsigned char unknown020[0x48];
 };
 
-template <class T>
-class BSTArrayConstIterator
-{
-    template <class TElement, class TArrayAllocator>
-    friend class BSTArray;
-
-public:
-    ~BSTArrayConstIterator() {}
-
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-protected:
-    BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
-
-    const T* pCurrent;
-};
 
 template <class T, class TAllocator>
 class BSTArray : protected TAllocator, public BSTArrayBase
@@ -5161,18 +5002,7 @@ public:
     BSTArrayConstIterator<T> end() const { return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(QBuffer()) + size); }
 };
 
-template <class TEvent>
-class BSTEventSource
-{
-private:
-    BSSpinLock mLock;  // 00
-    BSTArray<BSTEventSink<TEvent>*, BSTArrayHeapAllocator> pSinksA;  // 08
-    BSTArray<BSTEventSink<TEvent>*, BSTArrayHeapAllocator> pPendingRegistersA;  // 20
-    BSTArray<BSTEventSink<TEvent>*, BSTArrayHeapAllocator> pPendingUnregistersA;  // 38
-    unsigned char cNotifying;  // 50
-};
 
-struct InvInterfaceStateChangeEvent;
 struct InventoryUserUIInterfaceEntry;
 
 struct BSPointerHandleStandIn

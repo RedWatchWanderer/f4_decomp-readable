@@ -1,13 +1,9 @@
 #include "f4_common.h"
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
 
-struct hknpBodyId
-{
-	hkUint32 m_serialAndIndex;
-};
 
-struct hknpManifoldCollisionCache;
 class hknpSolverVelocity;
 class hknpCsUint8Reader;
 

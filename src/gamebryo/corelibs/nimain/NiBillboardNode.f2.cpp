@@ -3,6 +3,8 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include <cmath>
+#include "NiPointer.h"
+#include "shared/NiTFlags.h"
 
 // @f4 0x141bb7ba0
 namespace ns_NiBillboardNode_UpdateWorldBound {
@@ -58,7 +60,6 @@ public:
     NiBound worldBound;
     unsigned char remaining[0x60];
 };
-template<class T> class NiPointer { T* ptr; };
 template<class T> class NiTObjectArray
 {
 public:
@@ -72,7 +73,6 @@ protected:
     NiTObjectArray<NiPointer<NiAVObject> > children;
     unsigned char tail[8];
 };
-template<class T, class Owner> class NiTFlags { T bits; };
 class NiBillboardNode : public NiNode
 {
 public:

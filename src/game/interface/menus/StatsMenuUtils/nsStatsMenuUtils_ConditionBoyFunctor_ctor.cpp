@@ -5,6 +5,7 @@
 #include "BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount.h"
 #include "Setting.h"
 #include "TESForm.h"
+#include "BSTSingletonImplicit.h"
 
 // src: PC_PDB_2019 0x140bc4880
 
@@ -15,11 +16,6 @@ class SpellItem;
 extern SettingT<GameSettingCollection> fLethalRads;
 extern const float real_38d1b717;
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class ActorValue {
 public:

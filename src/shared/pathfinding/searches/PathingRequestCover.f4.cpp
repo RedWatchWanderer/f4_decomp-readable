@@ -3,6 +3,8 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "NiPointer.h"
+#include "shared/BSPathingStreamRead.h"
 
 // @f4 0x140791610
 namespace ns_PathingCoverLocation_GetDynamicCoverObstacleTimeStamp {
@@ -42,20 +44,6 @@ public:
     T* pPtr;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 names (BSNavmeshObstacleData, BSNavmesh::GetObstacleForTriangle); time stamp offset from the game code
 class BSNavmeshObstacleData : public NiRefObject
@@ -171,7 +159,6 @@ public:
     T* pPtr;
 };
 
-class BSPathingStreamRead;
 
 class BSPathingLocation {
 public:

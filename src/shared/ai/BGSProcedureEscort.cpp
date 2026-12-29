@@ -20,6 +20,14 @@
 #include "shared/PolymorphicObject.h"
 #include "shared/RefObject.h"
 #include "BSFixedString.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/BGSPackageDataList.h"
+#include "TESForm.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/IProcedureTreeExecState.h"
+#include "Actor.h"
+#include "shared/IBSTCreator.h"
 
 // @f4 0x1406cd2f0
 namespace ns_BGSProcedureEscort_lambda_3763db3e_ctor {
@@ -98,47 +106,7 @@ struct Record {
     volatile uint32_t flags;
 };
 
-// Receiver at 0x100 inside the dispatcher.
-struct DispatchSink {
-    uint32_t unk00;
-};
 
-// Global dispatcher; only the sink at 0x100 is used here.
-struct Dispatcher {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
-    uint64_t unkC8;
-    uint64_t unkD0;
-    uint64_t unkD8;
-    uint64_t unkE0;
-    uint64_t unkE8;
-    uint64_t unkF0;
-    uint64_t unkF8;
-    DispatchSink sink;
-};
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -450,7 +418,6 @@ unsigned char* GetDataAfterPrefix(const void*, const Record* record)
 // @f4 0x1406cd690
 namespace ns_BGSProcedureEscort_InitSDM {
 class BGSProcedureEscort; // src: RTTI
-class IProcedure;         // src: RTTI
 
 class BSFixedString // src: RTTI
 {
@@ -572,17 +539,6 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectHandle;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis() throw();
-  volatile long refCount;
-  void DecRefCount() throw() {
-    unsigned count = _InterlockedDecrement(&refCount);
-    if (!(count & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESObjectREFR {
 public:
   struct Methods {
@@ -713,7 +669,6 @@ struct BGSProcedureEscortExecState {
   const WorldLocation *pDestination;
   EscortedActorArray EscortedActorsA;
 };
-class BGSPackageDataList;
 struct PackageContext {
   Actor *actor;
   TESPackage *package;
@@ -1104,13 +1059,6 @@ void BGSProcedureEscortExecState::ClearTarget()
 
 // @f4 0x1406d0320
 namespace ns_BGSProcedureEscortExecState_SaveGame {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject
@@ -1199,14 +1147,6 @@ public:
 
 class CustomActorPackageData;
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    volatile long m_refCount;   // 08
-};
 
 // src: RTTI (PathingRequest)
 class PathingRequest : public BSPathingRequest
@@ -1312,18 +1252,6 @@ struct AITimeStamp
     float m_time;
 };
 
-// src: PC_PDB_2019 (IProcedureTreeExecState)
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, CustomActorPackageData* apCustomData);   // slot 6
-};
 
 // src: PC_PDB_2019 (BGSProcedureEscortExecState)
 class BGSProcedureEscortExecState : public IProcedureTreeExecState
@@ -1422,7 +1350,6 @@ public:
     Handle m_handle;
 };
 
-class Actor;
 
 // src: symbol map (BSTArray<T, BSTArrayHeapAllocator>::SetSize)
 template <class T, class Allocator>
@@ -1466,14 +1393,6 @@ class IPackageDataAIWorldLocationHandle : public IPackageDataAIWorldLocationHand
 {
 };
 
-// src: PC_PDB_2019 (BGSPackageDataList)
-class BGSPackageDataList
-{
-public:
-    IPackageData* GetByUID(uint8_t uid) const;
-
-    uint8_t pad00[0x18];
-};
 
 // src: PC_PDB_2019 (CustomActorPackageData)
 class CustomActorPackageData
@@ -1517,13 +1436,6 @@ public:
     virtual void LoadGame(BGSLoadFormBuffer* buffer);
 };
 
-// src: symbol map (IBSTCreator<IAIWorldLocation>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const;          // slot 1
-};
 
 // src: symbol map (BSTFactoryManager<BSFixedString, IBSTCreator<T>, 16, BSTSingletonImplicit>)
 template <class Key, class Creator, int N, template <class> class Singleton>
@@ -1584,14 +1496,6 @@ public:
 
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IAIWorldLocation>, 16, BSTSingletonImplicit> AIWorldLocationFactory;
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    volatile long m_refCount;   // 08
-};
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
@@ -1657,19 +1561,6 @@ struct AITimeStamp
     float m_time;
 };
 
-// src: PC_PDB_2019 (IProcedureTreeExecState)
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, CustomActorPackageData* apCustomData);   // slot 7
-};
 
 // src: PC_PDB_2019 (BGSDeferredPathHelper)
 struct BGSDeferredPathHelper
@@ -2136,10 +2027,8 @@ bool ContainsDwordKeyAt0Stride4(const BSTArrayHeapAllocator* entries, const uint
 // @f4 0x1406d1120
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureEscort {
 class BGSProcedureEscort;
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class IProcedure;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
 template <class T>
@@ -2288,11 +2177,6 @@ template BGSProcedureTyped<BGSProcedureBase, kProcedureEscortParamTypes>::BGSPro
 namespace ns_BGSProcedureEscort_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedureEscort)
 
-struct BGSProcedureParamInfo
-{
-    const char* name;
-    uint32_t type;
-};
 
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -2515,7 +2399,6 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureEscortExecState(PolymorphicO
 
 // @f4 0x1406d15a0
 namespace ns_BSTDerivedCreator_BGSProcedureEscort_IProcedure_scalar_deleting_dtor {
-class IProcedure;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -2713,12 +2596,6 @@ const char* BGSProcedureTyped_QExpectedParamName_kProcedureEscortParamTypes(cons
 
 // @f4 0x1406d1870
 namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureEscortParamTypes {
-struct BGSProcedureParamInfo
-{
-    const char* name;    // 0x00
-    uint64_t unk08;
-    uint64_t unk10;
-};
 
 extern const BGSProcedureParamInfo kProcedureEscortParamTypes_0_pTypeCheck[];
 

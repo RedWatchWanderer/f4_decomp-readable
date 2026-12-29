@@ -21,6 +21,8 @@
 #include <new>
 #define NDEBUG   // the release build leaves out the library's argument checks
 #include <DirectXMath.h>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 using namespace DirectX;
 
@@ -95,7 +97,6 @@ namespace BSCRC32
     }
 }
 
-struct BSTScatterTableDefaultKVStorage {};
 
 template <class Key> struct BSTScatterTableDefaultHashPolicy
 {
@@ -125,7 +126,6 @@ template <class Key, class Value, class Storage> struct BSTScatterTableEntry : p
     BSTScatterTableEntry* pNext;   // 0x10
 };
 
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 template <class K, class V, class Storage, class HashPolicyT, class Allocator, unsigned int MinSize> struct BSTScatterTableTraits
 {

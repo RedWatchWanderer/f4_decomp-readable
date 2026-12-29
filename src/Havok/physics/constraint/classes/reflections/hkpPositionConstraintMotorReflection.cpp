@@ -9,6 +9,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "havok_base.h"
 
 // @f4 0x141ddf580
 namespace ns_hkpPositionConstraintMotor_staticClass {
@@ -275,21 +276,12 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 extern void* hkBaseObject_vftable;
 
-struct hkMemoryAllocator {
-    virtual void pad0() = 0;
-    virtual void pad1() = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
 struct hkMemoryRouter {
     uint8_t pad00[0x58];
     hkMemoryAllocator* m_heap;
 };
 
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
 
 class hkReferencedObject : public hkBaseObject {
 public:

@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 #include <new>
+#include "NiBound.h"
 
 // @f4 0x141c6b550
 namespace ns_NiPSysBoundUpdateModifier_CreateClone {
@@ -457,14 +458,6 @@ inline void FreeBlock(void* block)
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, block, false);
 }
 
-// One bound kept per particle-system target: a centre and a radius, 16 bytes.
-// src: reasoned name (the array the modifier allocates and this destructor frees)
-struct NiBound {
-    float x;
-    float y;
-    float z;
-    float radius;
-};
 
 // The bound-update modifier of a particle system.  src: RTTI (??_7NiPSysBoundUpdateModifier@@6B@)
 class NiPSysBoundUpdateModifier {

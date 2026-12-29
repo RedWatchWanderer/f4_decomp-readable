@@ -8,12 +8,15 @@
 #include <cstdint>
 #include <cstring>
 #include "BSSpinLock.h"
+#include "BSFixedString.h"
+#include "NiAVObject.h"
+#include "BSTEventSink.h"
+#include "shared/NiQuaternion.h"
 
 // @f4 0x14081ce00
 namespace ns_IAnimationGraphManagerHolder_GetAnimationGraphProjectName {
 typedef uint64_t vfunc_t(...);
 
-class BSFixedString;
 class IAnimationGraphManagerHolder;
 class IAnimationGraphManagerHolder {
 public:
@@ -339,7 +342,6 @@ template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
 };
 
-class NiAVObject;
 
 // src: PC_PDB_2019 (BSAnimationGraphManager, BSIntrusiveRefCounted at +08)
 class BSAnimationGraphManager {
@@ -467,15 +469,8 @@ bool Owner::IAnimationGraphManagerHolder_SetAndReinitializeGraphManager(Target* 
 
 // @f4 0x14081dfc0
 namespace ns_IAnimationGraphManagerHolder_NotifyAnimationGraphImpl {
-class BSFixedString;
 struct BSAnimationGraphEvent;
 
-template<class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 struct BSIntrusiveRefCounted
 {
@@ -1347,11 +1342,6 @@ public:
     const char* pData;
 };
 
-class NiQuaternion
-{
-public:
-    float w, x, y, z;
-};
 
 namespace AnimationSystemUtils {
 template <class T> struct SetGraphVariableFunctor

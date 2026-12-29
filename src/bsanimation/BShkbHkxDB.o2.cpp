@@ -15,6 +15,7 @@
 #include "shared/FactoryCreator.h"
 #include "shared/HkReferencedObject.h"
 #include "shared/SlotBlock.h"
+#include "shared/IBSTCreator.h"
 
 // @f4 0x1414ab050
 namespace ns_LoadedBehavior_scalar_deleting_dtor {
@@ -265,55 +266,12 @@ public:
     char m_bool;
 };
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
 template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 extern void hkLoader_dtor(hkReferencedObject* self);
 
@@ -417,7 +375,6 @@ public:
     }
 };
 
-class BSAnimationDBData;
 
 namespace BShkbHkxDB {
 struct DBTraits {};
@@ -868,40 +825,6 @@ public:
     }
 };
 
-// src: Havok (hkReferencedObject, reduced: 16-bit reference count in the low half of the word at +8, memory size
-// and flags in the high half; a size of 0 marks an object that is never freed)
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void deleteThisReferencedObject() const;   // slot 3
-
-    void removeReference() const
-    {
-        if (m_memSizeAndFlags != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_countAndSize;
-                newValue = ((oldValue - 1) ^ oldValue) & 0xffff ^ oldValue;
-            } while (_InterlockedCompareExchange(&m_countAndSize, newValue, oldValue) != oldValue);
-            if ((short)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union
-    {
-        mutable volatile long m_countAndSize;   // 08
-        struct
-        {
-            short m_referenceCount;             // 08
-            unsigned short m_memSizeAndFlags;   // 0a
-        };
-    };
-};
 
 // src: Havok (hkRefPtr<T>)
 template <class T>
@@ -928,7 +851,6 @@ template void BSTArray<LoadedBehavior, BSTSmallArrayHeapAllocator<8> >::Clear(bo
 
 // @f4 0x1414ab920
 namespace ns_BSTArray_Clear_BSAnimationDBData {
-class BSAnimationDBData;
 
 namespace BShkbHkxDB {
     struct DBTraits {};
@@ -1304,13 +1226,6 @@ public:
 };
 }
 
-template <class Base>
-class IBSTCreator
-{
-public:
-    virtual ~IBSTCreator();
-    virtual Base* Create() const = 0;
-};
 
 template <class T, class Base>
 class BSTDerivedCreator : public IBSTCreator<Base>

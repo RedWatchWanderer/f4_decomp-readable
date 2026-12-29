@@ -10,6 +10,7 @@
 #include <xmmintrin.h>
 #include "TESObjectREFR.h"
 #include "ActorValue.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x140201610
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
@@ -46,7 +47,6 @@ template <class T> struct hkRelArray {
     m_size = static_cast<hkUint16>(size);
   }
 };
-class hkcdVertex;
 class hknpConvexShape : public hknpShape {
 public:
   __declspec(align(16)) hkRelArray<hkcdVertex> m_vertices;
@@ -126,8 +126,6 @@ struct hknpClosestPointsQuery : hknpCollisionQuery {
   hknpClosestPointsQuery(const hknpShape *shape)
       : m_shape(shape), m_maxDistance(0), m_body(0) {}
 };
-struct hknpBodyId
-    : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {};
 struct hknpCollisionResult {
   struct BodyInfo {
     hknpBodyId m_bodyId;

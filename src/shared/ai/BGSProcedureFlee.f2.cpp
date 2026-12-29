@@ -16,6 +16,8 @@
 #include "MemoryManager.h"
 #include <float.h>
 #include <xmmintrin.h>
+#include "OBJ_REFR.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x1406d5660
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -41,11 +43,6 @@ public:
           0x3ff))
       DeleteThis();
   }
-};
-struct __declspec(align(16)) NiPoint3A : NiPoint3 {};
-struct __declspec(align(16)) OBJ_REFR {
-  NiPoint3A Angle, Location;
-  void *pObjectReference;
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -108,8 +105,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 

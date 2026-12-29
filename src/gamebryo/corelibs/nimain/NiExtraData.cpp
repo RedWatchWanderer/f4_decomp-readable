@@ -13,6 +13,10 @@
 #include "BSSpinLock.h"
 #include "shared/BSFixedString_dtor_.h"
 #include "shared/Member10_Object.h"
+#include "shared/NiBinaryStream.h"
+#include "BSReadWriteLock.h"
+#include "NiExtraData.h"
+#include "NiPointer.h"
 
 // @f4 0x141b963c0
 namespace ns_NiExtraData_CopyMembers {
@@ -111,7 +115,6 @@ class bhkLimitedHingeConstraint;
 class bhkNPCollisionObject;
 class NiCloningProcess;
 class NiStream;
-class NiBinaryStream;
 
 // Gamebryo's base object: its virtual slots 00-1F after CommonLibF4 NiObject.h and NiRefObject.h.
 class NiObject
@@ -580,15 +583,6 @@ namespace ns_NiExtraDataContainer_RemoveExtra {
 // src: reasoned name. Removes an item from a write-locked collection: under the lock at +0x18, finds the item
 // (NiExtraDataContainer_FindIndex) and removes it at that index (BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_RemoveFast); returns whether it was there.
 
-// src: symbol map (BSReadWriteLock::UnlockWrite is bound; LockWrite is 0x141b109b0)
-class BSReadWriteLock
-{
-public:
-    void UnlockWrite() throw();
-
-    volatile uint32_t threadID;
-    volatile uint32_t lockCount;
-};
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock) throw();   // BSReadWriteLock::LockWrite
 
@@ -796,25 +790,7 @@ extern "C" NiExtraData_141b970b0* NiExtraData_scalar_deleting_dtor(NiExtraData_1
 // @f4 0x141b97130
 namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add {
 
-// src: RTTI (class key)
-class NiExtraData : public NiRefObject {
-};
 
-// A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& other) : object(other.object)
-    {
-        T* pointer = other.object;
-        if (pointer) {
-            pointer->IncRefCount();
-        }
-        object = pointer;
-    }
-
-    T* object;
-};
 
 // BSTArray<NiPointer<NiExtraData>, BSTArrayHeapAllocator>
 struct NiExtraDataNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {

@@ -7,6 +7,7 @@
 #include "shared/EntryBase.h"
 #include "shared/IFormFactory.h"
 #include "shared/ManagedObject.h"
+#include "BSFixedString.h"
 
 // @f4 0x1402e5200
 namespace ns_BGSArtObject_lambda_3917b636_ctor {
@@ -198,9 +199,6 @@ struct ModelDB {
     volatile uint32_t queueIndex;
 };
 
-struct BSFixedString {
-    char unknown000[8];
-};
 
 struct ModelArgs {
     uint64_t unknown000;
@@ -1045,9 +1043,6 @@ struct ModelDB {
     volatile uint32_t queueIndex;
 };
 
-struct BSFixedString {
-    char unknown000[8];
-};
 
 extern ModelDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSFixedString_dtor(BSFixedString* str);

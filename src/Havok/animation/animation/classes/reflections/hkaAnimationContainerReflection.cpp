@@ -9,6 +9,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "shared/hkRefObj.h"
+#include "havok_base.h"
 
 // @f4 0x1418b8d20
 namespace ns_finishLoadedObjecthkaAnimationContainer {
@@ -59,59 +60,11 @@ namespace ns_hkArrayUtil_destruct_hkRefPtr_hkaAnimation {
 // Written after the Havok 2014.1.0 SDK headers (hkArrayUtil, hkRefPtr, hkReferencedObject, hkBaseObject), whose
 // HK_FORCE_INLINE is __forceinline on this compiler; private stand-ins of those classes until include/ has them.
 
-// src: Havok 2014.1.0 SDK, Common/Base/Object/hkBaseObject.h
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 // src: Havok 2014.1.0 SDK, Common/Base/Object/hkReferencedObject.h and .inl
 class hkClass;
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual const hkClass* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
 
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-
-    void removeReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            long* addr = reinterpret_cast<long*>(const_cast<uint32_t*>(&m_memSizeAndRefCount));
-            uint32_t oldVal, newVal;
-            do
-            {
-                oldVal = *addr;
-                newVal = (oldVal & 0xFFFF0000) | (((oldVal & 0xFFFF) - 1) & 0xFFFF);
-            } while (_InterlockedCompareExchange(addr, newVal, oldVal) != (long)oldVal);
-
-            if ((newVal & 0xFFFF) == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    uint32_t m_memSizeAndRefCount;
-};
-
-// src: Havok 2014.1.0 SDK, Common/Base/Types/hkRefPtr.h and .inl
-template <class TYPE>
-class hkRefPtr
-{
-public:
-    __forceinline ~hkRefPtr()
-    {
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = 0;
-    }
-
-    TYPE* m_pntr;
-};
 
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the class-type overload)
 struct hkArrayUtil
@@ -134,59 +87,11 @@ namespace ns_hkArrayUtil_destruct_hkRefPtr_hkaAnimationBinding {
 // Written after the Havok 2014.1.0 SDK headers (hkArrayUtil, hkRefPtr, hkReferencedObject, hkBaseObject), whose
 // HK_FORCE_INLINE is __forceinline on this compiler; private stand-ins of those classes until include/ has them.
 
-// src: Havok 2014.1.0 SDK, Common/Base/Object/hkBaseObject.h
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 // src: Havok 2014.1.0 SDK, Common/Base/Object/hkReferencedObject.h and .inl
 class hkClass;
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual const hkClass* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
 
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-
-    void removeReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            long* addr = reinterpret_cast<long*>(const_cast<uint32_t*>(&m_memSizeAndRefCount));
-            uint32_t oldVal, newVal;
-            do
-            {
-                oldVal = *addr;
-                newVal = (oldVal & 0xFFFF0000) | (((oldVal & 0xFFFF) - 1) & 0xFFFF);
-            } while (_InterlockedCompareExchange(addr, newVal, oldVal) != (long)oldVal);
-
-            if ((newVal & 0xFFFF) == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    uint32_t m_memSizeAndRefCount;
-};
-
-// src: Havok 2014.1.0 SDK, Common/Base/Types/hkRefPtr.h and .inl
-template <class TYPE>
-class hkRefPtr
-{
-public:
-    __forceinline ~hkRefPtr()
-    {
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = 0;
-    }
-
-    TYPE* m_pntr;
-};
 
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the class-type overload)
 struct hkArrayUtil
@@ -209,59 +114,11 @@ namespace ns_hkArrayUtil_destruct_hkRefPtr_hkaBoneAttachment {
 // Written after the Havok 2014.1.0 SDK headers (hkArrayUtil, hkRefPtr, hkReferencedObject, hkBaseObject), whose
 // HK_FORCE_INLINE is __forceinline on this compiler; private stand-ins of those classes until include/ has them.
 
-// src: Havok 2014.1.0 SDK, Common/Base/Object/hkBaseObject.h
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 // src: Havok 2014.1.0 SDK, Common/Base/Object/hkReferencedObject.h and .inl
 class hkClass;
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual const hkClass* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
 
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-
-    void removeReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            long* addr = reinterpret_cast<long*>(const_cast<uint32_t*>(&m_memSizeAndRefCount));
-            uint32_t oldVal, newVal;
-            do
-            {
-                oldVal = *addr;
-                newVal = (oldVal & 0xFFFF0000) | (((oldVal & 0xFFFF) - 1) & 0xFFFF);
-            } while (_InterlockedCompareExchange(addr, newVal, oldVal) != (long)oldVal);
-
-            if ((newVal & 0xFFFF) == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    uint32_t m_memSizeAndRefCount;
-};
-
-// src: Havok 2014.1.0 SDK, Common/Base/Types/hkRefPtr.h and .inl
-template <class TYPE>
-class hkRefPtr
-{
-public:
-    __forceinline ~hkRefPtr()
-    {
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = 0;
-    }
-
-    TYPE* m_pntr;
-};
 
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the class-type overload)
 struct hkArrayUtil
@@ -284,59 +141,11 @@ namespace ns_hkArrayUtil_destruct_hkRefPtr_hkaMeshBinding {
 // Written after the Havok 2014.1.0 SDK headers (hkArrayUtil, hkRefPtr, hkReferencedObject, hkBaseObject), whose
 // HK_FORCE_INLINE is __forceinline on this compiler; private stand-ins of those classes until include/ has them.
 
-// src: Havok 2014.1.0 SDK, Common/Base/Object/hkBaseObject.h
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 // src: Havok 2014.1.0 SDK, Common/Base/Object/hkReferencedObject.h and .inl
 class hkClass;
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual const hkClass* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
 
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-
-    void removeReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            long* addr = reinterpret_cast<long*>(const_cast<uint32_t*>(&m_memSizeAndRefCount));
-            uint32_t oldVal, newVal;
-            do
-            {
-                oldVal = *addr;
-                newVal = (oldVal & 0xFFFF0000) | (((oldVal & 0xFFFF) - 1) & 0xFFFF);
-            } while (_InterlockedCompareExchange(addr, newVal, oldVal) != (long)oldVal);
-
-            if ((newVal & 0xFFFF) == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    uint32_t m_memSizeAndRefCount;
-};
-
-// src: Havok 2014.1.0 SDK, Common/Base/Types/hkRefPtr.h and .inl
-template <class TYPE>
-class hkRefPtr
-{
-public:
-    __forceinline ~hkRefPtr()
-    {
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = 0;
-    }
-
-    TYPE* m_pntr;
-};
 
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the class-type overload)
 struct hkArrayUtil
@@ -359,59 +168,11 @@ namespace ns_hkArrayUtil_destruct_hkRefPtr_hkaSkeleton {
 // Written after the Havok 2014.1.0 SDK headers (hkArrayUtil, hkRefPtr, hkReferencedObject, hkBaseObject), whose
 // HK_FORCE_INLINE is __forceinline on this compiler; private stand-ins of those classes until include/ has them.
 
-// src: Havok 2014.1.0 SDK, Common/Base/Object/hkBaseObject.h
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 // src: Havok 2014.1.0 SDK, Common/Base/Object/hkReferencedObject.h and .inl
 class hkClass;
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual const hkClass* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
 
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-
-    void removeReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            long* addr = reinterpret_cast<long*>(const_cast<uint32_t*>(&m_memSizeAndRefCount));
-            uint32_t oldVal, newVal;
-            do
-            {
-                oldVal = *addr;
-                newVal = (oldVal & 0xFFFF0000) | (((oldVal & 0xFFFF) - 1) & 0xFFFF);
-            } while (_InterlockedCompareExchange(addr, newVal, oldVal) != (long)oldVal);
-
-            if ((newVal & 0xFFFF) == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    uint32_t m_memSizeAndRefCount;
-};
-
-// src: Havok 2014.1.0 SDK, Common/Base/Types/hkRefPtr.h and .inl
-template <class TYPE>
-class hkRefPtr
-{
-public:
-    __forceinline ~hkRefPtr()
-    {
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = 0;
-    }
-
-    TYPE* m_pntr;
-};
 
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the class-type overload)
 struct hkArrayUtil
@@ -438,42 +199,7 @@ public:
     virtual void bufFree(void* p, int numBytes);
 };
 
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void v1();
-    virtual void v2();
-    virtual void deleteThisReferencedObject() const;   // 18
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long lOld, lNew;
-            do {
-                lOld = m_refCountWord;
-                lNew = (((lOld - 1) ^ lOld) & 0xffff) ^ lOld;
-            } while (_InterlockedCompareExchange(&m_refCountWord, lNew, lOld) != lOld);
-            if (static_cast<uint16_t>(lNew) == 0)
-                deleteThisReferencedObject();
-        }
-    }
-    union {
-        mutable volatile long m_refCountWord;
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-    };
-};
 
-template <class T>
-class hkRefPtr {
-public:
-    ~hkRefPtr() {
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = 0;
-    }
-    T* m_pntr;
-};
 
 template <typename T>
 class hkArrayBase {
@@ -535,32 +261,6 @@ struct hkContainerHeapAllocator
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void deleteThisReferencedObject() const;
-
-    void removeReference() const
-    {
-        if ((m_memSizeAndRefCount >> 16) & 0xffff)
-        {
-            long expected;
-            long desired;
-            do
-            {
-                expected = m_memSizeAndRefCount;
-                desired = (expected & ~0xffff) | ((expected - 1) & 0xffff);
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, desired, expected) != expected);
-            if ((desired & 0xffff) == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    mutable long m_memSizeAndRefCount;
-};
 
 template <class T>
 class hkRefPtr
@@ -576,10 +276,6 @@ public:
     T* m_pntr;
 };
 
-// A reference to any referenced object (it also keeps its class, not used here).
-class hkRefVariant : public hkRefPtr<hkReferencedObject>
-{
-};
 
 namespace hkArrayUtil
 {
@@ -662,32 +358,6 @@ struct hkContainerHeapAllocator
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void deleteThisReferencedObject() const;
-
-    void removeReference() const
-    {
-        if ((m_memSizeAndRefCount >> 16) & 0xffff)
-        {
-            long expected;
-            long desired;
-            do
-            {
-                expected = m_memSizeAndRefCount;
-                desired = (expected & ~0xffff) | ((expected - 1) & 0xffff);
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, desired, expected) != expected);
-            if ((desired & 0xffff) == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    mutable long m_memSizeAndRefCount;
-};
 
 template <class T>
 class hkRefPtr
@@ -703,10 +373,6 @@ public:
     T* m_pntr;
 };
 
-// A reference to any referenced object (it also keeps its class, not used here).
-class hkRefVariant : public hkRefPtr<hkReferencedObject>
-{
-};
 
 namespace hkArrayUtil
 {
@@ -789,32 +455,6 @@ struct hkContainerHeapAllocator
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void deleteThisReferencedObject() const;
-
-    void removeReference() const
-    {
-        if ((m_memSizeAndRefCount >> 16) & 0xffff)
-        {
-            long expected;
-            long desired;
-            do
-            {
-                expected = m_memSizeAndRefCount;
-                desired = (expected & ~0xffff) | ((expected - 1) & 0xffff);
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, desired, expected) != expected);
-            if ((desired & 0xffff) == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    mutable long m_memSizeAndRefCount;
-};
 
 template <class T>
 class hkRefPtr
@@ -830,10 +470,6 @@ public:
     T* m_pntr;
 };
 
-// A reference to any referenced object (it also keeps its class, not used here).
-class hkRefVariant : public hkRefPtr<hkReferencedObject>
-{
-};
 
 namespace hkArrayUtil
 {
@@ -916,32 +552,6 @@ struct hkContainerHeapAllocator
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void deleteThisReferencedObject() const;
-
-    void removeReference() const
-    {
-        if ((m_memSizeAndRefCount >> 16) & 0xffff)
-        {
-            long expected;
-            long desired;
-            do
-            {
-                expected = m_memSizeAndRefCount;
-                desired = (expected & ~0xffff) | ((expected - 1) & 0xffff);
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, desired, expected) != expected);
-            if ((desired & 0xffff) == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    mutable long m_memSizeAndRefCount;
-};
 
 template <class T>
 class hkRefPtr
@@ -957,10 +567,6 @@ public:
     T* m_pntr;
 };
 
-// A reference to any referenced object (it also keeps its class, not used here).
-class hkRefVariant : public hkRefPtr<hkReferencedObject>
-{
-};
 
 namespace hkArrayUtil
 {
@@ -1060,40 +666,6 @@ hkRefPtr::~hkRefPtr() {
 
 // @f4 0x1418b9550
 namespace ns_hkRefPtr_hkaMeshBinding_dtor {
-// src: reasoned - Havok-style reference counted object (count in the low half of +8,
-// memory size in the high half; size 0 = not heap owned, never released).
-class hkReferencedObject
-{
-public:
-	virtual void v00();
-	virtual void v01();
-	virtual void v02();
-	virtual void deleteThisReferencedObject();  // 18
-
-	union
-	{
-		uint32_t memSizeAndRefCount;  // 08
-		struct
-		{
-			uint16_t referenceCount;  // 08
-			uint16_t memSize;         // 0A
-		};
-	};
-
-	void removeReference()
-	{
-		if (memSize != 0) {
-			uint32_t oldValue;
-			uint32_t newValue;
-			do {
-				oldValue = memSizeAndRefCount;
-				newValue = (((oldValue - 1) ^ oldValue) & 0xFFFF) ^ oldValue;
-			} while ((uint32_t)_InterlockedCompareExchange((long*)&memSizeAndRefCount, newValue, oldValue) != oldValue);
-			if ((uint16_t)newValue == 0)
-				deleteThisReferencedObject();
-		}
-	}
-};
 
 class hkaMeshBinding : public hkReferencedObject
 {
@@ -2064,32 +1636,6 @@ struct hkContainerHeapAllocator
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void deleteThisReferencedObject() const;
-
-    void removeReference() const
-    {
-        if ((m_memSizeAndRefCount >> 16) & 0xffff)
-        {
-            long expected;
-            long desired;
-            do
-            {
-                expected = m_memSizeAndRefCount;
-                desired = (expected & ~0xffff) | ((expected - 1) & 0xffff);
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, desired, expected) != expected);
-            if ((desired & 0xffff) == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    mutable long m_memSizeAndRefCount;
-};
 
 template <class T>
 class hkRefPtr
@@ -2105,10 +1651,6 @@ public:
     T* m_pntr;
 };
 
-// A reference to any referenced object (it also keeps its class, not used here).
-class hkRefVariant : public hkRefPtr<hkReferencedObject>
-{
-};
 
 namespace hkArrayUtil
 {
@@ -2195,32 +1737,6 @@ struct hkContainerHeapAllocator
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void deleteThisReferencedObject() const;
-
-    void removeReference() const
-    {
-        if ((m_memSizeAndRefCount >> 16) & 0xffff)
-        {
-            long expected;
-            long desired;
-            do
-            {
-                expected = m_memSizeAndRefCount;
-                desired = (expected & ~0xffff) | ((expected - 1) & 0xffff);
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, desired, expected) != expected);
-            if ((desired & 0xffff) == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    mutable long m_memSizeAndRefCount;
-};
 
 template <class T>
 class hkRefPtr
@@ -2236,10 +1752,6 @@ public:
     T* m_pntr;
 };
 
-// A reference to any referenced object (it also keeps its class, not used here).
-class hkRefVariant : public hkRefPtr<hkReferencedObject>
-{
-};
 
 namespace hkArrayUtil
 {
@@ -2326,32 +1838,6 @@ struct hkContainerHeapAllocator
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void deleteThisReferencedObject() const;
-
-    void removeReference() const
-    {
-        if ((m_memSizeAndRefCount >> 16) & 0xffff)
-        {
-            long expected;
-            long desired;
-            do
-            {
-                expected = m_memSizeAndRefCount;
-                desired = (expected & ~0xffff) | ((expected - 1) & 0xffff);
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, desired, expected) != expected);
-            if ((desired & 0xffff) == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    mutable long m_memSizeAndRefCount;
-};
 
 template <class T>
 class hkRefPtr
@@ -2367,10 +1853,6 @@ public:
     T* m_pntr;
 };
 
-// A reference to any referenced object (it also keeps its class, not used here).
-class hkRefVariant : public hkRefPtr<hkReferencedObject>
-{
-};
 
 namespace hkArrayUtil
 {

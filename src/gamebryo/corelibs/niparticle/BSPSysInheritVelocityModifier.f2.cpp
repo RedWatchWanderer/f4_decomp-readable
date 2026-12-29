@@ -6,6 +6,7 @@
 #include <float.h>
 #include <cmath>
 #include <math.h>
+#include "shared/NiColorA.h"
 
 // @f4 0x141c5c940
 namespace ns_BSPSysInheritVelocityModifier_IsEqual {
@@ -61,7 +62,6 @@ namespace ns_BSPSysInheritVelocityModifier_Update {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
 class NiPSysData;
-class NiColorA;
 
 // A rotation (three rows padded to four floats), a translation and a uniform scale.
 class NiTransform

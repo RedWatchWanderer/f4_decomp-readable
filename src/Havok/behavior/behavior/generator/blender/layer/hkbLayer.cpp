@@ -8,6 +8,7 @@
 #include "shared/Handler.h"
 #include "shared/HkReferencedObject.h"
 #include "shared/ThreadData.h"
+#include "havok_base.h"
 
 // @f4 0x141ee9be0
 namespace ns_hkbLayer_ctor {
@@ -149,11 +150,6 @@ namespace ns_hkbLayer_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct hkMemoryAllocator {
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void* bufAlloc(int& reqNumBytesInOut) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
 struct hkMemoryRouter {
     uint8_t m_pad[0x58];

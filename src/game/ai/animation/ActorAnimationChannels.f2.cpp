@@ -9,15 +9,15 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include <float.h>
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "BSHandleRefObject.h"
+#include "BSTEventSink.h"
+#include "BSPathingLocation.h"
 
 // @f4 0x140f627f0
 namespace ns_ActorSpeedChannel_Actor_float_operator_call {
 extern const float real_40a00000;
 class ScrapHeap;
-struct BSTObjectArenaScrapAllocBase {
-  ScrapHeap *heap;
-  BSTObjectArenaScrapAllocBase() throw();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 template <class T, class Alloc, unsigned N> class BSTObjectArena : public Alloc {
 public:
@@ -74,8 +74,6 @@ public:
     void QueueAnimationGraphAdjustments(const AdjustmentArena&);
     void QueueAnimationAction(const DEFAULT_OBJECT&);
 };
-class BSHandleRefObject : public NiRefObject {};
-template<class Event> class BSTEventSink { public: virtual ~BSTEventSink(); };
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
@@ -157,7 +155,6 @@ template<> void ActorSpeedChannel<Actor,float>::operator()(const BSFixedString&,
 // @f4 0x140f62b40
 namespace ns_ActorTurnDeltaChannel_Actor_float_operator_call {
 // src: PDB 1.10.155 (class BSFixedString)
-class BSFixedString;
 
 // src: PDB 1.10.155 (enumeration DEFAULT_OBJECT: the enumerators this function passes)
 enum DEFAULT_OBJECT
@@ -174,7 +171,6 @@ public:
     void QueueAnimationAction(const DEFAULT_OBJECT& arAction);
 };
 
-class BSPathingLocation;
 
 // src: PDB 1.10.155 (struct IMovementState: the virtual functions up to DoGetRotationSpeed in the PDB's order; the size, 0x8)
 struct IMovementState

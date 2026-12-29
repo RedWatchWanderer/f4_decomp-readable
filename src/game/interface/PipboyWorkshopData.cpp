@@ -15,6 +15,7 @@
 #include "shared/ScatterEntry.h"
 #include "shared/ScatterTable.h"
 #include "shared/TableEntry.h"
+#include "shared/PipboyValue.h"
 
 // @f4 0x140c47cf0
 namespace ns_PipboyWorkshopData_lambda_3917b636_operator_call {
@@ -56,7 +57,6 @@ namespace ns_PipboyWorkshopData_ctor {
 // of the same build, the three tables are named by address)
 
 class PipboyThrottleManager;
-class PipboyValue;
 
 extern void* PipboyWorkshopData_vftable_PipboyDataGroup[];   // table for the PipboyDataGroup part
 extern void* PipboyWorkshopData_vftable_ActorValueEvents[];   // table for the actor value event sink part
@@ -1895,12 +1895,6 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BSFixedStringCS_TESObjectREFR()
 
 // @f4 0x140c4b160
 namespace ns_BSTScatterTableKernel_SetAt_PipboyObject_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

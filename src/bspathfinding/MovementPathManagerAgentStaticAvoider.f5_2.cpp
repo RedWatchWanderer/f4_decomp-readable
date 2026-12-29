@@ -12,6 +12,7 @@
 #include <utility>
 #include "BSPathingLocation.h"
 #include "IMovementState.h"
+#include "shared/BSPathingActorAttributes.h"
 
 // @f4 0x14252e6e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -79,9 +80,6 @@ unsigned BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_Add(AvoidNode
     return index;
 }
 
-struct BSPathingActorAttributes {
-    float fRadius;
-};
 
 class BSPathingRequest {
   public:

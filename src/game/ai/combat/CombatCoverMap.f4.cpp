@@ -14,11 +14,15 @@
 #include "BSScrapArray.h"
 #include "Setting.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/HandleManager.h"
+#include "TESForm.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
+#include "BSTSingletonSDM.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
 
 // @f4 0x141004670
 namespace ns_CombatCoverReservation_ReserveCover_CombatCoverLocation {
 class Actor;
-class HandleManager;
 template <int Bits, int Age> class BSUntypedPointerHandle {
 public:
   unsigned uiHandle;
@@ -42,11 +46,6 @@ struct BSHandleRefObject {
     if (!(_InterlockedDecrement(&m_uiRefCount) & 0x3ff))
       DeleteThis();
   }
-};
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formData8[0x18];
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {
@@ -528,26 +527,13 @@ CombatCoverLocation* CombatCoverMap::ReserveCover(const CombatCoverEdge& arCover
 // @f4 0x1410052a0
 namespace ns_CombatCoverMap_UnreserveCover {
 
-template <class T>
-struct BSAutoLockWriteLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForWrite(); }
-    static void Unlock(T& arLock) { arLock.UnlockWrite(); }
-};
 
 namespace BSCRC32
 {
     void GenerateCRC(unsigned int& auiCRC, unsigned int auiValue, unsigned int auiSeed);
 }
 
-struct BSTSingletonSDMOpStaticBuffer;
 
-template <class T, class Buffer>
-class BSTSingletonSDM
-{
-public:
-    bool bUnknown00;   // meaning unknown (the real base takes one byte here)
-};
 
 struct BSTDefaultScatterTable;
 
@@ -685,21 +671,6 @@ public:
 extern char MemoryManager_Instance_cbuffer[];          // the memory manager's static buffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // the memory manager's init state
 
-class MemoryManager
-{
-public:
-    static MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* apMemory, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitState);
-};
 
 // BSTArrayBase and BSTArrayHeapAllocator destructors (not declared in BSTArray.h yet).
 void BSTArrayBase_dtor(BSTArrayBase* apBase);
@@ -1066,11 +1037,6 @@ namespace BSCRC32 {
 }
 
 
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
 class CombatCoverLocation;
 class CombatCoverSegment;

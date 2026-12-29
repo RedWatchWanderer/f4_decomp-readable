@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "shared/hclOperator.h"
 
 // @f4 0x141eb1ae0
 namespace ns_hclMoveParticlesOperator_ctor_hclMoveParticlesOperatorCpu {
@@ -213,11 +214,6 @@ public:
     hkArray<hkVector4f> m_particlePositionsPrevious;
 };
 
-class hclOperator : public hkReferencedObject
-{
-    hkStringPtr uiUnknown10; // meaning unknown
-    hkUint32 uiUnknown18; // meaning unknown
-};
 
 class hclMoveParticlesOperator : public hclOperator
 {

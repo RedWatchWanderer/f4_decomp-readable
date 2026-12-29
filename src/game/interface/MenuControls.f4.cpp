@@ -10,6 +10,10 @@
 #include <stdlib.h>
 #include <type_traits>
 #include "Setting.h"
+#include "shared/BSTSmallArrayHeapAllocatorCore.h"
+#include "shared/BSInputEventUser.h"
+#include "shared/BlockPipboyOpeningEvent.h"
+#include "NiPointer.h"
 
 // @f4 0x1412a7b90
 namespace ns_MenuControls_dtor {
@@ -21,15 +25,6 @@ namespace ns_MenuControls_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
-// src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore)
-class BSTSmallArrayHeapAllocatorCore
-{
-public:
-    void Deallocate();
-
-    unsigned int uiCapacity : 31;    // 00
-    unsigned int bLocal : 1;
-};
 
 // src: PC_PDB_2019 (BSTSmallArrayHeapAllocator<N>)
 template <unsigned int N>
@@ -95,7 +90,6 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * 
 {
 };
 
-class BSInputEventUser;
 class MenuControls;
 
 extern MenuControls* BSTSingletonSDMBase_pinstanceS_MenuControls;   // MenuControls::pinstanceS
@@ -397,7 +391,6 @@ public:
     void* pCamera;
 };
 
-class BlockPipboyOpeningEvent;
 template <class T>
 class BSTValueEventSink {
 public:
@@ -479,12 +472,6 @@ namespace BSTGlobalEvent {
 }
 struct BGSAppPausedEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -590,15 +577,6 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (member, operator->)
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (the destructor in slot 0, GetGraphVariableImpl in slot 21, GetGraphVariable); the other slots by offset
 class IAnimationGraphManagerHolder
@@ -807,7 +785,6 @@ public:
     bool hasValue;                                  // 01
 };
 
-class BlockPipboyOpeningEvent;
 
 // src: PDB 1.10.155 (class template BSTValueEventSink: base, nested BSTEventValueData, CopyEventData, members)
 template <class TEvent>
@@ -831,14 +808,6 @@ public:
     mutable BSSpinLock DataLock;        // 0c
 };
 
-// src: PDB 1.10.155 (virtual destructor, bases, members)
-class BSInputEventUser
-{
-public:
-    virtual ~BSInputEventUser();
-
-    uint8_t unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (struct, base, members, GetPipboyBlocked)
 struct PipboyHandler : public BSInputEventUser

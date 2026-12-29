@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "BaseFormComponent.h"
+#include "shared/ContainerObject.h"
 
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -35,7 +36,6 @@ inline void operator delete[](void* apMem)
 
 
 // src: PC_PDB_2019 ContainerObject
-class ContainerObject;
 
 // src: PC_PDB_2019 TESContainer
 class TESContainer : public BaseFormComponent

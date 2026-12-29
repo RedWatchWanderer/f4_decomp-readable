@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <new>
 #include <string.h>
+#include "shared/BSInputEventUser.h"
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -892,12 +893,6 @@ public:
     volatile int RefCount;
 };
 
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser();
-
-    bool bInputEventHandlingEnabled;
-};
 
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 public:

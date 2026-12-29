@@ -7,6 +7,9 @@
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
+#include "MemoryManager.h"
+#include "shared/QUEST_DATA.h"
+#include "shared/IOTask.h"
 
 // @f4 0x1405d4500
 namespace ns_TESQuest_dtor {
@@ -54,7 +57,6 @@ public:
     BSTArrayHeapAllocator_dtor(this);
   }
 };
-class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
@@ -342,13 +344,6 @@ public:
 };
 extern BGSSaveLoadGame* pSaveLoadGame;
 
-struct QUEST_DATA
-{
-    float fQuestDelayTime;
-    uint16_t usFlags;
-    uint8_t cPriority;
-    uint8_t cQuestType;
-};
 
 class TESQuest : public TESForm
 {
@@ -524,9 +519,7 @@ public:
     char taskState[0x38];
 };
 
-class TESObjectREFR;
 class TESQuest;
-class TESForm;
 
 class QueuedPromoteReferencesTask : public IOTask
 {
@@ -687,23 +680,8 @@ struct Unknown_LocationArray {
     BSTArrayBase base;
 };
 
-class TESForm;
 class TESQuest;
 
-// A queued I/O task.  src: PC_PDB_2019 IOTask
-class IOTask {
-public:
-    virtual ~IOTask();
-
-    uint64_t iKey;
-    IOTask* pLeft;
-    IOTask* pRight;
-    IOTask** ppRoot;
-    uint64_t uiParentAndBlack;
-    int32_t iRefCount;
-    uint32_t eState;
-    bool bPausable;
-};
 
 // A BSTArray on the heap allocator whose items this function does not touch.
 struct Unknown_Array {

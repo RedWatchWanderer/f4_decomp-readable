@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "shared/BSTArrayConstIterator.h"
 
 // @f4 0x1427b1420
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -63,19 +64,6 @@ namespace BSPrecomputedVisibility {
     };
 }
 
-template<class T>
-class BSTArrayConstIterator {
-    const T* pCurrent;
-
-public:
-    explicit BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++() {
-        ++pCurrent;
-        return *this;
-    }
-    bool operator!=(const BSTArrayConstIterator& rhs) const { return pCurrent != rhs.pCurrent; }
-};
 
 template<class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {

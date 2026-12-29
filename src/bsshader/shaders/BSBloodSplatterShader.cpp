@@ -8,6 +8,9 @@
 #include <string.h>
 #include <xmmintrin.h>
 #include "BSTArray.h"
+#include "NiPointer.h"
+#include "shared/RefCounted.h"
+#include "shared/Texture.h"
 
 // @f4 0x142832b20
 namespace ns_BSBloodSplatterShader_ctor {
@@ -17,12 +20,6 @@ namespace ns_BSBloodSplatterShader_ctor {
 
 class NiTexture;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 // src: RTTI
 class BSReloadShaderI
@@ -82,10 +79,6 @@ extern "C" void* BSBloodSplatterShader_pInstance;
 extern "C" void* BSBloodSplatterShader_spDefaultFlareTexture;
 extern "C" void BSShader_dtor(void* self);
 
-struct RefCounted {
-    void* vtable;
-    volatile long refCount;
-};
 
 struct BSBloodSplatterShader {
     void* vtable;
@@ -166,7 +159,6 @@ void BSBloodSplatterShader::RestoreTechnique()
 
 // @f4 0x142832cb0
 namespace ns_BSBloodSplatterShader_SetupTechnique {
-struct Texture;
 
 struct RendererState {
   unsigned int dirtyFlags;  // +0x00

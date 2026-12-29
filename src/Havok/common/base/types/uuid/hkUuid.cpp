@@ -11,6 +11,7 @@
 #include "shared/GameObject.h"
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
+#include "shared/Quad.h"
 
 // @f4 0x141ef6e90
 namespace ns_hkUuid_ctor_uint {
@@ -43,8 +44,6 @@ hkUuid::hkUuid(unsigned int d0, unsigned int d1, unsigned int d2, unsigned int d
 
 // @f4 0x141ef6eb0
 namespace ns_hkUuid_ctor_hkFinishLoadedObjectFlag {
-// src: PC_PDB_2019 0x141ef6eb0
-class hkFinishLoadedObjectFlag { public: int m_finishing; };
 class hkUuid {
 public:
     hkUuid(class hkFinishLoadedObjectFlag);
@@ -547,13 +546,6 @@ void init_hkSingletonRegisterhkUuidPseudoRandomGenerator() {
 
 // @f4 0x142b14e20
 namespace ns_init_s_nilUuid {
-// Four 32-bit values stored together.  src: reasoned name
-struct Quad {
-    int32_t first;   // 0x00
-    int32_t second;  // 0x04
-    int32_t third;   // 0x08
-    int32_t fourth;  // 0x0c
-};
 
 extern "C" Quad* hkUuid_ctor_uint(Quad* self, int32_t first, int32_t second, int32_t third,
                                int32_t fourth);

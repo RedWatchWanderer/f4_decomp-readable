@@ -2,6 +2,8 @@
 #include "Setting.h"
 #include "BSSpinLock.h"
 #include <string.h>
+#include "shared/BGSObjectInstance.h"
+#include "shared/BGSObjectInstanceT.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -137,17 +139,7 @@ public:
     T* pPtr;
 };
 
-class BGSObjectInstance
-{
-public:
-    TESForm* pObject;
-    BSTSmartPointer<TBO_InstanceData> spInstanceData;
-};
 
-template <class T>
-class BGSObjectInstanceT : public BGSObjectInstance
-{
-};
 
 // Field meanings are not known here; it holds 16-byte aligned vectors, so it is 16-byte aligned.
 struct __declspec(align(16)) DamageImpactData

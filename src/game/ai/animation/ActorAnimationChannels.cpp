@@ -18,6 +18,15 @@
 #include "NiPointer.h"
 #include "shared/Collector.h"
 #include "shared/ManagedObject.h"
+#include "Setting.h"
+#include "BSFixedString.h"
+#include "BSPathingLocation.h"
+#include "IMovementState.h"
+#include "ActorState.h"
+#include "BSTEventSink.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/TESObjectWEAP.h"
+#include "shared/Form.h"
 
 // @f4 0x140f62670
 namespace ns_ActorAnimationChannels_lambda_3917b636_operator_call {
@@ -271,7 +280,6 @@ Object* ActorDirectionChannel_Actor_float_ctor(Object* apThis)
 // @f4 0x140f62d20
 namespace ns_ActorDirectionChannel_Actor_float_operator_call {
 // src: PDB 1.10.155 (class BSFixedString)
-class BSFixedString;
 
 // src: PDB 1.10.155 (enumeration DEFAULT_OBJECT: the enumerators this function passes)
 enum DEFAULT_OBJECT
@@ -292,28 +300,8 @@ public:
     void QueueAnimationAction(const DEFAULT_OBJECT& arAction);
 };
 
-class BSPathingLocation;
 
-// src: PDB 1.10.155 (struct IMovementState: the virtual functions up to DoGetRotationSpeed in the PDB's order; the size, 0x8)
-struct IMovementState
-{
-    virtual ~IMovementState();
-    virtual unsigned int DoGetNumericID() const;
-    virtual void DoGetPathingLocation(BSPathingLocation&) const;
-    virtual void DoGetLocation(NiPoint3&) const;
-    virtual void DoGetEulerAngles(NiPoint3&) const;
-    virtual float DoGetMovementSpeed() const;
-    virtual float DoGetAnimationSpeed() const;
-    virtual float DoGetCurrentSpeed() const;
-    virtual void DoGetRotationSpeed(NiPoint3& arOutRotationSpeed) const;
-};
 
-// src: PDB 1.10.155 (class ActorState: base; the size, 0x10)
-class ActorState : public IMovementState
-{
-public:
-    uint8_t unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (class; the size, 0x490)
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
@@ -470,28 +458,13 @@ namespace ns_ActorDirectionDegreesChannel_Actor_float_operator_call {
 // src: PC_PDB_2019 RAD_TO_DEG
 extern const float RAD_TO_DEG_ActorAnimationChannels;
 
-class BSFixedString;
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
 struct Event;
 }
 
-// src: RTTI and modding community
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
 
-private:
-    unsigned int refCount;
-};
-
-// src: RTTI
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 // src: RTTI and PC_PDB_2019 0x140d4d1e0
 class IAnimationGraphManagerHolder {
@@ -628,12 +601,7 @@ void ActorDirectionDegreesChannel_Actor_float_Reset(uint32_t* target, Container*
 
 // @f4 0x140f63110
 namespace ns_HandleWeaponSpeedChannel {
-struct BGSEquipIndex
-{
-    uint32_t uiIndex;
-};
 
-struct TESObjectWEAP;
 
 struct BGSObjectInstanceT
 {
@@ -671,7 +639,6 @@ void HandleWeaponSpeedChannel(BGSEquipIndex aEquipIndex, Actor const& arActorC, 
 
 // @f4 0x140f63180
 namespace ns_ActorWeaponSpeedChannel_Actor_float_operator_call {
-class Actor;
 
 struct Counted
 {
@@ -1754,14 +1721,6 @@ int ActorAnimationChannels_lambda_302b879f_operator_call(void* apArg1)
 
 // @f4 0x140f642f0
 namespace ns_ActorAnimationChannels_lambda_4b2399ff_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -2245,7 +2204,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 
 // @f4 0x142ab3090
 namespace ns_init_fPlayerFirstSpeedDeltaSmoothedMaxAccelerationSC {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -2283,7 +2241,6 @@ void InitINISetting_fPlayerFirstSpeedDeltaSmoothedMaxAcceleration_Animation()
 
 // @f4 0x142ab31e0
 namespace ns_init_fRotationSpeedDeltaSmoothedMaxAccelerationSC {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -2481,16 +2438,7 @@ void atexit_fControllerIronSightMultSC()
 
 // @f4 0x142be6f20
 namespace ns_atexit_fControllerXMaxSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fControllerXMaxSC;
@@ -2510,16 +2458,7 @@ void DestroyINISetting_fControllerXMax_Animation()
 
 // @f4 0x142be6f60
 namespace ns_atexit_fControllerXOffsetSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fControllerXOffsetSC;
@@ -2539,16 +2478,7 @@ void DestroyINISetting_fControllerXOffset_Animation()
 
 // @f4 0x142be6fa0
 namespace ns_atexit_fControllerXSpeedSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fControllerXSpeedSC;
@@ -2568,16 +2498,7 @@ void DestroyINISetting_fControllerXSpeed_Animation()
 
 // @f4 0x142be6fe0
 namespace ns_atexit_fControllerYMaxSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fControllerYMaxSC;
@@ -2597,16 +2518,7 @@ void DestroyINISetting_fControllerYMax_Animation()
 
 // @f4 0x142be7020
 namespace ns_atexit_fControllerYOffsetSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fControllerYOffsetSC;
@@ -2626,16 +2538,7 @@ void DestroyINISetting_fControllerYOffset_Animation()
 
 // @f4 0x142be7060
 namespace ns_atexit_fControllerYSpeedSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fControllerYSpeedSC;
@@ -2655,16 +2558,7 @@ void DestroyINISetting_fControllerYSpeed_Animation()
 
 // @f4 0x142be70a0
 namespace ns_atexit_fDirectionDeadZoneS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fDirectionDeadZoneS;
@@ -2684,16 +2578,7 @@ void DestroyINISetting_fDirectionDeadZone()
 
 // @f4 0x142be70e0
 namespace ns_atexit_fDirectionSmoothedAccelerationSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fDirectionSmoothedAccelerationSC;
@@ -2746,16 +2631,7 @@ void atexit_fDirectionSmoothedMaxSpeedSC()
 
 // @f4 0x142be7160
 namespace ns_atexit_fPlayerFirstSpeedBlendOutTimeSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fPlayerFirstSpeedBlendOutTimeSC;
@@ -2775,16 +2651,7 @@ void DestroyINISetting_fPlayerFirstSpeedBlendOutTime_Animation()
 
 // @f4 0x142be71a0
 namespace ns_atexit_fPlayerFirstSpeedDeltaSmoothedMaxAccelerationSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fPlayerFirstSpeedDeltaSmoothedMaxAccelerationSC;
@@ -2804,16 +2671,7 @@ void DestroyINISetting_fPlayerFirstSpeedDeltaSmoothedMaxAcceleration_Animation()
 
 // @f4 0x142be71e0
 namespace ns_atexit_fPlayerFirstSpeedDeltaSmoothedMaxSpeedSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fPlayerFirstSpeedDeltaSmoothedMaxSpeedSC;
@@ -2833,16 +2691,7 @@ void DestroyINISetting_fPlayerFirstSpeedDeltaSmoothedMaxSpeed_Animation()
 
 // @f4 0x142be7220
 namespace ns_atexit_fRotationSpeedBlendOutTimeSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fRotationSpeedBlendOutTimeSC;
@@ -2862,16 +2711,7 @@ void DestroyINISetting_fRotationSpeedBlendOutTime_Animation()
 
 // @f4 0x142be7260
 namespace ns_atexit_fRotationSpeedDeltaSmoothedMaxAccelerationSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fRotationSpeedDeltaSmoothedMaxAccelerationSC;
@@ -2891,16 +2731,7 @@ void DestroyINISetting_fRotationSpeedDeltaSmoothedMaxAcceleration_Animation()
 
 // @f4 0x142be72a0
 namespace ns_atexit_fRotationSpeedDeltaSmoothedMaxSpeedSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fRotationSpeedDeltaSmoothedMaxSpeedSC;

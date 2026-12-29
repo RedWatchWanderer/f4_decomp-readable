@@ -9,6 +9,8 @@
 #include "hkPlanarPrelude.h"
 #include <string.h>
 #include <new>
+#include "NiPointer.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x141dd2380
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -77,39 +79,7 @@ struct hkTaskGraph
     hkArray<Dependency, hkContainerHeapAllocator> m_dependencies;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
 
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-
-    T& operator*() const { return *pEntry; }
-    T* operator->() const { return pEntry; }
-    BSTArrayIterator& operator++()
-    {
-        ++pEntry;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pEntry != arOther.pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase

@@ -6,6 +6,8 @@
 #include <intrin.h>
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
+#include "NiObject.h"
+#include "shared/EntryBase.h"
 
 // @f4 0x1402e12c0
 namespace ns_BGSAddonNode_Load {
@@ -250,10 +252,8 @@ struct QueueGuard {
 
 class BSMasterParticleSystem;
 class BSValueNode;
-class NiObject;
 class BSParticleSystemManager;
 
-struct EntryBase;
 struct ReleaseQueue {
   unsigned __int64 lock;
   EntryBase* head;

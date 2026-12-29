@@ -6,10 +6,10 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "shared/IProcedureTreeExecState.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x1406cbc20
 namespace ns_BGSProcedureEat_Process {
-class HandleManager;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int A, int B>
@@ -46,32 +46,6 @@ public:
     long uiRefCount;  // 08
 };
 
-// src: PC_PDB_2019 (TESForm; 0x20 bytes)
-// src: reasoned layout (numbered stand-ins for the virtual functions in front of the bound-object test in slot 2e)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void Virtual01(); virtual void Virtual02(); virtual void Virtual03(); virtual void Virtual04();
-    virtual void Virtual05(); virtual void Virtual06(); virtual void Virtual07(); virtual void Virtual08();
-    virtual void Virtual09(); virtual void Virtual0a(); virtual void Virtual0b(); virtual void Virtual0c();
-    virtual void Virtual0d(); virtual void Virtual0e(); virtual void Virtual0f(); virtual void Virtual10();
-    virtual void Virtual11(); virtual void Virtual12(); virtual void Virtual13(); virtual void Virtual14();
-    virtual void Virtual15(); virtual void Virtual16(); virtual void Virtual17(); virtual void Virtual18();
-    virtual void Virtual19(); virtual void Virtual1a(); virtual void Virtual1b(); virtual void Virtual1c();
-    virtual void Virtual1d(); virtual void Virtual1e(); virtual void Virtual1f(); virtual void Virtual20();
-    virtual void Virtual21(); virtual void Virtual22(); virtual void Virtual23(); virtual void Virtual24();
-    virtual void Virtual25(); virtual void Virtual26(); virtual void Virtual27(); virtual void Virtual28();
-    virtual void Virtual29(); virtual void Virtual2a(); virtual void Virtual2b(); virtual void Virtual2c();
-    virtual void Virtual2d();
-    virtual bool IsBoundObject() const;     // 2e  src: reasoned name
-
-    void* pSourceFiles;         // 08
-    uint32_t uiFormFlags;       // 10
-    uint32_t uiFormID;          // 14
-    uint16_t usInGameFormFlags; // 18
-    uint8_t ucFormType;         // 1a
-};
 
 // src: PC_PDB_2019 (TESBoundObject: a TESForm at 0; its members are not used here)
 class TESBoundObject : public TESForm

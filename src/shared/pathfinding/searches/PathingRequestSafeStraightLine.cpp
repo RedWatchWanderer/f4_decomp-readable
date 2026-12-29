@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "shared/Factory.h"
 #include "shared/PolymorphicObject.h"
+#include "shared/BSPathingRequest.h"
 
 // @f4 0x1407985f0
 namespace ns_PathingRequestSafeStraightLine_ctor {
@@ -145,7 +146,6 @@ void PathingRequestSafeStraightLine_Read(void)
 
 // @f4 0x140798790
 namespace ns_AutoRegisterCreator_ctor_PathingRequestSafeStraightLine {
-class BSPathingRequest;
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
 class PathingRequestSafeStraightLine;
@@ -396,7 +396,6 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 
 // @f4 0x140798a30
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_PathingRequestSafeStraightLine {
-class BSPathingRequest;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -511,10 +510,6 @@ namespace ns_BSTDerivedCreator_Destroy_PathingRequestSafeStraightLine {
 
 #ifndef BSPathingRequest_DESTRUCTOR_DECLARED
 #define BSPathingRequest_DESTRUCTOR_DECLARED
-class BSPathingRequest {
-public:
-    virtual ~BSPathingRequest();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_PathingRequestSafeStraightLine(void*, BSPathingRequest* product)

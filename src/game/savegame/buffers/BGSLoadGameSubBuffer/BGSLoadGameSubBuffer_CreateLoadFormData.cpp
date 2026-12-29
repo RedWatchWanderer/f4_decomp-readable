@@ -2,9 +2,9 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include "MemoryManager.h"
+#include "TESForm.h"
 
 class BGSSaveFormBuffer;
-class TESForm;
 
 // Memory context tag used while save/load buffers are allocated.
 enum MEM_CONTEXT

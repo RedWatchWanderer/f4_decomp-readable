@@ -13,23 +13,13 @@
 #include <math.h>
 #include <xmmintrin.h>
 #include "shared/TESCamera.h"
+#include "shared/NiQuaternion.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x1412523e0
 namespace ns_ThirdPersonState_HandleEvent {
-// Private layouts: include/ does not define these classes yet.
-struct NiPoint2
-{
-    float x;
-    float y;
-};
 
-struct NiQuaternion
-{
-    float w;
-    float x;
-    float y;
-    float z;
-};
 
 class InputEvent
 {
@@ -62,7 +52,6 @@ public:
     float fHeldDownSecs; // 0x3c
 };
 
-class TESCamera;
 
 class TESCameraState
 {
@@ -251,13 +240,10 @@ namespace ns_ThirdPersonState_UpdateOffsets {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-template <class T> class NiPointer { public: T* m_pObject; };
-class NiAVObject;
 class NiNode;
 class NiCamera;
 class BSCameraFOVControl;
 
-class NiQuaternion { public: float w, x, y, z; };
 
 class PlayerCamera : public TESCamera {
 public:
@@ -456,14 +442,10 @@ namespace ns_ThirdPersonState_SearchForClosestCollisionPoint {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 
-template <class T> class NiPointer { public: T* m_pObject; };
-class NiAVObject;
 class NiNode;
 class bhkWorld;
 
-class NiQuaternion { public: float w, x, y, z; };
 
-class TESCamera;
 
 class TESCameraState {
 public:

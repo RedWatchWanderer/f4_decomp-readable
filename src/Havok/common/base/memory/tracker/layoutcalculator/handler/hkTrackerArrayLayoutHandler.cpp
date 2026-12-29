@@ -139,13 +139,6 @@ void hkTrackerArrayLayoutHandler::getReferences(hkTrackerLayoutBlock *curBlock, 
 
 // @f4 0x141ac4ed0
 namespace ns_hkTrackerArrayLayoutHandler_getSize {
-class hkBool
-{
-public:
-    hkBool(bool b) : m_bool(b) {}
-    operator bool() const { return m_bool != 0; }
-    char m_bool;
-};
 
 struct hkSubString
 {

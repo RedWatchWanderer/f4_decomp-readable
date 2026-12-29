@@ -7,6 +7,8 @@
 #include "BSTArray.h"
 #include "shared/ArrData.h"
 #include "shared/ObjectSlot.h"
+#include "shared/MemoryHeap.h"
+#include "shared/RefCountedBlock.h"
 
 // @f4 0x142137430
 namespace ns_Scaleform_Alg_Max_unsigned_long {
@@ -251,10 +253,6 @@ struct Object
     virtual void unknown008();
 };
 
-struct ObjectSlot
-{
-    Object* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_Image_ctor(ObjectSlot* slot, Object* object)
 {
@@ -666,23 +664,6 @@ void Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_72_operator_new(void*
 
 // @f4 0x1421382a0
 namespace ns_Scaleform_Ptr_Scaleform_Render_Palette_operator_assign_Render_Image {
-class MemoryHeap
-{
-public:
-	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
-	virtual void Unk04();
-	virtual void Unk05();
-	virtual void Unk06();
-	virtual void Unk07();
-	virtual void Unk08();
-	virtual void Unk09();
-	virtual void Unk0A();
-	virtual void Unk0B();
-	virtual void Free(void* p);  // 60
-};
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;  // Memory::pGlobalHeap
 
@@ -2299,10 +2280,6 @@ void Scaleform_ArrayBase_Clear_uint64_72(Object* object)
 
 // @f4 0x142138f80
 namespace ns_Scaleform_Ptr_Scaleform_Render_Palette_Clear {
-struct RefCountedBlock
-{
-    long refCount;
-};
 
 struct Owner
 {

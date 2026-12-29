@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hknpSolverInfo.h"
 #include <intrin.h>
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1418f3560
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -25,11 +26,6 @@ struct hknpBody {
   hkUint16 m_maxTimDistance, m_maxContactDistance;
   unsigned m_indexIntoActiveListOrDeactivatedIslandId;
   hkHalf m_radiusOfComCenteredBoundingSphere;
-};
-struct hknpBodyQuality {
-  int m_priority;
-  unsigned m_supportedFlags, m_requestedFlags;
-  float m_contactCachingRelativeMovementThreshold;
 };
 class hknpMotion {
 public:
@@ -155,27 +151,9 @@ public:
   }
 };
 } // namespace hkBlockStreamBase
-class hkMonitorStream {
-public:
-  struct Command {
-    const char *m_commandAndMonitor;
-  };
-  struct TimerCommand : Command {
-    unsigned m_time0, m_time1;
-    __forceinline void setTime() { m_time0 = static_cast<unsigned>(__rdtsc()); }
-  };
-  struct MultiTimerCommand {
-    TimerCommand m_timerCommand;
-    unsigned m_callCount;
-  };
-};
 struct hknpCheckContactCacheTimers {
   hkMonitorStream::MultiTimerCommand m_checkContactCache;
   hkPadSpu<unsigned> m_maxRotationExceeded, m_maxPositionExceeded;
-};
-struct hknpCvxCvxCollideTimers {
-  hkMonitorStream::MultiTimerCommand m_CvxCvx, m_Gsk;
-  hkPadSpu<unsigned> m_rerunGskBecauseOfNormal, m_skippedSinceNoPredictedHit;
 };
 
 struct hknpJacobianConsumer : hkBlockStreamBase::RandomAccessConsumer {};

@@ -34,6 +34,8 @@
 #include "shared/TreeNode.h"
 #include "shared/VolInt.h"
 #include "BSFixedString.h"
+#include "NiPointer.h"
+#include "shared/Geometry.h"
 
 // @f4 0x1407a6dc0
 namespace ns_BGSBtoDB_DBTraits_ArgsType_ctor {
@@ -1823,21 +1825,6 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* apBuffer, uint32_t* apInitState);
-
-public:
-    void* Allocate(size_t auiSize, uint32_t auiAlign, bool abAligned);
-
-    static __forceinline MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager&>(MemoryManager_Instance_cbuffer);
-    }
-};
 
 template <class T>
 class BSTAtomicValue {
@@ -1886,12 +1873,6 @@ public:
     T* pPtr;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-    __forceinline NiPointer() : m_pObject(0) {}
-};
 
 class BGSDistantObjectBlock;
 namespace BGSBtoDB { struct DBTraits {}; }
@@ -3800,7 +3781,6 @@ SlotTable::SlotTable()
 // @f4 0x1407aaa50
 namespace ns_BSResource_Streamer_ctor_BGSDistantObjectBlock {
 class BGSDistantObjectBlock;class BGSTerrainNode;
-template<class T> class NiPointer;
 class BSFixedString {public: BSFixedString();const char* data;};
 namespace BSResource {
 template<class Traits> class EntryDB;
@@ -4816,7 +4796,6 @@ int BGSBtoDB_OutputModelInfoFunctor_operator_call(Reporter* self, void* unused, 
 
 // @f4 0x1407ab770
 namespace ns_BGSBtoDB_UpdateMultiBoundVisibilityFunctor_operator_call {
-struct Geometry;
 struct GeometryData {
     uint8_t unk00[0x10];
     uint32_t flags;

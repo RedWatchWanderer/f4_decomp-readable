@@ -1175,20 +1175,7 @@ void* hkClass_getFlags_2(UnkObject* self) {
 // @f4 0x1415002c0
 #pragma push_macro("HK_CLASS_ZERO_DEFAULT")
 namespace ns_hkClass_retrieveMember {
-// src: Havok SDK (hkResult)
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult() {}
-    hkResult(hkResultEnum b) { m_enum = b; }
-
-    hkResultEnum m_enum;
-};
 
 #define HK_CLASS_ZERO_DEFAULT -2
 
@@ -1197,20 +1184,6 @@ extern const char s_defaultClassBuffer[];   // hkClass zero-default storage
 class hkClassEnum;
 class hkCustomAttributes;
 
-// src: PC_PDB_2019 (hkClassMember, 40 bytes)
-class hkClassMember
-{
-public:
-    const char* m_name;                    // 00
-    const class hkClass* m_class;          // 08
-    const hkClassEnum* m_enum;             // 10
-    unsigned char m_type;                  // 18
-    unsigned char m_subtype;               // 19
-    short m_cArraySize;                    // 1a
-    unsigned short m_flags;                // 1c
-    unsigned short m_offset;               // 1e
-    const hkCustomAttributes* m_attributes;   // 20
-};
 
 // src: PC_PDB_2019 (hkClass, 80 bytes)
 class hkClass
@@ -1436,16 +1409,7 @@ void hkTypedUnion_setObject(Tagged* tagged, void* value, void* extra)
 namespace ns_hkTypedUnion_setSimple {
 // Havok 2014 class-member support types (hkClass.obj).
 
-enum hkResultEnum  // src: PDB 1.10.155
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult  // src: PDB 1.10.155
-{
-    hkResultEnum m_enum;
-};
 
 // Storage large enough for the widest class member type (16 ints = 64 bytes).
 union hkTypedUnionStorage  // src: PDB 1.10.155

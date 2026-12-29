@@ -3,6 +3,9 @@
 #include "TESForm.h"
 #include <string.h>
 #include "shared/BSIntToType.h"
+#include "ActorState.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
 
 // @f4 0x14016af20
 namespace ns_BGSAnimationSequencer_TriggerNextAnim {
@@ -11,7 +14,6 @@ namespace ns_BGSAnimationSequencer_TriggerNextAnim {
 // untouched ranges are gaps named by their offset)
 
 class ActionQueue;
-class ActorState;
 class BGSAction;
 class BGSActionData;
 class BGSAnimationSequencer;
@@ -21,8 +23,6 @@ class TESIdleForm;
 class TESObjectREFR;
 class TESTopicInfo;
 struct BSAnimationGraphEvent;
-template <class TEvent> class BSTEventSink;
-template <class TEvent> class BSTEventSource;
 
 namespace BSStringPool
 {

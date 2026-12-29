@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "NiPoint3.h"
+#include "BSFixedString.h"
 
 // @f4 0x1406833e0
 namespace ns_BSFaceGenMorphDataHead_ctor {
@@ -262,7 +263,6 @@ void BSFaceGenMorphDataHair::ApplyMorph(BSTriShape* apGeom, float afModifierValu
 
 // @f4 0x1406842d0
 namespace ns_BSFaceGenBaseMorphExtraData_ctor_FffTriFileDataS {
-class BSFixedString;
 extern BSFixedString BSFaceGenBaseMorphExtraData_sTag;
 class NiExtraData {
 public:

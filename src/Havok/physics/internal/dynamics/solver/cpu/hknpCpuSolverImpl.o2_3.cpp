@@ -2,6 +2,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hknpSolverInfo.h"
 
 // @f4 0x141a7c4e0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -19,7 +20,6 @@ extern const hkVector4f hknpMotionUtil_piTo512_hknpCpuSolverImpl;	// hknpMotionU
 extern const hkVector4f hknpMotionUtil_nearlyOne_hknpCpuSolverImpl;	// hknpMotionUtil_nearlyOne
 extern const hkVector4f hknpMotionUtil_max255_hknpCpuSolverImpl;	// hknpMotionUtil_max255
 
-struct hknpSolverInfo;
 
 class hknpBody
 {

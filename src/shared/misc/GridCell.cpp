@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include "shared/ManagedObject.h"
 #include "shared/SearchValue.h"
+#include "shared/GridArray.h"
 
 // @f4 0x1401d2c30
 namespace ns_GridCellArray_dtor {
@@ -715,13 +716,6 @@ public:
     TESObjectLAND* GetLand();
 };
 
-class GridArray
-{
-public:
-    void* vtbl;
-    char pad08[8];
-    unsigned int uiDimension; // +0x10
-};
 
 class GridCellArray : public GridArray
 {

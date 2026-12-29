@@ -7,6 +7,8 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/Batch.h"
+#include "shared/hclConstraintSet.h"
 
 // @f4 0x141f7b890
 namespace ns_hclBendStiffnessConstraintSetMx_ctor_hclBendStiffnessConstraintSetMxCpu {
@@ -16,7 +18,6 @@ extern const unsigned char hclBendStiffnessConstraintSetMx_vftable[];
 // hclConstraintSet::hclConstraintSet  // src: PDB 1.10.155
 void hclConstraintSet_ctor_hclConstraintSetType(void* apThis, unsigned int auiType);
 
-struct Batch;
 struct Single;
 
 // src: PDB 1.10.155
@@ -35,11 +36,6 @@ struct hkArray
     }
 };
 
-// src: PDB 1.10.155
-struct hkBool
-{
-    char m_bool;
-};
 
 // src: PDB 1.10.155
 struct hclBendStiffnessConstraintSetMx
@@ -199,10 +195,6 @@ struct hkMonitorStream {
     }
 };
 
-class hclConstraintSet : public hkReferencedObject {
-    hkStringPtr m_name;
-    unsigned m_type;
-};
 
 template <class Batch>
 struct hclMxBatchReaderCpu {

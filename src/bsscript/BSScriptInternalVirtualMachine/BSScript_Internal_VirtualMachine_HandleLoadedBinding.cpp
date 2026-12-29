@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <string.h>
 #include <new>
+#include "shared/BSIntToType.h"
 
 void* BSScript_Internal_AttachedScript_scalar_deleting_dtor(void* apThis, unsigned int auiFlags);
 
@@ -28,10 +29,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 }
 
-template <int TypeValue>
-struct BSIntToType
-{
-};
 
 namespace BSCRC32
 {

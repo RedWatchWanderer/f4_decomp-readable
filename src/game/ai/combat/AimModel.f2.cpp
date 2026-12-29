@@ -3,16 +3,11 @@
 #include "Setting.h"
 #include "TESObjectREFR.h"
 #include "MagicTarget.h"
+#include "NiPoint2.h"
+#include "IMovementInterface.h"
 
 // @f4 0x1408422f0
 namespace ns_AimModel_Update {
-// src: PC_PDB_2019 (NiPoint2: class, two floats)
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
 
 // src: reasoned name (the zero point the recoil diminish spring pulls toward)
 extern const NiPoint2 NiPoint2_ZERO;
@@ -66,10 +61,6 @@ enum GUN_STATE
 // src: PC_PDB_2019 IMovementState (bspathfinding/imovementstate.h, size 0x8); DoGetSprinting is slot 31 and the
 // movement speed getter slot 5, as the calls below read them
 
-struct IMovementInterface
-{
-    virtual ~IMovementInterface();
-};
 
 struct IMovementState : public IMovementInterface
 {

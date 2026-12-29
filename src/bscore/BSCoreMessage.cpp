@@ -7,6 +7,7 @@
 #include <Windows.h>
 #include <new>
 #include "MemoryManager.h"
+#include "BSTEventSink.h"
 
 // @f4 0x141b15ca0
 namespace ns_BSCoreMessage_RegisterSink {
@@ -377,8 +378,6 @@ public:
     }
 };
 
-template <class Event>
-class BSTEventSink;
 
 namespace BSCoreMessage
 {

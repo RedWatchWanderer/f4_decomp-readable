@@ -11,6 +11,14 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include <new>
+#include "hknpCollisionTypes.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTSetKeyValuePolicy.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/CombatObjectBase.h"
+#include "BSTEventSource.h"
 
 class BGSLocation;
 class TESWorldSpace;
@@ -253,9 +261,6 @@ struct LoadFlagsHolder {
     uint32_t uiFlags;            // 0x360
 };
 
-struct hknpBodyId {
-    hkUint32 m_serialAndIndex;
-};
 
 class hknpThreadSafetyCheck {
 public:
@@ -400,10 +405,6 @@ struct WorldWriteLocker {
     int iMode;
 };
 
-class BSTArrayIteratorBase {
-public:
-    ~BSTArrayIteratorBase() {}
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
@@ -553,11 +554,7 @@ namespace BGSWaterCollisionManager {
     };
 }
 
-struct BSTScatterTableDefaultKVStorage {};
-struct BSTSetKeyValuePolicy {};
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
-template <class K, class V, class S> struct BSTScatterTableEntry {};
-template <class E> struct BSTScatterTableHeapAllocator {};
 template <class K, class V, class S, class H, class A, int N> struct BSTScatterTableTraits {};
 
 struct BSTSetEntry {
@@ -645,7 +642,6 @@ public:
     }
 };
 
-class CombatObjectBase;
 
 typedef BSTScatterTableTraits<uint64_t, NiPointer<CombatObjectBase>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<uint64_t>,
     BSTScatterTableHeapAllocator<BSTScatterTableEntry<uint64_t, NiPointer<CombatObjectBase>, BSTScatterTableDefaultKVStorage> >, 8> CombatObjectMapTraits;
@@ -712,8 +708,6 @@ namespace BSGraphics {
 void BSGraphics_Renderer_Lock(BSGraphics::Renderer* apRenderer);
 void BSGraphics_Renderer_Unlock(BSGraphics::Renderer* apRenderer);
 
-template <class T>
-class BSTEventSource;
 
 struct EndLoadGameEvent {
 };

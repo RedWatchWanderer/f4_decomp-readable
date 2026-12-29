@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include <string.h>
 #include "shared/BGSSaveLoadScrapBuffer.h"
+#include "NiPoint3A.h"
+#include "shared/NiQuaternion.h"
 
 // @f4 0x140d069a0
 namespace ns_BGSLoadGameBuffer_ctor {
@@ -323,7 +325,6 @@ namespace ns_BGSLoadGameBuffer_LoadData_NiMatrix3 {
 // src: PC_PDB_2019 0x140d06e60
 // src: reasoned from the loader layout, reads packed quaternions and expands them to rotation matrices
 
-struct NiMatrix3 { float m[12]; };
 struct NiQuaternion { unsigned long long q[2]; };
 
 extern "C" void NiQuaternion_ToRotation(const NiQuaternion* self, NiMatrix3* out);
@@ -357,8 +358,6 @@ void BGSLoadGameBuffer_LoadData_NiMatrix3(BGSLoadGameBuffer* self, NiMatrix3* ou
 
 // @f4 0x140d06ee0
 namespace ns_BGSLoadGameBuffer_LoadData_NiPoint3A {
-// src: PC_PDB_2019 0x140d06ee0
-struct NiPoint3A { uint8_t pad[0xc]; };
 
 struct Buffer
 {
@@ -534,11 +533,6 @@ namespace BSUtilities
 float ConvertHalfToFloat(unsigned short half); // ConvertHalfToFloat
 }
 
-class NiQuaternion
-{
-public:
-    float w, x, y, z;
-};
 
 class BGSLoadGameBuffer
 {

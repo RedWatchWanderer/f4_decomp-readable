@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "Setting.h"
+#include "NiPointer.h"
 
 // @f4 0x14083bbb0
 namespace ns_DialogueCameraState_UpdateCamera {
@@ -38,16 +39,6 @@ public:
   void ToRotation(NiMatrix3 &rot) const throw();
 };
 
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() throw() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  T *operator->() const { return m_pObject; }
-};
 class NiUpdateData {
 public:
   NiUpdateData() throw()

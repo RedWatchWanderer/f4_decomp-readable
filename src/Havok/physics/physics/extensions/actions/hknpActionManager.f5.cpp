@@ -1,6 +1,7 @@
 // Functions of Havok/physics/physics/extensions/actions/hknpActionManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkBitFieldStorage.h"
 
 // @f4 0x1414d50b0
 namespace ns_hknpActionManager_addAction {
@@ -53,11 +54,6 @@ namespace hkAlgorithm {
     }
 }
 
-template <typename Storage>
-struct hkBitFieldStorage {
-    Storage m_words;
-    int m_numBits;
-};
 
 template <typename Storage>
 class hkBitFieldBase {

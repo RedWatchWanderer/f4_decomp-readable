@@ -19,6 +19,12 @@
 #include "shared/PolymorphicObject.h"
 #include "shared/RefCounted.h"
 #include "BSFixedString.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "TESForm.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/IAIWorldLocation.h"
+#include "shared/IProcedureTreeExecState.h"
 
 // @f4 0x1406d8760
 namespace ns_BGSProcedureFlightGrab_lambda_3763db3e_ctor {
@@ -97,47 +103,7 @@ struct Record {
     volatile uint32_t flags;
 };
 
-// Receiver at 0x100 inside the dispatcher.
-struct DispatchSink {
-    uint32_t unk00;
-};
 
-// Global dispatcher; only the sink at 0x100 is used here.
-struct Dispatcher {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
-    uint64_t unkC8;
-    uint64_t unkD0;
-    uint64_t unkD8;
-    uint64_t unkE0;
-    uint64_t unkE8;
-    uint64_t unkF0;
-    uint64_t unkF8;
-    DispatchSink sink;
-};
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -570,7 +536,6 @@ void BGSProcedureFlightGrab_Process_Object::BGSProcedureFlightGrab_Process(BGSPr
 // @f4 0x1406d8a70
 namespace ns_BGSProcedureFlightGrab_InitSDM {
 class BGSProcedureFlightGrab; // src: RTTI
-class IProcedure;             // src: RTTI
 
 class BSFixedString // src: RTTI
 {
@@ -772,13 +737,6 @@ extern "C" void BGSProcedureFlightGrabExecState_CleanUp(Cls* self, void** arg)
 
 // @f4 0x1406d9660
 namespace ns_BGSProcedureFlightGrabExecState_SaveGame {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject
@@ -872,14 +830,6 @@ public:
 
 class CustomActorPackageData;
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    volatile long m_refCount;   // 08
-};
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
@@ -926,57 +876,8 @@ struct PathingStreamSaveGame
     BGSSaveGameBuffer* m_buffer;    // 08
 };
 
-// src: RTTI (IAIWorldLocation)
-class IAIWorldLocation
-{
-public:
-    virtual ~IAIWorldLocation();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void vf0a();
-    virtual void vf0b();
-    virtual void vf0c();
-    virtual void vf0d();
-    virtual void vf0e();
-    virtual void vf0f();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    // src: reasoned name (slot 23, the type name saved before the location)
-    virtual const BSFixedString& GetSaveTypeName() const;
-    virtual void SaveGame(BGSSaveFormBuffer* buffer) const;       // slot 24
-};
 
-// src: RTTI (IPackageData)
-class IPackageData
-{
-public:
-    virtual ~IPackageData();
-};
 
-// src: PC_PDB_2019 (IProcedureTreeExecState)
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, CustomActorPackageData* apCustomData);   // slot 6
-};
 
 // src: PC_PDB_2019 (BGSProcedureFlightGrabExecState)
 class BGSProcedureFlightGrabExecState : public IProcedureTreeExecState
@@ -1419,11 +1320,6 @@ template BGSProcedureTyped<BGSProcedureBase, kProcedureFlightGrabParamTypes>::BG
 namespace ns_BGSProcedureFlightGrab_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedureFlightGrab)
 
-struct BGSProcedureParamInfo
-{
-    const char* name;
-    uint32_t type;
-};
 
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -1586,7 +1482,6 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureFlightGrabExecState(Polymorp
 
 // @f4 0x1406da060
 namespace ns_BSTDerivedCreator_BGSProcedureFlightGrab_IProcedure_scalar_deleting_dtor {
-class IProcedure;
 
 // Interface for factory creators producing objects of type T.
 template <class T>

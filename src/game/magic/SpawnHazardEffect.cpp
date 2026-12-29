@@ -19,6 +19,11 @@
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
+#include "Actor.h"
+#include "shared/HandleManager.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "IAnimationGraphManagerHolder.h"
 
 // @f4 0x140d57540
 namespace ns_SpawnHazardEffect_lambda_3917b636_operator_call {
@@ -423,7 +428,6 @@ public:
     void* Allocate(size_t size, uint32_t alignment, bool aligned) throw();
 };
 
-class Actor;
 class MagicItem;
 class EffectItem;
 
@@ -457,7 +461,6 @@ ActiveEffect* SpawnHazardEffect::Instantiate(Actor* apCaster, MagicItem* apSpell
 
 // @f4 0x140d57c80
 namespace ns_SpawnHazardEffect_SpawnHazard {
-class HandleManager;
 class ActorCause;
 class BGSHazard;
 class TESObjectCELL;
@@ -537,26 +540,8 @@ template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 };
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class Event>
-class BSTEventSource {
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*> pSinksA;
-    BSTArray<BSTEventSink<Event>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;
-    uint8_t cNotifying;
-};
 
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 

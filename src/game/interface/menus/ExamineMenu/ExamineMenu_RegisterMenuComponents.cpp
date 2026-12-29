@@ -10,6 +10,9 @@
 #include "TESForm.h"
 #include <new>
 #include <memory>
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSGFxDisplayObject.h"
+#include "shared/BSInputEventUser.h"
 
 // src: PC_PDB_2019 0x140b1f9e0 (function name, parameter and the locals gfxMenuBase and itemLoc)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -225,21 +228,6 @@ public:
     const T* pCurrent;
 };
 
-// src: PDB 1.10.155 (class BSTArrayIterator: the base, the constructor, operator* and operator++)
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-public:
-    BSTArrayIterator(T* apItem) : BSTArrayConstIterator<T>(apItem) {}
-    ~BSTArrayIterator() {}
-
-    T& operator*() const { return *const_cast<T*>(this->pCurrent); }
-    BSTArrayIterator& operator++()
-    {
-        ++this->pCurrent;
-        return *this;
-    }
-};
 
 // src: PDB 1.10.155 (class BSTArray over the kit's allocator and base: begin, end, AddUninitialized and Add)
 template <class T, class TAllocator>
@@ -423,14 +411,6 @@ namespace UIUtils
     void PlayMenuSound(const char* apSoundName);
 }
 
-// src: PDB 1.10.155 (base, size, the virtual destructor)
-class BSGFxDisplayObject
-{
-public:
-    virtual ~BSGFxDisplayObject();
-
-    uint8_t unknown008[0x48];
-};
 
 // src: PC_PDB_2019 0x1420f1d90 (CreateAndSetFiltersToHUD); src: PDB 1.10.155 (base, size, the virtual destructor)
 class BSGFxShaderFXTarget : public BSGFxDisplayObject
@@ -443,14 +423,6 @@ public:
     uint8_t unknown050[0x60];
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x10)
-class BSInputEventUser
-{
-public:
-    virtual ~BSInputEventUser();
-
-    uint8_t unknown008[0x8];
-};
 
 // src: PC_PDB_2019 0x14128b630 (SetModelScreenPosition); src: PDB 1.10.155 (base, size)
 class Inventory3DManager : public BSInputEventUser

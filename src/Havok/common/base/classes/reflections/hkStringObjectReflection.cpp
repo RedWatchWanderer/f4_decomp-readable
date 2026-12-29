@@ -3,6 +3,8 @@
 #include <cstdint>
 #include <intrin.h>
 #include <stdint.h>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141de5e60
 namespace ns_finishLoadedObjecthkStringObject {
@@ -85,11 +87,6 @@ namespace ns_hkStringObject_ctor {
 // src: PC_PDB_2019 0x141de5ed0
 // hkStringObject constructor: installs the vtable and starts the string member empty.
 
-class hkFinishLoadedObjectFlag
-{
-public:
-	int m_finishing;
-};
 
 class __declspec(align(16)) hkStringPtr
 {
@@ -141,12 +138,6 @@ extern "C" __declspec(dllimport) void* TlsGetValue(uint32_t);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
 class hkReferencedObject {
 public:
@@ -155,10 +146,6 @@ public:
     uint16_t m_memSizeAndFlags;
 };
 
-class hkStringPtr {
-public:
-    const char* m_stringAndFlag;
-};
 
 class hkStringObject : public hkReferencedObject {
 public:

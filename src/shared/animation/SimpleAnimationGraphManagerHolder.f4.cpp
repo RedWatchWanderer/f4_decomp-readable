@@ -5,6 +5,12 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <cstring>
+#include "shared/FixedLengthMemoryManagementPol.h"
+#include "shared/BSStringT.h"
+#include "shared/BSStaticStringT.h"
+#include "BSScrapArray.h"
+#include "BSTArray_inst.h"
+#include "IAnimationGraphManagerHolder.h"
 
 // @f4 0x1408217b0
 namespace ns_SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_BSScrapArray {
@@ -38,21 +44,7 @@ public:
 
 enum IO_TASK_PRIORITY {};
 enum BS_TASK_STATE {};
-class FixedLengthMemoryManagementPol;
-template<class T, int Capacity, class Policy> class BSStringT {
-    T buffer[Capacity]; // fixed-capacity string storage
-    T* pString;
-    unsigned short sLen, sMaxLen;
-};
-template<int Capacity> class BSStaticStringT :
-    public BSStringT<char, Capacity, FixedLengthMemoryManagementPol> {};
 class ScrapHeap;
-class BSScrapArrayAllocator {
-    ScrapHeap* heap;
-    void* data;
-    unsigned uiCapacity;
-};
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
 template<class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
 
 template<class T> class NiPointer {
@@ -154,10 +146,6 @@ public:
     }
 private:
     SimpleAnimationGraphManagerHolder* holder;
-};
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder();
 };
 class BSAnimationGraphManager;
 struct BSTSmartPointerIntrusiveRefCount;

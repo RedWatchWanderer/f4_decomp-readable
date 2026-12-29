@@ -1,6 +1,8 @@
 // Functions of shared/formcomponents/TESForm in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "TESForm.h"
+#include "MemoryManager.h"
 
 // @f4 0x1401556a0
 namespace ns_BGSTypedFormValuePair_Load {
@@ -65,7 +67,6 @@ struct BSTTuple
     T2 second;
 };
 
-class TESForm;
 
 // A form record header.
 struct FORM
@@ -187,7 +188,6 @@ extern TESFile *TESFile_GetIndexFile(TESFile *, unsigned);
 extern void TESFile_AdjustFormIDFileIndex(const TESFile *, unsigned &);
 extern TESForm *TESForm_GetFormByNumericID(unsigned);
 extern __declspec(thread) unsigned etMemContextS;
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);

@@ -26,6 +26,15 @@
 #include "havok_base.h"
 #include "NiPointer.h"
 #include "BSIntrusiveRefCounted.h"
+#include "shared/HandleManager.h"
+#include "BSTSingletonSDM.h"
+#include "BSHandleRefObject.h"
+#include "shared/TESObjectWEAP.h"
+#include "shared/BGSObjectInstanceT.h"
+#include "BSScrapArray.h"
+#include "NiAVObject.h"
+#include "hknpCollisionTypes.h"
+#include "shared/CFilter.h"
 
 // @f4 0x140fa9d90
 namespace ns_Explosion_Manager_Add {
@@ -74,7 +83,6 @@ public:
     BSPointerHandle(const BSPointerHandle& arOther) : Handle(arOther) {}
 };
 
-class HandleManager;
 
 template <typename T, typename Manager>
 class BSPointerHandleManagerInterface
@@ -111,17 +119,7 @@ public:
     }
 };
 
-template <typename T>
-struct BSTSingletonSDMOpStaticBuffer
-{
-};
 
-template <typename T, template <typename> class Op = BSTSingletonSDMOpStaticBuffer>
-class BSTSingletonSDM
-{
-public:
-    uint8_t m_pad;
-};
 
 class TESObjectREFR
 {
@@ -198,7 +196,6 @@ public:
     Handle id;
 };
 
-class HandleManager;
 template <class T, class M> class BSPointerHandleManagerInterface {
 public:
     static BSPointerHandle<T> CreateHandle(T* object);
@@ -479,32 +476,8 @@ public:
 	T& operator[](uint32_t index) { return ((T*)this->data)[index]; }
 };
 
-class TESForm
-{
-public:
-	virtual ~TESForm();
 
-	char pad08[0x20 - 0x8];
-};
 
-class BSHandleRefObject
-{
-public:
-	virtual ~BSHandleRefObject();
-	virtual void DeleteThis();
-
-	void DecRefCount()
-	{
-		if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-			DeleteThis();
-	}
-
-	long m_uiRefCount;
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 template <class T> class NiPointer
 {
@@ -542,7 +515,6 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointe
 {
 };
 
-class HandleManager;
 
 template <class T, class Manager> class BSPointerHandleManagerInterface
 {
@@ -675,13 +647,11 @@ void ExplosionManager::Explosion_Manager_RemoveAtChecked(uint32_t auiIndex)
 namespace ns_Explosion_SpawnExplosion {
 class BGSExplosion;
 class EffectItem;
-class HandleManager;
 class MagicCaster;
 class MagicItem;
 class NiLight;
 class NonActorMagicCaster;
 class TESObjectCELL;
-class TESObjectWEAP;
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -768,12 +738,6 @@ struct hknpClosestUniqueBodyIdHitCollector {
 };
 
 
-template <class T>
-class BGSObjectInstanceT {
-public:
-    TESForm* pForm;
-    void* pInstanceData;
-};
 
 class Explosion : public TESObjectREFR {
 public:
@@ -937,10 +901,6 @@ struct NiPoint3 {
         z = p.z;
     }
 };
-class MemoryManager {
-  public:
-    void Deallocate(void *, bool);
-};
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
@@ -962,17 +922,12 @@ template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
   public:
     unsigned value;
 };
-template <class T, class Storage> class BSPointerHandle : public Storage {
-  public:
-    BSPointerHandle() {}
-};
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 class TESBoundObject;
 class TESDataHandler;
 class TESForm;
 class TESLeveledList;
-class Actor;
 struct TESWorldSpace;
 struct TESObjectCELL;
 struct RefCount {
@@ -991,15 +946,7 @@ struct ReferenceMethods {
     void (*SetActorCause)(TESObjectREFR *, ActorCause *);
 };
 
-class BSScrapArrayAllocator;
 extern void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator *self);
-class BSScrapArrayAllocator {
-  public:
-    void *heap;
-    void *data;
-    unsigned capacity;
-    void Deallocate() { BSScrapArrayAllocator_Deallocate(this); }
-};
 extern void BSTArrayBase_ctor(BSTArrayBase *self);
 extern void BSTArrayBase_dtor(BSTArrayBase *self);
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase *self, BSTArrayAllocatorFunctor<BSScrapArrayAllocator> &arFunctor,
@@ -1280,7 +1227,6 @@ struct SharedPtr
     }
 };
 
-class TESObjectREFR;
 
 
 class MagicCaster
@@ -1659,7 +1605,6 @@ public:
     ActorValueInfo* pSkill;   // +0x120
 };
 
-class TESForm;
 
 class TESObjectWEAP {
 public:
@@ -1925,7 +1870,6 @@ public:
     Handle kHandle;
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -2053,12 +1997,7 @@ Explosion::ExplosionTarget* Explosion::AddTarget(TESObjectREFR* apRef, bool abFl
 namespace ns_Explosion_ApplyForces {
 #define VSLOT(n) virtual void VirtualSlot##n();
 
-class NiAVObject;
 
-struct hknpBodyId
-{
-    uint32_t m_serialAndIndex;
-};
 
 // stand-in for hknpCollisionResult (0x60 bytes)
 struct hknpCollisionResult
@@ -2169,15 +2108,6 @@ public:
     bhkWorld* GetHavokWorld();
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 template <class T>
 class NiPointer
@@ -2322,7 +2252,6 @@ struct MemoryContextScope
     uint32_t saved;
 };
 
-class NiAVObject;
 
 namespace BSResource
 {
@@ -2574,7 +2503,6 @@ class BGSExplosion {
     char components[0xd8];
     BGSExplosionData Data;
 };
-class NiAVObject;
 extern TESObjectREFR* TESObjectREFR_FindReferenceFor3D(NiAVObject*);
 
 class bhkRagdollPenetrationUtil : public BSIntrusiveRefCounted {
@@ -2595,13 +2523,6 @@ template <> class BSTSmartPointer<bhkRagdollPenetrationUtil, BSTSmartPointerIntr
 };
 
 class hknpBSWorld;
-struct hknpBodyId {
-    unsigned value;
-};
-class CFilter {
-  public:
-    unsigned uiFilter;
-};
 class bhkNPCollisionObject {
   public:
     char objectState[0x10];
@@ -3192,7 +3113,6 @@ struct Monitor
     }
 };
 
-class Actor;
 class NiNode;
 class BGSBodyPartData;
 class Explosion;

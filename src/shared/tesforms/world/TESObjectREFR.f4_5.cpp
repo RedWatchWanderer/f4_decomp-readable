@@ -1,11 +1,12 @@
 // Functions of shared/tesforms/world/TESObjectREFR in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiAVObject.h"
+#include "shared/BGSEquipIndex.h"
 
 // @f4 0x14040a190
 namespace ns_TESObjectREFR_RemoveAmmo {
 class Actor;
-class NiAVObject;
 class TESObjectREFR;
 
 extern "C" char MemoryManager_Instance_cbuffer[];
@@ -79,9 +80,6 @@ private:
     T* pointer;
 };
 
-class BGSEquipIndex {
-    uint32_t index;
-};
 
 struct LOADED_REF_DATA {
     void* loadedState;

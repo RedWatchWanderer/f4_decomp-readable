@@ -11,12 +11,10 @@
 #include "shared/RefCountedBlock.h"
 #include "shared/RemovedEntry.h"
 #include "BSFixedString.h"
+#include "shared/ScatterEntry.h"
 
 // @f4 0x1412d4f20
 namespace ns_GameScript_FragmentSystem_GetQuestFragment {
-struct BSFixedString {
-    const char* pData;
-};
 
 extern "C" {
     extern uint8_t MemoryManager_Instance_cbuffer;
@@ -184,9 +182,6 @@ bool FragmentSystem::GetQuestFragment(uint32_t formId, uint32_t stageId, uint32_
 
 // @f4 0x1412d6820
 namespace ns_GameScript_FragmentSystem_GetSceneActionFragment {
-struct BSFixedString {
-    const char* pData;
-};
 
 extern "C" {
     extern uint8_t MemoryManager_Instance_cbuffer;
@@ -337,9 +332,6 @@ bool FragmentSystem::GetSceneActionFragment(uint32_t formId, uint32_t subId, BSF
 
 // @f4 0x1412d7c20
 namespace ns_GameScript_FragmentSystem_GetPerkEntryFragment {
-struct BSFixedString {
-    const char* pData;
-};
 
 extern "C" {
     extern uint8_t MemoryManager_Instance_cbuffer;
@@ -490,9 +482,6 @@ bool FragmentSystem::GetPerkEntryFragment(uint32_t formId, uint32_t subId, BSFix
 
 // @f4 0x1412d8120
 namespace ns_GameScript_FragmentSystem_GetTerminalMenuItemFragment {
-struct BSFixedString {
-    const char* pData;
-};
 
 extern "C" {
     extern uint8_t MemoryManager_Instance_cbuffer;
@@ -4158,7 +4147,6 @@ void BSTSmartPointer_dtor_PackageFragments(P1_196* p1)
 
 // @f4 0x1412dc610
 namespace ns_BSTSmartPointer_dtor_PerkFragments {
-struct MemoryManager;
 
 struct RefCounted
 {
@@ -4198,7 +4186,6 @@ void BSTSmartPointer_dtor_PerkFragments(Reference* reference)
 
 // @f4 0x1412dc670
 namespace ns_BSTSmartPointer_dtor_QuestFragments {
-struct MemoryManager;
 
 struct RefCounted
 {
@@ -4238,7 +4225,6 @@ void BSTSmartPointer_dtor_QuestFragments(Reference* reference)
 
 // @f4 0x1412dc6d0
 namespace ns_BSTSmartPointer_dtor_QuestStageFragments {
-struct MemoryManager;
 
 struct RefCounted
 {
@@ -4306,7 +4292,6 @@ void BSTSmartPointer_dtor_SceneFragments(RefCountedBuffer* const* reference)
 
 // @f4 0x1412dc790
 namespace ns_BSTSmartPointer_dtor_TerminalFragments {
-struct MemoryManager;
 
 struct RefCounted
 {
@@ -7067,12 +7052,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint32_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 // src: modding community
 struct BSTScatterTable;
@@ -7166,12 +7145,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint32_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 // src: modding community
 struct BSTScatterTable;
@@ -7265,12 +7238,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint32_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 // src: modding community
 struct BSTScatterTable;
@@ -7364,12 +7331,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint32_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 // src: modding community
 struct BSTScatterTable;
@@ -7463,12 +7424,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint32_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 // src: modding community
 struct BSTScatterTable;
@@ -7562,12 +7517,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint32_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 // src: modding community
 struct BSTScatterTable;
@@ -7749,12 +7698,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint32_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 // src: modding community
 struct BSTScatterTable;
@@ -8625,12 +8568,6 @@ bool BSTScatterTableBase_RemoveImpl_TerminalFragments(FormTable* table, const ui
 
 // @f4 0x1412e09c0
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_9 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -8682,12 +8619,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 
 // @f4 0x1412e0b10
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptFragmentSystem_2 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -8739,12 +8670,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_
 
 // @f4 0x1412e0c60
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_10 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -8796,12 +8721,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 
 // @f4 0x1412e0db0
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_11 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -8853,12 +8772,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 
 // @f4 0x1412e0f00
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_12 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -8910,12 +8823,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 
 // @f4 0x1412e1050
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_13 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -8967,12 +8874,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 
 // @f4 0x1412e11a0
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_14 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -9024,12 +8925,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 
 // @f4 0x1412e12f0
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_15 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -9081,12 +8976,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 
 // @f4 0x1412e1440
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_16 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

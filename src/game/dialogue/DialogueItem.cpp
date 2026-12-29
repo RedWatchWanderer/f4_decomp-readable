@@ -683,15 +683,6 @@ void DialogueItem::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 
 // @f4 0x140ca0f70
 namespace ns_DialogueItem_LoadGame {
-// src: PC_PDB_2019
-class MemoryManager
-{
-public:
-    void* Allocate(size_t auiSize, uint32_t auiAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apInstance, uint32_t* apState);
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;     // the memory manager singleton
 extern uint32_t MemoryManager_Instance_uiinitFence;          // its initialization fence (2 = ready)

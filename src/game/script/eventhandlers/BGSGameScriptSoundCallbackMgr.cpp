@@ -10,6 +10,8 @@
 #include "shared/HashMap.h"
 #include "shared/InstancePool.h"
 #include "shared/PoolState.h"
+#include "BSTArray_inst.h"
+#include "shared/ScatterEntry.h"
 
 // @f4 0x141355b00
 namespace ns_GameScript_SoundCallbackMgr_ctor {
@@ -1077,11 +1079,6 @@ public:
     bool bUseStreamBuffer;          // 18
 };
 
-// src: PC_PDB_2019 (BSTArray<T, Allocator>, reduced)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 namespace GameScript
 {
@@ -1805,12 +1802,6 @@ void* BSTScatterTableBase_RemoveImpl_SoundMgrInternal(UnkMap* map, const uint32_
 
 // @f4 0x141357b10
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptSoundCallbackMgr_2 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

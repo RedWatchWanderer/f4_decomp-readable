@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <windows.h>
 #include <new>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141dee2b0
 namespace ns_finishLoadedObjecthknpTriangleShape {
@@ -42,13 +43,6 @@ namespace ns_getVtablehknpTriangleShape {
 // Returns the vtable pointer a freshly constructed triangle shape carries in its
 // first word.
 
-class hkFinishLoadedObjectFlag
-{
-public:
-    hkFinishLoadedObjectFlag() : m_finishLoadedObject(0) {}
-
-    int m_finishLoadedObject;
-};
 
 class hknpTriangleShape
 {

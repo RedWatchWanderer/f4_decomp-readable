@@ -9,6 +9,8 @@
 #include <float.h>
 #include <math.h>
 #include <new>
+#include "shared/BSNavmeshEdgeExtraInfo.h"
+#include "NiPointer.h"
 
 // @f4 0x1424b1450
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -112,7 +114,6 @@ public:
 
 struct BSNavmeshClosedDoorInfo;
 class BSNavmeshCoverEdge;
-struct BSNavmeshEdgeExtraInfo;
 class BSNavmeshInfo;
 class BSNavmeshObstacleData;
 class BSNavmeshObstacleUndoData;
@@ -123,7 +124,6 @@ struct BSNavmeshWaypoint;
 class BSPathingCell;
 template <class T0, class T1, template <class, class> class T2> class BSTHashMap;
 template <class T0> struct BSTSmartPointerIntrusiveRefCount;
-template <class T0> class NiPointer;
 template <class TA, class TB> struct BSTDefaultScatterTable;
 template <class TA, class TB> class BSTSmartPointer;
 

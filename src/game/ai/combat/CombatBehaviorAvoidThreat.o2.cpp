@@ -11,6 +11,8 @@
 #include "shared/NiRefObj.h"
 #include "shared/OpNot.h"
 #include "shared/SourceStruct.h"
+#include "shared/BehaviorFrame.h"
+#include "shared/BehaviorFrames.h"
 
 // @f4 0x1410f1210
 namespace ns_CombatPathT_StartRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat {
@@ -174,18 +176,6 @@ void CombatBehaviorImmediateFallbackSelector<NextChildSelector>::Update()
 // @f4 0x1410f1390
 namespace ns_CombatBehaviorTreeNodeEvaluateFunction_Update_CombatBehaviorContextAvoidThreat {
 struct CombatBehaviorTreeNode;
-struct BehaviorFrame {
-    const CombatBehaviorTreeNode* node;
-    unsigned int offset;
-};
-struct BehaviorFrames {
-    unsigned int capacity;
-    union { BehaviorFrame* heap; BehaviorFrame local[16]; } storage;
-    unsigned int size;
-    const BehaviorFrame* data() const {
-        return (capacity & 0x80000000) ? storage.local : storage.heap;
-    }
-};
 class CombatBehaviorThread {
 public:
     struct ObjectPtr {

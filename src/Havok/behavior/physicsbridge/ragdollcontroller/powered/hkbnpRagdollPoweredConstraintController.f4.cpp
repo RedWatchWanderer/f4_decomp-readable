@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hknpConstraintIdDiscriminant.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x1419c0c20
 namespace ns_hkbnpRagdollPoweredConstraintController_updateJointMotors {
@@ -9,7 +11,6 @@ struct __declspec(align(16)) hkbPoweredRagdollControlData {
   float m_maxForce, m_tau, m_damping;
   float m_proportionalRecoveryVelocity, m_constantRecoveryVelocity;
 };
-struct hknpConstraintIdDiscriminant;
 typedef hkHandle<unsigned, 0x7fffffff, hknpConstraintIdDiscriminant>
     ConstraintId;
 
@@ -44,11 +45,6 @@ class hkpRagdollConstraintData : public hkpConstraintData {};
 extern hkpConstraintMotor *hkpRagdollConstraintData_getPlaneMotor(const hkpRagdollConstraintData *);
 extern hkpConstraintMotor *hkpRagdollConstraintData_getConeMotor(const hkpRagdollConstraintData *);
 extern hkpConstraintMotor *hkpRagdollConstraintData_getTwistMotor(const hkpRagdollConstraintData *);
-class hknpThreadSafetyCheck {
-public:
-  void acquireReadAccess();
-  void releaseReadAccess();
-};
 class WorldReadAccess {
   hknpThreadSafetyCheck &check;
 
@@ -193,14 +189,6 @@ public:
     hknpConstraint* m_constraints;
 };
 
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-
-    unsigned char m_padding00_40[0x40];
-};
 
 struct hknpReadAccessGuard
 {

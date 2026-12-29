@@ -4,6 +4,7 @@
 #include <utility>
 #include <windows.h>
 #include <intrin.h>
+#include "shared/BSSystemFile.h"
 
 // @f4 0x141b473a0
 namespace ns_BSSystemFile_ctor_BSSystemFile_Win32 {
@@ -650,11 +651,6 @@ struct FileOverlapped {
     void* hEvent;                   // 0x18
 };
 
-// src: PDB 1.10.155
-struct BSSystemFile {
-    unsigned int uiFlags;  // 0x00
-    void* hFile;           // 0x08
-};
 
 // src: PDB 1.10.155
 struct BSSystemFileAsyncFunctor {

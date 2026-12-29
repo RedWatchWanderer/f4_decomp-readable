@@ -2,22 +2,14 @@
 #define HK_DISABLE_ALL_MATH_CONSTRUCTORS
 #include "hkcdRay.h"
 #include "havok_base.h"
+#include "shared/hknpQueryFilterData.h"
+#include "hknpCollisionTypes.h"
 
 struct hknpShapeTagCodec;
 struct hknpShapeKeyMask;
-struct hknpQueryFilterData;
 struct hknpCollisionQueryContext {
     void *m_dispatcher;
     hknpShapeTagCodec *m_shapeTagCodec;
-};
-class hknpShape : public hkReferencedObject {
-  public:
-    unsigned short m_flags;
-    unsigned char m_numShapeKeyBits, m_dispatchType;
-    float m_convexRadius;
-    virtual int getType() const;
-    virtual int calcSize() const;
-    virtual void calcAabb(const hkTransformf &, hkAabb &) const;
 };
 struct hknpShapeCastQuery {
     char m_collisionQuery[32];

@@ -3,6 +3,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1419c2220
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
@@ -13,7 +14,6 @@ namespace ns_hknpRagdollUtils_reorderPhysicsSystem {
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION 1
 #define HK_DISABLE_OLD_VECTOR4_INTERFACE 1
 
-class hknpShape;
 class hkLocalFrame : public hkReferencedObject
 {
 };
@@ -136,8 +136,6 @@ struct hknpBodyId
     int m_serialAndIndex;
 };
 
-struct hknpMaterial;
-struct hknpMotionProperties;
 struct hknpMotionCinfo;
 
 // src: PC_PDB_2019 (member layout)

@@ -16,6 +16,13 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "BSFixedString.h"
+#include "shared/BGSObjectInstance.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BGSObjectInstanceT.h"
+#include "BSTArray_inst.h"
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x1406d5e50
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -29,7 +36,6 @@ class BGSLoadFormBuffer;
 class BGSPreviewTransform;
 class BGSSaveFormBuffer;
 class BGSSoundTagComponent;
-class BSFixedString;
 class BGSInventoryList;
 class BSPathingRequest;
 class ExtraDataList;
@@ -393,7 +399,6 @@ class BGSBehaviorRootData;
 class BGSDialogueBranch;
 class BGSEquipSlot;
 class BGSLocation;
-class BGSObjectInstance;
 class BGSOutfit;
 class BGSScene;
 class BSFaceGenNiNode;
@@ -422,7 +427,6 @@ struct BSAnimationUpdateData;
 struct hknpBodyId;
 class hkVector4f;
 enum BIPED_OBJECT {};
-enum BGSEquipIndex {};
 enum IO_TASK_PRIORITY {};
 enum ITEM_REMOVE_REASON {};
 enum RESET_3D_FLAGS {};
@@ -442,7 +446,6 @@ namespace MagicSystem
 {
     enum CastingSource {};
 }
-template <class T0> class BGSObjectInstanceT;
 template <class T0> class BSScrapArray;
 template <int I0> class BSStaticStringT;
 
@@ -728,7 +731,6 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > BGSProcedureFleeE
 
 // @f4 0x1406d6240
 namespace ns_BGSProcedureFleeExecState_CreateAvoidNodeArray {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) unsigned etMemContextS;
@@ -784,8 +786,6 @@ public:
     char field;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 typedef BSTArray<unsigned, BSTArrayHeapAllocator> AvoidRefs;
 
 struct AvoidIterator {
@@ -931,43 +931,6 @@ public:
     virtual bool IsDead(bool abNotEssential) const;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : pObject(apObject)
-    {
-        if (pObject)
-            pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& arPointer) : pObject(arPointer.pObject)
-    {
-        if (pObject)
-            pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (pObject != apObject)
-        {
-            T* pOld = pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
-
-    T* pObject;
-};
 
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle
@@ -999,7 +962,6 @@ public:
     Handle kHandle;
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface

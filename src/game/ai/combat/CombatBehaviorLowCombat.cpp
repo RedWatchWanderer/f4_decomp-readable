@@ -16,6 +16,8 @@
 #include "shared/NiRefObj.h"
 #include "shared/PopStackObject.h"
 #include "shared/RefCounted.h"
+#include "Actor.h"
+#include "shared/CombatState.h"
 
 // @f4 0x14115bbb0
 namespace ns_CombatBehaviorLowCombat_lambda_3763db3e_ctor {
@@ -541,7 +543,6 @@ extern "C" void CombatBehaviorFunc2_operator_cast_float_float_TESObjectREFR(void
 
 // @f4 0x14115cf60
 namespace ns_CombatBehaviorExpression_operator_cast_float_CombatBehaviorFunc2 {
-class Actor;
 class TESObjectREFR;
 
 class CombatBehaviorTree {
@@ -1832,7 +1833,6 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorPursueTarget_GetType()
 // @f4 0x14115e440
 namespace ns_CombatBehaviorTreeValueNodeT_GetValue_TESObjectREFR {
 // src: RTTI
-class Actor;
 
 namespace CombatBehaviorTree
 {
@@ -1851,12 +1851,6 @@ namespace CombatBehaviorTree
 	};
 }
 
-// src: PC_PDB_2019 0x14115e440
-class CombatState
-{
-public:
-	bool IsFlagSet() const;
-};
 
 CombatState* CombatBehaviorController_GetCurrentCombatState();
 

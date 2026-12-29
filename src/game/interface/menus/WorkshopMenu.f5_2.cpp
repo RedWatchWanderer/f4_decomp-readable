@@ -7,6 +7,8 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
+#include "TESObjectREFR.h"
+#include "NiAVObject.h"
 
 // @f4 0x140bf3410
 namespace ns_WorkshopMenu_LoadDisplay3D {
@@ -71,9 +73,7 @@ public:
   unsigned formID;
 };
 class TESBoundObject;
-class TESObjectREFR;
 
-class NiAVObject;
 class NiNode {
 public:
   virtual void Unk_00();

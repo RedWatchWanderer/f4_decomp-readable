@@ -13,6 +13,13 @@
 #include "shared/ScatterEntry.h"
 #include "shared/ScatterTable.h"
 #include "shared/TableEntry.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "NiPointer.h"
+#include "shared/ScatterTableEntry.h"
+#include "shared/HashEntry.h"
+#include "MemoryManager.h"
 
 // @f4 0x141dd4190
 namespace ns_bhkCharRigidBodyManager_RegisterCharRigidBodyController {
@@ -23,10 +30,7 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned __int64 pointer, unsigned int seed);
 }
 
-struct BSTScatterTableDefaultKVStorage;
 template <class Key> struct BSTScatterTableDefaultHashPolicy;
-template <class Key, class Value, class Storage> struct BSTScatterTableEntry;
-template <class Entry> struct BSTScatterTableHeapAllocator;
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned InitialSize>
 struct BSTScatterTableTraits {
@@ -732,8 +736,6 @@ extern const char str_Et[];
 struct hkTaskGraph;
 class bhkNPCollisionObject;
 
-template<class T>
-class NiPointer;
 
 template<class T, class Allocator>
 class BSTArray
@@ -841,12 +843,6 @@ uint32_t BSCRC32_CRC_bhkCharRigidBodyController_BSIntToType(uint64_t* source, ui
 
 // @f4 0x141dd4a00
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_bhkCharRigidBodyController {
-struct ScatterTableEntry
-{
-    uint64_t key;
-    uint32_t value;
-    ScatterTableEntry* next;
-};
 
 struct ScatterTable
 {
@@ -893,12 +889,6 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
 
 // @f4 0x141dd4b00
 namespace ns_BSTScatterTableKernel_GetAt_bhkCharRigidBodyController_NoOpPreviousValueFunctor {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
 
 struct HashTableHeader
 {
@@ -1355,12 +1345,6 @@ void MoveHeapArrayItemsOfSize8(uint8_t* array, uint32_t dest, uint32_t source, u
 
 // @f4 0x141dd54c0
 namespace ns_BSTScatterTableKernel_QContainsKey_bhkCharRigidBodyController {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
 
 struct HashTableHeader
 {
@@ -1450,10 +1434,6 @@ bool ScatterTable::BSTScatterTableBase_QContainsKeyImpl_bhkCharRigidBodyControll
 
 // @f4 0x141dd55c0
 namespace ns_BSTScatterTableBase_Rehash_bhkCharRigidBodyController {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
 
 struct ScatterEntry
 {
@@ -1688,12 +1668,6 @@ namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_bhkCharRigidBodyControlle
 // Folds an eight-byte value into a CRC-32 hash, writing the result.
 void BSCRC32_GenerateCRC_uint64(unsigned int* a_result, unsigned __int64 a_value, unsigned int a_seed);
 
-// One entry of the scatter table as far as this function needs it: the key and the next entry of the chain.
-struct ScatterEntry
-{
-	unsigned __int64 m_key;           // 00
-	ScatterEntry* m_next;   // 08
-};
 
 // A scatter (open hash) table keyed by an eight-byte value, its entries at +0x20.
 struct ScatterTable
@@ -1829,12 +1803,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 extern "C" unsigned long hkMonitorStream_m_instance;
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* object;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase

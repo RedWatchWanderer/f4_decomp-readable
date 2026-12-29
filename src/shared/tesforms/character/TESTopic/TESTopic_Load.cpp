@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 void *__cdecl operator new[](size_t);
 
@@ -155,7 +156,6 @@ static inline unsigned HashFormPointer(const void *p) {
   BSCRC32_GenerateCRC_uint64(value, reinterpret_cast<unsigned __int64>(p), 0);
   return value;
 }
-struct NoOpPreviousValueFunctor {};
 struct QuestTopicTable {
   char header[32];
   void *entries;

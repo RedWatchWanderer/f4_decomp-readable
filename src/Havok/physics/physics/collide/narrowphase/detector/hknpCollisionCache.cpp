@@ -1,10 +1,10 @@
 // Functions of Havok/physics/physics/collide/narrowphase/detector/hknpCollisionCache in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1418ecda0
 namespace ns_hknpCollisionCache_destructAndKillJacobian {
-struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {};
 class hknpThreadSafetyCheck {
 public:
   template <int Mode> struct Accessor;
@@ -18,22 +18,10 @@ template <int Mode> struct hknpThreadSafetyCheck::Accessor {
 };
 
 struct hknpMaterialId : hkHandle<unsigned short, 65535, struct hknpMaterialIdBaseDiscriminant> {};
-struct hknpBodyQualityId : hkHandle<unsigned char, 255, struct hknpBodyQualityIdBaseDiscriminant> {};
-struct hknpBody {
-  char transformAndMotion[0x70];
-  hknpMaterialId m_materialId;
-  hknpBodyQualityId m_qualityId;
-  char motionAndShapeState[29];
-};
 class hknpMotion;
 class hknpShape;
 class hknpMaterial {
   char properties[80];
-};
-struct hknpBodyQuality {
-  int m_priority;
-  unsigned m_supportedFlags, m_requestedFlags;
-  float m_contactCachingRelativeMovementThreshold;
 };
 class hknpMaterialLibrary {
 public:

@@ -8,6 +8,8 @@
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x140779f40
 namespace ns_PathingLockData_CanTraverse_bool {
@@ -15,15 +17,6 @@ class TESActorBase;
 class Actor;
 class PlayerCharacter;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
 class BSUntypedPointerHandle
@@ -37,21 +30,6 @@ class BSPointerHandle : public Handle
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class TESForm
 {
@@ -96,7 +74,6 @@ public:
     __declspec(noalias) static bool GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject);
 };
 
-class HandleManager;
 
 inline NiPointer<TESObjectREFR> GetRefSmartPointer(const BSPointerHandle<TESObjectREFR>& ahHandle)
 {
@@ -223,7 +200,6 @@ bool PathingLockData::CanTraverse(const BSTSmartPointer<BSPathingDoor>& aspDoor,
 
 // @f4 0x14077a150
 namespace ns_PathingLockData_Write {
-class HandleManager;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>

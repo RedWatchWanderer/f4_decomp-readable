@@ -20,6 +20,17 @@
 #include "shared/BSTSmallArrayHeapAllocatorCore.h"
 #include "shared/IMenu.h"
 #include "shared/SWFToCodeFunctionHandler.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "shared/NiColor.h"
+#include "shared/BSGFxShaderFXTarget.h"
+#include "BSTEventSink.h"
+#include "shared/BGSEquipIndex.h"
+#include "BaseFormComponent.h"
+#include "shared/BGSPreloadable.h"
+#include "shared/HandleManager.h"
+#include "BSTEventSource.h"
+#include "shared/BSTValueRequestEvent.h"
 
 // @f4 0x140bd3a50
 namespace ns_VATSMenu_ctor {
@@ -65,23 +76,7 @@ enum BackgroundColorTypes {
     kBackgroundColor_Normal = 0,
     kBackgroundColor_HUD = 1,
 };
-// A colour.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class NiColor {
-public:
-    NiColor(float r, float g, float b) : r(r), g(g), b(b) {}
-    float r;
-    float g;
-    float b;
-};
 
-// A display object drawn with the game's shader effects.  src: PC_PDB_2019 (class name)
-class BSGFxShaderFXTarget {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void CreateAndSetFiltersToHUD(HUDColorTypes type, float alpha);
-    void EnableShadedBackground(BackgroundColorTypes type, float alpha);
-    void EnableShadedBackground(const NiColor& color, float alpha);
-};
 
 // A movie object the game holds.  src: PC_PDB_2019 (class name)
 class BSGFxObject {
@@ -177,12 +172,6 @@ public:
     uint8_t pad90[0x50];
 };
 
-// A receiver of one kind of event.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
@@ -337,8 +326,6 @@ public:
 // The Pip-Boy singleton.  src: PC_PDB_2019 (PipboyManager* pinstanceS)
 extern PipboyManager* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 
-class TESObjectREFR;
-class TESForm;
 
 // Instance data of an object (a weapon's own values).  src: PC_PDB_2019 (class name); layout src: reasoned (the
 // virtual destructor, the count at +8)
@@ -382,11 +369,6 @@ public:
     BSTSmartPointer<TBO_InstanceData> instanceData;
 };
 
-// Which hand's equipment.  src: PC_PDB_2019 (class name)
-class BGSEquipIndex {
-public:
-    unsigned int index;
-};
 // The default equip index.  src: reasoned
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 
@@ -496,12 +478,6 @@ class GameMenuBase : public IMenu {
 
 struct MenuOpenCloseEvent;
 
-// A receiver of one event type.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 // The VATS menu.  src: PC_PDB_2019 (class name and layout)
 class VATSMenu : public GameMenuBase, public BSTEventSink<MenuOpenCloseEvent> {
@@ -591,21 +567,7 @@ public:
     virtual bool HasKeyword(const BGSKeyword*, const TBO_InstanceData*) const;
 };
 
-// Partial declarations. Field names below describe inferred roles.
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
-class TESForm : public BaseFormComponent
-{
-    void* SourceFiles; // TESFileContainer in the pdb
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 class TESObject : public TESForm
 {
@@ -662,9 +624,6 @@ class BGSEquipType : public BaseFormComponent
     uint64_t uiUnknown8; // meaning unknown
 };
 
-class BGSPreloadable : public BaseFormComponent
-{
-};
 
 class BGSMessageIcon : public BaseFormComponent
 {
@@ -845,17 +804,12 @@ public:
   Methods *methods;
   unsigned moveFlags, weaponFlags;
 };
-class BGSEquipIndex {
-public:
-  unsigned index;
-};
 template <unsigned A, unsigned B> class BSUntypedPointerHandle {
 public:
   unsigned value;
   BSUntypedPointerHandle() {}
   BSUntypedPointerHandle(const BSUntypedPointerHandle &o) : value(o.value) {}
 };
-template <class T, class Base> class BSPointerHandle : public Base {};
 
 class BSHandleRefObject {
 public:
@@ -1086,61 +1040,10 @@ void VATSMenuPrivate::GameState::ChangeState(MenuStateIndex aeNewState) {
 
 // @f4 0x140bd8680
 namespace ns_VATSMenuPrivate_VatsMenuObj_SelectPart {
-class NiAVObject;
 class TaskQueueInterface;
 class VatsEffectTarget;
 
-// src: PC_PDB_2019 NiPointer<T>
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
 
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(const NiPointer& arPtr)
-    {
-        T* pOld = m_pObject;
-        T* pNew = arPtr.m_pObject;
-        if (pOld != pNew)
-        {
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-// src: PC_PDB_2019 NiAVObject
-class NiAVObject : public NiRefObject
-{
-};
 
 // src: PC_PDB_2019 TESObjectREFR (TESForm at +0x0, BSHandleRefObject at +0x20; slot 140 at +0x460 is Get3D)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -1393,7 +1296,6 @@ namespace VATSMenuPrivate
 
 // @f4 0x140bda7e0
 namespace ns_VATSMenuPrivate_VatsMenuObj_CollectTargetableParts {
-class NiAVObject : public NiRefObject {};
 template <class T> class NiPointer {
 public:
   T *m_pObject;
@@ -1657,18 +1559,6 @@ void VatsMenuObj::CollectTargetableParts() {
 namespace ns_VATSMenuPrivate_VatsMenuObj_FindNewPartSelection {
 // src: PC_PDB_2019 0x140bdabc0
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 namespace VATSMenuPrivate {
 
@@ -1783,7 +1673,6 @@ public:
   char actorBases[0x58];
   ActorValueOwner values;
 };
-class MemoryManager;
 class UIMessageQueue;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
@@ -1873,94 +1762,11 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle
 {
 };
-class HandleManager;
 class ExtraDataList;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    long DecRefCount()
-    {
-        long lRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lRefCount == 0)
-            DeleteThis();
-        return lRefCount;
-    }
 
-    long m_uiRefCount;   // +0x08
-};
 
-// The low 10 bits of the count are references, the rest are handle data.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* const& apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-class TESForm
-{
-public:
-    // Placeholders for virtual slots this function does not use (keep the slot offsets).
-    virtual void Unused000(), Unused008(), Unused010(), Unused018(), Unused020(), Unused028();
-    virtual void Unused030(), Unused038(), Unused040(), Unused048(), Unused050(), Unused058();
-    virtual void Unused060(), Unused068(), Unused070(), Unused078(), Unused080(), Unused088();
-    virtual void Unused090(), Unused098(), Unused0A0(), Unused0A8(), Unused0B0(), Unused0B8();
-    virtual void Unused0C0(), Unused0C8(), Unused0D0(), Unused0D8(), Unused0E0(), Unused0E8();
-    virtual void Unused0F0(), Unused0F8(), Unused100(), Unused108(), Unused110(), Unused118();
-    virtual void Unused120(), Unused128(), Unused130(), Unused138(), Unused140(), Unused148();
-    virtual void Unused150(), Unused158(), Unused160(), Unused168(), Unused170(), Unused178();
-    virtual void Unused180(), Unused188(), Unused190(), Unused198(), Unused1A0(), Unused1A8();
-    virtual void Unused1B0(), Unused1B8(), Unused1C0(), Unused1C8(), Unused1D0(), Unused1D8();
-    virtual void Unused1E0(), Unused1E8(), Unused1F0(), Unused1F8(), Unused200(), Unused208();
-    virtual void Unused210(), Unused218(), Unused220(), Unused228(), Unused230(), Unused238();
-    virtual void Unused240(), Unused248();
-
-    uint64_t uiUnknown8;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -2377,7 +2183,6 @@ void Projectile_Manager_ForEachProjectile_lambda_e70009a0(ItemContainer* self, v
 
 // @f4 0x140be2440
 namespace ns_ProcessLists_ForHighProcessArray_lambda_ad3e34fb {
-class HandleManager;
 
 namespace ActorSounds {
     void StopAllLoopingFireSounds(const Actor& aActor);
@@ -2651,18 +2456,10 @@ public:
 };
 
 struct ApplyColorUpdateEvent;
-template <class Event> class BSTEventSource;
 enum BSEventNotifyControl {
     kContinue = 0,
 };
 
-// A receiver of one event type.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 // The HUD colours.  src: modding community (CommonLibF4)
 enum HUDColorTypes {
@@ -2767,15 +2564,7 @@ struct BSTOptional {
     bool hasValue;
 };
 
-template <class E>
-class BSTValueRequestEvent;
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual int ProcessEvent(const T& a_event, void* a_source) = 0;
-};
 
 template <class T>
 class BSTEventSource {
@@ -2955,18 +2744,10 @@ public:
 };
 
 struct ApplyColorUpdateEvent;
-template <class Event> class BSTEventSource;
 enum BSEventNotifyControl {
     kContinue = 0,
 };
 
-// A receiver of one event type.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 // The HUD colours.  src: modding community (CommonLibF4)
 enum HUDColorTypes {
@@ -3199,9 +2980,7 @@ template <class T, uint32_t N>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * N> > {
 };
 
-class TESObjectREFR;
 class BGSBodyPart;
-class NiAVObject;
 
 namespace VATSMenuPrivate {
 
@@ -3263,36 +3042,7 @@ namespace ns_BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_
 // void BSTArray<VATSMenuPrivate::ActionInfo, BSTSmallArrayHeapAllocator<168> >::Clear(bool abFreeMemory)
 // (Game/Interface/Menus/VATSMenu.cpp): releases each action's references and, when asked, frees the storage.
 
-// src: modding community (NiRefObject)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;   // 08
-};
-
-// src: modding community (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore)
 class BSTSmallArrayHeapAllocatorCore
@@ -3478,24 +3228,8 @@ IMenu* TMenuFactory<VATSMenu, &VATSMenuPrivate::VATSMenuName>::CreateMenu(UIMess
 // @f4 0x140be6580
 namespace ns_BSTArray_DestructItems_3_2944 {
 
-template <class T> class NiPointer {
-public:
-    ~NiPointer() {
-        if (ptr)
-            ptr->DecRefCount();
-    }
 
-private:
-    T* ptr;
-};
 
-class NiAVObject : public NiRefObject {};
-
-class TESForm {
-protected:
-    virtual ~TESForm();
-    unsigned char formData[0x18];
-};
 class BGSBodyPart;
 namespace ActionPoints { enum Action : int; }
 namespace VATSMenuPrivate {

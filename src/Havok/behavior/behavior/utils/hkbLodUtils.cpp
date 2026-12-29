@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
 
 // @f4 0x1418a6340
 namespace ns_hkbLodUtils_initPoseFromPartialPoseLocal_hkbGeneratorOutput {
@@ -43,7 +44,6 @@ class hkLocalFrame;
 class hkaBone;
 class hkaSkeleton;
 class hkbGeneratorOutput;
-class hkbGeneratorPartitionInfo;
 class hkbLodUtils;
 // Havok/behavior/behavior/utils/hkblodutils.h:21  (size 0x1)
 class hkbLodUtils
@@ -463,13 +463,6 @@ struct HeapAllocator
 
 extern HeapAllocator hkContainerHeapAllocator_s_alloc;
 
-template<typename T>
-struct hkArrayBase
-{
-    T*        m_data;            // +00
-    int       m_size;            // +08
-    int       m_capacityAndFlags;// +0C
-};
 
 template<typename T>
 struct hkLocalArray : hkArrayBase<T>  // src: PDB 1.10.155

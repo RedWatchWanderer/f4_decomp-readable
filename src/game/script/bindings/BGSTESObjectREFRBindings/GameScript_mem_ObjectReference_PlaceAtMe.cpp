@@ -1,5 +1,6 @@
 #include "BSFixedString.h"
 #include "TESObjectREFR.h"
+#include "shared/HandleManager.h"
 
 namespace BSScript {
 class ICachedErrorMessage {
@@ -98,7 +99,6 @@ struct HandleEntry {
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   typedef BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> HandleType;

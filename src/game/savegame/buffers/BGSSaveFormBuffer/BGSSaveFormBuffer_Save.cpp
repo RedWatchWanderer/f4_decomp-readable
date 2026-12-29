@@ -1,6 +1,8 @@
 #include "MemoryManager.h"
+#include "TESForm.h"
+#include "shared/BGSSaveLoadBuffer.h"
+#include "shared/BGSChangeFlags.h"
 
-class TESForm;
 
 // src: PC_PDB_2019 0x141b13f70, 0x141b14580
 class ScrapHeap {
@@ -71,11 +73,6 @@ namespace BGSSaveLoadUtilities {
     };
 }
 
-// src: PC_PDB_2019
-class BGSSaveLoadBuffer {
-public:
-    char* pBuffer;
-};
 
 // src: PC_PDB_2019
 class BGSSaveGameBuffer {
@@ -99,11 +96,6 @@ struct BGSNumericIDIndex {
     unsigned char cData3;
 };
 
-// src: PC_PDB_2019
-class BGSChangeFlags {
-public:
-    int iFlags;
-};
 
 // src: PC_PDB_2019 0x140d098a0
 struct BGSSaveLoadFormInfo {

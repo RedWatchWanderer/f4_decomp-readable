@@ -8,6 +8,9 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141884710
 namespace ns_hknpEaseConstraintsAction_loosenConstraints {
@@ -451,40 +454,9 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x141885180
 namespace ns_hkArrayBase_float_expandBy {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
 
-    hkResultEnum m_enum;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqElem, int sizeElem);
-
-    // Copies tcopy into n elements (the POD path assigns).
-    template<typename T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            t[i] = tcopy;
-        }
-    }
-};
 
 template<typename T>
 class hkArrayBase
@@ -556,10 +528,6 @@ namespace ns_hknpArrayAction_getBodies {
 // Havok physics action types this accessor uses. The shared headers do not declare them.
 // src: PC_PDB_2019 0x141885260
 
-struct hknpBodyId
-{
-    unsigned int m_value; // 0x00
-};
 
 template <typename T>
 class hkArray

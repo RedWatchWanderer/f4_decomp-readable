@@ -18,6 +18,7 @@
 #include "NiTransform.h"
 #include <DirectXMath.h>
 #include <xmmintrin.h>
+#include "shared/ProcessLists.h"
 
 struct _RTL_CRITICAL_SECTION;
 typedef _RTL_CRITICAL_SECTION CRITICAL_SECTION;
@@ -104,7 +105,6 @@ class NiTexture;
 class TESObjectCELL;
 class BSMultiBound;
 class NiNode;
-class ProcessLists;
 
 extern const NiRTTI BSTempEffectScreenSpaceDecal_ms_RTTI;
 extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;

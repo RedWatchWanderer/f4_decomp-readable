@@ -1,10 +1,10 @@
 // Functions of shared/magic/BGSDualCastData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
+#include "MemoryManager.h"
 
 // @f4 0x14006c280
 namespace ns_ConcreteFormFactory_BGSDualCastData_133_Create {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);

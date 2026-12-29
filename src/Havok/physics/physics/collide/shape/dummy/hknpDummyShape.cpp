@@ -9,6 +9,7 @@
 #include "shared/GameObject.h"
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
+#include "havok_base.h"
 
 // @f4 0x141e25090
 namespace ns_hknpDummyShape_ctor {
@@ -137,8 +138,6 @@ void hknpDummyShape_dtor(hknpDummyShape* self)
 
 // @f4 0x141e251c0
 namespace ns_hknpDummyShape_setHalfExtents {
-struct hkVector4f { __m128 m_quad; };
-struct hkAabb { hkVector4f m_min; hkVector4f m_max; };
 
 extern "C" void hknpDummyShape_setAabb(void* shape, const hkAabb& aabb);
 
@@ -203,15 +202,6 @@ namespace ns_hknpDummyShape_scalar_deleting_dtor {
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 class hkMemoryRouter
 {
@@ -230,11 +220,6 @@ inline hkMemoryRouter& hkMemoryRouter::getInstance()
     return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
 }
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {
@@ -349,10 +334,6 @@ void hknpDummyShape_queryPointImpl() {
 
 // @f4 0x141e253c0
 namespace ns_hkAabb_setFromPoint {
-class hkVector4f {
-public:
-    __m128 m_quad;
-};
 
 class hkAabb {
 public:

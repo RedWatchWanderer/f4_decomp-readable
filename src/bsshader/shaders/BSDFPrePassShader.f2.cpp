@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "NiPoint2.h"
 #include <stdint.h>
+#include "NiPointer.h"
 
 // @f4 0x142862870
 namespace ns_BSDFPrePassShader_SetupMaterial {
@@ -105,14 +106,6 @@ struct ID3D11DeviceContext
 };
 
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 namespace BSGraphics
 {

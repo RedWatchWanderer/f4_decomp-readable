@@ -16,6 +16,8 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "shared/FormFactoryBase.h"
 #include "shared/TESMagicTargetForm.h"
+#include "ActorValueOwner.h"
+#include "Actor.h"
 
 // @f4 0x14069b100
 namespace ns_ActorValue_dtor {
@@ -72,7 +74,6 @@ Obj::~Obj()
 
 // @f4 0x14069f050
 namespace ns_ActorValue_RegisterActorValue {
-class ActorValueOwner;
 struct ActorValueInfo;
 
 // Callback that derives one actor value from another.  src: PDB 1.10.155
@@ -183,8 +184,6 @@ ActorValueInfo* ActorValue::RegisterActorValue(int aiOldActorValue, const char* 
 
 // @f4 0x14069f210
 namespace ns_ActorValueInfo_ctor_int {
-class Actor;
-class ActorValueOwner;
 namespace ActorValue { enum AVType { Attribute }; }
 class TESForm {
 public:
@@ -193,7 +192,6 @@ public:
     char data[18];
     unsigned char formType;
 };
-class BGSLocalizedString { public: const char *text; BGSLocalizedString(); };
 class TESFullName { public: virtual ~TESFullName(); BGSLocalizedString fullName; };
 class TESDescription { public: virtual ~TESDescription(); TESDescription(); char data[16]; };
 struct EditorIDString {
@@ -342,8 +340,6 @@ public:
     uint16_t sMaxLength;
 };
 
-class Actor;
-class ActorValueOwner;
 namespace ActorValue {
     // The kind of an actor value.  src: PC_PDB_2019 (enum name); values src: reasoned
     enum AVType {
@@ -390,15 +386,8 @@ ActorValueInfo::ActorValueInfo()
 
 // @f4 0x14069fc30
 namespace ns_ActorValueInfo_SetFormEditorID {
-class Actor;
 class ActorValueInfo;
-class DynamicMemoryManagementPol;
 
-// src: PC_PDB_2019, localized string member of ActorValueInfo
-class BGSLocalizedString
-{
-    BSFixedString text;  // src: reasoned from the localized string handle
-};
 
 // src: RTTI, full-name component
 class TESFullName : public BaseFormComponent

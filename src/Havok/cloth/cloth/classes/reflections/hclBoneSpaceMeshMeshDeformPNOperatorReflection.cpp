@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include <limits.h>
 #include <xmmintrin.h>
+#include "shared/Part.h"
+#include "havok_base.h"
 
 // @f4 0x141df5e80
 namespace ns_cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPNOperator {
@@ -337,7 +339,7 @@ void ScratchArray::hkArray_dtor_hclBoneSpaceDeformer_TwoBlendEntryBlock()
 
 // @f4 0x141df6320
 namespace ns_hclBoneSpaceDeformer_dtor {
-struct Heap;struct HeapVtable{void* v0;void* v1;void* v2;void* v3;void (*Free)(Heap*,void*,int);};struct Heap{HeapVtable* vtable;void Free(void* p,int n){vtable->Free(this,p,n);}};extern Heap hkContainerHeapAllocator_s_alloc;extern void* hkBaseObject_vftable[];struct Array{void* data;int count,capacity;void Clear(int stride){count=0;if(capacity>=0)hkContainerHeapAllocator_s_alloc.Free(data,(capacity&0x3fffffff)*stride);data=0;capacity=0x80000000u;}};struct Part{void* data;void hkStringPtr_dtor();};struct Object{Array a,b,c,d,e;void hclBoneSpaceDeformer_dtor();};void Object::hclBoneSpaceDeformer_dtor(){e.Clear(1);d.Clear(64);c.Clear(48);b.Clear(48);a.Clear(48);}
+struct Heap;struct HeapVtable{void* v0;void* v1;void* v2;void* v3;void (*Free)(Heap*,void*,int);};struct Heap{HeapVtable* vtable;void Free(void* p,int n){vtable->Free(this,p,n);}};extern Heap hkContainerHeapAllocator_s_alloc;extern void* hkBaseObject_vftable[];struct Array{void* data;int count,capacity;void Clear(int stride){count=0;if(capacity>=0)hkContainerHeapAllocator_s_alloc.Free(data,(capacity&0x3fffffff)*stride);data=0;capacity=0x80000000u;}};struct Object{Array a,b,c,d,e;void hclBoneSpaceDeformer_dtor();};void Object::hclBoneSpaceDeformer_dtor(){e.Clear(1);d.Clear(64);c.Clear(48);b.Clear(48);a.Clear(48);}
 }   // namespace ns_hclBoneSpaceDeformer_dtor
 
 // @f4 0x141df6460
@@ -523,16 +525,6 @@ void Buffer::hkArrayBase_hclBoneSpaceDeformer_FourBlendEntryBlock_clearAndDeallo
 
 // @f4 0x141df6610
 namespace ns_hkArrayBase_hclBoneSpaceDeformer_LocalBlockPN_clearAndDeallocate {
-// Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
-class hkMemoryAllocator {
-public:
-    // Slot order: src: reasoned (bufFree is slot 4)
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* block, int numBytes);
-    virtual void* bufAlloc(int& numBytes);
-    virtual void bufFree(void* buffer, int numBytes);
-};
 
 // class key unknown (no RTTI)
 class hclBoneSpaceDeformer {
@@ -747,13 +739,6 @@ void hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockPN(hkArray48* sel
 
 // @f4 0x141df68e0
 namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockUnpackedPN {
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
 struct hkArray48 {
@@ -863,13 +848,6 @@ void hkArray_clearAndDeallocate_ThreeBlendEntryBlock(hkArray48* self) {
 
 // @f4 0x141df6a00
 namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_TwoBlendEntryBlock {
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
 struct hkArray48 {

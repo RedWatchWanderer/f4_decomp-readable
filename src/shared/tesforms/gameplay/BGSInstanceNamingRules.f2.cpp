@@ -2,6 +2,9 @@
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "TESForm.h"
+#include "Setting.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/BSStringT.h"
 
 // @f4 0x1402d37f0
 namespace ns_BGSInstanceNamingRules_lambda_95f940ff_operator_call {
@@ -14,8 +17,6 @@ template <class T> class BSScrapArray;
 class TESBoundObject;
 class TBO_InstanceData;
 class BGSObjectInstanceExtra;
-class GameSettingCollection;
-template <class T> class SettingT;
 
 namespace BSContainer
 {
@@ -170,9 +171,7 @@ public:
     static const char* GetFullName(const TESForm* apObj);
 };
 
-class DynamicMemoryManagementPol;
 
-template <class TCharType, int TCharLimit, class TAllocPolicy> class BSStringT;
 
 // src: PDB 1.10.155 (class template BSStringT specialized for char: members, operator+=; size 0x10)
 template <>

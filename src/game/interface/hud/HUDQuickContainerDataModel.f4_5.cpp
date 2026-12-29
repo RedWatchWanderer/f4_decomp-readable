@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include <new>
 #include "shared/InvInterfaceStateChangeEvent.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140a96230
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -17,7 +18,6 @@ namespace ns_HUDQuickContainerDataModel_lambda_6e1e0665_operator_call {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class TESObjectREFR;
 class TESBoundObject;
 
 template <int A, int B>

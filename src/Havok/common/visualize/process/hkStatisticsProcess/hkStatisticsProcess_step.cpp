@@ -5,6 +5,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
 
 class hkClass;
 class hkDebugDisplayHandler;
@@ -155,14 +156,6 @@ extern unsigned int hkStatisticsProcess_protocolVersion;   // hkStatisticsProces
 extern const hkStructureLayout::LayoutRules hkStructureLayout_MsvcWin32LayoutRules;   // hkStructureLayout::MsvcWin32LayoutRules
 extern const hkClass hkMonitorStreamStringMapClass;   // hkMonitorStreamStringMapClass
 
-// src: Havok 2013.2 Common/Base/Monitor/hkMonitorStream.h:48-150
-struct hkMonitorStream
-{
-    char* m_start;
-    char* m_end;
-    char* m_capacity;
-    char* m_capacityMinus16;
-};
 
 // src: Havok 2013.2 Common/Base/System/Io/Writer/Array/hkArrayStreamWriter.h:180-256
 class hkArrayStreamWriter : public hkStreamWriter

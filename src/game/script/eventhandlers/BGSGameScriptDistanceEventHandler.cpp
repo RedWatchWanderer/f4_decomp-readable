@@ -23,6 +23,10 @@
 #include "shared/RefObj.h"
 #include "shared/RefStub.h"
 #include "shared/StringHandle.h"
+#include "shared/ScriptTypeInfo.h"
+#include "shared/ScriptObjectRef.h"
+#include "BSFixedString.h"
+#include "shared/FixedString.h"
 
 // @f4 0x14147a360
 namespace ns_BGSGameScriptDistanceEventHandler_lambda_a734f8ba_operator_call {
@@ -948,14 +952,6 @@ namespace ns_BGSGameScriptDistanceEventHandler_lambda_a3690e09_operator_call {
 // Thread-local memory context id.
 extern __declspec(thread) int etMemContextS;
 
-// Script type id: the raw kind in the low dword of an 8-byte value.
-union ScriptTypeInfo {
-    ScriptTypeInfo() {}
-    ScriptTypeInfo(uint32_t k) : raw(0) { kind = k; }
-
-    uint64_t raw;
-    uint32_t kind;
-};
 
 struct ScriptVariable;
 // Returns the variable's raw type id.
@@ -984,7 +980,6 @@ struct ScriptVariable {
 void BSScript_Variable_Cleanup(ScriptVariable* variable);
 
 class IVirtualMachine;
-class ScriptObjectRef;
 
 // Packs an object reference into a script variable.
 void BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptDistanceEventHandler(ScriptVariable* out, ScriptObjectRef* object, IVirtualMachine* vm);
@@ -1119,11 +1114,6 @@ bool BGSGameScriptDistanceEventHandler_lambda_0c70862c_operator_call(unsigned in
 
 // @f4 0x14147c540
 namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptDistanceEventHandler {
-// A pooled string handle.
-struct BSFixedString
-{
-    const char* data;                // 0x00
-};
 
 // Returns the handle's text.
 const char* BSFixedString_QString(const BSFixedString* string);
@@ -1971,9 +1961,6 @@ void BSScript_ErrorLogger_PostError_lambda_6706071d(void* logger, void* lambda, 
 
 // @f4 0x14147d890
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_24_BGSGameScriptDistanceEventHandler {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -2068,9 +2055,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_24_BGSGameScriptDistanceEve
 
 // @f4 0x14147d910
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_97_BGSGameScriptDistanceEventHandler {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -2165,9 +2149,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_97_BGSGameScriptDistanceEve
 
 // @f4 0x14147d990
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_403c2f17 {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -2262,9 +2243,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_403c2f17(Target* target, 
 
 // @f4 0x14147da10
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_7bc3597f {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -2378,10 +2356,6 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_403c2f17_ctor {
 struct ErrorContext;
 struct CachedErrorMessage;
 
-struct FixedString
-{
-    const char* text;
-};
 
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_403c2f17_vftable[];
 

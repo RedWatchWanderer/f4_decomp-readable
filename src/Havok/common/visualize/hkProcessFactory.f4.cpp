@@ -2,29 +2,14 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <new>
+#include "havok_base.h"
 
 // @f4 0x1419d0d90
 namespace ns_hkProcessFactory_ctor {
 extern void* (__stdcall *imp_TlsGetValue)(unsigned long index);   // TlsGetValue import slot
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter TLS index
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
-class hkMemoryRouter
-{
-public:
-    static hkMemoryRouter& getInstance() { return *(hkMemoryRouter*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-
-    char pad00[0x58];
-    hkMemoryAllocator* m_heap;          // 0x58
-};
 
 class hkCriticalSection
 {
@@ -39,19 +24,7 @@ public:
     char cs[0x28];
 };
 
-class hkReferencedObject
-{
-public:
-    hkReferencedObject() throw() : m_refAndSize(0xffff0001) {}
-    virtual ~hkReferencedObject();
 
-    uint32_t m_refAndSize;      // 0x08
-};
-
-template <class T>
-class hkSingleton
-{
-};
 
 struct ProcessIdPair
 {
@@ -59,14 +32,6 @@ struct ProcessIdPair
     void* b;
 };
 
-template <class T>
-struct hkArray
-{
-    hkArray() throw() : m_data(0), m_size(0), m_capacityAndFlags((int)0x80000000) {}
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 // src: RTTI (class name)
 class hkProcessFactory : public hkReferencedObject, public hkSingleton<hkProcessFactory>
@@ -100,57 +65,12 @@ public:
     virtual void bufFree(void* p, int numBytes);
 };
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };
-class hkMemoryRouter {
-public:
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    hkMemoryAllocator* m_heap;   // 58
-};
-template <typename T>
-class hkArray {
-public:
-    __forceinline ~hkArray() {
-        T* p = m_data;
-        for (int i = m_size - 1; i >= 0; --i)
-            p[i].~T();
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0)
-            hkContainerHeapAllocator::get().bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(T));
-        m_data = 0;
-        m_capacityAndFlags = 0x80000000;
-    }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-class hkBaseObject { public: virtual ~hkBaseObject() {} };
-class hkReferencedObject : public hkBaseObject {
-public:
-    uint32_t m_memSizeAndRefCount;   // 08
-};
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* lpCriticalSection);
 class hkCriticalSection {
 public:
     ~hkCriticalSection() { DeleteCriticalSection(&m_section); }
     static void operator delete(void* p) { hkMemoryRouter::getInstance().heap().blockFree(p, sizeof(hkCriticalSection)); }
     struct { uint64_t a, b, c, d, e; } m_section;
-};
-class hkStringPtr {
-public:
-    ~hkStringPtr();
-    const char* m_stringAndFlag;
 };
 class hkProcessFactory : public hkReferencedObject {
 public:
@@ -228,26 +148,9 @@ int hkProcessFactory::registerProcess(const char* viewerName, hkProcessCreationF
 
 // @f4 0x1419d15e0
 namespace ns_hkArrayBase_hkProcessFactory_ProcessIdPair_expandBy {
-class hkMemoryAllocator;
 
-enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
-struct hkResult
-{
-    hkResult(hkResultEnum value) : m_enum(value) {}
-    hkResultEnum m_enum;
-};
 
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& allocator, void* array, int capacity, int elementSize);
-};
 
-class hkStringPtr
-{
-public:
-    hkStringPtr();
-};
 
 namespace hkProcessFactory
 {
@@ -304,19 +207,7 @@ class hkPlacementNewArg;
 inline void* operator new(size_t, hkPlacementNewArg* p) throw() { return p; }
 inline void operator delete(void*, hkPlacementNewArg*) throw() {}
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult() {}
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 class hkMemoryAllocator
 {
@@ -350,17 +241,6 @@ struct hkContainerHeapAllocator
     static Allocator hkContainerHeapAllocator_s_alloc;
 };
 
-struct hkContainerTempAllocator
-{
-    struct Allocator : public hkMemoryAllocator
-    {
-    };
-
-    static hkMemoryAllocator& get(const void*) { return hkContainerTempAllocator_s_alloc; }
-
-    // hkContainerTempAllocator::s_alloc
-    static Allocator hkContainerTempAllocator_s_alloc;
-};
 
 class hkArrayUtil
 {
@@ -369,13 +249,6 @@ public:
     static void _reserveMore(hkMemoryAllocator& alloc, void* array, int elemSize);
 };
 
-class hkStringPtr
-{
-public:
-    hkStringPtr();
-
-    const char* m_stringAndFlag;
-};
 
 class hkProcess;
 class hkDisplayContext;

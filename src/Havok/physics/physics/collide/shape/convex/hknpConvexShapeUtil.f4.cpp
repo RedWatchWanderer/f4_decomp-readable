@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x14186fe90
 namespace ns_hknpConvexShapeUtil_getNumberOfUniqueVertices {
@@ -69,12 +70,6 @@ public:
     }
 };
 
-// src: Havok (hkcdVertex: a vertex whose W holds its index)
-class hkcdVertex : public hkVector4f
-{
-public:
-    __forceinline int getInt16W() const { return reinterpret_cast<const hkUint16*>(this)[6]; }
-};
 
 // src: Havok (hkRelArray: size and offset of an array stored after its owner)
 template <typename T>
@@ -88,12 +83,6 @@ public:
     hkUint16 m_offset;
 };
 
-// src: PC_PDB_2019 (hknpShape, 0x30; fields not used here)
-class hknpShape : public hkReferencedObject
-{
-public:
-    char m_pad10[0x20];
-};
 
 // src: PC_PDB_2019 (hknpConvexShape, 0x40)
 class hknpConvexShape : public hknpShape

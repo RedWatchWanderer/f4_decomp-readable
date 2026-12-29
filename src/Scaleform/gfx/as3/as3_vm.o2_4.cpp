@@ -9,6 +9,7 @@
 #include "shared/AbsoluteIndex.h"
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 #include "shared/SlotInfo.h"
+#include "shared/ASStringNode.h"
 
 // @f4 0x1420a6ed0
 namespace ns_Scaleform_HashNode_NodeRef_GetHash_Object {
@@ -8019,7 +8020,6 @@ namespace ns_Scaleform_GFx_AS3_Slots_GetSlotInfo {
 // src: Scaleform GFx 4.3.28 public source (GPL-3), Src/GFx/AS3/AS3_Traits.h; names and layouts from that header and the PDB.
 
 // Scaleform::GFx::AS3::Slots::GetSlotInfo, from Src/GFx/AS3/AS3_Traits.h (public GFx 4.3.28).
-struct ASStringNode;
 
 struct SlotPair {
     ASStringNode* Key;
@@ -8133,15 +8133,6 @@ struct SlotPair {
     SlotInfo Value;
 };
 
-struct AbsoluteIndex {
-    long long Index;
-    unsigned int Get() const { return static_cast<unsigned int>(Index); }
-    bool IsValid() const { return Index >= 0; }
-    bool operator<(unsigned long long other) const
-    {
-        return Index < 0 ? true : static_cast<unsigned long long>(Index) < other;
-    }
-};
 
 template<class T>
 struct ArrayLH {

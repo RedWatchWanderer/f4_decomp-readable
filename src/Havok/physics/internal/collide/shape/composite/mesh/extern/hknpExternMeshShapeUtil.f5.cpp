@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpQueryFilterData.h"
 
 // @f4 0x141602d80
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -11,10 +13,7 @@ namespace ns_hknpExternMeshShapeUtil_getClosestPointsToConvex {
 
 struct hknpShapeTagCodec;
 struct hknpCollisionQueryDispatcherBase;
-class hknpTriangleShape;
-class hknpBody;
 class hknpCollisionQueryCollector;
-class hknpConvexShape;
 struct hknpShapeKeyMask;
 
 // src: Havok 2014.1.0 SDK, hkLocalArray.h
@@ -74,9 +73,6 @@ public:
     void* m_properties;                 // 20
 };
 
-class hknpConvexShape : public hknpShape
-{
-};
 
 class hknpCompositeShape : public hknpShape
 {
@@ -219,12 +215,6 @@ struct hknpShapeQueryInfo
     hkVector4f m_shapeScaleOffset;       // 50
 };
 
-struct hknpQueryFilterData
-{
-    hkUint32 m_materialId;              // 00
-    hkUint32 m_collisionFilterInfo;     // 04
-    hkUint64 m_userData;                // 08
-};
 
 namespace hknpExternMeshShapeInternals
 {

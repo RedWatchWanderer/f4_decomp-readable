@@ -11,6 +11,7 @@
 #include <float.h>
 #include <cfloat>
 #include <cmath>
+#include "NiPoint3.h"
 
 // @f4 0x141c685b0
 namespace ns_NiPSysAirFieldModifier_IsEqual {
@@ -325,32 +326,6 @@ bool NiPSysAirFieldModifier::Update(float fTime, NiPSysData *pkData, NiPoint3 *a
 
 // @f4 0x141c69090
 namespace ns_NiPSysAirFieldModifier_ctor {
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-
-    NiPoint3& operator=(const NiPoint3& kPt) {
-        x = kPt.x;
-        y = kPt.y;
-        z = kPt.z;
-        return *this;
-    }
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-
-    bool operator==(const NiPoint3& kPt) const {
-        return (x == kPt.x) && (y == kPt.y) && (z == kPt.z);
-    }
-
-    void Unitize();
-};
 
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern const NiPoint3 NiPoint3_ZERO;

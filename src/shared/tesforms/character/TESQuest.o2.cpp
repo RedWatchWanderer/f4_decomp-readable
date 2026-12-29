@@ -37,6 +37,20 @@
 #include "shared/SlotBlock.h"
 #include "shared/TreeBlock.h"
 #include "shared/ValueChainNode.h"
+#include "TESObjectREFR.h"
+#include "shared/KeyObject.h"
+#include "BSFixedString.h"
+#include "BSExtraData.h"
+#include "BSReadWriteLock.h"
+#include "shared/HandleManager.h"
+#include "shared/RefPtr.h"
+#include "shared/ConditionCheckParams.h"
+#include "shared/FixedString.h"
+#include "Actor.h"
+#include "shared/BGSPackageDataList.h"
+#include "shared/TESCondition.h"
+#include "BSTArray_inst.h"
+#include "AIProcess.h"
 
 // @f4 0x1405edcf0
 namespace ns_BSTScrapSet_TESQuest_ctor {
@@ -125,11 +139,6 @@ uint64_t ConcreteFormFactory_TESQuest_80_ctor(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x1405ee010
 namespace ns_BGSLocationReferenceIDArray_ctor_TESQuest {
-// Reference-counted pointer member: its assignment operator keeps the count in
-// the header ahead of the pointee.
-struct RefPtr {
-    void* pointee;
-};
 
 // Assigns the reference-counted pointer member at offset 8 from another object.
 void BSTArray_unsigned_int_BSTArrayHeapAllocator_ctor_BGSCombinedCellGeometryDB(RefPtr* self, const RefPtr* rhs);
@@ -184,9 +193,6 @@ extern const unsigned char CheckRefAgainstConditionsFunc_vftable[];
 
 extern "C" void ConditionCheckParams_ctor_TESCondition(void* paramData);
 
-struct ConditionCheckParams {
-    unsigned char data[0x68];
-};
 
 struct CheckRefAgainstConditionsFunc {
     const void* vtable;                 // 0x00
@@ -933,7 +939,6 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * 
 {
 };
 
-class TESObjectREFR;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<IndexBits, AgeBits>)
 template <int IndexBits, int AgeBits>
@@ -1157,16 +1162,11 @@ void BSTObjectArena_BGSRefAlias_BSTObjectArenaScrapAlloc_128_dtor(ObjectArena* a
 
 // @f4 0x1405ef100
 namespace ns_BSTScatterTableBase_dtor_BGSDialogueBranch {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
-struct FixedString
-{
-    const char* text;
-};
 
 struct ScatterEntry
 {
@@ -1309,7 +1309,6 @@ void BSTSmallArray_dtor_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_
 
 // @f4 0x1405ef380
 namespace ns_ConcreteFormFactory_TESQuest_80_dtor {
-class TESForm;
 class TESQuest;
 
 // Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
@@ -1680,10 +1679,7 @@ int32_t ForEachWorldSpaceFunctor_CheckRefAgainstConditionsFunc_operator_call(Ste
 namespace ns_TargetsUpdater_TESQuestTarget_BSScrapArrayAllocator_operator_call {
 struct BGSKeyword;
 struct TESConditionItem;
-struct Actor;
-struct TESObjectREFR;
 struct BGSStoryEvent;
-struct BGSPackageDataList;
 
 // src: reasoned
 namespace BSContainer
@@ -1695,22 +1691,12 @@ enum ForEachResult
 };
 }
 
-// src: PDB 1.10.155
-struct TESForm
-{
-	void* __vftable;  // 00
-};
 
 // src: PDB 1.10.155
 struct TESQuest : TESForm
 {
 };
 
-// src: PDB 1.10.155
-struct TESCondition
-{
-	TESConditionItem* pHead;
-};
 
 // src: CommonLibF4
 class BSScrapArrayAllocator
@@ -1723,11 +1709,6 @@ public:
 	unsigned int uiCapacity;  // 10
 };
 
-// src: PDB 1.10.155
-template <class T, class Alloc>
-struct BSTArray : Alloc, BSTArrayBase
-{
-};
 
 // src: PDB 1.10.155
 struct TESQuestTarget
@@ -1754,20 +1735,6 @@ struct BGSQuestObjective
 	unsigned int uiFlags;          // 20
 };
 
-// src: PDB 1.10.155
-struct ConditionCheckParams
-{
-	TESObjectREFR* pActionRef;                    // 00
-	TESObjectREFR* pTargetRef;                    // 08
-	const TESQuest* pScopeQuest;                  // 10
-	const BGSStoryEvent* pScopeEvent;             // 18
-	Actor* pScopeActor;                           // 20
-	const BGSPackageDataList* pRunningPackageData;  // 28
-	void* pObjectTemplateItem;                    // 30
-	const TESForm* pExtraForms[5];                // 38
-	unsigned int uiExtraFormCount;                // 60
-	bool bOutDispFailure;                         // 64
-};
 
 void ConditionCheckParams_ctor_TESCondition(ConditionCheckParams* apParams);  // ConditionCheckParams::ConditionCheckParams  // src: PC_PDB_2019
 void ConditionCheckParams_InitFromForm(ConditionCheckParams* apParams, const TESForm* apForm);  // ConditionCheckParams::InitFromForm  // src: PC_PDB_2019
@@ -1921,7 +1888,6 @@ int ActorUpdater::TargetsUpdater_TESQuestTarget_BSTArrayHeapAllocator_operator_c
 
 // @f4 0x1405f01c0
 namespace ns_ActorDialogueChecker_operator_call {
-struct AIProcess;
 struct BGSScene;
 
 // src: modding community (handle reference count and deletion slot)
@@ -2099,41 +2065,8 @@ namespace BSContainer
     };
 }
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-// src: PC_PDB_2019 (TESObjectREFR: its BSHandleRefObject at 0x20)
-class TESObjectREFR
-{
-public:
-    void DecRefCount() { kHandleRefObject.DecRefCount(); }
 
-    char cFormData[0x20];
-    BSHandleRefObject kHandleRefObject;   // 0x20
-};
-
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (TESForm: iFormFlags at 0x10, bit 5 = deleted)
 class TESForm
@@ -2176,19 +2109,7 @@ public:
 
 class BGSRefAlias;
 class TESQuest;
-class BSTArrayHeapAllocator;
 
-// src: PC_PDB_2019 (BSTArray: data, capacity, size)
-template <class T, class Allocator>
-class BSTArray
-{
-public:
-    T* pData;              // 0x00
-    uint32_t uiCapacity;   // 0x08
-    uint32_t uiPad0c;
-    uint32_t uiSize;       // 0x10
-    uint32_t uiPad14;
-};
 
 // src: PC_PDB_2019 (BSPrecisionTimer)
 class BSPrecisionTimer
@@ -2562,11 +2483,6 @@ public:
     static void ClearCachedValues();
 };
 
-// src: PC_PDB_2019 (ConditionCheckParams)
-struct ConditionCheckParams
-{
-    char cData[0x40];
-};
 
 // src: PC_PDB_2019 (TESCondition)
 class TESCondition
@@ -2758,7 +2674,6 @@ extern "C" uint32_t SetForcedIntoFunc_operator_call(void** self, Cls* obj)
 // @f4 0x1405f0bd0
 namespace ns_TextDataClearFunc_operator_call {
 // src: PC_PDB_2019 0x1405f0bd0
-class BSExtraData;
 class ExtraDataList;
 struct BGSBaseAlias;
 struct TESQuest;
@@ -2777,11 +2692,6 @@ struct Entry {
     uint32_t unk14;
 };
 
-struct BSReadWriteLock {
-    uint8_t data[0x20];
-    void LockForRead();
-    void UnlockRead();
-};
 
 struct TESQuest {
     uint8_t pad0[0xb8];
@@ -3884,7 +3794,6 @@ void BSSimpleList_TESQuestStageItem_AddHead(ValueChainNode* head, void** source,
 namespace ns_BSSimpleList_TESQuestStageItem_AddTail {
 struct ListItem;
 struct NodeFactoryContext;
-struct MemoryManager;
 
 struct ListNode
 {
@@ -5398,7 +5307,6 @@ void BSTSmallIndexScatterTable_Clear_BGSQuestObjective(Object* object, bool flag
 
 // @f4 0x1405f2f60
 namespace ns_BSTSmallIndexScatterTable_Clear_TESQuestStage {
-struct HashEntry;
 extern HashEntry BSTSmallIndexScatterTableUtil_uiInvalidTableA;
 void BSTSmallIndexScatterTableUtil_DeleteTable(HashEntry* entries);
 void BSTSmallIndexScatterTableUtil_InitializeToUnoccupied(HashEntry* entries, uint32_t capacity);
@@ -5527,18 +5435,6 @@ public:
     Handle handle;
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis(); // +0x08
-    volatile long m_uiRefCount; // +0x08
-
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 class TESObjectREFR {
 public:
@@ -5554,7 +5450,6 @@ public:
     NiPointer() : m_pObject(0) {}
 };
 
-class HandleManager;
 
 template <class T, class Mgr = HandleManager>
 class BSPointerHandleManagerInterface {
@@ -5758,16 +5653,11 @@ void BSTArray_UNLOADED_NPC_DATA_BSTArrayHeapAllocator_ConstructDefaultItems(Cont
 
 // @f4 0x1405f3370
 namespace ns_BSTArray_ConstructDefaultItems_BSTSmallArray_1 {
-class TESObjectREFR;
 template <unsigned int FreeListBits, unsigned int AgeShift>
 class BSUntypedPointerHandle {
     unsigned int value;
 };
 
-template <class T, class Handle>
-class BSPointerHandle {
-    Handle handle;
-};
 
 extern void BSTArrayBase_ctor(BSTArrayBase* array) throw();
 
@@ -5823,7 +5713,6 @@ inline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer_global;
 }
 
-class TESForm;
 
 // TESQuest: a form class (0x2F0 bytes).
 class TESQuest {
@@ -8320,7 +8209,6 @@ Obj* TESQuest_QConditions(Obj* self) { return (Obj*)((char*)self + 0x190); }
 
 // @f4 0x1405f5780
 namespace ns_BSTHashMapBase_QContainsKey_TESQuest {
-struct KeyObject;
 
 struct Entry
 {
@@ -8372,12 +8260,6 @@ bool ScatterTable::BSTHashMapBase_QContainsKey_TESQuest(const KeyObject* const& 
 
 // @f4 0x1405f57e0
 namespace ns_BSTScatterTableKernel_QContainsKey_TESQuest {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
 
 struct HashTableHeader_1405f57e0
 {
@@ -11019,13 +10901,8 @@ void GenerateCRC(unsigned int& crc, uint64_t value, unsigned int seed);
 
 // src: PC_PDB_2019, alias load and owning quest types
 class TESFile;
-class TESForm;
 class TESQuest;
 
-// src: PC_PDB_2019, alias name field
-class BSFixedString {
-    const char* data;
-};
 
 // src: PC_PDB_2019 0x1405f8580
 class BGSBaseAlias {

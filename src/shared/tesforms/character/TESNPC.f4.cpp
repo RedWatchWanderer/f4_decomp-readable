@@ -32,6 +32,25 @@
 #include "shared/FormFactoryBase.h"
 #include "shared/SaveSource.h"
 #include "shared/TESMagicTargetForm.h"
+#include "NiExtraData.h"
+#include "NiPointer.h"
+#include "shared/BSDataBufferHeapAllocator.h"
+#include "shared/ArrayEqualFunctor.h"
+#include "BSTEventSink.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/HandleManager.h"
+#include "TESObjectREFR.h"
+#include "BSHandleRefObject.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "NiObjectNET.h"
+#include "SEX.h"
+#include "Actor.h"
+#include "BSTEventSource.h"
+#include "shared/TESObjectWEAP.h"
+#include "shared/BSTScatterTableBase.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1405ae800
 namespace ns_TESNPC_ctor {
@@ -203,12 +222,6 @@ public:
     virtual ~TESActorBase();
 };
 
-// A receiver of one kind of event.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 class MenuOpenCloseEvent;
 // The mod attach points of a form.  src: PC_PDB_2019 (class name)
 class BGSAttachParentArray {
@@ -384,11 +397,6 @@ public:
     ActorValueInfo* unk238;
 };
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -582,10 +590,7 @@ void TESNPC::InitializeData()
 
 // @f4 0x1405b2250
 namespace ns_TESNPC_ScaleSkinBones_BSPointerHandle_TESObjectREFR {
-class BSFixedString;
-class HandleManager;
 class NiAVObject;
-class TESObjectREFR;
 
 class NiPoint3 {
 public:
@@ -605,31 +610,8 @@ public:
 extern const NiPoint3 NiPoint3_ZERO;
 extern const uint32_t BSTScatterTableKernel_deadbeef_BSFixedString_NiPoint3;
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-protected:
-    volatile long refCount;
-};
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
-
-class TESObjectREFR {
-public:
-    void DecRefCount() { handleRefObject.DecRefCount(); }
-
-private:
-    unsigned char formState[0x20];
-    BSHandleRefObject handleRefObject;
-};
 
 template <class T>
 class NiPointer {
@@ -658,10 +640,7 @@ public:
 };
 
 struct BSTDefaultScatterTable;
-struct BSTScatterTableDefaultKVStorage;
 template <class Key> struct BSTScatterTableDefaultHashPolicy;
-template <class Key, class Value, class Storage> struct BSTScatterTableEntry;
-template <class Entry> struct BSTScatterTableHeapAllocator;
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int InitialSize>
 struct BSTScatterTableTraits {
@@ -1061,16 +1040,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PDB 1.10.155 (members, the constructor from a string, the destructor and its parameter); a private
-// stand-in because the shared BSFixedString header declares no members
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (member, the assignment and its parameter)
 template <class TObject>
@@ -1152,17 +1121,6 @@ public:
     float m_fScale;
 };
 
-// src: PDB 1.10.155 (base over the shared NiRefObject, virtual slots 2 to 39)
-// src: PDB 1.10.155 (base, the destructor, members; the size, 0x28)
-class NiObjectNET : public NiObject
-{
-public:
-    virtual ~NiObjectNET();
-
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
 
 // src: PDB 1.10.155 (base, virtual slots 40 to 57, members m_pkParent, m_kLocal and m_kWorld; the size, 0x120)
 class NiAVObject : public NiObjectNET
@@ -1365,17 +1323,6 @@ void TESNPC::ScaleSkinBone(NiAVObject* apRoot, const char* apBoneName, NiPoint3&
 
 // @f4 0x1405b3000
 namespace ns_TESNPC_GetRootBehaviorGraphName_TESRace {
-class BSFixedString {
-public:
-  void *data;
-  BSFixedString();
-  BSFixedString(const char *apString);
-  ~BSFixedString();
-  BSFixedString &operator=(const BSFixedString &aRhs);
-  BSFixedString &operator=(BSFixedString &&aRhs);
-  unsigned int QLength() const;
-  const char *QString() const;
-};
 class TESModel {
 public:
   virtual ~TESModel();
@@ -1394,7 +1341,6 @@ public:
   TESModel behaviorGraph[2];
   BSFixedString rootBehaviorGraphName[2];
 };
-enum SEX { SEX_MALE, SEX_FEMALE };
 namespace FilePathUtilities {
 bool SplitPath(const char *apFilePath, BSStaticStringT<260> &arsDirName,
                BSStaticStringT<260> &arsFileName);
@@ -1599,21 +1545,9 @@ void RemoveFormEditorID(TESForm* form)
 // @f4 0x1405b4000
 namespace ns_TESNPC_GetUniqueActor {
 // src: RTTI (class key)
-class Actor;
 // src: RTTI (class key)
 class TESNPC;
 
-// A lock that many readers or one writer can hold.  src: modding community (Buffout 4 PDB)
-class BSReadWriteLock {
-public:
-    // BSReadWriteLock::LockForRead  // src: modding community (Buffout 4 PDB)
-    void LockForRead();
-    // BSReadWriteLock::UnlockRead  // src: modding community (Buffout 4 PDB)
-    void UnlockRead();
-
-    uint32_t writerThread;
-    long lockCount;
-};
 
 // Holds a read lock for its lifetime.  src: modding community (Buffout 4 PDB)
 struct BSAutoReadLock {
@@ -1798,7 +1732,6 @@ class PlayerCharacter {
 };
 extern PlayerCharacter *pPlayer_2;
 extern bool BSFaceGenManager_bUseFaceGenPreprocessedHeads_uValue_str;
-enum SEX : int;
 class TESActorBase : public TESForm {
   public:
     char components[0x1b8 - sizeof(TESForm)];
@@ -2092,12 +2025,6 @@ public:
     uint64_t terminal;
 };
 class MenuOpenCloseEvent;
-template <class Event> class BSTEventSource;
-template <class Event> class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual uint32_t ProcessEvent(const Event&, BSTEventSource<Event>*);
-};
 
 class BGSAttachParentArray : public BaseFormComponent {
     uint8_t attachKeywords[0x10];
@@ -2391,7 +2318,6 @@ public:
 };
 
 class TESObjectLIGH : public TESForm {};
-class TESObjectWEAP : public TESForm {};
 class TESAmmo : public TESForm {};
 class BSIntrusiveRefCounted {
 public:
@@ -2697,41 +2623,21 @@ protected:
     static void UpdateInitState(char* storage, unsigned* initializationState);
 };
 
-struct BSTScatterTableDefaultKVStorage;
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy;
 
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry;
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator;
 
 template <class Key, class Value, class Storage, class Hash, class Allocator, unsigned Alignment>
 struct BSTScatterTableTraits;
 
-template <class Traits>
-struct BSTScatterTableBase {
-protected:
-    ~BSTScatterTableBase();
-
-private:
-    unsigned char unmodeledScatterState[0x28];
-};
 
 typedef BSTScatterTableDefaultKVStorage FacePresetStorage;
 typedef BSTScatterTableEntry<unsigned, float, FacePresetStorage> FacePresetEntry;
 typedef BSTScatterTableTraits<unsigned, float, FacePresetStorage, BSTScatterTableDefaultHashPolicy<unsigned>,
                               BSTScatterTableHeapAllocator<FacePresetEntry>, 8> FacePresetTraits;
 
-struct BSTObjectArenaScrapAllocBase {
-    BSTObjectArenaScrapAllocBase();
-    ~BSTObjectArenaScrapAllocBase();
-
-private:
-    ScrapHeap* heap;
-};
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
     void* Allocate(unsigned bytes) const;
@@ -2781,7 +2687,6 @@ private:
 
 typedef BSTScrapSet<const BGSCharacterMorph::Group*> UsedMorphGroups;
 
-enum SEX : int;
 
 class BitFlags32 {
 public:
@@ -2931,13 +2836,6 @@ void ArrayQuickSort(BSTArray<T, A>& arArray, F& aFunc)
 
 class TESRace;
 
-// src: PC_PDB_2019 (enum SEX)
-enum SEX
-{
-    SEX_NONE = -1,
-    SEX_MALE = 0,
-    SEX_FEMALE = 1
-};
 
 // src: PC_PDB_2019 (class TESNPC; only the members used here)
 class TESNPC
@@ -3009,15 +2907,6 @@ void TESNPC::FillCharGenPresetList(TESRace* apRace, SEX aeSex, BSScrapArray<TESN
 
 // @f4 0x1405c20b0
 namespace ns_TESNPC_lambda_33965105_operator_call {
-// src: symbol map (??0BSFixedString@@QEAA@PEBD@Z)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* string) throw();
-    ~BSFixedString() throw();
-
-    const char* data;
-};
 
 struct Entry
 {
@@ -3095,30 +2984,6 @@ public:
     uint32_t uiFlags;           // +0x10
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject) throw() : m_pObject(apObject)
-    {
-        if (m_pObject)
-        {
-            m_pObject->IncRefCount();
-        }
-    }
-
-    ~NiPointer() throw()
-    {
-        if (m_pObject)
-        {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 struct BIPOBJECT
 {
@@ -3188,7 +3053,6 @@ void BipedAnim::BipedAnim_ForEachBipedObject_lambda_b806f3b0(const CollectBipedO
 namespace ns_NiNode_ForEachChild_lambda_eff6b177 {
 class NiRTTI;
 class NiNode;
-class NiExtraData;
 class BSTriShape;
 struct BSTDefaultScatterTable;
 
@@ -3210,14 +3074,6 @@ enum ForEachResult
 };
 }
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (NiObject: GetRTTI, the IsNode pair, then the type queries; IsTriShape at slot 10 is a reasoned name)
 class NiObject : public NiRefObject
@@ -3413,7 +3269,6 @@ public:
 struct BlockHeader {
   unsigned length : 24, id : 8;
 };
-class BSDataBufferHeapAllocator;
 template <unsigned N, class Alloc> class BSTDataBuffer {
 public:
   char *pBuffer;
@@ -3805,12 +3660,6 @@ public:
 
 class BGSHeadPart;
 
-// src: PC_PDB_2019 (ArrayEqualFunctor<T, Key>: an element equals the key)
-template <class T, class Key>
-struct ArrayEqualFunctor
-{
-    bool operator()(const T& arItem, const Key& arKey) const { return arItem == arKey; }
-};
 
 // Removes every element the functor finds equal to the key; returns how many were removed.
 // src: PC_PDB_2019 0x1405c9620
@@ -3958,7 +3807,7 @@ template ConcreteObjectFormFactory<TESNPC, 45, 13, 0>::ConcreteObjectFormFactory
 namespace ns_TESActorBase_ctor {
 // Reference: FNV tesobjectclot.cpp and local task-0981 component adapters. src: this target RTTI/vtables identify TESActorBase and each component.
 // Inline constructor adapters invoke the separately verified original component constructors; novtable avoids duplicating their vptr initialization.
-struct TESForm;struct BGSKeyword;struct TBO_InstanceData;template<class T>struct BSScrapArray;
+struct BGSKeyword;struct TBO_InstanceData;template<class T>struct BSScrapArray;
 struct __declspec(novtable) BaseFormComponent {virtual ~BaseFormComponent();virtual unsigned int GetFormComponentType()const;virtual void InitializeDataComponent();virtual void ClearDataComponent();virtual void InitComponent();virtual void CopyComponent(BaseFormComponent*,TESForm*);virtual void CopyComponent(BaseFormComponent*);};
 struct __declspec(novtable) TESBoundAnimObject:BaseFormComponent {virtual ~TESBoundAnimObject();unsigned __int64 field8,field10;unsigned short field18;unsigned char formType,field1b;unsigned int field1c;
 unsigned __int64 field20;
@@ -4000,7 +3849,6 @@ struct __declspec(novtable) BGSEquipType:BaseFormComponent {virtual ~BGSEquipTyp
 unsigned __int64 field8;
 void BGSEquipType_ctor();BGSEquipType(){BGSEquipType_ctor();}};
 struct BGSPropertySheet:BaseFormComponent {virtual ~BGSPropertySheet();void* field8;BGSPropertySheet():field8(0){}};
-struct BGSOpenCloseForm:BaseFormComponent {virtual ~BGSOpenCloseForm();BGSOpenCloseForm(){}};
 struct __declspec(novtable) IKeywordFormBase {virtual ~IKeywordFormBase();virtual bool HasKeyword(const BGSKeyword*,const TBO_InstanceData*)const;virtual void CollectAllKeywords(BSScrapArray<const BGSKeyword*>&,const TBO_InstanceData*)const;};
 // BGSKeywordForm is a vptr-prefix view, not a complete class-size declaration.
 // KeywordComponent holds the complete verified 0x20-byte layout and invokes its original constructor.
@@ -4045,7 +3893,6 @@ struct __declspec(novtable) BGSPerkRankArray:BaseFormComponent {virtual ~BGSPerk
 unsigned __int64 field8;
 unsigned __int64 field10;
 void BGSPerkRankArray_ctor();BGSPerkRankArray(){BGSPerkRankArray_ctor();}};
-struct ActorValueOwner {virtual ~ActorValueOwner();ActorValueOwner(){}};
 struct TESActorBase:TESBoundAnimObject,TESActorBaseData,TESContainer,TESSpellList,TESAIForm,TESFullName,ActorValueOwner,BGSDestructibleObjectForm,BGSSkinForm,KeywordComponent,BGSAttackDataForm,BGSPerkRankArray,BGSPropertySheet {TESActorBase();virtual ~TESActorBase();};
 TESActorBase::TESActorBase(){}
 }   // namespace ns_TESActorBase_ctor

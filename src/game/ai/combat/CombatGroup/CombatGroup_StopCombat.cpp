@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray_inst.h"
 #include <new>
+#include "shared/HandleManager.h"
 
 // src: PC_PDB_2019 (NiPointer<Actor>, the one member); the special members are the engine's usual intrusive
 // reference counting, written out here.
@@ -56,7 +57,6 @@ struct HandleEntry
 
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[]; // the handle manager's entry table
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface

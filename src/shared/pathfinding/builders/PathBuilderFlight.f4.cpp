@@ -13,6 +13,14 @@
 #include "BSPointerHandle.h"
 #include "BSTArray.h"
 #include "Setting.h"
+#include "shared/HandleManager.h"
+#include "TESObjectREFR.h"
+#include "shared/BSPathingStreamRead.h"
+#include "shared/IDebugText.h"
+#include "Actor.h"
+#include "BSPathingLocation.h"
+#include "shared/BSPointerHandleManagerInterface.h"
+#include "shared/Handler.h"
 
 // @f4 0x1407a10c0
 namespace ns_PathBuilderFlight_ValidateFlightPathLocation {
@@ -103,12 +111,8 @@ namespace ns_PathBuilderFlight_lambda_1db7676f_operator_call {
 // and template arguments of the stand-in types; template parameter names are ours; bytes no member names are
 // gaps named by their offset)
 
-class HandleManager;
-class TESObjectREFR;
 class BSPathingAvoidNode;
-class BSPathingStreamRead;
 class BSPathingStreamWrite;
-class IDebugText;
 class BSPathingRequest;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <class T, template <class> class RefCountPolicy> class BSTSmartPointer;
@@ -225,12 +229,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (bases; the size, 0x110)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    uint8_t unknown030[0x110 - 0x30];
-};
 
 // src: PC_PDB_2019 0x140d86620 (GetLength); src: PDB 1.10.155 (base; the size, 0x490)
 class Actor : public TESObjectREFR
@@ -414,27 +412,9 @@ namespace ns_PathBuilderFlight_FindNavMeshLandingLocation {
 #define NIPOINT3_SPECIAL_MEMBERS
 
 inline NiPoint3 operator-(const NiPoint3& a, const NiPoint3& b) { NiPoint3 r; r.z = a.z - b.z; r.y = a.y - b.y; r.x = a.x - b.x; return r; }
-class TESObjectREFR;
-class Actor;
-class HandleManager;
 class BSNavmeshInfo;
 class BSPathingAvoidNode;
 
-// A position on the navmesh.
-class BSPathingLocation
-{
-public:
-	NiPoint3 Location;                 // 00
-	const BSNavmeshInfo* pNavMesh;     // 10
-	const void* pNavMeshes;            // 18
-	void* spCell;                      // 20
-	unsigned short usTriangle;         // 28
-	unsigned char uiFlags;             // 2A
-	unsigned char uiClientData;        // 2B
-
-	NiPoint3 GetPosition() const { return Location; }
-	const NiPoint3& QPosition() const { return Location; }
-};
 
 class BSPathingGoal
 {
@@ -469,8 +449,6 @@ public:
 	T* pPtr;   // 00
 };
 
-template <class T, class Manager>
-class BSPointerHandleManagerInterface;
 
 template <class Interface>
 class BSPointerHandleSmartPointer
@@ -673,9 +651,6 @@ struct CountedRef {
     CountedObject* object;
 };
 
-struct Handler {
-    uint32_t field_00;
-};
 
 uint32_t PathingRequestFly_GetClassType();
 bool PathBuilderFlight_BuildFlightPath(CountedRef* target, SharedBlockRef* source);
@@ -750,9 +725,6 @@ struct CountedRef {
     CountedObject* object;
 };
 
-struct Handler {
-    uint32_t field_00;
-};
 
 uint32_t PathingRequestFlyAction_GetClassType();
 bool PathBuilderFlight_BuildFlightActionPath(CountedRef* target, SharedBlockRef* source);
@@ -827,9 +799,6 @@ struct CountedRef {
     CountedObject* object;
 };
 
-struct Handler {
-    uint32_t field_00;
-};
 
 uint32_t PathingRequestFlyHover_GetClassType();
 bool PathBuilderFlight_BuildFlightHoverPath(CountedRef* target, SharedBlockRef* source);
@@ -904,9 +873,6 @@ struct CountedRef {
     CountedObject* object;
 };
 
-struct Handler {
-    uint32_t field_00;
-};
 
 uint32_t PathingRequestFlyLand_GetClassType();
 bool PathBuilderFlight_BuildFlightLandPath(CountedRef* target, SharedBlockRef* source);
@@ -981,9 +947,6 @@ struct CountedRef {
     CountedObject* object;
 };
 
-struct Handler {
-    uint32_t field_00;
-};
 
 uint32_t PathingRequestFlyOrbit_GetClassType();
 bool PathBuilderFlight_BuildFlightOrbitPath(CountedRef* target, SharedBlockRef* source);
@@ -1058,9 +1021,6 @@ struct CountedRef {
     CountedObject* object;
 };
 
-struct Handler {
-    uint32_t field_00;
-};
 
 uint32_t PathingRequestFlyTakeOff_GetClassType();
 bool PathBuilderFlight_BuildFlightTakeOffPath(CountedRef* target, SharedBlockRef* source);

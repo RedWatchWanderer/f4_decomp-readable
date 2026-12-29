@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpThreadSafetyCheck.h"
 extern "C" { extern const __declspec(align(16)) int hkVector4fComparison_maskToComparison_BGSWaterCollisionManager[16 * 4]; }
 
 // @f4 0x1407d6ce0
@@ -19,14 +21,7 @@ namespace ns_BGSWaterCollisionManager_ShouldProcessBody {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
-struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {
-};
 
-class hknpThreadSafetyCheck {
-public:
-    void acquireReadAccess() throw();
-    void releaseReadAccess() throw();
-};
 
 struct hknpBody {
     hkTransformf m_transform;

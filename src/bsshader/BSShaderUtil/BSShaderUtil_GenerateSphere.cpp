@@ -5,6 +5,8 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "NiPoint2.h"
+#include "NiPointer.h"
 
 // The engine's global operators route every heap allocation through the memory manager (no shared header has them yet).
 inline void *operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
@@ -17,7 +19,6 @@ public:
   NiColorA(float fR = 0.0f, float fG = 0.0f, float fB = 0.0f, float fA = 0.0f) : r(fR), g(fG), b(fB), a(fA) {}
   float r, g, b, a;
 };
-class NiPoint2;
 class NiRTTI;
 class NiStream;
 class NiCloningProcess;
@@ -27,25 +28,6 @@ class NiNode;
 class NiAlphaProperty;
 class BSGeometry;
 
-template <class T> class NiPointer {
-public:
-  NiPointer &operator=(T *pObject) {
-    T *pOld = m_pObject;
-    if (pOld != pObject) {
-      if (pObject)
-        pObject->IncRefCount();
-      m_pObject = pObject;
-      if (pOld) {
-        unsigned int uiCount = _InterlockedDecrement(reinterpret_cast<long *>(&pOld->m_uiRefCount));
-        if (uiCount == 0)
-          pOld->DeleteThis();
-      }
-    }
-    return *this;
-  }
-  operator T *() const { return m_pObject; }
-  T *m_pObject;
-};
 
 // Virtual slots in vftable order. Parameter and return types of classes this file does not model are void * (same code).
 class NiObject : public NiRefObject {

@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "shared/HandleManager.h"
 
 class TESAmmo;
 class BGSProjectile;
@@ -121,8 +122,6 @@ public:
   };
 };
 
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];

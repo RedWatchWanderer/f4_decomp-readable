@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <string.h>
+#include "shared/BSStaticStringT.h"
 
 // @f4 0x141b6f6c0
 namespace ns_BSResource_Archive2_Register {
@@ -23,17 +24,6 @@ extern BSFixedString* BSFixedString_ctor_char(BSFixedString* self, const char* a
 extern void BSFixedString_dtor(BSFixedString* self);                                   // BSFixedString::~BSFixedString
 extern const char* BSFixedString_QString(const BSFixedString* self);                      // BSFixedString::QString
 
-// bscore/bsstaticstring.h: a fixed buffer plus the pointer and length of the text in it
-template <unsigned N>
-class BSStaticStringT {
-public:
-    BSStaticStringT() : pString(0), uiLength(0) {}
-    const char* c_str() const { return pString ? pString : ""; }
-
-    char acBuffer[N];        // 0x000
-    const char* pString;     // 0x108
-    unsigned uiLength;       // 0x110
-};
 
 namespace FilePathUtilities {
 bool SplitPath(const char* apFilePath, BSStaticStringT<260>& arsDirName, BSStaticStringT<260>& arsFileName);

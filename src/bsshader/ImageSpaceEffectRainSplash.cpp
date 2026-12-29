@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <xmmintrin.h>
 #include <new>
+#include "shared/ImageSpaceEffectParam.h"
 
 // @f4 0x14287c900
 namespace ns_ImageSpaceEffectRainSplash_Setup {
@@ -12,7 +13,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, unsigned*);
 
-struct ImageSpaceEffectParam {};
 struct ImageSpaceShaderParam : ImageSpaceEffectParam {};
 ImageSpaceShaderParam* ImageSpaceShaderParam_ctor(void*);
 void ImageSpaceShaderParam_ResizeConstantGroup(ImageSpaceShaderParam*, int, int);

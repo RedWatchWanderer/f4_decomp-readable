@@ -499,49 +499,7 @@ struct hkArray
     int getSize() const { return m_size; }
 };
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
 
-    __forceinline hkVector4f& operator=(const hkVector4f& other)
-    {
-        m_quad = other.m_quad;
-        return *this;
-    }
-
-    __forceinline void setZero()
-    {
-        m_quad = _mm_setzero_ps();
-    }
-
-    __forceinline float& operator()(int i)
-    {
-        return ((float*)&m_quad)[i];
-    }
-
-    __forceinline const float& operator()(int i) const
-    {
-        return ((const float*)&m_quad)[i];
-    }
-};
-
-class hkQuaternionf
-{
-public:
-    hkVector4f m_vec;
-
-    __forceinline hkQuaternionf& operator=(const hkQuaternionf& other)
-    {
-        m_vec.m_quad = other.m_vec.m_quad;
-        return *this;
-    }
-
-    __forceinline void setIdentity()
-    {
-        m_vec.m_quad = g_vectorfConstants_32_m128_f32_0;
-    }
-};
 
 class hkQsTransformf
 {
@@ -646,13 +604,6 @@ void hkaLosslessCompressedAnimation::getFrameTransform(int frame, int track, hkQ
 
 // @f4 0x141fa36f0
 namespace ns_hkaLosslessCompressedAnimation_compare_hkVector4f {
-class hkVector4f
-{
-public:
-    const float& operator()(int i) const { return m_quad.m128_f32[i]; }
-
-    __m128 m_quad;
-};
 
 namespace hkMath
 {
@@ -702,10 +653,6 @@ hkaLosslessCompressedAnimation::LosslessTrackType hkaLosslessCompressedAnimation
 namespace ns_hkaLosslessCompressedAnimation_compare_hkQuaternionf {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
-struct hkQuaternionf
-{
-    float unknown000[4];
-};
 
 class hkaLosslessCompressedAnimation
 {
@@ -749,18 +696,6 @@ struct TraitBool
 
 }   // namespace hkTrait
 
-class hkQuaternionf
-{
-public:
-	hkQuaternionf& operator=(const hkQuaternionf& q)
-	{
-		m_quad = q.m_quad;
-		return *this;
-	}
-
-private:
-	__m128 m_quad;
-};
 
 struct hkArrayUtil
 {
@@ -989,8 +924,6 @@ namespace ns_hkArray_hkQuaternionf_hkContainerHeapAllocator_pushBack {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkContainerHeapAllocator;
-class hkContainerTempAllocator;
 
 class hkArrayUtil
 {
@@ -998,26 +931,8 @@ public:
     static void _reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
 };
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
-class hkQuaternionf
-{
-public:
-    hkVector4f m_vec;
-};
 
-template <class Element>
-class hkArrayBase
-{
-protected:
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class Element, class Allocator>
 class hkArray : public hkArrayBase<Element>

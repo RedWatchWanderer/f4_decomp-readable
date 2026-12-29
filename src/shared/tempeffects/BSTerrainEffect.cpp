@@ -13,6 +13,11 @@
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
+#include "NiMatrix3.h"
+#include "shared/HandleManager.h"
+#include "BSTArray_inst.h"
+#include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x14073a900
 namespace ns_BSTerrainEffect_lambda_3917b636_operator_call {
@@ -69,11 +74,9 @@ namespace ns_BSTerrainEffect_SetupTerrainEffect {
 
 class TESObjectREFR;
 class TESObjectCELL;
-class NiMatrix3;
 class NiPoint3;
 class NiQuaternion;
 class TES;
-class HandleManager;
 
 template <unsigned int BITS, unsigned int SHIFT>
 class BSUntypedPointerHandle {
@@ -105,10 +108,6 @@ struct BSHandleRefObject {
     volatile long m_refCount;
 };
 
-class NiMatrix3 {
-public:
-    float entry[3][3];
-};
 
 class NiPoint3 {
 public:
@@ -386,9 +385,6 @@ public:
     bool GetLandHeight(const NiPoint3& point, float& height);
 };
 
-template <class T, class Allocator>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
 
 class BSTerrainEffect {
 public:
@@ -1379,14 +1375,6 @@ namespace BSSkin
     };
 }
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
-    T* pObject;
-};
 
 class BSGeometry : public NiAVObject
 {
@@ -1460,36 +1448,7 @@ void* AllocateDefaultAlignedBytes(uint64_t auiBytes);
 
 class NiRTTI;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount()
-    {
-        _InterlockedIncrement(&m_uiRefCount);
-    }
-
-    volatile long m_uiRefCount;
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(const NiPointer& rhs) : m_pObject(rhs.m_pObject)
-    {
-        T* obj = rhs.m_pObject;
-        if (obj)
-        {
-            obj->IncRefCount();
-        }
-        m_pObject = obj;
-    }
-
-    T* m_pObject;
-};
 
 class NiFixedString
 {

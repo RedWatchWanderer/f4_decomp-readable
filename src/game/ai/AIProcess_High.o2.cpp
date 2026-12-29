@@ -54,6 +54,19 @@
 #include "shared/ScatterTable.h"
 #include "shared/SortedRange.h"
 #include "shared/TableEntry.h"
+#include "NiPointer.h"
+#include "IKeywordFormBase.h"
+#include "NiAVObject.h"
+#include "AIProcess.h"
+#include "shared/SubgraphIdentifier.h"
+#include "shared/IProcedureTreeExecState.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BGSObjectInstanceT.h"
+#include "shared/HandleManager.h"
+#include "shared/BSPointerHandleManagerInterface.h"
+#include "shared/BSTArrayIterator.h"
+#include "BSTArray_inst.h"
+#include "shared/SubgraphHandle.h"
 
 // @f4 0x140e5ca00
 namespace ns_AIProcess_ProcessGuardInit {
@@ -95,7 +108,6 @@ extern unsigned __int64 tes_2;  // src: PDB 1.10.155 -- tes
 
 struct Actor;
 class AIProcess;
-struct TESForm;
 
 // TBO_InstanceData  // src: PDB 1.10.155
 struct TBO_InstanceData
@@ -420,7 +432,6 @@ struct HandleEntry {
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool
@@ -814,7 +825,6 @@ void AIProcess_ProcessPickPocket_High(void* owner, GuardedFlagsSubject* subject)
 namespace ns_AIProcess_ProcessKill_High {
 // AIProcess::ProcessKill_High  // src: PDB 1.10.155
 
-struct Actor;
 struct TESObjectREFR;
 
 struct BSHandleRefObject  // src: PDB 1.10.155
@@ -849,11 +859,6 @@ struct BSPointerHandleSmartPointer  // src: PDB 1.10.155
     TESObjectREFR* m_pObject;
 };
 
-struct AIProcess  // src: PDB 1.10.155
-{
-    unsigned char pad0[0xbc];
-    unsigned int hTarget;  // src: PDB 1.10.155
-};
 
 extern "C" {
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* apHandle, BSPointerHandleSmartPointer* spOut);  // BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>::GetSmartPointer  // src: PDB 1.10.155
@@ -1997,53 +2002,10 @@ void FindActorEyeGeometry(__int64 a0, __int64 a1)
 
 // @f4 0x140e62960
 namespace ns_SetupEyeTrackingTarget {
-class Actor;
-class BSFixedString;
 class NiNode;
 
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject() throw();
-    virtual void DeleteThis() throw();
 
-    void IncRefCount() throw() { _InterlockedIncrement(&m_uiRefCount); }
-    long DecRefCount() throw()
-    {
-        long lRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lRefCount == 0)
-            DeleteThis();
-        return lRefCount;
-    }
-
-    long m_uiRefCount;   // +0x08
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) throw() : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer() throw()
-    {
-        T* pObject = m_pObject;
-        if (pObject)
-        {
-            long lRefCount = _InterlockedDecrement(&pObject->m_uiRefCount);
-            if (lRefCount == 0)
-                pObject->DeleteThis();
-        }
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class BSShaderProperty
 {
@@ -2604,11 +2566,6 @@ struct HighProcessData {
   char greetState[3];
   bool bGreetingFlag;
 };
-class BSFaceGenAnimationData {
-public:
-  char animationState[0x2c8];
-  BSSoundHandle hCurrentSound;
-};
 extern LipSynchAnim const *GetLipAnim_Util(HighProcessData &);
 extern bool bBackgroundLoadLipFiles_uValue_str;
 extern const char *BSFixedString_QString(const BSFixedString *);
@@ -2734,13 +2691,6 @@ bool AIProcessUtils::UpdateCanDoGreetingIdleChatter(HighProcessData* apHigh)
 
 // @f4 0x140e63520
 namespace ns_RequestWeaponSubGraph_BSAnimationGraphManager {
-class BSScrapArrayAllocator {
-public:
-    void Deallocate() throw();
-    void* heap;
-    void** data;
-    uint32_t capacity;
-};
 
 struct ScrapPtrArray : BSScrapArrayAllocator {
     BSTArrayBase entries;
@@ -2996,14 +2946,9 @@ public:
     T& operator[](uint32_t i) { return ((T*)data)[i]; }
 };
 
-class Actor;
-class TESObjectREFR;
-class HandleManager;
 class ClipGeneratorData;
 class BoundAnimationData;
 
-template <class T, class M>
-class BSPointerHandleManagerInterface {};
 
 template <class T>
 class NiPointer
@@ -3184,8 +3129,6 @@ __declspec(nothrow) int AIProcess_High_lambda_2b9d4475_operator_call::operator()
 namespace ns_IsDefaultAnimationChangeNecessary {
 // Array stand-ins as in the submitted sibling 0x140e63e80 (IsWeaponAnimationChangeNecessary, same unit) and
 // submitted/0x140f91980 (same BGSAnimationSystemUtils family).
-class Actor;
-class IKeywordFormBase;
 struct SubgraphIdentifier {
   unsigned __int64 value;
   bool operator==(const SubgraphIdentifier &rhs) const { return value == rhs.value; }
@@ -3284,8 +3227,6 @@ bool IsDefaultAnimationChangeNecessary(const Actor &arActor, const BSTSmallArray
 // @f4 0x140e63e80
 namespace ns_IsWeaponAnimationChangeNecessary {
 // Array stand-ins as in the verified sibling submitted/0x140f91980 (same BGSAnimationSystemUtils family).
-class Actor;
-class IKeywordFormBase;
 struct SubgraphIdentifier {
   unsigned __int64 value;
   bool operator==(const SubgraphIdentifier &rhs) const { return value == rhs.value; }
@@ -3399,7 +3340,6 @@ bool IsWeaponAnimationChangeNecessary(const Actor &arActor, const BSTSmallArray<
 
 // @f4 0x140e64090
 namespace ns_AIProcess_High_lambda_c5a9f73b_operator_call {
-class NiAVObject;
 class BSSoundHandle
 {
 public:
@@ -3846,7 +3786,6 @@ namespace ns_CheckAggroRadius {
 // src: PC_PDB_2019 0x140e64810
 
 class TESPackage;
-class AIProcess;
 
 class TESAIForm
 {
@@ -5439,14 +5378,6 @@ uint32_t AIProcess_High_lambda_4fd4d345_operator_call(uint64_t arg1, uint64_t ar
 
 // @f4 0x140e65990
 namespace ns_AIProcess_High_lambda_0ad48614_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -5629,11 +5560,6 @@ bool BSTArray_AppendTo_AnimationStateAdjustment(Self const* self, Arena* ar)
 namespace ns_ArrayPartitionRecursive_ActorKnowledge {
 class ActorKnowledge;
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 template <class K, class V>
 struct BSTTuple {
@@ -6216,7 +6142,6 @@ uint32_t FindDwordKeyAt0Stride4(const BSTArrayHeapAllocator* entries, const uint
 
 // @f4 0x140e66a00
 namespace ns_FindFirstGreaterEqualSorted_AIProcess_High {
-class IProcedureTreeExecState;
 
 class BGSProcedureTreeSimultaneousExecState {
 public:
@@ -6292,12 +6217,6 @@ template unsigned int FindFirstGreaterEqualSorted_ActorKnowledge<
 namespace ns_FindFirstGreaterEqualSorted_BSTTuple_uint_NiPointer_ActorKnowledge_TupleUtils_FirstObjectSortingFunctor_bool {
 class ActorKnowledge;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 template <class T1, class T2>
 struct BSTTuple
@@ -6386,11 +6305,6 @@ namespace ns_FindFirstGreaterEqualSorted_FindSortedActorKnowledgeFunctor {
 // src: PC_PDB_2019 0x140e66b20
 class ActorKnowledge;
 
-// src: PC_PDB_2019 0x140e66b20
-template <class T>
-class NiPointer {
-    T* object; // src: Reasoned name for the stored pointer.
-};
 
 // src: PC_PDB_2019 0x140e66b20
 template <class First, class Second>
@@ -6769,19 +6683,12 @@ public:
     unsigned char type;
 };
 
-class BGSEquipIndex {
-public:
-    unsigned int index;
-};
 
 class Actor {
 public:
     void ReparentWeapon(TESObjectWEAP const*, BGSEquipIndex, bool);
 };
 
-template <class T>
-class BGSObjectInstanceT {
-};
 
 class EquippedWeaponData {
 public:
@@ -7250,11 +7157,7 @@ void AnimationSystemUtils_UtilsClipData_ForEachEvent_lambda_2b9d4475(CallbackHol
 namespace ns_Projectile_Manager_ForEachProjectile_lambda_53ba5a99 {
 // src: PC_PDB_2019 (projectile array element type)
 class Projectile;
-class HandleManager;
-class TESObjectREFR;
 
-template <class Object, class Manager>
-class BSPointerHandleManagerInterface;
 
 template <class HandleInterface>
 class BSPointerHandleSmartPointer {
@@ -7265,23 +7168,6 @@ private:
     TESObjectREFR* reference;
 };
 
-// src: PC_PDB_2019 (iterator type returned by array removal)
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++item;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-private:
-    T* item;
-};
 
 // src: PC_PDB_2019 (collector result type, continuation value inferred from traversal)
 enum class ForEachResult { Continue = 1 };
@@ -7536,7 +7422,6 @@ void QuickSort_ActorKnowledge(CountedList* list, void* key) {
 namespace ns_RequestLoadSubgraphChange {
 // src: PC_PDB_2019 0x140e68470
 
-class NiPoint3;
 
 enum IO_TASK_PRIORITY
 {
@@ -7575,25 +7460,13 @@ private:
     } m_storage;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 template <class T, int Count>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * Count> >
 {
 };
 
-struct SubgraphIdentifier
-{
-    uint64_t value;
-};
 
-struct SubgraphHandle
-{
-    uint64_t value;
-};
 
 class TES
 {
@@ -7748,12 +7621,6 @@ void BSTScatterTableBase_SetAtImpl_BGSKeyword_AITimeStamp_BSTScatterTableKernel(
 namespace ns_SortedFind_NiPointer {
 class ActorKnowledge;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 template <class T1, class T2>
 struct BSTTuple
@@ -8582,38 +8449,7 @@ void QueuedDialogueTypePtrArray::BSTArray_QueuedDialogueType_BSTArrayHeapAllocat
 
 // @f4 0x140e69c20
 namespace ns_BSTArray_dtor_ActorKnowledge {
-// The base of the engine's reference-counted objects.  src: PC_PDB_2019 (class name)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
-
-// A counted reference to an object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 // src: PC_PDB_2019 (class name)
 class ActorKnowledge : public NiRefObject
@@ -9055,9 +8891,6 @@ namespace ns_Movement_TypeData_operator_assign {
 // addr: 0x140e6a930
 // src: reasoned name -- memberwise copy of movement type data
 
-struct BSFixedString {
-    const char* data;
-};
 
 extern "C" {
 BSFixedString* BSFixedString_operator_assign(BSFixedString* self, const BSFixedString* other);
@@ -10630,16 +10463,6 @@ namespace ns_BSTArray_DestructItems_ActorKnowledge {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
 
-template <class T> class NiPointer {
-public:
-    ~NiPointer() {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-
-private:
-    T* ptr;
-};
 
 class ActorKnowledge : public NiRefObject {};
 template <class First, class Second> struct BSTTuple {
@@ -11158,14 +10981,6 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntry
 
 // @f4 0x140e6cb00
 namespace ns_BSTArray_AttractData_BSScrapArrayAllocator_InitialReserve {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -11187,14 +11002,6 @@ void Array::BSTArray_AttractData_BSScrapArrayAllocator_InitialReserve(uint32_t c
 
 // @f4 0x140e6cb40
 namespace ns_BSTArray_InitialReserve_MarkerData {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -11620,16 +11427,6 @@ namespace ns_BSTArray_Remove_ActorKnowledge {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
 
-template <class T> class NiPointer {
-public:
-    ~NiPointer() {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-
-private:
-    T* ptr;
-};
 
 class ActorKnowledge : public NiRefObject {};
 template <class K, class V>
@@ -11753,16 +11550,6 @@ namespace ns_BSTArray_RemoveFast_BSTTuple_uint_NiPointer_ActorKnowledge {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
 
-template <class T> class NiPointer {
-public:
-    ~NiPointer() {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-
-private:
-    T* ptr;
-};
 
 class ActorKnowledge : public NiRefObject {};
 template<class First, class Second>
@@ -12151,11 +11938,6 @@ public:
     };
 };
 
-struct SubgraphIdentifier
-{
-public:
-    char data[8];
-};
 
 template <class T, class A>
 class BSTArray : public A, public BSTArrayBase

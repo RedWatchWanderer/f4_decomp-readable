@@ -10,6 +10,7 @@
 #include "shared/DispatchObject.h"
 #include "shared/Factory.h"
 #include "shared/MovementMessage.h"
+#include "MemoryManager.h"
 
 // @f4 0x1424f5f30
 namespace ns_MovementMessageFreezeDirection_ctor {
@@ -146,7 +147,6 @@ uint64_t MovementMessageFreezeDirection_Read(uint64_t arg1, uint64_t arg2)
 namespace ns_AutoRegisterCreator_ctor_MovementMessageFreezeDirection {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
-class MovementMessage;
 class MovementMessageFreezeDirection;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
@@ -308,7 +308,6 @@ Factory* AutoRegisterPathing_ctor_MovementMessageFreezeDirection(Factory* factor
 
 // @f4 0x1424f6250
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementMessageFreezeDirection {
-class MovementMessage;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -343,13 +342,11 @@ IBSTCreator<MovementMessage>* AutoRegisterCreator_MovementMessageFreezeDirection
 // @f4 0x1424f62a0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementMessageFreezeDirection {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementMessage;
 
 // src: RTTI (IBSTCreator<MovementMessage>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -376,8 +373,6 @@ void* IBSTCreator<MovementMessage>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 
 // @f4 0x1424f62f0
 namespace ns_AutoRegisterPathing_scalar_deleting_dtor_MovementMessageFreezeDirection {
-struct MemoryManager;
-class MovementMessage;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -418,7 +413,6 @@ FreezeDirectionCreator* FreezeDirectionCreator::AutoRegisterPathing_scalar_delet
 
 // @f4 0x1424f6340
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementMessageFreezeDirection {
-class MovementMessage;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -485,7 +479,6 @@ void* MovementMessageFreezeDirection::MovementMessageFreezeDirection_scalar_dele
 
 // @f4 0x1424f63f0
 namespace ns_BSTDerivedCreator_MovementMessageFreezeDirection_MovementMessage_Create {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);

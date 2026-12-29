@@ -15,6 +15,12 @@
 #include "shared/Member10_Object.h"
 #include "shared/Member18_Object.h"
 #include "shared/OwnedObject.h"
+#include "BSReadWriteLock.h"
+#include "shared/ResourceId.h"
+#include "shared/ScatterEntry.h"
+#include "BSTSingletonSDM.h"
+#include "shared/SmartPtr.h"
+#include "shared/FixedString.h"
 
 // @f4 0x141b7cd40
 namespace ns_BSResource_PrepareName {
@@ -533,12 +539,6 @@ bool Exists(const char* apNameText, Location* apOptionalStart)
 
 // @f4 0x141b7d8a0
 namespace ns_BSResource_RegisterStreamAt {
-struct ResourceId
-{
-    uint32_t directoryHash;
-    uint32_t fileHash;
-    uint32_t extensionHash;
-};
 
 struct RegistryContext;
 struct ResourceProvider;
@@ -1612,14 +1612,6 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint3
 
 // @f4 0x141b7e7e0
 namespace ns_BSTScatterTableBase_SetAtImpl_IEntryDB {
-// Scatter-table entry: 32-bit key, 64-bit value, chain link (null when the slot is free).
-struct ScatterEntry
-{
-    uint32_t key;
-    uint32_t unk04;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 // Scatter table whose entries live in a fixed inline buffer.
 struct FixedScatterTable
@@ -1697,13 +1689,6 @@ int SortedFind_BSFixedString_ArrayQuickSortFunctor(void* a, void* b, void* c)
 namespace ns_SortedFind_BSFixedString_BSTArrayHeapAllocator {
 // src: PC_PDB_2019 0x141b7e930
 
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    void* pData;    // 0x00
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -2103,14 +2088,6 @@ namespace ns_BSResource_GlobalPaths_Traverse_AsyncStream {
 // BSResource::`anonymous namespace'::GlobalPaths::Traverse<TCreateStreamFunctor<BSTSmartPointer<AsyncStream>>>
 // (BSResource/BSResource.cpp): tries the path under every global search path, then as given.
 
-// src: PC_PDB_2019
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    void* pData;   // 00 BSStringPool::Entry*
-};
 
 class BSTSmartPointerIntrusiveRefCount;
 
@@ -2283,15 +2260,6 @@ int32_t BSResource_LocationTree_Traverse_AsyncStream_Dispatcher::BSResource_Loca
 namespace ns_BSResource_GlobalPaths_Traverse_Stream {
 const char* BSFixedString_QString(void*);
 
-struct BSFixedString
-{
-    void* data;
-
-    const char* QString() const
-    {
-        return BSFixedString_QString((void*)this);
-    }
-};
 
 template <class T>
 struct BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -3132,10 +3100,6 @@ class DevNull;
 
 extern BSResource::DevNull* BSTSingletonSDMBase_pinstanceS_DevNull; // src: PC_PDB_2019 pinstanceS
 
-// src: RTTI
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer
-{};
 
 // src: RTTI
 template <class T, class Operation>
@@ -4402,10 +4366,6 @@ void BSResource_LocationTree_DoCreateAsyncStream(uint64_t object, uint64_t sourc
 
 // @f4 0x141b81880
 namespace ns_BSResource_DevNull_DoCreateStream {
-// A reference-counted pointer slot.  src: reasoned name
-struct SmartPtr {
-    void* ptr;  // +0x00
-};
 
 // The null resource of the BSResource stream layer.  src: RTTI (BSResource::`anonymous namespace'::DevNull)
 struct DevNull {
@@ -5971,15 +5931,6 @@ void* BSTScatterTableEntry_QValue_IEntryDB(UnkObject* self) {
 
 // @f4 0x141b83090
 namespace ns_BSResource_ExtensionToDB_Register {
-class BSReadWriteLock
-{
-public:
-    void LockForWrite() throw();     // LockForWrite
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct BSAutoWriteLock
 {
@@ -6289,10 +6240,6 @@ void BSTArray_RemoveFast_NameFoundEvent(void* storage, uint32_t first, uint32_t 
 
 // @f4 0x141b83530
 namespace ns_BSResource_GlobalPaths_RemovePath {
-struct FixedString
-{
-    const char* text;
-};
 
 struct NameList;
 struct Registry;
@@ -6382,14 +6329,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSRes
 
 // @f4 0x141b83770
 namespace ns_BSResource_ExtensionToDB_Unregister {
-struct BSReadWriteLock
-{
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    int32_t lockCount;
-};
 
 struct BSWriteLockScope
 {

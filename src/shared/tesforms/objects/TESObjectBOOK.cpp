@@ -21,6 +21,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/PoolState.h"
 #include "BSFixedString.h"
+#include "TESFileContainer.h"
 
 // @f4 0x140335c80
 namespace ns_TESObjectBOOK_lambda_3917b636_operator_call {
@@ -314,7 +315,6 @@ struct TESBoundObject;
 struct TESBoundObject__BOUND_DATA;
 struct TESDescription;
 struct TESFileArray;
-struct TESFileContainer;
 struct TESIcon;
 struct TESObjectBOOK;
 struct TESObjectSTAT;
@@ -458,9 +458,6 @@ static_assert(offsetof(OBJ_BOOK, cFlags) == 0, "cFlags offset");
 static_assert(offsetof(OBJ_BOOK, uTeaches) == 8, "uTeaches offset");
 static_assert(offsetof(OBJ_BOOK, uiTextOffsetX) == 16, "uiTextOffsetX offset");
 static_assert(offsetof(OBJ_BOOK, uiTextOffsetY) == 20, "uiTextOffsetY offset");
-struct TESFileContainer {
-    TESFileArray *pArray;
-};
 static_assert(sizeof(TESFileContainer) == 8, "size of TESFileContainer");
 static_assert(offsetof(TESFileContainer, pArray) == 0, "pArray offset");
 struct TESBoundObject__BOUND_DATA {
@@ -2477,11 +2474,6 @@ struct BooksRead_EventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<BooksRead::Event>
 struct BooksRead_EventSource {

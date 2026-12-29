@@ -6,6 +6,7 @@
 #include <string.h>
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
+#include "BaseFormComponent.h"
 
 // @f4 0x140138df0
 namespace ns_BGSBlockBashData_ctor {
@@ -101,11 +102,6 @@ namespace ns_BGSBlockBashData_CopyComponent {
 class BGSImpactDataSet;
 class BGSSoundDescriptorForm;
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class BGSBlockBashData : public BaseFormComponent
 {

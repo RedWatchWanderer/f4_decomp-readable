@@ -7,6 +7,9 @@
 #include "BSTArray.h"
 #include "shared/BSIntToType.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/MapEntry.h"
 
 // @f4 0x140d14a80
 namespace ns_BGSCreatedObjectManager_IncrementRef {
@@ -24,9 +27,7 @@ struct CreatedMagicItemData {
 };
 }
 
-struct BSTScatterTableDefaultKVStorage {};
 template <class T> struct BSTScatterTableDefaultHashPolicy {};
-template <class T> struct BSTScatterTableHeapAllocator {};
 
 template <class K, class V, class S>
 struct BSTScatterTableEntry {
@@ -405,7 +406,6 @@ struct CreatedMagicItemData {
     AlchemyItem* item;
     unsigned useCount;
 };
-struct MapEntry;
 struct MapKernel;
 extern bool BSTScatterTableKernel_SetAt_BGSCreatedObjectManager_CreatedMagicItemData_NoOpPreviousValueFunctor(MapKernel*, MapEntry*, unsigned, unsigned const&, CreatedMagicItemData const&, NoOpPreviousValueFunctor&);
 extern void BSTScatterTableBase_Rehash_BGSCreatedObjectManager(MapKernel*);
@@ -704,11 +704,6 @@ struct BSTScatterTableEntry : protected TStorage<TLookup, TStored>
     BSTScatterTableEntry* pNext;
 };
 
-// src: PDB 1.10.155 (struct template BSTScatterTableHeapAllocator)
-template <class TEntry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 // src: PDB 1.10.155 (namespace BSCRC32: the sized CRC helper)
 namespace BSCRC32

@@ -6,6 +6,7 @@
 #include <xmmintrin.h>
 #include <cstdint>
 #include "shared/ItemList.h"
+#include "havok_base.h"
 
 // @f4 0x1418f0010
 namespace ns_hkJobQueue_getNextJob {
@@ -776,24 +777,8 @@ namespace hkTrait
     };
 }
 
-class hkBool
-{
-public:
-    char m_bool;
-};
 
-template<typename BITS, typename STORAGE>
-class hkFlags
-{
-public:
-    STORAGE m_storage;
-};
 
-template<typename TYPE, TYPE INVALID_VALUE, typename DISCRIMINANT>
-struct hkHandle
-{
-    TYPE m_value;
-};
 
 class hkVector4f
 {
@@ -935,32 +920,6 @@ struct hkContainerHeapAllocator
     static Allocator hkContainerHeapAllocator_s_alloc;
 };
 
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    hkArrayBase() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
-
-    int getSize() const { return m_size; }
-
-    static void copy(T* dst, const T* src, int n)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            dst[i] = src[i];
-        }
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template<typename T, typename Allocator>
 class hkArray : public hkArrayBase<T>
@@ -1049,13 +1008,6 @@ Object* hkJobQueue_DynamicData_ctor(Object* self)
 namespace ns_hkArray_hkJobQueue_CustomJobTypeSetup_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1418f0ab0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1063,22 +1015,6 @@ struct Elem {
     uint32_t f[3];
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    ~hkArray() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkJobQueue_CustomJobTypeSetup_hkContainerHeapAllocator_dtor

@@ -9,6 +9,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkRefObj.h"
+#include "havok_base.h"
 
 // @f4 0x141de29d0
 namespace ns_finishLoadedObjecthkbEventRangeData {
@@ -133,42 +134,6 @@ void* getDefaulthkbEventsFromRangeModifierName()
 
 // @f4 0x141de2ae0
 namespace ns_hkArrayUtil_destruct_hkbEventRangeData {
-// src: PC_PDB_2019 0x141de2ae0
-class hkReferencedObject
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void DeleteThis() const;
-
-	union
-	{
-		mutable volatile long m_memSizeAndRefCount;
-		struct
-		{
-			unsigned short m_refCount;
-			unsigned short m_memSize;
-		};
-	};
-
-	void removeReference() const
-	{
-		if (m_memSize == 0)
-			return;
-		for (;;)
-		{
-			long old = m_memSizeAndRefCount;
-			long value = (long)((((unsigned int)old - 1) ^ (unsigned int)old) & 0xFFFF) ^ old;
-			if (_InterlockedCompareExchange(&m_memSizeAndRefCount, value, old) == old)
-			{
-				if ((unsigned short)value == 0)
-					DeleteThis();
-				break;
-			}
-		}
-	}
-};
 
 struct hkbEventRangeData
 {
@@ -226,41 +191,6 @@ public:
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkReferencedObject
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void DeleteThis() const;
-
-	union
-	{
-		mutable volatile long m_memSizeAndRefCount;
-		struct
-		{
-			unsigned short m_refCount;
-			unsigned short m_memSize;
-		};
-	};
-
-	void removeReference() const
-	{
-		if (m_memSize == 0)
-			return;
-		for (;;)
-		{
-			long old = m_memSizeAndRefCount;
-			long value = (long)((((unsigned int)old - 1) ^ (unsigned int)old) & 0xFFFF) ^ old;
-			if (_InterlockedCompareExchange(&m_memSizeAndRefCount, value, old) == old)
-			{
-				if ((unsigned short)value == 0)
-					DeleteThis();
-				break;
-			}
-		}
-	}
-};
 
 struct Elem
 {
@@ -363,43 +293,12 @@ namespace ns_hkbEventRangeData_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
 struct hkMemoryRouter {
     uint8_t pad[0x58];
     hkMemoryAllocator* m_heap;
 };
 
-struct hkReferencedObject {
-    virtual ~hkReferencedObject() {}
-    virtual void vfn1() {}
-    virtual void vfn2() {}
-    virtual void deleteThisAndControls() = 0;
-
-    uint16_t m_memSizeAndFlags;
-    uint16_t m_referenceCount;
-
-    void removeReference() const {
-        if (m_referenceCount != 0) {
-            long prev;
-            long next;
-            do {
-                prev = *reinterpret_cast<const long*>(&m_memSizeAndFlags);
-                next = (prev & 0xFFFF0000) | ((prev - 1) & 0xFFFF);
-            } while (_InterlockedCompareExchange(
-                         reinterpret_cast<long*>(const_cast<uint16_t*>(&m_memSizeAndFlags)),
-                         next,
-                         prev) != prev);
-            if ((next & 0xFFFF) == 0) {
-                const_cast<hkReferencedObject*>(this)->deleteThisAndControls();
-            }
-        }
-    }
-};
 
 struct hkbEventProperty {
     int32_t m_id;
@@ -445,71 +344,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 extern void hkbEventRangeDataArray_dtor(hkReferencedObject* self);
 
@@ -529,70 +370,9 @@ namespace ns_hkArrayBase_hkbEventRangeData_clearAndDeallocate {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual void __first_virtual_table_function__();
-    virtual const void* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
 
-    hkUint16 getMemorySizeAndFlags() const { return static_cast<hkUint16>(m_memSizeAndRefCount >> 16); }
 
-    // The low 16 bits are the reference count; objects without a memory size are not counted.
-    // (Havok declares this HK_FORCE_INLINE.)
-    __forceinline void removeReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            hkUint32 oldValue;
-            hkUint32 newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
-                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
-            if ((newValue & 0xffff) == 0)
-            {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    mutable hkUint32 m_memSizeAndRefCount;
-};
-
-template<typename T>
-class hkRefPtr
-{
-public:
-    __forceinline ~hkRefPtr()
-    {
-        if (m_pntr)
-        {
-            m_pntr->removeReference();
-        }
-        m_pntr = 0;
-    }
-
-    T* m_pntr;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 namespace hkArrayUtil
 {
@@ -644,16 +424,7 @@ public:
     int m_capacityAndFlags;
 };
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
-struct hkBool
-{
-    char m_bool;
-};
 
 class hkbEventPayload : public hkReferencedObject
 {
@@ -670,12 +441,6 @@ class hkbEventProperty : public hkbEventBase
 {
 };
 
-template<typename ENUM, typename STORAGE>
-class hkEnum
-{
-public:
-    STORAGE m_storage;
-};
 
 struct hkbEventRangeData
 {
@@ -698,70 +463,9 @@ namespace ns_hkArrayBase_hkbEventRangeData_clear {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual void __first_virtual_table_function__();
-    virtual const void* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
 
-    hkUint16 getMemorySizeAndFlags() const { return static_cast<hkUint16>(m_memSizeAndRefCount >> 16); }
 
-    // The low 16 bits are the reference count; objects without a memory size are not counted.
-    // (Havok declares this HK_FORCE_INLINE.)
-    __forceinline void removeReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            hkUint32 oldValue;
-            hkUint32 newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
-                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
-            if ((newValue & 0xffff) == 0)
-            {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    mutable hkUint32 m_memSizeAndRefCount;
-};
-
-template<typename T>
-class hkRefPtr
-{
-public:
-    __forceinline ~hkRefPtr()
-    {
-        if (m_pntr)
-        {
-            m_pntr->removeReference();
-        }
-        m_pntr = 0;
-    }
-
-    T* m_pntr;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 namespace hkArrayUtil
 {
@@ -813,16 +517,7 @@ public:
     int m_capacityAndFlags;
 };
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
-struct hkBool
-{
-    char m_bool;
-};
 
 class hkbEventPayload : public hkReferencedObject
 {
@@ -839,12 +534,6 @@ class hkbEventProperty : public hkbEventBase
 {
 };
 
-template<typename ENUM, typename STORAGE>
-class hkEnum
-{
-public:
-    STORAGE m_storage;
-};
 
 struct hkbEventRangeData
 {
@@ -877,41 +566,6 @@ public:
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkReferencedObject
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void DeleteThis() const;
-
-	union
-	{
-		mutable volatile long m_memSizeAndRefCount;
-		struct
-		{
-			unsigned short m_refCount;
-			unsigned short m_memSize;
-		};
-	};
-
-	void removeReference() const
-	{
-		if (m_memSize == 0)
-			return;
-		for (;;)
-		{
-			long old = m_memSizeAndRefCount;
-			long value = (long)((((unsigned int)old - 1) ^ (unsigned int)old) & 0xFFFF) ^ old;
-			if (_InterlockedCompareExchange(&m_memSizeAndRefCount, value, old) == old)
-			{
-				if ((unsigned short)value == 0)
-					DeleteThis();
-				break;
-			}
-		}
-	}
-};
 
 struct Elem
 {

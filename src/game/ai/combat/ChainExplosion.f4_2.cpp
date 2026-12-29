@@ -7,6 +7,12 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include <new>
+#include "BSHandleRefObject.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "NiMatrix3.h"
+#include "Actor.h"
 
 // @f4 0x140d20130
 namespace ns_ChainExplosion_ctor {
@@ -21,20 +27,6 @@ public:
     uint8_t formType;   // +1A
     uint8_t pad1B[5];
 };
-class BSHandleRefObject : public NiRefObject {
-};
-// An event receiver.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-};
-// An event sender (no vtable).  src: PC_PDB_2019 (class name); layout src: reasoned
-template <class Event>
-class BSTEventSource {
-public:
-    uint8_t pad00[0x58];
-};
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
@@ -44,11 +36,6 @@ namespace ActorValueEvents {
     struct ActorValueChangedEvent;
 }
 struct BeamProjectileImpactEvent;
-// The other bases of a reference.  src: PC_PDB_2019 (class names)
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 class Projectile;
 // A placed object.  src: PC_PDB_2019 (class name and bases); layout src: modding community (CommonLibF4)
@@ -262,26 +249,7 @@ public:
     BGSObjectInstanceT(T* apObject, TBO_InstanceData* apInstanceData) : BGSObjectInstance(apObject, apInstanceData) {}
 };
 
-// A position.  src: PC_PDB_2019 (class name)
-class NiPoint3 {
-public:
-    NiPoint3& operator=(const NiPoint3& arPoint)
-    {
-        x = arPoint.x;
-        y = arPoint.y;
-        z = arPoint.z;
-        return *this;
-    }
-    float x;
-    float y;
-    float z;
-};
 
-// A rotation.  src: PC_PDB_2019 (class name)
-class NiMatrix3 {
-public:
-    float entry[3][4];
-};
 
 // The magic system's types.  src: PC_PDB_2019 (namespace name)
 namespace MagicSystem {
@@ -309,7 +277,6 @@ public:
     BGSObjectInstanceT<TESObjectWEAP> kWeaponSource;  // +238
 };
 
-class Actor;
 class TESObjectCELL;
 class MagicItem;
 class EffectItem;

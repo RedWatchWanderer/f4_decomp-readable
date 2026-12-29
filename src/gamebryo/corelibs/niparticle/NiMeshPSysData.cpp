@@ -6,6 +6,9 @@
 #include "NiObject.h"
 #include <stddef.h>
 #include <new>
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c66140
 namespace ns_NiMeshPSysData_CreateClone {
@@ -43,7 +46,6 @@ public:
 };
 
 class NiCloningProcess;
-class NiObject;
 
 // src: PC_PDB_2019 (NiPSysData, 0xb0 bytes)
 class __declspec(align(16)) NiPSysData
@@ -60,7 +62,6 @@ protected:
     char m_baseData[0xa8];   // 08 (NiObject, NiGeometryData and particle fields this function does not touch)
 };
 
-class NiAVObject;
 class NiNode;
 template <class T> class NiPointer
 {
@@ -193,15 +194,9 @@ uint32_t NiMeshPSysData_CopyMembers(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 
 // @f4 0x141c662d0
 namespace ns_NiMeshPSysData_LoadBinary {
-class NiAVObject;
 class NiMeshPSysData;
 class NiStream;
 
-template <class T>
-class NiPointer {
-public:
-    T* object;
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -266,23 +261,6 @@ public:
     virtual ~NiTObjectArray();
 };
 
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    virtual void vfunc1();
-    virtual void vfunc2();
-    virtual void vfunc3();
-    virtual void vfunc4();
-    virtual size_t ReadRaw(void* buffer, uint32_t bytes);
-
-    size_t Read(void* buffer, uint32_t bytes) {
-        size_t bytesRead = ReadRaw(buffer, bytes);
-        absoluteCurrentPos += bytesRead;
-        return bytesRead;
-    }
-
-    size_t absoluteCurrentPos;
-};
 
 class NiStream {
 public:
@@ -460,7 +438,6 @@ struct NiBinaryStream {
     size_t bytesWritten;
 };
 
-struct NiObject;
 
 struct NiStream {
     virtual void Slot0();

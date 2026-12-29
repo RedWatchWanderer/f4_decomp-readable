@@ -20,6 +20,12 @@
 #include "shared/NavMeshInfo.h"
 #include "shared/PathPoint.h"
 #include "shared/SearchLimits.h"
+#include "shared/CombatRange.h"
+#include "shared/CombatCoverEdgeLocation.h"
+#include "shared/CombatPathingSearchPolicyStandard.h"
+#include "shared/CombatPathingGoalPolicy.h"
+#include "shared/CombatPathingGoalPolicyFindCover.h"
+#include "BSScrapArray.h"
 
 // @f4 0x141011200
 namespace ns_CombatCoverActorUtilities_CheckCoverLocation {
@@ -41,9 +47,6 @@ struct NiPoint3 {
     return NiPoint3(x + p.x, y + p.y, z + p.z);
   }
   float dot(const NiPoint3 &p) const { return x * p.x + y * p.y + z * p.z; }
-};
-struct CombatRange {
-  float fMinRange, fMaxRange;
 };
 struct CombatCoverEdge {
   char hEdgeAndVertices[0x30];
@@ -580,10 +583,6 @@ struct PathState
     char searchState[0x118];
     InitialCost* initial;
 };
-struct CombatCoverEdgeLocation
-{
-    unsigned fields[2];
-};
 struct CombatCoverSearch
 {
     char policyState[0x18];
@@ -605,10 +604,6 @@ struct CombatCoverSearch
             cost = 0;
         return cost;
     }
-};
-struct CombatPathingSearchPolicyStandard
-{
-    char state[0x18];
 };
 extern float CombatPathingSearchPolicyStandard_CalculateCost(const CombatPathingSearchPolicyStandard&, const CombatNavmeshSearchNode&,
                            const CombatNavmeshSearchNode&, const BSFastNavmeshEdgeHandle&, float);
@@ -804,7 +799,6 @@ struct CombatPathingRequest {
   char filters[0x94];
   CombatPathingSearchArea *searchArea;
 };
-struct CombatPathingSearchPolicyStandard { char policyState[0x18]; };
 struct CombatNavmeshSearch {
   virtual CombatAStarNode* AddGoalNode(CombatAStarNode&, const NiPoint3&, unsigned short) = 0;
   unsigned int refCount;
@@ -815,10 +809,6 @@ struct CombatNavmeshSearch {
   char searchState[0x170 - 0x120];
   CombatPathingRequest *settings;
   char goalState[0x1d0 - 0x178];
-};
-class CombatCoverEdgeLocation
-{
-    uint64_t packedLocation;
 };
 
 class CombatCoverSearch
@@ -946,16 +936,6 @@ namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindCover_Comba
 
 extern float fCombatPathingAddNodeMaxCost_uValue_str; // largest cost one step may add
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-    NiPoint3 operator-(const NiPoint3& other) const { return NiPoint3(x - other.x, y - other.y, z - other.z); }
-};
 
 struct BSNavmeshInfoMap
 {
@@ -1951,14 +1931,7 @@ public:
                                            float, unsigned short, unsigned char,
                                            CombatFlagsT<char>) throw();
 };
-class CombatPathingGoalPolicy {
-protected:
-  CombatNavmeshSearch *pSearch;
-};
 class CombatCoverSearch;
-class CombatPathingGoalPolicyFindCover : public CombatPathingGoalPolicy {
-  CombatCoverSearch *pCoverSearch;
-};
 class CombatPathingSearchPolicyStandard {
 public:
   CombatNavmeshSearch *search;
@@ -1975,10 +1948,6 @@ extern const float real_38d1b717;
 template <class V, class K> struct BSTTuple {
   V first;
   K second;
-};
-struct BSScrapArrayAllocator {
-  void *heap, *data;
-  unsigned capacity;
 };
 extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
@@ -2297,14 +2266,7 @@ public:
                                            float, unsigned short, unsigned char,
                                            CombatFlagsT<char>) throw();
 };
-class CombatPathingGoalPolicy {
-protected:
-  CombatNavmeshSearch *pSearch;
-};
 class CombatCoverSearch;
-class CombatPathingGoalPolicyFindCover : public CombatPathingGoalPolicy {
-  CombatCoverSearch *pCoverSearch;
-};
 class CombatPathingSearchPolicyStandard {
 public:
   CombatNavmeshSearch *search;
@@ -2321,10 +2283,6 @@ extern const float real_38d1b717;
 template <class V, class K> struct BSTTuple {
   V first;
   K second;
-};
-struct BSScrapArrayAllocator {
-  void *heap, *data;
-  unsigned capacity;
 };
 extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
@@ -3150,15 +3108,6 @@ bool CombatPathingTweener_QFinished_Object::CombatPathingTweener_QFinished() con
 
 // @f4 0x141020930
 namespace ns_CombatCoverLocation_QHasAttackLocation {
-struct NiPoint3 {
-    __forceinline bool operator==(const NiPoint3& other) const {
-        return x == other.x && y == other.y && z == other.z;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 struct MovementTracker {
     bool CombatCoverLocation_QHasAttackLocation() const;
@@ -3238,8 +3187,6 @@ void BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Insert(Array<Item24>
 void BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(void* arr1a8, Item40* item);
 }
 
-struct CombatPathingGoalPolicyFindCover {};
-struct CombatPathingSearchPolicyStandard {};
 template <class T0, class T1>
 struct CombatNavmeshSearchTunnel {
     uint8_t pad000[0x178];

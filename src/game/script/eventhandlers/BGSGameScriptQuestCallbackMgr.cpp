@@ -15,6 +15,10 @@
 #include "shared/HashMap.h"
 #include "shared/ManagedObject.h"
 #include "shared/RefCountedObject.h"
+#include "shared/ScatterEntry.h"
+#include "shared/AlwaysMatchFunctor.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1413496c0
 namespace ns_BGSGameScriptQuestCallbackMgr_lambda_41aabd0f_operator_call {
@@ -464,9 +468,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& auiCRC, unsigned int auiData, unsigned int auiSeed);
 }
 
-struct NoOpPreviousValueFunctor
-{
-};
 
 // The insert and the rehash of BSTScatterTable<unsigned int, bool>.
 bool BSTScatterTableKernel_SetAt_bool_NoOpPreviousValueFunctor(void* apTable, void* apEntries, unsigned int auiHash, const unsigned int* apKey, const bool* apValue,
@@ -1854,19 +1855,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A hash table: ids to done flags.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
 // entries at +0x20; an empty entry has no next)
@@ -2765,12 +2753,6 @@ namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPo
 struct TableValue;
 struct InsertPolicy;
 
-struct ScatterEntry
-{
-    uint32_t key;
-    TableValue* value;
-    ScatterEntry* next;
-};
 
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
@@ -4063,7 +4045,6 @@ uint32_t Condition::GameScript_WriteScriptsWithStageFunctor_operator_call(void* 
 // @f4 0x141350bb0
 namespace ns_BSTEventSink_TESQuestStartStopEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -6421,7 +6402,6 @@ void BSTScatterTableBase_Rehash_WaitingOnQuestStageItemScripts(Table_BSTScatterT
 
 // @f4 0x141352a30
 namespace ns_BSTScatterTableBase_Rehash_WaitingOnQuestStageScripts {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -6436,12 +6416,6 @@ inline MemoryManager* GetMemoryManager()
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct ScatterEntry
-{
-    uint32_t key;
-    void* value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable;
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_7(ScatterTable* table, ScatterEntry* buckets, uint32_t hash, const ScatterEntry* entry);
@@ -6850,10 +6824,6 @@ namespace ns_BSTHashMapBase_Remove_WaitingOnQuestStartScripts {
 // BSCRC32::GenerateCRC  // src: PDB 1.10.155
 void __cdecl BSCRC32_GenerateCRC_2(uint32_t* crcOut, uint32_t key, uint32_t init);
 
-// AlwaysMatchFunctor  // src: PDB 1.10.155
-struct AlwaysMatchFunctor {
-    char unused;
-};
 
 // BSTScatterTableKernel<...>::ConditionalRemoveAt  // src: PDB 1.10.155
 bool __cdecl BSTScatterTableKernel_ConditionalRemoveAt_WaitingOnQuestStartScripts(void* table, void* pTable, uint32_t crc,
@@ -7020,12 +6990,6 @@ void* BSTScatterTableBase_RemoveImpl_WaitingOnQuestStartScripts(UnkMap* map, con
 
 // @f4 0x1413531e0
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_5 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -7077,12 +7041,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 
 // @f4 0x141353330
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_6 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -7134,12 +7092,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 
 // @f4 0x141353480
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_7 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -7191,12 +7143,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
 
 // @f4 0x1413535d0
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_8 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

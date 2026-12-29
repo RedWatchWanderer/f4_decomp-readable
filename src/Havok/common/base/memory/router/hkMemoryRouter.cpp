@@ -8,6 +8,7 @@
 #include <windows.h>
 #include <new>
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x1414ae8c0
 namespace ns_hkMemoryRouter_replaceInstance {
@@ -260,9 +261,6 @@ void* hkMemoryRouter_getEasyAllocStartAddress(void* unused, void* p)
 
 // @f4 0x1414aea50
 namespace ns_hkMemoryRouter_easyFree {
-struct hkMemoryAllocator {
-    void* vtable;
-};
 
 struct hkMemoryRouter {
     static void easyFree(hkMemoryAllocator& b, void* p);

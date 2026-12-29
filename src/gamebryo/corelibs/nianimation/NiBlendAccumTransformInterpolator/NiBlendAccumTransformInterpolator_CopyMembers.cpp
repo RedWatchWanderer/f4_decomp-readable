@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "shared/NiQuaternion.h"
 
 // CopyMembers: NiBlendAccumTransformInterpolator::CopyMembers  // src: PDB 1.10.155
 
@@ -20,10 +21,6 @@ inline void* operator new[](size_t size)
 }
 
 
-struct NiQuaternion
-{
-    float w, x, y, z;
-};
 
 struct NiQuatTransform
 {

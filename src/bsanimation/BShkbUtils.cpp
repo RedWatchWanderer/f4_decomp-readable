@@ -38,6 +38,21 @@
 #include "shared/TableEntry.h"
 #include "shared/TreeBlock.h"
 #include "shared/hkObj.h"
+#include "Setting.h"
+#include "shared/BSStaticStringT.h"
+#include "shared/hkbVariableBindingSet.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
+#include "BSTArray_inst.h"
+#include "shared/ArrayQuickSortFunctor.h"
+#include "shared/EntryBase.h"
+#include "hkbGeneratorOutput.h"
+#include "shared/hkbSpatialQueryInterface.h"
+#include "BSPointerHandle.h"
+#include "BSHandleRefObject.h"
+#include "NiPointer.h"
+#include "NiRefObject.h"
+#include "shared/BSTScatterTableTraits.h"
+#include "shared/BSTScatterTableScrapAllocator.h"
 
 // @f4 0x141702da0
 namespace ns_BShkbUtils_LoadBehaviorProject {
@@ -73,7 +88,6 @@ class hkbBehaviorGraph;
 struct LoadedBehavior;
 struct BSTObjectArenaScrapAlloc;
 template <class T, class Allocator, int N> class BSTObjectArena;
-class BSAnimationDBData;
 namespace BShkbHkxDB {
 struct DBTraits;
 }
@@ -149,15 +163,6 @@ public:
   }
 };
 extern const hkClass hkbProjectDataClass;
-template <unsigned N> class BSStaticStringT {
-  char buffer[N];
-  const char *pString;
-  unsigned short length, maxLength;
-
-public:
-  BSStaticStringT() : pString(0), length(0), maxLength(0) {}
-  const char *c_str() const { return pString ? pString : ""; }
-};
 extern void LoadCharacterData(const char *, hkbProjectData &, hkbCharacter &,
                           BSResourceAssetLoader &) throw();
 extern hkbBehaviorGraph *LoadBehaviorHelper(const char *, const char *,
@@ -704,36 +709,8 @@ Result0* BShkbUtils_CloneRootGraph(unsigned __int64 auiArg0, unsigned __int64 au
 
 // @f4 0x1417040d0
 namespace ns_BShkbUtils_SetResourceIDs {
-template <class T>
-class hkRefPtr
-{
-public:
-    operator T*() const { return m_pntr; }
-    T* operator->() const { return m_pntr; }
-    T* val() const { return m_pntr; }
 
-    T* m_pntr;
-};
 
-class hkStringPtr
-{
-public:
-    const char* cString() const { return reinterpret_cast<const char*>(reinterpret_cast<uintptr_t>(m_stringAndFlag) & ~static_cast<uintptr_t>(1)); }
-
-    const char* m_stringAndFlag;
-};
-
-template <class T>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    const T& operator[](int index) const { return m_data[index]; }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 struct hkbAssetBundleStringData
 {
@@ -911,7 +888,6 @@ namespace ns_BShkbUtils_GetCurrentVariableSetFromGraph {
 class hkbBehaviorGraphData;
 class hkbGeneratorSyncInfo;
 class hkbSymbolIdMap;
-class hkbVariableBindingSet;
 class hkbVariableValueSet;
 struct hkbNodeInfo;
 
@@ -933,13 +909,6 @@ class hkbNode : public hkbBindable
     hkbNodeInfo* m_nodeInfo;
 };
 
-struct hkbGeneratorPartitionInfo
-{
-    hkUint32 m_boneMask[8];
-    hkUint32 m_partitionMask[1];
-    hkInt16 m_numBones;
-    hkInt16 m_numMaxPartitions;
-};
 
 class hkbGenerator : public hkbNode
 {
@@ -1882,8 +1851,6 @@ struct hkContainerHeapAllocator
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
 
-template <class K>
-struct hkMapOperations {};
 
 template <class K, class V, class Ops>
 class hkMapBase
@@ -2133,14 +2100,12 @@ class hkbCharacterStringData;
 class hkbDockingDriver;
 class hkbEventQueue;
 class hkbFootIkDriver;
-class hkbGeneratorOutput;
 class hkbHandIkDriver;
 class hkbProjectAssetManager;
 class hkbProjectData;
 class hkbProjectStringData;
 class hkbRagdollDriver;
 class hkbRagdollInterface;
-class hkbSpatialQueryInterface;
 class hkbWorld;
 struct hkaBoneAttachment;
 
@@ -2604,41 +2569,9 @@ namespace ns_GetMachineAndIDFromTransitionInfo {
 // record itself.
 // ---------------------------------------------------------------------------
 
-template <typename T>
-struct hkMapOperations;
 
-template <typename KEY, typename VALUE, typename OPS>
-class hkMapBase
-{
-public:
-    unsigned __int64 getWithDefault(unsigned __int64 key, unsigned __int64 defaultValue) const;
 
-    void* m_elements;      // 0x00
-    int m_numElements;     // 0x08
-    int m_hashMod;         // 0x0c
-};
 
-template <typename T>
-class hkArray
-{
-public:
-    T& operator[](int index) { return m_data[index]; }
-    const T& operator[](int index) const { return m_data[index]; }
-    int getSize() const { return m_size; }
-
-    T* m_data;             // 0x00
-    int m_size;            // 0x08
-    int m_capacity;        // 0x0c
-};
-
-template <typename ENUM, typename STORAGE>
-class hkFlags
-{
-public:
-    ENUM get() const { return (ENUM)m_storage; }
-
-    STORAGE m_storage;
-};
 
 template <class T1, class T2>
 struct BSTTuple
@@ -2647,14 +2580,6 @@ struct BSTTuple
     T2 second;
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-
-    unsigned int m_referenceCount;      // 0x08
-    unsigned int m_memSizeAndFlags;     // 0x0c
-};
 
 class hkbBindable : public hkReferencedObject
 {
@@ -2666,11 +2591,6 @@ public:
     bool m_areBindingsFinalized;        // 0x28
 };
 
-class hkStringPtr
-{
-public:
-    void* m_data;
-};
 
 // How a node relates to the template graph it was cloned from.
 enum hkbCloneState
@@ -2998,8 +2918,6 @@ public:
 	T& operator[](uint32_t aiIndex) { T* pData = static_cast<T*>(Allocator::data); return pData[aiIndex]; }
 };
 
-template <class T>
-struct ArrayQuickSortFunctor;
 
 template <>
 struct ArrayQuickSortFunctor<BSBoneLODSetting> {
@@ -3195,19 +3113,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->pData); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->pData) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A hash table: state names to ids.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
 // entries at +0x20; an empty entry has no next)
@@ -3270,12 +3175,6 @@ void StateTable::BSTScatterTableBase_ForEachImpl_BShkbUtils<BShkbUtils::CreateSt
 
 // @f4 0x141709680
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_short_BShkbUtils {
-struct ScatterEntry
-{
-    uint64_t key;        // 00
-    uint16_t value;      // 08
-    ScatterEntry* next;  // 10
-};
 
 struct ScatterTable
 {
@@ -3703,7 +3602,6 @@ void BSTScatterTableBase_KillTable_BShkbUtils(HashMap* map, EntryCallback callba
 // @f4 0x14170a090
 namespace ns_LinkBehaviorReferencesInternalHelper_BSTSmallArrayHeapAllocator_8 {
 // src: PC_PDB_2019 0x14170a090 (graph layout and parameter types)
-class hkbVariableBindingSet;
 class hkbBindable : public hkReferencedObject
 {
     hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;
@@ -3991,14 +3889,7 @@ void QuickSort_BSBoneLODSetting(CountedList* list, void* key) {
 namespace ns_QuickSort_BSBoneLODSetting_BSTArrayHeapAllocator {
 struct BSBoneLODSetting;
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
-template <class T>
-struct ArrayQuickSortFunctor {
-    bool operator()(const T& lhs, const T& rhs) const;
-};
 
 template <class T, class Functor, class Allocator>
 uint32_t ArrayPartitionRecursive(
@@ -5098,48 +4989,6 @@ Object* BShkbUtils_CreateStateArrayFunctor_ctor(Object* object, Source* source)
 
 // @f4 0x14170baa0
 namespace ns_hkbAnimationBindingWithTriggers_Trigger_ctor {
-// Base of Havok's reference-counted objects: the low half of the counter word is the reference count, the high half
-// the memory size, and objects whose size is zero are not counted.  src: Havok SDK naming
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject() throw();
-    virtual void unknown1() throw();
-    virtual void unknown2() throw();
-    virtual void deleteThisReferencedObject() throw();
-
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-
-    void addReference() throw()
-    {
-        if (getMemorySizeAndFlags() != 0) {
-            uint32_t oldValue;
-            uint32_t newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (oldValue & 0xFFFF0000) | ((oldValue + 1) & 0xFFFF);
-            } while (static_cast<uint32_t>(_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
-                                                                        newValue, oldValue)) != oldValue);
-        }
-    }
-
-    void removeReference() throw()
-    {
-        if (getMemorySizeAndFlags() != 0) {
-            uint32_t oldValue;
-            uint32_t newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (oldValue & 0xFFFF0000) | ((oldValue - 1) & 0xFFFF);
-            } while (static_cast<uint32_t>(_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
-                                                                        newValue, oldValue)) != oldValue);
-            if ((newValue & 0xFFFF) == 0) {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    uint32_t m_memSizeAndRefCount;
-};
 
 // Counted pointer to a Havok object.  src: Havok SDK naming
 template <class T>
@@ -5728,47 +5577,6 @@ RHandle::~RHandle() {
 
 // @f4 0x14170c490
 namespace ns_hkbAnimationBindingWithTriggers_Trigger_dtor {
-// src: reasoned (Havok hkReferencedObject: the low 16 bits of the word count references, the high 16 bits hold the
-// memory size, 0 for objects that are not reference counted)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void deleteThisReferencedObject();
-
-    void addReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-        }
-    }
-
-    void removeReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((uint16_t)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union {
-        volatile long memSizeAndRefCount;
-        struct {
-            uint16_t refCount;
-            uint16_t memSize;
-        };
-    };
-};
 
 // An object holding an hkRefPtr<T> at +0x10.  src: reasoned
 struct HavokReferenceOwner {
@@ -5800,71 +5608,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
 void hkbAssetLoader_operator_delete(void* p, hk_size_t nbytes)
@@ -6048,47 +5798,6 @@ PointerWithValuec6e0& PointerWithValuec6e0::BSFlattenedBoneRef_operator_assign(c
 
 // @f4 0x14170c7a0
 namespace ns_hkbEventProperty_operator_assign {
-// src: reasoned (Havok hkReferencedObject: the low 16 bits of the word count references, the high 16 bits hold the
-// memory size, 0 for objects that are not reference counted)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void deleteThisReferencedObject();
-
-    void addReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-        }
-    }
-
-    void removeReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((uint16_t)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union {
-        volatile long memSizeAndRefCount;
-        struct {
-            uint16_t refCount;
-            uint16_t memSize;
-        };
-    };
-};
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
 struct LocalHkRefPtr {
@@ -6487,7 +6196,6 @@ void* ScalarDeletingDestructor(CompileExpressionFunctor* object, unsigned int fl
 
 // @f4 0x14170d0b0
 namespace ns_BSResourceAssetLoader_Entry_scalar_deleting_dtor {
-class BSAnimationDBData;
 
 namespace BShkbHkxDB
 {
@@ -7114,10 +6822,8 @@ void ChunkQueue::Clear(bool freePages) {
 namespace ns_BSTObjectArena_Clear_BSResourceAssetLoader {
 // The real name is BSTObjectArena<`anonymous namespace'::BSResourceAssetLoader::Entry,BSTObjectArenaScrapAlloc,32>::Clear,
 // but the element type lives in an anonymous namespace, so this stand-in is spelled with a placeholder name.
-struct EntryBase;
 struct EntryQueue { char Storage[24]; };
 
-struct EntryBase;
 void BSResource_EntryQueue_Push_BSAnimationDBData(EntryQueue* apQueue, EntryBase* apEntry);
 struct EntryQueueSet {
     char Pad[0x22700];
@@ -7568,12 +7274,6 @@ struct BSTScatterTableDefaultKVStorage
     Value Value_; // +0x08  // src: PDB 1.10.155
 };
 
-// Composes a keyed table's storage, hash policy and allocator types.  // src: PDB 1.10.155
-template <class Key, class Value, template <class, class> class Storage, class HashPolicy, class Allocator,
-          int Size>
-struct BSTScatterTableTraits
-{
-};
 
 // Hashes a key.  // src: PDB 1.10.155
 template <class Key>
@@ -7588,12 +7288,6 @@ struct BSTScatterTableEntry : Storage<Key, Value>
     BSTScatterTableEntry<Key, Value, Storage>* pNext; // +0x10  // src: PDB 1.10.155
 };
 
-// Hands out slots from a scrap heap.  // src: PDB 1.10.155
-template <class Entry>
-struct BSTScatterTableScrapAllocator
-{
-    void* pThreadScrapHeap; // +0x00  // src: PDB 1.10.155
-};
 
 // Bucket and free counts plus the sentinel that ends every chain.  // src: PDB 1.10.155
 template <class Traits>
@@ -8406,12 +8100,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint16_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint16_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 // src: modding community
 struct BSTScatterTable;
@@ -8479,10 +8167,6 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_hkbStateMachine() {
 
 // @f4 0x14170e690
 namespace ns_BSTScatterTableBase_Rehash_BSFixedString_int {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
 
 struct ScatterEntry
 {
@@ -9533,63 +9217,10 @@ public:
     uint32_t uiHandle;
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {};
 
 
-// src: PC_PDB_2019 (class name).  The reference count's low 10 bits count references.
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
 
-    volatile long m_uiRefCount;
-};
-
-// src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    struct Adopt {
-    };
-
-    NiPointer() : m_pObject(nullptr) {}
-    ~NiPointer()
-    {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-// src: PC_PDB_2019 (class name)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long m_uiRefCount;
-};
 
 class NiNode : public NiRefObject {
 };
@@ -9811,49 +9442,11 @@ void HavokArray::hkArray_clearAndDeallocate_ProspectiveTransitionInfo()
 namespace ns_hkPointerMap_get {
 typedef unsigned __int64 hkUlong;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
 
-    bool operator==(hkResultEnum e) const { return m_enum == e; }
 
-    hkResultEnum m_enum;
-};
 
-struct hkContainerHeapAllocator;
 
-template<typename KEY>
-struct hkMapOperations
-{
-};
-
-template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
-class hkMapBase
-{
-public:
-    struct Pair
-    {
-        KEY key;
-        VAL val;
-    };
-
-    hkResult get(KEY key, VAL* out) const;
-
-    Pair* m_elem;
-    int   m_numElems;
-    int   m_hashMod;
-};
-
-template<typename KEY, typename VAL, typename OPS, typename Allocator>
-class hkMap : public hkMapBase<KEY, VAL, OPS>
-{
-};
 
 template<typename K, typename V, typename Allocator>
 class hkPointerMap
@@ -9875,14 +9468,6 @@ public:
     hkMap<hkUlong, hkUlong, hkMapOperations<hkUlong>, Allocator> m_map;
 };
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 typedef hkArray<int, hkContainerHeapAllocator>* IntArrayPtr;
 
@@ -10261,15 +9846,7 @@ void InitializeIState_FixedString()
 
 // @f4 0x142ae10b0
 namespace ns_init_bIgnoreNIFFlagsS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -10293,15 +9870,7 @@ void InitINISetting_bIgnoreNIFFlags_Animation()
 
 // @f4 0x142ae1110
 namespace ns_init_bRandomizeGraphSeedS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -10325,15 +9894,7 @@ void InitINISetting_bRandomizeGraphSeed_Animation()
 
 // @f4 0x142ae1170
 namespace ns_init_bShowPoseTransformWarningsS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -10377,16 +9938,7 @@ void atexit_StateNamePrefixSC() { BSFixedString_dtor(&StateNamePrefixSC); }
 
 // @f4 0x142bfc8d0
 namespace ns_atexit_bIgnoreNIFFlagsS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bIgnoreNIFFlagsS;
@@ -10406,16 +9958,7 @@ void DestroyINISetting_bIgnoreNIFFlags_Animation()
 
 // @f4 0x142bfc910
 namespace ns_atexit_bRandomizeGraphSeedS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bRandomizeGraphSeedS;
@@ -10435,16 +9978,7 @@ void DestroyINISetting_bRandomizeGraphSeed_Animation()
 
 // @f4 0x142bfc950
 namespace ns_atexit_bShowPoseTransformWarningsS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bShowPoseTransformWarningsS;

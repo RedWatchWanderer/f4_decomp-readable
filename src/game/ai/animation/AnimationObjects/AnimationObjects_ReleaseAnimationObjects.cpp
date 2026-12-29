@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include <intrin.h>
+#include "BSPointerHandle.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -23,15 +24,6 @@ class SimpleAnimationGraphManagerLoadingTask;
 class TESObjectREFR;
 struct BSAnimationGraphEvent;
 
-// src: PDB 1.10.155 (base, the copy constructor and the default constructor): a private stand-in
-// because the shared header declares the layout only, with no constructors
-template <class T, class Handle>
-class BSPointerHandle : public Handle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) : Handle(arOther) {}
-};
 template <class T> class BSScrapArray;
 
 // src: PDB 1.10.155 (member, the default and pointer constructors, the destructor, the assignment from

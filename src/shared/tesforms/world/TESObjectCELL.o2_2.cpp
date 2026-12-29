@@ -9,6 +9,11 @@
 #include "shared/NiRefObj.h"
 #include "shared/Page.h"
 #include "shared/Position.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hkDiagonalizedMassProperties.h"
+#include "shared/hknpCollisionQueryContext.h"
+#include "hknpSolverInfo.h"
+#include "Setting.h"
 
 // @f4 0x1403df160
 namespace ns_BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_end {
@@ -188,7 +193,6 @@ namespace ns_hknpShapeQueryInterface_queryPoint_hkTransformf {
 // unit:   -Zi -Wall -WX -O2 -GF -Gm- -MD -GS- -fp:fast -Zc:wchar_t -Zc:forScope -YuAppPCH.h -Gd -TP
 // source: Shared/TESForms/World/TESObjectCELL.cpp (submit form: comments, line map and layout checks left out; full header: hklayout.h)
 template<class T0> class hkBlockStream;
-template<class T0> class hkRelArray;
 class hkBlockStreamAllocator;
 namespace hkBlockStreamBase {
 	struct Block;
@@ -196,25 +200,17 @@ namespace hkBlockStreamBase {
 namespace hkBlockStreamBase {
 	class Stream;
 }
-struct hkDiagonalizedMassProperties;
 struct hkGeometry;
 class hkRefCountedProperties;
 namespace hkcdGsk {
 	struct Cache;
 }
-class hkcdVertex;
 struct hknpAabbQuery;
-struct hknpCdBody;
 struct hknpClosestPointsQuery;
-struct hknpCollisionDispatchType;
 class hknpCollisionFilter;
 struct hknpCollisionQuery;
 class hknpCollisionQueryCollector;
-struct hknpCollisionQueryContext;
 class hknpCollisionQueryDispatcherBase;
-class hknpConvexPolytopeShape;
-class hknpConvexShape;
-struct hknpMaterialId;
 struct hknpMaterialIdBaseDiscriminant;
 struct hknpPointQuery;
 struct hknpQueryFilterData;
@@ -227,21 +223,10 @@ struct hknpShapeQueryInfo;
 class hknpShapeQueryInterface;
 class hknpShapeSignals;
 class hknpShapeTagCodec;
-struct hknpShapeType;
-struct hknpSolverInfo;
-class hknpTriangleShape;
 class hknpShapeQueryInterface
 {
 public:
 	static void queryPoint(hknpCollisionQueryContext * queryContext, hknpPointQuery const & query, hknpShape const & targetShape, hkTransformf const & targetShapeTransform, hknpCollisionQueryCollector * collector);
-};
-struct hknpCollisionQueryContext
-{
-	const hknpCollisionQueryDispatcherBase* m_dispatcher;
-	const hknpShapeTagCodec* m_shapeTagCodec;
-	hknpTriangleShape* m_queryTriangle;
-	hknpTriangleShape* m_targetTriangle;
-	unsigned int m_externallyAllocatedTriangles;
 };
 namespace hkBlockStreamBase {
 	class Stream
@@ -261,14 +246,6 @@ template<class T0> class hkBlockStream : public hkBlockStreamBase::Stream
 {
 public:
 	class Writer;
-};
-struct hknpCollisionDispatchType
-{
-	enum Enum {};
-};
-struct hknpShapeType
-{
-	enum Enum {};
 };
 class hknpShape : public hkReferencedObject
 {
@@ -313,12 +290,6 @@ public:
 	unsigned __int64 m_userData;
 	hkRefCountedProperties* m_properties;
 	unsigned char pad_0028[0x8];
-};
-struct hknpMaterialId : public hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>
-{
-	hknpMaterialId() {}
-	explicit hknpMaterialId(int value) : hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>(value) {}
-	hknpMaterialId(const hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>& handle) : hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>(handle) {}
 };
 struct hknpQueryFilterData
 {
@@ -585,7 +556,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectCELL()
 
 // @f4 0x1429cc040
 namespace ns_init_TESObjectCELL_fSeenDataUpdateRadius {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -623,7 +593,6 @@ void InitGameSetting_fSeenDataUpdateRadius()
 
 // @f4 0x1429cc0b0
 namespace ns_init_TESObjectCELL_fSkyCellRefProcessDistanceMult {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();

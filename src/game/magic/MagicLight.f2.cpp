@@ -1,5 +1,8 @@
 // Functions of game/magic/MagicLight in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiAVObject.h"
+#include "TESObjectREFR.h"
+#include "NiPointer.h"
 
 // @f4 0x140c6a410
 namespace ns_MagicLight_Update {
@@ -9,28 +12,9 @@ namespace ns_MagicLight_Update {
 // member names are gaps named by their offset)
 
 class BSLight;
-class NiAVObject;
 class NiLight;
 class NiNode;
-class TESObjectREFR;
 
-// src: PDB 1.10.155 (the class template, from its instances NiPointer<NiNode> and NiPointer<NiLight> (the
-// parameter names are ours), the constructors, the destructor, the copy assignment, the member at its offset,
-// the size, 0x8)
-template <class T0>
-class NiPointer
-{
-public:
-    NiPointer(const NiPointer<T0>& arPtr);
-    NiPointer(T0* apObject);
-    NiPointer();
-    ~NiPointer();
-    NiPointer<T0>& operator=(const NiPointer<T0>& arPtr);
-
-    T0* operator->() const { return m_pObject; }
-
-    T0* m_pObject;
-};
 
 // src: PDB 1.10.155 (the constructor, the members at their offsets, static members, the size, 0xc)
 class NiColor

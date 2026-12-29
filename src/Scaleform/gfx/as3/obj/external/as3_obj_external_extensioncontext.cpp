@@ -14,6 +14,7 @@
 #include "shared/NativeBaseB.h"
 #include "shared/ResultSlot.h"
 #include "shared/ResultValue.h"
+#include "shared/CheckResult.h"
 
 // @f4 0x142400620
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_external_ExtensionContext_MakeClassTraits {
@@ -762,11 +763,6 @@ struct ASString
     }
 };
 
-struct CheckResult
-{
-    bool result;
-    CheckResult(bool r) : result(r) {}
-};
 
 struct Value
 {

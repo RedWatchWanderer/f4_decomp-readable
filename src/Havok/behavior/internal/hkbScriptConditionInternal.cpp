@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include <windows.h>
 #include <new>
+#include "hkbContext.h"
 
 // @f4 0x141ef29b0
 namespace ns_hkbScriptCondition_isTrue {
@@ -37,7 +38,6 @@ static __forceinline void timer_begin(TimerBuf* tls, const char* name)
     }
 }
 
-class hkbContext;
 
 class hkbLuaBase
 {

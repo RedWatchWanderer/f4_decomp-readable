@@ -2,6 +2,10 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "shared/BSIMusicType.h"
+#include "BSTEventSink.h"
+#include "shared/BSIMusicTrack.h"
+#include "BSTEventSource.h"
 
 // @f4 0x142486d60
 namespace ns_BSMusicManager_InitSDM {
@@ -26,14 +30,11 @@ struct Unknown_ContextScope {
     uint32_t previousContext;
 };
 
-class BSIMusicType;
 
 // An event of the music manager.  src: f4decomp_symbols.json (BSMusicEvent)
 struct BSMusicEvent;
 
 // A receiver of events of type T.  src: f4decomp_symbols.json (BSTEventSink)
-template <class T>
-class BSTEventSink;
 
 // A sender of events of type T.  src: f4decomp_symbols.json (BSTEventSource)
 template <class T>
@@ -105,7 +106,6 @@ struct Unknown_ContextScope {
     uint32_t previousContext;
 };
 
-class BSIMusicTrack;
 
 // A BSTArray<unsigned int, BSTArrayHeapAllocator>.
 class Unknown_UintArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -165,8 +165,6 @@ enum BSEventNotifyControl {
     BSEventNotifyControl_Stop,
 };
 
-template <class T>
-class BSTEventSource;
 
 class Unknown_MusicArray;
 

@@ -27,6 +27,15 @@
 #include "shared/SetEntry.h"
 #include "shared/SetTable.h"
 #include "shared/SourceStruct.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/CombatObjectBase.h"
+#include "TESForm.h"
+#include "shared/BSPathingSolution.h"
+#include "shared/CombatPathingSearchPolicyStandard.h"
+#include "shared/HashEntry.h"
+#include "shared/HashTable.h"
+#include "shared/BehaviorFrame.h"
+#include "shared/BehaviorFrames.h"
 
 // @f4 0x14087b390
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_SaveGame {
@@ -453,13 +462,6 @@ uint64_t CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyWithdraw(ui
 
 // @f4 0x14087bfb0
 namespace ns_CombatSharedPathT_CombatCoveredPath_SaveGame {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject
@@ -633,7 +635,6 @@ public:
     T& operator[](uint32_t index) const { return static_cast<T*>(data)[index]; }
 };
 
-class BSPathingSolution;
 
 // src: PC_PDB_2019 (BSPathingStreamWrite)
 class BSPathingStreamWrite
@@ -768,13 +769,6 @@ void CombatSharedPathT<CombatCoveredPath>::SaveGame(BGSSaveGameBuffer* apSaveGam
 
 // @f4 0x14087c1b0
 namespace ns_CombatSharedPathT_CombatPath_SaveGame {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject
@@ -948,7 +942,6 @@ public:
     T& operator[](uint32_t index) const { return static_cast<T*>(data)[index]; }
 };
 
-class BSPathingSolution;
 
 // src: PC_PDB_2019 (BSPathingStreamWrite)
 class BSPathingStreamWrite
@@ -1239,16 +1232,7 @@ public:
     bool GetGoalLocation(NiPoint3&) { return false; }
 };
 
-class CombatPathingSearchPolicyStandard {
-public:
-    uint8_t unk00[0x20];
-};
 
-template <class BasePolicy>
-class CombatPathingSearchPolicyTunnel {
-public:
-    uint8_t unk00[0x20];
-};
 
 template <class GoalPolicy, class SearchPolicy>
 class CombatNavmeshSearchT : public CombatNavmeshSearch, public GoalPolicy, public SearchPolicy {
@@ -1477,10 +1461,6 @@ public:
     bool GetGoalLocation(NiPoint3&) { return false; }
 };
 
-class CombatPathingSearchPolicyStandard {
-public:
-    uint8_t unk00[0x20];
-};
 
 template <class GoalPolicy, class SearchPolicy>
 class CombatNavmeshSearchT : public CombatNavmeshSearch, public GoalPolicy, public SearchPolicy {
@@ -1565,21 +1545,7 @@ void BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_SetAllocSize(HeapArr
 
 // @f4 0x14087d210
 namespace ns_BSTScatterTableKernel_SetAt_BSTSmallArray_CombatDelegateBase_2_BSTScatterTableHeapAllocator {
-struct HashEntry
-{
-    uint32_t key;
-    uintptr_t value;
-    HashEntry* next;
-};
 
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
 
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_CombatDelegateBase(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
@@ -1619,21 +1585,7 @@ bool BSTScatterTableKernel_SetAt_BSTSmallArray_CombatDelegateBase_2_BSTScatterTa
 
 // @f4 0x14087d360
 namespace ns_BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2 {
-struct HashEntry
-{
-    uint32_t key;
-    uintptr_t value;
-    HashEntry* next;
-};
 
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
 
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_CombatObjectBase_512(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
@@ -3035,18 +2987,6 @@ void CombatBehaviorFallbackSelector_NextChildSelector_Update(void* object)
 // @f4 0x14087f060
 namespace ns_CombatBehaviorTreeNodeExecuteFunction_Update_float {
 struct CombatBehaviorTreeNode;
-struct BehaviorFrame {
-    const CombatBehaviorTreeNode* node;
-    unsigned int offset;
-};
-struct BehaviorFrames {
-    unsigned int capacity;
-    union { BehaviorFrame* heap; BehaviorFrame local[16]; } storage;
-    unsigned int size;
-    const BehaviorFrame* data() const {
-        return (capacity & 0x80000000) ? storage.local : storage.heap;
-    }
-};
 class CombatBehaviorThread {
 public:
     struct ObjectPtr {
@@ -3104,18 +3044,6 @@ void CombatBehaviorTreeNodeExecuteFunction<CombatBehaviorExpression<CombatBehavi
 // @f4 0x14087f0f0
 namespace ns_CombatBehaviorTreeNodeExecuteFunction_Update_CombatBehaviorMemberFunc {
 struct CombatBehaviorTreeNode;
-struct BehaviorFrame {
-    const CombatBehaviorTreeNode* node;
-    unsigned int offset;
-};
-struct BehaviorFrames {
-    unsigned int capacity;
-    union { BehaviorFrame* heap; BehaviorFrame local[16]; } storage;
-    unsigned int size;
-    const BehaviorFrame* data() const {
-        return (capacity & 0x80000000) ? storage.local : storage.heap;
-    }
-};
 class CombatBehaviorThread {
 public:
     struct ObjectPtr {
@@ -4325,10 +4253,6 @@ bool ChildSelectorBase_Validate()
 
 // @f4 0x140882200
 namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_begin {
-struct SourceStruct
-{
-    uint8_t unk00[24];
-};
 
 extern "C" uint64_t* BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_begin(SourceStruct* self, uint64_t* dest)
 {
@@ -5060,8 +4984,6 @@ void atexit_InitialFlourishBlackboardFlag() { BSFixedString_dtor(&InitialFlouris
 
 // @f4 0x142bc4df0
 namespace ns_atexit_autoRegisterCombatPathCharge {
-class BSPathingRequest;
-class CombatObjectBase;
 
 // Creates objects of one kind for a factory.
 template <class T>
@@ -5092,8 +5014,6 @@ void atexit_autoRegisterCombatPathCharge()
 
 // @f4 0x142bc4e30
 namespace ns_atexit_autoRegisterCombatPathingGoalPolicyWithdraw {
-class BSPathingRequest;
-class CombatObjectBase;
 
 // Creates objects of one kind for a factory.
 template <class T>

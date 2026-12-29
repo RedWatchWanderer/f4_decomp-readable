@@ -20,6 +20,11 @@
 #include "shared/SavedContext.h"
 #include "shared/ScatterGrowSlot.h"
 #include "shared/ScatterTableCounts.h"
+#include "shared/HashEntry.h"
+#include "shared/ScatterEntry.h"
+#include "BSTArray_inst.h"
+#include "TESObjectREFR.h"
+#include "TESForm.h"
 
 // @f4 0x140374430
 namespace ns_BGSLargeRefData_lambda_3763db3e_ctor {
@@ -241,10 +246,7 @@ void BGSLargeRefData_dtor(Object* apThis)
 
 // @f4 0x140374be0
 namespace ns_BGSLargeRefData_RemoveOverlapDataForRef {
-class BSTArrayHeapAllocator;
 
-template <class T, class Allocator>
-class BSTArray;
 
 namespace BSContainer
 {
@@ -1125,7 +1127,6 @@ namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_ForEach_OwnerCellChecker {
 // BSTArray<TESForm*>::ForEach with the functor that looks for a loaded owner cell
 // holding the reference as a combined object
 
-class TESObjectREFR;
 
 class TESForm
 {
@@ -1259,19 +1260,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 namespace BGSLargeRefData {
 // The large-reference data of one cell.  src: modding community (Buffout 4 PDB, name)
@@ -2197,9 +2185,7 @@ QueuedPromoteLargeReferencesTask::QueuedPromoteLargeReferencesTask(TESObjectCELL
 namespace ns_QueuedPromoteReferencesTask_ctor {
 // src: PC_PDB_2019 0x140377060
 
-class TESForm;
 struct UnloadedRefData;
-class TESObjectREFR;
 
 void BSTArrayHeapAllocator_ctor(void* apThis);
 void BSTArrayBase_ctor(void* apThis);
@@ -3102,7 +3088,6 @@ bool BSTScatterTableBase_GetAtImpl_BGSLargeRefData(HashTable* table, const uint3
 namespace ns_BSTScatterTableBase_GetAtImpl_QueuedPromoteLargeReferencesTask {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
-struct HashEntry;
 struct MapValue;
 
 // Hash map keyed by 32-bit values; the bucket array sits at 0x20.
@@ -3860,12 +3845,6 @@ void Array::BSTArray_SetAllocSize_BGSLargeRefData(uint32_t count)
 
 // @f4 0x140378670
 namespace ns_BSTScatterTableKernel_SetAt_BSTArray_BGSLargeRefData_REF_CELL_DATA_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -3917,12 +3896,6 @@ bool BSTScatterTableKernel_SetAt_BSTArray_BGSLargeRefData_REF_CELL_DATA_BSTScatt
 
 // @f4 0x1403787c0
 namespace ns_BSTScatterTableKernel_SetAt_NiPointer_QueuedPromoteLargeReferencesTask_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "havok_base.h"
 
 // @f4 0x1418b8710
 namespace ns_hkbBehaviorLoadingUtils_assignAnimationBinding {
@@ -105,11 +106,6 @@ bool hkbBehaviorLoadingUtils::assignAnimationBinding(hkbAnimationBindingWithTrig
 
 // @f4 0x1418b8970
 namespace ns_hkArrayBase_hkRefPtr_hkaSkeletonMapper_pushBack {
-// Polymorphic root of the Havok object hierarchy. // src: PDB 1.10.155
-struct hkBaseObject {
-	virtual ~hkBaseObject() {}
-	virtual void __first_virtual_table_function__() {}
-};
 
 // Reference-counted Havok base object. m_memSizeAndRefCount packs the
 // allocation size in its high word and the reference count in its low word;
@@ -142,10 +138,6 @@ struct hkArrayBase_hkRefPtr_hkaSkeletonMapper_const {
 	int m_capacityAndFlags;
 };
 
-// Allocator interface. // src: PDB 1.10.155
-struct hkMemoryAllocator {
-	virtual ~hkMemoryAllocator() {}
-};
 
 // Reserve more capacity in the array. // src: PDB 1.10.155
 void __fastcall hkArrayUtil_reserveMore(hkMemoryAllocator* alloc, const void** ppData, uint32_t elementSize);
@@ -214,38 +206,6 @@ uint64_t hkStringMap_hkbBehaviorGraph_hkContainerHeapAllocator_hasKey(uint64_t a
 
 // @f4 0x1418b8ad0
 namespace ns_hkArray_hkRefPtr_hkaSkeletonMapper_hkContainerHeapAllocator_pushBack {
-// src: PC_PDB_2019 0x1418b8ad0
-class hkReferencedObject
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void DeleteThis() const;
-
-	union
-	{
-		mutable volatile long m_memSizeAndRefCount;
-		struct
-		{
-			unsigned short m_refCount;
-			unsigned short m_memSize;
-		};
-	};
-
-	void addReference() const
-	{
-		if (m_memSize == 0)
-			return;
-		for (;;)
-		{
-			long old = m_memSizeAndRefCount;
-			long value = (long)((((unsigned int)old + 1) ^ (unsigned int)old) & 0xFFFF) ^ old;
-			if (_InterlockedCompareExchange(&m_memSizeAndRefCount, value, old) == old)
-				break;
-		}
-	}
-};
 
 class hkMemoryAllocator
 {
@@ -257,9 +217,6 @@ class hkContainerHeapAllocator : public hkMemoryAllocator
 {
 };
 
-class hkContainerTempAllocator : public hkMemoryAllocator
-{
-};
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
@@ -327,36 +284,6 @@ void* hkPointerMap_void_int_hkContainerHeapAllocator_remove(void* apArg1, void* 
 
 // @f4 0x1418b8b90
 namespace ns_hkRefPtr_hkbAssetBundle_setAndDontIncrementRefCount {
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void calcContentStatistics();
-    virtual void getClassType();
-    virtual void deleteObj();
-
-    union {
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        long m_memSizeAndRefCount;
-    };
-
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(newVal) == 0) {
-                const_cast<hkReferencedObject*>(this)->deleteObj();
-            }
-        }
-    }
-};
 
 struct Obj : public hkReferencedObject {};
 

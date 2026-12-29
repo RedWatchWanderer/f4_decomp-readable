@@ -26,6 +26,11 @@
 #include "shared/IMovementQueryPathFollowing.h"
 #include "shared/IMovementSetPathFollowing.h"
 #include "shared/IMovementTweenerAgent.h"
+#include "shared/BSPathingLockData.h"
+#include "shared/BSPathingActorAttributes.h"
+#include "IMovementInterface.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/BSPathingSolution.h"
 
 // @f4 0x1425051d0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -156,18 +161,6 @@ template <unsigned int N> class BSTSmallArrayHeapAllocator
     } ExtendedBuffer;
 };
 
-// src: PC_PDB_2019 BSPathingLocation
-class BSPathingLocation
-{
-  public:
-    NiPoint3 Location;
-    const BSNavmeshInfo* pNavMesh;
-    const void* pNavMeshes;
-    BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> spCell;
-    unsigned short usTriangle;
-    unsigned char uiFlags;
-    unsigned char uiClientData;
-};
 
 // One node of a built path: where it is and the navmesh triangle it lies on.
 class BSPathingNode
@@ -210,7 +203,6 @@ class MovementParameters : public BSIntrusiveRefCounted
     virtual float GetNormalizedSpeed() const;
 };
 
-class BSPathingLockData;
 
 // src: PC_PDB_2019 BSPathingStart
 class BSPathingStart
@@ -248,17 +240,6 @@ class BSPathingSearchParameters
     void* pParameters;
 };
 
-// src: PC_PDB_2019 BSPathingActorAttributes
-class BSPathingActorAttributes
-{
-  public:
-    float fRadius;
-    float fHeight;
-    float fFloatHeight;
-    BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount> spLockData;
-    unsigned int uiData;
-    unsigned char ucTraversalFlags;
-};
 
 // src: PC_PDB_2019 BSPathingRequest
 class BSPathingRequest : public BSIntrusiveRefCounted
@@ -355,7 +336,6 @@ class IMovementPlayIdleControl
     virtual void StopIdle();
 };
 
-struct BSFixedString;
 extern const BSFixedString IMovementSelectIdle_TypeString;
 
 class IMovementControllerRegisterInterface
@@ -677,10 +657,6 @@ public:
     }
 };
 
-struct IMovementInterface
-{
-    virtual ~IMovementInterface();
-};
 
 struct IMovementState : IMovementInterface
 {
@@ -806,12 +782,6 @@ public:
     void* pUnknown08;                // 0x08
     IMovementState* pMovementState;  // 0x10
 };
-struct IMovementPlannerAgent { virtual ~IMovementPlannerAgent(); };
-struct IMovementPathManagerAgent { virtual ~IMovementPathManagerAgent(); };
-struct IMovementQueryPathFollowing { virtual ~IMovementQueryPathFollowing(); };
-struct IMovementSetPathFollowing { virtual ~IMovementSetPathFollowing(); };
-struct IMovementHandlerAgent { virtual ~IMovementHandlerAgent(); };
-struct IMovementTweenerAgent { virtual ~IMovementTweenerAgent(); };
 
 class MovementAgentPathFollowerStandard : public MovementAgent,
     public IMovementPlannerAgent,
@@ -1504,10 +1474,6 @@ class BSPathingFaceTarget {
   public:
     bool HasFaceTarget() const;
 };
-struct BSTObjectArenaScrapAllocBase {
-    BSTObjectArenaScrapAllocBase();
-    void *heap;
-};
 struct SphereArena;
 extern void BSTObjectArena_dtor_ObstacleMovingSphere(SphereArena *);
 struct SphereArena : BSTObjectArenaScrapAllocBase {
@@ -1560,7 +1526,6 @@ struct BSPathingRequest {
     char requestData[0x3c];
     IMovementParameters *spDefaultParameters;
 };
-class BSPathingSolution;
 struct PathFollowerStateUpdateData;
 class MovementAgentPathFollowerStandard {
     char agentHeader[0x10];

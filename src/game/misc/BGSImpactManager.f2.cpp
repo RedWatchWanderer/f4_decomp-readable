@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include <math.h>
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x140d1b490
 namespace ns_BGSImpactManager_ApplyActorKnockEffect {
@@ -56,11 +57,6 @@ public:
 	BGSAction* pStaggerAction;   // 0x218
 };
 
-template <class T>
-struct BSTSingletonImplicit
-{
-	static T& QInstance();
-};
 
 class BGSImpactManager
 {

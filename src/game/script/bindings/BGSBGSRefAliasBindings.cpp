@@ -11,6 +11,9 @@
 #include "shared/ManagedObject.h"
 #include "shared/PapyrusVariable.h"
 #include "shared/ScriptObjectRef.h"
+#include "BSFixedString.h"
+#include "shared/BlockPool.h"
+#include "shared/FixedString.h"
 
 // @f4 0x1413b18d0
 namespace ns_BGSBGSRefAliasBindings_lambda_3763db3e_ctor {
@@ -534,11 +537,6 @@ bool BGSBGSRefAliasBindings_lambda_233f3182_helper_func_cdecl(void* apArg)
 
 // @f4 0x1413b22b0
 namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSBGSRefAliasBindings {
-// A pooled string handle.
-struct BSFixedString
-{
-    const char* data;                // 0x00
-};
 
 // Returns the handle's text.
 const char* BSFixedString_QString(const BSFixedString* string);
@@ -1189,7 +1187,6 @@ bool NiObject::BSScript_SelfTraits_BGSRefAlias_IsValid()
 
 // @f4 0x1413b2cc0
 namespace ns_BSScript_NativeFunction0_BGSRefAlias_TESObjectREFR_MarshallAndDispatch {
-struct BlockPool;
 struct Result;
 
 struct PoolRef
@@ -1434,9 +1431,6 @@ int init_BSScript_Constants_sEmptyStateNameC_BGSBGSRefAliasBindings()
 
 // @f4 0x142ad7a80
 namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSRefAliasBindings {
-struct FixedString {
-    const char* text;
-};
 
 extern FixedString sSelfVarNameC_BGSBGSRefAliasBindings;
 extern void BSFixedString_ctor_char(FixedString* destination, const char* text);

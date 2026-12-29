@@ -29,6 +29,14 @@
 #include "shared/SetEntry.h"
 #include "shared/SetTable.h"
 #include "shared/ValueChainNode.h"
+#include "shared/NiTMapItem.h"
+#include "shared/RefCountedBlock.h"
+#include "shared/ScatterEntry.h"
+#include "shared/NiTMallocInterface.h"
+#include "BSTArray_inst.h"
+#include "TESForm.h"
+#include "shared/NiBinaryStream.h"
+#include "ENUM_FORM_ID.h"
 
 // @f4 0x14012d650
 namespace ns_TESPageCache_ctor {
@@ -462,11 +470,6 @@ struct InteriorCellOffsetDataStruct
     uint32_t uiUnk08;     // 0x08  cleared when an entry is added
 };
 
-// The engine's dynamic array: allocator state first, then the element count.  src: reasoned (BSTArray.h layout)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 class TESForm
 {
@@ -1257,7 +1260,6 @@ struct ListOwner
     ListNode head;
 };
 
-struct MemoryManager;
 
 extern __declspec(thread) int32_t etMemContextS;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2645,9 +2647,6 @@ extern "C" __declspec(dllimport) void* __stdcall LocalFree(void* memory);
 extern uint32_t formEnumString_2_iFormString;
 extern uint32_t NiFile_ms_iSeekSet;
 
-enum CHUNK_ID
-{
-};
 
 class TESForm
 {
@@ -2973,15 +2972,6 @@ struct FORM
     uint32_t uiFormVersion;
 };
 
-class TESForm
-{
-public:
-    uint8_t pad00[0x10];
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 class TESFile
 {
@@ -3189,24 +3179,6 @@ struct CHUNK_HDR {
     uint16_t sSize;
 };
 
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    virtual void vslot01();
-    virtual void vslot02();
-    virtual void vslot03();
-    virtual void vslot04();
-    virtual void vslot05();
-    virtual uint64_t DoWrite(const void* apvBuffer, uint32_t auiBytes);
-
-    uint64_t Write(const void* apvBuffer, uint32_t auiBytes) {
-        uint64_t uiWritten = DoWrite(apvBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiWritten;
-        return uiWritten;
-    }
-
-    uint64_t m_uiAbsoluteCurrentPos;
-};
 
 class BSFile : public NiBinaryStream {
 };
@@ -4160,35 +4132,12 @@ struct FORM_GROUP;
 union _ULARGE_INTEGER;
 
 enum TES_RETURN_CODE : int;
-enum CHUNK_ID : unsigned int;
 
 extern "C" {
 extern const unsigned int formEnumString_2_iFormString;
 extern const unsigned int formEnumString_89_iFormString;
 }
 
-// src: RTTI. Stream operations inferred from signatures and use.
-class NiBinaryStream {
-public:
-    struct BufferInfo;
-
-    virtual ~NiBinaryStream();
-    virtual operator bool() const;
-    virtual void Seek(int64_t offset);
-    virtual uint64_t GetPosition() const;
-    virtual void GetBufferInfo(BufferInfo& info);
-    virtual uint64_t DoRead(void* buffer, uint64_t size);
-
-    uint64_t Read(void* buffer, uint64_t size)
-    {
-        const uint64_t bytesRead = DoRead(buffer, size);
-        position += bytesRead;
-        return bytesRead;
-    }
-
-private:
-    uint64_t position;
-};
 
 // src: RTTI
 class BSFile : public NiBinaryStream {
@@ -4723,7 +4672,6 @@ struct TransientFormIDTable {
 
 extern TransientFormIDTable TESFile_TransientFormTypeMap;
 
-enum ENUM_FORM_ID : uint32_t {};
 
 class TESFile {
 public:
@@ -4913,10 +4861,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019
-enum ENUM_FORM_ID
-{
-};
 
 typedef BSTScatterTableTraits<uint32_t, ENUM_FORM_ID, BSTScatterTableDefaultKVStorage,
                               BSTScatterTableDefaultHashPolicy<uint32_t>,
@@ -5749,11 +5693,6 @@ MapStub *MapStub::NiTMapBase_ctor_DFALL_TESFile(unsigned int buckets_)
 namespace ns_NiTPrimitiveArray_unsigned_int_ctor {
 void* NiMalloc_uint64(size_t bytes);      // NiAlloc
 
-// src: RTTI (vtable ??_7?$NiTMallocInterface@I@@)
-template <class T>
-class NiTMallocInterface
-{
-};
 
 // Gamebryo NiTArray (src: Gamebryo SDK layout): sizes are 16-bit.
 template <class T, class Allocator>
@@ -6008,13 +5947,7 @@ void BSTScatterTableBase_dtor_uint_ENUM_FORM_ID(uint8_t* self) {
 
 // @f4 0x140134ad0
 namespace ns_BSTSmartPointer_BSFile_PageCache_BSTSmartPointerIntrusiveRefCount_dtor {
-struct MemoryManager;
 
-// Reference-counted object; the count is its first field.
-struct RefCountedBlock
-{
-    long refCount;
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -6295,7 +6228,6 @@ UintENUM_FORM_IDEntry* UintENUM_FORM_IDEntry::BSTScatterTableEntry_scalar_deleti
 
 // @f4 0x140134e60
 namespace ns_NiTArray_scalar_deleting_dtor_NiTMallocInterface {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -6303,8 +6235,6 @@ void NiFree_NiMemoryDefines(void* allocation) throw();
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
-template <class T>
-class NiTMallocInterface;
 
 template <class T, class Allocator>
 class NiTArray
@@ -7259,7 +7189,6 @@ uint64_t FileFinder_Locate(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t
 
 // @f4 0x140135d60
 namespace ns_NiTMap_unsigned_int_TESFile_NewItem {
-class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -7271,13 +7200,6 @@ class TESFile;
 template <class Key, class Value>
 class NiTMap;
 
-template <class Key, class Value>
-class NiTMapItem {
-public:
-    NiTMapItem* next;
-    Key first;
-    Value second;
-};
 
 // src: RTTI and modding community, map item allocation.
 NiTMapItem<uint32_t, TESFile*>* NiTMap_unsigned_int_TESFile_NewItem(NiTMap<uint32_t, TESFile*>*)
@@ -7622,13 +7544,7 @@ void BSTScatterTableBase_Rehash_uint_ENUM_FORM_ID(unsigned char* table)
 
 // @f4 0x140136120
 namespace ns_BSTSmartPointerIntrusiveRefCount_BSFile_PageCache_Release {
-struct MemoryManager;
 
-// Reference-counted object; the count is its first field.
-struct RefCountedBlock
-{
-    long refCount;
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -8040,7 +7956,6 @@ bool RMapBase::RemoveKey(unsigned int key)
 
 // @f4 0x140136840
 namespace ns_BSSimpleList_char_RemoveHead_TESFile {
-struct MemoryManager;
 struct ListNode
 {
     void* value;
@@ -8248,12 +8163,6 @@ void Array::BSTArray_SetAllocSize_TESFile(uint32_t count)
 
 // @f4 0x140136aa0
 namespace ns_BSTScatterTableKernel_SetAt_TESFile_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -8434,10 +8343,6 @@ void PointerMap::InsertOrUpdate(unsigned int key, AnimSequenceBase* value)
 
 // @f4 0x140136eb0
 namespace ns_NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetAtGrow {
-template <class T>
-class NiTMallocInterface
-{
-};
 
 template <class T, class Allocator>
 class NiTArray

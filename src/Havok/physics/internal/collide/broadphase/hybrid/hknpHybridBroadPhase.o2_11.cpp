@@ -3,6 +3,9 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <intrin.h>
+#include "shared/hknpCollisionQueryContext.h"
+#include "shared/hknpQueryFilterData.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x14179ee00
 namespace ns_hknpShapeQueryInterface_queryPoint_hknpQueryFilterData {
@@ -32,9 +35,6 @@ struct hkMonitorStream {
     }
 };
 
-struct hknpCollisionQueryContext;
-struct hknpQueryFilterData;
-class hknpBody;
 class hknpShape;
 class hknpShapeKeyMask;
 
@@ -75,11 +75,8 @@ public:
 struct hknpShapeSignals;
 struct hknpShapeCollector;
 struct hknpRayCastQuery;
-class hknpCdBody;
-class hkcdVertex;
 class hkcdGsk { public: struct Cache; };
 template <class T> class hkBlockStream { public: class Writer; };
-struct hknpShapeType { enum Enum : unsigned char; };
 
 class hknpShape : public hkReferencedObject {
 public:
@@ -158,26 +155,7 @@ struct hkAabb16
     uint16_t m_pad;
 };
 
-struct hkArrayUtil
-{
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int elemSize);
-};
 
-template <class T>
-struct hkArray
-{
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void pushBack(const T& value)
-    {
-        int capacity = m_capacityAndFlags & 0x3fffffff;
-        if (m_size == capacity)
-            hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(T));
-        m_data[m_size++] = value;
-    }
-};
 
 template <class Key, class Value, class Aabb>
 class hknpHybridAabbTree

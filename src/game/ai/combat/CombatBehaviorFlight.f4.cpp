@@ -25,11 +25,23 @@
 #include "shared/BSTSmallArrayHeapAllocatorCore.h"
 #include "shared/CombatBehaviorAction.h"
 #include "shared/NodeData.h"
+#include "shared/HandleManager.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "NiPointer.h"
+#include "shared/TESObjectWEAP.h"
+#include "BSFixedString.h"
+#include "BSPathingLocation.h"
+#include "ActorState.h"
+#include "IMovementState.h"
+#include "shared/CombatState.h"
+#include "shared/CombatInventory.h"
+#include "shared/CombatViewController.h"
+#include "shared/CombatBehaviorStack.h"
+#include "BSTSingletonSDM.h"
+#include "shared/BSSemaphore.h"
 
 // @f4 0x14114ea40
 namespace ns_CombatBehaviorTakeoff_Enter {
-class HandleManager;
-class TESObjectWEAP;
 
 class BSHandleRefObject : public NiRefObject
 {
@@ -49,30 +61,6 @@ public:
 	void RequestFlight();
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer(T* apObject = 0) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-	~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-	NiPointer& operator=(T* apObject)
-	{
-		if (m_pObject != apObject)
-		{
-			if (apObject)
-				apObject->IncRefCount();
-			T* pOld = m_pObject;
-			m_pObject = apObject;
-			if (pOld)
-				pOld->DecRefCount();
-		}
-		return *this;
-	}
-	operator T*() const { return m_pObject; }
-	T* operator->() const { return m_pObject; }
-
-	T* m_pObject;
-};
 
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
 class BSUntypedPointerHandle
@@ -216,8 +204,6 @@ void CombatBehaviorTakeoff::Enter()
 
 // @f4 0x14114eb10
 namespace ns_CombatBehaviorTakeoff_Update {
-class HandleManager;
-class TESObjectWEAP;
 
 class BSHandleRefObject : public NiRefObject
 {
@@ -253,30 +239,6 @@ public:
 	uint32_t uiStateBits2 : 15;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer(T* apObject = 0) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-	~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-	NiPointer& operator=(T* apObject)
-	{
-		if (m_pObject != apObject)
-		{
-			if (apObject)
-				apObject->IncRefCount();
-			T* pOld = m_pObject;
-			m_pObject = apObject;
-			if (pOld)
-				pOld->DecRefCount();
-		}
-		return *this;
-	}
-	operator T*() const { return m_pObject; }
-	T* operator->() const { return m_pObject; }
-
-	T* m_pObject;
-};
 
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
 class BSUntypedPointerHandle
@@ -660,7 +622,6 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 {
 };
 
-class BSFixedString;
 class CombatDelegateBase;
 class CombatBehaviorTree;
 class CombatEventSource
@@ -787,7 +748,6 @@ public:
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 
 class CombatObjectBase : public NiRefObject
@@ -870,58 +830,16 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    long m_uiRefCount;
-};
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        long lCount = _InterlockedDecrement(&m_uiRefCount);
-        if ((lCount & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = nullptr) : m_pObject(pObject) {}
-    ~NiPointer() {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
 
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    void* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-};
 
 class Actor : public TESObjectREFR {
 public:
     bool IsMidAction();
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -1100,10 +1018,7 @@ inline CombatController* CombatBehaviorController::GetCurrentCombatController()
     return CombatBehaviorController_pCurrentThread->pController->pCombatController;
 }
 
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
-class BSPathingLocation;
-class NiPoint3;
 
 class CombatPath : public NiRefObject {
 public:
@@ -1155,7 +1070,6 @@ void CombatBehaviorOrbit::Update()
 
 // @f4 0x1411510a0
 namespace ns_CombatBehaviorLand_Update {
-class HandleManager;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -1177,23 +1091,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;                  // 08
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20; 0x110 bytes)
 // src: reasoned layout (the members from 30 are not used here)
@@ -1562,22 +1459,6 @@ namespace ns_CombatBehaviorLandNearby_Enter {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 
-// The reference counted object behind a pointer handle: the low bits of the count are the count,
-// the rest belongs to the handle manager.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    unsigned int DecRefCount()
-    {
-        const unsigned int uiCount = static_cast<unsigned int>(
-            _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-
-        if ((uiCount & 0x3ff) == 0)
-            DeleteThis();
-
-        return uiCount;
-    }
-};
 
 // src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
 template <class T>
@@ -1698,34 +1579,6 @@ public:
     virtual ~IMovementState();
 };
 
-// src: PC_PDB_2019 ActorState  (game/ai/actorstate.h)
-class ActorState : public IMovementState
-{
-public:
-    unsigned int nMoveMode : 14;
-    unsigned int nFlyState : 3;
-    unsigned int nLifeState : 4;
-    unsigned int nKnockState : 4;
-    unsigned int nMeleeAttackState : 3;
-    unsigned int bTalkingToPlayer : 1;
-    unsigned int bForceRun : 1;
-    unsigned int bForceSneak : 1;
-    unsigned int bHeadTracking : 1;
-
-    unsigned int bReanimating : 1;
-    unsigned int nWeaponState : 3;
-    unsigned int bWantBlocking : 1;
-    unsigned int bFlightBlocked : 1;
-    unsigned int nRecoil : 2;
-    unsigned int bAllowFlying : 1;
-    unsigned int bStaggered : 1;
-    unsigned int bInWrongProcessLevel : 1;
-    unsigned int nStance : 3;
-    unsigned int nGunState : 4;
-    unsigned int nInteractingState : 2;
-    unsigned int bHeadTrackRotation : 1;
-    unsigned int bInSyncAnim : 1;
-};
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
 {
@@ -1757,18 +1610,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle() { }
-    BSPointerHandle(const BSPointerHandle& arHandle) : H(arHandle) { }
-    BSPointerHandle& operator=(const BSPointerHandle& arHandle)
-    {
-        H::operator=(arHandle);
-        return *this;
-    }
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
@@ -1790,7 +1631,6 @@ public:
     T Flags;
 };
 
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 
 // src: PC_PDB_2019 CombatObject  (game/ai/combat/combatobject.h)
@@ -2299,7 +2139,6 @@ void CombatBehaviorLandNearby::Enter()
 
 // @f4 0x141151da0
 namespace ns_CombatBehaviorPerchAttack_Exit {
-class HandleManager;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -2605,15 +2444,9 @@ public:
     uint32_t iBits;
 };
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H {};
 
-class Actor : public TESObjectREFR
-{
-};
 
 class HandleManager;
-class BSFixedString;
 
 template <class T>
 class NiPointer
@@ -2996,49 +2829,7 @@ namespace ns_CombatBehaviorOrbitDistant_Enter {
 // target, in the target's space.
 
 
-// gamebryo/corelibs/nimain/nirefobject.h
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    // src: PC_PDB_2019 0x1400118f0 (NiRefObject::DecRefCount returns the new count)
-    unsigned int DecRefCount()
-    {
-        const unsigned int uiCount = static_cast<unsigned int>(
-            _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-
-        if (uiCount == 0)
-            DeleteThis();
-
-        return uiCount;
-    }
-
-    unsigned int m_uiRefCount;
-};
-
-// The reference counted object behind a pointer handle: the low bits of the count are the count,
-// the rest belongs to the handle manager.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    unsigned int DecRefCount()
-    {
-        const unsigned int uiCount = static_cast<unsigned int>(
-            _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-
-        if ((uiCount & 0x3ff) == 0)
-            DeleteThis();
-
-        return uiCount;
-    }
-};
 
 // src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
 template <class T>
@@ -3167,40 +2958,7 @@ public:
 };
 
 
-class IMovementState
-{
-public:
-    virtual ~IMovementState();
-};
 
-// src: PC_PDB_2019 ActorState  (game/ai/actorstate.h)
-class ActorState : public IMovementState
-{
-public:
-    unsigned int nMoveMode : 14;
-    unsigned int nFlyState : 3;
-    unsigned int nLifeState : 4;
-    unsigned int nKnockState : 4;
-    unsigned int nMeleeAttackState : 3;
-    unsigned int bTalkingToPlayer : 1;
-    unsigned int bForceRun : 1;
-    unsigned int bForceSneak : 1;
-    unsigned int bHeadTracking : 1;
-
-    unsigned int bReanimating : 1;
-    unsigned int nWeaponState : 3;
-    unsigned int bWantBlocking : 1;
-    unsigned int bFlightBlocked : 1;
-    unsigned int nRecoil : 2;
-    unsigned int bAllowFlying : 1;
-    unsigned int bStaggered : 1;
-    unsigned int bInWrongProcessLevel : 1;
-    unsigned int nStance : 3;
-    unsigned int nGunState : 4;
-    unsigned int nInteractingState : 2;
-    unsigned int bHeadTrackRotation : 1;
-    unsigned int bInSyncAnim : 1;
-};
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
 {
@@ -3235,18 +2993,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle() { }
-    BSPointerHandle(const BSPointerHandle& arHandle) : H(arHandle) { }
-    BSPointerHandle& operator=(const BSPointerHandle& arHandle)
-    {
-        H::operator=(arHandle);
-        return *this;
-    }
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
@@ -3278,7 +3024,6 @@ public:
     T Flags;
 };
 
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 
 // src: PC_PDB_2019 CombatObject  (game/ai/combat/combatobject.h)
@@ -3320,12 +3065,9 @@ public:
 
 class CombatBehaviorController;
 class CombatGroup;
-class CombatState;
-class CombatInventory;
 class CombatBlackboard;
 class TESCombatStyle;
 class CombatAimController;
-class CombatViewController;
 class CombatTargetSelector;
 
 // src: PC_PDB_2019 CombatController  (game/ai/combat/combatcontroller.h)
@@ -3379,14 +3121,6 @@ public:
     bool bInactive;                                  // +0x18c
 };
 
-// src: PC_PDB_2019 CombatBehaviorStack  (game/ai/combat/combatbehaviorstack.h)
-class CombatBehaviorStack
-{
-public:
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize;
-    unsigned int uiSize;
-};
 
 // src: PC_PDB_2019 BSTTuple<T1,T2>  (bscore/bsttuple.h)
 template <class T1, class T2>
@@ -3811,16 +3545,6 @@ void* CombatBehaviorTree_AddValueNodeT_Actor_bool(void* result, const char* name
 // @f4 0x141156460
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorFlyingAttack {
 
-template <class T>
-struct NiPointer {
-    ~NiPointer() {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 class CombatBehaviorFlyingAttack {
 public:
@@ -3918,7 +3642,6 @@ struct HandleEntry
 
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[]; // the handle manager's entry table
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -3957,18 +3680,8 @@ public:
 
 struct PositionPlayerEvent;
 
-struct BSTSingletonSDMOpStaticBuffer {};
 
-template <class T, class Op>
-struct BSTSingletonSDM
-{
-    Op Storage;
-};
 
-struct BSSemaphore
-{
-    void* pHandle;
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
@@ -4077,17 +3790,6 @@ public:
     Handle kHandle;
 };
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 // src: Gamebryo (NiPointer)
 template <class T>
@@ -4112,7 +3814,6 @@ public:
     T* m_pObject;
 };
 
-class HandleManager;
 class Actor;
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
@@ -4300,32 +4001,8 @@ class BGSLoadGameBuffer {
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 };
 
-class BGSSaveGameBuffer;
 
 
-// A counted reference.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-
-    NiPointer& operator=(T* object)
-    {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            m_pObject = object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public NiRefObject {
@@ -4475,32 +4152,8 @@ class BGSLoadGameBuffer {
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 };
 
-class BGSSaveGameBuffer;
 
 
-// A counted reference.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-
-    NiPointer& operator=(T* object)
-    {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            m_pObject = object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public NiRefObject {

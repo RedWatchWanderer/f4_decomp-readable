@@ -128,31 +128,8 @@ __m128 quadAcos(__m128 xx) {
 namespace ns_hkMassProperties_scaleToDensity {
 // src: PC_PDB_2019 0x141765240
 
-class hkSimdFloat32
-{
-public:
-	__m128 m_real;
 
-	hkSimdFloat32() {}
-	hkSimdFloat32(hkSimdFloat32 const& o) : m_real(o.m_real) {}
-	hkSimdFloat32(float x) { m_real = _mm_shuffle_ps(_mm_set_ss(x), _mm_set_ss(x), 0); }
 
-	void setMul(hkSimdFloat32 const& r, hkSimdFloat32 const& v) { m_real = _mm_mul_ps(r.m_real, v.m_real); }
-};
-
-class hkVector4f
-{
-public:
-	__m128 m_quad;
-};
-
-class hkMatrix3f
-{
-public:
-	hkVector4f m_col0;
-	hkVector4f m_col1;
-	hkVector4f m_col2;
-};
 
 class hkMassProperties
 {
@@ -264,14 +241,6 @@ namespace ns_hkInertiaTensorComputer_computeBoxVolumeMassProperties {
 // src: PC_PDB_2019 0x141765380 (Havok/Common/GeometryUtilities/Inertia/hkInertiaTensorComputer.cpp)
 // Mass properties of a solid box: the diagonalized inertia goes on the diagonal of the result's inertia tensor.
 
-// src: PC_PDB_2019 (hkVector4f)
-class hkVector4f
-{
-public:
-    void setZero() { m_quad = _mm_setzero_ps(); }
-
-    __m128 m_quad;
-};
 
 // src: Havok (g_vectorfConstants[HK_QUADREAL_1000 .. HK_QUADREAL_0010])
 extern const hkVector4f g_vectorfConstants_29_m128_f32_0;
@@ -306,20 +275,7 @@ struct hkMassProperties
     hkMatrix3f m_inertiaTensor;     // 20
 };
 
-// src: PC_PDB_2019 (hkResultEnum / hkResult)
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult() {}
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 // src: PC_PDB_2019 (hkInertiaTensorComputer)
 class hkInertiaTensorComputer
@@ -559,17 +515,7 @@ hkResult hkInertiaTensorComputer::computeSphereSurfaceMassProperties(float radiu
 
 // @f4 0x141766040
 namespace ns_hkInertiaTensorComputer_computeBoxSurfaceMassProperties {
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
-class hkSimdFloat32
-{
-public:
-    __m128 m_quad;
-};
 
 struct hkMatrix3f
 {
@@ -589,17 +535,7 @@ struct hkMassProperties
     hkMatrix3f m_inertiaTensor;
 };
 
-enum hkResultEnum
-{
-    HK_FAILURE = 1,
-    HK_SUCCESS = 0
-};
 
-struct hkResult
-{
-    hkResultEnum m_enum;
-    hkResult(hkResultEnum e) : m_enum(e) {}
-};
 
 extern "C" {
 extern const __m128 g_vectorfConstants_10_m128_f32_0;
@@ -776,13 +712,6 @@ class hkMassProperties
 {
 };
 
-struct hkStridedVertices
-{
-    char m_padding[8];
-    const float* m_vertices;
-    int m_count;
-    int m_stride;
-};
 
 extern "C" void hkInertiaTensorComputer_computeConvexHullMassProperties(hkResult* result, const float** vertices, float scale, hkMassProperties* mass);
 extern "C" void hkMassProperties_scaleToMass(hkMassProperties* mass, const hkSimdFloat32& density);
@@ -922,22 +851,8 @@ void hkInertiaTensorComputer::convertInertiaTensorToPrincipleAxis(hkMatrix3f& in
 
 // @f4 0x1417680d0
 namespace ns_hkInertiaTensorComputer_shiftInertiaFromCom {
-struct hkVector4f
-{
-    __m128 m_quad;
-};
 
-struct hkSimdFloat32
-{
-    __m128 m_real;
-};
 
-struct hkMatrix3f
-{
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-};
 
 void hkInertiaTensorComputer_shiftInertiaToCom(const hkVector4f& arShift, const hkSimdFloat32& arMass, hkMatrix3f& arInertia);
 
@@ -1331,10 +1246,6 @@ template void hkArrayUtil::construct<hkSimdFloat32>(hkSimdFloat32* t, int n, hkT
 
 // @f4 0x141768ce0
 namespace ns_hkArrayUtil_constructWithCopy_hkMassElement {
-class hkVector4f
-{
-    __m128 m_quad;
-};
 
 class hkMatrix3f
 {
@@ -1670,37 +1581,8 @@ extern const __m128 g_vectorfConstants_30_m128_f32_0;
 extern const __m128 g_vectorfConstants_31_m128_f32_0;
 }
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-    __forceinline hkVector4f() {}
-    __forceinline hkVector4f(const __m128& q) : m_quad(q) {}
-    __forceinline void setZero() { m_quad = _mm_setzero_ps(); }
-};
 
-class hkMatrix3f
-{
-public:
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-    __forceinline void setZero() {
-        m_col0.setZero();
-        m_col1.setZero();
-        m_col2.setZero();
-    }
-};
 
-class hkRotationf : public hkMatrix3f
-{
-public:
-    __forceinline void setIdentity() {
-        m_col0.m_quad = g_vectorfConstants_29_m128_f32_0;
-        m_col1.m_quad = g_vectorfConstants_30_m128_f32_0;
-        m_col2.m_quad = g_vectorfConstants_31_m128_f32_0;
-    }
-};
 
 class hkTransformf
 {
@@ -1734,21 +1616,7 @@ struct hkMassElement
     __forceinline hkMassElement() : m_properties(), m_transform() {}
 };
 
-struct hkContainerHeapAllocator {};
 
-template <typename T, typename Allocator = hkContainerHeapAllocator>
-class hkArray
-{
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    __forceinline hkArray(T* buffer, int size, int capacity)
-        : m_data(buffer), m_size(size), m_capacityAndFlags(capacity | 0x80000000)
-    {
-    }
-};
 
 template <typename T, unsigned int N, typename Allocator = hkContainerHeapAllocator>
 class hkInplaceArray : public hkArray<T, Allocator>
@@ -1810,13 +1678,6 @@ template struct hkArray<Elem>;
 namespace ns_hkInplaceArray_hkMassElement_1_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141769020)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1848,13 +1709,6 @@ template struct hkArray<Elem>;
 namespace ns_hkInplaceArray_hkMassElement_3_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141769080)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1948,11 +1802,6 @@ public:
     }
 };
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
 class hkMatrix3f
 {
@@ -2074,10 +1923,6 @@ hkResult hkArrayBase<hkSimdFloat32>::_reserve(hkMemoryAllocator& alloc, int n) {
 // @f4 0x1417692e0
 namespace ns_hkArrayBase_hkGeometry_Triangle_setSize {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -2109,10 +1954,6 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 // @f4 0x141769340
 namespace ns_hkArrayBase_hkSimdFloat32_setSize {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -2224,10 +2065,6 @@ void hkArray_hkMassElement_hkContainerHeapAllocator_pushBack(Object* apArg1, voi
 // @f4 0x141769610
 namespace ns_hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -2237,13 +2074,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[16];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {
@@ -2267,10 +2097,6 @@ void hkArray<Elem, LocalAlloc>::setSize(int n) {
 // @f4 0x141769670
 namespace ns_hkArray_hkSimdFloat32_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -2280,13 +2106,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[16];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {

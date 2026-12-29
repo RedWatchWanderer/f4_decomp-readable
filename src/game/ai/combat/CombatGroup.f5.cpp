@@ -33,27 +33,15 @@
 #include "BSTArray_inst.h"
 #include "TESObjectREFR.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
+#include "shared/CombatTarget.h"
+#include "shared/CombatMember.h"
+#include "shared/HandleManager.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x141025c00
 namespace ns_CombatGroup_Update {
-// The engine's reader/writer lock (CombatGroup::Lock, 8 bytes at +0x120; field names are guesses).
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
 
-    uint32_t uiWriterThread;     // name is a guess
-    uint32_t uiLock;             // name is a guess
-};
-
-// Write-lock policy for BSAutoLock (name from the symbol map: BSAutoLockWriteLockPolicy<BSReadWriteLock>).
-template <class T>
-struct BSAutoLockWriteLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForWrite(); }
-    static void Unlock(T& arLock) { arLock.UnlockWrite(); }
-};
 
 extern float AITimer_fTimer;  // current AI time
 
@@ -74,29 +62,14 @@ public:
 };
 
 
-class CombatTarget;
-class CombatMember;
 class CombatCluster;
 class CombatGroupDetectionListener;
 class CombatBlackboard;
 class CombatSearchLocation;
 class CombatSearchDoor;
 class BSPathingLOSGridMap;
-class TESForm;
 
-// The engine's array template (no members are used here).
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
-// NiPointer: the engine's ref-counting smart pointer (not used here).
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (class BGSWorldLocation, 24 bytes)
 class BGSWorldLocation
@@ -234,35 +207,7 @@ public:
 };
 }
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        T* p = m_pObject;
-        if (p)
-            p->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
-class HandleManager;
 
 struct HandleEntry
 {
@@ -416,7 +361,6 @@ BSPathingAvoidNodeArray* CombatGroup::CreateMovementAvoidNodeArray(Actor* apActo
 
 // @f4 0x141029d90
 namespace ns_CombatGroup_FindMemberNearLocation {
-class HandleManager;
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle {
@@ -568,23 +512,8 @@ namespace ns_CombatGroup_CheckMemberTargetIntersection {
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts and template arguments of the stand-in
 // types; untouched ranges are gaps named by their offset)
 
-class HandleManager;
 
-// src: PDB 1.10.155 (bases, the member at its offset; the size, 0x110)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    uint8_t unknown030[0x90];
-    OBJ_REFR data;  // c0
-    uint8_t unknown0f0[0x20];
-};
 
-// src: PDB 1.10.155 (base; the size, 0x490)
-class Actor : public TESObjectREFR
-{
-public:
-    uint8_t unknown110[0x380];
-};
 
 // src: PDB 1.10.155 (member, the default and copy constructors, the destructor, the assignment from a pointer, the
 // dereference, getPtr and the conversion); the bodies as the game's own copies have them
@@ -866,7 +795,6 @@ public:
     T* m_pObject;
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -954,7 +882,6 @@ void CombatGroup::ComputeMemberBoundingBox(NiPoint3* apCorners, bool abAlreadyIn
 namespace ns_CombatGroup_StartSearch {
 class Actor;
 class CombatBlackboard;
-class HandleManager;
 
 class BGSWorldLocation {
 public:
@@ -1238,10 +1165,8 @@ namespace ns_CombatGroup_ComputeSearchArea {
 
 // Private stand-ins until include/ has the types.
 
-class TESForm;
 class TESObjectREFR;
 class Actor;
-class HandleManager;
 class Pathing;
 class BSPathingCell;
 
@@ -1275,18 +1200,6 @@ public:
     TESForm* pSpace;
 };
 
-// src: PC_PDB_2019 (TESForm layout: the form type byte at +0x1a, size 0x20)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void* pSourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 // src: PDB 1.10.155 (GetWorldLocation); the refcounted second base sits at +0x20
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -1492,28 +1405,6 @@ public:
     NiPointer<CombatCluster> spCluster;
 };
 
-// src: PDB 1.10.155
-class CombatTarget : public CombatActor
-{
-public:
-    uint32_t DetectionLevel;
-    float fStealthPoints;
-    BGSWorldLocation LastKnownLocation;
-    BGSWorldLocation LastDetectedLocation;
-    BGSWorldLocation LastSeenLocation;
-    BGSWorldLocation LastVisibleLocation;
-    BGSWorldLocation LastAttackLocation;
-    BGSWorldLocation LastDetectedEventLocation;
-    AITimeStamp fLastSeenTimeStamp;
-    AITimeStamp fLastDetectedTimeStamp;
-    AITimeStamp fLastKnownTimeStamp;
-    AITimeStamp fLastAttackTimeStamp;
-    AITimeStamp fLastDetectedEventTimeStamp;
-    AITimeStamp fSuspectedTimeStamp;
-    AITimeStamp fLostTimeStamp;
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hDetectingMember;
-    unsigned short usAttackerCount;
-};
 
 // The pair the search array stores: a weight and a world location
 template <class T1, class T2>
@@ -1890,11 +1781,8 @@ namespace ns_CombatGroup_InvestigatedSearchLocation {
 // Q14: static const float makes the compiler emit movss from .rdata (0x142c48d68) rather than an immediate dword store
 static const float g_fMaxTimeStamp = FLT_MAX;
 
-class TESForm;
-class Actor;
 class CombatCluster;
 class CombatGroupDetectionListener;
-class CombatMember;
 class CombatSearchDoor;
 
 extern SettingT<GameSettingCollection> fCombatSearchLocationInvestigateDistance;
@@ -2069,7 +1957,6 @@ void CombatGroup::InvestigatedSearchLocation(const BGSWorldLocation& arLocation)
 namespace ns_CombatGroup_UpdateMembers {
 // src: PC_PDB_2019 0x141030e60   CombatGroup::UpdateMembers
 
-class HandleManager;
 class CombatBlackboard;
 class CombatCluster;
 class CombatGroupDetectionListener;
@@ -2338,7 +2225,6 @@ extern SettingT<GameSettingCollection> fCombatClusterDistanceMultDefault;
 extern SettingT<GameSettingCollection> fCombatClusterDistanceMultDoubleCluster;
 extern SettingT<GameSettingCollection> fCombatClusterDistanceMultSingleCluster;
 
-class CombatMember;
 class CombatCluster;
 class ScrapHeap;
 
@@ -2429,14 +2315,6 @@ public:
     BSScrapArray(unsigned int auiReserveSize, unsigned int auiInitialSize, ItemArgument aP0) : BSTArray<T, BSScrapArrayAllocator>(auiReserveSize, auiInitialSize, aP0) {}
 };
 
-// src: PDB 1.10.155 (struct, base and member)
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();
-    ~BSTObjectArenaScrapAllocBase();
-
-    ScrapHeap* pScrapHeap;
-};
 
 // src: PDB 1.10.155 (struct, base and members)
 struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase

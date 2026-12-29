@@ -3,6 +3,10 @@
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
 #include "Actor.h"
+#include "shared/TESObjectWEAP.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BGSObjectInstanceT.h"
 
 namespace BSContainer
 {
@@ -14,7 +18,6 @@ enum ForEachResult
 };
 }
 
-class TESObjectWEAP;
 
 // src: PC_PDB_2019 (NiAVObject; only the flags and the app-culled setter are used here)
 class NiAVObject
@@ -73,22 +76,6 @@ public:
     unsigned __int64 uiFlags;   // 0x108
 };
 
-// A position in an array.
-template <class T>
-class BSTArrayIterator
-{
-public:
-    explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    T& operator*() const { return *pEntry; }
-    BSTArrayIterator& operator++()
-    {
-        ++pEntry;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pEntry != arOther.pEntry; }
-
-    T* pEntry;
-};
 
 // BSTArray over the scrap allocator (BSTArray_inst.h defines the generic class without members)
 template <class T>
@@ -106,20 +93,7 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {
 };
 
-// src: PDB 1.10.155 (BGSEquipIndex)
-class BGSEquipIndex
-{
-public:
-    unsigned int index;
-};
 
-template <class T>
-class BGSObjectInstanceT   // src: PDB 1.10.155
-{
-public:
-    T* object;            // 0x00
-    void* instanceData;   // 0x08 BSTSmartPointer<TBO_InstanceData>, not read here
-};
 
 class EquippedItem   // src: PDB 1.10.155
 {

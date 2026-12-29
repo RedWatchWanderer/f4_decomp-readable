@@ -7,6 +7,7 @@
 #include "BSTEventSource.h"
 #include "OBJ_REFR.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // src: PDB 1.10.155 0x1410d2310 (function name and parameter)
 // src: PDB 1.10.155 (class, struct, member, method, enumeration and parameter names and the layouts of the stand-in types; untouched ranges are gaps named by their offset)
@@ -19,7 +20,6 @@ class BGSKeywordForm;
 class CombatController;
 class EnchantmentItem;
 class NiAVObject;
-template <class TArrayItem, class TArrayAllocator> class BSTArray;
 class BSTArrayHeapAllocator;
 class CombatPath;
 class TESBoundObject;

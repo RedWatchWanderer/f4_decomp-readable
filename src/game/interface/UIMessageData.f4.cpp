@@ -13,6 +13,10 @@
 #include "BSHandleRefObject.h"
 #include <new>
 #include "BSTArray.h"
+#include "TESObjectREFR.h"
+#include "shared/HandleManager.h"
+#include "TESForm.h"
+#include "shared/DynamicMemoryManagementPol.h"
 
 // @f4 0x1412b9410
 namespace ns_SendUIMessage_ShowFaderMenu {
@@ -177,9 +181,7 @@ public:
     }
 };
 
-class TESObjectREFR;
 class TESBoundObject;
-class HandleManager;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > ObjectRefHandle;
 
 enum UI_MESSAGE_TYPE { kInventoryUpdate = 7 };
@@ -298,7 +300,6 @@ namespace SendUIMessage
 namespace ns_SendUIRefHandleMessage {
 namespace BSStringPool { struct Entry; }
 
-class TESObjectREFR;
 
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
@@ -404,10 +405,6 @@ enum UI_MESSAGE_TYPE {
     UI_MESSAGE_NONE = 0
 };
 
-class TESForm {
-public:
-    uint64_t fields[4];
-};
 
 class TESFormUIData;
 
@@ -878,7 +875,6 @@ public:
     static void operator delete(void* storage);
 };
 
-class DynamicMemoryManagementPol;
 
 template <class Char, int BufferSize, class MemoryPolicy>
 class BSStringT {
@@ -998,7 +994,6 @@ public:
     static void operator delete(void* storage);
 };
 
-class DynamicMemoryManagementPol;
 
 template <class Char, int BufferSize, class MemoryPolicy>
 class BSStringT {

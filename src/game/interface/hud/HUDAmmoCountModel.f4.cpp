@@ -5,17 +5,15 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include <new>
+#include "shared/BGSEquipIndex.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "AIProcess.h"
 
 // @f4 0x140a19c00
 namespace ns_HUDAmmoCountModel_UpdateAmmoCount {
-class BGSEquipIndex {
-public:
-  unsigned uiIndex;
-};
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 class TESWaterForm;
-class NiAVObject;
-template <class T> class NiPointer;
 class TBO_InstanceData;
 class TESObject : public TESForm {
 public:
@@ -92,7 +90,6 @@ class TESObjectREFR : public TESForm {
 public:
   unsigned GetInventoryObjectCount(const TESBoundObject *) const;
 };
-class AIProcess;
 class Actor : public TESObjectREFR {
 public:
   char actorData[0x300 - sizeof(TESObjectREFR)];

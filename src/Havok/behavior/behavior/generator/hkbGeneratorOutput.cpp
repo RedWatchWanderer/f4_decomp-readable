@@ -128,15 +128,7 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-class hkMemoryAllocator
-{
-};
 
-class hkMemoryRouter
-{
-public:
-    static void* easyAlloc(hkMemoryAllocator& allocator, int numBytes);
-};
 
 struct hkThreadLocalAllocator
 {
@@ -144,11 +136,6 @@ struct hkThreadLocalAllocator
     hkMemoryAllocator* m_allocator;    // 0x58
 };
 
-class hkVector4f
-{
-public:
-    float m_quad[4];  // 0x00
-};
 
 template <typename T>
 T* hkAllocate(int numberOfObjects, int alignment)

@@ -8,6 +8,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "shared/HashSlot.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1417225a0
 namespace ns_hknpMotionCinfo_ctor {
@@ -55,7 +56,6 @@ Object* hknpMotionCinfo_ctor(Object* apArg1)
 // @f4 0x1417233b0
 namespace ns_hknpMotionCinfo_setBoxInertia {
 
-struct hknpMotionPropertiesId { hkUint16 value; };
 struct hknpMotionCinfo
 {
     hknpMotionPropertiesId m_motionPropertiesId;
@@ -260,18 +260,7 @@ HashSlot* hkArrayBase_hkMassElement_reserve(HashTable* table, HashSlot* slot, vo
 
 // @f4 0x141723960
 namespace ns_hkArrayBase_hkMassElement_setSize {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 class hkMemoryAllocator
 {
@@ -381,75 +370,16 @@ inline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
     return hkContainerHeapAllocator_s_alloc;
 }
 
-template<typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    hkArray()
-    {
-        this->m_data = 0;
-        this->m_size = 0;
-        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-    }
-
-    ~hkArray()
-    {
-        this->_clearAndDeallocate(Allocator::get(this));
-    }
-};
 
 
-class hkVector4f
-{
-public:
-    void setZero() { m_quad = _mm_setzero_ps(); }
-
-    __m128 m_quad;
-};
 
 // hkVector4f constants (1,0,0,0), (0,1,0,0), (0,0,1,0) in the game's data.
 extern const hkVector4f g_vectorfConstants_29_m128_f32_0;
 extern const hkVector4f g_vectorfConstants_30_m128_f32_0;
 extern const hkVector4f g_vectorfConstants_31_m128_f32_0;
 
-class hkMatrix3f
-{
-public:
-    void setZero()
-    {
-        m_col0.setZero();
-        m_col1.setZero();
-        m_col2.setZero();
-    }
 
-    void setIdentity()
-    {
-        m_col0.m_quad = g_vectorfConstants_29_m128_f32_0.m_quad;
-        m_col1.m_quad = g_vectorfConstants_30_m128_f32_0.m_quad;
-        m_col2.m_quad = g_vectorfConstants_31_m128_f32_0.m_quad;
-    }
 
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-};
-
-class hkRotationf : public hkMatrix3f
-{
-};
-
-class hkTransformf
-{
-public:
-    void setIdentity()
-    {
-        m_rotation.setIdentity();
-        m_translation.setZero();
-    }
-
-    hkRotationf m_rotation;
-    hkVector4f  m_translation;
-};
 
 struct hkMassProperties
 {
@@ -481,18 +411,7 @@ template void hkArrayBase<hkMassElement>::_setSize(hkMemoryAllocator& alloc, int
 
 // @f4 0x141723a50
 namespace ns_hkArray_hkMassElement_hkContainerHeapAllocator_setSize {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 class hkMemoryAllocator
 {
@@ -626,57 +545,14 @@ public:
 };
 
 
-class hkVector4f
-{
-public:
-    void setZero() { m_quad = _mm_setzero_ps(); }
-
-    __m128 m_quad;
-};
 
 // hkVector4f constants (1,0,0,0), (0,1,0,0), (0,0,1,0) in the game's data.
 extern const hkVector4f g_vectorfConstants_29_m128_f32_0;
 extern const hkVector4f g_vectorfConstants_30_m128_f32_0;
 extern const hkVector4f g_vectorfConstants_31_m128_f32_0;
 
-class hkMatrix3f
-{
-public:
-    void setZero()
-    {
-        m_col0.setZero();
-        m_col1.setZero();
-        m_col2.setZero();
-    }
 
-    void setIdentity()
-    {
-        m_col0.m_quad = g_vectorfConstants_29_m128_f32_0.m_quad;
-        m_col1.m_quad = g_vectorfConstants_30_m128_f32_0.m_quad;
-        m_col2.m_quad = g_vectorfConstants_31_m128_f32_0.m_quad;
-    }
 
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-};
-
-class hkRotationf : public hkMatrix3f
-{
-};
-
-class hkTransformf
-{
-public:
-    void setIdentity()
-    {
-        m_rotation.setIdentity();
-        m_translation.setZero();
-    }
-
-    hkRotationf m_rotation;
-    hkVector4f  m_translation;
-};
 
 struct hkMassProperties
 {

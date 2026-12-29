@@ -232,33 +232,10 @@ struct hkContainerAllocatorVtable {
     void (*bufFree)(void* self, void* block, int size);
 };
 
-struct hkContainerHeapAllocator {
-    hkContainerAllocatorVtable* vtable;
-};
 
 // src: game data: hkContainerHeapAllocator::Allocator singleton
 extern "C" hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-template <class T, class Allocator>
-class hkArray {
-public:
-    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
-    ~hkArray()
-    {
-        m_size = 0;
-        if (m_capacityAndFlags >= 0)
-        {
-            hkContainerAllocatorVtable* vt = hkContainerHeapAllocator_s_alloc.vtable;
-            vt->bufFree(&hkContainerHeapAllocator_s_alloc, m_data, (m_capacityAndFlags & 0x3fffffff) * (int)sizeof(T));
-        }
-        m_data = 0;
-        m_capacityAndFlags = 0x80000000;
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkaAnimation {
 public:

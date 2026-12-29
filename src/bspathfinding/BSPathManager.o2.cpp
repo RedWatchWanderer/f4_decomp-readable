@@ -15,6 +15,9 @@
 #include "shared/RefCounted.h"
 #include "shared/ScatterEntry.h"
 #include "shared/TableEntry.h"
+#include "shared/ScatterTable.h"
+#include "MemoryManager.h"
+#include "BSScrapArray.h"
 
 // @f4 0x1424a6aa0
 namespace ns_PathManagerMessage_ctor {
@@ -78,9 +81,6 @@ void* PathManagerMessage_operator_assign(void* apArg1, void* apArg2)
 
 // @f4 0x1424a6cd0
 namespace ns_PathManagerImpl_dtor {
-struct ScatterTable {
-    uint8_t unk00[8];
-};
 
 struct Message {
     void* unk00;
@@ -784,12 +784,6 @@ void BSTHashMapBase_QContainsKey_BSPathingRequest(Object* apArg1)
 
 // @f4 0x1424ab780
 namespace ns_BSTScatterTableKernel_QContainsKey_BSPathingRequest {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
 
 struct HashTableHeader
 {
@@ -825,7 +819,6 @@ bool BSTScatterTableKernel_QContainsKey_BSPathingRequest(HashTableHeader* table,
 namespace ns_BSTScatterTableBase_QContainsKeyImpl_BSPathingRequest {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
-struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
 
 struct ScatterTable {
     uint32_t pad0;
@@ -862,10 +855,6 @@ bool ScatterTableContains(ScatterTable* table, const uint64_t& key)
 
 // @f4 0x1424aba10
 namespace ns_BSTScatterTableBase_Rehash_PathingTaskData {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
 
 struct ScatterEntry
 {
@@ -1144,14 +1133,6 @@ void** BSTObjectArena_Reserve_PathingTaskData(BlockPool* pool)
 
 // @f4 0x1424abdf0
 namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_SetAllocSize {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {

@@ -1,6 +1,7 @@
 // Functions of bnet/AccountUnlinkingRequest in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
+#include "shared/CbBase.h"
 
 // @f4 0x1426c4a60
 namespace ns_bnet_AccountUnlinkingRequest_ctor {
@@ -65,11 +66,6 @@ struct Url
 // bnet::AccountUtil::GenerateUnlinkAccountUrl  // src: PDB 1.10.155
 Url bnet_AccountUtil_GenerateUnlinkAccountUrl(const char* baseUrl, AuthScheme& scheme);
 
-// The callback base the request keeps (its real name is not in the published symbols).
-struct CbBase
-{
-    void* m_vptr;
-};
 
 namespace bnet_std
 {

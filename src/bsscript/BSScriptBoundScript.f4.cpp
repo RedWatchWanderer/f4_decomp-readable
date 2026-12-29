@@ -9,6 +9,8 @@
 #include "MemoryManager.h"
 #include "Setting.h"
 #include <string.h>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableScrapAllocator.h"
 
 // @f4 0x1426fd360
 namespace ns_BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript {
@@ -369,7 +371,6 @@ struct BSTTuple
     }
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
 
 template <class K, class V, class Storage>
@@ -380,12 +381,6 @@ struct BSTScatterTableEntry
     BSTScatterTableEntry* pNext;
 };
 
-template <class Entry>
-class BSTScatterTableScrapAllocator
-{
-public:
-    ScrapHeap* pScrapHeap;
-};
 
 template <class K, class V, class Storage, class Hash, class Alloc, unsigned int N>
 struct BSTScatterTableTraits

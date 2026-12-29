@@ -17,6 +17,7 @@
 #include "IKeywordFormBase.h"
 #include "OBJ_REFR.h"
 #include "TESForm.h"
+#include "BSReadWriteLock.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
@@ -35,14 +36,6 @@ namespace BGSInventoryListEvent {
 class TESBoundObject : public TESForm {
 };
 
-// BSReadWriteLock.h layout plus the members this function calls (Q5 debt: flag-only).
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    unsigned int uiWriterThread;   // 0x0
-    unsigned int uiLock;   // 0x4
-};
 
 
 // src: PC_PDB_2019 BSAutoReadLock (struct key as in the map's decorated names); members src: reasoned from the

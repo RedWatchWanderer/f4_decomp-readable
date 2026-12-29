@@ -25,6 +25,10 @@
 #include "shared/HandleManager.h"
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
+#include "BSSoundHandle.h"
+#include "BSPointerHandle.h"
+#include "NiAVObject.h"
+#include "MagicTarget.h"
 
 // @f4 0x140c62cf0
 namespace ns_MagicCaster_lambda_3917b636_operator_call {
@@ -1024,7 +1028,6 @@ namespace MagicSystem
     };
 }
 
-struct BSSoundHandle;
 
 struct Object6;
 struct LocalMagicCaster;
@@ -1086,7 +1089,6 @@ void MagicCaster_PlayReleaseSound(MagicCaster*, MagicItem*);
 float MagicSystem_GetMagicCasterTargetUpdateInterval(void);
 Object6* MagicItem_GetAVEffect(void*);
 TESForm* MagicSystem_GetMagicFailureSound(unsigned int);
-struct BSSoundHandle { unsigned int soundID; bool assumeSuccess; unsigned int state; };
 BSSoundHandle* Actor_PlayASound(Actor*, BSSoundHandle*, TESForm*, bool);
 const char* MagicSystem_GetCannotCastString(MagicSystem::CannotCastReason);
 void SendHUDMessage_ShowHUDMessage(const char*, const char*, bool, bool);
@@ -2097,20 +2099,8 @@ public:
     uint32_t m_handle;
 };
 
-// src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
 
-// src: PC_PDB_2019
-class Actor : public TESObjectREFR
-{
-};
 
-class HandleManager;
 
 // src: PC_PDB_2019 (NiPointer<T>; released explicitly here)
 template <class T>
@@ -2450,10 +2440,8 @@ enum SoundID
 };
 }
 
-class NiAVObject;
 class BGSSoundDescriptorForm;
 class EffectSetting;
-class MagicTarget;
 class TESObjectREFR;
 
 // The interface the audio manager starts a sound from. The per-playback data it
@@ -2491,20 +2479,6 @@ public:
 // BSAudioManager::QPlatformInstance
 BSAudioManager* BSAudioManager_QInstance();
 
-// The header every game object starts with: the virtual table, the form id, the
-// type and flags, and the file the form came from.
-class TESForm
-{
-public:
-	virtual void Reserved00();
-	virtual void Reserved01();
-	virtual void Reserved02();
-
-	uint32_t m_formID;        // +8
-	uint32_t m_formType;      // +0xc
-	uint32_t m_formFlags;     // +0x10
-	void*    m_pParentFile;   // +0x18
-};
 
 // A sound descriptor that is also a form: the descriptor interface sits after
 // the form header.
@@ -4302,12 +4276,6 @@ public:
 	volatile long m_uiRefCount;	// 0x08
 };
 
-class TESForm
-{
-public:
-	virtual void Unk_00();
-	char pad08[0x18];	// 0x08
-};
 
 // A reference keeps its handle-counted part at 0x20.
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -4366,10 +4334,6 @@ public:
 	uint32_t uiHandle;	// 0x00
 };
 
-template <class T, class Untyped>
-class BSPointerHandle : public Untyped
-{
-};
 
 struct HandleEntry
 {

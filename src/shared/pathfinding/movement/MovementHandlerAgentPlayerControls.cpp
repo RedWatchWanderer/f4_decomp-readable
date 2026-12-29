@@ -12,6 +12,11 @@
 #include "shared/CreatorObject.h"
 #include "shared/FactoryBase.h"
 #include "shared/PolymorphicObject.h"
+#include "shared/IMovementHandlerAgent.h"
+#include "shared/IMovementTweenerAgent.h"
+#include "BSReadWriteLock.h"
+#include "shared/MovementAgent.h"
+#include "Setting.h"
 
 // @f4 0x1402835a0
 namespace ns_PlayerControlsMovementData_ctor_MovementHandlerAgentPlayerControls {
@@ -119,10 +124,6 @@ private:
     unsigned char state[0x10];
 };
 
-class __declspec(novtable) IMovementHandlerAgent {
-public:
-    virtual void Handle() = 0;
-};
 
 class __declspec(novtable) IMovementSetPlayerControls {
 public:
@@ -134,10 +135,6 @@ public:
     virtual void QueryDeltas() = 0;
 };
 
-class __declspec(novtable) IMovementTweenerAgent {
-public:
-    virtual void Tween() = 0;
-};
 
 class __declspec(novtable) HandlerBase_MovementHandlerAgent_ctor
     : public MovementAgent, public IMovementHandlerAgent, public IMovementSetPlayerControls,
@@ -331,15 +328,6 @@ void MovementHandlerAgentPlayerControls_Activate(Object* object)
 
 // @f4 0x1402839c0
 namespace ns_MovementHandlerAgentPlayerControls_Init {
-class BSReadWriteLock
-{
-public:
-    void LockForWrite() throw();     // LockForWrite
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct BSAutoWriteLock
 {
@@ -1061,7 +1049,6 @@ Block* Movement_MaxSpeeds_ctor(Block* self)
 
 // @f4 0x140285560
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementHandlerAgentPlayerControls {
-class MovementAgent;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1095,7 +1082,6 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementHandlerAgentPlayerContro
 
 // @f4 0x1402855b0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementHandlerAgentPlayerControls {
-class MovementAgent;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -1158,7 +1144,6 @@ void* AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgent
 
 // @f4 0x140285650
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementHandlerAgentPlayerControls {
-class MovementAgent;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1699,7 +1684,6 @@ void init_DEG_1_MovementHandlerAgentPlayerControls()
 
 // @f4 0x1429bec70
 namespace ns_init_ThirdPersonAngularAccelerationMultSC {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -1737,7 +1721,6 @@ void InitINISetting_fThirdPersonAngularAccelerationMult_Controls()
 
 // @f4 0x1429bece0
 namespace ns_init_ThirdPersonTransitionExtraAngularSpeed {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -1775,15 +1758,7 @@ void InitINISetting_fThirdPersonTransitionExtraAngularSpeed()
 
 // @f4 0x1429bee70
 namespace ns_init_bDoPlayerControlsPickIdleSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -1807,7 +1782,6 @@ void InitINISetting_bDoPlayerControlsPickIdle_Controls()
 
 // @f4 0x1429beed0
 namespace ns_init_fDefaultAngleThresholdSC {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -1845,7 +1819,6 @@ void InitINISetting_fDefaultAngleThreshold_Controls()
 
 // @f4 0x1429bef40
 namespace ns_init_fDefaultWalkSpeedPercentageThresholdSC {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -1883,7 +1856,6 @@ void InitINISetting_fDefaultWalkSpeedPercentageThreshold_Controls()
 
 // @f4 0x1429befb0
 namespace ns_init_fLockCooldownFromRunTimeSC {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -1921,7 +1893,6 @@ void InitINISetting_fLockCooldownFromRunTime_Controls()
 
 // @f4 0x1429bf020
 namespace ns_init_fLockToWalkTimeSC {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -1959,7 +1930,6 @@ void InitINISetting_fLockToWalkTime_Controls()
 
 // @f4 0x1429bf090
 namespace ns_init_fLockedWalkAccelerationMultSC {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();

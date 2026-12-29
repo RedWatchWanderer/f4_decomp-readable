@@ -6,7 +6,6 @@
 class ActorValueInfo;
 class TESObjectBOOK;
 class BGSPerk;
-class GameSettingCollection;
 
 class BSString
 {

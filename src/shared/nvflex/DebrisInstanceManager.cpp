@@ -23,6 +23,11 @@
 #include "shared/ScatterGrowSlot.h"
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableCounts.h"
+#include "shared/MapEntry.h"
+#include "NiPointer.h"
+#include "shared/RefCountedObject.h"
+#include "shared/NiRefObj.h"
+#include "shared/Visitor.h"
 
 // @f4 0x140263af0
 namespace ns_NVFlex_DebrisInstanceManager_ctor {
@@ -369,35 +374,6 @@ class NiAVObject : public NiObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() throw()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(const NiPointer& rkPointer)
-    {
-        if (m_pObject != rkPointer.m_pObject)
-        {
-            if (m_pObject)
-                m_pObject->DecRefCount();
-            m_pObject = rkPointer.m_pObject;
-            if (m_pObject)
-                m_pObject->IncRefCount();
-        }
-        return *this;
-    }
-
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 namespace NVFlex
 {
@@ -561,11 +537,6 @@ public:
     }
 };
 
-// A reference-counted object: the count follows the vtable.
-struct RefCountedObject {
-    void* vtable;
-    volatile long refCount;
-};
 
 // Holds a reference on a reference-counted object.
 struct RefPointer {
@@ -670,37 +641,7 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_NiPointer_
 // The table is a private stand-in of BSTScatterTable (field names after CommonLibF4 BSTHashMap.h); NiRefObject and
 // NiPointer after CommonLibF4 (NiSmartPointer.h, NiRefObject.h).
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    long refCount;
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* ptr)
-    {
-        T* old = _ptr;
-        if (old != ptr)
-        {
-            if (ptr)
-                _InterlockedIncrement(&ptr->refCount);
-            _ptr = ptr;
-            if (old && _InterlockedDecrement(&old->refCount) == 0)
-                old->DeleteThis();
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(const NiPointer& other) { return *this = other._ptr; }
-
-    T* _ptr;
-};
 
 class ScatterTable
 {
@@ -776,37 +717,7 @@ inline MemoryManager& MemoryManager::Instance()
     return MemoryManager_Instance_cbuffer;
 }
 
-// src: PC_PDB_2019
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
-
-// src: PC_PDB_2019
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        T* held = object;
-        if (held) {
-            held->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 namespace NVFlex {
 // src: PC_PDB_2019
@@ -905,11 +816,6 @@ template void BSTScatterTableBase<TableTraits>::KillTable(
 
 // @f4 0x1402645c0
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_DebrisInstanceManager {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    volatile long refCount;
-};
 
 struct NiPtr {
     NiRefObj* ptr;
@@ -1114,7 +1020,6 @@ public:
     NiTObjectArray children;
 };
 
-class Visitor;
 
 uint32_t DebrisInstanceManager_lambda_1ae946bb_operator_call(Visitor* visitor, NiNode* node);
 
@@ -1206,40 +1111,11 @@ class ScrapHeap;
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
 
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class BSGeometry : public NiRefObject {
 };
 
-// A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 
 // BSTArray<NiPointer<BSGeometry>, BSScrapArrayAllocator>
@@ -1692,12 +1568,6 @@ void RefPtrArray::ReleaseRange(uint32_t index, uint32_t count) { RefCounted** p 
 namespace ns_BSTHashMapBase_GetAt_DebrisInstanceGroup {
 struct MappedValue;
 
-struct MapEntry
-{
-    uint64_t key;
-    MappedValue* value;
-    MapEntry* next;
-};
 
 struct PointerMap
 {

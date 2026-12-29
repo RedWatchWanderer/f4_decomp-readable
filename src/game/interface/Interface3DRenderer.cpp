@@ -23,6 +23,13 @@
 #include "shared/RefBase.h"
 #include "shared/Texture.h"
 #include "BSFixedString.h"
+#include "NiTransform.h"
+#include "shared/NiTObjectArray.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "shared/Vector3.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
 
 // @f4 0x140ae5890
 namespace ns_Interface3D_Renderer_KillSDM {
@@ -277,24 +284,6 @@ void Interface3D_Renderer_Enable(SoundObject* self, bool a2)
 
 // @f4 0x140ae5c10
 namespace ns_Interface3D_Renderer_Disable {
-// addr: 0x140ae5c10
-// src: public symbol name Interface3D::Renderer::Disable, PC_PDB_2019 0x140ae5c10
-struct NiAVObject
-{
-    virtual void v00();
-    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08();
-    virtual void v09(); virtual void v0a(); virtual void v0b(); virtual void v0c();
-    virtual void v0d(); virtual void v0e(); virtual void v0f(); virtual void v10();
-    virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
-    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18();
-    virtual void v19(); virtual void v1a(); virtual void v1b(); virtual void v1c();
-    virtual void v1d(); virtual void v1e(); virtual void v1f(); virtual void v20();
-    virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
-    virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28();
-    virtual void v29(); virtual void v2a(); virtual void v2b(); virtual void v2c();
-    virtual void SetAppCulled(bool culled);
-};
 
 struct NodeArray
 {
@@ -1270,28 +1259,6 @@ class BSTriShape : public NiRefObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class ImageSpaceManager
 {
@@ -1499,16 +1466,8 @@ public:
     bool WindowPointToRay(long lWx, long lWy, NiPoint3& kOrigin, NiPoint3& kDir, float fWindowWidth, float fWindowHeight) const;
 };
 
-class NiAVObject;
 class BSShaderAccumulator;
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 extern uint32_t BSGraphics_gState_uiScreenWidth;
 extern uint32_t BSGraphics_gState_uiScreenHeight;
@@ -1710,10 +1669,6 @@ struct PickData
     bool sortResults;                               // 0x4b
 };
 
-struct Vector3
-{
-    float x, y, z, w;
-};
 
 class NiCamera;
 
@@ -2181,12 +2136,6 @@ void Interface3D_Renderer_Reset(Object* apArg1)
 // @f4 0x140ae7fb0
 namespace ns_Interface3D_Renderer_RenderAll {
 
-template <class T>
-struct BSAutoLockWriteLockPolicy
-{
-    static void Lock(T& lock) { lock.LockForWrite(); }
-    static void Unlock(T& lock) { lock.UnlockWrite(); }
-};
 
 namespace BSGraphics
 {
@@ -2312,21 +2261,12 @@ void Interface3D::Renderer::RenderAll(unsigned int auiDestTarget, bool abPostAA)
 
 // @f4 0x140ae8780
 namespace ns_Interface3D_Renderer_RenderMain {
-class NiAVObject;
 class NiCamera;
 class NiDirectionalLight;
 class BSGeometry;
 class BSShaderAccumulator;
 class ShadowSceneNode;
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-private:
-    T* m_pObject;
-};
 
 namespace BSStringPool
 {
@@ -2334,12 +2274,6 @@ namespace BSStringPool
 }
 
 
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -2860,14 +2794,6 @@ public:
     NiPoint3Raw kEyePosition;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 extern float real_3f800000;
 extern float BSShaderManager_St_MenuScreenBlendParams_r;
@@ -2968,7 +2894,6 @@ void Interface3D::Renderer::DrawModelForward(NiAVObject* apRoot, ShadowSceneNode
 
 // @f4 0x140ae9b20
 namespace ns_Interface3D_Renderer_SetupCamera {
-class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);
@@ -3704,14 +3629,6 @@ struct ShaderManager
 
 extern ShaderManager* ImageSpaceManager_pInstance;
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return pObject; }
-
-    T* pObject;
-};
 
 class Interface3DRenderer
 {
@@ -3853,11 +3770,6 @@ int Owner::Interface3DRenderer_lambda_e1396b87_helper_func_cdecl()
 
 // @f4 0x140aea9b0
 namespace ns_Interface3DRenderer_lambda_a877013e_operator_call {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 
@@ -4269,12 +4181,6 @@ uint32_t Interface3D_EnumerateRenderersT_lambda_2487eac1(Query* query, uint8_t s
 
 // @f4 0x140aeafc0
 namespace ns_Interface3D_EnumerateRenderersT_lambda_b1e03932 {
-// src: PC_PDB_2019 0x140aeafc0
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 class Interface3DEnumHelper;
 
@@ -4689,7 +4595,6 @@ class NiExtraDataContainer;
 class NiCollisionObject;
 
 
-struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
 class NiRTTI;
 class NiSwitchNode;
 class BSFadeNode;
@@ -4743,13 +4648,6 @@ struct NiPointer
     T* m_pObject;
 };
 
-template <class T>
-struct NiTObjectArray
-{
-    virtual ~NiTObjectArray();
-    T* m_pBase;
-    uint16_t m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
-};
 
 class NiNode : public NiAVObject
 {
@@ -4977,24 +4875,6 @@ void ScrapArr::BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_dtor() {
 
 // @f4 0x140aeb970
 namespace ns_Interface3D_Renderer_LightParams_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -5348,36 +5228,8 @@ uint32_t AlignedArray::BSTArray_UIShaderFXInfo_BSTAlignedHeapArrayAllocator_16_A
 namespace ns_BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_Add {
 // The same machine code as BSTArray<NiPointer<NiAVObject>,BSTArrayHeapAllocator>::Add(NiPointer<NiAVObject>&) (0x140174a10); the declarations below are named after that copy's types.
 
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
 
-    long refCount;
-};
-
-// src: RTTI (class key)
-class NiAVObject : public NiRefObject {
-};
-
-// A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& other) : object(other.object)
-    {
-        T* pointer = other.object;
-        if (pointer) {
-            pointer->IncRefCount();
-        }
-        object = pointer;
-    }
-
-    T* object;
-};
 
 // BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>
 struct NiAVObjectNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -5580,7 +5432,6 @@ void BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_DestructItems()
 // @f4 0x140aec0a0
 namespace ns_BSTArray_DestructItems_Interface3D {
 
-class NiAVObject : public NiRefObject {};
 class NiLight : public NiAVObject {};
 
 template<class T> class NiPointer {

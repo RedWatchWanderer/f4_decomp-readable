@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include <string.h>
 #include <utility>
+#include "shared/CbBase.h"
 
 // @f4 0x142616660
 namespace ns_bnet_ChunkedUploadFlow_ctor {
@@ -17,7 +18,6 @@ extern void *(*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void *);
 extern void bnet_UserProvider_ctor_User(void *, const void *);
 
-struct CbBase { virtual ~CbBase() {} };
 namespace bnet {
 namespace ta {
 struct ThreadSafe {};
@@ -295,10 +295,6 @@ ChunkedUploadFlow::ChunkedUploadFlow(const void*, const SessionRef& connection,
 
 // @f4 0x142617180
 namespace ns_bnet_ChunkedUploadFlow_Cancel {
-struct CbBase
-{
-    virtual ~CbBase() {}
-};
 
 namespace bnet_std
 {
@@ -501,9 +497,6 @@ void bnet::ChunkedUploadFlow::Cancel()
 
 // @f4 0x1426177a0
 namespace ns_bnet_ChunkedUploadFlow_InternalUploadNextChunk {
-struct CbBase {
-    virtual ~CbBase() {}
-};
 struct Sha256Context;
 void Sha256Update(Sha256Context *, const unsigned char *, unsigned __int64);
 
@@ -1178,10 +1171,6 @@ void bnet_ChunkedUploadFlow_OnUploadCancelledAndReinitiated(void* self, unsigned
 
 // @f4 0x142618520
 namespace ns_bnet_ChunkedUploadFlow_OnUploadExistingUploadCancelled {
-struct CbBase
-{
-    virtual ~CbBase() {}
-};
 
 extern void* (*bnet_impl_Memory_s_allocator)(unsigned int size);   // SDK alloc
 

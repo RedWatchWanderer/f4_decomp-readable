@@ -7,13 +7,13 @@
 #include "AITimeStamp.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include <intrin.h>
+#include "shared/HandleManager.h"
 
 class Actor;
 class ActorPackageData;
 class DetectionState;
 class ExtraDataList;
 class GuardActorPackageData;
-class HandleManager;
 class IAIWorldLocation;
 class PackageLocation;
 class PackageTarget;

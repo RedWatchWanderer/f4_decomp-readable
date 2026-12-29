@@ -1,6 +1,8 @@
 #include "NiMatrix3.h"
 #include "Actor.h"
 #include "BSPointerHandle.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/HandleManager.h"
 
 class NiAVObject : public NiRefObject {};
 template<class T> class NiPointer {
@@ -31,7 +33,6 @@ public:
     void* instanceData;
 };
 class BGSEquipSlot;
-class BGSEquipIndex { public: unsigned int index; };
 struct EquippedItem {
     BGSObjectInstance item;
     BGSEquipSlot* equipSlot;
@@ -51,7 +52,6 @@ extern const NiPoint3 NiPoint3_ZERO;
 extern bool TESObjectREFR_CanUnequipObject(const TESObjectREFR*, const BGSObjectInstance&, const BGSEquipSlot*) throw();
 class AIProcess { public: NiNode* GetWeaponBone(const Actor&, const BipedPtr&, BGSEquipIndex) throw(); };
 extern void TESObjectREFR_SetItemOwnership(TESObjectREFR*, TESBoundObject*, unsigned, TESBoundObject*) throw();
-class HandleManager;
 struct HandleEntry { unsigned state; BSHandleRefObject* object; };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 template<class T, class Manager> class BSPointerHandleManagerInterface {

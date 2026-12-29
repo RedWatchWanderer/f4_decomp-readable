@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSTEventSink.h"
 
 // @f4 0x140a4a660
 namespace ns_BSTGlobalEvent_EventSource_HUDInventoryChangeMessageEvent_ctor {
@@ -15,12 +16,6 @@ namespace BSTGlobalEvent {
 }
 struct HUDInventoryChangeMessageEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -91,12 +86,6 @@ namespace BSTGlobalEvent {
 }
 struct ShowHUDMessageEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();

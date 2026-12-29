@@ -10,6 +10,7 @@
 #include "AITimer.h"
 #include <intrin.h>
 #include <math.h>
+#include "shared/HandleManager.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -58,7 +59,6 @@ public:
     T* pObject;
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface

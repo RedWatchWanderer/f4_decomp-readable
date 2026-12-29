@@ -11,6 +11,12 @@
 #include <cmath>
 #include "shared/BSGFxShaderFXTarget.h"
 #include "shared/IMenu.h"
+#include "shared/SWFToCodeFunctionHandler.h"
+#include "shared/BSInputEventUser.h"
+#include "BSTEventSink.h"
+#include "shared/BSTValueRequestEvent.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/TESCamera.h"
 
 // @f4 0x14126b180
 namespace ns_DialogueMenu_ctor {
@@ -49,21 +55,6 @@ public:
                          const_cast<Value *>(args), n, (Type & 0x8f) == 10);
   }
 };
-class SWFToCodeFunctionHandler {
-  unsigned refCount;
-
-public:
-  virtual ~SWFToCodeFunctionHandler();
-};
-class BSInputEventUser {
-  bool enabled;
-
-public:
-  virtual ~BSInputEventUser();
-};
-class BSFixedString {
-  const char *value;
-};
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 protected:
   Value menuObj;
@@ -88,11 +79,6 @@ protected:
   char effects[80];
 };
 
-template <class T> class BSTEventSink {
-public:
-  virtual ~BSTEventSink();
-};
-template <class T> class BSTValueRequestEvent {};
 class ShowingDialogueSpeechChallengeAnim;
 extern char *BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 extern char *BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim;
@@ -183,12 +169,6 @@ class SWFToCodeFunctionHandler {
 
 public:
   virtual ~SWFToCodeFunctionHandler();
-};
-class BSInputEventUser {
-  bool inputEnabled;
-
-public:
-  virtual ~BSInputEventUser();
 };
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
   char menuState[0x50];
@@ -452,7 +432,6 @@ public:
     uint16_t sLen;
     uint16_t sMaxLen;
 };
-class DynamicMemoryManagementPol;
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 
 // The data of a dialogue menu event.  src: reasoned (the fields the menu reads)
@@ -493,7 +472,6 @@ public:
     uint8_t pad40[0xa0];
 };
 
-class BSGFxShaderFXTarget;
 
 // The base of the game's menus.  src: PC_PDB_2019 (class name)
 class GameMenuBase : public IMenu {
@@ -550,8 +528,6 @@ UI_MESSAGE_RESULTS DialogueMenu::ProcessMessage(UIMessage& arMessage)
 
 // @f4 0x14126b8c0
 namespace ns_DialogueMenu_HandleEvent_CursorMoveEvent {
-class BSFixedString;
-class TESCamera;
 
 class TESCameraState {
 public:
@@ -822,7 +798,6 @@ public:
 };
 
 class BSInputEnableLayer;
-class BSGFxShaderFXTarget;
 
 // The menu helpers.  src: PC_PDB_2019 (namespace name)
 namespace UIUtils {
@@ -901,18 +876,7 @@ public:
 	unsigned char m_value;
 };
 
-template <class T>
-class BSTValueRequestEvent
-{
-};
 
-template <class Event>
-class BSTEventSink
-{
-public:
-	virtual ~BSTEventSink() {}
-	virtual int ProcessEvent(const Event* a_event, void* a_source);
-};
 
 // An optional value: storage for one T and a flag saying whether it holds one.
 template <class T>

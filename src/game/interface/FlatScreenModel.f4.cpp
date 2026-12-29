@@ -5,6 +5,8 @@
 #include <new>
 #include "BSSpinLock.h"
 #include "Setting.h"
+#include "BSTEventSink.h"
+#include "NiPointer.h"
 
 // @f4 0x140a01d00
 namespace ns_FlatScreenModel_ctor {
@@ -21,12 +23,6 @@ namespace InterfaceStrings {
     const BSFixedString& QFlatScreenModel();
 }
 
-// A receiver of one kind of event.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-};
 // A source of one event.  src: PC_PDB_2019 (class name)
 template <class Event>
 class BSTEventSource {
@@ -75,12 +71,6 @@ public:
 };
 
 class NiNode;
-// A counted pointer to a scene object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    T* pObject;
-};
 // The engine's resource loaders.  src: PC_PDB_2019 (namespace and class names)
 namespace BSResource {
     enum ErrorCode {
@@ -203,12 +193,6 @@ namespace BSTGlobalEvent {
 }
 struct UIAdvanceMenusFunctionCompleteEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();

@@ -3,6 +3,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "shared/FixedLengthMemoryManagementPol.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1414afc10
 namespace ns_BSSubBehaviorUtils_JoinAnimationPaths {
@@ -16,10 +17,6 @@ public:
   const char *QString() const;
 };
 
-struct BSTObjectArenaScrapAllocBase {
-  void *heap;
-  BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
   void *Allocate(unsigned) const;
 };
@@ -66,7 +63,6 @@ public:
   }
 };
 
-class FixedLengthMemoryManagementPol;
 template <class T, int N, class Policy> class BSStringT {
   T buffer[N];
   T *pString;

@@ -1,12 +1,12 @@
 // Functions of shared/magic/EffectSettingCollection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/TESDataHandler.h"
+#include "MemoryManager.h"
 
 // @f4 0x140072d40
 namespace ns_EffectSettingCollection_CreateDefaultEffect {
 class ActorValueInfo;
 namespace MagicSystem { enum CastingType { FireAndForget }; enum Delivery { Self }; }
-class TESDataHandler;
-class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;

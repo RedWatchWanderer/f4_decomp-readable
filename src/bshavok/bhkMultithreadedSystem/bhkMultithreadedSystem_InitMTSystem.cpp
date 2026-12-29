@@ -4,6 +4,8 @@
 #include "Setting.h"
 #include "BSNonReentrantSpinLock.h"
 #include <new>
+#include "shared/BSEventFlag.h"
+#include "BSTSingletonSDM.h"
 
 extern const char str_HavokJobs[];  // "HavokJobs"
 namespace BSStringPool { class Entry; }
@@ -13,7 +15,6 @@ public:
     ~BSFixedString();
     BSStringPool::Entry* pData;
 };
-class BSEventFlag { void* hEvent; };
 
 inline void* operator new(size_t size)
 {
@@ -81,11 +82,7 @@ public:
 
     MEM_CONTEXT eOldContext;
 };
-template <class T> struct BSTSingletonSDMOpStaticBuffer {};
-template <class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
-template <class T, template <class> class Storage>
-struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Storage<T> > > {};
 class bhkMultithreadedSystem : public BSTSingletonSDM<bhkMultithreadedSystem, BSTSingletonSDMOpStaticBuffer> {
     SettingT<INISettingCollection> iNumThreads;
     unsigned uiMTResourceOwner;

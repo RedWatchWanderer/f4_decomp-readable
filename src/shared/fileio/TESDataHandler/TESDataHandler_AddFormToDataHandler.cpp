@@ -12,6 +12,8 @@
 #include "BSTEventSource.h"
 #include "BSTSingletonSDM.h"
 #include <new>
+#include "shared/NiTMallocInterface.h"
+#include "shared/EffectSetting.h"
 
 // Q14: nodes of the engine's lists come from the shared memory manager.
 void* operator new(unsigned __int64 uiSize)
@@ -38,10 +40,6 @@ inline bool BSTArray_TESForm_BSTArrayHeapAllocator_Insert(FormArray* apArray, un
     return bInserted;
 }
 
-template <class T>
-class NiTMallocInterface
-{
-};
 
 template <class T, class TInterface>
 class NiTArray
@@ -90,9 +88,6 @@ class BGSAddonNode : public TESForm
 {
 };
 
-class EffectSetting : public TESForm
-{
-};
 
 class EffectSettingCollection
 {

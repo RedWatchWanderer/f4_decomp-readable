@@ -4,6 +4,8 @@
 #include <stdlib.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "shared/hkBitFieldStorage.h"
+#include "havok_base.h"
 
 // @f4 0x141fb1540
 namespace ns_hclTransformSetUsageTracker_flagAllTransformsRead {
@@ -142,14 +144,6 @@ __int64 hclTransformSetUsageTracker_getClothData(const __int64* value)
 namespace ns_hclTransformSetUsageTracker_getTransformSetUsageResult {
 // src: PC_PDB_2019 0x141fb18d0
 
-template <typename ARRAY>
-struct hkBitFieldStorage
-{
-    ARRAY m_storage;  // 0x00
-    int m_numBits;    // 0x10
-
-    hkBitFieldStorage& operator=(hkBitFieldStorage const& other);
-};
 
 typedef hkBitFieldStorage< hkArray<unsigned int, hkContainerHeapAllocator> > BitStorage;
 
@@ -500,71 +494,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void hclTransformSetUsageTracker_ComponentTransformTrackers_operator_delete(void* p)
@@ -637,28 +573,9 @@ ElementPair* ElementPair::hclTransformSetUsageTracker_ComponentTransformTrackers
 // @f4 0x141fb20d0
 namespace ns_hkArrayBase_reserve_hclTransformSetUsageTracker {
 // Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
-class hkMemoryAllocator;
 
-// Success or failure.  src: modding community (Buffout 4 PDB)
-enum hkResultEnum {
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-// src: modding community (Buffout 4 PDB)
-struct hkResult {
-    hkResult(hkResultEnum value) : m_enum(value) {}
 
-    hkResultEnum m_enum;
-};
-
-// Havok's untyped array growth.  src: modding community (Buffout 4 PDB)
-struct hkArrayUtil {
-    // hkArrayUtil::_reserve  // src: modding community (Buffout 4 PDB)
-    static hkResult _reserve(hkMemoryAllocator& allocator, void* array, int requestedCapacity, int elementSize);
-    // hkArrayUtil::_reserveMore  // src: modding community (Buffout 4 PDB)
-    static void hkArrayUtil_reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
-};
 
 // class key unknown (no RTTI)
 class hclTransformSetUsageTracker {

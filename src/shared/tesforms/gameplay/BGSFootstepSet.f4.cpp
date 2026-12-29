@@ -8,6 +8,7 @@
 #include <utility>
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
+#include "MemoryManager.h"
 
 // @f4 0x1404aa850
 namespace ns_BGSFootstepSet_Load {
@@ -92,18 +93,6 @@ public:
     uint32_t m_actualChunkSize;
 };
 
-// The engine heap.  src: f4decomp_symbols.json (MemoryManager::AutoScrapBuffer)
-class MemoryManager {
-public:
-    // A scrap-heap block freed when it goes out of scope.
-    class AutoScrapBuffer {
-    public:
-        AutoScrapBuffer(size_t auiSize, size_t auiAlignment);
-        ~AutoScrapBuffer();
-
-        void* pPtr;
-    };
-};
 
 namespace BGSMod {
 namespace Template {

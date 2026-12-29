@@ -19,6 +19,8 @@
 #include "BSTArray_inst.h"
 #include "NiPoint4.h"
 #include <intrin.h>
+#include "BSTSingletonImplicit.h"
+#include "NiPoint3.h"
 
 // @f4 0x140bd3c90
 namespace ns_VATSMenu_HandleMenuButton {
@@ -234,11 +236,6 @@ public:
     ActorValueInfo* pVANS;
 };
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class MagicItem;
 class Actor;
@@ -579,26 +576,6 @@ void VATSMenuPrivate_VatsMenuObj_HandleEvent_ThumbstickEvent(Object3* apArg1, Ob
 // @f4 0x140bdb8b0
 namespace ns_VATSMenuPrivate_VatsMenuObj_MousePickTarget {
 class NiAVObject;
-class NiPoint3 {
-public:
-  float x, y, z;
-  float Length() const { return sqrtf(x * x + y * y + z * z); }
-  float Unitize() {
-    float length = Length();
-    if (length > 1e-6f) {
-      float recip = 1.0f / length;
-      x *= recip;
-      y *= recip;
-      z *= recip;
-    } else {
-      x = 0.0f;
-      y = 0.0f;
-      z = 0.0f;
-      length = 0.0f;
-    }
-    return length;
-  }
-};
 class NiTransform {
 public:
   float rotate[12];
@@ -800,11 +777,6 @@ public:
   virtual void v176();
   virtual void v177();
   virtual NiAVObject *GetCurrent3D() const;
-};
-template <class T> class NiPointer {
-public:
-  T *pObject;
-  T *operator->() const { return pObject; }
 };
 template <class T> class BSTArray {
 public:

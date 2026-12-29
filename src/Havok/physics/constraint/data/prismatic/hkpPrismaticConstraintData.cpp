@@ -55,14 +55,6 @@ namespace ns_hkpPrismaticConstraintData_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
-// The base of Havok's reference-counted objects.  src: modding community (Buffout 4 PDB)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    // A new object holds one reference and has no size of its own until the heap gives one.  src: reasoned
-    HK_FORCE_INLINE hkReferencedObject() : m_memSizeAndRefCount(0xffff0001) {}
-    long m_memSizeAndRefCount;
-};
 
 // Entries of Havok's vector constant table: the unit vectors along x, y and z.  src: reasoned (values read from the
 // game's data; the symbol map has no names for them)
@@ -70,56 +62,11 @@ extern const __m128 g_vectorfConstants_29_m128_f32_0;
 extern const __m128 g_vectorfConstants_30_m128_f32_0;
 extern const __m128 g_vectorfConstants_31_m128_f32_0;
 
-// Havok's four-float vector.  src: modding community (Buffout 4 PDB)
-struct hkVector4f {
-    HK_FORCE_INLINE void setZero() { m_quad = _mm_setzero_ps(); }
-    __m128 m_quad;
-};
-// A 3x3 matrix as three columns.  src: modding community (Buffout 4 PDB)
-struct hkMatrix3f {
-    HK_FORCE_INLINE void setIdentity()
-    {
-        m_col0.m_quad = g_vectorfConstants_29_m128_f32_0;
-        m_col1.m_quad = g_vectorfConstants_30_m128_f32_0;
-        m_col2.m_quad = g_vectorfConstants_31_m128_f32_0;
-    }
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-};
-// A rotation matrix.  src: modding community (Buffout 4 PDB)
-struct hkRotationf : public hkMatrix3f {
-};
-// A rotation and a translation.  src: modding community (Buffout 4 PDB)
-struct hkTransformf {
-    HK_FORCE_INLINE void setIdentity()
-    {
-        m_rotation.setIdentity();
-        m_translation.setZero();
-    }
-    hkRotationf m_rotation;
-    hkVector4f m_translation;
-};
-// Havok's one-byte boolean.  src: modding community (Buffout 4 PDB)
-class hkBool {
-public:
-    HK_FORCE_INLINE hkBool() {}
-    HK_FORCE_INLINE hkBool(bool b) { m_bool = static_cast<char>(b); }
-    HK_FORCE_INLINE hkBool& operator=(bool e) { m_bool = static_cast<char>(e); return *this; }
-    char m_bool;
-};
 class hkpConstraintMotor;
 
 // The byte offset of a member, computed as Havok does.  src: modding community (Havok headers)
 #define HK_OFFSET_OF(CLASS, MEMBER) int(reinterpret_cast<unsigned __int64>(&(reinterpret_cast<CLASS*>(16)->MEMBER)) - 16)
 
-// Havok's enum stored in a smaller integer.  src: modding community (Havok headers)
-template <typename ENUM, typename STORAGE>
-class hkEnum {
-public:
-    HK_FORCE_INLINE hkEnum(ENUM e) : m_storage(static_cast<STORAGE>(e)) {}
-    STORAGE m_storage;
-};
 class hkpConstraintMotor;
 
 // The byte offset of a member, computed as Havok does.  src: modding community (Havok headers)
@@ -466,17 +413,7 @@ int Obj::hkpPrismaticConstraintData_getType()
 
 // @f4 0x14192f750
 namespace ns_hkpPrismaticConstraintData_isValid {
-struct hkBool
-{
-    char m_bool;
-    hkBool(bool b) : m_bool(b) {}
-};
 
-struct hkRotationf
-{
-    bool isOrthonormal(float epsilon) const;
-    float m_col[12];
-};
 
 extern const float real_3727c5ac;
 
@@ -686,9 +623,6 @@ hkpLinLimitConstraintAtom_ctor_hkFinishLoadedObjectFlag::hkpLinLimitConstraintAt
 namespace ns_hkpLinMotorConstraintAtom_ctor_hkFinishLoadedObjectFlag {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
-struct hkFinishLoadedObjectFlag
-{
-};
 
 struct hkpLinMotorConstraintAtom
 {
@@ -711,20 +645,6 @@ hkpLinMotorConstraintAtom* hkpLinMotorConstraintAtom_ctor(hkpLinMotorConstraintA
 
 // @f4 0x14192f8e0
 namespace ns_hkpLinMotorConstraintAtom_ctor_hkpPrismaticConstraintData {
-class hkBool
-{
-public:
-    hkBool() : m_bool(false) {}
-    hkBool(bool b) : m_bool(b) {}
-    hkBool& operator=(bool b)
-    {
-        m_bool = b;
-        return *this;
-    }
-
-private:
-    bool m_bool;
-};
 
 class hkpConstraintAtom
 {

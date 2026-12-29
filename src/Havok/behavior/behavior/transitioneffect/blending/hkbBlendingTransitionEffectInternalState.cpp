@@ -47,19 +47,7 @@ hkReferencedObject* hkbBlendingTransitionEffect::createInternalState()
 
 // @f4 0x141f50e10
 namespace ns_hkbBlendingTransitionEffect_getInternalState {
-// Havok types; include/ does not define them.  // src: PDB 1.10.155
-struct hkQsTransformf
-{
-    __m128 m_translation;
-    __m128 m_rotation;
-    __m128 m_scale;
-};
 
-struct hkReferencedObject
-{
-    void* m_vtable;
-    unsigned int m_memSizeAndRefCount;
-};
 
 struct AllocatorVtable
 {

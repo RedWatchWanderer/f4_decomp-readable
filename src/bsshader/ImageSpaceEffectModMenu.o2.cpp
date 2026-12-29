@@ -6,6 +6,8 @@
 #include <stdint.h>
 #include <string.h>
 #include "shared/HandleOwner.h"
+#include "shared/Texture.h"
+#include "shared/Shader.h"
 
 // @f4 0x142890090
 namespace ns_ImageSpaceEffectModMenu_ctor {
@@ -295,8 +297,6 @@ struct Target {
   unsigned width, height;
   char properties[24];
 };
-struct Texture;
-struct Shader;
 struct ImageSpaceEffectModMenu {
   char setup[48];
   Shader **shaders;

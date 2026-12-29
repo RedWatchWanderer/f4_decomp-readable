@@ -3,6 +3,7 @@
 #include "BSSimpleList.h"
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
+#include "MemoryManager.h"
 
 // @f4 0x1403ab150
 namespace ns_TESLandTexture_InitItemImpl {
@@ -42,7 +43,6 @@ class TESLandTexture : public TESForm {
 public:
   virtual void InitItemImpl();
 };
-class MemoryManager;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 extern __declspec(thread) unsigned etMemContextS;

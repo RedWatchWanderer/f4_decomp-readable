@@ -17,6 +17,12 @@
 #include "shared/Member28_Object.h"
 #include "shared/ObjectSlot.h"
 #include "shared/TwoPointers.h"
+#include "shared/RefCounted.h"
+#include "shared/Counted.h"
+#include "shared/MemoryHeap.h"
+#include "shared/Resource.h"
+#include "shared/TreeNode.h"
+#include "shared/Part.h"
 
 // @f4 0x1420f4800
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ImageResource_ctor_GFx_PlayerImpl {
@@ -466,10 +472,6 @@ struct Cls {
     void* ptr;
 };
 
-struct RefCounted {
-    uint8_t unk00[8];
-    long refCount;
-};
 
 extern "C" void Scaleform_Alg_Swap_Scaleform_Ptr_Scaleform_GFx_InteractiveObject(Cls* self, Cls* other)
 {
@@ -1572,7 +1574,6 @@ void Scaleform_ArrayData_dtor_ASIntervalTimerIntf(GArray* self) {
 
 // @f4 0x1420f8680
 namespace ns_Scaleform_ArrayData_dtor_InteractiveObject_AllocatorGH {
-struct Counted;
 
 struct Allocator {
     virtual void Unk00();
@@ -2656,22 +2657,6 @@ void Handle::Scaleform_GFx_MovieImpl_IndirectTransPair_dtor()
 
 // @f4 0x1420f9420
 namespace ns_Scaleform_GFx_MouseState_dtor {
-class MemoryHeap {
-public:
-    virtual void V00();
-    virtual void V01();
-    virtual void V02();
-    virtual void V03();
-    virtual void V04();
-    virtual void V05();
-    virtual void V06();
-    virtual void V07();
-    virtual void V08();
-    virtual void V09();
-    virtual void V10();
-    virtual void V11();
-    virtual void Free(void* p);     // 0x60
-};
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
@@ -3695,22 +3680,6 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_GFx_UserEventHandler_operator_assi
 
 // @f4 0x1420fa740
 namespace ns_Scaleform_Ptr_Scaleform_WeakPtrProxy_operator_assign_GFx_PlayerImpl {
-// src: reasoned
-struct MemoryHeap {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Free(void* p);
-};
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // src: PC_PDB_2019 0x1420fa740
@@ -4297,7 +4266,6 @@ ShapePair* ShapePair::Scaleform_GFx_MovieImpl_FontDesc_scalar_deleting_dtor(uint
 
 // @f4 0x1420fb550
 namespace ns_Scaleform_GFx_FontManagerStates_scalar_deleting_dtor {
-struct Resource;
 void Scaleform_RefCountImpl_Release(Resource* resource);
 
 struct ResourceReference
@@ -4573,7 +4541,6 @@ void* Scaleform_Render_TreeContainer_NodeData_scalar_deleting_dtor(Node* self, u
 namespace ns_Scaleform_Render_TreeRoot_NodeData_scalar_deleting_dtor {
 // Tree node array with two inline nodes, or a heap block when the low bit of the
 // first word is set. // src: PDB 1.10.155
-struct TreeNode;
 
 struct TreeNodeArray
 {
@@ -4600,23 +4567,6 @@ struct StateBag
     void* pData;
 };
 
-// Scaleform's global memory heap; only Free is called here. // src: PDB 1.10.155
-struct MemoryHeap
-{
-    virtual void ReleaseMemory();
-    virtual void CreateArena();
-    virtual void DestroyArena();
-    virtual void ArenaIsEmpty();
-    virtual void CreateHeap();
-    virtual void SetLimitHandler();
-    virtual void SetLimit();
-    virtual void AddRef();
-    virtual void Release();
-    virtual void* Alloc();
-    virtual void* Alloc_2();
-    virtual void* Realloc();
-    virtual void Free(void* ptr);
-};
 
 // Node data of a render tree root. // src: PDB 1.10.155
 struct NodeData
@@ -5643,23 +5593,6 @@ void Scaleform_Ptr_Scaleform_Render_ContextImpl_RTHandle_HandleData_Clear(void**
 
 // @f4 0x1420fe7e0
 namespace ns_Scaleform_Ptr_Scaleform_GFx_CharacterHandle_Clear {
-// The library's memory heap.
-class MemoryHeap {
-public:
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
-    virtual void Unknown10();
-    virtual void Unknown11();
-    virtual void Free(void* block);
-};
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
@@ -8081,22 +8014,6 @@ void Scaleform_ConstructorMov_DestructArray_ASIntervalTimerIntf(void** items, ui
 
 // @f4 0x1420ff750
 namespace ns_Scaleform_ConstructorMov_DestructArray_WeakPtr_InteractiveObject {
-class MemoryHeap {
-public:
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v0a();
-    virtual void v0b();
-    virtual void Free(void* pointer);
-};
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
@@ -9400,11 +9317,6 @@ void* Scaleform_Render_ContextImpl_Context_GetFrameId(Object* object)
 
 // @f4 0x1421007c0
 namespace ns_Scaleform_GFx_MovieDataDef_GetFrameRectInTwips {
-// Scaleform_GFx_MovieDataDef_GetFrameRectInTwips: returns the address of the part at +0x60 of the object held at +0x40.
-// src: reasoned (name unknown)
-struct Part {
-    uint64_t unk00;  // 00
-};
 
 struct Inner {
     uint64_t unk00;  // 00

@@ -19,6 +19,8 @@
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x14059cc60
 namespace ns_BGSSceneActionTimer_ctor {
@@ -152,8 +154,6 @@ struct TimerStageEntry {
     TimerStageEntry* next;
 };
 
-struct NoOpPreviousValueFunctor {
-};
 
 extern bool BSTScatterTableKernel_SetAt_BGSSceneActionTimer_ushort_NoOpPreviousValueFunctor(
     void* apTable,
@@ -1270,7 +1270,6 @@ struct TableEntry
     TableEntry* next;
 };
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -2371,12 +2370,6 @@ bool BSTScatterTableBase_RemoveImpl_BGSSceneActionTimer(HashMap* a_map, void** a
 namespace ns_SceneActionResultsCallBack_Save {
 // src: PC_PDB_2019 0x14059e8d0
 
-class BSIntrusiveRefCounted
-{
-public:
-    int32_t iRefCount;  // 0x00
-    int32_t iUnk04;     // 0x04
-};
 
 namespace BSStorageDefs
 {

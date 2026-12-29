@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include <intrin.h>
+#include "NiAVObject.h"
 
 // @f4 0x140c6cd10
 #pragma push_macro("GetFormByNumericID")
@@ -105,7 +106,6 @@ extern TaskQueueInterface *TaskQueueInterface_pInstance;
 extern float fAddictionUsageMonitorThreshold_uValue_str;
 extern const char *sChemsAddicted_uValue_str;
 class TESImageSpaceModifier : public TESForm {};
-class NiAVObject;
 namespace PlayerAddicted {
 void NotifyOfPlayerAddicted(const AlchemyItem *);
 }

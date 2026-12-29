@@ -9,6 +9,7 @@
 #include <type_traits>
 #include <intrin.h>
 #include "Setting.h"
+#include "shared/FACTION_RANK.h"
 
 // @f4 0x140148280
 namespace ns_TESActorBaseData_CopyComponent {
@@ -46,16 +47,6 @@ private:
     MEM_CONTEXT previous;
 };
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual void ComponentSlot01();
-    virtual void ComponentSlot02();
-    virtual void ComponentSlot03();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void CopyComponent(BaseFormComponent* component);
-};
 
 class TESFile;
 class TESForm : public BaseFormComponent {
@@ -78,10 +69,6 @@ class TESLevItem;
 class BGSVoiceType;
 class TESActorBase;
 
-struct FACTION_RANK {
-    TESFaction* faction;
-    signed char rank;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -301,21 +288,8 @@ struct MemoryContextScope {
     ~MemoryContextScope() { etMemContextS = previous; }
 };
 
-class TESForm;
 class TESFile;
 template<class K, class V> class BSTHashMap;
-class TESForm : public BaseFormComponent {
-public:
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual bool Load(TESFile* a_file);
-    virtual bool LoadPartial(TESFile* a_file);
-    virtual bool LoadEdit(TESFile* a_file);
-    virtual TESForm* CreateDuplicateForm(bool a_createEditorID, BSTHashMap<TESForm*, TESForm*>* a_copyMap);
-    virtual bool AddChange(uint32_t a_changeFlags);
-
-    char formState[24];
-};
 class TESBoundAnimObject : public TESForm {
 public:
     char boundState[0x48];

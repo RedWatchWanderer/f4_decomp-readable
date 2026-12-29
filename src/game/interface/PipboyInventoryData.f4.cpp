@@ -23,6 +23,11 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "shared/PipboyValue.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BGSLocalizedString.h"
+#include "BSTEventSource.h"
+#include "shared/FixedString.h"
+#include "BSScrapArray.h"
 
 // @f4 0x140c0b4a0
 namespace ns_PipboyInventoryUtils_GetEquipState {
@@ -90,7 +95,6 @@ private:
     uint8_t flags;
 };
 
-class BaseFormComponent;
 
 class BGSEquipType {
 public:
@@ -1025,16 +1029,6 @@ namespace BSCRC32
 // Writes formatted text into a buffer of a given size
 int BSsprintf(char* apchBuffer, unsigned __int64 auiSize, const char* apchFormat, ...);
 
-// An interned string.  src: PC_PDB_2019 (layout, size 8)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apchString);
-    ~BSFixedString();
-    BSFixedString& operator=(const char* apchString);
-
-    void* pData;   // 0x00
-};
 
 inline bool operator==(const BSFixedString& arLeft, const BSFixedString& arRight)
 {
@@ -1046,8 +1040,6 @@ class TESBoundObject : public TESForm
 {
 };
 
-template <class T>
-class BSTEventSource;
 
 namespace FavoriteMgr_Events
 {
@@ -1409,10 +1401,6 @@ public:
     T value;                     // +0x18
 };
 
-struct FixedString
-{
-    void* data;
-};
 
 struct TESForm
 {
@@ -1802,15 +1790,6 @@ namespace ns_PipboyInventoryData_GetComparisonItems {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-// The scrap-heap block of a BSScrapArray.  src: f4decomp_symbols.json (BSScrapArrayAllocator::Deallocate)
-class BSScrapArrayAllocator {
-public:
-    void Deallocate();
-
-    void* pAllocator;
-    void* data;
-    uint32_t capacity;
-};
 
 // A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
 struct Unknown_Functor {
@@ -1858,8 +1837,6 @@ public:
     BSReadWriteLock* lock;
 };
 
-enum ENUM_FORM_ID {
-};
 
 // A form that has bounds; the TESForm header is all this function reads.  src: RTTI
 class TESBoundObject {
@@ -2119,16 +2096,6 @@ protected:
     static void UpdateInitState(char* buffer, unsigned int* state);
 };
 
-class PipboyValue {
-public:
-    virtual ~PipboyValue();
-
-private:
-    unsigned int uiId;
-    bool isDirtyToGame;
-    bool isDirtyToCompanion;
-    PipboyValue* parentValue;
-};
 
 template <class T>
 class BSTArray {
@@ -3025,14 +2992,6 @@ namespace BSCRC32
 
 int FormatTextBuffer(char* apBuffer, unsigned __int64 auiSize, const char* apFormat, ...);
 
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    void* pData;
-};
 
 extern "C" const char str_d[];
 
@@ -3104,9 +3063,6 @@ public:
     PipboyMemberMap Members;   // +0x18
 };
 
-enum ENUM_FORM_ID
-{
-};
 
 class PipboyInventoryData
 {
@@ -3431,9 +3387,6 @@ struct BGSComponent {
 };
 struct BGSInventoryItem {};
 struct FavoritesManager {};
-struct MemoryManager {
-  void *Allocate(unsigned __int64 size, unsigned alignment, bool aligned);
-};
 
 extern void BSCRC32_GenerateCRC_uint64(unsigned &aiCRC, unsigned __int64 auiData,
                           unsigned aInitialValue);
@@ -3859,10 +3812,6 @@ struct BSFixedString {
 };
 extern void BSCRC32_GenerateCRC_uint64(unsigned& aiCRC, unsigned __int64 auiData, unsigned aInitialValue);   // BSCRC32::GenerateCRC
 
-struct PipboyValue {
-    void* methods;
-    char valueState[16];
-};
 template <class T> struct PipboyPrimitiveValue : PipboyValue {
     T Value;   // 0x18
     operator T() const { return Value; }
@@ -3944,19 +3893,6 @@ PipboyObject* GetItemCardEntry(PipboyObject* apItemObj, const BSFixedStringCS& a
 namespace ns_PipboyInventoryData_lambda_9f7090dd_operator_call {
 namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
 
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    BSTArrayIterator(const BSTArrayIterator& aRhs) : pEntry(aRhs.pEntry) {}
-    ~BSTArrayIterator() {}
-    bool operator!=(const BSTArrayIterator& aRhs) const { return pEntry != aRhs.pEntry; }
-    BSTArrayIterator& operator++() { ++pEntry; return *this; }
-    T& operator*() const { return *pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -3985,17 +3921,7 @@ public:
 };
 
 
-class TESForm : public BaseFormComponent {
-    void* SourceFiles;  // TESFileContainer in the pdb; only its size matters here
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
-class BGSLocalizedString {
-    const char* pData;
-};
 
 class TESFullName : public BaseFormComponent {
     BGSLocalizedString cFullName;
@@ -4191,7 +4117,6 @@ extern BSFixedString PipboyInventoryData_ComponentsKeySC;
 extern BSFixedString PipboyInventoryData_TextKeySC;
 extern BSFixedString PipboyInventoryData_TaggedForSearchKeySC;
 extern BSFixedString PipboyInventoryData_HandleIDKeySC;
-class TESForm;
 struct BGSInventoryItem {
   TESForm *object;
 };
@@ -4331,19 +4256,6 @@ private:
     void AddElement(PipboyValue* apValue);
 };
 
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    BSTArrayIterator(const BSTArrayIterator& aRhs) : pEntry(aRhs.pEntry) {}
-    ~BSTArrayIterator() {}
-    bool operator!=(const BSTArrayIterator& aRhs) const { return pEntry != aRhs.pEntry; }
-    BSTArrayIterator& operator++() { ++pEntry; return *this; }
-    T& operator*() const { return *pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -4539,11 +4451,6 @@ public:
     const BGSInventoryItem* RequestInventoryItem(const uint32_t& handleId) const;
 };
 
-struct PipboyValue {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
 
 struct PipboyPrimitiveUInt32 : PipboyValue {
     uint32_t value;

@@ -28,6 +28,10 @@
 #include "shared/ManagedObject.h"
 #include "shared/RefObject.h"
 #include "shared/TableEntry.h"
+#include "shared/RefObj.h"
+#include "shared/SmartPtr.h"
+#include "IMovementInterface.h"
+#include "IAnimationGraphManagerHolder.h"
 
 // @f4 0x140f27460
 namespace ns_MovementControllerNPC_lambda_3917b636_operator_call {
@@ -2300,15 +2304,9 @@ extern "C" void MovementControllerNPC_DoSetMotionDrivenControls(Cls* self)
 // @f4 0x140f2a760
 namespace ns_MovementControllerNPC_DoSetMotionDrivenControlsWithTweener {
 // Movement sub-interfaces, in vtable order (1.10.155 PDB). // src: PDB 1.10.155
-class BSFixedString;
 struct MovementCorrection;
-struct IMovementInterface;
 struct IMovementSetTweener;
 
-struct IMovementInterface
-{
-    virtual void dtor() = 0;
-};
 
 struct IMovementSetTweener : IMovementInterface
 {
@@ -3575,10 +3573,6 @@ public:
     char pad08[0x40];
 };
 
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 class TESObjectREFR : public TESForm, public IAnimationGraphManagerHolder {
 public:
@@ -4002,14 +3996,6 @@ int MovementControllerNPC_lambda_ee0ea13f_operator_call(void* apArg1)
 
 // @f4 0x140f2b700
 namespace ns_MovementControllerNPC_lambda_14ecec96_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -8813,14 +8799,6 @@ template class BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAl
 
 // @f4 0x140f30160
 namespace ns_BSTArray_OptWarpToMessage_BSScrapArrayAllocator_SetAllocSize {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -8841,14 +8819,6 @@ void Array::BSTArray_OptWarpToMessage_BSScrapArrayAllocator_SetAllocSize(uint32_
 
 // @f4 0x140f301a0
 namespace ns_BSTArray_SetAllocSize_MovementMessage {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -9034,23 +9004,7 @@ bool __fastcall BSScrapArrayAllocator_Reallocate(void*, uint32_t, uint32_t, uint
 void __fastcall BSTArray_DestructItems_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator(void*, uint32_t, uint32_t);
 }
 
-struct RefObj {
-    virtual ~RefObj() = 0;
-    volatile long refCount;
-};
 
-struct SmartPtr {
-    RefObj* ptr;
-    __forceinline SmartPtr() : ptr(0) {}
-    __forceinline ~SmartPtr() {
-        RefObj* p = ptr;
-        if (p) {
-            if (_InterlockedDecrement(&p->refCount) == 0) {
-                delete p;
-            }
-        }
-    }
-};
 
 struct SmartPtrScrapAlloc {
     void* scrapHeap;

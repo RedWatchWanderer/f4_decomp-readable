@@ -10,17 +10,14 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include "shared/NiFrustum.h"
+#include "shared/NiTPrimitiveArray.h"
+#include "shared/ImageSpaceEffectParam.h"
+#include "shared/ImageSpaceEffect.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x14286b020
 namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_ctor {
-template<class T> class NiTPrimitiveArray {
-public:
-    virtual ~NiTPrimitiveArray();
-    T* m_pBase;
-    unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
-};
 class ImageSpaceTexture;
-class ImageSpaceEffectParam;
 class ImageSpaceEffect {
 public:
     virtual ~ImageSpaceEffect();
@@ -98,7 +95,6 @@ struct EffectPassArray {
 
 };
 
-struct ImageSpaceEffect;
 struct ImageSpaceEffectScalableAmbientObscuranceCS;
 extern void ImageSpaceEffect_dtor(ImageSpaceEffectScalableAmbientObscuranceCS*);
 
@@ -149,7 +145,6 @@ ImageSpaceEffectScalableAmbientObscuranceCS::~ImageSpaceEffectScalableAmbientObs
 
 // @f4 0x14286b320
 namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_Setup {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int* state);
@@ -167,7 +162,6 @@ struct ImageShader : ShaderBase, ImageEffectBase {
     char targetState[0x14];
     unsigned targetCount;
 };
-class ImageSpaceEffectParam;
 class ImageSpaceManager {
 public:
     char managerState[0x18];
@@ -392,11 +386,6 @@ class NiTimeController;
 class NiExtraDataContainer;
 class NiNode;
 class NiCollisionObject;
-class NiFrustum {
-public:
-  float m_fLeft, m_fRight, m_fTop, m_fBottom, m_fNear, m_fFar;
-  bool m_bOrtho;
-};
 
 class NiCamera : public NiAVObject {
 public:
@@ -417,10 +406,6 @@ template <class T>
 class NiTPrimitiveArray : public NiTArray<T, NiTMallocInterface<T>> {};
 template <class T>
 class NiTObjectArray : public NiTArray<T, NiTNewInterface<T>> {};
-class NiColorA {
-public:
-  float r, g, b, a;
-};
 
 class ImageSpaceEffectParam {
 public:

@@ -27,6 +27,7 @@
 #include "shared/ScatterEntry.h"
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableEntry.h"
+#include "shared/ResourceId.h"
 
 // @f4 0x141af5ab0
 namespace ns_BSXAudio2DataSrc_KillSDM {
@@ -1752,11 +1753,6 @@ int32_t SortedRecords::FindFirstGreaterEqualSorted_BSXAudio2DataSrc(SortedRecord
 
 // @f4 0x141af7da0
 namespace ns_FindFirstGreaterEqualSorted_BSXAudio2DataSrc_StreamPacket_BSScrapArrayAllocator_lambda_a15649cd_bool {
-// src: PC_PDB_2019 0x141af7da0
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount; // src: reasoned name for the intrusive reference count
-};
 
 // src: PC_PDB_2019 0x141af7da0
 class BSXAudio2DataSrc
@@ -1844,23 +1840,6 @@ namespace BSContainer {
     };
 }
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-private:
-    T* pCurrent;
-};
 
 // A heap block with room for N bytes in place: the top bit of the capacity word says the data is the local buffer.
 // src: PC_PDB_2019 (class name)
@@ -4051,10 +4030,6 @@ void BSTEventSource_BSXAudio2StreamEvent_RegisterSink(RegistrationLists* lists, 
 
 // @f4 0x141afa3a0
 namespace ns_BSTScatterTableBase_Rehash_BSXAudio2DataSrc {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
 
 struct ScatterEntry
 {
@@ -4201,14 +4176,6 @@ bool BSTScatterTableBase_RemoveImpl_BSXAudio2DataSrc(HashMap* a_map, void** a_ke
 
 // @f4 0x141afa5e0
 namespace ns_BSTArray_SetAllocSize_BSXAudio2DataSrc {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -4492,12 +4459,6 @@ struct AllocatorFunctor {
     explicit AllocatorFunctor(void* a) : vftable(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_vftable), allocator(a) {}
 };
 
-// A resource ID is three 32-bit values.  // src: PDB 1.10.155
-struct ResourceId {
-    unsigned uiFile;
-    unsigned uiExt;
-    unsigned uiDir;
-};
 
 // dynamic initializer for 'BSXAudio2DataSrc::WavExt'  // src: PC_PDB_2019 0x142aec0c0
 void init_BSXAudio2DataSrc_WavExt()

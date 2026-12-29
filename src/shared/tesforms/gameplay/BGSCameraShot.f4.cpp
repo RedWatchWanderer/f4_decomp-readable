@@ -8,6 +8,9 @@
 #include "NiRefObject.h"
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
+#include "MemoryManager.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
 
 // @f4 0x1404a3100
 namespace ns_BGSCameraShot_InitCamera {
@@ -290,7 +293,6 @@ struct NiAVObjectRef {
     }
   }
 };
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager *, int *);
@@ -437,7 +439,6 @@ public:
   operator T *() const { return m_pObject; }
 };
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
@@ -627,14 +628,8 @@ template void ConcreteFormFactory<BGSCameraShot, 99>::ConcreteObjectFormFactory_
 
 // @f4 0x1404a5ef0
 namespace ns_BGSCameraShotContext_dtor {
-class NiAVObject : public NiRefObject {};
 class NiNode : public NiAVObject {};
 
-template <class T> class NiPointer {
-public:
-    T* m_pObject;
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-};
 
 namespace BSModelDB { struct DBTraits {}; }
 

@@ -11,6 +11,9 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BSTEventSink.h"
+#include "ActorValueOwner.h"
+#include "BSTEventSource.h"
+#include "BSFixedString.h"
 
 // src: PC_PDB_2019 0x140dc3450 (function name and parameter)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method and layout names of the stand-in
@@ -146,15 +149,6 @@ public:
     unsigned int : 10;
 };
 
-// src: PDB 1.10.155 (class ActorValueOwner: the virtual destructor and its accessors)
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(const ActorValueInfo&) const;
-    virtual float GetPermanentActorValue(const ActorValueInfo&) const;
-    virtual float GetBaseActorValue(const ActorValueInfo&) const;
-};
 
 // src: PDB 1.10.155 (class IPostAnimationChannelUpdateFunctor: the virtual destructor)
 class IPostAnimationChannelUpdateFunctor
@@ -163,19 +157,11 @@ public:
     virtual ~IPostAnimationChannelUpdateFunctor();
 };
 
-// src: PDB 1.10.155 (class template BSTEventSource: the size)
-template <class TEvent>
-class BSTEventSource
-{
-public:
-    uint8_t unknown000[0x58];
-};
 
 class BSAnimationGraphManager;
 class BSAnimationGraphChannel;
 class BShkbAnimationGraph;
 class NiAVObject;
-class BSFixedString;
 template <class TElement> class BSScrapArray;
 template <class T, template <class> class TRef> class BSTSmartPointer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;

@@ -1,6 +1,8 @@
 #include "f4_common.h"
 #include <functional>
 #include <memory>
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/BSStorage.h"
 
 extern char MemoryManager_Instance_cbuffer[];          // the memory manager's storage
 extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation fence
@@ -28,10 +30,6 @@ inline void operator delete[](void* apMemory)
     MemoryManager::GetSingleton().Deallocate(apMemory, false);
 }
 
-// src: PC_PDB_2019 (DynamicMemoryManagementPol)
-struct DynamicMemoryManagementPol
-{
-};
 
 // src: PC_PDB_2019 (BSStringT<char, -1, DynamicMemoryManagementPol>, reduced)
 template <class CharT, int MaxLen, class MemoryPolicy>
@@ -53,12 +51,6 @@ public:
     unsigned short sMaxLen; // 0a
 };
 
-// src: PC_PDB_2019 (BSStorage)
-class BSStorage
-{
-public:
-    virtual ~BSStorage();
-};
 
 namespace BSPlatform
 {

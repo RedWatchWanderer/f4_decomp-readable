@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSTArray.h"
+#include "shared/ArrayEqualFunctor.h"
 
 // @f4 0x1427ccb70
 namespace ns_BSLightingShaderProperty_MakeValidForRendering {
@@ -353,9 +354,6 @@ public:
     }
 };
 
-template<class T, class U> struct ArrayEqualFunctor {
-    bool operator()(const T& value, const U& element) const { return value == element; }
-};
 
 template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
 public:

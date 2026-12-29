@@ -10,6 +10,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "Actor.h"
 
 // @f4 0x140c5c9a0
 namespace ns_DualValueModifierEffect_lambda_3917b636_operator_call {
@@ -54,7 +55,6 @@ bool DualValueModifierEffect_lambda_4b841932_operator_call(void* context, Entry*
 // @f4 0x140c5ca40
 namespace ns_DualValueModifierEffect_ctor {
 // src: PDB 1.10.155
-struct Actor;
 struct MagicItem;
 struct EffectItem;
 struct ActorValueInfo;

@@ -4,6 +4,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "Setting.h"
+#include "NiPointer.h"
 
 // @f4 0x14082e300
 namespace ns_ShakeData_ctor {
@@ -33,31 +34,6 @@ class NiNode : public NiAVObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* pObject = 0) : m_pObject(pObject) {}
-
-    NiPointer& operator=(T* pObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != pObject)
-        {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(const NiPointer& ptr) { return *this = ptr.m_pObject; }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 namespace BSModelDB
 {
@@ -167,19 +143,6 @@ class NiNode : public NiRefObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 namespace BSModelDB
 {

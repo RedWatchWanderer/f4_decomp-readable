@@ -215,11 +215,6 @@ namespace ns_hkDisplayCone_getPosition {
 // hkDisplayCone::getPosition
 // Returns the start position of the display cone as a four-float vector.
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;   // 0x00
-};
 
 class hkDisplayCone
 {
@@ -247,11 +242,6 @@ namespace ns_hkDisplayCone_getAxis {
 // geometry the cone is built on is not modelled here, so the vector is read at
 // the offset the layout gives it.
 
-class hkVector4f
-{
-public:
-	__m128 m_quad;   // +0
-};
 
 class hkDisplayCone
 {

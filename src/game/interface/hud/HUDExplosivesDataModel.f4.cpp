@@ -11,6 +11,23 @@
 #include "TESForm.h"
 #include <new>
 #include <stdint.h>
+#include "shared/ArrayEqualFunctor.h"
+#include "BSTEventSink.h"
+#include "shared/BSTValueRequestEvent.h"
+#include "NiAVObject.h"
+#include "NiPoint3.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "shared/HandleManager.h"
+#include "shared/BSPointerHandleManagerInterface.h"
+#include "BSReadWriteLock.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "NiPointer.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTOptional.h"
+#include "shared/BSTValueEvent.h"
+#include "BSTEventSource.h"
 
 // @f4 0x140a30ae0
 namespace ns_HUDExplosivesDataModel_dtor {
@@ -94,19 +111,12 @@ public:
 typedef BSTArray<HUDExplosiveIndicatorData> IndicatorArray;
 extern void BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_ctor_HUDExplosivesDataModel(void* value, const IndicatorArray& data);
 
-template <class T, class U>
-struct ArrayEqualFunctor {};
 
 template <class T, class Predicate, class Allocator, class OtherAllocator>
 bool CompareArrays(const BSTArray<T, Allocator>& lhs, const BSTArray<T, OtherAllocator>& rhs,
                    const Predicate& equal);
 
 struct HUDModeEvent;
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 class HUDModeType;
 struct HUDModes {
@@ -116,8 +126,6 @@ struct HUDModes {
 };
 
 class ExplosiveIndicatorResultEvent;
-template <class Event>
-class BSTValueRequestEvent;
 
 // src: PC_PDB_2019 0x140a34570
 template <class T>
@@ -196,12 +204,7 @@ class TESObjectCELL;
 class TESBoundObject;
 class ExtraDataList;
 class BGSInventoryList;
-class NiAVObject;
 class NiNode;
-class NiPoint3;
-class IAnimationGraphManagerHolder;
-class IKeywordFormBase;
-class ActorValueOwner;
 
 // src: reasoned from the reference interfaces and the aligned world position.
 struct PlayerReference {
@@ -238,9 +241,6 @@ struct PlayerReference {
 
 extern PlayerReference* pPlayer_2;
 
-class HandleManager;
-template <class Object, class Manager>
-class BSPointerHandleManagerInterface;
 template <class Interface>
 class BSPointerHandleSmartPointer {
 public:
@@ -265,20 +265,7 @@ public:
 
 extern Projectile::Manager* BSTSingletonSDMBase_pinstanceS_Projectile;
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    unsigned int writerThread;
-    unsigned int lockCount;
-};
-
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
 struct LoadedReferenceEntry;
 struct LoadedReferenceTable {
@@ -484,36 +471,7 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-private:
-    T* m_pObject;
-};
 
-class HandleManager;
 // Struct name is a guess: one slot of the handle table.
 struct HandleEntry
 {
@@ -583,7 +541,6 @@ template <class K, class V> struct BSTScatterTableDefaultKVStorage
 template <class K, class V, template <class, class> class S>
 struct BSTScatterTableEntry : S<K,V> { BSTScatterTableEntry* pNext; };
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
-template <class E> struct BSTScatterTableHeapAllocator {};
 template <class K, class V, template <class, class> class S, class Hash, class Alloc, unsigned N>
 struct BSTScatterTableTraits
 {
@@ -666,14 +623,7 @@ namespace BSTGlobalEvent {
     template <class T> class EventSource;
 }
 class ExplosiveIndicatorResultEvent;
-template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -744,12 +694,6 @@ namespace BSTGlobalEvent {
 }
 class ExplosiveIndicatorResultEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -813,63 +757,10 @@ namespace ns_BSTValueEventSource_ExplosiveIndicatorResultEvent_dtor {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
-// Holds a spin lock for its lifetime.  src: modding community (CommonLibF4)
-struct BSAutoLock {
-    explicit BSAutoLock(BSSpinLock& spinLock) : lock(&spinLock) { BSSpinLock_Lock(lock, 0); }
-    ~BSAutoLock()
-    {
-        if (lock) {
-            lock->Unlock();
-        }
-    }
 
-    BSSpinLock* lock;
-};
-
-// A value that may be absent.  src: modding community (Buffout 4 PDB)
-template <class T>
-struct BSTOptional {
-    BSTOptional() : hasValue(false) {}
-    ~BSTOptional() { Reset(); }
-
-    bool operator==(const T& other) const { return HasValue() && GetValue() == other; }
-    bool HasValue() const { return hasValue; }
-
-    BSTOptional& operator=(T& other)
-    {
-        if (HasValue()) {
-            GetValue() = other;
-        } else {
-            new (storage) T(other);
-            hasValue = true;
-        }
-        return *this;
-    }
-
-    // Destroys the value, if any.  src: modding community (CommonLibF4)
-    void Reset()
-    {
-        if (hasValue) {
-            GetValue().~T();
-            hasValue = false;
-        }
-    }
-
-    T& GetValue() { return *reinterpret_cast<T*>(storage); }
-    const T& GetValue() const { return *reinterpret_cast<const T*>(storage); }
-
-    // The value's storage (a T only while hasValue is set).  src: reasoned
-    union {
-        uint8_t storage[sizeof(T)];
-        void* alignment;
-    };
-    bool hasValue;
-};
 
 // src: modding community (Buffout 4 PDB)
 class ExplosiveIndicatorResultEvent;
-template <class Event>
-class BSTValueRequestEvent;
 
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
@@ -916,16 +807,6 @@ struct BSTValueEventValue<ExplosiveIndicatorResultEvent> {
     typedef HUDExplosiveIndicatorDataArray Type;
 };
 
-// The event a value source sends: the value, or none.  src: modding community (Buffout 4 PDB)
-template <class Event>
-struct BSTValueEvent {
-    typedef typename BSTValueEventValue<Event>::Type ValueType;
-
-    BSTValueEvent() {}
-    explicit BSTValueEvent(ValueType& value) { optionalValue = value; }
-
-    BSTOptional<ValueType> optionalValue;
-};
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -961,12 +842,6 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
 };
 
-// Asks a value source for its value: the sink to send it to.  src: modding community (Buffout 4 PDB)
-template <class Event>
-class BSTValueRequestEvent {
-public:
-    BSTEventSink<BSTValueEvent<Event> >* requester;
-};
 
 // Keeps the latest value of an event and sends it to whoever asks.  src: RTTI
 template <class Event>
@@ -1064,8 +939,6 @@ struct BSTOptional {
 
 // src: modding community (Buffout 4 PDB)
 class ExplosiveIndicatorResultEvent;
-template <class Event>
-struct BSTValueRequestEvent;
 
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
@@ -1112,16 +985,6 @@ struct BSTValueEventValue<ExplosiveIndicatorResultEvent> {
     typedef HUDExplosiveIndicatorDataArray Type;
 };
 
-// The event a value source sends: the value, or none.  src: modding community (Buffout 4 PDB)
-template <class Event>
-struct BSTValueEvent {
-    typedef typename BSTValueEventValue<Event>::Type ValueType;
-
-    BSTValueEvent() {}
-    explicit BSTValueEvent(ValueType& value) { optionalValue = value; }
-
-    BSTOptional<ValueType> optionalValue;
-};
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -1129,22 +992,8 @@ enum BSEventNotifyControl {
     kStop = 1
 };
 
-template <class Event>
-class BSTEventSource;
 
-// Receives events of one type.  src: RTTI
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
-// Asks a value source for its value: the sink to send it to.  src: modding community (Buffout 4 PDB)
-template <class Event>
-struct BSTValueRequestEvent {
-    BSTEventSink<BSTValueEvent<Event> >* requester;
-};
 
 // Keeps the latest value of an event and sends it to whoever asks.  src: RTTI
 template <class Event>
@@ -1264,14 +1113,7 @@ public:
 
 enum BSEventNotifyControl { kContinue = 0, kStop = 1 };
 
-template <class T> class BSTEventSource;
 
-template <class T>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 // The sink a value is handed to.
 template <class T>
@@ -1348,13 +1190,6 @@ public:
     bool CopyTo(BSTArray<T2, Allocator2>& arDest) const;
 };
 
-template <class T1, class T2>
-struct ArrayEqualFunctor
-{
-    ArrayEqualFunctor() {}
-
-    bool operator()(const T1& arLeft, const T2& arRight) const { return arLeft == arRight; }
-};
 
 // The header template's body (out of line in the game, 0x140a318f0). Its body being visible in the unit is what gives
 // SetValueIfDifferent the game's register choice (this in rdi, the result in bl).

@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include <math.h>
 #include "NiPoint3.h"
+#include "NiTransform.h"
+#include "shared/NiBoundingVolume.h"
 
 // @f4 0x141bee5c0
 namespace ns_NiHalfSpaceBV_SetPlane {
@@ -85,7 +87,6 @@ namespace ns_NiHalfSpaceBV_HalfSpaceSphereTestIntersect {
 // src: PC_PDB_2019 0x141bee870 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
 class NiStream;
-class NiTransform;
 
 // src: PDB 1.10.155 (members, constructors, Dot, the difference, operator-=)
 class NiPoint3
@@ -136,21 +137,6 @@ public:
     float m_fRadius;
 };
 
-// src: PDB 1.10.155 (virtual slots 0 to 9 and their names)
-class NiBoundingVolume
-{
-public:
-    virtual void LoadBinary(NiStream&);
-    virtual void SaveBinary(NiStream&);
-    virtual ~NiBoundingVolume();
-    virtual int Type() const;
-    virtual unsigned WhichObjectIntersect() const;
-    virtual void UpdateWorldData(const NiBoundingVolume&, const NiTransform&) = 0;
-    virtual NiBoundingVolume* Create() const = 0;
-    virtual NiBoundingVolume* Clone() const = 0;
-    virtual void Copy(const NiBoundingVolume&) = 0;
-    virtual bool operator==(const NiBoundingVolume&) const = 0;
-};
 
 // src: PDB 1.10.155 (base, member, GetSphere, GetCenter)
 class NiSphereBV : public NiBoundingVolume
@@ -208,7 +194,6 @@ namespace ns_NiHalfSpaceBV_HalfSpaceBoxTestIntersect {
 // src: PC_PDB_2019 0x141bee970 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
 class NiStream;
-class NiTransform;
 
 // src: PDB 1.10.155 (members, constructors, Dot, the difference, operator-=)
 class NiPoint3
@@ -259,21 +244,6 @@ public:
     float m_fRadius;
 };
 
-// src: PDB 1.10.155 (virtual slots 0 to 9 and their names)
-class NiBoundingVolume
-{
-public:
-    virtual void LoadBinary(NiStream&);
-    virtual void SaveBinary(NiStream&);
-    virtual ~NiBoundingVolume();
-    virtual int Type() const;
-    virtual unsigned WhichObjectIntersect() const;
-    virtual void UpdateWorldData(const NiBoundingVolume&, const NiTransform&) = 0;
-    virtual NiBoundingVolume* Create() const = 0;
-    virtual NiBoundingVolume* Clone() const = 0;
-    virtual void Copy(const NiBoundingVolume&) = 0;
-    virtual bool operator==(const NiBoundingVolume&) const = 0;
-};
 
 // src: PDB 1.10.155 (members)
 class NiBox
@@ -354,7 +324,6 @@ namespace ns_NiHalfSpaceBV_HalfSpaceCapsuleTestIntersect {
 // src: PC_PDB_2019 0x141beeb00 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
 class NiStream;
-class NiTransform;
 
 // src: PDB 1.10.155 (members, constructors, Dot, the difference, operator-=)
 class NiPoint3
@@ -411,21 +380,6 @@ class NiCapsule
 public:
     NiSegment m_kSegment;
     float m_fRadius;
-};
-// src: PDB 1.10.155 (virtual slots 0 to 9 and their names)
-class NiBoundingVolume
-{
-public:
-    virtual void LoadBinary(NiStream&);
-    virtual void SaveBinary(NiStream&);
-    virtual ~NiBoundingVolume();
-    virtual int Type() const;
-    virtual unsigned WhichObjectIntersect() const;
-    virtual void UpdateWorldData(const NiBoundingVolume&, const NiTransform&) = 0;
-    virtual NiBoundingVolume* Create() const = 0;
-    virtual NiBoundingVolume* Clone() const = 0;
-    virtual void Copy(const NiBoundingVolume&) = 0;
-    virtual bool operator==(const NiBoundingVolume&) const = 0;
 };
 
 // src: PDB 1.10.155 (base, members, GetCapsule)

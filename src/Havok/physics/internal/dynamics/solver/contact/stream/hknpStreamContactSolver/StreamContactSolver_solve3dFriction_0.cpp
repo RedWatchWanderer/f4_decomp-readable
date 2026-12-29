@@ -8,6 +8,7 @@
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #endif
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
 
 extern const int StreamContactSolver_sizeoOfJacFriction_frictionDataSize[];
 
@@ -23,14 +24,7 @@ struct hknpSolverStep
 
 // src: PC_PDB_2019
 struct hknpBodyIdBaseDiscriminant {};
-struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
-{
-	hknpBodyId() {}
-	explicit hknpBodyId(int value) : hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>(value) {}
-	hknpBodyId(const hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>& handle) : hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>(handle) {}
-};
 
-struct hknpManifoldCollisionCache;
 
 // src: PC_PDB_2019
 struct hknpStreamContactJacobian

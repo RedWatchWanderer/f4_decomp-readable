@@ -8,6 +8,8 @@
 #include <new>
 #include <stdint.h>
 #include "Setting.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
 
 // @f4 0x140e25d20
 namespace ns_ActorValueStorage_RemoveBaseActorValue {
@@ -293,23 +295,6 @@ struct BSTTuple {
     Second second;
 };
 
-// src: PC_PDB_2019, array iterator type
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* entry = nullptr) : entry(entry) {}
-
-    bool operator!=(const BSTArrayIterator& other) const { return entry != other.entry; }
-    T& operator*() const { return *entry; }
-    BSTArrayIterator& operator++() {
-        ++entry;
-        return *this;
-    }
-
-private:
-    // src: reasoned name for the current array element
-    T* entry;
-};
 
 // src: PC_PDB_2019, actor value array type
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -355,17 +340,6 @@ public:
 };
 
 
-// src: PC_PDB_2019, read-lock policy
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) {
-        lock.LockForRead();
-    }
-
-    static void Unlock(T& lock) {
-        lock.UnlockRead();
-    }
-};
 
 // src: PC_PDB_2019, save buffer type and method names
 class BGSSaveGameBuffer {

@@ -20,6 +20,8 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <DirectXMath.h>
+#include "shared/SubgraphIdentifier.h"
+#include "SEX.h"
 extern float real_41c80000;
 extern BSFixedString FixedStrings_strSyncFootLeftEvent;
 extern BSFixedString FixedStrings_strSyncFootRightEvent;
@@ -63,10 +65,6 @@ template <class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator
     inline ~BSScrapArray() { Clear(true); }
 };
 class TESIdleForm;
-struct SubgraphIdentifier
-{
-    uint64_t ulIdentifier;
-};
 namespace InteractionUtils
 {
 struct InteractionData
@@ -156,7 +154,6 @@ class ReferenceBounds : public TESObjectREFR
     virtual float GetActorHeightOrRefBound() const;
 };
 class TESRace;
-enum class SEX : uint32_t;
 class BSFurnitureMarker
 {
   public:

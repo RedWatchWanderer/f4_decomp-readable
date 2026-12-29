@@ -9,6 +9,8 @@
 #include <float.h>
 #include <math.h>
 #include "shared/IPathBuilderTracker.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/BSPathingActorAttributes.h"
 
 // @f4 0x142522500
 namespace ns_BSPathBuilder_BuildDetailedPath {
@@ -218,13 +220,6 @@ public:
   void Message(const char *, ...);
 };
 class NullPathBuilderTracker : public IPathBuilderTracker {};
-template <class T> class BSTSingletonImplicit {
-public:
-  static T &QInstance();
-};
-struct BSPathingActorAttributes {
-  float fRadius;
-};
 class BSPathingGoal {
 public:
   NiPoint3 TargetPoint;

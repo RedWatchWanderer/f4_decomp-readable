@@ -26,6 +26,23 @@
 #include "shared/SharedObject.h"
 #include "shared/TESCameraState.h"
 #include "shared/Vector3.h"
+#include "hknpCollisionTypes.h"
+#include "NiAVObject.h"
+#include "BSFixedString.h"
+#include "NiPoint2.h"
+#include "BSTEventSink.h"
+#include "Actor.h"
+#include "shared/Part.h"
+#include "shared/ProcessLists.h"
+#include "shared/NiQuaternion.h"
+#include "NiPointer.h"
+#include "BSTArray_inst.h"
+#include "TESObjectREFR.h"
+#include "NiMatrix3.h"
+#include "shared/HandleManager.h"
+#include "shared/hknpThreadSafetyCheck.h"
+#include "shared/BSInputEventUser.h"
+#include "shared/Form.h"
 
 // @f4 0x1412489b0
 namespace ns_PlayerCamera_lambda_3917b636_operator_call {
@@ -218,9 +235,6 @@ public:
     virtual void SetEnabled(bool abEnabled);
 };
 
-struct hknpBodyId {
-    unsigned int m_value;
-};
 struct hknpActivationBehavior { enum Enum { ACTIVE = 1 }; };
 
 class hknpBSWorld {
@@ -913,7 +927,6 @@ void* Owner::PlayerCamera_StopTempForced3rdPerson()
 // @f4 0x14124a480
 namespace ns_PlayerCamera_Set3rdPerson {
 class Actor;
-class NiAVObject;
 
 class ThirdPersonState : public TESCameraState {
 public:
@@ -1048,7 +1061,6 @@ void PlayerCamera::Set3rdPerson()
 // @f4 0x14124a520
 namespace ns_PlayerCamera_Force3rdPerson {
 class Actor;
-class NiAVObject;
 
 class ThirdPersonState : public TESCameraState {
 public:
@@ -1148,7 +1160,6 @@ public:
     bool bSavedFadeOutCloseActors;   // 0x1ac
 };
 
-class BSFixedString;
 namespace InterfaceStrings { const BSFixedString& QPipboyMenu(); }
 
 class UI {
@@ -1309,11 +1320,6 @@ extern "C" void PlayerCamera_Get3rdPersonRootOffset(Obj* self, float* out)
 namespace ns_PlayerCamera_ModFreeRotation {
 // src: PC_PDB_2019 0x14124a730
 
-struct NiPoint2
-{
-	float x;
-	float y;
-};
 
 class TESCameraState
 {
@@ -1403,12 +1409,6 @@ struct BSInputEventReceiver
 	void* unk08;
 };
 
-template<class TEvent>
-struct BSTEventSink
-{
-	virtual ~BSTEventSink();
-	virtual void Notify(const TEvent* apEvent, void* apSource);
-};
 
 struct IdleInputEvent {};
 struct UserEventEnabledEvent {};
@@ -1500,8 +1500,6 @@ bool PlayerCamera_IsCameraDrivingLooking(Object* object)
 
 // @f4 0x14124a800
 namespace ns_PlayerCamera_GetCameraNode {
-class Actor;
-class NiAVObject;
 
 class ThirdPersonState : public TESCameraState {
 public:
@@ -1606,11 +1604,6 @@ public:
     bool QAllowChangePOV() const;
 };
 
-class Actor {
-public:
-    bool IsOnMount() const;
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetMountHandle() const;
-};
 
 class PlayerCharacter : public Actor {
 public:
@@ -1632,11 +1625,6 @@ NiAVObject* PlayerCamera::GetCameraNode() const
 
 // @f4 0x14124a830
 namespace ns_PlayerCamera_GetMountStateFreeRotation {
-// PlayerCamera_GetMountStateFreeRotation: returns the address of the part at +0xC0 of the object held at +0x130.
-// src: reasoned (name unknown)
-struct Part {
-    uint64_t unk00;  // 00
-};
 
 struct Inner {
     uint64_t unk00;  // 00
@@ -1919,7 +1907,6 @@ void PlayerCamera::StartPipboyMode(bool abForcePipboyModeC)
 // @f4 0x14124a980
 namespace ns_PlayerCamera_StopPipboyMode {
 class Actor;
-class NiAVObject;
 
 class ThirdPersonState : public TESCameraState {
 public:
@@ -2365,11 +2352,8 @@ void PlayerCamera::StartDialogueMode(bool abIsResume)
 
 // @f4 0x14124ad90
 namespace ns_PlayerCamera_StopDialogueMode {
-class TESCameraState;
 class BSSceneGraph;
 class NiCamera;
-class ProcessLists;
-class hknpShape;
 class hknpBSWorld;
 
 class DialogueCameraState {
@@ -2775,12 +2759,6 @@ bool PlayerCamera::IsInFurnitureMode() const
 
 // @f4 0x14124b5e0
 namespace ns_PlayerCamera_StartTweenMenuMode {
-struct NiQuaternion {
-    float w;   // 0x0
-    float x;   // 0x4
-    float y;   // 0x8
-    float z;   // 0xc
-};
 
 class TESCameraState {
 public:
@@ -2912,10 +2890,6 @@ private:
     T* object;
 };
 
-template <class T>
-class NiPointer {
-    T* object;
-};
 
 class TESCameraState {
 public:
@@ -2999,7 +2973,6 @@ private:
     T* object;
 };
 
-template <class T> class NiPointer { T* object; };
 class TESCamera {
 public:
     virtual ~TESCamera();
@@ -3024,10 +2997,6 @@ private:
 struct IdleInputEvent;
 class UserEventEnabledEvent;
 class OtherEventEnabledEvent;
-template <class T> class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 struct BSTSingletonSDMOpStaticBuffer {};
 template <class T, class Operation> struct BSTSingletonSDM { Operation operation; };
@@ -3040,7 +3009,6 @@ template <unsigned int Bytes> class BSTSmallArrayHeapAllocator {
     };
 };
 
-template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
 
 class PlayerCamera : public TESCamera, public BSInputEventReceiver, public BSTEventSink<IdleInputEvent>,
     public BSTEventSink<UserEventEnabledEvent>, public BSTEventSink<OtherEventEnabledEvent>,
@@ -3293,8 +3261,6 @@ void PlayerCamera::StopBleedoutMode(bool abWasKnockDown)
 namespace ns_PlayerCamera_GetDialogueCameraPrimary {
 // PlayerCamera::GetDialogueCameraPrimary  // src: PDB 1.10.155
 
-struct TESObjectREFR;
-struct TESCameraState;
 
 struct NiPointerTESObjectREFR {
     TESObjectREFR* m_pObject;
@@ -3497,13 +3463,6 @@ void ForwardToTarget(ForwardingHolder* self, void* arg2, void* arg3, void* arg4)
 namespace ns_PlayerCamera_ApplyCameraShake {
 // src: PC_PDB_2019 0x14124c100
 
-class NiMatrix3
-{
-public:
-    float m_afEntry[3][3];
-
-    bool ToEulerAnglesXYZ(float& afX, float& afY, float& afZ) const;
-};
 
 class NiQuaternion
 {
@@ -3662,7 +3621,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   typedef BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> H;
@@ -3801,11 +3759,6 @@ void PlayerCamera::CollideAndFadeOutActor(NiPoint3 &arCollisionPoint,
 
 // @f4 0x14124ca20
 namespace ns_PlayerCamera_GetBody {
-class hknpThreadSafetyCheck {
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 struct Body {
     uint8_t data[0x90];
@@ -3931,12 +3884,6 @@ template <unsigned A, unsigned B> class BSUntypedPointerHandle {
 public:
   unsigned value;
 };
-template <class T, class Base> class BSPointerHandle : public Base {
-public:
-  BSPointerHandle(unsigned v = BSUntypedPointerHandle_21_5_hNull) { this->value = v; }
-  BSPointerHandle(const BSPointerHandle &h) { this->value = h.value; }
-  bool valid() const { return this->value != BSUntypedPointerHandle_21_5_hNull; }
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> Handle;
 
 class BSHandleRefObject {
@@ -3993,7 +3940,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   typedef BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> H;
@@ -4181,7 +4127,6 @@ public:
 class PlayerCharacter : public Actor {};
 extern "C" PlayerCharacter* pPlayer_2;
 
-class TESCameraState;
 class PlayerCamera
 {
 public:
@@ -4280,7 +4225,6 @@ struct HandleEntry
 
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -4874,7 +4818,6 @@ Counted* Owner::PlayerCamera_PushStateQuick(uint32_t index)
 
 // @f4 0x14124e930
 namespace ns_PlayerCamera_PopState {
-class Actor;
 class NiNode;
 class TESCameraState;
 struct IdleInputEvent;
@@ -4907,15 +4850,6 @@ private:
     uint32_t inputTime;
 };
 
-// src: modding community
-class BSInputEventUser
-{
-public:
-    virtual ~BSInputEventUser();
-
-private:
-    bool inputEventHandlingEnabled;
-};
 
 // src: RTTI; reference count is inferred from intrusive release
 struct BSIntrusiveRefCounted
@@ -5005,13 +4939,6 @@ private:
     }
 };
 
-// src: PC_PDB_2019 base types
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 struct BSTSingletonSDMOpStaticBuffer {};
 
@@ -5025,11 +4952,6 @@ struct BSUntypedPointerHandle
     uint32_t value;
 };
 
-template <class T, class Handle>
-class BSPointerHandle
-{
-    Handle handle;
-};
 
 // src: PC_PDB_2019 layout through CameraStatesA
 class PlayerCamera : public TESCamera,
@@ -5281,14 +5203,6 @@ int PlayerCamera_lambda_a3da07a4_operator_call(void* apArg1)
 
 // @f4 0x14124edf0
 namespace ns_PlayerCamera_lambda_c6aa403a_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 

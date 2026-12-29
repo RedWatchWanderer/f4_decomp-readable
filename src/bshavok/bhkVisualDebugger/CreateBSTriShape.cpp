@@ -4,6 +4,8 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "NiPoint2.h"
+#include "hknpCollisionTypes.h"
+#include "shared/NiColor.h"
 
 struct hkGeometry : hkReferencedObject {
     struct Triangle { int m_a, m_b, m_c, m_material; };
@@ -16,9 +18,7 @@ public:
     void Deallocate(void* apMem);
 };
 class BSTriShape;
-class hknpBody;
 enum GeometryType { kStaticGeometry, kDynamicGeometry };
-struct NiColor { float r, g, b; };
 struct NiColorA {
     float r, g, b, a;
     NiColorA& operator=(const NiColor& color) {

@@ -7,6 +7,8 @@
 #include "BSPathingLocation.h"
 #include <intrin.h>
 #include "shared/IPathBuilder.h"
+#include "shared/ArrayQuickSortFunctor.h"
+#include "shared/BSPathingSolution.h"
 
 // @f4 0x1411e3880
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -98,7 +100,6 @@ public:
 
 // src: PC_PDB_2019 ArrayQuickSortRecursive and SortedFind instantiations.
 typedef BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> NavmeshPointer;
-template<class T> struct ArrayQuickSortFunctor {};
 
 template<class T, class Compare, class Allocator>
 void ArrayQuickSortRecursive(BSTArray<T, Allocator>& array, const Compare& compare,
@@ -185,7 +186,6 @@ public:
     CombatPathingRequest* pPtr;
 };
 
-class BSPathingSolution;
 
 template<> class BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>
 {

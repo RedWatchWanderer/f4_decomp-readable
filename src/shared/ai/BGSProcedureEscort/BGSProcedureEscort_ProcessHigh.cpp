@@ -13,6 +13,7 @@
 #include "BSTSmartPointer_BSPathingCell_BSTSmartPointerIntrusiveRefCount.h"
 #include <intrin.h>
 #include <float.h>
+#include "shared/HandleManager.h"
 
 // One high-process update of the escort procedure: keeps the escorted actors following, waits for them when they fall
 // behind, completes the package at the goal, otherwise builds a path request to the goal, then sets the move mode.
@@ -585,7 +586,6 @@ public:
 };
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 template<class T, class TManager>
 class BSPointerHandleManagerInterface
 {

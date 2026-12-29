@@ -134,7 +134,6 @@ namespace ns_Indenter_push {
 class hkMemoryAllocator { public: virtual void Slot0(); };
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator singleton
 
-struct hkResult { hkResult(int e = 0) : m_enum(e) {} int m_enum; };
 
 struct hkArrayUtil
 {
@@ -346,8 +345,6 @@ hkResult HandleMap::hkMapBase_hkDataObject_Handle_int_HandleOps_remove_hkXmlTagf
 
 // @f4 0x1417f3540
 namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_reserve {
-class hkMemoryAllocator;
-struct hkResult { hkResult() {} int m_enum; };
 namespace { struct HandleOps {}; }
 template <class K, class V, class Ops>
 class hkMapBase {

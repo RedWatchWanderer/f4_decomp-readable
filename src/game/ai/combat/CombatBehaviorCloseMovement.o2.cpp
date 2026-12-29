@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x141100d80
 namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyRetreat_CombatPathingSearchPolicyTunnel {
@@ -202,15 +203,6 @@ namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyRetreat_Co
 // out-of-line heuristic and AddNode, so the copy's stores follow the member order and the key reloads
 // the triangle index from the copy after the virtual QNavmeshID call.
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;  // +0x00
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-};
 
 template <class T>
 class BSTSmartPointer

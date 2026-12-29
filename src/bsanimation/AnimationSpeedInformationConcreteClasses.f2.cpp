@@ -9,14 +9,10 @@
 #include <new>
 #include "BSTArray_inst.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1416ef000
 namespace ns_IndividualClipAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionImpl {
-class BSFixedString {
-public:
-  unsigned int QLength() const throw();
-  const char *data;
-};
 
 namespace AnimationSpeedInformationTypes {
 enum GraphSpeedInputResponse { kNone = 0, kExact = 1, kAdjusted = 2 };
@@ -105,14 +101,6 @@ struct RequestedSpeed
     RequestedSpeed(float speed);
 };
 }
-class BSScrapArrayAllocator
-{
-public:
-    void* data;
-    unsigned int capacity;
-    void* scrapHeap;
-};
-template <class T, class A> class BSTArray : public A, public BSTArrayBase {};
 template <class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
 template <class T, class A> unsigned int AddUnique(BSTArray<T, A>& array, const T& value);
 extern const float real_40490fdb;

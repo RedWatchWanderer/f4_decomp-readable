@@ -14,6 +14,11 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
+#include "TESObjectREFR.h"
+#include "BSPointerHandle.h"
+#include "shared/IAIWorldLocation.h"
+#include "shared/HandleManager.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140726450
 namespace ns_PackageLocation_lambda_3917b636_operator_call {
@@ -83,8 +88,6 @@ Object* PackageLocation_ctor(Object* apThis)
 
 // @f4 0x140726520
 namespace ns_PackageLocation_ctor_PACK_LOC_FILE {
-class TESForm;
-class TESObjectREFR;
 class TESObjectCELL;
 
 // src: reasoned name (the invalid handle value a default handle copies)
@@ -98,19 +101,6 @@ public:
     uint32_t m_handle;
 };
 
-// src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    BSPointerHandle() { m_handle.m_handle = BSUntypedPointerHandle_21_5_hNull; }
-    BSPointerHandle(const BSPointerHandle& other) : m_handle(other.m_handle) {}
-
-    bool operator==(const BSPointerHandle& other) const { return m_handle.m_handle == other.m_handle.m_handle; }
-    bool operator!=(const BSPointerHandle& other) const { return m_handle.m_handle != other.m_handle.m_handle; }
-
-    Handle m_handle;
-};
 
 // src: PC_PDB_2019 (PACKAGE_OBJECT_TYPE)
 enum PACKAGE_OBJECT_TYPE
@@ -230,8 +220,6 @@ int PackageLocation_GetLocType(UnkObject* self) {
 
 // @f4 0x140726620
 namespace ns_PackageLocation_SetLocType {
-class TESForm;
-class TESObjectREFR;
 class TESObjectCELL;
 
 // src: reasoned name (the invalid handle value a default handle copies)
@@ -245,19 +233,6 @@ public:
     uint32_t m_handle;
 };
 
-// src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    BSPointerHandle() { m_handle.m_handle = BSUntypedPointerHandle_21_5_hNull; }
-    BSPointerHandle(const BSPointerHandle& other) : m_handle(other.m_handle) {}
-
-    bool operator==(const BSPointerHandle& other) const { return m_handle.m_handle == other.m_handle.m_handle; }
-    bool operator!=(const BSPointerHandle& other) const { return m_handle.m_handle != other.m_handle.m_handle; }
-
-    Handle m_handle;
-};
 
 // src: PC_PDB_2019 (PACKAGE_OBJECT_TYPE)
 enum PACKAGE_OBJECT_TYPE
@@ -705,10 +680,7 @@ void PackageLocation_SetLocLinkedRefKeyword_Value::PackageLocation_SetLocLinkedR
 // @f4 0x140726960
 namespace ns_PackageLocation_Copy {
 class AIWorldLocationContext;
-class IAIWorldLocation;
-class TESObjectREFR;
 class TESObjectCELL;
-class TESForm;
 class BGSKeyword;
 class PackageLocation;
 
@@ -745,15 +717,6 @@ enum PACK_INTERRUPT_LOCATION
 	PIL_NONE = -1
 };
 
-// src: PDB 1.10.155
-class IAIWorldLocationHandle
-{
-public:
-	virtual ~IAIWorldLocationHandle();
-	virtual const IAIWorldLocation* AllocateLocation(AIWorldLocationContext& aContext) const = 0;
-	virtual const PackageLocation* GetAsPackageLocation() const;
-	virtual bool IsRefAtLocation(AIWorldLocationContext& aContext, TESObjectREFR* apRef) const = 0;
-};
 
 // src: PDB 1.10.155
 class PackageLocation : public IAIWorldLocationHandle
@@ -934,8 +897,6 @@ void PackageLocation::Copy(const PackageLocation* apCopy, bool abNoneOK)
 
 // @f4 0x140726b70
 namespace ns_PackageLocation_Compare {
-class TESForm;
-class TESObjectREFR;
 class TESObjectCELL;
 
 // src: reasoned name (the invalid handle value a default handle copies)
@@ -1146,9 +1107,6 @@ class TESObjectCELL : public TESForm // src: RTTI
 {
 };
 
-class TESObjectREFR : public TESForm // src: RTTI
-{
-};
 
 struct ObjectRefHandle // src: reasoned name from reference-to-handle conversion
 {
@@ -1312,7 +1270,6 @@ bool PackageLocation::IsLocationGeneric()
 
 // @f4 0x140726f30
 namespace ns_PackageLocation_GetIsValidLocation {
-class TESForm;
 class TESObjectREFR;
 class TESObjectCELL;
 
@@ -1352,7 +1309,6 @@ public:
 };
 
 // src: symbol map (HandleManager)
-class HandleManager;
 
 // src: symbol map (BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>)
 template <class T, class Manager>
@@ -1380,15 +1336,6 @@ public:
 };
 
 
-class TESForm : public BaseFormComponent
-{
-public:
-    void* SourceFiles;          // 08
-    uint32_t iFormFlags;        // 10
-    uint32_t iFormID;           // 14
-    uint16_t sInGameFormFlags;  // 18
-    uint8_t cFormType;          // 1a
-};
 
 class TESObjectREFR : public TESForm
 {
@@ -1573,7 +1520,6 @@ TESObjectCELL* PackageLocation::GetAsInteriorCell(Actor& actor) const {
 
 // @f4 0x140728190
 namespace ns_PackageLocation_GetRunningPackageLocReference {
-class HandleManager;
 class BGSKeyword;
 class BGSLocation;
 class TESObjectCELL;
@@ -1594,24 +1540,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
 class TESObjectREFR : public TESForm, public BSHandleRefObject

@@ -8,6 +8,7 @@
 #include <atomic>
 #include <DirectXMath.h>
 #include <emmintrin.h>
+#include "NiPointer.h"
 
 // @f4 0x141ca7d00
 namespace ns_QueuedFile_GetChildCount {
@@ -150,29 +151,6 @@ public:
     char pad38[0x08];
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* p = 0) throw() : m_pObject(p) {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer() throw() {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* p) throw() {
-        if (m_pObject != p) {
-            if (p) p->IncRefCount();
-            T* old = m_pObject;
-            m_pObject = p;
-            if (old) old->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const throw() { return m_pObject; }
-    T* operator->() const throw() { return m_pObject; }
-
-    T* m_pObject;
-};
 
 struct QueuedChildren {
     volatile long lFinishedCount;

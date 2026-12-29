@@ -44,13 +44,6 @@ public:
 
 void hkString_memCpy(void* dst, const void* src, int n) throw();
 
-struct hkBool
-{
-    hkBool() {}
-    hkBool(bool b) { m_bool = (char)b; }
-    hkBool& operator=(bool b) { m_bool = (char)b; return *this; }
-    char m_bool;
-};
 
 class hkbGetUpModifier : public hkbModifier
 {
@@ -151,11 +144,6 @@ void hkbGetUpModifier_cloneNode(uint64_t argument1)
 namespace ns_hkbGetUpModifier_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141eded50
 
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_finishing;
-};
 
 class hkbNode
 {

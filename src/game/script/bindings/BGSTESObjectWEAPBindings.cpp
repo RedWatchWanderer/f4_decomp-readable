@@ -15,6 +15,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/ScriptObjectRef.h"
 #include "shared/Sink.h"
+#include "BSFixedString.h"
 
 // @f4 0x1414467f0
 namespace ns_BGSTESObjectWEAPBindings_lambda_3763db3e_ctor {
@@ -235,11 +236,6 @@ bool BGSTESObjectWEAPBindings_lambda_1c55dcef_helper_func_cdecl(void* item)
 
 // @f4 0x141446ea0
 namespace ns_BSScript_Internal_CreateVarFromValue_TESAmmo {
-// A pooled string handle.
-struct BSFixedString
-{
-    const char* data;                // 0x00
-};
 
 // Returns the handle's text.
 const char* BSFixedString_QString(const BSFixedString* string);

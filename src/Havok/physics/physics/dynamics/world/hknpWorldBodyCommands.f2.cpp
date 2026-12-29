@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hknpSolverInfo.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1414b4d30
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -10,8 +11,6 @@ namespace ns_hknpWorld_setBodyCollisionLookAheadDistance {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, hknpBodyIdBaseDiscriminant> {
-};
 class hknpThreadSafetyCheck {
 public:
   void acquireWriteAccess();
@@ -19,8 +18,6 @@ public:
   void acquireReadAccess();
   void releaseReadAccess();
 };
-struct hknpMotionId
-    : hkHandle<unsigned, 0x7fffffff, struct hknpMotionIdDiscriminant> {};
 class hknpBody {
 public:
   hkTransformf m_transform;

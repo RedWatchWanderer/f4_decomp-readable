@@ -45,6 +45,16 @@
 #include "shared/SavedContext.h"
 #include "shared/Vector3.h"
 #include "BSFixedString.h"
+#include "shared/BGSObjectInstance.h"
+#include "shared/RefObject.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "ActorState.h"
+#include "shared/NiColorA.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/BGSChangeFlags.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
 
 // @f4 0x1400b7040
 namespace ns_ExtraDataObjects_lambda_3917b636_operator_call {
@@ -266,23 +276,8 @@ enum LIMB_ENUM : int;
 enum CAUSE_OF_DEATH : int;
 }
 
-class BGSObjectInstance;
-class TESForm;
 
-// src: modding community
-class BSFixedString {
-    const char* data; // src: modding community
-};
 
-// src: modding community
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-private:
-    BSExtraData* next; // src: modding community
-    unsigned short flags; // src: PC_PDB_2019 SetFlags
-};
 
 // src: PC_PDB_2019 array type and allocator
 template <class T, class Allocator>
@@ -545,12 +540,6 @@ public:
     unsigned int Add(A&& aA, B&& aB);
 };
 
-// src: PC_PDB_2019 (BSExtraData)
-class BSExtraData {
-public:
-    virtual void Unk00();
-    uint8_t m_pad008[0x10];   // to +0x18
-};
 
 // src: PC_PDB_2019 0x1400b7920 (ExtraCulledBone)
 class ExtraCulledBone : public BSExtraData {
@@ -830,11 +819,6 @@ namespace ns_ExtraLight_ctor {
 // vftable of ExtraLight.  src: RTTI
 extern const void* const ExtraLight_vftable[];
 
-// NiRefObject: vftable, then the reference count.
-struct RefObject {
-    const void* const* vftable;   // 00
-    volatile long refCount;       // 08
-};
 
 // NiPointer<T>: a counted reference.
 struct LocalNiPointer {
@@ -876,24 +860,6 @@ LocalExtraLight* LocalExtraLight::ExtraLight_ctor(const LightData& lightData)
 
 // @f4 0x1400b7c80
 namespace ns_ExtraLight_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -1158,7 +1124,6 @@ ExtraLock* ExtraLock_ctor_REFR_LOCK(ExtraLock* self, uint64_t a)
 
 // @f4 0x1400b8010
 namespace ns_ExtraLock_dtor {
-struct MemoryManager;
 struct LockData;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1232,16 +1197,6 @@ public:
 	int32_t		iValue;		// 0x14
 };
 
-class BSExtraData
-{
-public:
-	virtual ~BSExtraData();
-	virtual bool CompareImpl(const BSExtraData& arCompare) const;
-
-	BSExtraData*	pNext;		// 0x08
-	uint16_t		usFlags;	// 0x10
-	uint8_t			cEtype;		// 0x12
-};
 
 class ExtraLock : public BSExtraData
 {
@@ -1326,15 +1281,6 @@ ExtraTeleport* ExtraTeleport_ctor(ExtraTeleport* self, uint64_t a)
 
 // @f4 0x1400b8200
 namespace ns_ExtraTeleport_CompareImpl {
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-private:
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-};
 
 struct MapMarkerData;
 extern bool DoorTeleportData_Compare(const MapMarkerData* marker, const MapMarkerData* other);
@@ -1355,15 +1301,6 @@ bool ExtraMapMarker::ExtraTeleport_CompareImpl(const BSExtraData& other) const
 
 // @f4 0x1400b8220
 namespace ns_ExtraTeleportName_CompareImpl {
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-private:
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-};
 
 class BGSGodRays;
 
@@ -1408,15 +1345,6 @@ ExtraMapMarker* ExtraMapMarker_ctor(ExtraMapMarker* self, uint64_t a)
 
 // @f4 0x1400b8300
 namespace ns_ExtraMapMarker_CompareImpl {
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-private:
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-};
 
 struct MapMarkerData;
 extern bool MapMarkerData_Compare(const MapMarkerData* marker, const MapMarkerData* other);
@@ -1552,17 +1480,6 @@ namespace ns_ExtraAction_CompareImpl {
 
 // Private stand-ins until include/ has the types.
 
-// src: CommonLibF4 BSExtraData.h (slots 00-01 and members)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    virtual bool CompareImpl(const BSExtraData& compare) const;
-
-    BSExtraData* next;   // 08
-    uint16_t flags;      // 10
-    uint8_t type;        // 12
-};
 
 // src: RTTI (ExtraAction)
 class ExtraAction : public BSExtraData
@@ -1688,7 +1605,6 @@ void ReadRecordFields(void* record, void* reader)
 
 // @f4 0x1400b8520
 namespace ns_ExtraOwnership_SetOwner {
-struct TESObjectREFR;
 
 // src: PDB 1.10.155 (TESForm virtual table layout)
 struct TESForm;
@@ -1799,15 +1715,6 @@ ExtraLockList* ExtraLockList_ctor(ExtraLockList* self, uint64_t a)
 
 // @f4 0x1400b8600
 namespace ns_ExtraLockList_CompareImpl {
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-private:
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-};
 
 class BGSGodRays;
 
@@ -1852,15 +1759,6 @@ ExtraGlobal* ExtraGlobal_ctor(ExtraGlobal* self, uint64_t a)
 
 // @f4 0x1400b8650
 namespace ns_ExtraGlobal_CompareImpl {
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-private:
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-};
 
 class BGSGodRays;
 
@@ -1949,17 +1847,6 @@ namespace ns_ExtraCount_CompareImpl {
 
 // Private stand-ins until include/ has the types.
 
-// src: CommonLibF4 BSExtraData.h (slots 00-01 and members)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    virtual bool CompareImpl(const BSExtraData& compare) const;
-
-    BSExtraData* next;   // 08
-    uint16_t flags;      // 10
-    uint8_t type;        // 12
-};
 
 // src: RTTI (ExtraCount)
 class ExtraCount : public BSExtraData
@@ -2350,15 +2237,6 @@ bool ExtraPackageStartLocation::CompareImpl(const ExtraPackageStartLocation& oth
 
 // @f4 0x1400b8a60
 namespace ns_ExtraReferenceHandles_CompareImpl {
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-private:
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-};
 
 class ExtraReferenceHandles : public BSExtraData
 {
@@ -2424,15 +2302,6 @@ ExtraLocation* ExtraLocation_ctor(ExtraLocation* self, uint64_t v) {
 
 // @f4 0x1400b8ae0
 namespace ns_ExtraLocation_CompareImpl {
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-private:
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-};
 
 class BGSLocation;
 
@@ -2938,15 +2807,6 @@ ExtraEncounterZone::ExtraEncounterZone() : BSExtraData(0x70), zone(0)
 
 // @f4 0x1400b9070
 namespace ns_ExtraEncounterZone_CompareImpl {
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-private:
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-};
 
 class BGSGodRays;
 
@@ -3040,7 +2900,6 @@ unsigned int ExtraUsedMarkers_HasUsedMarker(const Record* record)
 // @f4 0x1400b9170
 namespace ns_ExtraUsedMarkers_GetMarkerUsed {
 // src: PC_PDB_2019 0x1400b9170
-class Actor;
 template<unsigned IndexBits, unsigned FlagBits>
 class BSUntypedPointerHandle {
     unsigned iBits;
@@ -3053,24 +2912,7 @@ struct MarkerUsedData {
     AITimeStamp Expiration;
 };
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 
-template<class T>
-class BSTArrayConstIterator {
-public:
-    explicit BSTArrayConstIterator(const T* current) : pCurrent(current) {}
-    bool operator!=(const BSTArrayConstIterator& rhs) const { return pCurrent != rhs.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++() { ++pCurrent; return *this; }
-private:
-    const T* pCurrent;
-};
 
 template<class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -3677,15 +3519,6 @@ ExtraRandomTeleportMarker* ExtraRandomTeleportMarker_ctor(ExtraRandomTeleportMar
 
 // @f4 0x1400b9cf0
 namespace ns_ExtraRandomTeleportMarker_CompareImpl {
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-private:
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-};
 
 class BGSGodRays;
 
@@ -3716,16 +3549,6 @@ ExtraAshPileRef::ExtraAshPileRef() : BSExtraData(0x85), m18(0) {}
 namespace ns_ExtraLocationRefType_CompareImpl {
 class BGSLocationRefType;
 
-// The block every extra data of an object is chained from.  src: PDB 2019-10-20
-class BSExtraData
-{
-public:
-    virtual bool CompareImpl(const BSExtraData& arCompare) const;
-
-    BSExtraData* pNext; // 0x08
-    uint16_t usFlags;   // 0x10
-    uint8_t cEtype;     // 0x12
-};
 
 // The engine's dynamic array over a heap block: data at 0, capacity at 8, size at 0x10.
 template <class T, class Allocator>
@@ -3789,15 +3612,6 @@ ExtraLeveledItemBase* ExtraLeveledItemBase_ctor(ExtraLeveledItemBase* self) {
 
 // @f4 0x1400b9e70
 namespace ns_ExtraLeveledItemBase_CompareImpl {
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-private:
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-};
 
 class BGSGodRays;
 
@@ -3872,7 +3686,6 @@ bool ExtraLinkedRef_LinkedRef_IsTransient(Obj* self) {
 
 // @f4 0x1400b9f20
 namespace ns_ExtraLinkedRef_GetLinkedRef {
-class TESObjectREFR;
 class TESForm
 {
 public:
@@ -3895,13 +3708,6 @@ class BGSKeyword : public TESForm {};
 extern BGSKeyword* WorkshopStackedItemParentObject_pForm;
 extern BGSKeyword* WorkshopAcousticSpaceKeyword_DO_pForm;
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;   // 08
-    uint8_t ucType;       // 10
-};
 
 template <class T, unsigned int N>
 class BSTSmallArray
@@ -3979,15 +3785,7 @@ TESObjectREFR* ExtraLinkedRef::GetLinkedRef(BGSKeyword* apKey, bool abWarn) cons
 // @f4 0x1400b9ff0
 namespace ns_ExtraLinkedRef_HasLinkedRef {
 class BGSKeyword;
-class TESObjectREFR;
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint64_t unk010;
-};
 
 template <class T, uint32_t InlineCount>
 class BSTSmallArrayHeapAllocator {
@@ -4056,9 +3854,7 @@ bool ExtraLinkedRef::HasLinkedRef(BGSKeyword* apKey) const
 
 // @f4 0x1400ba1d0
 namespace ns_ExtraLinkedRef_SaveGame {
-class TESForm;
 class BGSKeyword;
-class TESObjectREFR;
 
 extern BGSKeyword* WorkshopStackedItemParentObject_pForm;
 extern BGSKeyword* WorkshopAcousticSpaceKeyword_DO_pForm;
@@ -4078,12 +3874,6 @@ public:
     TESForm* pForm;
 };
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    uint8_t pad10[0x08];
-};
 
 template <class T, uint32_t N>
 class BSTSmallArrayHeapAllocator {
@@ -4159,7 +3949,6 @@ public:
 };
 
 class BGSKeyword : public TESForm {};
-class TESObjectREFR : public TESForm {};
 
 class BGSLoadGameBuffer {
 public:
@@ -4205,14 +3994,6 @@ public:
 template <class T, unsigned int N>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * N> > {};
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 
 class ExtraLinkedRef : public BSExtraData {
 public:
@@ -4616,7 +4397,6 @@ ExtraActivateRef::ExtraActivateRef() : BSExtraData(0x52)
 namespace ns_ExtraActivateRef_dtor {
 extern "C" { void FreeActivateList(void* a); void BSSimpleList_REF_ACTIVATE_DATA_dtor(void* a); }
 class ExtraActivateRef { public: virtual void f() {} char pad[8]; };
-class BSExtraData { public: virtual void g() {} char pad[8]; };
 void ExtraActivateRef_dtor(char* self)
 {
     ((ExtraActivateRef*)self)->ExtraActivateRef::ExtraActivateRef();
@@ -4738,14 +4518,6 @@ public:
     BSSimpleList* m_pkNext;
 };
 
-// src: RTTI
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    uint8_t unknown008[0x10];
-};
 
 // src: RTTI; members from PDB 1.10.155
 class ExtraActivateRef : public BSExtraData
@@ -4786,7 +4558,6 @@ ExtraActivateRefChildren::ExtraActivateRefChildren() : BSExtraData(0x53), m18(0)
 namespace ns_ExtraActivateRefChildren_dtor {
 extern "C" { void FreeActivateList(void* a); void BSSimpleList_REF_ACTIVATE_DATA_dtor(void* a); }
 class ExtraActivateRefChildren { public: virtual void f() {} char pad[8]; };
-class BSExtraData { public: virtual void g() {} char pad[8]; };
 void ExtraActivateRefChildren_dtor(char* self)
 {
     ((ExtraActivateRefChildren*)self)->ExtraActivateRefChildren::ExtraActivateRefChildren();
@@ -5122,7 +4893,6 @@ bool HaveDifferentArrayContents(const uint8_t* left, const uint8_t* right)
 
 // @f4 0x1400bb830
 namespace ns_ExtraWaterLightRefs_dtor {
-class TESObjectREFR;
 
 extern "C" {
 extern char MemoryManager_Instance_cbuffer[];
@@ -5255,22 +5025,8 @@ extern unsigned MemoryManager_Instance_uiinitFence;
 // Thread-local extra-data type marker, at TLS offset 0x9c0.  // src: PDB 1.10.155
 extern __declspec(thread) int etMemContextS;
 
-struct TESObjectREFR;  // src: PDB 1.10.155
 
-template <class T>
-struct BSSimpleList {
-    T m_item;
-    BSSimpleList<T>* m_pkNext;
-};
 
-// Shared header of every extra-data record: vtable, chain pointer, flags, type.
-// src: PDB 1.10.155 BSExtraData
-struct BSExtraData {
-    void* m_pVtbl;
-    BSExtraData* m_pNext;
-    uint16_t m_usFlags;
-    uint8_t m_ucType;
-};
 
 // Extra data holding the water light references a placed water object owns.
 // src: PDB 1.10.155 ExtraWaterLightRefs : BSExtraData
@@ -5348,7 +5104,6 @@ void ExtraWaterLightRefs_RemoveReference(Object* apThis, unsigned __int64 auiArg
 
 // @f4 0x1400bbb30
 namespace ns_ExtraWaterLightRefs_AddReference {
-class TESObjectREFR;
 
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
@@ -5370,14 +5125,6 @@ public:
     void* Allocate(size_t size, uint32_t alignment, bool aligned) throw();
 };
 
-class BSExtraData
-{
-public:
-    void* vfptr;
-    BSExtraData* next;
-    uint32_t pad10;
-    uint32_t pad14;
-};
 
 class ExtraWaterLightRefs : public BSExtraData
 {
@@ -5423,18 +5170,7 @@ void ExtraWaterLightRefs::AddReference(TESObjectREFR* apRef)
 
 // @f4 0x1400bbc20
 namespace ns_ExtraWaterLightRefs_CompareImpl {
-class TESObjectREFR;
 
-class BSExtraData
-{
-public:
-    virtual void Unk00();
-    virtual bool CompareImpl(const BSExtraData& arCompare) const;
-
-    BSExtraData* pNext;
-    uint16_t usFlags;
-    uint8_t cEtype;
-};
 
 // src: PC_PDB_2019 0x1400bbc20
 class ExtraWaterLightRefs : public BSExtraData
@@ -5985,15 +5721,6 @@ void ExtraLastFinishedSequence_ReplaceSequenceName(Object* apArg1)
 
 // @f4 0x1400bc5f0
 namespace ns_ExtraLastFinishedSequence_CompareImpl {
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-private:
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-};
 
 class BGSGodRays;
 
@@ -6184,15 +5911,6 @@ void ConstructBSExtraData(BSExtraData* object)
 
 // @f4 0x1400bc720
 namespace ns_ExtraEmittanceSource_CompareImpl {
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-private:
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-};
 
 class BGSGodRays;
 
@@ -6271,15 +5989,6 @@ void ExtraMultiBoundData_dtor(Object* apThis)
 
 // @f4 0x1400bc7e0
 namespace ns_ExtraMultiBoundData_CompareImpl {
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-private:
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-};
 
 struct MapMarkerData;
 extern bool MultiBoundMarkerData_Compare(const MapMarkerData* marker, const MapMarkerData* other);
@@ -6329,15 +6038,6 @@ ExtraMultiBoundRef* ExtraMultiBoundRef_ctor(ExtraMultiBoundRef* self) {
 
 // @f4 0x1400bc830
 namespace ns_ExtraMultiBoundRef_CompareImpl {
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-private:
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-};
 
 class BGSGodRays;
 
@@ -6675,16 +6375,6 @@ public:
     BSTArrayBase base;                 // 10
 };
 
-// src: PC_PDB_2019 (BSExtraData, reduced)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;         // 08
-    uint16_t usFlags;           // 10
-    uint8_t eType;              // 12
-};
 
 // src: PC_PDB_2019 (ExtraFriendHits)
 class ExtraFriendHits : public BSExtraData
@@ -7414,13 +7104,6 @@ struct FACTION_RANK
     signed char cRank;      // 08
 };
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    uint64_t pNext;   // 08
-    uint64_t unk10;   // 10
-};
 
 class ExtraFactionChanges : public BSExtraData
 {
@@ -7560,13 +7243,6 @@ public:
     }
 };
 
-// The base of every extra data entry.
-class BSExtraData {
-public:
-    void* vtable;
-    BSExtraData* next;
-    uint64_t unk10;
-};
 
 // The faction changes of a reference.  src: PC_PDB_2019 0x1400bd900
 class ExtraFactionChanges : public BSExtraData {
@@ -7646,15 +7322,6 @@ bool ExtraRadioData_CompareImpl(A* a, A* b)
 
 // @f4 0x1400bda80
 namespace ns_ExtraCombatStyle_CompareImpl {
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-private:
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-};
 
 class BGSGodRays;
 
@@ -7674,7 +7341,6 @@ bool ExtraCellGodRays::ExtraCombatStyle_CompareImpl(const BSExtraData& other) co
 
 // @f4 0x1400bdaa0
 namespace ns_ExtraPrimitive_SaveGame {
-class TESForm;
 
 struct NiPoint3
 {
@@ -7736,11 +7402,6 @@ public:
     TESForm* pForm;         // 28
 };
 
-// src: PC_PDB_2019 (NiColorA)
-struct NiColorA
-{
-    float r, g, b, a;
-};
 
 // the color saved with every primitive (real name unknown)
 extern const NiColorA BGSPrimitive_Color;
@@ -7762,16 +7423,6 @@ public:
     NiPoint3 Radii;         // 0c
 };
 
-// src: RTTI (BSExtraData)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;     // 08
-    uint8_t ucType;         // 10
-    uint8_t pad11[0x18 - 0x11];
-};
 
 // src: PC_PDB_2019 (ExtraPrimitive)
 class ExtraPrimitive : public BSExtraData
@@ -7836,15 +7487,6 @@ void ExtraPrimitive_LoadGame(ResourceHolder* holder, Reader* reader)
 
 // @f4 0x1400bdc60
 namespace ns_ExtraPrimitive_CompareImpl {
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-private:
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-};
 
 class BGSGodRays;
 
@@ -7920,17 +7562,6 @@ namespace ns_ExtraPatrolRefData_CompareImpl {
 
 bool PatrolRefData_Compare(const void* data, const void* otherData);
 
-// src: CommonLibF4 BSExtraData.h (slots 00-01 and members)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    virtual bool CompareImpl(const BSExtraData& compare) const;
-
-    BSExtraData* next;   // 08
-    uint16_t flags;      // 10
-    uint8_t type;        // 12
-};
 
 // src: RTTI (ExtraPatrolRefData); its field is named by its offset
 class ExtraPatrolRefData : public BSExtraData
@@ -8249,16 +7880,6 @@ bool ExtraOcclusionPlaneRefData_CompareImpl(ExtraOcclusionPlaneRefData* self, co
 
 // @f4 0x1400bdf00
 namespace ns_ExtraPortalRefData_CompareImpl {
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    virtual bool CompareImpl(const BSExtraData& arCompare) const;
-
-    BSExtraData* pNext;         // 0x08
-    uint16_t usFlags;           // 0x10
-    uint8_t cEtype;             // 0x12
-};
 
 struct PortalLinkedRefData
 {
@@ -8476,7 +8097,6 @@ bool ExtraGuardedRefData_IsEmpty(Obj* self) { return self->m_value == 0; }
 // @f4 0x1400be3c0
 namespace ns_ExtraGuardedRefData_NotifyGuardsAboutActivation {
 struct Form;
-struct ActorState;
 struct UpdateContext;
 
 struct FormVTable
@@ -8650,16 +8270,6 @@ public:
     const T* GetData() const { return static_cast<const T*>(data); }
 };
 
-// The base of every extra data object a reference carries.
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;      // 0x08
-    uint16_t     usFlags;    // 0x10
-    uint8_t      cEtype;     // 0x12
-};
 
 // The guards of a reference.
 class ExtraGuardedRefData : public BSExtraData
@@ -9062,7 +8672,6 @@ ExtraFollowerSwimBreadcrumbs::ExtraFollowerSwimBreadcrumbs()
 
 // @f4 0x1400beb40
 namespace ns_ExtraFollowerSwimBreadcrumbs_dtor {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -9177,14 +8786,6 @@ struct ExtraFollowerSwimBreadcrumb
     bool bSwimming;
 };
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    uint32_t pad10;
-    uint32_t pad14;
-};
 
 static __forceinline BSSimpleList<ExtraFollowerSwimBreadcrumb*>* MakeNode(BSSimpleList<ExtraFollowerSwimBreadcrumb*>* node, ExtraFollowerSwimBreadcrumb* item) throw()
 {
@@ -9263,7 +8864,6 @@ namespace ns_BGSRefAliasInstanceData_SaveGame {
 // src: PC_PDB_2019 0x1400befd0 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, parameter and static names, bases, layouts, the save helpers' layering)
 
-class TESForm;
 
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, SaveFormID, the SaveData overload
 // used here and SaveSimpleData, with their parameters); SaveData writes a value of its own size directly and hands any
@@ -9309,12 +8909,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
 };
 
-// src: PDB 1.10.155 (the virtual destructor)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-};
 
 // src: PDB 1.10.155 (base)
 class TESQuest : public TESForm
@@ -9410,10 +9004,6 @@ void ExtraAliasInstanceArray_dtor(ExtraAliasInstanceArray* apThis)
 namespace ns_ExtraAliasInstanceArray_RemoveAlias {
 extern __declspec(thread) uint32_t etMemContextS;
 
-struct BSReadWriteLock {
-    volatile int32_t writerThread;
-    volatile int32_t lockCount;
-};
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock) throw();  // lock for write
 void BSReadWriteLock_UnlockWrite(BSReadWriteLock* lock) throw();  // unlock for write
@@ -9470,13 +9060,6 @@ public:
     TESNPC* GetNPC() const;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    uint32_t writerThread;
-    uint32_t lockValue;
-};
 
 struct AutoReadLock {
     BSReadWriteLock* lock;
@@ -9557,15 +9140,6 @@ struct SpectatorOverrideMap {
 
 extern SpectatorOverrideMap BGSRefAlias_AllOverridePacksMap;
 
-class BSExtraData {
-public:
-    void* vtable;
-    BSExtraData* next;
-    uint8_t type;
-    uint8_t unk11;
-    uint16_t unk12;
-    uint32_t unk14;
-};
 
 class ExtraAliasInstanceArray : public BSExtraData {
 public:
@@ -9615,13 +9189,6 @@ public:
   TESPackage *ComputePackage(Actor *apActor, BGSListForm *apFormList) throw();
 };
 
-class BSReadWriteLock {
-public:
-  void LockForRead() throw();
-  void UnlockRead() throw();
-  unsigned int uiWriterThread;
-  volatile unsigned int uiLock;
-};
 
 class BSAutoReadLock {
 public:
@@ -9723,13 +9290,6 @@ class TESQuest;
 class TESNPC;
 class TESPackage;
 
-class BSReadWriteLock {
-public:
-    void LockForRead() throw();
-    void UnlockRead() throw();
-    unsigned int uiWriterThread;
-    volatile unsigned int uiLock;
-};
 class BSAutoReadLock {
 public:
     BSAutoReadLock(BSReadWriteLock *apLock) : pLock(apLock) { pLock->LockForRead(); }
@@ -9826,14 +9386,6 @@ TESPackage *ExtraAliasInstanceArray::FindGuardWarnOverrideInteruptPackage(Actor 
 
 // @f4 0x1400bf9b0
 namespace ns_ExtraAliasInstanceArray_FindEnterCombatOverrideInteruptPackage {
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint64_t unk00;
-};
 
 struct ReadLockScope
 {
@@ -9985,12 +9537,6 @@ struct BSAutoReadLock
     BSReadWriteLock* lock;
 };
 
-struct BSExtraData
-{
-    void* vtbl;
-    BSExtraData* next;
-    uint8_t pad10[8];
-};
 
 struct ExtraAliasInstanceArray : BSExtraData
 {
@@ -10235,12 +9781,6 @@ struct BSAutoReadLock
     BSReadWriteLock* lock;
 };
 
-struct BSExtraData
-{
-    void* vtbl;
-    BSExtraData* next;
-    uint8_t pad10[8];
-};
 
 struct ExtraAliasInstanceArray : BSExtraData
 {
@@ -10277,11 +9817,6 @@ namespace ns_ExtraAliasInstanceArray_GetAliasID {
 class TESQuest;
 
 
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
 class BGSBaseAlias {
 public:
@@ -10573,7 +10108,6 @@ struct BSFixedStringCS {  // src: PDB 1.10.155
     void* pData;
 };
 
-struct DynamicMemoryManagementPol {};  // src: PDB 1.10.155
 
 struct __declspec(align(8)) BSStringT : DynamicMemoryManagementPol {  // src: PDB 1.10.155
     char* pString;
@@ -10824,12 +10358,6 @@ namespace ns_ExtraTextDisplayData_SaveGame {
 // src: PC_PDB_2019 0x1400c1170 (function name, parameter and locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
 
-// src: PDB 1.10.155 (class and its virtual destructor)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-};
 
 // src: PDB 1.10.155 (class and base)
 class BGSMessage : public TESForm
@@ -10846,8 +10374,6 @@ class TESQuest : public BGSStoryManagerTreeForm
 {
 };
 
-class TESObjectREFR;
-class Actor;
 
 namespace BSStringPool
 {
@@ -10873,20 +10399,6 @@ struct BSTTuple
     TSecond Second;
 };
 
-// src: PDB 1.10.155 (class template, member and size, 0x8; the parameter name is ours)
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator() : pCurrent(0) {}
-    BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
-    const T* operator->() const { return pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    BSTArrayConstIterator& operator++() { ++pCurrent; return *this; }
-
-    const T* pCurrent;
-};
 
 // src: PDB 1.10.155 (class template over the kit's allocator and base: the element access)
 template <class T, class TAllocator>
@@ -10908,15 +10420,6 @@ struct BGSNumericIDIndex
     uint8_t cData3;
 };
 
-// src: PDB 1.10.155 (member, the constructors, member at its offset, the size, 0x4)
-class BGSChangeFlags
-{
-public:
-    BGSChangeFlags(int aiFlags);
-    BGSChangeFlags();
-
-    int iFlags;
-};
 
 // src: PDB 1.10.155 (member, the constructor, member at its offset, the size, 0x1)
 struct BGSSaveLoadFormInfo
@@ -11150,11 +10653,7 @@ __int64 ExtraTextDisplayData_BuildDisplayName(__int64 obj, __int64 obj2, __int64
 namespace ns_ExtraTextDisplayData_StripCustomNameSuffix {
 class BGSMessage;
 class TESQuest;
-class TESForm;
-class BSFixedString;
-class BSTArrayHeapAllocator;
 template <class T1, class T2> class BSTTuple;
-template <class T, class Allocator> class BSTArray;
 
 // Case-sensitive pooled string handle.
 class BSFixedStringCS
@@ -11167,15 +10666,6 @@ public:
     const char* pString;
 };
 
-// Base of every extra data node in an ExtraDataList.
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    unsigned char ucType;
-};
 
 class ExtraTextDisplayData : public BSExtraData
 {
@@ -11212,15 +10702,6 @@ void ExtraTextDisplayData::StripCustomNameSuffix()
 
 // @f4 0x1400c1590
 namespace ns_ExtraTextDisplayData_CompareImpl {
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-private:
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-};
 
 class BGSGodRays;
 
@@ -11545,37 +11026,7 @@ struct MemoryContextScope
 
 class NiNode;
 
-// src: PC_PDB_2019 (NiAVObject, reduced)
-class NiAVObject : public NiRefObject
-{
-public:
-    char unk10[0x28 - 0x10];
-    NiNode* m_pkParent;   // 28
-};
 
-// src: modding community (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        T* old = m_pObject;
-        if (old != apObject) {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class BGSProjectile;
 

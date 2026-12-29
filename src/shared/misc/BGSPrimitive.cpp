@@ -14,6 +14,8 @@
 #include <emmintrin.h>
 #include "shared/NiColorA.h"
 #include "shared/SavedContext.h"
+#include "NiRefObject.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x1401bbb90
 namespace ns_BGSPrimitive_Copy {
@@ -82,17 +84,7 @@ struct LocalNiPoint3 {
     float z;
 };
 
-struct NiPoint2 {
-    float x;
-    float y;
-};
 
-struct NiColorA {
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 extern "C" {
 void* BGSPrimitive_CreateBox(const LocalNiPoint3& extents, const NiColorA& color);
@@ -252,13 +244,6 @@ Object* BGSPrimitivePlane_ctor(Object* apThis)
 
 // @f4 0x1401bc340
 namespace ns_BGSPrimitivePlane_SetColor {
-struct NiColorA
-{
-    float red;
-    float green;
-    float blue;
-    float alpha;
-};
 
 extern NiColorA BGSPrimitive_Color;
 
@@ -343,13 +328,6 @@ OcclusionPlane* BGSPrimitivePlane_MakeOcclusionPlane(const OcclusionPlaneDescrip
 
 // @f4 0x1401bc630
 namespace ns_BGSPrimitiveBox_SetColor {
-struct NiColorA
-{
-    float red;
-    float green;
-    float blue;
-    float alpha;
-};
 
 extern NiColorA BGSPrimitive_Color;
 
@@ -452,13 +430,6 @@ Object* BGSPrimitiveSphere_ctor(Object* apThis)
 
 // @f4 0x1401bcb40
 namespace ns_BGSPrimitiveSphere_SetColor {
-struct NiColorA
-{
-    float red;
-    float green;
-    float blue;
-    float alpha;
-};
 
 extern NiColorA BGSPrimitive_Color;
 
@@ -612,20 +583,6 @@ namespace ns_BSPortal_ctor_NiPoint3 {
 // src: RTTI (BSPortal). Constructor: base part (BSOcclusionPlane_ctor_NiPoint3), then the portal's fields cleared, the flag at +0x54
 // set and its node pointer reset.
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() throw()
-    {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;   // 08
-};
 
 template <class T>
 class NiPointer
@@ -695,12 +652,6 @@ namespace ns_BSPortal_dtor {
 extern "C" void* NiRefObject_vftable;
 extern "C" volatile long NiRefObject_ms_uiObjects;
 
-struct RefCounted {
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    volatile long refCount;
-};
 
 struct Object {
     void* vtable;

@@ -3,6 +3,10 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "NiRefObject.h"
+#include "NiPointer.h"
+#include "NiPoint3.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x141d02f40
 namespace ns_BSNiTriShapeConstructor_dtor {
@@ -30,40 +34,11 @@ protected:
     static void UpdateInitState(char* apBuffer, unsigned int* apFence);
 };
 
-// src: Gamebryo NiRefObject
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long lCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lCount == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;
-};
 
 class NiNode : public NiRefObject {
 };
 
-// src: Gamebryo NiPointer
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
 
-    T* m_pObject;
-};
-
-struct NiPoint3;
-struct NiColorA;
 
 // src: PC_PDB_2019
 class BSNiTriShapeConstructor {

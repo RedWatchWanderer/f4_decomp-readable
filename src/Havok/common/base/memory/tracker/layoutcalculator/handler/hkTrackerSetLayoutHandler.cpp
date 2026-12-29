@@ -1,5 +1,7 @@
 // Functions of Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerSetLayoutHandler in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "hkPlanarPrelude.h"
+#include "shared/hkSubString.h"
 
 // @f4 0x141ac61a0
 namespace ns_hkTrackerSetLayoutHandler_getReferences {
@@ -14,28 +16,8 @@ class hkTrackerLayoutBlock;
 class hkTrackerLayoutCalculator;
 class hkTrackerTypeTreeCache;
 
-template <class T, class A>
-class hkArray
-{
-public:
-    T* m_data;
-    int m_size;
-    int m_capacity;
-    A m_allocator;
-};
 
-class hkContainerTempAllocator
-{
-public:
-    char pad00[1];
-};
 
-struct hkSubString
-{
-    const char* m_string;
-    uint32_t m_length;
-    uint32_t m_pad;
-};
 
 struct hkTrackerLayoutCalculatorLayout
 {

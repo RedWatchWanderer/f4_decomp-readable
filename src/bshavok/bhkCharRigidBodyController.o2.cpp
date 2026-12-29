@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpThreadSafetyCheck.h"
 extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison_bhkCharRigidBodyController[16 * 4];
 
 // @f4 0x141dc9c30
@@ -14,7 +16,6 @@ namespace ns_bhkCharRigidBodyController_filterContactPoint {
 extern unsigned int bhkCharacterController_uiBumperMaterialIDS;   // a material id compared with the character shape material  // src: reasoned
 
 class bhkCharacterController;
-class hknpShape;
 class hknpBSWorld;
 class hknpWorld;
 
@@ -43,12 +44,6 @@ struct hknpBody
     hkUint8 m_unk64[0x2c];
 };
 
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 // src: reasoned (the fields read here)
 class hknpBSWorld

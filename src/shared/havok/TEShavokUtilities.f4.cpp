@@ -4,14 +4,13 @@
 #include <type_traits>
 #include "NiObject.h"
 #include "NiRefObject.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpThreadSafetyCheck.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x14063bfc0
 namespace ns_TESHavokUtilities_SetTelekinesisObject {
-struct hknpBodyId
-{
-    int m_serialAndIndex;
-    bool isValid() const { return m_serialAndIndex != 0x7fffffff; }
-};
 
 class hknpThreadSafetyCheck
 {
@@ -95,11 +94,6 @@ namespace TESHavokUtilities
 
 // @f4 0x14063c150
 namespace ns_TESHavokUtilities_PushTemporaryMass {
-struct hknpBodyId
-{
-    int m_serialAndIndex;
-    bool isValid() const { return m_serialAndIndex != 0x7fffffff; }
-};
 
 class hknpThreadSafetyCheck
 {
@@ -181,11 +175,6 @@ namespace TESHavokUtilities
 
 // @f4 0x14063c280
 namespace ns_TESHavokUtilities_SetNonSelfDamagingThrownObject {
-struct hknpBodyId
-{
-    int m_serialAndIndex;
-    bool isValid() const { return m_serialAndIndex != 0x7fffffff; }
-};
 
 class hknpThreadSafetyCheck
 {
@@ -263,11 +252,6 @@ namespace TESHavokUtilities
 
 // @f4 0x14063c3e0
 namespace ns_TESHavokUtilities_SetPlayerGrabThrownObject {
-struct hknpBodyId
-{
-    int m_serialAndIndex;
-    bool isValid() const { return m_serialAndIndex != 0x7fffffff; }
-};
 
 class hknpThreadSafetyCheck
 {
@@ -351,25 +335,8 @@ namespace ns_TEShavokUtilities_lambda_4e443c26_operator_call {
 struct hknpBodyIdBaseDiscriminant;
 struct hknpMotionIdBaseDiscriminant;
 
-struct hknpBodyId : public hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant>
-{
-    hknpBodyId() {}
-};
 
-struct hknpMotionId : public hkHandle<hkUint32, 0x7fffffff, hknpMotionIdBaseDiscriminant>
-{
-    hknpMotionId() {}
-};
 
-class hknpBody
-{
-public:
-    hkUint8 m_pad00[0x60];
-    hknpBodyId m_id;                         // 60
-    hkUint8 m_pad64[0x68 - 0x64];
-    hknpMotionId m_motionId;                 // 68
-    hkUint8 m_pad6c[0x90 - 0x6c];
-};
 
 class hknpMotion
 {
@@ -642,11 +609,6 @@ class hknpBSWorld
     const hknpCollisionQueryDispatcherBase *m_collisionQueryDispatcher;
 };
 
-struct hknpShape
-{
-    char pad[0x14];
-    float m_convexRadius;
-};
 struct hknpBody
 {
     hkTransformf m_transform;
@@ -920,16 +882,7 @@ int lambda_f5df66dfe4da355a45664a0b453908c5::operator()(bhkNPCollisionObject *ap
 
 // @f4 0x14063eed0
 namespace ns_bhkNPCollisionObject_HasProperty_unsigned_int {
-// src: reasoned Havok body handle and invalid value
-struct hknpBodyId : hkHandle<hkUint32, 0x7fffffff, hknpBodyId> {};
 
-// src: PC_PDB_2019 0x1414b2500, 0x1414b2640
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 // src: reasoned from the world body property lookup and buffer allocation
 class hknpBodyManager
@@ -1002,18 +955,7 @@ public:
     const hknpBSWorld* getWorld() const;
 };
 
-// src: modding community
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return m_ptr; }
 
-private:
-    T* m_ptr;
-};
-
-class NiAVObject;
 
 // src: reasoned from the inherited collision object layout
 class bhkNPCollisionObjectBase
@@ -1056,16 +998,7 @@ bool bhkNPCollisionObject::HasProperty<unsigned int>(unsigned short key) const
 
 // @f4 0x14063ef90
 namespace ns_bhkNPCollisionObject_HasProperty_float {
-// src: reasoned Havok body handle and invalid value
-struct hknpBodyId : hkHandle<hkUint32, 0x7fffffff, hknpBodyId> {};
 
-// src: PC_PDB_2019 0x1414b2500, 0x1414b2640
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 // src: reasoned from the world body property lookup and buffer allocation
 class hknpBodyManager
@@ -1138,18 +1071,7 @@ public:
     const hknpBSWorld* getWorld() const;
 };
 
-// src: modding community
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return m_ptr; }
 
-private:
-    T* m_ptr;
-};
-
-class NiAVObject;
 
 // src: reasoned from the inherited collision object layout
 class bhkNPCollisionObjectBase
@@ -1201,16 +1123,6 @@ public:
     const hknpBSWorld* getWorld() const;
 };
 
-// src: PC_PDB_2019
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 // src: RTTI
 // src: modding community
@@ -1227,9 +1139,6 @@ private:
     uint16_t m_flags;
 };
 
-// src: PC_PDB_2019
-struct hknpBodyId : hkHandle<uint32_t, 0x7fffffff, struct hknpBodyIdDiscriminant>
-{};
 
 // src: PC_PDB_2019
 class bhkNPCollisionObject : public bhkNPCollisionObjectBase
@@ -1363,13 +1272,6 @@ public:
     int m_numBits;
 };
 
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-    hkUint8 m_state[0x10];
-};
 
 struct hknpReadScope
 {
@@ -1450,13 +1352,6 @@ public:
     int m_numBits;
 };
 
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-    hkUint8 m_state[0x10];
-};
 
 struct hknpReadScope
 {

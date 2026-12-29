@@ -12,6 +12,16 @@
 #include "Setting.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
+#include "NiRefObject.h"
+#include "shared/HandleManager.h"
+#include "BSTSingletonSDM.h"
+#include "BSPointerHandle.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTArrayIterator.h"
+#include "Actor.h"
+#include "BSTEventSink.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "NiPointer.h"
 
 // @f4 0x140fbad50
 namespace ns_Hazard_Manager_RemoveAll {
@@ -52,26 +62,7 @@ void Hazard::Manager::RemoveAll()
 
 // @f4 0x140fbade0
 namespace ns_Hazard_Manager_Update_float {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    long m_uiRefCount;   // +0x08
-};
-
-// The low 10 bits of the count are references, the rest are handle data.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 class TESForm
 {
@@ -155,7 +146,6 @@ public:
     T* pObject;
 };
 
-class HandleManager;
 
 // One slot of the global reference handle table (names are guesses).
 struct HandleEntry
@@ -215,14 +205,7 @@ public:
     }
 };
 
-class BSTSingletonSDMOpStaticBuffer
-{
-};
 
-template <class T>
-struct BSTSDMTraits
-{
-};
 
 template <class Traits, class Policy>
 class BSTSingletonSDMBase : public Traits, public Policy
@@ -232,10 +215,6 @@ class BSTSingletonSDMBase : public Traits, public Policy
 // Layout as in the public modding-community headers: only empty bases. With two empty bases MSVC
 // gives the singleton one byte, so listData lands at +0x08 as the pdb says.
 
-template <class T, class Policy>
-class BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T>, Policy>
-{
-};
 
 class Hazard : public TESObjectREFR
 {
@@ -288,7 +267,6 @@ public:
   BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 
 class BSHandleRefObject {
 public:
@@ -415,19 +393,6 @@ struct SpawnData {
   ActorCause *pActorCause;
 };
 
-struct BSTArrayIteratorBase {
-  ~BSTArrayIteratorBase() throw() {}
-};
-template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
-  T *current;
-  explicit BSTArrayIterator(T *p) throw() : current(p) {}
-  T &operator*() const throw() { return *current; }
-  BSTArrayIterator &operator++() throw() {
-    ++current;
-    return *this;
-  }
-  bool operator!=(const BSTArrayIterator &other) const throw() { return current != other.current; }
-};
 template <class T> class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
   typedef BSTArrayIterator<T> iterator;
@@ -510,7 +475,6 @@ class TESBoundObject;
 class NiPoint3;
 class NiNode;
 class NiLight;
-class Actor;
 
 template <class T>
 class NiPointer {
@@ -562,26 +526,12 @@ public:
     float fLifetime;
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject() {}
-    uint64_t pad08;
-};
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-};
 
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder() {}
-};
 
 
 
@@ -703,12 +653,6 @@ private:
 
 class NiNode;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 enum ENUM_LOD_MULT
 {
@@ -877,10 +821,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -893,9 +833,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];

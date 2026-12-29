@@ -281,12 +281,6 @@ void* hknpMalleableConstraintData_isValid(Object* apArg1, void* apArg2)
 namespace ns_hknpMalleableConstraintData_getRuntimeInfo {
 // src: PC_PDB_2019 0x141f935b0
 
-// A one-byte boolean the engine passes by value.
-class hkBool
-{
-public:
-    char m_bool;  // 0x00
-};
 
 // The constraint data interface; only the runtime-info slot this forwarder reaches is described.
 class hkpConstraintData
@@ -343,17 +337,11 @@ void hknpMalleableConstraintData::getRuntimeInfo(hkBool wantRuntime, hkpConstrai
 namespace ns_hknpMalleableConstraintData_buildJacobian {
 struct hkpConstraintAtom;
 struct hkpVelocityAccumulator;
-struct hkTransformf;
 class hkpConstraintInstance;
 struct hkpViolatedConstraintArray;
 class hkpConstraintRuntime;
 class hkpJacobianSchema;
 
-// src: Havok (hkSimdFloat32)
-struct __declspec(align(16)) hkSimdFloat32
-{
-    float m_real[4];
-};
 
 // src: PC_PDB_2019 (hkpConstraintQueryStepInfo)
 class hkpConstraintQueryStepInfo
@@ -471,69 +459,10 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter TLS index
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
-class hkMemoryRouter
-{
-public:
-    static hkMemoryRouter& getInstance() { return *(hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter); }
-    hkMemoryAllocator& heap() { return *m_heap; }
 
-    char pad00[0x58];
-    hkMemoryAllocator* m_heap;          // 0x58
-};
 
-struct hkBool
-{
-    operator bool() const { return m_bool != 0; }
-    char m_bool;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() throw() {}
-};
-
-class __declspec(novtable) hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void deleteThisReferencedObject();   // 0x18
-
-    void removeReference()
-    {
-        if (m_memSizeAndFlags)
-        {
-            long expected;
-            long updated;
-            do
-            {
-                expected = m_refAndSize;
-                updated = (((expected - 1) ^ expected) & 0xffff) ^ expected;
-            } while (_InterlockedCompareExchange(&m_refAndSize, updated, expected) != expected);
-            if ((updated & 0xffff) == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union
-    {
-        long m_refAndSize;
-        struct
-        {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-    };
-};
 
 class __declspec(novtable) hkpConstraintData : public hkReferencedObject
 {
@@ -561,11 +490,6 @@ public:
     char pad10[8];                      // 0x10
 };
 
-template <class T>
-struct hkRefPtr
-{
-    T* m_pntr;
-};
 
 namespace hkpConstraintDataUtils
 {

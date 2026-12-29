@@ -3,6 +3,8 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BSTArray.h"
+#include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1413c05f0
 namespace ns_GameScript_st_Game_FindClosestReferenceOfAnyTypeInList {
@@ -73,10 +75,6 @@ public:
     unsigned int uiRefCount;
 };
 
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 // src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T> class NiPointer
@@ -175,9 +173,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle
-{
-};
 
 class HandleManager;
 
@@ -420,10 +415,6 @@ public:
     unsigned int uiRefCount;
 };
 
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 // src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T> class NiPointer
@@ -522,9 +513,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle
-{
-};
 
 class HandleManager;
 

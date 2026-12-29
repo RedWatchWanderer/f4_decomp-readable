@@ -15,6 +15,13 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "BSFixedString.h"
+#include "TESFileContainer.h"
+#include "TESForm.h"
+#include "BSTSingletonImplicit.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
+#include "Actor.h"
 
 // @f4 0x140d65af0
 namespace ns_TESTrackedEvents_lambda_3917b636_operator_call {
@@ -527,7 +534,6 @@ bool TESTrackedEvents_lambda_3b3b6907_helper_func_cdecl(ManagedObject* const& ob
 // @f4 0x140d66430
 namespace ns_BGSKeywordForm_ForEachKeyword_ActorKillToMiscStatHandler {
 class BGSKeyword;
-class BSFixedString;
 
 class BGSDefaultObjectManager {
 public:
@@ -610,22 +616,8 @@ void BGSKeywordForm_ForEachKeyword_ActorKillToMiscStatHandler(const BGSKeywordFo
 // @f4 0x140d66f90
 namespace ns_ActorKillToMiscStatHandler_operator_call {
 class TESFile;
-struct TESFileContainer
-{
-    TESFile** files;
-};
 
 
-class TESForm : public BaseFormComponent
-{
-public:
-
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class BGSKeyword : public TESForm {};
 class BGSDefaultObjectManager : public TESForm
@@ -634,13 +626,7 @@ public:
     TESForm* objects[394]; // Default form table cleared by ClearAllData.
 };
 
-template <class T> class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
-class BSFixedString;
 namespace MiscStatManager
 {
     int Increment(const BSFixedString&, bool);
@@ -651,14 +637,7 @@ namespace BSContainer
 }
 
 namespace ActorKill { struct Event; }
-template <class Event> class BSTEventSource;
 enum BSEventNotifyControl { kContinue = 0, kStop = 1 };
-template <class Event> class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const Event& arEvent, BSTEventSource<Event>* apSource) = 0;
-};
 
 extern BGSKeyword* ActorTypeHuman_DO_pForm;
 extern BGSKeyword* ActorTypeSynth_DO_pForm;
@@ -2469,7 +2448,6 @@ namespace FatmanDeaths
 {
     struct Event;
 }
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
@@ -3573,7 +3551,6 @@ int MiscStatIncrementer_SandmanKill_Event_ProcessEvent(Object* apObject)
 
 // @f4 0x140d688b0
 namespace ns_ActorItemEquippedToMiscStatHandler_ProcessEvent {
-class BSFixedString;
 
 namespace MiscStatManager
 {
@@ -3750,14 +3727,7 @@ public:
     TESForm* objects[400];
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
-class Actor;
 
 // Event sent when an actor consumes an item.  src: reasoned name
 struct ItemConsumedEvent

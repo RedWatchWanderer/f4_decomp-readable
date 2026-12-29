@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "shared/HandleManager.h"
+#include "NiPointer.h"
 
 // @f4 0x1410c95f0
 namespace ns_CombatBehaviorTree_CreateLink {
@@ -56,7 +58,6 @@ CombatBehaviorTreeCreateContextNodeBase_CombatBehaviorTreeNode_ctor* CombatBehav
 
 // @f4 0x1410c97a0
 namespace ns_CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor {
-class HandleManager;
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -98,32 +99,6 @@ class Actor : public TESObjectREFR
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class BSPointerHandleManagerEntry
 {
@@ -228,7 +203,6 @@ Actor* CombatBehaviorController::GetCurrentAttacker(__int64 unusedArg1)
 
 // @f4 0x1410c9860
 namespace ns_CombatBehaviorTree_CombatBehaviorTarget_operator_cast_Actor {
-class HandleManager;
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -263,16 +237,6 @@ public:
     long m_uiRefCount;          // 08
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -281,32 +245,6 @@ class Actor : public TESObjectREFR
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class BSPointerHandleManagerEntry
 {

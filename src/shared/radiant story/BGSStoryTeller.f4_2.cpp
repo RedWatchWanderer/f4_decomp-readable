@@ -5,10 +5,10 @@
 #include "BSSpinLock.h"
 #include <new>
 #include <stdint.h>
+#include "MemoryManager.h"
 
 // @f4 0x1407f8ab0
 namespace ns_BGSStoryTeller_dtor {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void *BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;

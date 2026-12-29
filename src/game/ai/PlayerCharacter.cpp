@@ -62,6 +62,23 @@
 #include "shared/Scratch.h"
 #include "shared/TwoPointers.h"
 #include "shared/Vector4.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/HandleManager.h"
+#include "shared/TESObjectWEAP.h"
+#include "shared/NiTObjectArray.h"
+#include "NiPointer.h"
+#include "SEX.h"
+#include "BSSoundHandle.h"
+#include "shared/BSTAtomicValue.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BGSObjectInstance.h"
+#include "shared/BSStaticStringT.h"
+#include "shared/BSAudioManager.h"
+#include "shared/TESDataHandler.h"
+#include "NiPoint3A.h"
+#include "IMovementInterface.h"
+#include "BSExtraData.h"
+#include "shared/BSIntToType.h"
 
 // @f4 0x140e958a0
 namespace ns_time_PlayerCharacter {
@@ -1837,13 +1854,6 @@ namespace ns_PLAYER_TARGET_LOC_SaveData {
 // PLAYER_TARGET_LOC::SaveData: writes where the player is being sent (world, position, rotation, references, options) to a save.
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 (TESForm, the base of every game object)
-class TESForm
-{
-public:
-    char cFormData[0x20];
-};
-class HandleManager;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>
@@ -1860,42 +1870,8 @@ public:
     Handle kHandle;
 };
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-// src: PC_PDB_2019 (TESObjectREFR: a handle-reachable reference, its BSHandleRefObject at 0x20)
-class TESObjectREFR : public TESForm
-{
-public:
-    void DecRefCount() { kHandleRefObject.DecRefCount(); }
-
-    BSHandleRefObject kHandleRefObject;   // 0x20
-};
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer)
 template <class T, class Manager>
@@ -2276,11 +2252,6 @@ void PlayerCharacter::PassTime(int hours, bool allowAutoSave)
 
 // @f4 0x140e99940
 namespace ns_PlayerCharacter_HideShield {
-struct TESForm
-{
-    char pad0[0x1a];
-    unsigned char cFormType;
-};
 
 struct BGSObjectInstance
 {
@@ -3381,9 +3352,7 @@ TESObjectCELL *TESObjectREFR::PlayerCharacter_GetWaterCell(float radius) const {
 // @f4 0x140e9a990
 namespace ns_PlayerCharacter_CenterOnCell {
 class BGSEncounterZone;
-class NiPoint3;
 class TES;
-class TESDataHandler;
 class TESForm;
 class TESObjectCELL;
 class TESWorldSpace;
@@ -3407,18 +3376,6 @@ extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern bool Main_bGameSystemsShouldUpdate;
 
 extern const unsigned BSUntypedPointerHandle_21_5_hNull;
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3 &operator=(const NiPoint3 &v) {
-    x = v.x;
-    y = v.y;
-    z = v.z;
-    return *this;
-  }
-};
 class TESForm {
 public:
   char header[26];
@@ -3528,10 +3485,6 @@ bool PlayerCharacter::CenterOnCell(const char *apCellID,
 
 // @f4 0x140e9bde0
 namespace ns_PlayerCharacter_SetCurrentAmmoCount {
-// Which hand or slot an item is equipped in.  src: modding community (Buffout 4 PDB)
-struct BGSEquipIndex {
-    uint32_t index;
-};
 
 // src: modding community (Buffout 4 PDB)
 class Actor {
@@ -3586,7 +3539,6 @@ struct Config
     int32_t unk40;
 };
 
-struct BGSEquipIndex { unsigned int uiIndex; };
 
 struct Self
 {
@@ -3655,7 +3607,6 @@ bool PlayerCharacter_ReloadWeapon(Self* self, Handle* handle, BGSEquipIndex valu
 #pragma push_macro("RESERVED_VIRTUALS_8")
 namespace ns_PlayerCharacter_CopyToInventoryActor {
 class ExtraDataList;
-class NiAVObject;
 class TBO_InstanceData;
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -3975,8 +3926,6 @@ struct DoorTeleportData;
 struct TESObjectREFR;
 struct PlayerCharacter;
 
-struct __declspec(align(8)) NiPoint3A : NiPoint3 {
-};
 
 struct BSUntypedPointerHandle {
     unsigned int iBits;
@@ -3991,11 +3940,6 @@ struct NiPointer {
     T* m_pObject;
 };
 
-struct OBJ_REFR {
-    NiPoint3A Angle;
-    NiPoint3A Location;
-    void* pObjectReference;
-};
 
 struct NiRefObject {
     virtual void ReleaseRef() {}
@@ -4202,16 +4146,6 @@ struct UnmappedLayout<1> {
 };
 #pragma pack(pop)
 
-// src: PC_PDB_2019 camera and audio declarations.
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-};
 
 struct NiMatrix3 {
     float entry[3][4];
@@ -4364,21 +4298,6 @@ public:
     void GetPrecomputedVisibilityData(BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData>& result) throw();
 };
 
-// src: Modding community handle reference count and deletion slot.
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis() throw();
-
-    void DecRefCount() throw()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 // src: PC_PDB_2019 GetMount parameter.
 template <class T>
@@ -4498,32 +4417,13 @@ void PlayerCharacter::UpdateCamera()
 
 // @f4 0x140e9e910
 namespace ns_PlayerCharacter_ModifyMovementData {
-class NiPoint3 {
-public:
-    float x, y, z;
-
-    NiPoint3& operator+=(const NiPoint3& other)
-    {
-        x = other.x + x;
-        y = other.y + y;
-        z = other.z + z;
-        return *this;
-    }
-};
 
 
-class BGSEquipIndex {
-    unsigned int index;
-};
 class AimModel {
 public:
     void ApplyAimAdjust(NiPoint2& adjustment);
 };
 
-class BSFixedString;
-struct IMovementInterface {
-    virtual ~IMovementInterface();
-};
 
 class IMovementControllerRegisterInterface {
 public:
@@ -5065,9 +4965,6 @@ extern "C" void PlayerCharacter_Setup3rdPerson3D(void* a, Obj* obj, uint8_t flag
 
 // @f4 0x140e9fd60
 namespace ns_PlayerCharacter_Generate1stTo3rdBoneMap {
-class BSFixedString {
-    const char* data;
-};
 
 class NiCollisionObject;
 class NiNode;
@@ -6390,7 +6287,6 @@ float PlayerCharacter_GetCurrentEyeLevel(Object_140ea0ce0* actor)
 
 // @f4 0x140ea0d30
 namespace ns_PlayerCharacter_RemoveWeapon {
-class NiAVObject;
 class BipedAnim;
 
 class TESForm {
@@ -6403,10 +6299,6 @@ public:
     uint8_t GetWeaponType() const { return *((const uint8_t*)this + 0x2cf); }
 };
 
-class BGSEquipIndex {
-public:
-    uint32_t uiIndex;
-};
 
 enum BIPED_OBJECT { BIPED_OBJECT_NONE = 0 };
 
@@ -7729,10 +7621,6 @@ public:
     ActorValueInfo* experience;
 };
 
-template <class T> class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class ConsoleLog {
 public:
@@ -8009,13 +7897,6 @@ namespace ns_PlayerCharacter_IsActorFollowingEscortingPlayer {
 class Actor;
 class TESBoundObject;
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() throw() {
-        long count = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if ((count & 0x3ff) == 0) DeleteThis();
-    }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     char referenceState[0xe0 - 0x30];
@@ -8075,8 +7956,6 @@ public:
     };
 };
 
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
@@ -8897,34 +8776,9 @@ void PlayerControls::PlayerCharacter_StopDialogueCamera(bool enable, bool silent
 namespace ns_PlayerCharacter_StartDialogueCameraOrCenterOnTarget {
 
 class TESFileArray;
-class TESForm : public BaseFormComponent {
-    const TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-protected:
-    volatile long refCount;
-};
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
-
-class HandleManager;
 template <unsigned int IndexBits, unsigned int GenerationBits> class BSUntypedPointerHandle {
     uint32_t value;
 };
@@ -9013,11 +8867,6 @@ bool PlayerCharacter_QUpdatingDialogueRotation()
 
 // @f4 0x140ea3ae0
 namespace ns_PlayerCharacter_StopRotation {
-struct NiPoint2
-{
-    float x, y;
-    NiPoint2(float ax, float ay) : x(ax), y(ay) {}
-};
 
 struct PlayerCamera
 {
@@ -9845,8 +9694,6 @@ bool PlayerCharacter_AllowHitEffects(Owner* owner)
 
 // @f4 0x140ea41a0
 namespace ns_PlayerCharacter_OnQuestCompleted {
-class TESObjectREFR;
-class TESObjectWEAP;
 
 class TESQuest
 {
@@ -10169,14 +10016,6 @@ public:
   T *operator->() const { return m_pObject; }
   operator T *() const { return m_pObject; }
 };
-template <class T> struct NiTObjectArray {
-  virtual ~NiTObjectArray();
-  T *m_pBase;
-  unsigned short m_usMaxSize;
-  unsigned short m_usSize;
-  unsigned short m_usESize;
-  unsigned short m_usGrowBy;
-};
 
 class NiNode : public NiAVObject {
 public:
@@ -10341,12 +10180,6 @@ public:
   void Update(NiUpdateData &arData);
 };
 
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  T *operator->() const { return m_pObject; }
-  operator T *() const { return m_pObject; }
-};
 class BSSceneGraph {
 public:
   char node[0x140];
@@ -10465,7 +10298,6 @@ int PlayerCharacter_PopulateGraphProjectsToLoad(void* apArg1, void* apArg2, Obje
 
 // @f4 0x140ea6650
 namespace ns_PlayerCharacter_Get1stPersonSkeletonModelName {
-class Actor;
 class TESObjectREFR;
 namespace BGSAnimationSystemUtils { char const * GetProjectForActor(Actor const &); }
 bool PlayerCharacter_Get1stPersonSkeletonModelName(uint8_t *self,uint8_t *a1);
@@ -10687,7 +10519,6 @@ void PlayerCharacter_ModPlayerGreetTimer(uint64_t arg1)
 
 // @f4 0x140ea6a00
 namespace ns_PlayerCharacter_GetCanForceGreet {
-class BSFixedString;
 
 namespace InterfaceStrings
 {
@@ -11065,7 +10896,6 @@ extern "C" void PlayerCharacter_SetBeenAttacked(void* rcx, uint32_t edx)
 namespace ns_PlayerCharacter_QPlayerMarkerTrackingRef {
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 
-class HandleManager;
 
 template <unsigned int UI_BITS, unsigned int UI_GEN_BITS>
 class BSUntypedPointerHandle {
@@ -11076,12 +10906,6 @@ public:
     BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : m_uiHandle(arOther.m_uiHandle) {}
 };
 
-template <class T, class HandleT = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public HandleT {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) : HandleT(arOther) {}
-};
 
 template <class T, class ManagerT = HandleManager>
 class BSPointerHandleManagerInterface {
@@ -11176,9 +11000,6 @@ void PlayerCharacter_SetPlayerMapMarker(Object* apThis, unsigned __int64 auiArg1
 
 // @f4 0x140ea7250
 namespace ns_PlayerCharacter_RemovePlayerMapMarker {
-class HandleManager;
-class TESObjectREFR;
-class Actor;
 class TeleportPath
 {
 public:
@@ -11212,9 +11033,6 @@ class BSPointerHandle : public Handle
 {
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 // One slot of the global reference handle table (names are guesses).
 struct HandleEntry
@@ -11631,7 +11449,6 @@ private:
     T* pointer;
 };
 
-class HandleManager;
 
 template <class T, class Manager = HandleManager>
 class BSPointerHandleManagerInterface {
@@ -11865,7 +11682,6 @@ void PlayerCharacter_EndGrabObject_Object::PlayerCharacter_EndGrabObject()
 
 // @f4 0x140eb02c0
 namespace ns_PlayerCharacter_SetPlayerStartSpells {
-class TESForm;
 class TESLevSpell;
 class TESShout;
 
@@ -12228,19 +12044,6 @@ void PlayerCharacter::CheckBorderRegion()
 
 // @f4 0x140eb0450
 namespace ns_PlayerCharacter_CheckInBorderRegion {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-};
 class HandleRef {
 public:
   virtual ~HandleRef();
@@ -13083,57 +12886,6 @@ public:
 class NiLight;
 class PlayerCharacter;
 
-// src: Gamebryo (NiAVObject: slot 45 sets whether the object is culled)
-class NiAVObject
-{
-public:
-    virtual ~NiAVObject();
-    virtual void Unknown008();
-    virtual void Unknown010();
-    virtual void Unknown018();
-    virtual void Unknown020();
-    virtual void Unknown028();
-    virtual void Unknown030();
-    virtual void Unknown038();
-    virtual void Unknown040();
-    virtual void Unknown048();
-    virtual void Unknown050();
-    virtual void Unknown058();
-    virtual void Unknown060();
-    virtual void Unknown068();
-    virtual void Unknown070();
-    virtual void Unknown078();
-    virtual void Unknown080();
-    virtual void Unknown088();
-    virtual void Unknown090();
-    virtual void Unknown098();
-    virtual void Unknown0a0();
-    virtual void Unknown0a8();
-    virtual void Unknown0b0();
-    virtual void Unknown0b8();
-    virtual void Unknown0c0();
-    virtual void Unknown0c8();
-    virtual void Unknown0d0();
-    virtual void Unknown0d8();
-    virtual void Unknown0e0();
-    virtual void Unknown0e8();
-    virtual void Unknown0f0();
-    virtual void Unknown0f8();
-    virtual void Unknown100();
-    virtual void Unknown108();
-    virtual void Unknown110();
-    virtual void Unknown118();
-    virtual void Unknown120();
-    virtual void Unknown128();
-    virtual void Unknown130();
-    virtual void Unknown138();
-    virtual void Unknown140();
-    virtual void Unknown148();
-    virtual void Unknown150();
-    virtual void Unknown158();
-    virtual void Unknown160();
-    virtual void SetAppCulled(bool abCulled);   // slot 45 (+0x168)
-};
 
 // src: PC_PDB_2019 (BipedAnim: the first-person flag in bit 0 at 0x108)
 class BipedAnim
@@ -13551,14 +13303,6 @@ extern "C" void PlayerCharacter_SetLightPointer(Cls* self, RefCounted* value, bo
 
 // @f4 0x140eb12e0
 namespace ns_PlayerCharacter_ReAddLights {
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 template <class T1, class T2>
 struct BSTTuple
@@ -13636,11 +13380,6 @@ struct ActorBaseLayout
     uint64_t q488;
 };
 
-class Actor
-{
-public:
-    ActorBaseLayout kActorData;
-};
 
 extern "C" void Actor_ReAddCasterLights(Actor* apActor, ShadowSceneNode* apSceneNode);
 
@@ -13859,12 +13598,6 @@ void PlayerCharacter::OnPlayerAction(DEFAULT_OBJECT aeAction, TESActionData* apA
 
 // @f4 0x140eb1840
 namespace ns_PlayerCharacter_GetNumberOfFollowers {
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-    uint64_t data;
-};
 
 struct AutoWriteLock {
     explicit AutoWriteLock(BSReadWriteLock* l) : lock(l) {
@@ -13887,7 +13620,6 @@ public:
     BSReadWriteLock lock;
 };
 
-class BSExtraData;
 BSExtraData* GetFollowerExtraData(const ExtraDataList* list);
 
 struct TESObjectREFR {
@@ -14194,7 +13926,6 @@ extern "C" void PlayerCharacter_SetAIControlledPackage(Cls* self, uint8_t enable
 
 // @f4 0x140eb1f00
 namespace ns_PlayerCharacter_GetBumpedRef {
-class NiAVObject;
 
 class TESObjectREFR
 {
@@ -14282,7 +14013,6 @@ TESObjectREFR* PlayerCharacter::GetBumpedRef()
 // @f4 0x140eb1fa0
 namespace ns_PlayerCharacter_GetBumpedActor {
 class Actor;
-class NiAVObject;
 class PlayerCharacter;
 class TESObjectREFR;
 class bhkCharacterController;
@@ -15364,7 +15094,6 @@ public:
     uint32_t handleRefCount;
 };
 
-class HandleManager;
 
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle {
@@ -15473,16 +15202,10 @@ void PlayerCharacter::AddPlayerAction(PLAYER_ACTION action, TESObjectREFR* objec
 // @f4 0x140eb3680
 namespace ns_PlayerCharacter_RemoveAllActionsForObject {
 class TESObjectREFR;
-class HandleManager;
 
 template <int ABits, int AShift>
 class BSUntypedPointerHandle {};
 
-template <class T, class H>
-class BSPointerHandle {
-public:
-    int handle;
-};
 
 template <class T>
 class NiPointer {
@@ -15497,11 +15220,6 @@ public:
                                 NiPointer<T>& aOutPointer);
 };
 
-class TESForm {
-public:
-    virtual void FormVirtual() {}
-    char reserved[24];
-};
 
 class BSHandleRefObject {
 public:
@@ -16034,21 +15752,11 @@ void PlayerCharacter_ClearLowHealthIMod()
 
 // @f4 0x140eb3920
 namespace ns_PlayerCharacter_AddNote {
-class TESForm {
-public:
-    void* vtable;
-    unsigned char fileData[8];
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class TESBoundObject;
 class ExtraDataList;
 struct BSTSmartPointerIntrusiveRefCount;
 struct INSTANCE_FILTER;
-class TESObjectREFR;
 
 template <class T, class Policy>
 class BSTSmartPointer {
@@ -16154,11 +15862,6 @@ uint32_t ResolvePayloadCategory(PayloadOwner* owner, PayloadOwner* source)
 namespace ns_PlayerCharacter_CalculateRelationshipShouldIgnoreCrime {
 class TESNPC;
 
-class Actor
-{
-public:
-    TESNPC* GetNPC() const throw();
-};
 
 enum RELATIONSHIP_LEVEL : int;
 
@@ -16522,9 +16225,6 @@ unsigned int PlayerCharacter_ModCrimeGoldValue(Player* self, TESFaction* apFacti
 
 // @f4 0x140eb4060
 namespace ns_PlayerCharacter_RemoveCrimeGoldValue {
-// src: PC_PDB_2019 (BSIntToType and BSCRC32::CRC)
-template <int N>
-struct BSIntToType {};
 
 namespace BSCRC32
 {
@@ -18219,7 +17919,6 @@ class TES { public: void ShowLoadingMenu(BGSLocation* loc, bool a, bool b); };
 class BGSServedTime { public: char unk00[0x20]; BGSServedTime(unsigned id, TESForm* f, BGSLocation* loc, unsigned days); };
 class PlayerCharacter;
 class BGSStoryEventManager { friend class PlayerCharacter; protected: unsigned AddEvent(unsigned type, const void* data); };
-template <class T> class BSTSingletonImplicit { public: static T& QInstance(); };
 struct DaysJailed { struct Event { unsigned days; }; };
 template <class T> class BSTEventSource { public: void Notify(const T& e); };
 class PlayerCharacter : public TESObjectREFR
@@ -18309,17 +18008,12 @@ public:
   unsigned iBits;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() {}
-};
 
 class TESForm;
 class TESFaction;
 class TESObjectREFR;
 class Actor;
 class AIProcess;
-class HandleManager;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
@@ -18378,7 +18072,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
   }
   return spSmartPointerOut.m_pObject != 0;
 }
-class HandleManager;
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefManager;
 
@@ -18747,7 +18440,6 @@ struct Event {
   unsigned uiAmount;
 };
 }
-template <class T> class BSTEventSource;
 extern BSTEventSource<FinePaid::Event> &FinePaid_QEventSource() throw();
 extern void BSTEventSource_FinePaid_Event_Notify(BSTEventSource<FinePaid::Event> *self,
                           FinePaid::Event const &arEvent) throw();
@@ -18826,7 +18518,6 @@ class BGSStoryEventManager;
 class PlayerCharacter;
 class ProcessLists;
 class TESFaction;
-class TESObjectREFR;
 int BSsprintf(char *, unsigned __int64, char const *, ...);
 namespace SendHUDMessage { void ShowHUDMessage(char const *, char const *, bool, bool); }
 class AIProcess {
@@ -18963,10 +18654,6 @@ public:
   unsigned iBits;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() {}
-};
 
 struct HandleEntry {
   unsigned iHandleEntryBits;
@@ -19496,8 +19183,6 @@ extern "C" uint32_t PlayerCharacter_CalculateDaysInJail(Object* self)
 // @f4 0x140eb5b10
 namespace ns_PlayerCharacter_WeaponSwingCallBack {
 class Actor;
-class TESObjectREFR;
-class TESObjectWEAP;
 
 struct BSIntrusiveRefCounted
 {
@@ -20909,14 +20594,6 @@ public:
       DeleteThis();
   }
 };
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *sourceFiles;
-  unsigned flags;
-  unsigned formID;
-  char formState[8];
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Projectile : public TESObjectREFR {
 public:
@@ -20939,7 +20616,6 @@ public:
   BSPointerHandle(const BSPointerHandle &h) { this->value = h.value; }
 };
 typedef BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5> > ProjectileHandle;
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static ProjectileHandle CreateHandle(T *apObject);
@@ -21032,36 +20708,8 @@ public:
     Handle kHandle;
 };
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-class HandleManager;
 class Actor;
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
@@ -21323,7 +20971,6 @@ public:
     virtual ~TESObject();
 };
 
-class TESObjectREFR;
 
 class AlchemyItem : public MagicItem {
 public:
@@ -22391,15 +22038,6 @@ void PlayerCharacter_ClearRumorInfos(MovementHandlerArbiter* object)
 
 // @f4 0x140eb8a30
 namespace ns_PlayerCharacter_HasRumorInfo {
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint32_t GetFormID() const { return formID; }
-    uint32_t unk08;
-    uint32_t unk0C;
-    uint32_t unk10;
-    uint32_t formID;
-};
 
 class TESTopicInfo : public TESForm {};
 
@@ -22894,11 +22532,6 @@ void Object::PlayerCharacter_FreeTintingData()
 
 // @f4 0x140eb8ac0
 namespace ns_PlayerCharacter_SetTintingData {
-// src: PC_PDB_2019 0x140d74610
-enum SEX
-{
-    SEX_NONE = -1
-};
 
 namespace BGSCharacterTint
 {
@@ -23644,22 +23277,6 @@ void PlayerCharacter_ToggleControllerSprint(uint64_t arg1)
 
 // @f4 0x140eb9030
 namespace ns_PlayerCharacter_UpdateHighSpeedLoadingFlag {
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject() throw();
-  virtual void DeleteThis() throw();
-  void DeleteThisNT() throw() { DeleteThis(); }
-  void DecRefCount() throw() {
-    if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-      DeleteThisNT();
-  }
-  volatile long m_uiRefCount;
-};
-class TESForm {
-public:
-  virtual ~TESForm() throw();
-  char formData[0x18];
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class TESObjectCELL {
 public:
@@ -23686,16 +23303,6 @@ class Sky;
 class TESWeather;
 class Actor;
 
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() throw() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  T *operator->() const { return m_pObject; }
-  T *m_pObject;
-};
 
 class Actor : public TESObjectREFR {
 public:
@@ -24356,11 +23963,6 @@ bool PlayerCharacter::PauseHolotape(BGSNote* note) {
 
 // @f4 0x140eb9cd0
 namespace ns_PlayerCharacter_StopHolotape {
-struct BSSoundHandle
-{
-    uint32_t id;
-    uint8_t state;
-};
 void BSSoundHandle_Stop(BSSoundHandle* handle);
 
 namespace HolotapeStateChanged
@@ -24642,35 +24244,11 @@ extern "C" void PlayerCharacter_SetStimpakTarget(TargetStruct* self, SourceStruc
 namespace ns_PlayerCharacter_FinishCommandHealTarget {
 class BGSEquipSlot;
 
-class TESForm {
-protected:
-    virtual ~TESForm();
-
-private:
-    unsigned char formData[0x18];
-};
 
 class TESBoundObject : public TESForm {};
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-protected:
-    volatile long refCount;
-};
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
 enum COMMAND_TYPE { kNoCommand = 0 };
 
@@ -24709,7 +24287,6 @@ private:
     T* pointer;
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -24992,15 +24569,6 @@ public:
     NiTObjectArray(unsigned int uiMaxSize, unsigned int uiGrowBy);
 };
 
-// src: PDB 1.10.155 (the class template, from its instance BSTAtomicValue<unsigned int> (the parameter names are ours), the constructor, parameter names, member, the size, 0x4)
-template <class T>
-class BSTAtomicValue
-{
-public:
-    BSTAtomicValue(T aValue);
-
-    T Value;
-};
 
 // src: PDB 1.10.155 (base, members, methods GetAt and GetChildCount with their parameter names, the size, 0x140)
 class NiNode : public NiAVObject
@@ -25087,38 +24655,7 @@ public:
     QUEST_OBJECTIVE_STATE eInstanceState;
 };
 
-// src: PDB 1.10.155 (class template, member, the destructor, the comparison, the dereference and the increment)
-template <class T>
-class BSTArrayConstIterator
-{
-    template <class TElement, class TArrayAllocator>
-    friend class BSTArray;
 
-public:
-    ~BSTArrayConstIterator();
-
-    bool operator!=(const BSTArrayConstIterator& arOther) const;
-    const T& operator*() const;
-    const T* operator->() const;
-    BSTArrayConstIterator& operator++();
-
-protected:
-    BSTArrayConstIterator(const T* apItem);
-
-    const T* pCurrent;
-};
-
-// src: PDB 1.10.155 (class template over the kit's allocator and base: the constructor, begin, end, operator[] and QSize;
-// a private stand-in because the kit's BSTArray_inst.h defines the template with no members)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    BSTArrayConstIterator<T> begin() const;
-    BSTArrayConstIterator<T> end() const;
-    const T& operator[](unsigned int auiIndex) const;
-    unsigned int QSize() const;
-};
 
 // src: PDB 1.10.155 (class template, members; a private stand-in because the kit's BSTEventSource.h pulls in the kit's empty BSTArray)
 template <class TEvent>
@@ -25137,11 +24674,9 @@ class BGSAnimationSequencer;
 struct BGSBehaviorRootData;
 class BGSDecalGroup;
 class BGSDialogueBranch;
-class BGSEquipIndex;
 class BGSEquipSlot;
 class BGSKeyword;
 class BGSLocation;
-class BGSObjectInstance;
 class BGSOutfit;
 class BGSScene;
 enum BIPED_OBJECT;
@@ -25151,7 +24686,6 @@ class BSAnimationGraphManager;
 struct BSAnimationUpdateData;
 enum BSEventNotifyControl;
 class BSFaceGenNiNode;
-class BSFixedString;
 class BShkbAnimationGraph;
 class BipedAnim;
 class DialogueResponse;
@@ -25199,10 +24733,7 @@ namespace MagicSystem
 {
     enum CastingSource;
 }
-template <class T> class BGSObjectInstanceT;
-template <class T, class TAllocator> class BSPointerHandle;
 template <class T> class BSScrapArray;
-template <int Chars> class BSStaticStringT;
 template <class T> class BSTEventSource;
 template <class T, template <class> class TAllocator> class BSTSmartPointer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
@@ -25319,7 +24850,6 @@ NiAVObject* PlayerCharacter::GetVoiceFollowNode()
 
 // @f4 0x140eba4e0
 namespace ns_PlayerCharacter_IsLockedOutOfTerminal {
-class TESObjectREFR;
 extern "C" const uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 template <unsigned IndexBits, unsigned AgeBits>
@@ -25427,14 +24957,6 @@ public:
     NiPoint3A operator+(const NiPoint3A& pt) const { return NiPoint3A(_mm_add_ps(pt, *this)); }
 };
 
-// src: PDB 1.10.155 (member)
-class NiAVObject
-{
-public:
-    uint8_t unknown000[0x70];
-    NiTransform m_kWorld;    // 70
-    uint8_t unknown0B0[0x70];
-};
 
 // src: PDB 1.10.155 (enumerators)
 enum ACTOR_LOS_LOCATION
@@ -25930,10 +25452,6 @@ public:
   }
 };
 
-class BGSEquipIndex {
-public:
-  unsigned uiIndex;
-};
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 extern TESAmmo *AmmoJunkJet_DO_pForm;
 
@@ -26167,7 +25685,6 @@ public:
 };
 template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public H {};
 
-class HandleManager;
 template <class T, class M> class BSPointerHandleManagerInterface {
 public:
     static BSPointerHandle<T> CreateHandle(T *apPtr);
@@ -26854,7 +26371,6 @@ namespace ns_PlayerCharacter_AIControlledActivate {
 // and template arguments of the stand-in types; template parameter names (T, TObject, TUntyped, Manager, TFlagWord, TOwner) are ours; bytes no
 // member names are gaps named by their offset)
 
-class HandleManager;
 class TESBoundObject;
 struct LOADED_REF_DATA;
 class BGSInventoryList;
@@ -27070,7 +26586,6 @@ class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor
 {
 };
 
-class BSAudioManager;
 BSAudioManager* BSAudioManager_QInstance() throw();
 bool BSAudioManager_GetSoundHandle(BSAudioManager* apThis, BSSoundHandle& arHandle, const BSISoundDescriptor& arDescriptor, float afDistance, unsigned int auiUsageFlags, BSISoundDescriptor::ExtraResolutionData* apData) throw();
 

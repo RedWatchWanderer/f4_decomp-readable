@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140757fe0
 namespace ns_NavMeshObstacleManager_ForceUpdateAllObstacles {
@@ -222,12 +223,6 @@ public:
     unsigned int m_uiRefCount;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 class BSNavmeshObstacleData;
 

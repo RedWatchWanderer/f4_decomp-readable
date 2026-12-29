@@ -42,6 +42,21 @@
 #include "shared/Dispatcher.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/ProcessLists.h"
+#include "shared/ConsoleLog.h"
+#include "shared/Form.h"
+#include "NiAVObject.h"
+#include "shared/BGSLocalizedString.h"
+#include "BSTEventSink.h"
+#include "NiExtraData.h"
+#include "NiPoint4.h"
+#include "BSHandleRefObject.h"
+#include "NiPointer.h"
+#include "shared/TESDataHandler.h"
+#include "MemoryManager.h"
+#include "shared/HandleManager.h"
+#include "BSTEventSource.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "SEX.h"
 
 // @f4 0x1405179d0
 namespace ns_TESScriptFunctions_Console_lambda_3917b636_operator_call {
@@ -239,16 +254,8 @@ bool Script_PlayerSpellBook()
 
 // @f4 0x140517c70
 namespace ns_Script_ToggleConversationStatsFunction {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern bool TESTopic_bShowConversationStats;         // whether the conversation statistics overlay is shown
@@ -290,16 +297,8 @@ bool Script_ToggleCombatStatsFunction()
 
 // @f4 0x140517d00
 namespace ns_Script_ToggleMagicStatsFunction {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -321,16 +320,8 @@ bool Script_ToggleMagicStatsFunction(const SCRIPT_PARAMETER* parameters, const c
 
 // @f4 0x140517d60
 namespace ns_Script_ToggleGodModeFunction {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -352,16 +343,8 @@ bool Script_ToggleGodModeFunction(const SCRIPT_PARAMETER* parameters, const char
 
 // @f4 0x140517dc0
 namespace ns_Script_ToggleImmortalModeFunction {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -504,9 +487,6 @@ extern TES* tes_2;
 class ConsoleLog;
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
-class TESObjectREFR;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
 // The world manager: the console command asks it to show or hide the land borders.
 class TES {
@@ -595,9 +575,6 @@ bool Script_ToggleSafeZoneFunction()
 
 // @f4 0x140518090
 namespace ns_Script_ToggleSkyFunction {
-class BGSLocalizedString {
-    const char* pData;
-};
 
 class TESFullName {
 public:
@@ -616,11 +593,6 @@ public:
     unsigned short sCellFlags;
 };
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 namespace BSResource { namespace Archive2 { struct StreamOpenedEvent; } }
 struct PositionPlayerEvent;
 class GridDistantArray;
@@ -688,9 +660,6 @@ public:
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern __declspec(thread) bool Script_m_bSystemOutput;
 
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
-class TESObjectREFR;
 
 class Script {
 public:
@@ -764,18 +733,9 @@ uint8_t Script_ToggleCollisionFunction(uint64_t arg1, uint64_t arg2, uint64_t ar
 // @f4 0x140518200
 namespace ns_Script_ToggleWireframeFunction {
 // A reference.  src: RTTI
-class TESObjectREFR;
 // A console command parameter.  src: modding community (Buffout 4 PDB)
-struct SCRIPT_PARAMETER;
 // The local variables of a running script.  src: modding community (Buffout 4 PDB)
-class ScriptLocals;
 
-// The console's output.  src: modding community (Buffout 4 PDB)
-class ConsoleLog {
-public:
-    // ConsoleLog::PrintLine  // src: modding community (Buffout 4 PDB)
-    void ConsoleLog_PrintLine(const char* format, ...);
-};
 
 // The console's output.  src: reasoned
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -896,7 +856,6 @@ bool Script_ShowFullScenegraphFunction()
 namespace ns_Script_ToggleLODLandFunction {
 class NiNode;
 class NiTimeController;
-class NiExtraData;
 class NiCollisionObject;
 class NiRTTI;
 class NiStream;
@@ -909,23 +868,6 @@ class NiAVObject;
 class BSFlattenedBoneTree;
 class BSFlattenedBoneRef;
 
-class __declspec(align(16)) NiPoint4
-{
-public:
-    NiPoint4& operator=(const NiPoint4& arPoint)
-    {
-        Set(arPoint.x, arPoint.y, arPoint.z, arPoint.w);
-        return *this;
-    }
-    void Set(float fX, float fY, float fZ, float fW)
-    {
-        x = fX;
-        y = fY;
-        z = fZ;
-        w = fW;
-    }
-    float x, y, z, w;  // src: reasoned (NiPoint3's x, y, z plus w)
-};
 
 
 class NiTransform
@@ -1025,7 +967,6 @@ public:
     NiCamera* spCamera;
 };
 
-class TESObjectREFR;
 class TESWorldSpace;
 class TES;
 class PlayerCharacter
@@ -1314,9 +1255,6 @@ bool Script_CharacterLight(void* params, void* scriptData, LightingReference* su
 
 // @f4 0x1405195c0
 namespace ns_Script_VatsTarget {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
-class NiAVObject;
 
 // src: PC_PDB_2019 0x1405195c0
 class TESObjectREFR {
@@ -1595,9 +1533,6 @@ bool Script_ToggleAO(const ScriptParameter* parameters, const ScriptData* data, 
 
 // @f4 0x140519c30
 namespace ns_Script_ToggleSAO {
-struct SCRIPT_PARAMETER;
-class TESObjectREFR;
-class ScriptLocals;
 
 class ConsoleLog {
 public:
@@ -1742,10 +1677,7 @@ bool Script::ToggleSAO(const SCRIPT_PARAMETER* apParameters, const char* apCompi
 
 // @f4 0x14051a1b0
 namespace ns_Script_ToggleMB {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
 // The FXAA effect's settings; only its on/off switch is used here.
 struct FXAAEffect {
@@ -1785,11 +1717,6 @@ struct ImageSpaceRenderer {
 
 extern ImageSpaceRenderer* ImageSpaceManager_pInstance;  // the image-space manager
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
@@ -1881,16 +1808,8 @@ bool ToggleScreenSpaceReflections()
 
 // @f4 0x14051a440
 namespace ns_Script_ToggleSSSSS {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -1914,10 +1833,7 @@ bool Script_ToggleSSSSS(const SCRIPT_PARAMETER* parameters, const char* compiled
 
 // @f4 0x14051a490
 namespace ns_Script_ToggleFXAA {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
 // The FXAA effect's settings; only its on/off switch is used here.
 struct FXAAEffect {
@@ -1957,11 +1873,6 @@ struct ImageSpaceRenderer {
 
 extern ImageSpaceRenderer* ImageSpaceManager_pInstance;  // the image-space manager
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -2054,16 +1965,8 @@ bool Script_ToggleTAA(void* params, void* data, void* subject, void* containingR
 
 // @f4 0x14051a830
 namespace ns_Script_ToggleHDRCS {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
@@ -2287,16 +2190,8 @@ bool Script_ToggleWeaponCombinationBounds()
 
 // @f4 0x14051b010
 namespace ns_Script_SetThreadsMeshCombiner {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -2352,16 +2247,8 @@ bool Script_ToggleHandsCulled()
 
 // @f4 0x14051b0d0
 namespace ns_Script_ToggleBokeh {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -2400,16 +2287,8 @@ bool Script_ToggleBokeh(const SCRIPT_PARAMETER* parameters, const char* compiled
 
 // @f4 0x14051b130
 namespace ns_Script_ToggleLensFlare {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -2448,16 +2327,8 @@ bool Script_ToggleLensFlare(const SCRIPT_PARAMETER* parameters, const char* comp
 
 // @f4 0x14051b190
 namespace ns_Script_SetSSRIntensity {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -2507,16 +2378,8 @@ bool Cmd_SetSSRIntensity_Execute(const SCRIPT_PARAMETER* parameters, const char*
 
 // @f4 0x14051b230
 namespace ns_Script_SetSSRBlendingPower {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -2566,16 +2429,8 @@ bool Cmd_SetSSRBlendingPower_Execute(const SCRIPT_PARAMETER* parameters, const c
 
 // @f4 0x14051b2d0
 namespace ns_Script_SetSSRAngleThreshold {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -2625,16 +2480,8 @@ bool Cmd_SetSSRAngleThreshold_Execute(const SCRIPT_PARAMETER* parameters, const 
 
 // @f4 0x14051b370
 namespace ns_Script_SetSSREdgeFadeFactor {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -2684,16 +2531,8 @@ bool Cmd_SetSSREdgeFadeFactor_Execute(const SCRIPT_PARAMETER* parameters, const 
 
 // @f4 0x14051b410
 namespace ns_Script_SetSSRVerticalBlurPower {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -2743,16 +2582,8 @@ bool Cmd_SetSSRVerticalBlurPower_Execute(const SCRIPT_PARAMETER* parameters, con
 
 // @f4 0x14051b4b0
 namespace ns_Script_SetSSRVerticalAlignmentPower {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -2803,16 +2634,8 @@ bool Cmd_SetSSRVerticalAlignmentPower_Execute(const SCRIPT_PARAMETER* parameters
 
 // @f4 0x14051b550
 namespace ns_Script_SetSSRVerticalStretchingPower {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -2863,16 +2686,8 @@ bool Cmd_SetSSRVerticalStretchingPower_Execute(const SCRIPT_PARAMETER* parameter
 
 // @f4 0x14051b5f0
 namespace ns_Script_SetSSRRayStepScale {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -2922,16 +2737,8 @@ bool Cmd_SetSSRRayStepScale_Execute(const SCRIPT_PARAMETER* parameters, const ch
 
 // @f4 0x14051b690
 namespace ns_Script_ToggleZPrepass {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -3427,21 +3234,10 @@ public:
 class NiNode : public NiAVObject {};
 
 template<class T> class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {};
-template<class Event> class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
-template<class Event> struct BSTEventSource {
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*> pSinksA, pPendingRegistersA, pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
-class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class BSHandleRefObject : public NiRefObject {};
 template<unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
     unsigned value;
@@ -4167,8 +3963,6 @@ inline ConsoleLog* ConsoleLog::GetSingleton()
 // Whether script and condition functions print their results to the console (per thread).
 extern __declspec(thread) bool Script_m_bSystemOutput;
 
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
 
 // A script.  src: PC_PDB_2019 Script
 class Script {
@@ -4218,7 +4012,6 @@ public:
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
-class HandleManager;
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
     bool operator==(const BSUntypedPointerHandle& other) const { return bits == other.bits; }
@@ -4265,7 +4058,6 @@ template <> inline ObjectRefHandle BSPointerHandleManagerInterface<TESObjectREFR
     return created;
 }
 
-struct SCRIPT_PARAMETER;
 class ScriptLocals;
 class Script : public TESForm {
 public:
@@ -4628,9 +4420,6 @@ public:
     void PrintLine(const char* apFormat, ...) throw();
 };
 
-struct SCRIPT_PARAMETER;
-class TESObjectREFR;
-class ScriptLocals;
 
 // src: PC_PDB_2019 (Script)
 class Script
@@ -4674,8 +4463,6 @@ bool Script::ToggleAiDetection(const SCRIPT_PARAMETER* apParameters, const char*
 
 // @f4 0x14051dba0
 namespace ns_Script_ToggleAI {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
 
 class TESForm {
 public:
@@ -4817,39 +4604,10 @@ public:
     Handle kHandle;
 };
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class Script;
 class TESObjectREFR;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
 // src: PC_PDB_2019 (ExtraDataList::GetHeadTrackTargetExtra)
 class ExtraDataList
@@ -4933,18 +4691,9 @@ bool Script::ShowHeadTrackTarget(const SCRIPT_PARAMETER* apParameters, const cha
 // @f4 0x14051df50
 namespace ns_Script_ToggleHighProcess {
 // A reference.  src: RTTI
-class TESObjectREFR;
 // A console command parameter.  src: modding community (Buffout 4 PDB)
-struct SCRIPT_PARAMETER;
 // The local variables of a running script.  src: modding community (Buffout 4 PDB)
-class ScriptLocals;
 
-// The console's output.  src: modding community (Buffout 4 PDB)
-class ConsoleLog {
-public:
-    // ConsoleLog::PrintLine  // src: modding community (Buffout 4 PDB)
-    void ConsoleLog_PrintLine(const char* format, ...);
-};
 
 // The console's output.  src: reasoned
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -5019,16 +4768,8 @@ bool Script_ToggleLowProcess()
 
 // @f4 0x14051e050
 namespace ns_Script_ToggleMiddleLowProcess {
-struct SCRIPT_PARAMETER;
 class Script;
-class ScriptLocals;
-class TESObjectREFR;
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;                 // the process lists singleton
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
@@ -5047,16 +4788,8 @@ bool Cmd_ToggleMiddleLowProcess_Execute(const SCRIPT_PARAMETER* paramInfo, const
 
 // @f4 0x14051e0c0
 namespace ns_Script_ToggleMiddleHighProcess {
-struct SCRIPT_PARAMETER;
 class Script;
-class ScriptLocals;
-class TESObjectREFR;
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;                 // the process lists singleton
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
@@ -5075,16 +4808,8 @@ bool Cmd_ToggleMiddleHighProcess_Execute(const SCRIPT_PARAMETER* paramInfo, cons
 
 // @f4 0x14051e130
 namespace ns_Script_ToggleAISchedules {
-struct SCRIPT_PARAMETER;
 class Script;
-class ScriptLocals;
-class TESObjectREFR;
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;                 // the process lists singleton
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
@@ -5197,16 +4922,8 @@ bool Script::SpeakSoundFunction(const SCRIPT_PARAMETER* apParameters, const char
 
 // @f4 0x14051e370
 namespace ns_Script_ToggleScriptsFunction {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -5241,15 +4958,6 @@ bool Script_ToggleScriptsFunction(const SCRIPT_PARAMETER* parameters, const char
 
 // @f4 0x14051e3e0
 namespace ns_Script_ToggleGrassFunction {
-// An intrusive smart pointer.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // One row of a rotation matrix (padded to 16 bytes).
 struct Unknown_MatrixRow {
@@ -5413,9 +5121,6 @@ inline ConsoleLog* ConsoleLog::GetSingleton()
     return BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 }
 
-struct SCRIPT_PARAMETER;
-class TESObjectREFR;
-class ScriptLocals;
 
 // A script.  src: PC_PDB_2019 Script
 class Script {
@@ -5580,16 +5285,8 @@ bool Script_CenterOnCellFunction(const ScriptCommand* command, const uint8_t* da
 
 // @f4 0x14051e8f0
 namespace ns_Script_CenterOnExteriorFunction {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
@@ -5601,7 +5298,6 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
 
 class PlayerCharacter;
 class TES;
-class TESDataHandler;
 class TESWorldSpace;
 class TESObjectCELL;
 
@@ -5658,8 +5354,6 @@ bool Cmd_CenterOnExterior_Execute(const SCRIPT_PARAMETER* parameters, const char
 // @f4 0x14051ea30
 namespace ns_Script_CenterOnWorldFunction {
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
 class TESWorldSpace : public TESForm {
 public:
@@ -5749,16 +5443,8 @@ bool Script_FreezeRendererAccumulation()
 
 // @f4 0x14051eba0
 namespace ns_Script_ToggleOcclusion {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern bool BSShaderManager_bOcclusionQuery;         // whether geometry occlusion queries are enabled
@@ -5804,16 +5490,8 @@ bool Script_ResetMemContexts()
 
 // @f4 0x14051f4b0
 namespace ns_Script_OutputMemStatsFullWalk {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
@@ -5823,7 +5501,6 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
                    TESObjectREFR* refObject, TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals,
                    ...);
 
-class MemoryManager;
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -6135,16 +5812,8 @@ bool Script_OutputTextureUseMap()
 
 // @f4 0x14051fa00
 namespace ns_Script_OutputArchiveProfile {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
@@ -6284,9 +5953,6 @@ bool Script_RevertWorld()
 namespace ns_Script_ToggleDetectionStats {
 // src: PC_PDB_2019 0x14051fca0
 
-struct SCRIPT_PARAMETER;
-class TESObjectREFR;
-class ScriptLocals;
 
 template <unsigned int INDEX_BITS, unsigned int FLAG_BITS>
 class BSUntypedPointerHandle
@@ -6300,7 +5966,6 @@ class BSPointerHandle : public Handle
 {
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 struct BSPointerHandleManagerInterface
@@ -6558,7 +6223,6 @@ bool Script_SetTrilinearThreshold(void* a, void* b, void* c, void* d, void* e, v
 
 // @f4 0x140520150
 namespace ns_Script_SetVelFunction {
-class NiAVObject;
 
 // src: PC_PDB_2019 NiPoint3
 class NiPoint3 {
@@ -6721,8 +6385,6 @@ namespace bhkUtilFunctions {
 void AddVelocity(NiAVObject* apObject, const NiPoint3& arVelocity, bool abRecurse);
 }
 
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
 
 // A script.  src: PC_PDB_2019 Script, f4decomp_symbols.json
 class Script {
@@ -6827,16 +6489,8 @@ uint8_t Script_StepOneFrame()
 
 // @f4 0x140520570
 namespace ns_Script_ToggleFlyCam {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
@@ -7111,16 +6765,8 @@ bool Script_ToggleMultibound()
 
 // @f4 0x140520cb0
 namespace ns_Script_SetGlobalRadialBlur {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes command results to the console
@@ -7317,18 +6963,10 @@ public:
     virtual float GetModifier(int modifier, ActorValueInfo* info); // 38
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual void Unk_00();
-
-    volatile long refCount; // 08
-};
 
 class BSTEventSinkActiveGraph { public: virtual void Unk_00(); };
 class BSTEventSinkAnimationGraph { public: virtual void Unk_00(); };
 class BSTEventSinkInventoryList { public: virtual void Unk_00(); };
-class IAnimationGraphManagerHolder { public: virtual void Unk_00(); };
 
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,            // 20
@@ -7361,7 +6999,6 @@ class BaseValueSource : public TESForm,
 {
 };
 
-class ConsoleLog;
 
 enum
 {
@@ -7454,20 +7091,10 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // A form.  src: RTTI
-class TESForm;
 // A reference.  src: RTTI
-class TESObjectREFR;
 // A console command parameter.  src: modding community (Buffout 4 PDB)
-struct SCRIPT_PARAMETER;
 // The local variables of a running script.  src: modding community (Buffout 4 PDB)
-class ScriptLocals;
 
-// The console's output.  src: modding community (Buffout 4 PDB)
-class ConsoleLog {
-public:
-    // ConsoleLog::PrintLine  // src: modding community (Buffout 4 PDB)
-    void ConsoleLog_PrintLine(const char* format, ...);
-};
 
 // The console's output.  src: reasoned
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -7523,13 +7150,9 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // A form.  src: RTTI
-class TESForm;
 // A reference.  src: RTTI
-class TESObjectREFR;
 // A console command parameter.  src: modding community (Buffout 4 PDB)
-struct SCRIPT_PARAMETER;
 // The local variables of a running script.  src: modding community (Buffout 4 PDB)
-class ScriptLocals;
 
 // Prints one quest (a function of an unnamed namespace); 0 stops the walk.  src: modding community (Buffout 4 PDB)
 int32_t ShowQuestsFunctor(TESForm* quest);
@@ -7567,16 +7190,8 @@ bool Script::ShowQuestsFunction(SCRIPT_PARAMETER*, const char*, TESObjectREFR*, 
 
 // @f4 0x140521e30
 namespace ns_Script_ShowFunction {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -7605,14 +7220,7 @@ bool Cmd_Show_Execute(const SCRIPT_PARAMETER* parameters, const char* compiledPa
 namespace ns_Script_SetPapyrusQuestVariable {
 // src: PC_PDB_2019 0x1405220c0
 
-struct SCRIPT_PARAMETER {
-    const char* pParamName;         // +0
-    unsigned int eParamType;        // +8
-    bool bOptional;                 // +0xc
-};
 
-class TESObjectREFR;
-class ScriptLocals;
 
 class Script : public TESForm {
 public:
@@ -7824,9 +7432,6 @@ bool Cmd_ShowQuestAliases_Execute(const SCRIPT_PARAMETER* parameters, const char
 
 // @f4 0x140522350
 namespace ns_Script_SetQuestAliasesFunction {
-struct SCRIPT_PARAMETER;
-class TESObjectREFR;
-class ScriptLocals;
 class BGSStoryEvent;
 class PeriodicUpdateTimer;
 
@@ -7976,16 +7581,8 @@ bool Cmd_ClearQuestAliases_Execute(const SCRIPT_PARAMETER* parameters, const cha
 
 // @f4 0x140522490
 namespace ns_Script_PlayExplosionFunction {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
@@ -7995,7 +7592,6 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
                    TESObjectREFR* refObject, TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals,
                    ...);
 
-class NiAVObject;
 
 // The reference class's virtual functions up to slot 140 (vtable offset 0x460); the earlier slots are not used here.
 class TESObjectREFRVirtuals140 {
@@ -8318,16 +7914,8 @@ bool Script_ShowAnimFunction()
 
 // @f4 0x140522610
 namespace ns_Script_Show1stPersonFunction {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
@@ -8596,16 +8184,8 @@ bool Cmd_Show1stPerson_Execute(const SCRIPT_PARAMETER* parameters, const char* c
 
 // @f4 0x140522ad0
 namespace ns_Script_SaveGame_Script {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -8658,16 +8238,8 @@ bool Cmd_SaveGame_Execute(const SCRIPT_PARAMETER* parameters, const char* compil
 
 // @f4 0x140522be0
 namespace ns_Script_LoadGame_Script {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -8755,21 +8327,13 @@ bool Script_DisplayPlayerIDs()
 // @f4 0x140522d40
 namespace ns_Script_SetDisplayPlayerID {
 class BGSSaveLoadManager;
-class BSFixedString;
 class ConsoleLog;
-struct SCRIPT_PARAMETER;
 class Script;
-class ScriptLocals;
-class TESObjectREFR;
 bool Script_SetDisplayPlayerID(uint8_t *a1,char *a2,uint8_t *a3, uint8_t *a4,uint8_t *a5,uint8_t *a6,float *a7, uint32_t *a8);
 class BGSSaveLoadManager {
 public:
     void GetDisplayPlayerName(unsigned __int64, BSFixedString &) const;
     void ChangeDisplayPlayerID(unsigned __int64);
-};
-class BSFixedString {
-public:
-    char const * QString() const;
 };
 class ConsoleLog {
 public:
@@ -8839,16 +8403,8 @@ bool Script_ExportGameComment()
 
 // @f4 0x140522e90
 namespace ns_Script_ToggleCellNode {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -8960,16 +8516,8 @@ bool Cmd_ToggleCellNode_Execute(const SCRIPT_PARAMETER* parameters, const char* 
 
 // @f4 0x140523030
 namespace ns_Script_ToggleTrees {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -9002,7 +8550,6 @@ namespace ns_Script_ReloadShaders {
 struct ScriptParameters;
 struct ObjectReference;
 struct Script;
-struct ScriptLocals;
 struct Shader {
     virtual void Method0();
     virtual void Method1();
@@ -9548,7 +9095,6 @@ inline ConsoleLog* ConsoleLog::GetSingleton()
     return BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 }
 
-struct SCRIPT_PARAMETER;
 class ScriptLocals;
 
 // A script.  src: PC_PDB_2019 Script
@@ -9631,7 +9177,6 @@ bool Cmd_SetCinematicParam_Execute(const SCRIPT_PARAMETER* parameters, const cha
 
 // @f4 0x1405249a0
 namespace ns_Script_SetTintParamFunction {
-class TESObjectREFR;
 
 // src: PC_PDB_2019 ImageSpaceBaseData
 struct ImageSpaceBaseData {
@@ -9663,8 +9208,6 @@ inline ConsoleLog* ConsoleLog::GetSingleton()
     return BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 }
 
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
 
 // A script.  src: PC_PDB_2019 Script, f4decomp_symbols.json
 class Script {
@@ -9765,16 +9308,8 @@ bool Cmd_SetHDRParam_Execute(const SCRIPT_PARAMETER* parameters, const char* com
 
 // @f4 0x140524bc0
 namespace ns_Script_PrintHDRParamFunction {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -9949,16 +9484,8 @@ bool Script_ResetForceEnabledPlayerControls(void* context, void* const& item)
 namespace ns_Script_PlayVATSCamerasFunction {
 // src: PC_PDB_2019 0x140524f30
 
-struct SCRIPT_PARAMETER;
-class TESObjectREFR;
-class ScriptLocals;
 class BGSCameraPath;
 
-// A loaded form: its type code sits at +0x1a.
-struct Form {
-    uint8_t unk00[0x1a];
-    uint8_t formType;
-};
 
 class Script {
 public:
@@ -10011,9 +9538,6 @@ bool Script::PlayVATSCamerasFunction(const SCRIPT_PARAMETER* apParameters, const
 
 // @f4 0x140525010
 namespace ns_Script_ShowQuestLogFunction {
-struct SCRIPT_PARAMETER;
-class TESObjectREFR;
-class ScriptLocals;
 class TESQuestStageItem;
 class TESQuest;
 
@@ -10059,16 +9583,8 @@ bool Script::ShowQuestLogFunction(const SCRIPT_PARAMETER* apParameters, const ch
 
 // @f4 0x140525180
 namespace ns_Script_ShowFullQuestLogFunction {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
@@ -10152,8 +9668,6 @@ bool Cmd_ShowFullQuestLog_Execute(const SCRIPT_PARAMETER* parameters, const char
 namespace ns_Script_ShowQuestTargetsFunction {
 class TESQuest;
 class QuestTargetArray;
-class TESObjectREFR;
-struct SCRIPT_PARAMETER;
 
 // One slot of the quest-target scatter table: the quest key, its target array and the next slot in the chain.
 struct BSTScatterTableEntry
@@ -10970,16 +10484,8 @@ bool Script::SetInChargenFunction(const SCRIPT_PARAMETER* apParameters, const ch
 
 // @f4 0x1405257d0
 namespace ns_Script_ToggleWaterSystem {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -11117,20 +10623,10 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // A form.  src: RTTI
-class TESForm;
 // A reference.  src: RTTI
-class TESObjectREFR;
 // A console command parameter.  src: modding community (Buffout 4 PDB)
-struct SCRIPT_PARAMETER;
 // The local variables of a running script.  src: modding community (Buffout 4 PDB)
-class ScriptLocals;
 
-// The console's output.  src: modding community (Buffout 4 PDB)
-class ConsoleLog {
-public:
-    // ConsoleLog::PrintLine  // src: modding community (Buffout 4 PDB)
-    void ConsoleLog_PrintLine(const char* format, ...);
-};
 
 // The console's output.  src: reasoned
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -11386,16 +10882,8 @@ bool Script_SetTreeMipmapBias()
 
 // @f4 0x140525b80
 namespace ns_Script_ForceCloseFile {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
@@ -11593,16 +11081,8 @@ bool Script_ToggleDecalDebug()
 
 // @f4 0x140526280
 namespace ns_Script_ToggleDecalRendering {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -11758,16 +11238,8 @@ bool Script_ResetDialogueFlags(ResetDialogueFlagsParam* param, const char* scrip
 
 // @f4 0x140526430
 namespace ns_Script_SetRaceFunction {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
@@ -11777,9 +11249,7 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
                    TESObjectREFR* refObject, TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals,
                    ...);
 
-class Actor;
 class PlayerCharacter;
-class TESForm;
 class TESRace;
 
 extern PlayerCharacter* pPlayer_2;  // the player
@@ -11894,16 +11364,8 @@ bool Cmd_EnableRumble_Execute(const SCRIPT_PARAMETER* parameters, const char* co
 
 // @f4 0x140526630
 namespace ns_Script_ToggleDepthBiasFunction {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -12019,16 +11481,8 @@ bool Cmd_SetMPSParticleMax_Execute(const SCRIPT_PARAMETER* parameters, const cha
 
 // @f4 0x140526a80
 namespace ns_Script_SetTaskThreadSleepFunction {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -12058,16 +11512,8 @@ bool Cmd_SetTaskThreadSleep_Execute(const SCRIPT_PARAMETER* parameters, const ch
 
 // @f4 0x140526b00
 namespace ns_Script_SetTaskThreadUpdateSleepFunction {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -12868,10 +12314,7 @@ bool Script_SetTreeLeafAmplitude(const void* apParameters, const char* apCompile
 
 // @f4 0x140527440
 namespace ns_Script_SetTreeLeafFrequency {
-struct SCRIPT_PARAMETER;
 class Script;
-class ScriptLocals;
-class NiAVObject;
 
 class TESBoundObject : public TESForm {};
 
@@ -13245,16 +12688,8 @@ bool Script_ToggleMemory()
 
 // @f4 0x140527970
 namespace ns_Script_FileStreamerStats {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -13370,9 +12805,6 @@ bool Script_SetActionCompleteConsoleFunction()
 
 // @f4 0x140527ac0
 namespace ns_Script_SetConsoleScopeQuestConsoleFunction {
-struct SCRIPT_PARAMETER;
-class TESObjectREFR;
-class ScriptLocals;
 class TESQuest : public TESForm {};
 
 extern __declspec(thread) bool Script_m_bSystemOutput;   // the calling thread's "console output enabled" flag
@@ -13427,8 +12859,6 @@ bool Script::SetConsoleScopeQuestConsoleFunction(const SCRIPT_PARAMETER* apParam
 
 // @f4 0x140527bb0
 namespace ns_Script_GetDistanceFromActorsPath {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
 class Actor;
 
 class BSPathingLocation
@@ -13570,16 +13000,8 @@ bool Script_KillAllProjectilesFunction()
 
 // @f4 0x140527e90
 namespace ns_Script_PlayTerrainEffect {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
@@ -13589,8 +13011,6 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
                    TESObjectREFR* refObject, TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals,
                    ...);
 
-class MemoryManager;
-class ProcessLists;
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -13703,20 +13123,11 @@ bool Cmd_PlayTerrainEffect_Execute(const SCRIPT_PARAMETER* parameters, const cha
 
 // @f4 0x140527fe0
 namespace ns_Script_SetFormKnown {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
-class TESForm;
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);        // looks a form up by its id
 TESForm* TESForm_GetFormByEditorID_char(const char* editorID);   // looks a form up by its editor id
@@ -13837,8 +13248,6 @@ bool Script_SaveHavokSnapshot()
 
 // @f4 0x140529090
 namespace ns_Script_SetNPCWeight {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
 class TESNPC;
 
 class NiPoint3 {
@@ -14118,16 +13527,8 @@ char __fastcall Script_DumpPapyrusPersistenceInfo(const SCRIPT_PARAMETER *apPara
 
 // @f4 0x1405294c0
 namespace ns_Script_DumpPapyrusEventRegistrations {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
@@ -14137,7 +13538,6 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
                    TESObjectREFR* refObject, TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals,
                    ...);
 
-class TESForm;
 class PapyrusProfiler;
 class BGSBaseAlias;
 
@@ -14365,16 +13765,8 @@ bool Cmd_ShowHighMaxHeights_Execute(const SCRIPT_PARAMETER* parameters, const ch
 
 // @f4 0x1405297d0
 namespace ns_Script_EnableStoryManagerLoggingFunction {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
@@ -14536,8 +13928,6 @@ bool Script_ToggleAnimationOverlay()
 
 // @f4 0x140529a10
 namespace ns_Script_ChangeAnimationArchetype {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
 
 class BGSKeyword
 {
@@ -14712,8 +14102,6 @@ bool Script::ChangeAnimationArchetype(const SCRIPT_PARAMETER* apParameters, cons
 
 // @f4 0x140529c20
 namespace ns_Script_ChangeAnimationFlavor {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
 
 class BGSKeyword
 {
@@ -14888,16 +14276,8 @@ bool Script::ChangeAnimationFlavor(const SCRIPT_PARAMETER* apParameters, const c
 
 // @f4 0x140529e20
 namespace ns_Script_SetAngryWithPlayerFunction {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
@@ -14907,7 +14287,6 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
                    TESObjectREFR* refObject, TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals,
                    ...);
 
-class Actor;
 
 // The base form class's virtual functions up to GetFormEditorID (slot 58, vtable offset 0x1D0); the earlier slots are
 // not used here.
@@ -15126,8 +14505,6 @@ inline ConsoleLog* ConsoleLog::GetSingleton()
 // Whether script and condition functions print their results to the console (per thread).
 extern __declspec(thread) bool Script_m_bSystemOutput;
 
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
 
 // A script.  src: PC_PDB_2019 Script
 class Script {
@@ -15153,8 +14530,6 @@ bool Script::ForceRepathFunction(const SCRIPT_PARAMETER* apParameters, const cha
 
 // @f4 0x14052a020
 namespace ns_Script_ForcePathFailureFunction {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
 
 class ConsoleLog
 {
@@ -15492,8 +14867,6 @@ inline ConsoleLog* ConsoleLog::GetSingleton()
 // Whether script and condition functions print their results to the console (per thread).
 extern __declspec(thread) bool Script_m_bSystemOutput;
 
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
 
 // A script.  src: PC_PDB_2019 Script
 class Script {
@@ -15609,16 +14982,8 @@ bool Script_ResetInputEnableLayer(const ScriptParameter* parameters, const uint8
 
 // @f4 0x14052a630
 namespace ns_Script_AttachModFunction {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
@@ -15628,10 +14993,8 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
                    TESObjectREFR* refObject, TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals,
                    ...);
 
-class TESForm;
 class PlayerCharacter;
 class ExtraDataList;
-class BSExtraData;
 
 extern PlayerCharacter* pPlayer_2;  // the player
 
@@ -15684,16 +15047,8 @@ bool Cmd_AttachMod_Execute(const SCRIPT_PARAMETER* parameters, const char* compi
 
 // @f4 0x14052a780
 namespace ns_Script_RemoveModFunction {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
@@ -15703,14 +15058,10 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
                    TESObjectREFR* refObject, TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals,
                    ...);
 
-class TESForm;
 class PlayerCharacter;
 class ExtraDataList;
-class BSExtraData;
-class Actor;
 class TES;
 class TESObjectCELL;
-class NiAVObject;
 
 extern PlayerCharacter* pPlayer_2;  // the player
 extern TES* tes_2;              // the world/cell manager
@@ -16344,16 +15695,8 @@ bool Cmd_LinkLocations_Execute(const SCRIPT_PARAMETER* parameters, const char* c
 
 // @f4 0x14052aba0
 namespace ns_Script_ShowLinkedLocations {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
@@ -16363,7 +15706,6 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
                    TESObjectREFR* refObject, TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals,
                    ...);
 
-class TESForm;
 
 // The base form class's virtual functions up to GetFormEditorID (slot 58, vtable offset 0x1D0); the earlier slots are
 // not used here.
@@ -16495,8 +15837,6 @@ bool Cmd_ShowLinkedLocations_Execute(const SCRIPT_PARAMETER* parameters, const c
 // @f4 0x14052ad70
 namespace ns_Script_SetLinkedRef {
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 class BGSKeyword;
 
 class TESObjectREFR {
@@ -16533,8 +15873,6 @@ bool Cmd_SetLinkedRef_Execute(const SCRIPT_PARAMETER* parameters, const char* co
 #pragma push_macro("VF1")
 #pragma push_macro("VF10")
 namespace ns_Script_ResetContainer {
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
 enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_DEFAULT = 2 };
 
@@ -16685,8 +16023,6 @@ bool Cmd_SetSceneForDebug_Execute(const SCRIPT_PARAMETER* parameters, const char
 
 // @f4 0x14052aff0
 namespace ns_Script_PreloadExterior {
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
 class TESWorldSpace;
 
 
@@ -16897,16 +16233,8 @@ bool Script_SetBookViewport(const ScriptParameter* parameters, const uint8_t* by
 
 // @f4 0x14052b6d0
 namespace ns_Script_SetBookOffset {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -17039,12 +16367,8 @@ uint8_t Script_DumpPowerGridsFunction(uint64_t arg1, uint64_t arg2, uint64_t arg
 // @f4 0x14052b890
 namespace ns_Script_SetBoneTintRegionFunction {
 class ConsoleLog;
-struct SCRIPT_PARAMETER;
-enum SEX {};
 class Script;
-class ScriptLocals;
 class TESActorBase;
-class TESObjectREFR;
 class TESRace;
 namespace BGSCharacterMorph {
 class FacialBoneRegion;
@@ -17111,16 +16435,8 @@ bool Script_SetBoneTintRegionFunction(uint8_t *a1,char *a2,uint8_t *a3,uint8_t *
 
 // @f4 0x14052b9a0
 namespace ns_Script_GetHelloorGreeting {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
@@ -17370,16 +16686,8 @@ bool Script_ReserveLocFunction()
 
 // @f4 0x14052bde0
 namespace ns_Script_UpdateAwakeSound {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
@@ -17389,7 +16697,6 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
                    TESObjectREFR* refObject, TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals,
                    ...);
 
-class Actor;
 
 // The reference as an actor (form type 0x41), or NULL.
 inline Actor* AsActor(TESObjectREFR* ref)
@@ -17583,8 +16890,6 @@ inline ConsoleLog* ConsoleLog::GetSingleton()
     return BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 }
 
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
 
 // A script.  src: PC_PDB_2019 Script, f4decomp_symbols.json
 class Script {
@@ -17610,9 +16915,6 @@ bool Script::SetHarvestedFunction(const SCRIPT_PARAMETER* apParameters, const ch
 
 // @f4 0x14052c190
 namespace ns_Script_PauseSceneFunction {
-struct SCRIPT_PARAMETER;
-class TESObjectREFR;
-class ScriptLocals;
 class ConsoleLog {
 public:
     void PrintLine(const char* apFormat, ...);
@@ -17987,16 +17289,8 @@ bool Script_AuditionSoundDescriptor()
 
 // @f4 0x14052c970
 namespace ns_Script_PushSoundCategorySnapshot {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -18035,16 +17329,8 @@ bool Cmd_PushSoundCategorySnapshot_Execute(const SCRIPT_PARAMETER* parameters, c
 
 // @f4 0x14052ca10
 namespace ns_Script_RemoveSoundCategorySnapshot {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -18124,16 +17410,8 @@ extern "C" bool Script_TogglePreCulling()
 
 // @f4 0x14052cb50
 namespace ns_Script_HideNonOccluders {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
@@ -18145,7 +17423,6 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
 
 class TES;
 class PlayerCharacter;
-class NiAVObject;
 
 extern TES* tes_2;              // the world/cell manager
 extern PlayerCharacter* pPlayer_2;  // the player
@@ -18249,16 +17526,8 @@ bool ToggleContextRollOptimization() {
 
 // @f4 0x14052ccf0
 namespace ns_Script_SendDialogueEventFunction {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
@@ -18268,7 +17537,6 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
                    TESObjectREFR* refObject, TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals,
                    ...);
 
-class Actor;
 class BGSLocation;
 
 // The base form class's virtual functions up to GetFormEditorID (slot 58, vtable offset 0x1D0); the earlier slots are
@@ -18379,10 +17647,7 @@ bool Cmd_SendDialogueEvent_Execute(const SCRIPT_PARAMETER* parameters, const cha
 
 // @f4 0x14052ce50
 namespace ns_Script_SetForceSpeechChallengeSucceedFunction {
-struct SCRIPT_PARAMETER;
 class Script;
-class ScriptLocals;
-class TESObjectREFR;
 
 // stand-in: the owner of the speech challenge debug switches
 struct SpeechChallengeSettings {
@@ -18391,11 +17656,6 @@ struct SpeechChallengeSettings {
     bool m_alwaysFail;                  // 58
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, uint32_t& opcodeOffset,
     TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, ...);
@@ -18427,10 +17687,7 @@ bool Cmd_SetForceSpeechChallengeAlwaysSucceed_Execute(const SCRIPT_PARAMETER* pa
 
 // @f4 0x14052cf10
 namespace ns_Script_SetForceSpeechChallengeFailFunction {
-struct SCRIPT_PARAMETER;
 class Script;
-class ScriptLocals;
-class TESObjectREFR;
 
 // stand-in: the owner of the speech challenge debug switches
 struct SpeechChallengeSettings {
@@ -18439,11 +17696,6 @@ struct SpeechChallengeSettings {
     bool m_alwaysFail;                  // 58
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, uint32_t& opcodeOffset,
     TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, ...);
@@ -18493,16 +17745,8 @@ bool Script_CaptureMessages()
 
 // @f4 0x14052cff0
 namespace ns_Script_ToggleDynamicObjectQueryManagerFunction {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -18524,16 +17768,8 @@ bool Script_ToggleDynamicObjectQueryManagerFunction(const SCRIPT_PARAMETER* para
 
 // @f4 0x14052d040
 namespace ns_Script_ScrapAllFunction {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -18555,16 +17791,8 @@ bool Script_ScrapAllFunction(const SCRIPT_PARAMETER* parameters, const char* com
 
 // @f4 0x14052d090
 namespace ns_Script_GetBudgetCountsFunction {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -18625,16 +17853,8 @@ bool Script_ToggleLookAtDebugFunction()
 
 // @f4 0x14052d160
 namespace ns_Script_ToggleMTAFunction {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -18656,10 +17876,7 @@ bool Script_ToggleMTAFunction(const SCRIPT_PARAMETER* parameters, const char* co
 
 // @f4 0x14052d1b0
 namespace ns_Script_SetVoiceTypeFunction {
-struct SCRIPT_PARAMETER;
 class Script;
-class ScriptLocals;
-class TESForm;
 class ExtraDataList;
 
 class TESObjectREFR
@@ -18722,16 +17939,8 @@ bool Cmd_SetVoiceType_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scr
 
 // @f4 0x14052d260
 namespace ns_Script_CommandedActivate {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
@@ -18741,7 +17950,6 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
                    TESObjectREFR* refObject, TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals,
                    ...);
 
-class Actor;
 class PlayerCharacter;
 
 extern PlayerCharacter* pPlayer_2;  // the player
@@ -18867,16 +18075,8 @@ bool Cmd_CommandedActivate_Execute(const SCRIPT_PARAMETER* parameters, const cha
 
 // @f4 0x14052d3f0
 namespace ns_Script_StoreInWorkshopFunction {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
@@ -18886,7 +18086,6 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
                    TESObjectREFR* refObject, TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals,
                    ...);
 
-class TESForm;
 
 // The base form class's virtual functions up to GetFormEditorID (slot 58, vtable offset 0x1D0); the earlier slots are
 // not used here.

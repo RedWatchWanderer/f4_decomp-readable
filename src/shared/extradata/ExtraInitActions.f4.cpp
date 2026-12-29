@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <stdio.h>
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x140044970
 namespace ns_InitActionI_Append {
@@ -150,17 +151,6 @@ public:
     T* pPtr;
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    virtual void Unk01(); virtual void Unk02(); virtual void Unk03(); virtual void Unk04();
-    virtual void Unk05(); virtual void Unk06(); virtual void Unk07(); virtual void Unk08();
-    virtual void Unk09(); virtual void Unk10(); virtual void Unk11(); virtual void Unk12();
-    virtual void AddChange(uint32_t auiChangeFlags);
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
 
 class TESObjectREFR : public TESForm {
 public:

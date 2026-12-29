@@ -19,6 +19,11 @@
 #include "shared/RefObj.h"
 #include "shared/SavedContext.h"
 #include "shared/ScatterTable.h"
+#include "NiAVObject.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
+#include "BSTArray_inst.h"
+#include "shared/HashEntry.h"
 
 // @f4 0x1424a4370
 namespace ns_BSPathManagerUtils_QIsTaskletThread {
@@ -1070,7 +1075,6 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 }
 
-class BSPathingRequest;
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* self);   // LockForWrite
 void BSReadWriteLock_UnlockWrite(BSReadWriteLock* self);   // UnlockWrite
@@ -1101,11 +1105,6 @@ struct BSAutoLockSpinPolicy {
     }
 };
 
-template <class T>
-struct BSAutoLockWriteLockPolicy {
-    static void Lock(T& arLock) { BSReadWriteLock_LockForWrite(&arLock); }
-    static void Unlock(T& arLock) { BSReadWriteLock_UnlockWrite(&arLock); }
-};
 
 class PathingTaskData
 {
@@ -1925,22 +1924,8 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A request for a path.  src: modding community (Buffout 4 PDB, name)
-class BSPathingRequest;
 
 // The work of one pathing task.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (flags at +0x68,
 // +0x69 and +0x6c)
@@ -2168,19 +2153,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // The reference count policy of a smart pointer.  src: modding community (Buffout 4 PDB, name)
 template <class T>
@@ -2197,7 +2169,6 @@ public:
 };
 
 // A request for a path.  src: modding community (Buffout 4 PDB, name)
-class BSPathingRequest;
 
 // The work of one pathing task.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (flags at +0x68,
 // +0x69 and +0x6d)
@@ -2289,12 +2260,6 @@ void TaskTable::BSTScatterTableBase_ForEachImpl_lambda_86052b62<AddPhysicsJobs>(
 
 // @f4 0x1424a8ee0
 namespace ns_BSTScatterTableKernel_GetAt_BSPathingRequest_PathingTaskData_NoOpPreviousValueFunctor {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
 
 struct HashTableHeader
 {
@@ -2758,7 +2723,6 @@ void* BSTLocklessQueue_ObjMultiProdCons_NiPointer_NiAVObject_256_0_ctor(void* ap
 
 // @f4 0x1424a9690
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_NiAVObject_512 {
-class NiAVObject;
 template <class T>
 class NiPointer {
 public:

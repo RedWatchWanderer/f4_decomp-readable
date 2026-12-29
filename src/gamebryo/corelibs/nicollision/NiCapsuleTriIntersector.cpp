@@ -6,40 +6,10 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "shared/NiBoundingVolume.h"
+#include "NiTransform.h"
 
 // @f4 0x141bfef60
 namespace ns_NiCapsuleTriIntersector_ctor {
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& kPt) : x(kPt.x), y(kPt.y), z(kPt.z) {}
-    NiPoint3& operator=(const NiPoint3& kPt)
-    {
-        x = kPt.x;
-        y = kPt.y;
-        z = kPt.z;
-        return *this;
-    }
-    NiPoint3& operator-=(const NiPoint3& kPt)
-    {
-        x -= kPt.x;
-        y -= kPt.y;
-        z -= kPt.z;
-        return *this;
-    }
-    NiPoint3 operator-(const NiPoint3& kPt) const
-    {
-        NiPoint3 kResult;
-        kResult.x = x - kPt.x;
-        kResult.y = y - kPt.y;
-        kResult.z = z - kPt.z;
-        return kResult;
-    }
-};
 
 extern NiPoint3 NiPoint3_ZERO;
 
@@ -124,7 +94,6 @@ namespace ns_NiCapsuleTriIntersector_Pseudodistance {
 // src: PC_PDB_2019 0x141bff120 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and local names, layouts)
 class NiStream;
-class NiTransform;
 
 // src: PDB 1.10.155 (members, constructors, assignment and the operators used here, with their parameters)
 class NiPoint3
@@ -205,21 +174,6 @@ public:
                          float& fTriParm1);
 };
 
-// src: PDB 1.10.155 (virtual slots 0 to 9 and their names)
-class NiBoundingVolume
-{
-public:
-    virtual void LoadBinary(NiStream&);
-    virtual void SaveBinary(NiStream&);
-    virtual ~NiBoundingVolume();
-    virtual int Type() const;
-    virtual unsigned WhichObjectIntersect() const;
-    virtual void UpdateWorldData(const NiBoundingVolume&, const NiTransform&) = 0;
-    virtual NiBoundingVolume* Create() const = 0;
-    virtual NiBoundingVolume* Clone() const = 0;
-    virtual void Copy(const NiBoundingVolume&) = 0;
-    virtual bool operator==(const NiBoundingVolume&) const = 0;
-};
 
 // src: PDB 1.10.155 (base, members, GetSegment)
 class NiCapsuleBV : public NiBoundingVolume

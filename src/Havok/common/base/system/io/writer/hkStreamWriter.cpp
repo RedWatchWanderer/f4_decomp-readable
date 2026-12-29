@@ -7,14 +7,6 @@ namespace ns_hkStreamWriter_seekTellSupported {
 // src: PC_PDB_2019 0x1416dc4c0
 // hkStreamWriter::isBuffered - reports false by default.
 
-class hkBool
-{
-public:
-	char m_bool; // src: PDB 1.10.155
-
-	hkBool() {}
-	hkBool(bool b) : m_bool(static_cast<char>(b)) {}
-};
 
 class hkStreamWriter
 {

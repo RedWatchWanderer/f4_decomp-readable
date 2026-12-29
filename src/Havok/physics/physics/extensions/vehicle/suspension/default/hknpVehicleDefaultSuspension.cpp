@@ -4,37 +4,16 @@
 #include "havok_base.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "shared/hknpThreadSafetyCheck.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141f968d0
 namespace ns_hknpVehicleDefaultSuspension_calcSuspension {
-// src: PC_PDB_2019 (hknpThreadSafetyCheck: read access is taken around every body and motion lookup)
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 struct hknpBodyIdBaseDiscriminant;
 struct hknpMotionIdBaseDiscriminant;
 
-// The handles of a physics body and of a motion (0x7FFFFFFF is the invalid id).
-struct hknpBodyId : public hkHandle<hkUint32, 0x7FFFFFFF, hknpBodyIdBaseDiscriminant>
-{
-};
-struct hknpMotionId : public hkHandle<hkUint32, 0x7FFFFFFF, hknpMotionIdBaseDiscriminant>
-{
-};
 
-// One physics body (0x90 bytes); only the members used here.
-struct hknpBody
-{
-
-    hkTransformf     m_transform;   // 0x00
-    unsigned char    unk40[0x28];
-    hknpMotionId     m_motionId;    // 0x68
-    unsigned char    unk6c[0x24];
-};
 
 // The motion of a body (0x80 bytes); only the members used here.
 class hknpMotion

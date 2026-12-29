@@ -9,6 +9,7 @@
 #include <string.h>
 #include "NiMatrix3.h"
 #include "NiTransform.h"
+#include "NiObject.h"
 
 // @f4 0x141c3f800
 namespace ns_NiMorphData_LinkObject {
@@ -146,15 +147,6 @@ namespace ns_NiMorphData_IsEqual {
 // target must compare equal over its vertex block.
 
 
-// Base of every game object: a vtable pointer plus the reference counter.
-class NiObject
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);
-
-    unsigned int m_uiRefCount;   // 0x08
-    unsigned int m_uiUnknown;    // 0x0c
-};
 
 class NiMorphData : public NiObject
 {

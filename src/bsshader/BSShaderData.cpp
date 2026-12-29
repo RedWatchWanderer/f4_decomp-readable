@@ -12,6 +12,8 @@
 #include "shared/ConstructedObject.h"
 #include "shared/HandleOwner.h"
 #include "shared/NiColor.h"
+#include "shared/NiColorA.h"
+#include "NiPointer.h"
 
 // @f4 0x1427bd630
 namespace ns_BSShaderData_ctor {
@@ -34,24 +36,7 @@ struct BSIntrusiveRefCounted {
     uint32_t refCount;
 };
 
-struct NiColor {
-    NiColor() {}
-    NiColor(float rr, float gg, float bb) : r(rr), g(gg), b(bb) {}
 
-    float r;
-    float g;
-    float b;
-};
-
-struct NiColorA {
-    NiColorA() {}
-    NiColorA(float rr, float gg, float bb, float aa) : r(rr), g(gg), b(bb), a(aa) {}
-
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 struct NiPoint2 {
     NiPoint2() {}
@@ -2427,27 +2412,6 @@ struct MaterialTextureSet {
     long referenceCount;
 };
 
-// Reference-counted pointer to a texture set.
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* object)
-    {
-        T* previous = pointer;
-        if (previous != object) {
-            if (object)
-                object->IncRefCount();
-            pointer = object;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return pointer; }
-
-    T* pointer;
-};
 
 struct Material {
     uint32_t format;
@@ -2573,7 +2537,6 @@ struct Material {
     void BSShaderData_CopyTemplateData(const Material* arRhs);
 };
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);

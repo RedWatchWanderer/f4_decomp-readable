@@ -14,6 +14,13 @@
 #include <intrin.h>
 #include <stdlib.h>
 #include "BSScrapArray.h"
+#include "shared/XMMATRIX.h"
+#include "NiBound.h"
+#include "NiTransform.h"
+#include "NiPointer.h"
+#include "NiExtraData.h"
+#include "shared/NiTFlags.h"
+#include "shared/BSTArrayConstIterator.h"
 
 // @f4 0x140299a10
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -23,9 +30,6 @@ namespace ns_BSDismember_ProcessSegmentFaceCut {
 #define NIPOINT3A_SPECIAL_MEMBERS
 
 typedef __m128 XMVECTOR;
-struct XMMATRIX {
-  XMVECTOR r[4];
-};
 struct XMHALF4 {
   unsigned short x, y, z, w;
 };
@@ -603,7 +607,6 @@ class BSSubIndexTriShape;
 class BSTriShape;
 class NiAVObject;
 class NiAlphaProperty;
-class NiBound;
 class NiCloningProcess;
 class NiControllerManager;
 class NiCullingProcess;
@@ -617,7 +620,6 @@ class NiParticles;
 class NiRTTI;
 class NiStream;
 class NiSwitchNode;
-class NiTransform;
 class NiTriBasedGeom;
 class NiTriShape;
 class NiTriStrips;
@@ -633,9 +635,7 @@ namespace BSGraphics
     class IndexBuffer;
 }
 class BSGeometrySegmentSharedData;
-template <class T> class NiPointer;
 template <class T> class BSTSmartPointerIntrusiveRefCount;
-class NiExtraData;
 class NiExtraDataContainer;
 class NiProperty;
 class NiTimeController;
@@ -643,29 +643,7 @@ namespace BSSkin
 {
     class Instance;
 }
-// src: PDB 1.10.155 (class, member, method and parameter names, the size, 0x8)
-template <class T, class TOwner>
-class NiTFlags
-{
-public:
-    bool GetBit(unsigned __int64 aMask) const { return (Flags & aMask) != 0; }
 
-    unsigned __int64 Flags;
-};
-
-// src: PDB 1.10.155 (the class template, from its instance NiPointer<BSGeometrySegmentData> (the parameter names are ours), the destructor, the constructors, the copy assignment, members at their offsets, the size, 0x8)
-template <class T0>
-class NiPointer
-{
-public:
-    NiPointer(const NiPointer<T0>&);
-    NiPointer(T0* apObject);
-    NiPointer();
-    ~NiPointer();
-    NiPointer<T0>& operator=(const NiPointer<T0>& arPtr);
-
-    T0* m_pObject;
-};
 // src: PDB 1.10.155 (base, the destructor, the constructors, the copy assignment, virtual slots 2 to 39 (overload groups in descending slot order), static members, the size, 0x10)
 // src: PDB 1.10.155 (base, the destructor, the constructor, static members, the size, 0x28, gaps named by their offset)
 class NiObjectNET : public NiObject
@@ -795,29 +773,6 @@ namespace BSContainer
     };
 }
 
-// src: PDB 1.10.155 (class template, member, the destructor, the comparison, the dereference and the increment)
-template <class T>
-class BSTArrayConstIterator
-{
-    template <class TElement, class TArrayAllocator>
-    friend class BSTArray;
-
-public:
-    ~BSTArrayConstIterator() {}
-
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-protected:
-    BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
-
-    const T* pCurrent;
-};
 
 // src: PDB 1.10.155 (class template over the kit's allocator and base: begin, end and the member template ForEach)
 template <class T, class TAllocator>
@@ -959,7 +914,6 @@ public:
     T* m_pObject;
 };
 
-class NiTransform;
 
 class NiAVObject : public NiRefObject
 {
@@ -1102,29 +1056,6 @@ namespace ns_BSDismember_FindLoopFunctor_FindLoop {
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names are ours; bytes with no member names are gaps named by their offset)
 
-// src: PDB 1.10.155 (class template, member, the destructor, the comparison, the dereference and the increment)
-template <class T>
-class BSTArrayConstIterator
-{
-    template <class TElement, class TArrayAllocator>
-    friend class BSTArray;
-
-public:
-    ~BSTArrayConstIterator() {}
-
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-protected:
-    BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
-
-    const T* pCurrent;
-};
 
 // src: PDB 1.10.155 (class template, member, the destructor, the comparison, the dereference and the increment)
 template <class T>

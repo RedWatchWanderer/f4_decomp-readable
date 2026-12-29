@@ -7,16 +7,18 @@
 #include "TESForm.h"
 #include <new>
 #include <stdlib.h>
+#include "shared/BSTSetKeyValuePolicy.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSISoundOutputModel.h"
+#include "shared/BSISoundCategory.h"
 
 // @f4 0x1402ce060
 namespace ns_BGSCompoundSoundDef_InitItem {
 // Resolves the form IDs a compound sound definition was loaded with into the sound descriptor forms they name.
 
-class TESForm;
 class BGSSoundDescriptorForm;
 
 // src: PC_PDB_2019
-struct BSTSetKeyValuePolicy;
 
 // src: PC_PDB_2019
 template <class Key>
@@ -30,8 +32,6 @@ struct BSTScatterTableEntry {
 };
 
 // src: PC_PDB_2019
-template <class Entry>
-struct BSTScatterTableHeapAllocator;
 
 // src: PC_PDB_2019
 template <class Key, class Value, class KeyValuePolicy, class HashPolicy, class Allocator, uint32_t MinSize>
@@ -179,8 +179,6 @@ namespace ns_BGSCompoundSoundDef_lambda_9a949e21_operator_call {
 // src: PDB 1.10.155 (class, struct, member, method and layout names of the stand-in types; untouched ranges are gaps named by their offset)
 
 class BGSSoundDescriptorForm;
-class BSISoundOutputModel;
-class BSISoundCategory;
 
 namespace BSStringPool
 {

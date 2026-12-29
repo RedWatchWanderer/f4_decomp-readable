@@ -7,6 +7,7 @@
 #include "BSSimpleList.h"
 #include "Actor.h"
 #include "AIProcess.h"
+#include "BSFaceGenAnimationData.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
 template <class T> class NiPointer {
@@ -55,7 +56,6 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
   return spSmartPointerOut.m_pObject != 0;
 }
 
-class BSFaceGenAnimationData;
 class BSPathingAvoidNodeArray;
 class GuardActorPackageData;
 class GuardPackageData;

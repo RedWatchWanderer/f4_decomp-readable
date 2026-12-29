@@ -26,6 +26,18 @@
 #include "shared/BSISoundCategory.h"
 #include "shared/BSTArrayIteratorBase.h"
 #include "BSFixedString.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/TESRegionData.h"
+#include "shared/BGSLocalizedString.h"
+#include "BSTEventSource.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSTSetKeyValuePolicy.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "shared/BSISoundOutputModel.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x140c8be90
 namespace ns_TESAudio_InitSDM {
@@ -212,13 +224,7 @@ struct SpeechArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 extern SpeechArray TESAudio_VoiceCategoryMgmt_SpeakingA;
 
-struct BSTScatterTableDefaultKVStorage {};
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
-template <class K, class V, class S> struct BSTScatterTableEntry {
-    K key;
-    V value;
-    BSTScatterTableEntry* next;
-};
 template <class E> class BSTScatterTableScrapAllocator {
 public:
     void* pScrapHeap;
@@ -362,7 +368,6 @@ public:
   unsigned char flags;
 };
 
-class TESRegionData;
 class TESRegionDataList;
 class TESRegion {
 public:
@@ -1123,12 +1128,6 @@ public:
     uint8_t unknown000[0x8];
 };
 
-// src: PDB 1.10.155 (class BGSLocalizedString: its string member)
-class BGSLocalizedString
-{
-public:
-    BSFixedStringCS StringData;
-};
 
 // src: PDB 1.10.155 (the full-name component: its base and its member)
 class TESFullName : public BaseFormComponent
@@ -1195,7 +1194,6 @@ namespace TESAudio
     };
 }
 
-template <class TEvent> class BSTEventSource;
 
 // src: PDB 1.10.155 (members, the constructor)
 class MenuModeCounterChangedEvent
@@ -1548,52 +1546,7 @@ inline void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSFixedStri
               abFreeMemory);
 }
 
-// src: PDB 1.10.155 (class template BSTArrayConstIterator: the member, the protected constructor the array uses, the
-// destructor, the comparison, the dereference and the increment)
-template <class T>
-class BSTArrayConstIterator
-{
-    template <class TElement, class TArrayAllocator>
-    friend class BSTArray;
 
-public:
-    ~BSTArrayConstIterator() {}
-
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-protected:
-    BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
-
-    const T* pCurrent;
-};
-
-// src: PDB 1.10.155 (class template BSTArrayIterator: the base, the protected constructor the array uses, the
-// destructor, the dereference and the increment)
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-    template <class TElement, class TArrayAllocator>
-    friend class BSTArray;
-
-protected:
-    BSTArrayIterator(T* apItem) : BSTArrayConstIterator<T>(apItem) {}
-
-public:
-    ~BSTArrayIterator() {}
-
-    T& operator*() const { return *const_cast<T*>(this->pCurrent); }
-    BSTArrayIterator& operator++()
-    {
-        ++this->pCurrent;
-        return *this;
-    }
-};
 
 // src: PDB 1.10.155 (class template BSTArray over the kit's allocator and base: the constructor, the destructor, begin,
 // end, operator[], AddUninitialized, Add and Clear)
@@ -1890,7 +1843,6 @@ namespace
 namespace ns_RegisterAcousticChildMarker {
 // src: PC_PDB_2019 0x140c90be0
 
-class TESObjectREFR;
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle {
@@ -1930,18 +1882,6 @@ struct BSTScatterTableDefaultKVStorage {
     }
 };
 
-struct BSTSetKeyValuePolicy {
-    template <class E>
-    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
-    template <class E>
-    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
-    template <class E, class K, class V>
-    static void Construct(E& entry, const K& key, const V& value)
-    {
-        entry.first = key;
-        entry.second = value;
-    }
-};
 
 template <class K, class V, class Storage>
 struct BSTScatterTableEntry {
@@ -2247,7 +2187,6 @@ void RegisterAcousticChildMarker(BSPointerHandle<TESObjectREFR> aSpaceRef, BSPoi
 
 // @f4 0x140c90e40
 namespace ns_UnregisterAcousticChildMarker {
-class TESObjectREFR;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, 4 bytes)
 template <int IndexBits, int AgeBits>
@@ -2444,7 +2383,6 @@ namespace
 
 // @f4 0x140c90ff0
 namespace ns_UpdateAcousticChildMarkers {
-class TESObjectREFR;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, 4 bytes)
 template <int IndexBits, int AgeBits>
@@ -2725,13 +2663,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& aRhs) { this->iBits = aRhs.iBits; }
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -2744,9 +2675,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -2956,13 +2884,7 @@ public:
     void* pVTable;
 };
 
-class BSISoundCategory
-{
-public:
-    void* pVTable;
-};
 
-class BSISoundOutputModel;
 
 // src: PC_PDB_2019 (BGSReverbParameters: its BSIReverbType at 0x20)
 class BGSReverbParameters
@@ -3030,13 +2952,6 @@ enum BSEventNotifyControl
 template <class Event>
 class BSTEventSource;
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const Event& akEvent, BSTEventSource<Event>* apSource);
-};
 
 template <class Event>
 class BSTEventSource
@@ -3154,20 +3069,11 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& aruiCRC, unsigned __int64 auiData, unsigned int auiSeed);
 }
 
-struct BSTScatterTableDefaultKVStorage;
 
-template <class K, class V, class S>
-struct BSTScatterTableEntry {
-    K key;
-    V value;
-    BSTScatterTableEntry* pNext;
-};
 
 template <class K>
 struct BSTScatterTableDefaultHashPolicy;
 
-template <class E>
-struct BSTScatterTableHeapAllocator;
 
 template <class K, class V, class S, class H, class A, unsigned int N>
 struct BSTScatterTableTraits {

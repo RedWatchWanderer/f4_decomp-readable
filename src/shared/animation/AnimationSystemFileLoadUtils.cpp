@@ -9,6 +9,7 @@
 #include "shared/Group.h"
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
+#include "shared/FixedLengthMemoryManagementPol.h"
 
 // @f4 0x1407fe8c0
 namespace ns_AnimationSystemFileLoadUtils_lambda_3917b636_operator_call {
@@ -224,7 +225,6 @@ public:
   ~MemoryContext() { etMemContextS = saved; }
   unsigned saved;
 };
-class FixedLengthMemoryManagementPol;
 template <class T, unsigned N, class Policy> class BSStringT {
 public:
   T buffer[N];

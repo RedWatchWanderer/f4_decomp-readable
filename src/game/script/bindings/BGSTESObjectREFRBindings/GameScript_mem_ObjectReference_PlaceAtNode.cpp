@@ -1,6 +1,8 @@
 #include "NiMatrix3.h"
 #include "BSFixedString.h"
 #include "TESObjectREFR.h"
+#include "NiPoint3.h"
+#include "TESForm.h"
 
 namespace BSScript {
 class ICachedErrorMessage {
@@ -39,12 +41,8 @@ public:
   }
 };
 }
-class BSFixedString;
 class NiAVObject;
-class NiPoint3;
-class TESForm;
 class TESObjectCELL;
-class TESObjectREFR;
 class TESWorldSpace;
 extern class NiAVObject *BSUtilities_GetObjectByName(class NiAVObject *apScene, class BSFixedString const &aName,
                                        bool bTestScenegraph, bool abDefer);

@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include <string.h>
 #include "MemoryManager.h"
+#include "NiObject.h"
 
 // @f4 0x141ba3b50
 namespace ns_NiAVObject_dtor {
@@ -94,9 +95,6 @@ inline NiBound::NiBound() : m_kCenter(NiAVObject_NullBoundS.m_kCenter), m_fRadiu
     m_iRadiusAsInt = NiAVObject_NullBoundS.m_iRadiusAsInt;
 }
 
-class NiObject : public NiRefObject
-{
-};
 
 class NiObjectNET : public NiObject
 {

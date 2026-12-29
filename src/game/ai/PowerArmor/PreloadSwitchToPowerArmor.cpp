@@ -10,19 +10,19 @@
 #include "BSReadWriteLock.h"
 #include "TESObjectREFR.h"
 #include "Actor.h"
+#include "shared/TESModel.h"
+#include "SEX.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "NiPointer.h"
 
 // src: PDB 1.10.155 for every type, member and local name below unless tagged otherwise
 
 class ActorValueInfo;
 class TESBoundObject;
-class TESModel;
 class TESRace;
 
-enum SEX
-{
-    SEX_MALE = 0,
-    SEX_FEMALE = 1
-};
 
 enum IO_TASK_PRIORITY
 {
@@ -58,39 +58,11 @@ void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);   // BSReadWriteLock::
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);   // BSReadWriteLock::UnlockRead
 void BSReadWriteLock_UnlockWrite(BSReadWriteLock* lock);   // BSReadWriteLock::UnlockWrite
 
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& lock) { BSReadWriteLock_LockForRead(&lock); }
-    static void Unlock(T& lock) { BSReadWriteLock_UnlockRead(&lock); }
-};
 
-template <class T>
-struct BSAutoLockWriteLockPolicy
-{
-    static void Lock(T& lock) { BSReadWriteLock_LockForWrite(&lock); }
-    static void Unlock(T& lock) { BSReadWriteLock_UnlockWrite(&lock); }
-};
 
 typedef BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> BSAutoReadLock;
 typedef BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> BSAutoWriteLock;
 
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    explicit BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-    const T& operator*() const { return *pCurrent; }
-    const T* operator->() const { return pCurrent; }
-
-    const T* pCurrent;
-};
 
 template <class T, class Allocator>
 BSTArrayConstIterator<T> begin(const BSTArray<T, Allocator>& arArray)
@@ -141,26 +113,6 @@ public:
     unsigned char pad_0034[0x2c];
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 namespace TESModelDB
 {

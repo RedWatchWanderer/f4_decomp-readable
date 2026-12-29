@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <math.h>
+#include "BSTSingletonSDM.h"
 
 // @f4 0x1412b34c0
 namespace ns_SubtitleManager_operator_call {
@@ -81,8 +82,6 @@ public:
     T& operator[](unsigned index) { return static_cast<T*>(data)[index]; }
 };
 
-template<class T, class Storage> class BSTSingletonSDM { Storage singletonStorage; };
-struct BSTSingletonSDMOpStaticBuffer {};
 class SubtitleManager : public BSTSingletonSDM<SubtitleManager, BSTSingletonSDMOpStaticBuffer> {
     BSTArray<SubtitleInfo, BSTArrayHeapAllocator> SubtitlePriorityArray;
     unsigned hCurrentSpeaker;

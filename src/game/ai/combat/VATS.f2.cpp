@@ -23,6 +23,14 @@
 #include "NiPoint3.h"
 #include "BSSimpleList.h"
 #include "shared/Point3.h"
+#include "shared/BGSEquipIndex.h"
+#include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "BSTEventSource.h"
+#include "NiPoint3A.h"
+#include "TESObjectREFR.h"
+#include "shared/CombatTarget.h"
 
 // @f4 0x140fe3670
 namespace ns_VATS_GetTargetPos {
@@ -364,18 +372,6 @@ template <class T> class BGSObjectInstanceT : public BGSObjectInstance {
 public:
   ~BGSObjectInstanceT() throw() {}
 };
-class BGSEquipIndex {
-public:
-  unsigned uiIndex;
-};
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() {
-    if (!(_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) &
-          0x3ff))
-      DeleteThis();
-  }
-};
 class ActorValueInfo;
 class ActorValueOwner {
 public:
@@ -453,7 +449,6 @@ public:
       : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;
 
@@ -464,8 +459,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
@@ -559,7 +552,6 @@ struct TESDeathEvent {
   bool dead;
 };
 enum BSEventNotifyControl { Continue };
-template <class T> class BSTEventSource;
 template <class T> class BSTEventSink {
 public:
   virtual ~BSTEventSink();
@@ -689,10 +681,6 @@ class TESObjectWEAP {
 public:
   char weaponData[0x2cf];
   signed char eType;
-};
-class BGSEquipIndex {
-public:
-  unsigned index;
 };
 extern BGSEquipIndex BGSEquipIndex_INVALID;
 extern float fVATSRangedLongDistance_uValue_str, fVATSRangedLowHealthPercent_uValue_str, fVATSRangedPercentSneakKill_uValue_str, fVATSRangedPercentTargetNoThreat_uValue_str,
@@ -1104,14 +1092,6 @@ void SpendCriticalCharge()
 
 // @f4 0x140fe8190
 namespace ns_VATSUtils_HandleDeferredPath {
-class NiPoint3A
-{
-public:
-	float x;
-	float y;
-	float z;
-	float w;
-};
 struct BSPathingSolution
 {
 	float ComputeTotalPathLength() const;
@@ -1229,7 +1209,6 @@ extern "C" {
 }
 
 class Actor;
-class TESObjectREFR;
 
 template <class T>
 class NiPointer {
@@ -1285,7 +1264,6 @@ void VATSUtils::MoveToPathPosition(
 
 // @f4 0x140feb2a0
 namespace ns_IdentifyNearestCombatantFunctor_operator_call {
-class HandleManager;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -1303,30 +1281,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (adds one reference)
-    void IncRefCount()
-    {
-        _InterlockedIncrement(&m_uiRefCount);
-    }
-
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 class TESObjectCELL;
 
@@ -1407,7 +1361,6 @@ public:
     uint64_t unk10;                             // 10
 };
 
-class CombatTarget;
 
 // src: PC_PDB_2019 (CombatGroup; only the members up to MemberArray are used here)
 class CombatGroup

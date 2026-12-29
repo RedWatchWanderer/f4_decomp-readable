@@ -10,13 +10,13 @@
 #include "Actor.h"
 #include "SCRIPT_PARAMETER.h"
 #include "ScriptLocals.h"
+#include "shared/HandleManager.h"
+#include "shared/BSPointerHandleManagerInterface.h"
 
 class NiAVObject;
 class TESActorBase;
 class TESContainer;
 class ModelLoader;
-class HandleManager;
-template <class T, class Manager> class BSPointerHandleManagerInterface;
 
 extern "C" {
 // Q14: This call does not unwind through the read lock.

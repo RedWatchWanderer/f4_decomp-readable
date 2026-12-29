@@ -12,6 +12,17 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "shared/hknpConstraintIdDiscriminant.h"
+#include "shared/hkPtrAndInt.h"
+#include "shared/hkSignal2.h"
+#include "shared/hkBitFieldStorage.h"
+#include "shared/hkBitFieldBase.h"
+#include "hkAabb16.h"
+#include "shared/hkSignal.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpBroadPhase.h"
+#include "shared/hknpSimulation.h"
+#include "shared/hknpStepInput.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x141a745f0
 namespace ns_hknpRagdollMotorController_ctor {
@@ -216,14 +227,9 @@ namespace ns_hknpRagdollMotorController_updateMotors {
 #endif
 template<class T0> class hkBlockStream;
 template<class T0> struct hkSignal1;
-template<class T0, class T1, int V2> class hkPtrAndInt;
-template<class T0, class T1> struct hkSignal2;
 template<class T0, class T1, class T2> struct hkSignal3;
-template<class T0> struct hkBitFieldStorage;
-template<class T0> class hkBitFieldBase;
 struct _RTL_CRITICAL_SECTION;
 struct _RTL_CRITICAL_SECTION_DEBUG;
-struct hkAabb16;
 class hkBitField;
 class hkBlockStreamAllocator;
 namespace hkBlockStreamBase {
@@ -236,18 +242,14 @@ class hkCriticalSection;
 class hkIntSpaceUtil;
 class hkPrimaryCommandDispatcher;
 class hkSecondaryCommandDispatcher;
-struct hkSignal;
 struct hkSlot;
 class hkaBone;
 class hkaSkeleton;
 class hknpActionManager;
-class hknpBody;
 struct hknpBodyCinfo;
-struct hknpBodyId;
 struct hknpBodyIdBaseDiscriminant;
 class hknpBodyManager;
 class hknpBodyQualityLibrary;
-class hknpBroadPhase;
 class hknpBroadPhaseConfig;
 class hknpCollisionCacheManager;
 class hknpCollisionDispatcher;
@@ -258,19 +260,13 @@ class hknpConstraintAtomSolver;
 class hknpConstraintCinfo;
 class hknpConstraintManager;
 class hknpContactConstraintSolver;
-struct hknpContactSolverType;
 class hknpDeactivationManager;
 class hknpEventDispatcher;
 class hknpInternalCommandProcessor;
-class hknpMaterial;
 class hknpMaterialLibrary;
-class hknpModifierManager;
-class hknpMotion;
 struct hknpMotionCinfo;
-struct hknpMotionId;
 struct hknpMotionIdBaseDiscriminant;
 class hknpMotionManager;
-class hknpMotionProperties;
 class hknpMotionPropertiesLibrary;
 class hknpNullShapeTagCodec;
 class hknpPhysicsSystem;
@@ -280,17 +276,13 @@ class hknpPostSolveTask;
 class hknpRagdoll;
 class hknpRagdollController;
 class hknpRagdollMotorController;
-class hknpShape;
 class hknpShapeManager;
 class hknpShapeTagCodec;
-class hknpSimulation;
 class hknpSimulationContext;
 class hknpSolverData;
 class hknpSolverSumVelocity;
 class hknpSolverVelocity;
 class hknpSpaceSplitter;
-struct hknpStepInput;
-class hknpThreadSafetyCheck;
 class hknpWorld;
 struct hknpWorldCinfo;
 struct hknpWorldSignals;
@@ -397,12 +389,6 @@ public:
 	hkVector4f m_bitScaleInv;
 	hkAabb m_aabb;
 };
-struct hknpBodyId : public hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>
-{
-	hknpBodyId() {}
-	explicit hknpBodyId(int value) : hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>(value) {}
-	hknpBodyId(const hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>& handle) : hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>(handle) {}
-};
 class hknpBodyManager
 {
 public:
@@ -438,16 +424,6 @@ public:
 	unsigned int m_numAllocatedConstraints;
 	unsigned int m_numDestroyedConstraints;
 	hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> m_peakConstraintId;
-};
-struct hknpContactSolverType
-{
-	enum Enum {};
-};
-struct hknpMotionId : public hkHandle<unsigned int,2147483647,hknpMotionIdBaseDiscriminant>
-{
-	hknpMotionId() {}
-	explicit hknpMotionId(int value) : hkHandle<unsigned int,2147483647,hknpMotionIdBaseDiscriminant>(value) {}
-	hknpMotionId(const hkHandle<unsigned int,2147483647,hknpMotionIdBaseDiscriminant>& handle) : hkHandle<unsigned int,2147483647,hknpMotionIdBaseDiscriminant>(handle) {}
 };
 class hknpMotionManager
 {
@@ -485,20 +461,6 @@ class hkCriticalSection
 {
 public:
 	_RTL_CRITICAL_SECTION m_section;
-};
-class hknpThreadSafetyCheck
-{
-public:
-	struct State;
-	struct State
-	{
-		unsigned int m_numReaders : 5;
-		unsigned int m_numWriters : 3;
-		unsigned int m_writerThreadId : 24;
-	};
-	hknpThreadSafetyCheck::State m_state;
-	hkCriticalSection m_criticalSection;
-	hkBool m_enabled;
 };
 struct hknpWorldCinfo
 {
@@ -552,10 +514,6 @@ struct hkSlot
 	virtual ~hkSlot();
 	hkPtrAndInt<hkSlot,unsigned int,3> m_next;
 	void* m_object;
-};
-struct hkSignal
-{
-	hkPtrAndInt<hkSlot,unsigned int,3> m_slots;
 };
 template<> struct hkSignal1<hknpWorld *> : public hkSignal
 {

@@ -1,7 +1,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
+#include "shared/SWFToCodeFunctionHandler.h"
 class Actor;
-class BSTArrayHeapAllocator;
 class BackgroundScreenModel;
 class HUDModeType;
 class ImageSpaceManager;
@@ -29,7 +29,6 @@ public:
     virtual void DeleteThis();
     long refCount;
 };
-class SWFToCodeFunctionHandler { public: virtual ~SWFToCodeFunctionHandler(); unsigned refCount; };
 class BSInputEventUser { public: virtual ~BSInputEventUser(); };
 class GameMenuBase : public SWFToCodeFunctionHandler, public BSInputEventUser {
 public:

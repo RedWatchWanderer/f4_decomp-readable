@@ -5,6 +5,10 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <string.h>
+#include "shared/BSTAtomicValue.h"
+#include "shared/BSPrecisionTimer.h"
+#include "NiPointer.h"
+#include "shared/BSTaskManagerTaskCycleComleteEvent.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -14,21 +18,6 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 // and template arguments of the stand-in types; template parameter names (T0) are ours; bytes no member names are
 // gaps named by their offset)
 
-// src: PDB 1.10.155 (the class template, from its instance BSTAtomicValue<unsigned int>, the constructor,
-// parameter names, members at their offsets, the size, 0x4)
-template <class T0>
-class BSTAtomicValue
-{
-public:
-    BSTAtomicValue(T0 aValue) : Value(aValue) {}
-
-    T0 Get() const { return Value; }
-    unsigned int Increment();
-    unsigned int Decrement();
-    T0 CAS(T0 auiExpect, T0 auiNew);
-
-    T0 Value;
-};
 
 // src: PDB 1.10.155 (enumeration MEM_CONTEXT, the enumerator the code sets)
 enum MEM_CONTEXT
@@ -57,12 +46,6 @@ public:
     MEM_CONTEXT iOldMemContext;
 };
 
-// src: PDB 1.10.155 (the class, from its static member)
-class BSPrecisionTimer
-{
-public:
-    static __int64 GetTimer();
-};
 
 // src: PDB 1.10.155 (the constructor, members at their offsets, the size, 0x4)
 class BSSafeSleep
@@ -165,55 +148,6 @@ public:
     const bool bPausable;
 };
 
-// src: PDB 1.10.155 (the class template, from its instance NiPointer<IOTask>, the destructor, the constructors,
-// the copy assignment, the conversion and the dereference, members at their offsets, the size, 0x8)
-template <class T0>
-class NiPointer
-{
-public:
-    NiPointer(const NiPointer<T0>& arPtr) : m_pObject(arPtr.m_pObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    NiPointer(T0* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    NiPointer<T0>& operator=(T0* apObject)
-    {
-        T0* pOldPtr = m_pObject;
-        if (pOldPtr != apObject)
-        {
-            if (apObject) apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOldPtr) pOldPtr->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T0*() const { return m_pObject; }
-    T0* operator->() const { return m_pObject; }
-
-    NiPointer<T0>& operator=(const NiPointer<T0>& arPtr)
-    {
-        T0* pOldPtr = m_pObject;
-        if (pOldPtr != arPtr.m_pObject)
-        {
-            if (arPtr.m_pObject) arPtr.m_pObject->IncRefCount();
-            m_pObject = arPtr.m_pObject;
-            if (pOldPtr) pOldPtr->DecRefCount();
-        }
-        return *this;
-    }
-
-    T0* m_pObject;
-};
 
 // src: PDB 1.10.155 (enumeration BSTaskManagerWaitAction)
 enum BSTaskManagerWaitAction
@@ -224,11 +158,6 @@ enum BSTaskManagerWaitAction
     BSTM_WA_RESUME_MANAGER = 3
 };
 
-// src: PDB 1.10.155 (struct BSTaskManagerTaskCycleComleteEvent, the size, 0x4 [sic: the PDB's spelling])
-struct BSTaskManagerTaskCycleComleteEvent
-{
-    unsigned int NotifyThread;
-};
 
 // src: PDB 1.10.155 (struct IOManagerScheduleAccess, the size, 0x1)
 struct IOManagerScheduleAccess

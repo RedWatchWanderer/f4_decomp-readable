@@ -17,6 +17,7 @@
 #include "BSTSingletonSDM.h"
 #include "NiPointer.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
+#include "BSTEventSink.h"
 
 // @f4 0x141cb0360
 namespace ns_BSTextureStreamer_lambda_b91db845_operator_call {
@@ -168,38 +169,6 @@ struct MemoryContextScope
     int iOld;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    NiPointer& operator=(const NiPointer& arOther)
-    {
-        T* pOld = m_pObject;
-        if (pOld != arOther.m_pObject) {
-            if (arOther.m_pObject)
-                arOther.m_pObject->IncRefCount();
-            m_pObject = arOther.m_pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            if (apObject)
-                apObject->IncRefCount();
-            T* pOld = m_pObject;
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* m_pObject;
-};
 
 class NiTexture : public NiRefObject {};
 
@@ -570,18 +539,12 @@ namespace BSResource {
     struct NameFoundEvent;
     namespace Archive2 { class RegisteredEvent; struct ClearRegistryEvent; }
 }
-template<class T> class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual unsigned ProcessEvent(const T&, void*) = 0;
-};
 namespace BSTextureStreamer { class Manager; }
 extern BSTextureStreamer::Manager* BSTSingletonSDMBase_pinstanceS_BSTextureStreamer;
 template<class T> class BSTSingletonSDM {
 public:
     BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_BSTextureStreamer = static_cast<T*>(this); }
 };
-class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char*, unsigned*);
@@ -719,35 +682,11 @@ Manager::Manager() : pThreadShadowBuffer(0), HasWork(false), AnyTextureComplete(
 
 // @f4 0x141cb3630
 namespace ns_BSTextureStreamer_TextureRequest_dtor {
-class BSFixedString {
-public:
-    ~BSFixedString();
-    const char* data;
-};
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    uint32_t uiRefCount;
-};
 
 class NiTexture : public NiRefObject {
 };
 
-template <class T> class NiPointer {
-public:
-    ~NiPointer() {
-        T* pObject = m_pObject;
-        if (pObject) {
-            uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&pObject->uiRefCount));
-            if (newRefCount == 0) {
-                pObject->DeleteThis();
-            }
-        }
-    }
-    T* m_pObject;
-};
 
 namespace BSGraphics { struct TextureHeader {}; }
 namespace BSTextureDB { struct DBTraits {}; }
@@ -2491,13 +2430,6 @@ bool BSTextureStreamer::Manager::RequestPrefetch(const NativeDesc<BSGraphics::Te
 
 // @f4 0x141cb9b80
 namespace ns_BSTextureStreamer_Manager_RequestPrefetch_BSResource {
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* pString;
-};
 
 namespace BSResource
 {
@@ -2616,12 +2548,6 @@ public:
     void Set() { SetEvent(hEvent); }
     void Reset() { ResetEvent(hEvent); }
     void* hEvent;
-};
-// src: PC_PDB_2019 BSAutoLockReadLockPolicy<BSReadWriteLock> (Unlock 0x140026a90)
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
 };
 namespace BSGraphics
 {

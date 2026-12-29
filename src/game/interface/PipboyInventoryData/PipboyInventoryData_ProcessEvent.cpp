@@ -3,8 +3,9 @@
 #include "BSTEventSink.h"
 #include "BSTEventSource.h"
 #include "ENUM_FORM_ID.h"
+#include "TESObjectREFR.h"
+#include "shared/PipboyDataGroup.h"
 
-class TESObjectREFR;
 class ActorValueInfo;
 
 namespace BGSInventoryListEvent
@@ -36,30 +37,6 @@ bool HC_ActorValueCausesAlchemyItemRepopulate(const ActorValueInfo& rActorValueI
 
 extern TESObjectREFR* pPlayer_2;
 
-class PipboyDataGroup
-{
-public:
-    virtual ~PipboyDataGroup();
-
-    uint64_t unk08;
-    uint64_t pSinksA_pBuffer;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t pPendingRegistersA_pBuffer;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t pPendingUnregistersA_pBuffer;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t PipboyDataMutex_CriticalSection_DebugInfo;
-    uint64_t unk68;
-    uint64_t PipboyDataMutex_CriticalSection_OwningThread;
-    uint64_t PipboyDataMutex_CriticalSection_LockSemaphore;
-    uint64_t PipboyDataMutex_CriticalSection_SpinCount;
-    uint64_t rThrottleManager;
-    uint64_t rRootValue;
-};
 
 class ActorValueChangedEventSink
 {

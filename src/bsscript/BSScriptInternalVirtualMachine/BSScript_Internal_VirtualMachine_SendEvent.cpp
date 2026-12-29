@@ -8,6 +8,9 @@
 #include <intrin.h>
 #include <new>
 #include <functional>
+#include "shared/BSIntToType.h"
+#include "BSTEventSink.h"
+#include "BSTArray_inst.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(size_t aSize)
@@ -98,11 +101,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& aiCRC, unsigned int auiData, unsigned int aInitialValue);
 }
 
-// src: PDB 1.10.155 (struct template BSIntToType)
-template <int TypeValue>
-struct BSIntToType
-{
-};
 
 // src: PDB 1.10.155 (function templates CRC: the eight-byte form and the one that picks it by size)
 namespace BSCRC32
@@ -619,8 +617,6 @@ public:
 };
 
 template <class T> class BSScrapArray;
-template <class T> class BSTEventSink;
-template <class T, class TAllocator> class BSTArray;
 template <class TLookup, template <class> class THashPolicy> class BSTSet;
 template <class TKey, class TValue> class BSTScrapHashMap;
 template <class T> class BSTThreadScrapFunction;

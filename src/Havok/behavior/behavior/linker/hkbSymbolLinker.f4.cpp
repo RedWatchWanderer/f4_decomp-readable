@@ -2,13 +2,13 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x1418b15d0
 #pragma push_macro("g_vectorfConstants")
 namespace ns_hkbSymbolLinker_link_char {
 #define g_vectorfConstants g_vectorfConstants_2
 
-struct hkStringMapOperations {};
 extern hkUlong hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(const void *self, hkUlong key, hkUlong def) throw();
 extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(void *self, hkUlong key, hkUlong val) throw();
 extern unsigned int hkMapBase_insert_uint64(void *self, hkMemoryAllocator &alloc, hkUlong key, hkUlong val) throw();
@@ -89,53 +89,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIn
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot of the thread's router)
 
-// src: Havok (hkLifoAllocator)
-class hkLifoAllocator
-{
-public:
-    void* fastBlockAlloc(int numBytes)
-    {
-        void* p = m_cur;
-        void* next = (char*)p + numBytes;
-        if (numBytes <= m_slabSize && next <= m_end)
-        {
-            m_cur = next;
-            return p;
-        }
-        return allocateFromNewSlab(numBytes);
-    }
 
-    void fastBlockFree(void* p, int numBytesIn)
-    {
-        int numBytes = (numBytesIn + 15) & ~15;
-        if (numBytesIn <= m_slabSize && (char*)p + numBytes == m_cur && m_firstNonLifoEnd != p)
-            m_cur = p;
-        else
-            slowBlockFree(p, numBytes);
-    }
-
-protected:
-    void* allocateFromNewSlab(int numBytes);
-    void slowBlockFree(void* p, int numBytes);
-
-public:
-    void* m_vtable;              // 00
-    void* m_impl;                // 08
-    int m_slabSize;              // 10
-    void* m_cur;                 // 18
-    void* m_end;                 // 20
-    void* m_firstNonLifoEnd;     // 28
-};
-
-// src: Havok (hkMemoryRouter, one per thread, found through a TLS slot; its LIFO stack comes first)
-class hkMemoryRouter
-{
-public:
-    static hkMemoryRouter& getInstance() { return *(hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter); }
-    hkLifoAllocator& stack() { return m_stack; }
-
-    hkLifoAllocator m_stack;   // 00
-};
 
 // src: Havok (hkAllocateStack / hkDeallocateStack)
 template <class T>
@@ -166,14 +120,6 @@ public:
     int m_size;   // 08
 };
 
-// src: Havok (hkStringPtr; bit 0 of the pointer is the "owned" flag)
-class hkStringPtr
-{
-public:
-    const char* cString() const { return (const char*)((unsigned __int64)m_stringAndFlag & ~(unsigned __int64)1); }
-
-    const char* m_stringAndFlag;
-};
 
 class hkbSymbolIdMap;
 

@@ -4,28 +4,14 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "Setting.h"
+#include "MemoryManager.h"
+#include "NiPointer.h"
 
 // @f4 0x1428bdd40
 namespace ns_BSMultiIndexTriShape_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-class MemoryManager
-{
-public:
-    static MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    __declspec(nothrow) void* Allocate(size_t size, unsigned int alignment, bool aligned);
-    void Deallocate(void* memory, bool aligned);
-
-protected:
-    static __declspec(nothrow) void UpdateInitState(char* buffer, unsigned int* fence);
-};
 
 enum MEM_CONTEXT : int
 {
@@ -115,28 +101,6 @@ struct XMFLOAT4X4
 };
 
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-
-    NiPointer() : m_pObject(0) {}
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            T* pOld = m_pObject;
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-};
 
 class BSShaderProperty : public NiRefObject
 {

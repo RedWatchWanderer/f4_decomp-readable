@@ -6,6 +6,7 @@
 #include <type_traits>
 #include <stdint.h>
 #include <cstdint>
+#include "shared/CbBase.h"
 
 // @f4 0x1426133c0
 namespace ns_bnet_VCCS_Catalog_GetItem_char {
@@ -450,9 +451,6 @@ public:
 
 extern void* (*bnet_impl_Memory_s_allocator)(unsigned __int64 size);
 
-struct CbBase
-{
-};
 
 namespace bnet
 {

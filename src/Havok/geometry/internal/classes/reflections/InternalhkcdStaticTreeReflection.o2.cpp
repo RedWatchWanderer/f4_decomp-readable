@@ -5,6 +5,8 @@
 #include <cstdint>
 #include "hkPlanarPrelude.h"
 #include "shared/ValueBuffer.h"
+#include "shared/AllocatorVtable.h"
+#include "havok_base.h"
 
 // @f4 0x141a60000
 namespace ns_hkcdStaticTree_DefaultTreeStorage4_operator_delete {
@@ -201,16 +203,7 @@ inline hkMemoryAllocator& hkContainerHeapAllocator::getAllocator()
     return hkContainerHeapAllocator_s_alloc;
 }
 
-struct hkVector4f
-{
-    float m_quad[4];
-};
 
-struct hkAabb
-{
-    hkVector4f m_min;
-    hkVector4f m_max;
-};
 
 namespace hkcdStaticTree
 {
@@ -385,13 +378,6 @@ struct HeapAllocator
 };
 extern HeapAllocator hkContainerHeapAllocator_s_alloc;  // hkContainerHeapAllocator::s_alloc
 
-// Havok memory-router allocator interface.
-struct AllocatorVtable
-{
-    void* reserved;
-    void* (__fastcall* allocate)(void* allocator, unsigned __int64 size);
-    void (__fastcall* deallocate)(void* allocator, void* p, unsigned __int64 size);
-};
 struct Allocator
 {
     AllocatorVtable* vtable;
@@ -598,13 +584,6 @@ template struct hkArrayBase<Elem>;
 namespace ns_hkArray_clearAndDeallocate_CodecRaw {
 // src: PC_PDB_2019 0x140060630 (twin 0x141a60470)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -612,22 +591,6 @@ struct Elem {
     uint64_t f[4];
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_CodecRaw

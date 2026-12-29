@@ -6,6 +6,9 @@
 #include <string.h>
 #include <stdlib.h>
 #include <intrin.h>
+#include "NiAVObject.h"
+#include "NiRefObject.h"
+#include "NiObject.h"
 
 // @f4 0x142971c20
 namespace ns_NiCollisionObject_CopyMembers {
@@ -131,20 +134,8 @@ void NiCollisionObject_SaveBinary(Object* apThis, Arg1* apArg1)
 namespace ns_NiCollisionObject_IsEqual {
 // src: PC_PDB_2019 0x142971d30
 
-class NiAVObject;
 
-class NiRefObject
-{
-public:
-    virtual void IncRefCount();
-    unsigned int m_uiRefCount;
-};
 
-class NiObject : public NiRefObject
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);
-};
 
 class NiCollisionObject : public NiObject
 {

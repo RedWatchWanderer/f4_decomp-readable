@@ -166,8 +166,6 @@ void hkbTimerModifier_cloneNode(uint64_t argument1)
 
 // @f4 0x141ef6230
 namespace ns_hkbTimerModifier_ctor_hkFinishLoadedObjectFlag {
-// src: PC_PDB_2019 141ef6230 hkbTimerModifier::hkbTimerModifier
-class hkFinishLoadedObjectFlag { public: int m_finishing; };
 class hkbNode {
 public:
   virtual ~hkbNode();
@@ -247,23 +245,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter::s_memoryRouter (TLS index)
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);     // 0x10
-};
 
-class hkMemoryRouter
-{
-public:
-    static hkMemoryRouter& getInstance() { return *(hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-
-    char pad00[0x58];
-    hkMemoryAllocator* m_heap;          // 0x58
-};
 
 class Shared
 {
@@ -292,20 +274,6 @@ public:
 	}
 };
 
-class hkReferencedObject
-{
-public:
-	virtual ~hkReferencedObject() throw() {}
-
-	void operator delete(void* p, size_t nbytes)
-	{
-		hkReferencedObject* object = static_cast<hkReferencedObject*>(p);
-		hkMemoryRouter::getInstance().heap().blockFree(p, object->m_memSizeAndFlags == 0xFFFF ? (int)nbytes : object->m_memSizeAndFlags);
-	}
-
-	uint16_t m_referenceCount;      // 0x08
-	uint16_t m_memSizeAndFlags;     // 0x0A
-};
 
 class hkbTimerModifier : public hkReferencedObject
 {

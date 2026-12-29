@@ -1,6 +1,8 @@
 // Functions of Havok/behavior/custom/generator/bsboneswitch/BSBoneSwitchGenerator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkbVariableBindingSet.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
 
 // @f4 0x141f5e700
 namespace ns_BSBoneSwitchGenerator_dtor {
@@ -48,7 +50,6 @@ BSBoneSwitchGenerator::~BSBoneSwitchGenerator()
 
 // @f4 0x141f5ea80
 namespace ns_BSBoneSwitchGenerator_isValid {
-struct hkbVariableBindingSet;
 class hkbBindable : public hkReferencedObject {
   hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;
   hkArray<hkbBindable *> m_cachedBindables;
@@ -64,10 +65,6 @@ class hkbNode : public hkbBindable {
   hkbNodeInfo *m_nodeInfo;
 };
 struct hkbGeneratorSyncInfo;
-struct hkbGeneratorPartitionInfo {
-  hkUint32 m_boneMask[8], m_partitionMask;
-  hkInt16 m_numBones, m_numMaxPartitions;
-};
 class hkbGenerator : public hkbNode {
   hkbGeneratorPartitionInfo m_partitionInfo;
   hkbGeneratorSyncInfo *m_syncInfo;
@@ -179,13 +176,6 @@ public:
     virtual ~hkbNode();
 };
 
-class hkbGeneratorPartitionInfo
-{
-    unsigned char partitionMasks[0x28];
-
-public:
-    hkbGeneratorPartitionInfo();
-};
 
 class hkbGeneratorSyncInfo;
 class hkbGenerator : public hkbNode

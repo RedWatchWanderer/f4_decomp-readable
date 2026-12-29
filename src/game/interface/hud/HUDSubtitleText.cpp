@@ -20,6 +20,10 @@
 #include "shared/ShowingWideSubtitleEvent.h"
 #include "shared/SinkFlag.h"
 #include "shared/SinkLock.h"
+#include "shared/UsesBSGFXFunctionHandler.h"
+#include "BSTEventSource.h"
+#include "MemoryManager.h"
+#include "BSTEventSink.h"
 
 // @f4 0x140ad5aa0
 namespace ns_HUDSubtitleText_SetColor {
@@ -350,12 +354,6 @@ struct Value
 }
 }
 
-struct UsesBSGFXFunctionHandler
-{
-    uint64_t data20;
-    uint64_t data28;
-    uint64_t data30;
-};
 
 class BSGFxObject : public Scaleform::GFx::Value, public UsesBSGFXFunctionHandler
 {
@@ -1198,7 +1196,6 @@ public:
     BSSpinLock* lock;
 };
 
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
@@ -1273,7 +1270,6 @@ public:
     BSSpinLock* lock;
 };
 
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
@@ -1517,7 +1513,6 @@ void* BSTEventSink_scalar_deleting_dtor_ShowingWideSubtitleEvent(void** self, ui
 // @f4 0x140ad74c0
 namespace ns_BSTEventSink_HUDSubtitleDisplayEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -2781,15 +2776,7 @@ public:
     BSSpinLock* lock;
 };
 
-template <class Event> class BSTEventSource;
 
-// src: RTTI (BSTEventSink<Event>): receives events of one type.
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 // src: RTTI (BSTValueEventSource<Event>, a BSTEventSink<BSTValueRequestEvent<Event>>): holds the current value of
 // an event under a lock and answers requests for it (the destructor is specialized per event below).
@@ -2861,15 +2848,7 @@ public:
     BSSpinLock* lock;
 };
 
-template <class Event> class BSTEventSource;
 
-// src: RTTI (BSTEventSink<Event>): receives events of one type.
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 // src: RTTI (BSTValueEventSource<Event>, a BSTEventSink<BSTValueRequestEvent<Event>>): holds the current value of
 // an event under a lock and answers requests for it (the destructor is specialized per event below).
@@ -2923,8 +2902,6 @@ enum BSEventNotifyControl {
     BSEventNotifyControl_Stop = 1
 };
 
-template <class Event>
-class BSTEventSource;
 
 // Receives events of one type.  src: RTTI
 template <class Event>
@@ -2934,8 +2911,6 @@ public:
     virtual BSEventNotifyControl ProcessEvent(Event& event, BSTEventSource<Event>* source) = 0;
 };
 
-template <class T0>
-class BSTValueRequestEvent;
 class HUDSubtitleDisplayEvent;
 
 namespace BSTGlobalEvent {

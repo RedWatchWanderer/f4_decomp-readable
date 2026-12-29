@@ -6,6 +6,8 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include <windows.h>
+#include "shared/BSEventFlag.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x142926930
 namespace ns_BSSystemMonitor_SendScreenshot {
@@ -505,17 +507,8 @@ public:
     volatile bool bInitialized;
 };
 
-struct BSEventFlag {
-    HANDLE eventHandle;
-};
 
-template <class T, template <class> class Op>
-class BSTSingletonSDM {
-    uint8_t dummy;
-};
 
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer {};
 
 class BSSystemMonitor : public BSTSingletonSDM<BSSystemMonitor, BSTSingletonSDMOpStaticBuffer> {
 public:

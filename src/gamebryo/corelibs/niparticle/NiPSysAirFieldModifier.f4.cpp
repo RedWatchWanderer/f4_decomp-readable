@@ -1,10 +1,10 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysAirFieldModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <float.h>
+#include "NiAVObject.h"
 
 // @f4 0x141c686a0
 namespace ns_NiPSysAirFieldModifier_ctor_char {
-class NiAVObject;
 
 class NiPoint3 {
 public:

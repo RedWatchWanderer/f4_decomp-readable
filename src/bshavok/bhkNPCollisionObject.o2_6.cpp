@@ -2,6 +2,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x141d807d0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -26,12 +27,6 @@ public:
     hknpMotionId m_motionId;
 };
 
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 class hknpWorld
 {

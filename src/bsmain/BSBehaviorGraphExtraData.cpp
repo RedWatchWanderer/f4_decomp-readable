@@ -7,6 +7,10 @@
 #include <xmmintrin.h>
 #include "NiPoint3.h"
 #include "Setting.h"
+#include "NiObject.h"
+#include "NiExtraData.h"
+#include "MemoryManager.h"
+#include "shared/FixedString.h"
 
 // @f4 0x141ccb550
 namespace ns_BSBehaviorGraphExtraData_CreateClone {
@@ -151,13 +155,7 @@ void BSBehaviorGraphExtraData::LocalSaveBinary(NiStream* stream)
 // @f4 0x141ccb670
 namespace ns_BSBehaviorGraphExtraData_IsEqual {
 // src: PC_PDB_2019 0x141ccb670
-class NiObject;
 
-class NiExtraData
-{
-public:
-    virtual bool IsEqual(NiObject* apObject);
-};
 
 class BSBehaviorGraphExtraData : public NiExtraData
 {
@@ -174,12 +172,7 @@ bool BSBehaviorGraphExtraData::IsEqual(NiObject* apObject)
 
 // @f4 0x141ccb680
 namespace ns_BSBehaviorGraphExtraData_CreateObject {
-struct MemoryManager;
 struct BehaviorGraph;
-struct FixedString
-{
-    const char* entry;
-};
 
 struct BehaviorGraphExtraData
 {

@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "havok_base.h"
 
 enum hkResultEnum
 {
@@ -15,11 +16,6 @@ struct hkResult
     hkResultEnum m_enum;
 };
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {

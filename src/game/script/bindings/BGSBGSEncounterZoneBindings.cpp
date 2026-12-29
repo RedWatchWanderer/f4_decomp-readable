@@ -15,6 +15,10 @@
 #include "shared/PapyrusVariable.h"
 #include "shared/ScriptObjectRef.h"
 #include "shared/Sink.h"
+#include "BSScrapArray.h"
+#include "Actor.h"
+#include "BSTEventSink.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x1413a6590
 namespace ns_BGSBGSEncounterZoneBindings_lambda_3763db3e_ctor {
@@ -117,13 +121,6 @@ void GameScript_mem_EncounterZone_Reset(void*, uint32_t value2, void* object)
 
 // @f4 0x1413a6880
 namespace ns_BGSBGSEncounterZoneBindings_lambda_ae89de01_operator_call {
-// The block of a BSTArray on the scrap heap.  src: RTTI (class key)
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-};
 
 struct ScrapPointerArray {
     BSScrapArrayAllocator allocator;
@@ -154,7 +151,6 @@ namespace ns_GameScript_mem_EncounterZone_CountActors {
 namespace BSScript { class IVirtualMachine; }
 class BGSKeyword;
 class BGSEncounterZone;
-class Actor;
 
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
@@ -192,16 +188,7 @@ public:
     BSTArrayIterator<T> begin() { if (size == 0) return 0; return static_cast<T*>(data); }
     BSTArrayIterator<T> end() { if (size == 0) return 0; return static_cast<T*>(data) + size; }
 };
-template <class T> class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
-template <class T> struct BSTSingletonSDMOpStaticBuffer {};
-template <class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
-template <class T, template <class> class Storage>
-struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Storage<T> > > {};
 class PositionPlayerEvent;
 class ProcessLists : public BSTEventSink<PositionPlayerEvent>,
                      public BSTSingletonSDM<ProcessLists, BSTSingletonSDMOpStaticBuffer>
@@ -778,7 +765,6 @@ public:
     }
 };
 
-class Actor;
 class BGSKeyword;
 class BGSEncounterZone;
 
@@ -905,7 +891,6 @@ public:
     }
 };
 
-class Actor;
 class BGSKeyword;
 class BGSEncounterZone;
 

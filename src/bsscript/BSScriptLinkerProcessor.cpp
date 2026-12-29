@@ -28,6 +28,10 @@
 #include "shared/SortList.h"
 #include "shared/StringHandle.h"
 #include "shared/TableEntry.h"
+#include "shared/BSTScatterTableScrapAllocator.h"
+#include "BSTArray_inst.h"
+#include "shared/FixedStr.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x142799190
 namespace ns_BSScript_Internal_LinkedType_dtor {
@@ -1311,10 +1315,6 @@ void BSScriptLinkerProcessor_lambda_22821478_operator_call(uint64_t *argument1,u
 namespace ns_BSScriptLinkerProcessor_lambda_d95749bd_operator_call {
 struct StringEntry;
 
-struct FixedString
-{
-    StringEntry* entry;
-};
 
 struct ScriptObjectType
 {
@@ -1704,7 +1704,6 @@ public:
     unsigned int Add(const T& arItem) throw();
 };
 
-class BSTArrayHeapAllocator;
 
 namespace BSScript
 {
@@ -2069,10 +2068,6 @@ int BSScriptLinkerProcessor_lambda_0683644a_operator_call(Owner* owner, const vo
 
 // @f4 0x14279edf0
 namespace ns_BSScriptLinkerProcessor_lambda_42508bb0_operator_call {
-struct FixedString
-{
-    const char* text;
-};
 
 struct StructMemberName
 {
@@ -2339,10 +2334,6 @@ struct Context
     uint8_t* status;
 };
 
-struct FixedString
-{
-    void* data;
-};
 
 struct Lambda
 {
@@ -2479,10 +2470,6 @@ struct FormatLambda
     ObjectTypeInfo* objectType;
 };
 
-struct BSFixedString
-{
-    const char* data;
-};
 
 struct CachedError
 {
@@ -2532,9 +2519,6 @@ int BSScriptLinkerProcessor_lambda_38be3886_operator_call(Capture* self, const I
 
 // @f4 0x14279fc00
 namespace ns_BSScriptLinkerProcessor_lambda_dbe18e55_operator_call {
-struct BSFixedString {
-    void* data;
-};
 
 struct Inner {
     virtual void Unk00();
@@ -2669,13 +2653,6 @@ void BSScriptLinkerProcessor_lambda_e8d4e30e_operator_call(Context* context, voi
 
 // @f4 0x1427a04a0
 namespace ns_ArrayPartitionRecursive_lambda_02c80cdd {
-// A string from the global string pool: one pointer to its pool entry.
-class BSFixedString {
-public:
-    const char* QString() const;
-
-    void* pData;
-};
 
 // The engine's dynamic array: the allocator's block at +0, the element count at +0x10.
 template <class T, class Allocator>
@@ -3171,10 +3148,6 @@ void BSTScatterTableBase_ForEachImpl_uchar_BSTDefaultScrapScatterTable(HashTable
 
 // @f4 0x1427a0e20
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_0683644a {
-// BSFixedString: an interned string, one pointer wide.  src: PDB 1.10.155
-struct BSFixedString {
-    const void* pData;
-};
 
 // An entry in the scatter table.  src: PDB 1.10.155
 struct ScatterEntry {
@@ -3457,19 +3430,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->pData); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->pData) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A hash map kept on a scrap heap.  src: modding community (Buffout 4 PDB, name)
 template <class K, class V>
@@ -5161,10 +5121,6 @@ namespace ns_BSScript_ErrorLogger_PostError_lambda_4d412be8 {
 struct ScriptErrorLogger;
 struct ErrorDetails;
 
-struct FixedString
-{
-    const void* entry;
-};
 
 struct CachedErrorMessage
 {
@@ -6197,7 +6153,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
 
 // @f4 0x1427a3880
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptLinkerProcessor {
-struct FixedStr { const void* pData; };
 struct PropInfo { uint64_t unk00[8]; };
 extern "C" {
 void BSFixedString_ctor_2(FixedStr* dst, const FixedStr* src);
@@ -7572,10 +7527,6 @@ Entry* BSTScatterTableBase_ctor_TypeInfo(Entry* entry)
 
 // @f4 0x1427a4e20
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSTScrapHashMap_IFunction {
-struct FixedString
-{
-    const char* text;
-};
 
 struct EntryValue;
 struct NamedEntry
@@ -7598,10 +7549,6 @@ NamedEntry* NamedEntry::BSTScatterTableDefaultKVStorage_ctor_BSTScrapHashMap_IFu
 
 // @f4 0x1427a4e50
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSScript_IFunction {
-struct RefCountedObject {
-	void* vtable;
-	volatile long refCount;
-};
 
 struct SmartPointer {
 	RefCountedObject* pPtr;
@@ -7681,13 +7628,6 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_BSTScrapHashMap_IFunction(uint64_t
 namespace ns_BSTScatterTableEntry_ctor_IFunction_BSTSmartPointerIntrusiveRefCount {
 void BSFixedString_ctor_2(FixedString* string, const FixedString* source);
 
-// Reference-counted object.
-struct RefCounted
-{
-    virtual ~RefCounted();
-
-    long refCount;  // 0x08
-};
 
 // Smart pointer holding one reference.
 struct RefPtr
@@ -10399,10 +10339,6 @@ CachedErrorMessageImpl_22821478* CachedErrorMessageImpl_22821478::ScalarDeleting
 
 // @f4 0x1427a7730
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_2d49c3f2 {
-struct FixedString
-{
-    const char* text;
-};
 
 struct CachedErrorMessage
 {
@@ -10411,7 +10347,6 @@ struct CachedErrorMessage
     FixedString message;
 };
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -10597,13 +10532,6 @@ CachedErrorMessageImpl_4d412be8* CachedErrorMessageImpl_4d412be8::ScalarDeleting
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_5fc1c900 {
 // Vector deleting destructor for CachedErrorMessageImpl<lambda>. // src: PDB 1.10.155
 
-// src: PDB 1.10.155
-struct BSFixedString
-{
-    const char* data;
-    unsigned int refCount;
-    unsigned int pad;
-};
 
 // src: PDB 1.10.155
 struct CachedErrorMessageImpl
@@ -11800,11 +11728,6 @@ void* BSTScatterTableHeapAllocator_Allocate_StructTypeInfo(ArrayAllocator*, uint
 
 // @f4 0x1427a85a0
 namespace ns_BSTArray_Clear_BSTSmartPointer_BSScript_PropertyGroupInfo_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator {
-// The heap allocator every game object returns its memory to.  src: modding community
-class MemoryManager {
-public:
-    void Deallocate(void* memory, bool aligned);
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -12067,7 +11990,6 @@ void BSTScatterTableKernel_DestructEntry_IFunction(void** apThis)
 
 // @f4 0x1427a8940
 namespace ns_BSTArray_DestructItems_BSTSmartPointer_BSScript_PropertyGroupInfo_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int*);
@@ -12089,12 +12011,6 @@ public:
 }
 
 class ScrapHeap;
-class BSScrapArrayAllocator {
-protected:
-    ScrapHeap* allocator;
-    void* data;
-    unsigned capacity;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class Policy> class BSTSmartPointer {
@@ -13403,9 +13319,6 @@ BSFixedStringBSTSmartPointerBSScript_StructTypeInfoBSTSmartPointerIntrusiveRefCo
 namespace ns_BSTScatterTableKernel_GetNewEntry_PropertyTypeInfo {
 namespace BSStringPool { class Entry; }
 
-class BSFixedString {
-    BSStringPool::Entry* pData;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefPolicy> class BSTSmartPointer {
@@ -13438,7 +13351,6 @@ template <class Key, class Value> struct BSTScatterTableDefaultKVStorage {
 };
 
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry> class BSTScatterTableScrapAllocator;
 
 template <class Key, class Value, template <class, class> class Storage>
 struct BSTScatterTableEntry : Storage<Key, Value> {
@@ -13960,10 +13872,6 @@ void BSTScatterTableBase_Rehash_BSScript_IFunction(Table* table) {
 
 // @f4 0x1427aaa10
 namespace ns_BSTScatterTableBase_Rehash_BSScript_StructTypeInfo_BSTSmartPointerIntrusiveRefCount {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
 
 struct ScatterEntry
 {

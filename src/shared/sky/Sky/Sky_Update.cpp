@@ -8,6 +8,8 @@
 #include "TESObjectREFR.h"
 #include "Actor.h"
 #include "Setting.h"
+#include "shared/HandleManager.h"
+#include "shared/NiColorA.h"
 
 // src: PC_PDB_2019 0x14064da60 (function name, parameters and locals; the Sky layout)
 
@@ -192,7 +194,6 @@ public:
 };
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 template <class T, class TManager>
 class BSPointerHandleManagerInterface
 {
@@ -266,13 +267,6 @@ struct NiColor
     float b;
 };
 
-struct NiColorA
-{
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 class Sky;
 

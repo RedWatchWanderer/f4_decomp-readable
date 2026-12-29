@@ -20,6 +20,14 @@
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
 #include "shared/SortList.h"
+#include "TESForm.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/ScatterTableEntry.h"
 
 // @f4 0x14082f0a0
 namespace ns_BGSAudio_lambda_b4f61d57_operator_call {
@@ -641,7 +649,6 @@ void* BGSAudio_GetSoundDescriptor_char()
 
 // @f4 0x14082f750
 namespace ns_BGSAudio_RegisterSoundForm {
-class TESForm;
 
 namespace BSCRC32 {
 enum ForceCaseMode { kNone = 0, kLower = 1 };
@@ -653,20 +660,11 @@ namespace BGSAudio {
 void RegisterSoundForm(const char* apName, TESForm* pSound);
 }
 
-struct BSTScatterTableDefaultKVStorage;
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy {};
 
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry {
-    Key key;
-    Value value;
-    BSTScatterTableEntry* next;
-};
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator {};
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int Shift>
 struct BSTScatterTableTraits {
@@ -750,7 +748,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& aruiCRC, unsigned int auiValue, unsigned int auiSeed);
 }
 
-class TESForm;
 
 template <class K, class V>
 struct BSTScatterTableEntry
@@ -1938,20 +1935,9 @@ public:
     }
 };
 
-template <class Event>
-class BSTEventSink;
 
 struct TESDataHandlerPostBuildFileListEvent;
 
-// src: modding community event source layout
-template <class Event>
-class BSTEventSource {
-    BSSpinLock lock;
-    BSTArray<BSTEventSink<Event>*> sinks;
-    BSTArray<BSTEventSink<Event>*> pendingRegistrations;
-    BSTArray<BSTEventSink<Event>*> pendingRemovals;
-    bool notifying;
-};
 
 class TESObjectList;
 
@@ -2445,13 +2431,6 @@ extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 class ScrapHeap;
 class BGSKeyword;
 
-// The allocator of a BSScrapArray.  src: RTTI (BSScrapArrayAllocator)
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* pScrapHeap;
-    void* data;
-    uint32_t capacity;
-};
 
 // A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
 struct Unknown_Functor {
@@ -3346,25 +3325,6 @@ namespace ns_KeywordStringSearchTree_GetClosestMapping {
 class BGSKeyword;
 class BGSSoundKeywordMapping;
 
-// src: PC_PDB_2019 BSTArray::begin and BSTArray::end signatures.
-template <class T>
-class BSTArrayConstIterator {
-public:
-    explicit BSTArrayConstIterator(const T* item) : item(item) {}
-
-    const T& operator*() const { return *item; }
-    bool operator==(const BSTArrayConstIterator& other) const { return item == other.item; }
-    bool operator!=(const BSTArrayConstIterator& other) const { return item != other.item; }
-
-    BSTArrayConstIterator& operator++()
-    {
-        ++item;
-        return *this;
-    }
-
-private:
-    const T* item;
-};
 
 // src: PC_PDB_2019 array instantiations and shared allocator and count layouts.
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -3672,11 +3632,6 @@ namespace BSResource {
 
 enum BSEventNotifyControl { kContinue = 0, kStop = 1 };
 
-template <class T> class BSTEventSource {
-public:
-    BSSpinLock mLock;
-    uint8_t pad[0x50];
-};
 
 namespace {
     class LooseAudioRegistrar {
@@ -4022,14 +3977,7 @@ void init_SKMSearchTree()
 
 // @f4 0x142a6d690
 namespace ns_init_SoundLookupMap {
-struct MemoryManager;
 
-// One slot of a scatter table: a 16-byte key/value pair and the chain link.
-struct ScatterTableEntry {
-    uint64_t key;
-    uint64_t value;
-    ScatterTableEntry* next;
-};
 
 // Open-addressed hash table with chained collisions.  src: modding community (BSTScatterTable layout)
 struct ScatterTable {
@@ -4143,7 +4091,6 @@ void init_WorldRadioSoundCategory()
 
 // @f4 0x142a6db50
 namespace ns_init_fSpeedOfSoundDefault {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -4181,15 +4128,7 @@ void InitGameSetting_fSpeedOfSoundDefault()
 
 // @f4 0x142a6dbc0
 namespace ns_init_uiRadioStaticAttackTimeMS {
-class Setting;
 
-// src: RTTI (GameSettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class GameSettingCollection
-{
-public:
-    virtual ~GameSettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;   // the GameSettingCollection singleton

@@ -8,6 +8,9 @@
 #include "BSTArray.h"
 #include <new>
 #include <utility>
+#include "shared/BSStringT.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "BSFixedString.h"
 
 // @f4 0x14204f590
 namespace ns_BSUIMessageData_SendUIMessage {
@@ -41,9 +44,6 @@ public:
 class IUIMessageData : public UIMessage {
 };
 
-template <class T, int A, class P>
-class BSStringT;
-class DynamicMemoryManagementPol;
 
 class BSUIMessageData : public IUIMessageData {
 public:
@@ -119,9 +119,6 @@ public:
 class IUIMessageData : public UIMessage {
 };
 
-template <class T, int A, class P>
-class BSStringT;
-class DynamicMemoryManagementPol;
 
 class BSUIMessageData : public IUIMessageData {
 public:
@@ -196,9 +193,6 @@ public:
 class IUIMessageData : public UIMessage {
 };
 
-template <class T, int A, class P>
-class BSStringT;
-class DynamicMemoryManagementPol;
 
 class BSUIMessageData : public IUIMessageData {
 public:
@@ -275,9 +269,6 @@ public:
 class IUIMessageData : public UIMessage {
 };
 
-template <class T, int A, class P>
-class BSStringT;
-class DynamicMemoryManagementPol;
 
 class BSUIMessageData : public IUIMessageData {
 public:
@@ -450,9 +441,6 @@ public:
 class IUIMessageData : public UIMessage {
 };
 
-template <class T, int A, class P>
-class BSStringT;
-class DynamicMemoryManagementPol;
 
 class BSUIMessageData : public IUIMessageData {
 public:
@@ -527,9 +515,6 @@ public:
 class IUIMessageData : public UIMessage {
 };
 
-template <class T, int A, class P>
-class BSStringT;
-class DynamicMemoryManagementPol;
 
 class BSUIMessageData : public IUIMessageData {
 public:
@@ -574,7 +559,6 @@ void BSUIMessageData::SendUIPtrMessage(const BSFixedString& arMenuName, UI_MESSA
 
 // @f4 0x14204fd90
 namespace ns_BSUIScaleformData_SendUIScaleformEvent {
-class BSFixedString;
 namespace Scaleform {
 namespace GFx {
 class Event;
@@ -666,7 +650,6 @@ void BSUIScaleformData::SendUIScaleformEvent(const BSFixedString& menu, Scalefor
 
 // @f4 0x14204fee0
 namespace ns_UIMessageQueue_AddMessage_BSUIScaleformData {
-class BSFixedString;
 enum UI_MESSAGE_TYPE : int {};
 
 class UIMessage {

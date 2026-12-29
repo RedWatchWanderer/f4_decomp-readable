@@ -16024,7 +16024,6 @@ struct UnboxArgV2 : UnboxArgV1 {
     }
 };
 
-struct ThunkInfo {};
 
 struct ThunkFunc2 {
     static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
@@ -16176,7 +16175,6 @@ struct UnboxArgV2 : UnboxArgV1 {
     }
 };
 
-struct ThunkInfo {};
 
 struct ThunkFunc2 {
     static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
@@ -17262,7 +17260,6 @@ struct UnboxArgV2 : UnboxArgV1 {
     }
 };
 
-struct ThunkInfo {};
 
 struct ThunkFunc2 {
     static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
@@ -18090,7 +18087,6 @@ void ThunkFunc2<Instances::fl_vec::Vector_int, 21, long, long, long>::Func(const
 
 // @f4 0x1422c60f0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_int_22 {
-struct CheckResult { bool ok; };
 
 struct LocalVU {
     union {
@@ -18897,7 +18893,6 @@ struct UnboxArgV2 : UnboxArgV1 {
         }
     }
 };
-struct ThunkInfo {};
 struct ThunkFunc2 {
     static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
@@ -18999,7 +18994,6 @@ struct UnboxArgV2 : UnboxArgV1 {
         }
     }
 };
-struct ThunkInfo {};
 struct ThunkFunc2 {
     static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
@@ -19827,7 +19821,6 @@ void ThunkFunc2<Instances::fl_vec::Vector_uint, 21, long, unsigned long, long>::
 
 // @f4 0x1422c7ff0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_uint_22 {
-struct CheckResult { bool ok; };
 
 struct LocalVU {
     union {

@@ -1,9 +1,6 @@
 #include "havok_base.h"
+#include "shared/hkBlockStreamBase.h"
 
-struct hkBlockStreamBase
-{
-    struct Block;
-};
 
 namespace BSTLocklessQueue
 {

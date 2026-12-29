@@ -15,6 +15,7 @@
 #include "NiPoint3.h"
 #include "BSFixedString.h"
 #include <intrin.h>
+#include "shared/BGSSaveGameBuffer.h"
 
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
@@ -405,7 +406,6 @@ public:
 class NiAVObject;
 class BGSProjectile;
 class TESAmmo;
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 class CombatController;
 

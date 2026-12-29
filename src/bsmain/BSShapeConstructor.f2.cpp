@@ -9,6 +9,7 @@
 #include <new>
 #include "NiPoint3.h"
 #include "shared/BSShapeConstructor.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x141d048a0
 namespace ns_BSOrientedBoxConstructor_CreateTriangleData {
@@ -481,13 +482,6 @@ void BSSphereConstructor::CreateVertexArray(BSScrapArray<NiPoint3> &arVertexArra
 
 // @f4 0x141d05bf0
 namespace ns_BSCylinderConstructor_CreateTriangleData {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-};
-class NiColorA;
 extern const void *BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[], *BSTArrayBase_IAllocatorFunctor_vftable[];
 extern bool BSTArrayBase_SetAllocSize(BSTArrayBase *, void *, unsigned, unsigned, unsigned);
 template <class T> class BSScrapArray : public BSScrapArrayAllocator {
@@ -690,7 +684,6 @@ namespace ns_BSCapsuleConstructor_CreateTriangleData {
 // src: PC_PDB_2019 0x141d06850 (function name, parameter names)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
 // Private stand-ins until include/ has these types.
-class NiColorA;
 
 // src: PDB 1.10.155 (constants the shared map does not name)
 extern const float TWOPI_BSShapeConstructor;
@@ -710,16 +703,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {
 };
 
-// src: PDB 1.10.155 (virtual slots 0 to 2)
-class BSShapeConstructor
-{
-public:
-    virtual ~BSShapeConstructor();
-    virtual bool CreateTriangleData(BSScrapArray<NiPoint3>& arVertexArray, BSScrapArray<NiColorA>& arColorArray,
-                                    BSScrapArray<unsigned short>& arIndicesArray) = 0;
-    virtual bool CreateWireData(BSScrapArray<NiPoint3>& arVertexArray, BSScrapArray<NiColorA>& arColorArray,
-                                BSScrapArray<unsigned char>& arBoolArray) = 0;
-};
 
 // src: PDB 1.10.155 (base, members, CreateTriangleData)
 class BSCapsuleConstructor : public BSShapeConstructor
@@ -825,54 +808,13 @@ namespace ns_BSCapsuleConstructor_CreateWireData {
 // src: PC_PDB_2019 0x141d06d30 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
 // Private stand-ins until include/ has these types.
-class NiColorA;
 class ScrapHeap;
 
-// src: PDB 1.10.155 (members, constructors, assignment, operator*=)
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3(const NiPoint3& arOther) : x(arOther.x), y(arOther.y), z(arOther.z) {}
-
-    NiPoint3& operator=(const NiPoint3& arOther)
-    {
-        x = arOther.x;
-        y = arOther.y;
-        z = arOther.z;
-        return *this;
-    }
-
-    NiPoint3 operator+(const NiPoint3& pt) const { return NiPoint3(x + pt.x, y + pt.y, z + pt.z); }
-
-    NiPoint3& operator*=(float fScalar)
-    {
-        x *= fScalar;
-        y *= fScalar;
-        z *= fScalar;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // NiPoint3::ZERO and TWOPI (src: PDB 1.10.155), a static member and a constant the shared map does not name
 extern const NiPoint3 NiPoint3_ZERO;
 extern const float TWOPI_BSShapeConstructor;
 
-// src: PDB 1.10.155 (members, QBuffer)
-class BSScrapArrayAllocator
-{
-public:
-    void* QBuffer() const { return pBuffer; }
-
-    ScrapHeap* pScrapHeap;
-    void* pBuffer;
-    unsigned int uiAllocSize;
-};
 
 // src: PDB 1.10.155 (bases, SetSize, operator[])
 template <class T, class StoragePolicy>
@@ -889,16 +831,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {
 };
 
-// src: PDB 1.10.155 (virtual slots 0 to 2)
-class BSShapeConstructor
-{
-public:
-    virtual ~BSShapeConstructor();
-    virtual bool CreateTriangleData(BSScrapArray<NiPoint3>& arVertexArray, BSScrapArray<NiColorA>& arColorArray,
-                                    BSScrapArray<unsigned short>& arIndexArray) = 0;
-    virtual bool CreateWireData(BSScrapArray<NiPoint3>& arVertexArray, BSScrapArray<NiColorA>& arColorArray,
-                                BSScrapArray<unsigned char>& arBoolArray) = 0;
-};
 
 // src: PDB 1.10.155 (base, members, CreateWireData)
 class BSCapsuleConstructor : public BSShapeConstructor
@@ -957,13 +889,6 @@ bool BSCapsuleConstructor::CreateWireData(BSScrapArray<NiPoint3>& arVertexArray,
 
 // @f4 0x141d07740
 namespace ns_BSRingConstructor_CreateTriangleData {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-};
-class NiColorA;
 extern const void *BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[], *BSTArrayBase_IAllocatorFunctor_vftable[];
 extern bool BSTArrayBase_SetAllocSize(BSTArrayBase *, void *, unsigned, unsigned, unsigned);
 template <class T> class BSScrapArray : public BSScrapArrayAllocator {
@@ -1035,13 +960,6 @@ bool BSRingConstructor::CreateTriangleData(
 
 // @f4 0x141d08500
 namespace ns_BSDiskConstructor_CreateTriangleData {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-};
-class NiColorA;
 extern const void *BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[], *BSTArrayBase_IAllocatorFunctor_vftable[];
 extern bool BSTArrayBase_SetAllocSize(BSTArrayBase *, void *, unsigned, unsigned, unsigned);
 template <class T> class BSScrapArray : public BSScrapArrayAllocator {

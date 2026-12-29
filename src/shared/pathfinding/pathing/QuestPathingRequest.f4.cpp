@@ -4,6 +4,7 @@
 #include <new>
 #include "NiPoint3.h"
 #include "BSTArray.h"
+#include "shared/MovementMessage.h"
 
 // @f4 0x140288d40
 namespace ns_BSTArray_Add_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112_BSPathingLocation {
@@ -13,7 +14,6 @@ extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 class BSNavmeshInfo;
 class BSPathingCell;
-class MovementMessage;
 class Unknown_NavmeshArray;
 
 // A place on the navmesh.  src: PC_PDB_2019 BSPathingLocation

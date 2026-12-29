@@ -22,11 +22,21 @@
 #include <string.h>
 #include "NiExtraData.h"
 #include "shared/BSTObjectArenaHeapAlloc.h"
+#include "shared/BSTArrayIterator.h"
+#include "TESObjectREFR.h"
+#include "Actor.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/HandleManager.h"
+#include "shared/BGSObjectInstance.h"
+#include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "NiAVObject.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1402adc00
 namespace ns_BGSDismembermentManager_ProcessQueuedDismemberments {
-class TESObjectREFR;
-class Actor;
 
 template <class T0, class T1>
 class BSPointerHandle : public T1 {
@@ -227,7 +237,6 @@ struct QueueGuard {
   }
 };
 
-class TESObjectREFR;
 template <unsigned Bits, unsigned Age> class BSUntypedPointerHandle {
 public:
   unsigned value;
@@ -256,35 +265,6 @@ public:
   void DecRefCount() {
     if (!_InterlockedDecrement(&refCount))
       vtable->DeleteThis(this);
-  }
-};
-template <class T> class NiPointer {
-public:
-  T *object;
-  NiPointer() : object(0) {}
-  NiPointer(T *value) : object(value) {
-    if (object)
-      object->IncRefCount();
-  }
-  NiPointer(const NiPointer &other) : object(other.object) {
-    T *incoming = other.object;
-    if (incoming)
-      incoming->IncRefCount();
-    object = incoming;
-  }
-  ~NiPointer() {
-    if (object)
-      object->DecRefCount();
-  }
-  NiPointer &operator=(T *value) {
-    if (value != object) {
-      if (value)
-        value->IncRefCount();
-      if (object)
-        object->DecRefCount();
-      object = value;
-    }
-    return *this;
   }
 };
 template <class T, class U> struct BSTTuple {
@@ -320,9 +300,7 @@ struct FinalizeDismembermentData {
   BSTObjectArena<HavokBodySaveLoad> CachedHavokPhysicsSaveLoadData;
 };
 extern void BSCRC32_GenerateCRC_2(unsigned &, unsigned, unsigned);
-struct BSTScatterTableDefaultKVStorage {};
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
-template <class E> struct BSTScatterTableHeapAllocator {};
 template <class K, class V, class S> struct BSTScatterTableEntry {
   K key;
   V value;
@@ -450,7 +428,6 @@ public:
   } FinalizeDismembermentMap;
   void AddFinalizeDismembermentObject(ActorHandle, NiAVObject *, bool, bool);
 };
-class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 class BSGeometry : public NiAVObject {};
@@ -498,7 +475,6 @@ void BGSDismembermentManager::AddFinalizeDismembermentObject(
 
 // @f4 0x1402af6d0
 namespace ns_BGSDismembermentManager_AddFinalizeDismembermentPhysicsLoad {
-class TESObjectREFR;
 
 struct HavokBodySaveLoad {
     char data[0x38];
@@ -637,7 +613,6 @@ struct FinalizeDismembermentData {
     BSTObjectArena<HavokBodySaveLoad, BSTObjectArenaHeapAlloc, 16> havokBodies;
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy {};
@@ -650,8 +625,6 @@ struct BSTScatterTableEntry {
     BSTScatterTableEntry* next;
 };
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator {};
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, uint32_t MinSize>
 struct BSTScatterTableTraits {
@@ -931,10 +904,8 @@ bool BGSDismembermentManager::DismemberStateRing::TryPush(const DISMEMBERMENT_CR
 namespace ns_BGSDismembermentManager_HandleLimbReplacement {
 // src: PC_PDB_2019 0x1402b0280
 
-class NiExtraData;
 class NiNode;
 class BGSBodyPart;
-class HandleManager;
 
 class NiRefObjectT {
 public:
@@ -980,11 +951,6 @@ enum LIMB_ENUM { };
 enum CAUSE_OF_DEATH { };
 }
 
-class BGSObjectInstance {
-public:
-    void* pObject;
-    void* pInstanceData;
-};
 
 class BGSBodyPartData {
 public:
@@ -1139,19 +1105,6 @@ public:
     unsigned char pad1b[5];
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    unsigned int uiRefCount;
-};
 
 class TESObjectREFR : public TESFormT, public BSHandleRefObject {
 public:
@@ -1173,8 +1126,6 @@ public:
     unsigned int uiHandle;
 };
 
-template <class T, class H> class BSPointerHandle : public H {
-};
 
 template <class T, class M> class BSPointerHandleManagerInterface {
 public:
@@ -1322,7 +1273,6 @@ static __forceinline void InvertTransform(NiTransform &dest, const NiTransform &
 extern BSFixedString BSDismembermentLimbExtraData_sTag;
 
 class NiNode;
-class NiExtraData;
 class NiCamera;
 class NiUpdateData {
 public:
@@ -1466,7 +1416,6 @@ void FixRootBoneCollision(NiPointer<NiNode> &arspRootBone) {
 // @f4 0x1402b2a70
 #pragma push_macro("VSLOT")
 namespace ns_ApplyCachedHavokPhysicsLoadData {
-class NiAVObject;
 
 class BSUtilities
 {
@@ -1585,9 +1534,6 @@ struct HavokBodySaveLoad
     uint8_t data[0x38];
 };
 
-struct BSTObjectArenaHeapAlloc
-{
-};
 
 template <class T, class Allocator, unsigned int N>
 class BSTObjectArena : public Allocator
@@ -1755,10 +1701,6 @@ public:
   BSGraphics::IndexBuffer *GetCustomIndexBuffer() { return vtable->getCustomIndexBuffer(this); }
 };
 
-struct BSTObjectArenaScrapAllocBase {
-  void *heap;
-  BSTObjectArenaScrapAllocBase();
-};
 
 struct Chunk {
   unsigned int entries[32];
@@ -2153,10 +2095,6 @@ BSContainer::ForEachResult Unknown_Lambda::operator()(Unknown_Decal& arDecal) co
 namespace ns_NiExtraDataContainer_GetOrCreate_lambda_d2df51ce {
 // src: PC_PDB_2019 0x1402b92d0
 
-struct BSReadWriteLock {
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 template <class T>
 struct BSAutoWriteLockPolicy {
@@ -2164,8 +2102,6 @@ struct BSAutoWriteLockPolicy {
     static void Unlock(T& lock) { lock.UnlockWrite(); }
 };
 
-class BSFixedString;
-class NiExtraData;
 
 class BSDismembermentExtraData;
 
@@ -2184,8 +2120,6 @@ public:
     BSDismembermentExtraData();
 };
 
-template <class T>
-class NiPointer {};
 
 template <class T, class Alloc>
 class BSTArray {
@@ -2241,14 +2175,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 
 void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
 
-class BSReadWriteLock
-{
-public:
-	void UnlockWrite();
-
-	volatile long writerThread;
-	volatile long lockCount;
-};
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* a_lock);
 
@@ -3042,23 +2968,7 @@ template class BSTBTreePolicy<NiPointer<bhkNPCollisionObject>, NiPointer<bhkNPCo
 // @f4 0x1402bce10
 namespace ns_FinalizeDismembermentData_dtor {
 
-// A counted reference to a Gamebryo object.
-template <class T>
-class NiPointer
-{
-public:
-	~NiPointer()
-	{
-		if (m_pObject)
-			m_pObject->DecRefCount();
-	}
 
-	T* m_pObject;   // 00
-};
-
-class NiAVObject : public NiRefObject
-{
-};
 
 template <class T1, class T2>
 struct BSTTuple
@@ -3190,32 +3100,9 @@ public:
     GEOMETRY_TYPE eGeometryType;           // 0x1c
 };
 
-// Gamebryo's intrusive smart pointer.  src: PC_PDB_2019 (layout)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = 0) : m_pObject(pObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    NiPointer(const NiPointer& ptr) : m_pObject(ptr.m_pObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 typedef BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> LimbObjectArray;
 
-// The array's element iterator (BSTArray's own is not in the shared header).
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    BSTArrayIterator& operator++() { ++pEntry; return *this; }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pEntry != arOther.pEntry; }
-    T& operator*() const { return *pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class A>
 BSTArrayIterator<T> ArrayBegin(BSTArray<T, A>& arArray)

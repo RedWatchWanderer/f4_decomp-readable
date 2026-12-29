@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hkbVariableValue.h"
 
 // @f4 0x14198d380
 #pragma push_macro("HK_FORCE_INLINE")
@@ -11,23 +12,12 @@ namespace ns_hkbCharacterData_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
-// The base of Havok's reference-counted objects.  src: modding community (Buffout 4 PDB)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    // A new object holds one reference and has no size of its own until the heap gives one.  src: reasoned
-    HK_FORCE_INLINE hkReferencedObject() : m_memSizeAndRefCount(0xffff0001) {}
-    long m_memSizeAndRefCount;
-};
 // A counted reference to a Havok object.  src: modding community (Buffout 4 PDB)
 template <class T>
 class hkRefPtr {
 public:
     HK_FORCE_INLINE hkRefPtr() : m_pntr(0) {}
     T* m_pntr;
-};
-// The allocator Havok containers use.  src: modding community (Buffout 4 PDB)
-struct hkContainerHeapAllocator {
 };
 // Havok's dynamic array.  src: modding community (Buffout 4 PDB)
 template <class T, class Allocator = hkContainerHeapAllocator>
@@ -44,13 +34,6 @@ class hkVector4f {
 public:
     HK_FORCE_INLINE hkVector4f(float x, float y, float z, float w) : m_quad(_mm_setr_ps(x, y, z, w)) {}
     __m128 m_quad;
-};
-// Havok's enum stored in a smaller integer.  src: modding community (Havok headers)
-template <typename ENUM, typename STORAGE>
-class hkEnum {
-public:
-    HK_FORCE_INLINE hkEnum(ENUM e) : m_storage(static_cast<STORAGE>(e)) {}
-    STORAGE m_storage;
 };
 // Havok's string pointer (the low bit marks an owned copy).  src: modding community (Buffout 4 PDB)
 class hkStringPtr {
@@ -84,7 +67,6 @@ struct hkbCharacterControllerSetup {
 };
 
 struct hkbVariableInfo;
-class hkMatrix4f;
 class hkbVariableValueSet;
 class hkbFootIkDriverInfo;
 class hkbHandIkDriverInfo;
@@ -131,14 +113,6 @@ extern "C" {
     extern char hkContainerHeapAllocator_s_alloc[];
 }
 
-class hkMemoryAllocator {
-public:
-    virtual void f00();
-    virtual void f08();
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 struct hkContainerHeapAllocator {
     static __forceinline hkMemoryAllocator& get() {
@@ -146,58 +120,9 @@ struct hkContainerHeapAllocator {
     }
 };
 
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject {
-public:
-    virtual void vfn08();
-    virtual void vfn10();
-    virtual void deleteThis() const;
 
-    union {
-        long m_refCountAndSize;
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-    };
 
-    __forceinline void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long oldVal;
-            long nextVal;
-            do {
-                oldVal = m_refCountAndSize;
-                nextVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xFFFF);
-            } while (_InterlockedCompareExchange(const_cast<long*>(&m_refCountAndSize), nextVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(nextVal) == 0) {
-                deleteThis();
-            }
-        }
-    }
-};
-
-template <class T>
-class hkRefPtr {
-public:
-    T* m_pntr;
-
-    __forceinline ~hkRefPtr() {
-        if (m_pntr) {
-            m_pntr->removeReference();
-        }
-        m_pntr = 0;
-    }
-};
-
-class hkStringPtr {
-public:
-    const char* m_stringAndFlag;
-    ~hkStringPtr();
-};
 
 template <class T>
 struct hkPodArray {
@@ -224,13 +149,7 @@ struct hkbCharacterControllerSetup {
     uint64_t m_tailSlot;
 };
 
-struct __declspec(align(16)) hkVector4f {
-    float m_v[4];
-};
 
-struct __declspec(align(16)) hkMatrix4f {
-    float m_m[16];
-};
 
 struct hkbVariableInfo {
     uint8_t m_bytes[6];
@@ -302,10 +221,6 @@ struct hkbVariableInfo
     hkEnum<VariableType, hkInt8> m_type;
 };
 
-struct hkbVariableValue
-{
-    hkInt32 m_value;
-};
 
 class hkbVariableValueSet : public hkReferencedObject
 {
@@ -435,67 +350,8 @@ void hkbCharacterData::getBoneAttachment(int index, hkaBoneAttachment &attachmen
 namespace ns_hkbCharacterControllerSetup_dtor {
 // src: PC_PDB_2019 0x14198e1a0
 
-// Havok string pointer: the destructor is out of line in the engine.
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
 
-    void* m_stringAndFlag;
-};
 
-// Havok's reference-counted base object. The reference count and the
-// memory-size flags share one 32-bit word at +0x8.
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void getClassType();
-    virtual void calcContentStatistics();
-    virtual void deleteThisReferencedObject();
-
-    void removeReference()
-    {
-        if (m_memSizeAndFlags == 0)
-            return;
-
-        long oldValue;
-        long newValue;
-        do
-        {
-            oldValue = m_referenceCountAndFlags;
-            newValue = (long)(((unsigned long)oldValue & 0xffff0000UL) |
-                              (((unsigned long)oldValue - 1) & 0xffffUL));
-        } while (_InterlockedCompareExchange(&m_referenceCountAndFlags, newValue, oldValue) != oldValue);
-
-        if ((unsigned short)newValue == 0)
-            deleteThisReferencedObject();
-    }
-
-    union
-    {
-        long m_referenceCountAndFlags;   // 0x08
-        struct
-        {
-            unsigned short m_referenceCount;
-            unsigned short m_memSizeAndFlags;
-        };
-    };
-};
-
-template <typename T>
-class hkRefPtr
-{
-public:
-    ~hkRefPtr()
-    {
-        if (m_pntr != 0)
-            m_pntr->removeReference();
-        m_pntr = 0;
-    }
-
-    T* m_pntr;
-};
 
 // The rigid body half of the controller setup; only its string member needs
 // destroying.

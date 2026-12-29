@@ -8,6 +8,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x1419beca0
 namespace ns_hkLocalFrame_staticClass {
@@ -184,11 +185,6 @@ namespace ns_hkLocalFrameGroup_ctor {
 // src: PC_PDB_2019 0x1419bede0
 // hkLocalFrameGroup constructor: installs the vtable and starts the string member empty.
 
-class hkFinishLoadedObjectFlag
-{
-public:
-	int m_finishing;
-};
 
 class __declspec(align(16)) hkStringPtr
 {

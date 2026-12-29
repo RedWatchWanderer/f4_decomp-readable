@@ -1,5 +1,8 @@
 #include "f4_common.h"
 #include "BaseFormComponent.h"
+#include "TESFileContainer.h"
+#include "TESForm.h"
+#include "shared/BGSLocalizedString.h"
 
 extern char MemoryManager_Instance_cbuffer[]; // cbuffer
 extern unsigned MemoryManager_Instance_uiinitFence; // uiinitFence
@@ -31,19 +34,9 @@ inline void operator delete[](void* ptr)
 }
 
 class TESFileArray;
-struct TESFileContainer { const TESFileArray* pSourceFiles; }; // name inferred
-class TESForm : public BaseFormComponent
-{
-    TESFileContainer SourceFiles;
-    unsigned iFormFlags;
-    unsigned iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class BSStringPool { public: class Entry; };
 class BSFixedStringCS { BSStringPool::Entry* pData; };
-class BGSLocalizedString { BSFixedStringCS StringData; };
 class TESFullName : public BaseFormComponent { BGSLocalizedString uiUnknown08; }; // meaning unknown
 
 class BGSDialogueBranch;

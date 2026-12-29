@@ -16,6 +16,18 @@
 #include "shared/Resource.h"
 #include "shared/ResourceSlot.h"
 #include "BSFixedString.h"
+#include "Actor.h"
+#include "TESObjectREFR.h"
+#include "shared/BGSPackageDataList.h"
+#include "TESForm.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/IAIWorldLocation.h"
+#include "shared/IProcedureTreeExecState.h"
+#include "shared/IBSTCreator.h"
+#include "BSTSingletonImplicit.h"
+#include "AITimeStamp.h"
+#include "shared/Form.h"
+#include "shared/BGSProcedureParamInfo.h"
 
 // @f4 0x1400275f0
 namespace ns_BGSProcedureStayAway_lambda_3917b636_operator_call {
@@ -104,7 +116,6 @@ void BGSProcedureStayAway_Process(void* a1, A2* a2)
 // @f4 0x140027730
 namespace ns_BGSProcedureStayAway_InitSDM {
 class BGSProcedureStayAway; // src: RTTI
-class IProcedure;           // src: RTTI
 
 class BSFixedString // src: RTTI
 {
@@ -203,9 +214,7 @@ void RegisterProcedureStayAwayFactory() // src: RTTI
 
 // @f4 0x140027860
 namespace ns_BGSProcedureStayAway_UpdateExecState {
-class Actor;
 class TESPackage;
-class TESObjectREFR;
 class ObjectListIterInterface;
 
 template <unsigned Bits, unsigned AgeBits> class BSUntypedPointerHandle {
@@ -293,7 +302,6 @@ protected:
   friend class BGSProcedureStayAway;
 };
 
-class BGSPackageDataList;
 struct PackageContext {
   Actor *actor;
   TESPackage *package;
@@ -414,13 +422,6 @@ void BGSProcedureStayAwayExecState_CleanUp(void* a1, S** pp)
 
 // @f4 0x140027d30
 namespace ns_BGSProcedureStayAwayExecState_SaveGame {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject
@@ -521,14 +522,6 @@ public:
 
 class CustomActorPackageData;
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    volatile long m_refCount;   // 08
-};
 
 // src: RTTI (PathingRequest)
 class PathingRequest : public BSPathingRequest
@@ -588,37 +581,6 @@ struct PathingStreamSaveGame
     BGSSaveGameBuffer* m_buffer;    // 08
 };
 
-// src: RTTI (IAIWorldLocation)
-class IAIWorldLocation
-{
-public:
-    virtual ~IAIWorldLocation();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void vf0a();
-    virtual void vf0b();
-    virtual void vf0c();
-    virtual void vf0d();
-    virtual void vf0e();
-    virtual void vf0f();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    // src: reasoned name (slot 23, the type name saved before the location)
-    virtual const BSFixedString& GetSaveTypeName() const;
-    virtual void SaveGame(BGSSaveFormBuffer* buffer) const;       // slot 24
-};
 
 // src: symbol map (BSTArray<BSPointerHandle<TESObjectREFR>, BSTArrayHeapAllocator>)
 class ObjectRefHandleArray : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -627,18 +589,6 @@ public:
     ObjectRefHandle& operator[](uint32_t index) const { return static_cast<ObjectRefHandle*>(data)[index]; }
 };
 
-// src: PC_PDB_2019 (IProcedureTreeExecState)
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, CustomActorPackageData* apCustomData);   // slot 6
-};
 
 // src: PC_PDB_2019 (BGSProcedureStayAwayExecState)
 class BGSProcedureStayAwayExecState : public IProcedureTreeExecState
@@ -712,7 +662,6 @@ public:
     Handle m_handle;
 };
 
-class TESObjectREFR;
 
 // src: symbol map (BSTArray<T, BSTArrayHeapAllocator>::SetSize)
 template <class T, class Allocator>
@@ -756,14 +705,6 @@ class IPackageDataAIWorldLocationHandle : public IPackageDataAIWorldLocationHand
 {
 };
 
-// src: PC_PDB_2019 (BGSPackageDataList)
-class BGSPackageDataList
-{
-public:
-    IPackageData* GetByUID(uint8_t uid) const;
-
-    uint8_t pad00[0x18];
-};
 
 // src: PC_PDB_2019 (CustomActorPackageData)
 class CustomActorPackageData
@@ -774,46 +715,7 @@ public:
     void* pProcedureExecState;          // 20
 };
 
-// src: RTTI (IAIWorldLocation)
-class IAIWorldLocation
-{
-public:
-    virtual ~IAIWorldLocation();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void vf0a();
-    virtual void vf0b();
-    virtual void vf0c();
-    virtual void vf0d();
-    virtual void vf0e();
-    virtual void vf0f();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    // src: reasoned name (slot 25, reads the location back)
-    virtual void LoadGame(BGSLoadFormBuffer* buffer);
-};
 
-// src: symbol map (IBSTCreator<IAIWorldLocation>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const;          // slot 1
-};
 
 // src: symbol map (BSTFactoryManager<BSFixedString, IBSTCreator<T>, 16, BSTSingletonImplicit>)
 template <class Key, class Creator, int N, template <class> class Singleton>
@@ -864,24 +766,9 @@ public:
     Entry* m_entries;           // 1a0
 };
 
-// src: symbol map (BSTSingletonImplicit<T>::QInstance)
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IAIWorldLocation>, 16, BSTSingletonImplicit> AIWorldLocationFactory;
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    volatile long m_refCount;   // 08
-};
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
@@ -940,27 +827,7 @@ struct PathingStreamLoadGame
 };
 
 
-// src: PC_PDB_2019 (AITimeStamp)
-struct AITimeStamp
-{
-    void LoadGame(BGSLoadGameBuffer* buffer);
 
-    float m_time;
-};
-
-// src: PC_PDB_2019 (IProcedureTreeExecState)
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, CustomActorPackageData* apCustomData);   // slot 7
-};
 
 // src: PC_PDB_2019 (BGSProcedureStayAwayExecState)
 class BGSProcedureStayAwayExecState : public IProcedureTreeExecState
@@ -1305,14 +1172,6 @@ int BGSProcedureStayAway_lambda_1158f7be_operator_call(void** a)
 
 // @f4 0x140028b70
 namespace ns_BGSProcedureStayAway_lambda_fb5cd639_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -1779,7 +1638,6 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
-class IProcedure;
 #ifndef IBST_CREATOR_DECLARED
 #define IBST_CREATOR_DECLARED
 template<class Product>
@@ -1811,7 +1669,6 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
-class IProcedure;
 #ifndef IBST_CREATOR_DECLARED
 #define IBST_CREATOR_DECLARED
 template<class Product>
@@ -1924,7 +1781,6 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
-class IProcedure;
 #ifndef IBST_CREATOR_DECLARED
 #define IBST_CREATOR_DECLARED
 template<class Product>
@@ -2214,14 +2070,6 @@ void* LocalBGSPackageDataTypeCheck::BGSPackageDataTypeCheck_GetDefaultTypeName_I
 
 // @f4 0x1400299c0
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureStayAwayParamTypes {
-// One procedure parameter: its type and description.
-struct BGSProcedureParamInfo
-{
-    uint8_t type;
-    uint8_t pad01[7];
-    const char* name;   // 0x08
-    uint64_t flags;     // 0x10
-};
 
 // kProcedureStayAwayParamTypes
 extern const BGSProcedureParamInfo kProcedureStayAwayParamTypes_0_bRequired[];

@@ -10,6 +10,7 @@
 #include <string.h>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141708f70
 namespace ns_BSTArray_Add_BSBoneLODSetting {
@@ -62,16 +63,6 @@ struct hkReferencedObject {
     };
 };
 
-template<class T> struct hkRefPtr {
-    __forceinline hkRefPtr(T* object) {
-        if (object) {
-            object->addReference();
-        }
-        this->object = object;
-    }
-
-    T* object;
-};
 
 struct RefPtrScrapArray {
     uint32_t BSTArray_Add_hkRefPtr_hkbBehaviorGraph(hkReferencedObject* object);
@@ -352,14 +343,6 @@ void Array::BSTArray_BSBoneLODSetting_BSTArrayHeapAllocator_SetAllocSize(uint32_
 
 // @f4 0x14170ee80
 namespace ns_BSTArray_SetAllocSize_StateRecursionData {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {

@@ -14,6 +14,7 @@
 #include "shared/HandlePolicy.h"
 #include "shared/ScriptObjectRef.h"
 #include "shared/Sink.h"
+#include "shared/Form.h"
 
 // @f4 0x141447bc0
 namespace ns_BGSTESPackageBindings_lambda_3917b636_operator_call {
@@ -319,14 +320,6 @@ void BSScript_Internal_BindCObject_TESPackage_BGSTESPackageBindings(Owner* owner
 
 // @f4 0x141448610
 namespace ns_BGSTESPackageBindings_lambda_fcadbb6b_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 

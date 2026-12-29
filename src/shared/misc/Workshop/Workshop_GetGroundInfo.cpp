@@ -17,6 +17,9 @@
 #include "NiTransform.h"
 #include "TESObjectREFR.h"
 #include "Workshop_PlacementItemData.h"
+#include "shared/hknpBodyIdDiscriminant.h"
+#include "shared/hknpMaterialIdDiscriminant.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 class TESObjectCELL;
 class hknpShape;
@@ -34,12 +37,10 @@ extern unsigned char Workshop_WorkshopPenetrationMaterialTypes[];
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 
 
-struct hknpBodyIdDiscriminant;
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
 
 struct hknpMotionIdDiscriminant;
 struct hknpBroadPhaseIdDiscriminant;
-struct hknpMaterialIdDiscriminant;
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
 struct hknpBodyQualityIdDiscriminant;
 
@@ -75,11 +76,6 @@ public:
     virtual void calcAabb(const hkTransformf& arTransform, hkAabb& arAabbOut) const;
 };
 
-class hknpThreadSafetyCheck {
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 class hknpBSWorld;
 struct hknpRayCastQuery;

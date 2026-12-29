@@ -9,6 +9,11 @@
 #include "Setting.h"
 #include "TESFileContainer.h"
 #include "shared/IMenu.h"
+#include "shared/SWFToCodeFunctionHandler.h"
+#include "shared/BSInputEventUser.h"
+#include "BSTEventSink.h"
+#include "NiPointer.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x140b42670
 namespace ns_LooksMenu_ComputeWeightPoint {
@@ -152,21 +157,7 @@ private:
 }
 }
 
-class SWFToCodeFunctionHandler {
-public:
-    virtual ~SWFToCodeFunctionHandler();
 
-private:
-    unsigned refCount;
-};
-
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser();
-
-private:
-    bool inputEnabled;
-};
 
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 protected:
@@ -181,10 +172,6 @@ class GameMenuBase : public IMenu {
 };
 
 struct ChargenCharacterUpdateEvent;
-template <class Event> class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 class LooksMenu : public GameMenuBase, public BSTEventSink<ChargenCharacterUpdateEvent> {
 protected:
@@ -284,17 +271,6 @@ private:
     BSStringPool::Entry* pData;
 };
 
-// src: PDB 1.10.155 (class template, member, the conversion and the member access)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-protected:
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (class, base, the destructor, IsActor, the members): the shared header's TESForm declares no
 // IsActor; the form type 0x41 is the PDB's ACHR_ID. Actor is only declared here, so the pointer is converted as it is.
@@ -415,11 +391,6 @@ enum UI_MESSAGE_TYPE
 // The function-local static the shared map does not name (src: PDB 1.10.155 for its name)
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;   // QInstancePtr's pinstanceS, UIMessageQueue's singleton
 
-// src: PDB 1.10.155 (struct template BSTSingletonSDMOpStaticBuffer)
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer
-{
-};
 
 // src: PDB 1.10.155 (struct template BSTSDMTraits: the singleton's type and its storage operations; both typedef names
 // are ours)

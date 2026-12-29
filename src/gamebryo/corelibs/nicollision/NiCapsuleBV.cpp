@@ -404,7 +404,6 @@ NiCapsuleBV::NiCapsuleBV(const NiCapsuleBV& other)
 // @f4 0x141bee290
 namespace ns_NiCapsuleBV_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);

@@ -13,6 +13,8 @@
 #include "shared/RefObject.h"
 #include "shared/Sink.h"
 #include "shared/TwoPointers.h"
+#include "shared/BSStorage.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1413e70b0
 namespace ns_BGSSpellItemBindings_lambda_3763db3e_ctor {
@@ -213,7 +215,6 @@ void GameScript_CastHelper(CastSpell* spell, CastRef* source, CastRef* target, v
 
 // @f4 0x1413e7690
 namespace ns_GameScript_CastFunctor_LoadImpl {
-class BSStorage;
 
 class TESForm {
 public:
@@ -223,7 +224,6 @@ public:
     static TESForm* GetFormByNumericID(unsigned int auiFormID);
 };
 
-class TESObjectREFR;
 
 template <int N1, int N2>
 class BSUntypedPointerHandle {
@@ -1090,7 +1090,6 @@ void* BSScript_NativeLatentFunction3_scalar_deleting_dtor_SpellItem(void* apArg1
 
 // @f4 0x1413e88c0
 namespace ns_GameScript_CastFunctor_scalar_deleting_dtor {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int32_t* state);

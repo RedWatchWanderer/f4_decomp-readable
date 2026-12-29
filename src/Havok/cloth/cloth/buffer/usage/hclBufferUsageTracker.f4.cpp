@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <new>
+#include "shared/hkBitFieldBase.h"
+#include "havok_base.h"
 
 // @f4 0x141fb0740
 namespace ns_hclBufferUsageTracker_ctor {
@@ -55,14 +57,6 @@ hclBufferUsageTracker::hclBufferUsageTracker(const hclClothData* clothData)
 
 // @f4 0x141fb0b50
 namespace ns_hkArrayUtil_construct_hclBufferUsageTracker_BufferTracker {
-// src: Havok 2014 hkBitField.h:52 / hkBitField.inl:13,68
-template<class Storage> class hkBitFieldBase
-{
-public:
-    __forceinline hkBitFieldBase() : m_storage() {}
-    inline ~hkBitFieldBase() {}
-    Storage m_storage;
-};
 struct hkBitFieldStorageA
 {
     __forceinline hkBitFieldStorageA() : m_words(0), m_numBits(0) {}
@@ -104,28 +98,6 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;    // hkContainerHeapAllocator::s_alloc
 
-template <class T>
-struct hkArray
-{
-    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
-
-    ~hkArray() throw()
-    {
-        m_size = 0;
-        const uint32_t capacity = m_capacityAndFlags;
-        if ((capacity & DONT_DEALLOCATE_FLAG) == 0)
-        {
-            hkMemoryAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-            alloc.bufFree(m_data, (capacity & CAPACITY_MASK) * sizeof(T));
-        }
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 struct Entry
 {
@@ -159,11 +131,6 @@ void Array_hkArrayBase_hclBufferUsageTracker_BufferTracker_setSize::hkArrayBase_
 
 // @f4 0x141fb12e0
 namespace ns_hkArray_setSize_hclBufferUsageTracker {
-struct hkResult
-{
-    hkResult() throw() {}
-    int m_enum;
-};
 
 class hkMemoryAllocator;
 
@@ -220,7 +187,6 @@ public:
     int m_capacityAndFlags; // 0x0c
 };
 
-struct hkContainerHeapAllocator {};
 
 template <typename T, typename Allocator>
 class hkArray : public hkArrayBase<T>

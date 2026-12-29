@@ -13,6 +13,8 @@
 #include <intrin.h>
 #include <math.h>
 #include "shared/NiFrustum.h"
+#include "NiAVObject.h"
+#include "shared/NiRect.h"
 
 // @f4 0x1428d9280
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -216,16 +218,8 @@ class BSPortalGraph;
 class BSMultiBoundNode;
 class BSLensFlareRenderData;
 class BSShaderAccumulator;
-class NiAVObject;
 class NiNode;
 
-// src: PC_PDB_2019 NiRect<T> (left, right, top, bottom)
-template <class T> struct NiRect {
-    T m_left;
-    T m_right;
-    T m_top;
-    T m_bottom;
-};
 
 // src: PC_PDB_2019 NiPlane (16 bytes)
 struct NiPlane {
@@ -421,7 +415,6 @@ extern float flocalShadowMapHalveEveryXUnit_uValue_str;
 class ShadowSceneNode;
 extern ShadowSceneNode *BSShaderManager_St;
 
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer,

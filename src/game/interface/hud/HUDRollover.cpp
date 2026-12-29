@@ -20,6 +20,9 @@
 #include "shared/RegisteredObject.h"
 #include "shared/SinkFlag.h"
 #include "shared/SinkLock.h"
+#include "shared/BSGFxDisplayObject.h"
+#include "BSTEventSource.h"
+#include "shared/BSTValueRequestEvent.h"
 
 // @f4 0x140ab19d0
 namespace ns_HUDRollover_ShowRollover {
@@ -2009,11 +2012,6 @@ public:
 } // namespace GFx
 } // namespace Scaleform
 
-class BSGFxDisplayObject {
-public:
-  virtual ~BSGFxDisplayObject() throw();
-  char state[0x48];
-};
 
 class BSGFxShaderFXTarget {
 public:
@@ -2216,7 +2214,6 @@ ThreeStringRecord* ShowRolloverParameters_operator_assign(ThreeStringRecord* rec
 // @f4 0x140ab4040
 namespace ns_BSTEventSink_HUDRolloverStateEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -2250,7 +2247,6 @@ void* BSTEventSink<HUDRolloverStateEvent>::BSTEventSink_HUDRolloverStateEvent_sc
 // @f4 0x140ab4090
 namespace ns_BSTEventSink_MultiActivateUseRolloverEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -2311,7 +2307,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
@@ -3623,8 +3618,6 @@ enum BSEventNotifyControl {
     BSEventNotifyControl_Stop = 1
 };
 
-template <class Event>
-class BSTEventSource;
 
 // Receives events of one type.  src: RTTI
 template <class Event>
@@ -3634,8 +3627,6 @@ public:
     virtual BSEventNotifyControl ProcessEvent(Event& event, BSTEventSource<Event>* source) = 0;
 };
 
-template <class T0>
-class BSTValueRequestEvent;
 class MultiActivateUseRolloverEvent;
 
 namespace BSTGlobalEvent {

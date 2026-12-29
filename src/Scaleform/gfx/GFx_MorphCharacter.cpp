@@ -3,6 +3,8 @@
 #include <stdint.h>
 #include <new>
 #include <string.h>
+#include "shared/Counted.h"
+#include "shared/MemoryHeap.h"
 
 // @f4 0x14231faf0
 namespace ns_Scaleform_GFx_ConstShapeWithStyles_ctor_ShapeDataBase {
@@ -219,7 +221,6 @@ void Scaleform_ArrayData_dtor_Render_StrokeStyleType(void)
 
 // @f4 0x14231fbd0
 namespace ns_Scaleform_ArrayDataBase_dtor_FillStyleType_AllocatorGH {
-struct Counted;
 void Scaleform_RefCountImpl_Release(Counted* object);
 
 // A value with a counted object behind it.
@@ -235,23 +236,6 @@ struct Element {
     Counted* object;
 };
 
-// The heap the arrays take their memory from; its thirteenth virtual function frees a block.
-class MemoryHeap {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Free(void* memory);
-};
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 

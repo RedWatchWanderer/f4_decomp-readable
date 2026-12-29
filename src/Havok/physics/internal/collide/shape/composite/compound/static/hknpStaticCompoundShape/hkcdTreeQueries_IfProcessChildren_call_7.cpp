@@ -5,13 +5,9 @@
 #include "f4_common.h"
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "hkPlanarPrelude.h"
+#include "hkcdRay.h"
+#include "shared/hknpStaticCompoundShapeInternals.h"
 
-struct hkcdRay
-{
-    hkVector4 m_origin;
-    hkVector4 m_direction;
-    hkVector4 m_invDirection;
-};
 
 // Private stand-in: only m_earlyOutHitFraction (+0x10) is read here.
 class hknpCollisionQueryCollector
@@ -23,7 +19,6 @@ public:
     hkSimdReal m_earlyOutHitFraction;
 };
 
-class hknpStaticCompoundShapeInternals;
 template <typename T>
 struct hknpCompoundShapeInternals
 {

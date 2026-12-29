@@ -27,6 +27,10 @@
 #include <new>
 #include "TESForm.h"
 #include "shared/BSTArrayIteratorBase.h"
+#include "shared/HandleManager.h"
+#include "BSFixedString.h"
+#include "shared/BSTArrayIterator.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e4ac30
 namespace ns_AIProcess_CheckForGreetingIdleChatter {
@@ -63,9 +67,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 template <class Handle>
 class BSPointerHandleManager {
@@ -76,8 +77,6 @@ public:
     };
 };
 
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
@@ -227,7 +226,6 @@ public:
     void InsertIdleChatterActorList(ActorHandle ahActor);
 };
 
-class BSFixedString;
 class UI;
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 class UI {
@@ -470,18 +468,6 @@ struct ProjectileHandle {
   void *ptr;
 };
 
-template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
-  T *current;
-  explicit BSTArrayIterator(T *p) : current(p) {}
-  T &operator*() const { return *current; }
-  BSTArrayIterator &operator++() {
-    ++current;
-    return *this;
-  }
-  bool operator!=(const BSTArrayIterator &other) const {
-    return current != other.current;
-  }
-};
 
 template <class T> struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {
   typedef BSTArrayIterator<T> Iterator;
@@ -693,20 +679,6 @@ enum SIT_SLEEP_STATE
     SIT_SLEEP_COUNT = 9
 };
 
-// src: PDB 1.10.155 (base over the shared NiRefObject, IncRefCount, DecRefCount and QHandleEntryIndex): the low ten
-// bits of the count are the references, the bits from eleven up the object's handle entry; a private stand-in
-// because the shared header declares no QHandleEntryIndex
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-};
 
 // src: PDB 1.10.155 (member, the constructors, the destructor, the assignment from a pointer, the conversion,
 // operator->, operator* and getPtr, Acquire and Release with their parameters)
@@ -1879,7 +1851,6 @@ extern void AIProcess_ProcessTravel(AIProcess *, Actor *, bool, bool, int, bool)
 extern bool AIProcess_GetCurrentActionComplete(const AIProcess *);
 extern bool Actor_CalculateIsFacingActor(const Actor *, TESObjectREFR *);
 
-class HandleManager;
 struct HandleEntry {
   unsigned state;
   BSHandleRefObject *object;

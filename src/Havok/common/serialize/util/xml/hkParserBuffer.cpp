@@ -8,6 +8,7 @@
 #include "shared/HkReferencedObject.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "havok_base.h"
 
 // @f4 0x1419419e0
 namespace ns_hkParserBuffer_dtor {
@@ -231,15 +232,6 @@ struct hkArray
     }
 };
 
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    int memSizeAndRefs;
-    int pad;
-};
 
 class hkParserBuffer : public hkReferencedObject {
 public:
@@ -371,18 +363,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x141941e50
 namespace ns_hkArray_char_hkContainerHeapAllocator_expandBy {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 class hkMemoryAllocator
 {
@@ -475,15 +456,7 @@ template char* hkArray<char, hkContainerHeapAllocator>::expandBy(int n);
 namespace ns_hkParserBuffer_requirePostSize {
 // src: PC_PDB_2019 0x141941ee0
 
-class hkReferencedObject {
-public:
-    void* m_vtable;
-    int m_referenceCount;
-    int m_pad;
-};
 
-struct hkContainerHeapAllocator {
-};
 
 // The array's data pointer is read first: it holds the pointer at +0x28 and the size at +0x20.
 template <class T, class Allocator>

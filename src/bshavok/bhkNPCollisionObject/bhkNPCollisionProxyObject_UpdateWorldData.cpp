@@ -6,6 +6,9 @@
 #include "NiTransform.h"
 #include "hkPlanarPrelude.h"
 #include <emmintrin.h>
+#include "shared/NiTFlags.h"
+#include "BSFixedString.h"
+#include "NiBound.h"
 
 
 // src: PDB 1.10.155
@@ -18,11 +21,6 @@ class bhkNPCollisionObjectBase;
 // src: PDB 1.10.155
 class bhkNPCollisionObject;
 
-// src: PDB 1.10.155
-template <class T, class Owner>
-struct NiTFlags {
-	T Flags;
-};
 
 // src: PDB 1.10.155
 template <class T>
@@ -36,7 +34,6 @@ struct NiPointer {
 // member names are gaps named by their offset)
 class BSDynamicTriShape;
 class BSFadeNode;
-class BSFixedString;
 class BSGeometry;
 class BSLines;
 class BSMultiBoundNode;
@@ -45,7 +42,6 @@ class BSSubIndexTriShape;
 class BSTriShape;
 class NiAVObject;
 class NiAlphaProperty;
-class NiBound;
 class NiCloningProcess;
 class NiControllerManager;
 class NiCullingProcess;

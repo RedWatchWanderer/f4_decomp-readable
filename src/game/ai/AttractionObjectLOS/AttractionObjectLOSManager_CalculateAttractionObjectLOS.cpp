@@ -9,6 +9,8 @@
 #include "BSTArray.h"
 #include <float.h>
 #include <intrin.h>
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "NiAVObject.h"
 
 extern void *AllocateDefaultAlignedBytes(unsigned __int64);
 extern __declspec(thread) unsigned etMemContextS;
@@ -61,7 +63,6 @@ struct Entry {
   NiPointer<CacheEntry> value;
   Entry *next;
 };
-struct NoOpPreviousValueFunctor {};
 struct Kernel;
 // SetAt reads the retained pointer by address. The caller takes one reference on either
 // path and releases it directly after the queue check, so the local is a raw pointer.
@@ -112,7 +113,6 @@ public:
   unsigned char cCellState;
 };
 
-class NiAVObject;
 // Get3D is the virtual call at slot 140 on the target reference.
 struct ReferenceMethods {
   void *otherMethods[140];

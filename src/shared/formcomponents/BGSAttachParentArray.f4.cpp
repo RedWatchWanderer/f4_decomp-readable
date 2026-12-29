@@ -5,6 +5,8 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <string.h>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x140047410
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -50,7 +52,6 @@ public:
 
 typedef BSTArray<BSTTuple<BGSKeyword*, unsigned int>, BSTArrayHeapAllocator> AttachParentGroups;
 
-struct BSTScatterTableDefaultKVStorage;
 
 template <class K, class V, class Storage = BSTScatterTableDefaultKVStorage>
 struct BSTScatterTableEntry
@@ -63,8 +64,6 @@ struct BSTScatterTableEntry
 template <class K>
 struct BSTScatterTableDefaultHashPolicy;
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator;
 
 template <class K, class V, class Storage, class Hash, class Allocator, unsigned int MinimumSize>
 struct BSTScatterTableTraits;
@@ -362,11 +361,6 @@ public:
 class BGSKeyword : public TESForm {
 };
 
-// The base of all form components.  src: PC_PDB_2019
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 // A list of keywords of one keyword type.  src: PC_PDB_2019
 template <int KEYWORD_TYPE>

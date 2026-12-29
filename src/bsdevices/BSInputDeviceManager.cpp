@@ -897,11 +897,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: RTTI (.?AVInputEvent@@)
-class InputEvent {
-public:
-    virtual ~InputEvent() {}
-};
 
 // src: RTTI (.?AVCharacterEvent@@)
 class CharacterEvent : public InputEvent {
@@ -954,11 +949,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: RTTI (.?AVInputEvent@@)
-class InputEvent {
-public:
-    virtual ~InputEvent() {}
-};
 
 // src: RTTI (.?AVDeviceConnectEvent@@)
 class DeviceConnectEvent : public InputEvent {
@@ -990,17 +980,6 @@ extern "C" void* InputEvent_vftable;
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" int MemoryManager_Instance_cbuffer;
 
-struct InputEvent {
-    void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-};
 
 extern "C" InputEvent* KinectEvent_scalar_deleting_dtor(InputEvent* self, int flags)
 {

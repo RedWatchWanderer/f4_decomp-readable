@@ -1,6 +1,9 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <new>
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "shared/BSPathingRequest.h"
 
 class PathManagerServer;
 extern "C" PathManagerServer* PathManagerServer_ctor(PathManagerServer* server);
@@ -24,8 +27,6 @@ private:
     volatile uint32_t lockState;
 };
 
-class NiAVObject;
-template <class T> class NiPointer { T* object; };
 template <class T, unsigned int Capacity> class BSTCommonStaticMessageQueue;
 
 namespace BSTLocklessQueue {
@@ -85,7 +86,6 @@ private:
     uint32_t padding;
 };
 
-class BSPathingRequest;
 class PathingTaskData;
 
 struct PathTaskEntry {

@@ -26,6 +26,8 @@
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableEntry.h"
 #include "shared/TableEntry.h"
+#include "havok_base.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x141717820
 namespace ns_UniqueBehaviorServer_InitSDM {
@@ -573,36 +575,6 @@ bool PointerTable::BSTScatterTableKernel_ConditionalRemoveAt_UniqueBehaviorServe
 
 // @f4 0x141718020
 namespace ns_BSTArray_ConstructItems_hkRefPtr_hkbBehaviorGraph {
-// A Havok reference-counted object.  src: modding community (hkReferencedObject)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void deleteThisReferencedObject();
-
-    void removeReference() {
-        if (memSizeAndFlags != 0) {
-            long old;
-            long updated;
-            do {
-                old = referenceCount;
-                updated = ((old - 1) ^ old) & 0xffff ^ old;
-            } while (_InterlockedCompareExchange(&referenceCount, updated, old) != old);
-            if (static_cast<uint16_t>(updated) == 0) {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    union {
-        volatile long referenceCount;
-        struct {
-            uint16_t count;
-            uint16_t memSizeAndFlags;
-        };
-    };
-};
 
 struct RefSlot {
     hkReferencedObject* object;
@@ -1234,11 +1206,6 @@ public:
     void Deallocate(void* p);
 };
 
-class BSTObjectArenaScrapAllocBase {
-public:
-    ScrapHeap* pScrapHeap;
-    ~BSTObjectArenaScrapAllocBase();
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
     void* Allocate(uint32_t auiSize) const;
@@ -2301,17 +2268,6 @@ void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSTSmartPointerHavokRe
 
 // @f4 0x141719940
 namespace ns_BSTArray_LoadedBehavior_BSScrapArrayAllocator_AddUninitialized {
-// The allocator a scratch array takes its blocks from: block, count and capacity, then two more words.
-// src: RTTI (the symbol map names the vtable of BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
-class BSScrapArrayAllocator
-{
-public:
-    void* data;         // 0x00
-    uint32_t count;     // 0x08
-    uint32_t unk0C;     // 0x0C
-    uint32_t capacity;  // 0x10
-    uint32_t unk14;     // 0x14
-};
 
 // An array of 8-byte items grown on demand; the element count lives in its base.
 class ItemArray : public BSScrapArrayAllocator
@@ -2808,13 +2764,6 @@ struct LoadedBehavior
     uint16_t refCountHi;
 };
 
-class BSScrapArrayAllocator
-{
-public:
-    void* scrapHeap;
-    void* data;
-    uint32_t capacity;
-};
 
 extern "C" void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* allocator);
 
@@ -2895,11 +2844,6 @@ public:
     void Deallocate(void* p);
 };
 
-class BSTObjectArenaScrapAllocBase {
-public:
-    ScrapHeap* pScrapHeap;
-    ~BSTObjectArenaScrapAllocBase();
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
     void* Allocate(uint32_t auiSize) const;
@@ -3181,47 +3125,6 @@ void BSTSingletonSDMOpStaticBuffer_UniqueBehaviorServerHelper_Destroy(Object* ap
 
 // @f4 0x14171a090
 namespace ns_BSTArray_LoadedBehavior_BSScrapArrayAllocator_DestructItems {
-// src: reasoned (Havok hkReferencedObject: the low 16 bits of the word count references, the high 16 bits hold the
-// memory size, 0 for objects that are not reference counted)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void deleteThisReferencedObject();
-
-    void addReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-        }
-    }
-
-    void removeReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((uint16_t)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union {
-        volatile long memSizeAndRefCount;
-        struct {
-            uint16_t refCount;
-            uint16_t memSize;
-        };
-    };
-};
 
 // An hkArray of hkRefPtr<T> (data pointer at +8).  src: reasoned
 struct hkRefPtrArray {

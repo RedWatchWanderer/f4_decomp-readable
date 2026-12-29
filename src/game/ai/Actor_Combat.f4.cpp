@@ -26,19 +26,28 @@
 #include "shared/BGSDefaultObjectManager.h"
 #include "shared/BGSEquipIndex.h"
 #include "shared/NiTFlags.h"
+#include "shared/HandleManager.h"
+#include "AIProcess.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/BSTArrayIterator.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "BSHandleRefObject.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "NiPoint3A.h"
+#include "OBJ_REFR.h"
+#include "BSTSingletonImplicit.h"
+#include "NiPointer.h"
+#include "ActorState.h"
+#include "shared/BGSObjectInstanceT.h"
 
 // @f4 0x140dfd310
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 namespace ns_Actor_ReloadWeapon {
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 
-class BGSEquipIndex {
-public:
-    unsigned int value;
-};
 
 class BGSEquipSlot;
-class AIProcess;
 class CombatController;
 class TESObjectWEAP;
 template<class T> class BGSObjectInstanceT;
@@ -309,7 +318,6 @@ bool Actor::ReloadWeapon(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, BGSE
 
 // @f4 0x140dfdf90
 namespace ns_Actor_EquipAmmo {
-class TESForm;
 class TESBoundObject;
 class BGSInventoryItem;
 class BGSEquipSlot;
@@ -426,7 +434,6 @@ bool Actor::EquipAmmo(BGSEquipIndex aEquipIndex) {
 
 // @f4 0x140dfe180
 namespace ns_Actor_AreCombatTargetsInCombatantFaction {
-class HandleManager;
 class TESObjectCELL;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -445,24 +452,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members)
@@ -852,11 +841,6 @@ public:
     ActorValueInfo* combatState;
 };
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class ActorValueOwner {
 public:
@@ -1159,12 +1143,6 @@ inline NiPointer<TESObjectREFR> GetRefSmartPointer(const BSPointerHandle<TESObje
     return spResult;
 }
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 class ActorValue
 {
@@ -1451,20 +1429,6 @@ public:
     char pad08[0x18];
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long uiRefCount;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -1623,7 +1587,6 @@ void Actor::StopCombat()
 
 // @f4 0x140dff9a0
 namespace ns_Actor_GetEquippedItem {
-class TESForm;
 class BGSEquipSlot;
 
 class TBO_InstanceData {
@@ -1653,18 +1616,6 @@ private:
 
 class EquippedItemData : public NiRefObject {};
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : ptr(nullptr) {}
-    ~NiPointer() {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-
-private:
-    T* ptr;
-};
 
 class BGSEquipIndex {
 public:
@@ -1776,14 +1727,6 @@ public:
     BGSEquipType* QEquipType() { return reinterpret_cast<BGSEquipType*>(reinterpret_cast<char*>(this) + 0xf0); }
 };
 
-// Which equipped item an attack uses.
-class BGSEquipIndex
-{
-public:
-    BGSEquipIndex() : uiIndex(0) {}
-
-    unsigned int uiIndex;
-};
 
 extern const BGSEquipIndex BGSEquipIndex_INVALID; // no equip index
 
@@ -2247,14 +2190,6 @@ public:
 };
 
 
-class ActorState
-{
-public:
-    virtual ~ActorState();
-
-    unsigned int uiUnknown08;  // meaning unknown
-    unsigned int uiUnknown0C;  // meaning unknown
-};
 
 class IPostAnimationChannelUpdateFunctor
 {
@@ -2272,7 +2207,6 @@ class MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedEvent; }
 class ActorCPMEvent;
 class BGSLocation;
-class AIProcess;
 class ActorMover;
 class BGSKeyword;
 class MovementControllerNPC;
@@ -2398,15 +2332,7 @@ void Actor::WeaponSwingCallBack(BGSEquipIndex aEquipIndex)
 
 // @f4 0x140e00590
 namespace ns_Actor_AnticipateHit {
-class TESForm {
-public:
-    virtual ~TESForm();
 
-private:
-    char formFields[0x18];
-};
-
-class TESObjectREFR : public TESForm {};
 class BGSAction : public TESForm {};
 class TESIdleForm;
 class BGSAttackData;
@@ -2494,10 +2420,6 @@ static_assert(sizeof(TESActionData) == 0x60, "TESActionData layout");
 
 enum DEFAULT_OBJECT { kActionBlockAnticipate = 0x41, kTotalDefaultObjects = 0x18a };
 
-template <class T> class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class BGSDefaultObjectManager : public BSTSingletonImplicit<BGSDefaultObjectManager> {
 public:
@@ -2538,7 +2460,6 @@ namespace ns_Actor_FindMeleeTarget {
 class TESObjectWEAP;
 class BGSAttackData;
 class Actor;
-template <class T> class BGSObjectInstanceT;
 
 class NiRefObject {
 public:
@@ -2597,7 +2518,6 @@ public:
     NiPointer<T> get() const;
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -2730,22 +2650,7 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    long m_uiRefCount;
-};
-
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 template <class T>
 class NiPointer {
@@ -2774,46 +2679,7 @@ public:
     T* m_pObject;
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
 
-    void* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-public:
-    void* pUnknown030;
-    void* pUnknown038;
-    void* pUnknown040;
-    void* pUnknown048;
-    void* pUnknown050;
-    void* pUnknown058;
-    void* pUnknown060;
-    void* pUnknown068;
-    void* pUnknown070;
-    void* pUnknown078;
-    void* pUnknown080;
-    void* pUnknown088;
-    void* pUnknown090;
-    void* pUnknown098;
-    void* pUnknown0A0;
-    void* pUnknown0A8;
-    void* pUnknown0B0;
-    void* pUnknown0B8;
-    void* pUnknown0C0;
-    void* pUnknown0C8;
-    void* pUnknown0D0;
-    void* pUnknown0D8;
-    void* pUnknown0E0;
-    void* pUnknown0E8;
-    void* pUnknown0F0;
-    void* pUnknown0F8;
-    void* pUnknown100;
-    void* pUnknown108;
-};
 
 class Actor;
 class AIProcess {
@@ -2821,7 +2687,6 @@ public:
     void EndDeferredKill(bool abUnknown, Actor& arActor);
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -2975,7 +2840,6 @@ public:
   ~BSFixedString() throw();
 };
 class TESIdleForm;
-class TESObjectREFR;
 
 class ActionInput {
 public:
@@ -3092,11 +2956,6 @@ public:
   ACTOR_STANCE GetStance() const { return static_cast<ACTOR_STANCE>(stance); }
 };
 
-class TESObjectREFR {
-public:
-  virtual ~TESObjectREFR();
-  char refData[0x110 - 8];
-};
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState {
 public:
@@ -3215,10 +3074,6 @@ public:
 
 static_assert(sizeof(TESActionData) == 0x60, "TESActionData layout");
 
-template <class T> class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 enum DEFAULT_OBJECT { kActionGunDown = 0x6f, kActionExitCover = 0x78 };
 
@@ -3301,7 +3156,6 @@ bool Actor::PerformAction(BGSAction* apAction,TESObjectREFR* apTargetRef) {
 
 // @f4 0x140e05300
 namespace ns_Actor_AttackedBy {
-class AIProcess;
 class Actor;
 class CombatController;
 class CombatDialogueManager;
@@ -3338,7 +3192,6 @@ template <class T, class Handle>
 inline BSPointerHandle<T, Handle>::BSPointerHandle() {
   hHandle.uiHandle = BSUntypedPointerHandle_21_5_hNull.hHandle.uiHandle;
 }
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool
@@ -3385,16 +3238,6 @@ extern TESActorBase *Actor_GetActorBase(Actor const *self);
 extern void TESActorBaseData_SetPCFactionFlags(TESActorBaseData *self, int aeflag);
 extern void CombatController_TakeHit(CombatController *self, Actor *apAttacker,
                           EffectItem *apEffectItem);
-struct BSHandleRefObject {
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  volatile long m_uiRefCount;
-  void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-  void DecRefCount() {
-    if (!(_InterlockedDecrement(&m_uiRefCount) & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESForm {
 public:
   virtual void Form0(); virtual void Form1(); virtual void Form2(); virtual void Form3();
@@ -4016,7 +3859,6 @@ public:
     Handle kHandle;
 };
 
-class HandleManager;
 
 // One slot of the reference handle table: the handle bits issued for it and the object's ref count block.
 struct HandleTableEntry {
@@ -4185,7 +4027,6 @@ enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 
 struct TBO_InstanceData { virtual ~TBO_InstanceData(); mutable long lRefCount; };
-struct TESForm;
 struct BGSObjectInstance {
     ~BGSObjectInstance() {
         TBO_InstanceData* pData = spInstanceData;
@@ -4196,7 +4037,6 @@ struct BGSObjectInstance {
 };
 struct EquippedItem;
 struct EquippedItemArray;
-struct AIProcess { char kPad[1]; };
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(AIProcess* apProcess);
 EquippedItemArray* AIProcess_GetEquippedItemArray(const AIProcess* apProcess);
 struct AttackStateFunctor { char kPad[1]; };
@@ -4468,13 +4308,6 @@ public:
 
 };
 
-// src: PC_PDB_2019 (TESForm: the form type at 0x1a)
-class TESForm
-{
-public:
-    char cTESForm[0x1a];
-    unsigned char cFormType;
-};
 
 class TBO_InstanceData;
 class BGSEquipSlot;
@@ -4786,23 +4619,7 @@ public:
 };
 
 
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* apCur = 0) : pCur(apCur) {}
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCur != arOther.pCur; }
-    BSTArrayIterator& operator++() { ++pCur; return *this; }
-    T& operator*() const { return *pCur; }
-    T* operator->() const { return pCur; }
-
-    T* pCur;
-};
 
 template <class T, class A = BSTArrayHeapAllocator>
 class BSTArray : public A, public BSTArrayBase {
@@ -4824,21 +4641,7 @@ public:
     }
 };
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-};
 
-template <class T>
-class BSTEventSource {
-public:
-    BSTArray<BSTEventSink<T>*> kSinks;
-    BSTArray<BSTEventSink<T>*> kPendingRegisters;
-    BSTArray<BSTEventSink<T>*> kPendingUnregisters;
-    BSSpinLock kLock;
-    bool bNotifying;
-};
 
 class BGSInventoryList : public BSTEventSource<BGSInventoryListEvent::Event> {
 public:
@@ -4854,24 +4657,11 @@ public:
     mutable BSReadWriteLock RWLock;
 };
 
-class BSHandleRefObject : public NiRefObject {
-};
-
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder() {}
-};
 
 
 
-class __declspec(align(16)) NiPoint3A : public NiPoint3 {
-};
 
-struct OBJ_REFR {
-    NiPoint3A Angle;
-    NiPoint3A Location;
-    TESBoundObject* pObjectReference;
-};
+
 
 class TESObjectREFR :
     public TESForm,
@@ -5064,16 +4854,7 @@ public:
 };
 
 
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
-class BSIntrusiveRefCounted {
-public:
-    unsigned int uiRefCount;
-};
 
 class ExtraDataList : public BSIntrusiveRefCounted {
 public:
@@ -5154,12 +4935,7 @@ enum ForEachResult { kStop, kContinue };
 }
 
 
-template <class T> struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
-class TESForm;
 class BGSEquipSlot;
 
 class TBO_InstanceData {
@@ -5295,7 +5071,6 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack(GetCurrentWeaponHealth
 namespace ns_ProcessLists_ForHighProcessArray_SweepAttackFunctor {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class HandleManager;
 class BGSAttackData;
 class Projectile;
 
@@ -5375,11 +5150,6 @@ inline const T& ArrayAt(const BSTArray<T, Allocator>& arArray, uint32_t auiIndex
     return pData[auiIndex];
 }
 
-// The equip slot of an attack.
-class BGSEquipIndex {
-public:
-    uint32_t uiIndex;   // 0x0
-};
 
 void Actor_CombatHit(Actor* apAttacker, Actor* apTarget, BGSEquipIndex aEquipIndex, Projectile* apProjectile);   // Actor::CombatHit
 float CombatUtilities_GetAttackerTargetExtents_Actor(const Actor* apAttacker, const Actor* apTarget);   // CombatUtilities::GetAttackerTargetExtents

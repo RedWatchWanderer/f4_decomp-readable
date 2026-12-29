@@ -7,6 +7,9 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiTransform.h"
+#include "NiPointer.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // @f4 0x1416ae1d0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -38,27 +41,8 @@ class NiTimeController;
 class NiExtraDataContainer;
 class NiNode;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
 
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-};
 
 namespace AnimationStanceDataUtils
 {

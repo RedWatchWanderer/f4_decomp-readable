@@ -7,6 +7,9 @@
 #include <xmmintrin.h>
 #include "shared/NiBinaryStream.h"
 #include "shared/VirtualObject.h"
+#include "BSFixedString.h"
+#include "NiPoint4.h"
+#include "shared/NiTFlags.h"
 
 // @f4 0x141bb78a0
 namespace ns_NiBillboardNode_CreateClone {
@@ -106,30 +109,7 @@ namespace ns_NiBillboardNode_LoadBinary {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-// Private stand-ins until include/ has the types.
-// Gamebryo's base object (only its size matters here).
-// Gamebryo's binary stream (layout after CommonLibF4 NiBinaryStream.h).
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual size_t DoRead(void* buffer, size_t bytes);           // src: CommonLibF4 NiBinaryStream.h, slot 05
-    virtual size_t DoWrite(const void* buffer, size_t bytes);    // src: CommonLibF4 NiBinaryStream.h, slot 06
 
-    // Reads the bytes and advances the stream's position by what was read.
-    void Read(void* buffer, size_t bytes) { absoluteCurrentPos += DoRead(buffer, bytes); }
-
-    // Writes the bytes and advances the stream's position by what was written.
-    void Write(const void* buffer, size_t bytes) { absoluteCurrentPos += DoWrite(buffer, bytes); }
-
-    size_t absoluteCurrentPos;   // src: CommonLibF4 NiBinaryStream.h
-};
-
-class BSFixedString;
 
 // Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
@@ -210,30 +190,7 @@ namespace ns_NiBillboardNode_SaveBinary {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-// Private stand-ins until include/ has the types.
-// Gamebryo's base object (only its size matters here).
-// Gamebryo's binary stream (layout after CommonLibF4 NiBinaryStream.h).
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual size_t DoRead(void* buffer, size_t bytes);           // src: CommonLibF4 NiBinaryStream.h, slot 05
-    virtual size_t DoWrite(const void* buffer, size_t bytes);    // src: CommonLibF4 NiBinaryStream.h, slot 06
 
-    // Reads the bytes and advances the stream's position by what was read.
-    void Read(void* buffer, size_t bytes) { absoluteCurrentPos += DoRead(buffer, bytes); }
-
-    // Writes the bytes and advances the stream's position by what was written.
-    void Write(const void* buffer, size_t bytes) { absoluteCurrentPos += DoWrite(buffer, bytes); }
-
-    size_t absoluteCurrentPos;   // src: CommonLibF4 NiBinaryStream.h
-};
-
-class BSFixedString;
 
 // Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
@@ -292,30 +249,7 @@ namespace ns_NiBillboardNode_IsEqual {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-// Private stand-ins until include/ has the types.
-// Gamebryo's base object (only its size matters here).
-// Gamebryo's binary stream (layout after CommonLibF4 NiBinaryStream.h).
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual size_t DoRead(void* buffer, size_t bytes);           // src: CommonLibF4 NiBinaryStream.h, slot 05
-    virtual size_t DoWrite(const void* buffer, size_t bytes);    // src: CommonLibF4 NiBinaryStream.h, slot 06
 
-    // Reads the bytes and advances the stream's position by what was read.
-    void Read(void* buffer, size_t bytes) { absoluteCurrentPos += DoRead(buffer, bytes); }
-
-    // Writes the bytes and advances the stream's position by what was written.
-    void Write(const void* buffer, size_t bytes) { absoluteCurrentPos += DoWrite(buffer, bytes); }
-
-    size_t absoluteCurrentPos;   // src: CommonLibF4 NiBinaryStream.h
-};
-
-class BSFixedString;
 
 // Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
@@ -455,12 +389,6 @@ public:
     NiPoint3A operator+(const NiPoint3A& pt) const { return NiPoint3A(_mm_add_ps(pt, *this)); }
 };
 
-// src: PDB 1.10.155 (members)
-class NiPoint4
-{
-public:
-    float m_pt[4];
-};
 
 // src: PDB 1.10.155 (member, operator*); column i is entry i
 class NiMatrix3
@@ -603,12 +531,6 @@ public:
 // src: RTTI (class key)
 class NiBillboardNode;
 
-// Bit flags stored in a T, owned by class Owner.  src: modding community (Buffout 4 PDB)
-template <class T, class Owner>
-class NiTFlags {
-public:
-    T flags;
-};
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
 template <class T>

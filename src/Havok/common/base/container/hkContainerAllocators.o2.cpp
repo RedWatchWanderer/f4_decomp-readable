@@ -26,21 +26,6 @@ namespace ns_hkContainerTempAllocator_Allocator_blockFree {
 extern "C" unsigned int hkMemoryRouter_s_memoryRouter;                                    // the TLS index
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-// Havok's memory allocator interface.  src: reasoned
-class hkMemoryAllocator
-{
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void blockFree(void* p, int numBytes);                        // slot 2 (0x10)
-    virtual void v3();
-    virtual void bufFree(void* p, int numBytes);                          // slot 4 (0x20)
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual int getAllocatedSize(void const* obj, int numBytes) const;    // slot 9 (0x48)
-};
 
 // The per-thread Havok context.  src: reasoned
 struct ThreadContext
@@ -73,12 +58,6 @@ public:
     virtual void* v03(int& reqNumBytesInOut);
 };
 
-class hkMemoryAllocator {
-public:
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-};
 
 namespace hkContainerTempAllocator {
 class Allocator : public hkMemoryAllocator {
@@ -101,21 +80,6 @@ namespace ns_hkContainerTempAllocator_Allocator_bufFree {
 extern "C" unsigned int hkMemoryRouter_s_memoryRouter;                                    // the TLS index
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-// Havok's memory allocator interface.  src: reasoned
-class hkMemoryAllocator
-{
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void blockFree(void* p, int numBytes);                        // slot 2 (0x10)
-    virtual void v3();
-    virtual void bufFree(void* p, int numBytes);                          // slot 4 (0x20)
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual int getAllocatedSize(void const* obj, int numBytes) const;    // slot 9 (0x48)
-};
 
 // The per-thread Havok context.  src: reasoned
 struct ThreadContext
@@ -183,21 +147,6 @@ namespace ns_hkContainerTempAllocator_Allocator_getAllocatedSize {
 extern "C" unsigned int hkMemoryRouter_s_memoryRouter;                                    // the TLS index
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-// Havok's memory allocator interface.  src: reasoned
-class hkMemoryAllocator
-{
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void blockFree(void* p, int numBytes);                        // slot 2 (0x10)
-    virtual void v3();
-    virtual void bufFree(void* p, int numBytes);                          // slot 4 (0x20)
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual int getAllocatedSize(void const* obj, int numBytes) const;    // slot 9 (0x48)
-};
 
 // The per-thread Havok context.  src: reasoned
 struct ThreadContext
@@ -262,12 +211,6 @@ public:
     virtual void* v03(int& reqNumBytesInOut);
 };
 
-class hkMemoryAllocator {
-public:
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-};
 
 namespace hkContainerHeapAllocator {
 class Allocator : public hkMemoryAllocator {

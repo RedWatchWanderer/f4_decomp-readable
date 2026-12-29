@@ -14,6 +14,9 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/NiFrustum.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x141cce200
 namespace ns_BSCullingProcess_Process_NiCamera {
@@ -26,18 +29,6 @@ class NiCollisionObject;
 class BSPortalGraphEntry;
 class BSCompoundFrustum;
 
-// The engine's view frustum: six planes, then the orthographic flag.
-class NiFrustum
-{
-public:
-    float m_fLeft;    // 0x00
-    float m_fRight;   // 0x04
-    float m_fTop;     // 0x08
-    float m_fBottom;  // 0x0C
-    float m_fNear;    // 0x10
-    float m_fFar;     // 0x14
-    bool m_bOrtho;    // 0x18
-};
 
 // The planes a culling process tests bounds against.
 class NiFrustumPlanes
@@ -53,43 +44,6 @@ public:
 
 
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            if (m_pObject)
-                m_pObject->DecRefCount();
-            m_pObject = apObject;
-            if (m_pObject)
-                m_pObject->IncRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(const NiPointer& arOther)
-    {
-        return operator=(arOther.m_pObject);
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-};
 
 // The scene object the camera culls.
 class NiAVObject
@@ -531,7 +485,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 {
 };
 
-class NiAVObject;
 
 class BSCullingProcess
 {

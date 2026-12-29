@@ -15957,7 +15957,6 @@ namespace MiddleHighUtil {
 void ClearAnimationInfo(MiddleHighProcessData &) throw();
 void ClearPerks(MiddleHighProcessData &) throw();
 } // namespace MiddleHighUtil
-class TESObjectREFR;
 class IOManager;
 class IOTask;
 static inline void FreeStorage(void *) throw();

@@ -1,6 +1,9 @@
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include "TESForm.h"
+#include "shared/ContainerObject.h"
+#include "NiPoint3A.h"
+#include "OBJ_REFR.h"
 
 namespace BSContainer {
 enum ForEachResult {
@@ -63,11 +66,6 @@ public:
     BSTSmartPointer<Stack> spStackData;
 };
 
-class ContainerObject {
-public:
-    uint32_t uiCount;
-    TESBoundObject* pObject;
-};
 
 class TESContainer : public BaseFormComponent {
 public:
@@ -78,19 +76,7 @@ public:
     BSContainer::ForEachResult ForEachContainerObject(const Functor& arFunc);
 };
 
-class __declspec(align(16)) NiPoint3A {
-public:
-    float x;
-    float y;
-    float z;
-    float pad;
-};
 
-struct OBJ_REFR {
-    NiPoint3A Angle;
-    NiPoint3A Location;
-    TESBoundObject* pObjectReference;
-};
 
 class TESObjectREFR : public TESForm {
 public:

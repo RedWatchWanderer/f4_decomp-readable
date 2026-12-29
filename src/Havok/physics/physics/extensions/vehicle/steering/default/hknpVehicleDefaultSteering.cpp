@@ -6,6 +6,13 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "shared/hkpVehicleFrictionStatus.h"
+#include "shared/hkSignal2.h"
+#include "shared/hkBitFieldStorage.h"
+#include "shared/hkBitFieldBase.h"
+#include "hkAabb16.h"
+#include "shared/hkSignal.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpBroadPhase.h"
 
 // @f4 0x141f966e0
 namespace ns_hknpVehicleDefaultSteering_calcSteering {
@@ -102,14 +109,10 @@ namespace ns_hknpVehicleDefaultSteering_calcMainSteeringAngle {
 template<class T0> class hkBlockStream;
 template<class T0> struct hkSignal1;
 template<class T0, class T1, int V2> class hkPtrAndInt;
-template<class T0, class T1> struct hkSignal2;
 template<class T0, class T1, class T2> struct hkSignal3;
-template<class T0> struct hkBitFieldStorage;
-template<class T0> class hkBitFieldBase;
 struct _LIST_ENTRY;
 struct _RTL_CRITICAL_SECTION;
 struct _RTL_CRITICAL_SECTION_DEBUG;
-struct hkAabb16;
 class hkBitField;
 class hkBlockStreamAllocator;
 namespace hkBlockStreamBase {
@@ -123,17 +126,14 @@ class hkCriticalSection;
 class hkIntSpaceUtil;
 class hkPrimaryCommandDispatcher;
 class hkSecondaryCommandDispatcher;
-struct hkSignal;
 struct hkSlot;
 class hknpAction;
 class hknpActionManager;
 class hknpBody;
 struct hknpBodyCinfo;
-struct hknpBodyId;
 struct hknpBodyIdBaseDiscriminant;
 class hknpBodyManager;
 class hknpBodyQualityLibrary;
-class hknpBroadPhase;
 class hknpBroadPhaseConfig;
 class hknpCollisionCacheManager;
 class hknpCollisionDispatcher;
@@ -227,12 +227,6 @@ class hknpAction : public hkReferencedObject
 {
 public:
 	unsigned __int64 m_userData;
-};
-struct hknpBodyId : public hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>
-{
-	hknpBodyId() {}
-	explicit hknpBodyId(int value) : hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>(value) {}
-	hknpBodyId(const hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>& handle) : hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>(handle) {}
 };
 class hknpUnaryAction : public hknpAction
 {
@@ -466,10 +460,6 @@ struct hkSlot
 	virtual ~hkSlot();
 	hkPtrAndInt<hkSlot,unsigned int,3> m_next;
 	void* m_object;
-};
-struct hkSignal
-{
-	hkPtrAndInt<hkSlot,unsigned int,3> m_slots;
 };
 template<> struct hkSignal1<hknpWorld *> : public hkSignal
 {

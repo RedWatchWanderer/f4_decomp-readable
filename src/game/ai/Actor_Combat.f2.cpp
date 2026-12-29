@@ -8,6 +8,11 @@
 #include "Actor.h"
 #include "NiPoint3.h"
 #include <float.h>
+#include "shared/TESObjectWEAP.h"
+#include "AIProcess.h"
+#include "shared/ProcessLists.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/ActorStance.h"
 
 // @f4 0x140dfe680
 namespace ns_Actor_GetDamagePerSecond {
@@ -239,12 +244,9 @@ struct Actor;
 struct TESObjectREFR;
 struct TESForm;
 struct TESNPC;
-struct TESObjectWEAP;
 struct ActorValueInfo;
-struct AIProcess;
 struct CombatController;
 struct MagicItem;
-struct ProcessLists;
 
 // The reference count block of a reference (TESObjectREFR + 0x20).  src: PDB 1.10.155 (BSHandleRefObject)
 struct BSHandleRefObject;
@@ -310,9 +312,6 @@ struct Actor : TESObjectREFR {
     unsigned int combatTargetHandle;      // 0x380 src: reasoned
 };
 
-struct BGSEquipIndex {
-    unsigned int index;
-};
 
 struct BGSAttackData {
     char pad00[0x20];
@@ -673,12 +672,6 @@ bool Actor::CanUseCover() const
 
 // @f4 0x140e04ce0
 namespace ns_Actor_GetStanceLocationOffset {
-// src: PDB 1.10.155
-struct ActorStance {
-    unsigned char ucStance;
-    unsigned char ucStanceModifier;
-    bool bMirrored;
-};
 
 // src: PDB 1.10.155
 struct AnimationStanceNodeLocationData {

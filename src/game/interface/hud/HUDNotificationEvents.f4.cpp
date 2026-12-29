@@ -3,6 +3,8 @@
 #include "BaseFormComponent.h"
 #include <new>
 #include <type_traits>
+#include "TESForm.h"
+#include "shared/XPChangeData.h"
 
 // @f4 0x140a645d0
 namespace ns_HUDNotificationEvent_ctor_TESQuest_XPChangeData {
@@ -112,14 +114,6 @@ public:
     BSFixedString fullName;  // 08
 };
 
-// src: PC_PDB_2019 (class key)
-class TESForm : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
 
 // src: PC_PDB_2019 (class key)
 class BGSStoryManagerTreeForm : public TESForm
@@ -149,14 +143,6 @@ public:
     static void ParseString(BSString& aInOutText, const TESQuest* apQuest, uint32_t auiInstanceID);
 };
 
-// src: PC_PDB_2019 (class name)
-struct XPChangeData
-{
-    uint32_t uiXPChange;  // src: reasoned name
-    float fStart;         // src: reasoned name
-    float fEnd;           // src: reasoned name
-    bool bSynced;         // src: reasoned name
-};
 
 // A value that may be absent.  src: PC_PDB_2019 (class name)
 template <class T>

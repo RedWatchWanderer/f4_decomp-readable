@@ -25,6 +25,13 @@
 #include "shared/RefCounted.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "NiObjectNET.h"
+#include "BSPointerHandle.h"
+#include "BSHandleRefObject.h"
+#include "shared/HandleManager.h"
+#include "TESObjectREFR.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/Visitor.h"
 
 // @f4 0x1409c54e0
 namespace ns_PassengerInteraction_lambda_3917b636_operator_call {
@@ -316,7 +323,6 @@ namespace ns_PassengerInteraction_GetFirstUnoccupiedSeatKeyword {
 // Forward declarations for types used
 struct BGSKeyword;
 struct TESObjectREFR;
-struct NiObjectNET;
 
 // Functor for BSTArray::ForEach
 struct GetFirstUnoccupiedSeatFunctor {
@@ -644,28 +650,9 @@ public:
 
 class Actor;
 
-template <class T, class U>
-class BSPointerHandle
-{
-public:
-    uint32_t bits;
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    volatile long refCount;     // 0x08
-
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&refCount, -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class Actor
 {
@@ -1363,7 +1350,6 @@ uint32_t PassengerInteraction_lambda_e3d09ba7_operator_call(VisitedItem* const& 
 
 // @f4 0x1409c67c0
 namespace ns_PassengerInteraction_lambda_dbc67aaa_operator_call {
-class HandleManager;
 class TESObjectCELL;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -1382,66 +1368,7 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
-
-// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    // src: RTTI (further base sub-objects, each one virtual table pointer)
-    void* activeGraphIfInactiveEventSink;   // 30  BSTEventSink<BSActiveGraphIfInactiveEvent>
-    void* animationGraphEventSink;          // 38  BSTEventSink<BSAnimationGraphEvent>
-    void* inventoryListEventSink;           // 40  BSTEventSink<BGSInventoryListEvent::Event>
-    void* animationGraphManagerHolder;      // 48  IAnimationGraphManagerHolder
-    void* keywordFormBase;                  // 50  IKeywordFormBase
-    void* actorValueOwner;                  // 58  ActorValueOwner
-    // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
-    uint64_t unk60;                         // 60
-    uint64_t unk68;                         // 68
-    uint64_t unk70;                         // 70
-    uint64_t unk78;                         // 78
-    uint64_t unk80;                         // 80
-    uint64_t unk88;                         // 88
-    uint64_t unk90;                         // 90
-    uint64_t unk98;                         // 98
-    uint64_t unka0;                         // a0
-    uint64_t unka8;                         // a8
-    uint64_t unkb0;                         // b0
-    // src: modding-community layout (the parent cell, then a 30-byte block: a 16-byte rotation, a 16-byte position
-    // and the base object)
-    TESObjectCELL* parentCell;              // b8
-    NiPoint3 angle;                         // c0
-    float unkcc;                            // cc
-    NiPoint3 location;                      // d0
-    float unkdc;                            // dc
-    TESForm* pObjectReference;              // e0
-    uint64_t unke8;                         // e8  the last 8 bytes of the block
-    // src: PC_PDB_2019 (TESObjectREFR: the members from f0 on; the three pointers stand for LOADED_REF_DATA*,
-    // BGSInventoryList* and BSTSmartPointer<ExtraDataList>)
-    void* pLoadedData;                      // f0
-    void* pInventoryList;                   // f8
-    void* spExtraList;                      // 100
-    uint16_t usRefScale;                    // 108
-    uint8_t eModelState;                    // 10a
-    bool bPredestroyed;                     // 10b
-};
 
 
 // src: RTTI (ActorState, the base sub-object of Actor at 128; its IMovementState base is folded in)
@@ -2338,7 +2265,6 @@ template BSContainer::ForEachResult BSTArray<BSTSmartPointer<BSConnectPoint::Par
 
 // @f4 0x1409c72a0
 namespace ns_BSTArray_ForEach_lambda_dbc67aaa {
-class HandleManager;
 class TESObjectCELL;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -2357,66 +2283,7 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
-
-// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    // src: RTTI (further base sub-objects, each one virtual table pointer)
-    void* activeGraphIfInactiveEventSink;   // 30  BSTEventSink<BSActiveGraphIfInactiveEvent>
-    void* animationGraphEventSink;          // 38  BSTEventSink<BSAnimationGraphEvent>
-    void* inventoryListEventSink;           // 40  BSTEventSink<BGSInventoryListEvent::Event>
-    void* animationGraphManagerHolder;      // 48  IAnimationGraphManagerHolder
-    void* keywordFormBase;                  // 50  IKeywordFormBase
-    void* actorValueOwner;                  // 58  ActorValueOwner
-    // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
-    uint64_t unk60;                         // 60
-    uint64_t unk68;                         // 68
-    uint64_t unk70;                         // 70
-    uint64_t unk78;                         // 78
-    uint64_t unk80;                         // 80
-    uint64_t unk88;                         // 88
-    uint64_t unk90;                         // 90
-    uint64_t unk98;                         // 98
-    uint64_t unka0;                         // a0
-    uint64_t unka8;                         // a8
-    uint64_t unkb0;                         // b0
-    // src: modding-community layout (the parent cell, then a 30-byte block: a 16-byte rotation, a 16-byte position
-    // and the base object)
-    TESObjectCELL* parentCell;              // b8
-    NiPoint3 angle;                         // c0
-    float unkcc;                            // cc
-    NiPoint3 location;                      // d0
-    float unkdc;                            // dc
-    TESForm* pObjectReference;              // e0
-    uint64_t unke8;                         // e8  the last 8 bytes of the block
-    // src: PC_PDB_2019 (TESObjectREFR: the members from f0 on; the three pointers stand for LOADED_REF_DATA*,
-    // BGSInventoryList* and BSTSmartPointer<ExtraDataList>)
-    void* pLoadedData;                      // f0
-    void* pInventoryList;                   // f8
-    void* spExtraList;                      // 100
-    uint16_t usRefScale;                    // 108
-    uint8_t eModelState;                    // 10a
-    bool bPredestroyed;                     // 10b
-};
 
 
 // src: RTTI (ActorState, the base sub-object of Actor at 128; its IMovementState base is folded in)
@@ -2542,23 +2409,6 @@ struct lambda_dbc67aaad4fa36487a8649231cc60bc6
     }
 };
 
-// src: PC_PDB_2019 (BSTArrayIterator<T>: the element pointer)
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-
-    T* pCurrent;
-};
 
 // src: PC_PDB_2019 (BSTArray<T,Allocator>: the allocator at 0, BSTArrayBase with the count at 10)
 template <class T, class Allocator>
@@ -2658,7 +2508,6 @@ namespace ns_BSTArray_ForEach_lambda_e152ac11 {
 // "keep looking" flag, which stops the walk. The lambda's own name cannot be spelled in source, so the instance is
 // written as a plain member under its placeholder name.
 
-class TESObjectREFR;
 
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer
@@ -3121,7 +2970,6 @@ public:
     NiTObjectArray children;
 };
 
-class Visitor;
 
 uint32_t PassengerInteraction_lambda_1f95e83f_operator_call(Visitor* visitor, NiNode* node);
 
@@ -3273,7 +3121,6 @@ void BSTScatterTableBase_dtor_RefrInteraction(Owner* owner) {
 // @f4 0x1409c7f30
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PassengerInteraction {
 class RefrInteraction;
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
@@ -3314,7 +3161,6 @@ template class IBSTCreator<RefrInteraction>;
 // @f4 0x1409c7f80
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PassengerInteraction {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);

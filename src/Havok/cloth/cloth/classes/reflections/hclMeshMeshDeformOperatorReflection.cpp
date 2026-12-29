@@ -3,6 +3,9 @@
 #include <limits.h>
 #include <new>
 #include <stdint.h>
+#include "shared/ContainerAllocator.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141dfc6e0
 namespace ns_cleanupLoadedObjecthclMeshMeshDeformOperatorTriangleVertexPair {
@@ -70,15 +73,6 @@ hclMeshMeshDeformOperator::hclMeshMeshDeformOperator()
 
 // @f4 0x141dfc7f0
 namespace ns_hkArray_dtor_hclMeshMeshDeformOperator {
-// The heap allocator of Havok containers.
-struct ContainerAllocator
-{
-    virtual void unk00();
-    virtual void unk01();
-    virtual void unk02();
-    virtual void unk03();
-    virtual void Free(void* block, int32_t size); // slot 4
-};
 
 extern ContainerAllocator hkContainerHeapAllocator_s_alloc;
 
@@ -125,22 +119,6 @@ struct hkMemoryAllocator {
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    ~hkArray()
-    {
-        m_size = 0;
-        if (m_capacityAndFlags >= 0) {
-            hkContainerHeapAllocator_s_alloc.vtbl->bufFree(&hkContainerHeapAllocator_s_alloc, m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(T));
-        }
-        m_data = 0;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 struct hkStringPtr {
     const char* m_stringAndFlag;
@@ -148,18 +126,7 @@ struct hkStringPtr {
 
 void hkStringPtr_dtor(hkStringPtr* string) throw();
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    uint16_t m_memSizeAndFlags;
-    int16_t m_referenceCount;
-};
 
 class hclOperator : public hkReferencedObject
 {
@@ -203,71 +170,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
 void hclMeshMeshDeformOperator_operator_delete(void* p, hk_size_t nbytes)

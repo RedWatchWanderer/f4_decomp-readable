@@ -6,6 +6,7 @@
 #include <stddef.h>
 #include "NiRefObject.h"
 #include <xmmintrin.h>
+#include "NiAVObject.h"
 
 // @f4 0x141bb6090
 namespace ns_BSTriShape_CopyMembers {
@@ -223,13 +224,6 @@ class BSShaderProperty;
 class NiAlphaProperty;
 class NiSkinInstance;
 
-class __declspec(align(16)) NiAVObject {
-public:
-    virtual ~NiAVObject();
-
-private:
-    unsigned char sceneObjectState[0x118];
-};
 
 class BSGeometry : public NiAVObject {
 protected:

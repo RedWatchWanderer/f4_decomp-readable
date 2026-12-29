@@ -29,6 +29,13 @@
 #include "shared/RefCounted.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "shared/hkbSpatialQueryInterface.h"
+#include "TESObjectREFR.h"
+#include "shared/CFilter.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterEntry.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x140807640
 namespace ns_BGSFootIkRaycastInterfaceDB_lambda_3917b636_operator_call {
@@ -442,12 +449,6 @@ public:
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 
-// src: RTTI
-class hkbSpatialQueryInterface
-{
-public:
-    virtual ~hkbSpatialQueryInterface();
-};
 
 // src: PC_PDB_2019 0x14080a750, 0x14080a780
 class CachedRaycastData : public hkbSpatialQueryInterface
@@ -513,14 +514,7 @@ public:
     virtual ~BSIFootIkRaycastInterfaceDB();
 };
 
-struct BSTSingletonSDMOpStaticBuffer;
 
-// src: PC_PDB_2019 0x140807bf0
-template <class T, class BufferPolicy>
-struct BSTSingletonSDM
-{
-    bool initialized; // src: reasoned from singleton state
-};
 
 // src: PC_PDB_2019 0x140807bf0
 class BGSFootIkRaycastInterfaceDB
@@ -563,16 +557,11 @@ namespace ns_BGSFootIkRaycastInterfaceDB_RequestImpl {
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 
 class hkbCharacter;
-class TESObjectREFR;
 class bhkWorld;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 extern BSSpinLock CachedCharacterMapLockS;
 extern const ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;
 
-class hkbSpatialQueryInterface {
-public:
-    void** methods;
-};
 
 class CachedRaycastData : public hkbSpatialQueryInterface {
 public:
@@ -1594,10 +1583,6 @@ struct hknpRayCastQuery : hknpCollisionQuery {
 };
 class hknpBSWorld : public hkReferencedObject {};
 class hknpCollisionQueryCollector;
-class CFilter {
-public:
-    unsigned uiFilter;
-};
 class bhkPickData {
 public:
     hknpRayCastQuery npCastQuery;
@@ -1680,7 +1665,6 @@ struct ScatterTable
     Entry* entries;
 };
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -1768,71 +1752,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void CachedRaycastData_operator_delete(void* p)
@@ -1857,71 +1783,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void hkaRaycastInterface_operator_delete(void* p)
@@ -1946,71 +1814,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void hkbSpatialQueryInterface_operator_delete(void* p)
@@ -3817,7 +3627,6 @@ hkbCharacter* const& BSTScatterTableEntry::QKey() const
 
 // @f4 0x14080a780
 namespace ns_CachedRaycastData_QRefr {
-class TESObjectREFR;
 class bhkWorld;
 
 // Handle to an object in the handle table: 21 index bits, 5 age bits.
@@ -3828,16 +3637,7 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class HANDLE>
-class BSPointerHandle : public HANDLE
-{
-};
 
-class hkbSpatialQueryInterface
-{
-public:
-    virtual ~hkbSpatialQueryInterface();
-};
 
 class CachedRaycastData : public hkbSpatialQueryInterface
 {
@@ -3945,7 +3745,6 @@ namespace BSCRC32 {
 class hkbCharacter;
 
 // src: PC_PDB_2019
-class TESObjectREFR;
 
 // src: PC_PDB_2019
 template <uint32_t IndexBits, uint32_t AgeBits>
@@ -3954,12 +3753,6 @@ public:
     uint32_t handle;
 };
 
-// src: PC_PDB_2019
-template <class T, class Handle>
-class BSPointerHandle {
-public:
-    Handle handle;
-};
 
 // src: PC_PDB_2019
 template <class T1, class T2>
@@ -4088,10 +3881,6 @@ namespace ns_BSTHashMapBase_RemoveAt_hkbCharacter {
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 
-struct ScatterTable {
-    char unknown000[0x20];
-    void* entries;
-};
 
 struct ExtractValueFunctor {
     void* value;
@@ -4146,11 +3935,6 @@ void BSTScatterTableBase_RemoveAtImpl_hkbCharacter(int64_t argument1,uint64_t *a
 
 // @f4 0x14080aa10
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB_2 {
-struct ScatterEntry {
-    uint64_t key;
-    uint8_t val[8];
-    ScatterEntry* next;
-};
 
 struct ScatterTable;
 extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_hkbCharacter(ScatterTable* table, ScatterEntry* entries);
@@ -4340,20 +4124,7 @@ namespace ns_hknpBSFootIKCollector_addHit {
 // Shared/Animation/BGSFootIkRaycastInterfaceDB.cpp: the foot IK ray collector keeps the closest hit, but
 // skips bodies flagged 0x10 in the world's body array.
 
-// src: PC_PDB_2019 (hknpBodyId)
-struct hknpBodyId
-{
-    uint32_t m_serialAndIndex;
-    uint32_t value() const { return m_serialAndIndex; }
-};
 
-// src: Havok (thread safety check of a world, read access bracket)
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess() throw();
-    void releaseReadAccess() throw();
-};
 
 // src: Havok (scoped read access on a thread safety check)
 class hknpReadAccessScope
@@ -4373,18 +4144,6 @@ struct hknpBody
     char m_pad2[0x4c];
 };
 
-// src: Havok (hkArray, reduced)
-template <typename T>
-class hkArray
-{
-public:
-    T& operator[](int i) { return m_data[i]; }
-    const T& operator[](int i) const { return m_data[i]; }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 // src: PC_PDB_2019 (hknpWorld, reduced)
 class hknpWorld

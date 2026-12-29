@@ -9,6 +9,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <intrin.h>
+#include "shared/hknpThreadSafetyCheck.h"
 struct hknpBodyId {
   int value;
 };
@@ -17,11 +18,6 @@ public:
   char transformAndShape[0x60];
   hknpBodyId m_id;
   char properties[0x2c];
-};
-class hknpThreadSafetyCheck {
-public:
-  void acquireReadAccess();
-  void releaseReadAccess();
 };
 class hknpWorld {
 public:

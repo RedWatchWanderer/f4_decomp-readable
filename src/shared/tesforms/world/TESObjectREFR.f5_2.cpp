@@ -8,6 +8,8 @@
 #include <math.h>
 #include "MemoryManager.h"
 #include "TESObjectREFR.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpMaterialIdDiscriminant.h"
 
 // @f4 0x1404070d0
 namespace ns_TESObjectREFR_InitHavokForAcousticSpace {
@@ -20,26 +22,8 @@ struct MemoryContextScope
     ~MemoryContextScope() { etMemContextS = previous; }
 };
 
-class hknpShape : public hkReferencedObject
-{
-};
 struct hknpBodyQualityIdDiscriminant;
-struct hknpBodyQualityId : hkHandle<hkUint8, 0xff, hknpBodyQualityIdDiscriminant>
-{
-};
-struct hknpMaterialIdDiscriminant;
-struct hknpMaterialId : hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant>
-{
-    hknpMaterialId() {}
-    explicit hknpMaterialId(int value) : hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant>(value) {}
-};
 struct hknpMotionIdDiscriminant;
-struct hknpMotionId : hkHandle<hkUint32, 0x7fffffff, hknpMotionIdDiscriminant>
-{
-    hknpMotionId() {}
-    explicit hknpMotionId(int value) : hkHandle<hkUint32, 0x7fffffff, hknpMotionIdDiscriminant>(value) {}
-    static hknpMotionId invalid() { return hknpMotionId(InvalidValue); }
-};
 
 enum hknpBodyFlags
 {

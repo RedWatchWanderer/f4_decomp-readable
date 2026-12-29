@@ -41,6 +41,15 @@
 #include "shared/ScatterTable.h"
 #include "shared/TraversalChildren.h"
 #include "shared/TraversalNode.h"
+#include "shared/NiQuaternion.h"
+#include "BSTArray_inst.h"
+#include "shared/QueuedFile.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "NiPoint4.h"
+#include "shared/NiTFlags.h"
+#include "shared/ScatterTableEntry.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x141289b70
 namespace ns_Inventory3DManager_lambda_3917b636_operator_call {
@@ -251,17 +260,9 @@ public:
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-class TESForm;
 class TESBoundObject;
-class NiAVObject;
 class NiCamera;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 // src: RTTI (class name)
 class NiNode
@@ -837,11 +838,6 @@ public:
 };
 }
 
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser();
-    bool bUserEventEnabled;
-};
 
 struct LoadedInventoryModel {
     TESForm *pItemBase;      // 0x0
@@ -1519,28 +1515,10 @@ public:
     NiPoint4 m_pEntry[3];
 };
 
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
 struct LoadedInventoryModel;
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
-class BSInputEventUser
-{
-public:
-    virtual ~BSInputEventUser();
-
-    bool bInputEventHandlingEnabled;
-};
 
 class Inventory3DManager : public BSInputEventUser
 {
@@ -1714,10 +1692,7 @@ void Inventory3DManager_EnableRendering(Inventory3DManager* pThis, const BSFixed
 
 // @f4 0x14128b720
 namespace ns_Inventory3DManager_DisableRendering {
-struct BSTSetKeyValuePolicy;
 template <class K> struct BSTScatterTableDefaultHashPolicy;
-template <class K, class V, class P> struct BSTScatterTableEntry;
-template <class E> struct BSTScatterTableHeapAllocator;
 template <class K, class V, class KVP, class Hash, class Alloc, unsigned int N> struct BSTScatterTableTraits;
 
 template <class Traits>
@@ -1903,8 +1878,6 @@ bool Inventory3DManager_ShouldHandleEvent(Inventory3DManagerView* manager, Inven
 
 // @f4 0x14128bc00
 namespace ns_Inventory3DManager_HighlightPart_uint {
-class NiAVObject;
-class BSFixedString;
 
 extern "C" {
     extern char MemoryManager_Instance_cbuffer[];
@@ -1994,13 +1967,6 @@ public:
     static void AddTarget(const BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>& arTarget) throw();
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t auiIndex) throw() {
-        return static_cast<T*>(this->data)[auiIndex];
-    }
-};
 
 struct LoadedInventoryModel {
     uint8_t pad00[0x10];
@@ -2008,10 +1974,6 @@ struct LoadedInventoryModel {
     uint8_t pad18[0x88];
 };
 
-class BSInputEventUser {
-public:
-    uint8_t pad00[0x10];
-};
 
 class Inventory3DManager : public BSInputEventUser {
 public:
@@ -2057,7 +2019,6 @@ void Inventory3DManager::HighlightPart(unsigned int auiIndex) {
 namespace ns_Inventory3DManager_HighlightPart_NiAVObject {
 // src: PC_PDB_2019 0x14128bd60
 
-class NiAVObject;
 class VatsEffectTarget;
 
 class MemoryManager
@@ -2186,11 +2147,6 @@ public:
 };
 
 
-class NiMatrix3
-{
-public:
-    float entry[3][4];
-};
 
 class NiQuaternion
 {
@@ -2287,11 +2243,6 @@ public:
 };
 
 
-class NiPoint4
-{
-public:
-    __m128 v;
-};
 
 __declspec(align(16)) class NiMatrix3
 {
@@ -2405,7 +2356,6 @@ class BSString {
   unsigned short sMaxLen;
 };
 
-class TESForm;
 
 class TESBoundObject {
  public:
@@ -2443,15 +2393,6 @@ class BGSMenuDisplayObject {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 
-class TESForm {
- public:
-  virtual ~TESForm();
-  void* SourceFiles;
-  unsigned iFormFlags;
-  unsigned iFormID;
-  unsigned short sInGameFormFlags;
-  unsigned char cFormType;
-};
 
 // Form subtype that carries a description and a linked bound object.
 class TESFormWithDescription : public TESForm {
@@ -2649,10 +2590,6 @@ public:
 
 
 
-template <class T, class Owner>
-struct NiTFlags {
-    unsigned __int64 m_flags;
-};
 
 class NiAVObject : public NiObjectNET {
 public:
@@ -3068,10 +3005,6 @@ struct NiRTTI {
     const NiRTTI* m_pkBaseRTTI; // 0x08
 };
 
-// An interned string holding an object's name.  // src: PDB 1.10.155
-struct BSFixedString {
-    const char* m_pcData; // 0x00
-};
 
 struct NiTimeController;
 struct NiNode;
@@ -3088,12 +3021,6 @@ struct NiAVObject {
     NiNode* m_pkParent;                // 0x28
 };
 
-// One slot of the scatter table: the key, its value and the next slot in its chain.  // src: PDB 1.10.155
-struct ScatterTableEntry {
-    NiAVObject* m_pkKey;         // 0x00
-    NiNode* m_pkValue;           // 0x08
-    ScatterTableEntry* m_pkNext; // 0x10
-};
 
 // A map from scene-graph objects to their parent node.  // src: PDB 1.10.155
 struct SceneGraphMap {
@@ -3118,9 +3045,6 @@ struct SceneGraphVisitor {
     SceneGraphCollector* m_pCollector; // 0x00
 };
 
-// The insert's previous-value functor when no previous value is wanted.  // src: PDB 1.10.155
-struct NoOpPreviousValueFunctor {
-};
 
 // src: PDB 1.10.155
 template <class T>
@@ -4217,8 +4141,6 @@ void BSTArray_ConstructItems_LoadedInventoryModel(Holder* self, uint32_t index, 
 
 // @f4 0x141290ff0
 namespace ns_Find_LoadedInventoryModel {
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 class TESBoundObject {
 public:
@@ -6551,21 +6473,6 @@ enum IO_TASK_PRIORITY {
     kPriority_3 = 3
 };
 
-class QueuedFile {
-public:
-    virtual void vfn0();
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-};
 
 namespace BSResource {
 class IEntryDB {
@@ -7468,7 +7375,6 @@ void* BSTTuple_BSFixedString_bool_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x1412940a0
 namespace ns_BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSMaterialDB_1 {
 // Handles queued resource entries of the material database.
-struct BSFixedString;          // src: PDB 1.10.155
 struct Entry;                  // src: PDB 1.10.155
 struct EntryQueue;             // src: PDB 1.10.155
 struct EntryDBBase;            // src: PDB 1.10.155
@@ -7483,9 +7389,6 @@ extern unsigned char MemoryManager_Instance_cbuffer[];   // MemoryManager instan
 extern unsigned int MemoryManager_Instance_uiinitFence;      // MemoryManager init fence
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSMaterialDB;  // material entry database singleton
 
-struct BSFixedString {
-    const char* data;
-};
 
 struct Entry {
     char pad[0xC];
@@ -8457,15 +8360,6 @@ void BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 1>::
 namespace ns_BSTInterpolator_GetCurrent_RotationPositionInfo {
 #define NIPOINT3_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 0x1412952f0 (type name)
-class NiQuaternion {
-public:
-    // src: reasoned names for the scalar and vector components
-    float w;
-    float x;
-    float y;
-    float z;
-};
 
 // src: PC_PDB_2019 0x1412952f0
 struct RotationPositionInfo {

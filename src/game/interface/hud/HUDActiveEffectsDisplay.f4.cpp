@@ -8,6 +8,9 @@
 #include <memory>
 #include "BSSpinLock.h"
 #include <emmintrin.h>
+#include "shared/ScaleformHeap.h"
+#include "BSTEventSink.h"
+#include "shared/BSTValueEvent.h"
 
 // @f4 0x140a06c00
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -62,14 +65,6 @@ struct ValueTemp : FlashValue {
   ValueTemp() {}
 };
 
-class ScaleformHeap {
-public:
-  virtual void reserved0() = 0; virtual void reserved1() = 0; virtual void reserved2() = 0;
-  virtual void reserved3() = 0; virtual void reserved4() = 0; virtual void reserved5() = 0;
-  virtual void reserved6() = 0; virtual void reserved7() = 0; virtual void reserved8() = 0;
-  virtual void reserved9() = 0; virtual void reserved10() = 0; virtual void reserved11() = 0;
-  virtual void Free(void *) = 0;
-};
 extern ScaleformHeap *Scaleform_Memory_pGlobalHeap;
 static inline void HeapFree(void *p) throw() { Scaleform_Memory_pGlobalHeap->Free(p); }
 
@@ -128,10 +123,6 @@ public:
 };
 
 struct ApplyColorUpdateEvent;
-template <class T> class BSTEventSink {
-public:
-  virtual ~BSTEventSink();
-};
 
 extern const void *BSTArrayBase_IAllocatorFunctor_vftable[];
 extern const void *BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -584,19 +575,9 @@ public:
     bool hasValue;       // +0x20
 };
 
-template <class T>
-class BSTValueEvent {
-public:
-    BSTOptional<T> OptionalValue;
-};
 
 struct PlayerActiveEffectIconsEvent : public BSTValueEvent<PlayerActiveEffectIcons> {};
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 template <class T>
 class BSTValueEventSink : public BSTEventSink<T> {

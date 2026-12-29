@@ -9,12 +9,12 @@
 #include "BSScrapArray.h"
 #include "BSTArray_inst.h"
 #include <float.h>
+#include "shared/TESDataHandler.h"
 
 class TESNPC : public TESForm {};
 class BGSKeyword;
 class PackageLocation;
 class PackageTarget;
-class TESDataHandler;
 class ProcessLists;
 class TESPackage;
 class MagicItem : public TESForm {};

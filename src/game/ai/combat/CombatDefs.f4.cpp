@@ -4,6 +4,7 @@
 #include "BaseFormComponent.h"
 #include "TESFileContainer.h"
 #include <intrin.h>
+#include "shared/HandleManager.h"
 
 // @f4 0x1408aab30
 namespace ns_CombatTargetPtr_ctor {
@@ -11,7 +12,6 @@ namespace ns_CombatTargetPtr_ctor {
 // src: PDB 1.10.155 (class, member, method, parameter and enumeration names, bases and layouts of the stand-in
 // types; untouched ranges are gaps named by their offset)
 
-class HandleManager;
 class Actor;
 class TESObjectREFR;
 

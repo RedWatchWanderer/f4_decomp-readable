@@ -8,6 +8,7 @@
 #include <new>
 #include <string.h>
 #include "BSFixedString.h"
+#include "shared/DynamicMemoryManagementPol.h"
 
 // @f4 0x140b5f510
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -31,7 +32,6 @@ template <> struct ArrayElement<BSFixedString> {
       BSFixedString_ctor_2(item, &value);
   }
 };
-class DynamicMemoryManagementPol;
 template <class Char, int Limit, class Policy> class BSStringT {
 public:
   char *pString;

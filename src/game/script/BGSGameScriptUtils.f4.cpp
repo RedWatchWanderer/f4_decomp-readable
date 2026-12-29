@@ -21,6 +21,10 @@
 #include <utility>
 #include "shared/FixedLengthMemoryManagementPol.h"
 #include "shared/VarType.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "NiAVObject.h"
+#include "MemoryManager.h"
 
 // @f4 0x141358f50
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1003,7 +1007,6 @@ void TranslateAndDispatchStoryEvent(uint64_t ahTargetObj, const BGSStoryEvent& a
 namespace ns_GameScript_DirectLOSToTarget {
 #define NIPOINT3_SPECIAL_MEMBERS   // the engine's NiPoint3 has constructors: GetPositionWithNode builds its result in place
 
-class NiAVObject;
 
 // The collision filter word; its low seven bits are the collision layer, the high 16 the system group.  src: PC_PDB_2019 (CFilter)
 class CFilter
@@ -1380,10 +1383,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -1396,9 +1395,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -1511,15 +1507,11 @@ bool GameScript::SaveObjectReferenceHandle(BSStorage& arkStorage, const BSPointe
 // @f4 0x14135baf0
 namespace ns_GameScript_CreateVarFromValue_uint64 {
 struct BSTSmartPointerIntrusiveRefCount;
-class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned int *) throw();
 extern void MemoryManager_Deallocate(MemoryManager *, void *, bool) throw();
 
-struct BSFixedString {
-    const char *entry;
-};
 extern const char *BSFixedString_QString(const BSFixedString *) throw();
 
 namespace BSScript {
@@ -2579,8 +2571,6 @@ public:
     const char* QString() const;
 };
 
-class FixedLengthMemoryManagementPol {
-};
 
 template <typename CharT, uint32_t Size, typename MemPol>
 class BSStringT {
@@ -4873,7 +4863,6 @@ namespace BSScript
     };
 }
 
-class BSScrapArrayAllocator;
 
 // The engine's array template, cut down to what this function uses.
 template <class T, class Allocator>
@@ -5717,10 +5706,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -5733,9 +5718,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];

@@ -5,6 +5,7 @@
 #include "BSTArray_inst.h"
 #include "BSPointerHandle.h"
 #include <float.h>
+#include "shared/BSTArrayIteratorBase.h"
 
 // @f4 0x140f54a20
 namespace ns_FleePackage_GetClosestAvoidedRef {
@@ -110,9 +111,6 @@ class PackageLocation {
 
 typedef BSTArray<ObjectHandle, BSTArrayHeapAllocator> AvoidRefs;
 
-struct BSTArrayIteratorBase {
-    ~BSTArrayIteratorBase() {}
-};
 struct AvoidIterator : BSTArrayIteratorBase {
     explicit AvoidIterator(AvoidRefs &refs) {
         pointer = refs.size == 0 ? 0 : static_cast<ObjectHandle *>(refs.data);

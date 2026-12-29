@@ -1,6 +1,7 @@
 // Functions of game/interface/MenuControls in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "shared/BSInputEventUser.h"
 
 // @f4 0x1412aa4c0
 namespace ns_GFxConvertHandler_GetGFxKeyboardEvent {
@@ -225,7 +226,6 @@ void CameraZoomHandler::HandleEvent(const ButtonEvent* apEvent)
 
 // @f4 0x1412aa8c0
 namespace ns_ClickHandler_HandleEvent {
-class BSFixedString;
 
 namespace Scaleform {
 namespace GFx {
@@ -311,18 +311,6 @@ public:
     }
 };
 
-struct BSInputEventUser {
-    virtual ~BSInputEventUser();
-    virtual bool ShouldHandleEvent(const InputEvent* apEvent);
-    virtual void OnKinectEvent(const InputEvent* apEvent);
-    virtual void OnDeviceConnectEvent(const InputEvent* apEvent);
-    virtual void OnThumbstickEvent(const InputEvent* apEvent);
-    virtual void OnCursorMoveEvent(const InputEvent* apEvent);
-    virtual void OnMouseMoveEvent(const InputEvent* apEvent);
-    virtual void OnCharacterEvent(const InputEvent* apEvent);
-    virtual void HandleEvent(const ButtonEvent* apEvent);
-    uint8_t pad08[8];
-};
 
 struct ClickHandler : public BSInputEventUser {
     virtual void HandleEvent(const ButtonEvent* apEvent);
@@ -375,12 +363,6 @@ public:
   bool Held(float threshold) const {
     return value != 0.0f && heldDownSecs >= threshold;
   }
-};
-class BSInputEventUser {
-public:
-  virtual ~BSInputEventUser();
-  virtual void HandleEvent(const ButtonEvent *);
-  bool inputEventHandlingEnabled;
 };
 class PipboyHandler : public BSInputEventUser {
 public:

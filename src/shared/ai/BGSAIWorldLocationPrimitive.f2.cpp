@@ -8,29 +8,14 @@
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140008ff0
 namespace ns_BGSAIWorldLocationPrimitive_GetOuterBoundRadius {
 // src: PC_PDB_2019 0x140008ff0
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    volatile long m_uiRefCount;
-};
-
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class TESObjectREFR
 {

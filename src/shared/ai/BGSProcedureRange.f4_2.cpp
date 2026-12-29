@@ -14,6 +14,9 @@
 #include "MemoryManager.h"
 #include "shared/BGSTypedItem.h"
 #include "shared/IProcedureTreeExecState.h"
+#include "Actor.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x140017bb0
 namespace ns_BGSProcedureRangeExecState_ctor {
@@ -149,7 +152,6 @@ class MovementMessageUpdateRequestImmediate;
 
 class NiNode;
 class TESObjectREFR;
-class Actor;
 class BSPathingRequest;
 class BSPathingSolution;
 // A counted reference to a NetImmerse object.  src: PC_PDB_2019 (class name); layout src: modding community
@@ -464,7 +466,6 @@ public:
     uint32_t uiHandle;
 };
 
-class Actor;
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
@@ -508,8 +509,6 @@ struct BSTScatterTableEntry {
     BSTScatterTableEntry* pNext;    // 10
 };
 
-struct NoOpPreviousValueFunctor {
-};
 
 template <class Key, class Value>
 class BSTScatterTableKernel {
@@ -584,12 +583,7 @@ template <class Key, class Value>
 class BSTHashMap : public BSTHashMapHeader, public BSTScatterTable<Key, Value> {
 };
 
-template <class T, class Buffer>
-struct BSTSingletonSDM {
-    uint32_t unk00;
-};
 
-struct BSTSingletonSDMOpStaticBuffer;
 
 class BGSRangeFormationsSingleton : public BSTSingletonSDM<BGSRangeFormationsSingleton, BSTSingletonSDMOpStaticBuffer> {
 public:

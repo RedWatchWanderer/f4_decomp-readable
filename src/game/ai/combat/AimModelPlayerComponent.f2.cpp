@@ -8,6 +8,7 @@
 #include <math.h>
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140844cb0
 namespace ns_AimModelPlayerComponent_ActorTargetCollector_Initialize {
@@ -73,14 +74,6 @@ struct __declspec(align(16)) NiPoint3A : NiPoint3 {
 
 extern const NiPoint3 NiPoint3_UNIT_Z;
 
-template <class T> class NiPointer {
-  T *ptr;
-public:
-  ~NiPointer() {
-    if (ptr)
-      ptr->DecRefCount();
-  }
-};
 
 template <unsigned int N> class BSTSmallArrayHeapAllocator {
 protected:

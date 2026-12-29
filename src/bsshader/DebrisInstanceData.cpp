@@ -10,6 +10,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "shared/RefBase.h"
+#include "MemoryManager.h"
 
 // @f4 0x1428dc1a0
 namespace ns_NVFlex_DebrisInstanceData_ctor {
@@ -398,7 +399,6 @@ public:
 static_assert(sizeof(BSGeometry) == 0x160, "geometry size");
 static_assert(sizeof(NVFlex::DebrisInstanceData) == 0x30, "debris instance size");
 
-struct MemoryManager;
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 extern "C" void MemoryManager_UpdateInitState(MemoryManager*, int*);

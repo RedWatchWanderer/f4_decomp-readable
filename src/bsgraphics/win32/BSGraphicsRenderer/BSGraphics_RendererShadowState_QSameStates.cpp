@@ -2,8 +2,8 @@
 #define D3D11_NO_HELPERS
 #include <d3d11.h>
 #include <xmmintrin.h>
+#include "NiPoint3A.h"
 
-struct __declspec(align(16)) NiPoint3A { float x, y, z; };
 
 bool operator==(const D3D11_VIEWPORT&, const D3D11_VIEWPORT&);
 

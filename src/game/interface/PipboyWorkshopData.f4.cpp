@@ -8,6 +8,15 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "TESObjectREFR.h"
+#include "BSTEventSink.h"
+#include "BSPointerHandle.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "BSTEventSource.h"
+#include "shared/PipboyDataGroup.h"
+#include "BSFixedString.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x140c48880
 namespace ns_PipboyWorkshopData_DoClearSink {
@@ -29,12 +38,6 @@ public:
 };
 
 
-// Event sink interface.  src: RTTI
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 // A BSTArray of event sinks on the heap allocator.
 struct Unknown_SinkArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -179,10 +182,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -253,22 +252,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     return spSmartPointerOut.m_pObject != nullptr;
 }
 
-// Walks the items of a const BSTArray.  src: PC_PDB_2019 BSTArrayConstIterator<T>
-template <class T>
-class BSTArrayConstIterator {
-public:
-    explicit BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-
-    const T* pCurrent;
-};
 
 // The engine's dynamic array.  src: PC_PDB_2019 (BSTArray<T,BSTArrayHeapAllocator> layout)
 template <class T, class Allocator>
@@ -515,7 +498,6 @@ struct WorkshopModeEvent
 };
 }
 
-template <class T> class BSTEventSource;
 
 template <class E>
 class BSTEventSink
@@ -525,12 +507,6 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const E& arEvent, BSTEventSource<E>* apSource) = 0;
 };
 
-class PipboyDataGroup
-{
-public:
-    virtual ~PipboyDataGroup();
-    char pad[0x90];
-};
 
 struct ActorValueChangedEvent;
 
@@ -668,7 +644,6 @@ void PipboyWorkshopData_PopulateEntry_ActorValueInfo(void* unused, NameTarget* t
 
 // @f4 0x140c49390
 namespace ns_PipboyWorkshopData_PopulateEntry_BSFixedStringCS {
-class BSFixedString;
 class BSFixedStringCS {
     const char* data;
 };
@@ -774,7 +749,6 @@ void PipboyWorkshopData::PopulateEntry(const TESObjectREFR& workshop, const BSFi
 
 // @f4 0x140c49550
 namespace ns_PipboyWorkshopData_SetRatingAndGetFunctions {
-class TESObjectREFR;
 
 class ActorValueInfo {
 public:
@@ -796,10 +770,7 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& crc, uint64_t value, uint32_t seed);
 }
 
-struct BSTScatterTableDefaultKVStorage;
 template <class K> struct BSTScatterTableDefaultHashPolicy;
-template <class K, class V, class Storage> struct BSTScatterTableEntry;
-template <class Entry> struct BSTScatterTableHeapAllocator;
 template <class K, class V, class Storage, class Hash, class Allocator, unsigned MinimumBits> struct BSTScatterTableTraits;
 
 template <class Traits> class BSTScatterTableKernel;

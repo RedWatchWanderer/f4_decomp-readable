@@ -12,6 +12,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/Resource.h"
 #include "shared/ResourceSlot.h"
+#include "BaseFormComponent.h"
 
 // @f4 0x140166730
 namespace ns_TESSpellList_lambda_3917b636_operator_call {
@@ -162,16 +163,7 @@ extern "C" void TESSpellList_FreeSpellList(Cls* self)
 
 // @f4 0x140167830
 namespace ns_TESSpellList_AddSpell_TESForm {
-// src: PC_PDB_2019 (form component hierarchy)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
-class TESForm : public BaseFormComponent
-{
-};
 
 class SpellItem : public TESForm
 {
@@ -230,11 +222,6 @@ class SpellItem;
 class TESLevSpell;
 class TESShout;
 
-class BaseFormComponent
-{
-public:
-	const void* const* vtable;
-};
 
 class TESSpellList : public BaseFormComponent
 {
@@ -437,13 +424,6 @@ void TESSpellList_RemoveSpell_TESForm(void* apThis, TESForm* apSpell, unsigned c
 
 // @f4 0x140167ce0
 namespace ns_TESSpellList_SaveGame {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 class SpellItem : public TESForm
 {
@@ -522,12 +502,6 @@ public:
     TESForm* pForm;                 // 28
 };
 
-// src: RTTI (BaseFormComponent)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 // src: PC_PDB_2019 (TESSpellList)
 class TESSpellList : public BaseFormComponent
@@ -1270,14 +1244,6 @@ void* TESSpellList_scalar_deleting_dtor(void* object, uint32_t flags)
 namespace ns_BSTArray_SpellItem_BSScrapArrayAllocator_Add {
 class ScrapHeap;
 
-// src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* allocator; // 0x00
-    void*      data;      // 0x08
-    uint32_t   capacity;  // 0x10
-};
 
 // A scrap-heap array of pointers.
 struct Array : BSScrapArrayAllocator, BSTArrayBase
@@ -1354,14 +1320,6 @@ uint32_t BSTArray_TESShout_BSScrapArrayAllocator_Add(ScrapArray* array, void** e
 
 // @f4 0x140168de0
 namespace ns_BSTArray_SpellItem_BSScrapArrayAllocator_AddUninitialized {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {

@@ -10,6 +10,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <math.h>
+#include "NiPointer.h"
 
 // @f4 0x1403b7b30
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -39,12 +40,6 @@ public:
   }
 };
 
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  operator T *() const { return m_pObject; }
-  T *operator->() const { return m_pObject; }
-};
 
 class NiNode;
 class NiAVObject : public NiRefObject {

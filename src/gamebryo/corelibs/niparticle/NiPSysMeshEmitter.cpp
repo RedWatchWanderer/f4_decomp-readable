@@ -22,6 +22,9 @@
 #include "Setting.h"
 #include "shared/OwnedRef.h"
 #include "shared/VirtualObject.h"
+#include "NiObject.h"
+#include "shared/NiTNewInterface.h"
+#include "NiPointer.h"
 
 // @f4 0x141c588d0
 namespace ns_NiPSysMeshEmitter_CreateClone {
@@ -207,7 +210,6 @@ public:
     uint64_t position;
 };
 
-class NiObject;
 
 class NiStream {
 public:
@@ -296,8 +298,6 @@ public:
     T* m_object;
 };
 
-template <class T>
-class NiTNewInterface {};
 
 template <class T, class Alloc>
 class NiTArray {
@@ -985,8 +985,6 @@ NiTArray_NiPointer_NiGeometry* ConstructNiTArray_NiPointer_NiGeometry(NiTArray_N
 namespace ns_NiTObjectArray_NiPointer_BSTriShape_ctor {
 // src: RTTI (the vftable names the element type as NiPointer<BSTriShape>)
 class BSTriShape {};
-template <class T> class NiPointer {};
-template <class T> class NiTNewInterface {};
 
 // Allocates and zero-fills the element block for the requested capacity.
 void* NiTNewInterface_NiPointer_BSTriShape_Allocate(uint32_t count);
@@ -1075,10 +1073,6 @@ namespace ns_NiPSysMeshEmitter_dtor {
 class NiGeometry;
 class BSTriShape;
 
-template<class T> class NiPointer {
-public:
-    T* object;
-};
 
 void NiTNewInterface_NiPointer_NiGeometry_Deallocate(NiPointer<NiGeometry>* items);
 void NiTNewInterface_NiPointer_BSTriShape_Deallocate(NiPointer<BSTriShape>* items);

@@ -7,6 +7,11 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "shared/Position.h"
+#include "Setting.h"
+#include "shared/IMovementQueryPathFollowing.h"
+#include "shared/IMovementPlayIdleResult.h"
+#include "MemoryManager.h"
+#include "NiPoint3A.h"
 
 // @f4 0x1424f3b40
 namespace ns_IMovementPlayIdleResult_dtor {
@@ -90,7 +95,6 @@ struct IMovementState {
   virtual void DoGetLocation(NiPoint3 &arLocation) const;
   virtual void DoGetRotation(NiPoint3 &arRotation) const;
 };
-class IMovementQueryPathFollowing {};
 class MovementCorrection;
 struct IdleResultMovementData;
 struct __declspec(align(16)) IdleSelectionMovementData {
@@ -360,7 +364,6 @@ struct IMovementState {
   virtual void DoGetLocation(NiPoint3 &) const = 0;
 };
 
-class IMovementQueryPathFollowing {};
 class MovementCorrection {
 public:
   int eCorrectionType;
@@ -373,7 +376,6 @@ public:
   ~MovementCorrection();
 };
 extern const __m128 DirectX_g_XMInfinity;
-class IMovementPlayIdleResult;
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy> class BSTSmartPointer {
   T *ptr;
@@ -572,7 +574,6 @@ extern "C" Cls* MovementSelectIdleUtils_PathStartIdleSelector_ctor(Cls* self, vo
 // @f4 0x1424f58f0
 namespace ns_IMovementPlayIdleResult_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -1026,8 +1027,6 @@ bool MovementSelectIdleUtils::PathStartIdleSelector::BuildSelectionData(IdleSele
 
 // @f4 0x1424f5df0
 namespace ns_IMovementQueryPathFollowing_FindPointOnPath_MovementSelectIdleUtils {
-class NiPoint3;
-class NiPoint3A;
 
 class IMovementQueryPathFollowing
 {
@@ -1237,16 +1236,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementSelectIdleUtils()
 
 // @f4 0x142c02360
 namespace ns_atexit_fMaxAcceptablePercentDesiredSpeedS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fMaxAcceptablePercentDesiredSpeedS;
@@ -1266,16 +1256,7 @@ void DestroyINISetting_fMaxAcceptablePercentDesiredSpeed_Pathfinding()
 
 // @f4 0x142c023a0
 namespace ns_atexit_fMaxAcceptablePercentStartSpeedS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fMaxAcceptablePercentStartSpeedS;
@@ -1295,16 +1276,7 @@ void DestroyINISetting_fMaxAcceptablePercentStartSpeed_Pathfinding()
 
 // @f4 0x142c023e0
 namespace ns_atexit_fMaxOffsetFromPathToIgnoreSqrSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fMaxOffsetFromPathToIgnoreSqrSC;
@@ -1324,16 +1296,7 @@ void DestroyINISetting_fMaxOffsetFromPathToIgnoreSqr_Pathfinding()
 
 // @f4 0x142c02420
 namespace ns_atexit_fMaxPercentDesiredOrientationAngleToTweenS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fMaxPercentDesiredOrientationAngleToTweenS;
@@ -1353,16 +1316,7 @@ void DestroyINISetting_fMaxPercentDesiredOrientationAngleToTween_Pathfinding()
 
 // @f4 0x142c02460
 namespace ns_atexit_fPathToAnimLengthMaxMultiplierSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fPathToAnimLengthMaxMultiplierSC;
@@ -1382,16 +1336,7 @@ void DestroyINISetting_fPathToAnimLengthMaxMultiplier_Pathfinding()
 
 // @f4 0x142c024a0
 namespace ns_atexit_fWeightOfMovementAnglePercentageToTiesS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fWeightOfMovementAnglePercentageToTiesS;
@@ -1411,16 +1356,7 @@ void DestroyINISetting_fWeightOfMovementAnglePercentageToTies_Pathfinding()
 
 // @f4 0x142c024e0
 namespace ns_atexit_fWeightOfOrientationPercentageToTiesS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fWeightOfOrientationPercentageToTiesS;
@@ -1440,16 +1376,7 @@ void DestroyINISetting_fWeightOfOrientationPercentageToTies_Pathfinding()
 
 // @f4 0x142c02520
 namespace ns_atexit_fWeightOfSpeedPercentageToTiesS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fWeightOfSpeedPercentageToTiesS;
@@ -1469,16 +1396,7 @@ void DestroyINISetting_fWeightOfSpeedPercentageToTies_Pathfinding()
 
 // @f4 0x142c02560
 namespace ns_atexit_fWrongRotationalDirectionAdditiveToTiesS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fWrongRotationalDirectionAdditiveToTiesS;

@@ -12,6 +12,7 @@
 #include "NiPoint3.h"
 #include <string.h>
 #include "NiPointer.h"
+#include "shared/NiTFlags.h"
 
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names (T0, I0, ...) are ours; bytes no
@@ -96,13 +97,6 @@ public:
     mutable BSReadWriteLock Lock;
 };
 
-// src: PDB 1.10.155 (the class template, from its instance NiTFlags<unsigned __int64, NiAVObject>: the member; the size, 0x8)
-template <class T, class TOwner>
-class NiTFlags
-{
-public:
-    T Flags;
-};
 
 
 // src: PDB 1.10.155 (base, the destructor, the constructor, static members, the members, the size, 0x28)

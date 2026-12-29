@@ -18,6 +18,14 @@
 #include "BSTArray_inst.h"
 #include "BSScrapArray.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/BGSObjectInstance.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/BGSSaveLoadBuffer.h"
+#include "SEX.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "Actor.h"
+#include "BSFixedString.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1400b72e0
 namespace ns_ExtraDismemberedLimbs_ctor {
@@ -66,7 +74,6 @@ ExtraDismemberedLimbs::ExtraDismemberedLimbs() : BSExtraData(0x5c), limbs(0), pr
 
 // @f4 0x1400b7350
 namespace ns_ExtraDismemberedLimbs_dtor {
-class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char*, unsigned int*);
@@ -167,7 +174,6 @@ struct MemoryContextScope {
   ~MemoryContextScope() { etMemContextS = previous; }
 };
 
-class MemoryManager;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer,
@@ -208,7 +214,6 @@ template <class T> struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {
   }
 };
 
-class BGSObjectInstance;
 extern bool CompareArrays_BGSObjectInstance(const BSTArray<BGSObjectInstance> &arArray,
                           const BSTArray<BGSObjectInstance> &arOtherArray) throw();
 extern void BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_Clear(BSTArray<BGSObjectInstance> *self,
@@ -256,11 +261,6 @@ public:
 class PlayerCharacter;
 extern PlayerCharacter *pPlayer_2;
 
-class BSExtraData {
-public:
-  virtual ~BSExtraData();
-  char extraData[0x10];
-};
 
 namespace BGSBodyPartDefs {
 enum LIMB_ENUM {};
@@ -448,15 +448,6 @@ public:
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 };
 
-// The base of every extra data entry.  src: PC_PDB_2019 BSExtraData (layout)
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint16_t usFlags;
-    uint8_t cEtype;
-};
 
 // A BSTArray<ExtraPowerLinks::Element>.  src: f4decomp_symbols.json (Array::Resize)
 template <class T>
@@ -834,7 +825,6 @@ public:
     const char* data;
 };
 
-class TESForm;
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -1009,17 +999,7 @@ struct Unknown_ScrapArray {
 };
 
 
-// Locks a BSReadWriteLock for reading.  src: PC_PDB_2019 (BSAutoLockReadLockPolicy)
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
-// The block a save buffer writes into.  src: PC_PDB_2019 BGSSaveLoadBuffer
-struct BGSSaveLoadBuffer {
-    uint8_t* pBuffer;
-};
 
 // The buffer one form's save data is written to.  src: PC_PDB_2019 BGSSaveGameBuffer
 class BGSSaveGameBuffer {
@@ -1245,11 +1225,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 (Actor::GetAnimationSex)
-enum SEX {
-    SEX_MALE = 0,
-    SEX_FEMALE = 1
-};
 
 // src: PC_PDB_2019 (CreateBackgroundSimpleManager parameter)
 enum IO_TASK_PRIORITY {
@@ -1408,11 +1383,6 @@ bool GetPotentialFirstPersonProject(const char* apProjectName, BSFixedString& ar
 extern const char str_empty[];
 
 
-// src: PC_PDB_2019 IAnimationGraphManagerHolder
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 // src: PC_PDB_2019 SimpleAnimationGraphManagerHolder
 class SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder {
@@ -1635,10 +1605,8 @@ struct SubgraphIdentifier {
     uint64_t unk00;
 };
 
-class Actor;
 class TESRace;
 class IKeywordFormBase;
-class BSFixedString;
 
 // src: PC_PDB_2019 (class name)
 template <class A, class B>
@@ -2094,7 +2062,6 @@ public:
     }
 };
 
-class TESObjectREFR;
 class BGSKeyword;
 
 // src: modding community (CommonLibF4 field names)

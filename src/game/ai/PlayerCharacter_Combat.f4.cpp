@@ -5,6 +5,10 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "Setting.h"
+#include "TESForm.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/HandleManager.h"
+#include "shared/TESObjectWEAP.h"
 
 // @f4 0x140efb9d0
 namespace ns_PlayerCharacter_DrawWeaponMagicHands {
@@ -334,14 +338,6 @@ public:
       DeleteThis();
   }
 };
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *sourceFiles;
-  unsigned flags;
-  unsigned formID;
-  char formState[8];
-};
 class Actor;
 class TESObjectREFR;
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
@@ -368,7 +364,6 @@ public:
 };
 class TESAmmo;
 class WeaponInstance;
-class BGSEquipIndex;
 class Actor : public TESObjectREFR {
 public:
   TESAmmo *GetCurrentAmmo(BGSEquipIndex) const;
@@ -399,7 +394,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(
@@ -452,14 +446,6 @@ struct InstanceData {
   long count;
 };
 class BGSProjectile;
-class TESObjectWEAP {
-public:
-  BGSProjectile *TESObjectWEAP_GetProjectile(const TESAmmo *, const InstanceData *) const;
-};
-class BGSEquipIndex {
-public:
-  unsigned index;
-};
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 class WeaponInstance {
 public:

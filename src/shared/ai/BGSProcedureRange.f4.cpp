@@ -19,27 +19,24 @@
 #include "havok_base.h"
 #include <string.h>
 #include "shared/BSTObjectArenaHeapAlloc.h"
+#include "Actor.h"
+#include "shared/HandleManager.h"
+#include "shared/IPackageData.h"
+#include "shared/BGSPackageDataList.h"
+#include "NiPointer.h"
+#include "BSPointerHandle.h"
+#include "AITimeStamp.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
+#include "BSTSingletonSDM.h"
+#include "NiAVObject.h"
+#include "BSNonReentrantSpinLock.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
 
 // @f4 0x140015080
 namespace ns_BGSProcedureRange_UpdateLeader {
-class Actor;
 class TESPackage;
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class TESObjectREFR
 {
@@ -118,7 +115,6 @@ struct HandleEntry
 
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 
 template <typename T, typename Manager>
 class BSPointerHandleManagerInterface
@@ -253,7 +249,6 @@ void BGSProcedureRange::UpdateLeader(BGSProcessContext& arContext) const
 
 // @f4 0x140017730
 namespace ns_BGSProcedureRange_GetFollowTarget {
-class Actor;
 class TESPackage;
 class ObjectListIterInterface;
 
@@ -312,7 +307,6 @@ inline bool ResolveHandle(const unsigned *ahHandle, SmartPtr &out) throw() {
   return out.p != 0;
 }
 
-class HandleManager;
 template <class T, class M> class BSPointerHandleManagerInterface {
 public:
   static BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > CreateHandle(T *apPtr) throw();
@@ -344,14 +338,8 @@ public:
   virtual bool HasNextTarget() throw();
   virtual void NextTarget() throw();
 };
-class IPackageData {
-public:
-  virtual ~IPackageData();
-  unsigned char flags;
-};
 class TargetData : public IAITarget, public IPackageData {};
 
-class BGSPackageDataList;
 struct PackageContext {
   Actor *actor;
   TESPackage *package;
@@ -403,7 +391,6 @@ ObjectHandle BGSProcedureRange::GetFollowTarget(BGSProcessContext &arContext) co
 
 // @f4 0x140019930
 namespace ns_RangeLeaderInfo_SaveGame {
-class HandleManager;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -421,34 +408,8 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
 
-    long m_uiRefCount;          // 08
-};
-
-// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20; its own members are not used here)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
-
-// src: RTTI (Actor: its TESObjectREFR base is at 0; its own members are not used here)
-class Actor : public TESObjectREFR
-{
-};
 
 // src: PC_PDB_2019 (NiPointer<Actor>)
 template <class T>
@@ -625,36 +586,7 @@ public:
 class Actor : public TESFormBase, public BSHandleRefObject {
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer& operator=(T* object)
-    {
-        T* previous = m_pObject;
-        if (previous != object) {
-            T* incoming = object;
-            if (incoming)
-                incoming->IncRefCount();
-            m_pObject = incoming;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-    ~NiPointer()
-    {
-        T* object = m_pObject;
-        if (object)
-            object->DecRefCount();
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -1070,7 +1002,6 @@ RangeFollowerInfo_14001a300* BGSRangeFormationsSingleton_14001a300::BGSRangeForm
 
 // @f4 0x14001a5d0
 namespace ns_BGSRangeFormationsSingleton_RemoveFollower {
-class Actor;
 
 namespace BSCRC32
 {
@@ -1124,17 +1055,7 @@ public:
     unsigned int uiHandle;   // name is a guess
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
-// src: PC_PDB_2019 (class AITimeStamp, 4 bytes)
-class AITimeStamp
-{
-public:
-    float fTimeStamp;
-};
 
 // src: PC_PDB_2019 (class RangeFollowerInfo, 20 bytes)
 class RangeFollowerInfo
@@ -1168,7 +1089,6 @@ template <class K> struct BSTScatterTableDefaultHashPolicy
         return uiCRC;
     }
 };
-template <class E> struct BSTScatterTableHeapAllocator {};
 template <class K, class V, template <class, class> class S, class Hash, class Alloc, unsigned int N>
 struct BSTScatterTableTraits
 {
@@ -1252,20 +1172,10 @@ public:
 };
 
 
-template <class T>
-struct BSAutoLockWriteLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForWrite(); }
-    static void Unlock(T& arLock) { arLock.UnlockWrite(); }
-};
 
 class RangeLeaderInfo;
 
-template <class T> struct BSTSingletonSDMOpStaticBuffer {};
-template <class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
-template <class T, template <class> class Storage>
-struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Storage<T> > > {};
 
 class BGSRangeFormationsSingleton : public BSTSingletonSDM<BGSRangeFormationsSingleton, BSTSingletonSDMOpStaticBuffer>
 {
@@ -1683,7 +1593,6 @@ class BSTHashMap;
 template <class T0, class T1>
 struct BSTDefaultScatterTable;
 
-class Actor;
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle {
@@ -2052,7 +1961,6 @@ public:
   void SetStartEnd(const NiPoint3 &, const NiPoint3 &);
 };
 
-class NiAVObject;
 class TES {
 public:
   NiAVObject *Pick(bhkPickData &);
@@ -2061,18 +1969,6 @@ extern TES *tes_2;
 // TESObjectREFR::FindReferenceFor3D (static; the kit header has no methods)
 extern TESObjectREFR *TESObjectREFR_FindReferenceFor3D(NiAVObject *apAVObjectIn);
 
-template <class T> class NiPointer {
-public:
-  T *ptr;
-  NiPointer(T *object) : ptr(object) {
-    if (ptr)
-      ptr->IncRefCount();
-  }
-  ~NiPointer() {
-    if (ptr)
-      ptr->DecRefCount();
-  }
-};
 
 // collision filter word: layer in the low bits, collision group in the high 16
 class CFilter {
@@ -2117,7 +2013,6 @@ struct BSFixedString {
   void BSFixedString_operator_assign(const BSFixedString &);
   void BSFixedString_dtor();
 };
-struct Setting;
 typedef Setting *Value;
 struct TreeEntry {
   BSFixedString key;
@@ -2363,47 +2258,8 @@ namespace ns_ExtraDataList_HasExtra {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);   // __imp_Sleep 0x142c175b8
 
 
-// 4 bytes, one word: 0 free, 1 taken. Both halves are inline in the game; Lock below is byte for byte the
-// out-of-line copy at 0x140004c90.
-class BSNonReentrantSpinLock {
-public:
-    void Lock() {
-        uint32_t tries = 0;
-        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&word), 1, 0) != 0) {
-            if (tries < 10000) {
-                ++tries;
-                Sleep(0);
-            } else {
-                Sleep(1);
-            }
-        }
-        _mm_mfence();
-    }
-    void Unlock() {
-        _mm_mfence();
-        _InterlockedExchange(reinterpret_cast<long*>(&word), 0);
-    }
 
-    uint32_t word;
-};
 
-// The scoped guard BSAutoLock<T, Policy> and its BSAutoLockDefaultPolicy come from the shared BSSpinLock.h (kit
-// 2026-11-23.3; Q5 refuses private copies). Its reference constructor locks without a test, its pointer constructor
-// locks only a non-null lock, and its destructor unlocks only a non-null lock: the `test reg,reg; je` before every
-// unlock. Construct from the lock object (reference) where the game shows no test before the lock call.
-//
-// The read and write policies over BSReadWriteLock (BSAutoLock*Policy<M>::Lock in the symbols) are ours.
-template <class M>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(M& m) { m.LockForRead(); }
-    static void Unlock(M& m) { m.UnlockRead(); }
-};
-
-template <class M>
-struct BSAutoLockWriteLockPolicy {
-    static void Lock(M& m) { m.LockForWrite(); }
-    static void Unlock(M& m) { m.UnlockWrite(); }
-};
 
 typedef BSAutoLock<BSSpinLock> BSSpinLockGuard;
 typedef BSAutoLock<BSNonReentrantSpinLock> BSNonReentrantSpinLockGuard;

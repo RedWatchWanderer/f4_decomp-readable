@@ -24,6 +24,12 @@
 #include "shared/Position.h"
 #include "shared/QueueNode.h"
 #include "shared/RefCounted.h"
+#include "hknpCollisionTypes.h"
+#include "BSPointerHandle.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/hknpThreadSafetyCheck.h"
+#include "shared/HandleManager.h"
+#include "havok_base.h"
 
 // @f4 0x1406407f0
 namespace ns_TESTrapListener_lambda_3917b636_operator_call {
@@ -381,10 +387,6 @@ class TESObjectREFR;
 class hknpBSWorld;
 class ZoneEntry;
 
-struct hknpBodyId
-{
-    uint32_t m_serialAndIndex;
-};
 
 template <uint32_t A, uint32_t B>
 class BSUntypedPointerHandle
@@ -395,10 +397,6 @@ public:
     uint32_t uiHandle;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H
-{
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -592,7 +590,6 @@ public:
 class hknpBSWorld : public hknpWorld {};
 
 // src: PC_PDB_2019 0x140640ae0, 0x140641850, 0x1406426a0
-class TESObjectREFR;
 
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle {
@@ -653,13 +650,6 @@ public:
 extern ActiveTriggers::TrapTriggerInfoArray ActiveTriggers_ActiveTriggersA;
 extern BSSpinLock ActiveTriggers_TriggerDataLock;
 
-// src: PC_PDB_2019 0x141b13830, 0x141b138a0
-class BSTObjectArenaScrapAllocBase {
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    void* scrapHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
     explicit BSTObjectArenaScrapAlloc(uint32_t alignment) : allocationCount(0), alignment(alignment) {}
@@ -791,12 +781,6 @@ struct hknpEventSignal : public hkSignal2<const hknpEventHandlerInput&, const hk
 {
 };
 
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 struct hknpBody
 {
@@ -823,22 +807,6 @@ struct hknpBody
     unsigned long long unk88;
 };
 
-struct hknpMaterial
-{
-    unsigned long long unk00;
-    unsigned long long unk08;
-    unsigned char m_triggerType;
-    unsigned char unk11;
-    unsigned short unk12;
-    unsigned int unk14;
-    unsigned long long unk18;
-    unsigned long long unk20;
-    unsigned long long unk28;
-    unsigned long long unk30;
-    unsigned long long unk38;
-    unsigned long long unk40;
-    unsigned long long unk48;
-};
 
 struct hknpMaterialPalette
 {
@@ -1743,7 +1711,6 @@ namespace BSContainer
     };
 }
 
-class hknpBody;
 
 class RefCounted
 {
@@ -1786,12 +1753,7 @@ public:
     unsigned int m_handleEntryIndex;
 };
 
-template <class T, class U>
-class BSPointerHandle : public U
-{
-};
 
-class HandleManager;
 
 template <class T, class M>
 class BSPointerHandleManagerInterface
@@ -1922,10 +1884,6 @@ Obj* BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_ctor(Obj* sel
 
 // @f4 0x140642ea0
 namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_ctor_TESTrapListener {
-// A Havok physics body handle.  src: PC_PDB_2019 (hknpBodyId)
-struct hknpBodyId {
-    uint32_t m_serialAndIndex;
-};
 
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<4> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_4_vftable[];
@@ -2484,71 +2442,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void ActiveTriggers_hknpBSSpecificBodiesCollector_operator_delete(void* p)
@@ -2567,7 +2467,6 @@ namespace ns_BSTScrapSet_SetForEachConstShimFunctor_lambda_fcd86065_operator_cal
 
 namespace BSContainer { enum ForEachResult { kContinue = 1, kBreak = 0 }; }
 
-struct hknpBody {};
 
 struct RefrHandle { unsigned int m_bits; };
 

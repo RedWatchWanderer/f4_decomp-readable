@@ -26,6 +26,10 @@
 #include "shared/NiRefObj.h"
 #include "shared/PapyrusVariable.h"
 #include "shared/ScriptObjectRef.h"
+#include "shared/ActorHandle.h"
+#include "TESObjectREFR.h"
+#include "shared/TESObjectWEAP.h"
+#include "shared/Form.h"
 
 // @f4 0x1413bfb20
 namespace ns_BGSGameBindings_lambda_3917b636_operator_call {
@@ -1128,7 +1132,6 @@ namespace ns_GameScript_st_Game_FindRandomActor {
 // GameScript::`anonymous namespace'::st_Game_FindRandomActor
 // Game/Script/Bindings/BGSGameBindings.cpp
 
-struct Actor;
 struct BSScrapArrayAllocator {
     void* block;
     void* data;
@@ -1631,11 +1634,6 @@ namespace ns_GameScript_st_Game_GetPlayersLastRiddenHorse {
 struct Actor;
 struct PlayerCharacter;
 
-// The 32-bit handle bits returned by the mount query.  // src: reasoned
-struct ActorHandle
-{
-    unsigned iBits;
-};
 
 // Smart pointer wrapper: the resolved object pointer is the first field.  // src: reasoned
 struct LastRiddenMountPtr
@@ -2732,13 +2730,6 @@ void GameScript_st_Game_RequestAutosave()
 namespace ns_GameScript_st_Game_RequestModel {
 class NiNode;
 
-// Smart pointer to a reference-counted Ni object. // src: PC_PDB_2019 (NiPointer<NiNode>)
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 namespace BSResource
 {
@@ -2922,8 +2913,6 @@ void GameScript_st_Game_RequestSave()
 namespace ns_GameScript_st_Game_RewardPlayerXP {
 namespace BSScript { class IVirtualMachine; }
 
-class TESObjectREFR;
-class TESObjectWEAP;
 
 class Actor
 {
@@ -4304,11 +4293,6 @@ bool BGSGameBindings_lambda_e164cd1f_helper_func_cdecl(ManagedObject* const& obj
 
 // @f4 0x1413c5e10
 namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameBindings {
-// A pooled string handle.
-struct BSFixedString
-{
-    const char* data;                // 0x00
-};
 
 // Returns the handle's text.
 const char* BSFixedString_QString(const BSFixedString* string);
@@ -4546,11 +4530,6 @@ Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameBindings(cons
 
 // @f4 0x1413c6270
 namespace ns_BSScript_Internal_CreateVarFromValue_Actor_BGSGameBindings {
-// A pooled string handle.
-struct BSFixedString
-{
-    const char* data;                // 0x00
-};
 
 // Returns the handle's text.
 const char* BSFixedString_QString(const BSFixedString* string);
@@ -4948,9 +4927,6 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameBindings(Wrapper* wrappe
 
 // @f4 0x1413c6820
 namespace ns_BSScript_Internal_BindCObject_TESForm_BGSGameBindings {
-struct BSFixedString {
-    const char* data;
-};
 
 struct NiRefObject {
     virtual ~NiRefObject();
@@ -5234,14 +5210,6 @@ void __fastcall Self::ApplyValue(void* key, Ctx* ctx, Target* tgt) {
 
 // @f4 0x1413c6ab0
 namespace ns_BGSGameBindings_lambda_f5036393_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -8687,31 +8655,6 @@ uint8_t BSScript_NativeFunction0_StubHandler_CallStub_ActorValueInfo(uint64_t ar
 
 // @f4 0x1413cb050
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_ArrayWrapper {
-struct PapyrusVariable
-{
-    union
-    {
-        uint64_t rawType;
-        uint32_t type;
-    };
-    uint64_t value;
-
-    PapyrusVariable()
-    {
-        rawType = 0;
-        type = 0;
-        value = 0;
-    }
-    void Swap(PapyrusVariable& other)
-    {
-        uint64_t swapped = rawType;
-        rawType = other.rawType;
-        other.rawType = swapped;
-        swapped = value;
-        value = other.value;
-        other.value = swapped;
-    }
-};
 
 extern "C" void BSScript_Variable_Assign(PapyrusVariable* variable, const PapyrusVariable* other);
 extern "C" void BSScript_Variable_Cleanup(PapyrusVariable* variable);
@@ -11823,7 +11766,6 @@ template bool NativeFunction1<BSScript::StaticFunctionTag, bool, float>::Marshal
 
 // @f4 0x1413cd190
 namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_StaticFunctionTag_TESForm {
-struct BSFixedString { const char* data; };
 
 struct Variable {
     uint64_t type;
@@ -12080,7 +12022,6 @@ extern "C" void BSScript_NativeFunction2_MarshallAndDispatch_StaticFunctionTag_f
 
 // @f4 0x1413cd4f0
 namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSSoundDescriptorForm {
-struct BSFixedString { const char* data; };
 
 struct Variable {
     uint64_t type;
@@ -13788,7 +13729,6 @@ bool NativeFunction5<StaticFunctionTag, void, bool, bool, float, float, bool >::
 
 // @f4 0x1413ce660
 namespace ns_BSScript_NativeFunction6_MarshallAndDispatch_StaticFunctionTag {
-struct BSFixedString { const char* data; };
 
 struct Variable {
     uint64_t type;

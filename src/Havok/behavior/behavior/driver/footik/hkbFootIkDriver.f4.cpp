@@ -3,19 +3,15 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "havok_base.h"
+#include "shared/hkbProjectData.h"
+#include "shared/hkbSpatialQueryInterface.h"
+#include "shared/hkBitFieldStorage.h"
 
 // @f4 0x141723ed0
 namespace ns_hkbFootIkDriver_dtor {
 // src: PC_PDB_2019 0x141723ed0
 
-class hkMemoryAllocator {
-public:
-    virtual void f00();
-    virtual void f08();
-    virtual void f10();
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 extern "C" char hkContainerHeapAllocator_s_alloc[];
 
@@ -25,19 +21,7 @@ struct hkContainerHeapAllocator {
     }
 };
 
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject {
-public:
-    virtual void vfn08();
-    virtual void vfn10();
-    virtual void deleteThis() const;
-    uint32_t m_memAndRef;
-    uint32_t m_pad0C;
-};
 
 template <class T>
 struct hkPodArray {
@@ -144,8 +128,6 @@ class hkbCharacterControllerDriver;
 class hkbFootIkDriver;
 class hkbHandIkDriver;
 class hkbDockingDriver;
-class hkbProjectData;
-class hkbSpatialQueryInterface;
 class hkaBoneAttachment;
 class hkbEventQueue;
 class hkbProjectAssetManager;
@@ -364,12 +346,6 @@ class hkaFootPlacementIkSolver : public hkReferencedObject
     hkBool m_firstTime;
     hkVector4f m_footUnlockingOffset;
 };
-// src: PC_PDB_2019 hkBitFieldStorage
-template <class Array> struct hkBitFieldStorage
-{
-    Array m_words;
-    int m_numBits;
-};
 // src: PC_PDB_2019 hkBitFieldBase
 template <class Storage> class hkBitFieldBase
 {
@@ -526,38 +502,7 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-// src: Havok (class name)
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
-// src: Havok (class name)
-template <class T, class Allocator = hkContainerHeapAllocator>
-class hkArray {
-public:
-    enum {
-        CAPACITY_MASK = 0x3FFFFFFF,          // src: Havok
-        DONT_DEALLOCATE_FLAG = 0x80000000    // src: Havok
-    };
-
-    ~hkArray() { clearAndDeallocate(); }
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void clearAndDeallocate()
-    {
-        m_size = 0;
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0) {
-            Allocator::get().bufFree(m_data, getCapacity() * int(sizeof(T)));
-        }
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 // src: Havok (class name)
 struct hkVector4 {

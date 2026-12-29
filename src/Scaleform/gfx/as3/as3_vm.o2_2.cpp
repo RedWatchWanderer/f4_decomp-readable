@@ -11,6 +11,11 @@
 #include "shared/MemoryHeap.h"
 #include "shared/RCntPtr.h"
 #include "shared/ScaleformHeap.h"
+#include "shared/RefCountedBlock.h"
+#include "shared/RefCounted.h"
+#include "shared/HandleManager.h"
+#include "shared/WeakProxy.h"
+#include "shared/Extra.h"
 
 // @f4 0x1420755b0
 namespace ns_Scaleform_HashNode_scalar_deleting_dtor_Function {
@@ -3276,11 +3281,6 @@ void* Scaleform_GFx_AS3_LoadQueueEntry_scalar_deleting_dtor(void* apArg1, int ap
 namespace ns_Scaleform_GFx_LoadQueueEntry_scalar_deleting_dtor {
 struct LocalManager;
 
-struct RefCountedBlock
-{
-    uint64_t unk00;
-    long refCount;
-};
 
 struct Vtable
 {
@@ -10027,7 +10027,6 @@ class Scaleform::GFx::AS3::Class & Scaleform::GFx::AS3::Class::ApplyTypeArgs(uns
 
 // @f4 0x1420806b0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLList_Apppend_XML {
-struct RefCounted;
 
 struct Object {
     uint64_t unk00;
@@ -13256,7 +13255,6 @@ void Scaleform_GFx_AS3_StackReader_CheckObject(Context* context, Info* info)
 
 // @f4 0x1420836f0
 namespace ns_Scaleform_GFx_AS3_Value_Clean {
-class HandleManager;
 
 struct MemoryManagerVtbl;
 
@@ -13734,7 +13732,6 @@ struct Table {
     Slot slots[1];    // 0x10
 };
 
-class HandleManager;
 
 extern HandleManager* Scaleform_Memory_pGlobalHeap;
 
@@ -14088,7 +14085,6 @@ void HashSetBase<WeakProxyNode, WeakProxyNode::NodeHashF, WeakProxyNode::NodeAlt
 
 // @f4 0x142083e20
 namespace ns_Scaleform_HashSetBase_Clear_MovieDefImpl {
-class HandleManager;
 
 class MemoryManager {
 public:
@@ -14285,8 +14281,6 @@ void HashSetBase<SetC, SetHashF, SetAltHashF, SetAllocator, SetEntry>::Clear()
 
 // @f4 0x142083f40
 namespace ns_Scaleform_HashSetBase_Clear_AbcMultinameHash {
-struct RefCounted;
-class HandleManager;
 
 class MemoryManager {
 public:
@@ -14355,7 +14349,6 @@ void Scaleform_HashSetBase_Clear_AbcMultinameHash(Table** self)
 
 // @f4 0x142084170
 namespace ns_Scaleform_HashSetBase_Clear_ulong_ASStringNodePtrHashFunc {
-class HandleManager;
 struct RefTarget;
 
 class MemoryManager {
@@ -14420,7 +14413,6 @@ void Scaleform_HashSetBase_Clear_ulong_ASStringNodePtrHashFunc(Table** self)
 
 // @f4 0x142084200
 namespace ns_Scaleform_HashSetBase_Clear_MovieImpl {
-class HandleManager;
 struct RefTarget;
 
 class MemoryManager {
@@ -16157,23 +16149,6 @@ void Scaleform_HashsetNodeEntry_Clear_Value(Object* apArg1)
 
 // @f4 0x142084a90
 namespace ns_Scaleform_Ptr_Scaleform_WeakPtrProxy_Clear {
-class MemoryHeap
-{
-public:
-	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
-	virtual void Unk04();
-	virtual void Unk05();
-	virtual void Unk06();
-	virtual void Unk07();
-	virtual void Unk08();
-	virtual void Unk09();
-	virtual void Unk0A();
-	virtual void Unk0B();
-	virtual void Free(void* p);  // 60
-};
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;  // Memory::pGlobalHeap
 
@@ -16210,7 +16185,6 @@ namespace Scaleform
 
 // @f4 0x142084b90
 namespace ns_Scaleform_GFx_AS3_IntervalTimer_Clear {
-struct RefCounted;
 
 struct CountedObject
 {
@@ -16495,7 +16469,6 @@ void Scaleform_GFx_AS3_MovieRoot_ActionEntry_ClearAction(ActionEntry* apThis)
 
 // @f4 0x142084d90
 namespace ns_Scaleform_ArrayPagedBase_ClearAndRelease_AS3 {
-class HandleManager;
 
 struct Allocator
 {
@@ -19424,20 +19397,7 @@ struct MovieRoot
     ASVM* pAVM;
 };
 
-struct WeakProxy
-{
-    int32_t refCount;
 
-    bool ReleaseRef()
-    {
-        return --refCount == 0;
-    }
-};
-
-union Extra
-{
-    WeakProxy* pWeakProxy;
-};
 
 union V1U
 {

@@ -11,6 +11,8 @@
 #include <intrin.h>
 #include <new>
 #include <float.h>
+#include "shared/DynamicMemoryManagementPol.h"
+#include "Actor.h"
 
 // @f4 0x140aed830
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -211,7 +213,6 @@ public:
 template<class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
 
-class DynamicMemoryManagementPol;
 // src: PC_PDB_2019 (BSStringT layout: pString, sLen, sMaxLen)
 template<class Char, int Length, class Policy> class BSStringT {
 public:
@@ -710,7 +711,6 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
 namespace ns_InventoryUserUIUtils_TheBestFunctor_StoreBest {
 class TESForm;
 class TBO_InstanceData;
-class Actor;
 class BGSInventoryInterface;
 class BGSInventoryItem;
 class BGSObjectInstance;

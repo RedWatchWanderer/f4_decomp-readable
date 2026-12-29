@@ -25,6 +25,16 @@
 #include <xmmintrin.h>
 #include "shared/BSIRagdollDriver.h"
 #include "shared/SubgraphIdentifier.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "BSTEventSink.h"
+#include "NiPointer.h"
+#include "shared/BSAnimationDBData.h"
+#include "shared/BShkNonTransformController.h"
+#include "hkbGeneratorOutput.h"
+#include "NiAVObject.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpThreadSafetyCheck.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x14161b790
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -74,8 +84,6 @@ struct BSTTuple
     T2 second;
 };
 
-template <class Event>
-class BSTEventSink;
 
 // src: modding community (member names)
 template <class Event>
@@ -99,22 +107,7 @@ public:
     unsigned int uiRefCount;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject) {}
 
-    T* m_pObject;
-};
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-
-    const char* pString;
-};
 
 // Havok's character instance (0xD8 bytes); only its constructor is used here.
 class hkbCharacter
@@ -151,14 +144,12 @@ public:
     void* unkD0;
 };
 
-class BSAnimationDBData;
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
 class BSMovementDataChangedEvent;
 class BSSubGraphActivationUpdate;
 class BSTransformDeltaEvent;
 class BSFlattenedBoneRef;
-class BShkNonTransformController;
 class BSBoneLODSetting;
 class hkbEventPayload : public hkReferencedObject
 {
@@ -168,8 +159,6 @@ class hkbBehaviorGraph : public hkReferencedObject
 {
 };
 
-class hkbGeneratorOutput;
-class NiAVObject;
 class BShkbAnimationGraphSwapData;
 class bhkWorld;
 
@@ -556,52 +545,7 @@ struct Unknown_Functor {
 
 bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, Unknown_Functor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
-// A Havok object with an intrusive count: the low 16 bits count references, the high 16 bits hold the
-// allocation size (0 for objects that are not reference counted).  src: PC_PDB_2019 hkReferencedObject
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void deleteThisReferencedObject() const;
 
-    uint16_t GetMemSize() const { return reinterpret_cast<const uint16_t*>(&m_memSizeAndRefCount)[1]; }
-
-    void addReference() const
-    {
-        if (GetMemSize() != 0) {
-            uint32_t oldValue;
-            uint32_t newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xffff);
-            } while (static_cast<uint32_t>(_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount), newValue, oldValue)) != oldValue);
-        }
-    }
-
-    void removeReference() const
-    {
-        if (GetMemSize() != 0) {
-            uint32_t oldValue;
-            uint32_t newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xffff);
-            } while (static_cast<uint32_t>(_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount), newValue, oldValue)) != oldValue);
-            if ((newValue & 0xffff) == 0) {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    mutable uint32_t m_memSizeAndRefCount;
-};
-
-// A Havok string.  src: PC_PDB_2019 hkStringPtr
-class hkStringPtr {
-public:
-    const char* m_stringAndFlag;
-};
 
 // src: PC_PDB_2019 hkaSkeleton (m_floatSlots at 0x58)
 class hkaSkeleton : public hkReferencedObject {
@@ -657,7 +601,6 @@ public:
     Unknown_RefPtr<const hkaSkeleton> m_animationSkeleton;
 };
 
-class NiAVObject;
 
 // src: f4decomp_symbols.json (BShkNonTransformController)
 class BShkNonTransformController {
@@ -851,25 +794,6 @@ inline hkMemoryAllocator* getHeap()
 
 void hkMemoryRouter_easyFree(hkMemoryAllocator* allocator, void* p);
 
-template <typename T>
-struct hkArray
-{
-    hkArray() : m_data(0), m_size(0), m_capacityAndFlags((int)0x80000000) {}
-    ~hkArray()
-    {
-        m_size = 0;
-        if (m_capacityAndFlags >= 0)
-        {
-            getAllocator().bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(T));
-        }
-        m_data = 0;
-        m_capacityAndFlags = (int)0x80000000;
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 struct Cinfo
 {
@@ -1093,11 +1017,6 @@ void Owner::BShkbAnimationGraph_SetupGeneratorOutputs()
 namespace ns_BShkbAnimationGraph_RemoveStateMachineFromContourQueue {
 // src: PC_PDB_2019 0x14161eb80
 
-class BSFixedString {
-public:
-    BSFixedString& operator=(const char* apString);
-    void* pData;
-};
 
 struct SubgraphIdentifier {
 
@@ -1269,8 +1188,6 @@ class hkbCharacter
 class hkbPhysicsInterface;
 class hkbAttachmentManager;
 class BShkbAnimationGraphSwapData;
-class hkbGeneratorOutput;
-class NiAVObject;
 
 // The thread's memory context (declared the same way in Setting.h): allocations are filed under its current value.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -1351,7 +1268,6 @@ struct BSMovementDataChangedEvent;
 struct BSSubGraphActivationUpdate;
 struct BSTransformDeltaEvent;
 struct BSFlattenedBoneRef;
-class BShkNonTransformController;
 struct BSBoneLODSetting;
 
 class BShkbAnimationGraph :
@@ -1617,14 +1533,6 @@ struct BSTTuple
     T2 second;
 };
 
-// src: PDB 1.10.155
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();
-    ~BSTObjectArenaScrapAllocBase() {}
-
-    ScrapHeap* pScrapHeap;
-};
 
 // src: PDB 1.10.155
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
@@ -1789,18 +1697,6 @@ public:
     unsigned int Size;
 };
 
-// src: PDB 1.10.155
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator() : pCurrent(0) {}
-    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-    bool operator!=(const BSTArrayConstIterator& arRhs) const { return pCurrent != arRhs.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++() { ++pCurrent; return *this; }
-    const T* pCurrent;
-};
 
 template <class T, class TAlloc = BSTArrayHeapAllocator>
 class BSTArray : public TAlloc, public BSTArrayBase
@@ -4216,15 +4112,6 @@ public:
   };
   Tracks *m_tracks;
 };
-class hknpThreadSafetyCheck {
-public:
-  void acquireReadAccess();
-  void releaseReadAccess();
-};
-struct hknpBody {
-  hkTransformf m_transform;
-  char bodyState[0x50];
-};
 class ScopedReadAccess {
   hknpThreadSafetyCheck *check;
 
@@ -4706,9 +4593,6 @@ public:
     bool bExternalBuffer;                  // 08
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
 template <class T, unsigned int N>
 class BSTSmallArray {
@@ -4727,18 +4611,7 @@ struct BSTTuple {
     B second;
 };
 
-template <class Event>
-class BSTEventSink;
 
-template <class Event>
-class BSTEventSource {
-public:
-    BSTArray<BSTEventSink<Event>*, BSTArrayHeapAllocator> Sinks;                // 00
-    BSTArray<BSTEventSink<Event>*, BSTArrayHeapAllocator> PendingRegisters;     // 18
-    BSTArray<BSTEventSink<Event>*, BSTArrayHeapAllocator> PendingUnregisters;   // 30
-    BSSpinLock Lock;                                                            // 48
-    bool bNotifying;                                                            // 50
-};
 
 
 class BSIRagdollDriver {
@@ -4755,14 +4628,12 @@ public:
 
 class hkbEventPayload;
 class BSFlattenedBoneRef;
-class BShkNonTransformController;
 class BSBoneLODSetting;
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
 class BSMovementDataChangedEvent;
 class BSSubGraphActivationUpdate;
 class BSTransformDeltaEvent;
-class NiAVObject;
 class BShkbAnimationGraphSwapData;
 namespace BShkbHkxDB {
 class ProjectDBData;
@@ -4992,17 +4863,6 @@ class hkbCharacter : public hkReferencedObject {
 };
 struct hknpBodyId {
     int value;
-};
-class hknpBody {
-  public:
-    hkTransformf m_transform;
-    unsigned m_flags, m_collisionFilterInfo;
-    char shapeAndMotion[72];
-};
-class hknpThreadSafetyCheck {
-  public:
-    void acquireReadAccess();
-    void releaseReadAccess();
 };
 class ScopedReadAccess {
     hknpThreadSafetyCheck &check;
@@ -5375,11 +5235,6 @@ void PushedSpeedContourArray::BSTArray_ConditionalRemove_BShkbAnimationGraph(con
 
 // @f4 0x14162aa60
 namespace ns_BSTScatterTableBase_ForEachImpl_BShkbAnimationGraphInternal {
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& arCopy);
-    const char* data;
-};
 
 class BSTObjectArenaScrapAlloc {
 public:
@@ -5641,12 +5496,6 @@ void ReadNodeData(IAnimationStreamRead &arReadFrom, ScrapHashMap &arDataMap,
 
 // @f4 0x14162f030
 namespace ns_hkArrayUtil_constructWithArray_hkaSkeleton_Partition {
-class hkStringPtr
-{
-public:
-	hkStringPtr(const hkStringPtr& strRef);
-	const char* m_stringAndFlag;
-};
 
 class hkaSkeleton
 {
@@ -5677,11 +5526,6 @@ void hkArrayUtil::constructWithArray<hkaSkeleton::Partition>(hkaSkeleton::Partit
 
 // @f4 0x14162f090
 namespace ns_hkArrayUtil_constructWithArray_hkStringPtr {
-class hkStringPtr {
-public:
-  hkStringPtr();
-  hkStringPtr(const hkStringPtr& other);
-};
 
 inline void* operator new(size_t, void* address) { return address; }
 inline void operator delete(void*, void*) {}
@@ -5722,22 +5566,7 @@ namespace hkTrait
     };
 }
 
-class hkBool
-{
-public:
-    char m_bool;
-};
 
-class hkStringPtr
-{
-public:
-    hkStringPtr();
-    hkStringPtr(const hkStringPtr& strRef);
-    ~hkStringPtr();
-    hkStringPtr& operator=(const hkStringPtr& string);
-
-    const char* m_stringAndFlag;
-};
 
 class hkaBone
 {
@@ -5802,24 +5631,6 @@ public:
     unsigned int uiAllocSize;
 };
 
-// src: PDB 1.10.155 (member, the constructor, comparison, dereference and increment)
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-
-    bool operator!=(const BSTArrayConstIterator& other) const { return pCurrent != other.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-private:
-    const T* pCurrent;
-};
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: the copy constructor, QAllocSize, begin, end,
 // Add, ConstructItems and InitialReserve with their parameters); the inline members with their bodies as the template
@@ -5908,7 +5719,6 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 static inline hkMemoryAllocator& ContainerHeap() { return hkContainerHeapAllocator_s_alloc; }
 
-struct hkResult { int m_enum; };
 
 void hkArrayUtil_reserve(hkResult* out, hkMemoryAllocator* alloc, void* array, int numElements, int sizeElem);
 
@@ -5928,75 +5738,7 @@ public:
 	const char* m_stringAndFlag;
 };
 
-class hkReferencedObject
-{
-public:
-	hkReferencedObject(const hkReferencedObject&) { m_memSizeAndRefCount = 0xffff0001; }
-	virtual ~hkReferencedObject();
-	virtual void unk08();
-	virtual void unk10();
-	virtual void deleteThisReferencedObject();
 
-	void addReference()
-	{
-		if (m_memSize != 0)
-		{
-			long oldValue;
-			long newValue;
-			do
-			{
-				oldValue = m_refCountValue;
-				newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xffff);
-			} while (_InterlockedCompareExchange(&m_refCountValue, newValue, oldValue) != oldValue);
-		}
-	}
-
-	void removeReference()
-	{
-		if (m_memSize != 0)
-		{
-			long oldValue;
-			long newValue;
-			do
-			{
-				oldValue = m_refCountValue;
-				newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xffff);
-			} while (_InterlockedCompareExchange(&m_refCountValue, newValue, oldValue) != oldValue);
-			if ((uint16_t)newValue == 0)
-				deleteThisReferencedObject();
-		}
-	}
-
-	union
-	{
-		uint32_t m_memSizeAndRefCount;
-		long m_refCountValue;
-		struct
-		{
-			uint16_t m_refCount;
-			uint16_t m_memSize;
-		};
-	};
-};
-
-template <class T>
-class hkRefPtr
-{
-public:
-	hkRefPtr(const hkRefPtr& rp)
-	{
-		if (rp.m_pntr)
-			rp.m_pntr->addReference();
-		m_pntr = rp.m_pntr;
-	}
-	~hkRefPtr()
-	{
-		if (m_pntr)
-			m_pntr->removeReference();
-		m_pntr = 0;
-	}
-	T* m_pntr;
-};
 
 class hkLocalFrame : public hkReferencedObject
 {
@@ -6314,12 +6056,6 @@ hkaSkeleton::hkaSkeleton(const hkaSkeleton& skel) : hkReferencedObject(skel)
 
 // @f4 0x141634ef0
 namespace ns_BSTArray_dtor_SavedIntervalTransitionInfo {
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    const char* data;
-};
 
 struct NamePair {
     BSFixedString first;
@@ -6372,13 +6108,6 @@ struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
     void Deallocate(void* block) const;
 };
 
-// The engine's ref-counted string handle.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // BSFixedString::~BSFixedString  // src: PC_PDB_2019 0x141b41e60
-    ~BSFixedString();
-    void* data;
-};
 
 namespace BShkbUtils {
     // A behavior transition saved while it is active (0x48 bytes).  src: PC_PDB_2019 (class name); layout src: reasoned
@@ -6577,31 +6306,7 @@ public:
 // hkContainerHeapAllocator::s_alloc  // src: reasoned (the allocator ~hkArray frees through)
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-// The allocator Havok containers use.  src: modding community (Buffout 4 PDB)
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
-// Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkArray {
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
-
-    ~hkArray()
-    {
-        m_size = 0;
-        if (m_capacityAndFlags >= 0) {
-            hkContainerHeapAllocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(T)));
-        }
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 // An hkArray whose first block comes from the thread's stack allocator.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -6627,9 +6332,7 @@ hkLocalArray<short>::~hkLocalArray()
 // @f4 0x1416395d0
 namespace ns_hkArray_hkaSkeleton_Partition_hkContainerHeapAllocator_operator_assign {
 struct Allocator;extern Allocator hkContainerHeapAllocator_s_alloc;
-class hkStringPtr{public:const char*data;void hkStringPtr_ctor_2(const hkStringPtr&);void hkStringPtr_dtor();void hkStringPtr_operator_assign(const hkStringPtr&);hkStringPtr(const hkStringPtr&o){hkStringPtr_ctor_2(o);}~hkStringPtr(){hkStringPtr_dtor();}hkStringPtr&operator=(const hkStringPtr&o){hkStringPtr_operator_assign(o);return *this;}};
-class hkaSkeleton{public:struct Partition{hkStringPtr name;unsigned short startBone,numBones;};};struct hkContainerHeapAllocator{};
-template<class T,class Alloc>class hkArray{public:T*data;int count,capacity;hkArray&operator=(const hkArray&);};
+class hkaSkeleton{public:struct Partition{hkStringPtr name;unsigned short startBone,numBones;};};template<class T,class Alloc>class hkArray{public:T*data;int count,capacity;hkArray&operator=(const hkArray&);};
 typedef hkArray<hkaSkeleton::Partition,hkContainerHeapAllocator>PartitionArray;
 void hkArrayUtil_reserve(int*,Allocator*,PartitionArray*,int,int);
 // src: PC_PDB_2019 0x1416395d0
@@ -6646,9 +6349,7 @@ template<>PartitionArray&PartitionArray::operator=(const PartitionArray&other){
 // @f4 0x141639930
 namespace ns_hkArray_hkaBone_hkContainerHeapAllocator_operator_assign {
 struct Allocator;extern Allocator hkContainerHeapAllocator_s_alloc;
-class hkStringPtr{public:const char*data;void hkStringPtr_ctor();hkStringPtr(){hkStringPtr_ctor();}void hkStringPtr_ctor_2(const hkStringPtr&);void hkStringPtr_dtor();void hkStringPtr_operator_assign(const hkStringPtr&);hkStringPtr(const hkStringPtr&o){hkStringPtr_ctor_2(o);}~hkStringPtr(){hkStringPtr_dtor();}hkStringPtr&operator=(const hkStringPtr&o){hkStringPtr_operator_assign(o);return *this;}};
-class hkaBone{public:hkStringPtr name;char lockTranslation;hkaBone(const hkaBone&o){*this=o;}hkaBone&operator=(const hkaBone&o){if(this!=&o){name=o.name;lockTranslation=o.lockTranslation;}return *this;}};struct hkContainerHeapAllocator{};
-template<class T,class Alloc>class hkArray{public:T*data;int count,capacity;hkArray&operator=(const hkArray&);};
+class hkaBone{public:hkStringPtr name;char lockTranslation;hkaBone(const hkaBone&o){*this=o;}hkaBone&operator=(const hkaBone&o){if(this!=&o){name=o.name;lockTranslation=o.lockTranslation;}return *this;}};template<class T,class Alloc>class hkArray{public:T*data;int count,capacity;hkArray&operator=(const hkArray&);};
 typedef hkArray<hkaBone,hkContainerHeapAllocator>BoneArray;
 void hkArrayUtil_reserve(int*,Allocator*,BoneArray*,int,int);
 // src: PC_PDB_2019 0x141639930
@@ -6823,13 +6524,6 @@ struct BSTObjectArenaScrapAlloc {
     void* heap;  // src: reasoned (8 bytes before the arena's fields)
 };
 
-// The engine's ref-counted string handle.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // BSFixedString::~BSFixedString  // src: PC_PDB_2019 0x141b41e60
-    ~BSFixedString();
-    void* data;
-};
 
 namespace BShkbUtils {
     // A behavior transition saved while it is active (0x48 bytes).  src: PC_PDB_2019 (class name); layout src: reasoned
@@ -6932,14 +6626,6 @@ void BSTObjectArena<BShkbUtils::SavedActiveTransitionInfo, BSTObjectArenaScrapAl
 
 // @f4 0x141640140
 namespace ns_BSTScatterTableKernel_ConstructEntry_SavedPoseMatchingGenData {
-// A pooled string.  src: modding community (BSFixedString)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    const char* data;
-};
 
 struct NamedBounds {
     uint32_t values[5];
@@ -7078,18 +6764,7 @@ BSTArray<BShkbAnimationGraph::PushedSpeedContourInfo, BSTSmallArrayHeapAllocator
 
 // @f4 0x141642640
 namespace ns_BSTArray_Insert_BShkbAnimationGraph_PushedSpeedContourInfo {
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
 
-private:
-    const char* entry;
-};
-
-struct SubgraphIdentifier {
-    uint64_t ulIdentifier;
-};
 
 class BShkbAnimationGraph {
 public:
@@ -7153,32 +6828,9 @@ bool BSTArray<BShkbAnimationGraph::PushedSpeedContourInfo, BSTSmallArrayHeapAllo
 
 // @f4 0x1416498b0
 namespace ns_hkArrayBase_hkaSkeleton_Partition_copyFromArray {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int32_t numBytes) = 0;
-    virtual void blockFree(void* p, int32_t numBytes) = 0;
-    virtual void* bufAlloc(int32_t& reqNumBytesInOut) = 0;
-    virtual void bufFree(void* p, int32_t numBytes) = 0;
-};
 
-struct hkResult {
-    int32_t m_enum;
-    hkResult() {}
-};
 
-struct hkArrayUtil {
-    static hkResult __cdecl _reserve(hkMemoryAllocator& a, void* array, int32_t reqElem, int32_t sizeElem);
-};
 
-class hkStringPtr {
-public:
-    const char* m_stringAndFlag;
-    hkStringPtr();
-    hkStringPtr(const hkStringPtr& other);
-    ~hkStringPtr();
-    hkStringPtr& operator=(const hkStringPtr& other);
-};
 
 namespace hkTrait {
 template <bool B>
@@ -7360,32 +7012,9 @@ StringHandleArray& StringHandleArray::hkArrayBase_hkStringPtr_copyFromArray(IMem
 
 // @f4 0x141649bf0
 namespace ns_hkArrayBase_hkaBone_copyFromArray {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int32_t numBytes) = 0;
-    virtual void blockFree(void* p, int32_t numBytes) = 0;
-    virtual void* bufAlloc(int32_t& reqNumBytesInOut) = 0;
-    virtual void bufFree(void* p, int32_t numBytes) = 0;
-};
 
-struct hkResult {
-    int32_t m_enum;
-    hkResult() {}
-};
 
-struct hkArrayUtil {
-    static hkResult __cdecl _reserve(hkMemoryAllocator& a, void* array, int32_t reqElem, int32_t sizeElem);
-};
 
-class hkStringPtr {
-public:
-    const char* m_stringAndFlag;
-    hkStringPtr();
-    hkStringPtr(const hkStringPtr& other);
-    ~hkStringPtr();
-    hkStringPtr& operator=(const hkStringPtr& other);
-};
 
 namespace hkTrait {
 template <bool B>

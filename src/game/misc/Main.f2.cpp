@@ -3,6 +3,8 @@
 #include "NiPoint2.h"
 #include <windows.h>
 #include "BSTArray.h"
+#include "Actor.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140d38b40
 namespace ns_Main_Run_WindowsMessageLoop {
@@ -235,13 +237,10 @@ void Main::OnIdle_UpdateSky() const {
 
 // @f4 0x140d43060
 namespace ns_ArrayPartitionRecursive_BSPointerHandle_Actor {
-class Actor;
 template <unsigned IndexBits, unsigned AgeBits>
 class BSUntypedPointerHandle {
     unsigned handle;
 };
-template <class T, class Handle>
-class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 template <class K, class V>

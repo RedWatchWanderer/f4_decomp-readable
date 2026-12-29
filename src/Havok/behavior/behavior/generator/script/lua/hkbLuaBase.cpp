@@ -9,6 +9,9 @@
 #include <emmintrin.h>
 #include "shared/Vector4.h"
 #include "shared/hkbVariableBounds.h"
+#include "hkbGeneratorOutput.h"
+#include "hkbContext.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
 
 // @f4 0x1419f7c70
 namespace ns_hkbLuaBase_initLua {
@@ -529,18 +532,7 @@ __declspec(align(16)) struct hkVector4f
     hkVector4f& operator=(const hkVector4f& v) { m_quad = v.m_quad; return *this; }
     __m128 m_quad;
 };
-struct hkQuaternionf
-{
-    hkVector4f m_vec;
-};
 
-class hkQsTransformf
-{
-public:
-    hkVector4f m_translation;
-    hkQuaternionf m_rotation;
-    hkVector4f m_scale;
-};
 
 class hkbGeneratorOutput
 {
@@ -638,12 +630,6 @@ namespace hkbInternal
     struct lua_State;
 }
 
-// src: Havok (hkVector4f)
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
 // The zero vector.  src: Havok (hkVector4f::getZero, g_vectorfConstants[HK_QUADREAL_0])
 extern __m128 g_vectorfConstants_2_m128_f32_0;
@@ -737,11 +723,6 @@ int hkbLuaBase_hklua_hkbGetCharacterControllerIsSupported(void* context)
 namespace ns_hkbLuaBase_hklua_hkbGetCharacterControllerSupportingNormal {
 namespace hkbInternal { struct lua_State; }
 
-class hkVector4f
-{
-public:
-    float m_quad[4];
-};
 
 class hkbWorld
 {
@@ -831,7 +812,6 @@ namespace hkbInternal
     void lua_pushstring(lua_State* L, const char* s);
 }
 
-class hkbGeneratorOutput;
 
 // src: Havok (hkStringPtr)
 class hkStringPtr
@@ -1041,14 +1021,6 @@ namespace hkbInternal
 
 class hkaSkeleton;
 
-// src: Havok (hkQsTransformf)
-class hkQsTransformf
-{
-public:
-    float m_translation[4];
-    float m_rotation[4];
-    float m_scale[4];
-};
 
 // The identity transform.  src: Havok (hkQsTransformf::getIdentity)
 extern const hkQsTransformf hkQsTransformf_identityStorage_2;
@@ -1157,31 +1129,8 @@ namespace hkbInternal
 
 class hkaSkeleton;
 
-// src: Havok (hkQsTransformf)
-// src: Havok (hkVector4f)
-class hkVector4f
-{
-public:
-    void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
 
-    __m128 m_quad;
-};
 
-// src: Havok (hkQuaternionf)
-class hkQuaternionf
-{
-public:
-    hkVector4f m_vec;
-};
-
-// src: Havok (hkQsTransformf)
-class hkQsTransformf
-{
-public:
-    hkVector4f m_translation;
-    hkQuaternionf m_rotation;
-    hkVector4f m_scale;
-};
 
 // src: Havok (hkbGeneratorOutput)
 class hkbGeneratorOutput
@@ -1278,13 +1227,7 @@ struct lua_State;
 }
 
 class hkaSkeleton;
-class hkbGeneratorOutput;
 
-class hkQsTransformf
-{
-public:
-    float data[12];
-};
 
 class hkbLuaBase
 {
@@ -1384,14 +1327,6 @@ namespace hkbInternal
 
 class hkaSkeleton;
 
-// src: Havok (hkQsTransformf)
-class hkQsTransformf
-{
-public:
-    float m_translation[4];
-    float m_rotation[4];
-    float m_scale[4];
-};
 
 // The identity transform.  src: Havok (hkQsTransformf::getIdentity)
 extern const hkQsTransformf hkQsTransformf_identityStorage_2;
@@ -1508,14 +1443,6 @@ namespace hkbInternal
 
 class hkaSkeleton;
 
-// src: Havok (hkQsTransformf)
-class hkQsTransformf
-{
-public:
-    float m_translation[4];
-    float m_rotation[4];
-    float m_scale[4];
-};
 
 // The identity transform.  src: Havok (hkQsTransformf::getIdentity)
 extern const hkQsTransformf hkQsTransformf_identityStorage_2;
@@ -1773,18 +1700,7 @@ namespace hkbInternal
     void lua_pushstring(lua_State* L, const char* s);
 }
 
-class hkbContext;
 
-// src: Havok (hkStringPtr)
-class hkStringPtr
-{
-public:
-    enum { OWNED_FLAG = 0x1 };
-
-    const char* cString() const { return (const char*)((size_t)m_stringAndFlag & ~(size_t)OWNED_FLAG); }
-
-    const char* m_stringAndFlag;
-};
 
 // src: Havok (hkbEvent)
 class hkbEvent
@@ -2848,9 +2764,6 @@ struct hkbVariableInfo {
   short role, flags;
   signed char m_type;
 };
-struct hkbVariableBounds {
-  hkbVariableValue m_min, m_max;
-};
 class hkbBehaviorGraphData : public hkReferencedObject {
 public:
   hkArray<float> m_attributeDefaults;
@@ -3250,7 +3163,6 @@ class hkaBone;
 class hkaSkeleton;
 class hkbGeneratorOutput;
 class hkbGeneratorOutputUtils;
-class hkbGeneratorPartitionInfo;
 class hkbLuaBase;
 class hkbLuaBase
 {
@@ -3567,12 +3479,6 @@ namespace hkbInternal { struct lua_State; }
 
 float hkbLuaBase_hkReal_check(hkbInternal::lua_State* L, int narg);  // checked float arg
 
-class hkVector4f
-{
-public:
-	void setAll(float x) { m_quad = _mm_set1_ps(x); }
-	__m128 m_quad;
-};
 
 class hkbLuaBase
 {
@@ -3692,11 +3598,6 @@ namespace hkbInternal
 	struct lua_State;
 }
 
-class hkVector4f
-{
-public:
-	__m128 m_quad;
-};
 
 class hkbLuaBase
 {
@@ -3721,12 +3622,6 @@ int hkbLuaBase::hkVector4_setAdd4(hkbInternal::lua_State* L)
 namespace ns_hkbLuaBase_hkVector4_sub4 {
 namespace hkbInternal { struct lua_State; }
 
-class __declspec(align(16)) hkVector4f
-{
-public:
-    __m128 m_quad;
-    void sub(const hkVector4f& v) { m_quad = _mm_sub_ps(m_quad, v.m_quad); }
-};
 
 class hkbLuaBase
 {
@@ -3752,12 +3647,6 @@ int hkbLuaBase::hkVector4_sub4(hkbInternal::lua_State* L)
 namespace ns_hkbLuaBase_hkVector4_sub3clobberW {
 namespace hkbInternal { struct lua_State; }
 
-class __declspec(align(16)) hkVector4f
-{
-public:
-    __m128 m_quad;
-    void sub(const hkVector4f& v) { m_quad = _mm_sub_ps(m_quad, v.m_quad); }
-};
 
 class hkbLuaBase
 {
@@ -3821,16 +3710,6 @@ namespace hkbInternal
     struct lua_State;
 }
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-
-    void mul(const hkVector4f& b)
-    {
-        m_quad = _mm_mul_ps(b.m_quad, m_quad);
-    }
-};
 
 class hkbLuaBase
 {
@@ -3883,10 +3762,6 @@ namespace hkbInternal {
 struct lua_State;
 }
 
-class hkVector4f {
-public:
-    __m128 m_quad;
-};
 
 class hkbLuaBase {
 private:
@@ -3910,12 +3785,6 @@ int hkbLuaBase::hkVector4_addMul4(hkbInternal::lua_State* L)
 namespace ns_hkbLuaBase_hkVector4_subMul4 {
 namespace hkbInternal { struct lua_State; }
 
-class hkVector4f
-{
-public:
-	void subMul(const hkVector4f& a, const hkVector4f& b) { m_quad = _mm_sub_ps(m_quad, _mm_mul_ps(a.m_quad, b.m_quad)); }
-	__m128 m_quad;
-};
 
 class hkbLuaBase
 {
@@ -4004,15 +3873,6 @@ int hkbLuaBase_hkVector4_setCross(void* context)
 namespace ns_hkbLuaBase_hkVector4_setInterpolate4 {
 namespace hkbInternal { struct lua_State; }
 
-class __declspec(align(16)) hkVector4f
-{
-public:
-    __m128 m_quad;
-    void setInterpolate4(const hkVector4f& a, const hkVector4f& b, float t)
-    {
-        m_quad = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(b.m_quad, a.m_quad), _mm_set1_ps(t)), a.m_quad);
-    }
-};
 
 float hkbLuaBase_hkReal_check(hkbInternal::lua_State* L, int index);
 
@@ -4040,12 +3900,6 @@ struct Quaternion;
 
 extern const char str_hkVector4_equals3[];
 
-struct Vector4 {
-    float x;
-    float y;
-    float z;
-    float w;
-};
 
 void* hkbLuaBase_checkNumArgs(void*, int, const char*);
 float hkbLuaBase_hkReal_check(Quaternion*, int);
@@ -4153,13 +4007,6 @@ int hkbLuaBase_hkVector4_allLessThan4(void* self)
 
 // @f4 0x1419fc940
 namespace ns_hkbLuaBase_hkVector4_setNeg3 {
-struct Vector4
-{
-    float x;
-    float y;
-    float z;
-    float w;
-};
 
 extern char str_hkVector4_setNeg3;
 void* hkbLuaBase_checkNumArgs(void*, int, const char*);
@@ -4403,12 +4250,6 @@ int hkbLuaBase_hkVector4_dot3(void* __restrict L)
 
 // @f4 0x1419fce00
 namespace ns_hkbLuaBase_hkVector4_setDot3 {
-struct Vector4 {
-    float x;
-    float y;
-    float z;
-    float w;
-};
 
 struct Context {
     uint8_t unk00[0x100];
@@ -4492,17 +4333,6 @@ int hkbLuaBase_hkVector4_dot4(void* L)
 namespace ns_hkbLuaBase_hkVector4_setDot4 {
 namespace hkbInternal { struct lua_State; }
 
-class __declspec(align(16)) hkVector4f
-{
-public:
-    __m128 m_quad;
-    void setDot4(const hkVector4f& a, const hkVector4f& b)
-    {
-        __m128 m = _mm_mul_ps(a.m_quad, b.m_quad);
-        __m128 s = _mm_add_ps(_mm_shuffle_ps(m, m, 0x4e), m);
-        m_quad = _mm_add_ps(_mm_shuffle_ps(s, s, 0xb1), s);
-    }
-};
 
 class hkbLuaBase
 {
@@ -4625,9 +4455,6 @@ namespace hkbInternal {
 struct lua_State;
 }
 
-struct hkVector4f {
-    __m128 m_quad;
-};
 
 extern void hkbLuaBase_checkNumArgs(hkbInternal::lua_State* L, int32_t numArgs, const char* funcName);
 extern hkVector4f& hkbLuaBase_hkVector4_check(hkbInternal::lua_State* L, int32_t index);
@@ -4923,25 +4750,6 @@ namespace hkbInternal {
     struct lua_State;
 }
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-
-    __forceinline void fastNormalize3()
-    {
-        __m128 p = _mm_mul_ps(m_quad, m_quad);
-        __m128 y = _mm_shuffle_ps(p, p, 0x55);
-        __m128 x = _mm_shuffle_ps(p, p, 0x00);
-        __m128 z = _mm_shuffle_ps(p, p, 0xaa);
-        __m128 s = _mm_add_ps(_mm_add_ps(y, x), z);
-
-        __m128 mask = _mm_cmple_ps(s, _mm_setzero_ps());
-        __m128& s_ref = s;
-        s_ref = _mm_rsqrt_ps(s_ref);
-        m_quad = _mm_mul_ps(_mm_andnot_ps(mask, s), m_quad);
-    }
-};
 
 class hkbLuaBase
 {
@@ -5023,22 +4831,6 @@ namespace hkbInternal
 	struct lua_State;
 }
 
-// Stand-in for the 16-byte SIMD vector used by hkVector4f.
-class hkVector4f
-{
-public:
-	union
-	{
-		__m128 m_quad;
-		struct
-		{
-			float x;
-			float y;
-			float z;
-			float w;
-		};
-	};
-};
 
 class hkbLuaBase
 {
@@ -5111,15 +4903,6 @@ int hkbLuaBase_hkVector4_setXYZ(void* self)
 namespace ns_hkbLuaBase_hkVector4_setXYZ0 {
 namespace hkbInternal { struct lua_State; }
 
-class __declspec(align(16)) hkVector4f
-{
-public:
-    __m128 m_quad;
-    void setXYZ_0(const hkVector4f& v)
-    {
-        m_quad = _mm_castsi128_ps(_mm_srli_si128(_mm_slli_si128(_mm_castps_si128(v.m_quad), 4), 4));
-    }
-};
 
 class hkbLuaBase
 {
@@ -5218,20 +5001,6 @@ namespace hkbInternal {
     struct lua_State;
 }
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-
-    __forceinline void setSqrtInverse4(const hkVector4f& vec)
-    {
-        const __m128 approx = _mm_rsqrt_ps(vec.m_quad);
-        const __m128 refined = _mm_mul_ps(
-            _mm_sub_ps(hkMath_hkSse_floatThree, _mm_mul_ps(_mm_mul_ps(vec.m_quad, approx), approx)),
-            _mm_mul_ps(hkMath_hkSse_floatHalf, approx));
-        m_quad = refined;
-    }
-};
 
 class hkbLuaBase
 {
@@ -5287,12 +5056,6 @@ int hkbLuaBase_hkVector4_isOk3(void* self)
 namespace ns_hkbLuaBase_hkVector4_isOk4 {
 extern char str_hkVector4_isOk4[];
 
-struct Vector4 {
-    float x;
-    float y;
-    float z;
-    float w;
-};
 
 struct Object;
 
@@ -5378,11 +5141,6 @@ namespace hkbInternal
     struct lua_State;
 }
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
 class hkbLuaBase
 {
@@ -5607,7 +5365,6 @@ uint64_t hkbLuaBase_hkVector4_gc(uint64_t argument1)
 // @f4 0x1419fe0d0
 namespace ns_hkbLuaBase_hkVector4_tostring {
 namespace hkbInternal { struct lua_State; const char* lua_pushfstring(lua_State* L, const char* fmt, ...); }
-class hkVector4f { public: float operator()(int i) const { return m_f[i]; } float m_f[4]; };
 class hkbLuaBase {
     static hkVector4f& hkVector4_check(hkbInternal::lua_State* L, int i);
     static int hkVector4___tostring(hkbInternal::lua_State* L);
@@ -5719,7 +5476,6 @@ uint64_t hkbLuaBase_hkVector4_open(uint64_t argument1)
 namespace ns_hkbLuaBase_hkVector4_unm {
 namespace hkbInternal { struct lua_State; }
 
-struct hkVector4f { __m128 m_quad; };
 
 extern "C" hkVector4f* hkbLuaBase_hkVector4_check(hkbInternal::lua_State* L, int index);
 extern "C" void hkbLuaBase_hkVector4_push(hkbInternal::lua_State* L, const hkVector4f& value);
@@ -5862,19 +5618,7 @@ namespace hkbInternal {
 struct lua_State;
 } // namespace hkbInternal
 
-class hkVector4f {
-public:
-    void set(float x, float y, float z, float w) { m_quad = _mm_setr_ps(x, y, z, w); }
 
-    __m128 m_quad;
-};
-
-class hkQuaternionf {
-public:
-    void set(float x, float y, float z, float w) { m_vec.set(x, y, z, w); }
-
-    hkVector4f m_vec;
-};
 
 // Reads argument idx of the Lua stack as a number.
 float hkbLuaBase_hkReal_check(hkbInternal::lua_State* L, int idx);
@@ -5918,13 +5662,6 @@ int hkbLuaBase_hkQuaternion_setIdentity(void* self)
 namespace ns_hkbLuaBase_hkQuaternion_setInverse {
 struct Quaternion;
 
-struct Vector4
-{
-    float x;
-    float y;
-    float z;
-    float w;
-};
 
 extern char str_hkQuaternion_setInverse;
 void* hkbLuaBase_checkNumArgs(void*, int, const char*);
@@ -6802,12 +6539,6 @@ struct lua_State;
 const char* lua_pushfstring(lua_State* L, const char* fmt, ...);
 }
 
-class hkQuaternionf {
-public:
-    float operator()(int i) const { return m_vec[i]; }
-
-    float m_vec[4];
-};
 
 class hkbLuaBase {
 public:
@@ -7045,24 +6776,8 @@ int hkbLuaBase::hkQuaternion_setShortestRotationDamped(hkbInternal::lua_State* L
 namespace ns_hkbLuaBase_hkQuaternion_decomposeRestAxis {
 namespace hkbInternal { struct lua_State; }
 
-class __declspec(align(16)) hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
-class __declspec(align(16)) hkSimdFloat32
-{
-public:
-    __m128 m_real;
-};
 
-class __declspec(align(16)) hkQuaternionf
-{
-public:
-    void decomposeRestAxis(const hkVector4f& restAxis, hkQuaternionf& restQuat, hkSimdFloat32& angle) const;
-    hkVector4f m_vec;
-};
 
 void hkbLuaBase_hkReal_push(hkbInternal::lua_State* L, float value);     // hkbLuaBase::hkReal_push
 
@@ -7138,24 +6853,6 @@ int hkbLuaBase_hkQsTransform_set(void* apArg1)
 namespace ns_hkbLuaBase_hkQsTransform_setIdentity {
 extern const __m128 g_vectorfConstants_32_m128_f32_0;   // g_vectorfConstants[HK_QUADREAL_0001]
 extern const __m128 g_vectorfConstants_3_m128_f32_0;   // g_vectorfConstants[HK_QUADREAL_1]
-class hkVector4f {
-public:
-    void setZero() { m_quad = _mm_setzero_ps(); }
-    void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
-    __m128 m_quad;
-};
-class hkQuaternionf { public: hkVector4f m_vec; };
-class hkQsTransformf {
-public:
-    void setIdentity() {
-        m_translation.setZero();
-        m_rotation.m_vec = reinterpret_cast<const hkVector4f&>(g_vectorfConstants_32_m128_f32_0);
-        m_scale = reinterpret_cast<const hkVector4f&>(g_vectorfConstants_3_m128_f32_0);
-    }
-    hkVector4f m_translation;
-    hkQuaternionf m_rotation;
-    hkVector4f m_scale;
-};
 namespace hkbInternal { struct lua_State; }
 class hkbLuaBase {
 private:
@@ -7198,15 +6895,7 @@ namespace hkbInternal {
 struct lua_State;
 }
 
-struct hkVector4f
-{
-    __m128 m_quad;
-};
 
-struct hkQsTransformf
-{
-    hkVector4f m_translation;
-};
 
 void* hkbLuaBase_checkNumArgs(hkbInternal::lua_State*, int, const char*);
 hkVector4f* hkbLuaBase_hkVector4_check(hkbInternal::lua_State*, int);
@@ -7733,7 +7422,6 @@ int hkbLuaBase::hkQsTransform_setMulEq(hkbInternal::lua_State* L)
 // @f4 0x141a00670
 namespace ns_hkbLuaBase_hkQsTransform_isOk {
 extern const float real_3a83126f;   // epsilon
-class hkQsTransformf { public: bool isOk(float epsilon) const; };
 namespace hkbInternal { struct lua_State; }
 class hkbLuaBase {
 private:
@@ -7904,23 +7592,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter::s_memoryRouter (TLS index)
 
-// src: Havok SDK (hkMemoryAllocator virtual order)
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-};
 
-class hkMemoryRouter
-{
-public:
-    static hkMemoryRouter& getInstance() { return *(hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-
-    char pad00[0x58];
-    hkMemoryAllocator* m_heap;          // 0x58
-};
 
 namespace hkbInternal
 {
@@ -7930,24 +7602,7 @@ namespace hkbInternal
     int lua_setmetatable(lua_State* L, int objindex);
 }
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
-class hkQsTransformf
-{
-public:
-    void* operator new(size_t nbytes)
-    {
-        return hkMemoryRouter::getInstance().heap().blockAlloc((int)nbytes);
-    }
-
-    hkVector4f m_translation;           // 0x00
-    hkVector4f m_rotation;              // 0x10
-    hkVector4f m_scale;                 // 0x20
-};
 
 class hkbLuaBase
 {
@@ -8022,28 +7677,8 @@ namespace hkbInternal
     const char* lua_pushfstring(lua_State* L, const char* fmt, ...);
 }
 
-// src: Havok SDK (hkVector4f holds one __m128; operator() reads a component)
-class hkVector4f
-{
-public:
-    float operator()(int i) const { return m_quad.m128_f32[i]; }
 
-    __m128 m_quad;
-};
 
-class hkQuaternionf
-{
-public:
-    hkVector4f m_vec;
-};
-
-class hkQsTransformf
-{
-public:
-    hkVector4f m_translation;
-    hkQuaternionf m_rotation;
-    hkVector4f m_scale;
-};
 
 class hkbLuaBase
 {
@@ -8350,17 +7985,7 @@ public:
     virtual int internalIdFromExternalId(int externalId) const;   // 0x28
 };
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
-class hkQuaternionf
-{
-public:
-    hkVector4f m_vec;
-};
 
 struct hkbVariableValueSet
 {
@@ -8755,56 +8380,12 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {
@@ -8837,56 +8418,12 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {
@@ -9006,48 +8543,11 @@ void hkQsTransformf_operator_delete(void* object)
 namespace ns_hkQuaternionf_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(uintptr_t)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    uint32_t m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {
@@ -9073,48 +8573,11 @@ void hkQuaternionf_operator_delete(void* p, uint64_t __formal)
 namespace ns_hkVector4f_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(uintptr_t)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    uint32_t m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {
@@ -9138,48 +8601,6 @@ void hkVector4f_operator_delete(void* p, uint64_t __formal)
 
 // @f4 0x141a022b0
 namespace ns_hkRefPtr_hkbDockingTarget_operator_assign {
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void calcContentStatistics();
-    virtual void getClassType();
-    virtual void deleteObj();
-
-    union {
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        long m_memSizeAndRefCount;
-    };
-
-    void addReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal + 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-        }
-    }
-
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(newVal) == 0) {
-                const_cast<hkReferencedObject*>(this)->deleteObj();
-            }
-        }
-    }
-};
 
 class Obj : public hkReferencedObject {};
 

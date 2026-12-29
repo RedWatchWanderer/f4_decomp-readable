@@ -44,6 +44,19 @@
 #include "shared/ScatterTableEntry.h"
 #include "shared/SubgraphIdentifier.h"
 #include "shared/TableEntry.h"
+#include "shared/FixedString.h"
+#include "shared/StringHandle.h"
+#include "shared/HashEntry.h"
+#include "shared/FixedStr.h"
+#include "BSTEventSource.h"
+#include "AIProcess.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "shared/CFilter.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSTSingletonSDM.h"
+#include "NiPoint4.h"
+#include "NiMatrix3.h"
 
 // @f4 0x14080bea0
 namespace ns_BGSSynchronizedAnimationManager_lambda_3917b636_operator_call {
@@ -87,7 +100,6 @@ bool BGSSynchronizedAnimationManager_lambda_4b841932_operator_call(void* context
 
 // @f4 0x14080dc60
 namespace ns_BGSSynchronizedAnimationInstance_Revert {
-class AIProcess;
 class Actor;
 
 class TESForm {
@@ -144,7 +156,6 @@ template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 template <class Handle> class BSPointerHandleManager {
 public:
   struct Entry {
@@ -152,7 +163,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -347,10 +357,6 @@ class IAnimationGraphManagerHolder {
     bool GetAnimationGraphManager(ManagerPtr &out) const throw() { return GetAnimationGraphManagerImpl(out); }
 };
 class hknpBSWorld;
-class CFilter {
-  public:
-    unsigned uiFilter;
-};
 class bhkNPCollisionObject {
   public:
     struct VTable {
@@ -598,7 +604,6 @@ public:
     bool operator!=(const BSPointerHandle& arOther) const { return this->iBits != arOther.iBits; }
 };
 
-class HandleManager;
 
 // src: PDB 1.10.155 (the interface: GetSmartPointer and its parameters, the handle-reference overload)
 template <class T, class Manager>
@@ -742,11 +747,6 @@ struct CharacterData
     uint8_t unknown146[0xa];
 };
 
-// src: PDB 1.10.155 (base, size 4)
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
-};
 
 class BSTransformDeltaEvent;
 
@@ -1082,19 +1082,11 @@ public:
     unsigned int iHandle;
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -1189,20 +1181,8 @@ public:
 class AnimationDataSetupEvent;
 class AnimationDataCleanupEvent;
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-class BSTSingletonSDMOpStaticBuffer;
 
-template <class T, class SingletonPolicy>
-class BSTSingletonSDM
-{
-    bool initialized;
-};
 
 // src: PC_PDB_2019, manager layout
 class BGSSynchronizedAnimationManager :
@@ -1362,10 +1342,6 @@ bool LinkedIDSource::BGSSynchronizedAnimationManager_AreReferencesInSameScene(co
 
 // @f4 0x140812330
 namespace ns_BGSSynchronizedAnimationManager_Revert {
-struct BSReadWriteLock {
-    uint64_t unk00;
-    uint64_t unk08;
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();
@@ -1435,25 +1411,8 @@ void BGSSynchronizedAnimationManager::Revert()
 namespace ns_BGSSynchronizedAnimationManager_SceneEventData_ctor_NiTransform {
 void BSFixedString_ctor_2(BSFixedString* result, const BSFixedString& source);
 
-class NiPoint4
-{
-public:
-    __m128 m_pt;
-};
 
-class NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3];
-};
 
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
 namespace BGSSynchronizedAnimationManager
 {
@@ -3222,9 +3181,6 @@ template <class Key>
 struct BSTScatterTableDefaultHashPolicy {
 };
 
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry {
-};
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
 struct BSTScatterTableTraits {
@@ -3723,12 +3679,6 @@ bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_SubgraphIdentifier_S
 
 // @f4 0x1408156a0
 namespace ns_BSTScatterTableKernel_GetAt_SubgraphIdentifier_SyncData_NoOpPreviousValueFunctor {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
 
 struct HashTableHeader
 {
@@ -3994,10 +3944,6 @@ void BSTScatterTableBase_KillTable_SubgraphIdentifier_SyncData(PoolOwner* owner,
 
 // @f4 0x140815a80
 namespace ns_BSTScatterTableBase_KillTable_BGSSynchronizedAnimationManager {
-struct FixedString
-{
-    const char* text;
-};
 
 struct HashEntry
 {
@@ -4017,7 +3963,6 @@ struct HashTable
     HashEntry* entries;
 };
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -4311,7 +4256,6 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_SubgraphIdentifier_SyncData_No
 // @f4 0x140815f30
 namespace ns_BSTScatterTableKernel_SetAt_BGSSynchronizedAnimationManager {
 typedef void* PtrT;
-struct FixedStr { const void* pData; };
 extern "C" {
 void BSFixedString_ctor_2(FixedStr* dst, const FixedStr* src);
 void BGSSynchronizedAnimationManager_SceneEventData_operator_assign(void* dst, const void* src);
@@ -4910,10 +4854,6 @@ public:
     };
 };
 
-struct SubgraphIdentifier
-{
-    unsigned __int64 value;
-};
 
 template <class First, class Second>
 struct BSTTuple
@@ -5047,7 +4987,6 @@ public:
 };
 
 class BSTransformDeltaEvent;
-template <class T> class BSTEventSource;
 
 template <class T, class Allocator>
 class BSTArray {
@@ -5160,7 +5099,6 @@ Record* BGSSynchronizedAnimationManager_SceneEventData_ctor(Record* self, const 
 
 // @f4 0x140817100
 namespace ns_SyncData_ctor {
-class BSFixedString;
 
 class BGSSynchronizedAnimationManager
 {
@@ -7048,11 +6986,6 @@ void BSTEventSourceBSTransformDeltaEventPtrArray::Clear(bool freeMemory)
 
 // @f4 0x140819040
 namespace ns_BSTArray_CharacterData_BSTAlignedHeapArrayAllocator_16_Allocator_Clear {
-// An eight-byte interned string: only the text pointer is stored here. // src: PDB 1.10.155
-struct FixedString
-{
-    const char* text;
-};
 
 // One synchronized-animation character record. // src: PDB 1.10.155
 struct CharacterData
@@ -7604,7 +7537,6 @@ void BSTObjectArena_ClearFront_BSTObjectArenaHeapAlignAlloc(NamedEntryStack60* s
 
 // @f4 0x1408197f0
 namespace ns_BSTObjectArena_ClearFront_BGSSynchronizedAnimationManager_SceneEventData {
-struct StringHandle;
 void BSFixedString_dtor(StringHandle** string); // releases a string handle
 
 // One queued entry, 0x60 bytes.
@@ -7962,12 +7894,6 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSSynchronizedAnimationManag
 
 // @f4 0x140819dc0
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_SubgraphIdentifier_SyncData_BGSSynchronizedAnimationManager_2 {
-// One bucket entry of the scatter table: an 8-byte key, its value and the chain link.
-struct ScatterEntry {
-    uint64_t key;
-    void* value;
-    ScatterEntry* next;
-};
 
 // Hash table with chained buckets ending at a sentinel.
 struct ScatterTable {
@@ -8633,12 +8559,6 @@ void BSTHashMapBase_QContainsKey_SyncData(Object* apArg1)
 
 // @f4 0x14081a660
 namespace ns_BSTScatterTableKernel_QContainsKey_SyncData {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
 
 struct HashTableHeader
 {
@@ -9859,12 +9779,6 @@ void BSTArray_SetAllocSize_BGSSynchronizedAnimationInstance(HeapArrayForResize* 
 
 // @f4 0x14081b620
 namespace ns_BSTScatterTableKernel_SetAt_SyncData_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

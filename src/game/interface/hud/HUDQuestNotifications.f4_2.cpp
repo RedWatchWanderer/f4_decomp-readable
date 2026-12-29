@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "shared/BSTValueRequestEvent.h"
+#include "BSTEventSink.h"
 
 // @f4 0x140a85c60
 namespace ns_BSTGlobalEvent_EventSource_BSTValueRequestEvent_ObjectivesInWayOfXP_ctor {
@@ -14,14 +16,7 @@ namespace BSTGlobalEvent {
     template <class T> class EventSource;
 }
 class ObjectivesInWayOfXP;
-template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -92,12 +87,6 @@ namespace BSTGlobalEvent {
 }
 class ObjectivesInWayOfXP;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();

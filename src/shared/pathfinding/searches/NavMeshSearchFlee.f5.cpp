@@ -10,6 +10,8 @@
 #include "NiPoint3.h"
 #include <new>
 #include <float.h>
+#include "shared/BSPathingLockData.h"
+#include "shared/AStarSearchBase.h"
 
 // @f4 0x1407895d0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -185,7 +187,6 @@ class BSPathingAvoidNodeArray {
 public:
   float GetCostForPoint(const NiPoint3 &arPoint) const;
 };
-class BSPathingLockData;
 struct BSPathingRestrictions {
   BSPathingAvoidNodeArray *spAvoidNodeArray;
   char AreaRestrictions[16];
@@ -216,7 +217,6 @@ static inline unsigned __int64 nodeKey(BSNavmesh *mesh,
                                        unsigned short triangle) {
   return (mesh->GetID() << 16) | static_cast<unsigned __int64>(triangle);
 }
-class AStarSearchBase : public BSIntrusiveRefCounted {};
 template <class Data, class Link, int N>
 class AStarSearch : public AStarSearchBase {
 protected:

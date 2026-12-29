@@ -8,6 +8,9 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "shared/BSIntToType.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 inline void ourFree(void* aPtr) {
     MemoryManager::Instance().Deallocate(aPtr, false);
@@ -39,8 +42,6 @@ public:
     volatile long uiRefCount;
 };
 
-template <int N>
-struct BSIntToType {};
 
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -725,7 +726,6 @@ public:
     };
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 template <class K>
 struct BSTScatterTableDefaultHashPolicy {
     static uint32_t Hash(const K& aKey) {
@@ -755,8 +755,6 @@ struct BSTScatterTableEntry : public BSTScatterTableKVStorageImpl<K, V> {
     BSTScatterTableEntry* pNext;
 };
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator {};
 
 template <class K, class V, class Storage, class HashPolicy, class Allocator, uint32_t InitialSize>
 struct BSTScatterTableTraits {};

@@ -6,6 +6,7 @@
 #include "BSTEventSink.h"
 #include "IAnimationGraphManagerHolder.h"
 #include <math.h>
+#include "BSTSingletonSDM.h"
 
 // @f4 0x14127b2b0
 namespace ns_PowerArmorGeometry_UpdateRadsMeter {
@@ -69,10 +70,6 @@ public:
 };
 
 
-// A singleton that lives in a static buffer.  src: PC_PDB_2019 (layout)
-class BSTSingletonSDMOpStaticBuffer {};
-template <class T, class T1>
-class BSTSingletonSDM {};
 
 // The power armor part of the HUD.  src: PC_PDB_2019 (layout, size 0x178)
 class SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder

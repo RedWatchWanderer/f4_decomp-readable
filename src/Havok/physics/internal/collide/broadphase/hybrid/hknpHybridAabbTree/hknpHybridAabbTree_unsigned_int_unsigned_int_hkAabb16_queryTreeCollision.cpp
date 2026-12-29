@@ -4,6 +4,7 @@
 
 #include <new>
 #include <type_traits>
+#include "shared/hknpBodyIdDiscriminant.h"
 
 // src: PC_PDB_2019 for the tree, context and filter names.
 // src: Reasoned block-stream and body layouts from their use in the traversal.
@@ -64,7 +65,6 @@ public:
 
 // A pair of bodies as the broad phase reports it.
 // src: PDB 1.10.155
-struct hknpBodyIdDiscriminant;
 struct hknpBodyId : hkHandle<unsigned int, 0x7fffffff, hknpBodyIdDiscriminant>
 {
 };

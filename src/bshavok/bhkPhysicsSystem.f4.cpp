@@ -14,6 +14,10 @@
 #include "havok_base.h"
 #include <xmmintrin.h>
 #include "shared/hknpConstraintIdDiscriminant.h"
+#include "NiPointer.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hkbEventBase.h"
+#include "shared/hkbEventProperty.h"
 
 // @f4 0x141d83830
 namespace ns_bhkPhysicsSystem_CreateObject {
@@ -219,39 +223,6 @@ public:
     volatile long m_uiRefCount;
 };
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = nullptr) : m_pObject(pObject)
-    {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-    NiPointer& operator=(const NiPointer& kPtr)
-    {
-        if (m_pObject != kPtr.m_pObject) {
-            if (kPtr.m_pObject) {
-                kPtr.m_pObject->IncRefCount();
-            }
-            T* pOld = m_pObject;
-            m_pObject = kPtr.m_pObject;
-            if (pOld) {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 class hknpPhysicsSystemData : public hkReferencedObject {
 };
@@ -337,22 +308,6 @@ public:
   }
 };
 
-struct hknpBodyId : hkHandle<hkUint32, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {
-  hknpBodyId() {}
-  explicit hknpBodyId(int id) : hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant>(id) {}
-};
-struct hknpMotionId : hkHandle<hkUint32, 0x7fffffff, struct hknpMotionIdBaseDiscriminant> {
-  hknpMotionId() {}
-  explicit hknpMotionId(int id)
-      : hkHandle<hkUint32, 0x7fffffff, hknpMotionIdBaseDiscriminant>(id) {}
-};
-struct hknpBodyQualityId : hkHandle<hkUint8, 0xff, struct hknpBodyQualityIdDiscriminant> {
-  hknpBodyQualityId() {}
-};
-struct hknpMaterialId : hkHandle<hkUint16, 0xffff, struct hknpMaterialIdDiscriminant> {
-  hknpMaterialId() {}
-  explicit hknpMaterialId(int id) : hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant>(id) {}
-};
 struct hknpMotionPropertiesId
     : hkHandle<hkUint16, 0xffff, struct hknpMotionPropertiesIdDiscriminant> {
   enum Preset { STATIC, DYNAMIC, KEYFRAMED, FROZEN, DEBRIS };
@@ -413,12 +368,6 @@ public:
   char m_deactivationState[0x40 - 24];
 };
 
-class __declspec(align(16)) hknpMaterial {
-public:
-  hknpMaterial();
-  hknpMaterial &operator=(const hknpMaterial &);
-  char m_materialState[0x50];
-};
 
 class hknpConstraintCinfo {
 public:
@@ -561,15 +510,6 @@ bhkPhysicsSystem::CreateUniqueSystem(const BSScrapArray<unsigned int> &arBodyIdx
 
 // @f4 0x141d84cc0
 namespace ns_bhkPhysicsSystem_RemoveSubSystemFromWorld {
-struct hknpBodyId
-{
-    uint32_t m_serialAndIndex;
-
-    bool operator==(const hknpBodyId& arOther) const
-    {
-        return m_serialAndIndex == arOther.m_serialAndIndex;
-    }
-};
 
 typedef hkHandle<unsigned int, 0x7FFFFFFFu, hknpConstraintIdDiscriminant> hknpConstraintId;
 
@@ -881,39 +821,6 @@ public:
     volatile long m_uiRefCount;
 };
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = nullptr) : m_pObject(pObject)
-    {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-    NiPointer& operator=(const NiPointer& kPtr)
-    {
-        if (m_pObject != kPtr.m_pObject) {
-            if (kPtr.m_pObject) {
-                kPtr.m_pObject->IncRefCount();
-            }
-            T* pOld = m_pObject;
-            m_pObject = kPtr.m_pObject;
-            if (pOld) {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 class hknpPhysicsSystemData : public hkReferencedObject {
 };
@@ -1255,83 +1162,11 @@ namespace ns_hkArrayBase_hknpBodyCinfo_setSize {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual void __first_virtual_table_function__();
-    virtual const void* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
 
-    hkUint16 getMemorySizeAndFlags() const { return static_cast<hkUint16>(m_memSizeAndRefCount >> 16); }
 
-    // The low 16 bits are the reference count; objects without a memory size are not counted.
-    // (Havok declares this HK_FORCE_INLINE.)
-    __forceinline void removeReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            hkUint32 oldValue;
-            hkUint32 newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
-                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
-            if ((newValue & 0xffff) == 0)
-            {
-                deleteThisReferencedObject();
-            }
-        }
-    }
 
-    mutable hkUint32 m_memSizeAndRefCount;
-};
 
-template<typename T>
-class hkRefPtr
-{
-public:
-    __forceinline ~hkRefPtr()
-    {
-        if (m_pntr)
-        {
-            m_pntr->removeReference();
-        }
-        m_pntr = 0;
-    }
-
-    T* m_pntr;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
-
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
-
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 class hkArrayUtil
 {
@@ -1415,70 +1250,23 @@ public:
     int m_capacityAndFlags;
 };
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
-struct hkBool
-{
-    char m_bool;
-};
 
 class hkbEventPayload : public hkReferencedObject
 {
 };
 
-class hkbEventBase
-{
-public:
-    int                       m_id;
-    hkRefPtr<hkbEventPayload> m_payload;
-};
 
-class hkbEventProperty : public hkbEventBase
-{
-};
 
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
 
-    const char* m_stringAndFlag;
-};
 
-class hkQuaternionf
-{
-public:
-    hkVector4f m_vec;
-};
-
-class hknpShape;
 class hkLocalFrame : public hkReferencedObject
 {
 };
 
-struct hknpBodyId
-{
-    unsigned int m_serialAndIndex;
-};
 
-struct hknpMotionId
-{
-    unsigned int m_value;
-};
 
-struct hknpBodyQualityId
-{
-    unsigned char m_value;
-};
 
-struct hknpMaterialId
-{
-    unsigned short m_value;
-};
 
 struct hknpBodyCinfo
 {
@@ -1508,60 +1296,8 @@ namespace ns_hkArray_hknpBodyCinfo_hkContainerHeapAllocator_setSize {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual void __first_virtual_table_function__();
-    virtual const void* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
 
-    hkUint16 getMemorySizeAndFlags() const { return static_cast<hkUint16>(m_memSizeAndRefCount >> 16); }
-
-    // The low 16 bits are the reference count; objects without a memory size are not counted.
-    // (Havok declares this HK_FORCE_INLINE.)
-    __forceinline void removeReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            hkUint32 oldValue;
-            hkUint32 newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
-                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
-            if ((newValue & 0xffff) == 0)
-            {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    mutable hkUint32 m_memSizeAndRefCount;
-};
-
-template<typename T>
-class hkRefPtr
-{
-public:
-    __forceinline ~hkRefPtr()
-    {
-        if (m_pntr)
-        {
-            m_pntr->removeReference();
-        }
-        m_pntr = 0;
-    }
-
-    T* m_pntr;
-};
 
 class hkMemoryAllocator
 {
@@ -1573,18 +1309,7 @@ public:
     virtual void bufFree(void* p, int numBytes);
 };
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 class hkArrayUtil
 {
@@ -1668,70 +1393,23 @@ public:
     int m_capacityAndFlags;
 };
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
-struct hkBool
-{
-    char m_bool;
-};
 
 class hkbEventPayload : public hkReferencedObject
 {
 };
 
-class hkbEventBase
-{
-public:
-    int                       m_id;
-    hkRefPtr<hkbEventPayload> m_payload;
-};
 
-class hkbEventProperty : public hkbEventBase
-{
-};
 
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
 
-    const char* m_stringAndFlag;
-};
 
-class hkQuaternionf
-{
-public:
-    hkVector4f m_vec;
-};
-
-class hknpShape;
 class hkLocalFrame : public hkReferencedObject
 {
 };
 
-struct hknpBodyId
-{
-    unsigned int m_serialAndIndex;
-};
 
-struct hknpMotionId
-{
-    unsigned int m_value;
-};
 
-struct hknpBodyQualityId
-{
-    unsigned char m_value;
-};
 
-struct hknpMaterialId
-{
-    unsigned short m_value;
-};
 
 struct hknpBodyCinfo
 {

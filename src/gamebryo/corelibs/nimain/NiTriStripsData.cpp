@@ -5,20 +5,10 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <new>
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141bd65a0
 namespace ns_NiTriStripsData_LoadBinary {
-class NiBinaryStream {
-public:
-    struct Methods {
-        void* operations[5];
-        size_t (*read)(NiBinaryStream*, void*, size_t);
-    } *methods;
-    size_t absolutePosition;
-    void Read(void* destination, size_t bytes) {
-        absolutePosition += methods->read(this, destination, bytes);
-    }
-};
 class NiStream {
 public:
     char streamState[0x398];
@@ -114,26 +104,6 @@ void NiTriStripsData_RegisterStreamables(void)
 
 // @f4 0x141bd6740
 namespace ns_NiTriStripsData_SaveBinary {
-class NiBinaryStream {
-    size_t absoluteCurrentPos;
-
-public:
-    virtual ~NiBinaryStream();
-    virtual operator bool() const = 0;
-    virtual void Seek(int64_t offset) = 0;
-    virtual uint64_t GetPosition() const;
-    struct BufferInfo;
-    virtual void GetBufferInfo(BufferInfo& info);
-
-    void Write(const void* buffer, size_t size)
-    {
-        absoluteCurrentPos += DoWrite(buffer, size);
-    }
-
-protected:
-    virtual size_t DoRead(void* buffer, size_t size) = 0;
-    virtual size_t DoWrite(const void* buffer, size_t size) = 0;
-};
 
 class NiStream {
     unsigned char objectStreamState[0x398];

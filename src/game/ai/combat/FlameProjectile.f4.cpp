@@ -1,6 +1,11 @@
 // Functions of game/ai/combat/FlameProjectile in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
+#include "NiPointer.h"
+#include "shared/CFilter.h"
+#include "hknpCollisionTypes.h"
+#include "NiPoint3A.h"
 
 // @f4 0x140fb7f30
 namespace ns_FlameProjectile_AddImpact {
@@ -31,24 +36,6 @@ public:
     uint8_t formType;
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    volatile long uiRefCount;
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(&uiRefCount);
-    }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -59,35 +46,6 @@ public:
     }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* pObject)
-    {
-        if (m_pObject != pObject)
-        {
-            if (pObject)
-                pObject->IncRefCount();
-            if (m_pObject)
-                m_pObject->DecRefCount();
-            m_pObject = pObject;
-        }
-        return *this;
-    }
-
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-};
 
 class HandleManager
 {
@@ -170,9 +128,6 @@ public:
     }
 };
 
-class CFilter { public: uint32_t value; };
-struct hknpBodyId { uint32_t value; };
-struct NiPoint3A { float x, y, z, pad; };
 
 class Projectile
 {

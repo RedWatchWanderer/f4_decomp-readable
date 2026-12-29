@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "NiObjectNET.h"
+#include "NiPointer.h"
 
 // @f4 0x141c1dd90
 namespace ns_NiFloatInterpolator_IsEqual {
@@ -79,7 +81,6 @@ bool IsEqual(NiFloatInterpolator* interpolator, NiFloatInterpolator* other)
 namespace ns_NiFloatInterpolator_Update {
 // src: PC_PDB_2019 0x141c1df80 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
-class NiObjectNET;
 
 // src: PDB 1.10.155 (members and the key types with their literal values)
 class NiAnimationKey
@@ -128,17 +129,6 @@ private:
     unsigned char m_ucKeySize;
 };
 
-// src: PDB 1.10.155 (member)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 // NiInterpolator::INVALID_FLOAT (src: PDB 1.10.155), a static member the shared map does not name
 extern const float NiInterpolator_INVALID_FLOAT;

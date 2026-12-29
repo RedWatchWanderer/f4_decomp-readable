@@ -35,6 +35,13 @@
 #include "shared/ReadWriteLock.h"
 #include "shared/RecordTable.h"
 #include "shared/SortedRange.h"
+#include "NiAVObject.h"
+#include "shared/NiRect.h"
+#include "shared/NoOpFunctor.h"
+#include "shared/BGSTypedKeywordValue.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/RefCounted.h"
+#include "shared/Form.h"
 
 // @f4 0x140b17620
 namespace ns_ExamineMenu_lambda_3917b636_operator_call {
@@ -1701,7 +1708,6 @@ bool CookingMenu::ExamineMenu_AddLooseModToModChoiceArray(void* item, bool flag)
 namespace ns_ExamineMenu_GetCurrentSlotKeyword {
 // src: PC_PDB_2019 0x140b20b70
 
-class NiAVObject;
 class BGSKeyword;
 
 // One entry of ExamineMenu::SlotObjects: the object showing the keyword, and the keyword itself.
@@ -1940,15 +1946,6 @@ namespace InterfaceStrings {
     const BSFixedString& QExamineMenu();
 }
 
-// A rectangle.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-template <class T>
-class NiRect {
-public:
-    T left;
-    T right;
-    T top;
-    T bottom;
-};
 
 // The engine's containers.  src: PC_PDB_2019 (namespace name)
 namespace BSContainer {
@@ -2097,7 +2094,6 @@ struct ScrappableItemsHashMap {
     Entry* entries;        // +28
 };
 
-class NiAVObject;
 
 // BSTArrayHeapAllocator::Allocate  // src: PC_PDB_2019 0x141b10ff0 (called by placeholder: BSTArray.h does not
 // declare it)
@@ -2274,9 +2270,6 @@ struct Manager
     ScatterKernel table;    // 0x400
 };
 
-struct NoOpFunctor
-{
-};
 
 struct Capture
 {
@@ -2391,13 +2384,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 (TESForm: the form type at 0x1a)
-class TESForm
-{
-public:
-    char cTESForm[0x1a];
-    unsigned char cFormType;
-};
 
 enum
 {
@@ -2621,16 +2607,6 @@ public:
     uint32_t size;
 };
 
-template <class T>
-class BSTArrayIterator {
-public:
-    BSTArrayIterator(T* apCur) : cur(apCur) {}
-    T& operator*() const { return *cur; }
-    BSTArrayIterator& operator++() { ++cur; return *this; }
-    bool operator!=(const BSTArrayIterator& arRhs) const { return cur != arRhs.cur; }
-
-    T* cur;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -2872,7 +2848,6 @@ public:
 };
 
 class TESBoundObject : public TESForm {};
-class TESObjectREFR : public TESForm {};
 
 class BGSKeyword : public TESForm {
 public:
@@ -2880,10 +2855,6 @@ public:
   static BGSKeyword *GetTypedKeywordByIndex(KeywordType aeType, unsigned short ausIndex);
 };
 
-template <int N> class BGSTypedKeywordValue {
-public:
-  unsigned short usKeywordIndex;
-};
 
 template <int N> class BGSTypedKeywordValueArray {
 public:
@@ -2928,10 +2899,6 @@ public:
   TESForm *GetCreatedItem() const { return pCreatedItem; }
 };
 
-template <class T> class BSTSingletonImplicit {
-public:
-  static T &QInstance();
-};
 
 class BGSDefaultObjectManager : public TESForm, public BSTSingletonImplicit<BGSDefaultObjectManager> {
 public:
@@ -3812,8 +3779,6 @@ protected:
     static void UpdateInitState(char* apBuffer, unsigned int* apFence);
 };
 
-class TESForm;
-class BSExtraData;
 class TESBoundObject;
 class TESObjectMISC;
 class BGSKeyword;
@@ -3851,12 +3816,6 @@ public:
     BGSKeyword* pModNoLooseModKeyword;   // b18 (reasoned name)
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 // src: PC_PDB_2019 (ExtraDataList)
 class ExtraDataList
@@ -4723,11 +4682,6 @@ finish:
 
 // @f4 0x140b272e0
 namespace ns_ExamineMenu_lambda_62d768cb_operator_call {
-template <class T>
-class NiPointer {
-public:
-    T* ptr;
-};
 
 template <class T>
 class BSScrapArray {
@@ -5144,12 +5098,6 @@ namespace ns_ExamineMenu_lambda_72e8bcd3_operator_call {
 // BGSConstructibleObject (pRequiredItemA at +0x50) and TESFullName (GetFullName at +0x20/+0x40 in Mod).
 extern "C" int strcmp(const char* left, const char* right);
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    char pad_0008[0x18];
-};
 
 class TESFullName
 {
@@ -6593,7 +6541,6 @@ int32_t EntryVisitor::ExamineMenu_lambda_2100c132_operator_call(const Entry* ent
 
 // @f4 0x140b29820
 namespace ns_ExamineMenu_lambda_dd739411_operator_call {
-struct Form;
 struct Event;
 
 Form* BGSObjectInstanceExtra_GetModFromID(uint32_t id) throw();
@@ -6908,7 +6855,6 @@ void ArrayQuickSortRecursive_lambda_72e8bcd3(SortedRange* range, void* items, un
 
 // @f4 0x140b29ff0
 namespace ns_BSTArray_ConstructItems_nullptr_t {
-class TESForm;
 class TESBoundObject;
 class BGSPerk;
 class BGSConstructibleObject;
@@ -6955,7 +6901,6 @@ void BSTArray<ModChoice>::ConstructItems<std::nullptr_t, BGSMod::Attachment::Mod
 
 // @f4 0x140b2a090
 namespace ns_BSTArray_ConstructItems_ExamineMenu {
-class DynamicMemoryManagementPol;
 template<class Char, int MaxLength, class Policy> class BSStringT {
     Char* pString;
     unsigned short sLen, sMaxLen;
@@ -6999,7 +6944,6 @@ void BSTArray<Item, BSScrapArrayAllocator>::ConstructItems<const Item&>(
 namespace ns_BSTArray_ConstructItems_WorkbenchMenuBase_ExamineMenu {
 class BGSConstructibleObject;
 class TESBoundObject;
-class TESForm;
 class BGSPerk;
 namespace BGSMod { namespace Attachment { class Mod; } }
 namespace BGSTypedFormValuePair { union SharedVal; }
@@ -7529,7 +7473,6 @@ struct KeywordOrderList
 
 extern KeywordOrderList* ModMenuSlotKeywordList_pForm;
 
-class NiAVObject;
 
 // src: PC_PDB_2019 (BSTTuple)
 template <class T1, class T2>
@@ -8134,13 +8077,6 @@ struct SpareChangeEntry
 
 struct SpareChangeFunctor;
 
-// BSScrapArrayAllocator.  src: PDB 1.10.155
-struct BSScrapArrayAllocator
-{
-    void* scrapHeap;      // +0x00
-    void* data;           // +0x08
-    uint32_t allocSize;   // +0x10
-};
 
 // BSTArray<T, Allocator>: allocator first, then BSTArrayBase.  src: PDB 1.10.155
 template <class T, class Allocator>
@@ -9751,19 +9687,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A hash table: ids to ids.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
 // entries at +0x20; an empty entry has no next)
@@ -14003,11 +13926,6 @@ uint32_t BSTTupleTESFormUintArray::Add(BSTTupleTESFormUint&& item)
 
 // @f4 0x140b30580
 namespace ns_VatsEffectControl_AddEffectOccluder {
-struct RefCounted
-{
-    uint64_t pad;
-    volatile long refCount;         // 0x08
-};
 
 struct SmartPointer
 {
@@ -14254,7 +14172,6 @@ void WorkbenchMenuBase_HandleEvent_ThumbstickEvent(Obj* self) { self->m_base.tar
 
 // @f4 0x140b30ae0
 namespace ns_BSTArray_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator_Insert {
-class NiAVObject;
 class BGSKeyword;
 
 template <class T1, class T2>
@@ -14773,14 +14690,6 @@ void ExamineMenu_ComponentBuilderFunctor_ResetItems(Self* self, void* a2)
 
 // @f4 0x140b314c0
 namespace ns_BSTArray_SetAllocSize_BSTTuple_TESBoundObject_BSScrapArrayAllocator {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -14842,13 +14751,6 @@ namespace ns_BSTArray_SetSize_TESBoundObject_BSScrapArrayAllocator {
 struct BSTTupleTESBoundObjectUint;  // BSTTuple<TESBoundObject*,uint>
 class ScrapHeap;
 
-// BSScrapArrayAllocator: a BSTArray block taken from a scrap heap.
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* heap;
-    void* data;
-    uint32_t capacity;
-};
 // BSScrapArrayAllocator::Allocate  // src: modding community (Buffout 4 PDB)
 bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* allocator, uint32_t count, uint32_t itemSize);
 // BSScrapArrayAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
@@ -15220,12 +15122,6 @@ struct Scaleform_GFx_Value_ObjectInterface
     void* movieRoot; // 08
 };
 
-// TESForm (minimal, for iFormID at offset 0x14) // src: PDB 1.10.155
-struct TESForm
-{
-    char        _pad[0x14];   // 00
-    int32_t     iFormID;      // 14
-};
 
 // FindFormFunc functor // src: PDB 1.10.155
 struct FindFormFunc

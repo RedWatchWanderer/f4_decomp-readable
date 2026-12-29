@@ -8,6 +8,8 @@
 #include "BSPathingLocation.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "shared/BSPathingSolution.h"
+#include "shared/IPathBuilder.h"
 
 // @f4 0x1411e6530
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -52,7 +54,6 @@ public:
 
 class CombatNavmeshSearch;
 class CombatPathingRequest;
-class BSPathingSolution;
 struct BSFastNavmeshEdgeHandle;
 
 template <class T, class Allocator>
@@ -115,13 +116,6 @@ struct ExpiredNavmeshesReadLock
     void Unlock();
 };
 
-class IPathBuilder
-{
-public:
-    virtual ~IPathBuilder();
-    virtual bool BuildPath() = 0;
-    virtual bool CheckSearchFinished() const = 0;
-};
 
 class CombatPathBuilder : public IPathBuilder
 {

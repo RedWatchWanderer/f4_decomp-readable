@@ -27,6 +27,12 @@
 #include "shared/StreamRequestKey.h"
 #include "shared/TreeNode.h"
 #include "BSFixedString.h"
+#include "TESObjectREFR.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/RefPtr.h"
+#include "MemoryManager.h"
+#include "shared/HashEntry.h"
+#include "shared/IAIWorldLocation.h"
 
 // @f4 0x140001060
 namespace ns_BGSAIWorldLocation_dtor {
@@ -387,7 +393,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer
 };
 
 class BGSSaveFormBuffer;
-class TESObjectREFR;
 class TESWorldSpace;
 class BGSWorldLocation;
 
@@ -432,12 +437,6 @@ struct CreatorMapEntry
     CreatorMapEntry* next;              // 10
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 // src: PC_PDB_2019 (BSTFactoryManager: a BSTStaticHashMap<BSFixedString, const IBSTCreator<T>*, N>, reduced)
 template <class Key, class Creator, int N, template <class> class Singleton>
@@ -1449,13 +1448,6 @@ void RotateTaggedTreeLeft(TaggedTreeNode*& root, TaggedTreeNode* node)
 
 // @f4 0x140002330
 namespace ns_BSTIntrusiveRBTree_Rotate_BSStaticTriShapeDB_CpuBuffer_16384_RightLeft {
-struct TreeNode {
-    uint64_t unknown00[2];
-    TreeNode* left;
-    TreeNode* right;
-    uint64_t unknown20;
-    uintptr_t parentAndColor;
-};
 
 void RotateRight(TreeNode** root, TreeNode* node) // src: right rotation with a tagged parent pointer
 {
@@ -1492,13 +1484,6 @@ void RotateRight(TreeNode** root, TreeNode* node) // src: right rotation with a 
 
 // @f4 0x1400023a0
 namespace ns_BSTIntrusiveRBTree_Rotate_BSAnimationDBData_BShkbHkxDB_1024_RightLeft {
-struct TreeNode {
-    uint64_t payload[2];
-    TreeNode* left;
-    TreeNode* right;
-    uint64_t reserved;
-    uintptr_t parentAndColor;
-};
 
 // src: supplied Fallout 4 1.10.163 executable disassembly
 void BSTIntrusiveRBTree_Rotate_BSAnimationDBData_BShkbHkxDB_1024_RightLeft(TreeNode** root, TreeNode* node)
@@ -2041,11 +2026,6 @@ void FreeDefaultAlignedAllocation(void* allocation)
 
 // @f4 0x140003180
 namespace ns_BShkbHkxDB_DBTraits_ArgsType_operator_assign {
-// Reference-counted pointer member: its assignment operator keeps the count in
-// the header ahead of the pointee.
-struct RefPtr {
-    void* pointee;
-};
 
 // Assigns the reference-counted pointer member at offset 8 from another object.
 void BSFixedString_operator_assign(RefPtr* self, const RefPtr* rhs);
@@ -2450,7 +2430,6 @@ public:
     IAIWorldLocation* IAIWorldLocation_scalar_deleting_dtor(uint32_t deleteFlags);
 };
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -2948,11 +2927,6 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* self, const void* ke
 
 // @f4 0x140004270
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSAIWorldLocation_2 {
-struct HashEntry {
-    uint64_t key;
-    void* value;
-    HashEntry* next;
-};
 
 struct HashTable {
     uint32_t field_0;
@@ -3903,8 +3877,6 @@ namespace ns_BSTSingletonImplicit_QInstance_IAIWorldLocation {
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-class IAIWorldLocation;
-class BSFixedString { const char* m_data; };
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_IAIWorldLocation;

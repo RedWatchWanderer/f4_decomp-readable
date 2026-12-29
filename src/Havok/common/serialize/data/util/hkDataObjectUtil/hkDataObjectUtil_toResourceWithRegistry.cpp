@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkDataObject_Handle.h"
 
 // src: PC_PDB_2019 0x1414ff3b0
 class hkClass
@@ -44,12 +45,6 @@ private:
     hkDataObjectImpl* m_impl;
 };
 
-// src: PC_PDB_2019 0x1417dc270
-struct hkDataObject_Handle
-{
-    const void* p0;
-    const void* p1;
-};
 
 template <>
 struct hkMapOperations<hkDataObject_Handle>

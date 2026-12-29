@@ -2,12 +2,12 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <DirectXMath.h>
+#include "NiPoint3A.h"
 
 // @f4 0x1428a09f0
 namespace ns_GenerateProjectionMatrix {
 using namespace DirectX;
 
-struct __declspec(align(16)) NiPoint3A : NiPoint3 {};
 
 class NiMatrix3
 {

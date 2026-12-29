@@ -11,6 +11,7 @@
 #include "BSTArray_inst.h"
 #include "BSReadWriteLock.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x141ce7a00
 namespace ns_BSTArray_ctor_VirtualToPhysicalEntry {
@@ -405,15 +406,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base);                 // BSTArrayBase::~BS
 // The thread scrap-heap allocator. Its constructor is inline in the game (three zero stores); Deallocate is out of
 // line (0x141b114b0, bound by name). No destructor runs for it.  src: RTTI (class key), PC_PDB_2019 (Deallocate)
 class ScrapHeap;
-class BSScrapArrayAllocator {
-public:
-    BSScrapArrayAllocator() : heap(0), data(0), capacity(0) {}
-    void Deallocate();
-
-    ScrapHeap* heap;
-    void* data;
-    uint32_t capacity;
-};
 
 // Allocator-specific halves of the BSTArray constructor and destructor (overloads, so no traits types are needed).
 inline void BSTArrayConstructAllocator(BSTArrayHeapAllocator* allocator) { BSTArrayHeapAllocator_ctor(allocator); }
@@ -523,28 +515,6 @@ private:
 
 
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : object(0) {}
-    // Copy, then re-read the source (it may alias), count, and store again: the game's code (0x141da2df0).
-    NiPointer(const NiPointer& aRhs) : object(aRhs.object)
-    {
-        T* p = aRhs.object;
-        if (p) {
-            p->IncRefCount();
-        }
-        object = p;
-    }
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 class BSTextureArray {
 public:

@@ -1,7 +1,7 @@
 #include "f4_common.h"
+#include "Actor.h"
 typedef uint64_t vfunc_t(...);
 
-class Actor;
 class AnimationFileManagerSingleton;
 class BGSFootIkRaycastInterfaceDB;
 class BGSRangeFormationsSingleton;

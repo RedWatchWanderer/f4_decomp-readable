@@ -30,6 +30,10 @@
 #include "shared/RegisteredObject.h"
 #include "shared/SearchValue.h"
 #include "shared/ShowingExperienceEvent.h"
+#include "shared/BSTOptional.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
+#include "shared/XPChangeData.h"
 
 // @f4 0x140a64d70
 namespace ns_HUDNotificationsModel_ctor {
@@ -43,13 +47,6 @@ enum BSEventNotifyControl { kContinue, kStop };
 template <class Event>
 class BSTEventSource;
 
-template <class Event>
-class __declspec(novtable) BSTEventSink
-{
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 extern "C" void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator) throw();
 extern "C" void BSTArrayBase_ctor(BSTArrayBase* array) throw();
@@ -255,7 +252,6 @@ struct CountdownTimer
 };
 
 struct ExperienceModelData;
-class BSTObjectArenaHeapAlloc;
 
 template <class T, class Allocator, unsigned int BlockSize>
 class BSTObjectArena
@@ -1088,10 +1084,6 @@ bool HUDNotificationsModel_lambda_f313a7d9_operator_call(LockedFlagReader_118_11
 
 // @f4 0x140a671b0
 namespace ns_HUDNotificationsModel_lambda_0cb0d514_operator_call {
-// The engine's string handle, as stored in a queued notification.  src: PDB 1.10.155
-struct BSFixedString {
-    const char* data;
-};
 
 // Tests whether one HUD notification is a quest notification.  src: PDB 1.10.155
 bool nsHUDNotifications_IsQuestNotification(const BSFixedString* text);
@@ -2352,20 +2344,7 @@ public:
     ~BSFixedStringCS() { BSFixedStringCS_dtor(this); }
 };
 
-struct XPChangeData {
-    unsigned changeData[4];
-};
 
-template<class T> struct BSTOptional {
-    T value;
-    bool engaged;
-    ~BSTOptional() {
-        if (engaged) {
-            value.~T();
-            engaged = false;
-        }
-    }
-};
 
 class TESQuest;
 class BGSQuestObjective;
@@ -7136,7 +7115,6 @@ public:
     BSSpinLock* lock;
 };
 
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
@@ -7265,11 +7243,6 @@ public:
     BSFixedString text;   // 00
 };
 
-// src: RTTI (BSTValueRequestEvent<T>)
-template <class T>
-class BSTValueRequestEvent
-{
-};
 
 struct RequestSource
 {
@@ -7289,25 +7262,6 @@ public:
     virtual int ProcessEvent(const T& event, void* source) = 0;
 };
 
-// src: modding community (BSTOptional<T>)
-template <class T>
-struct BSTOptional
-{
-    ~BSTOptional()
-    {
-        if (hasValue) {
-            ((T*)storage)->~T();
-            hasValue = false;
-        }
-    }
-
-    union
-    {
-        char storage[sizeof(T)];
-        void* alignment;
-    };
-    bool hasValue;
-};
 
 // src: RTTI (BSTValueEventSource<T>)
 template <class T>
@@ -7357,7 +7311,6 @@ public:
     BSSpinLock* lock;
 };
 
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
@@ -8128,7 +8081,6 @@ bool& CachedCalculationf9bdea5afe0439879a1da2862c6abb1f::BSTCachedCalculation_la
 // @f4 0x140a6e280
 namespace ns_BSTEventSink_HUDNotificationEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -8328,13 +8280,11 @@ void* BSTEventSink_scalar_deleting_dtor_ShowingExperienceEvent(void** self, uint
 // @f4 0x140a6e4b0
 namespace ns_BSTEventSink_CanDisplayNextHUDObjective_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CanDisplayNextHUDObjective;
 
 // src: RTTI (BSTEventSink<CanDisplayNextHUDObjective>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -8362,7 +8312,6 @@ void* BSTEventSink<CanDisplayNextHUDObjective>::BSTEventSink_CanDisplayNextHUDOb
 // @f4 0x140a6e500
 namespace ns_BSTEventSink_HUDExperienceUpdateEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -8400,7 +8349,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>

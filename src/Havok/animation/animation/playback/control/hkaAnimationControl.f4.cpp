@@ -1,6 +1,7 @@
 // Functions of Havok/animation/animation/playback/control/hkaAnimationControl in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x1419ab750
 namespace ns_hkaAnimationControl_ctor {
@@ -55,15 +56,6 @@ public:
     T* pntr;
 };
 
-template <class T>
-struct hkArray
-{
-    hkArray() : data(0), size(0), capacityAndFlags(0x80000000) {}
-
-    T* data;
-    int32_t size;
-    int32_t capacityAndFlags;
-};
 
 class hkaAnimationBinding : public hkReferencedObject
 {
@@ -171,16 +163,6 @@ public:
 
 class hkaAnimationBinding : public hkReferencedObject {};
 
-template <class T>
-struct hkRefPtr {
-    T* m_pntr;
-    ~hkRefPtr() {
-        if (m_pntr) {
-            m_pntr->removeReference();
-        }
-        m_pntr = 0;
-    }
-};
 
 class hkaAnimationControl : public hkBaseObject {
 public:

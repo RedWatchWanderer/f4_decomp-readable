@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <malloc.h>
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141894570
 namespace ns_hknpContactJacobianUtil_getBodyIdA {
@@ -397,10 +398,6 @@ void hknpContactJacobianUtil_scalePenetrations(int32_t mode, void* object, float
 
 // @f4 0x141894810
 namespace ns_hknpContactJacobianUtil_scaleAngularPart {
-struct hknpBodyId
-{
-    unsigned int value;
-};
 
 struct hknpContactJacobian;
 struct hknpMxContactJacobianBase;
@@ -579,15 +576,6 @@ namespace ns_hknpContactJacobianUtil_getProjVelDiff {
 // src: PC_PDB_2019 0x1418949b0 (function and parameter names, local names)
 namespace hknpContactSolverType { enum Enum { STREAM = 0, NORMAL = 1 }; }
 
-// src: PDB 1.10.155 (class hknpMotion: m_linearVelocity at 0x40 and m_angularVelocity at 0x50; the size 0x80, the gaps named by their offset)
-class hknpMotion
-{
-public:
-    uint8_t unknown000[0x40];
-    hkVector4f m_linearVelocity;
-    hkVector4f m_angularVelocity;
-    uint8_t unknown060[0x20];
-};
 
 namespace hknpContactJacobianTypes
 {

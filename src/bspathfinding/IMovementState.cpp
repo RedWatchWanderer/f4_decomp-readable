@@ -6,6 +6,8 @@
 #include <string.h>
 #include <stdint.h>
 #include "shared/Color.h"
+#include "BSPathingLocation.h"
+#include "IMovementInterface.h"
 
 // @f4 0x1424cb200
 namespace ns_IMovementState_GetDirectionVector {
@@ -125,7 +127,6 @@ struct NiPoint3 {
   }
 };
 extern const NiPoint3 NiPoint3_ZERO;
-struct BSPathingLocation;
 struct IMovementState {
   virtual ~IMovementState();
   virtual unsigned DoGetNumericID() const = 0;
@@ -564,12 +565,7 @@ namespace Movement {
     };
 }
 
-class NiPoint3;
-class BSPathingLocation;
 
-struct IMovementInterface {
-    virtual ~IMovementInterface();
-};
 
 // The Actor and MovementStateTweener interface tables establish the order.
 // The two scalar query names below give their slot rather than guessing units.

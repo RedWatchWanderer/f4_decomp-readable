@@ -4,6 +4,10 @@
 #include "TESFileContainer.h"
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
+#include "TESForm.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTSetKeyValuePolicy.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x1402daeb0
 namespace ns_BGSSoundKeywordMapping_GetSortedKeywordArray {
@@ -155,19 +159,6 @@ public:
     Unknown_ScatterTable kTable;
 };
 
-// src: PC_PDB_2019 (TESForm layout)
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    void* pSourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-    uint8_t ucPad1B;
-    uint32_t uiPad1C;
-};
 
 // src: PC_PDB_2019 BGSSoundKeywordMapping (KeywordSet at 0x20)
 class BGSSoundKeywordMapping : public TESForm {
@@ -275,10 +266,6 @@ public:
     unsigned char unused001B[0x5];
 };
 
-// The engine's hash table (BSTScatterTable). The shared headers do not carry it yet, so this is the part
-// InitItemImpl uses; the constructors, the destructor, Kernel::SetAt and Rehash are the game's own functions.
-struct BSTScatterTableDefaultKVStorage {};
-struct BSTSetKeyValuePolicy {};
 
 template <class K, class V, class S> struct BSTScatterTableEntry;
 
@@ -301,7 +288,6 @@ template <class K, class V, class S> struct BSTScatterTableEntry
 // The table's hash policy: a CRC of the key (InitItemImpl makes that call itself)
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
 
-template <class E> struct BSTScatterTableHeapAllocator {};
 
 template <class K, class V, class S, class H, class A, unsigned int GROW = 8>
 struct BSTScatterTableTraits

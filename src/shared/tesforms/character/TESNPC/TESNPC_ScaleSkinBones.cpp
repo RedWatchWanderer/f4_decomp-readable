@@ -7,6 +7,8 @@
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
 #include "BSReadWriteLock.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "SEX.h"
 
 class BipedAnim;
 struct BipedPtr {
@@ -135,11 +137,6 @@ public:
   template <class F> void ForEach(const F &collect) const;
 };
 
-class BSTObjectArenaScrapAllocBase {
-public:
-  BSTObjectArenaScrapAllocBase();
-  class ScrapHeap *pScrapHeap;
-};
 
 class ArmorQueue : public BSTObjectArenaScrapAllocBase {
 public:
@@ -165,7 +162,6 @@ struct FacialBoneRegion {
 };
 } // namespace BGSCharacterMorph
 extern const NiPoint3 NiPoint3_ZERO;
-enum SEX { Male, Female };
 
 class TESRace {
 public:

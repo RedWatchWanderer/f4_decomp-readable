@@ -11,6 +11,9 @@
 #include "MagicTarget.h"
 #include "IMovementState.h"
 #include "WEAPON_STATE.h"
+#include "BSFixedString.h"
+#include "shared/BGSEquipIndex.h"
+#include "BSTSingletonImplicit.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
@@ -24,24 +27,11 @@ class TESObjectCELL;
 namespace BGSInventoryListEvent {
     struct Event;
 }
-class BSFixedString;
 class BGSAction;
 
 enum GUN_STATE { };   // enumerator names are not in the PDB facts: values below are the game's numbers
 
-// src: PC_PDB_2019 BGSEquipIndex (shared/tesforms/character/bgsequipindex.h:22)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
-// src: PC_PDB_2019 BSTSingletonImplicit<BGSDefaultObjectManager> (bscore/bstsingleton.h:390)
-template<class T> class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 // src: PC_PDB_2019 BGSDefaultObjectManager (shared/tesforms/gameplay/bgsdefaultobjectmanager.h:529), size 0xe00
 class BGSDefaultObjectManager : public TESForm, public BSTSingletonImplicit<BGSDefaultObjectManager>
 {
@@ -53,7 +43,6 @@ public:
 // IAnimationGraphManagerHolder.h copy (shared header text), slot 18 corrected
 class BSAnimationGraphChannel;
 class BSAnimationGraphManager;
-class BSFixedString;
 class BShkbAnimationGraph;
 template<class T0> class BSScrapArray;
 template<class T0, template<class> class T1> class BSTSmartPointer;

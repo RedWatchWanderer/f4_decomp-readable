@@ -11,6 +11,9 @@
 #include "shared/SourceStruct.h"
 #include "shared/TraversalChildren.h"
 #include "shared/TraversalNode.h"
+#include "NiObject.h"
+#include "NiPointer.h"
+#include "Setting.h"
 
 // @f4 0x1427d3cc0
 namespace ns_BSTreeNode_CreateClone {
@@ -598,7 +601,6 @@ void* BSTreeNode_GetMultiBoundNode_Owner::BSTreeNode_GetMultiBoundNode()
 
 // @f4 0x1427d4510
 namespace ns_BSTreeNode_ProcessClone {
-class NiObject;
 class NiCloningProcess;
 class NiNode;
 class BSGeometry;
@@ -660,97 +662,7 @@ public:
     BSTHashMap<NiObject*, NiObject*> m_kCloneMap;
 };
 
-// src: PC_PDB_2019 (class name).  Only the slots this function calls are named (RTTI casts).
-class NiObject {
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    virtual void VirtualFunction02();
-    virtual void VirtualFunction03();
-    virtual NiNode* IsNode();               // slot 4
-    virtual void VirtualFunction05();
-    virtual void VirtualFunction06();
-    virtual void VirtualFunction07();
-    virtual BSGeometry* IsGeometry();       // slot 8
-    virtual void VirtualFunction09();
-    virtual void VirtualFunction10();
-    virtual void VirtualFunction11();
-    virtual void VirtualFunction12();
-    virtual void VirtualFunction13();
-    virtual void VirtualFunction14();
-    virtual void VirtualFunction15();
-    virtual void VirtualFunction16();
-    virtual void VirtualFunction17();
-    virtual void VirtualFunction18();
-    virtual void VirtualFunction19();
-    virtual void VirtualFunction20();
-    virtual void VirtualFunction21();
-    virtual void VirtualFunction22();
-    virtual void VirtualFunction23();
-    virtual void VirtualFunction24();
-    virtual void VirtualFunction25();
-    virtual NiObject* CreateClone(NiCloningProcess& kCloning);   // slot 26
-    virtual void VirtualFunction27();
-    virtual void VirtualFunction28();
-    virtual void VirtualFunction29();
-    virtual void VirtualFunction30();
-    virtual void VirtualFunction31();
-    virtual void ProcessClone(NiCloningProcess& kCloning);   // slot 32
-    virtual void VirtualFunction33();
-    virtual void VirtualFunction34();
-    virtual void VirtualFunction35();
-    virtual void VirtualFunction36();
-    virtual void VirtualFunction37();
-    virtual void VirtualFunction38();
-    virtual void VirtualFunction39();
-    virtual void VirtualFunction40();
-    virtual void VirtualFunction41();
-    virtual void PostLinkObject(NiObject* apObject);   // slot 42 (reasoned name)
 
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long m_uiRefCount;
-};
-
-// src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = nullptr) : m_pObject(pObject)
-    {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-    NiPointer& operator=(const NiPointer& kPtr)
-    {
-        if (m_pObject != kPtr.m_pObject) {
-            if (kPtr.m_pObject) {
-                kPtr.m_pObject->IncRefCount();
-            }
-            T* pOld = m_pObject;
-            m_pObject = kPtr.m_pObject;
-            if (pOld) {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 class NiAVObject : public NiObject {
 };
@@ -1305,16 +1217,7 @@ void init_BSTreeNode_ms_RTTI()
 
 // @f4 0x142c08990
 namespace ns_atexit_BSTreeNode_fLeafAnimDampenDistEnd {
-class Setting;
 
-// src: RTTI (INIPrefSettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INIPrefSettingCollection
-{
-public:
-	virtual ~INIPrefSettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;
 extern void* BSTreeNode_fLeafAnimDampenDistEnd;
@@ -1334,16 +1237,7 @@ void DestroyINIPrefSetting_fLeafAnimDampenDistEnd_Display()
 
 // @f4 0x142c089d0
 namespace ns_atexit_BSTreeNode_fLeafAnimDampenDistStart {
-class Setting;
 
-// src: RTTI (INIPrefSettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INIPrefSettingCollection
-{
-public:
-	virtual ~INIPrefSettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;
 extern void* BSTreeNode_fLeafAnimDampenDistStart;

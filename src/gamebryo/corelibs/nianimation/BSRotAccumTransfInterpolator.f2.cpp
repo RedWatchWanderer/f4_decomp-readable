@@ -9,6 +9,9 @@
 #include <math.h>
 #include <string.h>
 #include <cmath>
+#include "NiTransform.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // @f4 0x141c49640
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -25,13 +28,6 @@ public:
 };
 
 
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
 class NiQuaternion
 {
@@ -137,20 +133,7 @@ class NiTimeController;
 class NiExtraDataContainer;
 class NiNode;
 
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
 
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-};
 
 class NiTransformData : public NiObject
 {

@@ -3,6 +3,8 @@
 #include <windows.h>
 #include "hkPlanarPrelude.h"
 #include "shared/hkStringMapOperations.h"
+#include "havok_base.h"
+#include "shared/hkCachedHashMap.h"
 
 // @f4 0x14175b7b0
 namespace ns_hkSingletonInitNode_findByName {
@@ -42,19 +44,8 @@ namespace ns_hkStringMap_hkSingletonInitNode_hkContainerHeapAllocator_ctor {
 // hkStringMap<hkSingletonInitNode const*, hkContainerHeapAllocator>::hkStringMap
 // Starts the map empty.
 
-struct hkSingletonInitNode;
 
-struct hkContainerHeapAllocator
-{
-};
 
-// The hash table a string map is built on.
-template <typename OPS, typename ALLOC>
-struct hkCachedHashMap
-{
-public:
-	hkCachedHashMap(OPS a_ops);
-};
 
 template <typename KEY, typename ALLOC>
 class hkStringMap : public hkCachedHashMap<hkStringMapOperations, ALLOC>

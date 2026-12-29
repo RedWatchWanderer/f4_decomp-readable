@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "shared/ManagedObject.h"
+#include "shared/TESObjectWEAP.h"
 
 // @f4 0x1401e2830
 namespace ns_PowerArmor_Shared_lambda_3917b636_operator_call {
@@ -637,7 +638,6 @@ public:
 };
 
 // src: RTTI (class key) (form type 43)
-class TESObjectWEAP;
 
 // The default object's form.  src: reasoned (a default object's form pointer)
 extern TESForm* PowerArmor_FusionCoreLaunchWeaponDO_SC_pForm;

@@ -1,6 +1,7 @@
 // src: Havok 2013.2.0 SDK, Common/Serialize/Data/Dict/hkDataObjectDict.cpp
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkStringMapOperations.h"
 
 class hkDataObjectDict;
 class hkDataObjectImpl;
@@ -35,9 +36,6 @@ protected:
     MapOps m_ops;
 };
 
-struct hkStringMapOperations
-{
-};
 
 template <typename StoredData, typename MapAlloc = hkContainerHeapAllocator>
 class hkStringMap

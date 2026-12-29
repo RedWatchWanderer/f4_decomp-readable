@@ -2,6 +2,7 @@
 #include "Actor.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "shared/HandleManager.h"
 
 class BSInputEventReceiver {
 public:
@@ -148,7 +149,6 @@ public:
         InterpolationType eInterp);
 };
 
-class HandleManager;
 
 template <class T, class HM>
 class BSPointerHandleManagerInterface {

@@ -5,25 +5,12 @@
 #include "hkPlanarPrelude.h"
 #include <new>
 #include <stdint.h>
+#include "havok_base.h"
 
 // @f4 0x1414d7140
 namespace ns_hkArrayUtil_reserve {
-enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
 
-struct hkResult {
-    hkResult(hkResultEnum e) : m_enum(e) {}
-    hkResultEnum m_enum;
-};
 
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytes);
-    virtual void bufFree(void* p, int numBytes);
-    virtual void* bufRealloc(void* pold, int oldNumBytes, int& reqNumBytesInOut);
-};
 
 template <typename T>
 class hkArray {
@@ -59,16 +46,6 @@ hkResult hkArrayUtil::_reserve(hkMemoryAllocator& mem, void* array, int numElem,
 
 // @f4 0x1414d7200
 namespace ns_hkArrayUtil_reserveMore {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-    virtual void* bufRealloc(void* pOld, int oldNumBytes, int& reqNumBytesInOut);
-};
 
 template <typename T>
 class hkArray

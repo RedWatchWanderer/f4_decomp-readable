@@ -18,6 +18,7 @@
 #include "shared/ListNode.h"
 #include "shared/VtableObject.h"
 #include "BSFixedString.h"
+#include "shared/FixedString.h"
 
 // @f4 0x14048bd70
 namespace ns_WeatherUtils_AverageColors {
@@ -580,15 +581,7 @@ struct WeatherFog {
     float dayFarHeightMid, dayFarHeightRange, nightFarHeightMid, nightFarHeightRange;
 };
 
-struct TESForm;
 
-struct TESForm : BaseFormComponent {
-    virtual void InitializeData();
-    void* sourceFiles;
-    unsigned formFlags, formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
-};
 
 enum WeatherColor { waterMultiplier = 14, sunGlare, moonGlare };
 
@@ -686,21 +679,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 0x140152220
-class TESForm {
-public:
-    virtual ~TESForm();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void ClearData();  // src: PC_PDB_2019 0x140152220
-
-    uint8_t formData[0x18];
-};
 
 // src: RTTI
 class TESWeather : public TESForm {
@@ -748,7 +726,6 @@ struct FormHeader {
     unsigned char type;
 };
 
-struct FixedString { const char* value; };
 struct CloudTexture { void* vtable; FixedString name; };
 struct WeatherSpell { void* spell; float threshold; };
 struct WeatherSoundList { void* sound; void* next; };
@@ -2018,7 +1995,6 @@ void BSTArray_TESObjectSTAT_BSTArrayHeapAllocator_Remove(void* storage, uint32_t
 
 // @f4 0x14048f1b0
 namespace ns_BSSimpleList_TESWeather_WeatherSound_RemoveAll {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;

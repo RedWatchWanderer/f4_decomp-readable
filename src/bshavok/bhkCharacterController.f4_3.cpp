@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "NiPoint3.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141d9c8d0
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -32,17 +33,6 @@ public:
     NiPoint3 Center, Extents;
 };
 
-class hknpShape : public hkReferencedObject {
-public:
-    unsigned short m_flags;
-    unsigned char m_numShapeKeyBits, m_dispatchType;
-    float m_convexRadius;
-    hkUint64 m_userData;
-    void* m_properties;
-    virtual int getType() const;
-    virtual int calcSize() const;
-    virtual void calcAabb(const hkTransformf&, hkAabb&) const;
-};
 
 class hknpShapeInstance {
 public:

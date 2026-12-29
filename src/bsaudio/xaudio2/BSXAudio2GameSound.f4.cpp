@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <stddef.h>
 #include "BSTEventSink.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x141afaf40
 namespace ns_BSXAudio2GameSound_SyncOpen {
@@ -421,11 +422,6 @@ struct IXAudio2VoiceCallback
 
 struct BSXAudio2StreamEvent;
 
-template <class T>
-struct BSTEventSink
-{
-    void* pVTable;
-};
 
 struct X3DAUDIO_DISTANCE_CURVE_POINT
 {
@@ -513,13 +509,6 @@ void BSXAudio2GameSound::OutputModelChangedImpl()
 namespace ns_BSXAudio2GameSound_RecalcAttenuationCurveImpl {
 class ScrapHeap;
 
-class BSTObjectArenaScrapAllocBase {
-public:
-    BSTObjectArenaScrapAllocBase();
-
-private:
-    ScrapHeap* heap;
-};
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 

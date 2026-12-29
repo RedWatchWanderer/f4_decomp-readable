@@ -16,6 +16,9 @@
 #include "ActorValueOwner.h"
 #include <math.h>
 #include <emmintrin.h>
+#include "NiExtraData.h"
+#include "NiPointer.h"
+#include "IAnimationGraphManagerHolder.h"
 
 // @f4 0x1412565e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -227,7 +230,6 @@ struct NiTransform {
 };
 
 class NiTimeController;
-class NiExtraData;
 class NiNode;
 
 class NiUpdateData {
@@ -254,21 +256,6 @@ public:
 
 class NiNode : public NiAVObject {};
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        T* pTemp = m_pObject;
-        if (pTemp)
-            pTemp->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 namespace BSSpring {
     template <class T>
@@ -308,10 +295,6 @@ namespace BGSInventoryListEvent {
 class TESObjectCELL;
 class TESBoundObject;
 
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 // shared/tesforms/world/tesobjectrefr.h:288
 struct __declspec(align(16)) OBJ_REFR {

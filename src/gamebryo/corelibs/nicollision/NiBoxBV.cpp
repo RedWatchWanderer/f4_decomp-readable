@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <new>
 #include <string.h>
+#include "shared/NiBoundingVolume.h"
 
 // @f4 0x141be24a0
 namespace ns_NiBoxBV_CreateFromStream {
@@ -199,9 +200,6 @@ struct NiBox {
     float extent[3];
 };
 
-struct NiBoundingVolume {
-    virtual ~NiBoundingVolume();
-};
 
 struct NiBoxBV : NiBoundingVolume {
     NiBox box;
@@ -221,10 +219,6 @@ void NiBoxBV_UpdateWorldData(NiBoxBV& world, const NiBoxBV& model, const NiTrans
 
 // @f4 0x141be29d0
 namespace ns_NiBoxBV_Copy {
-struct NiBoundingVolume
-{
-    void *vtable;
-};
 
 struct NiBox
 {
@@ -729,7 +723,6 @@ Object* NiBox_operator_assign(Object* apThis, Arg1* apArg1)
 // @f4 0x141bec6a0
 namespace ns_NiBoundingVolume_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -838,11 +831,6 @@ public:
     struct { float components[3]; } extents;
 };
 
-class NiBoundingVolume {
-public:
-    virtual ~NiBoundingVolume();
-    virtual NiBoundingVolume* Create() const = 0;
-};
 
 class NiBoxBV : public NiBoundingVolume {
 public:

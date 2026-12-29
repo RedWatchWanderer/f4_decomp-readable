@@ -15,6 +15,8 @@
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
+#include "Actor.h"
+#include "NiPointer.h"
 
 // @f4 0x140c57080
 namespace ns_CloakEffect_lambda_3917b636_operator_call {
@@ -567,23 +569,7 @@ namespace ns_BSTArray_NiPointer_Actor_BSScrapArrayAllocator_DestructItems {
 // void BSTArray<NiPointer<Actor>, BSScrapArrayAllocator>::DestructItems(unsigned int aiStartIndex, unsigned int aiCount)
 // (Game/Magic/CloakEffect.cpp): releases aiCount actor references starting at aiStartIndex.
 
-class Actor : public TESObjectREFR
-{
-};
 
-// src: modding community (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSScrapArrayAllocator, reduced)
 class BSScrapArrayAllocator

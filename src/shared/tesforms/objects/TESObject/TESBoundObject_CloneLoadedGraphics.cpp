@@ -30,6 +30,9 @@
 #include "OBJ_REFR.h"
 #include "Setting.h"
 #include "TESForm.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 namespace BGSInventoryListEvent { struct Event; }
@@ -337,21 +340,11 @@ public:
     unsigned char pad_0140[0x80];                 // +0x140 .. +0x1c0
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 
 template <class K>
 struct BSTScatterTableDefaultHashPolicy {};
 
-template <class K, class V, class Storage>
-struct BSTScatterTableEntry
-{
-    K key;
-    V value;
-    BSTScatterTableEntry* pNext;
-};
 
-template <class EntryT>
-struct BSTScatterTableHeapAllocator {};
 
 template <class K, class V, class Storage, class HashPolicy, class Allocator, unsigned int uiMinSize>
 struct BSTScatterTableTraits

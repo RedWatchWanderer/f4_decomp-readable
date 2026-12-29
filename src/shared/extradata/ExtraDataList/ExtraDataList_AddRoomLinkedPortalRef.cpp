@@ -1,6 +1,6 @@
 #include "f4_common.h"
+#include "BSExtraData.h"
 
-class BSExtraData;
 class ExtraDataList;
 class MemoryManager;
 void ExtraDataList_AddRoomLinkedPortalRef(uint8_t *self,int *a2);

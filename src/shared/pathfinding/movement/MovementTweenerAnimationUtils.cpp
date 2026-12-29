@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "shared/ManagedObject.h"
+#include "TESObjectREFR.h"
+#include "NiPoint3A.h"
 
 // @f4 0x140285a90
 namespace ns_MovementTweenerAnimationUtils_lambda_3763db3e_ctor {
@@ -53,7 +55,6 @@ bool HolderStub::MovementTweenerAnimationUtils_lambda_3763db3e_operator_call(voi
 namespace ns_MovementTweenerAnimationUtils_GetAnimationMovementData_IdleMovementData {
 extern "C" float fTweenerAnimDurationOffsetS_uValue_str;
 
-struct TESObjectREFR;
 namespace AnimationSystemUtils
 {
 	struct UtilsClipData;
@@ -61,13 +62,6 @@ namespace AnimationSystemUtils
 template <typename T>
 struct BSScrapArray;
 
-struct NiPoint3A
-{
-	float x;
-	float y;
-	float z;
-	float pad;
-};
 
 struct IdleMovementData
 {

@@ -4,10 +4,10 @@
 #include "BSScaleformExternalTexture.h"
 #include "BSTEventSink.h"
 #include "Scaleform_GFx_Value.h"
+#include "TESObjectREFR.h"
 
 // src: PC_PDB_2019 PipboyMapMenu::GetCenterMarker 0x140b87be0 (PipboyMapMenu.obj)
 
-class TESObjectREFR;
 struct MapMarkerData;
 struct PipboyValueChangedEvent;
 class PipboyDataManager;

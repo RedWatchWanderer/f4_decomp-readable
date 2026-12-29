@@ -18,6 +18,11 @@
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
 #include "shared/ShowingWideSubtitleEvent.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/BSTOptional.h"
+#include "BSTEventSource.h"
+#include "shared/FixedString.h"
+#include "shared/BSTValueRequestEvent.h"
 
 // @f4 0x140a03350
 namespace ns_HUDActionPointMeter_lambda_3917b636_operator_call {
@@ -120,12 +125,6 @@ public:
     ActorValueOwner kActorValueOwner;
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 class ActorValue : public BSTSingletonImplicit<ActorValue>
 {
@@ -1022,11 +1021,6 @@ LockedLists140A04580::LockedLists140A04580() : flag(false)
 
 // @f4 0x140a04740
 namespace ns_BSTValueEventSink_ShowingWideSubtitleEvent_ctor {
-// Value event for the wide subtitle display.  src: RTTI
-class ShowingWideSubtitleEvent {
-public:
-    bool showing;
-};
 
 // Request sent to the value source asking it to resend its current value.  src: RTTI
 template <class T>
@@ -1556,22 +1550,6 @@ public:
     const char* data;
 };
 
-template <class T>
-class BSTOptional {
-public:
-    ~BSTOptional()
-    {
-        if (engaged) {
-            Get().~T();
-            engaged = false;
-        }
-    }
-
-    T& Get() { return *reinterpret_cast<T*>(&storage); }
-
-    uint64_t storage;
-    bool engaged;
-};
 
 class BSGFxShaderFXTarget {
 public:
@@ -1647,7 +1625,6 @@ void HUDModes_dtor(int64_t *argument1)
 namespace ns_BSTEventSink_MeleeAttackJustReleasedEvent_scalar_deleting_dtor {
 struct MeleeAttackJustReleasedEvent;
 template <class Event> struct BSTEventSink { virtual ~BSTEventSink() {} };
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
@@ -1666,13 +1643,11 @@ BSTEventSink<MeleeAttackJustReleasedEvent>* BSTEventSink_MeleeAttackJustReleased
 // @f4 0x140a05290
 namespace ns_BSTEventSink_ShowingWideSubtitleEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class ShowingWideSubtitleEvent;
 
 // src: RTTI (BSTEventSink<ShowingWideSubtitleEvent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1704,7 +1679,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
@@ -2121,10 +2095,6 @@ void BSTEventSinkShowingWideSubtitleEventPtrArray::Clear(bool freeMemory)
 
 // @f4 0x140a05890
 namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_Clear {
-struct FixedString
-{
-    const void* entry;
-};
 
 struct StringArray
 {
@@ -2707,9 +2677,6 @@ public:
     virtual BSEventNotifyControl ProcessEvent(Event& event, BSTEventSource<Event>* source) = 0;
 };
 
-template <class T0>
-struct BSTValueRequestEvent;
-struct ShowingWideSubtitleEvent;
 
 namespace BSTGlobalEvent {
 // Sent when the singletons are torn down.  src: RTTI

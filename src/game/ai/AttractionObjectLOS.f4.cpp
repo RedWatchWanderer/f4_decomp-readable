@@ -10,6 +10,8 @@
 #include "Setting.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "BSPointerHandle.h"
+#include "shared/AlwaysMatchFunctor.h"
 
 // @f4 0x140835460
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -421,10 +423,6 @@ public:
     BSUntypedPointerHandle(const BSUntypedPointerHandle &arOther) : iBits(arOther.iBits) {}
     unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle(const BSPointerHandle &arOther) : Handle(arOther) {}
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 template <class Handle> class BSPointerHandleManager {
@@ -485,7 +483,6 @@ struct CacheMapEntry {
     NiPointer<CacheEntry> value;
     CacheMapEntry *pNext;
 };
-struct AlwaysMatchFunctor {};
 struct CacheMapKernel;
 extern bool BSTScatterTableKernel_ConditionalRemoveAt_AttractionObjectLOSUtils(CacheMapKernel *self, CacheMapEntry *apTable, unsigned int auiHashValue,
                           const unsigned __int64 &arKey, AlwaysMatchFunctor &arFunctor);

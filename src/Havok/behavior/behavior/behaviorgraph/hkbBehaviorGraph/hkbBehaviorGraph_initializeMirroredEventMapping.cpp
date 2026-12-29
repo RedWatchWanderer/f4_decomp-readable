@@ -1,7 +1,7 @@
 #include "hkPlanarPrelude.h"
+#include "shared/hkStringMapOperations.h"
 
 class Dummy;
-struct hkStringMapOperations;
 
 template <typename Operations, typename Allocator>
 class hkCachedHashMap

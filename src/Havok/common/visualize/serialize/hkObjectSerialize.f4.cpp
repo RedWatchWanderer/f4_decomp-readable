@@ -4,6 +4,8 @@
 #include "havok_base.h"
 #include "hkMultiMap.h"
 #include "shared/hkStringMapOperations.h"
+#include "shared/hkTypeInfo.h"
+#include "shared/hkCachedHashMap.h"
 
 // @f4 0x141a9b6a0
 namespace ns_hkObjectSerialize_writeObject_hkStreamWriter {
@@ -455,7 +457,6 @@ class hkVtableClassRegistry : public hkReferencedObject, public hkSingleton<hkVt
 		virtual const hkClass* getClassFromVirtualInstance( const void* obj ) const;
 };
 
-class hkTypeInfo;
 class hkTypeInfoRegistry;
 class hkClassNameRegistry;
 
@@ -639,22 +640,6 @@ class hkDataClassNative;
 class hkClassNameRegistry;
 class hkTypeInfoRegistry;
 
-template <typename Operations, typename Allocator>
-class hkCachedHashMap
-{
-	protected:
-		struct Elem
-		{
-			hkUlong hash;
-			hkUlong key;
-			hkUlong value;
-		};
-
-		Elem* m_elem;
-		int m_numElems;
-		int m_hashMod;
-		Operations m_ops;
-};
 
 template <typename V, typename Allocator=hkContainerHeapAllocator>
 class hkStringMap

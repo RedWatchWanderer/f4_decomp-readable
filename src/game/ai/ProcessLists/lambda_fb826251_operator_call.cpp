@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include <new>
+#include "shared/HandleManager.h"
 
 class TESObjectCELL : public TESForm {}; // src: PC_PDB_2019
 
@@ -138,7 +139,6 @@ public:
     bool BuildPath(const PathingRequestPtr& request, const PathingMessageQueuePtr& queue, bool runNow) throw(); // Q14: Path scheduling runs without unwinding.
 };
 
-class HandleManager; // src: PC_PDB_2019
 
 // One slot of the handle table: in-use, age and index bits, and the object.
 struct HandleEntry

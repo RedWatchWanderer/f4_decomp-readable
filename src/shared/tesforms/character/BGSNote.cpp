@@ -12,6 +12,8 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
+#include "TESForm.h"
+#include "shared/IFormFactory.h"
 
 // @f4 0x14056e290
 namespace ns_BGSNote_lambda_3917b636_operator_call {
@@ -623,26 +625,8 @@ bool BGSNote_lambda_77649cd6_helper_func_cdecl(ManagedObject* const& object)
 
 // @f4 0x14056eed0
 namespace ns_ConcreteFormFactory_BGSNote_50_ctor {
-class TESForm;
 class BGSNote;
 
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -667,7 +651,6 @@ ConcreteFormFactory<BGSNote, 50>::ConcreteFormFactory(const char* name)
 
 // @f4 0x14056ef40
 namespace ns_ConcreteFormFactory_BGSNote_50_dtor {
-class TESForm;
 class BGSNote;
 
 // Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
@@ -786,7 +769,6 @@ inline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer_global;
 }
 
-class TESForm;
 
 // BGSNote: a form class (0x108 bytes).
 class BGSNote {

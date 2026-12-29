@@ -2,22 +2,11 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "havok_base.h"
 
 // @f4 0x141930db0
 namespace ns_hkpPulleyConstraintData_ctor {
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject();
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    hkReferencedObject() : m_memSizeAndRefCount(0xFFFF0001) {}
-
-    uint32_t m_memSizeAndRefCount;  // +0x08
-};
 
 class hkpConstraintData : public hkReferencedObject
 {
@@ -213,32 +202,8 @@ void* hkpPulleyConstraintData_dtor(Object* apArg1)
 namespace ns_hkpPulleyConstraintData_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
-// Havok's allocator interface: slot 0 is the destructor, slot 2 frees a block.
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-// Each thread's allocators; heap() serves the class allocators of Havok objects.
-class hkMemoryRouter {
-public:
-    hkMemoryAllocator& heap() { return *m_heap; }
 
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-
-    char m_stackAndTemp[0x58];
-    hkMemoryAllocator* m_heap;
-
-    // s_memoryRouter: the thread-local slot that holds each thread's router
-    static unsigned long hkMemoryRouter_s_memoryRouter;
-};
-
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
 
 // The reference-counted base of Havok objects; the allocated size lives in the top half of the count word.
 class hkReferencedObject : public hkBaseObject {
@@ -270,14 +235,6 @@ namespace ns_hkpPulleyConstraintData_scalar_deleting_dtor {
 // The constraint data hierarchy and the allocator interface its delete operator frees through are
 // not part of the shared headers, so only the shapes this function touches are declared here.
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-};
 
 struct hkMemoryRouter
 {
@@ -298,11 +255,6 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
 class hkpConstraintData : public hkBaseObject
 {

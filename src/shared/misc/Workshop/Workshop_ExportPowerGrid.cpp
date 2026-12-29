@@ -9,6 +9,7 @@
 #include "BSPointerHandle.h"
 #include "Workshop_ExtraData.h"
 #include "NiPointer.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 class BGSKeyword;
 
@@ -124,11 +125,6 @@ public:
     char pad178[0x1b0 - 0x178];
 };
 
-class BSTObjectArenaScrapAllocBase {
-public:
-    BSTObjectArenaScrapAllocBase();
-    void *scrapHeap;
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 
 template <class T, class Allocator, unsigned N>

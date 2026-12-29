@@ -8,6 +8,7 @@
 #include <winsock2.h>
 #include <ws2tcpip.h>
 #include <stdint.h>
+#include "shared/IGCQueue.h"
 
 // @f4 0x141b657d0
 #pragma push_macro("Assert")
@@ -20572,7 +20573,6 @@ unsigned int read_buf(z_stream_s* strm, unsigned char* buf, unsigned int size)
 
 // @f4 0x141b66d40
 namespace ns_IDDQueueCollection_RegisterQueue {
-struct IGCQueue; // src: PDB 1.10.155
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 struct BSTArray : Allocator, BSTArrayBase // src: PDB 1.10.155

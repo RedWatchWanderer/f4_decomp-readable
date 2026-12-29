@@ -1,5 +1,8 @@
 // Functions of Havok/physics/physics/dynamics/material/hknpMaterialLibrary in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
+#include "havok_base.h"
 
 // @f4 0x1414b17d0
 namespace ns_hknpMaterialLibrary_findEntryByName {
@@ -54,34 +57,11 @@ public:
     const char* m_stringAndFlag;
 };
 
-template<typename TYPE, TYPE INVALID_VALUE, typename DISCRIMINANT>
-struct hkHandle
-{
-    hkHandle() {}
-    hkHandle(TYPE v) : m_value(v) {}
-
-    TYPE m_value;
-};
 
 struct hknpMaterialIdBaseDiscriminant;
 
-struct hknpMaterialId : public hkHandle<hkUint16, 0xffff, hknpMaterialIdBaseDiscriminant>
-{
-    hknpMaterialId() {}
-    hknpMaterialId(hkUint16 v) : hkHandle<hkUint16, 0xffff, hknpMaterialIdBaseDiscriminant>(v) {}
-};
 
-class hkHalf
-{
-public:
-    hkUint16 m_value;
-};
 
-class hkUFloat8
-{
-public:
-    hkUint8 m_value;
-};
 
 class hknpSurfaceVelocity;
 
@@ -117,19 +97,7 @@ public:
     bool m_isShared;
 };
 
-struct hkContainerHeapAllocator;
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    const T& operator[](int i) const { return m_data[i]; }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template<typename T, typename ID, int GROWTH, typename OPS>
 class hkFreeListArray

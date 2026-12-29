@@ -18,6 +18,7 @@
 #include "shared/BSSystemFile.h"
 #include "shared/Bucket.h"
 #include "shared/ScatterEntry.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x141b48000
 namespace ns_BSSystemFileStreamer_Enable {
@@ -130,10 +131,7 @@ void BSSystemFileStreamer_GetIDForPath_char(const char* name, const char* key)
 
 // @f4 0x141b48150
 namespace ns_BSSystemFileStreamer_RequestAt {
-template <class T> class BSTSingletonImplicit { public: static T& QInstance(); };
 
-class BSSystemFile;
-class BSEventFlag;
 
 namespace BSSystemFileStreamer
 {
@@ -176,7 +174,6 @@ public:
     void* hFile;
 };
 
-class BSFixedString;
 class BSTDefaultScatterTable;
 
 // Only the size (48 bytes) is known here.
@@ -192,10 +189,6 @@ public:
     unsigned __int64 uiUnknown28;
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 
 class BSCriticalSection
@@ -204,12 +197,6 @@ public:
     CRITICAL_SECTION Section;   // guess: wraps a Windows critical section (40 bytes)
 };
 
-template<class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 namespace BSSystemFileStreamer
 {
@@ -405,12 +392,6 @@ public:
     void* hFile;
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 namespace BSSystemFileStreamer
 {
@@ -466,11 +447,6 @@ extern "C" void BSSystemFileStreamer_WaitOnSignalCount(void* a, uint32_t b, uint
 namespace ns_BSSystemFileStreamer_WaitInactive {
 // src: PC_PDB_2019 0x141b48530
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 namespace BSSystemFileStreamer {
 
@@ -681,14 +657,7 @@ void BSSystemFileStreamer_EnableBulkLoading()
 
 // @f4 0x141b48720
 namespace ns_BSSystemFileStreamer_AsyncParams_dtor {
-class BSEventFlag;
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 namespace BSSystemFileStreamer
 {
@@ -720,7 +689,6 @@ void AsyncParams::Wait() const volatile
 
 // @f4 0x141b48760
 namespace ns_BSSystemFileStreamer_AsyncParams_Wait {
-class BSEventFlag;
 
 namespace BSSystemFileStreamer
 {
@@ -742,12 +710,6 @@ namespace BSSystemFileStreamer
     };
 }
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 void BSSystemFileStreamer::AsyncParams::Wait() const volatile
 {
@@ -4183,7 +4145,6 @@ bool BSSystemFileStreamer_Streamer_ReadAt(void* object, void* entry, void* node,
 namespace ns_BSSystemFileStreamer_Streamer_ReadAtAsync_AsyncParams {
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* hEvent);
 
-class BSSystemFile;
 
 // src: PC_PDB_2019 (class name).  A Win32 event.
 class BSEventFlag {
@@ -4241,7 +4202,6 @@ namespace BSSystemFileStreamer {
 
 // @f4 0x141b4c5f0
 namespace ns_BSSystemFileStreamer_Streamer_ReadAtAsync_uint {
-class BSSystemFile;
 class BSEventFlag {public:HANDLE hEvent;void Set(){SetEvent(hEvent);}};
 namespace BSSystemFileStreamer {
 struct ID {unsigned uiID;};
@@ -4751,8 +4711,6 @@ void BSSystemFileStreamer_Streamer_Request_AsyncParams(unsigned __int64 auiArg0,
 
 // @f4 0x141b4cda0
 namespace ns_BSSystemFileStreamer_Streamer_Request_uint_bool_BSEventFlag {
-class BSSystemFile;
-class BSEventFlag;
 
 class BSAutoReadLock
 {
@@ -5002,7 +4960,6 @@ extern "C" char __fastcall BSSystemFileStreamer_Streamer_Request_uint_bool_BSEve
 
 // @f4 0x141b4d1c0
 namespace ns_BSSystemFileStreamer_Streamer_RequestAt {
-class BSFixedString;
 class BSTDefaultScatterTable;
 
 // Only the size (48 bytes) is known here.
@@ -5017,9 +4974,6 @@ public:
     unsigned __int64 uiUnknown28;
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
 
 class BSCriticalSection {
@@ -5027,9 +4981,6 @@ public:
     CRITICAL_SECTION Section;   // guess: wraps a Windows critical section (40 bytes)
 };
 
-template<class T>
-class BSTSingletonImplicit {
-};
 
 namespace BSTLocklessQueue {
     // Ring of N item pointers; each index field sits on its own 128-byte line.
@@ -5308,7 +5259,6 @@ __declspec(dllimport) int __stdcall VirtualFree(void *, size_t, unsigned long);
 struct BSEventFlag {
   void *handle;
 };
-struct BSSystemFile;
 namespace BSSystemFileStreamer {
 struct ControlRequest {
   char TRPrio[32], TRFile[32];

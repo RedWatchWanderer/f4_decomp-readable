@@ -17,6 +17,10 @@
 #include <stdio.h>
 #include <emmintrin.h>
 #include <windows.h>
+#include "BSTSingletonSDM.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "BSTArray_inst.h"
+#include "shared/BSStorage.h"
 
 // @f4 0x142572260
 namespace ns_BSPlatform_BSBethesdaPlatform_Initialize {
@@ -785,15 +789,7 @@ namespace BSPlatform
 
 // @f4 0x142573050
 namespace ns_BSPlatform_BSBethesdaPlatform_IsAccountLinkableAsync {
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer
-{
-};
 
-template <class T, template <class> class Buffer>
-struct BSTSDMTraits
-{
-};
 
 // Two empty bases: the Visual C++ layout gives the singleton base one byte (members start at +0x09).
 template <class Traits>
@@ -801,10 +797,6 @@ struct BSTSingletonSDMBase : public Traits, public BSTSingletonSDMOpStaticBuffer
 {
 };
 
-template <class T, template <class> class Buffer>
-class BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T, Buffer> >
-{
-};
 
 namespace BSPlatform
 {
@@ -1188,15 +1180,7 @@ unsigned __int64 BSBethesdaPlatform::RequestCodeAsync(std::function<void(BNetRes
 
 // @f4 0x1425739a0
 namespace ns_BSPlatform_BSBethesdaPlatform_VerifyCodeAsync {
-// The singleton base holds one byte of its own state (not used here).
-template <class T, class Policy> struct BSTSingletonSDM
-{
-	char state;
-};
 
-struct BSTSingletonSDMOpStaticBuffer
-{
-};
 
 namespace BSPlatform
 {
@@ -1716,15 +1700,7 @@ namespace BSPlatform
 
 // @f4 0x142574630
 namespace ns_BSPlatform_BSBethesdaPlatform_UnfollowAsync {
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer
-{
-};
 
-template <class T, template <class> class Buffer>
-struct BSTSDMTraits
-{
-};
 
 // Two empty bases: the Visual C++ layout gives the singleton base one byte (members start at +0x09).
 template <class Traits>
@@ -1732,10 +1708,6 @@ struct BSTSingletonSDMBase : public Traits, public BSTSingletonSDMOpStaticBuffer
 {
 };
 
-template <class T, template <class> class Buffer>
-class BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T, Buffer> >
-{
-};
 
 namespace BSPlatform
 {
@@ -2636,7 +2608,6 @@ uint64_t Platform::SearchCreationsAsync(const void* apArg, Fn_t cb) {
 namespace ns_BSPlatform_BSBethesdaPlatform_GetCreationClubCategoriesListAsync {
 // src: PC_PDB_2019 0x142575a50
 
-class DynamicMemoryManagementPol;
 
 template <class T, int DELTA, class POLICY>
 class BSStringT
@@ -2647,8 +2618,6 @@ public:
 	unsigned int uiCapacity;
 };
 
-template <class T, class ALLOCATOR>
-class BSTArray;
 
 namespace BSPlatform
 {
@@ -3028,15 +2997,7 @@ uint64_t Platform::DeleteCreationAsync(const void* apArg, Fn_t cb) {
 
 // @f4 0x142576200
 namespace ns_BSPlatform_BSBethesdaPlatform_GetAuthoredCreationsListAsync {
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer
-{
-};
 
-template <class T, template <class> class Buffer>
-struct BSTSDMTraits
-{
-};
 
 // Two empty bases: the Visual C++ layout gives the singleton base one byte (members start at +0x09).
 template <class Traits>
@@ -3044,13 +3005,7 @@ struct BSTSingletonSDMBase : public Traits, public BSTSingletonSDMOpStaticBuffer
 {
 };
 
-template <class T, template <class> class Buffer>
-class BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T, Buffer> >
-{
-};
 
-template <class T, class Allocator>
-class BSTArray;
 
 namespace BSPlatform
 {
@@ -3099,11 +3054,6 @@ namespace ns_BSPlatform_BSBethesdaPlatform_UploadBinaryData {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 
-class BSStorage
-{
-public:
-    virtual ~BSStorage();
-};
 
 namespace BSPlatform
 {
@@ -3420,12 +3370,7 @@ void Plat::CancelRequest(uint64_t reqId) {
 // @f4 0x142576b30
 namespace ns_BSPlatform_BSBethesdaPlatform_DeleteRequest {
 // src: PC_PDB_2019, platform singleton base in the class layout.
-struct BSTSingletonSDMOpStaticBuffer;
 
-template <class T, class Storage>
-class BSTSingletonSDM
-{
-};
 
 // src: PC_PDB_2019, AsyncRequestsCS in the platform class layout.
 class BSCriticalSection
@@ -3697,7 +3642,6 @@ void BSPlatform_BSBethesdaPlatform_SetCountryCode(Target* object, const char* su
 
 // @f4 0x142576ef0
 namespace ns_BSPlatform_BSBethesdaPlatform_SetLanguageCode {
-class DynamicMemoryManagementPol;  // src: symbol registry
 
 template <class T, int32_t N, class Policy>
 class BSStringT  // src: symbol registry
@@ -3768,12 +3712,7 @@ struct BSCriticalSectionLock {
     }
 };
 
-template <class T, class Op>
-class BSTSingletonSDM {
-    uint8_t pad[1];
-};
 
-struct BSTSingletonSDMOpStaticBuffer {};
 
 namespace BSPlatform {
 

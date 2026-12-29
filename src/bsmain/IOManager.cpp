@@ -19,6 +19,10 @@
 #include "shared/RbNode.h"
 #include "shared/RbTree.h"
 #include "shared/TreeNode.h"
+#include "shared/IOTask.h"
+#include "shared/BSTAtomicValue.h"
+#include "NiPointer.h"
+#include "shared/CriticalSection.h"
 
 // @f4 0x141ca21b0
 namespace ns_BSTaskThread_ctor {
@@ -231,7 +235,6 @@ unsigned long BSTaskThread_WaitTask(const Thread* thread, unsigned long millisec
 
 // @f4 0x141ca2480
 namespace ns_IOManager_ProcessQueue_ctor {
-class IOTask;
 namespace BSTLocklessQueue {
 template<class T,unsigned int Count,unsigned int Allocator>class PtrMultiProdCons {
 public:
@@ -325,21 +328,6 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 // and template arguments of the stand-in types; template parameter names (T0) are ours; bytes no member names are
 // gaps named by their offset)
 
-// src: PDB 1.10.155 (the class template, from its instance BSTAtomicValue<unsigned int>, the constructor,
-// parameter names, members at their offsets, the size, 0x4)
-template <class T0>
-class BSTAtomicValue
-{
-public:
-    BSTAtomicValue(T0 aValue) : Value(aValue) {}
-
-    T0 Get() const { return Value; }
-    unsigned int Increment();
-    unsigned int Decrement();
-    T0 CAS(T0 auiExpect, T0 auiNew);
-
-    T0 Value;
-};
 
 // src: PDB 1.10.155 (the constructor, members at their offsets, the size, 0x4)
 class BSSafeSleep
@@ -435,52 +423,6 @@ public:
     const bool bPausable;
 };
 
-// src: PDB 1.10.155 (the class template, from its instance NiPointer<IOTask>, the destructor, the constructors,
-// the copy assignment, members at their offsets, the size, 0x8)
-template <class T0>
-class NiPointer
-{
-public:
-    NiPointer(const NiPointer<T0>& arPtr) : m_pObject(arPtr.m_pObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    NiPointer(T0* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    NiPointer<T0>& operator=(T0* apObject)
-    {
-        T0* pOldPtr = m_pObject;
-        if (pOldPtr != apObject)
-        {
-            if (apObject) apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOldPtr) pOldPtr->DecRefCount();
-        }
-        return *this;
-    }
-
-    NiPointer<T0>& operator=(const NiPointer<T0>& arPtr)
-    {
-        T0* pOldPtr = m_pObject;
-        if (pOldPtr != arPtr.m_pObject)
-        {
-            if (arPtr.m_pObject) arPtr.m_pObject->IncRefCount();
-            m_pObject = arPtr.m_pObject;
-            if (pOldPtr) pOldPtr->DecRefCount();
-        }
-        return *this;
-    }
-
-    T0* m_pObject;
-};
 
 // src: PDB 1.10.155 (enumeration BSTaskManagerWaitAction)
 enum BSTaskManagerWaitAction
@@ -1538,52 +1480,6 @@ public:
     const bool bPausable;
 };
 
-// src: PDB 1.10.155 (the class template, from its instance NiPointer<IOTask>, the destructor, the constructors,
-// the copy assignment, members at their offsets, the size, 0x8)
-template <class T0>
-class NiPointer
-{
-public:
-    NiPointer(const NiPointer<T0>& arPtr) : m_pObject(arPtr.m_pObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    NiPointer(T0* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    NiPointer<T0>& operator=(T0* apObject)
-    {
-        T0* pOldPtr = m_pObject;
-        if (pOldPtr != apObject)
-        {
-            if (apObject) apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOldPtr) pOldPtr->DecRefCount();
-        }
-        return *this;
-    }
-
-    NiPointer<T0>& operator=(const NiPointer<T0>& arPtr)
-    {
-        T0* pOldPtr = m_pObject;
-        if (pOldPtr != arPtr.m_pObject)
-        {
-            if (arPtr.m_pObject) arPtr.m_pObject->IncRefCount();
-            m_pObject = arPtr.m_pObject;
-            if (pOldPtr) pOldPtr->DecRefCount();
-        }
-        return *this;
-    }
-
-    T0* m_pObject;
-};
 
 // src: PDB 1.10.155 (enumeration BSTaskManagerWaitAction)
 enum BSTaskManagerWaitAction
@@ -1837,52 +1733,6 @@ public:
     const bool bPausable;
 };
 
-// src: PDB 1.10.155 (the class template, from its instance NiPointer<IOTask>, the destructor, the constructors,
-// the copy assignment, members at their offsets, the size, 0x8)
-template <class T0>
-class NiPointer
-{
-public:
-    NiPointer(const NiPointer<T0>& arPtr) : m_pObject(arPtr.m_pObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    NiPointer(T0* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    NiPointer<T0>& operator=(T0* apObject)
-    {
-        T0* pOldPtr = m_pObject;
-        if (pOldPtr != apObject)
-        {
-            if (apObject) apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOldPtr) pOldPtr->DecRefCount();
-        }
-        return *this;
-    }
-
-    NiPointer<T0>& operator=(const NiPointer<T0>& arPtr)
-    {
-        T0* pOldPtr = m_pObject;
-        if (pOldPtr != arPtr.m_pObject)
-        {
-            if (arPtr.m_pObject) arPtr.m_pObject->IncRefCount();
-            m_pObject = arPtr.m_pObject;
-            if (pOldPtr) pOldPtr->DecRefCount();
-        }
-        return *this;
-    }
-
-    T0* m_pObject;
-};
 
 // src: PDB 1.10.155 (enumeration BSTaskManagerWaitAction)
 enum BSTaskManagerWaitAction
@@ -2020,15 +1870,6 @@ extern "C" void IOManager_OnRequestQueuedCB()
 
 // @f4 0x141ca44b0
 namespace ns_IOManager_InstallSystemTask {
-struct CriticalSection
-{
-    void* debugInfo;
-    long lockCount;
-    long recursionCount;
-    void* owningThread;
-    void* semaphore;
-    uintptr_t spinCount;
-};
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection* section);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection* section);
@@ -2153,20 +1994,7 @@ namespace BSResource
 
 // src: PC_PDB_2019 0x141ca4660
 enum BSTaskManagerWaitAction : int;
-struct BSTaskManagerTaskCycleComleteEvent;
 
-// src: reasoned from the event source base sizes and listener arrays
-template <class Event>
-class BSTEventSource
-{
-    struct SinkList : BSTArrayHeapAllocator, BSTArrayBase {};
-
-    BSSpinLock lock;
-    SinkList sinks;
-    SinkList pendingRegisters;
-    SinkList pendingUnregisters;
-    bool notifying;
-};
 
 // src: PC_PDB_2019 0x141ca4660
 #ifdef __clang__
@@ -2393,52 +2221,6 @@ public:
     const bool bPausable;
 };
 
-// src: PDB 1.10.155 (the class template, from its instance NiPointer<IOTask>, the destructor, the constructors,
-// the copy assignment, members at their offsets, the size, 0x8)
-template <class T0>
-class NiPointer
-{
-public:
-    NiPointer(const NiPointer<T0>& arPtr) : m_pObject(arPtr.m_pObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    NiPointer(T0* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    NiPointer<T0>& operator=(T0* apObject)
-    {
-        T0* pOldPtr = m_pObject;
-        if (apObject != pOldPtr)
-        {
-            if (apObject) apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOldPtr) pOldPtr->DecRefCount();
-        }
-        return *this;
-    }
-
-    NiPointer<T0>& operator=(const NiPointer<T0>& arPtr)
-    {
-        T0* pOldPtr = m_pObject;
-        if (arPtr.m_pObject != pOldPtr)
-        {
-            if (arPtr.m_pObject) arPtr.m_pObject->IncRefCount();
-            m_pObject = arPtr.m_pObject;
-            if (pOldPtr) pOldPtr->DecRefCount();
-        }
-        return *this;
-    }
-
-    T0* m_pObject;
-};
 
 // src: PDB 1.10.155 (enumeration BSTaskManagerWaitAction)
 enum BSTaskManagerWaitAction
@@ -2711,52 +2493,6 @@ public:
     const bool bPausable;
 };
 
-// src: PDB 1.10.155 (the class template, from its instance NiPointer<IOTask>, the destructor, the constructors,
-// the copy assignment, members at their offsets, the size, 0x8)
-template <class T0>
-class NiPointer
-{
-public:
-    NiPointer(const NiPointer<T0>& arPtr) : m_pObject(arPtr.m_pObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    NiPointer(T0* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    NiPointer<T0>& operator=(T0* apObject)
-    {
-        T0* pOldPtr = m_pObject;
-        if (apObject != pOldPtr)
-        {
-            if (apObject) apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOldPtr) pOldPtr->DecRefCount();
-        }
-        return *this;
-    }
-
-    NiPointer<T0>& operator=(const NiPointer<T0>& arPtr)
-    {
-        T0* pOldPtr = m_pObject;
-        if (arPtr.m_pObject != pOldPtr)
-        {
-            if (arPtr.m_pObject) arPtr.m_pObject->IncRefCount();
-            m_pObject = arPtr.m_pObject;
-            if (pOldPtr) pOldPtr->DecRefCount();
-        }
-        return *this;
-    }
-
-    T0* m_pObject;
-};
 
 // src: PDB 1.10.155 (enumeration BSTaskManagerWaitAction)
 enum BSTaskManagerWaitAction
@@ -5762,16 +5498,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_IOManager()
 
 // @f4 0x142bfe3a0
 namespace ns_atexit_fBSTaskTime {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fBSTaskTime;

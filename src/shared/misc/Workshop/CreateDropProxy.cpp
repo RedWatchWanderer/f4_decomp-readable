@@ -11,6 +11,7 @@
 #include "BSTArray_inst.h"
 #include <float.h>
 #include <new>
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 // Local declarations of the engine and hknp types the drop proxy touches (incomplete layouts inferred from their uses).
 class hknpBody;
@@ -846,12 +847,6 @@ public:
 
 class ScrapHeap;
 
-// Object arena of pointers: pages of N entries followed by the link to the next page.
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    ScrapHeap* heap;
-};
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase
 {

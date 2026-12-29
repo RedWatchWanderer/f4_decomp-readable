@@ -15,6 +15,7 @@
 #include <math.h>
 #include "shared/IMovementPlannerAgent.h"
 #include "shared/IMovementQueryActorAvoidance.h"
+#include "shared/IMovementPathManagerAgent.h"
 
 // @f4 0x142544cd0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -235,15 +236,6 @@ public:
     const IMovementState* pMovementState;
 };
 
-class IMovementPathManagerAgent
-{
-public:
-    virtual ~IMovementPathManagerAgent();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void AddRestrictionsForRepath(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>& aspRequest) = 0;
-};
 
 class BSPathingRequest
 {

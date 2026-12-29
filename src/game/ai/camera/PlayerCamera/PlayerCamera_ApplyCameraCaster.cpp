@@ -5,11 +5,12 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "Actor.h"
+#include "shared/HandleManager.h"
+#include "shared/TESCameraState.h"
 
 // src: PC_PDB_2019 0x14124c210
 
 class bhkWorld;
-class HandleManager;
 
 class TESObjectCELL
 {
@@ -105,7 +106,6 @@ extern "C" float fCameraCasterDialogueSize_G_uValue_str;   // caster reach, seco
 extern "C" float real_3c23d70a;   // divisor used when the camera x distance is zero
 extern "C" float real_3f800000;   // 1.0f
 
-class TESCameraState;
 
 class PlayerCamera
 {

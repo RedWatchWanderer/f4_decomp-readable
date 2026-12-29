@@ -8,6 +8,8 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "BSFixedString.h"
+#include "NiAVObject.h"
+#include "NiObjectNET.h"
 
 // @f4 0x140265bd0
 namespace ns_NVFlex_DebrisNode_ctor {
@@ -63,7 +65,6 @@ class NiTimeController;
 class NiExtraDataContainer;
 class NiCollisionObject;
 class NiNode;
-class NiAVObject;
 
 
 template<class T> class NiPointer {
@@ -72,28 +73,6 @@ public:
     T* m_pObject;
 };
 
-class NiObjectNET : public NiObject {
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
-class NiAVObject : public NiObjectNET {
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiPointer<NiCollisionObject> m_spCollisionObject;
-    unsigned __int64 m_uFlags;
-    unsigned __int64 uiUserData;
-    float fFadeAmount;
-    unsigned char eMultType;
-    unsigned char cMeshLODFadingLevel;
-    unsigned char ucCurrentMeshLODLevel;
-    unsigned char ucPreviousMeshLODLevel;
-};
 template<class T> class NiTArray {
 public:
     virtual ~NiTArray();

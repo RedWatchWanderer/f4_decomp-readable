@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x1407d1710
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -53,7 +54,6 @@ public:
         return MemoryManager::Instance().Allocate(size,16,true);
     }
 };
-template<class T> class NiPointer { public: T* ptr; };
 template<class T, class Allocator = BSTArrayHeapAllocator> class BSTArray : public Allocator, public BSTArrayBase {
 public:
     template<class U> unsigned Add(U);

@@ -6,6 +6,7 @@
 #include "BSTArray_inst.h"
 #include "BSIntrusiveRefCounted.h"
 #include "Setting.h"
+#include "shared/BSPrecisionTimer.h"
 
 // src: PC_PDB_2019 0x14116ffb0 (the function name, its parameter and the shape below)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -157,19 +158,6 @@ public:
     AStarNode<TQueueNodeData, TQueueNodeLink>* Buckets[20];
 };
 
-// src: PDB 1.10.155 (the constructors, parameter names, members at their offsets, static members, the size, 0x10)
-class BSPrecisionTimer
-{
-public:
-    BSPrecisionTimer(float afTarget);
-    BSPrecisionTimer();
-
-    static float fFrequencyMS;
-    static float fFrequencyMSRecip;
-
-    __int64 iStartTime;
-    __int64 iTargetTime;
-};
 
 // src: PDB 1.10.155 (class template, base, the destructor, the constructor, virtual slots 1 to 2, members at their
 // offsets, untouched ranges are gaps named by their offset, the size (for the instance with 3), 0x168; the last-search

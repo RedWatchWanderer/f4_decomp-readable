@@ -28,16 +28,7 @@ namespace ns_hkVersionReporter_receiveVersionInformation_hkDisplaySerializeIStre
 // src: PC_PDB_2019 0x141a786c0
 // hkVersionReporter::receiveVersionInformation
 
-struct hkResult {
-    int m_enum;
-    int m_pad;
-};
 
-class hkStringPtr {
-public:
-    const char* m_stringAndFlag;
-    hkStringPtr& operator=(const char* s);
-};
 
 // Stand-in for the global allocator: the fifth virtual slot releases a block.
 class hkMemoryAllocator {

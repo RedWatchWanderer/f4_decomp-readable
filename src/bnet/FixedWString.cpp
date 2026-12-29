@@ -14,6 +14,7 @@
 #include <stddef.h>
 #include <stdlib.h>
 #include <xmemory>
+#include "shared/TextBuffer.h"
 
 // @f4 0x1425af7e0
 namespace ns_bnet_impl_FixedWString_49_1_1_bnet_impl_StdAllocator_wchar_t_dtor {
@@ -75,19 +76,6 @@ void* bnet_impl_FixedWString_48_1_1_bnet_impl_StdAllocator_wchar_t_ctor(void* ap
 // @f4 0x14260acf0
 namespace ns_bnet_impl_FixedWString_48_1_1_bnet_impl_StdAllocator_wchar_t_ctor_2 {
 
-// The growing part of the string. Only this has a destructor, so only this is undone when a
-// constructor fails.
-struct TextBuffer
-{
-    TextBuffer() : first(0), last(0), end(0) {}
-    ~TextBuffer();
-
-    void Clear() { last = first; }
-
-    wchar_t* first;
-    wchar_t* last;
-    wchar_t* end;
-};
 
 struct WideFixedString;
 void bnet_impl_detail_FixedString_Append_wchar_t_48_1(WideFixedString* self, const wchar_t* ptr);
@@ -326,19 +314,6 @@ uint64_t bnet_impl_FixedWString_150_1_1_bnet_impl_StdAllocator_wchar_t_Set(void*
 // @f4 0x14261f1f0
 namespace ns_bnet_impl_FixedWString_256_1_1_bnet_impl_StdAllocator_wchar_t_ctor_uint64 {
 
-// The growing part of the string. Only this has a destructor, so only this is undone when a
-// constructor fails.
-struct TextBuffer
-{
-    TextBuffer() : first(0), last(0), end(0) {}
-    ~TextBuffer();
-
-    void Clear() { last = first; }
-
-    wchar_t* first;
-    wchar_t* last;
-    wchar_t* end;
-};
 
 struct Obj
 {
@@ -544,19 +519,6 @@ uint64_t bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set(void*
 // @f4 0x1426480b0
 namespace ns_bnet_impl_FixedWString_256_1_1_bnet_impl_StdAllocator_wchar_t_ctor {
 
-// The growing part of the string. Only this has a destructor, so only this is undone when a
-// constructor fails.
-struct TextBuffer
-{
-    TextBuffer() : first(0), last(0), end(0) {}
-    ~TextBuffer();
-
-    void Clear() { last = first; }
-
-    wchar_t* first;
-    wchar_t* last;
-    wchar_t* end;
-};
 
 class bnet_impl_FixedWString_256_1_1_bnet_impl_StdAllocator_wchar_t_ctor;
 void bnet_impl_detail_FixedString_Append_wchar_t_256_1(bnet_impl_FixedWString_256_1_1_bnet_impl_StdAllocator_wchar_t_ctor* self, const wchar_t* text);

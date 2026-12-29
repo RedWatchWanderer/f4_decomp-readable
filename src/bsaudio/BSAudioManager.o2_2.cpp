@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
+#include "shared/BSTListHeapAllocator.h"
 
 // @f4 0x141ad2190
 namespace ns_BSAudioManager_StartAudioThread {
@@ -51,7 +52,6 @@ void AudioSystem::BSAudioManager_StartAudioThread() {
 
 // @f4 0x141ad23b0
 namespace ns_BSAudioManager_ClearMaps {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *instance, unsigned *fence);
@@ -258,9 +258,6 @@ inline MemoryManager& GetMemoryManager()
     return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
 }
 
-class BSTListHeapAllocator
-{
-};
 
 template <class T, class Allocator>
 class BSTList

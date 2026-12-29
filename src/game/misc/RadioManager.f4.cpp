@@ -24,6 +24,11 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/BSTSetKeyValuePolicy.h"
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
+#include "shared/ReferenceHandle.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140cc0bc0
 namespace ns_RadioManager_Reset {
@@ -195,10 +200,6 @@ public:
     if (lock)
       lock->UnlockWrite();
   }
-};
-class TESObjectREFR;
-struct ReferenceHandle {
-  unsigned value;
 };
 ReferenceHandle *TESObjectREFR_GetHandle(TESObjectREFR *, ReferenceHandle *);
 template <class T> struct RadioMap {
@@ -408,12 +409,6 @@ public:
 };
 
 
-template <class T>
-struct BSAutoLockWriteLockPolicy
-{
-    static void Lock(T& lock) { lock.LockForWrite(); }
-    static void Unlock(T& lock) { lock.UnlockWrite(); }
-};
 
 namespace BSCRC32
 {
@@ -465,7 +460,6 @@ struct BSTScatterTableEntry : Storage<Key, Value>
 };
 
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 template <class Key, class Value, template <class, class> class Storage, class HashPolicy, class Allocator,
           unsigned int N>
@@ -857,18 +851,7 @@ public:
 };
 
 
-template <class T> struct BSAutoLockWriteLockPolicy {
-    static void Lock(T& lock) { lock.LockForWrite(); }
-    static void Unlock(T& lock) { lock.UnlockWrite(); }
-};
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-private:
-    char formData[0x18];
-};
 
 class BGSMusicType : public TESForm, public BSIMusicType {};
 
@@ -950,7 +933,6 @@ void RadioManager::EnablePlayerRadio(bool enable, bool playMenuSound)
 
 // @f4 0x140cc1d40
 namespace ns_RadioManager_GetPlayerDistanceToTransmitter {
-class TESObjectREFR;
 
 template <int A, int B>
 class BSUntypedPointerHandle
@@ -960,12 +942,6 @@ public:
     BSUntypedPointerHandle(const BSUntypedPointerHandle& o) : iBits(o.iBits) {}
 };
 
-template <class T, class H>
-class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle(const BSPointerHandle& o) : H(o) {}
-};
 
 
 namespace BSCRC32
@@ -1168,12 +1144,6 @@ public:
 };
 struct TransmitterData {
   RadioMap<SceneChannel *> channels;
-};
-struct BSISoundOutputModel {
-  void *vtable;
-};
-struct BSISoundCategory {
-  void *vtable;
 };
 struct BGSSoundOutput : TESForm, BSISoundOutputModel {};
 struct CategoryForm : TESForm {
@@ -1946,12 +1916,6 @@ public:
 };
 
 
-template <class T>
-struct BSAutoLockWriteLockPolicy
-{
-    static void Lock(T& lock) { lock.LockForWrite(); }
-    static void Unlock(T& lock) { lock.UnlockWrite(); }
-};
 
 namespace BSCRC32
 {
@@ -1973,7 +1937,6 @@ class BSPointerHandle : public H
 {
 };
 
-class TESObjectREFR;
 
 // src: PC_PDB_2019 (class BSSoundHandle, 8 bytes)
 class BSSoundHandle
@@ -2150,13 +2113,6 @@ namespace BSCRC32
 }
 
 
-// src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSAutoLockWriteLockPolicy>)
-template <class T>
-struct BSAutoLockWriteLockPolicy
-{
-	static void Lock(T& arLock) { arLock.LockForWrite(); }
-	static void Unlock(T& arLock) { arLock.UnlockWrite(); }
-};
 
 template <int A, int B>
 class BSUntypedPointerHandle
@@ -2168,7 +2124,6 @@ public:
 	uint32_t iHandle;
 };
 
-class TESObjectREFR;
 
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H
@@ -2311,13 +2266,6 @@ namespace BSCRC32
 }
 
 
-// src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSAutoLockWriteLockPolicy>)
-template <class T>
-struct BSAutoLockWriteLockPolicy
-{
-	static void Lock(T& arLock) { arLock.LockForWrite(); }
-	static void Unlock(T& arLock) { arLock.UnlockWrite(); }
-};
 
 template <int A, int B>
 class BSUntypedPointerHandle
@@ -2329,7 +2277,6 @@ public:
 	uint32_t iHandle;
 };
 
-class TESObjectREFR;
 
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H
@@ -2495,10 +2442,6 @@ private:
 };
 
 
-template <class T> struct BSAutoLockWriteLockPolicy {
-    static void Lock(T& lock) { lock.LockForWrite(); }
-    static void Unlock(T& lock) { lock.UnlockWrite(); }
-};
 
 namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
@@ -2604,20 +2547,8 @@ void Update()
 
 // @f4 0x140cc57a0
 namespace ns_UpdateInteriorReception {
-// src: PC_PDB_2019 0x140cc57a0
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 
-class TESObjectREFR;
 
-class BSTObjectArenaScrapAllocBase {
-public:
-    BSTObjectArenaScrapAllocBase();
-    void* allocUnk;
-};
 
 struct BSTObjectArenaScrapAlloc {};
 
@@ -3243,18 +3174,6 @@ class BSTHashMap;
 template <class T0, class T1>
 struct BSTDefaultScatterTable;
 
-struct BSTScatterTableDefaultKVStorage {
-    template <class E>
-    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
-    template <class E>
-    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
-    template <class E, class K, class V>
-    static void Construct(E& entry, const K& key, const V& value)
-    {
-        entry.first = key;
-        entry.second = value;
-    }
-};
 
 template <class K, class V, class Storage>
 struct BSTScatterTableEntry {
@@ -4003,33 +3922,6 @@ public:
     void DecRefCount() { BSHandleRefObject::DecRefCount(); }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 template <unsigned int A, unsigned int B>
 class BSUntypedPointerHandle
@@ -4043,7 +3935,6 @@ class BSPointerHandle
 public:
     Handle kHandle;
 };
-class HandleManager;
 struct BSHandleEntry
 {
     unsigned int uiFlags;

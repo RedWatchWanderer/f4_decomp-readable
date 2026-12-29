@@ -3,6 +3,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "NiAVObject.h"
 
 // @f4 0x141c80c40
 namespace ns_NiPSysCollider_CopyMembers {
@@ -487,7 +488,6 @@ void NiPSysCollider::Update(void* unused, Handler* handler, uint16_t idx, Vec3* 
 namespace ns_NiPSysCollider_ProcessClone {
 class NiCloningProcess;
 class NiObject;
-class NiAVObject;
 class bhkBlendCollisionObject;
 class bhkLimitedHingeConstraint;
 class bhkNiCollisionObject;

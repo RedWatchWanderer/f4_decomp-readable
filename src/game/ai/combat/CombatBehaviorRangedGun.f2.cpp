@@ -10,6 +10,13 @@
 #include "shared/BGSEquipIndex.h"
 #include "shared/BGSObjectInstanceT.h"
 #include "shared/CombatBehaviorAction.h"
+#include "BSHandleRefObject.h"
+#include "shared/ActorStance.h"
+#include "BSFixedString.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "shared/CombatBehaviorStack.h"
+#include "shared/CombatBehaviorContext.h"
 
 // @f4 0x14088e990
 namespace ns_CombatBehaviorContextGun_Update {
@@ -39,19 +46,6 @@ public:
     unsigned int m_uiRefCount;
 };
 
-// The handled objects keep the free-list bits of their handle in the low bits of the count.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    __forceinline unsigned int DecRefCount()
-    {
-        const unsigned int uiCount = static_cast<unsigned int>(
-            _InterlockedExchangeAdd(reinterpret_cast<long*>(&m_uiRefCount), -1) - 1);
-        if ((uiCount & 0x3ff) == 0)
-            DeleteThis();
-        return uiCount;
-    }
-};
 
 // src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
 template <class T>
@@ -209,16 +203,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 ActorStance  (shared/ai/actordefshared.h)
-class ActorStance
-{
-public:
-    ActorStance() { }
-
-    unsigned char ucStance;                                     // +0x000
-    unsigned char ucStanceModifier;                             // +0x001
-    bool bMirrored;                                             // +0x002
-};
 
 // src: PC_PDB_2019 Actor  (game/ai/actor.h)
 class Actor : public TESObjectREFR
@@ -734,12 +718,7 @@ void CombatBehaviorContextGun::Update()
 // @f4 0x14088f7e0
 namespace ns_CombatBehaviorContextGun_CheckDetection {
 class TESObjectCELL;
-class BGSEquipIndex {
-public:
-  unsigned uiIndex;
-};
 
-class BSFixedString;
 
 class HandleManager;
 class BSHandleRefObject {
@@ -938,12 +917,6 @@ public:
   char formData[0x198];
   InstanceData weaponData;
 };
-template <class T> class BGSObjectInstanceT {
-public:
-  T *pObject;
-  typename T::InstanceData *pInstanceData;
-  bool IsChargingReload() const { return pInstanceData ? pInstanceData->IsChargingReload() : pObject->weaponData.IsChargingReload(); }
-};
 template <class T> class CombatBehaviorContext {
 public:
   static T *GetContext() throw();
@@ -999,12 +972,7 @@ bool CombatBehaviorContextGun::CheckDetection() const {
 // @f4 0x14088fb00
 namespace ns_CombatBehaviorContextGun_CheckShouldReload {
 class TESObjectCELL;
-class BGSEquipIndex {
-public:
-  unsigned uiIndex;
-};
 
-class BSFixedString;
 
 class HandleManager;
 class BSHandleRefObject {
@@ -1237,22 +1205,6 @@ namespace ns_CombatBehaviorGunBurstFire_Update {
 // no longer aims at anything, or no longer has to suppress.  Once the burst is over, the behaviour
 // restarts as soon as the cooldown has run.  The update itself is paced by its own timer.
 
-// The reference counted object behind a pointer handle: the low bits of the count are the count,
-// the rest belongs to the handle manager.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    unsigned int DecRefCount()
-    {
-        const unsigned int uiCount = static_cast<unsigned int>(
-            _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-
-        if ((uiCount & 0x3ff) == 0)
-            DeleteThis();
-
-        return uiCount;
-    }
-};
 
 // src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
 template <class T>
@@ -1302,22 +1254,9 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle() { }
-    BSPointerHandle(const BSPointerHandle& arHandle) : H(arHandle) { }
-    BSPointerHandle& operator=(const BSPointerHandle& arHandle)
-    {
-        H::operator=(arHandle);
-        return *this;
-    }
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
-class HandleManager;
 
 template <class T, class M>
 class BSPointerHandleManagerInterface
@@ -1330,14 +1269,6 @@ public:
 // The null actor handle (BSUntypedPointerHandle<21,5>::hNull).
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
 
-// src: PC_PDB_2019 CombatBehaviorStack  (game/ai/combat/combatbehaviorstack.h)
-class CombatBehaviorStack
-{
-public:
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize;
-    unsigned int uiSize;
-};
 
 // src: PC_PDB_2019 BSTTuple<T1,T2>  (bscore/bsttuple.h)
 template <class T1, class T2>
@@ -1529,10 +1460,6 @@ public:
     bool CheckRange();                      // 0x140ff2030
 };
 
-template <class TContext>
-class CombatBehaviorContext
-{
-};
 
 // src: PC_PDB_2019 CombatBehaviorContextGun  (game/ai/combat/combatbehaviorrangedgun.h)
 class CombatBehaviorContextGun : public CombatBehaviorContext<CombatBehaviorContextGun>
@@ -1664,12 +1591,7 @@ void CombatBehaviorGunBurstFire::Update()
 namespace ns_CombatBehaviorGunFire_Update {
 class TESObjectCELL;
 enum ATTACK_STATE_ENUM {};
-class BGSEquipIndex {
-public:
-  unsigned uiIndex;
-};
 
-class BSFixedString;
 
 class HandleManager;
 class BSHandleRefObject {
@@ -1876,11 +1798,6 @@ namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunBurstFire_Exit {
 class CombatBehaviorGunFire;
 extern void CombatBehaviorContextGun_StopFiring(CombatBehaviorGunFire*);
 
-struct CombatBehaviorStack {
-    unsigned char* pBuffer;
-    unsigned uiBufferSize;
-    unsigned uiSize;
-};
 
 struct BehaviorFrame {
     const void* node;

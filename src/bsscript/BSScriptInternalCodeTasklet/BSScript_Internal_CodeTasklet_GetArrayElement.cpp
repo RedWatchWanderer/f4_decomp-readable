@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <string.h>
+#include "shared/BSBitReader.h"
 
 int FormatTextBuffer(char* apBuffer, unsigned __int64 auiBufferSize, const char* apFormat, ...);
 
@@ -14,12 +15,6 @@ extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_e6f311d
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_f264e7f2_vftable[];   // CachedErrorMessageImpl<not an array lambda> table
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_char_vftable_2[];   // CachedErrorMessageImpl<char*> table
 
-class BSBitReader
-{
-public:
-    unsigned __int64* pPtr;        // +0x00
-    unsigned __int64 uiBitOffset;  // +0x08
-};
 
 struct BSTSmartPointerIntrusiveRefCount
 {

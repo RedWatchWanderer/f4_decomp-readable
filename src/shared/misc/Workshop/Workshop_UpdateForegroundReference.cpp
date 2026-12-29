@@ -4,6 +4,7 @@
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
 #include "Workshop_ContextData.h"
+#include "shared/hkDiagonalizedMassProperties.h"
 
 enum COL_LAYER
 {
@@ -52,7 +53,6 @@ struct hknpShapeQueryInfo;
 struct hknpQueryFilterData;
 struct hknpShapeCastQuery;
 struct hkGeometry;
-struct hkDiagonalizedMassProperties;
 
 namespace hknpCollisionDispatchType
 {

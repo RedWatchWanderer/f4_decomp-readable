@@ -11,6 +11,10 @@
 #include <stdint.h>
 #include "BSReadWriteLock.h"
 #include "shared/BSTArrayConstIterator.h"
+#include "NiPointer.h"
+#include "BSTArray_inst.h"
+#include "BSTSingletonSDM.h"
+#include "MemoryManager.h"
 
 // @f4 0x141ce6100
 namespace ns_BSTextureArray_StaticTexture_ctor {
@@ -593,8 +597,6 @@ namespace BSTextureArray
 // src: PDB 1.10.155 (the singleton instance pointer of MasterTextureDB)
 extern BSTextureArray::MasterTextureDB* BSTSingletonSDMBase_pinstanceS_BSTextureArray;
 
-template <class T>
-class NiPointer;
 
 namespace BSTextureArray
 {
@@ -615,30 +617,8 @@ namespace BSTextureArray
     };
 }
 
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-    ~BSTArray() {}
-};
 
-template <class T0, class T1>
-struct BSTSDMTraits
-{
-    unsigned char unknown000[0x1];
-};
 
-template <class T0>
-struct BSTSingletonSDMOpStaticBuffer
-{
-    BSTSingletonSDMOpStaticBuffer(const BSTSingletonSDMOpStaticBuffer<T0>&);
-    BSTSingletonSDMOpStaticBuffer() {}
-    ~BSTSingletonSDMOpStaticBuffer();
-    const BSTSingletonSDMOpStaticBuffer<T0>& operator=(const BSTSingletonSDMOpStaticBuffer<T0>&);
-
-    unsigned char unknown000[0x1];
-};
 
 template <class T0>
 struct BSTSingletonSDMBase : public T0, private BSTSingletonSDMOpStaticBuffer<BSTextureArray::MasterTextureDB>
@@ -948,7 +928,6 @@ void Owner::BSTextureArray_MasterTextureDB_AddToPendingMappings(void* value)
 
 // @f4 0x141ce9ef0
 namespace ns_BSTextureArray_MasterTextureDB_Create {
-class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence) throw();

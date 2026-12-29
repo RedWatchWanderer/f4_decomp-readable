@@ -38,12 +38,14 @@
 #include "NiExtraData.h"
 #include "NiTransform.h"
 #include "shared/BGSDefaultObjectManager.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/HandleManager.h"
+#include "shared/NiTObjectArray.h"
 
 // @f4 0x140d72380
 namespace ns_Actor_CanRun {
 class ActorValueInfo;
 class ActorValue { public: ActorValueInfo* unk00; ActorValueInfo* unk08; };
-template <class T> class BSTSingletonImplicit { public: static T& QInstance(); };
 class BaseExtraList {
 public:
     bool HasExtra(uint8_t type) const;
@@ -346,17 +348,6 @@ namespace ns_Actor_CalculateMountPointClear {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 
-template <class T> class NiPointer {
-public:
-  NiPointer() : pObject(0) {}
-  ~NiPointer() {
-    if (pObject)
-      pObject->DecRefCount();
-  }
-  T *operator->() const { return pObject; }
-  operator T *() const { return pObject; }
-  T *pObject;
-};
 
 class bhkCharacterController {
 public:
@@ -700,7 +691,6 @@ class BSAudioManager;
 class BGSLocation;
 class DialogueItem;
 class DialogueResponse;
-class HandleManager;
 class LipSynchAnim;
 class MenuTopicManager;
 class PlayerActor;
@@ -749,13 +739,6 @@ public:
     bool IsReady() const;
 };
 
-template<class TReferencedType, class THandleType> class BSPointerHandle : public THandleType
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& rhs) : THandleType(rhs) {}
-    BSPointerHandle& operator=(const BSPointerHandle& rhs) { this->iBits = rhs.iBits; return *this; }
-};
 
 // The handle manager's table entry: the entry's handle bits, then the object.
 struct BSHandleEntry
@@ -2230,17 +2213,6 @@ struct __declspec(align(16)) NiPoint3A : NiPoint3 {
     float Length() const { return sqrtf(x * x + y * y + z * z); }
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    void DecRefCount() {
-        unsigned count = _InterlockedDecrement(reinterpret_cast<long *>(&refCount));
-        if ((count & 0x3ff) == 0)
-            DeleteThis();
-    }
-    unsigned refCount;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -2252,7 +2224,6 @@ public:
 
 class TESPackage;
 class Actor;
-class AIProcess;
 
 struct SmartPtr;
 __declspec(noalias) bool ResolveHandle(const unsigned *, SmartPtr &);
@@ -2341,13 +2312,6 @@ public:
   unsigned iBits;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() {}
-  bool operator==(const BSPointerHandle &aRhs) const {
-    return this->iBits == aRhs.iBits;
-  }
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >
     ObjectRefHandle;
@@ -2460,9 +2424,6 @@ public:
   ActorValueInfo *health;
   char pad2[0x240 - 0xe0];
   ActorValueInfo *stamina;
-};
-template <class T> struct BSTSingletonImplicit {
-  static T &QInstance();
 };
 
 class BGSLoadGameSubBuffer {
@@ -3150,7 +3111,6 @@ enum ACTOR_LOS_LOCATION {
 };
 
 class Actor;
-class HandleManager;
 
 struct ReferenceCount {
     virtual ~ReferenceCount();
@@ -3773,16 +3733,6 @@ public:
     NiPoint3A operator-(const NiPoint3A& pt) const { return NiPoint3A(_mm_sub_ps(*this, pt)); }
 };
 
-// src: PDB 1.10.155 (DecRefCount): the low ten bits of the count word are the references
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, the conversion, operator->)
 template <class T>
@@ -3819,7 +3769,6 @@ public:
 };
 
 class Actor;
-class HandleManager;
 
 // src: PDB 1.10.155 (GetSmartPointer and its parameters)
 template <class T, class Manager>
@@ -4510,7 +4459,6 @@ unsigned int Actor::SetPathfindingGoalWithEvent(TESObjectREFR& arReference, floa
 namespace ns_Actor_DoApplyCriticalStage {
 class Actor;
 class ActorValueInfo;
-class BSExtraData;
 class BSFaceGenNiNode;
 class ExtraDataList;
 class NiNode;
@@ -4528,11 +4476,6 @@ public:
     ActorValueInfo* Paralysis;
 };
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class BGSBodyPartDefs {
 public:
@@ -4835,12 +4778,6 @@ public:
     }
 };
 
-template<class T> class NiTObjectArray {
-public:
-    virtual ~NiTObjectArray();
-    T *m_pBase;
-    unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
-};
 
 class NiNode : public NiAVObject {
 public:

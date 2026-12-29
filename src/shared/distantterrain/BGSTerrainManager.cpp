@@ -16,6 +16,9 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/PointerEntry.h"
 #include "shared/XMMATRIX.h"
+#include "shared/Vector3.h"
+#include "NiPointer.h"
+#include "Setting.h"
 
 // @f4 0x1407c0e20
 namespace ns_BGSTerrainManager_lambda_3917b636_operator_call {
@@ -830,9 +833,6 @@ struct CameraSettings {
 };
 extern float DEG_TO_RAD_BGSTerrainManager;
 extern CameraSettings* Main_spWorldRoot;
-struct Vector3 {
-    float x, y, z;
-};
 struct Point {
     float x, y;
     explicit Point(const Vector3& v) : x(v.x), y(v.y) {}
@@ -1114,34 +1114,6 @@ public:
     void *pReserved;
     unsigned int uiFlags;
     NiUpdateData() : fTime(0.0f), pCamera(0), pReserved(0), uiFlags(0) {}
-};
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-};
-template <class T>
-class NiPointer {
-public:
-    T *m_pObject;
-    NiPointer &operator=(T *a) {
-        if (m_pObject != a) {
-            T *old = m_pObject;
-            if (a)
-                a->IncRefCount();
-            m_pObject = a;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-    T *operator->() const { return m_pObject; }
 };
 class BSGeometry : public NiRefObject {
 public:
@@ -2780,15 +2752,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSTerrainManager()
 
 // @f4 0x142a67560
 namespace ns_init_bDisplayCloudLOD {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton

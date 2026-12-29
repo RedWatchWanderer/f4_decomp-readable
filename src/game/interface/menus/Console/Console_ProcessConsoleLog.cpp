@@ -1,8 +1,8 @@
 #include "f4_common.h"
 #include "BSTSingletonSDM.h"
 #include "Scaleform_GFx_Value.h"
+#include "shared/DynamicMemoryManagementPol.h"
 
-class DynamicMemoryManagementPol {};
 
 template <class T, int N, class Alloc>
 class BSStringT

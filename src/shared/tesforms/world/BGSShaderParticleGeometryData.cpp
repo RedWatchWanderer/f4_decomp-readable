@@ -9,6 +9,9 @@
 #include <float.h>
 #include "shared/BSFixedString_dtor_.h"
 #include "shared/ScrapBuffer.h"
+#include "shared/TESModel.h"
+#include "TESForm.h"
+#include "shared/IFormFactory.h"
 
 // @f4 0x14038e7e0
 namespace ns_BGSShaderParticleGeometryData_ctor {
@@ -282,14 +285,6 @@ public:
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);                           // looks a form up by its form ID
 
-class TESModel
-{
-public:
-    virtual ~TESModel();
-    void TESModel_LoadModelChunk(TESFile* file);                            // loads MODL/MODT
-
-    uint8_t pad08[0x30 - 0x08];
-};
 
 class BSFixedString
 {
@@ -923,26 +918,8 @@ void SETTING_VALUEArray::BSTArray_SETTING_VALUE_BSTArrayHeapAllocator_dtor()
 
 // @f4 0x140390160
 namespace ns_ConcreteFormFactory_BGSShaderParticleGeometryData_59_dtor {
-class TESForm;
 class BGSShaderParticleGeometryData;
 
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);

@@ -3,6 +3,8 @@
 #include <stdint.h>
 #include <string.h>
 #include <new>
+#include "shared/MemoryHeap.h"
+#include "shared/ScaleformHeap.h"
 
 // @f4 0x14239d8a0
 namespace ns_Scaleform_BufferedFile_ctor_SF_File {
@@ -139,22 +141,6 @@ Scaleform::BufferedFile::BufferedFile(Scaleform::File* pfile)
 
 // @f4 0x14239d9a0
 namespace ns_Scaleform_BufferedFile_dtor {
-class MemoryHeap {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0a();
-    virtual void Unk0b();
-    virtual void Free(void* memory);
-};
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern void* const Scaleform_BufferedFile_vftable[];
 
@@ -191,16 +177,6 @@ void Scaleform_BufferedFile_dtor(MovieResource* resource) {
 namespace ns_Scaleform_BufferedFile_scalar_deleting_dtor {
 struct ScaleformReference;
 
-struct ScaleformHeap {
-    typedef void (*FreeFunction)(ScaleformHeap*, void*);
-    const FreeFunction* dispatch;
-
-    void Free(void* memory)
-    {
-        const size_t freeSlot = 12;
-        dispatch[freeSlot](this, memory);
-    }
-};
 
 struct ResourceOwner {
     const void* const* dispatch;

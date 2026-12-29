@@ -8,6 +8,8 @@
 #include <string.h>
 #include "TESForm.h"
 #include <cstdint>
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x1403eb590
 namespace ns_TESObjectREFR_ctor {
@@ -119,10 +121,6 @@ public:
 template <int A, int B> class BSUntypedPointerHandle {
 public:
   unsigned int value;
-};
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() throw();
 };
 class HandleManager;
 class TESObjectREFR;
@@ -450,7 +448,6 @@ void TESObjectREFR::RemoveAllItems(TESObjectREFR* destination, ITEM_REMOVE_REASO
 // @f4 0x140401b90
 namespace ns_TESObjectREFR_AddObjecttoContainer {
 class TESBoundObject;
-class TESForm;
 class ExtraDataList { public: long references; };
 struct ExtraPointer {
     ExtraDataList* ptr;
@@ -528,7 +525,6 @@ struct BSHandleEntry {
 
 extern BSHandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {

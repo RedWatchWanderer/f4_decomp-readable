@@ -13,6 +13,9 @@
 #include "shared/Member8_Object.h"
 #include "shared/PolymorphicObject.h"
 #include "shared/RefCounted.h"
+#include "shared/ArrayEqualFunctor.h"
+#include "BSIntrusiveRefCounted.h"
+#include "shared/AStarSearchBase.h"
 
 // @f4 0x140780b80
 namespace ns_NavMeshSearchClosePoint_ctor {
@@ -2692,10 +2695,6 @@ template<class T, class E> struct CopyConstructNodeHelper {
     AStarNode<T,E>* Create() const { return rHeap.AllocateNode(rNodeData); }
 };
 
-class BSIntrusiveRefCounted {
-    unsigned uiRefCount;
-};
-class AStarSearchBase : public BSIntrusiveRefCounted {};
 template<class FirstType, class SecondType> struct BSTTuple {
     FirstType First;
     SecondType Second;
@@ -3365,9 +3364,6 @@ public:
 };
 template <class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
 
-template <class T, class Key> struct ArrayEqualFunctor {
-    bool operator()(const T& item, const Key& key) const { return item == key; }
-};
 template <class T, class Predicate, class Allocator, class Key>
 unsigned Find(const BSTArray<T, Allocator>& array, const Key& key, unsigned start, const Predicate& equals) {
     unsigned found = UINT32_MAX;
@@ -3722,12 +3718,6 @@ void ClearPagedQueue(PagedQueue* q, bool freeAll) {
 
 // @f4 0x140784ae0
 namespace ns_BSTObjectArena_ClearFront_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle {
-// The page allocator of an object arena: pages from the game heap.  src: modding community (Buffout 4 PDB)
-class BSTObjectArenaHeapAlloc {
-public:
-    // BSTObjectArenaHeapAlloc::Deallocate  // src: modding community (Buffout 4 PDB)
-    void BSTObjectArenaHeapAlloc_Deallocate(void* block);
-};
 
 // A stand-in for AStarNode<BSFastNavmeshTriLocation,BSFastNavmeshEdgeHandle> (96 bytes, the front pointer's step).  src: reasoned
 struct AStarNodeBSFastNavmeshTriLocationBSFastNavmeshEdgeHandleItem {
@@ -4221,14 +4211,6 @@ void* BSTObjectArena_Reserve_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(Qu
 
 // @f4 0x140785440
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_SetAllocSize {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -4249,14 +4231,6 @@ void Array::BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_SetAllocSize(
 
 // @f4 0x140785480
 namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_SetAllocSize {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {

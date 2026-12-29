@@ -7,6 +7,9 @@
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include <functional>
+#include "shared/NiColor.h"
+#include "NiPointer.h"
+#include "MemoryManager.h"
 
 // @f4 0x1428343c0
 namespace ns_NVFlex_DebrisInstanceNode_CreateClone {
@@ -396,12 +399,6 @@ uint64_t * NVFlex_DebrisInstanceNode_ctor_uint64(uint64_t *argument1,uint64_t ar
 // @f4 0x142834b30
 namespace ns_NVFlex_DebrisInstanceNode_CacheProperties {
 
-struct NiColor
-{
-    float r;
-    float g;
-    float b;
-};
 
 struct NiColorA
 {
@@ -414,15 +411,6 @@ struct NiColorA
     NiColorA(float fR, float fG, float fB, float fA) : r(fR), g(fG), b(fB), a(fA) {}
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-};
 
 class NiProperty
 {
@@ -612,7 +600,6 @@ namespace NVFlex
     };
 }
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern const void* NVFlex_DebrisInstanceNode_vftable[];

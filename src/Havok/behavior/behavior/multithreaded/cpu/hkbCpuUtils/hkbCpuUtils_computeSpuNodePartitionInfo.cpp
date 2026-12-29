@@ -2,6 +2,7 @@
 #include "hkPlanarPrelude.h"
 #include "hkbContext.h"
 #include "hkbGeneratorOutput.h"
+#include "shared/hkBitFieldStorage.h"
 
 template <typename T>
 class hkLocalBuffer
@@ -77,12 +78,6 @@ public:
     int m_numData;
 };
 
-template <typename Storage>
-struct hkBitFieldStorage
-{
-    Storage m_words;
-    int m_numBits;
-};
 
 template <typename Storage>
 class hkBitFieldBase

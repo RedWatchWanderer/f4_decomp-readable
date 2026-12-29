@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <cmath>
+#include "TESForm.h"
 
 // @f4 0x140b39340
 #pragma push_macro("SF_INLINE")
@@ -168,7 +169,6 @@ namespace BSContainer {
     };
 }
 
-class TESForm;
 class BGSPerk;
 
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator, BSTArrayBase::BSTArrayBase and their destructors, called by

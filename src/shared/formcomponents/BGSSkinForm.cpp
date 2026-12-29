@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <string.h>
 #include <stddef.h>
+#include "BaseFormComponent.h"
 
 // @f4 0x1401471d0
 namespace ns_BGSSkinForm_ctor {
@@ -40,8 +41,7 @@ void BGSSkinForm_ClearDataComponent()
 
 // @f4 0x140147210
 namespace ns_BGSSkinForm_CopyComponent {
-// src: FO4 RTTI identifies BaseFormComponent and BGSSkinForm.
-class BaseFormComponent{public:virtual ~BaseFormComponent();};class BGSSkinForm:public BaseFormComponent{public:void* skin;void CopyComponent(BaseFormComponent*);};void BGSSkinForm::CopyComponent(BaseFormComponent* value){BGSSkinForm* other=dynamic_cast<BGSSkinForm*>(value);if(other)skin=other->skin;}
+class BGSSkinForm:public BaseFormComponent{public:void* skin;void CopyComponent(BaseFormComponent*);};void BGSSkinForm::CopyComponent(BaseFormComponent* value){BGSSkinForm* other=dynamic_cast<BGSSkinForm*>(value);if(other)skin=other->skin;}
 }   // namespace ns_BGSSkinForm_CopyComponent
 
 // @f4 0x140147260

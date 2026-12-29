@@ -7,6 +7,7 @@
 #include <type_traits>
 #include "BSScrapArray.h"
 #include <new>
+#include "shared/BSTValueEventSink.h"
 
 // @f4 0x140a90060
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -66,7 +67,6 @@ template <class T> struct BSTOptional {
     }
   }
 };
-template <class Event> class BSTValueEventSink;
 template <>
 class BSTValueEventSink<IsPipboyActiveEvent> : public BSTEventSink<IsPipboyActiveEvent> {
 public:

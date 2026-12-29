@@ -14,6 +14,13 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/BSTSetKeyValuePolicy.h"
 #include "shared/VarType.h"
+#include "BSTEventSink.h"
+#include "BSTSingletonSDM.h"
+#include "TESForm.h"
+#include "BSTEventSource.h"
+#include "NiPointer.h"
+#include "TESObjectREFR.h"
+#include "shared/BSTScatterTableBase.h"
 
 // @f4 0x141326bb0
 namespace ns_GameScript_InventoryEventHandler_DropAllRunningData {
@@ -143,7 +150,6 @@ template <class Key, class Value> struct BSTScatterTableEntry {
   BSTScatterTableEntry *pNext;
 };
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-struct BSTScatterTableDefaultKVStorage {};
 template <class Key, class Value> class BSTScatterTable {
 public:
   typedef BSTScatterTableEntry<Key, Value> entry_type;
@@ -193,14 +199,7 @@ template <class Key, class Value>
 class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatterTableDefaultKVStorage,
                    public BSTScatterTable<Key, Value> {};
 
-template <class E> class BSTEventSink {
-public:
-  virtual ~BSTEventSink();
-};
-template <class T> struct BSTSingletonSDMOpStaticBuffer {};
 struct BSTSingletonSDMBase {};
-template <class T, template <class> class Policy>
-struct BSTSingletonSDM : public Policy<T>, public BSTSingletonSDMBase {};
 struct HolotapeChatterEvent;
 struct HolotapePlayEvent;
 struct TESContainerChangedEvent;
@@ -265,7 +264,6 @@ public:
 
 extern uint32_t BSTScatterTableKernel_deadbeef_uint_BSTSetKeyValuePolicy;
 
-class TESForm;
 
 namespace BSScript {
 class Object {
@@ -359,14 +357,7 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned __int64 value, unsigned int seed);
 }
 
-struct BSTScatterTableDefaultKVStorage {
-    template <class E>
-    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
-    template <class E>
-    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
-};
 
-struct BSTSetKeyValuePolicy {};
 
 template <class K, class V, class Storage>
 struct BSTScatterTableEntry {
@@ -1017,7 +1008,6 @@ struct BSTScatterTableDefaultHashPolicy<BSTSmartPointer<T, BSTSmartPointerIntrus
     }
 };
 
-class TESForm;
 
 namespace BSScript
 {
@@ -1521,13 +1511,11 @@ void GameScript::InventoryEventHandler::RemoveAllInventoryEventFilters(const BST
 namespace ns_GameScript_InventoryEventHandler_ProcessEvent_HolotapePlayEvent {
 typedef unsigned __int64 VMHandle;
 enum BSEventNotifyControl { kContinue, kStop };
-template <class E> class BSTEventSource;
 template <class E> class BSTEventSink {
 public:
   virtual ~BSTEventSink();
   virtual BSEventNotifyControl ProcessEvent(const E &, BSTEventSource<E> *);
 };
-class BSFixedString;
 class GameVM;
 class TESForm {
 public:
@@ -1543,10 +1531,6 @@ class TESObjectREFR {
 public:
   char formData[0x20];
   RefCountBase handleRef;
-};
-template <class T> class NiPointer {
-public:
-  T *ptr;
 };
 struct HolotapePlayEvent {
   TESForm *form;
@@ -1699,7 +1683,6 @@ InventoryEventHandler::ProcessEvent(const HolotapePlayEvent &arEvt,
 namespace ns_GameScript_InventoryEventHandler_ProcessEvent_TESEquipEvent {
 typedef unsigned __int64 VMHandle;
 enum BSEventNotifyControl { kContinue, kStop };
-template <class E> class BSTEventSource;
 template <class E> class BSTEventSink {
 public:
   virtual ~BSTEventSink();
@@ -2066,8 +2049,6 @@ bool BGSGameScriptInventoryEventHandler_lambda_ffd3f523_operator_call(Closure *s
 
 // @f4 0x141329f30
 namespace ns_BGSGameScriptInventoryEventHandler_lambda_fde5815b_operator_call {
-class TESForm;
-class TESObjectREFR;
 
 namespace BSCRC32
 {
@@ -2103,38 +2084,13 @@ struct BSTScatterTableDefaultHashPolicy
 {
 };
 
-template <typename K, typename V, typename P>
-struct BSTScatterTableEntry
-{
-    K key;
-    V value;
-    BSTScatterTableEntry* pNext;
-};
 
-template <typename Entry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 template <typename K, typename V, typename P, typename H, typename A, unsigned int N>
 struct BSTScatterTableTraits
 {
 };
 
-template <typename Traits>
-class BSTScatterTableBase
-{
-protected:
-    ~BSTScatterTableBase();
-
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-};
 
 template <typename T>
 class BSTSet : public BSTScatterTableBase<

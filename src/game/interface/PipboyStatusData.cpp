@@ -14,6 +14,13 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/ReadWriteLock.h"
+#include "shared/PipboyValue.h"
+#include "shared/FixedString.h"
+#include "shared/PipboyDataGroup.h"
+#include "TESForm.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "TESObjectREFR.h"
+#include "NiPointer.h"
 
 // @f4 0x140c442d0
 namespace ns_PipboyStatusData_lambda_3917b636_operator_call {
@@ -849,13 +856,6 @@ public:
 
 extern BSFixedString PipboyStatusData_IsDataUnavailableKeySC;
 
-class PipboyValue
-{
-public:
-    uint64_t m_unk00;
-    uint64_t m_unk08;
-    uint64_t m_unk10;
-};
 
 template <class T>
 class PipboyPrimitiveValue : public PipboyValue
@@ -1023,16 +1023,6 @@ private:
     Entry* entries;
 };
 
-class PipboyValue {
-public:
-    virtual ~PipboyValue();
-
-private:
-    unsigned id;
-    bool dirtyToGame;
-    bool dirtyToCompanion;
-    PipboyValue* parent;
-};
 
 template <class T>
 class PipboyPrimitiveValue : public PipboyValue {
@@ -1100,8 +1090,6 @@ enum BSEventNotifyControl {
     BSEventNotify_Stop = 1
 };
 
-template <class T>
-class BSTEventSource;
 
 // Event sink interface.  src: RTTI
 template <class T>
@@ -1255,30 +1243,6 @@ struct ModeChange;
 }
 class UserEventEnabledEvent;
 
-// The pip-boy data groups; their members are not modelled.  src: PC_PDB_2019 (PipboyDataGroup, 152 bytes)
-class PipboyDataGroup {
-public:
-    virtual ~PipboyDataGroup();
-
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-};
 
 // PipboyStatusData::IsPlayerDeadKeySC.
 extern const BSFixedString PipboyStatusData_IsPlayerDeadKeySC;
@@ -1319,8 +1283,6 @@ enum BSEventNotifyControl {
     BSEventNotify_Stop = 1
 };
 
-template <class T>
-class BSTEventSource;
 
 // Event sink interface.  src: RTTI
 template <class T>
@@ -1467,30 +1429,6 @@ struct ModeChange;
 }
 class UserEventEnabledEvent;
 
-// The pip-boy data groups; their members are not modelled.  src: PC_PDB_2019 (PipboyDataGroup, 152 bytes)
-class PipboyDataGroup {
-public:
-    virtual ~PipboyDataGroup();
-
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-};
 
 // PipboyStatusData::IsPlayerInDialogueKeySC.
 extern const BSFixedString PipboyStatusData_IsPlayerInDialogueKeySC;
@@ -1564,8 +1502,6 @@ enum BSEventNotifyControl {
     BSEventNotify_Stop = 1
 };
 
-template <class T>
-class BSTEventSource;
 
 // Event sink interface.  src: RTTI
 template <class T>
@@ -1593,19 +1529,6 @@ public:
     virtual bool Unk38(BIPED_OBJECT aeSlot);
 };
 
-// The form part of an object: the form ID at 0x14, the form type at 0x1a.  src: PC_PDB_2019 (TESForm)
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    void* pSourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t iInGameFormFlags;
-    uint8_t cFormType;
-    uint8_t unk1b;
-    uint32_t unk1c;
-};
 
 // An object with bounds; only the form part is modelled, and the armor's biped slots at 0x1e0.
 // src: PC_PDB_2019 (TESBoundObject, TESObjectARMO)
@@ -1716,30 +1639,6 @@ struct Event;
 }
 class MenuOpenCloseEvent;
 
-// The pip-boy data groups; their members are not modelled.  src: PC_PDB_2019 (PipboyDataGroup, 152 bytes)
-class PipboyDataGroup {
-public:
-    virtual ~PipboyDataGroup();
-
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-};
 
 // The pip-boy's status data.  src: PC_PDB_2019 (PipboyStatusData); only the sinks up to this one are modelled
 class PipboyStatusData : public PipboyDataGroup,
@@ -1780,8 +1679,6 @@ enum BSEventNotifyControl {
     BSEventNotify_Stop = 1
 };
 
-template <class T>
-class BSTEventSource;
 
 // Event sink interface.  src: RTTI
 template <class T>
@@ -1934,30 +1831,6 @@ struct ModeChange;
 }
 class UserEventEnabledEvent;
 
-// The pip-boy data groups; their members are not modelled.  src: PC_PDB_2019 (PipboyDataGroup, 152 bytes)
-class PipboyDataGroup {
-public:
-    virtual ~PipboyDataGroup();
-
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-};
 
 // PipboyStatusData::IsLoadingKeySC.
 extern const BSFixedString PipboyStatusData_IsLoadingKeySC;
@@ -2222,12 +2095,6 @@ public:
 extern "C" UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern "C" BSFixedString PipboyStatusData_IsMenuOpenKeySC;   // status member name
 
-class PipboyDataGroup
-{
-public:
-    virtual ~PipboyDataGroup();
-    char pad08[0x90];
-};
 
 class PipboyStatusData : public PipboyDataGroup
 {
@@ -2252,10 +2119,6 @@ void PipboyStatusData::UpdateMenuOpened()
 // @f4 0x140c45c30
 namespace ns_PipboyStatusData_UpdatePipboyNotEquipped {
 
-template <class T> struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
 class BGSInventoryItem {
 public:
@@ -2672,15 +2535,7 @@ uint8_t PipboyStatusData_IsObjectPipboy_BIPED_OBJECT(void* context, Object* obje
 
 // @f4 0x140c45ef0
 namespace ns_PipboyStatusData_IsInAnimation {
-class TESObjectREFR;
 
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 template <int INDEX_BITS, int AGE_SHIFT>
 class BSUntypedPointerHandle {
@@ -3510,7 +3365,6 @@ template void InstantiateVtable<PipboyStatusData>();
 namespace ns_PipboyStatusData_vector_deleting_dtor_5 {
 // src: RTTI and constructor signature for PipboyDataGroup
 class PipboyThrottleManager;
-class PipboyValue;
 struct PipboyValueChangedEvent;
 namespace LoadingStatusChanged { struct Event; }
 
@@ -3875,10 +3729,6 @@ void InitializeIsPlayerMovementLockedFixedString()
 
 // @f4 0x142a93930
 namespace ns_init_PipboyStatusData_IsPlayerPipboyLockedSC {
-struct FixedString
-{
-    const char* text;
-};
 
 extern FixedString PipboyStatusData_IsPlayerPipboyLockedSC;
 void BSFixedString_ctor_char(FixedString* destination, const char* text);

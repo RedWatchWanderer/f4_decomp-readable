@@ -5,12 +5,13 @@
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "NiBound.h"
+#include "shared/NiTFlags.h"
 // src: PDB 1.10.155 0x1402b3b00 (the target)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots and template arguments of the stand-in types; template parameter names are ours; bytes no member names are gaps named by their offset)
 class BSCombinedTriShape;
 class BSDynamicTriShape;
 class BSFadeNode;
-class BSFixedString;
 class BSGeometry;
 class BSGeometrySegmentData;
 class BSLines;
@@ -22,7 +23,6 @@ class BSSubIndexTriShape;
 class BSTriShape;
 class NiAVObject;
 class NiAlphaProperty;
-class NiBound;
 class NiCloningProcess;
 class NiControllerManager;
 class NiCullingProcess;
@@ -60,15 +60,6 @@ namespace BSSkin
 {
     class Instance;
 }
-// src: PDB 1.10.155 (class, member, method and parameter names, the size, 0x8)
-template <class T, class TOwner>
-class NiTFlags
-{
-public:
-    bool GetBit(unsigned __int64 aMask) const { return (Flags >> aMask) & 1; }
-
-    unsigned __int64 Flags;
-};
 
 // src: PDB 1.10.155 (the class template, from its instance NiPointer<BSGeometrySegmentData> (the parameter names are ours), the destructor, the constructors, the copy assignment, members at their offsets, the size, 0x8)
 template <class T0>

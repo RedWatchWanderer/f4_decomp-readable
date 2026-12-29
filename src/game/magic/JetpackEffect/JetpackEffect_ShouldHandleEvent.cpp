@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BSTEventSink.h"
 
 extern "C" int atexit(void (*)());
 
@@ -44,11 +45,6 @@ public:
 class BSInputEventSingleUser : public BSInputEventReceiver, public BSInputEventUser {
 };
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual void vf0();
-};
 
 class InputEvent {
 public:

@@ -8,6 +8,10 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "shared/NiBinaryStream.h"
+#include "NiObject.h"
+#include "shared/FixedString.h"
+#include "NiAVObject.h"
 
 // @f4 0x141c1c1c0
 namespace ns_NiMultiTargetTransformController_CopyMembers {
@@ -60,25 +64,6 @@ namespace ns_NiMultiTargetTransformController_LoadBinary {
 
 // Private stand-ins until include/ has the types.
 
-// src: CommonLibF4 NiBinaryStream.h (slots 00-06 and member)
-class NiBinaryStream
-{
-public:
-    struct BufferInfo;
-
-    virtual ~NiBinaryStream();                                      // 00
-    virtual operator bool() const = 0;                              // 01
-    virtual void Seek(ptrdiff_t numBytes) = 0;                      // 02
-    virtual size_t GetPosition() const;                             // 03
-    virtual void GetBufferInfo(BufferInfo& info);                   // 04
-    virtual size_t DoRead(void* buffer, size_t bytes) = 0;          // 05
-    virtual size_t DoWrite(const void* buffer, size_t bytes) = 0;   // 06
-
-    // Reads the bytes and advances the stream's position by what was read.
-    void Read(void* buffer, size_t bytes) { absoluteCurrentPos += DoRead(buffer, bytes); }
-
-    size_t absoluteCurrentPos;   // 08
-};
 
 class NiAVObject;
 
@@ -112,14 +97,6 @@ public:
     NiTFlags<uint64_t, NiAVObject> flags;   // 108
 };
 
-// src: RTTI (NiObject)
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
 
 // src: RTTI (NiInterpController; NiObject's line first)
 class NiInterpController : public NiObject
@@ -450,14 +427,6 @@ namespace ns_NiMultiTargetTransformController_GetInterpolatorID {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-// Private stand-ins until include/ has the types.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
 
 // src: CommonLibF4 BSFixedString.h (RTTI names it as a template argument)
 class BSFixedString
@@ -495,9 +464,6 @@ const char* NiMultiTargetTransformController::NiMultiTargetTransformController_G
 // @f4 0x141c1c800
 namespace ns_NiMultiTargetTransformController_GetInterpolatorIndex {
 struct StringEntry;
-struct FixedString {
-    StringEntry* entry;
-};
 
 struct NamedTarget {
     void* dispatch;
@@ -550,14 +516,6 @@ public:
 
 extern uint16_t NiInterpController_INVALID_INDEX;   // the invalid interpolator index
 
-// src: RTTI (NiObject)
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
 
 // src: RTTI (NiAVObject; base NiObjectNET); name after CommonLibF4 NiObjectNET.h
 class NiAVObject : public NiObject
@@ -646,11 +604,6 @@ struct NiQuatTransform
 
 
 
-struct NiAVObject
-{
-    char pad[0x30];
-    NiTransform m_kLocal;
-};
 
 struct NiMultiTargetTransformController
 {
@@ -710,14 +663,6 @@ namespace ns_NiMultiTargetTransformController_CreateBlendInterpolator {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-// Private stand-ins until include/ has the types.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
 
 // src: RTTI (NiBlendTransformInterpolator)
 class NiBlendTransformInterpolator : public NiObject

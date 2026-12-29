@@ -630,7 +630,6 @@ struct hkArrayUtil
     static void _reserveMore(hkMemoryAllocator& allocator, void* array, int elemSize);
 };
 
-struct hkContainerHeapAllocator { };
 
 template <typename T, typename A>
 class hkArray
@@ -651,13 +650,6 @@ public:
     int m_capacityAndFlags;
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    short m_memSizeAndFlags;
-    short m_referenceCount;
-};
 
 class hkaSkeleton : public hkReferencedObject
 {
@@ -1151,9 +1143,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIn
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct hkBool {
-    char m_bool;
-};
 
 struct hkLifoAllocatorState {
     void* vtable;
@@ -1215,7 +1204,6 @@ Object* hkBitFieldInplaceStorage_8_ctor(Object* apArg1, void* apArg2, int apArg3
 
 // @f4 0x1418880c0
 namespace ns_hkBitFieldStorage_ctor {
-struct hkResult { hkResult() {} int res; };
 class hkMemoryAllocator;
 struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator& alloc, void* arr, int n, int elemSize); };
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -1429,13 +1417,6 @@ void hkBitFieldBase_hkBitFieldInplaceStorage_8_dtor(ValueBuffer* buffer)
 namespace ns_hkBitFieldInplaceStorage_8_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141888340)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1465,9 +1446,6 @@ template struct hkArray<Elem>;
 
 // @f4 0x1418883a0
 namespace ns_hkBitFieldStorage_dtor {
-struct hkContainerHeapAllocator
-{
-};
 
 class hkMemoryAllocator
 {
@@ -1520,13 +1498,6 @@ hkBitFieldStorage<hkInplaceArray<unsigned int, 8, hkContainerHeapAllocator> >::~
 namespace ns_hkInplaceArray_unsigned_int_8_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141888400)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1558,13 +1529,6 @@ template struct hkArray<Elem>;
 namespace ns_hkInplaceBitField_256_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141888460)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1814,7 +1778,6 @@ template class hkArrayBase<FlagByte>;
 
 // @f4 0x1418887b0
 namespace ns_hkArrayBase_hkBool_reserve {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -1849,7 +1812,6 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 
 // @f4 0x141888800
 namespace ns_hkArrayBase_hkQsTransformf_reserve {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -1884,13 +1846,9 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 
 // @f4 0x141888850
 namespace ns_hkArrayBase_short_setSize_hkaSkeletonUtils {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
 struct Elem {
     uint8_t unk00[2];
@@ -2135,24 +2093,9 @@ void hkArrayBase<hkBool>::_setSize(hkMemoryAllocator& alloc, int n, hkBool const
 
 // @f4 0x141888940
 namespace ns_hkArrayBase_hkQsTransformf_setSize_hkaSkeletonUtils {
-struct hkResult {
-    int m_enum;
-    hkResult() {}
-    hkResult(int e) : m_enum(e) {}
-};
 
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-};
 
-class hkQsTransformf {
-    float m_data[12];
-};
 
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqElem, int sizeElem);
-};
 
 template <typename T>
 class hkArrayBase {
@@ -2206,7 +2149,6 @@ void hkBitFieldBase_hkBitFieldInplaceStorage_8_assignAll(BitField* field, int bi
 namespace ns_hkBitFieldBase_hkBitFieldInplaceStorage_8_assignRange {
 typedef uint32_t hkUint32;
 
-struct hkContainerHeapAllocator;
 
 template<typename T, typename Allocator>
 class hkArray
@@ -2333,17 +2275,6 @@ struct hkArrayUtil {
     static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
 };
 struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };   // hkContainerTempAllocator::s_alloc
-struct hkContainerTempAllocator { static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; } };
-template <typename T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    void clear() { m_size = 0; }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 template <typename T, typename Allocator>
 class hkArray : public hkArrayBase<T> {
 public:
@@ -2378,18 +2309,7 @@ void hkArray<short, hkContainerHeapAllocator>::setSize(int size) {
 
 // @f4 0x141888df0
 namespace ns_hkArray_hkBool_hkContainerHeapAllocator_setSize_hkaSkeletonUtils {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 class hkMemoryAllocator
 {
@@ -2447,11 +2367,6 @@ public:
     int m_capacityAndFlags;
 };
 
-class hkBool
-{
-public:
-    char m_bool;
-};
 
 struct hkContainerHeapAllocator
 {
@@ -2487,10 +2402,6 @@ template void hkArray<hkBool, hkContainerHeapAllocator>::setSize(int n, hkBool c
 // @f4 0x141888e80
 namespace ns_hkArray_hkQsTransformf_hkContainerHeapAllocator_setSize_hkaSkeletonUtils {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -2500,13 +2411,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[48];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {

@@ -23,6 +23,9 @@
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
 #include "shared/ShowingLongSubtitleEvent.h"
+#include "Setting.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
 
 // @f4 0x140a1b6c0
 namespace ns_HUDCompass_lambda_3917b636_operator_call {
@@ -508,10 +511,6 @@ struct ArrayAllocatorCall
     EntryArray* array;
 };
 
-struct ArrayCount
-{
-    uint32_t value;
-};
 
 uint32_t BSTArrayBase_AddUninitialized(ArrayCount* count, ArrayAllocatorCall* allocator, uint32_t capacity, uint32_t stride);
 
@@ -1490,11 +1489,6 @@ void* BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_ctor(void* apArg1
 
 // @f4 0x140a1e380
 namespace ns_BSTValueEventSink_ShowingLongSubtitleEvent_ctor {
-// Value event ShowingLongSubtitleEvent.  src: RTTI
-class ShowingLongSubtitleEvent {
-public:
-    bool value;
-};
 
 // Request sent to the value source asking it to resend its current value.  src: RTTI
 template <class T>
@@ -1999,12 +1993,6 @@ namespace ns_HUDCompass_dtor {
 // BSTEventSource_ShowingLongSubtitleEvent_UnregisterSink) and drops its stored value. Record name unknown.
 // src: RTTI (BSTEventSink<ShowingLongSubtitleEvent>, BSTValueEventSink<ShowingLongSubtitleEvent>)
 
-// src: RTTI (ShowingLongSubtitleEvent)
-class ShowingLongSubtitleEvent
-{
-public:
-    bool showing;
-};
 
 struct EventSource
 {
@@ -2124,13 +2112,11 @@ void HUDCompassBase_dtor(MemberChain* object)
 // @f4 0x140a1f140
 namespace ns_BSTEventSink_ShowingLongSubtitleEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class ShowingLongSubtitleEvent;
 
 // src: RTTI (BSTEventSink<ShowingLongSubtitleEvent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -2162,7 +2148,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
@@ -3178,7 +3163,6 @@ extern "C" {
 void BSTArrayBase_InitialReserve(void* self, void* functor, uint32_t count, uint32_t itemSize);
 }
 
-class BSScrapArrayAllocator {};
 
 // BSTArray_HUDCompassMarker_BSScrapArrayAllocator_InitialReserve: grow a BSTArray using a scrap-array allocator functor.
 void BSTArray_HUDCompassMarker_BSScrapArrayAllocator_InitialReserve(BSScrapArrayAllocator* self, uint32_t count)
@@ -3623,18 +3607,8 @@ enum BSEventNotifyControl {
     BSEventNotifyControl_Stop = 1
 };
 
-template <class Event>
-class BSTEventSource;
 
-// Receives events of one type.  src: RTTI
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(Event& event, BSTEventSource<Event>* source) = 0;
-};
 
-class ShowingLongSubtitleEvent;
 
 namespace BSTGlobalEvent {
 // Sent when the singletons are torn down.  src: RTTI
@@ -4453,15 +4427,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDCompass()
 
 // @f4 0x142a78990
 namespace ns_init_bCompMarkerLog {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton

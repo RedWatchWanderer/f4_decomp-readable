@@ -29,6 +29,13 @@
 #include "shared/ManagedObject.h"
 #include "shared/Part.h"
 #include "shared/RefCounted.h"
+#include "ENUM_FORM_ID.h"
+#include "shared/FixedString.h"
+#include "Actor.h"
+#include "shared/HandleManager.h"
+#include "BSTEventSource.h"
+#include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140beddf0
 namespace ns_WorkshopMenu_lambda_3917b636_operator_call {
@@ -329,8 +336,6 @@ void WorkshopMenu_ResetOnInput(Object* apThis)
 
 // @f4 0x140bf2130
 namespace ns_WorkshopMenu_CheckAndSetItemForPlacement {
-class Actor;
-class HandleManager;
 
 // src: PC_PDB_2019 NiPointer (reference-counted smart pointer)
 template <class T>
@@ -507,7 +512,6 @@ struct PickRefUpdateEvent {
 };
 
 enum BSEventNotifyControl { kContinue };
-template <class T> class BSTEventSource;
 template <class T> class BSTEventSink {
 public:
     virtual ~BSTEventSink();
@@ -531,7 +535,6 @@ private:
     bool powerConnectionContext;
 };
 
-class BSFixedString;
 enum UI_MESSAGE_TYPE { kUpdate = 6 };
 class BSUIMessageData {
 public:
@@ -777,19 +780,6 @@ public:
     BSPointerHandle<TESObjectREFR> QActivatePickRef() const;
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 class TESObjectREFR
 {
@@ -1600,16 +1590,6 @@ public:
     }
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle {
@@ -4038,12 +4018,6 @@ namespace ns_BSTArray_Add_WorkshopMenuItemLoadTask {
 // src: PC_PDB_2019 0x140bfba90
 // src: public symbol BSTArray Add of a workshop menu item load task and a point
 
-struct NiPoint3
-{
-    float x;  // 0x00
-    float y;  // 0x04
-    float z;  // 0x08
-};
 
 class WorkshopMenuItemLoadTask;
 
@@ -4152,7 +4126,6 @@ template <class K, class V> struct BSTTuple {
 
 typedef BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3> LoadTaskItem;
 
-template <class T, class Allocator> class BSTArray;
 
 template <>
 class BSTArray<LoadTaskItem, BSTArrayHeapAllocator> : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -4236,7 +4209,6 @@ void BSTArray_ConditionalRemove_nsInventory3DManager(LoadTaskList *self, const R
 
 // @f4 0x140bfbe00
 namespace ns_BSTArray_ConstructItems_DisplayItemModel {
-class TESObjectREFR;
 struct BaseLoadedInventoryModel;
 extern void BaseLoadedInventoryModel_ctor_WorkshopMenu(BaseLoadedInventoryModel*, const BaseLoadedInventoryModel&) throw();
 
@@ -4350,7 +4322,6 @@ void BSTArray<LoadEntry, BSTArrayHeapAllocator>::ConstructItems<WorkshopTask*, N
 
 // @f4 0x140bfc030
 namespace ns_Find_lambda_09f6a210 {
-struct TESObjectREFR;
 
 struct BaseLoadedInventoryModel {
     BaseLoadedInventoryModel(const BaseLoadedInventoryModel&);
@@ -4416,7 +4387,6 @@ unsigned int Find_lambda_09f6a210(
 
 // @f4 0x140bfc110
 namespace ns_Find_lambda_75145c06 {
-struct TESObjectREFR;
 
 struct BaseLoadedInventoryModel {
     BaseLoadedInventoryModel(const BaseLoadedInventoryModel&);
@@ -4504,12 +4474,6 @@ public:
     T* m_pObject;
 };
 
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() : x(0), y(0), z(0) {}
-    NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
-};
 
 template <class A, class B> struct BSTTuple {
     A First;
@@ -4741,7 +4705,6 @@ uint32_t TupleArray::BSTArray_ForEach_nsInventory3DManager(const AddTaskFunctor&
 
 // @f4 0x140bfc540
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_039ecf35 {
-enum ENUM_FORM_ID : int32_t {};
 
 struct WorkshopExtra {
     uint8_t unknown00[0x40];
@@ -5192,10 +5155,6 @@ void TESDataHandler_ForEachFormOfType_lambda_9d17101f(ListOwner* owner, int inde
 
 // @f4 0x140bfca20
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_bd00ecd3 {
-struct TESForm
-{
-    uint8_t pad;
-};
 
 struct Item
 {
@@ -6484,9 +6443,6 @@ uint64_t nsInventory3DManager_WorkshopMenuItemLoadTask_ctor(uint64_t arg1, uint6
 
 // @f4 0x140bfe960
 namespace ns_nsWorkshopMenu_WorkshopMenuPromptRequest_ctor {
-struct FixedString {
-    const char* text;
-};
 
 struct WorkshopMenuPromptRequest {
     const void* dispatch;

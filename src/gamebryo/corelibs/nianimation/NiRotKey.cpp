@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/NiRotKey in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
+#include "shared/NiAnimationKey.h"
 
 // @f4 0x141c2dbf0
 namespace ns_NiRotKey_RegisterLoader {
@@ -155,11 +156,6 @@ public:
     NiQuaternion(float fw, float fx, float fy, float fz);
 };
 
-class NiAnimationKey
-{
-public:
-    float m_fTime;
-};
 
 class NiRotKey
 {

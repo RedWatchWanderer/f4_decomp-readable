@@ -16,6 +16,9 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "shared/BGSEquipIndex.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/BGSObjectInstance.h"
 
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts,
 // virtual slots and template arguments of the stand-in types; template parameter names are ours as
@@ -73,12 +76,6 @@ enum REMOVE_TYPE
     REMOVE_TYPE_COUNT = 7
 };
 
-// src: PDB 1.10.155 (class, the constructor, members, static members; the size, 0x4)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 // a .data global with no name in the shared map: the default equip index (BGSEquipIndex_DEFAULT, src: PDB 1.10.155)
 extern const BGSEquipIndex BGSEquipIndex_DEFAULT;
@@ -255,13 +252,6 @@ namespace BSContainer
 }
 
 
-// src: PDB 1.10.155 (the read-lock policy: its two static members)
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
 // src: PDB 1.10.155 (class template, member, the destructor, the comparison, the dereference and the increment)
 template <class T>
@@ -833,15 +823,6 @@ class TESNPC : public TESBoundObject
 {
 };
 
-// src: PDB 1.10.155 (constructor from an object and its instance data; the destructor is the compiler's)
-class BGSObjectInstance
-{
-public:
-    BGSObjectInstance(TESForm* apObject, TBO_InstanceData* apInstanceData);
-
-    TESForm* pObject;
-    BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> spInstanceData;
-};
 
 // src: PDB 1.10.155 (bases, PlayPickUpSound in slot 198, DropObject in slot 235, the size, 0x490, and
 // the methods with their parameters)

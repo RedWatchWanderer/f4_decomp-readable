@@ -2,6 +2,8 @@
 #include "NiMatrix3.h"
 #include <float.h>
 #include "Actor.h"
+#include "AIProcess.h"
+#include "TESObjectREFR.h"
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 template <class T> class NiPointer {
@@ -56,8 +58,6 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
   return spSmartPointerOut.m_pObject != 0;
 }
 
-class AIProcess;
-class Actor;
 class BGSLocation;
 class Calendar;
 class CombatGroup;
@@ -65,7 +65,6 @@ class PlayerCharacter;
 class ProcessLists;
 class TES;
 class TESObjectCELL;
-class TESObjectREFR;
 class TESWorldSpace;
 class bhkCharacterController;
 struct PositionPlayerEvent;

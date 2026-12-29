@@ -12,6 +12,7 @@
 #include "Setting.h"
 #include <stdlib.h>
 #include "shared/BSShapeConstructor.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x141d03be0
 namespace ns_BSShapeConstructor_dtor {
@@ -555,13 +556,6 @@ void AllocateSufficient_NiPoint3_BSScrapArrayAllocator(uint64_t arg1, uint64_t a
 
 // @f4 0x141d08be0
 namespace ns_BSTArray_NiColorA_BSScrapArrayAllocator_Add {
-// NiColorA
-struct NiColorA {
-    uint32_t value0;
-    uint32_t value1;
-    uint32_t value2;
-    uint32_t value3;
-};
 class ScrapHeap;
 
 // BSTArray<NiColorA, BSScrapArrayAllocator>
@@ -666,13 +660,6 @@ namespace ns_BSTArray_unsigned_char_BSScrapArrayAllocator_SetSize {
 struct Uchar;  // uchar
 class ScrapHeap;
 
-// BSScrapArrayAllocator: a BSTArray block taken from a scrap heap.
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* heap;
-    void* data;
-    uint32_t capacity;
-};
 // BSScrapArrayAllocator::Allocate  // src: modding community (Buffout 4 PDB)
 bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* allocator, uint32_t count, uint32_t itemSize);
 // BSScrapArrayAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
@@ -710,16 +697,8 @@ bool UcharArrayScrap::SetSize(uint32_t newSize)
 
 // @f4 0x141d08e10
 namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_SetSize {
-struct NiPoint3;  // NiPoint3
 class ScrapHeap;
 
-// BSScrapArrayAllocator: a BSTArray block taken from a scrap heap.
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* heap;
-    void* data;
-    uint32_t capacity;
-};
 // BSScrapArrayAllocator::Allocate  // src: modding community (Buffout 4 PDB)
 bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* allocator, uint32_t count, uint32_t itemSize);
 // BSScrapArrayAllocator::Reallocate  // src: modding community (Buffout 4 PDB)

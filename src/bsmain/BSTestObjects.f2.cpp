@@ -12,6 +12,8 @@
 #include <intrin.h>
 #include <math.h>
 #include <string.h>
+#include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x141cdef00
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -33,23 +35,6 @@ public:
     float a;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* pkObject) {
-        T* pkOld = m_pObject;
-        if (pkOld != pkObject) {
-            if (pkObject)
-                pkObject->IncRefCount();
-            m_pObject = pkObject;
-            if (pkOld)
-                pkOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 class BSTriShape;
 
@@ -99,27 +84,6 @@ public:
 };
 
 
-class NiAVObject {
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    void* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    void* m_spCollisionObject;
-    uint64_t m_uFlags;
-    uint64_t uiUserData;
-    float fFadeAmount;
-    uint8_t eMultType;
-    uint8_t cMeshLODFadingLevel;
-    uint8_t ucCurrentMeshLODLevel;
-    uint8_t ucPreviousMeshLODLevel;
-};
 
 class BSTriShape : public NiAVObject {
 public:
@@ -351,7 +315,6 @@ struct BSShaderResourceManager {
 };
 extern BSShaderResourceManager *IRendererResourceManager_pInstance;
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *, int *);

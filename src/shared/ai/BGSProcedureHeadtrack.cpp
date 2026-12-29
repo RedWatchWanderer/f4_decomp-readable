@@ -19,6 +19,12 @@
 #include "shared/ManagedObject.h"
 #include "shared/PolymorphicObject.h"
 #include "BSFixedString.h"
+#include "shared/HashEntry.h"
+#include "shared/Form.h"
+#include "TESForm.h"
+#include "shared/BGSProcedureParamInfo.h"
+#include "shared/RefCountedObject.h"
+#include "MemoryManager.h"
 
 // @f4 0x14000f410
 namespace ns_BGSProcedureHeadtrack_lambda_3917b636_operator_call {
@@ -69,7 +75,6 @@ unsigned int BGSProcedureHeadtrack_GetNumParamsExpected(const BGSProcedureHeadtr
 // @f4 0x14000f870
 namespace ns_BGSProcedureHeadtrack_InitSDM {
 class BGSProcedureHeadtrack; // src: RTTI
-class IProcedure;            // src: RTTI
 
 class BSFixedString // src: RTTI
 {
@@ -517,10 +522,6 @@ int BGSProcedureHeadtrack_lambda_813de76c_operator_call(Node* node)
 
 // @f4 0x14000fef0
 namespace ns_BGSProcedureHeadtrack_lambda_38ec6f9a_operator_call {
-struct Form {
-    char pad00[0x1a];
-    uint8_t formType;  // 1A
-};
 // Handle a form of the wanted type.
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* target, Form* const* form);
 
@@ -545,7 +546,6 @@ uint32_t LocalVisitor::BGSProcedureHeadtrack_lambda_38ec6f9a_operator_call(Form*
 // @f4 0x14000ff60
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ConstructItems_EquippedItem {
 class BGSEquipSlot;
-class TESForm;
 class TBO_InstanceData;
 class BGSObjectInstance;
 extern void BGSObjectInstance_ctor(BGSObjectInstance*, const BGSObjectInstance&) throw();
@@ -597,7 +597,6 @@ void BSTArray<EquippedItem,BSScrapArrayAllocator>::ConstructItems<const Equipped
 // @f4 0x14000ffe0
 namespace ns_BSTArray_ConstructItems_EquippedWeapon {
 class BGSEquipSlot;
-class TESForm;
 class TBO_InstanceData;
 class BGSObjectInstance;
 extern void BGSObjectInstance_ctor(BGSObjectInstance*, const BGSObjectInstance&) throw();
@@ -950,11 +949,6 @@ const void** AutoRegisterFactory_BGSProcedureHeadtrack(const void** creator, con
 namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureHeadtrackParamTypes_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedureTyped<BGSProcedureBase, kProcedureHeadtrackParamTypes>)
 
-struct BGSProcedureParamInfo
-{
-    const char* name;
-    uint32_t type;
-};
 
 extern const BGSProcedureParamInfo kProcedureHeadtrackParamTypes[];
 
@@ -1099,11 +1093,6 @@ BGSProcedureBase::BGSProcedureBase() : enabled(false) {}
 namespace ns_BGSProcedureHeadtrack_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedureHeadtrack)
 
-struct BGSProcedureParamInfo
-{
-    const char* name;
-    uint32_t type;
-};
 
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -1156,10 +1145,6 @@ BGSProcedureHeadtrack::BGSProcedureHeadtrack()
 
 // @f4 0x140010920
 namespace ns_EquippedItem_ctor_BGSProcedureHeadtrack {
-struct RefCountedObject {
-    void* vtable;
-    long refCount;
-};
 
 struct CopyState {
     uint8_t base[0x10];
@@ -1500,7 +1485,6 @@ void BGSProcedureBase_ParameterArray_dtor(Arr* self)
 
 // @f4 0x140010eb0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureHeadtrack {
-class IProcedure;
 
 template <class Product>
 struct IBSTCreator
@@ -1508,7 +1492,6 @@ struct IBSTCreator
     virtual ~IBSTCreator() {}
 };
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -1530,7 +1513,6 @@ IBSTCreator<IProcedure>* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureHe
 
 // @f4 0x140010f00
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureHeadtrack {
-class IProcedure;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1732,7 +1714,6 @@ void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_scalar_deleting_dtor(Polymo
 
 // @f4 0x140011140
 namespace ns_BSTDerivedCreator_BGSProcedureHeadtrack_IProcedure_scalar_deleting_dtor {
-class IProcedure;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1813,7 +1794,6 @@ void* BSResource_Entry_scalar_deleting_dtor_LipSynchAnim(void* object, uint32_t 
 
 // @f4 0x140011250
 namespace ns_IBSTCreator_IProcedure_scalar_deleting_dtor {
-class IProcedure;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -2047,23 +2027,8 @@ void* IProcedureTreeExecState_scalar_deleting_dtor(PolymorphicObject* object, ui
 
 // @f4 0x140011500
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_Add {
-class BSTArrayBase final {
-public:
-    struct __declspec(align(8)) IAllocatorFunctor {
-    public:
-        virtual ~IAllocatorFunctor() throw() {}
-    };
-    uint32_t AddUninitialized(IAllocatorFunctor&, uint32_t, uint32_t) throw();
-    uint32_t size;
-};
 
-class BSScrapArrayAllocator {};
 
-template <class T> struct __declspec(align(8)) BSTArrayAllocatorFunctor : public BSTArrayBase::IAllocatorFunctor {
-public:
-    BSTArrayAllocatorFunctor(T* a) : allocator(a) {}
-    T* allocator;
-};
 
 struct Item {
     void* p0;
@@ -2109,23 +2074,8 @@ uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Outer* self, Item* src)
 
 // @f4 0x1400115b0
 namespace ns_BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add {
-class BSTArrayBase final {
-public:
-    struct __declspec(align(8)) IAllocatorFunctor {
-    public:
-        virtual ~IAllocatorFunctor() throw() {}
-    };
-    uint32_t AddUninitialized(IAllocatorFunctor&, uint32_t, uint32_t) throw();
-    uint32_t size;
-};
 
-class BSScrapArrayAllocator {};
 
-template <class T> struct __declspec(align(8)) BSTArrayAllocatorFunctor : public BSTArrayBase::IAllocatorFunctor {
-public:
-    BSTArrayAllocatorFunctor(T* a) : allocator(a) {}
-    T* allocator;
-};
 
 struct Item {
     void* p0;
@@ -2566,11 +2516,6 @@ void BSTHashMapBase_GetAt_IProcedure(Object* apArg1)
 
 // @f4 0x140011a30
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2 {
-struct HashEntry {
-    uint64_t key;
-    void* value;
-    HashEntry* next;
-};
 
 struct HashTable {
     uint32_t field_0;
@@ -3384,7 +3329,6 @@ namespace ns_BSTSingletonImplicit_QInstance_IProcedure {
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-class IProcedure;
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_IProcedure;
@@ -3698,16 +3642,8 @@ bool BSTFactoryManager_RegisterFactory_IProcedure(uint64_t* object, uint64_t sou
 namespace ns_BSTScatterTableBase_Rehash_IProcedure {
 // src: PC_PDB_2019 0x140012400
 
-class IProcedure;
 
-template <class T>
-struct IBSTCreator
-{
-};
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy

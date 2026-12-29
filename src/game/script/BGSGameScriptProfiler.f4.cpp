@@ -14,6 +14,7 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1413423b0
 namespace ns_GameScript_Profiler_DropAllRunningData {
@@ -211,8 +212,6 @@ public:
     bool WriteEntry(const char* entry, bool flush);
 };
 
-// src: PC_PDB_2019 0x141345e60, 0x141348280
-struct BSTScatterTableDefaultKVStorage {};
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy {};
@@ -327,8 +326,6 @@ struct BSTTuple {
     Second second;
 };
 
-template <class Element, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 namespace BSScript {
 class IProfilePolicy {
@@ -719,7 +716,6 @@ public:
     BSLog(const char* apName, const char* apDir, bool abAppend, unsigned int auiFlags, unsigned int auiBufferSize);
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 
 template <class K>
 struct BSTScatterTableDefaultHashPolicy {
@@ -737,10 +733,6 @@ struct BSTScatterTableEntry {
     BSTScatterTableEntry* next;
 };
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator {
-    uint64_t m_allocState;
-};
 
 template <class K, class V, class Storage, class HashPolicy, class Allocator, unsigned int MinSize>
 struct BSTScatterTableTraits {
@@ -1286,7 +1278,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned __int64 value, unsigned int seed);
 }
 
-struct BSTScatterTableDefaultKVStorage {};
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -1307,8 +1298,6 @@ struct BSTScatterTableEntry
     BSTScatterTableEntry* pNext;
 };
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator {};
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, int InitialSize>
 struct BSTScatterTableTraits {};

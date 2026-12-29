@@ -6,6 +6,7 @@
 #include <float.h>
 #include "hkPlanarPrelude.h"
 #include "hkcdRay.h"
+#include "shared/hknpQueryFilterData.h"
 
 // @f4 0x141e15890
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -70,16 +71,6 @@ class hknpCollisionFilter;
 class hknpBSWorld;
 class hknpCollisionQueryCollector;
 
-struct hknpQueryFilterData
-{
-    __forceinline hknpQueryFilterData()
-    {
-
-    }
-    hknpMaterialId m_materialId;
-    hkPadSpu<hkUint32> m_collisionFilterInfo;
-    hkPadSpu<hkUint64> m_userData;
-};
 
 struct hknpCollisionQuery
 {

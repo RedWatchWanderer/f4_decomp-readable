@@ -1,17 +1,10 @@
 #define NDEBUG
 #include <DirectXMath.h>
 #include "f4_common.h"
+#include "NiPoint4.h"
+#include "NiMatrix3.h"
 
-class NiPoint4 {
-public:
-    float x, y, z, w;
-};
 
-class NiMatrix3 {
-public:
-    void MakeRotation(float fAngle, float x, float y, float z);
-    NiPoint4 m_pEntry[3];
-};
 
 
 extern const DirectX::XMVECTORI32 DirectX_g_XMInfinity;  // DirectX::g_XMInfinity

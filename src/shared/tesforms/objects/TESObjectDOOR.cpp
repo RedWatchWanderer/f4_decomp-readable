@@ -36,6 +36,15 @@
 #include "shared/NiRefObj.h"
 #include "shared/PolymorphicObject.h"
 #include "shared/RegisteredObject.h"
+#include "Setting.h"
+#include "shared/BGSLocalizedString.h"
+#include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/HandleOwner.h"
+#include "NiObjectNET.h"
+#include "shared/Visitor.h"
 
 // @f4 0x14033ac40
 namespace ns_TESObjectDOOR_lambda_3763db3e_ctor {
@@ -653,9 +662,6 @@ bool Door::TESObjectDOOR_Load(PluginFile* file)
 
 // @f4 0x14033c9b0
 namespace ns_TESObjectDOOR_GetActivateText {
-struct BSFixedString {
-    const char* text;
-};
 
 struct BSString {
     uint64_t unk00;
@@ -696,17 +702,11 @@ struct ExtraLock {
     Lock* lock;
 };
 
-struct Actor {
-    uint64_t unk00;
-};
 
 struct LocalizedName {
     uint64_t unk00;
 };
 
-struct BGSLocalizedString {
-    uint64_t unk00;
-};
 
 struct LockLevelEntry {
     uint64_t unk00;
@@ -850,14 +850,6 @@ public:
   const NiPoint3 &GetTeleportPosition();
   const NiPoint3 &GetTeleportRotation();
 };
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() {
-    long refs = _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(refs & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char referenceData[0x88];
@@ -905,7 +897,6 @@ public:
       : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;
 
@@ -916,8 +907,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
@@ -1152,7 +1141,6 @@ public:
     char beforeLockpicking[0x138];
     ActorValueInfo* pLOCKPICKING;
 };
-template<class T> struct BSTSingletonImplicit { static T& QInstance(); };
 struct RACE_DATA {
     char attributes[0x20];
     unsigned iFlags;
@@ -1518,7 +1506,6 @@ namespace ns_TESObjectDOOR_ReleaseTransitionCell {
 // TESObjectDOOR_ReleaseTransitionCell: unless the object's handle is already in use or the global flags have bit 1
 // set, hands the object to the second manager.
 
-struct HandleOwner;
 
 int ExtraDataList_DecTransCellCount(HandleOwner* a_owner);
 
@@ -2299,9 +2286,7 @@ TESObjectREFR* FindTransitionCellDeltaTransform(NiTransform& arOutDelta,
 
 // @f4 0x14033fc50
 namespace ns_ShouldRefMoveWithTransCell {
-enum ENUM_FORM_ID { FORM_ID_DUMMY };
 
-class NiObjectNET;
 
 class TESForm
 {
@@ -4120,9 +4105,6 @@ enum BSVisitControl {
     VisitStop = 1
 };
 
-struct Visitor {
-    uint8_t dummy;
-};
 
 BSVisitControl BSVisit_TraverseScenegraphGeometries_lambda_701ccec3(NiAVObject* apAVObject, const Visitor& visitor)
 {
@@ -4791,11 +4773,6 @@ struct AutoLoadDoorRolloverEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBa
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<AutoLoadDoorRolloverEvent>
 struct AutoLoadDoorRolloverEventSource {
@@ -4851,11 +4828,6 @@ struct ClearQuickContainerEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBas
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<ClearQuickContainerEvent>
 struct ClearQuickContainerEventSource {
@@ -4911,11 +4883,6 @@ struct DoorLockpick_EventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<DoorLockpick::Event>
 struct DoorLockpick_EventSource {
@@ -4979,26 +4946,8 @@ void BSTValueEvent_AutoLoadDoorRolloverData_dtor(TargetObject* self) {
 
 // @f4 0x140342350
 namespace ns_ConcreteFormFactory_TESObjectDOOR_32_dtor {
-class TESForm;
 class TESObjectDOOR;
 
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -7232,7 +7181,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 
 // @f4 0x1429c61e0
 namespace ns_init_fNormalDoorFadeWait {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();

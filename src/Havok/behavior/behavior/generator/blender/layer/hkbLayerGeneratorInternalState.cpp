@@ -27,24 +27,6 @@ inline void* hkMalloc(int numBytes)
     return threadMemory->m_allocator->allocate(numBytes);
 }
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-
-    hkReferencedObject()
-    {
-        m_memSizeAndRefCount = 0xffff0001;
-    }
-
-    void* operator new(size_t size) throw()
-    {
-        return hkMalloc(static_cast<int>(size));
-    }
-
-    unsigned int m_memSizeAndRefCount;
-    unsigned char m_padding0C_10[0x10 - 0x0c];
-};
 
 struct hkbLayerGenerator_LayerInternalState;
 
@@ -313,14 +295,6 @@ struct hkTrait {
     template <bool B> struct TraitBool {};
 };
 
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 struct hkbLayerGenerator { struct LayerInternalState { uint32_t a; uint32_t b; uint32_t c; uint32_t d; }; };
 

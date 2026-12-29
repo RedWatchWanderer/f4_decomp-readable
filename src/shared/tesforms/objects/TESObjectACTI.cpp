@@ -33,6 +33,19 @@
 #include "shared/ScatterGrowSlot.h"
 #include "shared/ScatterTableCounts.h"
 #include "shared/TESMagicTargetForm.h"
+#include "shared/ScatterEntry.h"
+#include "CHUNK_ID.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "BSHandleRefObject.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "OBJ_REFR.h"
+#include "ActorState.h"
+#include "IPostAnimationChannelUpdateFunctor.h"
+#include "shared/BGSNavmeshableObject.h"
+#include "shared/HandleManager.h"
+#include "shared/BGSLocalizedString.h"
+#include "shared/Form.h"
 
 // @f4 0x1403278f0
 namespace ns_TESObjectACTI_lambda_3917b636_operator_call {
@@ -464,10 +477,6 @@ void TESObjectACTI_ClearData(TalkingActivatorRecord *form) {
 
 // @f4 0x1403280d0
 namespace ns_TESObjectACTI_Load {
-// A plugin chunk type.  src: PC_PDB_2019 (CHUNK_ID)
-enum CHUNK_ID {
-    CHUNK_NONE = 0
-};
 
 // The plugin file being read.  src: f4decomp_symbols.json (TESFile methods)
 class TESFile {
@@ -1075,34 +1084,10 @@ public:
     T* pPtr;  // guess
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
-
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSTArray<BSTEventSink<Event>*> Sinks;               // +00 guess
-    BSTArray<BSTEventSink<Event>*> PendingRegisters;    // +18 guess
-    BSTArray<BSTEventSink<Event>*> PendingUnregisters;  // +30 guess
-    BSSpinLock Lock;                                    // +48 guess
-    bool bNotifying;                                    // +50 guess
-};
 
 
-class BSHandleRefObject : public NiRefObject
-{
-};
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
+
 
 
 
@@ -1115,12 +1100,6 @@ class LOADED_REF_DATA;
 class BGSInventoryList;
 class ExtraDataList;
 
-struct OBJ_REFR
-{
-    NiPoint3A Angle;                    // +00 guess
-    NiPoint3A Location;                 // +10 guess
-    TESBoundObject* pObjectReference;   // +20 guess
-};
 
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,
@@ -1149,20 +1128,7 @@ public:
 };
 
 
-class ActorState
-{
-public:
-    virtual ~ActorState();
 
-    unsigned int uiFlags01;  // +08 guess
-    unsigned int uiFlags02;  // +0C guess
-};
-
-class IPostAnimationChannelUpdateFunctor
-{
-public:
-    virtual ~IPostAnimationChannelUpdateFunctor();
-};
 
 class BSMovementDataChangedEvent;
 class BSTransformDeltaEvent;
@@ -1335,9 +1301,6 @@ public:
     BGSTerminal* pTerminal;  // +08 guess
 };
 
-class BGSNavmeshableObject
-{
-};
 
 class TESWaterForm : public TESForm
 {
@@ -1506,51 +1469,12 @@ public:
     enum { kActorReference = 0x41 };
 };
 
-// src: modding community
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() throw()
-    {
-        const unsigned int count =
-            _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if ((count & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
-
-// src: RTTI
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
-
-// src: RTTI
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 
-// src: modding community
-template <class Event>
-class BSTEventSource {
-    struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase {};
 
-    BSSpinLock lock;
-    SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    bool notifying;
-};
 
-// src: modding community
-struct OBJ_REFR {
-    __declspec(align(16)) NiPoint3 angle;
-    __declspec(align(16)) NiPoint3 location;
-    TESBoundObject* objectReference;
-};
+
 
 // src: PC_PDB_2019 0x140328f60
 struct BSTSmartPointerIntrusiveRefCount;
@@ -1614,7 +1538,6 @@ private:
     T* ptr;
 };
 
-class HandleManager;
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
 public:
@@ -2437,10 +2360,6 @@ public:
     BSStringPool::Entry* pData;
     ~BSFixedStringCS();
 };
-class BGSLocalizedString {
-public:
-    BSFixedStringCS StringData;
-};
 class BGSKeyword;
 class TESCondition;
 namespace TESObjectACTIDefs { struct RadioReceiverData; }
@@ -2949,14 +2868,6 @@ int TESObjectACTI_lambda_bb5420f3_operator_call(void* apArg1)
 
 // @f4 0x140329dd0
 namespace ns_TESObjectACTI_lambda_11375f0b_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -3153,7 +3064,6 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
 
 // @f4 0x14032a120
 namespace ns_BSTScatterTableKernel_GetAt_TESObjectACTI {
-struct Form;
 struct FormEntry
 {
     uint32_t id;
@@ -3332,7 +3242,6 @@ bool TESForm_InitItemTT_TESWaterForm(FormReference<TESWaterForm>& reference, uin
 
 // @f4 0x14032a3c0
 namespace ns_BSTScatterTableBase_KillTable_uint_TESObjectACTIDefs_RadioReceiverData {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -6560,12 +6469,6 @@ bool WideStringTable::BSTScatterTableBase_RemoveImpl_uint_BGSLocalizedString(con
 
 // @f4 0x14032ce80
 namespace ns_BSTScatterTableKernel_SetAt_TESObjectACTIDefs_RadioReceiverData_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -6617,12 +6520,6 @@ bool BSTScatterTableKernel_SetAt_TESObjectACTIDefs_RadioReceiverData_BSTScatterT
 
 // @f4 0x14032cfd0
 namespace ns_BSTScatterTableKernel_SetAt_TESCondition_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -6674,12 +6571,6 @@ bool BSTScatterTableKernel_SetAt_TESCondition_BSTScatterTableHeapAllocator(Scatt
 
 // @f4 0x14032d120
 namespace ns_BSTScatterTableKernel_SetAt_BGSLocalizedString_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

@@ -18,6 +18,11 @@
 #include "shared/PoolOwner.h"
 #include "shared/ScatterEntry.h"
 #include "shared/TESCondition.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/ScatterTableEntry.h"
+#include "shared/Member40_Object.h"
+#include "TESForm.h"
 
 // @f4 0x1407f4ec0
 namespace ns_BGSStoryManagerQuestNode_RemoveChild {
@@ -619,8 +624,6 @@ public:
 // LoadFormChunks: reads the chunks every chunked form has.  src: f4decomp_symbols.json 0x1407f1e10
 bool BGSStoryManagerNodeBase_Load(TESForm* apForm, TESFile* apFile);
 
-struct NoOpPreviousValueFunctor {
-};
 
 struct Unknown_FlagEntry;
 struct Unknown_HoursEntry;
@@ -810,22 +813,6 @@ namespace BSCRC32
 void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiValue, unsigned int auiSeed);
 }
 
-// src: PDB 1.10.155 (member, the dereference and the increment)
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-    T* pCurrent;
-};
 
 // src: PDB 1.10.155 (class BSTArray: QSize, operator[], Remove, SetSize)
 template <class T, class TAllocator>
@@ -1609,12 +1596,6 @@ int BGSStoryManagerQuestNode_lambda_44efb4e8_helper_func_cdecl(Closable221* self
 
 // @f4 0x1407f65e0
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESQuest_AlwaysMatchExtractValueFunctor {
-struct ScatterTableEntry
-{
-    uint64_t key;
-    uint32_t value;
-    ScatterTableEntry* next;
-};
 
 struct ScatterTable
 {
@@ -1677,7 +1658,6 @@ struct BSTScatterTableEntry : Storage<Key, Value>
 };
 
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 template <class Key, class Value, template <class, class> class Storage, class HashPolicy, class Allocator,
           unsigned int N>
@@ -2303,10 +2283,6 @@ ConcreteFormFactory<BGSStoryManagerQuestNode, 117>::~ConcreteFormFactory()
 namespace ns_BGSStoryManagerQuestNode_dtor {
 struct Object;
 
-struct Member40_Object
-{
-	char data[0x8];
-};
 
 struct Member68_Object
 {
@@ -2575,7 +2551,6 @@ inline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer_global;
 }
 
-class TESForm;
 
 // BGSStoryManagerQuestNode: a form class (0xE0 bytes).
 class BGSStoryManagerQuestNode {
@@ -3435,12 +3410,6 @@ void Table::BSTScatterTableBase_RemoveAtImpl_TESQuest_uint(void* const& a_key, v
 
 // @f4 0x1407f83a0
 namespace ns_BSTScatterTableBase_RemoveAtImpl_TESQuest_float {
-struct ScatterEntry
-{
-    const char* key;
-    uint32_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "shared/Vector4.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x14174e8b0
 namespace ns_hkMath_quadReciprocal_hknpMotion {
@@ -151,19 +152,12 @@ void hknpMotion_getAngularVelocity(const hknpMotion* object, hkVector4f& result)
 namespace ns_hknpMotion_setAngularVelocity {
 #define g_vectorfConstants g_vectorfConstants_2
 
-struct hknpBodyId {
-    unsigned int m_value;
-};
 
-struct hknpManifoldCollisionCache;
 
 struct hkPackedUnitVector3 {
     unsigned short m_values[3];
 };
 
-struct hknpMotionPropertiesId {
-    unsigned short m_value;
-};
 
 struct hknpSolverIdDiscriminant {};
 
@@ -200,19 +194,12 @@ void hknpMotion::setAngularVelocity(hkVector4f const& angVelocity){
 namespace ns_hknpMotion_setVelocities {
 #define g_vectorfConstants g_vectorfConstants_2
 
-struct hknpBodyId {
-    unsigned int m_value;
-};
 
-struct hknpManifoldCollisionCache;
 
 struct hkPackedUnitVector3 {
     unsigned short m_values[3];
 };
 
-struct hknpMotionPropertiesId {
-    unsigned short m_value;
-};
 
 struct hknpSolverIdDiscriminant {};
 
@@ -293,20 +280,8 @@ void hknpMotion::setPreviousStepVelocities(const hkVector4f& linearVelocity,
 
 // @f4 0x14174f370
 namespace ns_hknpMotion_reintegrate {
-class hkVector4f {
-public:
-    __m128 m_quad;
-};
 
-class hkQuaternionf {
-public:
-    __m128 m_vec;
-};
 
-class hkSimdFloat32 {
-public:
-    __m128 m_real;
-};
 
 struct hkHalf {
     int16_t m_value;
@@ -431,19 +406,11 @@ void hknpMotion::reduceKineticEnergy(const hkSimdFloat32& energyToRemove)
 namespace ns_hknpMotion_getPointVelocity_2 {
 #define g_vectorfConstants g_vectorfConstants_2
 
-struct hknpBodyId
-{
-    unsigned int m_serialAndIndex;
-};
 
 struct hknpSolverIdDiscriminant
 {
 };
 
-struct hknpMotionPropertiesId
-{
-    unsigned short m_value;
-};
 
 class hknpMotion
 {

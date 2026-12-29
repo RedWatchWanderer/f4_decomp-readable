@@ -6,6 +6,9 @@
 #include "BSSpinLock.h"
 #include <utility>
 #include "shared/BSTValueEventSink.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
+#include "WEAPON_STATE.h"
 
 // @f4 0x140a0e530
 namespace ns_HUDAmmoCounter_ctor {
@@ -136,18 +139,10 @@ public:
 };
 
 struct ApplyColorUpdateEvent;
-template <class Event> class BSTEventSource;
 enum BSEventNotifyControl {
     kContinue = 0,
 };
 
-// A receiver of one event type.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 // The HUD colours.  src: modding community (CommonLibF4)
 enum HUDColorTypes {
@@ -240,16 +235,6 @@ const HUDModeInitParams& nsHUDModes_QExperienceMeterModesA();
 // nsHUDModes::QQuestUpdateModesA  src: PC_PDB_2019 0x140a4fa40
 const HUDModeInitParams& nsHUDModes_QQuestUpdateModesA();
 
-// A sink that keeps the last value of an event.  src: PC_PDB_2019 (class name); size src: reasoned (0x18 between
-// the sinks)
-template <class Event>
-class BSTValueEventSink {
-public:
-    // BSTValueEventSink::BSTValueEventSink  src: PC_PDB_2019 (bound name)
-    BSTValueEventSink();
-
-    uint8_t pad00[0x18];
-};
 
 class PlayerWeaponReloadEvent;
 class PlayerCrosshairModeEvent;
@@ -284,7 +269,6 @@ public:
 };
 
 enum CrosshairMode {};
-enum WEAPON_STATE {};
 
 namespace nsUIDebug {
     // A debug logger that does nothing (empty).  src: PC_PDB_2019 (class name)
@@ -455,13 +439,6 @@ enum BSEventNotifyControl {
     kContinue = 0,
 };
 
-// A receiver of one event type.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 // The HUD colours.  src: modding community (CommonLibF4)
 enum HUDColorTypes {
@@ -650,12 +627,6 @@ namespace BSTGlobalEvent {
 }
 struct HUDExplosiveAmmoCounterData;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -727,12 +698,6 @@ namespace BSTGlobalEvent {
 class PlayerAmmoCountEvent;
 template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -804,12 +769,6 @@ namespace BSTGlobalEvent {
 class PlayerCrosshairModeEvent;
 template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -881,12 +840,6 @@ namespace BSTGlobalEvent {
 class PlayerSetWeaponStateEvent;
 template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -958,12 +911,6 @@ namespace BSTGlobalEvent {
 class PlayerWeaponReloadEvent;
 template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -1034,12 +981,6 @@ namespace BSTGlobalEvent {
 }
 class PlayerAmmoCountEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -1110,12 +1051,6 @@ namespace BSTGlobalEvent {
 }
 class PlayerCrosshairModeEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -1186,12 +1121,6 @@ namespace BSTGlobalEvent {
 }
 class PlayerSetWeaponStateEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -1262,12 +1191,6 @@ namespace BSTGlobalEvent {
 }
 class PlayerWeaponReloadEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();

@@ -39,6 +39,11 @@
 #include "shared/RolloverSuppressedEvent.h"
 #include "shared/SinkFlag.h"
 #include "shared/SinkLock.h"
+#include "shared/RefPtr.h"
+#include "BSTEventSource.h"
+#include "shared/RefCounted.h"
+#include "shared/BSTValueEventSink.h"
+#include "shared/RefBase.h"
 
 // @f4 0x140a8f830
 namespace ns_HUDQuickContainerDataModel_lambda_3917b636_operator_call {
@@ -304,13 +309,9 @@ struct TESContainerChangedEvent;
 struct ClearQuickContainerEvent;
 class MenuModeChangeEvent;
 class QuickContainerStateEvent;
-class RolloverSuppressedEvent;
-class BlockPipboyOpeningEvent;
 class ViewCasterUpdateEvent;
 class IsPipboyActiveEvent;
 struct HUDModeInitParams;
-class BSFixedString;
-template <class T> class BSTValueRequestEvent;
 
 class BSInputEventUser {
 public:
@@ -425,8 +426,6 @@ public:
     BSReadWriteLock lock;
 };
 
-template <class T>
-class BSTValueEventSink;
 
 template <>
 class BSTValueEventSink<ViewCasterUpdateEvent> {
@@ -565,7 +564,6 @@ HUDQuickContainerDataModel::HUDQuickContainerDataModel()
 namespace ns_HUDQuickContainerDataModel_PopulateItemList {
 // src: PC_PDB_2019 0x140a92050
 
-class TESObjectREFR;
 
 struct BSHandleRefObjectStub {
 	virtual void v00();
@@ -919,7 +917,6 @@ namespace ns_HUDQuickContainerDataModel_TransferBestPowerArmorBattery {
 class TESObject;
 class TESBoundObject;
 class TESObjectREFR;
-class BSTSmallArrayHeapAllocatorCore;
 extern void BSTArrayBase_ctor(BSTArrayBase*);
 extern void BSTArrayBase_dtor(BSTArrayBase*);
 extern void BSTSmallArrayHeapAllocatorCore_Deallocate(BSTSmallArrayHeapAllocatorCore*);
@@ -1508,12 +1505,6 @@ public:
     bool bHasValue;
 };
 
-struct RefBase
-{
-    virtual void v0();
-    virtual void Destroy();
-    volatile long refCount;
-};
 
 struct Info
 {
@@ -6204,15 +6195,6 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6e1e0665
 
 // @f4 0x140a98200
 namespace ns_BGSInventoryList_ForEach_lambda_6e1e0665 {
-// src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
-class BSReadWriteLock {
-public:
-    void LockForRead();  // LockForRead
-    void UnlockRead();  // UnlockRead
-
-    uint32_t writerThread;  // 0
-    uint32_t lockCount;     // 4
-};
 
 // Holds a read lock for its lifetime.
 class BSAutoReadLock {
@@ -6347,15 +6329,6 @@ BSContainer::ForEachResult BSTArray_ForEach_HealthiestBatteryCollector(const BST
 
 // @f4 0x140a982d0
 namespace ns_BGSInventoryList_ForEach_HealthiestBatteryCollector {
-// src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
-class BSReadWriteLock {
-public:
-    void LockForRead();  // LockForRead
-    void UnlockRead();  // UnlockRead
-
-    uint32_t writerThread;  // 0
-    uint32_t lockCount;     // 4
-};
 
 // Holds a read lock for its lifetime.
 class BSAutoReadLock {
@@ -9172,11 +9145,6 @@ void* BSTSmallArray_InventoryItemDisplayData_5_ctor_HUDQuickContainerDataModel_2
 
 // @f4 0x140a9b5d0
 namespace ns_BSTTuple_BGSInventoryItem_Stack_BSTSmallArray_unsigned_short_4_ctor_HUDQuickContainerDataModel {
-// Reference-counted pointer member: its assignment operator keeps the count in
-// the header ahead of the pointee.
-struct RefPtr {
-    void* pointee;
-};
 
 // Assigns the reference-counted pointer member at offset 8 from another object.
 void BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_ctor_HUDQuickContainerDataModel(RefPtr* self, const RefPtr* rhs);
@@ -11096,7 +11064,6 @@ public:
     BSSpinLock* lock;
 };
 
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
@@ -11247,7 +11214,6 @@ public:
     BSSpinLock* lock;
 };
 
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
@@ -11706,10 +11672,6 @@ struct Cls {
     uint8_t unk1c;
 };
 
-struct RefCounted {
-    void** vtable;
-    volatile long refCount;
-};
 
 extern "C" Cls* MultiActivateManager_ButtonInfo_operator_assign(Cls* self, Cls* other)
 {
@@ -14397,7 +14359,6 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_1
 // @f4 0x140a9f7e0
 namespace ns_BSTEventSink_ClearQuickContainerEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -14431,7 +14392,6 @@ void* BSTEventSink<ClearQuickContainerEvent>::BSTEventSink_ClearQuickContainerEv
 // @f4 0x140a9f830
 namespace ns_BSTEventSink_OpenContainerMenuEventData_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -14465,7 +14425,6 @@ void* BSTEventSink<OpenContainerMenuEventData>::BSTEventSink_OpenContainerMenuEv
 // @f4 0x140a9f880
 namespace ns_BSTEventSink_TESContainerChangedEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -14577,7 +14536,6 @@ void* BSTEventSink_scalar_deleting_dtor_RolloverSuppressedEvent(void** self, uin
 // @f4 0x140a9f9c0
 namespace ns_BSTEventSink_IsPipboyActiveEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -14611,7 +14569,6 @@ void* BSTEventSink<IsPipboyActiveEvent>::BSTEventSink_IsPipboyActiveEvent_scalar
 // @f4 0x140a9fa10
 namespace ns_BSTEventSink_MenuModeChangeEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -14645,7 +14602,6 @@ void* BSTEventSink<MenuModeChangeEvent>::BSTEventSink_MenuModeChangeEvent_scalar
 // @f4 0x140a9fa60
 namespace ns_BSTEventSink_ViewCasterUpdateEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -14754,7 +14710,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>

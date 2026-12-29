@@ -10,10 +10,14 @@
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
 #include "shared/StaticObject.h"
+#include "IMovementState.h"
+#include "shared/BSIntToType.h"
+#include "shared/FixedStr.h"
+#include "MemoryManager.h"
+#include "shared/ScatterEntry.h"
 
 // @f4 0x1424e6cc0
 namespace ns_MovementAgent_ctor {
-struct IMovementState;
 
 // A movement agent: the virtual table, the intrusive reference count it inherits,
 // and the movement state it delegates to. (// src: PDB 1.10.155)
@@ -269,10 +273,6 @@ uint32_t BSCRC32_CRC_unsigned_char(void* source, uint32_t value)
 
 // @f4 0x1424e6f30
 namespace ns_BSCRC32_CRC_unsigned_char_BSIntToType_1 {
-// src: modding community (Buffout 4 PDB)
-template <uint32_t N>
-struct BSIntToType {
-};
 
 // class key unknown (no RTTI)
 class uchar;
@@ -405,7 +405,6 @@ void BSTScatterTableBase_KillTable_uchar_64(HashMap* map, EntryCallback callback
 
 // @f4 0x1424e7080
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementAgent {
-struct FixedStr { const void* pData; };
 extern "C" {
 void BSFixedString_ctor_2(FixedStr* dst, const FixedStr* src);
 void BSFixedString_operator_assign(FixedStr* dst, const FixedStr* src);
@@ -692,7 +691,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_uchar_BSFixedString(void* apArg1
 // @f4 0x1424e7600
 namespace ns_MovementAgent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -722,7 +720,6 @@ void* MovementAgent::MovementAgent_scalar_deleting_dtor(unsigned int flags)
 // @f4 0x1424e7650
 namespace ns_NullMovementState_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -1046,10 +1043,6 @@ void BSTScatterTableBase::Rehash()
 
 // @f4 0x1424e7b10
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uchar_BSFixedString_MovementAgent_2 {
-struct ScatterEntry {
-    uint8_t payload[0x10];
-    ScatterEntry* next;
-};
 
 struct ScatterTable;
 extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_uchar_64(ScatterTable* table, ScatterEntry* entries);

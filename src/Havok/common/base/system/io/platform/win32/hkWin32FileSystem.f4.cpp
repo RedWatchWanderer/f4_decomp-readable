@@ -19,11 +19,6 @@ extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 
 static inline hkMemoryAllocator& hkContainerHeapAllocatorGet() { return hkContainerTempAllocator_s_alloc; }
 
-class hkStreamWriter
-{
-public:
-    virtual ~hkStreamWriter();
-};
 
 class hkWin32StreamWriter : public hkStreamWriter
 {

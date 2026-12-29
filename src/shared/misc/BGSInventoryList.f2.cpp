@@ -3,6 +3,8 @@
 #include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <stdint.h>
+#include "TESObjectREFR.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1401abfb0
 namespace ns_BGSInventoryList_RemoveFromItem {
@@ -11,7 +13,6 @@ namespace ns_BGSInventoryList_RemoveFromItem {
 // player's cached inventory weight in step, and drops entries left with no stacks.
 
 class TESBoundObject;
-class TESObjectREFR;
 
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
@@ -22,12 +23,6 @@ public:
     unsigned int uiHandle;
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle
-{
-public:
-    BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 

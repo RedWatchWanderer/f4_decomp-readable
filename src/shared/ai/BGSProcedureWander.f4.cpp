@@ -15,50 +15,19 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "Setting.h"
+#include "BSHandleRefObject.h"
+#include "TESObjectREFR.h"
+#include "NiPointer.h"
+#include "shared/IAIWorldLocation.h"
+#include "shared/BSPathingActorAttributes.h"
 
 // @f4 0x140715270
 namespace ns_BGSProcedureWanderExecState_Init_TESObjectREFR {
 extern float AITimer_fTimer;
 
-class BSHandleRefObject {
-public:
-    virtual void Unk00();
-    virtual void DeleteThis();
-    uint32_t refCount;
-};
 
-class TESObjectREFR {
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    BSHandleRefObject handleRef;
-};
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
 
-    NiPointer(T* apObject) : m_pObject(apObject) {
-        if (m_pObject) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&m_pObject->handleRef.refCount));
-        }
-    }
-
-    ~NiPointer() {
-        T* obj = m_pObject;
-        if (obj) {
-            BSHandleRefObject* ref = &obj->handleRef;
-            if ((_InterlockedDecrement(reinterpret_cast<long*>(&ref->refCount)) & 0x3FF) == 0) {
-                ref->DeleteThis();
-            }
-        }
-    }
-};
-
-class IAIWorldLocation {};
 
 class BGSAIWorldLocationRefRadius : public IAIWorldLocation {
 public:
@@ -173,11 +142,6 @@ struct BSPathingStart {
         BSPathingLocation_operator_assign(&Location, arLocation);
         Location.uiClientData = clientData;
     }
-};
-struct BSPathingActorAttributes {
-    char pad00[0x1c];
-    unsigned char ucTraversalFlags;
-    char pad1D[3];
 };
 class BSPathingRequest : public BSIntrusiveRefCounted {
   public:

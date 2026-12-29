@@ -9,6 +9,10 @@
 #include "NiTransform.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "NiPointer.h"
+#include "NiObjectNET.h"
+#include "shared/NiTFlags.h"
+#include "NiAVObject.h"
 
 class NiTimeController;
 class NiExtraDataContainer;
@@ -21,11 +25,6 @@ namespace BSGraphics { class StructuredBuffer; class Texture; }
 namespace BSCombinedTriShapeUtil { class CombineObjectsMaterialHandle; }
 template<class T0> struct BSTSmartPointerIntrusiveRefCount;
 
-template<class T> class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 template<class T0, template<class> class T1> class BSTSmartPointer
 {
@@ -40,38 +39,9 @@ public:
     T& operator[](unsigned int uiIndex) { return static_cast<T*>(Allocator::QBuffer())[uiIndex]; }
 };
 
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
 
 
-template<class T, class C> class NiTFlags
-{
-public:
-    T Flags;
-};
 
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiPointer<NiCollisionObject> m_spCollisionObject;
-    NiTFlags<unsigned __int64, NiAVObject> m_uFlags;
-    unsigned __int64 uiUserData;
-    float fFadeAmount;
-    unsigned char eMultType;
-    unsigned char cMeshLODFadingLevel;
-    unsigned char ucCurrentMeshLODLevel;
-    unsigned char ucPreviousMeshLODLevel;
-};
 
 class BSGeometry : public NiAVObject
 {

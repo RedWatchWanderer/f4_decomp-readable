@@ -21,27 +21,24 @@
 #include <stdint.h>
 #include "shared/AlwaysMatch.h"
 #include "shared/BSTIteratorBase.h"
+#include "NiPointer.h"
+#include "shared/SmartPtr.h"
+#include "shared/BGSObjectInstance.h"
+#include "shared/HandleManager.h"
+#include "BSHandleRefObject.h"
+#include "shared/BGSObjectInstanceT.h"
+#include "TESObjectREFR.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
 
 // @f4 0x14103e0a0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_CombatInventory_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 class CombatController;
 class CombatInventoryItem;
-class TESForm;
 struct EquipSlotData;
-struct BGSObjectInstance {
-  TESForm *pObject;
-  void *pInstanceData;
-};
-template <class T> class NiPointer {
-public:
-  T *pObject;
-};
 struct CombatEquippedItem {
   CombatInventoryItem *pItem;
   void *pSlot;
@@ -197,7 +194,6 @@ void CombatInventory::Update()
 
 // @f4 0x14103e860
 namespace ns_CombatInventory_CanEquip {
-class HandleManager;
 class BSHandleRefObject {
 public:
   virtual ~BSHandleRefObject() throw();
@@ -405,7 +401,6 @@ bool CombatInventory::CanEquip(unsigned auiSlot, CombatInventoryItem *apItem) {
 
 // @f4 0x14103ec10
 namespace ns_CombatInventory_IsItemValid {
-class TESForm;
 class BGSEquipSlot;
 
 class TBO_InstanceData {
@@ -527,7 +522,6 @@ bool CombatInventory::IsItemValid(const CombatInventoryItem* apItem) const
 
 // @f4 0x14103efd0
 namespace ns_CombatInventory_CalculateMaximumDPS {
-class TESForm;
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* apLock);   // LockForWrite
 void BSReadWriteLock_LockForRead(BSReadWriteLock* apLock);   // LockForRead
@@ -590,7 +584,6 @@ public:
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -752,28 +745,10 @@ namespace ns_CombatInventory_FindCurrentMaximumRangeItem {
 extern float fCombatInventoryResourceCurrentRequiredMult_uValue_str; // the required-amount multiplier of the resource manager
 extern float fCombatInventoryResourceRegenTime_uValue_str; // the regeneration time of the resource manager
 
-class Actor;
 class ActorValueInfo;
 class CombatController;
 class CombatInventory;
-class HandleManager;
 
-// src: PDB 1.10.155 (class BSHandleRefObject with its base NiRefObject written flat: the virtual functions, the reference count and its increment and decrement)
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    unsigned int m_uiRefCount;
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 // ours: a placeholder for the form header, its size and virtual table only, so the handle-reference base sits at the game's offset in the actor stand-in
 class TESFormBase {
@@ -782,9 +757,6 @@ public:
     uint8_t unknown008[0x18];
 };
 
-// src: PDB 1.10.155 (class Actor: the form header placeholder and the handle-reference base only; the other bases and members are not written)
-class Actor : public TESFormBase, public BSHandleRefObject {
-};
 
 // src: PDB 1.10.155 (class template NiPointer: the member, the constructor, the destructor, the assignment of a pointer and the conversion)
 template <class T>
@@ -1260,7 +1232,6 @@ public:
   }
 };
 
-template <class T> class BGSObjectInstanceT : public BGSObjectInstance {};
 
 class TESObjectWEAP : public TESForm {
 public:
@@ -1352,35 +1323,6 @@ namespace ns_CombatInventory_AddItem_CombatInventoryItem {
 class ActorValueInfo;
 class CombatController;
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& arPointer) : m_pObject(arPointer.m_pObject)
-    {
-        *this = arPointer.m_pObject;
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        m_pObject = apObject;
-        return *this;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class BGSEquipSlot : public TESForm {
 public:
@@ -1405,11 +1347,6 @@ public:
     Slots kSlots;                // 0x8
 };
 
-class BGSObjectInstance {
-public:
-    TESForm* pObject;            // 0x0
-    void* spExtra;               // 0x8
-};
 
 class CombatFormObject : public NiRefObject {
 public:
@@ -1540,7 +1477,6 @@ bool CombatInventory::AddItem(CombatInventoryItem* apItem, const BGSEquipSlot* a
 namespace ns_CombatInventory_AddTorch {
 class BGSEquipSlot;
 class CombatController;
-class HandleManager;
 
 template <class T>
 class NiPointer {
@@ -2003,7 +1939,6 @@ public:
 // The handle that names no object.
 extern const BSPointerHandle<Actor> BSUntypedPointerHandle_21_5_hNull;
 
-class HandleManager;
 
 // Turns handles into objects.  src: PC_PDB_2019 BSPointerHandleManagerInterface<Actor,HandleManager>
 template <class T, class Manager>
@@ -2214,36 +2149,8 @@ public:
     Handle kHandle;
 };
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-class HandleManager;
 class Actor;
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
@@ -2254,15 +2161,6 @@ public:
     __declspec(noalias) static bool GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer) throw();
 };
 
-// src: PC_PDB_2019 (TESObjectREFR: its BSHandleRefObject at 0x20)
-class TESObjectREFR
-{
-public:
-    void DecRefCount() { kHandleRefObject.DecRefCount(); }
-
-    char cFormData[0x20];
-    BSHandleRefObject kHandleRefObject;   // 0x20
-};
 
 extern const BSPointerHandle<Actor> BSUntypedPointerHandle_21_5_hNull;   // the invalid actor handle
 
@@ -2969,10 +2867,6 @@ class BaseExtraList {
 public:
     bool HasExtra(unsigned char) const;
 };
-template<class Mutex> struct BSAutoLockReadLockPolicy {
-    static void Lock(Mutex& mutex) { mutex.LockForRead(); }
-    static void Unlock(Mutex& mutex) { mutex.UnlockRead(); }
-};
 class ExtraDataList {
     void* referenceState;
     BaseExtraList ExtraData;
@@ -3029,7 +2923,6 @@ public:
 };
 struct HandleEntry { unsigned bits; BSHandleRefObject* object; };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template<class T, class Manager> class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21,5> >& handle,
@@ -3191,7 +3084,6 @@ public:
     NiPointer() : ptr(0) {}
 };
 
-class HandleManager;
 template<class T, class Manager> class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21,5> >& arHandle, NiPointer<T>& arOut);
@@ -3299,7 +3191,6 @@ void CombatInventory::SetupDefaultEquipment() {
 
 // @f4 0x141045cf0
 namespace ns_CombatInventory_lambda_ed1b64a1_operator_call {
-struct TESForm;
 
 struct TBO_InstanceData {
     virtual void Destroy(uint32_t auiFlags);
@@ -3463,20 +3354,6 @@ public:
 
 };
 
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // One item a combat inventory holds (a NiRefObject); only its equip-slot bits are used here (field name inferred).
 class CombatInventoryItem : public NiRefObject
@@ -3623,19 +3500,6 @@ public:
 
 };
 
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (CombatInventoryItem, a NiRefObject); only the reference count is used here
 class CombatInventoryItem : public NiRefObject
@@ -3666,15 +3530,6 @@ struct RefObj {
     volatile long refCount;
 };
 
-struct SmartPtr {
-    RefObj* ptr;
-    __forceinline ~SmartPtr() {
-        RefObj* p = ptr;
-        if (p && (_InterlockedExchangeAdd(&p->refCount, -1) - 1) == 0) {
-            delete p;
-        }
-    }
-};
 
 struct ObjInst {
     uint64_t form;

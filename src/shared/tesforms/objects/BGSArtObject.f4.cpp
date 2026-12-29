@@ -8,6 +8,8 @@
 #include <new>
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
+#include "shared/QueuedFile.h"
+#include "NiPointer.h"
 
 // @f4 0x1402e53c0
 namespace ns_BGSArtObject_Load {
@@ -201,22 +203,6 @@ enum IO_TASK_PRIORITY {
     IO_TASK_PRIORITY_DEFAULT = 1
 };
 
-class QueuedFile {
-public:
-    virtual ~QueuedFile() {}
-    virtual void Unk0() {}
-    void* m08;
-    void* m10;
-    void* m18;
-    void* m20;
-    void* m28;
-    void* m30;
-    void* m38;
-    void* m40;
-    void* m48;
-    void* m50;
-    void* m58;
-};
 
 namespace BSModelDB {
     struct DBTraits {};
@@ -287,24 +273,6 @@ BGSArtObjectCloneTask::BGSArtObjectCloneTask(void* param)
 // @f4 0x1402e5740
 namespace ns_BGSArtObjectCloneTask_dtor {
 
-template <class T>
-class NiPointer
-{
-public:
-    static void DecRef(T*& rpObject)
-    {
-        if (rpObject)
-            rpObject->DecRefCount();
-    }
-
-    ~NiPointer()
-    {
-        T* pObject = m_pObject;
-        DecRef(pObject);
-    }
-
-    T* m_pObject;
-};
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 
@@ -312,13 +280,6 @@ class NiNode : public NiRefObject
 {
 };
 
-class QueuedFile
-{
-public:
-    virtual ~QueuedFile();
-
-    char queuedFileState[0x58];
-};
 
 namespace BSResource {
 
@@ -479,12 +440,6 @@ public:
 
 class NiNode;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 namespace BSModelDB
 {
@@ -795,7 +750,6 @@ uint32_t BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTr
 // @f4 0x1402e6910
 namespace ns_BSTArray_Clear_BSModelDB_1 {
 class NiNode;
-template <class T> class NiPointer { public: T* m_pObject; };
 class BSFixedString {
 public:
     const char* data;

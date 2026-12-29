@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141d851d0
 namespace ns_bhkRagdollSystem_CopyMembers {
@@ -120,8 +121,6 @@ public:
     hkArray<Partition, hkContainerHeapAllocator> m_partitions;
 };
 
-class hknpMaterial;
-class hknpMotionProperties;
 class hknpMotionCinfo;
 class hknpBodyCinfo;
 class hknpConstraintCinfo;

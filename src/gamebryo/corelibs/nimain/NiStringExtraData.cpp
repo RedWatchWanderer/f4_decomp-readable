@@ -14,6 +14,8 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "shared/Member18_Object.h"
+#include "shared/NiBinaryStream.h"
+#include "NiExtraData.h"
 
 // @f4 0x141ba9ed0
 namespace ns_NiStringExtraData_CopyMembers {
@@ -128,24 +130,6 @@ class bhkNPCollisionObject;
 class NiCloningProcess;
 class NiStream;
 
-// Gamebryo's base object: its virtual slots 00-1F after CommonLibF4 NiObject.h and NiRefObject.h.
-// Gamebryo's binary stream (layout after CommonLibF4 NiBinaryStream.h).
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual size_t DoWrite(const void* buffer, size_t bytes);   // src: CommonLibF4 NiBinaryStream.h, slot 06
-
-    // Writes the bytes and advances the stream's position by what was written.
-    void Write(const void* buffer, size_t bytes) { absoluteCurrentPos += DoWrite(buffer, bytes); }
-
-    size_t absoluteCurrentPos;   // src: CommonLibF4 NiBinaryStream.h
-};
 
 // Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
@@ -213,14 +197,6 @@ namespace ns_NiStringExtraData_IsEqual {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-// Private stand-ins until include/ has the types.
-// src: RTTI (NiObject)
-// src: RTTI (NiExtraData); name after CommonLibF4 NiExtraData.h
-class NiExtraData : public NiObject
-{
-public:
-    BSFixedString name;   // 010
-};
 
 // src: RTTI (NiStringExtraData); the field as the NIF format names it (src: nif.xml (NifTools), String Data).
 class NiStringExtraData : public NiExtraData
@@ -312,14 +288,6 @@ struct BSFixedString {
     const char* data;
 };
 
-// NiExtraData; its destructor is out of line.  src: RTTI (class), modding community (layout)
-class __declspec(novtable) NiExtraData {
-public:
-    virtual ~NiExtraData() throw() { NiExtraData_dtor(this); }
-
-    uint32_t refCount;  // 08
-    const char* name;   // 10
-};
 
 // src: RTTI
 class NiStringExtraData : public NiExtraData {

@@ -3,6 +3,10 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include "hknpSolverInfo.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpThreadSafetyCheck.h"
+#include "shared/hknpSimulation.h"
+#include "shared/hkBitFieldStorage.h"
 
 // @f4 0x141775710
 #pragma push_macro("HK_TIMER_CMD")
@@ -182,7 +186,6 @@ struct hknpBodyIdPair
     hkUint32 m_bodyIdA;
     hkUint32 m_bodyIdB;
 };
-class hknpCollisionCache;
 class hknpCollisionCacheRange;
 class hknpWorld;
 class hknpSimulationThreadContext;
@@ -234,8 +237,6 @@ public:
         hkArray<hknpCollisionCacheRange>* rangesOut);
 };
 
-class hknpBody;
-class hknpMotion;
 
 class hknpBodyManager
 {
@@ -263,12 +264,6 @@ public:
         hkBlockStream<hknpBodyIdPair>::Writer* newPairWriter) = 0;
 };
 
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 class hknpWorld
 {
@@ -394,11 +389,6 @@ void hknpSingleThreadedSimulation_collideInternal(const hknpSimulationThreadCont
     hkBlockStream<hkUint8>* solverTempsStream, hkBlockStream<hkUint8>* jacMovingStream, hkBlockStream<hkUint8>* jacFixedStream,
     hkBlockStreamBase::Range* jacMovingRanges, hkBlockStreamBase::Range* jacFixedRanges);
 
-class hknpSimulation
-{
-public:
-    virtual void collide(hknpSimulationContext& simulationContext, hknpSolverData*& solverDataOut) = 0;
-};
 
 class hknpSingleThreadedSimulation : public hknpSimulation
 {
@@ -683,7 +673,6 @@ struct hknpBodyIdPair
     hkUint32 m_bodyIdA;
     hkUint32 m_bodyIdB;
 };
-class hknpCollisionCache;
 class hknpCollisionCacheRange;
 class hknpWorld;
 class hknpSimulationThreadContext;
@@ -693,20 +682,9 @@ class hknpCollisionCacheStream : public hkBlockStream<hknpCollisionCache>
 {
 };
 
-struct hknpBodyId
-{
-    hkUint32 m_value;
-};
 
-struct hknpMotionId
-{
-    hkUint32 m_value;
-};
 
 struct hknpIdxRange;
-class hknpBody;
-class hknpMotion;
-class hknpBodyQuality;
 class hknpSolverVelocity;
 class hknpSolverSumVelocity;
 class hkIntSpaceUtil;
@@ -777,12 +755,6 @@ public:
     hknpSimulationContext* m_simulationContext;
 };
 
-template <typename Words>
-struct hkBitFieldStorage
-{
-    Words m_words;
-    int m_numBitsAndFlags;
-};
 
 template <typename Storage>
 class hkBitFieldBase
@@ -1040,11 +1012,6 @@ public:
         int numSolverVelocities, hkBlockStream<hkUint8>* __restrict solverTempsStream, hkBlockStream<hkUint8>* __restrict contactSolverTempsStream);
 };
 
-class hknpSimulation
-{
-public:
-    virtual void solve(hknpSimulationContext& simulationContext, hknpSolverData* solverData) = 0;
-};
 
 class hknpSingleThreadedSimulation : public hknpSimulation
 {
@@ -1358,7 +1325,6 @@ struct hknpBodyIdPair
     hkUint32 m_bodyIdA;
     hkUint32 m_bodyIdB;
 };
-class hknpCollisionCache;
 class hknpCollisionCacheRange;
 class hknpWorld;
 class hknpSimulationThreadContext;

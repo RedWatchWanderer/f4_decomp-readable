@@ -5,6 +5,8 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hknpQueryFilterData.h"
 #include "shared/hknpShapeKeyPath.h"
+#include "hkAabb16.h"
+#include "shared/hknpCollisionQueryContext.h"
 
 // @f4 0x14178e6c0
 namespace ns_hknpHybridBroadPhase_updateVolatileTree {
@@ -177,10 +179,6 @@ struct hknpBodyId {
     }
 };
 
-struct hkAabb16 {
-    uint16_t m_min[4];
-    uint16_t m_max[4];
-};
 
 class hknpBody {
 public:
@@ -357,7 +355,6 @@ static __forceinline void Dot3_3vs3(const hkVector4f& a0, const hkVector4f& b0, 
     dotsOut.setAdd(s, c2);
 }
 
-struct hknpCollisionQueryContext;
 
 namespace anon {
 namespace hknpClosestPointFuncs {

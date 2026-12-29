@@ -1,6 +1,7 @@
 // Functions of Havok/common/serialize/packfile/binary/hkBinaryPackfileWriter in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x1417dfe70
 namespace ns_hkBinaryPackfileWriter_save {
@@ -65,7 +66,6 @@ private:
     Cache* m_cache;
 };
 
-struct hkStringMapOperations {};
 template<class Operations, class Allocator>
 class hkCachedHashMap
 {

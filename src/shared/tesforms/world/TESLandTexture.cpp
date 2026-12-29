@@ -16,6 +16,9 @@
 #include "shared/ListNode.h"
 #include "shared/ManagedObject.h"
 #include "shared/ScrapBuffer.h"
+#include "TESForm.h"
+#include "shared/TESModel.h"
+#include "BSFixedString.h"
 
 // @f4 0x1403aac00
 namespace ns_TESLandTexture_lambda_3917b636_operator_call {
@@ -204,20 +207,6 @@ typedef BSSimpleList<TESGrass*> GrassList;
 
 void BSSimpleList_TESGrass_RemoveAll(GrassList* list, void* a, void* b) throw();   // BSSimpleList<TESGrass*>::RemoveAll
 
-class TESForm
-{
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void ClearData();
-    char pad08[0x20 - 0x08];
-};
 
 class TESLandTexture : public TESForm
 {
@@ -394,23 +383,7 @@ public:
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);                           // looks a form up by its form ID
 
-class TESModel
-{
-public:
-    virtual ~TESModel();
-    void TESModel_LoadModelChunk(TESFile* file);                            // loads MODL/MODT
 
-    uint8_t pad08[0x30 - 0x08];
-};
-
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string);
-    const char* BSFixedString_QString() const;                            // the string (c_str)
-
-    const char* m_data;
-};
 
 class TESTexture
 {
@@ -1206,7 +1179,6 @@ struct ListNode
     explicit ListNode(ListItem* value) : item(value), next(0) {}
 };
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 

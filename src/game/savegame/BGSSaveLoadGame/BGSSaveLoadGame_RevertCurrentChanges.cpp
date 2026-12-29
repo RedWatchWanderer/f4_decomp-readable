@@ -2,6 +2,7 @@
 #include "TESForm.h"
 #include "OBJ_REFR.h"
 #include "MemoryManager.h"
+#include "shared/BGSSaveLoadBuffer.h"
 
 class Actor;
 class TES;
@@ -82,12 +83,6 @@ public:
     int iFlags;
 };
 
-// A saved form buffer not yet loaded. src: PC_PDB_2019 class BGSSaveLoadBuffer (size 8)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
-};
 
 // src: PC_PDB_2019 class BGSUnloadedFormBuffer (size 8)
 class BGSUnloadedFormBuffer

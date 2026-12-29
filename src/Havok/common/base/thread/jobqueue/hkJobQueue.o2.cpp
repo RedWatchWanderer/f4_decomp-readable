@@ -5,6 +5,8 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x1418eef20
 namespace ns_hkJobQueueHwSetup_ctor {
@@ -16,23 +18,7 @@ struct hkHardwareInfo
 
 extern hkHardwareInfo* hkSingleton_hkHardwareInfo_s_instance;
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = (char)b; }
-    hkBool& operator=(bool e) { m_bool = (char)e; return *this; }
-    char m_bool;
-};
 
-template <class T>
-struct hkArray
-{
-    hkArray() throw() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 struct hkJobQueueHwSetup
 {
@@ -106,12 +92,6 @@ Object* hkJobQueue_DynamicData_scalar_deleting_dtor(Object* object, uint32_t fla
 namespace ns_hkSemaphore_scalar_deleting_dtor {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
 class hkMemoryRouter {
 public:
@@ -183,13 +163,10 @@ public:
 };
 extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-struct hkResult { hkResult() {} hkResult(int e) : m_enum(e) {} int m_enum; };
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
     static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
 };
-struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };   // hkContainerTempAllocator::s_alloc
-struct hkContainerTempAllocator { static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; } };
 template <typename T>
 class hkArrayBase {
 public:
@@ -199,20 +176,6 @@ public:
     T* m_data;
     int m_size;
     int m_capacityAndFlags;
-};
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T> {
-public:
-    ~hkArray() {
-        this->m_size = 0;
-        releaseMemory();
-    }
-    void releaseMemory() {
-        if ((this->m_capacityAndFlags & hkArrayBase<T>::DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get().bufFree(this->m_data, this->getCapacity() * sizeof(T));
-        this->m_data = 0;
-        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-    }
 };
 class hkJobQueue { public: struct CustomJobTypeSetup { int a, b, c; }; };
 
@@ -229,13 +192,6 @@ hkJobQueue::CustomJobTypeSetup& hkArrayBase<hkJobQueue::CustomJobTypeSetup>::_ex
 namespace ns_hkArray_clearAndDeallocate_hkJobQueue {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1418f1460)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -243,22 +199,6 @@ struct Elem {
     uint32_t f[3];
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    ~hkArray() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkJobQueue

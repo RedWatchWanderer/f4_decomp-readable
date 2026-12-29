@@ -28,6 +28,13 @@
 #include "shared/RefCountedBlock.h"
 #include "shared/RefStub.h"
 #include "shared/Vector3.h"
+#include "shared/RefCountedObject.h"
+#include "shared/RefObject.h"
+#include "shared/NiBinaryStream.h"
+#include "BSFixedString.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/FixedString.h"
+#include "shared/BSAnimationDBData.h"
 
 // @f4 0x140549c10
 namespace ns_BSScrapArray_BSScript_Variable_dtor {
@@ -587,11 +594,6 @@ extern "C" {
     void BSResource_EntryBase_dtor(void* param);
 }
 
-struct RefCounted {
-    void* vtable;
-    int32_t refCount;
-    uint32_t pad;
-};
 
 struct RefCountedVTable {
     void* unk_0;
@@ -1332,13 +1334,6 @@ namespace ns_BSTSmartPointer_operator_assign_BSScript_IFunction_TESScriptFunctio
 // BSTSmartPointer_operator_assign_BSScript_IFunction_TESScriptFunctions_Console: smart pointer assignment. Takes a reference to the new object and releases the
 // old one, deleting it with the last reference.
 
-class RefCountedObject
-{
-public:
-    virtual ~RefCountedObject();
-
-    volatile long refCount;
-};
 
 struct RefCountedPtr
 {
@@ -1476,13 +1471,6 @@ public:
     const char* data;
 };
 
-class RefObject
-{
-public:
-    virtual ~RefObject() {}
-
-    long refCount;
-};
 
 struct Settings
 {
@@ -1551,12 +1539,6 @@ struct BSSystemFile {
     uint32_t unk31 : 1;
 };
 
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-
-    uint64_t absoluteCurrentPos;  // 08
-};
 
 // src: RTTI .?AVOutputInfoStream@?A0xca8c400b@@ (base NiBinaryStream); slot 1 of its vtable is
 // NiBinaryStream's "operator bool() const", the stream-is-usable test.
@@ -2255,12 +2237,6 @@ int TESForm::FormSortFunc::operator()(const TESForm* ap1, const TESForm* ap2) co
 namespace ns_OutputFaceGenModelsToFile_operator_call {
 extern const char str_3u_s[];
 
-class BSFixedString
-{
-public:
-    const char* QString() const;
-    void* pData;
-};
 
 struct ModelDetail
 {
@@ -2409,21 +2385,6 @@ class TESQuest : public TESForm
 {
 };
 
-template <class T>
-class BSTArrayIterator
-{
-public:
-    explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    T& operator*() const { return *pEntry; }
-    BSTArrayIterator& operator++()
-    {
-        ++pEntry;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pEntry != arOther.pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -2807,10 +2768,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_NiObjectNET(void** self, uint32_
 
 // @f4 0x14054c7e0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_BSTSetKeyValuePolicy {
-struct FixedString
-{
-    const char* text;
-};
 
 struct NamedRecord
 {
@@ -2818,7 +2775,6 @@ struct NamedRecord
     void* record;
 };
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -3934,7 +3890,6 @@ public:
     ~BSFixedString() throw();
 };
 
-class BSAnimationDBData;
 
 namespace BShkbHkxDB
 {
@@ -5301,7 +5256,6 @@ public:
     ~BSFixedString();
 };
 
-class BSAnimationDBData;
 
 namespace BShkbHkxDB {
     struct DBTraits {};
@@ -6422,14 +6376,6 @@ bool ScrapPointerArray::BSTArray_InitialReserve_BSTTuple_float_BSPointerHandle(u
 
 // @f4 0x14054f480
 namespace ns_BSTArray_InitialReserve_BSPointerHandle_Actor {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -6475,12 +6421,6 @@ void BSTArray_BSScript_Variable_BSScrapArrayAllocator_InitialReserve(void* self,
 
 // @f4 0x14054f5e0
 namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_InitialSetup {
-class BSScrapArrayAllocator {
-public:
-    void* unk0;
-    void* data;
-    uint32_t capacity;
-};
 
 union VariableValue {
     void* ptr;
@@ -8768,28 +8708,7 @@ namespace ns_NiStream_SaveLinkID {
 
 // Private stand-ins until include/ has the types.
 
-// Gamebryo's binary stream (layout after CommonLibF4 NiBinaryStream.h).
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual size_t DoRead(void* buffer, size_t bytes);           // src: CommonLibF4 NiBinaryStream.h, slot 05
-    virtual size_t DoWrite(const void* buffer, size_t bytes);    // src: CommonLibF4 NiBinaryStream.h, slot 06
 
-    // Reads the bytes and advances the stream's position by what was read.
-    void Read(void* buffer, size_t bytes) { absoluteCurrentPos += DoRead(buffer, bytes); }
-
-    // Writes the bytes and advances the stream's position by what was written.
-    void Write(const void* buffer, size_t bytes) { absoluteCurrentPos += DoWrite(buffer, bytes); }
-
-    size_t absoluteCurrentPos;   // src: CommonLibF4 NiBinaryStream.h
-};
-
-class BSFixedString;
 
 // Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).

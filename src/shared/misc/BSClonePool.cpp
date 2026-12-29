@@ -25,6 +25,11 @@
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableCounts.h"
 #include "shared/TableEntry.h"
+#include "MemoryManager.h"
+#include "NiAVObject.h"
+#include "shared/AlwaysMatchFunctor.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x1401c9f70
 namespace ns_BSClonePools_ctor {
@@ -33,10 +38,6 @@ extern char MemoryManager_Instance_cbuffer;
 extern char BSTScatterTableKernel_deadbeef_BSClonePools;
 void MemoryManager_UpdateInitState(void *manager, int *state) throw();
 
-class MemoryManager {
-public:
-  void *Allocate(size_t size, uint32_t alignment, bool aligned) throw();
-};
 
 struct Entry {
   char data[0x10];
@@ -106,7 +107,6 @@ void BSClonePools_dtor(uint8_t* object)
 namespace ns_BSClonePools_KillClones {
 #define NOMINMAX
 
-class NiAVObject; // src: PC_PDB_2019 0x1401ca410
 
 namespace BSCRC32 { // src: PC_PDB_2019 0x141b10830
 void GenerateCRC(unsigned int& crc, unsigned __int64 key, unsigned int seed) throw(); // Q14: The hash operation does not throw.
@@ -206,8 +206,6 @@ inline ClonePoolEntry* ClonePoolTable::Find(const uint64_t& key) const
     return found;
 }
 
-// src: PC_PDB_2019 0x1401cacd0
-struct AlwaysMatchFunctor {};
 bool BSTScatterTableKernel_ConditionalRemoveAt_BSClonePools(ClonePoolTable* table, ClonePoolEntry* entries, unsigned int hash,
                    const uint64_t& key, AlwaysMatchFunctor& match) throw(); // Q14: Pool removal does not throw.
 
@@ -604,7 +602,6 @@ extern void BSCRC32_GenerateCRC_uint64(unsigned int &aiCRC, unsigned __int64 aui
 template <class T> struct BSTSmartPointerIntrusiveRefCount {
   static void Release(T *) throw();
 };
-class NiAVObject : public NiRefObject {};
 template <class T> class NiPointer {
 public:
   T *ptr;
@@ -666,9 +663,7 @@ public:
   T *operator->() const { return ptr; }
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
-template <class E> struct BSTScatterTableHeapAllocator {};
 template <class K, class V, class S> struct BSTScatterTableEntry {
   K key;
   V pool;
@@ -1053,19 +1048,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // The reference count policy of a smart pointer.  src: modding community (Buffout 4 PDB, name)
 struct BSTSmartPointerIntrusiveRefCount;
@@ -2104,7 +2086,6 @@ void PointerArray::BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_RemoveFas
 
 // @f4 0x1401cc220
 namespace ns_BSTScatterTableBase_RemoveImpl_BSClonePools {
-struct HashEntry;
 struct HashRemovalContext {};
 
 struct HashTable

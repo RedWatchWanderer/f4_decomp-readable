@@ -14,6 +14,9 @@
 #include <new>
 #include "shared/BSTArrayIteratorBase.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "NiAVObject.h"
+#include "hknpCollisionTypes.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x141d8bcd0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -22,13 +25,9 @@ namespace ns_bhkUtilFunctions_RemovePhysicsSubSystemFromWorld {
 
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 
-class NiAVObject;
 class bhkWorld;
 class hknpBSWorld;
 
-struct hknpBodyId {
-    hkUint32 m_serialAndIndex;
-};
 
 template <typename T>
 class hkLocalArray : public hkArray<T>
@@ -245,7 +244,6 @@ namespace ns_bhkUtilFunctions_RemoveAllPhysicsSubSystemsFromWorld {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class NiAVObject;
 class bhkPhysicsSystem;
 class bhkNPCollisionObject;
 class bhkWorld;
@@ -318,18 +316,6 @@ public:
   bhkPhysicsSystem *spSystem;
 };
 
-template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
-  T *current;
-  explicit BSTArrayIterator(T *p) : current(p) {}
-  T &operator*() const { return *current; }
-  BSTArrayIterator &operator++() {
-    ++current;
-    return *this;
-  }
-  bool operator!=(const BSTArrayIterator &other) const {
-    return current != other.current;
-  }
-};
 
 struct SystemArray : BSScrapArrayAllocator, BSTArrayBase {
   SystemArray() {
@@ -818,10 +804,6 @@ public:
   int m_initialCapacity;
 };
 
-struct BSTObjectArenaScrapAllocBase {
-  void *heap;
-  BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
   void *Allocate(unsigned) const;
 };
@@ -872,8 +854,6 @@ public:
                          : iterator(head ? read : 0, head);
   }
 };
-struct hknpBodyId
-    : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {};
 typedef hkHandle<unsigned, 0x7fffffff, struct hknpConstraintIdDiscriminant>
     hknpConstraintId;
 class hknpThreadSafetyCheck {
@@ -947,7 +927,6 @@ public:
   char worldSystems[0x690 - 0x121];
   hknpThreadSafetyCheck m_threadSafetyCheck;
 };
-class NiAVObject;
 class bhkNPCollisionObject {
 public:
   hknpBodyId GetBodyId() const throw();
@@ -1028,10 +1007,6 @@ public:
   int m_initialCapacity;
 };
 
-struct BSTObjectArenaScrapAllocBase {
-  void *heap;
-  BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
   void *Allocate(unsigned) const;
 };
@@ -1082,8 +1057,6 @@ public:
                          : iterator(head ? read : 0, head);
   }
 };
-struct hknpBodyId
-    : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {};
 typedef hkHandle<unsigned, 0x7fffffff, struct hknpConstraintIdDiscriminant>
     hknpConstraintId;
 class hknpThreadSafetyCheck {
@@ -1142,7 +1115,6 @@ public:
   char worldSystems[0x690 - 0x121];
   hknpThreadSafetyCheck m_threadSafetyCheck;
 };
-class NiAVObject;
 class bhkNPCollisionObject {
 public:
   hknpBodyId GetBodyId() const throw();
@@ -1208,17 +1180,7 @@ void DetachCollisionObjects(
 namespace ns_bhkUtilFunctions_GatherAttachedAndConstrainedSystemBodies {
 class hknpBSWorld;
 
-struct hknpBodyId {
-  hkUint32 m_value;
-  bool operator==(const hknpBodyId &other) const { return m_value == other.m_value; }
-  bool operator<=(const hknpBodyId &other) const { return m_value <= other.m_value; }
-};
 
-class BSTObjectArenaScrapAllocBase {
-public:
-  BSTObjectArenaScrapAllocBase();
-  void *pArena;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
   void *Allocate(unsigned int auiSize) const;
@@ -1330,9 +1292,6 @@ struct BSContainer
 
 // src: PDB 1.10.155 (struct hknpBodyId, its base hkHandle and the discriminant type)
 struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
-{
-};
 
 // src: PDB 1.10.155 (class hkpConstraintData, from the member type of hknpConstraintCinfo)
 class hkpConstraintData;

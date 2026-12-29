@@ -1,3 +1,4 @@
+#include "shared/hclOperator.h"
 // src: PC_PDB_2019 0x141e50ab0
 #define HK_DISABLE_MATH_CONSTRUCTORS
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hclSkinOperatorCpu[64]; }
@@ -7,17 +8,6 @@ extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToC
 extern "C" { extern const hkQuadFloat32 xmm_3b8080813b8080813b8080813b808081; }
 #include "havok_base.h"
 
-class hclOperator : public hkReferencedObject
-{
-public:
-	virtual void execute(class hclClothInstance*) const = 0;
-	virtual void executeCpu(class hclBuffer&) const = 0;
-	virtual void getUsedBuffers(void*) const = 0;
-	virtual void getUsedTransformSets(void*) const = 0;
-	virtual hkBool spuSupported(const class hclClothInstance*) const = 0;
-	hkStringPtr m_name;
-	hkEnum<int, unsigned int> m_type;
-};
 
 class hclSkinOperator : public hclOperator
 {

@@ -54,6 +54,14 @@
 #include "shared/SortedRange.h"
 #include "shared/TableEntry.h"
 #include "shared/VolInt.h"
+#include "shared/Part.h"
+#include "SEX.h"
+#include "Actor.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "BSTEventSink.h"
+#include "shared/FixedStr.h"
+#include "BSTArray_inst.h"
+#include "NiAVObject.h"
 
 // @f4 0x140caaed0
 namespace ns_ChargenUtils_lambda_3917b636_operator_call {
@@ -532,11 +540,6 @@ void BGSChargenUtils_CopyToNPC(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x140cace40
 namespace ns_BGSChargenUtils_GetWeight {
-// BGSChargenUtils_GetWeight: returns the address of the part at +0x278 of the object held at +0x60.
-// src: reasoned (name unknown)
-struct Part {
-    uint64_t unk00;  // 00
-};
 
 struct Inner {
     uint64_t unk00;  // 00
@@ -1200,24 +1203,6 @@ int BGSChargenUtils_GetComplexionDefaultIndex(LocalBGSChargenUtils* self)
 
 // @f4 0x140cad680
 namespace ns_BGSChargenUtils_SetComplexion {
-// Only the slot this file needs is named; the earlier ones keep the layout.
-class TESForm {
-public:
-    virtual void VirtualSlot00();
-    virtual void VirtualSlot01();
-    virtual void VirtualSlot02();
-    virtual void VirtualSlot03();
-    virtual void VirtualSlot04();
-    virtual void VirtualSlot05();
-    virtual void VirtualSlot06();
-    virtual void VirtualSlot07();
-    virtual void VirtualSlot08();
-    virtual void VirtualSlot09();
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void AddChange(uint32_t changeFlags);  // 13
-};
 
 // src: symbol map (TESNPC::SetFaceDetails is bound)
 class TESNPC : public TESForm {
@@ -1261,11 +1246,6 @@ void FaceDetailsEditor::ApplyFaceDetails(uint32_t index)
 
 // @f4 0x140cad6d0
 namespace ns_BGSChargenUtils_GetHeadPartDefaultIndex {
-enum SEX
-{
-    SEX_MALE = 0,
-    SEX_FEMALE = 1,
-};
 
 class BGSHeadPart
 {
@@ -1364,8 +1344,6 @@ namespace ns_BGSChargenUtils_SetHeadPart {
 struct LocalItem;
 struct Race;
 
-// src: symbol map
-enum SEX { SEX_MALE, SEX_FEMALE };
 
 // src: symbol map - TESNPC (slot 13 is TESForm::AddChange).
 class TESNPC {
@@ -2075,7 +2053,6 @@ public:
     (*(void (***)(TESNPC *, unsigned))this)[0x68 / 8](this, flags);
   }
 };
-class Actor;
 class BGSChargenUtils {
 public:
   struct AxisRemappingData {
@@ -2508,31 +2485,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
-// src: PC_PDB_2019 0x1403724f0
-template <class T>
-class BSTArrayConstIterator {
-public:
-    explicit BSTArrayConstIterator(const T* element) : element(element) {}
-
-    const T& operator*() const
-    {
-        return *element;
-    }
-
-    BSTArrayConstIterator& operator++()
-    {
-        ++element;
-        return *this;
-    }
-
-    bool operator!=(const BSTArrayConstIterator& other) const
-    {
-        return element != other.element;
-    }
-
-private:
-    const T* element;
-};
 
 // src: PC_PDB_2019 array allocator and base
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -2604,17 +2556,7 @@ public:
 };
 
 // src: PC_PDB_2019 event source type and reasoned member names
-template <class Event>
-class BSTEventSink;
 
-template <class Event>
-class BSTEventSource {
-    BSSpinLock lock;
-    BSTArray<BSTEventSink<Event>*> sinks;
-    BSTArray<BSTEventSink<Event>*> pendingRegistrations;
-    BSTArray<BSTEventSink<Event>*> pendingUnregistrations;
-    bool notifying;
-};
 
 // src: PC_PDB_2019 morph types and reasoned slider ID member name
 namespace BGSCharacterMorph {
@@ -2715,7 +2657,6 @@ public:
 };
 
 // src: PC_PDB_2019 0x140cae410
-class Actor;
 class BGSColorForm;
 class BGSTextureSet;
 class BGSHeadPart;
@@ -3609,11 +3550,6 @@ namespace BGSCharacterMorph
     };
 }
 
-enum SEX
-{
-    SEX_MALE = 0,
-    SEX_FEMALE = 1
-};
 
 // src: PC_PDB_2019 (BSTArray<T, BSTArrayHeapAllocator>, reduced)
 template <class T>
@@ -3770,7 +3706,6 @@ public:
 };
 
 // src: PC_PDB_2019
-enum SEX : int;
 
 namespace BGSCharacterMorph {
     // src: PC_PDB_2019 for the type and reasoned names for its components.
@@ -3794,7 +3729,6 @@ namespace BGSCharacterMorph {
 class BGSColorForm;
 class BGSHeadPart;
 class BGSTextureSet;
-class Actor;
 class ChargenCharacterUpdateEvent;
 
 namespace BSRandom {
@@ -3825,11 +3759,6 @@ public:
     TESRace* race;
 };
 
-// src: PC_PDB_2019 for the event source base and character generation fields.
-template <class Event>
-class BSTEventSource {
-    std::aligned_storage<0x58, 8>::type eventSourceData;
-};
 
 class BGSChargenUtils : public BSTEventSource<ChargenCharacterUpdateEvent> {
 public:
@@ -4163,11 +4092,6 @@ extern void* TESObjectREFR_pPlayerRefr;
 extern const float real_3c23d70a;
 extern const float real_3f800000;
 
-class Actor
-{
-public:
-    char reserved[8];
-};
 
 template <class T>
 class BSTArray
@@ -4691,22 +4615,8 @@ public:
     T& operator[](unsigned int uiIndex) const { return QBuffer()[uiIndex]; }
 };
 
-template <class Event>
-class BSTEventSink;
 
-// src: modding community (names)
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSSpinLock kLock;
-    BSTArray<BSTEventSink<Event>*, BSTArrayHeapAllocator> SinksA;
-    BSTArray<BSTEventSink<Event>*, BSTArrayHeapAllocator> PendingRegisterA;
-    BSTArray<BSTEventSink<Event>*, BSTArrayHeapAllocator> PendingUnregisterA;
-    bool bNotifying;
-};
 
-class Actor;
 class TESNPC;
 class BGSColorForm;
 class BGSTextureSet;
@@ -6170,7 +6080,6 @@ bool BGSChargenUtils::GetHasFaceExtrasApplied() const
 
 // @f4 0x140cb0ac0
 namespace ns_BGSChargenUtils_DoUpdate {
-class NiAVObject;
 class BSFaceGenNiNode;
 class AIProcess {
 public:
@@ -6207,7 +6116,6 @@ public:
   void QueueCustomizationTexturesForNPC(TESNPC *, NiAVObject *, bool, bool, void (*)(void *),
                      void (*)(void *), void *, void **);
 };
-class BSFixedString;
 extern BSFaceGenManager *BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
 extern void Actor_Reset3D(Actor *, bool, unsigned, bool, unsigned);
 extern void BSTScatterTableKernel_NoOpFunctor_BSFixedString_float(const BSFixedString &, float &);
@@ -6570,7 +6478,6 @@ void BGSChargenUtils::CreatePoint(UndoData &arData, UndoType aeType, unsigned au
 
 // @f4 0x140cb1420
 namespace ns_BGSChargenUtils_RestorePoint {
-struct Actor;
 
 struct TESNPC {
     virtual void slot_00() = 0;
@@ -7073,7 +6980,6 @@ namespace ns_ChargenUtils_lambda_ba2194f8_operator_call {
 // addr: 0x140cb1bb0
 // src: public symbol name, PC_PDB_2019 0x140cb1bb0
 
-class TESObjectREFR;
 class TESRace;
 
 class TESCondition
@@ -7738,14 +7644,6 @@ int ChargenUtils_lambda_2eb24667_operator_call(void* apArg1)
 
 // @f4 0x140cb29f0
 namespace ns_ChargenUtils_lambda_00ef01ce_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -7984,21 +7882,6 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* apBuffer, uint32_t* apInitState);
-
-public:
-    void* Allocate(size_t auiSize, uint32_t auiAlign, bool abAligned);
-
-    static __forceinline MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager&>(MemoryManager_Instance_cbuffer);
-    }
-};
 
 template <class T>
 class BSTAtomicValue {
@@ -8408,10 +8291,6 @@ unsigned ArrayPartitionRecursive<ItemPtr, ItemOrder, BSTArrayHeapAllocator>(
 namespace ns_ArrayPartitionRecursive_BGSColorForm {
 // src: PC_PDB_2019 0x140cb3310
 
-class TESForm {
-public:
-	void* vfptr;
-};
 
 class BGSColorForm : public TESForm {
 };
@@ -8482,10 +8361,6 @@ template unsigned int ArrayPartitionRecursive<BGSColorForm*, ColorListOrderFunct
 namespace ns_ArrayPartitionRecursive_BGSHeadPart {
 // src: PC_PDB_2019 0x140cb3490
 
-class TESForm {
-public:
-	void* vfptr;
-};
 
 class BGSHeadPart : public TESForm {
 };
@@ -9288,19 +9163,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A hash table: ids to values.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
 // entries at +0x20; an empty entry has no next)
@@ -9773,7 +9635,6 @@ struct BSTScatterTableEntry : Storage<Key, Value> {
 };
 
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 template <class Key, class Value, template <class, class> class Storage, class Hash, class Allocator,
           unsigned int InitialSize>
 struct BSTScatterTableTraits {
@@ -11409,7 +11270,6 @@ struct HashTable
     HashEntry* buckets;  // 20
 };
 
-struct OwnedObject;
 extern uint64_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -15146,12 +15006,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint32_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 // src: modding community
 struct BSTScatterTable;
@@ -15245,12 +15099,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint32_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 // src: modding community
 struct BSTScatterTable;
@@ -16020,7 +15868,6 @@ HashKey** BSResource_REntryCache_Search_NiTexture(HashTable* table, const HashKe
 
 // @f4 0x140cbae90
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_float_BSTScatterTableHeapAllocator {
-struct FixedStr { const void* pData; };
 struct ScatterEntry {
     const FixedStr* key;
     uint8_t val[8];
@@ -16078,12 +15925,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, ScatterEntry* src
 
 // @f4 0x140cbaff0
 namespace ns_BSTScatterTableKernel_SetAt_BGSCharacterMorph_Group_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -16135,12 +15976,6 @@ bool BSTScatterTableKernel_SetAt_BGSCharacterMorph_Group_BSTScatterTableHeapAllo
 
 // @f4 0x140cbb140
 namespace ns_BSTScatterTableKernel_SetAt_BGSCharacterTint_Template_Group_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

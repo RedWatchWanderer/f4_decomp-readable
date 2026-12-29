@@ -16,59 +16,10 @@ namespace ns_hkbClipGenerator_createInternalState {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-};
 
-struct hkMemoryRouter
-{
-    unsigned char m_pad[0x58];
-    hkMemoryAllocator* m_heap;
 
-    static hkMemoryRouter& getInstance()
-    {
-        return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    }
 
-    hkMemoryAllocator& heap()
-    {
-        return *m_heap;
-    }
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject();
-};
-
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    unsigned int m_memSizeAndRefCount;
-
-    hkReferencedObject() : m_memSizeAndRefCount(0xffff0001u) {}
-    virtual ~hkReferencedObject();
-
-    static void* operator new(size_t nbytes)
-    {
-        return hkMemoryRouter::getInstance().heap().blockAlloc(static_cast<int>(nbytes));
-    }
-};
-
-template <typename T>
-class hkArray
-{
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(static_cast<int>(0x80000000u)) {}
-};
 
 class hkbClipGeneratorInternalState : public hkReferencedObject
 {
@@ -322,15 +273,6 @@ struct __declspec(align(16)) Echo
 };
 }
 
-template <class T>
-class hkArrayBase
-{
-protected:
-    enum { CAPACITY_MASK = 0x3fffffff };
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class T, class Allocator>
 class hkArray : public hkArrayBase<T>
@@ -374,14 +316,6 @@ struct hkTrait {
     template <bool B> struct TraitBool {};
 };
 
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 struct hkbClipGenerator { struct __declspec(align(16)) Echo { __m128 v; }; };
 

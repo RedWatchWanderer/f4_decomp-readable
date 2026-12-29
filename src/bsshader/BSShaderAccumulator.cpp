@@ -10,6 +10,8 @@
 #include <float.h>
 #include "BSTArray.h"
 #include "shared/RenderTargetManager.h"
+#include "NiTransform.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x14282cdd0
 namespace ns_BSShaderAccumulator_dtor {
@@ -271,7 +273,6 @@ void BSShaderAccumulator_FinishAccumulating(Object* object)
 // @f4 0x14282d000
 namespace ns_BSShaderAccumulator_RegisterObject_Standard {
 class NiRTTI;
-class NiTransform;
 class NiAlphaProperty;
 class BSGeometry;
 class BSGeometrySegmentData;
@@ -2211,9 +2212,6 @@ extern bool ImageSpaceEffectRefraction_bActive;
 class NiCamera;
 class BSShaderAccumulator;
 
-struct NiColorA {
-    float r, g, b, a;
-};
 extern NiColorA clr5500;
 extern unsigned int S19_BSShaderAccumulator;
 

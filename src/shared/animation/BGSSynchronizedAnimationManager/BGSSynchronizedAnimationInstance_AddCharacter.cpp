@@ -18,6 +18,7 @@
 #include "NiMatrix3.h"
 #include <new>
 #include <xmmintrin.h>
+#include "shared/HandleManager.h"
 
 // src: PC_PDB_2019 0x14080c450 (function name, parameters, locals and the instance layout)
 
@@ -429,7 +430,6 @@ public:
 };
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
 {

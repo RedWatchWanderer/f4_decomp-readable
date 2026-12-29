@@ -44,6 +44,14 @@
 #include "shared/SetTable.h"
 #include "shared/TwoPointers.h"
 #include "shared/Visitor.h"
+#include "shared/ScatterEntry.h"
+#include "shared/TargetStruct.h"
+#include "BSSoundHandle.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "BSTArray_inst.h"
+#include "shared/BSISoundOutputModel.h"
+#include "shared/BSISoundCategory.h"
 
 // @f4 0x140cc0a60
 namespace ns_RadioManager_lambda_3917b636_operator_call {
@@ -387,14 +395,6 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-struct BSReadWriteLock
-{
-    void LockForWrite() throw();     // LockForWrite
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct BSAutoWriteLock
 {
@@ -460,13 +460,11 @@ bool __fastcall RadioManager_GetIsAnyoneListening(TESObjectREFR *arTransmitterRe
 
 // @f4 0x140cc2900
 namespace ns_RadioManager_GetIsSceneSoundPlayingNow {
-class BSReadWriteLock;
 
 extern BSReadWriteLock RadioStateLock;
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock *);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock *);
 extern void BSCRC32_GenerateCRC_2(unsigned *, unsigned, unsigned);
-struct TESObjectREFR;
 struct Handle {
   unsigned value;
 };
@@ -611,16 +609,6 @@ public:
     BSPointerHandle<TESObjectREFR> GetHandle();
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 class BSAutoReadLock {
 public:
@@ -655,18 +643,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
-struct BSTScatterTableDefaultKVStorage {
-    template <class E>
-    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
-    template <class E>
-    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
-    template <class E, class K, class V>
-    static void Construct(E& entry, const K& key, const V& value)
-    {
-        entry.first = key;
-        entry.second = value;
-    }
-};
 
 template <class K, class V, class Storage>
 struct BSTScatterTableEntry {
@@ -1365,7 +1341,6 @@ struct BSTScatterTableEntry : Storage<Key, Value>
 };
 
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 template <class Key, class Value, template <class, class> class Storage, class HashPolicy, class Allocator,
           unsigned int N>
@@ -1488,7 +1463,6 @@ void ReceiverData_StopStatic(char* arg0)
 
 // @f4 0x140cc4400
 namespace ns_ReceiverData_ClearRangeMap {
-struct OwnedObject;
 
 // One chained hash-table slot.
 struct HashEntry {
@@ -1709,7 +1683,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& arCRC, unsigned int auiVal, unsigned int auiStart);
 }
 
-class TESObjectREFR;
 
 template <uint32_t IndexBits, uint32_t AgeBits>
 class BSUntypedPointerHandle {
@@ -1720,11 +1693,6 @@ public:
     uint32_t uiHandle;
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -1950,7 +1918,6 @@ namespace ns_RadioManager_lambda_cfe156ac_operator_call {
 // src: PDB 1.10.155 (the lambda target, its parameter, and the class, base, member, method, parameter
 // and enumerator names, the closures' members and layouts; untouched ranges are gaps named by their offset)
 
-class TESObjectREFR;
 
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
@@ -1994,11 +1961,6 @@ struct BSTScatterTableDefaultHashPolicy
     }
 };
 
-// src: PDB 1.10.155 (struct template BSTScatterTableHeapAllocator)
-template <class TEntry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 // src: PDB 1.10.155 (struct template BSTScatterTableEntry: the protected key-value storage base, pNext, QKey and QValue)
 template <class TLookup, class TStored, template <class, class> class TStorage>
@@ -2464,18 +2426,6 @@ class BSTHashMap;
 template <class T0, class T1>
 struct BSTDefaultScatterTable;
 
-struct BSTScatterTableDefaultKVStorage {
-    template <class E>
-    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
-    template <class E>
-    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
-    template <class E, class K, class V>
-    static void Construct(E& entry, const K& key, const V& value)
-    {
-        entry.first = key;
-        entry.second = value;
-    }
-};
 
 template <class K, class V, class Storage>
 struct BSTScatterTableEntry {
@@ -2731,8 +2681,6 @@ namespace ns_RadioManager_lambda_5e42481a_operator_call {
 // src: PC_PDB_2019 0x140cc5430
 // src: public symbols
 
-class BSISoundOutputModel;
-class BSISoundCategory;
 
 class BGSSoundOutput
 {
@@ -3047,7 +2995,6 @@ void PlayDetectionMessage(bool discovered, void* obj) {
 
 // @f4 0x140cc5ea0
 namespace ns_IsAnyOtherDetected {
-class TESObjectREFR;
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle {
@@ -3072,18 +3019,6 @@ class BSTHashMap;
 template <class T0, class T1>
 struct BSTDefaultScatterTable;
 
-struct BSTScatterTableDefaultKVStorage {
-    template <class E>
-    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
-    template <class E>
-    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
-    template <class E, class K, class V>
-    static void Construct(E& entry, const K& key, const V& value)
-    {
-        entry.first = key;
-        entry.second = value;
-    }
-};
 
 template <class K, class V, class Storage>
 struct BSTScatterTableEntry {
@@ -3510,18 +3445,6 @@ class BSTHashMap;
 template <class T0, class T1>
 struct BSTDefaultScatterTable;
 
-struct BSTScatterTableDefaultKVStorage {
-    template <class E>
-    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
-    template <class E>
-    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
-    template <class E, class K, class V>
-    static void Construct(E& entry, const K& key, const V& value)
-    {
-        entry.first = key;
-        entry.second = value;
-    }
-};
 
 template <class K, class V, class Storage>
 struct BSTScatterTableEntry {
@@ -4008,7 +3931,6 @@ void RadioManager_lambda_298336ac_helper_func_cdecl(char* arg0, void* arg1)
 
 // @f4 0x140cc8270
 namespace ns_RadioManager_lambda_0eebc84f_operator_call {
-class TESObjectREFR;
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle {
@@ -4039,18 +3961,6 @@ class BSTHashMap;
 template <class T0, class T1>
 struct BSTDefaultScatterTable;
 
-struct BSTScatterTableDefaultKVStorage {
-    template <class E>
-    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
-    template <class E>
-    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
-    template <class E, class K, class V>
-    static void Construct(E& entry, const K& key, const V& value)
-    {
-        entry.first = key;
-        entry.second = value;
-    }
-};
 
 template <class K, class V, class Storage>
 struct BSTScatterTableEntry {
@@ -4443,7 +4353,6 @@ namespace ns_RadioManager_lambda_b2753e73_operator_call {
 // src: PC_PDB_2019 0x140cc85d0 (function name, parameter and locals)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
 
-class TESObjectREFR;
 class BGSSoundOutput;
 class BSActorPathingMessageQueue;
 class BSTSmartPointerIntrusiveRefCount;
@@ -4511,11 +4420,6 @@ struct BSTScatterTableEntry : protected TStorage<TLookup, TStored>
     BSTScatterTableEntry* pNext;
 };
 
-// src: PDB 1.10.155 (struct template BSTScatterTableHeapAllocator)
-template <class TEntry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 namespace BSCRC32
 {
@@ -6966,22 +6870,8 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // src: RTTI
-class TESObjectREFR;
 
 // A handle to a game object: an index and a use count in 32 bits.  src: modding community (CommonLibF4); layout src:
 // reasoned
@@ -7213,22 +7103,8 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // src: RTTI
-class TESObjectREFR;
 
 // A handle to a game object: an index and a use count in 32 bits.  src: modding community (CommonLibF4); layout src:
 // reasoned
@@ -8175,7 +8051,6 @@ void BSTScatterTableBase_KillTable_BSPointerHandle_TransmitterData(Table* table,
 
 // @f4 0x140ccbbb0
 namespace ns_BSTScatterTableBase_KillTable_SceneChannel_Handles {
-struct OwnedObject;
 
 // One chained hash-table slot.
 struct HashEntry {
@@ -8326,7 +8201,6 @@ int BSTScatterTableBase_KillTable_lambda_90003d2a(__int64 a0, __int64 a1, unsign
 
 // @f4 0x140ccbd70
 namespace ns_BSTScatterTableBase_KillTable_lambda_4ff32c8f {
-struct OwnedObject;
 
 // One chained hash-table slot.
 struct HashEntry {
@@ -8386,7 +8260,6 @@ void BSTScatterTableBase_KillTable_lambda_4ff32c8f(HashTable* table, void* unuse
 
 // @f4 0x140ccbe30
 namespace ns_BSTScatterTableBase_KillTable_lambda_6e35c7d1 {
-struct OwnedObject;
 
 // One chained hash-table slot.
 struct HashEntry {
@@ -8446,7 +8319,6 @@ void BSTScatterTableBase_KillTable_lambda_6e35c7d1(HashTable* table, void* unuse
 
 // @f4 0x140ccbef0
 namespace ns_BSTScatterTableBase_KillTable_lambda_7cda01f4 {
-struct OwnedObject;
 
 struct PoolObject
 {
@@ -8583,7 +8455,6 @@ void BSTScatterTableBase_KillTable_lambda_a6ccea12(ClearableArray* self, void* c
 
 // @f4 0x140ccc0a0
 namespace ns_BSTScatterTableBase_KillTable_lambda_11de3acc {
-struct OwnedObject;
 
 // One chained hash-table slot.
 struct HashEntry {
@@ -9998,11 +9869,6 @@ PairB220* BSTScatterTableBase_ConstIterator_ctor_uint_SceneChannel_BSTScatterTab
 
 // @f4 0x140cce250
 namespace ns_BSTScatterTableBase_ConstIterator_ctor_uint_SceneChannel_BSTScatterTableDefaultKVStorage_RadioManager_2 {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
 
 extern "C" TargetStruct* BSTScatterTableBase_ConstIterator_ctor_uint_SceneChannel_BSTScatterTableDefaultKVStorage_RadioManager_2(TargetStruct* self, TargetStruct* source)
 {
@@ -11064,7 +10930,6 @@ void BSTScatterTableBase_dtor_RepeaterData(EntryTable* table)
 
 // @f4 0x140ccef00
 namespace ns_BSTScatterTableBase_dtor_TransmitterData {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -11153,7 +11018,6 @@ struct HashTable {
 	HashEntry* buckets; // 20
 };
 
-struct OwnedObject;
 
 extern uint64_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -11312,11 +11176,6 @@ extern "C" void StaticObjectCache_RepeaterData_16_dtor(void* self)
 
 // @f4 0x140ccf3a0
 namespace ns_StaticObjectCache_SceneChannel_32_dtor {
-// Stand-ins for the game types used by this destructor.
-struct BSSoundHandle {
-    uint32_t soundId;
-    uint32_t reserved;
-};
 
 struct SoundPair {
     BSSoundHandle first;
@@ -11893,7 +11752,6 @@ void* ScalarDeletingDestructor(InitialLoadListener* object, unsigned int flags)
 // @f4 0x140ccfea0
 namespace ns_LoadGameListener_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -11927,7 +11785,6 @@ void* BSTEventSink<TESLoadGameEvent>::LoadGameListener_scalar_deleting_dtor(unsi
 // @f4 0x140ccfef0
 namespace ns_PlayerCellListener_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -12240,7 +12097,6 @@ extern unsigned int BSTScatterTableKernel_deadbeef_RangeInfo;
 
 template <class Key, class Value> struct ScatterTableEndMarker { static void* Get() { return &BSTScatterTableKernel_deadbeef_uint_SceneChannel; } };
 
-class TESObjectREFR;
 
 extern const unsigned int BSUntypedPointerHandle_21_5_hNull; // the empty handle value
 
@@ -12444,7 +12300,6 @@ extern unsigned int BSTScatterTableKernel_deadbeef_5;
 
 template <class Key, class Value> struct ScatterTableEndMarker { static void* Get() { return &BSTScatterTableKernel_deadbeef_uint_SceneChannel; } };
 
-class TESObjectREFR;
 
 extern const unsigned int BSUntypedPointerHandle_21_5_hNull; // the empty handle value
 
@@ -12622,7 +12477,6 @@ extern unsigned int BSTScatterTableKernel_deadbeef_uint_SceneChannel;
 
 template <class Key, class Value> struct ScatterTableEndMarker { static void* Get() { return &BSTScatterTableKernel_deadbeef_uint_SceneChannel; } };
 
-class TESObjectREFR;
 
 extern const unsigned int BSUntypedPointerHandle_21_5_hNull; // the empty handle value
 
@@ -12785,7 +12639,6 @@ SceneChannel* StaticObjectCache<SceneChannel, 32>::Acquire()
 namespace ns_StaticObjectCache_TransmitterData_64_Acquire {
 extern unsigned int BSTScatterTableKernel_deadbeef_uint_SceneChannel;      // deadbeef: scatter table end marker
 
-class TESObjectREFR;
 
 extern const unsigned int BSUntypedPointerHandle_21_5_hNull; // the empty handle value
 
@@ -15518,17 +15371,7 @@ struct BGSActorCellEvent
     CELL_EVENT_TYPE eType;     // 08
 };
 
-template <class Event>
-class BSTEventSource;
 
-// src: PC_PDB_2019 (BSTEventSink<T>)
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(const Event& akEvent, BSTEventSource<Event>* apSource) = 0;
-};
 
 namespace
 {
@@ -15909,13 +15752,6 @@ void* MemoryManager_Allocate(HeapManager* manager, size_t size, uint32_t alignme
 void MemoryManager_Deallocate(HeapManager* manager, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_2(uint32_t& crc, uint32_t key, uint32_t seed);
 
-struct ScatterEntry
-{
-    uint32_t key;
-    uint32_t pad04;
-    void* value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -16160,12 +15996,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint32_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 // src: modding community
 struct BSTScatterTable;
@@ -16259,12 +16089,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint32_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 // src: modding community
 struct BSTScatterTable;
@@ -16358,12 +16182,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint32_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 // src: modding community
 struct BSTScatterTable;
@@ -16457,12 +16275,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint32_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 // src: modding community
 struct BSTScatterTable;
@@ -17477,12 +17289,6 @@ void* BSTScatterTableBase_RemoveImpl_TransmitterData(UnkMap* map, const uint32_t
 
 // @f4 0x140cd5000
 namespace ns_BSTScatterTableKernel_SetAt_SceneChannel_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

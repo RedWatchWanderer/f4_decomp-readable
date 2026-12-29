@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkDataObject_Handle.h"
 
 // Havok 2014.1 hkClass.h
 class hkClass
@@ -45,11 +46,6 @@ class hkDataClassImpl : public hkDataRefCounted
 		virtual const char* getName() const = 0;
 };
 
-struct hkDataObject_Handle
-{
-	void* p0;
-	void* p1;
-};
 
 class hkDataObjectImpl : public hkDataRefCounted
 {

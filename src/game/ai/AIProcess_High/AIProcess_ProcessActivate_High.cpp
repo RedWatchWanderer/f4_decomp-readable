@@ -5,17 +5,17 @@
 #include <float.h>
 #include <intrin.h>
 #include <math.h>
+#include "TESObjectREFR.h"
+#include "ActorPackage.h"
+#include "shared/HandleManager.h"
 
-struct Actor;
 struct TESPackage;
-struct TESObjectREFR;
 struct TESWorldSpace;
 struct PackageLocation
 {
     TESObjectREFR *GetLocReference() const;
 };
 class DoorTeleportData;
-struct ActorPackage;
 
 #include "NiPoint3.h"
 
@@ -86,7 +86,6 @@ template <class T> class NiPointer
 };
 typedef NiPointer<TESObjectREFR> RefHandlePtr;
 
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface
 {
   public:

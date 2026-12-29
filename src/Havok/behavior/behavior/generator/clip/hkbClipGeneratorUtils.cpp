@@ -6,6 +6,7 @@
 #include "havok_base.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "shared/hkBitFieldStorage.h"
 
 // @f4 0x1419ac9f0
 namespace ns_hkbClipGeneratorUtils_convertTrackPoseToBonePose {
@@ -38,8 +39,6 @@ public:
     hkArray<Partition> m_partitions;
 };
 
-template <typename Array>
-struct hkBitFieldStorage;
 
 template <typename Storage>
 class hkBitFieldBase
@@ -206,7 +205,6 @@ namespace ns_hkbClipGeneratorUtils_generateWeightedFloatSlots {
 // src: PC_PDB_2019 0x1419acdf0
 extern "C" unsigned char hkContainerHeapAllocator_s_alloc[];
 
-class hkContainerHeapAllocator {};
 
 template <typename T, typename Alloc = hkContainerHeapAllocator>
 class hkArray {
@@ -356,11 +354,6 @@ public:
     static int countOnes(const unsigned int* words, int numBits);
 };
 
-template <typename ArrayType>
-struct hkBitFieldStorage {
-    ArrayType m_words;
-    int m_numBits;
-};
 
 class hkbLodUtils {
 public:

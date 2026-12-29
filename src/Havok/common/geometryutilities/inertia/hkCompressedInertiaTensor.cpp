@@ -193,10 +193,6 @@ void hkMatrix3UtilImpl_float_getDiagonal(const __m128* src, __m128* dst)
 
 // @f4 0x14174e880
 namespace ns_hkIntVector_storeAsFloat32BitRepresentation {
-struct hkVector4f
-{
-    __m128 m_quad;
-};
 
 struct hkIntVector
 {

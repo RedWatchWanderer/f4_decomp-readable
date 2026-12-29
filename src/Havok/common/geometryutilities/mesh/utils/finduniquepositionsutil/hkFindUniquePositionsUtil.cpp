@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include <emmintrin.h>
+#include "havok_base.h"
 
 // @f4 0x141ffc450
 namespace ns_hkFindUniquePositionsUtil_reset {
@@ -80,29 +81,7 @@ struct hkMapOperations
 {
 };
 
-// src: Havok (hkMapBase)
-template <class KEY, class VAL, class OPS>
-class hkMapBase
-{
-public:
-    void clear();
-    void reserve(hkMemoryAllocator& alloc, int numElements);
 
-    void* m_elem;         // 00
-    int m_numElems;       // 08
-    int m_hashMod;        // 0c
-};
-
-// src: Havok (hkMap)
-template <class KEY, class VAL, class Allocator>
-class hkMap
-{
-public:
-    void clear() { m_map.clear(); }
-    void reserve(int numElements) { m_map.reserve(Allocator().get(&m_map), numElements); }
-
-    hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64> > m_map;
-};
 
 // src: Havok (hkPointerMap)
 template <class K, class V, class Allocator>
@@ -227,7 +206,6 @@ void hkFindUniquePositionsUtil_addPositions(uint64_t argument1,int64_t argument2
 namespace ns_hkFindUniquePositionsUtil_findPosition {
 class Dummy;
 
-template <typename K> struct hkMapOperations {};
 
 template <typename K, typename V, typename Ops>
 class hkMapBase
@@ -246,11 +224,6 @@ public:
     int m_hashMod;      // 0x0c
 };
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
 template <class T>
 struct hkArray
@@ -260,8 +233,6 @@ struct hkArray
     int m_capacityAndFlags;
 };
 
-class hkMemoryAllocator;
-struct hkContainerHeapAllocator {};
 
 template <class K, class V, class A>
 class hkPointerMap : public hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64> >
@@ -338,12 +309,6 @@ void* hkPointerMap_unsigned_int_int_hkContainerHeapAllocator_ctor(void* apArg1)
 
 // @f4 0x141ffc9e0
 namespace ns_hkArrayBase_hkFindUniquePositionsUtil_Entry_expandOne {
-// src: PC_PDB_2019 0x141ffc9e0
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-};
 
 class hkArrayUtil
 {
@@ -461,13 +426,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[8];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {

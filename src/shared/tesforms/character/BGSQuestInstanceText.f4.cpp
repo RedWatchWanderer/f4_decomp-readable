@@ -8,6 +8,10 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BSFixedString.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/HandleManager.h"
+#include "TESObjectREFR.h"
+#include "shared/DynamicMemoryManagementPol.h"
 
 // @f4 0x140574be0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -38,22 +42,6 @@ public:
     MEM_CONTEXT eOldContext;
 };
 
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator(const T* apEntry) : pEntry(apEntry) {}
-
-    bool operator!=(const BSTArrayConstIterator& arRhs) const { return pEntry != arRhs.pEntry; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pEntry;
-        return *this;
-    }
-    const T& operator*() const { return *pEntry; }
-
-    const T* pEntry;
-};
 
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -267,11 +255,7 @@ void BGSQuestInstanceText::AddAlias(const BGSBaseAlias* apAlias, const TESQuest*
 namespace ns_BGSQuestInstanceText_GetFullNameFormIDForAlias {
 class TESFile;
 class TESQuest;
-class HandleManager;
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 class BGSLocation : public TESForm
 {
@@ -550,7 +534,6 @@ public:
     void* pData;
 };
 
-class DynamicMemoryManagementPol;
 
 // src: PC_PDB_2019 (BSStringT<char, -1, DynamicMemoryManagementPol>)
 template <class T, int N, class Policy>

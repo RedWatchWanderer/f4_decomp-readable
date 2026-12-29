@@ -75,9 +75,6 @@ hknpFirstPersonGun::hknpFirstPersonGun() throw()
 
 // @f4 0x141f8bac0
 namespace ns_hknpFirstPersonGun_ctor_hkFinishLoadedObjectFlag {
-struct hkFinishLoadedObjectFlag {
-    int32_t m_finishing;
-};
 
 struct hknpGunMember {
     __forceinline hknpGunMember() {
@@ -248,45 +245,11 @@ void hknpFirstPersonGun_quitGun(__int64 a0)
 
 // @f4 0x141f8bc10
 namespace ns_hknpFirstPersonGun_getName {
-class hkStringPtr
-{
-public:
-    enum { OWNED_FLAG = 0x1 };
 
-    const char* cString() const
-    {
-        return reinterpret_cast<const char*>(reinterpret_cast<uintptr_t>(m_stringAndFlag) & ~uintptr_t(OWNED_FLAG));
-    }
 
-    const char* m_stringAndFlag;
-};
-
-template<typename ENUM, typename STORAGE>
-class hkEnum
-{
-public:
-    STORAGE m_storage;
-};
-
-struct hkContainerHeapAllocator;
 class hknpFirstPersonGunBulletListener;
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-
-    uint32_t m_memSizeAndRefCount;
-};
 
 class hknpFirstPersonGun : public hkReferencedObject
 {
@@ -374,13 +337,6 @@ void hknpFirstPersonGun::calcVelocityToTarget(const hkVector4f& position, const 
 namespace ns_hkArray_hknpFirstPersonGunBulletListener_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141f8c160)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -486,13 +442,6 @@ void hkArrayBase_hknpFirstPersonGunBulletListener_clearAndDeallocate(ValueBuffer
 namespace ns_hkArray_clearAndDeallocate_hknpFirstPersonGunBulletListener {
 // src: PC_PDB_2019 0x140060630 (twin 0x141f8c2f0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 

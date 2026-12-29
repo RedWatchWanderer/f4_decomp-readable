@@ -202,23 +202,7 @@ namespace ns_hkbDockingGenerator_updateSync {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter TLS index
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
-class hkMemoryRouter
-{
-public:
-    static hkMemoryRouter& getInstance() { return *(hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-
-    char pad00[0x58];
-    hkMemoryAllocator* m_heap;          // 0x58
-};
 
 class hkbGeneratorSyncInfo
 {
@@ -276,15 +260,6 @@ struct ActiveTransitionInfo
     char pad08[0x20];
 };
 
-template <class T>
-struct hkArray
-{
-    void* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    int getSize() const { return m_size; }
-    T& operator[](int i) { return ((T*)m_data)[i]; }
-};
 
 class hkbDockingGenerator : public hkbNode
 {
@@ -322,11 +297,6 @@ bool hkbDockingGenerator_canRecycleOutput()
 
 // @f4 0x141ed0540
 namespace ns_hkbDockingGenerator_ctor_hkFinishLoadedObjectFlag {
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_finishing;
-};
 
 class hkbNode_ctor_hkFinishLoadedObjectFlag_
 {

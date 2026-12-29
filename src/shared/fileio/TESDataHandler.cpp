@@ -49,6 +49,25 @@
 #include "shared/SearchValue.h"
 #include "shared/SortedRange.h"
 #include "shared/ValueChainNode.h"
+#include "NiPointer.h"
+#include "shared/TESObjectWEAP.h"
+#include "shared/TESDataHandler.h"
+#include "shared/FixedString.h"
+#include "BSTEventSink.h"
+#include "shared/HashEntry.h"
+#include "shared/FixedStr.h"
+#include "shared/TableEntry.h"
+#include "shared/NiTMallocInterface.h"
+#include "BSFixedString.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/Resource.h"
+#include "shared/TESRegionList.h"
+#include "BSTEventSource.h"
+#include "BSTSingletonSDM.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BGSLocalizedString.h"
+#include "BSHandleRefObject.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x14010dfe0
 namespace ns_TESDataHandler_lambda_3917b636_operator_call {
@@ -406,7 +425,6 @@ uint8_t TESDataHandler_NotUniqueID(void* unused, const char* name)
 
 // @f4 0x14010ef40
 namespace ns_TESDataHandler_GetObjectCounts {
-class TESForm;
 
 // src: PC_PDB_2019 (IFormFactory: one per form type; the factories are looked up by type)
 class IFormFactory
@@ -989,7 +1007,6 @@ class BSTArray : public Allocator, public BSTArrayBase
 {
 };
 
-template <class T> class NiTMallocInterface;
 
 template <class T, class Allocator> class NiTArray
 {
@@ -1033,27 +1050,11 @@ public:
     const char* GetEditorID() const { return ""; }
 };
 
-class TESForm;
 class TESObjectList;
-class TESRegionList;
 struct BGSHotloadCompletedEvent;
-template <class Event> class BSTEventSink;
 
-template <class Event>
-class BSTEventSource
-{
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*> pSinksA;
-    BSTArray<BSTEventSink<Event>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 
-template <class T> struct BSTSingletonSDMOpStaticBuffer {};
-template <class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
-template <class T, template <class> class Storage>
-struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Storage<T> > > {};
 
 class TESDataHandler : public BSTEventSource<BGSHotloadCompletedEvent>,
                        public BSTSingletonSDM<TESDataHandler, BSTSingletonSDMOpStaticBuffer>
@@ -1447,7 +1448,6 @@ class NiPointer { public: T* m_pObject; };
 
 template <class T> struct BSTScatterTableTraits {};
 template <class T> struct BSTScatterTableDefaultHashPolicy {};
-template <class T> struct BSTScatterTableHeapAllocator {};
 template <class T> struct BSTHashMapTraits {};
 template <class T> struct BSTScatterTableEntry;
 
@@ -1522,7 +1522,6 @@ public:
     uint8_t cFormType;
 };
 
-class BGSLocalizedString { public: const char* pData; };
 
 class TESFullName
 {
@@ -1564,21 +1563,9 @@ public:
     TESObjectCELL* GetCellFromKey(unsigned int auiKey) const;
 };
 
-class BSHandleRefObject : public NiRefObject {};
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
 
-template <class Event> class BSTEventSink { public: virtual ~BSTEventSink(); };
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*> pSinksA;
-    BSTArray<BSTEventSink<Event>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;
-    bool bNotifying;
-};
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
 
 struct OBJ_REFR
@@ -1724,7 +1711,6 @@ public:
     BSUntypedPointerHandle() : value(BSUntypedPointerHandle_21_5_hNull) {}
 };
 template<class T, class H = BSUntypedPointerHandle<21,5> > class BSPointerHandle : public H {};
-class HandleManager;
 template<class T, class M> class BSPointerHandleManagerInterface {
 public:
     static BSPointerHandle<T> CreateHandle(T *apPtr);
@@ -2490,9 +2476,7 @@ extern "C" uint8_t TESDataHandler_CheckModsLoaded(Cls* self, uint8_t flag)
 
 // @f4 0x140117d80
 namespace ns_TESDataHandler_SortAndLoadPluginsFromPluginsFile {
-class BSFixedString { public: const char* data; };
 class TESFile;
-class BSScrapArrayAllocator { public: void Deallocate(); void* heap; void* data; uint32_t capacity; };
 
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];   // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> vtable
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];   // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> vtable
@@ -2800,7 +2784,6 @@ struct TESObjectCELL {
     unsigned short sCellFlags;      // 40  src: PDB 1.10.155
 };
 
-struct TESForm;
 
 struct TESDataHandler {
     char pad_0000[0x1012];
@@ -2874,10 +2857,6 @@ public:
     virtual const char* GetFormEditorID() { return ""; }  // 1D0, slot 3A  src: CommonLibF4
 };
 
-struct TESForm : TESFormVtbl60 {
-    char pad_08[0x12];
-    unsigned __int8 cFormType;      // 1A  src: PDB 1.10.155
-};
 
 // Globals.  src: PDB 1.10.155
 extern TESObjectCELL* pLastLoadedCell;             // pLastLoadedCell
@@ -3142,7 +3121,6 @@ void NamedEntryCatalog::TESDataHandler_SortAllList()
 
 // @f4 0x14011ab20
 namespace ns_TESDataHandler_RegisterSingleArchive {
-struct FixedString;
 struct ResourceLocation;
 extern const void* const TESDataHandler_ArchiveRegistrationListener_vftable[];
 
@@ -3880,11 +3858,6 @@ namespace ns_TESDataHandler_InitAllForms {
 // TESDataHandler_InitAllForms: runs after all files are loaded: finishes every form, runs the init jobs per form type,
 // sorts one form list and clears the load-time state.
 
-struct Form {
-    void* vtable;
-    uint8_t unk08[0x12];
-    uint8_t formType;
-};
 
 struct FormArray : BSTArrayHeapAllocator, BSTArrayBase {
     Form** begin() { return size == 0 ? 0 : (Form**)data; }
@@ -4356,7 +4329,6 @@ public:
     uint32_t pad14;
 };
 
-class BSFixedString;
 
 // src: PC_PDB_2019 (class name)
 class BSGameDataSystemUtility {
@@ -4536,12 +4508,7 @@ struct FixedString
     const char* text;
 };
 
-struct NoOpPreviousValueFunctor
-{
-    char unused;
-};
 
-struct Resource;
 struct ResourceEntry
 {
     void* owner;
@@ -5074,11 +5041,9 @@ uint32_t TESDataHandler_lambda_e042c936_operator_call(uint64_t arg1, uint64_t ar
 namespace ns_TESDataHandler_lambda_f8d35099_operator_call {
 // src: PC_PDB_2019 0x14011e700
 
-class TESObjectWEAP;
 class BGSEquipSlot;
 class TESRace;
 class BGSBodyPartData;
-class TESDataHandler;
 class ScrapHeap;
 
 namespace BGSMod
@@ -5089,14 +5054,6 @@ class Mod;
 }
 }
 
-class BSScrapArrayAllocator {
-public:
-    void Deallocate();
-
-    ScrapHeap* heap;
-    void* data;
-    uint32_t capacity;
-};
 
 template <class T>
 struct BSScrapArray {
@@ -5208,13 +5165,8 @@ int TESDataHandler_lambda_f8d35099_operator_call(OuterClosure* self, ModEntry* a
 
 // @f4 0x14011e870
 namespace ns_TESDataHandler_lambda_79303b83_operator_call {
-struct FixedString
-{
-    const void* entry;
-};
 
 struct LinkedObject;
-struct Form;
 struct Candidate;
 struct Component;
 
@@ -6143,16 +6095,6 @@ namespace ns_AddUnique_unsigned_int_BSScrapArrayAllocator {
 // src: PC_PDB_2019 0x14011f6f0
 // Shared/FileIO/TESDataHandler.cpp
 
-// The scrap-heap block of a BSTArray.  src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    virtual void* Allocate(uint32_t count, uint32_t itemSize);
-    virtual void Deallocate();
-
-    void* data;             // 0x08
-    uint32_t capacity;      // 0x10
-};
 
 template <class T, class Allocator>
 class BSTArray
@@ -6259,7 +6201,6 @@ uint32_t AddUnique_TESFile_BSScrapArrayAllocator(FunctorArray* array, ScriptFunc
 
 // @f4 0x14011f850
 namespace ns_ArrayPartitionRecursive_TESForm_int {
-class TESForm;
 
 template <class T, class A>
 class BSTArray : public A, public BSTArrayBase {
@@ -7636,7 +7577,6 @@ bool ObjectHolder::TESFileCollection_ForEachFile_lambda_ea7eb199(Object* context
 
 // @f4 0x140121000
 namespace ns_TESDataHandler_ForEachFormOfType_TESForm_InitItemFunctor {
-class TESForm;
 
 void TESForm_InitItem(TESForm* form);
 
@@ -7674,7 +7614,6 @@ void TESDataHandler::ForEachFormOfType(int32_t formType)
 
 // @f4 0x140121060
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_2e7a9eb9 {
-class TESForm;
 
 int TESDataHandler_lambda_2e7a9eb9_operator_call(void* visitor, TESForm* form);
 
@@ -7715,7 +7654,6 @@ void TESDataHandler::ForEachFormOfType(int32_t formType, void* visitor)
 
 // @f4 0x1401210d0
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_2676b183 {
-class TESForm;
 
 void BGSScene_CopyInheritedPhasesAndActions(TESForm* form);
 
@@ -7863,7 +7801,6 @@ void TESDataHandler::TESDataHandler_ForEachFormOfType_lambda_b0b98d44<InitRacesB
 
 // @f4 0x140121190
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_b49f5b48 {
-class TESForm;
 
 void TESQuest_InitSearchTables(TESForm* form);
 
@@ -7980,15 +7917,6 @@ enum ForEachResult
 };
 }
 
-// src: PDB 1.10.155 (the virtual destructor)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-private:
-    uint8_t unknown008[0x18];
-};
 
 // src: PDB 1.10.155 (base, the cell states, cCellState, GetAttached, AddObstaclesAndDoors); a private stand-in until
 // include/ has it
@@ -8038,13 +7966,6 @@ public:
     BSContainer::ForEachResult ForEachAttachedCell(const ObstacleAdder& arFunctor, TESObjectCELL* apStartCell);
 };
 
-// src: PDB 1.10.155 (the virtual destructor)
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 namespace BSResource
 {
@@ -8121,15 +8042,6 @@ enum ForEachResult
 };
 }
 
-// src: PDB 1.10.155 (the virtual destructor)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-private:
-    uint8_t unknown008[0x18];
-};
 
 // src: PDB 1.10.155 (base, the cell states, cCellState, GetAttached, RemoveObstaclesAndDoors); a private stand-in until
 // include/ has it
@@ -8179,13 +8091,6 @@ public:
     BSContainer::ForEachResult ForEachAttachedCell(const ObstacleRemover& arFunctor, TESObjectCELL* apStartCell);
 };
 
-// src: PDB 1.10.155 (the virtual destructor)
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 namespace BSResource
 {
@@ -8830,12 +8735,6 @@ bool BSTScatterTableKernel_GetAt_BSPointerHandle_char(TableHeader* table, TableE
 
 // @f4 0x140121a00
 namespace ns_BSTScatterTableKernel_GetAt_BSResource_Stream_NoOpPreviousValueFunctor {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
 
 struct HashTableHeader
 {
@@ -9874,9 +9773,6 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_TESForm_NoOpPreviou
 
 // @f4 0x140122c00
 namespace ns_BSTScatterTableKernel_SetAt_TESDataHandler_2 {
-struct FixedStr {
-    const void* pData;
-};
 
 struct StreamObj {
     virtual ~StreamObj();
@@ -10039,7 +9935,6 @@ void BSTScatterTableBase_SetAtImpl_TESDataHandler(Object* object, uint32_t* id, 
 
 // @f4 0x140122ef0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_TESForm_BSTScatterTableKernel {
-struct TableEntry;
 struct Value;
 
 struct ScatterTable
@@ -10597,9 +10492,7 @@ void* BSTHashMapBase_ctor_bool_BSTDefaultScatterTable(void* apArg1)
 
 // @f4 0x1401236b0
 namespace ns_BSTHashMapBase_ctor_BSPointerHandle_char {
-struct MemoryManager;
 struct TableAllocator;
-struct TableEntry;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -12054,10 +11947,6 @@ namespace ns_NiTPrimitiveArray_BGSAddonNode_dtor {
 // src: RTTI (the class key names NiTArray<BGSAddonNode*, NiTMallocInterface<BGSAddonNode*>>)
 class BGSAddonNode;
 
-// src: modding community (Gamebryo's default allocation functor)
-template <class T>
-class NiTMallocInterface {
-};
 
 // src: RTTI (the class vftable; m_pBase is the first member after the vfptr)
 template <class T, class Alloc>
@@ -12543,7 +12432,6 @@ namespace ns_BSResource_RHandleType_operator_assign_TESDataHandler {
 // src: PC_PDB_2019 0x140125320
 
 class NiTexture;
-template <class T> class NiPointer { public: T* m_pObject; };
 namespace BSTextureDB { struct DBTraits {}; }
 
 namespace BSResource {
@@ -13166,7 +13054,6 @@ Unsigned___int64BGSRelationshipEntry* Unsigned___int64BGSRelationshipEntry::BSTS
 
 // @f4 0x140125e00
 namespace ns_BSTSmartPointer_scalar_deleting_dtor_NavMesh {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -15419,12 +15306,6 @@ void Arr::DestructItems(uint32_t idx, uint32_t count) {
 // @f4 0x140128250
 namespace ns_BSTArray_BSFixedStringCS_BSScrapArrayAllocator_DestructItems {
 class ScrapHeap;
-class BSScrapArrayAllocator {
-protected:
-    ScrapHeap* allocator;
-    void* data;
-    uint32_t capacity;
-};
 
 class BSFixedStringCS;
 extern void BSFixedStringCS_dtor(BSFixedStringCS* string);

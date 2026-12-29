@@ -22,6 +22,9 @@
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
 #include "shared/Member8_Object.h"
+#include "shared/BGSEquipIndex.h"
+#include "NiAVObject.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140f588e0
 namespace ns_SpectatorPackage_lambda_3763db3e_ctor {
@@ -385,7 +388,6 @@ public:
     struct InstanceData : TBO_InstanceData {};
     COMBAT_WEAPON_TYPE GetCombatWeaponType(const InstanceData *) const throw(); // Q14: nonthrowing call during reference cleanup.
 };
-class BGSEquipIndex { public: unsigned index; BGSEquipIndex(); };
 class Actor : public TESForm, public BSHandleRefObject {
 public:
     char referenceState[0xd0 - 0x30];
@@ -514,14 +516,6 @@ inline ActorPointer LookupActor(const ActorHandle& h)
     return actor;
 }
 
-// src: PC_PDB_2019 (NiPoint3)
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3& operator=(const NiPoint3& other) { x = other.x; y = other.y; z = other.z; return *this; }
-
-    float x, y, z;
-};
 
 // src: PC_PDB_2019 (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
@@ -573,14 +567,7 @@ public:
     uint8_t pad18[0x30 - 0x18];
 };
 
-class NiAVObject;
 
-// src: symbol map (NiPointer<T>)
-template <class T>
-struct NiPointer
-{
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (SpectatorThreatInfo)
 class SpectatorThreatInfo
@@ -784,30 +771,10 @@ namespace ns_SpectatorPackage_ctor {
 // src: PC_PDB_2019 0x140f591c0
 // SpectatorPackage::SpectatorPackage (Game/Ai/CustomPackages/SpectatorPackage.cpp)
 
-// src: PC_PDB_2019 (NiPoint3)
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& arSrc) : x(arSrc.x), y(arSrc.y), z(arSrc.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 extern const NiPoint3 NiPoint3_ZERO;   // NiPoint3::ZERO
 
-class NiAVObject;
 
-// src: PC_PDB_2019 (NiPointer<T>, reduced)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : pObject(apObject) {}
-
-    T* pObject;
-};
 
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator, BSTArrayBase::BSTArrayBase, BSTArrayBase::InitialReserve
 void BSTArrayHeapAllocator_ctor(void* apAllocator);
@@ -1058,7 +1025,6 @@ public:
     SpectatorThreatInfo& operator=(const SpectatorThreatInfo& rhs);
 };
 
-class BSTArrayHeapAllocator;
 
 template <class T, class Allocator>
 class BSTArray {
@@ -1419,11 +1385,6 @@ class TESPackage {
     uint64_t unkC0;
 };
 
-class NiAVObject;
-template <class T>
-class NiPointer {
-    T* object;
-};
 
 class SpectatorPackage : public TESPackage {
 public:
@@ -1480,9 +1441,6 @@ struct NiPtr {
     Actor* m_pObject;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
@@ -1568,39 +1526,7 @@ float SpectatorPackage_GetEventRadius(Self* self)
 namespace ns_SpectatorPackage_SaveGame {
 class BGSSaveFormBuffer;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);    // slot 17
 
-    uint8_t pad08[0x20 - 0x08];
-};
-
-// src: PC_PDB_2019 (NiPoint3)
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3& operator=(const NiPoint3& other) { x = other.x; y = other.y; z = other.z; return *this; }
-
-    float x, y, z;
-};
 
 // src: PC_PDB_2019 (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
@@ -1749,15 +1675,7 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer
 
 extern uint64_t appTimer_uiLastTime;      // the current game time in ticks
 
-class NiAVObject;
 
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019
 class SpectatorThreatInfo
@@ -1998,14 +1916,6 @@ int SpectatorPackage_lambda_d313f739_operator_call(void* apArg1)
 
 // @f4 0x140f5b270
 namespace ns_SpectatorPackage_lambda_2397d674_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -2256,13 +2166,7 @@ void BSTArray<SpectatorThreatInfo, BSTArrayHeapAllocator>::Clear(bool abFreeMemo
 
 // @f4 0x140f5b600
 namespace ns_BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_ConstructDefaultItems {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-};
 extern NiPoint3 NiPoint3_ZERO;
-class NiAVObject;
 class SpectatorThreatInfo {
     unsigned hSource, hTarget, eThreatLevel;
     unsigned __int64 iLastPerceivedTime;
@@ -2371,14 +2275,6 @@ void BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_RemoveFast(void* self, u
 
 // @f4 0x140f5b940
 namespace ns_BSTArray_Actor_BSScrapArrayAllocator_SetAllocSize {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {

@@ -1,10 +1,8 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <stddef.h>
+#include "shared/hkbVariableBindingSet.h"
 
-class hkbVariableBindingSet : public hkReferencedObject
-{
-};
 class hkbBindable : public hkReferencedObject
 {
   public:

@@ -1,6 +1,7 @@
 // Functions of shared/havok/BGSMotorAction in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x14005b300
 namespace ns_BGSMotorAction_Action_applyAction {
@@ -14,10 +15,6 @@ class hknpActionManager;
 
 struct hknpBodyIdBaseDiscriminant;
 
-// src: PDB 1.10.155 (struct hknpBodyId: its base)
-struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
-{
-};
 
 // src: PDB 1.10.155 (class hknpAction: the enumeration Result, the virtual slots, m_userData)
 class hknpAction : public hkReferencedObject
@@ -52,12 +49,6 @@ public:
     hknpBodyId m_bodyId;
 };
 
-// src: PDB 1.10.155 (struct hknpCollisionFlags: its base)
-struct hknpCollisionFlags : public hkFlags<void, int>
-{
-    hknpCollisionFlags() {}
-    hknpCollisionFlags(const int& other) : hkFlags<void, int>(other) {}
-};
 
 // src: PDB 1.10.155 (class hknpBody: the three helpers, the members used at their offsets)
 class hknpBody

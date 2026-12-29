@@ -2,6 +2,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hknpSolverInfo.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1417a2080
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -83,7 +84,6 @@ public:
     unsigned int m_enabledFunctions; int m_numModifiers; ModifierEntry m_modifiers[1];
 };
 class hkBlockStreamCommandWriter { public: void* m_prefix0; void* m_prefix8; hkBlockStreamBase::Writer m_writer; };
-struct __declspec(align(16)) hknpInplaceTriangleShape { unsigned char m_opaqueShapeStorage[240]; };
 struct __declspec(align(16)) OpaqueCommandBlockStream { unsigned char m_opaqueStreamStorage[256]; };
 // hkPadSpu stores the corresponding pointer directly on PC.
 class hknpSimulationThreadContext {

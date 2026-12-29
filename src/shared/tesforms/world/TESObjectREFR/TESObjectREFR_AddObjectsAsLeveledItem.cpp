@@ -14,6 +14,7 @@
 #include "TESForm.h"
 #include "OBJ_REFR.h"
 #include <intrin.h>
+#include "shared/BSAutoLockReadLockPolicy.h"
 
 namespace BSContainer
 {
@@ -31,12 +32,6 @@ class TESBoundObject : public TESForm
 BaseFormComponent* TESForm_GetFormComponent_2(const TESForm* apForm, uint32_t auiType);   // TESForm::GetFormComponent
 void NotifyRegisteredManager(void* apForm, uint32_t auiChangeFlags);   // TESForm::ForceChange
 
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
 typedef BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> BSAutoReadLock;
 

@@ -22,6 +22,12 @@
 #include <intrin.h>
 #include <math.h>
 #include "NiPointer.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BGSObjectInstance.h"
+#include "BSPathingLocation.h"
+#include "shared/BGSObjectInstanceT.h"
+#include "BSHandleRefObject.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -50,13 +56,11 @@ class BGSAnimationSequencer;
 struct BGSBehaviorRootData;
 class BGSDecalGroup;
 class BGSDialogueBranch;
-class BGSEquipIndex;
 class BGSEquipSlot;
 class BGSKeyword;
 
 class BGSLoadFormBuffer;
 class BGSLocation;
-class BGSObjectInstance;
 class BGSOutfit;
 class BGSSaveFormBuffer;
 class BGSScene;
@@ -69,7 +73,6 @@ enum BSEventNotifyControl;
 class BSFaceGenNiNode;
 class BSFixedString;
 struct BSMovementDataChangedEvent;
-class BSPathingLocation;
 class BSPathingRequest;
 struct BSSubGraphActivationUpdate;
 class BSTransformDeltaEvent;
@@ -147,7 +150,6 @@ namespace PerkValueEvents
     struct PerkEntryUpdatedEvent;
     struct PerkValueChangedEvent;
 }
-template <class T0> class BGSObjectInstanceT;
 template <class T0, class TSecond> class BSPointerHandle;
 template <class T0, class TSecond> class BSPointerHandleManagerInterface;
 template <class T0> class BSPointerHandleSmartPointer;
@@ -553,20 +555,6 @@ public:
     unsigned char unknown008[0x18];
 };
 
-// src: PDB 1.10.155 (base over the shared NiRefObject, IncRefCount, DecRefCount and QHandleEntryIndex): the low ten bits
-// of the count are the references, the bits from eleven up the object's handle entry; a private stand-in because the
-// shared header declares no QHandleEntryIndex
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-};
 
 // src: PDB 1.10.155 (the class template: its member, IsBitwiseNull, QIndex and QAge); the bodies as the game's own copies
 // of the 21 / 5 instance (0x14000aec0, 0x14000aff0, 0x14000afb0) have them
@@ -1424,13 +1412,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (the read-lock policy: its two static members)
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
 // src: PDB 1.10.155 (class, LoadAndAttach3D with its parameters)
 class BGSObjectInstanceExtra : public BSExtraData

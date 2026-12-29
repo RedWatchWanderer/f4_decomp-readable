@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <windows.h>
 #include <stdint.h>
+#include "BaseFormComponent.h"
 
 // @f4 0x140153710
 namespace ns_TESForm_SetFile {
@@ -68,11 +69,6 @@ struct SavedContext
 	uint32_t uiValue;
 };
 
-class BaseFormComponent
-{
-public:
-	const void* const* vtable;
-};
 
 class TESForm : public BaseFormComponent
 {

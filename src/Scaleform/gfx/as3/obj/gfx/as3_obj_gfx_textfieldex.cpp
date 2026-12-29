@@ -21,6 +21,12 @@
 #include "shared/ResultSlot.h"
 #include "shared/ResultValue.h"
 #include "shared/ScaleformVMState.h"
+#include "shared/MemoryHeap.h"
+#include "shared/CheckResult.h"
+#include "shared/Container.h"
+#include "shared/ThunkInfo.h"
+#include "shared/HandlerBaseA.h"
+#include "shared/HandlerBaseB.h"
 
 // @f4 0x142406380
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_SystemEx_0 {
@@ -1074,10 +1080,6 @@ struct CountedNode {
     int32_t refCount;
 };
 
-struct Container {
-    uint8_t pad00[0x40];
-    CountedNode node;
-};
 
 struct Holder {
     uint8_t pad00[0x208];
@@ -1293,12 +1295,6 @@ struct ObjectPtr
     }
 };
 
-struct CheckResult
-{
-    bool result;
-
-    CheckResult(bool value) : result(value) {}
-};
 
 class InstanceBase
 {
@@ -1334,7 +1330,6 @@ public:
     bool IsException() const { return *(reinterpret_cast<const uint8_t*>(this) + 0xa8) != 0; }
 };
 
-struct ThunkInfo;
 
 extern void (Instance::*Scaleform_GFx_AS3_ThunkFunc1_Method_FocusManager_InteractiveObject)(ObjectPtr& result, uint32_t argument);
 
@@ -1386,10 +1381,6 @@ struct CountedNode {
     int32_t refCount;
 };
 
-struct Container {
-    uint8_t pad00[0x40];
-    CountedNode node;
-};
 
 struct Holder {
     uint8_t pad00[0x208];
@@ -1625,10 +1616,6 @@ struct CountedNode {
     int32_t refCount;
 };
 
-struct Container {
-    uint8_t pad00[0x40];
-    CountedNode node;
-};
 
 struct Holder {
     uint8_t pad00[0x208];
@@ -1748,10 +1735,6 @@ struct CountedNode {
     int32_t refCount;
 };
 
-struct Container {
-    uint8_t pad00[0x40];
-    CountedNode node;
-};
 
 struct Holder {
     uint8_t pad00[0x208];
@@ -1837,7 +1820,6 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_TextFieldEx_5(void* formal, VmContext* vm
 
 // @f4 0x142408ab0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_14_Sprite {
-struct CheckResult { bool ok; };
 struct RefCount { uint8_t pad00[0x20]; uint32_t refCount; };
 struct Value { uint32_t flags; uint32_t pad04; void* bonus; uint64_t val0; uint64_t val1; };
 struct LocalVM { uint8_t pad00[0xa8]; bool exception; };
@@ -2940,15 +2922,7 @@ struct GFxValue
     ConvertResult Scaleform_GFx_AS3_Value_Convert2UInt32(uint32_t* out) const;
 };
 
-struct HandlerBaseA
-{
-    virtual ~HandlerBaseA();
-};
 
-struct HandlerBaseB
-{
-    virtual ~HandlerBaseB();
-};
 
 struct Handler : public HandlerBaseA, public HandlerBaseB
 {
@@ -3020,10 +2994,6 @@ struct CountedNode {
     int32_t refCount;
 };
 
-struct Container {
-    uint8_t pad00[0x40];
-    CountedNode node;
-};
 
 struct Holder {
     uint8_t pad00[0x208];
@@ -6600,12 +6570,6 @@ UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_ctor_Sprite_ASString(UnboxArgV2* self, 
 
 // @f4 0x14240dad0
 namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_Sprite_ulong {
-// Result of a conversion: a one-byte status object.
-class CheckResult {
-public:
-    CheckResult(bool r) : result(r) {}
-    bool result;
-};
 
 // Scripting value: kind flags, a bonus pointer and the payload.
 struct Value {
@@ -7082,12 +7046,6 @@ Result* Scaleform_GFx_AS3_UnboxArgV2_ctor_DisplayObject_double(Result* result, u
 
 // @f4 0x14240e040
 namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_SPtr_DisplayObject_bool {
-// The outcome of a conversion, returned through memory.
-struct CheckResult {
-    CheckResult(bool succeeded);
-
-    bool succeeded;
-};
 
 // A 32-byte script value.
 struct Value {
@@ -12736,23 +12694,6 @@ struct StringHolder {
     ASStringNode* node;    // +0x60
 };
 
-// Virtual heap interface: Free is entry 12 (byte offset 0x60).
-class MemoryHeap {
-public:
-    virtual void Unk_00();
-    virtual void Unk_08();
-    virtual void Unk_10();
-    virtual void Unk_18();
-    virtual void Unk_20();
-    virtual void Unk_28();
-    virtual void Unk_30();
-    virtual void Unk_38();
-    virtual void Unk_40();
-    virtual void Unk_48();
-    virtual void Unk_50();
-    virtual void Unk_58();
-    virtual void Free(void* p);
-};
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;          // Memory::GetGlobalHeap::heap
 extern void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
@@ -13197,23 +13138,6 @@ struct StringHolder {
     ASStringNode* node;    // +0x60
 };
 
-// Virtual heap interface: Free is entry 12 (byte offset 0x60).
-class MemoryHeap {
-public:
-    virtual void Unk_00();
-    virtual void Unk_08();
-    virtual void Unk_10();
-    virtual void Unk_18();
-    virtual void Unk_20();
-    virtual void Unk_28();
-    virtual void Unk_30();
-    virtual void Unk_38();
-    virtual void Unk_40();
-    virtual void Unk_48();
-    virtual void Unk_50();
-    virtual void Unk_58();
-    virtual void Free(void* p);
-};
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;          // Memory::GetGlobalHeap::heap
 extern void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
@@ -13642,23 +13566,6 @@ struct StringHolder {
     ASStringNode* node;    // +0x60
 };
 
-// Virtual heap interface: Free is entry 12 (byte offset 0x60).
-class MemoryHeap {
-public:
-    virtual void Unk_00();
-    virtual void Unk_08();
-    virtual void Unk_10();
-    virtual void Unk_18();
-    virtual void Unk_20();
-    virtual void Unk_28();
-    virtual void Unk_30();
-    virtual void Unk_38();
-    virtual void Unk_40();
-    virtual void Unk_48();
-    virtual void Unk_50();
-    virtual void Unk_58();
-    virtual void Free(void* p);
-};
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;          // Memory::GetGlobalHeap::heap
 extern void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);

@@ -27,6 +27,22 @@
 #include "shared/NiColorA.h"
 #include "shared/PolymorphicObject.h"
 #include "shared/TESChildCell.h"
+#include "shared/QueuedFile.h"
+#include "NiAVObject.h"
+#include "TESObjectREFR.h"
+#include "BSFixedString.h"
+#include "Actor.h"
+#include "NiPointer.h"
+#include "shared/BSStringT.h"
+#include "shared/CFilter.h"
+#include "shared/NiColor.h"
+#include "hknpCollisionTypes.h"
+#include "shared/IFormFactory.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include "shared/TargetStruct.h"
+#include "shared/hkbEventBase.h"
+#include "shared/hkbEventProperty.h"
 
 // @f4 0x14039c3b0
 namespace ns_TESLand_lambda_3917b636_operator_call {
@@ -79,7 +95,6 @@ namespace ns_TESObjectLAND_ctor {
 
 class TESFile;
 class TESObjectCELL;
-class QueuedFile;
 
 template <class T>
 class NiPointer_14039c450
@@ -237,7 +252,6 @@ TESForm* TESObjectLAND::TESObjectLAND_CreateDuplicateForm(bool createEditorID, B
 namespace ns_TESObjectLAND_SetFormID {
 // src: PC_PDB_2019 0x14039cf00
 
-class NiAVObject;
 class NiNode;
 class TESObjectCELL;
 
@@ -354,7 +368,6 @@ namespace ns_TESObjectLAND_SetAltered {
 // Private stand-ins until include/ has the types.
 class TESFile;
 class TESForm;
-class TESObjectREFR;
 class TESBoundObject;
 class TESWaterForm;
 class BGSSaveFormBuffer;
@@ -363,15 +376,10 @@ class BGSPreviewTransform;
 class BGSSoundTagComponent;
 class BGSSoundDescriptorForm;
 class BGSVoiceType;
-class BSFixedString;
 class TBO_InstanceData;
-class NiAVObject;
-class Actor;
 struct FORM;
 struct FORM_GROUP;
 template <class Key, class Value> class BSTHashMap;
-template <class T> class NiPointer;
-template <class CharT> class BSStringT;
 
 namespace BGSMod
 {
@@ -550,14 +558,6 @@ struct FORM_GROUP {
     unsigned __int64 iGroupOffset;
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    void* SourceFiles;
-    unsigned iFormFlags, iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 class TESObjectCELL : public TESForm {
 public:
     unsigned GetGroupSubBlockKey();
@@ -3270,7 +3270,6 @@ public:
     NiAVObject** m_ppkData;
     unsigned short m_usMaxSize, m_usSize;
 };
-struct CFilter { unsigned uiFilter; };
 struct hknpBSMaterialProperties;
 class CellHfCollision {
 public:
@@ -3305,7 +3304,6 @@ extern float fLandFriction_uValue_str;
 extern const float real_45000000, real_3f800000;
 extern NiPoint2 width_TESLand;
 extern unsigned S19_TESLand;
-struct TESChildCell { virtual ~TESChildCell(); };
 class TESObjectLAND : public TESForm, public TESChildCell {
 public:
     struct LoadedLandData {
@@ -3520,11 +3518,6 @@ namespace ns_TESObjectLAND_SetNormal_NiPoint3 {
 // addr: 0x1403a7060
 // src: reasoned
 
-struct NiColor {
-    float r;
-    float g;
-    float b;
-};
 
 struct LandData {
     uint8_t unk00[0x55ec];
@@ -3689,7 +3682,6 @@ void TESObjectLAND_LoadedLandData_KillSDM() {
 
 // @f4 0x1403a7be0
 namespace ns_TESObjectLAND_LoadedLandData_Release {
-class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence) throw();
@@ -3710,29 +3702,7 @@ static inline MemoryManager *GetMemoryManager() throw() {
 
 class NiNode;
 class TESLandTexture;
-class hknpShape;
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  volatile long uiRefCount;
-};
 class BSTriShape : public NiRefObject {};
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  NiPointer &operator=(T *p) throw() {
-    if (m_pObject != p) {
-      T *old = m_pObject;
-      m_pObject = p;
-      if (p)
-        _InterlockedIncrement(&p->uiRefCount);
-      if (old && _InterlockedDecrement(&old->uiRefCount) == 0)
-        old->DeleteThis();
-    }
-    return *this;
-  }
-};
 struct NiPoint2 {
   float x, y;
   NiPoint2() {}
@@ -4511,26 +4481,8 @@ Obj* BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_ctor(Obj* self)
 
 // @f4 0x1403a9ba0
 namespace ns_ConcreteFormFactory_TESObjectLAND_75_ctor {
-class TESForm;
 class TESObjectLAND;
 
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -4669,7 +4621,6 @@ void BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_dtor(void* apArg1)
 
 // @f4 0x1403a9db0
 namespace ns_ConcreteFormFactory_TESObjectLAND_75_dtor {
-class TESForm;
 class TESObjectLAND;
 
 // Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
@@ -4775,71 +4726,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
 void* hknpBSMaterialProperties_operator_new_TESLand(hk_size_t nbytes)
@@ -4925,36 +4818,6 @@ ConcreteFormFactory<TESObjectLAND, 75>* ConcreteFormFactory_TESObjectLAND_75_sca
 
 // @f4 0x1403aa140
 namespace ns_hkRefPtr_hknpShape_scalar_deleting_dtor {
-// src: reasoned (Havok hkReferencedObject: the low 16 bits of the word count references, the high 16 bits hold the
-// memory size, 0 for objects that are not reference counted)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void deleteThisReferencedObject();
-
-    void removeReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((uint16_t)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union {
-        volatile long memSizeAndRefCount;
-        struct {
-            uint16_t refCount;
-            uint16_t memSize;
-        };
-    };
-};
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
 struct LocalHkRefPtr {
@@ -5060,71 +4923,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 extern void hknpBSMaterialProperties_dtor(hkReferencedObject* self);
 
@@ -5207,14 +5012,6 @@ uint32_t BSTArray_TESGrass_BSScrapArrayAllocator_Add(ScrapArray* array, void** e
 
 // @f4 0x1403aa460
 namespace ns_BSTArray_BGSTextureSet_BSScrapArrayAllocator_AddUninitialized {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -5304,70 +5101,7 @@ void NiCamera::BSTArray_TESGrass_BSScrapArrayAllocator_Clear(bool enable)
 
 // @f4 0x1403aa540
 namespace ns_BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_Clear {
-// Base of Havok's reference-counted objects: the low half of the counter word is the reference count, the high half
-// the memory size, and objects whose size is zero are not counted.  src: Havok SDK naming
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject() throw();
-    virtual void unknown1() throw();
-    virtual void unknown2() throw();
-    virtual void deleteThisReferencedObject() throw();
 
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-
-    void addReference() throw()
-    {
-        if (getMemorySizeAndFlags() != 0) {
-            uint32_t oldValue;
-            uint32_t newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (oldValue & 0xFFFF0000) | ((oldValue + 1) & 0xFFFF);
-            } while (static_cast<uint32_t>(_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
-                                                                        newValue, oldValue)) != oldValue);
-        }
-    }
-
-    void removeReference() throw()
-    {
-        if (getMemorySizeAndFlags() != 0) {
-            uint32_t oldValue;
-            uint32_t newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (oldValue & 0xFFFF0000) | ((oldValue - 1) & 0xFFFF);
-            } while (static_cast<uint32_t>(_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
-                                                                        newValue, oldValue)) != oldValue);
-            if ((newValue & 0xFFFF) == 0) {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    uint32_t m_memSizeAndRefCount;
-};
-
-// Counted pointer to a Havok object.  src: Havok SDK naming
-template <class T>
-class hkRefPtr {
-public:
-    hkRefPtr() throw() : m_pntr(0) {}
-
-    __forceinline hkRefPtr& operator=(const hkRefPtr& other)
-    {
-        T* pntr = other.m_pntr;
-        if (pntr) {
-            pntr->addReference();
-        }
-        if (m_pntr) {
-            m_pntr->removeReference();
-        }
-        m_pntr = pntr;
-        return *this;
-    }
-
-    T* m_pntr;
-};
 
 // An array of counted Havok pointers.
 struct HavokPointerArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -5420,47 +5154,6 @@ TESObjectLAND* LandFormFactory::ConcreteFormFactory_TESObjectLAND_75_Create()
 
 // @f4 0x1403aa660
 namespace ns_BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_DestructItems {
-// src: reasoned (Havok hkReferencedObject: the low 16 bits of the word count references, the high 16 bits hold the
-// memory size, 0 for objects that are not reference counted)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void deleteThisReferencedObject();
-
-    void addReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-        }
-    }
-
-    void removeReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((uint16_t)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union {
-        volatile long memSizeAndRefCount;
-        struct {
-            uint16_t refCount;
-            uint16_t memSize;
-        };
-    };
-};
 
 // An hkArray of hkRefPtr<T>: only its data pointer is used here.  src: reasoned
 struct hkRefPtrArray {
@@ -5663,11 +5356,6 @@ bool Object::TESObjectCELL_HasReferences()
 
 // @f4 0x1403aa870
 namespace ns_BSSimpleList_TESGrass_IsEmpty {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
 
 extern "C" bool BSSimpleList_TESGrass_IsEmpty(TargetStruct* self)
 {
@@ -5889,15 +5577,6 @@ uint16_t DirectX_PackedVector_XMConvertFloatToHalf(float Value)
 
 // @f4 0x1403aaa10
 namespace ns_hkArrayBase_hknpBSMaterial_clearAndDeallocate {
-class hkMemoryAllocator
-{
-public:
-    virtual void Unknown00();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
-    virtual void bufFree(void* p, int numBytes);     // 0x20
-};
 
 class Element
 {
@@ -5971,31 +5650,7 @@ public:
     mutable hkUint32 m_memSizeAndRefCount;
 };
 
-template<typename T>
-class hkRefPtr
-{
-public:
-    __forceinline ~hkRefPtr()
-    {
-        if (m_pntr)
-        {
-            m_pntr->removeReference();
-        }
-        m_pntr = 0;
-    }
 
-    T* m_pntr;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 namespace hkArrayUtil
 {
@@ -6048,31 +5703,13 @@ public:
     int m_capacityAndFlags;
 };
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
-struct hkBool
-{
-    char m_bool;
-};
 
 class hkbEventPayload : public hkReferencedObject
 {
 };
 
-class hkbEventBase
-{
-public:
-    int                       m_id;
-    hkRefPtr<hkbEventPayload> m_payload;
-};
 
-class hkbEventProperty : public hkbEventBase
-{
-};
 
 class hknpBSMaterial
 {
@@ -6216,15 +5853,7 @@ __int64 init_TESObjectLAND_sDefaultLandDiffuseTexture()
 
 // @f4 0x1429cb610
 namespace ns_init_TESObjectLAND_sDefaultLandNormalTexture {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -6248,15 +5877,7 @@ void InitINISetting_sDefaultLandNormalTexture_Landscape()
 
 // @f4 0x1429cb670
 namespace ns_init_TESObjectLAND_sDefaultLandSpecularTexture {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton

@@ -6,14 +6,14 @@
 #include "NiPoint3A.h"
 #include "NiPointer.h"
 #include "BSReadWriteLock.h"
+#include "BSFaceGenAnimationData.h"
+#include "BSFixedString.h"
+#include "NiAVObject.h"
 
 class ActorKnowledge;
 class BGSScene;
 class BGSStoryEventManager;
-class BSFaceGenAnimationData;
-class BSFixedString;
 class BSPathingFaceTarget;
-class NiAVObject;
 class PlayerCamera;
 class UI;
 class bhkCharacterController;

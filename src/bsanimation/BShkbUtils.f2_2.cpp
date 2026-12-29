@@ -7,6 +7,7 @@
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "BSFixedString.h"
+#include "NiTransform.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_BShkbUtils[16*4]; }
 
 // @f4 0x141704940
@@ -19,12 +20,6 @@ namespace ns_BShkbUtils_SyncSceneGraphs {
 
 
 
-class NiTransform {
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
 class NiQuaternion {
 public:

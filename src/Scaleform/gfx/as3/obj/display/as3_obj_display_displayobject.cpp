@@ -10,6 +10,8 @@
 #include "shared/Frame.h"
 #include "shared/InstTraits.h"
 #include "shared/ThunkInfo.h"
+#include "shared/Container.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x14222d770
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_GraphicsPathCommand_MakeClassTraits {
@@ -392,7 +394,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_InteractiveObject_4(int32_t first, void* 
 
 // @f4 0x14222e770
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Stage_46 {
-struct CheckResult { bool ok; };
 struct RefCount { uint8_t pad00[0x20]; uint32_t refCount; };
 struct Value { uint32_t flags; uint32_t pad04; void* bonus; uint64_t val0; uint64_t val1; };
 struct LocalVM { uint8_t pad00[0xa8]; bool exception; };
@@ -1528,10 +1529,6 @@ struct VM
     char flag;
 };
 
-struct ThunkInfo
-{
-    char pad[0x30];
-};
 
 extern "C" void (*Scaleform_GFx_AS3_ThunkFunc1_Method_BitmapData_7)(void*, Value&, void*);
 extern "C" void Scaleform_GFx_AS3_Impl_CoerceInternal(VM&, void*, Value*, const Value*);
@@ -2408,7 +2405,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_BitmapData_10(int32_t first, void* second
 
 // @f4 0x1422324f0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_DisplayObjectContainer_10 {
-struct CheckResult { bool ok; };
 struct RefCount { uint8_t pad00[0x20]; uint32_t refCount; };
 struct Value { uint32_t flags; uint32_t pad04; void* bonus; uint64_t val0; uint64_t val1; };
 struct LocalVM { uint8_t pad00[0xa8]; bool exception; };
@@ -3350,7 +3346,6 @@ void ThunkFunc1<Instances::fl_display::Sprite, 13, const Value, long>::Func(cons
 
 // @f4 0x142235170
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_DisplayObjectContainer_16 {
-struct CheckResult { bool ok; };
 struct LocalValue { uint32_t flags; uint32_t pad04; void* bonus; uint64_t val0; uint64_t val1; };
 struct LocalVM { uint8_t pad00[0xa8]; bool exception; };
 struct BaseA { void* a; };
@@ -4498,9 +4493,6 @@ struct AS3Value {
     uint64_t ValHi;
 };
 
-struct CheckResult {
-    bool ok;
-};
 
 extern "C" {
 double Scaleform_GFx_NumberUtil_NaN();
@@ -5335,7 +5327,6 @@ struct UnboxArgV5 : UnboxArgV4 {
     }
 };
 
-struct ThunkInfo {};
 
 struct ThunkFunc5 {
     static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
@@ -8438,10 +8429,6 @@ struct CountedNode {
     int32_t refCount;
 };
 
-struct Container {
-    uint8_t pad00[0x40];
-    CountedNode node;
-};
 
 struct Holder {
     uint8_t pad00[0x208];
@@ -8690,11 +8677,6 @@ void* Scaleform_GFx_AS3_Value_operator_assign_fl_display_BitmapData(void* apArg1
 
 // @f4 0x14223cbe0
 namespace ns_Scaleform_Ptr_Scaleform_RefCountNTSImpl_operator_assign {
-struct RefCounted
-{
-    uint8_t unknown000[8];
-    int32_t refCount;
-};
 
 struct Holder
 {
@@ -14022,8 +14004,6 @@ struct UnboxArgV1 {
     UnboxArgV1(VM& vm_, Value& result_, unsigned int argc_, Value const* argv_, DefArgs1 const& da);
 };
 
-struct CheckResult {
-};
 
 CheckResult Scaleform_GFx_AS3_Value_Convert2Int32(Value const* self, CheckResult* result, long* out);
 

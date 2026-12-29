@@ -3,6 +3,9 @@
 #include "BSPointerHandle.h"
 #include "BSReadWriteLock.h"
 #include "BSHandleRefObject.h"
+#include "shared/HandleManager.h"
+#include "ActorValue.h"
+#include "BSTSingletonImplicit.h"
 
 class ActorValueInfo;
 class AIProcess;
@@ -62,10 +65,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >
-{
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -168,22 +167,7 @@ public:
     static unsigned int SetReferenceCollisionGroupToCamera(TESObjectREFR& arRef);
 };
 
-// src: PC_PDB_2019 (ActorValue)
-class ActorValue
-{
-public:
-    void* pABSORB_CHANCE;
-    ActorValueInfo* pACTION_POINTS;
-    void* unk010[0x30];
-    ActorValueInfo* pPOWER_ARMOR_BATTERY;
-};
 
-// src: PC_PDB_2019 (BSTSingletonImplicit)
-template <class T> class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 // The actor's virtual slots past TESForm's.  src: PC_PDB_2019 (Actor vtable)
 class ActorVirtuals : public Actor

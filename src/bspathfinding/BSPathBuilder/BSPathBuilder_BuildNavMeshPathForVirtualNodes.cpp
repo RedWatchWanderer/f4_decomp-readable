@@ -11,11 +11,12 @@
 #include "BSTSingletonImplicit.h"
 #include "NiPoint3.h"
 #include "BSPathingLocation.h"
+#include "shared/MovementMessage.h"
+#include "shared/IPathBuilder.h"
 
 class BSNavmesh;
 class BSNavmeshInfo;
 class BSPathingCell;
-class MovementMessage;
 
 class ScrapHeap {
 public:
@@ -241,10 +242,6 @@ public:
 
 enum RAYCASTPATH_RESULT { RAYCAST_PENDING, RAYCAST_SUCCESS, RAYCAST_FAILURE };
 
-class IPathBuilder {
-public:
-  virtual ~IPathBuilder();
-};
 
 class BSPathBuilder : public IPathBuilder {
   enum ADD_NODES_FROM_NAVMESH_RESULT { ADD_NODES_SUCCESS, ADD_NODES_INCOMPLETE, ADD_NODES_FAILED };

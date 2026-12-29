@@ -8,6 +8,9 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include "shared/hkbVariableBindingSet.h"
 
 // @f4 0x141ef26b0
 namespace ns_hkbRotateCharacterModifier_ctor {
@@ -45,17 +48,7 @@ void* hkbRotateCharacterModifier_ctor(Object* __restrict apArg1)
 
 // @f4 0x141ef2700
 namespace ns_hkbRotateCharacterModifier_ctor_2 {
-// Havok behaviour-graph value types (names and layouts from the 2019-10-20 PC build).
-// src: PC_PDB_2019 0x141ef2700
-struct hkStringPtr
-{
-    const char* m_stringAndFlag;
-};
 
-struct hkBool
-{
-    char m_bool;
-};
 
 struct hkVector4f
 {
@@ -68,14 +61,7 @@ struct hkVector4f
     }
 };
 
-class __declspec(align(8)) hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    unsigned int m_memSizeAndRefCount;   // 0x08
-};
 
-class hkbVariableBindingSet;
 
 class __declspec(align(8)) hkbBindable : public hkReferencedObject
 {
@@ -219,8 +205,6 @@ void hkbRotateCharacterModifier_cloneNode(uint64_t argument1)
 
 // @f4 0x141ef27f0
 namespace ns_hkbRotateCharacterModifier_modify {
-class hkVector4f { public: float v[4]; };
-class hkQsTransformf { public: float v[12]; };
 
 struct OffsetBlock
 {
@@ -339,8 +323,6 @@ void Mod::predictiveModify(const Ctx& ctx, Out& out, float t)
 
 // @f4 0x141ef2890
 namespace ns_hkbRotateCharacterModifier_ctor_hkFinishLoadedObjectFlag {
-// src: PC_PDB_2019 141ef2890 hkbRotateCharacterModifier::hkbRotateCharacterModifier
-class hkFinishLoadedObjectFlag { public: int m_finishing; };
 class hkbNode {
 public:
   virtual ~hkbNode();

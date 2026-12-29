@@ -2,6 +2,10 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "NiPoint2.h"
+#include "NiPoint4.h"
+#include "NiMatrix3.h"
+#include "NiObject.h"
 
 // @f4 0x141cc9af0
 namespace ns_BSOcclusionPlane_ctor {
@@ -101,17 +105,7 @@ BSOcclusionPlane::BSOcclusionPlane() {
 
 // @f4 0x141cc9c70
 namespace ns_BSOcclusionPlane_ctor_NiPoint3 {
-class NiPoint2
-{
-public:
-    float x, y;
-};
 
-class __declspec(align(16)) NiPoint4
-{
-public:
-    float x, y, z, w;
-};
 
 class NiPlane
 {
@@ -131,15 +125,7 @@ public:
     unsigned __int64 uiUnknown68; // meaning unknown
 };
 
-class NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3];
-};
 
-class NiObject : public NiRefObject
-{
-};
 
 class BSOcclusionShape : public NiObject
 {

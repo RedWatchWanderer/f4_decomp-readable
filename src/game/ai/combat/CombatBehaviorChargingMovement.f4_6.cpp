@@ -12,6 +12,11 @@
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
 #include <intrin.h>
+#include "shared/HandleManager.h"
+#include "TESObjectREFR.h"
+#include "Actor.h"
+#include "shared/CombatBehaviorStack.h"
+#include "shared/CombatBehaviorEventSink.h"
 
 // @f4 0x14084dd90
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -20,9 +25,6 @@ namespace ns_CombatBehaviorFlipDynamicObject_ProcessEvent {
 // src: PDB 1.10.155 (class, member, method and enumerator names, bases and layouts of the stand-in types)
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 
-class HandleManager;
-class TESObjectREFR;
-class Actor;
 class CombatBehaviorContextChargingMovement;
 struct CombatActorHitEvent;
 struct CombatMeleeAttackEvent;
@@ -200,21 +202,7 @@ public:
     CombatHandlePtrProxy<T> ref;         // 10
 };
 
-// src: PDB 1.10.155 (class, the bases up to the counted base at 0x20 in the PDB's order, the size, 0x110)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    uint8_t unknown030[0xe0];
-};
 
-// src: PDB 1.10.155 (base, GetLocationOnActor, the size, 0x490)
-class Actor : public TESObjectREFR
-{
-public:
-    const NiPoint3& GetLocationOnActor() const;
-
-    uint8_t unknown110[0x380];
-};
 
 
 // src: PDB 1.10.155 (members)
@@ -272,14 +260,6 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * 
 // src: PDB 1.10.155 (members)
 class CombatBehaviorTreeNode;
 
-// src: PDB 1.10.155 (members)
-class CombatBehaviorStack
-{
-public:
-    unsigned char* pBuffer;     // 00
-    unsigned int uiBufferSize;  // 08
-    unsigned int uiSize;        // 0c
-};
 
 class CombatBehaviorThread;
 
@@ -419,11 +399,6 @@ class CombatBehaviorContextAction
 {
 };
 
-// src: PDB 1.10.155 (base)
-template <class TOwner, class TEvent>
-class CombatBehaviorEventSink
-{
-};
 
 // src: PDB 1.10.155 (members, the enumeration and its enumerators, the size, 0x40)
 class CombatBehaviorFlipDynamicObject : public CombatBehaviorContextAction<CombatBehaviorContextChargingMovement>,

@@ -8,18 +8,12 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "shared/hkbVariableBindingSet.h"
+#include "hkbGeneratorOutput.h"
 
 // @f4 0x141ed4e60
 namespace ns_hkbExtractRagdollPoseModifier_ctor {
 typedef short hkInt16;
-class hkBool
-{
-public:
-	hkBool() {}
-	hkBool(bool b) : m_bool(static_cast<char>(b)) {}
-
-	char m_bool;
-};
 
 enum hkbNodeType
 {
@@ -117,12 +111,6 @@ namespace ns_hkbExtractRagdollPoseModifier_isValid {
 class hkbCharacter;
 class hkbNodeInfo;
 
-class hkbVariableBindingSet : public hkReferencedObject
-{
-public:
-    struct Binding;
-    const Binding* findBindingByMemberPath(const char* memberPath) const;
-};
 
 class hkbBindable : public hkReferencedObject
 {
@@ -217,8 +205,6 @@ void hkbExtractRagdollPoseModifier_cloneNode(uint64_t argument1)
 
 // @f4 0x141ed50e0
 namespace ns_hkbExtractRagdollPoseModifier_modify {
-// src: PC_PDB_2019 0x141ed50e0
-struct hkBool { char m_bool; operator bool() const { return m_bool != 0; } };
 
 class hkbRagdollInterface
 {
@@ -231,7 +217,6 @@ public:
 };
 
 class hkbContext;
-class hkbGeneratorOutput;
 
 class hkbRagdollDriver
 {
@@ -286,7 +271,6 @@ void hkbExtractRagdollPoseModifier::modify(const hkbContext& context, hkbGenerat
 
 // @f4 0x141ed5180
 namespace ns_hkbExtractRagdollPoseModifier_ctor_hkFinishLoadedObjectFlag {
-class hkFinishLoadedObjectFlag { public: int m_finishing; };
 class hkbNode {
 public:
     hkbNode(hkFinishLoadedObjectFlag flag);

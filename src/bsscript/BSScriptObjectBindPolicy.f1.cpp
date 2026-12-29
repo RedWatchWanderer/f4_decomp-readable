@@ -13,6 +13,7 @@
 #include <chrono>
 #include <string.h>
 #include <type_traits>
+#include "shared/Sink.h"
 
 // @f4 0x142688160
 namespace ns_std_swap_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char {
@@ -1177,7 +1178,6 @@ struct Entry
     char inlineBuf[1];  // 0x20
 };
 
-struct Sink;
 struct Writer
 {
     Sink* sink;

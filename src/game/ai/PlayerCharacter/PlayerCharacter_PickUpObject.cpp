@@ -3,6 +3,8 @@
 #include "BSScrapArray.h"
 #include "Actor.h"
 #include <intrin.h>
+#include "shared/ProcessLists.h"
+#include "shared/BGSEquipIndex.h"
 class ExtraDataList;
 class BGSKeyword;
 class TESObjectCELL;
@@ -142,7 +144,6 @@ template <> inline NiPointer<TESObjectREFR>::NiPointer(const Handle &handle) : p
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, *this);
 }
 typedef NiPointer<TESObjectREFR> RefPointer;
-class ProcessLists;
 // Each getter writes the handle to a caller-owned buffer in the second parameter.
 extern Handle *Actor_GetCurrentPackageTarget(Actor *self, Handle *out);
 // The seller lookup takes its reference after the handle buffer.
@@ -177,10 +178,6 @@ public:
     TESForm *object;
     AQUIRE_TYPE acquireType;
     unsigned value;
-};
-class BGSEquipIndex {
-public:
-    unsigned index;
 };
 class TaskQueueInterface;
 extern void TaskQueueInterface_QueuePickedUpObjectRemoval(TaskQueueInterface *, TESObjectREFR *, bool);

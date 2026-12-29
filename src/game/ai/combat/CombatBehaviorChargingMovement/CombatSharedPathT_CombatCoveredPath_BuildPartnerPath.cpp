@@ -13,6 +13,8 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include <new>
+#include "shared/BSPathingSearchParameters.h"
+#include "shared/BSPathingActorAttributes.h"
 
 // A handle to an Actor: the untyped pointer handle the engine stores.
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -113,23 +115,7 @@ struct BSPathingRestrictions
     BSPathingSearchAreaRestrictions AreaRestrictions;
 };
 
-struct BSPathingSearchParameters
-{
-    float fPreferredCostFactor;
-    float fTangentSmoothingFactor;
-    unsigned short uiRetryCount;
-    unsigned short uiFlags;
-};
 
-struct BSPathingActorAttributes
-{
-    float fRadius;
-    float fHeight;
-    float fFloatHeight;
-    void* spLockData;
-    unsigned int uiData;
-    unsigned char ucTraversalFlags;
-};
 
 struct BSPathingRequest
 {

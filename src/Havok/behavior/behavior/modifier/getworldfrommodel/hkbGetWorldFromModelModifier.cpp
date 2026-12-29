@@ -7,6 +7,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "hkbContext.h"
 
 // @f4 0x141edee70
 namespace ns_hkbGetWorldFromModelModifier_ctor {
@@ -108,7 +109,6 @@ void hkbGetWorldFromModelModifier_cloneNode(uint64_t argument1)
 namespace ns_hkbGetWorldFromModelModifier_modify {
 // src: PC_PDB_2019 0x141edef70
 
-class hkbContext;
 
 // A block of four floats the pose carries.
 __declspec(align(16)) struct PoseBlock
@@ -152,8 +152,6 @@ void hkbGetWorldFromModelModifier::modify(const hkbContext& context, hkbGenerato
 
 // @f4 0x141edefa0
 namespace ns_hkbGetWorldFromModelModifier_ctor_hkFinishLoadedObjectFlag {
-// src: PC_PDB_2019 141edefa0 hkbGetWorldFromModelModifier::hkbGetWorldFromModelModifier
-class hkFinishLoadedObjectFlag { public: int m_finishing; };
 class hkbNode {
 public:
   virtual ~hkbNode();

@@ -1,34 +1,15 @@
 // Functions of bsshader/BSOrderedNode in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/NiBinaryStream.h"
+#include "NiObject.h"
+#include "NiObjectNET.h"
+#include "NiExtraData.h"
 
 // @f4 0x1428be740
 namespace ns_BSOrderedNode_LoadBinary {
 // src: PC_PDB_2019 0x1428be740 (function name, parameter name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, the stream helpers' layering)
 
-// src: PDB 1.10.155 (member, slots 0-5, Read and its parameters); a private stand-in until include/ has it
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual operator bool() const = 0;
-    virtual void Seek(__int64) = 0;
-    virtual unsigned __int64 GetPosition() const;
-    struct BufferInfo;
-    virtual void GetBufferInfo(BufferInfo&);
-    virtual unsigned __int64 DoRead(void*, unsigned __int64) = 0;
-
-    // Reads the bytes and moves the stream's position past what was read.
-    unsigned __int64 Read(void* pvBuffer, unsigned __int64 uiBytes)
-    {
-        unsigned __int64 bytesRead = DoRead(pvBuffer, uiBytes);
-        m_uiAbsoluteCurrentPos += bytesRead;
-        return bytesRead;
-    }
-
-protected:
-    unsigned __int64 m_uiAbsoluteCurrentPos;
-};
 
 // src: PDB 1.10.155 (both templates and their parameters, as the game keeps them out of line)
 template <class T>
@@ -89,23 +70,7 @@ public:
 
 class NiRTTI;
 
-// src: PDB 1.10.155 (slots 0-2)
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    virtual const NiRTTI* GetRTTI() const;
 
-protected:
-    unsigned int m_uiRefCount;
-};
-
-class NiObjectNET : public NiObject
-{
-private:
-    uint8_t unknown010[0x18];
-};
 
 // src: PDB 1.10.155 (member, SetFixedBound and its parameter abTF, FIXED_BOUND; the mask's value as the game's code has it)
 class NiAVObject : public NiObjectNET
@@ -225,7 +190,6 @@ bool BSOrderedNode::IsEqual(NiObject* pkObject)
 namespace ns_BSOrderedNode_ctor_NiNode {
 class NiRTTI;
 class NiTimeController;
-class NiExtraData;
 class NiCollisionObject;
 
 // src: modding community

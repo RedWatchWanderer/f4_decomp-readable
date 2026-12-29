@@ -10,6 +10,9 @@
 #include "NiPoint3A.h"
 #include "BSPathingLocation.h"
 #include "Actor.h"
+#include "shared/FindTriangleForLocationFilter.h"
+#include "shared/BSPathingActorAttributes.h"
+#include "TESObjectREFR.h"
 
 class BSNavmeshInfo;
 class BSPathingCell {
@@ -40,7 +43,6 @@ public:
 
 typedef BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> BSPathingCellPtr;
 
-struct FindTriangleForLocationFilter;
 class BSNavmesh;
 // The constructor returns the location used as the assignment source.
 extern BSPathingLocation &BSPathingLocation_ctor_BSTSmartPointer(BSPathingLocation *, const NiPoint3 &,
@@ -89,14 +91,6 @@ struct BSPathingGoal {
   }
 };
 
-struct BSPathingActorAttributes {
-  float fRadius;
-  float fHeight;
-  float fFloatHeight;
-  void *spLockData;
-  unsigned uiData;
-  unsigned char ucTraversalFlags;
-};
 
 class __declspec(novtable) BSPathingRequest {
 public:
@@ -141,7 +135,6 @@ public:
   bool bSucceeded;
 };
 
-class TESObjectREFR;
 class __declspec(novtable) PathingRequestSafeStraightLine : public PathingRequestClosePoint {
 public:
   PathingRequestSafeStraightLine();
@@ -158,10 +151,6 @@ class BSNavmesh {
 public:
   virtual ~BSNavmesh();
   long refCount;
-};
-struct FindTriangleForLocationFilter {
-  virtual ~FindTriangleForLocationFilter() {}
-  char conditions[8];
 };
 struct FindTriangleForLocationTraversableFilter : FindTriangleForLocationFilter {
   unsigned char ucTraversalFlags;

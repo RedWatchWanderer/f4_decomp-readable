@@ -17,6 +17,11 @@
 #include "shared/ScatterEntry.h"
 #include "shared/ScatterTable.h"
 #include "shared/TableEntry.h"
+#include "NiAVObject.h"
+#include "shared/ScatterTableEntry.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/NameString.h"
+#include "MemoryManager.h"
 
 // @f4 0x141bbf9d0
 namespace ns_RecurseAndAddObjectsToPalette {
@@ -93,7 +98,6 @@ void RecurseAndAddObjectsToPalette(NiAVObject* apObj3D, NiDefaultAVObjectPalette
 
 // @f4 0x141bbfa70
 namespace ns_RecurseAndRemoveObjectsFromPalette {
-struct NameString;
 const char* BSFixedString_QString(NameString* name);
 
 class NiNode;
@@ -266,7 +270,6 @@ protected:
     NiObject();
 };
 
-class NiAVObject;
 class NiDefaultAVObjectPalette;
 
 extern "C" void NiDefaultAVObjectPalette_ResetAndFillFromScenegraph(NiDefaultAVObjectPalette* self);
@@ -539,7 +542,6 @@ bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiAVOb
 
 // @f4 0x141bc0ad0
 namespace ns_BSTScatterTableBase_KillTable_BSFixedString_NiAVObject {
-struct MemoryManager;
 struct TableEntry
 {
     void* key;
@@ -1384,9 +1386,6 @@ void BSTScatterTableKernel_ConstructEntry_BSFixedString_NiAVObject(ChainTarget* 
 namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedString_char {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-struct BSFixedString {
-    void* data;
-};
 
 struct Target {
     BSFixedString str;
@@ -2041,10 +2040,6 @@ void* BSTScatterTableEntry_QValue_BSFixedString_char(UnkObject* self) {
 
 // @f4 0x141bc2270
 namespace ns_BSTScatterTableBase_Rehash_BSFixedString_NiAVObject {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
 
 struct ScatterEntry
 {
@@ -2119,10 +2114,6 @@ void BSTScatterTableBase_Rehash_BSFixedString_NiAVObject(ScatterTable* table)
 
 // @f4 0x141bc2380
 namespace ns_BSTScatterTableBase_Rehash_BSFixedString_char {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
 
 struct ScatterEntry
 {
@@ -2306,16 +2297,9 @@ uint32_t BSTScatterTableKernel_RoundUp_NiAVObject(uint32_t count)
 
 // @f4 0x141bc25c0
 namespace ns_NiDefaultAVObjectPalette_SetAVObject {
-class NiAVObject;
 
 void BSCRC32_GenerateCRC_uint64(uint32_t& ruiCRC, uint64_t auiValue, uint32_t auiSeed);
 
-struct ScatterTableEntry
-{
-    BSFixedString kKey;
-    NiAVObject* pValue;
-    ScatterTableEntry* pNext;
-};
 
 // Receives the value an erased entry held.
 struct PreviousValueReceiver
@@ -2323,9 +2307,6 @@ struct PreviousValueReceiver
     NiAVObject** ppPrevious;
 };
 
-struct NoOpPreviousValueFunctor
-{
-};
 
 class ScatterTableKernel;
 

@@ -10,6 +10,8 @@
 #include "Setting.h"
 #include "TESForm.h"
 #include <memory>
+#include "NiPointer.h"
+#include "OBJ_REFR.h"
 
 // src: PC_PDB_2019 0x140bda210 (function name, parameter and the locals)
 // src: PDB 1.10.155 (class, struct, enumeration, enumerator, member, method and parameter names, the layouts of the
@@ -72,26 +74,6 @@ namespace ActionPoints
 
 class TESObjectREFR;
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the conversion and the dereference)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 namespace VATSMenuPrivate
 {
@@ -196,14 +178,6 @@ struct UpdateTargetsVisit
     BSContainer::ForEachResult operator()(const BSTSmallArray<VATSMenuPrivate::ActionInfo, 3>&, bool&) const;
 };
 
-// src: PDB 1.10.155 (members, the size, 0x30)
-struct OBJ_REFR
-{
-    NiPoint3A Angle;                   // 00
-    NiPoint3A Location;                // 10
-    TESBoundObject* pObjectReference;  // 20
-    uint8_t unknown028[0x8];
-};
 
 // src: PDB 1.10.155 (bases, GetHandle and the member data; the size, 0x110)
 class TESObjectREFR : public TESForm, public BSHandleRefObject

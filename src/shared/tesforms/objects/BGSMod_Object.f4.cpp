@@ -5,6 +5,9 @@
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x1402f3360
 namespace ns_BGSMod_Attachment_Mod_TryAttach3DRecurse {
@@ -84,10 +87,7 @@ extern const unsigned char BSTScatterTableKernel_deadbeef_NiObject_bool_256[];
 extern unsigned int NiObjectNET_ms_eCopyType;
 extern unsigned char NiObjectNET_ms_cAppendCharacter;
 
-struct BSTScatterTableDefaultKVStorage;
 template <class T> struct BSTScatterTableDefaultHashPolicy;
-template <class TKey, class TValue, class TStorage> struct BSTScatterTableEntry;
-template <class TEntry> struct BSTScatterTableHeapAllocator;
 template <class TKey, class TValue, class TStorage, class THash, class TAlloc, unsigned int uiMinSize>
 struct BSTScatterTableTraits;
 

@@ -28,6 +28,9 @@
 #include "NiAVObject.h"
 #include <new.h>
 #include "shared/BSPathingLockData.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/HandleManager.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1404f1270
 namespace ns_Script_DamageActorValueFunction {
@@ -39,8 +42,6 @@ class BGSAction;
 class BGSBodyPart;
 class BGSBodyPartData;
 class HitData;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
 namespace BSStringPool {
     class Entry;
@@ -132,8 +133,6 @@ public:
     virtual void ModValue(uint32_t aeMod, const ActorValueInfo& arInfo, float afDelta);
 };
 
-class BSHandleRefObject : public NiRefObject {
-};
 
 class BSTEventSinkBase0 {
 public:
@@ -448,11 +447,6 @@ public:
     void OnCrippleLimb(BGSBodyPart* apPart);
 };
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class ActorValue : public BSTSingletonImplicit<ActorValue> {
 public:
@@ -916,7 +910,6 @@ struct REFR_LOCK
 const NiPoint3& TESObjectREFR_GetLinkedDoorTeleportPosition(TESObjectREFR* pDoorRef);
 TESForm* TESForm_GetFormByNumericID(unsigned int uiFormID);
 
-class HandleManager;
 
 template<class Handle> class BSPointerHandleManager;
 template<>
@@ -1133,8 +1126,6 @@ public:
     unsigned char uiClientData;
 };
 
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
 class Script : public TESForm
 {
@@ -1492,9 +1483,6 @@ struct Registry {
 
 extern Registry* tes_2;
 
-struct SCRIPT_PARAMETER;
-class TESObjectREFR;
-class ScriptLocals;
 class Script {
 public:
     static bool ParseParameters(const SCRIPT_PARAMETER*, const char*, unsigned&, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, ...);
@@ -1584,11 +1572,6 @@ public:
     unsigned int value;
 };
 
-template <class T, class U>
-class BSPointerHandle : public U {
-public:
-    unsigned int QHandle() const { return this->value; }
-};
 
 class BSHandleRefObject {
 public:
@@ -1903,7 +1886,6 @@ public:
         NiPointer<BSHandleRefObject> spPointer;
     };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
 

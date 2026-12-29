@@ -21,6 +21,9 @@
 #include <xmmintrin.h>
 #include "BSTArray.h"
 #include "shared/HandleOwner.h"
+#include "NiExtraData.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // @f4 0x1428e0740
 namespace ns_BSShaderResourceManager_CreateTriShape_NiStream {
@@ -989,7 +992,6 @@ public:
 }
 
 class NiTimeController;
-class NiExtraData;
 class NiNode;
 class NiCollisionObject;
 class NiShadeProperty;
@@ -1003,28 +1005,7 @@ struct NiBound
 };
 
 
-class NiObjectNET : public NiObject
-{
-private:
-    const char* name;
-    NiTimeController* controller;
-    NiExtraData** extraData;
-    unsigned short extraDataSize;
-    unsigned short extraDataCapacity;
-};
 
-class __declspec(align(16)) NiAVObject : public NiObjectNET
-{
-private:
-    NiTransform localTransform;
-    NiTransform worldTransform;
-    NiTransform previousWorldTransform;
-    NiBound worldBound;
-    NiNode* parent;
-    NiCollisionObject* collisionObject;
-    unsigned int flags;
-    void* userData;
-};
 
 class BSGeometry : public NiAVObject
 {
@@ -1545,7 +1526,6 @@ public:
     T m_uFlags;
 };
 
-class NiAVObject;
 
 class BSTriShape
 {

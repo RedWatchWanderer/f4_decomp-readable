@@ -4,6 +4,8 @@
 #include "IKeywordFormBase.h"
 #include "MemoryManager.h"
 #include "TESForm.h"
+#include "shared/BGSAimModel.h"
+#include "shared/BGSPreloadable.h"
 
 struct FORM {
   unsigned int form;
@@ -61,7 +63,6 @@ const float kDefaultSightedTransitionSeconds = 0.25f;
 const float kDefaultColorRemappingIndex = 0.0f;
 
 class ActorValueInfo;
-class BGSAimModel;
 class BGSEquipSlot;
 class BGSImpactDataSet;
 class BGSInstanceNamingRules;
@@ -142,7 +143,6 @@ public:
   virtual void SetEquipSlot(BGSEquipSlot *apSlot);
   BGSEquipSlot *pEquipSlot;
 };
-class BGSPreloadable : public BaseFormComponent {};
 class BGSMessageIcon : public BaseFormComponent {
 public:
   TESIcon Icon;

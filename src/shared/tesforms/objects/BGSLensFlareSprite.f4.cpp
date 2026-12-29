@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x1402f06b0
 namespace ns_BSLensFlareSpriteRenderData_ctor {
@@ -98,16 +99,6 @@ public:
 
 class NiTexture : public NiRefObject {};
 
-template <class T> class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 namespace BSTextureDB {
     struct DBTraits {};

@@ -11,6 +11,8 @@
 #include <new>
 #include "shared/HashSlot.h"
 #include "shared/Less.h"
+#include "hkAabb16.h"
+#include "havok_base.h"
 
 // @f4 0x141915fe0
 namespace ns_hkMath_prefetch128_hknpHybridAabbTree {
@@ -120,9 +122,6 @@ struct TraitBool
 
 }   // namespace hkTrait
 
-class hkAabb16
-{
-};
 
 template <typename T0, typename T1, typename T2>
 class hknpHybridAabbTree
@@ -163,11 +162,6 @@ namespace hkTrait
     };
 }
 
-struct __declspec(align(16)) hkAabb16
-{
-    short m_min[3];
-    short m_max[3];
-};
 
 template <typename A, typename B, typename C>
 struct __declspec(align(16)) OptimizeStruct
@@ -318,11 +312,6 @@ void hkArrayUtil_destruct_hknpHybridAabbTree()
 namespace ns_hknpHybridAabbTreeUtil_distanceSquared2_hkAabb16 {
 // src: PC_PDB_2019 0x1419161b0
 
-struct hkAabb16
-{
-    uint16_t m_min[4];
-    uint16_t m_max[4];
-};
 
 int32_t hknpHybridAabbTreeUtil_distanceSquared2_hkAabb16(const hkAabb16& aabb, const int* point)
 {
@@ -356,7 +345,6 @@ struct hkArray
     int m_capacityAndFlags;
 };
 
-struct hkAabb16 { unsigned short m_data[8]; };
 
 template <class Key, class Value, class Aabb>
 class hknpHybridAabbTree
@@ -397,13 +385,6 @@ template hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::hknpHybridAab
 namespace ns_hkArray_dtor_OptimizeStruct {
 // src: PC_PDB_2019 0x140060630 (twin 0x141916a60)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -473,13 +454,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_dtor_hknpHybridAabbTree {
 // src: PC_PDB_2019 0x140060630 (twin 0x141916b20)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -511,13 +485,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_dtor_PtrPair {
 // src: PC_PDB_2019 0x140060630 (twin 0x141916b80)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -586,13 +553,6 @@ void hkInplaceArray_dtor_hknpHybridAabbTree(InplaceArray* self) {
 namespace ns_hkInplaceArray_dtor_PtrPair {
 // src: PC_PDB_2019 0x140060630 (twin 0x141916c80)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -624,13 +584,6 @@ template struct hkArray<Elem>;
 namespace ns_hkInplaceArrayAligned16_dtor_OptimizeStruct {
 // src: PC_PDB_2019 0x140060630 (twin 0x141916ce0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -707,40 +660,8 @@ hkLocalArrayStub::~hkLocalArrayStub()
 namespace ns_hknpHybridAabbTree_NodeManager_dtor {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-class hkMemoryAllocator
-{
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void bufFree(void* p, int numBytes);
-};
 
-template <typename T>
-struct hkArray
-{
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 
-    void clearAndDeallocate()
-    {
-        int capacityAndFlags = m_capacityAndFlags;
-        m_size = 0;
-        if (capacityAndFlags >= 0)
-        {
-            reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (capacityAndFlags & 0x3fffffff) * sizeof(T));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = static_cast<int>(0x80000000u);
-    }
-};
-
-struct hkAabb16
-{
-    uint8_t data[16];
-};
 
 struct hknpHybridAabbTree_Node
 {
@@ -771,71 +692,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 void* hknpHybridAabbTree_PtrPair_operator_new()
 {
@@ -847,48 +710,11 @@ void* hknpHybridAabbTree_PtrPair_operator_new()
 namespace ns_hknpHybridAabbTree_PtrPair_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(uintptr_t)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    uint32_t m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {
@@ -1055,17 +881,10 @@ namespace ns_hkArrayBase_expandOne_PtrPair {
 // addr: 0x1414f8f70
 // src: reasoned name -- Havok array expand-by-one for a 16-byte element type
 
-class hkMemoryAllocator;
 
 // Grows the array storage when it is full.
 void hkArrayUtil_reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
 
-struct hkVector4f {
-    float x;
-    float y;
-    float z;
-    float w;
-};
 
 struct hkArrayBase {
     hkVector4f* m_data;
@@ -1084,9 +903,7 @@ hkVector4f& hkArrayBase_expandOne_PtrPair(hkArrayBase* array, hkMemoryAllocator&
 
 // @f4 0x141917270
 namespace ns_hkArrayBase_pushBack_hknpHybridAabbTree {
-class hkMemoryAllocator;
 
-struct hkAabb16;
 
 // src: PC_PDB_2019 (hknpHybridAabbTree<KeyType, ValueType, AabbType>::Node)
 template <class KeyType, class ValueType, class AabbType>
@@ -1097,11 +914,6 @@ public:
 };
 typedef hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node hknpHybridAabbTreeNode;
 
-// src: PC_PDB_2019 (hkArrayUtil::_reserveMore)
-struct hkArrayUtil
-{
-	static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
 
 // Copy-constructs n elements in place (Havok's hkArrayUtil::construct).
 template <class T>
@@ -1143,12 +955,8 @@ namespace ns_hkArrayBase_OptimizeStruct_unsigned_int_unsigned_int_hkAabb16_pushB
 // addr: 0x1418a6030
 // src: reasoned from the exported symbol name and instruction flow
 
-class hkMemoryAllocator;
 
 struct hkArrayUtilBase {};
-struct hkArrayUtil : hkArrayUtilBase {
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int elemSize);
-};
 
 struct Entry
 {
@@ -1635,13 +1443,6 @@ void hkArray<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node,
 namespace ns_hkArray_clearAndDeallocate_PtrPair {
 // src: PC_PDB_2019 0x140060630 (twin 0x141918730)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1649,22 +1450,6 @@ struct Elem {
     uint64_t f[2];
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_PtrPair
@@ -1680,14 +1465,6 @@ namespace ns_hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_collectLeaves
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
 template<class T0, class T1, class T2> class hknpHybridAabbTree;
-struct hkAabb16;
-struct hkAabb16
-{
-	unsigned short m_min[3];
-	unsigned short m_key;
-	unsigned short m_max[3];
-	unsigned short m_key1;
-};
 template<> class hknpHybridAabbTree<unsigned int,unsigned int,hkAabb16>
 {
 public:
@@ -1752,14 +1529,7 @@ extern unsigned __int64 hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void* alloc, void* array, int elemSize);
 }
 
-// src: PDB 1.10.155
-struct hkAabb16 {
-    unsigned __int64 m_pad[2];
-};
 
-// src: PDB 1.10.155
-struct hkContainerHeapAllocator {
-};
 
 template <typename T, typename Alloc>
 struct hkArray {
@@ -1904,14 +1674,6 @@ namespace ns_hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_fixupVolume {
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
 template<class T0, class T1, class T2> class hknpHybridAabbTree;
-struct hkAabb16;
-struct hkAabb16
-{
-	unsigned short m_min[3];
-	unsigned short m_key;
-	unsigned short m_max[3];
-	unsigned short m_key1;
-};
 template<> class hknpHybridAabbTree<unsigned int,unsigned int,hkAabb16>
 {
 public:
@@ -1996,14 +1758,6 @@ namespace ns_hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_leafLeafColli
 #endif
 template<class T0, class T1, class T2> class hknpHybridAabbTree;
 template<class T0, class T1> class hk1AxisSweepT;
-struct hkAabb16;
-struct hkAabb16
-{
-	unsigned short m_min[3];
-	unsigned short m_key;
-	unsigned short m_max[3];
-	unsigned short m_key1;
-};
 template<> class hknpHybridAabbTree<unsigned int,unsigned int,hkAabb16>
 {
 public:
@@ -2391,12 +2145,6 @@ void hknpHybridAabbTree_NodeManager_removeAt(IntArrayOwner* owner, int32_t value
 namespace ns_hknpHybridAabbTree_NodeManager_reserve {
 // Havok: grows the node pool of a hybrid AABB tree and queues the new node indices as free.
 
-// src: Havok (class name)
-struct hkResult {
-    hkResult(int result) : m_enum(result) {}
-
-    int m_enum;
-};
 
 // src: Havok (class name)
 class hkMemoryAllocator {
@@ -2410,62 +2158,9 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-// src: Havok (class name)
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
-// src: Havok (class name)
-class hkArrayUtil {
-public:
-    // src: PC_PDB_2019 (symbol name)
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int elementSize);
-};
 
-// src: Havok (class name)
-template <class T, class Allocator = hkContainerHeapAllocator>
-class hkArray {
-public:
-    enum {
-        CAPACITY_MASK = 0x3FFFFFFF  // src: Havok
-    };
 
-    int getSize() const { return m_size; }
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void reserve(int n)
-    {
-        const int capacity = getCapacity();
-        if (capacity < n) {
-            const int doubled = capacity * 2;
-            hkArrayUtil::_reserve(Allocator::get(), this, n < doubled ? doubled : n, sizeof(T));
-        }
-    }
-
-    void setSize(int n)
-    {
-        reserve(n);
-        m_size = n;
-    }
-
-    void pushBackUnchecked(const T& value)
-    {
-        m_data[m_size] = value;
-        m_size++;
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// src: Havok (class name)
-struct hkAabb16 {
-    uint16_t m_min[3];  // src: Havok
-    uint16_t m_key;     // src: Havok
-    uint16_t m_max[3];  // src: Havok
-    uint16_t m_key1;    // src: Havok
-};
 
 // src: Havok (class name)
 template <class KeyType, class IndexType, class AabbType>
@@ -2544,10 +2239,6 @@ void hkAabb16_set(__m128* dst, const __m128* src) {
 // @f4 0x14191a930
 namespace ns_hkArray_setSize_LeafData {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -2557,13 +2248,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[512];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {
@@ -2587,10 +2271,6 @@ void hkArray<Elem, LocalAlloc>::setSize(int n) {
 // @f4 0x14191a990
 namespace ns_hkArray_setSize_hknpHybridAabbTree_hkAabb16_Node {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -2600,13 +2280,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[32];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {
@@ -2630,10 +2303,6 @@ void hkArray<Elem, LocalAlloc>::setSize(int n) {
 // @f4 0x14191a9f0
 namespace ns_hkArray_setSize_PtrPair {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -2643,13 +2312,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[16];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {

@@ -9,11 +9,6 @@ namespace ns_hkbManualSelectorTransitionEffect_createInternalState {
 // src: PC_PDB_2019 0x141fd2ae0 hkbManualSelectorTransitionEffectInternalState allocation helper (heap blockAlloc + placement construct)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-class hkMemoryAllocator {
-public:
-  virtual void v0();
-  virtual void* blockAlloc(int numBytes);
-};
 class hkbManualSelectorTransitionEffectInternalState {
 public:
   virtual ~hkbManualSelectorTransitionEffectInternalState();

@@ -3,10 +3,20 @@
 #include "hknpSolverInfo.h"
 #include "hkPlanarPrelude.h"
 #include "shared/hkpSolverResults.h"
+#include "shared/hknpConstraintIdDiscriminant.h"
+#include "shared/hkSlot.h"
+#include "shared/hkPtrAndInt.h"
+#include "shared/hkSignal.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpBodyIdDiscriminant.h"
+#include "hkAabb16.h"
+#include "shared/hkBitFieldStorage.h"
+#include "shared/hkBitFieldBase.h"
+#include "shared/hknpSimulation.h"
+#include "shared/hknpBroadPhase.h"
 
 // @f4 0x1417890e0
 namespace ns_hknpConstraintForceExceededEventCreator_postConstraintExport {
-struct hknpConstraintIdDiscriminant;
 
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
 
@@ -101,9 +111,6 @@ public:
 
 template <class T> class hkBlockStream : public hkBlockStreamBase::Stream {};
 
-struct hkSlot;
-template <class P, class I, int B> struct hkPtrAndInt { unsigned long long m_ptrAndInt; };
-struct hkSignal { hkPtrAndInt<hkSlot, unsigned int, 3> m_slots; };
 struct hknpWorldSignals {
     struct WorldDestroyedSignal : hkSignal {};
     WorldDestroyedSignal m_worldDestroyed;
@@ -180,11 +187,7 @@ struct hknpConstraintManager
     unsigned int m_peakConstraintId;
 };
 
-class hknpBody;
-class hknpMotion;
-class hknpBodyIdDiscriminant;
 class hknpMotionIdDiscriminant;
-class hkAabb16;
 class hknpBodyManager;
 class hknpMotionManager;
 typedef hkHandle<unsigned int, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
@@ -240,8 +243,6 @@ public:
     hkAabb m_aabb;
 };
 
-template <class A> struct hkBitFieldStorage { A m_words; int m_numBits; };
-template <class S> class hkBitFieldBase { public: S m_storage; };
 class hkBitField : public hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator> > > {};
 
 class hknpShapeManager
@@ -253,10 +254,7 @@ public:
     hkBool m_isAnyShapeMutated;
 };
 
-class hknpModifierManager;
-class hknpSimulation;
 class hknpSpaceSplitter;
-class hknpBroadPhase;
 class hknpCollisionCacheManager;
 class hknpCollisionDispatcher;
 class hknpCollisionQueryDispatcherBase;
@@ -348,10 +346,6 @@ struct hknpWorld : public hkReferencedObject
     }
 };
 
-class hknpBodyQuality;
-class hknpMaterial;
-class hknpMotionProperties;
-class hknpModifierManager;
 class hknpShapeTagCodec;
 class hknpTriangleShape;
 class hknpDeactivationThreadData;
@@ -366,11 +360,6 @@ class hkBlockStreamCommandWriter;
 class hkCommand;
 template <class T> class hknpGrid;
 
-class hknpInplaceTriangleShape
-{
-public:
-    __declspec(align(16)) unsigned char m_buffer[240];
-};
 
 class hknpSimulationThreadContext
 {

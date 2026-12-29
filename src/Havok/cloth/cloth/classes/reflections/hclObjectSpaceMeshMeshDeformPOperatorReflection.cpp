@@ -1,5 +1,6 @@
 // Functions of Havok/cloth/cloth/classes/reflections/hclObjectSpaceMeshMeshDeformPOperatorReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "havok_base.h"
 
 // @f4 0x141dfe4f0
 namespace ns_cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPOperator {
@@ -87,13 +88,6 @@ void hkArray_hclObjectSpaceDeformer_LocalBlockP_hkContainerHeapAllocator_dtor(hk
 
 // @f4 0x141dfe630
 namespace ns_hkArray_dtor_hclObjectSpaceDeformer_LocalBlockUnpackedP {
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
 struct hkArray48 {
@@ -209,13 +203,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_tls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryAllocator
-{
-public:
-	virtual void Unk00();
-	virtual void* blockAlloc(int a_numBytes);
-	virtual void blockFree(void* a_ptr, int a_numBytes);
-};
 
 struct hkMemoryRouter
 {
@@ -309,13 +296,6 @@ void hkArrayBase_hclObjectSpaceDeformer_LocalBlockP_clearAndDeallocate(hkArray48
 
 // @f4 0x141dfe7d0
 namespace ns_hkArrayBase_clearAndDeallocate_LocalBlockUnpackedP {
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 struct hkArray48 {
     void* m_data;
     int32_t m_size;

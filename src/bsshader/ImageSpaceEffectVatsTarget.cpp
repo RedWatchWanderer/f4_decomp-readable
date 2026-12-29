@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <math.h>
 #include "BSTArray.h"
+#include "shared/NiColor.h"
 
 // @f4 0x142833a40
 namespace ns_ImageSpaceEffectVatsTarget_ctor {
@@ -206,10 +207,6 @@ void ImageSpaceEffectVatsTarget::ReturnTextures()
 namespace ns_ImageSpaceEffectVatsTarget_SetVatsEffectColor {
 extern "C" float powf(float, float);
 
-class NiColor {
-public:
-    float r, g, b;
-};
 
 class ImageSpaceEffectVatsTarget {
 public:

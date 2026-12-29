@@ -4,6 +4,8 @@
 #include <float.h>
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "Actor.h"
+#include "NiPoint3.h"
 
 // @f4 0x1409b4050
 namespace ns_CombatSharedPath_SendMovementRequest {
@@ -76,8 +78,6 @@ bool CombatSharedPath::SendMovementRequest(Actor& arPartner, CombatMovementReque
 
 // @f4 0x1409b4250
 namespace ns_CombatSharedPath_CreatePartnerFollowPath {
-class Actor;
-class NiPoint3;
 class BSPathingLocation {
 public:
     BSPathingLocation(const NiPoint3&, const BSPathingLocation&);

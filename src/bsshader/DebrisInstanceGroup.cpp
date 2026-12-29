@@ -22,6 +22,7 @@
 #include "shared/OwnedRef.h"
 #include "shared/RefBase.h"
 #include "shared/RefStub.h"
+#include "NiPointer.h"
 
 // @f4 0x1428352a0
 namespace ns_NVFlex_DebrisInstanceGroup_dtor {
@@ -254,16 +255,6 @@ void DebrisInstanceGroup::Remove(DebrisInstanceNode* instance)
 
 // @f4 0x1428354a0
 namespace ns_NVFlex_DebrisInstanceGroup_RemoveAll {
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    operator bool() const { return m_pObject != 0; }
-    T* m_pObject;
-};
 
 class BSGeometry;
 

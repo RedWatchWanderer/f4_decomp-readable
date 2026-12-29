@@ -6,12 +6,6 @@
 
 // @f4 0x141c4e620
 namespace ns_NiLinColorKey_CreateArray {
-class MemoryManager
-{
-public:
-    void* Allocate(size_t size, uint32_t alignment, bool aligned) throw();
-    static void UpdateInitState(char* cbuffer, unsigned int* uiinitFence) throw();
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;

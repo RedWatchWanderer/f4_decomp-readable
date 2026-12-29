@@ -2,10 +2,10 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <math.h>
+#include "NiAVObject.h"
 
 // @f4 0x140eb0b60
 namespace ns_PlayerCharacter_PlayImpactBasedHitShader {
-class NiAVObject;
 class TESImageSpaceModifier;
 class ImageSpaceModifierInstanceForm;
 

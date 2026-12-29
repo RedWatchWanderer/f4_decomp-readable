@@ -13,6 +13,15 @@
 #include "shared/ManagedObject.h"
 #include "shared/OwnedRef.h"
 #include "shared/RefBase.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
+#include "shared/CombatBlackboardKey.h"
+#include "shared/HandleManager.h"
+#include "BSHandleRefObject.h"
+#include "BSTArray_inst.h"
+#include "Actor.h"
+#include "TESForm.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14108c3d0
 namespace ns_CombatState_lambda_3917b636_operator_call {
@@ -476,12 +485,6 @@ struct BSTTuple
     T2 second;
 };
 
-template <class T>
-class CombatBlackboardKey
-{
-public:
-    int id;
-};
 
 class CombatBlackboard
 {
@@ -562,8 +565,6 @@ public:
 };
 
 // src: symbol map
-template <class T>
-class CombatBlackboardKey;
 
 class CombatBlackboard
 {
@@ -640,24 +641,7 @@ public:
     Handle handle;
 };
 
-class HandleManager;
 
-// src: modding community
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-
-private:
-    long refCount;
-};
 
 // src: reasoned name for the primary base preceding the handle reference base
 class TESForm {
@@ -1078,9 +1062,6 @@ class CombatUnreachableTarget;
 class CombatThreat;
 class UnreachableLocation;
 
-// src: PC_PDB_2019 0x14108d250
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 class AITimeStamp {
 public:
@@ -2058,7 +2039,6 @@ void CombatState_SaveGame(State* state, Writer* writer)
 
 // @f4 0x14108f140
 namespace ns_CombatState_LoadGame {
-class Actor;
 template <unsigned Bits, unsigned Age> class BSUntypedPointerHandle;
 template <class T, class Handle> class BSPointerHandle {
 public:
@@ -2066,7 +2046,6 @@ public:
 };
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 class CombatController;
-class TESForm;
 class BGSLoadGameBuffer {
 public:
   virtual ~BGSLoadGameBuffer();
@@ -2403,8 +2382,6 @@ namespace ns_BSTArray_Add_CombatUnreachableTarget {
 // src: PC_PDB_2019 0x14108f990
 // Game/AI/Combat/CombatState.cpp
 
-class Actor;
-class TESForm;
 
 extern const float AITimer_fTimer;
 
@@ -2435,12 +2412,6 @@ public:
     unsigned int uiValue;  // 0x00
 };
 
-template <class T, class Storage>
-class BSPointerHandle : public Storage
-{
-public:
-    BSPointerHandle(const BSPointerHandle& aSrc) : Storage(aSrc) {}
-};
 
 class CombatUnreachableTarget
 {
@@ -2574,8 +2545,6 @@ struct NiPoint3 {
     NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
 };
 
-class TESForm;
-class Actor;
 
 struct BGSWorldLocation {
     NiPoint3 Point;
@@ -2643,7 +2612,6 @@ public:
     NiPoint3(const NiPoint3& pt) : x(pt.x), y(pt.y), z(pt.z) {}
 };
 
-class TESForm;
 class BGSWorldLocation {
 public:
     NiPoint3 Point;
@@ -3187,19 +3155,6 @@ void BSTArrayBase_dtor(BSTArrayBase* array);
 class CombatThreat : public NiRefObject {
 };
 
-// A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 
 // BSTArray<NiPointer<CombatThreat>, BSScrapArrayAllocator>
@@ -3409,36 +3364,8 @@ Holder* NiPointer_CombatThreat_scalar_deleting_dtor(Holder* holder, uint32_t fla
 namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_Add {
 // The same machine code as BSTArray<NiPointer<NiAVObject>,BSTArrayHeapAllocator>::Add(NiPointer<NiAVObject>&) (0x140174a10); the declarations below are named after that copy's types.
 
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
 
-    long refCount;
-};
-
-// src: RTTI (class key)
-class NiAVObject : public NiRefObject {
-};
-
-// A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& other) : object(other.object)
-    {
-        T* pointer = other.object;
-        if (pointer) {
-            pointer->IncRefCount();
-        }
-        object = pointer;
-    }
-
-    T* object;
-};
 
 // BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>
 struct NiAVObjectNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -3855,24 +3782,6 @@ void BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_Remove(void* storage
 
 // @f4 0x1410918f0
 namespace ns_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_RemoveFast {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -3951,40 +3860,7 @@ bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t c
 // src: PC_PDB_2019 0x141b11070 (BSTArrayHeapAllocator::Reallocate; the shared header does not declare it yet)
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
 
-// The base of the engine's reference-counted objects.  src: PC_PDB_2019 (class name)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
-
-// A counted reference to an object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : object(0) {}
-
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 // src: PC_PDB_2019 (class name)
 class CombatThreat : public NiRefObject

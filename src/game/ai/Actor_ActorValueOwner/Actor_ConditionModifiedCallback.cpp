@@ -4,13 +4,13 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 class BGSBodyPart;
 class BGSBodyPartData;
 class BGSObjectInstanceExtra;
 class BaseExtraList;
 class IFormFactory;
-class NiAVObject;
 class TBO_InstanceData;
 
 extern void PerceptionConditionModified(class Actor *apActor, bool abCrippleStatusChanged,

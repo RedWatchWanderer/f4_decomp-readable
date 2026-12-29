@@ -9,6 +9,7 @@
 #include "hkAabb16.h"
 #include "hkPlanarPrelude.h"
 #include "shared/hknpMaterialIdDiscriminant.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1417ab040
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -53,7 +54,6 @@ struct hknpSpaceSplitter
     }
 };
 
-class hknpBodyQuality;
 struct hknpShape;
 struct hknpMotionProperties;
 struct hknpContactJacobian;

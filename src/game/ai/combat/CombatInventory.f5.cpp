@@ -16,10 +16,11 @@
 #include <new>
 #include <string.h>
 #include <utility>
+#include "TESForm.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x14103f5c0
 namespace ns_CombatInventory_FindCurrentMaximumScoreItem {
-class TESForm;
 
 class TBO_InstanceData
 {
@@ -206,7 +207,6 @@ class CombatInventoryItem;
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
-class HandleManager;
 template<class Handle> class BSPointerHandleManager;
 template<>
 class BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >

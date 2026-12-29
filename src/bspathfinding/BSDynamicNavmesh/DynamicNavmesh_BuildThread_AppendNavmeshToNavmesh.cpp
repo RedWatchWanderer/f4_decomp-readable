@@ -16,6 +16,10 @@
 #include "NiTransform.h"
 #include <float.h>
 #include <math.h>
+#include "shared/BSTArrayIterator.h"
+#include "shared/TESChildCell.h"
+#include "shared/BSEventFlag.h"
+#include "shared/NavMeshInfo.h"
 
 extern const float BSNavmeshTriangle_fMinHeightS;
 extern const float real_3f7f069e;
@@ -88,21 +92,7 @@ public:
     NavMesh* pPtr;
 };
 
-template <class TElement> class BSTArrayIterator
-{
-public:
-    TElement* pCurrent;
 
-    BSTArrayIterator() : pCurrent(0) {}
-    BSTArrayIterator(TElement* apCurrent) : pCurrent(apCurrent) {}
-    TElement& operator*() const { return *pCurrent; }
-    TElement* operator->() const { return pCurrent; }
-    BSTArrayIterator& operator++() { ++pCurrent; return *this; }
-    bool operator!=(const BSTArrayIterator& aRhs) const { return pCurrent != aRhs.pCurrent; }
-    bool operator==(const BSTArrayIterator& aRhs) const { return pCurrent == aRhs.pCurrent; }
-};
-
-template <class TElement, class TAllocator> class BSTArray;
 
 template <class TElement> class BSTArray<TElement, BSScrapArrayAllocator> : public BSScrapArrayAllocator, public BSTArrayBase
 {
@@ -242,11 +232,6 @@ public:
 
 class TESObjectCELL;
 
-class TESChildCell
-{
-public:
-    virtual TESObjectCELL* GetSaveParentCell() const = 0;
-};
 
 class NavMesh : public TESForm, public TESChildCell, public BSNavmesh
 {
@@ -277,13 +262,7 @@ public:
     unsigned char gap_0x0000[0x50];
 };
 
-class BSEventFlag
-{
-public:
-    unsigned char gap_0x0000[8];
-};
 
-class NavMeshInfo;
 
 class DynamicNavmesh
 {

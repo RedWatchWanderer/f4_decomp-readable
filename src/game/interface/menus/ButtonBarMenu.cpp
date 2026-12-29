@@ -8,6 +8,8 @@
 #include "shared/Member40_Object.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/Part.h"
+#include "shared/BSGFxShaderFXTarget.h"
+#include "shared/BSGFxDisplayObject.h"
 
 // @f4 0x140b04c70
 namespace ns_nsButtonBarMenu_ShowMenu {
@@ -598,8 +600,6 @@ void ButtonHintDataVector::ClearSourceButtons()
 // @f4 0x140b05a80
 namespace ns_ButtonBarMenu_ctor {
 class ButtonBarMenuUpdateEvent;
-class BSGFxShaderFXTarget;
-class BSGFxDisplayObject;
 
 extern "C" {
 extern void* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;

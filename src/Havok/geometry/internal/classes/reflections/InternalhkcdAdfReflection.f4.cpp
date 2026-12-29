@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <new>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141dea2b0
 namespace ns_hkcdAdf_dtor {
@@ -57,8 +58,6 @@ public:
     int m_size;
     int m_capacityAndFlags;
 };
-struct hkVector4f { __m128 m_quad; };
-struct hkAabb { hkVector4f m_min, m_max; };
 struct hkcdAdf {
     ~hkcdAdf();
     float m_accuracy;                                       // 00

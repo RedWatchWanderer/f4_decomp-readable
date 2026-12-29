@@ -20,6 +20,11 @@
 #include "shared/ScatterEntry.h"
 #include "shared/ScatterTable.h"
 #include "shared/TableEntry.h"
+#include "NiBound.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "shared/RefCounted.h"
+#include "shared/NiFrustum.h"
 
 // @f4 0x141ccb850
 namespace ns_CullingJob_QBatchEnabled {
@@ -250,13 +255,6 @@ namespace ns_BSCuller_TestSingle {
 // BSCuller::TestSingle (BSMain/BSCullingProcess.cpp): tests one object's world bound against the culler's six frustum
 // planes, then against the compound frustum when one is set.
 
-// src: PC_PDB_2019 (NiBound: center and radius)
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;   // 00
-    float m_fRadius;      // 0c
-};
 
 // src: PC_PDB_2019 (DirectX::XMFLOAT4A)
 namespace DirectX
@@ -270,13 +268,6 @@ struct __declspec(align(16)) XMFLOAT4A
 };
 }
 
-// src: PC_PDB_2019 (NiAVObject, the world bound only)
-class NiAVObject
-{
-public:
-    char objectBase[0xb0];    // 00 NiObjectNET, parent, local and world transforms
-    NiBound m_kWorldBound;    // b0
-};
 
 // src: PC_PDB_2019 (BSCompoundFrustum, the fields this function reads; reasoned field names)
 class BSCompoundFrustum
@@ -328,18 +319,12 @@ bool BSCuller::TestSingle(NiAVObject& aObject)
 
 // @f4 0x141ccc190
 namespace ns_BSCuller_ProcessCompoundFrustum {
-class NiBound {
-  public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 class BSCompoundFrustum {
   public:
     char frustumData[0xcc];
     bool bSkipViewFrustum;
     bool Process(const NiBound &);
 };
-class NiAVObject;
 extern const __m128 DirectX_g_XMZero, DirectX_g_XMOne, DirectX_PackedVector_XMStoreUByteN4_ScaleUByteN4;
 extern const __m128i DirectX_PackedVector_XMStoreUByteN4_MaskUByteN4;
 struct WidePlane {
@@ -653,9 +638,6 @@ void FrustumBatchSet::BSCullingGroup_SetClipPlanes(const FrustumPlanesRaw* src) 
 
 // @f4 0x141cccc30
 namespace ns_BSCullingGroup_Add {
-struct NiBound {
-  float x, y, z, radius;
-};
 struct BSGeometry;
 struct NiAVObject {
   virtual ~NiAVObject();
@@ -2832,12 +2814,6 @@ void BSFadeNode_ForEachGeomArrayItem_lambda_b7c0f22d(Owner* owner, Context* ctx)
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_bool_BSCullingProcess {
 // Scatter-table lookup: finds the entry for a key in a bucket chain and copies out its byte value.
 
-struct ScatterEntry
-{
-    unsigned long long key;
-    unsigned char value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -3205,20 +3181,6 @@ extern "C" Cls* CullingJob_SubGroupScrapHeap_ctor(Cls* self)
 // @f4 0x141ccfeb0
 namespace ns_BSTArray_CullingJob_BatchCull_BatchParam_BSTArrayHeapAllocator_dtor {
 
-// A counted reference to an object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 class CullingJob
 {
@@ -4136,10 +4098,6 @@ void Container::Run(uint32_t value)
 namespace ns_CullingJob_BatchCull_BatchAccum {
 extern "C" void BSCullingGroup_AccumulatePasses(void* a, void* b);
 
-struct RefCounted {
-    void* vtable;
-    volatile long refCount;
-};
 
 struct Obj {
     void* unk00;
@@ -4177,17 +4135,6 @@ public:
     float m_fConstant;
 };
 
-class NiFrustum
-{
-public:
-    float m_fLeft;
-    float m_fRight;
-    float m_fTop;
-    float m_fBottom;
-    float m_fNear;
-    float m_fFar;
-    bool m_bOrtho;
-};
 
 class NiFrustumPlanes
 {
@@ -4543,15 +4490,6 @@ public:
   NiPlane();
   float normal[3], constant;
 };
-class NiFrustum {
-public:
-  float left, right, top, bottom, nearPlane, farPlane;
-  bool ortho;
-};
-class __declspec(align(16)) NiTransform {
-public:
-  float rotate[3][4], translate[3], scale;
-};
 class NiFrustumPlanes {
 public:
   NiPlane m_akCullingPlanes[6];
@@ -4849,20 +4787,6 @@ EntryCursor EntryRange::BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_Begin
 // @f4 0x141cd1640
 namespace ns_BSTArray_CullingJob_BatchCull_BatchParam_BSTArrayHeapAllocator_Clear {
 
-// A counted reference to an object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 class CullingJob
 {
@@ -5291,19 +5215,6 @@ extern "C" void BSTSingletonSDMOpStaticBuffer_CullingJob_SubGroupScrapHeap_Destr
 // @f4 0x141cd1c60
 namespace ns_BSTArray_DestructItems_CullingJob {
 
-// Counted pointer.  src: Gamebryo naming
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 // A 104-byte element that holds one counted object.
 struct Item {
@@ -6768,15 +6679,7 @@ void init_BSCullingProcess_ms_RTTI()
 
 // @f4 0x142af4c80
 namespace ns_init_CullingJob_INI_bBatchEnabled {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -6800,16 +6703,7 @@ void InitINISetting_bCullingBatch_General()
 
 // @f4 0x142bfe6b0
 namespace ns_atexit_CullingJob_INI_bBatchEnabled {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* CullingJob_INI_bBatchEnabled;

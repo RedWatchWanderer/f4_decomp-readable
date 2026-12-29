@@ -7,6 +7,7 @@
 #include "shared/Handler.h"
 #include "shared/HkReferencedObject.h"
 #include "shared/ThreadData.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x1419c8a50
 namespace ns_hkpWrappedConstraintData_ctor_hkpConstraintData {
@@ -166,11 +167,6 @@ void* hkpWrappedConstraintData_isValid(Object* apArg1, void* apArg2)
 namespace ns_hkpWrappedConstraintData_getRuntimeInfo {
 // src: PC_PDB_2019 0x1419c8b50
 
-class hkBool
-{
-public:
-    char m_bool;
-};
 
 class hkReferencedObject
 {
@@ -214,14 +210,6 @@ public:
     unsigned int m_userData;
 };
 
-template <typename T>
-class hkRefPtr
-{
-public:
-    T* operator->() const { return m_pntr; }
-
-    T* m_pntr;
-};
 
 class hkpWrappedConstraintData : public hkpConstraintData
 {

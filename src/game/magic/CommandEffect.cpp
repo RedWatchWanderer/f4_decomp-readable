@@ -14,6 +14,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x140c57f40
 namespace ns_CommandEffect_lambda_3917b636_operator_call {
@@ -105,7 +106,6 @@ public:
     uint32_t uiRefCount;
 };
 
-class HandleManager;
 
 template <class T, class M> class BSPointerHandleManagerInterface
 {

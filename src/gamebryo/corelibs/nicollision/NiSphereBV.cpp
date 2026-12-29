@@ -3,6 +3,9 @@
 #include <xmmintrin.h>
 #include "BSTArray.h"
 #include "shared/NiBoundingVolume.h"
+#include "BSTArray_inst.h"
+#include "NiPoint4.h"
+#include "MemoryManager.h"
 
 // @f4 0x141bf0770
 namespace ns_NiSphereBV_CreateFromStream {
@@ -128,13 +131,6 @@ void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
 void BSTArrayHeapAllocator_ctor(void* allocator);
 
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
 
 // A point or a direction in 3D.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 struct NiPoint3 {
@@ -176,7 +172,6 @@ NiSphereBV::NiSphereBV(float radius, NiPoint3& center)
 // @f4 0x141bf0930
 namespace ns_NiSphereBV_ConvertLozengeToSphereBoundingVolume {
 class MemoryManager;
-class NiBoundingVolume;
 class NiPoint3;
 class NiSphereBV;
 class NiStream;
@@ -301,12 +296,6 @@ public:
     NiPoint3A operator+(const NiPoint3A& pt) const { return NiPoint3A(_mm_add_ps(pt, *this)); }
 };
 
-// src: PDB 1.10.155 (members)
-class NiPoint4
-{
-public:
-    float m_pt[4];
-};
 
 // src: PDB 1.10.155 (member, operator*); column i is entry i
 class NiMatrix3
@@ -343,17 +332,6 @@ public:
     float m_fRadius;     // 0C
 };
 
-// src: PDB 1.10.155 (virtual slots 0-5)
-class NiBoundingVolume
-{
-public:
-    virtual void LoadBinary(NiStream& arStream);
-    virtual void SaveBinary(NiStream& arStream);
-    virtual ~NiBoundingVolume();
-    virtual int Type() const;
-    virtual unsigned int WhichObjectIntersect() const;
-    virtual void UpdateWorldData(const NiBoundingVolume& kModelABV, const NiTransform& kWorld);
-};
 
 // src: PDB 1.10.155 (member, UpdateWorldData)
 class NiSphereBV : public NiBoundingVolume
@@ -386,10 +364,6 @@ void CopyDword8To8AndCToCAnd10To10And14To14(uint32_t* dest, const uint32_t* src)
 
 // @f4 0x141bf0ba0
 namespace ns_NiSphereBV_Clone {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -559,7 +533,6 @@ bool NiSphereBV::SphereSphereTestIntersect(float time, const NiBoundingVolume& f
 // @f4 0x141bf1d50
 namespace ns_NiSphereBV_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);

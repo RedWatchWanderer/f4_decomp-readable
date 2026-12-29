@@ -9,6 +9,13 @@
 #include "shared/PathPoint.h"
 #include "shared/SearchLimits.h"
 #include "shared/SearchSettings.h"
+#include "BSPointerHandle.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/CombatPathingGoalPolicyFlee.h"
+#include "shared/CombatPathingSearchPolicyStandard.h"
+#include "shared/CombatPathingSearchPolicyCovered.h"
+#include "shared/CombatPathingSearchPolicyTunnel.h"
+#include "shared/CombatPathingGoalPolicy.h"
 
 // @f4 0x14113e060
 namespace ns_CombatBehaviorFlee_lambda_074c1d2b_operator_call {
@@ -30,11 +37,6 @@ public:
     BSUntypedPointerHandle(const BSUntypedPointerHandle& o) : iBits(o.iBits) {}
     unsigned int iBits;
 };
-template<class T, class H> class BSPointerHandle {
-public:
-    BSPointerHandle(const BSPointerHandle& o) : handle(o.handle) {}
-    H handle;
-};
 template<class A, class B> struct BSTTuple { A first; B second; };
 
 class ActorValue {
@@ -42,7 +44,6 @@ public:
     unsigned char pad[0x98];
     ActorValueInfo* pTarget;   // 0x98
 };
-template<class T> struct BSTSingletonImplicit { static T& QInstance(); };
 
 class BGSWorldLocation {
 public:
@@ -680,14 +681,6 @@ struct SearchSettings {
     return Coverage(false);
   }
 };
-struct CombatPathingGoalPolicyFlee {
-  char state[0x18];
-};
-struct CombatPathingSearchPolicyStandard {
-  const struct CombatSearchRequest *request;
-  const struct CombatPathingState *state;
-  bool reverse;
-};
 struct CombatNavmeshSearch {
   char header[0x10];
   char pool[0x58];
@@ -888,25 +881,7 @@ public:
                         const BSFastNavmeshEdgeHandle& arEdge, float afDist) const;
 };
 
-class CombatPathingSearchPolicyCovered {
-public:
-    uint8_t unk00[0x18];
-    float CalculateCost(const CombatNavmeshSearchNode& arFrom, const CombatNavmeshSearchNode& arTo,
-                        const BSFastNavmeshEdgeHandle& arEdge, float afDist) const;
-};
 
-template <class BasePolicy>
-class CombatPathingSearchPolicyTunnel : public BasePolicy {
-public:
-    float fTunnelCost;
-    __forceinline float CalculateCost(const CombatNavmeshSearchNode& arFrom, const CombatNavmeshSearchNode& arTo,
-                                      const BSFastNavmeshEdgeHandle& arEdge, float afDist) const {
-        if (arEdge.usEdge == 0xFFFF) {
-            return fTunnelCost;
-        }
-        return BasePolicy::CalculateCost(arFrom, arTo, arEdge, afDist);
-    }
-};
 
 template <class GoalPolicy, class SearchPolicy>
 class CombatNavmeshSearchT : public AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3> {
@@ -1507,14 +1482,6 @@ public:
                                            float, unsigned short, unsigned char,
                                            CombatFlagsT<char>) throw();
 };
-class CombatPathingGoalPolicy {
-protected:
-  CombatNavmeshSearch *pSearch;
-};
-class CombatPathingGoalPolicyFlee : public CombatPathingGoalPolicy {
-  NiPoint3 Location;
-  float fMinDistance;
-};
 class CombatPathingSearchPolicyStandard {
 public:
   CombatNavmeshSearch *search;
@@ -1531,10 +1498,6 @@ extern const float real_38d1b717;
 template <class V, class K> struct BSTTuple {
   V first;
   K second;
-};
-struct BSScrapArrayAllocator {
-  void *heap, *data;
-  unsigned capacity;
 };
 extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
@@ -1853,14 +1816,6 @@ public:
                                            float, unsigned short, unsigned char,
                                            CombatFlagsT<char>) throw();
 };
-class CombatPathingGoalPolicy {
-protected:
-  CombatNavmeshSearch *pSearch;
-};
-class CombatPathingGoalPolicyFlee : public CombatPathingGoalPolicy {
-  NiPoint3 Location;
-  float fMinDistance;
-};
 class CombatPathingSearchPolicyStandard {
 public:
   CombatNavmeshSearch *search;
@@ -1877,10 +1832,6 @@ extern const float real_38d1b717;
 template <class V, class K> struct BSTTuple {
   V first;
   K second;
-};
-struct BSScrapArrayAllocator {
-  void *heap, *data;
-  unsigned capacity;
 };
 extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase *) throw();

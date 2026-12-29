@@ -20,6 +20,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e986d0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -240,11 +241,6 @@ public:
 };
 
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-};
 
 // src: PDB 1.10.155 (the virtual destructor; the other slots by their offset)
 class NiAVObject : public NiRefObject

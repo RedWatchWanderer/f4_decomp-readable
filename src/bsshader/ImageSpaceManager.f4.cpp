@@ -9,12 +9,14 @@
 #include "shared/ImageSpaceEffect.h"
 #include "shared/NiTArray.h"
 #include "shared/NiTMallocInterface.h"
+#include "shared/ImageSpaceEffectParam.h"
+#include "shared/NiColorA.h"
+#include "NiObjectNET.h"
 
 // @f4 0x1427d9ab0
 namespace ns_ImageSpaceManager_Initialize {
 class ImageSpaceManager;
 class BSTriShape;
-class ImageSpaceEffectParam;
 class ImageSpaceEffect {
 public:
     struct EffectDesc;
@@ -38,7 +40,6 @@ struct ImageSpaceLUTData {
     void* spTextureA[4];
     void* pTextureA[4];
 };
-struct NiColorA { float r, g, b, a; };
 class ImageSpaceManager {
     int ScissorRect[4];
     NiTPrimitiveArray<ImageSpaceEffect*> pEffectList;
@@ -115,7 +116,6 @@ void ImageSpaceManager::Initialize() {
 
 // @f4 0x1427d9e70
 namespace ns_ImageSpaceManager_RenderEffectRange {
-class ImageSpaceEffectParam;
 class BSTriShape;
 class ImageSpaceManager;
 class ImageSpaceEffect {
@@ -311,8 +311,6 @@ void ImageSpaceManager_UpdateDynamicGeometry(Object* apArg1)
 namespace ns_ImageSpaceManager_CreatePartialScreenGeometry_float {
 class BSFixedString;
 class BSTriShape;
-class NiColorA;
-class NiObjectNET;
 class NiPoint2;
 class NiPoint3;
 extern class BSTriShape *BSGraphics_Utility_CreateTriShape(
@@ -332,7 +330,6 @@ public:
   BSFixedString(const char *);
   ~BSFixedString();
 };
-class NiObjectNET {};
 class BSTriShape : public NiObjectNET {};
 class NiPoint3 {
 public:
@@ -870,7 +867,6 @@ template <class T> class NiTPrimitiveArray : public NiTArray<T, NiTMallocInterfa
 {
 };
 
-class ImageSpaceEffectParam;
 class ImageSpaceTexture;
 
 // src: RTTI
@@ -1963,11 +1959,8 @@ BSImagespaceShaderHUDGlassBlurY::BSImagespaceShaderHUDGlassBlurY()
 namespace ns_BSImagespaceShaderHUDGlassCopy_ctor {
 class BSIStream;
 class BSTriShape;
-class ImageSpaceEffectParam;
 class ImageSpaceTexture;
 
-template <class T>
-class NiTMallocInterface;
 
 template <class T, class Allocator = NiTMallocInterface<T>>
 class NiTArray {
@@ -2142,7 +2135,6 @@ template <class T> class NiTPrimitiveArray : public NiTArray<T, NiTMallocInterfa
 {
 };
 
-class ImageSpaceEffectParam;
 class ImageSpaceTexture;
 
 // src: RTTI

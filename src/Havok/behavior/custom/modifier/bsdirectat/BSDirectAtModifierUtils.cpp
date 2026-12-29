@@ -371,20 +371,6 @@ void DrawDebugVisuals(uint8_t* object, void* arg)
 
 // @f4 0x142008a80
 namespace ns_PostModify {
-class hkBool
-{
-public:
-    hkBool() : m_bool(false) {}
-    hkBool(bool b) : m_bool(b) {}
-    hkBool& operator=(bool b)
-    {
-        m_bool = b;
-        return *this;
-    }
-
-private:
-    bool m_bool;
-};
 
 class BSDirectAtModifier
 {

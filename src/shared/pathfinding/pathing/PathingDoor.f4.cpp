@@ -8,6 +8,14 @@
 #include <new>
 #include "NiRefObject.h"
 #include "Setting.h"
+#include "shared/HandleManager.h"
+#include "NiPointer.h"
+#include "TESFileContainer.h"
+#include "BSTArray.h"
+#include "BSTArray_inst.h"
+#include "BSPathingLocation.h"
+#include "MemoryManager.h"
+#include "shared/IBSTCreator.h"
 
 // @f4 0x140777940
 namespace ns_PathingDoor_ctor {
@@ -73,7 +81,6 @@ public:
     virtual ~BSPathingDoor();
 };
 
-class TESObjectREFR;
 
 template <unsigned IndexBits, unsigned AgeBits>
 class BSUntypedPointerHandle {
@@ -962,7 +969,6 @@ bool PathingDoor::IsClosing() const
 
 // @f4 0x140777eb0
 namespace ns_PathingDoor_GetThisSideDoorLoc {
-class HandleManager;
 class TESObjectCELL;
 class TESWorldSpace;
 
@@ -1201,7 +1207,6 @@ bool PathingDoor::GetThisSideDoorLoc(BSPathingLocation& arRetLocation) const
 
 // @f4 0x140778630
 namespace ns_PathingDoor_GetOtherSideDoor {
-class HandleManager;
 template<class Interface> class BSPointerHandleSmartPointer;
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
 class BSUntypedPointerHandle {
@@ -1224,51 +1229,8 @@ public:
     BSPointerHandle() {}
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    long m_uiRefCount;     // 0x08
-};
 
-// The low 10 bits of the count are the references; the rest belong to the handle.
-class BSHandleRefObject : public NiRefObject {
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
-
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class TESObjectREFR;
 
@@ -1279,16 +1241,6 @@ public:
 };
 
 class TESFileArray;
-struct TESFileContainer { const TESFileArray* pSourceFiles; };
-class TESForm {
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     BSPointerHandle<TESObjectREFR> GetHandle();
@@ -1398,17 +1350,6 @@ public:
 };
 class BSNavmeshInfo;
 class BSPathingCell;
-class BSTArrayHeapAllocator;
-template<class T, class Allocator> class BSTArray;
-class BSPathingLocation {
-public:
-    NiPoint3 Location;
-    const BSNavmeshInfo* pNavMesh;
-    const BSTArray<const BSNavmeshInfo*, BSTArrayHeapAllocator>* pNavMeshes;
-    BSTSmartPointer<BSPathingCell> spCell;
-    unsigned short usTriangle;
-    unsigned char uiFlags, uiClientData;
-};
 
 class PathingDoor : public BSPathingDoor {
 public:
@@ -1485,23 +1426,7 @@ public:
     long m_uiRefCount;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = nullptr) : m_pObject(pObject) {}
-    ~NiPointer() {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
 
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -1599,14 +1524,6 @@ public:
     uint32_t uiRefCount;
 };
 
-struct BSPathingLocation {
-    void* pUnknown00;
-    void* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
-    void* pUnknown20;
-    void* pUnknown28;
-};
 
 class PathingDoor : public BSPathingDoor {
 public:
@@ -1655,7 +1572,6 @@ void PathingDoor::PrintDebugText(char* apDebugText, int aiMaxSize) const {
 
 // @f4 0x1407795e0
 namespace ns_BSTDerivedCreator_PathingDoor_BSPathingDoor_Create {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -1698,12 +1614,6 @@ public:
     virtual ~PathingDoor();
 };
 
-template<class Base>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator();
-    virtual Base* Create() const = 0;
-};
 
 template<class Derived, class Base>
 class BSTDerivedCreator : public IBSTCreator<Base> {

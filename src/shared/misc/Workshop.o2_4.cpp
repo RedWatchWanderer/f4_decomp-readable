@@ -35,6 +35,25 @@
 #include "shared/RefCounted.h"
 #include "shared/ReferenceHandle.h"
 #include "shared/TargetHandle.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSTArrayIterator.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/FixedString.h"
+#include "shared/HandleRefObject.h"
+#include "shared/HandleManager.h"
+#include "ActorValue.h"
+#include "shared/Resource.h"
+#include "shared/ResourceSlot.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "NiAVObject.h"
+#include "BSTEventSink.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "BSPointerHandle.h"
+#include "NiPointer.h"
+#include "shared/TESCondition.h"
+#include "shared/BSPointerHandleManagerInterface.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/Form.h"
 
 // @f4 0x1401ee010
 namespace ns_Workshop_lambda_3917b636_operator_call {
@@ -647,15 +666,6 @@ int Workshop_GetBedsRating()
 
 // @f4 0x1401eec50
 namespace ns_Workshop_IsTurret {
-struct Form
-{
-    const void* vtable;
-    void* sourceFiles;
-    uint32_t flags;
-    uint32_t formId;
-    uint16_t loadFlags;
-    uint8_t formType;
-};
 
 struct KeywordQuery
 {
@@ -704,15 +714,6 @@ Actor* Workshop_IsTurret(Form* reference)
 
 // @f4 0x1401eecf0
 namespace ns_Workshop_IsMannequin {
-struct Form
-{
-    const void* vtable;
-    void* sourceFiles;
-    uint32_t flags;
-    uint32_t formId;
-    uint16_t loadFlags;
-    uint8_t formType;
-};
 
 struct KeywordQuery
 {
@@ -765,10 +766,6 @@ class ActorValue {
 public:
   char earlierInfos[0xd8];
   ActorValueInfo *pHealth;
-};
-template <class T> class BSTSingletonImplicit {
-public:
-  static T &QInstance() throw();
 };
 
 struct RefCountBase {
@@ -2190,11 +2187,6 @@ namespace ns_Workshop_IsRecalculateResourcesQueued {
 // src: reasoned
 
 
-struct BSReadWriteLock
-{
-	uint32_t writerThread;
-	uint32_t lockValue;
-};
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* a_lock) throw();
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* a_lock) throw();
@@ -2273,21 +2265,7 @@ bool MatchesStoredReferenceHandle(TESObjectREFR* reference)
 
 // @f4 0x1401f6170
 namespace ns_Workshop_CalculatePowerRating {
-// Lock guarding an extra-data list; its count is volatile in the engine.  src: PDB 1.10.155
-struct BSReadWriteLock
-{
-    unsigned int writerThread;
-    volatile unsigned int lock;
-};
 
-// Base of every extra-data record.  src: PDB 1.10.155
-struct BSExtraData
-{
-    void* vtable;
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 
 // The head/tail of an extra-data chain.  src: PDB 1.10.155
 struct BaseExtraList
@@ -2536,24 +2514,7 @@ public:
     Handle kHandle;
 };
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-class HandleManager;
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer)
 template <class T, class Manager>
@@ -2586,7 +2547,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class BSExtraData;
 
 // src: PC_PDB_2019 (BaseExtraList)
 class BaseExtraList
@@ -3161,23 +3121,6 @@ uint32_t Workshop_ExtraData_FindDeletedItem_uint(Owner* self, uint32_t id)
 
 // @f4 0x1401f7dc0
 namespace ns_Workshop_ExtraData_FindDeletedItem_TESObjectREFR {
-// A read-only position in a BSTArray (the array's const_iterator).
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    explicit BSTArrayConstIterator(const T* apItem) : pItem(apItem) {}
-    bool operator!=(const BSTArrayConstIterator& arRhs) const { return pItem != arRhs.pItem; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pItem;
-        return *this;
-    }
-    const T& operator*() const { return *pItem; }
-
-private:
-    const T* pItem;
-};
 
 // BSTArray::begin() and end().
 template <class T, class Allocator>
@@ -3298,24 +3241,9 @@ namespace ns_Workshop_ExtraData_SaveGame {
 
 // src: PDB 1.10.155 (class, struct, member, method and layout names of the stand-in types; untouched ranges are gaps named by their offset)
 
-class TESForm;
-class TESObjectREFR;
-class Actor;
 
 class BGSSaveFormBuffer;
 
-// src: PDB 1.10.155 (class and members)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    virtual bool CompareImpl(const BSExtraData& arOther) const;
-    virtual bool CompareForUI(const BSExtraData* apOther) const;
-
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 
 class BGSSaveGameBuffer
 {
@@ -3364,40 +3292,7 @@ public:
     TESForm* pForm;
 };
 
-template <class T>
-class BSTArrayConstIterator
-{
-    // the PDB's protected pointer constructor, which BSTArray::begin and end build, implies this friend
-    template <class, class> friend class BSTArray;
 
-public:
-    BSTArrayConstIterator(const BSTArrayConstIterator& aIt) : pCurrent(aIt.pCurrent) {}
-
-    bool operator!=(const BSTArrayConstIterator& aCIt) const { return pCurrent != aCIt.pCurrent; }
-
-protected:
-    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-
-    const T* pCurrent;
-};
-
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-    // the PDB's protected pointer constructor, which BSTArray::begin and end build, implies this friend
-    template <class, class> friend class BSTArray;
-
-protected:
-    BSTArrayIterator(T* apCurrent) : BSTArrayConstIterator<T>(apCurrent) {}
-
-public:
-    T& operator*() const { return *const_cast<T*>(this->pCurrent); }
-    BSTArrayIterator& operator++()
-    {
-        ++this->pCurrent;
-        return *this;
-    }
-};
 
 template <class T, class BlockAllocator>
 class BSTArray : protected BlockAllocator, public BSTArrayBase
@@ -4102,12 +3997,6 @@ public:
 // The constructible object (recipe) form type; ENUM_FORM_ID's enumerators are not shared yet.
 const ENUM_FORM_ID ENUM_FORM_ID_COBJ = static_cast<ENUM_FORM_ID>(0x8F);
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 // The default objects: only the one compared here (at 0xC10).
 class BGSDefaultObjectManager : public BSTSingletonImplicit<BGSDefaultObjectManager>
@@ -4330,7 +4219,6 @@ enum { MAX_PATH_LENGTH = 260 };
 extern "C" __declspec(dllimport) errno_t __cdecl strncpy_s(char* apDest, size_t auiDestSize, const char* apSrc, size_t auiCount);
 extern "C" __declspec(dllimport) errno_t __cdecl strcat_s(char* apDest, size_t auiDestSize, const char* apSrc);
 
-class TESForm;
 class BGSKeyword;
 class BGSConstructibleObject;
 
@@ -4343,22 +4231,6 @@ namespace Workshop {
 class WorkshopMenuNode;
 }
 
-// cursor over a BSTArray; begin() and end() hand out these objects
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-
-    T& operator*() const { return *pEntry; }
-    BSTArrayIterator& operator++()
-    {
-        ++pEntry;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arRhs) const { return pEntry != arRhs.pEntry; }
-
-    T* pEntry;
-};
 
 // an empty array keeps a null cursor
 template <>
@@ -4547,7 +4419,6 @@ int32_t QueryEmbeddedActorValue(void *actor) {
 
 // @f4 0x1401fc360
 namespace ns_PowerUtils_ItemInterruptsPower {
-class TESForm;
 class ActorValueInfo;
 
 class ActorValue
@@ -4558,12 +4429,6 @@ public:
     ActorValueInfo* pAV2;       // 0x410
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 class ActorValueOwner
 {
@@ -5107,17 +4972,12 @@ namespace ns_GetSnappedReference_Workshop {
 struct WorkshopReference;
 struct ConnectionPoint;
 struct ConnectionFilter;
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-struct FixedString
-{
-    const void* entry;
-};
 
 void BSFixedString_dtor(FixedString* string);
 
@@ -5857,12 +5717,6 @@ void SplineUtils_DisconnectSpline(Reference* reference)
 
 // @f4 0x140201010
 namespace ns_Workshop_lambda_29e03b88_operator_call {
-struct HandleRefObject
-{
-    virtual void Unknown00();
-    virtual void DeleteThis();          // 0x08
-    volatile long refCount;             // 0x08 in this base: low 10 bits are the count
-};
 
 class Reference
 {
@@ -6150,14 +6004,6 @@ public:
             DeleteThis();
     }
 };
-class TESForm {
-public:
-    virtual ~TESForm();
-    void* sourceFiles;
-    unsigned flags;
-    unsigned formID;
-    char formState[8];
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     void Enable(bool aResetInventory) throw();
@@ -6182,7 +6028,6 @@ public:
         return *this;
     }
 };
-class HandleManager;
 template<class T, class Manager> class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(BSPointerHandle<T>& aHandle, NiPointer<T>& spSmartPointerOut) throw();
@@ -6682,7 +6527,6 @@ bool ProcessUncachedForm(FormProcessingContext *context, TESForm *form) {
 
 // @f4 0x1402029c0
 namespace ns_Workshop_lambda_5067e6c8_operator_call {
-struct ActorValue;
 struct BSScrapArrayRefr;
 struct BSTScrapSetRefr;
 
@@ -6697,12 +6541,6 @@ bool PowerUtils_IsConnectedToOutput(TESObjectREFR* apSource, TESObjectREFR* apTa
 // src: PDB 1.10.155 AddUnique<TESObjectREFR *, BSScrapArrayAllocator>
 void AddUnique_TESObjectREFR_BSScrapArrayAllocator(BSScrapArrayRefr* pArray, TESObjectREFR** ppItem);
 
-// src: PDB 1.10.155
-struct ActorValue
-{
-    unsigned char pad0[0x408];
-    ActorValueInfo* pLOGIC_OPERATION;
-};
 
 // src: PDB 1.10.155 the B-tree of BSTScrapSet<TESObjectREFR *>
 struct BSTScrapSetRefr
@@ -6928,12 +6766,6 @@ public:
     ActorValueInfo* pPowerGenerated;
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 class ActorValueOwner
 {
@@ -7920,7 +7752,6 @@ uint32_t Tree::Visit(uint64_t key)
 
 // @f4 0x140203bf0
 namespace ns_Workshop_lambda_7d192be0_operator_call {
-struct Resource;
 
 struct ResourceTreeNode
 {
@@ -7960,10 +7791,6 @@ struct ResourceTree
     }
 };
 
-struct ResourceSlot
-{
-    Resource* resource;
-};
 
 struct ReleaseVisitor
 {
@@ -7983,7 +7810,6 @@ uint32_t Workshop_lambda_7d192be0_operator_call(const ReleaseVisitor* visitor, R
 
 // @f4 0x140203c80
 namespace ns_PowerUtils_ConnectToRadiator {
-struct TESForm;
 struct BGSKeyword;
 struct BGSLocation;
 struct BGSLocationRefType;
@@ -8855,12 +8681,6 @@ void TerminalUtils_UnlinkFromTerminal(void* object)
 
 // @f4 0x140204b30
 namespace ns_Workshop_lambda_f54552cd_operator_call {
-struct HandleRefObject
-{
-    virtual void Unknown00();
-    virtual void DeleteThis();
-    volatile long refCount;
-};
 
 struct BaseForm
 {
@@ -9196,7 +9016,6 @@ void Workshop_Budget_Initialize(SettingOwner* owner)
 
 // @f4 0x140205250
 namespace ns_Workshop_Budget_RemoveObject {
-class NiAVObject;
 class TESObjectREFR;
 
 // src: PC_PDB_2019 (TESForm, reduced: the form type and the virtual slots up to TESObjectREFR::Get3D)
@@ -9352,21 +9171,6 @@ public:
     unsigned char cFormType;                      // 1a
 };
 
-// src: PC_PDB_2019 (NiRefObject / BSHandleRefObject, reduced)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    volatile long uiRefCount;                     // 08
-};
 
 // src: PC_PDB_2019 (ActorValueInfo, opaque here)
 class ActorValueInfo;
@@ -9387,13 +9191,6 @@ public:
     virtual void SetActorValue(const ActorValueInfo& arInfo, float afValue);
 };
 
-// src: PC_PDB_2019 (the event-sink and holder bases of TESObjectREFR, reduced to their vtables)
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -9402,11 +9199,6 @@ namespace BGSInventoryListEvent
     class Event;
 }
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 // src: PC_PDB_2019 (TESObjectREFR, reduced)
@@ -9475,12 +9267,6 @@ public:
     ActorValueInfo* pWorkshopCurrentTriangles;    // 3e0, reasoned
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 namespace Workshop
 {
@@ -9742,11 +9528,6 @@ public:
         if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0) DeleteThis();
     }
 };
-class TESForm {
-public:
-    virtual ~TESForm() throw();
-    char record[0x18];
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 template <class T> class NiPointer {
 public:
@@ -9758,9 +9539,7 @@ template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
     unsigned value;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &, NiPointer<T> &) throw();
@@ -9995,7 +9774,6 @@ FindLocation:
 // @f4 0x140206fa0
 namespace ns_Workshop_RemoveItemFromWorkshopContainers {
 struct TESBoundObject;
-struct TESObjectREFR;
 
 struct WorkshopContainersFilter;
 
@@ -10593,29 +10371,7 @@ namespace ns_Workshop_StartWorkshop {
 // Enters workshop mode at a workbench: resets the workshop state, sets up the workshop input layer, stores the
 // workbench handle, makes sure the workbench carries its workshop extra data, then notifies the workshop systems.
 
-// Reference count shared by handle-addressable objects (vtable at +0, count at +8).
-class BSHandleRefObject
-{
-public:
-    virtual void Unk_00();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    volatile long refCount; // 08
-};
-
-// The read/write lock guarding an extra data list.
-struct BSReadWriteLock
-{
-    uint32_t writerThread; // 00
-    uint32_t lockCount;    // 04
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock); // lock for read
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock); // unlock read
@@ -10650,7 +10406,6 @@ private:
     BSReadWriteLock* m_lock;
 };
 
-class BSExtraData;
 
 struct BaseExtraList
 {
@@ -10741,33 +10496,6 @@ public:
     ExtraDataList* extraList;   // 100
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_object(0) {}
-    NiPointer(T* object) : m_object(object)
-    {
-        if (m_object)
-            m_object->IncRefCount();
-    }
-    NiPointer(const NiPointer& other) : m_object(other.m_object)
-    {
-        if (m_object)
-            m_object->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_object)
-            m_object->DecRefCount();
-    }
-
-    T* operator->() const { return m_object; }
-    operator T*() const { return m_object; }
-
-private:
-    T* m_object;
-};
 
 // A BSTArray of the workshop's: heap block, then the element count.
 struct WorkshopArray
@@ -11105,34 +10833,7 @@ void SetAdjustmentMode(ContextData const& arContext, bool abUseAdjust);
 void UpdatePlacementItemTransl(NiPoint3 const& arTransl, ContextData const& arContext);
 }
 
-// The reference-count block a handle-referenced object carries at +0x20.
-struct BSHandleRefObject
-{
-    void** vtable;
-    std::atomic<long> refCount;
 
-    // Drops one reference; every 0x400th release deletes the object.
-    void DecRefCount()
-    {
-        long count = refCount.fetch_sub(1) - 1;
-        if ((count & 0x3ff) == 0)
-        {
-            void** vt = vtable;
-            ((void (*)(BSHandleRefObject*))vt[1])(this);
-        }
-    }
-};
-
-struct TESForm
-{
-    void** vtable;
-    unsigned int unk08;
-    unsigned int unk0C;
-    unsigned int unk10;
-    unsigned int unk14;
-    unsigned int unk18;
-    unsigned int unk1C;
-};
 
 struct TESObjectREFR : TESForm
 {
@@ -11451,8 +11152,6 @@ struct BSHandleRefObject {
     volatile long m_uiRefCount;
 };
 
-struct TESCondition;
-struct TESObjectREFR;
 struct WorkshopMenuNode;
 
 struct WorkshopMenuNode {
@@ -11469,12 +11168,7 @@ struct BSPointerHandleSmartPointer {
     TESObjectREFR* m_pObject;
 };
 
-struct BSPointerHandleManagerInterface;
 
-struct TESCondition {
-    char pad0[0x58];
-    void* Conditions;  // offset 0x58 from pRecipe
-};
 
 extern "C" WorkshopMenuNode Workshop_WireNode;  // Workshop::WireNode
 extern "C" __int64 Workshop_hCurrentWorkshop;            // Workshop::hCurrentWorkshop
@@ -12350,7 +12044,6 @@ public:
     return *this;
   }
 };
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(BSPointerHandle<T> &aHandle, NiPointer<T> &spSmartPointerOut);
@@ -12379,9 +12072,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
   return spSmartPointerOut.ptr != 0;
 }
 
-struct BSTArrayIteratorBase {
-  ~BSTArrayIteratorBase() {}
-};
 template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
   T *current;
   explicit BSTArrayIterator(T *p) : current(p) {}
@@ -12636,10 +12326,6 @@ class ActorValue {
 public:
   char earlierInfos[0xd8];
   ActorValueInfo *pHealth;
-};
-template <class T> class BSTSingletonImplicit {
-public:
-  static T &QInstance() throw();
 };
 
 class ActorValueOwner {
@@ -12957,12 +12643,6 @@ int Workshop_lambda_2a35e3c5_operator_call(Target* target, Context* context)
 
 // @f4 0x140210b60
 namespace ns_Workshop_lambda_cd295c8a_operator_call {
-struct HandleRefObject
-{
-    virtual void Unknown00();
-    virtual void DeleteThis();          // 0x08
-    volatile long refCount;             // 0x08 in this base: low 10 bits are the count
-};
 
 class Component
 {
@@ -13252,7 +12932,6 @@ bool Workshop_CanScrapPlacementRef(Entity* source, Entity* candidate, bool apply
 // @f4 0x140213720
 namespace ns_Workshop_CanStoreRef {
 class BGSKeyword;
-class TESForm;
 
 class TESBoundObject {
 public:
@@ -13902,13 +13581,6 @@ int Sink::Workshop_lambda_f4853aa7_operator_call(Obj* obj)
 
 // @f4 0x140214e10
 namespace ns_Workshop_CheckSplineConnectionDistance {
-struct Point3
-{
-	float x;  // 00
-	float y;  // 04
-	float z;  // 08
-	float pad0C;  // 0C
-};
 
 struct Object;
 
@@ -15000,12 +14672,6 @@ unsigned char Workshop_IsNewWorkshopItem(unsigned __int64 auiArg0)
 // @f4 0x14021afc0
 namespace ns_Workshop_IsPlacementItem {
 struct Reference;
-struct ReferenceHandle
-{
-    uint32_t value;
-
-    ReferenceHandle() : value(0) {}
-};
 
 struct Reference
 {
@@ -15148,17 +14814,6 @@ struct TESForm {
     uint32_t formID;
 };
 
-struct BSHandleRefObject {
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    volatile long refCount;
-
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 struct TESObjectREFR {
     uint8_t pad00[0x20];
@@ -15883,12 +15538,6 @@ unsigned CollectPowerItems::operator()(unsigned &arhItem) const {
 
 // @f4 0x14021bde0
 namespace ns_Workshop_lambda_94b78796_operator_call {
-class BSTObjectArenaScrapAllocBase {
-  void *scrapHeap;
-
-public:
-  BSTObjectArenaScrapAllocBase();
-};
 namespace PowerUtils {
 struct GridConnection {
   unsigned uiConnection, uiConnector;
@@ -16769,7 +16418,6 @@ namespace ns_Workshop_lambda_fff4f207_operator_call {
 // src: reasoned from PC_PDB_2019 0x14021d140
 // <lambda_fff4f2070fa520ccb1f111d86b5ee73b>::operator() (PDB 1.10.155)
 
-class TESForm;
 
 template <class T1, class T2>
 struct BSTTuple;
@@ -16874,22 +16522,6 @@ public:
     };
 };
 
-// A position in an array.
-template <class T>
-class BSTArrayIterator
-{
-public:
-    explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    T& operator*() const { return *pEntry; }
-    BSTArrayIterator& operator++()
-    {
-        ++pEntry;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pEntry != arOther.pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase

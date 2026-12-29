@@ -12,6 +12,13 @@
 #include "NiRefObject.h"
 #include "Setting.h"
 #include "shared/FixedStr.h"
+#include "TESForm.h"
+#include "TESObjectREFR.h"
+#include "SEX.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/NiBinaryStream.h"
+#include "shared/BGSLocalizedString.h"
+#include "NiPointer.h"
 
 // @f4 0x140cab620
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -25,10 +32,7 @@ class BGSListForm;
 class BGSTextureSet;
 class BSResourceNiBinaryStream;
 class PlayerCharacter;
-class TESForm;
-class TESObjectREFR;
 class TESNPC;
-enum SEX { SEX_MALE = 0, SEX_FEMALE = 1 };
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long auiMilliseconds);
 namespace BSCRC32
@@ -131,7 +135,6 @@ template <class T, class F> __forceinline unsigned PartitionArray(BSTArray<T, BS
 // ---- hash maps
 inline void GenerateHash(unsigned& aHash, unsigned aiKey) { BSCRC32::GenerateCRC(aHash, aiKey, 0); }
 template <class T> inline void GenerateHash(unsigned& aHash, const T* apKey) { BSCRC32::GenerateCRC(aHash, reinterpret_cast<unsigned __int64>(apKey), 0); }
-struct BSTScatterTableDefaultKVStorage;
 template <class K, class V, class S> struct BSTScatterTableEntry
 {
     K key;
@@ -505,12 +508,6 @@ struct EntryBase
 };
 struct EntryDBBaseUtil { static bool ReleaseEntryAction(EntryBase* apEntry); };
 }
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual operator bool() const;
-};
 class BSResourceNiBinaryStream
 {
 public:
@@ -979,10 +976,6 @@ class BSFixedStringCS {
 public:
   BSStringPool::Entry *pData;
 };
-class BGSLocalizedString {
-public:
-  BSFixedStringCS StringData;
-};
 
 namespace BGSCharacterMorph {
 struct Preset {
@@ -1099,59 +1092,6 @@ namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_DemandUserCreate_lambda_bae
 
 extern unsigned int uiMaxNumberFaceGenDetailsTextures_uValue_str;
 
-template <class T>
-class NiPointer {
-public:
-    T* pObject;
-
-    NiPointer() : pObject(0) {}
-
-    NiPointer(T* apObject) : pObject(apObject) {
-        if (pObject) {
-            pObject->IncRefCount();
-        }
-    }
-
-    NiPointer(const NiPointer& arPtr) : pObject(arPtr.pObject) {
-        if (pObject) {
-            pObject->IncRefCount();
-        }
-    }
-
-    ~NiPointer() {
-        if (pObject) {
-            pObject->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(const NiPointer& arPtr) {
-        T* pOld = pObject;
-        if (pOld != arPtr.pObject) {
-            if (arPtr.pObject) {
-                arPtr.pObject->IncRefCount();
-            }
-            pObject = arPtr.pObject;
-            if (pOld) {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(T* apObject) {
-        if (pObject != apObject) {
-            if (apObject) {
-                apObject->IncRefCount();
-            }
-            T* pOld = pObject;
-            pObject = apObject;
-            if (pOld) {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-};
 
 class NiTexture : public NiRefObject {
 };

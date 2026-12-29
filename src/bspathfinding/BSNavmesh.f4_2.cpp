@@ -11,7 +11,6 @@ namespace ns_BSNavmesh_dtor {
 extern __declspec(thread) unsigned etMemContextS;
 
 class BSNavmeshGrid;
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 

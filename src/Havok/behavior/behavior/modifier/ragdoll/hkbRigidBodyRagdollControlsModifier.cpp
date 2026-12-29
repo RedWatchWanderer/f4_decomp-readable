@@ -9,6 +9,7 @@
 #include "shared/HkReferencedObject.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141ef2140
 namespace ns_hkbRigidBodyRagdollControlsModifier_ctor {
@@ -227,11 +228,6 @@ void hkbRigidBodyRagdollControlsModifier_modify(void* apArg1, void* apArg2, void
 
 // @f4 0x141ef24d0
 namespace ns_hkbRigidBodyRagdollControlsModifier_ctor_hkFinishLoadedObjectFlag {
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_finishing;
-};
 
 class hkbNode
 {

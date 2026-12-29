@@ -21,6 +21,14 @@
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/Point3.h"
+#include "Actor.h"
+#include "TESForm.h"
+#include "shared/TESObjectWEAP.h"
+#include "BSTSingletonImplicit.h"
+#include "AIProcess.h"
+#include "BSHandleRefObject.h"
+#include "BSTEventSink.h"
+#include "IAnimationGraphManagerHolder.h"
 
 // @f4 0x14065ef90
 namespace ns_CombatFormulas_GetDamageSkillMultiplier {
@@ -241,7 +249,6 @@ struct WeaponInstance {
     return instance ? instance->accuracyBonus : weapon->data.accuracyBonus;
   }
 };
-struct Actor;
 extern void BGSEntryPoint_HandleEntryPoint(unsigned, Actor *, const WeaponInstance *, float &);
 extern float TESObjectWEAP_GetShotsPerSecond(TESObjectWEAP *, WeaponData *);
 extern float TESObjectWEAP_GetIronSightFOV(TESObjectWEAP *, WeaponData *);
@@ -659,7 +666,6 @@ uint64_t CombatFormulas_CalcExplosionStagger(uint64_t arg1, uint64_t arg2, float
 
 // @f4 0x140660220
 namespace ns_CombatFormulas_CalcStagger {
-class TESForm;
 
 class TBO_InstanceData {
 public:
@@ -895,12 +901,9 @@ extern float fActionPointsAttackWeaponBase_uValue_str;
 extern float fActionPointsAttackWeaponMult_uValue_str;
 extern float fPowerAttackActionPointsPenalty_uValue_str;
 
-class Actor;
 class BGSEquipSlot;
 class BGSKeyword;
 class SpellItem;
-class TESForm;
-class TESObjectWEAP;
 
 // src: PDB 1.10.155
 class TBO_InstanceData
@@ -1380,11 +1383,6 @@ extern SettingT<GameSettingCollection> fAimStabilityCrippledArmPenalty;
 class ActorValueInfo;
 class BGSBodyPartData;
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 // The table of the game's actor value forms; this function reads the one at +0x20.
 class ActorValue : public BSTSingletonImplicit<ActorValue> {
@@ -1470,12 +1468,7 @@ float CombatFormulas::CalculateActorAimStability(const Actor& arActor) {
 // @f4 0x140661430
 namespace ns_CombatFormulas_CalculateAimModelWobble {
 class ActorValueInfo;
-class AIProcess;
 
-template <class T>
-struct BSTSingletonImplicit {
-    static T& QInstance();
-};
 
 class ActorValue : public BSTSingletonImplicit<ActorValue> {
 public:
@@ -1495,12 +1488,6 @@ public:
     void* pUnknown18;
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-
-    unsigned int uiRefCount;
-};
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
@@ -1508,16 +1495,7 @@ namespace BGSInventoryListEvent {
 struct Event;
 }
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 class ActorValueOwner {
@@ -2140,10 +2118,6 @@ class PlayerCharacter : public Actor {};
 extern PlayerCharacter *pPlayer_2;
 inline PlayerCharacter *GetPlayer() { return pPlayer_2; }
 
-template <class T> class BSTSingletonImplicit {
-public:
-  static T &QInstance() throw();
-};
 class ActorValue : public BSTSingletonImplicit<ActorValue> {
 public:
   char values[0x48];
@@ -2246,8 +2220,6 @@ float CombatFormulas::GetWeaponDisplayDamage(
 
 // @f4 0x140661dd0
 namespace ns_CombatFormulas_GetWeaponDisplayRange {
-class Actor;
-class TESForm;
 class TBO_InstanceData;
 
 class BGSObjectInstance {

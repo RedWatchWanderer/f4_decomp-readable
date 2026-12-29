@@ -9,6 +9,7 @@
 #include "hkPlanarPrelude.h"
 #include <cstdint>
 #include "BSTArray.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x140402d50
 namespace ns_TESObjectREFR_InitModHavok_bhkWorld {
@@ -53,13 +54,6 @@ private:
     const NiAVObjectVTable* methods;
 };
 
-struct hknpBodyId {
-    explicit hknpBodyId(unsigned int id) : value(id) {}
-    bool operator==(const hknpBodyId& other) const { return value == other.value; }
-    bool isValid() const { return value != 0x7fffffff; }
-
-    unsigned int value;
-};
 
 class bhkNPCollisionObject {
 public:

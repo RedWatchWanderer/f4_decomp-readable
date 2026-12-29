@@ -1,5 +1,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "TESForm.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
 namespace BSStringPool {
 class Entry;
 }
@@ -57,7 +59,6 @@ public:
   unsigned int iBits;
 };
 
-template <class T, class H> class BSPointerHandle : public H {};
 
 template <class H> class BSPointerHandleManager {
 public:
@@ -67,8 +68,6 @@ public:
   };
 };
 
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];

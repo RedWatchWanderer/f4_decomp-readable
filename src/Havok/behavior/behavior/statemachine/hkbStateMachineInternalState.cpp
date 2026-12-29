@@ -8,6 +8,8 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "shared/hkbEventBase.h"
+#include "shared/hkbEvent.h"
 
 // @f4 0x1419a34c0
 namespace ns_hkbStateMachine_createInternalState {
@@ -16,59 +18,10 @@ namespace ns_hkbStateMachine_createInternalState {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-};
 
-struct hkMemoryRouter
-{
-    unsigned char m_pad[0x58];
-    hkMemoryAllocator* m_heap;
 
-    static hkMemoryRouter& getInstance()
-    {
-        return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    }
 
-    hkMemoryAllocator& heap()
-    {
-        return *m_heap;
-    }
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject();
-};
-
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    unsigned int m_memSizeAndRefCount;
-
-    hkReferencedObject() : m_memSizeAndRefCount(0xffff0001u) {}
-    virtual ~hkReferencedObject();
-
-    static void* operator new(size_t nbytes)
-    {
-        return hkMemoryRouter::getInstance().heap().blockAlloc(static_cast<int>(nbytes));
-    }
-};
-
-template <typename T>
-class hkArray
-{
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(static_cast<int>(0x80000000u)) {}
-};
 
 class hkbStateMachineInternalState : public hkReferencedObject
 {
@@ -111,16 +64,7 @@ class hkbNodeInternalStateInfo;
 class hkbStateChooser;
 class hkbTransitionEffect;
 
-class hkbEventBase
-{
-    int m_id;
-    hkbEventPayload* m_payload;
-};
 
-class hkbEvent : public hkbEventBase
-{
-    const hkbNode* m_sender;
-};
 
 class hkbGenerator : public hkReferencedObject
 {
@@ -541,18 +485,6 @@ struct TraitBool
 };
 }
 
-struct hkResult
-{
-    enum hkResultEnum
-    {
-        HK_SUCCESS,
-        HK_FAILURE
-    };
-
-    hkResult(hkResultEnum e) : m_enum(e) {}
-
-    hkResultEnum m_enum;
-};
 
 struct hkArrayUtil
 {
@@ -653,10 +585,6 @@ __forceinline void hkArrayBase<T>::_setSize(hkMemoryAllocator& alloc, int n, con
 // The container heap allocator's shared instance.
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator
-{
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
 template <class T, class Allocator>
 class hkArray : public hkArrayBase<T>
@@ -714,32 +642,9 @@ hkArrayBase<unsigned char>& hkArrayBase<unsigned char>::copyFromArray(hkMemoryAl
 
 // @f4 0x1419a44b0
 namespace ns_hkArrayBase_hkbStateMachine_ActiveTransitionInfo_copyFromArray {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int32_t numBytes) = 0;
-    virtual void blockFree(void* p, int32_t numBytes) = 0;
-    virtual void* bufAlloc(int32_t& reqNumBytesInOut) = 0;
-    virtual void bufFree(void* p, int32_t numBytes) = 0;
-};
 
-struct hkResult {
-    int32_t m_enum;
-    hkResult() {}
-};
 
-struct hkArrayUtil {
-    static hkResult __cdecl _reserve(hkMemoryAllocator& a, void* array, int32_t reqElem, int32_t sizeElem);
-};
 
-class hkStringPtr {
-public:
-    const char* m_stringAndFlag;
-    hkStringPtr();
-    hkStringPtr(const hkStringPtr& other);
-    ~hkStringPtr();
-    hkStringPtr& operator=(const hkStringPtr& other);
-};
 
 namespace hkTrait {
 template <bool B>
@@ -820,32 +725,9 @@ hkArrayBase<hkbStateMachine::ActiveTransitionInfo>::copyFromArray(
 
 // @f4 0x1419a4610
 namespace ns_hkArrayBase_hkbStateMachine_DelayedTransitionInfo_copyFromArray {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int32_t numBytes) = 0;
-    virtual void blockFree(void* p, int32_t numBytes) = 0;
-    virtual void* bufAlloc(int32_t& reqNumBytesInOut) = 0;
-    virtual void bufFree(void* p, int32_t numBytes) = 0;
-};
 
-struct hkResult {
-    int32_t m_enum;
-    hkResult() {}
-};
 
-struct hkArrayUtil {
-    static hkResult __cdecl _reserve(hkMemoryAllocator& a, void* array, int32_t reqElem, int32_t sizeElem);
-};
 
-class hkStringPtr {
-public:
-    const char* m_stringAndFlag;
-    hkStringPtr();
-    hkStringPtr(const hkStringPtr& other);
-    ~hkStringPtr();
-    hkStringPtr& operator=(const hkStringPtr& other);
-};
 
 namespace hkTrait {
 template <bool B>

@@ -4,6 +4,8 @@
 #include <memory>
 #include <new>
 #include "BSSpinLock.h"
+#include "BSTEventSink.h"
+#include "shared/BSTValueRequestEvent.h"
 
 // @f4 0x140a07e50
 namespace ns_BSTGlobalEvent_EventSource_PlayerActiveEffectIconsEvent_ctor {
@@ -17,12 +19,6 @@ namespace BSTGlobalEvent {
 }
 struct PlayerActiveEffectIconsEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -92,14 +88,7 @@ namespace BSTGlobalEvent {
     template <class T> class EventSource;
 }
 struct PlayerActiveEffectIconsEvent;
-template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();

@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hkbnpRefCountedId.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x1418d73d0
 #pragma push_macro("g_vectorfConstants")
@@ -10,7 +12,6 @@ namespace ns_hkbnpPhysicsInterface_createConstraintImpl {
 
 typedef hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdDiscriminant> hknpBodyId;
 typedef hkHandle<unsigned, 0x7fffffff, struct hknpConstraintIdDiscriminant> hknpConstraintId;
-template<class Id> struct hkbnpRefCountedId : hkReferencedObject { Id m_id; };
 class hkLocalFrame {
 public:
     void getTransformToRoot(hkTransformf&) const;
@@ -32,11 +33,6 @@ struct hknpBody {
     char m_shapeProperties[40];
     unsigned m_addedToWorldFlags;
     char m_motionProperties[32];
-};
-class hknpThreadSafetyCheck {
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
 };
 struct ReadAccess {
     hknpThreadSafetyCheck& check;

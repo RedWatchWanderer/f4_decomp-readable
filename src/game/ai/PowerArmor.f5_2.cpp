@@ -8,6 +8,8 @@
 #include <new>
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "shared/HandleManager.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1409cbfb0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -80,7 +82,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -233,7 +234,6 @@ void HandleAddInventoryItem(Actor &arWearer, TESBoundObject *apObj,
 
 // @f4 0x1409d2c70
 namespace ns_PowerArmor_lambda_8b84efe2_operator_call {
-class HandleManager;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -251,23 +251,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: RTTI (TESBoundObject: TESForm at 0; the base object a reference is made from)
 // src: reasoned name (the members up to the flags at 130 that this callback tests)

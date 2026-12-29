@@ -49,13 +49,6 @@ namespace hkaAnimationBinding
     };
 }
 
-class hkQsTransformf
-{
-public:
-    long long m_translation;
-    long long m_rotation;
-    long long m_scale;
-};
 
 class hkaSkeletonMapper
 {
@@ -83,24 +76,9 @@ void hkaSkeletonMapper::mapPoseLocalSpace(const hkQsTransformf* poseALocalSpace,
 
 // @f4 0x141874270
 namespace ns_hkaSkeletonMapper_mapPoseLocalSpace_hkArray {
-class hkQsTransformf {
-public:
-    uint8_t pad[48];
-};
 
-struct hkContainerHeapAllocator {};
 
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
-template <typename T, typename Allocator = hkContainerHeapAllocator>
-class hkArray : public hkArrayBase<T> {
-};
 
 class hkaAnimationBinding {
 public:
@@ -111,10 +89,6 @@ public:
     };
 };
 
-class hkReferencedObject {
-public:
-    uint8_t pad[16];
-};
 
 class hkaSkeletonMapperData {
 public:
@@ -794,25 +768,6 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;  // hkMemoryRouter::s_memory
 
 void hkLifoAllocator_slowBlockFree(void* allocator, void* p, int numBytes);  // hkLifoAllocator::slowBlockFree
 
-struct hkLifoAllocator {
-    void* vtable;              // 00
-    void* m_impl;              // 08
-    int m_slabSize;            // 10
-    char unk14[4];
-    void* m_cur;               // 18
-    void* m_end;               // 20
-    void* m_firstNonLifoEnd;   // 28
-
-    void fastBlockFree(void* p, int numBytesIn)
-    {
-        int numBytes = (numBytesIn + 15) & ~15;
-        if (numBytesIn <= m_slabSize && (char*)p + numBytes == m_cur && m_firstNonLifoEnd != p) {
-            m_cur = p;
-        } else {
-            hkLifoAllocator_slowBlockFree(this, p, numBytes);
-        }
-    }
-};
 
 struct Element {
     char bytes[0x10];
@@ -891,11 +846,6 @@ hkLocalArray<hkaSkeleton::Partition>::hkLocalArray(int capacity)
 
 // @f4 0x141877290
 namespace ns_hkLocalArray_hkaSkeleton_Partition_dtor {
-struct hkStringPtr
-{
-    void* m_stringAndFlags;
-    ~hkStringPtr();
-};
 
 struct Partition
 {
@@ -1076,13 +1026,6 @@ hkArray<hkaSkeletonMapperData::ChainMapping, hkContainerHeapAllocator>& hkArray_
 
 // @f4 0x141877510
 namespace ns_hkArray_operator_assign_PartitionMappingRange {
-struct hkMemoryAllocator {
-    virtual void f00();
-    virtual void f08();
-    virtual void f10();
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 extern "C" {
     extern char hkContainerHeapAllocator_s_alloc[];
@@ -1120,31 +1063,9 @@ hkArray& hkArray::operator=(const hkArray& a) {
 
 // @f4 0x1418775c0
 namespace ns_hkArray_operator_assign_SimpleMapping {
-struct hkMemoryAllocator
-{
-    virtual ~hkMemoryAllocator() = 0;
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-    virtual void* bufAlloc(int& reqNumBytesInOut) = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern char hkContainerHeapAllocator_s_alloc[];
 
-struct hkQsTransformf
-{
-    __m128 m_translation;
-    __m128 m_rotation;
-    __m128 m_scale;
-
-    hkQsTransformf& operator=(const hkQsTransformf& other)
-    {
-        m_translation = other.m_translation;
-        m_rotation = other.m_rotation;
-        m_scale = other.m_scale;
-        return *this;
-    }
-};
 
 namespace hkaSkeletonMapperData
 {
@@ -1156,24 +1077,7 @@ struct __declspec(align(16)) SimpleMapping
 };
 }
 
-template <class T>
-class hkArrayBase
-{
-protected:
-    enum
-    {
-        CAPACITY_MASK = 0x3fffffff,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
 
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-struct hkContainerHeapAllocator
-{
-};
 
 template <class T, class Allocator>
 class hkArray : public hkArrayBase<T>
@@ -1469,18 +1373,6 @@ struct TraitBool
 };
 }
 
-struct hkResult
-{
-    enum hkResultEnum
-    {
-        HK_SUCCESS,
-        HK_FAILURE
-    };
-
-    hkResult(hkResultEnum e) : m_enum(e) {}
-
-    hkResultEnum m_enum;
-};
 
 struct hkArrayUtil
 {
@@ -1581,10 +1473,6 @@ __forceinline void hkArrayBase<T>::_setSize(hkMemoryAllocator& alloc, int n, con
 // The container heap allocator's shared instance.
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator
-{
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
 template <class T, class Allocator>
 class hkArray : public hkArrayBase<T>
@@ -1643,25 +1531,6 @@ void hkArrayBase<short>::_setSize(hkMemoryAllocator& alloc, int n, short const& 
 namespace ns_hkArrayBase_hkaSkeletonMapperData_ChainMapping_copyFromArray {
 typedef int16_t hkInt16;
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-
-    template<typename T>
-    T* _bufAlloc(int& reqNumInOut)
-    {
-        const int SIZE_ELEM = sizeof(T);
-        int n = reqNumInOut * SIZE_ELEM;
-        void* p = bufAlloc(n);
-        reqNumInOut = n / SIZE_ELEM;
-        return static_cast<T*>(p);
-    }
-};
 
 namespace hkTrait
 {
@@ -1671,29 +1540,8 @@ namespace hkTrait
     };
 }
 
-class hkVector4f
-{
-public:
-    void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
 
-    __m128 m_quad;
-};
 
-class hkQuaternionf
-{
-public:
-    void operator=(const hkQuaternionf& q) { m_vec = q.m_vec; }
-
-    hkVector4f m_vec;
-};
-
-class hkQsTransformf
-{
-public:
-    hkVector4f m_translation;
-    hkQuaternionf m_rotation;
-    hkVector4f m_scale;
-};
 
 class hkaSkeletonMapperData
 {
@@ -1764,15 +1612,6 @@ namespace ns_hkArrayBase_hkaSkeletonMapperData_PartitionMappingRange_copyFromArr
 // hkArrayBase<hkaSkeletonMapperData::PartitionMappingRange>::copyFromArray
 // src: PDB 1.10.155
 
-class hkMemoryAllocator
-{
-public:
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* memory, int numBytes) = 0;
-    virtual void* blockRealloc(void* memory, int numBytes) = 0;
-    virtual void* bufAlloc(int& numBytes) = 0;
-    virtual void bufFree(void* memory, int numBytes) = 0;
-};
 
 struct hkaSkeletonMapperData
 {
@@ -1838,32 +1677,8 @@ struct hkTrait {
     template <bool B> struct TraitBool {};
 };
 
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
-struct hkVector4f {
-    __m128 m_quad;
-    __forceinline hkVector4f& operator=(const hkVector4f& o) { m_quad = o.m_quad; return *this; }
-};
 
-class __declspec(align(16)) hkQsTransformf {
-public:
-    hkVector4f m_translation;
-    hkVector4f m_rotation;
-    hkVector4f m_scale;
-    __forceinline hkQsTransformf& operator=(const hkQsTransformf& o) {
-        m_translation = o.m_translation;
-        m_rotation = o.m_rotation;
-        m_scale = o.m_scale;
-        return *this;
-    }
-};
 
 struct hkaSkeletonMapperData {
     struct __declspec(align(16)) SimpleMapping {
@@ -1947,11 +1762,6 @@ void hkArray_hkaSkeleton_Partition_hkContainerHeapAllocator_pushBack(EntryArray*
 
 // @f4 0x1418783b0
 namespace ns_hkArray_short_hkContainerHeapAllocator_setSize_hkaSkeletonMapper {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
 struct hkResult
 {

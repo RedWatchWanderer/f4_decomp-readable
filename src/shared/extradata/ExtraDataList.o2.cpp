@@ -28,6 +28,15 @@
 #include "shared/RefBase.h"
 #include "shared/RefCountedBlock.h"
 #include "shared/ReferenceHandle.h"
+#include "AITimeStamp.h"
+#include "BSPointerHandle.h"
+#include "shared/TreeNode.h"
+#include "shared/PointerEntry.h"
+#include "Actor.h"
+#include "NiAVObject.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/HandleManager.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140099e90
 namespace ns_ExtraDataList_GetWater {
@@ -304,14 +313,6 @@ public:
     NiPoint3& operator=(const NiPoint3& a) { x = a.x; y = a.y; z = a.z; return *this; }
 };
 
-class BSExtraData
-{
-public:
-    void* vfptr;
-    BSExtraData* next;
-    uint32_t pad10;
-    uint32_t pad14;
-};
 
 class ExtraGroupConstraint : public BSExtraData
 {
@@ -650,10 +651,6 @@ public:
     void* Allocate(size_t size, uint32_t alignment, bool aligned) throw();
 };
 
-struct BSExtraData
-{
-    char pad00[0x18];
-};
 
 class ExtraDataList
 {
@@ -1041,14 +1038,6 @@ void ExtraDataList::ClearUnrecoverableSubgraphs() throw()
 namespace ns_ExtraDataList_QAttractionKeywordIgnored {
 class BGSKeyword;
 
-// One entry of an extra data list (only its size matters here).
-struct BSExtraData
-{
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;   // 0x08
-    char cData10[0x18 - 0x10];
-};
 
 // A heap array of keywords.
 template <class T>
@@ -1388,14 +1377,6 @@ void ExtraDataList::OverrideEssential(bool aEssential)
 
 // @f4 0x14009ba30
 namespace ns_ExtraDataList_OverrideProtected {
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* mem, uint32_t* state);
-public:
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-
-    static MemoryManager* GetSingleton();
-};
 
 extern "C" char MemoryManager_Instance_cbuffer[1];
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -1608,7 +1589,6 @@ void ExtraDataList_CreateFurnitureEntryData_IO_TASK_PRIORITY(void* aTarget, void
 
 // @f4 0x14009bce0
 namespace ns_ExtraDataList_SetOverrideVoiceType {
-struct MemoryManager;
 struct VoiceType;
 
 // Common header of every extra-data record.
@@ -1804,15 +1784,6 @@ namespace ns_ExtraDataList_InitLoadGame {
 // src: reasoned name (the invalid handle value a default handle copies)
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-// src: PC_PDB_2019
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;         // 08
-    uint8_t pad10[0x18 - 0x10];
-};
 
 // src: symbol map (BSHandleRefObject)
 class BSHandleRefObject
@@ -1875,7 +1846,6 @@ public:
     uint32_t m_handle;
 };
 
-class HandleManager;
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
@@ -2627,21 +2597,6 @@ bool ShouldCompareForUI(const BSExtraData* extra)
 
 // @f4 0x1400a2500
 namespace ns_CheckOKtoStoreHandle {
-// Handle-counted base embedded in references at +0x20; the low 10 bits of the count are the reference count.
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long refCount;
-};
 
 class TESObjectREFR
 {
@@ -3898,7 +3853,6 @@ bool BSTArray<BSFixedString, BSTArrayHeapAllocator>::AppendTo(
 
 // @f4 0x1400a4090
 namespace ns_BSTBTreePolicy_ClearEachImpl_BSPointerHandle {
-struct TreeNode;
 
 struct ListNode
 {
@@ -3991,10 +3945,6 @@ int BSTBTreePolicy_ClearNode_BSPointerHandle(Pool* pool, Node** slot, void* cont
 
 // @f4 0x1400a41d0
 namespace ns_BSTArray_ConditionalRemove_ExtraLinkedRefChildren {
-class BSTArrayBase {
-public:
-    uint32_t size;
-};
 
 extern "C" void BSTArrayBase_MoveItems(BSTArrayBase* arrayBase,
                               void* data,
@@ -4136,10 +4086,6 @@ void BSTSmallArray<HandleListEntry>::BSTArray_ConditionalRemove_ExtraLinkedRefCh
 
 // @f4 0x1400a48b0
 namespace ns_BSTArray_ConstructItems_BGSLocationRefType {
-struct PointerEntry {
-    PointerEntry(const PointerEntry& source) : value(source.value) {}
-    void* value;
-};
 
 void BSTArray_ConstructItems_BGSLocationRefType(BSTArrayHeapAllocator* allocator, uint32_t start, uint32_t count, const PointerEntry* value)
 {
@@ -4156,10 +4102,6 @@ void BSTArray_ConstructItems_BGSLocationRefType(BSTArrayHeapAllocator* allocator
 
 // @f4 0x1400a48e0
 namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ConstructItems_NiAVObject {
-struct PointerEntry {
-    PointerEntry(const PointerEntry& source) : value(source.value) {}
-    void* value;
-};
 
 void BSTArray_NiAVObject_BSTArrayHeapAllocator_ConstructItems_NiAVObject(BSTArrayHeapAllocator* allocator, uint32_t start, uint32_t count, const PointerEntry* value)
 {
@@ -4176,10 +4118,6 @@ void BSTArray_NiAVObject_BSTArrayHeapAllocator_ConstructItems_NiAVObject(BSTArra
 
 // @f4 0x1400a4910
 namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_ConstructItems_TESForm {
-struct PointerEntry {
-    PointerEntry(const PointerEntry& source) : value(source.value) {}
-    void* value;
-};
 
 void BSTArray_TESForm_BSTArrayHeapAllocator_ConstructItems_TESForm(BSTArrayHeapAllocator* allocator, uint32_t start, uint32_t count, const PointerEntry* value)
 {
@@ -4196,10 +4134,6 @@ void BSTArray_TESForm_BSTArrayHeapAllocator_ConstructItems_TESForm(BSTArrayHeapA
 
 // @f4 0x1400a4940
 namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_ConstructItems_BGSKeyword {
-struct PointerEntry {
-    PointerEntry(const PointerEntry& source) : value(source.value) {}
-    void* value;
-};
 
 void BSTArray_BGSKeyword_BSTArrayHeapAllocator_ConstructItems_BGSKeyword(BSTArrayHeapAllocator* allocator, uint32_t start, uint32_t count, const PointerEntry* value)
 {
@@ -4216,7 +4150,6 @@ void BSTArray_BGSKeyword_BSTArrayHeapAllocator_ConstructItems_BGSKeyword(BSTArra
 
 // @f4 0x1400a4970
 namespace ns_BSTArray_ConstructItems_ExtraFollower {
-class Actor;
 template<unsigned IndexBits, unsigned AgeBits>
 class BSUntypedPointerHandle {
 public:
@@ -4569,7 +4502,6 @@ template bool BSTArray<BSFixedString, BSTArrayHeapAllocator>::CopyTo<BSFixedStri
 
 // @f4 0x1400a4fd0
 namespace ns_BSTObjectArena_CopyTo_NiAVObject {
-class NiAVObject;
 class ScrapHeap;
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -4619,11 +4551,6 @@ public:
     NiAVObject*& operator[](uint32_t auiIndex) { return static_cast<NiAVObject**>(data)[auiIndex]; }
 };
 
-// The scrap-heap allocator of an object arena.  src: PC_PDB_2019 BSTObjectArenaScrapAllocBase
-class BSTObjectArenaScrapAllocBase {
-public:
-    ScrapHeap* pScrapHeap;
-};
 
 // src: PC_PDB_2019 BSTObjectArenaScrapAlloc
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
@@ -5175,7 +5102,6 @@ enum ForEachResult : int32_t {
 };
 }
 
-class TESObjectREFR;
 struct LinkedRefSearchFunctor;
 
 struct ExtraLinkedRef {
@@ -6242,14 +6168,12 @@ bool ScrapTree::BSTBTreePolicy_InsertEntry_ExtraDataList(TreeNode *node, unsigne
 
 // @f4 0x1400a6810
 namespace ns_BSTBTreePolicy_InsertEntry_ExtraDataList_2 {
-class TESObjectREFR;
 template<unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
     BSUntypedPointerHandle() : handle(0) {}
 private:
     unsigned handle;
 };
-template<class T, class Untyped> class BSPointerHandle : public Untyped {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
 struct BSTObjectArenaScrapAlloc {
@@ -6722,7 +6646,6 @@ struct HashTable
     HashSlot* slots;
 };
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -8863,7 +8786,6 @@ void BSSimpleList_ExtraFollowerSwimBreadcrumb_dtor(void* apArg1)
 
 // @f4 0x1400aa700
 namespace ns_BSSimpleList_REF_ACTIVATE_DATA_dtor {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -8927,7 +8849,6 @@ void BSSimpleList_RunOncePackage_dtor(ListNode* list)
 
 // @f4 0x1400aa840
 namespace ns_BSSimpleList_Crime_dtor {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -12117,10 +12038,6 @@ uint64_t* Object::BSTArray_operator_index_RefrInteraction(uint32_t a_index)
 
 // @f4 0x1400ad3c0
 namespace ns_BSTArray_AITimeStamp_BSTArrayHeapAllocator_operator_index {
-// src: PDB 1.10.155
-struct AITimeStamp {
-    uint32_t value;
-};
 
 // BSTArray<AITimeStamp, BSTArrayHeapAllocator>: the buffer pointer is the first member.  src: PDB 1.10.155
 struct AITimeStampArray {

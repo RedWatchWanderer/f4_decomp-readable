@@ -2,6 +2,7 @@
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclVolumeConstraint
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hclConstraintSet.h"
 extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hclVolumeConstraint[16 * 4];
 
 // @f4 0x142011070
@@ -18,12 +19,6 @@ namespace ns_hclVolumeConstraint_calculateFrameRotation {
 
 extern "C" const float real_34000000;
 
-// src: RTTI and reasoned constraint set layout
-class hclConstraintSet : public hkReferencedObject
-{
-    hkStringPtr m_name;
-    hkInt32 m_type;
-};
 
 // src: PC_PDB_2019 0x142011070
 class hclVolumeConstraint : public hclConstraintSet

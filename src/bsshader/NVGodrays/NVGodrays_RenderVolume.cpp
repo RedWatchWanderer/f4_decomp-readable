@@ -15,6 +15,8 @@
 #include <math.h>
 #include <DirectXMath.h>
 #include <d3d11.h>
+#include "shared/NiColor.h"
+#include "NiObjectNET.h"
 
 static const float NI_PI = 3.1415927f;
 
@@ -33,15 +35,6 @@ inline float NiACos(float fValue)
     }
 }
 
-struct NiColor
-{
-    NiColor() {}
-    NiColor(float ar, float ag, float ab) : r(ar), g(ag), b(ab) {}
-    NiColor operator*(float afScalar) const { return NiColor(r * afScalar, g * afScalar, b * afScalar); }
-    float r;
-    float g;
-    float b;
-};
 
 template <class T>
 class NiRect
@@ -86,11 +79,6 @@ public:
     unsigned int FadeNodeDepth;
 };
 
-class NiObjectNET : public NiObject
-{
-public:
-    unsigned char pad10[0x18];
-};
 
 class NiAVObject : public NiObjectNET
 {

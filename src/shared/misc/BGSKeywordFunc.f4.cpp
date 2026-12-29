@@ -7,6 +7,8 @@
 #include <new>
 #include "NiObject.h"
 #include <intrin.h>
+#include "MemoryManager.h"
+#include "NiAVObject.h"
 
 // @f4 0x1401b1290
 namespace ns_BGSKeywordFunc_InterpretKeyword {
@@ -35,18 +37,6 @@ struct Unknown_Functor {
 void BSTArrayBase_ctor(BSTArrayBase* base) throw();
 void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 
-// The engine heap.  src: f4decomp_symbols.json (MemoryManager::AutoScrapBuffer members)
-class MemoryManager {
-public:
-    // A block of scrap memory freed when it goes out of scope.
-    class AutoScrapBuffer {
-    public:
-        AutoScrapBuffer(size_t auiSize, size_t auiAlignment);
-        ~AutoScrapBuffer();
-
-        void* pPtr;
-    };
-};
 
 // The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString members)
 class BSFixedString {
@@ -66,7 +56,6 @@ void GenerateCRC(uint32_t& arCRC, uint64_t aValue, uint32_t aSeed);
 // The separators between the words of a keyword's editor ID.
 extern const char str_empty_15[];
 
-class NiAVObject;
 
 // src: f4decomp_symbols.json (BGSKeyword::IsType)
 class BGSKeyword {

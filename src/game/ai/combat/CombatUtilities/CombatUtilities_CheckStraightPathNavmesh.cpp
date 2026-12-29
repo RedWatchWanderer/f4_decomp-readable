@@ -8,6 +8,7 @@
 #include "BSPathingLocation.h"
 #include <math.h>
 #include <xmmintrin.h>
+#include "shared/FindMatchingEdgeFunctorUseHandles.h"
 
 extern const __m128 DirectX_g_XMInfinity;
 // Each blocked ray reloads the distance limit.
@@ -230,8 +231,6 @@ struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle {
     BSFastNavmeshEdgeLocation() {}
 };
 
-struct FindMatchingEdgeFunctorUseHandles {
-};
 
 class CombatPathingSearchPolicyStandard {
 public:

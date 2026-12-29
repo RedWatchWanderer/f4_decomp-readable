@@ -10,6 +10,12 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include "MemoryManager.h"
+#include "BSReadWriteLock.h"
+#include "NiAVObject.h"
+#include "BSTSingletonSDM.h"
+#include "shared/BSTValueRequestEvent.h"
+#include "BSTEventSink.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1409ddfa0
 namespace ns_ViewCasterBase_GetViewCasterData {
@@ -17,16 +23,6 @@ namespace ns_ViewCasterBase_GetViewCasterData {
 // ViewCasterData ViewCasterBase::GetViewCasterData() const: copies the view caster's current data under its
 // read lock.
 
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead() throw();
-    void UnlockRead() throw();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 // Read-lock scope guard.  Reasoned name.
 struct BSReadLockGuard
@@ -49,7 +45,6 @@ struct ObjectRefHandle
     uint32_t handle;
 };
 
-class NiAVObject;
 
 // src: PC_PDB_2019 (ViewCasterData)
 struct ViewCasterData
@@ -87,9 +82,6 @@ ViewCasterData ViewCasterBase::GetViewCasterData() const
 
 // @f4 0x1409de020
 namespace ns_ViewCasterBase_GetGrabObjectData {
-struct BSReadWriteLock {
-    uint32_t data[2];
-};
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
@@ -180,12 +172,6 @@ template<class Event> class BSTValueEventSource {
 public:
  bool SetValueIfDifferent(const ViewCasterUpdateData&);
 };
-class BSReadWriteLock {
- unsigned int uiWriterThread,uiLock;
-public:
- void LockForWrite();
- void UnlockWrite();
-};
 template<class T> struct WriteLockPolicy {
  static void Lock(T& lock) { lock.LockForWrite(); }
  static void Unlock(T& lock) { lock.UnlockWrite(); }
@@ -270,7 +256,6 @@ public:
     ViewCasterBase() {}
 };
 
-template<class T> struct BSTSingletonSDMOpStaticBuffer {};
 template<class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
 template<class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
 template<class T, template<class> class Policy>
@@ -331,14 +316,7 @@ namespace BSTGlobalEvent {
     template <class T> class EventSource;
 }
 class ViewCasterUpdateEvent;
-template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -409,12 +387,6 @@ namespace BSTGlobalEvent {
 }
 class ViewCasterUpdateEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -649,7 +621,6 @@ public:
     hkSimdFloat32 m_earlyOutThreshold;      // 10
 };
 
-class hknpTriangleShape;
 
 // src: Havok (hknpCollisionQueryContext)
 struct hknpCollisionQueryContext
@@ -680,7 +651,6 @@ struct hknpQueryFilterData
 };
 
 class hknpShape;
-class hknpBody;
 
 // src: Havok (hknpShapeKeyPath)
 struct hknpShapeKeyPath

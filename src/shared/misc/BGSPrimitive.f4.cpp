@@ -8,6 +8,9 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "shared/NiColorA.h"
+#include "NiPointer.h"
+#include "NiPoint4.h"
 
 // @f4 0x1401bbe40
 namespace ns_BGSPrimitive_CreateBox {
@@ -25,7 +28,6 @@ public:float x,y,z;
  NiPoint3(){}NiPoint3(float ax,float ay,float az):x(ax),y(ay),z(az){}
  NiPoint3 operator*(float value)const{return NiPoint3(x*value,y*value,z*value);}
 };
-class NiColorA {public:float r,g,b,a;};
 class BSFadeNode;
 template<class T>class NiPointer {public:T* m_pObject;NiPointer():m_pObject(0){}~NiPointer();};
 class BGSPrimitiveBox;
@@ -66,20 +68,8 @@ public:
     uint32_t uiPrevious;
 };
 
-template <class T> class NiPointer
-{
-public:
-    NiPointer(T* p = 0) : m_pObject(p) { if (m_pObject) m_pObject->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    T* m_pObject;
-};
 
 class BSFadeNode : public NiRefObject {};
-class NiColorA
-{
-public:
-    float r, g, b, a;
-};
 
 class BGSPrimitive
 {
@@ -144,12 +134,6 @@ struct ContextGuard {
     ~ContextGuard() { etMemContextS = saved; }
 };
 
-struct NiColorA {
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 struct BGSPrimitive {
     void** vtable;
@@ -236,11 +220,6 @@ public:
     float x, y;
 };
 
-class __declspec(align(16)) NiPoint4
-{
-public:
-    float x, y, z, w;
-};
 
 
 class NiPlane
@@ -263,27 +242,6 @@ extern const NiPoint3 NiPoint3_ZERO;  // all-zero point (zero-filled data)
 extern const NiMatrix3 NiMatrix3_IDENTITY; // identity rotation (data holds the identity rows)
 
 
-template<class T>
-class NiPointer
-{
-public:
-    NiPointer(T* p = 0) : m_pObject(p) {}
-    NiPointer& operator=(T* p)
-    {
-        if (m_pObject != p)
-        {
-            T* pOld = m_pObject;
-            if (p)
-                p->IncRefCount();
-            m_pObject = p;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 class BSOcclusionShape : public NiObject
 {

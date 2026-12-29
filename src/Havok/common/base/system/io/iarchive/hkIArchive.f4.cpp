@@ -34,59 +34,14 @@ hkIArchive::hkIArchive(const char* filename, hkBool bs) : m_byteSwap(bs)
 
 // @f4 0x1419412e0
 namespace ns_hkIArchive_dtor {
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-    virtual void reserved1() {}
-    virtual void reserved2() {}
-};
 
-class hkReferencedObject : public hkBaseObject {
-public:
-    virtual void deallocate() {}
-
-    void removeReference() {
-        if (m_memSizeAndFlags != 0) {
-            uint32_t oldValue;
-            uint32_t newValue;
-            do {
-                oldValue = *reinterpret_cast<uint32_t*>(&m_referenceCount);
-                newValue = (oldValue & 0xFFFF0000u) | ((oldValue - 1) & 0xFFFFu);
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_referenceCount),
-                                                 static_cast<long>(newValue),
-                                                 static_cast<long>(oldValue)) != static_cast<long>(oldValue));
-            if (static_cast<uint16_t>(newValue) == 0) {
-                deallocate();
-            }
-        }
-    }
-
-    uint16_t m_referenceCount;
-    uint16_t m_memSizeAndFlags;
-};
 
 class hkStreamReader : public hkReferencedObject {
 public:
     virtual ~hkStreamReader() {}
 };
 
-template <class T>
-class hkRefPtr {
-public:
-    ~hkRefPtr() {
-        if (m_pntr) {
-            m_pntr->removeReference();
-        }
-        m_pntr = nullptr;
-    }
 
-    T* m_pntr;
-};
-
-class hkBool {
-public:
-    bool m_value;
-};
 
 class hkIArchive : public hkReferencedObject {
 public:

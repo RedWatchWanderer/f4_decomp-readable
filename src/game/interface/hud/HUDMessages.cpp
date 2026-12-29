@@ -30,6 +30,9 @@
 #include "shared/RegisteredObject.h"
 #include "shared/SinkFlag.h"
 #include "shared/SinkLock.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
+#include "shared/BSGFxDisplayObject.h"
 
 // @f4 0x140a3dc10
 namespace ns_HUDMessages_dtor {
@@ -76,11 +79,6 @@ class BSGFxFunctionBase;
 class BSGFxObject : public Scaleform::GFx::Value {
 public:
   BSTArray<std::unique_ptr<BSGFxFunctionBase> > FunctionHandlers;
-};
-class BSGFxDisplayObject {
-public:
-  virtual ~BSGFxDisplayObject() throw();
-  char state[0x48];
 };
 
 template <class T> class BSTEventSink {
@@ -134,8 +132,6 @@ public:
 
 struct ApplyColorUpdateEvent;
 struct ClearHUDMessagesEvent;
-class HasHUDMessagesEvent;
-class CanDisplayNextHUDMessage;
 class HUDQuestVaultBoySwfName {
 public:
   typedef BSFixedString value_type;
@@ -247,8 +243,6 @@ struct BoolSink {
     return matches;
   }
 };
-class HasHUDMessagesEvent;
-class CanDisplayNextHUDMessage;
 template <class E> class BSTValueEventSource {
 public:
   void *vtable;
@@ -2824,12 +2818,6 @@ BSTValueEventSink<ShowingFeaturedItemVaultBoyEvent>::BSTValueEventSink()
 
 // @f4 0x140a40ea0
 namespace ns_BSTValueEventSource_CanDisplayNextHUDMessage_ctor {
-// Payload of the "can display next HUD message" event.  Empty value type; its
-// sole contribution to the source layout is a one-byte slot.
-// src: RTTI (?$BSTValueEventSource@VCanDisplayNextHUDMessage@@)
-class CanDisplayNextHUDMessage
-{
-};
 
 // The spin lock's inline construction clears both state words with two stores
 // and leaves the cleared value in the result register.  src: RTTI (vtable of
@@ -3809,7 +3797,6 @@ template class BSTValueEventSink<HUDMessageDisplayDataEvent>;
 
 // @f4 0x140a42690
 namespace ns_BSTValueEventSink_HUDQuestVaultBoySwfName_dtor {
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
@@ -3931,7 +3918,6 @@ public:
     BSSpinLock* lock;
 };
 
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
@@ -4006,7 +3992,6 @@ public:
     BSSpinLock* lock;
 };
 
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
@@ -4139,8 +4124,6 @@ void BSTGlobalEvent_EventSource_BSTValueRequestEvent_HasHUDMessagesEvent_dtor(Re
 
 // @f4 0x140a42950
 namespace ns_BSTGlobalEvent_EventSource_dtor_ShowingFeaturedItemVaultBoyEvent {
-template <class Event>
-class BSTEventSource;
 
 // Receiver of events of one type.  src: RTTI
 template <class Event>
@@ -4473,7 +4456,6 @@ TwoNamesThreeBytes* ShowHUDMessageEvent_operator_assign(TwoNamesThreeBytes* reco
 
 // @f4 0x140a42f20
 namespace ns_BSTEventSink_ClearHUDMessagesEvent_scalar_deleting_dtor {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -4577,7 +4559,6 @@ void* BSTEventSink_scalar_deleting_dtor_HasHUDMessagesEvent(void** self, uint32_
 // @f4 0x140a43010
 namespace ns_BSTEventSink_HUDMessageDisplayDataEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -4611,7 +4592,6 @@ void* BSTEventSink<HUDMessageDisplayDataEvent>::BSTEventSink_HUDMessageDisplayDa
 // @f4 0x140a43060
 namespace ns_BSTEventSink_HUDQuestVaultBoySwfName_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -4645,7 +4625,6 @@ void* BSTEventSink<HUDQuestVaultBoySwfName>::BSTEventSink_HUDQuestVaultBoySwfNam
 // @f4 0x140a430b0
 namespace ns_BSTEventSink_ShowingFeaturedItemVaultBoyEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -4683,7 +4662,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
@@ -7973,15 +7951,7 @@ public:
     BSSpinLock* lock;
 };
 
-template <class Event> class BSTEventSource;
 
-// src: RTTI (BSTEventSink<Event>): receives events of one type.
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 // src: RTTI (BSTValueEventSource<Event>, a BSTEventSink<BSTValueRequestEvent<Event>>): holds the current value of
 // an event under a lock and answers requests for it (the destructor is specialized per event below).
@@ -8053,15 +8023,7 @@ public:
     BSSpinLock* lock;
 };
 
-template <class Event> class BSTEventSource;
 
-// src: RTTI (BSTEventSink<Event>): receives events of one type.
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 // src: RTTI (BSTValueEventSource<Event>, a BSTEventSink<BSTValueRequestEvent<Event>>): holds the current value of
 // an event under a lock and answers requests for it (the destructor is specialized per event below).
@@ -8665,8 +8627,6 @@ enum BSEventNotifyControl {
     BSEventNotifyControl_Stop = 1
 };
 
-template <class Event>
-class BSTEventSource;
 
 // Receives events of one type.  src: RTTI
 template <class Event>
@@ -8676,7 +8636,6 @@ public:
     virtual BSEventNotifyControl ProcessEvent(Event& event, BSTEventSource<Event>* source) = 0;
 };
 
-class HasHUDMessagesEvent;
 
 namespace BSTGlobalEvent {
 // Sent when the singletons are torn down.  src: RTTI

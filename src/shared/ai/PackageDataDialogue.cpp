@@ -5,6 +5,8 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include <new>
+#include "TESForm.h"
+#include "shared/TESPackageData.h"
 
 // @f4 0x140722760
 namespace ns_TESDialoguePackageData_ctor_PackageDataDialogue {
@@ -239,13 +241,6 @@ uint64_t TESDialoguePackageData_InitItem(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x140722a70
 namespace ns_TESDialoguePackageData_SaveGame {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 class TESTopic : public TESForm
 {
@@ -310,16 +305,6 @@ public:
     void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
 };
 
-// src: PC_PDB_2019 (TESPackageData)
-class TESPackageData
-{
-public:
-    virtual ~TESPackageData();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);    // slot 4
-};
 
 // src: PC_PDB_2019 (PDIAL_TRIGGER_TYPE)
 enum PDIAL_TRIGGER_TYPE
@@ -363,7 +348,6 @@ void TESDialoguePackageData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 
 // @f4 0x140722d70
 namespace ns_TESDialoguePackageData_scalar_deleting_dtor {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);

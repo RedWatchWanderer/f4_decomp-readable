@@ -5,6 +5,8 @@
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include "BSTArray.h"
+#include "BSTSingletonImplicit.h"
+#include "NiPointer.h"
 
 // @f4 0x140ff9600
 namespace ns_CombatAnimation_ctor_ANIM {
@@ -42,7 +44,6 @@ public:BSScrapArray(){BSTArrayBase_ctor(this);}
 };
 namespace AnimationSystemUtils {class UtilsClipData;}
 class BGSDefaultObjectManager {public:unsigned char formState[32];TESForm* pObjectArray[394];};
-template<class T>class BSTSingletonImplicit {public:static T& QInstance();};
 extern int pCombatAnimationActionArray[];
 class CombatAnimation {
 public:
@@ -61,7 +62,6 @@ CombatAnimation::CombatAnimation(Actor* apActor,ANIM aeAnim,ActionInput::Data aA
 namespace ns_CombatAnimation_ctor_BGSAction {
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
-class TESObjectREFR;
 class BGSAction;
 class TESIdleForm;
 
@@ -156,7 +156,6 @@ namespace AnimationSystemUtils {
 struct UtilsClipData;
 }
 
-class Actor;
 
 class CombatAnimation
 {
@@ -183,11 +182,7 @@ CombatAnimation::CombatAnimation(Actor* apActor, BGSAction* apAction, ActionInpu
 
 // @f4 0x140ff9750
 namespace ns_CombatAnimation_ctor_TESObjectREFR_ANIM {
-class TESForm:public BaseFormComponent {public:void* SourceFiles;unsigned int iFormFlags,iFormID;unsigned short sInGameFormFlags;unsigned char cFormType;};
 class BGSAction:public TESForm {};
-class TESObjectREFR {public:virtual ~TESObjectREFR();};
-class Actor:public TESObjectREFR {};
-template<class T> class NiPointer {T* ptr;};
 class ActionInput {
 public:
     struct Data {union {float fData;int iData;unsigned int uiData;};Data():fData(0) {}};
@@ -234,7 +229,6 @@ extern "C" void BSTArrayBase_ctor(BSTArrayBase*);
 class ArrayBaseConstructor:public BSTArrayBase {public:ArrayBaseConstructor(){BSTArrayBase_ctor(this);}};
 template<class T> class BSScrapArray:public BSScrapArrayAllocator,public ArrayBaseConstructor {};
 namespace AnimationSystemUtils {class UtilsClipData;}
-template<class T> class BSTSingletonImplicit {public:static T& QInstance();};
 class BGSDefaultObjectManager:public TESForm {public:TESForm* pObjectArray[394];bool pObjectInitArray[394];};
 extern int pCombatAnimationActionArray[];
 class CombatAnimation {
@@ -261,8 +255,6 @@ namespace ns_CombatAnimation_ctor_TESObjectREFR_BGSAction {
 // CombatAnimation::CombatAnimation: the combat AI's animation request, an action (priority 2) by the actor on the
 // target, plus an empty scrap array for the clips it selects.
 
-class TESObjectREFR;
-class Actor;
 class BGSAction;
 class ScrapHeap;
 

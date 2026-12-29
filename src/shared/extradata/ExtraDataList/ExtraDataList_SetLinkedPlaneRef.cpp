@@ -2,6 +2,7 @@
 // src: PDB 1.10.155 (class, member, method, parameter and enumerator names, layouts, virtual slots)
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "TESObjectREFR.h"
 
 
 // Private stand-ins until include/ has the types.
@@ -50,7 +51,6 @@ enum EXTRA_DATA_TYPE
     EXTRA_OCCLUSION_PLANE_REF_DATA = 0x72
 };
 
-class TESObjectREFR;
 
 // src: PDB 1.10.155 (member, the default constructor, IsBitwiseNull; the template's two arguments as the decorated name
 // needs them)

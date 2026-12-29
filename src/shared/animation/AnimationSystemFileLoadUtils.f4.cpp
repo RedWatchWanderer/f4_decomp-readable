@@ -4,6 +4,9 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "shared/FixedLengthMemoryManagementPol.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
 
 // @f4 0x1407fecd0
 namespace ns_AnimationSystemUtils_QueueAnimationsForProject_AnimationSystemFileLoadUtils {
@@ -20,7 +23,6 @@ private:
     BSStringPool::Entry* pData;
 };
 
-class FixedLengthMemoryManagementPol;
 
 template <class T, int N, class Policy>
 class BSStringT {
@@ -103,7 +105,6 @@ bool QueueAnimationsForProject(const char* pBehaviorProjectPath,
 
 // @f4 0x1407feeb0
 namespace ns_AnimationSystemUtils_TESModelAndAnimationHandles_DoOnCollectionFinished {
-class NiAVObject;
 extern void BSFixedString_ctor(BSFixedString*);
 extern void BSFixedString_dtor(BSFixedString*);
 extern const char* BSFixedString_QString(const BSFixedString*);
@@ -164,14 +165,7 @@ public:
         return handles;
     }
 };
-class NiAVObject {};
 class NiNode : public NiAVObject {};
-template<class T> class NiPointer {
-public:
-    T* m_pObject;
-    operator T*() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-};
 namespace TESModelDB {
 struct Resource {
     char NameID[12];

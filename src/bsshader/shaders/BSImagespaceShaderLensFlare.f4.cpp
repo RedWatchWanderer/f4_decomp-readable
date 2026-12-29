@@ -11,6 +11,9 @@
 #include "shared/BSShader.h"
 #include "shared/BSTArrayIteratorBase.h"
 #include "shared/NiColorA.h"
+#include "shared/ImageSpaceEffectParam.h"
+#include "shared/BSTArrayIterator.h"
+#include "NiPointer.h"
 
 // @f4 0x1428185f0
 namespace ns_BSImagespaceShaderLensFlare_ctor {
@@ -123,7 +126,6 @@ namespace BSGraphics {
 enum TextureFilterMode { TEXTURE_FILTER_MODE_NEAREST };
 }
 class ImageSpaceManager;
-class ImageSpaceEffectParam;
 class ImageSpaceTexture {
     char textureState[0x28];
 };
@@ -171,14 +173,6 @@ public:
     operator T*() const { return pObject; }
 };
 
-template <class T>
-struct BSTArrayIterator : BSTArrayIteratorBase {
-    T* current;
-    explicit BSTArrayIterator(T* p) : current(p) {}
-    T& operator*() const { return *current; }
-    BSTArrayIterator& operator++() { ++current; return *this; }
-    bool operator!=(const BSTArrayIterator& other) const { return current != other.current; }
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -288,27 +282,6 @@ namespace ns_BSImagespaceShaderLensFlare_InitLensFlare {
 class BSTriShape : public NiRefObject {
 };
 
-// A smart pointer that holds a reference.
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
-                apObject->IncRefCount();
-            }
-            m_pObject = apObject;
-            if (pOld) {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 namespace BSGraphics {
     namespace Utility {

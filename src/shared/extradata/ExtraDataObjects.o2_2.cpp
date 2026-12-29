@@ -50,6 +50,14 @@
 #include "shared/SortedRange.h"
 #include "shared/SubgraphIdentifier.h"
 #include "shared/ValueBuffer.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "shared/SubgraphHandle.h"
+#include "shared/BGSChangeFlags.h"
+#include "shared/HashEntry.h"
+#include "NiAVObject.h"
+#include "shared/Form.h"
+#include "shared/ArrayQuickSortFunctor.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1400b9d40
 namespace ns_ExtraLocationRefType_ctor {
@@ -171,13 +179,6 @@ public:
     uint32_t m_actualChunkSize;
 };
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    uint16_t uiUnknown10; // meaning unknown
-    uint8_t cType;
-};
 
 class ExtraPowerLinks : public BSExtraData {
 public:
@@ -506,10 +507,6 @@ struct BSExtraData
 // Interface subobject of the animation graph holder.  src: PDB 1.10.155
 struct IAnimationGraphManagerHolderVtbl;
 
-struct IAnimationGraphManagerHolder
-{
-    IAnimationGraphManagerHolderVtbl* __vftable;  // 00
-};
 
 // Holds the animation graph manager of an object.  src: PDB 1.10.155
 struct SimpleAnimationGraphManagerHolder
@@ -643,13 +640,6 @@ enum IO_TASK_PRIORITY
     IO_TASK_PRIORITY_7 = 7
 };
 
-struct BSExtraData
-{
-    virtual ~BSExtraData();
-    void* next;
-    uint16_t type;
-    char pad[6];
-};
 
 struct BSTSmartPointerIntrusiveRefCount
 {
@@ -701,10 +691,6 @@ public:
     void* m_pad10;
 };
 
-struct SubgraphHandle
-{
-    uint64_t handle;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -1407,15 +1393,7 @@ namespace BSContainer
     };
 }
 
-// src: PDB 1.10.155 (class and its virtual destructor)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-};
 
-class TESObjectREFR;
-class Actor;
 
 namespace BSStringPool
 {
@@ -1461,15 +1439,6 @@ struct BGSNumericIDIndex
     uint8_t cData3;
 };
 
-// src: PDB 1.10.155 (member, the constructors, member at its offset, the size, 0x4)
-class BGSChangeFlags
-{
-public:
-    BGSChangeFlags(int aiFlags);
-    BGSChangeFlags();
-
-    int iFlags;
-};
 
 // src: PDB 1.10.155 (member, the constructor, member at its offset, the size, 0x1)
 struct BGSSaveLoadFormInfo
@@ -1964,13 +1933,6 @@ uint32_t ExtraDataObjects_lambda_8c4f383c_helper_func_cdecl(ListedItem* item)
 
 // @f4 0x1400ca740
 namespace ns_ExtraDataObjects_lambda_c0e18d65_operator_call {
-// One 0x18-byte entry of the table's bucket chains.  src: reasoned name
-struct HashEntry
-{
-    unsigned long long key;    // 0x00
-    unsigned long long value;  // 0x08
-    HashEntry* next;           // 0x10
-};
 
 // The object this timer ticks.  src: reasoned name
 struct TickedObject
@@ -2573,14 +2535,6 @@ uint32_t CallbackContext::ExtraDataObjects_lambda_f4677c04_operator_call()
 
 // @f4 0x1400cb1b0
 namespace ns_ExtraDataObjects_lambda_d00f2751_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -2653,7 +2607,6 @@ private:
     void ConstructItems(uint32_t index, uint32_t count, A1 first, A2 second, A3 third);
 };
 
-class Actor;
 
 // src: PC_PDB_2019
 struct MarkerUsedData {
@@ -2899,24 +2852,6 @@ struct AllocatorFunctorStorage
     KeywordFormArray* allocator;
 };
 
-// BSHandleRefObject  // src: CommonLibF4
-struct BSHandleRefObject
-{
-    virtual ~BSHandleRefObject() {}
-    virtual void DeleteThis() {}
-    uint32_t m_uiRefCount;  // +8
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 
 // TESObjectREFR  // src: PDB 1.10.155
@@ -3009,7 +2944,6 @@ unsigned ArrayPartitionRecursive(BSTArray<KeywordEntry, BSTArrayHeapAllocator>& 
 // @f4 0x1400cb950
 namespace ns_ArrayPartitionRecursive_ExtraLinkedRef {
 class BGSKeyword;
-class TESObjectREFR;
 class ExtraLinkedRef {
 public:
     struct LinkedRef {
@@ -3156,10 +3090,6 @@ public:
     }
 };
 
-template<class T, class U>
-struct ArrayEqualFunctor {
-    bool operator()(const T& left, const U& right) const { return left == right; }
-};
 
 template<class T, class F, class A, class B>
 // src: PC_PDB_2019 0x1400cbd00
@@ -3278,7 +3208,6 @@ template bool CompareArrays<KeywordItem, BSTArrayHeapAllocator, BSTArrayHeapAllo
 // @f4 0x1400cbea0
 namespace ns_CompareArrays_ExtraLinkedRef_LinkedRef_ArrayEqualFunctor {
 class BGSKeyword;
-class TESObjectREFR;
 
 class ExtraLinkedRef {
 public:
@@ -3312,12 +3241,6 @@ public:
     }
 };
 
-template<class Left, class Right>
-struct ArrayEqualFunctor {
-    bool operator()(const Left& left, const Right& right) const {
-        return left == right;
-    }
-};
 
 template<class T, class Compare, class LeftAllocator, class RightAllocator>
 // src: PC_PDB_2019 0x1400cbea0
@@ -3341,7 +3264,6 @@ template bool CompareArrays(const Links&, const Links&, const ArrayEqualFunctor<
 // @f4 0x1400cbf20
 namespace ns_CompareArrays_ExtraLinkedRef_LinkedRef_BSTSmallArrayHeapAllocator {
 class BGSKeyword;
-class TESObjectREFR;
 
 class ExtraLinkedRef {
 public:
@@ -4602,7 +4524,6 @@ int BSTArray_ForEach_BreakableFXManager(ElementArray* self)
 
 // @f4 0x1400ce230
 namespace ns_BSTArray_ForEach_lambda_4842ca24 {
-class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefrHandle;
 
 // src: PC_PDB_2019 0x140411410 (TESObjectREFR::GetHandle)
@@ -4982,7 +4903,6 @@ public:
 };
 
 // A scene graph object.  src: RTTI
-class NiAVObject;
 
 // The arrows stuck in a reference.  src: RTTI
 class ExtraAttachedArrows3D {
@@ -5083,7 +5003,6 @@ public:
 
 class TESRace;
 class IKeywordFormBase;
-struct SubgraphIdentifier;
 
 template <class T>
 class BSScrapArray
@@ -5517,12 +5436,6 @@ bool BSTScatterTableKernel_GetAt_ExtraDataObjects_2(HashMapCtl* map, BucketNode*
 
 // @f4 0x1400ceae0
 namespace ns_BSTScatterTableKernel_GetAt_ExtraDataObjects_3 {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
 
 struct HashTableHeader
 {
@@ -5829,13 +5742,6 @@ namespace ns_BGSLoadGameBuffer_LoadFormID_BGSProjectile {
 // Reads a form ID from the function's variable (a_form receives the BGSProjectile it resolves to, null when it is not
 // a projectile) and returns whether the read succeeded.
 
-class TESForm  // src: RTTI
-{
-public:
-	virtual void Unk00();
-
-	uint64_t unk08;  // 08
-};
 
 class BGSProjectile : public TESForm  // src: RTTI
 {
@@ -5959,7 +5865,6 @@ public:
 	uint32_t uiSize;  // 18
 };
 
-template <class T> struct ArrayQuickSortFunctor { uint8_t unused; };
 
 class ExtraLinkedRef
 {
@@ -7393,10 +7298,6 @@ public:
 // The thread-local slot of the thread's memory router (its stack allocator comes first).  src: reasoned
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-// class key unknown (no RTTI)
-class hknpBodyId {
-    uint8_t data[4];  // src: reasoned (the size the code uses)
-};
 
 // Frees numElements Ts taken from the thread's Havok stack allocator (blocks are 128-byte multiples).
 // src: modding community (Buffout 4 PDB)
@@ -7569,7 +7470,6 @@ ScrapArray* BSScrapArray_BSStaticStringT_260_ctor_uint(ScrapArray* array, uint32
 
 // @f4 0x1400d10c0
 namespace ns_BSScrapArray_bool_ctor_ExtraDataObjects {
-class BSScrapArrayAllocator {};
 void BSTArrayBase_ctor(void*);
 void BSTArrayBase_InitialReserve(void*, void*, uint32_t, uint32_t);
 struct Obj {
@@ -9335,11 +9235,6 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * 
 {
 };
 
-// src: PC_PDB_2019 (SubgraphHandle)
-struct SubgraphHandle
-{
-    uint64_t uiHandle;
-};
 
 template class BSTArray<BSTSmallArray<SubgraphHandle, 2>, BSTArrayHeapAllocator>;
 }   // namespace ns_BSTArray_BSTSmallArray_SubgraphHandle_2_BSTArrayHeapAllocator_dtor
@@ -10106,7 +10001,6 @@ void ExtraFriendHits_dtor(ExtraFriendHits_dtor_ExtraData* data)
 
 // @f4 0x1400d3c00
 namespace ns_ExtraFurnitureEntryData_dtor {
-class BSExtraData { public: virtual void f() {} char pad[8]; };
 struct R { char pad[0x30]; long refs; };
 void ExtraFurnitureEntryData_dtor(char* self)
 {
@@ -10124,7 +10018,6 @@ void ExtraFurnitureEntryData_dtor(char* self)
 // @f4 0x1400d3c50
 namespace ns_ExtraGroupConstraint_dtor {
 extern "C" void BSFixedString_dtor(void* a);
-class BSExtraData { public: virtual void f() {} char pad[8]; };
 void ExtraGroupConstraint_dtor(char* self)
 {
     BSFixedString_dtor(self + 0x28);
@@ -10173,7 +10066,6 @@ void ExtraInputEnableLayer_dtor(Object* apThis)
 
 // @f4 0x1400d3d10
 namespace ns_ExtraInstanceData_dtor {
-class BSExtraData { public: virtual void f() {} char pad[8]; };
 struct R { void* vt; long refs; };
 void ExtraInstanceData_dtor(char* self)
 {
@@ -10191,7 +10083,6 @@ void ExtraInstanceData_dtor(char* self)
 // @f4 0x1400d3d50
 namespace ns_ExtraInteraction_dtor {
 extern "C" void BSTArray_dtor_RefrInteraction(void* a);
-class BSExtraData { public: virtual void f() {} char pad[8]; };
 void ExtraInteraction_dtor(char* self)
 {
     BSTArray_dtor_RefrInteraction(self + 0x18);
@@ -10244,7 +10135,6 @@ void ExtraLocationRefType_dtor(ExtraLocationRefType_dtor_ExtraData* data)
 
 // @f4 0x1400d3eb0
 namespace ns_ExtraOcclusionShape_dtor {
-class BSExtraData { public: virtual void f() {} char pad[8]; };
 struct R { void* vt; long refs; };
 void ExtraOcclusionShape_dtor(char* self)
 {
@@ -10261,7 +10151,6 @@ void ExtraOcclusionShape_dtor(char* self)
 
 // @f4 0x1400d3f10
 namespace ns_ExtraPortal_dtor {
-class BSExtraData { public: virtual void f() {} char pad[8]; };
 struct R { void* vt; long refs; };
 void ExtraPortal_dtor(char* self)
 {
@@ -10373,7 +10262,6 @@ void ExtraWithArray::ExtraReservedMarkers_dtor()
 namespace ns_ExtraRoomRefData_dtor {
 extern "C" void ExtraRoomRefData_Clear(void* a);
 class ExtraRoomRefData { public: virtual void f() {} char pad[8]; };
-class BSExtraData { public: virtual void g() {} char pad[8]; };
 void ExtraRoomRefData_dtor(char* self)
 {
     ((ExtraRoomRefData*)self)->ExtraRoomRefData::ExtraRoomRefData();
@@ -12599,7 +12487,6 @@ class ExtraLevCreaModifier : public BSExtraData
 {
 };
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -13924,7 +13811,6 @@ ExtraScriptedAnimDependence* ExtraScriptedAnimDependence::ExtraScriptedAnimDepen
 
 // @f4 0x1400d78e0
 namespace ns_ExtraSeed_scalar_deleting_dtor {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 

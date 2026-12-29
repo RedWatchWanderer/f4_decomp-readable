@@ -14,6 +14,7 @@
 #include "shared/DatabaseHandles.h"
 #include "shared/InitObject.h"
 #include "shared/InitializedOwner.h"
+#include "NiPointer.h"
 
 // @f4 0x1424e21b0
 namespace ns_BSTArray_ConstructItems_ConnectExternalPortals {
@@ -1307,7 +1308,6 @@ private:
     T* pointer;
 };
 
-template <class T> class NiPointer;
 
 // The shared array declarations do not yet expose these constructors.
 extern "C" void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);

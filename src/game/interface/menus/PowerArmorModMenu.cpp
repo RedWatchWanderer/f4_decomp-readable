@@ -29,6 +29,17 @@
 #include "shared/ScatterEntry.h"
 #include "shared/ScatterTable.h"
 #include "shared/TableEntry.h"
+#include "shared/Form.h"
+#include "shared/Handler.h"
+#include "shared/HashEntry.h"
+#include "shared/SWFToCodeFunctionHandler.h"
+#include "shared/BSInputEventUser.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "BSTArray_inst.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableScrapAllocator.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
 
 // @f4 0x140ba2d70
 namespace ns_PowerArmorModMenu_lambda_3917b636_operator_call {
@@ -1076,21 +1087,6 @@ void PowerArmorModMenu_ResetHighlight(Object* apArg1)
 
 // @f4 0x140ba36d0
 namespace ns_PowerArmorModMenu_OnSwitchBaseItem {
-class TESForm;
-// The engine's dynamic array.  src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArrayIterator {
-public:
-    BSTArrayIterator(T* item) : current(item) {}
-    T& operator*() const { return *current; }
-    BSTArrayIterator& operator++()
-    {
-        ++current;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return current != other.current; }
-    T* current;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -1569,7 +1565,6 @@ void PowerArmorModMenu::onModSelected()
 
 // @f4 0x140ba3c30
 namespace ns_PowerArmorModMenu_ShowBuildFailureMessage {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* apInstanceBuffer, unsigned* apuiInitFence) throw();
@@ -1582,7 +1577,6 @@ __forceinline void* HeapAllocate(unsigned __int64 aSize) throw()
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, aSize, 0, false);
 }
 
-class TESForm;
 class ExamineMenu;
 class BGSInventoryItem;
 class BGSInventoryInterface;
@@ -1748,7 +1742,6 @@ public:
     }
 };
 
-class DynamicMemoryManagementPol {};
 
 template <class CharT, int Size, class AllocPolicy>
 class BSStringT {
@@ -1765,7 +1758,6 @@ public:
     uint16_t usMaxSize;
 };
 
-class TESForm;
 
 class TESDescription {
 public:
@@ -2158,11 +2150,6 @@ int Owner::PowerArmorModMenu_lambda_e5813745_operator_call(Args* args)
 
 // @f4 0x140ba50d0
 namespace ns_PowerArmorModMenu_lambda_765d97b0_operator_call {
-struct Form
-{
-    uint8_t unk00[0x1a];
-    uint8_t formType; // 0x1a
-};
 
 // A temporary built and destroyed around the call.
 struct Temp
@@ -2660,10 +2647,8 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& crc, uint64_t data, uint32_t seed);
 }
 
-template <class T, class Allocator> class BSTArray;
 template <class T, class Allocator> uint32_t AddUnique(BSTArray<T, Allocator>& array, T const& item);
 
-struct BSTScatterTableDefaultKVStorage {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {
     static uint32_t ComputeHash(Key const& key) {
         uint32_t crc;
@@ -2676,7 +2661,6 @@ template <class Key, class Value, class Storage> struct BSTScatterTableEntry {
     Value value;
     BSTScatterTableEntry* next;
 };
-template <class Entry> class BSTScatterTableScrapAllocator {};
 template <class Key, class Value, class Storage, class Hash, class Alloc, int N> struct BSTScatterTableTraits {};
 
 template <class Traits> struct BSTScatterTableKernel {
@@ -3097,11 +3081,6 @@ int Find_BGSMod_Attachment_Mod_BSScrapArrayAllocator_BGSMod_Attachment_Mod_Power
 // @f4 0x140ba6100
 namespace ns_BGSInventoryList_ForEach_lambda_6fac978e {
 
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
 struct TESBoundObject {};
 struct BGSInventoryItem {
@@ -3819,15 +3798,7 @@ void InventoryUserUIInterface_ForEachEntry_lambda_018e1382(Container* container,
 
 // @f4 0x140ba69a0
 namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_4bb371bd {
-// src: reasoned name
-struct Form {
-    char unknown000[1];
-};
 
-// src: reasoned name
-struct Handler {
-    char unknown000[1];
-};
 
 // Captures handed to the visitor by reference.  src: reasoned name
 struct VisitPack {
@@ -3857,15 +3828,7 @@ void InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_4bb371bd(Form* form_
 
 // @f4 0x140ba6a10
 namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_636a6957 {
-// src: reasoned name
-struct Form {
-    char unknown000[1];
-};
 
-// src: reasoned name
-struct Handler {
-    char unknown000[1];
-};
 
 // Captures handed to the visitor by reference.  src: reasoned name
 struct VisitPack {
@@ -4469,12 +4432,6 @@ bool BSTScatterTableKernel_GetAt_PowerArmorModMenu(Table* t, Entry* entries, uin
 
 // @f4 0x140ba72d0
 namespace ns_BSTScatterTableKernel_GetAt_TESBoundObject_NoOpPreviousValueFunctor {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
 
 struct HashTableHeader
 {
@@ -5105,22 +5062,7 @@ void** BSTSmartPointer_operator_assign_PowerArmorModMenu(void** self, long* rhs)
 
 // @f4 0x140ba7d3c
 namespace ns_PowerArmorModMenu_vector_deleting_dtor {
-// src: RTTI PowerArmorModMenu base interfaces
-class SWFToCodeFunctionHandler
-{
-public:
-    virtual ~SWFToCodeFunctionHandler();
 
-private:
-    // src: reasoned from the reference-counted function handler layout
-    int refCount;
-};
-
-class BSInputEventUser
-{
-public:
-    virtual ~BSInputEventUser();
-};
 
 // src: PC_PDB_2019 0x140ba7d3c
 // src: RTTI PowerArmorModMenu
@@ -5469,12 +5411,6 @@ void BSTHashMapBase_QContainsKey_TESBoundObject(Object* apArg1)
 
 // @f4 0x140ba82d0
 namespace ns_BSTScatterTableKernel_QContainsKey_TESBoundObject {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
 
 struct HashTableHeader
 {

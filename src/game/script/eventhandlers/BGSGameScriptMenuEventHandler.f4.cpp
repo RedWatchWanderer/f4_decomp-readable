@@ -13,6 +13,14 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/BSTSetKeyValuePolicy.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
+#include "BSTSingletonSDM.h"
+#include "shared/FixedLengthMemoryManagementPol.h"
+#include "shared/BSStringT.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "BSIntrusiveRefCounted.h"
+#include "shared/AlwaysMatchFunctor.h"
 
 // @f4 0x141336910
 namespace ns_GameScript_MenuEventHandler_DropAllRunningData {
@@ -212,7 +220,6 @@ public:
     Entry* pEntries;
 };
 
-class BSFixedString { public: void* pData; };
 
 namespace BSScript {
 class IVMSaveLoadInterface;
@@ -668,16 +675,7 @@ enum BSEventNotifyControl {
     BSEventNotify_Stop = 1
 };
 
-template <class T>
-class BSTEventSource;
 
-// Event sink interface.  src: RTTI
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const T& arEvent, BSTEventSource<T>* source) = 0;
-};
 
 // Sent when a menu opens or closes.  src: PC_PDB_2019 (MenuOpenCloseEvent)
 class MenuOpenCloseEvent {
@@ -689,22 +687,12 @@ public:
 class LooksMenuEvent;
 class TutorialEvent;
 
-// The singleton bases.  src: RTTI (BSTSingletonSDM, BSTSingletonSDMBase, BSTSDMTraits, BSTSingletonSDMOpStaticBuffer)
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer {
-};
 
-template <class T, class Op>
-struct BSTSDMTraits {
-};
 
 template <class Traits, class Op>
 struct BSTSingletonSDMBase : Traits, Op {
 };
 
-template <class T, template <class> class Op>
-struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Op<T> >, Op<T> > {
-};
 
 namespace BSScript {
 class IVirtualMachine;
@@ -949,21 +937,7 @@ public:
     BSStringPool::Entry* pData;
 };
 
-class FixedLengthMemoryManagementPol;
 
-// src: PC_PDB_2019 (BSStringT<char,64,FixedLengthMemoryManagementPol>: 64-byte buffer, pString +0x40, length/max +0x48)
-template <class T, int SIZE, class Pol>
-class BSStringT {
-public:
-    BSStringT() : pString(0), uiLength(0), uiMaxLength(0) {}
-    int SPrintF(const char* apFormat, ...);
-    const T* c_str() const { return pString ? pString : ""; }
-
-    T Buffer[SIZE];
-    T* pString;
-    unsigned short uiLength;
-    unsigned short uiMaxLength;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
@@ -975,15 +949,6 @@ public:
     operator bool() const { return ptr != 0; }
 };
 
-template <class T>
-class BSTArrayConstIterator {
-    const T* current;
-public:
-    explicit BSTArrayConstIterator(const T* p) : current(p) {}
-    bool operator!=(const BSTArrayConstIterator& rhs) const { return current != rhs.current; }
-    const T& operator*() const { return *current; }
-    BSTArrayConstIterator& operator++() { ++current; return *this; }
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -1054,18 +1019,8 @@ extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_911f8ec
 class MenuOpenCloseEvent;
 class LooksMenuEvent;
 class TutorialEvent;
-class BSTSingletonSDMOpStaticBuffer;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class T, class Buffer>
-class BSTSingletonSDM {
-    char cPad;
-};
 
 namespace GameScript {
 class MenuEventHandler;
@@ -2396,11 +2351,6 @@ class Object;
 }
 typedef BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> ObjectPtr;
 
-// objects that count the references held to them
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
-};
 
 namespace GameScript
 {
@@ -2489,7 +2439,6 @@ struct Owner {
     RegMap map;
 };
 
-struct AlwaysMatchFunctor {};
 
 struct Lambda {
     const uint64_t* pKey;
@@ -2620,7 +2569,6 @@ struct Owner {
     RegMap map;
 };
 
-struct AlwaysMatchFunctor {};
 
 struct Lambda {
     const uint64_t* pKey;
@@ -2876,8 +2824,6 @@ const BSTSmartPointer<T, RefManager>& BSTSmartPointer<T, RefManager>::operator=(
     return *this;
 }
 
-struct BSTScatterTableDefaultKVStorage;
-struct BSTSetKeyValuePolicy;
 template <class K>
 struct BSTScatterTableDefaultHashPolicy;
 template <class K, class V, class Storage>
@@ -2888,8 +2834,6 @@ struct BSTScatterTableEntry {
     V kValue;
     BSTScatterTableEntry* pNext;
 };
-template <class Entry>
-struct BSTScatterTableHeapAllocator;
 template <class K, class V, class Storage, class Hash, class Allocator, int N>
 struct BSTScatterTableTraits {
     typedef K key_type;

@@ -5,6 +5,13 @@
 #include <new>
 #include <float.h>
 #include <intrin.h>
+#include "NiPointer.h"
+#include "shared/CombatBehaviorTree.h"
+#include "shared/CombatBehaviorIdle.h"
+#include "shared/CombatBehaviorFunc1.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "shared/CombatRange.h"
+#include "shared/IBSTCreator.h"
 
 // @f4 0x1410d0fe0
 namespace ns_CombatBehaviorTreeAcquireObject_Initialize {
@@ -27,7 +34,6 @@ int FormatTextBuffer(char* buffer, size_t size, const char* format, ...) throw()
 
 class CombatAcquireObject;
 class CombatPath;
-template <class T> class NiPointer;
 
 class AIProcess {
 public:
@@ -79,11 +85,6 @@ public:
 };
 typedef CombatBehaviorTreeNode_ctor_ TreeNode;
 
-class CombatBehaviorTree {
-public:
-    class CombatBehaviorAttacker {};
-    class CombatBehaviorTarget {};
-};
 
 class CombatBehaviorAcquireFurniture;
 class CombatBehaviorAcquireItem;
@@ -92,7 +93,6 @@ class CombatBehaviorFindObject;
 class CombatBehaviorUseTurret;
 class CombatBehaviorSequence;
 class CombatBehaviorRepeat;
-class CombatBehaviorIdle;
 class IndexChildSelector;
 template <class S> class CombatBehaviorChildSelector;
 struct OpEquals;
@@ -116,14 +116,6 @@ class CombatBehaviorMemberFunc {
 public:
     CombatBehaviorMemberFunc(F f) : func(f) {}
     F func;
-};
-template <class F, class A>
-class CombatBehaviorFunc1 {
-public:
-    CombatBehaviorFunc1(F f) : func(f) {}
-    CombatBehaviorFunc1(F f, const A& a) : func(f), arg(a) {}
-    F func;
-    A arg;
 };
 template <class E, class Op>
 class CombatBehaviorUnaryExpression {
@@ -339,7 +331,6 @@ void CombatBehaviorTreeAcquireObject_Initialize(CombatBehaviorTree* tree) {
 
 // @f4 0x1410d76a0
 namespace ns_BSTDerivedCreator_CombatAcquireSearchDebugData_CombatObjectBase_Create {
-class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned* apuiInitFence);
@@ -361,7 +352,6 @@ public:
 };
 
 class CombatObjectSaveLoadManager;
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 template<class T, class Manager, class Save, class Load>
 class CombatObjectT : public CombatObjectBase {};
@@ -388,7 +378,6 @@ public:
     NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
 };
 extern const NiPoint3 NiPoint3_ZERO;
-struct CombatRange { float fMinRange, fMaxRange; };
 extern const CombatRange CombatRange_ZERO;
 
 class Actor {
@@ -409,12 +398,6 @@ public:
           TargetLocation(apTarget ? apTarget->GetPosition() : NiPoint3_ZERO), AcquireRange(arAcquireRange) {}
 };
 
-template<class Base>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator();
-    virtual Base* Create() const = 0;
-};
 
 template<class Derived, class Base>
 class BSTDerivedCreator : public IBSTCreator<Base> {

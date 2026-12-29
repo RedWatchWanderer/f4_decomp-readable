@@ -38,6 +38,13 @@
 #include "shared/ReadWriteLock.h"
 #include "shared/SetEntry.h"
 #include "shared/SetTable.h"
+#include "shared/Handler.h"
+#include "shared/ScatterEntry.h"
+#include "TESObjectREFR.h"
+#include "BSHandleRefObject.h"
+#include "shared/HandleManager.h"
+#include "BSReadWriteLock.h"
+#include "BaseFormComponent.h"
 
 // @f4 0x140af96f0
 namespace ns_BarterMenu_lambda_3917b636_operator_call {
@@ -137,7 +144,6 @@ ReportedValue* OpenBarterMenuMessage_GetBarterRef(ReportedValue* result, RecordS
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BarterMenuTentativeInventoryUIInterface_AddEntry {
 #define BSTARRAY_SPECIAL_MEMBERS
-class TESObjectREFR;
 class TESBoundObject;
 template <int I, int A> class BSUntypedPointerHandle {
 public:
@@ -445,7 +451,6 @@ void BarterMenu_ClearTradingData(Manager* selfArg)
 
 // @f4 0x140afa220
 namespace ns_BarterMenu_CompleteTrade {
-class TESForm;
 class TESContainer;
 class Actor;
 class TESObjectREFR;
@@ -547,11 +552,6 @@ struct BGSInventoryList {
         break;
     }
   }
-};
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formData[0x18];
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -790,15 +790,6 @@ void BarterMenu::CompleteTrade() throw() {
 namespace ns_BarterMenu_CompleteInvestment {
 class TESObjectREFR;
 class Actor;
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() throw() {
-    unsigned remaining =
-        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(remaining & 0x3ff))
-      DeleteThis();
-  }
-};
 template <int Bits, int AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned handle;
@@ -897,7 +888,6 @@ struct HandleEntry {
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool
@@ -1250,7 +1240,6 @@ void BarterMenu_SetMenuSuppressed(BarterMenuView* menu, bool suppressInput)
 // @f4 0x140afc050
 namespace ns_BarterMenu_UpdateList {
 class TESBoundObject;
-class HandleManager;
 
 template <class T>
 class NiPointer {
@@ -1892,7 +1881,6 @@ int BarterMenu_lambda_86793691_operator_call(__int64 a0, __int64 a1, __int64 a2)
 // @f4 0x140afd210
 namespace ns_BarterMenu_lambda_f3ce9742_operator_call {
 class ExtraDataList;
-class BSExtraData;
 class TESBoundObject;
 class TESObjectREFR;
 
@@ -2357,7 +2345,6 @@ int Owner2::Add(uint32_t value)
 
 // @f4 0x140afe3c0
 namespace ns_BarterMenu_lambda_7bb80f83_operator_call {
-class TESObjectREFR;
 struct LocalTESObjectREFR;
 
 template <unsigned A, unsigned B>
@@ -3526,8 +3513,6 @@ namespace ns_FindFirstGreaterEqualSorted_TESBoundObject {
 // src: modding community (Buffout 4 PDB)
 class TESBoundObject;
 
-template <class T, class Allocator>
-class BSTArray;
 
 // BSTArray<TESBoundObject*, BSTArrayHeapAllocator>
 template <>
@@ -3831,11 +3816,6 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_36ca881a(Entr
 
 // @f4 0x140b002a0
 namespace ns_BGSInventoryList_ForEach_lambda_36ca881a {
-struct BSReadWriteLock
-{
-    volatile uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 // BSReadWriteLock::LockRead / UnlockRead
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();
@@ -4035,7 +4015,6 @@ namespace ns_TESContainer_ForEachContainerObject_lambda_a97532ab {
 // addr: 0x140b00540
 // src: PC_PDB_2019 0x140b00540
 
-struct TESForm {}; // src: reasoned
 
 struct ContainerObject // src: PDB 1.10.155
 {
@@ -4043,11 +4022,6 @@ struct ContainerObject // src: PDB 1.10.155
     TESForm* pObj; // offset 8
 };
 
-// src: PDB 1.10.155
-struct __declspec(align(8)) BaseFormComponent
-{
-    void* pVtbl; // offset 0
-};
 
 // src: PDB 1.10.155
 struct __declspec(align(8)) TESContainer : BaseFormComponent
@@ -4230,15 +4204,7 @@ void InventoryUserUIInterface_ForEachEntry_lambda_e3a3b7fb(Container* container,
 
 // @f4 0x140b007f0
 namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_14de808a {
-// src: reasoned name
-struct Form {
-    char unknown000[1];
-};
 
-// src: reasoned name
-struct Handler {
-    char unknown000[1];
-};
 
 // Captures handed to the visitor by reference.  src: reasoned name
 struct VisitPack {
@@ -4342,15 +4308,7 @@ extern "C" void InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_45145524(
 
 // @f4 0x140b00900
 namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_5ead4c7d {
-// src: reasoned name
-struct Form {
-    char unknown000[1];
-};
 
-// src: reasoned name
-struct Handler {
-    char unknown000[1];
-};
 
 // Captures handed to the visitor by reference.  src: reasoned name
 struct VisitPack {
@@ -4380,15 +4338,7 @@ void InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_5ead4c7d(Form* form_
 
 // @f4 0x140b00970
 namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_90691672 {
-// src: reasoned name
-struct Form {
-    char unknown000[1];
-};
 
-// src: reasoned name
-struct Handler {
-    char unknown000[1];
-};
 
 // Captures handed to the visitor by reference.  src: reasoned name
 struct VisitPack {
@@ -4418,15 +4368,7 @@ void InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_90691672(Form* form_
 
 // @f4 0x140b009e0
 namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_e5130195 {
-// src: reasoned name
-struct Form {
-    char unknown000[1];
-};
 
-// src: reasoned name
-struct Handler {
-    char unknown000[1];
-};
 
 // Captures handed to the visitor by reference.  src: reasoned name
 struct VisitPack {
@@ -4495,19 +4437,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 namespace InventoryInterface {
 // A handle to an inventory entry.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
@@ -4627,19 +4556,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A hash table: ids to counts.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
 // entries at +0x20; an empty entry has no next)
@@ -4739,19 +4655,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 namespace InventoryInterface {
 // A handle to an inventory entry.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
@@ -5174,19 +5077,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // src: RTTI
 namespace BarterMenu {
@@ -6950,11 +6840,6 @@ public:
   bool operator==(const BSPointerHandle &rhs) const { return this->value == rhs.value; }
 };
 
-class TESForm {
-public:
-  virtual ~TESForm() throw();
-  char formData[0x18];
-};
 class TESBoundObject;
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
@@ -8614,16 +8499,6 @@ public:
     void Remove(unsigned int auiIndex, unsigned int auiCount);
 };
 
-// Default ascending ordering predicate used for sorted BSTArray searches.
-// src: PC_PDB_2019 ArrayQuickSortFunctor<T>
-template <class T>
-struct ArrayQuickSortFunctor
-{
-    bool operator()(const T& arLeft, const T& arRight) const
-    {
-        return arRight > arLeft;
-    }
-};
 
 // Binary-searches a sorted BSTArray for arValue, returning either the exact
 // match index (setting arbFoundExact) or the insertion index of the first
@@ -8719,12 +8594,6 @@ void InventoryUserUIInterfaceEntry::RemoveStackID(unsigned int aStackID)
 
 // @f4 0x140b046b0
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu_2 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

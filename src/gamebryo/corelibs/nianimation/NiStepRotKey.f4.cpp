@@ -41,7 +41,6 @@ Entry* NiStepRotKey_CreateArray(uint32_t count) throw()
 
 // @f4 0x141c51e60
 namespace ns_NiStepRotKey_Insert {
-class MemoryManager;
 class NiAnimationKey;
 
 extern unsigned MemoryManager_Instance_uiinitFence;

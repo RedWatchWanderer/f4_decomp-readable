@@ -7,6 +7,9 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <new>
+#include "shared/BSStorage.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -385,10 +388,7 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored, TTab
 {
 };
 
-class BSStorage;
 template <class T> class BSScrapArray;
-template <class TEvent> class BSTEventSink;
-template <class TEvent> class BSTEventSource;
 
 namespace BSScript
 {

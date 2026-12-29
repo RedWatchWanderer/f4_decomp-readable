@@ -17,14 +17,6 @@ public:
     uint8_t pad0C[0x4];
 };
 
-class hkStringPtr
-{
-public:
-    hkStringPtr();
-    ~hkStringPtr();
-
-    uint8_t data[0x8];
-};
 
 struct hkArray_unsigned_char_hkContainerHeapAllocator
 {

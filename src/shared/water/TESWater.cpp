@@ -44,6 +44,13 @@
 #include "shared/hknpMaterialIdDiscriminant.h"
 #include "shared/hknpQueryFilterData.h"
 #include "shared/hknpShapeKeyPath.h"
+#include "Setting.h"
+#include "Actor.h"
+#include "BSPointerHandle.h"
+#include "shared/NiTMapItem.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x1407db450
 namespace ns_TESWater_lambda_3763db3e_ctor {
@@ -567,12 +574,6 @@ namespace ns_TESWaterDisplacement_SetPosition {
 // addr: 0x1407dc2e0
 // src: public symbol name, PC_PDB_2019 0x1407dc2e0
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 
 struct NiRTTI;
 extern NiRTTI BSWaterShaderProperty_ms_RTTI;
@@ -861,7 +862,6 @@ public:
   }
 };
 
-class BSTArrayHeapAllocator;
 template <class T, class Allocator> class BSTArray {
 public:
   ~BSTArray() throw();
@@ -881,7 +881,6 @@ class TESWaterDisplacement;
 class TESWaterForm;
 class TESWorldSpace;
 class TESObjectCELL;
-class Actor;
 class WadingWaterData;
 
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
@@ -1496,10 +1495,6 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 extern "C" void BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(void* a, void* b);
 extern "C" void NiNode_DetachAllChildren(void* p);
 
-struct RefCounted {
-    void* vtable;
-    volatile long refCount;
-};
 
 struct Cls {
     uint8_t unk00[0x88];
@@ -2754,7 +2749,6 @@ void TESWaterSystem_ResetAllStencilBits(Container* object)
 
 // @f4 0x1407e0b70
 namespace ns_TESWaterSystem_CreateDisplacementGeometry {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *apInstanceBuffer,
@@ -2764,23 +2758,6 @@ extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize,
                            bool abAlignmentRequired) throw();
 
 
-template <class T> class NiPointer {
-public:
-  NiPointer &operator=(T *p) throw() {
-    if (m_pObject != p) {
-      T *old = m_pObject;
-      if (p)
-        p->IncRefCount();
-      m_pObject = p;
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
-  }
-  operator T *() const throw() { return m_pObject; }
-  T *operator->() const throw() { return m_pObject; }
-  T *m_pObject;
-};
 
 class NiCloningProcess;
 class NiObject : public NiRefObject {};
@@ -4657,15 +4634,6 @@ public:
     uint64_t unk118;
 };
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return object; }
-    T* operator->() const { return object; }
-
-    T* object;
-};
 
 // src: PC_PDB_2019 (class name)
 template <class T, class TAlloc>
@@ -6026,36 +5994,8 @@ void* WadingWaterData_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
 namespace ns_BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_Add {
 // The same machine code as BSTArray<NiPointer<NiAVObject>,BSTArrayHeapAllocator>::Add(NiPointer<NiAVObject>&) (0x140174a10); the declarations below are named after that copy's types.
 
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
 
-    long refCount;
-};
-
-// src: RTTI (class key)
-class NiAVObject : public NiRefObject {
-};
-
-// A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& other) : object(other.object)
-    {
-        T* pointer = other.object;
-        if (pointer) {
-            pointer->IncRefCount();
-        }
-        object = pointer;
-    }
-
-    T* object;
-};
 
 // BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>
 struct NiAVObjectNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -6128,16 +6068,6 @@ uint32_t TESWaterDisplacementNiPtrArray::Add(const NiPointer<TESWaterDisplacemen
 
 // @f4 0x1407e4a10
 namespace ns_BSTArray_NiPointer_TESWaterNormals_BSTArrayHeapAllocator_Add {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class TESWaterNormals : public NiRefObject {
@@ -8484,7 +8414,6 @@ void NiPointerBSMultiBoundAABBArray::SetAllocSize(uint32_t newSize)
 
 // @f4 0x1407e6020
 namespace ns_NiTMapBase_SetAt_Actor {
-class Actor;
 class WadingWaterData;
 
 template <int N, int M>
@@ -8495,25 +8424,12 @@ public:
     BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : m_uiHandle(other.m_uiHandle) {}
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
-};
 
 template <class T>
 class NiTPointerAllocator {
 public:
 };
 
-template <class TKey, class TVAL>
-class NiTMapItem {
-public:
-    NiTMapItem* m_pkNext;
-    TKey m_key;
-    TVAL m_val;
-};
 
 template <class TheAllocator, class TKey, class TVAL>
 class NiTMapBase {
@@ -8674,15 +8590,7 @@ int init_TESWaterSystem_bAutoWaterSilhouetteReflections()
 
 // @f4 0x142a68750
 namespace ns_init_TESWaterSystem_bForceHighDetailReflections {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -8738,15 +8646,7 @@ void InitINISetting_bForceLowDetailReflections_Water()
 
 // @f4 0x142a68810
 namespace ns_init_TESWaterSystem_bReflectExplosions {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -8843,15 +8743,7 @@ void init_TESWaterSystem_bReflectLODObjects()
 
 // @f4 0x142a68930
 namespace ns_init_TESWaterSystem_bReflectLODTrees {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -8907,15 +8799,7 @@ void InitINISetting_bReflectSky_Water()
 
 // @f4 0x142a689f0
 namespace ns_init_TESWaterSystem_bUseBulletWaterDisplacements {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -8971,15 +8855,7 @@ void InitINISetting_bUseCubeMapReflections_Water()
 
 // @f4 0x142a68ab0
 namespace ns_init_TESWaterSystem_bUsePerWorldSpaceWaterNoise {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -9035,15 +8911,7 @@ void InitINISetting_bUseWater_Water()
 
 // @f4 0x142a68b70
 namespace ns_init_TESWaterSystem_bUseWaterDepth {
-class Setting;
 
-// src: RTTI (INIPrefSettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INIPrefSettingCollection
-{
-public:
-    virtual ~INIPrefSettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;   // the INIPrefSettingCollection singleton
@@ -9099,15 +8967,7 @@ void InitINIPrefSetting_bUseWaterDisplacements_Water()
 
 // @f4 0x142a68c30
 namespace ns_init_TESWaterSystem_bUseWaterHDR {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -9163,15 +9023,7 @@ void InitINISetting_bUseWaterHiRes_Water()
 
 // @f4 0x142a68cf0
 namespace ns_init_TESWaterSystem_bUseWaterLOD {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -9258,15 +9110,7 @@ int init_TESWaterSystem_bUseWaterReflections()
 
 // @f4 0x142a68e10
 namespace ns_init_TESWaterSystem_bUseWaterRefractions {
-class Setting;
 
-// src: RTTI (INIPrefSettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INIPrefSettingCollection
-{
-public:
-    virtual ~INIPrefSettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;   // the INIPrefSettingCollection singleton
@@ -9322,15 +9166,7 @@ void InitINISetting_bUseWaterShader_Water()
 
 // @f4 0x142a69250
 namespace ns_init_TESWaterSystem_iAnimFPS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -9354,15 +9190,7 @@ void InitINISetting_uSurfaceFPS_Water()
 
 // @f4 0x142a692b0
 namespace ns_init_TESWaterSystem_iWaterBlurAmount {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -9418,15 +9246,7 @@ void InitINISetting_uMaxExteriorWaterReflections_Water()
 
 // @f4 0x142a69370
 namespace ns_init_TESWaterSystem_uMaxInteriorWaterReflections {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton

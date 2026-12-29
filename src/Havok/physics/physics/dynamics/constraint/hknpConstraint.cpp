@@ -7,14 +7,15 @@
 #include <new>
 #include <windows.h>
 #include "shared/hkpConstraintInfo.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hkpSolverResults.h"
+#include "shared/hknpConstraintIdDiscriminant.h"
 
 // @f4 0x141760e00
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
 namespace ns_hknpConstraint_init {
 #define HKVOLATILE_SPECIAL_MEMBERS
 
-struct hknpBodyId
-    : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {};
 typedef hkHandle<unsigned, 0x7fffffff, struct hknpConstraintIdDiscriminant>
     hknpConstraintId;
 struct hknpImmediateConstraintIdDiscriminant;
@@ -22,7 +23,6 @@ class hkpConstraintAtom {
 public:
   enum SolvingMethod { METHOD_STABILIZED, METHOD_OLD };
 };
-class hkpSolverResults;
 class hkpConstraintRuntime;
 class hkpConstraintData : public hkReferencedObject {
 public:
@@ -144,21 +144,9 @@ class hkpConstraintAtom;
 class hkpConstraintRuntime;
 
 struct hknpBodyIdBaseDiscriminant;
-struct hknpConstraintIdDiscriminant;
 struct hknpImmediateConstraintIdDiscriminant;
 
-struct hknpBodyId : public hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant>
-{
-};
 
-class hkpConstraintInfo
-{
-public:
-    int m_maxSizeOfSchema;    // 00
-    int m_sizeOfSchemas;      // 04
-    int m_numSolverResults;   // 08
-    int m_numSolverElemTemps; // 0c
-};
 
 class hkpConstraintData : public hkReferencedObject
 {
@@ -271,12 +259,8 @@ namespace ns_hknpConstraint_initImmediateExportable {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 struct hknpBodyIdBaseDiscriminant;
-struct hknpConstraintIdDiscriminant;
 struct hknpImmediateConstraintIdDiscriminant;
 
-struct hknpBodyId : public hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant>
-{
-};
 
 typedef hkHandle<hkUint32, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
 typedef hkHandle<hkUint16, 0xffff, hknpImmediateConstraintIdDiscriminant> hknpImmediateConstraintId;
@@ -537,12 +521,8 @@ namespace ns_hknpConstraint_initImmediate_hkHandle {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 struct hknpBodyIdBaseDiscriminant;
-struct hknpConstraintIdDiscriminant;
 struct hknpImmediateConstraintIdDiscriminant;
 
-struct hknpBodyId : public hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant>
-{
-};
 
 typedef hkHandle<hkUint32, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
 typedef hkHandle<hkUint16, 0xffff, hknpImmediateConstraintIdDiscriminant> hknpImmediateConstraintId;
@@ -656,10 +636,8 @@ namespace ns_hknpConstraint_initPermanent {
 struct hkpConstraintRuntime;
 
 struct hknpBodyIdBaseDiscriminant;
-struct hknpConstraintIdDiscriminant;
 struct hknpImmediateConstraintIdDiscriminant;
 
-struct hknpBodyId : hkHandle<unsigned int, 0x7fffffff, hknpBodyIdBaseDiscriminant> {};
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
 
 struct hkpConstraintInfo
@@ -670,7 +648,6 @@ struct hkpConstraintInfo
     int numSolverElemTemps;
 };
 
-class hkpSolverResults;
 class hkpConstraintQueryIn;
 class hkpConstraintQueryOut;
 struct hkpConstraintAtom { enum SolvingMethod; };

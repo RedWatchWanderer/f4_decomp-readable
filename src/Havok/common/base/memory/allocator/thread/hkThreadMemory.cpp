@@ -6,12 +6,6 @@
 
 // @f4 0x141e20f60
 namespace ns_hkThreadMemory_blockAlloc {
-class hkMemoryAllocator
-{
-public:
-    virtual void* allocatorFn0();
-    virtual void* blockAlloc(int nbytes);
-};
 
 struct hkThreadMemory : hkMemoryAllocator
 {
@@ -167,18 +161,6 @@ void* hkThreadMemory::bufRealloc(void* pold, int oldNum, int& reqNumInOut)
 
 // @f4 0x141e210d0
 namespace ns_hkThreadMemory_blockAllocBatch {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-    virtual void* bufRealloc(void* p, int oldNumBytes, int& reqNumBytesInOut);
-    virtual void blockAllocBatch(void** ptrsOut, int numPtrs, int blockSize);
-    virtual void blockFreeBatch(void** ptrs, int numPtrs, int blockSize);
-};
 
 class hkThreadMemory : public hkMemoryAllocator
 {
@@ -418,28 +400,6 @@ hk_size_t hkThreadMemory::getCachedSizeUnchecked()
 
 // @f4 0x141e213c0
 namespace ns_hkThreadMemory_getMemoryStatistics {
-class hkMemoryAllocator
-{
-public:
-    struct MemoryStatistics
-    {
-        int64_t m_allocated;        // 0x00
-        int64_t m_inUse;            // 0x08
-        int64_t m_peakInUse;        // 0x10
-        int64_t m_available;        // 0x18
-        int64_t m_totalAvailable;   // 0x20
-        int64_t m_largestBlock;     // 0x28
-    };
-
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
 
 class hkThreadMemory : public hkMemoryAllocator
 {
@@ -476,20 +436,6 @@ void hkThreadMemory::getMemoryStatistics(MemoryStatistics& u) const
 
 // @f4 0x141e21460
 namespace ns_hkThreadMemory_getAllocatedSize {
-class hkMemoryAllocator
-{
-public:
-    virtual void* allocatorFn0();
-    virtual void* allocatorFn1();
-    virtual void* allocatorFn2();
-    virtual void* allocatorFn3();
-    virtual void* allocatorFn4();
-    virtual void* allocatorFn5();
-    virtual void* allocatorFn6();
-    virtual void* allocatorFn7();
-    virtual void* allocatorFn8();
-    virtual int getAllocatedSize(void const* obj, int numBytes) const;
-};
 
 struct hkThreadMemory : hkMemoryAllocator
 {
@@ -700,18 +646,6 @@ inline T min2(T x, T y)
 }
 }
 
-// src: RTTI (class key)
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-    virtual void* bufRealloc(void* pold, int oldNumBytes, int& reqNumBytesInOut);
-    virtual void blockAllocBatch(void** ptrsOut, int numPtrs, int blockSize);
-    virtual void blockFreeBatch(void** ptrsIn, int numPtrs, int blockSize);
-};
 
 // src: RTTI (class key)
 class hkThreadMemory : public hkMemoryAllocator {

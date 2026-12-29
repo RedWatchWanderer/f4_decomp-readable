@@ -24,6 +24,10 @@
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableEntry.h"
 #include "shared/TableEntry.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "shared/BSTArrayIterator.h"
+#include "NiObjectNET.h"
 
 // @f4 0x141cbbd80
 namespace ns_BSPortalGraphEntry_dtor {
@@ -1018,15 +1022,7 @@ namespace ns_BSPortalGraph_AttachAlwaysRenderChild {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 extern "C" volatile long kAlwaysQueueCrit;
 
-class NiAVObject;
 
-template <class T> class NiPointer {
-public:
-    operator T*() const { return object; }
-
-private:
-    T* object;
-};
 
 template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -1089,31 +1085,7 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 // kAlwaysQueueCrit: spin lock serializing the always-render queues.  src: reasoned
 extern "C" unsigned kAlwaysQueueCrit;
 
-// NiAVObject: only the refcount member is needed here.  src: PDB 1.10.155
-struct NiAVObject
-{
-    void* vftable;                  // +0x00  NiRefObject vftable
-    unsigned int m_uiRefCount;      // +0x08  NiRefObject::m_uiRefCount
-};
 
-// NiPointer<T>: intrusive smart pointer; construction attaches the object.  src: PDB 1.10.155
-template <class T>
-struct NiPointer
-{
-    T* m_pObject;
-
-    NiPointer(T* pObject)
-    {
-        m_pObject = pObject;
-        if (m_pObject != nullptr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&m_pObject->m_uiRefCount));
-    }
-
-    operator T*() const
-    {
-        return m_pObject;
-    }
-};
 
 // BSTArray<T,Allocator>: the heap block, its size in bytes and the element count.
 template <class T, class Allocator>
@@ -1323,19 +1295,11 @@ int BSPortalGraph_GetAlwaysRenderArrayCount(const UnknownRecord* record)
 namespace ns_BSPortalGraph_GetAlwaysRenderObjectByName {
 // src: PC_PDB_2019 0x141cbcd60
 
-class NiAVObject;
 class NiNode;
 class BSOcclusionShape;
 class BSPortal;
 class BSMultiBoundRoom;
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 template <class T>
 class NiTPointerList
@@ -1355,13 +1319,6 @@ public:
     T* GetData() const { return static_cast<T*>(data); }
 };
 
-class NiRefObject
-{
-public:
-    void* m_pkMeta;
-    uint32_t m_uiRefCount;
-    uint32_t m_uiFlags;
-};
 
 class BSPortalGraph : public NiRefObject
 {
@@ -1448,45 +1405,9 @@ extern "C" void BSPortalGraph_DetachQAlwaysRenderChild(void* a, void* b)
 namespace ns_BSPortalGraph_ProcessQueuedRemovals {
 // src: PC_PDB_2019 0x141cbd080
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long lRefCount;   // +08
-};
 
-class NiAVObject : public NiRefObject
-{
-};
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        T* p = pObject;
-        if (p)
-        {
-            const long lCount = _InterlockedDecrement(&p->lRefCount);
-            if (lCount == 0)
-                p->DeleteThis();
-        }
-    }
-    operator T*() const { return pObject; }
-    T* pObject;
-};
 
-template <class T>
-struct BSTArrayIterator
-{
-    BSTArrayIterator(T* apItem) : pItem(apItem) {}
-    bool operator!=(const BSTArrayIterator& arOther) const { return pItem != arOther.pItem; }
-    BSTArrayIterator& operator++() { ++pItem; return *this; }
-    T& operator*() const { return *pItem; }
-    T* pItem;
-};
 
 
 template <class T>
@@ -1658,9 +1579,6 @@ bool BSPortalGraph_IsCompatibleEntry(const Item* item, const Ref* ref)
 
 // @f4 0x141cbd230
 namespace ns_BSPortalGraph_AttachSafeQAlwaysRenderChild {
-// src: modding community, scene graph inheritance
-class NiObjectNET : public NiObject {};
-class NiAVObject : public NiObjectNET {};
 
 class NiNode;
 class BSMultiBoundRoom;
@@ -1848,12 +1766,6 @@ uint32_t BSCRC32_CRC_void_BSIntToType_BSPortalGraph(Key** key, int flags, Contex
 
 // @f4 0x141cbd5a0
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSCompoundFrustum {
-struct ScatterTableEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterTableEntry* next;
-};
 
 struct ScatterTable
 {
@@ -2971,10 +2883,6 @@ int BSPortalGraphEntry_QWorldID(Obj* self) { return self->m_value; }
 
 // @f4 0x141cbe850
 namespace ns_BSTScatterTableBase_Rehash_BSCompoundFrustum {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
 
 struct ScatterEntry
 {
@@ -3133,24 +3041,6 @@ void Table::BSTScatterTableBase_RemoveAtImpl_BSCompoundFrustum(void* const& a_ke
 
 // @f4 0x141cbea50
 namespace ns_BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_RemoveFast {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -3187,24 +3077,6 @@ void PointerArray::BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_Rem
 
 // @f4 0x141cbeaf0
 namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_RemoveFast {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer

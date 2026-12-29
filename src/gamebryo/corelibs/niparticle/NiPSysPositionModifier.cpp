@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include <float.h>
 #include "shared/DispatchObject.h"
+#include "shared/Vector3.h"
 
 // @f4 0x141c76d00
 namespace ns_NiPSysPositionModifier_CreateClone {
@@ -160,24 +161,6 @@ void* Create_NiPSysPositionModifier()
 
 // @f4 0x141c76f30
 namespace ns_NiPSysPositionModifier_Update {
-struct Vector3
-{
-    float x;
-    float y;
-    float z;
-
-    Vector3 operator*(float scale) const
-    {
-        Vector3 result = { x * scale, y * scale, z * scale };
-        return result;
-    }
-
-    Vector3 operator+(const Vector3& other) const
-    {
-        Vector3 result = { x + other.x, y + other.y, z + other.z };
-        return result;
-    }
-};
 
 struct MotionSample
 {

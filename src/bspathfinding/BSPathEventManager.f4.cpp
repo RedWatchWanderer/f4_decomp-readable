@@ -8,6 +8,7 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSPathingRequest.h"
 
 // @f4 0x142532a80
 namespace ns_BSPathEventManager_dtor {
@@ -427,7 +428,6 @@ public:
     }
 };
 
-class BSPathingRequest;
 
 class BSPathEventManager
 {

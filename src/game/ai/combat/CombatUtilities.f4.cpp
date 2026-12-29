@@ -10,6 +10,18 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "Setting.h"
+#include "BSTSingletonImplicit.h"
+#include "NiAVObject.h"
+#include "hkcdRay.h"
+#include "hknpCollisionTypes.h"
+#include "TESFileContainer.h"
+#include "TESForm.h"
+#include "BaseFormComponent.h"
+#include "BSHandleRefObject.h"
+#include "IMovementInterface.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/BSPathingSolution.h"
+#include "shared/IMovementControllerRegisterInterface.h"
 
 // @f4 0x1410aeac0
 namespace ns_CombatUtilities_GetWeaponReach {
@@ -136,10 +148,6 @@ public:
   char actorPad[0x58];
   ActorValueOwner actorValueOwner;
 };
-template <class T> class BSTSingletonImplicit {
-public:
-  static T &QInstance() throw();
-};
 class ActorValue : public BSTSingletonImplicit<ActorValue> {
 public:
   char avPad[0x290];
@@ -184,8 +192,6 @@ float CombatUtilities::CalculateProjectileSpeed(Actor *apActor, BGSProjectile *a
 
 // @f4 0x1410b1af0
 namespace ns_CombatUtilities_CalculateExactLOS {
-class NiPoint3;
-class NiAVObject;
 class TESFile;
 
 class CFilter
@@ -204,25 +210,8 @@ class hknpBSWorld : public hknpWorld
 {
 };
 
-struct hkcdRay
-{
-    hkVector4f m_origin;
-    hkVector4f m_direction;
-    hkVector4f m_invDirection;
-};
 
-// The symbols name both handle types. Their invalid values follow the query defaults.
-struct hknpMaterialId : hkHandle<hkUint16, 0xffff, struct hknpMaterialIdBaseDiscriminant>  // base tag inferred
-{
-    hknpMaterialId() {}
-    explicit hknpMaterialId(int value) : hkHandle(value) {}
-};
 
-struct hknpBodyId : hkHandle<hkUint32, 0x7fffffff, struct hknpBodyIdBaseDiscriminant>
-{
-    hknpBodyId() {}
-    explicit hknpBodyId(int value) : hkHandle(value) {}
-};
 
 struct hknpRayCastQuery
 {
@@ -343,19 +332,7 @@ public:
     bool bPickFailed;
 };
 
-struct TESFileContainer { TESFile** pFiles; };  // member name inferred
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    TESFileContainer SourceFiles;     // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags;  // +18
-    unsigned char cFormType;          // +1A
-};
 
 class TESObjectREFR : public TESForm
 {
@@ -417,11 +394,6 @@ bool CombatUtilities::CalculateExactLOS(Actor* apAttacker, TESObjectREFR* apTarg
 
 // @f4 0x1410b1da0
 namespace ns_CombatUtilities_IsActorUsingUnarmed {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-};
 
 class TBO_InstanceData
 {
@@ -465,17 +437,6 @@ class BGSObjectInstanceT : public BGSObjectInstance
 
 class BGSEquipSlot;
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual void VirtualSlot001();
-    virtual void VirtualSlot002();
-    virtual void VirtualSlot003();
-    virtual void VirtualSlot004();
-    virtual void VirtualSlot005();
-    virtual void CopyComponent(BaseFormComponent* apComponent);
-};
 
 class BGSEquipType : public BaseFormComponent
 {
@@ -816,9 +777,6 @@ public:
     return *this;
   }
 };
-struct hkcdRay {
-  hkVector4f m_origin, m_direction, m_invDirection;
-};
 class hknpBodyId {
 public:
   unsigned m_serialAndIndex;
@@ -921,7 +879,6 @@ class Actor {
 public:
   unsigned GetCurrentCollisionGroup() const;
 };
-class NiAVObject;
 class TESObjectREFR {
 public:
   static TESObjectREFR *FindReferenceFor3D(NiAVObject *);
@@ -1020,17 +977,6 @@ public:
     NiPoint3A operator-(const NiPoint3A& pt) const { return NiPoint3A(_mm_sub_ps(*this, pt)); }
 };
 
-// src: PDB 1.10.155 (DecRefCount): the low ten bits of the count word are the references, which the game's own copy
-// of DecRefCount (0x14000aa20) tests
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, the conversion)
 template <class T>
@@ -1063,14 +1009,7 @@ private:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (the virtual destructor)
-struct IMovementInterface
-{
-    virtual ~IMovementInterface();
-};
 
-class BSPathingRequest;
-class BSPathingSolution;
 
 // src: PDB 1.10.155 (base, virtual slots 0-11, QClassType)
 class IMovementQueryPathFollowing : public IMovementInterface
@@ -1100,16 +1039,6 @@ inline const BSFixedString& IMovementQueryPathFollowing::QClassType()
     return IMovementQueryPathFollowing_TypeString;
 }
 
-// src: PDB 1.10.155 (virtual slots 0-4)
-class IMovementControllerRegisterInterface
-{
-public:
-    virtual ~IMovementControllerRegisterInterface();
-    virtual bool RegisterInterface(const BSFixedString&, IMovementInterface&) = 0;
-    virtual IMovementInterface* GetInterface(const BSFixedString&) = 0;
-    virtual const IMovementInterface* GetInterface(const BSFixedString&) const = 0;
-    virtual void UnregisterInterface(const BSFixedString&) = 0;
-};
 
 // src: PDB 1.10.155 (base, the overrides of slots 1-4, the GetInterface member template): an interface is looked up
 // by the name its class registers it under
@@ -1141,15 +1070,6 @@ struct OBJ_REFR
     uint8_t unknown020[0x10];
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x20)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-private:
-    uint8_t unknown008[0x18];
-};
 
 // src: PDB 1.10.155 (bases, member)
 class TESObjectREFR : public TESForm, public BSHandleRefObject

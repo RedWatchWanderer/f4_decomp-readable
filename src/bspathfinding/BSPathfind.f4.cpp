@@ -21,6 +21,10 @@
 #include "shared/BSPathingSearchParameters.h"
 #include "shared/BSTArrayConstIterator.h"
 #include "shared/IPathFollowerAction.h"
+#include "shared/MovementMessage.h"
+#include "shared/BSPathingLockData.h"
+#include "shared/BSPathingActorAttributes.h"
+#include "shared/BSPathingRequest.h"
 
 // @f4 0x14248c870
 namespace ns_BSPathing_BuildPath {
@@ -535,7 +539,6 @@ struct MemoryContext {
   MemoryContext() : previous(etMemContextS) { etMemContextS = 74; }
   ~MemoryContext() { etMemContextS = previous; }
 };
-class MemoryManager;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
@@ -546,19 +549,6 @@ static inline MemoryManager *manager() {
     MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
   return &MemoryManager_Instance_cbuffer;
 }
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-};
-class BSPathingLocation {
-public:
-  NiPoint3 Location;
-  void *pNavMesh, *pNavMeshes, *spCell;
-  unsigned short usTriangle;
-  unsigned char uiFlags, uiClientData;
-};
 class BSPathingLOSMap {
 public:
   char NavMeshToOffsetMap[48];
@@ -821,9 +811,7 @@ public:
 
 class BSPathingCell;
 class BSNavmeshInfo;
-class MovementMessage;
 class BSPathingAvoidNodeArray;
-class BSPathingLockData;
 
 class BSPathingLocation
 {
@@ -901,15 +889,6 @@ struct BSPathingRestrictions
     BSPathingSearchAreaRestrictions AreaRestrictions;
 };
 
-struct BSPathingActorAttributes
-{
-    float fRadius;
-    float fHeight;
-    float fFloatHeight;
-    BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount> spLockData;
-    uint32_t uiData;
-    uint8_t ucTraversalFlags;
-};
 
 struct BSPathingMovementParameters
 {
@@ -1108,7 +1087,6 @@ struct ScrapFunctor
     explicit ScrapFunctor(BSScrapArrayAllocator* owner) : vtable(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable), allocator(owner) {}
     void Release() { vtable = BSTArrayBase_IAllocatorFunctor_vftable; }
 };
-class BSPathingRequest;
 struct IPathSmootherRayCast;
 struct ISmoothingRayValidator;
 struct IPathingNodeGenerator;
@@ -1486,7 +1464,6 @@ bool BSPathing::PiecewiseSmoothPath(BSPathingRequest& arRequest, BSPathingSoluti
 namespace ns_BSPathing_BuildNavmeshInfoPathUsingPrecomputedPaths {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSPathingLockData;
 class BSNavmeshInfo;
 
 class BSIntrusiveRefCounted {

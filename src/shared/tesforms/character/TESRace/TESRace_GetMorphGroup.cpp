@@ -2,8 +2,9 @@
 #include "BSTArray.h"
 #include <new>
 #include <type_traits>
+#include "SEX.h"
+#include "shared/TESObjectWEAP.h"
 
-enum SEX { Male, Female }; // src: reasoned from the two race data entries
 
 class BSFixedString { // src: PC_PDB_2019 0x141b41ca0
 public:
@@ -96,7 +97,6 @@ struct Group {
 };
 }
 
-class TESObjectWEAP;
 class TESQuest;
 class BGSMovementType;
 class BGSVoiceType;

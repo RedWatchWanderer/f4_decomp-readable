@@ -4,6 +4,9 @@
 #include "BSSpinLock.h"
 #include <cstdint>
 #include "Setting.h"
+#include "shared/ShowingWideSubtitleEvent.h"
+#include "BSTEventSink.h"
+#include "shared/BSTValueRequestEvent.h"
 
 // @f4 0x140aa7360
 namespace ns_HUDRadiationMeter_ctor {
@@ -101,7 +104,6 @@ protected:
 };
 
 struct CurrentRadsDisplayMagnitude;
-class ShowingWideSubtitleEvent;
 
 template <class Event>
 struct BSTValueEventSink {
@@ -245,12 +247,6 @@ namespace BSTGlobalEvent {
 }
 struct CurrentRadsDisplayMagnitude;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -320,14 +316,7 @@ namespace BSTGlobalEvent {
     template <class T> class EventSource;
 }
 struct CurrentRadsDisplayMagnitude;
-template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();

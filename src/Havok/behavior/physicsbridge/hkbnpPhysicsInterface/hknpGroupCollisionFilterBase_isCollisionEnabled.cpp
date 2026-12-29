@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hknpCollisionTypes.h"
 
 namespace hknpCollisionQueryType { enum Enum { QUERY_UNKNOWN = 0 }; }
 namespace hknpGroupCollisionFilterTypes { template <int L, int S, int D, int G> struct Config {}; }
@@ -11,12 +12,6 @@ struct hknpQueryFilterData {
     hkPadSpu<unsigned __int64> m_userData;
 };
 
-class hknpBody {
-public:
-    hkTransformf m_transform;
-    unsigned int m_flags;
-    unsigned int m_collisionFilterInfo;   // 0x44
-};
 
 class hknpCollisionFilter : public hkReferencedObject {
 public:

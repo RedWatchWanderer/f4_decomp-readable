@@ -17,6 +17,11 @@
 #include "shared/IMenu.h"
 #include "shared/SWFToCodeFunctionHandler.h"
 #include "BSFixedString.h"
+#include "shared/NiColor.h"
+#include "shared/BSGFxShaderFXTarget.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "shared/DynamicMemoryManagementPol.h"
 
 // @f4 0x1412ad0b0
 namespace ns_MessageMenuManager_dtor {
@@ -648,23 +653,7 @@ enum BackgroundColorTypes {
     kBackgroundColor_Normal = 0,
     kBackgroundColor_HUD = 1,
 };
-// A colour.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class NiColor {
-public:
-    NiColor(float r, float g, float b) : r(r), g(g), b(b) {}
-    float r;
-    float g;
-    float b;
-};
 
-// A display object drawn with the game's shader effects.  src: PC_PDB_2019 (class name)
-class BSGFxShaderFXTarget {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void CreateAndSetFiltersToHUD(HUDColorTypes type, float alpha);
-    void EnableShadedBackground(BackgroundColorTypes type, float alpha);
-    void EnableShadedBackground(const NiColor& color, float alpha);
-};
 
 // A movie object the game holds.  src: PC_PDB_2019 (class name)
 class BSGFxObject {
@@ -763,12 +752,6 @@ public:
     uint8_t pad90[0x50];
 };
 
-// A receiver of one kind of event.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 class MenuModeChangeEvent;
 // A source of one event.  src: PC_PDB_2019 (class name)
@@ -1042,18 +1025,10 @@ public:
 };
 
 struct ApplyColorUpdateEvent;
-template <class Event> class BSTEventSource;
 enum BSEventNotifyControl {
     kContinue = 0,
 };
 
-// A receiver of one event type.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 // The HUD colours.  src: modding community (CommonLibF4)
 enum HUDColorTypes {
@@ -1172,7 +1147,6 @@ void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator) throw();
 void BSTArrayBase_ctor(BSTArrayBase* base) throw();
 bool BSTArrayBase_InitialReserve(BSTArrayBase* base, Unknown_Functor& functor, uint32_t count, uint32_t itemSize);
 
-class DynamicMemoryManagementPol;
 
 // The engine's string.  src: PC_PDB_2019 0x1412aed80 (BSStringT<char,-1,DynamicMemoryManagementPol>)
 template <class T, int MaxLength, class Policy>

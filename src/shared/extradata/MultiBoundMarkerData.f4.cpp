@@ -12,6 +12,9 @@
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
 #include <windows.h>
+#include "BSHandleRefObject.h"
+#include "shared/HandleManager.h"
+#include "NiPointer.h"
 
 // @f4 0x1400deec0
 namespace ns_MultiBoundMarkerData_CreateMultiBoundForRef {
@@ -165,15 +168,6 @@ public:
     return MemoryManager::Instance().Allocate(size, 0, false);
   }
 };
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() {
-    unsigned remaining =
-        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(remaining & 0x3ff))
-      DeleteThis();
-  }
-};
 struct OBJ_REFR {
   NiPoint3A Angle, Location;
 };
@@ -192,7 +186,6 @@ public:
       : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 
 template <class Handle> class BSPointerHandleManager {
@@ -202,8 +195,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
@@ -296,26 +287,6 @@ public:
     BSPointerHandle(const BSPointerHandle& other) : RefBits(other) {}
 };
 typedef BSPointerHandle<TESObjectREFR, RefBits> RefHandle;
-template<class T> class NiPointer
-{
-    T* m_pObject;
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    NiPointer& operator=(T* p)
-    {
-        T* old = m_pObject;
-        if (old != p)
-        {
-            if (p) p->IncRefCount();
-            m_pObject = p;
-            if (old) old->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-};
 // Library L0582 (KKdevo), checked against the retained non-const lookup at 0x14000ab60.
 template<class H> class BSPointerHandleManager
 {

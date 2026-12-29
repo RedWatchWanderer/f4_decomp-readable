@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include "Actor.h"
 #include "BSTArray_inst.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x141093590
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -74,7 +75,6 @@ struct ActorRefHolder {
   }
 };
 
-class HandleManager;
 template <class T, class Manager> struct BSPointerHandleManagerInterface {
   static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle,
                               NiPointer<T> &spSmartPointerOut);

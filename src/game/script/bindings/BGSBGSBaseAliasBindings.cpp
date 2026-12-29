@@ -10,6 +10,7 @@
 #include <cstdint>
 #include "shared/PapyrusVariable.h"
 #include "shared/Sink.h"
+#include "BSFixedString.h"
 
 // @f4 0x1413a5640
 namespace ns_BGSBGSBaseAliasBindings_lambda_47a56b7f_operator_call {
@@ -400,11 +401,6 @@ TESQuest* GetOwningQuest(BSScript::IVirtualMachine*, unsigned int, BGSBaseAlias*
 
 // @f4 0x1413a5b70
 namespace ns_BSScript_Internal_CreateVarFromValue_TESQuest_BGSBGSBaseAliasBindings {
-// A pooled string handle.
-struct BSFixedString
-{
-    const char* data;                // 0x00
-};
 
 // Returns the handle's text.
 const char* BSFixedString_QString(const BSFixedString* string);

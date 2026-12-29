@@ -144,10 +144,6 @@ namespace ns_bhkQuadOrientationController_AddSupportHeight {
 extern const __m128 hkVector4fComparison_maskToComparison_16_bhkQuadOrientationController;
 extern const float real_00800000;
 
-struct hkVector4f
-{
-    __m128 m_quad;
-};
 
 class bhkQuadOrientationController
 {

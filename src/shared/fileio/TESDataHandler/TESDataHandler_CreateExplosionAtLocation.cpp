@@ -8,17 +8,22 @@
 #include "NiPoint3.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
+#include "BSSpinLock.h"
+#include "shared/BSStringT.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "BSFixedString.h"
+#include "BSTArray.h"
+#include "shared/DFALL.h"
+#include "shared/HandleManager.h"
+#include "BSTSingletonSDM.h"
 
 // src: PC_PDB_2019 0x140114ad0 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names (T0, I0, ...) are ours; bytes no
 // member names are gaps named by their offset)
 
-struct BSSpinLock;
 class TESObjectCELL;
 class TESWorldSpace;
-template <class T0, int I1, template <class, class> class T2> class BSStringT;
-template <class T0, class TArg1> class DynamicMemoryManagementPol;
 
 // src: PDB 1.10.155 (WorldToCellCoordInt and its parameter, its name)
 inline int WorldToCellCoordInt(int aiVal) { return aiVal >> 12; }
@@ -106,9 +111,6 @@ extern const char str_empty[];
 
 class BGSAddonNode;
 struct BGSHotloadCompletedEvent;
-class BSFixedString;
-class BSTArrayHeapAllocator;
-class NiPoint3;
 class TESBoundObject;
 class TESDataHandler;
 class TESFile;
@@ -120,9 +122,7 @@ class TESObjectREFR;
 class TESRegionDataManager;
 class TESRegionList;
 class TESWorldSpace;
-template <class T0, class T1> class BSPointerHandle;
 template <int I0, int I1> class BSUntypedPointerHandle;
-template <class T0> class DFALL;
 template <class T0> class NiPointer;
 template <class T0> class NiTListItem;
 template <class T0> class NiTMallocInterface;
@@ -207,7 +207,6 @@ struct SpawnExplosionData
     unsigned char unknown084[0xc];
 };
 
-class HandleManager;
 
 // src: PDB 1.10.155 (class template, method CreateHandle and its parameter)
 template <class T, class TManager>
@@ -223,24 +222,7 @@ extern TESObjectREFR* pPlayer_2;
 // the null handle (src: PDB 1.10.155)
 extern const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > BSUntypedPointerHandle_21_5_hNull;
 
-// src: PDB 1.10.155 (the class template, from its instance BSTSDMTraits<TESDataHandler, BSTSingletonSDMOpStaticBuffer<TESDataHandler> > (the parameter names are ours), the size, 0x1, gaps named by their offset)
-template <class T0, class T1>
-struct BSTSDMTraits
-{
-    unsigned char unknown000[0x1];
-};
 
-// src: PDB 1.10.155 (the class template, from its instance BSTSingletonSDMOpStaticBuffer<TESDataHandler> (the parameter names are ours), the destructor, the constructors, the copy assignment, the size, 0x1, gaps named by their offset)
-template <class T0>
-struct BSTSingletonSDMOpStaticBuffer
-{
-    BSTSingletonSDMOpStaticBuffer(const BSTSingletonSDMOpStaticBuffer<T0>&);
-    BSTSingletonSDMOpStaticBuffer();
-    ~BSTSingletonSDMOpStaticBuffer();
-    const BSTSingletonSDMOpStaticBuffer<T0>& operator=(const BSTSingletonSDMOpStaticBuffer<T0>&);
-
-    unsigned char unknown000[0x1];
-};
 
 // src: PDB 1.10.155 (the class template, from its instance BSTSingletonSDMBase<BSTSDMTraits<TESDataHandler, BSTSingletonSDMOpStaticBuffer<TESDataHandler> > > (the parameter names are ours), bases, the destructor, the constructors, the copy assignment, the size, 0x1, gaps named by their offset)
 template <class T0>
@@ -254,16 +236,6 @@ struct BSTSingletonSDMBase : public T0, private BSTSingletonSDMOpStaticBuffer<TE
     unsigned char unknown000[0x1];
 };
 
-// src: PDB 1.10.155 (the class template, from its instance BSTSingletonSDM<TESDataHandler, BSTSingletonSDMOpStaticBuffer> (the parameter names are ours), base, the destructor, the constructors, the size, 0x1, gaps named by their offset)
-template <class T0, template <class> class T1>
-struct BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T0, T1<T0> > >
-{
-    BSTSingletonSDM();
-    BSTSingletonSDM(const BSTSingletonSDM<T0, T1>&);
-    ~BSTSingletonSDM();
-
-    unsigned char unknown000[0x1];
-};
 
 // src: PDB 1.10.155 (the class template, from its instance NiTArray<TESObjectCELL*, NiTMallocInterface<TESObjectCELL*> > (the parameter names are ours), the destructor, the constructors, the copy assignment, parameter names, the size, 0x18, gaps named by their offset)
 template <class T0, class T1>

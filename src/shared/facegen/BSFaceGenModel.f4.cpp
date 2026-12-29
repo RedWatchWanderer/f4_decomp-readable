@@ -13,6 +13,10 @@
 #include "NiPointer.h"
 #include "NiPoint3.h"
 #include "NiTransform.h"
+#include "NiExtraData.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTHashMapTraits.h"
 
 // @f4 0x14067e8b0
 namespace ns_BSFaceGenModelMeshData_dtor {
@@ -22,19 +26,6 @@ namespace ns_BSFaceGenModelMeshData_dtor {
 // The destructor has no body of its own: it is the member destructors, run in
 // reverse order of declaration (spCharGenMorphs, hTri, spModel, spModelRoot).
 
-// Reference-counted pointer to a NiRefObject-derived object.
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;   // 0x0
-};
 
 
 namespace BSResource
@@ -199,12 +190,6 @@ public:
     volatile long uiRefCount;   // 00
 };
 
-// src: PC_PDB_2019 (BSNonReentrantSpinLock)
-class BSNonReentrantSpinLock
-{
-public:
-    volatile unsigned int uiLock;
-};
 
 // src: PC_PDB_2019 (BSFaceGenModel)
 class BSFaceGenModel : public NiRefObject
@@ -227,7 +212,6 @@ namespace ns_BSFaceGenModel_CreateNewMesh {
 class BSShaderMaterial;
 class BSShaderProperty;
 class MemoryManager;
-class NiExtraData;
 class NiObject;
 class NiObjectNET;
 bool BSFaceGenModel_CreateNewMesh(uint8_t *self,uint8_t *a1);
@@ -490,10 +474,7 @@ public:
     unsigned short VertexCount;
 };
 
-// The cloning process's two hash maps (bssystem scatter tables), reduced to what the stack copies use.
-struct BSTScatterTableDefaultKVStorage {};
 template<class K> struct BSTScatterTableDefaultHashPolicy {};
-template<class K, class V, class S> struct BSTScatterTableEntry;
 template<class E> struct BSTScatterTableHeapAllocator {};
 
 template<class K, class V, class S, class H, class A, unsigned int N>
@@ -531,8 +512,6 @@ public:
     typename Traits::Entry* pTable;
 };
 
-template<class K, class V>
-struct BSTHashMapTraits {};
 
 // A map from cloned objects: an empty traits base, then the table.
 template<class V>
@@ -908,21 +887,7 @@ namespace ns_BSFaceGenModelExtraData_ctor {
 // Types used by BSFaceGenModelExtraData::BSFaceGenModelExtraData, with the layouts the
 // 2019-10-20 PC development build reports. None of them is in include/ yet.
 
-class BSFixedString {
-public:
-    BSFixedString();                                // 0x141b41ca0
-    BSFixedString(const char* apsz);                // 0x141b41d40
-    BSFixedString(const BSFixedString& rOther);     // 0x141b41d70
 
-    const char* m_psz;                              // +0x0
-};
-
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    volatile long m_uiRefCnt;                       // +0x8
-};
 
 class NiExtraData {
 public:
@@ -934,20 +899,6 @@ public:
     NiExtraData* m_pNext;                           // +0x10
 };
 
-// The intrusive reference count is taken on construction, after the pointer is stored.
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(NULL) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject != NULL) {
-            _InterlockedIncrement(&m_pObject->m_uiRefCnt);
-        }
-    }
-
-    T* m_pObject;                                   // +0x0
-};
 
 class BSFaceGenModelMeshData : public NiRefObject {};
 
@@ -959,9 +910,6 @@ public:
     T* m_pObject;                                   // +0x0
 };
 
-struct BSNonReentrantSpinLock {
-    volatile long lLocked;                          // +0x0
-};
 
 class BSFaceGenModel : public NiRefObject {
 public:

@@ -21,13 +21,16 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "MagicTarget.h"
+#include "shared/HandleManager.h"
+#include "NiPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x1412e2370
 namespace ns_GameScript_HandlePolicy_GetHandleForObject {
 class Actor;
 class BGSInventoryItem;
 class ExtraDataList;
-class MagicTarget;
 class TESBoundObject;
 class TESForm;
 class TESObjectREFR;
@@ -113,7 +116,6 @@ struct HandleEntry {
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   typedef T ObjectType;
@@ -555,21 +557,8 @@ struct ActiveEffectList
     char cIterating;                                                         // 0x18
 };
 
-class TESObjectREFR;
 class BGSBaseAlias;
 
-// src: PC_PDB_2019 (TESForm, 0x20 bytes; the form type at +0x1a)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void* pSourceFiles;               // 0x08
-    unsigned int iFormFlags;          // 0x10
-    unsigned int iFormID;             // 0x14
-    unsigned short sInGameFormFlags;  // 0x18
-    unsigned char cFormType;          // 0x1a
-};
 
 TESForm* TESForm_GetFormByNumericID(unsigned int auiFormID);   // TESForm::GetFormByNumericID (a static member; the shared TESForm does not declare it)
 
@@ -609,12 +598,6 @@ public:
     unsigned char ucFlags;         // 0x10
 };
 
-// src: PC_PDB_2019 (TESObjectREFR, 0x110 bytes)
-class TESObjectREFR : public TESForm
-{
-public:
-    unsigned char unk020[0x110 - 0x20];
-};
 
 // src: PC_PDB_2019 (Actor: TESObjectREFR, then MagicTarget at +0x110)
 class Actor : public TESObjectREFR, public MagicTarget
@@ -803,10 +786,6 @@ struct BSTScatterTableEntry : public TKVStorage<TLookup, TStored>
     BSTScatterTableEntry* pNext;
 };
 
-template <class TEntry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 template <class TLookup, class TStored, template <class, class> class TKVStorage, class THashPolicy, class TAllocator, unsigned int uiMinSize>
 struct BSTScatterTableTraits
@@ -1319,34 +1298,7 @@ public:
     Handle kHandle;
 };
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class TESContainer;
 
@@ -1708,7 +1660,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned __int64 value, unsigned int seed);
 }
 
-struct BSTScatterTableDefaultKVStorage {};
 
 template <class K, class V, class Storage>
 struct BSTScatterTableEntry {
@@ -2452,33 +2403,7 @@ public:
     Handle kHandle;
 };
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class TESContainer;
 
@@ -2879,7 +2804,6 @@ bool PersistObject(uint64_t auiHandle) {
 // @f4 0x1412e5b40
 namespace ns_BSTArray_ForEach_FindActiveEffectFunctor {
 namespace BSContainer {enum ForEachResult {Stop,Continue};}
-class BSIntrusiveRefCounted {public:unsigned int uiRefCount;};
 class ActiveEffect:public BSIntrusiveRefCounted {public:virtual ~ActiveEffect();unsigned char omittedMembers[128];unsigned short usUniqueID;};struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class P=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {
  T* pPtr;
@@ -2950,7 +2874,6 @@ enum ForEachResult {
 };
 }
 
-class HandleManager;
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle {
@@ -3229,51 +3152,9 @@ namespace BSContainer
 	};
 }
 
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
 
-	void DecRefCount()
-	{
-		if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-		{
-			DeleteThis();
-		}
-	}
 
-	volatile long m_uiRefCount;
-};
 
-class TESForm
-{
-public:
-	virtual ~TESForm();
-
-	unsigned char pad08[0x20 - 8];
-};
-
-class TESObjectREFR : public TESForm, public NiRefObject
-{
-};
-
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer(T* apObject = 0) : m_pObject(apObject) {}
-	~NiPointer()
-	{
-		if (m_pObject)
-		{
-			m_pObject->DecRefCount();
-		}
-	}
-	operator T*() const { return m_pObject; }
-
-	T* m_pObject;
-};
 
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
@@ -3292,7 +3173,6 @@ public:
 	HANDLE Handle;
 };
 
-class HandleManager;
 
 template <class T, class MANAGER>
 class BSPointerHandleManagerInterface
@@ -3359,7 +3239,6 @@ public:
     uint32_t handle;
 };
 
-class TESObjectREFR;
 
 struct BSHandleRefObject {
     virtual ~BSHandleRefObject();

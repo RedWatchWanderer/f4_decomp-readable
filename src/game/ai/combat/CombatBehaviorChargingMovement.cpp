@@ -86,6 +86,24 @@
 #include "shared/RegistryKey.h"
 #include "shared/VtableObject.h"
 #include "shared/Zero_.h"
+#include "shared/CombatBehaviorAttacker.h"
+#include "shared/CombatBehaviorNode.h"
+#include "BSPointerHandle.h"
+#include "NiPointer.h"
+#include "shared/CombatTargetLocationSearch.h"
+#include "shared/CombatPathingSearchPolicyWithdraw.h"
+#include "shared/CombatPathRequestGeneric.h"
+#include "shared/CombatPathingGoalPolicyFindAttackLocation.h"
+#include "shared/CombatPathingGoalPolicyCharge.h"
+#include "shared/HandleManager.h"
+#include "ActorState.h"
+#include "BSFixedString.h"
+#include "shared/CombatSharedPathT.h"
+#include "shared/CombatPathingGoalPolicySearch.h"
+#include "shared/CombatPathingSearchPolicyCharge.h"
+#include "shared/CombatPathingSearchPolicyDistract.h"
+#include "shared/CombatPathingSearchPolicyFlank.h"
+#include "shared/BGSSaveGameBuffer.h"
 
 // @f4 0x140845f20
 namespace ns_CombatBehaviorChargingMovement_lambda_3917b636_operator_call {
@@ -530,7 +548,6 @@ void CombatBehaviorContextChargingMovement::ProcessEvent(const CombatActorHitEve
 
 // @f4 0x140846c10
 namespace ns_CombatBehaviorContextChargingMovement_ProcessEvent_CombatMeleeAttackEvent {
-class HandleManager;
 class BSHandleRefObject {
 public:
   virtual ~BSHandleRefObject() throw();
@@ -979,37 +996,8 @@ public:
     Handle kHandle;
 };
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-class HandleManager;
-class Actor;
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
 template <class T, class Manager>
@@ -1019,15 +1007,6 @@ public:
     __declspec(noalias) static bool GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer) throw();
 };
 
-// src: PC_PDB_2019 (Actor: its BSHandleRefObject at 0x20)
-class Actor
-{
-public:
-    void DecRefCount() { kHandleRefObject.DecRefCount(); }
-
-    char cFormData[0x20];
-    BSHandleRefObject kHandleRefObject;   // 0x20
-};
 
 extern const BSPointerHandle<Actor> BSUntypedPointerHandle_21_5_hNull;   // the invalid actor handle
 
@@ -2245,7 +2224,6 @@ public:
     bool CheckMoveTarget() const;
 };
 
-class CombatBehaviorAction {};
 
 template <class Context, class Action>
 class CombatBehaviorContextChild : public Action {
@@ -3041,14 +3019,6 @@ public:
 };
 
 
-class ActorState
-{
-public:
-    virtual ~ActorState();
-
-    unsigned int uiUnknown08;  // meaning unknown
-    unsigned int uiUnknown0C;  // meaning unknown
-};
 
 class BSMovementDataChangedEvent;
 class BSTransformDeltaEvent;
@@ -3237,7 +3207,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<Key, Value, Table<Key,
 {
 };
 
-class BSFixedString;
 class CombatDelegateBase;
 class CombatBehaviorTree;
 class CombatBehaviorThread;
@@ -4323,9 +4292,6 @@ public:
   static CombatPath *CreateRotatePath(Actor *, const NiPoint3 &,
                                       CombatFlagsT<__int64>) throw();
 };
-struct AITimer {
-  float fStartTime, fTargetTime;
-};
 class CombatBehaviorAnimate {
   NiPointer<CombatPath> spPath;
   NiPointer<CombatDisableActionController> spDisableActionController;
@@ -4547,37 +4513,7 @@ void CombatBehaviorAOEAttack_SaveGame(PairData* self, void* rhs)
 
 // @f4 0x14084c540
 namespace ns_CombatBehaviorAOEAttack_LoadGame {
-// A reference-counted engine object: vtable first, reference count second.
-struct NiRefObject {
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement((long*)&refCount); }
-    long DecRefCount() { return _InterlockedDecrement((long*)&refCount); }
-
-    long refCount;
-};
-
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* object) {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object)
-                object->IncRefCount();
-            m_pObject = object;
-            if (old) {
-                long count = old->DecRefCount();
-                if (count == 0)
-                    old->DeleteThis();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 struct Target {
     NiPointer<NiRefObject> m_first;
@@ -5199,7 +5135,6 @@ public:
     void* pPath;          // 10
 };
 
-class CombatTargetLocationSearch;
 class CombatChargingSearchData;
 
 // src: PC_PDB_2019 (CombatPathingSearchPolicyCharge)
@@ -6364,13 +6299,7 @@ void CombatBehaviorExpression_operator_cast_float_float_CombatBehaviorFunc1(Call
 
 // @f4 0x140854260
 namespace ns_CombatBehaviorFunc1_operator_cast_float_float {
-struct Actor; // opaque: only its address is passed on
 
-// src: PDB 1.10.155
-struct CombatBehaviorAttacker
-{
-    char m_reserved[8];
-};
 
 // src: PDB 1.10.155
 struct CombatBehaviorFunc1
@@ -7052,11 +6981,6 @@ Iter Arr::CombatBehaviorStack_Allocate_RandomChanceChildSelector() {
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorDynamicSelector {
 class CombatBehaviorThread;
 
-class CombatBehaviorNode
-{
-public:
-    char node;
-};
 
 class ConditionalChildSelector
 {
@@ -8524,7 +8448,6 @@ extern bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_
 template <unsigned A, unsigned B> struct BSUntypedPointerHandle {
   unsigned handle;
 };
-template <class T, class H> struct BSPointerHandle : H {};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 template <class T, class Allocator> class BSTArray;
 typedef BSTArray<ActorHandle, BSTArrayHeapAllocator> HandleList;
@@ -8786,7 +8709,6 @@ template void BSTArray<CombatNavmeshSearchNode, BSTArrayHeapAllocator>::Construc
 
 // @f4 0x140856cd0
 namespace ns_BSTArray_ConstructItems_CombatProblematicTargets {
-class TESObjectREFR;
 template<unsigned IndexBits, unsigned AgeBits>
 class BSUntypedPointerHandle {
 public:
@@ -9276,11 +9198,7 @@ class CombatBehaviorContextChargingMovement;
 template <class T, class MemberFunc>
 class CombatBehaviorMemberFunc { };
 
-template <class T>
-class CombatBehaviorExpression { };
 
-template <class Func, class Expr>
-class CombatBehaviorFunc1 { };
 
 // The 24 bytes the node copies out of its first parameter.
 struct CombatBehaviorSource {
@@ -18413,14 +18331,6 @@ Obj::Obj(void* a1, void* a2, const SrcBase* a3, void* a4)
 
 // @f4 0x14085f240
 namespace ns_CombatPathT_ctor_CombatBehaviorChargingMovement_2 {
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-};
 
 extern NiPoint3 NiPoint3_ZERO;
 extern const float CombatPath_DEFAULT_RADIUS;
@@ -18779,12 +18689,7 @@ template CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGene
 
 // @f4 0x14085f450
 namespace ns_CombatPathT_ctor_CombatBehaviorChargingMovement_4 {
-// src: PC_PDB_2019 0x14085f450
-class CombatCoveredPath {};
 template<class T> class CombatSharedPathT { public: CombatSharedPathT(); char pad[0xd0]; };
-class CombatPathingGoalPolicyWithdraw {}; class CombatPathingSearchPolicyWithdraw {};
-template<class G,class S> class CombatPathRequestGeneric {};
-class CombatPathDestinationLocation {};
 extern "C" float NiPoint3_ZERO; extern "C" float NiPoint3_ZERO_y;
 extern "C" float NiPoint3_ZERO_z; extern "C" float CombatPath_DEFAULT_RADIUS;
 extern "C" char CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw[];
@@ -19037,13 +18942,6 @@ public:
     char data[0x38];
 };
 
-// src: RTTI (CombatCoveredPath)
-class __declspec(novtable) CombatCoveredPath {
-public:
-    virtual ~CombatCoveredPath();
-    CombatCoveredPath(void* a, void* b) { CombatCoveredPath_ctor_Actor(this, a, b); }
-    char data[0x70];
-};
 
 // src: RTTI (CombatSharedPathT<Path>: a path plus shared data; the real constructor per Path)
 template <class Path>
@@ -19056,12 +18954,6 @@ public:
     char data[sizeof(Path) + 0x50];
 };
 
-// src: RTTI (CombatPathRequestFlight)
-class CombatPathRequestFlight {
-public:
-    void* request;
-    CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
-};
 
 // Search goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathSearchGoalData {
@@ -19081,11 +18973,6 @@ struct CombatPathAttackGoalData {
     void* data[19];
 };
 
-// src: RTTI (CombatPathingGoalPolicyFindAttackLocation)
-class CombatPathingGoalPolicyFindAttackLocation {
-public:
-    CombatPathAttackGoalData attack;
-};
 
 // Follow goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathFollowGoalData {
@@ -19102,7 +18989,6 @@ public:
 // src: RTTI (goal policies whose request copy is not inlined)
 class CombatPathingGoalPolicyReturnToCombatArea;
 class CombatPathingGoalPolicyInvestigateLocation;
-class CombatPathingGoalPolicyCharge;
 class CombatPathingSearchPolicyCharge;
 class CombatPathingGoalPolicyDistract;
 class CombatPathingSearchPolicyDistract;
@@ -19248,12 +19134,6 @@ public:
     Zero_ field10; char pad14[0x0C]; Range2_b r20; float f28; float f2c; void* field30; int field38;
 };
 
-class CombatCoveredPath : public CombatPath {
-public:
-    CombatCoveredPath();
-    virtual ~CombatCoveredPath();
-    char padCovered[0x38];
-};
 
 template <class T>
 class CombatSharedPathT : public T {
@@ -19300,20 +19180,7 @@ public:
     float radius;
 };
 
-class CombatPathDestinationRef : public CombatPathDestinationLocation {
-public:
-    CombatPathDestinationRef() : unk68(0) {}
-    virtual ~CombatPathDestinationRef();
-    int unk68;
-    Range2_b range6c;
-};
 
-class CombatPathDestinationActor : public CombatPathDestinationRef {
-public:
-    CombatPathDestinationActor() : unk78(0) {}
-    virtual ~CombatPathDestinationActor();
-    int unk78;
-};
 
 template <class Base, class Request, class Destination>
 class CombatPathT : public Base, public Request, public Destination {
@@ -19688,23 +19555,7 @@ public:
     char data[0x70];
 };
 
-// src: RTTI (CombatSharedPathT<Path>: a path plus shared data; the real constructor per Path)
-template <class Path>
-class __declspec(novtable) CombatSharedPathT {
-public:
-    virtual ~CombatSharedPathT();
-    CombatSharedPathT(void* a, void* b) { Construct(this, a, b); }
-    static void Construct(CombatSharedPathT<CombatPath>* path, void* a, void* b) { CombatSharedPathT_CombatPath_ctor_Actor(path, a, b); }
-    static void Construct(CombatSharedPathT<CombatCoveredPath>* path, void* a, void* b) { CombatSharedPathT_CombatCoveredPath_ctor_Actor(path, a, b); }
-    char data[sizeof(Path) + 0x50];
-};
 
-// src: RTTI (CombatPathRequestFlight)
-class CombatPathRequestFlight {
-public:
-    void* request;
-    CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
-};
 
 // Search goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathSearchGoalData {
@@ -19712,11 +19563,6 @@ struct CombatPathSearchGoalData {
     char data[0x50];
 };
 
-// src: RTTI (CombatPathingGoalPolicySearch)
-class CombatPathingGoalPolicySearch {
-public:
-    CombatPathSearchGoalData search;
-};
 
 // Attack-location goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathAttackGoalData {
@@ -19724,11 +19570,6 @@ struct CombatPathAttackGoalData {
     void* data[19];
 };
 
-// src: RTTI (CombatPathingGoalPolicyFindAttackLocation)
-class CombatPathingGoalPolicyFindAttackLocation {
-public:
-    CombatPathAttackGoalData attack;
-};
 
 // Follow goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathFollowGoalData {
@@ -19745,22 +19586,10 @@ public:
 // src: RTTI (goal policies whose request copy is not inlined)
 class CombatPathingGoalPolicyReturnToCombatArea;
 class CombatPathingGoalPolicyInvestigateLocation;
-class CombatPathingGoalPolicyCharge;
-class CombatPathingSearchPolicyCharge;
 class CombatPathingGoalPolicyDistract;
-class CombatPathingSearchPolicyDistract;
 class CombatPathingGoalPolicyFindTargetLocation;
 class CombatPathingGoalPolicyFlank;
-class CombatPathingSearchPolicyFlank;
 
-// src: RTTI (CombatPathingSearchPolicyWithdraw)
-class CombatPathingSearchPolicyWithdraw {
-public:
-    void* a;
-    void* b;
-    void* c;
-    void* d;
-};
 
 // src: RTTI (CombatPathRequestGeneric<Goal, Search>)
 template <class Goal, class Search>
@@ -19944,8 +19773,6 @@ CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyW
 // @f4 0x14085fbe0
 namespace ns_CombatPathT_ctor_CombatBehaviorChargingMovement_13 {
 // src: RTTI (all class names below)
-class CombatPathingGoalPolicyCharge;
-class CombatPathingSearchPolicyCharge;
 
 class CombatPath;
 void* CombatPath_ctor(CombatPath* path, void* owner, void* pathingData) throw();
@@ -19971,40 +19798,9 @@ public:
     char data[0x30];
 };
 
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& src) : x(src.x), y(src.y), z(src.z) {}
 
-    float x, y, z;
-};
 
-struct CombatPathDestination
-{
-    NiPoint3 location;   // 08
-    void*    pCell;      // 18
-    float    fRadius;    // 20
-};
 
-class CombatPathDestinationRef : public CombatPathDestination
-{
-public:
-    virtual ~CombatPathDestinationRef();
-
-    uint32_t refHandle;  // 28
-    struct Offset
-    {
-        uint32_t x, y;
-    } offset;            // 2C
-};
-
-class CombatPathDestinationActor : public CombatPathDestinationRef
-{
-public:
-    virtual ~CombatPathDestinationActor();
-
-    uint32_t actorHandle;  // 38
-};
 
 template <class Path, class Request, class Destination>
 class CombatPathT : public Path, public Request, public Destination
@@ -20417,7 +20213,6 @@ public:
 
 class CombatObject;
 class CombatObjectSaveLoadManager;
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 
 template <class T, class Manager, class SaveBuffer, class LoadBuffer>

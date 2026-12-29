@@ -11,6 +11,9 @@
 #include <new>
 #include "Actor.h"
 #include "NiTransform.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/CFilter.h"
+#include "shared/ActorHandle.h"
 
 // @f4 0x1400178d0
 namespace ns_BGSProcedureRange_UpdateSpeed {
@@ -224,15 +227,6 @@ bool BGSProcedureRangeExecState_IsWaypointInvalid(Container* self, Query* q)
 // @f4 0x140018da0
 namespace ns_BGSProcedureRangeExecState_EnumerateWaypointsWithinCylinderForActor {
 
-// A point in space.  src: PC_PDB_2019 NiPoint3
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& arPt) : x(arPt.x), y(arPt.y), z(arPt.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 // A point on a navmesh.  src: PC_PDB_2019 BSNavmeshWaypoint
 struct BSNavmeshWaypoint {
@@ -295,13 +289,6 @@ public:
 
 class ScrapHeap;
 
-// The scrap-heap allocator of an object arena.  src: PC_PDB_2019 BSTObjectArenaScrapAllocBase
-class BSTObjectArenaScrapAllocBase {
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    ScrapHeap* pScrapHeap;
-};
 
 // src: PC_PDB_2019 BSTObjectArenaScrapAlloc
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
@@ -397,7 +384,6 @@ struct Unknown_Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-class Actor;
 
 // The running state of a range procedure.  src: PC_PDB_2019 BGSProcedureRangeExecState
 class BGSProcedureRangeExecState {
@@ -500,10 +486,6 @@ public:
   };
   NiBound(const NiPoint3 &center, float radius)
       : m_kCenter(center), m_fRadius(radius) {}
-};
-class CFilter {
-public:
-  unsigned uiFilter;
 };
 
 // The two virtual calls use the actor as their first argument.
@@ -652,7 +634,6 @@ float BGSProcedureRangeExecState::EvalWaypointForActor(
 
 // @f4 0x1400197e0
 namespace ns_RangeLeaderInfo_AddFollower {
-class Actor;
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle {
@@ -768,10 +749,6 @@ struct ActorState {
   }
   bool DoGetMoveModeBits(unsigned short mask) const;
   float IMovementState_NormalizeSpeed(float speed) const;
-};
-struct ActorHandle {
-  unsigned value;
-  ActorHandle(const ActorHandle &h) : value(h.value) {}
 };
 struct RangeActor {
   char reference[0x128];

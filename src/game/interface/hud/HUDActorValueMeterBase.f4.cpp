@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSTEventSink.h"
 
 // @f4 0x140a0db00
 #pragma push_macro("SF_INLINE")
@@ -191,12 +192,6 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// A receiver of one kind of event.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 struct ApplyColorUpdateEvent;
 
 // The Scaleform callbacks an object takes.  src: PC_PDB_2019 (class name)

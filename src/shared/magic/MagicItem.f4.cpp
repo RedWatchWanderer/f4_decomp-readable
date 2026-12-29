@@ -3,6 +3,11 @@
 #include "IKeywordFormBase.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "TESForm.h"
+#include "shared/EffectSetting.h"
+#include "MemoryManager.h"
+#include "shared/QueuedFile.h"
+#include "NiPointer.h"
 
 // @f4 0x140077740
 namespace ns_MagicItem_dtor {
@@ -91,13 +96,6 @@ public:
     virtual ~BaseFormComponent() {}
 };
 
-// src: PC_PDB_2019 (class name)
-class TESForm : public BaseFormComponent {
-public:
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
 
 // src: PC_PDB_2019 (class name)
 class TESObject : public TESForm {
@@ -138,7 +136,6 @@ public:
 };
 
 class EffectItem;
-class EffectSetting;
 
 // src: PC_PDB_2019 (layout)
 class MagicItem : public TESBoundObject, public TESFullName, public BGSKeywordForm {
@@ -165,7 +162,6 @@ MagicItem::~MagicItem()
 
 // @f4 0x140077e20
 namespace ns_MagicItem_LoadEffectItemList {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
@@ -187,7 +183,6 @@ public:
   static void AddCompileIndex(unsigned int &aiID, TESFile *apFile);
   static TESForm *GetFormByNumericID(unsigned int aiSearchID);
 };
-class EffectSetting : public TESForm {};
 
 class EffectItem {
 public:
@@ -265,7 +260,6 @@ class EffectItem : public Effect
 {
 };
 
-class EffectSetting;
 
 namespace BSContainer
 {
@@ -748,14 +742,6 @@ enum IO_TASK_PRIORITY
 {
 };
 
-// src: PC_PDB_2019 (QueuedFile, reduced: an IOTask, 0x60 bytes)
-class QueuedFile
-{
-public:
-    virtual ~QueuedFile();
-
-    char unk08[0x60 - 0x08];
-};
 
 namespace BSResource
 {
@@ -879,7 +865,6 @@ namespace AnimationSystemUtils
 // @f4 0x14007afa0
 namespace ns_BSTArray_Clear_BSModelDB_48 {
 class NiNode;
-template <class T> class NiPointer { public: T* m_pObject; };
 class BSFixedString {
 public:
     const char* data;

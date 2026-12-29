@@ -7,6 +7,7 @@
 #include "havok_base.h"
 #include <emmintrin.h>
 #include "shared/Less.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1418f9c70
 namespace ns_hknpNarrowPhaseTask_ThreadOutput_init {
@@ -34,7 +35,6 @@ class hkBlockStream : public hkBlockStreamBase::Stream
 {
 };
 
-struct hknpCollisionCache;
 class hknpCollisionCacheStream : public hkBlockStream<hknpCollisionCache>
 {
 };
@@ -239,38 +239,9 @@ template void hkAlgorithm::quickSort<hknpNarrowPhaseTask::ExistingPairsSubTask, 
 namespace ns_hkAlgorithm_quickSortRecursive_hknpNarrowPhaseTask {
 // src: PC_PDB_2019 0x1418fb370
 
-class hkBool {
-    char m_bool;
-public:
-    __forceinline hkBool() {}
-    __forceinline hkBool(bool b) : m_bool(static_cast<char>(b)) {}
-    __forceinline operator bool() const { return m_bool != 0; }
-};
 
-template <typename TYPE, uint32_t INVALID_VALUE, typename DISCRIMINANT>
-struct hkHandle {
-    TYPE m_value;
-    __forceinline hkHandle() {}
-    __forceinline hkHandle& operator=(hkHandle other) {
-        m_value = other.m_value;
-        return *this;
-    }
-};
 
-template <typename T>
-struct hkPadSpu {
-    T m_storage;
-    __forceinline hkPadSpu() {}
-    __forceinline void operator=(T val) { m_storage = val; }
-    __forceinline operator T() const { return m_storage; }
-};
 
-struct __declspec(align(16)) hkVector4f {
-    __m128 m_quad;
-    __forceinline void operator=(const hkVector4f& v) {
-        m_quad = v.m_quad;
-    }
-};
 
 struct hknpLinkUniqueId {};
 class hkBlockStreamBase { public: class __declspec(align(16)) Range { public: __m128i m_vec; }; };
@@ -1670,13 +1641,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[32];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {

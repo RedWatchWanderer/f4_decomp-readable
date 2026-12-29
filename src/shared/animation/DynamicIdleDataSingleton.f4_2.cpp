@@ -2,10 +2,12 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSReadWriteLock.h"
+#include "TESObjectREFR.h"
+#include "shared/BSStaticStringT.h"
 
 // @f4 0x14003a3c0
 namespace ns_DynamicIdleDataSingletonHelper_GetFilePath {
-class BSReadWriteLock;
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock *self);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock *self);
 extern void BSCRC32_GenerateCRC_2(unsigned &aiCRC, unsigned auiData, unsigned aInitialValue);
@@ -109,12 +111,6 @@ template <class T> struct Table {
   }
 };
 
-class TESObjectREFR;
-template <unsigned N> class BSStaticStringT {
-public:
-  char *pString;
-  unsigned short usLen, usMax;
-};
 extern bool DynamicIdleDataSingleton_GetRandomFileName(TESObjectREFR &arActor, BSScrapArray<BSFixedString> &arRandomFilenameA, BSStaticStringT<260> &arOutPath);
 extern BSStaticStringT<260> &BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(BSStaticStringT<260> *self, const char *apString);
 

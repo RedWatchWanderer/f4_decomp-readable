@@ -2,27 +2,13 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "NiRefObject.h"
+#include "MemoryManager.h"
 
 // @f4 0x141cfda20
 namespace ns_BSPSysSubTexModifier_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-class MemoryManager
-{
-public:
-    static MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    __declspec(nothrow) void* Allocate(size_t size, unsigned int alignment, bool aligned);
-
-protected:
-    static __declspec(nothrow) void UpdateInitState(char* buffer, unsigned int* fence);
-};
 
 enum MEM_CONTEXT : int
 {

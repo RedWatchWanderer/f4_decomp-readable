@@ -3,6 +3,31 @@
 #include "hkPlanarPrelude.h"
 #include "BSSpinLock.h"
 #include "hkMultiMap.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTSetKeyValuePolicy.h"
+#include "shared/BSTScatterTable.h"
+#include "shared/BSTScatterTableBase.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableTraits.h"
+#include "shared/hkBitFieldBase.h"
+#include "shared/hkBitFieldStorage.h"
+#include "shared/hkPtrAndInt.h"
+#include "shared/hkSignal2.h"
+#include "BSReadWriteLock.h"
+#include "hkAabb16.h"
+#include "shared/hkSignal.h"
+#include "shared/hkSlot.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpBroadPhase.h"
+#include "shared/hknpCollisionQueryContext.h"
+#include "shared/hknpConstraintIdDiscriminant.h"
+#include "shared/hknpDeactivationState.h"
+#include "shared/hknpQueryFilterData.h"
+#include "shared/hknpShapeQueryInfo.h"
+#include "shared/hknpSimulation.h"
+#include "hknpSolverInfo.h"
+#include "shared/hknpStepInput.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x141db4c10
 namespace ns_hknpClosestUniqueBodyIdHitCollector_addHit {
@@ -11,31 +36,19 @@ namespace ns_hknpClosestUniqueBodyIdHitCollector_addHit {
 // unit:   -Zi -Wall -WX -O2 -GF -Gm- -MD -GS- -fp:fast -Zc:wchar_t -Zc:forScope -YuBSHavokPCH.h -Gd -TP
 // source: BSHavok/hknpUniqueBodyIdHitCollector.cpp (submit form: comments, line map and layout checks left out; full header: hklayout.h)
 template<class T0> struct BSTScatterTableDefaultHashPolicy;
-template<class T0> struct BSTScatterTableHeapAllocator;
-template<class T0, class T1> struct BSTSetKeyValuePolicy;
-template<class T0, class T1, template<class, class> class T2, template<class> class T3, template<class> class T4, int V5> class BSTScatterTable;
-template<class T0> class BSTScatterTableBase;
-template<class T0, class T1, template<class, class> class T2> struct BSTScatterTableEntry;
 template<class T0> class BSTScatterTableKernel;
-template<class T0, class T1, template<class, class> class T2, class T3, class T4, int V5> struct BSTScatterTableTraits;
 template<class T0, template<class> class T1> class BSTSet;
 template<class T0> class BSTSetBase;
 template<class T0, template<class> class T1, template<class> class T2> struct BSTSetTraits;
-template<class T0> class hkBitFieldBase;
-template<class T0> struct hkBitFieldStorage;
 template<class T0> class hkBlockStream;
 template<class T0, class T1, int V2, class T3> struct hkFreeListArray;
 template<class T0> struct hkFreeListArrayElement;
-template<class T0, class T1, int V2> class hkPtrAndInt;
 template<class T0> struct hkSignal1;
-template<class T0, class T1> struct hkSignal2;
 template<class T0, class T1, class T2> struct hkSignal3;
 template<class T0> class hknpGrid;
-class BSReadWriteLock;
 struct _LIST_ENTRY;
 struct _RTL_CRITICAL_SECTION;
 struct _RTL_CRITICAL_SECTION_DEBUG;
-struct hkAabb16;
 class hkBitField;
 class hkBlockStreamAllocator;
 namespace hkBlockStreamBase {
@@ -61,9 +74,7 @@ class hkLocalFrame;
 class hkPrimaryCommandDispatcher;
 class hkRefCountedProperties;
 class hkSecondaryCommandDispatcher;
-struct hkSignal;
 struct hkSignal0;
-struct hkSlot;
 class hkTask;
 struct hkTaskGraph;
 class hkThreadLocalBlockStreamAllocator;
@@ -71,32 +82,22 @@ class hknpAction;
 class hknpActionManager;
 class hknpAllHitsCollector;
 class hknpBSWorld;
-class hknpBody;
 struct hknpBodyCinfo;
-struct hknpBodyId;
 struct hknpBodyIdBaseDiscriminant;
 struct hknpBodyIdPair;
 class hknpBodyManager;
-class hknpBodyQuality;
-struct hknpBodyQualityId;
 struct hknpBodyQualityIdBaseDiscriminant;
 class hknpBodyQualityLibrary;
-class hknpBroadPhase;
 class hknpBroadPhaseConfig;
 struct hknpClosestPointsQuery;
 class hknpClosestUniqueBodyIdHitCollector;
-struct hknpCollisionCache;
 class hknpCollisionCacheManager;
 class hknpCollisionCacheRange;
 class hknpCollisionCacheStream;
-struct hknpCollisionCacheType;
 class hknpCollisionDetector;
-struct hknpCollisionDispatchType;
 class hknpCollisionDispatcher;
 class hknpCollisionFilter;
-struct hknpCollisionFlags;
 class hknpCollisionQueryCollector;
-struct hknpCollisionQueryContext;
 class hknpCollisionQueryDispatcherBase;
 struct hknpCollisionQueryType;
 struct hknpCollisionResult;
@@ -104,11 +105,9 @@ class hknpCommandGrid;
 class hknpConstraint;
 class hknpConstraintAtomSolver;
 class hknpConstraintCinfo;
-struct hknpConstraintIdDiscriminant;
 class hknpConstraintManager;
 class hknpConstraintSolver;
 class hknpContactConstraintSolver;
-struct hknpContactSolverType;
 class hknpCsAtomJacGrid;
 class hknpCsAtomJacRange;
 class hknpCsContactJacGrid;
@@ -119,57 +118,37 @@ class hknpCsJacAndTempsRange;
 class hknpCsJacRange;
 class hknpDeactivatedIsland;
 class hknpDeactivationManager;
-struct hknpDeactivationState;
 class hknpDeactivationStepInfo;
 struct hknpDeactivationThreadData;
 class hknpEventDispatcher;
 struct hknpIdxRange;
 struct hknpImmediateConstraintIdDiscriminant;
-class hknpInplaceTriangleShape;
 class hknpInternalCommandProcessor;
 struct hknpIslandIdDiscriminant;
-class hknpMaterial;
-struct hknpMaterialId;
 struct hknpMaterialIdBaseDiscriminant;
 class hknpMaterialLibrary;
-class hknpModifier;
-class hknpModifierManager;
-class hknpMotion;
 struct hknpMotionCinfo;
-struct hknpMotionId;
 struct hknpMotionIdBaseDiscriminant;
 class hknpMotionManager;
-class hknpMotionProperties;
-struct hknpMotionPropertiesId;
 struct hknpMotionPropertiesIdBaseDiscriminant;
 class hknpMotionPropertiesLibrary;
 class hknpNullShapeTagCodec;
 class hknpPostCollideTask;
 class hknpPostSolveTask;
-struct hknpQueryFilterData;
-class hknpShape;
 struct hknpShapeCastQuery;
 class hknpShapeManager;
-struct hknpShapeQueryInfo;
 class hknpShapeSignals;
 class hknpShapeTagCodec;
-class hknpSimulation;
 class hknpSimulationContext;
-class hknpSimulationThreadContext;
 class hknpSolverData;
 struct hknpSolverIdDiscriminant;
-struct hknpSolverInfo;
 class hknpSolverStepInfo;
 class hknpSolverSumVelocity;
 class hknpSolverVelocity;
 class hknpSpaceSplitter;
 struct hknpSpaceSplitterData;
-struct hknpStepInput;
 class hknpSurfaceVelocity;
-class hknpThreadSafetyCheck;
-class hknpTriangleShape;
 class hknpUniqueBodyIdHitCollector;
-class hknpWeldingModifier;
 class hknpWorld;
 struct hknpWorldCinfo;
 struct hknpWorldSignals;
@@ -182,21 +161,9 @@ public:
 	int m_hints;
 	hkSimdFloat32 m_earlyOutThreshold;
 };
-struct hknpBodyId : public hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>
-{
-	hknpBodyId() {}
-	explicit hknpBodyId(int value) : hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>(value) {}
-	hknpBodyId(const hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>& handle) : hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>(handle) {}
-};
 struct hknpCollisionQueryType
 {
 	enum Enum {};
-};
-struct hknpMaterialId : public hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>
-{
-	hknpMaterialId() {}
-	explicit hknpMaterialId(int value) : hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>(value) {}
-	hknpMaterialId(const hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>& handle) : hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>(handle) {}
 };
 struct hknpCollisionResult
 {

@@ -1,6 +1,8 @@
 // Functions of bsscript/BSScriptUnlinkedTypes in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "shared/BSTArrayIterator.h"
+#include "BSScrapArray.h"
 
 // @f4 0x1427902a0
 namespace ns_BSTArray_ForEach_FunctionDebugInfo {
@@ -11,23 +13,6 @@ namespace BSContainer {
     };
 }
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-private:
-    T* pCurrent;
-};
 
 // src: PC_PDB_2019 (class and member names)
 template <class T, class Allocator>
@@ -74,15 +59,6 @@ namespace BSContainer {
 
 class ScrapHeap;
 
-// The scrap-heap block of a BSTArray: its heap, then the data and capacity.  src: PC_PDB_2019 (class and member names)
-class BSScrapArrayAllocator {
-public:
-    void Deallocate();
-
-    ScrapHeap* pScrapHeap;
-    void* data;
-    uint32_t capacity;
-};
 
 // BSTArrayBase::~BSTArrayBase (shared code, called by placeholder as BSTArray.h says)
 void BSTArrayBase_dtor(BSTArrayBase* apBase);

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include <new>
+#include "shared/BShkNonTransformController.h"
 
 // @f4 0x142ab3df0
 namespace ns_init_registerFadeController {
@@ -13,7 +14,6 @@ public:
     const char* data;
 };
 
-class BShkNonTransformController;
 class BGShkMatFadeController;
 
 // Creates objects of one interface.  src: RTTI

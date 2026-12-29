@@ -5,6 +5,10 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "shared/BGSSaveGameBuffer.h"
+#include "shared/BGSObjectInstance.h"
+#include "BSFixedString.h"
+#include "shared/BGSEquipIndex.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -30,7 +34,6 @@ namespace MagicSystem { enum CastingSource; }
 class BGSInventoryItem { public: class Stack; };
 struct BGSBehaviorRootData;
 class BGSLoadGameBuffer;
-class BGSSaveGameBuffer;
 class BipedAnim;
 class BSTempEffect;
 class ExtraDataList;
@@ -61,7 +64,6 @@ class bhkNiCollisionObject;
 class bhkRigidBody;
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
-class BGSObjectInstance;
 class BGSObjectInstanceExtra;
 class BGSOutfit;
 class BGSAnimationSequencer;
@@ -74,7 +76,6 @@ class BGSFootstepSet;
 struct BSModelDB;
 class BSEventNotifyControl;
 class BSFaceGenNiNode;
-class BSFixedString;
 class BShkbAnimationGraph;
 class BSAnimationGraphManager;
 class BSMultiBoundNode;
@@ -113,7 +114,6 @@ enum ITEM_REMOVE_REASON;
 enum IO_TASK_PRIORITY;
 class NiTransform;
 class NiPoint3A;
-enum BGSEquipIndex;
 struct BSAnimationUpdateData;
 
 // src: PDB 1.10.155 (enumeration TEMP_EFFECT_TYPE)

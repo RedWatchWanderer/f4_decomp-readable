@@ -10,6 +10,7 @@
 #include <string.h>
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "Modifiers.h"
 
 // @f4 0x140e257e0
 namespace ns_Modifiers_ctor_ActorValueStorage {
@@ -215,11 +216,6 @@ private:
     volatile uint32_t lockState;
 };
 
-struct Modifiers {
-    float permanent;
-    float temporary;
-    float damage;
-};
 
 template <class Value>
 struct ActorValueEntry {
@@ -292,12 +288,6 @@ extern "C" bool ActorValueStorage_IsEmpty(TargetStruct* self)
 
 // @f4 0x140e25b10
 namespace ns_ActorValueStorage_GetBaseActorValue {
-struct BSReadWriteLock {
-    void LockForRead();
-    void UnlockRead();
-    uint32_t owner;
-    volatile long count;
-};
 struct BSAutoReadLock {
     BSAutoReadLock(BSReadWriteLock& l) : p(&l) { p->LockForRead(); }
     ~BSAutoReadLock() { if (p) p->UnlockRead(); }
@@ -435,9 +425,6 @@ bool LocalActorValueStorage::ActorValueStorage_GetBaseValueAt(const ActorValueIn
 
 // @f4 0x140e25ec0
 namespace ns_ActorValueStorage_GetModifiers {
-struct BSReadWriteLock {
-    uint8_t data[8];
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();
@@ -452,9 +439,6 @@ struct ReadLockGuard {
     }
 };
 
-struct Modifiers {
-    float fModifiers[3];
-};
 
 struct ModifierEntry {
     uint32_t avCode;
@@ -1030,20 +1014,6 @@ bool Unknown_Array::CopyTo(Unknown_Array& other) const
 
 // @f4 0x140e26ee0
 namespace ns_BSTArray_CopyTo_Modifiers {
-struct Modifiers
-{
-    Modifiers& operator=(const Modifiers& arSource)
-    {
-        fA = arSource.fA;
-        fB = arSource.fB;
-        fC = arSource.fC;
-        return *this;
-    }
-
-    float fA;
-    float fB;
-    float fC;
-};
 
 template <class T1, class T2>
 struct BSTTuple
@@ -1395,10 +1365,6 @@ Iterator PointerArray::BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocato
 
 // @f4 0x140e27940
 namespace ns_BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_RemoveAt {
-// Modifiers  // src: PDB 1.10.155
-struct Modifiers {
-    float fModifiers[3];
-};
 
 // BSTTuple<unsigned int, Modifiers>  // src: PDB 1.10.155
 struct BSTTuple {
@@ -1481,9 +1447,6 @@ Iterator PointerArray::BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocato
 
 // @f4 0x140e27a70
 namespace ns_BSTArray_RemoveFast_BSTTuple_Modifiers_BSTArrayIterator {
-struct Modifiers {
-    float fModifiers[3];
-};
 template<class A, class B> struct BSTTuple { A first; B second; };
 typedef BSTTuple<unsigned, Modifiers> ModifierEntry;
 

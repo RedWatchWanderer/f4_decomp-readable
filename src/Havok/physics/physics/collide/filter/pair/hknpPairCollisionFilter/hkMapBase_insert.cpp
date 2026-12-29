@@ -1,13 +1,9 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
 
 // Havok hknpTypes.h: body handle, 0x7fffffff = invalid
 struct hknpBodyIdBaseDiscriminant {}; typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant> hknpBodyIdBase;
-struct hknpBodyId : public hknpBodyIdBase
-{
-	hknpBodyId() {}
-	explicit hknpBodyId(int i) : hknpBodyIdBase(i) {}
-};
 
 // Havok hknpPairCollisionFilter.h
 class hknpPairCollisionFilter

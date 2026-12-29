@@ -3,6 +3,8 @@
 #include <intrin.h>
 #include <math.h>
 #include <cmath>
+#include "shared/HandleManager.h"
+#include "NiPoint3.h"
 
 // @f4 0x1406f3470
 namespace ns_BGSProcedureSandbox_InitExecState {
@@ -138,7 +140,6 @@ struct HandleEntry
 
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -180,7 +181,6 @@ class IPackageDataAIWorldLocationHandle;
 class TESWorldSpace;
 class TESObjectCELL;
 class BGSWorldLocation;
-struct NiPoint3;
 
 // The location a procedure works around (slot order from the game's location vtables).
 class IAIWorldLocation

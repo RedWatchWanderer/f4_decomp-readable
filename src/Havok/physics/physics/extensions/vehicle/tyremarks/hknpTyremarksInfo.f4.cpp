@@ -1,6 +1,8 @@
 // Functions of Havok/physics/physics/extensions/vehicle/tyremarks/hknpTyremarksInfo in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141f947f0
 namespace ns_hknpTyremarksInfo_ctor_hknpVehicleData {
@@ -30,69 +32,10 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;  // hkContainerHeapAllocator::s_alloc
 
-// src: Havok (hkResult)
-struct hkResult
-{
-    hkResult() {}
-    hkResult(int value) : m_enum(value) {}
 
-    int m_enum;
-};
 
-// src: Havok (hkArrayUtil)
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-};
 
-// src: Havok (hkContainerHeapAllocator)
-struct hkContainerHeapAllocator
-{
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
-// src: Havok (hkArray<T, Allocator>, reduced)
-template <class T, class Allocator>
-class hkArray
-{
-public:
-    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
-
-    int getSize() const { return m_size; }
-    int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
-    T& operator[](int i) { return m_data[i]; }
-
-    void reserve(hkMemoryAllocator& alloc, int n)
-    {
-        if (getCapacity() < n) {
-            int cap2 = 2 * getCapacity();
-            int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
-        }
-    }
-
-    void setSize(int n)
-    {
-        reserve(Allocator::get(), n);
-        m_size = n;
-    }
-
-    T* m_data;                 // 00
-    int m_size;                // 08
-    int m_capacityAndFlags;    // 0c
-};
-
-// src: Havok (hkReferencedObject)
-class hkReferencedObject
-{
-public:
-    hkReferencedObject() : m_referenceCount(1), m_memSizeAndFlags(0xffff) {}
-    virtual ~hkReferencedObject();
-
-    short m_referenceCount;             // 08
-    unsigned short m_memSizeAndFlags;   // 0a
-};
 
 // src: PC_PDB_2019 (hknpVehicleData, reduced)
 class hknpVehicleData : public hkReferencedObject
@@ -167,11 +110,6 @@ public:
 };
 extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-struct hkResult { hkResult() {} hkResult(int e) : m_enum(e) {} int m_enum; };
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
 struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };   // hkContainerTempAllocator::s_alloc
 struct hkContainerTempAllocator { static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; } };
 template <typename T>

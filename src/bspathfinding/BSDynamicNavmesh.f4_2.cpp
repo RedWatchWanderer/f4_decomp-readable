@@ -7,6 +7,11 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "shared/TESChildCell.h"
+#include "shared/NavMeshInfo.h"
+#include "NiRefObject.h"
+#include "NiPointer.h"
+#include "TESFileContainer.h"
+#include "TESForm.h"
 
 // @f4 0x1424d6ab0
 namespace ns_DynamicNavmesh_dtor {
@@ -139,7 +144,6 @@ public:
 	T* pObject;
 };
 
-class NavMeshInfo;
 
 class BSThread
 {
@@ -219,38 +223,9 @@ public:
     }
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long refCount;
-    void DecRefCount() {
-        const unsigned newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-};
 
 class BSNavmeshObstacleData : public NiRefObject {};
-template<class T>
-class NiPointer {
-    T* ptr;
-public:
-    ~NiPointer() {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-};
 
-class TESFileContainer;
-class TESForm {
-public:
-    virtual ~TESForm();
-    TESFileContainer* SourceFiles;
-    unsigned iFormFlags, iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 class BSNavmesh {
 public:
     virtual ~BSNavmesh();
@@ -269,7 +244,6 @@ public:
     }
 };
 
-class NavMeshInfo;
 class DynamicNavmesh {
 public:
     class BuildThread {
@@ -318,18 +292,6 @@ public:
     }
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    void* SourceFiles;
-    unsigned iFormFlags, iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
-class TESChildCell {
-public:
-    virtual void* GetChildCell() = 0;
-};
 struct BSIntrusiveRefCounted { long refCount; };
 class BSNavmesh : public BSIntrusiveRefCounted {
 public:

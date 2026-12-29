@@ -10,6 +10,9 @@
 #include "BSSpinLock.h"
 #include <xmmintrin.h>
 #include "shared/BSTArrayIterator.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "shared/ObjectSlot.h"
 
 // @f4 0x14204d5b0
 namespace ns_BSScaleformRenderer_dtor {
@@ -121,11 +124,6 @@ public:
     virtual void BeginFrame() = 0;
 };
 
-template <class T>
-class BSTEventSource {
-public:
-    char pad[0x58];
-};
 
 template <class T>
 class ScaleformPtr {
@@ -782,10 +780,6 @@ struct Object
     virtual void unknown008();
 };
 
-struct ObjectSlot
-{
-    Object* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_DepthStencilBuffer_ctor(ObjectSlot* slot, Object* object)
 {
@@ -1976,8 +1970,6 @@ namespace ns_BSTArray_Add_SFRendererInitializedEvent {
 // src: PC_PDB_2019 0x14204ebf0
 
 struct SFRendererInitializedEvent;
-template <class T>
-class BSTEventSink;
 
 // The engine's dynamic array.  The allocator's block sits at the start, the
 // element count (BSTArrayBase) behind it.
@@ -2484,8 +2476,6 @@ template Matrix2x4<float>& Matrix2x4<float>::Prepend(const Matrix2x4<float>& m);
 namespace ns_BSTArray_RemoveFast_SFRendererInitializedEvent {
 struct SFRendererInitializedEvent;
 
-template <class T>
-class BSTEventSink;
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase

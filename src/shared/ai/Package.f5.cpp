@@ -4,6 +4,9 @@
 #include <math.h>
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "shared/HandleManager.h"
+#include "BSHandleRefObject.h"
+#include "BSTEventSource.h"
 
 // @f4 0x14071bb70
 namespace ns_TESPackage_IsActorAtSecondLocation {
@@ -180,7 +183,6 @@ bool TESPackage::IsActorAtSecondLocation(Actor *apMobileObject, Actor *apPackage
 // @f4 0x14071bff0
 namespace ns_TESPackage_IsActorAtRefTarget {
 class TESWorldSpace;
-class HandleManager;
 class DoorTeleportData;
 class BGSLocation;
 class Actor;
@@ -201,24 +203,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes, the members of TESPackage start at 20)
 // src: modding-community layout (the members; IsHeadingMarker in virtual slot 1E of 4A)
@@ -390,24 +374,6 @@ public:
     const NiPoint3& AIProcess_GetFurnitureEntryPosition();
 };
 
-// src: RTTI (BSTEventSource<Event>, 58 bytes)
-// src: modding-community layout (a lock, three arrays of sinks and a flag)
-template <class Event>
-class BSTEventSource
-{
-public:
-    uint64_t lock;                          // 00
-    void* pSinks;                           // 08
-    uint64_t uiSinksCapacity;               // 10
-    uint64_t uiSinksCount;                  // 18
-    void* pPendingRegisters;                // 20
-    uint64_t uiPendingRegistersCapacity;    // 28
-    uint64_t uiPendingRegistersCount;       // 30
-    void* pPendingUnregisters;              // 38
-    uint64_t uiPendingUnregistersCapacity;  // 40
-    uint64_t uiPendingUnregistersCount;     // 48
-    uint64_t uiNotifying;                   // 50
-};
 
 // src: PC_PDB_2019 (Actor: base sub-objects and members up to pCurrentProcess)
 // src: modding-community layout (virtual slots C6 and up are its own)

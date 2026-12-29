@@ -8,6 +8,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "shared/Vector4.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141946560
 namespace ns_hkMath_quadReciprocal_hkcdWingedEdge {
@@ -261,7 +262,6 @@ namespace ns_hkcdWingedEdge_find2ClosestMultiTriangles {
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 #define g_vectorfConstants g_vectorfConstants_2
 
-class hkcdVertex : public hkVector4f {};
 
 class hkcdWingedEdge {
 public:
@@ -442,13 +442,7 @@ namespace ns_hkcdWingedEdge_addTetrahedron {
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
 
-class hkcdVertex;
 class hkcdWingedEdge;
-// havok/source/geometry/internal/types/hkcdvertex.h:14  (size 0x10)
-class hkcdVertex : public hkVector4f
-{
-public:
-};
 // Havok/geometry/internal/types/hkcdwingededge.h:29  (size 0x4300)
 class hkcdWingedEdge
 {

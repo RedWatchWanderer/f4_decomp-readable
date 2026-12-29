@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "Actor.h"
 #include "MagicTarget.h"
+#include "BSTSingletonImplicit.h"
 
 // MagicTarget::GetTargetAsActor (0x140c6cc60); the shared MagicTarget header does not declare it.
 Actor* MagicTarget_GetTargetAsActor(MagicTarget* pThis);
@@ -21,11 +22,6 @@ public:
     ActorValueInfo* pHealth;        // +0xd8
 };
 
-template <class T> class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 class ActiveEffect
 {

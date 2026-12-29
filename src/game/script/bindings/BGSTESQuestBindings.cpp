@@ -16,6 +16,8 @@
 #include "shared/NiRefObj.h"
 #include "shared/PapyrusVariable.h"
 #include "shared/Sink.h"
+#include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x141448cb0
 namespace ns_BGSTESQuestBindings_lambda_3917b636_operator_call {
@@ -373,18 +375,6 @@ enum Severity
 }
 } // namespace BSScript
 
-// src: PC_PDB_2019 (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned int GetFormID() const { return iFormID; }
-
-    void* SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-};
 
 enum QUEST_OBJECTIVE_STATE
 {
@@ -616,7 +606,6 @@ void GameScript_BindTESQuestTypeToScript(Holder* holder)
 
 // @f4 0x141449980
 namespace ns_GameScript_BindTESQuestToScript {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
@@ -1403,11 +1392,6 @@ bool BGSTESQuestBindings_lambda_310c7095_helper_func_cdecl(ManagedObject* const&
 
 // @f4 0x14144aea0
 namespace ns_BSScript_Internal_CreateVarFromValue_BGSBaseAlias {
-// A pooled string handle.
-struct BSFixedString
-{
-    const char* data;                // 0x00
-};
 
 // Returns the handle's text.
 const char* BSFixedString_QString(const BSFixedString* string);

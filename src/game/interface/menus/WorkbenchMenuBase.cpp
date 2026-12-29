@@ -13,6 +13,11 @@
 #include "shared/EntryManager.h"
 #include "shared/ManagedObject.h"
 #include "shared/SortedRange.h"
+#include "TESForm.h"
+#include "shared/BSISoundDescriptor.h"
+#include "shared/BSAudioManager.h"
+#include "TESObjectREFR.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140be9ff0
 namespace ns_WorkbenchMenuBase_lambda_3917b636_operator_call {
@@ -470,10 +475,7 @@ void WorkbenchMenuBase_PreDisplay(Object* apArg1)
 
 // @f4 0x140beafb0
 namespace ns_WorkbenchMenuBase_PlayCraftingUseSound {
-class TESForm;
 class BGSSoundDescriptorForm;
-class BSISoundDescriptor;
-class BSAudioManager;
 struct ExtraResolutionData;
 
 struct BSSoundHandle {
@@ -767,8 +769,6 @@ namespace ns_WorkbenchMenuBase_UpdateMenu {
 // src: PC_PDB_2019 0x140bebe90
 // WorkbenchMenuBase::UpdateMenu
 
-class TESForm;
-class TESObjectREFR;
 class NiRTTI;
 class NiCamera;
 class NiAVObject;
@@ -1226,21 +1226,6 @@ struct RemoveItemData {
     void* pRotate;
 };
 
-struct BSHandleRefObject {
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    unsigned int m_uiRefCount;
-
-    void IncRefCount() {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    void DecRefCount() {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 class TESObjectREFR {
 public:

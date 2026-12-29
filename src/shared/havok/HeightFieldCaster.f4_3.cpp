@@ -1,6 +1,8 @@
 // Functions of shared/havok/HeightFieldCaster in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "hkPlanarPrelude.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1400654f0
 namespace ns_HeightFieldCaster_dtor {
@@ -36,17 +38,6 @@ public:
         struct { uint16_t m_referenceCount; uint16_t m_memSizeAndFlags; };
     };
 };
-template <class T>
-class hkRefPtr {
-public:
-    ~hkRefPtr() {
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = 0;
-    }
-    T* m_pntr;
-};
-class TESObjectREFR;
 struct BSTObjectArenaScrapAlloc {};
 template <class T> class BSTScrapSet { public: struct Entry {}; };
 template <class K, class V, class E, class A, int N, int M>

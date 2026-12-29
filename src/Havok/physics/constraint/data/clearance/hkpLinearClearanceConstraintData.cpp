@@ -6,6 +6,7 @@
 #include <emmintrin.h>
 #include <math.h>
 #include <stdint.h>
+#include "havok_base.h"
 
 // @f4 0x141f730b0
 namespace ns_hkpLinearClearanceConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag {
@@ -31,51 +32,14 @@ Obj* hkpLinearClearanceConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag(Obj* s
 
 // @f4 0x141f730e0
 namespace ns_hkpLinearClearanceConstraintData_ctor {
-// Havok 2013/2014 constraint atom layouts.
-struct hkVector4f
-{
-    __m128 m_quad;
-
-    void setZero()
-    {
-        m_quad = _mm_setzero_ps();
-    }
-};
 
 extern "C" const unsigned char hkpLinearClearanceConstraintData_vftable[];
 extern "C" const hkVector4f g_vectorfConstants_29_m128_f32_0;
 extern "C" const hkVector4f g_vectorfConstants_30_m128_f32_0;
 extern "C" const hkVector4f g_vectorfConstants_31_m128_f32_0;
 
-struct hkMatrix3f
-{
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
 
-    void setIdentity()
-    {
-        m_col0.m_quad = g_vectorfConstants_29_m128_f32_0.m_quad;
-        m_col1.m_quad = g_vectorfConstants_30_m128_f32_0.m_quad;
-        m_col2.m_quad = g_vectorfConstants_31_m128_f32_0.m_quad;
-    }
-};
 
-struct hkRotationf : hkMatrix3f
-{
-};
-
-struct hkTransformf
-{
-    hkRotationf m_rotation;
-    hkVector4f m_translation;
-
-    void setIdentity()
-    {
-        m_rotation.setIdentity();
-        m_translation.setZero();
-    }
-};
 
 struct hkpConstraintAtom
 {
@@ -88,16 +52,6 @@ struct __declspec(align(16)) hkpSetLocalTransformsConstraintAtom : hkpConstraint
     hkTransformf m_transformB;
 };
 
-struct hkBool
-{
-    char m_bool;
-
-    hkBool& operator=(bool b)
-    {
-        m_bool = (char)b;
-        return *this;
-    }
-};
 
 struct hkpConstraintMotor;
 
@@ -247,40 +201,6 @@ public:
     virtual ~hkBaseObject() throw() {}
 };
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual ~hkReferencedObject() throw() {}
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void deleteThisReferencedObject();   // 0x18
-
-    void removeReference()
-    {
-        if (m_memSizeAndFlags)
-        {
-            long expected;
-            long updated;
-            do
-            {
-                expected = m_refAndSize;
-                updated = (((expected - 1) ^ expected) & 0xffff) ^ expected;
-            } while (_InterlockedCompareExchange(&m_refAndSize, updated, expected) != expected);
-            if ((updated & 0xffff) == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union
-    {
-        volatile long m_refAndSize;
-        struct
-        {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-    };
-};
 
 template <class T>
 class hkRefPtr
@@ -552,22 +472,9 @@ int hkpLinearClearanceConstraintData_getType()
 
 // @f4 0x141f73830
 namespace ns_hkpLinearClearanceConstraintData_isValid {
-// src: PC_PDB_2019 0x141f73830
-class hkBool
-{
-public:
-    hkBool(bool b) : m_bool(b) {}
-    char m_bool;
-};
 
 extern float real_3727c5ac; // 1e-5f
 
-class hkRotationf
-{
-public:
-    bool isOrthonormal(float epsilon = real_3727c5ac) const;
-    float m_cols[12];
-};
 
 class hkpConstraintData
 {

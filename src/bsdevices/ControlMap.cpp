@@ -10,6 +10,12 @@
 #include <type_traits>
 #include <intrin.h>
 #include "shared/CountedList.h"
+#include "shared/FixedString.h"
+#include "Setting.h"
+#include "shared/Scratch.h"
+#include "BSTSingletonSDM.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141b27830
 namespace ns_ControlMap_ctor {
@@ -139,11 +145,6 @@ Manager::~Manager()
 
 // @f4 0x141b27d50
 namespace ns_ControlMap_RemapButton {
-struct Scratch
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
 
 void     BSFixedString_ctor(Scratch* scratch); // constructor
 void     BSFixedString_dtor(Scratch* scratch); // destructor
@@ -432,43 +433,17 @@ private:
     BSReadWriteLock& lock;
 };
 
-// src: PC_PDB_2019
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer {};
 
-template <class T, class Storage>
-struct BSTSDMTraits : Storage {};
 
 template <class Traits>
 struct BSTSingletonSDMBase : Traits {};
 
-template <class T, template <class> class Storage>
-struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Storage<T>>> {
-    static T* GetSingleton();
-};
 
 // src: PC_PDB_2019
 namespace UserEvents {
 enum INPUT_CONTEXT_ID : int;
 }
 
-// src: PC_PDB_2019 (array iterator type)
-template <class T>
-class BSTArrayConstIterator {
-public:
-    explicit BSTArrayConstIterator(const T* current) : current(current) {}
-    ~BSTArrayConstIterator() {}
-
-    const T& operator*() const { return *current; }
-    bool operator!=(const BSTArrayConstIterator& rhs) const { return current != rhs.current; }
-    BSTArrayConstIterator& operator++() {
-        ++current;
-        return *this;
-    }
-
-private:
-    const T* current;
-};
 
 // src: PC_PDB_2019 (array type); reasoned iterator names
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -1096,11 +1071,7 @@ public:
 
 // bodies of the game's out-of-line copies 0x140011fe0 and 0x1400248f0
 
-template <class T> struct BSTSingletonSDMOpStaticBuffer {};
-template <class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
-template <class T, template <class> class Storage>
-struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Storage<T> > > {};
 
 class ControlMap : public BSTSingletonSDM<ControlMap, BSTSingletonSDMOpStaticBuffer> {
 public:
@@ -1235,7 +1206,6 @@ void ControlMap_DoPS3AcceptButtonSwap()
 
 // @f4 0x141b2a730
 namespace ns_ArrayPartitionRecursive_ControlMap {
-class BSFixedString { const char* data; };
 
 class ControlMap {
 public:
@@ -1360,10 +1330,7 @@ template void BSTArray<ControlMap::LinkedMapping, BSTArrayHeapAllocator>::Constr
 
 // @f4 0x141b2a9d0
 namespace ns_Find_ControlMap_UserEventMapping_BSFixedString {
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
-class BSFixedString { const char* data; };
 
 class ControlMap {
 public:
@@ -1498,12 +1465,6 @@ unsigned int FindFirstGreaterEqualSorted<ControlMap::UserEventMapping, UserEvent
 
 // @f4 0x141b2ab50
 namespace ns_FindFirstGreaterEqualSorted_ControlMap_UserEventMapping_int_bool {
-// Types used by ControlMap::UserEventMapping that the shared headers do not declare.
-class BSFixedString
-{
-public:
-    const char* data; // 0x00
-};
 
 namespace UserEvents
 {
@@ -1754,10 +1715,6 @@ Item* ControlMap_InputContext_ctor(Item* object)
 namespace ns_ControlMap_LinkedMapping_ctor {
 struct StringEntry;
 
-struct FixedString
-{
-    StringEntry* entry;
-};
 
 void BSFixedString_ctor_2(FixedString* destination, const FixedString* source);
 
@@ -2266,10 +2223,6 @@ uint32_t UserEvents_INPUT_CONTEXT_IDArray::AddUninitialized()
 namespace ns_BSTArray_ControlMap_LinkedMapping_BSTArrayHeapAllocator_Clear {
 struct StringPoolEntry;
 
-struct FixedString
-{
-    StringPoolEntry* entry;
-};
 
 void BSFixedString_dtor(FixedString* string);
 
@@ -2766,16 +2719,7 @@ __int64 init_sControlsRemapFile()
 
 // @f4 0x142bfd6f0
 namespace ns_atexit_sControlsRemapFile {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* sControlsRemapFile;

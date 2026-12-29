@@ -7,13 +7,15 @@
 #include <intrin.h>
 #include <new.h>
 #include <string.h>
+#include "Actor.h"
+#include "shared/IBSTCreator.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x140f64c80
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_LoadResponseDefinition_ActorAnimationResponseDictionaryLookup {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 
-class Actor;
 class DoNothingUnhandledPolicy
 {
 };
@@ -220,12 +222,6 @@ public:
     long iRefCount;   // 0x8
 };
 
-template <class FunctorType>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual FunctorType* Create();
-};
 
 typedef BSTSmartPointer<IHandlerFunctor<Actor, BSFixedString>> HandlerFunctorPointer;
 
@@ -236,9 +232,6 @@ struct HandlerEntry
     HandlerEntry* pNext;
 };
 
-struct NoOpPreviousValueFunctor
-{
-};
 
 extern HandlerEntry BSTScatterTableKernel_deadbeef_IHandlerFunctor_Actor;   // BSTScatterTableKernel_deadbeef_IHandlerFunctor_Actor
 
@@ -577,7 +570,6 @@ namespace ns_LoadResponseDefinition_MapResponseLookup {
 // response via the map lookup functor, and constructs the resulting BSResponse object.
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 
-class Actor;
 class DoNothingUnhandledPolicy
 {
 };
@@ -796,12 +788,6 @@ public:
     long iRefCount;   // 0x8
 };
 
-template <class FunctorType>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual FunctorType* Create();
-};
 
 typedef BSTSmartPointer<IHandlerFunctor<Actor, BSFixedString>> HandlerFunctorPointer;
 
@@ -812,9 +798,6 @@ struct HandlerEntry
     HandlerEntry* pNext;
 };
 
-struct NoOpPreviousValueFunctor
-{
-};
 
 extern HandlerEntry BSTScatterTableKernel_deadbeef_IHandlerFunctor_Actor;   // BSTScatterTableKernel_deadbeef_IHandlerFunctor_Actor
 

@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "shared/SubgraphIdentifier.h"
 
 namespace BSStringPool
 {
@@ -48,10 +49,6 @@ struct TESRace
     BGSBehaviorGraphModel m1;       // +0x318
 };
 
-struct SubgraphIdentifier
-{
-    uint64_t ulIdentifier;
-};
 
 struct BGSBehaviorRootData
 {

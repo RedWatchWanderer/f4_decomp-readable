@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTEventSink.h"
 
 // The animation-data-setup event; only its name is needed here.
 // src: RTTI (EventSource<AnimationDataSetupEvent>)
@@ -82,12 +83,6 @@ struct BSTSingletonSDM {
 
 }  // namespace BSTGlobalEvent
 
-// A listener of one event type.  src: RTTI (BSTEventSink<KillSDMEvent>)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual BSEventNotifyControl ProcessEvent(const Event& ev, BSTEventSource<Event>* src) = 0;
-};
 
 namespace BSTGlobalEvent {
 

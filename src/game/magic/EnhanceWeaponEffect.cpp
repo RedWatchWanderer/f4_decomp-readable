@@ -16,6 +16,8 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/PointerPair.h"
+#include "shared/BGSEquipIndex.h"
+#include "BSTEventSink.h"
 
 // @f4 0x140d22510
 namespace ns_EnhanceWeaponEffect_lambda_3917b636_operator_call {
@@ -599,14 +601,6 @@ bool EnhanceWeaponEffect_lambda_24ea6ca6_operator_call(uint64_t *argument1,int64
 
 // @f4 0x140d22e10
 namespace ns_EnhanceWeaponEffect_lambda_fe513496_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -768,11 +762,6 @@ namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_72db9b91
 class EnchantmentItem;
 class MagicItem;
 
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;
-};
 
 enum CastingSource
 {
@@ -1357,7 +1346,6 @@ Object* EnhanceWeaponEffect_ctor(Object* apThis)
 
 // @f4 0x140d23880
 namespace ns_BSTEventSink_ActorInventoryEvent_scalar_deleting_dtor {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
@@ -1515,12 +1503,6 @@ public:
 
 struct ActorInventoryEvent;
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 class AIProcess
 {
@@ -1678,11 +1660,6 @@ public:
     Actor* GetTargetAsActor();
 };
 
-template <class T> class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 struct ActorInventoryEvent;
 
 class ActiveEffect
@@ -2002,12 +1979,6 @@ public:
 
 struct ActorInventoryEvent;
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 class AIProcess
 {

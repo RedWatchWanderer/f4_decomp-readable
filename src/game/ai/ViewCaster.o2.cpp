@@ -4,15 +4,10 @@
 #include "NiPoint3.h"
 #include "AIProcess.h"
 #include "hkPlanarPrelude.h"
+#include "NiPointer.h"
 
 // @f4 0x1409e03a0
 namespace ns_ViewCaster_IsCameraLookingAtTeammate {
-template<class T>
-class NiPointer {
-public:
-    T* m_pObject;
-    T* operator->() const { return m_pObject; }
-};
 
 class TESObjectREFR {
 public:

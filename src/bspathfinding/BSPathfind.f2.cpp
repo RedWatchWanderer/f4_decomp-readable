@@ -15,6 +15,8 @@
 #include <float.h>
 #include "BSScrapArray.h"
 #include "shared/SavedContext.h"
+#include "shared/FindTriangleForLocationFilter.h"
+#include "shared/BSPathingActorAttributes.h"
 
 // @f4 0x14248c560
 namespace ns_FindTriangleForLocationFilterCheckDeltaZ_IsValidTri {
@@ -35,11 +37,6 @@ struct Navmesh {
     NavmeshTriangle* triangles;
 };
 
-// src: RTTI
-struct FindTriangleForLocationFilter {
-    virtual ~FindTriangleForLocationFilter();
-    virtual bool IsValidTri(const NiPoint3& location, const Navmesh* navmesh, uint16_t triangle, const NiPoint3& point);
-};
 
 // src: RTTI
 struct FindTriangleForLocationFilterCheckDeltaZ : FindTriangleForLocationFilter {
@@ -191,41 +188,6 @@ bool FindTriangleForLocationWaterFilter::IsValidTri(const NiPoint3& arLocation, 
 
 // @f4 0x14248e1a0
 namespace ns_BSPathing_CheckLineOfSightRadius_BSPathfind {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3 operator-(const NiPoint3 &p) const {
-    return NiPoint3(x - p.x, y - p.y, z - p.z);
-  }
-  NiPoint3 operator+(const NiPoint3 &p) const {
-    return NiPoint3(x + p.x, y + p.y, z + p.z);
-  }
-  NiPoint3 operator*(float s) const { return NiPoint3(x * s, y * s, z * s); }
-  NiPoint3 &operator+=(const NiPoint3 &p) {
-    x += p.x;
-    y += p.y;
-    z += p.z;
-    return *this;
-  }
-  NiPoint3 Cross(const NiPoint3 &p) const {
-    return NiPoint3(y * p.z - z * p.y, z * p.x - x * p.z, x * p.y - y * p.x);
-  }
-  void Unitize() {
-    float length = sqrtf(x * x + y * y + z * z);
-    if (length > 1.0e-6f) {
-      float inv = 1.0f / length;
-      x *= inv;
-      y *= inv;
-      z *= inv;
-    } else {
-      x = 0;
-      y = 0;
-      z = 0;
-    }
-  }
-};
 extern const NiPoint3 NiPoint3_UNIT_Z, NiPoint3_ZERO;
 extern float fPseudoSweptSegmentMinObstacleWidth_uValue_str;
 extern __declspec(thread) unsigned etMemContextS;
@@ -695,12 +657,6 @@ public:
     unsigned char pad4c[0x04];
 };
 
-class BSPathingActorAttributes
-{
-public:
-    float fRadius;                // 0x00
-    unsigned char pad04[0x1c];
-};
 
 class BSPathingRequest : public BSIntrusiveRefCounted
 {
@@ -786,32 +742,6 @@ bool BSPathing::AdjustPathEndTangent(const BSPathingRequest& arRequest, BSPathin
 
 // @f4 0x142492330
 namespace ns_BSPathing_BuildStraightPath {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  __forceinline void Unitize() {
-    float length = sqrtf(x * x + y * y + z * z);
-    if (length > 1e-6f) {
-      float inv = 1.0f / length;
-      x *= inv;
-      y *= inv;
-      z *= inv;
-    } else {
-      x = 0;
-      y = 0;
-      z = 0;
-    }
-  }
-};
 extern const NiPoint3 NiPoint3_ZERO;
 class BSNavmesh {
 public:

@@ -14,6 +14,10 @@
 #include "hkMultiMap.h"
 #include <intrin.h>
 #include "shared/AlwaysMatchFunctor.h"
+#include "BSTArray_inst.h"
+#include "TESObjectREFR.h"
+#include "shared/BSTArrayIterator.h"
+#include "BSTEventSink.h"
 
 // @f4 0x140ed0030
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_2dc2248e {
@@ -162,19 +166,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // When a say-once topic was last said.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (12 bytes)
 struct SayOnceTimeStampStruct {
@@ -374,19 +365,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A faction.  src: RTTI
 class TESFaction;
@@ -656,7 +634,6 @@ void BSTScatterTableBase_ForEachImpl_lambda_be787e3e(EffectTargetMap* apTable) /
 // @f4 0x140ed0730
 namespace ns_BSTScatterTableBase_ForEachImpl_CheckForQuestTargetsUpdateFunctor {
 class TESQuest : public TESForm {};
-class TESObjectREFR;
 class TESQuestTarget
 {
 public:
@@ -669,19 +646,6 @@ struct ConditionCheckParams
     void InitFromForm(const TESForm*);
 };
 
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* entry) : pEntry(entry) {}
-    BSTArrayIterator(const BSTArrayIterator& other) : pEntry(other.pEntry) {}
-    bool operator!=(const BSTArrayIterator& other) const { return pEntry != other.pEntry; }
-    T& operator*() const { return *pEntry; }
-    BSTArrayIterator& operator++() { ++pEntry; return *this; }
-
-private:
-    T* pEntry;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -989,7 +953,6 @@ public:
 
 namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
 class PositionPlayerEvent;
-template<class Event> class BSTEventSink { public: virtual ~BSTEventSink(); };
 
 class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
 public:

@@ -20,6 +20,9 @@
 #include "shared/FactoryMapEntry.h"
 #include "shared/IBSTCreator.h"
 #include "shared/ManagedObject.h"
+#include "TESObjectREFR.h"
+#include "shared/BGSSaveLoadBuffer.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x140044900
 namespace ns_InitActionI_SaveGame {
@@ -447,17 +450,11 @@ void ExtraInitActions::RemoveAction(TESObjectREFR& arReference, InitActionI* apA
 
 // @f4 0x140044eb0
 namespace ns_ExtraInitActions_SaveGame {
-class TESObjectREFR;
 class BGSLoadFormBuffer;
 class ExtraInitActions;
 
 void BGSSaveGameBuffer_ExpandBuffer(void* apThis, unsigned int auiMinSize);
 
-// src: PDB 1.10.155
-struct BGSSaveLoadBuffer
-{
-    char* pBuffer;   // 00
-};
 
 // src: PDB 1.10.155
 struct BGSSaveGameBuffer
@@ -542,7 +539,6 @@ void ExtraInitActions::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 
 // @f4 0x140044f50
 namespace ns_ExtraInitActions_LoadGame {
-class TESObjectREFR;
 class BGSSaveFormBuffer;
 class ExtraInitActions;
 
@@ -573,17 +569,7 @@ protected:
     friend class ExtraInitActions;
 };
 
-template<class T> struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const = 0;
-};
 
-template<class T> class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 // Fixed-capacity hash map of creators keyed by type id.
 template<class K, class V, unsigned int N>
@@ -1233,7 +1219,6 @@ UintIBSTCreatorInitActionIEntry* UintIBSTCreatorInitActionIEntry::BSTScatterTabl
 
 // @f4 0x140045cb0
 namespace ns_ExtraInitActions_scalar_deleting_dtor {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -1576,15 +1561,6 @@ InitActionFactory& BSTSingletonImplicit<InitActionFactory>::QInstance()
 
 // @f4 0x140046150
 namespace ns_ExtraDataList_RemoveExtra_BSExtraData {
-// src: PC_PDB_2019 0x140046150
-struct BSReadWriteLock
-{
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct BSAutoWriteLock
 {

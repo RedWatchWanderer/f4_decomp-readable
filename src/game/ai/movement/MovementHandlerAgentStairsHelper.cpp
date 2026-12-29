@@ -11,6 +11,8 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/TwoPointers.h"
+#include "BSFixedString.h"
+#include "shared/MovementAgent.h"
 
 // @f4 0x140f3a780
 namespace ns_MovementHandlerAgentStairsHelper_lambda_3763db3e_ctor {
@@ -449,10 +451,8 @@ bool MovementHandlerAgentStairsHelper_lambda_3a13a112_helper_func_cdecl(ManagedO
 
 // @f4 0x140f3ad80
 namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentStairsHelper {
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class MovementAgent;
 class MovementHandlerAgentStairsHelper;
 
 // The interface of a factory that creates objects of type T.  src: RTTI

@@ -10,6 +10,9 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "shared/BGSSceneAction.h"
+#include "shared/HandleManager.h"
+#include "BSHandleRefObject.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1402c8460
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -217,7 +220,6 @@ struct Unknown_Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-class TESForm;
 class BGSScene;
 class TESQuest;
 
@@ -314,7 +316,6 @@ void BGSSceneActionStartScene::Copy(BGSSceneAction* apCopy)
 
 // @f4 0x1402c89e0
 namespace ns_BGSSceneActionStartScene_FindScene {
-class HandleManager;
 class BGSScene;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -336,29 +337,7 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
-
-// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 // src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 // Holds the pointer only: the reference it stands for is dropped by BSScopedHandleRef below.
@@ -528,16 +507,6 @@ public:
     }
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 struct BSHandleEntry
 {

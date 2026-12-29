@@ -26,6 +26,8 @@
 #include "shared/Sorter.h"
 #include "shared/TESMagicTargetForm.h"
 #include "shared/Visitor.h"
+#include "shared/ScatterEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x1402dad70
 namespace ns_BGSSoundKeywordMapping_ctor {
@@ -776,7 +778,6 @@ namespace BSCRC32
 template <class K, class V> struct BSTScatterTableDefaultKVStorage;
 template <class K, class V, template <class, class> class S> struct BSTScatterTableEntry;
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 template <class K, class V, template <class, class> class S, class Hash, class Alloc, unsigned int N>
 struct BSTScatterTableTraits
@@ -1243,7 +1244,6 @@ int BSTScatterTableBase_ForEachImpl_lambda_5c8ec54b(EntryTable* table, Visitor* 
 
 // @f4 0x1402dc3b0
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_40111c93 {
-struct Visitor;
 uint32_t BGSSoundKeywordMapping_lambda_40111c93_operator_call(Visitor* visitor, void* item);
 
 // One slot of the set: the item and the chain link, which is null while the slot is free.
@@ -1987,7 +1987,6 @@ void* BSTScatterTable_ctor_BGSKeyword(void* apThis)
 
 // @f4 0x1402dcee0
 namespace ns_BSTScatterTableBase_ctor_uint_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -3350,14 +3349,6 @@ void BSTScatterTableBase_Rehash_BGSSoundKeywordMapping(Table_BSTScatterTableBase
 
 // @f4 0x1402de420
 namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_SetAllocSize {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -3378,12 +3369,6 @@ void Array::BSTArray_BGSKeyword_BSScrapArrayAllocator_SetAllocSize(uint32_t coun
 
 // @f4 0x1402de470
 namespace ns_BSTScatterTableKernel_SetAt_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

@@ -4,6 +4,9 @@
 #include <new>
 #include <xmmintrin.h>
 #include "shared/hkbGeneratorPartitionInfo.h"
+#include "hkPlanarPrelude.h"
+#include "shared/hkbEventBase.h"
+#include "shared/hkbEventProperty.h"
 
 // @f4 0x141eecc60
 #pragma push_macro("HK_FORCE_INLINE")
@@ -32,13 +35,6 @@ enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
 struct hkResult {
     hkResult(hkResultEnum b) : m_enum(b) {}
     hkResultEnum m_enum;
-};
-// Havok's untyped array helpers.  src: modding community (Buffout 4 PDB)
-struct hkArrayUtil {
-    // src: PC_PDB_2019 (bound name)
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-    // src: PC_PDB_2019 (bound name)
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
 };
 // The thread-local slot of the thread's memory router.  src: reasoned
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -261,22 +257,6 @@ public:
     void* m_syncInfo;                           // +78
     uint64_t pad80;
 };
-// Havok's one-byte boolean.  src: modding community (Buffout 4 PDB)
-class hkBool {
-public:
-    HK_FORCE_INLINE hkBool() {}
-    HK_FORCE_INLINE hkBool(bool b) { m_bool = static_cast<char>(b); }
-    HK_FORCE_INLINE operator bool() const { return m_bool != 0; }
-    char m_bool;
-};
-// Havok's enum stored in a smaller integer.  src: modding community (Havok headers)
-template <typename ENUM, typename STORAGE>
-class hkEnum {
-public:
-    HK_FORCE_INLINE hkEnum() {}
-    HK_FORCE_INLINE hkEnum(ENUM e) { m_storage = static_cast<STORAGE>(e); }
-    STORAGE m_storage;
-};
 class hkbEventPayload : public hkReferencedObject {
 };
 class hkbEventSender;
@@ -437,46 +417,6 @@ public:
     };
 };
 
-// A counted reference to a Havok object.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkRefPtr {
-public:
-    hkRefPtr() : m_pntr(0) {}
-    HK_FORCE_INLINE hkRefPtr(const hkRefPtr& rp)
-    {
-        if (rp.m_pntr)
-            rp.m_pntr->addReference();
-        m_pntr = rp.m_pntr;
-    }
-    HK_FORCE_INLINE hkRefPtr& operator=(T* e)
-    {
-        if (e)
-            e->addReference();
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = e;
-        return *this;
-    }
-    HK_FORCE_INLINE hkRefPtr& operator=(const hkRefPtr& rp)
-    {
-        if (rp.m_pntr)
-            rp.m_pntr->addReference();
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = rp.m_pntr;
-        return *this;
-    }
-    HK_FORCE_INLINE void setAndDontIncrementRefCount(T* e)
-    {
-        if (m_pntr && m_pntr != e)
-            m_pntr->removeReference();
-        m_pntr = e;
-    }
-    T* val() const { return m_pntr; }
-    T* operator->() const { return m_pntr; }
-    operator T*() const { return m_pntr; }
-    T* m_pntr;
-};
 
 // Havok's dynamic array.  src: modding community (Buffout 4 PDB)
 template <class T, class Allocator = hkContainerHeapAllocator>
@@ -539,17 +479,6 @@ public:
 };
 class hkbEventPayload : public hkReferencedObject {
 };
-// An event with its payload.  src: modding community (Buffout 4 PDB)
-class hkbEventBase {
-public:
-    HK_FORCE_INLINE hkbEventBase(int id) { m_id = id; }
-    int m_id;
-    hkRefPtr<hkbEventPayload> m_payload;
-};
-class hkbEventProperty : public hkbEventBase {
-public:
-    HK_FORCE_INLINE hkbEventProperty(const hkbEventProperty& other) : hkbEventBase(other.m_id) { m_payload = other.m_payload.val(); }
-};
 // A node that makes a pose.  src: modding community (Buffout 4 PDB)
 class hkbGenerator : public hkbNode {
 protected:
@@ -562,14 +491,6 @@ public:
 class hkbTransitionEffect : public hkReferencedObject {
 };
 class hkbCustomIdSelector : public hkReferencedObject {
-};
-// Havok's one-byte boolean.  src: modding community (Buffout 4 PDB)
-class hkBool {
-public:
-    HK_FORCE_INLINE hkBool() {}
-    HK_FORCE_INLINE hkBool(bool b) { m_bool = static_cast<char>(b); }
-    HK_FORCE_INLINE operator bool() const { return m_bool != 0; }
-    char m_bool;
 };
 // The state machine.  src: PC_PDB_2019 (class name)
 class hkbStateMachine {
@@ -665,17 +586,6 @@ public:
     }
 };
 
-template <class T>
-struct hkRefPtr {
-    T* m_pntr;
-
-    __forceinline ~hkRefPtr() {
-        if (m_pntr) {
-            m_pntr->removeReference();
-        }
-        m_pntr = 0;
-    }
-};
 
 template <class T>
 struct hkPodArray {

@@ -7,6 +7,8 @@
 #include <math.h>
 #include "shared/NavmeshSearchEdgeLengthFilter.h"
 #include "shared/NavmeshSearchLedgeFilter.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/INavmeshSearchFilterSet.h"
 
 // @f4 0x1425266f0
 namespace ns_BSPathBuilder_FindClosestOpenEdge {
@@ -167,11 +169,6 @@ extern void IPathBuilderTracker_Error(IPathBuilderTracker* tracker, const char* 
 
 class NullPathBuilderTracker : public IPathBuilderTracker {};
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class BSPathingRequest {
 public:
@@ -369,10 +366,6 @@ struct NavmeshSearchAvoidNodeFilter {
   }
 };
 class BSPathingRequest;
-struct INavmeshSearchFilterSet {
-public:
-  virtual ~INavmeshSearchFilterSet();
-};
 class BSNavmeshSearchFilters : public INavmeshSearchFilterSet {
 public:
   BSNavmeshSearchFilters(
@@ -392,12 +385,6 @@ public:
 extern char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[], BSTArrayBase_IAllocatorFunctor_vftable[], FindTriangleForLocationFilter_vftable[];
 extern void BSTArrayBase_ctor(BSTArrayBase *);
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase *, const void *, unsigned, unsigned);
-class BSScrapArrayAllocator {
-public:
-  void *heap, *data;
-  unsigned capacity;
-  void Deallocate();
-};
 template <class T>
 class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
   struct Functor {

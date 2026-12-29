@@ -4,17 +4,17 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
 #include "hkPlanarPrelude.h"
+#include "shared/hkCachedHashMap.h"
+#include "shared/hkStringMapOperations.h"
+#include "shared/hkTypeInfo.h"
 
 template<class T0, class T1> class hkStringMap;
-template<class T0, class T1> class hkCachedHashMap;
 class hkClass;
 class hkClassEnum;
 class hkClassNameRegistry;
 class hkCustomAttributes;
 class hkPackfileData;
 class hkResource;
-struct hkStringMapOperations;
-class hkTypeInfo;
 class hkTypeInfoRegistry;
 class hkResource : public hkReferencedObject
 {
@@ -31,9 +31,6 @@ public:
         const char* name;   // 0x0
         void** location;   // 0x8
     };
-};
-struct hkStringMapOperations
-{
 };
 template<> class hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator>
 {
@@ -76,16 +73,6 @@ public:
     hkArray<hkResource::Export,hkContainerHeapAllocator> m_exports;   // 0x78
     hkArray<hkResource::Import,hkContainerHeapAllocator> m_imports;   // 0x88
     hkArray<hkVariant,hkContainerHeapAllocator> m_postFinishObjects;   // 0x98
-};
-class hkTypeInfo
-{
-public:
-    const char* m_typeName;   // 0x0
-    const char* m_scopedName;   // 0x8
-    void* m_finishLoadedObjectFunction;   // 0x10; function pointer of unrecorded signature
-    void* m_cleanupLoadedObjectFunction;   // 0x18; function pointer of unrecorded signature
-    const void* m_vtable;   // 0x20
-    unsigned __int64 m_size;   // 0x28
 };
 class hkClassNameRegistry : public hkReferencedObject
 {

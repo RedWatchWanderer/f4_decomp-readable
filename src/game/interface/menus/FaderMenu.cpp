@@ -15,6 +15,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "shared/BSGFxShaderFXTarget.h"
 
 // @f4 0x14126d4e0
 namespace ns_FaderMenu_dtor {
@@ -89,7 +90,6 @@ uint64_t FaderMenu_dtor(const ObservedLayout1* typed1)
 
 // @f4 0x14126d580
 namespace ns_FaderMenu_ProcessMessage {
-class BSGFxShaderFXTarget;
 
 namespace Scaleform {
 namespace GFx {

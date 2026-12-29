@@ -3,6 +3,9 @@
 #include <intrin.h>
 #include <new>
 #include "TESForm.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x1402f7c70
 namespace ns_BGSObjectInstance_SaveGame_BSPointerHandle {
@@ -27,7 +30,6 @@ public:
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 };
 
-class BGSSaveGameBuffer;
 
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
@@ -72,10 +74,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -88,9 +86,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];

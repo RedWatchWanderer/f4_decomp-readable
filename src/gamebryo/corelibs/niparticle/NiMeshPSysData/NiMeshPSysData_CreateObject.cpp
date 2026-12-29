@@ -1,8 +1,8 @@
 #include "f4_common.h"
+#include "NiObject.h"
 
 class MemoryManager;
 class NiMeshPSysData;
-class NiObject;
 class MemoryManager {
     friend class ::NiMeshPSysData;
 public:

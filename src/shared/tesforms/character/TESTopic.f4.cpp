@@ -14,6 +14,9 @@
 #include "shared/BGSOpenCloseForm.h"
 #include "shared/FormFactoryBase.h"
 #include "shared/TESMagicTargetForm.h"
+#include "BaseFormComponent.h"
+#include "BSTArray_inst.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1406189c0
 namespace ns_TESTopic_ctor {
@@ -44,11 +47,6 @@ public:
     // src: PC_PDB_2019 (bound name)
     TESBoundAnimObject();
     virtual ~TESBoundAnimObject();
-};
-// The base of the forms' parts.  src: PC_PDB_2019 (class name)
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
 };
 // A form's name.  src: PC_PDB_2019 (class name and field name)
 class TESFullName : public BaseFormComponent {
@@ -212,13 +210,6 @@ public:
     BSFixedStringCS sFullName;
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void ClearData();
-    char pad08[0x18];
-};
 
 class TESTopic;
 
@@ -658,7 +649,6 @@ struct MemoryContextScope
 };
 
 class TESTopicInfo;
-class TESObjectREFR;
 class TESCondition;
 struct ConditionCheckParams;
 
@@ -762,10 +752,6 @@ class TESQuest : public TESForm
 {
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 extern "C" TESObjectREFR* TESObjectREFR_pPlayerRefr;
 
@@ -934,17 +920,12 @@ void TESTopic::InitSDM()
 namespace ns_TESTopic_GetMatchingInfoHelper {
 class TESQuest;
 class TESGlobal;
-class TESObjectREFR;
 class BGSDialogueBranch;
 class BGSKeyword;
 class TESTopic;
 class TESTopicInfo;
 class ScrapHeap;
 
-struct BSTObjectArenaScrapAllocBase {
-    ScrapHeap *pScrapHeap;
-    BSTObjectArenaScrapAllocBase();
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
     void *Allocate(unsigned int auiSize) const;
@@ -1268,13 +1249,7 @@ TESTopicInfo *TESTopic::GetMatchingInfoHelper(TESQuest *apQuest, bool &abDisposi
 
 // @f4 0x14061ba30
 namespace ns_TESTopic_GetAllMatchingInfosHelper {
-class TESObjectREFR;
 class TESTopicInfo;
-class BSTObjectArenaScrapAllocBase {
-public:
-  void *heap;
-  BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
   void *Allocate(unsigned) const;
 };

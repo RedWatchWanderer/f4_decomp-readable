@@ -1,4 +1,5 @@
 #include "MemoryManager.h"
+#include "shared/BGSSaveLoadBuffer.h"
 
 class ScrapHeap {
 public:
@@ -30,10 +31,6 @@ unsigned int CompressBuffer(void *apInputBuffer, unsigned int auiInputBufferSize
                             unsigned int auiOutputBufferSize) throw();
 }
 
-class BGSSaveLoadBuffer {
-public:
-    char *pBuffer;
-};
 
 class BGSSaveGameBuffer {
 public:

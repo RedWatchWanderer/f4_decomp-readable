@@ -5,6 +5,8 @@
 #include "BSSimpleList.h"
 #include <windows.h>
 #include "shared/FormFactoryBase.h"
+#include "TESForm.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1404e29b0
 namespace ns_Script_CompileAndRun {
@@ -49,13 +51,6 @@ bool Script::CompileAndRun(ScriptCompiler* apCompiler, COMPILER_NAME aeCompilerI
 namespace ns_Script_CompilePartialScript {
 
 class TESFileArray;
-class TESForm : public BaseFormComponent {
-    const TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 struct SCRIPT_HEADER {
     uint32_t variableCount;
@@ -68,7 +63,6 @@ struct SCRIPT_HEADER {
 };
 
 class Script;
-class TESObjectREFR;
 enum COMPILER_NAME : int;
 class ScriptCompiler {
 public:
@@ -124,7 +118,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
 }
 
-class TESObjectREFR;
 
 void BSSimpleList_TESObjectREFR_RemoveAll(BSSimpleList<TESObjectREFR*>* apList, void (*apDeleter)(TESObjectREFR*, void*), void* apData);
 

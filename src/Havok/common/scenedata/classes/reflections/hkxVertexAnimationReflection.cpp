@@ -9,6 +9,8 @@
 #include "shared/ThreadData.h"
 #include "shared/ValueBuffer.h"
 #include "shared/hkObj.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141a98960
 namespace ns_cleanupLoadedObjecthkxVertexAnimationUsageMap {
@@ -57,7 +59,6 @@ void* getVtablehkxVertexAnimation()
 
 // @f4 0x141a989e0
 namespace ns_hkArrayUtil_destruct_hkxVertexDescription_ElementDecl {
-class hkStringPtr { public: ~hkStringPtr(); const char* m_stringAndFlag; };
 class hkxVertexDescription {
 public:
     struct ElementDecl {
@@ -126,13 +127,6 @@ public:
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 struct Elem
 {
@@ -307,13 +301,6 @@ public:
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 struct Elem
 {
@@ -358,41 +345,10 @@ template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 namespace ns_hkxVertexDescription_ElementDecl_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(uintptr_t)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    uint32_t m_refObjLocalStore;
-};
 
 void hkxVertexDescription_ElementDecl_operator_delete(void* p)
 {
@@ -507,12 +463,6 @@ public:
     virtual void bufFree(void* p, int numBytes);           // 0x20
 };
 
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-    const char* m_stringAndFlag;
-};
 
 struct hkxVertexDescription
 {
@@ -591,13 +541,6 @@ template struct hkArrayBase<Elem>;
 
 // @f4 0x141a98f70
 namespace ns_hkArrayBase_hkxVertexDescription_ElementDecl_clear {
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-
-    const char* m_stringAndFlag;
-};
 
 namespace hkArrayUtil
 {
@@ -653,13 +596,6 @@ public:
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 struct Elem
 {
@@ -718,22 +654,6 @@ struct Elem {
     uint32_t f;
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_UsageMap

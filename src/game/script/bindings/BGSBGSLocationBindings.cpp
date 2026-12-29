@@ -17,6 +17,7 @@
 #include "shared/ScatterEntry.h"
 #include "shared/ScatterTable.h"
 #include "shared/TableEntry.h"
+#include "MemoryManager.h"
 
 // @f4 0x1413aa5f0
 namespace ns_GameScript_mem_Location_AddLinkedLocation {
@@ -375,7 +376,6 @@ int GameScript_BindBGSLocationTypeToScript(ValueHolder* self)
 
 // @f4 0x1413aaf20
 namespace ns_GameScript_BindBGSLocationToScript {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
@@ -1047,12 +1047,6 @@ void BindScriptObjectToNative(BSScript::Object** object, const void* native, BSS
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSLocation_bool_BGSBGSLocationBindings {
 // Scatter-table lookup: finds the entry for a key in a bucket chain and copies out its byte value.
 
-struct ScatterEntry
-{
-    unsigned long long key;
-    unsigned char value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -1506,7 +1500,6 @@ struct ScatterTable
     Entry* entries;
 };
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -3905,10 +3898,6 @@ char* BSScript_ArrayWrapper_BGSLocation_QVariable(void* p0, char* p1)
 
 // @f4 0x1413aeb50
 namespace ns_BSTScatterTableBase_Rehash_BGSLocation_bool {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
 
 struct ScatterEntry
 {

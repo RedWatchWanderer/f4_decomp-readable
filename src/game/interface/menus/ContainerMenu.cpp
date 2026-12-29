@@ -17,6 +17,10 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/ReadWriteLock.h"
+#include "shared/ReferenceHandle.h"
+#include "BSExtraData.h"
+#include "shared/Form.h"
+#include "Setting.h"
 
 // @f4 0x1412635a0
 namespace ns_ContainerMenu_lambda_3917b636_operator_call {
@@ -78,10 +82,6 @@ struct ObjectReference
     }
 };
 
-struct ReferenceHandle
-{
-    uint32_t id;
-};
 
 extern Keyword* pPlayer_2;
 ReferenceHandle* TESObjectREFR_GetHandle(ObjectReference* reference, ReferenceHandle* handle);
@@ -357,20 +357,6 @@ void ContainerMenu_AddTempFusionCore(Object* apArg1)
 
 // @f4 0x141265c00
 namespace ns_ContainerMenu_RemoveTempItems {
-class BSHandleRefObject
-{
-public:
-	virtual void Unk00();
-	virtual void DeleteThis();  // 08
-
-	void DecRefCount()
-	{
-		if (((_InterlockedExchangeAdd(&refCount, -1) - 1) & 0x3FF) == 0)
-			DeleteThis();
-	}
-
-	long refCount;  // 08 (low 10 bits)
-};
 
 class TESObjectREFR
 {
@@ -1176,7 +1162,6 @@ public:
     void* pData;
 };
 
-class BSExtraData;
 
 template <class T>
 class NiPointer
@@ -1612,14 +1597,6 @@ int IndexedItemVisitor::operator()(void* item)
 
 // @f4 0x141267ea0
 namespace ns_ContainerMenu_lambda_eefc8ee0_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -2181,14 +2158,6 @@ struct BGSKeywordForm : BaseFormComponent, IKeywordFormBase // src: PDB 1.10.155
   unsigned int uiNumKeywords; // 0x18
 };
 
-struct TESForm : BaseFormComponent // src: PDB 1.10.155
-{
-  void *sourceFiles; // 0x08
-  unsigned int iFormFlags; // 0x10
-  unsigned int iFormID; // 0x14
-  unsigned short sInGameFormFlags; // 0x18
-  unsigned char cFormType; // 0x1a
-};
 
 // BSTArray<T, Allocator>: the allocator's block members come first, the
 // element-count base second.  src: PDB 1.10.155
@@ -3493,16 +3462,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bf0fd0
 namespace ns_atexit_fPackratRatio {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fPackratRatio;

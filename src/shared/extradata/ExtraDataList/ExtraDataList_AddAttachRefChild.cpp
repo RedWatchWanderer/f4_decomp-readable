@@ -4,8 +4,8 @@
 
 #include <new>
 #include <type_traits>
+#include "TESObjectREFR.h"
 
-class TESObjectREFR;
 
 // src: PC_PDB_2019 0x14008c8d0
 template <int IndexBits, int AgeBits>

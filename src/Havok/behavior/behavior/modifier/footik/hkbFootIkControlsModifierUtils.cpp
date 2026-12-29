@@ -81,21 +81,7 @@ void hkbFootIkControlsModifierUtils::modifyInternal(hkbFootIkControlsModifier &m
 
 // @f4 0x141fcbdb0
 namespace ns_hkbFootIkControlsModifierUtils_setLegOutputProperties {
-struct hkVector4f
-{
-    __m128 m_quad;
-    void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
-    void setZero() { m_quad = _mm_setzero_ps(); }
-};
 
-struct hkBool
-{
-    char m_bool;
-    hkBool() {}
-    hkBool(bool b) : m_bool(b ? 1 : 0) {}
-    hkBool& operator=(bool b) { m_bool = b ? 1 : 0; return *this; }
-    hkBool& operator=(const hkBool& o) { m_bool = o.m_bool; return *this; }
-};
 
 struct hkaFootPlacementIkSolver;
 

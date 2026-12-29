@@ -6,6 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "hkcdRay.h"
 #include "shared/IPathFollowerState.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1425693f0
 namespace ns_PathFollowerStateShortcut_dtor {
@@ -29,14 +30,6 @@ namespace ns_PathFollowerStateShortcut_SubmitTrace {
 // This unit's copy of the internal-linkage header constant fBS2HkScaleSC (1 / Havok scale), set at startup.
 extern const float fBS2HkScaleSC_PathFollowerStateShortcut;
 
-class hknpShape : public hkReferencedObject
-{
-public:
-    hkUint16 m_flags;          // 10
-    hkUint8 m_numShapeKeyBits; // 12
-    hkUint8 m_dispatchType;    // 13
-    float m_convexRadius;      // 14
-};
 
 class hknpSphereShape : public hknpShape
 {
@@ -44,11 +37,7 @@ public:
     static hknpSphereShape* __cdecl createSphereShape(const hkVector4f& center, float radius);
 };
 
-class hknpBody;
 
-struct hknpMaterialId : hkHandle<hkUint16, 0xffff, struct hknpMaterialIdBaseDiscriminant>
-{
-};
 
 struct hknpQueryFilterData
 {

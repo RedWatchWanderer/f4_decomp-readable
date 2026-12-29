@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <functional>
 #include <memory>
+#include "shared/HandleManager.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 class ExtraDataList {
@@ -174,7 +175,6 @@ public:
   };
 };
 
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 

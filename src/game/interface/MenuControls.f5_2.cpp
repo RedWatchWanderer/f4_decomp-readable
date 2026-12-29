@@ -3,6 +3,8 @@
 #include "Setting.h"
 #include <new>
 #include <stdlib.h>
+#include "shared/BSInputEventUser.h"
+#include "NiPointer.h"
 
 // @f4 0x1412aaa00
 namespace ns_GFxConvertHandler_HandleEvent_ButtonEvent {
@@ -133,11 +135,6 @@ extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern float GFxConvertHandler_GetGFxKeyboardEvent_flastRepeatTime;
 
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser();
-    virtual bool ShouldHandleEvent(const ButtonEvent* apEvent);
-};
 
 class GFxConvertHandler : public BSInputEventUser {
 public:
@@ -544,16 +541,6 @@ public:
     DifficultyLevel GetDifficultyLevel() const;
 };
 
-// src: PDB 1.10.155 (member, operator->, the test)
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 extern NiPointer<PlayerCharacter> pPlayer_2;   // pPlayer (src: PDB 1.10.155)
 
@@ -601,12 +588,6 @@ extern SettingT<GameSettingCollection> bEnableConsoleMenuDuringSurvival;
 extern bool MainMenu_bNewGameSelected;   // MainMenu::bNewGameSelected (src: PDB 1.10.155)
 extern bool MenuOpenHandler_bMenuOpenedThisFrame;   // MenuOpenHandler::bMenuOpenedThisFrame (src: PDB 1.10.155)
 
-// src: PDB 1.10.155 (base, slot 8)
-class BSInputEventUser
-{
-public:
-    virtual ~BSInputEventUser();
-};
 
 // src: PDB 1.10.155 (struct, base, HandleEvent)
 struct MenuOpenHandler : public BSInputEventUser
@@ -707,15 +688,6 @@ public:
     float fHeldDownSecs;            // 0x3C
 };
 
-// src: PC_PDB_2019 0x1412ab7f0
-// Receives the input events of the interface.
-class BSInputEventUser
-{
-public:
-    virtual void Slot0();
-
-    void* unk08;                    // 0x08
-};
 
 // src: PC_PDB_2019 0x1412ab7f0
 class ScreenshotHandler : public BSInputEventUser

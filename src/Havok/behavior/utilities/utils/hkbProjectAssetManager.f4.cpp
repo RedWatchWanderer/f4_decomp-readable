@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x14198e6e0
 namespace ns_hkbProjectAssetManager_dtor {
@@ -89,8 +90,6 @@ public:
     }
 };
 
-template <class K>
-struct hkMapOperations {};
 
 template <class K, class V, class Ops>
 class hkMapBase {
@@ -161,7 +160,6 @@ public:
   char m_inplace[128];
 };
 
-struct hkStringMapOperations {};
 template <class Ops, class A> class hkCachedHashMap {
 public:
   hkUlong getWithDefault(hkUlong key, hkUlong def) const;
@@ -732,10 +730,6 @@ public:
     virtual void* allocate(int size) = 0;
 };
 
-template <class K>
-struct hkMapOperations
-{
-};
 
 template <class K, class V, class OPS>
 class hkMapBase
@@ -744,26 +738,8 @@ public:
     unsigned int insert(hkMemoryAllocator& allocator, K key, V value);
 };
 
-class hkOstream
-{
-public:
-    virtual ~hkOstream();
-    hkOstream& operator<<(const char* text);
-    char padding[0x18];
-};
 
-class hkErrStream : public hkOstream
-{
-public:
-    hkErrStream(void* buffer, int bufferSize);
-    virtual ~hkErrStream();
-};
 
-class hkError
-{
-public:
-    static int messageError(int id, const char* description, const char* file, int line);
-};
 
 struct hkThreadMemory
 {
@@ -835,40 +811,6 @@ hkbProjectAssetManager::AnimationBindingSetInfo* hkbProjectAssetManager::accessA
 
 // @f4 0x1419936c0
 namespace ns_hkbProjectAssetManager_CharacterInfo_dtor {
-// src: Havok (hkReferencedObject: 16-bit reference count in the low half of the word at +8, memory size
-// and flags in the high half; a size of 0 marks an object that is never freed)
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void deleteThisReferencedObject() const;   // slot 3
-
-    void removeReference() const
-    {
-        if (m_memSizeAndFlags != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_countAndSize;
-                newValue = ((oldValue - 1) ^ oldValue) & 0xffff ^ oldValue;
-            } while (_InterlockedCompareExchange(&m_countAndSize, newValue, oldValue) != oldValue);
-            if ((short)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union
-    {
-        mutable volatile long m_countAndSize;   // 08
-        struct
-        {
-            short m_referenceCount;             // 08
-            unsigned short m_memSizeAndFlags;   // 0a
-        };
-    };
-};
 
 // src: Havok (hkbCharacterSetup)
 class hkbCharacterSetup : public hkReferencedObject
@@ -880,29 +822,7 @@ class hkbRagdollInterface : public hkReferencedObject
 {
 };
 
-// src: Havok (hkStringPtr)
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
 
-    const char* m_stringAndFlag;
-};
-
-// src: Havok (hkRefPtr<T>)
-template <class T>
-class hkRefPtr
-{
-public:
-    ~hkRefPtr()
-    {
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = 0;
-    }
-
-    T* m_pntr;
-};
 
 // src: PC_PDB_2019 (hkbProjectAssetManager, Havok/Behavior/Utilities/Utils/hkbProjectAssetManager.cpp)
 class hkbProjectAssetManager

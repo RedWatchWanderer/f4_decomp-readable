@@ -6,10 +6,11 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <type_traits>
+#include "MemoryManager.h"
+#include "NiExtraData.h"
 
 // @f4 0x142843260
 namespace ns_BSPackedCombinedGeomDataExtra_dtor {
-class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence) throw();
@@ -116,11 +117,6 @@ public:
 };
 extern TriShapeOwner *IRendererResourceManager_pInstance;
 
-class NiExtraData {
-public:
-  virtual ~NiExtraData();
-  char extraData[0x10];
-};
 
 class BSPackedCombinedGeomDataExtra : public NiExtraData {
 public:

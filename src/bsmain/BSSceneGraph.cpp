@@ -12,6 +12,9 @@
 #include "Setting.h"
 #include <stdlib.h>
 #include "BSTArray.h"
+#include "NiObjectNET.h"
+#include "shared/NiTFlags.h"
+#include "shared/NiTObjectArray.h"
 
 // @f4 0x141cde650
 namespace ns_BSSceneGraph_dtor {
@@ -131,13 +134,6 @@ class NiStream; class NiObjectGroup; class NiControllerManager; class NiTimeCont
 class PerformOpFunc; class NiAlphaProperty; class NiCullingProcess; class NiCollisionObject; class NiCamera;
 class NiUpdateData;
 template<class T> struct NiPointer { T* m_pObject; };
-class NiObjectNET : public NiObject {
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
-template<class T, class Owner> struct NiTFlags { T Flags; };
 class NiAVObject : public NiObjectNET {
 public:
     virtual void UpdateControllers(NiUpdateData&);
@@ -169,13 +165,6 @@ public:
     unsigned long long uiUserData;
     float fFadeAmount;
     unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel, ucPreviousMeshLODLevel;
-};
-template<class T> class NiTObjectArray {
-public:
-    virtual ~NiTObjectArray();
-    T* m_pBase;
-    unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
-    NiAVObject* GetAt(unsigned int index) const { return index >= m_usSize ? 0 : m_pBase[index].m_pObject; }
 };
 class NiNode : public NiAVObject {
 public:
@@ -333,16 +322,7 @@ void init_BSSceneGraph_ms_RTTI()
 
 // @f4 0x142bfe7e0
 namespace ns_atexit_BSSceneGraph_fDefault1stPersonFOV {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* BSSceneGraph_fDefault1stPersonFOV;
@@ -362,16 +342,7 @@ void DestroyINISetting_fDefault1stPersonFOV_Display()
 
 // @f4 0x142bfe820
 namespace ns_atexit_BSSceneGraph_fDefaultWorldFOV {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* BSSceneGraph_fDefaultWorldFOV;
@@ -391,16 +362,7 @@ void DestroyINISetting_fDefaultWorldFOV_Display()
 
 // @f4 0x142bfe860
 namespace ns_atexit_BSSceneGraph_fNear1stPersonDistance {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* BSSceneGraph_fNear1stPersonDistance;
@@ -420,16 +382,7 @@ void DestroyINISetting_fNear1stPersonDistance_Display()
 
 // @f4 0x142bfe8a0
 namespace ns_atexit_BSSceneGraph_fNearDistance {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* BSSceneGraph_fNearDistance;
@@ -449,16 +402,7 @@ void DestroyINISetting_fNearDistance_Display()
 
 // @f4 0x142bfe8e0
 namespace ns_atexit_BSSceneGraph_fNoLODFarDistanceMax {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* BSSceneGraph_fNoLODFarDistanceMax;
@@ -478,16 +422,7 @@ void DestroyINISetting_fNoLODFarDistanceMax_Display()
 
 // @f4 0x142bfe920
 namespace ns_atexit_BSSceneGraph_fNoLODFarDistanceMin {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* BSSceneGraph_fNoLODFarDistanceMin;
@@ -507,16 +442,7 @@ void DestroyINISetting_fNoLODFarDistanceMin_Display()
 
 // @f4 0x142bfe960
 namespace ns_atexit_BSSceneGraph_fNoLODFarDistancePct {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* BSSceneGraph_fNoLODFarDistancePct;

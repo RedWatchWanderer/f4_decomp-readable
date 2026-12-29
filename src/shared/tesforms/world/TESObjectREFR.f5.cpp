@@ -26,6 +26,16 @@
 #include "MemoryManager.h"
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "shared/BSTArrayIterator.h"
+#include "NiAVObject.h"
+#include "BSExtraData.h"
+#include "NiPointer.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpMaterialIdDiscriminant.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x1403ed0f0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -68,7 +78,6 @@ public:
     BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
     unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -355,7 +364,6 @@ public:
         NiPointer<BSHandleRefObject> spPointer;
     };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -560,24 +568,6 @@ enum LeveledListAllBelowForce
 };
 struct INSTANCE_FILTER;
 
-// Q14: the array iterator (the game's inline form)
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-    BSTArrayIterator(const BSTArrayIterator& aIt) : pCurrent(aIt.pCurrent) {}
-
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-    T* pCurrent;
-};
 
 // Q14: the engine's array template over an allocator (iteration and ForEach as inline members)
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -953,7 +943,6 @@ void TESObjectREFR::InitLeveledItems()
 
 // @f4 0x140405810
 namespace ns_TESObjectREFR_Set3DSimple {
-class NiAVObject;
 class BSMultiBoundRoom;
 class BSPortal;
 class BGSKeyword;
@@ -978,7 +967,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class BSExtraData;
 
 // src: PC_PDB_2019 (BaseExtraList)
 class BaseExtraList
@@ -1025,14 +1013,6 @@ public:
     T* pObject;
 };
 
-// src: PC_PDB_2019 (NiPointer<NiAVObject>)
-template <class T> class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (LOADED_REF_DATA)
 struct LOADED_REF_DATA
@@ -1510,28 +1490,8 @@ struct MemoryContextScope
     ~MemoryContextScope() { etMemContextS = previous; }
 };
 
-class hknpShape : public hkReferencedObject
-{
-};
 struct hknpBodyQualityIdDiscriminant;
-struct hknpBodyQualityId : hkHandle<hkUint8, 0xff, hknpBodyQualityIdDiscriminant>
-{
-    hknpBodyQualityId() {}
-    explicit hknpBodyQualityId(int value) : hkHandle<hkUint8, 0xff, hknpBodyQualityIdDiscriminant>(value) {}
-};
-struct hknpMaterialIdDiscriminant;
-struct hknpMaterialId : hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant>
-{
-    hknpMaterialId() {}
-    explicit hknpMaterialId(int value) : hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant>(value) {}
-};
 struct hknpMotionIdDiscriminant;
-struct hknpMotionId : hkHandle<hkUint32, 0x7fffffff, hknpMotionIdDiscriminant>
-{
-    hknpMotionId() {}
-    explicit hknpMotionId(int value) : hkHandle<hkUint32, 0x7fffffff, hknpMotionIdDiscriminant>(value) {}
-    static hknpMotionId invalid() { return hknpMotionId(InvalidValue); }
-};
 
 enum hknpBodyFlags
 {
@@ -1614,10 +1574,6 @@ class bhkPhysicsSystem : public EngineAllocated
 struct bhkWorld;
 struct NiAVObject;
 
-struct hknpBodyId
-{
-    unsigned value;
-};
 class bhkNPCollisionObject : public EngineAllocated
 {
   public:
@@ -1858,7 +1814,6 @@ void InitHavokForPrimitiveTrigger(TESObjectREFR* self)
 
 // @f4 0x140416dc0
 namespace ns_TESObjectREFR_lambda_95acb38f_operator_call {
-class HandleManager;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -1876,23 +1831,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 class TESObjectCELL;
 
@@ -2128,11 +2066,8 @@ struct Cursor {
   Entry *p, *limit;
   Cursor() : p(0), limit(0) {}
 };
-struct BSTScatterTableDefaultKVStorage;
 
 template <class K> struct BSTScatterTableDefaultHashPolicy;
-template <class K, class V, class Storage> struct BSTScatterTableEntry;
-template <class EntryType> struct BSTScatterTableHeapAllocator;
 template <class K, class V, class Storage, class Hash, class Alloc,
           unsigned Alignment>
 struct BSTScatterTableTraits;

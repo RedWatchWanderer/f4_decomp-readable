@@ -1,8 +1,8 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount.h"
+#include "TESObjectREFR.h"
 
-class TESObjectREFR;
 class TESBoundObject : public TESForm {
 };
 

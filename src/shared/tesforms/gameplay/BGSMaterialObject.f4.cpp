@@ -13,6 +13,12 @@
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
+#include "NiPointer.h"
+#include "shared/NiTLargeObjectArray.h"
+#include "shared/BSTArrayIterator.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x1404b18c0
 namespace ns_BGSMaterialObject_Load {
@@ -445,19 +451,6 @@ struct MemoryContextScope
     uint32_t uiPrevious;
 };
 
-// NiPointer<T>, as far as this function needs it
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    // the pointer is copied to a local first: one load, as the game releases it
-    ~NiPointer() { T* pObject = m_pObject; if (pObject) pObject->DecRefCount(); }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiProperty;
 class NiAlphaProperty;
@@ -554,12 +547,6 @@ public:
     char pad08[0x30 - 0x08];
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    char pad08[0x20 - 0x08];
-};
 
 // src: reasoned layout (only the property list is used here)
 class BSMaterialObject
@@ -660,49 +647,7 @@ class NiProperty : public NiObject
 
 extern NiRTTI NiProperty_ms_RTTI;   // NiProperty::ms_RTTI (no map binding)
 
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    // The engine's copy constructor (two stores; see 0x14075fae0 / 0x1407e30b0).
-    // Q14: the initializer's store is repeated after the count.
-    NiPointer(const NiPointer& arOther) : m_pObject(arOther.m_pObject)
-    {
-        T* pObject = arOther.m_pObject;
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-// src: PC_PDB_2019 (gamebryo NiTLargeArray: vftable, m_pBase, sizes)
-template <class T>
-class NiTLargeObjectArray
-{
-public:
-    virtual ~NiTLargeObjectArray();
-    const T& GetAt(unsigned int uiIndex) const { return m_pBase[uiIndex]; }
-
-    T* m_pBase;                // 0x08
-    unsigned int m_uiMaxSize;  // 0x10
-    unsigned int m_uiSize;     // 0x14
-    unsigned int m_uiESize;    // 0x18
-    unsigned int m_uiGrowBy;   // 0x1c
-};
 
 // src: PC_PDB_2019 (NiStream, 1784 bytes; only the members used here)
 class NiStream
@@ -804,32 +749,7 @@ namespace ns_BGSMaterialObject_ReleaseAllProperties {
 
 class NiProperty : public NiRefObject {};
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
 
-    T* m_pObject;
-};
-
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    BSTArrayIterator(const BSTArrayIterator& aRhs) : pEntry(aRhs.pEntry) {}
-    ~BSTArrayIterator() {}
-    bool operator!=(const BSTArrayIterator& aRhs) const { return pEntry != aRhs.pEntry; }
-    BSTArrayIterator& operator++() { ++pEntry; return *this; }
-    T& operator*() const { return *pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -906,23 +826,10 @@ public:
 };
 
 struct BGSHotloadCompletedEvent;
-template <class Event> class BSTEventSink;
 
-template <class Event>
-class BSTEventSource
-{
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*> pSinksA;
-    BSTArray<BSTEventSink<Event>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 
-template <class T> struct BSTSingletonSDMOpStaticBuffer {};
 template <class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
-template <class T, template <class> class Storage>
-struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Storage<T> > > {};
 class TESObjectList;
 class TESDataHandler : public BSTEventSource<BGSHotloadCompletedEvent>,
                        public BSTSingletonSDM<TESDataHandler, BSTSingletonSDMOpStaticBuffer>

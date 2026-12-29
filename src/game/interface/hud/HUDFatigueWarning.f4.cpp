@@ -7,6 +7,10 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include "shared/BSTValueEventSink.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
+#include "shared/ShowingWideSubtitleEvent.h"
+#include "shared/BSTValueRequestEvent.h"
 
 // @f4 0x140a349e0
 namespace ns_HUDFatigueWarning_ctor {
@@ -135,18 +139,10 @@ public:
 };
 
 struct ApplyColorUpdateEvent;
-template <class Event> class BSTEventSource;
 enum BSEventNotifyControl {
     kContinue = 0,
 };
 
-// A receiver of one event type.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 // The HUD colours.  src: modding community (CommonLibF4)
 enum HUDColorTypes {
@@ -235,7 +231,6 @@ namespace nsHUDModes {
 }
 
 class DisplayFatigueWarningEvent;
-class ShowingWideSubtitleEvent;
 
 // The fatigue warning's text.  src: PC_PDB_2019 (bound name)
 extern SettingT<GameSettingCollection> sFatigueWarningString;
@@ -277,14 +272,7 @@ namespace BSTGlobalEvent {
     template <class T> class EventSource;
 }
 class DisplayFatigueWarningEvent;
-template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -355,12 +343,6 @@ namespace BSTGlobalEvent {
 }
 class DisplayFatigueWarningEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -421,10 +403,6 @@ BSTGlobalEvent::EventSource<DisplayFatigueWarningEvent>::EventSource(void* manag
 
 // @f4 0x140a35b50
 namespace ns_HUDFatigueWarning_dtor {
-class ShowingWideSubtitleEvent {
-public:
-    bool showing;
-};
 
 class DisplayFatigueWarningEvent {
 public:

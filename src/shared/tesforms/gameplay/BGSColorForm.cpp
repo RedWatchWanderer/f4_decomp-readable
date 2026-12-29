@@ -8,6 +8,8 @@
 #include "shared/IFormFactory.h"
 #include "shared/Member38_Object.h"
 #include "shared/ScrapBuffer.h"
+#include "shared/TESModel.h"
+#include "BSFixedString.h"
 
 // @f4 0x1404a87b0
 namespace ns_BGSColorForm_ctor {
@@ -248,23 +250,7 @@ public:
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);                           // looks a form up by its form ID
 
-class TESModel
-{
-public:
-    virtual ~TESModel();
-    void TESModel_LoadModelChunk(TESFile* file);                            // loads MODL/MODT
 
-    uint8_t pad08[0x30 - 0x08];
-};
-
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string);
-    const char* BSFixedString_QString() const;                            // the string (c_str)
-
-    const char* m_data;
-};
 
 class TESTexture
 {
@@ -579,7 +565,6 @@ Object* BGSColorForm_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
 
 // @f4 0x1404a8d30
 namespace ns_ConcreteFormFactory_BGSColorForm_137_Create {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);

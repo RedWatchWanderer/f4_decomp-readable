@@ -11,6 +11,7 @@
 #include "shared/IFormFactory.h"
 #include "shared/ManagedObject.h"
 #include "BSFixedString.h"
+#include "shared/TESObjectWEAP.h"
 
 // @f4 0x1402f9580
 namespace ns_BGSProjectile_lambda_3763db3e_ctor {
@@ -678,7 +679,6 @@ public:
 };
 class TESObjectLIGH : public TESForm {};
 class BGSExplosion : public TESForm {};
-class TESObjectWEAP : public TESForm {};
 class BGSTextureSet : public TESForm {};
 class BGSCollisionLayer : public TESForm {};
 class BGSSoundDescriptorForm;
@@ -1534,7 +1534,6 @@ bool BGSProjectile::GetActivateText(TESObjectREFR* apItemActivated, BSStringT<ch
 
 // @f4 0x1402fb1a0
 namespace ns_BGSProjectile_GetPreCloneCount {
-class TESForm;
 class TBO_InstanceData;
 
 class BGSObjectInstance
@@ -1867,7 +1866,6 @@ union FormReference {
 
 #ifndef F4_FORM_REFERENCE_TESObjectWEAP_DEFINED
 #define F4_FORM_REFERENCE_TESObjectWEAP_DEFINED
-class TESObjectWEAP : public TESForm {};
 #endif
 
 extern TESFile* TESForm_GetFile(TESForm* owner, int index);
@@ -1963,11 +1961,6 @@ BGSCollisionLayer* TESForm_DefaultFormIDResolver_BGSCollisionLayer_operator_call
 namespace ns_TESForm_DefaultFormIDResolver_TESObjectWEAP_operator_call {
 // Looks up a form by its form ID and casts it to TESObjectWEAP.
 
-class TESObjectWEAP : public TESForm
-{
-public:
-    virtual ~TESObjectWEAP();
-};
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 

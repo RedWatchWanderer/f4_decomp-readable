@@ -4,27 +4,13 @@
 #include "Actor.h"
 #include <math.h>
 #include <xmmintrin.h>
+#include "shared/HandleManager.h"
+#include "NiPointer.h"
+#include "ActorValue.h"
+#include "BSTSingletonImplicit.h"
 
 class BGSKeyword;
-class HandleManager;
 
-// A smart pointer to an object that holds its own reference count (the engine's NiPointer).
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;                          // 0x00
-};
 
 // Resolves a reference handle to the object it points to, when the object still exists.
 template <class T, class TManager>
@@ -303,125 +289,7 @@ public:
 
 class ActorValueInfo;
 
-// The registry of the actor values (the shared headers declare it by name only).
-class ActorValue
-{
-public:
-    void* unk000;                         // 0x000
-    void* unk008;                         // 0x008
-    void* unk010;                         // 0x010
-    void* unk018;                         // 0x018
-    void* unk020;                         // 0x020
-    void* unk028;                         // 0x028
-    void* unk030;                         // 0x030
-    void* unk038;                         // 0x038
-    void* unk040;                         // 0x040
-    void* unk048;                         // 0x048
-    void* unk050;                         // 0x050
-    void* unk058;                         // 0x058
-    void* unk060;                         // 0x060
-    void* unk068;                         // 0x068
-    void* unk070;                         // 0x070
-    void* unk078;                         // 0x078
-    void* unk080;                         // 0x080
-    void* unk088;                         // 0x088
-    void* unk090;                         // 0x090
-    void* unk098;                         // 0x098
-    void* unk0a0;                         // 0x0A0
-    void* unk0a8;                         // 0x0A8
-    void* unk0b0;                         // 0x0B0
-    void* unk0b8;                         // 0x0B8
-    void* unk0c0;                         // 0x0C0
-    void* unk0c8;                         // 0x0C8
-    void* unk0d0;                         // 0x0D0
-    void* unk0d8;                         // 0x0D8
-    void* unk0e0;                         // 0x0E0
-    void* unk0e8;                         // 0x0E8
-    void* unk0f0;                         // 0x0F0
-    void* unk0f8;                         // 0x0F8
-    void* unk100;                         // 0x100
-    void* unk108;                         // 0x108
-    void* unk110;                         // 0x110
-    void* unk118;                         // 0x118
-    void* unk120;                         // 0x120
-    void* unk128;                         // 0x128
-    void* unk130;                         // 0x130
-    void* unk138;                         // 0x138
-    void* unk140;                         // 0x140
-    void* unk148;                         // 0x148
-    void* unk150;                         // 0x150
-    void* unk158;                         // 0x158
-    void* unk160;                         // 0x160
-    void* unk168;                         // 0x168
-    void* unk170;                         // 0x170
-    void* unk178;                         // 0x178
-    void* unk180;                         // 0x180
-    void* unk188;                         // 0x188
-    void* unk190;                         // 0x190
-    void* pPOWER_ARMOR_HEAD_CONDITION;                         // 0x198
-    void* pPOWER_ARMOR_TORSO_CONDITION;                         // 0x1A0
-    void* pPOWER_ARMOR_LEFT_ARM_CONDITION;                         // 0x1A8
-    void* pPOWER_ARMOR_RIGHT_ARM_CONDITION;                         // 0x1B0
-    void* pPOWER_ARMOR_LEFT_LEG_CONDITION;                         // 0x1B8
-    void* pPOWER_ARMOR_RIGHT_LEG_CONDITION;                         // 0x1C0
-    void* pRAD_HEALTH_MAX;                         // 0x1C8
-    void* pRADS;                         // 0x1D0
-    void* pFATIGUE_AP_MAX;                         // 0x1D8
-    void* pFATIGUE;                         // 0x1E0
-    void* pREFLECT_DAMAGE;                         // 0x1E8
-    void* pRESTORE_CONDITION_RATE;                         // 0x1F0
-    void* pRIGHT_ATTACK_CONDITION;                         // 0x1F8
-    void* pRIGHT_ITEM_CHARGE;                         // 0x200
-    void* pRIGHT_MOBILITY_CONDITION;                         // 0x208
-    void* pROTATION_SPEED_CONDITION;                         // 0x210
-    void* pSHIELD_PERKS;                         // 0x218
-    void* pSHOUT_RECOVERY_MULT;                         // 0x220
-    void* pSNEAK;                         // 0x228
-    void* pSPEECHCRAFT;                         // 0x230
-    void* pSPEED_MULT;                         // 0x238
-    void* pSTAMINA;                         // 0x240
-    void* pSTRENGTH;                         // 0x248
-    void* pSUSPICIOUS;                         // 0x250
-    void* pTELEKINESIS;                         // 0x258
-    void* pUNARMED_DAMAGE;                         // 0x260
-    void* pVANS_PERK;                         // 0x268
-    void* pWARD_POWER;                         // 0x270
-    void* pWAITING_FOR_PLAYER;                         // 0x278
-    void* pWATER_BREATHING;                         // 0x280
-    void* pWATER_WALKING;                         // 0x288
-    void* pWEAPON_SPEED_MULT;                         // 0x290
-    void* pWEAP_RELOAD_SPEED_MULT;                         // 0x298
-    void* pRESTORE_HEALTH_RATE;                         // 0x2A0
-    void* pRESTORE_AP_RATE;                         // 0x2A8
-    void* pAP_RATE_MULT;                         // 0x2B0
-    void* pRESTORE_RADS_RATE;                         // 0x2B8
-    void* pRADS_RATE_MULT;                         // 0x2C0
-    void* pRESTORE_FATIGUE_RATE;                         // 0x2C8
-    void* pFATIGUE_RATE_MULT;                         // 0x2D0
-    void* pCONDITION_RATE_MULT;                         // 0x2D8
-    void* pFIRE_RESISTANCE;                         // 0x2E0
-    void* pELECTRICAL_RESISTANCE;                         // 0x2E8
-    void* pFROST_RESISTANCE;                         // 0x2F0
-    void* pMAGIC_RESISTANCE;                         // 0x2F8
-    void* pRAD_INGESTION_RESISTANCE;                         // 0x300
-    void* pRAD_EXPOSURE_RESISTANCE;                         // 0x308
-    void* pENERGY;                         // 0x310
-    void* pENERGY_RESISTANCE;                         // 0x318
-    void* pPARALYSIS;                         // 0x320
-    void* pATTACK_CONDITION_ALT1;                         // 0x328
-    void* pATTACK_CONDITION_ALT2;                         // 0x330
-    void* pATTACK_CONDITION_ALT3;                         // 0x338
-    void* pPOWER_GENERATED;                         // 0x340
-    void* pPOWER_RADIATION;                         // 0x348
-    ActorValueInfo* pPOWER_REQUIRED;                // 0x350: the value a workshop object reads before Workshop::IsPowered
-};
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 // callees
 bool TESObjectREFR_HasDisplayFullName(const TESObjectREFR* apThis);            // TESObjectREFR::HasDisplayFullName

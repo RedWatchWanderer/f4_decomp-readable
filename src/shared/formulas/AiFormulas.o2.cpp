@@ -17,6 +17,11 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/SortList.h"
 #include "shared/Sorter.h"
+#include "ActorState.h"
+#include "Actor.h"
+#include "BSTSingletonImplicit.h"
+#include "ENUM_FORM_ID.h"
+#include "shared/Less.h"
 
 // @f4 0x14065c0c0
 namespace ns_AiFormulas_GetDetectionDistance {
@@ -153,23 +158,6 @@ private:
     std::aligned_storage<0x50, 8>::type referenceRuntimeData;
 };
 
-// src: PDB 1.10.155
-class ActorState
-{
-    void* stateVtable;
-
-public:
-    unsigned int nMoveMode : 14;
-    unsigned int nFlyState : 3;
-    unsigned int nLifeState : 4;
-    unsigned int nKnockState : 4;
-    unsigned int nMeleeAttackState : 3;
-    unsigned int bTalkingToPlayer : 1;
-    unsigned int bForceRun : 1;
-    unsigned int bForceSneak : 1;
-    unsigned int bHeadTracking : 1;
-    unsigned int nActionState;
-};
 
 // src: PC_PDB_2019 0x14065c160
 class Actor : public TESObjectREFR
@@ -839,7 +827,6 @@ extern float fFatigueAPMin_uValue_str;
 extern float fFatigueAPCurve_uValue_str;
 
 class ActorValueInfo;
-class Actor;
 
 class ActorValue
 {
@@ -850,12 +837,6 @@ public:
     const ActorValueInfo* pFatigue;         // 0x1e0
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 class ActorValueOwner
 {
@@ -1063,10 +1044,6 @@ namespace ns_AVDeriveRegenRate_CheckException {
 class ActorValueInfo;
 class ActorValue;
 
-template <class T> class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class ActorValue {
 public:
@@ -1264,9 +1241,6 @@ void ArrayQuickSortRecursive_FollowerDist(Sorter* sorter, void* data, uint32_t l
 
 // @f4 0x14065e740
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_cebdbe90 {
-enum ENUM_FORM_ID {
-    kFormID_None = 0
-};
 
 class TESForm {
 public:
@@ -1390,8 +1364,6 @@ void QuickSort_FollowerDist(SortList* list, void* context)
 
 // @f4 0x14065e880
 namespace ns_QuickSort_FollowerDist_BSScrapArrayAllocator {
-// The empty ordering functor passed by address.  src: reasoned name
-struct Less {};
 
 // An array sorted in place; the element count sits at +0x18.  src: reasoned name
 struct SortedArray {
@@ -1914,13 +1886,6 @@ namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_SetSize {
 struct FollowerDist;  // FollowerDist
 class ScrapHeap;
 
-// BSScrapArrayAllocator: a BSTArray block taken from a scrap heap.
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* heap;
-    void* data;
-    uint32_t capacity;
-};
 // BSScrapArrayAllocator::Allocate  // src: modding community (Buffout 4 PDB)
 bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* allocator, uint32_t count, uint32_t itemSize);
 // BSScrapArrayAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
@@ -2093,15 +2058,7 @@ void init_LinkedRefBroadcastSpeaker_DO()
 
 // @f4 0x1429dc260
 namespace ns_init_bHealthRegenFromRacePlayerOnly {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton

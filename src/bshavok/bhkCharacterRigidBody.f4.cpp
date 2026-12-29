@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include "Setting.h"
 #include <type_traits>
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141e1d260
 namespace ns_hknpBSCharacterRigidBody_dtor {
@@ -481,29 +482,11 @@ public:
     }
 };
 
-struct hknpBodyId
-{
-    hkUint32 m_value;
-};
 
 class hknpSolverData;
 class hknpWorld;
 class hknpCharacterRigidBody;
 
-class hknpMaterial
-{
-public:
-    hknpMaterial();
-
-    hkStringPtr m_name;                     // +0x00
-    hkUint32 m_isExclusive;                 // +0x08
-    hkInt32 m_flags;                        // +0x0c
-    hkUint8 m_triggerType;                  // +0x10
-    hkUint8 m_triggerManifoldTolerance;     // +0x11
-    hkHalf m_dynamicFriction;               // +0x12
-    hkHalf m_staticFriction;                // +0x14
-    char m_pad16[0x50 - 0x16];
-};
 
 class hknpCharacterRigidBody
 {

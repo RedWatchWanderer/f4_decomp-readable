@@ -4,11 +4,13 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <math.h>
+#include "NiAVObject.h"
+#include "shared/BSISoundDescriptor.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSAudioManager.h"
 
 // @f4 0x1402e1b00
 namespace ns_BGSAddonNodeSoundHandleExtra_UpdateLoopingSounds {
-class NiAVObject;
-class BSISoundDescriptor {};
 class SoundForm {
   char form[32];
 
@@ -85,9 +87,6 @@ extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase *, void *, unsigned, unsigned) throw();
 extern void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator *) throw();
 extern char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-struct BSTArrayIteratorBase {
-  ~BSTArrayIteratorBase() throw() {}
-};
 template <class T> struct ArrayIterator : BSTArrayIteratorBase {
   T *ptr;
   ArrayIterator(T *p) throw() : ptr(p) {}
@@ -124,7 +123,6 @@ typedef int CompareScores(const ScoredEntry &, const ScoredEntry &);
 extern unsigned ArrayPartitionRecursive_BGSAddonNodeSoundHandleExtra(void *, CompareScores *, unsigned,
                               unsigned) throw();
 extern void ArrayQuickSortRecursive_BGSAddonNodeSoundHandleExtra(void *, CompareScores *, unsigned, unsigned) throw();
-class BSAudioManager;
 extern BSAudioManager &BSAudioManager_QInstance() throw();
 extern bool BSAudioManager_GetSoundHandle(BSAudioManager *, BSSoundHandle &,
                           const BSISoundDescriptor *, float, unsigned,

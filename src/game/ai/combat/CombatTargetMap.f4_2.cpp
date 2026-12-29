@@ -8,6 +8,9 @@
 #include "NiPoint3.h"
 #include <string.h>
 #include "shared/BSAutoLockWriteLockPolicy.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "Actor.h"
+#include "shared/CombatTargetLocationAngle.h"
 
 // @f4 0x141095360
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -20,12 +23,6 @@ namespace BSCRC32
 }
 
 
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-	static void Lock(T& arLock) { arLock.LockForRead(); }
-	static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -54,7 +51,6 @@ public:
 	uint32_t iHandle;
 };
 
-class Actor;
 
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H
@@ -63,7 +59,6 @@ public:
 	BSPointerHandle(const BSPointerHandle& arOther) : H(arOther) {}
 };
 
-class CombatTargetLocationAngle;
 
 class CombatTargetReservation
 {
@@ -210,12 +205,6 @@ namespace BSCRC32
 }
 
 
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-	static void Lock(T& arLock) { arLock.LockForRead(); }
-	static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -257,7 +246,6 @@ public:
 	uint32_t iHandle;
 };
 
-class Actor;
 
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H
@@ -266,7 +254,6 @@ public:
 	BSPointerHandle(const BSPointerHandle& arOther) : H(arOther) {}
 };
 
-class CombatTargetLocationAngle;
 class CombatTargetLocation;
 
 class CombatTargetReservation
@@ -452,12 +439,6 @@ namespace BSCRC32
 }
 
 
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-	static void Lock(T& arLock) { arLock.LockForRead(); }
-	static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -499,7 +480,6 @@ public:
 	uint32_t iHandle;
 };
 
-class Actor;
 
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H
@@ -508,7 +488,6 @@ public:
 	BSPointerHandle(const BSPointerHandle& arOther) : H(arOther) {}
 };
 
-class CombatTargetLocationAngle;
 class CombatTargetLocation
 {
 public:
@@ -739,12 +718,6 @@ namespace BSCRC32
 }
 
 
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-	static void Lock(T& arLock) { arLock.LockForRead(); }
-	static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -786,7 +759,6 @@ public:
 	uint32_t iHandle;
 };
 
-class Actor;
 
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H
@@ -795,7 +767,6 @@ public:
 	BSPointerHandle(const BSPointerHandle& arOther) : H(arOther) {}
 };
 
-class CombatTargetLocationAngle;
 class CombatTargetLocation
 {
 public:

@@ -9,6 +9,7 @@
 #include <wchar.h>
 #include "shared/AllocatorStub.h"
 #include "shared/Member20_Object.h"
+#include "BSFixedString.h"
 
 // @f4 0x14210ed80
 namespace ns_IMenu_dtor {
@@ -401,11 +402,6 @@ extern "C" void IMenu_SetCaptureThreadID(Cls* self)
 
 // @f4 0x14210f310
 namespace ns_IMenu_PassesRenderConditionText {
-class BSFixedString {
-public:
-    unsigned int QLength() const;
-    const void* pData;
-};
 
 class UI {
 public:

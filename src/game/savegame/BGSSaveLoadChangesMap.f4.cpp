@@ -5,6 +5,8 @@
 #include "BSSpinLock.h"
 #include <string.h>
 #include <new>
+#include "shared/BSAutoLockWriteLockPolicy.h"
+#include "shared/TESDataHandler.h"
 
 // @f4 0x140cd7fe0
 namespace ns_BGSSaveLoadChangesMap_RemoveAllChanges {
@@ -691,12 +693,6 @@ namespace BSCRC32
 	void GenerateCRC(unsigned int& aruiCRC, unsigned int auiData, unsigned int auiSeed);
 }
 
-template <class T>
-struct BSAutoLockWriteLockPolicy
-{
-	static void Lock(T& arLock) { arLock.LockForWrite(); }
-	static void Unlock(T& arLock) { arLock.UnlockWrite(); }
-};
 
 class BGSFormChanges
 {
@@ -838,8 +834,6 @@ public:
 };
 
 class BGSFormChanges;
-class MemoryManager;
-class TESDataHandler;
 extern void BSReadWriteLock_LockForWrite(BSReadWriteLock *self);
 extern void BSCRC32_GenerateCRC_2(unsigned int & aiCRC, unsigned int auiData, unsigned int aInitialValue);
 extern bool TESDataHandler_IsFormIDCreated(TESDataHandler *self, unsigned int aiFormID);

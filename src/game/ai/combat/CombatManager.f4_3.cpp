@@ -3,12 +3,12 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x141085150
 namespace ns_CombatManager_GetWanttoHelpGroup {
 class Actor;
 class CombatGroup;
-class HandleManager;
 template <class T> class NiPointer;
 template <int Bits, int Age> class BSUntypedPointerHandle {
 public:

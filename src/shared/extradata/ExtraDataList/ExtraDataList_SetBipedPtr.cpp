@@ -1,6 +1,6 @@
 #include "f4_common.h"
+#include "BSExtraData.h"
 
-class BSExtraData;
 class ExtraDataList;
 class MemoryManager;
 uint8_t * ExtraDataList_SetBipedPtr(uint8_t *self,uint8_t *a1);

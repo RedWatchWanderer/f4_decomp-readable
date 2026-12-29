@@ -13,6 +13,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/PolymorphicObject.h"
+#include "MemoryManager.h"
 
 // @f4 0x1404c19a0
 namespace ns_BGSStandardSoundDef_lambda_3917b636_operator_call {
@@ -566,7 +567,6 @@ const void** AutoRegisterFactory_BGSStandardSoundDef(const void** creator, const
 
 // @f4 0x1404c28e0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSStandardSoundDef {
-struct MemoryManager;
 class BGSSoundDescriptor;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;

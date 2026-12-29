@@ -14,6 +14,9 @@
 #include "MemoryManager.h"
 #include "shared/CombatPtr.h"
 #include "shared/NiTFlags.h"
+#include "ActorState.h"
+#include "AIProcess.h"
+#include "shared/ArrayEqualFunctor.h"
 
 // @f4 0x140846430
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1585,14 +1588,6 @@ public:
 };
 
 
-class ActorState
-{
-public:
-    virtual ~ActorState();
-
-    unsigned int uiUnknown08;  // meaning unknown
-    unsigned int uiUnknown0C;  // meaning unknown
-};
 
 class IPostAnimationChannelUpdateFunctor
 {
@@ -1610,7 +1605,6 @@ class MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedEvent; }
 class ActorCPMEvent;
 class BGSLocation;
-class AIProcess;
 class ActorMover;
 class BGSKeyword;
 class MovementControllerNPC;
@@ -2115,9 +2109,6 @@ public:
     void* pad00[3];
 };
 
-template <class T, class K>
-struct ArrayEqualFunctor {
-};
 
 class BSTSmallArrayHeapAllocatorCore {
 public:

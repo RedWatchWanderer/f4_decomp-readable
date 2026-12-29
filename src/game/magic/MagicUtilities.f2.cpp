@@ -1,6 +1,7 @@
 // Functions of game/magic/MagicUtilities in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "Actor.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x140c73730
 namespace ns_MagicUtilities_UsesResourceWhileCharging {
@@ -26,10 +27,6 @@ enum CastingSource {
 
 class ActorValueInfo;
 
-template <class T>
-struct BSTSingletonImplicit {
-    static T& QInstance();
-};
 
 class ActorValue : public BSTSingletonImplicit<ActorValue> {
 public:
@@ -285,10 +282,6 @@ enum CastingSource {
 
 class ActorValueInfo;
 
-template <class T>
-struct BSTSingletonImplicit {
-    static T& QInstance();
-};
 
 class ActorValue : public BSTSingletonImplicit<ActorValue> {
 public:

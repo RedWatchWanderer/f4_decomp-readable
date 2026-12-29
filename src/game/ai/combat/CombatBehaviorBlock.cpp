@@ -27,6 +27,10 @@
 #include "shared/ManagedObject.h"
 #include "shared/ObjectPtr.h"
 #include "shared/PoolState.h"
+#include "shared/HandleManager.h"
+#include "shared/BGSEquipIndex.h"
+#include "Actor.h"
+#include "AITimer.h"
 
 // @f4 0x1410f1750
 namespace ns_CombatBehaviorBlock_lambda_3763db3e_ctor {
@@ -224,15 +228,9 @@ inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecreme
 
 class Actor;
 class CombatBehaviorTreeNode;
-class HandleManager;
 template <int A, int B> class BSUntypedPointerHandle;
 template <class T> class NiPointer;
 
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;
-};
 
 template <class T, class H>
 class BSPointerHandle
@@ -332,13 +330,6 @@ struct BSTTuple
     B second;
 };
 
-class CombatBehaviorStack
-{
-public:
-    unsigned char* pBuffer;     // 0x00
-    uint32_t uiBufferSize;      // 0x08
-    uint32_t uiSize;            // 0x0c
-};
 
 // BSTSmallArray<BSTTuple<const CombatBehaviorTreeNode*, unsigned int>, 16>
 struct LocalStackFrameArray
@@ -413,8 +404,6 @@ void CombatBehaviorBash::Update()
 namespace ns_CombatBehaviorTreeBlock_Initialize {
 
 struct BehaviorTree;
-struct MemoryManager;
-struct FixedString { const char* text; };
 struct TreeNode {
     const void* dispatch;
     FixedString name;
@@ -474,7 +463,6 @@ extern const char CombatBehaviorTreeNodeObject_vftable_IndexChildSelector;
 extern const char CombatBehaviorTreeValueNodeT_vftable_CombatBehaviorContextBlock;
 extern const char CombatBehaviorTreeCreateContextNode2_vftable_CombatBehaviorContextBlock;
 
-class Actor;
 struct EquipContext;
 struct InventoryItem;
 struct BlockContext;
@@ -4001,18 +3989,6 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorParry_GetType()
 // @f4 0x1410f6ba0
 namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorContextBlock {
 struct CombatBehaviorTreeNode;
-struct BehaviorFrame {
-    const CombatBehaviorTreeNode* node;
-    unsigned int offset;
-};
-struct BehaviorFrames {
-    unsigned int capacity;
-    union { BehaviorFrame* heap; BehaviorFrame local[16]; } storage;
-    unsigned int size;
-    const BehaviorFrame* data() const {
-        return (capacity & 0x80000000) ? storage.local : storage.heap;
-    }
-};
 class CombatBehaviorThread {
 public:
     struct ObjectPtr {
@@ -4155,20 +4131,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlockAttack_LoadGame(void* c
 
 // @f4 0x1410f6e10
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlockThreat_LoadGame {
-// src: PDB 1.10.155
-struct AITimer
-{
-    float fStartTime;
-    float fTargetTime;
-};
 
-// src: PDB 1.10.155
-struct CombatBehaviorStack
-{
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize;
-    unsigned int uiSize;
-};
 
 // src: PDB 1.10.155
 struct CombatBehaviorThread

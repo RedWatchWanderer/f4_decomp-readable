@@ -11,6 +11,8 @@
 #include "NiPoint3.h"
 #include <string.h>
 #include <new>
+#include "shared/NiTObjectArray.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x140265b30
 namespace ns_NVFlex_DebrisNode_CreateClone {
@@ -324,12 +326,6 @@ public:
     unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel, ucPreviousMeshLODLevel;
 };
 
-template<class T> class NiTObjectArray {
-public:
-    virtual ~NiTObjectArray();
-    T* m_pBase;
-    unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
-};
 
 class NiNode : public NiAVObject {
 public:
@@ -357,7 +353,6 @@ public:
     float fLODFade;
     unsigned int ClearRenderPassesLock;
 };
-struct NiColorA { float r, g, b, a; };
 class BSLightingShaderProperty : public BSShaderProperty {
 public:
     NiColorA kProjectedUVParams, kProjectedUVColor;

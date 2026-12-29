@@ -13,6 +13,9 @@
 #include "NiRefObject.h"
 #include "AIProcess.h"
 #include "BSSpinLock.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x140ca6040
 namespace ns_ActorUtils_CalculateDamageTypeResistances {
@@ -45,11 +48,6 @@ public:
 };
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
-class BSTObjectArenaScrapAllocBase {
-    void* pScrapHeap;
-public:
-    BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 template<class A, class B> struct BSTTuple {
     A first;
@@ -299,7 +297,6 @@ namespace ns_ActorUtils_UnequipItems {
 class ActorValueInfo;
 class BGSEquipSlot;
 class ActorEquipManager;
-class TESForm;
 
 class ActorEquipManager;
 
@@ -332,24 +329,6 @@ public:
     InstanceDataPtr instanceData;
 };
 
-// Counted pointer to an engine reference-counted object.
-template <class T>
-struct NiPointer
-{
-    T* object;
-
-    NiPointer(T* object = nullptr) : object(object)
-    {
-        if (object)
-            object->IncRefCount();
-    }
-
-    ~NiPointer() throw()
-    {
-        if (object)
-            object->DecRefCount();
-    }
-};
 
 // One equipped item: the object instance, its equip slot, its index and its data.
 struct EquippedItem
@@ -684,17 +663,6 @@ public:
     Handle kHandle;
 };
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 // src: Gamebryo (NiPointer)
 template <class T>
@@ -738,7 +706,6 @@ public:
     T* pObject;
 };
 
-class NiAVObject;
 class Actor;
 
 // src: PC_PDB_2019 (TESObjectREFR: its form type at 0x1a, its BSHandleRefObject at 0x20; virtual functions up to Get3D)

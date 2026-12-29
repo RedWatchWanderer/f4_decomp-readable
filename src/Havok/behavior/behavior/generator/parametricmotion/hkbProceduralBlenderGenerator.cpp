@@ -619,39 +619,6 @@ void hkbProceduralBlenderGenerator_setBlender(Object* apArg1, void* apArg2)
 
 // @f4 0x141a66b30
 namespace ns_hkbProceduralBlenderGenerator_destroyBlender {
-class hkBaseObject { public: virtual ~hkBaseObject() {} };
-class __declspec(novtable) hkReferencedObject : public hkBaseObject {
-public:
-    virtual ~hkReferencedObject() {}
-    virtual void v1();
-    virtual void v2();
-    virtual void deleteThisReferencedObject() const;   // 18
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long lOld, lNew;
-            do {
-                lOld = m_refCountWord;
-                lNew = (((lOld - 1) ^ lOld) & 0xffff) ^ lOld;
-            } while (_InterlockedCompareExchange(&m_refCountWord, lNew, lOld) != lOld);
-            if (static_cast<uint16_t>(lNew) == 0)
-                deleteThisReferencedObject();
-        }
-    }
-    union {
-        mutable long m_refCountWord;
-        struct { uint16_t m_referenceCount; uint16_t m_memSizeAndFlags; };
-    };
-};
-template <class T>
-class hkRefPtr {
-public:
-    ~hkRefPtr() {
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = 0;
-    }
-    T* m_pntr;
-};
 class hkbProceduralBlender : public hkReferencedObject {};
 class hkbProceduralBlenderGenerator {
 private:
@@ -687,40 +654,6 @@ void hkbProceduralBlenderGenerator::destroyBlender() {
 
 // @f4 0x141a66d90
 namespace ns_hkRefPtr_hkbBlenderGenerator_dtor {
-// src: reasoned - Havok-style reference counted object (count in the low half of +8,
-// memory size in the high half; size 0 = not heap owned, never released).
-class hkReferencedObject
-{
-public:
-	virtual void v00();
-	virtual void v01();
-	virtual void v02();
-	virtual void deleteThisReferencedObject();  // 18
-
-	union
-	{
-		uint32_t memSizeAndRefCount;  // 08
-		struct
-		{
-			uint16_t referenceCount;  // 08
-			uint16_t memSize;         // 0A
-		};
-	};
-
-	void removeReference()
-	{
-		if (memSize != 0) {
-			uint32_t oldValue;
-			uint32_t newValue;
-			do {
-				oldValue = memSizeAndRefCount;
-				newValue = (((oldValue - 1) ^ oldValue) & 0xFFFF) ^ oldValue;
-			} while ((uint32_t)_InterlockedCompareExchange((long*)&memSizeAndRefCount, newValue, oldValue) != oldValue);
-			if ((uint16_t)newValue == 0)
-				deleteThisReferencedObject();
-		}
-	}
-};
 
 class hkbBlenderGenerator : public hkReferencedObject
 {
@@ -762,48 +695,6 @@ void hkbProceduralBlenderGenerator_operator_delete(GameObject* object, uint64_t 
 
 // @f4 0x141a66e40
 namespace ns_hkRefPtr_hkbBlenderGenerator_operator_assign {
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void calcContentStatistics();
-    virtual void getClassType();
-    virtual void deleteObj();
-
-    union {
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        long m_memSizeAndRefCount;
-    };
-
-    void addReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal + 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-        }
-    }
-
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(newVal) == 0) {
-                const_cast<hkReferencedObject*>(this)->deleteObj();
-            }
-        }
-    }
-};
 
 class Obj : public hkReferencedObject {};
 
@@ -860,11 +751,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 namespace ns_hkArrayBase_hkbNodeChildInfo_expandOne {
 typedef unsigned short hkUint16;
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -950,7 +836,6 @@ struct hkbNodeChildInfo
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator {};
 
 class hkArrayUtil
 {
@@ -958,14 +843,6 @@ public:
     static void _reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
 };
 
-template <class Element>
-class hkArrayBase
-{
-protected:
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class Element, class Allocator>
 class hkArray : public hkArrayBase<Element>
@@ -987,36 +864,6 @@ hkbNodeChildInfo& hkArray<hkbNodeChildInfo, hkContainerHeapAllocator>::expandOne
 
 // @f4 0x141a67030
 namespace ns_hkRefPtr_hkbBlenderGenerator_setAndDontIncrementRefCount {
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void calcContentStatistics();
-    virtual void getClassType();
-    virtual void deleteObj();
-
-    union {
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        long m_memSizeAndRefCount;
-    };
-
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(newVal) == 0) {
-                const_cast<hkReferencedObject*>(this)->deleteObj();
-            }
-        }
-    }
-};
 
 struct Obj : public hkReferencedObject {};
 

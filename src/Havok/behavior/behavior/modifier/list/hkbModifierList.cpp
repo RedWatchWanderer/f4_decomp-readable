@@ -10,6 +10,7 @@
 #include "shared/ThreadData.h"
 #include "shared/ValueBuffer.h"
 #include "shared/hkObj.h"
+#include "shared/HeapAllocator.h"
 
 // @f4 0x141ef0470
 namespace ns_hkbModifierList_dtor {
@@ -452,53 +453,10 @@ namespace ns_hkbModifierList_addModifier {
 class hkMemoryAllocator;
 extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkArrayUtil {
-    static void _reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
-};
 
-struct hkContainerHeapAllocator {};
 
-template <typename T, typename Allocator = hkContainerHeapAllocator>
-class hkArray {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 
-    void pushBack(const T& val) {
-        if (m_size == (m_capacityAndFlags & 0x3fffffff)) {
-            hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(T));
-        }
-        m_data[m_size++] = val;
-    }
-};
 
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
-
-class hkReferencedObject : public hkBaseObject {
-public:
-    virtual ~hkReferencedObject() {}
-
-    union {
-        struct {
-            mutable uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        mutable uint32_t m_memSizeAndRefCount;
-    };
-
-    void addReference() const {
-        if (m_memSizeAndFlags == 0) return;
-        uint32_t oldVal, newVal;
-        do {
-            oldVal = m_memSizeAndRefCount;
-            newVal = (oldVal & 0xffff0000) | ((oldVal + 1) & 0xffff);
-        } while ((uint32_t)_InterlockedCompareExchange((long*)&m_memSizeAndRefCount, (long)newVal, (long)oldVal) != oldVal);
-    }
-};
 
 class hkbModifier : public hkReferencedObject {
 public:
@@ -524,13 +482,6 @@ void hkbModifierList::addModifier(hkbModifier* modifier)
 namespace ns_hkbModifierList_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141ef09b0
 
-// Passed by value to constructors of Havok objects that are being read from a
-// file, so that they can tell loading from ordinary construction.
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_finishing;
-};
 
 // Tells the behavior graph which kind of node this is.
 enum hkbNodeType : unsigned char
@@ -538,23 +489,7 @@ enum hkbNodeType : unsigned char
     HKB_NODE_TYPE_MODIFIER_LIST = 0x52
 };
 
-class hkStringPtr
-{
-public:
-    hkStringPtr(hkFinishLoadedObjectFlag flag);
 
-    void* m_data;
-};
-
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void getClassType();
-
-    unsigned int m_referenceCount;    // 0x08
-    unsigned int m_memSizeAndFlags;   // 0x0c
-};
 
 class hkbBindable : public hkReferencedObject
 {
@@ -626,13 +561,6 @@ void* hkMemoryAllocator_bufAlloc_hkbModifier(Allocator* allocator, uint32_t* siz
 namespace ns_hkArray_hkbModifier_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141ef0ad0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -640,22 +568,6 @@ struct Elem {
     uint64_t f;
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkbModifier_hkContainerHeapAllocator_dtor
@@ -709,13 +621,6 @@ void hkbModifierList_operator_delete(GameObject* object, uint64_t index)
 
 // @f4 0x141ef0bc0
 namespace ns_hkArray_hkbModifier_hkContainerHeapAllocator_operator_assign {
-struct hkMemoryAllocator {
-    virtual void f00();
-    virtual void f08();
-    virtual void f10();
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 extern "C" {
     extern char hkContainerHeapAllocator_s_alloc[];
@@ -866,14 +771,6 @@ namespace ns_hkArray_hkbModifier_hkContainerHeapAllocator_clearAndDeallocate {
 
 extern char hkContainerHeapAllocator_s_alloc[];
 
-class HeapAllocator {
-public:
-    virtual void Method0();
-    virtual void Method1();
-    virtual void Method2();
-    virtual void Method3();
-    virtual void Free(void* p, int size);
-};
 
 class ModifierArray {
 public:

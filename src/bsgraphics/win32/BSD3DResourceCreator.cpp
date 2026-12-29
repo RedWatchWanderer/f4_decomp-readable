@@ -19,6 +19,8 @@
 #include "shared/BSSemaphore.h"
 #include "shared/Bucket.h"
 #include "shared/SettingLifetime.h"
+#include "BSNonReentrantSpinLock.h"
+#include "shared/BSTAtomicValue.h"
 
 // @f4 0x141d48dd0
 namespace ns_BSD3DResourceCreator_dtor {
@@ -328,7 +330,6 @@ namespace BSGraphics {
     struct ResourceCacheAllocator;
 }
 
-class BSNonReentrantSpinLock;
 
 namespace BSSmallBlockAllocatorUtil {
     // src: PC_PDB_2019 (class name)
@@ -445,17 +446,7 @@ struct ID3D11ShaderResourceView;
 struct ID3D11UnorderedAccessView;
 struct ID3D11Query;
 
-class BSEventFlag
-{
-public:
-    HANDLE hEvent;
-};
 
-class BSSemaphore
-{
-public:
-    HANDLE hSemaphore;
-};
 
 template <class T> class BSTAtomicValue
 {
@@ -488,7 +479,6 @@ namespace BSGraphics
     struct ResourceCacheAllocator;
 }
 
-class BSNonReentrantSpinLock;
 
 namespace BSSmallBlockAllocatorUtil
 {
@@ -1995,7 +1985,6 @@ struct _GUID;
 struct ID3D11Buffer;
 struct ID3D11ShaderResourceView;
 struct ID3D11UnorderedAccessView;
-class BSEventFlag;
 
 // src: PDB 1.10.155 (enumeration D3D11_USAGE)
 enum D3D11_USAGE
@@ -2376,19 +2365,8 @@ protected:
     uint64_t uiUnknown48;   // meaning unknown
 };
 
-class BSSemaphore
-{
-public:
-    HANDLE hSemaphore;   // name is a guess
-};
 
-class BSEventFlag
-{
-public:
-    HANDLE hEvent;
-};
 
-template <class T> struct BSTAtomicValue;
 
 template <> struct BSTAtomicValue<unsigned int>
 {
@@ -2404,11 +2382,6 @@ template <> struct BSTAtomicValue<unsigned __int64>
     unsigned __int64 value;   // name is a guess
 };
 
-class BSNonReentrantSpinLock
-{
-public:
-    unsigned int uiLockCount;   // name is a guess
-};
 
 namespace BSGraphics
 {
@@ -3226,7 +3199,6 @@ protected:
     static void UpdateInitState(char* buffer, unsigned int* initFence);
 };
 
-class BSEventFlag;
 
 namespace BSGraphics {
     // src: PC_PDB_2019
@@ -3253,7 +3225,6 @@ namespace BSGraphics {
     struct ResourceCacheAllocator;
 }
 
-class BSNonReentrantSpinLock;
 
 namespace BSSmallBlockAllocatorUtil {
     // src: PC_PDB_2019 (class name)
@@ -3358,12 +3329,7 @@ struct ID3D11Buffer : IUnknown {};
 struct ID3D11ShaderResourceView : IUnknown {};
 struct ID3D11UnorderedAccessView : IUnknown {};
 struct ID3D11Query : IUnknown {};
-struct BSEventFlag;
 
-class BSNonReentrantSpinLock
-{
-    volatile uint32_t lock;
-};
 
 namespace BSSmallBlockAllocatorUtil
 {
@@ -3648,8 +3614,6 @@ extern "C" void BSD3DResourceCreator_ReleaseDeferredTextureCopy(Cls_owner* self,
 // @f4 0x141d4b370
 namespace ns_BSD3DResourceCreator_FlushCommands {
 
-class BSEventFlag;
-template<class T> struct BSTAtomicValue { volatile T value; };
 
 namespace BSGraphics
 {
@@ -5764,9 +5728,6 @@ extern unsigned MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* cbuffer, unsigned int* initFence); // MemoryManager::UpdateInitState // src: PDB 1.10.155
 void BSSmallBlockAllocatorUtil_UserPoolBase_ctor(void* self, void* allocator, unsigned int blockSize, unsigned int totalBlocks); // BSSmallBlockAllocatorUtil::UserPoolBase::UserPoolBase // src: PDB 1.10.155
 
-struct BSNonReentrantSpinLock {
-    unsigned int uiLock;
-};
 
 struct BSSmallBlockAllocatorUtil_Pool {
     void* pPageList;
@@ -7535,19 +7496,11 @@ void *BSGraphics_ResourceCache_BSGraphics_Buffer_Get(char *self) {
 namespace ns_BSGraphics_ResourceCache_BSGraphics_StructuredBuffer_Get {
 // src: PC_PDB_2019 0x141d4e8d0
 
-class BSNonReentrantSpinLock;
 class ID3D11Buffer;
 class ID3D11ShaderResourceView;
 class ID3D11UnorderedAccessView;
 class ID3D11Query;
-class BSEventFlag;
 
-template <class Item>
-class BSTAtomicValue
-{
-public:
-    volatile Item Value;
-};
 
 namespace BSSmallBlockAllocatorUtil
 {
@@ -8075,7 +8028,6 @@ namespace BSGraphics {
 struct ResourceCacheAllocator {};
 }
 
-class BSNonReentrantSpinLock {};
 
 namespace BSSmallBlockAllocatorUtil {
 template <unsigned int N, class Allocator, class Lock>
@@ -9484,9 +9436,6 @@ struct ContextScope {
     ~ContextScope() { etMemContextS = previous; }
 };
 
-struct SettingLifetime {
-    ~SettingLifetime();   // Setting::~Setting
-};
 
 struct SettingInit : SettingLifetime {
     __forceinline SettingInit()

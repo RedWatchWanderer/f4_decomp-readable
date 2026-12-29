@@ -8,6 +8,8 @@
 #include "BSTArray_inst.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x141e1b0e0
 #pragma push_macro("BSTALIGNEDHEAPARRAYALLOCATOR_SPECIAL_MEMBERS")
@@ -30,10 +32,6 @@ public:
 };
 
 struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyId : public hkHandle<unsigned int, 0x7fffffff, hknpBodyIdBaseDiscriminant> {
-  hknpBodyId() {}
-  explicit hknpBodyId(int id) : hkHandle(id) {}
-};
 
 typedef hkHandle<unsigned short, 0xffff, struct hknpMaterialIdDiscriminant> hknpMaterialId;
 struct hknpCollisionResult {
@@ -250,11 +248,6 @@ struct hknpShapeCollectorWithInplaceTriangle : hknpShapeCollector {
   hknpInplaceTriangleShape m_inplaceTriangle;
 };
 
-class hknpThreadSafetyCheck {
-public:
-  void acquireReadAccess();
-  void releaseReadAccess();
-};
 
 class hknpReadLock {
 public:

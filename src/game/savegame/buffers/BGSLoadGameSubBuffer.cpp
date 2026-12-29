@@ -22,6 +22,7 @@
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableEntry.h"
 #include "shared/Vector3.h"
+#include "TESForm.h"
 
 // @f4 0x140d071c0
 namespace ns_BGSLoadGameSubBuffer_lambda_3917b636_operator_call {
@@ -643,7 +644,6 @@ void BGSSaveLoadQueuedSubBufferMap_LoadAllQueuedSubBuffers(void* apArg1)
 
 // @f4 0x140d07d30
 namespace ns_BGSSaveLoadQueuedSubBufferMap_ClearQueuedSubBuffer {
-class TESForm;
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int&, unsigned long long, unsigned int);
@@ -949,14 +949,6 @@ int BGSLoadGameSubBuffer_lambda_94773b21_operator_call(void*** apppObject)
 
 // @f4 0x140d08240
 namespace ns_BGSLoadGameSubBuffer_lambda_6dcb0e41_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -981,12 +973,6 @@ uint32_t BGSLoadGameSubBuffer_lambda_6dcb0e41_operator_call(Functor* self, Form*
 
 // @f4 0x140d082b0
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSLoadGameSubBuffer {
-struct ScatterTableEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterTableEntry* next;
-};
 
 struct ScatterTable
 {
@@ -1097,7 +1083,6 @@ inline void __cdecl operator delete[](void* pMemory)
     MemoryManager::GetSingleton().Deallocate(pMemory, false);
 }
 
-class TESForm;
 class BGSLoadGameSubBuffer
 {
 public:

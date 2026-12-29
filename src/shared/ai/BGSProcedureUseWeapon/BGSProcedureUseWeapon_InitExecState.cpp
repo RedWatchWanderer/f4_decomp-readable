@@ -1,10 +1,11 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "shared/BGSPackageDataList.h"
+#include "shared/BGSEquipIndex.h"
 
 class Actor;
 class TESPackage;
-class BGSPackageDataList;
 class IAIWorldLocation;
 struct AITargetContext {
     Actor *pActor; TESPackage *pPackage;
@@ -135,7 +136,6 @@ public:
     TESForm *pBaseObject;
     ObjectHandle GetHandle();
 };
-struct BGSEquipIndex { unsigned index; };
 class TBO_InstanceData {
 public:
     virtual ~TBO_InstanceData();

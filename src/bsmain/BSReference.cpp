@@ -10,6 +10,8 @@
 #include "Setting.h"
 #include <stdlib.h>
 #include "BSFixedString.h"
+#include "NiAVObject.h"
+#include "shared/NiTMallocInterface.h"
 
 // @f4 0x141cfb6d0
 namespace ns_BSReference_LoadBinary {
@@ -345,7 +347,6 @@ public:
     uint32_t refCount;
 };
 
-class NiAVObject;
 
 template <class T>
 struct NiTPrimitiveArrayFields {
@@ -434,7 +435,6 @@ public:
     NiObjectNET* GetObjectReference(const char* name);
 };
 
-template <class T> class NiTMallocInterface;
 template <class T, class Allocator> class NiTArray {
 public:
     virtual ~NiTArray();

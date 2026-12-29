@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "shared/FixedString.h"
 #include "shared/PointerEntry.h"
+#include "shared/StringHandle.h"
 
 // @f4 0x140a4ede0
 namespace ns_ContainsHUDMode {
@@ -1556,7 +1557,6 @@ void BSTArray_HUDModeType_BSTArrayHeapAllocator_SetAllocSize(HeapArrayForResize*
 
 // @f4 0x142a7b0b0
 namespace ns_init_pActivatePromptModesA {
-struct FixedString { const char* value; };
 
 extern FixedString* BSFixedString_ctor_char(FixedString* result, const char* name);
 extern FixedString* BSFixedString_ctor_2(FixedString* result, const FixedString* source);
@@ -1682,7 +1682,6 @@ void init_pActivatePromptModesA()
 
 // @f4 0x142a7b380
 namespace ns_init_pActiveEffectsWidgetModesA {
-struct FixedString { const char* value; };
 
 extern FixedString* BSFixedString_ctor_char(FixedString* result, const char* name);
 extern FixedString* BSFixedString_ctor_2(FixedString* result, const FixedString* source);
@@ -1797,7 +1796,6 @@ void init_pActiveEffectsWidgetModesA()
 
 // @f4 0x142a7b610
 namespace ns_init_pAmmoTextModesA {
-struct FixedString { const char* value; };
 
 extern FixedString* BSFixedString_ctor_char(FixedString* result, const char* name);
 extern FixedString* BSFixedString_ctor_2(FixedString* result, const FixedString* source);
@@ -2284,7 +2282,6 @@ void init_pDirectionalHitIndicatorsModesA()
 
 // @f4 0x142a7bf10
 namespace ns_init_pEnemyHealthMeterModesA {
-struct FixedString { const char* value; };
 
 extern FixedString* BSFixedString_ctor_char(FixedString* result, const char* name);
 extern FixedString* BSFixedString_ctor_2(FixedString* result, const FixedString* source);
@@ -2411,7 +2408,6 @@ void init_pEnemyHealthMeterModesA()
 
 // @f4 0x142a7c1e0
 namespace ns_init_pExperienceMeterModesA {
-struct FixedString { const char* value; };
 
 extern FixedString* BSFixedString_ctor_char(FixedString* result, const char* name);
 extern FixedString* BSFixedString_ctor_2(FixedString* result, const FixedString* source);
@@ -2582,7 +2578,6 @@ void init_pExperienceMeterModesA()
 
 // @f4 0x142a7c5c0
 namespace ns_init_pExplosiveAmmoTextModesA {
-struct FixedString { const char* value; };
 
 extern FixedString* BSFixedString_ctor_char(FixedString* result, const char* name);
 extern FixedString* BSFixedString_ctor_2(FixedString* result, const FixedString* source);
@@ -2765,7 +2760,6 @@ void init_pExplosiveIndicatorsModesA()
 
 // @f4 0x142a7c9c0
 namespace ns_init_pFQMModesA {
-struct FixedString { const char* value; };
 
 extern FixedString* BSFixedString_ctor_char(FixedString* result, const char* name);
 extern FixedString* BSFixedString_ctor_2(FixedString* result, const FixedString* source);
@@ -2891,7 +2885,6 @@ void init_pFQMModesA()
 
 // @f4 0x142a7cc90
 namespace ns_init_pFlashLightWidgetModesA {
-struct FixedString { const char* value; };
 
 extern FixedString* BSFixedString_ctor_char(FixedString* result, const char* name);
 extern FixedString* BSFixedString_ctor_2(FixedString* result, const FixedString* source);
@@ -2995,7 +2988,6 @@ void init_pFlashLightWidgetModesA()
 
 // @f4 0x142a7ced0
 namespace ns_init_pHealthMeterModesA {
-struct FixedString { const char* value; };
 
 extern FixedString* BSFixedString_ctor_char(FixedString* result, const char* name);
 extern FixedString* BSFixedString_ctor_2(FixedString* result, const FixedString* source);
@@ -3581,7 +3573,6 @@ int init_pPerkVaultBoyModesA()
 
 // @f4 0x142a7e140
 namespace ns_init_pPowerArmorGeometryModesA {
-struct FixedString { const char* value; };
 
 extern FixedString* BSFixedString_ctor_char(FixedString* result, const char* name);
 extern FixedString* BSFixedString_ctor_2(FixedString* result, const FixedString* source);
@@ -3823,7 +3814,6 @@ int init_pQuestUpdateModesA()
 
 // @f4 0x142a7e950
 namespace ns_init_pRadiationMeterModesA {
-struct FixedString { const char* value; };
 
 extern FixedString* BSFixedString_ctor_char(FixedString* result, const char* name);
 extern FixedString* BSFixedString_ctor_2(FixedString* result, const FixedString* source);
@@ -4787,10 +4777,6 @@ void atexit_HUDMode_QWorkshopMode_WorkshopModeMode() { BSFixedString_dtor(&Works
 
 // @f4 0x142bc9a10
 namespace ns_atexit_pActionPointsMeterModesA {
-// src: reasoned name. An engine string handle (8 bytes).
-struct StringHandle {
-    void* data;
-};
 extern StringHandle pActionPointsMeterModesA[7];
 void BSFixedString_dtor(StringHandle* string);  // releases a string
 
@@ -5010,10 +4996,6 @@ void ExplosiveAmmoTextModesDestructor()  // src: PDB 1.10.155
 
 // @f4 0x142bc9ce0
 namespace ns_atexit_pExplosiveIndicatorsModesA {
-// src: reasoned name. An engine string handle (8 bytes).
-struct StringHandle {
-    void* data;
-};
 extern StringHandle pExplosiveIndicatorsModesA[5];
 void BSFixedString_dtor(StringHandle* string);  // releases a string
 

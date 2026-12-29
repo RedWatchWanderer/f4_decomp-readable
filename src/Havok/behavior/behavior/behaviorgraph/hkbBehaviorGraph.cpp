@@ -14,6 +14,7 @@
 #include "shared/ValueBuffer.h"
 #include "shared/hkArr.h"
 #include "shared/hkObj.h"
+#include "havok_base.h"
 
 // @f4 0x14173a860
 namespace ns_hkbBehaviorGraph_dtor {
@@ -2556,13 +2557,6 @@ void hkArrayBase_hkbStateListener_clearAndDeallocate(ValueBuffer* buffer, Alloca
 namespace ns_hkArrayBase_hkbUtils_NodeBehaviorPair_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x1417469f0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 struct Elem {
     uint64_t f[2];
@@ -3575,36 +3569,6 @@ void hkRefPtr<Obj>::setAndDontIncrementRefCount(Obj* e) {
 
 // @f4 0x1417483d0
 namespace ns_hkRefPtr_hkbVariableValueSet_setAndDontIncrementRefCount {
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void calcContentStatistics();
-    virtual void getClassType();
-    virtual void deleteObj();
-
-    union {
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        long m_memSizeAndRefCount;
-    };
-
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(newVal) == 0) {
-                const_cast<hkReferencedObject*>(this)->deleteObj();
-            }
-        }
-    }
-};
 
 struct Obj : public hkReferencedObject {};
 

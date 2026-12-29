@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "shared/HandlePolicy.h"
 #include "shared/ScriptObjectRef.h"
+#include "BSFixedString.h"
 
 // @f4 0x1413b72c0
 namespace ns_GameScript_mem_ShaderParticleGeometry_Apply {
@@ -407,8 +408,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSShaderParticleGeometryDataBi
 
 // @f4 0x142ad7fb0
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSShaderParticleGeometryDataBindings {
-struct BSFixedString { // src: PDB 1.10.155
-};
 
 extern BSFixedString sEmptyStateNameC_BGSBGSShaderParticleGeometryDataBindings; // sEmptyStateNameC // src: PDB 1.10.155
 extern const unsigned char str_empty[];

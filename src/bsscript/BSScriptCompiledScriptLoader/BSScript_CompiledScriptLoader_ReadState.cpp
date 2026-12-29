@@ -1,6 +1,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "BSScript_ICachedErrorMessage.h"
 #include "BSScript_ErrorLogger.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 extern const char str_Error_reading_state_name_from_store[]; // State name read failed.
 extern const char str_Error_reading_state_function_count_from[]; // Function count read failed.
@@ -32,7 +33,6 @@ class Function {
 };
 }
 }
-struct NoOpPreviousValueFunctor {};
 // Both calls take the scatter table subobject. SetAt receives the entry array and two references.
 extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptCompiledScriptLoader(void*, void*, unsigned, const BSFixedString&,
                           BSScript::UnlinkedTypes::Function* const&, NoOpPreviousValueFunctor&);

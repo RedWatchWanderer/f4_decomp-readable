@@ -5,6 +5,10 @@
 #include "BSPointerHandle.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "shared/HandleManager.h"
+#include "NiPointer.h"
+#include "shared/BSPathingSearchParameters.h"
+#include "shared/IProcedureTreeExecState.h"
 
 // src: PDB 1.10.155 for every type, member and local name below unless tagged otherwise
 
@@ -13,7 +17,6 @@ class TESObjectCELL;
 class TESQuest;
 class TESWorldSpace;
 class BSPathingAvoidNodeArray;
-class HandleManager;
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > TESObjectREFRHandle;
 
@@ -29,21 +32,6 @@ struct MemoryContextScope
     ~MemoryContextScope() { etMemContextS = iSavedContext; }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(nullptr) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -164,13 +152,6 @@ struct BSPathingGoal
     float fNormalizedSpeedAtGoal;
 };
 
-struct BSPathingSearchParameters
-{
-    float fPreferredCostFactor;
-    float fTangentSmoothingFactor;
-    unsigned short uiRetryCount;
-    unsigned short uiFlags;
-};
 
 class BSPathingRequest : public BSIntrusiveRefCounted
 {
@@ -335,7 +316,6 @@ struct BGSProcessParams
     const TESQuest* pQuest;
 };
 
-class IProcedureTreeExecState;
 
 class BGSProcessContext
 {

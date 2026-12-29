@@ -2,6 +2,13 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "TESForm.h"
+#include "BSHandleRefObject.h"
+#include "BSTEventSink.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "IKeywordFormBase.h"
+#include "shared/HandleManager.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x1406649f0
 namespace ns_GamePlayFormulas_CalculateItemValue {
@@ -9,33 +16,8 @@ class ActorValueInfo;
 class BGSKeyword;
 class TBO_InstanceData;
 
-class TESForm {
-public:
-    virtual ~TESForm();
 
-private:
-    unsigned char formData[0x18];
-};
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-private:
-    volatile long refCount;
-};
-
-template <class T> class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
@@ -43,16 +25,7 @@ namespace BGSInventoryListEvent {
 struct Event;
 }
 
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword* keyword, const TBO_InstanceData* instanceData) const;
-};
 
 class ActorValueOwner {
 public:
@@ -98,16 +71,11 @@ template <unsigned int IndexBits, unsigned int AgeBits> class BSUntypedPointerHa
 
 template <class T, class Storage = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public Storage {};
 
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(BSPointerHandle<T>& handle, NiPointer<T>& pointer);
 };
 
-template <class T> class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class ActorValue {
 public:

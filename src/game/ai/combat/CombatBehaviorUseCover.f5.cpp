@@ -28,10 +28,15 @@
 #include <DirectXMath.h>
 #include "shared/CombatBehaviorAction.h"
 #include "shared/CombatCoverEdgeLocation.h"
+#include "shared/HandleManager.h"
+#include "shared/CombatBlackboardKey.h"
+#include "shared/CombatMember.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "ActorState.h"
+#include "BSSpinLock.h"
 
 // @f4 0x1411bb7a0
 namespace ns_CombatBehaviorContextCover_ShouldMoveInCover {
-class HandleManager;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -424,7 +429,6 @@ struct ActorRef {
 
 extern float AITimer_fTimer;
 inline bool HasElapsed(const AITimer &timer) { return AITimer_fTimer - timer.fStartTime >= timer.fTargetTime; }
-template <class T> class CombatBlackboardKey;
 extern CombatBlackboardKey<AITimer> CoverFlankRestrictionTimerKey;
 class CombatBlackboard {
 public:
@@ -457,7 +461,6 @@ public:
   char inventoryState[0x1b0];
   float fMaxRange;
 };
-class CombatMember;
 class CombatGroup {
 public:
   char groupState[0x20];
@@ -870,9 +873,7 @@ struct ActorRef {
     }
   }
 };
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
-class BSPathingLocation;
 class CombatAimController : public NiRefObject {
 public:
   virtual unsigned GetObjectType() const;
@@ -1223,22 +1224,6 @@ public:
     unsigned int m_uiRefCount;
 };
 
-// The reference counted object behind a pointer handle: the low bits of the count are the count,
-// the rest belongs to the handle manager.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    unsigned int DecRefCount()
-    {
-        const unsigned int uiCount = static_cast<unsigned int>(
-            _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-
-        if ((uiCount & 0x3ff) == 0)
-            DeleteThis();
-
-        return uiCount;
-    }
-};
 
 // src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
 template <class T>
@@ -1364,34 +1349,6 @@ public:
     virtual ~IMovementState();
 };
 
-// src: PC_PDB_2019 ActorState  (game/ai/actorstate.h)
-class ActorState : public IMovementState
-{
-public:
-    unsigned int nMoveMode : 14;
-    unsigned int nFlyState : 3;
-    unsigned int nLifeState : 4;
-    unsigned int nKnockState : 4;
-    unsigned int nMeleeAttackState : 3;
-    unsigned int bTalkingToPlayer : 1;
-    unsigned int bForceRun : 1;
-    unsigned int bForceSneak : 1;
-    unsigned int bHeadTracking : 1;
-
-    unsigned int bReanimating : 1;
-    unsigned int nWeaponState : 3;
-    unsigned int bWantBlocking : 1;
-    unsigned int bFlightBlocked : 1;
-    unsigned int nRecoil : 2;
-    unsigned int bAllowFlying : 1;
-    unsigned int bStaggered : 1;
-    unsigned int bInWrongProcessLevel : 1;
-    unsigned int nStance : 3;
-    unsigned int nGunState : 4;
-    unsigned int nInteractingState : 2;
-    unsigned int bHeadTrackRotation : 1;
-    unsigned int bInSyncAnim : 1;
-};
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
 {
@@ -1448,7 +1405,6 @@ public:
     T Flags;
 };
 
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 
 // src: PC_PDB_2019 CombatObject  (game/ai/combat/combatobject.h)
@@ -1946,22 +1902,6 @@ public:
     unsigned int m_uiRefCount;
 };
 
-// The reference counted object behind a pointer handle: the low bits of the count are the count,
-// the rest belongs to the handle manager.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    unsigned int DecRefCount()
-    {
-        const unsigned int uiCount = static_cast<unsigned int>(
-            _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-
-        if ((uiCount & 0x3ff) == 0)
-            DeleteThis();
-
-        return uiCount;
-    }
-};
 
 // src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
 template <class T>
@@ -2069,34 +2009,6 @@ public:
     virtual ~IMovementState();
 };
 
-// src: PC_PDB_2019 ActorState  (game/ai/actorstate.h)
-class ActorState : public IMovementState
-{
-public:
-    unsigned int nMoveMode : 14;
-    unsigned int nFlyState : 3;
-    unsigned int nLifeState : 4;
-    unsigned int nKnockState : 4;
-    unsigned int nMeleeAttackState : 3;
-    unsigned int bTalkingToPlayer : 1;
-    unsigned int bForceRun : 1;
-    unsigned int bForceSneak : 1;
-    unsigned int bHeadTracking : 1;
-
-    unsigned int bReanimating : 1;
-    unsigned int nWeaponState : 3;
-    unsigned int bWantBlocking : 1;
-    unsigned int bFlightBlocked : 1;
-    unsigned int nRecoil : 2;
-    unsigned int bAllowFlying : 1;
-    unsigned int bStaggered : 1;
-    unsigned int bInWrongProcessLevel : 1;
-    unsigned int nStance : 3;
-    unsigned int nGunState : 4;
-    unsigned int nInteractingState : 2;
-    unsigned int bHeadTrackRotation : 1;
-    unsigned int bInSyncAnim : 1;
-};
 
 class CombatController;
 
@@ -2184,18 +2096,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle() { }
-    BSPointerHandle(const BSPointerHandle& arHandle) : H(arHandle) { }
-    BSPointerHandle& operator=(const BSPointerHandle& arHandle)
-    {
-        H::operator=(arHandle);
-        return *this;
-    }
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
@@ -2243,7 +2143,6 @@ private:
     CombatHandlePtr& operator=(const CombatHandlePtr&);
 };
 
-class BSSpinLock;
 
 // src: PC_PDB_2019 CombatAutoSwapSpinlocks  (game/ai/combat/combatevent.h)
 struct CombatAutoSwapSpinlocks
@@ -2306,7 +2205,6 @@ public:
     T Flags;
 };
 
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 
 // src: PC_PDB_2019 CombatObject  (game/ai/combat/combatobject.h)
@@ -2980,13 +2878,6 @@ public:
     virtual ~IMovementState();
 };
 
-// src: PC_PDB_2019 ActorState  (game/ai/actorstate.h)
-class ActorState : public IMovementState
-{
-public:
-    unsigned int nStateFlags;
-    unsigned int uiStateFlags;
-};
 
 // src: PC_PDB_2019 Actor  (game/ai/actor.h)
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
@@ -3063,7 +2954,6 @@ public:
     float fMaxRange;
 };
 
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 
 // src: PC_PDB_2019 CombatObject  (game/ai/combat/combatobject.h)

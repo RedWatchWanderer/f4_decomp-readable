@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/NiBezRotKey in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
+#include "shared/NiAnimationKey.h"
 
 // @f4 0x141c4c5f0
 namespace ns_NiBezRotKey_RegisterLoader {
@@ -177,11 +178,6 @@ public:
     float m_fZ;
 };
 
-// src: PC_PDB_2019 NiAnimationKey
-class NiAnimationKey {
-public:
-    float m_fTime;
-};
 
 // src: PC_PDB_2019 0x141c2de90
 class NiRotKey : public NiAnimationKey {

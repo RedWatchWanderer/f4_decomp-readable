@@ -10,6 +10,25 @@
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include "shared/BGSEquipIndex.h"
+#include "shared/CombatRange.h"
+#include "shared/HandleManager.h"
+#include "shared/BGSObjectInstance.h"
+#include "shared/TESObjectWEAP.h"
+#include "BSTEventSink.h"
+#include "shared/BGSObjectInstanceT.h"
+#include "BSPointerHandle.h"
+#include "AIProcess.h"
+#include "shared/CombatState.h"
+#include "BSHandleRefObject.h"
+#include "TESFileContainer.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "TESObjectREFR.h"
+#include "Actor.h"
+#include "NiPointer.h"
+#include "BSTSingletonImplicit.h"
+#include "ActorValue.h"
+#include "shared/CombatInventory.h"
+#include "shared/CombatViewController.h"
 
 // @f4 0x14104da10
 namespace ns_CombatInventoryItem_ctor_BGSObjectInstance {
@@ -107,12 +126,6 @@ public:
     T* pPtr;
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    char pad08[0x18];
-};
 
 class BGSObjectInstance
 {
@@ -163,12 +176,6 @@ public:
     bool GetFlag21() const { return GetInstanceData() ? (bool)GetInstanceData()->kFlags.bFlag21 : (bool)GetObject()->weaponData.kFlags.bFlag21; }
 };
 
-class CombatRange
-{
-public:
-    float fMinRange;
-    float fMaxRange;
-};
 
 class CombatInventoryItemComposite
 {
@@ -219,7 +226,6 @@ CombatInventoryItemRanged::CombatInventoryItemRanged(const BGSObjectInstance& ar
 
 // @f4 0x14104e890
 namespace ns_CombatInventoryItemRanged_CalculateScore_BGSObjectInstanceT_TESObjectWEAP {
-class HandleManager;
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle {
@@ -428,13 +434,7 @@ public:
     Actor* pAttacker;
 };
 
-class BGSObjectInstance {
-public:
-    TESForm* pObject;
-    void* spInstanceData;
-};
 
-class TESObjectWEAP;
 
 template <class T>
 class BGSObjectInstanceT : public BGSObjectInstance {};
@@ -501,12 +501,6 @@ public:
     unsigned char cFormType;          // +1A
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 class IAnimationGraphManagerHolder
 {
@@ -746,8 +740,6 @@ public:
 };
 
 
-template <class T>
-class BGSObjectInstanceT;
 
 class TESObjectWEAP;
 class TESAmmo;
@@ -882,10 +874,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -898,9 +886,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -1044,12 +1029,6 @@ public:
     NiPointer<Actor> spCachedAttacker;
 };
 
-// An object with its instance data.  src: PC_PDB_2019 BGSObjectInstance
-class BGSObjectInstance {
-public:
-    TESForm* pObject;
-    void* spInstanceData;
-};
 
 // The equip slot an item is used from.  src: PC_PDB_2019 CombatInventoryItemSlot
 class CombatInventoryItemSlot {
@@ -1177,10 +1156,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -1483,7 +1458,6 @@ float CombatInventoryItemShield::CalculateScore(CombatController* apCombatContro
 // @f4 0x14104f800
 namespace ns_CombatInventoryItemOneHandedBlock_CheckShouldEquip {
 class Actor;
-class AIProcess;
 class BGSEquipSlot;
 class CombatAimController;
 class CombatArea;
@@ -1493,7 +1467,6 @@ class CombatController;
 class CombatGroup;
 class CombatInventory;
 class CombatObject;
-class CombatState;
 class CombatTargetSelector;
 class CombatViewController;
 class HandleManager;
@@ -1713,11 +1686,6 @@ struct ActorRefBody
 
 class BGSEquipSlot;
 
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;
-};
 
 extern const BGSEquipIndex BGSEquipIndex_DEFAULT;
 
@@ -1971,103 +1939,23 @@ bool CombatInventoryItemOneHandedBlock::CheckShouldEquip(CombatController* apCom
 
 // @f4 0x14104fb20
 namespace ns_CombatInventoryItemTorch_CalculateScore_TESObjectLIGH {
-class HandleManager;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 class TESFileArray;
-struct TESFileContainer { const TESFileArray* pSourceFiles; };  // member name inferred
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;     // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags;  // +18
-    unsigned char cFormType;          // +1A
-};
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 class ActorValueInfo;
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(const ActorValueInfo& arInfo) const;  // parameter name is a guess
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 
-class TESObjectREFR : public TESForm,
-                      public BSHandleRefObject,
-                      public BSTEventSink<BSActiveGraphIfInactiveEvent>,
-                      public BSTEventSink<BSAnimationGraphEvent>,
-                      public BSTEventSink<BGSInventoryListEvent::Event>,
-                      public IAnimationGraphManagerHolder,
-                      public IKeywordFormBase,
-                      public ActorValueOwner
-{
-};
 
-class Actor : public TESObjectREFR
-{
-};
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* const& apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-};
 
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle
@@ -2166,36 +2054,11 @@ public:
     T* pPointer;             // +08
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
-class ActorValue : public BSTSingletonImplicit<ActorValue>
-{
-public:
-    // Partial layout: one ActorValueInfo* per named actor value; only pBLOCK is used here.
-    ActorValueInfo* pABSORB_CHANCE;       // +0x00
-    ActorValueInfo* pACTION_POINTS;       // +0x08
-    ActorValueInfo* pAGGRESSION;          // +0x10
-    ActorValueInfo* pAGILITY;             // +0x18
-    ActorValueInfo* pAIM_STABILITY;       // +0x20
-    ActorValueInfo* pALCHEMY;             // +0x28
-    ActorValueInfo* pANIMATION_MULT;      // +0x30
-    ActorValueInfo* pARMOR_PERKS;         // +0x38
-    ActorValueInfo* pASSISTANCE;          // +0x40
-    ActorValueInfo* pATTACK_DAMAGE_MULT;  // +0x48
-    ActorValueInfo* pBLINDNESS;           // +0x50
-    ActorValueInfo* pBLOCK;               // +0x58
-};
 
 extern const float real_3c23d70a;
 
 class CombatGroup;
-class CombatState;
-class CombatInventory;
 class CombatBlackboard;
 class CombatBehaviorController;
 class TESCombatStyle;
@@ -2285,14 +2148,9 @@ class CombatBehaviorController;
 class CombatBlackboard;
 class CombatController;
 class CombatGroup;
-class CombatInventory;
 class CombatObject;
-class CombatState;
 class CombatTargetSelector;
-class CombatViewController;
-class HandleManager;
 class TESCombatStyle;
-class TESForm;
 
 template <int Bits1, int Bits2>
 class BSUntypedPointerHandle
@@ -2314,20 +2172,6 @@ class BSPointerHandle : public HandleType
 
 extern const BSPointerHandle<Actor> BSUntypedPointerHandle_21_5_hNull;
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 template <typename T>
 class NiPointer
@@ -2820,7 +2664,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
 // PDB: static member BSPointerHandleManagerInterface<Actor,HandleManager>::GetSmartPointer; written as a

@@ -3,6 +3,7 @@
 #include "TESObjectREFR.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "shared/HandleManager.h"
 
 namespace BSContainer {
     enum ForEachResult {
@@ -55,7 +56,6 @@ public:
     T* m_pObject;
 };
 
-class HandleManager;
 
 struct BSHandleEntry
 {
@@ -203,7 +203,6 @@ public:
     T* end() { return this->size == 0 ? 0 : static_cast<T*>(this->GetData()) + this->size; }
 };
 
-class TESObjectREFR;
 class BGSKeyword;
 class TESQuestTarget;
 

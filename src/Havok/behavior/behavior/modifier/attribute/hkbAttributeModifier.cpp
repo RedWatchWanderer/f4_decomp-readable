@@ -9,6 +9,7 @@
 #include "shared/HashSlot.h"
 #include "shared/ThreadData.h"
 #include "shared/ValueBuffer.h"
+#include "havok_base.h"
 
 // @f4 0x141ecbe30
 namespace ns_hkbAttributeModifier_cloneNode {
@@ -89,11 +90,6 @@ void hkbAttributeModifier_modify(void* apArg1, Object* apArg2)
 namespace ns_hkbAttributeModifier_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141ecbef0
 
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_finishing;
-};
 
 class hkArrayBase
 {
@@ -153,23 +149,7 @@ public:
 };
 extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-struct hkResult { hkResult() {} hkResult(int e) : m_enum(e) {} int m_enum; };
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
 struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };   // hkContainerTempAllocator::s_alloc
-struct hkContainerTempAllocator { static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; } };
-template <typename T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    void clear() { m_size = 0; }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 template <typename T, typename Allocator>
 class hkArray : public hkArrayBase<T> {
 public:
@@ -284,11 +264,6 @@ void hkbAttributeModifier_operator_delete(GameObject* object, uint64_t index)
 
 // @f4 0x141ecc110
 namespace ns_hkArray_operator_assign_hkbAttributeModifier {
-struct hkResult
-{
-    hkResult() throw() {}
-    int m_enum;
-};
 
 class hkMemoryAllocator;
 
@@ -330,7 +305,6 @@ public:
     int m_capacityAndFlags; // 0x0c
 };
 
-struct hkContainerHeapAllocator {};
 
 template <typename T, typename Allocator>
 class hkArray : public hkArrayBase<T>
@@ -462,11 +436,6 @@ void hkArray_clearAndDeallocate_hkbAttributeModifier(PointerArray* array)
 
 // @f4 0x141ecc3f0
 namespace ns_hkArrayBase_hkbAttributeModifier_Assignment_copyFromArray {
-class hkMemoryAllocator;
-struct hkResult { hkResult() {} int m_enum; };
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int elemSize);
-};
 class hkbAttributeModifier {
 public:
     struct Assignment {

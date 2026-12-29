@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "havok_base.h"
 
 // @f4 0x141f80260
 namespace ns_hclBoneSpaceSkinOperator_ctor_hclOperatorType {
@@ -19,13 +20,6 @@ struct hkStringPtr {
     hkStringPtr& operator=(const char* s) { hkStringPtr_operator_assign_char(this, s); return *this; }
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    uint32_t m_capacityAndFlags;
-    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
-};
 
 struct hclOperator {
     virtual void Dummy() {}
@@ -70,12 +64,6 @@ hclBoneSpaceSkinOperator::hclBoneSpaceSkinOperator(int type)
 
 // @f4 0x141f80330
 namespace ns_hclBoneSpaceSkinOperator_dtor {
-// src: RTTI (class names)
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() throw() {}
-};
 
 class hkMemoryAllocator {
 public:

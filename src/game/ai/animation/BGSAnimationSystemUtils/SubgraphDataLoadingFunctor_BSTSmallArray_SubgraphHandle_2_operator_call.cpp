@@ -6,6 +6,8 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/BSIRagdollDriver.h"
 
 namespace BSContainer
 {
@@ -46,13 +48,6 @@ public:
     } kData;
 };
 
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    void* pHeap;   // guessed name
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {
@@ -210,11 +205,6 @@ public:
 };
 
 
-class BSIRagdollDriver
-{
-public:
-    virtual ~BSIRagdollDriver();
-};
 
 // BSTEventSource layout: lock, sinks, pending registers, pending unregisters, notifying flag.
 template <class Event>

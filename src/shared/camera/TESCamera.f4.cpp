@@ -3,6 +3,7 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x14082e820
 namespace ns_TESCamera_Update {
@@ -48,12 +49,6 @@ public:
     T* pPtr;   // 0x0
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;   // 0x0
-};
 
 class TESCameraState
 {

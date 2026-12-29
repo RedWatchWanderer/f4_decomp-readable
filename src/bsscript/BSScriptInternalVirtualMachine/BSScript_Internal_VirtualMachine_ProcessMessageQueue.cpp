@@ -3,6 +3,8 @@
 #include "BSTEventSource.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "shared/BSStorage.h"
+#include "BSTEventSink.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -71,10 +73,8 @@ namespace BSScript { namespace Internal
     class WritableTypeTable;
 }}
 
-class BSStorage;
 struct BSTObjectArenaScrapAlloc;
 template <class TStored> class BSScrapArray;
-template <class TSink> class BSTEventSink;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <class TStored, class TAllocator, int CHUNK> class BSTObjectArena;
 template <class TLookup> struct BSTScatterTableDefaultHashPolicy;

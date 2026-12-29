@@ -6,6 +6,7 @@
 #include <xmmintrin.h>
 #include <float.h>
 #include "NiPoint3.h"
+#include "NiAVObject.h"
 
 // @f4 0x141c05b50
 namespace ns_NiOBBLeaf_TestCollision {
@@ -451,7 +452,6 @@ public:
     float x, y, z;
 };
 
-class NiAVObject;
 
 class NiCollisionGroup {
 public:

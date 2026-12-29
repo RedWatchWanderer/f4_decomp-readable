@@ -5,6 +5,9 @@
 // code calls.
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "BSTArray.h"
+#include "BSHandleRefObject.h"
+#include "shared/CombatPathRequestFlight.h"
+#include "shared/CombatPathRequestMultiGoal.h"
 
 // src: PC_PDB_2019 0x1411f7bd0 (function name, parameter names)
 // src: PC_PDB_2019 0x1411f79d0 (the one-location overload's name and parameter names)
@@ -165,10 +168,6 @@ private:
 };
 
 
-// src: PDB 1.10.155 (base)
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 // src: PDB 1.10.155 (bases; the size, 0x110)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -223,9 +222,7 @@ class Actor : public TESObjectREFR, public MagicTarget, public ActorState
 };
 
 class CombatPath;
-class CombatPathRequestFlight;
 class CombatPathRequestStandard;
-class CombatPathRequestMultiGoal;
 
 // src: PDB 1.10.155 (the two CreatePath overloads and their parameters); CreateCombatPath from the shared symbol map;
 // a private stand-in until include/ has it

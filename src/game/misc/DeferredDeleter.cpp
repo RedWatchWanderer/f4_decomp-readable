@@ -17,6 +17,12 @@
 #include "shared/OwnedRef.h"
 #include "shared/RefCounted.h"
 #include "shared/SavedContext.h"
+#include "shared/IGCQueue.h"
+#include "shared/Part.h"
+#include "shared/Sink.h"
+#include "BSTSingletonImplicit.h"
+#include "BSTSingletonSDM.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140d24120
 namespace ns_DeferredDeleter_lambda_3917b636_operator_call {
@@ -451,11 +457,6 @@ public:
     bool bLowMemory; // +0x11
 };
 
-template <class T> class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 class BSPrecisionTimer { public: static __int64 GetTimer(); };
 
@@ -2128,10 +2129,6 @@ public:
     virtual void ProcessQueue() = 0;
 };
 
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer
-{
-};
 
 template <class T, template <class> class OP>
 struct BSTSingletonSDM
@@ -2287,10 +2284,6 @@ public:
     virtual void ProcessQueue() = 0;
 };
 
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer
-{
-};
 
 template <class T, template <class> class OP>
 struct BSTSingletonSDM
@@ -2842,7 +2835,6 @@ CleanupEntryQueue::CleanupEntryQueue() {
 
 // @f4 0x140d27050
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_PtrMultiProdCons_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096 {
-class TESObjectREFR;
 template <int FREE_LIST_BITS, int AGE_SHIFT>
 class BSUntypedPointerHandle {
 public:
@@ -7249,7 +7241,6 @@ void* DDQueueCollection_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x140d2b5d0
 namespace ns_IGCQueue_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -7771,7 +7762,6 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-struct Part { char data[0x100]; };
 void QueueWithOverflow_Push_BSPointerHandle_2048(Part* part, void* a) throw();
 
 struct Owner {
@@ -9508,7 +9498,6 @@ void* RingQueuePop(DshRing* ring) throw();
 struct Table;
 struct Pool;
 struct Source;
-struct Sink;
 
 bool QueueWithOverflow_Pop_BSPointerHandle_TESObjectREFR(Source* source, uint32_t* value) throw();
 bool ReferenceHandleCleanupPolicy_ReferenceQueuePolicy_CleanupItem(Table* table, uint32_t* value) throw();
@@ -11179,11 +11168,6 @@ void BSTObjectArena_ClearFront_BSPointerHandle(BSTObjectArena* apArena, bool abF
 namespace ns_BSTObjectArena_ClearFront_BSAnimationGraphManager {
 extern "C" void BSTObjectArena_RemoveHeadPage_BSAnimationGraphManager(void* self, uint8_t flag);
 
-struct RefCounted {
-    void* vtable;
-    volatile long refCount;
-    uint8_t unk0c[4];
-};
 
 struct Cls {
     void* vtable;
@@ -12248,13 +12232,6 @@ class QueuePostCleanupPolicy {};
 
 } // namespace
 
-class IGCQueue {
-public:
-    virtual ~IGCQueue();
-    virtual void ProcessCleanup();
-    virtual void PostCleanup();
-    virtual bool HasItems() const = 0;
-};
 
 template <class QueuePolicy, template <class> class CleanupPolicy, template <class> class ProcessPolicy, template <class> class PostCleanupPolicy>
 class CleanupQueue : public IGCQueue {

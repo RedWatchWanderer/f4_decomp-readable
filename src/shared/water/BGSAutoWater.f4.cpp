@@ -11,34 +11,21 @@
 #include "MemoryManager.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
+#include "NiAVObject.h"
+#include "NiTransform.h"
+#include "NiObjectNET.h"
+#include "shared/NiTFlags.h"
+#include "shared/NiTObjectArray.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x1407d1080
 namespace ns_BGSAutoWater_ctor {
-class NiAVObject;
 class NiNode;
 class NiTimeController;
 class NiExtraDataContainer;
 class NiCollisionObject;
 
 
-struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    long DecRefCount()
-    {
-        long lRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lRefCount == 0)
-            DeleteThis();
-        return lRefCount;
-    }
-
-    long m_uiRefCount;   // +0x08
-};
 
 template <class T>
 class NiPointer
@@ -73,45 +60,11 @@ public:
     T* m_pObject;
 };
 
-class NiObject : public NiRefObject {};
-
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* m_pkExtraData;
-};
-
-template <class T, class Owner>
-struct NiTFlags
-{
-    T flags;
-};
-
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiPointer<NiCollisionObject> m_spCollisionObject;
-    NiTFlags<uint64_t, NiAVObject> m_uFlags;
-    uint64_t uiUserData;
-    float fFadeAmount;
-    unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel, ucPreviousMeshLODLevel;
-};
 
 
-template <class T>
-struct NiTObjectArray
-{
-    virtual ~NiTObjectArray();
-    T* m_pBase;
-    uint16_t m_usMaxSize, m_usSize, m_usESize;
-};
+
+
+
 
 class NiNode : public NiAVObject
 {
@@ -179,7 +132,6 @@ public:
 class BGSAutoWater;
 extern BGSAutoWater* BSTSingletonSDMBase_pinstanceS_BGSAutoWater; // pInstanceS
 
-template<class T> struct BSTSingletonSDMOpStaticBuffer {};
 template<class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
 template<class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
 template<class T, template<class> class Storage>
@@ -412,15 +364,6 @@ struct NiUpdateData
     uint32_t uiUnk18;
 };
 
-class NiAVObject : public NiRefObject
-{
-public:
-    void Update(NiUpdateData& arData);
-    uint8_t unk10[0x50];
-    NiPoint3 m_kTranslate;
-    uint8_t unk6c[0x9c];
-    uint64_t m_uFlags;
-};
 
 class NiNode : public NiAVObject
 {

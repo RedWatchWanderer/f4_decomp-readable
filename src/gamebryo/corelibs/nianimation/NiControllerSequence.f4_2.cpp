@@ -9,6 +9,13 @@
 #include <new>
 #include <string.h>
 #include <stddef.h>
+#include "NiObject.h"
+#include "NiAVObject.h"
+#include "BSFixedString.h"
+#include "shared/NiBinaryStream.h"
+#include "shared/BSStreamHeader.h"
+#include "NiPointer.h"
+#include "NiObjectNET.h"
 
 // @f4 0x141c121f0
 namespace ns_NiControllerSequence_LoadBinary {
@@ -48,7 +55,6 @@ public:
     T* m_pObject;
 };
 
-class NiObject;
 
 class NiBinaryStream {
 public:
@@ -125,8 +131,6 @@ inline void NiStreamLoadBinary(NiStream& kStream, T& kValue)
     kStream.Istr().BinaryRead(&kValue, sizeof(T));
 }
 
-class NiObject : public NiRefObject {
-};
 class NiInterpolator : public NiObject {
 };
 class NiBlendInterpolator : public NiInterpolator {
@@ -140,7 +144,6 @@ class NiStringPalette : public NiObject {
 class BSAnimNote : public NiRefObject {
 };
 class NiControllerManager;
-class NiAVObject;
 
 void NiObject_LoadBinary(NiObject* pkThis, NiStream& kStream);
 
@@ -395,10 +398,8 @@ void NiControllerSequence::CreateSequenceFromFile(const NiStream& kStream,
 
 // @f4 0x141c13420
 namespace ns_NiControllerSequence_CreateAllSequencesFromFile_NiStream {
-class BSFixedString;
 class NiObjectGroup;
 class NiSearchPath;
-class NiBinaryStream;
 
 class NiRTTI
 {
@@ -525,16 +526,6 @@ template<class T> class NiTLargePrimitiveArray : public NiTLargeArray<T, NiTMall
 {
 };
 
-// src: PC_PDB_2019 BSStreamHeader (size 456)
-class BSStreamHeader
-{
-public:
-    unsigned int uiVersion;
-    char pAuthor[64];
-    char pProcessScript[64];
-    char pExportScript[64];
-    char pMaxFilePath[260];
-};
 
 // src: PC_PDB_2019 NiStream (size up to m_pkOstr, vtable)
 class NiStream
@@ -670,49 +661,6 @@ inline const BSFixedString& BSFixedString::QEmptyString()
     return BSFixedString_QEmptyString_empty;
 }
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = 0) : m_pObject(pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& kPtr)
-    {
-        T* pObject = kPtr.m_pObject;
-        T* pOld = m_pObject;
-        if (pOld != pObject) {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(T* pObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != pObject) {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiObject : public NiRefObject {
 public:
@@ -723,7 +671,6 @@ public:
 class NiTextKeyExtraData : public NiObject {
 };
 
-class NiObjectNET;
 
 class NiTimeController : public NiObject {
 public:
@@ -779,7 +726,6 @@ public:
 };
 
 class NiControllerManager;
-class NiAVObject;
 
 class NiControllerSequence : public NiObject {
 public:
@@ -885,24 +831,6 @@ inline const BSFixedString& BSFixedString::QEmptyString()
     return BSFixedString_QEmptyString_empty;
 }
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* pObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != pObject) {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 inline int NiStrcpy(char* pcDest, size_t stDestSize, const char* pcSrc)
 {

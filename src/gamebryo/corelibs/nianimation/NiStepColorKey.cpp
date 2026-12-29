@@ -4,6 +4,8 @@
 #include <cstdint>
 #include <stdint.h>
 #include <new>
+#include "shared/NiAnimationKey.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x141c50570
 namespace ns_NiStepColorKey_RegisterLoader {
@@ -84,20 +86,7 @@ namespace ns_NiStepColorKey_SaveToStream {
 // NiStream, declared as an opaque stream object.
 struct NiStream;
 
-// src: PDB 1.10.155
-struct NiAnimationKey
-{
-    float m_fTime;
-};
 
-// src: PDB 1.10.155
-struct NiColorA
-{
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 // src: PDB 1.10.155
 struct NiColorKey : NiAnimationKey

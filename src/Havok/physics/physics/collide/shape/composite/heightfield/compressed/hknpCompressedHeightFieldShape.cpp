@@ -6,14 +6,10 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "havok_base.h"
 
 // @f4 0x1414fea90
 namespace ns_hknpCompressedHeightFieldShape_ctor_hkFinishLoadedObjectFlag {
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_finishing;
-};
 
 class hknpShape
 {
@@ -342,15 +338,6 @@ struct hkContainerHeapAllocator
     }
 };
 
-template <class T>
-class hkArrayBase
-{
-protected:
-    enum { CAPACITY_MASK = 0x3fffffff };
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class T, class Allocator>
 class hkArray : public hkArrayBase<T>
@@ -417,14 +404,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x1414fef20
 namespace ns_hkArrayBase_unsigned_short_setSize_hknpCompressedHeightFieldShape {
-class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
 struct Elem {
     uint8_t unk00[2];
 };
@@ -490,18 +469,6 @@ struct TraitBool
 };
 }
 
-struct hkResult
-{
-    enum hkResultEnum
-    {
-        HK_SUCCESS,
-        HK_FAILURE
-    };
-
-    hkResult(hkResultEnum e) : m_enum(e) {}
-
-    hkResultEnum m_enum;
-};
 
 struct hkArrayUtil
 {
@@ -602,10 +569,6 @@ __forceinline void hkArrayBase<T>::_setSize(hkMemoryAllocator& alloc, int n, con
 // The container heap allocator's shared instance.
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator
-{
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
 template <class T, class Allocator>
 class hkArray : public hkArrayBase<T>
@@ -743,18 +706,7 @@ namespace ns_hkArray_unsigned_short_hkContainerHeapAllocator_setSize_hknpCompres
 // Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
 class hkMemoryAllocator;
 
-// Success or failure.  src: modding community (Buffout 4 PDB)
-enum hkResultEnum {
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-// src: modding community (Buffout 4 PDB)
-struct hkResult {
-    hkResult(hkResultEnum value) : m_enum(value) {}
-
-    hkResultEnum m_enum;
-};
 
 // Havok's untyped array growth.  src: modding community (Buffout 4 PDB)
 struct hkArrayUtil {
@@ -764,21 +716,6 @@ struct hkArrayUtil {
     static void hkArrayUtil_reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
 };
 
-// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    hkResult _reserve(hkMemoryAllocator& allocator, int n);
-    T& _expandOne(hkMemoryAllocator& allocator);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 // hkContainerHeapAllocator::s_alloc  // src: reasoned (the allocator Havok containers use)
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;

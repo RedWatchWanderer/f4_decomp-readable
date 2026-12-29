@@ -32,6 +32,10 @@
 #include "shared/stbi__context.h"
 #include "shared/stbi__png.h"
 #include "shared/stbi_io_callbacks.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/ReadWriteLock.h"
+#include "shared/FixedLengthMemoryManagementPol.h"
+#include "BSScaleformExternalTexture.h"
 
 // @f4 0x140b46030
 namespace ns_CreationClubMenu_lambda_3917b636_operator_call {
@@ -1760,21 +1764,6 @@ stbi__pngchunk stbi_get_chunk_header_CreationClubMenu(stbi__context* s)
 
 // @f4 0x140b48e60
 namespace ns_stbi_check_png_header_CreationClubMenu {
-// stb_image decoder input state.  src: stb_image
-struct stbi__context
-{
-    uint32_t img_x;
-    uint32_t img_y;
-    int img_n;
-    int img_out_n;
-    stbi_io_callbacks io;          // 0x10
-    void* io_user_data;            // 0x28
-    int read_from_callbacks;       // 0x30
-    int buflen;                    // 0x34
-    uint8_t buffer_start[128];     // 0x38
-    uint8_t* img_buffer;           // 0xb8
-    uint8_t* img_buffer_end;       // 0xc0
-};
 
 extern const char* stbi_g_failure_reason_CreationClubMenu;          // stbi__g_failure_reason
 extern const uint8_t png_sig_CreationClubMenu[8];     // png_sig: 137 80 78 71 13 10 26 10
@@ -1871,19 +1860,7 @@ static inline int stbi__err(const char* str)
     return 0;
 }
 
-struct stbi__context
-{
-    stbi__uint32 img_x, img_y;
-    int img_n, img_out_n;
-};
 
-struct stbi__png
-{
-    stbi__context* s;
-    stbi_uc* idata;
-    stbi_uc* expanded;
-    stbi_uc* out;
-};
 
 enum {
     STBI__F_none = 0,
@@ -2203,7 +2180,6 @@ int stbi_compute_transparency_CreationClubMenu(stbi__png* z, uint8_t tc[3], int 
 
 // @f4 0x140b4a140
 namespace ns_stbi_expand_png_palette_CreationClubMenu {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -2229,21 +2205,7 @@ inline void GameHeapFree(void* memory)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
 }
 
-// stb_image decoder input state; only the image size is used here.  src: stb_image (public domain library)
-struct stbi__context
-{
-    uint32_t img_x;
-    uint32_t img_y;
-};
 
-// stb_image PNG decoder state.  src: stb_image
-struct stbi__png
-{
-    stbi__context* s;
-    uint8_t* idata;     // 0x08
-    uint8_t* expanded;  // 0x10
-    uint8_t* out;       // 0x18
-};
 
 // stbi__expand_png_palette: replaces the palette indices in out with 3- or 4-byte palette colours.
 int stbi_expand_png_palette_CreationClubMenu(stbi__png* a, uint8_t* palette, int len, int pal_img_n)
@@ -2357,26 +2319,7 @@ namespace ns_stbi_parse_png_file_CreationClubMenu {
 typedef unsigned char stbi_uc;
 typedef unsigned int stbi__uint32;
 
-struct stbi__context {
-    stbi__uint32 img_x, img_y;
-    int img_n, img_out_n;
-    struct {
-        void *read;
-        void *skip;
-        void *eof;
-    } io;
-    void *io_user_data;
-    int read_from_callbacks;
-    int buflen;
-    stbi_uc buffer_start[128];
-    stbi_uc *img_buffer, *img_buffer_end;
-    stbi_uc *img_buffer_original, *img_buffer_original_end;
-};
 
-struct stbi__png {
-    stbi__context *s;
-    stbi_uc *idata, *expanded, *out;
-};
 
 struct stbi__pngchunk {
     stbi__uint32 length;
@@ -2709,7 +2652,6 @@ int stbi_parse_png_file_CreationClubMenu(stbi__png *z, int scan, int req_comp)
 
 // @f4 0x140b4ad90
 namespace ns_stbi_do_png_CreationClubMenu {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -2726,23 +2668,7 @@ inline void GameHeapFree(void* memory)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
 }
 
-// stb_image decoder input state; only the image description is used here.  src: stb_image (public domain library)
-struct stbi__context
-{
-    uint32_t img_x;
-    uint32_t img_y;
-    int img_n;      // 0x08
-    int img_out_n;  // 0x0c
-};
 
-// stb_image PNG decoder state.  src: stb_image
-struct stbi__png
-{
-    stbi__context* s;
-    uint8_t* idata;     // 0x08
-    uint8_t* expanded;  // 0x10
-    uint8_t* out;       // 0x18
-};
 
 enum
 {
@@ -3220,10 +3146,6 @@ struct CreationList {
     uint32_t size;
 };
 
-struct ReadWriteLock {
-    uint32_t threadID;
-    volatile int32_t lockValue;
-};
 
 extern AsyncModRequestArray CreationClub_AsyncRequestLog;
 extern CreationList CreationClub_LegalDocsA;
@@ -4004,7 +3926,6 @@ public:
 }
 }
 
-class FixedLengthMemoryManagementPol;
 
 template <class T, unsigned int N, class Pol>
 class BSStringT
@@ -4562,11 +4483,6 @@ void CreationClub::ProcessPendingImageLoads()
 
 // @f4 0x140b4f710
 namespace ns_CreationClub_GetFreeDownloadedTexture {
-// A texture the game gives to Scaleform movies by name.  src: PC_PDB_2019 (class name)
-class BSScaleformExternalTexture {
-public:
-    void* pad00[3];
-};
 
 // The Creation Club menu's functions.  src: PC_PDB_2019 (namespace name)
 namespace CreationClub {
@@ -5091,30 +5007,6 @@ void CreationClub_AddCreationDataToPluginArray(const char* name, GenericValue* s
 // @f4 0x140b54520
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_GetAsyncRequestByID {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
 
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
@@ -5247,15 +5139,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// The engine's reader-writer lock.  src: PC_PDB_2019 (class name)
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void LockForRead();
-    void UnlockRead();
-    uint32_t threadID;
-    volatile int lockValue;
-};
 
 // The engine's dynamic array.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -5521,30 +5404,6 @@ void LoadDownloadedPngForImageReceiver(ImageDownloadRequest* request, ImageRecei
 // @f4 0x140b54a80
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_AddAsyncRequest_NoCreate {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
 
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
@@ -7028,22 +6887,6 @@ namespace BSContainer {
     };
 }
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* apItem) : pCurrent(apItem) {}
-    T& operator*() const { return *pCurrent; }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-private:
-    T* pCurrent;
-};
 
 // src: PC_PDB_2019 (class name)
 template <class T, class Allocator>

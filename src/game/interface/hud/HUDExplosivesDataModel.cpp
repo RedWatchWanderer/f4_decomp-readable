@@ -13,6 +13,13 @@
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/RegisteredObject.h"
+#include "shared/HandleManager.h"
+#include "TESObjectREFR.h"
+#include "shared/BSPointerHandleManagerInterface.h"
+#include "shared/ReadWriteLock.h"
+#include "MemoryManager.h"
+#include "BSTEventSource.h"
+#include "shared/BSTValueRequestEvent.h"
 
 // @f4 0x140a30900
 namespace ns_HUDExplosivesDataModel_lambda_3917b636_operator_call {
@@ -559,11 +566,7 @@ uint32_t BSTArray_ForEach_lambda_598f664a(FilteredElementArray* array, FilterVis
 namespace ns_Projectile_Manager_ForEachProjectile_lambda_e0dea8c4 {
 // src: PC_PDB_2019 (projectile array element type)
 class Projectile;
-class HandleManager;
-class TESObjectREFR;
 
-template <class Object, class Manager>
-class BSPointerHandleManagerInterface;
 
 template <class HandleInterface>
 class BSPointerHandleSmartPointer {
@@ -574,23 +577,6 @@ private:
     TESObjectREFR* reference;
 };
 
-// src: PC_PDB_2019 (iterator type returned by array removal)
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++item;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-private:
-    T* item;
-};
 
 // src: PC_PDB_2019 (collector result type, continuation value inferred from traversal)
 enum class ForEachResult { Continue = 1 };
@@ -689,11 +675,6 @@ void Projectile::Manager::ForEachProjectile(
 namespace ns_LoadedReferenceMap_ForEachRef_lambda_28899d4a {
 // LoadedReferenceMap_ForEachRef_lambda_28899d4a: adds a_item to the locked list under the list's lock.
 
-struct ReadWriteLock
-{
-    volatile long writerThread;
-    volatile long lockValue;
-};
 
 void BSReadWriteLock_LockForRead(ReadWriteLock* a_lock) throw();
 void BSReadWriteLock_UnlockRead(ReadWriteLock* a_lock) throw();
@@ -1662,7 +1643,6 @@ void* BSTValueEventSource_ExplosiveIndicatorResultEvent_scalar_deleting_dtor(voi
 
 // @f4 0x140a33270
 namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_BSTValueRequestEvent_ExplosiveIndicatorResultEvent {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -2496,8 +2476,6 @@ enum BSEventNotifyControl {
     BSEventNotifyControl_Stop = 1
 };
 
-template <class Event>
-class BSTEventSource;
 
 // Receives events of one type.  src: RTTI
 template <class Event>
@@ -2507,8 +2485,6 @@ public:
     virtual BSEventNotifyControl ProcessEvent(Event& event, BSTEventSource<Event>* source) = 0;
 };
 
-template <class T0>
-class BSTValueRequestEvent;
 class ExplosiveIndicatorResultEvent;
 
 namespace BSTGlobalEvent {

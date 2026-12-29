@@ -2,6 +2,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141946c30
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -63,13 +64,7 @@ namespace ns_hkcdWingedEdge_findVisibleTriangles {
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
 
-class hkcdVertex;
 class hkcdWingedEdge;
-// havok/source/geometry/internal/types/hkcdvertex.h:14  (size 0x10)
-class hkcdVertex : public hkVector4f
-{
-public:
-};
 // Havok/geometry/internal/types/hkcdwingededge.h:29  (size 0x4300)
 class hkcdWingedEdge
 {

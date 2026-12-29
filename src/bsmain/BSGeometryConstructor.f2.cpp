@@ -14,6 +14,10 @@
 #include "NiRefObject.h"
 #include "NiTransform.h"
 #include "shared/BSShapeConstructor.h"
+#include "shared/NiColorA.h"
+#include "shared/NiColor.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // @f4 0x141ce2760
 namespace ns_BSGeometryConstructor_AddWireCapsule {
@@ -48,11 +52,6 @@ public:
     NiPoint3A(const NiPoint3& p) : NiPoint3(p) {}
 };
 
-class NiColorA
-{
-public:
-    float r, g, b, a;
-};
 
 
 class BSUtilities
@@ -92,19 +91,11 @@ void BSGeometryConstructor::AddWireCapsule(float afRadius, const NiPoint3& arPoi
 
 // @f4 0x141ce3770
 namespace ns_BSGeometryConstructor_AddAxisArrows {
-class NiColor {
-public:
-    float r, g, b;
-};
 class NiColorA {
 public:
     float r, g, b, a;
     NiColorA(float ar, float ag, float ab, float aa) : r(ar), g(ag), b(ab), a(aa) {}
     NiColorA(const NiColor& c, float aa) : r(c.r), g(c.g), b(c.b), a(aa) {}
-};
-class NiMatrix3 {
-public:
-    float entry[3][4];
 };
 class BSNiTriShapeConstructor {
 public:
@@ -262,14 +253,6 @@ public:
     NiPoint4 m_pEntry[3];
 };
 
-// src: PDB 1.10.155
-struct NiColorA
-{
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 class NiNode;
 
@@ -397,22 +380,8 @@ public:
 class NiTimeController;
 class NiExtraDataContainer;
 class NiNode;
-class NiColorA;
 
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
 
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-};
 
 class NiNode : public NiAVObject {};
 

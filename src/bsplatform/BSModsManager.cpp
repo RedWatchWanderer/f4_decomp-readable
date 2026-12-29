@@ -23,6 +23,11 @@
 #include "shared/MovePair.h"
 #include "shared/NonscalarPtrIteratorTag.h"
 #include "shared/SortedRange.h"
+#include "shared/Alloc.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/BSStringT.h"
+#include "BSTArray_inst.h"
+#include "shared/FixedVectorBase.h"
 
 // @f4 0x14257cbc0
 namespace ns_BSPlatform_BSModsManager_ctor {
@@ -221,7 +226,6 @@ extern bool BSPlatform_BSBethesdaPlatform_AddRequest(void* platform, uint64_t re
 extern void BSPlatform_BSBNetLogger_SubmitRequestForLogging(uint64_t reqId, const char* name);
 extern void bnet_impl_Observer_Release(void* op);
 
-class DynamicMemoryManagementPol;
 
 template <class T, int N, class Alloc>
 class BSStringT {
@@ -234,11 +238,6 @@ public:
     BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
 };
 
-template <class T, class Alloc = BSTArrayHeapAllocator>
-class BSTArray : public Alloc, public BSTArrayBase {
-public:
-    BSTArray() : Alloc(), BSTArrayBase() {}
-};
 
 namespace bnet {
 
@@ -524,7 +523,6 @@ extern bool BSPlatform_BSBethesdaPlatform_AddRequest(void* platform, uint64_t re
 extern void BSPlatform_BSBNetLogger_SubmitRequestForLogging(uint64_t reqId, const char* name);
 extern void bnet_impl_Observer_Release(void* op);
 
-class DynamicMemoryManagementPol;
 
 template <class T, int N, class Alloc>
 class BSStringT {
@@ -537,11 +535,6 @@ public:
     BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
 };
 
-template <class T, class Alloc = BSTArrayHeapAllocator>
-class BSTArray : public Alloc, public BSTArrayBase {
-public:
-    BSTArray() : Alloc(), BSTArrayBase() {}
-};
 
 namespace bnet {
 
@@ -828,7 +821,6 @@ extern bool BSPlatform_BSBethesdaPlatform_AddRequest(void* platform, uint64_t re
 extern void BSPlatform_BSBNetLogger_SubmitRequestForLogging(uint64_t reqId, const char* name);
 extern void bnet_impl_Observer_Release(void* op);
 
-class DynamicMemoryManagementPol;
 
 template <class T, int N, class Alloc>
 class BSStringT {
@@ -841,11 +833,6 @@ public:
     BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
 };
 
-template <class T, class Alloc = BSTArrayHeapAllocator>
-class BSTArray : public Alloc, public BSTArrayBase {
-public:
-    BSTArray() : Alloc(), BSTArrayBase() {}
-};
 
 namespace bnet {
 
@@ -1656,10 +1643,7 @@ namespace ns_BSPlatform_BSModsManager_OnGetFeaturedContentList {
 
 bool BSstrempty(const char* apStr);
 
-template <class T, int N, class AllocPolicy>
-class BSStringT;
 
-class DynamicMemoryManagementPol;
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -2170,7 +2154,6 @@ namespace ns_BSPlatform_BSModsManager_OnGetCategories {
 // BSModsManager::OnGetCategories
 // src: PC_PDB_2019 0x1425844a0
 
-class DynamicMemoryManagementPol {};
 
 template <class CharT, int MaxLen, class Policy>
 class BSStringT {
@@ -2528,7 +2511,6 @@ void BSPlatform_BSModsManager_FlagContentSyncCallback(void*, unsigned value, voi
 
 // @f4 0x142584920
 namespace ns_BSPlatform_BSModsManager_GetAuthoredContentListSyncCallback {
-class BSTArrayHeapAllocator;
 template <class T, class Allocator>
 class BSTArray
 {
@@ -2570,7 +2552,6 @@ void BSModsManager::GetAuthoredContentListSyncCallback(BNetResult result, uint64
 
 // @f4 0x142584950
 namespace ns_BSPlatform_BSModsManager_GetSubscribedContentListSyncCallback {
-class BSTArrayHeapAllocator;
 template <class T, class Allocator>
 class BSTArray
 {
@@ -2612,7 +2593,6 @@ void BSModsManager::GetSubscribedContentListSyncCallback(BNetResult result, uint
 
 // @f4 0x142584980
 namespace ns_BSPlatform_BSModsManager_GetFollowedContentListSyncCallback {
-class BSTArrayHeapAllocator;
 template <class T, class Allocator>
 class BSTArray
 {
@@ -2654,7 +2634,6 @@ void BSModsManager::GetFollowedContentListSyncCallback(BNetResult result, uint64
 
 // @f4 0x1425849b0
 namespace ns_BSPlatform_BSModsManager_GetFeaturedContentListSyncCallback {
-class BSTArrayHeapAllocator;
 template <class T, class Allocator>
 class BSTArray
 {
@@ -2696,7 +2675,6 @@ void BSModsManager::GetFeaturedContentListSyncCallback(BNetResult result, uint64
 
 // @f4 0x1425849e0
 namespace ns_BSPlatform_BSModsManager_SearchContentSyncCallback {
-class BSTArrayHeapAllocator;
 template <class T, class Allocator>
 class BSTArray
 {
@@ -2738,7 +2716,6 @@ void BSModsManager::SearchContentSyncCallback(BNetResult result, uint64_t, const
 
 // @f4 0x142584a10
 namespace ns_BSPlatform_BSModsManager_GetCategoriesListSyncCallback {
-class BSTArrayHeapAllocator;
 template <class T, class Allocator>
 class BSTArray
 {
@@ -2747,9 +2724,6 @@ public:
     bool CopyTo(BSTArray<OtherT, OtherAllocator>& destination) const;
 };
 
-class DynamicMemoryManagementPol;
-template <class CharType, int FixedLength, class MemoryPolicy>
-class BSStringT;
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 
 namespace BSPlatform {
@@ -2784,7 +2758,6 @@ void BSModsManager::GetCategoriesListSyncCallback(BNetResult result, uint64_t, c
 
 // @f4 0x142584a40
 namespace ns_BSPlatform_BSModsManager_GetBlacklistSyncCallback {
-class BSTArrayHeapAllocator;
 template <class T, class Allocator>
 class BSTArray
 {
@@ -2793,9 +2766,6 @@ public:
     bool CopyTo(BSTArray<OtherT, OtherAllocator>& destination) const;
 };
 
-class DynamicMemoryManagementPol;
-template <class CharType, int FixedLength, class MemoryPolicy>
-class BSStringT;
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 
 namespace BSPlatform {
@@ -3023,16 +2993,6 @@ UgcCreationInfo::UgcCreationInfo(const char* title, const char* description, Pla
 
 // @f4 0x142585370
 namespace ns_bnet_impl_FixedVector_ctor_BSModsManager {
-// src: PC_PDB_2019 0x142585370
-struct FixedVectorBase
-{
-	void* m_p0;
-	void* m_p1;
-	void* m_p2;
-
-	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
-	~FixedVectorBase();
-};
 
 struct FixedVectorImpl : FixedVectorBase
 {
@@ -9533,7 +9493,6 @@ struct MoveIt
     MoveIt& operator++() { ++cur; return *this; }
     bool operator!=(const MoveIt& o) const { return cur != o.cur; }
 };
-struct Alloc { int unk; };
 
 char* std_Uninit_copy_move_iterator_char(MoveIt first, MoveIt last, char* dest, Alloc& al)
 {
@@ -10505,8 +10464,6 @@ public:
 };
 
 template <class T, class Alloc = BSTArrayHeapAllocator> class BSTArray {};
-class DynamicMemoryManagementPol {};
-template <class CharT, int N, class Pol> class BSStringT {};
 
 struct Member08;
 void bnet_AsyncOperationProxy_ctor(Member08* self);
@@ -10584,8 +10541,6 @@ public:
 };
 
 template <class T, class Alloc = BSTArrayHeapAllocator> class BSTArray {};
-class DynamicMemoryManagementPol {};
-template <class CharT, int N, class Pol> class BSStringT {};
 
 struct Member08;
 void bnet_AsyncOperationProxy_ctor(Member08* self);
@@ -13983,13 +13938,6 @@ void BSPlatform_BSAsyncRequest_dtor_char(BSPlatform::BSAsyncRequestDerived *self
 
 // @f4 0x1425902e0
 namespace ns_bnet_Callback_dtor_10_16 {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -14006,13 +13954,6 @@ Callback::~Callback() {
 
 // @f4 0x142590330
 namespace ns_bnet_Callback_dtor_UgcContent {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -14029,13 +13970,6 @@ Callback::~Callback() {
 
 // @f4 0x142590380
 namespace ns_bnet_Callback_bnet_UniquePtr_bnet_FileChunk_bnet_HttpResponseInfo_dtor {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -14052,13 +13986,6 @@ Callback::~Callback() {
 
 // @f4 0x1425903d0
 namespace ns_bnet_Callback_dtor_UgcChunkUploadResult {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -14075,13 +14002,6 @@ Callback::~Callback() {
 
 // @f4 0x142590420
 namespace ns_bnet_Callback_bnet_UniquePtr_bnet_UgcContent_bnet_HttpResponseInfo_dtor {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -14098,13 +14018,6 @@ Callback::~Callback() {
 
 // @f4 0x142590470
 namespace ns_bnet_Callback_dtor_UgcCreationResult {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -14121,13 +14034,6 @@ Callback::~Callback() {
 
 // @f4 0x1425904c0
 namespace ns_bnet_Callback_dtor_UgcListCategoriesResult {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -14144,13 +14050,6 @@ Callback::~Callback() {
 
 // @f4 0x142590510
 namespace ns_bnet_Callback_dtor_UgcPagedContentListResult {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -14181,13 +14080,6 @@ void bnet_CallbackBind_dtor_BSModsManager(void* self)
 
 // @f4 0x142590570
 namespace ns_bnet_CallbackBind_dtor_10_16 {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -14204,13 +14096,6 @@ Callback::~Callback() {
 
 // @f4 0x1425905c0
 namespace ns_bnet_CallbackBind_dtor_UniquePtr_FixedVector_UgcContent_25_1_HttpResponseInfo_BSPlatform_BSModsManager {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -14227,13 +14112,6 @@ Callback::~Callback() {
 
 // @f4 0x142590610
 namespace ns_bnet_CallbackBind_dtor_FileChunk_BSModsManager {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -14250,13 +14128,6 @@ Callback::~Callback() {
 
 // @f4 0x142590660
 namespace ns_bnet_CallbackBind_dtor_UgcChunkUploadResult {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -14273,13 +14144,6 @@ Callback::~Callback() {
 
 // @f4 0x1425906b0
 namespace ns_bnet_CallbackBind_dtor_UgcContent_BSModsManager {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -14296,13 +14160,6 @@ Callback::~Callback() {
 
 // @f4 0x142590700
 namespace ns_bnet_CallbackBind_dtor_UgcCreationResult_BSModsManager {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -14319,13 +14176,6 @@ Callback::~Callback() {
 
 // @f4 0x142590750
 namespace ns_bnet_CallbackBind_dtor_UgcListCategoriesResult_BSModsManager {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -14342,13 +14192,6 @@ Callback::~Callback() {
 
 // @f4 0x1425907a0
 namespace ns_bnet_CallbackBind_dtor_UgcPagedContentListResult_BSModsManager {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();

@@ -13,10 +13,6 @@
 
 // @f4 0x1406473e0
 namespace ns_Moon_Init {
-class MemoryManager {
-public:
-    void *Allocate(size_t, unsigned, bool);
-};
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);

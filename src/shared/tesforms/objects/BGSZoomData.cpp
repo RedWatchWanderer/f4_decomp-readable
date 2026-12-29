@@ -672,7 +672,6 @@ void* BGSZoomData_Data_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
 
 // @f4 0x14030a150
 namespace ns_ConcreteFormFactory_BGSZoomData_146_Create {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);

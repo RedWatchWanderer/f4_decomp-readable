@@ -9,6 +9,11 @@
 #include <intrin.h>
 #include <memory>
 #include <new>
+#include "shared/HUDModes.h"
+#include "shared/NiRect.h"
+#include "shared/NiColorA.h"
+#include "shared/UIShaderColors.h"
+#include "shared/UsesBSGFXFunctionHandler.h"
 
 // src: PC_PDB_2019 0x140b35430 (function name, parameter names arFlashObject and apMemberName, the local SubObjectsInit)
 // src: PDB 1.10.155 (class, struct, union, enumeration, enumerator, member, method and template argument names and the layouts of
@@ -512,14 +517,6 @@ private:
     BSFixedString ModeString;
 };
 
-// src: PDB 1.10.155 (class, members)
-class HUDModes
-{
-private:
-    BSTArray<HUDModeType, BSTArrayHeapAllocator> ValidHUDModesA;
-    POWER_ARMOR_HUD_VISIBILITY_RULE ePowerArmorHUDVisibilityRule;
-    bool bCanBeVisible;
-};
 
 // src: PDB 1.10.155 (struct; its members are left out)
 struct HUDModeInitParams;
@@ -532,48 +529,14 @@ class CountdownTimer
     bool IsActive;
 };
 
-// src: PDB 1.10.155 (class template, members)
-template <class Num>
-class NiRect
-{
-public:
-    Num m_left;
-    Num m_right;
-    Num m_top;
-    Num m_bottom;
-};
 
-// src: PDB 1.10.155 (class, members)
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
-// src: PDB 1.10.155 (struct, members)
-struct UIShaderColors
-{
-    NiRect<float> BackgroundQuad;
-    NiColorA BackgroundColor;
-    NiColorA ColorMultipliers;
-    float ColorBrightness;
-    int EnabledStates;
-};
 
 class BSGFxFunctionBase;
 struct ApplyColorUpdateEvent;
 enum HUDColorTypes : int;
 enum BackgroundColorTypes : int;
 
-// src: PDB 1.10.155 (class, member)
-class UsesBSGFXFunctionHandler
-{
-private:
-    BSTArray<std::unique_ptr<BSGFxFunctionBase>, BSTArrayHeapAllocator> pFunctionsA;
-};
 
 // src: PDB 1.10.155 (class, bases, GetMember)
 class BSGFxObject : protected Scaleform::GFx::Value, public UsesBSGFXFunctionHandler

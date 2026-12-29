@@ -13,6 +13,7 @@
 #include "shared/ScatterGrowSlot.h"
 #include "shared/ScatterTableCounts.h"
 #include "shared/ScrapBuffer.h"
+#include "shared/ScatterEntry.h"
 
 // @f4 0x1404a6c00
 namespace ns_BGSCollisionLayer_ctor {
@@ -1919,12 +1920,6 @@ void BSTScatterTableBase_Rehash_BGSCollisionLayer(unsigned char* table)
 
 // @f4 0x1404a84c0
 namespace ns_BSTScatterTableKernel_SetAt_BGSCollisionLayer_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

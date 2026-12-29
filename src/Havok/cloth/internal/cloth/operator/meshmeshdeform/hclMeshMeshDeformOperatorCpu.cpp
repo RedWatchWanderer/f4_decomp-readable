@@ -4,37 +4,15 @@
 #include "havok_base.h"
 #include "shared/MethodIGNORE.h"
 #include "shared/MethodINVERT.h"
+#include "shared/hclOperator.h"
 
 // @f4 0x141eb20a0
 namespace ns_hclMeshMeshDeformOperator_ctor_hclMeshMeshDeformOperatorCpu {
 void hkStringPtr_ctor_char(void* str, const char* text) throw(); // hkStringPtr constructor
 void hkStringPtr_operator_assign_char(void* str, const char* text) throw(); // hkStringPtr assignment
 
-// src: modding community (Havok base classes)
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject();
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    hkReferencedObject() : memSizeAndRefCount(0xFFFF0001) {}
 
-    uint32_t memSizeAndRefCount; // 0x08: size and flags (low 16 bits), reference count (high 16 bits)
-};
-
-// src: modding community (hkArray)
-template <class T>
-struct hkArray
-{
-    hkArray() : data(0), size(0), capacityAndFlags(0x80000000) {}
-
-    T*       data;             // 0x00
-    int32_t  size;             // 0x08
-    uint32_t capacityAndFlags; // 0x0C
-};
 
 // src: RTTI
 class hclOperator : public hkReferencedObject
@@ -412,21 +390,7 @@ public:
 	hkUint32 m_currentShadowIndex;
 };
 
-class hclOperator : public hkReferencedObject
-{
-public:
-	const char* m_name;
-	hkUint32 m_operatorID;
-	hkUint32 m_type;
-};
 
-struct MethodIGNORE
-{
-	static __forceinline void scaleNormal(hkVector4f& normal)
-	{
-		normal.normalize<3, HK_ACC_12_BIT, HK_SQRT_SET_ZERO>();
-	}
-};
 
 struct MethodAPPLY
 {
@@ -435,15 +399,6 @@ struct MethodAPPLY
 	}
 };
 
-struct MethodINVERT
-{
-	static __forceinline void scaleNormal(hkVector4f& normal)
-	{
-		hkSimdReal invLengthSquared;
-		invLengthSquared.setReciprocal<HK_ACC_12_BIT, HK_DIV_IGNORE>(normal.lengthSquared<3>());
-		normal.mul(invLengthSquared);
-	}
-};
 
 template <typename METHOD>
 __forceinline void __calculateTriangleTransform(const hkVector4f& v0, const hkVector4f& v1, const hkVector4f& v2, hkMatrix4f& triangleTransform)
@@ -577,11 +532,6 @@ class hclBuffer : public hkReferencedObject {
     hclVectorBuffer m_positions;
     hclTriangleBuffer m_triangles;
 };
-class hclOperator : public hkReferencedObject {
-  public:
-    const char *m_name;
-    unsigned m_type;
-};
 class hclMeshMeshDeformOperator : public hclOperator {
     hkArray<unsigned short> m_inputTrianglesSubset;
     template <class Method>
@@ -678,11 +628,6 @@ class hclBuffer : public hkReferencedObject {
   public:
     hclVectorBuffer m_positions;
     hclTriangleBuffer m_triangles;
-};
-class hclOperator : public hkReferencedObject {
-  public:
-    const char *m_name;
-    unsigned m_type;
 };
 class hclMeshMeshDeformOperator : public hclOperator {
     hkArray<unsigned short> m_inputTrianglesSubset;

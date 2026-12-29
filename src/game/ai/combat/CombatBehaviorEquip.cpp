@@ -15,6 +15,12 @@
 #include "shared/ManagedObject.h"
 #include "shared/MatchContext.h"
 #include "shared/PointerList.h"
+#include "shared/CombatBehaviorContextBase.h"
+#include "shared/CombatBehaviorStaticBlackboardBase.h"
+#include "shared/CombatStaticBlackboard.h"
+#include "shared/ThreadData.h"
+#include "NiPointer.h"
+#include "shared/Form.h"
 
 // @f4 0x141105e40
 namespace ns_CombatBehaviorEquip_lambda_3763db3e_ctor {
@@ -159,9 +165,6 @@ public:
     CombatBehaviorController* pController;
 };
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
-class CombatBehaviorContextBase;
-template<class T,class B> class CombatBehaviorStaticBlackboardBase;
-template<class B> class CombatStaticBlackboard {public:CombatStaticBlackboard();};
 template<class T,class B> class CombatBehaviorStaticBlackboard:public CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<T,B> > {};
 template<class T> class CombatBehaviorContext:public CombatBehaviorStaticBlackboard<T,CombatBehaviorContextBase> {};
 class CombatBehaviorEquipContext:public CombatBehaviorContext<CombatBehaviorEquipContext> {
@@ -238,10 +241,6 @@ struct CombatActor {
     CombatObj68* obj;     // 0x158
 };
 
-struct ThreadData {
-    char pad000[0x8f0];
-    CombatActor* actor;   // 0x8f0
-};
 
 extern __declspec(thread) CombatActor* CombatBehaviorController_pCurrentThread;
 
@@ -436,34 +435,6 @@ void Record::CombatBehaviorEquipContext_SaveGame(OutputStream* stream) throw()
 // @f4 0x1411062a0
 namespace ns_CombatBehaviorEquipContext_LoadGame {
 
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer& operator=(T* a_object)
-	{
-		T* old = m_object;
-		if (old != a_object) {
-			if (a_object) {
-				a_object->IncRefCount();
-			}
-			m_object = a_object;
-			if (old) {
-				old->DecRefCount();
-			}
-		}
-		return *this;
-	}
-
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 struct LoadSource;
 
@@ -840,14 +811,6 @@ int CombatBehaviorEquip_lambda_0a0e6669_operator_call(void* apArg1)
 
 // @f4 0x141106f90
 namespace ns_CombatBehaviorEquip_lambda_5c2196ff_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 

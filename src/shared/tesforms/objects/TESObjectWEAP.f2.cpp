@@ -4,6 +4,9 @@
 #include <math.h>
 #include <new>
 #include "shared/SavedContext.h"
+#include "shared/BGSAimModel.h"
+#include "TESForm.h"
+#include "MemoryManager.h"
 
 // @f4 0x140348370
 namespace ns_TESObjectWEAP_RangedData_operator_eq {
@@ -44,7 +47,6 @@ extern "C" bool TESObjectWEAP_RangedData_operator_eq(const Cls* self, const Cls*
 // @f4 0x140348cd0
 namespace ns_TESObjectWEAP_InstanceData_operator_eq {
 class ActorValueInfo;
-class BGSAimModel;
 class BGSBlockBashData;
 class BGSEquipSlot;
 class BGSImpactDataSet;
@@ -56,7 +58,6 @@ class TESAmmo;
 class TESLevItem;
 class EnchantmentItem;
 class BGSMaterialSwap;
-class TESForm;
 struct BGSTypedFormValuePair { union SharedVal; };
 template<class First, class Second> struct BSTTuple;
 template<class T, class Allocator = BSTArrayHeapAllocator> class BSTArray;
@@ -443,7 +444,6 @@ struct FindWeaponActor {
 extern DataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern ActorBase *TESForm_GetFormByNumericID(unsigned);
 extern void TESDataHandler_ForEachFormOfType_lambda_f4cfbecd(DataHandler *, unsigned, FindWeaponActor &);
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *, int *);

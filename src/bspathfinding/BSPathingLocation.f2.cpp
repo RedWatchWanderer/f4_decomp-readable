@@ -5,6 +5,7 @@
 #include <math.h>
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "shared/FindTriangleForLocationFilter.h"
 
 // @f4 0x142489490
 namespace ns_BSPathingLocation_GetNavMeshZRange {
@@ -99,7 +100,6 @@ public:
   }
   float SqrLength() const { return x * x + y * y + z * z; }
 };
-struct FindTriangleForLocationFilter;
 class BSNavmesh {
 public:
   virtual void Destroy(unsigned) throw();
@@ -311,9 +311,6 @@ public:
     BSTSmartPointer() throw() : m_pObject(0) {}
 };
 
-struct FindTriangleForLocationFilter {
-    void* vptr;
-};
 
 class BSNavmesh {
 public:

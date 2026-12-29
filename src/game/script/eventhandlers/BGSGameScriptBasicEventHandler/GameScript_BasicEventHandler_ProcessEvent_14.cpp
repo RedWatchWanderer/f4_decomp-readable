@@ -1,6 +1,9 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <functional>
+#include "BSFixedString.h"
+#include "BSHandleRefObject.h"
+#include "BSTSingletonSDM.h"
 
 class ScrapHeap
 {
@@ -8,7 +11,6 @@ public:
     void* Allocate(uint64_t auiSize, uint64_t auiAlignment);
 };
 
-class BSFixedString;
 
 template <class T>
 class BSTThreadScrapSTLAllocator
@@ -195,21 +197,6 @@ struct MemoryContextScope
     uint32_t uiSaved;
 };
 
-// the handle of a TESObjectREFR: BSHandleRefObject at +0x20
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&iRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long iRefCount;
-};
 
 class TESObjectREFR
 {
@@ -533,13 +520,7 @@ namespace GameScript
     class BasicEventHandler;
 }
 
-template <class T, class S>
-struct BSTSingletonSDM
-{
-    bool bInitialized;
-};
 
-struct BSTSingletonSDMOpStaticBuffer;
 
 // the start lambda of the trap hit event: captures the handler and the event
 struct TrapHitStartLambda

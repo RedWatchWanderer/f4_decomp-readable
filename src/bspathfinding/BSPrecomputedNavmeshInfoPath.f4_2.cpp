@@ -4,6 +4,8 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "shared/BSPathingLockData.h"
+#include "MemoryManager.h"
 
 // @f4 0x142515140
 namespace ns_BSPrecomputedNavmeshInfoPathMap_PrecomputePaths {
@@ -12,8 +14,6 @@ public:
   unsigned NavMeshID;
   NiPoint3 ApproxLocation;
 };
-class BSPathingLockData;
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);

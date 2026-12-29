@@ -3,6 +3,9 @@
 #include <emmintrin.h>
 #include <intrin.h>
 #include "BSTArray.h"
+#include "NiRefObject.h"
+#include "NiPointer.h"
+#include "Setting.h"
 
 // @f4 0x1428ca600
 namespace ns_BSShadowDirectionalLight_dtor {
@@ -10,47 +13,7 @@ namespace ns_BSShadowDirectionalLight_dtor {
 // Detaches and deletes the full-frustum culling process, drops the full-frustum camera, deletes the culling process of
 // every shadow map, then the BSShadowLight part is destroyed.
 
-// src: modding community (NiRefObject)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount()
-    {
-        long lCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lCount == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;   // 08
-};
-
-// src: modding community (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 class NiCamera : public NiRefObject
 {
@@ -615,16 +578,7 @@ XMMATRIX XMMatrixTransformation(FXMVECTOR ScalingOrigin,
 
 // @f4 0x142c0b930
 namespace ns_atexit_fShadowDistance {
-class Setting;
 
-// src: RTTI (INIPrefSettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INIPrefSettingCollection
-{
-public:
-	virtual ~INIPrefSettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;
 extern void* fShadowDistance;
@@ -644,16 +598,7 @@ void DestroyINIPrefSetting_fShadowDistance_Display()
 
 // @f4 0x142c0b9b0
 namespace ns_atexit_fSunUpdateThreshold {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fSunUpdateThreshold;

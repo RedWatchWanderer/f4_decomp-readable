@@ -4,6 +4,9 @@
 #include <intrin.h>
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
+#include "TESForm.h"
+#include "shared/BGSLocalizedString.h"
+#include "shared/BGSPreloadable.h"
 
 // @f4 0x1402ed140
 namespace ns_BGSExplosion_ctor {
@@ -15,14 +18,6 @@ public:
 extern const NiPoint3 NiPoint3_ZERO;   // NiPoint3::ZERO
 
 
-class TESForm : public BaseFormComponent {
-public:
-    uint64_t SourceFiles;          // 08
-    uint32_t iFormFlags;           // 10
-    uint32_t iFormID;              // 14
-    uint16_t sInGameFormFlags;     // 18
-    uint8_t cFormType;             // 1a
-};
 
 class TESBoundObject : public TESForm {
 public:
@@ -38,11 +33,6 @@ public:
     uint64_t unk60;
 };
 
-class BGSLocalizedString {
-public:
-    BGSLocalizedString();
-    void* pData;
-};
 
 class TESFullName : public BaseFormComponent {
 public:
@@ -67,10 +57,6 @@ public:
     uint16_t usAmountofEnchantment; // 10
 };
 
-class BGSPreloadable : public BaseFormComponent {
-public:
-    BGSPreloadable() {}
-};
 
 class TESImageSpaceModifiableForm : public BaseFormComponent {
 public:

@@ -4,10 +4,10 @@
 #include <new>
 #include <string.h>
 #include "shared/SaveSource.h"
+#include "TESForm.h"
 
 // @f4 0x140146630
 namespace ns_BGSPerkRankArray_InitComponent {
-class TESForm;
 class BGSPerk;
 
 // MemoryManager::GetSingleton's storage and its initialization fence.

@@ -9,6 +9,8 @@
 #include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
 #include "shared/BGSDefaultObjectManager.h"
+#include "BSTEventSource.h"
+#include "ActorState.h"
 
 // @f4 0x140dbe530
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -86,7 +88,6 @@ public:
 extern BGSDefaultObjectManager &BSTSingletonImplicit_BGSDefaultObjectManager_QInstance() throw();
 
 enum BSEventNotifyControl { kContinue };
-template <class T> class BSTEventSource;
 template <class T> class BSTEventSink {
 public:
   virtual ~BSTEventSink();
@@ -170,11 +171,6 @@ protected:
   template <class T> bool NotifyInternal(T &) throw();
 };
 class CombatController : public CombatEventSource {};
-class ActorState {
-  public:
-  virtual ~ActorState();
-  char movementState[0x10 - 8];
-};
 class BSMovementDataChangedEvent;
 class BSTransformDeltaEvent;
 class BSSubGraphActivationUpdate;

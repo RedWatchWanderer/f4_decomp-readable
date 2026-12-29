@@ -5,6 +5,7 @@
 #include "BSReadWriteLock.h"
 #include "BSTArray_inst.h"
 #include <stdlib.h>
+#include "shared/BSAnimationDBData.h"
 
 class hkaAnimationBinding : public hkReferencedObject
 {
@@ -55,11 +56,6 @@ class hkbCharacter : public hkReferencedObject
     char projectAndWorld[0x50];
 };
 
-class BSAnimationDBData
-{
-  public:
-    virtual ~BSAnimationDBData();
-};
 
 class hkRootLevelContainer;
 class hkResource;

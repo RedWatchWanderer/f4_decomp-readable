@@ -8,6 +8,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiQuaternion.h"
 #include "shared/NiRefObj.h"
+#include "Actor.h"
 
 // @f4 0x1412423e0
 namespace ns_BleedoutCameraState_lambda_3917b636_operator_call {
@@ -118,7 +119,6 @@ public:
 extern BSAudioManager *BSAudioManager_QInstance() throw();
 extern const char *sDeathCameraEffect_uValue_str;
 
-class Actor {};
 class PlayerCharacter : public Actor {
 public:
   void Show1stPerson(bool abFirstPerson) throw();

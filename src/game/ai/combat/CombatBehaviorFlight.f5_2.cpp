@@ -6,10 +6,13 @@
 #include <intrin.h>
 #include <new>
 #include <float.h>
+#include "MemoryManager.h"
+#include "NiRefObject.h"
+#include "TESForm.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x141150d00
 namespace ns_CombatBehaviorLand_Enter {
-class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);
@@ -24,18 +27,6 @@ template <class T> class CombatFlagsT {
 public:
   T flags;
   template <class F> CombatFlagsT(const F &f) : flags(f.iFlags) {}
-};
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  volatile long refCount;
-  void IncRefCount() { _InterlockedIncrement(&refCount); }
-  void DecRefCount() {
-    const unsigned left = _InterlockedDecrement(&refCount);
-    if (!left)
-      DeleteThis();
-  }
 };
 template <class T> class IntrusivePtr {
 public:
@@ -77,15 +68,6 @@ public:
     if (!(_InterlockedDecrement(&refCount) & 0x3ff))
       DeleteThis();
   }
-};
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *sourceFiles;
-  unsigned flags;
-  unsigned formID;
-  char formState[8];
-  bool HasFlag(unsigned bit) const { return (flags >> bit) & 1; }
 };
 class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -133,7 +115,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(

@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include <stddef.h>
+#include "BaseFormComponent.h"
 
 // @f4 0x140146df0
 namespace ns_BGSPickupPutdownSounds_ctor {
@@ -63,11 +64,6 @@ void BGSPickupPutdownSounds_ClearDataComponent()
 
 // @f4 0x140146e60
 namespace ns_BGSPickupPutdownSounds_CopyComponent {
-class BaseFormComponent
-{
-public:
-    virtual void unknown000();
-};
 
 class BGSPickupPutdownSounds : public BaseFormComponent
 {

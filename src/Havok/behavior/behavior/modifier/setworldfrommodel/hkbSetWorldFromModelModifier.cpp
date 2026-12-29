@@ -6,6 +6,8 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141ef5d20
 namespace ns_hkbSetWorldFromModelModifier_ctor {
@@ -17,28 +19,8 @@ private:
     unsigned char nodeState[0x48];
 };
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = (char)b; }
-    hkBool& operator=(bool b) { m_bool = (char)b; return *this; }
-    char m_bool;
-};
 
-class hkVector4f
-{
-public:
-    void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
-    void set(float x, float y, float z, float w) { m_quad = _mm_setr_ps(x, y, z, w); }
-    __m128 m_quad;
-};
 
-class hkQuaternionf
-{
-public:
-    hkVector4f m_vec;
-};
 
 extern const hkVector4f g_vectorfConstants_32_m128_f32_0;     // g_vectorfConstants[HK_QUADREAL_0001]
 extern const hkVector4f g_vectorfConstants_2_m128_f32_0;     // g_vectorfConstants[HK_QUADREAL_0]
@@ -212,13 +194,6 @@ void hkbSetWorldFromModelModifier_predictiveModify(Object* apArg1)
 namespace ns_hkbSetWorldFromModelModifier_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141ef5e70
 
-// Passed by value to constructors of Havok objects that are being read from a
-// file, so that they can tell loading from ordinary construction.
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_finishing;
-};
 
 // Tells the behavior graph which kind of node this is.
 enum hkbNodeType : unsigned char
@@ -272,37 +247,7 @@ hkbSetWorldFromModelModifier::hkbSetWorldFromModelModifier(hkFinishLoadedObjectF
 namespace ns_hkbSetWorldFromModelModifier_operator_new {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-class hkMemoryRouter {
-public:
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    hkMemoryAllocator* m_heap;   // 58
-};
 
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    uint16_t m_referenceCount;    // 08
-    uint16_t m_memSizeAndFlags;   // 0a
-    uint32_t m_pad;
-};
 class hkbSetWorldFromModelModifier : public hkReferencedObject {
 public:
     static void* operator new(size_t nbytes);

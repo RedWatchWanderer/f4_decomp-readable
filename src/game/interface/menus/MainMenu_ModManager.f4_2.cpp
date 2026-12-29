@@ -9,26 +9,15 @@
 #include "Setting.h"
 #include <string.h>
 #include "BSScrapArray.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x140b65b70
 namespace ns_ModManager_PopulateModData {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* buffer, uint32_t* initFence);
 
-class MemoryManager
-{
-public:
-    static MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer;
-    }
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    void Deallocate(void* block, bool aligned);
-};
 
 class DynamicMemoryManagementPol
 {
@@ -393,30 +382,6 @@ void ModManager::PopulateModData()
 // @f4 0x140b6a3e0
 #pragma push_macro("SF_INLINE")
 namespace ns_ModManager_UninstallMod_NoUpdate {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
 
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
@@ -1053,7 +1018,6 @@ public:
     T& operator[](uint32_t index) { return static_cast<T*>(data)[index]; }
 };
 
-class DynamicMemoryManagementPol;
 
 // The engine's string.  src: PC_PDB_2019 (class name)
 template <class C, int N, class Policy>
@@ -1750,23 +1714,6 @@ public:
 BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 
-// Points at one element of a BSTArray.  src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArrayIterator {
-public:
-    BSTArrayIterator(T* item) : ptr(item) {}
-    ~BSTArrayIterator() {}
-
-    T& operator*() const { return *ptr; }
-    BSTArrayIterator& operator++()
-    {
-        ++ptr;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return ptr != other.ptr; }
-
-    T* ptr;
-};
 
 // src: PC_PDB_2019
 template <class T>
@@ -1878,7 +1825,6 @@ uint32_t MainMenu_ModManager_lambda_aab07fd1_operator_call(ManifestScan* scan, c
 
 // @f4 0x140b750f0
 namespace ns_BSTArray_ConstructItems_BSPlatform_BSUserContent {
-class DynamicMemoryManagementPol;
 template <class Char, int Max, class Policy> class BSStringT {
 public:
   Char *pString;

@@ -6,6 +6,11 @@
 #include "NiTransform.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "shared/EntryBase.h"
+#include "NiObjectNET.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
+#include "shared/IOTask.h"
 
 // @f4 0x140734410
 namespace ns_BSTempEffectParticle_dtor {
@@ -56,7 +61,6 @@ template <> inline NiPointer<BGSParticleObjectCloneTask>::~NiPointer() {
   if (task && !_InterlockedDecrement(&task->references))
     delete task;
 }
-struct EntryBase;
 struct ReleaseQueue {
   unsigned __int64 lock;
   EntryBase *head;
@@ -147,7 +151,6 @@ public:
     const char* pString;
 };
 
-class NiObjectNET;
 class NiControllerSequence
 {
 public:
@@ -163,13 +166,6 @@ public:
     NiControllerSequence* GetSequenceByName(const BSFixedString& arName);
 };
 
-template <class T> class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class BSTempEffect
 {
@@ -297,16 +293,7 @@ void LocalBSResource::BSResource_Replicate_NiPointer(RHandle& arDest, const RHan
 namespace ns_BGSParticleObjectCloneTask_dtor {
 
 class NiNode;
-class NiAVObject : public NiRefObject {};
 
-template <class T> class NiPointer {
-public:
-    T* m_pObject;
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-};
 
 namespace BSModelDB {
     struct DBTraits {};
@@ -371,17 +358,6 @@ namespace BSResource {
     }
 }
 
-class IOTask {
-public:
-    virtual ~IOTask();
-    uint64_t unk8;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-};
 
 class BGSParticleObjectCloneTask : public IOTask {
 public:

@@ -20,6 +20,8 @@
 #include "BSTArray.h"
 #include <float.h>
 #include <intrin.h>
+#include "shared/ActorStance.h"
+#include "shared/BGSSaveGameBuffer.h"
 
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
@@ -245,8 +247,6 @@ class TESAmmo;
 class BGSAction;
 class TESIdleForm;
 class ScrapHeap;
-class ActorStance;
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 class CombatController;
 

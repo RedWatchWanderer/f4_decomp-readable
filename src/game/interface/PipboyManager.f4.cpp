@@ -12,6 +12,9 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "Setting.h"
+#include "TESObjectREFR.h"
+#include "NiAVObject.h"
+#include "BSTEventSink.h"
 
 // @f4 0x140c1fd20
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -68,7 +71,6 @@ public:
     void QueueSaveLoadTask(QUEUED_TASK aeTask);
 };
 
-class TESObjectREFR;
 
 template <class THandleObj, class THandleBits>
 class BSPointerHandle : public THandleBits
@@ -188,17 +190,7 @@ void PipboyManager::OnPipboyClosed()
 
 // @f4 0x140c20a20
 namespace ns_PipboyManager_RefreshPipboyRenderSurface {
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* QString() const;
 
-private:
-    const char* data;
-};
-
-class NiAVObject;
 class TESObjectREFR {
 public:
     NiAVObject* Get3D() const { return vtable->get3D(this); }
@@ -381,8 +373,6 @@ public:
 
 struct BSAnimationGraphEvent;
 
-template <class Event>
-class BSTEventSink;
 
 // src: PC_PDB_2019 (RegisterSink 0x1404338f0, UnregisterSink 0x140433d30)
 template <class Event>

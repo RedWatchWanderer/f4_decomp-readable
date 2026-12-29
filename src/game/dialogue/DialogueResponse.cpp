@@ -12,6 +12,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "BSFixedString.h"
 
 // @f4 0x140ca1b00
 namespace ns_DialogueResponse_lambda_3917b636_operator_call {
@@ -146,14 +147,6 @@ public:
     uint32_t m_size;        // 14
 };
 
-// src: PC_PDB_2019
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    void* pString;
-};
 
 // src: PC_PDB_2019
 class BSFixedStringCS

@@ -13,6 +13,7 @@
 #include <stdlib.h>
 #include <intrin.h>
 #include "BSTArray.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x1405fb4a0
 #pragma push_macro("BSSPINLOCK_SPECIAL_MEMBERS")
@@ -576,23 +577,6 @@ namespace BSContainer {
     };
 }
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-private:
-    T* pCurrent;
-};
 
 // src: PC_PDB_2019 (class and member names)
 template <class T, class Allocator>

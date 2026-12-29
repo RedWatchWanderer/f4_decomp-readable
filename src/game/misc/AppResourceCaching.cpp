@@ -18,6 +18,12 @@
 #include "shared/Member8_Object.h"
 #include "shared/RefCounted.h"
 #include "shared/RefObject.h"
+#include "shared/ScatterEntry.h"
+#include "shared/BSIntToType.h"
+#include "shared/FixedString.h"
+#include "shared/HashEntry.h"
+#include "shared/RefCountedObject.h"
+#include "BSTEventSource.h"
 
 // @f4 0x140d0cbb0
 namespace ns_AppResourceCaching_CacheESMOp_NotifyCached {
@@ -260,10 +266,6 @@ uint32_t BSCRC32_CRC_BSResource_ID(Object* object, uint32_t value)
 
 // @f4 0x140d0cfc0
 namespace ns_BSCRC32_CRC_BSResource_ID_BSIntToType_12 {
-// src: modding community (Buffout 4 PDB)
-template <uint32_t N>
-struct BSIntToType {
-};
 
 namespace BSResource {
 // class key unknown (no RTTI)
@@ -881,10 +883,6 @@ Manager::Manager()
 
 // @f4 0x140d0dfa0
 namespace ns_BSTArray_dtor_LooseFileLocation {
-struct FixedString
-{
-    const char* entry;
-};
 
 struct NamedRecord
 {
@@ -1017,13 +1015,6 @@ void BSTScatterTableBase_dtor_ID_AppResourceCaching(uint8_t* self)
 
 // @f4 0x140d0e230
 namespace ns_BSTScatterTableBase_dtor_BSResource_ID {
-// One chained hash-table slot.
-struct HashEntry
-{
-    void* key;        // 00
-    uint64_t unk08;   // 08
-    HashEntry* next;  // 10
-};
 
 // The table: bucket array at 0x20.
 struct HashTable
@@ -1331,7 +1322,6 @@ void* ScalarDeletingDestructor(BSTEventSink<BSResource::ArchiveRegisteredEvent>*
 // @f4 0x140d0e770
 namespace ns_BSTEventSink_TESDataHandlerPostBuildFileListEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -1788,12 +1778,6 @@ template <class Entry> struct HashTable {
     }
 };
 
-class RefCountedObject {
-public:
-    virtual ~RefCountedObject();
-
-    long refCount;
-};
 
 class Manager {
 public:
@@ -2328,15 +2312,7 @@ enum BSEventNotifyControl
     BSEVENT_STOP = 1
 };
 
-template <class T> class BSTEventSource;
 
-template <class T>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const T& arEvent, BSTEventSource<T>* apSource) = 0;
-};
 
 namespace BSResource
 {
@@ -2757,15 +2733,7 @@ enum BSEventNotifyControl
     BSEVENT_STOP = 1
 };
 
-template <class T> class BSTEventSource;
 
-template <class T>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const T& arEvent, BSTEventSource<T>* apSource) = 0;
-};
 
 namespace BSResource
 {
@@ -3504,10 +3472,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_ID_AppResource
 
 // @f4 0x140d10bf0
 namespace ns_BSTScatterTableKernel_SetAt_BSResource_ID_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
-struct ScatterEntry {
-    uint8_t payload[0x10];
-    ScatterEntry* next;
-};
 
 struct ScatterTable;
 extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSResource_ID(ScatterTable* table, ScatterEntry* entries);

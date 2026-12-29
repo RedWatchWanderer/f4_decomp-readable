@@ -1,28 +1,13 @@
 // Functions of Havok/physics/constraint/data/ballandsocket/hkpBallAndSocketConstraintData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x14192d360
 namespace ns_hkpBallAndSocketConstraintData_ctor {
-class hkVector4f
-{
-public:
-	void setZero() { m_quad = _mm_setzero_ps(); }
-	__m128 m_quad;
-};
 
-class hkBaseObject
-{
-public:
-	virtual ~hkBaseObject() {}
-};
 
-class __declspec(novtable) hkReferencedObject : public hkBaseObject
-{
-public:
-	hkReferencedObject() : m_memSizeAndRefCount(0xFFFF0001) {}
-	uint32_t m_memSizeAndRefCount;  // 08
-};
 
 class __declspec(novtable) hkpConstraintData : public hkReferencedObject
 {

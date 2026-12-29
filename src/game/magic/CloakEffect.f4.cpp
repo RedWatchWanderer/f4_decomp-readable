@@ -5,6 +5,8 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "Setting.h"
+#include "NiPointer.h"
+#include "shared/ProcessLists.h"
 
 // @f4 0x140c57280
 namespace ns_CloakEffect_FindTargets {
@@ -196,18 +198,6 @@ public:
   MagicTarget magicTarget;
 };
 
-template <class T> class NiPointer {
-public:
-  T *ptr;
-  NiPointer(T *p) : ptr(p) {
-    if (ptr)
-      _InterlockedIncrement(&ptr->refCount);
-  }
-  ~NiPointer() {
-    if (ptr)
-      static_cast<BSHandleRefObject *>(ptr)->DecRefCount();
-  }
-};
 
 struct EffectSpecifics {
   EffectItem *pEffect;
@@ -290,7 +280,6 @@ public:
   TESForm *pAssociatedForm;
 };
 
-class ProcessLists;
 extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern void BSTArrayBase_ctor(BSTArrayBase *self);
 extern void BSTArrayBase_dtor(BSTArrayBase *self);

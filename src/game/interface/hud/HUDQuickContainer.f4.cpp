@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "Setting.h"
 #include "shared/UsesBSGFXFunctionHandler.h"
+#include "BSTEventSink.h"
 
 // @f4 0x140a8a090
 #pragma push_macro("SF_INLINE")
@@ -214,12 +215,6 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// A receiver of one kind of event.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 struct ApplyColorUpdateEvent;
 
 // A movie object the game holds.  src: PC_PDB_2019 (class name, bases and size)
@@ -896,12 +891,6 @@ namespace BSTGlobalEvent {
 class ControlsRemappedEvent;
 template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -973,12 +962,6 @@ namespace BSTGlobalEvent {
 class QuickContainerStateEvent;
 template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -1049,12 +1032,6 @@ namespace BSTGlobalEvent {
 }
 class ControlsRemappedEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -1125,12 +1102,6 @@ namespace BSTGlobalEvent {
 }
 class QuickContainerStateEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -1452,11 +1423,6 @@ enum CopyEventDataAction {
     kCopyEventData_ClearEvent = 2
 };
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 template <class Event>
 class BSTValueEventSink : public BSTEventSink<Event> {

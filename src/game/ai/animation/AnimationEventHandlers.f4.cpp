@@ -21,11 +21,27 @@
 #include "hkPlanarPrelude.h"
 #include <new>
 #include "shared/SyncQueueObj.h"
+#include "NiAVObject.h"
+#include "NiPoint3A.h"
+#include "shared/BGSEquipIndex.h"
+#include "BSHandleRefObject.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "BSPathingLocation.h"
+#include "shared/ProcessLists.h"
+#include "BSTEventSink.h"
+#include "IMovementInterface.h"
+#include "shared/CFilter.h"
+#include "ENUM_FORM_ID.h"
+#include "shared/TESObjectWEAP.h"
+#include "BSTArray_inst.h"
+#include "BSTEventSource.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "ActorState.h"
 
 // @f4 0x140f6b1d0
 namespace ns_WeaponSwingHandler_executeHandler {
-class BSFixedString;
-class NiAVObject;
 class BGSSoundDescriptorForm;
 
 // src: PC_PDB_2019 (TBO_InstanceData: reference counted, the count after the virtual table)
@@ -401,7 +417,6 @@ bool WeaponSwingHandler::executeHandler(Actor& arActor, const BSFixedString& arP
 // @f4 0x140f6b7b0
 namespace ns_WeaponBeginSheatheHandler_executeHandler {
 class Actor;
-class BSFixedString;
 
 // Captures of the per-item visitor: the event's slot type and the actor being sheathed.
 struct SheatheActorCapture {
@@ -482,23 +497,6 @@ public:
     Handle kHandle;
 };
 
-// NiRefObject's reference count with the handle index above its low ten bits: the object is deleted when they reach zero.
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&m_uiRefCount, -1) - 1) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer
@@ -600,7 +598,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
 }
 
 class Actor;
-class BSFixedString;
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -700,8 +697,6 @@ class bhkNPCollisionObject;
 struct bhkNiCollisionObject;
 struct bhkRigidBody;
 class BGSLoadGameBuffer;
-class BGSSaveGameBuffer;
-class NiAVObject;
 class TESObjectCELL;
 class BSTempEffect : public NiObject
 {
@@ -761,16 +756,8 @@ public:
     BSUntypedPointerHandle(const BSUntypedPointerHandle& rhs) : iBits(rhs.iBits) {}
     unsigned iBits;
 };
-template<class T, class H> class BSPointerHandle : public H {};
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        long remaining = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (!(remaining & 0x3ff)) DeleteThis();
-    }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     RefHandle GetHandle();
@@ -784,7 +771,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -820,9 +806,7 @@ class Actor : public TESObjectREFR {
 public:
     CFilter GetCollisionFilter() const;
 };
-class NiAVObject : public NiObject {};
 class NiNode : public NiAVObject {};
-class BSPathingLocation { public: NiPoint3 Location; };
 class BSPathingGoal {
 public:
     NiPoint3 TargetPoint;
@@ -863,7 +847,6 @@ public:
     NiPointer<NiNode> spModel;
     unsigned char modelData[0x28];
 };
-class ProcessLists;
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern const char* sDragonCrashEffectModel_uValue_str;
 extern bool Actor_GetCurrentPathingRequest(const Actor*, BSTSmartPointer<BSPathingRequest>&);
@@ -954,23 +937,6 @@ public:
     Handle kHandle;
 };
 
-// NiRefObject's reference count with the handle index above its low ten bits: the object is deleted when they reach zero.
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer
@@ -1106,7 +1072,6 @@ public:
     AIProcess* QCurrentProcess() const { return *reinterpret_cast<AIProcess* const*>(reinterpret_cast<const char*>(this) + 0x300); }
 };
 
-class BSFixedString;
 
 // Handles the animation event that ends an activation: the actor opens the door it was walking through.
 class ActionActivateDoneHandler
@@ -1138,7 +1103,6 @@ public:
     struct Entry;
 };
 
-class NiAVObject;
 class bhkWorld;
 class AIProcessData;
 
@@ -1372,19 +1336,7 @@ public:
     unsigned char cFormType;
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    long m_uiRefCount;
-};
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
@@ -1533,12 +1485,7 @@ public:
     T* pPtr;
 };
 
-class BSFixedString;
 
-class IMovementInterface {
-public:
-    virtual ~IMovementInterface();
-};
 
 // The motion-driven query interface of a movement controller.
 class IMovementMotionDrivenControl : public IMovementInterface {
@@ -1660,12 +1607,7 @@ public:
     T* pPtr;
 };
 
-class BSFixedString;
 
-class IMovementInterface {
-public:
-    virtual ~IMovementInterface();
-};
 
 // The motion-driven query interface of a movement controller.
 class IMovementMotionDrivenControl : public IMovementInterface {
@@ -1788,12 +1730,7 @@ public:
     T* pPtr;
 };
 
-class BSFixedString;
 
-class IMovementInterface {
-public:
-    virtual ~IMovementInterface();
-};
 
 // The motion-driven query interface of a movement controller.
 class IMovementMotionDrivenControl : public IMovementInterface {
@@ -1896,14 +1833,6 @@ public:
 class NiAVObject;
 class AIProcessData;
 
-// The collision filter word: layer in the low half, system group in the high half.
-class CFilter
-{
-public:
-    CFilter();
-    unsigned int QSystemGroup() const { return uiFilter >> 16; }
-    unsigned int uiFilter;
-};
 
 class hknpBSWorld;
 
@@ -2231,19 +2160,7 @@ public:
     unsigned char cFormType;
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    long m_uiRefCount;
-};
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
@@ -2419,25 +2336,8 @@ bool RagdollStartHandler::executeHandler(Actor& arActor, const BSFixedString&)
 
 // @f4 0x140f6dd50
 namespace ns_MountDismountEndHandler_executeHandler {
-class BSFixedString;
 
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();          // 0x08
-	volatile long m_uiRefCount;         // 0x08
-};
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-	void DecRefCount()
-	{
-		if (((_InterlockedExchangeAdd(&m_uiRefCount, -1) - 1) & 0x3ff) == 0)
-			DeleteThis();
-	}
-};
 
 class Actor : public TESForm, public BSHandleRefObject
 {
@@ -2596,15 +2496,12 @@ bool ReevaluateGraphStateHandler::executeHandler(Actor& arActor, const BSFixedSt
 // @f4 0x140f6ef40
 namespace ns_AttachReferenceHandler_executeHandler {
 class Actor;
-class BSFixedString;
-class NiAVObject;
 class TESObjectREFR;
 class TESForm;
 class BGSKeyword;
 struct FormVirtuals { void* entries[51]; TESObjectREFR* (*asReference)(TESForm*); void* referenceEntries[88]; NiAVObject* (*get3D)(TESObjectREFR*); };
 class TESForm { public: FormVirtuals* methods; };
 class TESBoundObject : public TESForm {};
-enum ENUM_FORM_ID { FormNone };
 class TBO_InstanceData { public: virtual ~TBO_InstanceData(); long references; };
 class BGSObjectInstance { TESForm* form; TBO_InstanceData* data; public: BGSObjectInstance(TESForm*,TBO_InstanceData*); ~BGSObjectInstance() { TBO_InstanceData* held=data; if(held && !_InterlockedDecrement(&held->references)) delete held; } };
 class AIProcess { public: TESForm* GetCurrentRetrieveTarget() const; void SetCurrentRetrieveTarget(TESForm*,Actor*); };
@@ -2661,9 +2558,7 @@ namespace ns_UseStimpakHandler_executeHandler {
 // src: PC_PDB_2019 0x140f6f150
 // Game/AI/Animation/AnimationEventHandlers.cpp
 
-class TESForm;
 class TBO_InstanceData;
-class Actor;
 class BSFixedString;
 class BGSEquipSlot;
 
@@ -2769,15 +2664,7 @@ bool UseStimpakHandler::executeHandler(Actor& arActor, const BSFixedString&)
 namespace ns_WeaponAttachHandler_executeHandler {
 // src: PC_PDB_2019 0x140f6f770
 
-class BSFixedString
-{
-public:
-    uint32_t QLength() const;
-    const char* QString() const;
-};
 
-class TESForm;
-class TESObjectWEAP;
 
 class TBO_InstanceData
 {
@@ -2870,7 +2757,6 @@ namespace ns_FurnitureExitHelper {
 
 class BGSKeyword;
 class TBO_InstanceData;
-class HandleManager;
 class TESForm;
 class BGSLocation;
 struct BSTSmartPointerIntrusiveRefCount;
@@ -3033,34 +2919,9 @@ class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;                                                                // +00
-    BSTArray<BSTEventSink<Event>*, BSTArrayHeapAllocator> pSinksA;                   // +08
-    BSTArray<BSTEventSink<Event>*, BSTArrayHeapAllocator> pPendingRegistersA;        // +20
-    BSTArray<BSTEventSink<Event>*, BSTArrayHeapAllocator> pPendingUnregistersA;      // +38
-    unsigned char cNotifying;                                                        // +50
-};
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 class IKeywordFormBase
 {
@@ -3111,14 +2972,6 @@ public:
 };
 
 
-class ActorState
-{
-public:
-    virtual ~ActorState();
-
-    unsigned int uiUnknown08;  // +08 meaning unknown
-    unsigned int uiUnknown0C;  // +0C meaning unknown
-};
 
 class BSMovementDataChangedEvent;
 class BSTransformDeltaEvent;
@@ -3265,8 +3118,6 @@ IMovementMotionDrivenControl* GetControlFromActor(const Actor& arActor)
 namespace ns_GetUpStartImpl {
 // src: PC_PDB_2019 0x140f70850
 
-class BSFixedString;
-class NiAVObject;
 class bhkNPCollisionObject;
 
 extern const BSFixedString FixedStrings_strGetUpType;   // "iGetUpType"
@@ -3351,11 +3202,6 @@ public:
     bhkWorld* GetHavokWorld();
 };
 
-class __declspec(align(16)) NiPoint3A : public NiPoint3
-{
-public:
-    float fPad;
-};
 
 struct hknpCharacterState
 {
@@ -3744,12 +3590,6 @@ public:
     uint32_t uiFlags0C;         // 0c
 };
 
-// src: PC_PDB_2019 (BGSEquipIndex)
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;           // 00
-};
 
 // src: PC_PDB_2019 (TBO_InstanceData, the counted instance data of an object)
 // src: modding-community layout (a virtual destructor, then the reference count at 08)
@@ -4014,7 +3854,6 @@ class TESBoundObject:public TESForm {};
 class TBO_InstanceData;
 struct BGSObjectInstance {TESBoundObject* object;TBO_InstanceData* instanceData;};
 class BGSEquipSlot;
-struct BGSEquipIndex {unsigned int value;};
 class EquippedItemData;
 class EquippedWeaponData {
 public:unsigned int AttackState()const{return *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this)+56);}

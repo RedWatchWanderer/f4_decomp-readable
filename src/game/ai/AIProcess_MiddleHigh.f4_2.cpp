@@ -12,6 +12,8 @@
 #include "AITimer.h"
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x140e6eaf0
 namespace ns_EquippedWeaponData_ctor_Actor {
@@ -39,7 +41,6 @@ public:
     virtual ~EquippedItemData();
 };
 
-class Actor;
 class TESAmmo;
 class MuzzleFlash;
 class NiAVObject;
@@ -216,11 +217,6 @@ public:
     typename T::InstanceData* GetInstanceData() const { return (typename T::InstanceData*)pInstanceData; }
 };
 
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;
-};
 
 enum ATTACK_STATE_ENUM
 {
@@ -330,7 +326,6 @@ public:
     T* pObject;
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -755,7 +750,6 @@ struct BSHandleEntry {
     BSHandleRefObject* pObject;
 };
 extern BSHandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager {};
 template<class T0, class T1> class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(BSPointerHandle<T0, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T0>& arPointer);

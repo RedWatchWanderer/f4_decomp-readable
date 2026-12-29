@@ -11,9 +11,12 @@
 #include <math.h>
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "NiAVObject.h"
+#include "shared/HandleManager.h"
+#include "TESObjectREFR.h"
+#include "shared/TESChildCell.h"
 
 class Actor;
-class AIProcess;
 class ActorMover;
 class CombatController;
 class TESObjectCELL;
@@ -23,14 +26,12 @@ class TESTopicInfo;
 class BGSDialogueBranch;
 class BGSKeyword;
 class BSPathingAvoidNodeArray;
-class NiAVObject;
 class PackageLocation;
 class PackageTarget;
 class PlayerCharacter;
 struct HighProcessData;
 struct MiddleLowProcessData;
 class ActorPackageData;
-class HandleManager;
 
 #include "NiPoint3A.h"
 
@@ -73,7 +74,6 @@ inline float SqrLengthXY(const AlignedPoint& offset)
 #include "NiPointer.h"
 #include "BSPointerHandle.h"
 
-class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
@@ -334,10 +334,6 @@ class BSNavmesh : public PathingRefCounted {
 public:
     virtual ~BSNavmesh();
 };
-class TESChildCell {
-public:
-    virtual TESObjectCELL* GetSaveParentCell() const;
-};
 class NavMesh : public TESForm, public TESChildCell, public BSNavmesh {
 public:
     virtual ~NavMesh();
@@ -355,7 +351,6 @@ public:
     BSNavmeshInfoMap infoMap;
 };
 
-class BSPathingLocation;
 extern void BSPathingLocation_dtor(BSPathingLocation* self);
 // Each returned location is released on leaving its block.
 // Q14: our name; the scoped cleanup call is a destructor here.

@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <xmmintrin.h>
+#include "shared/BSShader.h"
 
 // @f4 0x1428bee80
 namespace ns_BSParticleShader_ctor {
@@ -171,18 +172,12 @@ inline RenderPassState &CurrentPassState() {
   return BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
 }
 
-class BSShader;
 extern unsigned int BSParticleShaderMacros_GetVertexShaderID(unsigned int auiID);
 extern unsigned int BSParticleShaderMacros_GetPixelShaderID(unsigned int auiID);
 extern bool BSShader_BeginTechnique(BSShader *self, unsigned int auiVsID, unsigned int auiHsID, unsigned int auiDsID, unsigned int auiPsID);
 extern ConstantGroup *BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(void *self, void *apShader, int aeLevel);
 extern void BSGraphics_CheckCurrentThread();
 
-class BSShader {
-public:
-  virtual void Destroy();
-  unsigned char shaderData[0x110];
-};
 class BSParticleShader : public BSShader {
 public:
   unsigned int uiCurrentTechniqueID;

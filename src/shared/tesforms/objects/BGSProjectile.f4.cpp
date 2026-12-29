@@ -10,6 +10,8 @@
 #include "shared/FormFactoryBase.h"
 #include "shared/SaveSource.h"
 #include "shared/TESMagicTargetForm.h"
+#include "shared/BGSPreloadable.h"
+#include "shared/TESObjectWEAP.h"
 
 // @f4 0x1402f9e20
 namespace ns_BGSProjectile_ctor {
@@ -103,16 +105,10 @@ public:
     virtual void InitializeDataComponent();
     uint8_t pad08[0x28];
 };
-// A form that is loaded ahead of use.  src: PC_PDB_2019 (class name)
-class BGSPreloadable : public BaseFormComponent {
-public:
-    virtual ~BGSPreloadable();
-};
 
 class TESObjectLIGH;
 class BGSExplosion;
 class BGSSoundDescriptorForm;
-class TESObjectWEAP;
 class BGSTextureSet;
 class BGSCollisionLayer;
 class BGSProjectile;

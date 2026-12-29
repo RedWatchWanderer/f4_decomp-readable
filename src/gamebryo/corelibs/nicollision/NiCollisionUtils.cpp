@@ -5,6 +5,10 @@
 #include "MemoryManager.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
+#include "NiPointer.h"
+#include "NiBound.h"
+#include "shared/NiBoundingVolume.h"
+#include "NiObjectNET.h"
 
 // @f4 0x141be1240
 namespace ns_NiCollisionUtils_BoundingVolumeTestIntersect {
@@ -31,16 +35,6 @@ public:
 // bounding volume for the bound
 NiBoundingVolume* NiBoundingVolume_ConvertToSphereBV_Fast(const NiBound& kBound);
 
-// src: PDB 1.10.155 (member)
-template <class Pointee>
-class NiPointer
-{
-public:
-    operator Pointee*() const { return m_pObject; }
-
-private:
-    Pointee* m_pObject;
-};
 
 // src: PDB 1.10.155 (class): only its size is known here
 class NiCollisionObject
@@ -130,11 +124,6 @@ namespace NiCollisionUtils
 
 // @f4 0x141be1360
 namespace ns_NiCollisionUtils_BoundingVolumeFindIntersect {
-struct NiBound {
-    NiPoint3 center;
-    float radius;
-};
-struct NiBoundingVolume;
 struct NiCollisionData {
     char collisionState[0x24];
     NiPoint3 worldVelocity;
@@ -192,12 +181,6 @@ class NiAVObject;
 
 
 
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 class NiCollisionObject : public NiObject
 {
@@ -228,13 +211,6 @@ public:
     bool GetWorldTriangle(unsigned short usTriangle, NiPoint3*& pkP0, NiPoint3*& pkP1, NiPoint3*& pkP2);
 };
 
-class NiObjectNET : public NiObject
-{
-public:
-    const char* m_kName;     // +0x10
-    void* m_spControllers;   // +0x18
-    void* m_ppkExtra;        // +0x20
-};
 
 class NiNode;
 

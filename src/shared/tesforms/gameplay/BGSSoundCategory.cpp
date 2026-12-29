@@ -12,6 +12,9 @@
 #include "shared/BSTArrayIterator.h"
 #include "shared/IFormFactory.h"
 #include "shared/PolymorphicObject.h"
+#include "shared/ScrapBuffer.h"
+#include "shared/TESModel.h"
+#include "shared/BGSLocalizedString.h"
 
 // @f4 0x1404bd050
 namespace ns_BGSSoundCategory_dtor {
@@ -91,13 +94,6 @@ public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
 
-struct ScrapBuffer
-{
-    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, uint32_t alignment);       // constructor: allocates the buffer
-    void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
-
-    char* m_data;
-};
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
@@ -198,14 +194,6 @@ public:
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);                           // looks a form up by its form ID
 
-class TESModel
-{
-public:
-    virtual ~TESModel();
-    void TESModel_LoadModelChunk(TESFile* file);                            // loads MODL/MODT
-
-    uint8_t pad08[0x30 - 0x08];
-};
 
 class TESTexture
 {
@@ -449,13 +437,6 @@ void BGSSoundCategory::InitializeData()
 
 // @f4 0x1404bd520
 namespace ns_BGSSoundCategory_Matches {
-class TESForm
-{
-public:
-	virtual ~TESForm();
-
-	unsigned char pad08[0x20 - 8];
-};
 
 class TESFullName
 {
@@ -622,14 +603,6 @@ void BGSSoundCategory::SetCategoryFrequency(float value)
 
 // @f4 0x1404bd670
 namespace ns_BGSSoundCategory_GetCategoryAttenuation {
-// Minimal private layouts, accepted while the shared headers lack them.
-struct TESForm {
-	virtual ~TESForm();
-	void*    sourceFiles;
-	unsigned flags;
-	unsigned formID;
-	void*    pFormExtra;
-};
 
 struct TESFullName {
 	virtual ~TESFullName();
@@ -640,9 +613,6 @@ struct BSISoundCategoryUtils {
 	enum FadeType { kFadeIn, kFadeOut };
 };
 
-struct BSISoundCategory {
-	virtual ~BSISoundCategory();
-};
 
 union StateFlags {
 	unsigned short all;
@@ -789,9 +759,6 @@ bool BGSSoundCategory_CategoryPaused(ChainOwner* self)
 
 // @f4 0x1404bd7b0
 namespace ns_BGSSoundCategory_CategoryMute {
-class BGSLocalizedString {
-    const char* data;
-};
 class TESFullName {
 public:
     virtual ~TESFullName();
@@ -831,11 +798,6 @@ bool BGSSoundCategory::CategoryMute() const
 
 // @f4 0x1404bd7f0
 namespace ns_BGSSoundCategory_SetCategoryPaused {
-class TESForm {
-public:
-    virtual ~TESForm();
-    char formData[24];
-};
 
 class TESFullName {
 public:
@@ -1312,11 +1274,6 @@ struct BGSSoundCategoryUtils_MenuCategoryVolumeChangedEventSinkPtrArray : BSTArr
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>
 struct BGSSoundCategoryUtils_MenuCategoryVolumeChangedEventSource {

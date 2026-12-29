@@ -7,6 +7,7 @@
 #include "shared/GameObject.h"
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
+#include "havok_base.h"
 
 // @f4 0x141ab98a0
 namespace ns_finishLoadedObjecthkxAnimatedMatrix {
@@ -139,21 +140,7 @@ public:
     virtual void blockFree(void* p, int numBytes);     // 0x10
 };
 
-class hkMemoryRouter
-{
-public:
-    static hkMemoryRouter& getInstance() { return *(hkMemoryRouter*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter); }
-    hkMemoryAllocatorR& heap() { return *m_heap; }
 
-    char pad00[0x58];
-    hkMemoryAllocatorR* m_heap;          // 0x58
-};
-
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() throw() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {

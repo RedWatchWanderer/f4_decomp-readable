@@ -6,6 +6,8 @@
 #include "Scaleform_GFx_Value.h"
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "shared/BSTArrayIteratorBase.h"
 
 extern TESObjectREFR* pPlayer_2;
 
@@ -74,7 +76,6 @@ struct HandleEntry
 
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -112,11 +113,6 @@ struct BGSInventoryItem
     uint8_t unk00[0x10];
 };
 
-class BSTArrayIteratorBase
-{
-public:
-    ~BSTArrayIteratorBase() {}
-};
 
 template <class T>
 struct ArrayIter : public BSTArrayIteratorBase

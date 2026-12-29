@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include <new>
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x1416eb8a0
 namespace ns_AnimationSpeedContour_LoadBinary {
@@ -88,11 +89,6 @@ namespace AnimationSpeedInformationTypes
     };
 }
 
-// src: PC_PDB_2019 (BSTArray<T,Allocator>: the allocator, then the count)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 template <class T1, class T2>
 struct BSTTuple
@@ -260,15 +256,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& aruiCRC, unsigned __int64 aulValue, unsigned int auiSeed);
 }
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const char* apString);
-    unsigned int QLength() const;
-
-    const char* pData;
-};
 
 extern const char str_empty[];
 
@@ -429,23 +416,6 @@ bool AnimationSpeedInformation::LoadBinary(NiBinaryStream& arStream)
 namespace ns_SaveLoadBinaryHelpers_LoadContourArray {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 (NiBinaryStream: vtable, then the absolute position at 0x08)
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual void unresolved_vfunc_1();
-    virtual void unresolved_vfunc_2();
-    virtual void unresolved_vfunc_3();
-    virtual void unresolved_vfunc_4();
-    virtual unsigned __int64 DoRead(void* apBuffer, unsigned __int64 auiBytes);    // slot 5 (+0x28)
-    virtual unsigned __int64 DoWrite(const void* apBuffer, unsigned __int64 auiBytes);   // slot 6 (+0x30)
-
-    // src: PC_PDB_2019 (NiBinaryStream::Read, kept copy 0x140135ec0)
-    void Read(void* apBuffer, unsigned __int64 auiBytes) { m_uiAbsoluteCurrentPos += DoRead(apBuffer, auiBytes); }
-
-    unsigned __int64 m_uiAbsoluteCurrentPos;   // 0x08
-};
 
 // src: PC_PDB_2019 (NiBinaryStreamLoad<T>, kept copy 0x141614360)
 template <class T>
@@ -707,11 +677,6 @@ bool SaveLoadBinaryHelpers::LoadContourArray(NiBinaryStream& arStream, unsigned 
 
 // @f4 0x1416ec6d0
 namespace ns_BSTObjectArena_Add_AnimationSpeedInformationTypes_AnimationStateAdjustment_16_BSFixedString {
-class BSFixedString {
-public:
-  BSFixedString(const BSFixedString &other);
-  const char *data;
-};
 
 struct NamedStateEntry {
   explicit NamedStateEntry(const BSFixedString &value)
@@ -757,12 +722,6 @@ namespace BSStringPool
     struct Entry;
 }
 
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* pcString);
-    BSStringPool::Entry* pData;
-};
 
 class NiBinaryStream
 {

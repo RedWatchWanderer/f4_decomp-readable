@@ -1,18 +1,10 @@
 #include "f4_common.h"
+#include "shared/IBehaviorGraphSwapSingleton.h"
+#include "shared/IBehaviorGraphSymbolSwapSingleton.h"
 
 inline void* operator new(size_t, void* p) throw() { return p; }
 
-class IBehaviorGraphSwapSingleton
-{
-public:
-    virtual ~IBehaviorGraphSwapSingleton();
-};
 
-class IBehaviorGraphSymbolSwapSingleton
-{
-public:
-    virtual ~IBehaviorGraphSymbolSwapSingleton();
-};
 
 class BSBehaviorGraphSwapSingleton : public IBehaviorGraphSwapSingleton, public IBehaviorGraphSymbolSwapSingleton
 {

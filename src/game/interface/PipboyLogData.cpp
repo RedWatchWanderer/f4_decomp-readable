@@ -16,6 +16,8 @@
 #include "shared/ScatterEntry.h"
 #include "shared/ScatterTable.h"
 #include "shared/TableEntry.h"
+#include "shared/PipboyDataGroup.h"
+#include "BSTEventSink.h"
 
 // @f4 0x140c1db40
 namespace ns_PipboyLogData_ctor {
@@ -359,16 +361,7 @@ struct StatHashMap {
     }
 };
 
-class PipboyDataGroup {
-public:
-    char pad00[152];
-};
 
-template <class T>
-class BSTEventSink {
-public:
-    char pad00[8];
-};
 
 class TESTrackedStatsEvent;
 

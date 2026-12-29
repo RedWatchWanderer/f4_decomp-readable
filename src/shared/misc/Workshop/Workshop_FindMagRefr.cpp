@@ -6,6 +6,8 @@
 #include "Workshop_ContextData.h"
 #include "hkPlanarPrelude.h"
 #include <float.h>
+#include "shared/hknpThreadSafetyCheck.h"
+#include "NiAVObject.h"
 typedef hkHandle<unsigned short, 0xffff, struct hknpMaterialIdDiscriminant>
     hknpMaterialId;
 class hknpCollisionFilter;
@@ -58,11 +60,6 @@ struct hknpAabbQuery : public hknpCollisionQuery {
   hkAabb m_aabb;
   explicit hknpAabbQuery(const hkAabb &bounds) : m_aabb(bounds) {}
 };
-class hknpThreadSafetyCheck {
-public:
-  void acquireReadAccess();
-  void releaseReadAccess();
-};
 struct ReadAccess {
   hknpThreadSafetyCheck &check;
   explicit ReadAccess(hknpThreadSafetyCheck &c) : check(c) {
@@ -102,7 +99,6 @@ class TESObjectCELL {
 public:
   bhkWorld *GetbhkWorld() const;
 };
-class NiAVObject;
 struct RefrMethods {
   void *beforeGet3D[140];
   NiAVObject *(*Get3D)(const TESObjectREFR *);

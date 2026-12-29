@@ -4,26 +4,12 @@
 #include <new>
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "NiRefObject.h"
+#include "NiPointer.h"
 
 // Scene graph
 
 
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-
-  inline void IncRefCount() {
-    _InterlockedIncrement(reinterpret_cast<long *>(&m_uiRefCount));
-  }
-  inline void DecRefCount() {
-    unsigned count = _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (count == 0)
-      DeleteThis();
-  }
-
-  uint32_t m_uiRefCount;
-};
 
 class NiCloningProcess;
 class NiObject : public NiRefObject {
@@ -59,38 +45,6 @@ public:
   float m_fScale;
 };
 
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  NiPointer(T *p) : m_pObject(p) {
-    if (m_pObject)
-      m_pObject->IncRefCount();
-  }
-  NiPointer(const NiPointer &other) : m_pObject(other.m_pObject) {
-    T *incoming = other.m_pObject;
-    if (incoming)
-      incoming->IncRefCount();
-    m_pObject = incoming;
-  }
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *p) {
-    if (m_pObject != p) {
-      T *old = m_pObject;
-      if (p)
-        p->IncRefCount();
-      m_pObject = p;
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
-  }
-  operator T *() const { return m_pObject; }
-  T *operator->() const { return m_pObject; }
-  T *m_pObject;
-};
 
 extern void NiObjectNET_SetName(NiAVObject *self, struct BSFixedString &&amName);
 

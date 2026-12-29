@@ -36,6 +36,20 @@
 #include "shared/SearchValue.h"
 #include "shared/SortedRange.h"
 #include "shared/Writer.h"
+#include "shared/BGSObjectInstance.h"
+#include "NiPointer.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/Form.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSIntToType.h"
+#include "shared/ContainerObject.h"
+#include "shared/RefCountedObject.h"
+#include "shared/ScatterEntry.h"
+#include "BSPointerHandle.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "Actor.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x14103d5e0
 namespace ns_CombatInventory_lambda_3917b636_operator_call {
@@ -146,7 +160,6 @@ public:
 class BGSEquipSlot;
 class BGSSaveFormBuffer;
 class BGSLoadFormBuffer;
-class TESForm;
 class TBO_InstanceData;
 
 // src: PC_PDB_2019 CombatInventoryItem base.
@@ -158,13 +171,6 @@ public:
     virtual void LoadGame(BGSLoadFormBuffer* buffer);
 };
 
-// src: PC_PDB_2019 CombatInventoryItem item type and object instance constructor.
-class BGSObjectInstance
-{
-public:
-    TESForm* object;
-    TBO_InstanceData* instanceData;
-};
 
 // src: PC_PDB_2019 CombatInventoryItem slot type.
 class CombatInventoryItemSlot
@@ -363,36 +369,9 @@ void CombatEquipment::RemoveItems(unsigned short ausSlots)
 
 // @f4 0x14103d950
 namespace ns_CombatEquipment_GetItem {
-class TESForm;
 class TBO_InstanceData;
 
-// src: modding community, stored pointer in a NiPointer.
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
 
-private:
-    T* m_pObject;
-};
-
-// src: PC_PDB_2019, return type of BSTArray::begin() const.
-template <class T>
-class BSTArrayConstIterator {
-public:
-    explicit BSTArrayConstIterator(const T* first) : element(first) {}
-
-    const T& operator*() const { return *element; }
-    bool operator!=(const BSTArrayConstIterator& other) const { return element != other.element; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++element;
-        return *this;
-    }
-
-private:
-    const T* element; // src: reasoned name, element at the current iterator position.
-};
 
 // src: PC_PDB_2019, ItemArray type in CombatEquipment.
 template <class T, class Allocator>
@@ -409,11 +388,6 @@ public:
     }
 };
 
-// src: modding community, form and instance data of an inventory object.
-class BGSObjectInstance {
-    TESForm* form;
-    TBO_InstanceData* instanceData;
-};
 
 // src: PC_PDB_2019, CombatInventoryItem base. Reference-counted by NiPointer.
 class CombatFormObject : public NiRefObject {};
@@ -865,7 +839,6 @@ extern "C" void CombatInventoryItemDataMap_SaveGame(Cls* self, void* arg)
 
 // @f4 0x14103de50
 namespace ns_CombatInventoryItemDataMap_LoadGame {
-class TESForm;
 
 // src: PC_PDB_2019 (BSIntrusiveRefCounted instance data)
 class TBO_InstanceData
@@ -1275,7 +1248,6 @@ uint64_t CombatInventory_GetItem_BGSObjectInstance(void* a1, void* a2)
 
 // @f4 0x14103e7a0
 namespace ns_CombatInventory_HasItem {
-class TESForm;
 class TBO_InstanceData;
 class CombatController;
 
@@ -1394,7 +1366,6 @@ public:
   unsigned pad;
 };
 
-template <class T, class Allocator> class BSTArray;
 template <> class BSTArray<CombatEquippedItem, BSTArrayHeapAllocator>
     : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
@@ -1494,7 +1465,6 @@ bool CombatInventory_IsItemEquipped_BGSObjectInstance(Owner* owner, void* b, voi
 
 // @f4 0x14103ed30
 namespace ns_CombatInventory_CheckCanEquip_BGSObjectInstance {
-class BGSObjectInstance;
 class CombatInventory;
 
 
@@ -2109,15 +2079,6 @@ public:
     const T& operator[](unsigned int i) const { return static_cast<const T*>(data)[i]; }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class CombatInventoryItem
 {
@@ -2207,7 +2168,6 @@ struct Writer {
     }
 };
 struct InventoryItem;
-struct Form;
 struct Record { void* reference; unsigned flags, value; };
 struct TimedItem { InventoryItem* item; float timestamp; };
 template<class T> struct ArrayStorage {
@@ -2315,32 +2275,7 @@ void CombatInventory_SaveGame(Inventory* inventory, Writer* writer) {
 // @f4 0x1410413c0
 namespace ns_CombatInventory_UpdateItemScores {
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-// Walks a BSTArray's elements; null at both ends when the array is empty.
-template <class T>
-class BSTArrayIterator
-{
-public:
-    explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    T& operator*() const { return *pEntry; }
-    BSTArrayIterator& operator++()
-    {
-        ++pEntry;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pEntry != arOther.pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -2624,11 +2559,6 @@ bool ItemHandler::CombatInventory_AddInventoryItem(ItemTarget* target, ObjectIns
 
 // @f4 0x1410419b0
 namespace ns_CombatInventory_CanUseInventoryItem {
-struct Form
-{
-    uint8_t unk00[0x1a];
-    uint8_t formType; // 0x1a
-};
 
 bool BGSInventoryItem_IsQuestObject(Form** form, int flags);
 
@@ -2655,7 +2585,6 @@ bool Object::CombatInventory_CanUseInventoryItem(Form** form)
 // @f4 0x1410419f0
 namespace ns_CombatInventory_StoreItemData {
 // src: PC_PDB_2019 0x1410419f0
-class Actor;
 class MagicItem
 {
 public:
@@ -2815,13 +2744,9 @@ bool CombatInventory::AddCompositeItem(const BGSObjectInstance& arPrimaryItem, T
 // @f4 0x141041b40
 namespace ns_CombatInventory_AddPrimaryItem {
 // src: PC_PDB_2019 0x141041b40
-class BGSObjectInstance;
 class CombatController;
 class CombatInventoryItem;
-class TESForm;
 
-template <class T>
-class NiPointer;
 
 // src: PC_PDB_2019 0x140343d10
 template <class T>
@@ -2947,7 +2872,6 @@ class CombatInventoryItem;
 class CombatInventoryItemGrenade;
 class CombatInventoryItemRanged;
 class CombatInventoryItemThrown;
-class HandleManager;
 
 // src: PC_PDB_2019 class and method names
 class TESBoundObject : public TESForm {};
@@ -3204,12 +3128,6 @@ public:
     }
 };
 
-class HandleManager;
-class TESForm {
-public:
-    virtual ~TESForm() throw();
-    char formData[0x18];
-};
 
 class BSHandleRefObject {
 public:
@@ -3580,36 +3498,8 @@ public:
     Handle kHandle;
 };
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-class HandleManager;
 class Actor;
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
@@ -4626,14 +4516,6 @@ int Closure::CombatInventory_lambda_53770f84_operator_call(__int64 a1)
 
 // @f4 0x1410468b0
 namespace ns_CombatInventory_lambda_88bd68bf_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -4913,13 +4795,8 @@ uint32_t BSCRC32_CRC_BGSObjectInstance(Object* object, uint32_t value)
 
 // @f4 0x141046d10
 namespace ns_BSCRC32_CRC_BGSObjectInstance_BSIntToType_16 {
-// src: modding community (Buffout 4 PDB)
-template <uint32_t N>
-struct BSIntToType {
-};
 
 // class key unknown (no RTTI)
-class BGSObjectInstance;
 
 // CRC-32 checksums of objects.  src: modding community (Buffout 4 PDB)
 struct BSCRC32 {
@@ -5072,7 +4949,6 @@ template unsigned int Find<ResourceEntry, FindResourceFunctor, BSScrapArrayAlloc
 
 // @f4 0x1410475b0
 namespace ns_Find_FindEquippedItemFunctor2 {
-class TESForm;
 class TBO_InstanceData {
 public:
     virtual ~TBO_InstanceData();
@@ -5103,8 +4979,6 @@ public:
     unsigned char state[8];
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 struct FindEquippedItemFunctor2 {
     bool operator()(const CombatEquippedItem& equipped, const BGSObjectInstance& value) const {
@@ -5487,11 +5361,6 @@ public:
 
 class CombatInventoryItem;
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 template <class T, class Functor, class Allocator, class Value>
 __forceinline unsigned int FindFirstGreaterEqualSortedImpl(const BSTArray<T, Allocator>& arArray,
@@ -5604,7 +5473,6 @@ unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, 
 
 
 class CombatInventoryItem;
-template<class T> class NiPointer { public: T* ptr; };
 typedef NiPointer<CombatInventoryItem> SearchKey;
 typedef int (*CompareKeys)(const SearchKey&, const SearchKey&);
 template <> unsigned int FindFirstGreaterEqualSorted<SearchKey, CompareKeys, BSTArrayHeapAllocator, SearchKey>(
@@ -5949,10 +5817,6 @@ struct InventoryItem {
     Stack* pStacks;
 };
 
-struct ContainerObject {
-    uint32_t uiCount;
-    void* pObject;
-};
 
 struct Object {
     void* pFirst;
@@ -6202,19 +6066,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // The buffer a save game is written to.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (the
 // data at +8, its capacity at +0x10, the bytes written at +0x14)
@@ -7294,14 +7145,6 @@ public:
     T* data_() const { return static_cast<T*>(this->data); }
 };
 
-class BSScrapArrayAllocator
-{
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t pad;
-};
 
 class CombatSortedInventoryItemArray : public BSScrapArrayAllocator, public BSTArrayBase
 {
@@ -7365,14 +7208,6 @@ public:
     T* data_() const { return static_cast<T*>(this->data); }
 };
 
-class BSScrapArrayAllocator
-{
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t pad;
-};
 
 class CombatSortedInventoryItemArray : public BSScrapArrayAllocator, public BSTArrayBase
 {
@@ -7762,26 +7597,12 @@ void* BSTScatterTable_ctor_BGSObjectInstance(void* apThis)
 
 // @f4 0x141049ae0
 namespace ns_BSTScatterTableBase_ctor_BGSObjectInstance {
-class BGSObjectInstance
-{
-public:
-    void* pForm;
-    void* pInstanceData;
-};
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
 };
 
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key key;
-    Value value;
-    uint32_t uiPad14;
-    BSTScatterTableEntry* pNext;
-};
 
 extern uint32_t BSTScatterTableKernel_deadbeef_BGSObjectInstance_uint;
 extern char MemoryManager_Instance_cbuffer[];
@@ -8217,14 +8038,6 @@ void AllocatorArray::BSTArray_BSTTuple_float_CombatInventoryItem_BSScrapArrayAll
 
 // @f4 0x14104a160
 namespace ns_BSTArray_dtor_CombatInventoryResourceManager {
-// src: RTTI (class key, via BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
-class BSScrapArrayAllocator
-{
-public:
-    void* scrapHeap;    // 00
-    void* data;         // 08
-    uint32_t capacity;  // 10
-};
 
 void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* allocator);
 void BSTArrayBase_dtor(BSTArrayBase* base);
@@ -9353,40 +9166,11 @@ void NiCamera::BSTArray_Clear_CombatInventoryResourceManager(bool enable)
 
 // @f4 0x14104b1c0
 namespace ns_BSTArray_NiPointer_CombatInventoryItem_BSTArrayHeapAllocator_Clear {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class CombatInventoryItem : public NiRefObject {
 };
 
-// A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 // BSTArray<NiPointer<CombatInventoryItem>, BSTArrayHeapAllocator>
 struct NiPointerCombatInventoryItemArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -9634,7 +9418,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& result, const void* __restrict data, unsigned int size, unsigned int seed);
 }
 
-struct BSTScatterTableDefaultKVStorage;
 
 template <class Key, class Value, class Storage> struct BSTScatterTableEntry {
     Key key;
@@ -9650,7 +9433,6 @@ template <class Key> struct BSTScatterTableDefaultHashPolicy {
         return hash;
     }
 };
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 template <class Key, class Value, class Storage, class Hash, class Allocator, unsigned int InitialSize>
 struct BSTScatterTableTraits {
@@ -9783,33 +9565,7 @@ namespace ns_BSTArray_CombatEquippedItem_BSTArrayHeapAllocator_DestructItems {
 // pointer lets go of its reference. NiRefObject and NiPointer are private stand-ins with CommonLibF4's names
 // (NiRefObject.h, NiSmartPointer.h); the array and its entries are in own words.
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-
-    long refCount;
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (_ptr)
-            _ptr->DecRefCount();
-    }
-
-    T* _ptr;
-};
 
 struct ObjectEntry
 {
@@ -10032,7 +9788,6 @@ uint32_t IndexTable::CombatInventoryItemDataMap_GetCount(const LookupKey& key) c
 namespace ns_BSTSetBase_GetIsElement_BGSObjectInstance {
 // src: PC_PDB_2019 0x14104ba30
 
-class TESForm;
 class TBO_InstanceData;
 
 struct RefCountedBase {
@@ -10359,11 +10114,6 @@ bool BSTArray_BSTTuple_float_CombatInventoryItem_BSScrapArrayAllocator_Insert(Co
 
 // @f4 0x14104bfb0
 namespace ns_BSTArray_NiPointer_CombatInventoryItem_BSTArrayHeapAllocator_Insert {
-struct RefCountedObject
-{
-    const void* const* vtable;
-    long refCount;
-};
 
 struct RefPointer
 {
@@ -11022,19 +10772,6 @@ namespace ns_BSTArray_NiPointer_CombatInventoryItem_BSTArrayHeapAllocator_Remove
 class CombatInventoryItem : public NiRefObject {
 };
 
-// A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 // BSTArray<NiPointer<CombatInventoryItem>, BSTArrayHeapAllocator>
 struct NiPointerCombatInventoryItemArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -11129,16 +10866,6 @@ namespace ns_BSTArray_CombatEquippedItem_BSTArrayHeapAllocator_Remove {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
 
-template <class T> class NiPointer {
-public:
-    ~NiPointer() {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-
-private:
-    T* ptr;
-};
 
 class CombatInventoryItem : public NiRefObject {};
 class CombatEquippedItem {
@@ -11198,13 +10925,6 @@ bool BSTScatterTableKernel_Remove_BGSObjectInstance(ScatterTable64* table, Scatt
 namespace ns_BSTArray_NiPointer_CombatInventoryItem_BSTArrayHeapAllocator_RemoveAt {
 class CombatInventoryItem;
 
-// A counted reference to an object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    T* object;
-};
 
 // Points at one element of a BSTArray.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -11439,14 +11159,6 @@ bool ResourceCache::BSTScatterTableBase_RemoveImpl_BGSObjectInstance(const Cache
 
 // @f4 0x14104ce90
 namespace ns_BSTArray_SetAllocSize_CombatInventoryItem {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -11533,10 +11245,6 @@ bool BSTScatterTableKernel_SetAt_BGSObjectInstance_BSTScatterTableHeapAllocator(
 
 // @f4 0x14104d080
 namespace ns_BSTScatterTableKernel_SetAt_BGSObjectInstance_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
-struct ScatterEntry {
-    uint8_t payload[0x10];
-    ScatterEntry* next;
-};
 
 struct ScatterTable;
 extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSObjectInstance_BSTSetKeyValuePolicy(ScatterTable* table, ScatterEntry* entries);
@@ -11689,40 +11397,7 @@ bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t c
 // src: PC_PDB_2019 0x141b11070 (BSTArrayHeapAllocator::Reallocate; the shared header does not declare it yet)
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
 
-// The base of the engine's reference-counted objects.  src: PC_PDB_2019 (class name)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
-
-// A counted reference to an object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : object(0) {}
-
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 // src: PC_PDB_2019 (class name)
 class CombatInventoryItem : public NiRefObject
@@ -11798,63 +11473,10 @@ public:
     uint32_t uiHandle;
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {};
 
 
-// src: PC_PDB_2019 (class name).  The reference count's low 10 bits count references.
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
 
-    volatile long m_uiRefCount;
-};
-
-// src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    struct Adopt {
-    };
-
-    NiPointer() : m_pObject(nullptr) {}
-    ~NiPointer()
-    {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-// src: PC_PDB_2019 (class name)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long m_uiRefCount;
-};
 
 class CombatInventoryItem : public NiRefObject {
 };

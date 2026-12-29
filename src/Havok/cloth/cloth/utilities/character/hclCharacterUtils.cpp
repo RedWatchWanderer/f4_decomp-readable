@@ -8,6 +8,8 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include <stddef.h>
+#include "shared/hclCollidable.h"
+#include "havok_base.h"
 
 // @f4 0x141dddfa0
 namespace ns_hclCharacterUtils_constructInstanceToDataCollidableMap {
@@ -24,7 +26,6 @@ namespace ns_hclCharacterUtils_constructInstanceToDataCollidableMap {
 extern "C" unsigned char hkContainerHeapAllocator_s_alloc[];
 unsigned hkMapBase_insert_uint64(void* map, void* allocator, unsigned __int64 key, unsigned __int64 value);   // hkMapBase<uint64,uint64>::insert
 
-class hclCollidable;
 
 template <typename T>
 struct hkArray
@@ -60,14 +61,6 @@ struct hclClothInstance
     hkArray<hclSimClothInstance*> m_simClothInstances;  // 0x20
 };
 
-struct hkContainerHeapAllocator;
-template <typename K, typename V, typename A>
-struct hkPointerMap
-{
-    void* m_elem;
-    unsigned m_numElems;
-    unsigned m_hashMod;
-};
 
 class hclCharacterUtils
 {
@@ -93,7 +86,6 @@ void hclCharacterUtils::constructInstanceToDataCollidableMap(const hclClothInsta
 
 // @f4 0x141dde070
 namespace ns_hclCharacterUtils_repositionPerInstanceCollidables {
-struct hkContainerHeapAllocator;
 
 template <typename T, typename A>
 struct hkArray {
@@ -433,28 +425,9 @@ void Owner::hclCharacterUtils_resetPreviousTransferMotionTransform_hclClothInsta
 
 // @f4 0x141dde560
 namespace ns_hclCharacterUtils_teleport_hclClothInstance {
-// Minimal stand-ins at the layouts from the PDB declaration.
-class hkVector4f {
-public:
-    float m_x, m_y, m_z, m_w;
-};
 
-class hkQuaternionf {
-public:
-    float m_x, m_y, m_z, m_w;
-};
 
-class hkQsTransformf {
-public:
-    hkVector4f m_translation;    // +0
-    hkQuaternionf m_rotation;    // +16
-    hkVector4f m_scale;          // +32
-};                               // size 48
 
-class hkBool {
-public:
-    char m_bool;
-};
 
 class hclSimClothInstance;
 
@@ -507,31 +480,9 @@ void hclCharacterUtils::teleport(hclClothInstance* clothInstance,
 
 // @f4 0x141dde5e0
 namespace ns_hclCharacterUtils_teleport_hclSimClothInstance {
-class hkVector4f
-{
-public:
-    float x, y, z, w;
-};
 
-class hkQuaternionf
-{
-public:
-    float x, y, z, w;
-};
 
-class hkQsTransformf
-{
-public:
-    hkVector4f m_translation;                               // +0x00
-    hkQuaternionf m_rotation;                               // +0x10
-    hkVector4f m_scale;                                     // +0x20
-};
 
-class hkBool
-{
-public:
-    char m_bool;                                            // +0x00
-};
 
 class hclSimClothInstance
 {
@@ -564,16 +515,6 @@ void hclCharacterUtils::teleport(hclSimClothInstance* simClothInstance, hkQsTran
 
 // @f4 0x141dde630
 namespace ns_hclCharacterUtils_getTransformSetTransformUsage_hclClothInstance {
-// Looks up the current element (index at +0x18 into the table at +0x58 of the object at +0x10) and returns, as a
-// Havok-style boolean, what hclCharacterUtils_getTransformSetTransformUsage_hclClothState answers for it with the other four arguments passed on.
-struct hkBool
-{
-	char m_bool;
-
-	hkBool() {}
-	hkBool(bool a_value) { m_bool = static_cast<char>(a_value); }
-	operator bool() const { return m_bool != 0; }
-};
 
 struct Element;
 

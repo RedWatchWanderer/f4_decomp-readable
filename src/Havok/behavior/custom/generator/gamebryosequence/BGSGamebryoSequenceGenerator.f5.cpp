@@ -4,6 +4,7 @@
 #include <float.h>
 #include <intrin.h>
 #include <math.h>
+#include "shared/hkbEventBase.h"
 
 // @f4 0x14171dca0
 namespace ns_BGSGamebryoSequenceGenerator_update {
@@ -60,16 +61,6 @@ protected:
     uint8_t unknown050[0x38];
 };
 
-// src: PDB 1.10.155 (the id and payload members, the id and payload accessors, the size, 0x10)
-class hkbEventBase
-{
-public:
-    int getId() const;
-    hkbEventPayload* getPayload() const;
-    int m_id;
-    uint8_t unknown004[0x4];
-    hkbEventPayload* m_payload;
-};
 
 // src: PDB 1.10.155 (base class, the size, 0x10)
 class hkbEventProperty : public hkbEventBase

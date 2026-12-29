@@ -6,6 +6,8 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <stdint.h>
+#include "hknpCollisionTypes.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x1417896a0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -36,21 +38,6 @@ class hkMonitorStream {
     }
 };
 
-class hknpMotion {
-  public:
-    hkVector4f m_centerOfMassAndMassFactor;
-    char m_inertiaAndSolverData[47];
-    unsigned char m_spaceSplitterWeight;
-    hkVector4f m_velocities[4];
-};
-struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {};
-class hknpThreadSafetyCheck {
-  public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
-struct hknpMotionId : hkHandle<unsigned, 0x7fffffff, struct hknpMotionIdDiscriminant> {};
-struct hknpBodyQualityId : hkHandle<hkUint8, 255, struct hknpBodyQualityIdBaseDiscriminant> {};
 class hknpBody {
   public:
     hkTransformf m_transform;
@@ -115,12 +102,6 @@ class hkIntSpaceUtil {
     hkAabb m_aabb;
     void set(const hkAabb &);
 };
-class hknpShape : public hkReferencedObject {
-  public:
-    virtual int getType() const;
-    virtual int calcSize() const;
-    virtual void calcAabb(const hkTransformf &, hkAabb &) const;
-};
 class hknpBroadPhase {
   public:
     virtual void destroy();
@@ -128,13 +109,6 @@ class hknpBroadPhase {
     virtual void removeBodies();
     virtual void updateBodies();
     virtual void markAllBodiesDirty(const hknpBody *, int);
-};
-class hknpBodyQuality {
-  public:
-    int m_priority;
-    enum FlagsEnum {};
-    hkFlags<FlagsEnum, hkUint32> m_supportedFlags, m_requestedFlags;
-    float m_contactCachingRelativeMovementThreshold;
 };
 struct hknpBodyQualityLibrary {
     char m_refAndSettings[32];
@@ -313,12 +287,6 @@ void hknpWorldShiftUtil::shiftBroadPhase(hknpWorld *world, const hkVector4f &req
 
 // @f4 0x141789ce0
 namespace ns_shiftConstraint {
-// src: Havok SDK (hknpBodyId: HK_DECLARE_HANDLE over a 32-bit serial and index; 0 is the world body)
-struct hknpBodyId
-{
-	hkUint32 m_serialAndIndex;
-	hkUint32 value() const { return m_serialAndIndex; }
-};
 
 // src: Havok SDK hkpConstraintAtom.h (the atoms the shift touches)
 struct hkpConstraintAtom

@@ -3,6 +3,8 @@
 #include <cstdlib>
 #include <cstring>
 #include <new>
+#include "shared/BSIntToType.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -41,11 +43,6 @@ public:
     BSStringPool::Entry* pData;    // 00
 };
 
-// src: PDB 1.10.155 (struct template BSIntToType)
-template <int TypeValue>
-struct BSIntToType
-{
-};
 
 namespace BSCRC32
 {
@@ -121,12 +118,6 @@ public:
     ScrapHeap* pThreadScrapHeap;    // 00
 };
 
-template <class TEntry>
-struct BSTScatterTableHeapAllocator
-{
-    TEntry* AllocEntries(unsigned int count) { return static_cast<TEntry*>(BSTScatterTableBase_Rehash_ClipGeneratorData_heap(count * sizeof(TEntry))); }
-    void FreeEntries(TEntry* p) { BSTScatterTableBase_Rehash_ClipGeneratorData_heapfree(p); }
-};
 
 // src: PDB 1.10.155 (struct template BSTScatterTableTraits; the typedef names are ours)
 template <class TLookup, class TStored, template <class, class> class TStorage, class THashPolicy, class TAllocator,

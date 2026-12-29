@@ -24,6 +24,8 @@
 #include "shared/RegistryKey.h"
 #include "shared/SinkFlag.h"
 #include "shared/SinkLock.h"
+#include "BSTEventSource.h"
+#include "shared/BSTValueRequestEvent.h"
 
 // @f4 0x140a23970
 namespace ns_HUDCrosshair_lambda_3917b636_operator_call {
@@ -1090,7 +1092,6 @@ void HUDCrosshair_FXCrosshairBase_FXCrosshairTicks_dtor(MemberChain* object)
 
 // @f4 0x140a25b00
 namespace ns_BSTEventSink_HUDRolloverIsCrime_scalar_deleting_dtor {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1106,10 +1107,7 @@ inline void GameHeapFree(void* memory)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
 }
 
-struct HUDRolloverIsCrime;
 
-template <class Event>
-class BSTEventSource;
 
 // Receiver of events of one type.
 template <class Event>
@@ -1146,7 +1144,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
@@ -1979,20 +1976,8 @@ enum BSEventNotifyControl {
     BSEventNotifyControl_Stop = 1
 };
 
-template <class Event>
-class BSTEventSource;
 
-// Receives events of one type.  src: RTTI
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(Event& event, BSTEventSource<Event>* source) = 0;
-};
 
-template <class T0>
-class BSTValueRequestEvent;
-struct HUDRolloverIsCrime;
 
 namespace BSTGlobalEvent {
 // Sent when the singletons are torn down.  src: RTTI

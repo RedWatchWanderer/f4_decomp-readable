@@ -13,6 +13,17 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "shared/BSISoundOutputModel.h"
+#include "BSTSingletonSDM.h"
+#include "NiPointer.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/BSPointerHandleManagerInterface.h"
+#include "shared/HandleManager.h"
+#include "shared/ContainerObject.h"
+#include "shared/BSInputEventUser.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "shared/BSGFxShaderFXTarget.h"
+#include "shared/SWFToCodeFunctionHandler.h"
 
 // @f4 0x140b81e90
 namespace ns_HolotapeDataManager_SetHolotapeData {
@@ -62,23 +73,12 @@ struct Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
     }
 };
 
-// The singleton bases of the manager.  src: RTTI (BSTSingletonSDM, BSTSingletonSDMBase, BSTSDMTraits, BSTSingletonSDMOpStaticBuffer)
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer {
-};
 
-template <class T, class Op>
-struct BSTSDMTraits {
-};
 
 template <class Traits>
 struct BSTSingletonSDMBase {
 };
 
-template <class T, template <class> class Op>
-struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Op<T> > > {
-    uint8_t unk00;
-};
 
 // Keeps the values the holotape programs saved.  src: PC_PDB_2019 0x140b81e90 (class layout)
 class HolotapeDataManager : public BSTSingletonSDM<HolotapeDataManager, BSTSingletonSDMOpStaticBuffer> {
@@ -170,23 +170,12 @@ struct Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
     }
 };
 
-// The singleton bases of the manager.  src: RTTI (BSTSingletonSDM, BSTSingletonSDMBase, BSTSDMTraits, BSTSingletonSDMOpStaticBuffer)
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer {
-};
 
-template <class T, class Op>
-struct BSTSDMTraits {
-};
 
 template <class Traits>
 struct BSTSingletonSDMBase {
 };
 
-template <class T, template <class> class Op>
-struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Op<T> > > {
-    uint8_t unk00;
-};
 
 // Keeps the values the holotape programs saved.  src: PC_PDB_2019 0x140b82070 (class layout)
 class HolotapeDataManager : public BSTSingletonSDM<HolotapeDataManager, BSTSingletonSDMOpStaticBuffer> {
@@ -392,35 +381,8 @@ public:
     BSStringPool::Entry* pData;
 };
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the conversion and the dereference)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 
-// src: PDB 1.10.155 (the read-lock policy: its two static members)
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
 struct HolotapeCallVisit;
 
@@ -542,17 +504,7 @@ class BSPointerHandle : public Handle
 
 class TESObjectREFR;
 
-// src: PDB 1.10.155 (the handle manager's interface: GetSmartPointer)
-template <class T, class Manager>
-class BSPointerHandleManagerInterface
-{
-public:
-    // BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer (src: PDB 1.10.155): the shared map's
-    // only name at this address is a placeholder.
-    static bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandle<TESObjectREFR>& arHandle, NiPointer<TESObjectREFR>& arSmartPointer);
-};
 
-class HandleManager;
 
 // src: PDB 1.10.155 (class, referenced only by the stack data)
 class ExtraDataList
@@ -594,14 +546,6 @@ public:
 
 class ContainerItemExtra;
 
-// src: PDB 1.10.155 (members)
-class ContainerObject
-{
-public:
-    int i_count;
-    TESBoundObject* pObj;
-    ContainerItemExtra* pItemExtra;
-};
 
 // The closure of TESObjectREFR::ForEachInventoryItem's lambda, named as the shared map names the game's lambda type for the
 // ForEachContainerObject instance below (the PDB's lambda is local to ForEachInventoryItem); its call operator is declared only.
@@ -771,14 +715,6 @@ enum UI_MESSAGE_RESULTS
 {
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x10)
-class BSInputEventUser
-{
-public:
-    virtual ~BSInputEventUser();
-
-    uint8_t unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (virtual slots 0 to 2; the size, 0x10)
 class SWFToCodeFunctionHandler
@@ -828,14 +764,6 @@ public:
 
 struct MenuOpenCloseEvent;
 
-// src: PDB 1.10.155 (the event sink: the virtual destructor and the event slot)
-template <class T>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-    virtual void unknown008();
-};
 
 // src: PC_PDB_2019 0x140b828a0, 0x140b835d0, 0x140b83650; src: PDB 1.10.155 (bases, members, virtual slots 20 and 21)
 class HolotapeMenu : public GameMenuBase, public BSTEventSink<MenuOpenCloseEvent>
@@ -1161,8 +1089,6 @@ enum BSEventNotifyControl {
     BSEventNotify_Stop = 1
 };
 
-template <class T>
-class BSTEventSource;
 
 // Event sink interface.  src: RTTI
 template <class T>
@@ -1252,7 +1178,6 @@ public:
 }
 }
 
-class BSGFxShaderFXTarget;
 class ButtonHintBar;
 struct UIShaderFXInfo;
 
@@ -1260,17 +1185,7 @@ struct UIShaderFXInfo;
 class Unknown_PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
-// src: PC_PDB_2019 SWFToCodeFunctionHandler
-class SWFToCodeFunctionHandler : public Scaleform::GFx::FunctionHandler {
-};
 
-// The input handler part of a menu.  src: PC_PDB_2019 BSInputEventUser (layout)
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser();
-
-    bool InputEventHandlingEnabled;
-};
 
 // The base of every menu.  src: PC_PDB_2019 IMenu (layout)
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
@@ -1336,7 +1251,6 @@ BSEventNotifyControl HolotapeMenu::ProcessEvent(const MenuOpenCloseEvent& arEven
 
 // @f4 0x140b83550
 namespace ns_HolotapeMenu_GetTextReplaceForm {
-class TESForm;
 
 class BSFixedString
 {
@@ -1376,14 +1290,6 @@ public:
     BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraList;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 // Active terminal reference, retained until the terminal menu closes.
 extern NiPointer<TESObjectREFR> TerminalMenuUtils_spTerminalRef;

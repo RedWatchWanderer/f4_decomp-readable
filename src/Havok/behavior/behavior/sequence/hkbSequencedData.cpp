@@ -5,25 +5,14 @@
 #include <new>
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
+#include "havok_base.h"
+#include "hkbContext.h"
+#include "shared/hkbVariableValue.h"
 
 // @f4 0x141a789e0
 namespace ns_hkbEventSequencedData_ctor_hkbSequencedData {
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject();
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    hkReferencedObject() : m_memSizeAndRefCount(0xffff0001) {}
-    virtual ~hkReferencedObject();
 
-    uint32_t m_memSizeAndRefCount;
-};
-
-struct hkContainerHeapAllocator;
 
 template <class T, class Allocator>
 class hkArray
@@ -62,7 +51,6 @@ hkbEventSequencedData::hkbEventSequencedData()
 
 // @f4 0x141a78c30
 namespace ns_hkbEventSequencedData_update {
-class hkbContext;
 class hkbEventPayload;
 class hkbNode : public hkReferencedObject {};
 class hkbSequence : public hkbNode {};
@@ -298,11 +286,6 @@ private:
     hkPointerMap<int, int> m_externalToInternalMap;
 };
 
-// src: reasoned name for a word-sized behavior variable
-struct hkbVariableValue
-{
-    int m_value;
-};
 
 // src: RTTI
 class hkbVariableValueSet : public hkReferencedObject
@@ -439,11 +422,6 @@ struct hkContainerHeapAllocator
     }
 };
 
-struct hkResult
-{
-    int m_enum;
-    hkResult& operator=(const hkResult&);
-};
 
 class hkArrayUtil
 {
@@ -460,15 +438,6 @@ struct Sample
 };
 }
 
-template <class T>
-class hkArrayBase
-{
-protected:
-    enum { CAPACITY_MASK = 0x3fffffff };
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class T, class Allocator>
 class hkArray : public hkArrayBase<T>
@@ -534,11 +503,6 @@ struct hkContainerHeapAllocator
     }
 };
 
-struct hkResult
-{
-    int m_enum;
-    hkResult& operator=(const hkResult&);
-};
 
 class hkArrayUtil
 {
@@ -555,15 +519,6 @@ struct Sample
 };
 }
 
-template <class T>
-class hkArrayBase
-{
-protected:
-    enum { CAPACITY_MASK = 0x3fffffff };
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class T, class Allocator>
 class hkArray : public hkArrayBase<T>
@@ -629,11 +584,6 @@ struct hkContainerHeapAllocator
     }
 };
 
-struct hkResult
-{
-    int m_enum;
-    hkResult& operator=(const hkResult&);
-};
 
 class hkArrayUtil
 {
@@ -650,15 +600,6 @@ struct Sample
 };
 }
 
-template <class T>
-class hkArrayBase
-{
-protected:
-    enum { CAPACITY_MASK = 0x3fffffff };
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class T, class Allocator>
 class hkArray : public hkArrayBase<T>
@@ -867,8 +808,6 @@ struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
     static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
 };
-struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };   // hkContainerTempAllocator::s_alloc
-struct hkContainerTempAllocator { static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; } };
 template <typename T>
 class hkArrayBase {
 public:
@@ -878,20 +817,6 @@ public:
     T* m_data;
     int m_size;
     int m_capacityAndFlags;
-};
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T> {
-public:
-    ~hkArray() {
-        this->m_size = 0;
-        releaseMemory();
-    }
-    void releaseMemory() {
-        if ((this->m_capacityAndFlags & hkArrayBase<T>::DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get().bufFree(this->m_data, this->getCapacity() * sizeof(T));
-        this->m_data = 0;
-        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-    }
 };
 class hkbEventSequencedData { public: struct SequencedEvent { uint64_t a, b, c, d; }; };
 
@@ -912,14 +837,7 @@ namespace ns_hkArrayBase_hkbBoolVariableSequencedData_Sample_copyFromArray {
 // hkArrayBase<hkbBoolVariableSequencedData::Sample>::copyFromArray
 // src: PDB 1.10.155
 
-class hkMemoryAllocator;
 
-struct hkResult
-{
-    hkResult() {}
-    hkResult(const hkResult& other) : m_result(other.m_result) {}
-    int m_result;
-};
 
 struct hkArrayUtil
 {
@@ -994,31 +912,9 @@ SampleArray& hkArrayBase_hkbBoolVariableSequencedData_Sample_copyFromArray(Sampl
 
 // @f4 0x141a7a0b0
 namespace ns_hkArrayBase_hkbRealVariableSequencedData_Sample_copyFromArray {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult() {}
-    hkResult(hkResultEnum b) : m_enum(b) {}
 
-    hkResultEnum m_enum;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int elemSize);
-};
 
 class hkPlacementNewArg;
 inline void* operator new(size_t, hkPlacementNewArg* p) throw() { return p; }
@@ -1114,32 +1010,9 @@ template hkArrayBase<hkbRealVariableSequencedData::Sample>& hkArrayBase<hkbRealV
 
 // @f4 0x141a7a190
 namespace ns_hkArrayBase_hkbEventSequencedData_SequencedEvent_copyFromArray {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int32_t numBytes) = 0;
-    virtual void blockFree(void* p, int32_t numBytes) = 0;
-    virtual void* bufAlloc(int32_t& reqNumBytesInOut) = 0;
-    virtual void bufFree(void* p, int32_t numBytes) = 0;
-};
 
-struct hkResult {
-    int32_t m_enum;
-    hkResult() {}
-};
 
-struct hkArrayUtil {
-    static hkResult __cdecl _reserve(hkMemoryAllocator& a, void* array, int32_t reqElem, int32_t sizeElem);
-};
 
-class hkStringPtr {
-public:
-    const char* m_stringAndFlag;
-    hkStringPtr();
-    hkStringPtr(const hkStringPtr& other);
-    ~hkStringPtr();
-    hkStringPtr& operator=(const hkStringPtr& other);
-};
 
 namespace hkTrait {
 template <bool B>

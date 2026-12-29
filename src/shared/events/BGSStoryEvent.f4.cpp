@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <string.h>
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x1407ec560
 namespace ns_BGSStoryEvent_ctor_uint {
@@ -31,13 +32,6 @@ public:
     char unk04[0x14];
 };
 
-// Makes its one instance on first use.  src: PC_PDB_2019 (class name)
-template <class T>
-class BSTSingletonImplicit {
-public:
-    // src: PC_PDB_2019 (bound name)
-    static T& QInstance();
-};
 // The story manager's event types.  src: PC_PDB_2019 (class name)
 class BGSStoryEventManager : public BSTSingletonImplicit<BGSStoryEventManager> {
 public:

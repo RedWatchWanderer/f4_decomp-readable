@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include <math.h>
 #include <intrin.h>
+#include "Setting.h"
 
 // @f4 0x140d1d3f0
 namespace ns_BGSMoviePlayer_Destroy {
@@ -289,15 +290,7 @@ void BGSMoviePlayer_SuspendAudioThread(BGSMoviePlayer* object)
 
 // @f4 0x142a9e870
 namespace ns_init_BGSMoviePlayer_sIntroMovie {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -321,15 +314,7 @@ void InitINISetting_sIntroMovie_General()
 
 // @f4 0x142a9e8d0
 namespace ns_init_BGSMoviePlayer_sIntroSequence {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton

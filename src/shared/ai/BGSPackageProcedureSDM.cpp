@@ -21,6 +21,12 @@
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
+#include "shared/IProcedureTreeItem.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/BSTDerivedCreator.h"
+#include "shared/BGSTypedItem.h"
+#include "shared/IBSTCreator.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1406b2da0
 namespace ns_BGSPackageProcedureSDM_lambda_3763db3e_ctor {
@@ -3489,8 +3495,6 @@ AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureRangeExecState(AutoReg
 // @f4 0x1406b75f0
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureSandboxExecState {
 class BGSProcedureSandboxExecState;
-class IProcedureTreeExecState;
-template<class Derived, class Base> struct BSTDerivedCreator;
 
 struct ProcedureCreatorTable {};
 class BGSProcedureTreeExecStateFactory {
@@ -4893,7 +4897,6 @@ void ArrayOwner::BGSProcedureTreeRandomExecState_dtor()
 
 // @f4 0x1406b9870
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSAIWorldLocationInteriorCell {
-class IAIWorldLocation;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -4958,7 +4961,6 @@ Cls* Cls::AutoRegisterCreator_scalar_deleting_dtor_BGSAIWorldLocationPointRadius
 
 // @f4 0x1406b9910
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSAIWorldLocationPrimitive {
-class IAIWorldLocation;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -4992,7 +4994,6 @@ IBSTCreator<IAIWorldLocation>* AutoRegisterCreator_BGSAIWorldLocationPrimitive_S
 
 // @f4 0x1406b9960
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSAIWorldLocationRefRadius {
-class IAIWorldLocation;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5026,7 +5027,6 @@ IBSTCreator<IAIWorldLocation>* AutoRegisterCreator_BGSAIWorldLocationRefRadius_S
 
 // @f4 0x1406b99b0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureAcquireExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -5060,7 +5060,6 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureAcquireExe
 
 // @f4 0x1406b9a00
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureActivateExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5094,7 +5093,6 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureActivateEx
 
 // @f4 0x1406b9a50
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureDialogueActivateExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5128,7 +5126,6 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureDialogueAc
 
 // @f4 0x1406b9aa0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureDialogueExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5162,14 +5159,12 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureDialogueEx
 
 // @f4 0x1406b9af0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureDoneExecState {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* object, bool aligned);
 
-class IProcedureTreeExecState;
 
 template <class T>
 class IBSTCreator
@@ -5201,7 +5196,6 @@ ProcedureTreeExecStateCreator* AutoRegisterCreator_scalar_deleting_dtor_BGSProce
 
 // @f4 0x1406b9b40
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureEatExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5233,7 +5227,6 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_scalar_deleting_dtor_B
 
 // @f4 0x1406b9b90
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureEscortExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5267,7 +5260,6 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureEscortExec
 
 // @f4 0x1406b9be0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureFindExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5301,7 +5293,6 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureFindExecSt
 
 // @f4 0x1406b9c30
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureFleeExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5335,7 +5326,6 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureFleeExecSt
 
 // @f4 0x1406b9c80
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureFlightGrabExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5369,7 +5359,6 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureFlightGrab
 
 // @f4 0x1406b9cd0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureFollowExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5403,7 +5392,6 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureFollowExec
 
 // @f4 0x1406b9d20
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureGuardExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5437,7 +5425,6 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureGuardExecS
 
 // @f4 0x1406b9d70
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureHeadtrackExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5471,7 +5458,6 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureHeadtrackE
 
 // @f4 0x1406b9dc0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureHoldPositionExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5505,7 +5491,6 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureHoldPositi
 
 // @f4 0x1406b9e10
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureHoverExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5538,7 +5523,6 @@ IBSTCreator<IProcedureTreeExecState>* HoverExecStateCreator_ScalarDeletingDestru
 
 // @f4 0x1406b9e60
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureKeepAnEyeOnExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5572,7 +5556,6 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureKeepAnEyeO
 
 // @f4 0x1406b9eb0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureLockUnlockExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5606,7 +5589,6 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureLockUnlock
 
 // @f4 0x1406b9f00
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureOrbitExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5640,7 +5622,6 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureOrbitExecS
 
 // @f4 0x1406b9f50
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedurePatrolExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5674,7 +5655,6 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedurePatrolExec
 
 // @f4 0x1406b9fa0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedurePlayIdleExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5737,7 +5717,6 @@ void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureRangeExecState(Polymo
 
 // @f4 0x1406ba040
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureSandboxExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5771,7 +5750,6 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureSandboxExe
 
 // @f4 0x1406ba090
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureSayExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5805,7 +5783,6 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureSayExecSta
 
 // @f4 0x1406ba0e0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureSitSleepExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5838,7 +5815,6 @@ IBSTCreator<IProcedureTreeExecState>* SitSleepExecStateCreator_ScalarDeletingDes
 
 // @f4 0x1406ba130
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureStayAwayExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5872,7 +5848,6 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureStayAwayEx
 
 // @f4 0x1406ba180
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureTravelExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5906,7 +5881,6 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureTravelExec
 
 // @f4 0x1406ba1d0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureTreeProcedure {
-class IProcedureTreeItem;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5940,7 +5914,6 @@ IBSTCreator<IProcedureTreeItem>* AutoRegisterCreator_BGSProcedureTreeProcedure_S
 
 // @f4 0x1406ba220
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureTreeRandom {
-class IProcedureTreeItem;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5974,7 +5947,6 @@ IBSTCreator<IProcedureTreeItem>* AutoRegisterCreator_BGSProcedureTreeRandom_Scal
 
 // @f4 0x1406ba270
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureTreeRandomExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -6008,7 +5980,6 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureTreeRandom
 
 // @f4 0x1406ba2c0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureTreeSequence {
-class IProcedureTreeItem;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -6042,7 +6013,6 @@ IBSTCreator<IProcedureTreeItem>* AutoRegisterCreator_BGSProcedureTreeSequence_Sc
 
 // @f4 0x1406ba310
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureTreeSequenceExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -6076,7 +6046,6 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureTreeSequen
 
 // @f4 0x1406ba360
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureTreeSimultaneous {
-class IProcedureTreeItem;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -6110,7 +6079,6 @@ IBSTCreator<IProcedureTreeItem>* AutoRegisterCreator_BGSProcedureTreeSimultaneou
 
 // @f4 0x1406ba3b0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureTreeSimultaneousExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -6144,7 +6112,6 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureTreeSimult
 
 // @f4 0x1406ba400
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureTreeStacked {
-class IProcedureTreeItem;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -6178,7 +6145,6 @@ IBSTCreator<IProcedureTreeItem>* AutoRegisterCreator_BGSProcedureTreeStacked_Sca
 
 // @f4 0x1406ba450
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureTreeStackedExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -6212,7 +6178,6 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_BGSProcedureTreeStacke
 
 // @f4 0x1406ba4a0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureUseIdleMarkerExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -6275,7 +6240,6 @@ void *CreatorStub::IBSTCreatorDestructor_IProcedureTreeExecState(unsigned char f
 
 // @f4 0x1406ba540
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureUseWeaponExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -6341,7 +6305,6 @@ ProcedureStateCreator* ProcedureStateCreator::AutoRegisterCreator_scalar_deletin
 
 // @f4 0x1406ba5e0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureWanderExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -6404,7 +6367,6 @@ void *CreatorStub::IBSTCreatorDestructor_IAIWorldLocation(unsigned char flag)
 
 // @f4 0x1406ba680
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSAIWorldLocationPointRadius {
-class IAIWorldLocation;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -6438,7 +6400,6 @@ IBSTCreator<IAIWorldLocation>* AutoRegisterFactory_BSTDerivedCreator_BGSAIWorldL
 
 // @f4 0x1406ba6d0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSAIWorldLocationPrimitive {
-class IAIWorldLocation;
 
 template <class Product>
 class IBSTCreator
@@ -6452,7 +6413,6 @@ struct WorldLocationCreator : IBSTCreator<IAIWorldLocation>
     WorldLocationCreator* AutoRegisterFactory_scalar_deleting_dtor_BGSAIWorldLocationPrimitive(uint32_t deletionFlags);
 };
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -6476,7 +6436,6 @@ WorldLocationCreator* WorldLocationCreator::AutoRegisterFactory_scalar_deleting_
 
 // @f4 0x1406ba720
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSAIWorldLocationRefRadius {
-class IAIWorldLocation;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -6510,7 +6469,6 @@ IBSTCreator<IAIWorldLocation>* AutoRegisterFactory_BSTDerivedCreator_BGSAIWorldL
 
 // @f4 0x1406ba770
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureAcquireExecState {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -6526,7 +6484,6 @@ inline void GameHeapFree(void* memory)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
 }
 
-class IProcedureTreeExecState;
 
 // Factory interface that creates objects of a base type.  src: RTTI
 template <class Base>
@@ -6558,7 +6515,6 @@ AcquireExecStateCreator* AcquireExecStateCreator::AutoRegisterFactory_scalar_del
 
 // @f4 0x1406ba7c0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureActivateExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -6592,7 +6548,6 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterFactory_BSTDerivedCreator_BGSP
 
 // @f4 0x1406ba810
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureDialogueActivateExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -6626,7 +6581,6 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterFactory_BSTDerivedCreator_BGSP
 
 // @f4 0x1406ba860
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureDialogueExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -6660,7 +6614,6 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterFactory_BSTDerivedCreator_BGSP
 
 // @f4 0x1406ba8b0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureDoneExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -6694,7 +6647,6 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterFactory_BSTDerivedCreator_BGSP
 
 // @f4 0x1406ba900
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureEatExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -6728,7 +6680,6 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterFactory_BSTDerivedCreator_BGSP
 
 // @f4 0x1406ba950
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureEscortExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -6762,7 +6713,6 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterFactory_BSTDerivedCreator_BGSP
 
 // @f4 0x1406ba9a0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureFindExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -6825,7 +6775,6 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureFleeExecState(Polymor
 
 // @f4 0x1406baa40
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureFlightGrabExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -6859,7 +6808,6 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterFactory_BSTDerivedCreator_BGSP
 
 // @f4 0x1406baa90
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureFollowExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -6893,7 +6841,6 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterFactory_BSTDerivedCreator_BGSP
 
 // @f4 0x1406baae0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureGuardExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -6927,7 +6874,6 @@ IBSTCreator<IProcedureTreeExecState>* AutoRegisterFactory_BSTDerivedCreator_BGSP
 
 // @f4 0x1406bab30
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureHeadtrackExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -8199,7 +8145,6 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureWaitExecState(PolymorphicObj
 
 // @f4 0x1406bb960
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSAIWorldLocationInteriorCell {
-class IAIWorldLocation;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -8232,7 +8177,6 @@ IBSTCreator<IAIWorldLocation>* BSTDerivedCreator_BGSAIWorldLocationInteriorCell_
 
 // @f4 0x1406bb9b0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSAIWorldLocationPointRadius {
-class IAIWorldLocation;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -8265,7 +8209,6 @@ IBSTCreator<IAIWorldLocation>* BSTDerivedCreator_BGSAIWorldLocationPointRadius_S
 
 // @f4 0x1406bba00
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSAIWorldLocationPrimitive {
-class IAIWorldLocation;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -8298,7 +8241,6 @@ IBSTCreator<IAIWorldLocation>* BSTDerivedCreator_BGSAIWorldLocationPrimitive_Sca
 
 // @f4 0x1406bba50
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSAIWorldLocationRefRadius {
-class IAIWorldLocation;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -8331,7 +8273,6 @@ IBSTCreator<IAIWorldLocation>* BSTDerivedCreator_BGSAIWorldLocationRefRadius_Sca
 
 // @f4 0x1406bbaa0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureAcquireExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -8364,7 +8305,6 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureAcquireExecS
 
 // @f4 0x1406bbaf0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureActivateExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -8397,7 +8337,6 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureActivateExec
 
 // @f4 0x1406bbb40
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureDialogueActivateExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -8430,7 +8369,6 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureDialogueActi
 
 // @f4 0x1406bbb90
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureDialogueExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -8463,7 +8401,6 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureDialogueExec
 
 // @f4 0x1406bbbe0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureDoneExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -8496,7 +8433,6 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureDoneExecStat
 
 // @f4 0x1406bbc30
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureEatExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -8529,7 +8465,6 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureEatExecState
 
 // @f4 0x1406bbc80
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureEscortExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -8562,7 +8497,6 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureEscortExecSt
 
 // @f4 0x1406bbcd0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureFindExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -8595,7 +8529,6 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureFindExecStat
 
 // @f4 0x1406bbd20
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureFleeExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -8628,7 +8561,6 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureFleeExecStat
 
 // @f4 0x1406bbd70
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureFlightGrabExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -8662,7 +8594,6 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureFlightGrabEx
 
 // @f4 0x1406bbdc0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureFollowExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -8696,7 +8627,6 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureFollowExecSt
 
 // @f4 0x1406bbe10
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureGuardExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -8730,7 +8660,6 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureGuardExecSta
 
 // @f4 0x1406bbe60
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureHeadtrackExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -8764,7 +8693,6 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureHeadtrackExe
 
 // @f4 0x1406bbeb0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureHoldPositionExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -8798,7 +8726,6 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureHoldPosition
 
 // @f4 0x1406bbf00
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureHoverExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -8832,7 +8759,6 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureHoverExecSta
 
 // @f4 0x1406bbf50
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureKeepAnEyeOnExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -8866,7 +8792,6 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureKeepAnEyeOnE
 
 // @f4 0x1406bbfa0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureLockUnlockExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -8900,7 +8825,6 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureLockUnlockEx
 
 // @f4 0x1406bbff0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureOrbitExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -8934,7 +8858,6 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureOrbitExecSta
 
 // @f4 0x1406bc040
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedurePatrolExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -8968,7 +8891,6 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedurePatrolExecSt
 
 // @f4 0x1406bc090
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedurePlayIdleExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -9002,7 +8924,6 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedurePlayIdleExec
 
 // @f4 0x1406bc0e0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureRangeExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -9036,7 +8957,6 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureRangeExecSta
 
 // @f4 0x1406bc130
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureSandboxExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -9070,8 +8990,6 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureSandboxExecS
 
 // @f4 0x1406bc180
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureSayExecState {
-class IProcedureTreeExecState;
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
@@ -9110,7 +9028,6 @@ template class IBSTCreator<IProcedureTreeExecState>;
 
 // @f4 0x1406bc1d0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureSitSleepExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -9144,7 +9061,6 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureSitSleepExec
 
 // @f4 0x1406bc220
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureStayAwayExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -9178,7 +9094,6 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureStayAwayExec
 
 // @f4 0x1406bc270
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureTravelExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -9212,7 +9127,6 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureTravelExecSt
 
 // @f4 0x1406bc2c0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureTreeProcedure {
-class IProcedureTreeItem;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -9277,7 +9191,6 @@ RandomProcedureCreator* RandomProcedureCreator::BSTDerivedCreator_scalar_deletin
 
 // @f4 0x1406bc360
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureTreeRandomExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -9311,7 +9224,6 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureTreeRandomEx
 
 // @f4 0x1406bc3b0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureTreeSequence {
-class IProcedureTreeItem;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -9345,7 +9257,6 @@ IBSTCreator<IProcedureTreeItem>* BSTDerivedCreator_BGSProcedureTreeSequence_Scal
 
 // @f4 0x1406bc400
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureTreeSequenceExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -9379,7 +9290,6 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureTreeSequence
 
 // @f4 0x1406bc450
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureTreeSimultaneous {
-class IProcedureTreeItem;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -9413,7 +9323,6 @@ IBSTCreator<IProcedureTreeItem>* BSTDerivedCreator_BGSProcedureTreeSimultaneous_
 
 // @f4 0x1406bc4a0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureTreeSimultaneousExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -9447,7 +9356,6 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureTreeSimultan
 
 // @f4 0x1406bc4f0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureTreeStacked {
-class IProcedureTreeItem;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -9481,7 +9389,6 @@ IBSTCreator<IProcedureTreeItem>* BSTDerivedCreator_BGSProcedureTreeStacked_Scala
 
 // @f4 0x1406bc540
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureTreeStackedExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -9515,7 +9422,6 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureTreeStackedE
 
 // @f4 0x1406bc590
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureUseIdleMarkerExecState {
-class IProcedureTreeExecState;
 
 // The creator interface for one product type.  src: RTTI
 template <class T>
@@ -9548,7 +9454,6 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_scalar_deleting_dtor_BGS
 
 // @f4 0x1406bc5e0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureUseMagicExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -9582,7 +9487,6 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureUseMagicExec
 
 // @f4 0x1406bc630
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureUseWeaponExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -9616,7 +9520,6 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureUseWeaponExe
 
 // @f4 0x1406bc680
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureWaitExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -9650,7 +9553,6 @@ IBSTCreator<IProcedureTreeExecState>* BSTDerivedCreator_BGSProcedureWaitExecStat
 
 // @f4 0x1406bc6d0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureWanderExecState {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -9739,7 +9641,6 @@ ProcedureItemCreatorEntry* BSTScatterTableEntry_scalar_deleting_dtor_IProcedureT
 
 // @f4 0x1406bc7e0
 namespace ns_IBSTCreator_IAIWorldLocation_scalar_deleting_dtor {
-class IAIWorldLocation;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -9771,7 +9672,6 @@ IBSTCreator<IAIWorldLocation>* IBSTCreator_IAIWorldLocation_ScalarDeletingDestru
 
 // @f4 0x1406bc830
 namespace ns_IBSTCreator_IProcedureTreeExecState_scalar_deleting_dtor {
-class IProcedureTreeExecState;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -10634,9 +10534,6 @@ void BSTScatterTableKernel_ConstructEntry_IAIWorldLocation(ChainTarget* target, 
 namespace ns_BSTScatterTableKernel_ConstructEntry_IProcedureTreeExecState {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-struct BSFixedString {
-    void* data;
-};
 
 struct Target {
     BSFixedString str;
@@ -10660,9 +10557,6 @@ extern "C" void BSTScatterTableKernel_ConstructEntry_IProcedureTreeExecState(Tar
 namespace ns_BSTScatterTableKernel_ConstructEntry_IProcedureTreeItem {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-struct BSFixedString {
-    void* data;
-};
 
 struct Target {
     BSFixedString str;
@@ -10939,10 +10833,6 @@ BGSProcedureDialogueActivateExecState* BSTDerivedCreator<BGSProcedureDialogueAct
 
 // @f4 0x1406bd690
 namespace ns_BSTDerivedCreator_Create_BGSProcedureDoneExecState {
-class MemoryManager {
-public:
-  void *Allocate(size_t bytes, uint32_t alignment, bool zero);
-};
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *manager, uint32_t *state);
@@ -10965,14 +10855,12 @@ IProcedureTreeExecState *CreateProcedureDoneExecState(void *creator) {
 
 // @f4 0x1406bd6e0
 namespace ns_BSTDerivedCreator_Create_BGSProcedureEatExecState {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 
 class TESBoundObject;
-template<class T, class Base> class BGSTypedItem : public Base {};
 
 class BGSProcedureEatExecState : public BGSTypedItem<BGSProcedureEatExecState, IProcedureTreeExecState> {
 public:
@@ -10985,12 +10873,6 @@ private:
     bool bCreateFakeFood;
 };
 
-template<class Base>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator();
-    virtual Base* Create() const = 0;
-};
 
 template<class Derived, class Base>
 class BSTDerivedCreator : public IBSTCreator<Base> {
@@ -11071,13 +10953,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return MemoryManager_Instance_cbuffer;
 }
 
-// src: RTTI
-class IProcedureTreeExecState
-{
-public:
-    IProcedureTreeExecState() throw() {}
-    virtual ~IProcedureTreeExecState();
-};
 
 // src: RTTI
 class BGSProcedureFindExecState : public IProcedureTreeExecState
@@ -11407,13 +11282,6 @@ void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
 void BSTArrayHeapAllocator_ctor(void* allocator);
 
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
 
 // Makes objects of a class derived from Base.  src: modding community (Buffout 4 PDB)
 template <class T, class Base>
@@ -11798,7 +11666,6 @@ inline MemoryManager& GetMemoryManager()
 }
 
 // src: RTTI (class key)
-class IProcedureTreeItem;
 
 // src: RTTI (class key)
 class BGSProcedureTreeProcedure {
@@ -11850,7 +11717,6 @@ inline MemoryManager& GetMemoryManager()
 }
 
 // src: RTTI (class key)
-class IProcedureTreeItem;
 
 // src: RTTI (class key)
 class BGSProcedureTreeRandom {
@@ -11966,13 +11832,6 @@ void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
 void BSTArrayHeapAllocator_ctor(void* allocator);
 
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
 
 // Makes objects of a class derived from Base.  src: modding community (Buffout 4 PDB)
 template <class T, class Base>
@@ -12049,7 +11908,6 @@ void BSTDerivedCreator_BGSProcedureTreeStacked_IProcedureTreeItem_Create()
 
 // @f4 0x1406be0b0
 namespace ns_BSTDerivedCreator_Create_BGSProcedureTreeStackedExecState {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
@@ -12283,10 +12141,8 @@ BGSProcedureWanderExecState* BSTDerivedCreator<BGSProcedureWanderExecState, IPro
 // @f4 0x1406be2d0
 namespace ns_BSTCreateFactoryManager_Destroy {
 // src: RTTI (class key)
-class IProcedureTreeExecState;
 
 // class key unknown (no RTTI)
-class BSFixedString;
 
 // Makes and destroys objects of type T.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -12300,8 +12156,6 @@ public:
 };
 
 // src: modding community (Buffout 4 PDB)
-template <class T>
-class BSTSingletonImplicit;
 
 // The creators registered for each key.  src: modding community (Buffout 4 PDB)
 template <class Key, class Factory, uint32_t Size, template <class> class Singleton>

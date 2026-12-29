@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "hkbContext.h"
+#include "shared/hkbEventBase.h"
 
 // Havok behavior types used by hkbMoveBoneAttachmentModifier::handleEvent.
 // hkbContext comes from the shared header; the others are declared here because
@@ -10,13 +11,6 @@ class hkbNode;
 class hkbEventPayload;
 class hkLocalFrameCollector;
 
-// src: PDB 1.10.155
-class hkbEventBase
-{
-public:
-    int m_id;                      // 0x00
-    hkbEventPayload* m_payload;     // 0x08
-};
 
 // src: PDB 1.10.155
 class hkbEvent : public hkbEventBase

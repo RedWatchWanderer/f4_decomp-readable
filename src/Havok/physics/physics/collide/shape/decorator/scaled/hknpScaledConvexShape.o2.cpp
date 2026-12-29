@@ -2,12 +2,10 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1416df650
 namespace ns_hknpScaledConvexShapeBase_getSupportVertices {
-class hkcdVertex : public hkVector4f
-{
-};
 
 template <typename T>
 class hkRelArray
@@ -27,19 +25,6 @@ public:
     hkUint16 m_offset;
 };
 
-class hknpShape : public hkReferencedObject
-{
-public:
-    hkUint32 m_flags;
-    hkUint8 m_type;
-    hkUint8 m_numShapeKeyBits;
-    hkUint8 m_dispatchType;
-    hkUint8 m_pad17;
-    hkReal m_convexRadius;
-    hkUint32 m_pad1c;
-    hkUint64 m_userData;
-    hkUint64 m_properties;
-};
 
 class hknpConvexShape : public hknpShape
 {
@@ -92,31 +77,8 @@ namespace ns_hknpScaledConvexShapeBase_getFaceVertices {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
-class hkcdVertex : public hkVector4f {};
 class hknpShapeSignals;
-struct hknpShapeType {
-    enum Enum : int;
-};
 
-class hknpShape : public hkReferencedObject
-{
-public:
-    virtual ~hknpShape();
-    virtual hknpShapeType::Enum getType() const;
-    virtual int calcSize() const;
-    virtual void calcAabb(const hkTransformf& transform, hkAabb& aabb) const;
-    virtual hknpShapeSignals* getMutationSignals();
-    virtual int getNumberOfSupportVertices() const;
-    virtual const hkcdVertex* getSupportVertices(hkcdVertex* vertices, int capacity) const;
-    virtual void getSupportingVertex(const hkVector4f& direction, hkcdVertex* vertex) const;
-    virtual void convertVertexIdsToVertices(const hkUint8* ids, int count, hkcdVertex* vertices) const;
-    virtual int getNumberOfFaces() const;
-    virtual void getFaceInfo(int index, hkVector4f& plane, int& minHalfAngle) const;
-    virtual int getFaceVertices(int index, hkVector4f& plane, hkcdVertex* const vertices) const;
-
-private:
-    hkUint8 m_shapeState[0x20];
-};
 
 class hknpDecoratorShape : public hknpShape
 {

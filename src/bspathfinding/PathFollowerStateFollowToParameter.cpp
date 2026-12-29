@@ -10,6 +10,9 @@
 #include "IMovementState.h"
 #include <DirectXMath.h>
 #include "Setting.h"
+#include "shared/IPathFollowerState.h"
+#include "shared/BSPathingSolution.h"
+#include "shared/IMovementControllerRegisterInterface.h"
 
 // @f4 0x1425680a0
 namespace ns_PathFollowerStateFollowPathToParameter_ctor {
@@ -332,12 +335,6 @@ public:
 
 class PathIdleData;
 
-// A state of a path follower.  src: PC_PDB_2019 IPathFollowerState
-class IPathFollowerState {
-public:
-    virtual ~IPathFollowerState();
-    virtual void LoadGame(BSPathingStreamRead& arStream, const ICheckEndReachedFunctorMapper& arFunctorMapper);
-};
 
 // Follows a path to a parameter along it.  src: PC_PDB_2019 PathFollowerStateFollowPathToParameter
 class PathFollowerStateFollowPathToParameter : public IPathFollowerState {
@@ -408,7 +405,6 @@ public:
     __m128 v;
 };
 
-class BSPathingSolution;
 
 struct PathFollowerActor
 {
@@ -571,8 +567,6 @@ namespace ns_PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirect
 
 using namespace DirectX;
 
-class BSPathingSolution;
-class IMovementControllerRegisterInterface;
 struct BSPathingRequest
 {
     char pad_0000[0xc0];
@@ -764,15 +758,7 @@ void init_MaxAngleDifferenceBetweenMomentumAndPathTangentToTweenOutSC()
 
 // @f4 0x142b407b0
 namespace ns_init_bPathFollowerTweenBackToPathCenter {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -829,16 +815,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_PathFollowerStateFollowToParamete
 
 // @f4 0x142c040c0
 namespace ns_atexit_bPathFollowerTweenBackToPathCenter {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bPathFollowerTweenBackToPathCenter;
@@ -858,16 +835,7 @@ void DestroyINISetting_bPathFollowerTweenBackToPathCenter_Pathfinding()
 
 // @f4 0x142c04100
 namespace ns_atexit_fDistFromPathForFollowingRadiusMultSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fDistFromPathForFollowingRadiusMultSC;

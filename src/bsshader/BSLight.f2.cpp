@@ -19,6 +19,13 @@
 #include <algorithm>
 #include "shared/NiColor.h"
 #include "shared/NiColorA.h"
+#include "NiExtraData.h"
+#include "TESObjectREFR.h"
+#include "NiPointer.h"
+#include "NiObjectNET.h"
+#include "shared/NiTFlags.h"
+#include "NiAVObject.h"
+#include "MemoryManager.h"
 
 // @f4 0x14285acb0
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -200,9 +207,7 @@ namespace ns_BSLight_BoundWithinLightRadius {
 class NiRTTI;
 class NiNode;
 class NiTimeController;
-class NiExtraData;
 class NiCollisionObject;
-class TESObjectREFR;
 
 extern NiRTTI NiDirectionalLight_ms_RTTI;
 
@@ -458,10 +463,6 @@ float BSLight::GetLuminanceAtPoint(const NiPoint3 &apPoint, NiLight *apIgnore) {
 
 // @f4 0x14285c300
 namespace ns_BSLight_GetLuminanceToBound {
-struct NiBound {
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 struct NiLight {
     char pad0[0xa0];
@@ -500,30 +501,7 @@ float BSLight::GetLuminanceToBound(NiBound* apBound)
 namespace ns_BSLight_CalculateLuminanceToBound {
 // src: PC_PDB_2019 0x14285c360
 
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
 
-    float Length() const { return sqrtf(x * x + y * y + z * z); }
-
-    NiPoint3& operator-=(NiPoint3 const& rhs)
-    {
-        x -= rhs.x;
-        y -= rhs.y;
-        z -= rhs.z;
-        return *this;
-    }
-};
-
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;   // 0x00
-    float m_fRadius;      // 0x0c
-};
 
 class NiLight
 {
@@ -570,102 +548,10 @@ class NiNode;
 class NiRTTI;
 class NiSwitchNode;
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the assignments, the conversion and the
-// dereference, Acquire and Release and their parameters)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(Acquire(arPtr.m_pObject)) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer() { Release(m_pObject); }
 
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
 
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-protected:
-    T* Acquire(T* apObject)
-    {
-        if (apObject) apObject->IncRefCount();
-        return apObject;
-    }
 
-    void Release(T* apObject)
-    {
-        if (apObject) apObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
-
-// src: PDB 1.10.155 (members, the size, 0x10)
-class NiBound
-{
-public:
-    const NiBound& operator=(const NiBound& aRhs)
-    {
-        m_kCenter = aRhs.m_kCenter;
-        m_fRadius = aRhs.m_fRadius;
-        return *this;
-    }
-
-    NiPoint3 m_kCenter;
-    union
-    {
-        float m_fRadius;
-        int m_iRadiusAsInt;
-    };
-};
-
-// src: PDB 1.10.155 (virtual slots 0 and 2 to 6, the overload pair in descending slot order, the size, 0x10)
-// src: PDB 1.10.155 (base, virtual slots 0 and 2 to 6, members at their offsets, the size, 0x28)
-class NiObjectNET : public NiObject
-{
-public:
-    uint8_t unknown010[0x18];
-};
-
-// src: PDB 1.10.155 (the flags template: its member and GetBit, and its parameter)
-template <class T, class TOwner>
-class NiTFlags
-{
-public:
-    bool GetBit(T aMask) const { return (Flags & aMask) != 0; }
-
-    T Flags;
-};
-
-// src: PDB 1.10.155 (base, virtual slots 0 and 2 to 6, members at their offsets, the mask members the code
-// uses, the size, 0x120)
-class NiAVObject : public NiObjectNET
-{
-public:
-    static const unsigned __int64 APP_CULLED_MASK = 0x1;
-    static const unsigned __int64 ALWAYS_DRAW = 0x800;
-    static const unsigned __int64 TOP_FADENODE = 0x4000;
-    static const unsigned __int64 ACCUMULATED = 0x40000000000ULL;
-
-    uint8_t unknown028[0x88];
-    NiBound m_kWorldBound;
-    uint8_t unknown0c0[0x48];
-    NiTFlags<unsigned __int64, NiAVObject> m_uFlags;
-    uint8_t unknown110[0x10];
-};
 
 // src: PDB 1.10.155 (base, members at their offsets, the size, 0x170)
 class NiLight : public NiAVObject
@@ -772,15 +658,6 @@ void BSLight::SetFrustumFOV(float afXFOV, float afYFOV, NiCamera* apCamera, floa
 
 // @f4 0x14285d000
 namespace ns_BSLight_UpdateGoboProjection {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-};
 struct NiPoint4 {
   float x, y, z, w;
   void Set(float a, float b, float c, float d) {
@@ -819,7 +696,6 @@ public:
   NiTransform world;
 };
 class NiLight : public NiSceneObject {};
-class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
@@ -909,9 +785,6 @@ public:
   NiPoint3 kCenter;
   float fRadius;
 };
-struct NiColor {
-  float r, g, b;
-};
 class __declspec(align(16)) NiLight : public NiAVObject {
 public:
   char objectData[0x120 - 0x10];
@@ -924,10 +797,6 @@ class BSGeometry : public NiAVObject {
 public:
   char objectData[0x120 - 0x10];
   NiBound kModelBound;
-};
-class NiColorA {
-public:
-  float r, g, b, a;
 };
 class BSShaderUtil {
 public:
@@ -1033,67 +902,7 @@ class BSPortalGraphEntry;
 class BSCompoundFrustum;
 class BSLight;
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the assignments, the conversion and the
-// dereference, Acquire and Release and their parameters)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(Acquire(arPtr.m_pObject)) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer() { Release(m_pObject); }
 
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-protected:
-    T* Acquire(T* apObject)
-    {
-        if (apObject) apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject) apObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
-
-// src: PDB 1.10.155 (members, the size, 0x10)
-class NiBound
-{
-public:
-    const NiBound& operator=(const NiBound& aRhs)
-    {
-        m_kCenter = aRhs.m_kCenter;
-        m_fRadius = aRhs.m_fRadius;
-        return *this;
-    }
-
-    NiPoint3 m_kCenter;
-    union
-    {
-        float m_fRadius;
-        int m_iRadiusAsInt;
-    };
-};
 
 // src: PDB 1.10.155 (members, the size, 0x10)
 class NiRTTI

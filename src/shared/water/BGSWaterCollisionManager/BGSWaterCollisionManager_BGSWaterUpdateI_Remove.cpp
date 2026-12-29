@@ -7,12 +7,11 @@
 #include "Actor.h"
 #include <float.h>
 #include <string.h>
+#include "hknpCollisionTypes.h"
+#include "shared/HandleManager.h"
 
 // A Havok body handle uses 0x7FFFFFFF as its invalid ID.
 struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyId : public hkHandle<unsigned int, 0x7FFFFFFF, hknpBodyIdBaseDiscriminant>
-{
-};
 
 class hknpBSWorld;
 class TESWaterForm;
@@ -152,9 +151,6 @@ public:
     };
 };
 
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >
-{
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];

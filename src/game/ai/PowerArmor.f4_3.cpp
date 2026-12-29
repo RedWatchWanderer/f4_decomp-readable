@@ -12,6 +12,11 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "shared/BSTIteratorBase.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "BSExtraData.h"
+#include "IKeywordFormBase.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x1409ccfd0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -130,10 +135,6 @@ public:
     uint32_t uiValue;
 };
 
-template <class T0, class T1 = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public T1 {
-public:
-};
 
 typedef BSPointerHandle<class TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 typedef BSPointerHandle<class Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -194,7 +195,6 @@ public:
     T* pObject;
 };
 
-class HandleManager;
 
 // One slot of the handle manager's table: the handle's age and in-use bits, and the object it stands for.
 struct HandleEntry
@@ -252,7 +252,6 @@ static inline NiPointer<TESObjectREFR> GetRefFromHandle(const ObjectRefHandle& a
     return NiPointer<TESObjectREFR>(p, 0);
 }
 
-class BSExtraData;
 
 class ExtraAnimGraphPreload {
 public:
@@ -289,7 +288,6 @@ class TESBoundObject;
 class TESForm;
 class TESObjectREFR;
 class TESRace;
-class IKeywordFormBase;
 
 class ExtraDataList {
 public:
@@ -460,10 +458,6 @@ public:
     virtual void SetActorValue(const ActorValueInfo& arInfo, float afValue);
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class TESForm {
 public:
@@ -757,22 +751,6 @@ namespace PowerArmor {
     void SwitchToPowerArmor(Actor& arWearer, TESObjectREFR* apArmorFurniture, bool abFromFurnitureEnter);
 }
 
-// The engine's array iterator.
-template <class T>
-class BSTArrayIterator : public BSTIteratorBase
-{
-public:
-    explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    T& operator*() const { return *pEntry; }
-    BSTArrayIterator& operator++()
-    {
-        ++pEntry;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pEntry != arOther.pEntry; }
-
-    T* pEntry;
-};
 
 struct FindPowerArmorUnwearablesConditionFunctor {
     void* pPartObj;

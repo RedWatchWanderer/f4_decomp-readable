@@ -1,8 +1,8 @@
 #include "f4_common.h"
 #include <intrin.h>
+#include "shared/ConditionCheckParams.h"
 typedef uint64_t vfunc_t(...);
 
-struct ConditionCheckParams;
 class ConsoleLog;
 class Script;
 bool Script_GetCameraPlaybackTimeConditionFunction(uint8_t *a1,uint8_t *a2,uint8_t *a3,float *a4);

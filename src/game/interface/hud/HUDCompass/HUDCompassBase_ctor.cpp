@@ -7,6 +7,9 @@
 #include "BSTEventSink.h"
 #include <new>
 #include <memory>
+#include "shared/BSTArrayIterator.h"
+#include "shared/UsesBSGFXFunctionHandler.h"
+#include "shared/HUDModes.h"
 
 // src: PC_PDB_2019 0x140a1b760 (function name and parameters)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -102,26 +105,6 @@ protected:
     const T* pCurrent;
 };
 
-// src: PDB 1.10.155 (class BSTArrayIterator: the base, the constructor, the destructor, operator* and operator++)
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-    // the PDB's protected pointer constructor, which BSTArray::begin and end build, implies this friend
-    template <class, class> friend class BSTArray;
-
-public:
-    ~BSTArrayIterator() {}
-
-    T& operator*() const { return *const_cast<T*>(this->pCurrent); }
-    BSTArrayIterator& operator++()
-    {
-        ++this->pCurrent;
-        return *this;
-    }
-
-protected:
-    BSTArrayIterator(T* apCurrent) : BSTArrayConstIterator<T>(apCurrent) {}
-};
 
 // src: PDB 1.10.155 (class BSTArray over the kit's allocator and base: the reserving constructor, the destructor, begin,
 // end, Add, Clear, AddUninitialized, ConstructItems, DestructItems and InitialReserve)
@@ -182,12 +165,6 @@ private:
     }
 };
 
-// src: PDB 1.10.155 (class, its size)
-class UsesBSGFXFunctionHandler
-{
-private:
-    uint8_t unknown00[0x18];
-};
 
 // src: PC_PDB_2019 0x1420f0dc0 (GetMember), 0x1420f1020 (GetMemberFloat); src: PDB 1.10.155 (bases)
 class BSGFxObject : protected Scaleform::GFx::Value, public UsesBSGFXFunctionHandler
@@ -240,13 +217,6 @@ private:
     BSFixedString ModeString;
 };
 
-// src: PDB 1.10.155 (class, member, size)
-class HUDModes
-{
-private:
-    BSTArray<HUDModeType, BSTArrayHeapAllocator> ValidHUDModesA;
-    uint8_t unknown18[0x8];
-};
 
 // src: PC_PDB_2019 0x140a22a70 (the constructor); src: PDB 1.10.155 (base, size)
 class HUDComponentBase : public BSGFxShaderFXTarget

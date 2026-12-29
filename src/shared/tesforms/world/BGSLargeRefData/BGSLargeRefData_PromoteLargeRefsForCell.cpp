@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include <new>
+#include "BSHandleRefObject.h"
 
 extern __declspec(thread) unsigned int etMemContextS;
 
@@ -45,22 +46,6 @@ public:
     }
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    unsigned int DecRefCount()
-    {
-        unsigned int count = _InterlockedDecrement(&refCount);
-        if (!(count & 0x3ff))
-            DeleteThis();
-        return count;
-    }
-
-    long refCount;
-};
 
 template <class T>
 class NiPointer {

@@ -9,6 +9,11 @@
 #include "shared/BSTObjectArenaHeapAlloc.h"
 #include "shared/CombatBehaviorFunc.h"
 #include "shared/CombatBehaviorTree.h"
+#include "TESObjectREFR.h"
+#include "ActorState.h"
+#include "shared/CombatPathBuilder.h"
+#include "shared/AStarNode.h"
+#include "shared/AStarSearchBase.h"
 
 // @f4 0x14113e460
 namespace ns_CombatBehaviorTreeHide_Initialize {
@@ -28,7 +33,6 @@ public:
 };
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...) throw();
 
-class TESObjectREFR;
 class CombatBlackboardFlag;
 extern CombatBlackboardFlag HidingBlackboardFlag;
 
@@ -36,10 +40,6 @@ extern CombatBlackboardFlag HidingBlackboardFlag;
 extern float DEG_180_CombatBehaviorFlee;
 extern float fCombatHidePlayerTeammateDistanceMin_uValue_str;
 
-class ActorState {
-public:
-    virtual void Unk00();
-};
 // Two bases, so that pointers to its members carry an adjustment.
 class Actor : public ActorState, public ActorValueOwner {
 public:
@@ -219,7 +219,7 @@ void CombatBehaviorTreeHide_Initialize(CombatBehaviorTree* tree) {
 
 // @f4 0x141143aa0
 namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyStandard {
-class CombatNavmeshSearch; class CombatPathBuilder; class CombatNavmeshSearchNode; class BSFastNavmeshEdgeHandle;
+class CombatNavmeshSearch; class CombatNavmeshSearchNode; class BSFastNavmeshEdgeHandle;
 extern "C" void* CombatNavmeshSearch_ctor(void*);
 extern "C" void* CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch(void*, void*);
 class CombatPathingRequest {
@@ -234,8 +234,6 @@ template<class T,class P> class BSTSmartPointer { public: T* pObject; };
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
-template<class T,class E> class AStarNode;
-class AStarSearchBase : public BSIntrusiveRefCounted {};
 template<class T,class Alloc,unsigned int N> class BSTObjectArena : public Alloc {
 public: struct Page; Page* pHead; Page** ppTail; Page* pCurr; Page* pAvail; char* pCurrAddPos;char* pCurrHeadPos;unsigned int Size;
 };

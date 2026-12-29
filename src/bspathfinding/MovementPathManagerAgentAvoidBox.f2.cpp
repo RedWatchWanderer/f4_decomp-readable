@@ -4,6 +4,7 @@
 #include <math.h>
 #include <intrin.h>
 #include <DirectXMath.h>
+#include "NiAVObject.h"
 
 // @f4 0x14254d4d0
 namespace ns_IsClosedDoorOnPath_ValidateDoorBetweenPoints {
@@ -16,7 +17,6 @@ public:
 };
 
 class BSPathingDoor;
-class NiAVObject;
 class BSNavmesh;
 template <class Key, class Value> class BSTScrapHashMap;
 

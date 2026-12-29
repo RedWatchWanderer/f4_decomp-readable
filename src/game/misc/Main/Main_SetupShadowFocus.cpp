@@ -15,6 +15,9 @@
 #include "BSTEventSink.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "shared/HandleManager.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/BSTArrayIterator.h"
 
 template <class T>
 class NiPointer
@@ -365,7 +368,6 @@ namespace DrawWorld
     bool SetSunShadowFocusTarget(BSFadeNode* apFadeNode, bool abDialogue);
 }
 
-class HandleManager;
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
@@ -428,12 +430,6 @@ struct BSTTuple
     T2 Second;
 };
 
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-    void* pScrapHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {
@@ -638,16 +634,6 @@ public:
     BSTSmartPointer<TESCameraState> spCurrentState;
 };
 
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* apCur) : pCur(apCur) {}
-    T& operator*() const { return *pCur; }
-    BSTArrayIterator& operator++() { ++pCur; return *this; }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCur != arOther.pCur; }
-    T* pCur;
-};
 
 template <class T>
 BSTArrayIterator<T> begin(BSTArray<T, BSTArrayHeapAllocator>& arArray)

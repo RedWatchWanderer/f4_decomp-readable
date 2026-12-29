@@ -5,6 +5,11 @@
 #include <cstdint>
 #include <xmmintrin.h>
 #include "shared/HkReferencedObject.h"
+#include "shared/hkbVariableValue.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include "shared/hkbEventBase.h"
+#include "shared/hkbEventProperty.h"
 
 // @f4 0x1418dea30
 namespace ns_hkbVariableValueSet_setObject {
@@ -114,10 +119,6 @@ struct hkMemoryAllocator
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkbVariableValue
-{
-    int m_value;
-};
 
 struct hkArray_hkbVariableValue
 {
@@ -267,20 +268,6 @@ public:
 	}
 };
 
-template <typename T>
-class hkRefPtr
-{
-public:
-	T* m_pntr;
-
-	hkRefPtr& operator=(const hkRefPtr& rhs)
-	{
-		if (rhs.m_pntr)
-			rhs.m_pntr->addReference();
-		m_pntr = rhs.m_pntr;
-		return *this;
-	}
-};
 
 class hkArrayUtil
 {
@@ -614,18 +601,6 @@ struct TraitBool
 };
 }
 
-struct hkResult
-{
-    enum hkResultEnum
-    {
-        HK_SUCCESS,
-        HK_FAILURE
-    };
-
-    hkResult(hkResultEnum e) : m_enum(e) {}
-
-    hkResultEnum m_enum;
-};
 
 struct hkArrayUtil
 {
@@ -726,10 +701,6 @@ __forceinline void hkArrayBase<T>::_setSize(hkMemoryAllocator& alloc, int n, con
 // The container heap allocator's shared instance.
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator
-{
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
 template <class T, class Allocator>
 class hkArray : public hkArrayBase<T>
@@ -767,11 +738,6 @@ __forceinline T* hkArray<T, Allocator>::expandBy(int n)
     return this->m_data + oldSize;
 }
 
-class hkbVariableValue
-{
-public:
-    int unk00;
-};
 
 // src: PC_PDB_2019 0x1418df3f0
 template <>
@@ -836,9 +802,6 @@ class hkContainerHeapAllocator : public hkMemoryAllocator
 {
 };
 
-class hkContainerTempAllocator : public hkMemoryAllocator
-{
-};
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
@@ -952,32 +915,6 @@ public:
     mutable hkUint32 m_memSizeAndRefCount;
 };
 
-template<typename T>
-class hkRefPtr
-{
-public:
-    hkRefPtr() : m_pntr(0) {}
-
-    hkRefPtr(const hkRefPtr& rp)
-    {
-        if (rp.m_pntr)
-        {
-            rp.m_pntr->addReference();
-        }
-        m_pntr = rp.m_pntr;
-    }
-
-    __forceinline ~hkRefPtr()
-    {
-        if (m_pntr)
-        {
-            m_pntr->removeReference();
-        }
-        m_pntr = 0;
-    }
-
-    T* m_pntr;
-};
 
 class hkMemoryAllocator
 {
@@ -989,18 +926,7 @@ public:
     virtual void bufFree(void* p, int numBytes);
 };
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 class hkArrayUtil
 {
@@ -1084,35 +1010,14 @@ public:
     int m_capacityAndFlags;
 };
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
-struct hkBool
-{
-    char m_bool;
-};
 
 class hkbEventPayload : public hkReferencedObject
 {
 };
 
-class hkbEventBase
-{
-public:
-    int                       m_id;
-    hkRefPtr<hkbEventPayload> m_payload;
-};
 
-class hkbEventProperty : public hkbEventBase
-{
-};
 
-class hkRefVariant : public hkRefPtr<hkReferencedObject>
-{
-};
 
 struct hkContainerHeapAllocator
 {

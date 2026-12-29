@@ -6,9 +6,9 @@
 #include "BSPointerHandle.h"
 #include "BSSimpleList.h"
 #include "BSTArray.h"
+#include "BSFaceGenAnimationData.h"
 
 class BGSSoundOutput;
-class BSFaceGenAnimationData;
 class BGSListForm;
 class CachedValues;
 class TESBoundObject;

@@ -5,6 +5,8 @@
 #include "NiPoint3.h"
 #include <cstring>
 #include <math.h>
+#include "Actor.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x140d204c0
 namespace ns_ChainExplosion_Update {
@@ -58,7 +60,6 @@ L_kill:
 
 // @f4 0x140d20ac0
 namespace ns_ChainExplosion_ProcessTarget {
-struct Actor;
 
 struct NiPointerActor
 {
@@ -171,7 +172,6 @@ class BSPointerHandle : public Handle {
 public:
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {

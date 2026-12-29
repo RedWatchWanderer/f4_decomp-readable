@@ -60,14 +60,6 @@ namespace ns_hkaMirroredSkeleton_computePartitionPairingFromNames {
 // hkaMirroredSkeleton::computePartitionPairingFromNames
 // Minimal stand-ins for the Havok types this function touches.
 
-// A Havok string pointer: the low bit flags an interned string.
-// src: PC_PDB_2019 0x141987a10
-class hkStringPtr
-{
-public:
-    void* m_ptr;                                          // +0x00
-    char const* cString() const { return (char const*)((uintptr_t)m_ptr & ~(uintptr_t)1); }
-};
 
 // src: PC_PDB_2019 0x141987a10
 template <typename T>

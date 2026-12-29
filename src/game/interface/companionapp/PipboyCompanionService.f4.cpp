@@ -6,6 +6,8 @@
 #include <string>
 #include <new>
 #include <cstdint>
+#include "BSTSingletonSDM.h"
+#include "BSTEventSink.h"
 
 // @f4 0x1409fd380
 namespace ns_PipboyCompanionService_SendDataUpdate {
@@ -284,13 +286,11 @@ namespace ns_BSCompanionService_PipboyCompanionService_ctor {
 class PipboyCompanionService;
 extern PipboyCompanionService* BSTSingletonSDMBase_pinstanceS_PipboyCompanionService;
 // src: modding community, multiple-empty-base singleton hierarchy
- template<class T>class BSTSingletonSDMOpStaticBuffer {};
-template<class T,class Buffer>class BSTSDMTraits {public:typedef T value_type;};
+ template<class T,class Buffer>class BSTSDMTraits {public:typedef T value_type;};
 template<class Traits>class BSTSingletonSDMBase:public Traits,public BSTSingletonSDMOpStaticBuffer<typename Traits::value_type> {};
 template<class T,template<class>class Op>class BSTSingletonSDM:public BSTSingletonSDMBase<BSTSDMTraits<T,Op<T> > > {
 public:BSTSingletonSDM(){BSTSingletonSDMBase_pinstanceS_PipboyCompanionService=static_cast<T*>(this);}
 };namespace OnCompanionDisconnected {struct Event;}
-template<class Event>class BSTEventSink {public:virtual ~BSTEventSink();};
 class BSCompanionConnection;
 class BSCompanionIListener {public:static BSCompanionIListener* Create();};
 unsigned char* InitializeBSCompanionThread(unsigned char*);

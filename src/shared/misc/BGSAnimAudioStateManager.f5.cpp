@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include <math.h>
 #include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x14016cc90
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -120,10 +121,6 @@ struct BSTScatterTableDefaultHashPolicy
 {
 };
 
-template<class TEntry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 template<class TLookup, class TStored, class TStorage>
 struct BSTScatterTableEntry

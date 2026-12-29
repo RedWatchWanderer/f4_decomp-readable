@@ -26,6 +26,10 @@
 #include "shared/ScatterTableCounts.h"
 #include "shared/ScatterTableEntry.h"
 #include "shared/TableEntry.h"
+#include "shared/ScatterEntry.h"
+#include "TESObjectREFR.h"
+#include "TESForm.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140176400
 namespace ns_BGSConstructFormsInAllFilesMap_lambda_3917b636_operator_call {
@@ -329,76 +333,9 @@ public:
         BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
 };
 
-class TESObjectREFR;
 class TESWorldSpace;
 
-class TESForm {
-public:
-    virtual void unk000();
-    virtual void unk008();
-    virtual void unk010();
-    virtual void unk018();
-    virtual void unk020();
-    virtual void unk028();
-    virtual void unk030();
-    virtual void unk038();
-    virtual void unk040();
-    virtual void unk048();
-    virtual void unk050();
-    virtual void unk058();
-    virtual void unk060();
-    virtual void unk068();
-    virtual void unk070();
-    virtual void unk078();
-    virtual void unk080();
-    virtual void unk088();
-    virtual void unk090();
-    virtual void unk098();
-    virtual void unk0A0();
-    virtual void unk0A8();
-    virtual void unk0B0();
-    virtual void unk0B8();
-    virtual void unk0C0();
-    virtual void unk0C8();
-    virtual void unk0D0();
-    virtual void unk0D8();
-    virtual void unk0E0();
-    virtual void unk0E8();
-    virtual void unk0F0();
-    virtual void unk0F8();
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
-    virtual void unk128();
-    virtual void unk130();
-    virtual void unk138();
-    virtual void unk140();
-    virtual void unk148();
-    virtual void unk150();
-    virtual void unk158();
-    virtual void unk160();
-    virtual void unk168();
-    virtual void unk170();
-    virtual void unk178();
-    virtual void unk180();
-    virtual void unk188();
-    virtual void unk190();
-    virtual TESObjectREFR* unk198();   // the form as a reference, or none
 
-    bool GetTemporary() const { return (sInGameFormFlags & 2) != 0; }
-
-    uint64_t unk08;
-    uint32_t unk10;
-    uint32_t iFormID;
-    unsigned short sInGameFormFlags;
-};
-
-class TESObjectREFR : public TESForm {
-public:
-    bool GetPermanentlyPersistent() const;
-};
 
 // The key of a cell: its column and row, sixteen bits each.
 inline unsigned int CellKey(int cellX, int cellY)
@@ -914,7 +851,6 @@ public:
 };
 
 class TESFile;
-class TESForm;
 
 // src: PC_PDB_2019 (BGSConstructFormsInFileMap)
 class BGSConstructFormsInFileMap
@@ -1180,7 +1116,6 @@ public:
 
 class TESFile;
 
-class TESForm;
 class TESObjectCELL;
 class TESWorldSpace;
 
@@ -1975,19 +1910,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A plugin file.  src: RTTI
 class TESFile {
@@ -2110,19 +2032,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 namespace {
 struct GetFlagFunctor;
@@ -2252,19 +2161,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // The forms to construct in one cell.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (flags at
 // +0x30)
@@ -2437,19 +2333,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // The forms one file builds.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (flags at +0x30)
 class BGSConstructFormsMap {
@@ -4139,10 +4022,6 @@ struct ArrayAllocator
     unsigned int capacity;
 };
 
-struct ArrayCount
-{
-    unsigned int size;
-};
 
 void BSTArrayHeapAllocator_ctor(ArrayAllocator* a_alloc);
 void BSTArrayBase_ctor(ArrayCount* a_count);
@@ -4333,7 +4212,6 @@ void BSTScatterTableBase_dtor_BGSConstructCellBlocksMap(Collection* object)
 
 // @f4 0x14017c900
 namespace ns_BSTScatterTableBase_dtor_BGSConstructCellSubBlocksMap {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -6426,13 +6304,6 @@ struct HashEntry
     HashEntry* next;
 };
 
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-};
 
 // Finds an unused entry by scanning the table backwards from its free cursor; returns it, or null when none are free.
 HashEntry* BSTScatterTableKernel_GetNewEntry_ConstructFormData(HashTable* table, HashEntry* entries)
@@ -7060,12 +6931,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint32_t, 8-byte value> (24-byte entry)  // src: modding community
-struct ScatterTableEntry {
-    uint32_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-};
 
 struct BSTScatterTable;
 extern "C" void BSTScatterTableKernel_SetAt_BGSConstructCellsMap_BSTScatterTableHeapAllocator(
@@ -7386,12 +7251,6 @@ void BGSConstructedForms::SetAllocSize(uint32_t aiSize)
 
 // @f4 0x14017f7b0
 namespace ns_BSTScatterTableKernel_SetAt_BGSConstructCellBlocksMap_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -7443,12 +7302,6 @@ bool BSTScatterTableKernel_SetAt_BGSConstructCellBlocksMap_BSTScatterTableHeapAl
 
 // @f4 0x14017f900
 namespace ns_BSTScatterTableKernel_SetAt_BGSConstructCellSubBlocksMap_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -7500,12 +7353,6 @@ bool BSTScatterTableKernel_SetAt_BGSConstructCellSubBlocksMap_BSTScatterTableHea
 
 // @f4 0x14017fa50
 namespace ns_BSTScatterTableKernel_SetAt_BGSConstructCellsMap_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -7557,12 +7404,6 @@ bool BSTScatterTableKernel_SetAt_BGSConstructCellsMap_BSTScatterTableHeapAllocat
 
 // @f4 0x14017fba0
 namespace ns_BSTScatterTableKernel_SetAt_BGSConstructFormsMap_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -7746,7 +7587,6 @@ void BSTScatterTableBase_SetAtImpl_uint_BGSConstructCellBlocksMap_BSTScatterTabl
 
 // @f4 0x140180060
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSConstructCellSubBlocksMap_BSTScatterTableHeapAllocator {
-struct TableEntry;
 struct Value;
 
 struct ScatterTable

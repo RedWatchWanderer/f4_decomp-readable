@@ -14,6 +14,8 @@
 #include "shared/ListNode.h"
 #include "shared/ManagedObject.h"
 #include "shared/PoolState.h"
+#include "shared/TESRegionData.h"
+#include "shared/TargetStruct.h"
 
 // @f4 0x14028ad10
 namespace ns_TESRegion_ctor {
@@ -216,7 +218,6 @@ struct ScrapBuffer
     char* data;
 };
 
-struct TESRegionData;
 
 struct RegionDataNode
 {
@@ -1944,11 +1945,6 @@ void* TESRegion_GetWorldSpace(UnkObject* self) {
 
 // @f4 0x14028c210
 namespace ns_BSSimpleList_TESRegionPointList_IsEmpty {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
 
 extern "C" bool BSSimpleList_TESRegionPointList_IsEmpty(TargetStruct* self)
 {
@@ -2026,11 +2022,6 @@ void BSSimpleList_TESRegionPointList_Remove(ListNode* list, void** itemPointer, 
 
 // @f4 0x14028c360
 namespace ns_BSSimpleList_TESRegionPointList_RemoveAll {
-struct ListNode
-{
-    void* item;
-    ListNode* next;
-};
 
 struct ItemList
 {

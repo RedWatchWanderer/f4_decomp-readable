@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "shared/BSTArrayIterator.h"
 #include "shared/Part.h"
+#include "shared/PipboyValue.h"
 
 // @f4 0x140c05010
 namespace ns_PipboyDataGroup_ctor {
@@ -66,7 +67,6 @@ struct BSCriticalSection {
 };
 
 class PipboyThrottleManager;
-class PipboyValue;
 // A change to a Pipboy value.  src: modding community (Buffout 4 PDB, name)
 struct PipboyValueChangedEvent;
 

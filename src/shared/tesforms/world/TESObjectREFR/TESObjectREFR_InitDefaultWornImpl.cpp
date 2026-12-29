@@ -17,6 +17,8 @@
 #include "OBJ_REFR.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "shared/BGSEquipIndex.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -102,15 +104,6 @@ enum WEAPON_TYPE
     WEAPON_BOW = 7
 };
 
-// src: PDB 1.10.155 (class, the member, the statics, the size, 0x4)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;  // 00
-
-    static const BGSEquipIndex DEFAULT;
-    static const BGSEquipIndex INVALID;
-};
 
 // src: PDB 1.10.155 (member, IncRef and DecRef)
 struct BSIntrusiveRefCounted
@@ -158,13 +151,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (the read-lock policy: its two static members)
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
 // src: PDB 1.10.155 (class template, the member, the destructor, the comparison, the dereference and the increment)
 template <class T>

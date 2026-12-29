@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include "Setting.h"
+#include "NiPointer.h"
 
 // @f4 0x141c40a60
 namespace ns_NiPathController_CreateObject {
@@ -34,18 +35,6 @@ public:
     uint64_t unk40;
 };
 
-// Gamebryo counted pointer.  src: PC_PDB_2019 (NiPointer<T> member)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = 0) : m_pObject(pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-
-    T* m_pObject;
-};
 
 // Gamebryo flag word with bit helpers.  src: Gamebryo naming
 template <class T, class Owner>

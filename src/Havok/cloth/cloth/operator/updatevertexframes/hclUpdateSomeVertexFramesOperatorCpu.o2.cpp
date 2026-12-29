@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hclOperator.h"
 
 // @f4 0x141e32530
 namespace ns_hclUpdateSomeVertexFramesOperator_execute_T_SimdVertexFrameUpdateInput_FloatVertexFrameUpdateOutput {
@@ -49,11 +50,6 @@ class hclBuffer : public hkReferencedObject {
     hclVectorBuffer m_normals, m_tangents;
 };
 enum hclOperatorType {};
-class hclOperator : public hkReferencedObject {
-  protected:
-    hkStringPtr m_name;
-    hkEnum<hclOperatorType, unsigned> m_type;
-};
 class SimdVertexFrameUpdateInput {
   public:
     static __forceinline const hkVector4f &read(const hclVectorBuffer &buffer, unsigned vertex) {
@@ -235,11 +231,6 @@ class hclBuffer : public hkReferencedObject {
     hclVectorBuffer m_normals, m_tangents;
 };
 enum hclOperatorType {};
-class hclOperator : public hkReferencedObject {
-  protected:
-    hkStringPtr m_name;
-    hkEnum<hclOperatorType, unsigned> m_type;
-};
 class SimdVertexFrameUpdateInput {
   public:
     static __forceinline const hkVector4f &read(const hclVectorBuffer &buffer, unsigned vertex) {
@@ -426,11 +417,6 @@ class hclBuffer : public hkReferencedObject {
     hclVectorBuffer m_normals, m_tangents, m_biTangents;
 };
 enum hclOperatorType {};
-class hclOperator : public hkReferencedObject {
-  protected:
-    hkStringPtr m_name;
-    hkEnum<hclOperatorType, unsigned> m_type;
-};
 class SimdVertexFrameUpdateInput {
   public:
     static __forceinline const hkVector4f &read(const hclVectorBuffer &buffer, unsigned vertex) {

@@ -1,6 +1,7 @@
 // Functions of shared/pathfinding/builders/PathBuilderOptimalLocation in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "shared/Handler.h"
 
 // @f4 0x1407a6520
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestOptimalLocation {
@@ -51,9 +52,6 @@ struct CountedRef {
     CountedObject* object;
 };
 
-struct Handler {
-    uint32_t field_00;
-};
 
 uint32_t PathingRequestOptimalLocation_GetClassType();
 bool PathBuilderOptimalLocation_BuildOptimalLocationPath(CountedRef* target, SharedBlockRef* source);

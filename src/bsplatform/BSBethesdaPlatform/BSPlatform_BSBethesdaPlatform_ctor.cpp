@@ -4,6 +4,8 @@
 #include <utility>
 #include <windows.h>
 #include <new>
+#include "shared/FixedLengthMemoryManagementPol.h"
+#include "shared/BSStaticStringT.h"
 
 // src: PC_PDB_2019 0x1400030d0 (the engine's global allocation over its memory manager)
 inline void* operator new(size_t aSize)
@@ -41,13 +43,6 @@ class DynamicMemoryManagementPol
 {
 };
 
-// src: PDB 1.10.155 (class template FixedLengthMemoryManagementPol over its character type and length: the buffer member, the size for the 40 instance, 0x28)
-template <class TChar, int IMaxLen>
-class FixedLengthMemoryManagementPol
-{
-public:
-    TChar unknown000[IMaxLen];
-};
 
 // src: PDB 1.10.155 (class template BSStringT: the policy base, the members, Init, the constructors, the destructor, Set)
 template <class TChar, int IMaxLen, template <class, int> class TMgmt>
@@ -72,13 +67,6 @@ public:
     unsigned short sMaxLen;
 };
 
-// src: PDB 1.10.155 (class template BSStaticStringT over its string base)
-template <int IMaxLen>
-class BSStaticStringT : public BSStringT<char, IMaxLen, FixedLengthMemoryManagementPol>
-{
-public:
-    ~BSStaticStringT();
-};
 
 namespace bnet
 {

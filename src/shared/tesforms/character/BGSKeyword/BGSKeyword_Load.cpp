@@ -4,6 +4,7 @@
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
 #include "TESForm.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 enum RecordChunk {
     kDATA = 0x41544144,
     kVMAD = 0x44414d56,
@@ -82,8 +83,6 @@ struct RuleMap {
 extern RuleMap KeywordToRuleMap_at_8;
 typedef BSTArray<BGSKeyword *, BSTArrayHeapAllocator> KeywordArray;
 extern KeywordArray BGSKeyword_pTypedKeywordsA[];
-// The last reference is passed to SetAt but never read on replacement.
-struct NoOpPreviousValueFunctor {};
 extern void BSCRC32_GenerateCRC_uint64(unsigned &, unsigned __int64, unsigned);
 extern void BSTScatterTableBase_Rehash_BGSAttractionRule(RuleMap *);
 extern void TESForm_LoadForm(TESForm *, TESFile *);

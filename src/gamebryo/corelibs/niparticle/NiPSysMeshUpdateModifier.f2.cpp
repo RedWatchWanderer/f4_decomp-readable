@@ -3,10 +3,10 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include <cmath>
+#include "shared/NiColorA.h"
 
 // @f4 0x141c65940
 namespace ns_NiPSysMeshUpdateModifier_Update {
-class NiColorA;
 class NiCamera;
 
 // src: PC_PDB_2019 (class and member names)

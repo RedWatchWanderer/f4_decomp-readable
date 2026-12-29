@@ -1,55 +1,14 @@
 // Functions of shared/extradata/ExtraDataCell in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x14007f160
 namespace ns_ExtraHavok_dtor {
 // src: RTTI (the listing's vtable symbols ??_7ExtraHavok@@6B@ and ??_7BSExtraData@@6B@ name the class).
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject() {}
-    virtual void DeleteThis() {}
 
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-
-    void DecRefCount()
-    {
-        long refCount = _InterlockedDecrement(&uiRefCount);
-        if (refCount == 0)
-            DeleteThis();
-    }
-
-    long uiRefCount; // 0x08
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : pObject(nullptr) {}
-    ~NiPointer()
-    {
-        if (pObject)
-            pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* rhs)
-    {
-        if (pObject != rhs) {
-            if (rhs)
-                rhs->IncRefCount();
-            T* pOld = pObject;
-            pObject = rhs;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* pObject; // 0x00
-};
 
 class bhkWorld : public NiRefObject
 {

@@ -15,6 +15,10 @@
 #include "shared/IMovementSetCorrectionData.h"
 #include "shared/IMovementTweenerAgent.h"
 #include "shared/MovementAgent.h"
+#include "shared/IMovementControllerRegisterInterface.h"
+#include "MemoryManager.h"
+#include "shared/BSTDerivedCreator.h"
+#include "Setting.h"
 
 // @f4 0x14254f480
 namespace ns_MovementTweenerAgentTargetPosAndVel_ctor {
@@ -448,7 +452,6 @@ inline void LoadPoint(BSPathingStreamRead& arStream, NiPoint3& arPoint)
     arStream.ReadFloat(arPoint.z);
 }
 
-class IMovementControllerRegisterInterface;
 
 class MovementTweenerAgent
 {
@@ -734,15 +737,7 @@ public:
     uint64_t field18;
 };
 
-class IMovementSetCorrectionData {
-public:
-    virtual ~IMovementSetCorrectionData() {}
-};
 
-class IMovementQueryTweenerState {
-public:
-    virtual ~IMovementQueryTweenerState() {}
-};
 
 struct StateData {
     uint32_t f0;
@@ -849,10 +844,8 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Mov
 
 // @f4 0x1425505b0
 namespace ns_AutoRegisterFactory_ctor_MovementTweenerAgentTargetPosAndVel {
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class MovementAgent;
 class MovementTweenerAgentTargetPosAndVel;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
@@ -932,7 +925,6 @@ AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator_ctor_Movement
 
 // @f4 0x142550740
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementTweenerAgentTargetPosAndVel {
-class MovementAgent;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -967,13 +959,11 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementTweenerAgentTargetPosAnd
 // @f4 0x142550790
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementTweenerAgentTargetPosAndVel {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementAgent;
 
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1027,7 +1017,6 @@ MovementAgentCreator* AutoRegisterMovementAgentCreator_scalar_deleting_dtor_Move
 
 // @f4 0x142550830
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementTweenerAgentTargetPosAndVel {
-class MovementAgent;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1084,21 +1073,15 @@ void* MovementTweenerAgentTargetPosAndVel_scalar_deleting_dtor(void* apArg1, int
 
 // @f4 0x1425508e0
 namespace ns_BSTDerivedCreator_Create_MovementTweenerAgentTargetPosAndVel {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-class MovementAgent;
 
 class MovementTweenerAgentTargetPosAndVel;
 
-template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 MovementAgent* MovementTweenerAgentTargetPosAndVel_ctor(void* memory);  // MovementTweenerAgentTargetPosAndVel's constructor; returns the new object
@@ -1191,15 +1174,7 @@ void init_DEG_1_MovementTweenerAgentTargetPosAndVel()
 
 // @f4 0x142b3f3a0
 namespace ns_init_bContinueTweeningAfterTweenerEndS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -1280,16 +1255,7 @@ void atexit_autoRegisterMovementTweenerAgentTargetPosAndVel()
 
 // @f4 0x142c03c70
 namespace ns_atexit_bContinueTweeningAfterTweenerEndS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bContinueTweeningAfterTweenerEndS;

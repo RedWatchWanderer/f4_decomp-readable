@@ -100,23 +100,7 @@ void* hkMatrix4d_setInverse(void* apArg1, void* apArg2, void* apArg3)
 
 // @f4 0x141a7e160
 namespace ns_hkMatrix4d_add {
-struct hkQuadDouble64
-{
-    __m128d xy;
-    __m128d zw;
-};
 
-class __declspec(align(32)) hkVector4d
-{
-public:
-    void add(const hkVector4d& a)
-    {
-        m_quad.xy = _mm_add_pd(m_quad.xy, a.m_quad.xy);
-        m_quad.zw = _mm_add_pd(m_quad.zw, a.m_quad.zw);
-    }
-
-    hkQuadDouble64 m_quad;
-};
 
 class hkMatrix4d
 {
@@ -141,23 +125,7 @@ void hkMatrix4d::add(const hkMatrix4d& a)
 
 // @f4 0x141a7e1e0
 namespace ns_hkMatrix4d_sub {
-struct hkQuadDouble64
-{
-    __m128d xy;
-    __m128d zw;
-};
 
-class __declspec(align(32)) hkVector4d
-{
-public:
-    void sub(const hkVector4d& a)
-    {
-        m_quad.xy = _mm_sub_pd(m_quad.xy, a.m_quad.xy);
-        m_quad.zw = _mm_sub_pd(m_quad.zw, a.m_quad.zw);
-    }
-
-    hkQuadDouble64 m_quad;
-};
 
 class hkMatrix4d
 {
@@ -185,11 +153,6 @@ namespace ns_hkMatrix4d_isOk {
 typedef uint32_t hkUint32;
 typedef hkUint32 hkBool32;
 
-struct hkQuadDouble64
-{
-    __m128d xy;
-    __m128d zw;
-};
 
 class hkVector4d
 {
@@ -229,29 +192,9 @@ bool hkMatrix4d::isOk() const
 
 // @f4 0x141a7e900
 namespace ns_hkTransformd_set {
-struct hkQuadDouble64
-{
-    __m128d xy;
-    __m128d zw;
-};
 
-class hkVector4d
-{
-public:
-    hkQuadDouble64 m_quad;
-};
 
-class hkQuaterniond;
 
-class hkRotationd
-{
-public:
-    void set(const hkQuaterniond& quaternion);
-
-    hkVector4d m_col0;
-    hkVector4d m_col1;
-    hkVector4d m_col2;
-};
 
 class hkTransformd
 {

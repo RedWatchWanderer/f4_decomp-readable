@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include <intrin.h>
+#include "BaseFormComponent.h"
 
 // @f4 0x1401463e0
 namespace ns_BGSPerkRankArray_ctor {
@@ -78,15 +79,6 @@ namespace ns_BGSPerkRankArray_CopyComponent {
 
 class BGSPerk;
 
-class BaseFormComponent
-{
-public:
-    virtual void v00();
-    virtual void v02();
-    virtual void v04();
-    virtual void v06();
-    virtual void v08();
-};
 
 struct PerkRankData
 {
@@ -196,12 +188,6 @@ struct PerkRankData
     uint8_t cRank;          // 08
 };
 
-// src: PC_PDB_2019
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 // src: PC_PDB_2019
 class BGSPerkRankArray : public BaseFormComponent

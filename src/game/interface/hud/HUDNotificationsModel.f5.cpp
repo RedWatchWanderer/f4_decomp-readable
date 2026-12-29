@@ -8,6 +8,7 @@
 #include <new>
 #include <utility>
 #include "BSTArray.h"
+#include "shared/CanDisplayNextHUDObjective.h"
 
 // @f4 0x140a65430
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -384,7 +385,6 @@ public:
     char pad00[0x28];
 };
 
-class CanDisplayNextHUDObjective;
 
 template <class Event>
 class BSTValueEventSink
@@ -559,7 +559,6 @@ public:
     char pad00[0x28];
 };
 
-class CanDisplayNextHUDObjective;
 
 template <class Event>
 class BSTValueEventSink

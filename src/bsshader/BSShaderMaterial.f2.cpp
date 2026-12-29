@@ -2,16 +2,10 @@
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include <math.h>
+#include "NiPoint2.h"
 
 // @f4 0x14283abc0
 namespace ns_BSShaderMaterial_IsCopy {
-// src: PC_PDB_2019 0x14283abc0
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
 
 
 class BSShaderMaterial : public BSIntrusiveRefCounted

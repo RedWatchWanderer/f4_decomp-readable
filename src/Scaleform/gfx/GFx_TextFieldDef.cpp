@@ -5,6 +5,7 @@
 #include <string.h>
 #include "shared/ArrData.h"
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
+#include "shared/MemoryHeap.h"
 
 // @f4 0x1422f7150
 namespace ns_Scaleform_Alg_LowerBound_Array_GFx_TextKeyMap_KeyMapEntry_2_ArrayDefaultPolicy_uint {
@@ -440,24 +441,6 @@ TextKeyMap* Scaleform_GFx_TextKeyMap_ctor(TextKeyMap* thisPtr)
 
 // @f4 0x1422f74e0
 namespace ns_Scaleform_Array_dtor_TextKeyMap {
-// Global memory heap: its free entry is the thirteenth virtual slot.
-class MemoryHeap
-{
-public:
-    virtual void Reserved00();
-    virtual void Reserved01();
-    virtual void Reserved02();
-    virtual void Reserved03();
-    virtual void Reserved04();
-    virtual void Reserved05();
-    virtual void Reserved06();
-    virtual void Reserved07();
-    virtual void Reserved08();
-    virtual void Reserved09();
-    virtual void Reserved10();
-    virtual void Reserved11();
-    virtual void Free(void* p);
-};
 
 // Pointer to the heap the engine allocates arrays through.
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -584,24 +567,6 @@ void Scaleform_ArrayData_dtor_TextKeyMap(ArrayDataBase* pThis)
 
 // @f4 0x1422f7540
 namespace ns_Scaleform_ArrayDataBase_dtor_TextKeyMap {
-// Global memory heap: its free entry is the thirteenth virtual slot.
-class MemoryHeap
-{
-public:
-    virtual void Reserved00();
-    virtual void Reserved01();
-    virtual void Reserved02();
-    virtual void Reserved03();
-    virtual void Reserved04();
-    virtual void Reserved05();
-    virtual void Reserved06();
-    virtual void Reserved07();
-    virtual void Reserved08();
-    virtual void Reserved09();
-    virtual void Reserved10();
-    virtual void Reserved11();
-    virtual void Free(void* p);
-};
 
 // Pointer to the heap the engine allocates arrays through.
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;

@@ -22,6 +22,11 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "Setting.h"
+#include "BSReadWriteLock.h"
+#include "BSHandleRefObject.h"
+#include "shared/NiTArray.h"
+#include "shared/NiTNewInterface.h"
+#include "shared/NiTObjectArray.h"
 
 // @f4 0x1403ac5d0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -542,7 +547,6 @@ bool TESObjectCELL::EnumReferencesCloseToPointFromInterior(
 
 // @f4 0x1403c8e70
 namespace ns_TESObjectCELL_lambda_0bbbdb01_operator_call {
-class BSReadWriteLock;
 class BaseExtraList;
 class TESObjectLAND;
 class TESObjectREFR;
@@ -569,11 +573,6 @@ extern float fIntHavokWorldSizeSC;
 extern bool bDefaultCOCPlacement_uValue_str;
 extern const float real_45000000;
 
-class BSReadWriteLock {
-public:
-    void LockForRead() { BSReadWriteLock_LockForRead(this); }
-    void UnlockRead() { BSReadWriteLock_UnlockRead(this); }
-};
 
 class BSAutoReadLock {
 public:
@@ -606,20 +605,6 @@ public:
     char pad2[5];
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long *>(&refCount)); }
-    void DecRefCount() {
-        unsigned newRefCount = _InterlockedDecrement(reinterpret_cast<long *>(&refCount));
-        if ((newRefCount & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    unsigned refCount;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -997,32 +982,8 @@ public:
     BSStringPool::Entry* pData;
 };
 
-// src: PDB 1.10.155 (members, the destructor, GetSize, GetAt and its parameter)
-template <class T, class TInterface>
-class NiTArray
-{
-public:
-    virtual ~NiTArray();
 
-    unsigned int GetSize() const { return m_usSize; }
-    const T& GetAt(unsigned int uiIndex) const { return m_pBase[uiIndex]; }
 
-protected:
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
-
-template <class T>
-class NiTNewInterface;
-
-// src: PDB 1.10.155 (base)
-template <class T>
-class NiTObjectArray : public NiTArray<T, NiTNewInterface<T> >
-{
-};
 
 // src: PDB 1.10.155 (base over the shared NiRefObject, virtual slots 2 to 39 with their parameters; the IsNode
 // overload pair in descending slot order)

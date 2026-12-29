@@ -2,9 +2,9 @@
 #include "hkPlanarPrelude.h"
 #include "hkbContext.h"
 #include "hkbGeneratorOutput.h"
+#include "shared/hkbVariableBindingSet.h"
 
 class hkaSkeleton;
-class hkbVariableBindingSet;
 class hkbNodeInfo;
 class hkbCharacterData;
 class hkaSkeletonMapper;

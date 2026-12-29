@@ -1,12 +1,12 @@
 // Functions of shared/tesforms/character/BGSPerk in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140570ef0
 namespace ns_BGSPerk_IsPerkAttainable {
 // src: PC_PDB_2019 0x140570ef0
 // Walks perk conditions; for sex (0x46) runs GetIsSexConditionFunction and keeps the 1.0 result.
 
-class TESObjectREFR;
 
 struct ConditionCheckParams {
 	ConditionCheckParams(TESObjectREFR* apActionRef);

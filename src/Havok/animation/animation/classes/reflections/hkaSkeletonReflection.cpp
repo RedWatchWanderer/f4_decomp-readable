@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x1419b3bc0
 namespace ns_hkaSkeleton_staticClass {
@@ -136,11 +137,6 @@ void cleanupLoadedObjecthkaSkeleton(Object* apArg1)
 namespace ns_getVtablehkaSkeleton {
 // src: PC_PDB_2019 0x1419b3ce0
 
-class hkFinishLoadedObjectFlag {
-public:
-    int m_finishing;
-    hkFinishLoadedObjectFlag() : m_finishing(0) {}
-};
 
 class hkStringPtr {
 public:

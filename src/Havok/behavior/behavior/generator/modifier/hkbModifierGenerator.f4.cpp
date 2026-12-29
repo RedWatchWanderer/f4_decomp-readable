@@ -1,5 +1,6 @@
 // Functions of Havok/behavior/behavior/generator/modifier/hkbModifierGenerator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
 
 // @f4 0x141eef660
 namespace ns_hkbModifierGenerator_ctor {
@@ -18,7 +19,6 @@ public:
     uint64_t unk40;
     uint64_t unk48;
 };
-class hkbGeneratorPartitionInfo { public: hkbGeneratorPartitionInfo(); uint64_t m_a, m_b, m_c, m_d, m_e; };
 class hkbGenerator : public hkbNode {
 public:
     hkbGenerator(hkbNodeType nodeType) : hkbNode(nodeType), m_syncInfo(0) {}

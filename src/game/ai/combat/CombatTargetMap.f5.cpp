@@ -22,6 +22,10 @@
 #include "Setting.h"
 #include <float.h>
 #include <math.h>
+#include "shared/BSPathingLockData.h"
+#include "shared/BSPathingSearchParameters.h"
+#include "shared/BSPathingActorAttributes.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
 
 // @f4 0x141092900
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -432,7 +436,6 @@ float CombatTargetLocationSearch_CalculateActorWidth(float afActorSize, float af
 
 // The private views below follow the PC_PDB_2019 layouts through the last field read.
 class BSPathingAvoidNodeArray;
-class BSPathingLockData;
 class IMovementParameters;
 class BSPathingSolution;
 class CombatPathingSearchArea;
@@ -452,16 +455,6 @@ struct BSPathingRestrictions {
         NiPoint3 Center;
         float fRadius;
     } AreaRestrictions;
-};
-struct BSPathingSearchParameters {
-    float fPreferredCostFactor, fTangentSmoothingFactor;
-    unsigned short uiRetryCount, uiFlags;
-};
-struct BSPathingActorAttributes {
-    float fRadius, fHeight, fFloatHeight;
-    BSPathingLockData* spLockData;
-    unsigned int uiData;
-    unsigned char ucTraversalFlags;
 };
 struct MovementActorAvoidanceParameters {
     BSTArray<unsigned int, BSTSmallArrayHeapAllocator<4> > Actors;
@@ -833,18 +826,8 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<K, V, Table> >
 };
 
 
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
-template <class T> struct BSTSingletonSDMOpStaticBuffer {};
-template <class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
-template <class T, template <class> class Storage>
-struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Storage<T> > > {};
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -857,7 +840,6 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
 
-class Actor;
 extern const float DEG_360_CombatTargetMap; // DEG_360
 extern "C" float fmodf(float, float);
 

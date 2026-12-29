@@ -9,6 +9,8 @@
 #include "shared/ThreadData.h"
 #include "shared/hkCachedHashMap.h"
 #include "shared/hkStringMapOperations.h"
+#include "shared/hkSubString.h"
+#include "havok_base.h"
 
 // @f4 0x141abc570
 namespace ns_hkTrackerTypeTreeCache_getTypeExpressionTree {
@@ -129,10 +131,6 @@ struct hkBool
     char m_bool;
 };
 
-struct hkSubString
-{
-    char m_data[16];
-};
 
 struct hkTrackerTypeTreeNode
 {
@@ -164,10 +162,6 @@ struct hkFreeList
     uint64_t m_numFreeElements;
 };
 
-struct hkReferencedObject
-{
-    char pad00[16];
-};
 
 struct hkTrackerTypeTreeCache : hkReferencedObject
 {
@@ -453,10 +447,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 void hkFreeList_ctor(void* pThis, unsigned __int64 auiA, unsigned __int64 auiB, unsigned __int64 auiC,
                    void* pAllocator, void* pAllocator2);
-struct hkStringMapOperations
-{
-    unsigned char m_uiValue;
-};
 
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(void* pThis, hkStringMapOperations aOperations);
 void hkString_memSet(void* pDest, int aiValue, unsigned __int64 auiSize);
@@ -503,9 +493,6 @@ hkTrackerTypeTreeCache::hkTrackerTypeTreeCache()
 namespace ns_hkStringMap_hkTrackerTypeTreeNode_hkContainerHeapAllocator_ctor {
 // src: PC_PDB_2019 0x141abcae0
 
-struct hkContainerHeapAllocator
-{
-};
 
 class hkTrackerTypeTreeNode
 {

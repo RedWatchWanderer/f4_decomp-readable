@@ -2,17 +2,16 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "BSFixedString.h"
+#include "OBJ_REFR.h"
+#include "shared/BSISoundDescriptor.h"
+#include "shared/BSAudioManager.h"
+#include "shared/BSAudio.h"
 
 class ExtraDataList;
 class TESObjectCELL;
 class TESNPC;
 class TES;
 class Actor;
-struct OBJ_REFR {
-    char positionAndRotation[32];
-    TESBoundObject* pObjectReference;
-    char alignment[8];
-};
 class TESObjectREFR : public TESForm {
 public:
     char referenceBases[152];
@@ -29,13 +28,7 @@ public:
     const CreatureSounds* GetEffectiveCreatureSounds() const;
 };
 class Actor : public TESObjectREFR {};
-class BSISoundDescriptor {
-public:
-    virtual ~BSISoundDescriptor();
-};
 class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor {};
-class BSAudioManager {};
-class BSAudio : public BSAudioManager {};
 class BSSoundHandle {
 public:
     unsigned iSoundID;

@@ -9,6 +9,10 @@
 #include "BSFixedString.h"
 #include "Actor.h"
 #include <string.h>
+#include "NiPoint3A.h"
+#include "OBJ_REFR.h"
+#include "BSHandleRefObject.h"
+#include "IAnimationGraphManagerHolder.h"
 
 // @f4 0x140ce84e0
 namespace ns_BSLoadGameAVObject {
@@ -66,19 +70,7 @@ public:
     unsigned short m_usGrowBy;  // 0x136
 };
 
-// src: PC_PDB_2019 (NiPoint3A / OBJ_REFR)
-class __declspec(align(16)) NiPoint3A
-{
-public:
-    float x, y, z, w;
-};
 
-struct __declspec(align(16)) OBJ_REFR
-{
-    NiPoint3A Angle;                     // 0x00
-    NiPoint3A Location;                  // 0x10
-    class TESBoundObject* pObjectReference;   // 0x20
-};
 
 template <class T>
 class BSTSmartPointer
@@ -89,9 +81,6 @@ public:
     T* pObject;
 };
 
-// src: PC_PDB_2019 vtable bases of TESObjectREFR
-class BSHandleRefObject : public NiRefObject {};
-class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }

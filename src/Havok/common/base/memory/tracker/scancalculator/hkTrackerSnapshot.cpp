@@ -8,30 +8,14 @@
 #include <new>
 #include "hkPlanarPrelude.h"
 #include "BSTArray.h"
+#include "havok_base.h"
 
 // @f4 0x141abba10
 namespace ns_hkTrackerSnapshot_checkConsistent {
 typedef unsigned __int64 hk_size_t;
 
-enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
-struct hkResult
-{
-	hkResult(hkResultEnum e) : m_enum(e) {}
-	hkResult(const hkResult& o) : m_enum(o.m_enum) {}
-	hkResultEnum m_enum;
-};
 
-template <typename T>
-struct hkArrayBase
-{
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-	int getSize() const { return m_size; }
-	const T& operator[](int i) const { return m_data[i]; }
-};
 
-class hkMemoryAllocator;
 
 struct hkMemorySnapshot
 {
@@ -254,7 +238,6 @@ hkTrackerSnapshot::hkTrackerSnapshot(hkMemoryAllocator* mem)
 
 // @f4 0x141abbd30
 namespace ns_hkTrackerSnapshot_ctor_2 {
-class hkMemoryAllocator {};
 
 namespace hkDefaultMemoryTracker {
 struct ClassAlloc {
@@ -396,38 +379,9 @@ void arrayBaseSwap_hkDefaultMemoryTracker_ClassAlloc(SwapItem* a, SwapItem* b)
 namespace ns_hkAlgorithm_quickSortRecursive_hkDefaultMemoryTracker {
 // src: PC_PDB_2019 0x141abbf50
 
-class hkBool {
-    char m_bool;
-public:
-    __forceinline hkBool() {}
-    __forceinline hkBool(bool b) : m_bool(static_cast<char>(b)) {}
-    __forceinline operator bool() const { return m_bool != 0; }
-};
 
-template <typename TYPE, uint32_t INVALID_VALUE, typename DISCRIMINANT>
-struct hkHandle {
-    TYPE m_value;
-    __forceinline hkHandle() {}
-    __forceinline hkHandle& operator=(hkHandle other) {
-        m_value = other.m_value;
-        return *this;
-    }
-};
 
-template <typename T>
-struct hkPadSpu {
-    T m_storage;
-    __forceinline hkPadSpu() {}
-    __forceinline void operator=(T val) { m_storage = val; }
-    __forceinline operator T() const { return m_storage; }
-};
 
-struct __declspec(align(16)) hkVector4f {
-    __m128 m_quad;
-    __forceinline void operator=(const hkVector4f& v) {
-        m_quad = v.m_quad;
-    }
-};
 
 class hkDefaultMemoryTracker { public: struct ClassAlloc { const char* m_typeName; uint64_t m_size; void* m_ptr; int m_flags; }; };
 
@@ -523,13 +477,6 @@ void hkArrayBaseClassAlloc::hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_append
 namespace ns_hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141abc2d0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 struct Elem {
     uint64_t f[4];
@@ -621,14 +568,6 @@ LocalHashSlot* hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_reserve(LocalHashTa
 
 // @f4 0x141abc3e0
 namespace ns_hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_setSize {
-class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
 struct Elem {
     uint8_t unk00[32];
 };

@@ -4,6 +4,7 @@
 #include <type_traits>
 #include <new>
 #include "NiPoint3.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c52eb0
 namespace ns_NiTCBPosKey_CreateFromStream {
@@ -28,23 +29,6 @@ inline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual void Unused08();
-    virtual void Unused10();
-    virtual void Unused18();
-    virtual void Unused20();
-    virtual uint64_t DoRead(void* buffer, uint64_t bytes);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-
-    void Read(void* buffer, uint64_t bytes)
-    {
-        m_uiAbsoluteCurrentPos += DoRead(buffer, bytes);
-    }
-};
 
 class NiSearchPath;
 

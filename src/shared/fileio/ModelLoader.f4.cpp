@@ -21,23 +21,26 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "BSFixedString.h"
+#include "NiPointer.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "SEX.h"
+#include "NiAVObject.h"
+#include "NiPoint3A.h"
+#include "BSTEventSink.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "shared/FixedLengthMemoryManagementPol.h"
+#include "shared/BSStringT.h"
+#include "shared/BSStaticStringT.h"
+#include "shared/IOTask.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/QueuedFile.h"
+#include "TESFileContainer.h"
 
 // @f4 0x1400e1500
 namespace ns_QueuedReference_GetRequestedHandle3D {
-class NiAVObject : public NiRefObject {};
 class NiNode : public NiAVObject {};
 
-template<class T> class NiPointer
-{
-public:
-    NiPointer(T* object = 0) { Attach(object); }
-    NiPointer(const NiPointer& other) { Attach(other.ptr); }
-    ~NiPointer() { if (ptr) ptr->DecRefCount(); }
-    operator T*() const { return ptr; }
-private:
-    void Attach(T* object) { if (object) object->IncRefCount(); ptr = object; }
-    T* ptr;
-};
 
 struct ModelEntry
 {
@@ -85,27 +88,6 @@ NiAVObject* QueuedReference::GetRequestedHandle3D(unsigned int auiIndex) const
 namespace ns_QueuedReference_GetDescription {
 int FormatTextBuffer(char* apBuffer, size_t auiBufferSize, const char* apFormat, ...);
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    volatile long m_uiRefCount;
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(&m_uiRefCount);
-    }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-        {
-            DeleteThis();
-        }
-    }
-};
 
 class TESForm
 {
@@ -399,38 +381,8 @@ public:
     }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-private:
-    T* m_pObject;
-};
 
-class NiAVObject : public NiRefObject {};
 
-class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
 
 struct OBJ_REFR
 {
@@ -473,22 +425,11 @@ public:
     unsigned char cFormType;
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 
@@ -591,7 +532,6 @@ public:
 
 extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;   // ModelLoader::pinstanceS
 
-class HandleManager;
 struct HandleEntry
 {
     uint32_t uiBits;             // +0x00 age bits and the in-use bit, as in a handle
@@ -647,21 +587,8 @@ public:
     MEM_CONTEXT eOldContext;
 };
 
-class FixedLengthMemoryManagementPol;
 
-template <class T, int N, class Policy>
-class BSStringT
-{
-private:
-    // Names inferred from the fixed-capacity storage and its length fields.
-    T cBuffer[N];
-    T* pString;
-    uint16_t sLen;
-    uint16_t sMaxLen;
-};
 
-template <int N>
-class BSStaticStringT : public BSStringT<char, N, FixedLengthMemoryManagementPol> {};
 
 enum IO_TASK_PRIORITY
 {
@@ -671,20 +598,6 @@ enum BS_TASK_STATE
 {
 };
 
-class IOTask
-{
-public:
-    virtual ~IOTask();
-
-    uint64_t iKey;
-    IOTask* pLeft;
-    IOTask* pRight;
-    IOTask** ppRoot;
-    uint64_t uiParentAndBlack;
-    volatile int iRefCount;
-    BS_TASK_STATE eState;
-    bool bPausable;   // const in the pdb
-};
 
 class QueuedChildren;
 
@@ -945,22 +858,11 @@ public:
     unsigned char cFormType;
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 
@@ -1038,7 +940,6 @@ public:
 
 extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;   // ModelLoader::pinstanceS
 
-class HandleManager;
 struct HandleEntry
 {
     uint32_t uiBits;             // +0x00 age bits and the in-use bit, as in a handle
@@ -1094,21 +995,8 @@ public:
     MEM_CONTEXT eOldContext;
 };
 
-class FixedLengthMemoryManagementPol;
 
-template <class T, int N, class Policy>
-class BSStringT
-{
-private:
-    // Names inferred from the fixed-capacity storage and its length fields.
-    T cBuffer[N];
-    T* pString;
-    uint16_t sLen;
-    uint16_t sMaxLen;
-};
 
-template <int N>
-class BSStaticStringT : public BSStringT<char, N, FixedLengthMemoryManagementPol> {};
 
 class BSStringPool
 {
@@ -1365,10 +1253,7 @@ class TESObjectREFR;
 class TESBoundObject;
 class TESWorldSpace;
 class NiNode;
-class NiAVObject;
 class QueuedReference;
-class IOTask;
-class NiPoint3;
 
 class TESForm {
 public:
@@ -1618,7 +1503,6 @@ public:
 };
 
 class TESObjectCELL;
-class NiAVObject;
 class BGSPrimitive;
 class ExtraDataList {
 public:
@@ -1667,7 +1551,6 @@ public:
   BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 
 template <class Handle> class BSPointerHandleManager {
 public:
@@ -1676,7 +1559,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -1817,7 +1699,6 @@ extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase *, void *, unsigned, unsigned) throw();
 
-class FixedLengthMemoryManagementPol;
 template <class CharT, unsigned N, class Pol>
 class BSStringT {
 public:
@@ -1873,7 +1754,6 @@ public:
     T &operator[](uint32_t i) { return static_cast<T *>(data)[i]; }
 };
 
-class NiAVObject;
 class IAnimationGraphManagerHolder {
 public:
     virtual ~IAnimationGraphManagerHolder();
@@ -2094,7 +1974,6 @@ public:
     MEM_CONTEXT eOldContext;
 };
 
-class FixedLengthMemoryManagementPol;
 
 template <class T, int N, class Policy>
 class BSStringT
@@ -2122,15 +2001,6 @@ public:
     long m_uiRefCount;
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 template <class T>
 class NiPointer
@@ -2205,12 +2075,6 @@ public:
     uint8_t cFormType;
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
@@ -2556,7 +2420,6 @@ unsigned BackgroundProcessThread::ThreadProc() {
 
 // @f4 0x1400e3840
 namespace ns_ModelLoader_ctor {
-class MemoryManager;
 class BSThread;
 class ModelLoader;
 
@@ -2730,7 +2593,6 @@ public:
       : iBits(aRhs.iBits) {}
   unsigned iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >
     ObjectRefHandle;
@@ -2741,7 +2603,6 @@ struct HandleEntry {
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   typedef T ObjectType;
@@ -2884,15 +2745,6 @@ public:
     uint8_t pad08[0x18];
 };
 
-class BSHandleRefObject {
-public:
-    virtual void Release(uint32_t flags);
-    virtual void DeleteThis();
-    volatile long refCount;
-    uint32_t pad0c;
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount() { if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0) DeleteThis(); }
-};
 
 class TESObjectCELL {
 public:
@@ -3014,9 +2866,7 @@ template <class K, class V, class KVS> struct BSTScatterTableEntry {
     V value;
     BSTScatterTableEntry* next;
 };
-struct BSTScatterTableDefaultKVStorage {};
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
-template <class E> struct BSTScatterTableHeapAllocator {};
 template <class K, class V, class KVS, class H, class A, int N> struct BSTScatterTableTraits {};
 template <class T> class BSTScatterTableBase;
 
@@ -3121,11 +2971,6 @@ BSTScatterTableBase<BSTScatterTableTraits<K, V, KVS, H, A, N> >::RemoveAtImpl(co
 typedef BSTScatterTableBase<BSTScatterTableTraits<RefHandle, NiPointer<QueuedReference>, BSTScatterTableDefaultKVStorage,
     BSTScatterTableDefaultHashPolicy<RefHandle>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<RefHandle, NiPointer<QueuedReference>, BSTScatterTableDefaultKVStorage> >, 8> > RefTable;
 
-class BSTObjectArenaScrapAllocBase {
-public:
-    BSTObjectArenaScrapAllocBase();
-    void* pAlloc;
-};
 class BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
 public:
     void* Allocate(unsigned int auiSize) const;
@@ -3693,7 +3538,6 @@ public:
     }
 };
 
-class TESForm {public: virtual ~TESForm(); char formData[0x18];};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {public:
   void Release() { DecRefCount(); }
 };
@@ -3703,7 +3547,6 @@ struct HandleEntry {
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
 public:
@@ -4218,24 +4061,7 @@ struct ContextScope {
     }
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long uiRefCount;
-};
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void IncRefCount() {
-        _InterlockedIncrement(&uiRefCount);
-    }
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 class TESForm {
 public:
@@ -4421,7 +4247,6 @@ void QueuedTree::QueueModels()
 
 // @f4 0x1400e5be0
 namespace ns_QueuedTree_DoAttach {
-class HandleManager;
 class BSTreeNode;
 class BSLeafAnimNode;
 
@@ -4688,62 +4513,10 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle
 {
 };
-class HandleManager;
 class ExtraDataList;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    long m_uiRefCount;   // +0x08
-};
 
-// The low 10 bits of the count are references, the rest are handle data.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* const& apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 
 class TESForm
@@ -5079,16 +4852,7 @@ struct MemoryContextScope
     uint32_t saved;
 };
 
-// src: PC_PDB_2019 (TESForm, reduced)
-class TESForm
-{
-public:
-    virtual ~TESForm();
 
-    char m_pad08[0x20 - 0x08];
-};
-
-class NiAVObject;
 
 // src: PC_PDB_2019 (NiPointer<T> over a BSHandleRefObject count)
 template <class T>
@@ -5189,24 +4953,9 @@ public:
     uint32_t uiPrevious;
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if (((uint32_t)_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    uint32_t GetHandleIndex() const { return (uint32_t)m_uiRefCount >> 11; }
-    long m_uiRefCount;
-};
 
-class NiAVObject;
 class TESNPC;
 class QueuedReference;
-class QueuedFile;
 class QueuedHead;
 
 enum IO_TASK_PRIORITY {};
@@ -5242,11 +4991,6 @@ public:
     T* pObject;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* pObject;
-};
 
 template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
 class BSUntypedPointerHandle {
@@ -5260,13 +5004,6 @@ public:
     BSPointerHandle(const BSPointerHandle& arOther) { this->uiHandle = arOther.uiHandle; }
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    char pad08[0x12];
-    uint8_t cFormType;         // 1a
-    char pad1b[0x5];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -5520,7 +5257,6 @@ int BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Add_char(FixedString
 
 // @f4 0x1400e7490
 namespace ns_BSTScatterTableBase_ForEachImpl_QueuedReference {
-class HandleManager;
 class TESObjectCELL;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -5539,24 +5275,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -5846,21 +5564,7 @@ public:
 };
 
 
-class TESFileContainer
-{
-public:
-    void* pFiles;   // guess: name and type
-};
 
-class TESForm : public BaseFormComponent
-{
-public:
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 // Queued I/O work; ModelLoader passes a QueuedReference to IOManager::CancelTask as an IOTask.
 class IOTask
@@ -5892,19 +5596,6 @@ class QueuedReference : public QueuedModel
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        T* pObject = m_pObject;
-        if (pObject)
-            pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 template <class T, class U>
 class BSPointerHandle
@@ -6146,7 +5837,6 @@ BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 6>::~BSTObjectArena()
 namespace ns_BSFaceGenPendingHeadData_dtor {
 class NiNode;
 class TESNPC;
-class TESObjectREFR;
 
 
 class BSFaceGenNiNode : public NiRefObject {
@@ -6154,14 +5844,6 @@ public:
     uint8_t unk010[0x100];
 };
 
-template <class T> class NiPointer {
-public:
-    T* m_pObject;
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-};
 
 namespace BSModelDB {
     struct DBTraits {};
@@ -6235,11 +5917,6 @@ namespace BSResource {
 
 typedef BSResource::RHandleType<ModelEntry, BSResource::EntryDB<BSModelDB::DBTraits> > ModelHandle;
 
-class QueuedFile {
-public:
-    virtual ~QueuedFile();
-    uint8_t unk008[0x58];
-};
 
 class __declspec(novtable) BSFaceGenPendingHeadData : public QueuedFile {
 public:
@@ -6264,7 +5941,6 @@ BSFaceGenPendingHeadData::~BSFaceGenPendingHeadData() {
 // @f4 0x1400eaba0
 namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BSTextureDB_2 {
 class NiTexture;
-template <class T> class NiPointer { public: T* m_pObject; };
 class BSFixedString {
 public:
     const char* data;
@@ -6339,7 +6015,6 @@ BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 2>::Handl
 
 // @f4 0x1400ebb00
 namespace ns_PriorityUpdater_operator_call {
-class HandleManager;
 class TESObjectCELL;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -6358,24 +6033,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -6541,7 +6198,6 @@ BSContainer::ForEachResult PriorityUpdater::operator()(const BSPointerHandle<TES
 // @f4 0x1400ed720
 namespace ns_BSTArray_Clear_BSTextureDB_48 {
 class NiTexture;
-template <class T> class NiPointer { public: T* m_pObject; };
 class BSFixedString {
 public:
     const char* data;
@@ -7244,11 +6900,6 @@ public:
     void* data;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 struct BSTSmartPointerIntrusiveRefCount {
     template <class T>
@@ -7463,11 +7114,6 @@ public:
     void* data;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 struct BSTSmartPointerIntrusiveRefCount {
     template <class T>
@@ -7684,11 +7330,6 @@ public:
     void* data;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 struct BSTSmartPointerIntrusiveRefCount {
     template <class T>
@@ -8097,7 +7738,6 @@ void SlotPool::BSResource_Streamer_ReleaseRequest_BSTSmartPointer(PoolSlot* slot
 // @f4 0x1400f1e50
 namespace ns_BSResource_Streamer_ReleaseRequest_NiTexture {
 class NiTexture;
-template <class T> class NiPointer { public: T* m_pObject; };
 class BSFixedString {
 public:
     const char* data;
@@ -8209,7 +7849,6 @@ void BSResource::Streamer<BSResource::TargetHandle, 1024>::ReleaseRequest(
 // @f4 0x1400f2120
 namespace ns_BSResource_Streamer_ReleaseRequestList_NiTexture {
 class NiTexture;
-template <class T> class NiPointer { public: T* m_pObject; };
 class BSFixedString {
 public:
     const char* data;
@@ -8379,7 +8018,6 @@ public:
   BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
   unsigned iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 struct HandleEntry {
@@ -8388,7 +8026,6 @@ struct HandleEntry {
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   typedef T ObjectType;
@@ -8445,7 +8082,6 @@ public:
     IKeywordFormBase kKeywords;
 };
 
-enum SEX { SEX_MALE = 0, SEX_FEMALE = 1 };
 
 class Actor
 {

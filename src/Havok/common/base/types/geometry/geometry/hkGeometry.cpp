@@ -3,6 +3,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "havok_base.h"
 
 // @f4 0x14182f120
 namespace ns_hkGeometry_ctor_hkFinishLoadedObjectFlag {
@@ -45,13 +46,6 @@ int hkGeometry_clear(Object* apArg1)
 
 // @f4 0x14182f150
 namespace ns_hkGeometry_isValid {
-class hkBool
-{
-public:
-    hkBool(bool value) : m_bool(static_cast<char>(value)) {}
-
-    char m_bool;
-};
 
 __declspec(align(16)) class hkVector4f
 {
@@ -66,23 +60,7 @@ public:
     }
 };
 
-template <class T>
-struct hkArray
-{
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 
-    int getSize() const { return m_size; }
-    const T& operator[](int index) const { return m_data[index]; }
-};
-
-class hkReferencedObject
-{
-public:
-    const void* const* vtable;
-    uint32_t m_memSizeAndRefCount;
-};
 
 struct hkGeometry : public hkReferencedObject
 {

@@ -9,54 +9,19 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141aabf00
 namespace ns_hkDisplayTaperedCapsule_ctor {
-// src: PC_PDB_2019 0x141aabf00
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-    void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
-    void setZero() { m_quad = _mm_setzero_ps(); }
-};
 
 extern hkVector4f g_vectorfConstants_29_m128_f32_0; // (1,0,0,0)
 extern hkVector4f g_vectorfConstants_30_m128_f32_0; // (0,1,0,0)
 extern hkVector4f g_vectorfConstants_31_m128_f32_0; // (0,0,1,0)
 
-class hkRotationf
-{
-public:
-    hkVector4f m_col0, m_col1, m_col2;
-};
 
-class hkTransformf
-{
-public:
-    hkRotationf m_rotation;
-    hkVector4f m_translation;
-    void setIdentity()
-    {
-        m_rotation.m_col0 = g_vectorfConstants_29_m128_f32_0;
-        m_rotation.m_col1 = g_vectorfConstants_30_m128_f32_0;
-        m_rotation.m_col2 = g_vectorfConstants_31_m128_f32_0;
-        m_translation.setZero();
-    }
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    hkReferencedObject() { m_header = 0xFFFF0001; }
-    unsigned int m_header; // m_memSizeAndFlags / m_referenceCount
-};
 
 class hkGeometry;
 enum hkDisplayGeometryType { HK_DISPLAY_TAPERED_CAPSULE = 10 };

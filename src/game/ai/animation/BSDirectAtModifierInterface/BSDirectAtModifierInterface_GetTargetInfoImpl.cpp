@@ -1,13 +1,13 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "stddef.h"
+#include "BSFixedString.h"
+#include "shared/HandleManager.h"
+#include "hkbContext.h"
 
 class TESObjectREFR;
 class Actor;
 class NiAVObject;
-class BSFixedString;
-class HandleManager;
-class hkQsTransformf;
 
 class NiPoint3
 {
@@ -197,22 +197,6 @@ class hkbNodeInternalStateInfo;
 class hkbPhysicsInterface;
 class hkbAttachmentManager;
 
-class hkbContext
-{
-public:
-    hkbCharacter* m_character;
-    hkbBehaviorGraph* m_rootBehavior;
-    hkbBehaviorGraph* m_behavior;
-    const hkPointerMap<const hkbNode*, int, hkContainerHeapAllocator>* m_nodeToIndexMap;
-    hkbEventQueue* m_eventQueue;
-    hkbSharedEventQueue* m_sharedEventQueue;
-    hkbGeneratorOutputListener* m_generatorOutputListener;
-    hkbSyncVariableSetup* m_syncVariableSetup;
-    hkBool m_eventTriggeredTransition;
-    hkPointerMap<short, const hkbNodeInternalStateInfo*, hkContainerHeapAllocator>* m_nodeIdToInternalState;
-    hkRefPtr<hkbPhysicsInterface> m_physicsInterface;
-    hkbAttachmentManager* m_attachmentManager;
-};
 static_assert(sizeof(hkbContext) == 96, "hkbContext is 96 bytes");
 static_assert(offsetof(Actor, currentProcess) == 0x300, "Actor::currentProcess");
 static_assert(offsetof(TESObjectREFR, extraList) == 0x100, "TESObjectREFR::extraList");

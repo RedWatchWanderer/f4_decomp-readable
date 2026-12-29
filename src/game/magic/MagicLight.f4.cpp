@@ -4,10 +4,10 @@
 #include <stddef.h>
 #include "BSTArray.h"
 #include <new>
+#include "MemoryManager.h"
 
 // @f4 0x140c6a630
 namespace ns_MagicLight_Init {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);

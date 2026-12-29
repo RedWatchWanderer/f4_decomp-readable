@@ -11,6 +11,7 @@
 #include "shared/Matrix.h"
 #include "shared/ObjectSlot.h"
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
+#include "shared/Filter.h"
 
 // @f4 0x1422d0be0
 namespace ns_Scaleform_Ptr_Scaleform_Render_ImageBase_ctor_Render_DrawableImage {
@@ -5871,10 +5872,6 @@ struct Object
     virtual void unknown008();
 };
 
-struct ObjectSlot
-{
-    Object* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_DrawableImage_ctor_2(ObjectSlot* slot, Object* object)
 {
@@ -5920,10 +5917,6 @@ struct Object
     virtual void unknown008();
 };
 
-struct ObjectSlot
-{
-    Object* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_ImageBase_ctor_Render_DrawableImage_2(ObjectSlot* slot, Object* object)
 {
@@ -9447,7 +9440,6 @@ void* Scaleform_Render_DICommand_scalar_deleting_dtor(Object* apArg1, int apArg2
 
 // @f4 0x1422d7580
 namespace ns_Scaleform_Render_DICommand_ApplyFilter_scalar_deleting_dtor {
-struct Filter;
 
 struct RefCounted
 {

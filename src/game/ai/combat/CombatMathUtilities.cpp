@@ -30,6 +30,9 @@
 #include "shared/RegistryKey.h"
 #include "shared/SphereShape.h"
 #include "shared/Vector3.h"
+#include "NiPoint4.h"
+#include "Actor.h"
+#include "shared/Shape.h"
 
 // @f4 0x1408c4480
 namespace ns_CombatMathUtilities_lambda_3917b636_operator_call {
@@ -88,23 +91,6 @@ namespace DirectX
 extern const __m128 DirectX_g_XMIdentityR2;  // DirectX::g_XMIdentityR2 { 0, 0, 1, 0 }
 extern const __m128 DirectX_g_XMNegateX;  // DirectX::g_XMNegateX { -1, 1, 1, 1 }
 
-class NiPoint3 {
-public:
-    float x, y, z;
-
-    NiPoint3() {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-
-    NiPoint3 operator+(const NiPoint3& rhs) const {
-        return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-    }
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-    NiPoint3 operator*(float scale) const {
-        return NiPoint3(x * scale, y * scale, z * scale);
-    }
-};
 
 // 3x3 rotation stored as three 16-byte rows (x, y, z, pad).
 class NiMatrix3 {
@@ -868,34 +854,6 @@ namespace CombatMathUtilities
     };
 }
 
-// src: PDB 1.10.155 (the constructors, the copy assignment, parameter names, members at their offsets, static members, the size, 0x10)
-class NiPoint4
-{
-public:
-    struct NiPoint4Struct
-    {
-        float x;
-        float y;
-        float z;
-        float w;
-    };
-
-    NiPoint4(const NiPoint4& arRhs);
-    NiPoint4(__m128);
-    NiPoint4(const NiPoint3& pt, float fW);
-    NiPoint4(float fX, float fY, float fZ, float fW);
-    NiPoint4();
-
-    const NiPoint4& operator=(const NiPoint4& arRhs);
-
-    static const NiPoint4 ZERO;
-
-    union
-    {
-        NiPoint4::NiPoint4Struct v;
-        float m_pt[4];
-    };
-};
 
 // src: PDB 1.10.155 (the class, constructors with their parameter names, members at their offsets, static members, the size, 0x30)
 class NiMatrix3
@@ -1273,15 +1231,7 @@ namespace ns_CombatMathUtilities_CreateMovingCapsule {
 extern "C" uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule;
 
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    NiPoint3& operator=(const NiPoint3& rhs) { x = rhs.x; y = rhs.y; z = rhs.z; return *this; }
-};
 extern const NiPoint3 NiPoint3_ZERO;
-class Actor;
 
 namespace CombatMathUtilities {
 
@@ -5200,52 +5150,6 @@ Vec3* GetNestedSupportDiff(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
 // @f4 0x140920d30
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_Point_2 {
 
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& r) : x(r.x), y(r.y), z(r.z) {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-    NiPoint3 operator+(const NiPoint3& rhs) const {
-        return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-    }
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-    NiPoint3& operator+=(const NiPoint3& rhs) {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-    NiPoint3 operator*(float s) const {
-        return NiPoint3(x * s, y * s, z * s);
-    }
-    float Dot(const NiPoint3& rhs) const {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-    float Unitize() {
-        float len = sqrtf(x * x + y * y + z * z);
-        if (len > 1e-6f) {
-            float inv = 1.0f / len;
-            x *= inv;
-            y *= inv;
-            z *= inv;
-        } else {
-            x = 0.0f;
-            y = 0.0f;
-            z = 0.0f;
-        }
-        return len;
-    }
-};
 
 namespace CombatMathUtilities {
 
@@ -5370,29 +5274,6 @@ NiPoint3 CalculateSupport<
 
 // @f4 0x140920f10
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_3 {
-struct NiPoint3
-{
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-
-    float Dot(const NiPoint3& other) const { return x * other.x + y * other.y + z * other.z; }
-
-    NiPoint3& operator+=(const NiPoint3& other)
-    {
-        x += other.x;
-        y += other.y;
-        z += other.z;
-        return *this;
-    }
-
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-
-    NiPoint3 operator-(const NiPoint3& other) const { return NiPoint3(x - other.x, y - other.y, z - other.z); }
-
-    float x;
-    float y;
-    float z;
-};
 
 struct BoxExtents
 {
@@ -6474,52 +6355,6 @@ Vec3* GetNestedSupportDiff(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
 // @f4 0x140923260
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Point_2 {
 
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& r) : x(r.x), y(r.y), z(r.z) {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-    NiPoint3 operator+(const NiPoint3& rhs) const {
-        return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-    }
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-    NiPoint3& operator+=(const NiPoint3& rhs) {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-    NiPoint3 operator*(float s) const {
-        return NiPoint3(x * s, y * s, z * s);
-    }
-    float Dot(const NiPoint3& rhs) const {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-    float Unitize() {
-        float len = sqrtf(x * x + y * y + z * z);
-        if (len > 1e-6f) {
-            float inv = 1.0f / len;
-            x *= inv;
-            y *= inv;
-            z *= inv;
-        } else {
-            x = 0.0f;
-            y = 0.0f;
-            z = 0.0f;
-        }
-        return len;
-    }
-};
 
 namespace CombatMathUtilities {
 
@@ -7790,52 +7625,6 @@ Vec3* GetNestedSupportDiff(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
 // @f4 0x1409256c0
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_Point_2 {
 
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& r) : x(r.x), y(r.y), z(r.z) {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-    NiPoint3 operator+(const NiPoint3& rhs) const {
-        return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-    }
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-    NiPoint3& operator+=(const NiPoint3& rhs) {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-    NiPoint3 operator*(float s) const {
-        return NiPoint3(x * s, y * s, z * s);
-    }
-    float Dot(const NiPoint3& rhs) const {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-    float Unitize() {
-        float len = sqrtf(x * x + y * y + z * z);
-        if (len > 1e-6f) {
-            float inv = 1.0f / len;
-            x *= inv;
-            y *= inv;
-            z *= inv;
-        } else {
-            x = 0.0f;
-            y = 0.0f;
-            z = 0.0f;
-        }
-        return len;
-    }
-};
 
 namespace CombatMathUtilities {
 
@@ -9081,52 +8870,6 @@ Vec3* GetNestedSupportDiff(Vec3* out, LocalA* a, LocalB* b, const Vec3* dir) {
 // @f4 0x140927b20
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Point_2 {
 
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& r) : x(r.x), y(r.y), z(r.z) {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-    NiPoint3 operator+(const NiPoint3& rhs) const {
-        return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-    }
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-    NiPoint3& operator+=(const NiPoint3& rhs) {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-    NiPoint3 operator*(float s) const {
-        return NiPoint3(x * s, y * s, z * s);
-    }
-    float Dot(const NiPoint3& rhs) const {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-    float Unitize() {
-        float len = sqrtf(x * x + y * y + z * z);
-        if (len > 1e-6f) {
-            float inv = 1.0f / len;
-            x *= inv;
-            y *= inv;
-            z *= inv;
-        } else {
-            x = 0.0f;
-            y = 0.0f;
-            z = 0.0f;
-        }
-        return len;
-    }
-};
 
 namespace CombatMathUtilities {
 
@@ -9602,57 +9345,7 @@ Vector3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Point_3(Vecto
 
 // @f4 0x140928580
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point {
-class NiMatrix3 {
-public:
-    float entry[3][4];
-};
 
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& r) : x(r.x), y(r.y), z(r.z) {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-    NiPoint3 operator+(const NiPoint3& rhs) const {
-        return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-    }
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-    NiPoint3& operator+=(const NiPoint3& rhs) {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-    NiPoint3 operator*(float s) const {
-        return NiPoint3(x * s, y * s, z * s);
-    }
-    float Dot(const NiPoint3& rhs) const {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-    float Unitize() {
-        float len = sqrtf(x * x + y * y + z * z);
-        if (len > 1e-6f) {
-            float inv = 1.0f / len;
-            x *= inv;
-            y *= inv;
-            z *= inv;
-        } else {
-            x = 0.0f;
-            y = 0.0f;
-            z = 0.0f;
-        }
-        return len;
-    }
-};
 
 namespace CombatMathUtilities {
 
@@ -10053,57 +9746,7 @@ NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Point_Cone(
 
 // @f4 0x140928fe0
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_HalfSpace {
-class __declspec(align(16)) NiMatrix3 {
-public:
-    float entry[3][4];
-};
 
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& r) : x(r.x), y(r.y), z(r.z) {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-    NiPoint3 operator+(const NiPoint3& rhs) const {
-        return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-    }
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-    NiPoint3& operator+=(const NiPoint3& rhs) {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-    NiPoint3 operator*(float s) const {
-        return NiPoint3(x * s, y * s, z * s);
-    }
-    float Dot(const NiPoint3& rhs) const {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-    float Unitize() {
-        float len = sqrtf(x * x + y * y + z * z);
-        if (len > 1e-6f) {
-            float inv = 1.0f / len;
-            x *= inv;
-            y *= inv;
-            z *= inv;
-        } else {
-            x = 0.0f;
-            y = 0.0f;
-            z = 0.0f;
-        }
-        return len;
-    }
-};
 
 namespace CombatMathUtilities {
 
@@ -10614,27 +10257,6 @@ Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
 
 // @f4 0x140929ef0
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_AABB_3 {
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    float Dot(const NiPoint3& other) const { return x * other.x + y * other.y + z * other.z; }
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    NiPoint3 operator-(const NiPoint3& o) const { return NiPoint3(x - o.x, y - o.y, z - o.z); }
-    NiPoint3& operator+=(const NiPoint3& other)
-    {
-        x += other.x;
-        y += other.y;
-        z += other.z;
-        return *this;
-    }
-};
 
 // Point shape: support point is the point itself.
 struct PointShape
@@ -11151,35 +10773,6 @@ Vec3 CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_4(void* owner, con
 
 // @f4 0x14092d550
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_4 {
-// Minkowski difference support mapping for swept AABB vs normalized-base dual-swept shape  // src: reasoned
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float xVal, float yVal, float zVal) : x(xVal), y(yVal), z(zVal) {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-
-    NiPoint3& operator+=(const NiPoint3& rhs) {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-
-    float Dot(const NiPoint3& rhs) const {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-};
 
 // src: reasoned
 struct SweptAabbShape;
@@ -11226,35 +10819,6 @@ NiPoint3 ComputeSweptAabbNormalizedDualSweptMinkowskiSupport(
 
 // @f4 0x14092d6d0
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_4 {
-// Minkowski difference support mapping for swept AABB vs convex dual-swept shape  // src: reasoned
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float xVal, float yVal, float zVal) : x(xVal), y(yVal), z(zVal) {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-
-    NiPoint3& operator+=(const NiPoint3& rhs) {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-
-    float Dot(const NiPoint3& rhs) const {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-};
 
 // src: reasoned
 struct SweptAabbShape;
@@ -11301,35 +10865,6 @@ NiPoint3 ComputeSweptAabbConvexDualSweptMinkowskiSupport(
 
 // @f4 0x14092d850
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_4 {
-// Minkowski difference support mapping for swept AABB vs dual-swept shape  // src: reasoned
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float xVal, float yVal, float zVal) : x(xVal), y(yVal), z(zVal) {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-
-    NiPoint3& operator+=(const NiPoint3& rhs) {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-
-    float Dot(const NiPoint3& rhs) const {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-};
 
 // src: reasoned
 struct SweptAabbShape;
@@ -11787,17 +11322,6 @@ Vector3 CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_6(Object*
 
 // @f4 0x14092e5e0
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Point_6 {
-struct NiPoint3
-{
-    float x, y, z;
-
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-
-    NiPoint3 operator-(const NiPoint3& other) const
-    {
-        return NiPoint3(x - other.x, y - other.y, z - other.z);
-    }
-};
 
 namespace CombatMathUtilities
 {
@@ -15227,24 +14751,6 @@ Vec3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_Point_6(Vec3* result,
 
 // @f4 0x140934500
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_4 {
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-
-    float Dot(const NiPoint3& rhs) const { return x * rhs.x + y * rhs.y + z * rhs.z; }
-
-    NiPoint3& operator+=(const NiPoint3& rhs)
-    {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-};
 
 // Inner convex shape swept along an offset (0x30 bytes).
 struct SweptCore
@@ -16486,57 +15992,7 @@ Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
 
 // @f4 0x140936670
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_AABB_4 {
-class NiMatrix3 {
-public:
-    float entry[3][4];
-};
 
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& r) : x(r.x), y(r.y), z(r.z) {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-    NiPoint3 operator+(const NiPoint3& rhs) const {
-        return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-    }
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-    NiPoint3& operator+=(const NiPoint3& rhs) {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-    NiPoint3 operator*(float s) const {
-        return NiPoint3(x * s, y * s, z * s);
-    }
-    float Dot(const NiPoint3& rhs) const {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-    float Unitize() {
-        float len = sqrtf(x * x + y * y + z * z);
-        if (len > 1e-6f) {
-            float inv = 1.0f / len;
-            x *= inv;
-            y *= inv;
-            z *= inv;
-        } else {
-            x = 0.0f;
-            y = 0.0f;
-            z = 0.0f;
-        }
-        return len;
-    }
-};
 
 namespace CombatMathUtilities {
 
@@ -17180,27 +16636,6 @@ Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
 
 // @f4 0x140937810
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_Cone_5 {
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    float Dot(const NiPoint3& other) const { return x * other.x + y * other.y + z * other.z; }
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    NiPoint3 operator-(const NiPoint3& o) const { return NiPoint3(x - o.x, y - o.y, z - o.z); }
-    NiPoint3& operator+=(const NiPoint3& other)
-    {
-        x += other.x;
-        y += other.y;
-        z += other.z;
-        return *this;
-    }
-};
 
 // Point shape: support point is the point itself.
 struct PointShape
@@ -17486,34 +16921,6 @@ Vec3 CombatMathUtilities_CalculateSupport_SweptShape_Point_Capsule_6(const Plane
 
 // @f4 0x140937df0
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_Cone_6 {
-struct NiPoint3 {
-    NiPoint3() {}
-    NiPoint3(float xValue, float yValue, float zValue) : x(xValue), y(yValue), z(zValue) {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    NiPoint3 operator-(const NiPoint3& other) const { return NiPoint3(x - other.x, y - other.y, z - other.z); }
-    NiPoint3& operator+=(const NiPoint3& other)
-    {
-        x += other.x;
-        y += other.y;
-        z += other.z;
-        return *this;
-    }
-    float Dot(const NiPoint3& other) const { return x * other.x + y * other.y + z * other.z; }
-
-    float x;
-    float y;
-    float z;
-};
 
 struct BoundsPlane {
     uint64_t field_0000;
@@ -17694,26 +17101,6 @@ CombatMathUtilities::NiPoint3* CombatMathUtilities_CalculateSupport_CombatMathUt
 
 // @f4 0x1409383b0
 namespace ns_CombatMathUtilities_CalculateSupport_AABB_SweptShape {
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    NiPoint3 operator-(const NiPoint3& o) const { return NiPoint3(x - o.x, y - o.y, z - o.z); }
-    NiPoint3& operator+=(const NiPoint3& o)
-    {
-        x += o.x;
-        y += o.y;
-        z += o.z;
-        return *this;
-    }
-    float Dot(const NiPoint3& o) const { return x * o.x + y * o.y + z * o.z; }
-};
 
 // Axis-aligned box shape: support point is the corner furthest along the direction.
 struct BoxShape
@@ -17757,52 +17144,6 @@ NiPoint3 CombatMathUtilities_CalculateSupport_AABB_SweptShape(const BoxShape& a,
 // @f4 0x140938590
 namespace ns_CombatMathUtilities_CalculateSupport_AABB_SweptShape_Box {
 
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& r) : x(r.x), y(r.y), z(r.z) {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-    NiPoint3 operator+(const NiPoint3& rhs) const {
-        return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-    }
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-    NiPoint3& operator+=(const NiPoint3& rhs) {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-    NiPoint3 operator*(float s) const {
-        return NiPoint3(x * s, y * s, z * s);
-    }
-    float Dot(const NiPoint3& rhs) const {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-    float Unitize() {
-        float len = sqrtf(x * x + y * y + z * z);
-        if (len > 1e-6f) {
-            float inv = 1.0f / len;
-            x *= inv;
-            y *= inv;
-            z *= inv;
-        } else {
-            x = 0.0f;
-            y = 0.0f;
-            z = 0.0f;
-        }
-        return len;
-    }
-};
 
 namespace CombatMathUtilities {
 
@@ -17987,27 +17328,6 @@ Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
 
 // @f4 0x140938910
 namespace ns_CombatMathUtilities_CalculateSupport_AABB_SweptShape_Cone {
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    float Dot(const NiPoint3& other) const { return x * other.x + y * other.y + z * other.z; }
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    NiPoint3 operator-(const NiPoint3& other) const { return NiPoint3(x - other.x, y - other.y, z - other.z); }
-    NiPoint3& operator+=(const NiPoint3& other)
-    {
-        x += other.x;
-        y += other.y;
-        z += other.z;
-        return *this;
-    }
-};
 
 // Axis-aligned box shape: support point is the corner facing the direction.
 struct BoxShape
@@ -18182,24 +17502,6 @@ Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
 
 // @f4 0x140938fc0
 namespace ns_CombatMathUtilities_CalculateSupport_AABB_SweptShape_2 {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float px, float py, float pz) : x(px), y(py), z(pz) {}
-
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    NiPoint3& operator+=(const NiPoint3& other)
-    {
-        x += other.x;
-        y += other.y;
-        z += other.z;
-        return *this;
-    }
-    float Dot(const NiPoint3& other) const { return x * other.x + y * other.y + z * other.z; }
-};
 
 // Axis-aligned box shape: the corner furthest along a direction is its support point.
 struct BoxShape {
@@ -18900,35 +18202,6 @@ Vec3 CombatMathUtilities_CalculateSupport_Box_SweptShape(void* owner, const Plac
 
 // @f4 0x14093a030
 namespace ns_CombatMathUtilities_CalculateSupport_Box_SweptShape_Capsule {
-// Minkowski difference support mapping for scaled convex shape vs normalized-base dual-swept shape  // src: reasoned
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float xVal, float yVal, float zVal) : x(xVal), y(yVal), z(zVal) {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-
-    NiPoint3& operator+=(const NiPoint3& rhs) {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-
-    float Dot(const NiPoint3& rhs) const {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-};
 
 // src: reasoned
 struct ScaledConvexShape;
@@ -18975,35 +18248,6 @@ NiPoint3 ComputeScaledConvexNormalizedDualSweptMinkowskiSupport(
 
 // @f4 0x14093a1b0
 namespace ns_CombatMathUtilities_CalculateSupport_Box_SweptShape_Cone {
-// Minkowski difference support mapping for scaled convex shape vs convex dual-swept shape  // src: reasoned
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float xVal, float yVal, float zVal) : x(xVal), y(yVal), z(zVal) {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-
-    NiPoint3& operator+=(const NiPoint3& rhs) {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-
-    float Dot(const NiPoint3& rhs) const {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-};
 
 // src: reasoned
 struct ScaledConvexShape;
@@ -19050,35 +18294,6 @@ NiPoint3 ComputeScaledConvexVsConvexDualSweptMinkowskiSupport(
 
 // @f4 0x14093a330
 namespace ns_CombatMathUtilities_CalculateSupport_Box_SweptShape_HalfSpace {
-// Minkowski difference support mapping for scaled convex shape vs dual-swept shape  // src: reasoned
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float xVal, float yVal, float zVal) : x(xVal), y(yVal), z(zVal) {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-
-    NiPoint3& operator+=(const NiPoint3& rhs) {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-
-    float Dot(const NiPoint3& rhs) const {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-};
 
 // src: reasoned
 struct ScaledConvexShape;
@@ -19762,35 +18977,6 @@ Vec3 CombatMathUtilities_CalculateSupport_Capsule_SweptShape_Box(void* owner, co
 
 // @f4 0x14093b5f0
 namespace ns_CombatMathUtilities_CalculateSupport_Capsule_SweptShape {
-// Minkowski difference support mapping for normalized convex shape vs normalized dual-swept shape  // src: reasoned
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float xVal, float yVal, float zVal) : x(xVal), y(yVal), z(zVal) {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-
-    NiPoint3& operator+=(const NiPoint3& rhs) {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-
-    float Dot(const NiPoint3& rhs) const {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-};
 
 // src: reasoned
 struct NormalizedBaseShape {
@@ -19833,35 +19019,6 @@ NiPoint3 ComputeNormalizedVsNormalizedDualSweptMinkowskiSupport(
 
 // @f4 0x14093b770
 namespace ns_CombatMathUtilities_CalculateSupport_Capsule_SweptShape_Cone {
-// Minkowski difference support mapping for normalized convex shape vs convex dual-swept shape  // src: reasoned
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float xVal, float yVal, float zVal) : x(xVal), y(yVal), z(zVal) {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-
-    NiPoint3& operator+=(const NiPoint3& rhs) {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-
-    float Dot(const NiPoint3& rhs) const {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-};
 
 // src: reasoned
 struct NormalizedShapeA;
@@ -19908,35 +19065,6 @@ NiPoint3 ComputeNormalizedConvexVsConvexDualSweptMinkowskiSupport(
 
 // @f4 0x14093b8f0
 namespace ns_CombatMathUtilities_CalculateSupport_Capsule_SweptShape_HalfSpace {
-// Minkowski difference support mapping for normalized convex shape vs dual-swept shape  // src: reasoned
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float xVal, float yVal, float zVal) : x(xVal), y(yVal), z(zVal) {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-
-    NiPoint3& operator+=(const NiPoint3& rhs) {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-
-    float Dot(const NiPoint3& rhs) const {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-};
 
 // src: reasoned
 struct NormalizedShapeA;
@@ -20576,35 +19704,6 @@ Vec3 CombatMathUtilities_CalculateSupport_Cone_SweptShape_Box(void* owner, const
 
 // @f4 0x14093ccf0
 namespace ns_CombatMathUtilities_CalculateSupport_Cone_SweptShape_Capsule {
-// Minkowski difference support mapping for convex shape vs normalized dual-swept shape  // src: reasoned
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float xVal, float yVal, float zVal) : x(xVal), y(yVal), z(zVal) {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-
-    NiPoint3& operator+=(const NiPoint3& rhs) {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-
-    float Dot(const NiPoint3& rhs) const {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-};
 
 // src: reasoned
 struct ConvexShapeA;
@@ -20651,35 +19750,6 @@ NiPoint3 ComputeConvexVsNormalizedDualSweptMinkowskiSupport(
 
 // @f4 0x14093ce70
 namespace ns_CombatMathUtilities_CalculateSupport_Cone_SweptShape {
-// Minkowski difference support mapping for convex shape vs convex dual-swept shape  // src: reasoned
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float xVal, float yVal, float zVal) : x(xVal), y(yVal), z(zVal) {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-
-    NiPoint3& operator+=(const NiPoint3& rhs) {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-
-    float Dot(const NiPoint3& rhs) const {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-};
 
 // src: reasoned
 struct ConvexBaseShape {
@@ -20722,35 +19792,6 @@ NiPoint3 ComputeConvexVsConvexDualSweptMinkowskiSupport(
 
 // @f4 0x14093cff0
 namespace ns_CombatMathUtilities_CalculateSupport_Cone_SweptShape_HalfSpace {
-// Minkowski difference support mapping for GJK collision shapes  // src: reasoned
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float xVal, float yVal, float zVal) : x(xVal), y(yVal), z(zVal) {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-
-    NiPoint3& operator+=(const NiPoint3& rhs) {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-
-    float Dot(const NiPoint3& rhs) const {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-};
 
 struct ConvexShapeA;
 struct SweptBaseShape {
@@ -21297,7 +20338,6 @@ struct Point3 {
     float z;
 };
 
-struct Shape;
 
 // The point of a shape that lies furthest along a direction.
 Point3 CombatMathUtilities_CalculateSupport_HalfSpace(const Shape& shape, const Point3& direction);
@@ -21422,35 +20462,6 @@ Vec3 CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Box(void* owner, 
 
 // @f4 0x14093e3b0
 namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Capsule {
-// Minkowski difference support mapping for swept base shape vs normalized dual-swept shape  // src: reasoned
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float xVal, float yVal, float zVal) : x(xVal), y(yVal), z(zVal) {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-
-    NiPoint3& operator+=(const NiPoint3& rhs) {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-
-    float Dot(const NiPoint3& rhs) const {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-};
 
 // src: reasoned
 struct SweptBaseShapeA;
@@ -21497,35 +20508,6 @@ NiPoint3 ComputeSweptBaseVsNormalizedDualSweptMinkowskiSupport(
 
 // @f4 0x14093e530
 namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Cone {
-// Minkowski difference support mapping for swept base shape vs convex dual-swept shape  // src: reasoned
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float xVal, float yVal, float zVal) : x(xVal), y(yVal), z(zVal) {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-
-    NiPoint3& operator+=(const NiPoint3& rhs) {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-
-    float Dot(const NiPoint3& rhs) const {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-};
 
 // src: reasoned
 struct SweptBaseShapeA;
@@ -21572,35 +20554,6 @@ NiPoint3 ComputeSweptBaseVsConvexDualSweptMinkowskiSupport(
 
 // @f4 0x14093e6b0
 namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape {
-// Minkowski difference support mapping for swept base shape vs dual-swept shape  // src: reasoned
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float xVal, float yVal, float zVal) : x(xVal), y(yVal), z(zVal) {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    NiPoint3 operator-() const {
-        return NiPoint3(-x, -y, -z);
-    }
-
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-
-    NiPoint3& operator+=(const NiPoint3& rhs) {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-
-    float Dot(const NiPoint3& rhs) const {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-};
 
 // src: reasoned
 struct SweptBaseShape {

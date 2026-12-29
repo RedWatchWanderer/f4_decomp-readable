@@ -17,6 +17,9 @@
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableEntry.h"
 #include "shared/TableEntry.h"
+#include "shared/NiBinaryStream.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "NiObject.h"
 
 // @f4 0x141b94990
 namespace ns_NiObject_CreateClone {
@@ -97,25 +100,7 @@ namespace ns_NiObject_RegisterStreamables {
 // Private stand-ins until include/ has the types.
 class NiObject;
 
-// Gamebryo's binary stream (layout after CommonLibF4 NiBinaryStream.h).
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual size_t DoWrite(const void* buffer, size_t bytes);   // src: CommonLibF4 NiBinaryStream.h, slot 06
 
-    // Writes the bytes and advances the stream's position by what was written.
-    void Write(const void* buffer, size_t bytes) { absoluteCurrentPos += DoWrite(buffer, bytes); }
-
-    size_t absoluteCurrentPos;   // src: CommonLibF4 NiBinaryStream.h
-};
-
-class BSFixedString;
 
 // Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
@@ -393,9 +378,6 @@ void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiData, unsigned int au
 
 class NiObject;
 
-struct NoOpPreviousValueFunctor
-{
-};
 
 struct ProcessMapKernel_141b94ce0
 {
@@ -1405,7 +1387,6 @@ namespace BSCRC32 {
 }
 
 // src: PC_PDB_2019
-class NiObject;
 
 // src: PC_PDB_2019
 template <class Key>

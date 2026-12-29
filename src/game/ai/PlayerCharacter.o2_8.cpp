@@ -2,6 +2,8 @@
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_PlayerCharacter
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpThreadSafetyCheck.h"
 extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison_PlayerCharacter[16 * 4];
 
 // @f4 0x140e9a370
@@ -11,15 +13,7 @@ namespace ns_PlayerCharacter_ProcessInWater {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_PlayerCharacter
 
 struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyId : hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant> {};
 
-class hknpBody {
-public:
-    hkTransformf m_transform;
-    hkUint32 m_flags;
-    hkUint32 m_collisionFilterInfo;
-    unsigned char m_remainingBodyState[0x48];
-};
 
 class hknpWorld;
 class hknpMotionManager;
@@ -30,11 +24,6 @@ public:
     hkArray<hknpBody> m_bodies;
 };
 
-class hknpThreadSafetyCheck {
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 class hknpWorld : public hkReferencedObject {
 public:

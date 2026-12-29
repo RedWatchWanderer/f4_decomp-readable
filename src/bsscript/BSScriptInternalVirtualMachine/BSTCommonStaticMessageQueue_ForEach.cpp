@@ -1,6 +1,7 @@
 #include "f4_common.h"
+#include "shared/BSStorage.h"
+#include "shared/BSTMessageQueue.h"
 
-class BSStorage;
 
 namespace BSContainer
 {
@@ -54,12 +55,6 @@ namespace BSTLocklessQueue
     };
 }
 
-template <class T>
-class BSTMessageQueue
-{
-public:
-    virtual ~BSTMessageQueue();
-};
 
 template <class T, unsigned int N>
 class BSTCommonStaticMessageQueue : public BSTMessageQueue<T>

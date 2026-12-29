@@ -10,6 +10,11 @@
 #include "Setting.h"
 #include <stdint.h>
 #include "shared/BSTObjectArenaHeapAlloc.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
+#include "shared/BSTValueRequestEvent.h"
+#include "shared/BSTOptional.h"
+#include "shared/BSTValueEvent.h"
 
 // @f4 0x140a48970
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -236,8 +241,6 @@ public:
     const char* data;
 };
 
-template <class T>
-class BSTEventSource {};
 
 struct ShowHUDMessageEvent {
     BSFixedString MessageText;
@@ -320,8 +323,6 @@ struct ShowHUDMessageEvent
     bool uiUnknown12; // meaning unknown
 };
 
-template<class T> struct BSTEventSink { virtual ~BSTEventSink(); };
-template<class T> struct BSTValueRequestEvent;
 template<class T> struct BSTOptional { T value; bool hasValue; };
 class HUDMessageDisplayDataEvent { public: typedef ShowHUDMessageEvent Value; };
 class CanDisplayNextHUDMessage { public: typedef bool Value; };
@@ -520,10 +521,6 @@ public:
 	void* m_unk10;
 };
 
-template <class T>
-class BSTValueRequestEvent
-{
-};
 
 template <class Event>
 class BSTEventSink
@@ -533,25 +530,6 @@ public:
 	virtual int ProcessEvent(const Event* a_event, void* a_source);
 };
 
-// An optional value: storage for one T and a flag saying whether it holds one.
-template <class T>
-class BSTOptional
-{
-public:
-	~BSTOptional() { Reset(); }
-
-	void Reset()
-	{
-		if (m_hasValue)
-		{
-			reinterpret_cast<T*>(m_storage)->~T();
-			m_hasValue = false;
-		}
-	}
-
-	__declspec(align(8)) char m_storage[sizeof(T)];
-	bool m_hasValue;
-};
 
 // The global source of value requests; value event sources register with its sink list at +0x10.
 struct ValueRequestEventSourceLayout
@@ -610,9 +588,6 @@ struct ThrottleMessageData
     unsigned int data[3];
 };
 
-struct BSTObjectArenaHeapAlloc
-{
-};
 
 template <class T, class Alloc, unsigned int N>
 class BSTObjectArena
@@ -870,8 +845,6 @@ struct BSTOptional {
 
 // src: modding community (Buffout 4 PDB)
 class HUDMessageDisplayDataEvent;
-template <class Event>
-struct BSTValueRequestEvent;
 
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
@@ -920,16 +893,6 @@ struct BSTValueEventValue<HUDMessageDisplayDataEvent> {
     typedef ShowHUDMessageEvent Type;
 };
 
-// The event a value source sends: the value, or none.  src: modding community (Buffout 4 PDB)
-template <class Event>
-struct BSTValueEvent {
-    typedef typename BSTValueEventValue<Event>::Type ValueType;
-
-    BSTValueEvent() {}
-    explicit BSTValueEvent(ValueType& value) { optionalValue = value; }
-
-    BSTOptional<ValueType> optionalValue;
-};
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -937,22 +900,8 @@ enum BSEventNotifyControl {
     kStop = 1
 };
 
-template <class Event>
-class BSTEventSource;
 
-// Receives events of one type.  src: RTTI
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
-// Asks a value source for its value: the sink to send it to.  src: modding community (Buffout 4 PDB)
-template <class Event>
-struct BSTValueRequestEvent {
-    BSTEventSink<BSTValueEvent<Event> >* requester;
-};
 
 // Keeps the latest value of an event and sends it to whoever asks.  src: RTTI
 template <class Event>
@@ -987,8 +936,6 @@ enum BSEventNotifyControl {
     BSEventNotify_Stop = 1
 };
 
-template <class T>
-class BSTEventSource;
 
 // Event sink interface.  src: RTTI
 template <class T>

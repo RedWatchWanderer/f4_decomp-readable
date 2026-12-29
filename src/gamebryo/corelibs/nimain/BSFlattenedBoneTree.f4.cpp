@@ -19,28 +19,17 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "Setting.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "NiExtraData.h"
 
 // @f4 0x141ba07b0
 namespace ns_BSFlattenedBoneTree_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-class MemoryManager
-{
-public:
-    static MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    __declspec(nothrow) void* Allocate(size_t size, unsigned int alignment, bool aligned);
-    void Deallocate(void* memory, bool aligned);
-
-protected:
-    static __declspec(nothrow) void UpdateInitState(char* buffer, unsigned int* fence);
-};
 
 enum MEM_CONTEXT : int
 {
@@ -144,15 +133,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PDB 1.10.155 (class, the constructors, the destructor, the member at 0x0)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (class template: the member, the constructors, the destructor, the conversion and the dereference)
 template <class T>
@@ -199,22 +179,7 @@ public:
 
 class NiTimeController;
 
-// src: PDB 1.10.155 (class, the destructor, the virtual slot at 0x10, the size, 0x10)
-// src: PDB 1.10.155 (class, members at their offsets, the size, 0x28)
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    void* pExtra;
-};
 
-// src: PDB 1.10.155 (class, the size, 0x120)
-class NiAVObject : public NiObjectNET
-{
-public:
-    unsigned char unknown028[0x120 - 0x28];
-};
 
 // src: PDB 1.10.155 (class, the size, 0x140)
 class NiNode : public NiAVObject
@@ -404,7 +369,6 @@ namespace BSCRC32 {
     inline unsigned int HashPtr(unsigned __int64 auiVal) { unsigned int c; GenerateCRC(c, auiVal, 0); return c; }
 }
 
-struct BSTScatterTableDefaultKVStorage {};
 template <class T> struct BSTScatterTableDefaultHashPolicy {};
 template <class T> struct BSTScatterTableHeapAllocator {};
 
@@ -914,26 +878,6 @@ NiAVObject* BSFlattenedBoneTree::ConvertNodeTree(NiAVObject* apSrcRoot)
 // @f4 0x141ba2380
 namespace ns_BSFlattenedBoneTree_FlattenedBone_Clear {
 class NiNode : public NiRefObject {};
-template<class T>
-class NiPointer {
-    T* object;
-public:
-    NiPointer& operator=(T* next) {
-        if (next != object) {
-            if (next) next->IncRefCount();
-            T* old = object;
-            object = next;
-            if (old) old->DecRefCount();
-        }
-        return *this;
-    }
-};
-class BSFixedString {
-    const char* data;
-public:
-    BSFixedString(const char*);
-    BSFixedString& operator=(const BSFixedString&);
-};
 
 class BSFlattenedBoneTree {
 public:
@@ -976,13 +920,6 @@ namespace ns_TraverseChildGraph {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 
-// src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSAutoLockReadLockPolicy>)
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-	static void Lock(T& arLock) { arLock.LockForRead(); }
-	static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -1018,7 +955,6 @@ public:
 	T* m_pObject;
 };
 
-class NiExtraData;
 
 // The extra data block of an NiObjectNET: a BSTArray of entries guarded by a read-write lock.
 struct NiExtraDataContainer

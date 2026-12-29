@@ -111,7 +111,6 @@ namespace ns_BGSInstancedQuestObjective_SaveGame {
 // src: PDB 1.10.155 (class, member, method, parameter and enumeration names, bases, layouts, the save helpers'
 // layering)
 
-class TESForm;
 
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, SaveFormID, the SaveData overload
 // used here and SaveSimpleData, with their parameters); SaveData writes a value of its own size directly and hands any
@@ -157,12 +156,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
 };
 
-// src: PDB 1.10.155 (the virtual destructor)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-};
 
 // src: PDB 1.10.155 (base)
 class TESQuest : public TESForm

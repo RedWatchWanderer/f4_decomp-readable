@@ -12,13 +12,15 @@
 #include "ActorValue.h"
 #include "Workshop_ContextData.h"
 #include "Workshop_ExtraData.h"
+#include "shared/HandleManager.h"
+#include "NiAVObject.h"
+#include "shared/BSPointerHandleManagerInterface.h"
+#include "shared/BSTArrayIteratorBase.h"
 
 class BGSLocationRefType;
-class HandleManager;
 class TESBoundObject : public TESForm {};
 class Projectile;
 // The primary reference table calls Get3D at slot 140 and IsProjectile at slot 181.
-class NiAVObject;
 struct ReferenceMethods {
   void *referenceMethods[140];
   NiAVObject *(*Get3D)(TESObjectREFR *);
@@ -38,7 +40,6 @@ public:
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-template <class T, class M> class BSPointerHandleManagerInterface;
 template <class I> class BSPointerHandleSmartPointer : public NiPointer<TESObjectREFR> {};
 typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> >
     RefrPtr;
@@ -506,10 +507,6 @@ void FinishDestroyItem(const ContextData &arContext, RefrPtr &arspRefr,
 }
 } // namespace Workshop
 
-class BSTArrayIteratorBase {
-public:
-  ~BSTArrayIteratorBase() {}
-};
 
 template <class T> class BSTArrayIterator : public BSTArrayIteratorBase {
 public:

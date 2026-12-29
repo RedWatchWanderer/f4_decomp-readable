@@ -8,6 +8,16 @@
 #include "BSFixedString.h"
 #include "BSScrapArray.h"
 #include <new>
+#include "shared/hkbVariableBindingSet.h"
+#include "shared/hkbProjectData.h"
+#include "shared/hkbSpatialQueryInterface.h"
+#include "shared/hkPseudoRandomGenerator.h"
+#include "shared/hkbVariableBounds.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
+#include "shared/hkbEventBase.h"
+#include "shared/hkbEvent.h"
+#include "shared/hkbEventProperty.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 // Node types as this build of the behavior runtime numbers them (read from the type compares).
 enum hkbNodeType {
@@ -36,7 +46,6 @@ class hkbModifier;
 class hkbTransitionEffect;
 class hkbStateMachine;
 class hkbBehaviorGraph;
-class hkbVariableBindingSet;
 class hkbVariableValueSet;
 class hkbStateListener;
 class hkbCondition;
@@ -59,9 +68,7 @@ class hkbFootIkDriver;
 class hkbHandIkDriver;
 class hkbDockingDriver;
 class hkbCharacterSetup;
-class hkbProjectData;
 class hkbAnimationBindingSet;
-class hkbSpatialQueryInterface;
 class hkbWorld;
 class hkbEventQueue;
 class hkbProjectAssetManager;
@@ -70,10 +77,8 @@ struct hkaDefaultAnimationControlMapperData;
 class hkaAnimationBinding;
 class hkaBoneAttachment;
 class hkaPoseMatchingUtility;
-class hkPseudoRandomGenerator;
 class BGSGamebryoSequenceTrigger;
 struct hkbVariableInfo;
-struct hkbVariableBounds;
 struct hkbNodeInfo;
 class ScrapHeap;
 
@@ -110,13 +115,6 @@ public:
     hkbNodeInfo* m_nodeInfo;               // 0x48
 };
 
-class hkbGeneratorPartitionInfo {
-public:
-    hkUint32 m_boneMask[8];        // 0x0
-    hkUint32 m_partitionMask[1];   // 0x20
-    hkInt16 m_numBones;            // 0x24
-    hkInt16 m_numMaxPartitions;    // 0x26
-};
 
 class hkbGenerator : public hkbNode {
 public:
@@ -148,20 +146,8 @@ public:
     hkbGenerator* m_toGenerator;                         // 0xa0
 };
 
-class hkbEventBase {
-public:
-    int m_id;                     // 0x0
-    hkbEventPayload* m_payload;   // 0x8
-};
 
-class hkbEvent : public hkbEventBase {
-public:
-    hkbNode* m_sender;   // 0x10
-};
 
-class hkbEventProperty : public hkbEventBase {
-public:
-};
 
 struct hkbNodeChildInfo {
     hkbNode* m_node;         // 0x0
@@ -885,9 +871,6 @@ struct BSTTuple {
     T2 Second;
 };
 
-struct BSTObjectArenaScrapAllocBase {
-    ScrapHeap* pScrapHeap;   // 0x0
-};
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {};
 
 template <class T, class Allocator, unsigned int N>

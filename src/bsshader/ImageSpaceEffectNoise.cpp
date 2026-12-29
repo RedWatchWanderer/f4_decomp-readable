@@ -4,51 +4,16 @@
 #include <stdlib.h>
 #include <math.h>
 #include <xmmintrin.h>
+#include "shared/NiTMallocInterface.h"
+#include "shared/NiTArray.h"
+#include "shared/NiTPrimitiveArray.h"
+#include "shared/ImageSpaceEffectParam.h"
+#include "shared/ImageSpaceEffect.h"
 
 // @f4 0x1428d50c0
 namespace ns_ImageSpaceEffectNoise_ctor {
-template <class T>
-class NiTMallocInterface
-{
-public:
-    static T* Allocate(unsigned int uiNumElements);
-    static void Deallocate(T* pArray);
-};
 
-template <class T, class TAlloc>
-class NiTArray
-{
-public:
-    NiTArray(unsigned int uiMaxSize = 0, unsigned int uiGrowBy = 1)
-    {
-        m_usMaxSize = (unsigned short)uiMaxSize;
-        m_usGrowBy = (unsigned short)uiGrowBy;
-        m_usSize = 0;
-        m_usESize = 0;
-        if (m_usMaxSize > 0)
-            m_pBase = TAlloc::Allocate(m_usMaxSize);
-        else
-            m_pBase = 0;
-    }
-    virtual ~NiTArray();
-    void SetSize(unsigned int uiSize);
 
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
-
-template <class T>
-class NiTPrimitiveArray : public NiTArray<T, NiTMallocInterface<T> >
-{
-public:
-    NiTPrimitiveArray(unsigned int uiMaxSize = 0, unsigned int uiGrowBy = 1)
-        : NiTArray<T, NiTMallocInterface<T> >(uiMaxSize, uiGrowBy)
-    {
-    }
-};
 
 class ImageSpaceTexture
 {
@@ -252,7 +217,6 @@ void ImageSpaceEffectNoise_dtor(Object* apThis)
 // @f4 0x1428d5590
 namespace ns_ImageSpaceEffectNoise_Render {
 class BSTriShape;
-class ImageSpaceEffectParam;
 class ImageSpaceManager;
 struct EffectDesc;
 class ImageSpaceTexture {
@@ -353,11 +317,6 @@ namespace ns_ImageSpaceEffectNoise_InitializeUtilityBuffers {
 extern float BSShaderManager_St_fTimerValues_1;
 extern const unsigned char permutation_ImageSpaceEffectNoise[256];
 
-class ImageSpaceEffect
-{
-public:
-    uint8_t unk00[0xB0];
-};
 
 struct ImageSpaceTexture
 {

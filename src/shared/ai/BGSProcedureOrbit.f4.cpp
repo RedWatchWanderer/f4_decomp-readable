@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "shared/IProcedureTreeExecState.h"
+#include "shared/BGSTypedItem.h"
 
 // @f4 0x1406eb2d0
 namespace ns_BGSProcedureOrbitExecState_InitLoadGame {
@@ -92,19 +94,7 @@ public:
     virtual void InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer) const;  // slot 26
 };
 
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
-    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
-};
 
-template <class T, class B>
-class BGSTypedItem : public B
-{
-};
 
 class BGSProcedureOrbitExecState : public BGSTypedItem<BGSProcedureOrbitExecState, IProcedureTreeExecState>
 {

@@ -1,5 +1,7 @@
 // Functions of bsshader/ImageSpaceEffectScalableAmbientObscurance in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/ImageSpaceEffect.h"
+#include "shared/ImageSpaceEffectParam.h"
 
 // @f4 0x1428719a0
 namespace ns_ImageSpaceEffectScalableAmbientObscurance_ctor {
@@ -52,7 +54,6 @@ struct EffectPassArray {
 
 };
 
-struct ImageSpaceEffect;
 struct ImageSpaceEffectScalableAmbientObscurance;
 extern void ImageSpaceEffect_dtor(ImageSpaceEffectScalableAmbientObscurance*);
 
@@ -379,7 +380,6 @@ void ImageSpaceEffectScalableAmbientObscurance_Setup(ImageEffect* effect, ImageM
 namespace ns_ImageSpaceEffectScalableAmbientObscurance_UpdateParams {
 
 class BSTriShape;
-class ImageSpaceEffectParam;
 class ImageSpaceManager;
 struct EffectDesc;
 class ImageSpaceTexture;

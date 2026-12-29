@@ -2,6 +2,10 @@
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
+#include "NiExtraData.h"
+#include "NiTransform.h"
+#include "NiPointer.h"
+#include "NiObjectNET.h"
 
 // @f4 0x141bcdf40
 namespace ns_NiSkinInstance_CreateObject {
@@ -61,54 +65,12 @@ NiObject* NiSkinInstance::CreateObject()
 
 // @f4 0x141bce090
 namespace ns_NiSkinInstance_GetFlattenedBoneReference {
-class NiExtraData;
 class NiTimeController;
 class NiNode;
 class NiSkinData;
 class NiSkinPartition;
-class NiTransform;
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* pObject = 0) : m_pObject(pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
 
-    NiPointer& operator=(T* pObject)
-    {
-        if (m_pObject != pObject) {
-            T* pOld = m_pObject;
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(const NiPointer& rkPtr) { return operator=(rkPtr.m_pObject); }
-
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-class NiObjectNET : public NiObject
-{
-public:
-    const char* m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraData** m_ppkExtra;
-};
 
 class NiAVObject : public NiObjectNET
 {

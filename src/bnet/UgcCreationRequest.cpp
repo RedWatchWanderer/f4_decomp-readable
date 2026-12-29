@@ -2,10 +2,10 @@
 #include "f4_common.h"
 #include <vector>
 #include <new>
+#include "shared/CbBase.h"
 
 // @f4 0x14262bf40
 namespace ns_bnet_UgcCreationRequest_ctor {
-struct CbBase {};
 extern const void *bnet_UgcCreationRequest_ENDPOINT;
 extern void *bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity, bnet_Logger_s_maxDetail;

@@ -10,11 +10,11 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "shared/BGSAimModel.h"
 
 class AIProcess;
 class Actor;
 class ActorValueInfo;
-class BGSAimModel;
 class BGSAttackData;
 class BGSAttackDataMap;
 class BGSEquipSlot;

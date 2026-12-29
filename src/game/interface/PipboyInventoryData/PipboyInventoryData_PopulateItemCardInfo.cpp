@@ -14,6 +14,7 @@
 #include "Scaleform_GFx_Value.h"
 #include <new>
 #include <string.h>
+#include "shared/BSTArrayIteratorBase.h"
 
 // The engine routes every heap allocation through its memory manager.
 inline void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
@@ -59,12 +60,6 @@ template <class T, class TAllocator> inline void FreeArray(BSTArray<T, TAllocato
     }
 }
 
-// Stand-in: the iterator classes of the array.
-class BSTArrayIteratorBase
-{
-public:
-    ~BSTArrayIteratorBase() {}
-};
 
 template <class T> class BSTArrayIterator
 {

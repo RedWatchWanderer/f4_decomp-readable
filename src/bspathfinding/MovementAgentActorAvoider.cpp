@@ -18,6 +18,10 @@
 #include "shared/IMovementPlannerAgent.h"
 #include "shared/IMovementQueryActorAvoidance.h"
 #include "shared/MovementAgent.h"
+#include "Setting.h"
+#include "shared/BSPathingRequest.h"
+#include "BSFixedString.h"
+#include "shared/BSTDerivedCreator.h"
 
 // @f4 0x142543b50
 namespace ns_IMovementQueryActorAvoidance_dtor {
@@ -359,7 +363,6 @@ void MovementAgentActorAvoider_SetNewPath(ResourceBinding* binding, const Resour
 
 // @f4 0x142544060
 namespace ns_MovementAgentActorAvoider_PathManagerUpdate {
-class BSPathingRequest;
 
 class MovementActorAvoidanceParameters {
 public:
@@ -1025,10 +1028,8 @@ bool BSPathingStreamWrite_Write_MovementAvoidancePriority(char* rcx, char* rdx)
 
 // @f4 0x142545db0
 namespace ns_AutoRegisterCreator_ctor_MovementAgentActorAvoider {
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class MovementAgent;
 class MovementAgentActorAvoider;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
@@ -1304,13 +1305,11 @@ void AvoidActorInfoArray::BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_dtor()
 // @f4 0x1425462f0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementAgentActorAvoider {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementAgent;
 
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1338,13 +1337,11 @@ void* IBSTCreator<MovementAgent>::AutoRegisterCreator_scalar_deleting_dtor_Movem
 // @f4 0x142546340
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementAgentActorAvoider {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementAgent;
 
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1372,13 +1369,11 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 // @f4 0x142546390
 namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementAgentActorAvoider {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementAgent;
 
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1405,7 +1400,6 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 
 // @f4 0x1425463e0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementAgentActorAvoider {
-class MovementAgent;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1461,7 +1455,6 @@ void* AvoidActorInfo_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
 // @f4 0x142546480
 namespace ns_IMovementQueryActorAvoidance_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -1518,14 +1511,6 @@ void* MovementAgentActorAvoider_scalar_deleting_dtor(void* apArg1, int apArg2)
 namespace ns_BSTArray_AvoidActorInfo_BSScrapArrayAllocator_Add {
 class ScrapHeap;
 
-// src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* allocator; // 0x00
-    void*      data;      // 0x08
-    uint32_t   capacity;  // 0x10
-};
 
 struct Item
 {
@@ -1797,21 +1782,15 @@ void BSTArray<AvoidActorInfo, BSTArrayHeapAllocator>::ConstructDefaultItems(unsi
 
 // @f4 0x142546900
 namespace ns_BSTDerivedCreator_MovementAgentActorAvoider_MovementAgent_Create {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-class MovementAgent;
 
 class MovementAgentActorAvoider;
 
-template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 MovementAgent* MovementAgentActorAvoider_ctor(void* memory);  // MovementAgentActorAvoider's constructor; returns the new object
@@ -2103,21 +2082,6 @@ void AvoidActorInfoArrayScrap::SetAllocSize(uint32_t newSize)
 
 // @f4 0x142546c60
 namespace ns_BSTArray_AvoidActorInfo_BSScrapArrayAllocator_SetSize {
-class BSScrapArrayAllocator
-{
-public:
-    unsigned int QAllocSize() const { return uiAllocSize; }
-    void* QBuffer() { return pBuffer; }
-    bool Allocate(unsigned int auiMinNewSize, unsigned int auiElemSize);
-    bool Reallocate(unsigned int aMinNewSizeInItems, unsigned int aFrontCopyCount, unsigned int aShiftCount,
-                    unsigned int aBackCopyCount, unsigned int aElemSize);
-    void Deallocate();
-
-protected:
-    void* pHeap;
-    void* pBuffer;
-    unsigned int uiAllocSize;
-};
 
 struct AvoidActorInfo
 {
@@ -2566,15 +2530,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementAgentActorAvoider()
 
 // @f4 0x142b3de60
 namespace ns_init_iMaxActorsToAvoidSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -2631,16 +2587,7 @@ void atexit_autoRegisterMovementAgentActorAvoider()
 
 // @f4 0x142c03680
 namespace ns_atexit_bUseActorAvoidanceSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bUseActorAvoidanceSC;
@@ -2660,16 +2607,7 @@ void DestroyINISetting_bUseActorAvoidance_Pathfinding()
 
 // @f4 0x142c03700
 namespace ns_atexit_fAvoidNodeRadiusAddSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fAvoidNodeRadiusAddSC;
@@ -2689,16 +2627,7 @@ void DestroyINISetting_fAvoidNodeRadiusAdd_Pathfinding()
 
 // @f4 0x142c03740
 namespace ns_atexit_fAvoidanceTimeDeltaSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fAvoidanceTimeDeltaSC;
@@ -2718,16 +2647,7 @@ void DestroyINISetting_fAvoidanceTimeDelta_Pathfinding()
 
 // @f4 0x142c03780
 namespace ns_atexit_fMaxAvoidanceRadiusSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fMaxAvoidanceRadiusSC;
@@ -2747,16 +2667,7 @@ void DestroyINISetting_fMaxAvoidanceRadius_Pathfinding()
 
 // @f4 0x142c037c0
 namespace ns_atexit_fMaxDistanceMovedSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fMaxDistanceMovedSC;
@@ -2775,16 +2686,7 @@ void atexit_fMaxDistanceMovedSC()
 
 // @f4 0x142c03800
 namespace ns_atexit_fMaxTimeBlockedByActorsSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fMaxTimeBlockedByActorsSC;
@@ -2804,16 +2706,7 @@ void DestroyINISetting_fMaxTimeBlockedByActors_Pathfinding()
 
 // @f4 0x142c03840
 namespace ns_atexit_fMaxTimeSizeAvoidNodeSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fMaxTimeSizeAvoidNodeSC;
@@ -2833,16 +2726,7 @@ void DestroyINISetting_fMaxTimeSizeAvoidNode_Pathfinding()
 
 // @f4 0x142c03880
 namespace ns_atexit_fMinAvoidanceRadiusSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fMinAvoidanceRadiusSC;
@@ -2862,16 +2746,7 @@ void DestroyINISetting_fMinAvoidanceRadius_Pathfinding()
 
 // @f4 0x142c038c0
 namespace ns_atexit_fMinDistanceMovedSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fMinDistanceMovedSC;
@@ -2890,16 +2765,7 @@ void atexit_fMinDistanceMovedSC()
 
 // @f4 0x142c03900
 namespace ns_atexit_iMaxActorsToAvoidSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* iMaxActorsToAvoidSC;

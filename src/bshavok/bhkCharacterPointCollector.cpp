@@ -13,6 +13,11 @@
 #include <type_traits>
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "hknpCollisionTypes.h"
+#include "BSTArray_inst.h"
+#include "NiPointer.h"
+#include "havok_base.h"
+#include "NiRefObject.h"
 
 // @f4 0x141e1ac00
 namespace ns_hkMath_quadCos_bhkCharacterPointCollector {
@@ -158,9 +163,6 @@ namespace ns_bhkCharacterPointCollector_ctor {
 extern const hkSingleFloat32 g_vectorfConstants_34_m128_f32_0;
 
 struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyId : public hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant>
-{
-};
 
 struct hknpCollisionResult
 {
@@ -247,12 +249,6 @@ struct BSTAlignedHeapArrayAllocator
     typedef BSTAlignedHeapArrayAllocatorBase Allocator;
 };
 
-template <class T, class Alloc>
-class BSTArray : public Alloc, public BSTArrayBase
-{
-public:
-    ~BSTArray() throw();
-};
 
 class bhkWorld;
 
@@ -761,21 +757,6 @@ public:
     long m_uiRefCount;
 };
 
-// A counted reference.  src: PC_PDB_2019 NiPointer<bhkNPCollisionObject>
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject)
-    {
-        T* object = other.m_pObject;
-        if (object) {
-            object->IncRefCount();
-        }
-        m_pObject = object;
-    }
-
-    T* m_pObject;
-};
 
 // One body of a collision result.  src: PC_PDB_2019 hknpCollisionResult::BodyInfo
 struct Unknown_BodyInfo {
@@ -1037,11 +1018,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void bhkCharacterPointCollector_dtor(void* p);
 
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 struct hkMemoryRouter {
     uint64_t unk00[11];
     hkMemoryAllocator* m_heap;
@@ -1090,38 +1066,7 @@ uint32_t AppendAlignedEntryOfSize80(uint8_t* fields) {
 
 // @f4 0x141e1c830
 namespace ns_BSTArray_Clear_bhkCharacterPointCollector {
-// The base of the engine's reference-counted objects.  src: PC_PDB_2019 (class name)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
-
-// A counted reference to an object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 class bhkCharacterPointCollector
 {
@@ -1259,39 +1204,7 @@ void ItemArray::BSTArray_MoveItems_bhkCharacterPointCollector(uint32_t destIndex
 
 // @f4 0x141e1c940
 namespace ns_BSTArray_Remove_bhkCharacterPointCollector {
-// The base of intrusively reference-counted scene objects.  src: modding community
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (IsZero(count)) {
-            DeleteThis();
-        }
-    }
-
-    // Whether a reference count has run out.
-    static bool IsZero(const long& count) { return count == 0; }
-
-    volatile long refCount;
-};
-
-// A counted reference to a scene object.  src: modding community
-template <class Type>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    Type* object;
-};
 
 // A 0x80-byte element that holds a counted reference at 0x70.
 struct Element {

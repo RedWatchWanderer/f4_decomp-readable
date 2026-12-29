@@ -27,6 +27,11 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
 #include "BSFixedString.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/IAIWorldLocation.h"
+#include "shared/IProcedureTreeExecState.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x1406c81b0
 namespace ns_BGSProcedureDialogue_lambda_3763db3e_ctor {
@@ -179,7 +184,6 @@ int BGSProcedureDialogue_Process(BGSProcedureDialogue* dialogue, ProcedureSlot* 
 // @f4 0x1406c8330
 namespace ns_BGSProcedureDialogue_InitSDM {
 class BGSProcedureDialogue; // src: RTTI
-class IProcedure;           // src: RTTI
 
 class BSFixedString // src: RTTI
 {
@@ -344,13 +348,6 @@ extern "C" void BGSProcedureDialogueExecState_Process(void* self, void* arg)
 
 // @f4 0x1406c8510
 namespace ns_BGSProcedureDialogueExecState_SaveGame {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject
@@ -438,14 +435,6 @@ public:
 
 class CustomActorPackageData;
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    volatile long m_refCount;   // 08
-};
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
@@ -492,37 +481,6 @@ struct PathingStreamSaveGame
     BGSSaveGameBuffer* m_buffer;    // 08
 };
 
-// src: RTTI (IAIWorldLocation)
-class IAIWorldLocation
-{
-public:
-    virtual ~IAIWorldLocation();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void vf0a();
-    virtual void vf0b();
-    virtual void vf0c();
-    virtual void vf0d();
-    virtual void vf0e();
-    virtual void vf0f();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    // src: reasoned name (slot 23, the type name saved before the location)
-    virtual const BSFixedString& GetSaveTypeName() const;
-    virtual void SaveGame(BGSSaveFormBuffer* buffer) const;       // slot 24
-};
 
 // src: PC_PDB_2019 (BGSTopicSubtypeUnion)
 class BGSTopicSubtypeUnion
@@ -533,18 +491,6 @@ public:
     uint8_t pad00[0x8];
 };
 
-// src: PC_PDB_2019 (IProcedureTreeExecState)
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, CustomActorPackageData* apCustomData);   // slot 6
-};
 
 // src: RTTI (BGSProcedureDialogueExecState); the layout is reasoned from this function
 class BGSProcedureDialogueExecState : public IProcedureTreeExecState
@@ -651,15 +597,6 @@ void BGSProcedureDialogueExecState::InitLoadGame()
 // @f4 0x1406c86c0
 namespace ns_BGSProcedureDialogueExecState_ProcessHigh {
 extern const unsigned BSUntypedPointerHandle_21_5_hNull;
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() throw() {
-    unsigned remaining =
-        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(remaining & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class AIProcess {
 public:
@@ -773,7 +710,6 @@ public:
       : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 
 template <class Handle> class BSPointerHandleManager {
 public:
@@ -782,8 +718,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
@@ -1162,9 +1096,7 @@ namespace ns_AutoRegisterCreator_ctor_BGSProcedureDialogue {
 // Constructor of the auto-registering creator for the dialogue AI procedure: registers the creator with the procedure
 // factory manager under its name.  src: RTTI (class and vtable names)
 
-class IProcedure;            // src: RTTI
 class BGSProcedureDialogue;  // src: RTTI
-class BSFixedString;         // src: RTTI
 
 template <class Base>
 class __declspec(novtable) IBSTCreator  // src: RTTI
@@ -1173,8 +1105,6 @@ public:
 	virtual Base* Create();
 };
 
-template <class Derived, class Base>
-struct BSTDerivedCreator;  // src: RTTI
 
 template <class Key, class Base, int SIZE>
 class BSTCreateFactoryManager  // src: RTTI
@@ -1306,11 +1236,6 @@ template BGSProcedureTyped<BGSProcedureBase, kProcedureDialogueParamTypes>::BGSP
 namespace ns_BGSProcedureDialogue_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedureDialogue)
 
-struct BGSProcedureParamInfo
-{
-    const char* name;
-    uint32_t type;
-};
 
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -1363,7 +1288,6 @@ BGSProcedureDialogue::BGSProcedureDialogue()
 
 // @f4 0x1406c9050
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureDialogue {
-class IProcedure;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1478,7 +1402,6 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureDialogueParamTypes(void* 
 
 // @f4 0x1406c91a0
 namespace ns_BSTDerivedCreator_BGSProcedureDialogue_IProcedure_scalar_deleting_dtor {
-class IProcedure;
 
 // Interface for factory creators producing objects of type T.
 template <class T>

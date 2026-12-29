@@ -430,13 +430,6 @@ Triangle *hkgpIndexedMesh::appendTriangle(const hkUlong indices[3], hkUlong inde
 namespace ns_hkgpIndexedMesh_canFlipEdge {
 // Havok geometry processing: tests whether the edge shared by two triangles can be flipped.
 
-// src: Havok (class name)
-class hkBool {
-public:
-    hkBool(bool b) { m_bool = (char)b; }
-
-    char m_bool;
-};
 
 // src: Havok (namespace name)
 namespace hkgpIndexedMeshDefinitions
@@ -1764,13 +1757,6 @@ public:
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 namespace hkgpIndexedMeshDefinitions
 {
@@ -2087,15 +2073,6 @@ namespace ns_hkgpIndexedMesh_scalar_deleting_dtor {
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 class hkMemoryRouter
 {
@@ -2114,11 +2091,6 @@ inline hkMemoryRouter& hkMemoryRouter::getInstance()
     return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
 }
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {
@@ -2156,24 +2128,8 @@ void* hkgpIndexedMesh::hkgpIndexedMesh_scalar_deleting_dtor(unsigned int auiFlag
 
 // @f4 0x14197bba0
 namespace ns_hkArrayBase_hkgpIndexedMeshDefinitions_Triangle_append {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
 
-    hkResultEnum m_enum;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -2313,17 +2269,10 @@ namespace ns_hkArrayBase_hkgpIndexedMesh_EdgeMatch_expandOne {
 // addr: 0x1414f8f70
 // src: reasoned name -- Havok array expand-by-one for a 16-byte element type
 
-class hkMemoryAllocator;
 
 // Grows the array storage when it is full.
 void hkArrayUtil_reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
 
-struct hkVector4f {
-    float x;
-    float y;
-    float z;
-    float w;
-};
 
 struct hkArrayBase {
     hkVector4f* m_data;
@@ -2691,40 +2640,9 @@ void* hkArrayBase_reserve_hkgpIndexedMesh(Object* apArg1, Object2* apArg2, void*
 
 // @f4 0x14197bfb0
 namespace ns_hkArrayBase_hkgpIndexedMeshDefinitions_Triangle_reserveExactly {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
 
-    hkResultEnum m_enum;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqElem, int sizeElem);
-
-    // Copies tcopy into n elements (the POD path assigns).
-    template<typename T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            t[i] = tcopy;
-        }
-    }
-};
 
 template<typename T>
 class hkArrayBase
@@ -2770,18 +2688,7 @@ template hkResult hkArrayBase<hkgpIndexedMeshDefinitions::Triangle*>::_reserveEx
 
 // @f4 0x14197c000
 namespace ns_hkArrayBase_setSize_hkgpIndexedMesh {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 class hkMemoryAllocator
 {
@@ -3427,7 +3334,6 @@ struct Alloc { DeallocateFn* vtbl; };
 extern "C" { extern Alloc hkContainerHeapAllocator_s_alloc; }
 
 namespace hkgpIndexedMesh { struct EdgeMatch { }; }
-struct hkContainerHeapAllocator { };
 
 template <typename T, typename A> struct hkArray {
     T* m_data; int m_size; int m_capacityAndFlags;
@@ -3538,9 +3444,6 @@ class hkContainerHeapAllocator : public hkMemoryAllocator
 {
 };
 
-class hkContainerTempAllocator : public hkMemoryAllocator
-{
-};
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
@@ -3909,7 +3812,6 @@ typedef int64_t hkInt64;
 typedef uint64_t hkUint64;
 
 class hkMemoryAllocator;
-struct hkContainerHeapAllocator;
 
 // The heap allocator instance the mesh arrays reserve through.
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -4517,13 +4419,7 @@ HashSlotCopy* hkArray_reserve_hkgpIndexedMeshDefinitions(HashTableCopy* table, H
 
 // @f4 0x14197d440
 namespace ns_hkArray_reserveExactly_hkgpIndexedMeshDefinitions {
-enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
 
-struct hkResult
-{
-    hkResult(hkResultEnum e) throw() : m_enum(e) {}
-    hkResultEnum m_enum;
-};
 
 class hkMemoryAllocator;
 
@@ -4536,18 +4432,7 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct hkgpIndexedMeshDefinitions { struct Triangle; };
 
-template <typename T>
-class hkArrayBase
-{
-public:
-    int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
 
-    T* m_data;              // 0x00
-    int m_size;             // 0x08
-    int m_capacityAndFlags; // 0x0c
-};
-
-struct hkContainerHeapAllocator {};
 
 template <typename T, typename Allocator>
 class hkArray : public hkArrayBase<T>
@@ -4592,18 +4477,7 @@ void BucketTable::hkGeometryProcessing_HashTable_setBucketsCount_hkgpIndexedMesh
 
 // @f4 0x14197d640
 namespace ns_hkArray_setSize_hkgpIndexedMesh {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 class hkMemoryAllocator
 {
@@ -4764,12 +4638,6 @@ struct Triangle {
 };
 }
 
-// src: PC_PDB_2019 (hkArrayBase<T>)
-template <class T>
-class hkArrayBase {
-public:
-    uint8_t m_data[16];
-};
 
 namespace hkgpIndexedMeshInternals {
 // src: PC_PDB_2019 (DefaultEdgeCollapseInterface), 8 bytes

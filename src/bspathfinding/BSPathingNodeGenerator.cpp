@@ -15,6 +15,12 @@
 #include "shared/AngleSinCos.h"
 #include "shared/ArrayCount.h"
 #include "shared/DispatchObject.h"
+#include "shared/PathPoint.h"
+#include "shared/BSFastNavmeshTriHandle.h"
+#include "shared/Extra.h"
+#include "shared/FindMatchingEdgeFunctorUseHandles.h"
+#include "shared/MovementMessage.h"
+#include "Setting.h"
 
 // @f4 0x142557b50
 namespace ns_GroundPathRayValidator_ctor {
@@ -110,7 +116,6 @@ bool WaterPathRayValidator_ValidateCastResult(const WaterPathRayValidator*)
 // @f4 0x142557e00
 namespace ns_PathSmootherAddNodeForLargeZDeltaFunctor_GenerateLocationsAndTangents {
 class ScrapHeap;
-class NiPoint3;
 class BSPathingNode;
 struct BSFastNavmeshEdgeLocation;
 
@@ -209,12 +214,6 @@ namespace ns_IPathingNodeGenerator_AddPathingNode {
 // AddPathingNode: IPathingNodeGenerator, virtual function slot 1: adds a node for the given
 // position to the generator's output; always succeeds.
 
-struct PathPoint
-{
-    float x;
-    float y;
-    float z;
-};
 
 struct PathNodeData
 {
@@ -491,11 +490,6 @@ struct Sphere
     float fRadius;
 };
 
-struct BSFastNavmeshTriHandle
-{
-    BSNavmesh* pNavMesh;
-    unsigned short usTriangle;
-};
 
 struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriHandle
 {
@@ -549,12 +543,6 @@ namespace
 
 // @f4 0x142558890
 namespace ns_GenerateLocationsAndTangents {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3 operator*(float s) const { return NiPoint3(x * s, y * s, z * s); }
-};
 struct __declspec(align(16)) AlignedPoint {
   float x, y, z;
   AlignedPoint(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
@@ -617,12 +605,6 @@ bool GenerateLocationsAndTangents_BSScrapArray_BSFastNavmeshEdgeLocation(const P
 
 // @f4 0x142558ae0
 namespace ns_GenerateFloatingLocationsAndTangents {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3 operator*(float s) const { return NiPoint3(x * s, y * s, z * s); }
-};
 struct __declspec(align(16)) AlignedPoint {
   float x, y, z;
   AlignedPoint(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
@@ -781,11 +763,6 @@ int BSTArray_Add_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation_NiPoint3(
 
 // @f4 0x1425598f0
 namespace ns_BSTArray_ConstructItems_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& pt) : x(pt.x), y(pt.y), z(pt.z) {}
-};
 
 class BSNavmesh;
 struct BSFastNavmeshTriHandle {
@@ -834,7 +811,6 @@ struct Elem
 };
 
 struct Source;
-struct Extra;
 
 void BSPathingNode_ctor_BSPathingLocation_NiPoint3(Elem* element, Source* source, Extra* extra);
 void BSPathingLocation_dtor(Source* source);
@@ -961,18 +937,9 @@ struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle {
     uint32_t pad24;
 };
 
-class FindMatchingEdgeFunctorUseHandles {
-};
 
 struct BSPathingNode;
 
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t pad14;
-};
 
 template <class T, class Allocator = BSScrapArrayAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -1202,7 +1169,6 @@ public:
     uint8_t uiClientData;
 };
 
-class MovementMessage;
 
 class BSPathingNode {
 public:
@@ -1407,25 +1373,6 @@ struct AngleSinCosArc
     float GetAngleLength() const;
 };
 
-// src: reasoned names for the edge handle and its position
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
 
 struct BSFastNavmeshEdgeHandle
 {
@@ -1932,16 +1879,7 @@ void init_fstepAngleC()
 
 // @f4 0x142c03f00
 namespace ns_atexit_fMaxDistanceFromNavmeshMultSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fMaxDistanceFromNavmeshMultSC;
@@ -1961,16 +1899,7 @@ void DestroyINISetting_fMaxDistanceFromNavmeshMult_Pathfinding()
 
 // @f4 0x142c03f40
 namespace ns_atexit_fSmoothingStepHeight {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fSmoothingStepHeight;

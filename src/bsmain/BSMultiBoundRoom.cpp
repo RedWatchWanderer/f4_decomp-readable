@@ -10,6 +10,8 @@
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
 #include <DirectXMath.h>
+#include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141caaa20
 namespace ns_BSMultiBoundRoom_CreateClone {
@@ -191,7 +193,6 @@ public:
     }
 };
 
-template<class T> class NiPointer { public: T* m_pObject; };
 
 class BSMultiBound;
 class BSPortal;
@@ -400,18 +401,11 @@ void KeyedListOwner168::BSMultiBoundRoom_RemoveOccluder(uint64_t key) {
 
 // @f4 0x141caaef0
 namespace ns_BSMultiBoundRoom_QPointWithin {
-class NiPoint3;
 class BSMultiBound {
 public:
     bool GetPointWithin(const NiPoint3& point) const;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* object;
-    T* operator->() const { return object; }
-};
 
 class BSMultiBoundRoom {
 public:
@@ -829,13 +823,6 @@ public:
     virtual void Slot45();
     virtual bool GetNiBound(NiBound*);
 };
-template<class T> class NiPointer
-{
-public:
-    T* ptr;
-    T* operator->() const { return ptr; }
-    operator T*() const { return ptr; }
-};
 class BSMultiBound
 {
 public:
@@ -887,7 +874,6 @@ public:
 class BSPortal;
 class BSOcclusionShape;
 class BSLight;
-template<class T, class Alloc> class BSTArray : public Alloc, public BSTArrayBase {};
 class BSMultiBoundRoom : public BSMultiBoundNode
 {
 public:

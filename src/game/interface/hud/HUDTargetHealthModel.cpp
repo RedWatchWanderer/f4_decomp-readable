@@ -15,6 +15,14 @@
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
 #include "BSFixedString.h"
+#include "TESObjectREFR.h"
+#include "BSPointerHandle.h"
+#include "shared/BSTValueEvent.h"
+#include "BSTEventSink.h"
+#include "Actor.h"
+#include "shared/HandleManager.h"
+#include "shared/BSPointerHandleManagerInterface.h"
+#include "shared/Sink.h"
 
 // @f4 0x140ad99d0
 namespace ns_HUDTargetHealthModel_lambda_3917b636_operator_call {
@@ -1047,7 +1055,6 @@ bool HUDTargetHealthModel_lambda_bb52476c_operator_call(HeldLazyCache** holder)
 // @f4 0x140adb050
 namespace ns_HUDTargetHealthModel_lambda_0c5868dc_operator_call {
 // The engine types this unit reads. The shared headers do not carry them yet.
-struct TESObjectREFR;
 
 struct CachedRef
 {
@@ -1484,8 +1491,6 @@ namespace ns_HUDTargetHealthModel_lambda_bf636fe8_operator_call {
 // src: PDB 1.10.155 0x140adb4f0 (function name and captures; class, struct, member, method and layout of the
 // stand-in types; untouched ranges are gaps named by their offset)
 
-class Actor;
-class TESObjectREFR;
 
 struct PlayerActivatePickRefEvent;
 struct PlayerAutoAimActorEvent;
@@ -2739,7 +2744,6 @@ namespace ns_HUDTargetHealthModel_lambda_2af2aa84_operator_call {
 // stand-in types; untouched ranges are gaps named by their offset)
 
 class Actor;
-class HandleManager;
 class TESObjectREFR;
 struct HUDEnemyHealthDisplayEvent;
 
@@ -2960,8 +2964,6 @@ class Actor : public TESObjectREFR
 // src: PDB 1.10.155 0x140154ea0 (GetAsActor, the shared map has no name at this address)
 Actor* GetAsActor_TESForm(TESForm* apForm);
 
-template <class T, class Manager>
-class BSPointerHandleManagerInterface;
 
 // src: PDB 1.10.155 (class template, the dereference and the conversion)
 template <class T>
@@ -5344,7 +5346,6 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_592c41d3_operator_call()
 
 // @f4 0x140ade300
 namespace ns_BSTCachedCalculation_lambda_5a03e611_operator_call {
-struct Sink { uint64_t unk00; uint64_t unk08; };
 const float* BSTCachedCalculation_lambda_d2ce6ae4_operator_call(Sink* source);
 
 struct Cached
@@ -7091,7 +7092,6 @@ inline bool IsActionSet(CopyEventDataAction eActionFlag, CopyEventDataAction eFl
     return (static_cast<uint8_t>(eMasked) & static_cast<uint8_t>(eMasked)) != 0;
 }
 
-class TESObjectREFR;
 
 template <int N, int M>
 class BSUntypedPointerHandle {
@@ -7099,8 +7099,6 @@ public:
     uint32_t iBits;
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle {};
 
 template <class T>
 class BSTOptional {
@@ -7124,19 +7122,9 @@ public:
     bool hasValue;       // +0x04
 };
 
-template <class T>
-class BSTValueEvent {
-public:
-    BSTOptional<T> OptionalValue;
-};
 
 class PlayerActivatePickRefEvent : public BSTValueEvent<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >> {};
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 template <class T>
 class BSTValueEventSink : public BSTEventSink<T> {
@@ -7261,7 +7249,6 @@ inline bool IsActionSet(CopyEventDataAction eActionFlag, CopyEventDataAction eFl
     return (static_cast<uint8_t>(eMasked) & static_cast<uint8_t>(eMasked)) != 0;
 }
 
-class TESObjectREFR;
 
 template <int N, int M>
 class BSUntypedPointerHandle {
@@ -7269,8 +7256,6 @@ public:
     uint32_t iBits;
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle {};
 
 template <class T>
 class BSTOptional {
@@ -7294,19 +7279,9 @@ public:
     bool hasValue;       // +0x04
 };
 
-template <class T>
-class BSTValueEvent {
-public:
-    BSTOptional<T> OptionalValue;
-};
 
 class VATSCommandTargetEvent : public BSTValueEvent<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >> {};
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 template <class T>
 class BSTValueEventSink : public BSTEventSink<T> {

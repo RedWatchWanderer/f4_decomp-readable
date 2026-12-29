@@ -15,6 +15,16 @@
 #include "BSTEventSource.h"
 #include "BSPointerHandle.h"
 #include "BSReadWriteLock.h"
+#include "TESObjectREFR.h"
+#include "shared/HandleManager.h"
+#include "shared/BGSEquipIndex.h"
+#include "BSHandleRefObject.h"
+#include "BSTEventSink.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "NiRefObject.h"
+#include "NiPointer.h"
+#include "TESFileContainer.h"
+#include "BSExtraData.h"
 
 // @f4 0x1401ab350
 namespace ns_BGSInventoryList_BuildFromContainer {
@@ -56,16 +66,6 @@ namespace ns_BGSInventoryList_Clear {
 // void BGSInventoryList::Clear() (Shared/misc/BGSInventoryList.cpp): under the write lock, destroys every item stack,
 // frees the array, drops the owner's inventory agents and tells the listeners the list was cleared.
 
-// src: PC_PDB_2019 (BSReadWriteLock, reduced to what this function uses)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;   // 00
-    uint32_t uiLockCount;      // 04
-};
 
 // src: PC_PDB_2019 (BSAutoWriteLock)
 class BSAutoWriteLock
@@ -92,7 +92,6 @@ public:
 };
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>)
-class TESObjectREFR;
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle
 {
@@ -204,17 +203,7 @@ void BGSInventoryList::Clear()
 
 // @f4 0x1401abbb0
 namespace ns_BGSInventoryList_GetQuestItemCount {
-class TESObjectREFR;
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    volatile int32_t iLock;
-};
 
 class BSAutoReadLock
 {
@@ -235,12 +224,6 @@ public:
     bool HasQuestObjectAlias() const;
 };
 
-class TESForm
-{
-public:
-    uint8_t pad00[0x1A];
-    uint8_t formType;
-};
 
 class TESBoundObject : public TESForm
 {
@@ -320,7 +303,6 @@ unsigned int BGSInventoryList::GetQuestItemCount(const TESBoundObject* apObject)
 
 // @f4 0x1401abcc0
 namespace ns_BGSInventoryList_EquipItem {
-class HandleManager;
 class TESBoundObject;
 class ExtraDataList;
 class BGSEquipSlot;
@@ -341,42 +323,8 @@ public:
     Handle m_handle;
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock; 8 bytes)
-// src: modding-community layout (the writing thread, then the lock count)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();   // src: PC_PDB_2019 0x141b10930
-    void UnlockRead();    // src: PC_PDB_2019 0x141b10bf0
 
-    uint32_t uiWriterThread;    // 00
-    uint32_t uiLock;            // 04
-};
 
-// src: PC_PDB_2019 (BGSEquipIndex; 4 bytes)
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;           // 00
-};
-
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -552,7 +500,6 @@ namespace ns_BGSInventoryList_ProcessShouldEquipItems {
 
 class TESBoundObject;
 class ExtraDataList;
-class TESObjectREFR;
 class ScrapHeap;
 class BSTSmartPointerIntrusiveRefCount;
 
@@ -578,12 +525,6 @@ public:
     BSTSmartPointer<Stack> spStackData;
 };
 
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* pScrapHeap; // inferred name
-    void* data;
-    unsigned capacity;
-};
 
 template<class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -599,14 +540,6 @@ template<class T, class U> struct BSTTuple {
 };
 
 namespace BGSInventoryListEvent { class Event; }
-template<class T> class BSTEventSink;
-template<class T> class BSTEventSource {
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<T>*> pSinksA;
-    BSTArray<BSTEventSink<T>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<T>*> pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 
 template<int IndexBits, int AgeBits> class BSUntypedPointerHandle {
     unsigned uiHandle; // inferred name
@@ -614,10 +547,6 @@ template<int IndexBits, int AgeBits> class BSUntypedPointerHandle {
 template<class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {};
 
-template<class T> struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
 class BGSInventoryList : public BSTEventSource<BGSInventoryListEvent::Event> {
     BSTArray<BGSInventoryItem> DataA;
@@ -789,17 +718,7 @@ void BGSInventoryList::RemoveItemsConditionally(bool (*aConditionFn)(const BGSIn
 
 // @f4 0x1401ac3e0
 namespace ns_BGSInventoryList_ModTorchTimer {
-class TESObjectREFR;
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    volatile int32_t iLock;
-};
 
 class BSAutoReadLock
 {
@@ -952,7 +871,6 @@ namespace ns_BGSInventoryList_ProcessWeaponStrikeMagic {
 class TESBoundObject;
 class EnchantmentItem;
 class AlchemyItem;
-class TESObjectREFR;
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
@@ -971,19 +889,7 @@ public:
     Handle hHandle;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    uint32_t uiThreadID;
-    volatile uint32_t uiLock;
-};
 
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
 class BGSInventoryItem {
 public:
@@ -1045,17 +951,7 @@ public:
 };
 
 namespace BGSInventoryListEvent { struct Event; }
-template <class T> class BSTEventSink;
 
-template <class T>
-class BSTEventSource {
-public:
-    BSTArray<BSTEventSink<T>*> kSinks;
-    BSTArray<BSTEventSink<T>*> kPendingRegisters;
-    BSTArray<BSTEventSink<T>*> kPendingUnregisters;
-    BSSpinLock kLock;
-    bool bNotifying;
-};
 
 class BGSInventoryList : public BSTEventSource<BGSInventoryListEvent::Event> {
 public:
@@ -1107,16 +1003,6 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 (BSReadWriteLock::LockForRead, UnlockRead)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -1273,13 +1159,6 @@ namespace ns_BGSInventoryList_FindAndWriteStackDataForItem_TESBoundObject {
 
 class TESBoundObject;
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    uint32_t uiWriter;
-    long iCount;
-};
 
 // Holds a read lock for the lifetime of the scope.
 class BSAutoReadLock {
@@ -1348,7 +1227,6 @@ void BGSInventoryList::FindAndWriteStackDataForItem(TESBoundObject* apObject,
 
 // @f4 0x1401acaa0
 namespace ns_BGSInventoryList_SetItemOriginalReference {
-class TESForm;
 class BGSInventoryItem;
 
 template <uint32_t IndexBits, uint32_t AgeBits>
@@ -1365,7 +1243,6 @@ public:
     BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
 };
 
-class TESObjectREFR;
 
 struct BSReadWriteLock {
     void BSReadWriteLock_LockForRead();
@@ -1436,8 +1313,6 @@ void BGSInventoryList::SetItemOriginalReference(BSPointerHandle<TESObjectREFR> a
 
 // @f4 0x1401ad330
 namespace ns_BGSInventoryList_InitLoadGame {
-class TESForm;
-class TESObjectREFR;
 class BGSLoadFormBuffer;
 
 namespace BGSInventoryListEvent {
@@ -1660,7 +1535,6 @@ struct BSAutoWriteLock {
     }
 };
 
-class TESObjectREFR;
 
 template <uint32_t A, uint32_t B>
 class BSUntypedPointerHandle {
@@ -1737,7 +1611,6 @@ void BGSInventoryList_RemoveItem(BGSInventoryList* self, uint32_t index) {
 
 // @f4 0x1401adc30
 namespace ns_BGSInventoryList_lambda_6706c004_operator_call {
-class HandleManager;
 class ExtraDataList;
 class BGSEquipSlot;
 class TESBoundObject;
@@ -1761,71 +1634,10 @@ class BSPointerHandle : public Handle
 {
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    long m_uiRefCount;   // +0x08
-};
 
-// The low 10 bits of the count are references, the rest are handle data.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* const& apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;   // name is a guess
-};
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t uiUnknown8;    // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -2073,18 +1885,7 @@ void BGSInventoryList::ForEach(SaveGameFunctor& arFunctor) const
 // @f4 0x1401afc60
 namespace ns_TESContainer_ForEachContainerObject_lambda_3e19872c {
 
-class TESFileContainer {
-    void* pFiles;
-};
 
-class TESForm : public BaseFormComponent {
-public:
-    TESFileContainer SourceFiles;
-    unsigned iFormFlags;
-    unsigned iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 class TESBoundObject : public TESForm {};
 // TESForm::GetFormComponent, mutable overload.
 BaseFormComponent* TESForm_GetFormComponent_2(TESForm*, unsigned);
@@ -2096,7 +1897,6 @@ public:
 };
 
 class TBO_InstanceData;
-class BSExtraData;
 class BaseExtraList {
     BSExtraData* pHead;
     BSExtraData** ppTail;
@@ -2139,14 +1939,6 @@ public:
 } }
 
 namespace BGSInventoryListEvent { class Event; }
-template<class T> class BSTEventSink;
-template<class Event> class BSTEventSource {
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*> pSinksA;
-    BSTArray<BSTEventSink<Event>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 
 class BGSInventoryItem;
 class BGSInventoryList : public BSTEventSource<BGSInventoryListEvent::Event> {

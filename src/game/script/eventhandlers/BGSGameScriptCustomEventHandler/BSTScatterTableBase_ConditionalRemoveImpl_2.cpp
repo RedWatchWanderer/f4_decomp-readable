@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "shared/BSTIteratorBase.h"
 
 namespace BSContainer
 {
@@ -143,14 +144,6 @@ public:
     Entry* pSentinel;           // 0x10
 };
 
-// src: reasoned name (the iterators' common base with a user destructor)
-// Q14: the destructor keeps the iterator in its home slot through the optimizer, as the game's code does (the remove
-// path keeps its null test of the current entry)
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
-};
 
 template <class Traits>
 class BSTScatterTableBase : public BSTScatterTableKernel<Traits>

@@ -8,13 +8,13 @@
 #include "Workshop_ExtraData.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "TESForm.h"
 
-class HandleManager;
 class BGSKeyword;
 class BGSLocation;
 class BGSLocationRefType;
 class ExtraDataList;
-class TESForm;
 
 #include "NiPointer.h"
 

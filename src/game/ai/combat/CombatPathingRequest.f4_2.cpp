@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "shared/BSPathingSolution.h"
 
 // @f4 0x1411ef6b0
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -42,7 +43,6 @@ class BSPathingRequest : public BSIntrusiveRefCounted {
 };
 class CombatPathingRequest : public BSPathingRequest {};
 
-class BSPathingSolution;
 // Only the stream slots used by the path reader have typed arguments here.
 class BSPathingStreamRead {
   public:

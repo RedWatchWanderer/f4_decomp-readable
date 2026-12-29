@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "shared/PolymorphicObject.h"
 #include "shared/VtableObject.h"
+#include "shared/BSPathingRequest.h"
 
 // @f4 0x1407960a0
 namespace ns_PathingRequestFlyTakeOff_ctor {
@@ -120,7 +121,6 @@ void PathingRequestFlyTakeOff_Read(void)
 
 // @f4 0x1407961e0
 namespace ns_AutoRegisterCreator_ctor_PathingRequestFlyTakeOff {
-class BSPathingRequest;
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
 class PathingRequestFlyTakeOff;
@@ -391,7 +391,6 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 
 // @f4 0x140796490
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_PathingRequestFlyTakeOff {
-class BSPathingRequest;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -485,10 +484,6 @@ namespace ns_BSTDerivedCreator_PathingRequestFlyTakeOff_BSPathingRequest_Destroy
 
 #ifndef BSPathingRequest_DESTRUCTOR_DECLARED
 #define BSPathingRequest_DESTRUCTOR_DECLARED
-class BSPathingRequest {
-public:
-    virtual ~BSPathingRequest();
-};
 #endif
 
 void BSTDerivedCreator_PathingRequestFlyTakeOff_BSPathingRequest_Destroy(void*, BSPathingRequest* product)

@@ -13,6 +13,7 @@
 #include <type_traits>
 #include <xutility>
 #include "shared/CallbackBase.h"
+#include "shared/DynamicMemoryManagementPol.h"
 
 // @f4 0x14257e010
 #pragma push_macro("_VARIADIC_MAX")
@@ -2108,7 +2109,6 @@ void BSModsManager::OnUpdateUGC(uint64_t aOperationId, bnet_std::void_t&& aResul
 
 // @f4 0x142582bf0
 namespace ns_BSPlatform_BSModsManager_OnGetUGC {
-class DynamicMemoryManagementPol;
 
 template <class T, int N, class MemoryPolicy>
 class BSStringT
@@ -3474,13 +3474,6 @@ extern "C" {
     void MemoryManager_Deallocate(void* mgr, void* p, int zero);
 }
 
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback() {
@@ -3513,13 +3506,6 @@ extern "C" {
     void MemoryManager_Deallocate(void* mgr, void* p, int zero);
 }
 
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback() {
@@ -3552,13 +3538,6 @@ extern "C" {
     void MemoryManager_Deallocate(void* mgr, void* p, int zero);
 }
 
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback() {
@@ -3591,13 +3570,6 @@ extern "C" {
     void MemoryManager_Deallocate(void* mgr, void* p, int zero);
 }
 
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback() {
@@ -3630,13 +3602,6 @@ extern "C" {
     void MemoryManager_Deallocate(void* mgr, void* p, int zero);
 }
 
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback() {
@@ -3669,13 +3634,6 @@ extern "C" {
     void MemoryManager_Deallocate(void* mgr, void* p, int zero);
 }
 
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback() {
@@ -3734,13 +3692,6 @@ extern "C" {
     void MemoryManager_Deallocate(void* mgr, void* p, int zero);
 }
 
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback() {
@@ -3773,13 +3724,6 @@ extern "C" {
     void MemoryManager_Deallocate(void* mgr, void* p, int zero);
 }
 
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback() {
@@ -3812,13 +3756,6 @@ extern "C" {
     void MemoryManager_Deallocate(void* mgr, void* p, int zero);
 }
 
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback() {
@@ -3851,13 +3788,6 @@ extern "C" {
     void MemoryManager_Deallocate(void* mgr, void* p, int zero);
 }
 
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback() {
@@ -3890,13 +3820,6 @@ extern "C" {
     void MemoryManager_Deallocate(void* mgr, void* p, int zero);
 }
 
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback() {
@@ -4142,13 +4065,6 @@ extern "C" {
     void MemoryManager_Deallocate(void* mgr, void* p, int zero);
 }
 
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback() {
@@ -4181,13 +4097,6 @@ extern "C" {
     void MemoryManager_Deallocate(void* mgr, void* p, int zero);
 }
 
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback() {

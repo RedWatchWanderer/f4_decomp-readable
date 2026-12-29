@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x14175ebb0
 namespace ns_hknpMotionManager_dtor {
@@ -25,15 +26,7 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 
 class hknpBodyManager;
 
-struct hknpMotionId
-{
-    hkUint32 m_value;
-};
 
-struct hknpMotion
-{
-    hkUint8 m_data[128];
-};
 
 class hknpMotionManager
 {
@@ -72,10 +65,8 @@ hknpMotionManager::~hknpMotionManager()
 namespace ns_hknpMotionManager_allocateMotion {
 #define g_vectorfConstants g_vectorfConstants_2
 struct hknpMotionIdBaseDiscriminant;
-struct hknpMotionId:hkHandle<unsigned,0x7fffffff,hknpMotionIdBaseDiscriminant>{};
 struct hknpSolverIdDiscriminant;
-struct MotionPropertiesIdTag; struct hknpMotionPropertiesId:hkHandle<unsigned short,0xffff,MotionPropertiesIdTag>{hknpMotionPropertiesId(){} explicit hknpMotionPropertiesId(unsigned short v):hkHandle(v){}};
-struct hknpMotion {
+struct MotionPropertiesIdTag; struct hknpMotion {
  hknpMotionId m_nextFreeId;unsigned field04;unsigned __int64 field08;
  hkQuaternionf m_orientation;unsigned __int64 field20;unsigned field28;
  hkHandle<unsigned,0x7fffffff,hknpSolverIdDiscriminant> m_solverId;

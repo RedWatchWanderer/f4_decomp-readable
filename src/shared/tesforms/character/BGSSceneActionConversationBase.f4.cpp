@@ -5,10 +5,10 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "shared/BGSSceneAction.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x1402c1420
 namespace ns_BGSSceneActionConversationBase_ComputeCurrentHeadtrackTarget {
-class HandleManager;
 class TESTopic;
 class BGSKeyword;
 class BGSSoundOutput;

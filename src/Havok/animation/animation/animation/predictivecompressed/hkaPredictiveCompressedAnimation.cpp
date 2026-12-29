@@ -610,14 +610,6 @@ public:
     __m128 m_real;
 };
 
-// src: Havok (hkVector4f)
-class hkVector4f
-{
-public:
-    void load4(const float* p) { m_quad = _mm_load_ps(p); }
-
-    __m128 m_quad;
-};
 
 // src: PC_PDB_2019 0x142019bc0 (hkaPredictiveCompressedAnimation.cpp)
 void expandParams(unsigned short& fixed, hkVector4f& scale, hkVector4f& offset, const float*& scalePtr, const float*& offsetPtr,

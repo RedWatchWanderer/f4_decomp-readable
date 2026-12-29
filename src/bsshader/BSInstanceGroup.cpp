@@ -11,6 +11,8 @@
 #include "NiExtraData.h"
 #include "NiPoint3.h"
 #include <stdint.h>
+#include "shared/NiColor.h"
+#include "MemoryManager.h"
 
 // @f4 0x1428a1180
 namespace ns_BSInstanceGroup_ctor {
@@ -70,9 +72,6 @@ BSInstanceGroup::BSInstanceGroup()
 namespace ns_BSInstanceGroup_CullInstances_BSCullingProcess {
 extern "C" float powf(float, float);
 
-struct NiColor {
-    float r, g, b;
-};
 struct BSLightingShaderMaterialBase {
     char materialBase[12];
     NiPoint2 kTexCoordOffset[2], kTexCoordScale[2];
@@ -460,7 +459,6 @@ void BSInstanceGroup_RemoveAll(BSInstanceGroup* self)
 
 // @f4 0x1428a1dc0
 namespace ns_BSInstanceGroup_GetRenderPasses {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);

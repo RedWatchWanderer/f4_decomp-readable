@@ -6,17 +6,12 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include <new>
+#include "BSSoundHandle.h"
 
 // @f4 0x141aca5d0
 namespace ns_BSAudioManager_GetSoundHandle {
 struct BSAudioManager;
 
-struct BSSoundHandle
-{
-    uint32_t iSoundID;
-    bool bAssumeSuccess;
-    unsigned char eState;
-};
 
 struct BSISoundDescriptor
 {

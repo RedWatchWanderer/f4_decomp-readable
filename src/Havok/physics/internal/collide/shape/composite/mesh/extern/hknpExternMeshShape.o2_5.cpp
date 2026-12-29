@@ -5,6 +5,8 @@
 #include "hkPlanarPrelude.h"
 #include <tmmintrin.h>
 #include <nmmintrin.h>
+#include "hknpCollisionTypes.h"
+#include "shared/hknpCollisionQueryContext.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hkcdSimdTreeOutOfLine[64]; }
 
 // @f4 0x14166b9c0
@@ -48,11 +50,6 @@ struct hknpCollisionQueryType
 	};
 };
 
-struct hknpBodyId
-{
-	hkUint32 m_serialAndIndex;
-	__forceinline hknpBodyId() : m_serialAndIndex(0x7fffffff) {}
-};
 
 class hknpBody
 {
@@ -62,7 +59,6 @@ public:
 	__forceinline hknpBodyId getId() const { return m_id; }
 };
 
-class hknpShape;
 
 struct hknpQueryFilterData
 {
@@ -149,11 +145,6 @@ public:
 		const FilterInput& inputB) const;
 };
 
-struct hknpCollisionQueryContext
-{
-	void* m_pad0;
-	const hknpShapeTagCodec* m_shapeTagCodec;
-};
 
 struct hknpAabbQuery
 {
@@ -519,7 +510,6 @@ public:
 	__forceinline hknpBodyId getId() const { return m_id; }
 };
 
-class hknpShape;
 
 struct hknpQueryFilterData
 {
@@ -606,11 +596,6 @@ public:
 		const FilterInput& inputB) const;
 };
 
-struct hknpCollisionQueryContext
-{
-	void* m_pad0;
-	const hknpShapeTagCodec* m_shapeTagCodec;
-};
 
 struct hknpAabbQuery
 {

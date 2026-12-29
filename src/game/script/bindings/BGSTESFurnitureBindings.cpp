@@ -7,6 +7,7 @@
 #include "shared/HandlePolicy.h"
 #include "shared/ScriptObjectRef.h"
 #include "shared/Sink.h"
+#include "BSFixedString.h"
 
 // @f4 0x1413f0220
 namespace ns_GameScript_BindTESFurnitureTypeToScript {
@@ -37,9 +38,6 @@ unsigned __int64 GameScript_BindTESFurnitureToScript_mem_Furniture_GetAssociated
 
 // @f4 0x1413f05d0
 namespace ns_BSScript_Internal_BindCObject_TESForm_BGSTESFurnitureBindings {
-struct BSFixedString {
-    const char* data;
-};
 
 struct NiRefObject {
     virtual ~NiRefObject();

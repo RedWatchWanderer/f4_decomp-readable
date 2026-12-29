@@ -2,6 +2,9 @@
 #include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <string.h>
+#include "BSScrapArray.h"
+#include "TESForm.h"
+#include "BSTSingletonImplicit.h"
 
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -64,17 +67,6 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* array, const BSTArrayBase::IAlloc
 // BSTArrayBase::~BSTArrayBase  // src: PC_PDB_2019 0x141b10fc0 (called by placeholder: BSTArray.h does not declare it)
 void BSTArrayBase_dtor(BSTArrayBase* array);
 
-// A BSTArray block taken from a scrap heap.  src: PC_PDB_2019 (class name); layout src: modding community (the
-// scrap_ctor family)
-class BSScrapArrayAllocator {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void Deallocate();
-
-    ScrapHeap* heap;
-    void* data;
-    uint32_t capacity;
-};
 
 // A BSTArray in scrap memory.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -100,7 +92,6 @@ public:
     T& operator[](uint32_t index) { return static_cast<T*>(data)[index]; }
 };
 
-class TESForm;
 class TESKey;
 class TESActorBase;
 
@@ -160,13 +151,6 @@ class BGSDefaultObjectManager {
 public:
     uint8_t pad00[0x40];
     TESForm* pObject40;              // +40
-};
-// The singleton of a class.  src: PC_PDB_2019 (class name)
-template <class T>
-class BSTSingletonImplicit {
-public:
-    // src: PC_PDB_2019 (bound name)
-    static T& QInstance();
 };
 
 // A placed object.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4: the inventory at +F8)

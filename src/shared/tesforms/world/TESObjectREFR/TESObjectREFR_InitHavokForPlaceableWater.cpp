@@ -5,9 +5,9 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <math.h>
+#include "NiAVObject.h"
 
 class NiNode;
-class NiAVObject;
 class ExtraDataList;
 class BGSKeyword;
 class hknpBSWorld;

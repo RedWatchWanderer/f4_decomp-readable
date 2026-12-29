@@ -32,53 +32,14 @@ short hkaAnimationBinding_findTrackIndexFromBoneIndex(short boneIndex, int numTr
 namespace ns_hkaAnimationBinding_isMonotonic {
 typedef uint32_t hkUint32;
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    mutable hkUint32 m_memSizeAndRefCount;
-};
 
-class hkStringPtr
-{
-public:
-    const char* m_stringAndFlag;
-};
 
 class hkaAnimation;
 
-template<typename T>
-class hkRefPtr
-{
-public:
-    T* m_pntr;
-};
 
-struct hkContainerHeapAllocator;
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    const T& operator[](int i) const { return m_data[i]; }
 
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template<typename ENUM, typename STORAGE>
-class hkEnum
-{
-public:
-    STORAGE m_storage;
-};
 
 class hkaAnimationBinding : public hkReferencedObject
 {

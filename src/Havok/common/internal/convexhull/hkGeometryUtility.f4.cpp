@@ -3,6 +3,8 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkStridedVertices.h"
+#include "havok_base.h"
 
 // @f4 0x14169ef90
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
@@ -122,11 +124,6 @@ namespace ns_getIsBoxGeometry {
 #define HK_DISABLE_OLD_VECTOR4_INTERFACE
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 
-struct hkStridedVertices {
-    const hkReal* m_vertices;
-    int m_numVertices;
-    int m_striding;
-};
 class hkSphere {
 public:
     hkVector4f m_pos;
@@ -241,15 +238,6 @@ extern "C" void* (__stdcall* __imp_TlsGetValue)(unsigned long dwTlsIndex);
 // src: PC_PDB_2019 0x1416a2140
 extern unsigned int hkMemoryRouter_s_memoryRouter;
 
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Free(void* p, int numBytes);
-};
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
@@ -287,26 +275,6 @@ struct Elem
 	char m_pad[16];
 };
 
-template <typename T, typename A>
-class hkArray
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	~hkArray()
-	{
-		m_size = 0;
-		if (m_capacityAndFlags >= 0)
-		{
-			A& alloc = hkContainerHeapAllocator_s_alloc;
-			alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-		}
-		m_data = 0;
-		m_capacityAndFlags = 0x80000000;
-	}
-};
 
 template <typename T>
 class hkLocalArray : public hkArray<T, hkContainerHeapAllocator>

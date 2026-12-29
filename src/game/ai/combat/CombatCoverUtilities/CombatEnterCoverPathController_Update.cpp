@@ -25,6 +25,11 @@
 #include <intrin.h>
 #include <new>
 #include <math.h>
+#include "shared/BGSSaveGameBuffer.h"
+#include "shared/BSFastNavmeshTriHandle.h"
+#include "BSPathingLocation.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSTArray_inst.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -38,7 +43,6 @@ inline void operator delete(void* apPtr)
 
 class Actor;
 class BGSLoadGameBuffer;
-class BGSSaveGameBuffer;
 class CombatAimController;
 class CombatController;
 class CombatObjectSaveLoadManager;
@@ -48,9 +52,7 @@ class MovementControllerAI;
 class MovementControllerNPC;
 class NiAVObject;
 struct BSFastNavmeshEdgeHandle;
-struct BSFastNavmeshTriHandle;
 class BSNavmeshInfo;
-class BSPathingLocation;
 class CombatCoverLocation;
 class CombatCoverSearchData;
 class CombatPath;
@@ -140,14 +142,6 @@ protected:
     TObject* m_pObject;
 };
 
-// src: PDB 1.10.155 (members, IncRef and DecRef)
-struct BSIntrusiveRefCounted
-{
-    unsigned int IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
-
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155 (struct template, Acquire and Release with their parameter)
 template <class T>
@@ -360,14 +354,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (class BSTArray over the kit's allocator and base: the constructor and the destructor, the size, 0x18)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    BSTArray();
-    ~BSTArray();
-};
 
 
 // src: PDB 1.10.155 (base, the destructor, the constructors, the overrides and the flag accessors declared, parameters, members at their offsets, the size, 0xc0)

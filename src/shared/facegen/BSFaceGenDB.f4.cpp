@@ -7,6 +7,8 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "shared/BSTSmallArrayHeapAllocatorCore.h"
+#include "NiPointer.h"
 
 // @f4 0x14066b550
 namespace ns_BSFaceGenDB_TRI_DBTraits_Create {
@@ -154,15 +156,6 @@ namespace ns_FffTriFileDataS_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
-// src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore)
-class BSTSmallArrayHeapAllocatorCore
-{
-public:
-    void Deallocate();
-
-    unsigned int uiCapacity : 31;    // 00
-    unsigned int bLocal : 1;
-};
 
 // src: PC_PDB_2019 (BSTSmallArrayHeapAllocator<N>)
 template <unsigned int N>
@@ -1015,11 +1008,6 @@ public:
     void* data;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 struct BSTSmartPointerIntrusiveRefCount {
     template <class T>

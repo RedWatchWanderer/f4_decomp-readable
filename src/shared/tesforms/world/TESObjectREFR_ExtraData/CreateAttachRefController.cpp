@@ -6,6 +6,8 @@
 #include "TESObjectREFR.h"
 
 #include <xmmintrin.h>
+#include "NiObjectNET.h"
+#include "NiPointer.h"
 
 namespace DirectX {
 struct XMVECTORF32 { __m128 v; };
@@ -105,13 +107,6 @@ static inline void CopyLocalTransform(NiTransform& dst, const NiTransform& src) 
 }
 
 class NiRTTI;
-class NiObjectNET : public NiRefObject {
-public:
-    BSFixedString m_kName;
-    class NiTimeController* m_spControllers;
-    void* m_extraData;
-    unsigned short m_extraDataSize, m_extraDataCapacity;
-};
 class NiAVObject : public NiObjectNET {
 public:
     NiTransform m_LocalTransform;
@@ -122,27 +117,6 @@ public:
     int m_iValue;
 };
 
-template<class T>
-class NiPointer {
-    T* m_pObject;
-public:
-    NiPointer(T* object) : m_pObject(object) { if (object) object->IncRefCount(); }
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-    NiPointer& operator=(T* object) {
-        if (m_pObject != object) {
-            if (object)
-                object->IncRefCount();
-            T* old = m_pObject;
-            m_pObject = object;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-};
 
 struct ControllerMethods {
     void* streamAndPlaybackMethods[43];

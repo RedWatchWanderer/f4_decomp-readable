@@ -4,6 +4,7 @@
 #include "Setting.h"
 #include "BSSimpleList.h"
 #include <intrin.h>
+#include "BSExtraData.h"
 
 // @f4 0x14008ba70
 namespace ns_ExtraDataList_RemoveRunOnceDayPackage {
@@ -42,15 +43,6 @@ enum EXTRA_DATA_TYPE {
     kExtraData_RunOncePacks = 0x1b
 };
 
-// src: PC_PDB_2019 (class name)
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;  // 08
-    uint16_t usFlags;    // 10
-    uint8_t ucType;      // 12
-};
 
 class TESPackage;
 

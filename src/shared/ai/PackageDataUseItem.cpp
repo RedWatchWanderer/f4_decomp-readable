@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "shared/TESPackageData.h"
+#include "TESForm.h"
 
 // @f4 0x140723c20
 namespace ns_TESUseItemPackageData_ctor {
@@ -118,7 +119,6 @@ void TESUseItemPackageData::InitItem()
 
 // @f4 0x140723dd0
 namespace ns_TESUseItemPackageData_SaveGame {
-class TESForm;
 
 class BGSSaveGameBuffer
 {
@@ -155,15 +155,6 @@ public:
     void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
 };
 
-class TESPackageData
-{
-public:
-    virtual ~TESPackageData();
-    virtual void Copy(TESPackageData* apSource, TESForm* apOwner);
-    virtual bool Compare(TESPackageData* apOther);
-    virtual void InitItem(TESForm* apForm);
-    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
-};
 
 class TESUseItemPackageData : public TESPackageData
 {

@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x1424f9d70
 namespace ns_BSNavmeshCoverEdge_ctor {
@@ -237,16 +238,6 @@ namespace ns_BSNavmeshCoverUtilities_FindConnectedCoverEdge {
 // src: PC_PDB_2019 0x1424fa130 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and layout names of the stand-in types)
 
-// src: PDB 1.10.155 (the member at its offset, the size, 0x4)
-struct BSIntrusiveRefCounted
-{
-    BSIntrusiveRefCounted(const BSIntrusiveRefCounted&);
-    BSIntrusiveRefCounted();
-    ~BSIntrusiveRefCounted();
-    BSIntrusiveRefCounted& operator=(const BSIntrusiveRefCounted&);
-
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155 (static members, the size, 0x1)
 class BSNavmeshCoverEdgeBase

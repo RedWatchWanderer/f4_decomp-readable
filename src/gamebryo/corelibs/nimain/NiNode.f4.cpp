@@ -9,6 +9,11 @@
 #include "NiObject.h"
 #include "Setting.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
+#include "shared/NiTNewInterface.h"
+#include "NiBound.h"
+#include "NiObjectNET.h"
+#include "shared/BSTAtomicValue.h"
 
 // @f4 0x141b983c0
 namespace ns_NiNode_CreateClone {
@@ -62,11 +67,6 @@ public:
     virtual ~NiTObjectArray();
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 class NiNode : public NiAVObject {
 public:
@@ -132,11 +132,6 @@ protected:
     char m_kAVObjectData[0x120 - 0x10];
 };
 
-template <class T> class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 template <class T> class NiTArray
 {
@@ -193,25 +188,7 @@ public:
     void AttachParent(NiNode* pkParent);
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = 0) : m_pObject(pObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    NiPointer& operator=(const NiPointer& other) {
-        if (m_pObject != other.m_pObject) {
-            if (other.m_pObject) other.m_pObject->IncRefCount();
-            if (m_pObject) m_pObject->DecRefCount();
-            m_pObject = other.m_pObject;
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
-template <class T> class NiTNewInterface {};
 
 template <class T, class TAlloc>
 class NiTArray {
@@ -306,7 +283,6 @@ namespace ns_NiNode_DetachChildAt_NiPointer {
 // are gaps named by their offset)
 class BSDynamicTriShape;
 class BSFadeNode;
-class BSFixedString;
 class BSGeometry;
 class BSLines;
 class BSMultiBoundNode;
@@ -315,7 +291,6 @@ class BSSubIndexTriShape;
 class BSTriShape;
 class NiAVObject;
 class NiAlphaProperty;
-class NiBound;
 class NiCloningProcess;
 class NiControllerManager;
 class NiCullingProcess;
@@ -323,7 +298,6 @@ class NiGeometry;
 class NiLight;
 class NiNode;
 class NiObjectGroup;
-class NiObjectNET;
 class NiParticleSystem;
 class NiParticles;
 class NiRTTI;
@@ -339,86 +313,8 @@ class bhkLimitedHingeConstraint;   // no PDB type record: the class key is not k
 class bhkNPCollisionObject;
 class bhkNiCollisionObject;   // no PDB type record: the class key is not known
 class bhkRigidBody;   // no PDB type record: the class key is not known
-template <class T0> class NiPointer;
-template <class T0> class NiTNewInterface;
 
-// src: PDB 1.10.155 (class template, member, the constructors, the destructor, the assignment operators, the
-// conversion, the dereference and the reference-count helpers Acquire and Release, with their parameters)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer<T>& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    ~NiPointer() { Release(m_pObject); }
 
-    NiPointer<T>& operator=(const NiPointer<T>& arPtr)
-    {
-        if (m_pObject != arPtr.m_pObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(arPtr.m_pObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    NiPointer<T>& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* getPtr() const { return m_pObject; }
-
-private:
-    T* Acquire(T* apObject)
-    {
-        if (apObject) apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject) apObject->DecRefCount();
-    }
-
-public:
-    T* m_pObject;
-};
-
-// src: PDB 1.10.155 (base, the destructor, the constructors, the copy assignment, virtual slots 2 to 39 (overload groups in descending slot order), static members, the size, 0x10)
-// src: PDB 1.10.155 (base, the destructor, the constructor, static members, the size, 0x28, gaps named by their offset)
-class NiObjectNET : public NiObject
-{
-public:
-    enum CopyType;
-
-protected:
-    NiObjectNET();
-
-public:
-    virtual ~NiObjectNET();
-
-    static const NiRTTI ms_RTTI;
-    static NiObjectNET::CopyType ms_eCopyType;
-    static char ms_cAppendCharacter;
-
-    unsigned char unknown010[0x18];
-};
 
 // src: PDB 1.10.155 (base, the destructor, the constructor, virtual slots 40 to 57 (overload groups in descending slot order), parameter names, DetachParent, SetScenegraphChange, the friend declaration for NiNode, static members, the size, 0x120, gaps named by their offset)
 class NiAVObject : public NiObjectNET
@@ -554,15 +450,6 @@ public:
     NiTObjectArray(unsigned int uiMaxSize, unsigned int uiGrowBy);
 };
 
-// src: PDB 1.10.155 (the class template, from its instance BSTAtomicValue<unsigned int> (the template parameter name T0 is ours), the constructor, parameter names, members at their offsets, the size, 0x4)
-template <class T0>
-class BSTAtomicValue
-{
-public:
-    BSTAtomicValue(T0 aValue);
-
-    T0 Value;
-};
 
 // src: PDB 1.10.155 (base, the destructor, the constructor, virtual slots 58 to 66 (overload groups in descending slot order), parameter names, members at their offsets, static members, the size, 0x140)
 class NiNode : public NiAVObject

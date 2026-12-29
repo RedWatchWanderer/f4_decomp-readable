@@ -29,6 +29,13 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/FormFactoryBase.h"
 #include "shared/TESMagicTargetForm.h"
+#include "NiPointer.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/HandleManager.h"
+#include "shared/BGSOpenCloseForm.h"
+#include "shared/BGSNavmeshableObject.h"
+#include "BSTEventSink.h"
+#include "shared/BSDataBufferHeapAllocator.h"
 
 // @f4 0x140314640
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -449,26 +456,6 @@ class TESFurniture : public TESForm
     unsigned int uiFurnFlags; // 0x17c
 };
 
-// src: PC_PDB_2019 NiPointer<TESObjectREFR>, Mathisto layout facts.
-template <class T> class NiPointer
-{
-  public:
-    explicit NiPointer(T *object = nullptr) : m_pObject(object)
-    {
-        if (m_pObject)
-            m_pObject->BSHandleRefObject::IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->BSHandleRefObject::DecRefCount();
-    }
-    operator T *() const
-    {
-        return m_pObject;
-    }
-    T *m_pObject;
-};
 
 // src: PC_PDB_2019 ActionInput/ActionOutput/BGSActionData, Mathisto layout facts.
 extern "C" void BSFixedString_ctor(BSFixedString *);
@@ -578,12 +565,6 @@ struct AIProcess_HandleAccessor : AIProcess
     ObjectRefHandleVal AIProcess_GetOccupiedFurniture() const;
 };
 
-// Native named services whose owning shared headers are not shipped yet.
-template <class T> class BSTSingletonImplicit
-{
-  public:
-    static T &QInstance();
-};
 class TESIdleManager
 {
   public:
@@ -604,7 +585,6 @@ class MessageMenuManager
   public:
     void CreateYesNoMessage(const char *, const char *, IMessageBoxCallback *, WARNING_TYPES, bool, bool);
 };
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface
 {
   public:
@@ -1285,9 +1265,6 @@ public:
     uint64_t uiUnknown08;   // meaning unknown
 };
 
-class BGSOpenCloseForm : public BaseFormComponent
-{
-};
 
 
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
@@ -1315,9 +1292,6 @@ public:
     uint64_t uiUnknown08;   // meaning unknown
 };
 
-class BGSNavmeshableObject
-{
-};
 
 class BGSSoundDescriptorForm;
 class TESWaterForm;
@@ -1449,10 +1423,6 @@ public:
   long refCount;
 };
 
-template <class Event> class BSTEventSink {
-public:
-  virtual ~BSTEventSink();
-};
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
@@ -1568,7 +1538,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(const BSPointerHandle<T> &aHandle,
@@ -1662,10 +1631,6 @@ public:
   long refCount;
 };
 
-template <class Event> class BSTEventSink {
-public:
-  virtual ~BSTEventSink();
-};
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
@@ -1780,7 +1745,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(const BSPointerHandle<T> &aHandle,
@@ -2165,7 +2129,6 @@ namespace ns_BGSObjectInstanceExtra_ForEachObjectModPropertyModAndRank_lambda_db
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class BSDataBufferHeapAllocator;
 template <int N, class Allocator> class BSTDataBuffer {
   struct Header {
     unsigned bytes : 24;

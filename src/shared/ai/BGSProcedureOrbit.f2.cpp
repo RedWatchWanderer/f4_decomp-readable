@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
+#include "shared/BGSPackageDataList.h"
 
 // @f4 0x1406ea6d0
 namespace ns_BGSProcedureOrbit_ProcessHigh {
@@ -123,7 +124,6 @@ struct OrbitState {
   RequestPtr<BSPathingRequest> request;
   bool startFlight;
 };
-struct BGSPackageDataList;
 class BGSProcessContext {
 public:
   struct Data {

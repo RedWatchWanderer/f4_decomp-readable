@@ -8,6 +8,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <new>
+#include "hknpCollisionTypes.h"
 
 // @f4 0x140279510
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -24,12 +25,6 @@ enum Enum : int;
 // @f4-second-body 0x14169aa80
 void hkQuaternionf_set(hkQuaternionf *self, const hkRotationf &r) { self->_set(r); }
 
-class hknpShape : public hkReferencedObject {
-public:
-  virtual hknpShapeType::Enum getType() const;
-  virtual int calcSize() const;
-  virtual void calcAabb(const hkTransformf &, hkAabb &) const;
-};
 class hknpSphereShape : public hknpShape {};
 union FlexCollisionGeometry;
 

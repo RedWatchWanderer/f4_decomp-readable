@@ -1,5 +1,6 @@
 // Functions of Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerEnumLayoutHandler in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/hkSubString.h"
 
 // @f4 0x141ac6270
 namespace ns_hkTrackerEnumLayoutHandler_getReferences {
@@ -12,12 +13,6 @@ void hkTrackerEnumLayoutHandler_getReferences() {
 namespace ns_hkTrackerEnumLayoutHandler_getSize {
 // src: PC_PDB_2019 0x141ac6280
 
-class hkSubString
-{
-public:
-    char const* m_start;
-    char const* m_end;
-};
 
 class hkTrackerTypeTreeNode
 {

@@ -1,6 +1,7 @@
 // Functions of Havok/common/base/memory/tracker/scancalculator/hkTrackerSnapshot in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141abb6f0
 namespace ns_hkTrackerSnapshot_init {
@@ -145,10 +146,7 @@ hkResult TrackerSnapshot::hkTrackerSnapshot_init(hkMemorySystem* memSys, hkDefau
 
 // @f4 0x141abc160
 namespace ns_hkArrayStreamWriter_ctor_hkArrayBase {
-class hkMemoryAllocator { public: virtual void v0(); };
 
-struct hkResult { int r; hkResult() : r(0) {} ~hkResult() throw() {} };
-struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator& a, void* arr, int n, int sz); };
 
 template <class T> struct hkArrayBase {
     T* m_data;
@@ -156,19 +154,7 @@ template <class T> struct hkArrayBase {
     int m_capacityAndFlags;
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    hkReferencedObject() : m_memSizeAndRefCount(0xffff0001) {}
-    uint32_t m_memSizeAndRefCount;
-};
 
-class hkStreamWriter : public hkReferencedObject
-{
-public:
-    virtual ~hkStreamWriter();
-};
 
 class hkArrayStreamWriter : public hkStreamWriter
 {

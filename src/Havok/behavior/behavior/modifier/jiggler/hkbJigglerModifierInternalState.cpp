@@ -1,6 +1,8 @@
 // Functions of Havok/behavior/behavior/modifier/jiggler/hkbJigglerModifierInternalState in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141fcc140
 namespace ns_hkbJigglerModifier_createInternalState {
@@ -109,9 +111,6 @@ public:
     virtual void bufFree(void* p, int numBytes);
 };
 
-struct hkVector4f {
-    __m128 m_quad;
-};
 
 template <typename T>
 class hkArray {
@@ -140,12 +139,6 @@ public:
     }
 };
 
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    unsigned short m_memSizeAndFlags;
-    unsigned short m_referenceCount;
-};
 
 class hkbJigglerModifierInternalState : public hkReferencedObject {
 public:

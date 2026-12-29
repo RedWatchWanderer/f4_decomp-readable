@@ -12,8 +12,9 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include <new>
-template <int N>
-struct BSIntToType {};
+#include "shared/BSIntToType.h"
+#include "shared/NiTObjectArray.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
 namespace BSCRC32
 {
     void GenerateCRC(unsigned int& arCRC, unsigned __int64 auiData, unsigned int auiSeed);
@@ -63,17 +64,6 @@ public:
     void* pImpl;
 };
 class NiAVObject;
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
 class NiAVObject
 {
 public:
@@ -130,9 +120,6 @@ public:
     }
 };
 typedef BSTArray<BSSoundHandle, BSTArrayHeapAllocator> SoundHandleArray;
-struct BSTScatterTableDefaultKVStorage
-{
-};
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {

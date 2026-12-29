@@ -14,6 +14,11 @@
 #include "NiObject.h"
 #include <windows.h>
 #include <new>
+#include "shared/NiBinaryStream.h"
+#include "NiMatrix3.h"
+#include "NiTransform.h"
+#include "NiAVObject.h"
+#include "NiObjectNET.h"
 
 // @f4 0x141ba3730
 namespace ns_NiAVObject_CopyMembers {
@@ -360,25 +365,7 @@ public:
     unsigned char unknown008[0x8];
 };
 
-// Gamebryo's binary stream (layout after CommonLibF4 NiBinaryStream.h).
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual size_t DoWrite(const void* buffer, size_t bytes);   // src: CommonLibF4 NiBinaryStream.h, slot 06
 
-    // Writes the bytes and advances the stream's position by what was written.
-    void Write(const void* buffer, size_t bytes) { absoluteCurrentPos += DoWrite(buffer, bytes); }
-
-    size_t absoluteCurrentPos;   // src: CommonLibF4 NiBinaryStream.h
-};
-
-class BSFixedString;
 
 // Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
@@ -451,30 +438,8 @@ struct NiStream
     NiBinaryStream *m_pkOstr; // offset 0x3a0
 };
 
-// NiMatrix3 // src: PDB 1.10.155
-struct NiMatrix3
-{
-    char pad[0x30];
-};
 
-// NiTransform // src: PDB 1.10.155
-struct NiTransform
-{
-    NiMatrix3 m_Rotate;   // offset 0x0
-    NiPoint3 m_Translate; // offset 0x30
-    float m_fScale;       // offset 0x3c
-};
 
-// NiAVObject // src: PDB 1.10.155
-struct NiAVObject
-{
-    char pad[0x28];
-    void *m_pkParent;             // offset 0x28
-    NiTransform m_kLocal;         // offset 0x30
-    char pad2[0x90];
-    void *m_spCollisionObject;    // offset 0x100
-    uint64_t m_uFlags;            // offset 0x108
-};
 
 // NiObjectNET::SaveBinary // src: PDB 1.10.155
 void __fastcall NiObjectNET_SaveBinary(NiAVObject *object, NiStream *stream);
@@ -506,47 +471,7 @@ void __fastcall NiAVObject_SaveBinary(NiAVObject *thisObj, NiStream *stream)
 
 // @f4 0x141ba3ac0
 namespace ns_NiAVObject_IsEqual {
-class NiObject : public NiRefObject
-{
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual bool IsEqual(NiObject* pkObject);
-};
 
-class NiObjectNET : public NiObject
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);
-    char pad[0x18];
-};
 
 class NiTransform
 {
@@ -1086,12 +1011,6 @@ struct NiTimeController
     }
 };
 
-struct NiTransform
-{
-    float rotation[3][4];
-    float translation[3];
-    float scale;
-};
 
 
 struct NiAVObject
@@ -1190,7 +1109,6 @@ public:
 
 class NiAlphaProperty;
 class PerformOpFunc;
-class BSFixedString;
 class NiNode;
 
 // src: RTTI (NiTimeController); next after the NIF format (NifTools nif.xml: Next Controller).
@@ -1366,16 +1284,6 @@ public:
     float m_fScale;
 };
 
-class NiObjectNET
-{
-public:
-    virtual ~NiObjectNET();
-
-    unsigned int m_uiRefCount;
-    const char* m_kName;
-    void* m_spControllers;
-    void* m_spExtraDataList;
-};
 
 class NiAVObject : public NiObjectNET
 {
@@ -1582,14 +1490,7 @@ class NiNode;
 class NiUpdateData;
 class PerformOpFunc;
 class NiAlphaProperty;
-class BSFixedString;
 
-// src: RTTI (NiObjectNET)
-class NiObjectNET : public NiObject
-{
-public:
-    unsigned char unknown010[0x18];
-};
 
 // src: RTTI (NiAVObject); slots 28-30 and parent after CommonLibF4 NiAVObject.h
 class NiAVObject : public NiObjectNET

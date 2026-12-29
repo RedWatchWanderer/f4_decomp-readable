@@ -15,6 +15,8 @@
 #include "shared/BSTArrayIterator.h"
 #include "shared/StreamRequest.h"
 #include "shared/StreamRequestKey.h"
+#include "Setting.h"
+#include "shared/HandleRefObject.h"
 
 // @f4 0x14010a5f0
 namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_InsertUninitialized {
@@ -3405,15 +3407,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TES(void) {
 
 // @f4 0x1429a7d60
 namespace ns_init_TES_bSelectivePurgeUnusedOnFastTravel {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -3522,7 +3516,6 @@ void init_TransitionCellA()
 
 // @f4 0x1429a83e0
 namespace ns_init_fAlphReduce {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -3572,7 +3565,6 @@ void init_bhkConvert_fBS2HkScaleSC_TES()
 
 // @f4 0x1429a8860
 namespace ns_init_fGetMaterialPickHeightOffset {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -3719,15 +3711,6 @@ void init_bhkConvert_vHk2BSScaleSC_TES()
 
 // @f4 0x142b554c0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES {
-// Reference-counted object: the low ten bits of refCount hold the count.
-class HandleRefObject
-{
-public:
-    virtual ~HandleRefObject() {}
-    virtual void DeleteThis();
-
-    volatile long refCount;  // 0x08
-};
 
 // One slot of the handle table: the referenced object and its handle bits.
 struct HandleSlot

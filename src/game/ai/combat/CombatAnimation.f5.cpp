@@ -1,10 +1,10 @@
 // Functions of game/ai/combat/CombatAnimation in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140ffa890
 namespace ns_CombatMovementAnimation_ctor {
-class TESObjectREFR {public:virtual ~TESObjectREFR();};
 class Actor:public TESObjectREFR {public:float GetAimHeading()const;};
 template<class T> class NiPointer {public:T* ptr;};
 class BGSAction;

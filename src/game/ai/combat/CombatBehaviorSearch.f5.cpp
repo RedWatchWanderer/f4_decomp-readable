@@ -21,6 +21,10 @@
 #include "TESObjectREFR.h"
 #include "Setting.h"
 #include <float.h>
+#include "shared/BGSSaveGameBuffer.h"
+#include "shared/BSPathingRequest.h"
+#include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1411971c0
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -461,9 +465,7 @@ class CombatController;
 class CombatCoverSearch;
 class CombatCoverLocation;
 class HandleManager;
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
-class BSPathingRequest;
 
 // Q14: the squared length of a point, written as the engine's inline point product
 inline float SqrLength(const NiPoint3& arPoint)
@@ -637,8 +639,6 @@ public:
 };
 
 class BSNavmeshInfo;
-class BSTArrayHeapAllocator;
-template <class T0, class T1> class BSTArray;
 
 class BSPathingLocation
 {

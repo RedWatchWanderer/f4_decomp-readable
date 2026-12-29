@@ -82,19 +82,6 @@ EntitlementData* EntitlementData::bnet_EntitlementsType_Data_operator_assign(con
 // @f4 0x1426cee90
 namespace ns_bnet_EntitlementsType_Data_ctor {
 
-// The growing part of the string. Only this has a destructor, so only this is undone when a
-// constructor fails.
-struct TextBuffer
-{
-    TextBuffer() : first(0), last(0), end(0) {}
-    ~TextBuffer();
-
-    void Clear() { last = first; }
-
-    char* first;
-    char* last;
-    char* end;
-};
 
 struct DynFixedString
 {

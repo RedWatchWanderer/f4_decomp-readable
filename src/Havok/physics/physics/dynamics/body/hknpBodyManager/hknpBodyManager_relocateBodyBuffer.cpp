@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkSignal2.h"
 
 class hknpWorld;
 class hknpBodyManager;
@@ -58,15 +59,6 @@ namespace hkTrait
 template <> struct IsPodType<hknpBody> : public TypeIsPod {};
 }
 
-template <typename A, typename B> class hkSignal2
-{
-public:
-    void fire(A, B);
-
-private:
-    struct Slot;
-    Slot* m_slots;
-};
 
 class hknpWorld
 {

@@ -35,10 +35,6 @@ void* hkMallocAllocator_blockAlloc(Object* allocator, int32_t size)
 namespace ns_hkMallocAllocator_blockFree {
 extern "C" __declspec(dllimport) void _aligned_free(void* p);
 
-struct hkMemoryAllocator {
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
 struct hkMallocAllocator : hkMemoryAllocator {
     virtual void blockFree(void* p, int numBytes);
@@ -62,22 +58,6 @@ namespace ns_hkMallocAllocator_getMemoryStatistics {
 // The Havok memory allocator classes are not part of the shared headers, so the part of them
 // this override needs is declared here.
 
-class hkMemoryAllocator
-{
-public:
-    // The counters every allocator reports.
-    struct MemoryStatistics
-    {
-        __int64 m_allocated;       // 0x00
-        __int64 m_inUse;           // 0x08
-        __int64 m_peakInUse;       // 0x10
-        __int64 m_available;       // 0x18
-        __int64 m_totalAvailable;  // 0x20
-        __int64 m_largestBlock;    // 0x28
-    };
-
-    virtual void getMemoryStatistics(MemoryStatistics& u) const;
-};
 
 // The allocator that hands every request to the C runtime, tracking the usage itself.
 class hkMallocAllocator : public hkMemoryAllocator

@@ -18,6 +18,14 @@
 #include "shared/KeyReference.h"
 #include "shared/ScatterEntry.h"
 #include "shared/ScatterTable.h"
+#include "Actor.h"
+#include "BSFixedString.h"
+#include "shared/NoOpFunctor.h"
+#include "shared/RefCountedObject.h"
+#include "shared/FixedStr.h"
+#include "shared/RefCounted.h"
+#include "shared/InternedString.h"
+#include "shared/Resource.h"
 
 // @f4 0x140f646f0
 namespace ns_ResponseDefinitionMissPolicy_OnMiss {
@@ -62,10 +70,6 @@ struct ResponsePtr
     Response* ptr;
 };
 
-struct NoOpFunctor
-{
-    NoOpFunctor() throw() {}
-};
 
 void BSCRC32_GenerateCRC_uint64(uint32_t& crc, uint64_t value, uint32_t initial) throw();
 
@@ -411,14 +415,6 @@ inline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-// An intrusively reference-counted object with a virtual destructor.
-class RefCountedObject
-{
-public:
-    virtual ~RefCountedObject();
-
-    volatile long refCount;  // 08
-};
 
 // Smart pointer that releases its object when the last reference goes away.
 struct RefCountedPtr
@@ -491,9 +487,6 @@ void BSTScatterTableBase_KillTable_IHandlerFunctor_Actor(HashTable* table, HashE
 
 // @f4 0x140f65af0
 namespace ns_BSTScatterTableKernel_SetAt_ActorEventSystem {
-struct FixedStr {
-    const void* pData;
-};
 
 extern "C" void BSFixedString_ctor_2(FixedStr* dst, const FixedStr* src);
 
@@ -623,10 +616,6 @@ void BSTScatterTableBase_SetAtImpl_ActorEventSystem(ScatterTable* table, const u
 namespace ns_BSResponse_ctor {
 extern char BSResponse_vftable;
 
-struct RefCounted {
-    void* vtable;
-    long refCount;
-};
 
 struct Object {
     void* vtable;
@@ -848,11 +837,6 @@ public:
     const char* data;
 };
 
-struct RefCounted
-{
-    void* vtable;
-    volatile long refCount;     // 0x08
-};
 
 struct NamedRef
 {
@@ -952,12 +936,7 @@ void BSResponse_dtor(ActorResponse* response)
 
 // @f4 0x140f66370
 namespace ns_BSTScatterTableBase_dtor_IHandlerFunctor {
-struct InternedString
-{
-    const char* entry;
-};
 
-struct Resource;
 struct ResourceEntry
 {
     InternedString key;
@@ -1655,8 +1634,7 @@ namespace ns_BSTSingletonImplicit_QInstance_IHandlerFunctor {
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-class Actor; template<class Owner,class Name> class IHandlerFunctor;
-class BSFixedString { const char* m_data; };
+template<class Owner,class Name> class IHandlerFunctor;
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_IHandlerFunctor_256;

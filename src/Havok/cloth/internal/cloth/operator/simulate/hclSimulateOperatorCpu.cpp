@@ -843,7 +843,6 @@ public:
 
 struct hclStandardLinkConstraintSet;
 struct hclStandardLinkConstraintSetMx;
-class hkVector4f;
 
 extern void hclLandscapeUtil_releaseStuckParticles_hclStandardLinkConstraintSet(const hclSimClothInstance* simClothInstance, const hclStandardLinkConstraintSet* constraintSet, const hkSimdFloat32& stretchFactorSquared, hkVector4f* contactPlanes);
 extern void hclLandscapeUtil_releaseStuckParticles_hclStandardLinkConstraintSetMx(const hclSimClothInstance* simClothInstance, const hclStandardLinkConstraintSetMx* constraintSet, const hkSimdFloat32& stretchFactorSquared, hkVector4f* contactPlanes);

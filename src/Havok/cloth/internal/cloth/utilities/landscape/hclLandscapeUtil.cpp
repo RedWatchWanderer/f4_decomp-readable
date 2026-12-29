@@ -10,17 +10,10 @@
 #include <string.h>
 #include <emmintrin.h>
 #include <stdint.h>
+#include "shared/hclConstraintSet.h"
 
 // @f4 0x141fb8170
 namespace ns_hclLandscapeUtil_computeContactPlanesBegin {
-// src: PC_PDB_2019 0x141fb8170
-struct hkAabb16
-{
-	hkUint16 m_min[3];
-	hkUint16 m_key;
-	hkUint16 m_max[3];
-	hkUint16 m_key1;
-};
 
 template <typename T>
 class hkFixedArray
@@ -515,13 +508,6 @@ public:
     hkArray<hkVector4f> m_particleNormals;
 };
 
-class hclConstraintSet : public hkReferencedObject
-{
-public:
-    hkStringPtr m_name;
-    hkUint32 m_constraintId;
-    hkUint8 m_type;
-};
 
 class hclStandardLinkConstraintSetMx : public hclConstraintSet
 {
@@ -1282,14 +1268,6 @@ ScrapHeapRun* ScrapHeap_AllocateRun(ScrapHeapRun* pRun, uint32_t uiCount)
 
 // @f4 0x141fbd2a0
 namespace ns_IteratorAB_ctor {
-// src: PC_PDB_2019 0x141fbd2a0
-struct hkAabb16
-{
-    unsigned short m_min[3];
-    unsigned short m_key;
-    unsigned short m_max[3];
-    unsigned short m_key1;
-};
 
 // src: PC_PDB_2019 0x141fbd2a0
 struct IteratorAB
@@ -1572,12 +1550,6 @@ void releaseStuckLinkParticlesBatch(
 
 // @f4 0x141fbde30
 namespace ns_hclAabb16Sorter_setAabb16 {
-struct hkAabb16 {
-	hkUint16 m_min[3];
-	hkUint16 m_key;
-	hkUint16 m_max[3];
-	hkUint16 m_key1;
-};
 
 class hclAabb16Sorter {
 public:

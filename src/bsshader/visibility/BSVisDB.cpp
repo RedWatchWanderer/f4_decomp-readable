@@ -215,33 +215,6 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 extern void* BSResource_DAP_Allocate(unsigned int aSize);
 extern void BSResource_DAP_Deallocate(void* apPtr);
 
-template <class T>
-struct BSTAtomicValue
-{
-    typedef volatile long AtomicLong;
-    T value;
-
-    unsigned int compareExchange(T aExpected, T aDesired)
-    {
-        return _InterlockedCompareExchange(reinterpret_cast<AtomicLong*>(&value), aDesired, aExpected);
-    }
-
-    void releaseWriter(T aDesired)
-    {
-        _mm_mfence();
-        _InterlockedExchange(reinterpret_cast<AtomicLong*>(&value), aDesired);
-    }
-
-    void decrement()
-    {
-        _InterlockedDecrement(reinterpret_cast<AtomicLong*>(&value));
-    }
-
-    void increment()
-    {
-        _InterlockedIncrement(reinterpret_cast<AtomicLong*>(&value));
-    }
-};
 
 struct BSSafeSleep
 {
@@ -1363,10 +1336,6 @@ Entry* REntryCache::Acquire(const LocalID& arID, void (&arFunctor)(const Entry&)
 // @f4 0x1427b6f50
 namespace ns_BSResource_REntryCache_Acquire_lambda_fdd9da55 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-class MemoryManager {
-public:
-  void *Allocate(size_t, unsigned, bool);
-};
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager *, int *);

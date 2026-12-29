@@ -5,33 +5,10 @@
 #include "NiRefObject.h"
 #include "Setting.h"
 #include "shared/NiColorA.h"
+#include "NiPointer.h"
 
 // @f4 0x1428761e0
 namespace ns_BSDFCompositeShader_ctor {
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* m_pObject;
-};
 
 
 class BSTriShape : public NiRefObject

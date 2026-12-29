@@ -10,13 +10,12 @@
 #include "TESObjectREFR.h"
 #include "ENUM_FORM_ID.h"
 #include <string.h>
+#include "BSTArray_inst.h"
 
 template <class T0, class T1, template <class, class> class T2>
 class BSTHashMap;
 template <class T0, class T1>
 struct BSTDefaultScatterTable;
-template <class T0, class T1>
-class BSTArray;
 
 struct ThreadFlags {
     unsigned int bSkip : 1;

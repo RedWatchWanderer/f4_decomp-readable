@@ -7,20 +7,6 @@
 
 // @f4 0x141cbeff0
 namespace ns_BSOcclusionShape_TestLineSegment {
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) { x = fX; y = fY; z = fZ; }
-    NiPoint3 operator+(const NiPoint3& pt) const { return NiPoint3(x + pt.x, y + pt.y, z + pt.z); }
-    NiPoint3 operator-(const NiPoint3& pt) const { return NiPoint3(x - pt.x, y - pt.y, z - pt.z); }
-    NiPoint3 operator*(float fScalar) const { return NiPoint3(x * fScalar, y * fScalar, z * fScalar); }
-    float operator*(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
-};
 
 class NiPlane
 {

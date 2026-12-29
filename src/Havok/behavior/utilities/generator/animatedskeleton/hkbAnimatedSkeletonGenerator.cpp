@@ -9,33 +9,11 @@
 #include "shared/GameObject.h"
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
+#include "havok_base.h"
+#include "hkbContext.h"
 
 // @f4 0x141f42f20
 namespace ns_hkbAnimatedSkeletonGenerator_ctor_2 {
-class hkReferencedObject
-{
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void Destroy();
-
-    uint16_t m_referenceCount;      // 0x08
-    uint16_t m_memSizeAndFlags;     // 0x0a
-
-    void addReference() throw()
-    {
-        if (m_memSizeAndFlags)
-        {
-            long old, desired;
-            do
-            {
-                old = *(long*)&m_referenceCount;
-                desired = old ^ (((old + 1) ^ old) & 0xffff);
-            } while (_InterlockedCompareExchange((long*)&m_referenceCount, desired, old) != old);
-        }
-    }
-};
 
 class hkbNode_ctor_
 {
@@ -122,9 +100,6 @@ static __forceinline void timer_begin(TimerBuf* tls, const char* name)
     }
 }
 
-// src: PC_PDB_2019 0x141f42fc0
-// hkbAnimatedSkeletonGenerator::update
-struct hkbContext { int m_dummy; };
 struct hkbAnimatedSkeletonGenerator
 {
     virtual void update(hkbContext const& context, float timestep);
@@ -168,51 +143,6 @@ void hkbAnimatedSkeletonGenerator_cloneNode(uint64_t argument1)
 
 // @f4 0x141f433d0
 namespace ns_hkbAnimatedSkeletonGenerator_setAnimatedSkeleton {
-class hkBaseObject { public: virtual ~hkBaseObject() {} };
-class __declspec(novtable) hkReferencedObject : public hkBaseObject {
-public:
-    virtual ~hkReferencedObject() {}
-    virtual void v1();
-    virtual void v2();
-    virtual void deleteThisReferencedObject() const;   // 18
-    void addReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long lOld, lNew;
-            do {
-                lOld = m_refCountWord;
-                lNew = (((lOld + 1) ^ lOld) & 0xffff) ^ lOld;
-            } while (_InterlockedCompareExchange(&m_refCountWord, lNew, lOld) != lOld);
-        }
-    }
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long lOld, lNew;
-            do {
-                lOld = m_refCountWord;
-                lNew = (((lOld - 1) ^ lOld) & 0xffff) ^ lOld;
-            } while (_InterlockedCompareExchange(&m_refCountWord, lNew, lOld) != lOld);
-            if (static_cast<uint16_t>(lNew) == 0)
-                deleteThisReferencedObject();
-        }
-    }
-    union {
-        mutable long m_refCountWord;
-        struct { uint16_t m_referenceCount; uint16_t m_memSizeAndFlags; };
-    };
-};
-template <class T>
-class hkRefPtr {
-public:
-    __forceinline hkRefPtr& operator=(T* e) {
-        if (e)
-            e->addReference();
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = e;
-        return *this;
-    }
-    T* m_pntr;
-};
 class hkaAnimatedSkeleton : public hkReferencedObject {};
 class hkbAnimatedSkeletonGenerator {
 public:
@@ -245,11 +175,6 @@ void hkbAnimatedSkeletonGenerator::setAnimatedSkeleton(hkaAnimatedSkeleton* anim
 
 // @f4 0x141f43460
 namespace ns_hkbAnimatedSkeletonGenerator_ctor_hkFinishLoadedObjectFlag {
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_finishing;
-};
 
 class hkbNode_ctor_hkFinishLoadedObjectFlag_
 {
@@ -337,29 +262,6 @@ hkRefPtr::~hkRefPtr() {
 namespace ns_hkbAnimatedSkeletonGenerator_operator_new {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-class hkMemoryRouter {
-public:
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    hkMemoryAllocator* m_heap;   // 58
-};
 
 class hkbGenerator {
 public:
@@ -395,48 +297,6 @@ void hkbAnimatedSkeletonGenerator_operator_delete(GameObject* object, uint64_t i
 
 // @f4 0x141f43640
 namespace ns_hkRefPtr_hkaAnimatedSkeleton_operator_assign {
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void calcContentStatistics();
-    virtual void getClassType();
-    virtual void deleteObj();
-
-    union {
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        long m_memSizeAndRefCount;
-    };
-
-    void addReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal + 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-        }
-    }
-
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(newVal) == 0) {
-                const_cast<hkReferencedObject*>(this)->deleteObj();
-            }
-        }
-    }
-};
 
 class Obj : public hkReferencedObject {};
 
@@ -466,23 +326,7 @@ extern void* (__stdcall *imp_TlsGetValue)(unsigned long index);   // TlsGetValue
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter TLS index
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
-class hkMemoryRouter
-{
-public:
-    static hkMemoryRouter& getInstance() { return *(hkMemoryRouter*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-
-    char pad00[0x58];
-    hkMemoryAllocator* m_heap;          // 0x58
-};
 
 class __declspec(novtable) hkReferencedObject
 {
@@ -520,18 +364,6 @@ public:
     char pad[0x10];
 };
 
-template <class T>
-struct hkRefPtr
-{
-    ~hkRefPtr() throw()
-    {
-        T* p = m_pntr;
-        if (p)
-            p->removeReference();
-        m_pntr = 0;
-    }
-    T* m_pntr;
-};
 
 class __declspec(novtable) hkbGenerator : public hkReferencedObject
 {

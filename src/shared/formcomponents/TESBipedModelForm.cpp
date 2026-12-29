@@ -11,6 +11,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/VtableObject.h"
 #include "BSFixedString.h"
+#include "SEX.h"
 
 // @f4 0x14014d3d0
 namespace ns_TESBipedModelForm_lambda_3917b636_operator_call {
@@ -124,21 +125,7 @@ namespace ns_TESBipedModelForm_InitializeDataComponent {
 
 
 // Private stand-ins until include/ has the types; members after CommonLibF4 FormComponents.h.
-class TESForm;
 
-// Slots 00-06 after CommonLibF4 FormComponents.h (the CopyComponent overloads declared in reverse, the order
-// Visual C++ gives their slots).
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual uint32_t GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void CopyComponent(BaseFormComponent* copy, TESForm* owner);
-    virtual void CopyComponent(BaseFormComponent* copy);
-};
 
 class BGSModelMaterialSwap : public BaseFormComponent
 {
@@ -192,21 +179,7 @@ namespace ns_TESBipedModelForm_ClearDataComponent {
 
 
 // Private stand-ins until include/ has the types; members after CommonLibF4 FormComponents.h.
-class TESForm;
 
-// Slots 00-06 after CommonLibF4 FormComponents.h (the CopyComponent overloads declared in reverse, the order
-// Visual C++ gives their slots).
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual uint32_t GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void CopyComponent(BaseFormComponent* copy, TESForm* owner);
-    virtual void CopyComponent(BaseFormComponent* copy);
-};
 
 class BGSModelMaterialSwap : public BaseFormComponent
 {
@@ -276,21 +249,7 @@ namespace ns_TESBipedModelForm_CopyComponent {
 
 
 // Private stand-ins until include/ has the types; members after CommonLibF4 FormComponents.h.
-class TESForm;
 
-// Slots 00-06 after CommonLibF4 FormComponents.h (the CopyComponent overloads in its order: Visual C++ gives
-// overloads their slots in reverse).
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual uint32_t GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void CopyComponent(BaseFormComponent* copy);                   // 06
-    virtual void CopyComponent(BaseFormComponent* copy, TESForm* owner);   // 05
-};
 
 class BGSModelMaterialSwap : public BaseFormComponent
 {
@@ -397,7 +356,6 @@ const char* TESBipedModelForm_GetIcon(TESForm* apObj, TESObjectREFR* apRef)
 
 // @f4 0x14014d930
 namespace ns_TESBipedModelForm_GetMessageIcon_TESForm {
-enum SEX { SEX_MALE = 0, SEX_FEMALE = 1 };
 
 struct SexIcon
 {
@@ -628,16 +586,6 @@ public:
     float materialSwapScale;  // +0x38
 };
 
-// src: RTTI (base class of the form components)
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-};
 
 // src: RTTI (class key TESBipedModelForm)
 class TESBipedModelForm : public BaseFormComponent {

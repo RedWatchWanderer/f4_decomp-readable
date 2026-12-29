@@ -7,6 +7,8 @@
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "MemoryManager.h"
+#include "NiPointer.h"
 
 // @f4 0x140ae75a0
 namespace ns_Interface3D_Renderer_ctor {
@@ -94,10 +96,6 @@ struct BSReadWriteLock {
 struct OldScreenEffectControl {
     float settings[28];
     OldScreenEffectControl();
-};
-class MemoryManager {
-public:
-    void *Allocate(size_t size, unsigned alignment, bool aligned);
 };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -210,20 +208,6 @@ Renderer::Renderer(const BSFixedString &astrName, float aFOV, bool aAlwaysRender
 // @f4 0x140aeb7f0
 namespace ns_BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_dtor {
 
-// A counted reference to an object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 class Interface3D
 {

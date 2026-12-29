@@ -10,6 +10,18 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <math.h>
+#include "NiPointer.h"
+#include "BSHandleRefObject.h"
+#include "BSTEventSink.h"
+#include "BSTArray_inst.h"
+#include "BSTEventSource.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "NiPoint3A.h"
+#include "OBJ_REFR.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTScatterTableBase.h"
 
 // @f4 0x1406a31d0
 namespace ns_BGSAIWorldLocationUtils_IsRefAtLocationRef {
@@ -118,48 +130,13 @@ public:
     T* pPtr;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-};
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-};
 
-template <class T, class A = BSTArrayHeapAllocator>
-class BSTArray : public A, public BSTArrayBase {
-};
 
-template <class T>
-class BSTEventSource {
-public:
-    BSTArray<BSTEventSink<T>*> kSinks;
-    BSTArray<BSTEventSink<T>*> kPendingRegisters;
-    BSTArray<BSTEventSink<T>*> kPendingUnregisters;
-    BSSpinLock kLock;
-    bool bNotifying;
-};
 
-class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder() {} };
 
-class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
 
-struct OBJ_REFR {
-    NiPoint3A Angle;
-    NiPoint3A Location;
-    TESBoundObject* pObjectReference;
-};
 
 class TESObjectREFR :
     public TESForm,
@@ -190,19 +167,9 @@ public:
     BSFixedString fullName;
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
-template <class K, class V, class Storage> struct BSTScatterTableEntry { K key; V value; BSTScatterTableEntry* next; };
-template <class Entry> struct BSTScatterTableHeapAllocator { uint64_t m_allocState; };
 template <class K, class V, class Storage, class HashPolicy, class Allocator, unsigned int MinSize>
 struct BSTScatterTableTraits { typedef K key_type; typedef V mapped_type; typedef BSTScatterTableEntry<K, V, Storage> entry_type; };
-template <class Traits> class BSTScatterTableBase {
-public:
-    uint32_t m_size, m_capacity, m_freeCount, m_freeIdx;
-    typename Traits::entry_type* m_sentinel;
-    uint64_t m_allocator;
-    typename Traits::entry_type* m_entries;
-};
 template <class K, class HashPolicy>
 class BSTSet : public BSTScatterTableBase<BSTScatterTableTraits<K, void*, BSTScatterTableDefaultKVStorage, HashPolicy, BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, void*, BSTScatterTableDefaultKVStorage> >, 8> > {};
 

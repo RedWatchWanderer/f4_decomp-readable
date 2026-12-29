@@ -3,9 +3,15 @@
 #include "BSPointerHandle.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "shared/HandleManager.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "NiAVObject.h"
+#include "shared/BSISoundOutputModel.h"
+#include "shared/BSISoundCategory.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
-class HandleManager;
 
 struct HandleEntry {
     unsigned int flags;
@@ -47,10 +53,7 @@ namespace BSCRC32 {
     void GenerateCRC(unsigned int& hash, unsigned int key, unsigned int seed);
 }
 
-struct BSTScatterTableDefaultKVStorage;
 template<class K> struct BSTScatterTableDefaultHashPolicy;
-template<class Entry> struct BSTScatterTableHeapAllocator;
-template<class K, class V, class Store> struct BSTScatterTableEntry;
 template<class K, class V, class Store, class Hash, class Allocator, unsigned int Alignment>
 struct BSTScatterTableTraits {
     typedef K Key;
@@ -99,16 +102,7 @@ public:
     }
 };
 
-class NiAVObject;
-class BSISoundOutputModel {
-public:
-    virtual ~BSISoundOutputModel();
-};
 
-class BSISoundCategory {
-public:
-    virtual ~BSISoundCategory();
-};
 
 class BGSSoundOutput : public TESForm, public BSISoundOutputModel {};
 class TESFullName : public BaseFormComponent {

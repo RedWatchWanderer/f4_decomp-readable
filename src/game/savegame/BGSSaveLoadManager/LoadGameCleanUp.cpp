@@ -12,6 +12,8 @@
 #include "BSScript_IVirtualMachine.h"
 #include <intrin.h>
 #include <new>
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/HandleManager.h"
 
 class BGSKeyword;
 class TESContainer;
@@ -106,10 +108,6 @@ struct BSAutoReadLock {
     BSReadWriteLock* pLock;
 };
 
-class BSTArrayIteratorBase {
-public:
-    ~BSTArrayIteratorBase() {}
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
@@ -270,7 +268,6 @@ bool Workshop_IsWorkshopItem(const TESObjectREFR* apRef);
 bool TESObjectREFR_GetRefPersists(const TESObjectREFR* apRef);
 bool ExtraLinkedRef_HasLinkedRef(const BSExtraData* apExtra, BGSKeyword* apKeyword);
 bool TESObjectREFR_IsPromoted(const TESObjectREFR* apRef);
-class HandleManager;
 
 // The handle table.  src: PC_PDB_2019 (class name, Entry members)
 template <class HandleType> class BSPointerHandleManager;

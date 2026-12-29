@@ -1,6 +1,6 @@
 #include "f4_common.h"
+#include "BSExtraData.h"
 
-class BSExtraData;
 class ExtraDataList;
 class MemoryManager;
 void ExtraDataList_AddAliasToExtraInstanceArray(uint8_t *self,uint8_t *a1,uint8_t *a2, uint8_t *a3);

@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <float.h>
+#include "NiMatrix3.h"
 
 // @f4 0x141c26170
 namespace ns_NiTransformController_CreateClone {
@@ -239,12 +240,6 @@ public:
     float z;
 };
 
-// src: Gamebryo (NiMatrix3; the game's rows are padded to four floats)
-class NiMatrix3
-{
-public:
-    float m_pEntry[3][4];
-};
 
 // src: Gamebryo (NiQuaternion)
 class NiQuaternion

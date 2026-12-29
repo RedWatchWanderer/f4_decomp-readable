@@ -13,15 +13,14 @@
 #include "BSTSingletonImplicit.h"
 #include "NiRefObject.h"
 #include "shared/IOTask.h"
+#include "shared/QueuedFile.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTAtomicValue.h"
 
 // @f4 0x14035c4d0
 namespace ns_BGSCombinedCellGeometryDB_ModelDB_QueuedHandles_dtor {
-class QueuedFile
-{
-public:
-    virtual ~QueuedFile();
-    uint8_t pad08[0x58];
-};
 
 namespace BSResource
 {
@@ -538,21 +537,6 @@ public:
     uint8_t pad40[0x20];
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject) : pObject(apObject) {
-        if (pObject)
-            pObject->IncRefCount();
-    }
-    ~NiPointer() {
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    T* operator->() const { return pObject; }
-
-    T* pObject;
-};
 
 namespace BSResource {
     struct ID {
@@ -928,11 +912,6 @@ public:
 };
 } // namespace BSBTreeFile
 
-class BSTObjectArenaScrapAllocBase {
-public:
-  BSTObjectArenaScrapAllocBase();
-  void *pScrapHeap;
-};
 class BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
 public:
   void *Allocate(unsigned int auiSize) const;
@@ -2063,9 +2042,7 @@ namespace BSCRC32
 
 extern "C" unsigned int BSTScatterTableKernel_deadbeef_BSFadeNode;
 
-struct BSTScatterTableDefaultKVStorage {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 template <class Key, class Value, class Storage> struct BSTScatterTableEntry { Key key; Value value; BSTScatterTableEntry* next; };
 
 template <class Key, class Value, class Storage, class Hash, class Allocator, unsigned int Alignment>
@@ -2470,19 +2447,7 @@ public:
     BSStringPool::Entry* pData;   // 0x0
 };
 
-template <class T>
-class BSTAtomicValue {
-public:
-    T Value;   // 0x0
-};
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = (T*)0) : m_pObject(pObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    ~NiPointer() { T* pObject = m_pObject; if (pObject) pObject->DecRefCount(); }
-    T* m_pObject;   // 0x0
-};
 
 // IOTask: base of the load task; iRefCount at 0x30, virtual destructor in slot 0
 class IOTask {
@@ -2751,23 +2716,10 @@ namespace ns_BGSCombinedCellGeometryDB_CDX_GetHasDataForCell_BSBTreeFile {
 
 namespace BSResource { namespace Archive2 { struct ClearRegistryEvent; } }
 
-// src: PC_PDB_2019 BSTSDMTraits / BSTSingletonSDMOpStaticBuffer / BSTSingletonSDMBase / BSTSingletonSDM (empty, size 1)
-template <class T> struct BSTSingletonSDMOpStaticBuffer {};
-template <class T, class Op> struct BSTSDMTraits {};
 template <class Traits> struct BSTSingletonSDMBase;
 template <class T, class Op>
 struct BSTSingletonSDMBase<BSTSDMTraits<T, Op> > : BSTSDMTraits<T, Op>, Op {};
-template <class T, template <class> class Op>
-struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Op<T> > > {};
 
-// BSReadWriteLock.h layout plus the members this function calls (Q5 debt: flag-only).
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    unsigned int uiWriterThread;   // 0x0
-    unsigned int uiLock;   // 0x4
-};
 
 // src: map decorated names (struct BSAutoReadLock); members src: reasoned from the disassembly (lock on entry, null-checked unlock on exit)
 struct BSAutoReadLock {
@@ -2904,11 +2856,6 @@ public:
     void* data;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 struct BSTSmartPointerIntrusiveRefCount {
     template <class T>
@@ -3613,12 +3560,6 @@ public:
 
 // bsmain/queuedfiles.h
 class QueuedChildren;
-template <class T> class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { T* pObject = m_pObject; if (pObject) pObject->DecRefCount(); }
-    T* m_pObject;
-};
 
 class QueuedFile : public IOTask {
 public:
@@ -4339,14 +4280,6 @@ void CDX::QueueMaterials(Tree::Cursor &aCursor, const CDXInfoKey &aCellKey, IO_T
 namespace ns_BGSCombinedCellGeometryDB_CDX_Register {
 // src: PC_PDB_2019 0x14036df80
 
-class BSReadWriteLock {
-public:
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-
-    unsigned int uiWriterThread;   // 00
-    unsigned int uiLockValue;      // 04
-};
 
 class BSAutoWriteLock {
 public:
@@ -4830,16 +4763,6 @@ class BSGeometry : public NiAVObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { T* pObject = m_pObject; if (pObject) pObject->DecRefCount(); }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T>
 class NiTObjectArray

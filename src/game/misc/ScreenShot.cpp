@@ -262,15 +262,7 @@ void * ScreenShot_GetScreenShotData(uint32_t auiSourceRenderTarget, uint32_t aui
 
 // @f4 0x142aa3980
 namespace ns_init_ScreenShot_bScreenshotToClipboard {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -294,15 +286,7 @@ void InitINISetting_bScreenshotToClipboard_Display()
 
 // @f4 0x142aa39e0
 namespace ns_init_ScreenShot_bScreenshotToFile {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -326,15 +310,7 @@ void InitINISetting_bScreenshotToFile_Display()
 
 // @f4 0x142aa3a40
 namespace ns_init_ScreenShot_iiniIndex {
-class Setting;
 
-// src: RTTI (INIPrefSettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INIPrefSettingCollection
-{
-public:
-    virtual ~INIPrefSettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;   // the INIPrefSettingCollection singleton
@@ -358,15 +334,7 @@ void InitINIPrefSetting_iScreenShotIndex_Display()
 
 // @f4 0x142aa3aa0
 namespace ns_init_ScreenShot_siniBaseName {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -486,16 +454,7 @@ void DestroyINISetting_bScreenshotToFile_Display()
 
 // @f4 0x142bdc580
 namespace ns_atexit_ScreenShot_iiniIndex {
-class Setting;
 
-// src: RTTI (INIPrefSettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INIPrefSettingCollection
-{
-public:
-	virtual ~INIPrefSettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;
 extern void* ScreenShot_iiniIndex;

@@ -15,10 +15,13 @@
 #include <intrin.h>
 #include <new>
 #include "shared/BSTArrayConstIterator.h"
+#include "NiAVObject.h"
+#include "BSTEventSink.h"
+#include "shared/hkbVariableValue.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x141607f80
 namespace ns_BSAnimationGraphManager_SetTargets {
-class NiAVObject;
 class ScrapHeap;
 class BSAnimationGraphChannel;
 class BSAnimationGraphEvent;
@@ -84,19 +87,7 @@ public:
     uint32_t GetSize() const { return size; }
 };
 
-// src: PC_PDB_2019 0x141607f80
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-// src: PC_PDB_2019 0x141607f80 and the reference count
-class BSIntrusiveRefCounted
-{
-    uint32_t referenceCount;
-};
 
 template <class First, class Second>
 struct BSTTuple
@@ -338,16 +329,8 @@ public:
 
 struct BSAnimationGraphEvent;
 class BSAnimationGraphChannel;
-class hkbVariableValue;
 struct AnimVariableCacheInfo;
 
-// src: PC_PDB_2019
-template <class T>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 // src: PC_PDB_2019 layout and cache helper signatures
 class BSAnimationGraphVariableCache
@@ -700,12 +683,6 @@ public:
     virtual bool Load(IAnimationStreamRead& arReadFrom) const;
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 template <class Key, class Creator, unsigned int N, template <class> class Singleton>
 class BSTFactoryManager
@@ -964,13 +941,6 @@ struct BSIntrusiveRefCounted
     unsigned int uiRefCount;
 };
 
-// src: PDB 1.10.155 (the virtual destructor in slot 0)
-template <class EventType>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 struct BSAnimationGraphEvent;
 
@@ -1097,7 +1067,6 @@ unsigned int BSTArray<BSAnimationGraphManager::DependentManagerSmartPtr, BSTArra
 // @f4 0x1416099f0
 namespace ns_BSAnimationGraphManager_AddDependentManagerHelper_BSScrapArrayAllocator {
 class BSAnimationGraphChannel;
-class BSScrapArrayAllocator;
 
 struct BSTSmartPointerIntrusiveRefCount {};
 
@@ -1290,13 +1259,6 @@ struct BSTTuple
 
 bool BSTArrayBase_SetAllocSize(BSTArrayBase* self, const BSTArrayBase::IAllocatorFunctor& allocator, uint32_t a, uint32_t b, uint32_t itemSize);
 
-struct BSScrapArrayAllocator
-{
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t pad;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase

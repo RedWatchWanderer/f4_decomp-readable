@@ -21,6 +21,9 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
 #include "shared/PoolState.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "BSFixedString.h"
 
 // @f4 0x1406fdc50
 namespace ns_BGSProcedureSay_lambda_3917b636_operator_call {
@@ -46,47 +49,7 @@ struct Record {
     volatile uint32_t flags;
 };
 
-// Receiver at 0x100 inside the dispatcher.
-struct DispatchSink {
-    uint32_t unk00;
-};
 
-// Global dispatcher; only the sink at 0x100 is used here.
-struct Dispatcher {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
-    uint64_t unkC8;
-    uint64_t unkD0;
-    uint64_t unkD8;
-    uint64_t unkE0;
-    uint64_t unkE8;
-    uint64_t unkF0;
-    uint64_t unkF8;
-    DispatchSink sink;
-};
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -126,7 +89,6 @@ uint32_t BGSProcedureSay::GetNumParamsExpected()
 // @f4 0x1406fe100
 namespace ns_BGSProcedureSay_InitSDM {
 class BGSProcedureSay; // src: RTTI
-class IProcedure;      // src: RTTI
 
 class BSFixedString // src: RTTI
 {
@@ -587,10 +549,8 @@ int BGSProcedureSay_lambda_f4a57777_operator_call(TypeMatcher* matcher, Form** s
 // @f4 0x1406fe720
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureSay {
 class BGSProcedureSay;
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class IProcedure;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
 template <class T>
@@ -754,11 +714,6 @@ BGSProcedureTyped<BGSProcedureBase, kProcedureSayParamTypes>::BGSProcedureTyped_
 namespace ns_BGSProcedureSay_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedureSay)
 
-struct BGSProcedureParamInfo
-{
-    const char* name;
-    uint32_t type;
-};
 
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -901,7 +856,6 @@ CombatValueNode* CombatValueNode::BGSProcedureTyped_scalar_deleting_dtor_kProced
 
 // @f4 0x1406fe9c0
 namespace ns_BSTDerivedCreator_BGSProcedureSay_IProcedure_scalar_deleting_dtor {
-class IProcedure;
 
 // Interface for factory creators producing objects of type T.
 template <class T>

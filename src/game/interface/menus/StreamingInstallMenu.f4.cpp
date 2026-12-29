@@ -12,6 +12,9 @@
 #include "shared/NiRect.h"
 #include "shared/SWFToCodeFunctionHandler.h"
 #include "BSFixedString.h"
+#include "BSTEventSink.h"
+#include "shared/BSStringT.h"
+#include "shared/DynamicMemoryManagementPol.h"
 
 // @f4 0x140bc5530
 namespace ns_StreamingInstallMenu_ctor {
@@ -178,12 +181,6 @@ public:
     uint8_t pad90[0x50];
 };
 
-// A receiver of one kind of event.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -198,9 +195,6 @@ public:
     BSTArrayBase base;
 };
 // The engine's string.  src: PC_PDB_2019 (class name)
-template <class T, int Size, class Policy>
-class BSStringT;
-class DynamicMemoryManagementPol;
 
 // The seconds before the install menu plays its next movie.  src: reasoned
 extern unsigned int uPlayVideoDelay_uValue_str;

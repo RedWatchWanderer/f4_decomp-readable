@@ -6,6 +6,11 @@
 #include "NiPoint3.h"
 #include "Setting.h"
 #include <new>
+#include "shared/BSPathingRequest.h"
+#include "Actor.h"
+#include "MemoryManager.h"
+#include "BSTArray_inst.h"
+#include "shared/BSPathingSearchParameters.h"
 
 // @f4 0x140f3cb00
 namespace ns_MovementPlannerAgentWarp_ctor {
@@ -30,7 +35,7 @@ public:unsigned int uiAllocSize;union{void* pBuffer;unsigned char cSmallBuffer[B
     BSTSmallArrayHeapAllocator():uiAllocSize(0x80000000){}
 };
 template<class T,unsigned int Count>class BSTSmallArray:public BSTSmallArrayHeapAllocator<sizeof(T)*Count>,public ArrayCountInit {};
-class BSPathingRequest;class BSPathingSolution;
+class BSPathingSolution;
 enum PATHING_MESSAGE_TYPE {UnknownPathingMessage=0};
 class BSActorPathingMessage {public:PATHING_MESSAGE_TYPE msgType;BSTSmartPointer<BSPathingRequest> spRequest;BSTSmartPointer<BSPathingSolution> spSolution;};
 class BSActorPathingMessageQueue:public BSIntrusiveRefCounted {
@@ -43,7 +48,7 @@ class IMovementPlannerAgent {public:virtual ~IMovementPlannerAgent();};
 class MovementPlannerAgent:public MovementAgent,public IMovementPlannerAgent {public:MovementPlannerAgent();};
 class IMovementSetWarp {public:virtual ~IMovementSetWarp();};
 class BSPathingLocation {public:unsigned char locationState[48];BSPathingLocation();};
-class Actor;class IMovementControllerRegisterInterface;
+class IMovementControllerRegisterInterface;
 class MovementPlannerAgentWarp:public MovementPlannerAgent,public IMovementSetWarp {
 public:
     virtual ~MovementPlannerAgentWarp();
@@ -59,7 +64,6 @@ MovementPlannerAgentWarp::MovementPlannerAgentWarp():fWarpTimer(0),pActor(0),spB
 
 // @f4 0x140f3de60
 namespace ns_MovementPlannerAgentWarp_BuildBackwardRequest {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, unsigned*) throw();
@@ -168,7 +172,6 @@ extern void BSTArrayBase_ctor(BSTArrayBase*) throw();
 class AvoidArray;
 extern void BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(AvoidArray*) throw();
 extern unsigned BSTArray_Add_AVOID_NODE_TYPE(AvoidArray*, const NiPoint3&, float, float, int) throw();
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
 class BSPathingAvoidNode;
 class AvoidArray : public BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator> {
 public:
@@ -187,10 +190,6 @@ struct BSPathingGoal { NiPoint3 TargetPoint; float fTargetAngleTolerance; BSPath
 struct BSPathingRestrictions {
     BSTSmartPointer<AvoidArray> spAvoidNodeArray;
     char AreaRestrictions[16];
-};
-struct BSPathingSearchParameters {
-    float fPreferredCostFactor, fTangentSmoothingFactor;
-    unsigned short uiRetryCount, uiFlags;
 };
 struct BSPathingActorAttributes {
     float fRadius, fHeight, fFloatHeight;

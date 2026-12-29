@@ -6,6 +6,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include <intrin.h>
+#include "havok_base.h"
 
 // @f4 0x14186f230
 namespace ns_hkcdStaticMeshTreeBase_Connectivity_reset {
@@ -606,7 +607,6 @@ public:
     int m_capacity;
 };
 
-class hkContainerHeapAllocator;
 
 class hkcdStaticMeshTreeBase
 {

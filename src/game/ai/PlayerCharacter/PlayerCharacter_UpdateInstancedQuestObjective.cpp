@@ -8,6 +8,7 @@
 #include "Setting.h"
 #include <new.h>
 #include <string.h>
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -26,7 +27,6 @@ namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
 }
 
-class INISettingCollection;
 extern SettingT<INISettingCollection> iMaxQuestObjectives;
 
 class TESQuest;
@@ -134,12 +134,6 @@ public:
     uint64_t uiNextRepath;
 };
 
-class BSTObjectArenaScrapAllocBase {
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    void* pHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
 };

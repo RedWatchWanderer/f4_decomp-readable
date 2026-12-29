@@ -11,6 +11,11 @@
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
 #include "BSFixedString.h"
+#include "shared/BGSLoadFormData.h"
+#include "BSTArray_inst.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/CombatBehaviorStack.h"
+#include "TESForm.h"
 
 // @f4 0x1410c7670
 namespace ns_CombatBehaviorThread_lambda_3917b636_operator_call {
@@ -215,12 +220,6 @@ public:
     BSTArray<CombatBehaviorThread*, BSTSmallArrayHeapAllocator<32> > ChildThreadArray;
 };
 
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* buffer, uint32_t* fence);
-public:
-    void Deallocate(void* block, bool freeImmediately);
-};
 
 struct MemoryManagerInit : MemoryManager {
     static void Init(char* buffer, uint32_t* fence) { UpdateInitState(buffer, fence); }
@@ -285,12 +284,6 @@ public:
     uint8_t pad00[0x28];
 };
 
-// src: PC_PDB_2019 (BGSLoadFormData)
-class BGSLoadFormData
-{
-public:
-    uint8_t pad00[0x28];
-};
 
 // src: PC_PDB_2019 (BGSLoadFormBuffer)
 class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
@@ -312,14 +305,6 @@ public:
     };                          // 08
 };
 
-// src: symbol map (BSTArray<T, Allocator>)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    template <class A, class B>
-    uint32_t Add(A a, B b);
-};
 
 // src: symbol map (BSTSmallArray<T, N>)
 template <class T, uint32_t N>
@@ -386,13 +371,6 @@ public:
     CombatBehaviorTreeNode* FindRootNode(const BSFixedString& name) const;
 };
 
-// src: symbol map (BSTSingletonImplicit<T>)
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 // src: symbol map (CombatBehaviorController)
 class CombatBehaviorController
@@ -405,16 +383,6 @@ public:
 // the TLS slot that holds the behavior thread being loaded or run (real name unknown)
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-// src: PC_PDB_2019 (CombatBehaviorStack)
-class CombatBehaviorStack
-{
-public:
-    // src: reasoned name (the stack's memory block)
-    char* pBuffer;              // 00
-    uint8_t pad08[0x0c - 0x08];
-    // src: reasoned name (used size of the stack)
-    uint32_t uiSize;            // 0c
-};
 
 // src: PC_PDB_2019 (CombatBehaviorThread)
 class CombatBehaviorThread
@@ -471,7 +439,6 @@ bool CombatBehaviorThread::StartUpdate()
 namespace ns_CombatBehaviorThread_Update {
 class BGSSaveFormBuffer;
 class BGSLoadFormBuffer;
-class BSFixedString;
 class CombatBehaviorController;
 
 
@@ -585,13 +552,6 @@ public:
 };
 
 
-class CombatBehaviorStack
-{
-public:
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize;
-    unsigned int uiSize;
-};
 
 class CombatBehaviorThread;
 
@@ -969,12 +929,6 @@ public:
     uint8_t pad00[0x28];
 };
 
-// src: PC_PDB_2019 (BGSLoadFormData)
-class BGSLoadFormData
-{
-public:
-    uint8_t pad00[0x28];
-};
 
 // src: PC_PDB_2019 (BGSLoadFormBuffer)
 class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
@@ -996,14 +950,6 @@ public:
     };                          // 08
 };
 
-// src: symbol map (BSTArray<T, Allocator>)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    template <class A, class B>
-    uint32_t Add(A a, B b);
-};
 
 // src: symbol map (BSTSmallArray<T, N>)
 template <class T, uint32_t N>
@@ -1063,13 +1009,6 @@ public:
     CombatBehaviorTreeNode* FindRootNode(const BSFixedString& name) const;
 };
 
-// src: symbol map (BSTSingletonImplicit<T>)
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 // src: symbol map (CombatBehaviorController)
 class CombatBehaviorController
@@ -1082,14 +1021,6 @@ public:
 // the TLS slot that holds the behavior thread being loaded or run (real name unknown)
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-// src: PC_PDB_2019 (CombatBehaviorStack)
-class CombatBehaviorStack
-{
-public:
-    uint8_t pad00[0x0c];
-    // src: reasoned name (used size of the stack)
-    uint32_t uiSize;            // 0c
-};
 
 // src: PC_PDB_2019 (CombatBehaviorThread)
 class CombatBehaviorThread
@@ -1189,12 +1120,6 @@ public:
     uint8_t pad00[0x28];
 };
 
-// src: PC_PDB_2019 (BGSLoadFormData)
-class BGSLoadFormData
-{
-public:
-    uint8_t pad00[0x28];
-};
 
 // src: PC_PDB_2019 (BGSLoadFormBuffer)
 class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
@@ -1216,14 +1141,6 @@ public:
     };                          // 08
 };
 
-// src: symbol map (BSTArray<T, Allocator>)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    template <class A, class B>
-    uint32_t Add(A a, B b);
-};
 
 // src: symbol map (BSTSmallArray<T, N>)
 template <class T, uint32_t N>
@@ -1286,13 +1203,6 @@ public:
     CombatBehaviorTreeNode* FindRootNode(const BSFixedString& name) const;
 };
 
-// src: symbol map (BSTSingletonImplicit<T>)
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 // src: symbol map (CombatBehaviorController)
 class CombatBehaviorController
@@ -1305,14 +1215,6 @@ public:
 // the TLS slot that holds the behavior thread being loaded or run (real name unknown)
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-// src: PC_PDB_2019 (CombatBehaviorStack)
-class CombatBehaviorStack
-{
-public:
-    uint8_t pad00[0x0c];
-    // src: reasoned name (used size of the stack)
-    uint32_t uiSize;            // 0c
-};
 
 // src: PC_PDB_2019 (CombatBehaviorThread)
 class CombatBehaviorThread
@@ -1533,30 +1435,6 @@ void CombatBehaviorThread::SetAborted()
 namespace ns_CombatBehaviorThread_SaveGame {
 class BGSSaveFormBuffer;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);    // slot 17
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // src: PC_PDB_2019 (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
@@ -1752,12 +1630,6 @@ public:
     uint8_t pad00[0x28];
 };
 
-// src: PC_PDB_2019 (BGSLoadFormData)
-class BGSLoadFormData
-{
-public:
-    uint8_t pad00[0x28];
-};
 
 // src: PC_PDB_2019 (BGSLoadFormBuffer)
 class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
@@ -1846,13 +1718,6 @@ public:
     CombatBehaviorTreeNode* FindRootNode(const BSFixedString& name) const;
 };
 
-// src: symbol map (BSTSingletonImplicit<T>)
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 // src: symbol map (CombatBehaviorController)
 class CombatBehaviorController
@@ -1865,14 +1730,6 @@ public:
 // the TLS slot that holds the behavior thread being loaded or run (real name unknown)
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-// src: PC_PDB_2019 (CombatBehaviorStack)
-class CombatBehaviorStack
-{
-public:
-    uint8_t pad00[0x0c];
-    // src: reasoned name (used size of the stack)
-    uint32_t uiSize;            // 0c
-};
 
 // src: PC_PDB_2019 (CombatBehaviorThread)
 class CombatBehaviorThread

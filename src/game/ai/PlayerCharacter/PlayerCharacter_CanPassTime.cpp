@@ -11,6 +11,11 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "NiPoint3.h"
 #include <new>
+#include "shared/BGSEquipIndex.h"
+#include "shared/BGSObjectInstance.h"
+#include "BSFixedString.h"
+#include "BSPathingLocation.h"
+#include "shared/BGSObjectInstanceT.h"
 
 // src: PC_PDB_2019 0x140e9c1e0 (function name, parameters and the local)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -37,11 +42,9 @@ class BGSAnimationSequencer;
 struct BGSBehaviorRootData;
 class BGSDecalGroup;
 class BGSDialogueBranch;
-class BGSEquipIndex;
 class BGSEquipSlot;
 class BGSKeyword;
 class BGSLocation;
-class BGSObjectInstance;
 class BGSOutfit;
 class BGSScene;
 enum BIPED_OBJECT;
@@ -51,9 +54,7 @@ class BSAnimationGraphManager;
 struct BSAnimationUpdateData;
 enum BSEventNotifyControl;
 class BSFaceGenNiNode;
-class BSFixedString;
 struct BSMovementDataChangedEvent;
-class BSPathingLocation;
 class BSPathingRequest;
 struct BSSubGraphActivationUpdate;
 class BSTransformDeltaEvent;
@@ -133,7 +134,6 @@ namespace PerkValueEvents
     struct PerkEntryUpdatedEvent;
     struct PerkValueChangedEvent;
 }
-template <class T0> class BGSObjectInstanceT;
 template <class T0, class T1> class BSPointerHandle;
 template <class T0, class T1> class BSPointerHandleManagerInterface;
 template <class T0> class BSPointerHandleSmartPointer;

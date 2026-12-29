@@ -13,6 +13,7 @@
 #include <stdint.h>
 #include "Setting.h"
 #include "shared/PoolState.h"
+#include "MemoryManager.h"
 
 // @f4 0x141cf37d0
 namespace ns_localtime_s {
@@ -39,7 +40,6 @@ void time_BSLog(void)
 // @f4 0x141cf38f0
 namespace ns_BSLog_dtor {
 struct BSFixedString { void* data; ~BSFixedString(); };
-struct MemoryManager { unsigned char pad[0x10]; void Deallocate(void*, bool); };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, PoolState*);

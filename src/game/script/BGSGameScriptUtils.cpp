@@ -24,6 +24,11 @@
 #include "shared/ScriptArrayCallbackFunction.h"
 #include "shared/StringHandle.h"
 #include "shared/ThreadScrapAllocatorCopy.h"
+#include "shared/FixedString.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/FixedLengthMemoryManagementPol.h"
+#include "Actor.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x141358bb0
 namespace ns_BGSGameScriptUtils_lambda_3763db3e_ctor {
@@ -913,7 +918,6 @@ bool LoadStream::GameScript_ReadFormIDFromSaveNoRemap(uint32_t* a_out)
 
 // @f4 0x14135b680
 namespace ns_GameScript_DetectionLOSToTarget {
-struct Actor;
 
 struct Form
 {
@@ -988,7 +992,6 @@ struct BSPointerHandle
     unsigned int iBits;
 };
 
-struct TESObjectREFR;
 struct TESForm;
 
 // src: PDB 1.10.155
@@ -1196,14 +1199,6 @@ namespace ns_GameScript_GetPositionWithNode {
 // GameScript::(anonymous)::GetPositionWithNode: the world position of a named node in a reference's 3D, or the
 // reference's own position when the node name is empty or the node is not found.
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    unsigned int QLength() const;
-
-    void* pData;    // 00
-};
 
 // src: modding community (NiPoint3A: 16-byte aligned point)
 class __declspec(align(16)) NiPoint3A : public NiPoint3
@@ -1690,22 +1685,7 @@ public:
 	void* pData;
 };
 
-class FixedLengthMemoryManagementPol
-{
-public:
-	char cBuffer[1024];
-};
 
-template <class T, unsigned int N, class Pol> class BSStringT : public Pol
-{
-public:
-	BSStringT() : pString(0), uiLength(0) {}
-	int SPrintF(const char* apFormat, ...);
-	const T* c_str() const { return pString ? pString : str_empty; }
-
-	T* pString;
-	unsigned int uiLength;
-};
 
 class TESForm
 {
@@ -1863,11 +1843,6 @@ bool BGSGameScriptUtils_lambda_4d51ef46_operator_call(unsigned int* apValue, voi
 
 // @f4 0x14135c630
 namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptUtils {
-// A pooled string handle.
-struct BSFixedString
-{
-    const char* data;                // 0x00
-};
 
 // Returns the handle's text.
 const char* BSFixedString_QString(const BSFixedString* string);
@@ -5669,9 +5644,6 @@ void GameScript_LogObjectError_lambda_c64b4243(void* arg0, void* arg1, ErrorHand
 
 // @f4 0x141361fe0
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_336031de {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -5767,9 +5739,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_336031de(Target* target, 
 // @f4 0x141362060
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_3f05b228 {
 
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -5865,9 +5834,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_3f05b228(Target* target, 
 // @f4 0x141362200
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_b3124df4 {
 
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -5965,10 +5931,6 @@ namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_d523c09a {
 struct ErrorContext;
 struct ScriptMachine;
 
-struct FixedString
-{
-    const char* text;
-};
 
 struct CachedErrorMessage
 {
@@ -6226,13 +6188,6 @@ public:
     unsigned int GetEventMemberIndex(unsigned int eventIndex, unsigned int memberID) const;
 };
 
-// src: PC_PDB_2019 0x14038ad70
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 namespace GameScript
 {
@@ -6841,11 +6796,6 @@ public:
 	unsigned int GetEventMemberIndex(unsigned int auiEventIndex, unsigned int auiMemberName) const;
 };
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-	static T& QInstance();
-};
 
 namespace BSScript {
 	class IVirtualMachine;
@@ -9167,7 +9117,6 @@ private:
 };
 }
 
-class BSScrapArrayAllocator;
 
 template <class T, class Allocator>
 class BSTArray
@@ -9635,7 +9584,6 @@ private:
 };
 }
 
-class BSScrapArrayAllocator;
 
 template <class T, class Allocator>
 class BSTArray
@@ -11228,9 +11176,6 @@ public:
     const char* pData;
 };
 
-class FixedLengthMemoryManagementPol
-{
-};
 
 typedef BSStringT<char, 1024, FixedLengthMemoryManagementPol> ErrorText;
 

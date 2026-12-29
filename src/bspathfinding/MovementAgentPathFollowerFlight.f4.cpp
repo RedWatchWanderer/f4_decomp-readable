@@ -15,6 +15,11 @@
 #include "shared/IMovementQueryPathFollowing.h"
 #include "shared/IMovementQueryState.h"
 #include "shared/IMovementSetState.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/BSPathingSolution.h"
+#include "shared/IMovementControllerRegisterInterface.h"
+#include "BSPathingLocation.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
 
 // @f4 0x14253fb90
 namespace ns_MovementAgentPathFollowerFlight_ctor {
@@ -28,9 +33,6 @@ private:
     const void* movementState;
 };
 
-class BSPathingRequest;
-class BSPathingSolution;
-class IMovementControllerRegisterInterface;
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefCount>
@@ -327,11 +329,7 @@ bool Agent::MovementAgentPathFollowerFlight_CalculateAnticipatedLocation(float s
 
 // @f4 0x142540b00
 namespace ns_MovementAgentPathFollowerFlight_CalculateAnticipatedLocationAndDirection {
-class BSPathingLocation;
 class BSPathingNode;
-class BSPathingRequest;
-class IMovementControllerRegisterInterface;
-class NiPoint3;
 
 class IMovementState {
 public:
@@ -364,10 +362,6 @@ public:
 };
 
 
-template <class T> struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 

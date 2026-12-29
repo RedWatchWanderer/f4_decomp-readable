@@ -10,6 +10,9 @@
 #include "BSSpinLock.h"
 #include <windows.h>
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "BSTArray_inst.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
 
 // @f4 0x140d0d310
 namespace ns_BSTScatterTableKernel_SetAt_AppResourceCaching_Internal_HPol_NoOpPreviousValueFunctor {
@@ -311,11 +314,6 @@ public:
 };
 
 
-template <class T, class TAllocator = BSTArrayHeapAllocator>
-class BSTArray : public TAllocator, public BSTArrayBase {
-public:
-    ~BSTArray();
-};
 
 struct BSTSmartPointerIntrusiveRefCount {
     static void Acquire(BSIntrusiveRefCounted* apObj) {
@@ -366,11 +364,6 @@ public:
     T* pObject;
 };
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 template <class T>
 struct BSTSingletonSDM {
@@ -544,7 +537,6 @@ enum BSEventNotifyControl
     BSEVENT_STOP = 1
 };
 
-template <class T> class BSTEventSource;
 
 template <class T>
 class BSTEventSink

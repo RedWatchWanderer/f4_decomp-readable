@@ -1,6 +1,8 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "hkPlanarPrelude.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSIntToType.h"
 
 // src: PDB 1.10.155 (operator== over two BSFixedString, the free function), with the body of the game's own copy
 inline bool operator==(const BSFixedString& aLhs, const BSFixedString& aRhs)
@@ -30,11 +32,6 @@ struct BSTScatterTableEntry : protected TStorage<TLookup, TStored>
     BSTScatterTableEntry* pNext;
 };
 
-// src: PDB 1.10.155 (struct template BSTScatterTableHeapAllocator)
-template <class TEntry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 namespace BSCRC32
 {
@@ -42,11 +39,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 }
 
-// src: PDB 1.10.155 (struct template BSIntToType)
-template <int TypeValue>
-struct BSIntToType
-{
-};
 
 namespace BSCRC32
 {

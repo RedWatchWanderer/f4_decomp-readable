@@ -15,6 +15,10 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <math.h>
+#include "TESObjectREFR.h"
+#include "shared/ArrayCount.h"
+#include "MemoryManager.h"
+#include "NiPointer.h"
 
 // @f4 0x140171470
 namespace ns_BGSAttachTechniques_AttachItem {
@@ -227,7 +231,6 @@ namespace BSAttachTechniques {
     };
 }
 
-class TESObjectREFR;
 class bhkWorld;
 struct RefAttachTechniqueInput : BSAttachTechniques::AttachTechniqueInput {
     TESObjectREFR *pObject;
@@ -357,10 +360,6 @@ struct ArrayAllocator
     unsigned int capacity;
 };
 
-struct ArrayCount
-{
-    unsigned int size;
-};
 
 void BSTArrayHeapAllocator_ctor(ArrayAllocator* a_alloc) throw();
 void BSTArrayHeapAllocator_dtor(ArrayAllocator* a_alloc) throw();
@@ -474,28 +473,7 @@ extern const char str_empty_14[];
 // The game setting sParticleArrayAttachExcludeList.  src: f4decomp_symbols.json
 extern SettingT<GameSettingCollection> BGSParticleArrayAttach_sParticleArrayAttachExcludeList;
 
-// The engine heap.  src: f4decomp_symbols.json (MemoryManager::AutoScrapBuffer members)
-class MemoryManager {
-public:
-    // A block of scrap memory freed when it goes out of scope.
-    class AutoScrapBuffer {
-    public:
-        AutoScrapBuffer(size_t auiSize, size_t auiAlignment);
-        ~AutoScrapBuffer();
 
-        void* pPtr;
-    };
-};
-
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString members)
-class BSFixedString {
-public:
-    BSFixedString(const char* apString);
-    BSFixedString(BSFixedString&& arString);
-    ~BSFixedString();
-
-    const char* pString;
-};
 
 // A BSTArray<BSFixedString>.  src: PC_PDB_2019 (BSTArray layout)
 struct Unknown_Array {
@@ -578,19 +556,6 @@ namespace BSContainer {
 
 extern const NiTransform NiTransform_IDENTITY;
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject = NULL) : m_pObject(apObject) {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer() {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class NiObject : public NiRefObject {
 };
@@ -784,28 +749,7 @@ struct Unknown_Functor {
 // The empty string.
 extern const char str_empty[];
 
-// The engine heap.  src: f4decomp_symbols.json (MemoryManager::AutoScrapBuffer members)
-class MemoryManager {
-public:
-    // A block of scrap memory freed when it goes out of scope.
-    class AutoScrapBuffer {
-    public:
-        AutoScrapBuffer(size_t auiSize, size_t auiAlignment);
-        ~AutoScrapBuffer();
 
-        void* pPtr;
-    };
-};
-
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString members)
-class BSFixedString {
-public:
-    BSFixedString(const char* apString);
-    BSFixedString(BSFixedString&& arString);
-    ~BSFixedString();
-
-    const char* pString;
-};
 
 // A BSTArray<BSFixedString, BSTArrayHeapAllocator>.  src: PC_PDB_2019 (BSTArray layout)
 struct Unknown_Array {

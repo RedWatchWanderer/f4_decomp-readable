@@ -28,6 +28,13 @@
 #include "shared/QueuedFile.h"
 #include "shared/TraversalChildren.h"
 #include "shared/TraversalNode.h"
+#include "Setting.h"
+#include "TESForm.h"
+#include "shared/BGSChangeFlags.h"
+#include "NiAVObject.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
+#include "shared/TargetHandle.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x1406784e0
 namespace ns_BSFaceGenManager_lambda_3917b636_operator_call {
@@ -508,7 +515,6 @@ extern "C" void BSFaceGenManager_ApplyCharGenMorphToHead(void* a, void* b, Cls* 
 
 // @f4 0x1406790d0
 namespace ns_BSFaceGenManager_ApplyCharGenMorphToHead_BSScrapArray {
-struct TESForm;
 
 struct ItemArray : BSTArrayHeapAllocator, BSTArrayBase
 {
@@ -721,7 +727,6 @@ public:
     TESNPC* pFaceNPC;
 };
 
-struct BGSChangeFlags { unsigned int flags; };
 class BGSSaveLoadGame {
 public:
     bool GetChange(TESForm*, BGSChangeFlags);
@@ -963,7 +968,6 @@ void* BSFaceGenManager_QueueCustomizationTexturesForNPC_2(void* target, void* ar
 // @f4 0x14067a7e0
 namespace ns_BSFaceGenManager_HasNextPendingCustomization {
 class TESNPC;
-class NiAVObject;
 class BSFaceGenPendingHeadData;
 namespace BSFaceGenUtils { class FaceGenData; }
 template <class T> class NiPointer {
@@ -1004,7 +1008,6 @@ public:
     Pool* pool;
 };
 
-struct BSTObjectArenaHeapAlloc;
 template <class T, class Allocator, unsigned Capacity> class BSTObjectArena {
     struct Page { T records[Capacity]; Page* next; };
     Page* head;
@@ -1046,7 +1049,6 @@ bool BSFaceGenManager::HasNextPendingCustomization() {
 namespace ns_BSFaceGenManager_OnFinishUpdateCustomization {
 // src: PC_PDB_2019 0x14067aaf0
 
-class NiAVObject;
 
 class NiColorA {
 public:
@@ -1351,10 +1353,6 @@ struct TargetReference
     }
 };
 
-struct TargetHandle
-{
-    uint32_t value;
-};
 
 struct TargetAction
 {
@@ -1474,16 +1472,7 @@ namespace ns_UpdateBodyTintHelper {
 // src: PDB 1.10.155
 struct TESNPC;
 // src: PDB 1.10.155
-struct NiAVObject;
 
-// Color with red, green, blue and alpha components.
-struct NiColorA
-{
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 // Geometry visitor that does nothing; it carries no state.
 struct TintVisitor
@@ -3323,26 +3312,6 @@ namespace BSResource {
 // src: PC_PDB_2019 0x141ca7bd0
 enum IO_TASK_PRIORITY : int;
 
-// src: RTTI, layout inferred from the child list and queue operations.
-// The child list keeps up to five file pointers in its inline storage.
-class QueuedFile : public NiRefObject {
-public:
-    QueuedFile(IO_TASK_PRIORITY priority, QueuedFile* parent, bool queueing);
-    virtual ~QueuedFile();
-
-private:
-    unsigned int taskState;
-    IO_TASK_PRIORITY priority;
-    QueuedFile* parent;
-    BSSpinLock childLock;
-    unsigned int childCapacity;
-    union {
-        QueuedFile* inlineChildren[5];
-        QueuedFile** heapChildren;
-    };
-    unsigned int childCount;
-    bool queueing;
-};
 
 static_assert(sizeof(QueuedFile) == 0x60, "QueuedFile base size");
 
@@ -3807,10 +3776,6 @@ void BSResource_IEntryDB_PostFlushNotify_dtor(LockBase* lock) throw();
 void BSTArray_Clear_BSFaceGenDB(HandleArray* array, bool freeMemory) throw();
 void BSTArrayBase_dtor(ArrayBase* base) throw();
 
-// The engine's heap.  src: reasoned name
-struct MemoryManager {
-    char unknown000[1];
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -4989,15 +4954,7 @@ void init_BSFaceGenManager_bApplyWrinkles()
 
 // @f4 0x142a533e0
 namespace ns_init_BSFaceGenManager_bDisableCustomFaceGeneration {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -5021,15 +4978,7 @@ void InitINISetting_bDisableCustomFaceGeneration_General()
 
 // @f4 0x142a53440
 namespace ns_init_BSFaceGenManager_bLoadBackgroundFaceGen {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -5053,15 +5002,7 @@ void InitINISetting_bLoadBackgroundFaceGen_BackgroundLoad()
 
 // @f4 0x142a534a0
 namespace ns_init_BSFaceGenManager_bUseCustomizationMorphs {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -5085,15 +5026,7 @@ void InitINISetting_bUseCustomizationMorphs_FaceGen()
 
 // @f4 0x142a53500
 namespace ns_init_BSFaceGenManager_bUseEyeEnvMapping {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -5117,15 +5050,7 @@ void InitINISetting_bUseEyeEnvMapping_General()
 
 // @f4 0x142a53560
 namespace ns_init_BSFaceGenManager_bUseFaceGenPreprocessedHeads {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -5149,15 +5074,7 @@ void InitINISetting_bUseFaceGenPreprocessedHeads_General()
 
 // @f4 0x142a535c0
 namespace ns_init_BSFaceGenManager_bUseMultiThreadedFaceGen {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -5181,15 +5098,7 @@ void InitINISetting_bUseMultiThreadedFaceGen_BackgroundLoad()
 
 // @f4 0x142a53620
 namespace ns_init_BSFaceGenManager_bUseRaceMorph {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton

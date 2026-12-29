@@ -12,6 +12,7 @@
 #include <math.h>
 #include <float.h>
 #include "NiPoint3A.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x1424d8b40
 namespace ns_DynamicNavmesh_UpdateNavmeshZBoundsForXYRange {
@@ -77,23 +78,6 @@ bool DynamicNavmesh::UpdateNavmeshZBoundsForXYRange(const BSTSmartPointer<NavMes
 
 // @f4 0x1424e0880
 namespace ns_DynamicNavmesh_BuildThread_InjectNewNavmeshes_NavmeshInjection_GetMinHeight {
-// src: PC_PDB_2019 (class name: the shared iterator recipe)
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-private:
-    T* pCurrent;
-};
 
 // src: PC_PDB_2019 (class and member names)
 template <class T, class Allocator>

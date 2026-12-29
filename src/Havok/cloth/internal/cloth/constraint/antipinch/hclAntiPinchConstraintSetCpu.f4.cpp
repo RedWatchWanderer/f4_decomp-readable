@@ -1,17 +1,12 @@
 // Functions of Havok/cloth/internal/cloth/constraint/antipinch/hclAntiPinchConstraintSetCpu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hclConstraintSet.h"
 
 // @f4 0x141f78390
 namespace ns_hclAntiPinchConstraintInstanceData_ctor {
 class hclSimClothInstance;
 
-class hclConstraintSet : public hkReferencedObject {
-public:
-    hkStringPtr m_name;
-    unsigned int m_constraintId;
-    unsigned int m_type;
-};
 
 class hclAntiPinchConstraintSet : public hclConstraintSet {
 public:
@@ -77,19 +72,8 @@ template<class T> struct hkArray {
     int32_t capacityAndFlags;
 };
 
-class hclConstraintSet;
 void hclConstraintSet_dtor(hclConstraintSet* set);
 
-class __declspec(novtable) hclConstraintSet {
-public:
-    __forceinline virtual ~hclConstraintSet() {
-        hclConstraintSet_dtor(this);
-    }
-
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
 
 template<class T> struct hkOwnedArray : hkArray<T> {
     __forceinline ~hkOwnedArray() {

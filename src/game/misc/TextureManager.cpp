@@ -21,6 +21,10 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/ProcessObjects.h"
+#include "NiAVObject.h"
+#include "BSTArray_inst.h"
+#include "BSTSingletonImplicit.h"
+#include "Setting.h"
 
 // @f4 0x140d69770
 namespace ns_TextureManager_lambda_3917b636_operator_call {
@@ -120,7 +124,6 @@ void ProcessObjectsCheck_dtor(char* arg0)
 
 // @f4 0x140d698e0
 namespace ns_ProcessObjectsCheck_CheckFinished {
-class NiAVObject;
 class NiTexture;
 namespace BSVisit { enum BSVisitControl; }
 
@@ -1443,22 +1446,8 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // An object in the scene graph.  src: RTTI
-class NiAVObject;
 
 // A pointer that holds a reference on its object.  src: RTTI (NiPointer); layout src: reasoned
 template <class T>
@@ -1670,7 +1659,6 @@ void ProcessObjectsLocal_dtor(char* arg0)
 
 // @f4 0x140d6b3a0
 namespace ns_ProcessObjects_operator_call {
-class NiAVObject;
 class NiTexture;
 
 namespace BSGraphics
@@ -1896,7 +1884,6 @@ namespace ns_ProcessObjectsLocal_operator_call {
 // ProcessObjectsLocal call operator, texture manager
 
 
-class NiAVObject;
 class LocalNiObject { public: virtual ~LocalNiObject(); unsigned long long refCount; };
 namespace BSGraphics { struct Texture { char pad[0x3d]; unsigned char ready; }; }
 
@@ -2038,7 +2025,6 @@ void* ArchiveCacheEvent_scalar_deleting_dtor(Object* apArg1, int apArg2)
 // @f4 0x140d6b7e0
 namespace ns_CellDetachWatcher_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -3133,10 +3119,6 @@ public:
     char header[0x10];
     bool bLowMemory;
 };
-template <class T> class BSTSingletonImplicit {
-public:
-    static T &QInstance() throw();
-};
 
 namespace BSGraphics {
 class Texture {
@@ -3181,7 +3163,6 @@ public:
     virtual ~TextureUpdateStage();
     virtual BSVisitControl Run() = 0;
 };
-class ProcessObjects : public TextureUpdateStage {};
 class ProcessObjectsDetached : public ProcessObjects {
 private:
     virtual BSVisitControl Run();
@@ -3337,7 +3318,6 @@ uint32_t Run(ProcessObjectsGrass* process)
 
 // @f4 0x140d6ce70
 namespace ns_ProcessObjectsLOD_Run {
-class NiAVObject;
 
 namespace BSVisit {
     enum BSVisitControl {
@@ -4052,15 +4032,7 @@ void init_TextureUpdateStage_WorldCenter()
 
 // @f4 0x142aa4610
 namespace ns_init_TextureUpdateStage_bUseTextureUpgrade {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -4283,15 +4255,7 @@ int RegisterExitDestructor_ProcessObjectsLOD()
 
 // @f4 0x142aa47b0
 namespace ns_init_bDegradeDetachedTextures {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -4315,15 +4279,7 @@ void InitINISetting_bDegradeDetachedTextures_General()
 
 // @f4 0x142aa4810
 namespace ns_init_bForceUpdateDiffuseOnly {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -4392,15 +4348,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_TextureManager()
 
 // @f4 0x142aa49d0
 namespace ns_init_iTextureDegradeDistance0 {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -4424,15 +4372,7 @@ void InitINISetting_iTextureDegradeDistance0_General()
 
 // @f4 0x142aa4a30
 namespace ns_init_iTextureDegradeDistance1 {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -4456,15 +4396,7 @@ void InitINISetting_iTextureDegradeDistance1_General()
 
 // @f4 0x142aa4a90
 namespace ns_init_iTextureUpgradeDistance0 {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -4488,15 +4420,7 @@ void InitINISetting_iTextureUpgradeDistance0_General()
 
 // @f4 0x142aa4af0
 namespace ns_init_iTextureUpgradeDistance1 {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton

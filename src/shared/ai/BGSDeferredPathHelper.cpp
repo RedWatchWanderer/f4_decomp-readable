@@ -16,6 +16,10 @@
 #include "shared/StreamRequest.h"
 #include "shared/StreamRequestKey.h"
 #include "shared/TreeNode.h"
+#include "shared/OwnedObject.h"
+#include "NiPointer.h"
+#include "NiRefObject.h"
+#include "shared/BSPathingSolution.h"
 
 // @f4 0x14000c490
 namespace ns_BGSDeferredPathHelper_lambda_3763db3e_ctor {
@@ -198,7 +202,6 @@ struct Res;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-struct OwnedObject;
 void MemoryManager_UpdateInitState(void*,int*);
 void MemoryManager_Deallocate(void*,void*,bool);
 void BSPathingSolution_dtor(void* request);
@@ -964,7 +967,6 @@ void BSTSmartPointer_BSPathingSolution_BSTSmartPointerIntrusiveRefCount_dtor(S* 
 // @f4 0x14000d5a0
 namespace ns_BSResource_RHandleType_dtor_NiNode {
 class NiNode;
-template <class T> class NiPointer { public: T* m_pObject; };
 namespace BSModelDB {
     struct DBTraits {};
 }
@@ -1386,17 +1388,8 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * 
 };
 
 
-class NiRefObject;
-class BSPathingSolution;
 struct BSTSmartPointerIntrusiveRefCount;
 
-// Only the layout is needed here (the destructor is called out of line).
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 template <class T, class RefManager>
 class BSTSmartPointer
@@ -1628,7 +1621,6 @@ uint32_t BSResource_EntryDB_BSModelDB_DBTraits_Force(uint8_t* arena, HandleState
 // @f4 0x14000e120
 namespace ns_BSTIntrusiveRBTree_Insert_NiNode {
 class NiNode;
-template <class T> class NiPointer {};
 namespace BSModelDB { struct DBTraits {}; }
 
 namespace BSResource {
@@ -2064,10 +2056,6 @@ void EntryDBBase::Release(Entry *apEntry)
 // @f4 0x14000eac0
 namespace ns_BSResource_RHandleType_Release_NiNode {
 class NiNode;
-template <class T> class NiPointer {
-public:
-    T* m_pObject;
-};
 
 namespace BSModelDB {
     struct DBTraits {};

@@ -6,6 +6,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <xmmintrin.h>
+#include "MemoryManager.h"
 
 // @f4 0x141bd16b0
 namespace ns_NiFloatsExtraData_CopyMembers {
@@ -220,10 +221,6 @@ namespace ns_NiFloatsExtraData_CreateObject {
 // The per-thread allocation context id.  src: reasoned name
 extern __declspec(thread) uint32_t etMemContextS;
 
-// The engine's heap.  src: reasoned name
-struct MemoryManager {
-    char unknown000[1];
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;

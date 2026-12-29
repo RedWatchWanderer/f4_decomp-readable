@@ -1,5 +1,6 @@
 // src: PC_PDB_2019 0x1417f1780
 #include "hkPlanarPrelude.h"
+#include "shared/hkDataObject_Handle.h"
 
 class hkDataObjectImpl;
 class hkDataArrayImpl;
@@ -58,11 +59,6 @@ namespace hkTypeManager
 
 int hkTypeManager_Type_getTupleSize(const hkTypeManager::Type* type);
 
-struct hkDataObject_Handle
-{
-    const void* p0;
-    const void* p1;
-};
 
 typedef const struct hkDataClass_MemberHandle* hkDataObject_MemberHandle;
 class hkDataArrayImpl;

@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include <new>
 #include <type_traits>
+#include "BSTEventSink.h"
+#include "shared/BSInputEventUser.h"
 
 // @f4 0x140ab8530
 namespace ns_HUDRolloverModel_TryToHandleButtonEvent {
@@ -122,21 +124,7 @@ public:
 
 extern MultiActivateManager* BSTSingletonSDMBase_pinstanceS_MultiActivateManager;
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-class BSInputEventUser
-{
-public:
-    virtual ~BSInputEventUser();
-
-private:
-    bool bInputEventHandlingEnabled; // src: reasoned name for input handling state
-};
 
 struct TESCommandModeEnterEvent;
 struct TESCommandModeExitEvent;

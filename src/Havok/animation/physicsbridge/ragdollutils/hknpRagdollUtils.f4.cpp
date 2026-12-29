@@ -258,24 +258,7 @@ namespace ns_hkaSkeleton_ctor_hknpRagdollUtils {
 // src: PC_PDB_2019 0x1419c42b0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-class hkReferencedObject
-{
-public:
-    hkReferencedObject() : unk08((uint32_t)0xffff0001) {}
-    virtual ~hkReferencedObject();
 
-    uint32_t unk08;   // 08
-    uint8_t pad0C[0x4];
-};
-
-class hkStringPtr
-{
-public:
-    hkStringPtr();
-    ~hkStringPtr();
-
-    uint8_t data[0x8];
-};
 
 struct hkArray_short_hkContainerHeapAllocator
 {
@@ -372,14 +355,6 @@ private:
     char m_bool;
 };
 
-class hkStringPtr
-{
-public:
-    hkStringPtr();
-
-private:
-    const char* m_stringAndFlag;
-};
 
 class hkaBone
 {
@@ -391,7 +366,6 @@ public:
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator {};
 
 class hkArrayUtil
 {
@@ -399,14 +373,6 @@ public:
     static void _reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
 };
 
-template <class Element>
-class hkArrayBase
-{
-protected:
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class Element, class Allocator>
 class hkArray : public hkArrayBase<Element>

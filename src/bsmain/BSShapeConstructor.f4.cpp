@@ -8,6 +8,8 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include <new>
+#include "shared/NiColorA.h"
+#include "shared/BSShapeConstructor.h"
 
 // @f4 0x141d074c0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -18,7 +20,6 @@ namespace ns_BSCircleConstructor_CreateWireData {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class NiColorA;
 
 // The game's BSTArray members SetAllocSize(unsigned) and Add(const T&) (names from the symbol map)
 template <class T, class Allocator>
@@ -41,12 +42,6 @@ template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
 };
 
-// src: reasoned (base of BSCircleConstructor per RTTI; only the members this function needs)
-class BSShapeConstructor {
-public:
-    virtual ~BSShapeConstructor();
-    virtual bool CreateWireData(BSScrapArray<NiPoint3>& arVertexArray, BSScrapArray<NiColorA>& arColorArray, BSScrapArray<unsigned char>& arBoolArray) = 0;
-};
 
 class BSCircleConstructor : public BSShapeConstructor {
 public:

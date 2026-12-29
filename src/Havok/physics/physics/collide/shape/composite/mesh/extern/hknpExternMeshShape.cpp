@@ -11,6 +11,10 @@
 #include "shared/Handler.h"
 #include "shared/HkReferencedObject.h"
 #include "shared/ThreadData.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpShapeKeyPath.h"
+#include "shared/hkFixedInplaceArray.h"
+#include "havok_base.h"
 
 // @f4 0x141e253d0
 namespace ns_hkMath_min2_int_int_hknpExternMeshShape {
@@ -46,11 +50,6 @@ void* hknpExternMeshShape_ctor_hknpExternMeshShapeGeometry(Object* apArg1, void*
 namespace ns_hknpExternMeshShape_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141e254d0
 
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_finishing;
-};
 
 class hknpShape
 {
@@ -250,14 +249,7 @@ public:
 };
 
 struct hknpExternMeshShapeData;
-class hknpTriangleShape;
 
-// src: reasoned fields for shape key path and tag path entries
-struct hknpShapeKeyPath
-{
-    hkUint32 m_key;
-    int m_numKeyBits;
-};
 
 struct __declspec(align(16)) hknpShapeTagPathEntry
 {
@@ -267,12 +259,6 @@ struct __declspec(align(16)) hknpShapeTagPathEntry
     hkUint16 m_shapeTag;
 };
 
-template <typename T, int Capacity>
-struct hkFixedInplaceArray
-{
-    T m_elements[Capacity];
-    int m_size;
-};
 
 struct hknpShapeCollector
 {
@@ -447,36 +433,7 @@ hkResult hknpExternMeshShape::buildSurfaceGeometry(const BuildSurfaceGeometryCon
 
 // @f4 0x141e25980
 namespace ns_hknpExternMeshShape_init {
-// src: PC_PDB_2019 (class name)
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject();
-    virtual void unk08();
-};
 
-// src: PC_PDB_2019 (class name)
-class hkReferencedObject : public hkBaseObject {
-public:
-    virtual const void* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
-
-    // Size of the object in the upper half; zero marks an object that is not reference counted.
-    uint16_t getMemorySizeAndFlags() const { return static_cast<uint16_t>(m_memSizeAndRefCount >> 16); }
-
-    void addReference() const
-    {
-        if (getMemorySizeAndFlags() != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (oldValue & 0xffff0000) | ((oldValue + 1) & 0xffff);
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
-        }
-    }
-
-    mutable long m_memSizeAndRefCount;
-};
 
 // src: PC_PDB_2019 (class name)
 class hknpExternMeshShapeGeometry : public hkReferencedObject {
@@ -568,15 +525,6 @@ namespace ns_hknpExternMeshShape_scalar_deleting_dtor {
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 class hkMemoryRouter
 {
@@ -595,11 +543,6 @@ inline hkMemoryRouter& hkMemoryRouter::getInstance()
     return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
 }
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {

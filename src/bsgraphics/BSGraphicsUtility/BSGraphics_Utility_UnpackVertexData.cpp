@@ -2,15 +2,9 @@
 #include "NiPoint2.h"
 #include "NiPoint3.h"
 #include <DirectXMath.h>
+#include "shared/NiColorA.h"
 
 
-class NiColorA {
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 namespace DirectX {
 namespace PackedVector {

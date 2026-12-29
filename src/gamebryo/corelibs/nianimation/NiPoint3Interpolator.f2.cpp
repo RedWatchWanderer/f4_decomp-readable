@@ -7,6 +7,8 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <intrin.h>
+#include "NiObjectNET.h"
+#include "NiPointer.h"
 
 // @f4 0x141c42b80
 namespace ns_NiPoint3Interpolator_IsEqual {
@@ -99,7 +101,6 @@ public:
     float z;
 };
 
-class NiObjectNET;
 
 class NiAnimationKey {
 public:
@@ -222,28 +223,6 @@ bool NiPoint3Interpolator::GetChannelPosed(uint16_t channel) const
 // @f4 0x141c43010
 namespace ns_NiPoint3Interpolator_Collapse {
 
-// Intrusive reference-counted pointer.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* pkObject)
-    {
-        if (pkObject) {
-            pkObject->IncRefCount();
-        }
-        T* pkOld = m_pObject;
-        m_pObject = pkObject;
-        if (pkOld) {
-            pkOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (class name)
 class NiPoint3 {

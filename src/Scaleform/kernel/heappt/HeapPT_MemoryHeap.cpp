@@ -3,6 +3,7 @@
 #include <windows.h>
 #include <stdint.h>
 #include "shared/Member10_Object.h"
+#include "shared/CriticalSection.h"
 
 // @f4 0x142120000
 namespace ns_Scaleform_MemoryHeapPT_ctor {
@@ -437,10 +438,6 @@ void Scaleform_MemoryHeapPT_GetRootStats(void*, Arg1* apArg1)
 namespace ns_Scaleform_MemoryHeapPT_GetTotalFootprint {
 class ListNode;
 
-// The operating system's lock; its fields are opaque here.
-struct CriticalSection {
-    uint64_t storage[5];
-};
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection* section);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection* section);

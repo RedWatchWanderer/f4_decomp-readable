@@ -28,6 +28,12 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
 #include "BSFixedString.h"
+#include "shared/IProcedureTreeExecState.h"
+#include "shared/BSPathingRequest.h"
+#include "TESObjectREFR.h"
+#include "BSTArray_inst.h"
+#include "shared/IBSTCreator.h"
+#include "AITimeStamp.h"
 
 // @f4 0x1406c38a0
 namespace ns_BGSProcedureActivate_lambda_3763db3e_ctor {
@@ -336,7 +342,6 @@ extern "C" void BGSProcedureActivate_Process(Cls* self, Arg* arg)
 // @f4 0x1406c3b90
 namespace ns_BGSProcedureActivate_InitSDM {
 class BGSProcedureActivate; // src: RTTI
-class IProcedure;           // src: RTTI
 
 class BSFixedString // src: RTTI
 {
@@ -663,7 +668,6 @@ public:
     Actor* pActor;
 };
 
-class IProcedureTreeExecState;
 
 class BGSProcessContext
 {
@@ -785,13 +789,6 @@ void CopyObjectReference(const void *owner, CopiedReferencedObject **output) {
 
 // @f4 0x1406c4060
 namespace ns_BGSProcedureActivateExecState_SaveGame {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // src: symbol map (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
@@ -839,14 +836,6 @@ public:
 
 class CustomActorPackageData;
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    volatile long m_refCount;   // 08
-};
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
@@ -959,18 +948,6 @@ class TESBoundObject : public TESForm
 {
 };
 
-// src: PC_PDB_2019 (IProcedureTreeExecState)
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, CustomActorPackageData* apCustomData);   // slot 6
-};
 
 // src: PC_PDB_2019 (BSTEventSink<AttachReference::Event>)
 class AttachReferenceEventSink
@@ -1088,17 +1065,7 @@ public:
     Handle m_handle;
 };
 
-class TESObjectREFR;
 
-// src: symbol map (BSTArray<T, BSTArrayHeapAllocator>::SetSize)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    bool SetSize(uint32_t size);
-
-    T& operator[](uint32_t index) const { return static_cast<T*>(data)[index]; }
-};
 
 // src: symbol map (BGSLoadGameBuffer)
 class BGSLoadGameBuffer
@@ -1184,13 +1151,6 @@ public:
     virtual void LoadGame(BGSLoadFormBuffer* buffer);
 };
 
-// src: symbol map (IBSTCreator<IAIWorldLocation>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const;          // slot 1
-};
 
 // src: symbol map (BSTFactoryManager<BSFixedString, IBSTCreator<T>, 16, BSTSingletonImplicit>)
 template <class Key, class Creator, int N, template <class> class Singleton>
@@ -1251,14 +1211,6 @@ public:
 
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IAIWorldLocation>, 16, BSTSingletonImplicit> AIWorldLocationFactory;
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    volatile long m_refCount;   // 08
-};
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
@@ -1316,27 +1268,7 @@ struct PathingStreamLoadGame
     BGSLoadGameBuffer* m_buffer;    // 08
 };
 
-// src: PC_PDB_2019 (AITimeStamp)
-struct AITimeStamp
-{
-    void LoadGame(BGSLoadGameBuffer* buffer);
 
-    float m_time;
-};
-
-// src: PC_PDB_2019 (IProcedureTreeExecState)
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, CustomActorPackageData* apCustomData);   // slot 7
-};
 
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IProcedureTreeExecState>, 256, BSTSingletonImplicit> ProcedureTreeExecStateFactory;
 
@@ -2068,9 +2000,6 @@ struct ScrapAllocator {
     unsigned int capacity;
 };
 
-struct BSTArrayBase {
-    unsigned int size;
-};
 
 struct Array {
     ScrapAllocator allocator;
@@ -2442,10 +2371,8 @@ int BGSProcedureActivate_lambda_0f4d0e17_operator_call(TypeMatcher* matcher, For
 // @f4 0x1406c7700
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureActivate {
 class BGSProcedureActivate;
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class IProcedure;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
 template <class T>
@@ -2594,11 +2521,6 @@ template BGSProcedureTyped<BGSProcedureBase, kProcedureActivateParamTypes>::BGSP
 namespace ns_BGSProcedureActivate_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedureActivate)
 
-struct BGSProcedureParamInfo
-{
-    const char* name;
-    uint32_t type;
-};
 
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -2691,7 +2613,6 @@ void BGSDeferredPathHelper_dtor(Holder* holder)
 
 // @f4 0x1406c79d0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureActivate {
-class IProcedure;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -2806,7 +2727,6 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureActivateExecState(Polymorphi
 
 // @f4 0x1406c7b20
 namespace ns_BSTDerivedCreator_BGSProcedureActivate_IProcedure_scalar_deleting_dtor {
-class IProcedure;
 
 // Interface for factory creators producing objects of type T.
 template <class T>

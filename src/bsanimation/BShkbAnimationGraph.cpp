@@ -51,6 +51,15 @@
 #include "shared/TraversalChildren.h"
 #include "shared/TraversalNode.h"
 #include "shared/hkbVariableValue.h"
+#include "NiPointer.h"
+#include "NiTransform.h"
+#include "shared/hknpConstraintIdDiscriminant.h"
+#include "shared/BSTArrayIterator.h"
+#include "NiAVObject.h"
+#include "shared/MapEntry.h"
+#include "shared/HashEntry.h"
+#include "shared/ScatterEntry.h"
+#include "shared/NoOpFunctor.h"
 
 // @f4 0x14161b6b0
 namespace ns_BSAnimationGraphEventUtils_QStateEnterPayload {
@@ -74,10 +83,6 @@ void* BSAnimationGraphEventUtils_QStateEnterPayload()
 
 // @f4 0x14161b710
 namespace ns_BSAnimationGraphEventUtils_QStateExitPayload {
-struct FixedString
-{
-    const char* text;
-};
 
 extern FixedString StateExitPayloadNameSC;
 extern uint32_t S3_BShkbAnimationGraph;
@@ -1100,10 +1105,6 @@ short BShkbAnimationGraph_OutputToGamebryo(int64_t argument1, uint16_t argument2
 
 // @f4 0x14161d3a0
 namespace ns_BShkbAnimationGraph_SyncNonTransControllers {
-struct hkbGeneratorOutput {
-    void* m_tracks;
-    bool m_deleteTracks;
-};
 
 struct NonTransformControllerVTable {
     void* pad00[2];
@@ -1713,13 +1714,6 @@ public:
     int iValue;          // +0x18
 };
 
-template<class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 template<class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -2436,12 +2430,6 @@ namespace ns_BShkbAnimationGraph_SyncFromTargetImpl {
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
 
-class NiTransform {
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
 class NiQuaternion {
 public:
@@ -3194,80 +3182,11 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIn
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;  // hkMemoryRouter::s_memoryRouter (TLS slot of the thread's router)
 
-// src: Havok (hkResult)
-struct hkResult
-{
-    hkResult() {}
-    hkResult(const hkResult& other) : m_enum(other.m_enum) {}
 
-    int m_enum;
-};
 
-// src: Havok (hkMemoryAllocator)
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
-// src: Havok (hkMemoryRouter, one per thread, found through a TLS slot)
-class hkMemoryRouter
-{
-public:
-    static hkMemoryRouter& getInstance() { return *(hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter); }
-    hkMemoryAllocator& heap() { return *m_heap; }
 
-    void* m_stack[11];          // 00 hkMemoryRouter::Stack, not used here
-    hkMemoryAllocator* m_heap;  // 58
-};
 
-// src: Havok (hkReferencedObject, reduced)
-class hkReferencedObject
-{
-public:
-    static void* operator new(size_t numBytes) { return hkMemoryRouter::getInstance().heap().blockAlloc((int)numBytes); }
-    static void operator delete(void* p, size_t numBytes) { hkMemoryRouter::getInstance().heap().blockFree(p, (int)numBytes); }
-
-    virtual ~hkReferencedObject();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void deleteThisReferencedObject() const;   // slot 3
-
-    void removeReference() const
-    {
-        if (m_memSizeAndFlags != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_countAndSize;
-                newValue = ((oldValue - 1) ^ oldValue) & 0xffff ^ oldValue;
-            } while (_InterlockedCompareExchange(&m_countAndSize, newValue, oldValue) != oldValue);
-            if ((short)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union
-    {
-        mutable volatile long m_countAndSize;   // 08
-        struct
-        {
-            short m_referenceCount;             // 08
-            unsigned short m_memSizeAndFlags;   // 0a
-        };
-    };
-};
-
-// src: Havok (hkHandle)
-template <typename TYPE, TYPE INVALID_VALUE, typename DISCRIMINANT>
-struct hkHandle
-{
-    TYPE m_value;
-};
-
-struct hknpConstraintIdDiscriminant;
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
 
 class hknpWorld
@@ -4338,13 +4257,6 @@ struct BSTTuple {
     }
 };
 
-class BSScrapArrayAllocator {
-public:
-    void* scrapHeap;
-    void* data;
-    uint32_t capacity;
-    uint32_t pad;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -5255,23 +5167,6 @@ namespace BSContainer {
     };
 }
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-private:
-    T* pCurrent;
-};
 
 // src: PC_PDB_2019 (class and member names)
 template <class T, class Allocator>
@@ -5284,7 +5179,6 @@ public:
     BSContainer::ForEachResult ForEach(F& functor);
 };
 
-class hkbGeneratorOutput;
 
 // A controller that runs outside the bone transforms.  src: PC_PDB_2019 (class name).  Reasoned virtual functions.
 class BShkNonTransformController {
@@ -5337,23 +5231,6 @@ namespace BSContainer {
     };
 }
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-private:
-    T* pCurrent;
-};
 
 // src: PC_PDB_2019 (class and member names)
 template <class T, class Allocator>
@@ -5366,7 +5243,6 @@ public:
     BSContainer::ForEachResult ForEach(F& functor);
 };
 
-class NiAVObject;
 
 // src: Havok SDK (class and member names).  Only the float slot names are used here.
 class hkaSkeleton {
@@ -5484,19 +5360,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->pData); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->pData) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A hash table: variable names to values.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
 // entries at +0x20; an empty entry has no next)
@@ -5578,7 +5441,6 @@ public:
     };
 };
 
-struct BSTScatterTableDefaultKVStorage;
 
 template <class Key, class Value, class Storage>
 struct BSTScatterTableEntry {
@@ -5588,7 +5450,6 @@ struct BSTScatterTableEntry {
 };
 
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 template <class Key, class Value, class Storage, class Hash, class Allocator,
           unsigned int InitialSize>
@@ -6033,9 +5894,7 @@ namespace BShkbUtils
 	};
 }
 
-struct BSTScatterTableDefaultKVStorage {};
 template <class TKey> struct BSTScatterTableDefaultHashPolicy {};
-template <class TEntry> struct BSTScatterTableScrapAllocator {};
 
 template <class TKey, class TValue, class TStorage>
 struct BSTScatterTableEntry
@@ -6210,12 +6069,6 @@ bool BSTScatterTableKernel_GetAt_SavedTweenerModifierData(HashTable* table, Hash
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_bool_BShkbAnimationGraph {
 // Scatter-table lookup: finds the entry for a key in a bucket chain and copies out its byte value.
 
-struct ScatterEntry
-{
-    unsigned long long key;
-    unsigned char value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -8344,7 +8197,6 @@ struct HandleEntry {
     HandleEntry* next;
     void BSTScatterTableEntry_ctor_SavedLookAtModifierData(HandleEntry* apNext, const BSFixedString& aKey, const ValueT& aValue);
 };
-struct NoOpFunctor {};
 
 class HandleKernel {
 public:
@@ -8440,7 +8292,6 @@ struct HandleEntry {
     HandleEntry* next;
 };
 void BSTScatterTableKernel_ConstructEntry_SavedManualSelectorGeneratorData(HandleEntry* apEntry, HandleEntry* apNext, const BSFixedString& aKey, const ValueT& aValue);
-struct NoOpFunctor {};
 
 class HandleKernel {
 public:
@@ -8690,7 +8541,6 @@ struct HandleEntry {
     HandleEntry* next;
     void BSTScatterTableEntry_ctor_SavedStateMachineData(HandleEntry* apNext, const BSFixedString& aKey, const ValueT& aValue);
 };
-struct NoOpFunctor {};
 
 class HandleKernel {
 public:
@@ -9207,12 +9057,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_short_BSh
 
 // @f4 0x14162df40
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_float_BShkbAnimationGraph {
-struct MapEntry
-{
-    FixedString key;
-    uint32_t value;
-    MapEntry* next;
-};
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const void* key, uint32_t seed);
 
@@ -9441,7 +9285,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtil
 
 // @f4 0x14162e4f0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_9 {
-struct HashEntry;
 struct EntryValue;
 struct InsertPolicy;
 
@@ -9581,27 +9424,9 @@ namespace ns_BShkbAnimationGraph_SetQuadVariableImplHelper_hkVector4f {
 // variable up by name and, when the graph's current variable set knows it, store a
 // four-float value into the set's quad array.
 
-// Private stand-ins until include/ has these types (Q5).
-// A four-float vector: one SSE register.  src: PC_PDB_2019
-class hkVector4f
-{
-public:
-    __m128 m_quad;   // 0x00
-};
 
 class hkbBehaviorGraph;
 
-// A Havok array: the elements, then their count and capacity.  src: reasoned name
-template <class T>
-class hkArray
-{
-public:
-    T& operator[](int aiIndex) { return m_pData[aiIndex]; }
-
-    T* m_pData;       // 0x00
-    int m_iSize;      // 0x08
-    int m_iCapacity;  // 0x0c
-};
 
 // The values a behavior graph's variables hold: the 32-bit ones, then the
 // four-float ones.  src: PC_PDB_2019
@@ -10355,47 +10180,6 @@ Elem* hkMemoryAllocator_bufAlloc_hkQsTransformf(Allocator* a, int& count) {
 
 // @f4 0x14162efc0
 namespace ns_hkArrayUtil_constructWithArray_hkaSkeleton_LocalFrameOnBone {
-// src: reasoned (Havok hkReferencedObject: the low 16 bits of the word count references, the high 16 bits hold the
-// memory size, 0 for objects that are not reference counted)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void deleteThisReferencedObject();
-
-    void addReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-        }
-    }
-
-    void removeReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((uint16_t)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union {
-        volatile long memSizeAndRefCount;
-        struct {
-            uint16_t refCount;
-            uint16_t memSize;
-        };
-    };
-};
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
 struct LocalHkRefPtr {
@@ -10427,56 +10211,8 @@ void CopyConstructHavokReferences(hkRefPtrWithValue* destination, int count, con
 
 // @f4 0x14162f160
 namespace ns_hkArrayUtil_destruct_hkaSkeleton_LocalFrameOnBone {
-// The base of Havok's reference-counted objects.  src: modding community (Buffout 4 PDB)
-class hkReferencedObject {
-public:
-    // Slot order: src: reasoned (deleteThisReferencedObject is slot 3)
-    virtual ~hkReferencedObject();
-    virtual void* getClassType();
-    virtual void* __first_virtual_table_function__();
-    virtual void deleteThisReferencedObject();
-
-    // Drops one reference (the count is the low 16 bits; objects with no size are static and never counted).
-    // src: reasoned
-    void removeReference()
-    {
-        if (m_memSize != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((newValue & 0xFFFF) == 0) {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    union {
-        long m_memSizeAndRefCount;
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSize;
-        };
-    };
-};
 
 
-// A counted reference to a Havok object.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkRefPtr {
-public:
-    ~hkRefPtr()
-    {
-        if (m_pntr) {
-            m_pntr->removeReference();
-        }
-        m_pntr = 0;
-    }
-
-    T* m_pntr;
-};
 
 
 // src: RTTI (class key)
@@ -10520,14 +10256,6 @@ void hkArrayUtil::destruct<hkaSkeleton::LocalFrameOnBone>(hkaSkeleton::LocalFram
 
 // @f4 0x14162f1e0
 namespace ns_hkArrayUtil_destruct_hkaSkeleton_Partition {
-// src: PC_PDB_2019 0x14162f1e0
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 namespace hkaSkeleton
 {
@@ -10572,59 +10300,11 @@ namespace ns_hkArrayUtil_destruct_hkRefPtr_hkbAssetBundle {
 // Written after the Havok 2014.1.0 SDK headers (hkArrayUtil, hkRefPtr, hkReferencedObject, hkBaseObject), whose
 // HK_FORCE_INLINE is __forceinline on this compiler; private stand-ins of those classes until include/ has them.
 
-// src: Havok 2014.1.0 SDK, Common/Base/Object/hkBaseObject.h
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 // src: Havok 2014.1.0 SDK, Common/Base/Object/hkReferencedObject.h and .inl
 class hkClass;
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual const hkClass* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
 
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-
-    void removeReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            long* addr = reinterpret_cast<long*>(const_cast<uint32_t*>(&m_memSizeAndRefCount));
-            uint32_t oldVal, newVal;
-            do
-            {
-                oldVal = *addr;
-                newVal = (oldVal & 0xFFFF0000) | (((oldVal & 0xFFFF) - 1) & 0xFFFF);
-            } while (_InterlockedCompareExchange(addr, newVal, oldVal) != (long)oldVal);
-
-            if ((newVal & 0xFFFF) == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    uint32_t m_memSizeAndRefCount;
-};
-
-// src: Havok 2014.1.0 SDK, Common/Base/Types/hkRefPtr.h and .inl
-template <class TYPE>
-class hkRefPtr
-{
-public:
-    __forceinline ~hkRefPtr()
-    {
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = 0;
-    }
-
-    TYPE* m_pntr;
-};
 
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the class-type overload)
 struct hkArrayUtil
@@ -10655,14 +10335,6 @@ void ProcessPointerSlotsInReverse(void** elements, int32_t count)
 
 // @f4 0x14162f2f0
 namespace ns_hkArrayUtil_destruct_hkaBone {
-// src: PC_PDB_2019 0x14162f2f0
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 class hkUnnamedElement
 {
@@ -13839,9 +13511,6 @@ BSTScatterTableDefaultKVStorage(BSFixedString const& rKey, BShkbUtils::SavedManu
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_SavedPoseMatchingGenData {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-struct BSFixedString {
-    void* data;
-};
 
 struct Struct {
     BSFixedString name;
@@ -14139,12 +13808,6 @@ namespace BShkbUtils
 	};
 }
 
-// The non-template storage the scatter-table entry takes as its storage policy.
-struct BSTScatterTableDefaultKVStorage
-{
-	BSFixedString                key;
-	BShkbUtils::ClipGeneratorSaveData value;
-};
 
 template <class Key, class Value, class Storage>
 struct BSTScatterTableEntry
@@ -14267,11 +13930,6 @@ namespace BShkbUtils
 	};
 }
 
-struct BSTScatterTableDefaultKVStorage
-{
-	BSFixedString key;
-	BShkbUtils::SavedManualSelectorGeneratorData value;
-};
 
 template <class Key, class Value, class Storage>
 struct BSTScatterTableEntry
@@ -14354,11 +14012,6 @@ namespace BShkbUtils
 	};
 }
 
-struct BSTScatterTableDefaultKVStorage
-{
-	BSFixedString key;
-	BShkbUtils::SavedStateMachineData value;
-};
 
 template <class Key, class Value, class Storage>
 struct BSTScatterTableEntry
@@ -14424,10 +14077,6 @@ Object* BSTScatterTableEntry_ctor_SavedTweenerModifierData(Object* apThis, unsig
 
 // @f4 0x141631dd0
 namespace ns_BSTScatterTableEntry_ctor_BSFixedString_bool {
-struct BSFixedString
-{
-    uint8_t unknown000[0x8];
-};
 
 struct Object
 {
@@ -15173,47 +14822,6 @@ extern "C" TargetStruct* hkQueue_hkbEvent_ctor(TargetStruct* self)
 
 // @f4 0x141632ca0
 namespace ns_hkRefPtr_hkaSkeleton_ctor_BShkbAnimationGraph {
-// src: reasoned (Havok hkReferencedObject: the low 16 bits of the word count references, the high 16 bits hold the
-// memory size, 0 for objects that are not reference counted)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void deleteThisReferencedObject();
-
-    void addReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-        }
-    }
-
-    void removeReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((uint16_t)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union {
-        volatile long memSizeAndRefCount;
-        struct {
-            uint16_t refCount;
-            uint16_t memSize;
-        };
-    };
-};
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
 struct LocalHkRefPtr {
@@ -15302,47 +14910,6 @@ Pointer* hkRefPtr_hkbBehaviorGraph_ctor(Pointer* ptr)
 
 // @f4 0x141632d40
 namespace ns_hkRefPtr_hkbEventPayload_ctor_BShkbAnimationGraph {
-// src: reasoned (Havok hkReferencedObject: the low 16 bits of the word count references, the high 16 bits hold the
-// memory size, 0 for objects that are not reference counted)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void deleteThisReferencedObject();
-
-    void addReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-        }
-    }
-
-    void removeReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((uint16_t)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union {
-        volatile long memSizeAndRefCount;
-        struct {
-            uint16_t refCount;
-            uint16_t memSize;
-        };
-    };
-};
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
 struct LocalHkRefPtr {
@@ -15371,47 +14938,6 @@ Pointer* hkRefPtr_hkbEventPayload_ctor(Pointer* ptr)
 
 // @f4 0x141632d90
 namespace ns_hkRefPtr_hkbFootIkDriverInfo_ctor_BShkbAnimationGraph {
-// src: reasoned (Havok hkReferencedObject: the low 16 bits of the word count references, the high 16 bits hold the
-// memory size, 0 for objects that are not reference counted)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void deleteThisReferencedObject();
-
-    void addReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-        }
-    }
-
-    void removeReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((uint16_t)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union {
-        volatile long memSizeAndRefCount;
-        struct {
-            uint16_t refCount;
-            uint16_t memSize;
-        };
-    };
-};
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
 struct LocalHkRefPtr {
@@ -15650,47 +15176,6 @@ GraphPhysicsStepListener* GraphPhysicsStepListener_ctor(GraphPhysicsStepListener
 
 // @f4 0x141633980
 namespace ns_hkaSkeleton_LocalFrameOnBone_ctor {
-// src: reasoned (Havok hkReferencedObject: the low 16 bits of the word count references, the high 16 bits hold the
-// memory size, 0 for objects that are not reference counted)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void deleteThisReferencedObject();
-
-    void addReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-        }
-    }
-
-    void removeReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((uint16_t)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union {
-        volatile long memSizeAndRefCount;
-        struct {
-            uint16_t refCount;
-            uint16_t memSize;
-        };
-    };
-};
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
 struct LocalHkRefPtr {
@@ -16161,13 +15646,6 @@ void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
 void BSTArrayHeapAllocator_ctor(void* allocator);
 
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
 
 class ScrapHeap;
 

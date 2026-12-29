@@ -13,6 +13,10 @@
 #include <stdint.h>
 #include <new>
 #include "Setting.h"
+#include "shared/BSAnimationDBData.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/QueuedFile.h"
+#include "shared/BSTAtomicValue.h"
 
 // @f4 0x1414a5e80
 namespace ns_BShkbHkxDB_hkxDBData_LoadImpl {
@@ -151,7 +155,6 @@ private:
     int resourceCapacity;
 };
 
-class BSFixedString;
 
 class BSAnimationDBData
 {
@@ -338,13 +341,6 @@ struct IBSTCreator
     virtual void Destroy(const T* apCreatedObject) const = 0;
 };
 
-// src: PDB 1.10.155 (class template BSTSingletonImplicit: the instance accessor)
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 // src: PDB 1.10.155 (class template BSTFactoryManager: the base, GetFactory and its parameter; the size, 0x328)
 template <class TKey, class TCreator, int TCount, template <class> class TSingleton>
@@ -433,11 +429,6 @@ extern void BSTArrayBase_dtor(BSTArrayBase *),
 extern void UniqueBehaviorServer_ReturnBehaviors(void *), BSTArray_LoadedBehavior_BSTSmallArrayHeapAllocator_8_Clear(void *, bool),
     BSTArray_Clear_BSAnimationDBData(void *, bool);
 extern void BSTScatterTableBase_dtor_BSFixedString_BSTSetKeyValuePolicy(void *), BSTScatterTableBase_dtor_BSFixedString_int(void *), BSTScatterTableBase_dtor_hkbStateMachine(void *);
-class BSFixedString {
-public:
-  void *entry;
-  ~BSFixedString();
-};
 struct StringArray : BSTArrayHeapAllocator, BSTArrayBase {
   ~StringArray() {
     BSFixedString *p = static_cast<BSFixedString *>(data);
@@ -826,12 +817,6 @@ BSResource::ErrorCode BShkbHkxDB::Demand(const BSResource::ID& arID, BSResource:
 
 // @f4 0x1414a6fa0
 namespace ns_BShkbHkxDB_QueuedHandles_dtor {
-class QueuedFile
-{
-public:
-    virtual ~QueuedFile();
-    uint8_t pad08[0x58];
-};
 
 namespace BSResource
 {
@@ -898,22 +883,6 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 void *BSResource_DAP_Allocate(unsigned);
 void BSResource_DAP_Deallocate(void *);
 
-// Layouts from PC_PDB_2019. The helper and adapter names below are ours.
-// EntryBase and REntryCache both declare Ctrl as BSTAtomicValue<volatile unsigned>.
-template <class T> struct BSTAtomicValue {
-  typedef volatile long InterlockedWord;
-  T value;
-  unsigned compareExchange(T expected, T desired) {
-    return _InterlockedCompareExchange(reinterpret_cast<InterlockedWord *>(&value), desired,
-                                       expected);
-  }
-  void releaseWriter(T desired) {
-    _mm_mfence();
-    _InterlockedExchange(reinterpret_cast<InterlockedWord *>(&value), desired);
-  }
-  void decrement() { _InterlockedDecrement(reinterpret_cast<InterlockedWord *>(&value)); }
-  void increment() { _InterlockedIncrement(reinterpret_cast<InterlockedWord *>(&value)); }
-};
 struct BSSafeSleep {
   unsigned attempts;
   BSSafeSleep() : attempts(0) {}
@@ -1018,7 +987,6 @@ template <class Traits> struct REntryCache {
   }
 };
 } // namespace BSResource
-class BSAnimationDBData;
 namespace BShkbHkxDB {
 struct DBTraits {
   struct ArgsType {
@@ -1480,13 +1448,6 @@ public:
     ~_BSResource_IEntryDB_dtor() throw();
 };
 
-// Fixed string member.  src: reasoned name
-class BSFixedString {
-public:
-    ~BSFixedString() throw();
-
-    void* data;
-};
 
 // One entry of the fixed chunk table: two fixed strings and a link.  src: reasoned name
 struct ChunkEntry {
@@ -1534,16 +1495,7 @@ HkxDatabase::~HkxDatabase()
 
 // @f4 0x1414ab500
 namespace ns_BSQueuedResourceCollection_BSResource_EntryDB_BShkbHkxDB_DBTraits_2_Add {
-class BSFixedString
-{
-public:
-    BSFixedString(BSFixedString&& amOther);
-    ~BSFixedString();
 
-    struct BSStringPoolEntry* pData;
-};
-
-class BSAnimationDBData;
 
 namespace BShkbHkxDB
 {
@@ -1776,16 +1728,7 @@ template void HkxCollection::Add(HkxCollection::HandleType&&, bool, BSFixedStrin
 
 // @f4 0x1414ac3b0
 namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BShkbHkxDB {
-class BSFixedString
-{
-public:
-  BSFixedString();
-  BSFixedString(const BSFixedString& arRHS);
-  ~BSFixedString();
-  void* data;
-};
 
-class BSAnimationDBData;
 
 namespace BShkbHkxDB {
   struct DBTraits {};
@@ -2055,17 +1998,6 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
 
 // @f4 0x1414acb90
 namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BShkbHkxDB {
-class BSFixedString
-{
-public:
-    BSFixedString() { BSFixedString_ctor(); }
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    void BSFixedString_ctor();
-
-    void* data;
-};
 
 extern BSFixedString hkxDBDataName;
 
@@ -2267,14 +2199,6 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
 namespace ns_BSResource_EntryDBBase_QueueToStreamer_BShkbHkxDB {
 // src: PC_PDB_2019 0x1414ad1e0
 
-class BSFixedString {
-public:
-    BSFixedString(char const* text);
-    BSFixedString(BSFixedString const& other);
-    ~BSFixedString();
-
-    void* value;
-};
 
 extern "C" bool BSResource_Streamer_Request_BSAnimationDBData(void* self, void* entry, unsigned int priority, void const* args);
 extern "C" bool BSResource_EntryDBBase_PopIfSameOrBetter_BShkbHkxDB(void* self, unsigned int priority, bool exact);
@@ -2353,14 +2277,7 @@ ErrorCode EntryDBBase::QueueToStreamer(char const* apNameText, Entry* apEntry, u
 namespace ns_BSResource_Streamer_Request_BSAnimationDBData {
 namespace BSStringPool { class Entry; }
 
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& arOther);
-    BSStringPool::Entry* pData;
-};
 
-class BSAnimationDBData;
 
 namespace BShkbHkxDB {
     struct DBTraits {

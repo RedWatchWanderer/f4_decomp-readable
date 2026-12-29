@@ -22,6 +22,14 @@
 #include "shared/HashTable.h"
 #include "shared/OwnedRef.h"
 #include "shared/ScatterTable.h"
+#include "NiPointer.h"
+#include "shared/NiTNewInterface.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/NiBinaryStream.h"
+#include "NiObjectNET.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "NiAVObject.h"
+#include "shared/NiTObjectArray.h"
 
 // @f4 0x141c0c090
 namespace ns_NiControllerManager_CreateClone {
@@ -344,24 +352,7 @@ void NiControllerManager_LinkObject(Object* apArg1, void* apArg2)
 
 // @f4 0x141c0c590
 namespace ns_NiControllerManager_SaveBinary {
-// Binary output stream; the position advances by what each write reports.
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual uint64_t DoWrite(const void* buffer, uint32_t bytes);
 
-    void Write(const void* buffer, uint32_t bytes) { position += DoWrite(buffer, bytes); }
-
-    uint64_t position;  // 0x08
-};
-
-class NiObject;
 
 // Serialisation stream.
 class NiStream
@@ -740,28 +731,6 @@ public:
 };
 
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* pObject) {
-        T* pOld = m_pObject;
-        if (pOld != pObject) {
-            if (pObject) {
-                pObject->IncRefCount();
-            }
-            m_pObject = pObject;
-            if (pOld) {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T>
 class NiTObjectArray {
@@ -1031,7 +1000,6 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& aruiCRC, unsigned __int64 auiData, uint32_t auiSeed);
 }
 
-class NiObjectNET;
 class NiControllerSequence;
 
 class NiTimeController : public NiObject {
@@ -1059,17 +1027,8 @@ struct NiControllerSequenceArray {
     unsigned short m_usGrowBy;
 };
 
-struct BSTScatterTableDefaultKVStorage;
 template <class K>
 struct BSTScatterTableDefaultHashPolicy;
-template <class K, class V, class Storage>
-struct BSTScatterTableEntry {
-    K kKey;
-    V kValue;
-    BSTScatterTableEntry* pNext;
-};
-template <class Entry>
-struct BSTScatterTableHeapAllocator;
 template <class K, class V, class Storage, class Hash, class Allocator, int N>
 struct BSTScatterTableTraits {
     typedef K key_type;
@@ -2143,14 +2102,6 @@ inline bool NiIsKindOf(const NiRTTI* pkRTTI, const NiObject* pkObject)
     return pkObject->IsKindOf(pkRTTI);
 }
 
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiTimeController;
 class NiQuatTransform;
@@ -2798,16 +2749,9 @@ public:
 };
 
 class NiControllerSequence;
-class NiAVObject;
 class NiAVObjectPalette;
 class BSAnimNoteListener;
 
-// src: reasoned from the controller base and sequence container layouts
-class NiObject
-{
-    virtual void DeleteThis();
-    unsigned int refCount;
-};
 
 class NiTimeController : public NiObject
 {
@@ -2824,24 +2768,7 @@ class NiTimeController : public NiObject
     NiTimeController* nextController;
 };
 
-template <class T>
-class NiPointer
-{
-    T* pointer;
-};
 
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-private:
-    T* data;
-    unsigned short capacity;
-    unsigned short size;
-    unsigned short count;
-    unsigned short growBy;
-};
 
 template <class T>
 class NiTPrimitiveSet
@@ -4304,11 +4231,6 @@ namespace ns_NiTObjectArray_NiPointer_NiControllerSequence_ctor {
 
 class NiControllerSequence;
 
-template <class T> class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 template <class T> class NiTNewInterface
 {
@@ -4916,7 +4838,6 @@ public:
     T* m_pObject;
 };
 
-template <class T> class NiTNewInterface {};
 
 // src: PC_PDB_2019 0x141c109b0
 template <class T, class Alloc>
@@ -5416,23 +5337,6 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Ni
 
 // @f4 0x141c11260
 namespace ns_NiTSet_Realloc_NiPointer {
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(const NiPointer& ptr) {
-        if (m_pObject != ptr.m_pObject) {
-            T* pOld = m_pObject;
-            T* pNew = ptr.m_pObject;
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* m_pObject;
-};
 
 class NiControllerSequence : public NiRefObject {
 };
@@ -5475,10 +5379,6 @@ void NiTSet<NiPointer<NiControllerSequence>, NiTNewInterface<NiPointer<NiControl
 
 // @f4 0x141c11300
 namespace ns_BSTScatterTableBase_Rehash_NiControllerSequence {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
 
 struct ScatterEntry
 {
@@ -5714,7 +5614,6 @@ public:
 };
 
 class NiControllerSequence;
-struct BSTScatterTableDefaultKVStorage;
 template <class Key> struct BSTScatterTableDefaultHashPolicy;
 template <> struct BSTScatterTableDefaultHashPolicy<BSFixedString> {
     static size_t Hash(const BSFixedString& key) {
@@ -5731,7 +5630,6 @@ struct BSTScatterTableEntry {
     BSTScatterTableEntry* next;
 };
 
-template <class Entry> struct BSTScatterTableHeapAllocator;
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int InitialSize>
 struct BSTScatterTableTraits {
     typedef BSTScatterTableEntry<Key, Value, Storage> Entry;

@@ -9,6 +9,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "shared/Subject.h"
 
 // @f4 0x1409fa4f0
 namespace ns_SetQuickkeyCommand_lambda_3917b636_operator_call {
@@ -194,10 +195,6 @@ struct Lookup;
 extern Config* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 extern Lookup* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 
-struct Subject
-{
-    char pad00[0x28];
-};
 
 struct Command
 {

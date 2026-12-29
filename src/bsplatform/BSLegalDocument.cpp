@@ -72,7 +72,6 @@ namespace bnet
     class LegalDocument;
 }
 
-class DynamicMemoryManagementPol;
 
 template <typename T, int Size, typename Policy>
 class BSStringT

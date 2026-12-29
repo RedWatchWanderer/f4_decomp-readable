@@ -6,6 +6,8 @@
 #include "BSPointerHandle.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
+#include "shared/TESCondition.h"
+#include "shared/ConditionCheckParams.h"
 
 // Names and layouts: src: PDB 1.10.155 unless noted.
 
@@ -20,7 +22,6 @@ namespace BSContainer
 
 class BGSKeyword;
 class TBO_InstanceData;
-class TESCondition;
 class TESQuest;
 class ExtraDataList;
 class BGSEncounterZone;
@@ -62,11 +63,6 @@ public:
     T* m_pObject;
 };
 
-// The form data a condition is checked against.
-struct ConditionCheckParams
-{
-    unsigned char data[0x70];
-};
 
 // The alias of a quest that a location is looked for.
 class BGSLocAlias

@@ -33,6 +33,17 @@
 #include "shared/BSTObjectArenaHeapAlloc.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/HandleManager.h"
+#include "TESObjectREFR.h"
+#include "shared/NiColor.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "NiPoint3A.h"
+#include "BSFaceGenAnimationData.h"
+#include "BSNonReentrantSpinLock.h"
+#include "TESFileContainer.h"
+#include "shared/BGSLocalizedString.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x1403e1000
 namespace ns_TESObjectCELL_QueueAttachChild {
@@ -458,7 +469,6 @@ public:
     }
 };
 
-class TESObjectREFR;
 
 struct AnimatedRefEntry {
     BSPointerHandle<TESObjectREFR> hRef;
@@ -529,21 +539,6 @@ public:
     virtual NiAVObject* IsLight();
 };
 
-// src: PC_PDB_2019 (class name).  The reference count's low 10 bits count references.
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long m_uiRefCount;
-};
 
 // src: PC_PDB_2019 (class name).  Virtual slots this unit does not call are placeholders.
 class TESObjectREFR {
@@ -768,11 +763,6 @@ struct MemoryContextScope {
   ~MemoryContextScope() { etMemContextS = uiPrevious; }
 };
 
-class NiColor {
-public:
-  float r, g, b;
-  NiColor() {}
-};
 template <class T> class NiPointer {
 public:
   T *m_pObject;
@@ -795,17 +785,6 @@ public:
   }
 };
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-  void DecRefCount() {
-    if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-      DeleteThis();
-  }
-  volatile long m_uiRefCount;
-};
 
 template <int A, int B> class BSUntypedPointerHandle {
 public:
@@ -822,7 +801,6 @@ struct BSHandleEntry {
   BSHandleRefObject *pObject;
 };
 extern BSHandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle,
@@ -843,7 +821,6 @@ public:
   }
 };
 
-class NiAVObject;
 class NiNode;
 class TESObjectLIGH : public TESForm {
 public:
@@ -978,38 +955,9 @@ public:
     Handle kHandle;
 };
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-class HandleManager;
 class NiNode;
-class TESForm;
 
 // src: PC_PDB_2019 (TESBoundObject: its form type at 0x1a)
 class TESBoundObject
@@ -1125,7 +1073,6 @@ void TESObjectCELL::RemoveEmittanceRef(BSPointerHandle<TESObjectREFR> ahRef)
 
 // @f4 0x1403e1fc0
 namespace ns_TESObjectCELL_AddActivatingRef {
-class MemoryManager;
 extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void * aHandle, void * spSmartPointerOut);
 extern void BSSimpleList_AddTail(void *self, void * item, void * apAllocateFn, void * apArg);
 extern void MemoryManager_UpdateInitState(char * apInstanceBuffer, unsigned int * apuiInitFence);
@@ -1144,15 +1091,6 @@ struct ReferenceMethods {
     void *formMethods[13];
     void (*AddChange)(TESObjectREFR *, unsigned);
 };
-struct BSHandleRefObject {
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    long refCount;
-    void DecRefCount() {
-        if (!(_InterlockedDecrement(&refCount) & 0x3ff))
-            DeleteThis();
-    }
-};
 struct TESObjectREFR {
     ReferenceMethods *vtable;
     char formState[24];
@@ -1169,7 +1107,6 @@ public:
     BSUntypedPointerHandle() {}
     BSUntypedPointerHandle(const BSUntypedPointerHandle &other) : iBits(other.iBits) {}
 };
-template<class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 typedef BSSimpleList<RefHandle> RefList;
 struct RefNode : RefList {
@@ -1232,35 +1169,6 @@ void TESObjectCELL::AddActivatingRef(RefHandle ahRef)
 
 // @f4 0x1403e2160
 namespace ns_TESObjectCELL_RemoveActivatingRef {
-// The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
-class TESForm {
-public:
-    virtual ~TESForm();
-    virtual void Unk008();
-    virtual void Unk010();
-    virtual void Unk018();
-    virtual void Unk020();
-    virtual void Unk028();
-    virtual void Unk030();
-    virtual void Unk038();
-    virtual void Unk040();
-    virtual void Unk048();
-    virtual void Unk050();
-    virtual void Unk058();
-    virtual void Unk060();
-    virtual void Unk068();
-    // src: PC_PDB_2019 0x1401529b0 (TESForm::RemoveChange)
-    virtual void RemoveChange(int aiChangeFlags);
-
-    // Form flag 0x20 marks a deleted form.
-    bool IsDeleted() const { return (formFlags >> 5) & 1; }
-
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -1332,10 +1240,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -1348,9 +1252,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -1524,7 +1425,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class TESObjectREFR;
 
 template <class T, class Base>
 class BSPointerHandle {
@@ -1654,50 +1554,6 @@ struct AutoMemContext {
 
 class NiNode;
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-
-    NiPointer(T* a_pObject = 0) : m_pObject(a_pObject) {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-
-    NiPointer(const NiPointer& a_rPtr) : m_pObject(a_rPtr.m_pObject) {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-
-    ~NiPointer() {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(const NiPointer& a_rPtr) {
-        if (m_pObject != a_rPtr.m_pObject) {
-            if (m_pObject) {
-                m_pObject->DecRefCount();
-            }
-            m_pObject = a_rPtr.m_pObject;
-            if (m_pObject) {
-                m_pObject->IncRefCount();
-            }
-        }
-        return *this;
-    }
-
-    operator T*() const {
-        return m_pObject;
-    }
-
-    T* operator->() const {
-        return m_pObject;
-    }
-};
 
 class NiObject : public NiRefObject {
 };
@@ -2035,15 +1891,6 @@ namespace ActorValueEvents {
 struct ActorValueChangedEvent;
 }
 
-// src: PC_PDB_2019 class key and base; modding community reference count mask
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 // src: PC_PDB_2019 array bases
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -2052,27 +1899,8 @@ public:
     const T& operator[](int index) const { return static_cast<const T*>(Allocator::data)[index]; }
 };
 
-// src: PC_PDB_2019 event sink and source names; modding community event source layout
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class Event>
-class BSTEventSource {
-    BSSpinLock lock;
-    BSTArray<BSTEventSink<Event>*> sinks;
-    BSTArray<BSTEventSink<Event>*> pendingRegisters;
-    BSTArray<BSTEventSink<Event>*> pendingUnregisters;
-    bool notifying;
-};
 
-// src: PC_PDB_2019 secondary bases
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 
@@ -2081,8 +1909,6 @@ class TESFullName : public BaseFormComponent {
     BSFixedString fullName;
 };
 
-// src: PC_PDB_2019 class name; modding community aligned position type
-class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
 
 // src: PC_PDB_2019 reference data name; modding community position and rotation
 struct OBJ_REFR {
@@ -2198,7 +2024,6 @@ class Actor;
 class BSLight;
 class BSMultiBoundNode;
 class BSShadowDirectionalLight;
-class BSFaceGenAnimationData;
 class BSFaceGenNiNode;
 class BSFogProperty;
 class NiAVObject;
@@ -2208,7 +2033,6 @@ class NiExtraDataContainer;
 class NiLight;
 class NiNode;
 class NiTimeController;
-class TESForm;
 class TESObjectREFR;
 struct REFR_LIGHT;
 
@@ -2362,9 +2186,6 @@ public:
     class BSDFDecal;
 };
 
-class BSNonReentrantSpinLock {
-    unsigned int uiLock;
-};
 
 class ShadowSceneNode : public NiNode {
 public:
@@ -2413,98 +2234,16 @@ extern BSShaderManager::State BSShaderManager_St;
 
 class TESFileArray;
 
-class TESFileContainer {
-    const TESFileArray* pArray;
-};
 
 enum ENUM_FORM_ID {
     ACHR_ID = 0x41
 };
 
-class TESForm : public BaseFormComponent {
-public:
-    virtual void slot_07();
-    virtual void slot_08();
-    virtual void slot_09();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void slot_22();
-    virtual void slot_23();
-    virtual void slot_24();
-    virtual void slot_25();
-    virtual void slot_26();
-    virtual void slot_27();
-    virtual void slot_28();
-    virtual void slot_29();
-    virtual void slot_30();
-    virtual void slot_31();
-    virtual void slot_32();
-    virtual void slot_33();
-    virtual void slot_34();
-    virtual void slot_35();
-    virtual void slot_36();
-    virtual void slot_37();
-    virtual void slot_38();
-    virtual void slot_39();
-    virtual void slot_40();
-    virtual void slot_41();
-    virtual void slot_42();
-    virtual void slot_43();
-    virtual void slot_44();
-    virtual void slot_45();
-    virtual void slot_46();
-    virtual void slot_47();
-    virtual void slot_48();
-    virtual void slot_49();
-    virtual void slot_50();
-    virtual void slot_51();
-    virtual void slot_52();
-    virtual void slot_53();
-    virtual void slot_54();
-    virtual void slot_55();
-    virtual void slot_56();
-    virtual void slot_57();
-    virtual void slot_58();
-    virtual void slot_59();
-    virtual void slot_60();
-    virtual void slot_61();
-    virtual void slot_62();
-    virtual void slot_63();
-    virtual void slot_64();
-    virtual void slot_65();
-    virtual void slot_66();
-    virtual void slot_67();
-    virtual void slot_68();
-    virtual void slot_69();
-    virtual void slot_70();
-    virtual void slot_71();
-    virtual void slot_72();
-    virtual void slot_73();
-
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class BSFixedStringCS {
     BSStringPool::Entry* pData;
 };
 
-class BGSLocalizedString {
-    BSFixedStringCS StringData;
-};
 
 class TESFullName : public BaseFormComponent {
     BGSLocalizedString strFullName;
@@ -2920,7 +2659,6 @@ public:
 };
 
 class NiNode;
-class TESObjectREFR;
 class QueuedCellAttach : public NiRefObject
 {
 public:
@@ -3241,12 +2979,6 @@ class QueuedCellAttachManager;
 // attach manager; the shared map does not name it
 extern QueuedCellAttachManager* BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager;
 
-// src: PDB 1.10.155 (the traits, the static-buffer policy's Destroy, the singleton base with its policy as its private
-// base, QInstancePtr and KillSDM, the singleton with KillSDM)
-template <class T, class Op>
-struct BSTSDMTraits
-{
-};
 
 template <class T>
 struct BSTSingletonSDMOpStaticBuffer
@@ -3744,7 +3476,6 @@ public:
     virtual NiAVObject* Get3D() const;
 };
 
-class HandleManager;
 struct HandleEntry
 {
     uint32_t uiBits;             // age bits and the in-use bit, as in a handle

@@ -1,5 +1,6 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hknpCollisionQueryContext.h"
 
 extern const unsigned hknpShapeKeyPath_usedBitsMaskTable[];
 namespace hknpCollisionQueryType {
@@ -63,10 +64,6 @@ struct hknpShapeTagCodec : hkReferencedObject {
                       const hknpBody *body, const hknpShape *root,
                       const hknpShape *parent, unsigned key,
                       const hknpShape *child, hknpQueryFilterData *data) const;
-};
-struct hknpCollisionQueryContext {
-  const void *m_dispatcher;
-  const hknpShapeTagCodec *m_shapeTagCodec;
 };
 struct hknpAabbQuery {
   const hknpCollisionFilter *m_filter;

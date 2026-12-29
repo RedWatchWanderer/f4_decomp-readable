@@ -4,6 +4,8 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "NiObject.h"
+#include "shared/Container.h"
 
 // @f4 0x141c27800
 namespace ns_NiBlendAccumTransformInterpolator_CreateClone {
@@ -28,7 +30,6 @@ struct ScopedMemoryContext
 };
 
 class NiCloningProcess;
-class NiObject;
 
 // src: RTTI
 class NiBlendAccumTransformInterpolator
@@ -594,11 +595,6 @@ namespace ns_NiBlendAccumTransformInterpolator_AccumArrayItem_SaveBinary {
 extern "C" void NiQuatTransform_SaveBinary(void* object, void* argument);
 extern "C" void NiMatrix3_SaveBinary(void* object, void* argument);
 
-// The object holding the three sub-objects.  src: reasoned name
-struct Container
-{
-    uint8_t m_auData[0x60];
-};
 
 // src: reasoned name — initialises the three sub-objects.
 void NiBlendAccumTransformInterpolator_AccumArrayItem_SaveBinary(Container* self, void* argument)

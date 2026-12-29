@@ -320,12 +320,6 @@ void hkSolverAllocator::bufFree(void *data, int size) {
 
 // @f4 0x141e20bc0
 namespace ns_hkSolverAllocator_canAllocSingleBlock {
-// Base of the Havok memory allocator hierarchy.
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 // Solver-side allocator: a fixed buffer carved into blocks.
 class hkSolverAllocator : public hkMemoryAllocator

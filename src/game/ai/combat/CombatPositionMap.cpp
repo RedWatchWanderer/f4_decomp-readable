@@ -25,6 +25,20 @@
 #include "shared/RemovedEntry.h"
 #include "shared/ScatterTable.h"
 #include "shared/Writer.h"
+#include "BSTSingletonSDM.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/ActorHandle.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
+#include "shared/HandleManager.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "BSTArray_inst.h"
+#include "shared/CombatObjectBase.h"
+#include "MemoryManager.h"
+#include "NiPointer.h"
 
 // @f4 0x1408bf7b0
 namespace ns_CombatPositionMap_lambda_3917b636_operator_call {
@@ -120,7 +134,6 @@ class CombatPosition;
 class CombatPositionMap;
 extern "C" CombatPositionMap* BSTSingletonSDMBase_pinstanceS_CombatPositionMap;
 
-template <class T> struct BSTSingletonSDMOpStaticBuffer {};
 template <class T, class Policy> struct BSTSDMTraits { typedef Policy Storage; };
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Storage {};
 template <class T> class BSTSingletonSDM
@@ -147,7 +160,6 @@ public:
 
 template <class Key, class Value> struct BSTScatterTableEntry;
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 template <class Key, class Value> class BSTScatterTableKernel
     : BSTScatterTableTraits<Key, Value>, BSTScatterTableDefaultHashPolicy<Key> {
@@ -244,11 +256,6 @@ public:
 };
 
 
-template <class T>
-struct BSAutoLockWriteLockPolicy {
-    static void Lock(T& lock) { lock.LockForWrite(); }
-    static void Unlock(T& lock) { lock.UnlockWrite(); }
-};
 
 class CombatPosition {
 public:
@@ -256,13 +263,6 @@ public:
     float fRadius;
 };
 
-struct BSTScatterTableDefaultKVStorage {
-    template <class K, class V>
-    struct Storage {
-        K key;
-        V value;
-    };
-};
 
 template <class K>
 struct BSTScatterTableDefaultHashPolicy {
@@ -273,13 +273,7 @@ struct BSTScatterTableDefaultHashPolicy {
     }
 };
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator {};
 
-template <class K, class V, class StoragePolicy>
-struct BSTScatterTableEntry : public StoragePolicy::template Storage<K, V> {
-    BSTScatterTableEntry* pNext;
-};
 
 template <class K, class V, class StoragePolicy, class HashPolicy, class Allocator, unsigned int T_SIZE>
 struct BSTScatterTableTraits {
@@ -373,12 +367,7 @@ public:
     }
 };
 
-template <class T, class Op>
-class BSTSingletonSDM {
-    uint8_t pad00;
-};
 
-class BSTSingletonSDMOpStaticBuffer {};
 
 class CombatPositionMap : public BSTSingletonSDM<CombatPositionMap, BSTSingletonSDMOpStaticBuffer> {
 public:
@@ -822,10 +811,6 @@ struct Actor
     HandleObject handleObject;
 };
 
-struct ActorHandle
-{
-    uint32_t id;
-};
 
 struct SaveWriter;
 struct PositionTracker;
@@ -863,26 +848,7 @@ namespace ns_CombatPositionTracker_LoadGame {
 // After the base class has read its state, read the tracked actor's handle and, when that actor has a combat
 // controller, register again for the path-state and movement events the tracker listens to.
 
-// src: modding community (NiRefObject)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    volatile long m_uiRefCount;   // 08
-};
-
-// src: PC_PDB_2019 (BSHandleRefObject: the low 10 bits of the count are references)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 // src: modding community (NiPointer<T>)
 template <class T>
@@ -922,7 +888,6 @@ public:
     Handle Untyped;
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -1038,7 +1003,6 @@ public:
 };
 
 class CombatObjectSaveLoadManager;
-class BGSSaveGameBuffer;
 
 template <class Base, class Manager, class SaveBuffer, class LoadBuffer>
 class CombatObjectT : public Base
@@ -1199,7 +1163,6 @@ uint32_t CombatPositionMap_lambda_84a3d0a8_operator_call(CollisionPairQuery* que
 namespace ns_CombatPositionMap_lambda_522c9eb8_operator_call {
 class BGSSaveGameBuffer;
 class CombatPosition;
-class TESForm;
 uint64_t CombatPositionMap_lambda_522c9eb8_operator_call(uint64_t *a1,uint32_t *a2,uint8_t *a3);
 class BGSSaveGameBuffer {
 public:
@@ -1552,19 +1515,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // The map of combat positions.  src: modding community (Buffout 4 PDB, name)
 class CombatPositionMap {
@@ -1808,7 +1758,6 @@ Registrant* AutoRegisterCombatObject_CombatPositionTracker_ctor(Registrant* obje
 namespace ns_AutoRegisterCreator_ctor_CombatPositionTracker {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class CombatObjectBase;
 class CombatPositionTracker;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
@@ -2015,7 +1964,6 @@ void* AutoRegisterCombatObject_CombatPositionTracker_scalar_deleting_dtor(Polymo
 
 // @f4 0x1408c36c0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatPositionTracker {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -2049,8 +1997,6 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatPositionTracker_ScalarD
 
 // @f4 0x1408c3710
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatPositionTracker {
-class CombatObjectBase;
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -2082,7 +2028,6 @@ template class IBSTCreator<CombatObjectBase>;
 
 // @f4 0x1408c3760
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatPositionTracker {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -2248,13 +2193,6 @@ public:
     virtual ~CombatObjectBase();
 };
 
-// A counted pointer to a NiRefObject.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-template <class T>
-struct NiPointer {
-    NiPointer() : object(0) {}
-
-    T* object;
-};
 
 // A number that starts at zero.  src: reasoned
 struct Counter {

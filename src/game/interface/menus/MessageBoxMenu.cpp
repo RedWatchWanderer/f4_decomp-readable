@@ -11,6 +11,8 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "shared/SWFToCodeFunctionHandler.h"
+#include "shared/RefObject.h"
 
 // @f4 0x1412ad040
 namespace ns_MessageMenuManager_ctor {
@@ -438,13 +440,6 @@ extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 // Whether message boxes are held back.  src: reasoned
 extern bool TES_bLoadingMenuOpen;
 
-// The Scaleform callback side of a menu.  src: PC_PDB_2019 (class name and virtual order)
-class SWFToCodeFunctionHandler {
-public:
-    virtual ~SWFToCodeFunctionHandler();
-    virtual void Call(void* params);
-    virtual void MapCodeObjectFunctions();
-};
 
 // A menu.  src: PC_PDB_2019 (class name and virtual order)
 class IMenu : public SWFToCodeFunctionHandler {
@@ -1130,10 +1125,6 @@ struct ButtonList {
     void BSTArray_ctor_MessageBoxMenu(const ButtonList* other) throw();
 };
 
-struct RefObject {
-    uint32_t pad[2];
-    volatile long refCount;     // 0x08
-};
 
 struct SmartRef {
     RefObject* object;

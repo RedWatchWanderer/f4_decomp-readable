@@ -1,6 +1,8 @@
 // Functions of Havok/behavior/behavior/modifier/handik/hkbHandIkControlsModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkbVariableBindingSet.h"
+#include "havok_base.h"
 
 // @f4 0x141edf0c0
 namespace ns_hkbHandIkControlsModifier_ctor {
@@ -83,12 +85,6 @@ void hkString_memSet(void* dst, int c, int n);
 
 class hkbNodeInfo;
 
-class hkbVariableBindingSet : public hkReferencedObject
-{
-public:
-    struct Binding;
-    const Binding* findBindingByMemberPath(const char* memberPath) const;
-};
 
 class hkbBindable : public hkReferencedObject
 {
@@ -267,11 +263,6 @@ struct Element_58
     uint8_t unk00[0x70];
 };
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {

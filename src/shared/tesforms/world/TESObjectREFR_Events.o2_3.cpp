@@ -7,6 +7,7 @@
 #include <new>
 #include <emmintrin.h>
 #include "shared/BSTArrayIterator.h"
+#include "shared/FixedString.h"
 
 // @f4 0x140454110
 namespace ns_BSTArray_AddUninitialized_TESTopicInfoEvent {
@@ -15377,10 +15378,6 @@ namespace ns_BSStorage_ReadString_BSFixedString {
 struct StringEntry;
 struct BinaryReader;
 
-struct FixedString
-{
-    StringEntry* entry;
-};
 
 struct WideFixedString
 {
@@ -15560,9 +15557,6 @@ void BSTEventSource_BGSLocationLoadedEvent_RegisterSink(EventSinkLists* source, 
 
 // @f4 0x140466b10
 namespace ns_BSTEventSource_BGSOnPlayerCompanionDismiss_RegisterSink {
-class BSSpinLock;
-class BSTArrayBase;
-class BSTArrayHeapAllocator;
 struct IAllocatorFunctor;
 
 extern "C" void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -15577,26 +15571,6 @@ extern "C" void BSTArrayBase_MoveItems(BSTArrayBase* arrayBase,
                               uint32_t count,
                               uint32_t elemSize);
 
-class BSSpinLock {
-public:
-    uint32_t owningThread;
-    long lockCount;
-
-    void Lock(const char* name = nullptr) {
-        BSSpinLock_Lock(this, name);
-    }
-
-    void Unlock() {
-        long count = lockCount;
-        if (count - 1 == 0) {
-            owningThread = 0;
-            _mm_mfence();
-            _InterlockedCompareExchange(&lockCount, 0, count);
-        } else {
-            _InterlockedDecrement(&lockCount);
-        }
-    }
-};
 
 struct IAllocatorFunctor {
     virtual bool Allocate(uint32_t num, uint32_t elemSize) = 0;
@@ -15623,16 +15597,7 @@ struct BSTArrayAllocatorFunctor : public IAllocatorFunctor {
     virtual void Deallocate();
 };
 
-class BSTArrayHeapAllocator {
-public:
-    void* data;
-    uint32_t capacity;
-};
 
-class BSTArrayBase {
-public:
-    uint32_t size;
-};
 
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator {
@@ -16669,16 +16634,6 @@ public:
     uint32_t capacity;
 };
 
-template <class Allocator>
-struct BSTArrayAllocatorFunctor
-{
-    virtual bool Allocate(uint32_t count, uint32_t elementSize);
-    virtual bool Reallocate(uint32_t count, uint32_t oldCount,
-                            uint32_t first, uint32_t last, uint32_t elementSize);
-    Allocator* allocator;
-
-    explicit BSTArrayAllocatorFunctor(Allocator* heap) : allocator(heap) {}
-};
 
 typedef BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> AllocatorFunctor;
 uint32_t BSTArrayBase_AddUninitialized(uint32_t* size, AllocatorFunctor* reserve, uint32_t capacity, uint32_t elementSize);
@@ -16920,12 +16875,6 @@ void BSTEventSource_TESActivateEvent_RegisterSink(EventSinkLists* source, void* 
 
 // @f4 0x140468460
 namespace ns_BSTEventSource_TESActiveEffectApplyRemoveEvent_RegisterSink {
-class BSTArrayHeapAllocator
-{
-public:
-	void* data;
-	uint32_t capacity;
-};
 
 class IAllocatorFunctor
 {
@@ -16950,10 +16899,6 @@ private:
 	Allocator* m_allocator;
 };
 
-struct BSTArrayBase
-{
-	uint32_t size;
-};
 
 uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* base, IAllocatorFunctor* functor, uint32_t capacity, uint32_t elementSize);
 void BSTArrayBase_MoveItems(BSTArrayBase* base, void* data, uint32_t index, uint32_t newSize, uint32_t count,
@@ -19038,16 +18983,6 @@ public:
     uint32_t capacity;
 };
 
-template <class Allocator>
-struct BSTArrayAllocatorFunctor
-{
-    virtual bool Allocate(uint32_t count, uint32_t elementSize);
-    virtual bool Reallocate(uint32_t count, uint32_t oldCount,
-                            uint32_t first, uint32_t last, uint32_t elementSize);
-    Allocator* allocator;
-
-    explicit BSTArrayAllocatorFunctor(Allocator* heap) : allocator(heap) {}
-};
 
 typedef BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> AllocatorFunctor;
 uint32_t BSTArrayBase_AddUninitialized(uint32_t* size, AllocatorFunctor* reserve, uint32_t capacity, uint32_t elementSize);

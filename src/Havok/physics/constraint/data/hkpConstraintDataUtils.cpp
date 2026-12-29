@@ -241,12 +241,6 @@ int hkpConstraintDataUtils::getSizeOfRuntime(const hkpConstraintData* dataIn)
 
 // @f4 0x1417c0820
 namespace ns_hkpConstraintDataUtils_constraintSupportsPivotGetSet {
-class hkBool
-{
-public:
-	hkBool(bool b) : m_bool(static_cast<char>(b)) {}
-	char m_bool;
-};
 
 class hkpConstraintData
 {
@@ -448,56 +442,15 @@ const hkVector4f& getPivotA(const hkpConstraintData* data)
 // @f4 0x1417c0990
 namespace ns_hkpConstraintDataUtils_getPivotB {
 class hkClass;
-class hkBool;
-class hkpSolverResults;
 struct hkpConstraintRuntime;
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
-class hkRotationf
-{
-public:
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-};
 
-class hkTransformf
-{
-public:
-    const hkVector4f& getTranslation() const { return m_translation; }
-
-    hkRotationf m_rotation;
-    hkVector4f m_translation;
-};
 
 // Shared zero vector returned when a constraint has no pivot.
 extern const hkVector4f g_vectorfConstants_2_m128_f32_0;
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject();
-    virtual void __first_virtual_table_function__();
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    // src: reasoned name
-    virtual const hkClass* getClassType() const;
-
-protected:
-    virtual void deleteThisReferencedObject() const;
-
-public:
-    uint16_t m_memSizeAndFlags; // src: reasoned name
-    int16_t m_referenceCount;   // src: reasoned name
-};
 
 class hkpConstraintData : public hkReferencedObject
 {
@@ -2928,11 +2881,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-};
 
 struct hkMemoryRouter {
     uint8_t pad[0x58];
@@ -3360,12 +3308,6 @@ struct hkpConstraintAtom
     uint16_t unknown000;
 };
 
-struct hkMatrix3f
-{
-    __m128 column0;
-    __m128 column1;
-    __m128 column2;
-};
 
 struct hkpConstraintMotor;
 
@@ -3395,20 +3337,6 @@ hkpRagdollMotorConstraintAtom& hkpRagdollMotorConstraintAtom_operator_assign(hkp
 
 // @f4 0x1417c2170
 namespace ns_hkpSetLocalTransformsConstraintAtom_operator_assign {
-class hkVector4f {
-public:
-    void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
-    __m128 m_quad;
-};
-class hkRotationf {
-public:
-    hkVector4f m_col0, m_col1, m_col2;
-};
-class hkTransformf {
-public:
-    hkRotationf m_rotation;
-    hkVector4f m_translation;
-};
 struct hkpConstraintAtom {
     uint16_t m_type;
 };

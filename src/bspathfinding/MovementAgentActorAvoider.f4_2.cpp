@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "shared/IMovementPlannerAgent.h"
+#include "shared/IMovementPathManagerAgent.h"
 
 // @f4 0x142543c00
 namespace ns_MovementAgentActorAvoider_dtor {
@@ -84,19 +86,7 @@ public:
     void* pUnk10;
 };
 
-// src: RTTI (IMovementPlannerAgent)
-class __declspec(novtable) IMovementPlannerAgent
-{
-public:
-    virtual ~IMovementPlannerAgent() { IPipelineStageInterface_dtor(this); }
-};
 
-// src: RTTI (IMovementPathManagerAgent)
-class __declspec(novtable) IMovementPathManagerAgent
-{
-public:
-    virtual ~IMovementPathManagerAgent() { IPipelineStageInterface_dtor(this); }
-};
 
 // src: RTTI (IMovementQueryActorAvoidance)
 class IMovementQueryActorAvoidance

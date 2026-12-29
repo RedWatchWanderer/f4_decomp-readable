@@ -8,17 +8,14 @@
 #include "NiRefObject.h"
 #include <math.h>
 #include "shared/ImageSpaceEffectParam.h"
+#include "shared/NiColorA.h"
+#include "NiObjectNET.h"
 
 // @f4 0x14288f6f0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_ImageSpaceEffectWaterDisplacement_Render {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 
-class NiColorA {
-  public:
-    float r, g, b, a;
-};
-class NiObjectNET : public NiRefObject {};
 class BSTriShape : public NiObjectNET {};
 class ImageSpaceShaderParam : public ImageSpaceEffectParam {};
 class ImageSpaceTexture {

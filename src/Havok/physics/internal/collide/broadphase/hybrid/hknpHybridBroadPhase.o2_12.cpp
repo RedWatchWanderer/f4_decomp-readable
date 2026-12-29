@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hkAabb16.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x14179f4a0
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
@@ -19,43 +20,12 @@ namespace ns_splitInto2 {
 // src: PC_PDB_2019 hknpBody and associated identifier types
 template <typename Data, typename Index, typename Volume>
 class hknpHybridAabbTree;
-class hknpShape;
 struct hknpBodyIdBaseDiscriminant;
 struct hknpMotionIdBaseDiscriminant;
 struct hknpMaterialIdBaseDiscriminant;
 struct hknpBodyQualityIdBaseDiscriminant;
 
-struct hknpBodyId : hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant> {};
-struct hknpMotionId : hkHandle<hkUint32, 0x7fffffff, hknpMotionIdBaseDiscriminant> {};
-struct hknpMaterialId : hkHandle<hkUint16, 0xffff, hknpMaterialIdBaseDiscriminant> {};
-struct hknpBodyQualityId : hkHandle<hkUint8, 0xff, hknpBodyQualityIdBaseDiscriminant> {};
-struct hknpCollisionFlags : hkFlags<void, int> {};
 
-class hknpBody
-{
-public:
-    enum SpuFlagsEnum : int;
-    hkTransformf m_transform;
-    hknpCollisionFlags m_flags;
-    hkUint32 m_collisionFilterInfo;
-    const hknpShape* m_shape;
-    hkAabb16 m_aabb;
-    hknpBodyId m_id;
-    hknpBodyId m_nextAttachedBodyId;
-    hknpMotionId m_motionId;
-    hkUint32 m_broadPhaseId;
-    hknpMaterialId m_materialId;
-    hknpBodyQualityId m_qualityId;
-    hkUint8 m_timAngle;
-    hkUint16 m_maxTimDistance;
-    hkUint16 m_maxContactDistance;
-    hkUint32 m_indexIntoActiveListOrDeactivatedIslandId;
-    hkHalf m_radiusOfComCenteredBoundingSphere;
-    hkFlags<SpuFlagsEnum, hkUint8> m_spuFlags;
-    hkUint8 m_shapeSizeDiv16;
-    hkPackedUnitVector<4> m_motionToBodyRotation;
-    hkUint64 m_userData;
-};
 
 static_assert(sizeof(hknpBodyId) == 4 && sizeof(hkAabb16) == 16, "array elements");
 static_assert(sizeof(hknpBody) == 144, "body stride");

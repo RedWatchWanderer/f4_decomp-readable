@@ -1,6 +1,7 @@
 // Functions of Havok/behavior/behavior/classes/reflections/hkbFootIkControlDataReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <cstdint>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141de8d80
 namespace ns_hkbFootIkControlData_staticClass {
@@ -41,8 +42,6 @@ void* Obj::hkbFootIkControlData_ctor()
 
 // @f4 0x141de8dc0
 namespace ns_hkbFootIkGains_ctor {
-// src: PC_PDB_2019 0x141de8dc0
-class hkFinishLoadedObjectFlag { public: int m_finishing; };
 class hkbFootIkGains {
 public:
     hkbFootIkGains(class hkFinishLoadedObjectFlag);

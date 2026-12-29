@@ -28,6 +28,8 @@
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableEntry.h"
 #include "shared/ScrapBuffer.h"
+#include "BSTArray_inst.h"
+#include "shared/BGSSceneAction.h"
 
 // @f4 0x140598410
 namespace ns_BGSSceneActionDialogue_lambda_3917b636_operator_call {
@@ -97,7 +99,6 @@ public:
     uint32_t m_chunkSize;   // 2b8
 };
 
-class TESForm;
 
 // stand-in: BSTArray<uint32_t> (the template is not in include/ yet)
 class HeadTrackingIDArray : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -358,11 +359,6 @@ public:
     void* scene;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator {
-public:
-    uint32_t size;
-};
 
 class BGSSceneActionDialogue : public BGSSceneAction {
 public:
@@ -439,19 +435,6 @@ class TESTopic;
 class BGSKeyword;
 class BGSSoundOutput;
 
-// One action of a scene.  src: PC_PDB_2019 BGSSceneAction
-class BGSSceneAction {
-public:
-    virtual ~BGSSceneAction();
-
-    uint32_t iActorID;
-    uint16_t iStartPhase;
-    uint16_t iEndPhase;
-    uint32_t iFlags;
-    bool bActive : 1;
-    bool bActionComplete : 1;
-    uint32_t iUniqueID : 30;
-};
 
 class BSInputEnableLayer;
 

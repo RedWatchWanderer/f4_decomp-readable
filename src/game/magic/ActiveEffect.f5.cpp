@@ -1,6 +1,7 @@
 // Functions of game/magic/ActiveEffect in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSSoundHandle.h"
 
 // @f4 0x140c50190
 namespace ns_ActiveEffect_UpdateEffect {
@@ -61,12 +62,6 @@ struct BSPointerHandle
     unsigned int iBits;
 };
 
-struct BSSoundHandle
-{
-    unsigned int uiID;
-    unsigned char bAssumeSuccess;
-    unsigned char unk05[3];
-};
 
 struct BGSKeyword;
 struct IKeywordFormBase

@@ -11,6 +11,7 @@
 #include "shared/FactoryCreator.h"
 #include "shared/IFormFactory.h"
 #include "shared/PolymorphicObject.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x1404bea90
 namespace ns_BGSSoundDescriptorForm_ctor {
@@ -129,12 +130,6 @@ struct IBSTCreator
     virtual void Destroy(T* apObject) const;
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 template <class Key, class Creator, unsigned int N, template <class> class Singleton>
 class BSTFactoryManager
@@ -1210,8 +1205,6 @@ public:
 };
 
 // src: modding community (Buffout 4 PDB)
-template <class T>
-class BSTSingletonImplicit;
 
 // The creators registered for each key.  src: modding community (Buffout 4 PDB)
 template <class Key, class Factory, uint32_t Size, template <class> class Singleton>

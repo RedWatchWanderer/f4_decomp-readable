@@ -6,6 +6,8 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "havok_base.h"
+#include "shared/hkbEvent.h"
+#include "hkbGeneratorOutput.h"
 
 // @f4 0x141fd3b10
 namespace ns_hkbScriptGenerator_activate {
@@ -136,8 +138,6 @@ public:
 
 
 extern const char str_Ot[];
-class hkbEvent;
-class hkbGeneratorOutput;
 class hkbLuaBase {
 public:
     class LuaOptions {
@@ -241,13 +241,6 @@ public:
 
 
 extern const char str_Ot[];
-class hkbEvent {
-public:
-  int m_id;
-  void *m_payload;
-  void *m_sender;
-};
-class hkbGeneratorOutput;
 class hkbLuaBase {
 public:
     class LuaOptions {
@@ -356,18 +349,7 @@ public:
     char* m_capacityMinus16;    // 18
 };
 
-class hkbContext;
-class hkbEvent;
 
-// src: Havok (hkbGeneratorOutput)
-class hkbGeneratorOutput
-{
-public:
-    struct Tracks;
-
-    Tracks* m_tracks;       // 00
-    bool m_deleteTracks;    // 08
-};
 
 // src: PC_PDB_2019 (hkbGeneratorOutputUtils)
 class hkbGeneratorOutputUtils
@@ -484,14 +466,6 @@ public:
 
 
 extern const char str_Ot[];
-class hkbContext;
-class hkbEvent {
-public:
-  int m_id;
-  void *m_payload;
-  void *m_sender;
-};
-class hkbGeneratorOutput;
 class hkbLuaBase {
 public:
     class LuaOptions {

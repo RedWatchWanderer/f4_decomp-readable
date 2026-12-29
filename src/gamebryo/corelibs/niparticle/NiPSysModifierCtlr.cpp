@@ -9,6 +9,8 @@
 #include <stddef.h>
 #include <new>
 #include "shared/HashEntry.h"
+#include "NiObject.h"
+#include "NiPointer.h"
 
 // @f4 0x141c647e0
 namespace ns_NiPSysModifierCtlr_CopyMembers {
@@ -153,21 +155,6 @@ void NiPSysModifierCtlr_SaveBinary(Object* apThis, unsigned __int64 auiArg1)
 
 // @f4 0x141c648d0
 namespace ns_NiPSysModifierCtlr_IsEqual {
-// NiPSysModifierCtlr::IsEqual (vtable slot 31): equal when the base
-// controller data matches, both interpolators are equal (or both missing) and
-// both name the same modifier.
-struct NiObject
-{
-	virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-	virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-	virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-	virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-	virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-	virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-	virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-	virtual void v28(); virtual void v29(); virtual void v30();
-	virtual bool IsEqual(NiObject* other);  // slot 31
-};
 struct NiPSysModifierCtlr
 {
 	char pad00[0x50];
@@ -235,15 +222,6 @@ private:
     const char* pData;
 };
 
-// src: PDB 1.10.155 (the smart pointer's member and its conversion)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (list item members; the list's head, GetHeadPos; the pointer list's GetNext)
 template <class T>
@@ -275,15 +253,6 @@ private:
     uint8_t unknown010[0x8];
 };
 
-// src: PDB 1.10.155 (the virtual destructor)
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-protected:
-    unsigned int m_uiRefCount;
-};
 
 class NiObjectNET : public NiObject
 {

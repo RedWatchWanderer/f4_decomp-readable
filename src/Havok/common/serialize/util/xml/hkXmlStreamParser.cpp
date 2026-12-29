@@ -10,6 +10,7 @@
 #include "shared/hkObj.h"
 #include "shared/hkStringMapOperations.h"
 #include "shared/hkSubString.h"
+#include "havok_base.h"
 
 // @f4 0x141941f10
 namespace ns_hkXmlStreamParser_advance {
@@ -291,11 +292,6 @@ namespace ns_hkXmlStreamParser_getIntAttribute {
 typedef int64_t hkInt64;
 typedef uint32_t hkUint32;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
 struct hkResult
 {
@@ -316,17 +312,7 @@ struct hkSubString
     const char* m_end;
 };
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    mutable hkUint32 m_memSizeAndRefCount;
-};
 
 class hkXmlStreamParser : public hkReferencedObject
 {
@@ -661,21 +647,7 @@ namespace ns_hkXmlStreamParser_parseInt_int64 {
 typedef __int64 hkInt64;
 typedef unsigned __int64 hkUint64;
 
-// src: PC_PDB_2019 (hkResultEnum)
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-// src: PC_PDB_2019 (hkResult)
-struct hkResult
-{
-    hkResult() {}
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 // src: PC_PDB_2019 (hkSubString)
 struct hkSubString
@@ -1044,7 +1016,6 @@ hkXmlStreamParser::Token hkXmlStreamParser::_parseQBlock()
 
 // @f4 0x141942c60
 namespace ns_hkXmlStreamParser_extractAttributes {
-struct hkStringMapOperations {};
 
 template <typename OPS, typename ALLOC>
 class hkCachedHashMap {
@@ -1103,9 +1074,6 @@ namespace ns_hkXmlStreamParser_advance_2 {
 // key and lexeme storage belong to the token that is about to be read, so
 // they are emptied first.
 
-struct hkContainerHeapAllocator
-{
-};
 
 template <typename KEY_OPS, typename ALLOC>
 class hkCachedHashMap
@@ -1125,17 +1093,6 @@ class hkStringMap : public hkCachedHashMap<hkStringMapOperations, ALLOC>
 {
 };
 
-template <typename T, typename ALLOC>
-class hkArray
-{
-public:
-    void clear() { m_size = 0; }
-
-private:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkParserBuffer
 {
@@ -1175,14 +1132,6 @@ public:
     int m_lineNumber;
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-
-private:
-    int m_referenceCount;
-};
 
 struct SubString
 {
@@ -1339,12 +1288,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x1419430e0
 namespace ns_hkArrayBase_hkXmlStreamParser_SubString_expandOne {
-// src: PC_PDB_2019 0x1419430e0
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-};
 
 class hkArrayUtil
 {
@@ -1397,22 +1340,11 @@ public:
 };
 extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-struct hkResult { hkResult() {} hkResult(int e) : m_enum(e) {} int m_enum; };
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
     static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
 };
 struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };   // hkContainerTempAllocator::s_alloc
-struct hkContainerTempAllocator { static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; } };
-template <typename T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 template <typename T, typename Allocator>
 class hkArray : public hkArrayBase<T> {
 public:

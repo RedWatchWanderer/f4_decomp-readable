@@ -5,6 +5,7 @@
 #include "hkcdRay.h"
 #include "Actor.h"
 #include "NiAVObject.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 static __forceinline void setDirection(const hkVector4f &direction, const hkSimdFloat32 &fraction,
                                        hkcdRay *ray) {
@@ -157,11 +158,6 @@ extern void hknpBSWorld_markForRead(const hknpBSWorld *);
 extern void hknpBSWorld_unmarkForRead(const hknpBSWorld *);
 extern void hknpBSWorld_unmarkForWrite(const hknpBSWorld *);
 
-class hknpThreadSafetyCheck {
-  public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 struct hknpModifierManager {
     char m_modifiers[1512];
     hknpCollisionFilter *m_collisionFilter;

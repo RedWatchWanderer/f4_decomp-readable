@@ -17,6 +17,13 @@
 #include "shared/BGSOpenCloseForm.h"
 #include "shared/FormFactoryBase.h"
 #include "shared/TESMagicTargetForm.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "TESObjectREFR.h"
+#include "NiPointer.h"
+#include "NiTransform.h"
+#include "shared/NiTObjectArray.h"
 
 // @f4 0x14031fa70
 namespace ns_TESObjectLIGH_ctor {
@@ -280,10 +287,7 @@ public:
     T* m_pObject;
 };
 
-struct BSTScatterTableDefaultKVStorage;
 template<class K> struct BSTScatterTableDefaultHashPolicy;
-template<class K, class V, class S> struct BSTScatterTableEntry;
-template<class E> struct BSTScatterTableHeapAllocator;
 template<class K, class V, class S, class H, class A, int N> struct BSTScatterTableTraits;
 
 extern char BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256;
@@ -585,7 +589,6 @@ extern unsigned MemoryManager_Instance_uiinitFence;
 // Cell's temporary loading data, stored in thread-local storage.  // src: PDB 1.10.155
 extern __declspec(thread) int etMemContextS;
 
-struct TESObjectREFR;  // src: PDB 1.10.155
 
 // NiNode vtable order, only the slots this function calls are named.  // src: PDB 1.10.155
 struct NiNode
@@ -766,24 +769,6 @@ class NiCollisionObject;
 
 
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* object) : m_pObject(object)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiObject : public NiRefObject
 {
@@ -802,12 +787,6 @@ public:
 };
 
 
-struct NiTransform
-{
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 class NiAVObject : public NiObjectNET
 {
 public:
@@ -823,14 +802,6 @@ public:
     unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel, ucPreviousMeshLODLevel;
 };
 
-template<class T> class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-    T* m_pBase;
-    uint16_t m_usMaxSize;
-    uint16_t m_usSize;
-};
 
 
 class NiNode : public NiAVObject

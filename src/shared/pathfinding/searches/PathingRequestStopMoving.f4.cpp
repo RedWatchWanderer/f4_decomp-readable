@@ -4,10 +4,12 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <float.h>
+#include "MemoryManager.h"
+#include "BSTArray_inst.h"
+#include "shared/IBSTCreator.h"
 
 // @f4 0x140798ff0
 namespace ns_BSTDerivedCreator_PathingRequestStopMoving_BSPathingRequest_Create {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, unsigned*);
@@ -16,7 +18,6 @@ extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
 class IMovementParameters;
 class BSPathingAvoidNodeArray;
 class BSPathingStart;
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
 
 
 struct BSPathingGoal {
@@ -84,11 +85,6 @@ public:
     }
 };
 
-template<class Base> class IBSTCreator {
-public:
-    virtual ~IBSTCreator();
-    virtual Base* Create() const = 0;
-};
 template<class Derived, class Base> class BSTDerivedCreator : public IBSTCreator<Base> {
 public:
     virtual Base* Create() const;

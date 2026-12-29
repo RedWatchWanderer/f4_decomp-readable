@@ -23,6 +23,8 @@
 #include <math.h>
 #include "NiPointer.h"
 #include "BSIntrusiveRefCounted.h"
+#include "shared/HandleManager.h"
+#include "SEX.h"
 
 // src: PC_PDB_2019 0x1410ce5f0 (function name and parameters)
 // src: PDB 1.10.155 (class, struct, member, method, enumeration and parameter names and the layouts of the stand-in types; untouched ranges are gaps named by their offset)
@@ -33,7 +35,6 @@ class BGSWorldLocation;
 class CombatController;
 class CombatInventory;
 class CombatPath;
-class HandleManager;
 class TESAmmo;
 class TESBoundObject;
 class TESObjectWEAP;
@@ -50,14 +51,6 @@ enum ACQUIRE_RESULT
     ACQUIRE_RESULT_VALID = 13
 };
 
-// src: PDB 1.10.155 (enumeration SEX, the enumerators)
-enum SEX
-{
-    SEX_NONE = -1,
-    SEX_MALE = 0,
-    SEX_FEMALE = 1,
-    SEX_COUNT = 2
-};
 
 
 // src: PDB 1.10.155 (Acquire and Release with their parameter): the count is the object's reference-counted base

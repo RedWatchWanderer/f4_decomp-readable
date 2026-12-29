@@ -8,6 +8,11 @@
 #include <utility>
 #include "shared/VMRefHandle.h"
 #include "shared/VarType.h"
+#include "shared/TESObjectWEAP.h"
+#include "TESObjectREFR.h"
+#include "Actor.h"
+#include "BSIntrusiveRefCounted.h"
+#include "TESForm.h"
 
 // @f4 0x1413f4210
 namespace ns_GameScript_BindTESNPCToScript {
@@ -574,12 +579,9 @@ class TESAmmo { public: enum { kTypeID = 0x2C }; };
 class TESNPC { public: enum { kTypeID = 0x2D }; };
 class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
 class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESObjectWEAP { public: enum { kTypeID = 0x2B }; };
 class TESLevItem { public: enum { kTypeID = 0x38 }; };
 class TESWeather { public: enum { kTypeID = 0x39 }; };
 class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
-class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
-class Actor { public: enum { kTypeID = 0x41 }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
 class TESEffectShader { public: enum { kTypeID = 0x57 }; };
@@ -798,9 +800,6 @@ template NativeFunction2<TESNPC, void, BGSOutfit*, bool>::NativeFunction2(
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESNPC_int {
 // src: PC_PDB_2019 0x1413f6790
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -816,7 +815,6 @@ public:
     T* p;
 };
 
-class Actor;
 class ActorValueInfo;
 class BGSComponent;
 class BGSEncounterZone;
@@ -830,7 +828,6 @@ class BGSSoundDescriptorForm;
 class IngredientItem;
 class SpellItem;
 class TESFaction;
-class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
@@ -1250,9 +1247,6 @@ template bool NativeFunction0<TESNPC, int>::StubHandler<int, false, NativeFuncti
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESNPC_0 {
 // src: PC_PDB_2019 0x1413f6850
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -1268,7 +1262,6 @@ public:
     T* p;
 };
 
-class Actor;
 class ActorValueInfo;
 class BGSComponent;
 class BGSEncounterZone;
@@ -1282,7 +1275,6 @@ class BGSSoundDescriptorForm;
 class IngredientItem;
 class SpellItem;
 class TESFaction;
-class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;

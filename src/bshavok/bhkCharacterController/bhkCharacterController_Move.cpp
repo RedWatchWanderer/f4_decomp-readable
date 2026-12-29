@@ -17,6 +17,10 @@
 #include "NiPointer.h"
 #include <intrin.h>
 #include <float.h>
+#include "shared/hkPtrAndInt.h"
+#include "shared/hkBitFieldStorage.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // Layouts follow PC_PDB_2019. Names for local helpers, enum values, parameters of
 // reconstructed declarations and unresolved virtual slots are ours.
@@ -233,21 +237,11 @@ public:
 template <> class hkBlockStream<char> : public hkBlockStreamBase::Stream {};
 
 class hkSlot;
-template <typename T, typename INT, int MASK>
-class hkPtrAndInt {
-public:
-    hkUint64 m_ptrAndInt;
-};
 class hkSignal {
 public:
     hkPtrAndInt<hkSlot, unsigned int, 3> m_slots;
 };
 
-template <class Storage>
-struct hkBitFieldStorage {
-    Storage m_words;
-    int m_numBits;
-};
 class hkBitField {
 public:
     hkBitFieldStorage<hkArray<hkUint32, hkContainerHeapAllocator> > m_storage;
@@ -630,9 +624,6 @@ namespace BSCRC32
 void GenerateCRC(unsigned int& aruiResult, unsigned int auiKey, unsigned int auiSeed);
 }
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
 template <class KEY> struct BSTScatterTableDefaultHashPolicy
 {
 };
@@ -641,9 +632,6 @@ template <class KEY, class VALUE, class STORAGE> struct BSTScatterTableEntry
     KEY key;
     VALUE value;
     BSTScatterTableEntry* pNext;
-};
-template <class ENTRY> struct BSTScatterTableHeapAllocator
-{
 };
 template <class KEY, class VALUE, class STORAGE, class HASH, class ALLOCATOR, int N> struct BSTScatterTableTraits
 {

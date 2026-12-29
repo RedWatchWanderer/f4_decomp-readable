@@ -8,6 +8,12 @@
 #include <new>
 #include <string.h>
 #include "NiPoint3.h"
+#include "MemoryManager.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "BSTArray_inst.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x1401ca070
 namespace ns_BSClonePools_Update {
@@ -185,7 +191,6 @@ struct MemoryContext {
   }
   ~MemoryContext() { etMemContextS = previous; }
 };
-class MemoryManager;
 extern void BSCRC32_GenerateCRC_uint64(unsigned int &aiCRC, unsigned __int64 auiData,
                           unsigned int aInitialValue);
 template <class T> struct BSTSmartPointerIntrusiveRefCount {
@@ -196,25 +201,6 @@ extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize,
                            unsigned int auiAlignment, bool abAlignmentRequired);
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
-class NiAVObject {
-public:
-  virtual ~NiAVObject();
-  virtual void DeleteThis();
-  long refCount;
-};
-template <class T> class NiPointer {
-public:
-  T *ptr;
-  ~NiPointer() {
-    if (ptr && !_InterlockedDecrement(&ptr->refCount))
-      ptr->DeleteThis();
-  }
-};
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-  ~BSTArray();
-};
 
 template <class T, template <class> class Policy> class BSTSmartPointer {
 public:
@@ -250,9 +236,7 @@ public:
   T *operator->() const { return ptr; }
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
-template <class E> struct BSTScatterTableHeapAllocator {};
 template <class K, class V, class S> struct BSTScatterTableEntry {
   K key;
   V pool;

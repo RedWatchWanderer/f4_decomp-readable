@@ -10,6 +10,10 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "NiPointer.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "shared/NiColor.h"
 
 // @f4 0x141bd45f0
 namespace ns_NiSpotLight_CreateClone {
@@ -49,32 +53,10 @@ class NiCollisionObject;
 class NiNode;
 class NiCloningProcess;
 
-template <class T> class NiPointer { T* m_pObject; };
-
-class NiObjectNET : public NiObject {
-    BSFixedString name;
-    NiPointer<NiTimeController> controllers;
-    NiExtraDataContainer* extra;
-};
 
 
-class __declspec(align(16)) NiAVObject : public NiObjectNET {
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiPointer<NiCollisionObject> m_spCollisionObject;
-    uint64_t m_uFlags;
-    uint64_t uiUserData;
-    float fFadeAmount;
-    uint8_t eMultType;
-    uint8_t cMeshLODFadingLevel;
-    uint8_t ucCurrentMeshLODLevel;
-    uint8_t ucPreviousMeshLODLevel;
-};
 
-class NiColor { float r, g, b; };
+
 class __declspec(align(16)) NiPoint3A { float x, y, z; };
 
 class NiLight : public NiAVObject {

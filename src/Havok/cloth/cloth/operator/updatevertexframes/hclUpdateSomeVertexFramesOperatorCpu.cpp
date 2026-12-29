@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include "havok_base.h"
+#include "shared/hclOperator.h"
 
 // @f4 0x141e2f830
 namespace ns_hclUpdateSomeVertexFramesOperator_ctor_hclUpdateSomeVertexFramesOperatorCpu {
@@ -127,14 +128,6 @@ struct hkArray
 
 struct hclClothInstance;
 
-struct hclOperator
-{
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    char m_pad[24];
-};
 
 struct hclUpdateSomeVertexFramesOperator : hclOperator
 {
@@ -565,12 +558,6 @@ public:
     }
 };
 
-class hclOperator : public hkReferencedObject
-{
-public:
-    const char* m_name;
-    hkUint32 m_type;
-};
 static_assert(sizeof(hclOperator) == 32, "hclOperator size");
 
 class hclUpdateSomeVertexFramesOperator : public hclOperator
@@ -763,11 +750,6 @@ class hclBuffer : public hkReferencedObject {
     hclVectorBuffer m_normals, m_tangents;
 };
 enum hclOperatorType {};
-class hclOperator : public hkReferencedObject {
-  protected:
-    hkStringPtr m_name;
-    hkEnum<hclOperatorType, unsigned> m_type;
-};
 class SimdVertexFrameUpdateInput {
   public:
     static __forceinline const hkVector4f &read(const hclVectorBuffer &buffer, unsigned vertex) {
@@ -968,11 +950,6 @@ class hclBuffer : public hkReferencedObject {
     hclVectorBuffer m_normals, m_tangents, m_biTangents;
 };
 enum hclOperatorType {};
-class hclOperator : public hkReferencedObject {
-  protected:
-    hkStringPtr m_name;
-    hkEnum<hclOperatorType, unsigned> m_type;
-};
 class FloatVertexFrameUpdateInput {
   public:
     static __forceinline hkVector4f read(const hclVectorBuffer &buffer, int vertex) {
@@ -1217,12 +1194,6 @@ public:
     hkUint32 m_currentShadowIndex;
 };
 
-class hclOperator : public hkReferencedObject
-{
-public:
-    hkStringPtr m_name;
-    hkUint32 m_type;
-};
 
 // Q14: Each input keeps a copy of the stream descriptor and reads four lanes into an output reference.
 class SimdVertexFrameUpdateInput
@@ -1442,11 +1413,6 @@ class hclBuffer : public hkReferencedObject {
     hclVectorBuffer m_normals, m_tangents, m_biTangents;
 };
 enum hclOperatorType {};
-class hclOperator : public hkReferencedObject {
-  protected:
-    hkStringPtr m_name;
-    hkEnum<hclOperatorType, unsigned> m_type;
-};
 class SimdVertexFrameUpdateInput {
   public:
     static __forceinline const hkVector4f &read(const hclVectorBuffer &buffer, unsigned vertex) {
@@ -1687,12 +1653,6 @@ class hclBuffer : public hkReferencedObject
     hkUint32 m_currentShadowIndex;
 };
 
-class hclOperator : public hkReferencedObject
-{
-  public:
-    hkUint64 m_unk10;
-    hkUint64 m_unk18;
-};
 
 // reads a four-lane vertex vector of a buffer
 class SimdVertexFrameUpdateInput

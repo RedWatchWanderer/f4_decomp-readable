@@ -2,25 +2,17 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "hkbContext.h"
+#include "shared/hkbVariableBindingSet.h"
+#include "shared/hkbEventBase.h"
+#include "shared/hkbEvent.h"
 
 class hkbCustomIdSelector;
 class hkbEventPayload;
 class hkbNode;
 class hkbStateListener;
 class hkbStateMachine;
-class hkbVariableBindingSet;
 
-// Event: id, payload and the node that sent it.
-struct hkbEventBase
-{
-    int m_id;
-    hkRefPtr<hkbEventPayload> m_payload;
-};
 
-struct hkbEvent : public hkbEventBase
-{
-    hkbNode* m_sender;
-};
 
 class hkbCondition : public hkReferencedObject
 {

@@ -7,6 +7,7 @@
 #include <windows.h>
 #include "shared/hkTypeIsClass.h"
 #include "shared/hkTypeIsPod.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1414b1320
 #pragma push_macro("HK_FORCE_INLINE")
@@ -48,13 +49,6 @@ enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
 struct hkResult {
     hkResult(hkResultEnum b) : m_enum(b) {}
     hkResultEnum m_enum;
-};
-// Havok's untyped array helpers.  src: modding community (Buffout 4 PDB)
-struct hkArrayUtil {
-    // src: PC_PDB_2019 (bound name)
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-    // src: PC_PDB_2019 (bound name)
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
 };
 // Havok's stack-like allocator for short-lived blocks.  src: modding community (Buffout 4 PDB)
 class hkLifoAllocator : public hkMemoryAllocator {
@@ -666,20 +660,7 @@ namespace hkString
     int strCmp(const char* a, const char* b);
 }
 
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
 
-    const char* cString() const { return reinterpret_cast<const char*>(m_stringAndFlag & ~static_cast<uintptr_t>(1)); }
-
-    uintptr_t m_stringAndFlag;  // 00
-};
-
-struct hknpMaterialId
-{
-    uint16_t m_value;  // 00
-};
 
 template <class T>
 class hkSignal1
@@ -755,13 +736,6 @@ void hknpMaterialLibrary::updateEntry(hknpMaterialId id, const hknpMaterial& mat
 namespace ns_hkFreeListArray_grow_hknpMaterial {
 // Havok: free-list array of physics materials; grow() enlarges the storage and threads the new slots onto the free list.
 
-// src: Havok (class name)
-struct hkResult {
-    hkResult() {}
-    hkResult(int value) : m_enum(value) {}
-
-    int m_enum;  // src: Havok
-};
 
 // src: Havok (class name)
 class hkMemoryAllocator {
@@ -810,13 +784,6 @@ public:
     int m_capacityAndFlags;
 };
 
-// src: Havok (class name)
-struct hknpMaterialId {
-    explicit hknpMaterialId(int value) : m_value(static_cast<uint16_t>(value)) {}
-    int value() const { return m_value; }
-
-    uint16_t m_value;  // src: Havok
-};
 
 // src: Havok (class name)
 class hknpMaterial {

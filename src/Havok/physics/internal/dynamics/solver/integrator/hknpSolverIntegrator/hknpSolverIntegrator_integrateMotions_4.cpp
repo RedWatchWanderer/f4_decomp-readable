@@ -58,8 +58,6 @@ struct hknpDeactivationState
 };
 class hknpSpaceSplitter;
 class hkIntSpaceUtil;
-class hknpBody;
-class hknpBodyQuality;
 class hknpConstraint;
 class hknpCsAbstractJacGrid;
 class hknpSimulationContext;
@@ -178,7 +176,6 @@ public:
 	virtual void exec(const hkCommand&);
 	virtual void print(const hkCommand&, hkOstream&) const;
 };
-class hkOstream;
 // src: PDB 1.10.155 (base, members at their offsets, the size)
 class hknpSpaceSplitter : public hkBaseObject
 {

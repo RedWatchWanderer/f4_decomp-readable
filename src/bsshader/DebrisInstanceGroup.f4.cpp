@@ -10,6 +10,8 @@
 #include <functional>
 #include "NiRefObject.h"
 #include "MemoryManager.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x1428350f0
 namespace ns_NVFlex_DebrisInstanceGroup_ctor {
@@ -171,34 +173,6 @@ struct MemoryContext {
     ~MemoryContext() { etMemContextS = saved; }
 };
 
-template<class T>
-class NiPointer {
-public:
-    T* m_pObject;
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject) {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer() { Release(m_pObject); }
-    static void Release(T* object) {
-        if (object)
-            object->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& other) { return *this = other.m_pObject; }
-    NiPointer& operator=(T* object) {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object)
-                object->IncRefCount();
-            m_pObject = object;
-            Release(old);
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-};
 
 class BSRenderPass;
 class BSShaderProperty {
@@ -348,39 +322,6 @@ class NiExtraDataContainer;
 class NiCollisionObject;
 class NiProperty;
 
-// A scene graph object: reference counted, named, placed.  src: PC_PDB_2019 (NiAVObject layout)
-class NiAVObject {
-public:
-    virtual ~NiAVObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t m_uiRefCount;
-    const char* m_kName;
-    NiTimeController* m_spControllers;
-    NiExtraDataContainer* pExtra;
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiCollisionObject* m_spCollisionObject;
-    uint64_t m_uFlags;
-    uint64_t uiUserData;
-    float fFadeAmount;
-    uint8_t eMultType;
-    uint8_t cMeshLODFadingLevel;
-    uint8_t ucCurrentMeshLODLevel;
-    uint8_t ucPreviousMeshLODLevel;
-};
 
 // The children of a node.  src: PC_PDB_2019 (NiTObjectArray layout)
 class Unknown_ChildArray {

@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "shared/TESPackageData.h"
+#include "TESForm.h"
 
 // @f4 0x14071fa20
 namespace ns_TESAmbushPackageData_ctor {
@@ -144,7 +145,6 @@ void TESAmbushPackageData::InitItem()
 
 // @f4 0x14071fbd0
 namespace ns_TESAmbushPackageData_SaveGame {
-class TESForm;
 
 class BGSSaveGameBuffer
 {
@@ -181,15 +181,6 @@ public:
     void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
 };
 
-class TESPackageData
-{
-public:
-    virtual ~TESPackageData();
-    virtual void Copy(TESPackageData* apSource, TESForm* apOwner);
-    virtual bool Compare(TESPackageData* apOther);
-    virtual void InitItem(TESForm* apForm);
-    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
-};
 
 class TESAmbushPackageData : public TESPackageData
 {
@@ -249,7 +240,6 @@ void TESAmbushPackageData_LoadGame(Holder* self, void* source)
 
 // @f4 0x14071fd00
 namespace ns_TESAmbushPackageData_scalar_deleting_dtor {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -302,7 +292,6 @@ TESAmbushPackageData* TESAmbushPackageData::TESAmbushPackageData_scalar_deleting
 
 // @f4 0x14071fd80
 namespace ns_TESPackageData_scalar_deleting_dtor {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;

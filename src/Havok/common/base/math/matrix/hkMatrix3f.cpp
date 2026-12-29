@@ -110,18 +110,8 @@ namespace ns_hkMatrix3f_setTranspose {
 
 typedef __m128 hkQuadFloat32;
 
-class hkVector4f;
 typedef const hkVector4f& hkVector4fParameter;
 
-class hkVector4f
-{
-public:
-    hkVector4f() {}
-    hkVector4f(const hkVector4f& v) { m_quad = v.m_quad; }
-    void operator=(hkVector4fParameter v) { m_quad = v.m_quad; }
-
-    hkQuadFloat32 m_quad;
-};
 
 class hkMatrix3f
 {
@@ -497,15 +487,7 @@ uint64_t frobeniusNormSqr_hkMatrix3f(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x14169de90
 namespace ns_offDiagNormSqr {
-struct hkSimdFloat32
-{
-    __m128 m_real;
-};
 
-struct hkVector4f
-{
-    __m128 m_quad;
-};
 
 struct hkMatrix3f
 {
@@ -539,19 +521,6 @@ namespace ns_findLargestOffDiagEntry {
 // _findLargestOffDiagEntry (Havok/Common/Base/Math/Matrix/hkMatrix3f.cpp): the largest off-diagonal entry of a
 // symmetric 3x3 matrix (by magnitude) and its row/column, for the Jacobi eigen solver.
 
-// src: PC_PDB_2019 (hkMatrix3f: three column vectors, element (row, col) at col * 16 + row * 4)
-class hkMatrix3f
-{
-public:
-    const float& operator()(int row, int col) const { return m_col[col].m_quad[row]; }
-
-    struct Column
-    {
-        float m_quad[4];
-    };
-
-    Column m_col[3];
-};
 
 namespace hkMath
 {

@@ -16,6 +16,8 @@
 #include <new>
 #include "shared/BSTObjectArenaHeapAlloc.h"
 #include "shared/NavmeshSearchEdgeLengthFilter.h"
+#include "BSPathingLocation.h"
+#include "shared/AStarSearchBase.h"
 
 // @f4 0x14078a0b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -205,17 +207,6 @@ public:
     char padRest[520 - 64];
 };
 
-// src: PC_PDB_2019 (BSPathingLocation, 48 bytes)
-class BSPathingLocation {
-public:
-    NiPoint3 Location;
-    const BSNavmeshInfo* pNavMesh;
-    const BSTArray<const BSNavmeshInfo*, BSTArrayHeapAllocator>* pNavMeshes;
-    BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> spCell;
-    uint16_t usTriangle;
-    uint8_t uiFlags;
-    uint8_t uiClientData;
-};
 
 // src: PC_PDB_2019 (BSPathingStart, 56 bytes)
 class BSPathingStart {
@@ -399,8 +390,6 @@ template<class T, class E> struct CopyConstructNodeHelper {
     AStarNode<T,E>* Create() const { return rHeap.AllocateNode(rNodeData); }
 };
 
-// src: PC_PDB_2019 (AStarSearchBase: BSIntrusiveRefCounted subobject at +8 of AStarSearch)
-class AStarSearchBase : public BSIntrusiveRefCounted {};
 template<class FirstType, class SecondType> struct BSTTuple {
     FirstType First;
     SecondType Second;

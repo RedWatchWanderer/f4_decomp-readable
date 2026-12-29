@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
 #include "Setting.h"
+#include "BSScrapArray.h"
 
 // src: PC_PDB_2019 0x142935e40
 
@@ -16,15 +17,6 @@ public:
     T z;
 };
 
-class BSScrapArrayAllocator {
-public:
-    void Deallocate();
-
-    BSSpinLock lock;
-    void* data;
-    uint32_t capacity;
-    uint32_t pad0C;
-};
 
 #define BASE_CLS BSTArrayBase
 struct BASE_CLS;

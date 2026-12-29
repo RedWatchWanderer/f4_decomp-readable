@@ -6,6 +6,7 @@
 #include "BSPathingLocation.h"
 #include <intrin.h>
 #include "BSIntrusiveRefCounted.h"
+#include "shared/BSFastNavmeshTriHandle.h"
 
 // @f4 0x1411e74e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -13,10 +14,6 @@ namespace ns_CombatPathBuilderUtilities_SmoothPath {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
 class BSNavmesh;
-struct BSFastNavmeshTriHandle {
-    BSNavmesh *pNavMesh;
-    unsigned short usTriangle;
-};
 
 struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
     int iEdgeIndex;

@@ -11,6 +11,7 @@
 #include "BSPathingLocation.h"
 #include "BSSpinLock.h"
 #include "shared/FindTriangleForLocationFilter.h"
+#include "shared/IAIWorldLocation.h"
 
 // @f4 0x140009840
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -25,7 +26,6 @@ namespace ns_BGSAIWorldLocationPrimitive_Resolve {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 
-class IAIWorldLocation;
 class TESWorldSpace;
 class TESObjectCELL : public TESForm {
 public:

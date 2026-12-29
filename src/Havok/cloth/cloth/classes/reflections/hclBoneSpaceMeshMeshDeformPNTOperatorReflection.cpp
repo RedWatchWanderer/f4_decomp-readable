@@ -3,6 +3,7 @@
 #include <limits.h>
 #include <xmmintrin.h>
 #include <stdint.h>
+#include "havok_base.h"
 
 // @f4 0x141df6f90
 namespace ns_cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPNTOperator {
@@ -90,13 +91,6 @@ void hkArray_hclBoneSpaceDeformer_LocalBlockPNT_hkContainerHeapAllocator_dtor(hk
 
 // @f4 0x141df70d0
 namespace ns_hkArray_dtor_hclBoneSpaceDeformer_LocalBlockUnpackedPNT {
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
 struct hkArray48 {
@@ -226,13 +220,6 @@ void* DeletehclBoneSpaceMeshMeshDeformPNTOperator(void* object, uint32_t flags) 
 
 // @f4 0x141df7210
 namespace ns_hkArrayBase_hclBoneSpaceDeformer_LocalBlockPNT_clearAndDeallocate {
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 struct hkArray48 {
     void* m_data;
     int32_t m_size;
@@ -299,13 +286,6 @@ void hkArrayBase<hclBoneSpaceDeformer::LocalBlockUnpackedPNT>::_clearAndDealloca
 
 // @f4 0x141df72e0
 namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockPNT {
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
 struct hkArray48 {

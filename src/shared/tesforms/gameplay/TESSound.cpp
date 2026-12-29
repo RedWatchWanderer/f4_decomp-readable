@@ -16,6 +16,12 @@
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/ScrapBuffer.h"
+#include "BSHandleRefObject.h"
+#include "BSTEventSink.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "BSTEventSource.h"
+#include "shared/TESModel.h"
+#include "BSFixedString.h"
 
 // @f4 0x1405597f0
 namespace ns_TESSound_lambda_3763db3e_ctor {
@@ -222,38 +228,11 @@ public:
 
 class TESBoundObject : public TESForm {};
 
-// src: PC_PDB_2019 (TESObjectREFR base classes)
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-
-    uint32_t refCount;
-};
-
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
-
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 
-// src: modding community (array-backed event source with deferred registration)
-template <class Event>
-class BSTEventSource {
-    struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase {};
 
-    BSSpinLock lock;
-    SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    bool notifying;
-};
+
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
@@ -506,23 +485,7 @@ public:
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);                           // looks a form up by its form ID
 
-class TESModel
-{
-public:
-    virtual ~TESModel();
-    void TESModel_LoadModelChunk(TESFile* file);                            // loads MODL/MODT
 
-    uint8_t pad08[0x30 - 0x08];
-};
-
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string);
-    const char* BSFixedString_QString() const;                            // the string (c_str)
-
-    const char* m_data;
-};
 
 class TESTexture
 {

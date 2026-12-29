@@ -11,6 +11,8 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include "BSIntrusiveRefCounted.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableScrapAllocator.h"
 
 // @f4 0x1427993c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -29,21 +31,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PC_PDB_2019 0x141b41d70, 0x141b41fe0, 0x141b41e60; src: PDB 1.10.155 (class BSFixedString, its member, the
-// constructors, the destructor and QString; the kit's BSFixedString.h is flag-only and declares no member, so this
-// private stand-in carries the PDB's members)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& arString);
-    ~BSFixedString();
-
-    BSFixedString& operator=(const BSFixedString& arString);
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (operator== over two BSFixedString, the free function), with the body of the game's own copy; the
 // parameter names are ours
@@ -622,12 +609,6 @@ namespace BSStringPool {
     class Entry;
 }
 
-// BSFixedString.h is flag-only under Q5; private definition provides ~BSFixedString (0x141b41e60).
-class BSFixedString {
-public:
-    ~BSFixedString();
-    BSStringPool::Entry* pData;
-};
 
 namespace BSCRC32 {
     void GenerateCRC(uint32_t& arCRC, uint64_t aValue, uint32_t aSeed);
@@ -674,7 +655,6 @@ public:
     explicit BSScrapArray(uint32_t aInitialSize) : BSTArray<T, BSScrapArrayAllocator>(aInitialSize) {}
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy {
@@ -697,11 +677,6 @@ struct BSTScatterTableEntry {
     BSTScatterTableEntry* next;
 };
 
-template <class Entry>
-class BSTScatterTableScrapAllocator {
-public:
-    ScrapHeap* pScrapHeap;
-};
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, uint32_t InitialSize>
 struct BSTScatterTableTraits {
@@ -1362,13 +1337,6 @@ namespace BSStringPool {
 class Entry;
 }
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiData, unsigned int auiSeed);
@@ -2204,13 +2172,6 @@ namespace BSStringPool {
 class Entry;
 }
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 class ScrapHeap {
 public:
@@ -2410,11 +2371,6 @@ void FunctionTable::BSTScatterTableBase_KillTable_lambda_0ab67797<BSScript::Link
 namespace ns_BSTScatterTableDefaultKVStorage_dtor_PropertyTypeInfo {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-    const char* data;
-};
 
 namespace BSScript {
 

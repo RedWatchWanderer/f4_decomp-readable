@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include <new>
+#include "NiPoint3.h"
 
 // @f4 0x1409d5f00
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -59,7 +60,6 @@ public:
 };
 
 class TESBoundObject;
-class NiPoint3;
 
 class BGSConstructibleObject : public TESForm {
 public:

@@ -1,21 +1,11 @@
 // Functions of Havok/common/geometryutilities/mesh/memory/hkMemoryMeshVertexBuffer in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141f5db20
 namespace ns_hkMemoryMeshVertexBuffer_ctor_hkVertexFormat {
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    hkReferencedObject() : m_memSizeAndRefCount(0xffff0001) {}
-    unsigned int m_memSizeAndRefCount;
-};
 
 class hkMeshVertexBuffer : public hkReferencedObject
 {
@@ -29,23 +19,7 @@ public:
     char data[0x104];
 };
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) : m_bool(static_cast<char>(b)) {}
-    hkBool& operator=(bool b) { m_bool = static_cast<char>(b); return *this; }
-    char m_bool;
-};
 
-template <class T>
-struct hkArray
-{
-    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkMemoryMeshVertexBuffer : public hkMeshVertexBuffer
 {

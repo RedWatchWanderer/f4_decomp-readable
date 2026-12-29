@@ -4,6 +4,11 @@
 #include <new>
 #include "BSSpinLock.h"
 #include "shared/UsesBSGFXFunctionHandler.h"
+#include "BSTEventSink.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/BSTValueEventSink.h"
+#include "shared/ShowingWideSubtitleEvent.h"
+#include "shared/BSTValueRequestEvent.h"
 
 // @f4 0x140a033f0
 #pragma push_macro("SF_INLINE")
@@ -193,12 +198,6 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// A receiver of one kind of event.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 struct ApplyColorUpdateEvent;
 
 // A movie object the game holds.  src: PC_PDB_2019 (class name, bases and size)
@@ -266,13 +265,6 @@ public:
     // src: reasoned
     const ActorValueInfo& GetActionPoints() const { return *actionPoints; }
 };
-// The single instance of a class.  src: PC_PDB_2019 (class name)
-template <class T>
-class BSTSingletonImplicit {
-public:
-    // src: PC_PDB_2019 (bound name)
-    static T& QInstance();
-};
 
 // The HUD's modes.  src: PC_PDB_2019 (namespace name)
 namespace nsHUDModes {
@@ -319,15 +311,6 @@ __forceinline BSTGlobalEvent::EventSource<MeleeAttackJustReleasedEvent>* GetMele
     return BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent;
 }
 
-// Receives the events of one kind and keeps the latest value.  src: PC_PDB_2019 (class name)
-template <class T>
-class BSTValueEventSink {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BSTValueEventSink();
-    uint8_t pad00[0x18];
-};
-class ShowingWideSubtitleEvent;
 
 // A meter of the HUD.  src: PC_PDB_2019 (class name); layout src: reasoned
 class HUDMeterBase : public HUDComponentBase {
@@ -432,12 +415,6 @@ namespace BSTGlobalEvent {
 }
 struct MeleeAttackJustReleasedEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -506,15 +483,7 @@ namespace BSTGlobalEvent {
     struct KillSDMEvent;
     template <class T> class EventSource;
 }
-class ShowingWideSubtitleEvent;
-template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -585,12 +554,6 @@ namespace BSTGlobalEvent {
 }
 class ShowingWideSubtitleEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();

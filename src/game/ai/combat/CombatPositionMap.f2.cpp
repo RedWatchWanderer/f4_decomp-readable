@@ -1,5 +1,7 @@
 // Functions of game/ai/combat/CombatPositionMap in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/CombatState.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1408c1a50
 namespace ns_CombatPositionMap_CreateLOF {
@@ -62,7 +64,6 @@ public:
 };
 } // namespace CombatMathUtilities
 
-class CombatState;
 struct CombatRanges {
   char state[0x1b0];
   float maximum;
@@ -103,7 +104,6 @@ extern float fCombatPositionLOFMinimumRange_uValue_str;
 extern Actor *TESObjectREFR_pPlayerRefr;
 extern CameraAim *pPlayer_2;
 extern NiPoint3 NiPoint3_ZERO;
-class TESObjectREFR;
 extern float CombatUtilities_CalculateAttackRange(Actor *, TESObjectREFR *);
 extern bool CombatController_IsFighting(const CombatController *);
 extern bool CombatState_GetTargetLastVisibleLocation(const CombatState *, NiPoint3 &);

@@ -8,6 +8,8 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "BSTArray.h"
+#include "shared/MessageObject.h"
+#include "havok_base.h"
 
 // @f4 0x141dced60
 namespace ns_hclWorld_Options_ctor {
@@ -27,10 +29,6 @@ FlagByte* hclWorld_Options_ctor(FlagByte* self)
 
 // @f4 0x141dcf0e0
 namespace ns_hclWorld_registerWithJobQueue {
-struct MessageObject {
-    uint64_t unk00;
-    uint64_t unk08;
-};
 
 struct HookState {
     void* target;
@@ -211,36 +209,7 @@ void hclWorld::removeClothInstance(hclClothInstance* clothInstance)
 
 // @f4 0x141dcf4f0
 namespace ns_hclWorld_registerWorldCollidable {
-// Havok's reference-counted base: the reference count in the low 16 bits, the memory size in the high 16 bits.
-class hkReferencedObject
-{
-public:
-	virtual ~hkReferencedObject();
 
-	uint16_t getMemorySizeAndFlags() const { return m_memSizeAndFlags; }
-
-	void addReference() const
-	{
-		if (getMemorySizeAndFlags() != 0) {
-			long oldValue;
-			long newValue;
-			do {
-				oldValue = m_memSizeAndRefCount;
-				newValue = (oldValue & 0xFFFF0000) | ((oldValue + 1) & 0xFFFF);
-			} while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
-		}
-	}
-
-	union {
-		mutable volatile long m_memSizeAndRefCount;  // 08
-		struct {
-			uint16_t m_referenceCount;   // 08
-			uint16_t m_memSizeAndFlags;  // 0A
-		};
-	};
-};
-
-struct hkContainerHeapAllocator;
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(hkContainerHeapAllocator* a_allocator, void* a_array, int a_elementSize);
 
@@ -1013,11 +982,6 @@ namespace ns_hclWorld_triggerPostStepNotifications {
 // Forwards a post-step notification from the active state of every cloth instance
 // to that instance's actions and to its world listeners.
 
-struct hkReferencedObject {
-    void* m_vtable;
-    int m_referenceCount;
-    int m_padding;
-};
 
 struct hclAction;
 struct hclWorldListener;

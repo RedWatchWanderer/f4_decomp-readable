@@ -27,6 +27,10 @@
 #include "shared/RefBase.h"
 #include "shared/ResourceId.h"
 #include "shared/SortedRange.h"
+#include "shared/BSIntToType.h"
+#include "NiPointer.h"
+#include "BSTSingletonSDM.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
 
 // @f4 0x141ce5bd0
 namespace ns_BSTextureArray_Texture_dtor {
@@ -3404,7 +3408,6 @@ namespace ns_BSBTreeFile_BPTree_CursorInsertAt_MasterTextureDB {
 
 // Layouts: PC_PDB_2019 class facts (credit mathisto), bssystem/bstbtreefile.h and BSTextureArray.
 
-template <int N> struct BSIntToType {};
 
 namespace BSTextureArray {
     struct Info {
@@ -3537,11 +3540,6 @@ namespace BSBTreeFile {
 
 // @f4 0x141cea5f0
 namespace ns_BSBTreeFile_BPTree_CursorInsertAt_MasterTexture {
-// bscoretypes.h
-template <int N>
-struct BSIntToType
-{
-};
 
 namespace BSResource
 {
@@ -7669,18 +7667,6 @@ namespace ns_BSTextureArray_MasterTextureDB_RemoveAt {
 // src: PC_PDB_2019 0x141cedd50
 
 
-template <class T>
-class NiPointer {
-public:
-    T* pObject;
-};
-struct BSTSingletonSDMOpStaticBuffer {
-};
-template <class T, class Op>
-class BSTSingletonSDM {
-public:
-    unsigned char pad_0000[8];
-};
 class NiTexture : public NiRefObject {
 public:
     BSFixedString m_kName;
@@ -7856,20 +7842,7 @@ void MasterTextureDB::RemoveAt(const Info& arInfo, MasterTexture* apTexture) {
 namespace ns_BSTextureArray_MasterTexture_RemoveDataFromTexture {
 // src: PC_PDB_2019 0x141cedeb0
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
 
-    uint32_t m_uiThreadID;
-    uint32_t m_uiState;
-};
-
-template <class T>
-struct BSAutoLockWriteLockPolicy {
-    static void Lock(T& aLock) { aLock.LockForWrite(); }
-    static void Unlock(T& aLock) { aLock.UnlockWrite(); }
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {

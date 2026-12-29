@@ -7,6 +7,11 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "NiPointer.h"
+#include "shared/IOTask.h"
+#include "shared/QueuedFile.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSTArrayIterator.h"
 
 template <unsigned int BufferBytes> class BSTSmallArrayHeapAllocator;
 class BSGeometry;
@@ -22,27 +27,6 @@ namespace BSPrecomputedVisibility
     }
 }
 
-// src: PDB 1.10.155 (class template NiPointer: the default and pointer constructors, the destructor and the
-// dereference, Acquire and Release and their parameters)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (enumeration BS_TASK_STATE)
 enum BS_TASK_STATE
@@ -64,53 +48,10 @@ enum IO_TASK_PRIORITY
     IOPRIORITY_NONE = 0
 };
 
-// src: PDB 1.10.155 (class IOTask: virtual slots 0 to 9, members)
-class IOTask
-{
-public:
-    virtual ~IOTask();
-    virtual bool GetDescription(char* apDescription, unsigned int aiSize) const;
-    virtual void Run();
-    virtual void Finish() = 0;
-    virtual void Cancel(BS_TASK_STATE aeState, void* apData);
-    virtual bool Process();
-    virtual void PostProcess();
-    virtual void Requeue(IO_TASK_PRIORITY aePriority);
-    virtual void GenerateKey();
-    virtual bool TryCompleteTask();
-
-    unsigned __int64 iKey;
-    IOTask* pLeft;
-    IOTask* pRight;
-    IOTask** ppRoot;
-    unsigned __int64 uiParentAndBlack;
-    volatile int iRefCount;
-    BS_TASK_STATE eState;
-    unsigned char unknown038[0x4];
-    const bool bPausable;
-    unsigned char unknown03d[0x3];
-};
 
 // src: PDB 1.10.155 (enumeration MEM_CONTEXT)
 enum MEM_CONTEXT { MEMC_NONE = 0 };
 
-// src: PDB 1.10.155 (class QueuedFile: base, virtual slots 0 to 12, members; the size, 0x60)
-class QueuedFile : public IOTask
-{
-public:
-    virtual ~QueuedFile();
-    virtual void Run();
-    virtual void Finish();
-    virtual void Cancel(BS_TASK_STATE aeState, void* apData);
-    virtual void Requeue(IO_TASK_PRIORITY aePriority);
-    virtual void DoOnQueueMe();
-    virtual void DoOnChildrenFinished();
-    virtual void DoOnTaskFinished();
-
-    MEM_CONTEXT eContext;
-    NiPointer<QueuedFile> spParent;
-    unsigned char unknown050[0x10];
-};
 
 // src: PDB 1.10.155 (class template BSTSmartPointer: member pPtr; the size, 0x8)
 template <class T, template <class> class RefCountPolicy>
@@ -406,56 +347,7 @@ extern BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>* BSTSin
 // The entry database singleton pointer (src: PDB 1.10.155), a .data global the shared map does not name.
 extern BSResource::EntryDB<BGSCombinedCellGeometryDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_EntryDB_BGSCombinedCellGeometryDB;
 
-// src: PDB 1.10.155 (class template BSTArrayConstIterator: the pointer constructor, the destructor, the
-// comparisons, the dereference and the increment, Acquire-style parameters)
-template <class T>
-class BSTArrayConstIterator
-{
-    template <class TElement, class TAllocator>
-    friend class BSTArray;
 
-public:
-    BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
-    BSTArrayConstIterator() : pCurrent(0) {}
-    ~BSTArrayConstIterator() {}
-
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    const T* operator->() const { return pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-    const T* pCurrent;
-};
-
-// src: PDB 1.10.155 (class template BSTArrayIterator: bases, the pointer and copy constructors, the
-// assignments, the dereference and the increment)
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-public:
-    BSTArrayIterator() : BSTArrayConstIterator<T>(0) {}
-    BSTArrayIterator(T* apItem) : BSTArrayConstIterator<T>(apItem) {}
-    BSTArrayIterator(const BSTArrayConstIterator<T>& arOther) : BSTArrayConstIterator<T>(arOther) {}
-    BSTArrayIterator(const BSTArrayIterator& arOther) : BSTArrayConstIterator<T>(arOther) {}
-    ~BSTArrayIterator() {}
-
-    T& operator*() const { return const_cast<T&>(BSTArrayConstIterator<T>::operator*()); }
-    T* operator->() const { return const_cast<T*>(BSTArrayConstIterator<T>::operator->()); }
-    BSTArrayIterator& operator++()
-    {
-        BSTArrayConstIterator<T>::operator++();
-        return *this;
-    }
-    BSTArrayIterator& operator--()
-    {
-        --this->pCurrent;
-        return *this;
-    }
-};
 
 // src: PDB 1.10.155 (class BSTSmallArrayHeapAllocatorCore: members uiAllocSize and uiUsingInternalBuffer, the
 // buffer union, Initialize, QAllocSize, QBuffer and Deallocate)

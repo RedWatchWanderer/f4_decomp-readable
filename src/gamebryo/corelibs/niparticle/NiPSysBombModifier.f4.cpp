@@ -1,28 +1,14 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysBombModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiRefObject.h"
+#include "MemoryManager.h"
+#include "NiAVObject.h"
 
 // @f4 0x141c6a660
 namespace ns_NiPSysBombModifier_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-class MemoryManager
-{
-public:
-    static MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    __declspec(nothrow) void* Allocate(size_t size, unsigned int alignment, bool aligned);
-    void Deallocate(void* memory, bool aligned);
-
-protected:
-    static __declspec(nothrow) void UpdateInitState(char* buffer, unsigned int* fence);
-};
 
 enum MEM_CONTEXT : int
 {
@@ -63,7 +49,6 @@ public:
 };
 
 class NiCloningProcess;
-class NiAVObject;
 
 class NiPSysModifier : public NiObject
 {
@@ -177,7 +162,6 @@ public:
 // The unit vector along x.
 extern const NiPoint3 NiPoint3_UNIT_X;
 
-class NiAVObject;
 
 // The base of the engine's scene objects.
 class __declspec(novtable) NiObject {

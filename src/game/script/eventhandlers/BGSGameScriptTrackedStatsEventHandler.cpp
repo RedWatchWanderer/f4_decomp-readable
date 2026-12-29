@@ -20,6 +20,8 @@
 #include "shared/SearchValue.h"
 #include "shared/StringHandle.h"
 #include "shared/TableEntry.h"
+#include "BSTEventSource.h"
+#include "TESForm.h"
 
 // @f4 0x141474910
 namespace ns_GameScript_TrackedStatsEventHandler_ctor {
@@ -72,7 +74,6 @@ extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM; // GameVM::pinstanceS
 
 struct TESTrackedStatsEvent;
 namespace BSEventNotifyControl { enum Type { kContinue }; }
-template <class Event> class BSTEventSource;
 
 template <class Event> class __declspec(novtable) BSTEventSink
 {
@@ -323,7 +324,6 @@ struct BSAutoLock
     BSSpinLock* lock;
 };
 
-class BSFixedString;
 class BSTSmartPointerObject;
 
 bool MiscStatManager_GetValue(const BSFixedString& name, int& value) throw();            // MiscStatManager::GetValue
@@ -1096,7 +1096,6 @@ protected:
     BSStorageDefs::ErrorCode PrepareStreamBuffer(uint64_t aNumBytes);
 };
 
-class TESForm;
 
 namespace BSScript
 {
@@ -1824,10 +1823,6 @@ uint32_t BSTArray_ForEach_int(EntryArray* entries, void* context)
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_0fa7dd75 {
 // src: PC_PDB_2019 0x1414770b0
 
-struct BSFixedString {
-    uint64_t data;
-    const char* QString() const;
-};
 
 struct Entry {
     BSFixedString key;
@@ -2177,9 +2172,6 @@ void BSScript_ErrorLogger_PostError_lambda_cfe91902(void* logger, void* lambda, 
 
 // @f4 0x141477a30
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_256019cf {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -2690,9 +2682,6 @@ TargetObject* BSTScatterTableDefaultKVStorage_ctor_StatsEventList(TargetObject* 
 namespace ns_BSTScatterTableEntry_ctor_StatsEventList {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-struct BSFixedString {
-    void* data;
-};
 
 struct RefCounted {
     volatile long refCount;

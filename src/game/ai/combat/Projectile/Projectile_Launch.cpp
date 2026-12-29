@@ -2,6 +2,7 @@
 #include "BSPointerHandle.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "TESObjectREFR.h"
 
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
@@ -10,7 +11,6 @@ struct MemoryContext {
     ~MemoryContext() { etMemContextS = previous; }
 };
 class ActorCause;
-class TESObjectREFR;
 class Projectile;
 struct RefrMethods {
     void *formMethods[101];

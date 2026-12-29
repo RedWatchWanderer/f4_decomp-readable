@@ -6,10 +6,10 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include <stdlib.h>
+#include "shared/DynamicMemoryManagementPol.h"
 
 // @f4 0x1404e72f0
 namespace ns_ScriptCompileData_ctor {
-class DynamicMemoryManagementPol;
 class Script;
 class ScriptVariable;
 struct SCRIPT_REFERENCED_OBJECT;

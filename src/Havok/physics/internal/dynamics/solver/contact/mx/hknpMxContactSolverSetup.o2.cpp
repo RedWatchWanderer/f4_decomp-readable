@@ -8,6 +8,7 @@
 #include "hkAabb16.h"
 #include "havok_base.h"
 #include "shared/hknpMaterialIdDiscriminant.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x14191e1c0
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -1571,12 +1572,6 @@ class hknpConstraintSolver;
 class hknpCollisionDetector;
 class hknpCollisionFilter;
 
-// src: PC_PDB_2019
-struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
-{
-    __forceinline hknpBodyId() {}
-    explicit __forceinline hknpBodyId(int value) : hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>(value) {}
-};
 
 struct hknpMotionId : public hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant>
 {
@@ -1601,7 +1596,6 @@ struct hknpCollisionFlags : public hkFlags<void, int>
     __forceinline hknpCollisionFlags() {}
     __forceinline explicit hknpCollisionFlags(const int& flags) : hkFlags<void, int>(flags) {}
 };
-struct hkPackedUnitVector8 { unsigned int m_packed; };
 
 namespace hkcdGsk
 {
@@ -1612,15 +1606,6 @@ namespace hkcdGsk
     };
 }
 
-class hknpBodyQuality
-{
-public:
-    enum FlagsEnum {};
-    int m_priority;
-    hkFlags<hknpBodyQuality::FlagsEnum, unsigned int> m_supportedFlags;
-    hkFlags<hknpBodyQuality::FlagsEnum, unsigned int> m_requestedFlags;
-    float m_contactCachingRelativeMovementThreshold;
-};
 
 struct hknpCollisionCacheType
 {
@@ -1782,30 +1767,6 @@ public:
     unsigned char pad_0010[0x40];
 };
 
-class hknpBody
-{
-public:
-    hkTransformf m_transform;
-    hknpCollisionFlags m_flags;
-    unsigned int m_collisionFilterInfo;
-    const hknpShape* m_shape;
-    unsigned char m_aabb[0x10];
-    hknpBodyId m_id;
-    hknpBodyId m_nextAttachedBodyId;
-    hknpMotionId m_motionId;
-    unsigned int m_broadPhaseId;
-    hknpMaterialId m_materialId;
-    unsigned char m_qualityId;
-    unsigned char m_timAngle;
-    unsigned short m_maxTimDistance;
-    unsigned short m_maxContactDistance;
-    unsigned int m_indexIntoActiveListOrDeactivatedIslandId;
-    hkHalf m_radiusOfComCenteredBoundingSphere;
-    unsigned char m_spuFlags;
-    unsigned char m_shapeSizeDiv16;
-    unsigned short m_motionToBodyRotation[4];
-    hkUint64 m_userData;
-};
 
 struct hkcdManifold4
 {
@@ -3099,12 +3060,6 @@ struct hknpSolverIdDiscriminant {};
 class hknpShape;
 class hknpModifierManager;
 
-// src: PC_PDB_2019
-struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
-{
-    __forceinline hknpBodyId() : hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>(InvalidValue) {}
-    explicit __forceinline hknpBodyId(int value) : hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>(value) {}
-};
 
 struct hknpMotionId : public hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant>
 {
@@ -3125,7 +3080,6 @@ struct hknpMaterialId : public hkHandle<unsigned short, 65535, hknpMaterialIdBas
 };
 
 struct hknpCollisionFlags : public hkFlags<void, int> {};
-struct hkPackedUnitVector8 { unsigned int m_packed; };
 
 namespace hkcdGsk
 {
@@ -3285,17 +3239,6 @@ public:
     unsigned char pad_0010[0x40];
 };
 
-class hknpBody
-{
-public:
-    hkTransformf m_transform;
-    hknpCollisionFlags m_flags;
-    unsigned int m_collisionFilterInfo;
-    const hknpShape* m_shape;
-    unsigned char m_aabb[0x10];
-    hknpBodyId m_id;
-    unsigned char pad_0064[0x2c];
-};
 
 struct hkcdManifold4
 {
@@ -4395,12 +4338,6 @@ struct hknpSolverIdDiscriminant {};
 class hknpShape;
 class hknpModifierManager;
 
-// src: PC_PDB_2019
-struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
-{
-    __forceinline hknpBodyId() : hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>(InvalidValue) {}
-    explicit __forceinline hknpBodyId(int value) : hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>(value) {}
-};
 
 struct hknpMotionId : public hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant>
 {
@@ -4421,7 +4358,6 @@ struct hknpMaterialId : public hkHandle<unsigned short, 65535, hknpMaterialIdBas
 };
 
 struct hknpCollisionFlags : public hkFlags<void, int> {};
-struct hkPackedUnitVector8 { unsigned int m_packed; };
 
 namespace hkcdGsk
 {
@@ -4581,17 +4517,6 @@ public:
     unsigned char pad_0010[0x40];
 };
 
-class hknpBody
-{
-public:
-    hkTransformf m_transform;
-    hknpCollisionFlags m_flags;
-    unsigned int m_collisionFilterInfo;
-    const hknpShape* m_shape;
-    unsigned char m_aabb[0x10];
-    hknpBodyId m_id;
-    unsigned char pad_0064[0x2c];
-};
 
 struct hkcdManifold4
 {

@@ -8,6 +8,10 @@
 #include "shared/BSInputEventUser.h"
 #include "shared/NiRect.h"
 #include "shared/SWFToCodeFunctionHandler.h"
+#include "BSFixedString.h"
+#include "shared/BSGFxShaderFXTarget.h"
+#include "BSTEventSink.h"
+#include "shared/BSTSmallArrayHeapAllocatorCore.h"
 
 // @f4 0x140bea0e0
 namespace ns_WorkbenchMenuBase_ctor {
@@ -41,14 +45,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// The engine's shared string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound names)
-    const char* QString() const;
-    BSFixedString& operator=(const BSFixedString& other);
-    const char* data;
-};
 
 // The colours of the HUD.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum HUDColorTypes {
@@ -71,14 +67,6 @@ public:
     float b;
 };
 
-// A display object drawn with the game's shader effects.  src: PC_PDB_2019 (class name)
-class BSGFxShaderFXTarget {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void CreateAndSetFiltersToHUD(HUDColorTypes type, float alpha);
-    void EnableShadedBackground(BackgroundColorTypes type, float alpha);
-    void EnableShadedBackground(const NiColor& color, float alpha);
-};
 
 // A movie object the game holds.  src: PC_PDB_2019 (class name)
 class BSGFxObject {
@@ -183,12 +171,6 @@ public:
     uint8_t pad90[0x50];
 };
 
-// A receiver of one kind of event.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -462,15 +444,6 @@ namespace ns_WorkbenchMenuBase_ModChoiceData_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
-// src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore)
-class BSTSmallArrayHeapAllocatorCore
-{
-public:
-    void Deallocate();
-
-    unsigned int uiCapacity : 31;    // 00
-    unsigned int bLocal : 1;
-};
 
 // src: PC_PDB_2019 (BSTSmallArrayHeapAllocator<N>)
 template <unsigned int N>
@@ -536,7 +509,6 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * 
 {
 };
 
-class TESForm;
 class BGSPerk;
 class TESBoundObject;
 class BGSConstructibleObject;

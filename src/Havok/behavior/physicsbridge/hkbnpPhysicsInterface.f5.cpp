@@ -2,6 +2,8 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hkbnpRefCountedId.h"
 
 // @f4 0x1418d67f0
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
@@ -29,13 +31,7 @@ public:
     int m_id;
     hkBool m_wasEnabled;
 };
-struct hknpBodyId : hkHandle<unsigned,0x7fffffff,struct hknpBodyIdBaseDiscriminant> {};
-struct hknpMotionId : hkHandle<unsigned,0x7fffffff,struct hknpMotionIdBaseDiscriminant> {
-    inline explicit hknpMotionId(int id=0) : hkHandle(id) {}
-};
-struct hknpMotionPropertiesId : hkHandle<hkUint16,0xffff,struct hknpMotionPropertiesIdBaseDiscriminant> {};
 class hkLocalFrame : public hkReferencedObject {};
-class hknpShape;
 struct hknpBodyCinfo {
     const hknpShape* m_shape;
     hknpBodyId m_reservedBodyId;
@@ -74,15 +70,6 @@ struct hknpBody {
     hknpBodyId m_id,m_nextAttachedBodyId;
     hknpMotionId m_motionId;
     hkUint32 unk6c; hkUint64 unk70; hkUint64 unk78; hkUint64 unk80; hkUint64 unk88;
-};
-struct hknpMotion {
-    hkVector4f m_centerOfMassAndMassFactor;
-    hkQuaternionf m_orientation;
-    hkHalf m_inverseInertia[4];
-    hkUint64 unk28; hkUint64 unk30;
-    hknpMotionPropertiesId m_motionPropertiesId;
-    hkUint16 unk3a; hkUint32 unk3c;
-    hkVector4f m_linearVelocity,m_angularVelocity,m_previousStepLinearVelocity,m_previousStepAngularVelocity;
 };
 namespace {
     struct hkbnpStoredMotionInfo {
@@ -196,10 +183,6 @@ public:
     hkUint64 unk10; hkUint64 unk18; hkUint64 unk20; hkUint64 unk28; hkUint64 unk30; hkUint64 unk38; hkUint64 unk40; hkUint64 unk48; hkUint64 unk50; hkUint64 unk58;
     float getOriginalMassOfBody(hknpBodyId) const;
 };
-template<class Id> class hkbnpRefCountedId : public hkReferencedObject {
-public:
-    Id m_id;
-};
 // Q14: stand-in for the bridge interface; only the vtable slots, the world pointer and the two type methods are used
 class hkbnpPhysicsInterface {
 public:
@@ -303,18 +286,10 @@ void hkbnpPhysicsInterface::setRigidBodyTypeImpl(hkReferencedObject* handle,hkbR
 
 // @f4 0x1418dab50
 namespace ns_hknpMotionCinfo_initializeFromBody {
-class hknpShape;
 
 class hkLocalFrame : public hkReferencedObject {
 };
 
-class hknpBody {
-public:
-    hkTransformf m_transform;                // 0x00
-    hkUint32 m_flags;                        // 0x40
-    hkUint32 m_collisionFilterInfo;          // 0x44
-    const hknpShape* m_shape;                // 0x48
-};
 
 struct hknpBodyCinfo {
     hknpBodyCinfo();

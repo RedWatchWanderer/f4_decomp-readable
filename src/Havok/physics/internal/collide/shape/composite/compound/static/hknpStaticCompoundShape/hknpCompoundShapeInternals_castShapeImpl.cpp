@@ -2,6 +2,7 @@
 
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "hkPlanarPrelude.h"
+#include "shared/hknpQueryFilterData.h"
 
 // Private stand-ins for the hknp types the compound shape cast touches (layouts from the 2019 PDB).
 class hknpBody;
@@ -79,12 +80,6 @@ struct hknpMaterialId : hkHandle<hkUint16, 0x7fff, hknpMaterialId>
 {
 };
 
-struct hknpQueryFilterData
-{
-    hknpMaterialId m_materialId;
-    hkPadSpu<unsigned int> m_collisionFilterInfo;
-    hkPadSpu<hkUint64> m_userData;
-};
 
 struct hknpShapeKeyPath
 {

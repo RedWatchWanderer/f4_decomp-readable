@@ -8,6 +8,8 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "shared/hkStringMapOperations.h"
+#include "shared/hkCachedHashMap.h"
 
 // @f4 0x1417fb7b0
 namespace ns_hkDefaultClassNameRegistrycreate {
@@ -15,42 +17,10 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter::s_memoryRouter (TLS index)
 
-struct hkStringMapOperations {};
-struct hkContainerHeapAllocator {};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
-class hkMemoryRouter
-{
-public:
-    static hkMemoryRouter& getInstance() { return *(hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter); }
-    hkMemoryAllocator& heap() { return *m_heap; }
 
-    char pad00[0x58];
-    hkMemoryAllocator* m_heap;          // 0x58
-};
 
-template <typename Ops, typename Alloc>
-class hkCachedHashMap
-{
-public:
-    hkCachedHashMap(Ops ops) throw();
-    char m_storage[0x18];
-};
-
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    hkReferencedObject() throw() : m_memSizeAndRefCount(0xffff0001) {}
-    uint32_t m_memSizeAndRefCount;
-};
 
 class hkClassNameRegistry : public hkReferencedObject
 {

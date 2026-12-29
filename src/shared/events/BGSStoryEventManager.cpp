@@ -17,6 +17,9 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "BSTArray_inst.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x1407ecf10
 namespace ns_BGSRegisteredStoryEvent_ctor_char {
@@ -133,7 +136,6 @@ namespace BSCRC32 {
 }
 
 // src: PC_PDB_2019, string policy and Set declaration.
-class DynamicMemoryManagementPol;
 
 template <class Char, int Capacity, class Policy>
 class BSStringT {
@@ -158,23 +160,6 @@ public:
 class BGSStoryEventMember;
 class BGSStoryEvent;
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    // src: PC_PDB_2019 0x1407edef0
-    unsigned int Add(T&& item)
-    {
-        unsigned int index;
-        T* entry;
-        {
-            BSTArrayAllocatorFunctor<Allocator> allocator(this);
-            index = this->AddUninitialized(allocator, this->capacity, sizeof(T));
-            entry = &static_cast<T*>(this->data)[index];
-        }
-        new (entry) T(item);
-        return index;
-    }
-};
 
 // src: PC_PDB_2019, registered event type and copy constructor.
 // Member names describe the event ID, member definitions, display name, and dispatch mode.
@@ -195,7 +180,6 @@ public:
 
 // src: PC_PDB_2019, scatter table names from the SetAt and Rehash declarations.
 // Field names describe the capacity, free entries, sentinel and allocated table.
-struct BSTScatterTableDefaultKVStorage;
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy {
     static unsigned int Hash(Key key)
@@ -205,7 +189,6 @@ struct BSTScatterTableDefaultHashPolicy {
         return hash;
     }
 };
-template <class Key, class Value, class Storage> struct BSTScatterTableEntry;
 
 template <class Entry>
 struct BSTScatterTableHeapAllocator {
@@ -490,15 +473,7 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 {
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
-template <class T>
-struct BSTSingletonImplicit
-{
-};
 
 struct BGSRegisteredStoryEvent;
 class BGSStoryEvent;
@@ -624,9 +599,6 @@ public:
 
 extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 
-template <class T>
-class BSTSingletonImplicit {
-};
 
 class BGSRegisteredStoryEvent;
 
@@ -1065,13 +1037,6 @@ void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
 void BSTArrayHeapAllocator_ctor(void* allocator);
 
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
 
 // The empty string.  src: reasoned (.rdata)
 extern const char str_empty[];
@@ -1314,7 +1279,6 @@ void BGSStoryEventArray::ConstructDefaultItems(uint32_t start, uint32_t count)
 
 // @f4 0x1407ee150
 namespace ns_BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_DestructItems {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);

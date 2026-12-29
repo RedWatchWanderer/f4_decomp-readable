@@ -32,13 +32,15 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSFixedString.h"
 #include "shared/BGSEquipIndex.h"
+#include "shared/FixedString.h"
+#include "shared/HandleManager.h"
+#include "shared/CombatTarget.h"
 
 // @f4 0x140fe0090
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_VATS_AimActorAtObject {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class NiAVObject;
 class TESAmmo;
 class TESObjectWEAP;
 class BGSProjectile;
@@ -49,12 +51,6 @@ public:
     T* m_pObject;   // 0x0
 };
 
-class NiAVObject
-{
-public:
-    char pad_000[0x70];
-    NiTransform m_kWorld;   // 0x70
-};
 
 // Instance data shared by object instances; intrusively reference counted (count at 0x08).
 class TBO_InstanceData
@@ -96,10 +92,6 @@ template<class T> struct BGSObjectInstanceT : BGSObjectInstance
 {
 };
 
-struct BGSEquipIndex
-{
-    unsigned int uiIndex;   // 0x0
-};
 
 class TESObjectWEAP
 {
@@ -262,7 +254,6 @@ struct UI;
 struct UIMessageQueue;
 struct NiAVObject;
 struct TESActionData;
-struct FixedString;
 struct WeaponInstance;
 struct ProjectileImpact;
 struct TESAmmo;
@@ -789,9 +780,6 @@ extern "C" {
     void BSUIMessageData_SendUIMessage(const FixedString*, int, unsigned);
 }
 
-struct FixedString {
-    const char* value;
-};
 
 struct ActionInput {
     const void* methods;
@@ -1594,7 +1582,6 @@ public:
     SmartPointerObjectType* pPtr;
 };
 
-class HandleManager;
 template <class HandleType> class BSPointerHandleManager;
 template <> class BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >
 {
@@ -1669,11 +1656,6 @@ public:
     bhkNPCollisionObject* GetPoseBound() const;
 };
 
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;
-};
 
 class Actor;
 class PlayerCamera
@@ -2304,10 +2286,8 @@ void VATS::SetProjectileLaunchData(ProjectileLaunchData& arLaunchData, NiAVObjec
 
 // @f4 0x140feb500
 namespace ns_WouldKillAllCombatantsIdentifyNearestTargetFunctor_operator_call {
-class HandleManager;
 class MagicItem;
 class TESObjectCELL;
-class CombatTarget;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -2325,30 +2305,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (adds one reference)
-    void IncRefCount()
-    {
-        _InterlockedIncrement(&m_uiRefCount);
-    }
-
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -2665,11 +2621,6 @@ template <class T, template <class> class Mgr> class BSTSmartPointer {
     operator T*() const { return pPtr; }
 };
 
-class NiAVObject {
-  public:
-    unsigned char pad_0000[0x70];
-    NiTransform m_kWorld;
-};
 
 class Projectile : public TESObjectREFR {
   public:
@@ -2918,8 +2869,6 @@ void VATSCameraContext::GetDynamicCameraTimes(
 
 // @f4 0x140fed8a0
 namespace ns_VATSCameraContext_SetCameraTimes {
-class Actor;
-class TESObjectREFR;
 class Projectile;
 class BGSCameraPath;
 class ImageSpaceModifierInstanceForm;
@@ -2928,12 +2877,6 @@ class ImageSpaceModifierInstanceRB;
 // Shortest time a VATS camera shot stays up (0.1 in the image; a writable global).
 extern float fVATSCameraMinTime_uValue_str;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount
@@ -2955,7 +2898,6 @@ public:
     T* pPtr;
 };
 
-class NiAVObject;
 class SpellItem;
 
 

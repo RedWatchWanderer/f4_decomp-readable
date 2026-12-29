@@ -8,6 +8,7 @@
 #include "NiMatrix3.h"
 #include "NiPointer_NiTexture.h"
 #include "NiRefObject.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1424faf60
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -25,17 +26,7 @@ public:
     T* m_pObject; // src: shared NiPointer specialization
 };
 
-// src: Havok handle representation and invalid body ID
-struct hknpBodyId : hkHandle<unsigned int, 0x7fffffff, hknpBodyId>
-{
-};
 
-// src: Havok body transform at the start of the body
-class hknpBody
-{
-public:
-    hkTransformf m_transform;
-};
 
 // src: PC_PDB_2019
 class bhkNPCollisionObject

@@ -5,6 +5,7 @@
 #include "hkAabb16.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141780250
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -41,9 +42,6 @@ struct hknpBody {
     hkAabb16 m_aabb;
     unsigned m_id, m_nextAttachedBodyId, m_motionId, m_broadPhaseId;
     unsigned short m_materialId;
-};
-struct hknpBodyQuality {
-    enum FlagsEnum { ENABLE_MOTION_WELDING = 0x100 };
 };
 struct hknpMotion;
 class hknpMaterial {
@@ -119,13 +117,6 @@ struct hknpManifoldCollisionCache {
     unsigned short m_linearTim, m_qualityFlagsOrTriggerFlags;
     hkcdGsk::Cache m_gskCache;
 };
-struct hkcdManifold4 {
-    int m_numPoints;
-    float m_minimumDistance;
-    hkVector4f m_normal, m_weldNormal;
-    float m_distances[4];
-    hkVector4f m_positions[4];
-};
 struct hknpManifoldBase : hkcdManifold4 {};
 template <int N> struct hknpPaddedManifold : hknpManifoldBase {
     hkVector4f m_gskPosition;
@@ -137,7 +128,6 @@ template <int N> struct hknpPaddedManifold : hknpManifoldBase {
     hkVector4f m_comAOffset, m_comBOffset, m_invInertiaAndMassFactorA, m_invInertiaAndMassFactorB;
 };
 struct hknpManifold : hknpPaddedManifold<0> {};
-class hkcdVertex : public hkVector4f {};
 namespace hknpWeldingUtil {
 struct ManifoldData {
     hkVector4f m_triangleNormal, m_normal, m_gskPosition;
@@ -343,10 +333,6 @@ struct hkMonitorStream
     }
 };
 
-struct hkcdVertex
-{
-    __m128 m_position;
-};
 
 struct VertexBuffer
 {
@@ -470,17 +456,7 @@ public:
     void* m_dispatcher;
 };
 
-class hknpModifierSharedData
-{
-public:
-    char m_pad0[0x18];
-    const void* m_solverInfo;
-};
 
-struct hknpWeldingModifier
-{
-    struct WeldingInfo;
-};
 
 hkResult setupMotionWeldConfigBodyA(const void* solverInfo, const hknpCdBody& cdBodyA, const hknpCdBodyBase& cdBodyB,
                        const hkSimdFloat32& accuracy, VertexBuffer* vertexBufferA, MotionWeldConfig& config) throw();

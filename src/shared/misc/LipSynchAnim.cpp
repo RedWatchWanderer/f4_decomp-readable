@@ -23,6 +23,10 @@
 #include "shared/SlotBlock.h"
 #include "shared/TreeNode.h"
 #include "shared/VolInt.h"
+#include "shared/ResourceId.h"
+#include "SEX.h"
+#include "shared/FixedString.h"
+#include "Setting.h"
 
 // @f4 0x1401d5180
 namespace ns_LipSynchUtility_UpdateOldPhoneme {
@@ -746,12 +750,6 @@ ErrorCode Request(const ID &arNameID, LipHandle &arResult) {
 namespace ns_LipSynchAnimDB_Request_char {
 struct SoundResource;
 
-struct ResourceId
-{
-    uint32_t file;
-    uint32_t extension;
-    uint32_t directory;
-};
 
 struct RelativeSoundPath
 {
@@ -777,12 +775,6 @@ uint32_t LipSynchAnimDB_Request_char(const char* filename, SoundResource* resour
 namespace ns_LipSynchAnimDB_Demand_char {
 struct SoundResource;
 
-struct ResourceId
-{
-    uint32_t file;
-    uint32_t extension;
-    uint32_t directory;
-};
 
 struct RelativeSoundPath
 {
@@ -835,13 +827,6 @@ namespace ns_LipSynchUtility_TranslateFrameFromOldLipToNewMorphs {
 // src: PC_PDB_2019 0x1401d7370
 // Shared/Misc/LipSynchAnim.cpp
 
-// src: the 1.10.155 PDB and include/SEX.h.
-// It stays a private copy rather than including SEX.h: the enum is part of the parameter's decorated name
-// (W4SEX@2@, a back-reference to this namespace), so moving it to file scope would rename the function.
-enum SEX {
-    SEX_FEMALE = 0,
-    SEX_MALE = 1
-};
 
 extern float pOldPhonemeTranslationTable[2][43][54];
 
@@ -868,11 +853,6 @@ void LipSynchUtility::TranslateFrameFromOldLipToNewMorphs(
 
 // @f4 0x1401d74d0
 namespace ns_LipSynchUtility_TranslateFrameFromOldLipModifierToNewMorphs {
-enum SEX
-{
-	SEX_MALE = 0,
-	SEX_FEMALE = 1
-};
 
 extern const float pOldModifierTranslationTable[2][17][54];
 
@@ -1392,15 +1372,6 @@ ResourceEntry *Cache::Acquire<CursorInitializer<ResourceEntry>>(
 
 // @f4 0x1401d7e40
 namespace ns_BSTIntrusiveRBTree_Iterate_LipSynchAnim {
-struct TreeNode
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    TreeNode* left;           // 10
-    TreeNode* right;          // 18
-    uint64_t unk20;
-    uintptr_t parentAndColor; // 28 low bit is the color
-};
 
 // In-order successor of a node in a tree whose parent pointer carries a tag bit.
 TreeNode* BSTIntrusiveRBTree_Iterate_LipSynchAnim(TreeNode* node)
@@ -1856,23 +1827,6 @@ void RotateTaggedTreeLeft(TaggedTreeNode*& root, TaggedTreeNode* node)
 
 // @f4 0x1401d8550
 namespace ns_BSTIntrusiveRBTree_Rotate_LipSynchAnim_LipSynchAnimDB_64_RightLeft {
-// Right rotation of a red-black tree about a_node: the parent pointer shares its word with the colour bit (bit 0).
-struct TreeNode
-{
-	void* unk00;
-	void* unk08;
-	TreeNode* left;
-	TreeNode* right;
-	void* unk20;
-	uintptr_t parentAndColor;
-
-	TreeNode* GetParent() const { return reinterpret_cast<TreeNode*>(parentAndColor & ~static_cast<uintptr_t>(1)); }
-	void SetParent(TreeNode* a_parent)
-	{
-		parentAndColor &= 1;
-		parentAndColor |= reinterpret_cast<uintptr_t>(a_parent);
-	}
-};
 
 struct Tree
 {
@@ -4236,10 +4190,6 @@ bool BSResource_EntryQueue_Pop_LipSynchAnim(LockedQueue* queue, QueueNode** out)
 
 // @f4 0x1401dac50
 namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_LipSynchAnimDB {
-struct FixedString
-{
-    const char* text;
-};
 
 struct Job;
 struct JobQueue;
@@ -5532,15 +5482,7 @@ void init_LipSynchAnimDB_WavID()
 
 // @f4 0x1429b2840
 namespace ns_init_bEnableLipLookup {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -5564,7 +5506,6 @@ void InitINISetting_bEnableLipLookup()
 
 // @f4 0x1429b28a0
 namespace ns_init_fDialogueHeadPitchExaggeration {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -5602,7 +5543,6 @@ void InitINISetting_fDialogueHeadPitchExaggeration_Audio()
 
 // @f4 0x1429b2980
 namespace ns_init_fDialogueHeadYawExaggeration {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -5640,7 +5580,6 @@ void InitINISetting_fDialogueHeadYawExaggeration_Audio()
 
 // @f4 0x1429b29f0
 namespace ns_init_fDialogueLookingExaggeration {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -5787,7 +5726,6 @@ void DestroyINISetting_fDialogueHeadPitchExaggeration_Audio()
 
 // @f4 0x142b5ad40
 namespace ns_atexit_fDialogueHeadRollExaggeration {
-class INISettingCollection;
 
 // One setting (value and name).
 class Setting

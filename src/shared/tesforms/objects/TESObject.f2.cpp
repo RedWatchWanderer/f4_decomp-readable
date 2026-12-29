@@ -7,6 +7,8 @@
 #include "BSFixedString.h"
 #include <xmmintrin.h>
 #include <math.h>
+#include "NiAVObject.h"
+#include "NiMatrix3.h"
 
 // @f4 0x140324630
 namespace ns_TESBoundObject_SetBoundMinMax {
@@ -72,9 +74,6 @@ struct TESBoundObject {
   char formState[0x20];
   ShortPoint low, high;
 };
-struct NiAVObject;
-struct NiMatrix3;
-struct BSFixedString;
 extern BSFixedString BSBound_TagS;
 extern NiRTTI BSBound_ms_RTTI;
 extern NiPoint3 NiPoint3_ZERO;

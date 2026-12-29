@@ -2,10 +2,10 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include <math.h>
+#include "Actor.h"
 
 // @f4 0x1401a8830
 namespace ns_BGSInventoryItemUtils_GetInventoryValue {
-class Actor;
 class ExtraDataList;
 class TBO_InstanceData;
 class TESBoundObject : public TESForm {};

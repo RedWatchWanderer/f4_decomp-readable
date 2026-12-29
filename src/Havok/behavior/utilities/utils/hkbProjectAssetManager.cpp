@@ -16,6 +16,7 @@
 #include "shared/hkObj.h"
 #include "shared/hkStringMapOperations.h"
 #include "shared/hkbProjectData.h"
+#include "shared/hkArr.h"
 
 // @f4 0x14198e600
 namespace ns_hkbProjectAssetManager_ctor {
@@ -134,7 +135,6 @@ void hkbProjectAssetManager_linkBehavior(void* a, void* b, Source* source)
 // @f4 0x141991530
 namespace ns_hkbProjectAssetManager_linkAll_hkbSymbolLinker {
 class Dummy;
-struct hkStringMapOperations {};
 class hkbSymbolIdMap;
 class hkbSymbolLinker;
 class hkbCharacterSetup;
@@ -237,7 +237,6 @@ class hkbCharacter;
 class hkbCharacterData;
 class hkbCharacterSetup;
 class hkbCharacterStringData;
-class hkbProjectData;
 class hkbRagdollInterface;
 class hkbWorld;
 
@@ -356,8 +355,6 @@ namespace ns_hkbProjectAssetManager_findCharacterData {
 // src: PC_PDB_2019 0x141991d00
 // hkbProjectAssetManager::findCharacterData(char const* characterName) const
 
-struct hkStringMapOperations {};
-struct hkContainerHeapAllocator {};
 
 // The string map's cached-hash base. The map values are hkUlongs.
 template <class OPS, class ALLOC>
@@ -376,12 +373,6 @@ struct hkStorageStringMap : hkCachedHashMap<hkStringMapOperations, hkContainerHe
     void* m_storage;
 };
 
-struct hkReferencedObject
-{
-    void* m_vtable;
-    int m_refCount;
-    int m_unused;
-};
 
 struct hkbCharacterData {};
 
@@ -430,9 +421,6 @@ const hkbCharacterData* hkbProjectAssetManager::findCharacterData(const char* ch
 namespace ns_hkbProjectAssetManager_findCharacterSetup {
 // src: PC_PDB_2019 0x141991d30
 
-struct hkContainerHeapAllocator
-{
-};
 
 template <typename Ops, typename Alloc>
 class hkCachedHashMap
@@ -488,7 +476,6 @@ struct hkAllocObj { hkAllocVT* vt; };
 extern hkAllocObj hkContainerTempAllocator_s_alloc;
 extern char hkContainerHeapAllocator_s_alloc;
 struct hkStringBuf { char* data; int size; int capAndFlags; char buf[0x80]; };
-struct hkStringPtr { const char* p; };
 struct hkStrArr { hkStringPtr* data; int size; int capAndFlags; };
 struct hkbProjectAssetManager;
 void hkStringBuf_ctor_char(hkStringBuf* b, const char* s);
@@ -521,74 +508,7 @@ namespace ns_hkbProjectAssetManager_setAssetLoader {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void __first_virtual_table_function__();
-    virtual const void* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
 
-    hkUint16 getMemorySizeAndFlags() const { return static_cast<hkUint16>(m_memSizeAndRefCount >> 16); }
-
-    // The low 16 bits are the reference count; objects without a memory size are not counted.
-    // (Havok declares these HK_FORCE_INLINE.)
-    __forceinline void addReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            hkUint32 oldValue;
-            hkUint32 newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue + 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
-                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
-        }
-    }
-
-    __forceinline void removeReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            hkUint32 oldValue;
-            hkUint32 newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
-                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
-            if ((newValue & 0xffff) == 0)
-            {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    mutable hkUint32 m_memSizeAndRefCount;
-};
-
-template<typename T>
-class hkRefPtr
-{
-public:
-    __forceinline void operator=(T* e)
-    {
-        if (e)
-        {
-            e->addReference();
-        }
-        if (m_pntr)
-        {
-            m_pntr->removeReference();
-        }
-        m_pntr = e;
-    }
-
-    T* m_pntr;
-};
 
 class hkbAssetLoader : public hkReferencedObject
 {
@@ -642,74 +562,7 @@ namespace ns_hkbProjectAssetManager_setScriptAssetLoader {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void __first_virtual_table_function__();
-    virtual const void* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
 
-    hkUint16 getMemorySizeAndFlags() const { return static_cast<hkUint16>(m_memSizeAndRefCount >> 16); }
-
-    // The low 16 bits are the reference count; objects without a memory size are not counted.
-    // (Havok declares these HK_FORCE_INLINE.)
-    __forceinline void addReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            hkUint32 oldValue;
-            hkUint32 newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue + 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
-                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
-        }
-    }
-
-    __forceinline void removeReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            hkUint32 oldValue;
-            hkUint32 newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
-                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
-            if ((newValue & 0xffff) == 0)
-            {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    mutable hkUint32 m_memSizeAndRefCount;
-};
-
-template<typename T>
-class hkRefPtr
-{
-public:
-    __forceinline void operator=(T* e)
-    {
-        if (e)
-        {
-            e->addReference();
-        }
-        if (m_pntr)
-        {
-            m_pntr->removeReference();
-        }
-        m_pntr = e;
-    }
-
-    T* m_pntr;
-};
 
 class hkbScriptAssetLoader : public hkReferencedObject
 {
@@ -832,31 +685,13 @@ void hkbProjectAssetManager::loadAnimations(
 
 // @f4 0x141992160
 namespace ns_hkbProjectAssetManager_loadAnimations_2 {
-// Havok's one-byte boolean.
-class hkBool {
-public:
-    hkBool(bool b) : m_bool((char)b) {}
 
-    char m_bool;
-};
 
-template <class T>
-class hkRefPtr {
-public:
-    operator T*() const { return m_pntr; }
 
-    T* m_pntr;
-};
-
-template <class T>
-class hkArrayBase;
-
-struct hkContainerHeapAllocator;
 
 template <class V, class A>
 class hkStringMap;
 
-class hkbProjectData;
 class hkbCharacterSetup;
 class hkbAnimationBindingSet;
 class hkbProjectAssetManager;
@@ -995,7 +830,6 @@ void hkbProjectAssetManager_unloadAnimations(uint64_t argument1,int64_t argument
 // @f4 0x1419923e0
 namespace ns_hkbProjectAssetManager_clearAssets {
 class Dummy;
-struct hkStringMapOperations {};
 class hkbSymbolIdMap;
 class hkbSymbolLinker;
 class hkbCharacterSetup;
@@ -1089,74 +923,7 @@ namespace ns_hkbProjectAssetManager_setPhysicsInterface {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void __first_virtual_table_function__();
-    virtual const void* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
 
-    hkUint16 getMemorySizeAndFlags() const { return static_cast<hkUint16>(m_memSizeAndRefCount >> 16); }
-
-    // The low 16 bits are the reference count; objects without a memory size are not counted.
-    // (Havok declares these HK_FORCE_INLINE.)
-    __forceinline void addReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            hkUint32 oldValue;
-            hkUint32 newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue + 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
-                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
-        }
-    }
-
-    __forceinline void removeReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            hkUint32 oldValue;
-            hkUint32 newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
-                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
-            if ((newValue & 0xffff) == 0)
-            {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    mutable hkUint32 m_memSizeAndRefCount;
-};
-
-template<typename T>
-class hkRefPtr
-{
-public:
-    __forceinline void operator=(T* e)
-    {
-        if (e)
-        {
-            e->addReference();
-        }
-        if (m_pntr)
-        {
-            m_pntr->removeReference();
-        }
-        m_pntr = e;
-    }
-
-    T* m_pntr;
-};
 
 class hkbPhysicsInterface : public hkReferencedObject
 {
@@ -1610,32 +1377,6 @@ Object* hkRefPtr_hkbAssetLoader_ctor(Object* apArg1)
 
 // @f4 0x1419932c0
 namespace ns_hkRefPtr_hkbCharacterSetup_ctor {
-// A reference-counted object: the reference count in the low 16 bits, the memory size and flags in the high 16 bits.
-class hkReferencedObject
-{
-public:
-	virtual ~hkReferencedObject();
-
-	uint16_t getMemorySizeAndFlags() const { return m_memSizeAndFlags; }
-
-	void addReference() const
-	{
-		long oldValue;
-		long newValue;
-		do {
-			oldValue = m_memSizeAndRefCount;
-			newValue = (oldValue & 0xFFFF0000) | ((oldValue + 1) & 0xFFFF);
-		} while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
-	}
-
-	union {
-		mutable volatile long m_memSizeAndRefCount;  // 08
-		struct {
-			uint16_t m_referenceCount;   // 08
-			uint16_t m_memSizeAndFlags;  // 0A
-		};
-	};
-};
 
 class hkbCharacterSetup : public hkReferencedObject
 {
@@ -1668,32 +1409,6 @@ template hkRefPtr<hkbCharacterSetup>::hkRefPtr(hkbCharacterSetup* e);
 
 // @f4 0x141993310
 namespace ns_hkRefPtr_hkbRagdollInterface_ctor {
-// A reference-counted object: the reference count in the low 16 bits, the memory size and flags in the high 16 bits.
-class hkReferencedObject
-{
-public:
-	virtual ~hkReferencedObject();
-
-	uint16_t getMemorySizeAndFlags() const { return m_memSizeAndFlags; }
-
-	void addReference() const
-	{
-		long oldValue;
-		long newValue;
-		do {
-			oldValue = m_memSizeAndRefCount;
-			newValue = (oldValue & 0xFFFF0000) | ((oldValue + 1) & 0xFFFF);
-		} while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
-	}
-
-	union {
-		mutable volatile long m_memSizeAndRefCount;  // 08
-		struct {
-			uint16_t m_referenceCount;   // 08
-			uint16_t m_memSizeAndFlags;  // 0A
-		};
-	};
-};
 
 class hkbRagdollInterface : public hkReferencedObject
 {
@@ -1775,9 +1490,6 @@ template class hkStorageStringMap<hkbProjectAssetManager::ProjectDependencies *,
 
 // @f4 0x141993390
 namespace ns_hkStorageStringMap_ctor_ProjectDependencies {
-class hkStringMapOperations
-{
-};
 
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(void* pThis, hkStringMapOperations operations);
 
@@ -1818,9 +1530,6 @@ namespace ns_hkStorageStringMap_hkbProjectData_hkContainerHeapAllocator_ctor {
 // (Q6), so this default constructor is submitted under a stand-in class name. Semantically it is
 // hkStorageStringMap<hkbProjectData*, hkContainerHeapAllocator>::hkStorageStringMap().
 
-struct hkContainerHeapAllocator
-{
-};
 
 class hkStorageStringMapProjectData : public hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator>
 {
@@ -1870,8 +1579,6 @@ template class hkStringMap<hkbProjectAssetManager::ProjectDependencies *, hkCont
 namespace ns_hkStringMap_ctor_ProjectDependencies {
 // src: PC_PDB_2019 0x141993410
 
-struct hkContainerHeapAllocator {
-};
 
 extern "C" void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(void* p, hkStringMapOperations ops);
 
@@ -1907,9 +1614,6 @@ template class hkStringMap<hkbProjectData *, hkContainerHeapAllocator>;
 
 // @f4 0x141993450
 namespace ns_hkStringMap_hkbProjectData_hkContainerHeapAllocator_ctor {
-class hkStringMapOperations
-{
-};
 
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(void* pThis, hkStringMapOperations operations);
 
@@ -2061,13 +1765,6 @@ void hkStorageStringMap_hkbProjectData_hkContainerHeapAllocator_dtor(void* apArg
 namespace ns_hkbProjectAssetManager_AnimationBindingSetInfo_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141993660)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -2075,22 +1772,6 @@ struct Elem {
     uint64_t f;
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkbProjectAssetManager_AnimationBindingSetInfo_dtor
@@ -2114,12 +1795,6 @@ struct hkContainerHeapAllocator
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 inline hkMemoryAllocator& hkContainerHeapAllocator::get() { return hkContainerHeapAllocator_s_alloc; }
 
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-    const char* m_stringAndFlag;
-};
 
 struct hkbProjectAssetManager
 {
@@ -2189,71 +1864,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 void* hkbProjectAssetManager_ProjectDependencies_operator_new()
 {
@@ -2325,41 +1942,10 @@ void hkbScriptAssetLoader_operator_new(unsigned long long value)
 namespace ns_hkbProjectAssetManager_AnimationBindingSetInfo_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(uintptr_t)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    uint32_t m_refObjLocalStore;
-};
 
 void hkbProjectAssetManager_AnimationBindingSetInfo_operator_delete(void* p)
 {
@@ -2375,41 +1961,10 @@ void hkbProjectAssetManager_AnimationBindingSetInfo_operator_delete(void* p)
 namespace ns_hkbProjectAssetManager_CharacterInfo_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(uintptr_t)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    uint32_t m_refObjLocalStore;
-};
 
 void hkbProjectAssetManager_CharacterInfo_operator_delete(void* p)
 {
@@ -2425,48 +1980,11 @@ void hkbProjectAssetManager_CharacterInfo_operator_delete(void* p)
 namespace ns_hkbProjectAssetManager_ProjectDependencies_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(uintptr_t)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    uint32_t m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {
@@ -2507,48 +2025,6 @@ void hkbProjectAssetManager_operator_delete(GameObject* object, uint64_t index)
 
 // @f4 0x141993a00
 namespace ns_hkRefPtr_hkbAssetLoader_operator_assign {
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void calcContentStatistics();
-    virtual void getClassType();
-    virtual void deleteObj();
-
-    union {
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        long m_memSizeAndRefCount;
-    };
-
-    void addReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal + 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-        }
-    }
-
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(newVal) == 0) {
-                const_cast<hkReferencedObject*>(this)->deleteObj();
-            }
-        }
-    }
-};
 
 class Obj : public hkReferencedObject {};
 
@@ -2574,48 +2050,6 @@ void hkRefPtr<Obj>::operator=(Obj* e) {
 
 // @f4 0x141993a90
 namespace ns_hkRefPtr_hkbScriptAssetLoader_operator_assign {
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void calcContentStatistics();
-    virtual void getClassType();
-    virtual void deleteObj();
-
-    union {
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        long m_memSizeAndRefCount;
-    };
-
-    void addReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal + 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-        }
-    }
-
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(newVal) == 0) {
-                const_cast<hkReferencedObject*>(this)->deleteObj();
-            }
-        }
-    }
-};
 
 class Obj : public hkReferencedObject {};
 
@@ -2665,11 +2099,6 @@ struct TlsBlock {
     TlsAlloc* alloc58;
 };
 
-struct hkArr {
-    void* data;
-    uint32_t size;
-    uint32_t capAndFlags;
-};
 
 hkArr* target(hkArr* self, uint32_t flags) {
     uint32_t cap = self->capAndFlags;
@@ -2839,8 +2268,6 @@ public:
 
 class Dummy {};
 class hkMemoryAllocator {};
-struct hkStringMapOperations {};
-struct hkContainerHeapAllocator {};
 
 template <typename OPS, typename ALLOC>
 struct hkCachedHashMap {
@@ -2931,8 +2358,6 @@ void hkStorageStringMap<hkbBehaviorGraph*,hkContainerHeapAllocator>::clear()
 
 // @f4 0x141993f20
 namespace ns_hkStorageStringMap_hkbProjectData_hkContainerHeapAllocator_clear {
-struct hkbProjectData;
-struct hkContainerHeapAllocator;
 struct hkMemoryAllocator;
 struct Dummy;
 
@@ -2993,19 +2418,9 @@ extern uint32_t hkContainerHeapAllocator_s_alloc;
 class Dummy;
 
 // src: PC_PDB_2019 0x141654ea0
-class hkMemoryAllocator;
 
-// src: PC_PDB_2019 hkBool
-class hkBool {
-public:
-    operator bool() const { return m_bool != 0; }
-
-private:
-    char m_bool;
-};
 
 // src: PC_PDB_2019 hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator>
-struct hkContainerHeapAllocator;
 
 // src: PC_PDB_2019 hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator>
 template <class Operations, class Allocator>
@@ -3145,14 +2560,6 @@ public:
     virtual ~hkMemoryAllocator();
 };
 
-class hkBool
-{
-public:
-    hkBool() {}
-    operator bool() const { return m_bool != 0; }
-
-    char m_bool;
-};
 
 namespace hkString
 {
@@ -3171,7 +2578,6 @@ struct hkContainerHeapAllocator
     static Allocator hkContainerHeapAllocator_s_alloc;
 };
 
-struct hkStringMapOperations;
 
 class Dummy;
 
@@ -3218,7 +2624,6 @@ public:
 };
 
 class hkbBehaviorGraph;
-class hkbProjectData;
 
 template const char* hkStorageStringMap<hkbBehaviorGraph*, hkContainerHeapAllocator>::insert(const char* key, hkbBehaviorGraph* val);
 }   // namespace ns_hkStorageStringMap_hkbBehaviorGraph_hkContainerHeapAllocator_insert
@@ -3368,36 +2773,6 @@ void* hkPointerMap_remove_hkbAnimationBindingSet(void* apArg1, void* apArg2)
 
 // @f4 0x141994590
 namespace ns_hkRefPtr_hkbCharacterSetup_setAndDontIncrementRefCount_hkbProjectAssetManager {
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void calcContentStatistics();
-    virtual void getClassType();
-    virtual void deleteObj();
-
-    union {
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        long m_memSizeAndRefCount;
-    };
-
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(newVal) == 0) {
-                const_cast<hkReferencedObject*>(this)->deleteObj();
-            }
-        }
-    }
-};
 
 struct Obj : public hkReferencedObject {};
 
@@ -3420,36 +2795,6 @@ void hkRefPtr<Obj>::setAndDontIncrementRefCount(Obj* e) {
 
 // @f4 0x141994600
 namespace ns_hkRefPtr_hkbRagdollInterface_setAndDontIncrementRefCount {
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void calcContentStatistics();
-    virtual void getClassType();
-    virtual void deleteObj();
-
-    union {
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        long m_memSizeAndRefCount;
-    };
-
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(newVal) == 0) {
-                const_cast<hkReferencedObject*>(this)->deleteObj();
-            }
-        }
-    }
-};
 
 struct Obj : public hkReferencedObject {};
 

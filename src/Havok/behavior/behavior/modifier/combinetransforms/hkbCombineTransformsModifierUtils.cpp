@@ -8,11 +8,6 @@
 
 // @f4 0x141fca1a0
 namespace ns_hkbCombineTransformsModifierUtils_modifyInternal {
-class hkBool {
-public:
-    operator bool() const { return m_bool != 0; }
-    char m_bool;
-};
 
 class hkVector4f {
 public:
@@ -35,14 +30,6 @@ inline void hkVector4f::setNeg<3>(const hkVector4f& v) {
     m_quad = _mm_xor_ps(_mm_castsi128_ps(mask), v.m_quad);
 }
 
-class hkQuaternionf {
-public:
-    hkQuaternionf() {}
-    hkQuaternionf(const hkQuaternionf& q) : m_vec(q.m_vec) {}
-    void operator=(const hkQuaternionf& q) { m_vec = q.m_vec; }
-    void setInverse(const hkQuaternionf& q) { m_vec.setNeg<3>(q.m_vec); }
-    hkVector4f m_vec;
-};
 
 class hkbCombineTransformsModifier {
 public:

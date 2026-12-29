@@ -1,13 +1,8 @@
 #include <new>
 #include "BSTArray.h"
+#include "BSScrapArray.h"
 
 class ScrapHeap;
-class BSScrapArrayAllocator {
-protected:
-    ScrapHeap* allocator;
-    void* data;
-    uint32_t capacity;
-};
 
 template <int N>
 class BSStaticStringT {

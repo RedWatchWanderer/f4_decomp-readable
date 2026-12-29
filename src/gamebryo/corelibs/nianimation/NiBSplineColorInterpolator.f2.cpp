@@ -2,16 +2,10 @@
 #include "f4_common.h"
 #include "NiObject.h"
 #include <stdint.h>
+#include "shared/NiColorA.h"
 
 // @f4 0x141c36530
 namespace ns_NiBSplineColorInterpolator_IsEqual {
-// src: modding community (NiColorA)
-struct NiColorA {
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 // src: RTTI (.?AVNiBSplineColorInterpolator@@); fields from this function, names from the modding community (Gamebryo)
 class NiBSplineColorInterpolator {

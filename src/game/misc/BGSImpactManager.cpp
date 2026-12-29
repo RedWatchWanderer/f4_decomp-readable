@@ -16,6 +16,10 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "NiAVObject.h"
+#include "shared/BGSObjectInstance.h"
+#include "shared/Subject.h"
+#include "Setting.h"
 
 // @f4 0x140d19080
 namespace ns_BGSImpactManager_lambda_3917b636_operator_call {
@@ -140,7 +144,6 @@ bool SlotPool::BGSImpactManager_SoundHandlePool_PlayInstance(Source* source, con
 // @f4 0x140d19f20
 namespace ns_BGSImpactManager_PlayImpactDataSounds {
 struct BGSSoundDescriptorForm; // src: PDB 1.10.155
-struct NiAVObject; // src: PDB 1.10.155
 
 struct BSSoundHandle // src: PDB 1.10.155
 {
@@ -1269,11 +1272,6 @@ public:
     Unknown_Item* item;
 };
 
-// A form and its instance data.  src: PC_PDB_2019 (BGSObjectInstance)
-struct BGSObjectInstance {
-    void* object;
-    void* instanceData;
-};
 
 // An equipped object of a biped.  src: PC_PDB_2019 (BIPOBJECT)
 struct BIPOBJECT {
@@ -1618,71 +1616,6 @@ void BGSImpactManager_SoundHandlePool_dtor(Arr* self)
 namespace ns_FindImpactEffectFunctor_operator_call {
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* _Str1, const char* _Str2);
 
-// src: PC_PDB_2019 (TESForm vtable slot 58 is GetFormEditorID). Only the slot this function calls is named;
-// the earlier slots keep the layout.
-class TESForm
-{
-public:
-    virtual void VirtualSlot00();
-    virtual void VirtualSlot01();
-    virtual void VirtualSlot02();
-    virtual void VirtualSlot03();
-    virtual void VirtualSlot04();
-    virtual void VirtualSlot05();
-    virtual void VirtualSlot06();
-    virtual void VirtualSlot07();
-    virtual void VirtualSlot08();
-    virtual void VirtualSlot09();
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
-    virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
-    virtual void VirtualSlot21();
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
-    virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
-    virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
-    virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
-    virtual void VirtualSlot44();
-    virtual void VirtualSlot45();
-    virtual void VirtualSlot46();
-    virtual void VirtualSlot47();
-    virtual void VirtualSlot48();
-    virtual void VirtualSlot49();
-    virtual void VirtualSlot50();
-    virtual void VirtualSlot51();
-    virtual void VirtualSlot52();
-    virtual void VirtualSlot53();
-    virtual void VirtualSlot54();
-    virtual void VirtualSlot55();
-    virtual void VirtualSlot56();
-    virtual void VirtualSlot57();
-    virtual const char* GetFormEditorID() const;
-};
 
 namespace BSContainer
 {
@@ -1889,14 +1822,6 @@ template bool BSTList<BGSImpactManager::CollisionSoundHistoryItem, BSTListHeapAl
 
 // @f4 0x140d1cc40
 namespace ns_BSTArray_BGSFootstepSet_BSScrapArrayAllocator_AddUninitialized {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -2316,10 +2241,6 @@ struct Object
     char member[1];             // 0x20
 };
 
-struct Subject
-{
-    char unknown[1];
-};
 
 struct Manager
 {
@@ -2619,15 +2540,7 @@ void init_NPCFootPool()
 
 // @f4 0x142a9e5f0
 namespace ns_init_bFootstepSoundsEnabled {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton

@@ -7,6 +7,8 @@
 #include "TESForm.h"
 #include "BSSimpleList.h"
 #include "CHUNK_ID.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
 
 // @f4 0x1402a4bc0
 namespace ns_BGSCharacterTint_Entries_Sort {
@@ -17,13 +19,7 @@ public:
   T *end() const { return size == 0 ? 0 : static_cast<T *>(data) + size; }
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
-template <class K, class V, class S> struct BSTScatterTableEntry {
-  K key;
-  V value;
-  BSTScatterTableEntry *next;
-};
 template <class E> class BSTScatterTableScrapAllocator {
 public:
   ScrapHeap *pScrapHeap;

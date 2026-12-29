@@ -2,16 +2,10 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x1409fa080
 namespace ns_SetCustomMapMarkerCommand_DoExecute {
-class TESForm {
-public:
-    virtual ~TESForm();
-
-private:
-    unsigned char formData[0x18];
-};
 
 class TESObjectCELL : public TESForm {};
 

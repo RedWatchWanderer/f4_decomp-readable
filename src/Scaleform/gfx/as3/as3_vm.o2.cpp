@@ -17,6 +17,14 @@
 #include "shared/StringView.h"
 #include "shared/TwoPointers.h"
 #include "shared/WeakProxy.h"
+#include "shared/TargetStruct.h"
+#include "shared/ASStringNode.h"
+#include "shared/ScaleformHeap.h"
+#include "shared/HeldObject.h"
+#include "shared/TableEntry.h"
+#include "shared/HandleManager.h"
+#include "shared/MemberValue.h"
+#include "shared/RefObject.h"
 
 // @f4 0x142063570
 namespace ns_Scaleform_GFx_AS3_SlotInfo_ctor_AS3_All_2 {
@@ -919,11 +927,6 @@ uint64_t Scaleform_GFx_AS3_MovieRoot_StickyVarNode_ctor(uint64_t arg1, uint64_t 
 
 // @f4 0x1420638e0
 namespace ns_Scaleform_StringDataPtr_ctor_AS3_All {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
 
 extern "C" TargetStruct* Scaleform_StringDataPtr_ctor_AS3_All(TargetStruct* self, TargetStruct* source)
 {
@@ -2347,13 +2350,6 @@ struct Value
     uint64_t volatile f8;           // 0x08
     uint64_t volatile p10;          // 0x10
     uint64_t volatile p18;          // 0x18
-};
-struct ASStringNode
-{
-    uint8_t pad[8];
-    void* pManager;                 // 0x08
-    uint8_t pad2[8];
-    uint32_t RefCount;              // 0x18
 };
 union VU { uint64_t volatile q[2]; uint32_t d[4]; };
 
@@ -4635,16 +4631,6 @@ void ManagedRef_Release(ManagedRef* self)
 
 // @f4 0x142068440
 namespace ns_Scaleform_AutoPtr_dtor_fl_external {
-struct ScaleformHeap {
-    const void* const* dispatch;
-
-    void Free(void* memory)
-    {
-        enum { FreeSlot = 12 };
-        typedef void (*FreeFunction)(ScaleformHeap*, void*);
-        reinterpret_cast<FreeFunction>(dispatch[FreeSlot])(this, memory);
-    }
-};
 
 extern ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 
@@ -4723,26 +4709,9 @@ void Scaleform_AutoPtr_dtor_fl_sensors(Object* object)
 
 // @f4 0x142068520
 namespace ns_Scaleform_AutoPtr_dtor_WeakPtr {
-// The engine's global memory heap. Only the slot this code calls is known; the others keep placeholder names.
-struct MemoryHeap {
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Free(void* block);
-};
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-struct HeldObject;
 void Scaleform_ArrayDataBase_dtor_DisplayObject(HeldObject* object);
 
 // A pointer that may own what it points to.
@@ -5114,12 +5083,6 @@ public:
 
 extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
 
-struct TableEntry
-{
-    unsigned long long key;
-    void* value;
-    void* next;
-};
 
 struct TableData
 {
@@ -5517,12 +5480,6 @@ public:
 
 extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
 
-struct TableEntry
-{
-    unsigned long long key;
-    void* value;
-    void* next;
-};
 
 struct TableData
 {
@@ -5576,12 +5533,6 @@ public:
 
 extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
 
-struct TableEntry
-{
-    unsigned long long key;
-    void* value;
-    void* next;
-};
 
 struct TableData
 {
@@ -5635,12 +5586,6 @@ public:
 
 extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
 
-struct TableEntry
-{
-    unsigned long long key;
-    void* value;
-    void* next;
-};
 
 struct TableData
 {
@@ -5674,24 +5619,6 @@ void Scaleform_HashSet_dtor_int64(TableOwner* owner)
 
 // @f4 0x142068e20
 namespace ns_Scaleform_HashSet_dtor_GASRefCountBase {
-// Scaleform memory heap (Free is vtable slot 12).
-class MemoryHeap
-{
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Free(void* p);
-};
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;  // Scaleform::Memory::pGlobalHeap
 
@@ -5828,12 +5755,6 @@ public:
 
 extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
 
-struct TableEntry
-{
-    unsigned long long key;
-    void* value;
-    void* next;
-};
 
 struct TableData
 {
@@ -5902,7 +5823,6 @@ struct Table {
     Slot slots[1];    // 0x10
 };
 
-class HandleManager;
 
 extern HandleManager* Scaleform_Memory_pGlobalHeap;
 
@@ -5970,23 +5890,6 @@ namespace AS3
 
 typedef Scaleform::GFx::AS3::RefCountBaseGC<328> Traits;
 
-class MemoryHeap
-{
-public:
-    virtual void v00();
-    virtual void v08();
-    virtual void v10();
-    virtual void v18();
-    virtual void v20();
-    virtual void v28();
-    virtual void v30();
-    virtual void v38();
-    virtual void v40();
-    virtual void v48();
-    virtual void v50();
-    virtual void v58();
-    virtual void Free(void* p);
-};
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Scaleform's global heap
 
@@ -6075,12 +5978,6 @@ public:
 
 extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
 
-struct TableEntry
-{
-    unsigned long long key;
-    void* value;
-    void* next;
-};
 
 struct TableData
 {
@@ -6179,7 +6076,6 @@ void Scaleform_HashSetBase_dtor_WeakProxy(WideTableOwner* owner)
 
 // @f4 0x142069210
 namespace ns_Scaleform_HashSetBase_dtor_MovieDefImpl {
-class HandleManager;
 
 class MemoryManager {
 public:
@@ -6393,7 +6289,6 @@ HashSetBase<SetC, SetHashF, SetAltHashF, SetAllocator, SetEntry>::~HashSetBase()
 
 // @f4 0x142069330
 namespace ns_Scaleform_HashSetBase_dtor_AbcMultinameHash {
-class HandleManager;
 
 class MemoryManager {
 public:
@@ -6463,8 +6358,6 @@ void Scaleform_HashSetBase_dtor_AbcMultinameHash(Table** self)
 
 // @f4 0x142069560
 namespace ns_Scaleform_HashSetBase_dtor_ulong_ASStringNodePtrHashFunc {
-class HandleManager;
-struct RefObject;
 
 class MemoryManager {
 public:
@@ -6529,7 +6422,6 @@ void Scaleform_HashSetBase_dtor_ulong_ASStringNodePtrHashFunc(Table** self)
 
 // @f4 0x1420695f0
 namespace ns_Scaleform_HashSetBase_dtor_MovieImpl {
-class HandleManager;
 
 class MemoryManager {
 public:
@@ -7161,12 +7053,6 @@ public:
 
 extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
 
-struct TableEntry
-{
-    unsigned long long key;
-    void* value;
-    void* next;
-};
 
 struct TableData
 {
@@ -7220,12 +7106,6 @@ public:
 
 extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
 
-struct TableEntry
-{
-    unsigned long long key;
-    void* value;
-    void* next;
-};
 
 struct TableData
 {
@@ -7279,12 +7159,6 @@ public:
 
 extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
 
-struct TableEntry
-{
-    unsigned long long key;
-    void* value;
-    void* next;
-};
 
 struct TableData
 {
@@ -7342,7 +7216,6 @@ void Scaleform_GFx_AS3_MultinameHash_bool_2_dtor(void* apArg1)
 
 // @f4 0x14206a070
 namespace ns_Scaleform_GFx_AS3_RefCountCollector_328_dtor {
-class HandleManager;
 
 class Manager
 {
@@ -7457,22 +7330,6 @@ void Scaleform_GFx_AS3_RefCountCollector_328_dtor(Object* object)
 
 // @f4 0x14206a120
 namespace ns_Scaleform_GFx_AS3_SH2_dtor_1 {
-class MemoryHeap {
-public:
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v0a();
-    virtual void v0b();
-    virtual void Free(void* memory);
-};
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
@@ -7973,7 +7830,6 @@ extern "C" void Scaleform_GFx_AS3_MovieRoot_ActionQueueType_dtor(Cls* self)
 
 // @f4 0x14206b5a0
 namespace ns_Scaleform_Render_Text_Allocator_dtor {
-class HandleManager;
 
 class Manager
 {
@@ -7995,12 +7851,6 @@ public:
 
 extern HandleManager* Scaleform_Memory_pGlobalHeap;
 
-struct TableEntry
-{
-    int64_t key;
-    uint64_t unk08;
-    uint64_t unk10;
-};
 
 struct Table
 {
@@ -8263,13 +8113,6 @@ extern "C" void Scaleform_GFx_AS3_AvmLoader_dtor(Cls* self)
 
 // @f4 0x14206b950
 namespace ns_Scaleform_GFx_AS3_AvmSprite_dtor {
-struct MemoryHeap
-{
-    virtual void vf00(); virtual void vf08(); virtual void vf10(); virtual void vf18();
-    virtual void vf20(); virtual void vf28(); virtual void vf30(); virtual void vf38();
-    virtual void vf40(); virtual void vf48(); virtual void vf50(); virtual void vf58();
-    virtual void Free(void* ptr);
-};
 
 extern const void* const Scaleform_GFx_AS3_AvmSprite_vftable_AvmDisplayObj;
 extern const void* const Scaleform_GFx_AS3_AvmSprite_vftable_AvmInteractiveObjBase;
@@ -11029,23 +10872,6 @@ Object::~Object() throw()
 
 // @f4 0x14206d450
 namespace ns_Scaleform_GFx_AS3_ReadArgsObjectValue_dtor {
-class MemoryHeap
-{
-public:
-	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
-	virtual void Unk04();
-	virtual void Unk05();
-	virtual void Unk06();
-	virtual void Unk07();
-	virtual void Unk08();
-	virtual void Unk09();
-	virtual void Unk0A();
-	virtual void Unk0B();
-	virtual void Free(void* a_memory);  // 60
-};
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;  // Scaleform::Memory::pGlobalHeap
 
@@ -11191,22 +11017,6 @@ void Scaleform_GFx_AS3_TR_ReadArgsObjectValue_dtor(Object* apArg1)
 
 // @f4 0x14206d570
 namespace ns_Scaleform_GFx_AS3_TR_ReadMnCtValue_dtor {
-// The engine's global memory heap. Only the slot this code calls is known; the others keep placeholder names.
-struct MemoryHeap {
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Free(void* block);
-};
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
@@ -11259,23 +11069,6 @@ void Scaleform_GFx_AS3_TR_ReadMnCtValue_dtor(ValueHolder* holder) {
 
 // @f4 0x14206d650
 namespace ns_Scaleform_GFx_AS3_TR_ReadObject_dtor {
-// The global heap; slot 12 frees a block.  src: modding community (Scaleform MemoryHeap)
-class MemoryHeap {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Free(void* block);
-};
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
@@ -11336,23 +11129,6 @@ void ValueHolder::Scaleform_GFx_AS3_TR_ReadObject_dtor()
 
 // @f4 0x14206d6b0
 namespace ns_Scaleform_GFx_AS3_ReadValue_dtor {
-// The global heap; slot 12 frees a block.  src: modding community (Scaleform MemoryHeap)
-class MemoryHeap {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Free(void* block);
-};
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
@@ -11413,23 +11189,6 @@ void ValueHolder::Scaleform_GFx_AS3_ReadValue_dtor()
 
 // @f4 0x14206d710
 namespace ns_Scaleform_GFx_AS3_TR_ReadValue_dtor {
-// The global heap; slot 12 frees a block.  src: modding community (Scaleform MemoryHeap)
-class MemoryHeap {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Free(void* block);
-};
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
@@ -12378,17 +12137,7 @@ struct GcPointer {
     }
 };
 
-struct ScaleformHeap {
-    const void* const* dispatch;
-    void Free(void* memory)
-    {
-        enum { FreeSlot = 12 };
-        typedef void (*FreeFunction)(ScaleformHeap*, void*);
-        reinterpret_cast<FreeFunction>(dispatch[FreeSlot])(this, memory);
-    }
-};
 
-struct MemberValue;
 struct PropertyRecord;
 struct PropertyArray {
     PropertyRecord* entries;
@@ -12932,23 +12681,6 @@ void Scaleform_GFx_AS3_VTable_dtor(Object* apThis)
 
 // @f4 0x14206ef30
 namespace ns_Scaleform_GFx_AS3_Value_dtor {
-// The heap the script values take their memory from; its thirteenth virtual function frees a block.
-class MemoryHeap {
-public:
-    virtual void Slot00() throw();
-    virtual void Slot01() throw();
-    virtual void Slot02() throw();
-    virtual void Slot03() throw();
-    virtual void Slot04() throw();
-    virtual void Slot05() throw();
-    virtual void Slot06() throw();
-    virtual void Slot07() throw();
-    virtual void Slot08() throw();
-    virtual void Slot09() throw();
-    virtual void Slot10() throw();
-    virtual void Slot11() throw();
-    virtual void Free(void* memory) throw();
-};
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
@@ -14307,13 +14039,6 @@ extern "C" Ptr* Scaleform_HashNode_operator_assign_Ptr_AS3_All(Ptr* self, Ptr* o
 
 // @f4 0x142070180
 namespace ns_Scaleform_HashNode_operator_assign_Ptr_GFx_ASStringNode_ulong_AS3_ASStringNodePtrHashFunc_NodeRef {
-// Scaleform::GFx::ASStringNode layout used by the hash table.
-struct ASStringNode  // src: PDB 1.10.155
-{
-    char pad[0x18];
-    int RefCount;           // 0x18
-    unsigned int HashFlags; // 0x1c
-};
 
 // Scaleform::Ptr<Scaleform::GFx::ASStringNode>
 struct StringNodePtr  // src: PDB 1.10.155
@@ -14827,11 +14552,6 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_Text_Allocator_operator_ass
 
 // @f4 0x1420707e0
 namespace ns_Scaleform_Ptr_Scaleform_GFx_DisplayObjContainer_operator_assign {
-struct RefCounted
-{
-    uint8_t unknown000[8];
-    int32_t refCount;
-};
 
 struct Holder
 {
@@ -14890,11 +14610,6 @@ Ptr& Ptr::Scaleform_Ptr_Scaleform_GFx_DisplayObject_operator_assign_AS3_All(cons
 
 // @f4 0x142070870
 namespace ns_Scaleform_Ptr_Scaleform_GFx_DisplayObject_operator_assign_AS3_All_2 {
-struct RefCounted
-{
-    uint8_t unknown000[8];
-    int32_t refCount;
-};
 
 struct Holder
 {
@@ -14919,11 +14634,6 @@ Holder* Scaleform_Ptr_Scaleform_GFx_DisplayObject_operator_assign_AS3_All_2(Hold
 
 // @f4 0x1420708c0
 namespace ns_Scaleform_Ptr_Scaleform_GFx_DisplayObjectBase_operator_assign {
-struct RefCounted
-{
-    uint8_t unknown000[8];
-    int32_t refCount;
-};
 
 struct Holder
 {
@@ -15136,11 +14846,6 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_GFx_InteractiveObject_operator_ass
 namespace ns_Scaleform_Ptr_Scaleform_GFx_InteractiveObject_operator_assign_AS3_All_2 {
 extern "C" void Scaleform_RefCountNTSImpl_Release(void* self);
 
-struct RefCounted {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t refCount;
-};
 
 extern "C" RefCounted* Scaleform_Ptr_Scaleform_GFx_InteractiveObject_operator_assign_AS3_All_2(RefCounted** self, RefCounted** other)
 {
@@ -15159,11 +14864,6 @@ extern "C" RefCounted* Scaleform_Ptr_Scaleform_GFx_InteractiveObject_operator_as
 
 // @f4 0x142070b50
 namespace ns_Scaleform_Ptr_Scaleform_GFx_InteractiveObject_operator_assign_AS3_All_3 {
-struct RefCounted
-{
-    uint8_t unknown000[8];
-    int32_t refCount;
-};
 
 struct Holder
 {
@@ -15439,11 +15139,6 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_GFx_Sprite_operator_assign_AS3_All
 
 // @f4 0x142070e80
 namespace ns_Scaleform_Ptr_Scaleform_GFx_Sprite_operator_assign_AS3_All_2 {
-struct RefCounted
-{
-    uint8_t unknown000[8];
-    int32_t refCount;
-};
 
 struct Holder
 {
@@ -15490,11 +15185,6 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_GFx_AS3_Stage_operator_assign_AS3_
 
 // @f4 0x142070f10
 namespace ns_Scaleform_Ptr_Scaleform_GFx_AS3_Stage_operator_assign_AS3_All_2 {
-struct RefCounted
-{
-    uint8_t unknown000[8];
-    int32_t refCount;
-};
 
 struct Holder
 {
@@ -16716,11 +16406,6 @@ void Scaleform_GFx_ASString_operator_assign_AS3_All(RefObject** slot, RefObject*
 
 // @f4 0x142071a70
 namespace ns_Scaleform_GFx_AS3_MovieRoot_ActionEntry_operator_assign {
-struct RefCounted {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t refCount;
-};
 
 struct Inner {
     uint32_t unk00;

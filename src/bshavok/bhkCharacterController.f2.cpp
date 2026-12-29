@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <emmintrin.h>
 #include "shared/hknpThreadSafetyCheck.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141d99310
 namespace ns_bhkCharacterController_GetFallDistance {
@@ -346,35 +347,9 @@ void bhkCharacterController::ApplyRotation(const hkQuaternionf& arRotZ, bool abF
 namespace ns_bhkCharacterController_HandleBumpedObject {
 extern float bhkCharacterController_fMoveLimitMass;
 
-struct hknpBodyId
-{
-	int m_value;
-};
 
-struct hknpMotionId
-{
-	int m_value;
-};
 
-struct hknpBody
-{
-	char m_transform[0x40];
-	unsigned int m_flags;
-	unsigned int m_collisionFilterInfo;
-	const void* m_shape;
-	char m_aabb[0x10];
-	hknpBodyId m_id;
-	hknpBodyId m_nextAttachedBodyId;
-	hknpMotionId m_motionId;
-	char reserved6c[0x24];
-};
 
-struct hknpMotion
-{
-	char reserved00[0x20];
-	hkHalf m_inverseInertia[4];
-	char reserved28[0x80 - 0x28];
-};
 
 class hknpBSWorld
 {

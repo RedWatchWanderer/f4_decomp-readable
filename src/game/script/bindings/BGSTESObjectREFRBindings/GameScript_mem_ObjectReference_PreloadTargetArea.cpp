@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "TESForm.h"
 
 // src: PC_PDB_2019 0x14140c7c0
 
@@ -27,7 +28,6 @@ public:
     const NiPoint3& GetTeleportPosition();
 };
 
-class TESForm;
 
 namespace BSScript {
 

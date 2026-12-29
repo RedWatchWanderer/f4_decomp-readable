@@ -7173,13 +7173,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 
 // @f4 0x140991a80
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-    NiPoint3 operator-(const NiPoint3& p) const { return NiPoint3(x - p.x, y - p.y, z - p.z); }
-};
 
 
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
@@ -7257,18 +7250,6 @@ float CalculateDistanceDispatcher<SweptBox2, SweptBox2>::CalculateDistance(const
 
 // @f4 0x140991bd0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_AABB {
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-	NiPoint3 operator+(const NiPoint3& a_other) const { return NiPoint3(x + a_other.x, y + a_other.y, z + a_other.z); }
-	NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
-	float SqrLength() const { return x * x + y * y + z * z; }
-};
 
 // A global setting byte that every new query shape of this kind takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
@@ -7390,18 +7371,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 
 // @f4 0x140991d20
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_Capsule {
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-	NiPoint3 operator+(const NiPoint3& a_other) const { return NiPoint3(x + a_other.x, y + a_other.y, z + a_other.z); }
-	NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
-	float SqrLength() const { return x * x + y * y + z * z; }
-};
 
 // A global setting byte that every new query shape of this kind takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
@@ -7525,18 +7494,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 
 // @f4 0x140991e70
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_Cone {
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-	NiPoint3 operator+(const NiPoint3& a_other) const { return NiPoint3(x + a_other.x, y + a_other.y, z + a_other.z); }
-	NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
-	float SqrLength() const { return x * x + y * y + z * z; }
-};
 
 // A global setting byte that every new query shape of this kind takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
@@ -7661,18 +7618,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 
 // @f4 0x140991fc0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_HalfSpace {
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-	NiPoint3 operator+(const NiPoint3& a_other) const { return NiPoint3(x + a_other.x, y + a_other.y, z + a_other.z); }
-	NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
-	float SqrLength() const { return x * x + y * y + z * z; }
-};
 
 // A global setting byte that every new query shape of this kind takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
@@ -7795,13 +7740,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 
 // @f4 0x140992110
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_Point {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-    NiPoint3 operator-(const NiPoint3& p) const { return NiPoint3(x - p.x, y - p.y, z - p.z); }
-};
 
 
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
@@ -7885,18 +7823,6 @@ float CalculateDistanceDispatcher<SweptBox2, SweptPoint2>::CalculateDistance(con
 
 // @f4 0x140992260
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_Sphere {
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-	NiPoint3 operator+(const NiPoint3& a_other) const { return NiPoint3(x + a_other.x, y + a_other.y, z + a_other.z); }
-	NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
-	float SqrLength() const { return x * x + y * y + z * z; }
-};
 
 // A global setting byte that every new query shape of this kind takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
@@ -8016,18 +7942,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 
 // @f4 0x1409923b0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_AABB_2 {
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-	NiPoint3 operator+(const NiPoint3& a_other) const { return NiPoint3(x + a_other.x, y + a_other.y, z + a_other.z); }
-	NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
-	float SqrLength() const { return x * x + y * y + z * z; }
-};
 
 // A global setting byte that every new query shape of this kind takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
@@ -8145,18 +8059,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 
 // @f4 0x140992500
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_2 {
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-	NiPoint3 operator+(const NiPoint3& a_other) const { return NiPoint3(x + a_other.x, y + a_other.y, z + a_other.z); }
-	NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
-	float SqrLength() const { return x * x + y * y + z * z; }
-};
 
 // A global setting byte that every new query shape of this kind takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
@@ -8294,18 +8196,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 
 // @f4 0x140992650
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_Capsule_2 {
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-	NiPoint3 operator+(const NiPoint3& a_other) const { return NiPoint3(x + a_other.x, y + a_other.y, z + a_other.z); }
-	NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
-	float SqrLength() const { return x * x + y * y + z * z; }
-};
 
 // A global setting byte that every new query shape of this kind takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
@@ -8425,18 +8315,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 
 // @f4 0x1409927a0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_Cone_2 {
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-	NiPoint3 operator+(const NiPoint3& a_other) const { return NiPoint3(x + a_other.x, y + a_other.y, z + a_other.z); }
-	NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
-	float SqrLength() const { return x * x + y * y + z * z; }
-};
 
 // A global setting byte that every new query shape of this kind takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
@@ -8557,18 +8435,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 
 // @f4 0x1409928f0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_HalfSpace_2 {
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-	NiPoint3 operator+(const NiPoint3& a_other) const { return NiPoint3(x + a_other.x, y + a_other.y, z + a_other.z); }
-	NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
-	float SqrLength() const { return x * x + y * y + z * z; }
-};
 
 // A global setting byte that every new query shape of this kind takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
@@ -8687,18 +8553,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 
 // @f4 0x140992a40
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_Point_2 {
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-	NiPoint3 operator+(const NiPoint3& a_other) const { return NiPoint3(x + a_other.x, y + a_other.y, z + a_other.z); }
-	NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
-	float SqrLength() const { return x * x + y * y + z * z; }
-};
 
 // A global setting byte that every new query shape of this kind takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
@@ -8813,18 +8667,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 
 // @f4 0x140992b90
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_Sphere_2 {
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-	NiPoint3 operator+(const NiPoint3& a_other) const { return NiPoint3(x + a_other.x, y + a_other.y, z + a_other.z); }
-	NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
-	float SqrLength() const { return x * x + y * y + z * z; }
-};
 
 // A global setting byte that every new query shape of this kind takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box;
@@ -9854,16 +9696,6 @@ bool CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 
 // @f4 0x140993a20
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Capsule_Point_2 {
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float px, float py, float pz) : x(px), y(py), z(pz) {}
-    NiPoint3 operator-(const NiPoint3& other) const { return NiPoint3(x - other.x, y - other.y, z - other.z); }
-};
 
 struct CollisionShape
 {
@@ -15901,16 +15733,6 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_HalfSpace_4 {
 extern uint8_t CombatMathUtilities_ShapeT_uiShapeType_AABB;
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    NiPoint3 operator-(const NiPoint3& other) const { return NiPoint3(x - other.x, y - other.y, z - other.z); }
-};
 
 struct SweptAabbShape
 {
@@ -15973,15 +15795,6 @@ float CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptSha
 
 // @f4 0x1409979c0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_AABB_Point_4 {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    NiPoint3 operator-(const NiPoint3& other) const { return NiPoint3(x - other.x, y - other.y, z - other.z); }
-};
 
 // Default option byte for newly built query shapes.
 extern uint8_t CombatMathUtilities_ShapeT_uiShapeType_AABB;
@@ -16764,18 +16577,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 
 // @f4 0x1409980b0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_4 {
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-	NiPoint3 operator+(const NiPoint3& a_other) const { return NiPoint3(x + a_other.x, y + a_other.y, z + a_other.z); }
-	NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
-	float SqrLength() const { return x * x + y * y + z * z; }
-};
 
 // A global setting byte that every new query shape takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box_2;
@@ -16897,18 +16698,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 
 // @f4 0x1409981c0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_AABB_4 {
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-	NiPoint3 operator+(const NiPoint3& a_other) const { return NiPoint3(x + a_other.x, y + a_other.y, z + a_other.z); }
-	NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
-	float SqrLength() const { return x * x + y * y + z * z; }
-};
 
 // A global setting byte that every new query shape takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box_2;
@@ -17014,18 +16803,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 
 // @f4 0x1409983e0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_Capsule_4 {
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-	NiPoint3 operator+(const NiPoint3& a_other) const { return NiPoint3(x + a_other.x, y + a_other.y, z + a_other.z); }
-	NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
-	float SqrLength() const { return x * x + y * y + z * z; }
-};
 
 // A global setting byte that every new query shape takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box_2;
@@ -17133,18 +16910,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 
 // @f4 0x1409984f0
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_Cone_4 {
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-	NiPoint3 operator+(const NiPoint3& a_other) const { return NiPoint3(x + a_other.x, y + a_other.y, z + a_other.z); }
-	NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
-	float SqrLength() const { return x * x + y * y + z * z; }
-};
 
 // A global setting byte that every new query shape takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box_2;
@@ -17253,18 +17018,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 
 // @f4 0x140998600
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_HalfSpace_4 {
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-	NiPoint3 operator+(const NiPoint3& a_other) const { return NiPoint3(x + a_other.x, y + a_other.y, z + a_other.z); }
-	NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
-	float SqrLength() const { return x * x + y * y + z * z; }
-};
 
 // A global setting byte that every new query shape takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box_2;
@@ -17371,18 +17124,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 
 // @f4 0x140998710
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_Point_4 {
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-	NiPoint3 operator+(const NiPoint3& a_other) const { return NiPoint3(x + a_other.x, y + a_other.y, z + a_other.z); }
-	NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
-	float SqrLength() const { return x * x + y * y + z * z; }
-};
 
 // A global setting byte that every new query shape takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box_2;
@@ -17485,18 +17226,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 
 // @f4 0x140998820
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_Sphere_4 {
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-	NiPoint3 operator+(const NiPoint3& a_other) const { return NiPoint3(x + a_other.x, y + a_other.y, z + a_other.z); }
-	NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
-	float SqrLength() const { return x * x + y * y + z * z; }
-};
 
 // A global setting byte that every new query shape takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box_2;
@@ -17600,18 +17329,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 
 // @f4 0x140998930
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_AABB_5 {
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-	NiPoint3 operator+(const NiPoint3& a_other) const { return NiPoint3(x + a_other.x, y + a_other.y, z + a_other.z); }
-	NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
-	float SqrLength() const { return x * x + y * y + z * z; }
-};
 
 // A global setting byte that every new query shape takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box_2;
@@ -17713,18 +17430,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 
 // @f4 0x140998a40
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_Capsule_5 {
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-	NiPoint3 operator+(const NiPoint3& a_other) const { return NiPoint3(x + a_other.x, y + a_other.y, z + a_other.z); }
-	NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
-	float SqrLength() const { return x * x + y * y + z * z; }
-};
 
 // A global setting byte that every new query shape takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box_2;
@@ -17828,18 +17533,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 
 // @f4 0x140998b50
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_Cone_5 {
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-	NiPoint3 operator+(const NiPoint3& a_other) const { return NiPoint3(x + a_other.x, y + a_other.y, z + a_other.z); }
-	NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
-	float SqrLength() const { return x * x + y * y + z * z; }
-};
 
 // A global setting byte that every new query shape takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box_2;
@@ -17944,18 +17637,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 
 // @f4 0x140998c60
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_HalfSpace_5 {
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-	NiPoint3 operator+(const NiPoint3& a_other) const { return NiPoint3(x + a_other.x, y + a_other.y, z + a_other.z); }
-	NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
-	float SqrLength() const { return x * x + y * y + z * z; }
-};
 
 // A global setting byte that every new query shape takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box_2;
@@ -18058,18 +17739,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 
 // @f4 0x140998d70
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_Point_5 {
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-	NiPoint3 operator+(const NiPoint3& a_other) const { return NiPoint3(x + a_other.x, y + a_other.y, z + a_other.z); }
-	NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
-	float SqrLength() const { return x * x + y * y + z * z; }
-};
 
 // A global setting byte that every new query shape takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box_2;
@@ -18168,18 +17837,6 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 
 // @f4 0x140998e80
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Box_Sphere_5 {
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-	NiPoint3 operator+(const NiPoint3& a_other) const { return NiPoint3(x + a_other.x, y + a_other.y, z + a_other.z); }
-	NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
-	float SqrLength() const { return x * x + y * y + z * z; }
-};
 
 // A global setting byte that every new query shape takes as its flag.
 extern unsigned char CombatMathUtilities_ShapeT_uiShapeType_Box_2;

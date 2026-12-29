@@ -2,6 +2,8 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "shared/TESChildCell.h"
+#include "shared/TESDataHandler.h"
 
 class MemoryManager {
 public:
@@ -194,9 +196,6 @@ struct TESForm {
   char pad18[8];
   bool IsDeleted() const { return (formFlags >> 5) & 1; }
 };
-struct TESChildCell {
-  virtual TESObjectCELL *GetSaveParentCell() const;
-};
 struct BSNavmeshTriangle {
   unsigned short Vertices[3];
   unsigned short Triangles[3];
@@ -241,7 +240,6 @@ extern bool Pathing_GetPathingCell_TESObjectCELL(Pathing *self, TESObjectCELL *a
 extern Pathing *BSTSingletonSDMBase_pinstanceS_Pathing;
 extern bool BSNavmeshTriangleEdgePortal_IsValid(const BSNavmeshTriangleEdgePortal *self);
 extern const BSNavmeshTriangleDoorPortal *BSNavmesh_GetDoorPortalFromArray_2(const BSNavmesh *self, unsigned short aiDoorPortalIndex);
-class TESDataHandler;
 extern bool TESDataHandler_IsFormIDCreated(TESDataHandler *self, unsigned aiFormID);
 extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 

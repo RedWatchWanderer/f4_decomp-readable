@@ -22,6 +22,9 @@
 #include "shared/HandleRefObject.h"
 #include "shared/IFormFactory.h"
 #include "shared/ManagedObject.h"
+#include "Actor.h"
+#include "shared/BGSLocalizedString.h"
+#include "shared/DynamicMemoryManagementPol.h"
 
 // @f4 0x140338c10
 namespace ns_TESObjectCONT_lambda_3917b636_operator_call {
@@ -661,8 +664,6 @@ bool TESObjectCONT_CanActivate(void* owner, void* target, TESForm* form, bool ch
 
 // @f4 0x140339c60
 namespace ns_TESObjectCONT_GetActivateText {
-class Actor;
-class BGSLocalizedString;
 class ExtraLock;
 class PlayerCharacter;
 class TESForm;
@@ -683,9 +684,6 @@ extern char const *TESFullName_GetFullName_TESForm(class TESForm const *apObj);
 extern bool TESObjectREFR_HasObjectId(TESObjectREFR const *self, unsigned int aId,
                           bool abSkipRefHandleCheck);
 extern char const *BGSLocalizedString_QString(BGSLocalizedString const *self);
-class BGSLocalizedString {
-  const char *data;
-};
 class TESForm {
 public:
   char record[20];
@@ -712,7 +710,6 @@ extern PlayerCharacter *pPlayer_2;
 extern const char *sContainerActivate_uValue_str, *sTakeAll_uValue_str, *sStealFrom_uValue_str,
     *sUnlock_uValue_str, *sSearch_uValue_str, *sEmpty_uValue_str;
 extern Setting *pLockLevelNames[];
-class DynamicMemoryManagementPol;
 template <class T, int Max, class Policy> class BSStringT {
 public:
   T *text;

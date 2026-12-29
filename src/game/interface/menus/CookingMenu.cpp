@@ -19,6 +19,11 @@
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/SortedRange.h"
+#include "shared/SWFToCodeFunctionHandler.h"
+#include "shared/BSInputEventUser.h"
+#include "NiAVObject.h"
+#include "TESObjectREFR.h"
+#include "TESForm.h"
 
 // @f4 0x140b10bd0
 namespace ns_CookingMenu_lambda_3917b636_operator_call {
@@ -56,19 +61,7 @@ bool CookingMenu_lambda_4b841932_operator_call(void* context, ManagedObject* con
 
 // @f4 0x140b10c70
 namespace ns_CookingMenu_ctor {
-class __declspec(novtable) SWFToCodeFunctionHandler
-{
-public:
-    virtual void Dummy0();
-    uint64_t field08;
-};
 
-class __declspec(novtable) BSInputEventUser
-{
-public:
-    virtual void Dummy1();
-    uint64_t field18;
-};
 
 class GameMenuBase_ExamineMenu_ctor_WorkbenchMenuBase : public SWFToCodeFunctionHandler, public BSInputEventUser
 {
@@ -387,7 +380,6 @@ namespace BSContainer {
     };
 }
 
-class NiAVObject;
 class BGSKeyword;
 class BGSConstructibleObject;
 
@@ -585,7 +577,6 @@ namespace ns_CookingMenu_lambda_2dae0f16_operator_call {
 // src: PC_PDB_2019 0x140b11c90
 // CookingMenu.cpp: the predicate that collects a recipe form and its keywords.
 
-class TESObjectREFR;
 class TESForm;
 
 extern "C" {
@@ -816,7 +807,6 @@ uint32_t CookingMenu_lambda_c5bc5cb9_operator_call(char* arg0, char* arg1)
 
 // @f4 0x140b12070
 namespace ns_CookingMenu_lambda_139aa64f_operator_call {
-class TESForm;
 
 // src: PC_PDB_2019 (TESFullName::GetFullName)
 class TESFullName
@@ -1152,7 +1142,6 @@ bool CookingMenu_lambda_3ee5db9e_helper_func_cdecl(EventSink* sink)
 namespace ns_AddUnique_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator {
 // src: PC_PDB_2019 0x140b12ca0
 
-class NiAVObject;
 class BGSKeyword;
 
 template <class T, class U>
@@ -1225,7 +1214,6 @@ template unsigned int AddUnique<KeywordPair, BSTArrayHeapAllocator>(
 namespace ns_ArrayPartitionRecursive_BGSConstructibleObject {
 // src: PC_PDB_2019 0x140b12d60
 
-class TESForm;
 
 class TESFullName {
 public:
@@ -1310,7 +1298,6 @@ template unsigned int ArrayPartitionRecursive<BGSConstructibleObject*, Construct
 namespace ns_ArrayPartitionRecursive_lambda_49c371bf {
 // src: PC_PDB_2019 0x140b12eb0
 
-class NiAVObject;
 
 class BGSKeyword {
 public:
@@ -1473,7 +1460,6 @@ void ArrayQuickSortRecursive_lambda_139aa64f(SortedRange* range, void* items, un
 
 // @f4 0x140b13310
 namespace ns_BSTArray_ConstructItems_WorkbenchMenuBase_ModChoiceData {
-class TESForm;
 class TESBoundObject;
 class BGSPerk;
 class BGSConstructibleObject;

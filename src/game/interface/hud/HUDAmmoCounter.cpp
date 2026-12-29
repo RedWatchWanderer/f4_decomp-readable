@@ -27,6 +27,12 @@
 #include "shared/RegistryKey.h"
 #include "shared/SinkFlag.h"
 #include "shared/SinkLock.h"
+#include "BSTEventSource.h"
+#include "shared/BSTValueEvent.h"
+#include "BSTEventSink.h"
+#include "WEAPON_STATE.h"
+#include "shared/BSTValueRequestEvent.h"
+#include "shared/BSGFxDisplayObject.h"
 
 // @f4 0x140a0e4d0
 namespace ns_HUDAmmoCounter_lambda_3763db3e_ctor {
@@ -102,7 +108,6 @@ template <class T> struct EventData {
   } current;
   bool received;
 };
-enum WEAPON_STATE : unsigned;
 enum CrosshairMode : unsigned;
 class HUDComponentBase {
 public:
@@ -1278,14 +1283,6 @@ struct AmmoCountCalculation {
     }
 };
 
-// Base UI display object (0x50 bytes, verified from HUDAmmoCounter ctor 0x140a0e530).
-struct BSGFxDisplayObject {
-    void* vftable;
-    uint64_t movieImpl;
-    uint64_t gfxValue[5];
-    uint64_t parentObject;
-    uint64_t displayState[2];
-};
 
 // Base HUD component (0xf8 bytes, verified from HUDAmmoCounter ctor 0x140a0e530).
 struct HUDComponentBase : public BSGFxDisplayObject {
@@ -1599,14 +1596,6 @@ struct ValueCalculation {
     }
 };
 
-// Base UI display object (0x50 bytes, verified from HUDAmmoCounter ctor 0x140a0e530).
-struct BSGFxDisplayObject {
-    void* vftable;
-    uint64_t movieImpl;
-    uint64_t gfxValue[5];
-    uint64_t parentObject;
-    uint64_t displayState[2];
-};
 
 // Base HUD component (0xf8 bytes, verified from HUDAmmoCounter ctor 0x140a0e530).
 struct HUDComponentBase : public BSGFxDisplayObject {
@@ -4939,7 +4928,6 @@ void ObjectStub::BSTEventSource_PlayerWeaponReloadEvent_dtor()
 
 // @f4 0x140a13b20
 namespace ns_BSTValueEventSink_PlayerAmmoCountEvent_dtor {
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
@@ -6357,7 +6345,6 @@ extern "C" Cls* BSTCachedCalculation_lambda_ffbf4f07_operator_call(Cls* self)
 // @f4 0x140a14cf0
 namespace ns_BSTEventSink_HUDExplosiveAmmoCounterData_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -6391,7 +6378,6 @@ void* BSTEventSink<HUDExplosiveAmmoCounterData>::BSTEventSink_HUDExplosiveAmmoCo
 // @f4 0x140a14d40
 namespace ns_BSTEventSink_PlayerAmmoCountEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -6438,7 +6424,6 @@ struct CrosshairModeEventSink : BSTEventSink<PlayerCrosshairModeEvent>
     CrosshairModeEventSink* BSTEventSink_PlayerCrosshairModeEvent_scalar_deleting_dtor(uint32_t deletionFlags);
 };
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -6463,7 +6448,6 @@ CrosshairModeEventSink* CrosshairModeEventSink::BSTEventSink_PlayerCrosshairMode
 // @f4 0x140a14de0
 namespace ns_BSTEventSink_PlayerSetWeaponStateEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -6497,7 +6481,6 @@ void* BSTEventSink<PlayerSetWeaponStateEvent>::BSTEventSink_PlayerSetWeaponState
 // @f4 0x140a14e30
 namespace ns_BSTEventSink_PlayerWeaponReloadEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -6576,7 +6559,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
@@ -6694,7 +6676,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
@@ -7727,19 +7708,9 @@ public:
     bool hasValue;       // +0x08
 };
 
-template <class T>
-class BSTValueEvent {
-public:
-    BSTOptional<T> OptionalValue;
-};
 
 class PlayerAmmoCountEvent : public BSTValueEvent<PlayerAmmoCounts> {};
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 template <class T>
 class BSTValueEventSink : public BSTEventSink<T> {
@@ -7812,19 +7783,9 @@ public:
     bool hasValue;       // +0x04
 };
 
-template <class T>
-class BSTValueEvent {
-public:
-    BSTOptional<T> OptionalValue;
-};
 
 class PlayerCrosshairModeEvent : public BSTValueEvent<CrosshairMode> {};
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 template <class T>
 class BSTValueEventSink : public BSTEventSink<T> {
@@ -7873,7 +7834,6 @@ inline bool IsActionSet(CopyEventDataAction eActionFlag, CopyEventDataAction eFl
     return (static_cast<uint8_t>(eMasked) & static_cast<uint8_t>(eMasked)) != 0;
 }
 
-enum WEAPON_STATE { kWeaponStateSheathed = 0 };
 
 template <class T>
 class BSTOptional {
@@ -7897,19 +7857,9 @@ public:
     bool hasValue;       // +0x04
 };
 
-template <class T>
-class BSTValueEvent {
-public:
-    BSTOptional<T> OptionalValue;
-};
 
 class PlayerSetWeaponStateEvent : public BSTValueEvent<WEAPON_STATE> {};
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 template <class T>
 class BSTValueEventSink : public BSTEventSink<T> {
@@ -9452,19 +9402,8 @@ enum BSEventNotifyControl {
     BSEventNotifyControl_Stop = 1
 };
 
-template <class Event>
-class BSTEventSource;
 
-// Receives events of one type.  src: RTTI
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(Event& event, BSTEventSource<Event>* source) = 0;
-};
 
-template <class T0>
-class BSTValueRequestEvent;
 class PlayerAmmoCountEvent;
 
 namespace BSTGlobalEvent {

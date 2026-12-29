@@ -5,6 +5,7 @@
 #include "havok_base.h"
 #include "hkAabb16.h"
 #include "hkcdRay.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1417a0130
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -49,7 +50,6 @@ template <class I, class D, class Bounds> class hknpHybridAabbTree {
 };
 typedef hknpHybridAabbTree<unsigned, unsigned, hkAabb16> BroadPhaseTree;
 typedef hkHandle<unsigned short, 0xffff, struct hknpMaterialIdDiscriminant> hknpMaterialId;
-struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {};
 class hknpShape;
 class hknpBody {
   public:
@@ -165,7 +165,6 @@ namespace hknpShapeType {
 enum Enum : int;
 }
 class hknpShapeSignals;
-class hkcdVertex;
 struct hkcdGsk {
     struct Cache;
 };
@@ -208,9 +207,6 @@ class __declspec(align(16)) hknpShape : public hkReferencedObject {
                          const hknpShapeQueryInfo &, hknpCollisionQueryCollector *) const;
 };
 
-struct __declspec(align(16)) hknpInplaceTriangleShape {
-    unsigned char m_buffer[240];
-};
 
 struct hknpShapeQueryInterface {
     static __forceinline void castRay(hknpCollisionQueryContext *context, const hknpRayCastQuery &query,

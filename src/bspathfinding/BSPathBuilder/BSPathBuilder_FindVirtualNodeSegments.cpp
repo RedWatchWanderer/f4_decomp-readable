@@ -6,6 +6,9 @@
 #include "BSIntrusiveRefCounted.h"
 #include <new>
 #include <limits.h>
+#include "shared/BSPathingRequest.h"
+#include "shared/MovementMessage.h"
+#include "shared/IPathBuilder.h"
 
 // The two location calls take the receiver first. The shared layout has no methods.
 extern bool BSPathingLocation_ResolveNavMeshInfoOnly(BSPathingLocation *self);
@@ -84,7 +87,6 @@ class BSNavmeshInfo {
     }
 };
 
-class BSPathingRequest;
 template <> class BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> {
   public:
     BSPathingRequest *pPtr;
@@ -97,7 +99,6 @@ template <> class BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRef
     BSPathingSolution *operator->() const { return pPtr; }
 };
 
-class MovementMessage;
 template <> class BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount> {
   public:
     MovementMessage *pPtr;
@@ -145,10 +146,6 @@ class BSPathingSolution : public BSIntrusiveRefCounted {
     int iFirstLoadedVirtualNodeIndex, iLastLoadedVirtualNodeIndex;
 };
 
-class IPathBuilder {
-  public:
-    virtual ~IPathBuilder();
-};
 
 class BSPathBuilder : public IPathBuilder {
     BSPathingLocation StartLocation;

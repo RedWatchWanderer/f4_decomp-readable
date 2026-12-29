@@ -15,6 +15,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/Part.h"
+#include "shared/BSGFxShaderFXTarget.h"
 
 // @f4 0x140bbb9d0
 namespace ns_StartMenuBase_lambda_3917b636_operator_call {
@@ -102,7 +103,6 @@ extern UISaveLoadManager* BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
 // Whether the game's audio is ready.  src: reasoned
 extern bool Main_bGameDataLoaded;
 
-class BSGFxShaderFXTarget;
 
 // The Scaleform callback side of a menu.  src: PC_PDB_2019 (class name and virtual order)
 class SWFToCodeFunctionHandler {

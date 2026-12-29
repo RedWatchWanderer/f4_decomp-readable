@@ -10,6 +10,9 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include <new>
+#include "shared/NiBinaryStream.h"
+#include "NiPointer.h"
+#include "NiObjectNET.h"
 
 // @f4 0x141c5d0f0
 namespace ns_NiPSysEmitterCtlr_LoadBinary {
@@ -127,26 +130,7 @@ class bhkNPCollisionObject;
 class NiCloningProcess;
 class NiStream;
 
-// Gamebryo's base object: its virtual slots 00-1F after CommonLibF4 NiObject.h and NiRefObject.h.
-// Gamebryo's binary stream (layout after CommonLibF4 NiBinaryStream.h).
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual size_t DoWrite(const void* buffer, size_t bytes);   // src: CommonLibF4 NiBinaryStream.h, slot 06
 
-    // Writes the bytes and advances the stream's position by what was written.
-    void Write(const void* buffer, size_t bytes) { absoluteCurrentPos += DoWrite(buffer, bytes); }
-
-    size_t absoluteCurrentPos;   // src: CommonLibF4 NiBinaryStream.h
-};
-
-class BSFixedString;
 
 // Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
@@ -229,7 +213,6 @@ namespace ns_NiPSysEmitterCtlr_CreateObject {
 // The calling thread's current allocation context id.
 extern __declspec(thread) uint32_t etMemContextS;
 
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -1192,13 +1175,6 @@ public:
     bool IsKindOf(const NiRTTI* type) const { return GetRTTI()->IsKindOf(type); }
 };
 
-template <class T> class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 class NiInterpolator : public NiObject {
     float m_fLastTime;
@@ -1236,7 +1212,6 @@ private:
 };
 
 class NiBlendFloatInterpolator : public NiBlendInterpolator {};
-class NiObjectNET;
 
 class NiTimeController : public NiObject {
     unsigned short m_flags;

@@ -17,6 +17,10 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "BaseFormComponent.h"
+#include "shared/BGSLocalizedString.h"
+#include "shared/NiColorA.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x1404883f0
 namespace ns_TESWaterForm_lambda_3763db3e_ctor {
@@ -1238,31 +1242,13 @@ int TESWaterForm_GetNoiseTextureName(uint8_t* object, uint32_t index)
 
 // @f4 0x14048a7c0
 namespace ns_TESWaterForm_SetNoiseTextureName {
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
-// Field names below are guesses; only the size matters here.
-class TESForm : public BaseFormComponent {
-    void* pSourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t usInGameFormFlags;
-    uint8_t cFormType;
-};
 
-class BGSLocalizedString {
-    const char* pData;
-};
 
 class TESFullName : public BaseFormComponent {
     BGSLocalizedString cFullName;
 };
 
-struct NiColorA {
-    float r, g, b, a;
-};
 
 class BSFixedString {
 public:
@@ -1534,10 +1520,6 @@ namespace ns_TESWaterForm_SetWaterMaterial {
 extern "C" void BSMaterialManager_UnregisterMaterial(void* manager, void* ptr);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
 
-struct RefCounted {
-    uint64_t unk00;
-    volatile long refCount;
-};
 
 extern "C" void TESWaterForm_SetWaterMaterial(void* self, RefCounted* value)
 {
@@ -2362,15 +2344,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESWaterForm()
 
 // @f4 0x1429ce8a0
 namespace ns_init_TESWaterForm_iWaterNoiseResolution {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <new>
 #include <emmintrin.h>
+#include "shared/CbBase.h"
 
 // @f4 0x14265b980
 namespace ns_bnet_UnlinkAccountFlow_ctor {
@@ -424,10 +425,6 @@ struct GlobalInfo
 };
 enum AuthScheme { kAuthSchemeNone };
 enum Platform { kPlatformNone };
-struct CbBase
-{
-    virtual ~CbBase() {}
-};
 
 namespace bnet_std
 {

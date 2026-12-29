@@ -8,6 +8,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "NiPoint4.h"
 
 // @f4 0x141cc7af0
 namespace ns_BSOcclusionBox_CreateClone {
@@ -193,11 +194,6 @@ struct __declspec(align(8)) NiPoint3A : NiPoint3
 {
 };
 
-union __declspec(align(16)) NiPoint4
-{
-    __m128 v;
-    float m_pt[4];
-};
 
 
 enum BSMBCullResult  // src: PDB 1.10.155

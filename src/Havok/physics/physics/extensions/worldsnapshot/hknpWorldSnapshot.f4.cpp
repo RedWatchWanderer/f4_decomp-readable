@@ -5,13 +5,13 @@
 #include "havok_base.h"
 #include "hkAabb16.h"
 #include <new>
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141dd7e10
 namespace ns_hknpWorldSnapshot_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141dd7e10 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-class hkFinishLoadedObjectFlag { public: int unk00; };
 
 class hkReferencedObject
 {
@@ -54,14 +54,6 @@ extern "C" {
     extern char hkContainerHeapAllocator_s_alloc[];
 }
 
-class hkMemoryAllocator {
-public:
-    virtual void f00();
-    virtual void f08();
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 struct hkContainerHeapAllocator {
     static __forceinline hkMemoryAllocator& get() {
@@ -69,60 +61,9 @@ struct hkContainerHeapAllocator {
     }
 };
 
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject {
-public:
-    virtual void vfn08();
-    virtual void vfn10();
-    virtual void deleteThis() const;
 
-    union {
-        long m_refCountAndSize;
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-    };
 
-    __forceinline void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long oldVal;
-            long nextVal;
-            do {
-                oldVal = m_refCountAndSize;
-                nextVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xFFFF);
-            } while (_InterlockedCompareExchange(const_cast<long*>(&m_refCountAndSize), nextVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(nextVal) == 0) {
-                deleteThis();
-            }
-        }
-    }
-};
-
-template <class T>
-class hkRefPtr {
-public:
-    T* m_pntr;
-
-    __forceinline ~hkRefPtr() {
-        if (m_pntr) {
-            m_pntr->removeReference();
-        }
-        m_pntr = 0;
-    }
-
-    __forceinline T* operator->() const { return m_pntr; }
-};
-
-class hkStringPtr {
-public:
-    const char* m_stringAndFlag;
-    ~hkStringPtr();
-};
 
 template <class T>
 struct hkPodArray {
@@ -174,7 +115,6 @@ struct hkObjectArray {
     }
 };
 
-class hknpShape : public hkReferencedObject {};
 class hkpConstraintData : public hkReferencedObject {};
 
 struct hknpWorldCinfo {
@@ -188,15 +128,7 @@ struct hknpWorldCinfo {
     ~hknpWorldCinfo();
 };
 
-struct hknpBody {
-    uint8_t m_prefix[0x48];
-    hknpShape* m_shape;
-    uint8_t m_suffix[0x40];
-};
 
-struct hknpMotion {
-    uint8_t m_data[0x80];
-};
 
 struct hknpConstraintCinfo {
     hkRefPtr<hkpConstraintData> m_constraintData;
@@ -256,28 +188,8 @@ typedef hkHandle<unsigned int, 2147483647, struct hknpBodyIdBaseDiscriminant> hk
 typedef hkHandle<unsigned int, 2147483647, struct hknpMotionIdBaseDiscriminant> hknpMotionIdBase;
 typedef hkHandle<unsigned int, 2147483647, struct hknpConstraintIdDiscriminant> hknpConstraintId;
 
-// src: PDB 1.10.155 (the body id handle)
-struct hknpBodyId : hknpBodyIdBase
-{
-};
 
-// src: PDB 1.10.155 (the motion id handle)
-struct hknpMotionId : hknpMotionIdBase
-{
-};
 
-// src: PDB 1.10.155 (the base and the members up to the size)
-class hknpShape : public hkReferencedObject
-{
-public:
-    unsigned short m_flags;
-    unsigned char m_numShapeKeyBits;
-    unsigned char m_dispatchType;
-    float m_convexRadius;
-    unsigned __int64 m_userData;
-    void* m_properties;
-    unsigned char m_gap28[8];
-};
 
 // src: PDB 1.10.155 (the base)
 class hkLocalFrame : public hkReferencedObject
@@ -316,27 +228,6 @@ public:
     unsigned int isValid() const { return m_flags & 3; }
 };
 
-// src: PDB 1.10.155 (the members and the size, 0x80)
-class hknpMotion
-{
-public:
-    hkVector4f m_centerOfMassAndMassFactor;
-    hkQuaternionf m_orientation;
-    hkHalf m_inverseInertia[4];
-    hknpBodyId m_firstAttachedBodyId;
-    unsigned int m_solverId;
-    hkHalf m_linearVelocityCage[3];
-    hkHalf m_integrationFactor;
-    unsigned short m_motionPropertiesId;
-    hkHalf m_maxLinearAccelerationDistancePerStep;
-    hkHalf m_maxRotationToPreventTunneling;
-    unsigned char m_cellIndex;
-    unsigned char m_spaceSplitterWeight;
-    hkVector4f m_linearVelocity;
-    hkVector4f m_angularVelocity;
-    hkVector4f m_previousStepLinearVelocity;
-    hkVector4f m_previousStepAngularVelocity;
-};
 
 // src: PDB 1.10.155 (the base)
 class hkpConstraintData : public hkReferencedObject
@@ -394,13 +285,6 @@ class hknpShapeTagCodec : public hkReferencedObject
 {
 };
 
-// src: PDB 1.10.155 (the enumeration)
-struct hknpContactSolverType
-{
-    enum Enum
-    {
-    };
-};
 
 // src: PDB 1.10.155 (the members and the simulation type)
 struct hknpWorldCinfo

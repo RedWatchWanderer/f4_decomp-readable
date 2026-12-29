@@ -18,6 +18,11 @@
 #include "shared/RefStub.h"
 #include "shared/ScriptArrayCallbackFunction.h"
 #include "shared/ThreadScrapAllocatorCopy.h"
+#include "TESObjectREFR.h"
+#include "shared/FixedLengthMemoryManagementPol.h"
+#include "shared/RefCounted.h"
+#include "MemoryManager.h"
+#include "BSTEventSink.h"
 
 // @f4 0x141307560
 namespace ns_BGSGameScriptFragmentEventHandler_lambda_3917b636_operator_call {
@@ -475,7 +480,6 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-class TESObjectREFR;
 class ScrapHeap;
 
 namespace BSScript
@@ -1054,7 +1058,6 @@ public:
     virtual const char* GetFormEditorID() const; // slot 58 (+0x1d0)
 };
 
-class FixedLengthMemoryManagementPol;
 
 template <class T, int N, class P> class BSStringT
 {
@@ -1231,11 +1234,6 @@ bool BGSGameScriptFragmentEventHandler_lambda_05bb950d_operator_call(unsigned in
 
 // @f4 0x141309c90
 namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptFragmentEventHandler {
-// A pooled string handle.
-struct BSFixedString
-{
-    const char* data;                // 0x00
-};
 
 // Returns the handle's text.
 const char* BSFixedString_QString(const BSFixedString* string);
@@ -1473,11 +1471,6 @@ Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptFragmen
 
 // @f4 0x14130a320
 namespace ns_BSScript_Internal_CreateVarFromValue_BGSRefAlias {
-// A pooled string handle.
-struct BSFixedString
-{
-    const char* data;                // 0x00
-};
 
 // Returns the handle's text.
 const char* BSFixedString_QString(const BSFixedString* string);
@@ -4675,10 +4668,6 @@ namespace ns_std_Func_impl_dtor_SingleObjectRefrHandleArgument {
 extern "C" void* std_Func_impl_vftable_SingleObjectRefrHandleArgument;
 extern "C" void* std_Func_base_vftable_BSScrapArray;
 
-struct RefCounted {
-    void* vtable;
-    volatile long refCount;
-};
 
 struct Cls {
     void* vtable;
@@ -4829,7 +4818,6 @@ bool PackStruct(const Src& src, VarArray& outArr) {
 // @f4 0x14130f860
 namespace ns_BSTEventSink_TESPackageEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -4863,7 +4851,6 @@ void* BSTEventSink<TESPackageEvent>::BSTEventSink_TESPackageEvent_scalar_deletin
 // @f4 0x14130f8b0
 namespace ns_BSTEventSink_TESPerkEntryRunEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -4897,7 +4884,6 @@ void* BSTEventSink<TESPerkEntryRunEvent>::BSTEventSink_TESPerkEntryRunEvent_scal
 // @f4 0x14130f900
 namespace ns_BSTEventSink_TESQuestStageEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -4931,7 +4917,6 @@ void* BSTEventSink<TESQuestStageEvent>::BSTEventSink_TESQuestStageEvent_scalar_d
 // @f4 0x14130f950
 namespace ns_BSTEventSink_TESSceneActionEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -4964,13 +4949,11 @@ void* BSTEventSink<TESSceneActionEvent>::BSTEventSink_TESSceneActionEvent_scalar
 
 // @f4 0x14130f9a0
 namespace ns_BSTEventSink_TESSceneEvent_scalar_deleting_dtor {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int*);
 void MemoryManager_Deallocate(MemoryManager*, void*, int);
 struct TESSceneEvent;
-template <class T> struct BSTEventSink { virtual ~BSTEventSink(); };
 extern void* BSTEventSink_TESSceneEvent_vftable[];
 struct SceneSink { void* vtable; };
 SceneSink* BSTEventSink_TESSceneEvent_scalar_deleting_dtor(SceneSink* sink, unsigned char flags) {
@@ -4986,7 +4969,6 @@ SceneSink* BSTEventSink_TESSceneEvent_scalar_deleting_dtor(SceneSink* sink, unsi
 // @f4 0x14130f9f0
 namespace ns_BSTEventSink_TESScenePhaseEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -5020,7 +5002,6 @@ void* BSTEventSink<TESScenePhaseEvent>::BSTEventSink_TESScenePhaseEvent_scalar_d
 // @f4 0x14130fa40
 namespace ns_BSTEventSink_TESTopicInfoEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -5054,7 +5035,6 @@ void* BSTEventSink<TESTopicInfoEvent>::BSTEventSink_TESTopicInfoEvent_scalar_del
 // @f4 0x14130fa90
 namespace ns_BSTEventSink_TerminalMenuItemRunEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);

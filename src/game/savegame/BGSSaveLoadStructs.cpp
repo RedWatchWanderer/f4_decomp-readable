@@ -29,6 +29,12 @@
 #include "shared/SortedRange.h"
 #include "shared/Sorter.h"
 #include "shared/ValueChainNode.h"
+#include "shared/BGSChangeFlags.h"
+#include "ENUM_FORM_ID.h"
+#include "BSTArray_inst.h"
+#include "TESForm.h"
+#include "shared/Less.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x140cff3f0
 namespace ns_BGSSaveLoadStructs_lambda_3917b636_operator_call {
@@ -804,10 +810,6 @@ namespace ns_BGSSaveLoadStatsMap_SaveForm {
 
 class LocalBGSSaveFormBuffer;
 
-class BGSChangeFlags {
-public:
-    uint32_t uiFlags;
-};
 
 class TESForm {
 public:
@@ -836,9 +838,6 @@ public:
     uint8_t cFormType;
 };
 
-enum ENUM_FORM_ID {
-    FORM_ID_NONE = 0
-};
 
 class LocalBGSSaveFormBuffer {
 public:
@@ -1352,19 +1351,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // The saved changes of one form.  src: RTTI; layout src: reasoned (16 bytes, 8-byte aligned)
 class BGSFormChanges {
@@ -1472,19 +1458,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // The saved changes of one form.  src: RTTI; layout src: reasoned (16 bytes, 8-byte aligned)
 class BGSFormChanges {
@@ -1555,13 +1528,7 @@ void FormChangesTable::BSTScatterTableBase_ForEachImpl_GatherUnloadedFormsFuncto
 namespace ns_BSTScatterTableKernel_GetAt_BGSSaveLoadStructs {
 // src: PC_PDB_2019 0x140d02a20
 
-struct TESForm {
-    unsigned char data[32];
-};
 
-enum BGSChangeFlags : unsigned int {
-    kChangeNone = 0
-};
 
 struct BGSSaveLoadBaseObjectStats {
     TESForm* pBaseObject;       // +0x00
@@ -1725,8 +1692,6 @@ void QuickSort_BGSChangeFlagStats(CountedList* list, void* key) {
 
 // @f4 0x140d02ce0
 namespace ns_QuickSort_BGSChangeFlagStats_BSTArrayHeapAllocator {
-// The empty ordering functor passed by address.  src: reasoned name
-struct Less {};
 
 // An array sorted in place; the element count sits at +0x10.  src: reasoned name
 struct SortedArray {
@@ -1789,8 +1754,6 @@ void QuickSort_BGSSaveLoadBaseObjectStats(SortList* list, void* context)
 
 // @f4 0x140d02de0
 namespace ns_QuickSort_BGSSaveLoadBaseObjectStats_BSScrapArrayAllocator {
-// The empty ordering functor passed by address.  src: reasoned name
-struct Less {};
 
 // An array sorted in place; the element count sits at +0x18.  src: reasoned name
 struct SortedArray {
@@ -2597,9 +2560,6 @@ public:
 
 struct Entry;
 
-struct NoOpPreviousValueFunctor
-{
-};
 
 struct Kernel
 {
@@ -3549,14 +3509,6 @@ void Array::BSTArray_BGSChangeFlagStats_BSTArrayHeapAllocator_InitialReserve(uin
 
 // @f4 0x140d053e0
 namespace ns_BSTArray_BGSSaveLoadBaseObjectStats_BSScrapArrayAllocator_InitialReserve {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {

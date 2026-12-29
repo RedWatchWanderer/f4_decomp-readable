@@ -7,6 +7,10 @@
 #include <stdint.h>
 #include "NiRefObject.h"
 #include "shared/DispatchObject.h"
+#include "NiObject.h"
+#include "NiPointer.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // @f4 0x141cd4660
 namespace ns_BSNiNode_CreateClone {
@@ -149,17 +153,8 @@ void BSNiNode_dtor(DispatchObject* self)
 
 // @f4 0x141cd4a40
 namespace ns_BSNiNode_SetNewName {
-class NiObject : public NiRefObject {};
 class NiTimeController;
 class NiExtraDataContainer;
-template<class T> class NiPointer { public: T* m_pObject; };
-class NiObjectNET : public NiObject {
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
-class NiAVObject : public NiObjectNET {};
 class NiNode : public NiAVObject {};
 class BSNiNode {
 public:

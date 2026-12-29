@@ -18,6 +18,16 @@
 #include "shared/NiRefObj.h"
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "shared/OwnerStandIn.h"
+#include "shared/HandleRefObject.h"
+#include "TESObjectREFR.h"
+#include "BSPointerHandle.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
+#include "BSTArray_inst.h"
+#include "shared/ContainerObject.h"
+#include "shared/BGSPackageDataList.h"
 
 // @f4 0x1406ae3c0
 namespace ns_BGSPackageDataObjectList_lambda_3763db3e_ctor {
@@ -321,24 +331,7 @@ Handle Object::ObjectListItem_GetRefOrContainer()
 
 // @f4 0x1406ae7f0
 namespace ns_ObjectListItem_GetObjectA {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    __declspec(nothrow) virtual void DeleteThis();
 
-    volatile long m_uiRefCount;  // 08
-};
-
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 // src: modding community (TESObjectREFR::baseForm at +0xE0)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -358,22 +351,6 @@ public:
     uint32_t handle;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const ObjectRefHandle& a_handle, NiPointer<TESObjectREFR>& a_refOut) throw();  // LookupReferenceByHandle
 
@@ -516,7 +493,6 @@ public:
 };
 
 typedef BSUntypedPointerHandle<21, 5> UntypedHandle;
-template <class Object, class Handle> class BSPointerHandle : public Handle {};
 
 struct HandleEntry {
     UntypedHandle handle;
@@ -524,7 +500,6 @@ struct HandleEntry {
 };
 extern "C" HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 template <class Object, class Manager>
 class BSPointerHandleManagerInterface {
 public:
@@ -576,13 +551,6 @@ void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
 void BSTArrayHeapAllocator_ctor(void* allocator);
 
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
 
 // The handle value that points at nothing.  src: reasoned (.data)
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -653,7 +621,6 @@ bool ObjectListItem_operator_le(const Value& left, const Value& right)
 
 // @f4 0x1406aeb60
 namespace ns_ObjectListItem_SaveGame {
-class HandleManager;
 class ObjectListItem;
 
 template <int IndexBits, int AgeBits>
@@ -675,13 +642,6 @@ private:
     long refCountAndHandle;
 };
 
-class TESForm {
-protected:
-    virtual ~TESForm();
-
-private:
-    uint8_t formData[0x18];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class TESBoundObject : public TESForm {};
@@ -864,12 +824,6 @@ struct SourceObject
     uint32_t unk30;
 };
 
-struct ContainerObject
-{
-    void* vtable;
-    uint8_t unk08[0x28];
-    uint32_t unk30;
-};
 
 extern "C" uint64_t* ObjectListIterInterface_Begin(ContainerObject* self, uint64_t* dest)
 {
@@ -1558,8 +1512,6 @@ void BGSPackageDataObjectList::InitLoadGame()
 
 // @f4 0x1406af7d0
 namespace ns_UnitTestBGSPackageDataObjectListFactory {
-class TESObjectREFR;
-struct BGSPackageDataList { char pad[0x20]; };
 struct IPackageDataBase {
 	virtual void Slot0();
 	virtual void Slot1();
@@ -2020,12 +1972,6 @@ bool BSTArray<ObjectListItem, BSTArrayHeapAllocator>::CopyTo<ObjectListItem, BST
 
 // @f4 0x1406b0060
 namespace ns_Find_ObjectListItem {
-struct HandleRefObject
-{
-    virtual void Unknown00();
-    virtual void DeleteThis();          // 0x08
-    volatile long refCount;
-};
 
 class Reference
 {
@@ -2301,12 +2247,6 @@ uint64_t BGSPackageDataObjectList_dtor(uint64_t arg1)
 
 // @f4 0x1406b0750
 namespace ns_ObjectListValidTargetFunctor_operator_call {
-struct HandleRefObject
-{
-    virtual void Unknown00();
-    virtual void DeleteThis();          // 0x08
-    volatile long refCount;
-};
 
 class Reference
 {
@@ -2353,7 +2293,6 @@ bool Owner::ObjectListValidTargetFunctor_operator_call(Holder* holder, Reference
 
 // @f4 0x1406b07c0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSPackageDataObjectList {
-class IPackageData;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -2387,7 +2326,6 @@ IBSTCreator<IPackageData>* AutoRegisterCreator_BGSPackageDataObjectList_ScalarDe
 
 // @f4 0x1406b0810
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageDataObjectList {
-class IPackageData;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -2421,7 +2359,6 @@ IBSTCreator<IPackageData>* AutoRegisterFactory_BSTDerivedCreator_BGSPackageDataO
 
 // @f4 0x1406b0860
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSPackageDataObjectList {
-class IPackageData;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -2530,7 +2467,6 @@ void* ObjectListItem_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
 
 // @f4 0x1406b09b0
 namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_Add {
-class TESObjectREFR;
 class TESBoundObject;
 
 // A handle's packed index/age bits.  src: PC_PDB_2019 (name)
@@ -2540,12 +2476,6 @@ public:
     uint32_t uiHandle;
 };
 
-// A typed handle to a game object.  src: PC_PDB_2019 (name)
-template <class T, class Handle>
-class BSPointerHandle {
-public:
-    Handle hHandle;
-};
 
 // A package target: both interfaces.  src: RTTI (vtables ??_7IAITarget@@6BIAIWorldLocationHandle@@@ / 6BIPackageData@@@)
 class IAITarget : public IAIWorldLocationHandle, public IPackageData {
@@ -2678,7 +2608,6 @@ bool ObjectListItem_Compare()
 namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_ConstructDefaultItems {
 class IPackageDataAIWorldLocationHandle : public IAIWorldLocationHandle, public IPackageData {};
 class IAITarget : public IPackageDataAIWorldLocationHandle {};
-class TESForm;
 class ObjectRefHandle {
     unsigned value;
 public:
@@ -2835,15 +2764,7 @@ void ObjectListItem_InitItem()
 
 // @f4 0x1406b0c90
 namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_Insert {
-struct IAIWorldLocationHandle
-{
-    virtual void v0();
-};
 
-struct IPackageData
-{
-    virtual void p0();
-};
 
 struct ObjectListItem : public IAIWorldLocationHandle, public IPackageData
 {

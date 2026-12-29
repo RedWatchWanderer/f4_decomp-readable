@@ -5,12 +5,14 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "shared/BSTObjectArenaHeapAlloc.h"
+#include "Actor.h"
+#include "shared/BSPathingActorAttributes.h"
+#include "shared/AStarSearchBase.h"
 
 // @f4 0x1411ee870
 namespace ns_CombatPathingRequestMultiGoal_StartSearch {
 // src: PC_PDB_2019 0x1411ee870
 
-class Actor;
 class BSNavmesh;
 class BSNavmeshInfo;
 class BSPathingAvoidNodeArray;
@@ -173,15 +175,6 @@ public:
     unsigned short uiFlags;
 };
 
-class BSPathingActorAttributes {
-public:
-    float fRadius;
-    float fHeight;
-    float fFloatHeight;
-    BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount> spLockData;
-    unsigned int uiData;
-    unsigned char ucTraversalFlags;
-};
 
 class MovementActorAvoidanceParameters {
 public:
@@ -277,7 +270,6 @@ public:
     AStarNode<TNode, TLink>* pNextNode;
 };
 
-class AStarSearchBase : public BSIntrusiveRefCounted {};
 
 template <class T, class TAlloc, unsigned int UI_PAGE_SIZE>
 class BSTObjectArena : public TAlloc {

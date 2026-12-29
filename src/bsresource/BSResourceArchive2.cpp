@@ -22,6 +22,15 @@
 #include "shared/Member8_Object.h"
 #include "shared/PointerEntry.h"
 #include "shared/ResourceId.h"
+#include "BSReadWriteLock.h"
+#include "shared/FixedString.h"
+#include "BSTEventSink.h"
+#include "shared/RefPtr.h"
+#include "BSTEventSource.h"
+#include "shared/BSIntToType.h"
+#include "shared/Cursor.h"
+#include "BSNonReentrantSpinLock.h"
+#include "shared/PathPoint.h"
 
 // @f4 0x141b6f3f0
 namespace ns_BSResource_UnregisterArchiveRegisteredEventSink {
@@ -2122,9 +2131,6 @@ uint32_t BSResourceArchive2_lambda_3026cdb7_operator_call(Context* context)
 
 // @f4 0x141b72750
 namespace ns_BSResource_SDirectory2_Retrieve_ID {
-struct BSReadWriteLock {
-    uint32_t data[2];
-};
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
@@ -2431,10 +2437,6 @@ void BSResourceArchive2_lambda_427b6610_helper_func_cdecl(const char* name)
 
 // @f4 0x141b72c40
 namespace ns_BSBTreeFile_PGFSEDL_ClearEach_Archive2 {
-struct FixedString
-{
-    const char* text;
-};
 
 struct TableEntry
 {
@@ -2969,13 +2971,6 @@ struct ArchiveRegisteredEvent
 };
 }
 
-// Base of every event sink; only a vtable and the event type matter here.  src: PDB 1.10.155
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink() {}
-};
 
 typedef BSTEventSink<BSResource::ArchiveRegisteredEvent> ArchiveSink;
 
@@ -3550,14 +3545,8 @@ Table* BSTSmallIndexScatterTable_ctor(Table* self, uint16_t count)
 
 // @f4 0x141b73f60
 namespace ns_BSResource_Archive2_AsyncReaderStream_ctor_BSResourceArchive2 {
-struct BSFixedString;
 void BSFixedString_ctor(BSFixedString* string) throw();
 
-struct BSFixedString {
-    BSFixedString() throw() { BSFixedString_ctor(this); }
-
-    const char* data;
-};
 
 namespace BSResource {
 
@@ -4094,11 +4083,6 @@ Object* BSResource_Archive2_Index_Loose_ctor_BSResourceArchive2(Object* apThis, 
 
 // @f4 0x141b748a0
 namespace ns_BSResource_Archive2_Index_Loose_ctor_BSResourceArchive2_2 {
-// Reference-counted pointer member: its assignment operator keeps the count in
-// the header ahead of the pointee.
-struct RefPtr {
-    void* pointee;
-};
 
 // Assigns the reference-counted pointer member at offset 8 from another object.
 void BSFixedString_ctor_2(RefPtr* self, const RefPtr* rhs);
@@ -4761,13 +4745,6 @@ ChunkQueue::~ChunkQueue() {
 
 // @f4 0x141b75460
 namespace ns_BSResource_Archive2_AsyncReaderStream_dtor {
-class BSFixedString
-{
-public:
-    ~BSFixedString() throw();
-
-    const char* data;
-};
 
 struct RefStream
 {
@@ -5404,13 +5381,6 @@ Object* BSResource_Archive2_Index_Loose_operator_assign(Object* object, Object* 
 namespace ns_BSContainer_ArrayElementDeleter_operator_call_BSResource {
 struct Arg1;
 
-class BSFixedString
-{
-public:
-	~BSFixedString();
-
-	void* data;
-};
 
 struct Arg1
 {
@@ -6979,12 +6949,6 @@ class BSTSmartPointer {
 };
 
 enum BSEventNotifyControl : int;
-template <class Event> class BSTEventSource;
-template <class Event> class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 namespace BSBTreeFile {
 template <class Entry, class Key, unsigned PageSize> struct PGFSEDL {
@@ -7193,7 +7157,6 @@ extern "C" void BSResource_Archive2_Index_CursorInsert(void* self, void* a, void
 
 // @f4 0x141b77be0
 namespace ns_BSBTreeFile_BPTree_CursorInsertAt_Archive2 {
-template<int Value> struct BSIntToType {};
 
 namespace BSBTreeFile {
 class MemoryPager {
@@ -10012,7 +9975,6 @@ void Unknown::BSTEventSource_BSResource_Archive2_RegisteredEvent_Notify(const Un
 // @f4 0x141b7a3d0
 namespace ns_BSResource_SDirectory2_ThreadCursor_ProcessEvent {
 
-struct Cursor;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long slot);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned int milliseconds);
@@ -10033,9 +9995,6 @@ struct CursorArray {
     unsigned int reserved1;
 };
 
-struct BSNonReentrantSpinLock {
-    unsigned int uiLock;
-};
 
 struct ThreadCursor {
     virtual void* ProcessEvent(const ThreadEvent& arEvent, void* formal);
@@ -10897,11 +10856,6 @@ bool SmallArray::BSBTreeFile_PGFSEDL_TryInsertAt_Archive2(const Element* element
 
 // @f4 0x141b7bbe0
 namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_TryInsertAt {
-struct PathPoint {
-    float x;
-    float y;
-    float z;
-};
 
 struct PathBuffer {
     bool BSBTreeFile_PageBasics_BSResource_ID_4096_TryInsertAt(const PathPoint* point, void* data, uint32_t index);

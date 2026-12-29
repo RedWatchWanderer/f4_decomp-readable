@@ -7,6 +7,8 @@
 #include <stddef.h>
 #include <float.h>
 #include "shared/NiBinaryStream.h"
+#include "NiObject.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c35240
 namespace ns_NiBSplineData_LoadBinary {
@@ -354,10 +356,6 @@ namespace ns_NiBSplineData_GetCompactedValueDegree3 {
 // src: PC_PDB_2019 0x141c359d0 (NiBSplineData::GetCompactedValueDegree3)
 // src: PC_PDB_2019 0x141c35d40 (NiBSplineBasis<float, 3>::Compute)
 
-class NiObject : public NiRefObject
-{
-public:
-};
 
 template <class REAL, int DEGREE>
 class NiBSplineBasis
@@ -740,7 +738,6 @@ void NiStreamSaveBinary<short>(NiStream& stream, short* values, uint32_t count)
 
 // @f4 0x141c35cc0
 namespace ns_NiBSplineData_scalar_deleting_dtor {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern long NiRefObject_ms_uiObjects;

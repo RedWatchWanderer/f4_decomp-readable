@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "shared/MemoryHeap.h"
 
 // @f4 0x1424227f0
 namespace ns_Scaleform_Render_SIF_SIFFileImageSource_ctor {
@@ -55,22 +56,6 @@ extern void* const Scaleform_Render_SIF_SIFFileImageSource_vftable[];
 void Scaleform_Render_ImageData_freePlanes(void* data);
 void Scaleform_Render_FileImageSource_dtor(void* source);
 
-class MemoryHeap {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void* Alloc(unsigned __int64 size, const void* info);
-    virtual void* Realloc(void* memory, unsigned __int64 size);
-    virtual void Free(void* memory);
-};
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 

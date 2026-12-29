@@ -15,6 +15,11 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "shared/XMMATRIX.h"
+#include "IMovementInterface.h"
+#include "shared/SubgraphIdentifier.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x140d76000
 namespace ns_Actor_InitHavok {
@@ -1473,7 +1478,6 @@ struct ActorMovementData {
     NiPoint3 additiveRotation;
 };
 
-class BSFixedString;
 extern const BSFixedString FixedStrings_strSpeed;
 
 class BSAnimationGraphManager {
@@ -1530,7 +1534,6 @@ public:
     virtual bool GetGraphVariableImpl(const BSFixedString&, float&) const;
 };
 
-struct IMovementInterface;
 class MovementControllerAI {
 public:
     virtual ~MovementControllerAI();
@@ -2380,13 +2383,6 @@ class TESIdleForm;
 class PlayerCharacter;
 namespace BSStringPool { struct Entry; }
 
-class TESObjectREFR {
-public:
-    virtual ~TESObjectREFR();
-
-private:
-    char referenceData[0x108];
-};
 
 
 class ActorState {
@@ -2683,8 +2679,6 @@ bool Actor::SetSneaking(bool sneaking)
 
 // @f4 0x140db8940
 namespace ns_Actor_SetupTweenerForNextIdleTargetLocAndOrient_SubgraphIdentifier {
-class NiPoint3;
-struct SubgraphIdentifier;
 class ScrapHeap;
 
 class BSFixedString
@@ -2763,16 +2757,6 @@ struct IdleResultMovementData : IdleMovementData
     unsigned int idleFormID;
 };
 
-class TESForm
-{
-public:
-    unsigned int GetFormID() const { return formID; }
-
-private:
-    unsigned char baseFormFields[0x14];
-    unsigned int formID;
-    unsigned char formMetadata[0x8];
-};
 
 class TESIdleForm : public TESForm
 {
@@ -3241,13 +3225,10 @@ namespace BSClothUtils {
 }
 
 // src: symbol map
-struct BSTScatterTableDefaultKVStorage;
 // src: symbol map
 template <class K> struct BSTScatterTableDefaultHashPolicy;
 // src: symbol map
-template <class K, class V, class S> struct BSTScatterTableEntry;
 // src: symbol map
-template <class E> struct BSTScatterTableHeapAllocator;
 // src: symbol map
 template <class K, class V, class S, class H, class A, unsigned int N> struct BSTScatterTableTraits;
 

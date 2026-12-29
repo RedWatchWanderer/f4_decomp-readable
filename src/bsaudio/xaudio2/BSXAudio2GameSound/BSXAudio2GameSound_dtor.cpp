@@ -2,6 +2,8 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "NiPoint3.h"
+#include "shared/BSAudio.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(size_t aSize)
@@ -27,7 +29,6 @@ inline void operator delete(void* apPtr)
 
 typedef long HRESULT;
 
-class NiPoint3;
 class BSXAudio2Audio;
 class BSXAudio2DataSrc;
 class BSXAudio2StreamState;
@@ -431,29 +432,6 @@ struct X3DAUDIO_EMITTER
 };
 #include <poppack.h>
 
-// src: PDB 1.10.155 (class BSAudio: its members at their offsets and the size, 0x18)
-class BSAudio
-{
-public:
-    virtual ~BSAudio();
-    virtual bool Init();
-    virtual void Shutdown();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual unsigned int unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-
-    unsigned char unknown008[0x8];
-    unsigned int uiOutputChannels; // 10
-    bool bInitialized;             // 14
-    unsigned char unknown015[0x3];
-};
 
 // src: PDB 1.10.155 (class BSXAudio2Audio over BSAudio; the size, 0x30)
 class BSXAudio2Audio : public BSAudio

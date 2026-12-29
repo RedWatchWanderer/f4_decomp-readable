@@ -9,6 +9,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140c7eaf0
 namespace ns_ScriptEffect_lambda_3917b636_operator_call {
@@ -832,12 +833,6 @@ public:
 	volatile long m_uiRefCount;	// 0x08
 };
 
-class TESForm
-{
-public:
-	virtual void Unk_00();
-	char pad08[0x18];	// 0x08
-};
 
 // A reference keeps its handle-counted part at 0x20.
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -896,10 +891,6 @@ public:
 	uint32_t uiHandle;	// 0x00
 };
 
-template <class T, class Untyped>
-class BSPointerHandle : public Untyped
-{
-};
 
 struct HandleEntry
 {

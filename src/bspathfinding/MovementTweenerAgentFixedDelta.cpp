@@ -12,6 +12,9 @@
 #include "shared/IMovementQueryTweenerState.h"
 #include "shared/IMovementSetCorrectionData.h"
 #include "shared/MovementAgent.h"
+#include "shared/IMovementControllerRegisterInterface.h"
+#include "BSFixedString.h"
+#include "shared/BSTDerivedCreator.h"
 
 // @f4 0x1424f7ec0
 namespace ns_IMovementSetCorrectionData_dtor {
@@ -451,7 +454,6 @@ public:
 class MovementTweenerAgent : public MovementAgent {
 };
 
-class IMovementControllerRegisterInterface;
 
 class MovementTweenerAgentFixedDelta : public MovementTweenerAgent, public IMovementSetCorrectionData, public IMovementQueryTweenerState {
 public:
@@ -570,12 +572,8 @@ float MovementTweenerAgentFixedDelta_GetTweenerTimeRemaining(MovementTweenerAgen
 
 // @f4 0x1424f8e70
 namespace ns_AutoRegisterCreator_ctor_MovementTweenerAgentFixedDelta {
-class BSFixedString;
-class MovementAgent;
 class MovementTweenerAgentFixedDelta;
 
-template <class Product, class Base>
-struct BSTDerivedCreator {};
 
 template <class Key, class Product, int Buckets>
 class BSTCreateFactoryManager
@@ -708,7 +706,6 @@ CreatorObject* AutoRegisterMovementAgentCreator_MovementTweenerAgentFixedDelta_c
 
 // @f4 0x1424f9020
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementTweenerAgentFixedDelta {
-class MovementAgent;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -748,7 +745,6 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementAgent;
 
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -781,7 +777,6 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementAgent;
 
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -808,7 +803,6 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 
 // @f4 0x1424f9110
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementTweenerAgentFixedDelta {
-class MovementAgent;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>

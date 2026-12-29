@@ -4,6 +4,7 @@
 #include <new>
 #include <intrin.h>
 #include "shared/ObjectSlot.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x1422815d0
 namespace ns_Scaleform_HashSetBase_GetAlt_TextFormat {
@@ -1847,11 +1848,6 @@ void* Scaleform_HashNode_operator_assign_Render_Text_TextFormat_Ptr_FontHandle_I
 
 // @f4 0x142282ee0
 namespace ns_Scaleform_Ptr_Scaleform_Render_Text_ImageDesc_operator_assign_Text_DocView {
-struct RefCounted
-{
-    uint8_t unknown000[8];
-    int32_t refCount;
-};
 
 struct Holder
 {
@@ -1936,11 +1932,6 @@ void* Scaleform_Ptr_operator_assign_Text_CompositionStringBase_Text_DocView_2(Ob
 
 // @f4 0x142282fb0
 namespace ns_Scaleform_Ptr_operator_assign_DocView {
-struct RefCounted
-{
-    uint8_t unknown000[8];
-    int32_t refCount;
-};
 
 struct Holder
 {
@@ -1996,11 +1987,6 @@ const Ptr<Render::Text::DocView::DocumentText>& Ptr<Render::Text::DocView::Docum
 
 // @f4 0x142283040
 namespace ns_Scaleform_Ptr_Scaleform_Render_Text_DocView_DocumentText_operator_assign_2 {
-struct RefCounted
-{
-    uint8_t unknown000[8];
-    int32_t refCount;
-};
 
 struct Holder
 {
@@ -11795,12 +11781,6 @@ void DocView::SetDefaultTextAndParaFormat(UPInt cursorPos)
 
 // @f4 0x14228d3c0
 namespace ns_Scaleform_Render_Text_DocView_SetDocumentListener {
-struct RefCounted
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t refCount;
-};
 
 struct Holder
 {

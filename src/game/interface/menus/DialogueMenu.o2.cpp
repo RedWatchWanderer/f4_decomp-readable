@@ -13,6 +13,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "shared/BSGFxShaderFXTarget.h"
 
 // @f4 0x14126b0e0
 namespace ns_DialogueMenu_lambda_3917b636_operator_call {
@@ -135,7 +136,6 @@ public:
 }
 
 // A display object of a menu movie with shader effects.  src: PC_PDB_2019 BSGFxShaderFXTarget
-class BSGFxShaderFXTarget;
 
 // src: f4decomp_symbols.json (BSGFxObject::make_unique_ptr)
 class BSGFxObject {

@@ -7,6 +7,11 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <emmintrin.h>
+#include "AIProcess.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "shared/SubgraphHandle.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x1400c8cd0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -15,7 +20,6 @@ namespace ns_ExtraAnimGraphPreload_BackgroundTaskFinishedLoading {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 class TESRace;
-class AIProcess;
 class BSHandleRefObject : public NiRefObject {
 public:
   virtual void DeleteThis() throw();
@@ -71,15 +75,9 @@ template <unsigned I, unsigned A> class BSUntypedPointerHandle {
 public:
   unsigned value;
 };
-template <class T, class H> class BSPointerHandle : public H {
-public:
-  BSPointerHandle(unsigned bits = 0) { value = bits; }
-  BSPointerHandle(const BSPointerHandle &rhs) throw() { value = rhs.value; }
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;
-class HandleManager;
 struct HandleEntry {
   unsigned state;
   BSHandleRefObject *object;
@@ -121,7 +119,6 @@ public:
   BSAnimationGraphManager *spAnimationGraphManager;
   void *spLoadingTask;
 };
-struct SubgraphHandle;
 struct SubgraphIdentifier;
 template <class T, unsigned N> struct BSTSmallArray {
   unsigned capacityAndFlags;
@@ -156,7 +153,6 @@ private:
   bool bTaskCompleted;
 };
 
-class IKeywordFormBase;
 template <class T>
 class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
 public:

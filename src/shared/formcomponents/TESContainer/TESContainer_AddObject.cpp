@@ -1,6 +1,6 @@
 #include "f4_common.h"
+#include "MemoryManager.h"
 
-class MemoryManager;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
 extern void *MemoryManager_Allocate(MemoryManager *self, size_t aSize, unsigned int auiAlignment, bool abAlignmentRequired);
 extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem, bool abAlignmentRequired);

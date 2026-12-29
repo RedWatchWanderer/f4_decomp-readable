@@ -10,6 +10,7 @@
 #include "shared/BSTArrayIterator.h"
 #include "shared/SinkFlag.h"
 #include "shared/SinkLock.h"
+#include "BSFixedString.h"
 
 // @f4 0x140b07020
 namespace ns_BSTFunction_ButtonHintDataWithClone_ctor {
@@ -153,9 +154,6 @@ namespace ns_BSTValueEventSink_BSTEventValueData_ctor_SaveLoadMessageStringEvent
 extern "C" void BSFixedStringCS_ctor_2(void* self);
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-struct BSFixedString {
-    void* unk00;
-};
 
 struct Obj {
     uint8_t unk00[8];

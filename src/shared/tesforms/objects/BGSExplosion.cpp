@@ -9,6 +9,7 @@
 #include "shared/BGSPreloadable.h"
 #include "shared/IFormFactory.h"
 #include "shared/ManagedObject.h"
+#include "shared/ScrapBuffer.h"
 
 // @f4 0x1402eca60
 namespace ns_BGSExplosion_lambda_3917b636_operator_call {
@@ -216,13 +217,6 @@ public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
 
-struct ScrapBuffer
-{
-    void MemoryManager_AutoScrapBuffer_ctor_uint64(uint32_t size, uint32_t alignment);       // constructor: allocates the buffer
-    void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
-
-    char* m_data;
-};
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 

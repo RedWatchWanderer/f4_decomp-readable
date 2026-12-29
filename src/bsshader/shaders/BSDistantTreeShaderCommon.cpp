@@ -1,6 +1,7 @@
 // Functions of bsshader/shaders/BSDistantTreeShaderCommon in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
+#include "shared/ShaderMacro.h"
 
 // @f4 0x1428df9d0
 namespace ns_BSDistantTreeShaderTechniques_GetString {
@@ -117,11 +118,6 @@ const char* BSDistantTreeShaderSamplers::GetString(uint32_t index)
 
 // @f4 0x1428dfb40
 namespace ns_BSDistantTreeShaderMacros_Get {
-struct ShaderMacro
-{
-    const char* name;
-    const char* value;
-};
 
 ShaderMacro* BSDistantTreeShaderMacros_Get(uint32_t mode, ShaderMacro* macros)
 {

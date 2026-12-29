@@ -4,15 +4,20 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSReadWriteLock.h"
+#include "BSPointerHandle.h"
+#include "Actor.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
+#include "TESForm.h"
+#include "AIProcess.h"
+#include "shared/HandleManager.h"
+#include "BSHandleRefObject.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140f50410
 namespace ns_Crime_AddtoActorKnowList {
 // src: PC_PDB_2019 0x140f50410
 
-struct BSReadWriteLock {
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 struct BSWriteLocker {
     BSWriteLocker(BSReadWriteLock* lock) : lock(lock) { lock->LockForWrite(); }
@@ -21,9 +26,7 @@ struct BSWriteLocker {
 };
 
 template <unsigned B, unsigned S> class BSUntypedPointerHandle { public: uint32_t bits; };
-template <class T, class H> class BSPointerHandle { public: uint32_t bits; };
 
-class Actor;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 struct PendingArrayView : BSTArrayHeapAllocator, BSTArrayBase {};
@@ -70,26 +73,7 @@ void AddtoActorKnowList(Registry* registry, const ActorHandle& handle)
 namespace ns_Crime_RemoveActorKnowList {
 // Removes an actor from the list of actors that know about a crime.
 
-// src: PC_PDB_2019 (class name)
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 0x141b109b0
-    void LockForWrite();
-    // src: PC_PDB_2019 0x141b10c00
-    void UnlockWrite();
 
-    uint32_t unk00;
-    uint32_t unk04;
-};
-
-// src: PC_PDB_2019 (class name)
-template <class T>
-struct BSAutoLockWriteLockPolicy {
-    // src: PC_PDB_2019 0x14000af90
-    static void Lock(T& lock) { lock.LockForWrite(); }
-    // src: PC_PDB_2019 0x14000b190
-    static void Unlock(T& lock) { lock.UnlockWrite(); }
-};
 
 // src: PC_PDB_2019 (class name)
 template <unsigned int IndexBits, unsigned int AgeBits>
@@ -101,7 +85,6 @@ public:
     uint32_t handle;
 };
 
-class Actor;
 
 // src: PC_PDB_2019 (class name)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
@@ -199,13 +182,8 @@ public:
 };
 
 class Crime;
-class TESForm;
 class TESFaction;
 
-class AIProcess {
-public:
-    uint8_t processData[1];
-};
 
 Crime* AIProcess_GetCrimeReaction(AIProcess* process);
 
@@ -286,7 +264,6 @@ struct BSHandleEntry {
 
 extern BSHandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -308,10 +285,6 @@ public:
     }
 };
 
-struct BSReadWriteLock {
-    volatile long lockState;
-    uint32_t ownerThread;
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
@@ -436,27 +409,6 @@ bool Crime::ShouldCrimeBeRemoved()
 
 // @f4 0x140f50a70
 namespace ns_Crime_SaveGame {
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *SourceFiles;
-  unsigned iFormFlags, iFormID;
-  unsigned short sInGameFormFlags;
-  unsigned char cFormType;
-};
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long iRefCount;
-  void DecRefCount() {
-    long count = _InterlockedDecrement(&iRefCount);
-    if (!(count & 0x3ff))
-      DeleteThis();
-  }
-};
-class TESObjectREFR : public TESForm, public BSHandleRefObject {};
-class Actor : public TESObjectREFR {};
 class TESBoundObject : public TESForm {};
 class TESFaction : public TESForm {};
 class BGSSaveGameBuffer;

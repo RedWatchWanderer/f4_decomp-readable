@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <string.h>
+#include "MemoryManager.h"
 
 // src: PC_PDB_2019 0x141c4ba30 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter, local and enumerator names, layouts)
@@ -7,23 +8,6 @@
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-// src: PDB 1.10.155 (Instance, Allocate, Deallocate, UpdateInitState and their parameters); the main heap's instance
-// buffer and init fence are the placeholders of Instance's statics
-class MemoryManager
-{
-public:
-    static MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired);
-    void Deallocate(void* apMemory, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence);
-};
 
 // src: PDB 1.10.155 (the game's global array new and delete over the memory manager, and their parameters)
 inline void* operator new[](unsigned __int64 aSize)

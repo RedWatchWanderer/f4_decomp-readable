@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSScrapArray.h"
 
 // src: PC_PDB_2019 0x14160a5b0
 // BSAnimation/BSAnimationGraphManager.cpp
@@ -21,14 +22,6 @@ struct BSTTuple
     T2 second;
 };
 
-// The scrap-heap block of a BSScrapArray.  src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    void* pScrapHeap;
-    void* data;
-    uint32_t capacity;
-};
 
 // BSTArrayBase::SetAllocSize  src: PC_PDB_2019
 bool BSTArrayBase_SetAllocSize(BSTArrayBase* apArray, const BSTArrayBase::IAllocatorFunctor& arAllocator, uint32_t auiCapacity, uint32_t auiNewCapacity, uint32_t auiItemSize) throw();

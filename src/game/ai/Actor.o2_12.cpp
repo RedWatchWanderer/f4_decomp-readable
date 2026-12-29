@@ -4,10 +4,10 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140db7be0
 namespace ns_Actor_ShouldEscortPlayerToRef {
-class TESObjectREFR;
 
 class NiPoint3 {
 public:

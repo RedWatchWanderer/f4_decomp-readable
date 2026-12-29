@@ -13,10 +13,11 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "shared/hkStringMapOperations.h"
+#include "havok_base.h"
+#include "shared/hkCachedHashMap.h"
 
 // @f4 0x141986bf0
 namespace ns_hkaMirroredSkeleton_ctor {
-struct hkStringMapOperations {};
 
 template <typename Ops, typename Alloc>
 class hkCachedHashMap {
@@ -347,7 +348,6 @@ void hkaMirroredSkeleton_setAnnotationNamePair(Object* apArg1, void* apArg2, voi
 
 // @f4 0x141987780
 namespace ns_hkaMirroredSkeleton_getAnnotationNamePair {
-struct hkStringMapOperations;
 
 template <class Operations, class Allocator>
 class hkCachedHashMap
@@ -519,9 +519,6 @@ public:
     };
 };
 
-struct hkQuaternionf {
-    uint8_t pad[16];
-};
 
 class hkaMirroredSkeleton {
 public:
@@ -819,17 +816,7 @@ namespace ns_hkStringMap_char_hkContainerHeapAllocator_ctor_hkaMirroredSkeleton 
 
 class hkClass;
 
-struct hkContainerHeapAllocator
-{
-};
 
-// The hash table a string map is built on.
-template <typename OPS, typename ALLOC>
-struct hkCachedHashMap
-{
-public:
-	hkCachedHashMap(OPS a_ops);
-};
 
 template <typename KEY, typename ALLOC>
 class hkStringMap : public hkCachedHashMap<hkStringMapOperations, ALLOC>
@@ -863,12 +850,6 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 // The allocator Havok containers use.  src: modding community (Buffout 4 PDB)
 struct hkContainerHeapAllocator {
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-// The result of a Havok operation.  src: modding community (Buffout 4 PDB)
-enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
-struct hkResult {
-    hkResult(hkResultEnum b) : m_enum(b) {}
-    hkResultEnum m_enum;
 };
 // Havok's untyped array helpers.  src: modding community (Buffout 4 PDB)
 struct hkArrayUtil {
@@ -920,31 +901,7 @@ public:
     int m_size;
     int m_capacityAndFlags;
 };
-// Havok's one-byte boolean.  src: modding community (Buffout 4 PDB)
-class hkBool {
-public:
-    HK_FORCE_INLINE hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
-// A transform stored as translation, rotation and scale.  src: modding community (Buffout 4 PDB)
-class hkQsTransformf {
-public:
-    __m128 m_translation;
-    __m128 m_rotation;
-    __m128 m_scale;
-};
 
-// The base of Havok's reference-counted objects.  src: modding community (Buffout 4 PDB)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    long m_memSizeAndRefCount;
-};
-// Havok's string pointer (the low bit marks an owned copy).  src: modding community (Buffout 4 PDB)
-class hkStringPtr {
-public:
-    const char* m_stringAndFlag;
-};
 class hkaBone;
 
 // The bones and float slots of a character.  src: PC_PDB_2019 (class name, field names and types of 0x141988360)
@@ -1046,7 +1003,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 // @f4 0x141988670
 namespace ns_hkArrayBase_unsigned_int_reserveExactly {
 // src: placeholder name hkArrayBase_unsigned_int_reserveExactly (the real member is an hkArray method; shape and callee from local disassembly)
-class hkMemoryAllocator;
 struct hkResult { int res; hkResult(int r) : res(r) {} };
 struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator &allocator, void *array, int numElem, int sizeElem); };
 struct hkArrayStub {
@@ -1092,22 +1048,8 @@ HashSlot* hkArrayBase_hkQsTransformf_reserveExactly(HashTable* table, HashSlot* 
 namespace ns_hkStringMap_char_hkContainerHeapAllocator_get {
 typedef unsigned __int64 hkUlong;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
 
-    bool operator==(hkResultEnum e) const { return m_enum == e; }
-
-    hkResultEnum m_enum;
-};
-
-struct hkContainerHeapAllocator;
 
 template<typename OPS, typename Allocator>
 class hkCachedHashMap
@@ -1151,18 +1093,8 @@ namespace ns_hkArray_unsigned_int_hkContainerHeapAllocator_reserveExactly {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkContainerHeapAllocator;
 
-enum hkResultEnum
-{
-    HK_SUCCESS
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum result) : m_enum(result) {}
-    hkResultEnum m_enum;
-};
 
 class hkArrayUtil
 {
@@ -1170,14 +1102,6 @@ public:
     static hkResult _reserve(hkMemoryAllocator& allocator, void* array, int capacity, int elementSize);
 };
 
-template <class Element>
-class hkArrayBase
-{
-protected:
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class Element, class Allocator>
 class hkArray : public hkArrayBase<Element>
@@ -1201,14 +1125,7 @@ hkResult hkArray<unsigned int, hkContainerHeapAllocator>::reserveExactly(int siz
 namespace ns_hkArray_hkQsTransformf_hkContainerHeapAllocator_reserveExactly {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct hkContainerHeapAllocator {};
 
-enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
-struct hkResult
-{
-    hkResult(hkResultEnum value) : m_enum(value) {}
-    hkResultEnum m_enum;
-};
 
 class hkArrayUtil
 {
@@ -1216,14 +1133,6 @@ public:
     static hkResult _reserve(hkMemoryAllocator& allocator, void* array, int capacity, int elementSize);
 };
 
-template <class Element>
-class hkArrayBase
-{
-protected:
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class Element, class Allocator>
 class hkArray : public hkArrayBase<Element>
@@ -1232,9 +1141,6 @@ public:
     hkResult reserveExactly(int size);
 };
 
-class hkVector4f { public: __m128 m_quad; };
-class hkQuaternionf { public: hkVector4f m_vec; };
-class hkQsTransformf { public: hkVector4f m_translation; hkQuaternionf m_rotation; hkVector4f m_scale; };
 // src: PC_PDB_2019 0x1419887f0
 template <>
 hkResult hkArray<hkQsTransformf, hkContainerHeapAllocator>::reserveExactly(int size)

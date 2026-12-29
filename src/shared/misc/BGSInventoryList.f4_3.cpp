@@ -5,28 +5,13 @@
 #include "BSSpinLock.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "BSReadWriteLock.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "BSTEventSource.h"
 
 // @f4 0x1401abb40
 namespace ns_BGSInventoryList_GetCount {
-// The engine's reader/writer lock.  src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the owning thread's id,
-// then the lock count). LockForRead is 0x141b10930 and UnlockRead is 0x141b10bf0.
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    uint32_t owningThread;
-    volatile uint32_t lockCount;
-};
-
-// The scoped guard policy that takes the reader side of the lock.
-// src: PC_PDB_2019 (BSAutoLockReadLockPolicy<BSReadWriteLock>; the game inlines both halves at the call site,
-// its out-of-line forms are 0x14000af90-style entries in the symbol registry).
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
 // src: PC_PDB_2019 (class TESBoundObject, 104 bytes, base TESObject)
 class TESBoundObject;
@@ -59,20 +44,6 @@ struct BGSInventoryListEvent {
     enum EventID { kAdd, kRemove, kMove, kEquip, kUnk };
 };
 
-// The engine's event dispatcher.  src: PC_PDB_2019 (class BSTEventSource<T>, 0x58 bytes: the lock at +0,
-// the sink list at +8, the pending registers at +0x20, the pending unregisters at +0x38, the notify depth at +0x50)
-template <class Event>
-class BSTEventSource {
-public:
-    BSSpinLock kLock;
-    BSSimpleList<Event*> sinks;
-    BSSimpleList<Event*>* reg;
-    BSSimpleList<Event*> pendingSinks;
-    BSSimpleList<Event*>* unreg;
-    BSSimpleList<Event*> pendingUnreg;
-    BSSimpleList<Event*>* pendingUnregTail;
-    uint8_t notifyDepth;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, 4 bytes)
 template <class T, class Base>

@@ -8,6 +8,7 @@
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
+#include "shared/BSISoundDescriptor.h"
 
 // @f4 0x140b9e550
 namespace ns_PipboyStatsMenu_lambda_3917b636_operator_call {
@@ -302,7 +303,6 @@ struct BSString {
     uint16_t length, capacity;
     BSString() : text(0), length(0), capacity(0) {}
 };
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*,uint32_t*);
@@ -520,7 +520,6 @@ void PipboyStatsMenu_UseRadaway()
 
 // @f4 0x140b9fa00
 namespace ns_PipboyStatsMenu_PlayPerkSound {
-struct BSISoundDescriptor;
 
 struct BGSSoundDescriptor {
     BSISoundDescriptor* GetInterface() { return reinterpret_cast<BSISoundDescriptor*>(reinterpret_cast<uint8_t*>(this) + 0x20); }

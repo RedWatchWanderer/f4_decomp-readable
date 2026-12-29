@@ -17,6 +17,13 @@
 #include "shared/BSTSmallArrayHeapAllocatorCore.h"
 #include "shared/CombatBehaviorContextBase.h"
 #include "shared/CombatStaticBlackboardMemberArray.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "shared/CombatPathController.h"
+#include "shared/HandleManager.h"
+#include "NiPointer.h"
+#include "shared/CombatBehaviorStaticBlackboardBase.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/CombatStaticBlackboard.h"
 
 // @f4 0x140882b10
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -26,11 +33,8 @@ namespace ns_CombatMovementRequestFollowActor_Start {
 // src: PC_PDB_2019 0x140882b10 (function name, the locals)
 // src: PDB 1.10.155 (class, struct, member, method, enumeration and layout names of the stand-in types; untouched ranges are gaps named by their offset)
 
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 class CombatPath;
-class CombatPathController;
-class HandleManager;
 
 // src: PDB 1.10.155 (member, the constructors, the destructor, the assignments, the conversion, the dereference, getPtr, the comparisons, Acquire and Release)
 template <class T>
@@ -384,36 +388,8 @@ public:
     Handle kHandle;
 };
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-class HandleManager;
 class Actor;
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
@@ -628,22 +604,13 @@ public:
 };
 
 // src: modding community (Buffout 4 PDB)
-class CombatBehaviorContextBase;
 // src: RTTI (class key)
 class CombatBehaviorContextMovementRequest;
 
 // src: modding community (Buffout 4 PDB)
-template <class Context, class Base>
-class CombatBehaviorStaticBlackboardBase;
 
 typedef CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMovementRequest, CombatBehaviorContextBase> ContextBlackboard;
 
-// A singleton made on first use.  src: modding community (Buffout 4 PDB)
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T* QInstance();
-};
 
 // The singleton holding the context's blackboard layout.  src: modding community (Buffout 4 PDB)
 template <>
@@ -655,15 +622,6 @@ public:
     static CombatStaticBlackboardMemberArray<ContextBlackboard>* QInstance() { return BSTSingletonImplicit_QInstance_CombatBehaviorContextMovementRequest(); }
 };
 
-// The blackboard part of a context.  src: modding community (Buffout 4 PDB)
-template <class Blackboard>
-class CombatStaticBlackboard {
-public:
-    CombatStaticBlackboard() { CombatStaticBlackboard_ctor_CombatBehaviorContextMovementRequest(); }
-
-    // CombatStaticBlackboard<...MovementRequest...>::CombatStaticBlackboard(void)  // src: modding community (Buffout 4 PDB)
-    CombatStaticBlackboard* CombatStaticBlackboard_ctor_CombatBehaviorContextMovementRequest();
-};
 
 // The context CombatBehaviorContextMovementRequest behaviors run in.  src: RTTI (name); layout src: reasoned (8 bytes)
 class CombatBehaviorContextMovementRequest : public CombatStaticBlackboard<ContextBlackboard> {
@@ -731,14 +689,7 @@ public:
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class CombatBehaviorTreeNode;
 
-template <class DerivedT, class BaseT>
-class CombatBehaviorStaticBlackboardBase {};
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 template <class T>
 class CombatStaticBlackboard {
@@ -747,7 +698,6 @@ public:
     void LoadGame(BGSLoadGameBuffer* apBuffer);
 };
 
-class BGSSaveGameBuffer;
 class CombatObjectSaveLoadManager;
 class CombatObjectSharedSaveLoadManager;
 
@@ -870,51 +820,8 @@ class BGSLoadGameBuffer {
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 };
 
-class BGSSaveGameBuffer;
 
-// A reference-counted object.  src: RTTI (NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount));
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
-
-// A counted reference.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-
-    NiPointer& operator=(T* object)
-    {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            m_pObject = object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (CombatSharedObject)
 class CombatSharedObject : public NiRefObject {

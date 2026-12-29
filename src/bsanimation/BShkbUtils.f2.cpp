@@ -4,12 +4,15 @@
 #include "havok_base.h"
 #include "BSTArray.h"
 #include <float.h>
+#include "BSFixedString.h"
+#include "shared/hkbVariableBindingSet.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
+#include "shared/hkPseudoRandomGenerator.h"
+#include "hkbGeneratorOutput.h"
+#include "shared/hkbEventProperty.h"
 
 // @f4 0x141704fc0
 namespace ns_BShkbUtils_GetActiveSyncInfo {
-class BSFixedString {
-    const char* data;
-};
 
 template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -49,7 +52,6 @@ public:
     float m_nativePlaybackSpeed;
 };
 
-class hkbVariableBindingSet;
 struct hkbNodeInfo;
 
 class hkbBindable : public hkReferencedObject {
@@ -68,12 +70,6 @@ class hkbNode : public hkbBindable {
     hkbNodeInfo* m_nodeInfo;
 };
 
-struct hkbGeneratorPartitionInfo {
-    hkUint32 m_boneMask[8];
-    hkUint32 m_partitionMask[1];
-    hkInt16 m_numBones;
-    hkInt16 m_numMaxPartitions;
-};
 
 class hkbGenerator : public hkbNode {
 public:
@@ -83,7 +79,6 @@ public:
 };
 
 class hkbStateMachine;
-class hkPseudoRandomGenerator;
 
 class hkbBehaviorGraph : public hkbGenerator {
 public:
@@ -97,7 +92,6 @@ public:
     hkRefPtr<hkbGenerator> m_rootGenerator;
 };
 
-class hkbGeneratorOutput;
 class hkbRagdollDriver;
 class hkbRagdollInterface;
 class hkbCharacterControllerDriver;
@@ -158,12 +152,6 @@ bool GetActiveSyncInfo(const hkbCharacter& arCharacter, const BSTArray<BSFixedSt
 // @f4 0x141705910
 namespace ns_BShkbUtils_GetTimeUntilEvent {
 class hkbEventPayload;
-class hkbEventProperty
-{
-public:
-    int m_id;
-    hkbEventPayload* m_payload;
-};
 
 class hkbClipTrigger
 {

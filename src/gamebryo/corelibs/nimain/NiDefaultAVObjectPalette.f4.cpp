@@ -5,28 +5,17 @@
 #include <stdlib.h>
 #include "BSFixedString.h"
 #include <intrin.h>
+#include "MemoryManager.h"
+#include "NiAVObject.h"
+#include "NiObject.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
 
 // @f4 0x141bbfb10
 namespace ns_NiDefaultAVObjectPalette_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-class MemoryManager
-{
-public:
-    static MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    __declspec(nothrow) void* Allocate(size_t size, unsigned int alignment, bool aligned);
-    void Deallocate(void* memory, bool aligned);
-
-protected:
-    static __declspec(nothrow) void UpdateInitState(char* buffer, unsigned int* fence);
-};
 
 enum MEM_CONTEXT : int
 {
@@ -150,8 +139,6 @@ NiObject* NiDefaultAVObjectPalette::CreateClone(NiCloningProcess& kCloning)
 
 // @f4 0x141bbfc90
 namespace ns_NiDefaultAVObjectPalette_LoadBinary {
-class NiAVObject;
-class NiObject;
 class NiStream;
 
 class BSFixedString
@@ -300,8 +287,6 @@ struct NameEntry {
     NameEntry* next;            // +0x10
 };
 
-struct NoOpPreviousValueFunctor {
-};
 
 extern unsigned char BSTScatterTableKernel_deadbeef_BSFixedString_char[];
 void BSFixedString_ctor(BSFixedString*);
@@ -732,7 +717,6 @@ public:
     size_t absoluteCurrentPos;
 };
 
-class NiObject;
 class NiStream;
 struct NiStreamVTable
 {
@@ -752,14 +736,6 @@ public:
     unsigned char remaining[0x350];
 };
 
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void SaveBinary(NiStream& stream);
-    unsigned int refCount;
-};
-class NiAVObject : public NiObject {};
 class NiAVObjectPalette : public NiObject
 {
 protected:
@@ -858,7 +834,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 
 template<class Key, class Value, class Storage>
 struct BSTScatterTableEntry
@@ -949,9 +924,6 @@ public:
     BSFixedString m_kName;
 };
 
-class NiAVObject : public NiObjectNET
-{
-};
 
 class NiObject
 {
@@ -1049,8 +1021,6 @@ bool NiDefaultAVObjectPalette::IsEqual(NiObject* pObject)
 // @f4 0x141bc0680
 namespace ns_NiDefaultAVObjectPalette_ProcessClone {
 class NiCloningProcess;
-class NiObject;
-class NiAVObject;
 class bhkBlendCollisionObject;
 class bhkLimitedHingeConstraint;
 class bhkNiCollisionObject;
@@ -1078,50 +1048,6 @@ class NiTriShape;
 class NiTriStrips;
 struct NiRTTI;
 
-class NiObject {
-public:
-  virtual ~NiObject();
-  virtual void DeleteThis();
-  virtual const NiRTTI *GetRTTI() const;
-  virtual NiNode *IsNode();
-  virtual const NiNode *IsNode() const;
-  virtual NiSwitchNode *IsSwitchNode();
-  virtual BSFadeNode *IsFadeNode();
-  virtual BSMultiBoundNode *IsMultiBoundNode();
-  virtual BSGeometry *IsGeometry();
-  virtual NiTriStrips *IsTriStrips();
-  virtual BSTriShape *IsTriShape();
-  virtual BSDynamicTriShape *IsDynamicTriShape();
-  virtual BSSegmentedTriShape *IsSegmentedTriShape();
-  virtual BSSubIndexTriShape *IsSubIndexTriShape();
-  virtual NiGeometry *IsNiGeometry();
-  virtual NiTriBasedGeom *IsNiTriBasedGeom();
-  virtual NiTriShape *IsNiTriShape();
-  virtual NiParticles *IsParticlesGeom();
-  virtual NiParticleSystem *IsParticleSystem();
-  virtual BSLines *IsLinesGeom();
-  virtual NiLight *IsLight();
-  virtual bhkNiCollisionObject *IsBhkNiCollisionObject();
-  virtual bhkBlendCollisionObject *IsBhkBlendCollisionObject();
-  virtual bhkRigidBody *IsBhkRigidBody() const;
-  virtual bhkLimitedHingeConstraint *IsBhkLimitedHingeConstraint();
-  virtual bhkNPCollisionObject *IsbhkNPCollisionObject();
-  virtual NiObject *CreateClone(NiCloningProcess &a_cloneData);
-  virtual void LoadBinary(NiStream &a_stream);
-  virtual void LinkObject(NiStream &a_stream);
-  virtual bool RegisterStreamables(NiStream &a_stream);
-  virtual void SaveBinary(NiStream &a_stream);
-  virtual bool IsEqual(NiObject *a_object);
-  virtual void ProcessClone(NiCloningProcess &);
-  virtual void PostLinkObject(NiStream&);
-  virtual bool StreamCanSkip();
-  virtual const NiRTTI* GetStreamableRTTI() const;
-  virtual unsigned GetBlockAllocationSize() const;
-  virtual NiObjectGroup* GetGroup() const;
-  virtual void SetGroup(NiObjectGroup*);
-  virtual NiControllerManager* IsNiControllerManager();
-  long m_uiRefCount;
-};
 
 extern void BSCRC32_GenerateCRC_uint64(unsigned int &aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 extern void NiObject_ProcessClone(NiObject *self, NiCloningProcess &kCloning);
@@ -1168,7 +1094,6 @@ public:
   }
 };
 
-class NiAVObject : public NiObject {};
 class BSFixedString {
     const char* data;
 public:

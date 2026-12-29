@@ -9,6 +9,8 @@
 #include <intrin.h>
 #include <math.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
+#include "shared/NiFrustum.h"
 
 // @f4 0x1407dd210
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -17,7 +19,6 @@ namespace ns_TESWaterSystem_UpdateWaterSystem {
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 
-class BSFixedString;
 class NiCamera;
 class TESWaterForm;
 class TESWorldSpace;
@@ -31,16 +32,6 @@ class TESWaterDisplacement;
 class BSCullingProcess;
 class NiUpdateData;
 
-struct NiFrustum
-{
-    float m_fLeft;
-    float m_fRight;
-    float m_fTop;
-    float m_fBottom;
-    float m_fNear;
-    float m_fFar;
-    bool m_bOrtho;
-};
 
 class NiUpdateData
 {

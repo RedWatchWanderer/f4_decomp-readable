@@ -20,6 +20,9 @@
 #include "shared/ShowingPerkVaultBoyState.h"
 #include "shared/SinkFlag.h"
 #include "shared/SinkLock.h"
+#include "BSTEventSource.h"
+#include "MemoryManager.h"
+#include "BSTEventSink.h"
 
 // @f4 0x140a764d0
 namespace ns_HUDPerkVaultBoy_ctor {
@@ -1567,7 +1570,6 @@ void BSTOptional_HUDPerkVaultBoyData_dtor(NiAVObject* apArg1)
 
 // @f4 0x140a78690
 namespace ns_BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_dtor {
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
@@ -1657,7 +1659,6 @@ public:
     BSSpinLock* lock;
 };
 
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
@@ -1887,7 +1888,6 @@ void* BSTEventSink_scalar_deleting_dtor_ShowingPerkVaultBoyState(void** self, ui
 // @f4 0x140a78a40
 namespace ns_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -3221,15 +3221,7 @@ public:
     BSSpinLock* lock;
 };
 
-template <class Event> class BSTEventSource;
 
-// src: RTTI (BSTEventSink<Event>): receives events of one type.
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 // src: RTTI (BSTValueEventSource<Event>, a BSTEventSink<BSTValueRequestEvent<Event>>): holds the current value of
 // an event under a lock and answers requests for it (the destructor is specialized per event below).
@@ -3356,9 +3348,6 @@ public:
     virtual BSEventNotifyControl ProcessEvent(Event& event, BSTEventSource<Event>* source) = 0;
 };
 
-template <class T0>
-class BSTValueRequestEvent;
-class ShowingPerkVaultBoyState;
 
 namespace BSTGlobalEvent {
 // Sent when the singletons are torn down.  src: RTTI

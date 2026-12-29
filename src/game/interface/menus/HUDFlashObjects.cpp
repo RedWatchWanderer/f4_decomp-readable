@@ -19,6 +19,10 @@
 #include "shared/PointerEntry.h"
 #include "shared/SinkFlag.h"
 #include "shared/SinkLock.h"
+#include "shared/BSGFxDisplayObject.h"
+#include "shared/BSTValueEvent.h"
+#include "BSTEventSink.h"
+#include "Setting.h"
 
 // @f4 0x140b346f0
 namespace ns_FlashHitIndicator_ProcessHUDMessage {
@@ -294,13 +298,6 @@ public:
 
 class BSGFxObject : public Scaleform::GFx::Value {
   char handler[24];
-};
-class BSGFxDisplayObject : public BSGFxObject {
-  BSGFxDisplayObject *pParentDisplayObject;
-  unsigned __int64 InitialState;
-
-public:
-  virtual ~BSGFxDisplayObject() throw();
 };
 class BSGFxDisplayObjectScopedUpdate {
   __declspec(align(16)) char displayInfo[464];
@@ -1938,19 +1935,9 @@ public:
     bool hasValue;       // +0x08
 };
 
-template <class T>
-class BSTValueEvent {
-public:
-    BSTOptional<T> OptionalValue;
-};
 
 class ConditionBoyEvent : public BSTValueEvent<nsStatsMenuUtils::ConditionBoyFunctor> {};
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 template <class T>
 class BSTValueEventSink : public BSTEventSink<T> {
@@ -2574,15 +2561,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDFlashObjects()
 
 // @f4 0x142a842d0
 namespace ns_init_HUDNamespace_iMaxDirectionalHitIndicators {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -2606,15 +2585,7 @@ void InitINISetting_iMaxDirectionalHitIndicators_Interface()
 
 // @f4 0x142a84330
 namespace ns_init_HUDNamespace_iMaxExplosiveIndicators {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton

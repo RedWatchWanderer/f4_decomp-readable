@@ -28,6 +28,7 @@
 #include <cstddef>
 #include <stdarg.h>
 #include <cstdarg>
+#include "shared/FixedVectorBase.h"
 
 // @f4 0x1425a9140
 namespace ns_bnet_impl_FixedVector_dtor_StringCountryPair {
@@ -418,16 +419,6 @@ void bnet_impl_FixedVector_push_back_ConfigurationEntry_40(void* self, const uin
 
 // @f4 0x1425ec180
 namespace ns_bnet_impl_FixedVector_ctor_UniquePtr {
-// src: PC_PDB_2019 0x1425ec180
-struct FixedVectorBase
-{
-	void* m_p0;
-	void* m_p1;
-	void* m_p2;
-
-	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
-	~FixedVectorBase();
-};
 
 struct FixedVectorImpl : FixedVectorBase
 {

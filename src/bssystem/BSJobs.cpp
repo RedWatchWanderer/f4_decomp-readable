@@ -11,6 +11,8 @@
 #include <stdint.h>
 #include "shared/BSEventFlag.h"
 #include "shared/PointerEntry.h"
+#include "shared/BSSemaphore.h"
+#include "shared/BSTAtomicValue.h"
 
 // @f4 0x141b50290
 namespace ns_BSJobs_JobList_ctor {
@@ -2620,10 +2622,6 @@ extern unsigned int BSJobs_JobThread_uiNumJobThreads;
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* hSemaphore, int lReleaseCount, int* lpPreviousCount);
 extern "C" __declspec(dllimport) int __stdcall SwitchToThread();
 
-struct BSSemaphore // src: PC_PDB_2019
-{
-    void* hSemaphore;
-};
 
 namespace BSJobs // src: PC_PDB_2019
 {
@@ -2727,15 +2725,7 @@ void BSJobs::JobThread::OnResubmit(BSJobs::ThreadJobListState const& arState)
 
 // @f4 0x141b53470
 namespace ns_BSJobs_JobThread_OnSubmit {
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
-template <class T>
-class BSTAtomicValue {
-public:
-    T value;
-};
 
 namespace BSStringPool { class Entry; }
 
@@ -2785,11 +2775,6 @@ public:
 
 }  // namespace BSJobs
 
-// Thin wrapper around a Win32 semaphore (only the handle is known).
-class BSSemaphore {
-public:
-    HANDLE hSemaphore;   // name is a guess
-};
 
 extern BSSemaphore BSJobs_JobThread_SecondaryNewWorkSema;                                  // semaphore of the 26-thread pool (guess)
 extern BSJobs::JobThread::SubmitRingBuffer BSJobs_JobThread_SecondaryRingBuffer;     // ring buffer of that pool (guess)

@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
 
 // The engine heap.  src: PC_PDB_2019
 class MemoryManager {
@@ -34,9 +35,6 @@ public:
     ~BSTArray();
 };
 
-// src: PC_PDB_2019
-struct BSTScatterTableDefaultKVStorage {
-};
 
 // src: PC_PDB_2019
 template <class Key>

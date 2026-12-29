@@ -5,6 +5,7 @@
 #include <utility>
 #include <new>
 #include <intrin.h>
+#include "shared/ConditionCheckParams.h"
 
 // The thread scrap heap the script callables are created on.  // src: PDB 1.10.155
 class ScrapHeap
@@ -264,7 +265,6 @@ public:
 extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 // The condition's arguments; only passed through here.  // src: PDB 1.10.155
-struct ConditionCheckParams;
 
 // The callable's vftable.
 extern const void* const std_Func_impl_vftable_lambda_f95be250[];

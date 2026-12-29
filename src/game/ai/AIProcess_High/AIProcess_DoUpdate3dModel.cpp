@@ -11,6 +11,8 @@
 #include "NiTransform.h"
 #include "Setting.h"
 #include <type_traits>
+#include "shared/BGSEquipIndex.h"
+#include "shared/HandleManager.h"
 
 // src: PC_PDB_2019 0x140e60860
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
@@ -126,11 +128,6 @@ public:
     static bool SetFlagRecurse(NiAVObject*, EShaderPropertyFlag, bool, bool, EShaderPropertyFlag);
 };
 
-class BGSEquipIndex
-{
-public:
-    unsigned int index;
-};
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 extern BSFixedString FixedStrings_strWeaponCharge;
 
@@ -182,7 +179,6 @@ public:
 };
 typedef BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> GraphPointer;
 
-class HandleManager;
 template<class T, class Manager> class BSPointerHandleManagerInterface
 {
 public:

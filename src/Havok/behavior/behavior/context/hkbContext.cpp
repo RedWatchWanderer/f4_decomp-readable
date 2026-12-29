@@ -6,6 +6,8 @@
 #include "hkPlanarPrelude.h"
 #include "BSTArray.h"
 #include "shared/SharedObject.h"
+#include "shared/hkbVariableBindingSet.h"
+#include "havok_base.h"
 
 // @f4 0x141720420
 namespace ns_hkbContext_ctor {
@@ -158,10 +160,6 @@ class hkbPhysicsInterface : public hkReferencedObject {};
 
 void hkbAttachmentManager_setPhysicsInterface(hkbAttachmentManager* apManager, hkbPhysicsInterface* apPhysics);
 
-struct hkBool {
-    char m_bool;
-    hkBool(bool b) : m_bool(b) {}
-};
 
 struct PhysicsRefPtr {
     hkbPhysicsInterface* pPtr;
@@ -396,7 +394,6 @@ void hkbContext_setPhysicsInterface(Object* apArg1, void* apArg2)
 
 // @f4 0x141720750
 namespace ns_hkbContext_isActive {
-class hkbVariableBindingSet;
 class hkbEventQueue;
 
 class hkbBindable : public hkReferencedObject
@@ -665,47 +662,6 @@ char* hkAddByteOffsetConst_hkbSharedEventQueue_QueueEntry(char* a, size_t b) {
 
 // @f4 0x1417209b0
 namespace ns_hkRefPtr_hkbPhysicsInterface_ctor_hkbContext {
-// src: reasoned (Havok hkReferencedObject: the low 16 bits of the word count references, the high 16 bits hold the
-// memory size, 0 for objects that are not reference counted)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void deleteThisReferencedObject();
-
-    void addReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-        }
-    }
-
-    void removeReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((uint16_t)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union {
-        volatile long memSizeAndRefCount;
-        struct {
-            uint16_t refCount;
-            uint16_t memSize;
-        };
-    };
-};
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
 struct LocalHkRefPtr {

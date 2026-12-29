@@ -8,6 +8,8 @@
 #include "shared/IPackageData.h"
 #include "shared/IProcedure.h"
 #include "shared/IProcedureTreeExecState.h"
+#include "shared/BGSPackageDataList.h"
+#include "shared/BGSTypedItem.h"
 
 // @f4 0x14000f4c0
 namespace ns_BGSProcedureHeadtrack_Process {
@@ -15,7 +17,6 @@ namespace ns_BGSProcedureHeadtrack_Process {
 
 class AIProcess;
 class Actor;
-class BGSPackageDataList;
 class HandleManager;
 class TESObjectREFR;
 class TESQuest;
@@ -530,10 +531,6 @@ public:
     uint8_t unknown018[0x20];
 };
 
-template <class T, class Interface>
-class BGSTypedItem : public Interface
-{
-};
 
 class BGSProcedureHeadtrackExecState : public BGSTypedItem<BGSProcedureHeadtrackExecState, IProcedureTreeExecState>
 {

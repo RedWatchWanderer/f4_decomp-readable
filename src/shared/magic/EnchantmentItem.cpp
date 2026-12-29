@@ -10,6 +10,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "shared/ManagedObject.h"
+#include "shared/EffectItemData.h"
 
 // @f4 0x140073520
 namespace ns_EnchantmentItem_dtor {
@@ -561,13 +562,6 @@ struct EffectSetting
     EffectSettingData data;                 // 0x70
 };
 
-// EffectItemData // src: PDB 1.10.155
-struct EffectItemData
-{
-    float fMagnitude;               // 0x00
-    int iArea;                      // 0x04
-    int iDuration;                  // 0x08
-};
 
 // EffectItem // src: PDB 1.10.155
 struct EffectItem

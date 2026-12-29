@@ -28,6 +28,8 @@
 #include "shared/RefStub.h"
 #include "shared/SearchValue.h"
 #include "BSFixedString.h"
+#include "BSScrapArray.h"
+#include "shared/TargetStruct.h"
 
 // @f4 0x1404da680
 namespace ns_TESConditionFunctions_lambda_151a48a7_operator_call {
@@ -1157,11 +1159,6 @@ namespace ns_TESObjectREFR_ForEachEquippedItem_lambda_b0a38f99 {
 // TESObjectREFR_ForEachEquippedItem_lambda_b0a38f99: when the owner has its shared data, adds a_item to the data's list under the
 // data's lock.
 
-struct ReadWriteLock
-{
-    volatile long writerThread;
-    volatile long lockValue;
-};
 
 void BSReadWriteLock_LockForRead(ReadWriteLock* a_lock) throw();
 void BSReadWriteLock_UnlockRead(ReadWriteLock* a_lock) throw();
@@ -1813,15 +1810,6 @@ Object* MiscStatManager_FindStatByCRC_ctor(Object* apThis, unsigned int auiArg1)
 
 // @f4 0x1404dd0c0
 namespace ns_GetItemCountFunctor_ctor {
-// The scrap-heap block of a BSScrapArray.  src: RTTI (BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
-class BSScrapArrayAllocator {
-public:
-    BSScrapArrayAllocator() : heap(NULL), data(NULL), capacity(0) {}
-
-    void* heap;
-    void* data;
-    uint32_t capacity;
-};
 
 // BSTArrayBase constructor (not declared in BSTArray.h yet).
 void BSTArrayBase_ctor(BSTArrayBase* array);
@@ -2452,11 +2440,6 @@ int ObjectTally::GetItemCountFunctor_operator_call_BGSInventoryItem(TrackedObjec
 
 // @f4 0x1404dd900
 namespace ns_GetItemCountFunctor_operator_call_TESForm {
-class BSScrapArrayAllocator {
-public:
-    void* data;
-    uint32_t capacity;
-};
 
 struct Item {
     void* vtbl;
@@ -3090,11 +3073,6 @@ unsigned ActorState_GetFlyState(const Record* self)
 namespace ns_ActorState_GetFlying {
 // Same code as 0x140dc3af0 (matched). Original name unknown.
 
-struct TargetStruct
-{
-    uint8_t unk00[8];
-    uint32_t unk08;
-};
 
 extern "C" bool ActorState_GetFlying(TargetStruct* self)
 {

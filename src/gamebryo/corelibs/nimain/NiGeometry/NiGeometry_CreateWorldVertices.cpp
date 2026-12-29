@@ -1,6 +1,7 @@
 #include "f4_common.h"
+#include "MemoryManager.h"
+#include "shared/Point3.h"
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -15,12 +16,6 @@ inline void* operator new[](size_t bytes, SceneHeap)
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 0, false);
 }
 
-struct Point3
-{
-    float x;
-    float y;
-    float z;
-};
 
 struct SceneTransform
 {

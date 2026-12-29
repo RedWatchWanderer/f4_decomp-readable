@@ -5,6 +5,8 @@
 #include "MemoryManager.h"
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
+#include "TESForm.h"
+#include "shared/BGSPreloadable.h"
 
 // @f4 0x1402eb140
 namespace ns_BGSDebris_TestHavokLayer {
@@ -25,26 +27,7 @@ struct BGSDebrisData
     const char* pszModelPath; // 0x48
 };
 
-// Base form type; only its size matters here.
-class TESForm
-{
-public:
-    virtual void Unused0();
-    virtual void Unused1();
-    virtual void Unused2();
-    virtual void Unused3();
 
-    uint64_t unk08; // 0x08
-    uint64_t unk10; // 0x10
-    uint64_t unk18; // 0x18
-};
-
-// Preloadable base; one vtable pointer.
-class BGSPreloadable
-{
-public:
-    virtual void Unused0();
-};
 
 class BGSDebris : public TESForm, public BGSPreloadable
 {
@@ -263,10 +246,6 @@ public:
     uint8_t unk1b[5];
 };
 
-class __declspec(novtable) BGSPreloadable {
-public:
-    virtual ~BGSPreloadable();
-};
 
 class BGSDebris : public TESForm, public BGSPreloadable {
 public:

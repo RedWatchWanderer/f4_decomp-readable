@@ -4,6 +4,8 @@
 #include "BSFixedString.h"
 #include <new>
 #include <stdio.h>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
 
 // @f4 0x141b2fcf0
 namespace ns_BSInputDevice_ParseFileLine {
@@ -53,7 +55,6 @@ namespace BSCRC32 {
     void GenerateCRC(uint32_t& auiCRC, uint64_t auiData, uint32_t auiSeed);
 }
 
-struct BSTScatterTableDefaultKVStorage {};
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy {
@@ -70,12 +71,6 @@ struct BSTScatterTableDefaultHashPolicy {
     }
 };
 
-template <class Key, class Value, class KVStorage>
-struct BSTScatterTableEntry {
-    Key key;
-    Value value;
-    BSTScatterTableEntry* pNext;
-};
 
 template <class Entry>
 struct BSTScatterTableHeapAllocator {

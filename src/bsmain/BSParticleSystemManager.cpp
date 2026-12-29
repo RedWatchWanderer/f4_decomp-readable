@@ -18,6 +18,9 @@
 #include "shared/ManagedObject.h"
 #include "shared/TraversalChildren.h"
 #include "shared/TraversalNode.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "shared/ReadWriteLock.h"
 
 // @f4 0x141cd5910
 namespace ns_BSParticleSystemManager_lambda_615dbdd5_ctor {
@@ -328,36 +331,8 @@ uint64_t BSParticleSystemManager_DetachChildAt(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x141cd5d30
 namespace ns_BSParticleSystemManager_DetachChildAt_NiPointer {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0)
-            DeleteThis();
-    }
 
-    long m_uiRefCount;
-};
-
-class NiAVObject : public NiRefObject {
-};
-
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 struct NodeHolder {
     NiAVObject* m_pObject;
@@ -1274,10 +1249,6 @@ void BSParticleSystemManager_RemoveMasterParticleSystem_uint(__int64 obj, int va
 
 // @f4 0x141cd6760
 namespace ns_BSParticleSystemManager_GetMasterParticleSystem {
-struct ReadWriteLock
-{
-    uint64_t lockData;
-};
 
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock) throw();
@@ -1960,31 +1931,12 @@ void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 bool BSTArrayBase_InitialReserve(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
 
-    volatile long m_uiRefCount;  // 08
-};
-
-class NiAVObject;
 class NiNode;
 
 class BSValueNode : public NiRefObject {
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* object) : m_pObject(object)
-    {
-        if (m_pObject) {
-            _InterlockedIncrement(&m_pObject->m_uiRefCount);
-        }
-    }
-
-    T* m_pObject;
-};
 
 namespace BSModelDB {
 struct DBTraits;

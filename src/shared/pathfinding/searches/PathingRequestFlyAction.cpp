@@ -12,6 +12,8 @@
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
+#include "shared/HandleManager.h"
+#include "shared/BSPathingRequest.h"
 
 // @f4 0x140792ff0
 namespace ns_PathingRequestFlyAction_lambda_3763db3e_ctor {
@@ -256,7 +258,6 @@ public:
   virtual ~BSHandleRefObject();
   long uiRefCount;
 };
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static BSPointerHandle<T> CreateHandle(T *apObject);
@@ -528,7 +529,6 @@ bool PathingRequestFlyAction_lambda_40a06804_helper_func_cdecl(void* const& item
 
 // @f4 0x140793890
 namespace ns_AutoRegisterCreator_ctor_PathingRequestFlyAction {
-class BSPathingRequest;
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
 class PathingRequestFlyAction;
@@ -692,8 +692,6 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyAction(Fac
 
 // @f4 0x140793a50
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PathingRequestFlyAction {
-struct MemoryManager;
-class BSPathingRequest;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -777,7 +775,6 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 
 // @f4 0x140793b40
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_PathingRequestFlyAction {
-class BSPathingRequest;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -878,10 +875,6 @@ namespace ns_BSTDerivedCreator_PathingRequestFlyAction_BSPathingRequest_Destroy 
 
 #ifndef BSPathingRequest_DESTRUCTOR_DECLARED
 #define BSPathingRequest_DESTRUCTOR_DECLARED
-class BSPathingRequest {
-public:
-    virtual ~BSPathingRequest();
-};
 #endif
 
 void BSTDerivedCreator_PathingRequestFlyAction_BSPathingRequest_Destroy(void*, BSPathingRequest* product)

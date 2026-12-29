@@ -76,22 +76,7 @@ public:
     }
 };
 
-class hkSimdFloat32 {
-public:
-    __m128 m_real;
-};
 
-template <class T>
-class hkPadSpu {
-public:
-    T m_storage;
-
-    hkPadSpu& operator=(const hkPadSpu& other)
-    {
-        m_storage = other.m_storage;
-        return *this;
-    }
-};
 
 namespace hkcdWingedEdge {
     struct Edge;

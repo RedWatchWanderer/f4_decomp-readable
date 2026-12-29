@@ -14,21 +14,17 @@
 #include <float.h>
 #include "BSScrapArray.h"
 #include "Setting.h"
+#include "BSHandleRefObject.h"
+#include "Actor.h"
+#include "TESObjectREFR.h"
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x140d20330
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_ChainExplosion_dtor {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 template <class T>
 class NiPointer
@@ -158,7 +154,6 @@ public:
     }
 };
 
-class Actor;
 class BGSProjectile;
 class MagicItem;
 namespace MagicSystem { enum CastingSource { kLeftHand }; }
@@ -194,26 +189,6 @@ ChainExplosion::~ChainExplosion()
 
 // @f4 0x140d20550
 namespace ns_ChainExplosion_SaveGame {
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *SourceFiles;
-  unsigned iFormFlags, iFormID;
-  unsigned short sInGameFormFlags;
-  unsigned char cFormType;
-};
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long iRefCount;
-  void DecRefCount() {
-    long count = _InterlockedDecrement(&iRefCount);
-    if (!(count & 0x3ff))
-      DeleteThis();
-  }
-};
-class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {};
 class Projectile : public TESObjectREFR {};
 class BGSSaveGameBuffer;
@@ -309,42 +284,10 @@ enum BSEventNotifyControl {
   BSEventNotifyControl_Stop = 1
 };
 
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
 
-  void DecRefCount() {
-    if ((_InterlockedDecrement((long *)&m_uiRefCount) & 0x3ff) == 0)
-      DeleteThis();
-  }
 
-  unsigned int m_uiRefCount;
-};
 
-class BSHandleRefObject : public NiRefObject {};
 
-class TESForm {
-public:
-  virtual ~TESForm();
-  char pad8[0x18];
-};
-
-class Actor : public TESForm, public BSHandleRefObject {};
-
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  T *get() const { return m_pObject; }
-  operator T *() const { return m_pObject; }
-
-  T *m_pObject;
-};
 
 template <unsigned int A, unsigned int B> class BSUntypedPointerHandle {
 public:
@@ -354,7 +297,6 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
 
-class HandleManager;
 
 template <class T, class M> class BSPointerHandleManagerInterface {
 public:
@@ -504,7 +446,6 @@ public:
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;   // the null handle
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -592,14 +533,6 @@ public:
     BSScrapArray(uint32_t count) : BSTArray<T, BSScrapArrayAllocator>(count) {}
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -1056,7 +989,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool

@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "hkcdRay.h"
 #include <string.h>
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1415e28d0
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -19,9 +20,6 @@ namespace ns_hknpCompressedMeshShapeInternals_decodePrimitiveVertices {
 // src: PC_PDB_2019 0x1415e28d0. Layouts from Mathisto.
 // Mesh codecs adapted from this worker's 1415fce10 candidate 867.
 extern "C" const char str_P_P4_Other_DevRel_Clients_Bethesda_Insti[], str_Compression_method[], str_not_implemented[];
-class hkcdVertex : public hkVector4f
-{
-};
 extern const hkIntVector hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int64_21_21_decode_maskX;
 extern const hkIntVector hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int64_21_21_decode_maskY;
 extern const hkIntVector hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int64_21_21_decode_maskZ;

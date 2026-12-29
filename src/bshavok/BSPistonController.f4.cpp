@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
 #include "shared/NiTNewInterface.h"
+#include "NiTransform.h"
 
 // @f4 0x141dcebb0
 namespace ns_BSPistonController_AttachPiston {
@@ -29,7 +30,6 @@ public:
 };
 
 
-struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
 class NiAVObject : public NiObjectNET
 {
 public:

@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include "NiPoint3.h"
+#include "shared/FindMatchingEdgeFunctorUseHandles.h"
 
 // @f4 0x142557be0
 namespace ns_GroundPathRayValidator_ValidateCastResult {
@@ -118,8 +119,6 @@ struct BSNavmeshRaycast {
     bool Cast(FindMatchingEdgeFunctor& arFindMatchingEdgeFunctor, TraverseFunctor& arTraverseFunctor, BSFastNavmeshEdgeLocation& arOutLocation);
 };
 
-class FindMatchingEdgeFunctorUseHandles {
-};
 
 class PathSmootherAddNodeForWaterPath {
 public:

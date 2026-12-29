@@ -10,6 +10,8 @@
 #include "BSNonReentrantSpinLock.h"
 #include <ctype.h>
 #include "shared/Member8_Object.h"
+#include "shared/BSTAtomicValue.h"
+#include "shared/ListNode.h"
 
 // @f4 0x141b6cfb0
 namespace ns_BSResource_EntryBase_ctor_BSResourceEntryDB {
@@ -1570,11 +1572,6 @@ extern bool BSResource_IEntryDB_bPrimaryLoadingThreadActive;
 extern void (*BSResource_IEntryDB_QRequestQueuedCB_instance)();
 extern __declspec(thread) bool (*IEntryDBThreadData_pOnWaitHandleCB)();
 
-template <class T>
-struct BSTAtomicValue
-{
-    T value;
-};
 
 namespace BSResource
 {
@@ -1942,10 +1939,6 @@ struct SimpleLock {
     long state;
 };
 
-// A node of the list; the link to the next node comes first.
-struct ListNode {
-    ListNode* next;
-};
 
 // A locked list that nodes are appended to.
 struct LockedList {

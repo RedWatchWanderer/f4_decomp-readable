@@ -8,49 +8,27 @@
 #include "BSTArray_inst.h"
 #include "BSPointerHandle.h"
 #include "Setting.h"
+#include "TESForm.h"
+#include "BSHandleRefObject.h"
+#include "BSTEventSink.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
+#include "shared/CFilter.h"
+#include "hknpCollisionTypes.h"
+#include "shared/BSTArrayIterator.h"
+#include "NiAVObject.h"
 
 // @f4 0x140fc3220
 namespace ns_MissileProjectile_ctor_ProjectileLaunchData {
 struct ObjectRefHandle {
   unsigned int value;
 };
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formState[0x12];
-  unsigned char cFormType;
-};
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  long refs;
-};
-template <class E> class BSTEventSink {
-public:
-  virtual ~BSTEventSink();
-};
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
 struct Event;
 }
-class IAnimationGraphManagerHolder {
-public:
-  virtual ~IAnimationGraphManagerHolder();
-};
-class TESObjectREFR : public TESForm,
-                      public BSHandleRefObject,
-                      public BSTEventSink<BSActiveGraphIfInactiveEvent>,
-                      public BSTEventSink<BSAnimationGraphEvent>,
-                      public BSTEventSink<BGSInventoryListEvent::Event>,
-                      public IAnimationGraphManagerHolder,
-                      public IKeywordFormBase,
-                      public ActorValueOwner {
-  char referenceState[0xb0];
-
-public:
-  TESObjectREFR();
-};
 class ProjectileLaunchData;
 class Projectile : public TESObjectREFR {
 public:
@@ -158,18 +136,7 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRef
 extern ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;
 extern SettingT<GameSettingCollection> fMissileIgnoreNearCollisionDist;
 
-template<class T> class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-class HandleManager;
 
 template<class T, class Manager> class BSPointerHandleManagerInterface
 {
@@ -179,16 +146,7 @@ public:
 
 ObjectRefHandle* TESObjectREFR_GetHandle(TESObjectREFR* refr, ObjectRefHandle* handle);
 
-class CFilter
-{
-public:
-    unsigned int uiFilterInfo;
-};
 
-struct hknpBodyId
-{
-    unsigned int serialAndIndex;
-};
 
 class bhkNPCollisionObject;
 class BGSMaterialType;
@@ -216,16 +174,6 @@ enum ImpactResult
     IMPACT_STICK
 };
 
-template<class T> class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* apElement) : pElement(apElement) {}
-    T& operator*() const { return *pElement; }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pElement != arOther.pElement; }
-    void operator++() { ++pElement; }
-
-    T* pElement;
-};
 
 template<class T, class A> BSTArrayIterator<T> begin(BSTArray<T, A>& arArray)
 {
@@ -379,7 +327,6 @@ unsigned int MissileProjectile::AddImpact(const ImpactCreation& arCData)
 
 // @f4 0x140fc4930
 namespace ns_MissileProjectile_MakeClutter {
-class NiAVObject;
 class bhkWorld;
 class hknpBSWorld;
 class bhkNPCollisionObject;

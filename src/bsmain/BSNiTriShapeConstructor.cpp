@@ -9,17 +9,12 @@
 #include <string.h>
 #include <type_traits>
 #include "NiPoint3.h"
+#include "shared/RefCounted.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x141d02e20
 namespace ns_BSNiTriShapeConstructor_ctor {
-struct MemoryManager {
-    void *Allocate(uint64_t size, unsigned int alignment, bool inPlace);
-};
 
-struct RefCounted {
-    uint64_t unk00;
-    long refCount;
-};
 
 struct Container {
     RefCounted *owner;
@@ -177,10 +172,6 @@ class NiPoint3 {
 public:
     float x, y, z;
     NiPoint3& operator=(NiPoint3 const& o) { x=o.x; y=o.y; z=o.z; return *this; }
-};
-class NiColorA {
-public:
-    float r, g, b, a;
 };
 
 template <class T>

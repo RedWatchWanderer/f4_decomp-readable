@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <new>
+#include "MemoryManager.h"
 
 // @f4 0x141c250d0
 namespace ns_NiBlendFloatInterpolator_CreateClone {
@@ -9,21 +10,6 @@ extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern float NiInterpolator_INVALID_FLOAT;
 
-class MemoryManager
-{
-public:
-    static MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    __declspec(nothrow) void* Allocate(size_t size, unsigned int alignment, bool aligned);
-
-protected:
-    static __declspec(nothrow) void UpdateInitState(char* buffer, unsigned int* fence);
-};
 
 enum MEM_CONTEXT : int
 {
@@ -100,7 +86,6 @@ NiObject* NiBlendFloatInterpolator::CreateClone(NiCloningProcess& kCloning)
 
 // @f4 0x141c252f0
 namespace ns_NiBlendFloatInterpolator_CreateObject {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) int32_t etMemContextS;

@@ -9,29 +9,11 @@
 #include "shared/GameObject.h"
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
+#include "shared/AllocatorVtable.h"
 
 // @f4 0x141dcdaf0
 namespace ns_hknpBSBroadPhaseConfig_ctor {
-class hkBool
-{
-public:
-    hkBool& operator=(bool value)
-    {
-        m_bool = static_cast<char>(value);
-        return *this;
-    }
 
-    char m_bool;
-};
-
-class hkReferencedObject
-{
-public:
-    hkReferencedObject() : m_memSizeAndRefCount(0xffff0001) {}
-    virtual ~hkReferencedObject();
-
-    uint32_t m_memSizeAndRefCount;
-};
 
 class hknpBroadPhaseConfig : public hkReferencedObject
 {
@@ -390,13 +372,6 @@ extern unsigned hkMemoryRouter_s_memoryRouter;  // hkMemoryRouter::s_memoryRoute
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
-// Allocator vtable (Havok memory allocator interface)
-struct AllocatorVtable
-{
-    void* reserved;
-    void* (__fastcall* allocate)(void* allocator, unsigned __int64 size);
-    void (__fastcall* deallocate)(void* allocator, void* p, unsigned __int64 size);
-};
 
 // Allocator object (vtable pointer + implementation data)
 struct Allocator

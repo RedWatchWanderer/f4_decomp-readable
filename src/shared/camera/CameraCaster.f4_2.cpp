@@ -6,6 +6,8 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "hkcdRay.h"
+#include "hknpCollisionTypes.h"
+#include "shared/CFilter.h"
 
 // @f4 0x140822d90
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -41,18 +43,8 @@ struct hkcdRayQueryFlags
 };
 
 struct hknpMaterialIdBaseDiscriminant {};
-struct hknpMaterialId : public hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>
-{
-    hknpMaterialId() {}
-    explicit hknpMaterialId(int value) : hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>(value) {}
-};
 
 struct hknpBodyIdBaseDiscriminant {};
-struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
-{
-    hknpBodyId() {}
-    explicit hknpBodyId(unsigned int value) : hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>(value) {}
-};
 
 // src: PC_PDB_2019 (hknpQueryFilterData)
 struct hknpQueryFilterData
@@ -109,11 +101,6 @@ struct hknpRayCastQuery : public hknpCollisionQuery
     hkFlags<hkcdRayQueryFlags::Enum, unsigned int> m_flags;
 };
 
-// src: PC_PDB_2019 (CFilter)
-struct CFilter
-{
-    unsigned int uiFilter;
-};
 
 // src: PC_PDB_2019 (bhkCollisionFilter)
 class bhkCollisionFilter

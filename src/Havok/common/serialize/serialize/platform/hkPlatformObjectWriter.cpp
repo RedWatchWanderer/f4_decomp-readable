@@ -9,21 +9,13 @@
 #include "shared/HkReferencedObject.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "havok_base.h"
 
 // @f4 0x141934e00
 namespace ns_hkPlatformObjectWriter_Cache_ctor {
 // src: PC_PDB_2019 0x141934e00 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-class hkReferencedObject
-{
-public:
-    hkReferencedObject() : unk08((uint32_t)0xffff0001) {}
-    virtual ~hkReferencedObject();
-
-    uint32_t unk08;   // 08
-    uint8_t pad0C[0x4];
-};
 
 struct hkPointerMap_void_const_void_hkContainerHeapAllo_3f5
 {
@@ -195,17 +187,6 @@ struct hkResult
     int m_enum;
 };
 
-// Stream sink: writes a run of bytes and reports how many it accepted.
-class hkStreamWriter
-{
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual int write(void const* data, int dataLen);
-};
 
 class hkPlatformObjectWriter
 {
@@ -450,45 +431,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 namespace ns_hkObjectWriter_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-class hkMemoryRouter {
-public:
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    hkMemoryAllocator* m_heap;   // 58
-};
 
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
-class hkReferencedObject : public hkBaseObject {
-public:
-    virtual ~hkReferencedObject() {}
-    static void operator delete(void* p, size_t nbytes) {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->m_memSizeAndFlags == 0xffff) ? static_cast<int>(nbytes) : b->m_memSizeAndFlags);
-    }
-    uint16_t m_referenceCount;    // 08
-    uint16_t m_memSizeAndFlags;   // 0a
-    uint32_t m_pad;
-};
 class hkObjectWriter : public hkReferencedObject {
 public:
     virtual ~hkObjectWriter() {}
@@ -514,71 +457,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 extern void hkPlatformObjectWriter_dtor(hkReferencedObject* self);
 
@@ -597,49 +482,11 @@ void* hkPlatformObjectWriter_scalar_deleting_dtor(hkReferencedObject* self, unsi
 namespace ns_hkPointerMap_void_void_hkContainerHeapAllocator_get {
 typedef unsigned __int64 hkUlong;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
 
-    bool operator==(hkResultEnum e) const { return m_enum == e; }
 
-    hkResultEnum m_enum;
-};
 
-struct hkContainerHeapAllocator;
 
-template<typename KEY>
-struct hkMapOperations
-{
-};
-
-template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
-class hkMapBase
-{
-public:
-    struct Pair
-    {
-        KEY key;
-        VAL val;
-    };
-
-    hkResult get(KEY key, VAL* out) const;
-
-    Pair* m_elem;
-    int   m_numElems;
-    int   m_hashMod;
-};
-
-template<typename KEY, typename VAL, typename OPS, typename Allocator>
-class hkMap : public hkMapBase<KEY, VAL, OPS>
-{
-};
 
 template<typename K, typename V, typename Allocator>
 class hkPointerMap

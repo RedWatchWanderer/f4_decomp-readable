@@ -26,6 +26,22 @@
 #include "Actor.h"
 #include "shared/CombatRange.h"
 #include "BSFixedString.h"
+#include "shared/TESObjectWEAP.h"
+#include "TESForm.h"
+#include "shared/BGSPreloadable.h"
+#include "NiAVObject.h"
+#include "shared/ActorStance.h"
+#include "BSHandleRefObject.h"
+#include "NiPointer.h"
+#include "shared/FindTriangleForLocationFilter.h"
+#include "TESFileContainer.h"
+#include "NiPoint3A.h"
+#include "BSTArray_inst.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "OBJ_REFR.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1410aebd0
 namespace ns_CombatUtilities_GetAngleToTarget {
@@ -324,22 +340,6 @@ void CombatUtilities_FindAngleOfProjectile_NiPoint3(FloatVector3* vec, float ang
 
 // @f4 0x1410afc50
 namespace ns_CombatUtilities_ComputeProjectileTime_BGSProjectile {
-class NiPoint3
-{
-public:
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-
-    NiPoint3 operator-(const NiPoint3& arPoint) const
-    {
-        return NiPoint3(x - arPoint.x, y - arPoint.y, z - arPoint.z);
-    }
-
-    float Length() const { return sqrtf(x * x + y * y + z * z); }
-
-    float x;
-    float y;
-    float z;
-};
 
 // Projectile record data; field names are guesses.
 class BGSProjectileData
@@ -349,22 +349,7 @@ public:
     float fGravity;    // 0x04
 };
 
-// Base classes from the pdb layout; only their sizes matter here.
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
-class TESForm : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown08;      // 0x08 SourceFiles (TESFileContainer), not used here
-    uint32_t iFormFlags;       // 0x10
-    uint32_t iFormID;          // 0x14
-    uint16_t sInGameFormFlags; // 0x18
-    uint8_t cFormType;         // 0x1A
-};
 
 class TESObject : public TESForm
 {
@@ -404,9 +389,6 @@ public:
     uint8_t cFlags;                 // 0x2C
 };
 
-class BGSPreloadable : public BaseFormComponent
-{
-};
 
 class BGSDestructibleObjectForm : public BaseFormComponent
 {
@@ -644,21 +626,11 @@ namespace ns_CombatUtilities_IsTargetWithinStrikeAngle_NiPoint3 {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-class NiAVObject;
 class Projectile;
 class SpellItem;
 class BGSKeyword;
 class Actor;
 
-// src: PC_PDB_2019 0x140db8e40
-class ActorStance
-{
-public:
-    ActorStance();
-
-private:
-    unsigned short stance;
-};
 
 // src: PC_PDB_2019 0x1410b0570
 class TESForm
@@ -755,22 +727,6 @@ private:
     unsigned char formType;
 };
 
-// src: modding community
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 // src: PC_PDB_2019 0x1410b0570
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -914,24 +870,6 @@ public:
                                   const NiPoint3& rotation, NiPoint3& lookingLocation) const;
 };
 
-// src: modding community
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : pointer(nullptr) {}
-
-    ~NiPointer()
-    {
-        if (pointer)
-            pointer->DecRefCount();
-    }
-
-    operator T*() const { return pointer; }
-
-private:
-    T* pointer;
-};
 
 // src: PC_PDB_2019 0x140efe680
 class PlayerCharacter : public Actor
@@ -1086,12 +1024,6 @@ public:
     float GetAimLooking() const;
 };
 
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-};
 
 extern const float TWOPI_CombatUtilities, real_c0490fdb, real_40490fdb;
 extern float DEG_360_CombatUtilities;
@@ -1160,23 +1092,6 @@ template <int order> static __m128 permute(PackedFloat4 v) {
   return _mm_shuffle_ps(v, v, order);
 }
 
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3 &operator+=(const NiPoint3 &p) {
-    x += p.x;
-    y += p.y;
-    z += p.z;
-    return *this;
-  }
-};
 struct __declspec(align(16)) NiPoint3A : NiPoint3 {
   NiPoint3A() {}
   NiPoint3A &operator=(const NiPoint3A &p) {
@@ -1324,21 +1239,6 @@ extern float real_c0490fdb;
 extern float real_40490fdb;
 extern float TWOPI_CombatUtilities;
 
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        NiPoint3 out;
-        out.x = x - rhs.x;
-        out.y = y - rhs.y;
-        out.z = z - rhs.z;
-        return out;
-    }
-    float GetZAngleFromVector() const;
-};
 
 __declspec(align(16)) class NiPoint3A : public NiPoint3 {
 public:
@@ -1806,9 +1706,6 @@ public:
   static bool GetMatchingEdge(const BSFastNavmeshEdgeHandle &,
                               BSFastNavmeshEdgeHandle &);
 };
-struct FindTriangleForLocationFilter {
-  virtual bool Check() const;
-};
 struct FindTriangleForLocationTraversableFilter
     : FindTriangleForLocationFilter {
   float fMaxDeltaZUp, fMaxDeltaZDown;
@@ -1971,61 +1868,20 @@ float CombatUtilities_CalculateAnticipatedDistance_Vector::CombatUtilities_Calcu
 
 // @f4 0x1410b67f0
 namespace ns_CombatUtilities_CalculateAnticipatedDistanceSquared {
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 class TESFileArray;
-struct TESFileContainer { const TESFileArray* pSourceFiles; };  // member name inferred
 
 
-class TESForm : public BaseFormComponent
-{
-public:
-    TESFileContainer SourceFiles;     // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags;  // +18
-    unsigned char cFormType;          // +1A
-};
 
 enum
 {
     kFormType_ACHR = 0x41   // name guess: the form type of an actor reference
 };
 
-class __declspec(align(16)) NiPoint3A : public NiPoint3
-{
-};
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*> pSinksA;
-    BSTArray<BSTEventSink<Event>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 
@@ -2044,36 +1900,8 @@ public:
     T* pPtr;
 };
 
-struct OBJ_REFR
-{
-    NiPoint3A Angle;                    // +00 guess
-    NiPoint3A Location;                 // +10 guess
-};
 
-class TESObjectREFR : public TESForm,
-                      public BSHandleRefObject,
-                      public BSTEventSink<BSActiveGraphIfInactiveEvent>,
-                      public BSTEventSink<BSAnimationGraphEvent>,
-                      public BSTEventSink<BGSInventoryListEvent::Event>,
-                      public IAnimationGraphManagerHolder,
-                      public IKeywordFormBase,
-                      public ActorValueOwner,
-                      public BSTEventSource<ActorValueEvents::ActorValueChangedEvent>
-{
-public:
-    TESObjectCELL* pParentCell;                  // +B8
-    OBJ_REFR data;                               // +C0
-    LOADED_REF_DATA* pLoadedData;                // +F0
-    BGSInventoryList* pInventoryList;            // +F8
-    BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraList;  // +100
-    unsigned short usRefScale;                   // +108
-    unsigned char eModelState;                   // +10A
-    bool bPredestroyed;                          // +10B
-};
 
-class Actor : public TESObjectREFR
-{
-};
 
 extern SettingT<GameSettingCollection> fCombatAnticipatedLocationMinTime;
 
@@ -2391,7 +2219,6 @@ float CombatUtilities::CalculateVelocityAngle(TESObjectREFR* apRef, NiPoint3 con
 
 // @f4 0x1410b7a30
 namespace ns_CombatUtilities_CalculateItemRanges {
-class Actor;
 enum FormType {
   kENCH = 24,
   kSPEL = 25,
@@ -2401,11 +2228,6 @@ enum FormType {
   kWEAP = 43,
   kAMMO = 44,
   kSHOU = 123
-};
-class TESForm {
-public:
-  char formState[0x1a];
-  unsigned char cFormType;
 };
 class TBO_InstanceData {
 public:
@@ -2867,7 +2689,6 @@ public:
         if (old && !_InterlockedDecrement(&old->refCount)) delete old;
     }
 };
-class TESObjectWEAP;
 template<class T> class BGSObjectInstanceT : public BGSObjectInstance {};
 class CombatActor : public Actor {
 public:
@@ -3125,7 +2946,6 @@ public:
         if (old && !_InterlockedDecrement(&old->refCount)) delete old;
     }
 };
-class TESObjectWEAP;
 template<class T> class BGSObjectInstanceT : public BGSObjectInstance {};
 class CombatActor : public Actor {
 public:
@@ -3223,11 +3043,6 @@ template float CalculateActorRange(Actor*, Actor*, const ItemFilter&, const GetM
 namespace ns_CombatUtilities_lambda_dc037346_operator_call {
 typedef uint64_t code_t(...);
 
-struct CombatRange
-{
-    float minRange; // +0x0
-    float maxRange; // +0x4
-};
 
 struct LambdaClosure
 {
@@ -3264,11 +3079,6 @@ uint64_t LambdaClosure::CombatUtilities_lambda_dc037346_operator_call(uint64_t a
 namespace ns_CombatUtilities_lambda_a33a0595_operator_call {
 typedef uint64_t code_t(...);
 
-struct CombatRange
-{
-    float minRange; // +0x0
-    float maxRange; // +0x4
-};
 
 struct LambdaClosure
 {

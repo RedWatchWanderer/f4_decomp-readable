@@ -13,12 +13,14 @@
 #include "BSTSmallArrayHeapAllocator_16.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "shared/ProcessLists.h"
+#include "shared/HandleManager.h"
+#include "shared/SmartPtr.h"
 
 class TESWorldSpace;
 class TESObjectCELL;
 class DoorTeleportData;
 class ExtraDataList;
-class ProcessLists;
 class TESPackage;
 
 
@@ -76,7 +78,6 @@ template <class T> class NiPointer
     NiPointer(const NiPointer &);
 };
 
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface
 {
   public:
@@ -121,7 +122,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(Handle &handle
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefHandles;
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorHandles;
 
-struct SmartPtr;
 bool ResolveHandle(const unsigned int*, SmartPtr&);
 struct Owner;
 

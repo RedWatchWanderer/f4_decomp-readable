@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x1419bfa40
 #pragma push_macro("g_vectorfConstants")
@@ -74,11 +75,6 @@ public:
 class hkStepInfo {
 public:
   float m_startTime, m_endTime, m_deltaTime, m_invDeltaTime;
-};
-class hknpThreadSafetyCheck {
-public:
-  void acquireReadAccess();
-  void releaseReadAccess();
 };
 struct hknpWorld {
   char simulationState[0x5b0];

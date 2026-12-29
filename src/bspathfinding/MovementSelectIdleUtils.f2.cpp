@@ -10,6 +10,7 @@
 #include <float.h>
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1424f47c0
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -91,12 +92,6 @@ struct __declspec(align(16)) IdleSelectionMovementData
     bool bRequestQuickTurn;                      // E0
 };
 
-// src: PC_PDB_2019 (BSTObjectArenaScrapAllocBase)
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    void* pScrapHeap;
-};
 
 // src: PC_PDB_2019 (BSTObjectArenaScrapAlignAlloc<Alignment>)
 template <unsigned int Alignment>

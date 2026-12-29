@@ -1,7 +1,7 @@
 #include "hkbContext.h"
 #include "havok_base.h"
+#include "hkPlanarPrelude.h"
 
-class hkQsTransformf;
 class hkaSkeleton;
 class hkbBlendingTransitionEffect;
 

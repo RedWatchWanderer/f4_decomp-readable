@@ -14,6 +14,7 @@
 #include <intrin.h>
 #include <cmath>
 #include "shared/AngleSinCos.h"
+#include "NiPoint3A.h"
 
 // @f4 0x1424c4570
 namespace ns_BSNavmeshMath_OrientedBoundingBox_Contains2D {
@@ -220,7 +221,6 @@ AxisBounds &ComputeWorldBoxBounds(AxisBounds &result,
 
 // @f4 0x1424c49e0
 namespace ns_BSNavmeshMath_DistanceFromLine {
-class __declspec(align(16)) NiPoint3A : public NiPoint3 {};  // src: PC_PDB_2019
 
 class BSNavmeshMath {  // src: PC_PDB_2019 0x1424c49e0
 public:
@@ -468,29 +468,6 @@ bool BSNavmeshMath_Get2DBaryCentricCoord_NiPoint2(const Point2* a, const Point2*
 namespace ns_BSNavmeshMath_ProjectPointOntoSegment_float {
 // src: PC_PDB_2019 0x1424c55a0
 
-class NiPoint3 {
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3 operator*(float afScalar) const
-	{
-		NiPoint3 r;
-		r.x = x * afScalar;
-		r.y = y * afScalar;
-		r.z = z * afScalar;
-		return r;
-	}
-	NiPoint3 operator+(const NiPoint3& arPt) const
-	{
-		NiPoint3 r;
-		r.x = x + arPt.x;
-		r.y = y + arPt.y;
-		r.z = z + arPt.z;
-		return r;
-	}
-};
 
 class BSNavmeshMath {
 public:
@@ -769,41 +746,6 @@ bool BSNavmeshMath::IsPointInsideTriangle(const NiPoint3A &arTriPos0, const NiPo
 
 // @f4 0x1424c6880
 namespace ns_BSNavmeshMath_SegmentPlaneIntersection {
-class NiPoint3
-{
-public:
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-
-    NiPoint3 operator-(const NiPoint3& rhs) const
-    {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-
-    NiPoint3& operator+=(const NiPoint3& rhs)
-    {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-
-    NiPoint3& operator*=(float scale)
-    {
-        x *= scale;
-        y *= scale;
-        z *= scale;
-        return *this;
-    }
-
-    float Dot(const NiPoint3& rhs) const
-    {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 class BSNavmeshMath
 {
@@ -964,18 +906,6 @@ bool BSNavmeshMath_LineSegment2DIntersection(float *argument1,float *argument2,f
 
 // @f4 0x1424c7390
 namespace ns_BSNavmeshMath_LineToLineSegment2DIntersection {
-class NiPoint3 {
-public:
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-
-    NiPoint3 operator-(const NiPoint3& rhs) const { return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z); }
-    NiPoint3 operator+(const NiPoint3& rhs) const { return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z); }
-    NiPoint3 operator*(float scale) const { return NiPoint3(x * scale, y * scale, z * scale); }
-
-    float x;
-    float y;
-    float z;
-};
 
 class BSNavmeshMath {
 public:
@@ -1054,19 +984,6 @@ bool BSNavmeshMath::LineSegmentToLine2DIntersection(const NiPoint3& arSegmentSta
 
 // @f4 0x1424c75f0
 namespace ns_BSNavmeshMath_LineSegmentToLine2DIntersection_float {
-class NiPoint3
-{
-public:
-    float x, y, z;
-    NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-    NiPoint3& operator-=(const NiPoint3& p) { x -= p.x; y -= p.y; z -= p.z; return *this; }
-    NiPoint3 operator-(const NiPoint3& other) const
-    {
-        NiPoint3 v(x - other.x, y - other.y, z - other.z);
-        return v;
-    }
-};
 class BSNavmeshMath
 {
 public:
@@ -1889,23 +1806,6 @@ bool BSNavmeshMath::FindPointOnCircleAtGivenOffsetFromLine(const NiPoint3& arPoi
 
 // @f4 0x1424c9620
 namespace ns_BSNavmeshMath_SnapPointToPlane {
-// src: PC_PDB_2019 (NiPoint3)
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3 operator-(const NiPoint3& arPt) const
-    {
-        NiPoint3 result;
-        result.x = x - arPt.x;
-        result.y = y - arPt.y;
-        result.z = z - arPt.z;
-        return result;
-    }
-};
 
 // src: PC_PDB_2019 (BSNavmeshMath)
 class BSNavmeshMath

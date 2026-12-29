@@ -5,6 +5,8 @@
 #include "hkPlanarPrelude.h"
 #include "hkcdRay.h"
 #include <intrin.h>
+#include "hknpCollisionTypes.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x141d9ce30
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -46,14 +48,6 @@ extern "C" const char str_Et[]; // the timer end command ("Et")
 class hknpShape;
 class hknpShapeCollector;
 
-// src: PC_PDB_2019 (hknpShapeType::Enum: the capsule shape)
-struct hknpShapeType
-{
-    enum Enum
-    {
-        CAPSULE = 3
-    };
-};
 
 template <typename T> struct hkRelArray
 {
@@ -544,15 +538,6 @@ class hknpBody
     hkUint64 unk50, unk58, unk60, unk68, unk70, unk78, unk80, unk88;
 };
 
-// src: PC_PDB_2019 (hknpThreadSafetyCheck)
-class hknpThreadSafetyCheck
-{
-  public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-
-    hkUint64 unk00;
-};
 
 // src: PC_PDB_2019 (hknpWorld: the bodies at 0x20, m_threadSafetyCheck at 0x690)
 class hknpWorld : public hkReferencedObject

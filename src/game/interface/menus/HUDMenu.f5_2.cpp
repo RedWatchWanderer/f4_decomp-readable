@@ -8,6 +8,7 @@
 #include <new>
 #include <type_traits>
 #include <math.h>
+#include "NiPointer.h"
 
 // @f4 0x14127a3e0
 namespace ns_PowerArmorGeometry_UpdatePowerArmorHUD {
@@ -894,15 +895,6 @@ public:
 
 class NiNode : public NiAVObject {};
 
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class PlayerCharacter
 {

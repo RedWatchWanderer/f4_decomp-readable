@@ -5,6 +5,8 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
+#include "BSTEventSink.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14073aee0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -104,7 +106,6 @@ public:
     bool bInitialized;          // 0x24
     unsigned int uiEffectID;    // 0x28
 };
-template <class E> class BSTEventSink { public: virtual ~BSTEventSink(); };
 struct PositionPlayerEvent;
 
 struct InstallPhysHandlerFunctor {
@@ -114,7 +115,6 @@ struct InstallPhysHandlerFunctor {
 };
 bool BSVisit_TraverseScenegraphGeometries_InstallPhysHandlerFunctor(NiAVObject* pObject, InstallPhysHandlerFunctor& kFunctor);
 
-template <class T, class A> class BSTArray : public A, public BSTArrayBase { };
 
 class BSTerrainEffect : public BSTempEffect, public BSTEventSink<PositionPlayerEvent> {
 public:

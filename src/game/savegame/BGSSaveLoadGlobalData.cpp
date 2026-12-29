@@ -22,6 +22,14 @@
 #include "shared/RemovedEntry.h"
 #include "shared/ScatterEntry.h"
 #include "shared/ScatterTable.h"
+#include "ENUM_FORM_ID.h"
+#include "TESFileContainer.h"
+#include "shared/BSTArrayIterator.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "BSTSingletonSDM.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/FixedString.h"
 
 // @f4 0x140ce4470
 namespace ns_BGSSaveLoadGlobalData_lambda_3917b636_operator_call {
@@ -1098,7 +1106,6 @@ bool BGSSaveLoadGlobalData_RevertGlobalData_uint(unsigned dataType, RevertContex
 
 // @f4 0x140ce5d50
 namespace ns_BGSSaveLoadGlobalData_SaveLocationData {
-class TESForm;
 class TESWorldSpace;
 
 class BGSSaveGameBuffer;
@@ -1456,7 +1463,6 @@ private:
     uint32_t uiPreviousContext;
 };
 
-class TESForm;
 class TESGlobal;
 
 // src: PC_PDB_2019 (BGSConstructFormsInAllFilesMap::AddForm)
@@ -1513,7 +1519,6 @@ void BGSSaveLoadGlobalData::RevertGlobals()
 // @f4 0x140ce68d0
 namespace ns_BGSSaveLoadGlobalData_SaveEffects {
 class BGSSaveGameBuffer;
-class TESForm;
 extern unsigned int BGSSaveGameBuffer_StartVariableSizedValue(BGSSaveGameBuffer *self);
 extern void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer *self, unsigned int auiMinSize);
 extern void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer *self, const TESForm *apForm, unsigned int aiUnusuedMetaDataArg);
@@ -2039,19 +2044,7 @@ public:
     BSContainer::ForEachResult ForEach(F& functor);
 };
 
-// A form.  src: RTTI; layout src: modding community (TESForm, form type at +0x1a)
-class TESForm {
-public:
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-    uint8_t pad1B[0x5];
-};
 
-// Form types.  src: modding community (CommonLibF4 ENUM_FORM_ID values)
-enum ENUM_FORM_ID {
-    kRACE = 0x11,
-    kLCTN = 0x6b
-};
 
 // The forms built in every file.  src: modding community (Buffout 4 PDB, name)
 class BGSConstructFormsInAllFilesMap {
@@ -2100,29 +2093,7 @@ void TESDataHandler::TESDataHandler_ForEachFormOfType_RevertGlobalsFunctor<Rever
 // @f4 0x140ce7370
 namespace ns_TESDataHandler_ForEachFormOfType_SaveGlobalsFunctor {
 class TESFile;
-struct TESFileContainer {
-    TESFile** files;
-};
-class TESForm : public BaseFormComponent {
-public:
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    bool operator!=(const BSTArrayIterator& aRhs) const { return pEntry != aRhs.pEntry; }
-    BSTArrayIterator& operator++() { ++pEntry; return *this; }
-    T& operator*() const { return *pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -2137,25 +2108,11 @@ public:
 };
 
 struct BGSHotloadCompletedEvent;
-template <class Event> class BSTEventSink;
 
-template <class Event>
-class BSTEventSource
-{
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*> pSinksA;
-    BSTArray<BSTEventSink<Event>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 
-template <class T> struct BSTSingletonSDMOpStaticBuffer {};
 template <class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
-template <class T, template <class> class Storage>
-struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Storage<T> > > {};
 class TESObjectList;
-class DynamicMemoryManagementPol;
 template <class Char, int N, class Policy>
 class BSStringT
 {
@@ -2224,7 +2181,6 @@ namespace
     };
 }
 
-enum ENUM_FORM_ID : int;
 class TESDataHandler : public BSTEventSource<BGSHotloadCompletedEvent>,
                        public BSTSingletonSDM<TESDataHandler, BSTSingletonSDMOpStaticBuffer>
 {
@@ -3343,10 +3299,6 @@ void init_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BG
 
 // @f4 0x142a9c6b0
 namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSSaveLoadGlobalData {
-struct FixedString
-{
-    const char* text;
-};
 
 extern FixedString BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState;
 extern void atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSSaveLoadGlobalData();

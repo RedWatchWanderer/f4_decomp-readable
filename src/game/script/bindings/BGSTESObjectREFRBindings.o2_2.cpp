@@ -18,6 +18,8 @@
 #include "shared/PapyrusVariable.h"
 #include "shared/ScriptObjectRef.h"
 #include "BSFixedString.h"
+#include "TESObjectREFR.h"
+#include "TESForm.h"
 
 // @f4 0x141436a90
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_TESForm_0_BGSTESObjectREFRBindings_2 {
@@ -11976,7 +11978,6 @@ template bool NativeFunction1<TESObjectREFR, bool, bool>::MarshallAndDispatch(
 
 // @f4 0x14143eee0
 namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_GameScript_RefrOrInventoryObj_TESForm {
-struct BSFixedString { const char* data; };
 
 struct Variable {
     uint64_t type;
@@ -15118,7 +15119,6 @@ bool BSScript_NativeFunction3_MarshallAndDispatch_GameScript(NativeBinding* bind
 
 // @f4 0x141441270
 namespace ns_BSScript_NativeFunction3_MarshallAndDispatch_GameScript_RefrOrInventoryObj_BSFixedString {
-struct BSFixedString { const char* data; };
 
 struct Variable {
     uint64_t type;
@@ -15268,7 +15268,6 @@ bool BSScript_NativeFunction3_MarshallAndDispatch_TESObjectREFR(NativeBinding* b
 
 // @f4 0x141441540
 namespace ns_BSScript_NativeFunction3_MarshallAndDispatch_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings {
-struct BSFixedString { const char* data; };
 
 struct Variable {
     uint64_t type;
@@ -15462,7 +15461,6 @@ void BSScript_NativeFunction3_MarshallAndDispatch_BSFixedString(Source* source, 
 
 // @f4 0x141441820
 namespace ns_BSScript_NativeFunction3_MarshallAndDispatch_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings_2 {
-struct BSFixedString { const char* data; };
 
 struct Variable {
     uint64_t type;
@@ -16565,8 +16563,6 @@ bool NativeFunction::MarshallAndDispatch(
 
 // @f4 0x141442430
 namespace ns_BSScript_NativeFunction4_MarshallAndDispatch_GameScript {
-class TESObjectREFR;
-class TESForm;
 namespace GameScript {
 class FormOrInventoryObj {
 public:
@@ -16578,10 +16574,7 @@ public:
 };
 }
 
-class TESForm;
-class TESObjectREFR;
 namespace BSStringPool { class Entry; }
-class BSFixedString { BSStringPool::Entry* pData; };
 template<class T, class U> struct BSTTuple;
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class Policy = BSTSmartPointerIntrusiveRefCount>
@@ -17263,7 +17256,6 @@ bool NativeFunction5<TESObjectREFR, void, float, float, BGSSoundOutput*, bool, b
 
 // @f4 0x141442cf0
 namespace ns_BSScript_NativeFunction5_MarshallAndDispatch_bool_BSFixedString {
-struct BSFixedString { const char* data; };
 
 struct Variable {
     uint64_t type;
@@ -17347,7 +17339,6 @@ bool NativeFunction::MarshallAndDispatch(
 
 // @f4 0x1414433b0
 namespace ns_BSScript_NativeFunction7_MarshallAndDispatch {
-struct BSFixedString { const char* data; };
 
 struct Variable {
     uint64_t type;
@@ -17561,7 +17552,6 @@ bool DispatchFunction::MarshallAndDispatch(Variable &base, IVirtualMachine &vm,
 namespace ns_BSScript_NativeFunction8_MarshallAndDispatch_bool {
 // Builds on an earlier contributor's saved attempt (best_2, 2026-12-02); change: result-variable if/else in TypeTraits<float>/<bool>::ExtractFromVariable.
 
-class TESObjectREFR;
 class BGSImpactDataSet;
 
 // src: PC_PDB_2019

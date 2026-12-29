@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSTEventSink.h"
 
 // @f4 0x1412b8240
 namespace ns_UIBlurManager_ctor {
@@ -10,13 +11,6 @@ struct Event;
 }
 struct BlurEvent;
 
-// Receives events of one kind.  src: RTTI
-template <class T>
-class __declspec(novtable) BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual uint32_t ProcessEvent(const T& event, void* source) = 0;
-};
 
 class UIBlurManager;
 extern UIBlurManager* BSTSingletonSDMBase_pinstanceS_UIBlurManager;
@@ -90,12 +84,6 @@ namespace BSTGlobalEvent {
 }
 struct BlurEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();

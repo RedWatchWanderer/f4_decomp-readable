@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <math.h>
+#include "shared/ImageSpaceEffectParam.h"
 
 // @f4 0x142897730
 namespace ns_ImageSpaceEffectBlur_ctor {
@@ -375,7 +376,6 @@ void ImageSpaceEffectFullScreenBlur_Setup(ImageEffect* effect, ImageManager* man
 
 // @f4 0x142899170
 namespace ns_ImageSpaceEffectFullScreenBlur_BorrowTextures {
-class ImageSpaceEffectParam;
 
 class ImageSpaceTexture
 {

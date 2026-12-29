@@ -38833,15 +38833,10 @@ public:
     uint8_t ucFormType;  // +0x1A
 };
 
-class Actor;
 
 class TESObjectWEAP : public TESForm {
 };
 
-class BGSEquipIndex {
-public:
-    uint32_t uiIndex;
-};
 
 class TaskQueueInterface {
 public:

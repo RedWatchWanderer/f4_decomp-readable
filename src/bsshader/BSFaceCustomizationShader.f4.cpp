@@ -2,33 +2,12 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "NiPointer.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x1428839a0
 namespace ns_BSFaceCustomizationShader_ctor {
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer();
-
-    NiPointer& operator=(T* pObject)
-    {
-        if (m_pObject != pObject)
-        {
-            T* pOld = m_pObject;
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 class NiPoint2
 {
@@ -51,7 +30,6 @@ public:
     float z;
 };
 
-class NiColorA;
 
 class BSTriShape : public NiRefObject
 {

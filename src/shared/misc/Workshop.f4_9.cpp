@@ -7,6 +7,8 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "TESObjectREFR.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140215050
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -20,20 +22,12 @@ namespace ns_Workshop_InitializePlacementReference {
 class TESBoundObject;
 class TESObjectCELL;
 class TESWorldSpace;
-class TESObjectREFR;
 class TESDataHandler;
 
 extern float Workshop_PlacementItemTranslLS_y;               // fallback placement distance when bound XY size is non-positive
 extern NiPoint3 NiPoint3_ZERO;            // default placement angle
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;     // TESDataHandler singleton
 
-// src: PC_PDB_2019 (class name). Typed wrapper over BSUntypedPointerHandle<21, 5>.
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) : Handle(arOther) {}
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 

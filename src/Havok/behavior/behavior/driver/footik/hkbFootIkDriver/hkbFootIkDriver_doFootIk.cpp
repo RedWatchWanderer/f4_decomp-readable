@@ -1,14 +1,15 @@
 #include "f4_common.h"
 #include "hkbContext.h"
 #include "hkbGeneratorOutput.h"
+#include "shared/hkaRaycastInterface.h"
+#include "shared/hkbSpatialQueryInterface.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
+#include "shared/hkbProjectData.h"
 
 // Private helper names, enum labels and local names absent from the symbols are ours.
 // Q14: Keep the pose, track, character, gain, solver, bit field, timer and local buffer
 // accessors inline. Their expansion affects operand order throughout the pose loop.
 class hkaBone;
-class hkaRaycastInterface { public: virtual ~hkaRaycastInterface(); };
-class hkbSpatialQueryInterface : public hkaRaycastInterface {};
-class hkbGeneratorPartitionInfo;
 
 class hkaSkeleton : public hkReferencedObject
 {
@@ -326,7 +327,6 @@ class hkbEventQueue;
 class hkbFootIkDriver;
 class hkbHandIkDriver;
 class hkbProjectAssetManager;
-class hkbProjectData;
 class hkbRagdollDriver;
 class hkbRagdollInterface;
 struct hkbVariableInfo;

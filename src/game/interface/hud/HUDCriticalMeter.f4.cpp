@@ -5,6 +5,8 @@
 #include "Setting.h"
 #include "BSSpinLock.h"
 #include "shared/BSTValueEventSink.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
 
 // @f4 0x140a23290
 namespace ns_HUDCriticalMeter_ctor {
@@ -135,18 +137,10 @@ public:
 };
 
 struct ApplyColorUpdateEvent;
-template <class Event> class BSTEventSource;
 enum BSEventNotifyControl {
     kContinue = 0,
 };
 
-// A receiver of one event type.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 // The HUD colours.  src: modding community (CommonLibF4)
 enum HUDColorTypes {

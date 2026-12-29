@@ -1,7 +1,8 @@
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSPointerHandle.h"
-class TESObjectREFR;
+#include "TESObjectREFR.h"
+#include "shared/HandleManager.h"
 // Equivalent typed-handle lifetime to the untyped handle's reset-on-destruction:
 // CommonLibF4, RE/Bethesda/BSPointerHandle.h (BSUntypedPointerHandle).
 // The shared layout omits this special member. Confined to this partial declaration.
@@ -115,7 +116,6 @@ public:
     unsigned int lightFlags;
 };
 
-class HandleManager;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 struct HandleEntry {

@@ -286,15 +286,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_StartMenu_Settings()
 
 // @f4 0x142a8b0b0
 namespace ns_init_bCrosshairEnabled {
-class Setting;
 
-// src: RTTI (INIPrefSettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INIPrefSettingCollection
-{
-public:
-    virtual ~INIPrefSettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;   // the INIPrefSettingCollection singleton

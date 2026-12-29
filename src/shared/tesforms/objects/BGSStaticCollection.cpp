@@ -46,6 +46,13 @@
 #include "shared/ScatterTableEntry.h"
 #include "shared/ScrapBuffer.h"
 #include "shared/TableEntry.h"
+#include "TESForm.h"
+#include "NiPointer.h"
+#include "NiRefObject.h"
+#include "shared/ArrayCount.h"
+#include "Setting.h"
+#include "shared/TESModel.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1402fc770
 namespace ns_BGSStaticCollection_lambda_3917b636_operator_call {
@@ -358,14 +365,6 @@ public:
     float m_colorRemappingIndex;        // 38 MODC
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string);
-    const char* BSFixedString_QString() const;                            // the string (c_str)
-
-    const char* m_data;
-};
 
 class TESTexture
 {
@@ -685,7 +684,6 @@ public:
     NiPoint3A operator-(NiPoint3A pt) const { return NiPoint3A(_mm_sub_ps(*this, pt)); }
     unsigned char pad_000c[0x4];
 };
-class TESForm : public BaseFormComponent { public: uint8_t formFields[0x18]; };
 class TESBoundObject;
 class TESObjectCELL;
 struct LOADED_REF_DATA;
@@ -730,10 +728,6 @@ struct BSTScatterTableEntry
 	BSTScatterTableEntry<TKeyType, TValueType, TStorageType>* next;
 };
 
-template <class TEntryType>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 template <class TKeyType, class TValueType, class TStorageType, class THashPolicyType, class TAllocatorType, unsigned int TParam>
 struct BSTScatterTableTraits
@@ -1608,13 +1602,6 @@ public:
     uint64_t reserved20[9];
 };
 
-class TESModel
-{
-public:
-    virtual ~TESModel();
-
-    const char* modelPath;
-};
 
 // Bound object of form type 0x24, which keeps its model right after the bound-object data.
 class ModelledObject : public TESBoundObject
@@ -1882,10 +1869,6 @@ BSXFlags* BGSStaticCollection_lambda_9ad1a97a_helper_func_cdecl()
 // @f4 0x1403004d0
 namespace ns_BSResource_REntryCache_Acquire_lambda_55e06a7d {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-class MemoryManager {
-public:
-  void *Allocate(size_t, unsigned, bool);
-};
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager *, int *);
@@ -2286,11 +2269,6 @@ struct Unknown_Lambda {
     Unknown_Array* objects;
 };
 
-// The scrap-heap allocator of an object arena.  src: PC_PDB_2019 BSTObjectArenaScrapAllocBase
-class BSTObjectArenaScrapAllocBase {
-public:
-    ScrapHeap* pScrapHeap;
-};
 
 // src: PC_PDB_2019 BSTObjectArenaScrapAlloc
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
@@ -3750,19 +3728,6 @@ protected:
     static void UpdateInitState(char* apBuffer, unsigned int* apFence);
 };
 
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3(const NiPoint3& kPt) : x(kPt.x), y(kPt.y), z(kPt.z) {}
-    NiPoint3& operator=(const NiPoint3& kPt) { x = kPt.x; y = kPt.y; z = kPt.z; return *this; }
-
-    float x;
-    float y;
-    float z;
-
-};
 
 // NiPoint3::ZERO (built at startup)
 extern const NiPoint3 NiPoint3_ZERO;
@@ -4122,7 +4087,6 @@ void BSTScatterTableBase_dtor_BGSStaticCollection(CacheTable* table)
 
 // @f4 0x140302870
 namespace ns_ConcreteFormFactory_BGSStaticCollection_37_dtor {
-class TESForm;
 class BGSStaticCollection;
 
 // Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
@@ -5553,35 +5517,8 @@ namespace ns_BGSStaticCollection_RootFacade_HandleArray_AddHandle {
 // BGSStaticCollection_RootFacade_HandleArray_AddHandle: appends an owning pointer to the array at +0x08, taking it over from a_item
 // and leaving a_item empty.
 
-class BSTArrayHeapAllocator
-{
-public:
-    void* data;
-    unsigned int capacity;
-};
 
-class BSTArrayBase
-{
-public:
-    class IAllocatorFunctor
-    {
-    public:
-        virtual bool Allocate(unsigned int a_num, unsigned int a_valueSize);
-    };
 
-    unsigned int size;
-};
-
-template <class Allocator>
-class BSTArrayAllocatorFunctor : public BSTArrayBase::IAllocatorFunctor
-{
-public:
-    BSTArrayAllocatorFunctor(Allocator* a_allocator) : allocator(a_allocator) {}
-
-    virtual bool Allocate(unsigned int a_num, unsigned int a_valueSize);
-
-    Allocator* allocator;
-};
 
 unsigned int BSTArrayBase_AddUninitialized(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor* a_functor,
                            unsigned int a_capacity, unsigned int a_valueSize);
@@ -5875,10 +5812,6 @@ void BSTArray_NiPointer_BSTriShape_BSTArrayHeapAllocator_Clear(ShapeArray* this_
 namespace ns_BSTArray_Clear_NiNode {
 
 class NiNode;
-template <class T> class NiPointer {
-public:
-    T* m_pObject;
-};
 
 namespace BSModelDB {
     struct DBTraits {};
@@ -5965,22 +5898,6 @@ void BSTArray<ModelHandle, BSTArrayHeapAllocator>::Clear(bool abFreeMemory) {
 
 // @f4 0x140304320
 namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_Clear {
-// NiRefObject (reasoned name: the engine base of reference-counted objects): the count at +8, deleted through its second virtual when the count reaches zero.
-struct NiRefObject
-{
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0)
-			DeleteThis();
-		return count;
-	}
-
-	volatile long m_refCount;
-};
 
 template <class T>
 class NiPointer
@@ -6064,22 +5981,6 @@ void PointerQueue::BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_
 
 // @f4 0x140304480
 namespace ns_BSTObjectArena_NiPointer_NiNode_BSTObjectArenaScrapAlloc_32_Clear {
-// NiRefObject (reasoned name: the engine base of reference-counted objects): the count at +8, deleted through its second virtual when the count reaches zero.
-struct NiRefObject
-{
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0)
-			DeleteThis();
-		return count;
-	}
-
-	volatile long m_refCount;
-};
 
 template <class T>
 class NiPointer
@@ -6237,22 +6138,6 @@ void BSTObjectArena_COL_LAYER_BSTObjectArenaScrapAlloc_32_Clear(ObjectArena* are
 
 // @f4 0x140304730
 namespace ns_BSTObjectArena_ClearFront_NiPointer_NiAVObject {
-// NiRefObject (reasoned name: the engine base of reference-counted objects): the count at +8, deleted through its second virtual when the count reaches zero.
-struct NiRefObject
-{
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0)
-			DeleteThis();
-		return count;
-	}
-
-	volatile long m_refCount;
-};
 
 struct SmartPointerQueue;
 void BSTObjectArena_RemoveHeadPage_NiPointer_NiAVObject(SmartPointerQueue* a_queue, bool a_flag);
@@ -6289,22 +6174,6 @@ void SmartPointerQueue::BSTObjectArena_ClearFront_NiPointer_NiAVObject(bool a_fl
 
 // @f4 0x140304790
 namespace ns_BSTObjectArena_NiPointer_NiNode_BSTObjectArenaScrapAlloc_32_ClearFront {
-// NiRefObject (reasoned name: the engine base of reference-counted objects): the count at +8, deleted through its second virtual when the count reaches zero.
-struct NiRefObject
-{
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0)
-			DeleteThis();
-		return count;
-	}
-
-	volatile long m_refCount;
-};
 
 struct SmartPointerQueue;
 void BSTObjectArena_RemoveHeadPage_NiPointer_NiNode(SmartPointerQueue* a_queue, bool a_flag);
@@ -6567,33 +6436,7 @@ namespace ns_BSTArray_BSMeshCombiner_ShapeEntry_BSTArrayHeapAllocator_DestructIt
 // pointer lets go of its reference. NiRefObject and NiPointer are private stand-ins with CommonLibF4's names
 // (NiRefObject.h, NiSmartPointer.h); the array and its entries are in own words.
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-
-    long refCount;
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (_ptr)
-            _ptr->DecRefCount();
-    }
-
-    T* _ptr;
-};
 
 struct ObjectEntry
 {
@@ -6672,7 +6515,6 @@ template void ArrayView< RefPtr<RefCounted> >::BSTArray_NiPointer_BSTriShape_BST
 // @f4 0x140304ba0
 namespace ns_BSTArray_DestructItems_NiNode {
 class NiNode;
-template<class T> class NiPointer;
 namespace BSModelDB { struct DBTraits; }
 namespace BSResource {
 template<class Value, class Args> class Entry;
@@ -7403,10 +7245,6 @@ struct ArrayAllocator
     unsigned int capacity;
 };
 
-struct ArrayCount
-{
-    unsigned int size;
-};
 
 void BSTArrayHeapAllocator_dtor(ArrayAllocator* a_alloc);
 void BSTArrayBase_dtor(ArrayCount* a_count);
@@ -7484,19 +7322,6 @@ uintptr_t BSTScatterTableKernel_Remove_BSSimpleList(void* self, void* a, void* b
 namespace ns_BSSimpleList_BGSStaticCollection_REF_COL_DATA_RemoveAll {
 // src: PC_PDB_2019 0x140305350
 
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3(const NiPoint3& kPt) : x(kPt.x), y(kPt.y), z(kPt.z) {}
-    NiPoint3& operator=(const NiPoint3& kPt) { x = kPt.x; y = kPt.y; z = kPt.z; return *this; }
-
-    float x;
-    float y;
-    float z;
-
-};
 
 // NiPoint3::ZERO (built at startup)
 extern const NiPoint3 NiPoint3_ZERO;
@@ -8046,15 +7871,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSStaticCollection()
 
 // @f4 0x1429c2710
 namespace ns_init_bCombineStaticCollectionArtOnClone {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -8078,15 +7895,7 @@ void InitINISetting_bCombineStaticCollectionArtOnClone_General()
 
 // @f4 0x1429c2770
 namespace ns_init_bMergeSCOLHavokShapes {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -8110,15 +7919,7 @@ void InitINISetting_bMergeHavokShape_General()
 
 // @f4 0x1429c27d0
 namespace ns_init_bUsePreCreatedSCOL {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton

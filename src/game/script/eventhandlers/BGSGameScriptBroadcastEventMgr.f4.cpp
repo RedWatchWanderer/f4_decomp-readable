@@ -11,7 +11,6 @@
 
 // @f4 0x1412e8980
 namespace ns_GameScript_Internal_BroadcastEventManager_DropAllRunningData {
-class BSTArrayHeapAllocator;
 namespace BSScript { class Object; }
 struct BSTSmartPointerIntrusiveRefCount;
 

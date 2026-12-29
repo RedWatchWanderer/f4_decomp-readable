@@ -151,7 +151,6 @@ void MovementMessageSetStaticPath_Read(MovementMessageSetStaticPath* object, Rec
 namespace ns_AutoRegisterCreator_ctor_MovementMessageSetStaticPath {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
-class MovementMessage;
 class MovementMessageSetStaticPath;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
@@ -314,13 +313,11 @@ Factory* AutoRegisterPathing_ctor_MovementMessageSetStaticPath(Factory* factory,
 // @f4 0x1425387d0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementMessageSetStaticPath {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementMessage;
 
 // src: RTTI (IBSTCreator<MovementMessage>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -348,13 +345,11 @@ void* IBSTCreator<MovementMessage>::AutoRegisterCreator_scalar_deleting_dtor_Mov
 // @f4 0x142538820
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementMessageSetStaticPath {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementMessage;
 
 // src: RTTI (IBSTCreator<MovementMessage>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -381,7 +376,6 @@ void* IBSTCreator<MovementMessage>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 
 // @f4 0x142538870
 namespace ns_AutoRegisterPathing_scalar_deleting_dtor_MovementMessageSetStaticPath {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -397,7 +391,6 @@ inline void GameHeapFree(void* memory)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
 }
 
-class MovementMessage;
 
 // Creator interface for objects of type T.  src: RTTI
 template <class T>
@@ -426,7 +419,6 @@ MovementMessageCreator* MovementMessageCreator::AutoRegisterPathing_scalar_delet
 
 // @f4 0x1425388c0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementMessageSetStaticPath {
-class MovementMessage;
 
 // Interface for factory creators producing objects of type T.
 template <class T>

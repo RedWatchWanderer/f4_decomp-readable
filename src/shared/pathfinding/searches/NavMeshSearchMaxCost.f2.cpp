@@ -5,6 +5,8 @@
 #include <math.h>
 #include "shared/NavmeshSearchEdgeLengthFilter.h"
 #include "shared/NavmeshSearchLedgeFilter.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/INavmeshSearchFilterSet.h"
 
 // @f4 0x14078c5b0
 namespace ns_NavMeshSearchMaxCost_FindClosestPoint {
@@ -130,11 +132,6 @@ struct NavmeshSearchAvoidNodeFilter {
     if (spAvoidNodes)
       BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(spAvoidNodes);
   }
-};
-class BSPathingRequest;
-class INavmeshSearchFilterSet {
-public:
-  virtual ~INavmeshSearchFilterSet();
 };
 class BSNavmeshSearchFilters : public INavmeshSearchFilterSet {
 public:

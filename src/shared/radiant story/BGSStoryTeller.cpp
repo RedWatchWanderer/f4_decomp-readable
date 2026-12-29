@@ -22,6 +22,10 @@
 #include "shared/PointerEntry.h"
 #include "shared/PolymorphicObject.h"
 #include "shared/SavedContext.h"
+#include "shared/ArrayEqualFunctor.h"
+#include "ENUM_FORM_ID.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BGSChangeFlags.h"
 
 // @f4 0x1407f88e0
 namespace ns_BGSStoryTeller_lambda_3917b636_operator_call {
@@ -292,7 +296,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer {};
 struct SavedRecord {
   char state[0x38];
 };
-struct TESForm;
 extern void BGSStoryEvent_SaveGame(SavedRecord *, BGSSaveFormBuffer *);
 extern void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer *, TESForm *, bool);
 extern void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer *, unsigned);
@@ -599,14 +602,6 @@ public:
     bool HasGreetings();   // TESQuest::HasGreetings
 };
 
-template <class T, class TSought>
-struct ArrayEqualFunctor
-{
-    bool operator()(const T& arElement, const TSought& arKey) const
-    {
-        return arElement == arKey;
-    }
-};
 
 template <class T, class TEqual, class TAllocator, class TSought>
 unsigned int Find(const BSTArray<T, TAllocator>& arArray, const TSought& arValue, unsigned int aiStartIndex, const TEqual& arFunctor)
@@ -1977,12 +1972,10 @@ BSContainer::ForEachResult QuestArray::BSTArray_ForEach_GetRunningQuestTopicInfo
 
 // @f4 0x1407fc4c0
 namespace ns_TESDataHandler_ForEachFormOfType_RunQuestsFunctor {
-enum ENUM_FORM_ID : int;
 
 class BGSStoryEvent;
 class PeriodicUpdateTimer;
 class BGSStoryTeller;
-class TESForm;
 class TESObjectList;
 
 struct QUEST_DATA
@@ -2037,17 +2030,6 @@ public:
     void BeginStartUpQuest(TESQuest* apQuest);
 };
 
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    bool operator!=(const BSTArrayIterator& aRhs) const { return pEntry != aRhs.pEntry; }
-    BSTArrayIterator& operator++() { ++pEntry; return *this; }
-    T& operator*() const { return *pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -2121,10 +2103,6 @@ namespace ns_TESDataHandler_ForEachFormOfType_StartUpStartUpQuestsFunctor {
 class BGSStoryEvent;
 class PeriodicUpdateTimer;
 
-struct BGSChangeFlags
-{
-    uint32_t uiFlags;
-};
 
 struct TESQuestData
 {

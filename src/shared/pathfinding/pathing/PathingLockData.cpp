@@ -613,7 +613,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_Pathin
 
 // @f4 0x14077a7e0
 namespace ns_AutoRegisterCreator_ctor_PathingLockData {
-class BSPathingLockData;
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
 class PathingLockData;
@@ -828,7 +827,6 @@ void* AutoRegisterFactory_scalar_deleting_dtor_PathingLockData(PolymorphicObject
 
 // @f4 0x14077ac50
 namespace ns_BSTDerivedCreator_PathingLockData_BSPathingLockData_scalar_deleting_dtor {
-class BSPathingLockData;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -887,7 +885,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSPathingLockData(void** self, u
 
 // @f4 0x14077acf0
 namespace ns_IBSTCreator_BSPathingLockData_scalar_deleting_dtor {
-class BSPathingLockData;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1134,7 +1131,6 @@ namespace ns_BSTSingletonImplicit_QInstance_BSPathingLockData {
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-class BSPathingLockData;
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_BSPathingLockData;

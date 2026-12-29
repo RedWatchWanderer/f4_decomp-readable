@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "Setting.h"
 #include "shared/BSTListHeapAllocator.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x14289a9f0
 namespace ns_BSResourceReloadManager_RegisterTextureForReload {
@@ -191,19 +192,7 @@ public:
 
 class BSResourceReloadManager;
 
-// src: PDB 1.10.155 (the class template, from its instance BSTSingletonSDMOpStaticBuffer<BSResourceReloadManager>; the
-// size, 0x1; the template parameter name is ours)
-template <class T0>
-struct BSTSingletonSDMOpStaticBuffer
-{
-};
 
-// src: PDB 1.10.155 (the class template, from its instance BSTSDMTraits<BSResourceReloadManager,
-// BSTSingletonSDMOpStaticBuffer<BSResourceReloadManager> >; the size, 0x1; the template parameter names are ours)
-template <class T0, class TOp>
-struct BSTSDMTraits
-{
-};
 
 // src: PDB 1.10.155 (the class template, from its instance over the traits above; the bases; the size, 0x1; the template
 // parameter name is ours)
@@ -212,12 +201,6 @@ struct BSTSingletonSDMBase : public T0, private BSTSingletonSDMOpStaticBuffer<BS
 {
 };
 
-// src: PDB 1.10.155 (the class template, from its instance BSTSingletonSDM<BSResourceReloadManager,
-// BSTSingletonSDMOpStaticBuffer>; the base; the size, 0x1; the template parameter names are ours)
-template <class T0, template <class> class TOp>
-struct BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T0, TOp<T0> > >
-{
-};
 
 // src: PDB 1.10.155 (class, the nested struct, members and the member function)
 class BSResourceReloadManager : public BSTSingletonSDM<BSResourceReloadManager, BSTSingletonSDMOpStaticBuffer>

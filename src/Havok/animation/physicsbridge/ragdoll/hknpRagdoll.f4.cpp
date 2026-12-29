@@ -6,6 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <xmmintrin.h>
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1418db4d0
 namespace ns_hknpRagdollData_copyPhysicsSystemData {
@@ -29,25 +30,6 @@ __forceinline hkMemoryAllocator &hkContainerHeapAllocator::get(const void *)
     return *reinterpret_cast<hkMemoryAllocator *>(&hkContainerHeapAllocator_s_alloc);
 }
 
-class hkBool
-{
-  public:
-    unsigned char m_bool;
-    __forceinline hkBool()
-    {
-    }
-    __forceinline hkBool(bool value) : m_bool(value)
-    {
-    }
-    __forceinline void operator=(bool value)
-    {
-        m_bool = value;
-    }
-    __forceinline operator bool() const
-    {
-        return m_bool != 0;
-    }
-};
 
 enum hkResultEnum
 {
@@ -115,14 +97,6 @@ struct hkArrayUtil
     }
 };
 
-class hkBaseObject
-{
-  public:
-    __forceinline virtual ~hkBaseObject()
-    {
-    }
-    virtual void __first_virtual_table_function__();
-};
 class hkClass;
 
 class __declspec(novtable) hkReferencedObject : public hkBaseObject
@@ -686,14 +660,9 @@ public:
   static void getModelSpaceScale(const hkaSkeleton &, const hkQsTransformf *,
                                  int, hkVector4f &);
 };
-struct hknpBody {
-  hkTransformf m_transform;
-  char m_bodyProperties[80];
-};
 struct hknpActivationBehavior {
   enum Enum { ZERO_VELOCITY_THRESHOLD, ACTIVATE };
 };
-struct hknpBodyId;
 struct hknpWorld {
   void setBodyTransform(hknpBodyId, const hkTransformf &, hknpActivationBehavior::Enum);
   void setBodyLinearVelocity(hknpBodyId, const hkVector4f &);
@@ -704,12 +673,6 @@ struct hknpWorld {
     void *m_motionManager;
     hkArray<hknpBody> m_bodies;
   } m_bodyManager;
-};
-struct hknpBodyId
-    : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdDiscriminant> {
-  hknpBodyId() {}
-  explicit hknpBodyId(int id)
-      : hkHandle<unsigned, 0x7fffffff, hknpBodyIdDiscriminant>(id) {}
 };
 class hknpRagdoll : public hkReferencedObject {
 public:
@@ -755,82 +718,15 @@ void hknpRagdoll::setPoseModelSpace(const hkQsTransformf *poseModelSpaceIn,
 
 // @f4 0x1418dd090
 namespace ns_hkArrayUtil_constructWithArray_hknpBodyCinfo {
-class hkStringPtr
-{
-public:
-    hkStringPtr(const hkStringPtr& other);
 
-private:
-    const char* m_string;
-};
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-
-    void addReference() const
-    {
-        if (m_memSizeAndFlags != 0)
-        {
-            long oldValue;
-            long newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                const unsigned long value = static_cast<unsigned long>(oldValue);
-                newValue = static_cast<long>((value & 0xffff0000UL) | ((value + 1) & 0xffffUL));
-            } while (_InterlockedCompareExchange(
-                         &m_memSizeAndRefCount, newValue, oldValue) != oldValue);
-        }
-    }
-
-private:
-    union
-    {
-        struct
-        {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        mutable volatile long m_memSizeAndRefCount;
-    };
-};
-
-template <class T>
-class hkRefPtr
-{
-public:
-    hkRefPtr(const hkRefPtr& other)
-    {
-        if (other.m_pntr)
-            other.m_pntr->addReference();
-        m_pntr = other.m_pntr;
-    }
-
-private:
-    T* m_pntr;
-};
 
 class hkLocalFrame : public hkReferencedObject
 {
 };
 
-struct hknpShape;
-struct hknpBodyId
-{
-    unsigned int m_id;
-};
-struct hknpMotionId
-{
-    unsigned int m_id;
-};
 typedef unsigned char hknpBodyQualityId;
 typedef unsigned short hknpMaterialId;
-struct hknpCollisionFlags
-{
-    unsigned int m_flags;
-};
 __declspec(align(16)) struct hkVector4f
 {
     __m128 m_quad;
@@ -1178,31 +1074,9 @@ public:
     hkVector4f m_vec;
 };
 
-template<typename BITS, typename STORAGE>
-class hkFlags
-{
-public:
-    STORAGE m_storage;
-};
 
-template<typename ENUM, typename STORAGE>
-class hkEnum
-{
-public:
-    STORAGE m_storage;
-};
 
-class hkBool
-{
-public:
-    char m_bool;
-};
 
-class hkHalf
-{
-public:
-    short m_value;
-};
 
 class hkUFloat8
 {
@@ -1210,11 +1084,6 @@ public:
     hkUint8 m_value;
 };
 
-template<typename TYPE, TYPE INVALID_VALUE, typename DISCRIMINANT>
-struct hkHandle
-{
-    TYPE m_value;
-};
 class hknpShape;
 class hkLocalFrame : public hkReferencedObject
 {
@@ -1279,87 +1148,13 @@ template hkArray<hknpBodyCinfo, hkContainerHeapAllocator>& hkArray<hknpBodyCinfo
 namespace ns_hkArrayBase_hknpBodyCinfo_copyFromArray {
 class hkMemoryAllocator {};
 
-struct hkResult {
-    int32_t m_enum;
-    hkResult() {}
-};
 
 struct hkArrayUtil {
     static hkResult __cdecl _reserve(hkMemoryAllocator& a, void* array, int32_t reqElem, int32_t sizeElem);
 };
 
-class hkStringPtr {
-public:
-    const char* m_stringAndFlag;
-    hkStringPtr();
-    hkStringPtr(const hkStringPtr& other);
-    ~hkStringPtr();
-    hkStringPtr& operator=(const hkStringPtr& other);
-};
 
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject() {}
-    virtual void calcContentStatistics(void*, void*) const {}
-    virtual void pad2() {}
-    virtual void deleteThis() const = 0;
 
-    union RefCountWord {
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        volatile long m_word;
-    };
-    mutable RefCountWord m_refCount;
-
-    __forceinline void addReference() const
-    {
-        if (m_refCount.m_memSizeAndFlags != 0) {
-            long cur, next;
-            do {
-                cur = m_refCount.m_word;
-                next = (((cur + 1) ^ cur) & 0xffff) ^ cur;
-            } while (_InterlockedCompareExchange(&m_refCount.m_word, next, cur) != cur);
-        }
-    }
-
-    __forceinline void removeReference() const
-    {
-        if (m_refCount.m_memSizeAndFlags != 0) {
-            long cur, next;
-            do {
-                cur = m_refCount.m_word;
-                next = (((cur - 1) ^ cur) & 0xffff) ^ cur;
-            } while (_InterlockedCompareExchange(&m_refCount.m_word, next, cur) != cur);
-            if (static_cast<uint16_t>(next) == 0) {
-                deleteThis();
-            }
-        }
-    }
-};
-
-template <typename T>
-class hkRefPtr {
-public:
-    T* m_pntr;
-
-    __forceinline hkRefPtr(const hkRefPtr& rp)
-    {
-        if (rp.m_pntr) {
-            rp.m_pntr->addReference();
-        }
-        m_pntr = rp.m_pntr;
-    }
-
-    __forceinline ~hkRefPtr()
-    {
-        if (m_pntr) {
-            m_pntr->removeReference();
-        }
-        m_pntr = 0;
-    }
-};
 
 namespace hkTrait {
 template <bool B>

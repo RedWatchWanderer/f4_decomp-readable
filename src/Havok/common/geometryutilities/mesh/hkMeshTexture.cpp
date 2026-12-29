@@ -1,6 +1,7 @@
 // Functions of Havok/common/geometryutilities/mesh/hkMeshTexture in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "shared/hkObj.h"
+#include "havok_base.h"
 
 // @f4 0x141ffff20
 namespace ns_hkMeshTexture_Sampler_ctor {
@@ -24,13 +25,6 @@ Object* hkMeshTexture_Sampler_ctor(Object* apArg1)
 
 // @f4 0x141ffff40
 namespace ns_hkMeshTexture_Sampler_operator_delete {
-class hkMemoryAllocator
-{
-public:
-	virtual void Unk00();
-	virtual void Unk01();
-	virtual void blockFree(void* p, int numBytes);  // 10
-};
 
 struct hkMemoryRouter
 {

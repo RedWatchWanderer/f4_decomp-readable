@@ -1,6 +1,7 @@
 // Functions of Havok/behavior/behavior/classes/reflections/hkbEventsFromRangeModifierReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141de2d10
 namespace ns_hkbEventRangeDataArray_dtor {
@@ -26,16 +27,6 @@ public:
         mutable long m_refCountWord;
         struct { uint16_t m_referenceCount; uint16_t m_memSizeAndFlags; };
     };
-};
-template <class T>
-class hkRefPtr {
-public:
-    ~hkRefPtr() {
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = 0;
-    }
-    T* m_pntr;
 };
 class hkMemoryAllocator {
 public:

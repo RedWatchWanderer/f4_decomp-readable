@@ -9,47 +9,14 @@
 #include "BSIntrusiveRefCounted.h"
 #include "TESForm.h"
 #include "Actor.h"
+#include "AIProcess.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BGSEquipIndex.h"
 
-class AIProcess;
 class TESBoundObject;
 
-// src: PDB 1.10.155 (class, the member, the constructors and the destructor)
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-    BSTArrayConstIterator(const BSTArrayConstIterator& aIt) : pCurrent(aIt.pCurrent) {}
-    ~BSTArrayConstIterator() {}
 
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-protected:
-    const T* pCurrent;
-};
-
-// src: PDB 1.10.155 (base, the constructors, the destructor and dereference)
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-public:
-    BSTArrayIterator(T* apCurrent) : BSTArrayConstIterator<T>(apCurrent) {}
-    BSTArrayIterator(const BSTArrayIterator& aIt) : BSTArrayConstIterator<T>(aIt) {}
-    ~BSTArrayIterator() {}
-
-    T& operator*() const { return const_cast<T&>(*this->pCurrent); }
-    BSTArrayIterator& operator++()
-    {
-        ++this->pCurrent;
-        return *this;
-    }
-};
 
 // src: PDB 1.10.155 (class template over the kit's allocator and base: the constructor, the destructor, begin, end,
 // the subscript, Add and Clear); the scrap-heap form, the kit's primary template has no members
@@ -141,12 +108,6 @@ public:
     unsigned int uiFlags;   // 0x38
 };
 
-// src: PDB 1.10.155 (struct and the member)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 // src: PDB 1.10.155 (class and the members)
 class EquippedItem

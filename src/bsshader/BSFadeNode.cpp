@@ -14,6 +14,9 @@
 #include <xmmintrin.h>
 #include "MemoryManager.h"
 #include "shared/HandleOwner.h"
+#include "Setting.h"
+#include "BSFixedString.h"
+#include "NiPointer.h"
 
 // @f4 0x1427d0380
 namespace ns_BSFadeNode_CreateClone {
@@ -748,9 +751,6 @@ class NiCollisionObject;
 struct NiRTTI;
 namespace BSStringPool { struct Entry; }
 
-class BSFixedString { BSStringPool::Entry* entry; };
-template <class T> class NiPointer { T* object; };
-struct NiBound { NiPoint3 center; float radius; };
 
 class NiObject : public NiRefObject {
 public:
@@ -1320,38 +1320,7 @@ Builder::Builder(Node* node, EntryList* entries)
 
 // @f4 0x1427d2db0
 namespace ns_BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_dtor {
-// The base of the engine's reference-counted objects.  src: PC_PDB_2019 (class name)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
-
-// A counted reference to an object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 class BSFadeNode
 {
@@ -1605,20 +1574,6 @@ uint32_t BSFadeNode_FlattenedGeometryDataArray::AddUninitialized()
 // @f4 0x1427d30d0
 namespace ns_BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_Clear {
 
-// A counted reference to an object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 class BSFadeNode
 {
@@ -1721,16 +1676,6 @@ namespace ns_BSTArray_DestructItems_BSFadeNode {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
 
-template <class T> class NiPointer {
-public:
-    ~NiPointer() {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-
-private:
-    T* ptr;
-};
 
 class BSGeometry : public NiRefObject {};
 
@@ -1974,15 +1919,7 @@ bool BSTArray_FlattenedGeometryData::BSTArray_BSFadeNode_FlattenedGeometryData_B
 
 // @f4 0x142b4a580
 namespace ns_init_BSFadeNode_iMinNearDistance {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -2043,15 +1980,7 @@ void init_BSFadeNode_spNullFadeNode()
 
 // @f4 0x142b4a620
 namespace ns_init_bMeshLODRenderAllLevels {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -2088,16 +2017,7 @@ void init_fInvLog2()
 
 // @f4 0x142c08550
 namespace ns_atexit_BSFadeNode_fLODMultTrees {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* BSFadeNode_fLODMultTrees;
@@ -2117,16 +2037,7 @@ void DestroyINISetting_fLODMultTrees_LOD()
 
 // @f4 0x142c08590
 namespace ns_atexit_BSFadeNode_iMinNearDistance {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* BSFadeNode_iMinNearDistance;
@@ -2182,16 +2093,7 @@ void atexit_BSFadeNode_spNullFadeNode()
 
 // @f4 0x142c08610
 namespace ns_atexit_bMeshLODRenderAllLevels {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bMeshLODRenderAllLevels;
@@ -2211,12 +2113,6 @@ void DestroyINISetting_bMeshLODRenderAllLevels_LOD()
 
 // @f4 0x142c08790
 namespace ns_atexit_fMeshLODFadeTimeDefault {
-// src: CommonLibF4 (RE::Setting / RE::SettingCollection)
-class Setting
-{
-public:
-    virtual ~Setting();
-};
 
 // src: CommonLibF4 (RE::SettingCollection: destructor, Add, Remove)
 class SettingCollection

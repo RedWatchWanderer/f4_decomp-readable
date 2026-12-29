@@ -4,6 +4,9 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
+#include "shared/BSStaticStringT.h"
+#include "BSTEventSink.h"
+#include "shared/BSTValueRequestEvent.h"
 
 // @f4 0x140aaa290
 namespace ns_HUDRadiationModel_dtor {
@@ -133,21 +136,6 @@ struct CurrentRadsDisplayMagnitude;
 struct CurrentRadsPercentOfLethal;
 struct CurrentRadiationSourceCount;
 
-// src: PC_PDB_2019 (BSStaticStringT<N>)
-template <int N>
-class BSStaticStringT
-{
-public:
-    ~BSStaticStringT()
-    {
-        if (pString)
-            pString = 0;
-    }
-
-    char cBuffer[0x18];       // 00
-    const char* pString;      // 18
-    unsigned int uiLength;    // 20
-};
 
 // src: PC_PDB_2019 (CountdownTimer)
 struct CountdownTimer
@@ -202,12 +190,6 @@ namespace BSTGlobalEvent {
 }
 struct CurrentRadiationSourceCount;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -277,14 +259,7 @@ namespace BSTGlobalEvent {
     template <class T> class EventSource;
 }
 struct CurrentRadiationSourceCount;
-template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();

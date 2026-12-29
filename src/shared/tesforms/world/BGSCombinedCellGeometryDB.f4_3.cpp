@@ -8,6 +8,7 @@
 #include <utility>
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "shared/BSTAtomicValue.h"
 
 // @f4 0x14035cbc0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -20,18 +21,6 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 void *BSResource_DAP_Allocate(unsigned);
 void BSResource_DAP_Deallocate(void *);
 
-template <class T> struct BSTAtomicValue {
-  T value;
-  unsigned compareExchange(T expected, T desired) {
-    return _InterlockedCompareExchange((long *)&value, desired, expected);
-  }
-  void releaseWriter(T desired) {
-    _mm_mfence();
-    _InterlockedExchange((long *)&value, desired);
-  }
-  void decrement() { _InterlockedDecrement((long *)&value); }
-  void increment() { _InterlockedIncrement((long *)&value); }
-};
 struct BSSafeSleep {
   unsigned attempts;
   BSSafeSleep() : attempts(0) {}

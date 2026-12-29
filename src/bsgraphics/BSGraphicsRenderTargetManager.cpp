@@ -16,6 +16,7 @@
 #include <stdlib.h>
 #include "shared/SettingLifetime.h"
 #include "shared/SourceStruct.h"
+#include "shared/BSTListHeapAllocator.h"
 
 // @f4 0x141d30db0
 namespace ns_BSGraphics_RenderTargetManager_ctor {
@@ -9144,7 +9145,6 @@ public:
     bool operator!=(const BSTListConstIterator& arOther) const throw() { return pNode != arOther.pNode; }
 };
 
-class BSTListHeapAllocator;
 template <class T, class A>
 class BSTList
 {
@@ -16957,9 +16957,6 @@ struct ContextScope {
     ~ContextScope() { etMemContextS = previous; }
 };
 
-struct SettingLifetime {
-    ~SettingLifetime();   // Setting::~Setting
-};
 
 struct SettingInit : SettingLifetime {
     __forceinline SettingInit()

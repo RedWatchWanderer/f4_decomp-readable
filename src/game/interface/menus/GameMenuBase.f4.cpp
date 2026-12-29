@@ -7,6 +7,10 @@
 #include "BSSpinLock.h"
 #include <new>
 #include "Setting.h"
+#include "shared/BSInputEventUser.h"
+#include "shared/BSGFxShaderFXTarget.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
 
 // @f4 0x140b324e0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -57,12 +61,6 @@ public:
     uint64_t unk08;
 };
 
-class BSInputEventUser
-{
-public:
-    virtual void Func_BSInputEventUser();
-    uint64_t unk08;
-};
 
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser
 {
@@ -81,7 +79,6 @@ public:
     uint64_t unk68;
 };
 
-class BSGFxShaderFXTarget { public: virtual void Func_BSGFxShaderFXTarget(); };
 class ButtonHintBar { public: virtual void Func_ButtonHintBar(); };
 struct UIShaderFXInfo { uint64_t unk00; uint64_t unk08; uint64_t unk10; uint64_t unk18; };
 
@@ -364,18 +361,10 @@ public:
 };
 
 struct ApplyColorUpdateEvent;
-template <class Event> class BSTEventSource;
 enum BSEventNotifyControl {
     kContinue = 0,
 };
 
-// A receiver of one event type.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 // The HUD colours.  src: modding community (CommonLibF4)
 enum HUDColorTypes {

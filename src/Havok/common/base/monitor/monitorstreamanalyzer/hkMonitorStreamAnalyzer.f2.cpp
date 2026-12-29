@@ -1,6 +1,7 @@
 // Functions of Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141aa3a10
 namespace ns_hkWriteRec {
@@ -72,11 +73,6 @@ namespace ns_findChildNode {
 typedef uint32_t hkUint32;
 typedef uint16_t hkUint16;
 
-class hkStringPtr
-{
-public:
-    const char* m_stringAndFlag;
-};
 
 template<typename ENUM, typename STORAGE>
 class hkEnum
@@ -85,26 +81,8 @@ public:
     STORAGE m_storage;
 };
 
-template<typename BITS, typename STORAGE>
-class hkFlags
-{
-public:
-    STORAGE m_storage;
-};
 
-struct hkContainerHeapAllocator;
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    T& operator[](int i) const { return m_data[i]; }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 struct hkMonitorStreamFrameInfo
 {

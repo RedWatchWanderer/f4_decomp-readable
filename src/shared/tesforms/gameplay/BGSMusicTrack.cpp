@@ -11,6 +11,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/PolymorphicObject.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1404ba100
 namespace ns_BGSMusicTrack_lambda_3917b636_operator_call {
@@ -64,7 +65,6 @@ namespace ns_BGSMusicTrack_TestCanPlay {
 
 
 // Private stand-ins until include/ has the types.
-class TESObjectREFR;
 class PlayerCharacter;
 extern PlayerCharacter* pPlayer_2;   // PlayerCharacter::singleton (src: CommonLibF4 PlayerCharacter.h, id 303410)
 

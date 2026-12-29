@@ -1,8 +1,9 @@
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray_inst.h"
+#include "Actor.h"
+#include "shared/BGSObjectInstance.h"
 
-class Actor;
 class ActorValueInfo;
 
 class BGSEquipSlot {
@@ -16,10 +17,6 @@ public:
 };
 extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 
-struct BGSObjectInstance {
-    void* object;
-    void* instanceData;
-};
 
 struct EquippedItem {
     BGSObjectInstance item;

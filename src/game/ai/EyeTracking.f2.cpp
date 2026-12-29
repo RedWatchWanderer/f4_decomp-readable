@@ -16,6 +16,9 @@
 #include "NiPointer.h"
 #include "NiMatrix3.h"
 #include "NiPoint2.h"
+#include "BSFixedString.h"
+#include "NiObjectNET.h"
+#include "NiPoint3.h"
 
 // @f4 0x1409bdf80
 namespace ns_GetSinAndReciprocalFromSetting {
@@ -229,21 +232,6 @@ extern float NiPoint2_ZERO;   // NiPoint2::ZERO.x (src: PDB 1.10.155)
 extern float NiPoint2_ZERO_y;   // NiPoint2::ZERO.y (src: PDB 1.10.155)
 class BSShaderProperty;
 
-// src: PDB 1.10.155 (the constructors, parameter names, members at their offsets, static members, the size, 0x8)
-class NiPoint2
-{
-public:
-    NiPoint2(float fX, float fY) : x(fX), y(fY) {}
-    NiPoint2() {}
-
-
-    static const NiPoint2 ZERO;
-    static const NiPoint2 UNIT_X;
-    static const NiPoint2 UNIT_Y;
-
-    float x;
-    float y;
-};
 
 
 // src: PDB 1.10.155 (base, the destructor, the constructor, virtual slots 1 to 8 (overload groups in descending slot order), parameter names, members at their offsets, static members, the size, 0x38)
@@ -276,7 +264,6 @@ public:
 class BSDynamicTriShape;
 class BSEffectShaderData;
 class BSFadeNode;
-class BSFixedString;
 class BSGeometry;
 class BSLines;
 class BSMultiBoundNode;
@@ -293,7 +280,6 @@ class NiGeometry;
 class NiLight;
 class NiNode;
 class NiObjectGroup;
-class NiObjectNET;
 class NiParticleSystem;
 class NiParticles;
 class NiProperty;
@@ -311,27 +297,7 @@ class bhkLimitedHingeConstraint;   // no PDB type record: the class key is not k
 class bhkNPCollisionObject;
 class bhkNiCollisionObject;   // no PDB type record: the class key is not known
 class bhkRigidBody;   // no PDB type record: the class key is not known
-template <class T0> class NiPointer;
 
-// src: PDB 1.10.155 (base, the destructor, the constructors, the copy assignment, virtual slots 2 to 39 (overload groups in descending slot order), static members, the size, 0x10)
-// src: PDB 1.10.155 (base, the destructor, the constructor, static members, the size, 0x28, gaps named by their offset)
-class NiObjectNET : public NiObject
-{
-public:
-    enum CopyType;
-
-protected:
-    NiObjectNET();
-
-public:
-    virtual ~NiObjectNET();
-
-    static const NiRTTI ms_RTTI;
-    static NiObjectNET::CopyType ms_eCopyType;
-    static char ms_cAppendCharacter;
-
-    unsigned char unknown010[0x18];
-};
 
 // src: PDB 1.10.155 (base, the constructor, virtual slots 40 to 41 (overload groups in descending slot order), static members, the size, 0x28)
 class NiProperty : public NiObjectNET
@@ -477,10 +443,6 @@ extern float fEyeLeftRightMaximumSaccadeCoordOffset_uValue_str;
 extern float fEyeDownMaximumSaccadeCoordOffset_uValue_str;
 extern float fEyeUpMaximumSaccadeCoordOffset_uValue_str;
 
-struct NiPoint2 {
-    float x;
-    float y;
-};
 
 // src: reasoned (computes next eye saccade coordinate using fEyeLeftRightMaximumSaccadeCoordOffset,
 // fEyeDownMaximumSaccadeCoordOffset, and fEyeUpMaximumSaccadeCoordOffset)
@@ -532,12 +494,6 @@ extern float fEyeUpDownOffsetAtNeutralTexCoords_uValue_str;   // fEyeUpDownOffse
 extern float fEyeTrackTimeToDiscomfort_uValue_str;   // fEyeTrackTimeToDiscomfort
 extern float fEyeTrackTimeToRestAfterDiscomfort_uValue_str;   // fEyeTrackTimeToRestAfterDiscomfort
 
-// Target texture coordinate pair in eye space.  src: PDB 1.10.155
-struct NiPoint2
-{
-    float x;
-    float y;
-};
 
 namespace
 {
@@ -611,23 +567,6 @@ void UpdateExtentsDiscomfort(const NiPoint2* apTargetTexCoordsA, const bool* apR
 // @f4 0x1409bf0e0
 namespace ns_UpdateState {
 
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-
-    NiPoint3 operator+(const NiPoint3& arPoint) const { return NiPoint3(x + arPoint.x, y + arPoint.y, z + arPoint.z); }
-    NiPoint3& operator=(const NiPoint3& arPoint) {
-        x = arPoint.x;
-        y = arPoint.y;
-        z = arPoint.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 class NiMatrix3 {
 public:

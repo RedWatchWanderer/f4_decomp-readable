@@ -16,6 +16,13 @@
 #include "NiPoint2.h"
 #include "Setting.h"
 #include "shared/BSGFxShaderFXTarget.h"
+#include "shared/InputEvent.h"
+#include "shared/SWFToCodeFunctionHandler.h"
+#include "shared/BSInputEventUser.h"
+#include "TESObjectREFR.h"
+#include "NiPointer.h"
+#include "SEX.h"
+#include "BSTEventSource.h"
 
 // @f4 0x140b3c330
 #pragma push_macro("NEW_APPEARANCE_EDITOR")
@@ -27,7 +34,6 @@ class BSKeyboardDevice;
 class BSScaleformManager;
 class ControlMap;
 class HUDModeType;
-class InputEvent;
 class TESNPC;
 class UIMessage;
 enum HUDColorTypes { HUDColorTypes_0 = 0 };
@@ -102,19 +108,6 @@ public:
     }
 };
 
-class SWFToCodeFunctionHandler {
-    unsigned int refs;
-
-public:
-    virtual ~SWFToCodeFunctionHandler();
-};
-class BSInputEventUser {
-    bool enabled;
-
-public:
-    virtual bool ShouldHandleEvent(const InputEvent*);
-    virtual ~BSInputEventUser();
-};
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 public:
     Scaleform::GFx::Value menuObj;   // 0x20
@@ -632,7 +625,6 @@ inline NiPointer<TESObjectREFR> GetSmartPointer(const ObjectRefHandle &aHandle) 
     return NiPointer<TESObjectREFR>(presult);
 }
 
-class BSFixedString;
 class IAnimationGraphManagerHolder;
 extern bool IAnimationGraphManagerHolder_SetGraphVariable_float(IAnimationGraphManagerHolder *self, const BSFixedString &arVariable, float afValue);
 class AIProcess {
@@ -1189,7 +1181,6 @@ public:
     UI_MESSAGE_TYPE eType;        // +10
 };
 
-class TESObjectREFR;
 
 // The face generation helpers.  src: PC_PDB_2019 (namespace name)
 namespace BSFaceGenUtils {
@@ -1271,19 +1262,6 @@ public:
     BSStringPool::Entry *pData;
 };
 
-template <class T> class NiPointer {
-public:
-    T *pObject;
-    NiPointer(T *apObject) : pObject(apObject) {
-        if (pObject)
-            pObject->IncRefCount();
-    }
-    ~NiPointer() {
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    T *operator->() const { return pObject; }
-};
 
 namespace BSGraphics {
 class Texture;
@@ -1418,7 +1396,6 @@ public:
     bool QFaceGenLoadPending() const;
     void SetProcedureHeadTrackTarget(Actor *apForActor, TESObjectREFR *apRef);
 };
-enum SEX { SEX_MALE, SEX_FEMALE };
 class Actor : public TESObjectREFR {
 public:
     char actorData[0x1f0];
@@ -1514,7 +1491,6 @@ public:
     int eType;
     LooksMenuEvent(int aeType) : eType(aeType) {}
 };
-template <class Event> class BSTEventSource;
 extern void BSTEventSource_LooksMenuEvent_Notify(BSTEventSource<LooksMenuEvent> *self, const LooksMenuEvent &arEvent); // BSTEventSource::Notify
 struct LooksMenuEventSource {
     void *pSingletonData;
@@ -1542,10 +1518,6 @@ class GameMenuBase : public IMenu {
 public:
     char gameMenuData[0x70];
     void AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime) { IMenu_AdvanceMovie(this, afTimeDelta, auiTime); }
-};
-template <class Event> class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
 };
 struct ChargenCharacterUpdateEvent;
 class LooksInputRepeatHandler {
@@ -1931,9 +1903,6 @@ public:
 };
 }
 
-class SWFToCodeFunctionHandler : public Scaleform::RefCountVImpl
-{
-};
 
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser
 {
@@ -2084,7 +2053,6 @@ class AIProcess;
 class BGSColorForm;
 class BGSMessage;
 class BGSTextureSet;
-class BSGFxShaderFXTarget;
 class BSInputEnableLayer;
 class ButtonHintBar;
 class TESForm;
@@ -2266,11 +2234,6 @@ public:
     virtual void MapCodeObjectFunctions();
 };
 
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser();
-    bool InputEventHandlingEnabled;
-};
 
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 public:
@@ -2284,11 +2247,6 @@ public:
     uint8_t unk70[0x70];
 };
 
-template <class EventT>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 template <class EventT>
 class BSTEventSource {

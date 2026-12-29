@@ -6,6 +6,8 @@
 #include <new>
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
 
 // @f4 0x1412b82e0
 namespace ns_UIBlurManager_dtor {
@@ -445,7 +447,6 @@ void LocalEventSource::BSTGlobalEvent_EventSource_BlurEvent_dtor()
 // @f4 0x1412b8b00
 namespace ns_BSTEventSink_BlurEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -712,16 +713,7 @@ enum BSEventNotifyControl {
     BSEventNotifyControl_Stop = 1
 };
 
-template <class Event>
-class BSTEventSource;
 
-// Receives events of one type.  src: RTTI
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 struct BlurEvent;
 

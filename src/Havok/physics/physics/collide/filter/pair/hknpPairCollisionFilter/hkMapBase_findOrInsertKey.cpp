@@ -1,10 +1,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
 
-// src: PC_PDB_2019 0x1418ec450
-struct hknpBodyId : hkHandle<hkUint32, 0x7fffffff, hknpBodyId>
-{
-};
 
 // src: PC_PDB_2019 0x1418ec450
 class hknpPairCollisionFilter

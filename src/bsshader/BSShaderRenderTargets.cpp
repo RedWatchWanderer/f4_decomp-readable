@@ -1,6 +1,7 @@
 // Functions of bsshader/BSShaderRenderTargets in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "Setting.h"
 
 // @f4 0x142896670
 namespace ns_BSShaderRenderTargets_GetSAOZMipCount {
@@ -394,15 +395,7 @@ bool BSShaderRenderTargets_lambda_d5f144a1_helper_func_cdecl(void* apArg)
 
 // @f4 0x142b4ee80
 namespace ns_init_uPipboyTargetWidth {
-class Setting;
 
-// src: RTTI (INIPrefSettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INIPrefSettingCollection
-{
-public:
-    virtual ~INIPrefSettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;   // the INIPrefSettingCollection singleton
@@ -426,16 +419,7 @@ void InitINIPrefSetting_uPipboyTargetWidth_Display()
 
 // @f4 0x142c0b530
 namespace ns_atexit_uPipboyTargetWidth {
-class Setting;
 
-// src: RTTI (INIPrefSettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INIPrefSettingCollection
-{
-public:
-	virtual ~INIPrefSettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;
 extern void* uPipboyTargetWidth;

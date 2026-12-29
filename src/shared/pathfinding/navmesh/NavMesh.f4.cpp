@@ -22,6 +22,12 @@
 #include "shared/BSTIteratorBase.h"
 #include "shared/FormFactoryBase.h"
 #include "shared/TESChildCell.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "shared/HandleManager.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x14073e2b0
 namespace ns_NavMesh_DeleteDoorPortalFromArray {
@@ -132,14 +138,6 @@ public:
     void RemoveExtra(BSExtraData*, bool);
 };
 
-template <class Event> class BSTEventSink { public: virtual ~BSTEventSink(); };
-template <class Event> class BSTEventSource
-{
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*> pSinksA, pPendingRegistersA, pPendingUnregistersA;
-    char cNotifying;
-};
-class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 
@@ -168,7 +166,6 @@ public:
     BSTSmartPointer<ExtraDataList> spExtraList;
 };
 
-class HandleManager;
 struct HandleEntry
 {
     uint32_t uiBits;             // +0x00 age bits and the in-use bit, as in a handle
@@ -430,12 +427,6 @@ public:
     }
 };
 
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();
-
-    uint64_t uiUnknown00;  // meaning unknown
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {
@@ -592,15 +583,6 @@ public:
 };
 
 
-class TESForm : public BaseFormComponent
-{
-public:
-    void* SourceFiles;                  // TESFileContainer
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 
 struct BSNavmeshTriangleEdgePortal
@@ -750,14 +732,6 @@ struct BSNavmeshVertex { NiPoint3 location; };
 namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
 template <class T, class Allocator> class BSTArray;
 
-template <class T> class BSTArrayIterator : public BSTIteratorBase {
-public:
-    explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    T& operator*() const { return *pEntry; }
-    BSTArrayIterator& operator++() { ++pEntry; return *this; }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pEntry != arOther.pEntry; }
-    T* pEntry;
-};
 
 template <> class BSTArray<BSNavmeshVertex, BSTArrayHeapAllocator> : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:

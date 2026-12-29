@@ -17,6 +17,20 @@
 #include <cstdint>
 #include "shared/BSIRagdollDriver.h"
 #include "shared/IMovementPlayerControlsFilter.h"
+#include "shared/HandleManager.h"
+#include "NiPointer.h"
+#include "BSTSingletonImplicit.h"
+#include "BSHandleRefObject.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "ActorState.h"
+#include "IPostAnimationChannelUpdateFunctor.h"
+#include "AIProcess.h"
+#include "shared/BSPathingSolution.h"
+#include "shared/BSTArrayIterator.h"
+#include "BSScrapArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140ea0240
 namespace ns_PlayerCharacter_SetParentCell {
@@ -41,7 +55,6 @@ public:
 
 extern const uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -50,35 +63,6 @@ public:
     static BSPointerHandle<T> CreateHandle(T* apObject);
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            T* pOld = m_pObject;
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiAVObject : public NiRefObject
 {
@@ -449,12 +433,6 @@ protected:
     uint32_t AddEvent(uint32_t auiEventIndex, const void* apEvent);
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 class TES
 {
@@ -697,16 +675,6 @@ public:
     long uiRefCount;
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteSelf();
-    }
-};
 
 template <class T>
 class NiPointer
@@ -776,7 +744,6 @@ class BSTArray : public A, public BSTArrayBase
 {
 };
 
-template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 class NiPoint3
 {
 public:
@@ -790,22 +757,11 @@ public:
     float x, y, z;
 };
 
-template <class T>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<T>*> pSinksA;
-    BSTArray<BSTEventSink<T>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<T>*> pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
-class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
 
 __declspec(align(16)) class NiPoint3A : public NiPoint3 {};
 class TESBoundObject;
@@ -873,13 +829,6 @@ template<class T, class Owner> struct NiTFlags
     T flags; // name is a guess
 };
 
-class ActorState
-{
-public:
-    virtual ~ActorState();
-    uint64_t uiUnknown08;   // meaning unknown
-};
-class IPostAnimationChannelUpdateFunctor { public: virtual ~IPostAnimationChannelUpdateFunctor(); };
 class BSMovementDataChangedEvent;
 class BSTransformDeltaEvent;
 class BSSubGraphActivationUpdate;
@@ -889,7 +838,7 @@ class bhkCharacterStateChangeEvent;
 struct MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { struct PerkValueChangedEvent; struct PerkEntryUpdatedEvent; }
 struct ActorCPMEvent;
-class BGSLocation; class AIProcess; class ActorMover; class BGSKeyword; class TESPackage; class CombatController;
+class BGSLocation; class ActorMover; class BGSKeyword; class TESPackage; class CombatController;
 class TESFaction; class BGSDialogueBranch; class ActorMagicCaster; class MagicItem; class CastPowerItem; class TESRace;
 class Perks;
 struct Modifiers { float fModifiers[3]; };
@@ -1161,7 +1110,7 @@ class BGSActorCellEvent; class BGSActorDeathEvent; class PickRefUpdateEvent;
 class TESQuestStageItem; class BGSInstancedQuestObjective; class TESQuest; class QuestTargetArray;
 struct CrimeGoldStruct; struct StolenItemValueStruct; struct FriendshipFactionsStruct; struct SayOnceTimeStampStruct;
 class Projectile; class TESImageSpaceModifier; class ImageSpaceModifierInstanceForm;
-class BSPathingSolution; class DialoguePackage; class ImageSpaceModifierInstanceDOF; class NiAVObject; class BGSNote;
+class DialoguePackage; class ImageSpaceModifierInstanceDOF; class NiAVObject; class BGSNote;
 class NiNode; class TeleportPath; class TESClass; class AlchemyItem; class BSLight; class NiLight; class CombatGroup;
 class EquippedItem; class PlayerCommandTypeEvent; class PlayerAutoAimActorEvent;
 
@@ -1461,23 +1410,6 @@ namespace BSContainer {
     };
 }
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-private:
-    T* pCurrent;
-};
 
 // src: PC_PDB_2019 (class and member names)
 template <class T, class Allocator>
@@ -1501,21 +1433,6 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {};
 
 
-// src: PC_PDB_2019 (class name).  The reference count's low 10 bits count references.
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long m_uiRefCount;
-};
 
 // src: PC_PDB_2019 (class name)
 template <class T>
@@ -1627,17 +1544,7 @@ class BShkbAnimationGraph;
 struct BSMovementDataChangedEvent;
 
 // src: PC_PDB_2019 (BSTEventSource<Event>, reduced)
-template <class Event>
-class BSTEventSource;
 
-// src: PC_PDB_2019 (BSScrapArrayAllocator, reduced)
-class BSScrapArrayAllocator
-{
-public:
-    void* pScrapHeap;           // 00
-    void* pData;                // 08
-    uint32_t uiCapacity;        // 10
-};
 
 // src: PC_PDB_2019 (BSTArray<T, Allocator>, reduced)
 template <class T, class Allocator>
@@ -1862,17 +1769,6 @@ public:
 };
 
 
-// BSTEventSource layout: lock, sinks, pending registers, pending unregisters, notifying flag.
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;
-    BSTArray<void*, BSTArrayHeapAllocator> pSinksA;
-    BSTArray<void*, BSTArrayHeapAllocator> pPendingRegistersA;
-    BSTArray<void*, BSTArrayHeapAllocator> pPendingUnregistersA;
-    int8_t cNotifying;
-};
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
@@ -1936,7 +1832,6 @@ namespace
 
 class BSAnimationGraphChannel;
 template <class T1, class T2> struct BSTTuple;
-class BSFixedString;
 
 // The variable cache; its layout is not known.
 class BSAnimationGraphVariableCache
@@ -1952,12 +1847,6 @@ public:
     uint64_t uiUnknown38;   // meaning unknown
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 // src: PC_PDB_2019 (layout)
 class BSAnimationGraphManager : public BSTEventSink<BSAnimationGraphEvent>, public BSIntrusiveRefCounted

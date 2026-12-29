@@ -15,6 +15,14 @@
 #include <float.h>
 #include "shared/NiColor.h"
 #include "shared/NiTNewInterface.h"
+#include "shared/NiColorA.h"
+#include "NiPointer.h"
+#include "shared/NiBinaryStream.h"
+#include "NiObjectNET.h"
+#include "shared/NiTArray.h"
+#include "shared/NiTObjectArray.h"
+#include "NiAVObject.h"
+#include "shared/ArrayEqualFunctor.h"
 
 // @f4 0x1427cc240
 namespace ns_BSLightingShaderProperty_CopyMembers {
@@ -22,17 +30,7 @@ namespace ns_BSLightingShaderProperty_CopyMembers {
 
 class NiCloningProcess;
 
-class NiColor
-{
-public:
-    float r, g, b;
-};
 
-class NiColorA
-{
-public:
-    float r, g, b, a;
-};
 
 class BSShaderProperty
 {
@@ -131,9 +129,6 @@ class BSRenderPass;
 class NiSourceTexture;
 class BSShaderProperty;
 
-template <class T> class NiPointer {
-    T* object;
-};
 
 class BSStreamHeader {
 public:
@@ -166,24 +161,6 @@ template <class T> class NiTLargeArray {
     unsigned int growBy;
 };
 
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    virtual operator bool() const = 0;
-    virtual void Seek(int64_t offset) = 0;
-    virtual uint64_t GetPosition() const;
-    struct BufferInfo;
-    virtual void GetBufferInfo(BufferInfo& info);
-
-    void Read(void* data, size_t length) { absoluteCurrentPos += DoRead(data, length); }
-
-protected:
-    virtual size_t DoRead(void* data, size_t length) = 0;
-    virtual size_t DoWrite(const void* data, size_t length) = 0;
-
-private:
-    size_t absoluteCurrentPos;
-};
 
 class NiStream {
 public:
@@ -249,11 +226,6 @@ public:
     virtual void LoadBinary(NiStream& stream);
 };
 
-class NiObjectNET : public NiObject {
-    BSFixedString name;
-    NiPointer<NiTimeController> controllers;
-    NiExtraDataContainer* extraData;
-};
 class NiProperty : public NiObjectNET {};
 class NiShadeProperty : public NiProperty {};
 
@@ -965,22 +937,7 @@ public:
 	T* m_pObject;
 };
 
-template <class T, class U>
-class NiTArray
-{
-public:
-	virtual ~NiTArray();
-	T* m_pBase;
-	unsigned short m_usMaxSize;
-	unsigned short m_usSize;
-	unsigned short m_usESize;
-	unsigned short m_usGrowBy;
-};
 
-template <class T>
-class NiTObjectArray : public NiTArray<T, NiTNewInterface<T> >
-{
-};
 
 class NiObject : public NiRefObject
 {
@@ -1119,31 +1076,6 @@ public:
     static BSLightingShaderProperty* FindPerPixelLighting_Recurse(NiNode* apNode);
 };
 
-class NiAVObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-
-    BSFixedString kName;
-    void* pControllers;
-    void* pExtraData;
-    uint64_t unk28;
-    NiNode* pParent;
-    uint64_t unk38;
-    NiTransform kLocal;
-    NiTransform kWorld;
-    NiTransform kPreviousWorld;
-    NiPoint3 kWorldBoundCenter;
-    float fWorldBoundRadius;
-    uint64_t uiFlags;
-    uint64_t unk118;
-};
 
 class NiTObjectArray
 {
@@ -1365,10 +1297,6 @@ uint32_t BSLightingShaderProperty_DetermineUtilityShaderDecl(FlagOwner* self)
 namespace ns_BSLightingShaderProperty_AddToDebugTintTable {
 // src: PC_PDB_2019 0x1427cf7c0
 
-template <class T, class U>
-struct ArrayEqualFunctor
-{
-};
 
 template <class T, class Allocator>
 class BSTArray
@@ -1572,12 +1500,6 @@ public:
     unsigned int ComputeCRC32(NiAlphaProperty* apAlphaProperty) const;
 };
 
-struct NiColorA {
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 struct FlagBits {
     uint16_t unk00 : 1;
@@ -1867,12 +1789,6 @@ void* BSLightingShaderProperty_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1427d0000
 namespace ns_BSTArray_NiColor_BSTArrayHeapAllocator_Add {
-// NiColor
-struct NiColor {
-    uint32_t value0;
-    uint32_t value1;
-    uint32_t value2;
-};
 
 // BSTArray<NiColor, BSTArrayHeapAllocator>
 struct NiColorArray : BSTArrayHeapAllocator, BSTArrayBase {

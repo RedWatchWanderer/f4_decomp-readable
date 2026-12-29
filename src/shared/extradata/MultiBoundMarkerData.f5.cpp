@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <intrin.h>
 #include <math.h>
+#include "shared/HandleManager.h"
 
 // @f4 0x1400df190
 namespace ns_MultiBoundMarkerData_CreateRoomForRef {
@@ -195,7 +196,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool

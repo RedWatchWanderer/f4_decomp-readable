@@ -9,6 +9,9 @@
 #include "shared/ListNode.h"
 #include "shared/PoolState.h"
 #include "shared/ValueChainNode.h"
+#include "BaseFormComponent.h"
+#include "MemoryManager.h"
+#include "TESForm.h"
 
 // @f4 0x140165180
 namespace ns_GROUP_REACTION_LoadFrom {
@@ -125,14 +128,8 @@ void TESReactionForm_ClearDataComponent(void* self) { TESReactionForm_FreeReacti
 
 // @f4 0x1401652e0
 namespace ns_TESReactionForm_CopyComponent {
-class BaseFormComponent
-{
-public:
-    virtual void Initialize();
-};
 
 class TESFaction;
-struct MemoryManager;
 
 struct Reaction
 {
@@ -231,7 +228,6 @@ void TESReactionForm::CopyComponent(BaseFormComponent* component)
 namespace ns_TESReactionForm_InitComponent {
 // src: PC_PDB_2019 0x140165490
 
-class TESForm;
 class TESFile;
 
 struct GROUP_REACTION
@@ -241,11 +237,6 @@ struct GROUP_REACTION
     int unk0C;
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESReactionForm : public BaseFormComponent
 {
@@ -468,7 +459,6 @@ uint32_t TESReactionForm_GetReaction(Object* object, void* key)
 namespace ns_TESReactionForm_ModReaction {
 // src: PC_PDB_2019 0x140165a20
 
-class TESForm;
 
 struct GROUP_REACTION
 {
@@ -477,11 +467,6 @@ struct GROUP_REACTION
     int unk0C;
 };
 
-class BaseFormComponent
-{
-public:
-    uint64_t m_unk00;
-};
 
 class TESReactionForm : public BaseFormComponent
 {
@@ -628,12 +613,7 @@ uint32_t TESReactionForm_GetFactionCombatRelation(Object* object, void* key)
 
 // @f4 0x140165d30
 namespace ns_TESReactionForm_SaveGame {
-class TESForm;
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 struct GROUP_REACTION {
     TESForm* pGroup;
@@ -752,7 +732,6 @@ struct TESFile
     bool IsFlag2() const { return (flags >> 2) & 1; }
 };
 
-struct TESForm;
 
 uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(TESFile* file) throw();
 bool BGSLoadGameBuffer_LoadFormID(TESFile* file, uint32_t* formID) throw();
@@ -1040,7 +1019,6 @@ void BSSimpleList_GROUP_REACTION_AddHead(ValueChainNode* head, void** source, Va
 
 // @f4 0x140166310
 namespace ns_BSSimpleList_GROUP_REACTION_AddTail {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1169,7 +1147,6 @@ void BSSimpleList_GROUP_REACTION_Remove(ListNode* list, void* const* item, NodeD
 
 // @f4 0x140166560
 namespace ns_BSSimpleList_GROUP_REACTION_RemoveAll {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;

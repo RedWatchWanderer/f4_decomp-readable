@@ -6,6 +6,10 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <stdarg.h>
+#include "shared/ScrapBuffer.h"
+#include "shared/TESModel.h"
+#include "TESForm.h"
+#include "shared/IFormFactory.h"
 
 // @f4 0x1405601f0
 namespace ns_BGSDialogueBranch_ctor {
@@ -162,13 +166,6 @@ public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
 
-struct ScrapBuffer
-{
-    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, uint32_t alignment);       // constructor: allocates the buffer
-    void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
-
-    char* m_data;
-};
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
@@ -267,14 +264,6 @@ public:
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);                           // looks a form up by its form ID
 
-class TESModel
-{
-public:
-    virtual ~TESModel();
-    void TESModel_LoadModelChunk(TESFile* file);                            // loads MODL/MODT
-
-    uint8_t pad08[0x30 - 0x08];
-};
 
 class TESTexture
 {
@@ -855,26 +844,8 @@ bool BGSDialogueBranch_lambda_48daa3ab_helper_func_cdecl(void* const& item)
 
 // @f4 0x1405609d0
 namespace ns_ConcreteFormFactory_BGSDialogueBranch_119_ctor {
-class TESForm;
 class BGSDialogueBranch;
 
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -899,7 +870,6 @@ ConcreteFormFactory<BGSDialogueBranch, 119>::ConcreteFormFactory(const char* nam
 
 // @f4 0x140560a00
 namespace ns_ConcreteFormFactory_BGSDialogueBranch_119_dtor {
-class TESForm;
 class BGSDialogueBranch;
 
 // Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI

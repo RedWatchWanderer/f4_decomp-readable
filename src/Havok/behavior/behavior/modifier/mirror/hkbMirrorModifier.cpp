@@ -182,8 +182,6 @@ void hkbMirrorModifier_modifyPartitionInfo(uint64_t argument1,int64_t *argument2
 
 // @f4 0x141eef540
 namespace ns_hkbMirrorModifier_ctor_hkFinishLoadedObjectFlag {
-// src: PC_PDB_2019 141eef540 hkbMirrorModifier::hkbMirrorModifier
-class hkFinishLoadedObjectFlag { public: int m_finishing; };
 class hkbNode {
 public:
   virtual ~hkbNode();

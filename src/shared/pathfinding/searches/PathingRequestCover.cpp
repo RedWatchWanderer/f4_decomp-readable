@@ -13,6 +13,7 @@
 #include "shared/Point3.h"
 #include "shared/PolymorphicObject.h"
 #include "shared/RefCounted.h"
+#include "shared/BSPathingRequest.h"
 
 // @f4 0x140790d60
 namespace ns_PathingRequestCover_ctor {
@@ -521,9 +522,6 @@ PathingValue& PathingValue::PathingCoverLocation_operator_assign(const PathingVa
 
 // @f4 0x1407914e0
 namespace ns_PathingCoverLocation_IsLeftSideClosest {
-struct Point3 {
-  float x, y, z;
-};
 
 static float DistanceSquared(const Point3 &a, const Point3 &p) {
   float dx = a.x - p.x;
@@ -697,7 +695,6 @@ void* AutoRegisterCreator_ctor_PathingRequestCover(void* thisPtr, unsigned int* 
 
 // @f4 0x140791a50
 namespace ns_AutoRegisterFactory_ctor_PathingRequestCover {
-class BSPathingRequest;
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
 class PathingRequestCover;
@@ -878,7 +875,6 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 
 // @f4 0x140791cb0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_PathingRequestCover {
-class BSPathingRequest;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -979,10 +975,6 @@ namespace ns_BSTDerivedCreator_PathingRequestCover_BSPathingRequest_Destroy {
 
 #ifndef BSPathingRequest_DESTRUCTOR_DECLARED
 #define BSPathingRequest_DESTRUCTOR_DECLARED
-class BSPathingRequest {
-public:
-    virtual ~BSPathingRequest();
-};
 #endif
 
 void BSTDerivedCreator_PathingRequestCover_BSPathingRequest_Destroy(void*, BSPathingRequest* product)

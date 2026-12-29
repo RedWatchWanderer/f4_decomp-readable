@@ -5,6 +5,8 @@
 #define HK_DISABLE_OLD_VECTOR4_INTERFACE
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #include "hkcdRay.h"
+#include "shared/hkBitFieldStorage.h"
+#include "shared/hkBitFieldBase.h"
 
 extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
 extern const hkSimdFloat32 hkcdRayCastTriangle_g_tolerance;
@@ -929,23 +931,7 @@ public:
 	}
 };
 
-template <typename ArrayType>
-class hkBitFieldStorage
-{
-public:
-	ArrayType m_words;
-	int m_numBits;
-};
 
-template <typename Storage>
-class hkBitFieldBase
-{
-public:
-	__forceinline int getSize() const { return m_storage.m_numBits; }
-	__forceinline int get(int index) const { return (m_storage.m_words[index >> 5] >> (index & 0x1f)) & 1; }
-
-	Storage m_storage;
-};
 
 typedef hkBitFieldBase<hkBitFieldStorage<hkArray<hkUint32, hkContainerHeapAllocator> > > hkBitField;
 

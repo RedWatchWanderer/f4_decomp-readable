@@ -10,6 +10,8 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "shared/ManagedObject.h"
+#include "shared/FixedString.h"
+#include "BaseFormComponent.h"
 
 // @f4 0x140169080
 namespace ns_TESTexture_ctor {
@@ -108,16 +110,7 @@ void TESTexture_ClearDataComponent()
 
 // @f4 0x1401691a0
 namespace ns_TESTexture_CopyComponent {
-struct FixedString
-{
-    const char* text;
-};
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESTexture : public BaseFormComponent
 {

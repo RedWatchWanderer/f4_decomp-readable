@@ -8,25 +8,12 @@
 #include "BSReadWriteLock.h"
 #include "TESObjectREFR.h"
 
-class BSTArrayIteratorBase
-{
-public:
-    ~BSTArrayIteratorBase() {}
-};
 
-template <class TElement>
-class BSTArrayIterator : public BSTArrayIteratorBase
-{
-public:
-    explicit BSTArrayIterator(TElement* ap) : p(ap) {}
-    TElement& operator*() const { return *p; }
-    bool operator!=(const BSTArrayIterator& rhs) const { return p != rhs.p; }
-    BSTArrayIterator& operator++() { ++p; return *this; }
-
-    TElement* p;
-};
 
 #include "BSTArray_inst.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTArrayIterator.h"
+#include "BSExtraData.h"
 
 template <class TElement>
 class BSTArray<TElement, BSTArrayHeapAllocator> : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -56,7 +43,6 @@ public:
 #include "Workshop_ExtraData.h"
 
 class BGSKeyword;
-class BSExtraData;
 
 // The scrap-allocated array over pointer and index elements: its destructor frees the buffer.
 template <class TElement>

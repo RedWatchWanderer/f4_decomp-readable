@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include <new>
 #include "BSSpinLock.h"
+#include "SCRIPT_PARAMETER.h"
+#include "ScriptLocals.h"
 
 // @f4 0x140528520
 namespace ns_Script_CallPapyrusFunction {
@@ -88,8 +90,6 @@ public:
     BSTArrayBase base;
 };
 
-struct SCRIPT_PARAMETER;
-class ScriptLocals;
 
 // A script.  src: PC_PDB_2019 Script, f4decomp_symbols.json
 class Script {
@@ -339,9 +339,6 @@ public:
     BSTArrayBase base;
 };
 
-struct SCRIPT_PARAMETER;
-class TESObjectREFR;
-class ScriptLocals;
 
 // A script.  src: PC_PDB_2019 Script, f4decomp_symbols.json
 class Script {
@@ -603,9 +600,6 @@ public:
     BSTArrayBase base;
 };
 
-struct SCRIPT_PARAMETER;
-class TESObjectREFR;
-class ScriptLocals;
 
 // A script.  src: PC_PDB_2019 Script, f4decomp_symbols.json
 class Script {

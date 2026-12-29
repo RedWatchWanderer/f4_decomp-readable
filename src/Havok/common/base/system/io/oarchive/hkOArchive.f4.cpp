@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include <new>
+#include "havok_base.h"
 
 // @f4 0x1417c5660
 namespace ns_hkOArchive_ctor_char {
@@ -60,59 +61,7 @@ class hkClass;
 extern unsigned int hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-class hkBool
-{
-public:
-    hkBool() : m_bool(false) {}
-    hkBool(bool b) : m_bool(b) {}
-    operator bool() const { return m_bool != 0; }
 
-    char m_bool;
-};
-
-class hkReferencedObject
-{
-public:
-    hkReferencedObject() : m_referenceCount(1), m_memSizeAndFlags((hkUint16)0xffff) {}
-
-    virtual ~hkReferencedObject();
-    virtual void __first_virtual_table_function__();
-    virtual const hkClass* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
-
-    void addReference() const
-    {
-        if (m_memSizeAndFlags != 0)
-        {
-            unsigned int oldValue;
-            unsigned int newValue;
-            do
-            {
-                oldValue = *(const unsigned int*)&m_referenceCount;
-                newValue = (oldValue & 0xffff0000u) | ((oldValue + 1) & 0xffffu);
-            } while ((unsigned int)_InterlockedCompareExchange((long*)&m_referenceCount, newValue, oldValue) != oldValue);
-        }
-    }
-
-    void removeReference() const
-    {
-        if (m_memSizeAndFlags != 0)
-        {
-            unsigned int oldValue;
-            unsigned int newValue;
-            do
-            {
-                oldValue = *(const unsigned int*)&m_referenceCount;
-                newValue = (oldValue & 0xffff0000u) | ((oldValue - 1) & 0xffffu);
-            } while ((unsigned int)_InterlockedCompareExchange((long*)&m_referenceCount, newValue, oldValue) != oldValue);
-            if ((hkUint16)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    mutable hkInt16 m_referenceCount;
-    hkUint16 m_memSizeAndFlags;
-};
 
 template <typename T>
 class hkRefPtr
@@ -164,56 +113,9 @@ protected:
     hkBool m_ownBuffer;       // 0x28
 };
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
-template <typename T>
-class hkArray
-{
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
-class hkLifoAllocator : public hkMemoryAllocator
-{
-public:
-    hkLifoAllocator(int slabSize);
-    virtual ~hkLifoAllocator();
 
-private:
-    void* m_implementation;            // 0x08
-    int m_slabSize;                    // 0x10
-    hkArray<void*> m_freeSlabs;        // 0x18
-    hkArray<void*> m_usedSlabs;        // 0x28
-    hkArray<void*> m_nonLifoFrees;     // 0x38
-    hkMemoryAllocator* m_allocator;    // 0x48
-};
-
-class hkMemoryRouter : public hkLifoAllocator
-{
-public:
-    static hkMemoryRouter& getInstance()
-    {
-        return *(hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    }
-
-    hkMemoryAllocator& heap() { return *m_heap; }
-
-private:
-    hkMemoryAllocator* m_temp;   // 0x50
-    hkMemoryAllocator* m_heap;   // 0x58
-    hkMemoryAllocator* m_debug;  // 0x60
-    hkMemoryAllocator* m_stack;  // 0x68
-};
 
 class hkOArchive : public hkReferencedObject
 {
@@ -243,40 +145,6 @@ hkOArchive::hkOArchive(void* mem, int memSize, hkBool bs)
 
 // @f4 0x1417c58a0
 namespace ns_hkOArchive_dtor {
-class hkBaseObject { public: virtual ~hkBaseObject() {} };
-class __declspec(novtable) hkReferencedObject : public hkBaseObject {
-public:
-    virtual ~hkReferencedObject() {}
-    virtual void v1();
-    virtual void v2();
-    virtual void deleteThisReferencedObject() const;   // 18
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long lOld, lNew;
-            do {
-                lOld = m_refCountWord;
-                lNew = (((lOld - 1) ^ lOld) & 0xffff) ^ lOld;
-            } while (_InterlockedCompareExchange(&m_refCountWord, lNew, lOld) != lOld);
-            if (static_cast<uint16_t>(lNew) == 0)
-                deleteThisReferencedObject();
-        }
-    }
-    union {
-        mutable long m_refCountWord;
-        struct { uint16_t m_referenceCount; uint16_t m_memSizeAndFlags; };
-    };
-};
-template <class T>
-class hkRefPtr {
-public:
-    ~hkRefPtr() {
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = 0;
-    }
-    T* m_pntr;
-};
-class hkStreamWriter : public hkReferencedObject {};
 class hkOArchive : public hkReferencedObject {
 public:
     virtual ~hkOArchive();

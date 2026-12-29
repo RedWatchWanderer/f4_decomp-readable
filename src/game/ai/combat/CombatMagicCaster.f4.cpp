@@ -23,6 +23,19 @@
 #include "shared/BSTScatterTableTraits.h"
 #include "shared/BSTSmallArrayHeapAllocatorCore.h"
 #include "shared/CombatBlackboardKey.h"
+#include "shared/HandleManager.h"
+#include "NiPointer.h"
+#include "shared/CombatState.h"
+#include "shared/CombatInventory.h"
+#include "shared/CombatViewController.h"
+#include "shared/CombatBehaviorStack.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/CombatBehaviorTree.h"
+#include "TESFileContainer.h"
+#include "shared/CombatObjectBase.h"
+#include "shared/EffectSetting.h"
+#include "BSTSingletonImplicit.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141053b90
 namespace ns_CombatMagicItemData_GatherData {
@@ -193,36 +206,8 @@ public:
     Handle kHandle;
 };
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-class HandleManager;
 class Actor;
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
@@ -445,11 +430,6 @@ public:
 
 
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -841,7 +821,6 @@ bool CombatMagicCaster::CheckTargetValid(const CombatController* apCombatControl
 namespace ns_CombatMagicCaster_FindAreaEffectTargets {
 class TESObjectCELL;
 
-class BSFixedString;
 
 class HandleManager;
 class BSHandleRefObject {
@@ -1181,10 +1160,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -1310,13 +1285,10 @@ class Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 class CombatGroup;
-class CombatState;
-class CombatInventory;
 class CombatBlackboard;
 class CombatBehaviorController;
 class TESCombatStyle;
 class CombatAimController;
-class CombatViewController;
 class CombatArea;
 class CombatTargetSelector;
 class CombatObject;
@@ -1378,13 +1350,6 @@ public:
     CombatController* pCombatController;
 };
 
-// The stack of behavior objects of one behavior thread.  src: PC_PDB_2019 CombatBehaviorStack
-class CombatBehaviorStack {
-public:
-    unsigned char* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiSize;
-};
 
 class CombatBehaviorTreeNode;
 
@@ -1610,51 +1575,10 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    long m_uiRefCount;
-};
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        long lCount = _InterlockedDecrement(&m_uiRefCount);
-        if ((lCount & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = nullptr) : m_pObject(pObject) {}
-    ~NiPointer() {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
 
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    void* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-};
 
 namespace MagicSystem {
     enum CastingSource {
@@ -1663,13 +1587,7 @@ namespace MagicSystem {
     };
 }
 
-class Actor : public TESObjectREFR {
-public:
-    bool CanCast(MagicSystem::CastingSource aeSource) const;
-    bool GetIsDualCasting() const;
-};
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -1781,11 +1699,6 @@ public:
     virtual CombatHandlePtrProxy<Actor> VirtualSlot10(const CombatController* apCombatController) const;    // slot 10: the cast target
 };
 
-class AITimer {
-public:
-    float fStartTime;
-    float fDuration;
-};
 
 class CombatMagicCasterOffensive : public CombatMagicCaster {
 public:
@@ -1814,16 +1727,6 @@ float CombatMagicCasterOffensive::CalcMagicHoldTime(const CombatController* apCo
 namespace ns_CombatMagicCasterOffensive_NotifyStopCast {
 class HandleManager;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 // Only the members this function needs.
 class TESFile;
@@ -1845,9 +1748,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 };
 
-class Actor : public TESObjectREFR
-{
-};
 
 template <class T>
 class NiPointer
@@ -2000,7 +1900,6 @@ struct BSTScatterTableEntry : BSTScatterTableDefaultKVStorage<Key, Value>
 };
 
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 // Scatter table types cut down to the two template arguments this layout needs (the real traits take more).
 template <class Key, class Value>
@@ -2025,10 +1924,8 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 {
 };
 
-class BSFixedString;
 class CombatDelegateBase;
 template <class T, int N> class BSTSmallArray;
-class CombatBehaviorTree;
 class AITimer
 {
 public:
@@ -2123,49 +2020,8 @@ void CombatMagicCasterOffensive::NotifyStopCast(const CombatController* apCombat
 
 // @f4 0x141055d30
 namespace ns_CombatMagicCasterWard_CheckForIncomingProjectile {
-class HandleManager;
 
-// The low 10 bits of the count are references, the rest are handle data.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        T* pObject = m_pObject;
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* const& apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-};
 
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle
@@ -2234,7 +2090,6 @@ public:
 };
 
 class TESFile;
-struct TESFileContainer { TESFile** pFiles; };
 
 class TESForm
 {
@@ -2332,7 +2187,6 @@ public:
 class MagicItem;
 class CombatInventoryItemMagic;
 
-class CombatObjectBase : public NiRefObject {};
 
 class CombatMagicCaster : public CombatObjectBase
 {
@@ -2341,12 +2195,6 @@ protected:
     const MagicItem* pMagicItem;                           // name inferred
 };
 
-class AITimer
-{
-public:
-    float fStartTime;  // name inferred
-    float fDuration;   // name inferred
-};
 
 class CombatMagicCasterWard : public CombatMagicCaster
 {
@@ -2378,7 +2226,6 @@ bool CombatMagicCasterWard::CheckForIncomingProjectile(const CombatController* a
 
 // @f4 0x141055ed0
 namespace ns_CombatMagicCasterRestore_CheckShouldEquip {
-class HandleManager;
 class ActorValueInfo;
 
 // The AI clock (seconds).
@@ -2394,13 +2241,6 @@ public:
     float fTargetTime;   // 0x4
 };
 
-// src: PC_PDB_2019 CombatBlackboardKey<T>
-template <class T>
-class CombatBlackboardKey
-{
-public:
-    uint64_t unk00;
-};
 
 // src: PC_PDB_2019 CombatBlackboard
 class CombatBlackboard
@@ -2413,36 +2253,6 @@ public:
 // The magic restore restriction timer's blackboard key (no name in the symbol map).
 extern CombatBlackboardKey<AITimer> MagicRestoreRestrictionTimerKey;
 
-// The engine's intrusive smart pointer (as in the verified CombatMagicCaster::CheckCost 0x141054cc0).
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    // Takes a reference on the new object before the old one is let go (the old pointer is read first).
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -2462,13 +2272,7 @@ public:
     BSPointerHandle(const BSPointerHandle& arOther) : Handle(arOther) {}
 };
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
-class Actor : public TESObjectREFR
-{
-};
 
 // src: reasoned name (one entry of the handle table of BSPointerHandleManager<BSUntypedPointerHandle<21,5> >)
 class BSPointerHandleManagerEntry
@@ -2713,9 +2517,7 @@ bool CombatMagicCasterRestore::CheckShouldEquip(const CombatController* apCombat
 
 // @f4 0x1410561c0
 namespace ns_CombatMagicCasterRestore_CheckStopCast {
-class HandleManager;
 class ActorValueInfo;
-class EffectSetting;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -2733,10 +2535,6 @@ public:
     Handle m_handle;
 };
 
-// src: PC_PDB_2019 (Actor: its TESObjectREFR base is at 0)
-class Actor : public TESObjectREFR
-{
-};
 
 // src: PC_PDB_2019 (NiPointer<Actor>)
 // Q14: this stand-in has no destructor; the reference it holds is dropped by BSScopedHandleRef below. With the
@@ -2841,8 +2639,6 @@ public:
 };
 
 // src: PC_PDB_2019 (CombatBlackboardKey<AITimer>)
-template <class T>
-class CombatBlackboardKey;
 
 // src: reasoned name (the blackboard timer a restore cast waits for)
 extern CombatBlackboardKey<AITimer> MagicRestoreRestrictionTimerKey;
@@ -3282,10 +3078,6 @@ class CombatEventSource
 };
 
 enum COMBAT_STANCE : int;
-struct AITimer
-{
-    float fStartTime, fDuration; // names inferred
-};
 
 class CombatController : public CombatEventSource
 {
@@ -3606,10 +3398,6 @@ public:
   char pad00[0xd8];
   ActorValueInfo *health;   // d8
 };
-template <class T> class BSTSingletonImplicit {
-public:
-  static T &QInstance() throw();
-};
 
 class CombatController {
 public:
@@ -3768,7 +3556,6 @@ extern float AITimer_fTimer;
 static inline bool IsExpired(const AITimer &timer) {
   return AITimer_fTimer - timer.fStartTime >= timer.fTargetTime;
 }
-template <class T> class CombatBlackboardKey;
 class CombatBlackboard {
 public:
   template <class T>
@@ -3930,11 +3717,6 @@ public:
     T* m_pObject;
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    char pad08[0x20 - 0x08];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -3944,7 +3726,6 @@ class Actor : public TESObjectREFR {
 public:
 };
 
-class HandleManager;
 struct BSHandleEntry
 {
     uint32_t uiBits;
@@ -4096,7 +3877,6 @@ bool CombatMagicCasterCloak::CheckStartCast(const CombatController* apCombatCont
 namespace ns_CombatMagicCasterChameleon_CheckShouldEquip {
 class MagicItem;
 
-class HandleManager;
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -4138,32 +3918,6 @@ class Actor : public TESObjectREFR
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class BSPointerHandleManagerEntry
 {
@@ -4357,16 +4111,6 @@ bool CombatMagicCasterChameleon::CheckShouldEquip(const CombatController* apComb
 namespace ns_CombatMagicCasterBoundItem_CheckStartCast {
 class HandleManager;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 // Only the members this function needs. No virtual function of TESForm is called here.
 struct TESFileContainer
@@ -4514,8 +4258,6 @@ public:
     T* pPointer;             // +08
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 template <class Key, class Value>
 struct BSTScatterTableDefaultKVStorage
 {
@@ -4556,7 +4298,6 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 {
 };
 
-class BSFixedString;
 class CombatDelegateBase;
 template <class T, int N> class BSTSmallArray;
 class CombatBehaviorTree;
@@ -4568,10 +4309,6 @@ class CombatEventSource
 };
 
 enum COMBAT_STANCE : int;
-struct AITimer
-{
-    float fStartTime, fDuration; // names inferred
-};
 
 class CombatController : public CombatEventSource
 {
@@ -5088,7 +4825,6 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 {
 };
 
-class BSFixedString;
 class CombatDelegateBase;
 template <class T, int N> class BSTSmallArray;
 class CombatBehaviorTree;
@@ -5245,8 +4981,6 @@ bool CombatMagicCasterReanimate::CheckShouldEquip(const CombatController* apComb
 
 // @f4 0x141059650
 namespace ns_CombatMagicCasterParalyze_CheckShouldEquip {
-class Actor : public TESObjectREFR {};
-class HandleManager;
 
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle {
@@ -5262,20 +4996,6 @@ public:
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {};
 
-// Smart pointer that holds a reference on its object.
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(nullptr) {}
-    ~NiPointer() {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -5324,8 +5044,6 @@ public:
     float fDuration;
 };
 
-template <class T>
-class CombatBlackboardKey;
 
 class CombatBlackboard {
 public:
@@ -5535,9 +5253,6 @@ bool CombatMagicCasterParalyze::CheckShouldEquip(const CombatController* apContr
 
 // @f4 0x14105a590
 namespace ns_CombatMagicCaster_lambda_edb3efbe_operator_call {
-// src: RTTI (Actor)
-class Actor : public TESObjectREFR {
-};
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T>
@@ -5588,10 +5303,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -5604,9 +5315,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -5698,9 +5406,6 @@ BSContainer::ForEachResult LocalUnknown_Lambda::CombatMagicCaster_lambda_edb3efb
 
 // @f4 0x14105a8b0
 namespace ns_CombatMagicCaster_lambda_ac43a502_operator_call {
-// src: RTTI (Actor)
-class Actor : public TESObjectREFR {
-};
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T>
@@ -5751,10 +5456,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -5767,9 +5468,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -6052,7 +5750,6 @@ template BSContainer::ForEachResult BSTArray<BSPointerHandle<Actor> >::ForEach<l
 
 // @f4 0x14105ca10
 namespace ns_BSTArray_ForEach_lambda_edb3efbe {
-class HandleManager;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -6070,24 +5767,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20; none of its own members is used here)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -9942,7 +9621,6 @@ CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterWard>::Comb
 namespace ns_CombatInventoryItemMagic_ctor_CombatMagicCaster_2 {
 extern "C" long NiRefObject_ms_uiObjects;
 
-class TESForm;
 class TBO_InstanceData;
 
 class NiRefObject {

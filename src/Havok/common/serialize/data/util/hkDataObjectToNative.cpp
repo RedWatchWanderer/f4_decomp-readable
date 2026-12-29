@@ -3,6 +3,7 @@
 #include <windows.h>
 #include "hkPlanarPrelude.h"
 #include "shared/hkDataObject_Handle.h"
+#include "havok_base.h"
 
 // @f4 0x141939870
 namespace ns_hkDataObjectToNative_findClassOf {
@@ -284,10 +285,6 @@ unsigned short* hkMemoryAllocator_bufAlloc_hkHalf(hkMemoryAllocator* object, int
 namespace ns_hkMemoryAllocator_bufAlloc_hkMatrix3f {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-struct hkMatrix3f
-{
-    uint8_t unknown000[0x30];
-};
 
 struct hkMemoryAllocator
 {
@@ -356,9 +353,6 @@ public:
     template <class T> T* _bufAlloc(int& numElemsInOut);
 };
 
-struct hkQuaternionf {
-    float v[4];
-};
 
 // src: PC_PDB_2019 0x14193b610
 template <class T>
@@ -377,10 +371,6 @@ template hkQuaternionf* hkMemoryAllocator::_bufAlloc<hkQuaternionf>(int&);
 namespace ns_hkMemoryAllocator_bufAlloc_hkRotationf {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-struct hkMatrix3f
-{
-    uint8_t unknown000[0x30];
-};
 
 struct hkMemoryAllocator
 {
@@ -740,14 +730,6 @@ public:
     char* m_end;
 };
 
-class hkMemoryAllocator
-{
-public:
-    virtual void* allocatorFn0();
-    virtual void* allocatorFn1();
-    virtual void* allocatorFn2();
-    virtual void* bufAlloc(int& numBytes);
-};
 
 class hkThreadMemory
 {
@@ -784,25 +766,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter::s_memoryRouter (TLS index)
 
-// src: Havok SDK (hkMemoryAllocator virtual order)
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-};
 
-class hkMemoryRouter
-{
-public:
-    static hkMemoryRouter& getInstance() { return *(hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-
-    char pad00[0x58];
-    hkMemoryAllocator* m_heap;          // 0x58
-};
 
 // src: PC_PDB_2019 0x14193c2c0
 template <typename T>
@@ -1041,7 +1005,6 @@ namespace ns_hkMemHeapBufAlloc_hkMatrix4f {
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-class hkMatrix4f;
 
 class Allocator
 {
@@ -1232,7 +1195,6 @@ namespace ns_hkMemHeapBufAlloc_hkTransformf {
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-class hkMatrix4f;
 
 class Allocator
 {
@@ -1369,17 +1331,10 @@ namespace ns_hkArrayBase_hkDataObjectToNative_Alloc_expandOne {
 // addr: 0x1414f8f70
 // src: reasoned name -- Havok array expand-by-one for a 16-byte element type
 
-class hkMemoryAllocator;
 
 // Grows the array storage when it is full.
 void hkArrayUtil_reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
 
-struct hkVector4f {
-    float x;
-    float y;
-    float z;
-    float w;
-};
 
 struct hkArrayBase {
     hkVector4f* m_data;
@@ -1496,27 +1451,6 @@ private:
     hkDataObjectImpl* m_impl;
 };
 
-// One-byte truth value used by the reflected containers (src: Havok 2013 hkBaseTypes.h).
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = (char)b; }
-    hkBool& operator=(bool b)
-    {
-        m_bool = (char)b;
-        return *this;
-    }
-    hkBool& operator=(hkUint32 b)
-    {
-        m_bool = b != 0;
-        return *this;
-    }
-    operator bool() const { return m_bool != 0; }
-
-private:
-    char m_bool;
-};
 
 class hkMemoryAllocator
 {
@@ -1524,36 +1458,8 @@ class hkMemoryAllocator
 
 extern "C" hkMemoryAllocator hkContainerTempAllocator_s_alloc;  // hkContainerTempAllocator::Allocator::s_alloc  // src: PDB 1.10.155
 
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
 
-template <typename T>
-class hkArrayBase
-{
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 
-    int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
-
-    T& _expandOne(hkMemoryAllocator& alloc)
-    {
-        if (m_size == getCapacity())
-            hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-        return m_data[m_size++];
-    }
-};
-
-template <typename T>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    T& expandOne() { return _expandOne(hkContainerTempAllocator_s_alloc); }
-};
 
 class hkDataObjectToNative
 {
@@ -1663,14 +1569,8 @@ void CopyInfoOut::addVariant(const hkDataObject& obj, void* addr, unsigned int i
 
 // @f4 0x14193cc10
 namespace ns_hkArray_hkDataObjectToNative_Alloc_hkContainerTempAllocator_expandOne {
-class hkMemoryAllocator;
-struct hkContainerTempAllocator { char pad; };
 extern hkContainerTempAllocator hkContainerTempAllocator_s_alloc;
 
-struct hkArrayUtil
-{
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
 
 struct hkDataObjectToNative
 {

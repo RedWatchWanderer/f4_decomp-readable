@@ -11,6 +11,7 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include "BSScrapArray.h"
+#include "shared/BSAudio.h"
 
 // @f4 0x141af1160
 namespace ns_BSXAudio2Audio_GetGameSound {
@@ -60,13 +61,6 @@ public:
     uint8_t PadC8[0x248 - 200];
 };
 
-class BSAudio {
-public:
-    virtual ~BSAudio();
-    virtual void Slot1();
-    virtual void Slot2();
-    uint8_t Pad08[16];
-};
 
 class BSXAudio2Audio : public BSAudio {
 protected:
@@ -641,7 +635,6 @@ struct AutoRegisterCreator : AutoRegisterFactory<BSTDerivedCreator<Derived, type
     {}
 };
 
-class BSAudio;
 class BSXAudio2Audio
 {
 public:

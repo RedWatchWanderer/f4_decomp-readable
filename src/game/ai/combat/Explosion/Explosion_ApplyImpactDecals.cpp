@@ -22,6 +22,8 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <DirectXMath.h>
+#include "shared/hknpThreadSafetyCheck.h"
+#include "shared/hknpQueryFilterData.h"
 
 // Q14: the kit's NiPoint3A declares no alignment: a private subclass, aligned to 16 bytes, for the points used as SIMD values
 struct __declspec(align(16)) AlignedPoint3A : public NiPoint3A
@@ -219,12 +221,6 @@ public:
     NiAVObject* pSceneObject;   // 0x10
 };
 
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 // src: Havok 2014.1.0 SDK, hknpWorld (the bodies and the thread check at their offsets)
 class hknpBSWorld : public hkReferencedObject
@@ -605,13 +601,6 @@ public:
     hkRefPtr<const hknpBSWorld> m_spWorld;            // 0x3f0
 };
 
-// src: PDB 1.10.155 (struct hknpCollisionQuery and its filter data: members at their offsets, the size, 0x20)
-struct hknpQueryFilterData
-{
-    hkUint16 m_materialId;               // 00
-    hkUint32 m_collisionFilterInfo;      // 04
-    hkUint64 m_userData;                 // 08
-};
 
 struct hknpCollisionQuery
 {

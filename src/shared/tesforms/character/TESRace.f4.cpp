@@ -15,6 +15,10 @@
 #include "NiRefObject.h"
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
+#include "SEX.h"
+#include "shared/BSIntToType.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "NiPointer.h"
 
 // @f4 0x140602d10
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -28,13 +32,6 @@ class BGSColorForm;
 namespace BGSCharacterTint { namespace Template { class Groups; } }
 namespace BGSCharacterMorph { class Group; class FacialBoneRegion; }
 
-// src: PC_PDB_2019 (enum SEX, the per-sex index of TESRace's face data)
-enum SEX
-{
-    SEX_MALE = 0,
-    SEX_FEMALE = 1,
-    SEX_COUNT = 2
-};
 
 // The body of the game's kept copy Find<BGSHeadPart*,BSTArrayHeapAllocator,BGSHeadPart*> (0x140609b70, TESRace.obj)
 template <class T, class Allocator, class U>
@@ -335,9 +332,6 @@ bool TESRace::AddDefaultHeadPartSimple(SEX aeSex, BGSHeadPart* apPart)
 namespace ns_TESRace_CreateMorphSlider {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 (BSIntToType and BSCRC32::CRC)
-template <int N>
-struct BSIntToType {};
 
 namespace BSCRC32
 {
@@ -390,7 +384,6 @@ struct BSTScatterTableDefaultHashPolicy
     }
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 
 template <class TKey, class TValue, class TStorage>
 struct BSTScatterTableEntry
@@ -815,7 +808,6 @@ public:
   BSFixedString(const BSFixedString &) throw();
   ~BSFixedString() throw();
 };
-class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *) throw();
@@ -916,7 +908,6 @@ struct MorphMap {
   explicit MorphMap(void *end) : table(end) {}
 };
 extern char BSTScatterTableKernel_deadbeef_BoneBaseScales, BSTScatterTableKernel_deadbeef_BONE_MODIFIER_MIN_MAX;
-enum SEX { male, female };
 class TESRace;
 struct ClearMap {
   TESRace *race;
@@ -1018,14 +1009,6 @@ private:
 };
 }
 
-class BSFixedString {
-public:
-    BSFixedString(const char* apText);
-    BSFixedString(const BSFixedString& arRhs);
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 class MemoryManager {
 public:
@@ -1370,13 +1353,6 @@ extern bool ReadJSONFile(const char *apFilename, Json::Value &arkData);
 extern int FormatTextBuffer(char *apDest, size_t auiSize, const char *apFormat, ...);
 extern const char *GetFaceTintCategoryName(int aSlot);
 
-class BSFixedString {
-public:
-  BSFixedString(const char *apString);
-  ~BSFixedString();
-  BSFixedString &operator=(const char *apString);
-  const char *pData;
-};
 
 class BGSLocalizedString {
 public:
@@ -1394,7 +1370,6 @@ public:
   static const char *QHeadPartTypeName(HeadPartType aeType);
 };
 
-enum SEX { SEX_MALE, SEX_FEMALE, SEX_COUNT };
 
 template <class T> static inline T *AllocateObject() {
   return static_cast<T *>(MemoryManager::Instance().Allocate(sizeof(T), 0, false));
@@ -1660,21 +1635,8 @@ namespace ns_TESRace_CalculateMeleeAttackTime {
 
 // Average melee attack length for a race holding a weapon, from the attack animations the race can play.
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-    void* pData;
-};
 
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class BGSAttackData : public NiRefObject {
 public:
@@ -1744,7 +1706,6 @@ namespace InteractionUtils {
     };
 }
 
-enum SEX { SEX_MALE = 0, SEX_FEMALE = 1 };
 
 class TESRace;
 
@@ -1831,13 +1792,6 @@ float TESRace::CalculateMeleeAttackTime(const TESObjectWEAP* apWeapon) const
 namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Add_char {
 // Appends a BSFixedString built from a C string to an owner's string array and returns the new element's index.
 
-class BSFixedString
-{
-public:
-    BSFixedString(const char* a_string);
-
-    void* data;
-};
 
 struct FixedStringArrayOwner
 {

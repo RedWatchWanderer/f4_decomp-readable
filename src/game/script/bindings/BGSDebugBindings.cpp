@@ -19,6 +19,10 @@
 #include "shared/PapyrusVariable.h"
 #include "shared/SavedContext.h"
 #include "shared/ScriptObjectRef.h"
+#include "shared/RefBase.h"
+#include "MemoryManager.h"
+#include "shared/Form.h"
+#include "shared/StringHandle.h"
 
 // @f4 0x1413b8f60
 namespace ns_BGSDebugBindings_lambda_3763db3e_ctor {
@@ -427,12 +431,6 @@ unsigned int BGSDebugBindings_lambda_da6d0106_helper_func_cdecl(void*, Arg1* apA
 
 // @f4 0x1413b97b0
 namespace ns_BGSDebugBindings_lambda_92bab009_operator_call {
-struct RefBase {
-    virtual void v0();
-    virtual void Destroy();
-    volatile long refCount;
-    int pad;
-};
 
 struct Target {
     char pad[0x20];
@@ -1342,7 +1340,6 @@ void GameScript_st_Debug_TraceStack(Object* apArg1, int apArg2, void* apArg3, vo
 
 // @f4 0x1413ba570
 namespace ns_GameScript_BindDebugToScript {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
@@ -1964,14 +1961,6 @@ uint32_t BGSDebugBindings_lambda_e4ed6564_operator_call(void* p0, char* p1)
 
 // @f4 0x1413bbf40
 namespace ns_BGSDebugBindings_lambda_7f52398e_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -2553,16 +2542,11 @@ CachedErrorMessageImpl_32cb6b89* CachedErrorMessageImpl_32cb6b89::ScalarDeleting
 
 // @f4 0x1413bd040
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_68a6c319 {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
 void MemoryManager_Deallocate(MemoryManager*, void*, bool);
 
-struct StringHandle
-{
-    const char* text;
-};
 
 struct ScriptObject
 {
@@ -4369,7 +4353,6 @@ bool InvokeNativeWithOptionalNameAndObject(void* self, void* target, void* conte
 
 // @f4 0x1413be530
 namespace ns_BSScript_NativeFunction3_MarshallAndDispatch_StaticFunctionTag_BSFixedString {
-struct BSFixedString { const char* data; };
 
 struct Variable {
     uint64_t type;

@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include "Scaleform_GFx_Value.h"
 #include "BSTSingletonSDM.h"
+#include "shared/BSInputEventUser.h"
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& ruiCRC, unsigned __int64 uiValue, unsigned int uiStart);
@@ -46,12 +47,6 @@ public:
 class SWFToCodeFunctionHandler : public Scaleform::RefCountVImpl {
 };
 
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser();
-private:
-    bool bUnknown08;  // meaning unknown
-};
 
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 public:

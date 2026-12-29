@@ -46,13 +46,27 @@
 #include "shared/BSPointerHandleManagerInterface.h"
 #include "shared/BSTIteratorBase.h"
 #include "BSFixedString.h"
+#include "shared/HandleManager.h"
+#include "hknpCollisionTypes.h"
+#include "NiAVObject.h"
+#include "shared/hknpThreadSafetyCheck.h"
+#include "shared/EffectSetting.h"
+#include "BSTEventSink.h"
+#include "shared/BGSObjectInstanceT.h"
+#include "TESFileContainer.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "shared/BGSObjectInstance.h"
+#include "BSTSingletonSDM.h"
+#include "shared/TESObjectWEAP.h"
+#include "shared/hknpMaterialIdDiscriminant.h"
+#include "shared/QueuedFile.h"
+#include "shared/CFilter.h"
 
 // @f4 0x140fc8380
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_Projectile_ImpactData_SaveGame {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class NiAVObject;
 class NiNode;
 class bhkNPCollisionObject;
 class BGSMaterialType : public TESForm
@@ -137,37 +151,7 @@ public:
     virtual NiAVObject* Get3D() const;
 };
 
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-class HandleManager;
 
 struct HandleEntry
 {
@@ -342,14 +326,7 @@ void Projectile::ImpactData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 
 // @f4 0x140fc8800
 namespace ns_Projectile_ImpactData_FinishLoadGame {
-class NiAVObject;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount() { if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0) DeleteThis(); }
-};
 
 class TESObjectREFR
 {
@@ -508,31 +485,8 @@ class NiNode : public NiRefObject {};
 class BGSMaterialType;
 class BGSLoadFormBuffer;
 
-template <class T> class NiPointer
-{
-public:
-    NiPointer(T* p = 0) : m_pObject(p) { if (m_pObject) m_pObject->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    NiPointer& operator=(const NiPointer& o)
-    {
-        T* pOld = m_pObject;
-        if (pOld != o.m_pObject)
-        {
-            T* pNew = o.m_pObject;
-            if (pNew) pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld) pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 template <int A, int B> class BSUntypedPointerHandle { public: uint32_t iHandle; };
-template <class T, class U> class BSPointerHandle { public: U hHandle; };
-class HandleManager;
 template <class T, class M> class BSPointerHandleManagerInterface
 {
 public:
@@ -629,100 +583,15 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle
 {
 };
-class HandleManager;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    long DecRefCount()
-    {
-        long lRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lRefCount == 0)
-            DeleteThis();
-        return lRefCount;
-    }
 
-    long m_uiRefCount;   // +0x08
-};
 
-// The low 10 bits of the count are references, the rest are handle data.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* const& apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-class NiAVObject : public NiRefObject {};
 class NiNode : public NiAVObject {};
 class TESFile;
-struct TESFileContainer { TESFile** files; };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
-class TESForm : public BaseFormComponent
-{
-public:
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
-class NiPoint3
-{
-public:
-    float x, y, z;
-
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -850,23 +719,6 @@ public:
     Handle kHandle;
 };
 
-// NiRefObject's reference count with the handle index above its low ten bits: the object is deleted when they reach zero.
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer
@@ -1050,7 +902,6 @@ bool Projectile::FindMatchingProjectileFunctor::operator()(
 
 // @f4 0x140fc91f0
 namespace ns_Projectile_Manager_Add {
-class HandleManager;
 class bhkNPCollisionObject;
 class NiLight;
 class NiNode;
@@ -1058,7 +909,6 @@ class ActorCause;
 class QueuedFile;
 class BGSExplosion;
 class MagicItem;
-class EffectSetting;
 class BSMagicShaderParticles;
 class TESObjectWEAP;
 class TESObjectCELL;
@@ -1069,13 +919,6 @@ class LOADED_REF_DATA;
 class BGSInventoryList;
 class ExtraDataList;
 
-class BSHandleRefObject : public NiRefObject {};
-class NiAVObject;
-template <class T>
-class NiPointer
-{
-    T* m_pObject;
-};
 
 struct __declspec(align(16)) NiPoint3A : public NiPoint3
 {
@@ -1083,12 +926,6 @@ struct __declspec(align(16)) NiPoint3A : public NiPoint3
 
 
 
-struct NiTransform
-{
-    NiMatrix3 rotate;     // +00
-    NiPoint3 translate;   // +30
-    float scale;          // +3C
-};
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -1134,12 +971,6 @@ public:
     unsigned char cFormType;          // +1A
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 template <class Event>
 class BSTEventSource
@@ -1153,11 +984,6 @@ public:
     unsigned char cNotifying;                            // +50
 };
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 
@@ -1210,26 +1036,9 @@ namespace MagicSystem
     };
 }
 
-class BSSoundHandle
-{
-public:
-    unsigned int uiID;     // +00 guess
-    bool bAssumeSuccess;   // +04 guess
-    unsigned char cState;  // +05 guess
-};
 
 class TESForm;
-class BGSObjectInstance
-{
-public:
-    TESForm* pObject;                 // +00 guess
-    TBO_InstanceData* pInstanceData;  // +08 guess
-};
 
-template <class T>
-class BGSObjectInstanceT : public BGSObjectInstance
-{
-};
 
 class Projectile : public TESObjectREFR
 {
@@ -1283,11 +1092,7 @@ public:
     Projectile* pProjectile; // name is a guess
 };
 
-template <class T> struct BSTSingletonSDMOpStaticBuffer {};
-template <class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
-template <class T, template <class> class Storage>
-struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Storage<T> > > {};
 typedef BSPointerHandleManagerInterface<Projectile, HandleManager> ProjectileHandleInterface;
 typedef BSPointerHandleSmartPointer<ProjectileHandleInterface> ProjectileSmartPointer;
 
@@ -1684,9 +1489,6 @@ public:
     unsigned __int64 uiFlags;                                  // 0x260
 };
 
-class HandleManager;
-template <class T, class Manager>
-class BSPointerHandleManagerInterface;
 
 // src: PC_PDB_2019 (BSPointerHandleSmartPointer: the object, kept alive while the handle is valid)
 template <class Interface>
@@ -1945,14 +1747,6 @@ public:
 
 class TESObjectCELL;
 
-// src: PC_PDB_2019 (TESObjectREFR; only what is used here)
-class TESObjectREFR
-{
-public:
-    char cPad000[0xb8];
-    TESObjectCELL* pParentCell;     // 0xb8
-    char cPad0c0[0x110 - 0xc0];
-};
 
 // src: PC_PDB_2019 (Projectile; the impacts array and the flags)
 class Projectile : public TESObjectREFR
@@ -1965,9 +1759,6 @@ public:
     unsigned __int64 uiFlags;                                  // 0x260
 };
 
-class HandleManager;
-template <class T, class Manager>
-class BSPointerHandleManagerInterface;
 
 // src: PC_PDB_2019 (BSPointerHandleSmartPointer: the object, kept alive while the handle is valid)
 template <class Interface>
@@ -1982,15 +1773,7 @@ public:
 };
 typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager> > ProjectilePtr;
 
-// src: PC_PDB_2019 (BSTSingletonSDM<T, Op>: the singleton base; its byte is not read here)
-template <class T, class Op>
-class BSTSingletonSDM
-{
-public:
-    unsigned char unk00;
-};
 
-struct BSTSingletonSDMOpStaticBuffer;
 
 // src: PC_PDB_2019 (Projectile::Manager)
 class Projectile::Manager : public BSTSingletonSDM<Projectile::Manager, BSTSingletonSDMOpStaticBuffer>
@@ -2048,7 +1831,6 @@ class TESPackage;
 class BGSScene;
 class DialogueResponse;
 class BGSDialogueBranch;
-class TESObjectWEAP;
 
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
@@ -2089,7 +1871,6 @@ public:
   char modelAndComponents[0xc0 - 0x20];
   BGSProjectileData Data;
 };
-class BSHandleRefObject : public NiRefObject {};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   virtual void Predestroy();
@@ -2636,30 +2417,8 @@ struct MemoryContextScope {
   ~MemoryContextScope() { etMemContextS = previous; }
 };
 
-class hknpShape : public hkReferencedObject {
-public:
-  enum ScaleMode { SCALE_SURFACE, SCALE_VERTICES };
-};
 struct hknpBodyQualityIdDiscriminant;
-struct hknpBodyQualityId
-    : hkHandle<hkUint8, 0xff, hknpBodyQualityIdDiscriminant> {
-  hknpBodyQualityId() {}
-  explicit hknpBodyQualityId(int value)
-      : hkHandle<hkUint8, 0xff, hknpBodyQualityIdDiscriminant>(value) {}
-};
-struct hknpMaterialIdDiscriminant;
-struct hknpMaterialId : hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> {
-  hknpMaterialId() {}
-  explicit hknpMaterialId(int value)
-      : hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant>(value) {}
-};
 struct hknpMotionIdDiscriminant;
-struct hknpMotionId : hkHandle<hkUint32, 0x7fffffff, hknpMotionIdDiscriminant> {
-  hknpMotionId() {}
-  explicit hknpMotionId(int value)
-      : hkHandle<hkUint32, 0x7fffffff, hknpMotionIdDiscriminant>(value) {}
-  static hknpMotionId invalid() { return hknpMotionId(InvalidValue); }
-};
 
 enum hknpBodyFlags { PROJECTILE_BODY_FLAG = 0x100 };
 
@@ -2682,16 +2441,6 @@ struct hknpBodyCinfo {
   hkReferencedObject *m_localFrame;
 };
 
-struct hknpMaterial {
-  hknpMaterial();
-  void synchronizeFlags();
-
-  const char *m_name;
-  hkUint32 m_isExclusive;
-  hkInt32 m_flags;
-  hkUint8 m_triggerType;
-  char materialState[0x3f];
-};
 
 class hknpMotionCinfo {
 public:
@@ -2727,7 +2476,6 @@ public:
 };
 
 class bhkWorld;
-class NiAVObject;
 class TESObjectCELL;
 class BGSProjectile;
 class bhkNPCollisionObject {
@@ -3057,24 +2805,6 @@ public:
 
 class NiLight : public NiAVObject {};
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class BSClonePools {
 public:
@@ -3265,7 +2995,6 @@ void Projectile::Set3D(NiAVObject* apObject, bool abQueue3DTasks)
 // @f4 0x140fcdaa0
 namespace ns_Projectile_LoadGame {
 class BGSLoadFormBuffer;
-class NiAVObject;
 
 class TESForm {
 public:
@@ -3301,14 +3030,6 @@ struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
 struct Event;
 }
-template <class T> class BSTEventSink {
-public:
-  virtual ~BSTEventSink();
-};
-class IAnimationGraphManagerHolder {
-public:
-  virtual ~IAnimationGraphManagerHolder();
-};
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,
                       public BSTEventSink<BSActiveGraphIfInactiveEvent>,
@@ -3455,10 +3176,6 @@ public:
 template <class T> struct NiPointer {
   T *ptr;
 };
-class BGSObjectInstance {
-  void *object, *instanceData;
-};
-class TESObjectWEAP;
 template <class T> struct BGSObjectInstanceT : BGSObjectInstance {
 };
 class bhkNPCollisionObject;
@@ -3466,15 +3183,9 @@ class NiLight;
 class ActorCause { public: char causeData[20]; long refCount; };
 class BGSExplosion : public TESForm {};
 class MagicItem : public TESForm {};
-class EffectSetting;
-class QueuedFile;
 class NiNode;
 class BSMagicShaderParticles;
-class NiAVObject;
 class TESAmmo : public TESForm {};
-struct BGSEquipIndex {
-  unsigned index;
-};
 class Projectile : public TESObjectREFR {
   class ImpactData {
   public:
@@ -3645,24 +3356,7 @@ private:
     int previous;
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(reinterpret_cast<long*>(&m_uiRefCount), -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    virtual void Revert(BGSLoadFormBuffer* apLoadGameBuffer);
-
-private:
-    char referenceData[0xe0];
-};
 
 template <class T>
 class NiPointer
@@ -3725,7 +3419,6 @@ private:
     TBO_InstanceData* pInstanceData;
 };
 
-class TESObjectWEAP;
 template <class T>
 class BGSObjectInstanceT : public BGSObjectInstance
 {
@@ -3755,8 +3448,6 @@ public:
 
 class BGSExplosion;
 class MagicItem;
-class EffectSetting;
-class NiAVObject;
 class TESAmmo;
 
 namespace MagicSystem
@@ -3862,23 +3553,6 @@ namespace ns_Projectile_PickSceneGraph_NiPoint3 {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 extern const hkSimdFloat32 g_vectorfConstants_34_m128_f32_0;
-struct hknpBodyId
-    : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {
-  typedef hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant>
-      Base;
-  hknpBodyId() {}
-  explicit hknpBodyId(int v) : Base(v) {}
-  static hknpBodyId invalid() { return hknpBodyId(0x7fffffff); }
-};
-struct hknpMaterialId
-    : hkHandle<unsigned short, 0xffff, struct hknpMaterialIdBaseDiscriminant> {
-  typedef hkHandle<unsigned short, 0xffff,
-                   struct hknpMaterialIdBaseDiscriminant>
-      Base;
-  hknpMaterialId() {}
-  explicit hknpMaterialId(int v) : Base(v) {}
-  static hknpMaterialId invalid() { return hknpMaterialId(0xffff); }
-};
 struct hknpCollisionResult {
   struct BodyInfo {
     hknpBodyId m_bodyId;
@@ -3917,11 +3591,6 @@ public:
   }
 };
 
-class NiAVObject;
-class CFilter {
-public:
-  unsigned value;
-};
 struct hknpRayCastQueryResult : public hknpCollisionResult {};
 class bhkPickData {
 public:
@@ -4005,7 +3674,6 @@ NiAVObject *Projectile::PickSceneGraph(NiAVObject *apObject,
 
 // @f4 0x140fcf690
 namespace ns_Projectile_GetMineReactsToTarget {
-class HandleManager;
 class TESFaction;
 class TESObjectCELL;
 
@@ -4063,39 +3731,6 @@ public:
     long m_uiRefCount;          // 08
 };
 
-// src: PC_PDB_2019 (TESForm; 0x20 bytes)
-// src: modding-community layout (the members; 4a virtual functions, none of them used here, each carries its
-// slot number)
-class TESForm
-{
-public:
-    virtual ~TESForm();                     // 00
-    virtual void Virtual01(); virtual void Virtual02(); virtual void Virtual03(); virtual void Virtual04();
-    virtual void Virtual05(); virtual void Virtual06(); virtual void Virtual07(); virtual void Virtual08();
-    virtual void Virtual09(); virtual void Virtual0a(); virtual void Virtual0b(); virtual void Virtual0c();
-    virtual void Virtual0d(); virtual void Virtual0e(); virtual void Virtual0f(); virtual void Virtual10();
-    virtual void Virtual11(); virtual void Virtual12(); virtual void Virtual13(); virtual void Virtual14();
-    virtual void Virtual15(); virtual void Virtual16(); virtual void Virtual17(); virtual void Virtual18();
-    virtual void Virtual19(); virtual void Virtual1a(); virtual void Virtual1b(); virtual void Virtual1c();
-    virtual void Virtual1d(); virtual void Virtual1e(); virtual void Virtual1f(); virtual void Virtual20();
-    virtual void Virtual21(); virtual void Virtual22(); virtual void Virtual23(); virtual void Virtual24();
-    virtual void Virtual25(); virtual void Virtual26(); virtual void Virtual27(); virtual void Virtual28();
-    virtual void Virtual29(); virtual void Virtual2a(); virtual void Virtual2b(); virtual void Virtual2c();
-    virtual void Virtual2d(); virtual void Virtual2e(); virtual void Virtual2f(); virtual void Virtual30();
-    virtual void Virtual31(); virtual void Virtual32(); virtual void Virtual33(); virtual void Virtual34();
-    virtual void Virtual35(); virtual void Virtual36(); virtual void Virtual37(); virtual void Virtual38();
-    virtual void Virtual39(); virtual void Virtual3a(); virtual void Virtual3b(); virtual void Virtual3c();
-    virtual void Virtual3d(); virtual void Virtual3e(); virtual void Virtual3f(); virtual void Virtual40();
-    virtual void Virtual41(); virtual void Virtual42(); virtual void Virtual43(); virtual void Virtual44();
-    virtual void Virtual45(); virtual void Virtual46(); virtual void Virtual47(); virtual void Virtual48();
-    virtual void Virtual49();
-
-    void* sourceFiles;          // 08  container of the files that define or change the form
-    uint32_t formFlags;         // 10
-    uint32_t formID;            // 14
-    uint16_t inGameFormFlags;   // 18
-    uint8_t formType;           // 1a
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
 // src: modding-community layout (its own virtual functions fill slots 4a to c5 of the primary virtual table;
@@ -4481,7 +4116,6 @@ bool Projectile::RunTargetPick() {
 
 // @f4 0x140fd0850
 namespace ns_Projectile_DetermineMagicCaster {
-class HandleManager;
 class MagicCaster;
 class MagicItem;
 
@@ -4511,58 +4145,7 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
-
-// src: PC_PDB_2019 (TESForm; 0x20 bytes)
-// src: modding-community layout (the members; 4a virtual functions, none of them used here, each carries its
-// slot number)
-class TESForm
-{
-public:
-    virtual ~TESForm();                     // 00
-    virtual void Virtual01(); virtual void Virtual02(); virtual void Virtual03(); virtual void Virtual04();
-    virtual void Virtual05(); virtual void Virtual06(); virtual void Virtual07(); virtual void Virtual08();
-    virtual void Virtual09(); virtual void Virtual0a(); virtual void Virtual0b(); virtual void Virtual0c();
-    virtual void Virtual0d(); virtual void Virtual0e(); virtual void Virtual0f(); virtual void Virtual10();
-    virtual void Virtual11(); virtual void Virtual12(); virtual void Virtual13(); virtual void Virtual14();
-    virtual void Virtual15(); virtual void Virtual16(); virtual void Virtual17(); virtual void Virtual18();
-    virtual void Virtual19(); virtual void Virtual1a(); virtual void Virtual1b(); virtual void Virtual1c();
-    virtual void Virtual1d(); virtual void Virtual1e(); virtual void Virtual1f(); virtual void Virtual20();
-    virtual void Virtual21(); virtual void Virtual22(); virtual void Virtual23(); virtual void Virtual24();
-    virtual void Virtual25(); virtual void Virtual26(); virtual void Virtual27(); virtual void Virtual28();
-    virtual void Virtual29(); virtual void Virtual2a(); virtual void Virtual2b(); virtual void Virtual2c();
-    virtual void Virtual2d(); virtual void Virtual2e(); virtual void Virtual2f(); virtual void Virtual30();
-    virtual void Virtual31(); virtual void Virtual32(); virtual void Virtual33(); virtual void Virtual34();
-    virtual void Virtual35(); virtual void Virtual36(); virtual void Virtual37(); virtual void Virtual38();
-    virtual void Virtual39(); virtual void Virtual3a(); virtual void Virtual3b(); virtual void Virtual3c();
-    virtual void Virtual3d(); virtual void Virtual3e(); virtual void Virtual3f(); virtual void Virtual40();
-    virtual void Virtual41(); virtual void Virtual42(); virtual void Virtual43(); virtual void Virtual44();
-    virtual void Virtual45(); virtual void Virtual46(); virtual void Virtual47(); virtual void Virtual48();
-    virtual void Virtual49();
-
-    void* sourceFiles;          // 08  container of the files that define or change the form
-    uint32_t formFlags;         // 10
-    uint32_t formID;            // 14
-    uint16_t inGameFormFlags;   // 18
-    uint8_t formType;           // 1a
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
 // src: modding-community layout (its own virtual functions fill slots 4a to c5 of the primary virtual table;
@@ -4745,23 +4328,9 @@ MagicCaster* Projectile::DetermineMagicCaster() const
 
 // @f4 0x140fd08f0
 namespace ns_Projectile_SetPosition {
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-
-    T* m_pObject;
-};
 
 struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyId : hkHandle<unsigned int, 0x7fffffff, hknpBodyIdBaseDiscriminant>
-{
-};
 
-class hknpBody;
 
 struct hknpActivationBehavior
 {
@@ -4890,9 +4459,7 @@ void Projectile::SetPosition(const NiPoint3& arLoc)
 
 // @f4 0x140fd0e20
 namespace ns_Projectile_GetFireNode {
-class HandleManager;
 class MagicItem;
-class NiAVObject;
 class TESObjectCELL;
 
 namespace MagicSystem
@@ -4918,12 +4485,6 @@ public:
     virtual NiAVObject* GetMagicNode();     // 0f
 };
 
-// src: PC_PDB_2019 (BGSEquipIndex, a 4-byte index of an equipped item)
-class BGSEquipIndex
-{
-public:
-    uint32_t iIndex;
-};
 
 // src: PC_PDB_2019 (TESObjectWEAP)
 class TESObjectWEAP
@@ -4956,24 +4517,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members; 4a virtual functions, none of them used here, each carries its
@@ -5239,35 +4782,8 @@ NiAVObject* Projectile::GetFireNode() const
 
 // @f4 0x140fd0f10
 namespace ns_Projectile_GetFireNodePos {
-class HandleManager;
 class TESObjectCELL;
 
-// src: PC_PDB_2019 (NiPoint3: x, y, z)
-class NiPoint3
-{
-public:
-    // Q14: the assignment and the sum are written out member by member; with the implicit assignment the node's
-    // position is copied through a different register and the function is 2 bytes shorter, and with the three
-    // sums written in the body the first addition takes its operands the other way round.
-    NiPoint3& operator=(const NiPoint3& pt)
-    {
-        x = pt.x;
-        y = pt.y;
-        z = pt.z;
-        return *this;
-    }
-    NiPoint3& operator+=(const NiPoint3& pt)
-    {
-        x += pt.x;
-        y += pt.y;
-        z += pt.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 
 // src: modding-community layout (NiTransform: a rotation of three 16-byte rows, the translation, the scale)
@@ -5334,24 +4850,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members; 4a virtual functions, none of them used here, each carries its
@@ -5643,7 +5141,6 @@ void Projectile::FreeCachedCollisionShapes() {
 
 // @f4 0x140fd22b0
 namespace ns_Projectile_GetCollisionGroup {
-class NiAVObject;
 class bhkNPCollisionObject;
 
 class CFilter {
@@ -5960,7 +5457,6 @@ namespace ns_Projectile_Move_NiPoint3_2 {
 // Havok Physics (hknp) types used by the projectile sweep (hknpAllHitsCollector's out-of-line destructor is
 // 0x140065550, its reset 0x140069620).
 class hknpCollisionFilter;
-class hknpShape;
 
 struct hknpCollisionResult
 {
@@ -6133,14 +5629,6 @@ struct hknpShapeCastQuery : hknpCollisionQuery
     hkPadSpu<const hknpBody*> m_body;
 };
 
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-
-    hkUint8 m_state[0x10];
-};
 
 // Holds read access to a world's thread-safety check for the lifetime of the scope.
 struct hknpReadScope
@@ -6189,15 +5677,6 @@ public:
     const hknpBody* GetBody() const;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class TESObjectCELL
 {
@@ -6536,35 +6015,7 @@ namespace BSRandom {
     uint32_t UnsignedInt(uint32_t auiMax);
 }
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        if (pObject != apObject) {
-            if (apObject)
-                apObject->IncRefCount();
-            T* pOld = pObject;
-            pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
-
-    T* pObject;
-};
 
 class BSPointerHandle {
 public:
@@ -6964,7 +6415,6 @@ class BGSProjectile;
 class TESObjectCELL;
 class bhkWorld;
 class bhkPhysicsSystem;
-struct hknpBodyId { unsigned m_value; };
 class CFilter {
 public:
     unsigned uiFilter;
@@ -6981,7 +6431,6 @@ template<int IndexBits, int AgeBits> class BSUntypedPointerHandle {
 public:
     unsigned iBits;
 };
-template<class T, class H> class BSPointerHandle : public H {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectHandle;
 extern const ObjectHandle BSUntypedPointerHandle_21_5_hNull;
 class BSHandleRefObject : public NiRefObject {
@@ -7059,7 +6508,6 @@ struct HandleEntry {
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool
@@ -7168,18 +6616,6 @@ namespace ns_Projectile_HandleHits {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 extern const hkSimdFloat32 g_vectorfConstants_34_m128_f32_0;
-struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {
-  typedef hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> Base;
-  hknpBodyId() {}
-  explicit hknpBodyId(int v) : Base(v) {}
-  static hknpBodyId invalid() { return hknpBodyId(0x7fffffff); }
-};
-struct hknpMaterialId : hkHandle<unsigned short, 0xffff, struct hknpMaterialIdBaseDiscriminant> {
-  typedef hkHandle<unsigned short, 0xffff, struct hknpMaterialIdBaseDiscriminant> Base;
-  hknpMaterialId() {}
-  explicit hknpMaterialId(int v) : Base(v) {}
-  static hknpMaterialId invalid() { return hknpMaterialId(0xffff); }
-};
 struct hknpCollisionResult {
   struct BodyInfo {
     hknpBodyId m_bodyId;
@@ -7271,11 +6707,6 @@ struct PickVisitor {
 };
 extern unsigned BSVisit_TraverseScenegraphNPCollision_lambda_3951ba7e(NiAVObject *, PickVisitor *);
 struct hknpShapeCastQueryResult : hknpCollisionResult {};
-class hknpThreadSafetyCheck {
-public:
-  void acquireReadAccess();
-  void releaseReadAccess();
-};
 struct SurfaceMaterial {
   char properties[16];
   bool useRaycast;
@@ -7703,7 +7134,6 @@ class TESAmmo;
 class TBO_InstanceData;
 class Projectile;
 class TESObjectREFR;
-class Actor;
 
 class NiRefObject
 {
@@ -8188,13 +7618,11 @@ class TESBoundObject;
 class LOADED_REF_DATA;
 class BGSInventoryList;
 class ExtraDataList;
-class BSFixedString;
 class bhkNPCollisionObject;
 class NiLight;
 class ActorCause;
 class BGSExplosion;
 class MagicItem;
-class EffectSetting;
 class QueuedFile;
 class TESObjectWEAP;
 class TESAmmo;
@@ -8497,39 +7925,13 @@ public:
     unsigned char cFormType;          // +1A
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
 };
 
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*> pSinksA;
-    BSTArray<BSTEventSink<Event>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 
 class IAnimationGraphManagerHolder
 {
@@ -8581,16 +7983,9 @@ class BSPointerHandle : public Handle
 };
 
 
-template <class T>
-struct BGSObjectInstanceT
-{
-    T* pObject;
-    TBO_InstanceData* pInstanceData;
-};
 
 namespace MagicSystem { enum CastingSource { kLeftHand }; }
 namespace BGSBodyPartDefs { enum LIMB_ENUM { kTorso }; }
-struct BGSEquipIndex { unsigned int iIndex; };
 
 class BSMagicShaderParticles;
 
@@ -8652,7 +8047,6 @@ public:
     }
 };
 
-class HandleManager;
 
 class CombatUtilities
 {
@@ -8834,24 +8228,9 @@ void Projectile::GetRotation(NiMatrix3& arRotation, NiAVObject* apFireNode)
 // @f4 0x140fd7470
 namespace ns_Projectile_StartCountdownSound {
 class BGSProjectile;
-class HandleManager;
 class TESObjectCELL;
 
 
-// src: RTTI (NiAVObject)
-// src: modding-community layout (parent at 10, local transform at 30, world transform at 70)
-class NiAVObject
-{
-public:
-    virtual ~NiAVObject();
-    long m_uiRefCount;          // 08
-    void* m_pParent;            // 10
-    void* m_spCollisionObject;  // 18
-    void* m_pBound;             // 20
-    void* m_pUserData;          // 28
-    NiTransform m_kLocal;       // 30
-    NiTransform m_kWorld;       // 70
-};
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -8869,58 +8248,7 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
-
-// src: PC_PDB_2019 (TESForm; 0x20 bytes)
-// src: modding-community layout (the members; 4a virtual functions, none of them used here, each carries its
-// slot number)
-class TESForm
-{
-public:
-    virtual ~TESForm();                     // 00
-    virtual void Virtual01(); virtual void Virtual02(); virtual void Virtual03(); virtual void Virtual04();
-    virtual void Virtual05(); virtual void Virtual06(); virtual void Virtual07(); virtual void Virtual08();
-    virtual void Virtual09(); virtual void Virtual0a(); virtual void Virtual0b(); virtual void Virtual0c();
-    virtual void Virtual0d(); virtual void Virtual0e(); virtual void Virtual0f(); virtual void Virtual10();
-    virtual void Virtual11(); virtual void Virtual12(); virtual void Virtual13(); virtual void Virtual14();
-    virtual void Virtual15(); virtual void Virtual16(); virtual void Virtual17(); virtual void Virtual18();
-    virtual void Virtual19(); virtual void Virtual1a(); virtual void Virtual1b(); virtual void Virtual1c();
-    virtual void Virtual1d(); virtual void Virtual1e(); virtual void Virtual1f(); virtual void Virtual20();
-    virtual void Virtual21(); virtual void Virtual22(); virtual void Virtual23(); virtual void Virtual24();
-    virtual void Virtual25(); virtual void Virtual26(); virtual void Virtual27(); virtual void Virtual28();
-    virtual void Virtual29(); virtual void Virtual2a(); virtual void Virtual2b(); virtual void Virtual2c();
-    virtual void Virtual2d(); virtual void Virtual2e(); virtual void Virtual2f(); virtual void Virtual30();
-    virtual void Virtual31(); virtual void Virtual32(); virtual void Virtual33(); virtual void Virtual34();
-    virtual void Virtual35(); virtual void Virtual36(); virtual void Virtual37(); virtual void Virtual38();
-    virtual void Virtual39(); virtual void Virtual3a(); virtual void Virtual3b(); virtual void Virtual3c();
-    virtual void Virtual3d(); virtual void Virtual3e(); virtual void Virtual3f(); virtual void Virtual40();
-    virtual void Virtual41(); virtual void Virtual42(); virtual void Virtual43(); virtual void Virtual44();
-    virtual void Virtual45(); virtual void Virtual46(); virtual void Virtual47(); virtual void Virtual48();
-    virtual void Virtual49();
-
-    void* sourceFiles;          // 08  container of the files that define or change the form
-    uint32_t formFlags;         // 10
-    uint32_t formID;            // 14
-    uint16_t inGameFormFlags;   // 18
-    uint8_t formType;           // 1a
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
 // src: modding-community layout (its own virtual functions fill slots 4a to c5 of the primary virtual table;
@@ -9485,21 +8813,7 @@ public:
     }
 };
 
-struct hknpBodyId
-{
-    unsigned int m_serialAndIndex;
 
-    hknpBodyId() : m_serialAndIndex(0x7fffffffu) {}
-    explicit hknpBodyId(unsigned int v) : m_serialAndIndex(v) {}
-};
-
-struct hknpMaterialId
-{
-    unsigned short m_value;
-
-    hknpMaterialId() : m_value(0xffffu) {}
-    explicit hknpMaterialId(unsigned short v) : m_value(v) {}
-};
 
 namespace hkcdRayQueryFlags
 {
@@ -10013,8 +9327,6 @@ public:
 // (the lambda lives in one); a free function declaration binds to the same address.
 extern bool Projectile_Check3DLoaded(Projectile *self);
 
-class HandleManager;
-template <class T, class M> class BSPointerHandleManagerInterface {};
 template <class H> class BSPointerHandleSmartPointer {
 public:
   Projectile *ptr;
@@ -10266,11 +9578,8 @@ namespace ns_BSTArray_ConditionalRemove_lambda_8640bcf2 {
 // BSTArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager> >,BSTArrayHeapAllocator>::ConditionalRemove<lambda> (Shared/TESForms/World/TESObjectCELL.cpp):
 // walks the references, asks the functor about each one and takes out every one it marks for deletion.
 
-class TESObjectREFR;
 
-template <class A, class B> class BSPointerHandleManagerInterface;
 class Projectile;
-class HandleManager;
 
 // src: PC_PDB_2019 (BSPointerHandleSmartPointer<T>, reduced)
 template <class T>
@@ -10427,7 +9736,6 @@ namespace DeferredDeleter {
     void Add(const BSPointerHandle<TESObjectREFR>& arHandle);
 }
 
-class HandleManager;
 
 // src: PC_PDB_2019 (BSPointerHandleSmartPointer<Interface>, reduced)
 template <class Interface>
@@ -10672,9 +9980,6 @@ namespace DeferredDeleter
 void Add(const ObjectRefHandle& arHandle);   // 0x140d241c0
 }
 
-class HandleManager;
-template <class T, class Manager>
-class BSPointerHandleManagerInterface;
 
 // src: PC_PDB_2019 (BSPointerHandleSmartPointer: the object, kept alive while the handle is valid)
 template <class Interface>
@@ -10778,7 +10083,6 @@ typedef BSPointerHandle<Projectile, BSUntypedPointerHandle<21,5> > ProjectileHan
 extern ProjectileHandle BSUntypedPointerHandle_21_5_hNull;
 extern ProjectileHandle BSPointerHandleManagerInterface_Projectile_HandleManager_CreateHandle(Projectile* apPtr);
 
-class HandleManager;
 template<class T, class Manager>
 class BSPointerHandleManagerInterface {
 public:

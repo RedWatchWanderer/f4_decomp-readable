@@ -16,6 +16,16 @@
 #include "BSScrapArray.h"
 #include "AITimeStamp.h"
 #include "BSTArray_inst.h"
+#include "shared/CombatMember.h"
+#include "shared/CombatState.h"
+#include "MemoryManager.h"
+#include "shared/HandleManager.h"
+#include "BSPointerHandle.h"
+#include "BSHandleRefObject.h"
+#include "TESObjectREFR.h"
+#include "shared/DetectionLevels.h"
+#include "shared/HandleRefObject.h"
+#include "shared/ActorHandle.h"
 
 // @f4 0x141024ba0
 namespace ns_CombatSearchLocation_GetModifiedScore {
@@ -64,8 +74,6 @@ namespace ns_CombatGroup_UpdateDetection {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
 class CombatTarget;
-class CombatMember;
-class CombatState;
 class CombatDialogueManager;
 class Pathing;
 class PlayerCharacter;
@@ -874,23 +882,7 @@ bool PositionMemory::CombatGroup_GetTargetLastSeenLocation(TESObjectREFR* a_ref,
 
 // @f4 0x141028c40
 namespace ns_CombatGroup_GetTargetLastSuspectedLocation {
-class TESForm;
 
-class NiPoint3
-{
-public:
-	NiPoint3& operator=(const NiPoint3& arPoint)
-	{
-		x = arPoint.x;
-		y = arPoint.y;
-		z = arPoint.z;
-		return *this;
-	}
-
-	float x;
-	float y;
-	float z;
-};
 
 class BGSWorldLocation
 {
@@ -976,7 +968,6 @@ bool CombatGroup::GetTargetLastSuspectedLocation(Actor* apTarget, BGSWorldLocati
 
 // @f4 0x141029010
 namespace ns_CombatGroup_GetMaxTargetDetectionLevel {
-struct TESForm;
 struct BGSWorldLocation {
     NiPoint3 Point;
     TESForm* pSpace;
@@ -1063,7 +1054,6 @@ public:
 extern float fMovementTargetAvoidCost_uValue_str;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
-class MemoryManager;
 extern void MemoryManager_UpdateInitState(char *, unsigned *) throw();
 extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool) throw();
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator *) throw();
@@ -1100,7 +1090,6 @@ public:
         BSPathingAvoidNode(n);
   }
 };
-class Actor;
 class CombatGroup {
 public:
   BSPathingAvoidNodeArray *
@@ -1138,8 +1127,6 @@ namespace ns_CombatGroup_FindClosestMemberToLocation {
 // src: PC_PDB_2019 0x14102a0c0
 
 class Actor;
-class TESForm;
-class HandleManager;
 
 template <unsigned int IndexBits, unsigned int GenerationBits>
 class BSUntypedPointerHandle {
@@ -1147,9 +1134,6 @@ public:
     unsigned int m_handle;
 };
 
-template <class T, class U>
-class BSPointerHandle : public U {
-};
 
 template <class T>
 class NiPointer {
@@ -1410,15 +1394,6 @@ bool CombatGroup_UpdateSearchArea(Object* apArg1)
 namespace ns_CombatGroup_FindSearchDoor {
 class TESObjectREFR;
 class Actor;
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() throw() {
-    unsigned remaining =
-        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(remaining & 0x3ff))
-      DeleteThis();
-  }
-};
 template <int Bits, int AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned handle;
@@ -1513,7 +1488,6 @@ struct HandleEntry {
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool
@@ -1622,17 +1596,6 @@ TESObjectREFR *CombatGroup::FindSearchDoor(Actor *apMember,
 
 // @f4 0x141030020
 namespace ns_CombatGroup_CalculateDetectionLevel {
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        const long count = _InterlockedExchangeAdd(reinterpret_cast<long*>(&m_uiRefCount), -1) - 1;
-        if ((count & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 template <class T>
 class NiPointer
@@ -1656,12 +1619,7 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
-class HandleManager;
 
 // Turns handles into objects.  src: PC_PDB_2019
 template <class T, class Manager>
@@ -1670,10 +1628,6 @@ public:
     __declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut);
 };
 
-// src: PC_PDB_2019 (TESObjectREFR)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 class Actor;
 
@@ -1873,18 +1827,7 @@ struct BSPointerHandle {
     uint32_t iBits;
 };
 
-// src: PDB 1.10.155
-struct DetectionLevels {
-    int16_t sVisualLevel;
-    int16_t sSoundLevel;
-};
 
-// src: PDB 1.10.155
-struct HandleRefObject {
-    virtual void Unknown00();
-    virtual void DeleteThis();
-    volatile long refCount;             // 0x08
-};
 
 // src: PDB 1.10.155
 struct Actor {
@@ -2031,13 +1974,6 @@ public:
 class Actor : public TESObjectREFR {};
 struct SingleActor {
   Actor *ptr;
-};
-struct ActorHandle {
-  unsigned id;
-  ActorHandle &operator=(const ActorHandle &rhs) {
-    id = rhs.id;
-    return *this;
-  }
 };
 extern bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ActorHandle &, Actor *&) throw();
 struct CombatActorPtr {
@@ -2234,7 +2170,6 @@ void CombatGroup::UpdateStealthPoints() {
 // @f4 0x1410334c0
 namespace ns_ArrayPartitionRecursive_BGSWorldLocation {
 class ScrapHeap;
-class TESForm;
 
 class BGSWorldLocation {
 public:

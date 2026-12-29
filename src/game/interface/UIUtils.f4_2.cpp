@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSScrapArray.h"
+#include "Actor.h"
 
 // @f4 0x1412c0e20
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -20,7 +21,6 @@ template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned value;
 };
-class Actor;
 template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
 class BSPointerHandle : public Handle {
 public:

@@ -13,6 +13,9 @@
 #include "NiRefObject.h"
 #include "NiTransform.h"
 #include <intrin.h>
+#include "shared/NiTObjectArray.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "BSTArray_inst.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -205,21 +208,6 @@ public:
     NiTransform m_kLocal;      // 0x30
 };
 
-template <class TNiTArrayElement>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray() throw();
-
-    unsigned int GetSize() const { return m_usSize; }
-    TNiTArrayElement& GetAt(unsigned int uiIndex) const { return m_pBase[uiIndex]; }
-
-    TNiTArrayElement* m_pBase;   // 0x8
-    unsigned short m_usMaxSize;   // 0x10
-    unsigned short m_usSize;   // 0x12
-    unsigned short m_usESize;   // 0x14
-    unsigned short m_usGrowBy;   // 0x16
-};
 
 class NiNode : public NiAVObject
 {
@@ -554,12 +542,8 @@ struct GrassTypeEntry
     GrassTypeEntry* pNext;     // 0x10
 };
 
-struct NoOpPreviousValueFunctor
-{
-};
 
 struct GrassTypeTable;
-struct NoOpPreviousValueFunctor;
 bool BSTScatterTableKernel_SetAt_uint64_GrassType_NoOpPreviousValueFunctor(GrassTypeTable* apTable, GrassTypeEntry* apEntries, unsigned int auiHash, const unsigned __int64& arKey, GrassType* const& arValue, NoOpPreviousValueFunctor& arFunctor);
 void BSTScatterTableBase_Rehash_GrassType(GrassTypeTable* apTable);
 
@@ -672,10 +656,6 @@ bool BSTScatterTableKernel_SetAt_uint64_GrassType_NoOpPreviousValueFunctor(Grass
     return false;
 }
 
-template <class TElement, class TAllocator>
-class BSTArray : public TAllocator, public BSTArrayBase
-{
-};
 
 void BSTArray_Add_BSInstanceTriShape(BSTArray<NiPointer<BSInstanceTriShape>, BSTArrayHeapAllocator>* apArray, BSInstanceTriShape* apShape);
 

@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <xmmintrin.h>
+#include "havok_base.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141a8bde0
 namespace ns_hknpCharacterProxy_addListener {
@@ -56,52 +58,6 @@ void hknpCharacterProxy_addListener(hknpCharacterProxy* self, hknpCharacterProxy
 
 // @f4 0x141a8be80
 namespace ns_hknpCharacterProxy_removeListener {
-// src: PC_PDB_2019 0x141a8be80
-class __declspec(novtable) hkReferencedObject
-{
-public:
-    virtual void vf00();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void deleteThisReferencedObject() const throw(); // slot 3
-
-    void addReference() const
-    {
-        if (m_memSize != 0)
-        {
-            long old;
-            do
-            {
-                old = m_countAndSize;
-            } while (_InterlockedCompareExchange(&m_countAndSize, ((old + 1) ^ old) & 0xFFFF ^ old, old) != old);
-        }
-    }
-    void removeReference() const
-    {
-        if (m_memSize != 0)
-        {
-            long old;
-            long updated;
-            do
-            {
-                old = m_countAndSize;
-                updated = ((old - 1) ^ old) & 0xFFFF ^ old;
-            } while (_InterlockedCompareExchange(&m_countAndSize, updated, old) != old);
-            if ((unsigned short)updated == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union
-    {
-        mutable long m_countAndSize; // +0x08
-        struct
-        {
-            unsigned short m_referenceCount;  // +0x08
-            unsigned short m_memSize;         // +0x0a
-        };
-    };
-};
 
 template <class T> __forceinline void hkMemUtil_memCpyOneAligned(void* dst, const void* src)
 {
@@ -109,30 +65,6 @@ template <class T> __forceinline void hkMemUtil_memCpyOneAligned(void* dst, cons
         ((unsigned __int64*)dst)[i] = ((const unsigned __int64*)src)[i];
 }
 
-template <class T> class hkArray
-{
-public:
-    int indexOf(const T& t, int start = 0, int end = -1) const
-    {
-        if (end < 0)
-            end = m_size;
-        for (int i = start; i < end; ++i)
-        {
-            if (m_data[i] == t)
-                return i;
-        }
-        return -1;
-    }
-    void removeAt(int index)
-    {
-        m_size--;
-        if (m_size != index)
-            hkMemUtil_memCpyOneAligned<T>(m_data + index, m_data + m_size);
-    }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hknpCharacterProxyListener : public hkReferencedObject {};
 
@@ -411,10 +343,6 @@ void hknpCharacterProxyInternals_fireShapeChanged(Parent* parent)
 namespace ns_hknpCharacterProxyInternals_fireTriggerVolumeInteraction {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-struct hknpBodyId
-{
-    uint32_t value;
-};
 
 namespace hknpTriggerEvent
 {
@@ -463,11 +391,6 @@ void hknpCharacterProxyInternals_fireTriggerVolumeInteraction(const hknpCharacte
 
 // @f4 0x141a8c2a0
 namespace ns_hkArrayBase_hknpCharacterProxyListener_pushBack {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {

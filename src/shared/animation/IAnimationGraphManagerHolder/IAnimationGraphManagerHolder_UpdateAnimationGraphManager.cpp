@@ -1,12 +1,12 @@
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
+#include "NiPoint3.h"
+#include "IPostAnimationChannelUpdateFunctor.h"
 
 // src: PC_PDB_2019 0x14081ce90 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method and parameter names, slots, layouts)
 
-class BSFixedString;
-class NiPoint3;
-class IPostAnimationChannelUpdateFunctor;
 
 // src: PDB 1.10.155 (members, the one-argument constructor and its parameter; the defaults as the game's own copy of
 // it, 0x140433000, stores them)

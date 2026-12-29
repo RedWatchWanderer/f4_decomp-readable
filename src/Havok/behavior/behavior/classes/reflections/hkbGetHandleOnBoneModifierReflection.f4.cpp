@@ -1,15 +1,10 @@
 // Functions of Havok/behavior/behavior/classes/reflections/hkbGetHandleOnBoneModifierReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141de41e0
 namespace ns_getVtablehkbGetHandleOnBoneModifier {
-class hkFinishLoadedObjectFlag
-{
-public:
-	hkFinishLoadedObjectFlag() : m_finishing(0) {}
-	int m_finishing;
-};
 
 class hkbGetHandleOnBoneModifier
 {

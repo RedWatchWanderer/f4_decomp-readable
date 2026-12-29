@@ -11,6 +11,9 @@
 #include "NiRefObject.h"
 #include <float.h>
 #include <math.h>
+#include "shared/DynamicMemoryManagementPol.h"
+#include "BSFixedString.h"
+#include "NiPointer.h"
 
 // @f4 0x141297770
 namespace ns_LoadingMenu_HandleEvent_ButtonEvent {
@@ -303,8 +306,6 @@ public:
 // The empty string a string without a buffer stands for.
 extern const char str_empty;
 
-// A string on a memory-manager block; its buffer is released by the code that holds the buffer's address.
-class DynamicMemoryManagementPol {};
 
 template <class CharType, int aiBufferSize, class Allocator>
 class BSStringT
@@ -519,7 +520,6 @@ namespace ns_LoadingMenu_InitModel {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 
-class BSFixedString;
 class BGSMaterialSwap;
 class NiAVObject;
 class NiMatrix3;
@@ -579,35 +579,6 @@ public:
 };
 class NiNode : public NiAVObject {};
 
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  NiPointer(const NiPointer &arRhs) {
-    T *pObject = arRhs.m_pObject;
-    if (pObject)
-      pObject->IncRefCount();
-    m_pObject = pObject;
-  }
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(const NiPointer &arRhs) {
-    T *pNew = arRhs.m_pObject;
-    T *pOld = m_pObject;
-    if (pOld != pNew) {
-      if (pNew)
-        pNew->IncRefCount();
-      m_pObject = pNew;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  operator T *() const { return m_pObject; }
-  T *operator->() const { return m_pObject; }
-  T *m_pObject;
-};
 
 struct ModelEntry {
   unsigned char pad00[0xc];

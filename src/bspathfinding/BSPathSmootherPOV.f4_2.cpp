@@ -7,6 +7,11 @@
 #include "NiPoint3.h"
 #include <new>
 #include "Setting.h"
+#include "shared/BSPathingRequest.h"
+#include "BSIntrusiveRefCounted.h"
+#include "shared/AStarNode.h"
+#include "shared/BSPrecisionTimer.h"
+#include "shared/AStarSearchBase.h"
 
 // @f4 0x1424cd1e0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -18,7 +23,6 @@ namespace ns_BSPathSmootherPOVSearch_AddPOVsFromTrianglePath {
 class BSNavmesh;
 class BSPathSmootherPOVNode;
 class BSPathSmootherPOVLink;
-class BSPathingRequest;
 class IPathSmootherRayCast;
 class ISmoothingRayValidator;
 class IPathingNodeGenerator;
@@ -65,11 +69,6 @@ struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
     int iEdgeIndex;             // 0x10
 };
 
-// Layouts from PC_PDB_2019 (library pdb_class): bspathfinding/astarsearch.h, astarnode.h, astarnodeheap.h, astarqueue.h,
-// bscore/bstbtree.h, bsthashmap.h, bsttuple.h, bstobjectarena.h, bsprecisiontimer.h, bstsmallarray.h.
-struct BSIntrusiveRefCounted {   // src: PC_PDB_2019 BSIntrusiveRefCounted
-    unsigned int uiRefCount;
-};
 
 template <class T0, class T1>
 struct BSTTuple {   // src: PC_PDB_2019 BSTTuple
@@ -80,8 +79,6 @@ struct BSTTuple {   // src: PC_PDB_2019 BSTTuple
 struct BSTObjectArenaHeapAlloc {   // src: PC_PDB_2019 BSTObjectArenaHeapAlloc
 };
 
-template <class NODE, class LINK>
-class AStarNode;
 
 template <class T, class ALLOC, int SIZE>
 class BSTObjectArena : public ALLOC {   // src: PC_PDB_2019 BSTObjectArena
@@ -134,11 +131,6 @@ public:
     AStarNode<NODE, LINK>* Buckets[20];
 };
 
-class BSPrecisionTimer {   // src: PC_PDB_2019 BSPrecisionTimer
-public:
-    __int64 iStartTime;
-    __int64 iTargetTime;
-};
 
 template <int SIZE>
 class BSTSmallArrayHeapAllocator {   // src: PC_PDB_2019 BSTSmallArrayHeapAllocator<96> (size 104)
@@ -200,8 +192,6 @@ template <class T, int N>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<N * sizeof(T)> > {
 };
 
-class AStarSearchBase : public BSIntrusiveRefCounted {   // src: PC_PDB_2019 AStarSearchBase
-};
 
 template <class NODE, class LINK, int CONNECTED>
 class AStarSearch : public AStarSearchBase {   // src: PC_PDB_2019 AStarSearch<BSPathSmootherPOVNode,BSPathSmootherPOVLink,12>

@@ -10,6 +10,8 @@
 #include "BSFixedString.h"
 #include <stdlib.h>
 #include <new>
+#include "shared/BSShader.h"
+#include "NiExtraData.h"
 
 // @f4 0x1427cd790
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -44,8 +46,6 @@ public:
 };
 }
 
-class BSShader {
-};
 
 class BSUtilityShader : public BSShader {
 public:
@@ -57,7 +57,6 @@ public:
     void* CreateCommandBuffer(BSRenderPass* apCurrentPass);
 };
 
-class NiExtraData;
 class NiRTTI;
 class NiParticles;
 class BSMergeInstancedTriShape;
@@ -724,8 +723,6 @@ public:
 };
 }
 
-class BSShader {
-};
 
 class BSUtilityShader : public BSShader {
 public:

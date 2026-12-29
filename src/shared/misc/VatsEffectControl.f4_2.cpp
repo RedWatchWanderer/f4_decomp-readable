@@ -5,21 +5,14 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <intrin.h>
+#include "NiPointer.h"
+#include "NiAVObject.h"
+#include "shared/BSTArrayIteratorBase.h"
 
 // @f4 0x1401e9a50
 namespace ns_VatsEffectControl_EnableVatsSegments {
 
-template <class T>
-struct NiPointer {
-    T* ptr;
-    ~NiPointer() throw() {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-};
 
-class NiAVObject : public NiRefObject {
-};
 
 class BSFixedString;
 extern void BSFixedString_dtor(BSFixedString*) throw();
@@ -55,9 +48,6 @@ struct ArrayFunctor {
     void* allocator;
 };
 
-struct BSTArrayIteratorBase {
-    ~BSTArrayIteratorBase() {}
-};
 
 template <class T>
 struct BSTArrayIterator : BSTArrayIteratorBase {

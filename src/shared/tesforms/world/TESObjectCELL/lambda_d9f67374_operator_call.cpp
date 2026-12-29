@@ -27,6 +27,7 @@
 #include <string.h>
 #include <emmintrin.h>
 #include <DirectXMath.h>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
 
 class ScrapHeap {
 public:
@@ -427,7 +428,6 @@ static inline VisitControl VisitCollision(NiAVObject* source, const CollisionVis
     }
     return result;
 }
-struct BSTScatterTableDefaultKVStorage {};
 template<class Key> struct BSTScatterTableDefaultHashPolicy {};
 template<class Key, class Value, class Storage>
 struct BSTScatterTableEntry {

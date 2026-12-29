@@ -13,6 +13,8 @@
 #include "MemoryManager.h"
 #include "NiPointer.h"
 #include "Setting.h"
+#include "shared/HandleManager.h"
+#include "shared/BGSEquipIndex.h"
 
 class Actor;
 class ActorValueInfo;
@@ -20,7 +22,6 @@ class AlchemyItem;
 class BGSEquipSlot;
 class BGSKeyword;
 class ExtraDataList;
-class HandleManager;
 class PlayerCharacter;
 class TESAmmo;
 class TESBoundObject;
@@ -42,16 +43,6 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 (BGSEquipIndex, 4 bytes)
-class BGSEquipIndex
-{
-public:
-    BGSEquipIndex(unsigned int auiIndex) : uiIndex(auiIndex)
-    {
-    }
-
-    unsigned int uiIndex;   // 0x0
-};
 
 // src: PC_PDB_2019 (IAnimationGraphManagerHolder, the setter used here)
 class IAnimationGraphManagerHolder

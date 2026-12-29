@@ -1,5 +1,7 @@
 #include "NiRefObject.h"
 #include "NiPointer_NiTexture.h"
+#include "SEX.h"
+#include "Actor.h"
 
 class NiTexture : public NiRefObject
 {
@@ -110,11 +112,6 @@ inline TextureHandle::~TextureHandle()
             db->releaseQueue.release(entry);
     }
 }
-enum SEX
-{
-    MALE,
-    FEMALE
-};
 // The call reads the target NPC directly and returns its sex as an enum.
 class TESNPC
 {
@@ -162,7 +159,6 @@ struct FaceGenData
 };
 }
 
-class Actor;
 class BGSChargenUtils
 {
   public:

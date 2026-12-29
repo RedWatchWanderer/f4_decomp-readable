@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include <float.h>
 #include <string.h>
+#include "shared/BSStreamHeader.h"
 
 // @f4 0x141b9b0a0
 namespace ns_BSGeometrySegmentSharedData_SaveBinary {
@@ -74,15 +75,6 @@ public:
     unsigned int m_uiGrowBy;        // +0x1c
 };
 
-// src: reasoned (export header strings; MaxFilePath lands at NiStream +0xcc)
-struct BSStreamHeader
-{
-    unsigned int uiVersion;
-    char acAuthor[64];
-    char acProcessScript[64];
-    char acExportScript[64];
-    char acMaxFilePath[260];
-};
 
 class NiStream
 {

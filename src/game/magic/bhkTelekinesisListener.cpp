@@ -9,6 +9,8 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x140c56ac0
 namespace ns_bhkTelekinesisListener_lambda_3917b636_operator_call {
@@ -91,23 +93,7 @@ void bhkTelekinesisListener_SubscribeForContacts(__int64 value)
 
 // @f4 0x140c56c30
 namespace ns_bhkTelekinesisListener_UnsubscribeForContacts {
-// src: Havok (hkBool)
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) : m_bool((char)b) {}
 
-    char m_bool;
-};
-
-// src: Havok (hknpBodyId)
-struct hknpBodyId
-{
-    hknpBodyId() {}
-
-    unsigned int m_serialAndIndex;
-};
 
 // src: Havok (hknpEventType)
 struct hknpEventType

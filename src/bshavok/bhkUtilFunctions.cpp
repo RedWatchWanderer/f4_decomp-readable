@@ -27,6 +27,11 @@
 #include "shared/ScatterTable.h"
 #include "shared/Vector3.h"
 #include "shared/hkObj.h"
+#include "shared/BSTScatterTableScrapAllocator.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpThreadSafetyCheck.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x141d8bbc0
 namespace ns_hkProductFeatures_initialize {
@@ -727,7 +732,6 @@ class hknpBody;
 class hkcdVertex;
 class hknpShapeSignals;
 class hknpShapeKeyMask;
-class hkAabb;
 class hknpCdBody;
 template <class T> struct hkBlockStream;
 
@@ -789,12 +793,6 @@ public:
 
 // src: PDB 1.10.155 (struct, the discriminant, the base)
 struct hknpBodyIdBaseDiscriminant {};
-struct hknpBodyId : hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
-{
-    hknpBodyId() {}
-    hknpBodyId(int v) : hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>(v) {}
-    hknpBodyId(const hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>& h) : hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>(h) {}
-};
 
 // src: PDB 1.10.155 (struct, the discriminant, the base)
 struct hknpMaterialIdBaseDiscriminant {};
@@ -1423,11 +1421,6 @@ struct hknpShapeCollectorWithInplaceTriangle : hknpShapeCollector {
     hknpInplaceTriangleShape m_inplaceTriangle;
 };
 
-class hknpThreadSafetyCheck {
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 struct hknpBody {
     hkTransformf m_transform;
     unsigned m_flags, m_collisionFilterInfo;
@@ -1435,7 +1428,6 @@ struct hknpBody {
     char boundsAndMotion[0x90 - 0x50];
 };
 struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, hknpBodyIdBaseDiscriminant> {};
 struct hknpBodyManager {
     char bodyPoolState[0x10];
     hkArray<hknpBody> m_bodies;
@@ -1657,12 +1649,6 @@ void World::bhkUtilFunctions_AttachBodies(Index idx, Items* items) {
 
 // @f4 0x141d8dbc0
 namespace ns_bhkUtilFunctions_ComputeAttachedBodySystemMass {
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 class hknpAutoReadAccess
 {
@@ -2088,51 +2074,6 @@ extern "C" void bhkUtilFunctions_GetMaterialIsStairs()
 namespace ns_FindCollisionObjectBFSRec {
 class NiNode;
 
-// A scene graph object.  src: PC_PDB_2019 NiAVObject
-class NiAVObject {
-public:
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual NiNode* IsNode();
-
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
-    uint64_t unkC8;
-    uint64_t unkD0;
-    uint64_t unkD8;
-    uint64_t unkE0;
-    uint64_t unkE8;
-    uint64_t unkF0;
-    uint64_t unkF8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-};
 
 // The children of a scene graph node.  src: PC_PDB_2019 NiTObjectArray<NiPointer<NiAVObject> >
 struct Unknown_Children {
@@ -2382,12 +2323,7 @@ enum BSVisitControl {
 };
 }
 
-class hknpBody;
 
-struct hknpBodyId {
-    uint32_t m_serialAndIndex;
-    hknpBodyId() {}
-};
 
 struct hknpActivationBehavior {
     enum Enum {
@@ -2766,11 +2702,6 @@ int bhkUtilFunctions_lambda_4187f77e_operator_call(Holder* holder, Item* item)
 namespace ns_bhkUtilFunctions_lambda_e0a6c0a9_operator_call {
 // src: PC_PDB_2019 0x141d8fde0
 
-struct hknpBodyId
-{
-    unsigned int m_value;
-    hknpBodyId();
-};
 
 class bhkNPCollisionObject
 {
@@ -2890,10 +2821,6 @@ struct hkVector4f {
     __m128 m_quad;
 };
 
-// Handle of a body in the physics world; 0x7FFFFFFF marks "no body". // src: PDB 1.10.155
-struct hknpBodyId {
-    int m_value;
-};
 
 // A rigid body of the physics system; only the flag word the visitor tests is named. // src: reasoned
 struct hknpBody {
@@ -3114,47 +3041,8 @@ namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc; // hkContainerHeapAllocator::s_alloc
 
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int elemSize);
-};
 
-struct hknpBodyId
-{
-    hknpBodyId() {}
-    hknpBodyId(const hknpBodyId& o) : m_serialAndIndex(o.m_serialAndIndex) {}
-    bool isValid() const { return m_serialAndIndex != 0x7fffffff; }
-    bool operator==(const hknpBodyId& o) const { return m_serialAndIndex == o.m_serialAndIndex; }
-    bool operator!=(const hknpBodyId& o) const { return m_serialAndIndex != o.m_serialAndIndex; }
-    unsigned int m_serialAndIndex;
-};
 
-template <class T> class hkArray
-{
-public:
-    int indexOf(const T& t, int startIdx = 0, int endIdx = -1) const
-    {
-        if (endIdx < 0)
-            endIdx = m_size;
-        for (int i = startIdx; i < endIdx; ++i)
-        {
-            if (m_data[i] == t)
-                return i;
-        }
-        return -1;
-    }
-    void pushBack(const T& e)
-    {
-        if (m_size == (m_capacityAndFlags & 0x3fffffff))
-            hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(T));
-        new (m_data + m_size) T(e);
-        m_size++;
-    }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class bhkPhysicsSystem
 {
@@ -3187,23 +3075,8 @@ namespace ns_GatherConnectedBodies {
 struct hknpBodyIdBaseDiscriminant;
 struct hknpMotionIdDiscriminant;
 
-struct hknpBodyId : hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant>
-{
-};
 
-struct hknpMotionId : hkHandle<hkUint32, 0x7fffffff, hknpMotionIdDiscriminant>
-{
-};
 
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-
-private:
-    char m_data[0x10];
-};
 
 class ReadGuard
 {
@@ -3222,20 +3095,7 @@ private:
     hknpThreadSafetyCheck& m_check;
 };
 
-struct hknpBody
-{
-    char m_pad0[0x64];
-    hknpBodyId m_nextAttachedBodyId;
-    hknpMotionId m_motionId;
-    char m_pad6c[0x90 - 0x6c];
-};
 
-struct hknpMotion
-{
-    char m_pad0[0x28];
-    hknpBodyId m_firstAttachedBodyId;
-    char m_pad2c[0x80 - 0x2c];
-};
 
 struct hknpMotionManager
 {
@@ -4044,15 +3904,6 @@ class NiAVObject : public NiObject
 {
 };
 
-// src: modding community (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (NiTObjectArray<NiPointer<NiAVObject> >, reduced)
 template <class T>
@@ -5124,13 +4975,6 @@ BhkPhysicsSystemPtrScrapBSTArray* BhkPhysicsSystemPtrScrapBSTArray::BSTArray(uin
 
 // @f4 0x141d930f0
 namespace ns_BSTArray_AVLevel_BSScrapArrayAllocator_ctor {
-// The array's allocator type.  src: RTTI — it is the template argument of the
-// functor vtable referenced by this function.
-class BSScrapArrayAllocator {
-public:
-    void* data;
-    uint32_t capacity;
-};
 
 void BSTArrayBase_ctor(void* self);
 bool BSTArrayBase_InitialReserve(void* self, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
@@ -5565,12 +5409,7 @@ namespace ns_hknpShapeInstance_ctor_hknpShape {
 // src: PC_PDB_2019 0x141d936a0
 // Constructs an hknpShapeInstance with identity defaults, then applies shape and transform.
 
-class hknpShape;
 
-struct hkVector4f
-{
-    __m128 m_quad;
-};
 
 struct hkRotationf
 {
@@ -5901,71 +5740,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
 void* hknpCompressedMeshShape_operator_new(hk_size_t nbytes)
@@ -5987,71 +5768,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
 void* hknpMaskedShape_operator_new(hk_size_t nbytes)
@@ -6073,71 +5796,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
 void* hknpStaticCompoundShape_operator_new(hk_size_t nbytes)
@@ -6159,71 +5824,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
 void hknpBSMaterial_operator_delete(void* p, hk_size_t nbytes)
@@ -6245,71 +5852,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void hknpCompressedMeshShapeCinfo_operator_delete(void* p)
@@ -6334,71 +5883,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void hknpDefaultCompressedMeshShapeCinfo_operator_delete(void* p)
@@ -6561,15 +6052,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base);                 // BSTArrayBase::~BS
 // The thread scrap-heap allocator. Its constructor is inline in the game (three zero stores); Deallocate is out of
 // line (0x141b114b0, bound by name). No destructor runs for it.  src: RTTI (class key), PC_PDB_2019 (Deallocate)
 class ScrapHeap;
-class BSScrapArrayAllocator {
-public:
-    BSScrapArrayAllocator() : heap(0), data(0), capacity(0) {}
-    void Deallocate();
-
-    ScrapHeap* heap;
-    void* data;
-    uint32_t capacity;
-};
 
 // Allocator-specific halves of the BSTArray constructor and destructor (overloads, so no traits types are needed).
 inline void BSTArrayConstructAllocator(BSTArrayHeapAllocator* allocator) { BSTArrayHeapAllocator_ctor(allocator); }
@@ -6701,16 +6183,6 @@ int BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Add(int64_t argument1,ui
 
 // @f4 0x141d949a0
 namespace ns_BSTArray_bhkPhysicsSystem_BSScrapArrayAllocator_AddUninitialized {
-// The allocator a scratch array takes its blocks from: block, count and capacity, then two more words.
-class BSScrapArrayAllocator
-{
-public:
-    void* data;         // 0x00
-    uint32_t count;     // 0x08
-    uint32_t unk0C;     // 0x0C
-    uint32_t capacity;  // 0x10
-    uint32_t unk14;     // 0x14
-};
 
 // An array of 8-byte items grown on demand; the element count lives in its base.
 class ItemArray : public BSScrapArrayAllocator
@@ -6798,7 +6270,6 @@ typedef struct {} BSTScatterTableDefaultKVStorage;
 
 template <class T> struct BSTScatterTableDefaultHashPolicy {};
 
-template <class Entry> struct BSTScatterTableScrapAllocator {};
 
 template <class Key, class Hash, class Storage>
 struct BSTScatterTableEntry {
@@ -7177,14 +6648,6 @@ namespace ns_BSTArray_AVLevel_BSScrapArrayAllocator_InitialSetup {
 
 class ScrapHeap;
 
-// Allocator backed by the calling thread's scrap heap.
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* pHeap;    // 0x00
-    void* pData;         // 0x08
-    unsigned int Count;  // 0x10
-};
 
 namespace
 {
@@ -7721,11 +7184,6 @@ public:
     unsigned int m_uiMaterialCRC;
 };
 
-class hkMemoryAllocator
-{
-public:
-    void* vtable;
-};
 
 template <class T>
 class hkArrayBase

@@ -9,6 +9,11 @@
 #include "shared/GameObject.h"
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
+#include "shared/hknpCollisionQueryContext.h"
+#include "shared/hknpShapeQueryInfo.h"
+#include "shared/hknpQueryFilterData.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x1418976d0
 namespace ns_hknpDecoratorShape_ctor_hknpShape {
@@ -839,15 +844,8 @@ namespace ns_hknpDecoratorShape_queryPointImpl {
 // The Havok collision shape classes are not part of the shared headers, so the part of them
 // this override needs is declared here. The query types are only passed through.
 
-class hknpCollisionQueryContext;
 class hknpAabbQuery;
-class hknpShapeQueryInfo;
-class hknpQueryFilterData;
-class hkAabb;
-class hkContainerHeapAllocator;
 
-template <class T, class A>
-class hkArray;
 
 // The collision shape base: the virtual table the decorator forwards through and the state
 // every shape carries. The box query is slot 23 of that table, at 0xb8.

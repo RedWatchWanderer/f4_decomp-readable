@@ -14,6 +14,10 @@
 #include "shared/MapEntry.h"
 #include "shared/ScatterTable.h"
 #include "BSFixedString.h"
+#include "shared/HashEntry.h"
+#include "shared/ScatterEntry.h"
+#include "BSTArray_inst.h"
+#include "shared/StringHandle.h"
 
 // @f4 0x142719c50
 namespace ns_BSScript_StructTypeInfo_dtor {
@@ -1852,19 +1856,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A string from the global string pool.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 class BSFixedString {
@@ -1944,12 +1935,6 @@ void IndexTable::BSTScatterTableBase_ForEachImpl_lambda_a6bb97b0<FindName>(FindN
 
 // @f4 0x14271ac40
 namespace ns_BSTScatterTableKernel_GetAt_BSFixedString_NoOpPreviousValueFunctor {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
 
 struct HashTableHeader
 {
@@ -2377,10 +2362,6 @@ struct ScriptValue
     uint64_t type;
     uintptr_t payload;
 };
-struct StringHandle
-{
-    const char* text;
-};
 struct ScriptEntry
 {
     ScriptValue value;
@@ -2489,10 +2470,6 @@ struct ScriptValue
     uint64_t type;
     uintptr_t payload;
 };
-struct StringHandle
-{
-    const char* text;
-};
 struct ScriptEntry
 {
     ScriptValue value;
@@ -2529,12 +2506,6 @@ void ScriptEntryArray::BSTArray_DestructItems_StructTypeInfo(uint32_t start, uin
 
 // @f4 0x14271b4a0
 namespace ns_BSTScatterTableKernel_QContainsKey_BSFixedString_BSTScatterTableHeapAllocator {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
 
 struct HashTableHeader
 {
@@ -2570,7 +2541,6 @@ bool BSTScatterTableKernel_QContainsKey_BSFixedString_BSTScatterTableHeapAllocat
 namespace ns_BSTScatterTableBase_QContainsKeyImpl_BSFixedString_uint {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
-struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
 
 struct ScatterTable {
     uint32_t pad0;
@@ -2607,7 +2577,6 @@ bool ScatterTableContains(ScatterTable* table, const uint64_t& key)
 
 // @f4 0x14271b5c0
 namespace ns_BSTScatterTableBase_ReserveImpl_BSScriptStructTypeInfo {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;

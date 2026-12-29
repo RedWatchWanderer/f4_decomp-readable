@@ -49,6 +49,14 @@
 #include "shared/TESObjectWEAP.h"
 #include "shared/Vector3.h"
 #include "shared/VtableObject.h"
+#include "shared/BGSPreloadable.h"
+#include "shared/Visitor.h"
+#include "shared/IFormFactory.h"
+#include "Actor.h"
+#include "shared/QueuedFile.h"
+#include "shared/SubgraphIdentifier.h"
+#include "ENUM_FORM_ID.h"
+#include "shared/BSTArrayConstIterator.h"
 
 // @f4 0x140347f60
 namespace ns_TESObjectWEAP_lambda_3763db3e_ctor {
@@ -1101,7 +1109,6 @@ struct TESLevItem;
 struct TESAmmo;
 struct BGSEquipSlot;
 struct SpellItem;
-struct BGSAimModel;
 struct BGSZoomData;
 
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -1704,7 +1711,6 @@ class SpellItem : public TESForm {};
 class TESAmmo : public TESForm {};
 class TESLevItem : public TESForm {};
 class BGSImpactDataSet : public TESForm {};
-class BGSAimModel : public TESForm {};
 class BGSZoomData : public TESForm {};
 class ActorValueInfo : public TESForm {};
 class BGSProjectile : public TESForm {};
@@ -1872,9 +1878,6 @@ public:
     uint64_t unk08;
 };
 
-class BGSPreloadable : public BaseFormComponent
-{
-};
 
 class BGSMessageIcon : public BaseFormComponent
 {
@@ -2402,7 +2405,6 @@ void LocalUnknown::TESObjectWEAP_CopyHelper(LocalUnknown* source)
 #pragma push_macro("SUB")
 namespace ns_TESObjectWEAP_CopyFromTemplate {
 // src: PC_PDB_2019 0x14034c3d0
-class BaseFormComponent;
 class BGSModelMaterialSwap { public: virtual void CopyComponent(BaseFormComponent* apCopyFC); };
 class TESTexture { public: virtual void CopyComponent(BaseFormComponent* apCopyFC); };
 class BGSDestructibleObjectForm { public: virtual void CopyComponent(BaseFormComponent* apCopyFC); };
@@ -3328,7 +3330,6 @@ enum WEAPON_TYPE
     WEAPON_TYPE_COUNT = 12
 };
 
-class BGSAimModel;
 class BGSBlockBashData;
 class BGSEquipSlot;
 class BGSImpactDataSet;
@@ -3341,7 +3342,6 @@ class EnchantmentItem;
 class SpellItem;
 class TESLevItem;
 class TESAmmo;
-template <class T0, class T1> class BSTArray;
 template <class T0, class T1> struct BSTTuple;
 
 namespace BGSMod { namespace Attachment
@@ -4084,18 +4084,6 @@ enum MELEE_ATTACK_SPEED
     MELEE_ATTACK_SPEED_MEDIUM = 2
 };
 
-// TESForm, only the form ID.  src: modding community (layout)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned int GetFormID() const { return uiFormID; }
-
-    void* pSourceFiles;
-    unsigned int uiFormFlags;
-    unsigned int uiFormID;
-};
 
 class TESObjectWEAP : public TESForm
 {
@@ -4302,16 +4290,6 @@ typedef BSTScatterTableTraits<uint32_t, MELEE_ATTACK_SPEED, BSTScatterTableDefau
 
 extern BSTScatterTable<MeleeSpeedTraits> MeleeAttackSpeedMap_at_8;     // weapon form ID -> melee attack speed
 
-// src: PC_PDB_2019
-class TESForm
-{
-public:
-    uint32_t GetFormID() const { return iFormID; }
-
-    uint8_t pad00[0x14];
-    uint32_t iFormID;           // 14
-    uint8_t pad18[0x20 - 0x18];
-};
 
 // src: PC_PDB_2019
 class TESObjectWEAP : public TESForm
@@ -4401,7 +4379,6 @@ struct WeaponInstance
 
 WeaponInstance BGSObjectInstance_ctor_TESForm(TESObjectWEAP* a_weapon, void* a_extra) throw();
 
-class Actor;
 
 float CombatFormulas_CalcCombatWeaponDPS(Actor* a_actor, int a_unk1, WeaponInstance* a_instance, void* a_data, void* a_unk2) throw();
 
@@ -4474,7 +4451,6 @@ enum WEAPON_TYPE
     WEAPON_TYPE_COUNT = 12
 };
 
-class QueuedFile;
 class TBO_InstanceData;
 class TESAmmo;
 class BGSProjectile;
@@ -5153,7 +5129,6 @@ public:
 };
 class TESRace : public TESForm {};
 class IRaceSubGraphDataFunctor;
-struct SubgraphIdentifier;
 template <class T> class BSTScrapSet;
 
 class BGSAnimationSubGraphDataSingleton {
@@ -5696,7 +5671,6 @@ public:
     BGSAimModel* aimModel;  // +0x88
 };
 
-class TESObjectWEAP;
 
 // One property mod: its value, then the operation bits.
 struct BGSModPropertyMod
@@ -5754,7 +5728,6 @@ public:
     BGSZoomData* zoomData;  // +0x90
 };
 
-class TESObjectWEAP;
 
 // One property mod: its value, then the operation bits.
 struct BGSModPropertyMod
@@ -6484,7 +6457,6 @@ public:
 };
 
 class TBO_InstanceData;
-class TESObjectWEAP;
 
 // One property mod: its value, then the operation bits (0x800 / 0x1000 select the
 // multiply-add and add operations; neither means a plain set).
@@ -6724,7 +6696,6 @@ struct WeaponFiringData
 };
 
 class TBO_InstanceData;
-class TESObjectWEAP;
 
 // One property mod: its value, then the operation bits (0x800 / 0x1000 select the
 // multiply-add and add operations; neither means a plain set).
@@ -8338,23 +8309,6 @@ public:
     unsigned short rank;  // +0x134
 };
 
-// A typed property value: type 0 holds a float, type 1 an int.
-struct BGSModPropertyValue
-{
-    void SetInt(int value)
-    {
-        type = 1;
-        i = value;
-    }
-
-    unsigned int type;
-    union
-    {
-        float f;
-        int i;
-        void* p;
-    };
-};
 
 // src: reasoned name. Getter of the "irank" weapon instance property (the string sits next to it in the property table).
 bool GetWeaponRankProperty(const TBO_InstanceData* data, BGSModPropertyValue* value)
@@ -13545,18 +13499,7 @@ enum ENUM_FORM_ID
     LVLI_ID = 0x38
 };
 
-class TESForm;
 
-// src: PDB 1.10.155 (class TESForm: iFormID at 0x14, cFormType at 0x1a, the size, 0x20)
-class TESForm
-{
-public:
-    unsigned char unknown000[0x14];
-    unsigned int iFormID;             // 0x14
-    unsigned char unknown018[0x2];
-    unsigned char cFormType;          // 0x1a
-    unsigned char unknown01B[0x5];
-};
 
 // src: PDB 1.10.155 (class TESBoundObject: the base and the size, 0x68)
 class TESBoundObject : public TESForm
@@ -15024,7 +14967,6 @@ namespace ns_BSTArray_Add_Projectile_BSPointerHandleSmartPointer {
 // addr: 0x140354cd0
 // src: RTTI BSTArrayAllocatorFunctor<BSScrapArrayAllocator> vtable, reasoned from disassembly
 
-class BSScrapArrayAllocator;
 
 struct BSHandleRefObject
 {
@@ -15033,11 +14975,6 @@ struct BSHandleRefObject
     unsigned int m_uiRefCount;  // 0x08
 };
 
-struct TESForm
-{
-    virtual void slot0();
-    unsigned char pad08[0x18];
-};
 
 struct LocalProjectile : public TESForm, public BSHandleRefObject
 {
@@ -15942,7 +15879,6 @@ void TESDataHandler_ForEachFormOfType_lambda_17f8f1b3(ListOwner* owner, int inde
 
 // @f4 0x1403558a0
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_8c043d91 {
-enum ENUM_FORM_ID {};
 namespace BSContainer {enum ForEachResult {Stop,Continue};}
 class TESForm {public:unsigned FormID()const{return *reinterpret_cast<const unsigned*>(reinterpret_cast<const char*>(this)+20);}};
 class TESNPC:public TESForm {};class TESObjectWEAP:public TESForm {};
@@ -16000,7 +15936,6 @@ namespace ns_TESDataHandler_ForEachFormOfType_lambda_f4cfbecd {
 // TESDataHandler::ForEachFormOfType<<lambda_f4cfbecd6b50c89926aaa3e725d0cecb> >
 // src: PC_PDB_2019 0x140355a60
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
-enum ENUM_FORM_ID { kNONE = 0 };
 
 class TESForm
 {
@@ -16387,16 +16322,6 @@ public:
 
 class NiAVObject : public NiObjectNET {};
 
-template<class T>
-class BSTArrayConstIterator {
-public:
-    explicit BSTArrayConstIterator(const T* apCurrent) : current(apCurrent) {}
-    const T& operator*() const { return *current; }
-    BSTArrayConstIterator& operator++() { ++current; return *this; }
-    bool operator!=(const BSTArrayConstIterator& other) const { return current != other.current; }
-private:
-    const T* current;
-};
 
 template<class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -16657,7 +16582,6 @@ union FormReference {
 
 #ifndef F4_FORM_REFERENCE_BGSAimModel_DEFINED
 #define F4_FORM_REFERENCE_BGSAimModel_DEFINED
-class BGSAimModel : public TESForm {};
 #endif
 
 extern TESFile* TESForm_GetFile(TESForm* owner, int index);
@@ -17646,7 +17570,6 @@ public:
     NiTObjectArray children;
 };
 
-class Visitor;
 
 uint32_t TESObjectWEAP_lambda_addf6805_operator_call(Visitor* visitor, NiNode* node);
 
@@ -17718,7 +17641,6 @@ public:
     NiTObjectArray children;
 };
 
-class Visitor;
 
 uint32_t TESObjectWEAP_lambda_d3dcc050_operator_call(Visitor* visitor, NiNode* node);
 
@@ -17992,8 +17914,6 @@ uint64_t ConcreteBoundObjectFormFactory_TESObjectWEAP_43_12_1_ctor(uint64_t arg1
 
 // @f4 0x140358150
 namespace ns_ConcreteFormFactory_TESObjectWEAP_43_ctor {
-class TESForm;
-class TESObjectWEAP;
 
 // Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
 class IFormFactory {
@@ -18236,11 +18156,6 @@ struct WeaponFiredEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<WeaponFiredEvent>
 struct WeaponFiredEventSource {
@@ -18304,26 +18219,7 @@ void BSTScatterTableBase_dtor_MELEE_ATTACK_SPEED(uint8_t* self) {
 
 // @f4 0x1403586b0
 namespace ns_ConcreteFormFactory_TESObjectWEAP_43_dtor {
-class TESForm;
-class TESObjectWEAP;
 
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -18443,9 +18339,6 @@ bool TESObjectWEAP_RangedData_operator_ne()
 
 // @f4 0x1403589c0
 namespace ns_TESForm_DefaultFormIDResolver_BGSAimModel_operator_call {
-// src: RTTI
-class BGSAimModel : public TESForm {
-};
 
 struct Context;
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
@@ -18855,34 +18748,8 @@ uint32_t BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_Add(Pointe
 namespace ns_BSTArray_TESObjectWEAP_BSScrapArrayAllocator_Add {
 uint32_t BSTArrayBase_AddUninitialized( void* base, void* functor, uint32_t capacity, uint32_t elemSize );
 
-struct BSTArrayBase // src: RTTI
-{
-    struct IAllocatorFunctor // src: RTTI
-    {
-        virtual bool Allocate( uint32_t num, uint32_t elemSize ) = 0;
-        virtual bool Resize( uint32_t needCapacity, uint32_t copyCount, uint32_t arg3, uint32_t arg4, uint32_t elemSize ) = 0;
-    };
 
-    uint32_t size;
-};
 
-template <class Allocator>
-struct BSTArrayAllocatorFunctor : BSTArrayBase::IAllocatorFunctor // src: RTTI
-{
-    Allocator* allocator;
-
-    BSTArrayAllocatorFunctor( Allocator* alloc ) : allocator( alloc ) {}
-    virtual bool Allocate( uint32_t num, uint32_t elemSize );
-    virtual bool Resize( uint32_t needCapacity, uint32_t copyCount, uint32_t arg3, uint32_t arg4, uint32_t elemSize );
-};
-
-class BSScrapArrayAllocator // src: RTTI
-{
-public:
-    void* heap;
-    void* data;
-    uint32_t capacity;
-};
 
 template <class T>
 struct ScrapArray : BSScrapArrayAllocator // src: reasoned

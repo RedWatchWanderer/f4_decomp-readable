@@ -16,6 +16,18 @@
 #include <stdlib.h>
 #include <string.h>
 #include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSInputEventUser.h"
+#include "BSScrapArray.h"
+#include "BSTSingletonSDM.h"
+#include "BSTEventSink.h"
+#include "shared/BSTAtomicValue.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/SWFToCodeFunctionHandler.h"
+#include "BSTEventSource.h"
+#include "shared/IMenu.h"
+#include "shared/FixedStr.h"
 
 // @f4 0x142041d60
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -249,23 +261,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-// src: PC_PDB_2019 (BSTArrayIterator<T>: a pointer to the element)
-template <class T>
-class BSTArrayIterator
-{
-public:
-    explicit BSTArrayIterator(T* apItem) : pItem(apItem) {}
-    ~BSTArrayIterator() {}
-    bool operator!=(const BSTArrayIterator& arRhs) const { return pItem != arRhs.pItem; }
-    BSTArrayIterator& operator++()
-    {
-        ++pItem;
-        return *this;
-    }
-    T& operator*() const { return *pItem; }
-
-    T* pItem;
-};
 
 // Walks the elements from the last to the first.
 template <class T>
@@ -1184,12 +1179,6 @@ class Movie;
 class SWFToCodeFunctionHandler : public Scaleform::RefCountVImpl {
 };
 
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser();
-private:
-    bool bUnknown08;    // meaning unknown
-};
 
 // Flag name is a guess: menus with it set are advanced each frame.
 enum {
@@ -1223,27 +1212,7 @@ public:
     unsigned int uiMenuFlags;
 };
 
-template <class T>
-class BSTArrayIterator {
-public:
-    BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    BSTArrayIterator& operator=(const BSTArrayIterator& aRhs) { if (this != &aRhs) pEntry = aRhs.pEntry; return *this; }
-    bool operator!=(const BSTArrayIterator& aRhs) const { return pEntry != aRhs.pEntry; }
-    BSTArrayIterator& operator++() { ++pEntry; return *this; }
-    T& operator*() const { return *pEntry; }
 
-    T* pEntry;
-};
-
-// The scrap-heap block of a BSScrapArray.  src: RTTI (BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
-class BSScrapArrayAllocator {
-public:
-    void Deallocate();
-
-    void* pScrapHeap;   // guessed name
-    void* data;
-    uint32_t capacity;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -1275,14 +1244,11 @@ private:
     unsigned int uiUnknown08;       // meaning unknown
 };
 
-template <class T> struct BSTSingletonSDMOpStaticBuffer {};
 template <class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
 template <class T, template <class> class Storage = BSTSingletonSDMOpStaticBuffer>
 struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Storage<T> > > {};
 
-template <class Event>
-class BSTEventSink;
 
 template <class Event>
 class BSTEventSource {
@@ -1296,11 +1262,6 @@ private:
     signed char cNotifying;
 };
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 struct MenuOpenCloseEvent;
 struct MenuModeChangeEvent;
@@ -1375,10 +1336,6 @@ class BSTHashMap {
     uint64_t uiUnknown28;   // meaning unknown
 };
 
-template <class T>
-struct BSTAtomicValue {
-    T value;
-};
 
 enum MEM_CONTEXT {
 };
@@ -1539,7 +1496,6 @@ template <class Key> struct BSTScatterTableDefaultHashPolicy {
     }
 };
 
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 template <class Key, class Value, template <class, class> class Storage, class Hash, class Allocator,
           unsigned int InitialSize>
@@ -1627,13 +1583,6 @@ namespace BSStringPool {
     class Entry;
 }
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;   // 0x0
-};
 
 enum UI_MESSAGE_TYPE {};
 
@@ -1651,7 +1600,6 @@ public:
 class IUIMessageData : public UIMessage {
 };
 
-class DynamicMemoryManagementPol;
 
 template <class T, int A, class P>
 class BSStringT {
@@ -1737,23 +1685,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-// src: PC_PDB_2019 (BSTArrayIterator<T>: a pointer to the element)
-template <class T>
-class BSTArrayIterator
-{
-public:
-    explicit BSTArrayIterator(T* apItem) : pItem(apItem) {}
-    ~BSTArrayIterator() {}
-    bool operator!=(const BSTArrayIterator& arRhs) const { return pItem != arRhs.pItem; }
-    BSTArrayIterator& operator++()
-    {
-        ++pItem;
-        return *this;
-    }
-    T& operator*() const { return *pItem; }
-
-    T* pItem;
-};
 
 // Walks the elements from the last to the first.
 template <class T>
@@ -1963,9 +1894,6 @@ void UI::OnMenuStackChanged()
 
 // @f4 0x1420449c0
 namespace ns_UI_PerformInputProcessing {
-class BSFixedString {
-    const void* pData;
-};
 
 namespace Scaleform {
 class RefCountVImpl {
@@ -1996,8 +1924,6 @@ class Movie;
 }
 }
 
-class SWFToCodeFunctionHandler : public Scaleform::RefCountVImpl {
-};
 
 class InputEvent {
 public:
@@ -2068,23 +1994,9 @@ private:
     unsigned int uiUnknown08;       // meaning unknown
 };
 
-template <class T> struct BSTSingletonSDMOpStaticBuffer {};
-template <class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
-template <class T, template <class> class Storage>
-struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Storage<T> > > {};
 
-template <class Event>
-class BSTEventSink;
 
-template <class Event>
-class BSTEventSource {
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*> pSinksA;
-    BSTArray<BSTEventSink<Event>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;
-    signed char cNotifying;
-};
 
 struct MenuOpenCloseEvent;
 struct MenuModeChangeEvent;
@@ -2469,7 +2381,6 @@ public:
     bool empty() const { return size == 0; }
 };
 
-class IMenu;
 
 namespace Scaleform
 {
@@ -2522,7 +2433,6 @@ extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 class ScrapHeap;
-class IMenu;
 
 // Scaleform::RefCountVImpl::AddRef.  src: PC_PDB_2019 0x14210ebf0
 void Scaleform_RefCountImpl_AddRef(IMenu* apMenu);
@@ -3054,22 +2964,6 @@ public:
     BSFixedString MenuName;              // 0x50
 };
 
-// A position in an array.
-template <class T>
-class BSTArrayIterator
-{
-public:
-    explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    T& operator*() const { return *pEntry; }
-    BSTArrayIterator& operator++()
-    {
-        ++pEntry;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pEntry != arOther.pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -3105,30 +2999,9 @@ public:
     void* unk08;   // 0x08
 };
 
-// (8 bytes in the PDB's UI layout: the next base starts at 0x18)
-template <class T, class Op>
-class BSTSingletonSDM
-{
-public:
-    unsigned char unk00;   // not read here
-};
 
-struct BSTSingletonSDMOpStaticBuffer;
 
-template <class T>
-class BSTEventSink;
 
-// src: PC_PDB_2019 (BSTEventSource<T>, 0x58)
-template <class T>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;                                     // 0x00
-    BSTArray<BSTEventSink<T>*> pSinksA;                   // 0x08
-    BSTArray<BSTEventSink<T>*> pPendingRegistersA;        // 0x20
-    BSTArray<BSTEventSink<T>*> pPendingUnregistersA;      // 0x38
-    unsigned char cNotifying;                             // 0x50
-};
 
 struct MenuOpenCloseEvent;
 struct MenuModeChangeEvent;
@@ -3177,7 +3050,6 @@ template void UI::EnumerateMenuStack<lambda_714bde5306120dbcdb8cf2ecc49cc075>(co
 
 // @f4 0x142046a80
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_UIMenuEntry_NoOpPreviousValueFunctor {
-struct FixedStr { const void* pData; };
 extern "C" {
 void Scaleform_RefCountImpl_AddRef(void* obj);
 void Scaleform_RefCountImpl_Release(void* obj);
@@ -3270,14 +3142,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
 
 // @f4 0x1420486b0
 namespace ns_BSTScatterTableKernel_ConstructEntry_UIMenuEntry {
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    const char* data;
-};
 
 struct RefCountedObject
 {

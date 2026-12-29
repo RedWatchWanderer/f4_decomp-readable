@@ -9,6 +9,8 @@
 #include "shared/ThreadData.h"
 #include "shared/ValueBuffer.h"
 #include "shared/hkObj.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141deeac0
 namespace ns_finishLoadedObjecthkbPoseStoringGeneratorOutputListenerStoredPose {
@@ -81,11 +83,6 @@ void cleanupLoadedObjecthkbPoseStoringGeneratorOutputListener(Object* apArg1)
 
 // @f4 0x141deeb30
 namespace ns_getVtablehkbPoseStoringGeneratorOutputListener {
-class hkFinishLoadedObjectFlag {
-public:
-    int m_finishing;
-    hkFinishLoadedObjectFlag() : m_finishing(0) {}
-};
 
 class hkbPoseStoringGeneratorOutputListener {
 public:
@@ -111,12 +108,6 @@ namespace ns_hkbPoseStoringGeneratorOutputListener_ctor_hkFinishLoadedObjectFlag
 
 extern "C" DWORD hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryAllocator
-{
-public:
-    virtual void* allocateFromNewSlab(int size);
-    virtual void* allocate(int size);
-};
 
 struct hkThreadTls
 {
@@ -124,11 +115,6 @@ struct hkThreadTls
     hkMemoryAllocator* m_heapAllocator;
 };
 
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_finishing;
-};
 
 class hkbGeneratorOutputListener
 {
@@ -139,24 +125,7 @@ public:
 };
 
 class hkbNode;
-class hkContainerHeapAllocator;
 
-template <typename K, typename V, typename Allocator = hkContainerHeapAllocator>
-class hkPointerMap
-{
-public:
-    void* m_elem;
-    int m_numElems;
-    int m_hashMod;
-
-    hkPointerMap() : m_elem(0), m_numElems(0), m_hashMod(-1) {}
-
-    static void* operator new(size_t size)
-    {
-        hkThreadTls* tls = (hkThreadTls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        return tls->m_heapAllocator->allocate((int)size);
-    }
-};
 
 class hkbPoseStoringGeneratorOutputListener : public hkbGeneratorOutputListener
 {
@@ -182,13 +151,6 @@ hkbPoseStoringGeneratorOutputListener::hkbPoseStoringGeneratorOutputListener(hkF
 namespace ns_hkArray_dtor_hkbPoseStoringGeneratorOutputListener {
 // src: PC_PDB_2019 0x140060630 (twin 0x141deec10)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -271,71 +233,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 void* hkPointerMap_hkbNode_int_hkContainerHeapAllocator_operator_new()
 {
@@ -432,26 +336,7 @@ namespace ns_hkbPoseStoringGeneratorOutputListener_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsSlot);
 extern unsigned int hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter's thread-local slot index
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(unsigned int numBytes);                 // +0x08
-    virtual void blockFree(void* memory, unsigned int numBytes);      // +0x10
-};
 
-struct hkMemoryRouter
-{
-    static hkMemoryRouter& getInstance()
-    {
-        return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    }
-
-    hkMemoryAllocator& heap() { return *m_heap; }
-
-    char m_stack[0x58];
-    hkMemoryAllocator* m_heap;   // +0x58
-};
 
 class hkbGeneratorOutputListener
 {
@@ -530,13 +415,6 @@ void hkArrayBase_clearAndDeallocate_hkbPoseStoringGeneratorOutputListener(ValueB
 namespace ns_hkArray_clearAndDeallocate_hkbPoseStoringGeneratorOutputListener {
 // src: PC_PDB_2019 0x140060630 (twin 0x141def000)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 

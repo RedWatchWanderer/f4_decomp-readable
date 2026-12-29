@@ -16,40 +16,18 @@
 #include "NiPoint3.h"
 #include "BSScrapArray.h"
 #include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "NiPointer.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTArrayIterator.h"
+#include "BSTEventSink.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x140a3c050
 namespace ns_CalculateCompassMarkersFunctor_CalculateCompassAngle {
-class HandleManager;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        T* pObject = m_pObject;
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* const& apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-};
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle
 {
@@ -136,7 +114,6 @@ public:
     bool showFloatingQuestMarker, hostile;
 };
 
-struct BSTObjectArenaHeapAlloc;
 template <class T, class Alloc, unsigned int N>
 class BSTObjectArena
 {
@@ -536,7 +513,6 @@ struct HandleEntry {
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   typedef BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > HandleType;
@@ -562,31 +538,11 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(HandleType &aH
   return spSmartPointerOut.m_pObject != 0;
 }
 
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formData[0x18];
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {};
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 typedef BSPointerHandle<Actor> ActorHandle;
 
-struct BSTArrayIteratorBase {
-  ~BSTArrayIteratorBase() {}
-};
-template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
-  T *current;
-  explicit BSTArrayIterator(T *p) : current(p) {}
-  T &operator*() const { return *current; }
-  BSTArrayIterator &operator++() {
-    ++current;
-    return *this;
-  }
-  bool operator!=(const BSTArrayIterator &other) const {
-    return current != other.current;
-  }
-};
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -667,7 +623,6 @@ void CalculateCompassMarkersFunctor::UpdateEnemyMarkers() {
 
 // @f4 0x140a3ca50
 namespace ns_HUDMarkerUtils_lambda_a1f1457e_operator_call {
-class HandleManager;
 class TESObjectCELL;
 
 class BGSKeyword;
@@ -701,24 +656,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members; 4a virtual functions, none of them used here, each carries its
@@ -761,20 +698,7 @@ namespace BGSInventoryListEvent
     class Event;
 }
 
-// src: RTTI (BSTEventSink<T>: one virtual table pointer)
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-// src: RTTI (IAnimationGraphManagerHolder: one virtual table pointer)
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
 // src: modding-community layout (its own virtual functions fill slots 4a to c5 of the primary virtual table;
@@ -946,13 +870,6 @@ public:
     TESForm* objectArray[0x180];            // 00
 };
 
-// src: PC_PDB_2019 (BSTSingletonImplicit<BGSDefaultObjectManager>)
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();                  // src: PC_PDB_2019 0x14006b2a0
-};
 
 // src: PC_PDB_2019 (TESQuestTarget)
 class TESQuestTarget
@@ -1067,7 +984,6 @@ BSContainer::ForEachResult lambda_a1f1457ea9b2191ce6ebf992608a68a1::operator()(
 
 // @f4 0x140a3cbd0
 namespace ns_HUDMarkerUtils_lambda_e16ddf27_operator_call {
-class HandleManager;
 class TESWorldSpace;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -1086,23 +1002,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 class TESObjectCELL;
 

@@ -13,6 +13,7 @@
 #include <cmath>
 #include <cstdint>
 #include "NiPoint3.h"
+#include "shared/Vector3.h"
 
 // @f4 0x1428a6e10
 namespace ns_Umbra_CameraTransform_ctor {
@@ -434,10 +435,6 @@ void CameraTransform::getWorldToCamera(Matrix4x4& out) const
 namespace ns_Umbra_CameraTransform_set {
 void UmbraMatrix4x4Transpose(float (*m)[4]);
 
-struct Vector3
-{
-    float x, y, z;
-};
 
 struct Camera
 {

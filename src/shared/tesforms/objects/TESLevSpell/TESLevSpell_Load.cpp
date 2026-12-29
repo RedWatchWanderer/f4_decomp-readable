@@ -3,6 +3,7 @@
 // no guard bit, construction or registration to write: the function reads and writes its placeholder.
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // src: PC_PDB_2019 0x14031e300 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method and enumerator names, the function-local static's name, slots, bases,
@@ -166,8 +167,6 @@ struct LEVELED_OBJECT_FILE
     unsigned char cChanceNone;
 };
 
-template <class T, class BlockAllocator>
-class BSTArray;
 
 template <class FirstType, class SecondType>
 struct BSTTuple;

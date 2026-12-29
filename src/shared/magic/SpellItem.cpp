@@ -8,6 +8,9 @@
 #include "shared/ManagedObject.h"
 #include "shared/MatchContext.h"
 #include "shared/PointerList.h"
+#include "Actor.h"
+#include "TESForm.h"
+#include "BaseFormComponent.h"
 
 // @f4 0x14007d200
 namespace ns_SpellItem_lambda_3763db3e_ctor {
@@ -1115,7 +1118,6 @@ enum ArchetypeID
 bool IsFlagSet(ArchetypeID aeArchetype, unsigned int auiFlags);
 } // namespace EffectArchetypes
 
-class Actor;
 struct ActorValueInfo;
 
 // ActorValueInfo, the tail this function reads // src: CommonLibF4
@@ -1511,8 +1513,6 @@ public:
     bool GetChunkData(void* apData, unsigned int auiSize);
 };
 
-class TESForm;
-class BaseFormComponent;
 
 class BGSEquipType
 {

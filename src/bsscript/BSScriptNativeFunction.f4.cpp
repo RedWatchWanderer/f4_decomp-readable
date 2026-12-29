@@ -1,6 +1,7 @@
 // Functions of bsscript/BSScriptNativeFunction in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
+#include "shared/Scratch.h"
 
 // @f4 0x14270d440
 namespace ns_BSScript_NF_util_NativeFunctionBase_GetVarNameForStackIndex {
@@ -105,7 +106,6 @@ namespace ns_BSScript_NF_util_NativeFunctionBase_Call {
 // Calls a native script function: checks that the call can run, marshals the arguments and dispatches, then stores
 // the result on the stack or reports why the call failed.
 
-struct Scratch;
 // src: symbol map
 struct CachedErrorMessage;
 namespace BSScript {

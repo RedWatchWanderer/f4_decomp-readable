@@ -5,6 +5,8 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "shared/FixedLengthMemoryManagementPol.h"
+#include "shared/BSStaticStringT.h"
 
 // @f4 0x14292c160
 namespace ns_BSSaveDataSystemUtility_dtor {
@@ -235,13 +237,6 @@ bool BSSaveDataSystemUtility_GetMostRecentlyAccessedSaveDataEntry(Object* object
 // @f4 0x14292c270
 namespace ns_BSSaveDataSystemUtility_ctor {
 struct FileTime { uint32_t dwLowDateTime; uint32_t dwHighDateTime; };
-template <int N> struct FixedLengthMemoryManagementPol { char storage[N]; };
-template <int N> struct BSStaticStringT : FixedLengthMemoryManagementPol<N> {
-    char* pString;
-    uint16_t sLen;
-    uint16_t sMaxLen;
-    BSStaticStringT() : pString(0), sLen(0), sMaxLen(0) {}
-};
 class BSSaveDataSystemUtilityFile;
 class BSSaveDataSystemUtility {
 public:

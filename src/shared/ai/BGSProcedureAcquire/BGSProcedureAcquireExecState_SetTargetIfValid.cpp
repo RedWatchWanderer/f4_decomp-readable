@@ -1,3 +1,9 @@
+#include "shared/HandleManager.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/IAIWorldLocationHandle.h"
+#include "shared/IPackageData.h"
+#include "shared/IAIWorldLocation.h"
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 template<int V0, int V1> class BSUntypedPointerHandle;
@@ -43,7 +49,6 @@ class BGSProcedureActivateExecState;
 enum FIGHT_REACTION {};
 enum PACK_TARG_TYPE {};
 
-class HandleManager;
 template<class T, class M> class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& handle, NiPointer<T>& out);
@@ -86,35 +91,7 @@ public:
     } ExtendedBuffer;
 };
 
-// proven body, kept copy 0x1400353f0 / 0x140035450 / 0x1400ad150
-// src: PC_PDB_2019 BSTArrayConstIterator<T> (bscore/bstarray.h:915; one field pCurrent; empty destructor kept at
-// 0x14001fd00; operator* 0x1400353f0, operator++ 0x140035450, operator!= 0x1400ad150)
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    explicit BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-    ~BSTArrayConstIterator() {}
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++() { ++pCurrent; return *this; }
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
 
-protected:
-    const T* pCurrent;
-};
-
-// proven body, kept copy 0x1400ad540 / 0x1400ad600
-// src: PC_PDB_2019 BSTArrayIterator<T> (bscore/bstarray.h:963; derives from the const iterator, no fields of its own;
-// empty destructor kept at 0x14001fd30; operator* 0x140035410, operator++ 0x140035470)
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-public:
-    explicit BSTArrayIterator(T* apCurrent) : BSTArrayConstIterator<T>(apCurrent) {}
-    ~BSTArrayIterator() {}
-    T& operator*() const { return const_cast<T&>(BSTArrayConstIterator<T>::operator*()); }
-    BSTArrayIterator& operator++() { BSTArrayConstIterator<T>::operator++(); return *this; }
-};
 
 // src: PC_PDB_2019 0x14007c720, 0x14007c740 (BSTArray<T, Allocator>::begin, ::end; the shared BSTArray carries
 // no members, so they are written as free functions that range-for finds). Only the const overloads are needed here
@@ -319,15 +296,7 @@ public:
     void SetTargReference(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
 };
 
-class IAIWorldLocationHandle {
-public:
-    virtual ~IAIWorldLocationHandle();
-};
 
-class IPackageData {
-public:
-    virtual ~IPackageData();
-};
 
 class BGSPackageDataRef : public IAIWorldLocationHandle, public IPackageData {
 public:
@@ -337,7 +306,6 @@ public:
 
 class AIWorldLocationContext;
 class PackageLocation;
-class IAIWorldLocation;
 class IAITarget {
 public:
     virtual ~IAITarget();

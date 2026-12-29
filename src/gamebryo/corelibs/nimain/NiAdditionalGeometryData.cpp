@@ -9,6 +9,7 @@
 #include <cstdint>
 #include <stddef.h>
 #include "NiObject.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141bd8f90
 namespace ns_NiAdditionalGeometryData_LinkObject {
@@ -48,15 +49,6 @@ namespace ns_NiAdditionalGeometryData_IsEqual {
 // NiAdditionalGeometryData and the records it holds are not in the shared headers yet, so the
 // declarations this function needs are repeated here (layout from the class in the game).
 
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual bool IsEqual(NiObject* pkObject);
-
-    uint32_t m_uiRefCount;                   // 0x08
-    uint32_t m_uiUnk0C;                      // 0x0c
-};
 
 // One entry of the additional-geometry stream table, 12 bytes.
 struct NiAGDDataStream
@@ -276,11 +268,6 @@ void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
 void NiFree(void* p) throw();
 
-class NiObject : public NiRefObject
-{
-public:
-    virtual ~NiObject() throw() {}
-};
 
 class NiAdditionalGeometryData : public NiObject
 {
@@ -599,12 +586,6 @@ public:
     Reader* reader;     // +0x398: the byte source the loader reads through
 };
 
-class NiObject {
-public:
-    virtual void slot0();
-    void NiObject_LoadBinary(NiStream&);
-    void* f8;
-};
 
 // Reads n bytes into data and accounts for them on the stream.
 inline void ReadBytes(NiStream& stream, void* data, size_t n) {
@@ -704,24 +685,6 @@ namespace ns_NiAdditionalGeometryData_NiAGDDataBlock_SaveBinary {
 // src: Gamebryo 2.6 CoreLibs/NiMain/NiAdditionalGeometryData.cpp + PC_PDB_2019 0x141bd9d90
 // NiAdditionalGeometryData::NiAGDDataBlock::SaveBinary (PDB 1.10.155)
 
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual bool IsValid() const;
-    virtual void Seek(int iNumBytes);
-    virtual size_t GetPosition() const;
-    virtual size_t GetSize() const;
-    virtual size_t ReadImpl(void* pvBuffer, size_t uiBytes);
-    virtual size_t WriteImpl(const void* pvBuffer, size_t uiBytes);
-
-    void Write(const void* pvBuffer, size_t uiBytes)
-    {
-        m_uiAbsoluteCurrentPos += WriteImpl(pvBuffer, uiBytes);
-    }
-
-    size_t m_uiAbsoluteCurrentPos;
-};
 
 class NiStream
 {

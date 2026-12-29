@@ -21,23 +21,29 @@
 #include "AIProcess.h"
 #include <new>
 #include "shared/BGSEquipIndex.h"
+#include "shared/IProcedureTreeExecState.h"
+#include "shared/BGSPackageDataList.h"
+#include "NiAVObject.h"
+#include "BSHandleRefObject.h"
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
+#include "shared/BGSObjectInstance.h"
+#include "NiPoint3A.h"
+#include "BSTArray_inst.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "OBJ_REFR.h"
 
 // @f4 0x140e28af0
 namespace ns_AIProcess_VisitProcedureTree {
 // The thread's current memory context.
 extern __declspec(thread) uint32_t etMemContextS;
 
-class Actor;
 class TESQuest;
 class IVisitProcedures;
-class IProcedureTreeExecState;
 class BGSProcessContext;
 
-class BGSPackageDataList
-{
-public:
-    void* head;
-};
 
 class IProcedureTreeItem
 {
@@ -201,7 +207,6 @@ struct MemoryContextScope
 	uint32_t saved;
 };
 
-class NiAVObject;
 class Actor;
 
 // src: PC_PDB_2019 (FLY_STATE)
@@ -626,42 +631,12 @@ public:
     uint8_t unk1b[5];
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&uiRefCount, -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long uiRefCount;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -1062,7 +1037,6 @@ class Actor;
 class TESPackage;
 class ActorPackageData;
 class ExtraDataList;
-class HandleManager;
 class TESObjectREFR;
 
 extern "C" {
@@ -1193,7 +1167,6 @@ void AIProcess::SavePackageToExtraData(Actor* apMob)
 
 // @f4 0x140e2bf70
 namespace ns_AIProcess_GetEquippedItem_BGSEquipSlot {
-class TESForm;
 class TBO_InstanceData {
 public:
     virtual ~TBO_InstanceData();
@@ -1283,43 +1256,7 @@ class BGSEquipSlot;
 // the lock guarding the process's equipped-item array (null when there is none)
 extern "C" BSSpinLock* AIProcess_GetEquippedItemArrayLock(const AIProcess* apProcess);
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        const long lCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lCount == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(const NiPointer& arPointer)
-    {
-        T* pNew = arPointer.m_pObject;
-        T* pOld = m_pObject;
-        if (pOld != pNew) {
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 class EquippedItemData : public NiRefObject
 {
@@ -1488,55 +1425,8 @@ private:
     MEM_CONTEXT iOldMemContext;
 };
 
-// src: PDB 1.10.155 (members, constructor, destructor, assignment)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { Release(m_pObject); }
 
-    // takes a reference to the new object before it lets go of the old one
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* previous = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(previous);
-        }
-        return *this;
-    }
 
-    NiPointer& operator=(const NiPointer& arPtr) { return operator=(arPtr.m_pObject); }
-
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
-
-class TESForm;
-
-// src: PDB 1.10.155 (members, the assignment; the size, 0x10)
-class BGSObjectInstance
-{
-public:
-    BGSObjectInstance& operator=(const BGSObjectInstance& arInstance);   // 0x1402f7c20
-
-    TESForm* pObject;
-    uint8_t unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (the base chain, shortened to NiRefObject, which holds the reference count)
 class EquippedItemData : public NiRefObject
@@ -1622,7 +1512,6 @@ void AIProcess::GetItemsInSlot(const BGSEquipSlot* apSlot, BSScrapArray<Equipped
 namespace ns_AIProcess_ClearEquippedItem {
 // src: PC_PDB_2019 0x140e2c630
 
-class Actor;
 class AIProcess;
 
 extern "C" BSSpinLock* AIProcess_GetEquippedItemArrayLock(const AIProcess* apProcess);
@@ -1695,10 +1584,6 @@ public:
     T* m_pObject;
 };
 
-struct BGSEquipIndex
-{
-    unsigned int uiIndex;
-};
 
 extern "C" const BGSEquipIndex BGSEquipIndex_DEFAULT;
 
@@ -1812,7 +1697,6 @@ void AIProcess::ClearEquippedItem(Actor*, TESForm* apItem, const BGSEquipSlot* a
 
 // @f4 0x140e2c880
 namespace ns_AIProcess_ClearEquippedItems {
-class Actor;
 
 // Reference counting the engine's scene objects use; the last release calls DeleteThis.
 class NiRefObject
@@ -2223,12 +2107,6 @@ public:
     T* m_pObject;
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    char pad08[0x20 - 0x08];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -2255,7 +2133,6 @@ class BSPointerHandle : public Handle
 {
 };
 
-class HandleManager;
 
 struct BSHandleEntry
 {
@@ -2604,77 +2481,10 @@ void AIProcess_UpdateMiddleLow(Process* process,Actor* actor) {
 // @f4 0x140e2ee10
 namespace ns_AIProcess_ProcessFollow_Low {
 class TESWorldSpace;
-class HandleManager;
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
 
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        T* pObject = m_pObject;
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-};
-class __declspec(align(16)) NiPoint3A : public NiPoint3
-{
-};
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*> pSinksA;
-    BSTArray<BSTEventSink<Event>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;
-    unsigned char cNotifying;
-};
-
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 
@@ -2683,11 +2493,6 @@ class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class TESObjectCELL;
-struct OBJ_REFR
-{
-    NiPoint3A Angle;                    // +00 guess
-    NiPoint3A Location;                 // +10 guess
-};
 
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,
@@ -2925,8 +2730,6 @@ public:
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
-class Actor;
-class HandleManager;
 
 template <class T>
 class NiPointer {
@@ -3053,7 +2856,6 @@ namespace ns_AIProcess_ProcessGuardStartTravelToLocation {
 class Actor;
 class BGSKeyword;
 class BSPathingAvoidNodeArray;
-class HandleManager;
 class TESObjectCELL;
 class TESWorldSpace;
 
@@ -3065,20 +2867,6 @@ class BSUntypedPointerHandle {
 template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
 class BSPointerHandle : private Handle {};
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&refCountAndHandle, -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCountAndHandle;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:

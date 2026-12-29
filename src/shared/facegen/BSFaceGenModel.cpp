@@ -17,6 +17,10 @@
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/RefCountedBlock.h"
+#include "NiExtraData.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "shared/Part.h"
 
 // @f4 0x14067e7f0
 namespace ns_BSFaceGenModel_lambda_3917b636_operator_call {
@@ -182,34 +186,13 @@ private:
 
 class NiNode;
 class NiTimeController;
-class NiExtraData;
 class NiCollisionObject;
 class NiProperty;
 
-// src: modding community scene object layouts
-class NiObjectNET : public NiObject
-{
-    BSFixedString name;
-    NiPointer<NiTimeController> controllers;
-    NiExtraData** extraData;
-    uint16_t extraDataSize;
-    uint16_t maxExtraDataSize;
-};
 
 
 
 
-class NiAVObject : public NiObjectNET
-{
-    NiNode* parent;
-    NiPointer<NiCollisionObject> collisionObject;
-    NiTransform local;
-    NiTransform world;
-    NiTransform previousWorld;
-    NiBound worldBound;
-    uint64_t flags;
-    uint64_t updateState; // src: reasoned name for scene object state
-};
 
 class BSGeometry : public NiAVObject
 {
@@ -1094,11 +1077,6 @@ const NiRTTI* BSFaceGenModelExtraData::GetRTTI() const
 
 // @f4 0x14067fd20
 namespace ns_BSFaceGenModelMeshData_GetTri {
-// BSFaceGenModelMeshData_GetTri: returns the address of the part at +0x20 of the object held at +0x18.
-// src: reasoned (name unknown)
-struct Part {
-    uint64_t unk00;  // 00
-};
 
 struct Inner {
     uint64_t unk00;  // 00

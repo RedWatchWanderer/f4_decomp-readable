@@ -3,17 +3,15 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpThreadSafetyCheck.h"
+#include "shared/hkSignal2.h"
 
 // @f4 0x1414b42b0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpWorld_computeHardKeyFrame {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdDiscriminant> {
-    hknpBodyId() {}
-    explicit hknpBodyId(unsigned id) { m_value = id; }
-};
-struct hknpMotionId : hkHandle<unsigned, 0x7fffffff, struct hknpMotionIdDiscriminant> {};
 struct hknpBody {
   hkTransformf m_transform;
   unsigned m_flags, m_collisionFilterInfo;
@@ -34,24 +32,6 @@ struct hknpBody {
     center.set(x, y, z, z);
     return center;
   }
-};
-struct hknpMotion {
-  hkVector4f m_centerOfMassAndMassFactor;
-  hkQuaternionf m_orientation;
-  hkUint16 m_inverseInertia[4];
-  hknpBodyId m_firstAttachedBodyId;
-  unsigned m_solverId;
-  hkUint16 m_linearVelocityCage[3], m_integrationFactor, m_motionPropertiesId;
-  hkUint16 m_maxLinearAccelerationDistancePerStep,
-      m_maxRotationToPreventTunneling;
-  unsigned char m_cellIndex, m_spaceSplitterWeight;
-  hkVector4f m_linearVelocity, m_angularVelocity, m_previousStepLinearVelocity,
-      m_previousStepAngularVelocity;
-};
-class hknpThreadSafetyCheck {
-  public:
-    void acquireReadAccess();
-    void releaseReadAccess();
 };
 struct ReadAccess {
     hknpThreadSafetyCheck& m_owner;
@@ -151,16 +131,9 @@ namespace ns_hknpWorld_setBodyMass {
 // hkString::memCmp is a static member of class hkString in the game (SAH); the prelude declares a namespace function.
 extern int hkString_memCmp(const void *buf1, const void *buf2, int n);
 struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyId : hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant> {};
 struct hknpMotionIdBaseDiscriminant;
-struct hknpMotionId : hkHandle<unsigned int,2147483647,hknpMotionIdBaseDiscriminant> {};
 
 struct hknpMotionPropertiesIdBaseDiscriminant;
-struct hknpMotionPropertiesId : hkHandle<unsigned short,65535,hknpMotionPropertiesIdBaseDiscriminant>
-{
-    hknpMotionPropertiesId() {}
-    explicit hknpMotionPropertiesId(int value) : hkHandle<unsigned short,65535,hknpMotionPropertiesIdBaseDiscriminant>(value) {}
-};
 struct hknpCollisionFlags : hkFlags<void,int> { enum { IS_KEYFRAMED=4 }; };
 
 struct hkMassProperties
@@ -304,7 +277,6 @@ public:
     virtual void markBodiesDirty(const hknpBodyId*, int);
 };
 class hknpWorld;
-template<class T, class U> class hkSignal2 { public: void* m_slots; void fire(T,U); };
 struct hknpWorldSignals
 {
     void* m_otherSignals[17];

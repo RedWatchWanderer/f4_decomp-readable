@@ -1,6 +1,8 @@
 // Functions of Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerPointerMapLayoutHandler in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkStringMapOperations.h"
+#include "shared/hkCachedHashMap.h"
 
 // @f4 0x141ac5710
 namespace ns_hkTrackerPointerMapLayoutHandler_getReferences {
@@ -106,43 +108,7 @@ class hkTrackerTypeTreeCache : public hkReferencedObject
 
 // Havok 2014.1 hkCachedHashMap.h
 
-struct hkStringMapOperations {};
 
-template <typename Operations, typename Allocator = hkContainerHeapAllocator>
-
-class hkCachedHashMap
-
-{
-
-	public:
-
-		hkCachedHashMap(Operations ops = Operations());
-
-		~hkCachedHashMap();
-
-	protected:
-
-		struct Elem
-
-		{
-
-			hkUlong hash;
-
-			hkUlong key;
-
-			hkUlong value;
-
-		};
-
-		Elem* m_elem;
-
-		int m_numElems;
-
-		int m_hashMod;
-
-		Operations m_ops;
-
-};
 
 // Havok 2014.1 hkStringMap.h
 

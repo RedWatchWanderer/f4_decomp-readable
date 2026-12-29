@@ -16,6 +16,8 @@
 #include "shared/EntryManager.h"
 #include "shared/Form.h"
 #include "shared/ManagedObject.h"
+#include "shared/TESObjectWEAP.h"
+#include "shared/Counted.h"
 
 // @f4 0x140fc6da0
 namespace ns_MuzzleFlash_lambda_3917b636_operator_call {
@@ -83,7 +85,6 @@ public:
 };
 
 class BGSProjectile;
-class TESObjectWEAP;
 
 struct ObjectRefHandle
 {
@@ -133,17 +134,6 @@ MuzzleFlash::MuzzleFlash()
 namespace ns_MuzzleFlash_dtor {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
-class Counted
-{
-public:
-    virtual void slot0();
-    virtual void DeleteThis();
-    volatile long count;        // 0x08
-    uint32_t pad0c;
-    virtual void slot2();
-    virtual void slot3();
-    virtual void* GetTarget();  // slot 4
-};
 
 class CountedBase
 {
@@ -786,14 +776,6 @@ int MuzzleFlash_lambda_9433961b_operator_call(void* apArg1)
 
 // @f4 0x140fc7f90
 namespace ns_MuzzleFlash_lambda_0cbf6b6e_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 

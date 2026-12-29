@@ -6,11 +6,13 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include <type_traits>
+#include "TESFileContainer.h"
+#include "BSPointerHandle.h"
+#include "shared/BSPathingStreamRead.h"
 
 // @f4 0x140792700
 namespace ns_PathingRequestFly_Write {
 // src: RTTI (TESForm and TESIdleForm); modding community (TESForm layout)
-class TESFileContainer;
 
 class TESIdleForm : public TESForm
 {
@@ -23,11 +25,6 @@ class BSUntypedPointerHandle
     uint32_t value;
 };
 
-template <class T, class Handle>
-class BSPointerHandle
-{
-    Handle handle;
-};
 
 // src: reasoned name (the handle resolver writes an owned reference)
 template <class T>
@@ -91,7 +88,6 @@ public:
     }
 };
 
-class BSPathingStreamRead;
 
 // src: PC_PDB_2019 0x140792700 (base type and extent)
 class PathingRequest

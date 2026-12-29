@@ -6,6 +6,8 @@
 #include "TESObjectREFR.h"
 
 #include <string.h>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
 
 class DynamicMemoryManagementPol
 {
@@ -145,15 +147,7 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& crc, uint64_t value, unsigned int seed);
 }
 
-struct BSTScatterTableDefaultKVStorage {};
 
-template <class K, class V, class Storage>
-struct BSTScatterTableEntry
-{
-    K first;
-    V second;
-    BSTScatterTableEntry* next;
-};
 
 template <class K>
 struct BSTScatterTableDefaultHashPolicy

@@ -4,6 +4,10 @@
 #include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/QUEST_DATA.h"
+#include "BSTSingletonImplicit.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -52,43 +56,7 @@ class TESGlobal;
 class TESQuest;
 class TESQuestStageItem;
 
-// src: PDB 1.10.155 (member, the destructor, the comparison, the dereference and the increment)
-template <class T>
-class BSTArrayConstIterator
-{
-    template <class TElement, class TAllocator>
-    friend class BSTArray;
 
-public:
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-protected:
-    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-
-    const T* pCurrent;
-};
-
-// src: PDB 1.10.155 (base, the constructors, the dereference and the increment)
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-public:
-    BSTArrayIterator(T* apCurrent) : BSTArrayConstIterator<T>(apCurrent) {}
-    BSTArrayIterator() : BSTArrayConstIterator<T>(0) {}
-
-    T& operator*() const { return const_cast<T&>(*this->pCurrent); }
-    BSTArrayIterator& operator++()
-    {
-        ++this->pCurrent;
-        return *this;
-    }
-};
 
 // src: PDB 1.10.155 (class BSTArray over the kit's allocator and base: the constructor, the destructor, QEmpty,
 // QSize, begin, end, operator[], GetIndex, Remove, RemoveFast, Clear and the member template ForEach)
@@ -297,14 +265,6 @@ public:
     void InitItem(TESForm* apForm);
 };
 
-// src: PDB 1.10.155 (struct QUEST_DATA: the members)
-struct QUEST_DATA
-{
-    float fQuestDelayTime;
-    unsigned short usFlags;
-    unsigned char ucPriority;
-    unsigned char ucQuestType;
-};
 
 // src: PDB 1.10.155 (the class, its bases and members at their offsets; the size, 0x2f0)
 class TESQuest : public BGSStoryManagerTreeForm, public TESFullName
@@ -414,14 +374,6 @@ public:
     uint8_t unknown000[0x28];
 };
 
-// src: PDB 1.10.155 (template BSTSingletonImplicit: QInstance with its return)
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    // src: PC_PDB_2019 0x14038ad70 (the instance for BGSStoryEventManager)
-    static T& QInstance();
-};
 
 // src: PDB 1.10.155 (base, GetEventIndex with its parameter)
 class BGSStoryEventManager : public BSTSingletonImplicit<BGSStoryEventManager>

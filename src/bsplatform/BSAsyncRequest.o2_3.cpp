@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include <bitset>
+#include "shared/DynamicMemoryManagementPol.h"
 
 // @f4 0x1425e6000
 namespace ns_BSPlatform_BSUploadRequest_operator_assign {
@@ -148,7 +149,6 @@ extern "C" __declspec(dllimport) long long __cdecl _Xtime_get_ticks(void);
 void bnet_AsyncOperationProxy_ctor(void* apThis, void* apRhs);
 
 // src: PDB 1.10.155
-class DynamicMemoryManagementPol;
 
 // src: PDB 1.10.155
 template <class T, int SIZE, class ALLOC>

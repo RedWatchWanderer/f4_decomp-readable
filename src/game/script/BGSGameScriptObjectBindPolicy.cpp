@@ -31,6 +31,10 @@
 #include "shared/RefCountedBlock.h"
 #include "shared/ScatterTable.h"
 #include "shared/StringHandle.h"
+#include "BSTArray_inst.h"
+#include "shared/HashTable.h"
+#include "shared/NoOpFunctor.h"
+#include "shared/BSStorage.h"
 
 // @f4 0x14131be20
 namespace ns_BGSGameScriptObjectBindPolicy_lambda_3763db3e_ctor {
@@ -451,7 +455,6 @@ void GameScript_ObjectBindPolicy_ResolveNPCTemplate(BSScript::ObjectBindPolicy* 
 
 // @f4 0x14131c7c0
 namespace ns_GameScript_ObjectBindPolicy_EnsureBaseDataLoaded {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned* apuiInitFence) throw();
@@ -842,15 +845,6 @@ struct IVirtualMachine
     virtual IObjectHandlePolicy *GetObjectHandlePolicy() = 0;
 };
 
-// BSStorage  // src: PDB 1.10.155
-struct BSStorage
-{
-    virtual void s0() = 0;
-    virtual void s1() = 0;
-    virtual void s2() = 0;
-    virtual void s3() = 0;
-    virtual int Read(unsigned int auiSize, unsigned char *apBuffer) = 0;
-};
 
 // GameScript::ObjectBindPolicy  // src: PDB 1.10.155
 struct ObjectBindPolicy
@@ -2213,7 +2207,6 @@ struct BSTScatterTableDefaultKVStorage {
 };
 
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 template <class K, class V, class StoragePolicy>
 struct BSTScatterTableEntry : public StoragePolicy::template Storage<K, V> {
@@ -2652,19 +2645,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->pData); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->pData) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 namespace BSScript {
 // A script bound to an object.  src: modding community (Buffout 4 PDB, name)
@@ -2858,19 +2838,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->pData); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->pData) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 namespace BSScript {
 // A script bound to an object.  src: modding community (Buffout 4 PDB, name)
@@ -3466,9 +3433,6 @@ void BSTScatterTableBase_KillTable_ClearQueuedObjects(Object* apArg1, void* apAr
 
 // @f4 0x1413221d0
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_512 {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -3564,10 +3528,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_512(Target* target, char* t
 // @f4 0x141322250
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_60_BGSGameScriptObjectBindPolicy {
 struct ScriptMachine;
-struct FixedString
-{
-    const char* text;
-};
 
 struct CachedErrorMessage
 {
@@ -3607,9 +3567,6 @@ void ScriptMachine::BSScript_IVirtualMachine_PostErrorToLogger_char_60_BGSGameSc
 
 // @f4 0x1413222d0
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_033381a3 {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -3704,9 +3661,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_033381a3(Target* target, 
 
 // @f4 0x141322350
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_172af002 {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -3801,9 +3755,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_172af002(Target* target, 
 
 // @f4 0x1413223d0
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_83812416 {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -3898,9 +3849,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_83812416(Target* target, 
 
 // @f4 0x141322450
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_9ca7a24b {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -3995,9 +3943,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_9ca7a24b(Target* target, 
 
 // @f4 0x1413224d0
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_ba40e40a {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -4092,9 +4037,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_ba40e40a(Target* target, 
 
 // @f4 0x141322550
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_cf21a741 {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -4189,9 +4131,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_cf21a741(Target* target, 
 
 // @f4 0x1413225d0
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_d261d8e3 {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -4287,10 +4226,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_d261d8e3(Target* target, 
 // @f4 0x141322650
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_ed07b502 {
 struct ScriptMachine;
-struct FixedString
-{
-    const char* text;
-};
 
 struct CachedErrorMessage
 {
@@ -4529,7 +4464,6 @@ struct HandleEntry {
     HandleEntry* next;
     void BSTScatterTableEntry_ctor_ObjectBindPolicy(HandleEntry* apNext, const unsigned __int64& aKey, const ValueT& aValue);
 };
-struct NoOpFunctor {};
 
 class HandleKernel {
 public:
@@ -6394,7 +6328,6 @@ struct BSTScatterTableEntry
     BSTScatterTableEntry* pNext;
 };
 
-struct BSTScatterTableDefaultKVStorage;
 
 typedef BSTScatterTableEntry<unsigned __int64, BSTSmallSharedArray<GameScript::ObjectBindPolicy::QueuedObject>,
                              BSTScatterTableDefaultKVStorage> QueuedObjectEntry;
@@ -6570,13 +6503,8 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
 
 // @f4 0x141324670
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_9ca7a24b {
-struct MemoryManager;
 struct ErrorDetails;
 
-struct FixedString
-{
-    const void* entry;
-};
 
 struct CachedErrorMessage
 {
@@ -6820,12 +6748,6 @@ void* BSScript_Struct_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1413249d0
 namespace ns_BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_Add_BGSGameScriptObjectBindPolicy {
-class BSScrapArrayAllocator {
-public:
-    void* vtable;
-    void* data;
-    uint32_t capacity;
-};
 
 struct RefObject {
     volatile long refCount;
@@ -7737,13 +7659,6 @@ struct HashEntry
     HashEntry* next;
 };
 
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-};
 
 // Finds an unused entry by scanning the table backwards from its free cursor; returns it, or null when none are free.
 HashEntry* BSTScatterTableKernel_GetNewEntry_Variable(HashTable* table, HashEntry* entries)
@@ -7783,14 +7698,6 @@ public:
     void*    pInline[2];
 };
 
-// src: PC_PDB_2019 (BSTScatterTableEntry<K, V, Storage>)
-template <class K, class V, class Storage>
-struct BSTScatterTableEntry
-{
-    K                     key;
-    V                     value;
-    BSTScatterTableEntry* pNext;
-};
 
 // src: PC_PDB_2019 (BSTScatterTableDefaultHashPolicy<K>)
 template <class K>
@@ -8058,10 +7965,6 @@ struct BSTScatterTableDefaultHashPolicy<BSFixedString>
     }
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 template <class T, class RefManager>
 class BSTSmartPointer

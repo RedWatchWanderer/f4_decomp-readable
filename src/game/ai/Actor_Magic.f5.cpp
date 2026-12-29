@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSExtraData.h"
 #include "BSReadWriteLock.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x140e10bc0
 namespace ns_Actor_UpdateAlpha {
@@ -45,12 +46,6 @@ BSExtraData* GetRefractionPropertyExtraData(const ExtraDataList* apList);
 
 class ActorValueInfo;
 
-// src: PC_PDB_2019 (ActorValue: the engine's actor value forms)
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class ActorValue : public BSTSingletonImplicit<ActorValue> {
 public:

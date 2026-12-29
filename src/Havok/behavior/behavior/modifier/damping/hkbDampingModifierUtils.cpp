@@ -13,27 +13,6 @@
 namespace ns_hkbDampingModifierUtils_modifyInternal {
 // src: PC_PDB_2019 0x141fcb1d0
 
-struct hkVector4f {
-    __m128 m_quad;
-
-    void operator=(const hkVector4f& a) {
-        m_quad = a.m_quad;
-    }
-    void setSub(const hkVector4f& a, const hkVector4f& b) {
-        m_quad = _mm_sub_ps(a.m_quad, b.m_quad);
-    }
-    void add(const hkVector4f& a) {
-        m_quad = _mm_add_ps(m_quad, a.m_quad);
-    }
-    void addMul(const hkVector4f& a, float s) {
-        __m128 vs = _mm_set1_ps(s);
-        m_quad = _mm_add_ps(m_quad, _mm_mul_ps(a.m_quad, vs));
-    }
-    void setMul(float s, const hkVector4f& a) {
-        __m128 vs = _mm_set1_ps(s);
-        m_quad = _mm_mul_ps(vs, a.m_quad);
-    }
-};
 
 typedef uint8_t hkBool;
 

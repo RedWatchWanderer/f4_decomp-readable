@@ -1,6 +1,8 @@
 // Functions of shared/tesforms/world/BGSLightingTemplate in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "shared/ScrapBuffer.h"
+#include "shared/TESModel.h"
+#include "BSFixedString.h"
 
 // @f4 0x1403791f0
 namespace ns_BGSLightingTemplate_Load {
@@ -142,23 +144,7 @@ public:
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);                           // looks a form up by its form ID
 
-class TESModel
-{
-public:
-    virtual ~TESModel();
-    void TESModel_LoadModelChunk(TESFile* file);                            // loads MODL/MODT
 
-    uint8_t pad08[0x30 - 0x08];
-};
-
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string);
-    const char* BSFixedString_QString() const;                            // the string (c_str)
-
-    const char* m_data;
-};
 
 class TESTexture
 {

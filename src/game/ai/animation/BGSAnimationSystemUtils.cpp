@@ -27,6 +27,19 @@
 #include "shared/PointerBlockPool.h"
 #include "shared/PoolBlock.h"
 #include "shared/QueueNode.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "Setting.h"
+#include "shared/RefCountedObject.h"
+#include "shared/SubgraphHandle.h"
+#include "AIProcess.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/BGSObjectInstance.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "Actor.h"
+#include "IKeywordFormBase.h"
+#include "shared/SubgraphIdentifier.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x140f90250
 namespace ns_BGSAnimationSystemUtils_lambda_3917b636_operator_call {
@@ -85,10 +98,6 @@ int BGSAnimationSystemUtils_lambda_60fd6728_operator_call(Target** slot)
 
 // @f4 0x140f90330
 namespace ns_BGSAnimationSystemUtils_lambda_ed62f482_operator_call {
-struct BGSObjectInstance
-{
-	void* pObject;
-};
 
 struct EquippedItem
 {
@@ -133,11 +142,6 @@ public:
   BSFixedString(const BSFixedString &) throw();
   ~BSFixedString() throw();
   bool operator==(const BSFixedString &rhs) const { return pData == rhs.pData; }
-};
-class BSTObjectArenaScrapAllocBase {
-public:
-  void *pScrapHeap;
-  BSTObjectArenaScrapAllocBase() throw();
 };
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
   void *Allocate(unsigned) const throw();
@@ -302,10 +306,6 @@ public:
 class ExtraDataList;
 class BSAnimationGraphManager;
 
-class IAnimationGraphManagerHolder {
-public:
-    void* vtable;
-};
 
 class Actor {
 public:
@@ -316,10 +316,6 @@ public:
     ExtraDataList* extraDataList;
 };
 
-struct ArenaPage {
-    BSFixedString items[32];
-    ArenaPage* next;
-};
 
 extern "C" void BSTObjectArenaScrapAllocBase_ctor(void* arena) throw();
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* arena, void* page) throw();
@@ -574,13 +570,8 @@ void ReleaseUnrecoverableSubgraphsForLoadedActor(Actor& arActor)  // src: PC_PDB
 
 // @f4 0x140f916b0
 namespace ns_BGSAnimationSystemUtils_RequestAnimationSubGraph_BGSAnimationSubGraphDataSingleton_Role {
-class Actor;                           // src: PDB 1.10.155
-class IKeywordFormBase;                // src: PDB 1.10.155
 class ScrapHeap;                       // src: PDB 1.10.155
 
-struct SubgraphHandle {                // src: PDB 1.10.155
-    char pad[16];
-};
 
 struct BSTSmallArray_SubgraphHandle_2; // src: PDB 1.10.155
 
@@ -666,17 +657,12 @@ bool BGSAnimationSystemUtils_RequestAnimationSubGraph_BGSAnimationSubGraphDataSi
 namespace ns_BGSAnimationSystemUtils_RequestAnimationSubGraph_BSScrapArray_SubgraphIdentifier {
 // src: reasoned 0x140f91b80
 class TESRace;
-class IKeywordFormBase;
-class BSFixedString;
-struct SubgraphHandle;
-struct SubgraphIdentifier;
 enum IO_TASK_PRIORITY { IO_DUMMY };
 class BSAnimationGraphManager;
 template <class T> class BSScrapArray;
 template <int N, class T> class BSTSmallArrayX;
 template <class T, int N> class BSTSmallArray;
 template <class A, class B> struct BSTTuple;
-struct BSTObjectArenaHeapAlloc;
 template <class T, class A, int N> class BSTObjectArena;
 struct BGSAnimationSubGraphDataSingleton { enum Role { R_DUMMY }; };
 class Actor {
@@ -814,10 +800,6 @@ struct Cls {
     void* vtable;
 };
 
-struct RefCounted {
-    void* vtable;
-    volatile long refCount;
-};
 
 extern "C" bool BGSAnimationSystemUtils_RunActionOnActor_BSFixedString(Cls* self, void* a, void* b)
 {
@@ -1899,13 +1881,6 @@ BSContainer::ForEachResult ResourceCollector::BGSAnimationSystemUtils_lambda_c2d
 namespace ns_StripPrefix {
 // src: PC_PDB_2019 0x140f93e30
 
-struct BSFixedString
-{
-    void* pData;
-
-    uint32_t QLength() const;
-    const char* QString() const;
-};
 
 const char* BSstristr_BGSModelMaterialSwap(const char* string, const char* search);
 
@@ -2474,14 +2449,6 @@ unsigned int BGSAnimationSystemUtils_lambda_34fecfe6_operator_call(Object* apThi
 
 // @f4 0x140f94fe0
 namespace ns_BGSAnimationSystemUtils_lambda_3d08b840_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -2626,7 +2593,6 @@ uint32_t ShortKey::BSCRC32_CRC_short_BSIntToType(uint32_t seed) const
 
 // @f4 0x140f951a0
 namespace ns_BSTObjectArena_CopyTo_BSTTuple {
-struct FixedString { const char *text; };
 extern FixedString *BSFixedString_ctor_2(FixedString *, const FixedString &) throw();
 extern void BSFixedString_dtor(FixedString *) throw();
 struct Entry {
@@ -3360,14 +3326,6 @@ inline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-// An intrusively reference-counted object with a virtual destructor.
-class RefCountedObject
-{
-public:
-    virtual ~RefCountedObject();
-
-    volatile long refCount;  // 08
-};
 
 // Smart pointer that releases its object when the last reference goes away.
 struct RefCountedPtr
@@ -3441,7 +3399,6 @@ void BSTScatterTableBase_KillTable_BSResponse(HashTable* table, HashEntryVisitor
 // @f4 0x140f96350
 namespace ns_BGSAnimationSystemUtils_RequestAnimationSubGraph_BSTObjectArenaScrapAlloc_SubGraphData {
 struct SubGraphData;
-struct SubgraphHandle;
 struct BSTObjectArenaScrapAlloc;
 
 template <class T, class Allocator, unsigned ChunkSize> class BSTObjectArena {
@@ -3456,7 +3413,6 @@ private:
 typedef BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32> SubgraphDataArena;
 typedef BSTObjectArena<SubgraphHandle, BSTObjectArenaScrapAlloc, 32> SubgraphHandleArena;
 
-class AIProcess;
 class TESRace;
 
 class Actor {
@@ -4179,11 +4135,6 @@ void BSTScatterTableEntry_dtor_BSResponse(void** apThis)
 
 // @f4 0x140f974b0
 namespace ns_SubgraphDataLoadingFunctor_operator_call {
-class BSTObjectArenaScrapAllocBase {
-public:
-  void *pScrapHeap;
-  BSTObjectArenaScrapAllocBase() throw();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 template <class T, class Allocator, int PageSize>
 class BSTObjectArena : private Allocator {
@@ -4615,7 +4566,6 @@ struct SubgraphIdentifier
     void SubgraphIdentifier_ctor_BSSubGraphDataTypes(); // SubgraphIdentifier::SubgraphIdentifier
     unsigned __int64 uiIdentifier;
 };
-struct SubgraphHandle { unsigned __int64 uiHandle; };
 
 class BShkbAnimationGraph;
 class BSBehaviorGraphSwapSingleton
@@ -5531,18 +5481,6 @@ class BSTHashMap;
 template <class T0, class T1>
 struct BSTDefaultScatterTable;
 
-struct BSTScatterTableDefaultKVStorage {
-    template <class E>
-    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
-    template <class E>
-    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
-    template <class E, class K, class V>
-    static void Construct(E& entry, const K& key, const V& value)
-    {
-        entry.first = key;
-        entry.second = value;
-    }
-};
 
 template <class K, class V, class Storage>
 struct BSTScatterTableEntry {
@@ -7263,7 +7201,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAnimationSystemUtil
 
 // @f4 0x142ab3980
 namespace ns_init_AnimationVariableIDNames {
-struct FixedString { const char* value; };
 
 extern FixedString AnimationVariableIDNames_BGSAnimationSystemUtils[36];
 extern FixedString* BSFixedString_ctor_char(FixedString* result, const char* name);
@@ -7348,15 +7285,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSAnimationSystemUtils()
 
 // @f4 0x142ab3c90
 namespace ns_init_bUseContoursToControlSpeedS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -7567,16 +7496,7 @@ void atexit_AnimationVariableIDNames()
 
 // @f4 0x142be7f10
 namespace ns_atexit_bUseContoursToControlSpeedS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bUseContoursToControlSpeedS;

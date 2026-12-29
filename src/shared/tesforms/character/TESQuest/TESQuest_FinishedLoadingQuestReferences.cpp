@@ -9,6 +9,8 @@
 #include "BSFixedString.h"
 #include <new>
 #include <intrin.h>
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 class BGSKeyword;
 class BGSLocation;
@@ -320,13 +322,6 @@ struct HandleSmallArray {
 };
 extern void BSTArray_Remove_BSPointerHandle_4(HandleSmallArray* self, unsigned int aiIndex, unsigned int aiHowMany); // Remove
 
-template <class T> struct BSTArrayIterator {
-    T* current;
-    explicit BSTArrayIterator(T* first) : current(first) {}
-    T& operator*() const { return *current; }
-    BSTArrayIterator& operator++() { ++current; return *this; }
-    bool operator!=(const BSTArrayIterator& rhs) const { return current != rhs.current; }
-};
 template <class T> static inline BSTArrayIterator<T> begin(BSTArray<T, BSTArrayHeapAllocator>& arArray)
 {
     T* first = 0;
@@ -359,10 +354,6 @@ template <class T> static inline void ArrayPush(BSTArray<T, BSTArrayHeapAllocato
 }
 extern unsigned int AddUnique_BSPointerHandle_TESObjectREFR(BSTArray<RefHandle, BSTArrayHeapAllocator>& arArray, const RefHandle& arValue); // AddUnique
 
-struct BSTObjectArenaScrapAllocBase {
-    BSTObjectArenaScrapAllocBase();
-    void* pScrapHeap;
-};
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
     void* Allocate(unsigned int auiSize) const;
 };

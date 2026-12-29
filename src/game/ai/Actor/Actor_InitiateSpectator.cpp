@@ -4,6 +4,18 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSPointerHandle.h"
+#include "BSTArray_inst.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "BSPathingLocation.h"
+#include "shared/CombatObjectBase.h"
+#include "shared/CombatPathController.h"
+#include "BSIntrusiveRefCounted.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BGSObjectInstance.h"
+#include "BSFixedString.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/BGSObjectInstanceT.h"
+#include "shared/BSStaticStringT.h"
 
 class TESObjectREFR;
 
@@ -121,7 +133,6 @@ public:
 };
 
 // src: PDB 1.10.155 (Clear, DestructItems of the scrap-allocated array; its destructor frees the buffer)
-template <class TElement, class TAllocator> class BSTArray;
 
 template <class TElement> class BSTArray<TElement, BSScrapArrayAllocator> : public BSScrapArrayAllocator, public BSTArrayBase
 {
@@ -164,21 +175,16 @@ class BGSInventoryList;
 // and template arguments of the stand-in types; template parameter names (T0, T1, T2, T3) are ours; bytes no
 // member names are gaps named by their offset)
 class BGSLoadGameBuffer;
-class BGSSaveGameBuffer;
 class BSNavmeshInfo;
-class BSPathingLocation;
 class CombatAimController;
 class CombatCoverLocation;
 class CombatCoverSearchResult;
 class CombatNavmeshSearch;
 class CombatObject;
-class CombatObjectBase;
 class CombatObjectSaveLoadManager;
-class CombatPathController;
 class CombatSuppressiveFireBehavior;
 class HandleManager;
 template <class T0> class CombatFlagsT;
-template <class T0, class T1> class BSTArray;
 
 // src: PDB 1.10.155 (member, the default and copy constructors, the destructor, the assignment from a pointer, the
 // dereference, getPtr, the comparison with a pointer and the conversion, Acquire and Release); the bodies as the
@@ -237,14 +243,6 @@ protected:
 
 public:
     T* m_pObject;
-};
-// src: PDB 1.10.155 (member, IncRef and DecRef)
-struct BSIntrusiveRefCounted
-{
-    unsigned int IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
-
-    unsigned int uiRefCount;
 };
 
 // src: PDB 1.10.155 (Acquire and Release with their parameters)
@@ -324,11 +322,9 @@ class BGSAnimationSequencer;
 struct BGSBehaviorRootData;
 class BGSDecalGroup;
 class BGSDialogueBranch;
-class BGSEquipIndex;
 class BGSEquipSlot;
 class BGSKeyword;
 class BGSLocation;
-class BGSObjectInstance;
 class BGSOutfit;
 class BGSScene;
 enum BIPED_OBJECT;
@@ -338,10 +334,7 @@ class BSAnimationGraphManager;
 struct BSAnimationUpdateData;
 enum BSEventNotifyControl;
 class BSFaceGenNiNode;
-class BSFixedString;
 struct BSMovementDataChangedEvent;
-class BSPathingLocation;
-class BSPathingRequest;
 struct BSSubGraphActivationUpdate;
 class BSTransformDeltaEvent;
 class BShkbAnimationGraph;
@@ -425,13 +418,10 @@ namespace PerkValueEvents
     struct PerkEntryUpdatedEvent;
     struct PerkValueChangedEvent;
 }
-template <class T0> class BGSObjectInstanceT;
 template <class T0, class T1> class BSPointerHandle;
 template <class T0, class T1> class BSPointerHandleManagerInterface;
 template <class T0> class BSPointerHandleSmartPointer;
 template <class T0> class BSScrapArray;
-template <int I0> class BSStaticStringT;
-template <class T0> class BSTEventSource;
 template <class T0, int I1> class BSTSmallArray;
 template <class T0, template <class> class T1> class BSTSmartPointer;
 template <class T0> struct BSTSmartPointerIntrusiveRefCount;

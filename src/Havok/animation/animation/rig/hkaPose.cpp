@@ -14,22 +14,7 @@ public:
     unsigned char m_pad_0000[136];
 };
 
-class hkQsTransformf
-{
-public:
-    float m_translation[4];                                 // +0x00
-    float m_rotation[4];                                    // +0x10
-    float m_scale[4];                                       // +0x20
-};
 
-template <class T>
-class hkArrayBase
-{
-public:
-    T* m_data;                                              // +0x00
-    int m_size;                                             // +0x08
-    int m_capacityAndFlags;                                 // +0x0C
-};
 
 template <class T>
 class hkArray : public hkArrayBase<T>
@@ -81,18 +66,7 @@ hkaPose::hkaPose(PoseSpace space, hkaSkeleton const* skeleton, hkArrayBase<hkQsT
 
 // @f4 0x1418bc870
 namespace ns_hkaPose_ctor_int {
-template <typename T>
-class hkArrayBase {
-public:
-    enum { DONT_DEALLOCATE_FLAG = 0x80000000 };
-    hkArrayBase() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
-    hkArrayBase(T* buffer, int size, int capacity) : m_data(buffer), m_size(size), m_capacityAndFlags(capacity | DONT_DEALLOCATE_FLAG) {}
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 template <typename T> class hkArray : public hkArrayBase<T> {};
-class hkQsTransformf { public: __m128 m_translation, m_rotation, m_scale; };
 class hkaSkeleton;
 class hkaPose {
 public:
@@ -754,8 +728,6 @@ Owner* hkaPose_accessUnsyncedPoseLocalSpace(Owner* owner)
 
 // @f4 0x1418bd7f0
 namespace ns_hkaPose_accessUnsyncedPoseModelSpace {
-class hkQsTransformf;
-struct hkContainerHeapAllocator;
 
 template <typename T, typename Allocator = hkContainerHeapAllocator>
 class hkArray {
@@ -964,36 +936,8 @@ namespace ns_hkaPose_getModelSpaceAabb {
 
 extern __m128 g_vectorfConstants_33_m128_f32_0;    // FLT_MAX in every lane
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
-class hkAabb
-{
-public:
-    hkVector4f m_min;   // 0x00
-    hkVector4f m_max;   // 0x10
 
-    void setEmpty()
-    {
-        // All corners at the largest finite value; the maximum corner is the minimum with every sign bit flipped.
-        m_min.m_quad = g_vectorfConstants_33_m128_f32_0;
-
-        __m128i signBits = _mm_setzero_si128();
-        signBits = _mm_insert_epi16(signBits, 0x8000, 1);
-        m_max.m_quad = _mm_xor_ps(m_min.m_quad, _mm_castsi128_ps(_mm_shuffle_epi32(signBits, 0)));
-    }
-};
-
-class hkQsTransformf
-{
-public:
-    hkVector4f m_translation;    // 0x00
-    hkVector4f m_rotation;       // 0x10
-    hkVector4f m_scale;          // 0x20
-};
 
 template <typename T>
 class hkArray
@@ -1009,11 +953,6 @@ public:
 
 struct hkBone;
 
-class hkBool
-{
-public:
-    char m_bool;
-};
 
 class hkaSkeleton
 {
@@ -1304,38 +1243,8 @@ namespace ns_hkaPose_checkPoseTransformsValidity {
 // Havok/Animation/Animation/Rig/hkaPose.cpp: a pose is valid when no bone is dirty in both spaces and
 // every clean transform (model or local) is finite and normalized.
 
-// src: PC_PDB_2019 (hkBool)
-class hkBool
-{
-public:
-    hkBool(bool b) : m_bool(static_cast<char>(b)) {}
 
-    char m_bool;
-};
 
-// src: Havok (hkArray, reduced)
-template <typename T>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    const T& operator[](int i) const { return m_data[i]; }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// src: PC_PDB_2019 (hkQsTransformf, 48 bytes)
-class hkQsTransformf
-{
-public:
-    bool isOk(const float epsilon = 1e-3f) const;
-
-    float m_translation[4];
-    float m_rotation[4];
-    float m_scale[4];
-};
 
 // src: PC_PDB_2019 (hkaBone)
 struct hkaBone;
@@ -1490,18 +1399,7 @@ namespace ns_hkArray_float_hkContainerHeapAllocator_reserveExactly {
 
 class hkMemoryAllocator;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-};
 
-struct hkResult
-{
-    hkResult() {}
-    hkResult(hkResultEnum b) { m_enum = b; }
-
-    hkResultEnum m_enum;
-};
 
 struct hkArrayUtil
 {

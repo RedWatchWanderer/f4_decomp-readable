@@ -10,12 +10,14 @@
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "TESObjectREFR.h"
+#include "NiPointer.h"
+#include "shared/AStarNode.h"
 
 // @f4 0x140854690
 namespace ns_BSTArray_Add_CombatProblematicTargets {
 // src: PC_PDB_2019 0x140854690
 
-class TESObjectREFR;
 
 // A handle's packed index/age bits.  src: PC_PDB_2019 (name)
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
@@ -288,15 +290,6 @@ namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyWithdraw_C
 // node by value). That keeps `node` itself unexposed, so the key's triangle read after the virtual
 // QNavmeshID call comes from a register, and the copy is what lands on the stack before the call.
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;  // +0x00
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-};
 
 template <class T>
 class BSTSmartPointer
@@ -353,8 +346,6 @@ public:
     }
 };
 
-template <class NODE, class LINK>
-class AStarNode;
 
 class CombatPathingSearchArea
 {

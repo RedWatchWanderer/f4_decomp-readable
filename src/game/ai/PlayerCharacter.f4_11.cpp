@@ -5,6 +5,7 @@
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140eba720
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -249,10 +250,6 @@ private:
 };
 
 
-// src: PDB 1.10.155 (base)
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 // src: PDB 1.10.155 (bases, IsDead in slot 192 and its parameter; the size, 0x110); its other slots by their offset
 class TESObjectREFR : public TESForm, public BSHandleRefObject

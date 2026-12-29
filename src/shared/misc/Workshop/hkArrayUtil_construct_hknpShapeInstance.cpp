@@ -2,7 +2,7 @@
 #define g_vectorfConstants g_vectorfConstants_2
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
-class hknpShape:public hkReferencedObject {};
+#include "hknpCollisionTypes.h"
 void hkString_memSet(void*,int,int) throw();
 struct hknpShapeInstance {
  hkTransformf m_transform; hkVector4f m_scale;

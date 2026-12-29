@@ -138,17 +138,6 @@ public:
     uint32_t m_actualChunkSize;
 };
 
-// A scrap-heap block freed when it goes out of scope.  src: f4decomp_symbols.json (MemoryManager::AutoScrapBuffer)
-class MemoryManager {
-public:
-    class AutoScrapBuffer {
-    public:
-        AutoScrapBuffer(size_t auiSize, size_t auiAlignment);
-        ~AutoScrapBuffer();
-
-        void* pPtr;
-    };
-};
 
 // src: f4decomp_symbols.json (BSFixedStringCS destructor)
 class BSFixedStringCS {
@@ -411,7 +400,6 @@ public:
 	static void operator delete(void* apMemory) { GetMemoryManager().Deallocate(apMemory, false); }
 };
 
-class TESForm;
 
 class BGSListForm
 {

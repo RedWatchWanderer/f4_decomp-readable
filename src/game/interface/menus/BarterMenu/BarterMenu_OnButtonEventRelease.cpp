@@ -8,6 +8,9 @@
 #include "BSTArray_inst.h"
 #include <new>
 #include <stdlib.h>
+#include "NiPointer.h"
+#include "shared/NiRect.h"
+#include "Actor.h"
 
 extern unsigned UserEvents_QCancel_local_static_guard, UserEvents_QXButton_local_static_guard;
 extern BSFixedString UserEvents_QCancel_CancelStr, UserEvents_QXButton_XButtonStr;
@@ -94,20 +97,6 @@ extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 extern TESObjectREFR* TESDataHandler_spBarterContainer;
 extern unsigned TESObjectREFR_GetGoldAmount(const TESObjectREFR* self);
 
-template<class T>
-class NiPointer {
-public:
-    T* m_pObject;
-    NiPointer(T* object) : m_pObject(object) {
-        if (object)
-            object->IncRefCount();
-    }
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-};
 
 namespace Scaleform { namespace GFx {
 class Value::ObjectInterface {
@@ -131,7 +120,6 @@ class ButtonEvent;
 class UIMessage;
 enum UI_MESSAGE_RESULTS : int;
 enum MENU_RENDER_CONTEXT : int;
-template<class T> class NiRect;
 struct UIShaderFXInfo;
 namespace Scaleform { namespace GFx {
 class FunctionHandler {
@@ -186,7 +174,6 @@ struct BarterMap {
     unsigned size() const { return capacity - freeCount; }
     bool empty() const { return size() == 0; }
 };
-class Actor;
 class BarterMenu : public ContainerMenuBase {
     BarterMap BarteredItems;
     void* pCapsTransferInfo_mc;

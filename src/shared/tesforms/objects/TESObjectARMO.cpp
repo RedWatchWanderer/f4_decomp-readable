@@ -22,6 +22,8 @@
 #include "shared/RecordTable.h"
 #include "shared/Resource.h"
 #include "shared/ResourceSlot.h"
+#include "SEX.h"
+#include "shared/IFormFactory.h"
 
 // @f4 0x140330b60
 namespace ns_TESObjectARMO_lambda_3917b636_operator_call {
@@ -2088,12 +2090,6 @@ void TESObjectARMO_AddToBiped(Owner* owner, void* context, void* extra, uint32_t
 
 // @f4 0x140332c00
 namespace ns_TESObjectARMO_BuildDefaultModelList {
-enum SEX
-{
-    SEX_MALE = 0,
-    SEX_FEMALE = 1,
-    SEX_NONE = -1
-};
 
 class EnchantmentItem;
 class BGSMaterialSwap;
@@ -4667,7 +4663,6 @@ uint64_t ConcreteBoundObjectFormFactory_TESObjectARMO_29_1_1_ctor(uint64_t arg1,
 
 // @f4 0x140334ae0
 namespace ns_ConcreteFormFactory_TESObjectARMO_29_ctor {
-class TESForm;
 class TESObjectARMO;
 
 // Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
@@ -4786,26 +4781,8 @@ void TESObjectARMO_ArmorAddonArray::BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHe
 
 // @f4 0x140334cc0
 namespace ns_ConcreteFormFactory_TESObjectARMO_29_dtor {
-class TESForm;
 class TESObjectARMO;
 
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);

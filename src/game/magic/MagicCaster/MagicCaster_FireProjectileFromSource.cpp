@@ -5,6 +5,7 @@
 #include "NiTransform.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "shared/EffectSetting.h"
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
 template <class T> class NiPointer {
 public:
@@ -178,7 +179,6 @@ static inline void copyTransform(NiTransform &dst, const NiTransform &src) {
 }
 class BGSProjectile;
 class EffectItem;
-class EffectSetting;
 class MagicItem;
 class bhkPickData;
 extern const NiPoint3 NiPoint3_ZERO;

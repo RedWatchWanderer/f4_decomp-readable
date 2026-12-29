@@ -166,7 +166,6 @@ void MovementNavmeshBoundsManager_Update(Manager* manager)
 
 // @f4 0x142532740
 namespace ns_BSTArray_DestructItems_NavmeshBoundsBuildObstacleOperation {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
@@ -236,7 +235,6 @@ void BSTArray<ObstaclePointer, BSTArrayHeapAllocator>::DestructItems(unsigned ai
 
 // @f4 0x1425328d0
 namespace ns_BSTArray_Remove_NavmeshBoundsBuildObstacleOperation {
-class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned* apuiInitFence);

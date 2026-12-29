@@ -2,10 +2,12 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
+#include "MemoryManager.h"
+#include "SEX.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140cac870
 namespace ns_BGSChargenUtils_ClearMetadata {
-class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
@@ -123,7 +125,6 @@ void BGSChargenUtils::ClearMetadata() {
 
 // @f4 0x140cacb10
 namespace ns_BGSChargenUtils_ChangeSex {
-enum SEX { SEX_MALE = 0, SEX_FEMALE = 1 };
 
 void BSTArrayBase_ctor(BSTArrayBase*) throw();
 void BSTArrayBase_dtor(BSTArrayBase*) throw();
@@ -160,7 +161,6 @@ struct TESActorBaseData
     char data[0x1c];
 };
 
-class TESObjectREFR;
 
 class TESNPC
 {

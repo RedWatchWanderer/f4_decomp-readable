@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1407c6370
 namespace ns_BGSTerrainNode_UpdateWaterVisibility {
@@ -162,13 +163,6 @@ public:
     virtual BSGeometrySegmentData* GetSegmentData();   // 1d8
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 template <class T>
 class NiTObjectArray

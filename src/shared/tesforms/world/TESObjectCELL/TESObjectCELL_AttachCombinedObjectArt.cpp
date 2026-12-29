@@ -12,6 +12,8 @@
 #include "OBJ_REFR.h"
 #include "BaseFormComponent.h"
 #include <new>
+#include "shared/QueuedFile.h"
+#include "BSExtraData.h"
 
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -248,10 +250,8 @@ public:
     Entry* pEntries;
 };
 
-class QueuedFile;
 class bhkWorld;
 class ExtraDataList;
-class BSExtraData;
 class BSPortal;
 
 namespace BGSCombinedCellGeometryDB

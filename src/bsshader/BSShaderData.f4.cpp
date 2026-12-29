@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <stddef.h>
 #include <new>
+#include "shared/NiColor.h"
 
 // @f4 0x1427bdcc0
 namespace ns_BSShaderData_AddAlphaProperty {
@@ -584,10 +585,6 @@ public:
     const char* pString;
 };
 
-class NiColor {
-public:
-    float r, g, b;
-};
 
 class NiColorA {
 public:

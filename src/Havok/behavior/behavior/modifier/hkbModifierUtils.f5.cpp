@@ -2,6 +2,9 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hkbGeneratorOutput.h"
+#include "shared/hkbEvent.h"
+#include "shared/hkbVariableBindingSet.h"
 
 // @f4 0x1418e0990
 namespace ns_hkbModifierUtils_modify {
@@ -29,11 +32,8 @@ public:
 };
 
 struct hkbSyncVariableSetup;
-class hkbGeneratorOutput;
 class hkbBindableCollector;
-class hkbEvent;
 class hkbNode;
-class hkbVariableBindingSet;
 class hkbBehaviorGraph {
 public:
   char m_graphState[430];

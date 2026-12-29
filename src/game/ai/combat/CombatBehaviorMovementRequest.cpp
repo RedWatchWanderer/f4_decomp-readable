@@ -30,6 +30,20 @@
 #include "shared/RegistryKey.h"
 #include "shared/ThreadStateOwner.h"
 #include "shared/VtableObject.h"
+#include "Actor.h"
+#include "shared/CombatBehaviorStack.h"
+#include "NiPointer.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "BSPointerHandle.h"
+#include "shared/FixedString.h"
+#include "shared/CombatBlackboardMemberBase.h"
+#include "BSFixedString.h"
+#include "BSTArray_inst.h"
+#include "shared/CombatObjectBase.h"
+#include "shared/CombatPtr.h"
+#include "shared/CombatBehaviorContextBase.h"
+#include "shared/CombatBehaviorStaticBlackboardBase.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x140882380
 namespace ns_CombatBehaviorMovementRequest_lambda_3763db3e_ctor {
@@ -213,7 +227,6 @@ void CombatBehaviorContextMovementRequest::SetRequest(CombatMovementRequest* apR
 
 // @f4 0x140882570
 namespace ns_CombatBehaviorContextMovementRequest_SaveGame {
-struct Actor;
 struct SaveBuffer;
 struct CombatState
 {
@@ -273,13 +286,6 @@ void CombatBehaviorContextMovementRequest_LoadGame(Owner* self, void* arg)
 
 // @f4 0x140882600
 namespace ns_CombatBehaviorWaitForMovementRequest_ProcessEvent {
-// The stack of behavior objects of one behavior thread.  src: PC_PDB_2019 CombatBehaviorStack
-class CombatBehaviorStack {
-public:
-    unsigned char* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiSize;
-};
 
 class CombatBehaviorTreeNode;
 
@@ -342,14 +348,6 @@ struct Unknown_Flags {
 
 class CombatMovementRequest;
 
-// A counted reference.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // Sent when a movement request is made.  src: PC_PDB_2019 (CombatMovementRequestEvent)
 class CombatMovementRequestEvent {
@@ -387,50 +385,6 @@ void CombatBehaviorWaitForMovementRequest::ProcessEvent(const CombatMovementRequ
 
 // @f4 0x1408826a0
 namespace ns_CombatBehaviorMovementRequest_Enter {
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    // Takes a reference on the new object before the old one is let go.
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(const NiPointer& arPointer)
-    {
-        if (m_pObject != arPointer.m_pObject) {
-            T* pOld = m_pObject;
-            T* pNew = arPointer.m_pObject;
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (CombatMovementRequest: a counted object; its status in the top three bits of the flags at 10)
 class CombatMovementRequest : public NiRefObject
@@ -748,48 +702,8 @@ class BGSLoadGameBuffer {
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 };
 
-class BGSSaveGameBuffer;
 
-// A reference-counted object.  src: RTTI (NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount));
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
-
-// A counted reference.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* object)
-    {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            m_pObject = object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (CombatSharedObject)
 class CombatSharedObject : public NiRefObject {
@@ -979,7 +893,6 @@ void CombatMovementRequestFollowActor_Clear(HolderAt18* holder)
 // @f4 0x140882da0
 namespace ns_CombatMovementRequestFollowActor_SaveGame {
 class BGSSaveGameBuffer;
-class Actor;
 class CombatPath;
 
 struct BSPointerHandleBits {
@@ -1095,12 +1008,7 @@ public:
     uint32_t iHandle;
 };
 
-// A typed handle to a reference.  src: PC_PDB_2019 BSPointerHandle
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
-class Actor;
 
 // A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
 class BGSLoadGameBuffer {
@@ -1111,47 +1019,8 @@ public:
     bool LoadFormID(BSPointerHandle<T, Handle>& arHandle);
 };
 
-class BGSSaveGameBuffer;
 
-// A reference-counted object.  src: RTTI (NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount));
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
-
-// A counted reference.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* object)
-    {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            m_pObject = object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
@@ -1344,8 +1213,6 @@ uint32_t CombatBehaviorMovementRequest_lambda_845e2f59_operator_call(CollisionPa
 // @f4 0x140883110
 namespace ns_CombatBehaviorTreeMovementRequest_Initialize {
 struct BehaviorTree;
-struct MemoryManager;
-struct FixedString { const char* text; };
 struct TreeNode {
     const void* dispatch;
     FixedString name;
@@ -2261,10 +2128,7 @@ Node* CombatBehaviorTree_EvaluateFunction_CombatBehaviorContextMovementRequest(u
 
 // @f4 0x140883ff0
 namespace ns_Find_CombatStaticBlackboardMemberBase {
-class CombatBlackboardMemberBase {};
 class CombatStaticBlackboardMemberBase : public CombatBlackboardMemberBase {};
-class BSFixedString;
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
 
 template<class T, class Predicate, class Allocator, class Value>
 unsigned Find(const BSTArray<T, Allocator>&, const Value&, unsigned, Predicate&);
@@ -2442,7 +2306,6 @@ namespace ns_AutoRegisterCreator_ctor_CombatMovementRequestFollowActor {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatMovementRequestFollowActor;
-class CombatObjectBase;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
 template <class T>
@@ -3481,13 +3344,11 @@ void* AutoRegisterFactory_scalar_deleting_dtor_CombatMovementRequestFollowActor(
 
 // @f4 0x140884fe0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatMovementRequestFollowActor {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* pool, int* initFlag);
 void MemoryManager_Deallocate(MemoryManager* pool, void* block, int flags);
 
-class CombatObjectBase;
 
 template <class T> class IBSTCreator
 {
@@ -3841,12 +3702,6 @@ protected:
 class CombatBehaviorThread;
 struct MovementRequestListener;
 
-class CombatPtr
-{
-public:
-    void* thread;
-    void* behavior;
-};
 
 class CombatEventSource
 {
@@ -4240,13 +4095,6 @@ void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
 void BSTArrayHeapAllocator_ctor(void* allocator);
 
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
 
 // Makes objects of a class derived from Base.  src: modding community (Buffout 4 PDB)
 template <class T, class Base>
@@ -4660,9 +4508,7 @@ void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorWaitForMovementR
 
 // @f4 0x140885ce0
 namespace ns_CombatBehaviorTreeCreateContextNode_Exit_CombatBehaviorContextMovementRequest {
-class CombatBehaviorContextBase;
 class CombatBehaviorTreeNode;
-template <class T, class Base> class CombatBehaviorStaticBlackboardBase;
 
 class CombatBehaviorContextMovementRequest
 {
@@ -4679,12 +4525,6 @@ public:
     uint32_t uiSize;            // 0x18
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 template <class A, class B>
 struct BSTTuple
@@ -4806,35 +4646,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireResource_Exit(void* o
 
 // @f4 0x140885dc0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementRequest_Exit {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
-
-// A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 // A combat behavior's working memory: a byte stack of per-node data.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {

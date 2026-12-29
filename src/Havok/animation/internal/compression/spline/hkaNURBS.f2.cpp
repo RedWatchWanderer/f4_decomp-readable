@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "BSTArray.h"
+#include "havok_base.h"
 
 // @f4 0x141fc1300
 namespace ns_hkaNURBS_Point_Min {
@@ -41,18 +42,7 @@ hkaNURBS::Point hkaNURBS::Point::Min(const Point& P, const Point& Q)
 namespace ns_hkaNURBS_FindSpan {
 typedef float hkReal;
 
-struct hkContainerHeapAllocator;
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    const T& operator[](int i) const { return m_data[i]; }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkaNURBS
 {
@@ -218,18 +208,7 @@ void hkaNURBS::DersBasisFuns(int i, float u, int p, int n, const hkArray<float, 
 namespace ns_hkaNURBS_Multiplicity {
 typedef float hkReal;
 
-struct hkContainerHeapAllocator;
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    const T& operator[](int i) const { return m_data[i]; }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkaNURBS
 {
@@ -278,18 +257,7 @@ int UniqueKnotCount(const BSTArrayHeapAllocator& U, int m)
 namespace ns_hkaNURBS_Find {
 typedef float hkReal;
 
-struct hkContainerHeapAllocator;
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    const T& operator[](int i) const { return m_data[i]; }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkaNURBS
 {
@@ -328,52 +296,10 @@ int hkaNURBS::Find(hkReal val, const hkArray<hkReal, hkContainerHeapAllocator>& 
 namespace ns_hkaNURBS_DegreeElevateKnotVector {
 typedef float hkReal;
 
-class hkMemoryAllocator;
 
-struct hkContainerHeapAllocator
-{
-    // hkContainerHeapAllocator::s_alloc
-    static hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-};
 
-struct hkResult
-{
-    hkResult() {}
 
-    int m_enum;
-};
 
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int elemSize);
-};
-
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
-    T& operator[](int i) { return m_data[i]; }
-    const T& operator[](int i) const { return m_data[i]; }
-
-    // (Havok declares this HK_FORCE_INLINE.)
-    __forceinline void setSize(int n)
-    {
-        const int cap = getCapacity();
-        if (cap < n)
-        {
-            const int cap2 = 2 * cap;
-            const int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil::_reserve(Allocator::hkContainerHeapAllocator_s_alloc, this, newSize, sizeof(T));
-        }
-        m_size = n;
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkaNURBS
 {
@@ -411,18 +337,12 @@ namespace ns_hkaNURBS_DegreeLowerKnotVector {
 // src: PC_PDB_2019 0x141fc5760
 extern "C" unsigned char hkContainerHeapAllocator_s_alloc[];
 
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 
-class hkMemoryAllocator {};
 
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
 
-class hkContainerHeapAllocator {};
 
 template <typename T, typename Alloc = hkContainerHeapAllocator>
 class hkArray {

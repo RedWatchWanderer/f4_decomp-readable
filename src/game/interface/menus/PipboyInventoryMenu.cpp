@@ -15,6 +15,9 @@
 #include "shared/HandleOwner.h"
 #include "shared/ManagedObject.h"
 #include "shared/VtableObject.h"
+#include "shared/PipboyPrimitiveValue.h"
+#include "shared/PipboyValue.h"
+#include "TESForm.h"
 
 // @f4 0x140b8d4f0
 namespace ns_PipboyInventoryMenu_lambda_3917b636_operator_call {
@@ -78,7 +81,6 @@ namespace ns_PipboyInventoryMenu_UpdateItem3D {
 // PipboyInventoryMenu::UpdateItem3D
 
 struct PipboyObject;
-struct BSFixedString;
 struct LocalBGSInventoryInterface;
 struct LocalInventory3DManager;
 
@@ -305,15 +307,7 @@ void PipboyInventoryMenu_HandleInventoryUpdate()
 
 // @f4 0x140b8ef30
 namespace ns_PipboyInventoryMenu_SetQuickkey {
-// src: reasoned names for the inventory data and primitive values
-template <class T>
-class PipboyPrimitiveValue {
-public:
-    std::aligned_storage<0x18, 8>::type valueMetadata;
-    T value;
-};
 
-class BSFixedString;
 
 class PipboyObject {
 public:
@@ -493,19 +487,7 @@ namespace ns_PipboyInventoryMenu_UpdateConditionalDataEntry {
 class BSFixedStringCS { public: void* pData; };
 namespace Scaleform { namespace GFx { class Value; } }
 
-class PipboyValue
-{
-public:
-    virtual ~PipboyValue();
-    char pad[16];
-};
 
-template <typename T>
-class PipboyPrimitiveValue : public PipboyValue
-{
-public:
-    T value;
-};
 
 class PipboyObject : public PipboyValue
 {
@@ -870,16 +852,6 @@ private:
     int DoSelectItem(int aiSelectedIndex);
 };
 
-// src: RTTI and member access in the inventory selection routine
-class PipboyValue
-{
-public:
-    virtual ~PipboyValue();
-
-
-    PipboyValue* parent;
-    uint64_t id;
-};
 
 template <class T>
 class PipboyPrimitiveValue : public PipboyValue
@@ -1059,7 +1031,6 @@ void PipboyInventoryMenu_PlayHolotape(void* object)
 
 // @f4 0x140b90c20
 namespace ns_PipboyInventoryMenu_ShouldLoadItem3D {
-class BSFixedString;
 template<class T> class PipboyPrimitiveValue {
 public:
     const T& GetValue() const { return *reinterpret_cast<const T*>(reinterpret_cast<const char*>(this) + 0x18); }
@@ -1113,16 +1084,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, uint64_t key, unsigned int seed);
 }
 
-class PipboyValue {
-public:
-    virtual ~PipboyValue();
-
-private:
-    unsigned int uiId;
-    bool IsDirtyToGame;
-    bool IsDirtyToCompanion;
-    PipboyValue* pParentValue;
-};
 
 template <class T>
 class PipboyPrimitiveValue : public PipboyValue {
@@ -1200,7 +1161,6 @@ private:
     PipboyMemberTable MemberMap;
 };
 
-class TESForm;
 class ExtraDataList;
 
 class BGSInventoryItem {
@@ -2567,15 +2527,6 @@ public:
     void* pData;    // 00
 };
 
-// src: PC_PDB_2019 (PipboyValue, reduced)
-class PipboyValue
-{
-public:
-    virtual ~PipboyValue();
-
-    unsigned int uiID;          // 08
-    PipboyValue* pParent;       // 10
-};
 
 // src: PC_PDB_2019 (PipboyPrimitiveValue<T>, reduced)
 template <class T>
@@ -3273,10 +3224,6 @@ int init_PipboyInventoryMenu_ScaleformItemCardValueKeySC()
 
 // @f4 0x142a87f30
 namespace ns_init_PipboyInventoryMenu_ScaleformItemCardWeightKeySC {
-struct FixedString
-{
-    const char* text;
-};
 
 extern FixedString PipboyInventoryMenu_ScaleformItemCardWeightKeySC;
 FixedString* BSFixedStringCS_ctor_char(FixedString* destination, const char* text);

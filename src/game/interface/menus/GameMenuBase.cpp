@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include "shared/AllocatorStub.h"
+#include "shared/ItemList.h"
 
 // @f4 0x140b325a0
 namespace ns_GameMenuBase_dtor {
@@ -195,7 +196,6 @@ struct ItemLockGuard {
     ItemLock* lock;
 };
 
-struct ItemList;
 struct ItemFilter;
 
 struct Container {

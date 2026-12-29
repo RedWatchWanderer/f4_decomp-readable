@@ -5,6 +5,12 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "hknpCollisionTypes.h"
+#include "shared/hknpCollisionQueryContext.h"
+#include "shared/hknpShapeQueryInfo.h"
+#include "shared/hknpQueryFilterData.h"
+#include "shared/hkDiagonalizedMassProperties.h"
+#include "hknpSolverInfo.h"
 
 // @f4 0x1414e6250
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -22,17 +28,10 @@ namespace ns_hknpHeightFieldShape_buildSurfaceGeometry {
 // src: PDB 1.10.155 (class, member, method, parameter and enumeration names and layouts)
 
 
-struct hknpCdBody;
-struct hknpCollisionQueryContext;
 struct hknpAabbQuery;
-struct hknpShapeQueryInfo;
-struct hknpQueryFilterData;
 struct hknpShapeCollector;
-struct hkDiagonalizedMassProperties;
 struct hknpShapeKeyMask;
-struct hknpSolverInfo;
 class hkRefCountedProperties;
-class hkcdVertex;
 class hknpCollisionQueryCollector;
 struct hknpRayCastQuery;
 struct hknpPointQuery;
@@ -76,25 +75,7 @@ struct hkBlockStream
 	struct Writer;
 };
 
-// src: PDB 1.10.155 (class, enumeration name)
-struct hknpShapeType
-{
-	enum Enum
-	{
-		CONVEX = 0,
-		HEIGHT_FIELD = 9,
-		INVALID = 21,
-	};
-};
 
-// src: PDB 1.10.155 (class, enumeration name)
-struct hknpCollisionDispatchType
-{
-	enum Enum
-	{
-		DISPATCH_UNKNOWN = 0,
-	};
-};
 
 // src: PDB 1.10.155 (class, base, virtual slots 4 to 29 in descending overload-group order, parameter names, members)
 class hknpShape : public hkReferencedObject

@@ -4,6 +4,8 @@
 #include "NiPoint2.h"
 #include "hkPlanarPrelude.h"
 #include "Actor.h"
+#include "shared/HandleManager.h"
+#include "shared/InputEvent.h"
 
 class NiQuaternion;
 class NiTransform {
@@ -29,7 +31,6 @@ public:
     NiPointer& operator=(const NiPointer&);
     ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
 };
-class HandleManager;
 template<class T, class Manager> class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21,5> >&, NiPointer<T>&);
@@ -38,7 +39,6 @@ public:
 class TESCamera;
 class TESCameraState;
 typedef BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> CameraStatePtr;
-class InputEvent;
 class KinectEvent;
 class DeviceConnectEvent;
 class ThumbstickEvent;

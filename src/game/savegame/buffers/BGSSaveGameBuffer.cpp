@@ -9,6 +9,7 @@
 #include "MemoryManager.h"
 #include <cstdint>
 #include "shared/BGSSaveLoadManager.h"
+#include "shared/BGSSaveLoadBuffer.h"
 
 // @f4 0x140d098b0
 namespace ns_BGSSaveGameBuffer_ctor {
@@ -642,10 +643,6 @@ extern "C" void BGSSaveGameBuffer_SaveDataToBuffer(Cls* self, const void* src, u
 
 // @f4 0x140d0a220
 namespace ns_BGSSaveGameBuffer_ShiftBuffer {
-struct BGSSaveLoadBuffer
-{
-    uint8_t* pBuffer;
-};
 
 class BGSSaveGameBuffer
 {

@@ -1,13 +1,9 @@
 // Functions of Havok/physics/physics/dynamics/body/hknpBodyQualityLibrary in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x14176f4c0
 namespace ns_hknpBodyQualityLibrary_ctor_hkFinishLoadedObjectFlag {
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_finishing;
-};
 
 class hkReferencedObject
 {

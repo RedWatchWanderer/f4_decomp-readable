@@ -48,6 +48,15 @@
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableEntry.h"
 #include "shared/SortList.h"
+#include "shared/FixedString.h"
+#include "NiPoint3.h"
+#include "shared/NiQuaternion.h"
+#include "shared/SubgraphIdentifier.h"
+#include "BSTSingletonSDM.h"
+#include "shared/TableEntry.h"
+#include "shared/ContainerAllocator.h"
+#include "shared/ArrayCount.h"
+#include "shared/ScatterEntry.h"
 
 // @f4 0x14160e020
 namespace ns_AnimationClipDataSingletonUtils_GetAnimationOffsetDataRelativePath {
@@ -505,7 +514,6 @@ class LoadedGraphData;
 class SubgraphClipData;
 class AnimationDataSetupEvent;
 class AnimationDataCleanupEvent;
-struct SubgraphIdentifier;
 
 namespace BSCRC32
 {
@@ -606,14 +614,7 @@ public:
                                                  8> > mTable;
 };
 
-template <class T, class Op>
-class BSTSingletonSDM
-{
-public:
-    T* pInstance;
-};
 
-struct BSTSingletonSDMOpStaticBuffer;
 
 class AnimationClipDataSingleton : public BSTEventSink<AnimationDataSetupEvent>, public BSTEventSink<AnimationDataCleanupEvent>,
                                     public BSTSingletonSDM<AnimationClipDataSingleton, BSTSingletonSDMOpStaticBuffer>
@@ -2370,10 +2371,6 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
 namespace ns_BSTArray_ConstructItems_float_BSFixedString {
 struct StringPoolEntry;
 
-struct FixedString
-{
-    StringPoolEntry* entry;
-};
 
 FixedString* BSFixedString_ctor_2(FixedString* destination, const FixedString& source);
 
@@ -2638,12 +2635,6 @@ bool BSTScatterTableKernel_GetAt_AnimationClipDataSingleton_4(HashTable* table, 
 
 // @f4 0x141613bb0
 namespace ns_BSTScatterTableKernel_GetAt_LoadedGraphData_NoOpPreviousValueFunctor {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
 
 struct HashTableHeader
 {
@@ -2677,12 +2668,6 @@ bool BSTScatterTableKernel_GetAt_LoadedGraphData_NoOpPreviousValueFunctor(HashTa
 
 // @f4 0x141613c20
 namespace ns_BSTScatterTableKernel_GetAt_BSTTuple_float_bool_NoOpPreviousValueFunctor {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
 
 struct HashTableHeader
 {
@@ -4103,8 +4088,6 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_BSTScatterTableKernel(ScatterTa
 
 // @f4 0x1416150c0
 namespace ns_AutoRegisterCreator_ctor_SubgraphAndOffsetDBData {
-class BSAnimationDBData;
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class SubgraphAndOffsetDBData;
@@ -4366,10 +4349,6 @@ struct ScratchStorage
     ScratchStorage() : heap(0), entries(0), capacity(0) {}
 };
 
-struct ArrayCount
-{
-    uint32_t count;
-};
 
 struct ScratchAllocatorBinding
 {
@@ -4639,11 +4618,6 @@ protected:
     static void UpdateInitState(char* apBuffer, unsigned int* apuiInitFence);
 };
 
-class BSFixedString
-{
-public:
-    const char* data;
-};
 
 template <class T1, class T2>
 struct BSTTuple
@@ -4652,18 +4626,10 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 
 template <class KeyT>
 struct BSTScatterTableDefaultHashPolicy {};
 
-template <class KeyT, class ValT, class KVStorage>
-struct BSTScatterTableEntry
-{
-    KeyT key;
-    ValT value;
-    BSTScatterTableEntry* pNext;
-};
 
 extern BSTScatterTableEntry<BSFixedString, BSTTuple<float, bool>, BSTScatterTableDefaultKVStorage> BSTScatterTableKernel_deadbeef_BSTTuple_float;
 
@@ -5004,8 +4970,6 @@ RecordHead* BSTTuple_float_BSFixedString_ctor(RecordHead* self, const int* value
 // @f4 0x141615f90
 namespace ns_AnimBoundDataTemp_ctor {
 class BSFixedString { void* entry; public: BSFixedString(const char*); };
-class NiPoint3;
-class NiQuaternion;
 template<class T,class U> class BSTTuple;
 extern "C" void BSTArrayBase_ctor(BSTArrayBase*);
 template<class T> class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -5825,7 +5789,6 @@ uint64_t SubgraphAndOffsetDBData_dtor(uint64_t arg1)
 
 // @f4 0x141616ee0
 namespace ns_SubgraphClipData_dtor {
-struct FixedString { const char* value; };
 struct ResourceList { void* entries; uint32_t capacity; uint32_t allocator; };
 struct ListState { uint32_t size; };
 struct Registration
@@ -6269,8 +6232,6 @@ int TupleUtils_FirstObjectSortingFunctor_float_BSFixedString_operator_call(void*
 
 // @f4 0x141617350
 namespace ns_BSContainer_HashMapDeleter_operator_call_SubgraphClipData {
-struct MemoryManager;
-struct FixedString { const char* value; };
 struct ResourceList { void* entries; uint32_t capacity; uint32_t allocator; };
 struct ListState { uint32_t size; };
 struct Registration
@@ -6378,7 +6339,6 @@ int BSContainer_HashMapDeleter_BSFixedString_ClipGeneratorData_operator_call(voi
 
 // @f4 0x1416174b0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_SubgraphAndOffsetDBData {
-class BSAnimationDBData;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -6413,13 +6373,11 @@ IBSTCreator<BSAnimationDBData>* AutoRegisterCreator_SubgraphAndOffsetDBData_Scal
 // @f4 0x141617500
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_SubgraphAndOffsetDBData {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class BSAnimationDBData;
 
 // src: RTTI (IBSTCreator<BSAnimationDBData>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -6446,7 +6404,6 @@ void* IBSTCreator<BSAnimationDBData>::AutoRegisterFactory_scalar_deleting_dtor_S
 
 // @f4 0x141617550
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_SubgraphAndOffsetDBData {
-class BSAnimationDBData;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -6654,7 +6611,6 @@ ManagedPointer* ManagedPointer::BSTSmartPointer_scalar_deleting_dtor_BoundAnimat
 
 // @f4 0x141617810
 namespace ns_BSTTuple_float_BSFixedString_scalar_deleting_dtor {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -6926,13 +6882,6 @@ void* Holder::SubgraphClipData_scalar_deleting_dtor(uint32_t flags)
 
 // @f4 0x141617b80
 namespace ns_BSTArray_BSTTuple_float_NiPoint3_BSScrapArrayAllocator_Add {
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
 
 template <class T1, class T2>
 struct BSTTuple
@@ -6943,14 +6892,6 @@ struct BSTTuple
 
 class ScrapHeap;
 
-// The scrap heap block of a BSTArray.
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* pHeap;
-    void* data;
-    uint32_t capacity;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -6972,13 +6913,6 @@ uint32_t BSTArray<BSTTuple<float, NiPoint3>, BSScrapArrayAllocator>::Add(BSTTupl
 
 // @f4 0x141617bf0
 namespace ns_BSTArray_BSTTuple_float_NiQuaternion_BSScrapArrayAllocator_Add {
-// The allocator of a scrap array.  src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    void* data;
-    uint32_t capacity;
-};
 
 // One 0x14-byte element.
 // src: reasoned name
@@ -7186,19 +7120,12 @@ void* BSTScatterTableHeapAllocator_Allocate_SubgraphClipData(ArrayAllocator*, ui
 
 // @f4 0x141617e70
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BoundAnimationData {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
-struct TableEntry
-{
-    const void* key;
-    void* value;
-    TableEntry* next;
-};
 
 void* BSTScatterTableHeapAllocator_Allocate_BoundAnimationData(void*, uint32_t count)
 {
@@ -7210,14 +7137,6 @@ void* BSTScatterTableHeapAllocator_Allocate_BoundAnimationData(void*, uint32_t c
 
 // @f4 0x141617ec0
 namespace ns_BSTScatterTableHeapAllocator_Allocate_LoadedGraphData {
-struct MemoryManager;
-struct ContainerAllocator;
-struct TableEntry
-{
-    uint64_t key;
-    void* value;
-    TableEntry* next;
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -7726,12 +7645,6 @@ void TESObjectREFR::BSTScatterTableKernel_DestructEntry_float()
 // @f4 0x141618610
 namespace ns_BSTArray_DestructItems_float_BSFixedString {
 class ScrapHeap;
-class BSScrapArrayAllocator {
-protected:
-    ScrapHeap* allocator;
-    void* data;
-    uint32_t capacity;
-};
 
 class BSFixedString;
 extern void BSFixedString_dtor(BSFixedString* string);
@@ -8799,12 +8712,6 @@ void BSTHashMapBase_QContainsKey_BSTTuple_float(Object* apArg1)
 
 // @f4 0x1416196a0
 namespace ns_BSTScatterTableKernel_QContainsKey_LoadedGraphData {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
 
 struct HashTableHeader
 {
@@ -8838,12 +8745,6 @@ bool BSTScatterTableKernel_QContainsKey_LoadedGraphData(HashTableHeader* table, 
 
 // @f4 0x141619710
 namespace ns_BSTScatterTableKernel_QContainsKey_BSTTuple_float {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
 
 struct HashTableHeader
 {
@@ -8879,7 +8780,6 @@ bool BSTScatterTableKernel_QContainsKey_float(HashTableHeader* table, HashEntry*
 namespace ns_BSTScatterTableBase_QContainsKeyImpl_LoadedGraphData {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
-struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
 
 struct ScatterTable {
     uint32_t pad0;
@@ -8918,7 +8818,6 @@ bool ScatterTableContains(ScatterTable* table, const uint64_t& key)
 namespace ns_BSTScatterTableBase_QContainsKeyImpl_BSTTuple_float {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
-struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
 
 struct ScatterTable {
     uint32_t pad0;

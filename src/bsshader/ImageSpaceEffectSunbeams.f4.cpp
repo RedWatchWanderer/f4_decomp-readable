@@ -4,10 +4,10 @@
 #include <new>
 #include "shared/BSShader.h"
 #include "shared/ImageSpaceEffectParam.h"
+#include "MemoryManager.h"
 
 // @f4 0x142870f10
 namespace ns_ImageSpaceEffectSunbeams_Setup {
-class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char*, unsigned*);

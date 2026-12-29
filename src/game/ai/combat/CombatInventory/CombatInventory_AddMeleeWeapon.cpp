@@ -2,6 +2,8 @@
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
 #include <intrin.h>
+#include "BSTEventSink.h"
+#include "shared/CombatState.h"
 
 class HandleManager;
 
@@ -39,12 +41,6 @@ public:
     unsigned char cFormType;          // +1A
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 class IAnimationGraphManagerHolder
 {
@@ -206,7 +202,6 @@ public:
 };
 
 class CombatGroup;
-class CombatState;
 class CombatInventory;
 class CombatBlackboard;
 class CombatBehaviorController;

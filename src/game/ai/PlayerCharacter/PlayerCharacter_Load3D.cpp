@@ -14,6 +14,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "TESForm.h"
 #include "BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount.h"
+#include "AIProcess.h"
 
 // Thread-local engine state: a work marker at .tls + 0x9c0 and the physics
 // world lock flag at .tls + 0x1539.
@@ -29,7 +30,6 @@ extern unsigned char hPipBoyLightGoboTexture[];       // pip-boy light gobo text
 
 class PlayerCharacter;
 class BipedAnim;
-class AIProcess;
 class hknpBSWorld;
 class bhkCharacterController;
 class TESObjectLIGH;

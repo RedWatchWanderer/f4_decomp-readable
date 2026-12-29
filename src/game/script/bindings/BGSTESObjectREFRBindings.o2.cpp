@@ -17,6 +17,8 @@
 #include "shared/RefCountedObject.h"
 #include "shared/RefObject.h"
 #include "shared/RefStub.h"
+#include "shared/OwnedObject.h"
+#include "MemoryManager.h"
 
 // @f4 0x141421910
 namespace ns_BSTArray_BGSLocationRefType_BSScrapArrayAllocator_ctor {
@@ -2442,7 +2444,6 @@ NativeFunction* BSScript_NativeFunction2_TESObjectREFR_void_BSFixedString_bool_c
 
 // @f4 0x1414267c0
 namespace ns_BSScript_NativeFunction2_TESObjectREFR_void_float_float_ctor {
-class TESObjectREFR;
 typedef void (*ReferenceCallback)(TESObjectREFR*, float, float);
 
 extern void* BSScript_NativeFunction2_TESObjectREFR_void_float_float_vftable;
@@ -5240,10 +5241,6 @@ GameScript_EnableFunctor_ctor(uint64_t *argument1,int64_t argument2,char argumen
 
 // @f4 0x14142b490
 namespace ns_GameScript_WaitFor3DFunctor_ctor {
-struct RefCounted {
-    void* unk00;
-    long refCount;
-};
 
 struct WaitFunctor {
     void* vtable;
@@ -8235,10 +8232,6 @@ namespace ns_BSScript_NativeFunction0_TESObjectREFR_BGSVoiceType_scalar_deleting
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
-struct OwnedObject
-{
-    void* vtable;              // 0x00
-};
 
 void BSScript_NF_util_NativeFunctionBase_dtor(OwnedObject* object);
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
@@ -11875,7 +11868,6 @@ void* GameScript_MoveToNearestNavmeshLocFunctor_scalar_deleting_dtor(void** self
 
 // @f4 0x141431ec0
 namespace ns_GameScript_MoveToOwnEditorLocFunctor_scalar_deleting_dtor {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;

@@ -1,16 +1,12 @@
 #include "f4_common.h"
 #include "Setting.h"
+#include "BaseFormComponent.h"
 
 // src: PC_PDB_2019 0x14013ff70
 // Shared/FormComponents/BGSIdleCollection.cpp
 
 class TESIdleForm;
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class BGSIdleCollection : public BaseFormComponent
 {

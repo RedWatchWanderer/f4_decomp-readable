@@ -14,6 +14,10 @@
 #include "shared/ManagedObject.h"
 #include "shared/Page.h"
 #include "shared/Position.h"
+#include "Setting.h"
+#include "BSFixedString.h"
+#include "BSTEventSource.h"
+#include "shared/SubgraphIdentifier.h"
 
 // @f4 0x1414aeae0
 namespace ns_AnimationSystemUtils_BSAnimationInitSDM {
@@ -762,7 +766,6 @@ void Anonymous_namespace_AnimationFileListenerSDMBase::KillSDM()
 
 // @f4 0x1414af6e0
 namespace ns_AnimationFileListener_ProcessEvent {
-class BSFixedString;
 
 // src: PDB 1.10.155 - the sink's answer to an event: carry on, or stop the notification.
 enum BSEventNotifyControl
@@ -771,8 +774,6 @@ enum BSEventNotifyControl
     BSEventNotifyControl_kStop = 1
 };
 
-template <class TEvent>
-class BSTEventSource;
 
 namespace BSResource
 {
@@ -974,11 +975,6 @@ public:
     void BSTObjectArenaHeapAlloc_Deallocate(void* block);
 };
 
-// class key unknown (no RTTI)
-class SubgraphIdentifier {
-public:
-    uint8_t bytes[0x8];  // src: reasoned (the page holds 32 items)
-};
 
 // An arena of objects in pages of N items, used as a queue: items are added at the back and removed from the front.
 // src: modding community (Buffout 4 PDB)
@@ -1105,15 +1101,7 @@ Position PagedBuffer::BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_
 
 // @f4 0x142adfb20
 namespace ns_init_AnimationArchiveNameS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -1137,15 +1125,7 @@ void InitINISetting_sAnimationArchiveName_Archive()
 
 // @f4 0x142adfb80
 namespace ns_init_DLCArchiveNameSuffixS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -1191,16 +1171,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSAnimationSystemUtils()
 
 // @f4 0x142bfbfd0
 namespace ns_atexit_AnimationArchiveNameS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* AnimationArchiveNameS;
@@ -1220,16 +1191,7 @@ void DestroyINISetting_sAnimationArchiveName_Archive()
 
 // @f4 0x142bfc010
 namespace ns_atexit_DLCArchiveNameSuffixS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* DLCArchiveNameSuffixS;

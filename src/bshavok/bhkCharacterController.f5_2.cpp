@@ -7,6 +7,8 @@
 #include "BSTSingletonSDM.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hknpCollisionTypes.h"
+#include "NiPoint3A.h"
 
 // @f4 0x141da4000
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -61,7 +63,6 @@ public:
     BSWriteLockGuard(BSReadWriteLock *lock) : m_lock(lock) { BSReadWriteLock_LockForWrite(m_lock); }
     ~BSWriteLockGuard() { if (m_lock) BSReadWriteLock_UnlockWrite(m_lock); }
 };
-class hknpConvexShape;
 class hknpCapsuleShape : public hkReferencedObject {
 public:
     static hknpCapsuleShape *createCapsuleShape(const hkVector4f &, const hkVector4f &, float);
@@ -166,15 +167,6 @@ public:
     MemoryContextTracker(unsigned context) : previous(etMemContextS) { etMemContextS = context; }
     ~MemoryContextTracker() { etMemContextS = previous; }
 };
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-    NiPoint3 &operator=(const NiPoint3 &p) { x=p.x; y=p.y; z=p.z; return *this; }
-    bool operator==(const NiPoint3 &p) const { return x==p.x && y==p.y && z==p.z; }
-};
-class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
 class BSReadLockGuard {
     BSReadWriteLock *m_lock;
 public:
@@ -187,7 +179,6 @@ public:
     BSWriteLockGuard(BSReadWriteLock *lock) : m_lock(lock) { m_lock->LockForWrite(); }
     ~BSWriteLockGuard() { if (m_lock) m_lock->UnlockWrite(); }
 };
-class hknpConvexShape : public hkReferencedObject {};
 class bhkCharacterControllerShapeManager {
     struct ConvexKey {
         NiPoint3 Top, Bottom;

@@ -21,6 +21,7 @@
 #include "shared/HashTable.h"
 #include "shared/IBSTCreator.h"
 #include "shared/OwnerStandIn.h"
+#include "BSFixedString.h"
 
 // @f4 0x140666780
 namespace ns_BGShkPhonemeController_lambda_3917b636_operator_call {
@@ -261,9 +262,6 @@ bool BGShkPhonemeController::FindTarget(const char* apName, NiAVObject* apRoot)
 
 // @f4 0x140666b00
 namespace ns_BSTScatterTableBase_KillTable_BShkNonTransformController {
-struct FixedString {
-    const void* entry;
-};
 
 struct NameTableEntry {
     FixedString name;
@@ -673,7 +671,6 @@ RefCell42a* NiPointer_NiRefObject_operator_assign(RefCell42a* self, RefCounted42
 
 // @f4 0x1406672f0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGShkPhonemeController {
-class BShkNonTransformController;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -707,7 +704,6 @@ IBSTCreator<BShkNonTransformController>* AutoRegisterCreator_BGShkPhonemeControl
 
 // @f4 0x140667340
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGShkPhonemeController {
-class BShkNonTransformController;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -741,7 +737,6 @@ IBSTCreator<BShkNonTransformController>* AutoRegisterFactory_BSTDerivedCreator_B
 
 // @f4 0x140667390
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGShkPhonemeController {
-class BShkNonTransformController;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -798,7 +793,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BShkNonTransformController(void*
 
 // @f4 0x140667440
 namespace ns_IBSTCreator_BShkNonTransformController_scalar_deleting_dtor {
-class BShkNonTransformController;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1207,8 +1201,6 @@ namespace ns_BSTSingletonImplicit_QInstance_BShkNonTransformController {
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-class BShkNonTransformController;
-class BSFixedString { const char* m_data; };
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_BShkNonTransformController;

@@ -14,6 +14,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x140c5fe30
 namespace ns_InvisibilityEffect_lambda_3917b636_operator_call {
@@ -259,10 +260,6 @@ void InvisibilityEffect_Update(void)
 namespace ns_InvisibilityEffect_Start {
 class ActorValueInfo;
 
-template <class T> class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class ActorValue : public BSTSingletonImplicit<ActorValue> {
 public:

@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "Setting.h"
+#include "shared/EffectSetting.h"
 
 // @f4 0x1413bece0
 namespace ns_GameScript_latentMem_MagicEffect_GetAssociatedSkill {
@@ -252,7 +253,6 @@ struct BSAutoMemContext {
     }
 };
 
-class EffectSetting;
 
 namespace BSScript {
 

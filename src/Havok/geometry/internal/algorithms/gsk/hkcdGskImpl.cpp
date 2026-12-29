@@ -5,6 +5,7 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1417fd4d0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -12,10 +13,6 @@ namespace ns_hkcdGskBase_processEdgeTriangle_hkcdGskImpl {
 // src: PC_PDB_2019 0x1417fd4d0
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-// src: PC_PDB_2019 (hkcdGskBase layout; hkcdVertex is a 16-byte vertex derived from hkVector4f)
-class hkcdVertex : public hkVector4f
-{
-};
 
 // src: PC_PDB_2019 (class, members, offsets and size 0xc0)
 class hkcdGskBase
@@ -680,13 +677,7 @@ namespace hkcdGsk {
     struct GetClosestPointOutput;
 }
 class hkcdGskBase;
-class hkcdVertex;
 class hkcdWingedEdge;
-// havok/source/geometry/internal/types/hkcdvertex.h:14  (size 0x10)
-class hkcdVertex : public hkVector4f
-{
-public:
-};
 // Havok/geometry/internal/algorithms/gsk/hkcdgskimpl.h:35  (size 0xc0)
 class hkcdGskBase
 {
@@ -812,14 +803,6 @@ hkBool hkcdConvexPenetrationUtil::case0To1(hkcdGsk::GetClosestPointOutput& outpu
 namespace ns_hkcdConvexPenetrationUtil_case1To2 {
 // src: PC_PDB_2019 0x1418007b0
 
-class hkVector4f {
-public:
-    __m128 m_quad;
-    hkVector4f& operator=(const hkVector4f& o) {
-        m_quad = o.m_quad;
-        return *this;
-    }
-};
 
 namespace hkcdWingedEdge {
 struct Vertex {
@@ -1020,7 +1003,6 @@ int* hkcdConvexPenetrationUtil_case3To4(Context* context, int* result, void* tag
 namespace ns_hkcdConvexPenetrationUtil_convertResultToFeature {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-class hkcdVertex : public hkVector4f {};
 
 class hkcdWingedEdge {
 public:
@@ -1186,7 +1168,6 @@ namespace ns_hkcdCvxCvxDistByHeuristicSampling {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
-class hkcdVertex : public hkVector4f {};
 
 class hkcdGskBase {
 public:
@@ -1294,9 +1275,6 @@ void hkcdCvxCvxDistByHeuristicSampling(const hkcdGskBase::ShapeInterface* shapeI
 
 // @f4 0x1418016d0
 namespace ns_hkcdWingedEdge_init {
-class hkcdVertex : public hkVector4f
-{
-};
 
 class hkcdWingedEdge
 {
@@ -1345,9 +1323,6 @@ void hkcdWingedEdge::init(const hkcdVertex* AinA, const hkcdVertex* BinA, const 
 
 // @f4 0x1418017a0
 namespace ns_hkcdWingedEdge_initializePolytopeExpansion {
-class hkcdVertex : public hkVector4f
-{
-};
 
 class hkcdWingedEdge
 {
@@ -1483,9 +1458,6 @@ hkcdWingedEdge::WingedEdgeStatus hkcdWingedEdge::initializePolytopeExpansion(Tri
 
 // @f4 0x1418019d0
 namespace ns_hkcdWingedEdge_patchInBoundaryToPointOfViewExpansion {
-class hkcdVertex : public hkVector4f
-{
-};
 
 class hkcdWingedEdge
 {
@@ -1709,7 +1681,6 @@ namespace ns_hkcdConvexPenetrationUtil_tryToExpandPolytope {
 
 #define g_vectorfConstants g_vectorfConstants_2
 
-class hkcdVertex : public hkVector4f {};
 
 extern const float real_33d6bf95;
 extern const float real_7f7fffee;

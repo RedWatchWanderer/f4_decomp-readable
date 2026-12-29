@@ -22,6 +22,10 @@
 #include "shared/Registrant.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "shared/CombatObjectBase.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "shared/IBSTCreator.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1409bbce0
 namespace ns_CombatViewController_lambda_3763db3e_ctor {
@@ -1547,13 +1551,11 @@ extern "C" void CombatViewControllerStandard_dtor(CombatViewController* self)
 // @f4 0x1409bd640
 namespace ns_AutoRegisterCombatObject_CombatViewControllerGlance_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1581,13 +1583,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCombatObject_CombatViewControll
 // @f4 0x1409bd690
 namespace ns_AutoRegisterCombatObject_CombatViewControllerPath_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1615,13 +1615,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCombatObject_CombatViewControll
 // @f4 0x1409bd6e0
 namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatViewControllerStandard {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1648,7 +1646,6 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCombatObject_scalar_deleting_dt
 
 // @f4 0x1409bd730
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatViewControllerGlance {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -1682,7 +1679,6 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatViewControllerGlance_BS
 
 // @f4 0x1409bd780
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatViewControllerPath {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1717,13 +1713,11 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatViewControllerPath_Scal
 // @f4 0x1409bd7d0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatViewControllerStandard {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1751,13 +1745,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 // @f4 0x1409bd820
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatViewControllerGlance {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1785,13 +1777,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x1409bd870
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatViewControllerPath {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1819,13 +1809,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x1409bd8c0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatViewControllerStandard {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1852,7 +1840,6 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 
 // @f4 0x1409bd910
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatViewControllerGlance {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1896,7 +1883,6 @@ extern PoolState MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
 void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
 
-class CombatObjectBase;
 
 template <class T>
 class IBSTCreator
@@ -1926,7 +1912,6 @@ CombatObjectBaseDerivedCreator* CombatObjectBaseDerivedCreator::BSTDerivedCreato
 
 // @f4 0x1409bd9b0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatViewControllerStandard {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1961,7 +1946,6 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatViewControllerStandard_Sc
 // @f4 0x1409bda00
 namespace ns_CombatViewController_scalar_deleting_dtor {
 struct CombatViewManager;
-struct MemoryManager;
 
 struct CombatViewController
 {
@@ -2169,7 +2153,6 @@ public:
 
 class CombatObject;
 class CombatObjectSaveLoadManager;
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 
 // src: RTTI
@@ -2212,13 +2195,6 @@ public:
     Timer timer;
 };
 
-// src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator();
-    virtual T* Create() = 0;
-};
 
 // src: RTTI
 template <class T, class Base>
@@ -2238,7 +2214,6 @@ CombatViewControllerGlance* BSTDerivedCreator<CombatViewControllerGlance, Combat
 
 // @f4 0x1409bdcc0
 namespace ns_BSTDerivedCreator_CombatViewControllerPath_CombatObjectBase_Create {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern long NiRefObject_ms_uiObjects;
@@ -2326,13 +2301,6 @@ void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
 void BSTArrayHeapAllocator_ctor(void* allocator);
 
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
 
 // Makes objects of a class derived from Base.  src: modding community (Buffout 4 PDB)
 template <class T, class Base>

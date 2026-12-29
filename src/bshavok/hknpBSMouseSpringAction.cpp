@@ -10,6 +10,7 @@
 #include "shared/GameObject.h"
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
+#include "havok_base.h"
 
 // @f4 0x141dc1f50
 namespace ns_hknpBSMouseSpringAction_ctor {
@@ -228,7 +229,6 @@ namespace ns_hknpBSMouseSpringAction_scalar_deleting_dtor {
 
 struct hknpBSMouseSpringAction;
 struct hkMemoryRouter;
-struct hkMemoryAllocator;
 
 struct hknpBSMouseSpringAction
 {
@@ -243,12 +243,6 @@ struct hkMemoryRouter
     hkMemoryAllocator* m_heap; // +0x58
 };
 
-struct hkMemoryAllocator
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void* blockFree(void*, int);
-};
 
 extern int hkMemoryRouter_s_memoryRouter;
 // hkBaseObject's vtable

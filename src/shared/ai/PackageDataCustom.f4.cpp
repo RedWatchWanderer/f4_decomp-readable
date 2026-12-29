@@ -2,6 +2,9 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "shared/TESPackageData.h"
+#include "shared/IProcedureTreeItem.h"
+#include "BSFixedString.h"
+#include "shared/IBSTCreator.h"
 
 // @f4 0x14071ff90
 namespace ns_TESCustomPackageData_ctor_PackageDataCustom {
@@ -33,7 +36,6 @@ public:
 };
 
 class BGSPackageDataNameMap;
-class IProcedureTreeItem;
 class TESPackage;
 
 class BGSPackageDataList
@@ -94,7 +96,6 @@ protected:
     static void UpdateInitState(char* storage, unsigned* state) throw();
 };
 
-class BSFixedString;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -120,10 +121,6 @@ public:
     virtual const BSFixedString& GetTypeName() const;
 };
 
-template <class T> struct IBSTCreator {
-    virtual ~IBSTCreator();
-    virtual T* Create() const;
-};
 
 extern void* BSTSingletonImplicit_QInstance_IProcedureTreeItem() throw();
 extern const IBSTCreator<IProcedureTreeItem>* BSTFactoryManager_GetFactory_IProcedureTreeItem(void* self, const BSFixedString& arName) throw();

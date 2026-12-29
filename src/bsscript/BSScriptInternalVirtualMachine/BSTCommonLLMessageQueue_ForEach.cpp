@@ -2,6 +2,8 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include <intrin.h>
+#include "BSIntrusiveRefCounted.h"
+#include "shared/BSTMessageQueue.h"
 
 struct BSTSmartPointerIntrusiveRefCount;   // src: PC_PDB_2019 class layout BSTSmartPointer
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
@@ -11,11 +13,6 @@ public:
     T* pPtr;
 };
 
-// src: PC_PDB_2019 BSIntrusiveRefCounted
-class BSIntrusiveRefCounted {
-public:
-    unsigned int uiRefCount;
-};
 
 // src: PC_PDB_2019 BSTScrapSet<unsigned int> (the B-tree map policy it is built on)
 struct BSTObjectArenaScrapAlloc;
@@ -87,12 +84,6 @@ namespace BSContainer {
     enum ForEachResult { kStop = 0, kContinue = 1 };   // src: PC_PDB_2019 BSContainer::ForEachResult (enumerator names src: reasoned)
 }
 
-// src: PC_PDB_2019 BSTMessageQueue<T>
-template <class T>
-class BSTMessageQueue {
-public:
-    virtual ~BSTMessageQueue();
-};
 
 // src: PC_PDB_2019 BSTCommonMessageQueue<T>
 template <class T>

@@ -1,6 +1,8 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include "Setting.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "BSTSingletonImplicit.h"
 
 class BGSKeyword : public TESForm
 {
@@ -8,9 +10,6 @@ class BGSKeyword : public TESForm
 class Actor;
 class PlayerCharacter;
 
-class DynamicMemoryManagementPol
-{
-};
 
 template <class T, int iSize, class MemPol>
 class BSStringT : public MemPol
@@ -107,12 +106,6 @@ class PlayerCharacter : public Actor
 {
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 class BGSDefaultObjectManager : public TESForm, public BSTSingletonImplicit<BGSDefaultObjectManager>
 {

@@ -26,6 +26,7 @@
 #include "shared/ScaleformVMState.h"
 #include "shared/StaticDispatchReceiver_State.h"
 #include "shared/StaticDispatchReceiver_Target.h"
+#include "shared/ScaleformHeap.h"
 
 // @f4 0x1423b8cf0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_5 {
@@ -3860,17 +3861,6 @@ struct GcPointer
     }
 };
 
-struct ScaleformHeap
-{
-    enum { kFreeSlot = 12 };
-    void** dispatch;
-
-    void Free(void* memory)
-    {
-        typedef void (*FreeFunction)(ScaleformHeap*, void*);
-        reinterpret_cast<FreeFunction>(dispatch[kFreeSlot])(this, memory);
-    }
-};
 
 extern ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 

@@ -8,6 +8,10 @@
 #include <atomic>
 #include "shared/CreatedObject.h"
 #include "shared/ThunkInfo.h"
+#include "shared/StringBuffer.h"
+#include "shared/Local.h"
+#include "shared/RefObj.h"
+#include "shared/Container.h"
 
 // @f4 0x142183030
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_String_Compare {
@@ -906,8 +910,6 @@ void FunctionBase::Construct(Value& result, unsigned int argc, const Value* argv
 
 // @f4 0x142183310
 namespace ns_Scaleform_GFx_AS3_Instances_fl_GlobalObject_Construct {
-struct Local;
-struct RefObj;
 
 struct RefCounted
 {
@@ -972,8 +974,6 @@ void Scaleform_GFx_AS3_Instances_fl_GlobalObject_Construct(Owner* self)
 
 // @f4 0x142183360
 namespace ns_Scaleform_GFx_AS3_Classes_fl_Math_Construct {
-struct Local;
-struct RefObj;
 
 struct RefCounted {
     uint64_t unk00;
@@ -8513,10 +8513,6 @@ struct CountedNode {
     int32_t refCount;
 };
 
-struct Container {
-    uint8_t pad00[0x40];
-    CountedNode node;
-};
 
 struct Holder {
     uint8_t pad00[0x208];
@@ -21571,9 +21567,6 @@ struct Element {
     XmlObject* unk28;
 };
 
-struct StringBuffer {
-    uint8_t unk00;
-};
 
 bool Scaleform_GFx_AS3_StrictEqual(const Value& lhs, const Value& rhs);
 void Scaleform_StringBuffer_AppendString_char(StringBuffer* buf, const char* text, uint32_t length);

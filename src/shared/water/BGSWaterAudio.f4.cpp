@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "shared/BSISoundCategory.h"
 #include "shared/BSTIteratorBase.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x1407d3210
 namespace ns_BGSWaterAudio_dtor {
@@ -388,12 +389,6 @@ public:
     BGSReverbParameters* pUnderwaterReverb;    // 658
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 class TESDataHandler
 {

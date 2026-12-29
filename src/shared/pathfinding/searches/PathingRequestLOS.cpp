@@ -9,6 +9,8 @@
 #include "BSSpinLock.h"
 #include "shared/Factory.h"
 #include "shared/PolymorphicObject.h"
+#include "BSTArray_inst.h"
+#include "shared/BSPathingRequest.h"
 
 // @f4 0x140796cd0
 namespace ns_PathingRequestLOS_ctor_2 {
@@ -286,8 +288,6 @@ uint64_t PathingRequestLOS_Write(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x140796fc0
 namespace ns_PathingRequestLOS_Read {
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 class BSPathingStreamRead {
 public:
@@ -348,7 +348,6 @@ void PathingRequestLOS::Read(BSPathingStreamRead& arStream) {
 
 // @f4 0x1407971d0
 namespace ns_AutoRegisterCreator_ctor_PathingRequestLOS {
-class BSPathingRequest;
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
 class PathingRequestLOS;
@@ -711,7 +710,6 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 
 // @f4 0x1407975e0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_PathingRequestLOS {
-class BSPathingRequest;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -812,10 +810,6 @@ namespace ns_BSTDerivedCreator_PathingRequestLOS_BSPathingRequest_Destroy {
 
 #ifndef BSPathingRequest_DESTRUCTOR_DECLARED
 #define BSPathingRequest_DESTRUCTOR_DECLARED
-class BSPathingRequest {
-public:
-    virtual ~BSPathingRequest();
-};
 #endif
 
 void BSTDerivedCreator_PathingRequestLOS_BSPathingRequest_Destroy(void*, BSPathingRequest* product)

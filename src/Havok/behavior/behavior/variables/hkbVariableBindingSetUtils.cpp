@@ -53,7 +53,6 @@ void hkbSyncVariableSetup_setCurrentBehavior(int64_t argument1,int64_t argument2
 namespace ns_hkbSyncVariableSetup_setCharacterSetup {
 struct hkbVariableValueSet;
 struct hkbVariableInfo;
-struct hkbVariableBounds;
 class hkaSkeletonMapper;
 class hkaSkeleton;
 class hkbAnimationBindingSet;
@@ -66,19 +65,7 @@ struct hkRefPtr {
     T* m_pntr;
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    uint16_t m_memSizeAndFlags;
-    int16_t m_referenceCount;
-};
 
 class hkbCharacterData {
 public:

@@ -11,6 +11,11 @@
 #include "shared/BSTScatterTable.h"
 #include "shared/IMovementPlannerAgent.h"
 #include "shared/MovementPlannerUpdateDataSmallDelta.h"
+#include "shared/IMovementQueryState.h"
+#include "shared/IMovementControllerRegisterInterface.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "IMovementState.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x140f3bd50
 namespace ns_MovementPlannerAgentDirectControl_ctor {
@@ -35,13 +40,7 @@ public:
     MovementPlannerAgent();
 };
 
-class IMovementQueryState {
-public:
-    virtual ~IMovementQueryState();
-    virtual bool CanIgnoreFaceTarget() const = 0;
-};
 
-class IMovementControllerRegisterInterface;
 
 extern NiPoint3 NiPoint3_ZERO;
 extern NiPoint3 NiPoint3_INFINITY_POINT3;
@@ -126,15 +125,7 @@ public:
 };
 
 
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
-struct IMovementState;
-struct IMovementControllerRegisterInterface;
 
 struct BSPathingFaceTarget
 {
@@ -248,9 +239,6 @@ public:
     static void RegisterSaveType(uint8_t saveType, const BSFixedString& name);
 };
 
-struct NoOpPreviousValueFunctor {
-    uint8_t dummy;
-};
 
 extern "C" {
 extern uint32_t S2_MovementPlannerAgentDirectControl;

@@ -26,6 +26,12 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
+#include "shared/ScatterEntry.h"
+#include "MemoryManager.h"
+#include "shared/HandleManager.h"
+#include "BSPointerHandle.h"
+#include "shared/FixedString.h"
+#include "shared/IBSTCreator.h"
 
 // @f4 0x1406a93d0
 namespace ns_BGSPackageData_lambda_3917b636_operator_call {
@@ -144,15 +150,6 @@ namespace ns_BGSPackageDataBool_Copy {
 // src: RTTI (BGSPackageDataBool : IPackageData). Virtual slot 3: copies the boolean (bit 1 of the data word at +8)
 // from another package data object when it is also a BGSPackageDataBool.
 
-// src: RTTI (IPackageData)
-class IPackageData
-{
-public:
-    virtual ~IPackageData();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void CopyFrom(IPackageData* other);   // slot 3
-};
 
 // src: RTTI (BGSPackageDataBool)
 class BGSPackageDataBool : public IPackageData
@@ -185,10 +182,6 @@ void BGSPackageDataBool::CopyFrom(IPackageData* other)
 
 // @f4 0x1406a9590
 namespace ns_BGSPackageDataBool_Compare {
-class IPackageData {
-public:
-    virtual bool Compare(const IPackageData* apCompare) const = 0;
-};
 
 template <class T>
 class BGSNamedPackageData : public T {
@@ -249,12 +242,6 @@ public:
     void SetFlag(uint64_t mask, bool on) { uint64_t f = flags; if (on) f |= mask; else f &= ~mask; flags = f; }
 };
 
-template <class T>
-class BGSNamedPackageData : public T
-{
-public:
-    virtual void Load(TESFile* apFile);
-};
 
 class BGSPackageDataBool : public BGSNamedPackageData<IPackageData>
 {
@@ -345,21 +332,8 @@ private:
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {};
 class BGSLoadFormBuffer;
 class TESFile;
-class TESForm;
 class BGSPackageDataValidationContext;
 
-class IPackageData {
-public:
-    virtual ~IPackageData();
-    virtual void InitItem(TESForm* owner);
-    virtual void Load(TESFile* file);
-    virtual void CopyFrom(IPackageData* source);
-    virtual bool Compare(const IPackageData* other) const;
-    virtual bool Validate(BGSPackageDataValidationContext& context) const;
-    virtual bool InitializeRuntimeData();
-    virtual void SaveGame(BGSSaveFormBuffer* buffer) const;
-    virtual void LoadGame(BGSLoadFormBuffer* buffer);
-};
 
 class BGSPackageDataBool : public BGSNamedPackageData<IPackageData> {
 public:
@@ -752,7 +726,6 @@ uint32_t BGSPackageDataRefOLD::GetCount()
 // @f4 0x1406a9b60
 namespace ns_BGSPackageDataRefOLD_GetDescription {
 class BSString;
-class HandleManager;
 class TESObjectREFR;
 
 template <class T, int N> class DynamicMemoryManagementPol {};
@@ -773,7 +746,6 @@ public:
 	unsigned int handle;
 };
 
-template <class T, class U> class BSPointerHandle : public U {};
 
 template <class T> class NiPointer {
 public:
@@ -2219,7 +2191,6 @@ const void** AutoRegisterCreator_BGSPackageDataInt(const void** creator, const B
 
 // @f4 0x1406aac90
 namespace ns_AutoRegisterCreator_ctor_BGSPackageDataLocation {
-struct FixedString;
 struct Creator
 {
     const void* dispatch;
@@ -2665,12 +2636,6 @@ public:
 extern const BSFixedString kPackageDataIntTypeName;
 extern const int iPackageDataIntDefault;
 
-class IPackageData
-{
-public:
-    virtual ~IPackageData() {}
-    virtual void ResetValue();
-};
 
 template <class T>
 class BGSNamedPackageData : public T
@@ -3174,7 +3139,6 @@ void BGSPackageDataRefOLD_dtor(NamedPackageData* self)
 
 // @f4 0x1406abd30
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSPackageDataBool {
-class IPackageData;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -3208,7 +3172,6 @@ IBSTCreator<IPackageData>* AutoRegisterCreator_BGSPackageDataBool_ScalarDeleting
 
 // @f4 0x1406abd80
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSPackageDataFloat {
-class IPackageData;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -3242,7 +3205,6 @@ IBSTCreator<IPackageData>* AutoRegisterCreator_BGSPackageDataFloat_ScalarDeletin
 
 // @f4 0x1406abdd0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSPackageDataInt {
-class IPackageData;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -3305,7 +3267,6 @@ void *AutoRegisterCreator_scalar_deleting_dtor_BGSPackageDataLocation(void *this
 
 // @f4 0x1406abe70
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSPackageDataLocationWrapper {
-class IPackageData;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -3339,7 +3300,6 @@ IBSTCreator<IPackageData>* AutoRegisterCreator_BGSPackageDataLocationWrapper_Sca
 
 // @f4 0x1406abec0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSPackageDataRefOLD {
-class IPackageData;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -3373,7 +3333,6 @@ IBSTCreator<IPackageData>* AutoRegisterCreator_BGSPackageDataRefOLD_BSTCreateFac
 
 // @f4 0x1406abf10
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSPackageDataTargetSelector {
-class IPackageData;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -3407,7 +3366,6 @@ IBSTCreator<IPackageData>* AutoRegisterCreator_BGSPackageDataTargetSelector_Scal
 
 // @f4 0x1406abf60
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageDataBool {
-class IPackageData;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -3441,7 +3399,6 @@ IBSTCreator<IPackageData>* AutoRegisterFactory_BSTDerivedCreator_BGSPackageDataB
 
 // @f4 0x1406abfb0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageDataFloat {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -3457,7 +3414,6 @@ inline void GameHeapFree(void* memory)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
 }
 
-class IPackageData;
 
 // Creator interface of a factory.  src: RTTI
 template <class T>
@@ -3486,7 +3442,6 @@ PackageDataFloatFactory* PackageDataFloatFactory::AutoRegisterFactory_scalar_del
 
 // @f4 0x1406ac000
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageDataInt {
-class IPackageData;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -3520,7 +3475,6 @@ IBSTCreator<IPackageData>* AutoRegisterFactory_BSTDerivedCreator_BGSPackageDataI
 
 // @f4 0x1406ac050
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageDataLocation {
-class IPackageData;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -3554,7 +3508,6 @@ IBSTCreator<IPackageData>* AutoRegisterFactory_BSTDerivedCreator_BGSPackageDataL
 
 // @f4 0x1406ac0a0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageDataLocationWrapper {
-class IPackageData;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -3588,8 +3541,6 @@ IBSTCreator<IPackageData>* AutoRegisterFactory_BSTDerivedCreator_BGSPackageDataL
 
 // @f4 0x1406ac0f0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageDataRefOLD {
-struct MemoryManager;
-class IPackageData;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
@@ -3628,7 +3579,6 @@ IBSTCreator<IPackageData>* AutoRegisterFactory_scalar_deleting_dtor_BGSPackageDa
 
 // @f4 0x1406ac140
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageDataTargetSelector {
-class IPackageData;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -4177,7 +4127,6 @@ BGSPackageDataInt* BGSPackageDataInt::BGSPackageDataSaveableTemplate_scalar_dele
 
 // @f4 0x1406ac680
 namespace ns_BSTDerivedCreator_BGSPackageDataBool_IPackageData_scalar_deleting_dtor {
-class IPackageData;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -4210,7 +4159,6 @@ IBSTCreator<IPackageData>* BSTDerivedCreator_BGSPackageDataBool_ScalarDeletingDe
 
 // @f4 0x1406ac6d0
 namespace ns_BSTDerivedCreator_BGSPackageDataFloat_IPackageData_scalar_deleting_dtor {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -4224,7 +4172,6 @@ inline void FreeCreator(void* creator)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, creator, false);
 }
 
-class IPackageData;
 
 template<class Product>
 class IBSTCreator
@@ -4248,7 +4195,6 @@ IBSTCreator<IPackageData>* IBSTCreator<IPackageData>::BSTDerivedCreator_BGSPacka
 
 // @f4 0x1406ac720
 namespace ns_BSTDerivedCreator_BGSPackageDataInt_IPackageData_scalar_deleting_dtor {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -4262,7 +4208,6 @@ inline void FreeCreator(void* creator)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, creator, false);
 }
 
-class IPackageData;
 
 template<class Product>
 class IBSTCreator
@@ -4286,7 +4231,6 @@ IBSTCreator<IPackageData>* IBSTCreator<IPackageData>::BSTDerivedCreator_BGSPacka
 
 // @f4 0x1406ac770
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSPackageDataLocation {
-class IPackageData;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -4319,7 +4263,6 @@ IBSTCreator<IPackageData>* BSTDerivedCreator_BGSPackageDataLocation_ScalarDeleti
 
 // @f4 0x1406ac7c0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSPackageDataLocationWrapper {
-class IPackageData;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -4352,7 +4295,6 @@ IBSTCreator<IPackageData>* BSTDerivedCreator_BGSPackageDataLocationWrapper_Scala
 
 // @f4 0x1406ac810
 namespace ns_BSTDerivedCreator_BGSPackageDataRefOLD_IPackageData_scalar_deleting_dtor {
-class IPackageData;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -4385,7 +4327,6 @@ IBSTCreator<IPackageData>* BSTDerivedCreator_BGSPackageDataRefOLD_ScalarDeleting
 
 // @f4 0x1406ac860
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSPackageDataTargetSelector {
-class IPackageData;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -4418,7 +4359,6 @@ IBSTCreator<IPackageData>* BSTDerivedCreator_BGSPackageDataTargetSelector_Scalar
 
 // @f4 0x1406ac8b0
 namespace ns_IBSTCreator_IPackageData_scalar_deleting_dtor {
-class IPackageData;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5039,13 +4979,6 @@ public:
     void* pData;
 };
 
-// src: PC_PDB_2019 (IPackageData)
-class IPackageData
-{
-public:
-    virtual ~IPackageData();
-    virtual bool Compare(const IPackageData* apCompare) const;
-};
 
 // src: PC_PDB_2019 (BGSNamedPackageData<T>: the name at 0x8)
 template <class T>
@@ -5098,13 +5031,6 @@ template class BGSPackageDataBasicTemplate<IPackageData, int, kPackageDataIntTyp
 namespace ns_BGSPackageDataPointerTemplate_Compare_kPackageDataTargetSelectorTypeName {
 // src: PC_PDB_2019 0x1406ad100
 
-// The interface every piece of package data implements.
-class IPackageData
-{
-public:
-    virtual ~IPackageData();
-    virtual bool Compare(const IPackageData* apCompare) const;
-};
 
 // A resolved package target: what the package acts on.
 class PackageTarget
@@ -5439,7 +5365,6 @@ void BGSPackageDataPointerTemplate_Copy_IPackageDataAIWorldLocationHandle(Object
 
 // @f4 0x1406ad540
 namespace ns_BSTDerivedCreator_BGSPackageDataBool_IPackageData_Create {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -5465,12 +5390,6 @@ public:
     virtual ~BGSPackageDataBool();
 };
 
-template<class Base>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator();
-    virtual Base* Create() const = 0;
-};
 
 template<class Derived, class Base>
 class BSTDerivedCreator : public IBSTCreator<Base> {
@@ -5493,7 +5412,6 @@ template IPackageData* BSTDerivedCreator<BGSPackageDataBool, IPackageData>::Crea
 
 // @f4 0x1406ad5c0
 namespace ns_BSTDerivedCreator_BGSPackageDataFloat_IPackageData_Create {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -5522,12 +5440,6 @@ private:
     float value;
 };
 
-template<class Base>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator();
-    virtual Base* Create() const = 0;
-};
 
 template<class Derived, class Base>
 class BSTDerivedCreator : public IBSTCreator<Base> {
@@ -5550,7 +5462,6 @@ template IPackageData* BSTDerivedCreator<BGSPackageDataFloat, IPackageData>::Cre
 
 // @f4 0x1406ad640
 namespace ns_BSTDerivedCreator_BGSPackageDataInt_IPackageData_Create {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -5579,12 +5490,6 @@ private:
     int value;
 };
 
-template<class Base>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator();
-    virtual Base* Create() const = 0;
-};
 
 template<class Derived, class Base>
 class BSTDerivedCreator : public IBSTCreator<Base> {
@@ -5646,7 +5551,6 @@ void* CreateBGSPackageDataLocation()
 
 // @f4 0x1406ad730
 namespace ns_BSTDerivedCreator_BGSPackageDataLocationWrapper_IPackageData_Create {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
@@ -5668,11 +5572,6 @@ public:
     PackageLocation* location;
 };
 
-template<class Base>
-class IBSTCreator {
-public:
-    virtual Base* Create() const = 0;
-};
 
 template <class Derived, class Base>
 class BSTDerivedCreator : public IBSTCreator<Base> {
@@ -5690,7 +5589,6 @@ IPackageData* BSTDerivedCreator<BGSPackageDataLocationWrapper, IPackageData>::Cr
 
 // @f4 0x1406ad7a0
 namespace ns_BSTDerivedCreator_BGSPackageDataRefOLD_IPackageData_Create {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -5720,12 +5618,6 @@ private:
     unsigned value;
 };
 
-template<class Base>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator();
-    virtual Base* Create() const = 0;
-};
 
 template<class Derived, class Base>
 class BSTDerivedCreator : public IBSTCreator<Base> {
@@ -6821,13 +6713,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
 
 // @f4 0x1406ae290
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2 {
-// Hash table with 256 entries of inline storage; each entry is key, value, next.
-struct ScatterEntry
-{
-    void* key;
-    void* value;
-    ScatterEntry* next;
-};
 
 struct FixedScatterTable
 {

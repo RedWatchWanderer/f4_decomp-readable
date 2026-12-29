@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "shared/BSTArrayIteratorBase.h"
 
 // @f4 0x140c5c180
 namespace ns_DispelEffect_Start {
@@ -13,7 +14,6 @@ struct EffectSlot {
   operator ActiveEffect *() const { return ptr; }
 };
 
-struct BSTArrayIteratorBase { ~BSTArrayIteratorBase() {} };
 struct EffectIterator : BSTArrayIteratorBase {
   EffectSlot *current;
   EffectIterator(EffectSlot *p) : current(p) {}

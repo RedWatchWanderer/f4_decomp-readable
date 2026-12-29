@@ -6,6 +6,8 @@
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
 #include "shared/IPathBuilderFactoryBase.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/CombatObjectBase.h"
 
 // @f4 0x14113a230
 namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract {
@@ -951,8 +953,6 @@ void atexit_FlankingMovementTree() { CombatBehaviorTree_dtor(&FlankingMovementTr
 
 // @f4 0x142bec240
 namespace ns_atexit_autoRegisterCombatPathDistract {
-class BSPathingRequest;
-class CombatObjectBase;
 
 // Creates objects of one kind for a factory.
 template <class T>
@@ -983,8 +983,6 @@ void atexit_autoRegisterCombatPathDistract()
 
 // @f4 0x142bec280
 namespace ns_atexit_autoRegisterCombatPathFlank {
-class BSPathingRequest;
-class CombatObjectBase;
 
 // Creates objects of one kind for a factory.
 template <class T>
@@ -1015,8 +1013,6 @@ void atexit_autoRegisterCombatPathFlank()
 
 // @f4 0x142bec2c0
 namespace ns_atexit_autoRegisterCombatPathingGoalPolicyFlankDistant {
-class BSPathingRequest;
-class CombatObjectBase;
 
 // Creates objects of one kind for a factory.
 template <class T>

@@ -12,6 +12,8 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "Actor.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x140c4cfc0
 namespace ns_AccumulatingValueModifierEffect_lambda_3763db3e_ctor {
@@ -206,10 +208,6 @@ void AccumulatingValueModifierEffect_BeginHold(char* arg0)
 namespace ns_AccumulatingValueModifierEffect_Start {
 // src: PC_PDB_2019 0x140c4d390
 
-class Actor {
-public:
-    char pad[0x300];
-};
 
 class ActorValue {
 public:
@@ -217,10 +215,6 @@ public:
     void* pValue;
 };
 
-template <typename T>
-struct BSTSingletonImplicit {
-    static T& QInstance();
-};
 
 class EffectSetting {
 public:
@@ -776,13 +770,6 @@ public:
     ActorValueInfo* pTargetAV;         // 270
 };
 
-// src: PC_PDB_2019
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 // src: PC_PDB_2019
 class FindMaxMagnitudeVisitor

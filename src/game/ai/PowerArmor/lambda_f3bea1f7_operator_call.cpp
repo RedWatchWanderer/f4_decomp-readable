@@ -8,6 +8,7 @@
 #include "ActorValueOwner.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "shared/BGSEquipIndex.h"
 
 // src: PDB 1.10.155 0x1409d0c00 (the target)
 // src: PDB 1.10.155 (namespace, class, struct, enumeration, member, method, template and parameter names, the captured
@@ -65,7 +66,6 @@ class ActorValueInfo;
 class HandleManager;
 template <int iSize> class BSStaticStringT;
 template <class T, unsigned int uiCount> class BSTSmallArray;
-enum BGSEquipIndex {};
 enum BIPED_OBJECT {};
 enum IO_TASK_PRIORITY {};
 enum ITEM_REMOVE_REASON {};

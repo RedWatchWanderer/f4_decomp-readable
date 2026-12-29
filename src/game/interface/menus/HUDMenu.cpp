@@ -35,6 +35,16 @@
 #include "shared/Scratch.h"
 #include "shared/SinkFlag.h"
 #include "shared/SinkLock.h"
+#include "BSTEventSource.h"
+#include "shared/BSTValueEvent.h"
+#include "BSTEventSink.h"
+#include "shared/NiColor.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSTArray_inst.h"
+#include "shared/StringHandle.h"
+#include "shared/Form.h"
+#include "shared/BSTValueRequestEvent.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
 
 // @f4 0x141278360
 namespace ns_HUDMenu_lambda_3917b636_operator_call {
@@ -161,12 +171,6 @@ Float3 HUDMenuUtils_GetPlayerSetColor() {
 
 // @f4 0x141278520
 namespace ns_HUDMenuUtils_GetPowerArmorHUDColor {
-struct NiColor
-{
-    float r;
-    float g;
-    float b;
-};
 extern float fPAEffectColorR_uValue_str;
 extern float fPAEffectColorG_uValue_str;
 extern float fPAEffectColorB_uValue_str;
@@ -210,7 +214,6 @@ public:
     NiColor(float afR = 0.0f, float afG = 0.0f, float afB = 0.0f) : r(afR), g(afG), b(afB) {}
 };
 
-class Actor;
 
 namespace PowerArmor
 {
@@ -2004,12 +2007,6 @@ private:
     T* pointer;
 };
 
-// src: PC_PDB_2019 0x141b41d40
-class BSFixedString {
-public:
-private:
-    const void* data;
-};
 
 // src: PC_PDB_2019 0x140ae59b0
 enum UI_DEPTH_PRIORITY {
@@ -2039,8 +2036,6 @@ namespace PreloadPowerArmor {
 struct Event;
 }
 
-template <class Event>
-class BSTEventSource;
 
 template <class Event>
 class BSTEventSink {
@@ -2064,10 +2059,6 @@ class SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder {
     BSSpinLock loadingTaskLock;
 };
 
-// src: PC_PDB_2019 0x14127aca0
-class BSIntrusiveRefCounted {
-    unsigned int refCount;
-};
 
 struct BSTSingletonSDMOpStaticBuffer;
 template <class T, class Allocator>
@@ -2805,13 +2796,6 @@ public:
 void BSTArrayBase_dtor(BSTArrayBase* base);               // 0x141b10fc0
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator); // 0x141b11250
 
-// The engine's dynamic array of T.  src: RTTI (class key)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-	BSTArray() {}                      // 0x141b10fd0
-	BSTArray(const BSTArray& other);   // 0x140a28840
-};
 
 // One directional hit indicator's data.
 struct HUDExplosiveIndicatorData;
@@ -3618,10 +3602,6 @@ void* QfHUD_cTorsoColor()
 
 // @f4 0x14127d880
 namespace ns_QfHUD_cTorsoLamp {
-struct StringHandle
-{
-    void* entry;
-};
 
 extern StringHandle fHUD_cTorsoLampStr;
 extern uint32_t S46_HUDMenu;
@@ -4023,14 +4003,6 @@ int HUDMenu_lambda_481cd4d1_operator_call(void* apArg1)
 
 // @f4 0x14127e090
 namespace ns_HUDMenu_lambda_55fe4a42_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -7059,10 +7031,6 @@ struct ThrottleMessageData
     char unk08[0x10];
 };
 
-// src: PC_PDB_2019 (BSTObjectArenaHeapAlloc)
-class BSTObjectArenaHeapAlloc
-{
-};
 
 // src: PC_PDB_2019 (BSTObjectArena<T, Alloc, N>)
 template <class T, class Alloc, unsigned int N>
@@ -9461,7 +9429,6 @@ Ptr* __fastcall Ptr::MoveAssign(Ptr* rhs) {
 // @f4 0x141283cf0
 namespace ns_BSTEventSink_CurrentRadiationSourceCount_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -9565,7 +9532,6 @@ void* ScalarDeletingDestructor(BSTEventSink<PreloadPowerArmor::Event>* object, u
 // @f4 0x141283de0
 namespace ns_BSTEventSink_PowerArmorLightData_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -9599,7 +9565,6 @@ void* BSTEventSink<PowerArmorLightData>::BSTEventSink_PowerArmorLightData_scalar
 // @f4 0x141283e30
 namespace ns_BSTEventSink_RequestHUDModesEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -9633,7 +9598,6 @@ void* BSTEventSink<RequestHUDModesEvent>::BSTEventSink_RequestHUDModesEvent_scal
 // @f4 0x141283e80
 namespace ns_BSTEventSink_DirectionalHitIndicatorResultEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -9667,7 +9631,6 @@ void* BSTEventSink<DirectionalHitIndicatorResultEvent>::BSTEventSink_Directional
 // @f4 0x141283ed0
 namespace ns_BSTEventSink_ExplosiveIndicatorResultEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -9701,7 +9664,6 @@ void* BSTEventSink<ExplosiveIndicatorResultEvent>::BSTEventSink_ExplosiveIndicat
 // @f4 0x141283f20
 namespace ns_BSTEventSink_PipboyLightEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -9947,7 +9909,6 @@ struct ObjectOwner
     OwnedObject* object;
 };
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -10803,19 +10764,9 @@ public:
     bool hasValue;       // +0x04
 };
 
-template <class T>
-class BSTValueEvent {
-public:
-    BSTOptional<T> OptionalValue;
-};
 
 struct CurrentRadiationSourceCount : public BSTValueEvent<uint32_t> {};
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 template <class T>
 class BSTValueEventSink : public BSTEventSink<T> {
@@ -13070,8 +13021,6 @@ enum BSEventNotifyControl {
     BSEventNotifyControl_Stop = 1
 };
 
-template <class Event>
-class BSTEventSource;
 
 // Receives events of one type.  src: RTTI
 template <class Event>
@@ -13081,8 +13030,6 @@ public:
     virtual BSEventNotifyControl ProcessEvent(Event& event, BSTEventSource<Event>* source) = 0;
 };
 
-template <class T0>
-class BSTValueRequestEvent;
 class PipboyLightEvent;
 
 namespace BSTGlobalEvent {
@@ -13822,10 +13769,6 @@ void BSTEventSource_PipboyLightEvent_RegisterSink(RegistrationLists* lists, void
 
 // @f4 0x141288650
 namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_Remove {
-struct FixedString
-{
-    const char* text;
-};
 
 void BSFixedString_dtor(FixedString* string);
 void BSTArrayBase_MoveItems(uint32_t* count, void* entries, uint32_t destinationIndex,
@@ -15158,15 +15101,7 @@ uint64_t init_g_PowerArmorHUDMenuFactory()
 
 // @f4 0x142ac9570
 namespace ns_init_iHUDColorAltWarningR {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -15193,7 +15128,6 @@ namespace ns_init_iHUDColorB {
 // Per-thread memory context id; 0x63 while static settings are being registered.
 extern __declspec(thread) int etMemContextS;
 
-struct Setting;
 // The INIPrefSettingCollection singleton; slot 1 adds a setting.
 struct SettingCollection {
     virtual void Slot0();
@@ -15227,7 +15161,6 @@ namespace ns_init_iHUDColorG {
 // Per-thread memory context id; 0x63 while static settings are being registered.
 extern __declspec(thread) int etMemContextS;
 
-struct Setting;
 // The INIPrefSettingCollection singleton; slot 1 adds a setting.
 struct SettingCollection {
     virtual void Slot0();
@@ -15261,7 +15194,6 @@ namespace ns_init_iHUDColorR {
 // Per-thread memory context id; 0x63 while static settings are being registered.
 extern __declspec(thread) int etMemContextS;
 
-struct Setting;
 // The INIPrefSettingCollection singleton; slot 1 adds a setting.
 struct SettingCollection {
     virtual void Slot0();
@@ -15292,15 +15224,7 @@ void init_iHUDColorR()
 
 // @f4 0x142ac97e0
 namespace ns_init_iHUDColorWarningR {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -15324,15 +15248,7 @@ void InitINISetting_iHUDColorWarningR_Interface()
 
 // @f4 0x142ac98a0
 namespace ns_init_iHUDElementDisplayTimeShort {
-class Setting;
 
-// src: RTTI (GameSettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class GameSettingCollection
-{
-public:
-    virtual ~GameSettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;   // the GameSettingCollection singleton
@@ -15743,8 +15659,6 @@ void atexit_StaminaMeterFunc() { BSFixedString_dtor(&StaminaMeterFunc); }
 
 // @f4 0x142bf1b80
 namespace ns_atexit_PowerArmorHUDUtils_StatusHandler {
-template <class Event>
-class BSTEventSource;
 
 // Receiver of events of one type.  src: RTTI
 template <class Event>

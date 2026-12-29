@@ -12,6 +12,7 @@
 #include "BSTArray_inst.h"
 #include "BSTSmartPointer_BSPathingCell_BSTSmartPointerIntrusiveRefCount.h"
 #include "shared/TESChildCell.h"
+#include "NiPointer.h"
 
 // @f4 0x140766650
 namespace ns_ObstacleTaskData_ctor {
@@ -370,12 +371,6 @@ public:
     T* pPtr;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class BSNavmeshObstacleData {
 public:

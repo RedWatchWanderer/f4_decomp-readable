@@ -10,6 +10,16 @@
 #include <windows.h>
 #include "TESForm.h"
 #include <functional>
+#include "NiAVObject.h"
+#include "shared/HandleManager.h"
+#include "BSScrapArray.h"
+#include "shared/BSPointerHandleManagerInterface.h"
+#include "Actor.h"
+#include "shared/BGSLocalizedString.h"
+#include "ACTOR_VALUE_MODIFIER.h"
+#include "BSHandleRefObject.h"
+#include "BSTEventSink.h"
+#include "IAnimationGraphManagerHolder.h"
 
 // @f4 0x141403320
 namespace ns_GameScript_latentMem_ObjectReference_ApplyHavokImpulse {
@@ -94,7 +104,6 @@ struct VirtualMachine {
     bool GameScript_latentMem_ObjectReference_ApplyHavokImpulse(unsigned int stackId, TESObjectREFR* self, float x, float y, float z, float magnitude);
 };
 
-struct NiAVObject;
 
 struct TESObjectREFR {
     virtual void Slot00();
@@ -625,9 +634,6 @@ float GameScript_mem_ObjectReference_GetValuePercentage(VirtualMachine* vm, unsi
 // @f4 0x141407cc0
 namespace ns_BGSTESObjectREFRBindings_lambda_a27eebe4_operator_call {
 class TESObjectREFR;
-class HandleManager;
-class BSScrapArrayAllocator {};
-template<class T, class M> class BSPointerHandleManagerInterface {};
 template<class I> class BSPointerHandleSmartPointer {
 public:
     BSPointerHandleSmartPointer(TESObjectREFR* p) : m_ptr(p) {}
@@ -701,15 +707,9 @@ ok:
 
 // @f4 0x14140fdb0
 namespace ns_GameScript_mem_ObjectReference_SetValue {
-class Actor;
 class ActorValueInfo;
 class TESFile;
 
-// src: modding community (localized string storage)
-class BGSLocalizedString
-{
-    BSFixedString text;
-};
 
 // src: PC_PDB_2019 (form components)
 class TESFullName
@@ -812,7 +812,6 @@ public:
 };
 
 // src: PC_PDB_2019 (actor value accessor symbols)
-enum ACTOR_VALUE_MODIFIER : int;
 
 class ActorValueOwner
 {
@@ -829,22 +828,7 @@ public:
     virtual void SetActorValue(const ActorValueInfo& info, float value);
 };
 
-// src: RTTI (reference object, event sinks, animation and keyword interfaces)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
 
-private:
-    unsigned int refCount;
-};
-
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
@@ -853,11 +837,6 @@ namespace BGSInventoryListEvent
 struct Event;
 }
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 // src: PC_PDB_2019 (base classes through ActorValueOwner)

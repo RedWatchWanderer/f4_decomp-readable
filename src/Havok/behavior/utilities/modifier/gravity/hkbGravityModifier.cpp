@@ -195,8 +195,6 @@ void hkbGravityModifier::modify(const hkbContext& context, hkbGeneratorOutput& i
 
 // @f4 0x141f50cc0
 namespace ns_hkbGravityModifier_ctor_hkFinishLoadedObjectFlag {
-// src: PC_PDB_2019 141f50cc0 hkbGravityModifier::hkbGravityModifier
-class hkFinishLoadedObjectFlag { public: int m_finishing; };
 class hkbNode {
 public:
   virtual ~hkbNode();

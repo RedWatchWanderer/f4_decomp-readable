@@ -11,10 +11,13 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "shared/TESChildCell.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/PathingCellInfo.h"
+#include "shared/NavMeshInfo.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14074ee50
 namespace ns_NavMeshInfoMap_GetAllNavMeshInfo {
-class BSReadWriteLock;
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock *self);
 extern bool BSTArrayBase_SetAllocSize(BSTArrayBase *self, void *arFunctor,
                           unsigned int auiAllocSize,
@@ -46,9 +49,6 @@ public:
     if (index != ~0u)
       new (static_cast<T *>(data) + index) T(value);
   }
-};
-class BSReadWriteLock {
-  unsigned state[2];
 };
 class ReadLockGuard {
   BSReadWriteLock *lock;
@@ -93,11 +93,6 @@ struct Iterator {
     } while (cur < end && !cur->next);
   }
 };
-class TESForm {
-protected:
-  virtual ~TESForm();
-  char formState[24];
-};
 class BSNavmeshInfoMap {
 public:
   virtual void
@@ -135,18 +130,7 @@ namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
 }
 
-template <class T> struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-private:
-    unsigned char formState[0x18];
-};
 
 class BSNavmeshInfo {
 public:
@@ -715,10 +699,8 @@ void NavMeshInfoMap::RemoveNavMeshInfo(unsigned auiNavMeshID) {
 // @f4 0x14074f7d0
 namespace ns_NavMeshInfoMap_DeleteNavMeshInfo {
 class BSNavmeshInfo;
-class MemoryManager;
 class NavMeshInfoMap;
 class TESFile;
-class TESForm;
 extern void BSReadWriteLock_LockForWrite(BSReadWriteLock *self);
 extern void BSCRC32_GenerateCRC_2(unsigned int &aiCRC, unsigned int auiData,
                           unsigned int aInitialValue);
@@ -746,11 +728,6 @@ struct WriteGuard {
     if (lock)
       BSReadWriteLock_UnlockWrite(lock);
   }
-};
-class TESForm {
-public:
-  virtual ~TESForm();
-  char data[0x18];
 };
 class BSNavmesh {
 public:
@@ -1280,10 +1257,6 @@ public:
     uint32_t uiRefCount;
 };
 
-struct PathingCellInfo {
-    uint32_t uiSpaceID;
-    uint32_t uiCellID;
-};
 
 class PathingCell : public BSPathingCell {
 public:
@@ -1324,7 +1297,6 @@ public:
     unsigned char uiFlags;
 };
 
-class NavMeshInfo;
 
 class NavMeshInfoMap {
 public:
@@ -1537,9 +1509,6 @@ struct BSTSmartPointer {
     T* pPtr;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
 class BSNavmeshInfo {
 public:

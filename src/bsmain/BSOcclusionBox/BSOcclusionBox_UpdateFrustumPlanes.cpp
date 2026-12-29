@@ -5,6 +5,8 @@
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include "stddef.h"
+#include "shared/NiFrustum.h"
+#include "shared/BSTPointDefaultOps.h"
 
 class ScrapHeap {
 public:
@@ -78,11 +80,6 @@ public:
   float m_fScale;
 };
 
-class NiFrustum {
-public:
-  float m_fLeft, m_fRight, m_fTop, m_fBottom, m_fNear, m_fFar;
-  bool m_bOrtho;
-};
 
 class NiCamera {
 public:
@@ -93,7 +90,6 @@ public:
   bool WorldPtToScreenPt3(const NiPoint3 &kPt, float &fBx, float &fBy, float &fBz, float fZeroTolerance) const;
 };
 
-template <class T> class BSTPointDefaultOps {};
 template <class T, class Ops = BSTPointDefaultOps<T> > class BSTPoint2 {
 public:
   T x, y;

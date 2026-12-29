@@ -6,6 +6,8 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <windows.h>
+#include "havok_base.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1416a4b90
 namespace ns_hknpModifierManager_ModifierEntries_ctor {
@@ -72,47 +74,6 @@ Block* hknpModifierManager_ctor(Block* self)
 
 // @f4 0x1416a4cc0
 namespace ns_hknpModifierManager_dtor {
-// src: reasoned (Havok hkReferencedObject: the low 16 bits of the word count references, the high 16 bits hold the
-// memory size, 0 for objects that are not reference counted)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void deleteThisReferencedObject();
-
-    void addReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-        }
-    }
-
-    void removeReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((uint16_t)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union {
-        volatile long memSizeAndRefCount;
-        struct {
-            uint16_t refCount;
-            uint16_t memSize;
-        };
-    };
-};
 
 // An object holding an hkRefPtr<T> at +0x5e8.  src: reasoned
 struct HavokReferenceOwner {
@@ -142,28 +103,17 @@ namespace ns_hknpModifierManager_addModifier {
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
-struct hknpCdBody;
-struct hknpCollisionCache;
 class hknpCollisionDetector;
 class hknpCollisionFilter;
-struct hknpCollisionFlags;
 class hknpConstraintSolver;
 struct hknpCsContactJacInjector;
 class hknpCsJacRange;
 class hknpCsUint8Writer;
 struct hknpIdxRange;
-class hknpModifier;
 class hknpModifierManager;
-class hknpModifierSharedData;
-class hknpShape;
-class hknpSimulationThreadContext;
 struct hknpSolverStep;
 class hknpSolverStepInfo;
 class hknpSolverVelocity;
-class hknpWeldingModifier;
-struct hknpCollisionFlags : public hkFlags<void,int>
-{
-};
 class hknpModifierManager
 {
 public:
@@ -191,12 +141,6 @@ public:
 	hkRefPtr<hknpCollisionFilter> m_collisionFilter;
 	hknpCollisionFlags m_globalBodyFlags;
 	unsigned char m_globalBodyFlagCounts[32];
-};
-class hknpModifier
-{
-public:
-	virtual ~hknpModifier();
-	virtual unsigned int getEnabledFunctions();
 };
 // src: PC_PDB_2019 0x1416a4d30
 void hknpModifierManager::addModifier(hknpCollisionFlags enablingFlags, hknpModifier* __restrict modifier, hknpModifierManager::Priority priority)
@@ -228,16 +172,7 @@ void hknpModifierManager::addModifier(hknpCollisionFlags enablingFlags, hknpModi
 
 // @f4 0x1416a4df0
 namespace ns_hknpModifierManager_removeModifier {
-class hknpModifier
-{
-public:
-    virtual ~hknpModifier();
-    virtual int getEnabledFunctions() const;
-};
 
-struct hknpCollisionFlags : public hkFlags<void, int>
-{
-};
 
 class hknpModifierManager
 {
@@ -326,47 +261,6 @@ void hknpModifierManager_setCollisionDetector(Owner* owner, int i, void* value)
 
 // @f4 0x1416a4ee0
 namespace ns_hknpModifierManager_setCollisionFilter {
-// src: reasoned (Havok hkReferencedObject: the low 16 bits of the word count references, the high 16 bits hold the
-// memory size, 0 for objects that are not reference counted)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void deleteThisReferencedObject();
-
-    void addReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-        }
-    }
-
-    void removeReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((uint16_t)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union {
-        volatile long memSizeAndRefCount;
-        struct {
-            uint16_t refCount;
-            uint16_t memSize;
-        };
-    };
-};
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
 struct LocalHkRefPtr {
@@ -400,15 +294,7 @@ void HavokReferenceOwner::SetReference(hkReferencedObject* pointer)
 
 // @f4 0x1416a5010
 namespace ns_hknpModifierManager_addModifier_uint {
-class hknpModifier
-{
-public:
-    virtual ~hknpModifier();
-};
 
-struct hknpCollisionFlags : public hkFlags<int, int>
-{
-};
 
 class hknpModifierManager
 {

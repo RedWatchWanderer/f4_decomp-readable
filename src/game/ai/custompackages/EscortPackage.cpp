@@ -10,6 +10,8 @@
 #include "BSTArray.h"
 #include "shared/EntryManager.h"
 #include "shared/ManagedObject.h"
+#include "Actor.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140f532e0
 namespace ns_EscortPackage_lambda_3917b636_operator_call {
@@ -219,7 +221,6 @@ void FormLink::EscortActorPackageData_Init(const uint32_t& id, SourceForm* sourc
 namespace ns_EscortActorPackageData_AddEscortedActor {
 // src: PC_PDB_2019 0x140f534b0
 
-class Actor;
 class EscortedActorNode;
 
 // The engine's heap: Allocate is the instance entry point the game's objects use.
@@ -246,13 +247,6 @@ public:
     BSUntypedPointerHandle(const BSUntypedPointerHandle& arRHS) : m_uiHandle(arRHS.m_uiHandle) {}
 };
 
-template <class T, class TUntyped>
-class BSPointerHandle : public TUntyped
-{
-public:
-    BSPointerHandle() : TUntyped() {}
-    BSPointerHandle(const BSPointerHandle& arRHS) : TUntyped(arRHS) {}
-};
 
 class ActorPackageData
 {

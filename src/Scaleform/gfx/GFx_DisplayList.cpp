@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include <string.h>
 #include "shared/ArrData.h"
+#include "shared/MemoryHeap.h"
 
 // @f4 0x142204cc0
 namespace ns_Scaleform_Alg_LowerBound_DepthToIndexContainer {
@@ -371,13 +372,6 @@ void Scaleform_ArrayDataBase_dtor_DepthToIndexMapElem(Object* apArg1)
 
 // @f4 0x142205110
 namespace ns_Scaleform_ArrayDataBase_dtor_DisplayEntry {
-// src: PC_PDB_2019 0x142205110
-class MemoryHeap {
-public:
-  virtual void VS0(); virtual void VS1(); virtual void VS2(); virtual void VS3(); virtual void VS4(); virtual void VS5();
-  virtual void VS6(); virtual void VS7(); virtual void VS8(); virtual void VS9(); virtual void VS10(); virtual void VS11();
-  virtual void Free(void* p);
-};
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 namespace Scaleform { struct RefCountNTSImpl { void Release() const; }; }
 using Scaleform::RefCountNTSImpl;

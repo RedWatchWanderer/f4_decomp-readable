@@ -2,6 +2,8 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include <new>
+#include "shared/BSIntToType.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
 
 class ScrapHeap
 {
@@ -10,11 +12,6 @@ public:
     void Deallocate(void* apMem);
 };
 
-template <int N>
-struct BSIntToType
-{
-    enum { value = N };
-};
 
 namespace BSCRC32
 {
@@ -37,9 +34,6 @@ namespace BSCRC32
 
 extern unsigned char BSTScatterTableKernel_deadbeef_uint_float_BSTScatterTableScrapAllocator[];
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
 
 template <class TKey>
 struct BSTScatterTableDefaultHashPolicy

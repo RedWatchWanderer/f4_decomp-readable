@@ -11,6 +11,8 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "shared/OwnedRef.h"
+#include "NiPointer.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x141c56ec0
 namespace ns_NiParticleSystem_CreateClone {
@@ -1051,14 +1053,6 @@ static inline bool GetAt(NiCloningProcess* map, void* key, NiObject*& value)
     return true;
 }
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 typedef void* NiTListIterator;
 
@@ -1457,18 +1451,6 @@ namespace ns_NiParticleSystem_UpdateSystemTransform {
 class NiUpdateData;
 class NiNode;
 
-class NiPoint3 {
-public:
-    float x, y, z;
-
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
 
 struct NiPoint4 {
     float x, y, z, w;
@@ -1584,10 +1566,6 @@ void CreateNS_NiParticleSystem_Create(void)
 
 // @f4 0x141c58300
 namespace ns_NiPointer_NiPSysModifier_ctor {
-struct RefCounted {
-    void* unk00;
-    long refCount;
-};
 
 struct Holder {
     RefCounted* ptr;

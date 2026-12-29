@@ -11,6 +11,14 @@
 #include "shared/IMenu.h"
 #include "shared/SWFToCodeFunctionHandler.h"
 #include "BSFixedString.h"
+#include "BSTEventSink.h"
+#include "BSReadWriteLock.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/NiColor.h"
+#include "shared/BSStringT.h"
+#include "shared/BSTValueRequestEvent.h"
+#include "BSTEventSource.h"
 
 // @f4 0x140b7a8a0
 namespace ns_MultiActivateManager_ctor {
@@ -114,12 +122,6 @@ public:
     uint8_t pad10[0x20];
 };
 
-// A receiver of one kind of event.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 // A source of one event.  src: PC_PDB_2019 (class name)
 template <class Event>
 class BSTEventSource {
@@ -346,11 +348,6 @@ public:
     char sourceState[0x18];
 };
 
-struct BSReadWriteLock
-{
-    uint32_t writerThread;
-    uint32_t lock;
-};
 
 class MultiActivateManager;
 extern MultiActivateManager* BSTSingletonSDMBase_pinstanceS_MultiActivateManager;
@@ -518,14 +515,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 // Holds a read lock for the lifetime of the object.
 class BSAutoReadLock {
@@ -558,7 +547,6 @@ public:
     T* pObject;
 };
 
-class DynamicMemoryManagementPol;
 
 inline void Free(void* apMemory) { MemoryManager::GetSingleton().Deallocate(apMemory, false); }
 
@@ -609,20 +597,6 @@ public:
 void BSTArrayBase_ctor(uint32_t* apSize);
 void BSTArrayBase_dtor(uint32_t* apSize);
 
-template <class T>
-class BSTArrayIterator : public BSTArrayIteratorBase {
-public:
-    BSTArrayIterator(T* apItem) : pItem(apItem) {}
-
-    T& operator*() const { return *pItem; }
-    BSTArrayIterator& operator++() {
-        ++pItem;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pItem != arOther.pItem; }
-
-    T* pItem;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -872,13 +846,6 @@ void MultiActivateManager::ClearButtons()
 
 // @f4 0x140b7b7b0
 namespace ns_MultiActivateManager_SetButtonArrayIfDifferent {
-class BSReadWriteLock {
-public:
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    volatile long lockValue;
-};
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 
@@ -965,14 +932,6 @@ enum HUDColorTypes {
 enum BackgroundColorTypes {
     kBackgroundColor_Normal = 0,
     kBackgroundColor_HUD = 1,
-};
-// A colour.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class NiColor {
-public:
-    NiColor(float r, float g, float b) : r(r), g(g), b(b) {}
-    float r;
-    float g;
-    float b;
 };
 
 // A display object drawn with the game's shader effects.  src: PC_PDB_2019 (class name)
@@ -1078,12 +1037,6 @@ public:
     uint8_t pad90[0x50];
 };
 
-// A receiver of one kind of event.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 // The names of the game's menus.  src: PC_PDB_2019 (namespace name)
 namespace InterfaceStrings {
@@ -1149,8 +1102,6 @@ MultiActivateMenu::MultiActivateMenu(const UIMessage&)
 
 // @f4 0x140b7c160
 namespace ns_BSTArray_ConstructItems_MultiActivateManager {
-class DynamicMemoryManagementPol;
-template<class C, int Max, class Policy> class BSStringT;
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> ButtonText;
 extern bool BSStringT_char_1_DynamicMemoryManagementPol_Set(ButtonText*, const char*, size_t);
 
@@ -1231,15 +1182,7 @@ struct BSTOptional {
     bool hasValue;
 };
 
-template <class E>
-class BSTValueRequestEvent;
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual int ProcessEvent(const T& a_event, void* a_source) = 0;
-};
 
 template <class T>
 class BSTEventSource {
@@ -1819,8 +1762,6 @@ enum BSEventNotifyControl {
     kStop = 1
 };
 
-template <class Event>
-class BSTEventSource;
 
 // Receives events of one type.  src: RTTI
 template <class Event>

@@ -1,6 +1,7 @@
 // Functions of bsshader/visibility/BSVisDB in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1427b6750
 namespace ns_BSPrecomputedVisibility_BSVisDB_InitSDM {
@@ -263,11 +264,6 @@ public:
     void* data;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 struct BSTSmartPointerIntrusiveRefCount {
     template <class T>

@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include <string.h>
+#include "TESFileContainer.h"
 
 extern char MemoryManager_Instance_cbuffer[];          // cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
@@ -53,7 +54,6 @@ public:
 };
 
 class TESFile;
-class TESFileContainer;
 class TESForm;
 
 

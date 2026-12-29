@@ -23,6 +23,7 @@
 #include "shared/PointerBlockPool.h"
 #include "shared/SlotBlock.h"
 #include "shared/VolInt.h"
+#include "shared/RefPtr.h"
 
 // @f4 0x141c9cb60
 namespace ns_BSMaterialDB_DBTraits_Destroy {
@@ -1983,9 +1984,6 @@ Entry* BSResource_EntryDBTraits_CArgs_ctor_BSMaterialDB_ArgsType(Entry* entry, v
 
 // @f4 0x141c9ec30
 namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSMaterialDB {
-struct RefPtr {
-    void* pointee;
-};
 
 void BSFixedString_ctor_2(RefPtr* self, const RefPtr* rhs);
 

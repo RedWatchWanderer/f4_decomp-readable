@@ -4,15 +4,15 @@
 #include <intrin.h>
 #include <stddef.h>
 #include <stdint.h>
+#include "NiAVObject.h"
+#include "shared/TESDataHandler.h"
 
 // @f4 0x140fb9010
 namespace ns_GrenadeProjectile_UpdateImpl {
-class NiAVObject;
 class hknpBSWorld;
 class Explosion;
 class MagicCaster;
 class BGSCollisionLayer;
-class TESDataHandler;
 class TESObjectCELL;
 class GrenadeProjectile;
 

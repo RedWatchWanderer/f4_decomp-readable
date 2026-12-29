@@ -13,6 +13,7 @@
 #include "shared/OwnedObject.h"
 #include "shared/PoolEntry.h"
 #include "shared/PoolOwner.h"
+#include "shared/ScatterEntry.h"
 
 // @f4 0x140cfc8e0
 namespace ns_BGSCellNumericIDArrayMap_dtor {
@@ -866,7 +867,6 @@ void BSTScatterTableBase_KillTable_uint_BSTArray_BSContainer_HashMapDeleter(Tabl
 
 // @f4 0x140cfdac0
 namespace ns_BSTScatterTableBase_KillTable_BGSCellNumericIDArrayMap_BSContainer {
-struct OwnedObject;
 struct PoolEntry;
 struct PoolEntryObject;
 
@@ -1899,12 +1899,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint32_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 // src: modding community
 struct BSTScatterTable;
@@ -1998,12 +1992,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint32_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 // src: modding community
 struct BSTScatterTable;
@@ -2155,12 +2143,6 @@ void Table::BSTScatterTableBase_RemoveAtImpl_uint_BSTArray(const uint32_t& a_key
 
 // @f4 0x140cfef60
 namespace ns_BSTScatterTableKernel_SetAt_BSTArray_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -2212,12 +2194,6 @@ bool BSTScatterTableKernel_SetAt_BSTArray_BSTScatterTableHeapAllocator(ScatterTa
 
 // @f4 0x140cff0b0
 namespace ns_BSTScatterTableKernel_SetAt_BGSCellNumericIDArrayMap_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

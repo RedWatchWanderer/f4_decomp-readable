@@ -36,6 +36,24 @@
 #include "shared/ReferenceHandle.h"
 #include "shared/ScriptObjectRef.h"
 #include "shared/Shared.h"
+#include "shared/Form.h"
+#include "MemoryManager.h"
+#include "shared/BSStorage.h"
+#include "shared/EffectSetting.h"
+#include "shared/BGSObjectInstance.h"
+#include "shared/BGSEquipIndex.h"
+#include "NiPoint3.h"
+#include "NiPoint3A.h"
+#include "NiTransform.h"
+#include "shared/TESModel.h"
+#include "shared/TESObjectWEAP.h"
+#include "NiAVObject.h"
+#include "shared/BGSObjectInstanceT.h"
+#include "BSPointerHandle.h"
+#include "shared/BSStaticStringT.h"
+#include "shared/HandleManager.h"
+#include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141386200
 namespace ns_BGSActorBindings_lambda_3917b636_operator_call {
@@ -336,7 +354,6 @@ bool TargetPair::GameScript_AttachAshPileFunctor_SaveImpl(ConditionList* list)
 
 // @f4 0x141386e80
 namespace ns_GameScript_AttachAshPileFunctor_LoadImpl {
-struct BSStorage;
 
 struct BSPointerHandle {
     unsigned int handle;
@@ -432,11 +449,6 @@ extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_GameVM;
 // src: PDB 1.10.155  GameScript::ReadFormIDFromSave
 extern bool GameScript_ReadFormIDFromSave(void* apStorage, unsigned int* apFormID);
 
-// src: PDB 1.10.155  TESForm::GetFormByNumericID
-struct TESForm {
-    unsigned char pad[0x1a];
-    unsigned char cFormType;
-};
 extern TESForm* TESForm_GetFormByNumericID(unsigned int aFormID);
 
 // src: PDB 1.10.155  BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >
@@ -643,14 +655,12 @@ bool GameScript_mem_Actor_DispelSpell(void* parent, void* category, const Source
 
 // @f4 0x141387560
 namespace ns_GameScript_mem_Actor_HasMagicEffect {
-struct EffectSetting;
 
 // The magic-target part of an actor (at +0x110).
 struct MagicTarget {
     bool HasEffect(EffectSetting* effect);
 };
 
-struct Actor;
 
 // A cached string handle (one pointer).
 struct CachedString {
@@ -1066,11 +1076,6 @@ public:
     BGSBodyPart* GetBodyPart(BGSBodyPartDefs::LIMB_ENUM aeLimb) const;
 };
 
-struct BGSObjectInstance
-{
-    void* pObject;
-    void* pInstanceData;
-};
 
 class HitData
 {
@@ -1094,7 +1099,6 @@ extern "C" BGSBodyPartData* Actor_GetBodyPartData(const Actor* apActor);
 extern "C" BGSBodyPart* BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(const BGSBodyPartData* apData, BGSBodyPartDefs::LIMB_ENUM aeLimb);
 extern "C" void Actor_DismemberLimbs(Actor* apActor, const HitData& arHitData, const BGSObjectInstance& arWeapon, BGSBodyPartDefs::CAUSE_OF_DEATH aeCause, bool abExplode, bool abForce, bool abBlood);
 
-class TESForm;
 
 extern const char* pLimbEnumNames[];
 extern "C" void HitData_ctor(HitData* aData);
@@ -1956,10 +1960,8 @@ class ActorCause;
 class BGSAnimationSequencer;
 struct BGSBehaviorRootData;
 class BGSDialogueBranch;
-class BGSEquipIndex;
 class BGSEquipSlot;
 class BGSLocation;
-class BGSObjectInstance;
 class BGSOutfit;
 class BGSScene;
 enum BIPED_OBJECT;
@@ -1971,17 +1973,11 @@ class Explosion;
 enum IO_TASK_PRIORITY;
 enum ITEM_REMOVE_REASON;
 class MagicCaster;
-class MagicTarget;
 class NiNode;
-class NiPoint3;
-class NiPoint3A;
-class NiTransform;
 class Projectile;
 enum RESET_3D_FLAGS;
 class TESActorBase;
 class TESContainer;
-class TESModel;
-class TESObjectWEAP;
 class TESPackage;
 class TESRace;
 class TESTopicInfo;
@@ -1989,10 +1985,8 @@ class TargetEntry;
 class TrapData;
 class TrapEntry;
 class ExtraDataList;
-class NiAVObject;
 class TESObjectCELL;
 class TESBoundObject;
-class BSFixedString;
 namespace BGSInventoryItem
 {
     class Stack;
@@ -2001,10 +1995,7 @@ namespace MagicSystem
 {
     enum CastingSource;
 }
-template <class T0> class BGSObjectInstanceT;
-template <class T0, class T1> class BSPointerHandle;
 template <class T0> class BSScrapArray;
-template <int I0> class BSStaticStringT;
 template <class T0, template <class> class T1> class BSTSmartPointer;
 template <class T0> struct BSTSmartPointerIntrusiveRefCount;
 template <int I0, int I1> class BSUntypedPointerHandle;
@@ -2924,12 +2915,7 @@ public:
     uint32_t handle;
 };
 
-template <class T, class U>
-class BSPointerHandle : public U
-{
-};
 
-class BSStorage;
 
 class TESForm
 {
@@ -3580,7 +3566,6 @@ public:
     BSPointerHandle(const BSPointerHandle& other) : handle(other.handle) {}
 };
 
-class HandleManager {};
 
 template<class T, class M>
 class BSPointerHandleManagerInterface {
@@ -4888,10 +4873,8 @@ class BGSAnimationSequencer;
 struct BGSBehaviorRootData;
 class BGSDecalGroup;
 class BGSDialogueBranch;
-class BGSEquipIndex;
 class BGSEquipSlot;
 class BGSLocation;
-class BGSObjectInstance;
 class BGSOutfit;
 class BGSScene;
 enum BIPED_OBJECT;
@@ -4904,30 +4887,20 @@ class Explosion;
 enum IO_TASK_PRIORITY;
 enum ITEM_REMOVE_REASON;
 class MagicCaster;
-class MagicTarget;
 class NiNode;
-class NiPoint3;
-class NiPoint3A;
-class NiTransform;
 class Projectile;
 enum RESET_3D_FLAGS;
 class TESActorBase;
 class TESContainer;
-class TESModel;
-class TESObjectWEAP;
 class TESPackage;
 class TESRace;
 class TESTopicInfo;
 class TargetEntry;
 class TrapData;
 class TrapEntry;
-class hkVector4f;
-struct hknpBodyId;
 class ExtraDataList;
-class NiAVObject;
 class TESObjectCELL;
 class TESBoundObject;
-class BSFixedString;
 namespace BGSInventoryItem
 {
     class Stack;
@@ -4936,10 +4909,7 @@ namespace MagicSystem
 {
     enum CastingSource;
 }
-template <class T0> class BGSObjectInstanceT;
-template <class T0, class T1> class BSPointerHandle;
 template <class T0> class BSScrapArray;
-template <int I0> class BSStaticStringT;
 template <class T0, template <class> class T1> class BSTSmartPointer;
 template <class T0> struct BSTSmartPointerIntrusiveRefCount;
 template <int I0, int I1> class BSUntypedPointerHandle;
@@ -5144,7 +5114,6 @@ void GameScript_BindActorTypeToScript(void** owner)
 
 // @f4 0x14138c960
 namespace ns_GameScript_BindActorToScript {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
@@ -6410,7 +6379,6 @@ namespace BSScript {
 class IVirtualMachine;
 }
 
-class TESObjectREFR;
 class MagicItem
 {
 };
@@ -6697,18 +6665,14 @@ class IVirtualMachine;
 class ActorCause;
 class BGSAnimationSequencer;
 class BGSDialogueBranch;
-class BGSEquipIndex;
 class BGSEquipSlot;
 class BGSLocation;
-class BGSObjectInstance;
 class BGSOutfit;
 class BGSScene;
 enum BIPED_OBJECT;
 class DialogueResponse;
 enum ITEM_REMOVE_REASON;
 class MagicCaster;
-class MagicTarget;
-class NiPoint3;
 enum RESET_3D_FLAGS;
 class TESPackage;
 class TESTopicInfo;
@@ -6725,7 +6689,6 @@ namespace MagicSystem
 {
     enum CastingSource;
 }
-template <class T0, class T1> class BSPointerHandle;
 template <class T0, template <class> class T1> class BSTSmartPointer;
 template <class T0> struct BSTSmartPointerIntrusiveRefCount;
 template <int I0, int I1> class BSUntypedPointerHandle;
@@ -6947,10 +6910,8 @@ class BGSAnimationSequencer;
 struct BGSBehaviorRootData;
 class BGSDecalGroup;
 class BGSDialogueBranch;
-class BGSEquipIndex;
 class BGSEquipSlot;
 class BGSLocation;
-class BGSObjectInstance;
 class BGSOutfit;
 class BGSScene;
 enum BIPED_OBJECT;
@@ -6964,11 +6925,7 @@ class Explosion;
 enum IO_TASK_PRIORITY;
 enum ITEM_REMOVE_REASON;
 class MagicCaster;
-class MagicTarget;
 class NiNode;
-class NiPoint3;
-class NiPoint3A;
-class NiTransform;
 enum POWER_ATTACK_TYPE;
 class PackageLocation;
 class Projectile;
@@ -6976,8 +6933,6 @@ enum RESET_3D_FLAGS;
 class TESActorBase;
 class TESContainer;
 class TESFaction;
-class TESModel;
-class TESObjectWEAP;
 class TESPackage;
 class TESRace;
 class TESTopicInfo;
@@ -6985,14 +6940,10 @@ class TargetEntry;
 class TrapData;
 class TrapEntry;
 class bhkCharacterController;
-class hkVector4f;
-struct hknpBodyId;
 class Actor;
 class ExtraDataList;
-class NiAVObject;
 class TESObjectCELL;
 class TESBoundObject;
-class BSFixedString;
 namespace BGSInventoryItem
 {
     class Stack;
@@ -7001,10 +6952,7 @@ namespace MagicSystem
 {
     enum CastingSource;
 }
-template <class T0> class BGSObjectInstanceT;
-template <class T0, class T1> class BSPointerHandle;
 template <class T0> class BSScrapArray;
-template <int I0> class BSStaticStringT;
 template <class T0, int I1> class BSTSmallArray;
 template <class T0, template <class> class T1> class BSTSmartPointer;
 template <class T0> struct BSTSmartPointerIntrusiveRefCount;
@@ -8091,11 +8039,6 @@ bool BGSActorBindings_lambda_7131fb53_helper_func_cdecl(void* item)
 
 // @f4 0x141391b60
 namespace ns_BSScript_Internal_CreateVarFromValue_SpellItem {
-// A pooled string handle.
-struct BSFixedString
-{
-    const char* data;                // 0x00
-};
 
 // Returns the handle's text.
 const char* BSFixedString_QString(const BSFixedString* string);
@@ -9278,14 +9221,6 @@ void __fastcall Self::ApplyValue(void* key, Ctx* ctx, Target* tgt) {
 
 // @f4 0x141393850
 namespace ns_BGSActorBindings_lambda_6051f975_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -12856,7 +12791,6 @@ Obj* BSScript_NativeFunction2_Actor_void_float_float_scalar_deleting_dtor(Obj* s
 
 // @f4 0x14139ac80
 namespace ns_BSScript_NativeFunction2_Actor_void_float_bool_scalar_deleting_dtor {
-struct MemoryManager;
 struct Resource;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;

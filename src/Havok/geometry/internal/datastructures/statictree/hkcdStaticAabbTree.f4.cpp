@@ -19,43 +19,6 @@ public:
     virtual void bufFree(void* p, int elemSize);
 };
 
-class hkLifoAllocator : public hkMemoryAllocator {
-public:
-    void* m_impl;
-    int m_slabSize;
-    void* m_cur;
-    void* m_end;
-    void* m_firstNonLifoEnd;
-
-protected:
-    void* allocateFromNewSlab(int numBytes);
-    void slowBlockFree(void* p, int numBytesAligned);
-
-public:
-    __forceinline void* fastBlockAlloc(int numBytesIn)
-    {
-        int numBytes = (numBytesIn + 15) & ~15;
-        void* cur = m_cur;
-        void* next = static_cast<char*>(cur) + numBytes;
-        if (numBytes <= m_slabSize && next <= m_end) {
-            m_cur = next;
-            return cur;
-        }
-        return allocateFromNewSlab(numBytes);
-    }
-
-    __forceinline void fastBlockFree(void* p, int numBytesIn)
-    {
-        int numBytes = (numBytesIn + 15) & ~15;
-        if (numBytesIn <= m_slabSize &&
-            static_cast<char*>(p) + numBytes == static_cast<char*>(m_cur) &&
-            m_firstNonLifoEnd != p) {
-            m_cur = p;
-        } else {
-            slowBlockFree(p, numBytes);
-        }
-    }
-};
 
 struct hkContainerHeapAllocator {
     struct Allocator : public hkMemoryAllocator {};
@@ -69,18 +32,6 @@ __forceinline hkMemoryAllocator& hkContainerHeapAllocator::get() const
     return hkContainerHeapAllocator_s_alloc;
 }
 
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    __forceinline hkArrayBase()
-        : m_data(nullptr), m_size(0), m_capacityAndFlags(static_cast<int>(0x80000000u))
-    {
-    }
-};
 
 template <typename T, typename Allocator = hkContainerHeapAllocator>
 class hkArray : public hkArrayBase<T> {
@@ -125,39 +76,8 @@ public:
     }
 };
 
-class hkVector4f {
-public:
-    __m128 m_quad;
 
-    __forceinline void operator=(const hkVector4f& o) { m_quad = o.m_quad; }
-};
 
-class hkSimdFloat32 {
-public:
-    __m128 m_real;
-
-    __forceinline void operator=(const hkSimdFloat32& o) { m_real = o.m_real; }
-};
-
-class hkAabb {
-public:
-    hkVector4f m_min;
-    hkVector4f m_max;
-
-    __forceinline void operator=(const hkAabb& other)
-    {
-        m_min.m_quad = other.m_min.m_quad;
-        m_max.m_quad = other.m_max.m_quad;
-    }
-    __forceinline void getCenter(hkVector4f& c) const
-    {
-        c.m_quad = _mm_mul_ps(_mm_add_ps(m_min.m_quad, m_max.m_quad), g_vectorfConstants_18_m128_f32_0);
-    }
-    __forceinline void getHalfExtents(hkVector4f& he) const
-    {
-        he.m_quad = _mm_mul_ps(_mm_sub_ps(m_max.m_quad, m_min.m_quad), g_vectorfConstants_18_m128_f32_0);
-    }
-};
 
 namespace hkcdTreeQueriesStacks {
     template <int N, typename T>
@@ -513,31 +433,6 @@ hkLocalArray<hkcdSlotPairStorage6>::hkLocalArray(int capacity)
 namespace ns_hkLocalArray_dtor_DefaultTreeStorage6 {
 extern "C" void* (__stdcall* imp_TlsGetValue)(unsigned long dwTlsIndex);   // TlsGetValue import
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter TLS slot
-class hkLifoAllocator {
-public:
-    virtual ~hkLifoAllocator();
-    void fastBlockFree(void* p, int numBytesIn) {
-        int numBytes = (numBytesIn + 15) & ~15;
-        if (numBytesIn <= m_slabSize && (static_cast<char*>(p) + numBytes == m_cur) && (m_firstNonLifoEnd != p))
-            m_cur = p;
-        else
-            slowBlockFree(p, numBytes);
-    }
-protected:
-    void slowBlockFree(void* p, int numBytes);
-public:
-    void* m_impl;              // 08
-    int m_slabSize;            // 10
-    void* m_cur;               // 18
-    void* m_end;               // 20
-    void* m_firstNonLifoEnd;   // 28
-};
-class hkMemoryRouter {
-public:
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(imp_TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-    hkLifoAllocator& stack() { return m_stack; }
-    hkLifoAllocator m_stack;
-};
 
 class hkMemoryAllocator {
 public:
@@ -549,45 +444,6 @@ public:
 };
 extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-struct hkResult { hkResult() {} hkResult(int e) : m_enum(e) {} int m_enum; };
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
-struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };   // hkContainerTempAllocator::s_alloc
-struct hkContainerTempAllocator { static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; } };
-template <typename T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    void clear() { m_size = 0; }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T> {
-public:
-    hkResult reserve(int n) {
-        const int cap = this->getCapacity();
-        if (cap < n) {
-            int cc = (n < 2 * cap) ? 2 * cap : n;
-            return hkArrayUtil::_reserve(Allocator::get(), this, cc, sizeof(T));
-        }
-        return hkResult(0);
-    }
-    ~hkArray() {
-        this->m_size = 0;
-        releaseMemory();
-    }
-    void releaseMemory() {
-        if ((this->m_capacityAndFlags & hkArrayBase<T>::DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get().bufFree(this->m_data, this->getCapacity() * sizeof(T));
-        this->m_data = 0;
-        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-    }
-};
 template <class T>
 inline void hkDeallocateStack(T* p, int n) {
     hkMemoryRouter::getInstance().stack().fastBlockFree(p, (n * static_cast<int>(sizeof(T)) + 127) & ~127);

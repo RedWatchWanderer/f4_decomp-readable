@@ -18,23 +18,24 @@
 #include "shared/BSAudioManager.h"
 #include "shared/BSISoundOutputModel.h"
 #include "shared/IMenu.h"
+#include "shared/BSGFxShaderFXTarget.h"
+#include "shared/BSISoundDescriptor.h"
+#include "BSSoundHandle.h"
+#include "MemoryManager.h"
+#include "shared/BSInputEventUser.h"
+#include "BSTSingletonImplicit.h"
+#include "TESObjectREFR.h"
+#include "shared/TESObjectWEAP.h"
 
 // @f4 0x14129c0b0
 namespace ns_LockpickingMenu_ctor {
 class BGSReverbParameters;
 class BGSSoundDescriptorForm;
-class BSAudio;
-class BSAudioManager;
-class BSGFxShaderFXTarget;
-class BSISoundDescriptor;
-class BSISoundOutputModel;
 class BSScaleformManager;
-class BSSoundHandle;
 
 class GameMenuBase;
 class HUDModeType;
 class IMenu;
-class MemoryManager;
 class UIMessageQueue;
 extern void AppResourceCaching_Pause();
 extern bool BSScaleformManager_LoadMovie(BSScaleformManager *self, class IMenu &arMenu,
@@ -120,12 +121,6 @@ class SWFToCodeFunctionHandler {
 public:
   virtual ~SWFToCodeFunctionHandler();
 };
-class BSInputEventUser {
-  bool enabled;
-
-public:
-  virtual ~BSInputEventUser();
-};
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 protected:
   Value menuObj;
@@ -168,10 +163,6 @@ struct NiPoint3 {
 extern NiMatrix3 NiMatrix3_IDENTITY;
 extern NiPoint3 NiPoint3_ZERO;
 extern float fLockMaxAngle_uValue_str, fPickMaxAngle_uValue_str;
-class BSSoundHandle {
-public:
-  unsigned id, state;
-};
 extern BSSoundHandle BSSoundHandle_NullHandle;
 extern BSScaleformManager *BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 extern UIMessageQueue *BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
@@ -203,11 +194,6 @@ public:
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, n, 16, true);
   }
 };
-class BSISoundDescriptor {};
-class BSISoundOutputModel {
-public:
-  virtual ~BSISoundOutputModel();
-};
 struct SoundForm {
   virtual ~SoundForm();
   char data[24];
@@ -218,8 +204,6 @@ public:
   BSISoundDescriptor sound;
 };
 class BGSReverbParameters : public SoundForm, public BSISoundOutputModel {};
-class BSAudioManager {};
-class BSAudio : public BSAudioManager {};
 struct NiNodePtr {
   NiNode *ptr;
   NiNodePtr() : ptr(0) {}
@@ -368,12 +352,6 @@ public:
     REFR_LOCK* pLock;
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 class BGSDefaultObjectManager : public BSTSingletonImplicit<BGSDefaultObjectManager>
 {
@@ -551,7 +529,6 @@ struct ModelHandle {
 };
 
 class TESBoundObject;
-class TESObjectREFR;
 struct BGSDefaultObjectManager {
     char precedingObjects[0x48];
     TESBoundObject *skeletonKey;
@@ -826,7 +803,6 @@ class TESBoundObject : public TESForm
 {
 };
 
-class TESObjectWEAP;
 struct INSTANCE_FILTER;
 
 struct REFR_LOCK
@@ -951,12 +927,6 @@ public:
     bool bCrime;
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 class BGSStoryEventManager : public BSTSingletonImplicit<BGSStoryEventManager>
 {

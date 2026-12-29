@@ -14,6 +14,10 @@
 #include "BSPathingLocation.h"
 #include "shared/NavmeshSearchEdgeLengthFilter.h"
 #include "shared/NavmeshSearchLedgeFilter.h"
+#include "BSScrapArray.h"
+#include "shared/INavmeshSearchFilterSet.h"
+#include "shared/BSPathingLockData.h"
+#include "shared/BSPathingActorAttributes.h"
 
 // @f4 0x14078d480
 namespace ns_NavMeshSearchSLPoint_FindStraightLinePath {
@@ -76,7 +80,6 @@ struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
     }
     unsigned __int64 Key() const { return (mesh->GetID() << 16) | triangle; }
 };
-class BSScrapArrayAllocator;
 class BSTSmallArrayHeapAllocatorCore;
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase *self, BSTArrayAllocatorFunctor<BSScrapArrayAllocator> &arFunctor, unsigned auiReserveSize, unsigned auiElemSize);
 extern void BSTArrayBase_ctor(BSTArrayBase *self);
@@ -86,13 +89,6 @@ extern void BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCo
 extern void BSTSmallArrayHeapAllocatorCore_Deallocate(BSTSmallArrayHeapAllocatorCore *self);
 extern void BSTArray_dtor_BSNavmesh_256(void *self);
 extern float real_3f800000;
-class BSScrapArrayAllocator {
-  public:
-    void *heap;
-    void *data;
-    unsigned capacity;
-    void Deallocate() { BSScrapArrayAllocator_Deallocate(this); }
-};
 template <class T> class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
   public:
     BSScrapArray(unsigned reserve, unsigned elemSize) {
@@ -185,10 +181,6 @@ class PathingRequestSafeStraightLine : public BSPathingRequest {
     float fMinDistance;
     float fMaxDistance;
 };
-class INavmeshSearchFilterSet {
-  public:
-    virtual ~INavmeshSearchFilterSet();
-};
 class BSNavmeshSearchFilters : public INavmeshSearchFilterSet {
   public:
     BSNavmeshSearchFilters(const BSPathingRequest &arRequest, const BSScrapArray<const BSNavmeshInfo *> &arHighLevelSolution,
@@ -278,7 +270,6 @@ namespace ns_NavMeshSearchSLPoint_CheckPointOnGoalCircle {
 
 
 class BSNavmeshInfo;
-class BSPathingLockData;
 template <class T> class BSScrapArray;
 struct BSFastNavmeshEdgeHandle;
 
@@ -355,17 +346,6 @@ public:
     float fNormalizedSpeedAtGoal;
 };
 
-// src: PC_PDB_2019
-class BSPathingActorAttributes
-{
-public:
-    float fRadius;
-    float fHeight;
-    float fFloatHeight;
-    void* spLockData;
-    unsigned int uiData;
-    unsigned char ucTraversalFlags;
-};
 
 // src: PC_PDB_2019
 class PathingRequestSafeStraightLine

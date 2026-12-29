@@ -4,6 +4,9 @@
 #include "BSTArray.h"
 #include "NiObject.h"
 #include <new>
+#include "NiPointer.h"
+#include "NiAVObject.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141cf9fe0
 namespace ns_BSMasterParticleSystem_CreateObject {
@@ -71,18 +74,8 @@ namespace ns_BSMasterParticleSystem_ctor {
 // src: PC_PDB_2019 0x141cfa070 (function name)
 // src: PDB 1.10.155 (class, member and parameter names, the class constants, layouts)
 
-template <class T>
-class NiPointer;
-class NiAVObject;
 class NiParticles;
 
-// src: PDB 1.10.155 (the array over the shared BSTArray.h base types and its default constructor)
-template <class T, class BlockAllocator>
-class BSTArray : protected BlockAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-};
 
 // src: PDB 1.10.155 (the constructor and its parameter, the virtual destructor); a private stand-in until include/
 // has it
@@ -136,14 +129,8 @@ BSMasterParticleSystem::BSMasterParticleSystem()
 // @f4 0x141cfa180
 namespace ns_BSMasterParticleSystem_UpdateDownwardPass {
 class NiCamera;
-class NiAVObject;
 class NiParticles;
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {

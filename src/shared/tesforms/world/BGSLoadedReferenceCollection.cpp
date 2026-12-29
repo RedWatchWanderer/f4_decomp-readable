@@ -23,6 +23,10 @@
 #include "shared/SetTable.h"
 #include "shared/SortList.h"
 #include "shared/Sorter.h"
+#include "shared/Bucket.h"
+#include "NiPoint3A.h"
+#include "BaseFormComponent.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x140379940
 namespace ns_BGSLoadedReferenceCollection_lambda_3763db3e_ctor {
@@ -526,11 +530,6 @@ extern __declspec(thread) int etMemContextS;
 
 class TESObjectREFR;
 
-// src: PDB 1.10.155
-struct NiPoint3A
-{
-    float x, y, z, w;
-};
 
 // src: PDB 1.10.155
 struct OBJ_REFR
@@ -540,18 +539,6 @@ struct OBJ_REFR
     TESObjectREFR* pObjectReference; // 0x20
 };
 
-// The form vtable, base component slots.  src: CommonLibF4
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual uint32_t GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void CopyComponent(BaseFormComponent* apCopy, void* apOwner);
-    virtual void CopyComponent(BaseFormComponent* apCopy);
-};
 
 // The in-game flags of a form; bit 0x20 marks a reference the collection tracks as an
 // attraction.  src: PDB 1.10.155 (16-bit flags member at 0x18)
@@ -865,7 +852,6 @@ void* BGSLoadedReferenceCollection_GetFormTypeMap(char* self, int32_t idx) {
 namespace ns_BGSLoadedReferenceCollection_EnumTeleportDoorsCloseToPoint {
 // src: PC_PDB_2019 0x14037a860
 
-class TESObjectREFR;
 
 typedef bool (*BGSEnumRefFunc)(TESObjectREFR* apRef, __int64 aiData);
 
@@ -1090,12 +1076,6 @@ public:
     void* a350;
 };
 
-template <class T>
-class BSTSingletonImplicit : public Base
-{
-public:
-    static T& QInstance();
-};
 
 class Sub : public Base
 {
@@ -2994,11 +2974,6 @@ void BSTScatterTableBase_Rehash_BSTScatterTableTraits_uint_BSPointerHandle_TESOb
 
 // @f4 0x14037cfc0
 namespace ns_BSTHashMapBase_Remove_uint {
-struct Bucket
-{
-    uint32_t key;
-    Bucket* next;
-};
 
 struct FormIdSet
 {

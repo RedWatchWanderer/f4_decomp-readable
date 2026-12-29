@@ -4,6 +4,7 @@
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hknpCollision2DFastProcessUtil
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141910ba0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -17,95 +18,13 @@ namespace ns_hknpCollision2DFastProcessUtil_store4PointsAndDistances {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hknpCollision2DFastProcessUtil
 
 class hkRefCountedProperties;
-class hknpMaterial;
-struct hknpManifoldCollisionCache;
 
-// src: PC_PDB_2019 (havok/source/physics/physics/collide/dispatch/hknpcollisiondispatchtype.h:15)
-struct hknpCollisionDispatchType
-{
-    enum Enum {};
-};
 
-// src: PC_PDB_2019 (havok/source/physics/physics/collide/shape/hknpshape.h:45, size 0x30)
-class hknpShape : public hkReferencedObject
-{
-public:
-    enum FlagsEnum {};
-    hkFlags<hknpShape::FlagsEnum, unsigned short> m_flags;          // 0x10
-    unsigned char m_numShapeKeyBits;                                 // 0x12
-    hkEnum<hknpCollisionDispatchType::Enum, unsigned char> m_dispatchType; // 0x13
-    float m_convexRadius;                                            // 0x14
-    unsigned __int64 m_userData;                                     // 0x18
-    hkRefCountedProperties* m_properties;                            // 0x20
-    unsigned char pad_0028[0x8];
-};
 
-// src: PC_PDB_2019 (havok/source/geometry/internal/types/hkcdmanifold4.h:19, size 0x80)
-struct hkcdManifold4
-{
-    int m_numPoints;        // 0x0
-    float m_minimumDistance; // 0x4
-    hkVector4f m_normal;    // 0x10
-    hkVector4f m_weldNormal; // 0x20
-    float m_distances[4];   // 0x30
-    hkVector4f m_positions[4]; // 0x40
-};
 
-// src: PC_PDB_2019 (havok/source/physics/physics/collide/narrowphase/hknpmanifold.h:17)
-struct hknpManifoldBase : public hkcdManifold4
-{
-    enum ManifoldType {};
-};
 
-// src: PC_PDB_2019 (havok/source/physics/physics/collide/narrowphase/hknpmanifold.h:39, size 0x100)
-template<int V0> struct hknpPaddedManifold : public hknpManifoldBase
-{
-    hkVector4f m_gskPosition;                                           // 0x80
-    hkEnum<hknpManifoldBase::ManifoldType, unsigned char> m_manifoldType; // 0x90
-    unsigned char m_useIncreasedIterations;                             // 0x91
-    unsigned char m_isNewSurface;                                       // 0x92
-    unsigned char m_isNewManifold;                                      // 0x93
-    int m_numVerticesOfQuad;                                            // 0x94
-    const hknpMaterial* m_materialB;                                    // 0x98
-    unsigned int m_shapeKeyA;                                           // 0xa0
-    unsigned int m_shapeKeyB;                                           // 0xa4
-    hknpManifoldCollisionCache* m_collisionCache;                       // 0xa8
-    hknpManifoldCollisionCache* m_collisionCacheInMainMemory;           // 0xb0
-    hkVector4f m_comAOffset;                                            // 0xc0
-    hkVector4f m_comBOffset;                                            // 0xd0
-    hkVector4f m_invInertiaAndMassFactorA;                              // 0xe0
-    hkVector4f m_invInertiaAndMassFactorB;                              // 0xf0
-};
 
-// src: PC_PDB_2019 (havok/source/physics/physics/collide/narrowphase/hknpmanifold.h:124, size 0x100)
-struct hknpManifold : public hknpPaddedManifold<0>
-{
-};
 
-// src: PC_PDB_2019 (hknpfullmanifoldutil.h:27, hknpfullmanifoldutil.inl:545-630, size 0x450)
-struct hknpManifoldUtilVertices
-{
-    inline void getVertexWs(int index, hkVector4f& vertexOut) const
-    {
-        hkSimdFloat32 u; u.load<1>(&m_verticesABB_u[index]);
-        hkSimdFloat32 v; v.load<1>(&m_verticesABB_v[index]);
-        vertexOut.setAddMul(m_pos0Ws, m_uAxisWs, u);
-        vertexOut.addMul(m_vAxisWs, v);
-    }
-
-    hkVector4f m_normalWs;                       // 0x0
-    hkVector4f m_uAxisWs;                        // 0x10
-    hkVector4f m_vAxisWs;                        // 0x20
-    hkVector4f m_pos0Ws;                         // 0x30
-    hkSimdFloat32 m_minDistance;                 // 0x40
-    hkVector4f m_distancesB[5];                  // 0x50
-    hkVector4fComparison m_isValid[12];          // 0xa0
-    __declspec(align(16)) float m_distancesABB[48]; // 0x160
-    hk4xVector2f m_verticesB[5];                 // 0x220
-    __declspec(align(16)) float m_verticesABB_u[48]; // 0x2c0
-    __declspec(align(16)) float m_verticesABB_v[48]; // 0x380
-    int m_debugNumContactPoints;                 // 0x440
-};
 
 // src: PC_PDB_2019 0x141910ba0 (hknpcollision2dfastprocessutil.inl:231)
 void hknpCollision2DFastProcessUtil_store4PointsAndDistances(
@@ -172,60 +91,6 @@ namespace ns_hknpFullManifoldUtil_build2dVertices {
 #define HK_DISABLE_OLD_VECTOR4_INTERFACE
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #define HK_DISABLE_MATH_CONSTRUCTORS
-// Shared declarations for the manifold helpers that collide() inlines.
-// src: PC_PDB_2019 (hknpfullmanifoldutil.h:27, hknpfullmanifoldutil.inl:545-630; layout and signatures from the PDB)
-struct hknpManifoldUtilVertices
-{
-    __forceinline hkSimdFloat32 getDistance(int index) const
-    {
-        hkSimdFloat32 d; d.load<1>(&m_distancesABB[index]);
-        return d;
-    }
-    __forceinline void getVertexWs(int index, hkVector4f& vertexOut) const
-    {
-        hkSimdFloat32 u; u.load<1>(&m_verticesABB_u[index]);
-        hkSimdFloat32 v; v.load<1>(&m_verticesABB_v[index]);
-        vertexOut.setAddMul(m_pos0Ws, m_uAxisWs, u);
-        vertexOut.addMul(m_vAxisWs, v);
-    }
-    __forceinline void set4VerticesAbb(int index, const hk4xVector2f& v)
-    {
-        v.m_x.store<4>(&m_verticesABB_u[index]);
-        v.m_y.store<4>(&m_verticesABB_v[index]);
-    }
-    __forceinline void get4VerticesAbb(int index, hk4xVector2f& v)
-    {
-        v.m_x.load<4>(&m_verticesABB_u[index]);
-        v.m_y.load<4>(&m_verticesABB_v[index]);
-    }
-    __forceinline hkSimdFloat32 distanceBetweenSqrd(int indexA, int indexB) const
-    {
-        hkSimdFloat32 uB; uB.load<1>(&m_verticesABB_u[indexB]);
-        hkSimdFloat32 uA; uA.load<1>(&m_verticesABB_u[indexA]);
-        hkSimdFloat32 vA; vA.load<1>(&m_verticesABB_v[indexA]);
-        hkSimdFloat32 du = uA - uB;
-        hkSimdFloat32 vB; vB.load<1>(&m_verticesABB_v[indexB]);
-        hkSimdFloat32 dv = vA - vB;
-        return dv * dv + du * du;
-    }
-    __forceinline int vertexIsValid(int index) const
-    {
-        return reinterpret_cast<const int*>(m_isValid)[index];
-    }
-
-    hkVector4f m_normalWs;   // 0x0
-    hkVector4f m_uAxisWs;   // 0x10
-    hkVector4f m_vAxisWs;   // 0x20
-    hkVector4f m_pos0Ws;   // 0x30
-    hkSimdFloat32 m_minDistance;   // 0x40
-    hkVector4f m_distancesB[5];   // 0x50
-    hkVector4fComparison m_isValid[12];   // 0xa0
-    __declspec(align(16)) float m_distancesABB[48];   // 0x160
-    hk4xVector2f m_verticesB[5];   // 0x220
-    __declspec(align(16)) float m_verticesABB_u[48];   // 0x2c0
-    __declspec(align(16)) float m_verticesABB_v[48];   // 0x380
-    int m_debugNumContactPoints;   // 0x440 (hkDebugOnlyMember<int>)
-};
 typedef char sz_mvVerts[sizeof(hknpManifoldUtilVertices) == 0x450 ? 1 : -1];
 typedef char off_mvIsValid[offsetof(hknpManifoldUtilVertices, m_isValid) == 0xa0 ? 1 : -1];
 typedef char off_mvDistAbb[offsetof(hknpManifoldUtilVertices, m_distancesABB) == 0x160 ? 1 : -1];

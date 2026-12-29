@@ -4,6 +4,7 @@
 #include "NiMatrix3.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_TESObjectREFR[16 * 4]; }
 
 // @f4 0x1403f05d0
@@ -110,10 +111,6 @@ public:
 };
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {};
 
-struct BSTObjectArenaScrapAllocBase {
-  void *heap;
-  BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 
 template <class T, class Alloc, unsigned N>

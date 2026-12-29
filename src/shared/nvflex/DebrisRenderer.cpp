@@ -14,6 +14,8 @@
 #include "shared/ScatterGrowSlot.h"
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableCounts.h"
+#include "NiAVObject.h"
+#include "shared/NiRefObj.h"
 
 // @f4 0x140266160
 namespace ns_DebrisRenderer_lambda_3763db3e_ctor {
@@ -596,7 +598,6 @@ void EntryTable::BSTScatterTableBase_KillTable_TESObjectCELL_DebrisNode(EntryCal
 // @f4 0x140266cc0
 namespace ns_BSTScatterTableBase_KillTable_lambda_3633d308 {
 class MemoryManager;
-class NiAVObject;
 namespace BSPrecomputedVisibility {
 class MultiCellVisibilityData;
 }
@@ -680,11 +681,6 @@ void BSTScatterTableBase_KillTable_lambda_3633d308(int64_t a1,uint64_t a2,char a
 
 // @f4 0x140266da0
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    volatile long refCount;
-};
 
 struct NiPtr {
     NiRefObj* ptr;

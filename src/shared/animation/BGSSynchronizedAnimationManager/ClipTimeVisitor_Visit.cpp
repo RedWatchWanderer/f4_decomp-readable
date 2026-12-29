@@ -3,6 +3,7 @@
 #include "BSScrapArray.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/SubgraphIdentifier.h"
 
 namespace BSStringPool { struct Entry; }
 class BSFixedString {
@@ -14,9 +15,6 @@ private:
     BSStringPool::Entry* pData;
 };
 
-struct SubgraphIdentifier {
-    unsigned __int64 value;
-};
 
 void SubgraphIdentifier_ctor_BSSubGraphDataTypes(SubgraphIdentifier* identifier) throw();
 

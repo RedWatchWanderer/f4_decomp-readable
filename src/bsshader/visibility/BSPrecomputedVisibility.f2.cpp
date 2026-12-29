@@ -9,6 +9,8 @@
 #include <xmmintrin.h>
 #include "shared/NiTFlags.h"
 #include "shared/NiTNewInterface.h"
+#include "NiPointer.h"
+#include "shared/BSTArrayConstIterator.h"
 
 // @f4 0x1427ad1f0
 namespace ns_BSPrecomputedVisibility_CellVisibilityData_CheckPointInTome {
@@ -147,15 +149,6 @@ public:
 };
 
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T, class Interface>
 class NiTArray
@@ -257,23 +250,6 @@ public:
     uint8_t unknown138[0x8];
 };
 
-// A BSTArray over the shared base types: its iterator and the members this function uses.
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-
-    bool operator!=(const BSTArrayConstIterator& aCIt) const { return pCurrent != aCIt.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-    const T* pCurrent;
-};
 
 template <class T, class BlockAllocator>
 class BSTArray : protected BlockAllocator, public BSTArrayBase
@@ -758,15 +734,6 @@ public:
 };
 
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T, class Interface>
 class NiTArray
@@ -868,23 +835,6 @@ public:
     uint8_t unknown138[0x8];
 };
 
-// A BSTArray over the shared base types: its iterator and the members this function uses.
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-
-    bool operator!=(const BSTArrayConstIterator& aCIt) const { return pCurrent != aCIt.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-    const T* pCurrent;
-};
 
 template <class T, class BlockAllocator>
 class BSTArray : protected BlockAllocator, public BSTArrayBase

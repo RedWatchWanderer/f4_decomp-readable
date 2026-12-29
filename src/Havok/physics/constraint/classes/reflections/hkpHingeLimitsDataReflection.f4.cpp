@@ -1,14 +1,10 @@
 // Functions of Havok/physics/constraint/classes/reflections/hkpHingeLimitsDataReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141df21d0
 namespace ns_finishLoadedObjecthkpHingeLimitsData {
-class hkFinishLoadedObjectFlag
-{
-public:
-	int m_finishing;
-};
 
 class hkpConstraintData
 {

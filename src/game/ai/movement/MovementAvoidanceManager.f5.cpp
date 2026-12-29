@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
 #include "BSScrapArray.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x140f24f60
 namespace ns_MovementAvoidanceManager_GetNClosestActorsWithinRangeOfPoint {
@@ -128,17 +129,11 @@ private:
     BSSpinLock* pLock;
 };
 
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer {};
 
-template <class T, class Operation>
-struct BSTSDMTraits {};
 
 template <class Traits, class Operation>
 struct BSTSingletonSDMBase : public Traits, public Operation {};
 
-template <class T, template <class> class Operation>
-struct BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T, Operation<T> >, Operation<T> > {};
 
 class MovementAvoidanceManager : public IMovementAvoidanceManager,
                                  public BSTSingletonSDM<MovementAvoidanceManager, BSTSingletonSDMOpStaticBuffer> {

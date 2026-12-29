@@ -14,6 +14,11 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/TwoPointers.h"
+#include "Setting.h"
+#include "Actor.h"
+#include "BSFixedString.h"
+#include "shared/MovementAgent.h"
+#include "shared/BSTDerivedCreator.h"
 
 // @f4 0x140f3c9d0
 namespace ns_MovementPlannerAgentWarp_lambda_3763db3e_ctor {
@@ -221,7 +226,6 @@ namespace ns_MovementPlannerAgentWarp_Init {
 // object by form ID; when it exists, caches it as an actor (null if it is not one) and records
 // whether that actor fails the movement check.
 
-class Actor;
 
 class TESForm
 {
@@ -660,7 +664,6 @@ public:
 };
 
 class BSPathingAvoidNode;
-class BSTArrayHeapAllocator;
 
 template <class T, class Allocator>
 class BSTArrayRefCounted
@@ -1033,10 +1036,8 @@ void* BSPathingStreamRead_ReadEnum_MovementPlannerAgentWarp_STATE(Source* source
 
 // @f4 0x140f3e8e0
 namespace ns_AutoRegisterCreator_ctor_MovementPlannerAgentWarp {
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class MovementAgent;
 class MovementPlannerAgentWarp;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
@@ -1538,7 +1539,6 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 
 class MovementPlannerAgentWarp;
 
-template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 // src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
 struct BSIntrusiveRefCounted {
@@ -1546,11 +1546,6 @@ public:
     uint32_t refCount;  // 00
 };
 
-// src: RTTI (.?AVMovementAgent@@)
-class MovementAgent : public BSIntrusiveRefCounted {
-public:
-    virtual ~MovementAgent() {}
-};
 
 // src: RTTI (slot 2 of BSTDerivedCreator<MovementPlannerAgentWarp, MovementAgent>'s vtable, shared by the factory classes built on it). Destroys an object
 // this creator made: deletes it through its virtual destructor.
@@ -1878,15 +1873,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementPlannerAgentWarp()
 
 // @f4 0x142aafd30
 namespace ns_init_iWarpMaxPathFailureCountSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -2008,16 +1995,7 @@ void atexit_autoRegisterMovementPathManagerAgentFailSafeWarp()
 
 // @f4 0x142be5590
 namespace ns_atexit_bWarpOnConsecutiveFailuresSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bWarpOnConsecutiveFailuresSC;
@@ -2037,16 +2015,7 @@ void DestroyINISetting_bWarpOnConsecutiveFailures_Pathfinding()
 
 // @f4 0x142be55d0
 namespace ns_atexit_fMinFailureDistanceSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fMinFailureDistanceSC;
@@ -2066,16 +2035,7 @@ void DestroyINISetting_fMinFailureDistance_Pathfinding()
 
 // @f4 0x142be5610
 namespace ns_atexit_fWarpMaxTimeSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fWarpMaxTimeSC;
@@ -2095,16 +2055,7 @@ void DestroyINISetting_fWarpMaxTime_Pathfinding()
 
 // @f4 0x142be5650
 namespace ns_atexit_fWarpPathOffsetSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fWarpPathOffsetSC;
@@ -2124,16 +2075,7 @@ void DestroyINISetting_fWarpPathOffset_Pathfinding()
 
 // @f4 0x142be5690
 namespace ns_atexit_fWarpRequestActorRadiusSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fWarpRequestActorRadiusSC;
@@ -2153,16 +2095,7 @@ void DestroyINISetting_fWarpRequestActorRadius_Pathfinding()
 
 // @f4 0x142be56d0
 namespace ns_atexit_iWarpMaxPathFailureCountSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* iWarpMaxPathFailureCountSC;

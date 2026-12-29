@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <intrin.h>
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 namespace BSResource {
     // src: PC_PDB_2019 BSResource::StreamBase (16 bytes: vtable, uiTotalSize 0x8, uiFlags 0xC)
@@ -93,9 +94,6 @@ template<class K, class V, template<class, class> class S> struct BSTScatterTabl
 template<class K> struct BSTScatterTableDefaultHashPolicy {
 };
 
-// src: PC_PDB_2019 0x14011fa60 (decorated name; the allocator type of the traits)
-template<class E> struct BSTScatterTableHeapAllocator {
-};
 
 // src: PC_PDB_2019 0x14011fa60 (decorated name; empty traits, the kernel base at 0x0)
 template<class K, class V, template<class, class> class S, class H, class A, unsigned int N> struct BSTScatterTableTraits {

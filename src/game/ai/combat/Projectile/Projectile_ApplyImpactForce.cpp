@@ -2,6 +2,7 @@
 #include "hkPlanarPrelude.h"
 #include "hkAabb16.h"
 #include "TESObjectREFR.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 class CFilter {
   public:
@@ -11,11 +12,6 @@ class CFilter {
 struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {};
 struct hknpMotionId : hkHandle<unsigned, 0x7fffffff, struct hknpMotionIdBaseDiscriminant> {};
 
-class hknpThreadSafetyCheck {
-  public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 class hknpShape;
 class hknpBody {

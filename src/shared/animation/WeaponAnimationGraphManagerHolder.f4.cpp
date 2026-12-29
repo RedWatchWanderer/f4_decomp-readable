@@ -3,6 +3,7 @@
 #include "BaseFormComponent.h"
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140822510
 namespace ns_WeaponAnimationGraphManagerHolder_ProcessEvent {
@@ -58,16 +59,6 @@ public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
     long m_uiRefCount;
-};
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

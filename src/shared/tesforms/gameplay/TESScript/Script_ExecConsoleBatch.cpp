@@ -7,6 +7,10 @@
 #include "BSSimpleList.h"
 #include <intrin.h>
 #include <string.h>
+#include "shared/HandleManager.h"
+#include "ScriptLocals.h"
+#include "BSHandleRefObject.h"
+#include "NiPointer.h"
 
 // src: PC_PDB_2019 0x140042ee0 (operator new[])
 inline void* __cdecl operator new[](unsigned __int64 aSize)
@@ -20,13 +24,11 @@ inline void __cdecl operator delete[](void* apPtr)
     MemoryManager::Instance().Deallocate(apPtr, false);
 }
 
-class HandleManager;
 class IStringForwarder;
 class NiBinaryStream;
 class Script;
 class TESObjectREFR;
 class ScriptCompiler;
-class ScriptLocals;
 class TESFile;
 class TESQuest;
 struct SCRIPT_REFERENCED_OBJECT;
@@ -60,16 +62,6 @@ public:
 
 extern __declspec(thread) bool Script_m_bSystemOutput;  // Script::m_bSystemOutput
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 template <int iIndexBits, int iAgeBits>
 class BSUntypedPointerHandle
@@ -85,36 +77,6 @@ public:
     BSPointerHandle(const BSPointerHandle& arOther) : Handle(arOther) {}
 };
 
-template <class TObject>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(TObject* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            TObject* pOld = m_pObject;
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator TObject*() const { return m_pObject; }
-    TObject* operator->() const { return m_pObject; }
-
-    TObject* m_pObject;
-};
 
 struct BSHandleEntry
 {

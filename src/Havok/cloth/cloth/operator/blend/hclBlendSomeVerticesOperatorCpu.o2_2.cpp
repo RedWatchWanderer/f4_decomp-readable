@@ -2,16 +2,10 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "shared/hclOperator.h"
 
 // @f4 0x141eb1780
 namespace ns_hclBlendSomeVerticesOperator_blend_vectors_simd_1 {
-class hclOperator : public hkReferencedObject
-{
-protected:
-    hkStringPtr m_name;
-    unsigned int m_operatorID;
-    unsigned int m_type;
-};
 
 class hclBlendSomeVerticesOperator : public hclOperator
 {

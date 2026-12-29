@@ -604,18 +604,6 @@ namespace ns_hkbCompiledExpressionSet_ctor {
 // 0x20, and m_numExpressions is the byte at 0x30.
 typedef unsigned int hkUint32;
 
-class hkReferencedObject
-{
-public:
-    hkUint32 m_referenceCounterAndFlags;
-
-    hkReferencedObject()
-    {
-        m_referenceCounterAndFlags = 0xffff0001u;
-    }
-
-    virtual ~hkReferencedObject();
-};
 
 struct hkArray
 {
@@ -659,28 +647,9 @@ namespace ns_hkbCompiledExpressionSet_getVariables {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc; // hkContainerHeapAllocator::s_alloc
 
-struct hkContainerHeapAllocator
-{
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
-template <class K> struct hkMapOperations;
 
-template <class K, class V, class OPS> class hkMapBase
-{
-public:
-    unsigned int insert(hkMemoryAllocator& alloc, K key, V val);
-    void* m_elem;
-    int m_numElems;
-    int m_hashMod;
-};
 
-template <class K, class V, class A> class hkPointerMap
-{
-public:
-    void insert(K key, V val) { m_map.insert(A::get(), (unsigned __int64)key, (unsigned __int64)val); }
-    hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64> > m_map;
-};
 
 
 class hkbCompiledExpressionSet
@@ -710,30 +679,7 @@ void hkbCompiledExpressionSet::getVariables(hkPointerMap<int, bool, hkContainerH
 
 // @f4 0x141a65260
 namespace ns_hkbCompiledExpressionSet_getNextOperatorToken {
-template <typename ENUM, typename STORAGE>
-class hkEnum
-{
-public:
-    hkEnum& operator=(ENUM e)
-    {
-        m_storage = static_cast<STORAGE>(e);
-        return *this;
-    }
 
-    operator ENUM() const
-    {
-        return static_cast<ENUM>(m_storage);
-    }
-
-    STORAGE m_storage;
-};
-
-class hkStringBuf
-{
-public:
-    const char* cString() const { return m_data; }
-    char* m_data;
-};
 
 class hkbCompiledExpressionSet
 {
@@ -1576,12 +1522,6 @@ template struct hkArray<Elem>;
 
 // @f4 0x141a65b50
 namespace ns_hkbCompiledExpressionSet_dtor {
-// src: reasoned 0x141a65b50
-class hkMemoryAllocator {
-public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void bufFree(void* p, int size);
-};
 extern char hkContainerHeapAllocator_s_alloc[];
 class hkBaseObject {
 public:
@@ -1713,18 +1653,6 @@ namespace ns_hkArrayBase_bool_pushBack {
 // Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
 // to every operation that allocates or frees.
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-
-    template <class T>
-    void _bufFree(T* p, int numElements) { bufFree(p, numElements * int(sizeof(T))); }
-};
 
 struct hkArrayUtil
 {
@@ -1842,18 +1770,7 @@ LocalHashSlot* hkArrayBase_hkbCompiledExpressionSet_Token_reserve(LocalHashTable
 
 // @f4 0x141a65eb0
 namespace ns_hkArrayBase_hkbCompiledExpressionSet_Token_setSize {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 class hkMemoryAllocator
 {
@@ -1963,31 +1880,7 @@ inline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
     return hkContainerHeapAllocator_s_alloc;
 }
 
-template<typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    hkArray()
-    {
-        this->m_data = 0;
-        this->m_size = 0;
-        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-    }
 
-    ~hkArray()
-    {
-        this->_clearAndDeallocate(Allocator::get(this));
-    }
-};
-
-template<typename ENUM, typename STORAGE>
-class hkEnum
-{
-public:
-    hkEnum(ENUM e) : m_storage(static_cast<STORAGE>(e)) {}
-
-    STORAGE m_storage;
-};
 
 class hkbCompiledExpressionSet
 {
@@ -2120,18 +2013,6 @@ struct TraitBool
 };
 }
 
-struct hkResult
-{
-    enum hkResultEnum
-    {
-        HK_SUCCESS,
-        HK_FAILURE
-    };
-
-    hkResult(hkResultEnum e) : m_enum(e) {}
-
-    hkResultEnum m_enum;
-};
 
 struct hkArrayUtil
 {
@@ -2286,16 +2167,7 @@ namespace ns_hkArray_hkbCompiledExpressionSet_Token_hkContainerHeapAllocator_set
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator
-{
-};
 
-enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
-struct hkResult
-{
-    hkResult(hkResultEnum value) : m_enum(value) {}
-    hkResultEnum m_enum;
-};
 
 class hkArrayUtil
 {
@@ -2315,14 +2187,6 @@ struct Token
 };
 }
 
-template <class Element>
-class hkArrayBase
-{
-protected:
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class Element, class Allocator>
 class hkArray : public hkArrayBase<Element>

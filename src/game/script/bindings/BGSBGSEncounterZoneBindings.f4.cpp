@@ -16,6 +16,15 @@
 #include "shared/ScriptVirtualMachine.h"
 #include "shared/VMRefHandle.h"
 #include "shared/VarType.h"
+#include "Actor.h"
+#include "shared/BSTArrayIterator.h"
+#include "BSTArray_inst.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "shared/TESObjectWEAP.h"
+#include "TESObjectREFR.h"
+#include "BSIntrusiveRefCounted.h"
+#include "TESForm.h"
 
 // @f4 0x1413a66d0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -24,7 +33,6 @@ namespace ns_GameScript_mem_EncounterZone_GetActors {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class Actor;
 class BGSEncounterZone;
 
 namespace BSContainer
@@ -36,29 +44,7 @@ namespace BSContainer
     };
 }
 
-template <class T>
-class BSTArrayIterator
-{
-public:
-    explicit BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
 
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-private:
-    T* pCurrent;
-};
-
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
@@ -623,10 +609,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -639,9 +621,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -1040,10 +1019,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -1056,9 +1031,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -1414,12 +1386,9 @@ class TESAmmo { public: enum { kTypeID = 0x2C }; };
 class TESNPC { public: enum { kTypeID = 0x2D }; };
 class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
 class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESObjectWEAP { public: enum { kTypeID = 0x2B }; };
 class TESLevItem { public: enum { kTypeID = 0x38 }; };
 class TESWeather { public: enum { kTypeID = 0x39 }; };
 class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
-class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
-class Actor { public: enum { kTypeID = 0x41 }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
 class TESEffectShader { public: enum { kTypeID = 0x57 }; };
@@ -1638,9 +1607,6 @@ template NativeFunction2<BGSEncounterZone, ArrayWrapper<Actor*>, BGSKeyword*, BG
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSEncounterZone_int {
 // src: PC_PDB_2019 0x1413a7c00
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -1656,7 +1622,6 @@ public:
     T* p;
 };
 
-class Actor;
 class ActorValueInfo;
 class BGSComponent;
 class BGSEncounterZone;
@@ -1670,7 +1635,6 @@ class BGSSoundDescriptorForm;
 class IngredientItem;
 class SpellItem;
 class TESFaction;
-class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
@@ -2090,9 +2054,6 @@ template bool NativeFunction2<BGSEncounterZone, int, BGSKeyword *, BGSKeyword *>
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSEncounterZone_ArrayWrapper {
 // src: PC_PDB_2019 0x1413a7cd0
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -2108,7 +2069,6 @@ public:
     T* p;
 };
 
-class Actor;
 class ActorValueInfo;
 class BGSComponent;
 class BGSEncounterZone;
@@ -2122,7 +2082,6 @@ class BGSSoundDescriptorForm;
 class IngredientItem;
 class SpellItem;
 class TESFaction;
-class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;

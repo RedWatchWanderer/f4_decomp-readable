@@ -9,6 +9,7 @@
 #include "NiMatrix3.h"
 #include <math.h>
 #include <new>
+#include "shared/NiColorA.h"
 
 // @f4 0x141d06f40
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -24,7 +25,6 @@ namespace ns_BSArrowConstructor_CreateTriangleData {
 // src: PC_PDB_2019 0x141d06f40 (function name, parameter names, local names)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
 // Private stand-ins until include/ has these types.
-class NiColorA;
 
 // src: PDB 1.10.155 (constants the shared map names: Head, NI_HALF_PI, DEG_90)
 extern const unsigned short Head[24];

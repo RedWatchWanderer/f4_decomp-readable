@@ -6,6 +6,8 @@
 #include "NiPointer.h"
 #include "MemoryManager.h"
 #include <stddef.h>
+#include "shared/TESModel.h"
+#include "NiAVObject.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -127,10 +129,8 @@ public:
 extern NiPointer<PlayerCharacter> pPlayer;
 extern "C" bool bSkipRemovePart;
 
-class TESModel;
 class BGSTextureSet;
 class BGSObjectInstanceExtra;
-class NiAVObject;
 struct BIPOBJECT {
     BGSObjectInstance Parent;
     BGSObjectInstanceExtra* pModExtra;

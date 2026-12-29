@@ -28,6 +28,10 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include "Setting.h"
+#include "MagicTarget.h"
+#include "shared/HandleManager.h"
+#include "TESObjectREFR.h"
+#include "shared/BSPointerHandleManagerInterface.h"
 
 // @f4 0x140c650e0
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -56,7 +60,6 @@ namespace ns_MagicCaster_DoExplosion {
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; bytes with no member names are gaps named by their offset)
 
-class MagicTarget;
 class NiNode;
 class TESObjectCELL;
 class TESWorldSpace;
@@ -91,7 +94,6 @@ public:
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
 // src: PDB 1.10.155 (the handle manager interface, GetSmartPointer; the size, 0x1)
-class HandleManager;
 template <class T, class TManager>
 class BSPointerHandleManagerInterface
 {
@@ -761,31 +763,7 @@ void MagicCaster::DoExplosion(const NiPoint3& arSourceLoc, TESObjectCELL* apCell
 
 // @f4 0x140c66750
 namespace ns_MagicCaster_FinishCast {
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // An intrusively counted object (count at 0x08) deleted through its virtual destructor.
 class BSIntrusiveRefCounted
@@ -815,7 +793,6 @@ public:
     T* pObject;
 };
 
-class TESObjectREFR;
 class BGSProjectile;
 
 // src: PC_PDB_2019 (EffectSetting)
@@ -991,7 +968,6 @@ namespace ns_Projectile_Manager_Find_Projectile_FindMatchingProjectileFunctor {
 extern "C" long _InterlockedIncrement(long volatile*);
 extern "C" long _InterlockedDecrement(long volatile*);
 
-class HandleManager {};
 class ProjectileLaunchData {};
 
 class NiRefObject {
@@ -1012,8 +988,6 @@ public:
     volatile long m_refCount;
 };
 
-template <class T, class HM>
-class BSPointerHandleManagerInterface {};
 
 template <class T>
 class BSPointerHandleSmartPointer;

@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <type_traits>
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1418eb170
 namespace ns_hknpGskCollisionCache_construct {
@@ -22,11 +23,9 @@ public:
   virtual int getType() const;
 };
 
-struct hknpBodyId : hkHandle<hkUint32, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {};
 
 struct hknpMaterialId : hkHandle<hkUint16, 65535, struct hknpMaterialIdBaseDiscriminant> {};
 
-struct hknpBodyQualityId : hkHandle<hkUint8, 255, struct hknpBodyQualityIdBaseDiscriminant> {};
 
 struct hknpCollisionFlags : hkFlags<void, int> {};
 
@@ -45,12 +44,6 @@ public:
   hkUint16 m_maxTimDistance, m_maxContactDistance;
 };
 
-struct hknpBodyQuality {
-  int m_priority;
-  enum FlagsEnum {};
-  hkFlags<FlagsEnum, hkUint32> m_supportedFlags, m_requestedFlags;
-  float m_contactCachingRelativeMovementThreshold;
-};
 
 struct hknpBodyQualityLibrary {
   char m_header[32];
@@ -245,12 +238,6 @@ public:
     hkEnum<CombinePolicy, unsigned char> m_restitutionCombinePolicy;
 };
 
-struct hknpGskCollisionCache {
-    uint64_t m_gskState0;
-    uint64_t m_gskState1;
-    uint64_t m_gskState2;
-    uint64_t m_gskState3;
-};
 
 struct hknpManifoldCollisionCache : hknpGskCollisionCache {
     uint32_t m_manifoldSolverInfo;
@@ -314,10 +301,7 @@ void hknpManifoldCollisionCache::setFrictionAndRestitution(const hknpMaterial& x
 
 // @f4 0x1418eb550
 namespace ns_hknpManifoldCollisionCache_fireManifoldDestroyed_hknpConvexConvexCollisionCache {
-struct hknpCdBodyBase;
 class hknpManifoldCollisionCache;
-class hknpModifierSharedData;
-class hknpSimulationThreadContext;
 namespace hknpCollisionCacheDestructReason {
 enum Enum {};
 }
@@ -361,12 +345,6 @@ void hknpManifoldCollisionCache::fireManifoldDestroyed(hknpSimulationThreadConte
 
 // @f4 0x1418eb610
 namespace ns_hknpManifoldCollisionCache_getPointIds {
-struct hknpGskCollisionCache
-{
-    char pad0[8];
-    unsigned char m_type;           // 0x08
-    char pad9[0x20 - 9];
-};
 
 struct hknpManifoldCollisionCache : hknpGskCollisionCache
 {
@@ -678,12 +656,6 @@ int hknpManifoldCollisionCache::getModifierPropertiesOffset() const
 
 // @f4 0x1418eb950
 namespace ns_hknpSignedDistanceFieldChildCollisionCache_getPointIds {
-class hknpManifoldCollisionCache {
-public:
-    uint8_t unk00[0x3b];
-    uint8_t m_numContactPoints; // +0x3B
-    uint8_t unk3C[0x50 - 0x3c];
-};
 
 class hknpSignedDistanceFieldChildCollisionCache : public hknpManifoldCollisionCache {
 public:

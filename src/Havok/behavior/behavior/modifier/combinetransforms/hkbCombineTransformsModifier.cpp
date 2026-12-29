@@ -12,14 +12,6 @@
 
 // @f4 0x141ecde70
 namespace ns_hkbCombineTransformsModifier_ctor {
-class hkBool
-{
-public:
-	hkBool() {}
-	hkBool(bool b) : m_bool(static_cast<char>(b)) {}
-
-	char m_bool;
-};
 
 enum hkbNodeType
 {
@@ -44,15 +36,6 @@ public:
 	unsigned char pad51[0x58 - 0x51];
 };
 
-class hkVector4f
-{
-public:
-	hkVector4f() {}
-	hkVector4f(const hkVector4f& v) : m_quad(v.m_quad) {}
-	void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
-
-	__m128 m_quad;
-};
 
 class hkQuaternionf
 {
@@ -217,8 +200,6 @@ void hkbCombineTransformsModifier_modify(void)
 
 // @f4 0x141ece040
 namespace ns_hkbCombineTransformsModifier_ctor_hkFinishLoadedObjectFlag {
-// src: PC_PDB_2019 141ece040 hkbCombineTransformsModifier::hkbCombineTransformsModifier
-class hkFinishLoadedObjectFlag { public: int m_finishing; };
 class hkbNode {
 public:
   virtual ~hkbNode();

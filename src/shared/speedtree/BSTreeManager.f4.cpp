@@ -9,18 +9,20 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "Setting.h"
+#include "NiPointer.h"
+#include "BSTSingletonSDM.h"
+#include "shared/NiFrustum.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140694f80
 namespace ns_BSTreeManager_dtor {
 void BSTArrayBase_dtor(BSTArrayBase*);void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
 template<class T,class Allocator>class BSTArray:public Allocator,public BSTArrayBase {public:~BSTArray(){if(this->data){this->Deallocate();this->size=0;}BSTArrayBase_dtor(this);BSTArrayHeapAllocator_dtor(this);}};
-template<class T>class NiPointer {public:T* ptr;};class BSTreeNode;class BSLeafAnimNode;
+class BSTreeNode;class BSLeafAnimNode;
 template<> BSTArray<NiPointer<BSTreeNode>,BSTArrayHeapAllocator>::~BSTArray();
 template<> BSTArray<NiPointer<BSLeafAnimNode>,BSTArrayHeapAllocator>::~BSTArray();
 class BSTreeManager;extern "C" BSTreeManager* BSTSingletonSDMBase_pinstanceS_BSTreeManager;
-template<class T>class BSTSingletonSDMOpStaticBuffer{};
 template<class T,template<class>class Op>class BSTSingletonSDM {public:~BSTSingletonSDM(){BSTSingletonSDMBase_pinstanceS_BSTreeManager=0;}};
-class NiPoint2 {public:float x,y;};
 class BSTreeManager:public BSTSingletonSDM<BSTreeManager,BSTSingletonSDMOpStaticBuffer> {public:
  bool bTreesEnabled,bTreeAnimationsEnabled,m_bForceFullDetail;class IQueryCullingCamera* pICamera;BSSpinLock kSkinnedLock,kTreeLock;
  BSTArray<NiPointer<BSTreeNode>,BSTArrayHeapAllocator> kSkinnedTreeList;
@@ -451,17 +453,6 @@ public:
 class NiCamera : public NiAVObject {
 };
 
-// A view frustum.  src: PC_PDB_2019 NiFrustum
-class NiFrustum {
-public:
-    float m_fLeft;
-    float m_fRight;
-    float m_fTop;
-    float m_fBottom;
-    float m_fNear;
-    float m_fFar;
-    bool m_bOrtho;
-};
 
 // Culls a scene graph against a camera.  src: PC_PDB_2019 NiCullingProcess
 class NiCullingProcess {
@@ -751,14 +742,7 @@ class BSTreeNode;
 class BSTreeManager;
 class NiVisibleArray;
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 
 class NiCamera {

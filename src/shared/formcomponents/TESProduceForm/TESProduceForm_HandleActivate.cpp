@@ -11,6 +11,9 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include <new>
+#include "BSTEventSink.h"
+#include "BSHandleRefObject.h"
+#include "BSTSingletonImplicit.h"
 
 class Actor;
 class BGSSoundDescriptorForm;
@@ -190,11 +193,6 @@ struct CALCED_OBJECT {
     BSScrapArray<void*> filterKeywordA;
 };
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 template <class T>
 class BSTEventSource {
@@ -208,7 +206,6 @@ public:
     bool bNotifying;
 };
 
-class BSHandleRefObject : public NiRefObject {};
 
 class IAnimationGraphManagerHolder {
 public:
@@ -405,10 +402,6 @@ public:
     TESForm* pDefaultObjectA[1061];
 };
 
-template <class T>
-struct BSTSingletonImplicit {
-    static T& QInstance();
-};
 
 // Whether the player's pick reference changed.  src: PC_PDB_2019 (struct key)
 struct PickRefStateChangedEvent {

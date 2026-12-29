@@ -8,6 +8,7 @@
 #include <new>
 #include "shared/StackAlloc.h"
 #include "shared/ValueBuffer.h"
+#include "havok_base.h"
 
 // @f4 0x141a67110
 namespace ns_hkMath_quadSinCos_hkbParametricMotionTriangulatorInternal {
@@ -178,7 +179,6 @@ protected:
     friend struct hkLocalArrayVector2f;
 };
 
-struct hkVector2f { float x, y; };
 
 struct hkLocalArrayVector2f
 {
@@ -223,13 +223,6 @@ hkLocalArrayVector2f::hkLocalArrayVector2f(int capacity)
 namespace ns_hkArray_hkVector2f_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141a68120)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -285,11 +278,6 @@ public:
     virtual void bufFree(void* p, int numBytes);   // 0x20
 };
 
-class hkVector2f
-{
-public:
-    float x, y;
-};
 
 template <typename T>
 class hkLocalArray
@@ -379,13 +367,6 @@ void hkArrayBase_hkVector2f_clearAndDeallocate(ValueBuffer* buffer, Allocator* a
 namespace ns_hkArray_hkVector2f_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x141a68320)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 

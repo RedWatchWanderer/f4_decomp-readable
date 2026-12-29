@@ -17,18 +17,19 @@
 #include "shared/BSStaticStringT.h"
 #include "shared/FixedLengthMemoryManagementPol.h"
 #include "shared/SubgraphIdentifier.h"
+#include "BSTEventSink.h"
+#include "TESFileContainer.h"
+#include "TESForm.h"
+#include "BSHandleRefObject.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/AnimationSpeedContour.h"
+#include "shared/BSStringT.h"
 
 // @f4 0x1407ff8f0
 namespace ns_AnimationSystemUtils_WillEventChangeState {
-class BSFixedString;
 struct BSAnimationGraphEvent;
 
-template<class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 struct BSIntrusiveRefCounted
 {
@@ -102,16 +103,6 @@ protected:
 };
 
 class TESFileArray;
-struct TESFileContainer { TESFileArray* array; };
-class TESForm : public BaseFormComponent
-{
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
-class BSHandleRefObject : public NiRefObject {};
 struct BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { struct Event; }
 class TESObjectREFR : public TESForm, public BSHandleRefObject,
@@ -160,11 +151,6 @@ namespace BSContainer
 class ClipGeneratorData;
 class BoundAnimationData;
 
-// A behavior graph's subgraph: one interned string handle, copied and compared as a whole (8 bytes).
-struct SubgraphIdentifier
-{
-    BSStringPool::Entry* subGraphName;
-};
 
 // One behavior root of a reference, as TESObjectREFR::GetBehaviorRootData collects them (32 bytes).
 struct BGSBehaviorRootData
@@ -175,18 +161,6 @@ struct BGSBehaviorRootData
     bool bFirstPerson;
 };
 
-// An iterator over the array's items: the position as a bare item pointer.
-template <class T>
-class BSTArrayIterator
-{
-public:
-    explicit BSTArrayIterator(T* apItem) : m_pItem(apItem) {}
-    T& operator*() const { return *m_pItem; }
-    BSTArrayIterator& operator++() { ++m_pItem; return *this; }
-    bool operator!=(const BSTArrayIterator& arRHS) const { return m_pItem != arRHS.m_pItem; }
-
-    T* m_pItem;
-};
 
 // A scrap-heap array: the allocator's block, then the element count (BSTArray<T, BSScrapArrayAllocator>).
 template <class T>
@@ -393,13 +367,9 @@ namespace AnimationSystemUtils
 
 // @f4 0x1407ffb70
 namespace ns_AnimationSystemUtils_GetClipInfo {
-struct SubgraphIdentifier {
-    uint64_t identifier;
-};
 
 class ClipGeneratorData;
 class BoundAnimationData;
-class BSScrapArrayAllocator;
 
 namespace AnimationGraphData {
 struct WeightedClipData {
@@ -414,13 +384,6 @@ struct WeightedClipData {
 };
 }
 
-class BSTObjectArenaScrapAllocBase {
-public:
-    BSTObjectArenaScrapAllocBase();
-    ~BSTObjectArenaScrapAllocBase();
-
-    void* pScrapHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
 };
@@ -550,18 +513,7 @@ bool GetClipInfo(const BSAnimationGraphManager& arGraphManagerToCheck, int aiGra
 
 // @f4 0x140802140
 namespace ns_AnimationSystemUtils_GetActiveContourFromHolder {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
 
-private:
-    const char* data;
-};
-
-struct SubgraphIdentifier {
-    uint64_t value;
-};
 extern "C" void SubgraphIdentifier_ctor_BSSubGraphDataTypes(SubgraphIdentifier*);
 
 struct BSIntrusiveRefCounted {
@@ -587,7 +539,6 @@ private:
     T* pPtr;
 };
 
-class AnimationSpeedContour;
 class AnimationSpeedInformation {
 public:
     bool GetContourForStateMachine(const BSFixedString& stateMachine, BSTSmartPointer<AnimationSpeedContour>& contour) const;
@@ -609,10 +560,6 @@ namespace AnimationSystemUtils {
     };
 }
 
-template <class Event> class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 struct BSAnimationGraphEvent;
 
 class BSAnimationGraphManager : public BSTEventSink<BSAnimationGraphEvent>, public BSIntrusiveRefCounted {
@@ -673,22 +620,9 @@ namespace AnimationSystemUtils {
 
 // @f4 0x1408022c0
 namespace ns_AnimationSystemUtils_GetProjectFromForm {
-class TESForm;
-
-class TESFileContainer {
-public:
-    void* pFiles;   // meaning unknown
-};
 
 
-class TESForm : public BaseFormComponent {
-public:
-    TESFileContainer SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t  cFormType;
-};
+
 
 class TESModel : public BaseFormComponent {
 public:
@@ -705,15 +639,6 @@ public:
     uint64_t uiUnknown28;   // meaning unknown
 };
 
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-    const char* QString() const;
-    uint32_t QLength() const;
-    const char* pData;
-};
 
 class TESNPC : public TESForm {
 public:
@@ -869,13 +794,6 @@ bool GetProjectFromForm(const TESForm& arForm, BSStaticStringT<260>& arstrProjec
 
 // @f4 0x1408023d0
 namespace ns_AnimationSystemUtils_GetPotentialFirstPersonProject {
-class BSFixedString {
-public:
-  void *data;
-  BSFixedString(const char *apString);
-  ~BSFixedString();
-  BSFixedString &operator=(BSFixedString &&aRhs);
-};
 extern bool FilePathUtilities_SplitPath(const char *apFilePath, BSStaticStringT<260> &arsDirName,
                           BSStaticStringT<260> &arsFileName);
 extern int BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT<260> *self, const char *apFormat, ...);
@@ -917,15 +835,6 @@ bool AnimationSystemUtils::GetPotentialFirstPersonProject(
 
 // @f4 0x140802770
 namespace ns_AnimationSystemUtils_GetRootBehaviorFilenameFromProject_BSFixedString {
-class BSFixedString {
-public:
-  void *data;
-  BSFixedString();
-  BSFixedString(const char *apString);
-  ~BSFixedString();
-  const char *QString() const;
-  BSFixedString &operator=(const char *apString);
-};
 namespace FilePathUtilities {
 bool SplitPath(const char *apFilePath, BSStaticStringT<260> &arsDirName, BSStaticStringT<260> &arsFileName);
 bool SplitExt(const char *apFilePath, BSStaticStringT<260> &arsRootName, BSStaticStringT<260> &arsExtension);
@@ -974,46 +883,9 @@ namespace ns_AnimationSystemUtils_GetRootBehaviorFilenameFromProject_BSStaticStr
 
 extern const char str_empty[];  // ""
 
-// src: PC_PDB_2019 (FixedLengthMemoryManagementPol<T, N>: the characters live inside the string)
-template <class T, int N>
-class FixedLengthMemoryManagementPol
-{
-public:
-    T Buffer[N];  // 00
-};
 
-// src: PC_PDB_2019 (BSStringT<char,260,FixedLengthMemoryManagementPol>)
-template <class T, int N, template <class, int> class Pol>
-class BSStringT : public Pol<T, N>
-{
-public:
-    BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
 
-    const T* c_str() const { return pString ? pString : str_empty; }
 
-    T* pString;        // 108
-    uint16_t sLen;     // 110
-    uint16_t sMaxLen;  // 112
-};
-
-// src: PC_PDB_2019 (BSStaticStringT<N>, 280 bytes)
-template <int N>
-class BSStaticStringT : public BSStringT<char, N, FixedLengthMemoryManagementPol>
-{
-};
-
-// src: modding community (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    const char* QString() const;
-
-    void* pData;
-};
 
 namespace FilePathUtilities
 {
@@ -1128,13 +1000,6 @@ struct Unknown_ContextScope {
 extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-// The pooled string handle.  src: f4decomp_symbols.json (BSFixedString)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-
-    const char* data;
-};
 
 // The block of a BSTSmallArray: up to 32 bytes kept in place, more on the heap.
 // src: f4decomp_symbols.json (BSTSmallArrayHeapAllocator<32>)
@@ -1374,11 +1239,6 @@ namespace ns_AnimationSystemUtils_GetDynamicAnimationFilenameForSubgraphOnly {
 
 // src: PC_PDB_2019 0x1408037f0
 
-class BSTObjectArenaScrapAllocBase {
-public:
-    BSTObjectArenaScrapAllocBase();
-    void* pUnknown00;  // meaning unknown
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
 };
@@ -1527,17 +1387,8 @@ bool AnimationSystemUtils::GetDynamicAnimationFilenameForSubgraphOnly(
 
 // @f4 0x140803cc0
 namespace ns_AnimationSystemUtils_lambda_9f7e6d3f_operator_call {
-class BSFixedString;
 void BSFixedString_ctor(BSFixedString* str);
 
-class BSFixedString
-{
-public:
-    BSFixedString() { BSFixedString_ctor(this); }
-    ~BSFixedString();
-
-    const char* data;
-};
 
 struct LookupResult
 {
@@ -1952,14 +1803,6 @@ public:
     uint32_t Add(const T& value);
 };
 
-// src: PC_PDB_2019
-class BSFixedString {
-public:
-    // src: PC_PDB_2019
-    BSFixedString(const BSFixedString& other);
-
-    uint64_t unk00;
-};
 
 // src: PC_PDB_2019 0x140806170
 template <>

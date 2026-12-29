@@ -17,6 +17,8 @@
 #include "shared/ScatterTable.h"
 #include "shared/StringHandle.h"
 #include "shared/TableEntry.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/SetEntry.h"
 
 // @f4 0x142795360
 namespace ns_BSScript_Internal_EventRelay_RemoveAllRelays {
@@ -203,7 +205,6 @@ template <class Key, class Value> struct BSTScatterTableEntry {
   BSTScatterTableEntry *pNext;
 };
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-struct BSTScatterTableDefaultKVStorage {};
 template <class Key, class Value> class BSTScatterTable {
 public:
   typedef BSTScatterTableEntry<Key, Value> entry_type;
@@ -381,11 +382,6 @@ struct RemoveHint
 {
 };
 
-struct SetEntry
-{
-    const void* key;
-    SetEntry* next;
-};
 
 void BSCRC32_GenerateCRC_uint64(uint32_t& crc, const void* key, uint32_t seed);
 
@@ -1929,20 +1925,8 @@ void BSFixedString_ctor_2(FixedStr* dst, const FixedStr* src);
 void BSTSmartPointer_operator_assign_BSScript_Internal_EventRelay_BSScriptInternalEventRelay(SmartPtr* dst, const SmartPtr* src);
 }
 
-struct ScatterEntry;
 extern "C" void BSTScatterTableKernel_ConstructEntry_EventRelay(ScatterEntry* dst, ScatterEntry* next, const FixedStr* key, const SmartPtr* value);
 
-struct ScatterEntry {
-    FixedStr key;
-    SmartPtr value;
-    ScatterEntry* next;
-
-    __forceinline ScatterEntry(ScatterEntry* nextEntry, const FixedStr& newKey, const SmartPtr& newValue)
-        : value(newValue) {
-        BSFixedString_ctor_2(&key, &newKey);
-        next = nextEntry;
-    }
-};
 
 struct FixedStrWrap {
     void* pData;
@@ -2767,10 +2751,6 @@ BSFixedStringBSTSmartPointerBSScript_Internal_EventRelay_TargetListBSTSmartPoint
 
 // @f4 0x142798880
 namespace ns_BSTScatterTableBase_Rehash_TargetList {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
 
 struct ScatterEntry
 {
@@ -3086,17 +3066,12 @@ bool BSTScatterTableKernel_SetAt_BSScriptInternalEventRelay_2(ScatterTable* tabl
 
 // @f4 0x142798d40
 namespace ns_BSTScatterTableBase_SetAtImpl_BSScriptInternalEventRelay_2 {
-struct ScatterTable;
 
 extern void BSCRC32_GenerateCRC_uint64(unsigned int* hash, const void* key, unsigned int seed);
 extern bool BSTScatterTableKernel_SetAt_BSScriptInternalEventRelay(ScatterTable* table, void* entries, unsigned int hash, const void** key,
                           void* value, bool* existed);
 extern void BSTScatterTableBase_Rehash_TargetList(ScatterTable* table);
 
-struct ScatterTable {
-    char header[0x20];
-    void* entries;
-};
 
 // src: reasoned name (hash the key, insert, grow the table until the insert succeeds)
 void ScatterTable_Insert(ScatterTable* table, const void** key, void* value)

@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
 #include <cstdint>
+#include "TESObjectREFR.h"
 
 // @f4 0x140561be0
 namespace ns_BGSEntryPointFunction_AddLeveledListToTargetFunction {
@@ -423,7 +424,6 @@ namespace ns_BGSEntryPointFunction_SetBooleanGraphVariableFunction {
 // Perk entry point "set boolean graph variable": sets the variable named by the entry's text to true on the
 // target reference.
 
-class TESObjectREFR;
 
 class BSFixedString
 {

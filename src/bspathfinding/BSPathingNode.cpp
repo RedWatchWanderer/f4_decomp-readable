@@ -8,6 +8,7 @@
 #include <xmmintrin.h>
 #include <string.h>
 #include "shared/RefObject.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x1424cac60
 namespace ns_BSPathingNode_ctor {
@@ -37,11 +38,6 @@ Cls* Cls::BSPathingNode_ctor()
 namespace ns_BSPathingNode_ctor_2 {
 extern "C" void BSPathingLocation_ctor_2(void* self, void* other);
 
-struct RefCounted {
-    uint32_t unk00;
-    uint32_t unk04;
-    volatile long refCount;
-};
 
 struct Obj {
     uint8_t unk00[0x30];

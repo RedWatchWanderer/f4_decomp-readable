@@ -9,6 +9,8 @@
 #include <math.h>
 #include <cmath>
 #include "shared/Vector3.h"
+#include "NiPointer.h"
+#include "shared/NiQuaternion.h"
 
 // @f4 0x141c216e0
 namespace ns_NiPathInterpolator_IsEqual {
@@ -18,15 +20,6 @@ namespace ns_NiPathInterpolator_IsEqual {
 // and curve parameters and the state flags must all agree.
 
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;                               // 0x00
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-};
 
 class NiPosData : public NiObject
 {
@@ -53,10 +46,6 @@ public:
     }
 };
 
-struct NiQuaternion
-{
-    float x, y, z, w;
-};
 
 class NiKeyBasedInterpolator : public NiObject
 {
@@ -395,17 +384,6 @@ private:
     unsigned char m_ucKeySize;
 };
 
-// src: PDB 1.10.155 (member)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (member, GetBit)
 template <class T, class Owner>

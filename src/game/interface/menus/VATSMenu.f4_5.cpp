@@ -11,6 +11,7 @@
 #include "MemoryManager.h"
 #include "BSTArray_inst.h"
 #include "BSPointerHandle.h"
+#include "shared/BSTArrayIteratorBase.h"
 
 // @f4 0x140bda3c0
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -130,7 +131,6 @@ public:
 };
 } // namespace VATSMenuPrivate
 
-struct BSTArrayIteratorBase { ~BSTArrayIteratorBase() {} };
 struct PotentialTargetIterator : BSTArrayIteratorBase {
   VATSMenuPrivate::PotentialVATSTarget *current;
   PotentialTargetIterator(VATSMenuPrivate::PotentialVATSTarget *item) : current(item) {}

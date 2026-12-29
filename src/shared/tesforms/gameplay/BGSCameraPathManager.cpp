@@ -9,6 +9,8 @@
 #include "shared/DispatchSink.h"
 #include "shared/Dispatcher.h"
 #include "shared/ManagedObject.h"
+#include "shared/NiTMallocInterface.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1404a1ce0
 namespace ns_BGSCameraPathManager_lambda_3917b636_operator_call {
@@ -224,8 +226,6 @@ namespace ns_BGSCameraPathManager_AddLoadedPath {
 
 class BGSCameraPath;
 
-template <class T>
-class NiTMallocInterface;
 
 // A small dynamic array owned by an engine object.
 template <class T, class ALLOC>
@@ -346,7 +346,6 @@ class BGSCameraPath : public TESForm
 {
 };
 
-class TESObjectREFR;
 
 // Gamebryo NiTArray (16-bit sizes)
 template <class T>

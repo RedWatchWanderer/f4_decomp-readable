@@ -7,6 +7,9 @@
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
+#include "NiRefObject.h"
+#include "NiAVObject.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x140c6a1d0
 namespace ns_MagicLight_ctor_TESObjectREFR {
@@ -67,23 +70,7 @@ namespace ns_MagicLight_ctor_NiAVObject {
 // src: public, PC_PDB_2019 0x140c6a290
 // MagicLight::MagicLight(aiLightID, apObj)
 
-struct NiRefObject
-{
-    virtual void V00() throw();
-    virtual void DeleteThis() throw();
 
-    unsigned int DecRefCount() throw()
-    {
-        unsigned int uiCount = (unsigned int)_InterlockedDecrement(&m_uiRefCount);
-        if (uiCount == 0)
-            DeleteThis();
-        return uiCount;
-    }
-
-    volatile long m_uiRefCount;
-};
-
-struct NiAVObject;
 
 struct NiPointer
 {
@@ -312,10 +299,6 @@ struct Cls {
     void* unk10;
 };
 
-struct RefCounted {
-    void* vtable;
-    volatile long refCount;
-};
 
 extern "C" void MagicLight_Transfer_TESObjectREFR(Cls* self, void* arg)
 {
@@ -349,10 +332,6 @@ extern "C" void MagicLight_Transfer_TESObjectREFR(Cls* self, void* arg)
 
 // @f4 0x140c6a5d0
 namespace ns_MagicLight_Transfer_NiAVObject {
-struct RefCounted {
-    void* vtable;
-    volatile long refCount;
-};
 
 struct Cls {
     RefCounted* ptr;

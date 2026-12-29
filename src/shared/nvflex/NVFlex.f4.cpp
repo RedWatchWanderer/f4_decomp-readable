@@ -16,6 +16,9 @@
 #include "NiPoint3.h"
 #include <type_traits>
 #include "Setting.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/TESObjectWEAP.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x140267d70
 namespace ns_NVFlex_Initialize {
@@ -217,24 +220,9 @@ void Shutdown() {
 
 // @f4 0x140268430
 namespace ns_NVFlex_SpawnDebrisFromImpact {
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& other);
-
-    const char* data;
-};
 
 class TESObjectCELL;
 
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    __forceinline NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
-    float x, y, z;
-};
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -338,25 +326,12 @@ struct CriticalSectionStandIn;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSectionStandIn* section);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSectionStandIn* section);
 
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-    NiPoint3(const NiPoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) {}
-};
 
 struct BSIntrusiveRefCountedObject {
     virtual void DeleteThis(uint32_t flags);
     volatile long refCount;
 };
 
-struct BGSEquipIndex {
-    uint32_t uiIndex;
-};
-struct TESObjectWEAP;
 struct TESAmmo;
 
 struct BGSProjectile {
@@ -487,12 +462,6 @@ void NVFlex_SpawnDebrisFromCreature(const BGSObjectInstance& weapon, Actor& acto
 namespace ns_NVFlex_SpawnExplosion {
 class TESObjectCELL;
 
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    __forceinline NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
-    float x, y, z;
-};
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -790,7 +759,6 @@ void ProcessDebrisEvents() {
 
 // @f4 0x1402692f0
 namespace ns_NVFlex_ProcessCreatureEvents {
-class NiPoint3;
 class TESObjectCELL;
 extern struct CreatureTemplate *NVFlex_GetCreatureTemplate(char const *creatureName);
 extern int BSRandom_Int_2(int aMin, int aMax);
@@ -803,14 +771,6 @@ extern bool NVFlex_Simulation_addRigid(void *self, class TESObjectCELL *cell,
                           class NiPoint3 const &pos, class NiPoint3 const &vel,
                           class NiPoint3 const &__formal, void *debris);
 extern void NVFlex_Simulation_endAddDebris(void *self, class TESObjectCELL *cell);
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &v) : x(v.x), y(v.y), z(v.z) {}
-  NiPoint3 operator*(float s) const { return NiPoint3(x * s, y * s, z * s); }
-};
 struct CreatureTemplate {
   float minSpeed, maxSpeed, spreadMin, spreadMax;
   int minCount, maxCount, type;
@@ -823,19 +783,6 @@ struct CreatureEvent {
   TESObjectCELL *cell;
   const char *name;
   NiPoint3 pos, vel;
-};
-template <class T> struct BSTArrayIterator {
-  BSTArrayIterator(T *p) : m_ptr(p) {}
-  BSTArrayIterator &operator++() {
-    ++m_ptr;
-    return *this;
-  }
-  bool operator!=(const BSTArrayIterator &other) const {
-    return m_ptr != other.m_ptr;
-  }
-  T &operator*() const { return *m_ptr; }
-
-  T *m_ptr;
 };
 
 template <class T>

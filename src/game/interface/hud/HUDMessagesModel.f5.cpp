@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "shared/HUDModes.h"
 
 // @f4 0x140a48bf0
 namespace ns_HUDMessagesModel_UpdateHUDModel {
@@ -92,10 +93,6 @@ template <class T> struct Arena {
           end(reinterpret_cast<uintptr_t>(page) + sizeof(page->items)),
           count(arena.count) {}
   };
-};
-struct HUDModes {
-  char modeSettings[28];
-  bool bCanBeVisible;
 };
 struct DisplaySource {
   void *state[6];

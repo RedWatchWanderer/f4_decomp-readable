@@ -17,6 +17,7 @@
 #include <float.h>
 #include <stdlib.h>
 #include <new>
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 class TESBoundObject : public TESForm {};
 class BGSKeyword;
@@ -80,11 +81,6 @@ static inline bool CanStore(TESObjectREFR &ref) {
     return TESContainer_ContainerCanHoldForm(ref.data.pObjectReference) && nonProjectile;
 }
 
-class BSTObjectArenaScrapAllocBase {
-    void *scrapHeap;
-public:
-    BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 template<class T, class Alloc, unsigned N>
 class BSTObjectArena : private Alloc {

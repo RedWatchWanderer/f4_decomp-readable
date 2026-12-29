@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "TESObjectREFR.h"
 
 class BSFixedString {
     void* m_data;
@@ -12,7 +13,6 @@ public:
     void End3D();
 };
 
-class TESObjectREFR;
 class TESBoundObject;
 
 extern "C" {

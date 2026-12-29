@@ -13,6 +13,8 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "BSTSingletonImplicit.h"
+#include "MagicTarget.h"
 
 // @f4 0x140c8a780
 namespace ns_ValueModifierEffect_lambda_3917b636_operator_call {
@@ -390,12 +392,6 @@ public:
     ActorValueInfo* Health;
 };
 
-// src: PC_PDB_2019 0x140c8aab0
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 // src: PC_PDB_2019 0x140c8aab0
 class ActiveEffect {
@@ -459,12 +455,6 @@ bool ValueModifierEffect::IsCausingHealthDamage()
 namespace ns_ValueModifierEffect_IsCausingRadDamage {
 // ValueModifierEffect::IsCausingRadDamage (0x140c8ab10)  // src: PDB 1.10.155
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 class ActorValue
 {
@@ -673,7 +663,6 @@ public:
     ActorValueOwner* GetActorValueOwner() { return reinterpret_cast<ActorValueOwner*>(reinterpret_cast<char*>(this) + 0x58); }
 };
 
-class MagicTarget;
 
 Actor* MagicTarget_GetTargetAsActor(MagicTarget* target);
 void MagicTarget_AdjustResistedEffects(MagicTarget* target, ActorValueInfo* actorValue);
@@ -978,11 +967,6 @@ public:
     ActorValueInfo* av280;  // 280
 };
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class ValueModifierEffect {
 public:

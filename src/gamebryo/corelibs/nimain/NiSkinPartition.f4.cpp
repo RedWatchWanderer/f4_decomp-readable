@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include <intrin.h>
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141bca550
 namespace ns_NiSkinPartition_LoadBinary {
@@ -224,17 +225,6 @@ NiObject* NiSkinPartition::CreateObject()
 
 // @f4 0x141bcad50
 namespace ns_NiSkinPartition_Partition_LoadBinary {
-class NiBinaryStream {
-public:
-    struct Methods {
-        void* operations[5];
-        size_t (*read)(NiBinaryStream*, void*, size_t);
-    } *methods;
-    size_t absolutePosition;
-    void Read(void* destination, size_t bytes) {
-        absolutePosition += methods->read(this, destination, bytes);
-    }
-};
 
 class NiStream {
 public:
@@ -246,7 +236,6 @@ public:
     template<class T> void Read(T& value) { m_pkIstr->Read(&value, sizeof(T)); }
 };
 
-class MemoryManager;
 class ScrapHeap;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;

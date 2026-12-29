@@ -4,13 +4,10 @@
 #include <stddef.h>
 #include "Setting.h"
 #include "shared/ImageSpaceEffectParam.h"
+#include "MemoryManager.h"
 
 // @f4 0x142895fe0
 namespace ns_ImageSpaceEffectPipboyScreen_Setup {
-class MemoryManager {
-public:
-  void *Allocate(size_t, unsigned, bool);
-};
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);

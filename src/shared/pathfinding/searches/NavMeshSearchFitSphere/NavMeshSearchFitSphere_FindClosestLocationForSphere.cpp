@@ -6,6 +6,7 @@
 #include "BSPathingLocation.h"
 #include <intrin.h>
 #include <new>
+#include "shared/AStarNode.h"
 
 // src: PC_PDB_2019 0x1407858f0
 
@@ -76,7 +77,6 @@ struct BSFastNavmeshTriLocation {
     unsigned int uiUnk1C;
 };
 
-template <class T, class U> class AStarNode;
 
 bool BSPathingLocation_ResolveNavMeshInfo(BSPathingLocation* apLoc);
 bool BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(const BSPathingLocation* apLoc, BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>& arspMesh, unsigned short& arusTri);

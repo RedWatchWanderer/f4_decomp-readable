@@ -22,6 +22,15 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "shared/SyncQueueObj.h"
+#include "ActorState.h"
+#include "shared/ReadWriteLock.h"
+#include "BSReadWriteLock.h"
+#include "shared/RefCounted.h"
+#include "shared/Container.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x140f1c550
 namespace ns_RefrInteraction_lambda_3917b636_operator_call {
@@ -221,22 +230,7 @@ public:
     uint32_t m_handle;
 };
 
-// src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
 
-// src: PC_PDB_2019
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // src: PC_PDB_2019 (BSHandleRefObject; vtable slots from the code)
 class BSHandleRefObject
@@ -265,7 +259,6 @@ class Actor : public TESObjectREFR
 {
 };
 
-class HandleManager;
 
 // src: PC_PDB_2019 (NiPointer<T>; released explicitly here)
 template <class T>
@@ -351,14 +344,6 @@ public:
     TESForm* pForm;             // 28
 };
 
-// src: PC_PDB_2019 (vtable slots from the code)
-class SyncQueueObj
-{
-public:
-    virtual ~SyncQueueObj();
-
-    uint8_t pad08[0x10 - 0x08];
-};
 
 // src: PC_PDB_2019 (vtable slots from the code)
 class RefrInteraction : public SyncQueueObj
@@ -662,7 +647,6 @@ struct ActionEventName : BSFixedString {
     ActionEventName() throw() { BSFixedString_ctor(this); }
     ~ActionEventName() throw() { BSFixedString_dtor(this); }
 };
-class ActorState;
 class ActionQueue;
 class BGSAnimationSequencer;
 class ActionInput {
@@ -869,15 +853,9 @@ template <unsigned I, unsigned A> class BSUntypedPointerHandle {
 public:
   unsigned value;
 };
-template <class T, class H> class BSPointerHandle : public H {
-public:
-  BSPointerHandle(unsigned bits = 0) { value = bits; }
-  BSPointerHandle(const BSPointerHandle &rhs) throw() { value = rhs.value; }
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;
-class HandleManager;
 struct HandleEntry {
   unsigned state;
   BSHandleRefObject *object;
@@ -1151,7 +1129,6 @@ void RefrInteraction_Assign_Ref::RefrInteraction_Assign()
 
 // @f4 0x140f1d230
 namespace ns_RefrInteraction_Sync {
-struct Form;
 struct ExtraData;
 struct InventoryList;
 struct LoadedReference;
@@ -1176,11 +1153,6 @@ struct EventSource
     uint8_t notifying;
 };
 
-struct ReadWriteLock
-{
-    uint32_t ownerThread;
-    uint32_t state;
-};
 
 struct ExtraDataRecords
 {
@@ -1294,15 +1266,8 @@ void RefrInteraction_Sync(ObjectReference* reference)
 
 // @f4 0x140f1d2d0
 namespace ns_RefrInteraction_Desync {
-class BSReadWriteLock;
 class BaseExtraList;
 class RefrInteraction;
-class TESObjectREFR;
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 class BaseExtraList {
 public:
     bool HasExtra(unsigned char) const;
@@ -1466,7 +1431,6 @@ class Actor : public TESObjectREFR
 {
 };
 
-class HandleManager;
 
 // src: reasoned name (an entry of the handle manager's table)
 struct HandleEntry
@@ -2155,14 +2119,6 @@ int RefrInteraction_lambda_4b9b8b0e_operator_call(void* apArg1)
 
 // @f4 0x140f1e150
 namespace ns_RefrInteraction_lambda_8dfe3dfc_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -2190,11 +2146,6 @@ namespace ns_BSTArray_ForEach_lambda_e333792d {
 // BSTArray_ForEach_lambda_e333792d: visits every ref-counted entry of an array with a visitor,
 // stopping at the first result other than 1 (continue).
 
-struct RefCounted
-{
-	void* vtable;
-	uint32_t refCount;
-};
 
 template <class T>
 class NiPointer
@@ -2286,13 +2237,6 @@ struct BSAutoLock
     BSSpinLock* lock;
 };
 
-struct Container
-{
-    void BSTArray_ForEach_lambda_e333792d(void* arg) throw();
-
-    char pad00[0x18];
-    char member[8];                 // 0x18
-};
 
 struct Owner
 {
@@ -2400,11 +2344,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AVSyncQueueObj@@)
 class SyncQueueObj : public BSIntrusiveRefCounted {
@@ -2440,11 +2379,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AVSyncQueueObj@@)
 class SyncQueueObj : public BSIntrusiveRefCounted {

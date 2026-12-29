@@ -9,6 +9,7 @@
 #include <Windows.h>
 #include "shared/MovieDefRootNode.h"
 #include "shared/ObjectSlot.h"
+#include "shared/ListNode.h"
 
 // @f4 0x14213de50
 namespace ns_Scaleform_Ptr_Scaleform_Render_ContextImpl_ContextLock_ctor {
@@ -3026,11 +3027,6 @@ struct Item
     uint32_t value;
 };
 
-struct ListNode
-{
-    void* unk00;
-    ListNode* next;
-};
 
 struct SubObject
 {

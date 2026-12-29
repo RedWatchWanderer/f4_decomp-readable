@@ -11,6 +11,10 @@
 #include "shared/NiQuaternion.h"
 #include "shared/Point3.h"
 #include "shared/VirtualObject.h"
+#include "NiRefObject.h"
+#include "NiPointer.h"
+#include "NiObject.h"
+#include "shared/NiTFlags.h"
 
 // @f4 0x141c21070
 namespace ns_NiPathInterpolator_CreateClone {
@@ -143,12 +147,6 @@ namespace ns_NiPathInterpolator_CopyMembers {
 
 class NiCloningProcess;
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long refCount;
-};
 
 class NiObject : public NiRefObject {
 protected:
@@ -182,23 +180,6 @@ public:
     virtual NiObject* CreateClone(NiCloningProcess&);
 };
 
-template<class T> class NiPointer {
-public:
-    operator T*() const { return ptr; }
-    T* operator->() const { return ptr; }
-    void operator=(T* value) {
-        T* old = ptr;
-        if (old != value) {
-            if (value)
-                _InterlockedIncrement(&value->refCount);
-            ptr = value;
-            if (old && _InterlockedDecrement(&old->refCount) == 0)
-                old->DeleteThis();
-        }
-    }
-private:
-    T* ptr;
-};
 
 class NiPosData : public NiObject
 {
@@ -1115,14 +1096,6 @@ namespace ns_NiPathInterpolator_GetKeyCount {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-// Private stand-ins until include/ has the types.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
 
 // A key group as the NIF format describes it (src: nif.xml (NifTools), KeyGroup: Num Keys, Interpolation, Keys),
 // with the size in bytes of one key after them (our own words).
@@ -1182,14 +1155,6 @@ namespace ns_NiPathInterpolator_GetKeyType {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-// Private stand-ins until include/ has the types.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
 
 // A key group as the NIF format describes it (src: nif.xml (NifTools), KeyGroup: Num Keys, Interpolation, Keys),
 // with the size in bytes of one key after them (our own words).
@@ -1280,14 +1245,6 @@ namespace ns_NiPathInterpolator_GetKeyArray {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-// Private stand-ins until include/ has the types.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
 
 // A key group as the NIF format describes it (src: nif.xml (NifTools), KeyGroup: Num Keys, Interpolation, Keys),
 // with the size in bytes of one key after them (our own words).
@@ -1347,14 +1304,6 @@ namespace ns_NiPathInterpolator_GetKeyStride {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-// Private stand-ins until include/ has the types.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
 
 // A key group as the NIF format describes it (src: nif.xml (NifTools), KeyGroup: Num Keys, Interpolation, Keys),
 // with the size in bytes of one key after them (our own words).
@@ -1424,14 +1373,6 @@ namespace ns_NiPathInterpolator_GuaranteeTimeRange {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-// Private stand-ins until include/ has the types.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
 
 // A key group as the NIF format describes it (src: nif.xml (NifTools), KeyGroup: Num Keys, Interpolation, Keys),
 // with the size in bytes of one key after them (our own words).
@@ -1806,12 +1747,6 @@ public:
 // src: RTTI (class key)
 class NiPathInterpolator;
 
-// Bit flags stored in a T, owned by class Owner.  src: modding community (Buffout 4 PDB)
-template <class T, class Owner>
-class NiTFlags {
-public:
-    T flags;
-};
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
 template <class T>

@@ -518,12 +518,6 @@ namespace ns_hkaInterleavedUncompressedAnimation_getDataChunks {
 // src: PC_PDB_2019 0x141fa1ce0
 // src: Havok Content Tools 2012.1.0 (type and field names)
 
-struct hkQsTransformf
-{
-    float m_rotation[4];
-    float m_translation[4];
-    float m_scale[4];
-};
 
 template <typename T>
 struct HkArray

@@ -10,28 +10,7 @@ namespace hkbInternal
     struct lua_State;
 }
 
-class hkVector4f
-{
-public:
-    // Negates x, y and z.
-    void setNeg3(const hkVector4f& v)
-    {
-        __m128i mask = _mm_insert_epi16(_mm_setzero_si128(), 0x8000, 0x1);
-        mask = _mm_shuffle_epi32(mask, _MM_SHUFFLE(1, 0, 0, 0));
-        m_quad = _mm_xor_ps(v.m_quad, _mm_castsi128_ps(mask));
-    }
 
-    __m128 m_quad;
-};
-
-class hkQuaternionf
-{
-public:
-    // The inverse of a unit quaternion is its conjugate.
-    void setInverse(const hkQuaternionf& q) { m_vec.setNeg3(q.m_vec); }
-
-    hkVector4f m_vec;
-};
 
 // hkbInternal::luaL_checknumber, read as a float.
 float hkbLuaBase_hkReal_check(hkbInternal::lua_State* L, int narg);

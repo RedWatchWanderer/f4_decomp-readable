@@ -12,6 +12,13 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSFixedString.h"
+#include "BSHandleRefObject.h"
+#include "BSTEventSink.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "BSTArray_inst.h"
+#include "BSTEventSource.h"
+#include "NiPoint3A.h"
 
 // @f4 0x140cddf70
 namespace ns_BGSSaveLoadGame_ClearForm {
@@ -555,7 +562,6 @@ class BGSSaveFormBuffer;
 class BGSSaveLoadChangesMap;
 class BGSPreviewTransform;
 class BGSSoundTagComponent;
-class BSFixedString;
 struct FORM;
 struct FORM_GROUP;
 class TBO_InstanceData;
@@ -687,8 +693,6 @@ public:
     bool IsFormIDCreated(unsigned int auiFormID);
 };
 
-class BSHandleRefObject : public NiRefObject {
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -701,35 +705,12 @@ namespace ActorValueEvents {
     class ActorValueChangedEvent;
 }
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-};
-
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder() {}
-};
 
 
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
-template <class T>
-class BSTEventSource {
-public:
-    BSTArray<BSTEventSink<T>*, BSTArrayHeapAllocator> kSinks;
-    BSTArray<BSTEventSink<T>*, BSTArrayHeapAllocator> kPendingRegisters;
-    BSTArray<BSTEventSink<T>*, BSTArrayHeapAllocator> kPendingUnregisters;
-    BSSpinLock kLock;
-    bool bNotifying;
-};
 
-class __declspec(align(16)) NiPoint3A : public NiPoint3 {
-};
+
 
 struct OBJ_REFR {
     NiPoint3A Angle;

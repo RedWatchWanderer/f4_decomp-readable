@@ -12,6 +12,7 @@
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include "shared/NiBinaryStream.h"
+#include "shared/NiTFlags.h"
 
 // @f4 0x141baaf90
 namespace ns_NiAlphaProperty_CreateClone {
@@ -463,12 +464,6 @@ public:
 // src: RTTI (class key)
 class NiProperty;
 
-// Bit flags stored in a T, owned by class Owner.  src: modding community (Buffout 4 PDB)
-template <class T, class Owner>
-class NiTFlags {
-public:
-    T flags;
-};
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
 template <class T>

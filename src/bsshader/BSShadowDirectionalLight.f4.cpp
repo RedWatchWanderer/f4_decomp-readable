@@ -15,6 +15,10 @@
 #include <math.h>
 #include <intrin.h>
 #include "Setting.h"
+#include "shared/NiFrustum.h"
+#include "NiAVObject.h"
+#include "NiBound.h"
+#include "NiPointer.h"
 
 // @f4 0x1428ca1b0
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -36,11 +40,6 @@ class BSShaderAccumulator;
 class BSPortalGraphEntry { public: BSPortalGraphEntry(); };
 class NiCamera : public NiRefObject { public: NiCamera(); };
 
-// src: CommonLibF4 NiCullingProcess and BSCullingProcess layouts
-struct NiFrustum {
-    float left,right,top,bottom,nearPlane,farPlane;
-    bool orthographic;
-};
 struct CullingPlane { NiPoint3 normal; float constant; };
 struct FrustumPlanes { CullingPlane planes[6]; unsigned int activePlanes; unsigned int pad64[3]; };
 class NiCullingProcess {
@@ -63,8 +62,6 @@ public:
     BSShaderAccumulator* accumulator;
     bool recurseToGeometry;
 };
-class NiAVObject;
-class NiBound;
 class BSGeometryListCullingProcess : public BSCullingProcess {
 public:
     BSGeometryListCullingProcess(NiVisibleArray*);
@@ -83,19 +80,6 @@ public:
 }
 extern BSGraphics::RenderTargetManager BSGraphics_gRenderTargetManager;
 
-template<class T> class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    void operator=(T* value) {
-        T* old=m_pObject;
-        if (old!=value) {
-            if(value) value->IncRefCount();
-            m_pObject=value;
-            if(old) old->DecRefCount();
-        }
-    }
-    T* m_pObject;
-};
 class NiLight;
 class BSMultiBoundRoom;
 class BSPortal;

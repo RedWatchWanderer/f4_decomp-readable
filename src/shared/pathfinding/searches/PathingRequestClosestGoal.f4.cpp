@@ -8,6 +8,14 @@
 #include <intrin.h>
 #include "shared/BSPathingSearchParameters.h"
 #include "shared/INavmeshSearchFilterSet.h"
+#include "BSIntrusiveRefCounted.h"
+#include "shared/BSPathingLockData.h"
+#include "shared/BSPathingActorAttributes.h"
+#include "MemoryManager.h"
+#include "BSTArray_inst.h"
+#include "BSPathingLocation.h"
+#include "shared/IBSTCreator.h"
+#include "BSScrapArray.h"
 
 // @f4 0x14078f150
 namespace ns_PathingRequestClosestGoal_PathBuilder_BuildPath {
@@ -52,17 +60,11 @@ public:
     T* pObject;
 };
 
-// A reference count kept in the object.  src: PC_PDB_2019 BSIntrusiveRefCounted
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
 
 
 class BSNavmeshInfo;
 class BSPathingCell;
-class BSPathingLockData;
 class BSPathingAvoidNodeArray;
 class IMovementParameters;
 
@@ -121,15 +123,6 @@ struct BSPathingRestrictions {
     BSPathingSearchAreaRestrictions AreaRestrictions;
 };
 
-// The actor a path is for.  src: PC_PDB_2019 BSPathingActorAttributes
-struct BSPathingActorAttributes {
-    float fRadius;
-    float fHeight;
-    float fFloatHeight;
-    BSTSmartPointer<BSPathingLockData> spLockData;
-    uint32_t uiData;
-    uint8_t ucTraversalFlags;
-};
 
 // A BSTSmallArray<unsigned int, 1>.  src: PC_PDB_2019 BSTSmallArray layout
 struct Unknown_SmallArray {
@@ -521,11 +514,6 @@ public:
     uint64_t unk00[0x10];
 };
 
-class BSIntrusiveRefCounted
-{
-public:
-    long refCount;
-};
 
 class BSPathingSolution : public BSIntrusiveRefCounted
 {
@@ -637,7 +625,6 @@ uint32_t BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::Add(const BSPathing
 
 // @f4 0x1407907b0
 namespace ns_BSTDerivedCreator_PathingRequestClosestGoal_BSPathingRequest_Create {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, unsigned*);
@@ -648,17 +635,7 @@ class BSPathingCell;
 class IMovementParameters;
 class BSPathingAvoidNodeArray;
 class BSPathingStart;
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
 
-struct BSPathingLocation {
-    NiPoint3 Location;
-    const BSNavmeshInfo* pNavMesh;
-    const BSTArray<const BSNavmeshInfo*, BSTArrayHeapAllocator>* pNavMeshes;
-    BSPathingCell* spCell;
-    unsigned short usTriangle;
-    unsigned char uiFlags;
-    unsigned char uiClientData;
-};
 
 struct BSPathingGoal {
     NiPoint3 TargetPoint;
@@ -738,11 +715,6 @@ private:
     unsigned uiClosestGoal;
 };
 
-template<class Base> class IBSTCreator {
-public:
-    virtual ~IBSTCreator();
-    virtual Base* Create() const = 0;
-};
 template<class Derived, class Base> class BSTDerivedCreator : public IBSTCreator<Base> {
 public:
     virtual Base* Create() const;
@@ -776,15 +748,6 @@ private:
 	unsigned char m_storage[176];
 };
 
-class BSScrapArrayAllocator
-{
-public:
-	void Deallocate();
-
-	void* scrapPool;
-	void* data;
-	unsigned int capacity;
-};
 
 template <class T, class A = BSScrapArrayAllocator>
 class BSTArray : public BSScrapArrayAllocator, public BSTArrayBase

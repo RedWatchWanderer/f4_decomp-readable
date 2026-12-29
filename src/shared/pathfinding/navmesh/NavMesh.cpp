@@ -26,6 +26,10 @@
 #include "shared/RefBase.h"
 #include "shared/TESChildCell.h"
 #include "shared/Visitor.h"
+#include "shared/ScatterEntry.h"
+#include "shared/ScatterTableEntry.h"
+#include "NiPointer.h"
+#include "Setting.h"
 
 // @f4 0x14073d9d0
 namespace ns_NavMesh_ctor {
@@ -672,65 +676,7 @@ class TESFile;
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
 
-// src: RTTI and partial virtual interface inferred from form operations.
-class TESForm {
-public:
-    virtual ~TESForm();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void CopyComponent(TESForm*);
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual bool Load(TESFile*);
-    virtual bool LoadPartial(TESFile*);
-    virtual bool LoadEdit(TESFile*);
-    virtual TESForm* CreateDuplicateForm(bool, void*);
-    virtual bool AddChange(int);
-    virtual void RemoveChange(int);
-    virtual bool CheckSaveGame(void*);
-    virtual void SaveGame(BGSSaveFormBuffer*);
-    virtual void LoadGame(BGSLoadFormBuffer*);
-    virtual void InitLoadGame(BGSLoadFormBuffer*);
-    virtual void FinishLoadGame(BGSLoadFormBuffer*);
-    virtual void Revert(BGSLoadFormBuffer*);
-    virtual void InitItemImpl();
-    virtual void GetRevertBuffer() const;
-    virtual void GetGameType() const;
-    virtual void GetFormType() const;
-    virtual void GetFormDetailedString(char*, uint32_t) const;
-    virtual bool GetKnown() const;
-    virtual bool GetRandomAnim() const;
-    virtual bool GetPlayable() const;
-    virtual bool IsHeadingMarker() const;
-    virtual bool GetDangerous() const;
-    virtual bool GetObstacle() const;
-    virtual bool GetOnLocalMap() const;
-    virtual bool GetMustUpdate() const;
-    virtual void SetKnown(bool);
-    virtual void SetRandomAnim(bool);
-    virtual void SetPlayable(bool);
-    virtual void SetDangerous(bool);
-    virtual void SetObstacle(bool);
-    virtual void SetOnLocalMap(bool);
-    virtual void SetDelete(bool);
-    virtual bool GetAltered() const;
-    virtual bool GetDeleted() const;
-    virtual void UnidentifiedFormOperation();
-    virtual void SetAltered(bool);
 
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-    uint32_t editorFormFlags;
-};
-
-// src: class layout in the symbols of the development build.
-class TESChildCell {
-public:
-    virtual void* GetParentCell() const;
-};
 
 // src: reasoned from the element stride and destination mesh ID.
 struct BSNavmeshExtraEdgeInfo {
@@ -1163,11 +1109,6 @@ struct CopyPrecutsFunctor {
     int operator()(uint32_t key, void* pArray) const { return NavMesh_lambda_5553ead6_operator_call(this, key, pArray); }
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint8_t pad08[0x18];
-};
 
 class BSNavmesh {
 public:
@@ -1478,18 +1419,6 @@ public:
 class BSNavmeshObstacleData : public NiRefObject {
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer& operator=(const NiPointer& other);
-
-    T* m_pObject;
-};
 
 class NavMesh;
 struct BSTSmartPointerIntrusiveRefCount;
@@ -3596,14 +3525,6 @@ uint32_t Find_unsigned_short_BSTArrayHeapAllocator_unsigned_int(const UInt16Arra
 
 // @f4 0x140743eb0
 namespace ns_NavMesh_FloodFillTrianglesRecursive_Priv_BSScrapArrayAllocator {
-// src: PC_PDB_2019 0x140743eb0
-class BSScrapArrayAllocator
-{
-public:
-    void* pAllocator;     // +0x00
-    void* data;           // +0x08
-    uint32_t capacity;    // +0x10
-};
 
 template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase
 {
@@ -4445,12 +4366,6 @@ namespace ns_BSTScatterTableBase_SetAtImpl_ushort_NiPointer_BSNavmeshObstacleDat
 struct TableValue;
 struct InsertPolicy;
 
-struct ScatterEntry
-{
-    uint16_t key;
-    TableValue* value;
-    ScatterEntry* next;
-};
 
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
@@ -5472,21 +5387,6 @@ namespace ns_BSTArray_NiPointer_BSNavmeshObstacleUndoData_BSTArrayHeapAllocator_
 class BSNavmeshObstacleUndoData : public NiRefObject {
 };
 
-// A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& other) : object(other.object)
-    {
-        T* pointer = other.object;
-        if (pointer) {
-            pointer->IncRefCount();
-        }
-        object = pointer;
-    }
-
-    T* object;
-};
 
 // BSTArray<NiPointer<BSNavmeshObstacleUndoData>, BSTArrayHeapAllocator>
 struct BSNavmeshObstacleUndoDataNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -7374,12 +7274,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint16_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint16_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 // src: modding community
 struct BSTScatterTable;
@@ -7465,12 +7359,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint32_t, 8-byte value> (24-byte entry)  // src: modding community
-struct ScatterTableEntry {
-    uint32_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-};
 
 struct BSTScatterTable;
 extern "C" void BSTScatterTableKernel_SetAt_BSTArray_ushort_BSTScatterTableHeapAllocator(
@@ -8025,11 +7913,6 @@ bool BSTScatterTableKernel_SetAt_ushort_BSTScatterTableHeapAllocator(SetTable* t
 
 // @f4 0x1407486a0
 namespace ns_BSTScatterTableKernel_SetAt_ushort_NiPointer_BSNavmeshObstacleData_BSTScatterTableHeapAllocator {
-struct ScatterEntry {
-    uint16_t key;
-    uint8_t valueBytes[0xe];
-    ScatterEntry* next;
-};
 
 struct ScatterTable;
 extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_ushort_BSNavmeshObstacleData(ScatterTable* table, ScatterEntry* entries);
@@ -8081,12 +7964,6 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const Scatt
 
 // @f4 0x1407487f0
 namespace ns_BSTScatterTableKernel_SetAt_BSTArray_ushort_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -8645,22 +8522,6 @@ bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t c
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
 
 
-// A counted reference to an object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : object(0) {}
-
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 // src: PC_PDB_2019 (class name)
 class BSNavmeshObstacleUndoData : public NiRefObject
@@ -8926,15 +8787,7 @@ void init_sNavMeshFactory()
 
 // @f4 0x142a647d0
 namespace ns_init_uNavmeshTriangleCountInteriorWarnThreshold {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -8958,15 +8811,7 @@ void InitINISetting_uNavmeshTriangleCountInteriorWarnThreshold_NavMeshGeneration
 
 // @f4 0x142a64830
 namespace ns_init_uNavmeshTriangleCountWarnThreshold {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton

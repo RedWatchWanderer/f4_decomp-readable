@@ -2,6 +2,11 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
+#include "NiPointer.h"
+#include "Actor.h"
+#include "shared/HandleManager.h"
+#include "TESForm.h"
 
 // @f4 0x140f52930
 namespace ns_DialoguePackage_ctor_BSPointerHandle {
@@ -33,39 +38,7 @@ public:
     Handle kHandle;
 };
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arOther) : m_pObject(arOther.m_pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (TESObjectREFR: its BSHandleRefObject at 0x20)
 class TESObjectREFR
@@ -254,11 +227,7 @@ public:
     BSHandleRefObject kHandleRefObject;  // 0x20
 };
 
-class Actor : public TESObjectREFR
-{
-};
 
-class HandleManager;
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface)
 template <class T, class Manager>
@@ -377,14 +346,6 @@ public:
     T* pObject;
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    void* sourceFiles;
-    uint32_t flags;
-    uint32_t formID;
-    char formState[8];
-};
 
 class BGSScene;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -414,7 +375,6 @@ struct HandleEntry {
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut);

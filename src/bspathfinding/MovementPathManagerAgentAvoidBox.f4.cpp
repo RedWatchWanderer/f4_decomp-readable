@@ -9,17 +9,22 @@
 #include "Setting.h"
 #include "shared/BSTFactoryManager.h"
 #include "shared/BSTScatterTable.h"
+#include "shared/BSPathingLockData.h"
+#include "shared/BSPathingSolution.h"
+#include "BSTArray.h"
+#include "BSTArray_inst.h"
+#include "BSReadWriteLock.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
+#include "shared/MovementAgent.h"
+#include "shared/IMovementQueryPathFollowing.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x14254b210
 namespace ns_MovementPathManagerAgentAvoidBox_ctor {
 class BSNavmeshInfo;
 class BSPathingCell;
 class BSPathingDoor;
-class BSPathingLockData;
-class BSPathingSolution;
 class IMovementControllerRegisterInterface;
-class BSTArrayHeapAllocator;
-template <class T, class Allocator> class BSTArray;
 
 // src: PC_PDB_2019 (BSTSmartPointerIntrusiveRefCount)
 template <class T>
@@ -270,20 +275,7 @@ private:
     volatile long signalState;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
 
-private:
-    unsigned int writerThread;
-    volatile unsigned int lockState;
-};
-
-template <class T> struct BSAutoLockWriteLockPolicy {
-    static void Lock(T& lock) { lock.LockForWrite(); }
-    static void Unlock(T& lock) { lock.UnlockWrite(); }
-};
 
 class MovementAvoidBoxManager {
 public:
@@ -293,14 +285,6 @@ public:
 extern "C" bool bUseActorAvoidBox_uValue_str;
 extern "C" MovementAvoidBoxManager* BSTSingletonSDMBase_pinstanceS_MovementAvoidBoxManager;
 
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-
-private:
-    unsigned int agentFlags;
-    const void* movementState;
-};
 
 struct IMovementPathManagerAgent {
     virtual ~IMovementPathManagerAgent();
@@ -444,7 +428,6 @@ public:
     bool IsValid() const;
     bool FindPointOnPath(float, float, bool, float&, NiPoint3A&, float) const;
 };
-class IMovementQueryPathFollowing;
 class MovementPathManagerAgentAvoidBox {
     char movementBase[16];
     IMovementState* pMovementState;
@@ -596,9 +579,6 @@ public:
     static void RegisterSaveType(uint8_t saveType, const BSFixedString& name);
 };
 
-struct NoOpPreviousValueFunctor {
-    uint8_t dummy;
-};
 
 extern "C" {
 extern uint32_t S4_MovementPathManagerAgentAvoidBox;

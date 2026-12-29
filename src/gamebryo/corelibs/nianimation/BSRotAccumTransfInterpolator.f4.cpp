@@ -6,6 +6,8 @@
 #include <intrin.h>
 #include <stddef.h>
 #include <new>
+#include "NiPointer.h"
+#include "shared/NiQuaternion.h"
 
 // @f4 0x141c49400
 namespace ns_BSRotAccumTransfInterpolator_CreateClone {
@@ -48,27 +50,6 @@ public:
     long m_uiRefCount;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject) {}
-    NiPointer& operator=(const NiPointer& arPointer)
-    {
-        T* pOld = m_pObject;
-        T* pNew = arPointer.m_pObject;
-        if (pOld != pNew)
-        {
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* m_pObject;
-};
 
 class NiObject : public NiRefObject
 {
@@ -76,14 +57,6 @@ public:
     virtual NiObject* CreateClone(NiCloningProcess& arCloning);
 };
 
-class NiQuaternion
-{
-public:
-    float m_fW;
-    float m_fX;
-    float m_fY;
-    float m_fZ;
-};
 
 extern const NiQuaternion NiQuaternion_IDENTITY;   // NiQuaternion::IDENTITY
 

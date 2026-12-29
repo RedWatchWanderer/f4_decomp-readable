@@ -1,5 +1,6 @@
 // Functions of Havok/physics/physics/classes/reflections/hknpTyremarksInfoReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "havok_base.h"
 
 // @f4 0x141e07550
 namespace ns_hknpTyremarksWheel_scalar_deleting_dtor {
@@ -77,11 +78,6 @@ struct Element_18
     uint8_t unk00[0x20];
 };
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {

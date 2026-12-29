@@ -13,6 +13,8 @@
 #include "shared/Part.h"
 #include "shared/SinkFlag.h"
 #include "shared/SinkLock.h"
+#include "shared/BSTOptional.h"
+#include "MemoryManager.h"
 
 // @f4 0x140ae0090
 namespace ns_HUDTutorialText_ctor {
@@ -377,25 +379,6 @@ public:
     virtual int ProcessEvent(const T& event, void* source) = 0;
 };
 
-// src: modding community (BSTOptional<T>)
-template <class T>
-struct BSTOptional
-{
-    ~BSTOptional()
-    {
-        if (hasValue) {
-            ((T*)storage)->~T();
-            hasValue = false;
-        }
-    }
-
-    union
-    {
-        char storage[sizeof(T)];
-        void* alignment;
-    };
-    bool hasValue;
-};
 
 // src: RTTI (BSTValueEventSink<T>)
 template <class T>
@@ -437,7 +420,6 @@ LocalRecord::~LocalRecord()
 // @f4 0x140ae07d0
 namespace ns_BSTEventSink_HUDTutorialTextEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);

@@ -17,6 +17,13 @@
 #include "shared/ScatterGrowSlot.h"
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableCounts.h"
+#include "BaseFormComponent.h"
+#include "TESFileContainer.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "BSTArray_inst.h"
+#include "MemoryManager.h"
 
 // @f4 0x1402d8df0
 namespace ns_BGSSoundCategorySnapshot_ctor {
@@ -24,14 +31,7 @@ class BGSSoundCategory;
 class TESFile;
 class TESFileArray;
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
-struct TESFileContainer {
-    const TESFileArray* files;
-};
 
 class TESForm : public BaseFormComponent {
 public:
@@ -48,10 +48,7 @@ protected:
     uint8_t cFormType;
 };
 
-struct BSTScatterTableDefaultKVStorage;
-template <class Key, class Value, class Storage> struct BSTScatterTableEntry;
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 template <class Key, class Value> class BSTScatterTableKernel
     : BSTScatterTableTraits<Key, Value>, BSTScatterTableDefaultHashPolicy<Key> {
@@ -549,19 +546,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A sound category.  src: RTTI
 class BGSSoundCategory;
@@ -731,7 +715,6 @@ bool TESForm_InitItemTT_BGSSoundCategory(FormReference<BGSSoundCategory>& refere
 
 // @f4 0x1402d9a40
 namespace ns_BSTScatterTableBase_KillTable_BGSSoundCategory_float {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -1121,26 +1104,8 @@ void BSTScatterTableBase_dtor_BGSSoundCategory_float(Collection* object)
 
 // @f4 0x1402da1b0
 namespace ns_ConcreteFormFactory_BGSSoundCategorySnapshot_152_dtor {
-class TESForm;
 class BGSSoundCategorySnapshot;
 
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -1351,7 +1316,6 @@ void* BGSSoundCategoryFloatEntryAllocator::BSTScatterTableHeapAllocator_Allocate
 
 // @f4 0x1402da510
 namespace ns_ConcreteFormFactory_BGSSoundCategorySnapshot_152_Create {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);

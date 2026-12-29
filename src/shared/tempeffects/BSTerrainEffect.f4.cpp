@@ -16,6 +16,13 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "TESForm.h"
 #include "shared/BGSSaveLoadBuffer.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
+#include "Actor.h"
+#include "TESObjectREFR.h"
+#include "shared/NiQuaternion.h"
+#include "shared/BSEventFlag.h"
 
 // @f4 0x14073acb0
 namespace ns_BSTerrainEffect_ctor {
@@ -25,12 +32,6 @@ void BSTArrayBase_ctor(void* apBase);        // BSTArrayBase::BSTArrayBase
 class TESObjectCELL;
 struct PositionPlayerEvent;
 
-template <class Event>
-class __declspec(novtable) BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual uint32_t ProcessEvent(const Event& arEvent, void* apSource) = 0;
-};
 
 template <class Event>
 class BSTEventSource {
@@ -224,11 +225,6 @@ struct Color4 {
 };
 extern const Color4 NiQuaternion_ZERO;
 
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) {}
-    float x, y, z;
-};
 extern const NiPoint3 NiPoint3_INFINITY_POINT3;
 
 class BSTempEffect {
@@ -289,27 +285,7 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 class NiRTTI;
 
 
-// src: RTTI
-// src: RTTI
-class NiAVObject : public NiObject
-{
-};
 
-// src: RTTI
-template <class T> class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: RTTI (class key)
 template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase
@@ -611,7 +587,6 @@ BSTerrainEffect::~BSTerrainEffect()
 
 // @f4 0x14073b180
 namespace ns_BSTerrainEffect_SetFollowNode {
-class HandleManager;
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle {
@@ -621,40 +596,8 @@ class BSUntypedPointerHandle {
 template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
 class BSPointerHandle : private Handle {};
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&refCountAndHandle, -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
 
-private:
-    long refCountAndHandle;
-};
-
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
-
-class NiAVObject : public NiRefObject {};
 
 template <class T>
 class NiPointer {
@@ -823,10 +766,8 @@ namespace ns_BSTerrainEffect_SaveGame {
 // template arguments of the stand-in types; template parameter names (TObject, T, Manager, TUntyped)
 // are ours; untouched ranges are gaps named by their offset)
 
-class Actor;
 class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
-class HandleManager;
 class NiAVObject;
 class NiNode;
 class NiRTTI;
@@ -960,7 +901,6 @@ public:
 };
 
 // src: PDB 1.10.155 (base over NiPointer<TESObjectREFR>, the constructors and their parameters)
-class TESObjectREFR;
 template <class Manager>
 class BSPointerHandleSmartPointer : public NiPointer<TESObjectREFR>
 {
@@ -975,12 +915,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (bases; the size, 0x110)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    uint8_t unknown030[0x110 - 0x30];
-};
 
 // src: PDB 1.10.155 (base; the size, 0xf0)
 class TESObjectCELL : public TESForm
@@ -1007,15 +941,6 @@ public:
     uint8_t unknown028[0xf8];
 };
 
-// src: PDB 1.10.155 (class, members at their offsets, the size, 0x10)
-class NiQuaternion
-{
-public:
-    float m_fW; // 00
-    float m_fX; // 04
-    float m_fY; // 08
-    float m_fZ; // 0c
-};
 
 namespace BSResource
 {
@@ -1151,7 +1076,7 @@ void BSTerrainEffect::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 namespace ns_BSTerrainEffect_LoadGame {
 // src: PC_PDB_2019 0x14073b670
 class BGSLoadGameBuffer{public:void LoadDataEndian(void*,unsigned,unsigned);void LoadFormID(unsigned*);void LoadStringA(char*);};void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(BGSLoadGameBuffer*,unsigned*);
-class TESForm{public:virtual~TESForm();};class TESObjectCELL:public TESForm{};TESForm*TESForm_GetFormByNumericID(unsigned);
+class TESObjectCELL:public TESForm{};TESForm*TESForm_GetFormByNumericID(unsigned);
 class NiAVObject{public:virtual void slot0();virtual void DeleteThis();long refs;};class NiNode:public NiAVObject{};
 template<class T>class NiPointer{public:T*p;void Assign(T*value){T*old=p;if(old!=value){if(value)_InterlockedIncrement(&value->refs);p=value;if(old&&_InterlockedDecrement(&old->refs)==0)old->DeleteThis();}}};
 class BSFixedString{public:const char*data;BSFixedString(const char*);~BSFixedString();};NiAVObject*BSUtilities_GetObjectByName(NiNode*,const BSFixedString&,bool,bool);
@@ -1174,49 +1099,6 @@ class NiAVObject : public NiObject {
 public:
 };
 class NiNode : public NiAVObject {};
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  NiPointer(T *p) : m_pObject(p) {
-    if (m_pObject)
-      m_pObject->IncRefCount();
-  }
-  NiPointer(const NiPointer &other) {
-    m_pObject = other.m_pObject;
-    if (m_pObject)
-      m_pObject->IncRefCount();
-  }
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *p) {
-    T *old = m_pObject;
-    if (old != p) {
-      if (p)
-        p->IncRefCount();
-      m_pObject = p;
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
-  }
-  NiPointer &operator=(const NiPointer &other) {
-    T *next = other.m_pObject;
-    T *previous = m_pObject;
-    if (next != previous) {
-      m_pObject = next;
-      if (next)
-        next->IncRefCount();
-      if (previous)
-        previous->DecRefCount();
-    }
-    return *this;
-  }
-  operator T *() const { return m_pObject; }
-  T *operator->() const { return m_pObject; }
-  T *m_pObject;
-};
 
 struct FileID {
   unsigned uiFile, uiExt;
@@ -1365,7 +1247,6 @@ public:
 
 struct ResourceInfo;
 struct StreamHandle;
-class BSEventFlag;
 enum ResourceError : int;
 enum SeekMode : int;
 struct ResourceStream {

@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include "SCRIPT_PARAMETER.h"
 #include "ScriptLocals.h"
+#include "shared/TESDataHandler.h"
 
 __forceinline void* operator new(size_t size)
 {
@@ -72,7 +73,6 @@ class ConsoleLog {
 public:
     void PrintLine(const char* apFormat, ...);
 };
-class TESDataHandler;
 
 struct SCRIPT_FUNCTION {
     const char* pFunctionName;

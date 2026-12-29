@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "BSTArray.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x1423a1a40
 namespace ns_Scaleform_GFx_ImageFileInfoKeyData_ctor {
@@ -111,11 +112,6 @@ void Scaleform_GFx_ImageFileInfoKeyData_dtor(Object* apThis)
 
 // @f4 0x1423a1b90
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ImageFileInfo_operator_assign {
-struct RefCounted
-{
-    uint8_t unknown000[8];
-    int32_t refCount;
-};
 
 struct Holder
 {

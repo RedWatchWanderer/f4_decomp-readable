@@ -8,6 +8,8 @@
 #include <math.h>
 #include <cmath>
 #include "BSFixedString.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x141c12a70
 namespace ns_NiControllerSequence_IsEqual {
@@ -31,16 +33,6 @@ public:
 };
 
 
-// Smart handle to an engine object.
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;   // +0x00
-};
 
 class NiInterpolator : public NiObject
 {
@@ -62,9 +54,6 @@ class NiStringPalette : public NiObject
 {
 };
 
-class NiAVObject : public NiObject
-{
-};
 
 class NiControllerManager : public NiObject
 {
@@ -226,14 +215,6 @@ float NiControllerSequence_GetKeyTimeAtDivFreq(uint64_t arg1)
 
 // @f4 0x141c14c80
 namespace ns_NiControllerSequence_Update {
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class BSAnimNote : public NiObject {
 public:

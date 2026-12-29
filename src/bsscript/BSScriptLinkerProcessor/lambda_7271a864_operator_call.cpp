@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <new>
 #include <stdlib.h>
+#include "shared/NoOpPreviousValueFunctor.h"
 
 extern unsigned BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
@@ -238,9 +239,6 @@ extern bool BSScript_LinkerProcessor_ConvertVariableType(LinkerProcessor*, const
 // The callback passes the lookup and intrusive function pointer by address.
 extern bool BSScript_LinkerProcessor_ConvertFunction(LinkerProcessor*, const UnlinkedTypes::Object&, UnlinkedTypes::Function&,
                           const BSFixedString&, const BSFixedString&, const Lookup<unsigned>*, FunctionPtr&);
-struct NoOpPreviousValueFunctor
-{
-};
 // The table calls use the kernel subobject and the current entry buffer.
 extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptLinkerProcessor(OutputTable*, void*, unsigned, const BSFixedString&, const PropertyTypeInfo&,
                           NoOpPreviousValueFunctor&);

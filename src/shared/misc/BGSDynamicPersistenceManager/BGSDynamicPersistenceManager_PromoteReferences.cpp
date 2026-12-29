@@ -2,6 +2,9 @@
 #include "AIProcess.h"
 #include "MemoryManager.h"
 #include <new>
+#include "shared/TESDataHandler.h"
+#include "shared/ProcessLists.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 class TESFileArray {
 public:
@@ -36,8 +39,6 @@ public:
   }
 };
 
-class TESDataHandler;
-class ProcessLists;
 class TESObjectCELL : public TESForm {};
 class TESWorldSpace : public TESForm {};
 extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -140,12 +141,6 @@ struct MemoryContext {
   unsigned previous;
   MemoryContext() : previous(etMemContextS) { etMemContextS = 100; }
   ~MemoryContext() { etMemContextS = previous; }
-};
-class BSTObjectArenaScrapAllocBase {
-  void *scrapHeap;
-
-public:
-  BSTObjectArenaScrapAllocBase();
 };
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
   void *Allocate(unsigned) const;

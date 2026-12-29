@@ -7,14 +7,13 @@
 #include "BSSpinLock.h"
 #include <new>
 #include "BSScrapArray.h"
+#include "BSFixedString.h"
+#include "BSPointerHandle.h"
+#include "BSTEventSink.h"
+#include "shared/SubgraphIdentifier.h"
 
 // @f4 0x14080e450
 namespace ns_BGSSynchronizedAnimationInstance_GetAnimTransformForCharacter {
-class BSFixedString {
-public:
-  unsigned int QLength() const throw();
-  const char *pString;
-};
 
 class NiMatrix3 {
 public:
@@ -108,7 +107,6 @@ template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 template <class Handle> class BSPointerHandleManager {
 public:
   struct Entry {
@@ -259,7 +257,6 @@ template<class T,template<class>class Op>class BSTSingletonSDM:public BSTSinglet
 public:BSTSingletonSDM(){BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager=static_cast<T*>(this);}
 };
 struct AnimationDataSetupEvent;struct AnimationDataCleanupEvent;
-template<class E>class BSTEventSink {public:virtual ~BSTEventSink();};
 template<class E>class BSTEventSource {
 public:unsigned char eventSourceState[88];void RegisterSink(BSTEventSink<E>*);
 };
@@ -388,9 +385,6 @@ struct Instances : BSTArrayHeapAllocator, BSTArrayBase {
   }
 };
 extern Instances DeferredSceneRemovalA;
-struct SubgraphIdentifier {
-  unsigned __int64 value;
-};
 class SyncData;
 extern void BSTScatterTableKernel_NoOpFunctor_SubgraphIdentifier_SyncData(const SubgraphIdentifier &, SyncData *const &);
 struct SyncEntry {
@@ -496,10 +490,6 @@ private:
     const char* value;
 };
 
-struct SubgraphIdentifier
-{
-    uint64_t value;
-};
 
 struct BGSBehaviorRootData
 {

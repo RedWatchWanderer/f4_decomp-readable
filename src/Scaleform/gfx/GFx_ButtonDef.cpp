@@ -5,6 +5,7 @@
 #include <string.h>
 #include "shared/ObjectSlot.h"
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x14231e1d0
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ButtonActionBase_ctor_GFx_ButtonDef {
@@ -707,7 +708,6 @@ int Scaleform_GFx_ButtonDef_GetType(void* self) { return 6; }
 
 // @f4 0x14231eae0
 namespace ns_Scaleform_ArrayBase_PushBack_ButtonActionBase {
-struct RefCounted;
 
 void Scaleform_RefCountImpl_AddRef(RefCounted* object) throw();
 

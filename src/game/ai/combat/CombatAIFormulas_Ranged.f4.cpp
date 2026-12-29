@@ -4,19 +4,18 @@
 #include "TESForm.h"
 #include "BSSpinLock.h"
 #include "shared/BSTIteratorBase.h"
+#include "Actor.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/TESObjectWEAP.h"
 
 // @f4 0x141240f90
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_0ace15a6 {
-class Actor;           // src: PDB 1.10.155
 // src: PC_PDB_2019 (TESObjectWEAP : TESBoundObject : TESObject : TESForm; only the form type is read here)
 class TESObject : public TESForm {};
 class TESBoundObject : public TESObject {};
 class TESObjectWEAP : public TESBoundObject {};
 
-class BGSEquipIndex { // src: PDB 1.10.155
-public:
-    uint32_t index;
-};
 
 template <class T>
 class BGSObjectInstanceT { // src: PDB 1.10.155
@@ -81,21 +80,6 @@ struct lambda_0ace15a66bf5689397887321cb2b1a74 {
     }
 };
 
-template <class T>
-class BSTArrayIterator : public BSTIteratorBase
-{
-public:
-    explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    T& operator*() const { return *pEntry; }
-    BSTArrayIterator& operator++()
-    {
-        ++pEntry;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pEntry != arOther.pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase { // src: PDB 1.10.155
@@ -153,13 +137,7 @@ public:
     uint8_t ucFormType;  // +0x1A
 };
 
-class Actor;
-class TESObjectWEAP;
 
-class BGSEquipIndex {
-public:
-    uint32_t uiIndex;
-};
 
 class BGSObjectInstance {
 public:

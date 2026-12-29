@@ -12,6 +12,11 @@
 #include "shared/BSTArrayIteratorBase.h"
 #include "shared/BSTIteratorBase.h"
 #include "shared/VarType.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/FixedLengthMemoryManagementPol.h"
+#include "shared/BSStringT.h"
+#include "shared/BSStorage.h"
 
 // @f4 0x14132fea0
 namespace ns_GameScript_LOSEventHandler_Update {
@@ -269,14 +274,6 @@ public:
     T* operator->() const { return ptr; }
 };
 
-template<class T> class BSTArrayConstIterator {
-    const T* current;
-public:
-    explicit BSTArrayConstIterator(const T* p) : current(p) {}
-    bool operator!=(const BSTArrayConstIterator& rhs) const { return current != rhs.current; }
-    const T& operator*() const { return *current; }
-    BSTArrayConstIterator& operator++() { ++current; return *this; }
-};
 
 template<class T, class Allocator = BSTArrayHeapAllocator> class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -355,14 +352,6 @@ public:
     T* operator->() const { return ptr; }
 };
 
-template<class T> class BSTArrayConstIterator {
-    const T* current;
-public:
-    explicit BSTArrayConstIterator(const T* p) : current(p) {}
-    bool operator!=(const BSTArrayConstIterator& rhs) const { return current != rhs.current; }
-    const T& operator*() const { return *current; }
-    BSTArrayConstIterator& operator++() { ++current; return *this; }
-};
 
 template<class T, class Allocator = BSTArrayHeapAllocator> class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -948,20 +937,6 @@ namespace GameScript
 
 // @f4 0x141330c50
 namespace ns_GameScript_LOSEventHandler_HandleChanged {
-template <class T>
-class BSTArrayIterator : public BSTArrayIteratorBase {
-public:
-    explicit BSTArrayIterator(T* a_ptr) : ptr(a_ptr) {}
-    T& operator*() const { return *ptr; }
-    BSTArrayIterator& operator++()
-    {
-        ++ptr;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& a_other) const { return ptr != a_other.ptr; }
-
-    T* ptr;
-};
 
 template <class T>
 struct PtrArray {
@@ -1145,21 +1120,7 @@ public:
     BSStringPool::Entry* pData;
 };
 
-class FixedLengthMemoryManagementPol;
 
-// src: PC_PDB_2019 (BSStringT<char,64,FixedLengthMemoryManagementPol>: 64-byte buffer, pString +0x40, length/max +0x48)
-template <class T, int SIZE, class Pol>
-class BSStringT {
-public:
-    BSStringT() : pString(0), uiLength(0), uiMaxLength(0) {}
-    int SPrintF(const char* apFormat, ...);
-    const T* c_str() const { return pString ? pString : ""; }
-
-    T Buffer[SIZE];
-    T* pString;
-    unsigned short uiLength;
-    unsigned short uiMaxLength;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
@@ -1171,15 +1132,6 @@ public:
     operator bool() const { return ptr != 0; }
 };
 
-template <class T>
-class BSTArrayConstIterator {
-    const T* current;
-public:
-    explicit BSTArrayConstIterator(const T* p) : current(p) {}
-    bool operator!=(const BSTArrayConstIterator& rhs) const { return current != rhs.current; }
-    const T& operator*() const { return *current; }
-    BSTArrayConstIterator& operator++() { ++current; return *this; }
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -1429,15 +1381,6 @@ inline void* AllocateGameMemory(size_t size)
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
-class BSStorage
-{
-public:
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual int32_t Read(size_t size, void* buffer) const;
-};
 
 // Reads one value; leaves it unchanged when the read fails.
 template <class T>
@@ -1926,9 +1869,6 @@ public:
     const char* data;
 };
 
-// Memory policy of a string with an inline fixed-size buffer.  src: PC_PDB_2019 (FixedLengthMemoryManagementPol)
-class FixedLengthMemoryManagementPol {
-};
 
 // src: PC_PDB_2019 (BSStringT)
 template <class T, uint32_t N, class Policy>
@@ -2408,10 +2348,6 @@ public:
     T* pObject;
 };
 
-class BSTArrayIteratorBase {
-public:
-    ~BSTArrayIteratorBase() throw() {}
-};
 
 template <class T>
 class BSTArrayIterator : public BSTArrayIteratorBase {
@@ -2754,10 +2690,6 @@ public:
     T* pObject;
 };
 
-class BSTArrayIteratorBase {
-public:
-    ~BSTArrayIteratorBase() throw() {}
-};
 
 template <class T>
 class BSTArrayIterator : public BSTArrayIteratorBase {

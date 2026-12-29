@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
 #include <ctype.h>
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x141b6ef50
 namespace ns_BSResource_RemapTable_ctor {
@@ -49,13 +50,6 @@ IntPair* IntPair::BSResource_FileID_ctor_uint(int a_first, int a_second)
 
 // @f4 0x141b6efc0
 namespace ns_BSResource_FileID_ctor_char {
-// src: PC_PDB_2019 BSTSingletonImplicit<BSResource::RemapTable>::QInstance
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-	static T& QInstance();
-};
 
 // src: PC_PDB_2019 0x141b10450 BSCRC32::GetCRCTable
 namespace BSCRC32

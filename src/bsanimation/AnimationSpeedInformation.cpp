@@ -2113,7 +2113,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_IBSTCreator_AnimationSpeedContou
 
 // @f4 0x1416edca0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;

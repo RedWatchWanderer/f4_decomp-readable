@@ -16,6 +16,10 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
+#include "shared/BGSEquipIndex.h"
+#include "shared/BGSObjectInstance.h"
+#include "BSFixedString.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -31,16 +35,13 @@ class ActorCause;
 class ActorValueInfo;
 class BGSAnimationSequencer;
 class BGSDialogueBranch;
-class BGSEquipIndex;
 class BGSEquipSlot;
 class BGSLocation;
-class BGSObjectInstance;
 class BGSObjectInstanceExtra;
 class BGSOutfit;
 class BGSScene;
 class BGSSoundDescriptorForm;
 class BSFaceGenNiNode;
-class BSFixedString;
 class ButtonEvent;
 class ContainerObject;
 class DialogueResponse;
@@ -195,13 +196,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (the read-lock policy: its two static members)
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
 // src: PDB 1.10.155 (class template, member, the destructor, the comparison, the dereference and the increment)
 template <class T>

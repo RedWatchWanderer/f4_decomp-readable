@@ -4,6 +4,10 @@
 #include <new>
 #include <xmmintrin.h>
 #include "Setting.h"
+#include "TESObjectREFR.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "Actor.h"
 
 // @f4 0x14083ef60
 namespace ns_VATSCamera_LookAtCameraState_ctor {
@@ -45,13 +49,6 @@ struct __declspec(align(16)) NiMatrix3 {
     }
 };
 extern const NiMatrix3 NiMatrix3_IDENTITY;
-class TESObjectREFR;
-class NiAVObject;
-template<class T> class NiPointer {
-public:
-    T* ptr;
-    NiPointer() : ptr(0) {}
-};
 namespace BSSpring {
     template<class T> class SpringState {
     public:
@@ -177,12 +174,6 @@ struct __declspec(align(16)) NiMatrix3 {
     }
 };
 extern const NiMatrix3 NiMatrix3_IDENTITY;
-class Actor;
-template<class T> class NiPointer {
-public:
-    T* ptr;
-    NiPointer() : ptr(0) {}
-};
 class VATSCamera {
 public:
     struct StateOutput {

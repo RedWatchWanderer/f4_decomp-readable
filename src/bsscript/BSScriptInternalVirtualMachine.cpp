@@ -19,6 +19,8 @@
 #include "shared/RefCountedBlock.h"
 #include "shared/StringHandle.h"
 #include "shared/TableEntry.h"
+#include "shared/FixedString.h"
+#include "shared/RefObject.h"
 
 // @f4 0x14275a040
 namespace ns_BSScript_Internal_AttachedScript_ctor_BSTSmartPointer {
@@ -234,12 +236,6 @@ void BSFixedString_ctor_2(uint64_t destination, uint64_t source);
 extern "C" void BSScript_Variable_Assign(uint64_t object, uint64_t value);
 extern "C" void BSTArray_BSScript_Variable_BSTArrayHeapAllocator_ctor(uint64_t object, uint64_t value);
 
-struct RefCounted
-{
-    uint64_t unk00;
-    long refCount;
-    uint32_t unk0c;
-};
 
 struct SubObject
 {
@@ -1571,7 +1567,6 @@ extern "C" void BSTSmartPointer_dtor_ScriptNode(CountedHandle* handle)
 
 // @f4 0x14275bfd0
 namespace ns_BSTSmartPointer_dtor_TargetList {
-struct MemoryManager;
 
 struct RefCounted
 {
@@ -6399,13 +6394,8 @@ CachedErrorMessageImpl_5b5da570* CachedErrorMessageImpl_5b5da570::ScalarDeleting
 
 // @f4 0x142760680
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_60beb8b8 {
-struct MemoryManager;
 struct StringEntry;
 
-struct FixedString
-{
-    StringEntry* entry;
-};
 
 struct CachedErrorMessage
 {
@@ -9160,13 +9150,6 @@ struct SharedData_BSScript_Stack_dtor {
     }
 };
 
-// Reference-counted object with a virtual destructor.
-class RefObject {
-public:
-    virtual ~RefObject() throw();
-
-    volatile long refCount;
-};
 
 struct SuspendedStack {
     SharedData_BSScript_Stack_dtor* stack;
@@ -9561,13 +9544,6 @@ struct SharedData_BSScript_Stack_dtor {
     }
 };
 
-// Reference-counted object with a virtual destructor.
-class RefObject {
-public:
-    virtual ~RefObject() throw();
-
-    volatile long refCount;
-};
 
 struct DequeEntry {
     uint64_t key;
@@ -10194,10 +10170,6 @@ void BSTScatterTableKernel_DestructEntry_BSTSmartPointer_BSScript_ObjectTypeInfo
 
 // @f4 0x142763db0
 namespace ns_BSTScatterTableKernel_DestructEntry_BSScript_StructTypeInfo_BSTSmartPointerIntrusiveRefCount {
-struct FixedString
-{
-    const char* text;
-};
 
 struct ReferencedObject
 {
@@ -10529,7 +10501,6 @@ void BSTArray_DestructItems_Struct(Unknown_Buffer* buffer, uint32_t index, uint3
 
 // @f4 0x1427642b0
 namespace ns_BSTArray_DestructItems_PendingLatentReturn {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();

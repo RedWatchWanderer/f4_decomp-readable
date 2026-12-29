@@ -25,6 +25,8 @@
 #include "shared/ResourceId.h"
 #include "shared/Token.h"
 #include "shared/VolInt.h"
+#include "BSTSingletonImplicit.h"
+#include "NiPointer.h"
 
 // @f4 0x141c95c20
 namespace ns_BSTextureDB_DBTraits_IsReleasable {
@@ -137,12 +139,6 @@ namespace BSTextureDB {
     void KillSDM();
 }
 
-// src: PC_PDB_2019 0x14036d3e0
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 // src: reasoned names from entry queue and cache shutdown.
 struct TextureEntryQueue {
@@ -267,12 +263,6 @@ void BSTextureDB::KillSDM()
 
 // @f4 0x141c96040
 namespace ns_BSTextureDB_Request_char {
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 class NiTexture;
 
@@ -437,13 +427,6 @@ void BSTextureDB_RequestStreamerPrefetch(void* a, void* b, void* c, void* d, voi
 namespace ns_BSTextureDB_GetDBID {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
-template <class T> struct BSTAtomicValue {
-  T value;
-  unsigned compareExchange(T expected, T desired) throw() {
-    return _InterlockedCompareExchange((long *)&value, desired, expected);
-  }
-  void decrement() throw() { _InterlockedDecrement((long *)&value); }
-};
 struct BSSafeSleep {
   unsigned attempts;
   BSSafeSleep() throw() : attempts(0) {}
@@ -538,10 +521,6 @@ BSTSmartPointer<Cursor, ReaderHandlePolicy> GetReader() throw();
 } // namespace BSResource
 
 class NiTexture;
-template <class T> class NiPointer {
-public:
-  T *ptr;
-};
 namespace BSTextureDB {
 struct DBTraits;
 }
@@ -606,13 +585,6 @@ bool GetDBID(const char *apName, BSResource::ID &arResultID) {
 namespace ns_BSTextureDB_ExistsIn_char {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
-template <class T> struct BSTAtomicValue {
-  T value;
-  unsigned compareExchange(T expected, T desired) throw() {
-    return _InterlockedCompareExchange((long *)&value, desired, expected);
-  }
-  void decrement() throw() { _InterlockedDecrement((long *)&value); }
-};
 struct BSSafeSleep {
   unsigned attempts;
   BSSafeSleep() throw() : attempts(0) {}
@@ -707,10 +679,6 @@ BSTSmartPointer<Cursor, ReaderHandlePolicy> GetReader() throw();
 } // namespace BSResource
 
 class NiTexture;
-template <class T> class NiPointer {
-public:
-  T *ptr;
-};
 namespace BSTextureDB {
 struct DBTraits;
 }
@@ -1484,44 +1452,6 @@ class NiTexture : public NiRefObject
 {
 };
 
-// src: PDB 1.10.155 (class template, member, the constructors, the destructor and the assignments)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        T* previous = m_pObject;
-        if (previous != apObject)
-        {
-            if (apObject) apObject->IncRefCount();
-            m_pObject = apObject;
-            if (previous) previous->DecRefCount();
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(const NiPointer& arPtr) { return *this = arPtr.m_pObject; }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 namespace BSTextureDB
 {
@@ -2012,10 +1942,6 @@ int32_t Forwarder_141c987b0::BSTextureDB_lambda_f4e3275e_operator_call(void* unu
 // @f4 0x141c987d0
 namespace ns_BSResource_REntryCache_Acquire_lambda_e1726938 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-class MemoryManager {
-public:
-  void *Allocate(size_t, unsigned, bool);
-};
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager *, int *);

@@ -2,30 +2,19 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <windows.h>
+#include "shared/hknpConstraintIdDiscriminant.h"
+#include "shared/hknpBodyIdDiscriminant.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hkSignal2.h"
 
 // @f4 0x141761710
 namespace ns_hknpConstraintManager_Iterator_ctor {
 typedef uint32_t hkUint32;
 
-template<typename TYPE, TYPE INVALID_VALUE, typename DISCRIMINANT>
-struct hkHandle
-{
-    bool isValid() const { return m_value != INVALID_VALUE; }
-    TYPE value() const { return m_value; }
 
-    TYPE m_value;
-};
-
-struct hknpConstraintIdDiscriminant;
-struct hknpBodyIdDiscriminant;
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
 typedef hkHandle<hkUint32, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
 
-class hkBool
-{
-public:
-    char m_bool;
-};
 
 class hknpWorld;
 
@@ -217,17 +206,9 @@ hknpConstraintManager::~hknpConstraintManager()
 // @f4 0x1417618b0
 namespace ns_hknpConstraintManager_relocateConstraintBuffer {
 class hknpWorld;
-struct hknpConstraintIdDiscriminant;
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
 class hknpConstraintManager;
 
-struct hknpBodyIdDiscriminant;
-struct hknpBodyId : public hkHandle<unsigned int, 0x7fffffff, hknpBodyIdDiscriminant>
-{
-    typedef hkHandle<unsigned int, 0x7fffffff, hknpBodyIdDiscriminant> Base;
-    hknpBodyId() {}
-    explicit hknpBodyId(unsigned int id) : Base(id) {}
-};
 
 class hkpConstraintData;
 struct hkpConstraintAtom;
@@ -260,13 +241,6 @@ public:
 
 static_assert(sizeof(hknpConstraint) == 56, "PDB constraint layout");
 
-template <class T0, class T1>
-class hkSignal2
-{
-public:
-    void fire(T0 p0, T1 p1);
-    hkUlong m_slots;
-};
 
 class hknpWorld
 {
@@ -540,7 +514,6 @@ int hkMath_min2_unsigned_int_unsigned_int_hknpConstraintManager(int apArg1, int 
 
 // @f4 0x141761d20
 namespace ns_hkMath_min2 {
-struct hknpConstraintIdDiscriminant {};
 
 template <typename TYPE, unsigned int INVALID_VALUE, typename DISCRIMINANT>
 struct hkHandle {

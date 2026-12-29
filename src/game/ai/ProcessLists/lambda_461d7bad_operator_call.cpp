@@ -12,8 +12,8 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include <stdlib.h>
+#include "shared/HandleManager.h"
 
-class HandleManager;
 class TESWorldSpace;
 class BSPathingCell;
 class BSActorPathingMessage;

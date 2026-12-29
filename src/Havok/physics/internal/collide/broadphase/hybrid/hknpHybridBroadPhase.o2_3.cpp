@@ -5,6 +5,11 @@
 #include <xmmintrin.h>
 #include <cstdint>
 #include "shared/ValueBuffer.h"
+#include "havok_base.h"
+#include "shared/hkFixedArray.h"
+#include "hkAabb16.h"
+#include "shared/HashSlot.h"
+#include "shared/HashTable.h"
 
 // @f4 0x141798010
 namespace ns_hkArray_hknpBodyId_hkContainerTempAllocator_ctor {
@@ -234,43 +239,7 @@ hkLocalBuffer* hkLocalBuffer::hkLocalBuffer_KeyCenter2_ctor(int capacity, const 
 namespace ns_hkLocalBuffer_TreeSortData_ctor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
-// The per-thread stack allocator: blocks come off the top of the current slab.
-class hkLifoAllocator {
-public:
-    void* fastBlockAlloc(int numBytesIn)
-    {
-        int numBytes = (numBytesIn + 15) & ~15;
-        void* ret = m_cur;
-        void* nextPtr = static_cast<char*>(m_cur) + numBytes;
-        if (numBytes <= m_slabSize && nextPtr <= m_end)
-            m_cur = nextPtr;
-        else
-            ret = allocateFromNewSlab(numBytes);
-        return ret;
-    }
 
-protected:
-    void* allocateFromNewSlab(int numBytes);
-
-    void* m_vtable;
-    void* m_slabAllocator;
-    int m_slabSize;
-    void* m_cur;
-    void* m_end;
-    void* m_firstNonLifoEnd;
-};
-
-class hkMemoryRouter {
-public:
-    hkLifoAllocator& stack() { return m_stack; }
-
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-
-    hkLifoAllocator m_stack;
-
-    // s_memoryRouter: the thread-local slot that holds each thread's router
-    static unsigned long hkMemoryRouter_s_memoryRouter;
-};
 
 template <typename TYPE>
 TYPE* hkAllocateStack(int n, const char* what)
@@ -284,12 +253,6 @@ struct TreeSortData {
     int m_index;
 };
 
-template <typename T>
-class hkFixedArray {
-public:
-    T* m_data;
-    int m_size;
-};
 
 template <typename T>
 class hkLocalBuffer : public hkFixedArray<T> {
@@ -312,43 +275,7 @@ template class hkLocalBuffer<TreeSortData>;
 namespace ns_hkLocalBuffer_hkAabb16_ctor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
-// The per-thread stack allocator: blocks come off the top of the current slab.
-class hkLifoAllocator {
-public:
-    void* fastBlockAlloc(int numBytesIn)
-    {
-        int numBytes = (numBytesIn + 15) & ~15;
-        void* ret = m_cur;
-        void* nextPtr = static_cast<char*>(m_cur) + numBytes;
-        if (numBytes <= m_slabSize && nextPtr <= m_end)
-            m_cur = nextPtr;
-        else
-            ret = allocateFromNewSlab(numBytes);
-        return ret;
-    }
 
-protected:
-    void* allocateFromNewSlab(int numBytes);
-
-    void* m_vtable;
-    void* m_slabAllocator;
-    int m_slabSize;
-    void* m_cur;
-    void* m_end;
-    void* m_firstNonLifoEnd;
-};
-
-class hkMemoryRouter {
-public:
-    hkLifoAllocator& stack() { return m_stack; }
-
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-
-    hkLifoAllocator m_stack;
-
-    // s_memoryRouter: the thread-local slot that holds each thread's router
-    static unsigned long hkMemoryRouter_s_memoryRouter;
-};
 
 template <typename TYPE>
 TYPE* hkAllocateStack(int n, const char* what)
@@ -357,19 +284,7 @@ TYPE* hkAllocateStack(int n, const char* what)
     return static_cast<TYPE*>(a.stack().fastBlockAlloc((n * static_cast<int>(sizeof(TYPE)) + 127) & ~127));
 }
 
-struct hkAabb16 {
-    uint16_t m_min[3];
-    uint16_t m_key;
-    uint16_t m_max[3];
-    uint16_t m_key1;
-};
 
-template <typename T>
-class hkFixedArray {
-public:
-    T* m_data;
-    int m_size;
-};
 
 template <typename T>
 class hkLocalBuffer : public hkFixedArray<T> {
@@ -592,8 +507,6 @@ uint64_t RayCastVisitor_ctor(uint8_t* a0, uint64_t a1, uint64_t a2, uint64_t a3,
 
 // @f4 0x141798ac0
 namespace ns_UpdateHelper_ctor {
-struct HashSlot;
-struct HashTable;
 
 extern uint32_t hkContainerTempAllocator_s_alloc;
 extern uint8_t hkContainerHeapAllocator_s_alloc;
@@ -777,13 +690,6 @@ void hkArray_int_hkContainerTempAllocator_dtor(ValueBuffer* buffer)
 namespace ns_hkArray_unsigned_int_hkContainerTempAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141798df0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerTempAllocator_s_alloc;
 
@@ -791,22 +697,6 @@ struct Elem {
     uint32_t f;
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerTempAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_unsigned_int_hkContainerTempAllocator_dtor
@@ -815,13 +705,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_dtor_hknpHybridAabbTree_uint_hkAabb16_hknpHybridBroadPhase {
 // src: PC_PDB_2019 0x140060630 (twin 0x141798e50)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -856,35 +739,10 @@ namespace ns_hkArray_dtor_hknpHybridAabbTree_uint_hkAabb16_hknpHybridBroadPhase_
 //         hkContainerHeapAllocator>::~hkArray
 // Releases the array's element storage and leaves the array empty and non-owning.
 
-// The allocator interface the engine's containers release storage through.
-class hkMemoryAllocator
-{
-public:
-	virtual ~hkMemoryAllocator();
-	virtual void* blockAlloc(int numBytes);
-	virtual void blockFree(void* p, int numBytes);
-	virtual void* bufAlloc(int& reqNumBytesInOut);
-	virtual void bufFree(void* p, int numBytes);
-};
 
-// The heap allocator the container templates use.
-struct hkContainerHeapAllocator
-{
-	class Allocator : public hkMemoryAllocator
-	{
-	public:
-		virtual void* blockAlloc(int numBytes);
-		virtual void blockFree(void* p, int numBytes);
-		virtual void* bufAlloc(int& reqNumBytesInOut);
-		virtual void bufFree(void* p, int numBytes);
-	};
-};
 
 extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
 
-struct hkAabb16
-{
-};
 
 template <typename T0, typename T1, typename T2>
 class hknpHybridAabbTree
@@ -927,13 +785,6 @@ template class hkArray<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>:
 namespace ns_hkArray_dtor_hknpHybridAabbTree_Node_hkContainerTempAllocator {
 // src: PC_PDB_2019 0x140060630 (twin 0x141798f10)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerTempAllocator_s_alloc;
 
@@ -965,13 +816,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_BuildWorkStruct_hkContainerTempAllocator_dtor {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141798f70)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerTempAllocator_s_alloc;
 
@@ -979,22 +823,6 @@ struct Elem {
     uint64_t f[3];
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    ~hkArray() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerTempAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_BuildWorkStruct_hkContainerTempAllocator_dtor
@@ -1003,13 +831,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_dtor_TraverseHelper {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141798fd0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerTempAllocator_s_alloc;
 
@@ -1017,22 +838,6 @@ struct Elem {
     uint32_t f[5];
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    ~hkArray() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerTempAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_TraverseHelper

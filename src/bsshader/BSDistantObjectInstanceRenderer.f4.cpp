@@ -5,6 +5,9 @@
 #include <intrin.h>
 #include <new>
 #include <string.h>
+#include "NiPointer.h"
+#include "MemoryManager.h"
+#include "shared/BSTSmallArrayHeapAllocatorCore.h"
 
 // @f4 0x14282fd80
 namespace ns_BSDistantObjectInstanceRenderer_AddBlock {
@@ -14,48 +17,9 @@ extern void BSTArrayBase_ctor(BSTArrayBase *);
 extern void BSTArrayBase_dtor(BSTArrayBase *);
 extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator *);
 
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  long m_uiRefCount;
-
-  void DecRefCount() {
-    unsigned newRefCount = _InterlockedDecrement(&m_uiRefCount);
-    if (newRefCount == 0)
-      DeleteThis();
-  }
-};
 
 class BSTriShape : public NiRefObject {};
 
-template <class T> class NiPointer {
-  T *m_pObject;
-
-public:
-  NiPointer() : m_pObject(0) {}
-  NiPointer(const NiPointer &rhs) : m_pObject(rhs.m_pObject) {
-    T *object = rhs.m_pObject;
-    if (object)
-      _InterlockedIncrement(&object->m_uiRefCount);
-    m_pObject = object;
-  }
-  void operator=(T *object) {
-    T *old = m_pObject;
-    if (old != object) {
-      if (object)
-        _InterlockedIncrement(&object->m_uiRefCount);
-
-      m_pObject = object;
-      if (old)
-        old->DecRefCount();
-    }
-  }
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-};
 
 extern const void *BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void *BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -111,7 +75,6 @@ public:
   void DestructItems(unsigned aiStartIndex, unsigned aiCount);
 };
 
-class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
@@ -228,15 +191,6 @@ namespace ns_BSDistantObjectInstanceRenderer_InstancedGeom_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
-// src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore)
-class BSTSmallArrayHeapAllocatorCore
-{
-public:
-    void Deallocate();
-
-    unsigned int uiCapacity : 31;    // 00
-    unsigned int bLocal : 1;
-};
 
 // src: PC_PDB_2019 (BSTSmallArrayHeapAllocator<N>)
 template <unsigned int N>
@@ -307,19 +261,6 @@ class BSTriShape : public NiRefObject
 {
 };
 
-// src: modding community (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSDistantObjectInstanceRenderer)
 class BSDistantObjectInstanceRenderer
@@ -433,16 +374,6 @@ extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
 
 class BSTriShape : public NiRefObject {};
 
-template<class T>
-class NiPointer {
-    T* m_pObject;
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-};
 
 template<class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {

@@ -1,20 +1,10 @@
 // Functions of Havok/physics/constraint/classes/reflections/hkpRagdollConstraintDataReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141df0140
 namespace ns_hkpRagdollConstraintData_ctor_hkFinishLoadedObjectFlag {
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_finishing;
-};
 
-class hkBool
-{
-public:
-    hkBool(bool b) : m_bool(b) {}
-    char m_bool;
-};
 
 class hkpConstraintData
 {

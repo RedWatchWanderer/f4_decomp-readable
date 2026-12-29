@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
+#include "BSFixedString.h"
 
 // @f4 0x1407c1800
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -15,7 +16,6 @@ namespace ns_BGSTerrainManager_Update {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-class BSFixedString;
 struct NiPoint4 {
     float x, y, z, w;
     void Set(float a, float b, float c, float d) { x=a; y=b; z=c; w=d; }

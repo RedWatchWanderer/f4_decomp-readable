@@ -9,6 +9,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "OBJ_REFR.h"
 #include "TESForm.h"
+#include "shared/HandleManager.h"
 
 class TESObject;
 class TESObjectCELL;
@@ -56,7 +57,6 @@ public:
     T* pPtr;
 };
 
-class HandleManager;
 
 template<class T, class Manager>
 class BSPointerHandleManagerInterface

@@ -15,6 +15,13 @@
 #include "NiRefObject.h"
 #include <xmmintrin.h>
 #include "shared/ReferenceEffectController.h"
+#include "Actor.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "MagicTarget.h"
+#include "BSSimpleList.h"
+#include "shared/Hazard.h"
+#include "NiPointer.h"
 
 // @f4 0x140c5daf0
 namespace ns_FindNearestObjective {
@@ -152,9 +159,6 @@ bool FindNearestObjective(ClosestQuestTarget& arResult)
 
 // @f4 0x140c5efc0
 namespace ns_GuideEffect_Finish {
-// An actor.  src: RTTI (Actor)
-class Actor : public TESObjectREFR {
-};
 
 // A hazard placed in the world.  src: RTTI (Hazard)
 class Hazard : public TESObjectREFR {
@@ -206,10 +210,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -222,9 +222,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -295,10 +292,7 @@ public:
 class NiNode;
 class MagicItem;
 class EffectItem;
-class MagicTarget;
 class ReferenceEffect;
-template <class T>
-class BSSimpleList;
 
 // src: PC_PDB_2019 MagicSystem
 namespace MagicSystem {
@@ -411,12 +405,9 @@ public:
     uint32_t uiPrevious;
 };
 
-class Actor;
 class MagicItem;
 class EffectItem;
-class Hazard;
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle;
-template <class T, class Handle> class BSPointerHandle;
 
 class ActiveEffect
 {
@@ -496,9 +487,7 @@ ActiveEffect* GuideEffect::Instantiate(Actor* apCaster, MagicItem* apSpell, Effe
 
 // @f4 0x140c5f3f0
 namespace ns_GuideEffect_SaveGame {
-class Actor;
 class EffectItem;
-class HandleManager;
 class MagicItem;
 class MagicTarget;
 class TESBoundObject;
@@ -519,24 +508,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20; its own members are not used here)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -714,49 +685,9 @@ public:
     Handle kHandle;
 };
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPointer);
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
 
-class HandleManager;
-
-// src: PC_PDB_2019 (TESObjectREFR: its BSHandleRefObject at 0x20, data at 0xc0)
-class TESObjectREFR
-{
-public:
-    void DecRefCount() { kHandleRefObject.DecRefCount(); }
-
-    char cFormData[0x20];
-    BSHandleRefObject kHandleRefObject;   // 0x20
-    char cReferenceData[0xc0 - 0x30];
-    OBJ_REFR data;                        // 0xc0
-};
 
 // src: PC_PDB_2019 (PlayerCharacter)
 class PlayerCharacter : public TESObjectREFR

@@ -14,6 +14,7 @@
 #include <stdlib.h>
 #include <new>
 #include "shared/IPathBuilder.h"
+#include "shared/FindMatchingEdgeFunctorUseHandles.h"
 
 // @f4 0x1411e3cf0
 namespace ns_CombatPathBuilder_FindCloseLocation_BSScrapArray {
@@ -56,12 +57,6 @@ struct BSNavmeshEdgeLocation {
     NiPoint3 Location;
 };
 
-class BSScrapArrayAllocator {
-public:
-    void* pScrapHeap;   // name guessed
-    void* data;
-    uint32_t capacity;
-};
 
 template <class T>
 class BSTArrayConstIterator {
@@ -681,9 +676,6 @@ public:
     uint64_t unk160;   // 0x160
 };
 
-struct FindMatchingEdgeFunctorUseHandles
-{
-};
 
 class CombatNavmeshSearch;
 

@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <string.h>
+#include "TESForm.h"
 
 // @f4 0x14032df20
 namespace ns_TESObjectARMA_dtor {
@@ -18,15 +19,6 @@ public:
 
 class TESFile;
 
-// src: PC_PDB_2019 TESForm
-class TESForm : public BaseFormComponent {
-public:
-    TESFile** pSourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t iInGameFormFlags;
-    uint8_t cFormType;
-};
 
 // src: PC_PDB_2019 TESObject
 class TESObject : public TESForm {

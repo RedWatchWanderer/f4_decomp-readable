@@ -10,6 +10,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "havok_base.h"
 
 // @f4 0x141ee8e70
 namespace ns_hkbKeyframeBonesModifier_collectBindables {
@@ -108,7 +109,6 @@ namespace ns_hkbKeyframeBonesModifier_setKeyframedBone {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 extern char hkContainerHeapAllocator_s_alloc[];
-class hkMemoryAllocator;
 extern "C" void hkArrayUtil_reserveMore(char* alloc, void* arr, int elem);
 
 class hkBlockHeap {
@@ -211,13 +211,6 @@ KeyframeBonesModifier* hkbKeyframeBonesModifier_ctor_hkFinishLoadedObjectFlag(Ke
 namespace ns_hkArray_dtor_hkbKeyframeBonesModifier {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141ee9690)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -589,11 +582,6 @@ public:
     hkVector4f m_vec;
 };
 
-class hkBool
-{
-public:
-    char m_bool;
-};
 
 class hkbKeyframeBonesModifier
 {
@@ -669,7 +657,6 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 
 // @f4 0x141ee99a0
 namespace ns_hkArrayBase_hkbKeyframeBonesModifier_KeyframeInfo_reserve {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -742,32 +729,9 @@ template struct hkArray<Elem>;
 
 // @f4 0x141ee9aa0
 namespace ns_hkArrayBase_hkbKeyframeBonesModifier_KeyframeInfo_copyFromArray {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int32_t numBytes) = 0;
-    virtual void blockFree(void* p, int32_t numBytes) = 0;
-    virtual void* bufAlloc(int32_t& reqNumBytesInOut) = 0;
-    virtual void bufFree(void* p, int32_t numBytes) = 0;
-};
 
-struct hkResult {
-    int32_t m_enum;
-    hkResult() {}
-};
 
-struct hkArrayUtil {
-    static hkResult __cdecl _reserve(hkMemoryAllocator& a, void* array, int32_t reqElem, int32_t sizeElem);
-};
 
-class hkStringPtr {
-public:
-    const char* m_stringAndFlag;
-    hkStringPtr();
-    hkStringPtr(const hkStringPtr& other);
-    ~hkStringPtr();
-    hkStringPtr& operator=(const hkStringPtr& other);
-};
 
 namespace hkTrait {
 template <bool B>
@@ -809,12 +773,6 @@ protected:
     hkArrayBase& copyFromArray(hkMemoryAllocator& a, const hkArrayBase& other, hkTrait::TraitBool<true>);
 };
 
-struct __declspec(align(16)) hkVector4f {
-    __m128 m_quad;
-    __forceinline hkVector4f() {}
-    __forceinline hkVector4f(const hkVector4f& r) : m_quad(r.m_quad) {}
-    __forceinline hkVector4f& operator=(const hkVector4f& r) { m_quad = r.m_quad; return *this; }
-};
 class hkbKeyframeBonesModifier {
 public:
     struct __declspec(align(16)) KeyframeInfo {

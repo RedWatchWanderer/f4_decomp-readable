@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include <stdio.h>
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x14027a380
 #pragma push_macro("g_vectorfConstants")
@@ -12,42 +13,10 @@ namespace ns_NVFlex_printHknpShapeInfo {
 
 
 class hkRefCountedProperties;
-class hkcdVertex;
 class hknpShapeSignals;
 
-// src: PC_PDB_2019, shape type and dispatch names from the shape declarations.
-struct hknpShapeType
-{
-    enum Enum { CONVEX };
-};
 
-struct hknpCollisionDispatchType
-{
-    enum Enum : unsigned char;
-};
 
-// src: PC_PDB_2019 0x14027a380
-class __declspec(align(16)) hknpShape : public hkReferencedObject
-{
-public:
-    virtual hknpShapeType::Enum getType() const;
-    virtual int calcSize() const;
-    virtual void calcAabb(const hkTransformf& transform, hkAabb& aabb) const;
-    virtual hknpShapeSignals* getMutationSignals();
-    virtual int getNumberOfSupportVertices() const;
-    virtual const hkcdVertex* getSupportVertices(hkcdVertex* vertices, int capacity) const;
-    virtual void getSupportingVertex(const hkVector4f& direction, hkcdVertex* vertex) const;
-    virtual void convertVertexIdsToVertices(const unsigned char* ids, int count, hkcdVertex* vertices) const;
-    virtual int getNumberOfFaces() const;
-
-    enum FlagsEnum : unsigned short;
-    hkFlags<FlagsEnum, unsigned short> m_flags;
-    unsigned char m_numShapeKeyBits;
-    hkEnum<hknpCollisionDispatchType::Enum, unsigned char> m_dispatchType;
-    float m_convexRadius;
-    unsigned __int64 m_userData;
-    hkRefCountedProperties* m_properties;
-};
 
 // src: reasoned name for the relative array of convex support vertices.
 template <class T>

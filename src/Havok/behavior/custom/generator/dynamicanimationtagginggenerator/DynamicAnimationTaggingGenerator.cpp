@@ -5,6 +5,10 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
+#include "havok_base.h"
+#include "hkbContext.h"
+#include "hkbGeneratorOutput.h"
 
 // @f4 0x141f770b0
 namespace ns_DynamicAnimationTaggingGenerator_ctor {
@@ -45,17 +49,7 @@ GeneratorStandIn* DynamicAnimationTaggingGenerator_ctor(GeneratorStandIn* self) 
 
 // @f4 0x141f77110
 namespace ns_DynamicAnimationTaggingGenerator_ctor_hkFinishLoadedObjectFlag {
-// src: PC_PDB_2019 0x141f77110
-class hkFinishLoadedObjectFlag {
-public:
-    int m_finishing;
-};
 
-class hkbGeneratorPartitionInfo {
-public:
-    hkbGeneratorPartitionInfo();
-    char m_partitionData[0x40];
-};
 
 class hkbNode {
 public:
@@ -101,11 +95,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* DynamicAnimationTaggingGenerator_ctor_2(void* mem, void* arg);
 
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
 struct hkMemoryRouter {
     uint64_t unk00[11];
@@ -149,29 +138,7 @@ class hkbGenerator;
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc (src: Havok)
 
-// src: Havok (hkResult)
-struct hkResult
-{
-public:
-    hkResult() {}
-    hkResult(int value) : m_enum(value) {}
 
-    int m_enum;
-};
-
-// src: Havok (hkArrayUtil)
-struct hkArrayUtil
-{
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-
-    template <class T>
-    static void construct(T* t, int n)
-    {
-        for (int i = 0; i < n; ++i) {
-            new (t + i) T();
-        }
-    }
-};
 
 // src: Havok (hkbNodeChildInfo, reduced)
 struct hkbNodeChildInfo
@@ -185,30 +152,6 @@ struct hkbNodeChildInfo
     bool m_isActive;            // 13
 };
 
-// src: Havok (hkArray<T, hkContainerHeapAllocator>, reduced)
-template <class T>
-class hkArray
-{
-public:
-    int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
-
-    __forceinline void setSize(int n)   // HK_FORCE_INLINE in Havok
-    {
-        if (getCapacity() < n) {
-            int capacity2 = 2 * getCapacity();
-            int newCapacity = (n < capacity2) ? capacity2 : n;
-            hkArrayUtil::_reserve(hkContainerHeapAllocator_s_alloc, this, newCapacity, sizeof(T));
-        }
-        hkArrayUtil::construct(m_data + m_size, n - m_size);
-        m_size = n;
-    }
-
-    T& operator[](int i) { return m_data[i]; }
-
-    T* m_data;                 // 00
-    int m_size;                // 08
-    int m_capacityAndFlags;    // 0c
-};
 
 // src: PC_PDB_2019 (hkbNode, reduced)
 class hkbNode
@@ -270,8 +213,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 extern unsigned long hkMonitorStream_m_instance;   // TLS slot of the thread's monitor stream
 extern const char str_Et[];    // timer end command
 
-class hkbContext;
-class hkbGeneratorOutput;
 
 class hkbGeneratorOutputUtils
 {
@@ -346,11 +287,6 @@ namespace ns_DynamicAnimationTaggingGenerator_updateSync {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 struct hkMemoryRouter {
     uint64_t unk00[11];
     hkMemoryAllocator* m_heap;
@@ -423,14 +359,6 @@ extern void hkbGeneratorPartitionInfo_ctor(void *arPartitionInfo);
 
 struct hkbGenerator;
 
-// src: PDB 1.10.155
-struct hkbGeneratorPartitionInfo
-{
-    unsigned int m_boneMask[8];
-    unsigned int m_partitionMask[1];
-    __int16 m_numBones;
-    __int16 m_numMaxPartitions;
-};
 
 // src: PDB 1.10.155
 struct DynamicAnimationTaggingGenerator
@@ -475,71 +403,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
 void* DynamicAnimationTaggingGenerator_operator_new(hk_size_t nbytes)
@@ -561,71 +431,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
 void DynamicAnimationTaggingGenerator_operator_delete(void* p, hk_size_t nbytes)

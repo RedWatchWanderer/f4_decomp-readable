@@ -14,6 +14,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/ReferenceHandle.h"
 #include "shared/SourceStruct.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1401a3380
 namespace ns_BGSInventoryInterface_lambda_3763db3e_ctor {
@@ -871,7 +872,6 @@ void LocalBGSInventoryInterface::BGSInventoryInterface_RemoveAllAgents(BSPointer
 
 // @f4 0x1401a4050
 namespace ns_BGSInventoryInterface_HandleItemRemoval {
-class TESObjectREFR;
 
 template <unsigned int IndexBits, unsigned int AgeShift>
 class BSUntypedPointerHandle {
@@ -1247,7 +1247,6 @@ bool BGSInventoryInterface_lambda_4bf0c2f9_helper_func_cdecl(void** handle)
 namespace ns_BSTArray_Add_BGSInventoryInterface {
 // src: PC_PDB_2019 0x1401a4650
 
-class TESObjectREFR;
 
 // A handle's packed index/age bits.  src: PC_PDB_2019 (name)
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
@@ -1834,10 +1833,6 @@ struct Entry12 // src: reasoned
     uint32_t unk08;
 };
 
-struct BSTArrayBase // src: RTTI
-{
-    uint32_t size;
-};
 
 struct BSTArrayHeapAllocator12 // src: reasoned
 {

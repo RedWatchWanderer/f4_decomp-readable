@@ -13,6 +13,13 @@
 #include <intrin.h>
 #include <new>
 #include "shared/ReferenceEffectController.h"
+#include "ActorState.h"
+#include "ActorValueStorage.h"
+#include "ACTOR_CRITICAL_STAGE.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "BSPointerHandle.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x140c7b5e0
 namespace ns_ReanimateEffect_Start {
@@ -301,14 +308,6 @@ public:
 };
 
 
-class ActorState
-{
-public:
-    virtual ~ActorState();
-
-    uint32_t uiUnknown08;   // meaning unknown
-    uint32_t uiUnknown0C;   // meaning unknown
-};
 
 class IPostAnimationChannelUpdateFunctor
 {
@@ -333,18 +332,6 @@ public:
     T uiFlags;   // name is a guess
 };
 
-// The members of the small types below are unknown; only their sizes are kept.
-class ActorValueStorage
-{
-public:
-    uint64_t uiUnknown00;   // meaning unknown
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-    uint64_t uiUnknown20;   // meaning unknown
-    uint64_t uiUnknown28;   // meaning unknown
-    uint64_t uiUnknown30;   // meaning unknown
-};
 
 
 struct BSNonReentrantSpinLock
@@ -353,9 +340,6 @@ struct BSNonReentrantSpinLock
 };
 
 
-enum ACTOR_CRITICAL_STAGE
-{
-};
 
 class AIProcess;
 class MagicItem;
@@ -736,26 +720,11 @@ public:
     uint32_t uiRefCount;
 };
 
-// Event sink interface.  src: RTTI
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 // A BSTArray of event sinks on the heap allocator.
 struct Unknown_SinkArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
-// An event source.  src: PC_PDB_2019 (BSTEventSource layout)
-template <class T>
-struct BSTEventSource {
-    BSSpinLock lock;
-    Unknown_SinkArray sinks;
-    Unknown_SinkArray pendingRegisters;
-    Unknown_SinkArray pendingUnregisters;
-    int8_t notifying;
-};
 
 // A NiPoint3 aligned to 16 bytes.  src: PC_PDB_2019 NiPoint3A
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
@@ -826,32 +795,6 @@ public:
     virtual ~IMovementState();
 };
 
-// The state flags of an actor.  src: PC_PDB_2019 ActorState
-class ActorState : public IMovementState {
-public:
-    unsigned int nMoveMode : 14;
-    unsigned int nFlyState : 3;
-    unsigned int nLifeState : 4;
-    unsigned int nKnockState : 4;
-    unsigned int nMeleeAttackState : 3;
-    unsigned int bTalkingToPlayer : 1;
-    unsigned int bForceRun : 1;
-    unsigned int bForceSneak : 1;
-    unsigned int bHeadTracking : 1;
-    unsigned int bReanimating : 1;
-    unsigned int nWeaponState : 3;
-    unsigned int bWantBlocking : 1;
-    unsigned int bFlightBlocked : 1;
-    unsigned int nRecoil : 2;
-    unsigned int bAllowFlying : 1;
-    unsigned int bStaggered : 1;
-    unsigned int bInWrongProcessLevel : 1;
-    unsigned int nStance : 3;
-    unsigned int nGunState : 4;
-    unsigned int nInteractingState : 2;
-    unsigned int bHeadTrackRotation : 1;
-    unsigned int bInSyncAnim : 1;
-};
 
 // src: RTTI (Actor), PC_PDB_2019 (bases)
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState {
@@ -921,10 +864,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -1009,11 +948,6 @@ public:
 };
 class BGSLoadFormBuffer;
 
-// src: PC_PDB_2019 BSIntrusiveRefCounted
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
 class ActiveEffect;
 

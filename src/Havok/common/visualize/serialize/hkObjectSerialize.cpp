@@ -3,6 +3,7 @@
 #include <cstdint>
 #include "shared/HashSlot.h"
 #include "shared/ValueBuffer.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141a9c9e0
 namespace ns_hkResource_getContents_hkReferencedObject {
@@ -291,10 +292,6 @@ LocalHashSlot* hkArrayBase_hkObjectSerialize_LocalFixup_reserve(LocalHashTable* 
 // @f4 0x141a9ccb0
 namespace ns_hkArrayBase_hkObjectSerialize_GlobalFixup_setSize {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -488,13 +485,6 @@ struct LocalAlloc {
 struct Elem {
     uint8_t unk00[24];
 };
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {
 public:
@@ -560,10 +550,6 @@ void hkArray<Elem, LocalAlloc>::setSize(int n) {
 // @f4 0x141a9cf40
 namespace ns_hkArray_hkObjectSerialize_LocalFixup_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -573,13 +559,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[8];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {

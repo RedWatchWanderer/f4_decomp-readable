@@ -5,20 +5,12 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <new>
+#include "shared/NiBinaryStream.h"
+#include "NiObject.h"
+#include "shared/BSStreamHeader.h"
 
 // @f4 0x141c47000
 namespace ns_NiUVData_LoadBinary {
-class NiBinaryStream {
-public:
-    struct Methods {
-        void* operations[5];
-        size_t (*read)(NiBinaryStream*, void*, size_t);
-    } *methods;
-    size_t absolutePosition;
-    void Read(void* destination, size_t bytes) {
-        absolutePosition += methods->read(this, destination, bytes);
-    }
-};
 class NiStream {
 public:
     char streamState[0x398];
@@ -35,11 +27,6 @@ typedef void (*FillKeys)(NiFloatKey*, unsigned, unsigned char);
 extern unsigned char NiAnimationKey_ms_keysizes[];
 extern CreateKeys NiAnimationKey_ms_loaders[];
 extern FillKeys NiAnimationKey_ms_fillderived[];
-class NiObject {
-public:
-    virtual void LoadBinary(NiStream&);
-    unsigned refCount;
-};
 class NiUVData : public NiObject {
 public:
     virtual void LoadBinary(NiStream& kStream);
@@ -163,8 +150,6 @@ public:
 
 class NiSearchPath;
 
-// Opaque stand-ins for members this function does not touch (sizes from the PDB).
-struct BSStreamHeader { uint8_t m_data[0x1c8]; };
 struct NiObjectGroupSmallArray { uint8_t m_data[0x30]; };
 struct NiTLargeArrayStandIn { void* m_pBase; uint32_t m_uiMaxSize; uint32_t m_uiSize; uint32_t m_uiESize; uint32_t m_uiGrowBy; void* m_pAllocator; };
 
@@ -283,11 +268,6 @@ void NiUVData::SaveBinary(NiStream& kStream)
 namespace ns_NiUVData_IsEqual {
 // src: PC_PDB_2019 0x141c47440
 
-class NiObject : public NiRefObject
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);
-};
 
 class NiAnimationKey
 {
@@ -617,11 +597,6 @@ public:
     float m_fValue;
 };
 
-class NiObject {
-public:
-    virtual ~NiObject();
-    unsigned int m_uiRefCount;
-};
 
 class NiUVData : public NiObject {
 public:

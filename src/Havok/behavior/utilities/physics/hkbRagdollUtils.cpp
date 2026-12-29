@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "shared/hkaRaycastInterface.h"
 #include "shared/hkbSpatialQueryInterface.h"
+#include "shared/hkFixedArray.h"
 
 // @f4 0x1418a7160
 namespace ns_hkbRagdollUtils_addCharacterPropertyToRagdollRigidBodies {
@@ -492,24 +493,8 @@ public:
 };
 
 class hkpRigidBody;
-class hkQsTransformf;
 
-class hkVector4f
-{
-public:
-    void setZero() { m_quad = _mm_setzero_ps(); }
-    void setTransformedPos(const hkQsTransformf& t, const hkVector4f& v);
 
-    __m128 m_quad;
-};
-
-class hkQsTransformf
-{
-public:
-    hkVector4f m_translation;
-    hkVector4f m_rotation;
-    hkVector4f m_scale;
-};
 
 class hkbRagdollInterface : public hkReferencedObject
 {
@@ -562,37 +547,10 @@ namespace ns_hkbRagdollUtils_accumulateRagdollBoneCenterOfMassFromModelPose {
 // Havok/Behavior/Utilities/Physics/hkbRagdollUtils.cpp: adds the mass-weighted world-space center of mass of one
 // ragdoll bone's rigid body (placed by the model pose) to the running center-of-mass and mass sums.
 
-class hkQsTransformf;
 typedef void* hkbRigidBodyHandle;
 
-// src: PC_PDB_2019 (hkSimdFloat32)
-class hkSimdFloat32
-{
-public:
-    void setFromFloat(const float& x) { m_real = _mm_set1_ps(x); }
 
-    __m128 m_real;
-};
 
-// src: PC_PDB_2019 (hkVector4f)
-class hkVector4f
-{
-public:
-    void setTransformedPos(const hkQsTransformf& a, const hkVector4f& b);
-    void mul(const hkSimdFloat32& r) { m_quad = _mm_mul_ps(m_quad, r.m_real); }
-    void add(const hkVector4f& a) { m_quad = _mm_add_ps(m_quad, a.m_quad); }
-
-    __m128 m_quad;
-};
-
-// src: PC_PDB_2019 (hkQsTransformf)
-class hkQsTransformf
-{
-public:
-    hkVector4f m_translation;   // 00
-    hkVector4f m_rotation;      // 10 hkQuaternionf
-    hkVector4f m_scale;         // 20
-};
 
 // src: Havok (hkbPropertyValue): an 8-byte property value
 class hkbPropertyValue
@@ -988,19 +946,7 @@ inline hkLifoAllocator& getLifoAllocator()
     return *(hkLifoAllocator*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
 }
 
-class hkBool
-{
-public:
-    char m_bool;
-};
 
-template <class T>
-class hkFixedArray
-{
-public:
-    T* m_data;
-    int m_size;
-};
 
 template <class T>
 class hkLocalBuffer : public hkFixedArray<T>
@@ -1029,10 +975,6 @@ namespace ns_hkLocalBuffer_hkBool_dtor {
 // the freed region; every other block goes to the out-of-line slow path.
 // src: PC_PDB_2019 0x1418a8fe0
 
-class hkBool {
-public:
-    char m_bool;
-};
 
 template<class T>
 class hkFixedArray {

@@ -6,6 +6,7 @@
 #include "BSReadWriteLock.h"
 #include "BSExtraData.h"
 #include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
 
 template <class T> class NiPointer {
   public:
@@ -38,7 +39,6 @@ template <class H> class BSPointerHandleManager {
     };
 };
 
-class HandleManager;
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
 template <class T, class M> class BSPointerHandleManagerInterface {

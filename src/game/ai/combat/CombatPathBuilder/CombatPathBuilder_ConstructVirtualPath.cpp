@@ -6,6 +6,7 @@
 #include "BSPathingLocation.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "shared/IPathBuilder.h"
 
 class BSNavmeshInfo;
 class BSVirtualPathingNode;
@@ -144,11 +145,6 @@ public:
     BSTSmallArray<BSVirtualPathingNode, 2> VirtualPathingNodes;
 };
 
-class IPathBuilder
-{
-public:
-    virtual void UnknownVirtual00();
-};
 
 class CombatPathBuilder : public IPathBuilder
 {

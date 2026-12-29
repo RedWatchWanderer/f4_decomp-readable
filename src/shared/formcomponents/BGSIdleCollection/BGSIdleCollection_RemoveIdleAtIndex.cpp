@@ -1,14 +1,9 @@
 #include "f4_common.h"
 #include <string.h>
+#include "MemoryManager.h"
 
 extern __declspec(thread) uint32_t etMemContextS;
 
-// The engine heap.  src: modding community (MemoryManager)
-class MemoryManager {
-public:
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    void Deallocate(void* block, bool aligned);
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;

@@ -228,7 +228,6 @@ template class hkLocalBuffer<Elem>;
 // @f4 0x141a85f30
 namespace ns_hkArrayBase_hkVector2f_reserveExactly {
 // src: placeholder name hkArrayBase_hkVector2f_reserveExactly (the real member is an hkArray method; shape and callee from local disassembly)
-class hkMemoryAllocator;
 struct hkResult { int res; hkResult(int r) : res(r) {} };
 struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator &allocator, void *array, int numElem, int sizeElem); };
 struct hkArrayStub {
@@ -287,7 +286,6 @@ namespace ns_hkArray_hkVector2f_hkContainerHeapAllocator_reserveExactly {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkContainerHeapAllocator;
 
 enum hkResultEnum
 {

@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x141cd4c90
 namespace ns_BSSubIndexTriShape_CopyMembers {
@@ -744,32 +745,8 @@ void Handler::Dispatch(void* a2, void* a3) {
 
 // @f4 0x141cd5620
 namespace ns_BSSegmentDataStorage_ctor {
-// Reference-counted base of the engine's shared objects.  src: Gamebryo naming
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
 
-    volatile long refCount;
-};
-
-// Counted pointer.  src: Gamebryo naming
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pointer) : object(pointer)
-    {
-        if (object) {
-            object->IncRefCount();
-        }
-    }
-
-    T* object;
-};
-
-struct BSFixedString;
 class NiExtraData;
 void NiExtraData_ctor_BSFixedString(NiExtraData* data, const BSFixedString* name);
 

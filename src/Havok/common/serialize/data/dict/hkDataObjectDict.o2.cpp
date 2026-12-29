@@ -13,6 +13,7 @@
 #include "shared/InternedString.h"
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 #include "shared/hkStringMapOperations.h"
+#include "shared/Container.h"
 
 // @f4 0x1417d4c70
 namespace ns_ArrayOfTuplesImplementation_View_getType {
@@ -277,7 +278,6 @@ void hkStringMap_getWithDefault(void)
 namespace ns_hkStringMap_hkDataClassDict_hkContainerHeapAllocator_getWithDefault {
 // src: PC_PDB_2019 0x1417d4da0
 class hkDataClassDict;
-struct hkStringMapOperations;
 
 template <typename Operations, typename Allocator>
 class hkCachedHashMap
@@ -630,25 +630,6 @@ struct Outer
     Middle* unk10;
 };
 
-struct Container
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-};
 
 void* hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(Container* container, void* key, void* unused);
 void* hkString_strDup(void* key);
@@ -740,16 +721,9 @@ class hkMemoryAllocator
 {
 };
 
-struct hkContainerHeapAllocator
-{
-};
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-template <typename KEY>
-struct hkMapOperations
-{
-};
 
 template <typename KEY, typename VALUE, typename OPS>
 class hkMapBase
@@ -776,19 +750,6 @@ public:
 	}
 };
 
-template <typename T>
-class hkArray
-{
-public:
-	T& operator[](int index)
-	{
-		return m_data[index];
-	}
-
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-};
 
 template <typename KEY, typename VALUE, typename MAP>
 class hkSerializeMultiMap
@@ -1635,66 +1596,11 @@ typedef unsigned __int64 hkUlong;
 
 class Dummy;
 
-template<typename KEY>
-struct hkMapOperations
-{
-};
 
-template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
-class hkMapBase
-{
-public:
-    typedef Dummy* Iterator;
 
-    struct Pair
-    {
-        KEY key;
-        VAL val;
-    };
 
-    Iterator findKey(KEY key) const;
 
-    VAL getValue(Iterator it) const { return m_elem[static_cast<int>(reinterpret_cast<hkUlong>(it))].val; }
 
-    void setValue(Iterator it, VAL val) { m_elem[static_cast<int>(reinterpret_cast<hkUlong>(it))].val = val; }
-
-    Pair* m_elem;
-    int   m_numElems;
-    int   m_hashMod;
-};
-
-template<typename KEY, typename VAL, typename OPS, typename Allocator>
-class hkMap : public hkMapBase<KEY, VAL, OPS>
-{
-};
-
-struct hkContainerHeapAllocator;
-
-template<typename K, typename V, typename Allocator>
-class hkPointerMap
-{
-public:
-    typedef Dummy* Iterator;
-
-    Iterator findKey(K key) const { return m_map.findKey(hkUlong(key)); }
-
-    V getValue(Iterator it) const { return V(m_map.getValue(it)); }
-
-    void setValue(Iterator it, V val) { m_map.setValue(it, hkUlong(val)); }
-
-    hkMap<hkUlong, hkUlong, hkMapOperations<hkUlong>, Allocator> m_map;
-};
-
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    T& operator[](int i) { return m_data[i]; }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template<typename K, typename V, typename M>
 class hkSerializeMultiMap
@@ -1902,14 +1808,6 @@ struct DictionaryMultiMap {
     int firstFree;
 };
 
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int bytes);
-    virtual void blockFree(void* memory, int bytes);
-    virtual void* bufAlloc(int& bytes);
-    virtual void bufFree(void* memory, int bytes) = 0;
-};
 
 struct ObjectArray {
     hkDataObjectImpl** data;
@@ -1944,7 +1842,6 @@ struct hkOstream {
 };
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-class hkContainerHeapAllocator;
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 extern const char str_is_about_to_be_removed_and_all_reference[];
 extern const char str_from_outside_the_world_and_it_will_lead[];
@@ -2090,8 +1987,6 @@ class Dummy;
 template<class T>
 struct hkMapOperations {};
 
-template<class K, class V, class Ops>
-struct hkMapBase;
 
 struct Entry {
     unsigned __int64 key;
@@ -2147,66 +2042,11 @@ typedef unsigned __int64 hkUlong;
 
 class Dummy;
 
-template<typename KEY>
-struct hkMapOperations
-{
-};
 
-template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
-class hkMapBase
-{
-public:
-    typedef Dummy* Iterator;
 
-    struct Pair
-    {
-        KEY key;
-        VAL val;
-    };
 
-    Iterator findKey(KEY key) const;
 
-    VAL getValue(Iterator it) const { return m_elem[static_cast<int>(reinterpret_cast<hkUlong>(it))].val; }
 
-    void remove(Iterator it);
-
-    Pair* m_elem;
-    int   m_numElems;
-    int   m_hashMod;
-};
-
-template<typename KEY, typename VAL, typename OPS, typename Allocator>
-class hkMap : public hkMapBase<KEY, VAL, OPS>
-{
-};
-
-struct hkContainerHeapAllocator;
-
-template<typename K, typename V, typename Allocator>
-class hkPointerMap
-{
-public:
-    typedef Dummy* Iterator;
-
-    Iterator findKey(K key) const { return m_map.findKey(hkUlong(key)); }
-
-    V getValue(Iterator it) const { return V(m_map.getValue(it)); }
-
-    void remove(Iterator it) { m_map.remove(it); }
-
-    hkMap<hkUlong, hkUlong, hkMapOperations<hkUlong>, Allocator> m_map;
-};
-
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    T& operator[](int i) { return m_data[i]; }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template<typename K, typename V, typename M>
 class hkSerializeMultiMap
@@ -2277,24 +2117,6 @@ HK_FORCE_INLINE void memCpy(void* dst, const void* src, int nbytes)
 }
 }
 
-// src: Havok (hkArrayBase<T>)
-template <class T>
-class hkArrayBase
-{
-public:
-    int getSize() const { return m_size; }
-    T& operator[](int i) { return m_data[i]; }
-
-    HK_FORCE_INLINE void removeAtAndCopy(int index)
-    {
-        m_size--;
-        hkMemUtil::memCpy<8, unsigned __int64>(m_data + index, m_data + index + 1, (m_size - index) * sizeof(T));
-    }
-
-    T* m_data;                  // 00
-    int m_size;                 // 08
-    int m_capacityAndFlags;     // 0c
-};
 
 // src: Havok (hkDataRefCounted: reference counted, deleted through its virtual destructor)
 class hkDataRefCounted
@@ -2583,27 +2405,9 @@ namespace ns_BasicArrayImplementation_unsigned_char_reserve {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and hkArray.inl,
 // Common/Base/Container/Array/hkArrayUtil.h, Common/Base/Types/hkBaseTypes.h
 
-class hkMemoryAllocator;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-};
 
-struct hkResult
-{
-    hkResult() {}
-    hkResult(hkResultEnum b) { m_enum = b; }
 
-    hkResultEnum m_enum;
-};
-
-class hkArrayUtil
-{
-public:
-    // src: PC_PDB_2019 0x1414d7140
-    static hkResult _reserve(hkMemoryAllocator& a, void* array, int reqElem, int sizeElem);
-};
 
 template <typename T>
 class hkArrayBase
@@ -2698,7 +2502,6 @@ void BasicArrayImplementation::Reserve(int n)
 
 // @f4 0x1417d6470
 namespace ns_BasicArrayImplementation_char_reserve {
-struct hkMemoryAllocator;
 void hkArrayUtil_reserve(void* result, hkMemoryAllocator* allocator, void* array, int32_t capacity, int32_t elementSize);
 
 struct hkMemoryRouter {
@@ -2738,19 +2541,8 @@ void Container::BasicArrayImplementation_char_reserve(int32_t count) {
 
 // @f4 0x1417d64b0
 namespace ns_BasicArrayImplementation_hkDataArrayImpl_reserve {
-class hkMemoryAllocator;
 
-struct hkResult
-{
-	hkResult() {}
 
-	int m_enum;
-};
-
-struct hkArrayUtil
-{
-	static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int elemSize);
-};
 
 template <class T>
 class hkArray
@@ -3854,13 +3646,7 @@ void ByteArrayImplementation::setAll(const uint8_t* vals, int n)
 
 // @f4 0x1417d6c30
 namespace ns_RealArrayImplementation_setAll {
-struct hkResult
-{
-	hkResult() {}
-	int m_enum;
-};
 
-class hkMemoryAllocator;
 
 struct hkContainerAllocator
 {
@@ -4080,53 +3866,6 @@ void ShortValueList::VariableIntArrayImplementation_setAll_short(const int16_t* 
 
 // @f4 0x1417d6dd0
 namespace ns_VariableIntArrayImplementation_setAll_ushort {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytes);
-    virtual void bufFree(void* p, int numBytes);
-};
-struct hkResult {
-    hkResult() {}
-    int m_enum;
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& a, void* array, int reqCapacity, int sizeElem);
-};
-template <typename T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
-        m_size = 0;
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-            alloc.bufFree(m_data, getCapacity() * sizeof(T));
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-    void _reserve(hkMemoryAllocator& alloc, int n) {
-        const int capacity = getCapacity();
-        if (capacity < n) {
-            int cap2 = 2 * capacity;
-            int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
-        }
-    }
-    void _setSize(hkMemoryAllocator& alloc, int n, const T& fill) {
-        _reserve(alloc, n);
-        const int numToFill = n - m_size;
-        T* dst = m_data + m_size;
-        for (int i = 0; i < numToFill; ++i)
-            dst[i] = fill;
-        m_size = n;
-    }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 class hkDataWorldDict {
 public:
     hkMemoryAllocator& getAllocator() const { return *m_allocator; }
@@ -4182,23 +3921,7 @@ void VariableIntArrayImplementation::setAll(const uint16_t* in, int size) {
 
 // @f4 0x1417d6ed0
 namespace ns_VariableIntArrayImplementation_setAll_hkDataObjectDict {
-struct hkResult
-{
-    hkResult()
-    {
-    }
-    int m_enum;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Deallocate(void* p, int size);
-};
 
 struct hkResult hkArrayUtil_reserve(hkMemoryAllocator& allocator, void* array, int capacity, int elemSize);
 void hkString_memCpy(void* dst, const void* src, int size);
@@ -5882,17 +5605,7 @@ namespace ns_BasicArrayImplementation_unsigned_char_setSize {
 // Resizes the owner's byte array (+0x10) to n, zero-filling new entries, using the allocator its context (+0x20)
 // keeps at +0x18. src: Havok (hkArrayBase<T>::_setSize(alloc, n, fill)); the owner's real name is unknown.
 
-class hkMemoryAllocator;
 
-// src: Havok (hkResult)
-class hkResult
-{
-public:
-    hkResult() {}
-    hkResult(int value) : m_enum(value) {}
-
-    int m_enum;
-};
 
 // src: Havok (hkArrayUtil::_reserve)
 hkResult hkArrayUtil_reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
@@ -5956,17 +5669,7 @@ namespace ns_BasicArrayImplementation_float_setSize {
 // Resizes the owner's 32-bit array (+0x10) to n, zero-filling new entries, using the allocator its context (+0x20)
 // keeps at +0x18. src: Havok (hkArrayBase<T>::_setSize(alloc, n, fill)); the owner's real name is unknown.
 
-class hkMemoryAllocator;
 
-// src: Havok (hkResult)
-class hkResult
-{
-public:
-    hkResult() {}
-    hkResult(int value) : m_enum(value) {}
-
-    int m_enum;
-};
 
 // src: Havok (hkArrayUtil::_reserve)
 hkResult hkArrayUtil_reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
@@ -6125,9 +5828,6 @@ struct hkArrayBaseImpl {
 	int m_capacityAndFlags;    // +0x0c
 };
 
-struct hkResult {
-	uint32_t code;
-};
 
 // hkArrayUtil::_reserve  // src: PDB 1.10.155
 void hkArrayUtil_reserve(hkResult* result, void* allocator, void** ppData, uint32_t capacity, uint32_t itemSize);
@@ -6733,22 +6433,7 @@ extern void* (__stdcall *imp_TlsGetValue)(unsigned long idx);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter TLS index
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-};
 
-class hkMemoryRouter
-{
-public:
-    static hkMemoryRouter& getInstance() { return *(hkMemoryRouter*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-
-    char pad00[0x58];
-    hkMemoryAllocator* m_heap;          // 0x58
-};
 
 class hkDataRefCounted
 {
@@ -6833,7 +6518,6 @@ void* Obj::hkDataArrayImpl_swizzleObjectMember()
 namespace ns_hkDataWorldDict_ObjectTracker_trackClass {
 // src: PC_PDB_2019 0x1417d8360
 
-struct hkStringMapOperations;
 class hkDataWorldDict;
 
 class hkDataClassImpl {

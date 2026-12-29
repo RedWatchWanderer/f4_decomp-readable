@@ -21,6 +21,16 @@
 #include "Actor.h"
 #include "NiPoint3A.h"
 #include <string.h>
+#include "NiAVObject.h"
+#include "BSTSingletonImplicit.h"
+#include "OBJ_REFR.h"
+#include "shared/HandleManager.h"
+#include "shared/TESObjectWEAP.h"
+#include "shared/XPChangeData.h"
+#include "shared/BGSEquipIndex.h"
+#include "BSTEventSink.h"
+#include "shared/NiColor.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x140e9ea70
 namespace ns_PlayerCharacter_UpdateISM {
@@ -323,24 +333,6 @@ void PlayerCharacter::StartDialogueRotation(TESObjectREFR* apRef, bool abForce)
 
 // @f4 0x140ea28c0
 namespace ns_PlayerCharacter_GetDialogueViewingOffsetAngle {
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-
-    NiPoint3 operator-(const NiPoint3& right) const
-    {
-        return NiPoint3(x - right.x, y - right.y, z - right.z);
-    }
-
-    float GetZAngleFromVector() const;
-
-private:
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-};
 
 class TESObjectREFR {
 public:
@@ -512,7 +504,6 @@ extern "C" bool PlayerCharacter_QWarnToLeave(Target* self)
 
 // @f4 0x140eb1e40
 namespace ns_PlayerCharacter_IsStandingOnFurniture {
-class NiAVObject;
 class Actor;
 class PlayerCharacter;
 class TESObjectREFR;
@@ -602,15 +593,10 @@ bool PlayerCharacter::IsStandingOnFurniture()
 namespace ns_PlayerCharacter_ShowStealthMeter {
 class Actor;
 class ActorValueInfo;
-class TESForm;
 class ActorValue {
 public:
     char actorValues[0x228];
     ActorValueInfo* pSNEAK;
-};
-template<class T> class BSTSingletonImplicit {
-public:
-    static T& QInstance();
 };
 namespace PowerArmor { bool QActorInPowerArmor(const Actor&); }
 class ActorState {
@@ -794,25 +780,8 @@ struct UI
 
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
-struct __declspec(align(16)) NiPoint3A
-{
-    float x;
-    float y;
-    float z;
-    float w;
-};
 
-struct OBJ_REFR
-{
-    uint8_t pad[0x10];
-    NiPoint3A Location;
-};
 
-struct TESObjectREFR
-{
-    uint8_t pad[0xc0];
-    OBJ_REFR data;
-};
 
 struct PlayerCharacter
 {
@@ -1386,7 +1355,6 @@ public:
   TESWorldSpace *GetWorldspace() throw();
   float GetRadius() const throw();
 };
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(BSPointerHandle<T> &aHandle,
@@ -1454,15 +1422,9 @@ public:
   void SetVisible(bool) throw();
   void SetTravelLoc(bool) throw();
 };
-class TESObjectWEAP;
 class Actor : public TESObjectREFR {
 public:
   void RewardExperience(float, bool, TESObjectREFR *, TESObjectWEAP *) throw();
-};
-struct XPChangeData {
-  unsigned playerLevel;
-  float initialExperiencePoints, experiencePointsAdded;
-  bool syncedXP;
 };
 template <class T> struct BSTOptional {
   T value;
@@ -1624,10 +1586,6 @@ public:
     virtual float GetActorValue(const ActorValueInfo& value) const;
 };
 
-// src: PC_PDB_2019
-class BGSEquipIndex {
-    uint32_t index;
-};
 
 extern const BGSEquipIndex BGSEquipIndex_INVALID;
 
@@ -2243,12 +2201,6 @@ namespace PowerArmor
     bool QActorInPowerArmor(const Actor& arActor);
 }
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 class IMovementPlayerControlsFilter
 {
@@ -2350,7 +2302,6 @@ namespace ns_FireLowHealthIMod {
 // src: PC_PDB_2019 0x140ec69e0
 
 class TESImageSpaceModifier;
-class NiAVObject;
 
 class BGSDefaultObjectManager {
 public:
@@ -2358,11 +2309,6 @@ public:
     TESImageSpaceModifier* lowHealthIMod;
 };
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class ImageSpaceModifierInstanceForm {
 public:
@@ -2438,12 +2384,6 @@ public:
     ActorValueInfo* pTutorialValue;  // d8, the value whose tutorial waits for a positive percentage
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 class UI
 {
@@ -2485,9 +2425,6 @@ bool HandleShowTutorialMenu(const ActorValueInfo& arInfo, float afPercentage, fl
 
 // @f4 0x140ec71e0
 namespace ns_ChangeColorSaturation {
-struct NiColor {
-    float r, g, b;
-};
 
 extern "C" void ChangeColorSaturation(NiColor* self, float sat) {
     float g = self->g;
@@ -2537,9 +2474,6 @@ struct BSShaderMaterial {
     Type (*GetType)(BSShaderMaterial *);
   } *methods;
   char materialState[0x30];
-};
-struct NiColorA {
-  float r, g, b, a;
 };
 struct BSEffectShaderMaterial : BSShaderMaterial {
   NiColorA kFalloffData;

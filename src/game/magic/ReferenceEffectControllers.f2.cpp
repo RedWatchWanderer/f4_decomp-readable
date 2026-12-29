@@ -6,11 +6,12 @@
 #include <intrin.h>
 #include <math.h>
 #include "shared/ReferenceEffectController.h"
+#include "shared/TESObjectWEAP.h"
+#include "shared/BGSEquipIndex.h"
 
 // @f4 0x140c7ded0
 namespace ns_WeaponEnchantmentController_GetParticleAttachExtent {
 class BGSEquipSlot;
-class TESObjectWEAP;
 class NiUpdateData;
 
 namespace MagicSystem
@@ -18,11 +19,6 @@ namespace MagicSystem
     enum CastingSource { LEFT_HAND, RIGHT_HAND, OTHER, INSTANT };
 }
 
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;
-};
 
 class TBO_InstanceData
 {

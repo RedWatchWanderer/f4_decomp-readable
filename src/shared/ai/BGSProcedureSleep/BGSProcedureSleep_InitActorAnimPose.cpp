@@ -3,6 +3,7 @@
 #include "BSScrapArray.h"
 #include "Actor.h"
 #include "AIProcess.h"
+#include "SEX.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 template<class T>
@@ -56,7 +57,6 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
-enum SEX { SEX_MALE, SEX_FEMALE };
 enum SIT_SLEEP_STATE { SS_SITTING = 3, SS_SLEEPING = 7 };
 
 class TESObjectCELL {

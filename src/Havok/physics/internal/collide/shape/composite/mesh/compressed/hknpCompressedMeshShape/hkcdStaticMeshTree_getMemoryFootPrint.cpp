@@ -1,6 +1,6 @@
 #include "f4_common.h"
+#include "havok_base.h"
 
-struct hkContainerHeapAllocator;
 
 template <class T>
 class hkArrayBase {

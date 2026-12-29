@@ -12,6 +12,8 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #include "hkPlanarPrelude.h"
+#include "shared/hkDataObject_Handle.h"
+#include "shared/hkStringMapOperations.h"
 
 // Private stand-ins until include/ has the classes (layouts from the game's offsets; the SDK's headers, trimmed to the members used).
 // src: Havok 2014.1.0 SDK, Common/Serialize/TypeManager/hkTypeManager.h (the members used)
@@ -139,12 +141,6 @@ class hkDataClassImpl : public hkDataRefCounted
 		virtual void getAllMemberInfo(hkArrayBase<hkDataClass_MemberInfo>& infos) const = 0;
 };
 
-// src: Havok 2014.1.0 SDK, Common/Serialize/Data/hkDataObjectDeclarations.h
-struct hkDataObject_Handle
-{
-	void* p0;
-	void* p1;
-};
 
 struct _hkDataObject_MemberHandle;
 typedef const _hkDataObject_MemberHandle* hkDataObject_MemberHandle;
@@ -466,10 +462,6 @@ class hkOArchive : public hkReferencedObject
 		hkBool m_byteSwap;
 };
 
-// src: Havok 2014.1.0 SDK, Common/Base/Container/StringMap/hkCachedHashMap.h and hkStringMap.h (the members used)
-struct hkStringMapOperations
-{
-};
 
 template <typename OPS, typename ALLOC>
 class hkCachedHashMap

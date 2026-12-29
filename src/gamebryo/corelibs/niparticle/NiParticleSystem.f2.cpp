@@ -6,6 +6,9 @@
 #include "NiPoint3.h"
 #include <cmath>
 #include <math.h>
+#include "NiTransform.h"
+#include "NiBound.h"
+#include "shared/NiTObjectArray.h"
 
 // @f4 0x141c57850
 #pragma push_macro("NI_INFINITY")
@@ -315,13 +318,6 @@ public:
     NiExtraDataContainer* m_pkExtraData;
 };
 
-struct NiTransform
-{
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
-struct NiBound { NiPoint3 m_kCenter; float m_fRadius; };
 
 class NiAVObject : public NiObjectNET
 {
@@ -338,14 +334,6 @@ public:
     unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel, ucPreviousMeshLODLevel;
 };
 
-template<class T> class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-    T* m_pBase;
-    uint16_t m_usMaxSize;
-    uint16_t m_usSize;
-};
 
 
 class NiNode : public NiAVObject

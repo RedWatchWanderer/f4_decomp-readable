@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include "TESObjectREFR.h"
 #include "TESForm.h"
+#include "ScriptLocals.h"
+#include "SCRIPT_PARAMETER.h"
 
 // @f4 0x14050e120
 namespace ns_Script_PlayImpactEffectFunction {
@@ -11,11 +13,9 @@ class BGSImpactManager;
 class ConsoleLog;
 class NiPoint3A;
 class Script;
-class ScriptLocals;
 class TESObjectCELL;
 class TESObjectREFR;
 class bhkWorld;
-struct SCRIPT_PARAMETER;
 
 class TESObjectCELL {
 public:

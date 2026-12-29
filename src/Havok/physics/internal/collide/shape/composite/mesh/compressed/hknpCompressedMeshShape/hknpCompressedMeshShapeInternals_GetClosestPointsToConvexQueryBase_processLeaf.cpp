@@ -5,6 +5,7 @@
 #include "havok_base.h"
 
 #include "hknpCollisionTypes.h"
+#include "shared/hknpCollisionQueryContext.h"
 
 extern const hkVector4f hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint;  // 1/2047, 1/2047, 1/1023
 extern const hkVector4f hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_ushort;  // 1/31, 1/31, 1/63
@@ -145,10 +146,6 @@ class hknpShapeTagCodec : public hkReferencedObject {
     virtual void decode(unsigned short tag, hknpCollisionQueryType::Enum type, const hknpBody *body,
                         const hknpShape *root, const hknpShape *parent, unsigned key, const hknpShape *child,
                         hknpQueryFilterData *data) const;
-};
-struct hknpCollisionQueryContext {
-    const class hknpCollisionQueryDispatcherBase *m_dispatcher;
-    const hknpShapeTagCodec *m_shapeTagCodec;
 };
 struct hknpCollisionQuery {
     hkPadSpu<hknpCollisionFilter *> m_filter;

@@ -10,12 +10,17 @@
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include "shared/IProcedureTreeExecState.h"
+#include "shared/BGSPackageDataList.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "shared/IPackageData.h"
+#include "NiPointer.h"
+#include "AIProcess.h"
 
 // @f4 0x1406d8ba0
 namespace ns_BGSProcedureFlightGrab_UpdateExecState {
 class Actor;
 class TESPackage;
-class BGSPackageDataList;
 
 class TESForm {
 public:
@@ -94,7 +99,6 @@ public:
   BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectHandle;
 
 template <class Handle> class BSPointerHandleManager {
@@ -104,7 +108,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -163,11 +166,6 @@ public:
   virtual void TargetMethod7();
   virtual bool HasNextTarget();
   virtual void NextTarget();
-};
-class IPackageData {
-public:
-  virtual ~IPackageData();
-  unsigned char flags;
 };
 class TargetData : public IAITarget, public IPackageData {};
 
@@ -234,7 +232,6 @@ namespace ns_BGSProcedureFlightGrab_ProcessHigh {
 class TESObjectCELL;
 class TESWorldSpace;
 class BSPathingAvoidNodeArray;
-class HandleManager;
 
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -247,36 +244,7 @@ public:
     uint32_t uiPrevious;
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&iRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long iRefCount;
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class BSIntrusiveRefCounted
 {
@@ -715,7 +683,6 @@ public:
     void DecRefCount() { handleRefObject.DecRefCount(); }
 };
 
-class AIProcess;
 
 class Actor : public TESObjectREFR
 {
@@ -936,14 +903,6 @@ public:
     T* pPtr;
 };
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 template <class T>
 class NiPointer {
@@ -1103,7 +1062,6 @@ enum FLY_STATE {
     FLY_STATE_NONE = 0
 };
 
-class AIProcess;
 
 class Actor : public TESObjectREFR {
 public:

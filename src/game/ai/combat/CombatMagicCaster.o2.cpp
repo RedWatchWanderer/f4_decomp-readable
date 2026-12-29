@@ -25,6 +25,16 @@
 #include "shared/Registrant.h"
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableEntry.h"
+#include "BSPointerHandle.h"
+#include "Actor.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "NiPointer.h"
+#include "shared/CombatBlackboardKey.h"
+#include "shared/Form.h"
+#include "shared/Position.h"
+#include "AIProcess.h"
+#include "shared/CombatObjectBase.h"
+#include "shared/BSTDerivedCreator.h"
 
 // @f4 0x141059010
 namespace ns_CombatMagicCasterReanimate_NotifyStopCast {
@@ -192,12 +202,7 @@ public:
     uint32_t iHandle;
 };
 
-// A typed handle to a reference.  src: PC_PDB_2019 BSPointerHandle
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
-class Actor;
 
 // A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
 class BGSLoadGameBuffer {
@@ -211,31 +216,8 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 };
 
 class BGSSaveFormBuffer;
-class BGSSaveGameBuffer;
 
 
-// A counted reference.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* object)
-    {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            m_pObject = object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (CombatObjectSaveLoadManager)
 class CombatObjectSaveLoadManager;
@@ -574,7 +556,6 @@ public:
   float fStartTime, fTargetTime;
   bool IsExpired() const throw() { return AITimer_fTimer - fStartTime >= fTargetTime; }
 };
-template <class T> class CombatBlackboardKey;
 class CombatBlackboard {
 public:
   template <class T> T GetValue(const CombatBlackboardKey<T> &arKey) const throw();
@@ -683,12 +664,6 @@ public:
     float fDuration;    // 0x04
 };
 
-template <class T>
-class CombatBlackboardKey
-{
-public:
-    unsigned int uiHash;
-};
 
 // The combat blackboard key this timer is stored under (its name is not known).
 extern CombatBlackboardKey<AITimer> MagicScriptRestrictionTimerKey;
@@ -1411,14 +1386,6 @@ int CombatMagicCaster_lambda_4ef867e2_operator_call(void* apArg1)
 
 // @f4 0x14105a6a0
 namespace ns_CombatMagicCaster_lambda_0451599c_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -1443,8 +1410,6 @@ uint32_t CombatMagicCaster_lambda_0451599c_operator_call(Functor* self, Form** f
 
 // @f4 0x14105a800
 namespace ns_CombatMagicCaster_lambda_046db60e_operator_call {
-struct Actor;
-struct Position;
 struct CombatGroup;
 struct CombatController;
 struct CandidateFilter;
@@ -2727,7 +2692,6 @@ void LocalMagicTarget::MagicTarget_ForEachActiveEffect_MagicCastOnTarget(MagicCa
 namespace ns_Actor_ForEachAttackState_lambda_86de5762 {
 // src: PC_PDB_2019 0x14105cb60
 
-class TESForm;
 class BGSLocation;
 class TBO_InstanceData {
 public:
@@ -2786,7 +2750,6 @@ struct EquippedItemVisitor {
     AttackStateItemVisitor& rVisitor;
 };
 
-class AIProcess;
 
 // AIProcess::ForEachEquippedItem for EquippedItemVisitor.
 BSContainer::ForEachResult AIProcess_ForEachEquippedItem_lambda_766a347b(AIProcess* apProcess, unsigned char aucUnknown, const EquippedItemVisitor& arVisitor);
@@ -5530,9 +5493,6 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_Comb
 namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterRestore {
 class CombatInventoryItemScroll;
 class CombatMagicCasterRestore;
-class CombatObjectBase;
-template<class Item, class Caster> class CombatInventoryItemMagicT;
-template<class Product, class Base> struct BSTDerivedCreator;
 
 struct FactoryEntry
 {
@@ -5650,9 +5610,6 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_Comb
 namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterStagger {
 class CombatInventoryItemScroll;
 class CombatMagicCasterStagger;
-class CombatObjectBase;
-template<class Item, class Caster> class CombatInventoryItemMagicT;
-template<class Product, class Base> struct BSTDerivedCreator;
 
 struct FactoryEntry
 {
@@ -6216,9 +6173,6 @@ ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_Comba
 namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterReanimate {
 class CombatInventoryItemStaff;
 class CombatMagicCasterReanimate;
-class CombatObjectBase;
-template<class Item, class Caster> class CombatInventoryItemMagicT;
-template<class Product, class Base> struct BSTDerivedCreator;
 
 struct FactoryEntry
 {
@@ -9855,14 +9809,9 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatM
 
 // @f4 0x141062740
 namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemScroll_CombatMagicCasterOffensive {
-class CombatObjectBase;
 class CombatInventoryItemScroll;
 class CombatMagicCasterOffensive;
 
-template <class Product, class Base>
-struct BSTDerivedCreator
-{
-};
 
 template <class Key, class Product, int Buckets>
 class BSTCreateFactoryManager
@@ -12355,14 +12304,9 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Com
 
 // @f4 0x1410632d0
 namespace ns_AutoRegisterCreator_ctor_CombatMagicCasterStagger_CombatObjectBase {
-class CombatObjectBase;
 
 class CombatMagicCasterStagger;
 
-template <class Product, class Base>
-struct BSTDerivedCreator
-{
-};
 
 template <class Key, class Product, int Buckets>
 class BSTCreateFactoryManager
@@ -12679,14 +12623,9 @@ AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryI
 
 // @f4 0x1410634b0
 namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemMagic_CombatMagicCasterChameleon {
-class CombatObjectBase;
 class CombatInventoryItemMagic;
 class CombatMagicCasterChameleon;
 
-template <class Derived, class Base>
-struct BSTDerivedCreator
-{
-};
 
 // Registry that maps keys to the factories creating products of one base type.
 template <class Key, class Product, int Buckets>
@@ -13012,14 +12951,9 @@ AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryI
 
 // @f4 0x141063690
 namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemMagic_CombatMagicCasterParalyze {
-class CombatObjectBase;
 class CombatInventoryItemMagic;
 class CombatMagicCasterParalyze;
 
-template <class Derived, class Base>
-struct BSTDerivedCreator
-{
-};
 
 // Registry that maps keys to the factories creating products of one base type.
 template <class Key, class Product, int Buckets>
@@ -16049,11 +15983,7 @@ AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryI
 // @f4 0x141064810
 namespace ns_AutoRegisterFactory_ctor_CombatMagicCasterArmor_CombatObjectBase {
 class CombatMagicCasterArmor;
-class CombatObjectBase;
 
-template <class Derived, class Base>
-struct BSTDerivedCreator {
-};
 
 template <class Key, class Base, unsigned int Size>
 class BSTCreateFactoryManager {
@@ -16894,7 +16824,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster {
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -17060,7 +16989,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagic
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -17143,7 +17071,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagic
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -17226,7 +17153,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_5 {
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -17309,7 +17235,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagic
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -17392,7 +17317,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_7 {
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -17475,7 +17399,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_9 {
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -17558,7 +17481,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_11 {
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -17641,7 +17563,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagic
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -17724,7 +17645,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagic
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -17806,7 +17726,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagic
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -17893,7 +17812,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagic
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -18048,7 +17966,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagic
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -18267,7 +18184,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_15 {
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -18356,7 +18272,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_17 {
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -18445,7 +18360,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagi
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -18534,7 +18448,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagi
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -18623,7 +18536,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_19 {
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -18712,7 +18624,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagi
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -18801,7 +18712,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_21 {
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -18890,7 +18800,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_23 {
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -18979,7 +18888,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_25 {
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -19068,7 +18976,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_27 {
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -19157,7 +19064,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagi
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -19290,7 +19196,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_29 {
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -19379,7 +19284,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagi
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -19466,7 +19370,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_31 {
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -19555,7 +19458,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagi
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -19644,7 +19546,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagi
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -19789,7 +19690,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_33 {
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -19878,7 +19778,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_35 {
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -19965,7 +19864,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagi
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -20119,7 +20017,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagi
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem
@@ -20208,7 +20105,6 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_37 {
 void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
-class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
 class __declspec(novtable) CombatInventoryItem

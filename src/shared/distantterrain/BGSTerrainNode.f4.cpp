@@ -9,6 +9,7 @@
 #include "BSScrapArray.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "NiAVObject.h"
 
 // @f4 0x1407c4e50
 namespace ns_BGSTerrainNode_ctor {
@@ -140,14 +141,6 @@ class TESObjectCELL;
 class BGSTerrainNode;
 class BGSDistantObjectBlock;
 
-// src: PC_PDB_2019 (class name).  Reasoned: the culled flag is bit 0 of the flags word at +0x108.
-class NiAVObject {
-public:
-    bool GetAppCulled() const { return (uiFlags & 1) != 0; }
-
-    uint8_t unk00[0x108];
-    unsigned int uiFlags;
-};
 
 // src: PC_PDB_2019 (class name).  Reasoned: the culling setter is virtual slot 45.
 class NiAVObjectVirtuals {
@@ -649,14 +642,6 @@ class NiNode;
 class BGSTerrainNode;
 class BGSDistantObjectBlock;
 
-// src: PC_PDB_2019 (class name).  Reasoned: the culled flag is bit 0 of the flags word at +0x108.
-class NiAVObject {
-public:
-    bool GetAppCulled() const { return (uiFlags & 1) != 0; }
-
-    uint8_t unk00[0x108];
-    unsigned int uiFlags;
-};
 
 // src: PC_PDB_2019 (class name).  Reasoned: the culling setter is virtual slot 45.
 class NiAVObjectVirtuals {

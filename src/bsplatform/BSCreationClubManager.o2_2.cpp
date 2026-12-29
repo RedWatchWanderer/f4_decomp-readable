@@ -9,6 +9,7 @@
 #include <memory>
 #include <type_traits>
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1425c4010
 namespace ns_BSPlatform_BSCreationClubManager_IsLoggedIn {
@@ -1414,9 +1415,6 @@ bool BSPlatform_BSBethesdaPlatform_AddRequest(void*, uint64_t, void*);
 void BSPlatform_BSBNetLogger_SubmitRequestForLogging(uint64_t, const char*);
 void bnet_impl_Observer_Release(void*);
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
 namespace BSPlatform {
 
@@ -2159,9 +2157,6 @@ AsyncProxy_bnet_AsyncOperationProxy_ctor bnet_VCCS_Catalog_GetItem_char_IncludeF
 extern uint64_t pExternalCatalogIdC;
 extern uint8_t bnet_VCCS_Catalog_IncludeFulfillments;
 
-class BSTArrayHeapAllocator;
-template <class T, class Allocator>
-class BSTArray;
 
 namespace BSPlatform {
 
@@ -3313,7 +3308,6 @@ void BSPlatform_BSCreationClubManager_OnRefreshFirstPartyEntitlements(RequestOwn
 namespace ns_BSPlatform_BSAsyncRequest_ctor_BSTArray_BSCreation {
 #define _VARIADIC_MAX 10
 
-template<class T, class Allocator> class BSTArray;
 class BSFixedString {
 public:
     BSFixedString();
@@ -3377,7 +3371,6 @@ template<> BSAsyncRequest<RequestCallback>::BSAsyncRequest(bnet::AsyncOperationP
 namespace ns_BSPlatform_BSAsyncRequest_ctor_BSCreation_bnet {
 #define _VARIADIC_MAX 10
 
-template<class T, class Allocator> class BSTArray;
 class BSFixedString {
 public:
     BSFixedString();
@@ -3441,7 +3434,6 @@ template<> BSAsyncRequest<RequestCallback>::BSAsyncRequest(bnet::AsyncOperationP
 namespace ns_BSPlatform_BSAsyncRequest_ctor_int {
 #define _VARIADIC_MAX 10
 
-template<class T, class Allocator> class BSTArray;
 class BSFixedString {
 public:
     BSFixedString();

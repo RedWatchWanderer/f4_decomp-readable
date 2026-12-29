@@ -3,61 +3,16 @@
 #include "ActorValueOwner.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "BaseFormComponent.h"
+#include "NiPointer.h"
+#include "TESFileContainer.h"
 
 // @f4 0x140138260
 namespace ns_BGSAttackDataForm_InitComponent {
 class TESForm;
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    // slots 1-3 are not used here
-    virtual void UnknownVirtual08();
-    virtual void UnknownVirtual10();
-    virtual void UnknownVirtual18();
-    virtual void InitComponent(TESForm* apOwner);
-};
 
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& aPointer)
-    {
-        T* pObject = aPointer.m_pObject;
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& aPointer)
-    {
-        if (m_pObject != aPointer.m_pObject)
-        {
-            T* pOld = m_pObject;
-            if (aPointer.m_pObject)
-                aPointer.m_pObject->IncRefCount();
-            m_pObject = aPointer.m_pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class BGSAttackDataMap : public NiRefObject
 {
@@ -65,11 +20,6 @@ public:
     void InitItem(TESForm* apOwner);
 };
 
-class TESFileContainer
-{
-public:
-    void* pFiles;   // meaning unknown
-};
 
 // form types (only the values used here; enumerator names are guesses)
 enum ENUM_FORM_ID

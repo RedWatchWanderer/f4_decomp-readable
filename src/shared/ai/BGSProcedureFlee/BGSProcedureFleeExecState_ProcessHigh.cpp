@@ -5,6 +5,9 @@
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include "OBJ_REFR.h"
+#include "shared/IAIWorldLocation.h"
+#include "shared/IProcedureTreeExecState.h"
+#include "BSFixedString.h"
 
 // src: PC_PDB_2019 0x1406d46e0
 
@@ -14,14 +17,11 @@ class BGSProcessParams;
 class BGSProcedureFleeExecState;
 class BGSProcedureTravelExecState;
 class BSPathingRequest;
-class IAIWorldLocation;
-class IProcedureTreeExecState;
 class TESIdleForm;
 class TESObjectCELL;
 class TESPackage;
 struct LOADED_REF_DATA;
 class BGSInventoryList;
-class BSFixedString;
 
 enum DEFAULT_OBJECT
 {

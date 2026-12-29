@@ -17,6 +17,8 @@
 #include <float.h>
 #include <intrin.h>
 #include <math.h>
+#include "shared/HandleManager.h"
+#include "shared/BGSEquipIndex.h"
 
 // @f4 0x14102b7f0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -41,7 +43,6 @@ class CombatDialogueManager;
 class CombatGroupDetectionListener;
 class CombatSearchDoor;
 class CombatSearchLocation;
-class HandleManager;
 class Pathing;
 class PlayerCharacter : public Actor {};
 
@@ -225,10 +226,6 @@ public:
     CombatFlagsT<unsigned int> Flags;
 };
 
-struct BGSEquipIndex {
-    BGSEquipIndex() {}
-    uint32_t index;
-};
 
 BGSEquipIndex* Actor_GetRangedWeaponEquipIndex(const Actor* actor, BGSEquipIndex* out);
 bool Actor_GetCurrentFireLocation(const Actor* actor, BGSEquipIndex equipIndex, NiPoint3* out);

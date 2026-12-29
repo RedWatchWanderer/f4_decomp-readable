@@ -12,6 +12,8 @@
 #include "NiRefObject.h"
 #include <new>
 #include "Actor.h"
+#include "shared/OpNot.h"
+#include "NiPointer.h"
 
 // @f4 0x141152c80
 namespace ns_CombatBehaviorTreeFlight_Initialize {
@@ -108,7 +110,6 @@ class ConditionalChildSelector;
 template <class S> class CombatBehaviorFallbackSelector;
 template <class S> class CombatBehaviorDynamicSelector;
 struct OpEquals;
-struct OpNot;
 
 template <class C, class F>
 class CombatBehaviorMemberFunc {
@@ -325,24 +326,7 @@ void CombatBehaviorTreeFlight_Initialize(CombatBehaviorTree* tree) {
 namespace ns_BSTArray_Actor_BSTSmallArrayHeapAllocator_1024_Add_CombatHandlePtr_Actor {
 // src: PC_PDB_2019 0x141154d20
 
-class Actor : public TESObjectREFR {};
 
-// A counted reference.  src: PC_PDB_2019 (NiPointer<T> { T* m_pObject; })
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    NiPointer(const NiPointer& arOther)
-    {
-        T* pObject = arOther.m_pObject;
-        m_pObject = pObject;
-        if (pObject)
-            pObject->IncRefCount();
-    }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 // A counted reference plus the raw pointer it was taken from.  src: PC_PDB_2019 (layout)
 template <class T>
@@ -417,22 +401,6 @@ namespace ns_BSTArray_Add_1024_PlayerCharacter {
 
 class PlayerCharacter : public Actor {};
 
-// A counted reference.  src: PC_PDB_2019 (NiPointer<T> { T* m_pObject; })
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    NiPointer(const NiPointer& arOther)
-    {
-        T* pObject = arOther.m_pObject;
-        m_pObject = pObject;
-        if (pObject)
-            pObject->IncRefCount();
-    }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 // The small-buffer allocator: a 31-bit capacity, a flag for the in-place buffer, then the buffer.  src: PC_PDB_2019 (names)
 class BSTSmallArrayHeapAllocatorCore {

@@ -9,6 +9,9 @@
 #include "NiObject.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "MemoryManager.h"
+#include "NiObjectNET.h"
+#include "NiPointer.h"
 
 // @f4 0x141bb6900
 namespace ns_NiParticles_CreateClone {
@@ -34,20 +37,6 @@ public:
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-class MemoryManager
-{
-public:
-    static MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apManager, unsigned int* apState);
-};
 
 inline void* operator new(size_t auiSize)
 {
@@ -62,13 +51,6 @@ class NiSwitchNode;
 class BSFadeNode;
 class NiCloningProcess;
 
-class NiObjectNET : public NiObject
-{
-public:
-    uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-    uint64_t uiUnknown20;   // meaning unknown
-};
 
 
 template <class T>
@@ -165,28 +147,6 @@ NiObject* NiParticles::CreateClone(NiCloningProcess& kCloning)
 // @f4 0x141bb6f50
 namespace ns_NiParticles_ctor_NiParticlesData {
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    NiPointer& operator=(T* pObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != pObject)
-        {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 class NiParticlesData : public NiRefObject
 {

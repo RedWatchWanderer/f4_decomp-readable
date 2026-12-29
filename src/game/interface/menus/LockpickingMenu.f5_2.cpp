@@ -12,6 +12,11 @@
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
 #include <intrin.h>
+#include "shared/BSGFxShaderFXTarget.h"
+#include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
+#include "shared/BSInputEventUser.h"
+#include "shared/BSTAtomicValue.h"
 
 // @f4 0x14129d520
 namespace ns_LockpickingMenu_CreateSweetSpot {
@@ -19,7 +24,6 @@ namespace ns_LockpickingMenu_CreateSweetSpot {
 
 class Actor;
 class ActorValueInfo;
-class BSGFxShaderFXTarget;
 class ButtonHintBar;
 class NiControllerManager;
 class NiControllerSequence;
@@ -33,8 +37,6 @@ public:
     T* m_pObject;
 };
 
-template <class T, class TAllocator = BSTArrayHeapAllocator>
-class BSTArray : public TAllocator, public BSTArrayBase {};
 
 
 template <class T>
@@ -86,7 +88,6 @@ public:
     ActorValueInfo* pLOCKPICKING;
 };
 
-class BSHandleRefObject : public NiRefObject {};
 
 template <class T>
 class BSTEventSink {
@@ -264,16 +265,7 @@ public:
 
 class SWFToCodeFunctionHandler : public Scaleform::GFx::FunctionHandler {};
 
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser();
-    bool InputEventHandlingEnabled;
-};
 
-template <class T>
-struct BSTAtomicValue {
-    T uiValue;
-};
 
 class IMenu
     : public SWFToCodeFunctionHandler

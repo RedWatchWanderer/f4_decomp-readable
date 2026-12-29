@@ -13,6 +13,10 @@
 #include "shared/IMenu.h"
 #include "shared/NiRect.h"
 #include "shared/SWFToCodeFunctionHandler.h"
+#include "shared/NiColor.h"
+#include "BSTEventSink.h"
+#include "shared/BSTValueEventSink.h"
+#include "shared/BSTOptional.h"
 
 // @f4 0x140ba8b40
 namespace ns_PromptMenu_ctor {
@@ -57,14 +61,6 @@ enum HUDColorTypes {
 enum BackgroundColorTypes {
     kBackgroundColor_Normal = 0,
     kBackgroundColor_HUD = 1,
-};
-// A colour.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class NiColor {
-public:
-    NiColor(float r, float g, float b) : r(r), g(g), b(b) {}
-    float r;
-    float g;
-    float b;
 };
 
 // A display object drawn with the game's shader effects.  src: PC_PDB_2019 (class name)
@@ -176,12 +172,6 @@ public:
     uint8_t pad90[0x50];
 };
 
-// A receiver of one kind of event.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 // The names of the game's menus.  src: PC_PDB_2019 (namespace name)
 namespace InterfaceStrings {
@@ -260,14 +250,6 @@ public:
     bool running;
 };
 
-// Receives the events of one kind and keeps the latest value.  src: PC_PDB_2019 (class name)
-template <class T>
-class BSTValueEventSink {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BSTValueEventSink();
-    uint8_t pad00[0x30];
-};
 class SaveLoadMessageStringEvent;
 
 // The menu that asks the player a question.  src: PC_PDB_2019 (class name, bases and field names)
@@ -386,20 +368,6 @@ public:
 
 extern SaveLoadMessageStringEventSource* BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStringEvent;
 
-// A value kept in place, constructed on demand.
-template <class T>
-class BSTOptional {
-public:
-    ~BSTOptional() {
-        if (initialized) {
-            reinterpret_cast<T*>(storage)->~T();
-            initialized = false;
-        }
-    }
-
-    uint64_t storage[sizeof(T) / sizeof(uint64_t)];
-    bool initialized;
-};
 
 // Sink that caches the latest value of a value event.  src: RTTI
 template <class Event>

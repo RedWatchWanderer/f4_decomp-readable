@@ -1983,14 +1983,6 @@ bool ScrapPointerArray::BSTArray_TESBoundObject_BSScrapArrayAllocator_InitialRes
 
 // @f4 0x140debb80
 namespace ns_BSTArray_InitialReserve_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -2012,14 +2004,6 @@ void Array::BSTArray_InitialReserve_AnimationSpeedInformationTypes_RequestedSpee
 
 // @f4 0x140debbc0
 namespace ns_BSTArray_BGSObjectInstance_BSScrapArrayAllocator_InitialReserve {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -2538,14 +2522,6 @@ void BSTEventSinkBhkCharacterStateChangeEventPtrArray::MoveItems(uint32_t destIn
 namespace ns_BSTArray_Actor_BSScrapArrayAllocator_MoveItems {
 class ScrapHeap;
 
-// src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* allocator; // 0x00
-    void*      data;      // 0x08
-    uint32_t   capacity;  // 0x10
-};
 
 // A scrap-heap array of 8-byte items.
 struct Array : BSScrapArrayAllocator, BSTArrayBase
@@ -8139,14 +8115,6 @@ void SpellItemPtrArraySmall8::SetAllocSize(uint32_t newSize)
 
 // @f4 0x140df2b20
 namespace ns_BSTArray_SetAllocSize_BSAnimationGraphChannel {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -8209,12 +8177,6 @@ void TESIdleForm_SetAnimFileName(char* arg0)
 
 // @f4 0x140df2c30
 namespace ns_BSTScatterTableKernel_SetAt_Actor_3 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

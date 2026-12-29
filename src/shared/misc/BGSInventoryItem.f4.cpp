@@ -11,10 +11,14 @@
 #include "BSTArray.h"
 #include <utility>
 #include <cstdint>
+#include "shared/HandleManager.h"
+#include "BSHandleRefObject.h"
+#include "TESObjectREFR.h"
+#include "BaseFormComponent.h"
+#include "BSScrapArray.h"
 
 // @f4 0x1401a5bb0
 namespace ns_BGSInventoryItem_Stack_InitLoadGame {
-class HandleManager;
 class BGSLoadFormBuffer;
 class TBO_InstanceData;
 class TESBoundObject;
@@ -120,23 +124,6 @@ public:
     T* pObject;     // 00
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -436,13 +423,6 @@ enum EXTRA_DATA_TYPE
 
 class TESBoundObject;
 
-// src: modding community (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();   // LockForRead
-    void UnlockRead();   // UnlockForRead
-};
 
 // src: modding community (BSAutoReadLock)
 class BSAutoReadLock
@@ -687,7 +667,6 @@ void BGSInventoryItem::SetEquipState(bool set, ExtraDataList* extra, void* actor
 // @f4 0x1401a78d0
 namespace ns_BGSInventoryItem_RemoveStack {
 class TESBoundObject;
-class TESObjectREFR;
 
 // src: PC_PDB_2019 (BSIntrusiveRefCounted: the reference count at 0)
 struct BSIntrusiveRefCounted
@@ -1138,7 +1117,6 @@ public:
     mutable BSReadWriteLock extraRWLock;
 };
 
-class BaseFormComponent;
 
 class TESForm {
 public:
@@ -1260,17 +1238,6 @@ enum ForEachResult
 
 class ScrapHeap;
 
-// src: PDB 1.10.155 (members, QAllocSize and QBuffer); a private stand-in until include/ has it
-class BSScrapArrayAllocator
-{
-public:
-    unsigned int QAllocSize() const { return uiAllocSize; }
-    void* QBuffer() { return pBuffer; }
-
-    ScrapHeap* pScrapHeap;
-    void* pBuffer;
-    unsigned int uiAllocSize;
-};
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: QAllocSize, Add, AddUninitialized and their
 // parameter); the inline members with their bodies as the template defines them, after the game's own copies of this
@@ -1343,15 +1310,6 @@ public:
     virtual ~TBO_InstanceData();
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x20); a private stand-in until include/ has it
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-private:
-    uint8_t unknown008[0x18];
-};
 
 // src: PDB 1.10.155 (base); a private stand-in until include/ has it
 class TESObject : public TESForm
@@ -1539,10 +1497,6 @@ namespace BSContainer {
     };
 }
 
-class TESForm {
-public:
-    uint64_t unk00;
-};
 
 class TESBoundObject : public TESForm {
 };

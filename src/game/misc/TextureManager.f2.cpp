@@ -8,6 +8,8 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include "BSTArray.h"
+#include "NiTransform.h"
+#include "shared/NiTObjectArray.h"
 
 // @f4 0x140d6a120
 namespace ns_ResetToggle {
@@ -18,7 +20,6 @@ class NiExtraDataContainer;
 class NiCollisionObject;
 
 
-struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
 class NiRTTI;
 class BSGeometry;
 class NiSwitchNode;
@@ -75,13 +76,6 @@ struct NiPointer
     T* m_pObject;
 };
 
-template <class T>
-struct NiTObjectArray
-{
-    virtual ~NiTObjectArray();
-    T* m_pBase;
-    uint16_t m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
-};
 
 namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 
@@ -589,7 +583,6 @@ class NiExtraDataContainer;
 class NiCollisionObject;
 
 struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
-struct NiBound { NiPoint3 m_kCenter; float m_fRadius; };
 
 class NiRTTI;
 class BSGeometry;

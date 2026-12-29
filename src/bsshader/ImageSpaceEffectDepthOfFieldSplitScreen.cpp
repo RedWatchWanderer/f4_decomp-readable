@@ -1,6 +1,9 @@
 // Functions of bsshader/ImageSpaceEffectDepthOfFieldSplitScreen in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "shared/NiTPrimitiveArray.h"
+#include "shared/Texture.h"
+#include "shared/ImageSpaceEffectParam.h"
+#include "shared/Shader.h"
 
 // @f4 0x1428d1810
 namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_dtor {
@@ -285,9 +288,6 @@ void ImageSpaceEffectDepthOfFieldSplitScreen_Setup(ImageEffect* effect, ImageMan
 // @f4 0x1428d24c0
 namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_UpdateParams {
 struct Buffer { char shaderData[0x2c]; float kernelRadius; };
-struct Texture;
-struct ImageSpaceEffectParam;
-struct Shader { char shaderState[0xa8]; bool enabled; };
 template<class T>
 struct EffectList {
     T** entries;

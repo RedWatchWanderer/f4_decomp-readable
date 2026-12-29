@@ -19,6 +19,10 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "shared/SubgraphHandle.h"
 #include "shared/SubgraphIdentifier.h"
+#include "NiPointer.h"
+#include "shared/BSTSmallArrayHeapAllocatorCore.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
+#include "shared/BSStaticStringT.h"
 
 // @f4 0x141710dc0
 namespace ns_BSSubBehaviorGraphSingleton_RemoveSubGraph {
@@ -452,35 +456,6 @@ public:
     bool bFoundSubgraphFilenames;
 };
 
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& arOther)
-    {
-        T* pOld = m_pObject;
-        if (pOld != arOther.m_pObject)
-        {
-            m_pObject = arOther.m_pObject;
-            if (m_pObject)
-                m_pObject->IncRefCount();
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSTScatterTableEntry<SubgraphHandle,NiPointer<BSSubBehaviorGraphSingletonData>,BSTScatterTableDefaultKVStorage>)
 struct SubBehaviorEntry
@@ -1011,30 +986,6 @@ public:
     void Clear(bool abFreeMemory);
 };
 
-// src: PDB 1.10.155 (class BSTSmallArrayHeapAllocatorCore: members, Initialize, QAllocSize, QBuffer and the buffer union)
-class BSTSmallArrayHeapAllocatorCore
-{
-public:
-    void Initialize()
-    {
-        uiAllocSize = 0;
-        uiUsingInternalBuffer = 1;
-    }
-
-    unsigned int QAllocSize() const { return uiAllocSize; }
-
-    void* QBuffer() { return uiUsingInternalBuffer ? Buffer.InternalA : Buffer.pExternal; }
-
-    void Deallocate();
-
-    unsigned int uiAllocSize : 31;
-    unsigned int uiUsingInternalBuffer : 1;
-    union
-    {
-        unsigned char InternalA[8];
-        void* pExternal;
-    } Buffer;
-};
 
 // src: PDB 1.10.155 (class template BSTSmallArrayHeapAllocator: the buffer union, the constructor, QBuffer and QAllocSize)
 template <unsigned int BufferBytes>
@@ -1386,12 +1337,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
 
 // @f4 0x141713780
 namespace ns_BSTScatterTableDefaultKVStorage_dtor_hkbAnimationBindingWithTriggers {
-// src: PC_PDB_2019 0x141713780
-// A BSFixedString owns a string-table entry released by the engine's destructor.
-class BSFixedString {
-public:
-    ~BSFixedString();
-};
 
 // Havok reference-counted objects keep a 16-bit count and a 16-bit flag word together.
 class hkbAnimationBindingWithTriggers {
@@ -1454,22 +1399,7 @@ public:
     }
 };
 
-// src: modding community (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        T* pObject = m_pObject;
-        if (pObject)
-            pObject->DecRefCount();
-    }
 
-    T* m_pObject;
-};
-
-struct BSTObjectArenaHeapAlloc;
 
 template <class T, class ALLOC, unsigned int PAGE_SIZE>
 class BSTObjectArena
@@ -1571,15 +1501,6 @@ typedef BSResource::RHandleType<AnimationEntry, AnimationDB> AnimationHandle;
 namespace BShkbHkxDBUtils { const BSFixedString& QhkxDBDataName(); }
 
 extern const char str_empty[];
-template<int N> class BSStaticStringT {
-public:
-    char buffer[N];
-    char *pString;
-    unsigned short sLen, sMaxLen;
-    BSStaticStringT() : pString(0), sLen(0), sMaxLen(0) {}
-    ~BSStaticStringT() { pString = 0; }
-    const char *c_str() const { return pString ? pString : str_empty; }
-};
 typedef BSStaticStringT<260> PathString;
 namespace FilePathUtilities {
 bool SplitPath(const char *, PathString&, PathString&);
@@ -2115,9 +2036,6 @@ public:
     T* pPtr;
 };
 
-struct NoOpPreviousValueFunctor
-{
-};
 
 struct NameToIDEntry
 {
@@ -2307,10 +2225,6 @@ public:
     unsigned int uiSize;
 };
 
-struct SubgraphIdentifier
-{
-    unsigned __int64 uiValue;
-};
 
 class AnimationSpeedInformation;
 
@@ -2735,13 +2649,6 @@ public:
     T* pObject;
 };
 
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return pObject; }
-
-    T* pObject;
-};
 
 namespace BShkbHkxDB {
     class QueuedHandles : public QueuedFile {
@@ -2841,19 +2748,7 @@ public:
     uint8_t aData[0x118];
 };
 
-template <class T, class Allocator>
-class BSTArray {
-public:
-    T* pData;
-    uint32_t uiCapacity;
-    uint32_t pad0C;
-    uint32_t uiSize;
-    uint32_t pad14;
-};
 
-struct SubgraphIdentifier {
-    uint64_t uiIdentifier;
-};
 
 class BSSubBehaviorGraphSingletonData : public IOTask {
 public:

@@ -4,6 +4,8 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSTArrayIterator.h"
 
 // src: PC_PDB_2019 0x140b1b950 (function name, parameter and locals)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -128,34 +130,7 @@ namespace InventoryInterface
     typedef BSUntypedPointerHandle<21, 5> Handle;
 }
 
-// src: PDB 1.10.155 (class BSTArrayConstIterator: the member, the constructor, operator!=)
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
-    ~BSTArrayConstIterator() {}
 
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-
-    const T* pCurrent;
-};
-
-// src: PDB 1.10.155 (class BSTArrayIterator: the base, the constructor, operator* and operator++)
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-public:
-    BSTArrayIterator(T* apItem) : BSTArrayConstIterator<T>(apItem) {}
-    ~BSTArrayIterator() {}
-
-    T& operator*() const { return *const_cast<T*>(this->pCurrent); }
-    BSTArrayIterator& operator++()
-    {
-        ++this->pCurrent;
-        return *this;
-    }
-};
 
 // src: PDB 1.10.155 (class BSTArray over the kit's allocator and base: begin, end and the element access)
 template <class T, class TAllocator>

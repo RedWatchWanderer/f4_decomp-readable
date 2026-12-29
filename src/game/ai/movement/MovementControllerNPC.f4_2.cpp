@@ -9,6 +9,7 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "shared/MovementMessage.h"
 
 // @f4 0x140f27500
 namespace ns_MovementControllerNPC_ctor {
@@ -36,7 +37,6 @@ struct InitSpinLock : BSSpinLock {
     }
 };
 
-struct MovementMessage {};
 struct MovementMessagePlayIdle {};
 struct OptWarpToMessage {};
 

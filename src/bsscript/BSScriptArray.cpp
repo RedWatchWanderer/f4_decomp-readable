@@ -9,6 +9,8 @@
 #include <functional>
 #include <new>
 #include "MemoryManager.h"
+#include "shared/StringHandle.h"
+#include "shared/FixedString.h"
 
 // @f4 0x142718050
 namespace ns_BSScript_Array_dtor {
@@ -643,9 +645,6 @@ void BSScriptArray_lambda_2f5407eb_operator_call(ElementDumpCapture* capture, BS
 
 // @f4 0x142718fe0
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_abf18b61 {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -740,9 +739,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_abf18b61(Target* target, 
 
 // @f4 0x142719060
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_b13012d6 {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -999,12 +995,7 @@ CachedErrorMessageImpl_abf18b61* CachedErrorMessageImpl_abf18b61::ScalarDeleting
 
 // @f4 0x142719560
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_b13012d6 {
-struct MemoryManager;
 struct StringEntry;
-struct FixedString
-{
-    StringEntry* entry;
-};
 
 struct CachedErrorMessage
 {

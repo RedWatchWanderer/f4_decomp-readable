@@ -1,5 +1,8 @@
 // Functions of bsshader/ImageSpaceEffectDepthOfField in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/Texture.h"
+#include "shared/ImageSpaceEffectParam.h"
+#include "shared/NiTPrimitiveArray.h"
 
 // @f4 0x1428d0890
 namespace ns_ImageSpaceEffectDepthOfField_dtor {
@@ -163,7 +166,6 @@ void ImageSpaceEffectDepthOfField_dtor(Object* apArg1)
 // @f4 0x1428d0eb0
 namespace ns_ImageSpaceEffectDepthOfField_UpdateParams {
 struct Buffer;
-struct Texture;
 struct Shader { char shaderState[0xa8]; bool enabled; };
 template<class T>
 struct EffectList {
@@ -221,7 +223,6 @@ void ImageSpaceShaderParam_SetBlurClearMode(Buffer* buffer);
 void ImageSpaceTexture_GetDimensions(Texture* texture, int32_t* width, int32_t* height);
 void ImageSpaceEffect_SetEffect(ImageEffect* effect, uint32_t slot, Stage* stage, Buffer* setup, uint32_t flags);
 
-struct ImageSpaceEffectParam;
 bool ImageSpaceEffectDepthOfField_UpdateParams(ImageEffect* effect, const ImageSpaceEffectParam*) {
     ImageManager* manager = ImageSpaceManager_pInstance;
     const float nearPlane = BSShaderManager_spCamera->nearPlane;
@@ -464,45 +465,6 @@ public:
     void ClearTexture();
 };
 
-// src: Gamebryo (NiTArray<T>: m_pBase, m_usMaxSize, m_usSize, m_usESize (count of non-null slots), m_usGrowBy)
-template <class T>
-class NiTPrimitiveArray
-{
-public:
-    virtual ~NiTPrimitiveArray();
-
-    T GetAt(unsigned int uiIndex) const { return m_pBase[uiIndex]; }
-
-    void SetAt(unsigned int uiIndex, const T& element)
-    {
-        if (uiIndex >= m_usSize)
-        {
-            m_usSize = (unsigned short)(uiIndex + 1);
-            if (element != T(0))
-                m_usESize++;
-        }
-        else
-        {
-            if (element != T(0))
-            {
-                if (m_pBase[uiIndex] == T(0))
-                    m_usESize++;
-            }
-            else
-            {
-                if (m_pBase[uiIndex] != T(0))
-                    m_usESize--;
-            }
-        }
-        m_pBase[uiIndex] = element;
-    }
-
-    T* m_pBase;                 // 08
-    unsigned short m_usMaxSize; // 10
-    unsigned short m_usSize;    // 12
-    unsigned short m_usESize;   // 14
-    unsigned short m_usGrowBy;  // 16
-};
 
 // src: PC_PDB_2019 (ImageSpaceEffect, reduced)
 class ImageSpaceEffect

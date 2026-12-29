@@ -12,6 +12,7 @@
 #include <math.h>
 #include "shared/Matrix.h"
 #include "shared/ObjectSlot.h"
+#include "shared/PointerPair.h"
 
 // @f4 0x14232fd40
 namespace ns_Scaleform_Render_operator_mul_Matrix4x4 {
@@ -2035,14 +2036,6 @@ void Scaleform_ConstructorMov_Scaleform_Render_UserDataState_Data_Construct_Rend
 
 // @f4 0x142331bc0
 namespace ns_Scaleform_ConstructorMov_Scaleform_Render_HAL_FilterStackEntry_Construct {
-// Two pointers, both null when constructed.
-struct PointerPair
-{
-	void* m_first;   // 00
-	void* m_second;  // 08
-
-	PointerPair() : m_first(0), m_second(0) {}
-};
 
 // Default-constructs a pointer pair in place at the given storage (placement new; nothing for null storage).
 void Scaleform_ConstructorMov_Scaleform_Render_HAL_FilterStackEntry_Construct(void* a_where)

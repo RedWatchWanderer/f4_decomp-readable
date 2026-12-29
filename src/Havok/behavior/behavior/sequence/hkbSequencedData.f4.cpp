@@ -780,11 +780,6 @@ public:
     int m_capacityAndFlags;
 };
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {

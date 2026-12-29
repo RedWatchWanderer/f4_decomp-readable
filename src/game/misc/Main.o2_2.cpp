@@ -28,6 +28,15 @@
 #include "shared/Part.h"
 #include "shared/RefCounted.h"
 #include "shared/SortedRange.h"
+#include "NiPointer.h"
+#include "NiPoint3.h"
+#include "TESObjectREFR.h"
+#include "Actor.h"
+#include "shared/BSTPointDefaultOps.h"
+#include "BSFixedString.h"
+#include "shared/ActorHandle.h"
+#include "BSScaleformExternalTexture.h"
+#include "shared/CriticalSection.h"
 
 // @f4 0x140d35930
 namespace ns_WinMain {
@@ -995,55 +1004,6 @@ void Main_OnIdle_UpdateAnimationsAndEffects(void)
 
 // @f4 0x140d3a330
 namespace ns_Main_OnIdle_UpdateImageSpace {
-// Ref-counted pointer to a scene object (Gamebryo NiPointer).
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& arPointer) : m_pObject(arPointer.m_pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& arPointer)
-    {
-        T* pOld = m_pObject;
-        T* pNew = arPointer.m_pObject;
-        if (pOld != pNew) {
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            if (apObject)
-                apObject->IncRefCount();
-            T* pOld = m_pObject;
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    typedef T* pointer;
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // An image space modifier instance that is alive in the modifier list.
 class ImageSpaceModifierInstance : public NiRefObject {
@@ -1415,11 +1375,9 @@ class BSSystemUtility;
 class IMessageBoxCallback;
 class Main;
 class MessageMenuManager;
-class NiPoint3;
 class TES;
 class TESDataHandler;
 class TESObjectCELL;
-class TESObjectREFR;
 class TESWorldSpace;
 enum WARNING_TYPES {};
 namespace BSResource { void Update(); }
@@ -4025,14 +3983,6 @@ int Main_lambda_af76e864_operator_call(void* apArg1)
 
 // @f4 0x140d42f10
 namespace ns_Main_lambda_466bf4bc_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -4059,7 +4009,6 @@ uint32_t Main_lambda_466bf4bc_operator_call(Functor* self, Form** form)
 namespace ns_BSTArray_Add_BSTTuple_float_BSPointerHandle_Actor {
 // src: PC_PDB_2019 0x140d42f40
 
-class Actor;
 
 // A handle's packed index/age bits.  src: PC_PDB_2019 (name)
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
@@ -4161,10 +4110,6 @@ unsigned int BSTObjectArena_Add_BSPointerHandle_BSUntypedPointerHandle_Actor(Obj
 
 // @f4 0x140d42ff0
 namespace ns_AddUnique_BSTPoint2_int_BSTPointDefaultOps_int_BSScrapArrayAllocator {
-template <class T>
-class BSTPointDefaultOps
-{
-};
 
 template <class T, class Ops>
 class BSTPoint2 : public BSTPoint2Base<T>, public Ops
@@ -4507,9 +4452,6 @@ uint32_t ValueArray::BSTArray_ForEach_lambda_ac06c835(Visitor* visitor)
 
 // @f4 0x140d43840
 namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_cacd573c {
-struct BSFixedString {
-    void* data;
-};
 
 const char* BSFixedString_QString(BSFixedString** str);
 void TESDataHandler_RegisterBaseArchivesForFile(const char* text);
@@ -5970,16 +5912,9 @@ public:
     volatile unsigned int uiLock;  // 04
 };
 
-class Actor;
 struct RangeFollowerInfo;
 struct RangeLeaderInfo;
 
-// src: PC_PDB_2019 (BSPointerHandle<Actor>, reduced)
-class ActorHandle
-{
-public:
-    unsigned int uiHandle;
-};
 
 extern const unsigned int BSTScatterTableKernel_deadbeef_RangeFollowerInfo;   // 0xdeadbeef: end-of-chain sentinel of the follower map type
 extern const unsigned int BSTScatterTableKernel_deadbeef_RangeLeaderInfo;   // 0xdeadbeef: end-of-chain sentinel of the leader map type
@@ -9920,7 +9855,6 @@ void* BSScrapHeapQueueElem_BSPackedTask_scalar_deleting_dtor(void* apArg1, unsig
 // @f4 0x140d48fa0
 namespace ns_BSTCommonMessageQueue_BSPackedTask_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -9977,7 +9911,6 @@ void* BSTCommonScrapHeapMessageQueue_BSPackedTask_scalar_deleting_dtor(void* apA
 // @f4 0x140d49050
 namespace ns_BSTEventSink_BGSCollisionSoundEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -10011,7 +9944,6 @@ void* BSTEventSink<BGSCollisionSoundEvent>::BSTEventSink_BGSCollisionSoundEvent_
 // @f4 0x140d490a0
 namespace ns_BSTEventSink_BGSCombatImpactEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -10045,7 +9977,6 @@ void* BSTEventSink<BGSCombatImpactEvent>::BSTEventSink_BGSCombatImpactEvent_scal
 // @f4 0x140d490f0
 namespace ns_BSTEventSink_BGSFootstepEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -10079,7 +10010,6 @@ void* BSTEventSink<BGSFootstepEvent>::BSTEventSink_BGSFootstepEvent_scalar_delet
 // @f4 0x140d49140
 namespace ns_BSTEventSink_TESSleepStartEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -10113,7 +10043,6 @@ void* BSTEventSink<TESSleepStartEvent>::BSTEventSink_TESSleepStartEvent_scalar_d
 // @f4 0x140d49190
 namespace ns_BSTEventSink_TESSleepStopEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -10147,7 +10076,6 @@ void* BSTEventSink<TESSleepStopEvent>::BSTEventSink_TESSleepStopEvent_scalar_del
 // @f4 0x140d491e0
 namespace ns_BSTEventSink_TESWaitStartEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -10181,7 +10109,6 @@ void* BSTEventSink<TESWaitStartEvent>::BSTEventSink_TESWaitStartEvent_scalar_del
 // @f4 0x140d49230
 namespace ns_BSTEventSink_TESWaitStopEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -10250,7 +10177,6 @@ void* ScalarDeletingDestructor(BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisp
 // @f4 0x140d492d0
 namespace ns_BSTMessageQueue_BSPackedTask_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -10905,7 +10831,6 @@ void* Calendar_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x140d49cb0
 namespace ns_CharacterCollisionMessagePlayerAdapter_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -11073,7 +10998,6 @@ void* MovementControllerActiveSetDescription_Description_scalar_deleting_dtor(ui
 // @f4 0x140d49f00
 namespace ns_DoorObstacleAdapter_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -11564,7 +11488,6 @@ void* MessageMenuManager_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x140d4a5c0
 namespace ns_MovementAvoidBoxEventAdapter_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -12103,14 +12026,6 @@ protected:
     static void UpdateInitState(char* storage, unsigned int* state);
 };
 
-class BSScaleformExternalTexture
-{
-public:
-    ~BSScaleformExternalTexture();
-
-private:
-    uint64_t textureState[3];
-};
 
 class UISaveLoadManager;
 extern UISaveLoadManager* BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
@@ -12147,15 +12062,6 @@ namespace ns_VMInitThread_scalar_deleting_dtor {
 typedef void* Handle;
 extern "C" __declspec(dllimport) int CloseHandle(Handle handle);
 
-struct CriticalSection
-{
-    void* debugInfo;
-    int32_t lockCount;
-    int32_t recursionCount;
-    Handle owningThread;
-    Handle lockSemaphore;
-    size_t spinCount;
-};
 
 struct ThreadState
 {
@@ -12173,7 +12079,6 @@ struct WorkerThread : ThreadState
     Handle wakeEvent;
 };
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 

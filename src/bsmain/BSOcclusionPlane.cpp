@@ -235,12 +235,6 @@ void CornerShape::BSOcclusionPlane_GetAdjustedVertices(Point3* out, const Point3
 
 // @f4 0x141cca0f0
 namespace ns_BSOcclusionPlane_UpdateFrustumPlanes {
-struct NiPoint3 {
-    float x, y, z;
-    float Dot(const NiPoint3& p) const {
-        return x * p.x + y * p.y + z * p.z;
-    }
-};
 
 struct NiPlane {
     NiPoint3 normal;
@@ -413,11 +407,6 @@ void BSOcclusionPlane_WithinAdjustedFrustum(char* object, void* source)
 
 // @f4 0x141cca640
 namespace ns_BSOcclusionPlane_WithinFrustumFullTest {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3 &v) : x(v.x), y(v.y), z(v.z) {}
-};
 struct NiPlane {
     NiPoint3 normal;
     float constant;
@@ -652,15 +641,7 @@ void init_BSOcclusionPlane_ms_RTTI()
 
 // @f4 0x142af4b00
 namespace ns_init_bFadePortals {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -684,16 +665,7 @@ void InitINISetting_bFadePortals_LOD()
 
 // @f4 0x142bfe620
 namespace ns_atexit_bFadePortals {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bFadePortals;
@@ -713,16 +685,7 @@ void DestroyINISetting_bFadePortals_LOD()
 
 // @f4 0x142bfe660
 namespace ns_atexit_fPortalFadeMultiplier {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fPortalFadeMultiplier;

@@ -9,6 +9,7 @@
 #include <math.h>
 #include <float.h>
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x1400b7e30
 namespace ns_REFR_LOCK_IsBroken {
@@ -242,15 +243,6 @@ namespace ns_ExtraAttachedArrows3D_DataItem_IsVisible {
 extern bool BSFadeNode_bFadeEnabled;
 extern float real_3f800000;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* pObject;
-
-    T* operator->() const { return pObject; }
-    operator T*() const { return pObject; }
-};
 
 
 

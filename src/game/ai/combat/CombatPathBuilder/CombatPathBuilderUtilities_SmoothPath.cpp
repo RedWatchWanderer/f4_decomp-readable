@@ -11,6 +11,8 @@
 #include "Setting.h"
 #include "BSTSmartPointer_BSPathingCell_BSTSmartPointerIntrusiveRefCount.h"
 #include <new>
+#include "shared/BSPathingActorAttributes.h"
+#include "Actor.h"
 
 class BSNavmeshInfo;
 class BSNavmesh;
@@ -140,15 +142,6 @@ public:
 
 class BSPathingLockData;
 
-class BSPathingActorAttributes {
-public:
-    float fUnknown00;  // meaning unknown
-    float fUnknown04;  // meaning unknown
-    float fUnknown08;  // meaning unknown
-    BSTSmartPointer<BSPathingLockData, ::BSTSmartPointerIntrusiveRefCount> Unknown10;  // meaning unknown
-    uint32_t uiUnknown18;  // meaning unknown
-    uint8_t uiUnknown1C;  // meaning unknown
-};
 
 class MovementActorAvoidanceParameters {
 public:
@@ -185,7 +178,6 @@ public:
     bool bDisablePathEndIdle;
 };
 
-class Actor;
 
 class CombatPathingRequest : public BSPathingRequest {
 public:

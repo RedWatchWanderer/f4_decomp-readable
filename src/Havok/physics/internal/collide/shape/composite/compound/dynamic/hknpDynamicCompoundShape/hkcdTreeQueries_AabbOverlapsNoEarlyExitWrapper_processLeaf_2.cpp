@@ -1,8 +1,10 @@
 #include "f4_common.h"
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "hkPlanarPrelude.h"
+#include "shared/hknpBodyIdDiscriminant.h"
+#include "shared/hknpCollisionQueryContext.h"
+#include "shared/hknpDynamicCompoundShapeInternals.h"
 
-struct hknpBodyIdDiscriminant;
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
 
 class hknpBody
@@ -130,14 +132,6 @@ public:
         hknpQueryFilterData* filterDataInOut) const;
 };
 
-struct hknpCollisionQueryContext
-{
-    const hknpCollisionQueryDispatcherBase* m_dispatcher;
-    const hknpShapeTagCodec* m_shapeTagCodec;
-    hknpTriangleShape* m_queryTriangle;
-    hknpTriangleShape* m_targetTriangle;
-    unsigned int m_externallyAllocatedTriangles;
-};
 
 struct hknpCollisionQuery
 {
@@ -484,7 +478,6 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
     }
 }
 
-struct hknpDynamicCompoundShapeInternals;
 
 template <typename INTERNALS>
 struct hknpCompoundShapeInternals

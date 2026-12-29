@@ -4599,13 +4599,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
 
 // @f4 0x140f8c1d0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers_2 {
-// Hash table with 256 entries of inline storage; each entry is key, value, next.
-struct ScatterEntry
-{
-    void* key;
-    void* value;
-    ScatterEntry* next;
-};
 
 struct FixedScatterTable
 {

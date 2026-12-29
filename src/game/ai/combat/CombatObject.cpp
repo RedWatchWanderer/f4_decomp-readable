@@ -21,6 +21,14 @@
 #include "shared/KeyReference.h"
 #include "shared/OwnedRef.h"
 #include "shared/ScatterTable.h"
+#include "shared/ScatterEntry.h"
+#include "MemoryManager.h"
+#include "shared/NiRefObj.h"
+#include "NiPointer.h"
+#include "shared/CombatObjectBase.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x14108a530
 namespace ns_CombatObjectBase_dtor {
@@ -100,12 +108,6 @@ bool HashTable::BSTScatterTableKernel_GetAt_CombatObject(HashEntry* buckets, uin
 
 // @f4 0x14108a5f0
 namespace ns_BSTScatterTableKernel_GetAt_CombatObjectBase_NoOpPreviousValueFunctor {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
 
 struct HashTableHeader
 {
@@ -211,11 +213,6 @@ bool HashTable::Get(HashEntry* entries, unsigned int hash, const unsigned __int6
 
 // @f4 0x14108a700
 namespace ns_BSTScatterTableKernel_SetAt_uint64_NiPointer_CombatObjectBase_NoOpPreviousValueFunctor {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    volatile long refCount;
-};
 
 struct NiPtr {
     NiRefObj* ptr;
@@ -787,32 +784,6 @@ inline bool BSTScatterTableBase<Traits>::GetValueImpl(const key_type& kKey, V& r
     return false;
 }
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& ptr)
-    {
-        if (m_pObject != ptr.m_pObject)
-        {
-            if (m_pObject)
-                m_pObject->DecRefCount();
-            m_pObject = ptr.m_pObject;
-            if (m_pObject)
-                m_pObject->IncRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class CombatObjectBase : public NiRefObject
 {
@@ -932,14 +903,7 @@ inline bool BSTScatterTableBase<Traits>::QContainsKeyImpl(const key_type& kKey) 
     return pFound ? true : false;
 }
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
-class CombatObjectBase;
 struct BSTDefaultScatterTable;
 
 // The scatter table sits at +8: MSVC gives the second empty base a byte, padded to the table's alignment.
@@ -1003,10 +967,6 @@ template <class T> struct IBSTCreator {
   virtual T *Create() const;
 };
 
-template <class T> class BSTSingletonImplicit {
-public:
-  static T &QInstance();
-};
 
 // BSTFactoryManager: a scatter table of creators by type id with inline storage for N entries.
 template <class Key, class Creator, unsigned int N, template <class> class Singleton>
@@ -1128,10 +1088,6 @@ template <class T> struct IBSTCreator {
   virtual T *Create() const;
 };
 
-template <class T> class BSTSingletonImplicit {
-public:
-  static T &QInstance();
-};
 
 // BSTFactoryManager: a scatter table of creators by type id with inline storage for N entries.
 template <class Key, class Creator, unsigned int N, template <class> class Singleton>
@@ -1187,7 +1143,6 @@ class CombatObjectT : public CombatObjectBase {
 public:
   static T *Load(LoadBuffer *apLoadGameBuffer);
 };
-class BGSSaveGameBuffer;
 class CombatObject : public CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer> {};
 
 // src: PC_PDB_2019 0x14108b190
@@ -1348,10 +1303,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 {
 };
 
-template <class T> class NiPointer {
-public:
-  T *pObject;
-};
 
 class BGSLoadGameBuffer {
 public:
@@ -1380,7 +1331,6 @@ public:
 // The thread's save/load manager (thread-local, .tls + 0x8e8).
 extern __declspec(thread) CombatObjectSaveLoadManager *CombatObjectSaveLoadManager_pInstance;
 template <class T> struct BSTSingletonSDM {};
-template <class T> struct BSTSingletonSDMOpStaticBuffer {};
 class CombatObjectSharedSaveLoadManager : public BSTSingletonSDM<CombatObjectSharedSaveLoadManager>,
                                           public BSTSingletonSDMOpStaticBuffer<CombatObjectSharedSaveLoadManager>,
                                           public CombatObjectSaveLoadManager {};
@@ -1394,10 +1344,6 @@ template <class T> struct IBSTCreator {
   virtual T *Create() const;
 };
 
-template <class T> class BSTSingletonImplicit {
-public:
-  static T &QInstance();
-};
 
 // BSTFactoryManager: a scatter table of creators by type id with inline storage for N entries.
 template <class Key, class Creator, unsigned int N, template <class> class Singleton>
@@ -1453,7 +1399,6 @@ class CombatObjectT : public CombatObjectBase {
 public:
   static T *Load(LoadBuffer *apLoadGameBuffer);
 };
-class BGSSaveGameBuffer;
 class CombatSharedObject
     : public CombatObjectT<CombatSharedObject, CombatObjectSharedSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer> {};
 
@@ -1520,14 +1465,6 @@ public:
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class BGSSaveFormBuffer;
 
-class CombatObjectBase {
-public:
-  virtual ~CombatObjectBase();
-  virtual void FUN_vslot1();
-  virtual void FUN_vslot2();
-  virtual void FUN_vslot3();
-  virtual void LoadGame(BGSLoadGameBuffer *apBuffer);
-};
 
 class CombatObjectSaveLoadManager {
 public:
@@ -1545,10 +1482,6 @@ template <class T> struct IBSTCreator {
   virtual T *Create() const;
 };
 
-template <class T> class BSTSingletonImplicit {
-public:
-  static T &QInstance();
-};
 
 // BSTFactoryManager: a scatter table of creators by type id with inline storage for N entries.
 template <class Key, class Creator, unsigned int N, template <class> class Singleton>
@@ -1640,14 +1573,6 @@ public:
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class BGSSaveFormBuffer;
 
-class CombatObjectBase {
-public:
-  virtual ~CombatObjectBase();
-  virtual void FUN_vslot1();
-  virtual void FUN_vslot2();
-  virtual void FUN_vslot3();
-  virtual void LoadGame(BGSLoadGameBuffer *apBuffer);
-};
 
 class CombatObjectSaveLoadManager {
 public:
@@ -1665,10 +1590,6 @@ template <class T> struct IBSTCreator {
   virtual T *Create() const;
 };
 
-template <class T> class BSTSingletonImplicit {
-public:
-  static T &QInstance();
-};
 
 // BSTFactoryManager: a scatter table of creators by type id with inline storage for N entries.
 template <class Key, class Creator, unsigned int N, template <class> class Singleton>
@@ -1725,7 +1646,6 @@ public:
   static T *Load(LoadBuffer *apLoadGameBuffer);
   static T *LoadPointer(LoadBuffer *apLoadGameBuffer);
 };
-class BGSSaveGameBuffer;
 class CombatObject : public CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer> {};
 
 // src: PC_PDB_2019 0x14108b600
@@ -1880,10 +1800,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 {
 };
 
-template <class T> class NiPointer {
-public:
-  T *pObject;
-};
 
 class BGSLoadGameBuffer {
 public:
@@ -1892,14 +1808,6 @@ public:
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class BGSSaveFormBuffer;
 
-class CombatObjectBase {
-public:
-  virtual ~CombatObjectBase();
-  virtual void FUN_vslot1();
-  virtual void FUN_vslot2();
-  virtual void FUN_vslot3();
-  virtual void LoadGame(BGSLoadGameBuffer *apBuffer);
-};
 
 class CombatObjectSaveLoadManager {
 public:
@@ -1912,7 +1820,6 @@ public:
 // The thread's save/load manager (thread-local, .tls + 0x8e8).
 extern __declspec(thread) CombatObjectSaveLoadManager *CombatObjectSaveLoadManager_pInstance;
 template <class T> struct BSTSingletonSDM {};
-template <class T> struct BSTSingletonSDMOpStaticBuffer {};
 class CombatObjectSharedSaveLoadManager : public BSTSingletonSDM<CombatObjectSharedSaveLoadManager>,
                                           public BSTSingletonSDMOpStaticBuffer<CombatObjectSharedSaveLoadManager>,
                                           public CombatObjectSaveLoadManager {};
@@ -1926,10 +1833,6 @@ template <class T> struct IBSTCreator {
   virtual T *Create() const;
 };
 
-template <class T> class BSTSingletonImplicit {
-public:
-  static T &QInstance();
-};
 
 // BSTFactoryManager: a scatter table of creators by type id with inline storage for N entries.
 template <class Key, class Creator, unsigned int N, template <class> class Singleton>
@@ -1986,7 +1889,6 @@ public:
   static T *Load(LoadBuffer *apLoadGameBuffer);
   static T *LoadPointer(LoadBuffer *apLoadGameBuffer);
 };
-class BGSSaveGameBuffer;
 class CombatSharedObject
     : public CombatObjectT<CombatSharedObject, CombatObjectSharedSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer> {};
 
@@ -2012,12 +1914,6 @@ CombatSharedObject *CombatObjectT<CombatSharedObject, CombatObjectSharedSaveLoad
 
 // @f4 0x14108b860
 namespace ns_BSTScatterTableKernel_QContainsKey_CombatObjectBase {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
 
 struct HashTableHeader
 {
@@ -2053,7 +1949,6 @@ bool BSTScatterTableKernel_QContainsKey_CombatObjectBase(HashTableHeader* table,
 namespace ns_BSTScatterTableBase_QContainsKeyImpl_CombatObjectBase {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
-struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
 
 struct ScatterTable {
     uint32_t pad0;
@@ -2090,10 +1985,6 @@ bool ScatterTableContains(ScatterTable* table, const uint64_t& key)
 
 // @f4 0x14108b9c0
 namespace ns_BSTScatterTableBase_Rehash_uint64_CombatObjectBase {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
 
 struct ScatterEntry
 {
@@ -2184,7 +2075,6 @@ public:
     void SetObject(unsigned __int64 auiObjectID, CombatObjectBase* apObject);
 };
 
-class BGSSaveLoadBuffer {};
 
 class BGSSaveGameBuffer {
 public:
@@ -2273,7 +2163,6 @@ public:
     void SetObject(unsigned __int64 auiObjectID, CombatObjectBase* apObject);
 };
 
-class BGSSaveLoadBuffer {};
 
 class BGSSaveGameBuffer {
 public:

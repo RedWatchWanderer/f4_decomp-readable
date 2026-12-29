@@ -5,6 +5,9 @@
 #include "Setting.h"
 #include <utility>
 #include "shared/VMRefHandle.h"
+#include "BSIntrusiveRefCounted.h"
+#include "Actor.h"
+#include "TESForm.h"
 
 // @f4 0x1413f0b00
 namespace ns_GameScript_BindTESGlobalToScript {
@@ -29,9 +32,6 @@ protected:
     static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
 };
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 struct BSTSmartPointerIntrusiveRefCount {
     template <class T>
@@ -273,9 +273,6 @@ void BindTESGlobalToScript(const BSTSmartPointer<BSScript::IVirtualMachine>& apV
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESGlobal {
 // src: PC_PDB_2019 0x1413f0f00
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -291,7 +288,6 @@ public:
     T* p;
 };
 
-class Actor;
 class ActorValueInfo;
 class BGSComponent;
 class BGSEncounterZone;
@@ -305,7 +301,6 @@ class BGSSoundDescriptorForm;
 class IngredientItem;
 class SpellItem;
 class TESFaction;
-class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;

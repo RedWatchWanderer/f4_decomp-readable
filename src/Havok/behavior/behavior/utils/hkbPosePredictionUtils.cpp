@@ -53,22 +53,8 @@ public:
     void* m_heap;               // 0x58
 };
 
-struct __declspec(align(16)) hkVector4f
-{
-    float x, y, z, w;
-};
 
-struct __declspec(align(16)) hkQuaternionf
-{
-    float x, y, z, w;
-};
 
-class __declspec(align(16)) hkQsTransformf
-{
-    hkVector4f m_translation;       // 0x00
-    hkQuaternionf m_rotation;       // 0x10
-    hkVector4f m_scale;             // 0x20
-};
 
 class hkbBehaviorGraph;
 

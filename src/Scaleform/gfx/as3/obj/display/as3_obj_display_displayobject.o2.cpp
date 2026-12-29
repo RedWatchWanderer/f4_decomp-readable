@@ -7,6 +7,9 @@
 #include "shared/CreatedObject.h"
 #include "shared/RCntPtr.h"
 #include "shared/ScaleformHeap.h"
+#include "shared/Local.h"
+#include "shared/RefCounted.h"
+#include "shared/Resource.h"
 
 // @f4 0x142247e70
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_ctor {
@@ -1373,7 +1376,6 @@ struct Source
     Target* m_target;
     unsigned int m_value;
 };
-union Local { unsigned int m_u; unsigned __int64 m_q; };
 
 void Scaleform_GFx_AS3_UnboxArgV1_dtor_long_DisplayObject(Source* s)
 {
@@ -5692,11 +5694,6 @@ namespace Scaleform
 
 // @f4 0x14224c080
 namespace ns_Scaleform_Ptr_Scaleform_GFx_DrawingContext_operator_assign_AS3_Obj_Display_All {
-struct RefCounted
-{
-    uint8_t unknown000[8];
-    int32_t refCount;
-};
 
 struct Holder
 {
@@ -6711,9 +6708,6 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_display_BitmapData_scalar_deleting_dto
 
 // @f4 0x14224cd80
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_BitmapData_scalar_deleting_dtor {
-struct Resource
-{
-};
 
 struct VThing
 {
@@ -10411,7 +10405,6 @@ void* Scaleform_GFx_AS3_Instances_fl_display_MovieClip_CreateFakeScene(Object* a
 
 // @f4 0x142250350
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Loader_CreateStageObject {
-struct RefCounted;
 
 struct Result;
 struct Source;
@@ -17825,11 +17818,6 @@ void Scaleform_GFx_AS3_Instances_fl_display_FrameLabel_Set_MovieDataDef(Scalefor
 
 // @f4 0x142255760
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Scene_Set {
-struct RefCounted {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t refCount;
-};
 
 struct Holder {
     char unk00[0x48];

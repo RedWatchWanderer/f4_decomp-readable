@@ -1,11 +1,9 @@
 // Functions of bnet/SessionQuickCreateRequest in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/CbBase.h"
 
 // @f4 0x1426c2910
 namespace ns_bnet_SessionQuickCreateRequest_ctor {
-struct CbBase {
-    uint64_t unk00;
-};
 
 class JsonWriter {
 public:

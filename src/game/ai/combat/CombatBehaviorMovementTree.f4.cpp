@@ -5,18 +5,24 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "shared/NodeData.h"
+#include "shared/HandleManager.h"
+#include "shared/BGSEquipIndex.h"
+#include "TESForm.h"
+#include "MagicTarget.h"
+#include "ActorState.h"
+#include "ActorValueStorage.h"
+#include "NiPointer.h"
+#include "Setting.h"
+#include "shared/CombatBehaviorIdle.h"
+#include "shared/OpNot.h"
+#include "shared/OpGreaterThan.h"
+#include "Actor.h"
+#include "shared/CombatState.h"
 
 // @f4 0x1411846b0
 namespace ns_CheckShouldSearch {
-class HandleManager;
 class TESObjectCELL;
 
-// src: PC_PDB_2019 (BGSEquipIndex)
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;
-};
 
 class CombatController;
 
@@ -59,39 +65,6 @@ public:
     long m_uiRefCount;          // 08
 };
 
-// src: PC_PDB_2019 (TESForm; 0x20 bytes)
-// src: modding-community layout (the members; 4a virtual functions, none of them used here, each carries its
-// slot number)
-class TESForm
-{
-public:
-    virtual ~TESForm();                     // 00
-    virtual void Virtual01(); virtual void Virtual02(); virtual void Virtual03(); virtual void Virtual04();
-    virtual void Virtual05(); virtual void Virtual06(); virtual void Virtual07(); virtual void Virtual08();
-    virtual void Virtual09(); virtual void Virtual0a(); virtual void Virtual0b(); virtual void Virtual0c();
-    virtual void Virtual0d(); virtual void Virtual0e(); virtual void Virtual0f(); virtual void Virtual10();
-    virtual void Virtual11(); virtual void Virtual12(); virtual void Virtual13(); virtual void Virtual14();
-    virtual void Virtual15(); virtual void Virtual16(); virtual void Virtual17(); virtual void Virtual18();
-    virtual void Virtual19(); virtual void Virtual1a(); virtual void Virtual1b(); virtual void Virtual1c();
-    virtual void Virtual1d(); virtual void Virtual1e(); virtual void Virtual1f(); virtual void Virtual20();
-    virtual void Virtual21(); virtual void Virtual22(); virtual void Virtual23(); virtual void Virtual24();
-    virtual void Virtual25(); virtual void Virtual26(); virtual void Virtual27(); virtual void Virtual28();
-    virtual void Virtual29(); virtual void Virtual2a(); virtual void Virtual2b(); virtual void Virtual2c();
-    virtual void Virtual2d(); virtual void Virtual2e(); virtual void Virtual2f(); virtual void Virtual30();
-    virtual void Virtual31(); virtual void Virtual32(); virtual void Virtual33(); virtual void Virtual34();
-    virtual void Virtual35(); virtual void Virtual36(); virtual void Virtual37(); virtual void Virtual38();
-    virtual void Virtual39(); virtual void Virtual3a(); virtual void Virtual3b(); virtual void Virtual3c();
-    virtual void Virtual3d(); virtual void Virtual3e(); virtual void Virtual3f(); virtual void Virtual40();
-    virtual void Virtual41(); virtual void Virtual42(); virtual void Virtual43(); virtual void Virtual44();
-    virtual void Virtual45(); virtual void Virtual46(); virtual void Virtual47(); virtual void Virtual48();
-    virtual void Virtual49();
-
-    void* sourceFiles;          // 08  container of the files that define or change the form
-    uint32_t formFlags;         // 10
-    uint32_t formID;            // 14
-    uint16_t inGameFormFlags;   // 18
-    uint8_t formType;           // 1a
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
 // src: modding-community layout (its own virtual functions fill slots 4a to c5 of the primary virtual table;
@@ -168,33 +141,8 @@ public:
 
 };
 
-// src: RTTI (MagicTarget: Actor base sub-object at 110, 0x18 bytes)
-// src: modding-community layout (IsInvulnerable in virtual slot 4)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual bool IsInvulnerable() const;
-
-    uint64_t unk08;                         // 08
-    uint64_t unk10;                         // 10
-};
 
 
-// src: RTTI (ActorState: Actor base sub-object at 128, 0x10 bytes)
-// src: modding-community layout (the weapon state is three bits at bit 1 of the second flag word)
-class ActorState
-{
-public:
-    virtual ~ActorState();
-
-
-    uint32_t uiFlags1;                      // 08
-    uint32_t uiFlags2;                      // 0c
-};
 
 // src: PC_PDB_2019 (BSTEventSource<...>, 0x58 bytes; its members are not used here)
 struct ActorEventSource
@@ -212,17 +160,6 @@ struct ActorEventSource
     uint64_t unk50;                         // 50
 };
 
-// src: PC_PDB_2019 (ActorValueStorage, 0x38 bytes; its members are not used here)
-struct ActorValueStorage
-{
-    void* pBaseValues;                      // 00
-    uint64_t unk08;                         // 08
-    uint64_t unk10;                         // 10
-    void* pModifiers;                       // 18
-    uint64_t unk20;                         // 20
-    uint64_t unk28;                         // 28
-    uint64_t unk30;                         // 30
-};
 
 // src: PC_PDB_2019 (Actor: TESObjectREFR at 0, MagicTarget at 110, ActorState at 128, pCombatController at 328)
 
@@ -293,35 +230,6 @@ public:
     uint32_t uiFlags;                       // 43c
 };
 
-// src: PC_PDB_2019 (NiPointer<Actor>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class BSPointerHandleManagerEntry
 {
@@ -602,8 +510,6 @@ class CombatController {
 public:
     bool CheckCombatArea(Actor* actor) const;
 };
-class GameSettingCollection;
-template <class C> class SettingT;
 
 class CombatBehaviorResource {
 public:
@@ -653,15 +559,12 @@ class CombatBehaviorAcquireResource;
 class CombatBehaviorSequence;
 class CombatBehaviorParallel;
 class CombatBehaviorRepeat;
-class CombatBehaviorIdle;
 class CombatBehaviorWaitForCondition;
 class ConditionalChildSelector;
 template <class S> class CombatBehaviorDynamicSelector;
 template <class A, class B> class CombatBehaviorComposite;
-struct OpNot;
 struct OpOr;
 struct OpNotEquals;
-struct OpGreaterThan;
 
 template <class C, class F, class A>
 class CombatBehaviorMemberFunc1 {
@@ -921,10 +824,6 @@ int FormatTextBuffer(char* a_buffer, size_t a_size, const char* a_format, ...);
 // at CombatBehaviorTreeValueNodeT_vftable_OpNotEquals, the vtable installed here).
 extern const void* const CombatBehaviorTreeValueNodeT_vftable_OpNotEquals;
 
-// The actor's state part (single inheritance: its member function pointers are one pointer wide).
-class ActorState
-{
-};
 
 // The two other bases that make the actor a class with multiple inheritance (its member function pointers are a
 // pointer and an adjustment).
@@ -936,9 +835,6 @@ class ActorSecondBase
 {
 };
 
-class Actor : public ActorFirstBase, public ActorSecondBase, public ActorState
-{
-};
 
 // The actor's flying state.
 enum FLY_STATE
@@ -1109,16 +1005,7 @@ int FormatTextBuffer(char* a_buffer, size_t a_size, const char* a_format, ...);
 // at CombatBehaviorTreeValueNodeT_vftable_CombatState_OpOr, the vtable installed here).
 extern const void* const CombatBehaviorTreeValueNodeT_vftable_CombatState_OpOr;
 
-// The combat state (its members are not used here; single inheritance: its member function pointers are one
-// pointer wide).
-class CombatState
-{
-};
 
-// The actor's state part (single inheritance: its member function pointers are one pointer wide).
-class ActorState
-{
-};
 
 // The two other bases that make the actor a class with multiple inheritance (its member function pointers are a
 // pointer and an adjustment).
@@ -1130,9 +1017,6 @@ class ActorSecondBase
 {
 };
 
-class Actor : public ActorFirstBase, public ActorSecondBase, public ActorState
-{
-};
 
 // state.Function(): a const bool member function of the combat state.
 struct StateFlagExpression

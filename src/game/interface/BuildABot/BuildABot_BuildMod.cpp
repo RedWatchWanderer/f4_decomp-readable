@@ -10,15 +10,16 @@
 #include "TESObjectREFR.h"
 #include "Actor.h"
 #include <intrin.h>
+#include "BSExtraData.h"
+#include "shared/HandleManager.h"
+#include "BSTSingletonImplicit.h"
 
 class ActorValueInfo;
-class BSExtraData;
 class BGSObjectInstanceExtra
 {
 public:
     virtual ~BGSObjectInstanceExtra();
 };
-class HandleManager;
 namespace BGSMod { namespace Attachment { class Mod; } }
 
 template <class T1, class T2> struct BSTTuple { T1 first; T2 second; };
@@ -41,11 +42,6 @@ public:
     static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21,5> >& arHandle, NiPointer<T>& arSmartPointer);
 };
 
-template <class T> class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 class ActorValue
 {

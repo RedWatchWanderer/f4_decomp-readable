@@ -1,10 +1,6 @@
 #include "f4_common.h"
+#include "MemoryManager.h"
 
-// The engine's memory manager.  src: shared symbol (?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z)
-class MemoryManager {
-public:
-    void* Allocate(uint64_t auiSize, uint32_t auiAlignment, bool abZero);
-};
 
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 extern "C" int MemoryManager_Instance_uiinitFence;

@@ -12,6 +12,7 @@
 #include <stddef.h>
 #include <stdlib.h>
 #include <xmemory>
+#include "shared/TextBuffer.h"
 
 // @f4 0x1425af820
 namespace ns_bnet_NetString_49_1_1_dtor {
@@ -75,19 +76,6 @@ void* bnet_NetString_48_1_1_ctor(void* apThis)
 // @f4 0x14260aff0
 namespace ns_bnet_NetString_48_1_1_ctor_wchar_t {
 
-// The growing part of the string. Only this has a destructor, so only this is undone when a
-// constructor fails.
-struct TextBuffer
-{
-    TextBuffer() : first(0), last(0), end(0) {}
-    ~TextBuffer();
-
-    void Clear() { last = first; }
-
-    wchar_t* first;
-    wchar_t* last;
-    wchar_t* end;
-};
 
 struct WideFixedString;
 void bnet_impl_detail_FixedString_Append_wchar_t_48_1(WideFixedString* self, const wchar_t* ptr);

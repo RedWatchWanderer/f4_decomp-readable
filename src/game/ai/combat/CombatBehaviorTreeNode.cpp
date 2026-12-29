@@ -9,6 +9,7 @@
 #include "BSTArray.h"
 #include "shared/EntryManager.h"
 #include "shared/ManagedObject.h"
+#include "shared/FixedString.h"
 
 // @f4 0x1410cb7f0
 namespace ns_CombatBehaviorTreeNode_lambda_3763db3e_ctor {
@@ -98,9 +99,6 @@ bool CombatBehaviorTreeNode_lambda_4b841932_operator_call(void* context, Managed
 
 // @f4 0x1410cb900
 namespace ns_CombatBehaviorTreeNode_ctor {
-struct FixedString {
-  const char *data;
-};
 void BSFixedString_ctor(FixedString *);
 
 // src: RTTI identifies the CombatBehaviorTreeNode vtable installed by this constructor.

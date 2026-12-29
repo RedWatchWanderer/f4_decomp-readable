@@ -83,12 +83,6 @@ void hkpRotationalConstraintData_getConstraintInfo(Object* apArg1, void* apArg2)
 
 // @f4 0x141f77750
 namespace ns_hkpRotationalConstraintData_getRuntimeInfo {
-// src: PC_PDB_2019 0x141f77750
-class hkBool {
-public:
-    char m_bool;
-    operator bool() const { return m_bool != 0; }
-};
 
 class hkpConstraintData {
 public:

@@ -1,6 +1,7 @@
 // Functions of bnet/Ugc/RefreshEntitlementRequest in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "shared/Params.h"
 
 // @f4 0x14263fab0
 namespace ns_bnet_Ugc_RefreshEntitlementRequest_ctor {
@@ -33,9 +34,6 @@ struct ArrayView
     ArrayView(const ArrayView&);
 };
 
-struct Params
-{
-};
 
 namespace bnet { namespace Ugc {
 

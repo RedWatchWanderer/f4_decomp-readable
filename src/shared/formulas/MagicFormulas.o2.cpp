@@ -15,6 +15,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
+#include "Setting.h"
 
 // @f4 0x140665b30
 namespace ns_MagicFormulas_lambda_3917b636_operator_call {
@@ -419,19 +420,6 @@ namespace ns_MagicFormulas_GetActorSoulLevel {
 
 // Private stand-ins until include/ has the types.
 
-// src: CommonLibF4 Settings.h (SETTING_VALUE)
-union SETTING_VALUE
-{
-    int8_t c;
-    bool b;
-    float f;
-    uint8_t h;
-    int32_t i;
-    char* s;
-    uint32_t u;
-    uint32_t r;
-    uint32_t a;
-};
 
 // src: RTTI (Setting), members and getters after CommonLibF4 Settings.h
 class Setting

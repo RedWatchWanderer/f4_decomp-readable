@@ -18,6 +18,7 @@
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
 #include "shared/RefBase.h"
+#include "MemoryManager.h"
 
 // @f4 0x140f5d120
 namespace ns_ActorKnowledge_lambda_3917b636_operator_call {
@@ -308,7 +309,6 @@ void ActorKnowledge_ClearDetectionState(HolderAt18* holder)
 
 // @f4 0x140f5d9e0
 namespace ns_ActorKnowledge_LoadGame {
-struct MemoryManager;
 struct SaveStream;
 // Small state block restored by AITimeStamp_LoadGame.
 struct LoadedState
@@ -645,14 +645,6 @@ int ActorKnowledge_lambda_a1a85ba5_operator_call(void* apArg1)
 
 // @f4 0x140f5e4b0
 namespace ns_ActorKnowledge_lambda_d55cf89d_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -1410,19 +1402,6 @@ namespace ns_BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_Remove {
 class DetectionListener : public NiRefObject {
 };
 
-// A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 // BSTArray<NiPointer<DetectionListener>, BSTArrayHeapAllocator>
 struct NiPointerDetectionListenerArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -1457,13 +1436,6 @@ void NiPointerDetectionListenerArray::Remove(uint32_t index, uint32_t count)
 namespace ns_BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_RemoveAt {
 class DetectionListener;
 
-// A counted reference to an object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    T* object;
-};
 
 // Points at one element of a BSTArray.  src: PC_PDB_2019 (class name)
 template <class T>

@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "hkAabb16.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1414f3c00
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -249,7 +250,6 @@ namespace hknpShapeType
 enum Enum : int;
 }
 class hknpShapeSignals;
-class hkcdVertex;
 struct hkcdGsk
 {
     struct Cache;

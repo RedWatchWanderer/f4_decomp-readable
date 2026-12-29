@@ -15,6 +15,10 @@
 #include "BSNonReentrantSpinLock.h"
 #include "BSTSingletonSDM.h"
 #include "Setting.h"
+#include "shared/NiBinaryStream.h"
+#include "BSIntrusiveRefCounted.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
 
 // @f4 0x1427ad130
 namespace ns_BSPrecomputedVisibility_CellVisibilityData_Save {
@@ -39,26 +43,6 @@ namespace NiFile
     };
 }
 
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual bool IsValid() const;
-    virtual void Seek(int aiOffset);
-    virtual unsigned int GetPosition() const;
-    virtual void GetBufferInfo(void* arInfo);
-    virtual unsigned long long DoRead(void* apBuffer, unsigned long long auiBytes);
-    virtual unsigned long long DoWrite(const void* apBuffer, unsigned long long auiBytes);
-
-    unsigned long long Write(const void* apBuffer, unsigned long long auiBytes)
-    {
-        unsigned long long uiWritten = DoWrite(apBuffer, auiBytes);
-        uiAbsoluteCurrentPos += uiWritten;
-        return uiWritten;
-    }
-
-    unsigned long long uiAbsoluteCurrentPos;
-};
 
 class BSFile : public NiBinaryStream
 {
@@ -123,11 +107,6 @@ public:
     void* pUnknown1A8;
 };
 
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;
-};
 
 namespace BSPrecomputedVisibility
 {
@@ -302,7 +281,6 @@ namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_DoQuery {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
 class NiCamera;
-class NiAVObject;
 struct BSTScatterTableDefaultHashPolicy;
 struct BSTObjectArenaScrapAlloc;
 template <class T, class Allocator, unsigned int N> class BSTObjectArena;
@@ -1080,47 +1058,7 @@ struct MemoryContextGuard {
     }
 };
 
-class NiAVObject : public NiRefObject {
-};
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* object = 0) : m_pObject(object) {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject) {
-        T* object = m_pObject;
-        if (object) {
-            object->IncRefCount();
-        }
-        m_pObject = object;
-    }
-
-    ~NiPointer() {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(T* object) {
-        if (m_pObject != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            if (m_pObject) {
-                m_pObject->DecRefCount();
-            }
-            m_pObject = object;
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 struct SpinWait {
     uint32_t uiSleepCount;
@@ -1254,47 +1192,7 @@ struct MemoryContextGuard {
     }
 };
 
-class NiAVObject : public NiRefObject {
-};
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* object = 0) : m_pObject(object) {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject) {
-        T* object = m_pObject;
-        if (object) {
-            object->IncRefCount();
-        }
-        m_pObject = object;
-    }
-
-    ~NiPointer() {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(T* object) {
-        if (m_pObject != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            if (m_pObject) {
-                m_pObject->DecRefCount();
-            }
-            m_pObject = object;
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 struct SpinWait {
     uint32_t uiSleepCount;
@@ -1471,7 +1369,6 @@ template <class T> struct DynamicLockPolicy {
   }
 };
 
-class NiAVObject : public NiRefObject {};
 
 struct DynamicSetTable {
   struct Entry {

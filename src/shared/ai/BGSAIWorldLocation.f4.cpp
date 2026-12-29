@@ -1,6 +1,8 @@
 // Functions of shared/ai/BGSAIWorldLocation in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiPointer.h"
+#include "shared/BSAnimationDBData.h"
 
 // @f4 0x140003b90
 namespace ns_BSResource_Streamer_ConsumeToSchedule_BSStaticTriShapeDB {
@@ -277,11 +279,6 @@ public:
     void* data;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 struct BSTSmartPointerIntrusiveRefCount {
     template <class T>
@@ -493,11 +490,6 @@ public:
     void* data;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 struct BSTSmartPointerIntrusiveRefCount {
     template <class T>
@@ -638,7 +630,6 @@ struct EntryDBTraits {
 
 }  // namespace BSResource
 
-class BSAnimationDBData;
 
 namespace BShkbHkxDB {
 struct DBTraits {
@@ -701,7 +692,6 @@ bool BSResource::EntryDBBase<
 
 // @f4 0x140006150
 namespace ns_BSResource_Streamer_ReleaseRequest_BSAnimationDBData {
-class BSAnimationDBData;
 class BSFixedString {
 public:
     const char* data;
@@ -930,7 +920,6 @@ void BSResource::Streamer<BSResource::TargetHandle, 16384>::ReleaseRequestList(
 
 // @f4 0x140006310
 namespace ns_BSResource_Streamer_ReleaseRequestList_BSAnimationDBData {
-class BSAnimationDBData;
 class BSFixedString {
 public:
     const char* data;

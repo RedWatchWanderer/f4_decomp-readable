@@ -11,6 +11,12 @@
 #include <math.h>
 #include <cmath>
 #include "shared/NiTFlags.h"
+#include "shared/NiQuaternion.h"
+#include "NiPointer.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "shared/NiColorA.h"
+#include "NiPoint3.h"
 
 // @f4 0x141c6b950
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -52,7 +58,6 @@ class NiTimeController;
 class NiExtraDataContainer;
 class NiCollisionObject;
 class NiProperty;
-class NiQuaternion;
 class NiParticleInfo;
 namespace BSSkin
 {
@@ -117,20 +122,6 @@ class NiObject : public NiRefObject
     }
 };
 
-// src: PC_PDB_2019 NiPointer<NiNode>
-template <class T> class NiPointer
-{
-  public:
-    T *m_pObject;
-};
-// src: PC_PDB_2019 NiObjectNET
-class NiObjectNET : public NiObject
-{
-  public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer *pExtra;
-};
 
 extern const __m128 DirectX_g_XMInfinity;
 
@@ -161,21 +152,6 @@ class NiBound
         int m_iRadiusAsInt;
     };
 };
-// src: PC_PDB_2019 NiAVObject
-class NiAVObject : public NiObjectNET
-{
-  public:
-    NiNode *m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiPointer<NiCollisionObject> m_spCollisionObject;
-    NiTFlags<unsigned __int64, NiAVObject> m_uFlags;
-    unsigned __int64 uiUserData;
-    float fFadeAmount;
-    unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel, ucPreviousMeshLODLevel;
-};
 // src: PC_PDB_2019 BSGeometry
 class BSGeometry : public NiAVObject
 {
@@ -199,12 +175,6 @@ class NiParticles : public BSGeometry
 // Only inherited state is needed through the particle-system pointer.
 class NiParticleSystem : public NiParticles
 {
-};
-// src: PC_PDB_2019 NiColorA
-class NiColorA
-{
-  public:
-    float r, g, b, a;
 };
 // src: PC_PDB_2019 NiParticlesData
 class NiParticlesData : public NiObject
@@ -397,16 +367,6 @@ bool NiPSysBoundUpdateModifier::Update(float fTime, NiPSysData *pkData, NiPoint3
 
 // @f4 0x141c6be50
 namespace ns_NiPSysBoundUpdateModifier_UpdateMeshBounds {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-};
 extern const NiPoint3 NiPoint3_ZERO;
 struct NiBound {
   NiPoint3 center;
@@ -510,7 +470,6 @@ class NiTimeController;
 class NiExtraDataContainer;
 class NiCollisionObject;
 class NiProperty;
-class NiQuaternion;
 class NiParticleInfo;
 namespace BSSkin
 {
@@ -588,12 +547,6 @@ class __declspec(align(16)) NiBound
         float m_fRadius;
         int m_iRadiusAsInt;
     };
-};
-// src: PC_PDB_2019 NiColorA
-class NiColorA
-{
-  public:
-    float r, g, b, a;
 };
 // src: PC_PDB_2019 NiParticlesData
 class NiParticlesData : public NiObject

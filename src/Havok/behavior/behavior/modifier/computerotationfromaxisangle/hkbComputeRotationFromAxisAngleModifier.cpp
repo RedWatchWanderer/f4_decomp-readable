@@ -8,6 +8,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "havok_base.h"
 
 // @f4 0x141ece440
 namespace ns_hkbComputeRotationFromAxisAngleModifier_ctor {
@@ -143,9 +144,6 @@ void AxisAngleModifier::modify_impl()
 
 // @f4 0x141ece5e0
 namespace ns_hkbComputeRotationFromAxisAngleModifier_ctor_hkFinishLoadedObjectFlag {
-struct hkFinishLoadedObjectFlag {
-  int m_finishing;
-};
 
 struct hkbNode {
   void* __ptr64 __pvtbl;
@@ -187,13 +185,6 @@ namespace ns_hkbComputeRotationFromAxisAngleModifier_operator_new {
 extern unsigned int hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter's thread-local slot index
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsSlot);
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(unsigned int numBytes);               // +0x08
-    virtual void blockFree(void* memory, unsigned int numBytes);    // +0x10
-};
 
 struct hkMemoryRouter
 {

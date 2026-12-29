@@ -4,6 +4,8 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
+#include "shared/INavmeshSearchFilterSet.h"
+#include "MemoryManager.h"
 
 // @f4 0x142519db0
 namespace ns_INavmeshSearchFilterSet_dtor {
@@ -205,12 +207,6 @@ public:
     float fMaxDistanceSquared;      // 0x08
 };
 
-// src: PC_PDB_2019 (INavmeshSearchFilterSet)
-class INavmeshSearchFilterSet
-{
-public:
-    virtual bool CanCrossEdge(const NavmeshSearchTraversalData& arTraversalData, float& arfInOutCost) = 0;
-};
 
 // src: PC_PDB_2019 (BSNavmeshSearchFilters, 448 bytes)
 class BSNavmeshSearchFilters : public INavmeshSearchFilterSet
@@ -268,7 +264,6 @@ void* BSNavmeshSearchFilters_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x14251a220
 namespace ns_INavmeshSearchFilterSet_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);

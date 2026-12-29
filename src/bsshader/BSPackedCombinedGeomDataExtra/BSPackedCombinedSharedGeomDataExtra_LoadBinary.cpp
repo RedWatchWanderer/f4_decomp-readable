@@ -8,6 +8,7 @@
 #include <new>
 #include <string.h>
 #include <xmmintrin.h>
+#include "shared/BSStreamHeader.h"
 
 struct NiBinaryStream {
     virtual ~NiBinaryStream();
@@ -22,10 +23,6 @@ struct NiBinaryStream {
     template <class T> void readArray(T* data, unsigned count) { read(data, static_cast<unsigned>(count * sizeof(T))); }
 };
 
-struct BSStreamHeader {
-    unsigned uiVersion;
-    char pAuthor[64], pProcessScript[64], pExportScript[64], pMaxFilePath[260];
-};
 
 class NiStream {
 public:

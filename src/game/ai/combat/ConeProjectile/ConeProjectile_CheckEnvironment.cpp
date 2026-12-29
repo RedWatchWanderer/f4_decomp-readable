@@ -4,6 +4,8 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "hknpCollisionTypes.h"
+#include "shared/HandleManager.h"
 extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison_ConeProjectile[16 * 4];
 #include "hkPlanarPrelude.h"
 #include "NiPoint3.h"
@@ -36,13 +38,6 @@ public:
     unsigned int uiFilter;
 };
 
-class hknpShape : public hkReferencedObject {
-public:
-    unsigned short m_flags;
-    unsigned char m_numShapeKeyBits;
-    unsigned char m_dispatchType;
-    float m_convexRadius;
-};
 
 class hknpSphereShape : public hknpShape {
 };
@@ -167,10 +162,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >
-{
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];

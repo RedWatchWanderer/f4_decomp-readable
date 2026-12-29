@@ -8,6 +8,8 @@
 #include "shared/CreatorObject.h"
 #include "shared/FactoryBase.h"
 #include "shared/MovementAgent.h"
+#include "BSFixedString.h"
+#include "MemoryManager.h"
 
 // @f4 0x142548ad0
 namespace ns_MovementHandlerAgentStrafing_ctor {
@@ -109,10 +111,8 @@ void MovementHandlerAgentStrafing_UpdateLargeDelta(MovementHandlerAgentStrafing*
 
 // @f4 0x142548c10
 namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentStrafing {
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class MovementAgent;
 class MovementHandlerAgentStrafing;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
@@ -257,7 +257,6 @@ CreatorObject* AutoRegisterMovementAgentCreator_MovementHandlerAgentStrafing_cto
 
 // @f4 0x142548d90
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementHandlerAgentStrafing {
-class MovementAgent;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -292,13 +291,11 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementHandlerAgentStrafing_Sca
 // @f4 0x142548de0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementHandlerAgentStrafing {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementAgent;
 
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -326,13 +323,11 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 // @f4 0x142548e30
 namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgentStrafing {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementAgent;
 
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -359,7 +354,6 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 
 // @f4 0x142548e80
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementHandlerAgentStrafing {
-class MovementAgent;
 
 // Interface for factory creators producing objects of type T.
 template <class T>

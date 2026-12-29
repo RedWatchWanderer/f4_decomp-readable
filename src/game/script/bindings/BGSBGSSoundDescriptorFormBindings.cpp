@@ -12,6 +12,8 @@
 #include "hkPlanarPrelude.h"
 #include "shared/ManagedObject.h"
 #include "shared/Sink.h"
+#include "NiAVObject.h"
+#include "Setting.h"
 
 // @f4 0x14144d420
 namespace ns_BGSBGSSoundDescriptorFormBindings_lambda_3763db3e_ctor {
@@ -73,9 +75,7 @@ public:
     void* data;
 };
 
-class NiAVObject;
 class BGSSoundDescriptorForm;
-class TESForm;
 
 class BSISoundDescriptor {
 public:
@@ -1574,15 +1574,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSBGSSoundDescriptorFormBindings(
 
 // @f4 0x142adcfc0
 namespace ns_init_GameScript_bScriptSoundsEnabled {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton

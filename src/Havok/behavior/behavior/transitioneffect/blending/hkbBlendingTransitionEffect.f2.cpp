@@ -6,14 +6,6 @@
 
 // @f4 0x141ecca80
 namespace ns_hkbBlendingTransitionEffect_isDone {
-// A four-component vector, as Havok stores it.
-struct hkVector4f
-{
-    float x;
-    float y;
-    float z;
-    float w;
-};
 
 // src: PC_PDB_2019 0x141ecca80 (Havok/Behavior/Behavior/TransitionEffect/Blending/hkbBlendingTransitionEffect.cpp)
 class hkbBlendingTransitionEffect

@@ -3,13 +3,13 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "shared/NiQuaternion.h"
+#include "shared/NiColorA.h"
+#include "NiPointer.h"
 
 class NiAVObject;
 class NiNode;
-class NiQuaternion;
-class NiColorA;
 class NiParticleInfo;
-template<class T> class NiPointer { T* m_pObject; };
 template<class T> class NiTNewInterface;
 template<class T> class NiTMallocInterface;
 

@@ -2,6 +2,9 @@
 #include "Setting.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableBase.h"
 
 // Files the thread's allocations under a memory context for its scope.
 class ScopedMemoryContext
@@ -27,9 +30,7 @@ public:
 
 extern const char BSTScatterTableKernel_deadbeef_SimpleValue[];   // the scatter tables' end-of-chain sentinel
 
-struct BSTScatterTableDefaultKVStorage;
 template <class Key> struct BSTScatterTableDefaultHashPolicy;
-template <class Key, class Value, class Storage> struct BSTScatterTableEntry;
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int MinSize> struct BSTScatterTableTraits;
 
 // src: PC_PDB_2019 (BSTScatterTableScrapAllocator<Entry>: the thread's scrap heap, then the entries)
@@ -43,8 +44,6 @@ public:
     Entry* pEntries;    // 0x08
 };
 
-template <class Traits>
-class BSTScatterTableBase;
 
 template <class Key, class Value> class BSTScrapHashMap;
 

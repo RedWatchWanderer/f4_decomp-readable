@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSPathingLocation.h"
 
 // @f4 0x140f24590
 namespace ns_CharacterCollisionHandler_HandleCharacterCollision {
@@ -15,7 +16,6 @@ class Actor;
 class bhkCharacterController;
 class MovementMessage;
 class NiPoint3;
-class BSPathingLocation;
 
 namespace BSStringPool
 {

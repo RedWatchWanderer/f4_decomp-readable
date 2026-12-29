@@ -4,6 +4,7 @@
 #include <new>
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #include "BSScrapArray.h"
+#include "shared/BSAudio.h"
 
 // A scrap-heap block of a BSTArray.  src: RTTI (class key)
 
@@ -22,7 +23,6 @@ public:
     struct Resolution;
 };
 
-class BSAudio;
 extern BSAudio& BSAudioManager_QInstance() throw();
 extern bool BSAudioManager_GetSoundHandleFromResolution(BSAudio* self, BSSoundHandle& arHandle, const BSISoundDescriptor::Resolution& arRes, unsigned int auiUsageFlags) throw();
 

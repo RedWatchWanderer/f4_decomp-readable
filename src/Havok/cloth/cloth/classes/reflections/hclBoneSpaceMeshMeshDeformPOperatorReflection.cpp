@@ -1,6 +1,7 @@
 // Functions of Havok/cloth/cloth/classes/reflections/hclBoneSpaceMeshMeshDeformPOperatorReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
+#include "havok_base.h"
 
 // @f4 0x141df7410
 namespace ns_cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPOperator {
@@ -88,13 +89,6 @@ void hkArray_hclBoneSpaceDeformer_LocalBlockP_hkContainerHeapAllocator_dtor(hkAr
 
 // @f4 0x141df7550
 namespace ns_hkArray_dtor_hclBoneSpaceDeformer_LocalBlockUnpackedP {
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
 struct hkArray48 {
@@ -267,13 +261,6 @@ void hkArray::hkArrayBase_hclBoneSpaceDeformer_LocalBlockP_clearAndDeallocate(Me
 
 // @f4 0x141df76f0
 namespace ns_hkArrayBase_hclBoneSpaceDeformer_LocalBlockUnpackedP_clearAndDeallocate {
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 struct hkArray48 {
     void* m_data;
     int32_t m_size;

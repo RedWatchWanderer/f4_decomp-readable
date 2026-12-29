@@ -26,6 +26,7 @@
 #include <float.h>
 #include "shared/HandleManager.h"
 #include "shared/IProcedureTreeExecState.h"
+#include "SEX.h"
 
 // @f4 0x1406f46d0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -58,7 +59,6 @@ public:
     BSPointerHandle(const BSPointerHandle& aRhs) { this->iBits = aRhs.iBits; }
 };
 
-enum SEX { SEX_MALE = 0, SEX_FEMALE = 1 };
 
 namespace BGSSandbox
 {

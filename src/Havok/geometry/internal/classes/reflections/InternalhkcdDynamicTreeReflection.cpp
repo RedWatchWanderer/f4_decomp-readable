@@ -5,6 +5,7 @@
 #include <windows.h>
 #include <stdint.h>
 #include "shared/AllocatorVtable.h"
+#include "shared/hkArr.h"
 
 // @f4 0x141a5e840
 namespace ns_finishLoadedObjecthkcdDynamicTreeDefaultTree32Storage {
@@ -1180,11 +1181,6 @@ struct TlsBlock {
     TlsAlloc* alloc58;
 };
 
-struct hkArr {
-    void* data;
-    uint32_t size;
-    uint32_t capAndFlags;
-};
 
 hkArr* target(hkArr* self, uint32_t flags) {
     uint32_t cap = self->capAndFlags;

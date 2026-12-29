@@ -5,14 +5,10 @@
 #include <intrin.h>
 #include <math.h>
 #include <new>
+#include "shared/RefCounted.h"
 
 // @f4 0x1423e0d00
 namespace ns_Scaleform_Ptr_Scaleform_Render_Text_ImageDesc_operator_assign_HTMLImageTagDesc {
-struct RefCounted
-{
-    uint8_t unknown000[8];
-    int32_t refCount;
-};
 
 struct Holder
 {

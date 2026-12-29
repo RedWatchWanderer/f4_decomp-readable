@@ -22,6 +22,10 @@
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "NiAVObject.h"
 
 // @f4 0x140fc3090
 namespace ns_MissileProjectile_lambda_3917b636_operator_call {
@@ -60,23 +64,10 @@ bool MissileProjectile_lambda_4b841932_operator_call(void* context, ManagedObjec
 namespace ns_MissileProjectile_ctor {
 // src: PC_PDB_2019 0x140fc3130
 
-class BSHandleRefObject : public NiRefObject {};
-template<class Event> class BSTEventSink { public: virtual ~BSTEventSink(); virtual int ProcessEvent(const Event&, void*); };
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
-class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject,
-    public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>,
-    public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder,
-    public IKeywordFormBase, public ActorValueOwner
-{
-public:
-    char pad_0060[0x110 - 0x60];
-};
 
 class Projectile : public TESObjectREFR
 {
@@ -123,47 +114,11 @@ struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 struct BGSInventoryListEvent { struct Event; };
 
-class TESForm
-{
-public:
-    virtual void FormSlot0() = 0;
-    char pad08[0x1a - 8];
-    uint8_t formType;                   // 0x1a
-    char pad1b[0x20 - 0x1b];
-};
 
-class BSHandleRefObject
-{
-public:
-    virtual void RefSlot0() = 0;
-    uint32_t refCount;                  // 0x28
-    uint32_t pad2c;
-};
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual void SinkSlot0() = 0;
-};
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual void HolderSlot0() = 0;
-};
 
-class IKeywordFormBase
-{
-public:
-    virtual void KeywordSlot0() = 0;
-};
 
-class ActorValueOwner
-{
-public:
-    virtual void ValueSlot0() = 0;
-};
 
 class Projectile_dtor_ : public TESForm, public BSHandleRefObject,
     public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>,
@@ -539,7 +494,6 @@ void Reference::MissileProjectile_Process3D()
 namespace ns_MissileProjectile_InitHavok {
 // src: PC_PDB_2019 0x140fc4320
 
-class NiAVObject;
 
 class bhkNPCollisionObject
 {
@@ -1063,20 +1017,6 @@ public:
 
 class bhkNPCollisionObject;
 
-struct BSHandleRefObject
-{
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    volatile long refCount;
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-        {
-            DeleteThis();
-        }
-    }
-};
 
 class TESObjectREFR
 {
@@ -1416,14 +1356,6 @@ int MissileProjectile_lambda_3550a7cf_operator_call(void* apArg1)
 
 // @f4 0x140fc67d0
 namespace ns_MissileProjectile_lambda_ef89354e_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 

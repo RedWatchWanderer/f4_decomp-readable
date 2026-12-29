@@ -10,11 +10,6 @@
 namespace ns_hknpMalleableConstraintData_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141f93440
 
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_finishing;
-};
 
 class hkBool
 {

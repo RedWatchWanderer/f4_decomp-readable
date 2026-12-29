@@ -18,6 +18,7 @@
 #include "Setting.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
+#include "NiObjectNET.h"
 
 // @f4 0x140d3ab00
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -41,12 +42,6 @@ class NiCamera;
 class NiNode;
 class NiTimeController;
 
-class NiObjectNET : public NiObject {
-public:
-    BSFixedString m_kName;                         // 0x10
-    NiPointer<NiTimeController> m_spControllers;   // 0x18
-    void *m_pkExtraDataContainer;                  // 0x20
-};
 
 class NiUpdateData {
 public:

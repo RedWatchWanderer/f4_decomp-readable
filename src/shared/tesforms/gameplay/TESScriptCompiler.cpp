@@ -25,6 +25,11 @@
 #include "shared/MatchContext.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/PointerList.h"
+#include "shared/EffectSetting.h"
+#include "TESForm.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "ENUM_FORM_ID.h"
+#include "CHUNK_ID.h"
 
 // @f4 0x1404e7250
 namespace ns_TESScriptCompiler_lambda_3917b636_operator_call {
@@ -731,9 +736,6 @@ class TESActorBase : public TESObject
 {
 };
 
-class EffectSetting : public TESForm
-{
-};
 
 class TESPackage : public TESForm
 {
@@ -2377,7 +2379,6 @@ extern const char str_Script_command_s_not_found[]; // format for the command-no
 extern const char str_Syntax_Error_Missing_script_name[]; // format for the missing script name error
 extern const char str_Syntax_Error_No_condition_specified_for[]; // format for the empty script name error
 
-class TESForm;
 class Script;
 class ScriptVariable;
 struct SCRIPT_REFERENCED_OBJECT;
@@ -2386,7 +2387,6 @@ enum SCRIPT_OUTPUT {}; // src: PC_PDB_2019 0x1404ec590
 enum SCRIPT_ERROR {};
 enum COMPILER_NAME {};
 
-class DynamicMemoryManagementPol {};
 
 template <class T, int Length, class Policy>
 class BSStringT
@@ -3300,73 +3300,14 @@ char ScriptCompiler_GetFunction(SCRIPT_WORD *apWord) // ScriptCompiler::GetFunct
 
 // @f4 0x1404ed510
 namespace ns_ScriptCompiler_GetNextWord {
-class TESForm;
 class TESFile;
 class TBO_InstanceData;
 class BGSSaveFormBuffer;
 class BGSLoadFormBuffer;
-class BSFixedString;
 struct FORM;
 struct FORM_GROUP;
-enum ENUM_FORM_ID : unsigned char;
-enum CHUNK_ID : unsigned;
 template<class K, class V> class BSTHashMap;
 
-class TESForm : public BaseFormComponent {
-public:
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual bool Load(TESFile* a_file);
-    virtual bool LoadPartial(TESFile* a_file);
-    virtual bool LoadEdit(TESFile* a_file);
-    virtual TESForm* CreateDuplicateForm(bool a_createEditorID, BSTHashMap<TESForm*, TESForm*>* a_copyMap);
-    virtual bool AddChange(uint32_t a_changeFlags);
-    virtual void RemoveChange(uint32_t a_changeFlags);
-    virtual bool FindInFileFast(TESFile* a_file);
-    virtual bool CheckSaveGame(BGSSaveFormBuffer* a_saveGameBuffer) const;
-    virtual void SaveGame(BGSSaveFormBuffer* a_saveGameBuffer);
-    virtual void LoadGame(BGSLoadFormBuffer* a_loadGameBuffer);
-    virtual void InitLoadGame(BGSLoadFormBuffer* a_loadGameBuffer);
-    virtual void FinishLoadGame(BGSLoadFormBuffer* a_loadGameBuffer);
-    virtual void Revert(BGSLoadFormBuffer* a_loadGameBuffer);
-    virtual void InitItemImpl();
-    virtual TESFile* GetRevertFile() const;
-    virtual TESFile* GetDescriptionOwnerFile() const;
-    virtual ENUM_FORM_ID GetSavedFormType() const;
-    virtual void GetFormDetailedString(char* a_dest, uint32_t a_size) const;
-    virtual bool GetKnown() const;
-    virtual bool GetRandomAnim() const;
-    virtual bool GetPlayable(const TBO_InstanceData* a_data) const;
-    virtual bool IsHeadingMarker() const;
-    virtual bool IsHeadtrackMarker() const;
-    virtual bool GetDangerous() const;
-    virtual bool QHasCurrents() const;
-    virtual bool GetObstacle() const;
-    virtual bool QIsLODLandObject() const;
-    virtual bool GetOnLocalMap() const;
-    virtual bool GetMustUpdate() const;
-    virtual void SetOnLocalMap(bool a_val);
-    virtual bool GetIgnoredBySandbox() const;
-    virtual void SetDelete(bool a_deleted);
-    virtual void SetAltered(bool a_altered);
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound(TESFile* a_file);
-    virtual void SavePreviewTransform(CHUNK_ID);
-    virtual void LoadPreviewTransform(TESFile* a_file);
-    virtual bool IsBoundObject() const;
-    virtual bool IsObject() const;
-    virtual bool IsMagicItem() const;
-    virtual bool IsWater() const;
-    virtual TESObjectREFR* IsReference();
-    virtual const TESObjectREFR* IsReference() const;
-    virtual uint32_t GetRefCount() const;
-    virtual const char* GetTextForParsedSubTag(const BSFixedString& a_subTag) const;
-    virtual void Copy(TESForm* a_copy);
-    virtual bool BelongsInGroup(FORM* a_groupFORM, bool a_allowParentGroups, bool a_currentOnly);
-    virtual void CreateGroupData(FORM* a_outGroupFORM, FORM_GROUP* a_parentGroup);
-    virtual uint32_t GetFormEditorIDLength() const;
-    virtual const char* GetFormEditorID() const;
-};
 class TESQuest : public TESForm {};
 
 struct ScriptToken {

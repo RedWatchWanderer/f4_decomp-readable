@@ -5,6 +5,7 @@
 #include "havok_base.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141659a30
 namespace ns_hknpShapeInstance_setShape {
@@ -13,52 +14,6 @@ namespace ns_hknpShapeInstance_setShape {
 // takes a reference on the new shape, releases the old one, and keeps the value the shape reports (virtual slot 5)
 // in the w lane of the transform's third column, encoded as a 24-bit int (| 0x3f000000).
 
-// src: Havok (hkReferencedObject, reduced: 16-bit reference count in the low half of the word at +8, memory size
-// and flags in the high half; a size of 0 marks an object that is never freed)
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void __first_virtual_table_function__();
-    virtual const void* getClassType() const;
-    virtual void deleteThisReferencedObject() const;   // slot 3
-
-    void addReference() const
-    {
-        if (m_memSizeAndFlags != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_countAndSize;
-                newValue = ((oldValue + 1) ^ oldValue) & 0xffff ^ oldValue;
-            } while (_InterlockedCompareExchange(&m_countAndSize, newValue, oldValue) != oldValue);
-        }
-    }
-
-    void removeReference() const
-    {
-        if (m_memSizeAndFlags != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_countAndSize;
-                newValue = ((oldValue - 1) ^ oldValue) & 0xffff ^ oldValue;
-            } while (_InterlockedCompareExchange(&m_countAndSize, newValue, oldValue) != oldValue);
-            if ((short)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union
-    {
-        mutable volatile long m_countAndSize;   // 08
-        struct
-        {
-            short m_referenceCount;             // 08
-            unsigned short m_memSizeAndFlags;   // 0a
-        };
-    };
-};
 
 // src: Havok (hknpShape, reduced)
 class hknpShape : public hkReferencedObject
@@ -69,43 +24,8 @@ public:
     virtual int getInstanceValue() const;
 };
 
-// src: Havok (hkRefPtr<T>)
-template <class T>
-class hkRefPtr
-{
-public:
-    __forceinline hkRefPtr& operator=(T* p)
-    {
-        if (p)
-            p->addReference();
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = p;
-        return *this;
-    }
 
-    T* m_pntr;
-};
 
-// src: Havok (hkVector4f, reduced)
-struct hkVector4f
-{
-    void setInt24W(int value)
-    {
-        reinterpret_cast<int*>(m_quad)[3] = value | 0x3f000000;
-    }
-
-    float m_quad[4];
-};
-
-// src: Havok (hkTransformf, reduced)
-struct hkTransformf
-{
-    hkVector4f& getColumn(int i) { return m_rotation[i]; }
-
-    hkVector4f m_rotation[3];   // 00
-    hkVector4f m_translation;   // 30
-};
 
 // src: PC_PDB_2019 (hknpShapeInstance)
 struct hknpShapeInstance
@@ -158,23 +78,6 @@ namespace ns_hknpShapeInstance_setScale {
 
 extern "C" const __m128 g_vectorfConstants_3_m128_f32_0;
 
-class hkVector4f {
-public:
-    __m128 m_quad;
-
-    __forceinline void setXYZ_W(const hkVector4f& xyz, const hkVector4f& w) {
-        __m128 unpck = _mm_unpackhi_ps(xyz.m_quad, w.m_quad);
-        m_quad = _mm_shuffle_ps(xyz.m_quad, unpck, 0xc4);
-    }
-
-    __forceinline int getInt24W() const {
-        return (reinterpret_cast<const unsigned int*>(this))[3] & 0xc0ffffff;
-    }
-
-    __forceinline void setInt24W(int value) {
-        (reinterpret_cast<unsigned int*>(this))[3] = value | 0x3f000000;
-    }
-};
 
 class hknpShape {
 public:
@@ -290,12 +193,7 @@ void hknpShapeInstance::getFullTransformInverse(hkTransformf& transformOut) cons
 
 // @f4 0x141659d20
 namespace ns_hknpShapeInstance_calculateAabb {
-struct hknpShapeType
-{
-    enum Enum : int;
-};
 
-class hkcdVertex : public hkVector4f {};
 class hkRefCountedProperties;
 class hknpShapeSignals;
 class hknpConvexShape;
@@ -401,48 +299,6 @@ void hknpShapeInstance::calculateAabb(hkAabb& aabb) const
 
 // @f4 0x141659ea0
 namespace ns_hkRefPtr_hknpShape_operator_assign_hknpShapeInstance {
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void calcContentStatistics();
-    virtual void getClassType();
-    virtual void deleteObj();
-
-    union {
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        long m_memSizeAndRefCount;
-    };
-
-    void addReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal + 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-        }
-    }
-
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(newVal) == 0) {
-                const_cast<hkReferencedObject*>(this)->deleteObj();
-            }
-        }
-    }
-};
 
 class Obj : public hkReferencedObject {};
 

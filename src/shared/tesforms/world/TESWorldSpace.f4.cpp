@@ -22,6 +22,16 @@
 #include "NiPointer.h"
 #include <float.h>
 #include "shared/FormFactoryBase.h"
+#include "TESObjectREFR.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "BSHandleRefObject.h"
+#include "shared/HandleManager.h"
+#include "OBJ_REFR.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
 
 // @f4 0x140490b10
 namespace ns_TESWorldSpace_CreateDuplicateForm {
@@ -252,14 +262,6 @@ TESForm* TESWorldSpace::CreateDuplicateForm(bool abCreateEditorID, BSTHashMap<TE
 namespace ns_TESWorldSpace_InitItemImpl {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
-class TESObjectREFR;
-class BSTObjectArenaScrapAllocBase
-{
-    void* scrapHeap;
-
-  public:
-    BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase
 {
 };
@@ -694,11 +696,6 @@ namespace ns_TESWorldSpace_ClearSharableData {
 // src: PC_PDB_2019 0x1404937f0
 // Shared/TESForms/World/TESWorldSpace.cpp
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class BSFixedString
 {
@@ -739,15 +736,6 @@ public:
     BSFixedString name;  // 0x08
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t unk08;  // 0x08
-    uint64_t unk10;  // 0x10
-    uint64_t unk18;  // 0x18
-};
 
 struct WORLD_MAP_DATA
 {
@@ -1148,21 +1136,6 @@ public:
     BSMultiBound* pMultiBound;
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedExchangeAdd(&uiRefCount, -1) - 1;
-        if ((count & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long uiRefCount;
-};
 
 class TESObjectREFR
 {
@@ -1220,7 +1193,6 @@ public:
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {};
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -1679,11 +1651,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -1885,11 +1852,6 @@ public:
 __declspec(align(16)) class NiPoint3A : public NiPoint3 {
 };
 
-class OBJ_REFR {
-public:
-    NiPoint3A Angle;
-    NiPoint3A Location;
-};
 
 class TESObjectREFR : public TESForm {
 public:
@@ -2008,14 +1970,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& aruiCRC, unsigned int auiData, unsigned int auiSeed);
 }
 
-template <class T>
-class NiPointer
-{
-public:
-    bool operator==(const T* apObject) const { return pObject == apObject; }
-
-    T* pObject;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -2206,41 +2160,9 @@ struct MemoryContextScope
     int iOld;
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-    long uiRefCount;
-};
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    char pad08[0x20 - 0x08];
-};
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* m_pObject;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -2274,10 +2196,7 @@ namespace BSContainer
     class HashMapDeleter {};
 }
 
-struct BSTScatterTableDefaultKVStorage {};
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
-template <class K, class V, class S> struct BSTScatterTableEntry {};
-template <class E> struct BSTScatterTableHeapAllocator {};
 template <class K, class V, class S, class H, class A, unsigned int N> struct BSTScatterTableTraits {};
 
 class TESWorldSpace;
@@ -2341,22 +2260,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    unsigned int DecRefCount()
-    {
-        unsigned int count = _InterlockedDecrement(&refCount);
-        if (!(count & 0x3ff))
-            DeleteThis();
-        return count;
-    }
-
-    long refCount;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -2565,13 +2468,6 @@ public:
 
 class TESObjectCELL;
 
-struct OBJ_REFR {
-    NiPoint3 Angle;
-    float fAnglePad;
-    NiPoint3 Location;
-    float fLocationPad;
-    void* pObjectReference;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -3123,31 +3019,7 @@ public:
     const T& operator[](uint32_t index) const { return static_cast<const T*>(this->data)[index]; }
 };
 
-// Base of the engine's intrusively counted objects.  src: PC_PDB_2019 (class name)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    long refCount;
-};
-
-// A counted object that can be reached through a handle; the low 10 bits of the count are references.
-// src: PC_PDB_2019 (class name)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    void DecRefCount()
-    {
-        long newRefCount = _InterlockedDecrement(&refCount);
-        if ((newRefCount & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 // Base of every game object.  src: PC_PDB_2019 (class name)
 class TESForm
@@ -3197,30 +3069,6 @@ public:
     TESBoundObject* baseObject;
 };
 
-// A counted reference.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* other) : object(other)
-    {
-        if (object) {
-            object->IncRefCount();
-        }
-    }
-
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    operator T*() const { return object; }
-    T* operator->() const { return object; }
-
-    T* object;
-};
 
 // Base object of the reference is the first dragon marker default object.  src: reasoned description
 bool TESObjectREFR_IsDragonLandMarker(TESObjectREFR* ref);
@@ -3423,23 +3271,7 @@ public:
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*> pSinksA;
-    BSTArray<BSTEventSink<Event>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
 

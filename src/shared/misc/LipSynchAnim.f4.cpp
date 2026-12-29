@@ -3,6 +3,7 @@
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1401d6300
 namespace ns_LipSynchAnim_SaveToFile_BSOStream {
@@ -870,11 +871,6 @@ public:
     void* data;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 struct BSTSmartPointerIntrusiveRefCount {
     template <class T>

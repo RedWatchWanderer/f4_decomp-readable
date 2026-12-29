@@ -6,6 +6,8 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "shared/ManagedObject.h"
+#include "TESForm.h"
+#include "OBJ_REFR.h"
 
 // @f4 0x141246010
 namespace ns_FurnitureCameraState_lambda_3917b636_operator_call {
@@ -693,7 +695,6 @@ extern SettingT<INISettingCollection> fWorkbenchCameraTranslateX_G;
 extern SettingT<INISettingCollection> fWorkbenchCameraTranslateY_G;
 extern SettingT<INISettingCollection> fWorkbenchCameraTranslateZ_G;
 
-class TESForm;
 class TESObjectREFR;
 
 class TESFurniture {
@@ -701,11 +702,6 @@ public:
     bool IsWorkbench(const TESObjectREFR* furniture) const;
 };
 
-struct OBJ_REFR {
-    __declspec(align(16)) NiPoint3 angle;
-    __declspec(align(16)) NiPoint3 location;
-    TESForm* pObjectReference;
-};
 
 class TESObjectREFR {
 public:

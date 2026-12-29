@@ -1,6 +1,8 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSTArray_inst.h"
+#include "ActorValue.h"
+#include "BSTSingletonImplicit.h"
 
 class ActorValueInfo;
 class EffectItem;
@@ -130,23 +132,8 @@ class EnchantmentItem : public MagicItem
 {
 };
 
-class ActorValue;
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
-class ActorValue : public BSTSingletonImplicit<ActorValue>
-{
-public:
-    unsigned char pad_000[0xd8];
-    ActorValueInfo* pHEALTH;
-    unsigned char pad_0e0[0x1d0 - 0xe0];
-    ActorValueInfo* pRADS;
-};
 
 class EffectSetting : public TESForm
 {

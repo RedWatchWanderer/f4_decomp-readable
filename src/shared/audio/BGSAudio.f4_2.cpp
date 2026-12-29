@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x140831260
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -16,16 +17,6 @@ enum ForEachResult {
 };
 }
 
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item = 0) : current(item) {}
-    T& operator*() const { return *current; }
-    BSTArrayIterator& operator++() { ++current; return *this; }
-    bool operator!=(const BSTArrayIterator& other) const { return current != other.current; }
-private:
-    T* current;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {

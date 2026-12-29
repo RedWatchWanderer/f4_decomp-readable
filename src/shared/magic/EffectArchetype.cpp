@@ -6,6 +6,8 @@
 #include <intrin.h>
 #include "shared/ManagedObject.h"
 #include "shared/PolymorphicObject.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
 
 // @f4 0x14006c380
 namespace ns_EffectArchetypes_GetArchetypeName {
@@ -258,7 +260,6 @@ namespace EffectArchetypes
 namespace ns_EffectArchetypes_MainStatusHandler_dtor {
 namespace EffectArchetypes { class MainStatusHandler { public: virtual ~MainStatusHandler() {} }; }
 namespace MainStatus { struct StageEvent {}; }
-template<class T> class BSTEventSink { public: virtual ~BSTEventSink() {} };
 void MainStatus_UnregisterForStageEvents(void*);
 
 typedef BSTEventSink<MainStatus::StageEvent> Sink;
@@ -340,12 +341,6 @@ struct StageEvent {
     uint32_t stage;
 };
 }
-template<class Event> class BSTEventSource;
-template<class Event> class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual uint32_t ProcessEvent(const Event* event, BSTEventSource<Event>* source) = 0;
-};
 namespace EffectArchetypes {
 class MainStatusHandler : public BSTEventSink<MainStatus::StageEvent> {
 public:

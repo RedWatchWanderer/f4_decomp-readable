@@ -12,6 +12,10 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "hkbContext.h"
+#include "hkbGeneratorOutput.h"
+#include "shared/hkbProjectData.h"
+#include "shared/hkbSpatialQueryInterface.h"
 
 // @f4 0x1419b7f90
 namespace ns_hkbAttachmentSceneModifier_ctor {
@@ -40,20 +44,6 @@ Object* hkbAttachmentSceneModifier_ctor(Object* apArg1)
 namespace ns_hkbAttachmentSceneModifier_modify {
 // src: PC_PDB_2019 0x1419b7fc0
 
-template<class T>
-class hkArray
-{
-public:
-    int getSize() const
-    {
-        return m_size;
-    }
-
-private:
-    T *m_data;       // 0x00
-    int m_size;      // 0x08
-    int m_capacity;  // 0x0c
-};
 
 struct hkbSceneCharacters
 {
@@ -119,20 +109,6 @@ Object* hkbAttachmentFixupSceneModifier_ctor(Object* apArg1)
 namespace ns_hkbAttachmentFixupSceneModifier_modify {
 // src: PC_PDB_2019 0x1419b8020
 
-template<class T>
-class hkArray
-{
-public:
-    int getSize() const
-    {
-        return m_size;
-    }
-
-private:
-    T *m_data;       // 0x00
-    int m_size;      // 0x08
-    int m_capacity;  // 0x0c
-};
 
 struct hkbSceneCharacters
 {
@@ -570,8 +546,6 @@ private:
     char* m_capacityMinusCommandSize;
 };
 
-class hkbContext;
-class hkbGeneratorOutput;
 class hkbRagdollDriver;
 class hkbRagdollInterface;
 class hkbCharacterControllerDriver;
@@ -579,9 +553,7 @@ class hkbHandIkDriver;
 class hkbDockingDriver;
 class hkbCharacterSetup;
 class hkbBehaviorGraph;
-class hkbProjectData;
 class hkbAnimationBindingSet;
-class hkbSpatialQueryInterface;
 
 class hkbFootIkDriver {
 public:
@@ -692,8 +664,6 @@ private:
 };
 
 class hkbCharacter;
-class hkbContext;
-class hkbGeneratorOutput;
 class hkbRagdollDriver;
 class hkbRagdollInterface;
 class hkbCharacterControllerDriver;
@@ -868,15 +838,6 @@ namespace ns_hkbDockingSceneModifier_modify {
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-// src: Havok (HK_THREAD_LOCAL on Windows: a TLS slot read with TlsGetValue)
-template <class T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(__int64)TlsGetValue(m_slotID); }
-
-    unsigned long m_slotID;
-};
 
 class hkMonitorStream;
 // hkMonitorStream__m_instance
@@ -922,21 +883,7 @@ public:
     char* m_capacityMinus16;    // 18
 };
 
-// src: Havok (hkArray<T>)
-template <class T>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    T& operator[](int i) { return m_data[i]; }
 
-    T* m_data;                  // 00
-    int m_size;                 // 08
-    int m_capacityAndFlags;     // 0C
-};
-
-class hkbContext;
-class hkbGeneratorOutput;
 
 // src: PC_PDB_2019 (hkbDockingDriver)
 class hkbDockingDriver

@@ -8,45 +8,12 @@
 #include "BSTArray.h"
 #include <math.h>
 #include "NiPoint3.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x14252b0d0
 namespace ns_BSNavmeshRaycast_Cast_FlaggedPreferredTrianglesArePreferredFunctor {
-// A point or vector in game space.  src: modding community (Buffout 4 PDB)
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-
-    NiPoint3 operator+(const NiPoint3& other) const { return NiPoint3(x + other.x, y + other.y, z + other.z); }
-    NiPoint3 operator-(const NiPoint3& other) const { return NiPoint3(x - other.x, y - other.y, z - other.z); }
-    NiPoint3 operator*(float scale) const { return NiPoint3(x * scale, y * scale, z * scale); }
-    NiPoint3& operator+=(const NiPoint3& other)
-    {
-        x += other.x;
-        y += other.y;
-        z += other.z;
-        return *this;
-    }
-    NiPoint3& operator*=(float scale)
-    {
-        x *= scale;
-        y *= scale;
-        z *= scale;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // One navmesh triangle: its three vertex indices and the triangles across its three edges.
 struct BSNavmeshTriangle {
@@ -714,10 +681,7 @@ struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
     NiPoint3 Location;
 };
 
-struct BSTScatterTableDefaultKVStorage;
 template<class Key> struct BSTScatterTableDefaultHashPolicy;
-template<class Key, class Value, class Storage> struct BSTScatterTableEntry;
-template<class Entry> struct BSTScatterTableHeapAllocator;
 template<class Key, class Value, class Storage, class Hash, class Allocator, int Alignment>
 struct BSTScatterTableTraits;
 template<class Traits> class BSTScatterTableBase {

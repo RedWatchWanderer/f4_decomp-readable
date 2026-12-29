@@ -5,29 +5,14 @@
 #include <new>
 #include "shared/BSShader.h"
 #include "shared/ImageSpaceEffectParam.h"
+#include "shared/NiTPrimitiveArray.h"
+#include "MemoryManager.h"
 
 // @f4 0x1428731b0
 namespace ns_ImageSpaceEffectScalableAmbientObscurance_Render {
-// Gamebryo's NiTArray (vtable, base, max, size, used count, grow-by).  src: PC_PDB_2019 (class name)
-template <class T>
-class NiTPrimitiveArray {
-public:
-    virtual ~NiTPrimitiveArray();
-
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
 
 class BSTriShape;
 
-// src: PC_PDB_2019 (class name)
-class ImageSpaceEffectParam {
-public:
-    virtual ~ImageSpaceEffectParam();
-};
 
 // src: PC_PDB_2019 (class name)
 class ImageSpaceShaderParam : public ImageSpaceEffectParam {
@@ -112,7 +97,6 @@ void ImageSpaceEffectScalableAmbientObscurance::Render(BSTriShape* apGeometry, I
 
 // @f4 0x142873300
 namespace ns_ImageSpaceEffectScalableAmbientObscurance_ActivateEditorMode {
-class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char*, unsigned*);

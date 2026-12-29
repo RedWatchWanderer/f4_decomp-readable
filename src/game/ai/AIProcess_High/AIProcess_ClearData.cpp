@@ -2,6 +2,7 @@
 #include "MemoryManager.h"
 #include "BSPointerHandle.h"
 #include <intrin.h>
+#include "TESObjectREFR.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -14,7 +15,6 @@ inline void operator delete(void* apPtr)
 // stand-in types; untouched ranges are gaps named by their offset)
 
 class TESBoundObject;
-class TESObjectREFR;
 
 // src: PDB 1.10.155 (base class, member, IncRef and DecRef)
 struct BSIntrusiveRefCounted

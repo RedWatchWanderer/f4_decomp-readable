@@ -1,5 +1,6 @@
 // Functions of Havok/behavior/behavior/classes/reflections/hkbFootIkDriverInfoReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "havok_base.h"
 
 // @f4 0x1419b4280
 namespace ns_hkbFootIkDriverInfo_scalar_deleting_dtor {
@@ -76,11 +77,6 @@ struct Element
     uint8_t unk00[0x50];
 };
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {

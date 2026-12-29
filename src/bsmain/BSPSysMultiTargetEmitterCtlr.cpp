@@ -6,6 +6,8 @@
 #include <string.h>
 #include "Setting.h"
 #include <stdlib.h>
+#include "NiObject.h"
+#include "NiPointer.h"
 
 // @f4 0x141ce51e0
 namespace ns_BSPSysMultiTargetEmitterCtlr_CopyMembers {
@@ -293,7 +295,6 @@ void BSPSysMultiTargetEmitterCtlr_dtor(EmitterTargetController* controller)
 
 // @f4 0x141ce5500
 namespace ns_BSPSysMultiTargetEmitterCtlr_ProcessClone {
-class NiObject;
 class NiCloningProcess;
 class NiNode;
 class BSGeometry;
@@ -354,97 +355,7 @@ public:
     BSTHashMap<NiObject*, NiObject*> m_kCloneMap;
 };
 
-// src: PC_PDB_2019 (class name).  Only the slots this function calls are named (RTTI casts).
-class NiObject {
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    virtual void VirtualFunction02();
-    virtual void VirtualFunction03();
-    virtual NiNode* IsNode();               // slot 4
-    virtual void VirtualFunction05();
-    virtual void VirtualFunction06();
-    virtual void VirtualFunction07();
-    virtual BSGeometry* IsGeometry();       // slot 8
-    virtual void VirtualFunction09();
-    virtual void VirtualFunction10();
-    virtual void VirtualFunction11();
-    virtual void VirtualFunction12();
-    virtual void VirtualFunction13();
-    virtual void VirtualFunction14();
-    virtual void VirtualFunction15();
-    virtual void VirtualFunction16();
-    virtual void VirtualFunction17();
-    virtual void VirtualFunction18();
-    virtual void VirtualFunction19();
-    virtual void VirtualFunction20();
-    virtual void VirtualFunction21();
-    virtual void VirtualFunction22();
-    virtual void VirtualFunction23();
-    virtual void VirtualFunction24();
-    virtual void VirtualFunction25();
-    virtual NiObject* CreateClone(NiCloningProcess& kCloning);   // slot 26
-    virtual void VirtualFunction27();
-    virtual void VirtualFunction28();
-    virtual void VirtualFunction29();
-    virtual void VirtualFunction30();
-    virtual void VirtualFunction31();
-    virtual void ProcessClone(NiCloningProcess& kCloning);   // slot 32
-    virtual void VirtualFunction33();
-    virtual void VirtualFunction34();
-    virtual void VirtualFunction35();
-    virtual void VirtualFunction36();
-    virtual void VirtualFunction37();
-    virtual void VirtualFunction38();
-    virtual void VirtualFunction39();
-    virtual void VirtualFunction40();
-    virtual void VirtualFunction41();
-    virtual void PostLinkObject(NiObject* apObject);   // slot 42 (reasoned name)
 
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long m_uiRefCount;
-};
-
-// src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = nullptr) : m_pObject(pObject)
-    {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-    NiPointer& operator=(const NiPointer& kPtr)
-    {
-        if (m_pObject != kPtr.m_pObject) {
-            if (kPtr.m_pObject) {
-                kPtr.m_pObject->IncRefCount();
-            }
-            T* pOld = m_pObject;
-            m_pObject = kPtr.m_pObject;
-            if (pOld) {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 class BSMasterParticleSystem;
 

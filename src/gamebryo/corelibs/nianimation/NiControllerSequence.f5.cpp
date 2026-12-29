@@ -2,10 +2,10 @@
 #include "f4_common.h"
 #include <float.h>
 #include <intrin.h>
+#include "MemoryManager.h"
 
 // @f4 0x141c12f40
 namespace ns_NiControllerSequence_dtor {
-class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);

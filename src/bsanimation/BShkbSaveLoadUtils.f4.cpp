@@ -6,6 +6,12 @@
 #include <new>
 #include "shared/BSIntToType.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "BSScrapArray.h"
+#include "hkbContext.h"
+#include "shared/hkbEvent.h"
+#include "hkbGeneratorOutput.h"
+#include "shared/BSTScatterTableScrapAllocator.h"
+#include "shared/BSStaticStringT.h"
 
 // @f4 0x14172faa0
 namespace ns_ValidateTransitionIndex {
@@ -228,9 +234,6 @@ namespace ns_ApplyLoadedPoseMatchingGeneratorData {
 class hkbBehaviorGraph;
 class hkbBindableCollector;
 class hkbCharacter;
-class hkbContext;
-class hkbEvent;
-class hkbGeneratorOutput;
 class hkbNodeInternalStateInfo;
 class hkbNodeInfo;
 struct hkbNodeChildInfo;
@@ -369,20 +372,6 @@ protected:
     EntryType* pTerminator;
 };
 
-// src: PDB 1.10.155 (struct template BSTScatterTableScrapAllocator: the static member, the member and the methods)
-template <class TEntry>
-struct BSTScatterTableScrapAllocator
-{
-    BSTScatterTableScrapAllocator();
-    ~BSTScatterTableScrapAllocator();
-
-    TEntry* Allocate(unsigned int auiCount) const;
-    void Deallocate(TEntry* apEntry) const;
-
-    static const bool bAllocatorFreeMemoryOnClearC;
-
-    ScrapHeap* pThreadScrapHeap;
-};
 
 // src: PDB 1.10.155 (class template BSTScatterTableBase: the bases, the table and GetAtImpl)
 template <class TTraits>
@@ -1396,20 +1385,6 @@ __forceinline void hkbClipGenerator::RestorePlaybackTime(float time)
 
 extern "C" const char str_empty[];
 
-template <unsigned int N>
-class BSStaticStringT {
-public:
-    BSStaticStringT() { state.pData = 0; state.uiLength = 0; }
-
-    const char* c_str() const { return state.pData ? state.pData : str_empty; }
-
-private:
-    char buffer[N];
-    struct {
-        const char* pData;
-        unsigned int uiLength;
-    } state;
-};
 
 namespace BShkbUtils {
     struct RecursionParameters;
@@ -1668,9 +1643,6 @@ namespace BShkbUtils
 struct SavedLookAtModifierBoneData;
 }
 
-class BSScrapArrayAllocator
-{
-};
 
 template <class T, class Allocator>
 class BSTArray

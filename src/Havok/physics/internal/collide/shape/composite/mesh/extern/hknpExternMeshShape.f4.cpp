@@ -8,6 +8,7 @@
 #include <nmmintrin.h>
 #include <intrin.h>
 #include <string.h>
+#include "shared/hkSignal.h"
 
 // @f4 0x14165d860
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -1094,50 +1095,8 @@ struct hkMemoryAllocator {
 struct hkContainerHeapAllocatorObj : public hkMemoryAllocator {};
 extern "C" hkContainerHeapAllocatorObj hkContainerHeapAllocator_s_alloc;
 
-struct hkLifoAllocator {
-    void* m_vtable;
-    void* m_slabAllocator;
-    int m_slabSize;
-    int m_pad0;
-    char* m_cur;
-    char* m_end;
-    void* m_firstNonLifoEnd;
 
-protected:
-    void* allocateFromNewSlab(int numBytes);
-    void slowBlockFree(void* p, int numBytes);
 
-public:
-    __forceinline void* fastBlockAlloc(int numBytes) {
-        int aligned = (numBytes + 0x7f) & ~0x7f;
-        char* next = m_cur + aligned;
-        if (aligned <= m_slabSize && next <= m_end) {
-            void* ret = m_cur;
-            m_cur = next;
-            return ret;
-        }
-        return allocateFromNewSlab(aligned);
-    }
-
-    __forceinline void fastBlockFree(void* p, int numBytes) {
-        int aligned = (numBytes + 0xf) & ~0xf;
-        if (numBytes <= m_slabSize && (char*)p + aligned == m_cur && m_firstNonLifoEnd != p) {
-            m_cur = (char*)p;
-        } else {
-            slowBlockFree(p, aligned);
-        }
-    }
-};
-
-struct hkContainerHeapAllocator {};
-
-template <typename T, typename Allocator = hkContainerHeapAllocator>
-class hkArray {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 namespace hknpExternMeshShapeInternals {
     template <typename T>
@@ -1282,11 +1241,6 @@ hknpExternMeshShapeData::hknpExternMeshShapeData() : m_buildContext(nullptr)
 
 // @f4 0x14168dc70
 namespace ns_hknpExternMeshShapeBuildContext_dtor {
-class hkSignal {
-public:
-    void destroy();
-    void* slots;
-};
 struct OwnedShapeSignal : public hkSignal { ~OwnedShapeSignal() { destroy(); } };
 class hknpShapeSignals {
 public:

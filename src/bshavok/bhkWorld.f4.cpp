@@ -17,6 +17,17 @@
 #include "NiObject.h"
 #include <new>
 #include "NiPoint3.h"
+#include "shared/hclOperator.h"
+#include "hknpCollisionTypes.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
+#include "shared/hknpApiCommand.h"
+#include "shared/hknpThreadSafetyCheck.h"
+#include "NiPointer.h"
+#include "hkcdRay.h"
+#include "shared/hknpQueryFilterData.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x141d6c590
 namespace ns_hclBSWorld_AddClothInstances {
@@ -25,12 +36,6 @@ namespace ns_hclBSWorld_AddClothInstances {
 class hclClothInstance;
 
 
-template <class T>
-struct BSAutoLockWriteLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForWrite(); }
-    static void Unlock(T& arLock) { arLock.UnlockWrite(); }
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -135,10 +140,6 @@ class hknpBSWorld : public hknpWorld {
     static void ProcessDeferredCommands();
 };
 
-struct hknpApiCommand {
-    unsigned header;
-    unsigned short secondaryType, dispatchFlags;
-};
 struct hknpBodyCommand : hknpApiCommand {
     hknpBodyId bodyId;
 };
@@ -334,17 +335,7 @@ struct hknpBodyIdBaseDiscriminant;
 struct hknpBroadPhaseIdDiscriminant;
 typedef hkHandle<hkUint32, 0xffffffff, hknpBroadPhaseIdDiscriminant> hknpBroadPhaseId;
 
-struct hknpBodyId : public hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant>
-{
-};
 
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-    char m_data[0x10];
-};
 
 struct hknpBody
 {
@@ -422,10 +413,6 @@ public:
     unsigned char m_pad_0000[8];
 };
 
-struct hknpBodyId
-{
-    unsigned int m_value;
-};
 
 class hknpBodyManager
 {
@@ -476,10 +463,6 @@ void hknpBSWorld::clearBodyProperty(hknpBodyId bodyId, unsigned short key)
 
 // @f4 0x141d6d530
 namespace ns_hknpBSWorld_setBodyStatic {
-struct hknpBodyId
-{
-    int m_value;
-};
 
 struct hknpMotionId
 {
@@ -679,39 +662,8 @@ bhkWorld::~bhkWorld()
 namespace ns_bhkWorld_GetGravity {
 // Returns the gravity vector of the physics world, under a read mark of the world.
 
-// src: Havok (class name)
-class hkVector4f {
-public:
-    __m128 m_quad;
-};
 
-// src: PC_PDB_2019 (class name)
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 0x141b10930
-    void LockForRead();
-    // src: PC_PDB_2019 0x141b109b0
-    void LockForWrite();
-    // src: PC_PDB_2019 0x141b10bf0
-    void UnlockRead();
-    // src: PC_PDB_2019 0x141b10c00
-    void UnlockWrite();
 
-    uint32_t unk00;
-    uint32_t unk04;
-};
-
-// src: Havok (class name)
-class hknpThreadSafetyCheck {
-public:
-    // src: PC_PDB_2019 0x1414b2500
-    void acquireReadAccess();
-    // src: PC_PDB_2019 0x1414b2640
-    void releaseReadAccess();
-
-    uint64_t unk00;
-    uint64_t unk08;
-};
 
 // src: Havok (class name)
 class hknpWorld {
@@ -1047,23 +999,11 @@ const hkVector4f& bhkWorld::GetGravity() const
 // @f4 0x141d6e910
 namespace ns_bhkWorld_AddTrapListener {
 class hknpWorld;
-struct hknpBodyId
-{
-    uint32_t value;
-};
 class bhkTrapListener;
 class bhkWorld;
 
 extern __declspec(thread) uint8_t bhkAutoWorldMark_UseEmptyMarks;
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-};
 
 template <class T0, class T1>
 class hkSignal2
@@ -1371,14 +1311,6 @@ public:
   static void QuitSystem();
 };
 class bhkNPCollisionObject : public NiRefObject {};
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-};
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -1543,9 +1475,6 @@ namespace ns_bhkWorld_PickObject {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define g_vectorfConstants g_vectorfConstants_2
 
-struct hkcdRay {
-  hkVector4f m_origin, m_direction, m_invDirection;
-};
 class hknpBodyId {
 public:
   unsigned m_serialAndIndex;
@@ -1554,14 +1483,6 @@ public:
 typedef hkHandle<unsigned short, 0xffff, struct hknpMaterialIdDiscriminant>
     hknpMaterialId;
 class hknpCollisionFilter;
-struct hknpQueryFilterData {
-  hknpMaterialId m_materialId;
-  hkPadSpu<unsigned> m_collisionFilterInfo;
-  hkPadSpu<hkUlong> m_userData;
-  hknpQueryFilterData()
-      : m_materialId(hknpMaterialId::invalid()), m_collisionFilterInfo(0),
-        m_userData(0) {}
-};
 struct hknpCollisionQuery {
   hkPadSpu<hknpCollisionFilter *> m_filter;
   hknpQueryFilterData m_filterData;
@@ -1818,8 +1739,6 @@ namespace ns_bhkWorld_AddObjectsAndMoveController {
 extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 
-class NiObjectNET;
-class NiAVObject;
 class bhkWorld;
 class bhkNPCollisionObject;
 
@@ -1915,14 +1834,6 @@ private:
     Mode eMode;
 };
 
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-
-private:
-    void* pAllocator;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {
@@ -2297,10 +2208,6 @@ void bhkWorld::AddPhysicsStepListener(bhkIWorldStepListener& arListener)
 // @f4 0x141d72190
 namespace ns_bhkWorld_RemovePhysicsStepListener {
 
-template <class T> struct BSAutoLockWriteLockPolicy {
-    static void Lock(T& lock) { lock.LockForWrite(); }
-    static void Unlock(T& lock) { lock.UnlockWrite(); }
-};
 
 enum MEM_CONTEXT { kHavokContext = 0x33 };
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
@@ -2393,13 +2300,6 @@ struct hknpActivationMode
     enum Enum { KEEP_DEACTIVATED, ACTIVATE };
 };
 
-template <typename BITS, typename STORAGE>
-class hkFlags
-{
-public:
-    hkFlags(STORAGE s) : m_storage(s) {}
-    STORAGE m_storage;
-};
 
 class hknpPhysicsSystem
 {
@@ -2628,7 +2528,6 @@ public:
   hkMonitorStream *m_stream;
 };
 
-class hclOperator;
 class hclWorld {
 public:
   bool _reusingBuffers() const;
@@ -2925,10 +2824,6 @@ struct InverseTransform : NiTransform {
     }
 };
 
-struct hknpBodyId {
-  unsigned int m_serialAndIndex;
-  hknpBodyId() {}
-};
 
 namespace hknpActivationBehavior {
 enum Enum { KEEP, ACTIVATE };
@@ -3394,9 +3289,6 @@ uint32_t BSTArray<DeferredPhysicsWorld::Command<DeferredPhysicsWorld::hknpBSScal
 
 // @f4 0x141d7e1c0
 namespace ns_hknpWorld_setBodyKeyframed {
-struct hknpBodyId {
-    hkUint32 m_value;
-};
 
 class hknpThreadSafetyCheck {
 public:
@@ -3438,10 +3330,6 @@ void hknpWorld::setBodyKeyframed(hknpBodyId bodyId, RebuildCachesMode)
 
 // @f4 0x141d7e210
 namespace ns_hknpWorld_setBodyStatic {
-struct hknpBodyId
-{
-    int m_value;
-};
 
 struct hknpMotionId
 {

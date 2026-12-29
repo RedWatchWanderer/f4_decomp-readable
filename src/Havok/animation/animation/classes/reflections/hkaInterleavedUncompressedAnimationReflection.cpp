@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include <stdint.h>
 #include "shared/hkObj.h"
+#include "havok_base.h"
 
 // @f4 0x141e131c0
 namespace ns_finishLoadedObjecthkaInterleavedUncompressedAnimation {
@@ -132,26 +133,7 @@ namespace ns_hkaInterleavedUncompressedAnimation_operator_delete {
 extern unsigned int hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter's thread-local slot index
 extern void* (__stdcall* imp_TlsGetValue)(unsigned long tlsSlot);   // the imported TlsGetValue
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(unsigned int numBytes);               // +0x08
-    virtual void blockFree(void* memory, unsigned int numBytes);    // +0x10
-};
 
-struct hkMemoryRouter
-{
-    static hkMemoryRouter& getInstance()
-    {
-        return *static_cast<hkMemoryRouter*>(imp_TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    }
-
-    hkMemoryAllocator& heap() { return *m_heap; }
-
-    char m_stack[0x58];
-    hkMemoryAllocator* m_heap;   // +0x58
-};
 
 class hkaInterleavedUncompressedAnimation
 {

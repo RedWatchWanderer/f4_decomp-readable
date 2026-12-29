@@ -178,10 +178,6 @@ extern void MemoryManager_Deallocate(void* cbuffer, void* pMemory, bool bZero);
 
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject);
 
-// A counting semaphore is its kernel handle.  // src: PDB 1.10.155
-struct BSSemaphore {
-    void* hSemaphore;
-};
 
 // src: PDB 1.10.155
 struct BSDirectoryMonitorThread {

@@ -1,7 +1,7 @@
 #include "f4_common.h"
+#include "NiObject.h"
 
 class MemoryManager;
-class NiObject;
 class NiTransformData;
 class MemoryManager {
     friend class ::NiTransformData;

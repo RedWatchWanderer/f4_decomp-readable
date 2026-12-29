@@ -3,6 +3,11 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "NiAVObject.h"
+#include "BSHandleRefObject.h"
+#include "NiPointer.h"
+#include "hknpCollisionTypes.h"
+#include "NiRefObject.h"
 
 // @f4 0x140631f80
 namespace ns_FOIslandActivationListener_onBodyActivationEvent {
@@ -33,7 +38,6 @@ struct hknpEvent {
     bool m_activate;
 };
 
-class NiAVObject;
 
 class bhkNPCollisionObject {
 public:
@@ -42,34 +46,10 @@ public:
     NiAVObject* m_sceneObject;
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-
-    void DecRefCount() {
-        if (((_InterlockedExchangeAdd(&m_uiRefCount, -1) - 1) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 class TESObjectREFR;
 class ExtraDataList;
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = 0) : m_pObject(pObject) {}
-    ~NiPointer() {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class ExtraDataList {
 public:
@@ -134,7 +114,6 @@ void FOIslandActivationListener::onBodyActivationEvent(const hknpEventHandlerInp
 // @f4 0x140632180
 namespace ns_FOIslandActivationListener_RemoveFromWorld {
 struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyId : hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant> {};
 struct hknpEventHandlerInput;
 struct hknpEvent;
 class hknpWorld;
@@ -257,7 +236,6 @@ void RemoveFromWorld(bhkWorld* world)
 // @f4 0x140632320
 namespace ns_FOIslandActivationListener_onBodyAddedSignal {
 struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyId : hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant> {};
 
 class hknpBody
 {
@@ -322,7 +300,6 @@ struct hknpMotionPropertiesId
     enum Preset { STATIC, DYNAMIC, KEYFRAMED };
 };
 
-class NiAVObject;
 class bhkNPCollisionObject
 {
 public:
@@ -335,27 +312,7 @@ private:
     NiAVObject* target;
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
 
-protected:
-    volatile long refCount;
-};
-
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&refCount, -1) - 1) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 class ExtraDataList;
 class Actor;
@@ -465,7 +422,6 @@ void onBodyAddedSignal(hknpWorld* apWorld, hknpBodyId aBodyId)
 // @f4 0x140632450
 namespace ns_FOIslandActivationListener_onBodyRemovedSignal {
 struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyId : hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant> {};
 
 class hknpBody
 {
@@ -522,7 +478,6 @@ private:
     mutable hknpThreadSafetyCheck m_threadSafetyCheck;
 };
 
-class NiAVObject;
 class bhkNPCollisionObject
 {
 public:
@@ -534,22 +489,6 @@ private:
     NiAVObject* target;
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&refCount, -1) - 1) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-private:
-    volatile long refCount;
-};
 
 class ExtraDataList;
 class TESObjectREFR

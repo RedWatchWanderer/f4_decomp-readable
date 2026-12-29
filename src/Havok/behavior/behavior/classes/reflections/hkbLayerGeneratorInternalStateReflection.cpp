@@ -106,13 +106,6 @@ Object* hkbLayerGeneratorInternalState_ctor(Object* apArg1)
 namespace ns_hkArray_dtor_hkbLayerGenerator {
 // src: PC_PDB_2019 0x140060630 (twin 0x141de4e90)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -161,13 +154,6 @@ void hkbLayerGeneratorInternalState_operator_delete(GameObject* object, uint64_t
 namespace ns_hkArrayBase_hkbLayerGenerator_LayerInternalState_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141de5060)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 struct Elem {
     uint64_t f[2];
@@ -196,13 +182,6 @@ template struct hkArrayBase<Elem>;
 namespace ns_hkArray_clearAndDeallocate_hkbLayerGenerator {
 // src: PC_PDB_2019 0x140060630 (twin 0x141de50d0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 

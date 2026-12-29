@@ -1,6 +1,7 @@
 // Functions of Havok/common/scenedata/classes/reflections/hkxSparselyAnimatedEnumReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141ab8c40
 #pragma push_macro("HKBASE")
@@ -18,24 +19,6 @@ struct Allocator
 };
 extern Allocator hkContainerHeapAllocator_s_alloc; // hkContainerHeapAllocator::s_alloc
 
-template <class T> class hkArray
-{
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    __forceinline ~hkArray()
-    {
-        T* data = m_data;
-        for (int i = m_size - 1; i >= 0; i--)
-            data[i].~T();
-        m_size = 0;
-        if (m_capacityAndFlags >= 0)
-            hkContainerHeapAllocator_s_alloc.vtbl->bufFree(&hkContainerHeapAllocator_s_alloc, m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-        m_data = 0;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 class HKBASE hkBaseObject
 {
@@ -77,24 +60,7 @@ public:
     };
 };
 
-template <class T> class hkRefPtr
-{
-public:
-    ~hkRefPtr()
-    {
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = 0;
-    }
-    T* m_pntr;
-};
 
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-    const char* m_stringAndFlag;
-};
 
 class __declspec(novtable) hkxEnum : public hkReferencedObject
 {

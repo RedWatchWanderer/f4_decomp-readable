@@ -4,40 +4,23 @@
 #include <new>
 #include "BSTArray.h"
 #include "NiPoint3.h"
+#include "NiRefObject.h"
+#include "NiPointer.h"
+#include "TESForm.h"
+#include "shared/CombatBehaviorContextBase.h"
+#include "shared/CombatBehaviorStaticBlackboardBase.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "Actor.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x141164d70
 namespace ns_CombatBehaviorContextMelee_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* apBase);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* apAllocator);
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    volatile long m_uiRefCount;
-};
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        T* object = m_pObject;
-        if (object)
-        {
-            long count = _InterlockedDecrement(&object->m_uiRefCount);
-            if (count == 0)
-                object->DeleteThis();
-        }
-    }
-
-    T* m_pObject;
-};
-
-class TESForm;
 
 class TBO_InstanceData
 {
@@ -86,7 +69,6 @@ public:
     }
 };
 
-class CombatBehaviorContextBase;
 class CombatMeleeAimController;
 
 // Per-context member handler: tears down one blackboard member at its offset in the context.
@@ -103,10 +85,6 @@ public:
     uint32_t uiOffset;
 };
 
-template <class T, class Base>
-class CombatBehaviorStaticBlackboardBase
-{
-};
 
 template <class T>
 class CombatStaticBlackboardMemberArray
@@ -118,12 +96,6 @@ public:
     uint32_t uiSize;
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 template <class T>
 class CombatBehaviorContext
@@ -261,7 +233,6 @@ public:
 };
 
 class CombatObjectSaveLoadManager;
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 template<class T, class Manager, class Save, class Load>
 class CombatObjectT : public CombatObjectBase {};
@@ -281,14 +252,12 @@ public:
     }
 };
 
-class Actor;
 template<unsigned Bits, unsigned AgeShift>
 class BSUntypedPointerHandle {
     unsigned value;
 public:
     BSUntypedPointerHandle() : value(0) {}
 };
-template<class T, class H> class BSPointerHandle { H handle; };
 class CombatMeleeDebugData : public CombatObject {
 public:
     virtual ~CombatMeleeDebugData();

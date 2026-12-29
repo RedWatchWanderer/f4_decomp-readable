@@ -603,7 +603,6 @@ namespace ns_NiMatrix3_TransformNormals_NiPoint3A {
 
 #ifndef F4_NI_MATRIX_NORMAL_TRANSFORMS
 #define F4_NI_MATRIX_NORMAL_TRANSFORMS
-class NiPoint3;
 
 class NiPoint3A
 {

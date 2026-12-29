@@ -14,19 +14,10 @@
 #include <stdexcept>
 #include <stdlib.h>
 #include <stdio.h>
+#include "shared/FixedVectorBase.h"
 
 // @f4 0x1425f0b00
 namespace ns_bnet_impl_FixedVector_int_4_1_bnet_impl_StdAllocator_int_ctor {
-// src: PC_PDB_2019 0x1425f0b00
-struct FixedVectorBase
-{
-	void* m_p0;
-	void* m_p1;
-	void* m_p2;
-
-	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
-	~FixedVectorBase();
-};
 
 struct FixedVectorImpl : FixedVectorBase
 {

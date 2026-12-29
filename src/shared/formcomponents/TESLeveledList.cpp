@@ -27,6 +27,10 @@
 #include "shared/ScatterTableCounts.h"
 #include "shared/ScatterTableEntry.h"
 #include "shared/TableEntry.h"
+#include "Setting.h"
+#include "TESForm.h"
+#include "BSTArray_inst.h"
+#include "shared/Form.h"
 
 // @f4 0x14015b170
 namespace ns_TESLeveledList_lambda_3917b636_operator_call {
@@ -202,7 +206,6 @@ struct BSTTuple {
     V second;
 };
 
-class BSScrapArrayAllocator {};
 
 template <class T, class Alloc>
 struct BSTArray {
@@ -496,12 +499,10 @@ void InitializeFields18And28And2CAnd20And8And10(uint8_t* fields) {
 
 // @f4 0x14015b690
 namespace ns_TESLeveledList_ClearDataComponent {
-class TESForm;
 class TESGlobal;
 class TESLeveledList;
 
 template <class Key, class Value> struct BSTTuple;
-template <class Element, class Allocator> class BSTArray;
 
 namespace BGSTypedFormValuePair {
 union SharedVal;
@@ -1328,10 +1329,6 @@ namespace ns_TESLeveledList_lambda_41c785e8_operator_call {
 // Visitor step: forms of type 4 are passed to the captured target; always continues.
 // src: reasoned name unknown; kept as the placeholder.
 
-struct Form {
-    uint8_t unk00[0x1a];
-    uint8_t formType;
-};
 
 void INSTANCE_FILTER_AddKeywordChance(void* target, Form* form);
 
@@ -3371,12 +3368,6 @@ uintptr_t BSTScatterTableKernel_Remove_TESLeveledList(void* self, void* a, void*
 
 // @f4 0x14015f890
 namespace ns_BSTScatterTableBase_RemoveImpl_TESLeveledList {
-struct HashEntry
-{
-    uint64_t key;
-    void* value;
-    HashEntry* next;
-};
 
 struct HashTable
 {
@@ -3460,14 +3451,6 @@ void BSTArray<CALCED_OBJECT, BSScrapArrayAllocator>::RemoveLast()
 
 // @f4 0x14015f940
 namespace ns_BSTArray_SetAllocSize_BSTTuple_BGSKeyword_BSScrapArrayAllocator {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -3546,13 +3529,6 @@ namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_Set
 struct BSTTupleBGSKeywordUint;  // BSTTuple<BGSKeyword*,uint>
 class ScrapHeap;
 
-// BSScrapArrayAllocator: a BSTArray block taken from a scrap heap.
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* heap;
-    void* data;
-    uint32_t capacity;
-};
 // BSScrapArrayAllocator::Allocate  // src: modding community (Buffout 4 PDB)
 bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* allocator, uint32_t count, uint32_t itemSize);
 // BSScrapArrayAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
@@ -3713,15 +3689,7 @@ void init_EpicLootEpicKeyword()
 
 // @f4 0x1429ac280
 namespace ns_init_bShowLLRandomRolls {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton

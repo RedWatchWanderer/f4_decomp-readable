@@ -10,6 +10,11 @@
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include <float.h>
+#include "shared/HandleManager.h"
+#include "shared/BSPointerHandleManagerInterface.h"
+#include "BSHandleRefObject.h"
+#include "BSTEventSink.h"
+#include "IAnimationGraphManagerHolder.h"
 
 // @f4 0x140fc8fa0
 namespace ns_Projectile_Manager_ctor {
@@ -52,8 +57,6 @@ extern Projectile::Manager* BSTSingletonSDMBase_pinstanceS_Projectile;
 struct ManagerSingleton {
     ManagerSingleton(Projectile::Manager* manager) { BSTSingletonSDMBase_pinstanceS_Projectile = manager; }
 };
-class HandleManager;
-template<class T, class Manager> class BSPointerHandleManagerInterface;
 template<class Interface> struct BSPointerHandleSmartPointer {
     void* value;
 };
@@ -94,11 +97,6 @@ class TESForm {
 public:
   virtual ~TESForm();
   char formData[24];
-};
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  long refCount;
 };
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
@@ -241,24 +239,11 @@ public:
   virtual ~TESForm();
   char formState[0x18];
 };
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  long refs;
-};
-template <class E> class BSTEventSink {
-public:
-  virtual ~BSTEventSink();
-};
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
 struct Event;
 }
-class IAnimationGraphManagerHolder {
-public:
-  virtual ~IAnimationGraphManagerHolder();
-};
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,
                       public BSTEventSink<BSActiveGraphIfInactiveEvent>,

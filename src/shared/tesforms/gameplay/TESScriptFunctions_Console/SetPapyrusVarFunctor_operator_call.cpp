@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <stdlib.h>
 #include <string.h>
+#include "BSTEventSink.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(size_t aSize)
@@ -320,7 +321,6 @@ namespace BSScript
 template <class T0> struct BSTScatterTableDefaultHashPolicy;
 struct BSTObjectArenaScrapAlloc;
 template <class T0> class BSScrapArray;
-template <class T0> class BSTEventSink;
 template <class T0, class T1, int I2> class BSTObjectArena;
 template <class T0, class T1> class BSTScrapHashMap;
 template <class T0, template <class> class T1> class BSTSet;

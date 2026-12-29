@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "Setting.h"
 #include "shared/BGSSaveLoadBuffer.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1412478b0
 namespace ns_HorseCameraState_SaveGame {
@@ -75,10 +76,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class Untyped>
-class BSPointerHandle : public Untyped
-{
-};
 
 // src: PDB 1.10.155 (Entry with its members, IsValid, IsInUse, QAge)
 template <class Handle>

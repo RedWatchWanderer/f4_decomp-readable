@@ -154,14 +154,7 @@ class hkStreamReader : public hkReferencedObject
 public:
 };
 
-class hkStringPtr
-{
-public:
-    void printf(const char* fmt, ...) throw();
-    const char* m_stringAndFlag;
-};
 
-template <class T> struct hkRefPtr { T* m_pntr; };
 template <class T> struct hkTree { void* m_root; };
 
 class hkXmlParser : public hkReferencedObject
@@ -621,13 +614,6 @@ void* hkXmlParser_StartElement_ctor(Object* apArg1)
 namespace ns_hkArray_hkXmlParser_Node_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141945510)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -960,48 +946,11 @@ void hkXmlParser_StartElement_operator_new(unsigned long long value)
 namespace ns_hkXmlParser_Attribute_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(uintptr_t)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    uint32_t m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {
@@ -1027,32 +976,9 @@ void hkXmlParser_Attribute_operator_delete(void* p, uint64_t __formal)
 namespace ns_hkXmlParser_Characters_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkMemoryRouter {
-public:
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    hkMemoryAllocator* m_heap;   // 58
-};
 
 class hkReferencedObject {
 public:
@@ -1259,7 +1185,6 @@ namespace ns_hkXmlParser_EndElement_scalar_deleting_dtor {
 
 struct hkXmlParserEndElement;
 struct hkMemoryRouter;
-struct hkMemoryAllocator;
 
 struct hkXmlParserEndElement
 {
@@ -1276,12 +1201,6 @@ struct hkMemoryRouter
     hkMemoryAllocator* m_heap; // +0x58
 };
 
-struct hkMemoryAllocator
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void* blockFree(void*, int);
-};
 
 extern int hkMemoryRouter_s_memoryRouter;
 extern unsigned char hkBaseObject_vftable[];
@@ -1488,11 +1407,6 @@ void hkArrayBase_hkXmlParser_Node_clearAndDeallocate(ValueBuffer* buffer, Alloca
 
 // @f4 0x141945f10
 namespace ns_hkArrayBase_hkXmlParser_Node_pushBack {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -1674,13 +1588,6 @@ void hkTree_hkRefPtr_hkXmlParser_Node_clear(Object* apArg1)
 namespace ns_hkArray_hkXmlParser_Node_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419461b0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1718,9 +1625,6 @@ class hkMemoryAllocator
 {
 };
 
-struct hkContainerHeapAllocator
-{
-};
 
 // The engine's allocator instances.
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;

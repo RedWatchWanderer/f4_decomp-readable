@@ -1,5 +1,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "MemoryManager.h"
+#include "shared/BSShader.h"
 
 // src: PC_PDB_2019 0x142897840 (function name, parameter name)
 // src: PDB 1.10.155 (class, member, method, parameter and enumerator names, layouts)
@@ -9,22 +11,6 @@ class ImageSpaceTexture;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-// src: PDB 1.10.155 (Instance, Allocate, UpdateInitState and their parameters); the main heap's instance buffer and
-// init fence are the placeholders of Instance's statics
-class MemoryManager
-{
-public:
-    static MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired);
-
-protected:
-    static void UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence);
-};
 
 // src: PDB 1.10.155 (the game's global new over the memory manager, and its parameter)
 inline void* operator new(unsigned __int64 aSize)
@@ -169,15 +155,6 @@ public:
     uint32_t GetSize() const { return size; }
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x118)
-class BSShader
-{
-public:
-    virtual ~BSShader();
-
-private:
-    uint8_t unknown008[0x110];
-};
 
 // src: PDB 1.10.155 (bases, members, the constant group counts: one less than the vertex constant names, and the
 // pixel constant names, as the game's own copies of them, 0x142834330 and 0x1428342f0, count them)

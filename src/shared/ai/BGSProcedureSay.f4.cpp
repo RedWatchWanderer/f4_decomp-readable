@@ -3,12 +3,12 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "AIProcess.h"
+#include "shared/BGSPackageDataList.h"
 
 // @f4 0x1406fdd00
 namespace ns_BGSProcedureSay_Process {
-class AIProcess;
 class Actor;
-class BGSPackageDataList;
 class BGSPackageDataTopic;
 class BGSProcessContext;
 class DialogueItem;

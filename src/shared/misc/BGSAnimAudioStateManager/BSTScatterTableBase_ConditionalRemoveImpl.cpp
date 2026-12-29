@@ -2,6 +2,9 @@
 #include "TESObjectREFR.h"
 #include "BSFixedString.h"
 #include "BSPointerHandle.h"
+#include "shared/BSTIteratorBase.h"
+#include "shared/HandleManager.h"
+#include "NiPointer.h"
 
 class lambda_0d39bfce63e7ffad3cb80d3f85470f55;
 
@@ -111,14 +114,6 @@ public:
     Entry* pSentinel;           // 0x10
 };
 
-// src: reasoned name (the iterators' common base with a user destructor)
-// Q14: the destructor gives the iterator the game's home slot (curr is stored after each step and reloaded after the
-// interlocked release)
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
-};
 
 template <class Traits>
 class BSTScatterTableBase : public BSTScatterTableKernel<Traits>
@@ -236,23 +231,7 @@ public:
     Entry* pTable;              // 0x20
 };
 
-class HandleManager;
 
-// src: PC_PDB_2019 (NiPointer<T>: one pointer, released through the handle reference count)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<T, Manager>: GetSmartPointer bound in the symbol map)
 template <class T, class Manager>

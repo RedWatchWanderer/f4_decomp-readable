@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <float.h>
+#include "shared/Color.h"
 
 // @f4 0x141cf5950
 namespace ns_BSProceduralLightningController_Update {
@@ -21,7 +22,6 @@ struct Track { TrackVtable* methods; };
 struct ChildVtable {
     void* base[42]; void (*SetProperty)(Child*,void*); void* update[2]; void (*SetHidden)(Child*,bool);
 };
-struct Color { float r,g,b; };
 struct Appearance { Color color; float alpha;
  void Assign(const Appearance& other) { float opacity=other.alpha; color=other.color; float* pAlpha=&alpha; *pAlpha=opacity; }
  void CopyFrom(const Appearance& other) { float opacity=other.alpha; color=other.color; alpha=opacity; } };

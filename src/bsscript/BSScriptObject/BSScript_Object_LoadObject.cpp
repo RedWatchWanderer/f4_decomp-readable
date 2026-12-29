@@ -7,6 +7,7 @@
 #define CACHEDERRORMESSAGE_CHARPTR_SPECIAL_MEMBERS
 #include "BSScript_ICachedErrorMessage.h"
 #include "BSScript_IVirtualMachine.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 class BSStorage {
   public:
@@ -22,10 +23,6 @@ extern int BSsprintf_char_uint64(char* apBuffer, size_t auiSize, const char* apF
 
 // Pages of N elements chained by a next pointer behind the elements.
 class ScrapHeap;
-struct BSTObjectArenaScrapAllocBase {
-    ScrapHeap* pScrapHeap;
-    BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {};
 template <class T, class Alloc, unsigned int N> class BSTObjectArena : public Alloc {
   public:

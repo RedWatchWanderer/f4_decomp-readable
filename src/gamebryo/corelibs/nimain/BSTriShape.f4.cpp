@@ -5,6 +5,7 @@
 #include "NiObject.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141bb5fa0
 namespace ns_BSTriShape_CreateClone {
@@ -169,24 +170,6 @@ public:
     uint32_t ePrevious;
 };
 
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual uint64_t DoRead(void* apBuffer, uint64_t auiBytes);
-
-    uint64_t Read(void* apBuffer, uint64_t auiBytes)
-    {
-        uint64_t uiRead = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiRead;
-        return uiRead;
-    }
-
-    uint64_t m_uiAbsoluteCurrentPos;
-};
 
 struct BSStreamHeader {
     uint32_t uiVersion;

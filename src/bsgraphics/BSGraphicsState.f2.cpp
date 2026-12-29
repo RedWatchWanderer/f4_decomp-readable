@@ -4,19 +4,10 @@
 #include <xmmintrin.h>
 #include <math.h>
 #include <cmath>
+#include "shared/NiFrustum.h"
 
 // @f4 0x141d216f0
 namespace ns_BSGraphics_State_CalculateCameraViewProj {
-class NiFrustum {
-public:
-    float m_fLeft;
-    float m_fRight;
-    float m_fTop;
-    float m_fBottom;
-    float m_fNear;
-    float m_fFar;
-    bool m_bOrtho;
-};
 
 namespace DirectX {
 struct __declspec(align(16)) XMMATRIX {

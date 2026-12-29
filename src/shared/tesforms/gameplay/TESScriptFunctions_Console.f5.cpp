@@ -15,6 +15,7 @@
 #include <math.h>
 #include <stdlib.h>
 #include <xmmintrin.h>
+#include "shared/BGSEquipIndex.h"
 
 // @f4 0x14051d500
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -141,10 +142,6 @@ public:
     if (old && old->DecRef() == 0)
       delete old;
   }
-};
-class BGSEquipIndex {
-public:
-  unsigned value;
 };
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 class PlayerCharacter : public Actor {};

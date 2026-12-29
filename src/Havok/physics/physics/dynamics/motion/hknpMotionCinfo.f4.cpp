@@ -2,6 +2,11 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "hknpCollisionTypes.h"
+#include "shared/hknpCollisionQueryContext.h"
+#include "shared/hknpQueryFilterData.h"
+#include "shared/hknpShapeQueryInfo.h"
+#include "hknpSolverInfo.h"
 
 // @f4 0x141722600
 #pragma push_macro("g_vectorfConstants")
@@ -70,23 +75,13 @@ struct hknpShapeMassProperties : hkReferencedObject
     hkCompressedMassProperties m_massProperties;
 };
 
-struct hknpShapeType
-{
-    enum Enum : int;
-};
-class hkcdVertex;
 class hknpShapeSignals;
-struct hknpCdBody;
 struct hknpShapeKeyMask;
 struct hknpShapeCollector;
-struct hknpCollisionQueryContext;
 struct hknpRayCastQuery;
 struct hknpPointQuery;
 struct hknpAabbQuery;
-struct hknpQueryFilterData;
-struct hknpShapeQueryInfo;
 class hknpCollisionQueryCollector;
-struct hknpSolverInfo;
 
 class hkcdGsk
 {
@@ -320,23 +315,13 @@ public:
 };
 
 class hknpShapeSignals;
-class hkcdVertex;
-struct hknpCdBody;
 struct hknpShapeKeyMask;
 struct hknpShapeCollector;
-struct hknpCollisionQueryContext;
 struct hknpRayCastQuery;
-struct hknpQueryFilterData;
-struct hknpShapeQueryInfo;
 class hknpCollisionQueryCollector;
 struct hknpPointQuery;
 struct hknpAabbQuery;
-struct hknpSolverInfo;
 
-struct hknpShapeType
-{
-    enum Enum : int;
-};
 
 namespace hkcdGsk
 {
@@ -590,13 +575,8 @@ public:
     hkReferencedObject* accessProperty(hkUint16 key) const;
 };
 
-struct hknpShapeType
-{
-    enum Enum { INVALID };
-};
 
 class hknpShapeSignals;
-class hkcdVertex;
 namespace hkcdGsk { struct Cache; }
 template <class T>
 class hkBlockStream
@@ -604,17 +584,12 @@ class hkBlockStream
 public:
     class Writer;
 };
-struct hknpCdBody;
 struct hknpShapeKeyMask;
 struct hknpShapeCollector;
-struct hknpCollisionQueryContext;
 struct hknpRayCastQuery;
 struct hknpPointQuery;
 struct hknpAabbQuery;
-struct hknpQueryFilterData;
-struct hknpShapeQueryInfo;
 class hknpCollisionQueryCollector;
-struct hknpSolverInfo;
 
 class hknpShape : public hkReferencedObject
 {
@@ -824,7 +799,6 @@ namespace hknpShapeType {
 enum Enum : int;
 }
 class hknpShapeSignals;
-class hkcdVertex;
 class hkcdGsk {
 public:
     struct Cache;
@@ -834,17 +808,12 @@ class hkBlockStream {
 public:
     class Writer;
 };
-struct hknpCdBody;
 struct hknpShapeKeyMask;
 struct hknpShapeCollector;
-struct hknpCollisionQueryContext;
 struct hknpRayCastQuery;
 struct hknpPointQuery;
 struct hknpAabbQuery;
-struct hknpQueryFilterData;
-struct hknpShapeQueryInfo;
 class hknpCollisionQueryCollector;
-struct hknpSolverInfo;
 
 class hknpShape : public hkReferencedObject {
 public:
@@ -1073,7 +1042,6 @@ public:
     hkReferencedObject* accessProperty(hkUint16 key) const;
 };
 
-class hkcdVertex;
 struct hkcdGsk
 {
     struct Cache;
@@ -1085,16 +1053,11 @@ public:
     class Writer;
 };
 struct hkGeometry;
-struct hknpCdBody;
 struct hknpShapeKeyMask;
 struct hknpShapeCollector;
-struct hknpCollisionQueryContext;
 struct hknpRayCastQuery;
 struct hknpPointQuery;
 struct hknpAabbQuery;
-struct hknpQueryFilterData;
-struct hknpShapeQueryInfo;
-struct hknpSolverInfo;
 class hknpCollisionQueryCollector;
 
 namespace hknpShapeType

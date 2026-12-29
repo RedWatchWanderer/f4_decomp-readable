@@ -23,6 +23,14 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "BSTEventSink.h"
+#include "BSSoundHandle.h"
+#include "BSPointerHandle.h"
+#include "BSTEventSource.h"
+#include "BSHandleRefObject.h"
+#include "shared/BSInputEventUser.h"
+#include "shared/BSTPointDefaultOps.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140c1ecc0
 namespace ns_PipboyManager_lambda_3917b636_operator_call {
@@ -59,10 +67,6 @@ bool PipboyManager_lambda_4b841932_operator_call(void* context, ManagedObject* c
 
 // @f4 0x140c1ed60
 namespace ns_PipboyManager_ctor {
-template <class T> class BSTEventSink {
-public:
-  virtual ~BSTEventSink();
-};
 struct BSAnimationGraphEvent;
 
 class BSInputEventUser {
@@ -333,11 +337,6 @@ class BGSTerminal;
 class TESBoundObject;
 class TESObjectREFR;
 
-struct BSSoundHandle { // src: PC_PDB_2019 0x140c1eef0
-    unsigned int soundID; // src: modding community
-    bool assumeSuccess;   // src: modding community
-    unsigned char state;  // src: modding community
-};
 
 template <class T>
 struct BSTPointDefaultOps;
@@ -351,10 +350,6 @@ class BSUntypedPointerHandle { // src: PC_PDB_2019 0x140c1eef0
     unsigned int value; // src: modding community
 };
 
-template <class T, class Handle>
-class BSPointerHandle { // src: PC_PDB_2019 0x140c1eef0
-    Handle handle;
-};
 
 namespace InventoryInterface {
 class Handle { // src: PC_PDB_2019 0x1401a3530
@@ -872,18 +867,9 @@ namespace BGSInventoryListEvent {
 struct Event;
 }
 
-template <class Event>
-class BSTEventSource;
 
 enum class BSEventNotifyControl;
 
-// src: RTTI
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source);
-};
 
 // src: PC_PDB_2019 0x14081d480
 class IAnimationGraphManagerHolder {
@@ -901,14 +887,6 @@ public:
 
 class TESFile;
 
-// src: RTTI
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-
-private:
-    uint32_t refCount;
-};
 
 // src: RTTI
 class TESObjectREFR : public TESForm,
@@ -925,14 +903,6 @@ class PlayerCharacter : public TESObjectREFR {};
 
 extern PlayerCharacter* pPlayer_2;
 
-// src: RTTI and PC_PDB_2019 0x140c1f420
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser();
-
-private:
-    bool inputEventHandlingEnabled;
-};
 
 // src: PC_PDB_2019 0x140c1f420
 struct BSTSingletonSDMOpStaticBuffer {};
@@ -943,15 +913,7 @@ private:
     bool singletonInitialized;
 };
 
-// src: PC_PDB_2019 0x140c1f420
-struct BSSoundHandle {
-    uint32_t soundID;
-    uint32_t state;
-};
 
-// src: PC_PDB_2019 0x140c1f420
-template <class T>
-struct BSTPointDefaultOps {};
 
 // src: PC_PDB_2019 0x140c1f420
 template <class T, class Ops = BSTPointDefaultOps<T>>
@@ -983,11 +945,6 @@ struct BSUntypedPointerHandle {
     uint32_t handle;
 };
 
-// src: PC_PDB_2019 0x140c1f420
-template <class T, class Handle>
-struct BSPointerHandle {
-    Handle handle;
-};
 
 // src: PC_PDB_2019 0x140c1f420
 namespace InventoryInterface {
@@ -1076,7 +1033,6 @@ public:
     const BSFixedString& GetNoteProgram() const;
 };
 
-class TESObjectREFR;
 class BGSTerminal {
 public:
     void Show(TESObjectREFR*);

@@ -4,6 +4,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x1428143b0
 namespace ns_BSTArray_Add_BSMultiBoundNode {
@@ -25,31 +26,6 @@ class BSMultiBoundRoom : public BSMultiBoundNode
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* pObject = 0) : m_pObject(pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& ptr)
-    {
-        T* pObject = ptr.m_pObject;
-        m_pObject = pObject;
-        if (pObject)
-            pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase

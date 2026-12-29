@@ -7,6 +7,8 @@
 #include "Workshop_ExtraData.h"
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
+#include "shared/TESModel.h"
+#include "shared/TESDataHandler.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 template <class T> class NiPointer {
@@ -99,7 +101,6 @@ struct ReferenceMethods {
 // The handle comes back through a caller-owned slot passed to RemoveDroppedItem by address.
 extern ObjectRefHandle *TESObjectREFR_GetHandle(TESObjectREFR *, ObjectRefHandle *);
 extern void ExtraDataList_RemoveDroppedItem(ExtraDataList *, const ObjectRefHandle *);
-class TESModel;
 struct ExtraModelSwap : BSExtraData {
     TESModel *pModelSwap;
 };
@@ -189,7 +190,6 @@ class ExtraObjectBreakable : public BSExtraData {
     void Revert(TESObjectREFR &);
 };
 
-class TESDataHandler;
 extern bool TESDataHandler_IsFormIDCreated(TESDataHandler *, unsigned);
 extern void TESObjectREFR_DetachFromParentRef3D(TESObjectREFR *);
 extern void TESObjectREFR_DetachAllChildRef3D(TESObjectREFR *);

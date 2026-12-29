@@ -11,6 +11,9 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/PolymorphicObject.h"
+#include "shared/BGSSceneAction.h"
+#include "shared/HashEntry.h"
+#include "shared/HashTable.h"
 
 // @f4 0x1402c0c20
 namespace ns_BGSSceneActionConversationBase_lambda_3917b636_operator_call {
@@ -507,19 +510,6 @@ class TESTopic;
 class BGSKeyword;
 class BGSSoundOutput;
 
-// One action of a scene.  src: PC_PDB_2019 BGSSceneAction
-class BGSSceneAction {
-public:
-    virtual ~BGSSceneAction();
-
-    uint32_t iActorID;
-    uint16_t iStartPhase;
-    uint16_t iEndPhase;
-    uint32_t iFlags;
-    bool bActive : 1;
-    bool bActionComplete : 1;
-    uint32_t iUniqueID : 30;
-};
 
 // The shared part of the scene's dialogue actions.  src: PC_PDB_2019 BGSSceneActionConversationBase
 class BGSSceneActionConversationBase : public BGSSceneAction {
@@ -980,21 +970,7 @@ bool TESForm_InitItemTT_TESTopic_TESForm_DefaultFormIDResolver_TESTopic(FormRefe
 
 // @f4 0x1402c1af0
 namespace ns_BSTScatterTableKernel_SetAt_TESTopic_BGSScene_NoOpPreviousValueFunctor {
-struct HashEntry
-{
-    uint64_t key;
-    uintptr_t value;
-    HashEntry* next;
-};
 
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t pad0c;
-    HashEntry* chainEnd;
-};
 
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESTopic_BGSScene(HashTable* table, HashEntry* entries);
 

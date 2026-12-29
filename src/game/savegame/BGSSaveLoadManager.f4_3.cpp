@@ -9,6 +9,9 @@
 #include <new>
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "BSTEventSink.h"
+#include "NiPointer.h"
+#include "shared/BSTScatterTableEntry.h"
 
 // @f4 0x140cec640
 namespace ns_BGSSaveLoadManager_ctor {
@@ -71,12 +74,6 @@ public:
     uint8_t pad08[0x58];
 };
 
-// Receives events of one type.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 namespace SPECIALMenuEvent {
     // The player renamed the character.  src: PC_PDB_2019 (struct name)
     struct NameChangedEvent;
@@ -230,18 +227,6 @@ public:
 };
 
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 class NiTexture : public NiRefObject
 {
@@ -252,10 +237,6 @@ struct BSTScatterTableDefaultHashPolicy
 {
 };
 
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-};
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, int N>
 struct BSTScatterTableTraits

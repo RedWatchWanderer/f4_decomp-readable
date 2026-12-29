@@ -5,7 +5,9 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSIntrusiveRefCounted.h"
-class TESForm;
+#include "TESForm.h"
+#include "NiPointer.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 class TBO_InstanceData;
 class TESRace;
 class ExtraDataList;
@@ -14,7 +16,6 @@ class BGSBodyPartData;
 namespace BGSBodyPartDefs {
 enum LIMB_ENUM : int;
 }
-class Actor;
 class NiAVObject;
 class NiNode;
 class NiObject : public NiRefObject {
@@ -32,20 +33,6 @@ class BSShaderTextureSet : public NiObject {};
 struct SceneMethods {
     void *methods[45];
     void (*setAppCulled)(NiAVObject *, bool);
-};
-template <class T> class NiPointer {
-public:
-    T *ptr;
-    void operator=(T *value) {
-        T *old = ptr;
-        if (old != value) {
-            if (value)
-                value->IncRefCount();
-            ptr = value;
-            if (old)
-                old->DecRefCount();
-        }
-    }
 };
 struct DismemberedLimb {
     struct Entries : BSTArrayHeapAllocator, BSTArrayBase {
@@ -127,12 +114,6 @@ public:
         if (pData && !_InterlockedDecrement(reinterpret_cast<long *>(&pData->uiRefCount)))
             delete pData;
     }
-};
-class BSTObjectArenaScrapAllocBase {
-    void *scrapHeap;
-
-public:
-    BSTObjectArenaScrapAllocBase();
 };
 
 // The queue destructor identifies this specialization of the 32-entry limb arena.

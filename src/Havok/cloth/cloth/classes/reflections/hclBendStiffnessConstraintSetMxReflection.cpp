@@ -1,5 +1,6 @@
 // Functions of Havok/cloth/cloth/classes/reflections/hclBendStiffnessConstraintSetMxReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "havok_base.h"
 
 // @f4 0x141df50f0
 namespace ns_cleanupLoadedObjecthclBendStiffnessConstraintSetMxBatch {
@@ -103,13 +104,6 @@ void hkArray_dtor_hclBendStiffnessConstraintSetMx_Batch(hkArray48* self) {
 
 // @f4 0x141df5290
 namespace ns_hkArray_dtor_hclBendStiffnessConstraintSetMx_Single {
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
 struct hkArray48 {
@@ -249,16 +243,6 @@ void* DeletehclBendStiffnessConstraintSetMx(void* object, uint32_t flags) {
 
 // @f4 0x141df5460
 namespace ns_hkArrayBase_hclBendStiffnessConstraintSetMx_Batch_clearAndDeallocate {
-// Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
-class hkMemoryAllocator {
-public:
-    // Slot order: src: reasoned (bufFree is slot 4)
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* block, int numBytes);
-    virtual void* bufAlloc(int& numBytes);
-    virtual void bufFree(void* buffer, int numBytes);
-};
 
 // src: RTTI (class key)
 class hclBendStiffnessConstraintSetMx {
@@ -355,13 +339,6 @@ void hkArray_clearAndDeallocate_hclBendStiffnessConstraintSetMx_Batch(hkArray48*
 
 // @f4 0x141df5580
 namespace ns_hkArray_clearAndDeallocate_hclBendStiffnessConstraintSetMx_Single {
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
 struct hkArray48 {

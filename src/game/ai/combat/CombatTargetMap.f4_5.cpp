@@ -8,6 +8,8 @@
 #include <cmath>
 #include <new>
 #include "shared/CombatTargetLocationAngle.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "Actor.h"
 
 // @f4 0x141094f60
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -22,14 +24,12 @@ extern const float DEG_360_CombatTargetMap;
 // src: RTTI base classes
 class CombatObjectBase : public NiRefObject {};
 class CombatObjectSaveLoadManager;
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 template<class Object, class SaveLoadManager, class SaveBuffer, class LoadBuffer>
 class CombatObjectT : public CombatObjectBase {};
 class CombatObject : public CombatObjectT<CombatObject, CombatObjectSaveLoadManager,
                                           BGSSaveGameBuffer, BGSLoadGameBuffer> {};
 
-class Actor;
 
 // src: PC_PDB_2019 class layout
 class CombatTargetLocation : public CombatObject

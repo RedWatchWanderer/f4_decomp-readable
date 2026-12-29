@@ -11,6 +11,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "havok_base.h"
 
 // @f4 0x141f54770
 namespace ns_hkbStateDependentModifier_ctor {
@@ -91,28 +92,7 @@ hkbStateDependentModifier::hkbStateDependentModifier()
 namespace ns_hkbStateDependentModifier_getMaxNumChildren {
 // src: PC_PDB_2019 0x141f54920 (Havok/Behavior/Utilities/Modifier/StateDependent/hkbStateDependentModifier.cpp)
 
-// src: PC_PDB_2019 (hkBool: a bool stored in one byte)
-class hkBool
-{
-public:
-    operator bool() const { return m_bool != 0; }
-    hkBool& operator=(bool b) { m_bool = static_cast<char>(b); return *this; }
 
-    char m_bool;
-};
-
-// src: PC_PDB_2019 (hkArray<T>, reduced)
-template <class T>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    const T& operator[](int i) const { return m_data[i]; }
-
-    T* m_data;                  // 00
-    int m_size;                 // 08
-    int m_capacityAndFlags;     // 0C
-};
 
 // src: PC_PDB_2019 (hkbStateMachine, reduced to what the modifier reads)
 class hkbStateMachine
@@ -328,74 +308,7 @@ namespace ns_hkbStateDependentModifier_setModifier {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void __first_virtual_table_function__();
-    virtual const void* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
 
-    hkUint16 getMemorySizeAndFlags() const { return static_cast<hkUint16>(m_memSizeAndRefCount >> 16); }
-
-    // The low 16 bits are the reference count; objects without a memory size are not counted.
-    // (Havok declares these HK_FORCE_INLINE.)
-    __forceinline void addReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            hkUint32 oldValue;
-            hkUint32 newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue + 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
-                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
-        }
-    }
-
-    __forceinline void removeReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            hkUint32 oldValue;
-            hkUint32 newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
-                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
-            if ((newValue & 0xffff) == 0)
-            {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    mutable hkUint32 m_memSizeAndRefCount;
-};
-
-template<typename T>
-class hkRefPtr
-{
-public:
-    __forceinline void operator=(T* e)
-    {
-        if (e)
-        {
-            e->addReference();
-        }
-        if (m_pntr)
-        {
-            m_pntr->removeReference();
-        }
-        m_pntr = e;
-    }
-
-    T* m_pntr;
-};
 
 class hkbModifier : public hkReferencedObject
 {
@@ -462,11 +375,6 @@ void hkbStateDependentModifier_addStateId(IntArrayOwner* owner, int32_t value)
 namespace ns_hkbStateDependentModifier_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141f54c90
 
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_finishing;
-};
 
 // Tells the behavior graph which kind of node this is.
 enum hkbNodeType : unsigned char

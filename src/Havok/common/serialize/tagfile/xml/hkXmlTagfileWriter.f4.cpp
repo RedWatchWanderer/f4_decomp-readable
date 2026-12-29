@@ -4,6 +4,11 @@
 #include <new>
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "shared/hkDataObject.h"
+#include "shared/hkDataObject_Handle.h"
+#include "shared/hkDataClass.h"
+#include "shared/hkStringMapOperations.h"
+#include "shared/hkCachedHashMap.h"
 
 // @f4 0x1417f0bb0
 namespace ns_hkXmlTagfileWriter_save {
@@ -11,11 +16,6 @@ namespace ns_hkXmlTagfileWriter_save {
 
 class hkDataObjectImpl;
 
-class hkDataObject
-{
-public:
-    hkDataObjectImpl* m_impl;
-};
 
 class hkTagfileWriter : public hkReferencedObject
 {
@@ -185,27 +185,8 @@ public:
     class AddDataObjectListener;
 };
 
-struct hkDataObject_Handle
-{
-    void* m_p0;
-    void* m_p1;
-};
 
-struct hkDataObject;
-class hkDataClass;
-struct hkStringMapOperations {};
 
-template <typename Operations, typename Allocator>
-class hkCachedHashMap
-{
-public:
-    hkCachedHashMap(Operations ops);
-
-    void* m_elem;
-    int m_numElems;
-    int m_hashMod;
-    Operations m_operations;
-};
 
 struct Handle
 {
@@ -254,7 +235,6 @@ SeenObjects::SeenObjects(hkTagfileWriter::AddDataObjectListener* listener)
 
 // @f4 0x1417f2570
 namespace ns_SeenObjects_addClass {
-struct hkStringMapOperations {};
 
 template <typename Ops, typename Alloc = hkContainerHeapAllocator>
 class hkCachedHashMap {
@@ -766,11 +746,6 @@ void Context_writeClass(Indenter &indent, const hkDataClass &klass,
 namespace ns_Context_writeFile {
 class hkDataWorld;
 
-struct hkDataObject_Handle
-{
-    void* uiUnknown00; // meaning unknown
-    void* uiUnknown08; // meaning unknown
-};
 
 class hkDataRefCounted
 {
@@ -810,11 +785,6 @@ public:
     virtual const hkDataClassImpl* getClass() const;
 };
 
-class hkDataClass
-{
-public:
-    hkDataClassImpl* m_impl;
-};
 
 class hkDataObject
 {
@@ -876,7 +846,6 @@ public:
     };
 };
 
-struct hkStringMapOperations {};
 
 template <typename Operations, typename Allocator>
 class hkCachedHashMap
@@ -1151,10 +1120,6 @@ public:
     };
 };
 
-struct hkDataObject_Handle;
-class hkDataObject;
-class hkDataClass;
-struct hkStringMapOperations {};
 
 template <typename Operations, typename Allocator>
 class hkCachedHashMap

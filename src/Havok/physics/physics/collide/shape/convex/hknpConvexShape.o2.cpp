@@ -6,6 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include "havok_base.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x14164e960
 #pragma push_macro("g_vectorfConstants")
@@ -14,18 +15,7 @@ namespace ns_hknpConvexShape_calcAabb {
 
 class hkRefCountedProperties;
 
-class hknpShape : public hkReferencedObject {
-protected:
-    hkUint16 m_flags;
-    hkUint8 m_numShapeKeyBits;
-    hkUint8 m_dispatchType;
-    hkReal m_convexRadius;
-    hkUlong m_userData;
-    hkRefCountedProperties* m_properties;
-    hkUint8 m_shapeState[8];
-};
 
-class hkcdVertex : public hkVector4f {};
 
 template <class T>
 class hkRelArray {
@@ -111,34 +101,8 @@ namespace ns_hknpConvexShape_getFaceInfo {
 
 class hkRefCountedProperties;
 
-class hknpShape : public hkReferencedObject
-{
-    hkUint16 m_flags;
-    hkUint8 m_numShapeKeyBits;
-    hkUint8 m_dispatchType;
-    hkReal m_convexRadius;
-    hkUlong m_userData;
-    hkRefCountedProperties* m_properties;
-    hkUint8 m_shapeState[8];
-};
 
-template <class T>
-class hkRelArray
-{
-public:
-    const T* begin() const
-    {
-        return reinterpret_cast<const T*>(reinterpret_cast<const char*>(this) + m_offset);
-    }
 
-private:
-    hkUint16 m_size;
-    hkUint16 m_offset;
-};
-
-class hkcdVertex : public hkVector4f
-{
-};
 
 class hknpConvexShape : public hknpShape
 {

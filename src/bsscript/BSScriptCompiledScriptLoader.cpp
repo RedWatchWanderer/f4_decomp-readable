@@ -32,6 +32,8 @@
 #include "shared/StringHandle.h"
 #include "shared/TableEntry.h"
 #include "shared/TreeBlock.h"
+#include "shared/HashTable.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
 
 // @f4 0x14271d990
 namespace ns_BSScript_CompiledScriptLoader_ctor {
@@ -491,10 +493,6 @@ void BSScriptCompiledScriptLoader_lambda_7ebb8ff6_operator_call(NamedHandle* han
 
 // @f4 0x142724b30
 namespace ns_BSScriptCompiledScriptLoader_lambda_6d057e03_operator_call {
-struct FixedString
-{
-    const char* entry;
-};
 
 struct ScriptObject
 {
@@ -903,12 +901,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BSScript_BS
 
 // @f4 0x142725560
 namespace ns_BSTScatterTableKernel_GetAt_BSTScrapHashMap_UnlinkedTypes_Function_NoOpPreviousValueFunctor {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
 
 struct HashTableHeader
 {
@@ -942,12 +934,6 @@ bool BSTScatterTableKernel_GetAt_BSTScrapHashMap_UnlinkedTypes_Function_NoOpPrev
 
 // @f4 0x1427255d0
 namespace ns_BSTScatterTableKernel_GetAt_UnlinkedTypes_Function_NoOpPreviousValueFunctor {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
 
 struct HashTableHeader
 {
@@ -2901,7 +2887,6 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedStri
 
 // @f4 0x142727b20
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptCompiledScriptLoader_2 {
-struct FixedStr { const void* pData; };
 struct ArgVal { uint64_t unk00[2]; };
 extern "C" {
 void BSFixedString_ctor_2(FixedStr* dst, const FixedStr* src);
@@ -3390,12 +3375,6 @@ namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_B
 struct TableKey;
 struct TableValue;
 
-struct TableEntry
-{
-    TableKey* key;
-    TableValue* value;
-    TableEntry* next;
-};
 
 struct PointerTable
 {
@@ -3570,10 +3549,8 @@ protected:
     static void UpdateInitState(char*, uint32_t*) throw();
 };
 
-class BSFixedString { const char* data; };
 namespace BSScript { namespace UnlinkedTypes { struct ObjVariable { uint32_t type; uint64_t value; }; } }
 
-struct BSTScatterTableDefaultKVStorage {};
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
 template <class K, class V, class S> struct BSTScatterTableEntry
 {
@@ -4527,10 +4504,6 @@ Object* BSTScatterTableDefaultKVStorage_ctor_ByteCode(Object* object, void* unus
 
 // @f4 0x142729110
 namespace ns_BSTScatterTableEntry_ctor_BSFixedString_uchar {
-struct BSFixedString
-{
-    uint8_t unknown000[0x8];
-};
 
 struct Object
 {
@@ -4657,7 +4630,6 @@ struct ObjVariable
 };
 }}
 
-struct BSTScatterTableDefaultKVStorage;
 
 template <class K, class V, class S> class BSTScatterTableEntry
 {
@@ -5502,7 +5474,6 @@ public:
     ScrapHeap* GetThreadScrapHeap();
 protected: static void UpdateInitState(char*,unsigned int*);
 };
-class BSFixedString;
 namespace BSScript {namespace UnlinkedTypes {class ObjVariable;} namespace ByteCode {class Argument;}}
 extern char BSTScatterTableKernel_deadbeef_ObjVariable[],BSTScatterTableKernel_deadbeef_ByteCode[],BSTScatterTableKernel_deadbeef_BSTScatterTableTraits_BSFixedString_BSTScatterTableDefaultKVStorage[];
 template<class K,class V> struct ScrapMapTerminator;
@@ -7563,12 +7534,7 @@ CachedErrorMessageImpl_6d057e03* CachedErrorMessageImpl_6d057e03::ScalarDeleting
 
 // @f4 0x14272b900
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_6d40ed7e {
-struct MemoryManager;
 struct ResourceRecord;
-struct FixedString
-{
-    const char* entry;
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -8127,14 +8093,6 @@ uint32_t BSTArray_Add_StructOrderInfo(ScrapArray* array, void** element)
 
 // @f4 0x14272c080
 namespace ns_BSTArray_AddUninitialized_FunctionDebugInfo {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -9568,13 +9526,6 @@ struct HashEntry
     HashEntry* next;
 };
 
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-};
 
 // Finds an unused entry by scanning the table backwards from its free cursor; returns it, or null when none are free.
 HashEntry* BSTScatterTableKernel_GetNewEntry_ByteCode(HashTable* table, HashEntry* entries)
@@ -10106,14 +10057,6 @@ void BSTHashMapBase_QContainsKey_UnlinkedTypes_Function(Object* apArg1)
 
 // @f4 0x14272df10
 namespace ns_BSTHashMapBase_QContainsKey_BSTBTreePolicy_BSTScrapSet_Entry {
-class BSFixedString {
-public:
-    const char* QString() const;
-    bool operator==(const BSFixedString& other) const { return entry == other.entry; }
-
-private:
-    const void* entry;
-};
 struct BSTObjectArenaScrapAlloc;
 
 template <class Key>
@@ -10283,7 +10226,6 @@ bool ResourceTable::BSTScatterTableKernel_QContainsKey_UnlinkedTypes_Function(Re
 namespace ns_BSTScatterTableBase_QContainsKeyImpl_BSTScrapHashMap {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
-struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
 
 struct ScatterTable {
     uint32_t pad0;
@@ -10322,7 +10264,6 @@ bool ScatterTableContains(ScatterTable* table, const uint64_t& key)
 namespace ns_BSTScatterTableBase_QContainsKeyImpl_UnlinkedTypes_Function {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
-struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
 
 struct ScatterTable {
     uint32_t pad0;
@@ -11257,12 +11198,6 @@ namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSScript_Un
 // Folds an eight-byte value into a CRC-32 hash, writing the result.
 void BSCRC32_GenerateCRC_uint64(unsigned int* a_result, unsigned __int64 a_value, unsigned int a_seed);
 
-// One entry of the scatter table as far as this function needs it: the key and the next entry of the chain.
-struct ScatterEntry
-{
-	unsigned __int64 m_key;           // 00
-	ScatterEntry* m_next;   // 08
-};
 
 // A scatter (open hash) table keyed by an eight-byte value, its entries at +0x20.
 struct ScatterTable
@@ -11309,12 +11244,6 @@ namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSScript_Un
 // Folds an eight-byte value into a CRC-32 hash, writing the result.
 void BSCRC32_GenerateCRC_uint64(unsigned int* a_result, unsigned __int64 a_value, unsigned int a_seed);
 
-// One entry of the scatter table as far as this function needs it: the key and the next entry of the chain.
-struct ScatterEntry
-{
-	unsigned __int64 m_key;           // 00
-	ScatterEntry* m_next;   // 08
-};
 
 // A scatter (open hash) table keyed by an eight-byte value, its entries at +0x20.
 struct ScatterTable
@@ -11361,12 +11290,6 @@ namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_BSScript_Un
 // Folds an eight-byte value into a CRC-32 hash, writing the result.
 void BSCRC32_GenerateCRC_uint64(unsigned int* a_result, unsigned __int64 a_value, unsigned int a_seed);
 
-// One entry of the scatter table as far as this function needs it: the key and the next entry of the chain.
-struct ScatterEntry
-{
-	unsigned __int64 m_key;           // 00
-	ScatterEntry* m_next;   // 08
-};
 
 // A scatter (open hash) table keyed by an eight-byte value, its entries at +0x20.
 struct ScatterTable

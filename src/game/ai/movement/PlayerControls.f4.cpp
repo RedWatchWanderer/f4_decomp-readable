@@ -17,6 +17,9 @@
 #include "Setting.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
+#include "NiAVObject.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BSInputEventUser.h"
 
 // @f4 0x140f42a90
 namespace ns_PlayerControls_QAllowChangePOV {
@@ -220,7 +223,6 @@ class BGSAnimationSequencer;
 class BGSAction;
 class TESIdleForm;
 class BGSSoundDescriptorForm;
-class NiAVObject;
 class TESAmmo;
 class BGSAttackData;
 class BGSDefaultObjectManager : public TESForm {
@@ -302,10 +304,6 @@ public:
   TESActionData(ACTIONPRIORITY priority, TESObjectREFR *actor, BGSAction *action,
                 TESObjectREFR *target, Data data)
       : BGSActionData(priority, actor, action, target, data) {}
-};
-class BGSEquipIndex {
-public:
-  unsigned uiIndex;
 };
 class TBO_InstanceData : public BSIntrusiveRefCounted {
 public:
@@ -537,17 +535,6 @@ bool PlayerControls::DoAction(DEFAULT_OBJECT aeAction, ActionInput::ACTIONPRIORI
 
 // @f4 0x140f43620
 namespace ns_PlayerControls_ForceReleaseHeldStateHandlers {
-// src: PC_PDB_2019 (BSFixedString constructors, operator=, destructor)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    BSFixedString(const BSFixedString& arOther);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& arOther);
-
-    void* pData;
-};
 
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;   // the first-use flags of the empty string below
 extern BSFixedString BSFixedString_QEmptyString_empty;  // "empty"; src: PC_PDB_2019 data names
@@ -962,13 +949,6 @@ struct PlayerControlsMovementData : public MovementData
 
 class TESCamera;
 
-class BSInputEventUser
-{
-public:
-    virtual ~BSInputEventUser();
-    virtual bool ShouldHandleEvent(const void* apEvent);
-    bool bInputEventHandlingEnabled;   // 0x08
-};
 
 class BSIntrusiveRefCounted
 {
@@ -1741,15 +1721,6 @@ void PlayerControls::UnregisterHandler(PlayerInputHandler* apHandler)
 namespace ns_PlayerControls_lambda_3d28f62d_operator_call {
 // src: PC_PDB_2019 0x140f46280
 
-// The reference-counted string the event carries.
-class BSFixedString {
-public:
-    BSFixedString(const char* str);
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    void* data;
-};
 
 // Raised when a tutorial message is shown.
 class TutorialEvent {

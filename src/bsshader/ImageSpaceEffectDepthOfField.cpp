@@ -5,6 +5,7 @@
 #include "Setting.h"
 #include <new>
 #include "shared/ImageSpaceEffectParam.h"
+#include "MemoryManager.h"
 
 // @f4 0x1428d0750
 namespace ns_ImageSpaceEffectDepthOfField_ctor {
@@ -113,10 +114,6 @@ ImageSpaceEffectDepthOfField::ImageSpaceEffectDepthOfField() : UseFog(false)
 
 // @f4 0x1428d0a40
 namespace ns_ImageSpaceEffectDepthOfField_Setup {
-class MemoryManager {
-public:
-  void *Allocate(size_t, unsigned, bool);
-};
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);

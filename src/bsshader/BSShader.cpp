@@ -10,6 +10,10 @@
 #include "shared/PoolEntry.h"
 #include "shared/PoolOwner.h"
 #include "shared/ScatterEntry.h"
+#include "shared/OwnedObject.h"
+#include "shared/HashTable.h"
+#include "shared/HashEntry.h"
+#include "shared/MapEntry.h"
 
 // @f4 0x142890be0
 namespace ns_BSShader_SetupMaterial {
@@ -1847,7 +1851,6 @@ bool BSTScatterTableKernel_GetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShad
 
 // @f4 0x1428922d0
 namespace ns_BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_ComputeShader_BSShader {
-struct OwnedObject;
 
 // One chained hash-table slot.  src: reasoned name
 struct HashEntry {
@@ -1988,7 +1991,6 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 
 // @f4 0x142892510
 namespace ns_BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_PixelShader_BSShader {
-struct OwnedObject;
 
 // One chained hash-table slot.  src: reasoned name
 struct HashEntry {
@@ -2049,7 +2051,6 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 
 // @f4 0x1428925d0
 namespace ns_BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_VertexShader_BSShader {
-struct OwnedObject;
 
 // One chained hash-table slot.  src: reasoned name
 struct HashEntry {
@@ -2186,7 +2187,6 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 
 // @f4 0x142892750
 namespace ns_BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_DomainShader_BSContainer {
-struct OwnedObject;
 
 // One chained hash-table slot.
 struct HashEntry {
@@ -2246,7 +2246,6 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 
 // @f4 0x142892810
 namespace ns_BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_HullShader_BSContainer {
-struct OwnedObject;
 
 // One chained hash-table slot.
 struct HashEntry {
@@ -2306,7 +2305,6 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 
 // @f4 0x1428928d0
 namespace ns_BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_PixelShader_BSContainer {
-struct OwnedObject;
 
 // One chained hash-table slot.  src: reasoned name
 struct HashEntry {
@@ -2365,7 +2363,6 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 
 // @f4 0x142892990
 namespace ns_BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_VertexShader_BSContainer {
-struct OwnedObject;
 
 // One chained hash-table slot.  src: reasoned name
 struct HashEntry {
@@ -3795,13 +3792,6 @@ struct HashEntry
     HashEntry* next;
 };
 
-struct HashTable
-{
-    uint32_t flags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-};
 
 HashEntry* BSTScatterTableKernel_GetNewEntry_PixelShader(HashTable* table, HashEntry* entries)
 {
@@ -3973,12 +3963,6 @@ ScatterEntry* ScatterTable::BSTScatterTableKernel_HashToEntry_BSShaderTechniqueI
 
 // @f4 0x142894b80
 namespace ns_BSTScatterTableKernel_HashToEntry_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_6 {
-struct HashEntry
-{
-    uint64_t key;
-    void* value;
-    HashEntry* next;
-};
 
 struct HashTable
 {
@@ -4582,7 +4566,6 @@ void BSTScatterTableBase_Rehash_DomainShader(Table_BSTScatterTableBase_Rehash_Do
 
 // @f4 0x142895010
 namespace ns_BSTScatterTableBase_Rehash_HullShader {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -4607,14 +4590,6 @@ inline void GameHeapFree(void* memory)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
 }
 
-// One slot of the map; an unused slot has a null next.
-struct MapEntry
-{
-    uint32_t key;
-    uint32_t pad04;
-    void* value;
-    MapEntry* next;
-};
 
 struct HashMap
 {

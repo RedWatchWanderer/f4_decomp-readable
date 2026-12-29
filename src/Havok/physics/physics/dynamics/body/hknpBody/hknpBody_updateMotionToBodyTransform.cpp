@@ -2,6 +2,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define hkPackedUnitVector_m_offset hkPackedUnitVector_m_offset_2
 #include "hkPlanarPrelude.h"
+#include "hkAabb16.h"
 
 struct hknpBodyId : hkHandle<hkUint32, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {};
 struct hknpMotionId : hkHandle<hkUint32, 0x7fffffff, struct hknpMotionIdBaseDiscriminant> {};
@@ -9,11 +10,6 @@ struct hknpMaterialId : hkHandle<hkUint16, 0xffff, struct hknpMaterialIdBaseDisc
 struct hknpBodyQualityId : hkHandle<hkUint8, 0xff, struct hknpBodyQualityIdBaseDiscriminant> {};
 struct hknpCollisionFlags : hkFlags<void, int> {};
 
-struct hkAabb16
-{
-    hkUint16 m_min[4]; // layout guessed: 3 coords plus one extra word each
-    hkUint16 m_max[4];
-};
 
 class hknpMotion
 {

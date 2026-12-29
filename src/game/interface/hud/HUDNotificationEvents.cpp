@@ -9,6 +9,8 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
+#include "shared/BGSLocalizedString.h"
+#include "shared/XPChangeData.h"
 
 // @f4 0x140a64330
 namespace ns_ExperienceMeterDisplayData_ctor {
@@ -235,10 +237,6 @@ struct BSStringT {
     unsigned short sMaxLen;    // 0x0a
 };
 
-class BGSLocalizedString {
-public:
-    BSStringPoolEntry* pData;  // 0x00
-};
 
 class TESQuestTarget;
 
@@ -260,9 +258,6 @@ public:
     unsigned int uiFlags;               // 0x20
 };
 
-struct XPChangeData {
-    unsigned char bytes[16];
-};
 
 template <class T>
 struct BSTOptional {
@@ -403,13 +398,6 @@ public:
     unsigned short sType;
 };
 
-struct XPChangeData
-{
-    unsigned int PlayerLevel;
-    float InitialExperiencePoints;
-    float ExperiencePointsAdded;
-    bool SyncedXP;
-};
 
 template <class T>
 struct BSTOptional

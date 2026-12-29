@@ -10,6 +10,7 @@
 #include "OBJ_REFR.h"
 #include "BSPointerHandle.h"
 #include "AITimer.h"
+#include "shared/HandleManager.h"
 
 // Private stand-ins until include/ has the types.
 
@@ -22,7 +23,6 @@ class BGSLocation;
 class TESObjectCELL;
 class TESWorldSpace;
 class BSPathingAvoidNodeArray;
-class HandleManager;
 struct ObjectstoAcquire;
 struct Owner;
 class TESPackage;
@@ -34,9 +34,6 @@ enum PROCESS_TYPE { PROCESS_TYPE_3 = 3 };
 
 #include "NiPointer.h"
 
-class HandleManager
-{
-};
 
 template<class Handle> class BSPointerHandleManager;
 template<>

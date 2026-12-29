@@ -1,4 +1,5 @@
 #include "hkPlanarPrelude.h"
+#include "shared/hkDiagonalizedMassProperties.h"
 
 namespace hknpShapeType { enum Enum : int; }
 namespace hkcdGsk { struct Cache; }
@@ -16,7 +17,6 @@ struct hknpAabbQuery;
 struct hknpQueryFilterData;
 struct hknpShapeQueryInfo;
 struct hknpSolverInfo;
-struct hkDiagonalizedMassProperties;
 struct hkGeometry;
 template <class T> class hkBlockStream { public: class Writer; };
 

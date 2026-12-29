@@ -6,6 +6,8 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "NiTransform.h"
+#include "shared/BSShader.h"
+#include "shared/RenderTargetManager.h"
 
 // @f4 0x142876370
 namespace ns_BSDFCompositeShader_dtor {
@@ -625,11 +627,6 @@ public:
   BSShaderProperty *pShaderProperty;
   BSGeometry *pGeometry;
 };
-class BSShader {
-public:
-  virtual void SetupGeometry(BSRenderPass *);
-  char shaderState[0x118 - 8];
-};
 class BSDFCompositeShader : public BSShader {
 public:
   unsigned uiCurrentTechniqueID, uiCurrentDecl;
@@ -687,7 +684,6 @@ struct NiAlphaProperty {
 // The pass is the only argument to the alpha property lookup.
 extern NiAlphaProperty *BSRenderPass_GetAlphaProperty(const BSRenderPass *);
 extern unsigned BSDFCompositeShaderPixelConstants_GetSize(unsigned, unsigned);
-struct RenderTargetManager;
 extern RenderTargetManager BSGraphics_gRenderTargetManager;
 // Both dimension queries receive the render target manager as their object.
 extern unsigned BSGraphics_RenderTargetManager_QCurrentRenderTargetWidth(RenderTargetManager *);
@@ -1387,10 +1383,6 @@ unsigned int BSDFCompositeShader_GetShaderDeclFromID(const void* context, unsign
 namespace ns_BSDFCompositeShader_GetTechniqueName {
 int __cdecl FormatTextBuffer(char* apBuffer, size_t auiBufferSize, const char* apFormat, ...);
 
-class BSShader {
-public:
-    virtual ~BSShader();
-};
 
 class BSDFCompositeShader : public BSShader {
 public:

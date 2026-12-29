@@ -12,6 +12,8 @@
 #include <intrin.h>
 #include <new>
 #include "MemoryManager.h"
+#include "NiObject.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x141c79bc0
 namespace ns_NiPSysSphericalCollider_CopyMembers {
@@ -151,9 +153,7 @@ struct AllocContext
 
 extern const float real_3f800000;  // 1.0f
 
-class NiObject;
 struct NiPSysSpawnModifier;
-struct NiAVObject;
 struct NiPSysSphericalCollider;
 
 NiPSysSphericalCollider* InitializeSphericalCollider(NiPSysSphericalCollider* apCollider, float afBounce, bool abSpawnOnCollide, bool abDieOnCollide, NiPSysSpawnModifier* apSpawn, NiAVObject* apObj, float afRadius) throw();
@@ -682,10 +682,6 @@ struct NiRefObject {
     void* unk38;
 };
 
-struct RefCounted {
-    void* vtable;
-    volatile long refCount;
-};
 
 extern "C" void NiPSysSphericalCollider_dtor(NiRefObject* self)
 {

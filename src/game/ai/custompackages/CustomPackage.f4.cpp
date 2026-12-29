@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "Actor.h"
 
 // @f4 0x140f52080
 namespace ns_CustomActorPackageData_LoadGame {
@@ -18,7 +19,6 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const void* key, uint32_t seed);
 
 struct SaveBuffer;
 struct Reference;
-struct Actor;
 
 class Factory;
 class Handler;

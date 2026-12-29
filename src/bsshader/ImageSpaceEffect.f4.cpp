@@ -1,5 +1,6 @@
 // Functions of bsshader/ImageSpaceEffect in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/ImageSpaceEffectParam.h"
 
 // @f4 0x1428ce0b0
 namespace ns_ImageSpaceEffect_ctor {
@@ -48,7 +49,6 @@ public:
     virtual ~NiTPrimitiveArray();
 };
 
-class ImageSpaceEffectParam;
 class ImageSpaceTexture;
 
 class ImageSpaceEffect

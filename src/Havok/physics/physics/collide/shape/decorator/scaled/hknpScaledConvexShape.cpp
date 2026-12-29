@@ -13,6 +13,12 @@
 #include "shared/ThreadData.h"
 #include "shared/hkFixedArray.h"
 #include "shared/hkObj.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpCollisionQueryContext.h"
+#include "shared/hknpQueryFilterData.h"
+#include "shared/hknpShapeQueryInfo.h"
+#include "shared/hknpShapeKeyPath.h"
+#include "shared/hkDiagonalizedMassProperties.h"
 
 // @f4 0x1416df480
 namespace ns_hknpScaledConvexShapeBase_ctor_hkFinishLoadedObjectFlag {
@@ -48,22 +54,7 @@ int Obj::hknpScaledConvexShapeBase_calcSize()
 namespace ns_hknpScaledConvexShapeBase_calcAabb {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-class hkcdVertex : public hkVector4f {};
 class hkRefCountedProperties;
-struct __declspec(align(16)) hknpShape : hkReferencedObject {
-  unsigned short m_flags;
-  unsigned char m_numShapeKeyBits, m_dispatchType;
-  hkReal m_convexRadius;
-  hkUint64 m_userData;
-  hkRefCountedProperties *m_properties;
-  char m_padding[8];
-};
-template <class T> struct hkRelArray {
-  unsigned short m_size, m_offset;
-  const T *begin() const {
-    return reinterpret_cast<const T *>(reinterpret_cast<const char *>(this) + m_offset);
-  }
-};
 class hknpConvexShape : public hknpShape {
 public:
   hkRelArray<hkcdVertex> m_vertices;
@@ -178,23 +169,7 @@ void hknpScaledConvexShapeBase_getNumberOfSupportVertices(Object* apArg1)
 namespace ns_hknpScaledConvexShapeBase_getSupportingVertex {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-class hkcdVertex : public hkVector4f {};
 class hkRefCountedProperties;
-struct __declspec(align(16)) hknpShape : hkReferencedObject {
-  unsigned short m_flags;
-  unsigned char m_numShapeKeyBits, m_dispatchType;
-  hkReal m_convexRadius;
-  hkUint64 m_userData;
-  hkRefCountedProperties *m_properties;
-  char m_padding[8];
-};
-template <class T> struct hkRelArray {
-  unsigned short m_size, m_offset;
-  const T *begin() const {
-    return reinterpret_cast<const T *>(reinterpret_cast<const char *>(this) +
-                                       m_offset);
-  }
-};
 class hknpConvexShape : public hknpShape {
 public:
   hkRelArray<hkcdVertex> m_vertices;
@@ -285,27 +260,8 @@ namespace ns_hknpScaledConvexShapeBase_convertVertexIdsToVertices {
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
 class hkRefCountedProperties;
-class hkcdVertex;
-struct hknpCollisionDispatchType;
 class hknpDecoratorShape;
 class hknpScaledConvexShapeBase;
-class hknpShape;
-struct hknpCollisionDispatchType
-{
-	enum Enum {};
-};
-class hknpShape : public hkReferencedObject
-{
-public:
-	enum FlagsEnum {};
-	hkFlags<hknpShape::FlagsEnum,unsigned short> m_flags;
-	unsigned char m_numShapeKeyBits;
-	hkEnum<hknpCollisionDispatchType::Enum,unsigned char> m_dispatchType;
-	float m_convexRadius;
-	unsigned __int64 m_userData;
-	hkRefCountedProperties* m_properties;
-	unsigned char pad_0028[0x8];
-};
 class hknpDecoratorShape : public hknpShape
 {
 public:
@@ -318,10 +274,6 @@ public:
 	virtual void convertVertexIdsToVertices(unsigned char const * ids, int numVerts, hkcdVertex * verticesOut) const;
 	hkVector4f m_scale;
 	hkVector4f m_translation;
-};
-class hkcdVertex : public hkVector4f
-{
-public:
 };
 extern const unsigned char hknpConvexShape_convertVertexIdsToVertices_mask[];
 void hknpScaledConvexShapeBase::convertVertexIdsToVertices(unsigned char const * ids, int numVerts, hkcdVertex * verticesOut) const
@@ -396,27 +348,6 @@ namespace ns_hknpScaledConvexShapeBase_getFaceInfo {
 
 class hkRefCountedProperties;
 
-class __declspec(align(16)) hknpShape : public hkReferencedObject {
-public:
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void getFaceInfo(int faceId, hkVector4f& planeOut, int& minAngleInOut) const;
-
-    hkUint16 m_flags;
-    hkUint8 m_numShapeKeyBits;
-    hkUint8 m_dispatchType;
-    float m_convexRadius;
-    hkUint64 m_userData;
-    hkRefCountedProperties* m_properties;
-    hkUint64 m_pad28;
-};
 
 class hknpDecoratorShape : public hknpShape {
 public:
@@ -488,14 +419,9 @@ public:
     struct Cache;
 };
 
-class hkcdVertex;
 class hkRefCountedProperties;
 class hknpShapeSignals;
 
-struct hknpShapeType
-{
-    enum Enum { Invalid };
-};
 
 // src: PC_PDB_2019 shape hierarchy and virtual method names
 class __declspec(align(16)) hknpShape : public hkReferencedObject
@@ -593,11 +519,6 @@ namespace ns_hknpScaledConvexShapeBase_calcMinAngleBetweenFaces {
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
 class hknpShapeSignals;
-class hkcdVertex;
-struct hknpShapeType
-{
-    enum Enum { INVALID };
-};
 
 namespace hkcdGsk
 {
@@ -690,31 +611,17 @@ namespace ns_hknpScaledConvexShapeBase_queryPointImpl {
 // The shape query types are not part of the shared headers, so only what this forwarder needs is
 // declared here.
 
-struct hknpCollisionQueryContext
-{
-};
 
 struct hknpPointQuery
 {
 };
 
-struct hknpQueryFilterData
-{
-};
 
-struct hknpShapeQueryInfo
-{
-};
 
 class hknpCollisionQueryCollector
 {
 };
 
-class hknpShape
-{
-public:
-    virtual ~hknpShape();
-};
 
 class hknpShapeUtil
 {
@@ -747,13 +654,6 @@ namespace ns_hknpScaledConvexShapeBase_queryAabbImpl_hkArray {
 struct hknpCollisionQuery { unsigned char pad[0x20]; };
 struct hknpAabbQuery : hknpCollisionQuery { hkAabb m_aabb; };
 struct hknpShapeQueryInfo { unsigned char pad[0x18]; unsigned int m_key; };
-struct hknpQueryFilterData {
-    hkUint16 m_materialId;
-    unsigned char pad02[2];
-    hkUint32 m_collisionFilterInfo;
-    hkUint64 m_userData;
-};
-struct hknpCollisionQueryContext { void* m_dispatcher; };
 
 struct FilterInput {
     hkUint16 m_materialId;
@@ -853,24 +753,8 @@ appendHit:
 namespace ns_hknpScaledConvexShapeBase_queryAabbImpl_hknpCollisionQueryCollector {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hknpBodyId
-{
-    __forceinline hknpBodyId() {}
-    __forceinline explicit hknpBodyId(hkUint32 v) : m_serialAndIndex(v) {}
-    static __forceinline hknpBodyId invalid() { return hknpBodyId(0x7fffffff); }
-    hkUint32 m_serialAndIndex;
-};
 
-struct hknpMaterialId
-{
-    unsigned short m_value;
-};
 
-struct hknpShapeKeyPath
-{
-    hkUint32 m_key;
-    int m_size;
-};
 
 struct hknpQueryFilterData
 {
@@ -879,16 +763,7 @@ struct hknpQueryFilterData
     hkPadSpu<hkUint64> m_userData;
 };
 
-class hknpBody
-{
-public:
-    hkTransformf m_transform;
-    hkVector4f m_unknown40;
-    hkVector4f m_unknown50;
-    hknpBodyId m_id;
-};
 
-class hknpShape;
 class hknpShapeKeyMask;
 
 struct hknpShapeQueryInfo
@@ -971,24 +846,7 @@ public:
     virtual void addHit(const hknpCollisionResult& hit);
 };
 
-struct hknpCollisionQueryContext;
 
-class hknpShape
-{
-public:
-    virtual ~hknpShape();
-    virtual void unknown08();
-    virtual void unknown10();
-    virtual void unknown18();
-    virtual void unknown20();
-    virtual void unknown28();
-    virtual void calcAabb(const hkTransformf& transform, hkAabb& aabbOut) const;
-    void* m_unknown08;
-    void* m_unknown10;
-    void* m_unknown18;
-    void* m_unknown20;
-    void* m_unknown28;
-};
 
 extern unsigned char g_vectorfConstants_29_m128_f32_0[];
 extern "C" void hknpQueryAabbNmpUtil_checkOverlapWithNmp(const hkAabb&, const hkAabb&, hkAabb*);
@@ -1073,11 +931,8 @@ void hknpScaledConvexShapeBase_queryAabbImpl(hknpShape* apThis, hknpCollisionQue
 namespace ns_hknpScaledConvexShapeBase_buildMassProperties {
 #define g_vectorfConstants g_vectorfConstants_2
 
-struct hkDiagonalizedMassProperties;
 class hkRefCountedProperties;
 class hknpShapeSignals;
-struct hknpShapeType { enum Enum : int; };
-class hkcdVertex : public hkVector4f {};
 
 class hknpShape : public hkReferencedObject {
 public:
@@ -1183,11 +1038,6 @@ BuildConfig* hknpScaledConvexShapeBase_buildSurfaceGeometry(SurfaceShape* self, 
 
 // @f4 0x1416e2a70
 namespace ns_hknpScaledConvexShape_ctor_hknpConvexShape {
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
 class hknpShape
 {
@@ -1198,34 +1048,6 @@ public:
     };
 };
 
-class hknpConvexShape
-{
-public:
-    virtual ~hknpConvexShape();
-    union
-    {
-        volatile long m_memSizeAndRefCount;
-        struct
-        {
-            uint16_t m_refCount;
-            uint16_t m_memSize;
-        };
-    };
-
-    void addReference()
-    {
-        if (m_memSize != 0)
-        {
-            long oldValue;
-            long newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
-        }
-    }
-};
 
 class hknpShapeSignals
 {
@@ -1409,9 +1231,6 @@ inline TYPE* hkAllocateStack(int n, const char* what)
     return static_cast<TYPE*>(hkMemoryRouter::getInstance().stack().fastBlockAlloc(n * int(sizeof(TYPE))));
 }
 
-struct hkcdVertex {
-    float m_quad[4];
-};
 
 template <typename T>
 class hkFixedArray {
@@ -1452,16 +1271,6 @@ public:
 extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
 struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };   // hkContainerTempAllocator::s_alloc
-struct hkContainerTempAllocator { static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; } };
-template <typename T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 template <typename T, typename Allocator>
 class hkArray : public hkArrayBase<T> {
 public:
@@ -1527,7 +1336,6 @@ class hkLocalBuffer : public hkFixedArray<T>
 public:
     ~hkLocalBuffer();
 };
-class hkcdVertex { float m_position[4]; };
 
 // src: PC_PDB_2019 0x1416e2ed0
 template <>
@@ -1745,40 +1553,8 @@ void hknpScaledConvexShapeScaleAndTransformCollector::addHit(const hknpCollision
 
 // @f4 0x1416e3290
 namespace ns_hkAabbUtil_calcAabb_hkTransformf_hkVector4f {
-class hkVector4f
-{
-public:
-    // (Havok declares these HK_FORCE_INLINE.)
-    template<int I>
-    __forceinline void setBroadcast(const hkVector4f& v) { m_quad = _mm_shuffle_ps(v.m_quad, v.m_quad, _MM_SHUFFLE(I, I, I, I)); }
-    __forceinline void mul(const hkVector4f& a) { m_quad = _mm_mul_ps(m_quad, a.m_quad); }
-    __forceinline void setAbs(const hkVector4f& v) { m_quad = _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(v.m_quad), 1), 1)); }
-    __forceinline void setAdd(const hkVector4f& a, const hkVector4f& b) { m_quad = _mm_add_ps(a.m_quad, b.m_quad); }
-    __forceinline void add(const hkVector4f& a) { m_quad = _mm_add_ps(m_quad, a.m_quad); }
-    __forceinline void setNeg4(const hkVector4f& v)
-    {
-        __m128i mask = _mm_insert_epi16(_mm_setzero_si128(), 0x8000, 1);
-        mask = _mm_shuffle_epi32(mask, 0);
-        m_quad = _mm_xor_ps(_mm_castsi128_ps(mask), v.m_quad);
-    }
 
-    __m128 m_quad;
-};
 
-class hkMatrix3f
-{
-public:
-    template<int I>
-    const hkVector4f& getColumn() const { return (&m_col0)[I]; }
-
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-};
-
-class hkRotationf : public hkMatrix3f
-{
-};
 
 class hkTransformf
 {
@@ -1791,12 +1567,6 @@ public:
     hkVector4f m_translation;
 };
 
-class hkAabb
-{
-public:
-    hkVector4f m_min;
-    hkVector4f m_max;
-};
 
 namespace hkAabbUtil
 {
@@ -1951,15 +1721,7 @@ void hknpScaledConvexShapeScaleAndTransformCollector_hasHit(Object* apArg1)
 
 // @f4 0x1416e3400
 namespace ns_hknpScaledConvexShapeBase_init {
-struct hknpShapeType
-{
-    enum Enum : int
-    {
-        ENUM_PLACEHOLDER
-    };
-};
 
-class hkcdVertex;
 
 struct hknpShape
 {

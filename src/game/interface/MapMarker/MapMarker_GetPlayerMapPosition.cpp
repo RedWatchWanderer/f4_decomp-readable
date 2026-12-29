@@ -18,6 +18,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include <intrin.h>
+#include "shared/BSPathingLockData.h"
 
 
 // The engine's handle wrapper: its copy constructor is user-written, so a handle passed by value goes through a copy.
@@ -494,12 +495,6 @@ public:
     bool bWorldMapOnly;
 };
 
-class BSPathingLockData
-{
-public:
-    virtual ~BSPathingLockData();
-    uint64_t unk08;
-};
 
 class PathingLockData : public BSPathingLockData
 {

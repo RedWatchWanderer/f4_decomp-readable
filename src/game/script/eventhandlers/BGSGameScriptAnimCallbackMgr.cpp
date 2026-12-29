@@ -33,6 +33,12 @@
 #include "shared/ScatterTable.h"
 #include "shared/StringHandle.h"
 #include "shared/TableEntry.h"
+#include "shared/BSStorage.h"
+#include "BSTArray_inst.h"
+#include "shared/FixedLengthMemoryManagementPol.h"
+#include "shared/BSStringT.h"
+#include "shared/SmartPtr.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x1412c8d80
 namespace ns_GameScript_Internal_LatentAnimationCallback_Load {
@@ -126,14 +132,6 @@ bool Loader::GameScript_Internal_LatentAnimationCallback_Load(IStorage* a_storag
 // @f4 0x1412c9100
 namespace ns_GameScript_Internal_AnimationEventCallback_Save {
 
-class MemoryManager
-{
-public:
-    class AutoScrapBuffer
-    {
-        void* data;
-    };
-};
 
 namespace BSStorageDefs
 {
@@ -976,26 +974,7 @@ public:
     virtual const char* GetFormEditorID() const;
 };
 
-// src: PC_PDB_2019 (FixedLengthMemoryManagementPol, the in-place buffer allocation policy)
-class FixedLengthMemoryManagementPol
-{
-};
 
-// src: PC_PDB_2019 (BSStringT<char,1024,FixedLengthMemoryManagementPol>): fixed buffer, then the string fields
-template <class T, int N, class Pol>
-class BSStringT : public Pol
-{
-public:
-    BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
-
-    int SPrintF(const T* apFormat, ...);
-    const T* c_str() const { return pString ? pString : str_empty; }
-
-    T Buffer[N];        // 000
-    T* pString;         // 400
-    uint16_t sLen;      // 408
-    uint16_t sMaxLen;   // 40a
-};
 
 // The script object registered for an animation event of a form.
 struct AnimEventRegistration
@@ -1607,15 +1586,6 @@ struct RefObj {
     volatile long refCount;
 };
 
-struct SmartPtr {
-    RefObj* ptr;
-    __forceinline ~SmartPtr() {
-        RefObj* p = ptr;
-        if (p && (_InterlockedExchangeAdd(&p->refCount, -1) - 1) == 0) {
-            delete p;
-        }
-    }
-};
 
 struct ScatterEntry {
     uint32_t key;
@@ -1855,7 +1825,6 @@ struct BSTScatterTableEntry : S<K, V>
 };
 
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 template <class K, class V, template <class, class> class S, class Hash, class Alloc, unsigned int N>
 struct BSTScatterTableTraits
@@ -2609,19 +2578,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // The reference count policy of a smart pointer.  src: modding community (Buffout 4 PDB, name)
 struct BSTSmartPointerIntrusiveRefCount;
@@ -3088,19 +3044,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->pData); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->pData) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // The reference count policy of a smart pointer.  src: modding community (Buffout 4 PDB, name)
 template <class T>
@@ -3240,19 +3183,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // The reference count policy of a smart pointer.  src: modding community (Buffout 4 PDB, name)
 template <class T>
@@ -3274,7 +3204,6 @@ class IVMSaveLoadInterface;
 }
 
 // A store that script data is written to.  src: modding community (Buffout 4 PDB, name)
-class BSStorage;
 
 namespace GameScript {
 namespace Internal {
@@ -3505,19 +3434,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // The reference count policy of a smart pointer.  src: modding community (Buffout 4 PDB, name)
 template <class T>
@@ -3539,7 +3455,6 @@ class IVMSaveLoadInterface;
 }
 
 // A store that script data is written to.  src: modding community (Buffout 4 PDB, name)
-class BSStorage;
 
 namespace GameScript {
 namespace Internal {
@@ -4077,9 +3992,6 @@ void BSScript_ErrorLogger_PostError_lambda_845510b3(void* logger, void* lambda, 
 
 // @f4 0x1412ce8b0
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_1024_BGSGameScriptAnimCallbackMgr {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -6072,7 +5984,6 @@ char* BSTSmartPointer_operator_assign_BSScript_BGSGameScriptAnimCallbackMgr(char
 
 // @f4 0x1412d0b70
 namespace ns_GameScript_SaveArrayFunctor_operator_call {
-struct BSStorage;
 
 namespace GameScript
 {
@@ -7062,7 +6973,6 @@ void ElementArray::ClearElements(bool dealloc) {
 namespace ns_BSTArray_Clear_LatentAnimationCallback {
 struct RefObj { virtual void Delete(unsigned int); long refs; };
 struct Node { long refs; char pad[0xc]; RefObj* obj; };
-struct MemoryManager { unsigned char pad[0x10]; void Deallocate(void*, bool); };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, PoolState*);
@@ -8344,12 +8254,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint32_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 // src: modding community
 struct BSTScatterTable;
@@ -9157,12 +9061,6 @@ void BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_GameScrip
 
 // @f4 0x1412d3b30
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptAnimCallbackMgr_2 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

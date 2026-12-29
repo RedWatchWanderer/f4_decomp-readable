@@ -6,6 +6,9 @@
 #include "BSFixedString.h"
 #include "shared/EntryManager.h"
 #include "shared/ManagedObject.h"
+#include "TESObjectREFR.h"
+#include "shared/HandlePolicy.h"
+#include "shared/FixedString.h"
 
 // @f4 0x1412c64a0
 namespace ns_GameScript_FormOrInventoryObj_ctor_BGSGameScriptInventoryObj {
@@ -105,12 +108,6 @@ Object* GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj(Object* apT
 
 // @f4 0x1412c6590
 namespace ns_GameScript_RefrOrInventoryObj_ctor_uint64 {
-class TESObjectREFR;
-// The script machine's handle policy (a polymorphic object).  src: modding community (F4SE IObjectHandlePolicy)
-class HandlePolicy {
-public:
-    void* vtable;
-};
 
 // What a script object handle refers to: the reference (may be null), its owner and a unique id.  src: modding community (F4SE VMRefHandle)
 struct VMRefHandle {
@@ -296,9 +293,6 @@ bool BGSGameScriptInventoryObj_lambda_5e4f498e_operator_call(unsigned int* apVal
 
 // @f4 0x1412c70b0
 namespace ns_BSScript_Internal_BindCObject_TESForm_BGSGameScriptInventoryObj {
-struct BSFixedString {
-    const char* data;
-};
 
 struct NiRefObject {
     virtual ~NiRefObject();
@@ -813,10 +807,6 @@ int init_BSScript_Constants_sStateVarNameC_BGSGameScriptInventoryObj()
 
 // @f4 0x142ad1df0
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptInventoryObj {
-struct FixedString
-{
-    const char* text;
-};
 
 extern FixedString sUngroupedPropertyGroupNameC_BGSGameScriptInventoryObj;
 extern void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptInventoryObj();

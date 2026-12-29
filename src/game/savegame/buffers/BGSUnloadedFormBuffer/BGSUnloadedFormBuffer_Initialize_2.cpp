@@ -1,6 +1,9 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <string.h>
+#include "ENUM_FORM_ID.h"
+#include "shared/IMemoryStoreBase.h"
+#include "shared/IMemoryStore.h"
 
 // src: PC_PDB_2019 0x140d0ad50 (function name and the parameter and local compressedBuffer names)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method and parameter names, layouts and template
@@ -16,10 +19,6 @@ enum SIZE_TYPE
     SIZE_COUNT = 3
 };
 
-// src: PDB 1.10.155 (enumeration)
-enum ENUM_FORM_ID
-{
-};
 
 // src: PC_PDB_2019 0x140cd9e20 (the function and its parameter)
 SIZE_TYPE GetSizeTypeForSize(unsigned int aiSize);
@@ -28,29 +27,7 @@ unsigned int GetSizeTypeSize(SIZE_TYPE aeSizeType);
 // src: PC_PDB_2019 0x140cd9ed0 (the function and its parameters)
 void SaveGameSizeToBuffer(char* apBuffer, unsigned int aiSize, SIZE_TYPE aeSizeType);
 
-// src: PDB 1.10.155 (the class, the destructor and virtual slots 1 to 3, the size, 0x8)
-class IMemoryStoreBase
-{
-public:
-    IMemoryStoreBase();
 
-    virtual ~IMemoryStoreBase();
-    virtual unsigned __int64 Size(const void* apMem) const = 0;
-    virtual void GetMemoryStats(struct MemoryStats* apStats) = 0;
-    virtual bool ContainsBlockImpl(const void* apMem) const = 0;
-};
-
-// src: PDB 1.10.155 (the base, the destructor and virtual slots 4 to 6, the size, 0x8)
-class IMemoryStore : public IMemoryStoreBase
-{
-public:
-    IMemoryStore();
-
-    virtual ~IMemoryStore();
-    virtual void* AllocateAlignImpl(unsigned __int64 aSize, unsigned int aAlignment) = 0;
-    virtual void DeallocateAlignImpl(void*& apMem) = 0;
-    virtual void* TryAllocateImpl(unsigned __int64 auiSize, unsigned int auiAlignment);
-};
 
 // src: PDB 1.10.155 (the base, the destructor and its overrides, Allocate and Deallocate with their parameters,
 // the static members, members at their offsets, the size, 0x90)

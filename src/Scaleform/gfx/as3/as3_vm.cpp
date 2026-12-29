@@ -13,6 +13,10 @@
 #include "shared/Member8_Object.h"
 #include "shared/Pointer.h"
 #include "shared/TableType.h"
+#include "shared/TargetStruct.h"
+#include "shared/AllocInfo.h"
+#include "shared/RefCounted.h"
+#include "shared/ASStringNode.h"
 
 // @f4 0x142050370
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Class_1358 {
@@ -484,11 +488,6 @@ Owner* Scaleform_GFx_AS3_Value_ctor_XMLElement_Pickable(Owner* self, void* a2)
 namespace ns_Scaleform_Ptr_Scaleform_GFx_DisplayObject_operator_assign_AS3 {
 extern "C" void Scaleform_RefCountNTSImpl_Release(void* self);
 
-struct RefCounted {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t refCount;
-};
 
 extern "C" RefCounted* Scaleform_Ptr_Scaleform_GFx_DisplayObject_operator_assign_AS3(RefCounted** self, RefCounted** other)
 {
@@ -518,11 +517,6 @@ void* Scaleform_GFx_AS3_Value_operator_assign_fl_Object(void* apThis)
 
 // @f4 0x1420508b0
 namespace ns_Scaleform_Ptr_Scaleform_GFx_DisplayObject_operator_assign_Sprite {
-struct RefCounted
-{
-    uint8_t unknown000[8];
-    int32_t refCount;
-};
 
 struct Holder
 {
@@ -6756,11 +6750,6 @@ void HashSetBase::add(void* pmemAddr, const NodeRef& key, size_t hashValue) {
 
 // @f4 0x142056a60
 namespace ns_Scaleform_HashSetBase_add_HashNode_GFx_AS3_AS3_All_8 {
-struct ASStringNode
-{
-    unsigned char pad[0x18];
-    int RefCount;
-};
 
 struct DynAttrsKey
 {
@@ -10918,11 +10907,6 @@ struct FixedBitSetLH_323
     unsigned int BitsCount;  // 0x08
 };
 
-// src: Scaleform SDK, Src/Kernel/SF_AllocInfo.h
-struct AllocInfo
-{
-    unsigned int StatId;
-};
 
 struct MemoryHeap
 {
@@ -16336,11 +16320,6 @@ PairB220* Scaleform_HashSetBase_Iterator_ctor_GlobalObjectScript(PairB220* self,
 
 // @f4 0x1420604d0
 namespace ns_Scaleform_GFx_AS3_AbcMultinameHash_Key_ctor_AS3_All {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
 
 extern "C" TargetStruct* Scaleform_GFx_AS3_AbcMultinameHash_Key_ctor(TargetStruct* self, TargetStruct* source)
 {

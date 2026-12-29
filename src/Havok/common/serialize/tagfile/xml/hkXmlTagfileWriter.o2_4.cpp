@@ -31,7 +31,6 @@ public:
 };
 
 // src: RTTI
-class hkOstream;
 
 void hkOstream_printf(void*,const char*,...);
 

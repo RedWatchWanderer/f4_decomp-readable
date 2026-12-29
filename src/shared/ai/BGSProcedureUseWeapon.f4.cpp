@@ -9,6 +9,11 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "shared/BGSDefaultObjectManager.h"
+#include "BSPointerHandle.h"
+#include "shared/BGSEquipIndex.h"
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x140711700
 namespace ns_BGSProcedureUseWeaponExecState_CleanUp {
@@ -86,8 +91,6 @@ public:
   BSUntypedPointerHandle() : iBits(0) {}
   BSUntypedPointerHandle(const BSUntypedPointerHandle &other) : iBits(other.iBits) {}
 };
-template <class T, class Storage = BSUntypedPointerHandle<21, 5>>
-class BSPointerHandle : public Storage {};
 
 class BSHandleRefObject : public NiRefObject {
 public:
@@ -198,10 +201,6 @@ public:
     char attributes[0x137];
     unsigned char eType;
   } WeaponData;
-};
-class BGSEquipIndex {
-public:
-  unsigned uiIndex;
 };
 class Actor;
 class AIProcess {
@@ -356,36 +355,7 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-private:
-    T* m_pObject;
-};
 
-class HandleManager;
 // Struct name is a guess: one slot of the handle table.
 struct HandleEntry
 {
@@ -455,7 +425,6 @@ template <class K, class V> struct BSTScatterTableDefaultKVStorage
 template <class K, class V, template <class, class> class S>
 struct BSTScatterTableEntry : S<K,V> { BSTScatterTableEntry* pNext; };
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
-template <class E> struct BSTScatterTableHeapAllocator {};
 template <class K, class V, template <class, class> class S, class Hash, class Alloc, unsigned N>
 struct BSTScatterTableTraits
 {

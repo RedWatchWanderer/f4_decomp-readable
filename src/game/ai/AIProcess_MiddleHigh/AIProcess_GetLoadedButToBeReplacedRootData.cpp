@@ -4,6 +4,7 @@
 #include "BSTArray_inst.h"
 #include "BSFixedString.h"
 #include <type_traits>
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 // Collects the subgraph root data of an actor whose subgraphs were replaced while the game was loading them.
 // src: PC_PDB_2019 0x140e71d60  (AIProcess::GetLoadedButToBeReplacedRootData)
@@ -37,14 +38,6 @@ struct BGSBehaviorRootData
 
 void BSTObjectArenaScrapAllocBase_ctor(void* apAllocator);   // BSTObjectArenaScrapAllocBase::BSTObjectArenaScrapAllocBase
 
-// The scrap heap an object arena's pages come from.  src: PDB 1.10.155
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase() { BSTObjectArenaScrapAllocBase_ctor(this); }
-
-    void* pScrapHeap;   // 0x0
-};
 
 // src: PDB 1.10.155
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase

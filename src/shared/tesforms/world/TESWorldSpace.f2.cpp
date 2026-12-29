@@ -5,6 +5,7 @@
 #include <float.h>
 #include <emmintrin.h>
 #include <xmmintrin.h>
+#include "NiPoint2.h"
 
 // @f4 0x140491780
 namespace ns_TESWorldSpace_LoadPartial {
@@ -201,11 +202,6 @@ namespace ns_TESWorldSpace_AdjustMapMarkerCoord {
 // src: PC_PDB_2019 0x1404936d0
 // Applies world-map offset and scale to a map marker coordinate.
 
-// Q5: private types the shared headers lack; layouts from the PDB.
-struct NiPoint2 {
-	float x;
-	float y;
-};
 
 struct WORLD_MAP_OFFSET_DATA {
 	float fMapScale;

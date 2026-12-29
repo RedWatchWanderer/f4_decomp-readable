@@ -10,12 +10,9 @@
 #include "SCRIPT_PARAMETER.h"
 #include "ScriptLocals.h"
 #include "TESForm.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/BSTArrayIterator.h"
 
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 typedef BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> BSAutoReadLock;
 
 namespace BSContainer {
@@ -25,15 +22,6 @@ namespace BSContainer {
     };
 }
 
-template <class T>
-class BSTArrayIterator {
-public:
-    BSTArrayIterator(T* apData = 0) : pData(apData) {}
-    T& operator*() const { return *pData; }
-    BSTArrayIterator& operator++() { ++pData; return *this; }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pData != arOther.pData; }
-    T* pData;
-};
 
 template <class T, class A = BSTArrayHeapAllocator>
 class BSTArray : public A, public BSTArrayBase {

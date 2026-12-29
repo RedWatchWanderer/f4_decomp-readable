@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "shared/hclConstraintSet.h"
 
 // @f4 0x142010590
 namespace ns_hclCompressibleLinkConstraintSetMx_solveSingles {
@@ -36,11 +37,6 @@ public:
 
 enum hclConstraintSetType;
 
-class hclConstraintSet : public hkReferencedObject
-{
-    hkStringPtr name;
-    hclConstraintSetType type;
-};
 
 class hclCompressibleLinkConstraintSetMx : public hclConstraintSet
 {

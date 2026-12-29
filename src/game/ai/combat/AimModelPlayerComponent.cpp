@@ -21,6 +21,9 @@
 #include "shared/RefCounted.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "shared/HandleManager.h"
+#include "shared/BSPointerHandleManagerInterface.h"
+#include "NiPointer.h"
 
 // @f4 0x140843ce0
 namespace ns_AimModelPlayerComponent_lambda_3917b636_operator_call {
@@ -464,14 +467,6 @@ struct FormTypeRef {
     unsigned char cFormType; // 0x00
 };
 
-// Form of an equipped object.  // src: PDB 1.10.155
-struct TESForm {
-    void* vftable;           // 0x00
-    void* unk08;             // 0x08
-    void* unk10;             // 0x10
-    unsigned short unk18;    // 0x18
-    unsigned char cFormType; // 0x1a
-};
 
 // Equipped weapon handed to the filter.  // src: PDB 1.10.155
 struct EquippedWeapon {
@@ -614,9 +609,6 @@ public:
     }
 };
 
-class Actor;
-class HandleManager;
-template <class T, class Manager> class BSPointerHandleManagerInterface;
 // Inner fields of the two handle types are guessed; only the ActorTarget offsets (24-byte element) are known.
 template <class T> class BSPointerHandleSmartPointer {
 public:
@@ -1126,14 +1118,6 @@ void BSTSmallArrayHeapAllocator_96_Deallocate(void)
 
 // @f4 0x140845b80
 namespace ns_BSTArray_DestructItems_AimModelPlayerComponent {
-template <class T> class NiPointer {
-    T* ptr;
-public:
-    ~NiPointer() {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-};
 
 class AimModelPlayerComponent {
 public:

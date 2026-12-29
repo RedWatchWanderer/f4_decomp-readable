@@ -32,6 +32,10 @@
 #include "shared/StaticDispatchReceiver_State.h"
 #include "shared/StaticDispatchReceiver_Target.h"
 #include "shared/ThunkInfo.h"
+#include "shared/ScaleformHeap.h"
+#include "shared/ASStringNode.h"
+#include "shared/HandlerBaseA.h"
+#include "shared/HandlerBaseB.h"
 
 // @f4 0x1423bd4b0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_11 {
@@ -239,9 +243,6 @@ struct AS3Value {
     uint64_t ValHi;
 };
 
-struct CheckResult {
-    bool ok;
-};
 
 extern "C" {
 double Scaleform_GFx_NumberUtil_NaN();
@@ -454,9 +455,6 @@ struct AS3Value {
     uint64_t ValHi;
 };
 
-struct CheckResult {
-    bool ok;
-};
 
 extern "C" {
 double Scaleform_GFx_NumberUtil_NaN();
@@ -1657,7 +1655,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Transform_ColorTransform(void* un
 
 // @f4 0x1423bf680
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Rectangle_19 {
-struct CallContext;
 
 struct Machine
 {
@@ -2350,12 +2347,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Matrix(void* unused, Context* ctx
 
 // @f4 0x1423c0120
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Rectangle_24 {
-// The result of a value conversion (a class with a constructor, so it is returned through a hidden pointer).
-class CheckResult {
-public:
-    CheckResult(bool ok) : result(ok) {}
-    bool result;
-};
 
 // An ActionScript 3 value: kind flags (low five bits), a bonus word and a two-word payload (0x20 bytes).
 struct Value {
@@ -2372,7 +2363,6 @@ struct VM {
     bool IsException() const { return *(reinterpret_cast<const uint8_t*>(this) + 0xa8) != 0; }
 };
 
-struct ThunkInfo;
 
 struct InstanceBase {
     void* unk00;
@@ -2955,7 +2945,6 @@ struct UnboxArgV5 : UnboxArgV4 {
     }
 };
 
-struct ThunkInfo {};
 
 struct ThunkFunc5 {
     static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
@@ -3534,9 +3523,6 @@ struct AS3Value {
     uint64_t ValHi;
 };
 
-struct CheckResult {
-    bool ok;
-};
 
 extern "C" {
 double Scaleform_GFx_NumberUtil_NaN();
@@ -3705,9 +3691,6 @@ struct AS3Value {
     uint64_t ValHi;
 };
 
-struct CheckResult {
-    bool ok;
-};
 
 extern "C" {
 double Scaleform_GFx_NumberUtil_NaN();
@@ -4299,15 +4282,7 @@ struct GFxValue
     ConvertResult Scaleform_GFx_AS3_Value_Convert2UInt32(uint32_t* out) const;
 };
 
-struct HandlerBaseA
-{
-    virtual ~HandlerBaseA();
-};
 
-struct HandlerBaseB
-{
-    virtual ~HandlerBaseB();
-};
 
 struct Handler : public HandlerBaseA, public HandlerBaseB
 {
@@ -7247,11 +7222,6 @@ struct ASString
     }
 };
 
-struct CheckResult
-{
-    bool result;
-    CheckResult(bool r) : result(r) {}
-};
 
 struct Value
 {
@@ -10946,17 +10916,6 @@ struct GcPointer
     }
 };
 
-struct ScaleformHeap
-{
-    enum { kFreeSlot = 12 };
-    void** dispatch;
-
-    void Free(void* memory)
-    {
-        typedef void (*FreeFunction)(ScaleformHeap*, void*);
-        reinterpret_cast<FreeFunction>(dispatch[kFreeSlot])(this, memory);
-    }
-};
 
 extern ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 
@@ -15772,11 +15731,6 @@ void PointMath::Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_distance(double* a_re
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_dotProduct {
 // Scaleform::GFx::AS3::Instances::fl_geom::Vector3D::dotProduct  // src: PDB 1.10.155
 
-struct ASStringNode
-{
-	char pad[0x18];
-	int RefCount;
-};
 
 struct ErrorMessage
 {
@@ -18437,11 +18391,6 @@ public:
 };
 VMError* Scaleform_GFx_AS3_VM_Error_ctor(VMError* error, int32_t id, VM* vm);
 
-class CheckResult {
-public:
-    bool result;
-    CheckResult(bool r) : result(r) {}
-};
 
 class PointInstance {
 public:

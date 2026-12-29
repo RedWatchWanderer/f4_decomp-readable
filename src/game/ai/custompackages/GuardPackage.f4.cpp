@@ -3,6 +3,9 @@
 #include <new>
 #include "TESForm.h"
 #include <intrin.h>
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "shared/IAIWorldLocation.h"
 
 // @f4 0x140f56bc0
 namespace ns_GuardActorPackageData_LoadGame {
@@ -91,10 +94,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -107,9 +106,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -165,7 +161,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     return spSmartPointerOut.m_pObject != nullptr;
 }
 
-class IAIWorldLocation;
 class PackageTarget;
 
 // Per-actor data of a package.  src: PC_PDB_2019 ActorPackageData
@@ -234,7 +229,6 @@ inline void MemoryManager::EnsureInitialized(MemoryManager* manager, uint32_t* f
         UpdateInitState(reinterpret_cast<char*>(manager), fence);
 }
 
-class TESForm;
 
 class PackageTarget
 {
@@ -265,7 +259,6 @@ public:
     }
 };
 
-class IAIWorldLocation;
 
 class ActorPackageData
 {

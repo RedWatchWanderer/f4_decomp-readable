@@ -5,6 +5,8 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
+#include "NiAVObject.h"
+#include "NiPointer.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(size_t aSize)
@@ -105,23 +107,8 @@ public:
 // the add queue's lock (AddQueueLock, src: PDB 1.10.155), a file-static the shared map does not name
 extern BSNonReentrantSpinLock AddQueueLock;
 
-class NiAVObject;
 class BSValueNode;
 
-// src: PDB 1.10.155 (class template NiPointer, the member; the size, 0x8)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer();
-    NiPointer(const NiPointer& arPtr);
-    NiPointer(T* apObject);
-    ~NiPointer();
-    NiPointer& operator=(const NiPointer& arPtr);
-    NiPointer& operator=(T* apObject);
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (base; the size, 0x140; the members are untouched here and stay one gap)
 class NiNode

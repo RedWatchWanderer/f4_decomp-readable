@@ -8,6 +8,7 @@
 #include <new>
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "NiAVObject.h"
 
 // @f4 0x14283a430
 namespace ns_BSDismember_BSShaderDismembermentExtraData_ctor_Blade {
@@ -257,7 +258,6 @@ struct NiTransform {
         _mm_store_ps(translationAndScale, _mm_load_ps(rhs.translationAndScale));
     }
 };
-class NiAVObject;
 namespace BSDismember {
 struct Blade {
     NiTransform localTransform, worldTransform;

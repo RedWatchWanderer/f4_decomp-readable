@@ -11,6 +11,8 @@
 #include <stdlib.h>
 #include "shared/AllocatorStub.h"
 #include "shared/ObjectSlot.h"
+#include "shared/RefCounted.h"
+#include "BSTEventSink.h"
 
 // @f4 0x142110970
 namespace ns_BSScaleformManager_dtor {
@@ -778,11 +780,6 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_GFx_DrawTextManager_operator_assig
 namespace ns_Scaleform_Ptr_Scaleform_GFx_DrawTextManager_operator_assign_BSScaleformManager_2 {
 extern "C" void Scaleform_RefCountNTSImpl_Release(void* self);
 
-struct RefCounted {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t refCount;
-};
 
 extern "C" RefCounted* Scaleform_Ptr_Scaleform_GFx_DrawTextManager_operator_assign_BSScaleformManager_2(RefCounted** self, RefCounted** other)
 {
@@ -801,11 +798,6 @@ extern "C" RefCounted* Scaleform_Ptr_Scaleform_GFx_DrawTextManager_operator_assi
 
 // @f4 0x142112790
 namespace ns_Scaleform_Ptr_Scaleform_GFx_DrawTextManager_operator_assign_BSScaleformManager_3 {
-struct RefCounted
-{
-    uint8_t unknown000[8];
-    int32_t refCount;
-};
 
 struct Holder
 {
@@ -911,7 +903,6 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDef_operator_assign_BSScaleformMana
 // @f4 0x142112980
 namespace ns_BSTEventSink_SFRendererInitializedEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -2192,8 +2183,6 @@ bool BSScaleformAllocatorPaged_ReallocInPlace(Owner* self, void* p, unsigned __i
 
 // @f4 0x142113680
 namespace ns_BSTEventSource_SFRendererInitializedEvent_RegisterSink {
-template <typename T>
-class BSTEventSink;
 
 template <typename T, typename Alloc>
 class BSTArray {
@@ -2523,16 +2512,7 @@ void BSTEventSource_SFRendererInitializedEvent_UnregisterSink(EventSinkLists* so
 
 // @f4 0x142c012a0
 namespace ns_atexit_fSafeZoneX {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fSafeZoneX;
@@ -2552,16 +2532,7 @@ void DestroyINISetting_fSafeZoneX_Interface()
 
 // @f4 0x142c012e0
 namespace ns_atexit_fSafeZoneXWide16x10 {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fSafeZoneXWide16x10;
@@ -2581,16 +2552,7 @@ void DestroyINISetting_fSafeZoneXWide16x10_Interface()
 
 // @f4 0x142c01320
 namespace ns_atexit_fSafeZoneXWide {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fSafeZoneXWide;
@@ -2610,16 +2572,7 @@ void DestroyINISetting_fSafeZoneXWide_Interface()
 
 // @f4 0x142c01360
 namespace ns_atexit_fSafeZoneY {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fSafeZoneY;
@@ -2639,16 +2592,7 @@ void DestroyINISetting_fSafeZoneY_Interface()
 
 // @f4 0x142c013a0
 namespace ns_atexit_fSafeZoneYWide16x10 {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fSafeZoneYWide16x10;
@@ -2668,16 +2612,7 @@ void DestroyINISetting_fSafeZoneYWide16x10_Interface()
 
 // @f4 0x142c013e0
 namespace ns_atexit_fSafeZoneYWide {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fSafeZoneYWide;

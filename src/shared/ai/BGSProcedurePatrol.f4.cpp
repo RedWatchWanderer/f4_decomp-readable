@@ -15,6 +15,16 @@
 #include "shared/BGSTypedItem.h"
 #include "shared/IPackageData.h"
 #include "shared/IProcedureTreeExecState.h"
+#include "shared/BGSPackageDataList.h"
+#include "BSHandleRefObject.h"
+#include "shared/HandleManager.h"
+#include "shared/BGSAIWorldLocation.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "BSPointerHandle.h"
+#include "ActorPackage.h"
+#include "AIProcess.h"
+#include "shared/IAIWorldLocationHandle.h"
 
 // @f4 0x1406ec780
 namespace ns_BGSProcedurePatrol_ProcessHigh {
@@ -22,7 +32,6 @@ class Actor;
 class AIProcess;
 class TESObjectREFR;
 class NiAVObject;
-class BGSPackageDataList;
 class BGSProcessContext;
 class IProcedureTreeExecState;
 
@@ -33,17 +42,6 @@ public:
   unsigned int iBits;
 };
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long m_uiRefCount;
-  void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-  void DecRefCount() {
-    if (!(_InterlockedDecrement(&m_uiRefCount) & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESFormBase {
 public:
   virtual ~TESFormBase();
@@ -145,7 +143,6 @@ public:
   T *operator->() const { return m_pObject; }
   T &operator*() const { return *m_pObject; }
 };
-class HandleManager;
 template <class T, class Handle> class BSPointerHandle;
 struct HandleEntry {
   unsigned int iHandleEntryBits;
@@ -320,11 +317,6 @@ public:
   BGSProcedurePatrolExecState *pExecState;
   BGSPackageDataList &GetPackageDataList() const { return *pData->pPackageDataList; }
   void SetNodeFailed();
-};
-class BGSAIWorldLocation {
-public:
-  virtual ~BGSAIWorldLocation();
-  char locationState[8];
 };
 class BGSAIWorldLocationRefRadius : public BGSAIWorldLocation {
 public:
@@ -532,26 +524,11 @@ public:
     uint32_t uiRefCount;
 };
 
-// Event sink interface.  src: RTTI
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 // A BSTArray of event sinks on the heap allocator.
 struct Unknown6ED110SinkArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
-// An event source.  src: PC_PDB_2019 (BSTEventSource layout)
-template <class T>
-struct BSTEventSource {
-    BSSpinLock lock;
-    Unknown6ED110SinkArray sinks;
-    Unknown6ED110SinkArray pendingRegisters;
-    Unknown6ED110SinkArray pendingUnregisters;
-    int8_t notifying;
-};
 
 // A NiPoint3 aligned to 16 bytes.  src: PC_PDB_2019 NiPoint3A
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
@@ -666,10 +643,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -840,8 +813,6 @@ public:
 };
 
 class TESQuest;
-class BGSPackageDataList;
-class ActorPackage;
 class IVisitProcedures;
 
 // src: PC_PDB_2019 BGSProcessParams
@@ -900,23 +871,9 @@ void BGSProcedurePatrol::StartAtRefBehavior(BGSProcessContext& arContext) const
 // @f4 0x1406ed1d0
 namespace ns_BGSProcedurePatrol_TravelingToNextRef {
 class Actor;
-class AIProcess;
-class BGSPackageDataList;
 class BGSProcedurePatrol;
 class PatrolPathQueue;
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long refCount;
-};
 
 class TESBoundObject {};
 
@@ -1299,7 +1256,6 @@ namespace ns_BGSProcedurePatrol_AtRef {
 // src: PC_PDB_2019 0x1406ed620
 
 class TESObjectREFR;
-class BGSPackageDataList;
 class AIProcess;
 class HandleManager;
 
@@ -1333,19 +1289,6 @@ public:
     BSPointerHandle(const BSPointerHandle& arOther) : H(arOther) {}
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&uiRefCount, -1) - 1) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-    long uiRefCount;
-};
 
 template <class T>
 class NiPointer
@@ -1801,15 +1744,6 @@ public:
     long m_uiRefCount;
 };
 
-// Reference count whose low ten bits count the strong references.
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 // Base of the objects held by BSTSmartPointer.
 class BSIntrusiveRefCounted {
@@ -2136,18 +2070,6 @@ namespace ns_BGSProcedurePatrolExecState_ctor {
 extern const BSFixedString kPackageDataRef2TypeName;
 class IAITarget;
 class PackageTarget;
-class IAIWorldLocationHandle {
-public:
-    virtual void getWorldLocation();
-};
-class IPackageData {
-public:
-    virtual void getPackageData();
-};
-class IProcedureTreeExecState {
-public:
-    virtual void getExecState();
-};
 
 template <class A, class B, const BSFixedString& Name>
 class BGSPackageDataPointerTemplate : public IAIWorldLocationHandle, public IPackageData {
@@ -2163,11 +2085,6 @@ public:
     BGSPackageDataRef() {}
 };
 
-template <class T, class Base>
-class BGSTypedItem : public Base {
-public:
-    BGSTypedItem() {}
-};
 
 class PatrolActorPackageData {
 public:

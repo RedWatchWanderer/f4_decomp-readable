@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x1418711b0
 namespace ns_hkQsTransformf_setFromTransformNoScale {
@@ -212,19 +213,7 @@ namespace ns_hkQsTransformf_isOk {
 typedef uint32_t hkUint32;
 typedef hkUint32 hkBool32;
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
-class hkQuaternionf
-{
-public:
-    hkBool32 isOk(float epsilon) const;
-
-    hkVector4f m_vec;
-};
 
 class hkQsTransformf
 {
@@ -249,9 +238,6 @@ bool hkQsTransformf::isOk(float epsilon) const
 
 // @f4 0x141871470
 namespace ns_hkQsTransformf_isApproximatelyEqual {
-// src: PC_PDB_2019 0x141871470
-class hkVector4f { public: __m128 m_quad; };
-class hkQuaternionf { public: hkVector4f m_vec; };
 
 static __forceinline __m128 absVec(__m128 v)
 {
@@ -314,9 +300,6 @@ struct hkVector4f {
     }
 };
 
-struct hkQuaternionf {
-    hkVector4f m_vec;
-};
 
 class hkQsTransformf {
 public:

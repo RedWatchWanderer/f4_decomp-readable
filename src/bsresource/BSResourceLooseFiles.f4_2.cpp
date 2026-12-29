@@ -1,6 +1,7 @@
 // Functions of bsresource/BSResourceLooseFiles in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "shared/BSEventFlag.h"
 
 // @f4 0x141b87280
 namespace ns_BSResource_LooseFileStreamBase_OpenFile {
@@ -104,7 +105,6 @@ namespace ns_BSResource_LooseFileSBTraits_ReadAt {
 
 // Stand-in declarations for the types this function needs; include/ does not define them yet.
 
-class BSEventFlag;
 
 namespace BSResource
 {

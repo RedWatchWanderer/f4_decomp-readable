@@ -6,21 +6,18 @@
 #include "TESForm.h"
 #include <new>
 #include <intrin.h>
+#include "TESObjectREFR.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/ForEachReferenceFunc.h"
 
 // @f4 0x140754fc0
 namespace ns_PrecomputedNavmeshInfoPathMap_PrecomputePathsFromRoadMarkers {
 class ScrapHeap;
-class TESObjectREFR;
 class BGSKeyword;
 class BSPathingCell;
 class NavMeshInfoMap;
 
-// A singleton made on first use.  src: PC_PDB_2019 BSTSingletonImplicit, f4decomp_symbols.json (QInstance)
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 // The forms the game uses by default.  src: PC_PDB_2019 BGSDefaultObjectManager
 class BGSDefaultObjectManager : public TESForm, public BSTSingletonImplicit<BGSDefaultObjectManager> {
@@ -31,13 +28,6 @@ public:
     bool pObjectInitArray[394];
 };
 
-// The scrap-heap allocator of an object arena.  src: PC_PDB_2019 BSTObjectArenaScrapAllocBase, f4decomp_symbols.json
-class BSTObjectArenaScrapAllocBase {
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    ScrapHeap* pScrapHeap;
-};
 
 // src: PC_PDB_2019 BSTObjectArenaScrapAlloc
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
@@ -273,13 +263,6 @@ struct FindRoadMarkersFunctor {
 };
 }
 
-// Runs a reference functor on each reference of a cell.  src: PC_PDB_2019 ForEachReferenceFunc
-template <class F>
-struct ForEachReferenceFunc {
-    explicit ForEachReferenceFunc(const F& arFunc) : rFunc(arFunc) {}
-
-    const F& rFunc;
-};
 
 // src: PC_PDB_2019 TESObjectCELL
 class TESObjectCELL : public TESForm {

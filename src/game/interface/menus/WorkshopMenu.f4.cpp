@@ -26,6 +26,18 @@
 #include <type_traits>
 #include "shared/IMenu.h"
 #include "shared/NiQuaternion.h"
+#include "shared/BSGFxShaderFXTarget.h"
+#include "shared/BSInputEventUser.h"
+#include "shared/HandleManager.h"
+#include "Actor.h"
+#include "BSPointerHandle.h"
+#include "BSTEventSource.h"
+#include "shared/BSTIteratorBase.h"
+#include "shared/BSTArrayIterator.h"
+#include "BSExtraData.h"
+#include "shared/Visitor.h"
+#include "NiAVObject.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140bede90
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -37,7 +49,6 @@ namespace ns_WorkshopMenu_ctor {
 class Actor;
 class UIMessage;
 class HUDModeType;
-class BSGFxShaderFXTarget;
 class BSInputEnableLayer;
 struct BSTSmartPointerIntrusiveRefCount;
 enum UI_MESSAGE_TYPE { UMT_HIDE = 3 };
@@ -202,13 +213,6 @@ public:
     void* pCodeObject;
 };
 
-class BSInputEventUser
-{
-public:
-    virtual ~BSInputEventUser();
-
-    void* pEventData;
-};
 
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser
 {
@@ -695,12 +699,6 @@ public:
     virtual ~SWFToCodeFunctionHandler();
 };
 class InputEvent;
-class BSInputEventUser {
-public:
-    bool enabled;
-    virtual bool ShouldHandleEvent(const InputEvent *);
-    virtual ~BSInputEventUser() {}
-};
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 public:
     char state[0x20];
@@ -711,7 +709,6 @@ public:
     unsigned char depthPriority;
     unsigned menuContext;
 };
-class BSGFxShaderFXTarget;
 class GameMenuBase : public IMenu {
 public:
     char shaderFXObjects[0x18];
@@ -1360,7 +1357,6 @@ template <class T, class Untyped = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Untyped {
 };
 
-class HandleManager;
 
 // The handle table.  src: PC_PDB_2019 (class name, Entry members)
 template <class HandleType> class BSPointerHandleManager;
@@ -1459,7 +1455,6 @@ namespace InterfaceStrings {
     const BSFixedString& QClosingAllMenus();
 }
 
-class Actor;
 // The player.  src: PC_PDB_2019 (class name)
 class PlayerCharacter;
 // The player singleton.  src: reasoned
@@ -2051,7 +2046,6 @@ void WorkshopMenu::ShowWorkshopMenu()
 
 // @f4 0x140befd70
 namespace ns_WorkshopMenu_HideWorkshopMenu {
-class BSFixedString;
 class IPromptMenuRequest;
 class MemoryManager;
 class UIMessageQueue;
@@ -2259,7 +2253,6 @@ public:
     const char* data;
 };
 
-class Actor;
 
 class IAnimationGraphManagerHolder {
 public:
@@ -2498,7 +2491,6 @@ public:
     BSUntypedPointerHandle() : iBits(0) {}
     unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 template <class Handle> class BSPointerHandleManager {
 public:
@@ -2507,7 +2499,6 @@ public:
         NiPointer<BSHandleRefObject> spPointer;
     };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
@@ -2581,11 +2572,6 @@ public:
     unsigned int refCount;
 };
 class InputEvent;
-class BSInputEventUser {
-public:
-    virtual bool ShouldHandleEvent(const InputEvent *);
-    bool enabled;
-};
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 public:
     Value MenuObj;
@@ -2696,16 +2682,7 @@ enum BSEventNotifyControl {
     BSEventNotify_Stop = 1
 };
 
-template <class T>
-class BSTEventSource;
 
-// Event sink interface.  src: RTTI
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const T& arEvent, BSTEventSource<T>* source) = 0;
-};
 
 namespace InterfaceStrings {
 const BSFixedString& QWorkshopMenu();  // src: PC_PDB_2019 0x14204ca50
@@ -3401,28 +3378,7 @@ public:
     const T* end() const { return size == 0 ? 0 : static_cast<const T*>(this->data) + size; }
 };
 
-// Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() { }
-};
 
-template <class T>
-class BSTArrayIterator : public BSTIteratorBase
-{
-public:
-    explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) { }
-    T& operator*() const { return *pEntry; }
-    BSTArrayIterator& operator++()
-    {
-        ++pEntry;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pEntry != arOther.pEntry; }
-
-    T* pEntry;
-};
 
 template <class T>
 class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase
@@ -3456,7 +3412,6 @@ public:
     BSTArray<RequiredItem, BSTArrayHeapAllocator>* pRequiredItems;  // 0x50
 };
 
-class Actor;
 namespace Workshop
 {
 enum AssignmentCategory : signed char { AC_NONE };
@@ -3676,14 +3631,6 @@ struct PowerConnection
 };
 
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;    // 0x08
-    uint64_t uiType;       // 0x10
-};
 
 class ExtraPowerLinks : public BSExtraData
 {
@@ -4280,7 +4227,6 @@ class BSPointerHandle
     Storage handle;
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -4713,20 +4659,6 @@ void WorkshopMenuGeometry::SetGeometryAlpha(const char* apName, float afAlpha)
 
 // @f4 0x140bf8260
 namespace ns_Workshop_CanNavigate {
-// The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    // Form flag 0x20 marks a deleted form.
-    bool IsDeleted() const { return (formFlags >> 5) & 1; }
-
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -4749,9 +4681,6 @@ public:
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 };
 
-// src: PC_PDB_2019 Actor
-class Actor : public TESObjectREFR {
-};
 
 // The player.  src: PC_PDB_2019 PlayerCharacter
 class PlayerCharacter : public Actor {
@@ -4809,10 +4738,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -4825,9 +4750,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -5121,10 +5043,6 @@ namespace ns_ExtraDataList_ForEachPowerLink_lambda_94233652 {
 // and the entry's value, as long as the visitor answers 1. The owner, the item and its entries are private stand-ins
 // in own words; the handle after CommonLibF4 BSPointerHandle (a 32-bit value class).
 
-struct BSReadWriteLock
-{
-    uint8_t unknown000[0x8];
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);   // takes the lock for reading
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);   // gives the read lock back
@@ -5152,8 +5070,6 @@ public:
     uint32_t handle;
 };
 
-class TESForm;
-class Visitor;
 struct ItemList
 {
     uint8_t unknown000[0x18];
@@ -5222,10 +5138,6 @@ namespace ns_ExtraDataList_ForEachPowerLink_lambda_9946887a {
 // and the entry's value, as long as the visitor answers 1. The owner, the item and its entries are private stand-ins
 // in own words; the handle after CommonLibF4 BSPointerHandle (a 32-bit value class).
 
-struct BSReadWriteLock
-{
-    uint8_t unknown000[0x8];
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);   // takes the lock for reading
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);   // gives the read lock back
@@ -5253,8 +5165,6 @@ public:
     uint32_t handle;
 };
 
-class TESForm;
-class Visitor;
 struct ItemList
 {
     uint8_t unknown000[0x18];
@@ -5328,16 +5238,8 @@ struct Unknown_Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-class TESForm;
 class TESBoundObject;
-class NiAVObject;
-class TESObjectREFR;
 
-// A 2D point.  src: PC_PDB_2019 (layout)
-struct NiPoint2 {
-    float x;
-    float y;
-};
 
 // The 3D model of an inventory item.  src: PC_PDB_2019 BaseLoadedInventoryModel (layout), f4decomp_symbols.json
 // (copy constructor); 16-byte aligned (its tuples are 96 bytes with the second member at 80).

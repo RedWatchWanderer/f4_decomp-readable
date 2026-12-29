@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <new>
+#include "NiObject.h"
 
 // @f4 0x141c61230
 namespace ns_NiMeshParticleSystem_CreateClone {
@@ -27,7 +28,6 @@ struct ScopedMemoryContext
 };
 
 class NiCloningProcess;
-class NiObject;
 
 // neutral stand-in: NiParticleSystem (ctor 0x141c57f20)
 class __declspec(align(16)) NiParticleSystem_ctor_

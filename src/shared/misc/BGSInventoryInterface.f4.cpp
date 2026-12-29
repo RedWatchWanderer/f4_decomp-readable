@@ -3,6 +3,11 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "TESObjectREFR.h"
+#include "BSSpinLock.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1401a33e0
 namespace ns_InventoryInterface_Handle_ctor_TESBoundObject {
@@ -74,10 +79,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -90,9 +91,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -184,7 +182,6 @@ struct _RTL_CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION* lpCriticalSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION* lpCriticalSection);
 
-class TESObjectREFR;
 
 template <int A, int B>
 class BSUntypedPointerHandle
@@ -212,22 +209,7 @@ struct BSCriticalSection
 	char cs[0x28];
 };
 
-template <class T>
-struct BSAutoLockDefaultPolicy
-{
-	static void Lock(T& arLock) { arLock.Lock(); }
-	static void Unlock(T& arLock) { arLock.Unlock(); }
-};
 
-template <class T, template <class> class Policy = BSAutoLockDefaultPolicy>
-class BSAutoLock : public Policy<T>
-{
-public:
-	explicit BSAutoLock(T& arLock) : pLock(&arLock) { Policy<T>::Lock(*pLock); }
-	~BSAutoLock() { if (pLock) Policy<T>::Unlock(*pLock); }
-
-	T* pLock;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -313,7 +295,6 @@ void InventoryInterface::Handle::ConstructHandle(BSPointerHandle<TESObjectREFR> 
 
 // @f4 0x1401a3650
 namespace ns_BGSInventoryInterface_RequestInventoryItem {
-class HandleManager;
 class BGSInventoryItem;
 struct _RTL_CRITICAL_SECTION;
 
@@ -340,23 +321,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
 class TESObjectREFR : public TESForm, public BSHandleRefObject

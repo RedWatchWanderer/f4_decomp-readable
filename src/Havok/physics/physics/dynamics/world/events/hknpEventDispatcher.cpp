@@ -21,6 +21,11 @@
 #include "shared/hknpBroadPhase.h"
 #include "shared/hknpConstraintIdDiscriminant.h"
 #include "shared/hknpSimulation.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hkFixedArray.h"
+#include "hkAabb16.h"
+#include "shared/hkSignal2.h"
+#include "shared/hkCachedHashMap.h"
 
 // @f4 0x141773500
 namespace ns_hknpEventDispatcher_getSignal {
@@ -29,39 +34,11 @@ typedef uint32_t hkUint32;
 
 class hknpWorld;
 struct hknpSolverData;
-class hknpSimulationThreadContext;
-struct hkContainerHeapAllocator;
-class hkSlot;
 struct hknpEventHandlerInput;
 struct hknpEvent;
 
-template<typename ENUM, typename STORAGE>
-class hkEnum
-{
-public:
-    void operator=(ENUM e) { m_storage = static_cast<STORAGE>(e); }
-    bool operator==(ENUM e) const { return m_storage == static_cast<STORAGE>(e); }
 
-    STORAGE m_storage;
-};
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    T& operator[](int i) { return m_data[i]; }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-struct hknpBodyId
-{
-    explicit hknpBodyId(hkUint32 value) : m_serialAndIndex(value) {}
-
-    hkUint32 m_serialAndIndex;
-};
 
 struct hknpEventType
 {
@@ -145,13 +122,10 @@ template<class T0> struct hkSignal1;
 template<class T0, class T1> struct hkSignal2;
 template<class T0, class T1, class T2> struct hkSignal3;
 template<class T0, class T1, int V2, class T3> struct hkFreeListArray;
-template<class T0> class hkRelArray;
-template<class T0> class hkFixedArray;
 template<class T0> struct hkFreeListArrayElement;
 struct _LIST_ENTRY;
 struct _RTL_CRITICAL_SECTION;
 struct _RTL_CRITICAL_SECTION_DEBUG;
-struct hkAabb16;
 class hkBitField;
 class hkBlockStreamAllocator;
 namespace hkBlockStreamBase {
@@ -177,18 +151,14 @@ class hkLocalFrame;
 class hkPrimaryCommandDispatcher;
 class hkRefCountedProperties;
 class hkSecondaryCommandDispatcher;
-struct hkSignal;
 struct hkSignal0;
 class hkTask;
 struct hkTaskGraph;
 class hkThreadLocalBlockStreamAllocator;
 class hkUnionFind;
-class hkcdVertex;
 class hknpAction;
 class hknpActionManager;
-class hknpBody;
 struct hknpBodyCinfo;
-struct hknpBodyId;
 struct hknpBodyIdBaseDiscriminant;
 struct hknpBodyIdPair;
 class hknpBodyManager;
@@ -333,10 +303,6 @@ class hkSecondaryCommandDispatcher : public hkReferencedObject
 {
 public:
 };
-struct hkSignal
-{
-    hkPtrAndInt<hkSlot,unsigned int,3> m_slots;
-};
 template<class T0, class T1> struct hkSignal2 : public hkSignal
 {
 };
@@ -385,12 +351,6 @@ public:
     hkVector4f m_bitScale;
     hkVector4f m_bitScaleInv;
     hkAabb m_aabb;
-};
-struct hknpBodyId : public hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>
-{
-    hknpBodyId() {}
-    explicit hknpBodyId(int value) : hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>(value) {}
-    hknpBodyId(const hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>& handle) : hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>(handle) {}
 };
 class hknpBodyManager
 {
@@ -820,13 +780,6 @@ public:
     hkEnum<hknpWorldCinfo::LeavingBroadPhaseBehavior,unsigned char> m_leavingBroadPhaseBehavior;
     hknpThreadSafetyCheck m_threadSafetyCheck;
 };
-struct hkAabb16
-{
-    unsigned short m_min[3];
-    unsigned short m_key;
-    unsigned short m_max[3];
-    unsigned short m_key1;
-};
 struct hknpBodyQualityId : public hkHandle<unsigned char,255,hknpBodyQualityIdBaseDiscriminant>
 {
     hknpBodyQualityId() {}
@@ -841,31 +794,6 @@ struct hknpMaterialId : public hkHandle<unsigned short,65535,hknpMaterialIdBaseD
     hknpMaterialId() {}
     explicit hknpMaterialId(int value) : hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>(value) {}
     hknpMaterialId(const hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>& handle) : hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>(handle) {}
-};
-class hknpBody
-{
-public:
-    enum SpuFlagsEnum {};
-    hkTransformf m_transform;
-    hknpCollisionFlags m_flags;
-    unsigned int m_collisionFilterInfo;
-    const hknpShape* m_shape;
-    hkAabb16 m_aabb;
-    hknpBodyId m_id;
-    hknpBodyId m_nextAttachedBodyId;
-    hknpMotionId m_motionId;
-    unsigned int m_broadPhaseId;
-    hknpMaterialId m_materialId;
-    hknpBodyQualityId m_qualityId;
-    unsigned char m_timAngle;
-    unsigned short m_maxTimDistance;
-    unsigned short m_maxContactDistance;
-    unsigned int m_indexIntoActiveListOrDeactivatedIslandId;
-    hkHalf m_radiusOfComCenteredBoundingSphere;
-    hkFlags<hknpBody::SpuFlagsEnum,unsigned char> m_spuFlags;
-    unsigned char m_shapeSizeDiv16;
-    hkPackedUnitVector<4> m_motionToBodyRotation;
-    unsigned __int64 m_userData;
 };
 struct hknpBodyIdBaseDiscriminant
 {
@@ -1529,16 +1457,6 @@ struct _RTL_CRITICAL_SECTION_DEBUG
     unsigned short CreatorBackTraceIndexHigh;
     unsigned short SpareWORD;
 };
-template<class T0> class hkRelArray
-{
-public:
-    unsigned short m_size;
-    unsigned short m_offset;
-};
-class hkcdVertex : public hkVector4f
-{
-public:
-};
 class hknpConvexShape : public hknpShape
 {
 public:
@@ -1692,20 +1610,14 @@ namespace ns_hknpEventDispatcher_unsubscribeAllSignals {
 #endif
 template<class T0, class T1, int V2> class hkPtrAndInt;
 template<class T0> class hkBlockStream;
-template<class T0, class T1> struct hkSignal2;
-template<class T0> class hkBitFieldBase;
-template<class T0> struct hkBitFieldStorage;
-template<class T0> class hkFixedArray;
 template<class T0, class T1, int V2, class T3> struct hkFreeListArray;
 template<class T0> struct hkFreeListArrayElement;
-template<class T0> class hkRelArray;
 template<class T0> struct hkSignal1;
 template<class T0, class T1, class T2> struct hkSignal3;
 template<class T0> class hknpGrid;
 struct _LIST_ENTRY;
 struct _RTL_CRITICAL_SECTION;
 struct _RTL_CRITICAL_SECTION_DEBUG;
-struct hkAabb16;
 class hkBitField;
 class hkBlockStreamAllocator;
 namespace hkBlockStreamBase {
@@ -1738,12 +1650,9 @@ class hkTask;
 struct hkTaskGraph;
 class hkThreadLocalBlockStreamAllocator;
 class hkUnionFind;
-class hkcdVertex;
 class hknpAction;
 class hknpActionManager;
-class hknpBody;
 struct hknpBodyCinfo;
-struct hknpBodyId;
 struct hknpBodyIdBaseDiscriminant;
 struct hknpBodyIdPair;
 class hknpBodyManager;
@@ -1918,12 +1827,6 @@ public:
 	unsigned short m_firstFreeElement;
 	hkArray<hknpEventDispatcher::Entry,hkContainerHeapAllocator> m_entryPool;
 	hkArray<unsigned short,hkContainerHeapAllocator> m_bodyToEntryMap;
-};
-struct hknpBodyId : public hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>
-{
-	hknpBodyId() {}
-	explicit hknpBodyId(int value) : hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>(value) {}
-	hknpBodyId(const hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>& handle) : hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>(handle) {}
 };
 struct hknpBodyIdBaseDiscriminant
 {
@@ -2150,12 +2053,7 @@ namespace ns_hknpEventDispatcher_allocateEntry {
 
 class hknpWorld;
 class hknpSolverData;
-class hknpSimulationThreadContext;
 
-struct hknpBodyId {
-    unsigned int m_serialAndIndex;
-    unsigned int value() const { return m_serialAndIndex; }
-};
 
 struct hknpEventSignal {
     hknpEventSignal() : m_data(0) {}
@@ -2205,21 +2103,7 @@ hknpEventDispatcher::Entry* hknpEventDispatcher::allocateEntry(hknpBodyId id) {
 
 // @f4 0x1417739d0
 namespace ns_hknpEventDispatcher_freeEntry {
-struct hknpBodyId
-{
-    uint32_t m_value;
-    uint32_t value() const { return m_value; }
-};
 
-template <class T>
-struct hkArray
-{
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    T& operator[](int i) { return m_data[i]; }
-    T* begin() { return m_data; }
-};
 
 class hkSecondaryCommandDispatcher
 {
@@ -2310,13 +2194,6 @@ public:
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 namespace hknpEventDispatcher
 {
@@ -2379,7 +2256,6 @@ extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
 
 class hknpWorld;
 class hknpSolverData;
-class hknpSimulationThreadContext;
 class CommandStreamWriter;
 
 class hknpEventDispatcher
@@ -2420,48 +2296,11 @@ void hknpEventDispatcher::hknpEventDispatcher_dtor()
 namespace ns_hknpEventDispatcher_Entry_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(uintptr_t)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    uint32_t m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {
@@ -2592,13 +2431,6 @@ public:
 	virtual void Free(void* p, int numBytes);
 };
 
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 namespace hknpEventDispatcher
 {
@@ -2642,20 +2474,8 @@ template class hkArrayBase<hknpEventDispatcher::Entry>;
 
 // @f4 0x141773ef0
 namespace ns_hkArrayBase_hknpEventDispatcher_Entry_expandBy {
-class hkMemoryAllocator;
 
-enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
-struct hkResult
-{
-    hkResult(hkResultEnum value) : m_enum(value) {}
-    hkResultEnum m_enum;
-};
 
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& allocator, void* array, int capacity, int elementSize);
-};
 
 struct hknpEventSignal
 {
@@ -2758,7 +2578,6 @@ void hkSignal2_hknpEventHandlerInput_hknpEvent_fire_hknpEventDispatcher(uint64_t
 
 // @f4 0x141774050
 namespace ns_hkArrayBase_hknpEventDispatcher_Entry_reserve {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -2793,45 +2612,11 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 
 // @f4 0x1417740e0
 namespace ns_hkArrayBase_hknpEventDispatcher_Entry_clear {
-// src: PC_PDB_2019 0x0x
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Free(void* p, int numBytes);
-};
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkStringPtr
-{
-public:
-	void* m_ptr;
 
-	~hkStringPtr();
-};
 
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Free(void* p, int numBytes);
-};
-
-template <typename OPS, typename ALLOC>
-class hkCachedHashMap
-{
-public:
-	~hkCachedHashMap();
-
-	char m_pad[24];
-};
 
 namespace hkTrait
 {
@@ -2904,13 +2689,6 @@ public:
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 class Elem
 {
@@ -3061,16 +2839,7 @@ namespace ns_hkArray_hknpEventDispatcher_Entry_hkContainerHeapAllocator_expandBy
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator
-{
-};
 
-enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
-struct hkResult
-{
-    hkResult(hkResultEnum value) : m_enum(value) {}
-    hkResultEnum m_enum;
-};
 
 class hkArrayUtil
 {
@@ -3094,14 +2863,6 @@ namespace hknpEventDispatcher
     };
 }
 
-template <class Element>
-class hkArrayBase
-{
-protected:
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class Element, class Allocator>
 class hkArray : public hkArrayBase<Element>
@@ -3288,13 +3049,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[16];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {

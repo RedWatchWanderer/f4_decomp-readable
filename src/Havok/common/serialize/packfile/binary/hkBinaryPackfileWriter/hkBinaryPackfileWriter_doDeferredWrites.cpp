@@ -1,6 +1,7 @@
 // src: PC_PDB_2019 0x1417e0b10
 // src: Havok 2013.2 hkBinaryPackfileWriter.cpp:419
 #include "hkPlanarPrelude.h"
+#include "shared/hkStringMapOperations.h"
 
 class hkRelocationInfo;
 class hkObjectCopier;
@@ -47,7 +48,6 @@ private:
     Cache* m_cache;
 };
 
-struct hkStringMapOperations {};
 template<class Operations, class Allocator>
 class hkCachedHashMap
 {

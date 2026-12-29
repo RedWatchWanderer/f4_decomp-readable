@@ -16,6 +16,8 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "shared/InputEvent.h"
+#include "shared/SWFToCodeFunctionHandler.h"
 
 // @f4 0x14129bef0
 namespace ns_LockpickingMenu_lambda_3917b636_operator_call {
@@ -317,16 +319,7 @@ namespace ns_LockpickingMenu_ShouldHandleEvent {
 // and modding community (BSInputEventUser slot 1 = ShouldHandleEvent). The lock-picking menu takes input only while
 // its menu flag 0x80000 is set, the menu passes IsMenuDisplayEnabled, the pick is ready and neither break nor exit is pending.
 
-class InputEvent;
 
-// src: RTTI (SWFToCodeFunctionHandler)
-class SWFToCodeFunctionHandler
-{
-public:
-    virtual ~SWFToCodeFunctionHandler();
-
-    void* unk08;
-};
 
 // src: RTTI (BSInputEventUser)
 class BSInputEventUser
@@ -2255,16 +2248,7 @@ void atexit_LocksPicked_anonymous_namespace_QEventSource_evtSource() {
 
 // @f4 0x142bf4640
 namespace ns_atexit_fLockpickingBrightness {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fLockpickingBrightness;

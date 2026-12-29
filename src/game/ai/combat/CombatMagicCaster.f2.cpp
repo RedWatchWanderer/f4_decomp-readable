@@ -10,6 +10,9 @@
 #include "TESForm.h"
 #include <emmintrin.h>
 #include <stdint.h>
+#include "shared/HandleManager.h"
+#include "BSPointerHandle.h"
+#include "shared/BGSEquipIndex.h"
 
 // @f4 0x141055760
 namespace ns_CombatMagicCasterWard_CheckStopCast {
@@ -23,15 +26,6 @@ public:
     long refCount;  // 08
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -179,7 +173,6 @@ bool CombatMagicCasterWard::CheckStopCast(CombatController* controller)
 namespace ns_CombatMagicCasterWard_CheckForHostileTarget {
 class Actor;
 
-class HandleManager;
 
 template <class T> class NiPointer {
 public:
@@ -225,7 +218,6 @@ public:
   unsigned int iBits;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 
@@ -237,8 +229,6 @@ public:
   };
 };
 
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -301,10 +291,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
 
 class BGSAttackData : public NiRefObject {};
-class BGSEquipIndex {
-public:
-  unsigned int index;
-};
 class MagicItem;
 class CheckForHostileCasterFunctor {
 public:
@@ -597,7 +583,6 @@ void CombatMagicCasterRestore_NotifyStopCast(CombatMagicCasterRestoreView* resto
 namespace ns_CombatMagicCasterCloak_CheckShouldEquip {
 class TESObjectCELL;
 
-class HandleManager;
 class BSHandleRefObject {
 public:
   virtual ~BSHandleRefObject() throw();

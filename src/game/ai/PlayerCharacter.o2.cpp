@@ -22,6 +22,15 @@
 #include "shared/RefBase.h"
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableEntry.h"
+#include "TESObjectREFR.h"
+#include "shared/Visitor.h"
+#include "Actor.h"
+#include "shared/NiTMapItem.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include "shared/HandleManager.h"
+#include "shared/CombatTarget.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140ed2b00
 namespace ns_IsInArray_BSTEventSink_PlayerCharacterQuestEvent_Event {
@@ -860,7 +869,6 @@ void MemoryManager_Deallocate(void* apManager, void* apBlock, bool abFree);
 void MemoryManager_UpdateInitState(void* apManager, unsigned int* apFence);
 }
 
-class TESObjectREFR;
 
 // A reference handle: the 32-bit encoded form of a reference.
 class BSPointerHandle
@@ -2174,7 +2182,6 @@ public:
     NiTObjectArray children;
 };
 
-class Visitor;
 
 uint32_t PlayerCharacter_lambda_72a26a41_operator_call(Visitor* visitor, NiNode* node);
 
@@ -2548,7 +2555,6 @@ namespace ns_BSTAnimationGraphDataChannel_ctor_PlayerFirstSpeedSmoothedChannel {
 // src: PC_PDB_2019 0x140ed5840
 // src: public symbol name, PC_PDB_2019 0x140ed5840
 
-class Actor;
 
 class BSFixedString // size 0x8
 {
@@ -2623,8 +2629,6 @@ public:
     void* data;
 };
 
-// src: RTTI
-class Actor {};
 
 // src: RTTI
 struct BSAnimationGraphChannelData {
@@ -2882,10 +2886,6 @@ struct ArrayStorage
     uint32_t allocationFlags;
 };
 
-struct ArrayCount
-{
-    uint32_t length;
-};
 
 ArrayStorage* BSTArrayHeapAllocator_ctor(ArrayStorage* storage);
 ArrayCount* BSTArrayBase_ctor(ArrayCount* count);
@@ -9889,7 +9889,6 @@ namespace ns_NiTMapBase_dtor_uchar {
 void NiFree(void* p);
 void NiTMapBase_RemoveAll_uchar(void* self);
 
-template <class K, class V> class NiTMapItem {};
 
 template <class Alloc, class K, class V>
 class NiTMapBase
@@ -10046,71 +10045,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
 void* hknpBSMouseSpringAction_operator_new(hk_size_t nbytes)
@@ -10397,11 +10338,6 @@ extern "C" int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_ResetGrap
 
 // @f4 0x140edded0
 namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_operator_call_SetIsFirstPersonActiveVarFunctor {
-class hkBool {
-public:
-    hkBool(bool value) { m_bool = static_cast<char>(value); }
-    char m_bool;
-};
 
 class hkbFootIkDriver {
 public:
@@ -10556,9 +10492,7 @@ int32_t Visitor::CheckGetMatchesPCLevelVisitor_operator_call(const uint32_t* han
 
 // @f4 0x140ede090
 namespace ns_CombatingAGuardFunctor_operator_call {
-class HandleManager;
 class TESObjectCELL;
-class CombatTarget;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -10576,66 +10510,7 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
-
-// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    // src: RTTI (further base sub-objects, each one virtual table pointer)
-    void* activeGraphIfInactiveEventSink;   // 30  BSTEventSink<BSActiveGraphIfInactiveEvent>
-    void* animationGraphEventSink;          // 38  BSTEventSink<BSAnimationGraphEvent>
-    void* inventoryListEventSink;           // 40  BSTEventSink<BGSInventoryListEvent::Event>
-    void* animationGraphManagerHolder;      // 48  IAnimationGraphManagerHolder
-    void* keywordFormBase;                  // 50  IKeywordFormBase
-    void* actorValueOwner;                  // 58  ActorValueOwner
-    // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
-    uint64_t unk60;                         // 60
-    uint64_t unk68;                         // 68
-    uint64_t unk70;                         // 70
-    uint64_t unk78;                         // 78
-    uint64_t unk80;                         // 80
-    uint64_t unk88;                         // 88
-    uint64_t unk90;                         // 90
-    uint64_t unk98;                         // 98
-    uint64_t unka0;                         // a0
-    uint64_t unka8;                         // a8
-    uint64_t unkb0;                         // b0
-    // src: modding-community layout (the parent cell, then a 30-byte block: a 16-byte rotation, a 16-byte position
-    // and the base object)
-    TESObjectCELL* parentCell;              // b8
-    NiPoint3 angle;                         // c0
-    float unkcc;                            // cc
-    NiPoint3 location;                      // d0
-    float unkdc;                            // dc
-    TESForm* pObjectReference;              // e0
-    uint64_t unke8;                         // e8  the last 8 bytes of the block
-    // src: PC_PDB_2019 (TESObjectREFR: the members from f0 on; the three pointers stand for LOADED_REF_DATA*,
-    // BGSInventoryList* and BSTSmartPointer<ExtraDataList>)
-    void* pLoadedData;                      // f0
-    void* pInventoryList;                   // f8
-    void* spExtraList;                      // 100
-    uint16_t usRefScale;                    // 108
-    uint8_t eModelState;                    // 10a
-    bool bPredestroyed;                     // 10b
-};
 
 // src: PC_PDB_2019 (Actor: its TESObjectREFR base is at 0, the members start at 2d0)
 class Actor : public TESObjectREFR
@@ -11678,36 +11553,6 @@ void* DeleteNiTMapBaseDFALLNiTMapItemUnsignedIntUnsignedCharUnsignedIntUnsignedC
 
 // @f4 0x140eded80
 namespace ns_hkRefPtr_hknpBSMouseSpringAction_scalar_deleting_dtor {
-// src: reasoned (Havok hkReferencedObject: the low 16 bits of the word count references, the high 16 bits hold the
-// memory size, 0 for objects that are not reference counted)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void deleteThisReferencedObject();
-
-    void removeReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((uint16_t)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union {
-        volatile long memSizeAndRefCount;
-        struct {
-            uint16_t refCount;
-            uint16_t memSize;
-        };
-    };
-};
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
 struct LocalHkRefPtr {

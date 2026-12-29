@@ -16,6 +16,9 @@
 #include "shared/HandleOwner.h"
 #include "shared/ManagedObject.h"
 #include "shared/TreeBlock.h"
+#include "shared/hkbVariableBindingSet.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
+#include "shared/hkbEvent.h"
 
 // @f4 0x14172a9b0
 namespace ns_BShkbUtils_GraphInspectionFunctor_operator_call_hkbStateMachine {
@@ -108,7 +111,6 @@ template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
 };
 
-class hkbVariableBindingSet;
 class hkbBindable;
 class hkbNodeInfo;
 class hkbGeneratorSyncInfo;
@@ -124,13 +126,6 @@ class hkbAttachmentManager;
 class hkbStateListener;
 class hkbNode;
 
-// src: PC_PDB_2019 hkReferencedObject (layout)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-
-    uint32_t m_memSizeAndRefCount;
-};
 
 // src: PC_PDB_2019 hkbBindable (layout)
 class hkbBindable : public hkReferencedObject {
@@ -154,13 +149,6 @@ public:
     hkbNodeInfo* m_nodeInfo;
 };
 
-// src: PC_PDB_2019 hkbGeneratorPartitionInfo (layout)
-struct hkbGeneratorPartitionInfo {
-    uint32_t m_boneMask[8];
-    uint32_t m_partitionMask[1];
-    int16_t m_numBones;
-    int16_t m_numMaxPartitions;
-};
 
 // src: PC_PDB_2019 hkbGenerator (layout)
 class hkbGenerator : public hkbNode {
@@ -170,12 +158,6 @@ public:
     char m_pad[4];  // declared so in the game's class
 };
 
-// src: PC_PDB_2019 hkbEvent (layout)
-struct hkbEvent {
-    int m_id;
-    hkbEventPayload* m_payload;
-    hkbNode* m_sender;
-};
 
 // src: PC_PDB_2019 hkbStateMachine (layout, up to the states)
 class hkbStateMachine : public hkbGenerator {
@@ -692,14 +674,6 @@ struct ScrapArrayItem
     uint64_t value[3];
 };
 
-// Where a scrap array gets its block from: a heap, the block itself and how many elements fit.
-class BSScrapArrayAllocator
-{
-public:
-    void* scrapHeap;         // 0x00
-    ScrapArrayItem* buffer;  // 0x08
-    uint32_t capacity;       // 0x10
-};
 
 // The array itself: the allocator state followed by the live element count.
 struct ScrapArray : BSScrapArrayAllocator
@@ -935,14 +909,6 @@ void NiCamera::BSTArray_BShkbUtils_StateRecursionData_BSScrapArrayAllocator_Clea
 
 // @f4 0x14172cd30
 namespace ns_BSTArray_InitialReserve_StateRecursionData {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {

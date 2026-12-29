@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "NiPointer.h"
+#include "NiObjectNET.h"
 
 // @f4 0x141c40e20
 namespace ns_NiPathController_ReplacePathData {
@@ -39,28 +41,6 @@ protected:
     NiObject();
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* pObject)
-    {
-        if (m_pObject != pObject)
-        {
-            T* pOld = m_pObject;
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T, class TOwner>
 class NiTFlags
@@ -139,7 +119,6 @@ public:
     unsigned char m_ucKeySize;
 };
 
-class NiObjectNET;
 class NiFloatData;
 
 // Field names follow the Gamebryo NiTimeController; together they end at 0x48.

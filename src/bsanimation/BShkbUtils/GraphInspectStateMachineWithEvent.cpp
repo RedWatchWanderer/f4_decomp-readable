@@ -2,10 +2,12 @@
 #include "hkbContext.h"
 #include "hkPlanarPrelude.h"
 #include <new>
+#include "shared/hkbVariableBindingSet.h"
+#include "shared/hkbEventBase.h"
+#include "shared/hkbEvent.h"
 
 class hkbNodeInternalStateInfo;
 class hkbStateMachine;
-class hkbVariableBindingSet;
 class hkbEventPayload;
 class hkbCustomIdSelector;
 class hkbTransitionEffect;
@@ -91,16 +93,7 @@ class hkbGenerator : public hkbNode
 {
 };
 
-struct hkbEventBase
-{
-    int m_id;
-    hkRefPtr<hkbEventPayload> m_payload;
-};
 
-struct hkbEvent : public hkbEventBase
-{
-    hkbCharacter* m_sender;
-};
 
 namespace BShkbUtils
 {

@@ -55,6 +55,17 @@
 #include "shared/Sorter.h"
 #include "shared/TableEntry.h"
 #include "shared/TreeBlock.h"
+#include "shared/Visitor.h"
+#include "SEX.h"
+#include "Actor.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/FixedString.h"
+#include "shared/StringHandle.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "NiAVObject.h"
+#include "shared/NiColorA.h"
+#include "BSTSingletonImplicit.h"
+#include "NiPointer.h"
 
 // @f4 0x1405ae4c0
 namespace ns_TESNPC_lambda_3917b636_operator_call {
@@ -218,10 +229,6 @@ namespace ns_HeadPart_HideHeadPartFunctor_operator_call {
 struct SceneObject;
 struct MaterialNode;
 
-struct FixedString
-{
-    const void* entry;
-};
 
 struct MaterialChildren
 {
@@ -813,11 +820,6 @@ void TESNPC_ScaleFaceBones_NiAVObject(Object* object, Target* target, bool flag)
 
 // @f4 0x1405b1850
 namespace ns_TESNPC_ScaleFaceBones_BSSkin {
-class NiAVObject : public NiObject
-{
-public:
-    BSFixedString m_kName;
-};
 
 const char* BSstristr(const char* apStr, const char* apSubStr);
 
@@ -1428,10 +1430,6 @@ void Host_Dispatch(Host* self, void* argument)
 
 // @f4 0x1405b2ee0
 namespace ns_TESNPC_GetModel {
-enum SEX {
-    SEX_MALE = 0,
-    SEX_FEMALE = 1
-};
 
 struct FaceData;
 extern const char str_empty[];
@@ -1458,7 +1456,6 @@ const char* TESNPC::GetModel(bool full) {
 
 // @f4 0x1405b2f30
 namespace ns_TESNPC_GetBehaviorGraphName {
-enum SEX { SEX_MALE, SEX_FEMALE };
 
 class BSFixedString
 {
@@ -2094,22 +2091,7 @@ struct FindAssociationType {
     }
 };
 
-template <class T>
-class BSTArrayConstIterator {
-protected:
-    T* pCurrent;
-public:
-    explicit BSTArrayConstIterator(T* apCurrent) : pCurrent(apCurrent) {}
-    bool operator!=(const BSTArrayConstIterator& rhs) const { return pCurrent != rhs.pCurrent; }
-};
 
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T> {
-public:
-    explicit BSTArrayIterator(T* apCurrent) : BSTArrayConstIterator<T>(apCurrent) {}
-    T& operator*() const { return *this->pCurrent; }
-    BSTArrayIterator& operator++() { ++this->pCurrent; return *this; }
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -2190,22 +2172,7 @@ struct FindFamilyType {
     }
 };
 
-template <class T>
-class BSTArrayConstIterator {
-protected:
-    T* pCurrent;
-public:
-    explicit BSTArrayConstIterator(T* apCurrent) : pCurrent(apCurrent) {}
-    bool operator!=(const BSTArrayConstIterator& rhs) const { return pCurrent != rhs.pCurrent; }
-};
 
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T> {
-public:
-    explicit BSTArrayIterator(T* apCurrent) : BSTArrayConstIterator<T>(apCurrent) {}
-    T& operator*() const { return *this->pCurrent; }
-    BSTArrayIterator& operator++() { ++this->pCurrent; return *this; }
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -2557,7 +2524,6 @@ public:
 };
 
 class BGSSoundDescriptorForm;
-class NiAVObject;
 
 namespace BGSAudio {
 void PlayOneShot(const BGSSoundDescriptorForm* apSound, uint32_t auiFlags, const NiPoint3* apPosition, NiAVObject* apObject);
@@ -2891,18 +2857,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
-struct BSTScatterTableDefaultKVStorage {
-    template <class E>
-    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
-    template <class E>
-    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
-    template <class E, class K, class V>
-    static void Construct(E& entry, const K& key, const V& value)
-    {
-        entry.first = key;
-        entry.second = value;
-    }
-};
 
 template <class K, class V, class Storage>
 struct BSTScatterTableEntry {
@@ -3038,10 +2992,6 @@ public:
         BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
 };
 
-enum SEX {
-    SEX_MALE,
-    SEX_FEMALE
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -3563,8 +3513,6 @@ struct BSTScatterTableDefaultHashPolicy {
     }
 };
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator;
 
 template <class Key, class Value, template <class, class> class Storage, class HashPolicy, class Allocator,
           unsigned int MinCapacity>
@@ -4199,10 +4147,6 @@ namespace ns_TESNPC_GetSexFaceOffset {
 
 // Private stand-ins until include/ has the types.
 
-// src: the f4decomp symbol map (TESNPC::GetSex returns the enum SEX)
-enum SEX
-{
-};
 
 // src: RTTI (TESNPC)
 class TESNPC
@@ -4263,14 +4207,6 @@ namespace ns_TESNPC_GetHairColor {
 class BGSColorForm;
 class TESRace;
 
-// src: PDB 1.10.155
-enum SEX
-{
-    SEX_NONE = -1,
-    SEX_MALE = 0,
-    SEX_FEMALE = 1,
-    SEX_COUNT = 2
-};
 
 // src: PDB 1.10.155 (GetSex); a private stand-in until include/ has it
 class TESActorBase
@@ -4410,11 +4346,6 @@ Type1_248* TESNPC_SetHairColor(Object* apThis, unsigned __int64 auiArg1)
 namespace ns_TESNPC_GetFacialHairColor {
 // src: PC_PDB_2019 0x1405b5140
 
-enum SEX
-{
-    MALE = 0,
-    FEMALE = 1
-};
 
 struct BGSColorForm;
 
@@ -4725,7 +4656,6 @@ BGSHeadPart* TESNPC::GetHeadPart(BGSHeadPart::HeadPartType aeType)
 
 // @f4 0x1405b5780
 namespace ns_TESNPC_CanUseHeadPart {
-enum SEX { SEX_MALE, SEX_FEMALE };
 
 struct Other
 {
@@ -4830,7 +4760,6 @@ bool TESNPC_GetFaceCustomizationTextureFileName(FaceTemplate* face, char* output
 // @f4 0x1405b5bb0
 namespace ns_TESNPC_GetBodyTextureSet {
 class BGSTextureSet;
-enum SEX : int;
 enum BIPED_OBJECT : int;
 
 
@@ -4849,15 +4778,6 @@ public:
     BGSTextureSet* pSkinTexturesA[2];
 };
 
-template<class T>
-class BSTArrayConstIterator {
-    const T* pCurrent;
-public:
-    BSTArrayConstIterator(const T* current) : pCurrent(current) {}
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++() { ++pCurrent; return *this; }
-    bool operator!=(const BSTArrayConstIterator& other) const { return pCurrent != other.pCurrent; }
-};
 
 template<class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -5299,16 +5219,13 @@ extern "C" void TESNPC_InitValues(Cls* self)
 
 // @f4 0x1405b8d90
 namespace ns_TESNPC_InitParts {
-class NiAVObject;
 class BSFaceGenNiNode;
-class TESForm;
 class TESObjectARMO;
 class TESRace {
 public:
   char raceData[0x60];
   TESObjectARMO *pSkin;
 };
-enum SEX { SEX_MALE, SEX_FEMALE };
 enum ENUM_FORM_ID { kNONE = 0, kALCH = 0x2b };
 enum RESET_3D_FLAGS { RESET_3D_MODEL = 1, RESET_3D_HEAD = 0x800 };
 namespace BGSBodyPartDefs {
@@ -5693,7 +5610,6 @@ struct MergeHeadPartsFunctor {
 };
 }
 
-enum SEX : int;
 
 // src: reasoned, array of default head parts in race face data
 template <class T>
@@ -6711,10 +6627,6 @@ namespace ns_TESNPC_SaveGame {
 // src: PC_PDB_2019 0x1405bb310
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-enum SEX {
-    SEX_MALE = 0,
-    SEX_FEMALE = 1
-};
 
 class BGSSaveGameBuffer {
 public:
@@ -6763,12 +6675,6 @@ public:
     }
 };
 
-struct NiColorA {
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 namespace BGSCharacterTint {
     namespace Template {
@@ -7056,7 +6962,6 @@ void TESNPC::SaveGame(BGSSaveFormBuffer* apBuffer) {
 
 // @f4 0x1405bcb90
 namespace ns_TESNPC_SaveSharedPlayerData {
-class TESForm;
 namespace BSStreamer {
 class ScrapStreamer {
 public:
@@ -7076,13 +6981,6 @@ public:
 };
 }
 
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(const NiPoint3 &o) : x(o.x), y(o.y), z(o.z) {}
-  NiPoint3 &operator=(const NiPoint3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-};
 
 struct ScatterTable {
   unsigned indexMask, capacity, freeCount;
@@ -7138,7 +7036,6 @@ struct HeadRelatedData {
 struct SaveClosure { BSStreamer::BGSFormStreamer &streamer; explicit SaveClosure(BSStreamer::BGSFormStreamer &s) : streamer(s) {} };
 extern void BSTScatterTableBase_ForEachImpl_lambda_14cb63bb(ScatterTable *, const SaveClosure &);
 extern void BSTScatterTableBase_ForEachImpl_lambda_e2fb1b88(ScatterTable *, const SaveClosure &);
-enum SEX { MALE = 0, FEMALE = 1 };
 
 class TESActorBase {
 public:
@@ -7333,7 +7230,6 @@ public:
     }
 };
 
-class Actor;
 
 // src: PC_PDB_2019 (TESPackage, 200 bytes)
 class TESPackage : public TESForm
@@ -9437,24 +9333,6 @@ inline void DestroyArrayItem(T& item) {
 
 inline void DestroyArrayItem(CALCED_OBJECT& item);
 
-// src: PC_PDB_2019 array iterator symbols.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    BSTArrayIterator& operator++() {
-        ++item;
-        return *this;
-    }
-
-    T& operator*() const { return *item; }
-
-private:
-    T* item;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -9572,11 +9450,6 @@ public:
     uint8_t ucFormType;
 };
 
-// src: PC_PDB_2019 component layouts.
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 namespace BGSMod {
 namespace Template {
@@ -10857,7 +10730,6 @@ uint32_t TESNPC_lambda_fdc2ba58_operator_call(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x1405c2980
 namespace ns_TESNPC_lambda_f273d939_operator_call {
-enum SEX { SEX_MALE = 0, SEX_FEMALE = 1 };
 
 struct TESNPC {
     SEX GetSex();  // src: PC_PDB_2019 TESActorBase::GetSex
@@ -10984,8 +10856,6 @@ bool TESNPC_lambda_b806f3b0_operator_call(Context* context, void* unused, Source
 
 // @f4 0x1405c2b50
 namespace ns_TESNPC_lambda_58b78af5_operator_call {
-class NiPoint3;
-class BSFixedString;
 struct BSTDefaultScatterTable;
 template <class K, class V, class T> class BSTHashMap;
 namespace BSSkin { class Instance; }
@@ -11131,10 +11001,6 @@ BSVisit::BSVisitControl TESNPC_lambda_58b78af5_operator_call(ScaleSkinClosure* a
 
 // @f4 0x1405c2d60
 namespace ns_GetIsFaceBone {
-struct FixedString
-{
-    const char* entry;
-};
 
 struct SceneObject
 {
@@ -11177,10 +11043,6 @@ void ResetFaceBones(Owner* self)
 
 // @f4 0x1405c2dd0
 namespace ns_TESNPC_lambda_989850a1_operator_call {
-struct StringHandle
-{
-    void* entry;
-};
 
 struct SceneObject
 {
@@ -13946,23 +13808,6 @@ namespace BSContainer {
     };
 }
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-private:
-    T* pCurrent;
-};
 
 // src: PC_PDB_2019 (class and member names)
 template <class T, class Allocator>
@@ -14362,12 +14207,6 @@ namespace ns_ActorValue_ForEachActorValue_lambda_52269e97 {
 class TESForm {}; // Partial base declaration.
 class ActorValueInfo;
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -14908,14 +14747,6 @@ class BSGeometry;
 class BSGeometrySegmentData;
 class BGSBodyPartData;
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T>
 class NiTObjectArray
@@ -15970,19 +15801,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A hash table: ids to values.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
 // entries at +0x20; an empty entry has no next)
@@ -16333,7 +16151,6 @@ void BSTScatterTableBase_ForEachImpl_lambda_5638f28c(ScatterTable* table, SaveGa
 
 // @f4 0x1405c73b0
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_5c4cb3bf {
-struct BSFixedString;   // src: PDB 1.10.155
 struct TESRace;         // src: PDB 1.10.155
 
 // BGSCharacterMorph::Transform  // src: PDB 1.10.155
@@ -16474,19 +16291,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A hash table: ids to values.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
 // entries at +0x20; an empty entry has no next)
@@ -18899,7 +18703,6 @@ public:
     NiTObjectArray children;
 };
 
-class Visitor;
 
 uint32_t TESNPC_lambda_989850a1_operator_call(Visitor* visitor, NiNode* node);
 
@@ -18971,7 +18774,6 @@ public:
     NiTObjectArray children;
 };
 
-class Visitor;
 
 uint32_t TESNPC_lambda_7ea81543_operator_call(Visitor* visitor, NiNode* node);
 
@@ -19043,7 +18845,6 @@ public:
     NiTObjectArray children;
 };
 
-class Visitor;
 
 uint32_t TESNPC_lambda_e90c382f_operator_call(Visitor* visitor, NiNode* node);
 
@@ -19417,7 +19218,6 @@ uint64_t ConcreteBoundObjectFormFactory_TESNPC_45_13_0_ctor(uint64_t arg1, uint6
 
 // @f4 0x1405cb4a0
 namespace ns_ConcreteFormFactory_TESNPC_45_ctor {
-class TESForm;
 class TESNPC;
 
 // Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
@@ -20099,7 +19899,6 @@ void BSTScatterTableBase_dtor_BODY_MORPH_REGION(EntryTable* table)
 
 // @f4 0x1405cc630
 namespace ns_ConcreteFormFactory_TESNPC_45_dtor {
-class TESForm;
 class TESNPC;
 
 // Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
@@ -20542,11 +20341,6 @@ TESFurniture* TESForm_DefaultFormIDResolver_TESFurniture_operator_call(Context* 
 
 // @f4 0x1405cd170
 namespace ns_AddNpcsToListFunctor_operator_call {
-enum SEX
-{
-    SEX_MALE,
-    SEX_FEMALE
-};
 
 class TESNPC {
 public:

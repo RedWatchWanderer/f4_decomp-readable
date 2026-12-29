@@ -1,23 +1,11 @@
 // Functions of bsshader/ImageSpaceEffectTemporalAA in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "Setting.h"
+#include "shared/NiTPrimitiveArray.h"
+#include "shared/ImageSpaceEffectParam.h"
 
 // @f4 0x142874940
 namespace ns_ImageSpaceEffectTemporalAA_Render {
-// Gamebryo's NiTArray (vtable, base, max, size, used count, grow-by).  src: PC_PDB_2019 (class name)
-template <class T>
-class NiTPrimitiveArray {
-public:
-    virtual ~NiTPrimitiveArray();
-
-    T GetAt(unsigned int uiIndex) const { return m_pBase[uiIndex]; }
-
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
 
 // The Direct3D 11 interfaces this unit calls through (vtable order of d3d11.h).
 struct IUnknown {
@@ -87,11 +75,6 @@ class ImageSpaceTexture;
 // An ImageSpaceTexture target getter (bound in the shared symbol map)
 uint32_t ImageSpaceTexture_GetRenderTarget(ImageSpaceTexture* texture);
 
-// src: PC_PDB_2019 (class name)
-class ImageSpaceEffectParam {
-public:
-    virtual ~ImageSpaceEffectParam();
-};
 
 // src: PC_PDB_2019 (class name)
 class ImageSpaceShaderParam : public ImageSpaceEffectParam {

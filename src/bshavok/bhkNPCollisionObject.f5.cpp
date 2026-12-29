@@ -1,39 +1,17 @@
 // Functions of bshavok/bhkNPCollisionObject in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x141d815a0
 namespace ns_bhkNPCollisionObject_ForceNewDynamicMotion {
-class NiAVObject;
 
-// src: PC_PDB_2019 (template name)
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
 
-// src: PC_PDB_2019 (struct name; reasoned layout)
-struct hknpBodyId {
-    hknpBodyId() {}
-    explicit hknpBodyId(hkUint32 uiValue) : m_serialAndIndex(uiValue) {}
-    hkUint32 value() const { return m_serialAndIndex; }
-    bool isValid() const { return m_serialAndIndex != 0x7fffffff; }
 
-    hkUint32 m_serialAndIndex;
-};
-
-// src: PC_PDB_2019 (struct name; reasoned layout)
-struct hknpMotionId {
-    hkUint32 value() const { return m_serialAndIndex; }
-
-    hkUint32 m_serialAndIndex;
-};
-
-class hknpShape;
 
 // src: PC_PDB_2019 (struct name; reasoned layout for the fields used here)
 struct __declspec(align(16)) hknpBodyCinfo {
@@ -59,21 +37,7 @@ struct __declspec(align(16)) hknpMotionCinfo {
     char pad00[0x70];
 };
 
-// src: PC_PDB_2019 (class name; reasoned layout)
-class __declspec(align(16)) hknpBody {
-public:
-    hkTransformf m_transform;
-    hkUint32 m_flags;
-    const hknpShape* m_shape;
-    char pad50[0x90 - 0x50];
-};
 
-// src: PC_PDB_2019 (class and member names)
-class hknpThreadSafetyCheck {
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 // Reasoned RAII scope for hknpThreadSafetyCheck read access.
 class hknpReadAccessScope {

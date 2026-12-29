@@ -2,6 +2,8 @@
 #include "Actor.h"
 #include "AITimer.h"
 #include "BSIntrusiveRefCounted.h"
+#include "shared/HandleManager.h"
+#include "NiPointer.h"
 
 class BSPathingRequest : public BSIntrusiveRefCounted
 {
@@ -72,40 +74,8 @@ struct MovementStatePathingView
         const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>& arRequest) const;
 };
 
-class HandleManager;
 class CombatPathController;
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 struct HandleEntry
 {

@@ -16,6 +16,11 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/ReadWriteLock.h"
+#include "BSTArray_inst.h"
+#include "BSTEventSink.h"
+#include "TESObjectREFR.h"
+#include "shared/HandleManager.h"
+#include "NiPointer.h"
 
 // @f4 0x140b81d00
 namespace ns_HolotapeMenu_lambda_3917b636_operator_call {
@@ -743,19 +748,7 @@ public:
 	bool m_playing;      // 0x4
 };
 
-// The menu's sound list: element storage from the heap allocator, count in the base.
-template <class T, class Allocator>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-};
 
-template <class Event>
-class BSTEventSink
-{
-public:
-	virtual ~BSTEventSink();
-	virtual void Receive(const Event* a_event);
-};
 
 // The menu base: nothing here is used by the sound list, only its extent matters.
 class GameMenuBase
@@ -1157,9 +1150,7 @@ bool HolotapeMenu_lambda_ba16328c_helper_func_cdecl(EventSink* sink)
 
 // @f4 0x140b83e30
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ea6bc415 {
-class TESObjectREFR;
 class TESBoundObject;
-class HandleManager;
 
 template <int A, int B>
 class BSUntypedPointerHandle
@@ -1178,12 +1169,6 @@ public:
     Handle m_kHandle;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -1325,9 +1310,6 @@ enum ForEachResult { kStop, kContinue };
 
 class TESBoundObject {};
 class BGSNote : public TESBoundObject {};
-class TESObjectREFR;
-template <class T> class NiPointer;
-class HandleManager;
 
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle {

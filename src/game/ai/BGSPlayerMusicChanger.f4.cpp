@@ -5,6 +5,11 @@
 #include <new>
 #include <intrin.h>
 #include "shared/BSIMusicType.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x140e8ff20
 namespace ns_BGSPlayerMusicChanger_ProcessEvent_BGSActorCellEvent {
@@ -14,16 +19,7 @@ enum BSEventNotifyControl {
     BSEventNotify_Stop = 1
 };
 
-template <class T>
-class BSTEventSource;
 
-// Event sink interface.  src: RTTI
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const T& arEvent, BSTEventSource<T>* source) = 0;
-};
 
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
 class TESForm {
@@ -115,10 +111,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -131,9 +123,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -203,10 +192,6 @@ struct BSMusicEvent {
     const char* pDebugMessage;
 };
 
-// src: PC_PDB_2019 BSTSingletonImplicit
-template <class T>
-struct BSTSingletonImplicit {
-};
 
 // Changes the music when the player enters a cell.  src: PC_PDB_2019 BGSPlayerMusicChanger
 class BGSPlayerMusicChanger : public BSTEventSink<BGSActorCellEvent>, public BSTEventSink<BGSActorDeathEvent>,

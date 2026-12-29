@@ -37,6 +37,20 @@
 #include "shared/SetEntry.h"
 #include "shared/SetTable.h"
 #include "shared/TableEntry.h"
+#include "shared/HandleRefObject.h"
+#include "BSExtraData.h"
+#include "NiAVObject.h"
+#include "BSHandleRefObject.h"
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
+#include "shared/ScatterTableEntry.h"
+#include "BSTArray_inst.h"
+#include "TESObjectREFR.h"
+#include "TESForm.h"
+#include "shared/Vector3.h"
+#include "shared/Visitor.h"
+#include "shared/TESLeveledList.h"
+#include "shared/ReadWriteLock.h"
 
 // @f4 0x14047ba30
 namespace ns_TESObjectREFR_ExtraData_lambda_3917b636_operator_call {
@@ -1210,8 +1224,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class BSExtraData;
-class NiAVObject;
 class BGSSoundKeywordMapping;
 
 
@@ -1771,11 +1783,6 @@ struct BSExtraData
     float timeLeft;
 };
 
-struct BSReadWriteLock
-{
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 struct ReadLockGuard
 {
@@ -2160,37 +2167,9 @@ public:
     Handle kHandle;
 };
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class DoorTeleportData;
-class HandleManager;
 class TESObjectREFR;
 class TESObjectCELL;
 
@@ -2873,27 +2852,6 @@ public:
     T* _ptr;
 };
 
-// Slots after CommonLibF4 TESForms.h (AddChange, slot 0D); the others named by their offsets.
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void unknownVirtual008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual bool AddChange(uint32_t changeFlags);
-
-    unsigned char unknown008[0x18];
-};
 
 // src: RTTI (TESObjectREFR); extraList after CommonLibF4 TESObjectREFRs.h.
 class TESObjectREFR : public TESForm
@@ -3498,7 +3456,6 @@ void TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData(void)
 // @f4 0x140480130
 namespace ns_TESObjectREFR_IsLeveledCreature {
 class ExtraDataList;
-class TESLeveledList;
 
 // Whether the list holds the leveled-creature marker.  src: symbol in the executable
 bool ContainsLeveledCreatureExtraData(const ExtraDataList* list);
@@ -4063,7 +4020,6 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRef
 
 class TESBoundObject;
 class BSMultiBoundRoom;
-class HandleManager;
 
 // src: Gamebryo NiPointer<T> (for references released through the handle ref count)
 template <class T>
@@ -4320,15 +4276,6 @@ uint64_t TESObjectREFR_GetBaseLocationRefType(uint64_t arg1)
 
 // @f4 0x140480d10
 namespace ns_TESObjectREFR_HasLocationRefType {
-class TESForm {
-public:
-    virtual ~TESForm();
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 class BGSLocationRefType;
 class BGSForcedLocRefType : public BaseFormComponent {
 public:
@@ -4364,11 +4311,6 @@ bool TESObjectREFR::HasLocationRefType(BGSLocationRefType* type) const
 
 // @f4 0x140480d80
 namespace ns_TESObjectREFR_GetLocRefTypeArray {
-struct ReadWriteLock
-{
-    uint32_t state;
-    uint32_t owner;
-};
 
 struct ExtraDataList
 {
@@ -4743,7 +4685,6 @@ class BGSDynamicPersistenceManager;
 class BGSKeyword;
 class ExtraDataList;
 class ExtraLinkedRef;
-class TESForm;
 class TESObjectREFR;
 class BGSDynamicPersistenceManager {
 public:
@@ -5919,7 +5860,6 @@ public:
     float m_fScale;          // 0x3c
 };
 
-class BSFixedString;
 
 // src: PC_PDB_2019 (NiAVObject: its parent at 0x28, local transform at 0x30)
 class NiNode;
@@ -6574,7 +6514,6 @@ bool FindEmittanceProperty(NiAVObject* apObj)
 
 // @f4 0x140483570
 namespace ns_TESObjectREFR_ExtraDataNS_AttachToParentPhysics {
-class NiAVObject;
 
 enum COL_LAYER
 {
@@ -7164,12 +7103,6 @@ int TESObjectREFR_ExtraData_lambda_ebe2d5c9_operator_call(TypeMatcher* matcher, 
 
 // @f4 0x1404849f0
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_ExtraAnimSounds {
-struct ScatterTableEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterTableEntry* next;
-};
 
 extern void BSTScatterTableEntry_dtor_ExtraAnimSounds(ScatterTableEntry* entry);   // entry destructor
 
@@ -7256,19 +7189,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->pData); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->pData) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // The reference count policy of a smart pointer.  src: modding community (Buffout 4 PDB, name)
 template <class T>
@@ -7285,7 +7205,6 @@ public:
 };
 
 // A reference in the world.  src: RTTI
-class TESObjectREFR;
 
 // The extra data of a reference's animation sounds.  src: modding community (Buffout 4 PDB, name)
 class ExtraAnimSounds {
@@ -7382,58 +7301,6 @@ namespace BSContainer {
     };
 }
 
-// src: PC_PDB_2019 (TESForm)
-class TESForm
-{
-public:
-    virtual void VirtualSlot00();
-    virtual void VirtualSlot01();
-    virtual void VirtualSlot02();
-    virtual void VirtualSlot03();
-    virtual void VirtualSlot04();
-    virtual void VirtualSlot05();
-    virtual void VirtualSlot06();
-    virtual void VirtualSlot07();
-    virtual void VirtualSlot08();
-    virtual void VirtualSlot09();
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
-    virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
-    virtual void VirtualSlot21();
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
-    virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
-    virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
-    virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
-    virtual void VirtualSlot44();
-    virtual void VirtualSlot45();
-    virtual bool IsBoundObject() const;     // 2e (reasoned: guards the bound-object query below)
-};
 
 int GetProjectileSourceCategory(const TESForm* apForm);
 
@@ -7937,10 +7804,6 @@ struct CollisionObject
 
 bool bhkNPCollisionObject_IsBodyStaticOrKeyframed(CollisionObject* object);
 
-struct Vector3
-{
-    float x, y, z;
-};
 
 struct MatrixRow
 {
@@ -8090,9 +7953,6 @@ struct NiNode : NiAVObject {
     uint16_t childCount;
 };
 
-struct Visitor {
-    uint8_t dummy;
-};
 
 int BSVisit_TraverseScenegraphNPCollision_lambda_bd2b512d(NiAVObject* apAVObject, Visitor& visitor)
 {
@@ -8927,13 +8787,6 @@ public:
     DoorTeleportData* GetTeleport() const;
 };
 
-class HandleRefObject
-{
-public:
-    virtual void Destroy();
-    virtual void DeleteThis();
-    volatile long refCount;
-};
 
 class TESObjectREFR
 {
@@ -9423,7 +9276,6 @@ struct ListNode
 
 typedef void (*NodeDisposer)(ListNode* node, void* context);
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);

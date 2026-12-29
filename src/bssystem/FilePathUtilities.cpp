@@ -62,7 +62,6 @@ bool FilePathUtilities::Join(const char* apDirPathStart, const char* apDirPathEn
 
 // @f4 0x141b457e0
 namespace ns_FilePathUtilities_SplitPath {
-class FixedLengthMemoryManagementPol;
 
 template <class T, int N, class MemoryPolicy>
 class BSStringT

@@ -10,6 +10,8 @@
 #include "NiPoint4.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "shared/HandleManager.h"
+#include "shared/BGSEquipIndex.h"
 
 class BSFixedString {
 public:
@@ -201,8 +203,6 @@ public:
     }
 };
 
-class HandleManager;
-class BSHandleRefObject;
 struct HandleEntry {
     unsigned int iHandleEntryBits;
     NiPointer<BSHandleRefObject> spPointer;
@@ -275,10 +275,6 @@ struct BipedAnimData {
     uint8_t flag_e78;
 };
 
-class BGSEquipIndex {
-public:
-    uint32_t index;
-};
 
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 

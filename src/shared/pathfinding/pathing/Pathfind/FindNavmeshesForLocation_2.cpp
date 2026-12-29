@@ -12,6 +12,9 @@
 #include <float.h>
 #include <intrin.h>
 #include <new>
+#include "shared/BSTArrayIterator.h"
+#include "shared/TESChildCell.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
 
 class TESWorldSpace;
 class BSNavmeshInfo;
@@ -53,21 +56,6 @@ public:
     T* pObject;
 };
 
-// An iterator over a BSTArray's items.  src: PC_PDB_2019 (class key)
-template <class T>
-class BSTArrayIterator {
-public:
-    BSTArrayIterator(T* apItem) : pItem(apItem) {}
-    T& operator*() const { return *pItem; }
-    BSTArrayIterator& operator++()
-    {
-        ++pItem;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& aRhs) const { return pItem != aRhs.pItem; }
-
-    T* pItem;
-};
 
 // A dynamic array.  src: RTTI (class key)
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -142,11 +130,6 @@ public:
     volatile long uiRefCount;   // 0x08
 };
 
-// src: PC_PDB_2019 (class key)
-class TESChildCell {
-public:
-    virtual ~TESChildCell();
-};
 
 // The navmesh form.  src: PC_PDB_2019 (class key, bases)
 class NavMesh : public TESForm, public TESChildCell, public BSNavmesh {
@@ -160,12 +143,6 @@ public:
     BSFixedString strFullName;
 };
 
-// The lock policy of a scoped read lock: BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy>.  src: PC_PDB_2019 (class key, Unlock)
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
 extern BSReadWriteLock NavMeshArray_ArrayAccessLock;
 

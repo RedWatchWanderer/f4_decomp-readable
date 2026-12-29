@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "shared/NiAnimationKey.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x141c2d620
 namespace ns_NiColorKey_RegisterLoader {
@@ -188,10 +189,6 @@ void NiColorKey_DeleteArray()
 
 // @f4 0x141c2dbc0
 namespace ns_NiColorKey_Interpolate {
-struct NiColorA
-{
-    float r, g, b, a;
-};
 extern const NiColorA NiColorA_BLACK;    // black with full alpha
 
 class NiColorKey : public NiAnimationKey

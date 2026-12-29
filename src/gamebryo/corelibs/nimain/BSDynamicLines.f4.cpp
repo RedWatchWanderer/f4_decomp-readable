@@ -6,6 +6,8 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "NiPointer.h"
+#include "NiObject.h"
 
 // @f4 0x142976810
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -36,33 +38,7 @@ public:
 class NiCloningProcess;
 
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject) {}
-    NiPointer& operator=(const NiPointer& arPointer)
-    {
-        T* pOld = m_pObject;
-        T* pNew = arPointer.m_pObject;
-        if (pOld != pNew)
-        {
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* m_pObject;
-};
 
-class NiObject : public NiRefObject
-{
-public:
-    virtual NiObject* CreateClone(NiCloningProcess& arCloning);
-};
 
 class __declspec(align(16)) NiAVObject : public NiObject
 {
@@ -142,33 +118,7 @@ public:
 class NiCloningProcess;
 
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject) {}
-    NiPointer& operator=(const NiPointer& arPointer)
-    {
-        T* pOld = m_pObject;
-        T* pNew = arPointer.m_pObject;
-        if (pOld != pNew)
-        {
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* m_pObject;
-};
 
-class NiObject : public NiRefObject
-{
-public:
-    virtual NiObject* CreateClone(NiCloningProcess& arCloning);
-};
 
 class __declspec(align(16)) NiAVObject : public NiObject
 {

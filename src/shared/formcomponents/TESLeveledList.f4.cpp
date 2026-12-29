@@ -17,6 +17,10 @@
 #include "TESFileContainer.h"
 #include <new>
 #include "shared/BGSLocalizedStringDL.h"
+#include "shared/BGSLocalizedString.h"
+#include "shared/BGSPreloadable.h"
+#include "MemoryManager.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x14015bb10
 namespace ns_TESLeveledList_AddLeveledObject {
@@ -32,7 +36,6 @@ struct MemoryScope {
   MemoryScope() : previous(etMemContextS) { etMemContextS = 98; }
   void restore() { etMemContextS = previous; }
 };
-struct TESForm;
 struct ContainerItemExtra;
 struct LEVELED_OBJECT {
   TESForm *form;
@@ -142,7 +145,6 @@ inline MemoryManager& MemoryManager::Instance()
     return MemoryManager_Instance_cbuffer;
 }
 
-class TESForm;
 // Files the thread's allocations under another memory context while it lives.
 struct ContextScope {
     ContextScope(uint32_t value) : saved(etMemContextS) { etMemContextS = value; }
@@ -457,10 +459,6 @@ class TESLevItem : public TESBoundObject, public TESLeveledList
 public:
 };
 
-struct BGSLocalizedString
-{
-    BSFixedString cString;
-};
 
 class TESFullName : public BaseFormComponent
 {
@@ -522,10 +520,6 @@ public:
     BGSEquipSlot* pEquipSlot;
 };
 
-class BGSPreloadable : public BaseFormComponent
-{
-public:
-};
 
 class BGSMessageIcon : public BaseFormComponent
 {
@@ -657,27 +651,12 @@ TESLeveledList* TESLeveledList::AddCalcedObject(BSScrapArray<CALCED_OBJECT>& arC
 
 // @f4 0x14015cc40
 namespace ns_TESLeveledList_CopyComponent {
-class TESForm;
 class TESGlobal;
 
 // src: PC_PDB_2019 0x141b0f450
 extern char MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-class MemoryManager {
-public:
-    static MemoryManager& Instance() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
 
 // src: PC_PDB_2019 0x14007e920, field names describe the ownership and condition data.
 class ContainerItemExtra {
@@ -715,17 +694,6 @@ struct LEVELED_OBJECT {
     unsigned char chanceNone;
 };
 
-// src: PC_PDB_2019 0x14015cc40
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent(TESForm* form);
-    virtual bool CompareComponent(BaseFormComponent* component);
-    virtual void CopyComponent(BaseFormComponent* component, TESForm* form);
-    virtual void CopyComponent(BaseFormComponent* component);
-};
 
 // src: PC_PDB_2019 0x14015cc40
 class TESLeveledList : public BaseFormComponent {
@@ -840,13 +808,11 @@ class BGSLoadFormBuffer;
 class BGSPreviewTransform;
 class BGSSaveFormBuffer;
 class BGSSoundTagComponent;
-class BSFixedString;
 struct FORM;
 struct FORM_GROUP;
 class TBO_InstanceData;
 class TESBoundObject;
 class TESFile;
-class TESObjectREFR;
 namespace BGSMod { namespace Template {
     class Items;
 }}
@@ -1181,7 +1147,6 @@ void TESLeveledList::InitComponent(TESForm* apOwner)
 
 // @f4 0x14015d1e0
 namespace ns_TESLeveledList_RemoveAllScriptAddedLeveledObjects {
-class MemoryManager;
 struct LEVELED_OBJECT;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);
 extern void *MemoryManager_Allocate(MemoryManager *self, size_t aSize, unsigned auiAlignment, bool abAlignmentRequired);
@@ -1200,7 +1165,6 @@ struct MemoryScope {
     MemoryScope() : previous(etMemContextS) { etMemContextS = 0x62; }
     ~MemoryScope() { etMemContextS = previous; }
 };
-class TESForm;
 class ContainerItemExtra;
 struct LEVELED_OBJECT {
     TESForm *pForm;
@@ -1277,25 +1241,7 @@ struct AutoMemoryContext {
 struct LEVELED_OBJECT;
 struct ContainerItemExtra;
 
-struct BaseFormComponent {
-    virtual ~BaseFormComponent() {}
-};
 
-struct TESForm : public BaseFormComponent {
-    virtual void vfn1() {}
-    virtual void vfn2() {}
-    virtual void vfn3() {}
-    virtual void vfn4() {}
-    virtual void vfn5() {}
-    virtual void vfn6() {}
-    virtual void vfn7() {}
-    virtual void vfn8() {}
-    virtual void vfn9() {}
-    virtual void vfn10() {}
-    virtual void vfn11() {}
-    virtual void vfn12() {}
-    virtual void AddChange(uint32_t auiChangeFlags) {}
-};
 
 class TESLeveledList : public BaseFormComponent {
 public:

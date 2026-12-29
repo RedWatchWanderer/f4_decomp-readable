@@ -1,5 +1,6 @@
 // Functions of Havok/behavior/behavior/generator/blender/hkbBlenderGeneratorUtils in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x1418d12f0
 namespace ns_hkbBlenderGeneratorUtils_getGeneratorWeight {
@@ -17,7 +18,6 @@ struct hkbBlenderGeneratorChild {
     uint64_t unk38;
     float m_weight;   // 40
 };
-template <class T> struct hkArrayBase { T* m_data; int m_size; int m_capacityAndFlags; const T& operator[](int i) const { return m_data[i]; } };
 class hkbBlenderGenerator {
 public:
     enum { FLAG_SMOOTH_GENERATOR_WEIGHTS = 4, FLAG_PARAMETRIC_BLEND = 16 };

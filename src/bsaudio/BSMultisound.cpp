@@ -8,6 +8,8 @@
 #include "shared/ArrayCount.h"
 #include "shared/AttenIndexPair.h"
 #include "shared/SortList.h"
+#include "shared/BSISoundOutputModel.h"
+#include "shared/BSISoundCategory.h"
 
 // @f4 0x141af0270
 namespace ns_BSMultisound_QMasterID {
@@ -70,8 +72,6 @@ public:
 };
 
 class BSIPlaybackCharacteristics;
-class BSISoundOutputModel;
-class BSISoundCategory;
 
 // A BSResource::ID: the hashed file, extension and directory.  src: PC_PDB_2019 (layout)
 struct Unknown_ResourceID {
@@ -188,13 +188,6 @@ struct AttenIndexPair
     float fAtten;       // 0x04
 };
 
-class BSScrapArrayAllocator
-{
-public:
-    void* pAllocator;   // 0x00
-    void* data;         // 0x08
-    uint32_t capacity;  // 0x10
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase

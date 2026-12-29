@@ -12,6 +12,7 @@
 #include "NiPoint3A.h"
 #include "NiRefObject.h"
 #include "NiPoint2.h"
+#include "NiPoint4.h"
 
 // @f4 0x141cca4e0
 namespace ns_BSOcclusionPlane_WithinFrustum {
@@ -232,17 +233,7 @@ bool BSOcclusionPlane::TestIntersection(const NiBound &aBound) {
 // @f4 0x141ccae00
 namespace ns_BSOcclusionPlane_ViewerOnCorrectSide {
 
-class NiPoint4
-{
-public:
-    float x, y, z, w;
-};
 
-class __declspec(align(16)) NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3];
-};
 
 // src: PC_PDB_2019 (class NiPlane, 16 bytes)
 class NiPlane

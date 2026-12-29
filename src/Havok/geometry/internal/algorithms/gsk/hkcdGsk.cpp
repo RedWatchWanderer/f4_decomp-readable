@@ -7,6 +7,8 @@
 #include <windows.h>
 #include <cstdint>
 #include <intrin.h>
+#include "hknpCollisionTypes.h"
+#include "havok_base.h"
 
 // @f4 0x14150e5d0
 namespace ns_hkcdGsk_linearCast {
@@ -89,19 +91,6 @@ namespace ns_hkcdGskBase_checkTriangleBoundaries_1 {
 // all three edges but behind the triangle flips the normal and swaps the first two vertices.
 #define HK_DISABLE_MATH_CONSTRUCTORS   // this unit's own setting; the shared header asks such a unit to define it first
 
-// src: Havok 2014.1.0 SDK, Geometry/Internal/Types/hkcdVertex.h; a private stand-in until include/ has the class
-class hkcdVertex : public hkVector4
-{
-	public:
-
-		__forceinline const hkcdVertex& operator=( const hkcdVertex& p ) { assign(p); return *this; }
-
-			/// Overwrite self with an hkVector4
-		__forceinline void assign( hkVector4Parameter p ) { m_quad = p.m_quad; }
-
-			/// Extract the 16 bit id from the .w component.
-		__forceinline int getId() const { return getInt16W(); }
-};
 
 // src: PC_PDB_2019 0x14150e7d0 (class hkcdGskBase: its layout and the members this function uses); a private stand-in
 // until include/ has the class
@@ -168,11 +157,7 @@ template int hkcdGskBase::_checkTriangleBoundaries<1>( const hkVector4& a, hkVec
 
 // @f4 0x14150eb00
 namespace ns_hkcdGskBase_castRay_hkcdGsk_Vector4Shape {
-class hkVector4f { public: __m128 m_quad; };
-class hkSimdFloat32 { public: __m128 m_real; };
 
-struct hkcdVertex { unsigned char m_pad[16]; };
-struct hkTransformf { unsigned char m_pad[64]; };
 struct hkPadSpuInt { int m_value; unsigned char m_pad[12]; };
 
 namespace hkcdGsk {
@@ -240,14 +225,6 @@ namespace ns_hkLocalArray_hkcdVertex_ctor {
 
 extern "C" DWORD hkMemoryRouter_s_memoryRouter;
 
-class hkcdVertex
-{
-public:
-    float m_x;
-    float m_y;
-    float m_z;
-    float m_w;
-};
 
 class hkLifoAllocator
 {
@@ -403,48 +380,11 @@ hkLocalArrayStub::~hkLocalArrayStub()
 namespace ns_hkcdGskBase_RayCastShapeInterface_hkcdGsk_Vector4Shape_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(uintptr_t)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    uint32_t m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {
@@ -581,29 +521,8 @@ template struct hkArrayBase<Elem>;
 
 // @f4 0x1415170e0
 namespace ns_hkcdGsk_Vector4ShapeInterface_unpackCache {
-// src: Havok (hkVector4f: one SIMD quad)
-class hkVector4f
-{
-public:
-    void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
 
-    __m128 m_quad;
-};
 
-// src: PC_PDB_2019 (hkcdVertex: a hkVector4f with the vertex id in w)
-class hkcdVertex : public hkVector4f
-{
-};
-
-// src: PC_PDB_2019 (hkPadSpu<T>)
-template <class T> class hkPadSpu
-{
-public:
-    void operator=(const T& t) { m_storage = t; }
-    operator T() const { return m_storage; }
-
-    T m_storage;
-};
 
 namespace hkcdGsk
 {
@@ -675,13 +594,6 @@ void hkcdGsk_Vector4ShapeInterface::_unpackCache(const void* gskCache, const voi
 namespace ns_hkArray_hkcdVertex_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x141517240)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -689,22 +601,6 @@ struct Elem {
     uint64_t f[2];
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkcdVertex_hkContainerHeapAllocator_clearAndDeallocate
@@ -871,24 +767,8 @@ __int64 hkcdGsk_Vector4Shape_getSupportingVertex(__int64 a0, __int64 a1, __int64
 namespace ns_hkcdGskBase_RayCastShapeInterface_getSupportingVertices {
 // src: PC_PDB_2019 0x14151a980
 
-class hkVector4f
-{
-public:
-	__m128 m_quad;
 
-	void setZero() { m_quad = _mm_setzero_ps(); }
-};
 
-class hkcdVertex : public hkVector4f
-{
-};
-
-class hkTransformf
-{
-public:
-	hkVector4f m_rotation[3];
-	hkVector4f m_translation;
-};
 
 class hkcdGsk_Vector4Shape
 {

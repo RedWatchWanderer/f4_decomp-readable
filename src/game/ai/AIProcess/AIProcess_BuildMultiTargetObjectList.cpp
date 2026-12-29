@@ -13,6 +13,9 @@
 #include "Actor.h"
 #include "BSFixedString.h"
 #include "Setting.h"
+#include "shared/HandleManager.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/BSTArrayConstIterator.h"
 
 // src: modding community, package object categories
 enum PACKAGE_OBJECT_TYPE
@@ -60,20 +63,12 @@ enum ForEachResult
 
 class TESContainer;
 class PackageLocation;
-class HandleManager;
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ReferenceHandle;
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw(); // Q14: no exception cleanup for this call
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw(); // Q14: no exception cleanup for this call
 
-// src: PC_PDB_2019 0x140026a90
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& lock) { BSReadWriteLock_LockForRead(&lock); }
-    static void Unlock(T& lock) { BSReadWriteLock_UnlockRead(&lock); }
-};
 
 // src: PC_PDB_2019 (class key)
 class BGSInventoryItem
@@ -87,20 +82,6 @@ public:
     Stack* pStackData;
 };
 
-// src: PC_PDB_2019 0x140026fa0, the array's const iterator
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    explicit BSTArrayConstIterator(const T* item) : item(item) {}
-
-    bool operator!=(const BSTArrayConstIterator& other) const { return item != other.item; }
-    const T& operator*() const { return *item; }
-    BSTArrayConstIterator& operator++() { ++item; return *this; }
-
-private:
-    const T* item;
-};
 
 typedef BSTArrayConstIterator<BGSInventoryItem> InventoryIterator;
 

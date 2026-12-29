@@ -6,6 +6,9 @@
 #include "f4_common.h"
 #include "hkcdRay.h"
 #include "hknpCollisionTypes.h"
+#include "shared/hknpCollisionQueryContext.h"
+#include "shared/hkBitFieldStorage.h"
+#include "shared/hkBitFieldBase.h"
 
 // @f4 0x1415bd100
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -596,14 +599,6 @@ public:
 		hknpQueryFilterData* filterDataInOut) const;
 };
 
-struct hknpCollisionQueryContext
-{
-	const hknpCollisionQueryDispatcherBase* m_dispatcher;
-	const hknpShapeTagCodec* m_shapeTagCodec;
-	hknpTriangleShape* m_queryTriangle;
-	hknpTriangleShape* m_targetTriangle;
-	hkUint32 m_externallyAllocatedTriangles;
-};
 
 struct hknpCollisionQuery
 {
@@ -735,20 +730,7 @@ static __forceinline void setTriangleVertices(hknpTriangleShape* triangle, hkVec
 	planes[3] = plane;
 }
 
-template <typename ArrayType>
-class hkBitFieldStorage
-{
-public:
-	ArrayType m_words;
-	int m_numBits;
-};
 
-template <typename Storage>
-class hkBitFieldBase
-{
-public:
-	Storage m_storage;
-};
 
 typedef hkBitFieldBase<hkBitFieldStorage<hkArray<hkUint32, hkContainerHeapAllocator> > > hkBitField;
 

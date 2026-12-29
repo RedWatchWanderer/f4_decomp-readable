@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
+#include "NiPoint3A.h"
 
 // @f4 0x1424fb250
 namespace ns_IsPointInBox {
@@ -11,9 +12,6 @@ public:
     T* m_pObject;
 };
 
-struct __declspec(align(16)) NiPoint3A {
-    float x, y, z;
-};
 
 struct NiMatrix3 {
     float m_pEntry[3][4];

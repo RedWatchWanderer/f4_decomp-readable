@@ -18,6 +18,10 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "Actor.h"
+#include "TESObjectREFR.h"
+#include "BSTSingletonImplicit.h"
+#include "IMovementInterface.h"
+#include "TESForm.h"
 
 // @f4 0x140f27f00
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -35,7 +39,6 @@ public:
     uint8_t formType;
 };
 class TESIdleForm : public TESForm {};
-class TESObjectREFR;
 struct IdleMovementData;
 
 class BSFixedString
@@ -134,7 +137,6 @@ public:
     ~BSFixedString();
     void* pData;
 };
-class TESObjectREFR;
 class BGSAction;
 class TESIdleForm;
 class ActionInput {
@@ -202,7 +204,6 @@ public:
     TESObjectREFR* actor;
 };
 extern BSFixedString FixedStrings_strIdleStopTime;
-template <class T> class BSTSingletonImplicit { public: static T& QInstance(); };
 
 // src: PC_PDB_2019 0x140f28150
 bool MovementControllerNPC::StopIdle(float afIdleStopTime) const
@@ -226,9 +227,6 @@ public:
     ~BSFixedString();
 };
 
-struct IMovementInterface {
-    virtual ~IMovementInterface();
-};
 
 class IMovementSetSprinting : public IMovementInterface {
 public:
@@ -415,11 +413,8 @@ namespace ns_MovementControllerNPC_SaveGame {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class Actor;
 // The animation test takes the actor returned by the buffer as its only argument.
 extern bool Actor_ShouldSaveAnimationData(const Actor *self);
-class TESForm;
-class TESObjectREFR;
 
 class BGSSaveGameBuffer {
 public:
@@ -813,16 +808,12 @@ struct OptWarpToMessage {
     stream.Read(uiMessageCount);
   }
 };
-struct IMovementInterface {
-  virtual ~IMovementInterface();
-};
 class IMovementMotionDrivenControl : public IMovementInterface {
 public:
   virtual ~IMovementMotionDrivenControl();
   virtual void SetAnimationDriven();
   virtual void SetMotionDriven();
 };
-class Actor;
 class MovementControllerNPC {
 public:
   virtual ~MovementControllerNPC();
@@ -1047,15 +1038,6 @@ struct Unknown_Functor {
 
 class BSNavmeshInfo;
 
-// A 3-float point.  src: PC_PDB_2019 NiPoint3
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 // A point on a navmesh.  src: PC_PDB_2019 BSPathingLocation
 class BSPathingLocation {
@@ -1108,11 +1090,6 @@ uint32_t Unknown::BSTArray_Add_OptWarpToMessage(const BSPathingLocation& aP0, co
 
 // @f4 0x140f2baa0
 namespace ns_BSTArray_ConstructItems_OptWarpToMessage_BSPathingLocation {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3(const NiPoint3& rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-    NiPoint3() {}
-};
 class BSPathingLocation;
 extern void BSPathingLocation_ctor_2(BSPathingLocation*, const BSPathingLocation*);
 class BSPathingLocation {

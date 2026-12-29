@@ -13,6 +13,9 @@
 #include "shared/PathSource.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "shared/BSPathingLockData.h"
+#include "Actor.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1409b3f60
 namespace ns_CombatSharedPath_lambda_3917b636_operator_call {
@@ -83,7 +86,6 @@ extern "C" bool CombatSharedPath_FindPartner(Actor* arActor, CombatRequestFlags 
 
 // @f4 0x1409b40f0
 namespace ns_CombatSharedPath_CreatePartnerPath {
-class BSPathingLockData;
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class RefCount> class BSTSmartPointer {
 public:
@@ -223,21 +225,12 @@ CombatPath *CombatSharedPath::CreatePartnerPath(const Actor &arActor, Actor &arP
 
 // @f4 0x1409b4350
 namespace ns_CombatSharedPath_GetPartner {
-class Actor;
 template <unsigned A, unsigned B> class BSUntypedPointerHandle
 {
 public:
     uint32_t id;
 };
 
-template <class T, class Base>
-class BSPointerHandle : public Base
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& o) { this->id = o.id; }
-    BSPointerHandle& operator=(const BSPointerHandle& o) { this->id = o.id; return *this; }
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;    // invalid handle

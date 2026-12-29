@@ -6,6 +6,9 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "shared/BSAutoLockWriteLockPolicy.h"
+#include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1400992c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -24,13 +27,6 @@ enum EXTRA_DATA_TYPE
 };
 
 
-// src: PDB 1.10.155 (Lock and Unlock with their parameter): the write-lock policy of the shared header's BSAutoLock
-template <class T>
-struct BSAutoLockWriteLockPolicy
-{
-    static void Lock(T& aLock) { aLock.LockForWrite(); }
-    static void Unlock(T& aLock) { aLock.UnlockWrite(); }
-};
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: Clear and its parameter); Clear with its body as
 // the template defines it
@@ -56,15 +52,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (member, the conversion to the pointer; the size, 0x8)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class CellGrassData;
 class AddCellGrassTask;
@@ -153,37 +140,7 @@ enum EXTRA_DATA_TYPE
 };
 
 
-// src: PDB 1.10.155 (Lock and Unlock with their parameter): the write-lock policy of the shared header's BSAutoLock
-template <class T>
-struct BSAutoLockWriteLockPolicy
-{
-    static void Lock(T& aLock) { aLock.LockForWrite(); }
-    static void Unlock(T& aLock) { aLock.UnlockWrite(); }
-};
 
-// src: PDB 1.10.155 (the array over the shared BSTArray.h base types: Clear and its parameter); Clear with its body as
-// the template defines it
-template <class T, class BlockAllocator>
-class BSTArray : protected BlockAllocator, public BSTArrayBase
-{
-public:
-    void Clear(bool abFreeMemory)
-    {
-        T* item = static_cast<T*>(this->QBuffer());
-        if (item)
-        {
-            unsigned int count = size;
-            for (unsigned int i = 0; i < count; ++i)
-            {
-                item->~T();
-                ++item;
-            }
-            if (abFreeMemory)
-                this->Deallocate();
-            size = 0;
-        }
-    }
-};
 
 // src: PDB 1.10.155 (members, the destructor, IncRefCount, DecRefCount and its local; the size, 0x40): the decremented
 // count is kept in its own local, as the game's DecRefCount has it
@@ -217,37 +174,6 @@ class AddCellGrassTask : public QueuedFile
     uint8_t unknown060[0x18];
 };
 
-// src: PDB 1.10.155 (member, the assignment from a pointer, Acquire and Release; the size, 0x8)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pPrevious = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pPrevious);
-        }
-        return *this;
-    }
-
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 class CellGrassData;
 

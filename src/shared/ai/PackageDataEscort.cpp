@@ -231,13 +231,6 @@ public:
     void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
 };
 
-// src: PDB 1.10.155 (the virtual destructor, SaveGame); a private stand-in until include/ has it
-class TESPackageData
-{
-public:
-    virtual ~TESPackageData();
-    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
-};
 
 // src: PDB 1.10.155 (base, members, SaveGame)
 class TESEscortPackageData : public TESPackageData

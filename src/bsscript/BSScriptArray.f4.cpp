@@ -6,13 +6,11 @@
 #include <new>
 #include <intrin.h>
 #include <utility>
+#include "BSIntrusiveRefCounted.h"
+#include "shared/BSStorage.h"
 
 // @f4 0x1427180c0
 namespace ns_BSScript_Array_CastToString {
-class BSIntrusiveRefCounted {
-public:
-    volatile uint32_t uiRefCount;
-};
 
 class MemoryManager {
 public:
@@ -139,7 +137,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-class BSStorage;
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {

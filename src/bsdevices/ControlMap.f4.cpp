@@ -14,6 +14,7 @@
 #include <new>
 #include "Setting.h"
 #include "BSTSingletonSDM.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141b27a00
 namespace ns_ControlMap_SwitchGamepadBindings {
@@ -152,24 +153,6 @@ public:
     };
 };
 
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    virtual bool IsValid();
-    virtual void Seek(int aiOffset);
-    virtual size_t GetPosition() const;
-    virtual void GetBufferSize(size_t* apSize) const;
-    virtual void SetEndianSwap(bool abDoSwap);
-    virtual size_t DoWrite(const void* apBuffer, size_t auiTotalBytes);
-
-    size_t Write(const void* apBuffer, size_t auiTotalBytes) {
-        size_t uiWritten = DoWrite(apBuffer, auiTotalBytes);
-        uiAbsoluteCurrentPos += uiWritten;
-        return uiWritten;
-    }
-
-    size_t uiAbsoluteCurrentPos;
-};
 
 class BSFile : public NiBinaryStream {
 public:
@@ -180,14 +163,7 @@ public:
     uint8_t aData[0x1a0];
 };
 
-template <class T, class Allocator>
-class BSTSingletonSDM {
-public:
-    void* pSingletonPad;
-};
 
-struct BSTSingletonSDMOpStaticBuffer {
-};
 
 struct UserEventMapping {
     BSFixedString eventID;
@@ -1069,14 +1045,6 @@ void ControlMap::DoLoadControlMapFile(const char* strMappings)
 
 // @f4 0x141b2a920
 namespace ns_BSTArray_ConstructItems_UserEventMapping {
-// An interned string handle.  src: modding community (BSFixedString)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    void* data;
-};
 
 struct NamedSetting {
     BSFixedString name;

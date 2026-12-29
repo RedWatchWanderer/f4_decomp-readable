@@ -19,6 +19,7 @@
 #include "shared/ScatterTableCounts.h"
 #include "shared/SetEntry.h"
 #include "shared/SetTable.h"
+#include "NiPoint2.h"
 
 // @f4 0x1403592e0
 namespace ns_BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_Clear {
@@ -2063,16 +2064,8 @@ void BSTScatterTableBase_SetAtImpl_uint_MELEE_ATTACK_SPEED_BSTScatterTableHeapAl
 
 // @f4 0x14035b240
 namespace ns_BSTArray_NiPoint2_BSScrapArrayAllocator_SetSize {
-struct NiPoint2;  // NiPoint2
 class ScrapHeap;
 
-// BSScrapArrayAllocator: a BSTArray block taken from a scrap heap.
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* heap;
-    void* data;
-    uint32_t capacity;
-};
 // BSScrapArrayAllocator::Allocate  // src: modding community (Buffout 4 PDB)
 bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* allocator, uint32_t count, uint32_t itemSize);
 // BSScrapArrayAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
@@ -2373,7 +2366,6 @@ float init_bhkConvert_fBS2HkScaleSC_TESObjectWEAP()
 
 // @f4 0x1429c6f20
 namespace ns_init_fCombatSneakStaffMult {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -2433,7 +2425,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 
 // @f4 0x1429c7040
 namespace ns_init_WeaponProperties_fPropModScaleWeapcNumProjectiles {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -2471,7 +2462,6 @@ void InitGameSetting_fPropModScaleWeapcNumProjectiles()
 
 // @f4 0x1429c70b0
 namespace ns_init_WeaponProperties_fPropModScaleWeapeHitBehavior {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -2509,7 +2499,6 @@ void InitGameSetting_fPropModScaleWeapeHitBehavior()
 
 // @f4 0x1429c7120
 namespace ns_init_WeaponProperties_fPropModScaleWeapeSoundLevel {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -2547,7 +2536,6 @@ void InitGameSetting_fPropModScaleWeapeSoundLevel()
 
 // @f4 0x1429c7200
 namespace ns_init_WeaponProperties_fPropModScaleWeapeType {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -2585,7 +2573,6 @@ void InitGameSetting_fPropModScaleWeapeType()
 
 // @f4 0x1429c7270
 namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelBaseStability {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -2623,7 +2610,6 @@ void InitGameSetting_fPropModScaleWeapfAimModelBaseStability()
 
 // @f4 0x1429c72e0
 namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelConeDecreasePerSec {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -2661,7 +2647,6 @@ void InitGameSetting_fPropModScaleWeapfAimModelConeDecreasePerSec()
 
 // @f4 0x1429c7350
 namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelConeIncreasePerShot {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -2699,7 +2684,6 @@ void InitGameSetting_fPropModScaleWeapfAimModelConeIncreasePerShot()
 
 // @f4 0x1429c73c0
 namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelConeIronSightsMultiplier {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -2737,7 +2721,6 @@ void InitGameSetting_fPropModScaleWeapfAimModelConeIronSightsMultiplier()
 
 // @f4 0x1429c7430
 namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelConeSneakMultiplier {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -2775,7 +2758,6 @@ void InitGameSetting_fPropModScaleWeapfAimModelConeSneakMultiplier()
 
 // @f4 0x1429c74a0
 namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelMaxConeDegrees {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -2813,7 +2795,6 @@ void InitGameSetting_fPropModScaleWeapfAimModelMaxConeDegrees()
 
 // @f4 0x1429c7580
 namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelRecoilArcDeg {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -2851,7 +2832,6 @@ void InitGameSetting_fPropModScaleWeapfAimModelRecoilArcDeg()
 
 // @f4 0x1429c75f0
 namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelRecoilArcRotateDeg {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -2889,7 +2869,6 @@ void InitGameSetting_fPropModScaleWeapfAimModelRecoilArcRotateDeg()
 
 // @f4 0x1429c7660
 namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelRecoilDiminishSightsMult {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -2927,7 +2906,6 @@ void InitGameSetting_fPropModScaleWeapfAimModelRecoilDiminishSightsMult()
 
 // @f4 0x1429c76d0
 namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelRecoilDiminishSpringForce {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -2965,7 +2943,6 @@ void InitGameSetting_fPropModScaleWeapfAimModelRecoilDiminishSpringForce()
 
 // @f4 0x1429c7740
 namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelRecoilHipMult {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -3003,7 +2980,6 @@ void InitGameSetting_fPropModScaleWeapfAimModelRecoilHipMult()
 
 // @f4 0x1429c77b0
 namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelRecoilMaxDegPerShot {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -3041,7 +3017,6 @@ void InitGameSetting_fPropModScaleWeapfAimModelRecoilMaxDegPerShot()
 
 // @f4 0x1429c7820
 namespace ns_init_WeaponProperties_fPropModScaleWeapfAimModelRecoilMinDegPerShot {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -3079,7 +3054,6 @@ void InitGameSetting_fPropModScaleWeapfAimModelRecoilMinDegPerShot()
 
 // @f4 0x1429c7890
 namespace ns_init_WeaponProperties_fPropModScaleWeapfAttackActionPointCost {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -3117,7 +3091,6 @@ void InitGameSetting_fPropModScaleWeapfAttackActionPointCost()
 
 // @f4 0x1429c7900
 namespace ns_init_WeaponProperties_fPropModScaleWeapfAttackDelaySec {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -3155,7 +3128,6 @@ void InitGameSetting_fPropModScaleWeapfAttackDelaySec()
 
 // @f4 0x1429c7970
 namespace ns_init_WeaponProperties_fPropModScaleWeapfAttackSeconds {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -3193,7 +3165,6 @@ void InitGameSetting_fPropModScaleWeapfAttackSeconds()
 
 // @f4 0x1429c79e0
 namespace ns_init_WeaponProperties_fPropModScaleWeapfColorRemappingIndex {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -3231,7 +3202,6 @@ void InitGameSetting_fPropModScaleWeapfColorRemappingIndex()
 
 // @f4 0x1429c7a50
 namespace ns_init_WeaponProperties_fPropModScaleWeapfCriticalChargeBonus {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -3269,7 +3239,6 @@ void InitGameSetting_fPropModScaleWeapfCriticalChargeBonus()
 
 // @f4 0x1429c7ac0
 namespace ns_init_WeaponProperties_fPropModScaleWeapfCriticalDamageMult {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -3307,7 +3276,6 @@ void InitGameSetting_fPropModScaleWeapfCriticalDamageMult()
 
 // @f4 0x1429c7ba0
 namespace ns_init_WeaponProperties_fPropModScaleWeapfFOVMult {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -3345,7 +3313,6 @@ void InitGameSetting_fPropModScaleWeapfFOVMult()
 
 // @f4 0x1429c7c10
 namespace ns_init_WeaponProperties_fPropModScaleWeapfFireSeconds {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -3383,7 +3350,6 @@ void InitGameSetting_fPropModScaleWeapfFireSeconds()
 
 // @f4 0x1429c7c80
 namespace ns_init_WeaponProperties_fPropModScaleWeapfFullPowerSeconds {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -3421,7 +3387,6 @@ void InitGameSetting_fPropModScaleWeapfFullPowerSeconds()
 
 // @f4 0x1429c7cf0
 namespace ns_init_WeaponProperties_fPropModScaleWeapfMaxRange {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -3459,7 +3424,6 @@ void InitGameSetting_fPropModScaleWeapfMaxRange()
 
 // @f4 0x1429c7d60
 namespace ns_init_WeaponProperties_fPropModScaleWeapfMinPowerPerShot {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -3497,7 +3461,6 @@ void InitGameSetting_fPropModScaleWeapfMinPowerPerShot()
 
 // @f4 0x1429c7dd0
 namespace ns_init_WeaponProperties_fPropModScaleWeapfMinRange {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -3535,7 +3498,6 @@ void InitGameSetting_fPropModScaleWeapfMinRange()
 
 // @f4 0x1429c7e40
 namespace ns_init_WeaponProperties_fPropModScaleWeapfOutOfRangeDamageMult {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -3573,7 +3535,6 @@ void InitGameSetting_fPropModScaleWeapfOutOfRangeDamageMult()
 
 // @f4 0x1429c7eb0
 namespace ns_init_WeaponProperties_fPropModScaleWeapfReach {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -3611,7 +3572,6 @@ void InitGameSetting_fPropModScaleWeapfReach()
 
 // @f4 0x1429c7f20
 namespace ns_init_WeaponProperties_fPropModScaleWeapfReloadSpeed {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -3649,7 +3609,6 @@ void InitGameSetting_fPropModScaleWeapfReloadSpeed()
 
 // @f4 0x1429c8000
 namespace ns_init_WeaponProperties_fPropModScaleWeapfSightedTransitionSeconds {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -3687,7 +3646,6 @@ void InitGameSetting_fPropModScaleWeapfSightedTransitionSeconds()
 
 // @f4 0x1429c8070
 namespace ns_init_WeaponProperties_fPropModScaleWeapfSoundLevelMult {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -3725,7 +3683,6 @@ void InitGameSetting_fPropModScaleWeapfSoundLevelMult()
 
 // @f4 0x1429c80e0
 namespace ns_init_WeaponProperties_fPropModScaleWeapfSpeed {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -3763,7 +3720,6 @@ void InitGameSetting_fPropModScaleWeapfSpeed()
 
 // @f4 0x1429c8150
 namespace ns_init_WeaponProperties_fPropModScaleWeapfWeight {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -3801,7 +3757,6 @@ void InitGameSetting_fPropModScaleWeapfWeight()
 
 // @f4 0x1429c81c0
 namespace ns_init_WeaponProperties_fPropModScaleWeappAmmo {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -3839,7 +3794,6 @@ void InitGameSetting_fPropModScaleWeappAmmo()
 
 // @f4 0x1429c8230
 namespace ns_init_WeaponProperties_fPropModScaleWeappAttackFailSound {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -3877,7 +3831,6 @@ void InitGameSetting_fPropModScaleWeappAttackFailSound()
 
 // @f4 0x1429c82a0
 namespace ns_init_WeaponProperties_fPropModScaleWeappAttackLoop {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -3915,7 +3868,6 @@ void InitGameSetting_fPropModScaleWeappAttackLoop()
 
 // @f4 0x1429c8310
 namespace ns_init_WeaponProperties_fPropModScaleWeappAttackSound2D {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -3953,7 +3905,6 @@ void InitGameSetting_fPropModScaleWeappAttackSound2D()
 
 // @f4 0x1429c8380
 namespace ns_init_WeaponProperties_fPropModScaleWeappAttackSound {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -3991,7 +3942,6 @@ void InitGameSetting_fPropModScaleWeappAttackSound()
 
 // @f4 0x1429c83f0
 namespace ns_init_WeaponProperties_fPropModScaleWeappEffect {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -4029,7 +3979,6 @@ void InitGameSetting_fPropModScaleWeappEffect()
 
 // @f4 0x1429c8460
 namespace ns_init_WeaponProperties_fPropModScaleWeappEquipSlot {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -4067,7 +4016,6 @@ void InitGameSetting_fPropModScaleWeappEquipSlot()
 
 // @f4 0x1429c84d0
 namespace ns_init_WeaponProperties_fPropModScaleWeappEquipSound {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -4105,7 +4053,6 @@ void InitGameSetting_fPropModScaleWeappEquipSound()
 
 // @f4 0x1429c8540
 namespace ns_init_WeaponProperties_fPropModScaleWeappFastEquipSound {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -4143,7 +4090,6 @@ void InitGameSetting_fPropModScaleWeappFastEquipSound()
 
 // @f4 0x1429c85b0
 namespace ns_init_WeaponProperties_fPropModScaleWeappIdleSound {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -4181,7 +4127,6 @@ void InitGameSetting_fPropModScaleWeappIdleSound()
 
 // @f4 0x1429c8620
 namespace ns_init_WeaponProperties_fPropModScaleWeappImpactDataSet {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -4219,7 +4164,6 @@ void InitGameSetting_fPropModScaleWeappImpactDataSet()
 
 // @f4 0x1429c8700
 namespace ns_init_WeaponProperties_fPropModScaleWeappUnEquipSound {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -4257,7 +4201,6 @@ void InitGameSetting_fPropModScaleWeappUnEquipSound()
 
 // @f4 0x1429c8770
 namespace ns_init_WeaponProperties_fPropModScaleWeapuAimModelConeDecreaseDelayMs {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -4295,7 +4238,6 @@ void InitGameSetting_fPropModScaleWeapuAimModelConeDecreaseDelayMs()
 
 // @f4 0x1429c87e0
 namespace ns_init_WeaponProperties_fPropModScaleWeapuAimModelRecoilShotsForRunaway {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -4333,7 +4275,6 @@ void InitGameSetting_fPropModScaleWeapuAimModelRecoilShotsForRunaway()
 
 // @f4 0x1429c88c0
 namespace ns_init_WeaponProperties_fPropModScaleWeapusAmmoCapacity {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -4371,7 +4312,6 @@ void InitGameSetting_fPropModScaleWeapusAmmoCapacity()
 
 // @f4 0x1429c8930
 namespace ns_init_WeaponProperties_fPropModScaleWeapusAttackDamage {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -4409,7 +4349,6 @@ void InitGameSetting_fPropModScaleWeapusAttackDamage()
 
 // @f4 0x1429c89a0
 namespace ns_init_WeaponProperties_fPropModScaleWeapusRank {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -4469,7 +4408,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESObjectWEAP()
 
 // @f4 0x1429c8ba0
 namespace ns_init_fStaggerDaggerAR {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -5471,15 +5409,7 @@ int RegisterSPropModNameWeapfReloadSpeed() {
 
 // @f4 0x1429c99f0
 namespace ns_init_WeaponProperties_sPropModNameWeapfSecondaryDamage {
-class Setting;
 
-// src: RTTI (GameSettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class GameSettingCollection
-{
-public:
-    virtual ~GameSettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;   // the GameSettingCollection singleton
@@ -6430,7 +6360,6 @@ void SettingDestructor_fPropModScaleWeapeSoundLevel()
 
 // @f4 0x142b65c90
 namespace ns_atexit_WeaponProperties_fPropModScaleWeapeStaggerValue {
-class GameSettingCollection;
 
 // One game setting (value and name).
 class Setting
@@ -7971,7 +7900,6 @@ void SettingDestructor_fPropModScaleWeapuAimModelRecoilShotsForRunaway()
 
 // @f4 0x142b66990
 namespace ns_atexit_WeaponProperties_fPropModScaleWeapuiValue {
-class GameSettingCollection;
 
 // One game setting (value and name).
 class Setting

@@ -10,6 +10,11 @@
 #include <stddef.h>
 #include "shared/BGSSaveLoadBuffer.h"
 #include "shared/ReferenceEffectController.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "shared/ActorHandle.h"
 
 // @f4 0x140c7d2b0
 namespace ns_OwnedController_SaveGame {
@@ -80,10 +85,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class Untyped>
-class BSPointerHandle : public Untyped
-{
-};
 
 // src: PDB 1.10.155 (Entry with its members, IsValid, IsInUse, QAge)
 template <class Handle>
@@ -107,7 +108,6 @@ public:
 // instance of a class-template static the shared map does not name, read through its placeholder
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 
 // src: PDB 1.10.155 (GetSmartPointer and its parameters)
 template <class T, class Manager>
@@ -150,15 +150,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x20)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-private:
-    uint8_t unknown008[0x18];
-};
 
 // src: PDB 1.10.155 (bases)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -200,7 +191,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 };
 
 class BGSLoadGameBuffer;
-class NiAVObject;
 
 // src: PDB 1.10.155 (base)
 class TESEffectShader : public TESForm
@@ -212,48 +202,6 @@ class BGSArtObject : public TESForm
 {
 };
 
-// src: PDB 1.10.155 (the virtual destructor, slots 1 to 32, SaveGame and LoadGame in slots 33 and 34; the size, 0x8)
-class ReferenceEffectController
-{
-public:
-    virtual ~ReferenceEffectController();
-    virtual void unknownVirtual008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
-
-protected:
-    virtual void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const;
-    virtual void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-};
 
 // src: PDB 1.10.155 (base, members, SaveGame; the size, 0x28)
 class OwnedController : public ReferenceEffectController
@@ -283,25 +231,7 @@ void OwnedController::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 
 // @f4 0x140c7d460
 namespace ns_OwnedController_UpdateAttachRootOverride {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    volatile long m_uiRefCount;     // 0x08
-};
-
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 class IntrusiveSharedObject;
 class IntrusiveObjectPtr
@@ -375,23 +305,6 @@ public:
     AIProcess* GetCurrentProcess() const { return currentProcess; }
 };
 
-template <class T> class NiPointer
-{
-public:
-    NiPointer(T* p) : m_pObject(p)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class TESEffectShader
 {
@@ -503,10 +416,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -519,9 +428,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -623,7 +529,6 @@ struct LookupResult {
 };
 
 struct Process;
-struct ActorHandle;
 Process* Actor_GetMagicEquipSlot(ActorHandle* actor);
 uint32_t* TESObjectREFR_GetEquipIndex(ActorHandle* actor, uint32_t* handle, Process* process);
 LookupResult* Actor_GetCurrentWeapon(ActorHandle* actor, LookupResult* result, uint32_t id);

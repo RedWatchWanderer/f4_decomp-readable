@@ -13,51 +13,17 @@
 #include "shared/ThreadData.h"
 #include "shared/ValueBuffer.h"
 #include "shared/hkObj.h"
+#include "shared/HkReferencedObject.h"
 
 // @f4 0x141aba020
 namespace ns_hkTrackerScanSnapshot_addBlock {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkArrayUtil {
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
 
-template <typename T>
-class hkArray {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 
-    void pushBack(const T& e) {
-        if (m_size == (m_capacityAndFlags & 0x3fffffff)) {
-            hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(T));
-        }
-        m_data[m_size++] = e;
-    }
-};
 
-template <typename K>
-struct hkMapOperations {};
 
-template <typename K, typename V, typename Ops = hkMapOperations<K>>
-class hkMapBase {
-public:
-    unsigned int insert(hkMemoryAllocator& alloc, K key, V val);
-    unsigned char pad00[0x10];
-};
-
-template <typename K, typename V>
-class hkPointerMap {
-public:
-    hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64>> m_map;
-
-    void insert(K key, V val) {
-        m_map.insert(hkContainerHeapAllocator_s_alloc, reinterpret_cast<unsigned __int64>(key), reinterpret_cast<unsigned __int64>(val));
-    }
-};
 
 class hkFreeList {
 public:
@@ -210,13 +176,6 @@ namespace ns_hkTrackerScanSnapshot_findBlocksByType {
 class hkMemoryAllocator { public: virtual ~hkMemoryAllocator(); };
 class hkContainerHeapAllocator { public: static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } static hkMemoryAllocator hkContainerHeapAllocator_s_alloc; };
 
-class hkBool
-{
-public:
-    hkBool(bool b) : m_bool(b) {}
-    operator bool() const { return m_bool != 0; }
-    char m_bool;
-};
 
 struct hkSubString
 {
@@ -254,12 +213,6 @@ public:
     int m_capacityAndFlags;
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    uint32_t m_memSizeAndRefCount;
-};
 
 class hkTrackerScanSnapshot : public hkReferencedObject
 {
@@ -438,14 +391,6 @@ uint64_t hkFreeList_ctor(void*, uint64_t, uint64_t, uint64_t, void*, void*);
 void* hkMemorySnapshot_ctor(void*, void*);
 void hkMemorySnapshot_swap(void*, void*);
 
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1() throw();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8;
-};
 
 static inline void HkAddReference(void* p)
 {
@@ -740,10 +685,6 @@ void hkArrayUtil_destruct_hkTrackerScanSnapshot_Block_2() {
 
 // @f4 0x141abab90
 namespace ns_hkAlgorithm_quickSort_hkTrackerScanSnapshot_Block_hkBool_hkTrackerScanSnapshot {
-class hkBool {
-public:
-    bool m_bool;
-};
 
 class hkTrackerScanSnapshot {
 public:
@@ -800,19 +741,7 @@ public:
     __forceinline operator bool() const { return m_bool != 0; }
 };
 
-template <typename TYPE, uint32_t INVALID_VALUE, typename DISCRIMINANT>
-struct hkHandle {
-    TYPE m_value;
-    __forceinline hkHandle() {}
-    __forceinline hkHandle& operator=(hkHandle other) {
-        m_value = other.m_value;
-        return *this;
-    }
-};
 
-struct __declspec(align(16)) hkVector4f {
-    __m128 m_quad;
-};
 
 class hkTrackerScanSnapshot { public: struct Block; };
 typedef hkBool (*CmpFn)(const hkTrackerScanSnapshot::Block*, const hkTrackerScanSnapshot::Block*);
@@ -884,19 +813,7 @@ public:
     __forceinline operator bool() const { return m_bool != 0; }
 };
 
-template <typename TYPE, uint32_t INVALID_VALUE, typename DISCRIMINANT>
-struct hkHandle {
-    TYPE m_value;
-    __forceinline hkHandle() {}
-    __forceinline hkHandle& operator=(hkHandle other) {
-        m_value = other.m_value;
-        return *this;
-    }
-};
 
-struct __declspec(align(16)) hkVector4f {
-    __m128 m_quad;
-};
 
 class hkTrackerScanSnapshot { public: struct Block; };
 typedef hkBool (*CmpFn)(const hkTrackerScanSnapshot::Block*, const hkTrackerScanSnapshot::Block*);
@@ -960,13 +877,6 @@ begin:
 namespace ns_hkArray_hkTrackerScanSnapshot_Block_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141abb070)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -998,13 +908,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_hkTrackerScanSnapshot_Block_hkContainerHeapAllocator_dtor_2 {
 // src: PC_PDB_2019 0x140060630 (twin 0x141abb0d0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1276,14 +1179,6 @@ LocalHashSlot* hkArrayBase_hkTrackerScanSnapshot_Block_reserve(LocalHashTable* t
 
 // @f4 0x141abb420
 namespace ns_hkArrayBase_hkTrackerScanSnapshot_Block_setSize {
-class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
 struct Elem {
     uint8_t unk00[8];
 };
@@ -1313,13 +1208,6 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 namespace ns_hkArray_clearAndDeallocate_hkTrackerScanSnapshot {
 // src: PC_PDB_2019 0x140060630 (twin 0x141abb4d0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1351,13 +1239,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_clearAndDeallocate_hkTrackerScanSnapshot_2 {
 // src: PC_PDB_2019 0x140060630 (twin 0x141abb530)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1452,10 +1333,6 @@ template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 // @f4 0x141abb690
 namespace ns_hkArray_hkTrackerScanSnapshot_Block_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -1465,13 +1342,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[8];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {

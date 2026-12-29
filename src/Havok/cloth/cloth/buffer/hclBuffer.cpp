@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include <xmmintrin.h>
+#include "havok_base.h"
 
 // @f4 0x141e18a80
 namespace ns_hclBuffer_ctor {
@@ -14,17 +15,7 @@ extern __m128 g_vectorfConstants_30_m128_f32_0;
 extern __m128 g_vectorfConstants_31_m128_f32_0;
 extern __m128 g_vectorfConstants_32_m128_f32_0;
 
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject();
-};
 
-class hkReferencedObject : public hkBaseObject {
-public:
-    hkReferencedObject() { memSizeAndRefCount = 0xffff0001; }
-    virtual ~hkReferencedObject();
-    uint32_t memSizeAndRefCount;  // +0x08
-};
 
 struct Matrix4 {
     __m128 col0;

@@ -6,10 +6,10 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "shared/QueuedFile.h"
 
 // @f4 0x1403607b0
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_c1dcb444 {
-class QueuedFile;
 class TESModel
 {
 public:

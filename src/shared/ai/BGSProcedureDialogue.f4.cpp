@@ -6,6 +6,8 @@
 #include "TESForm.h"
 #include "Setting.h"
 #include "BSFixedString.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x1406c8960
 namespace ns_BGSProcedureDialogueExecState_ProcessLow {
@@ -47,15 +49,7 @@ public:
     BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : m_bits(other.m_bits) {}
 };
 
-template <class T, class H>
-class BSPointerHandle {
-public:
-    uint32_t m_bits;
-    BSPointerHandle() : m_bits(0) {}
-    BSPointerHandle(const BSPointerHandle& other) : m_bits(other.m_bits) {}
-};
 
-class HandleManager {};
 
 class HandleEntry {
 public:

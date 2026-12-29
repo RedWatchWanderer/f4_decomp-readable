@@ -1,11 +1,8 @@
 #include "f4_common.h"
 #include <memory>
 #include <new>
+#include "shared/CbBase.h"
 
-struct CbBase
-{
-    virtual ~CbBase() {}
-};
 
 struct ArrayView
 {

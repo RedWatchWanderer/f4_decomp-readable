@@ -26,6 +26,13 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiTMapItem.h"
 #include "shared/OwnerStandIn.h"
+#include "NiAVObject.h"
+#include "shared/Form.h"
+#include "TESObjectREFR.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/TESCondition.h"
+#include "shared/DFALL.h"
+#include "MemoryManager.h"
 
 // @f4 0x1405a9f10
 namespace ns_TESIdleManager_lambda_3763db3e_ctor {
@@ -539,15 +546,8 @@ public:
     const char* data;
 };
 
-class NiAVObject;
 class IDLE_ANIM_ROOT;
 
-class TESForm
-{
-public:
-    char pad00[0x1a];
-    unsigned char cFormType;      // 0x1a
-};
 
 class TESModel
 {
@@ -607,7 +607,6 @@ public:
     const char* data;
 };
 
-class NiAVObject;
 class IDLE_ANIM_ROOT;
 
 class TESForm
@@ -1079,11 +1078,6 @@ struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
 {
 };
 
-struct Form
-{
-    char unk00[0x1a];
-    uint8_t formType;          // 0x1a
-};
 
 struct OwnerInfo
 {
@@ -1236,7 +1230,6 @@ namespace ns_TESIdleManager_CollectActionIdlesForRoot {
 // src: PC_PDB_2019 0x1405ab7c0
 
 class TESConditionItem;
-class TESObjectREFR;
 class TESIdleForm;
 class BGSAction;
 
@@ -1277,21 +1270,12 @@ struct EVENT_COLLECT_FILTER {
     bool bDefaultCheckConditions;
 };
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class BGSDefaultObjectManager : public TESForm, public BSTSingletonImplicit<BGSDefaultObjectManager> {
 public:
     TESForm* pDefaultObjects[0x150];
 };
 
-class TESCondition {
-public:
-    TESConditionItem* pHead;
-};
 
 struct ObjectEventFinder;
 extern "C" BSContainer::ForEachResult ObjectEventFinder_operator_call(ObjectEventFinder* apThis, TESIdleForm* apIdle);
@@ -1624,8 +1608,6 @@ void TESIdleManager_GetBehaviorGraphNameFromModelAnd3D(__int64 obj, __int64 valu
 
 // @f4 0x1405abb00
 namespace ns_TESIdleManager_GetIdleForSequence {
-class TESForm;
-class TESObjectREFR;
 struct IDLE_REPLAY_DELAY;
 template <class T, int N> class BSTSmallArray;
 struct ConditionCheckParams {
@@ -2526,15 +2508,7 @@ void* NiMalloc_uint64(uint32_t size);
 // src: RTTI
 class IDLE_ANIM_ROOT;
 
-// src: RTTI
-template <class K, class V>
-class NiTMapItem {
-};
 
-// The default allocator of map items.  src: RTTI
-template <class Item>
-class DFALL {
-};
 
 // A hash map with a fixed bucket count.  src: RTTI; layout: modding community
 template <class Allocator, class K, class V>
@@ -2659,14 +2633,8 @@ void* NiMalloc_uint64(uint32_t size);
 // src: RTTI
 class IDLE_ANIM_ROOT;
 
-// The map's item allocator.  src: RTTI
-template <class T0>
-class DFALL {
-};
 
 // src: RTTI
-template <class T0, class T1>
-class NiTMapItem;
 
 // A hash map with a fixed bucket count.  src: RTTI; layout: modding community
 template <class Allocator, class K, class V>
@@ -3560,19 +3528,7 @@ namespace ns_NiTMapBase_GetNext_IDLE_ANIM_ROOT {
 
 class IDLE_ANIM_ROOT;
 
-template <class T>
-class DFALL
-{
-};
 
-template <class TKEY, class TVAL>
-class NiTMapItem
-{
-public:
-    NiTMapItem* m_pkNext;
-    TKEY m_key;
-    TVAL m_val;
-};
 
 template <class TheAllocator, class TKEY, class TVAL>
 class NiTMapBase
@@ -3713,7 +3669,6 @@ void BSTArray_TESIdleForm_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, u
 
 // @f4 0x1405adea0
 namespace ns_NiTMap_char_IDLE_ANIM_ROOT_NewItem {
-class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -3725,13 +3680,6 @@ class IDLE_ANIM_ROOT;
 template <class Key, class Value>
 class NiTMap;
 
-template <class Key, class Value>
-class NiTMapItem {
-public:
-    NiTMapItem* next;
-    Key first;
-    Value second;
-};
 
 // src: RTTI and modding community, map item allocation.
 NiTMapItem<const char*, IDLE_ANIM_ROOT*>* NiTMap_char_IDLE_ANIM_ROOT_NewItem(NiTMap<const char*, IDLE_ANIM_ROOT*>*)

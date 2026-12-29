@@ -6,13 +6,14 @@
 #include "NiAVObject.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "shared/QueuedFile.h"
+#include "NiPointer.h"
 
 // @f4 0x1403640e0
 namespace ns_BGSCombinedCellGeometryDB_LoadTask_ctor_ExtraCombinedRefs {
 class ExtraCombinedRefs;
 class BSGeometry;
 class BSFadeNode;
-class QueuedFile;
 enum IO_TASK_PRIORITY : int;
 
 namespace BGSCombinedCellGeometryDB {
@@ -50,13 +51,6 @@ private:
 };
 }
 
-class QueuedFile {
-public:
-    virtual ~QueuedFile();
-
-private:
-    unsigned char queuedFileFields[0x58];
-};
 
 class BSQueuedResourceCollectionBase : public QueuedFile, public BSResource::IEntryDB::PostFlushNotify {
 public:
@@ -183,21 +177,6 @@ enum IO_TASK_PRIORITY {
     IO_TASK_PRIORITY_0 = 0
 };
 
-class QueuedFile {
-public:
-    virtual ~QueuedFile();
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-};
 
 namespace BSResource {
     class IEntryDB {
@@ -263,7 +242,6 @@ public:
 
 class BSGeometry;
 class BSFadeNode;
-template <class T> class NiPointer { public: T* m_pObject; };
 struct BSTDefaultScatterTable {};
 
 extern "C" const uint32_t BSTScatterTableKernel_deadbeef_BSFadeNode;

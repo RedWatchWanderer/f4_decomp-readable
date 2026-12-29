@@ -4,6 +4,7 @@
 #include "BSScrapArray.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "MemoryManager.h"
 
 // @f4 0x142567810
 namespace ns_IPathFollowerState_ctor {
@@ -210,7 +211,6 @@ void* ICheckEndReachedFunctor::ICheckEndReachedFunctor_scalar_deleting_dtor(unsi
 // @f4 0x1425679f0
 namespace ns_IPathFollowerState_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);

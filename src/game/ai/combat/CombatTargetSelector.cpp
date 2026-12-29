@@ -20,6 +20,9 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/Registrant.h"
+#include "TESForm.h"
+#include "shared/HandleManager.h"
+#include "shared/BGSSaveGameBuffer.h"
 
 // @f4 0x1410a29e0
 namespace ns_CombatTargetSelector_lambda_3917b636_operator_call {
@@ -192,9 +195,6 @@ bool CombatTargetSelector_IsValidTarget(Source* src, Target* target)
 namespace ns_CombatTargetSelector_SaveGame {
 // src: PC_PDB_2019 0x1410a2be0
 
-class Actor;
-class TESForm;
-class HandleManager;
 class CombatController;
 class CombatObject;
 class CombatObjectSaveLoadManager;
@@ -2432,8 +2432,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatTargetSelectorPreferred
 
 // @f4 0x1410a5750
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatTargetSelectorRandom {
-class CombatObjectBase;
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
@@ -3260,7 +3258,6 @@ public:
 };
 
 class CombatObjectSaveLoadManager;
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 template<class T, class Manager, class Save, class Load>
 class CombatObjectT : public CombatObjectBase {};

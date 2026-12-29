@@ -3,6 +3,10 @@
 #include "AITimeStamp.h"
 #include "BSFaceGenAnimationData.h"
 #include <intrin.h>
+#include "SEX.h"
+#include "BSHandleRefObject.h"
+#include "shared/HandleManager.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x140e73480
 #pragma push_macro("DUMMY_VFUNC")
@@ -18,7 +22,6 @@ class BGSAction;
 class BSFurnitureMarker;
 class Actor;
 
-enum SEX { SEX_MALE, SEX_FEMALE };
 
 enum SIT_SLEEP_STATE
 {
@@ -47,21 +50,6 @@ public:
     H handle;
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&iRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&iRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    long iRefCount;
-};
 
 template <class T>
 class NiPointer
@@ -99,7 +87,6 @@ public:
     T* pObject;
 };
 
-class HandleManager;
 
 template <class T, class M>
 class BSPointerHandleManagerInterface
@@ -248,12 +235,6 @@ public:
     BGSAction* pActionGetUp;  // 478
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 class BSFixedString
 {

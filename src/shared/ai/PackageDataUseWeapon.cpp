@@ -18,6 +18,8 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
+#include "shared/TESPackageData.h"
+#include "shared/TESObjectWEAP.h"
 
 // @f4 0x140723fd0
 namespace ns_PackageDataUseWeapon_lambda_3917b636_operator_call {
@@ -204,7 +206,7 @@ uint64_t TESUseWeaponPackageData_ctor_PACK_USE_WEAPON_DATA_PKW2(uint64_t arg1, u
 
 // @f4 0x140724250
 namespace ns_TESUseWeaponPackageData_Copy {
-class TESPackageData{public:virtual ~TESPackageData();};extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;void* Allocate(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,0,false);}void Free(void* p){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(p,false);}struct Target{void* field0;void* field8;void* field10;void PackageTarget_dtor();Target* PackageTarget_ctor();void PackageTarget_Copy(const Target*);};struct Location{virtual ~Location();void* field8;void* field10;void* field18;Location* PackageLocation_ctor();void PackageLocation_Copy(const Location*,bool);};class TESUseWeaponPackageData:public TESPackageData{public:Target* target;Location* location;unsigned char b18,b19,b1a,b1b,b1c,b1d;unsigned short s1e,s20,s22;float f24,f28;void* p30;void Copy(TESPackageData*);};void TESUseWeaponPackageData::Copy(TESPackageData* value){TESUseWeaponPackageData* other=dynamic_cast<TESUseWeaponPackageData*>(value);if(!other)return;{Target* old=target;if(old){old->PackageTarget_dtor();Free(old);}}target=0;if(other->target){Target* p=(Target*)Allocate(sizeof(Target));target=p?p->PackageTarget_ctor():0;target->PackageTarget_Copy(other->target);}p30=other->p30;delete location;location=0;if(other->location){Location* p=(Location*)Allocate(sizeof(Location));location=p?p->PackageLocation_ctor():0;location->PackageLocation_Copy(other->location,false);}b18=other->b18;b19=other->b19;b1a=other->b1a;b1b=other->b1b;b1c=other->b1c;b1d=other->b1d;s1e=other->s1e;s20=other->s20;s22=other->s22;f24=other->f24;f28=other->f28;}
+extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;void* Allocate(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,0,false);}void Free(void* p){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(p,false);}struct Target{void* field0;void* field8;void* field10;void PackageTarget_dtor();Target* PackageTarget_ctor();void PackageTarget_Copy(const Target*);};struct Location{virtual ~Location();void* field8;void* field10;void* field18;Location* PackageLocation_ctor();void PackageLocation_Copy(const Location*,bool);};class TESUseWeaponPackageData:public TESPackageData{public:Target* target;Location* location;unsigned char b18,b19,b1a,b1b,b1c,b1d;unsigned short s1e,s20,s22;float f24,f28;void* p30;void Copy(TESPackageData*);};void TESUseWeaponPackageData::Copy(TESPackageData* value){TESUseWeaponPackageData* other=dynamic_cast<TESUseWeaponPackageData*>(value);if(!other)return;{Target* old=target;if(old){old->PackageTarget_dtor();Free(old);}}target=0;if(other->target){Target* p=(Target*)Allocate(sizeof(Target));target=p?p->PackageTarget_ctor():0;target->PackageTarget_Copy(other->target);}p30=other->p30;delete location;location=0;if(other->location){Location* p=(Location*)Allocate(sizeof(Location));location=p?p->PackageLocation_ctor():0;location->PackageLocation_Copy(other->location,false);}b18=other->b18;b19=other->b19;b1a=other->b1a;b1b=other->b1b;b1c=other->b1c;b1d=other->b1d;s1e=other->s1e;s20=other->s20;s22=other->s22;f24=other->f24;f28=other->f28;}
 }   // namespace ns_TESUseWeaponPackageData_Copy
 
 // @f4 0x140724570
@@ -320,7 +322,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer {};
 
 struct PackageTarget;
 struct PackageLocation;
-struct TESForm;
 extern void PackageTarget_SaveGame(PackageTarget*, BGSSaveFormBuffer*);
 extern void PackageLocation_SaveGame(PackageLocation*, BGSSaveFormBuffer*);
 extern void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer*, TESForm*, bool);
@@ -380,12 +381,6 @@ inline void* HeapAllocate(size_t size)
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, 0);
 }
 
-// src: RTTI TESObjectWEAP
-class TESObjectWEAP : public TESForm
-{
-public:
-    virtual ~TESObjectWEAP();
-};
 
 struct Reader;
 
@@ -766,9 +761,6 @@ int PackageDataUseWeapon_lambda_4a7745f2_operator_call(TypeMatcher* matcher, For
 
 // @f4 0x140724f30
 namespace ns_BGSLoadGameBuffer_LoadFormID_TESObjectWEAP {
-// src: RTTI
-class TESObjectWEAP : public TESForm {
-};
 
 struct Reader;
 bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);

@@ -6,6 +6,13 @@
 #include <new>
 #include <type_traits>
 #include "Setting.h"
+#include "Actor.h"
+#include "shared/ActorHandle.h"
+#include "BSTEventSink.h"
+#include "shared/BSTValueRequestEvent.h"
+#include "shared/BSTValueEvent.h"
+#include "BSTEventSource.h"
+#include "shared/ArrayEqualFunctor.h"
 
 // @f4 0x140a26e60
 namespace ns_HUDDirectionalHitIndicatorDataModel_dtor {
@@ -105,13 +112,7 @@ struct BSTTuple
     T2 second;
 };
 
-class Actor;
 
-// src: PC_PDB_2019 (BSPointerHandle<Actor>)
-struct ActorHandle
-{
-    unsigned int uiHandle;
-};
 
 // src: PC_PDB_2019 (HUDModes)
 class HUDModes : public BSTArray<BSFixedString>
@@ -149,12 +150,6 @@ namespace BSTGlobalEvent {
 }
 struct HUDModeEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -224,14 +219,7 @@ namespace BSTGlobalEvent {
     template <class T> class EventSource;
 }
 class DirectionalHitIndicatorResultEvent;
-template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -302,12 +290,6 @@ namespace BSTGlobalEvent {
 }
 class DirectionalHitIndicatorResultEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -390,8 +372,6 @@ public:
     BSTArrayBase resultCount;
 };
 
-template <class T>
-class BSTValueRequestEvent;
 
 // src: RTTI (class key)
 template <class Event>
@@ -525,8 +505,6 @@ struct BSTOptional {
 
 // src: modding community (Buffout 4 PDB)
 class DirectionalHitIndicatorResultEvent;
-template <class Event>
-struct BSTValueRequestEvent;
 
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
@@ -573,16 +551,6 @@ struct BSTValueEventValue<DirectionalHitIndicatorResultEvent> {
     typedef HUDDirectionalHitIndicatorDataArray Type;
 };
 
-// The event a value source sends: the value, or none.  src: modding community (Buffout 4 PDB)
-template <class Event>
-struct BSTValueEvent {
-    typedef typename BSTValueEventValue<Event>::Type ValueType;
-
-    BSTValueEvent() {}
-    explicit BSTValueEvent(ValueType& value) { optionalValue = value; }
-
-    BSTOptional<ValueType> optionalValue;
-};
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -590,22 +558,8 @@ enum BSEventNotifyControl {
     kStop = 1
 };
 
-template <class Event>
-class BSTEventSource;
 
-// Receives events of one type.  src: RTTI
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
-// Asks a value source for its value: the sink to send it to.  src: modding community (Buffout 4 PDB)
-template <class Event>
-struct BSTValueRequestEvent {
-    BSTEventSink<BSTValueEvent<Event> >* requester;
-};
 
 // Keeps the latest value of an event and sends it to whoever asks.  src: RTTI
 template <class Event>
@@ -687,7 +641,6 @@ public:
     BSTOptional<typename Event::ValueType> OptionalValue;
 };
 
-template <class Event> class BSTEventSource;
 
 template <class Event>
 class BSTEventSink {
@@ -752,13 +705,6 @@ public:
     bool CopyTo(BSTArray<T2, Allocator2>& arDest) const;
 };
 
-template <class T1, class T2>
-struct ArrayEqualFunctor
-{
-    ArrayEqualFunctor() {}
-
-    bool operator()(const T1& arLeft, const T2& arRight) const { return arLeft == arRight; }
-};
 
 // The header template's body (out of line in the game, 0x140a318f0). Its body being visible in the unit is what gives
 // SetValueIfDifferent the game's register choice (this in rdi, the result in bl).

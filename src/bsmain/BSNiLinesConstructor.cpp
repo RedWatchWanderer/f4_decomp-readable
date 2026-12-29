@@ -3,6 +3,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <string.h>
+#include "shared/NiColorA.h"
 
 // @f4 0x141d03510
 namespace ns_BSNiLinesConstructor_ctor {
@@ -20,9 +21,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;  // uiinitFence
 }
 
-struct NiColorA {
-    float r, g, b, a;
-};
 
 class NiNode {
 public:
@@ -147,14 +145,6 @@ void BSNiLinesConstructor_dtor(Object* apArg1)
 
 // @f4 0x141d03700
 namespace ns_BSNiLinesConstructor_AddLine {
-// A line segment's endpoint color (RGBA).
-struct NiColorA                         // src: PDB 1.10.155
-{
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 // Accumulates line vertices, colors and flags before flushing them to a scene graph node.
 struct BSNiLinesConstructor             // src: PDB 1.10.155
@@ -200,10 +190,6 @@ void BSNiLinesConstructor_AddLine(BSNiLinesConstructor* aThis, const NiPoint3* a
 
 // @f4 0x141d03800
 namespace ns_BSNiLinesConstructor_AddLines_uint {
-class NiColorA {
-public:
-    float r, g, b, a;
-};
 
 class NiNode;
 
@@ -232,13 +218,6 @@ void BSNiLinesConstructor::AddLines(unsigned int auiVertexCount, const NiPoint3*
 
 // @f4 0x141d038b0
 namespace ns_BSNiLinesConstructor_AddLines_BSScrapArray {
-struct NiColorA
-{
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 template <typename T>
 struct BSScrapArray

@@ -14,6 +14,11 @@
 #include "OBJ_REFR.h"
 #include <new>
 #include "MemoryManager.h"
+#include "shared/HandleManager.h"
+#include "BSFixedString.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "ActorValueOwner.h"
 
 // @f4 0x1412668d0
 namespace ns_ContainerMenu_ShouldPlantExplosiveWeapon {
@@ -134,7 +139,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -243,7 +247,6 @@ class DialogueResponse;
 class NiAVObject;
 class TESActorBase;
 class BGSVoiceType;
-class BSFixedString;
 class TBO_InstanceData;
 class TESWaterForm;
 class BGSSoundTagComponent;
@@ -267,7 +270,6 @@ namespace BGSInventoryListEvent
     struct Event;
 }
 enum BIPED_OBJECT {};
-enum BGSEquipIndex {};
 enum RESET_3D_FLAGS {};
 enum IO_TASK_PRIORITY {};
 enum MENU_RENDER_CONTEXT {};
@@ -515,13 +517,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (the read-lock policy: its two static members)
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
 // src: PDB 1.10.155 (class template, member, the destructor, the comparison, the dereference and the increment)
 template <class T>
@@ -1062,15 +1057,6 @@ class TESObjectCELL;
 struct LOADED_REF_DATA;
 class TESObjectREFR;
 
-// src: PDB 1.10.155 (the destructor, GetActorValue, GetPermanentActorValue and GetBaseActorValue)
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(const ActorValueInfo&) const;
-    virtual float GetPermanentActorValue(const ActorValueInfo&) const;
-    virtual float GetBaseActorValue(const ActorValueInfo&) const;
-};
 
 // src: PC_PDB_2019 0x1403fc730 (RemoveTemporaryInventoryItems); src: PDB 1.10.155 (class, the first eight bases, the destructor,
 // GetBaseActorValue and the new virtual functions up to Is3rdPersonVisible in the PDB's order, the nested struct RemoveItemData,

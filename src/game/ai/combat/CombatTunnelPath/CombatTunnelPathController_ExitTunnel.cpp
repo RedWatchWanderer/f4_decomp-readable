@@ -9,6 +9,8 @@
 #include <math.h>
 #include <float.h>
 #include "NiPointer.h"
+#include "shared/HandleManager.h"
+#include "shared/CombatBlackboardKey.h"
 
 extern float real_41200000;
 extern float real_3eaaaa9f;
@@ -33,7 +35,6 @@ class BSPathingSolution;
 class CombatPath;
 class CombatPathingRequest;
 class CombatTargetSelector;
-class HandleManager;
 class TES;
 class CombatBlackboard;
 class CombatController;
@@ -248,11 +249,6 @@ public:
     static bool Execute(Actor*, ANIM, ActionInput::Data);
 };
 
-template<class T> class CombatBlackboardKey
-{
-public:
-    uint8_t unknown000;
-};
 
 class CombatBlackboard
 {

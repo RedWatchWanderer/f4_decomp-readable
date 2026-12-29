@@ -29,6 +29,9 @@
 #include "shared/SetEntry.h"
 #include "shared/SetTable.h"
 #include "shared/TableEntry.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x140256b70
 namespace ns_NVFlex_CollisionGeometryCache_PushToDevice {
@@ -897,10 +900,7 @@ struct TrimMeshes {
 };
 }
 
-struct BSTScatterTableDefaultKVStorage;
 template<class Key> struct BSTScatterTableDefaultHashPolicy;
-template<class Key, class Value, class Storage> struct BSTScatterTableEntry;
-template<class Entry> struct BSTScatterTableHeapAllocator;
 template<class Key, class Value, class Storage, class Hash, class Alloc, unsigned Alignment>
 struct BSTScatterTableTraits;
 
@@ -3946,20 +3946,7 @@ Entry* BSTScatterTableKernel_GetNewEntry_CachedShape(Table* t, Entry* entries) {
 
 // @f4 0x14025ba00
 namespace ns_BSTScatterTableKernel_GetNewEntry_ShapeRef {
-struct HashEntry
-{
-    uint32_t key;
-    void* value;
-    HashEntry* next;
-};
 
-struct HashTable
-{
-    uint32_t flags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-};
 
 HashEntry* BSTScatterTableKernel_GetNewEntry_ShapeRef(HashTable* table, HashEntry* entries)
 {

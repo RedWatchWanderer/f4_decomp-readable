@@ -8,6 +8,9 @@
 #include "BSFixedString.h"
 #include "BSScript_ICachedErrorMessage.h"
 #include <intrin.h>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTSetKeyValuePolicy.h"
+#include "shared/BSStorage.h"
 
 // The current thread's memory context id.
 extern __declspec(thread) int32_t etMemContextS;
@@ -31,15 +34,7 @@ struct BSTSmartPointerIntrusiveRefCount
 template <class T0, class T1> struct BSTDefaultScatterTable;
 template <class T> class BSScrapArray;
 
-// src: PC_PDB_2019 (class name)
-struct BSTScatterTableDefaultKVStorage
-{
-};
 
-// src: PC_PDB_2019 (class name)
-struct BSTSetKeyValuePolicy
-{
-};
 
 // src: PC_PDB_2019 (class name)
 template <class K>
@@ -540,7 +535,6 @@ public:
 
 } // namespace BSScript
 
-class BSStorage;
 
 // src: PC_PDB_2019 (class name)
 template <class T>

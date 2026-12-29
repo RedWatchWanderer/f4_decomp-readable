@@ -15,16 +15,10 @@
 #include "BSPathingLocation.h"
 #include "BSTArray.h"
 #include "shared/DispatchObject.h"
+#include "shared/BSPathingSolution.h"
 
 // @f4 0x142569f40
 namespace ns_PathFollowerStateTurnToAngle_ctor {
-class NiPoint3
-{
-public:
-    NiPoint3() throw() {}
-    NiPoint3(const NiPoint3& src) throw() : x(src.x), y(src.y), z(src.z) {}
-    float x, y, z;
-};
 extern const NiPoint3 NiPoint3_INFINITY_POINT3;
 
 
@@ -172,7 +166,6 @@ public:
 };
 extern const BSFixedString IMovementQueryState_TypeString;
 
-class BSPathingSolution;
 struct __declspec(align(16)) PathFollowerStateUpdateData {
   NiPoint3A CurrentLocation, CurrentEuler;
   const BSPathingRequest *spRequest;

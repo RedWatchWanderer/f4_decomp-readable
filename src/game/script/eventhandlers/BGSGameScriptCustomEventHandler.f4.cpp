@@ -430,13 +430,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiData, unsigned int auiSeed);
 }
 
-class BSFixedString
-{
-public:
-    static const BSFixedString& QEmptyString();
-
-    void* pData;   // BSStringPool::Entry*
-};
 
 struct BSIntrusiveRefCounted
 {

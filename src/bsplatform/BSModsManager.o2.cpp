@@ -31,6 +31,7 @@
 #include "shared/DeleterPtrStub.h"
 #include "shared/SettingLifetime.h"
 #include "shared/bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor.h"
+#include "shared/NonscalarPtrIteratorTag.h"
 
 // @f4 0x142592060
 namespace ns_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_operator_assign_BSModsManager {
@@ -2467,25 +2468,6 @@ extern "C" {
     bool bnet_impl_OnAssertFail(const char* cond, const char* file, const char* func, int line);
 }
 
-struct CallbackMove {
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    CallbackMove() : m_ctx(0), m_fn(0) {}
-    void Take(void*& ctx, void (*&fn)(void*)) {
-        void (*tmp_fn)(void*) = fn;
-        fn = 0;
-        m_fn = tmp_fn;
-        void* tmp_ctx = ctx;
-        ctx = 0;
-        m_ctx = tmp_ctx;
-    }
-    ~CallbackMove() {
-        if (m_fn) {
-            m_fn(0);
-        }
-    }
-};
 
 struct CallbackBind {
     void* vftable;
@@ -8180,10 +8162,6 @@ struct VectorAllocator
 {
 };
 
-// std::_Nonscalar_ptr_iterator_tag, an empty iterator-category tag  // src: PDB 1.10.155
-struct NonscalarPtrIteratorTag
-{
-};
 
 // The vector's three-past-the-store layout.  // src: PDB 1.10.155
 class FixedStringVector : public std::_Container_base0
@@ -10824,9 +10802,6 @@ struct ContextScope {
     ~ContextScope() { etMemContextS = previous; }
 };
 
-struct SettingLifetime {
-    ~SettingLifetime();   // Setting::~Setting
-};
 
 struct SettingInit : SettingLifetime {
     __forceinline SettingInit()
@@ -10864,9 +10839,6 @@ struct ContextScope {
     ~ContextScope() { etMemContextS = previous; }
 };
 
-struct SettingLifetime {
-    ~SettingLifetime();   // Setting::~Setting
-};
 
 struct SettingInit : SettingLifetime {
     __forceinline SettingInit()
@@ -10904,9 +10876,6 @@ struct ContextScope {
     ~ContextScope() { etMemContextS = previous; }
 };
 
-struct SettingLifetime {
-    ~SettingLifetime();   // Setting::~Setting
-};
 
 struct SettingInit : SettingLifetime {
     __forceinline SettingInit()

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSScrapArray.h"
+#include "NiPoint3A.h"
 
 // @f4 0x1410315b0
 namespace ns_CombatGroup_lambda_670f9290_operator_call {
@@ -13,7 +14,6 @@ namespace ns_CombatGroup_lambda_670f9290_operator_call {
 // <lambda_670f92901049c0ce28db5d4e4e716452>::operator()
 // Game/AI/Combat/CombatGroup.cpp
 
-class __declspec(align(16)) NiPoint3A : public NiPoint3 { public: float w; };
 
 class Actor {
 public:
@@ -28,7 +28,6 @@ public:
     static NiPoint3& CalculateHeadingVector(float heading, NiPoint3& out);
 };
 
-class BSScrapArrayAllocator {};
 template <class T, class Alloc> class BSTArray {
 public:
     template <class U> unsigned int Add(U item);

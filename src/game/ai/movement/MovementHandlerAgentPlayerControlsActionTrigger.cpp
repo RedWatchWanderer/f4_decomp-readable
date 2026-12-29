@@ -11,6 +11,8 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/TwoPointers.h"
+#include "shared/MovementAgent.h"
+#include "shared/BSTDerivedCreator.h"
 
 // @f4 0x140f38bf0
 namespace ns_MovementHandlerAgentPlayerControlsAction_lambda_3763db3e_ctor {
@@ -390,10 +392,8 @@ bool MovementHandlerAgentPlayerControlsAction_lambda_cc362898_helper_func_cdecl(
 
 // @f4 0x140f39140
 namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentPlayerControlsActionTrigger {
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class MovementAgent;
 class MovementHandlerAgentPlayerControlsActionTrigger;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
@@ -514,11 +514,7 @@ AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentPlayerControlsActionTr
 
 // @f4 0x140f391e0
 namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentPlayerControlsActionTrigger {
-class BSFixedString;
-class MovementAgent;
 class MovementHandlerAgentPlayerControlsActionTrigger;
-template <class Derived, class Base>
-struct BSTDerivedCreator;
 
 // Keeps the factories of one object family by id.  src: RTTI
 template <class Key, class Base, uint32_t Size>
@@ -923,14 +919,8 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 
 class MovementHandlerAgentPlayerControlsActionTrigger;
 
-template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 
-// src: RTTI (.?AVMovementAgent@@)
-class MovementAgent : public BSIntrusiveRefCounted {
-public:
-    virtual ~MovementAgent() {}
-};
 
 // src: RTTI (slot 2 of BSTDerivedCreator<MovementHandlerAgentPlayerControlsActionTrigger, MovementAgent>'s vtable, shared by the factory classes built on it). Destroys an object
 // this creator made: deletes it through its virtual destructor.

@@ -20,6 +20,7 @@
 #include <atomic>
 #include <stdarg.h>
 #include "shared/Details.h"
+#include "shared/FixedString.h"
 
 // @f4 0x1425b0e30
 namespace ns_bnet_impl_StdAllocator_bnet_UniquePtr_bnet_Job_destroy {
@@ -634,11 +635,6 @@ namespace ns_bnet_impl_StdAllocator_bnet_VCCS_Fulfillment_Item_destroy {
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* handle);
 
-struct Details {
-    ~Details();
-
-    char data[0x250];
-};
 
 struct HandleBuffer {
     ~HandleBuffer()
@@ -850,17 +846,6 @@ void FreePair(void* unused, Pair* p) {
 
 // @f4 0x14269c3d0
 namespace ns_bnet_impl_StdAllocator_bnet_CdpChunk_construct {
-class FixedString
-{
-public:
-    void* m_begin;
-    void* m_end;
-    void* m_cap;
-    void* m_buffer;
-    char m_inline[64];
-    FixedString() { }
-    FixedString(FixedString&& other);
-};
 
 void bnet_impl_detail_FixedString_ctor_char_64(void* dst, void* src);
 

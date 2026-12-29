@@ -5,10 +5,11 @@
 #include <xmmintrin.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "AIProcess.h"
+#include "shared/BGSPackageDataList.h"
 
 // @f4 0x1406e5650
 namespace ns_BGSProcedureHover_ProcessHigh {
-class AIProcess;
 class TESObjectCELL;
 class TESWorldSpace;
 class BSPathingAvoidNodeArray;
@@ -248,7 +249,6 @@ public:
     BSTSmartPointer<PathingRequest> activeRequest;
 };
 
-class BGSPackageDataList;
 struct BGSProcessData {
     Actor* actor;
     void* package;
@@ -402,7 +402,6 @@ checkHoverGoal:
 
 // @f4 0x1406e5b20
 namespace ns_BGSProcedureHover_ProcessLow {
-class AIProcess;
 class TESObjectCELL;
 class TESWorldSpace;
 class BSPathingAvoidNodeArray;

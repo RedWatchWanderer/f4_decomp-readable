@@ -30,11 +30,12 @@
 #include <new.h>
 #include <intrin.h>
 #include <DirectXMath.h>
+#include "shared/HandleManager.h"
+#include "shared/BGSEquipIndex.h"
 
 class Actor;
 class TESAmmo;
 class TESObjectCELL;
-class HandleManager;
 class BGSProjectile;
 
 // The engine's typed handle: a handle value with its own copy, so it is returned through memory.
@@ -434,11 +435,6 @@ public:
 
 extern TES* tes;
 
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 // the default equip index
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;

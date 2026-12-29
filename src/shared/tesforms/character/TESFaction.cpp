@@ -34,6 +34,8 @@
 #include "shared/PoolOwner.h"
 #include "shared/ScatterTable.h"
 #include "shared/ValueChainNode.h"
+#include "SEX.h"
+#include "shared/BGSLocalizedString.h"
 
 // @f4 0x1405a42e0
 namespace ns_TESFaction_lambda_3763db3e_ctor {
@@ -302,19 +304,6 @@ struct AITimeStamp {
     float fTime;
 };
 
-class TESForm {
-public:
-    virtual ~TESForm() {}
-    virtual void InitializeData() {}
-    virtual void ClearData() {}
-    virtual bool Load() { return false; }
-    virtual bool LoadPartial() { return false; }
-    virtual bool LoadEdit() { return false; }
-    virtual TESForm* CreateDuplicateForm() { return 0; }
-    virtual void vf7() {}
-
-    uint8_t pad08[0x18];
-};
 
 class TESFullName {
 public:
@@ -856,9 +845,7 @@ extern "C" bool TESFaction_TryResetVendorContainer(Cls* self)
 
 // @f4 0x1405a5370
 namespace ns_TESFaction_GetRankName {
-enum SEX : uint32_t;
 
-struct BGSLocalizedString { uint32_t id; uint32_t unk04; };
 struct RANK_DATA
 {
     BGSLocalizedString MaleRankTitle;
@@ -1525,15 +1512,6 @@ namespace ns_TESFaction_Revert {
 
 class BGSLoadFormBuffer;
 
-class TESForm
-{
-public:
-    virtual void Unused(); // stand-in for the first vtable slot
-
-    uint64_t m_unk08; // +0x08
-    uint64_t m_unk10; // +0x10
-    uint64_t m_unk18; // +0x18
-};
 
 // TESForm::Revert: the base implementation this override chains to.
 void TESForm_Revert(TESForm* pThis, BGSLoadFormBuffer* apLoadGameBuffer);
@@ -2155,7 +2133,6 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // A form.  src: RTTI
-class TESForm;
 
 // Checks the reactions of one faction (a function of an unnamed namespace); 0 stops the walk.  src: modding community
 // (Buffout 4 PDB)
@@ -2476,31 +2453,6 @@ enum FormType
     FORM_TYPE_FACTION = 0x0E
 };
 
-// src: PC_PDB_2019 (TESForm, reduced; vtable slot 13 = AddChange)
-class TESForm
-{
-public:
-    virtual void VirtualSlot00();
-    virtual void VirtualSlot01();
-    virtual void VirtualSlot02();
-    virtual void VirtualSlot03();
-    virtual void VirtualSlot04();
-    virtual void VirtualSlot05();
-    virtual void VirtualSlot06();
-    virtual void VirtualSlot07();
-    virtual void VirtualSlot08();
-    virtual void VirtualSlot09();
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void AddChange(uint32_t auiChangeFlags);   // 13
-
-    void* SourceFiles;               // 08
-    unsigned int iFormFlags;         // 10
-    unsigned int iFormID;            // 14
-    unsigned short sInGameFormFlags; // 18
-    unsigned char cFormType;         // 1a
-};
 
 // src: PC_PDB_2019 (FIGHT_REACTION)
 enum FIGHT_REACTION
@@ -3545,7 +3497,6 @@ void BSSimpleList_RANK_DATA_AddHead(ValueChainNode* head, void** source, ValueCh
 
 // @f4 0x1405a77b0
 namespace ns_BSSimpleList_RANK_DATA_AddTail {
-struct MemoryManager;
 struct ListNode;
 
 typedef ListNode* (*NodeFactory)(void* item, void* context);
@@ -3654,7 +3605,6 @@ inline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer_global;
 }
 
-class TESForm;
 
 // TESFaction: a form class (0x100 bytes).
 class TESFaction {

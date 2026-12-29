@@ -4,6 +4,9 @@
 #include <stdlib.h>
 #include <new>
 #include <intrin.h>
+#include "BSHandleRefObject.h"
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
 
 #define VSLOT(n) virtual void VirtualSlot##n();
 
@@ -119,35 +122,7 @@ namespace BSScript
     };
 }
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(reinterpret_cast<long*>(&m_uiRefCount), -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
 class BSUntypedPointerHandle
@@ -220,7 +195,6 @@ public:
 // TES::pinstanceS (no decorated name in the shared symbol map)
 extern TES* tes_2;
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface

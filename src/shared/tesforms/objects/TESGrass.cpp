@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "shared/IFormFactory.h"
+#include "shared/ScrapBuffer.h"
+#include "Setting.h"
 
 // @f4 0x14031a7b0
 namespace ns_TESGrass_ctor {
@@ -421,13 +423,6 @@ public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
 
-struct ScrapBuffer
-{
-    void MemoryManager_AutoScrapBuffer_ctor_uint64(uint32_t size, uint32_t alignment);       // constructor: allocates the buffer
-    void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
-
-    char* m_data;
-};
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
@@ -1192,7 +1187,6 @@ void TESGrass_SetVertexLighting(void *object, bool value) {
 
 // @f4 0x1429c3d60
 namespace ns_init_TESGrass_fWaveOffsetRange {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();

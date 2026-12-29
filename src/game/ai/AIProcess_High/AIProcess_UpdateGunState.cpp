@@ -11,6 +11,8 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSPointerHandle.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/ActorStance.h"
 
 class TESObjectREFR;
 
@@ -236,7 +238,6 @@ class BGSAnimationSequencer;
 struct BGSBehaviorRootData;
 class BGSDecalGroup;
 class BGSDialogueBranch;
-class BGSEquipIndex;
 class BGSEquipSlot;
 class BGSKeyword;
 class BGSLocation;
@@ -559,23 +560,7 @@ enum ACTOR_STANCE
     STANCE_COUNT = 6
 };
 
-// src: PDB 1.10.155 (the equip slot index, a class with a constructor, so it is returned through an address)
-class BGSEquipIndex
-{
-public:
-    BGSEquipIndex() : uiIndex(0) {}
-    unsigned int uiIndex;
-};
 
-// src: PDB 1.10.155 (stance, modifier and mirror flag)
-class ActorStance
-{
-public:
-    ActorStance() : ucStance(0), ucStanceModifier(0), bMirrored(false) {}
-    unsigned char ucStance;
-    unsigned char ucStanceModifier;
-    bool bMirrored;
-};
 
 // src: PDB 1.10.155 (the collision filter info word)
 class CFilter

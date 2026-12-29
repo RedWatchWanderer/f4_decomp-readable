@@ -9,6 +9,10 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <DirectXMath.h>
+#include "shared/HandleManager.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
+#include "BSTEventSink.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_BGSSynchronizedAnimationManager[16*4]; }
 
 // @f4 0x14080e110
@@ -20,7 +24,6 @@ namespace ns_BGSSynchronizedAnimationInstance_MoveActorsPostPhysics {
 
 
 class TESFileArray;
-class HandleManager;
 class TESObjectREFR;
 class TESObjectCELL;
 class Actor;
@@ -50,24 +53,7 @@ public:
     float m_fScale;
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    long m_uiRefCount;
-};
-
-// The low 10 bits of the count are references, the rest are handle data.
-class BSHandleRefObject : public NiRefObject {
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 template<class T> class NiPointer {
 public:
@@ -96,17 +82,11 @@ public:
     unsigned uiHandle;
 };
 template<class T, class H = BSUntypedPointerHandle<21,5> > class BSPointerHandle : public H {};
-class HandleManager;
 template<class T, class M> class BSPointerHandleManagerInterface {
 public:
     __declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject);
 };
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 namespace {
 template <class T, class A = BSTArrayHeapAllocator>

@@ -7,6 +7,7 @@
 #include "havok_base.h"
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "BSFixedString.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 class ScrapHeap
 {
@@ -487,13 +488,6 @@ public:
 	void* unknown028;
 };
 
-class BSTObjectArenaScrapAllocBase
-{
-public:
-	BSTObjectArenaScrapAllocBase();
-
-	void* unknown000;
-};
 
 struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase
 {

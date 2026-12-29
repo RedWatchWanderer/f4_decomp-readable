@@ -4,6 +4,7 @@
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #include "hkPlanarPrelude.h"
 #include "hknpSolverInfo.h"
+#include "shared/hknpDeactivationState.h"
 
 class hknpSimulationThreadContext;
 struct hknpManifoldCollisionCache;
@@ -1149,7 +1150,6 @@ struct hknpSolverData;
 class hkIntSpaceUtil;
 class hknpCsAbstractJacGrid;
 class hknpSolverSumVelocity;
-class hknpDeactivationState;
 class hknpConstraint;
 
 class hknpSolverStepInfo

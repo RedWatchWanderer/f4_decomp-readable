@@ -1,16 +1,9 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "hkPlanarPrelude.h"
 
-class hkVector4f;
 extern const hkVector4f g_vectorfConstants_3_m128_f32_0;  // (1,1,1,1)
 
-class hkVector4f
-{
-public:
-	void setZero() { m_quad = _mm_setzero_ps(); }
-	float getComponent0() const { return _mm_cvtss_f32(m_quad); }
-	__m128 m_quad;
-};
 
 class hkaSplineCompressedAnimation
 {

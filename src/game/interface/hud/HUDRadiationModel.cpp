@@ -24,6 +24,14 @@
 #include "shared/RegisteredObject.h"
 #include "shared/Resource.h"
 #include "shared/ResourceSlot.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
+#include "BSTSingletonImplicit.h"
+#include "TESObjectREFR.h"
+#include "shared/FixedLengthMemoryManagementPol.h"
+#include "shared/BSStringT.h"
+#include "shared/RefObj.h"
+#include "shared/SmartPtr.h"
 
 // @f4 0x140aa9e70
 namespace ns_HUDRadiationModel_lambda_3917b636_operator_call {
@@ -166,12 +174,6 @@ public:
     ActorValueInfo* pRads;              // 1d0
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 // True if the value is the player's radiation.
 static bool IsRadiationValue(const ActorValueInfo* apInfo)
@@ -284,8 +286,6 @@ struct CurrentRadsDisplayMagnitude { float magnitude; };
 struct CurrentRadsPercentOfLethal { float percent; };
 struct CurrentRadiationSourceCount { uint32_t count; };
 
-template <class Event>
-class BSTValueRequestEvent;
 
 template <class Event>
 class BSTValueEventSource : public BSTEventSink<BSTValueRequestEvent<Event>> {
@@ -426,7 +426,6 @@ int HUDRadiationModel_ProcessEvent(HUDRadiationModel* object)
 
 // @f4 0x140aaaac0
 namespace ns_HUDRadiationModel_RemoveActiveEffect {
-class TESObjectREFR;
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();
 
@@ -590,20 +589,7 @@ extern uint64_t appTimer_uiLastTime;
 extern uint16_t uRadRadiationSoundFadeMS_uValue_str;
 extern uint32_t uRadiationSoundDurationMS_uValue_str;
 
-class FixedLengthMemoryManagementPol;
 
-template <class Char, int Capacity, class MemoryPolicy>
-class BSStringT {
-public:
-    int SPrintF(const char* format, ...);
-    const Char* c_str() const { return text ? text : str_empty; }
-
-private:
-    Char buffer[Capacity];
-    Char* text;
-    uint16_t length;
-    uint16_t capacity;
-};
 
 class BSSoundHandle {
 public:
@@ -2489,12 +2475,6 @@ struct CurrentRadsDisplayMagnitude {
     float magnitude;
 };
 
-// Request sent to the value source asking it to resend its current value.  src: RTTI
-template <class T>
-class BSTValueRequestEvent {
-public:
-    void* sink;
-};
 
 // Event sink interface.  src: RTTI
 template <class T>
@@ -2853,7 +2833,6 @@ public:
     BSSpinLock* lock;
 };
 
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
@@ -3001,7 +2980,6 @@ public:
     BSSpinLock* lock;
 };
 
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
@@ -4495,20 +4473,7 @@ void BSTArray_DestructItems_BSTValueRequestEvent_CurrentRadiationSourceCount()
 
 // @f4 0x140aaeec0
 namespace ns_BSTArray_DestructItems_PlayerRadiationDamageData {
-struct RefObj {
-    virtual ~RefObj();
-    volatile long refCount;
-};
 
-struct SmartPtr {
-    RefObj* ptr;
-    ~SmartPtr() {
-        RefObj* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
-            delete p;
-        }
-    }
-};
 
 struct InlineArr {
     uint32_t flags;
@@ -5149,15 +5114,7 @@ public:
     BSSpinLock* lock;
 };
 
-template <class Event> class BSTEventSource;
 
-// src: RTTI (BSTEventSink<Event>): receives events of one type.
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 // src: RTTI (BSTValueEventSource<Event>, a BSTEventSink<BSTValueRequestEvent<Event>>): holds the current value of
 // an event under a lock and answers requests for it (the destructor is specialized per event below).
@@ -5242,15 +5199,7 @@ public:
     BSSpinLock* lock;
 };
 
-template <class Event> class BSTEventSource;
 
-// src: RTTI (BSTEventSink<Event>): receives events of one type.
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 // src: RTTI (BSTValueEventSource<Event>, a BSTEventSink<BSTValueRequestEvent<Event>>): holds the current value of
 // an event under a lock and answers requests for it (the destructor is specialized per event below).
@@ -5377,8 +5326,6 @@ enum BSEventNotifyControl {
     BSEventNotifyControl_Stop = 1
 };
 
-template <class Event>
-class BSTEventSource;
 
 // Receives events of one type.  src: RTTI
 template <class Event>
@@ -5388,8 +5335,6 @@ public:
     virtual BSEventNotifyControl ProcessEvent(Event& event, BSTEventSource<Event>* source) = 0;
 };
 
-template <class T0>
-class BSTValueRequestEvent;
 struct CurrentRadiationSourceCount;
 
 namespace BSTGlobalEvent {

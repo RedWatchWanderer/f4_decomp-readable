@@ -4,6 +4,7 @@
 #include "Setting.h"
 #include <math.h>
 #include "shared/FindMatchingEdgeFunctorUseHandles.h"
+#include "shared/BSFastNavmeshTriHandle.h"
 
 // @f4 0x1425581f0
 namespace ns_GroundPathPathingNodeGenerator_GenerateNodesForSegment {
@@ -79,11 +80,6 @@ public:
 
 class BSNavmesh;
 
-// Field names guessed.
-struct BSFastNavmeshTriHandle {
-    BSNavmesh* pNavmesh;
-    uint16_t usTriangle;
-};
 
 struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
     int iEdgeIndex;
@@ -271,10 +267,6 @@ struct GenerateNodeForArcParameters;
 
 class BSNavmesh;
 
-struct BSFastNavmeshTriHandle {
-    BSNavmesh* pNavmesh;
-    unsigned short usTriangle;
-};
 
 struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
     int iEdgeIndex;
@@ -287,8 +279,6 @@ struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle {
 // `anonymous namespace'::GenerateLocationsAndTangents (not bound in the symbol map)
 bool GenerateLocationsAndTangents_BSScrapArray_BSFastNavmeshEdgeLocation(BSScrapArray<BSFastNavmeshEdgeLocation>& arLocations, BSScrapArray<BSPathingNode>& arNodes, const NiPoint3& arDelta, float afHeight, float afRadius);
 
-class FindMatchingEdgeFunctorUseHandles {
-};
 
 class PathSmootherAddNodeForWaterPath {
 public:

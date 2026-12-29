@@ -9,6 +9,8 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "shared/Member18_Object.h"
+#include "BaseFormComponent.h"
+#include "Setting.h"
 
 // @f4 0x14014c810
 namespace ns_TESAIForm_lambda_b4f61d57_ctor {
@@ -208,20 +210,7 @@ namespace ns_TESAIForm_CopyComponent {
 
 // Private stand-ins until include/ has the types.
 
-class TESForm;
 
-// src: CommonLibF4 FormComponents.h (BaseFormComponent slots 00-06)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();                                                  // 00
-    virtual uint32_t GetFormComponentType() const;                                 // 01
-    virtual void InitializeDataComponent() = 0;                                    // 02
-    virtual void ClearDataComponent() = 0;                                         // 03
-    virtual void InitComponent();                                                  // 04
-    virtual void CopyComponent(BaseFormComponent* copy);                           // 06
-    virtual void CopyComponent(BaseFormComponent* copy, TESForm* owner);           // 05
-};
 
 // src: CommonLibF4 FormComponents.h (AIDATA_GAME is 0x10 bytes of bit-fields and values)
 struct AIDATA_GAME
@@ -280,12 +269,6 @@ public:
     unsigned char unknown000[0x10];
 };
 
-// src: RTTI (BaseFormComponent)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 // src: RTTI (TESAIForm), members after CommonLibF4 FormComponents.h
 class TESAIForm : public BaseFormComponent
@@ -457,19 +440,6 @@ namespace ns_TESAIForm_GetConfidenceLevel_uchar {
 
 // Private stand-ins until include/ has the types.
 
-// src: CommonLibF4 Settings.h (SETTING_VALUE)
-union SETTING_VALUE
-{
-    int8_t c;
-    bool b;
-    float f;
-    uint8_t h;
-    int32_t i;
-    char* s;
-    uint32_t u;
-    uint32_t r;
-    uint32_t a;
-};
 
 // src: RTTI (Setting), members and getters after CommonLibF4 Settings.h
 class Setting
@@ -486,12 +456,6 @@ public:
 
 extern Setting* pConfidenceLevelsA[5];
 
-// src: RTTI (BaseFormComponent)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 // src: RTTI (TESAIForm; BaseFormComponent first)
 class TESAIForm : public BaseFormComponent
@@ -636,11 +600,6 @@ struct AIDATA {
     uint32_t energyLevel : 8;
 };
 
-// src: RTTI
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 // src: RTTI
 class TESAIForm : public BaseFormComponent {
@@ -1282,15 +1241,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_TESAIForm(void) {
 
 // @f4 0x1429ab7c0
 namespace ns_init_bFixAIPackagesOnLoad {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton

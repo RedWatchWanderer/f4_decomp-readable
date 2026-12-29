@@ -11,6 +11,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/PapyrusVariable.h"
 #include "shared/ScriptObjectRef.h"
+#include "MemoryManager.h"
 
 // @f4 0x1413b5900
 namespace ns_BGSBGSSceneBindings_lambda_df608cef_operator_call {
@@ -202,7 +203,6 @@ void GameScript_BindBGSSceneTypeToScript(void** owner)
 namespace ns_GameScript_BindBGSSceneToScript {
 struct ScriptTypeInfo { virtual ~ScriptTypeInfo(); long references; };
 
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised

@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
+#include "Setting.h"
 
 // @f4 0x142aa4e40
 namespace ns_init_DEG_360_Actor {
@@ -196,15 +197,7 @@ void init_MinDynamicMotionLinVel() {
 
 // @f4 0x142aa5020
 namespace ns_init_bActorSelfShadowing {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -228,15 +221,7 @@ void InitINISetting_bActorSelfShadowing_Display()
 
 // @f4 0x142aa5080
 namespace ns_init_bAllowGraphDrivenS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -260,15 +245,7 @@ void InitINISetting_bAllowGraphDriven_Animation()
 
 // @f4 0x142aa50e0
 namespace ns_init_bAnimInterpEnableS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -292,15 +269,7 @@ void InitINISetting_bAnimInterpEnable_Animation()
 
 // @f4 0x142aa5140
 namespace ns_init_bAssertOnBadMovementAngleFromGraph {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -324,15 +293,7 @@ void InitINISetting_bAssertOnBadMovementAngle_Animation()
 
 // @f4 0x142aa53e0
 namespace ns_init_bDismemberRedressLimb {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -356,15 +317,7 @@ void InitINISetting_bDismemberRedressLimb_GamePlay()
 
 // @f4 0x142aa5440
 namespace ns_init_bFeedbackToGraphFromCharacterControllerS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -388,15 +341,7 @@ void InitINISetting_bFeedbackToGraphFromCharacterController_Animation()
 
 // @f4 0x142aa54a0
 namespace ns_init_bForceJumpingFromGraph {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -420,15 +365,7 @@ void InitINISetting_bForceJumpingFromGraph_HAVOK()
 
 // @f4 0x142aa5500
 namespace ns_init_bHumanoidFootIKEnableS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -452,15 +389,7 @@ void InitINISetting_bHumanoidFootIKEnable_Animation()
 
 // @f4 0x142aa56e0
 namespace ns_init_bUseAnimationBoneLOD {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -484,15 +413,7 @@ void InitINISetting_bUseAnimationBoneLOD_Animation()
 
 // @f4 0x142aa5860
 namespace ns_init_NavMeshMovement_bUseNavMeshForMovement {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -588,15 +509,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_Actor()
 
 // @f4 0x142aa66d0
 namespace ns_init_iMaxHiPerfCombatCount {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -620,15 +533,7 @@ void InitINISetting_iMaxHiPerfCombatCount_Combat()
 
 // @f4 0x142aa6730
 namespace ns_init_iMinBonesForForceMinimalBoneUpdateS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -652,15 +557,7 @@ void InitINISetting_iMinBonesForForceMinimalBoneUpdate_Animation()
 
 // @f4 0x142aa6790
 namespace ns_init_iMinBonesToGenerateWhileSittingS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton

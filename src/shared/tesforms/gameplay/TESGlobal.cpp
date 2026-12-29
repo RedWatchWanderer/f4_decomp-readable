@@ -10,6 +10,7 @@
 #include "MemoryManager.h"
 #include "shared/IFormFactory.h"
 #include "shared/ScrapBuffer.h"
+#include "shared/DynamicMemoryManagementPol.h"
 
 // @f4 0x1404def70
 namespace ns_TESGlobal_ctor {
@@ -208,7 +209,6 @@ public:
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);                           // looks a form up by its form ID
 
-class DynamicMemoryManagementPol;
 
 // src: modding community
 template <class T, int N, class Policy>
@@ -508,7 +508,6 @@ void* TESGlobal_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1404df5c0
 namespace ns_ConcreteFormFactory_TESGlobal_11_Create {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);

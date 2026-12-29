@@ -13,6 +13,15 @@
 #include "NiPoint3.h"
 #include <new>
 #include <type_traits>
+#include "shared/BSStaticStringT.h"
+#include "shared/BGSObjectInstanceT.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BGSObjectInstance.h"
+#include "BSFixedString.h"
+#include "BSTEventSource.h"
+#include "Actor.h"
+#include "BSTArray_inst.h"
+#include "shared/BSPointerHandleManagerInterface.h"
 
 // @f4 0x140a946c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -57,9 +66,6 @@ struct BGSScene;
 struct TESObjectCELL;
 class hknpBodyId;
 template <class T> class BSScrapArray;
-template <int Length> class BSStaticStringT;
-template <class T> class BGSObjectInstanceT;
-enum BGSEquipIndex {};
 enum BIPED_OBJECT {};
 enum IO_TASK_PRIORITY {};
 enum RESET_3D_FLAGS {};
@@ -71,7 +77,6 @@ struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 
-class BGSObjectInstance;
 
 // src: PDB 1.10.155 (class, the nested stack data class)
 class BGSInventoryItem
@@ -80,7 +85,6 @@ public:
     class Stack;
 };
 
-class BSFixedString;
 
 // src: PDB 1.10.155 (struct, the flag field)
 struct REFR_LOCK
@@ -128,14 +132,6 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (class template, the size): a private stand-in because the shared header for this type also
-// defines the array template defined below
-template <class T>
-class BSTEventSource
-{
-public:
-    uint8_t unknown000[0x58];
-};
 
 // src: PDB 1.10.155 (interface, HasKeyword at slot 1; CollectAllKeywords at slot 2): a private stand-in because the
 // shared header leaves these slots unresolved
@@ -295,12 +291,6 @@ public:
     uint8_t unknown108[0x8];
 };
 
-// src: PDB 1.10.155 (base; the size, 0x490)
-class Actor : public TESObjectREFR
-{
-public:
-    uint8_t unknown110[0x380];
-};
 
 // src: PDB 1.10.155 (enumeration, the enumerators)
 enum QuickContainerMode
@@ -359,13 +349,6 @@ public:
     } ExtendedBuffer;
 };
 
-// src: PDB 1.10.155 (class template over the kit's allocator and base)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-};
 
 template <class T, unsigned int ItemCount>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * ItemCount> >
@@ -461,7 +444,6 @@ public:
 };
 
 class HandleManager;
-template <class T, class TManager> class BSPointerHandleManagerInterface;
 
 // src: PDB 1.10.155 (class template, the dereference)
 template <class T>

@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include <new>
 #include <string.h>
+#include "shared/BSEventFlag.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -125,7 +126,6 @@ namespace BSResource
 	class ICacheDriveOp;
 }
 
-class BSEventFlag;
 
 // src: PDB 1.10.155 (members, Acquire and Release with their parameters)
 template <class T>

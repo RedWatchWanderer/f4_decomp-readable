@@ -10,12 +10,14 @@
 #include <new>
 #include "Setting.h"
 #include "BSTArray.h"
+#include "NiBound.h"
+#include "shared/NiColorA.h"
+#include "shared/NiColor.h"
 
 // @f4 0x14281ade0
 namespace ns_BSShaderUtil_AccumulateScene {
 class NiCamera;
 class NiNode;
-class NiBound;
 class BSCuller;
 class BSShaderAccumulator;
 namespace CullingJob { struct SubGroup; }
@@ -203,7 +205,6 @@ namespace ns_BSShaderUtil_GenerateEllipsoid {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 
-class NiColorA;
 
 class BSTriShape;
 struct NiProperty;
@@ -433,7 +434,6 @@ public:
     static void UndoTintGeometry(BSGeometry *);
 };
 
-struct NiColorA { float r, g, b, a; };
 
 extern uint8_t BSTScatterTableKernel_deadbeef;
 extern NiColorA NiColorA_WHITE;
@@ -638,9 +638,6 @@ void BSShaderUtil_CombineObjectsTint(uint8_t **apGeoms, uint32_t auiCount, bool 
 
 // @f4 0x142822030
 namespace ns_BSShaderUtil_TintGeometry {
-struct NiColor {
-  float r, g, b;
-};
 class NiColorA {
 public:
   float r, g, b, a;

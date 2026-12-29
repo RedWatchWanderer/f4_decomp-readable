@@ -3,6 +3,7 @@
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hknpRestitutionModifier
 #include "f4_common.h"
 #include "hknpSolverInfo.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x14177ef00
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -23,12 +24,6 @@ struct hknpSimulationThreadContext {
   unsigned m_numMaterials;
   const void *m_motionProperties, *m_modifierManager, *m_shapeTagCodec;
   hknpContactSolverType::Enum m_contactSolverType;
-};
-class hknpMotion {
-public:
-  hkVector4f m_centerOfMassAndMassFactor;
-  hkQuaternionf m_orientation;
-  hkHalf m_inverseInertia[4];
 };
 struct hknpCdBodyBase {
   const void *m_body, *m_quality;

@@ -1,13 +1,13 @@
 // Functions of Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffectUtils in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkbVariableBindingSet.h"
 
 // @f4 0x141fc88f0
 #pragma push_macro("HK_TIMER_BEGIN")
 #pragma push_macro("HK_TIMER_END")
 #pragma push_macro("HK_TIMER_INTERN")
 namespace ns_hkbBlendingTransitionEffectUtils_generateInternal {
-class hkbVariableBindingSet;
 class hkbNodeInfo;
 class hkbGeneratorSyncInfo;
 class hkbGenerator;

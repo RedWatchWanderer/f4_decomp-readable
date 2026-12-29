@@ -18,6 +18,14 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "BSFixedString.h"
+#include "shared/HandleManager.h"
+#include "BSPointerHandle.h"
+#include "shared/BSPointerHandleManagerInterface.h"
+#include "shared/IAnimationStreamWrite.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
+#include "BSTEventSink.h"
+#include "shared/Form.h"
 
 // @f4 0x140c85120
 namespace ns_SummonCreatureEffect_lambda_3917b636_operator_call {
@@ -144,10 +152,6 @@ void SummonCreatureEffect_ClearTargetImpl(char* arg0)
 
 // @f4 0x140c85310
 namespace ns_SummonCreatureEffect_Instantiate {
-// The engine's heap.  src: reasoned name
-struct MemoryManager {
-    char unknown000[1];
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -379,7 +383,6 @@ void SummonCreatureEffect_Finish(__int64 a0)
 
 // @f4 0x140c85880
 namespace ns_SummonCreatureEffect_Update {
-class HandleManager;
 class BSHandleRefObject : public NiRefObject {
 public:
   void Release() throw() {
@@ -1196,13 +1199,6 @@ public:
     uint32_t m_handle;
 };
 
-// src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
 
 // src: PC_PDB_2019
 class TESForm
@@ -1223,7 +1219,6 @@ public:
     static void SaveControllerManager(NiControllerManager* apManager, BGSSaveGameBuffer* apSaveGameBuffer, float afTime);
 };
 
-class HandleManager;
 
 // src: PC_PDB_2019 (NiPointer<T>; released explicitly here)
 template <class T>
@@ -1235,13 +1230,6 @@ public:
     T* m_pObject;
 };
 
-// src: symbol map (BSPointerHandleManagerInterface<T, HandleManager>)
-template <class T, class Manager>
-class BSPointerHandleManagerInterface
-{
-public:
-    static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arPointer);
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
@@ -1349,12 +1337,6 @@ public:
 
 extern BGSSaveLoadGame* pSaveLoadGame;  // the save/load manager
 
-// src: PC_PDB_2019
-class IAnimationStreamWrite
-{
-public:
-    virtual ~IAnimationStreamWrite() {}
-};
 
 // src: PC_PDB_2019
 class AnimationStreamSaveGame : public IAnimationStreamWrite
@@ -1520,14 +1502,8 @@ public:
     virtual ~BGSArtObject() throw();
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* ptr;
-};
 
 class NiNode {};
-class NiAVObject {};
 class BGSArtObjectCloneTask {};
 
 class TESModel {
@@ -1662,11 +1638,6 @@ public:
 };
 
 class BSAnimationGraphEvent;
-template <class T>
-class BSTEventSink {
-public:
-    uint8_t pad00[8];
-};
 
 class SummonPlacementEffect : public ReferenceEffect, public SimpleAnimationGraphManagerHolder, public BSTEventSink<BSAnimationGraphEvent> {
 public:
@@ -1825,8 +1796,6 @@ typedef uint64_t vfunc_t(...);
 
 class BSAudioManager;
 class BSSoundHandle;
-class NiAVObject;
-class NiPoint3;
 namespace BSISoundDescriptor {
 struct ExtraResolutionData;
 }
@@ -2010,7 +1979,6 @@ bool SummonPlacementEffect::CheckArtReady() {
 // @f4 0x140c872d0
 namespace ns_SummonPlacementEffect_SetupAnimEventSinks {
 struct BSAnimationGraphEvent;
-template<class T> class BSTEventSink { public: virtual void ProcessEvent(const T&); };
 template<class T> class BSTEventSource { public: void RegisterSink(BSTEventSink<T>* sink); };
 
 struct BShkbAnimationGraph {
@@ -2268,14 +2236,6 @@ int SummonCreatureEffect_lambda_6909323b_operator_call(void* apArg1)
 
 // @f4 0x140c87810
 namespace ns_SummonCreatureEffect_lambda_2a6320d0_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 

@@ -12,6 +12,8 @@
 #include "BSFixedString.h"
 #include <math.h>
 #include "shared/FixedLengthMemoryManagementPol.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/BSStringT.h"
 
 // @f4 0x140b51f70
 namespace ns_CreationClub_HandleAsyncRequests {
@@ -131,10 +133,7 @@ public:
 
 void Scaleform_GFx_Movie_CreateObject(Scaleform::GFx::Movie* movie, Scaleform::GFx::Value* pvalue, const char* className, const Scaleform::GFx::Value* pargs, unsigned nargs);
 
-class DynamicMemoryManagementPol {};
 
-template <class T, int Size, class Policy>
-class BSStringT;
 
 template <>
 class BSStringT<char, -1, DynamicMemoryManagementPol> {

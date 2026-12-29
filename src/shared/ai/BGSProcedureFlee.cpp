@@ -26,6 +26,17 @@
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "Actor.h"
+#include "TESObjectREFR.h"
+#include "shared/HandleManager.h"
+#include "shared/BGSPackageDataList.h"
+#include "AIProcess.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/IBSTCreator.h"
+#include "AITimeStamp.h"
+#include "NiAVObject.h"
 
 // @f4 0x1406d3c10
 namespace ns_BGSProcedureFlee_lambda_3763db3e_ctor {
@@ -104,47 +115,7 @@ struct Record {
     volatile uint32_t flags;
 };
 
-// Receiver at 0x100 inside the dispatcher.
-struct DispatchSink {
-    uint32_t unk00;
-};
 
-// Global dispatcher; only the sink at 0x100 is used here.
-struct Dispatcher {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
-    uint64_t unkC8;
-    uint64_t unkD0;
-    uint64_t unkD8;
-    uint64_t unkE0;
-    uint64_t unkE8;
-    uint64_t unkF0;
-    uint64_t unkF8;
-    DispatchSink sink;
-};
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -259,7 +230,6 @@ void Procedure::BGSProcedureFlee_Process(ProcedureContext& context)
 // @f4 0x1406d3dd0
 namespace ns_BGSProcedureFlee_InitSDM {
 class BGSProcedureFlee; // src: RTTI
-class IProcedure;       // src: RTTI
 
 class BSFixedString // src: RTTI
 {
@@ -358,9 +328,7 @@ void RegisterProcedureFleeFactory() // src: RTTI
 
 // @f4 0x1406d3f00
 namespace ns_BGSProcedureFlee_UpdateExecState {
-class Actor;
 class TESPackage;
-class TESObjectREFR;
 class ObjectListIterInterface;
 
 template <unsigned Bits, unsigned AgeBits> class BSUntypedPointerHandle {
@@ -460,7 +428,6 @@ struct LocationCreator {
 };
 extern void *BSTSingletonImplicit_QInstance_IAIWorldLocation();
 extern const LocationCreator *BSTFactoryManager_GetFactory_IAIWorldLocation(void *, const BSFixedString &);
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> CreateHandle(T *);
@@ -485,7 +452,6 @@ protected:
   friend class BGSProcedureFlee;
 };
 
-class BGSPackageDataList;
 struct PackageContext {
   Actor *actor;
   TESPackage *package;
@@ -598,9 +564,7 @@ public:
 };
 extern void BSCRC32_GenerateCRC_uint64(unsigned int &aiCRC, unsigned __int64 auiData, unsigned int aInitialValue) throw();
 
-class BGSPackageDataList;
 class BGSProcessContext;
-class AIProcess;
 
 class BGSPackageDataBool : public IPackageData {
 public:
@@ -1603,14 +1567,6 @@ public:
 
 class CustomActorPackageData;
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    volatile long m_refCount;   // 08
-};
 
 // src: RTTI (PathingRequest)
 class PathingRequest : public BSPathingRequest
@@ -1840,7 +1796,6 @@ public:
     Handle m_handle;
 };
 
-class TESObjectREFR;
 
 // src: symbol map (BSTArray<T, BSTArrayHeapAllocator>::SetSize)
 template <class T, class Allocator>
@@ -1884,14 +1839,6 @@ class IPackageDataAIWorldLocationHandle : public IPackageDataAIWorldLocationHand
 {
 };
 
-// src: PC_PDB_2019 (BGSPackageDataList)
-class BGSPackageDataList
-{
-public:
-    IPackageData* GetByUID(uint8_t uid) const;
-
-    uint8_t pad00[0x18];
-};
 
 // src: PC_PDB_2019 (CustomActorPackageData)
 class CustomActorPackageData
@@ -1935,13 +1882,6 @@ public:
     virtual void LoadGame(BGSLoadFormBuffer* buffer);
 };
 
-// src: symbol map (IBSTCreator<IAIWorldLocation>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const;          // slot 1
-};
 
 // src: symbol map (BSTFactoryManager<BSFixedString, IBSTCreator<T>, 16, BSTSingletonImplicit>)
 template <class Key, class Creator, int N, template <class> class Singleton>
@@ -2002,14 +1942,6 @@ public:
 
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IAIWorldLocation>, 16, BSTSingletonImplicit> AIWorldLocationFactory;
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    volatile long m_refCount;   // 08
-};
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
@@ -2067,13 +1999,6 @@ struct PathingStreamLoadGame
     BGSLoadGameBuffer* m_buffer;    // 08
 };
 
-// src: PC_PDB_2019 (AITimeStamp)
-struct AITimeStamp
-{
-    void LoadGame(BGSLoadGameBuffer* buffer);
-
-    float m_time;
-};
 
 // src: PC_PDB_2019 (IProcedureTreeExecState)
 class IProcedureTreeExecState
@@ -2298,7 +2223,6 @@ public:
     T* m_pObject;
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -2439,7 +2363,6 @@ void BGSProcedureFleeExecState_AddAvoidedRef(Obj* pThis, const uint32_t* pVal) {
 
 // @f4 0x1406d6110
 namespace ns_BGSProcedureFleeExecState_RemoveAvoidedRef {
-class TESObjectREFR;
 
 template <uint32_t IndexBits, uint32_t AgeBits>
 class BSUntypedPointerHandle {
@@ -2570,7 +2493,6 @@ extern "C" void BGSProcedureFleeExecState_SetTeleportDoor(Cls* self, void* obj)
 // @f4 0x1406d6460
 namespace ns_BGSProcedureFleeExecState_EvaluateReferenceforTeleportDoor {
 struct TESObjectCELL;  // src: RTTI
-struct NiAVObject;     // src: RTTI
 struct ReferenceQuery; // src: reasoned name, supplies both operands for the spatial check.
 struct TargetFilter;   // src: reasoned name, supplies the restrictions on the target.
 
@@ -3352,11 +3274,6 @@ template BGSProcedureTyped<BGSProcedureBase, kProcedureFleeParamTypes>::BGSProce
 namespace ns_BGSProcedureFlee_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedureFlee)
 
-struct BGSProcedureParamInfo
-{
-    const char* name;
-    uint32_t type;
-};
 
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -3437,7 +3354,6 @@ extern "C" RefCounted** NiPointer_BSPathingAvoidNodeArray_operator_assign_BGSPro
 
 // @f4 0x1406d8120
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureFlee {
-class IProcedure;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -3597,7 +3513,6 @@ Object* BSTArrayRefCounted_scalar_deleting_dtor_BSPathingAvoidNode(Object* apArg
 
 // @f4 0x1406d8300
 namespace ns_BSTDerivedCreator_BGSProcedureFlee_IProcedure_scalar_deleting_dtor {
-class IProcedure;
 
 // Interface for factory creators producing objects of type T.
 template <class T>

@@ -2,16 +2,10 @@
 #include "Setting.h"
 #include "ActorValueOwner.h"
 #include "TESObjectREFR.h"
+#include "BSTSingletonImplicit.h"
 
 class ActorValueInfo;
 
-// src: PC_PDB_2019 (BSTSingletonImplicit<T>)
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 // src: PC_PDB_2019 (ActorValue: the actor value infos; the one at 0x58 scales bash damage, name assumed)
 class ActorValue : public BSTSingletonImplicit<ActorValue>

@@ -10,6 +10,8 @@
 #include "MemoryManager.h"
 #include <new>
 #include "Setting.h"
+#include "BSTAlignedHeapArrayAllocatorBase.h"
+#include "shared/BSTAtomicValue.h"
 
 // @f4 0x1427d04c0
 namespace ns_BSFadeNode_ctor {
@@ -30,12 +32,6 @@ public:
     BSTArrayBase base;
 };
 
-class BSTAlignedHeapArrayAllocatorBase
-{
-public:
-    void* data;
-    unsigned int capacity;
-};
 
 void BSTAlignedHeapArrayAllocatorBase_ctor(BSTAlignedHeapArrayAllocatorBase* allocator);
 
@@ -412,12 +408,6 @@ template <class T, class Allocator> class NiTArray
 };
 template <class T> class NiTObjectArray : public NiTArray<T, NiTNewInterface<T>>
 {
-};
-// src: PC_PDB_2019 BSTAtomicValue<unsigned int>
-template <class T> class BSTAtomicValue
-{
-  public:
-    T Value;
 };
 
 class MemoryManager

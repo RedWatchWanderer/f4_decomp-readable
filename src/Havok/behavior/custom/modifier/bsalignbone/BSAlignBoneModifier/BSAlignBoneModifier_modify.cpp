@@ -2,6 +2,7 @@
 #include "hkPlanarPrelude.h"
 #include "hkbContext.h"
 #include <intrin.h>
+#include "shared/hkbGeneratorPartitionInfo.h"
 
 // src: PC_PDB_2019 0x141f5b4c0 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and local names and layouts)
@@ -68,18 +69,8 @@ public:
 };
 
 class hkaSkeleton;
-class hkbGeneratorPartitionInfo;
 class hkbGeneratorSyncInfo;
 
-// src: PDB 1.10.155 (hkbGeneratorPartitionInfo layout)
-class hkbGeneratorPartitionInfo
-{
-public:
-    unsigned int m_boneMask[8];      // 0x00
-    unsigned int m_partitionMask[1]; // 0x20
-    short m_numBones;                // 0x24
-    short m_numMaxPartitions;        // 0x26
-};
 
 struct hkaBone
 {

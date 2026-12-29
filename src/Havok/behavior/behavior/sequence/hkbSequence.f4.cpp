@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <new>
 #include <xmmintrin.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x1419cd1d0
 #pragma push_macro("HK_FORCE_INLINE")
@@ -226,14 +227,6 @@ public:
     int m_size;
     int m_capacityAndFlags;
 };
-// Havok's one-byte boolean.  src: modding community (Buffout 4 PDB)
-class hkBool {
-public:
-    HK_FORCE_INLINE hkBool() {}
-    HK_FORCE_INLINE hkBool(bool b) { m_bool = static_cast<char>(b); }
-    HK_FORCE_INLINE operator bool() const { return m_bool != 0; }
-    char m_bool;
-};
 class hkbEventSequencedData : public hkReferencedObject {
 };
 class hkbRealVariableSequencedData : public hkReferencedObject {
@@ -353,17 +346,6 @@ public:
     }
 };
 
-template <class T>
-struct hkRefPtr {
-    T* m_pntr;
-
-    __forceinline ~hkRefPtr() {
-        if (m_pntr) {
-            m_pntr->removeReference();
-        }
-        m_pntr = 0;
-    }
-};
 
 template <class T>
 struct hkPodArray {

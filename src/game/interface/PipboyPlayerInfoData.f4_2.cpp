@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "BSTEventSink.h"
 
 // @f4 0x140c3e6e0
 namespace ns_BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_ctor {
@@ -15,12 +16,6 @@ namespace BSTGlobalEvent {
 }
 struct PerkPointIncreaseEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();

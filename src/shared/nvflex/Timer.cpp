@@ -530,10 +530,6 @@ void std_make_heap_char_NVFlex_printTimerInfo_6_compCharStar(uint8_t* first, uin
 namespace ns_std_sort {
 struct Elem { void* p; };
 
-// Empty comparison functor passed by value (std::sort style predicate).
-struct Less {
-    bool operator()(const Elem& a, const Elem& b) const;
-};
 
 void std_Sort_char_int64_NVFlex_printTimerInfo_6_compCharStar(Elem* first, Elem* last, int64_t count, Less pred);
 
@@ -1270,7 +1266,6 @@ struct TreeNode
     bool isSentinel;
 };
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 

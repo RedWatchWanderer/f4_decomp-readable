@@ -18,6 +18,9 @@
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
 #include "shared/Point3.h"
+#include "NiAVObject.h"
+#include "hknpCollisionTypes.h"
+#include "shared/CFilter.h"
 
 // @f4 0x140fb86c0
 namespace ns_GrenadeProjectile_lambda_3917b636_operator_call {
@@ -158,7 +161,6 @@ namespace ns_GrenadeProjectile_OnKill {
 
 // Private stand-ins until include/ has the types.
 
-class NiAVObject;
 
 // src: RTTI (BGSDecalGroup)
 class BGSDecalGroup
@@ -339,10 +341,6 @@ void GrenadeProjectile::OnKill()
 namespace ns_GrenadeProjectile_ReportCollision_hknpContactImpulseEvent {
 struct hknpBodyIdBaseDiscriminant;
 
-struct hknpBodyId : public hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant>
-{
-    hknpBodyId() {}
-};
 
 typedef hkUint32 hknpShapeKey;
 
@@ -603,13 +601,6 @@ void GrenadeProjectile::ReportCollision(const hknpContactImpulseEvent& arEvent, 
 
 // @f4 0x140fb94a0
 namespace ns_GrenadeProjectile_ReportCollision_Actor {
-// Collision filter info (layer, group and flags in one word).
-class CFilter {
-public:
-    CFilter();
-
-    uint32_t filter;
-};
 
 // 16-byte aligned point.
 class NiPoint3A {

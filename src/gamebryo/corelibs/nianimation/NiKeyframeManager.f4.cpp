@@ -8,6 +8,9 @@
 #include <new>
 #include "shared/NiTMapItem.h"
 #include "BSFixedString.h"
+#include "shared/BSStreamHeader.h"
+#include "NiObjectNET.h"
+#include "NiPointer.h"
 
 // @f4 0x141c3b1f0
 namespace ns_NiKeyframeManager_LoadBinary {
@@ -53,14 +56,6 @@ public:
     unsigned __int64 m_uiAbsoluteCurrentPos;
 };
 
-class BSStreamHeader {
-public:
-    unsigned int m_uiVersion;
-    char m_acAuthor[64];
-    char m_acProcessScript[64];
-    char m_acExportScript[64];
-    char m_acMaxFilePath[260];
-};
 
 class NiObjectGroup;
 class NiSearchPath;
@@ -134,7 +129,6 @@ public:
     char* m_pcName;
 };
 
-class NiObjectNET;
 
 class NiTimeController : public NiObject {
 public:
@@ -384,40 +378,6 @@ bool NiKeyframeManager::Add(const char* pcSequenceFile, const char* pcSequenceNa
 
 // @f4 0x141c3be70
 namespace ns_NiTStringTemplateMap_SetAt_NiPointer {
-// src: Gamebryo (NiPointer: an intrusive smart pointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(const NiPointer& arPointer) : m_pObject(arPointer.m_pObject)
-    {
-        T* pObject = m_pObject;
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& arPointer)
-    {
-        T* pOld = m_pObject;
-        T* pObject = arPointer.m_pObject;
-        if (pOld != pObject)
-        {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: Gamebryo (NiSequence)
 class NiSequence : public NiRefObject
@@ -503,29 +463,6 @@ public:
 	void DecRefCount() { unsigned int uiCount = _InterlockedDecrement((long*)&m_uiRefCount); if (!uiCount) DeleteThis(); }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer(T* apObject = 0) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-	NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { if (m_pObject) m_pObject->IncRefCount(); }
-	~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-	NiPointer& operator=(const NiPointer& arPtr)
-	{
-		T* pOld = m_pObject;
-		T* pNew = arPtr.m_pObject;
-		if (pOld != pNew)
-		{
-			if (pNew)
-				pNew->IncRefCount();
-			m_pObject = pNew;
-			if (pOld)
-				pOld->DecRefCount();
-		}
-		return *this;
-	}
-	T* m_pObject;
-};
 
 template <class T>
 class NiTPointerAllocator

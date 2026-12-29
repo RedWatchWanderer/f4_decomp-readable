@@ -7,6 +7,8 @@
 #include <new>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // @f4 0x1401cec80
 namespace ns_RemoveEditorMarkers {
@@ -186,8 +188,6 @@ public:
     NiTextKeyExtraData* textKeys;
 };
 
-class NiObjectNET;
-class NiAVObject;
 
 class NiControllerManager
 {

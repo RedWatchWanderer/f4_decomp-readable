@@ -244,12 +244,6 @@ struct hkcdRayCastResult
 	hkcdRayCastResult(Enum e) { m_value = e; }
 	explicit hkcdRayCastResult(int v) { m_value = (unsigned int)v; }   // src: hkcdRay.h:131-132
 };
-struct hkcdRay
-{
-	hkVector4f m_origin;   // 0x0
-	hkVector4f m_direction;   // 0x10
-	hkVector4f m_invDirection;   // 0x20
-};
 struct hkcdRayQueryFlags
 {
 	enum Enum {};

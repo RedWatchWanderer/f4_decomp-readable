@@ -1,11 +1,11 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include "Workshop_WorkshopMenuNode.h"
+#include "shared/BGSLocalizedString.h"
 
 class TESConditionItem;
 class ConstructibleItemArray;
 class BGSSoundDescriptorForm;
-class BGSLocalizedString;
 class TESDataHandler;
 
 // src: RTTI and the recipe's inherited sound component.

@@ -5,14 +5,12 @@
 #include "NiTransform.h"
 #include "NiPoint2.h"
 #include <emmintrin.h>
+#include "shared/NiColor.h"
 
 // @f4 0x1428a1670
 namespace ns_BSInstanceGroup_CullInstances_BSCuller {
 extern "C" float powf(float, float);
 
-struct NiColor {
-    float r, g, b;
-};
 struct BSLightingShaderMaterialBase {
     char materialBase[12];
     NiPoint2 kTexCoordOffset[2], kTexCoordScale[2];

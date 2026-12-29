@@ -21,6 +21,8 @@
 #include "shared/PoolBlock.h"
 #include "shared/PoolState.h"
 #include "shared/QueuedPromoteReferencesTask.h"
+#include "shared/IOTask.h"
+#include "shared/TreeNode.h"
 
 // @f4 0x14018b5e0
 namespace ns_BGSDynamicPersistenceManager_lambda_3917b636_operator_call {
@@ -190,12 +192,6 @@ public:
 
 extern Unknown* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
 
-// src: RTTI (IOTask)
-class IOTask
-{
-public:
-    virtual ~IOTask();
-};
 
 // src: RTTI (QueuedPromoteReferencesTask; IOTask first)
 class QueuedPromoteReferencesTask : public IOTask
@@ -1126,7 +1122,6 @@ uint32_t BSTArray_Add_QueuedDemote(DemoteArray* array, TESForm* aP0, void* aP1)
 
 // @f4 0x14018d400
 namespace ns_BSTBTreePolicy_ClearEachImpl_uint_BSTScrapSet {
-struct TreeNode;
 
 struct ListNode
 {
@@ -1550,7 +1545,6 @@ Obj* BSTArray_QueuedDemote_BSTArrayHeapAllocator_ctor(Obj* self)
 
 // @f4 0x14018dc20
 namespace ns_BSTArray_ctor_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAllocator_uint {
-class BSScrapArrayAllocator;
 
 template <typename T>
 struct BSTArrayAllocatorFunctor {
@@ -1850,16 +1844,6 @@ public:
     T* object;
 };
 
-// The block of a BSTArray taken from a thread's scrap heap.  src: PC_PDB_2019 (class name)
-class BSScrapArrayAllocator
-{
-public:
-    void Deallocate();
-
-    uint64_t unk00;
-    void* data;
-    uint32_t capacity;
-};
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 

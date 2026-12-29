@@ -8,6 +8,7 @@
 #include "shared/OwnedObject.h"
 #include "shared/PoolEntry.h"
 #include "shared/PoolOwner.h"
+#include "shared/ScatterEntry.h"
 
 // @f4 0x140c46a80
 namespace ns_PipboyThrottleManager_ctor {
@@ -892,12 +893,6 @@ void Table::BSTScatterTableBase_RemoveAtImpl_IPipboyThrottledValue(const uint32_
 
 // @f4 0x140c478b0
 namespace ns_BSTScatterTableKernel_SetAt_IPipboyThrottledValue_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

@@ -268,26 +268,6 @@ namespace hkMemUtil
     }
 }
 
-// src: Havok (hkArray: data, size, capacity and flags)
-template <class T>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    T& operator[](int i) { return m_data[i]; }
-
-    void removeAt(int index)
-    {
-        m_size--;
-        if (m_size != index) {
-            hkMemUtil::memCpyOneAligned<sizeof(T), 8>(m_data + index, m_data + m_size);
-        }
-    }
-
-    T* m_data;                  // 00
-    int m_size;                 // 08
-    int m_capacityAndFlags;     // 0C
-};
 
 // src: PC_PDB_2019 (hkPackfileData, Havok/Common/Serialize/Packfile/hkPackfileData.h; hkResource::Export)
 class hkPackfileData
@@ -457,14 +437,6 @@ bool hkPackfileData_finishedObjects(Object* apArg1)
 
 // @f4 0x14193fd30
 namespace ns_baseOrSameClass_hkPackfileData {
-class hkBool {
-public:
-    hkBool() : m_bool(0) {}
-    hkBool(bool b) : m_bool(b ? 1 : 0) {}
-    operator bool() const { return m_bool != 0; }
-private:
-    char m_bool;
-};
 
 class hkClass {
 public:
@@ -671,11 +643,6 @@ struct hkContainerHeapAllocator
     }
 };
 
-struct hkResult
-{
-    int m_enum;
-    hkResult& operator=(const hkResult&);
-};
 
 class hkArrayUtil
 {
@@ -692,15 +659,6 @@ struct Export
 };
 }
 
-template <class T>
-class hkArrayBase
-{
-protected:
-    enum { CAPACITY_MASK = 0x3fffffff };
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class T, class Allocator>
 class hkArray : public hkArrayBase<T>
@@ -766,11 +724,6 @@ struct hkContainerHeapAllocator
     }
 };
 
-struct hkResult
-{
-    int m_enum;
-    hkResult& operator=(const hkResult&);
-};
 
 class hkArrayUtil
 {
@@ -787,15 +740,6 @@ struct Import
 };
 }
 
-template <class T>
-class hkArrayBase
-{
-protected:
-    enum { CAPACITY_MASK = 0x3fffffff };
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class T, class Allocator>
 class hkArray : public hkArrayBase<T>
@@ -1161,7 +1105,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArrayBase_hkResource_Export_copyFromArray {
 class hkMemoryAllocator { public: virtual void v0(); };
 
-struct hkResult { int r; hkResult() : r(0) {} ~hkResult() throw() {} };
 struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator& a, void* arr, int n, int sz); };
 
 namespace hkTrait { template <int B> struct TraitBool {}; }
@@ -1217,7 +1160,6 @@ hkArrayBase<hkResource::Export>& hkArrayBase<hkResource::Export>::copyFromArray(
 namespace ns_hkArrayBase_hkResource_Import_copyFromArray {
 class hkMemoryAllocator { public: virtual void v0(); };
 
-struct hkResult { int r; hkResult() : r(0) {} ~hkResult() throw() {} };
 struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator& a, void* arr, int n, int sz); };
 
 namespace hkTrait { template <int B> struct TraitBool {}; }

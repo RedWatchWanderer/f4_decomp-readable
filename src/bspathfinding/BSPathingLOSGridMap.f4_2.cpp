@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "MemoryManager.h"
 
 // @f4 0x14251c770
 namespace ns_BSPathingLOSGrid_SetLocationSeen {
@@ -177,7 +178,6 @@ bool BSPathingStream_Trait_BSPathingLOSGrid_Read(void* owner, BSPathingLOSGrid**
 // @f4 0x14251ee20
 namespace ns_BSPathingStream_Trait_Read_BSPathingLOSGrid {
 class BSPathingLOSGrid;
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *apInstanceBuffer, unsigned *apuiInitFence);

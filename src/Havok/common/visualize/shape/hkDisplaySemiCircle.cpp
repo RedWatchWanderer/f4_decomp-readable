@@ -128,10 +128,6 @@ namespace ns_hkDisplaySemiCircle_getNormal {
 //
 // Returns the semi-circle's normal vector.
 
-class hkVector4f {
-public:
-    __m128 m_quad;   // +0x00
-};
 
 class hkDisplaySemiCircle {
 public:
@@ -151,10 +147,6 @@ hkVector4f hkDisplaySemiCircle::getNormal() const
 namespace ns_hkDisplaySemiCircle_getCenter {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
-struct hkVector4f
-{
-    __m128 values;
-};
 
 class hkDisplaySemiCircle
 {

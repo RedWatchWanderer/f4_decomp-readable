@@ -13,6 +13,7 @@
 #include "shared/HandleOwner.h"
 #include "shared/ManagedObject.h"
 #include "shared/Member20_Object.h"
+#include "shared/FixedLengthMemoryManagementPol.h"
 
 // @f4 0x14147f7e0
 namespace ns_BGSGameScriptWaitEventHandler_lambda_3763db3e_ctor {
@@ -685,9 +686,6 @@ public:
     const char* pData;
 };
 
-class FixedLengthMemoryManagementPol
-{
-};
 
 typedef BSStringT<char, 1024, FixedLengthMemoryManagementPol> ErrorText;
 

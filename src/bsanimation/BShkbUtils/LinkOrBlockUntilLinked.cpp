@@ -2,6 +2,12 @@
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "hkbGeneratorOutput.h"
+#include "shared/hkbVariableBounds.h"
+#include "shared/BSTSmallArrayHeapAllocatorCore.h"
+#include "shared/hkStringMapOperations.h"
+#include "shared/BSAnimationDBData.h"
+#include "hkbContext.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -29,10 +35,8 @@ public:
 class hkbBehaviorGraph;
 class hkbBehaviorGraphData;
 class hkbCharacterSetup;
-class hkbGeneratorOutput;
 class hkbRagdollDriver;
 class hkbRagdollInterface;
-struct hkbVariableBounds;
 
 // src: PDB 1.10.155 (class template BSTAtomicValue: member, CAS)
 template <class T>
@@ -155,23 +159,6 @@ struct LoadedBehavior
     BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCount> spLoadedBehavior;
 };
 
-// src: PDB 1.10.155 (base, the allocator core and its accessors, the size, 0x10)
-class BSTSmallArrayHeapAllocatorCore
-{
-public:
-    static void Initialize(BSTSmallArrayHeapAllocatorCore& arCore);
-
-    unsigned int QAllocSize() const { return uiAllocSize; }
-    void* QBuffer() { return uiUsingInternalBuffer ? Buffer.InternalA : Buffer.pExternal; }
-
-    unsigned int uiAllocSize : 31;
-    unsigned int uiUsingInternalBuffer : 1;
-    union
-    {
-        unsigned char InternalA[8];
-        void* pExternal;
-    } Buffer;
-};
 
 // src: PDB 1.10.155 (the allocator over its core; the buffer union view is not used here)
 template <unsigned int BufferBytes>
@@ -213,12 +200,6 @@ public:
     BSTSmallArray() {}
 };
 
-// src: PDB 1.10.155 (struct hkStringMapOperations: the size, 0x1)
-struct hkStringMapOperations
-{
-    unsigned int equal(unsigned __int64 aKeyA, unsigned __int64 aKeyB) const;
-    unsigned __int64 hash(unsigned __int64 aKey) const;
-};
 
 // src: PDB 1.10.155 (class template hkCachedHashMap: members, the constructor with its parameter, the destructor; the size, 0x18)
 template <class TOperations, class TAllocator>
@@ -254,7 +235,6 @@ public:
     hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator> m_nameToIdMap;
 };
 
-class BSAnimationDBData;
 
 namespace BShkbHkxDB
 {
@@ -339,7 +319,6 @@ namespace BSBehaviorGraphSwapUtils
     void OncePerLoadSetUpBehaviorGraphSwap(hkbCharacter& arCharacter);
 }
 
-class hkbContext;
 class hkbGenerator;
 class hkbModifier;
 class hkbClipGenerator;
@@ -414,12 +393,6 @@ namespace
                       hkbSymbolLinker& arhkbEventSymbolLinker, hkbSymbolLinker& arhkbCharacterPropertySymbolLinker);
 }
 
-// src: PDB 1.10.155 (struct hkbVariableBounds: members; the size, 0x8)
-struct hkbVariableBounds
-{
-    unsigned int m_min;
-    unsigned int m_max;
-};
 
 // src: PC_PDB_2019 0x141706d40 (function name, parameters and locals)
 namespace

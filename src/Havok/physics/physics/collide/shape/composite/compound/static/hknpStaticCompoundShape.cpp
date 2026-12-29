@@ -7,6 +7,7 @@
 #include "shared/Handler.h"
 #include "shared/HkReferencedObject.h"
 #include "shared/ThreadData.h"
+#include "havok_base.h"
 
 // @f4 0x141e14190
 namespace ns_hknpStaticCompoundShape_ctor_hkFinishLoadedObjectFlag {
@@ -120,12 +121,6 @@ namespace ns_hknpStaticCompoundShape_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
 struct hkMemoryRouter {
     char pad00[0x58];

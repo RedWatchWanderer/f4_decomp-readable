@@ -8,6 +8,16 @@
 #include "TESForm.h"
 #include <float.h>
 #include <intrin.h>
+#include "BSIntrusiveRefCounted.h"
+#include "NiPointer.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSNavmeshEdgeExtraInfo.h"
+#include "shared/TESChildCell.h"
+#include "BSNonReentrantSpinLock.h"
+#include "Setting.h"
+#include "BSPointerHandle.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1424dfe70
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -16,14 +26,6 @@ namespace ns_BreakNavmeshAlongCellBoundaries {
 
 extern float real_3f800000; // src: PDB 1.10.155 0x142c48d60
 
-// src: PDB 1.10.155 (base, IncRef and DecRef)
-struct BSIntrusiveRefCounted
-{
-    unsigned int IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
-
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155 (Acquire and Release with their parameter): the count is the object's reference-counted base
 template <class T>
@@ -58,70 +60,8 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the conversion and the dereference)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer();
-    NiPointer(T* apObject);
-    ~NiPointer();
 
-    operator T*() const;
-    T* operator->() const;
 
-    T* m_pObject;
-};
-
-// src: PDB 1.10.155 (class template BSTArrayIterator: the pointer member, the pointer constructor, the
-// destructor, the comparison, the dereference and the increment)
-template <class T>
-class BSTArrayIterator
-{
-    template <class TElement, class TArrayAllocator>
-    friend class BSTArray;
-
-public:
-    ~BSTArrayIterator() {}
-
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-protected:
-    BSTArrayIterator(T* apItem) : pCurrent(apItem) {}
-
-    T* pCurrent;
-};
-
-// src: PDB 1.10.155 (class template BSTArrayConstIterator: the pointer member, the pointer constructor, the
-// destructor, the comparison, the dereference and the increment)
-template <class T>
-class BSTArrayConstIterator
-{
-    template <class TElement, class TArrayAllocator>
-    friend class BSTArray;
-
-public:
-    ~BSTArrayConstIterator() {}
-
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-protected:
-    BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
-
-    const T* pCurrent;
-};
 
 // src: PDB 1.10.155 (class BSTArray over the kit's allocator and base: the constructor, the destructor, begin and end)
 template <class T, class TAllocator>
@@ -151,7 +91,6 @@ class BSPathingCell;
 class BSNavmeshInfo;
 class BSNavmeshCoverEdge;
 class BSNavmeshObstacleUndoData;
-struct BSNavmeshEdgeExtraInfo;
 struct BSNavmeshClosedDoorInfo;
 struct BSNavmeshTriangleDoorPortal;
 struct BSNavmeshWaypoint;
@@ -228,13 +167,6 @@ public:
     BSTArray<BSNavmeshWaypoint, BSTArrayHeapAllocator> WaypointsA;
 };
 
-// src: PDB 1.10.155 (the destructor, virtual slot 1, the size, 0x8)
-class TESChildCell
-{
-public:
-    virtual ~TESChildCell();
-    virtual TESObjectCELL* GetSaveParentCell() const = 0;
-};
 
 // src: PDB 1.10.155 (bases, the destructor, the constructor, the overrides declared, the size, 0x230)
 class NavMesh : public TESForm, public TESChildCell, public BSNavmesh
@@ -269,14 +201,9 @@ public:
     unsigned char unknown008[0x8];
 };
 
-class BSNonReentrantSpinLock;
-class GameSettingCollection;
 class TESWorldSpace;
-template <class TPointee, class THandleBase> class BSPointerHandle;
 template <class T0> class BSSimpleList;
 template <int I0, int I1> class BSUntypedPointerHandle;
-template <class T0> class SettingT;
-class TESObjectREFR;
 
 // src: PDB 1.10.155 (bases, the constructor, methods GetDataX and GetDataY, the member at its offset, static
 // members, the size, 0xf0, gaps named by their offset)

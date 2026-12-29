@@ -18,6 +18,10 @@
 #include "shared/CreatorObject.h"
 #include "shared/FactoryBase.h"
 #include "shared/MovementAgent.h"
+#include "BSPathingLocation.h"
+#include "BSFixedString.h"
+#include "MemoryManager.h"
+#include "Setting.h"
 
 // @f4 0x142548fc0
 namespace ns_MovementPlannerAgentNavmeshBounds_ctor {
@@ -598,18 +602,6 @@ void MovementPlannerAgentNavmeshBounds_LoadGame(MovementPlannerAgentNavmeshBound
 
 // @f4 0x142549890
 namespace ns_MovementPlannerAgentNavmeshBounds_RequestObstacleSet {
-// src: PDB 1.10.155
-struct BSPathingLocation
-{
-    NiPoint3 Location;
-    unsigned char pad0C[4];
-    const void* pNavMesh;
-    const void* pNavMeshes;
-    void* spCell;
-    unsigned short usTriangle;
-    unsigned char uiFlags;
-    unsigned char uiClientData;
-};
 
 // src: PDB 1.10.155
 struct IMovementState
@@ -806,16 +798,6 @@ public:
     NiPoint3 Location;
 };
 
-// The scrap-heap block of a BSScrapArray.
-class BSScrapArrayAllocator {
-public:
-    // BSScrapArrayAllocator::Deallocate
-    void Deallocate() throw();
-
-    void* pHeap;
-    void* data;
-    uint32_t capacity;
-};
 
 namespace {
 // Walks a polygon's edges and records whether the path from the closest point crosses one.
@@ -1191,10 +1173,8 @@ void* BSPathingStreamRead_ReadEnum_MovementPlannerAgentNavmeshBounds(Source* sou
 
 // @f4 0x14254a220
 namespace ns_AutoRegisterCreator_ctor_MovementPlannerAgentNavmeshBounds {
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class MovementAgent;
 class MovementPlannerAgentNavmeshBounds;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
@@ -1704,7 +1684,6 @@ BSContainer::ForEachResult CheckPathAgainstPolygonFunctor::operator()(const NiPo
 
 // @f4 0x14254a9d0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementPlannerAgentNavmeshBounds {
-class MovementAgent;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1739,13 +1718,11 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementPlannerAgentNavmeshBound
 // @f4 0x14254aa20
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementPlannerAgentNavmeshBounds {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementAgent;
 
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1773,13 +1750,11 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 // @f4 0x14254aa70
 namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementPlannerAgentNavmeshBounds {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementAgent;
 
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1806,7 +1781,6 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 
 // @f4 0x14254aac0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementPlannerAgentNavmeshBounds {
-class MovementAgent;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -2390,16 +2364,7 @@ void atexit_autoRegisterMovementPlannerAgentNavmeshBounds()
 
 // @f4 0x142c03a70
 namespace ns_atexit_fNavmeshBoundsActorRadiusMultiplierSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fNavmeshBoundsActorRadiusMultiplierSC;

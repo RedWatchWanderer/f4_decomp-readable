@@ -15,6 +15,10 @@
 #include <stdlib.h>
 #include <new>
 #include "shared/BSTIteratorBase.h"
+#include "NiPointer.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141b5a370
 namespace ns_ArchiveManager_OpenMasterArchives {
@@ -61,39 +65,6 @@ public:
     uint16_t slotFlags;          // +0x1e0
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(const NiPointer& arPointer) { return operator=(arPointer.m_pObject); }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    bool operator!() const { return m_pObject == 0; }
-
-    T* m_pObject;
-};
 
 bool     BSFile_ChangeBufferSize(Archive* archive, uint64_t size);
 
@@ -228,24 +199,6 @@ public:
     uint64_t unk170, unk178, unk180, unk188, unk190, unk198, unk1A0, unk1A8;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(const NiPointer& arOther) : m_pObject(arOther.m_pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class Archive : public BSFile, public NiRefObject {
 public:
@@ -261,22 +214,6 @@ public:
     uint64_t** pFileNameStringOffsets;
 };
 
-template <class T>
-class BSTArrayIterator : public BSTIteratorBase
-{
-public:
-    explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    T& operator*() const { return *pEntry; }
-    T* operator->() const { return pEntry; }
-    BSTArrayIterator& operator++()
-    {
-        ++pEntry;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pEntry != arOther.pEntry; }
-
-    T* pEntry;
-};
 
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -937,66 +874,7 @@ namespace ns_ArchiveManager_GetFileNameForSmallestFileInDirectory {
 class Archive;
 class BSDirectoryEntry;
 
-// src: PC_PDB_2019 (member layout)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    // Q14: the initializer's store is repeated after the count, as in the game's copies (verified form of 0x14075fae0)
-    NiPointer(const NiPointer& arPointer) : m_pObject(arPointer.m_pObject)
-    {
-        T* pObject = arPointer.m_pObject;
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOldObject)
-                pOldObject->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(const NiPointer& arPointer) { return *this = arPointer.m_pObject; }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-private:
-    T* m_pObject;
-};
-
-// src: PC_PDB_2019 (BSTArrayIterator<T>: a pointer to the current element)
-template <class T>
-class BSTArrayIterator : public BSTIteratorBase
-{
-public:
-    BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-    bool operator!=(const BSTArrayIterator& aIt) const { return pCurrent != aIt.pCurrent; }
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-    T* pCurrent;
-};
 
 // src: PC_PDB_2019 (the array over the shared BSTArray.h base types: begin, end)
 template <class T, class BlockAllocator>
@@ -1630,66 +1508,8 @@ public:
     unsigned __int64** pFileNameStringOffsets; // 0x258
 };
 
-// src: PDB 1.10.155 (NiPointer, 8 bytes)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
 
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject; // 0x00
-};
-
-// src: PDB 1.10.155 (BSTArrayConstIterator, 8 bytes)
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-    BSTArrayConstIterator(const BSTArrayConstIterator& aIt) : pCurrent(aIt.pCurrent) {}
-    ~BSTArrayConstIterator() {}
-
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-protected:
-    const T* pCurrent; // 0x00
-};
-
-// src: PDB 1.10.155 (BSTArrayIterator, 8 bytes)
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-public:
-    BSTArrayIterator(T* apCurrent) : BSTArrayConstIterator<T>(apCurrent) {}
-    BSTArrayIterator(const BSTArrayIterator& aIt) : BSTArrayConstIterator<T>(aIt) {}
-    ~BSTArrayIterator() {}
-
-    T& operator*() const { return const_cast<T&>(*this->pCurrent); }
-};
 
 // src: PDB 1.10.155 (BSTArray, 0x18 bytes)
 template <class T, class TAllocator>
@@ -1860,25 +1680,6 @@ struct z_stream_s {
 int inflateInit_2(z_stream_s* strm, const char* version, int stream_size);
 int inflateEnd_2(z_stream_s* strm);
 
-// A stream of bytes.  src: PC_PDB_2019 (class name); virtual order src: reasoned
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    virtual void VirtualSlot01();
-    virtual void VirtualSlot02();
-    virtual void VirtualSlot03();
-    virtual void VirtualSlot04();
-    // src: PC_PDB_2019 (bound name of the override)
-    virtual unsigned __int64 DoRead(void* apBuffer, unsigned __int64 auiBytes);
-    // Reads bytes and moves the position on.  src: reasoned
-    unsigned __int64 Read(void* apBuffer, unsigned __int64 auiBytes)
-    {
-        unsigned __int64 uiRead = DoRead(apBuffer, auiBytes);
-        uiAbsoluteCurrentPos += uiRead;
-        return uiRead;
-    }
-    unsigned __int64 uiAbsoluteCurrentPos;   // +08
-};
 class Archive;
 // A file inside an archive.  src: PC_PDB_2019 (class name); layout src: reasoned
 class ArchiveFile : public NiBinaryStream {
@@ -1961,13 +1762,6 @@ namespace ns_BSTArray_NiPointer_Archive_BSTArrayHeapAllocator_Insert_Archive_BST
 
 class Archive;
 
-// src: PDB 1.10.155 (member)
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 // The heap allocator's buffer accessors, which BSTArray.h declares, with the bodies of the game's own copies
 // (0x140011fe0, 0x1400248f0); the game's code inlines them.// src: PDB 1.10.155 (member, the constructors and the destructor with their parameters); the copy constructor

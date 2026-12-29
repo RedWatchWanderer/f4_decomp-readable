@@ -8,6 +8,7 @@
 #include "shared/IMenu.h"
 #include "shared/SWFToCodeFunctionHandler.h"
 #include "BSFixedString.h"
+#include "BSTEventSink.h"
 
 // @f4 0x14126a1a0
 namespace ns_CreditsMenu_ctor {
@@ -151,12 +152,6 @@ public:
     uint8_t pad90[0x50];
 };
 
-// A receiver of one kind of event.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 // The credits menu.  src: PC_PDB_2019 (class name and field names)
 class CreditsMenu : public GameMenuBase {

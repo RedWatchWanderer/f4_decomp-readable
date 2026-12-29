@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x140190b70
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -41,22 +42,6 @@ public:
   }
 };
 class BSInstanceTriShape : public NiRefObject {};
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  NiPointer() : m_pObject(0) {}
-  NiPointer &operator=(T *next) {
-    T *old = m_pObject;
-    if (old != next) {
-      if (next)
-        next->IncRefCount();
-      m_pObject = next;
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
-  }
-};
 class GrassModelKeyString : public BSFixedString {
 public:
   GrassModelKeyString() { BSFixedString_ctor(this); }

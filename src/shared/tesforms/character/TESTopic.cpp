@@ -39,6 +39,9 @@
 #include "shared/ScatterTable.h"
 #include "shared/TableEntry.h"
 #include "shared/ValueChainNode.h"
+#include "TESObjectREFR.h"
+#include "CHUNK_ID.h"
+#include "shared/TESCondition.h"
 
 // @f4 0x140618860
 namespace ns_TESTopic_lambda_3917b636_operator_call {
@@ -1114,71 +1117,9 @@ namespace ns_TESTopic_CompareTopics {
 // src: PC_PDB_2019 0x140619db0
 // TESTopic layout and virtual slots (0-58) from PC_PDB_2019 (BaseFormComponent 0-6, TESForm 7-58).
 
-struct TESFile; struct TESForm; struct BGSSaveFormBuffer; struct BGSLoadFormBuffer; struct TBO_InstanceData;
-struct TESObjectREFR; struct BSFixedString; struct FORM; struct FORM_GROUP; struct CHUNK_ID;
+struct TESFile; struct BGSSaveFormBuffer; struct BGSLoadFormBuffer; struct TBO_InstanceData;
+struct FORM; struct FORM_GROUP; 
 
-
-struct TESForm : BaseFormComponent
-{
-    virtual void InitializeData() {}
-    virtual void ClearData() {}
-    virtual bool Load(TESFile*) { return false; }
-    virtual bool LoadPartial(TESFile*) { return false; }
-    virtual bool LoadEdit(TESFile*) { return false; }
-    virtual TESForm* CreateDuplicateForm(bool, void*) { return 0; }
-    virtual bool AddChange(int) { return false; }
-    virtual void RemoveChange(int) {}
-    virtual bool FindInFileFast(TESFile*) { return false; }
-    virtual bool CheckSaveGame(BGSSaveFormBuffer*) { return false; }
-    virtual void SaveGame(BGSSaveFormBuffer*) {}
-    virtual void LoadGame(BGSLoadFormBuffer*) {}
-    virtual void InitLoadGame(BGSLoadFormBuffer*) {}
-    virtual void FinishLoadGame(BGSLoadFormBuffer*) {}
-    virtual void Revert(BGSLoadFormBuffer*) {}
-    virtual void InitItemImpl() {}
-    virtual TESFile* GetRevertFile() { return 0; }
-    virtual TESFile* GetDescriptionOwnerFile() { return 0; }
-    virtual int GetSavedFormType() { return 0; }
-    virtual void GetFormDetailedString(char*, unsigned int) {}
-    virtual bool GetKnown() { return false; }
-    virtual bool GetRandomAnim() { return false; }
-    virtual bool GetPlayable(const TBO_InstanceData*) { return false; }
-    virtual bool IsHeadingMarker() { return false; }
-    virtual bool IsHeadtrackMarker() { return false; }
-    virtual bool GetDangerous() { return false; }
-    virtual bool QHasCurrents() { return false; }
-    virtual bool GetObstacle() { return false; }
-    virtual bool QIsLODLandObject() { return false; }
-    virtual bool GetOnLocalMap() { return false; }
-    virtual bool GetMustUpdate() { return false; }
-    virtual void SetOnLocalMap(bool) {}
-    virtual bool GetIgnoredBySandbox() { return false; }
-    virtual void SetDelete(bool) {}
-    virtual void SetAltered(bool) {}
-    virtual void SaveObjectBound() {}
-    virtual void LoadObjectBound(TESFile*) {}
-    virtual void SavePreviewTransform(unsigned int) {}
-    virtual void LoadPreviewTransform(TESFile*) {}
-    virtual bool IsBoundObject() { return false; }
-    virtual bool IsObject() { return false; }
-    virtual bool IsMagicItem() { return false; }
-    virtual bool IsWater() { return false; }
-    virtual TESObjectREFR* IsReference() { return 0; }
-    virtual const TESObjectREFR* IsReference() const { return 0; }
-    virtual unsigned int GetRefCount() { return 0; }
-    virtual const char* GetTextForParsedSubTag(const BSFixedString&) { return 0; }
-    virtual void Copy(TESForm*) {}
-    virtual bool BelongsInGroup(FORM*, bool, bool) { return false; }
-    virtual void CreateGroupData(FORM*, FORM_GROUP*) {}
-    virtual unsigned int GetFormEditorIDLength() { return 0; }
-    virtual const char* GetFormEditorID() { return 0; }
-
-    void* SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 struct TESFullName : BaseFormComponent
 {
@@ -1278,8 +1219,6 @@ void TESTopic_GetMatchingInfo_bool(unsigned __int64 auiArg0, unsigned __int64 au
 
 // @f4 0x14061a820
 namespace ns_TESTopic_GetMatchingInfo_TESTopicInfo {
-class TESCondition;
-class TESObjectREFR;
 class TESQuest;
 class TESTopic;
 class TESTopicInfo;
@@ -4086,11 +4025,6 @@ uintptr_t BSTScatterTableKernel_Remove_TESTopic_BSTScatterTableDefaultKVStorage(
 
 // @f4 0x14061e920
 namespace ns_BSSimpleList_TESTopic_RemoveAll {
-struct ListNode
-{
-    void* item;
-    ListNode* next;
-};
 
 struct ItemList
 {

@@ -1,4 +1,6 @@
 #include "f4_common.h"
+#include "TESForm.h"
+#include "TESObjectREFR.h"
 typedef uint64_t vfunc_t(...);
 
 class AIProcess;
@@ -9,8 +11,6 @@ enum PTYPE {};
 class PackageLocation;
 class PackageTarget;
 class PlayerCharacter;
-class TESForm;
-class TESObjectREFR;
 class TESPackage;
 int BSsprintf(char *, unsigned __int64, char const *, ...);
 unsigned char * InitializeFields0And8And10(unsigned char *);

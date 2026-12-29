@@ -17,6 +17,9 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/TwoPointers.h"
+#include "shared/HandleManager.h"
+#include "BSPointerHandle.h"
+#include "shared/TESDataHandler.h"
 
 // @f4 0x140f53b30
 namespace ns_FleePackage_lambda_3763db3e_ctor {
@@ -212,18 +215,6 @@ void FleePackage_AddAvoidedRef(Object* apArg1)
 
 // @f4 0x140f54d50
 namespace ns_FleePackage_RemoveAvoidedRef {
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    volatile long uiFormRefCount;
-
-    void DecRefCount() {
-        if (((_InterlockedExchangeAdd(&uiFormRefCount, -1) - 1) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 class TESObjectREFR {
 public:
@@ -252,14 +243,7 @@ public:
     void SetInvalid() { m_handle = 0; }
 };
 
-class HandleManager;
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() : Handle() {}
-    BSPointerHandle(const BSPointerHandle& rhs) : Handle(rhs) {}
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -364,7 +348,6 @@ class Actor : public TESObjectREFR
 {
 };
 
-class HandleManager;
 
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
@@ -391,7 +374,6 @@ public:
     static BSPointerHandle<T> CreateHandle(T* apObject);
 };
 
-class TESDataHandler;
 
 void TESDataHandler_EnumReferencesCloseToRef(TESDataHandler* apDataHandler, TESObjectREFR* apRef, float afSearchRadius,
                    const TESObjectREFR::NiPoint3* apCenter, float afRadius,
@@ -1276,14 +1258,6 @@ int FleePackage_lambda_9781e8c8_operator_call(void* apArg1)
 
 // @f4 0x140f560b0
 namespace ns_FleePackage_lambda_528704a5_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 

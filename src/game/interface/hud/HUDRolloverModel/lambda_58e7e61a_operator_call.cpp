@@ -4,7 +4,6 @@
 // src: PC_PDB_2019 0x140abbd60
 // Game/Interface/HUD/HUDRolloverModel.cpp: lambda that picks the rollover's display name.
 
-class GameSettingCollection;
 extern SettingT<GameSettingCollection> sHUDDrink;
 
 class TESObjectREFR

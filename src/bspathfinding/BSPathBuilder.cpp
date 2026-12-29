@@ -14,6 +14,11 @@
 #include "shared/ArrayCount.h"
 #include "shared/IPathBuilder.h"
 #include "shared/InitializedOwner.h"
+#include "Setting.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/MovementMessage.h"
+#include "shared/IPathBuilderTracker.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1425203f0
 namespace ns_CheckLineOfSightFilterMisc_CanCrossEdge {
@@ -377,10 +382,7 @@ bool BSPathBuilder_CheckSearchFinished(const BSPathBuilder*)
 namespace ns_BSPathBuilder_UpdateDetailedPath {
 class BSNavmeshInfo;
 class BSPathingCell;
-class BSPathingRequest;
-class MovementMessage;
 class ScrapHeap;
-class IPathBuilderTracker;
 template<class T> class BSTArray;
 class BSPathingLocation {
 public:
@@ -678,12 +680,6 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 
 struct BSPathingLocation
 {
@@ -912,20 +908,8 @@ checkCurrent:
 namespace ns_BSPathBuilder_GetStartLocation {
 class BSNavmeshInfo;
 class BSPathingCell;
-class BSPathingRequest;
-class MovementMessage;
 class ScrapHeap;
 class MovementLog;
-template<class T> class BSTArray;
-class BSPathingLocation {
-public:
-    NiPoint3 Location;
-    const BSNavmeshInfo* pNavMesh;
-    const BSTArray<const BSNavmeshInfo*>* pNavMeshes;
-    BSPathingCell* spCell;
-    unsigned short usTriangle;
-    unsigned char uiFlags, uiClientData;
-};
 class BSVirtualPathingNode {
 public:
     BSPathingLocation Location;
@@ -1005,13 +989,6 @@ tryCurrent:
 
 // @f4 0x1425253f0
 namespace ns_BSPathBuilder_GetEndLocation {
-class BSPathingLocation {
-public:
-  NiPoint3 Location;
-  void *pNavMesh, *pNavMeshes, *spCell;
-  unsigned short usTriangle;
-  unsigned char uiFlags, uiClientData;
-};
 class BSVirtualPathingNode {
 public:
   BSPathingLocation Location;
@@ -1038,7 +1015,6 @@ struct BSPathingSolution {
     return ~0u;
   }
 };
-class BSPathingRequest;
 struct PathLog;
 extern PathLog *BSPathingRequest_GetPathBuilderTracker(BSPathingRequest *);
 extern PathLog *BSTSingletonImplicit_NullPathBuilderTracker_QInstance();
@@ -1118,7 +1094,6 @@ struct CheckLineOfSightFilter {
 };
 
 struct BSNavmeshFlagFilters;
-struct BSPathingLocation;
 
 // Adapts the triangle flag filters of a request for the line of sight test.  src: PDB 1.10.155
 struct CheckLineOfSightTriangleFlagFiltersAdapter : CheckLineOfSightFilter {
@@ -2813,7 +2788,6 @@ void BSTScatterTableBase_dtor_BSNavmesh(HashMap* map)
 // @f4 0x142528e00
 namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_BSPathingRequest {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -2958,14 +2932,6 @@ void* BSPathBuilder_ApplyMeanderSettings_NodeLocationData_scalar_deleting_dtor(v
 
 // @f4 0x142528fe0
 namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Add_BSPathBuilder {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -3708,14 +3674,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSNavmesh(void* rcx, uint6
 
 // @f4 0x142529b00
 namespace ns_BSTArray_InitialReserve_BSPathBuilder {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -3737,13 +3695,6 @@ void Array::BSTArray_InitialReserve_BSPathBuilder(uint32_t count)
 
 // @f4 0x142529b40
 namespace ns_BSTArray_int_BSScrapArrayAllocator_InitialSetup {
-class BSScrapArrayAllocator
-{
-public:
-    void *data;
-    uint64_t capacity;
-    void *heap;
-};
 
 struct ScrapArray
 {
@@ -4163,15 +4114,7 @@ void init_autoRegisterPathBuilderBSPathingRequest()
 
 // @f4 0x142b3b950
 namespace ns_init_bCreateDebugInfo {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -4195,15 +4138,7 @@ void InitINISetting_bCreateDebugInfo_Pathfinding()
 
 // @f4 0x142b3b9b0
 namespace ns_init_bUseRayCasts {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -4227,15 +4162,7 @@ void InitINISetting_bUseRayCasts_Pathfinding()
 
 // @f4 0x142b3ba10
 namespace ns_init_bUseStraightLineCheckFirst {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -4259,15 +4186,7 @@ void InitINISetting_bUseStraightLineCheckFirst_Pathfinding()
 
 // @f4 0x142b3ba70
 namespace ns_init_bUseTangentSmoothingSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -4324,15 +4243,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BSPathBuilder()
 
 // @f4 0x142b3bb30
 namespace ns_init_uSmallNavmeshInfoPathSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -4369,16 +4280,7 @@ void atexit_autoRegisterPathBuilderBSPathingRequest()
 
 // @f4 0x142c02d00
 namespace ns_atexit_bCreateDebugInfo {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bCreateDebugInfo;
@@ -4398,16 +4300,7 @@ void DestroyINISetting_bCreateDebugInfo_Pathfinding()
 
 // @f4 0x142c02d40
 namespace ns_atexit_bUseRayCasts {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bUseRayCasts;
@@ -4427,16 +4320,7 @@ void DestroyINISetting_bUseRayCasts_Pathfinding()
 
 // @f4 0x142c02d80
 namespace ns_atexit_bUseStraightLineCheckFirst {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bUseStraightLineCheckFirst;
@@ -4456,16 +4340,7 @@ void DestroyINISetting_bUseStraightLineCheckFirst_Pathfinding()
 
 // @f4 0x142c02dc0
 namespace ns_atexit_bUseTangentSmoothingSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bUseTangentSmoothingSC;
@@ -4485,16 +4360,7 @@ void DestroyINISetting_bUseTangentSmoothing_Pathfinding()
 
 // @f4 0x142c02e00
 namespace ns_atexit_uSmallNavmeshInfoPathSC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* uSmallNavmeshInfoPathSC;

@@ -4,6 +4,8 @@
 #include "BSSimpleList.h"
 #include <new>
 #include <intrin.h>
+#include "shared/BGSSaveLoadBuffer.h"
+#include "BSHandleRefObject.h"
 
 class BGSSaveLoadStatsMap;
 class BGSSaveLoadFormInfo;
@@ -46,10 +48,6 @@ struct ReferenceInitialData {
     unsigned __int64 data[6];
 };
 
-class BGSSaveLoadBuffer {
-public:
-    char* pBuffer;
-};
 
 class BGSSaveGameBuffer {
 public:
@@ -519,12 +517,6 @@ public:
     void SetPersistentCell(TESObjectCELL* apCell);
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    long uiRefCount;
-};
 
 template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
 public:

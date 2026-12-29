@@ -6,6 +6,7 @@
 #include "f4_common.h"
 #include <new.h>
 #include "hkPlanarPrelude.h"
+#include "shared/hknpShapeKeyPath.h"
 
 extern "C" const __m128i hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint64;
 extern "C" const __m128i hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint;
@@ -319,12 +320,6 @@ public:
     int m_numConvexShapes;
 };
 
-// src: PDB 1.10.155 (hknpShapeKeyPath)
-struct hknpShapeKeyPath
-{
-    hkUint32 m_key;
-    int m_size;
-};
 
 namespace hkcdStaticTree
 {

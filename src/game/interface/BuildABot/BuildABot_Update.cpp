@@ -3,6 +3,7 @@
 #include "BSPointerHandle.h"
 #include <intrin.h>
 #include <math.h>
+#include "BSExtraData.h"
 
 // Smart pointer of the engine (not in the kit). The assignment reads the old pointer inside the inequality test:
 // that order is what makes the resolver body below EQUAL at its own address.
@@ -128,7 +129,6 @@ inline bool GetAnimationGraphManager(IAnimationGraphManagerHolder *apHolder, Ani
   return reinterpret_cast<Fn>((*reinterpret_cast<void **const *>(apHolder))[0x20 / 8])(apHolder, arOut);
 }
 
-class BSExtraData;
 class ExtraDataList;
 class BSInputEventQueue;
 class BSInputEventReceiver;

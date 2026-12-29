@@ -16,6 +16,7 @@
 #include "shared/ScatterEntry.h"
 #include "shared/ScatterTable.h"
 #include "shared/TableEntry.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
 
 // @f4 0x142515090
 namespace ns_BSPrecomputedNavmeshInfoPathMap_ctor {
@@ -127,7 +128,6 @@ public:
 };
 
 class BSNavmeshInfo;
-struct BSTScatterTableDefaultKVStorage;
 
 // src: PC_PDB_2019 (BSTScatterTableDefaultHashPolicy<Key>)
 template <class Key>
@@ -435,12 +435,6 @@ struct DoorPtr {
         if (other.ptr) _InterlockedIncrement(&other.ptr->refs);
     }
     ~DoorPtr() throw() { Door* door = ptr; if (door && !_InterlockedDecrement(&door->refs)) delete door; }
-};
-class BSScrapArrayAllocator {
-public:
-    void* heap;
-    void* data;
-    unsigned capacity;
 };
 extern void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator*) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase*) throw();

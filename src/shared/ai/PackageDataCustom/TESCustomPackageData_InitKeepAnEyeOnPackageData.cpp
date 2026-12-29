@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "shared/BSIntToType.h"
 
 // src: PC_PDB_2019 0x1407207b0 (function name and the parameters)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -13,7 +14,6 @@ class BGSPackageDataList;
 class BGSPackageDataValidationContext;
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
-class BSFixedString;
 class IAIWorldLocation;
 class PACK_TARG_FILE;
 class PACK_TARG_FILE_ALT;
@@ -95,11 +95,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 }
 
-// src: PDB 1.10.155 (struct template BSIntToType)
-template <int TypeValue>
-struct BSIntToType
-{
-};
 
 namespace BSCRC32
 {

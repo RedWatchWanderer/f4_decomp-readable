@@ -25,6 +25,16 @@
 #include "shared/IMenu.h"
 #include "shared/NiRect.h"
 #include "shared/SWFToCodeFunctionHandler.h"
+#include "shared/NiColor.h"
+#include "shared/BSGFxShaderFXTarget.h"
+#include "BSTEventSink.h"
+#include "TESObjectREFR.h"
+#include "AIProcess.h"
+#include "shared/NiColorA.h"
+#include "BSExtraData.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x14125a720
 #pragma push_macro("SF_INLINE")
@@ -219,23 +229,7 @@ enum BackgroundColorTypes {
     kBackgroundColor_Normal = 0,
     kBackgroundColor_HUD = 1,
 };
-// A colour.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class NiColor {
-public:
-    NiColor(float r, float g, float b) : r(r), g(g), b(b) {}
-    float r;
-    float g;
-    float b;
-};
 
-// A display object drawn with the game's shader effects.  src: PC_PDB_2019 (class name)
-class BSGFxShaderFXTarget {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void CreateAndSetFiltersToHUD(HUDColorTypes type, float alpha);
-    void EnableShadedBackground(BackgroundColorTypes type, float alpha);
-    void EnableShadedBackground(const NiColor& color, float alpha);
-};
 
 // A movie object the game holds.  src: PC_PDB_2019 (class name)
 class BSGFxObject {
@@ -340,12 +334,6 @@ public:
     uint8_t pad90[0x50];
 };
 
-// A receiver of one kind of event.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
@@ -436,7 +424,6 @@ private:
     unsigned int m_oldContext;
 };
 
-class TESObjectREFR;
 
 // An untyped reference handle: an index and an age packed into 32 bits.
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
@@ -959,14 +946,11 @@ void Console::ToggleOpenConsole() {
 
 // @f4 0x14125c670
 namespace ns_Console_DisplayRef {
-class AIProcess;
-class NiColorA;
 class PlayerCharacter;
 class TESObjectCELL;
 class TESKey;
 struct DoorTeleportData;
 struct REFR_LOCK;
-struct BSExtraData;
 
 extern const char str_NONE[];
 extern const char str_Locked[];
@@ -1039,11 +1023,6 @@ template<class T> struct BSTSmartPointer {
     T* get() const { return pPtr; }
     T* operator->() const { return pPtr; }
 };
-struct BSExtraData {
-    virtual ~BSExtraData();
-    BSExtraData* next;
-    unsigned short flags;
-};
 struct ExtraTimeLeft : BSExtraData {
     float fTime;
 };
@@ -1052,14 +1031,6 @@ struct ExtraPromotedRef : BSExtraData {
     PromotedRefOwners owners;
 };
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     const BSTSmartPointer<ExtraDataList>& GetExtraList() const { return spExtraList; }
@@ -1392,37 +1363,7 @@ class BSPointerHandle : public H
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-private:
-    T* m_pObject;
-};
-
-class NiAVObject;
 
 class NiColorA
 {
@@ -1515,7 +1456,6 @@ public:
 
 bool TESObjectREFR_GetRefPersists(const TESObjectREFR* apRef);   // TESObjectREFR::GetPersistFlagValue
 
-class HandleManager;
 struct HandleEntry
 {
     unsigned int uiBits;          // +0x00 age bits and the in-use bit, as in a handle
@@ -1619,14 +1559,7 @@ private:
 }
 
 class BSGFxFunctionHandler : public Scaleform::GFx::FunctionHandler {};
-class SWFToCodeFunctionHandler : public BSGFxFunctionHandler {};
 
-class BSInputEventUser
-{
-public:
-    virtual ~BSInputEventUser();
-    bool bInputEventHandlingEnabled;
-};
 
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser
 {
@@ -2350,14 +2283,7 @@ namespace ns_RemoveAllEqual_TESObjectREFR {
 // src: PDB 1.10.155 0x141260c10 (the instantiation, its parameters and the local)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and layout of the stand-in types; untouched ranges are gaps named by their offset)
 
-class HandleManager;
 
-// src: PDB 1.10.155 (bases; the size, 0x110)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    uint8_t unknown030[0xe0];
-};
 
 // src: PDB 1.10.155 (member, the constructors, the destructor, the conversion and the dereference)
 template <class T>

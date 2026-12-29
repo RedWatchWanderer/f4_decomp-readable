@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "NiTransform.h"
+#include "NiExtraData.h"
 
 // @f4 0x14281cea0
 namespace ns_BSShaderUtil_GenerateWorldSpaceProjectionFromWorldSpaceVector {
@@ -165,7 +166,6 @@ public:
 };
 
 class NiTimeController;
-class NiExtraData;
 class NiNode;
 class NiCollisionObject;
 class NiCamera;

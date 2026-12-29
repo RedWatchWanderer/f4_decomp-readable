@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "hkAabb16.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x14179f0b0
 namespace ns_hkArray_BuildWorkStruct_hkContainerTempAllocator_reserve {
@@ -20,13 +21,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[24];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {
@@ -91,10 +85,6 @@ HashSlotCopy* hkArray_hknpBodyId_hkContainerTempAllocator_reserve(HashTableCopy*
 // @f4 0x14179f280
 namespace ns_hkArray_int_hkContainerTempAllocator_setSize {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -104,13 +94,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[4];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {
@@ -134,10 +117,6 @@ void hkArray<Elem, LocalAlloc>::setSize(int n) {
 // @f4 0x14179f2e0
 namespace ns_hkArray_setSize_hknpHybridAabbTree_Node_hkContainerTempAllocator {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -147,13 +126,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[8];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {
@@ -177,10 +149,6 @@ void hkArray<Elem, LocalAlloc>::setSize(int n) {
 // @f4 0x14179f340
 namespace ns_hkArray_setSize_TraverseHelper {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -190,13 +158,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[20];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {
@@ -220,10 +181,6 @@ void hkArray<Elem, LocalAlloc>::setSize(int n) {
 // @f4 0x14179f3a0
 namespace ns_hkArray_hkRadixSort_SortData32_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -233,13 +190,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[8];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {
@@ -319,8 +269,6 @@ struct hkIntSpaceUtil {
     }
 };
 typedef hkHandle<unsigned short, 0xffff, struct hknpMaterialIdDiscriminant> hknpMaterialId;
-struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {};
-class hknpShape;
 class hknpBody {
   public:
     hkTransformf m_transform;
@@ -419,12 +367,6 @@ class hknpCollisionQueryCollector : public hkBaseObject {
 public:
     int m_hints;
     hkSimdFloat32 m_earlyOutThreshold;
-};
-class hknpShape : public hkReferencedObject {
-  public:
-    unsigned short m_flags;
-    unsigned char m_numShapeKeyBits, m_dispatchType;
-    float m_convexRadius;
 };
 class hknpCollisionQueryDispatcherBase {
 public:

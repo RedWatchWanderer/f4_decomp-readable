@@ -12,6 +12,7 @@
 #include "MemoryManager.h"
 #include "Actor.h"
 #include "AITimer.h"
+#include "shared/CombatBlackboardKey.h"
 
 template <class T> class NiPointer {
 public:
@@ -91,7 +92,6 @@ public:
   char data[0x1b0];
   float fMaxRange, fOptimalMinRange, fOptimalMaxRange;
 };
-template<class T> class CombatBlackboardKey;
 class CombatBlackboard {
 public:
   template<class T> void Set(const CombatBlackboardKey<T> &, const T &);

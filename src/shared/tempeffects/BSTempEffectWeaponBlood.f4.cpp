@@ -4,10 +4,14 @@
 #include <new>
 #include <string.h>
 #include "Setting.h"
+#include "MemoryManager.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x140738ec0
 namespace ns_BSTempEffectWeaponBlood_GetEffectForWeapon {
-class MemoryManager;
 extern __declspec(thread) unsigned etMemContextS;
 
 struct MemoryContext {
@@ -16,7 +20,6 @@ struct MemoryContext {
   __forceinline ~MemoryContext() { etMemContextS = previous; }
 };
 
-class NiAVObject;
 
 class BSTempEffectWeaponBlood {
 public:
@@ -31,38 +34,6 @@ public:
   static BSTempEffectWeaponBlood *GetEffectForWeapon(NiAVObject *apWeapon3D);
 };
 
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  __forceinline NiPointer() : m_pObject(0) {}
-  __forceinline ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  __forceinline NiPointer &operator=(T *value) {
-    if (m_pObject != value)
-      Assign(value);
-    return *this;
-  }
-  __forceinline void Assign(T *value) {
-    if (value)
-      value->IncRefCount();
-    T *old = m_pObject;
-    m_pObject = value;
-    if (old)
-      old->DecRefCount();
-  }
-  __forceinline NiPointer &operator=(const NiPointer &other) {
-    if (m_pObject != other.m_pObject)
-      Assign(other.m_pObject);
-    return *this;
-  }
-  __forceinline operator T *() const { return m_pObject; }
-  __forceinline NiPointer(const NiPointer &other) : m_pObject(other.m_pObject) {
-    if (m_pObject)
-      m_pObject->IncRefCount();
-  }
-};
 
 extern void BSCRC32_GenerateCRC_uint64(unsigned int &aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
@@ -72,9 +43,7 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern BSTempEffectWeaponBlood *BSTempEffectWeaponBlood_ctor(void *self, float afBloodAmount, NiAVObject *apWeapon3D);
 
 
-struct BSTScatterTableDefaultKVStorage {};
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
-template <class E> struct BSTScatterTableHeapAllocator {};
 template <class K, class V, class S> struct BSTScatterTableEntry {
   K key;
   V value;

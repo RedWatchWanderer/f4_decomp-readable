@@ -9,6 +9,8 @@
 #include "Setting.h"
 #include "Actor.h"
 #include "AIProcess.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BSTArrayIteratorBase.h"
 
 class TBO_InstanceData : public BSIntrusiveRefCounted {
 public:
@@ -41,10 +43,6 @@ public:
   static BGSEquipType *GetFormAsEquipType(TESForm *apForm);
   virtual BGSEquipSlot *GetEquipSlot(const TBO_InstanceData *apData) const;
 };
-class BGSEquipIndex {
-public:
-  unsigned int uiIndex;
-};
 
 class TESRace {
 public:
@@ -70,10 +68,6 @@ public:
 namespace BSContainer {
 enum ForEachResult { Stop, Continue };
 }
-class BSTArrayIteratorBase {
-public:
-  ~BSTArrayIteratorBase() {}
-};
 template <class T> class BSTArrayIterator : public BSTArrayIteratorBase {
 public:
   T *current;

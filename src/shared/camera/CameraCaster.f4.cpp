@@ -10,6 +10,9 @@
 #include "Actor.h"
 #include "AIProcess.h"
 #include "Setting.h"
+#include "hknpCollisionTypes.h"
+#include "hkcdRay.h"
+#include "shared/hknpCollisionQueryContext.h"
 
 // @f4 0x140823860
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
@@ -33,7 +36,6 @@ static __forceinline void f4_copyTrans64(NiTransform& d, const NiTransform& s)
 }
 
 // Private stand-ins for the engine and hknp types the camera query touches (layouts from the 2019 PDB).
-class hknpBody;
 class hknpCollisionFilter;
 class hknpShapeKeyMask;
 class hknpShapeTagCodec;
@@ -970,26 +972,13 @@ namespace ns_hknpCastShapeFuncs_shapeCastFlipped_hknpCompressedMeshShape_CameraC
 // hknpCompressedMeshShape (src: PC_PDB_2019 0x14022fcb0). It sits in an anonymous namespace, so it keeps its FUN_ name.
 // It casts the target shape against the query shape instead, then flips the hits back for the caller's collectors.
 
-class hknpShape;
-class hknpBody;
-class hknpTriangleShape;
 class hknpCollisionFilter;
 struct hknpCollisionResult;
 
-// src: Havok 2014.1.0 SDK, Geometry/Internal/Types/hkcdRay.h (its data members)
-struct hkcdRay
-{
-    hkVector4f m_origin;
-    hkVector4f m_direction;
-    hkVector4f m_invDirection;
-};
 
 // Private stand-ins until include/ has these types.
 // src: PDB 1.10.155 (member layout)
 struct hknpMaterialIdBaseDiscriminant {};
-struct hknpMaterialId : public hkHandle<unsigned short, 0xFFFF, hknpMaterialIdBaseDiscriminant>
-{
-};
 
 struct hknpQueryFilterData
 {
@@ -1023,13 +1012,6 @@ struct hknpShapeQueryInfo
     uint8_t unknown028[0x38];
 };
 
-struct hknpCollisionQueryContext
-{
-    uint8_t unknown000[0x10];
-    hknpTriangleShape* m_queryTriangle;
-    hknpTriangleShape* m_targetTriangle;
-    uint8_t unknown020[0x8];
-};
 
 class hknpCollisionQueryCollector : public hkBaseObject
 {
@@ -1148,7 +1130,6 @@ void hknpCastShapeFuncs_shapeCastFlipped_hknpCompressedMeshShape_CameraCaster(hk
 
 // @f4 0x140827d80
 namespace ns_hknpCastShapeFuncs_shapeCastFlipped_hknpDynamicCompoundShape_CameraCaster {
-class hknpBody;
 class hknpCollisionFilter;
 class hknpCollisionQueryDispatcherBase;
 class hknpShape;
@@ -1166,9 +1147,6 @@ struct hknpCollisionQueryContext
     unsigned int m_externallyAllocatedTriangles;
 };
 
-struct hknpMaterialId : hkHandle<hkUint16, 0x7fff, hknpMaterialId>
-{
-};
 
 struct hknpQueryFilterData
 {
@@ -1199,12 +1177,6 @@ struct hknpCollisionQuery
     hkPadSpu<hkUint8> m_levelOfDetail;
 };
 
-struct hkcdRay
-{
-    hkVector4f m_origin;
-    hkVector4f m_direction;
-    hkVector4f m_invDirection;
-};
 
 struct hknpShapeCastQuery : hknpCollisionQuery
 {
@@ -1349,7 +1321,6 @@ template void shapeCastFlipped<&castShapeFunc<hknpDynamicCompoundShape> >(hknpCo
 
 // @f4 0x140827fa0
 namespace ns_hknpCastShapeFuncs_shapeCastFlipped_hknpExternMeshShape_CameraCaster {
-class hknpBody;
 class hknpCollisionFilter;
 class hknpCollisionQueryDispatcherBase;
 class hknpShape;
@@ -1367,9 +1338,6 @@ struct hknpCollisionQueryContext
     unsigned int m_externallyAllocatedTriangles;
 };
 
-struct hknpMaterialId : hkHandle<hkUint16, 0x7fff, hknpMaterialId>
-{
-};
 
 struct hknpQueryFilterData
 {
@@ -1400,12 +1368,6 @@ struct hknpCollisionQuery
     hkPadSpu<hkUint8> m_levelOfDetail;
 };
 
-struct hkcdRay
-{
-    hkVector4f m_origin;
-    hkVector4f m_direction;
-    hkVector4f m_invDirection;
-};
 
 struct hknpShapeCastQuery : hknpCollisionQuery
 {
@@ -1550,7 +1512,6 @@ template void shapeCastFlipped<&castShapeFunc<hknpExternMeshShape> >(hknpCollisi
 
 // @f4 0x1408281c0
 namespace ns_hknpCastShapeFuncs_shapeCastFlipped_hknpHeightFieldShape_CameraCaster {
-class hknpBody;
 class hknpCollisionFilter;
 class hknpCollisionQueryDispatcherBase;
 class hknpShape;
@@ -1568,9 +1529,6 @@ struct hknpCollisionQueryContext
     unsigned int m_externallyAllocatedTriangles;
 };
 
-struct hknpMaterialId : hkHandle<hkUint16, 0x7fff, hknpMaterialId>
-{
-};
 
 struct hknpQueryFilterData
 {
@@ -1601,12 +1559,6 @@ struct hknpCollisionQuery
     hkPadSpu<hkUint8> m_levelOfDetail;
 };
 
-struct hkcdRay
-{
-    hkVector4f m_origin;
-    hkVector4f m_direction;
-    hkVector4f m_invDirection;
-};
 
 struct hknpShapeCastQuery : hknpCollisionQuery
 {
@@ -1751,7 +1703,6 @@ template void shapeCastFlipped<&castShapeFunc<hknpHeightFieldShape> >(hknpCollis
 
 // @f4 0x1408283e0
 namespace ns_hknpCastShapeFuncs_shapeCastFlipped_hknpStaticCompoundShape_CameraCaster {
-class hknpBody;
 class hknpCollisionFilter;
 class hknpCollisionQueryDispatcherBase;
 class hknpShape;
@@ -1769,9 +1720,6 @@ struct hknpCollisionQueryContext
     unsigned int m_externallyAllocatedTriangles;
 };
 
-struct hknpMaterialId : hkHandle<hkUint16, 0x7fff, hknpMaterialId>
-{
-};
 
 struct hknpQueryFilterData
 {
@@ -1802,12 +1750,6 @@ struct hknpCollisionQuery
     hkPadSpu<hkUint8> m_levelOfDetail;
 };
 
-struct hkcdRay
-{
-    hkVector4f m_origin;
-    hkVector4f m_direction;
-    hkVector4f m_invDirection;
-};
 
 struct hknpShapeCastQuery : hknpCollisionQuery
 {
@@ -1954,16 +1896,6 @@ template void shapeCastFlipped<&castShapeFunc<hknpStaticCompoundShape> >(hknpCol
 namespace ns_bhkCharacterController_GetShape {
 // src: PC_PDB_2019 0x14082c130
 
-class hknpShape : public hkReferencedObject
-{
-public:
-    unsigned short m_flags;               // 0x10
-    unsigned char m_numShapeKeyBits;      // 0x12
-    unsigned char m_dispatchType;         // 0x13
-    float m_convexRadius;                 // 0x14
-    unsigned __int64 m_userData;          // 0x18
-    void* m_properties;                   // 0x20
-};
 
 class bhkCharacterController
 {

@@ -808,7 +808,6 @@ void CombatBehaviorParallel_Enter(uint8_t *self)
 
 // @f4 0x1410c4330
 namespace ns_CombatBehaviorParallel_Update {
-class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
@@ -862,7 +861,6 @@ template <class T> struct CombatFlagsT {
   void Set(T f) { flags |= f; }
 };
 
-class CombatBehaviorNode {};
 
 class CombatBehaviorParallel : public CombatBehaviorNode {
 public:
@@ -901,7 +899,6 @@ void CombatBehaviorParallel::Update() {
 
 // @f4 0x1410c4520
 namespace ns_CombatBehaviorParallel_Abort {
-class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
@@ -954,7 +951,6 @@ template <class T> struct CombatFlagsT {
   void Set(T f) { flags |= f; }
 };
 
-class CombatBehaviorNode {};
 
 class CombatBehaviorParallel : public CombatBehaviorNode {
 public:

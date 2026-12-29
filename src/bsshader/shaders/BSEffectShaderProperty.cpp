@@ -10,6 +10,7 @@
 #include "shared/NiBinaryStream.h"
 #include "shared/TraversalChildren.h"
 #include "shared/TraversalNode.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x1427ca350
 namespace ns_BSEffectShaderProperty_CreateClone {
@@ -649,10 +650,6 @@ bool BSEffectShaderProperty_SetupGeometry(BSEffectShaderProperty* property, Geom
 namespace ns_BSEffectShaderProperty_CreateVatsMaskRenderPass {
 // src: PC_PDB_2019 0x1427cb450
 
-struct BSFixedString
-{
-    const char* data;
-};
 struct BSEffectShaderData
 {
     uint8_t unk00[0x58];
@@ -1118,11 +1115,6 @@ public:
     NiBinaryStream* output;
 };
 
-// class key unknown (no RTTI)
-class NiColorA {
-public:
-    uint8_t bytes[0x10];
-};
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -1193,14 +1185,6 @@ struct NiStream
     NiBinaryWriter* writer;  // 0x3a0
 };
 
-// Four-float colour.
-struct NiColorA
-{
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 // Writes the colour's 16 bytes to the stream.
 void NiStreamSaveBinary_NiColorA(NiStream& stream, const NiColorA& color)

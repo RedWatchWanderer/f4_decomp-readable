@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hclConstraintSet.h"
 
 // @f4 0x141f8a140
 namespace ns_hclStandardLinkConstraintSetMx_ctor_hclStandardLinkConstraintSetMxCpu {
@@ -231,12 +232,6 @@ struct hclMxBatchReaderCpu
 	}
 };
 
-class hclConstraintSet : public hkReferencedObject
-{
-public:
-	hkStringPtr m_name;
-	hkEnum<int, unsigned int> m_type;
-};
 
 class hclStandardLinkConstraintSetMx : public hclConstraintSet
 {

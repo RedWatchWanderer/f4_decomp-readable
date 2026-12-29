@@ -6,6 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/Stats.h"
 #include "shared/hkpConstraintInfo.h"
+#include "havok_base.h"
 
 // @f4 0x1419c8270
 namespace ns_hkMath_max2_int_int_hkpConstraintData {
@@ -103,14 +104,6 @@ namespace ns_hkpConstraintData_getMaximumAngularImpulse {
 // Havok's largest finite real (stored as 0x7f7fffee).
 static const float HK_REAL_MAX = 3.40282e+38f;
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject() {}
-
-    unsigned short m_memSizeAndFlags;
-    short m_referenceCount;
-};
 
 class hkpConstraintData : public hkReferencedObject
 {
@@ -134,14 +127,6 @@ namespace ns_hkpConstraintData_getBreachImpulse {
 // Havok's largest finite real (stored as 0x7f7fffee).
 static const float HK_REAL_MAX = 3.40282e+38f;
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject() {}
-
-    unsigned short m_memSizeAndFlags;
-    short m_referenceCount;
-};
 
 class hkpConstraintData : public hkReferencedObject
 {

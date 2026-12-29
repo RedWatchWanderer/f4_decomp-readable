@@ -12,18 +12,13 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <stdint.h>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableScrapAllocator.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSStorage.h"
 
 // @f4 0x14270e450
 namespace ns_BSScript_Internal_ReadableStringTable_StringTableScrapPage_ReadStringIntoBuffer {
-// src: PC_PDB_2019 (BSFixedString::BSFixedString(const char*), operator=)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    BSFixedString& operator=(const BSFixedString& arOther);
-
-    void* pData;
-};
 
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;   // the first-use flags of the empty string below
 extern BSFixedString BSFixedString_QEmptyString_empty;  // "empty"; src: PC_PDB_2019 data names
@@ -607,7 +602,6 @@ protected:
 	static void UpdateInitState(char* apManager, unsigned int* apState);
 };
 
-class BSFixedString;
 struct BSTSmartPointerIntrusiveRefCount;
 namespace BSScript
 {
@@ -670,14 +664,6 @@ namespace BSScript
 namespace ns_BSScript_Internal_NativeFunctionStub_GetVarNameForStackIndex {
 extern "C" int __cdecl atexit(void (__cdecl* func)(void));
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char* pString);
-    BSFixedString& operator=(const BSFixedString& rhs);
-    void* pData;
-};
 
 namespace BSScript {
 
@@ -989,10 +975,7 @@ private:
     T* pPtr;
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 template <class K> struct BSTScatterTableDefaultHashPolicy;
-template <class E> class BSTScatterTableScrapAllocator;
-template <class K, class V, class Storage> struct BSTScatterTableEntry;
 template <class K, class V, class Storage, class Hash, class Alloc, int N>
 struct BSTScatterTableTraits;
 
@@ -1167,10 +1150,7 @@ public:
   }
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 template <class K> struct BSTScatterTableDefaultHashPolicy;
-template <class E> class BSTScatterTableScrapAllocator;
-template <class K, class V, class Storage> struct BSTScatterTableEntry;
 template <class K, class V, class Storage, class Hash, class Alloc, int N> struct BSTScatterTableTraits;
 
 extern char BSTScatterTableKernel_deadbeef_BSFixedString_uint_BSTScatterTableScrapAllocator[]; // scatter table sentinel
@@ -1271,15 +1251,7 @@ namespace ns_BSScriptUtilities_lambda_f85adb58_operator_call {
 // src: PC_PDB_2019 0x142711ef0
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* pString;
-};
 
-class BSStorage;
 
 namespace BSScript {
 
@@ -1350,25 +1322,12 @@ BSContainer::ForEachResult Lambda::operator()(const BSFixedString& arName) const
 namespace ns_BSTScatterTableBase_KillTable_ReadableTypeTable {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    const char* text;
-};
 
 struct ScrapHeap
 {
     void Deallocate(void* block);
 };
 
-struct BSScrapArrayAllocator
-{
-    void Deallocate();
-    void* heap;
-    void* data;
-    uint32_t capacity;
-};
 
 struct ScrapArray : BSScrapArrayAllocator, BSTArrayBase
 {
@@ -1469,7 +1428,6 @@ namespace ns_BSScript_Internal_ReadAndParseVars_lambda_32c3ff86_lambda_c8deec35 
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSStorage;
 
 class BSFixedString {
 public:
@@ -1726,7 +1684,6 @@ namespace ns_BSScript_Internal_ReadAndParseVars_lambda_4b21981f_lambda_3175fb01 
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSStorage;
 
 namespace BSStringPool {
 class Entry;
@@ -2055,7 +2012,6 @@ namespace ns_BSScript_Internal_SortAndWriteVarEntries_lambda_3074a605 {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSStorage;
 
 namespace BSStringPool {
 class Entry;
@@ -2366,7 +2322,6 @@ namespace ns_BSScript_Internal_SortAndWriteVarEntries_lambda_70ad86ec {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSStorage;
 
 namespace BSStringPool {
 class Entry;

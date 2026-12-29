@@ -3170,17 +3170,7 @@ void hclPinchedContactHandlerCPU::handle1Contact(unsigned short particleIndex, f
 
 // @f4 0x142034c90
 namespace ns_hclPinchedContactHandlerCPU_pinchedContactLogic {
-class hkSimdFloat32
-{
-public:
-    __m128 m_real;
-};
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
 class hkBool
 {

@@ -20,6 +20,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/ReadWriteLock.h"
+#include "shared/BSGFxShaderFXTarget.h"
 
 // @f4 0x140b095f0
 namespace ns_ContainerMenuBase_lambda_3917b636_operator_call {
@@ -75,7 +76,6 @@ namespace ns_DisableHeavyItemsFunc_IsItemTooHeavy {
 // DisableHeavyItemsFunc::IsItemTooHeavy (Game/Interface/Menus/ContainerMenuBase.cpp): an item stack is too heavy when
 // moving all of it would push the destination over its carry weight; auiValidAmount gets how many still fit.
 
-class TESForm;
 class TESBoundObject;
 class TBO_InstanceData;
 
@@ -2662,7 +2662,6 @@ template VisitControl BGSInventoryItem::ForEachStack<lambda_24ffc3563a4f51455df6
 
 // @f4 0x140b0f990
 namespace ns_InventoryUserUIInterface_RemoveEntries_lambda_d2e32f9e {
-struct TESObjectREFR;
 
 // src: PDB 1.10.155
 struct InvInterfaceStateChangeEvent {
@@ -2834,10 +2833,6 @@ struct UiValueOwner
     }
 };
 
-struct BSGFxShaderFXTarget
-{
-    virtual ~BSGFxShaderFXTarget();
-};
 
 extern HeapManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -2952,10 +2947,6 @@ struct UiValueOwner
     }
 };
 
-struct BSGFxShaderFXTarget
-{
-    virtual ~BSGFxShaderFXTarget();
-};
 
 extern HeapManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;

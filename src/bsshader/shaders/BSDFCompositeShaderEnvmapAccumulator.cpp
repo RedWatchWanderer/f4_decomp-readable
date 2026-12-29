@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "shared/TwoPointers.h"
+#include "Setting.h"
 
 // @f4 0x14289c7e0
 namespace ns_BSDFCompositeShaderEnvmapAccumulator_Kill {
@@ -364,15 +365,7 @@ fail:
 
 // @f4 0x142b4f5c0
 namespace ns_init_BSDFCompositeShaderEnvmapAccumulator_iMaxNumberOfCubemapsPerFrame {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -396,16 +389,7 @@ void InitINISetting_iMaxNumberOfCubemapsPerFrame_Display()
 
 // @f4 0x142c0b670
 namespace ns_atexit_BSDFCompositeShaderEnvmapAccumulator_iMaxNumberOfCubemapsPerFrame {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* BSDFCompositeShaderEnvmapAccumulator_iMaxNumberOfCubemapsPerFrame;

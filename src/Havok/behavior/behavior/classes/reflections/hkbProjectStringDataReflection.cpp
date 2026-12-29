@@ -7,6 +7,7 @@
 #include "shared/GameObject.h"
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
+#include "havok_base.h"
 
 // @f4 0x1418e2390
 namespace ns_finishLoadedObjecthkbProjectStringData {
@@ -71,7 +72,6 @@ namespace ns_hkbProjectStringData_ctor {
 // src: PC_PDB_2019 0x1418e2400 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-class hkFinishLoadedObjectFlag { public: int unk00; };
 
 extern char hkbProjectStringData_vftable[];
 
@@ -131,11 +131,6 @@ namespace ns_hkbProjectStringData_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct hkMemoryAllocator {
-    virtual void f0();
-    virtual void f1();
-    virtual void blockFree(void* p, int numBytes);
-};
 
 struct hkMemoryRouter {
     uint8_t pad[0x58];

@@ -4,6 +4,18 @@
 #include "hkPlanarPrelude.h"
 #include "hkbContext.h"
 #include "hkbGeneratorOutput.h"
+#include "shared/hkBitFieldStorage.h"
+#include "shared/hkBitFieldBase.h"
+#include "shared/hkPseudoRandomGenerator.h"
+#include "shared/hkbClipTrigger.h"
+#include "shared/hkbEvent.h"
+#include "shared/hkbEventBase.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
+#include "shared/hkbProjectData.h"
+#include "shared/hkbSpatialQueryInterface.h"
+#include "shared/hkbVariableBindingSet.h"
+#include "shared/hkbVariableBounds.h"
+#include "shared/hkbVariableValue.h"
 
 #ifndef HK_FORCE_INLINE
 #define HK_FORCE_INLINE __forceinline
@@ -13,8 +25,6 @@
 #endif
 
 template<class T0> class hkQueue;
-template<class T0> struct hkBitFieldStorage;
-template<class T0> class hkBitFieldBase;
 struct _LIST_ENTRY;
 struct _RTL_CRITICAL_SECTION;
 struct _RTL_CRITICAL_SECTION_DEBUG;
@@ -24,7 +34,6 @@ class hkExternalJobProfiler;
 struct hkJob;
 class hkJobQueue;
 struct hkJobQueueHwSetup;
-class hkPseudoRandomGenerator;
 class hkSemaphore;
 struct hkSpuThreadPool;
 class hkaAnimatedReferenceFrame;
@@ -53,13 +62,10 @@ class hkbCharacter;
 class hkbCharacterControllerDriver;
 class hkbCharacterSetup;
 class hkbClipGenerator;
-class hkbClipTrigger;
 class hkbClipTriggerArray;
 class hkbCpuBehaviorJob;
 class hkbCustomIdSelector;
 class hkbDockingDriver;
-class hkbEvent;
-class hkbEventBase;
 class hkbEventInfo;
 class hkbEventPayload;
 class hkbFootIkDriver;
@@ -67,7 +73,6 @@ class hkbGenerateNodesJob;
 struct hkbGenerateNodesJobNodeSetup;
 class hkbGenerator;
 class hkbGeneratorOutputUtils;
-class hkbGeneratorPartitionInfo;
 class hkbGeneratorSyncInfo;
 class hkbHandIkDriver;
 class hkbNode;
@@ -75,17 +80,12 @@ struct hkbNodeChildInfo;
 struct hkbNodeInfo;
 struct hkbNodePartitionInfo;
 class hkbProjectAssetManager;
-class hkbProjectData;
 class hkbRagdollDriver;
 class hkbRagdollInterface;
-class hkbSpatialQueryInterface;
 class hkbStateListener;
 class hkbStateMachine;
 class hkbSymbolIdMap;
-class hkbVariableBindingSet;
-struct hkbVariableBounds;
 class hkbVariableInfo;
-class hkbVariableValue;
 class hkbVariableValueSet;
 class hkbWorld;
 class hkaBoneAttachment;
@@ -238,15 +238,6 @@ public:
 #define HK_TIMER_SPLIT_LIST(NEXTITEM) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); HK_TIMER_INTERN(mStream, NEXTITEM, HK_MONITOR_COMMAND_SPLIT_LIST, HK_NULL); }
 #define HK_TIMER_END_LIST() { hkMonitorStream& mStream = hkMonitorStream::getInstance(); HK_TIMER_INTERN(mStream, "", HK_MONITOR_COMMAND_END_LIST, HK_NULL); }
 
-// havok/source/behavior/behavior/generator/hkbgeneratorpartitioninfo.h:16 (size 0x28)
-class hkbGeneratorPartitionInfo
-{
-public:
-    unsigned int m_boneMask[8];   // 0x0
-    unsigned int m_partitionMask[1];   // 0x20
-    short m_numBones;   // 0x24
-    short m_numMaxPartitions;   // 0x26
-};
 // havok/source/behavior/behavior/node/hkbbindable.h:30 (size 0x30)
 class hkbBindable : public hkReferencedObject
 {
@@ -526,16 +517,6 @@ class hkbGeneratorOutputUtils
 {
 public:
     static int adjustTrackBufferSizeBytes(int trackBufferSizeBytesIn, int numBonesIn, int numBonesOut);   // callee 0x14188b530
-};
-template<class T0> struct hkBitFieldStorage
-{
-    T0 m_words;   // 0x0
-    int m_numBits;   // 0x10
-};
-template<class T0> class hkBitFieldBase
-{
-public:
-    T0 m_storage;   // 0x0
 };
 class hkBitField : public hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> > >
 {

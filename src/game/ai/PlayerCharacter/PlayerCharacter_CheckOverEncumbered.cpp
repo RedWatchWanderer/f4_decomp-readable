@@ -1,9 +1,7 @@
 #include "f4_common.h"
 #include "Setting.h"
+#include "BSFixedString.h"
 
-class BSFixedString;
-class GameSettingCollection;
-class INISettingCollection;
 
 class ExtraDataList
 {

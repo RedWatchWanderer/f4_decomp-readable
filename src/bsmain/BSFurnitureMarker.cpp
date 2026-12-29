@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "Setting.h"
+#include "shared/StringHandle.h"
 
 // @f4 0x141cc6620
 namespace ns_BSFurnitureMarkerUtils_InitSDM {
@@ -736,10 +737,6 @@ void atexit_BSFurnitureMarkerNode_TagS() { BSFixedString_dtor(&BSFurnitureMarker
 
 // @f4 0x142bfe5e0
 namespace ns_atexit_BSFurnitureMarkerUtils_FurnitureAnimationFilterNames {
-// src: reasoned name. An engine string handle (8 bytes).
-struct StringHandle {
-    void* data;
-};
 extern StringHandle BSFurnitureMarkerUtils_FurnitureAnimationFilterNames[5];
 void BSFixedString_dtor(StringHandle* string);  // releases a string
 

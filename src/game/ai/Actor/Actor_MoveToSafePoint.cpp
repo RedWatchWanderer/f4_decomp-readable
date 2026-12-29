@@ -76,7 +76,6 @@ class BSPathingCell;
 class BSPathingRequest;
 class BSPathingSolution;
 class PathingRequestClosePoint;
-template<class T> class NiPointer;
 
 template<class TPointerTarget, template<class> class TRefPolicy> class BSTSmartPointer;
 template<class TPointerTarget> struct BSTSmartPointerIntrusiveRefCount;

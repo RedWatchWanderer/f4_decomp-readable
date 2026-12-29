@@ -6,6 +6,8 @@
 #include <new>
 #include <utility>
 #include "Setting.h"
+#include "shared/BSIntToType.h"
+#include "NiPointer.h"
 
 // @f4 0x142114720
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -162,9 +164,6 @@ struct FileHandle {
     }
 };
 
-template <int N> struct BSIntToType {
-    enum { value = N };
-};
 
 // This factory overload writes the payload without a separate user flags word.
 static __forceinline void CallFactoryCreate(BSResource::StreamHandle& stream, const char* path,
@@ -471,13 +470,6 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 
 // @f4 0x142117b10
 namespace ns_ScaleformFile_DBTraits_Create {
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arRhs);
-
-    const char* pData;
-};
 
 extern char MemoryManager_Instance_cbuffer[];        // MemoryManager singleton storage
 extern unsigned int MemoryManager_Instance_uiinitFence;  // its init fence
@@ -633,12 +625,6 @@ namespace ScaleformFile
 namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_ScaleformFile {
 // src: PDB 1.10.155
 
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString();
-    ~BSFixedString();
-};
 
 namespace ScaleformFile { struct FileData; struct DBTraits {}; }
 
@@ -723,19 +709,7 @@ void BSResource::EntryDBBase<BSResource::EntryDBTraits<ScaleformFile::DBTraits, 
 
 // @f4 0x142118580
 namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_ScaleformFile {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    void* data;
-};
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 struct BSTSmartPointerIntrusiveRefCount {
     template <class T>
@@ -1090,14 +1064,6 @@ namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_ScaleformFile {
 // Pops queued Scaleform file requests at or above the given priority and loads them, stopping at the first one
 // that is not loaded yet (or when the queue runs dry); returns whether anything was popped.
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    void* pData;
-};
 
 namespace ScaleformFile
 {
@@ -1335,11 +1301,6 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
 
 // @f4 0x142119480
 namespace ns_BSResource_Streamer_ReleaseRequest_ScaleformFile {
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace ScaleformFile { struct DBTraits {}; struct FileData; }
 
@@ -1445,11 +1406,6 @@ void BSResource::Streamer<BSResource::TargetHandle, 2>::ReleaseRequest(
 
 // @f4 0x142119530
 namespace ns_BSResource_Streamer_ReleaseRequestList_ScaleformFile {
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace ScaleformFile { struct DBTraits {}; struct FileData; }
 

@@ -7,6 +7,8 @@
 #include <new>
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/BGSEquipIndex.h"
 
 // @f4 0x140dba280
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -41,11 +43,6 @@ public:
     ActorValueInfo* pSomeAV;
 };
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class ActorValueStorage {
 public:
@@ -507,12 +504,6 @@ public:
     unsigned char eWeaponType;          // 2cf
 };
 
-// src: PC_PDB_2019 (BGSEquipIndex)
-class BGSEquipIndex
-{
-public:
-    unsigned int iIndex;
-};
 
 // src: PC_PDB_2019 (BGSObjectInstance: the object and its instance data)
 class BGSObjectInstance

@@ -2,6 +2,7 @@
 // src: PDB 1.10.155 (class, member, method and enumerator names, layouts)
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -45,7 +46,6 @@ public:
 extern unsigned char BSResource_REntryCache_deadbeef_NiTexture[4];
 
 class NiTexture;
-template <class T> class NiPointer { T* m_pObject; };
 
 namespace BSTextureDB
 {

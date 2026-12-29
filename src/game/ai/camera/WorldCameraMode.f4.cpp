@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
+#include "NiPointer.h"
 
 // @f4 0x140841c60
 namespace ns_TESObjectCELL_ForEachReference_MoveMapRefFunctor {
@@ -75,13 +76,6 @@ public:
     }
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-    __forceinline operator T*() const { return m_pObject; }
-    __forceinline T* operator->() const { return m_pObject; }
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {

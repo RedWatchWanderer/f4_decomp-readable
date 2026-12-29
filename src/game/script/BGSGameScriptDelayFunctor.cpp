@@ -5,6 +5,8 @@
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
 #include "shared/RefObject.h"
+#include "shared/BSStorage.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x1412d45e0
 namespace ns_GameScript_DelayFunctor_dtor {
@@ -109,15 +111,6 @@ namespace BSStorageDefs
     enum ErrorCode { kSuccess };
 }
 
-class BSStorage
-{
-public:
-    virtual ~BSStorage();
-    virtual uint64_t GetSize() const;
-    virtual uint64_t GetPosition() const;
-    virtual BSStorageDefs::ErrorCode Seek(uint64_t position);
-    virtual BSStorageDefs::ErrorCode Read(uint64_t size, unsigned char* destination) const;
-};
 
 class BSIntrusiveRefCounted
 {
@@ -348,11 +341,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AVDelayFunctor@GameScript@@)
 namespace GameScript {

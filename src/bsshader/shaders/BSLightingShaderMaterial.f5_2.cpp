@@ -6,6 +6,8 @@
 #include "BSNonReentrantSpinLock.h"
 #include "shared/NiColor.h"
 #include "BSFixedString.h"
+#include "NiPointer.h"
+#include "NiObjectNET.h"
 
 // @f4 0x142826350
 namespace ns_BSLightingShaderMaterialBase_ReceiveValuesFromRootMaterial {
@@ -19,33 +21,12 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PDB 1.10.155 (class and members)
-class NiColor
-{
-public:
-    float r;
-    float g;
-    float b;
-};
 
 class NiTexture;
 class BSTextureSet;
 class NiStream;
 
 
-// src: PDB 1.10.155 (class template and member)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer();
-    NiPointer(T* apObject);
-    NiPointer(const NiPointer<T>& arPtr);
-    ~NiPointer();
-    NiPointer<T>& operator=(const NiPointer<T>& arPtr);
-
-    T* m_pObject;
-};
 
 namespace BSTextureDB
 {
@@ -311,26 +292,6 @@ class bhkNPCollisionObject;
 class bhkNiCollisionObject;
 class bhkRigidBody;
 
-// src: PDB 1.10.155 (class, base and virtual slots 2 to 39)
-// src: PDB 1.10.155 (class, base, enumeration CopyType, the size 0x28)
-class NiObjectNET : public NiObject
-{
-public:
-    enum CopyType
-    {
-        COPY_NONE = 0,
-        COPY_EXACT = 1,
-        COPY_UNIQUE = 2
-    };
-
-    virtual ~NiObjectNET();
-
-    static const NiRTTI ms_RTTI;
-    static NiObjectNET::CopyType ms_eCopyType;
-    static char ms_cAppendCharacter;
-
-    uint8_t unknown010[0x18];
-};
 
 // src: PDB 1.10.155 (class, base and virtual slots 40 to 41)
 class NiProperty : public NiObjectNET

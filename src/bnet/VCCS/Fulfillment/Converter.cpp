@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <stdlib.h>
 #include <new>
+#include "shared/StringView.h"
 
 // @f4 0x1426e1b30
 namespace ns_bnet_VCCS_Fulfillment_Converter_ConvertDetails {
@@ -231,12 +232,6 @@ struct ParseContext
     void*               pLog;
 };
 
-// A string value inside the JSON text (not terminated).
-struct StringView
-{
-    const char* pText;
-    uint64_t    uiLength;
-};
 
 struct OptionalUInt64
 {

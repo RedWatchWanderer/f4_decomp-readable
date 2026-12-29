@@ -5,15 +5,15 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "NiAVObject.h"
+#include "BSReadWriteLock.h"
+#include "MemoryManager.h"
 
 // @f4 0x1409cf570
 namespace ns_PowerArmor_SyncFurnitureVisualsToInventory {
 class BGSInventoryItem;
 class BSExtraData;
-class BSReadWriteLock;
 class BSScrapArrayAllocator;
 class BaseExtraList;
-class MemoryManager;
 class NiAVObject;
 class NiUpdateData;
 class TESContainer;
@@ -33,7 +33,6 @@ extern class BSExtraData * BaseExtraList_AddExtra(BaseExtraList *self, class BSE
 extern class TESContainer * TESObjectREFR_HasContainer(TESObjectREFR const *self);
 extern class BGSInventoryItem & BGSInventoryItem_GetScratchItem();
 extern void NiAVObject_Update(NiAVObject *self, class NiUpdateData & arData);
-class BSReadWriteLock { public: unsigned state[2]; };
 struct ReadGuard {
     BSReadWriteLock* lock;
     explicit ReadGuard(BSReadWriteLock& r) : lock(&r) { BSReadWriteLock_LockForRead(lock); }

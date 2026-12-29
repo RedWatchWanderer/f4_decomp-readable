@@ -41,6 +41,18 @@
 #include "shared/Pointer.h"
 #include "shared/Registrant.h"
 #include "shared/ScatterTable.h"
+#include "AITimer.h"
+#include "BSHandleRefObject.h"
+#include "shared/HandleManager.h"
+#include "shared/CombatPathDestinationLocation.h"
+#include "shared/CombatPathDestinationRef.h"
+#include "NiPointer.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/OwnedObject.h"
+#include "shared/CombatPathController.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "shared/MovementMessage.h"
+#include "shared/IBSTCreator.h"
 
 // @f4 0x1411d8d40
 namespace ns_CombatPath_lambda_3763db3e_ctor {
@@ -769,8 +781,6 @@ public:
 };
 
 template <unsigned A, unsigned B> class BSUntypedPointerHandle { public: uint32_t h; };
-template <class T, class U> class BSPointerHandle { public: uint32_t h; };
-class HandleManager;
 template <class T, class M> class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21,5>>& h, NiPointer<T>& out);
@@ -917,8 +927,6 @@ public:
 };
 
 template <unsigned A, unsigned B> class BSUntypedPointerHandle { public: uint32_t h; };
-template <class T, class U> class BSPointerHandle { public: uint32_t h; };
-class HandleManager;
 template <class T, class M> class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21,5>>& h, NiPointer<T>& out);
@@ -939,7 +947,6 @@ protected:
     template <class E> bool NotifyInternal(const E& e);
 };
 
-class CombatPathController;
 class CombatPath {
 public:
     uint8_t base[0x10];
@@ -997,20 +1004,6 @@ void CombatPath::Pause()
 
 // @f4 0x1411d96c0
 namespace ns_CombatPath_Suspend {
-class BSHandleRefObject
-{
-public:
-	virtual void Unk00();
-	virtual void DeleteThis();  // 08
-
-	void DecRefCount()
-	{
-		if (((_InterlockedExchangeAdd(&refCount, -1) - 1) & 0x3FF) == 0)
-			DeleteThis();
-	}
-
-	long refCount;  // 08 (low 10 bits)
-};
 
 struct StateListener;
 
@@ -1373,7 +1366,6 @@ extern "C" void CombatPath_Repath(Cls* self)
 // @f4 0x1411d9b70
 namespace ns_CombatPath_GetPathDestination {
 class BGSLoadGameBuffer;
-class BGSSaveGameBuffer;
 class BSPathingNode;
 class BSVirtualPathingNode;
 class BSPathingSolution;
@@ -1381,21 +1373,9 @@ class CombatPathManager;
 class CombatPathingRequest;
 struct IMovementQueryPathingState;
 class MovementControllerNPC;
-class MovementMessage;
 template <class T>
 struct CombatFlagsT;
 
-// src: PDB 1.10.155
-struct BSIntrusiveRefCounted
-{
-    // src: reasoned (intrusive reference count)
-    unsigned int DecRef()
-    {
-        return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount));
-    }
-
-    unsigned int uiRefCount;   // 0x0
-};
 
 // src: PDB 1.10.155
 template <class T>
@@ -1582,7 +1562,6 @@ public:
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;   // CombatPathManager::pinstanceS  // src: PDB 1.10.155
 extern BSFixedString IMovementQueryPathingState_TypeString;        // IMovementQueryPathingState::TypeString  // src: PDB 1.10.155
 
-class HandleManager;
 
 // src: PC_PDB_2019 0x140023740
 template <class T, class Manager>
@@ -1735,50 +1714,13 @@ KeyedNode* CombatPath_GetPathController(KeyedOwner* owner, uint32_t key)
 
 // @f4 0x1411da5e0
 namespace ns_CombatPath_AddPathController {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount() {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) == 0)
-            DeleteThis();
-    }
-
-    uint32_t m_uiRefCount;
-};
-
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* pObject) {
-        T* pOld = m_pObject;
-        if (pOld != pObject) {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class CombatObject : public NiRefObject {
 };
 
 class CombatPath;
 
-class AITimer {
-public:
-    float fStartTime;
-    float fTargetTime;
-};
 
 class CombatPathController : public CombatObject {
 public:
@@ -1829,26 +1771,6 @@ void CombatPath::AddPathController(CombatPathController* apPathController) {
 
 // @f4 0x1411da690
 namespace ns_CombatPath_RemovePathController {
-// src: RTTI NiRefObject. Reference operations inferred from controller ownership.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long IncRefCount() { return _InterlockedIncrement(&refCount); }
-
-    long DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0)
-            DeleteThis();
-        return count;
-    }
-
-private:
-    long refCount;
-};
 
 // src: PC_PDB_2019 0x1411da690. Pointer operations inferred from link replacement.
 template <class T>
@@ -1896,10 +1818,8 @@ private:
     T* ptr;
 };
 
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 class CombatPath;
-class Actor;
 
 // src: RTTI CombatObject. Virtual declarations inferred from the combat controller interface.
 class CombatObject : public NiRefObject
@@ -1934,16 +1854,7 @@ class BSUntypedPointerHandle
     uint32_t value;
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle
-{
-};
 
-class AITimer
-{
-    float startTime;
-    float duration;
-};
 
 template <class T>
 class CombatFlagsT
@@ -2567,7 +2478,6 @@ bool Self::CombatPath_CanRetryPath()
 namespace ns_CombatPath_StartRetryWaitTimer {
 class CombatObjectBase : public NiRefObject {};
 class CombatObjectSaveLoadManager;
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 template <class T, class Manager, class Save, class Load> class CombatObjectT : public CombatObjectBase {};
 class CombatObject
@@ -2616,15 +2526,6 @@ bool CombatPath::StartRetryWaitTimer() {
 
 // @f4 0x1411dc0d0
 namespace ns_CombatPath_RestartInterruptedPath {
-union NiPoint3
-{
-	struct
-	{
-		float x;
-		float y;
-		float z;
-	};
-};
 
 struct BSPathingLocation
 {
@@ -3287,15 +3188,6 @@ private:
 class BSNavmeshInfo;
 class BSPathingCell;
 
-class BSPathingLocation {
-    NiPoint3 location;
-    const BSNavmeshInfo* navMesh;
-    const BSTArray<const BSNavmeshInfo*>* navMeshes;
-    BSTSmartPointer<BSPathingCell> cell;
-    uint16_t triangle;
-    uint8_t flags;
-    uint8_t clientData;
-};
 
 class CombatPathingLocationWeightedGoal {
     BSPathingLocation location;
@@ -4551,11 +4443,6 @@ struct BGSWorldLocation {
     uint64_t unk10;
 };
 
-struct AITimer {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-};
 
 struct BSHandleRefObject {
     virtual ~BSHandleRefObject();
@@ -4659,9 +4546,6 @@ public:
 
 struct CombatPathDestinationLocation : BGSWorldLocation {};
 
-struct AITimer {
-    uint32_t fields[3];          // +0x00 .. +0x0c
-};
 
 struct BSPointerHandleST {
     uint32_t handle;             // +0x00
@@ -4713,21 +4597,7 @@ extern "C" void CombatPathDestinationRef_CalculateRefLocation(void* a, float b, 
 
 // @f4 0x1411dddd0
 namespace ns_CombatPathDestinationRefs_SetupRequest {
-// src: modding community
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-// src: modding community
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 // src: modding community
 template <class T>
@@ -4755,7 +4625,6 @@ class BSPointerHandle : public Storage
 };
 
 // src: PC_PDB_2019 0x14000ac90
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -4963,8 +4832,6 @@ void CombatPathDestinationRefs::SetupRequest(CombatPath* apPath)
 
 // @f4 0x1411de1e0
 namespace ns_CombatPathDestinationRefs_LoadGame {
-class TESForm;
-class TESObjectREFR;
 
 // An untyped handle to a reference: an index and an age.  src: PC_PDB_2019 BSUntypedPointerHandle
 template <int IndexBits, int AgeBits>
@@ -4973,10 +4840,6 @@ public:
     uint32_t iHandle;
 };
 
-// A handle to a reference of type T.  src: PC_PDB_2019 BSPointerHandle
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
 class BGSLoadGameBuffer {
@@ -5284,7 +5147,6 @@ public:
     float x, y, z;
 };
 
-class TESForm;
 class Actor;
 class CombatPath;
 
@@ -5330,30 +5192,8 @@ extern SettingT<GameSettingCollection> fCombatAnticipateTime;
 extern SettingT<GameSettingCollection> fCombatPathingFloatHeightOffset;
 extern const NiPoint3 NiPoint3_ZERO;   // a zero NiPoint3 (likely NiPoint3::ZERO)
 
-class CombatPathDestinationLocation
-{
-public:
-    BGSWorldLocation Location;   // name is a guess
-    uint64_t uiUnknown18;        // meaning unknown
-};
 
-class AITimer
-{
-public:
-    float fStartTime;   // name is a guess
-    float fDuration;    // name is a guess
-};
 
-class CombatPathDestinationRef : public CombatPathDestinationLocation
-{
-protected:
-    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
-    virtual bool UpdateRef(CombatPath* apPath, TESObjectREFR& arRef);
-
-public:
-    BSPointerHandle<TESObjectREFR> hRef;   // +0x28
-    AITimer UpdateRefTimer;                // +0x2C
-};
 
 class CombatPathDestinationActor : public CombatPathDestinationRef
 {
@@ -5549,27 +5389,6 @@ void CombatPathController_SaveGame(void* param_rcx, void* param_rdx) {
 // @f4 0x1411de820
 namespace ns_CombatPathController_LoadGame {
 
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer& operator=(T* a_object)
-	{
-		T* old = m_object;
-		if (old != a_object) {
-			if (a_object) {
-				a_object->IncRefCount();
-			}
-			m_object = a_object;
-			if (old) {
-				old->DecRefCount();
-			}
-		}
-		return *this;
-	}
-
-	T* m_object;
-};
 
 struct LoadSource;
 
@@ -5603,7 +5422,6 @@ class CombatPath;
 class CombatPathManager;
 extern "C" CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
-template <class T> struct BSTSingletonSDMOpStaticBuffer {};
 template <class T, class Policy> struct BSTSDMTraits { typedef Policy Storage; };
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Storage {};
 template <class T> class BSTSingletonSDM
@@ -5630,7 +5448,6 @@ public:
 
 template <class Key, class Value> struct BSTScatterTableEntry;
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 template <class Key, class Value> class BSTScatterTableKernel
     : BSTScatterTableTraits<Key, Value>, BSTScatterTableDefaultHashPolicy<Key> {
@@ -6417,8 +6234,6 @@ CombatPath::STATE CombatPathManager::UpdatePath(const CombatPath* apPath)
 
 // @f4 0x1411df200
 namespace ns_CombatPathManager_SetPathData {
-// src: PC_PDB_2019 0x1411df200
-class BSReadWriteLock {};
 
 extern "C" {
     void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
@@ -7559,7 +7374,6 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void CombatPathManager_QueuedPathData_dtor(void* entry);
 void MemoryManager_UpdateInitState(uint64_t* global, int* flag);
-struct OwnedObject;
 void MemoryManager_Deallocate(uint64_t* global, OwnedObject* block, int mode);
 
 void BSTScatterTableBase_KillTable_CombatPath(HashMap* map, void (*callback)(MapEntry*, MapEntry*), bool freeBuckets)
@@ -7819,7 +7633,6 @@ namespace ns_AutoRegisterCreator_ctor_CombatAnimatedPath {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatAnimatedPath;
-class CombatObjectBase;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
 template <class T>
@@ -8254,13 +8067,11 @@ extern "C" Cls* CombatPathManager_QueuedPathData_operator_assign(Cls* self, Cls*
 // @f4 0x1411e1410
 namespace ns_AutoRegisterCombatObject_CombatAnimatedPath_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -8287,7 +8098,6 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCombatObject_CombatAnimatedPath
 
 // @f4 0x1411e1460
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatAnimatedPath {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -8322,13 +8132,11 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatAnimatedPath_ScalarDele
 // @f4 0x1411e14b0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatAnimatedPath {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -8355,7 +8163,6 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 
 // @f4 0x1411e1500
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatAnimatedPath {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -8697,7 +8504,6 @@ void BSTScatterTableKernel_ConstructEntry_CombatPath(
 
 // @f4 0x1411e1860
 namespace ns_BSTDerivedCreator_CombatAnimatedPath_CombatObjectBase_Create {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -8719,7 +8525,6 @@ public:
 };
 
 class CombatObjectSaveLoadManager;
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 template<class T, class Manager, class Save, class Load>
 class CombatObjectT : public CombatObjectBase {};
@@ -8759,12 +8564,6 @@ public:
     virtual ~CombatAnimatedPath();
 };
 
-template<class Base>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator();
-    virtual Base* Create() const = 0;
-};
 
 template<class Derived, class Base>
 class BSTDerivedCreator : public IBSTCreator<Base> {

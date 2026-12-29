@@ -21,6 +21,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
+#include "shared/ReadWriteLock.h"
 
 // @f4 0x1406cbb70
 namespace ns_BGSProcedureEat_lambda_3917b636_operator_call {
@@ -84,7 +85,6 @@ uint32_t BGSProcedureEat::GetNumParamsExpected()
 // @f4 0x1406cbdf0
 namespace ns_BGSProcedureEat_InitSDM {
 class BGSProcedureEat; // src: RTTI
-class IProcedure;      // src: RTTI
 
 class BSFixedString // src: RTTI
 {
@@ -681,47 +681,7 @@ struct Record {
     volatile uint32_t flags;
 };
 
-// Receiver at 0x100 inside the dispatcher.
-struct DispatchSink {
-    uint32_t unk00;
-};
 
-// Global dispatcher; only the sink at 0x100 is used here.
-struct Dispatcher {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
-    uint64_t unkC8;
-    uint64_t unkD0;
-    uint64_t unkD8;
-    uint64_t unkE0;
-    uint64_t unkE8;
-    uint64_t unkF0;
-    uint64_t unkF8;
-    DispatchSink sink;
-};
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -947,10 +907,6 @@ uint32_t EntryArray::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lam
 
 // @f4 0x1406ccc70
 namespace ns_BGSInventoryList_ForEach_lambda_1f523da6 {
-struct ReadWriteLock
-{
-    uint64_t lockData;
-};
 
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock) throw();
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock) throw();
@@ -999,7 +955,6 @@ enum ForEachResult {
 };
 }
 
-class TESForm;
 enum PACKAGE_OBJECT_TYPE {};
 
 class TESPackage {
@@ -1205,11 +1160,6 @@ template BGSProcedureTyped<BGSProcedureBase, kProcedureEatParamTypes>::BGSProced
 namespace ns_BGSProcedureEat_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedureEat)
 
-struct BGSProcedureParamInfo
-{
-    const char* name;
-    uint32_t type;
-};
 
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -1342,7 +1292,6 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureEatParamTypes(void* apArg
 
 // @f4 0x1406cd0c0
 namespace ns_BSTDerivedCreator_BGSProcedureEat_IProcedure_scalar_deleting_dtor {
-class IProcedure;
 
 // Interface for factory creators producing objects of type T.
 template <class T>

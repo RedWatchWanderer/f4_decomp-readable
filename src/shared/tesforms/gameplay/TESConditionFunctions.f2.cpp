@@ -11,6 +11,11 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "shared/ConsoleLog.h"
+#include "TESObjectREFR.h"
+#include "shared/ConditionCheckParams.h"
+#include "shared/Form.h"
+#include "Actor.h"
+#include "AIProcess.h"
 
 // @f4 0x1404c6dc0
 namespace ns_Script_IsInCritStageConditionFunction {
@@ -109,7 +114,6 @@ bool Script_GetWithinDistanceConditionFunction(const ConditionSubject& subject, 
 
 // @f4 0x1404c7770
 namespace ns_Script_GetWithinActivateDistanceConditionFunction {
-class TESObjectREFR;
 
 float TESObjectREFR_GetDistanceSqFromReference(TESObjectREFR* from, TESObjectREFR* to, bool arg3, bool arg4, bool arg5);  // the squared distance between two references
 
@@ -120,11 +124,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -170,11 +169,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -287,7 +281,6 @@ bool Cmd_GetLineOfSight_Eval(ConditionCheckParams& params, void* param1, void* p
 // @f4 0x1404ca0b0
 namespace ns_Script_IsBleedingOutConditionFunction {
 class Actor;
-class TESForm;
 
 // stand-in: TESObjectREFR (only the form type, the base object and the display name are used here)
 class TESObjectREFR {
@@ -355,7 +348,6 @@ bool Cmd_IsBleedingOut_Eval(ConditionCheckParams& params, void* param1, void* pa
 // @f4 0x1404ca240
 namespace ns_Script_GetAllowFlyingConditionFunction {
 class Actor;
-class TESForm;
 
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
@@ -767,11 +759,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -813,10 +800,6 @@ public:
     uint32_t GetStateFlags() const { return *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(this) + 0x130); }
 };
 
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
@@ -956,7 +939,6 @@ bool Script_IsTimePassingConditionFunction(TESObjectREFR* apRefObject, void* apP
 
 // @f4 0x1404ce760
 namespace ns_Script_GetOwnershipConditionFunction {
-class TESForm;
 class ExtraDataList;
 
 // stand-in: TESObjectREFR (only the base object, the extra data and the ownership query are used here)
@@ -980,11 +962,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -1054,8 +1031,6 @@ bool IsCellOwner(TESObjectREFR** subject, TESObjectCELL* cell, TESForm* owner, C
 
 // @f4 0x1404ce8d0
 namespace ns_Script_GetActorRefOwnerConditionFunction {
-class TESForm;
-class Actor;
 
 // stand-in: ExtraDataList (the extra data of a reference)
 class ExtraDataList {
@@ -1079,11 +1054,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -1112,8 +1082,6 @@ bool Cmd_IsActorRefOwner_Eval(ConditionCheckParams& params, void* param1, void* 
 
 // @f4 0x1404ce980
 namespace ns_Script_HasActorRefOwnerConditionFunction {
-class TESForm;
-class Actor;
 
 // stand-in: ExtraDataList (the extra data of a reference)
 class ExtraDataList {
@@ -1137,11 +1105,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -1171,7 +1134,6 @@ bool Cmd_HasActorRefOwner_Eval(ConditionCheckParams& params, void* param1, void*
 // @f4 0x1404ceec0
 namespace ns_Script_IsSneakingConditionFunction {
 class Actor;
-class TESForm;
 
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
@@ -1207,11 +1169,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -1263,11 +1220,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -1683,7 +1635,6 @@ bool Cmd_IsInInterior_Eval(ConditionCheckParams& params, void* param1, void* par
 // @f4 0x1404cf6f0
 namespace ns_Script_IsActorVictimConditionFunction {
 class Actor;
-class TESForm;
 
 // stand-in: TESObjectREFR (only the form type, the base object and the display name are used here)
 class TESObjectREFR {
@@ -2039,7 +1990,6 @@ bool Cmd_IsCarryable_Eval(ConditionCheckParams& params, void* param1, void* para
 
 // @f4 0x1404d3210
 namespace ns_Script_GetSceneActiveConditionFunction {
-class TESObjectREFR;
 
 // stand-in: TESForm
 class TESForm {
@@ -2074,16 +2024,7 @@ public:
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);    // looks a form up by its ID
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -2111,7 +2052,6 @@ bool Cmd_IsScenePlaying_Eval(ConditionCheckParams& params, void* param1, void* p
 
 // @f4 0x1404d32e0
 namespace ns_Script_GetSceneActionCompletedConditionFunction {
-class TESObjectREFR;
 
 // stand-in: TESForm
 class TESForm {
@@ -2145,16 +2085,7 @@ public:
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);    // looks a form up by its ID
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -2183,15 +2114,6 @@ bool Cmd_IsSceneActionComplete_Eval(ConditionCheckParams& params, void* param1, 
 
 // @f4 0x1404d3fd0
 namespace ns_Script_GetIsFlyingConditionFunction {
-struct Form
-{
-    const void* dispatch;
-    uint64_t sourceFiles;
-    uint32_t flags;
-    uint32_t formId;
-    uint16_t registrationState;
-    uint8_t formType;
-};
 
 struct ConditionSubject
 {
@@ -2268,11 +2190,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -2326,11 +2243,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -2384,11 +2296,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -2420,7 +2327,6 @@ bool Cmd_GetIsHastyLandRequest_Eval(ConditionCheckParams& params, void* param1, 
 // @f4 0x1404d43d0
 namespace ns_Script_HasAssociationTypeIdConditionFunction {
 class Actor;
-class TESForm;
 class BGSAssociationType;
 
 // stand-in: BGSRelationship (only the association type is used here)
@@ -2455,11 +2361,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -2494,7 +2395,6 @@ bool Cmd_HasAssociationType_Eval(ConditionCheckParams& params, void* param1, voi
 // @f4 0x1404d44d0
 namespace ns_Script_HasFamilyRelationshipConditionFunction {
 class Actor;
-class TESForm;
 
 // stand-in: BGSRelationship (only the association type is used here)
 class BGSRelationship {
@@ -2527,11 +2427,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -2628,7 +2523,6 @@ bool Script_HasParentRelationshipConditionFunction(ConditionContext* context, Re
 // @f4 0x1404d4ea0
 namespace ns_Script_GetPlayerRadioFrequencyConditionFunction {
 // stand-in: what a condition function is evaluated on
-struct ConditionCheckParams;
 
 // stand-in: the player's radio state
 struct PlayerRadio {
@@ -2639,11 +2533,6 @@ struct PlayerRadio {
 extern PlayerRadio* BSTSingletonSDMBase_pinstanceS_PipboyManager;      // the player's radio
 float RadioManager_QCurrentPlayerFreq();                  // the frequency of the radio station that is playing
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -2932,7 +2821,6 @@ struct Velocity {
   float x, y, z;
   float NiPoint3_GetZAngleFromVector() const;
 };
-struct AIProcess;
 struct Actor {
   char formHeader[0x1a];
   unsigned char formType;
@@ -3045,11 +2933,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -3132,7 +3015,6 @@ bool Script_GetBribeSuccessConditionFunction(Form* const* subject, const void*, 
 // @f4 0x1404d6240
 namespace ns_Script_GetIntimidateSuccessConditionFunction {
 class Actor;
-class TESForm;
 
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
@@ -3156,11 +3038,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -3186,7 +3063,6 @@ bool Cmd_GetIntimidateSuccess_Eval(ConditionCheckParams& params, void* param1, v
 // @f4 0x1404d6300
 namespace ns_Script_GetArrestedStateConditionFunction {
 class Actor;
-class TESForm;
 
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
@@ -3216,11 +3092,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -3246,7 +3117,6 @@ bool Cmd_GetArrestedState_Eval(ConditionCheckParams& params, void* param1, void*
 // @f4 0x1404d63c0
 namespace ns_Script_GetArrestingActorConditionFunction {
 class Actor;
-class TESForm;
 
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
@@ -3270,11 +3140,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: the console log
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
@@ -3336,7 +3201,6 @@ bool Cmd_EPIsDamageType_Eval(ConditionCheckParams& params, void* param1, void* p
 
 // @f4 0x1404d7140
 namespace ns_Script_PlayerKnowsConditionFunction {
-class TESObjectREFR;
 
 // stand-in: TESForm (only the known flag and the name getter are used here)
 class TESForm {
@@ -3402,10 +3266,6 @@ public:
     virtual const char* vf1d0();        // 1d0 the full name
 };
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the console log
 class ConsoleLog {
@@ -3719,7 +3579,6 @@ bool Cmd_HasScopeWeaponEquipped_Eval(ConditionCheckParams& params, void* param1,
 
 // @f4 0x1404d7c20
 namespace ns_Script_IsPlayerInRegionConditionFunction {
-class TESObjectREFR;
 class TESRegion;
 
 // stand-in: TESForm (only the form type is used here)
@@ -3765,10 +3624,6 @@ struct PlayerCharacter {
 
 extern PlayerCharacter* pPlayer_2;              // the player
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the console log
 class ConsoleLog {
@@ -3807,29 +3662,6 @@ bool Cmd_IsPlayerInRegion_Eval(ConditionCheckParams& params, TESForm* region, vo
 namespace ns_Script_GetLastCrippledActorValueConditionFunction {
 class Actor;
 
-// stand-in: TESForm
-class TESForm {
-public:
-    virtual void vf000(); virtual void vf008(); virtual void vf010(); virtual void vf018();
-    virtual void vf020(); virtual void vf028(); virtual void vf030(); virtual void vf038();
-    virtual void vf040(); virtual void vf048(); virtual void vf050(); virtual void vf058();
-    virtual void vf060(); virtual void vf068(); virtual void vf070(); virtual void vf078();
-    virtual void vf080(); virtual void vf088(); virtual void vf090(); virtual void vf098();
-    virtual void vf0A0(); virtual void vf0A8(); virtual void vf0B0(); virtual void vf0B8();
-    virtual void vf0C0(); virtual void vf0C8(); virtual void vf0D0(); virtual void vf0D8();
-    virtual void vf0E0(); virtual void vf0E8(); virtual void vf0F0(); virtual void vf0F8();
-    virtual void vf100(); virtual void vf108(); virtual void vf110(); virtual void vf118();
-    virtual void vf120(); virtual void vf128(); virtual void vf130(); virtual void vf138();
-    virtual void vf140(); virtual void vf148(); virtual void vf150(); virtual void vf158();
-    virtual void vf160(); virtual void vf168(); virtual void vf170(); virtual void vf178();
-    virtual void vf180(); virtual void vf188(); virtual void vf190(); virtual void vf198();
-    virtual void vf1A0(); virtual void vf1A8(); virtual void vf1B0(); virtual void vf1B8();
-    virtual void vf1C0(); virtual void vf1C8();
-    virtual const char* GetFormEditorID() const;
-
-    uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
-};
 
 // stand-in: ActorValueInfo
 class ActorValueInfo : public TESForm {
@@ -3893,7 +3725,6 @@ bool Cmd_LastCrippledCondition_Eval(ConditionCheckParams& params, void* param1, 
 
 // @f4 0x1404d8f10
 namespace ns_Script_GetSceneActionPercentConditionFunction {
-class TESObjectREFR;
 
 // stand-in: TESForm
 class TESForm {
@@ -3928,10 +3759,6 @@ public:
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);    // looks a form up by its ID
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the console log
 class ConsoleLog {
@@ -4072,14 +3899,9 @@ bool Cmd_HasKey_Eval(ConditionCheckParams& params, void* param1, void* param2, f
 
 // @f4 0x1404da2a0
 namespace ns_Script_IsPlayerListeningConditionFunction {
-class TESObjectREFR;
 
 bool RadioManager_IsPlayerListening(float radius);       // whether the player is listening within a radius
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the console log
 class ConsoleLog {

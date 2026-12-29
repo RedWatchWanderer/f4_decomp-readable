@@ -9,6 +9,7 @@
 #include "shared/EventSourceSpinLock.h"
 #include "shared/Member20_Object.h"
 #include "BSFixedString.h"
+#include "BSTEventSink.h"
 
 // @f4 0x1409e6010
 namespace ns_BSIdleInputWatcher_ProcessEvent {
@@ -120,11 +121,6 @@ public:
 
 struct MenuOpenCloseEvent;
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 class InputEvent {
 public:

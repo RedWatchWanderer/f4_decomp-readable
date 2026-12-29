@@ -15,6 +15,9 @@
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
+#include "shared/hknpThreadSafetyCheck.h"
+#include "hknpCollisionTypes.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x140c89010
 namespace ns_TelekinesisEffect_lambda_3917b636_operator_call {
@@ -306,18 +309,7 @@ namespace BSContainer
 class bhkWorld;
 class BGSSoundDescriptorForm;
 
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
-class hknpBody
-{
-public:
-    char pad00[0x90];
-};
 
 class hknpWorld
 {
@@ -402,12 +394,6 @@ public:
     BGSSoundDescriptorForm* pTelekinesisReleaseSound;   // +0x730
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 class hknpBSMouseSpringAction
 {

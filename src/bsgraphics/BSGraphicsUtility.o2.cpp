@@ -8,6 +8,7 @@
 #include "BSScrapArray.h"
 #include <new>
 #include <emmintrin.h>
+#include "NiAVObject.h"
 
 // @f4 0x141d2f3e0
 namespace ns_NiParticlesData_SortData_dtor {
@@ -15,15 +16,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base);
 
 class ScrapHeap;
 
-class BSScrapArrayAllocator
-{
-public:
-    void Deallocate();
-
-    ScrapHeap* pAllocator;
-    void* data;
-    unsigned int capacity;
-};
 
 // BSTArrayBase with its out-of-line destructor (not declared in the shared header yet).
 struct BSTArrayBaseOwner : BSTArrayBase
@@ -73,7 +65,6 @@ namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_AddUninitialized_BSGraphi
 // BSTArray<NiAVObject const*, BSTArrayHeapAllocator>::AddUninitialized()
 
 
-class NiAVObject;
 
 template <class T, class A = BSTArrayHeapAllocator>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase

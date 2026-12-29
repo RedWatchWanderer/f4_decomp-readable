@@ -14,11 +14,6 @@ namespace ns_hkbGetWorldFromModelModifier_createInternalState {
 // src: PC_PDB_2019 0x141fcbf50 hkbGetWorldFromModelModifierInternalState allocation helper (heap blockAlloc + placement construct)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-class hkMemoryAllocator {
-public:
-  virtual void v0();
-  virtual void* blockAlloc(int numBytes);
-};
 class hkbGetWorldFromModelModifierInternalState {
 public:
   virtual ~hkbGetWorldFromModelModifierInternalState();
@@ -63,31 +58,9 @@ void hkbGetWorldFromModelModifier_getInternalState(const CopySource* pSource, Co
 
 // @f4 0x141fcbfc0
 namespace ns_hkbGetWorldFromModelModifier_setInternalState {
-class hkVector4f {
-public:
-    hkVector4f& operator=(const hkVector4f& other)
-    {
-        m_quad = other.m_quad;
-        return *this;
-    }
 
-    __m128 m_quad;
-};
 
-class hkQuaternionf {
-public:
-    hkVector4f m_vec;
-};
 
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject();
-};
-
-class hkReferencedObject : public hkBaseObject {
-public:
-    unsigned int m_memSizeAndRefCount; // +0x08
-};
 
 class hkbModifier : public hkReferencedObject {
 public:

@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <stddef.h>
+#include "shared/IAIWorldLocation.h"
 
 class BSFixedString {
 public:
@@ -315,7 +316,6 @@ struct IDLE_REPLAY_DELAY {
     unsigned int uiTime;
 };
 struct QueuedDialogueType;
-class IAIWorldLocation;
 class Crime;
 
 struct HighProcessData {

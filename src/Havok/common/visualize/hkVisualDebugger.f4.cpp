@@ -454,26 +454,8 @@ extern "C" unsigned __int64 hkStopwatch_getTickCounter();
 class hkStreamReader { public: char m_firstByte; };
 class hkStreamWriter { public: char m_firstByte; };
 
-class hkOstream {
-public:
-    virtual ~hkOstream();
-    hkOstream& operator<<(const char* text);
-};
 
-class hkErrStream : public hkOstream {
-public:
-    hkErrStream(void* buffer, int size);
-    virtual ~hkErrStream();
 
-    void* m_buffer;
-    int m_size;
-    char m_padding[4];
-};
-
-class hkError {
-public:
-    static int messageReport(int id, const char* text, const char* file, int line);
-};
 
 class hkStopwatch {
 public:
@@ -585,14 +567,6 @@ void hkVisualDebugger::pollForNewClients()
 
 // @f4 0x1419c62b0
 namespace ns_hkVisualDebugger_dtor {
-class hkMemoryAllocator {
-public:
-    virtual void f00();
-    virtual void f08();
-    virtual void f10();
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 extern "C" char hkContainerHeapAllocator_s_alloc[];
 
@@ -602,45 +576,8 @@ struct hkContainerHeapAllocator {
     }
 };
 
-class hkStringPtr {
-public:
-    ~hkStringPtr();
-    const char* m_stringAndFlag;
-};
 
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject {
-public:
-    virtual void vfn08();
-    virtual void vfn10();
-    virtual void deleteThis() const;
-
-    union {
-        long m_refCountAndSize;
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-    };
-
-    __forceinline void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long oldVal;
-            long nextVal;
-            do {
-                oldVal = m_refCountAndSize;
-                nextVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xFFFF);
-            } while (_InterlockedCompareExchange(const_cast<long*>(&m_refCountAndSize), nextVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(nextVal) == 0) {
-                deleteThis();
-            }
-        }
-    }
-};
 
 template <class T>
 struct hkPodArray {
@@ -747,7 +684,6 @@ public:
 };
 
 extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct hkContainerHeapAllocator {};
 
 template <typename T, typename Allocator>
 class hkArray {
@@ -973,19 +909,10 @@ void hkVisualDebugger::createClient(hkSocket* socket, hkStreamReader* reader, hk
 
 // @f4 0x1419c7b50
 namespace ns_hkArray_hkStringPtr_hkContainerHeapAllocator_expandOne {
-class hkStringPtr
-{
-public:
-    hkStringPtr();
-
-private:
-    const char* m_stringAndFlag;
-};
 
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator {};
 
 class hkArrayUtil
 {
@@ -993,14 +920,6 @@ public:
     static void _reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
 };
 
-template <class Element>
-class hkArrayBase
-{
-protected:
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class Element, class Allocator>
 class hkArray : public hkArrayBase<Element>

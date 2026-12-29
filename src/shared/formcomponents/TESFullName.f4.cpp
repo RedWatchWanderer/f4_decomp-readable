@@ -1,6 +1,7 @@
 // Functions of shared/formcomponents/TESFullName in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BaseFormComponent.h"
+#include "TESForm.h"
 
 // @f4 0x1401599b0
 namespace ns_TESFullName_GetFullName_TESForm {
@@ -46,16 +47,6 @@ namespace BSCRC32
 }
 
 
-// src: PC_PDB_2019 (TESForm, reduced)
-class TESForm : public BaseFormComponent
-{
-public:
-    void* SourceFiles;                  // 08
-    unsigned int iFormFlags;            // 10
-    unsigned int iFormID;               // 14
-    unsigned short sInGameFormFlags;    // 18
-    unsigned char cFormType;            // 1A
-};
 
 // src: PC_PDB_2019 (BSTScatterTableEntry<const TESForm*, BGSLocalizedString>)
 struct FormNameMapEntry

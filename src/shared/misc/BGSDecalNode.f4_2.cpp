@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "NiPointer.h"
 
 // @f4 0x14018a600
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -11,13 +12,6 @@ namespace ns_BGSDecalNode_ctor {
 
 class BSTempEffect;
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T>

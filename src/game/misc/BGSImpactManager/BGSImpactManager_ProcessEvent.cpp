@@ -8,6 +8,9 @@
 #include "MemoryManager.h"
 #include <new>
 #include <xmmintrin.h>
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTArrayIterator.h"
+#include "BSTEventSource.h"
 
 class TESObjectCELL;
 class BipedAnim {
@@ -78,19 +81,6 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
     return smartPointerOut.m_pObject != 0;
 }
 class BGSFootstepSet;
-struct BSTArrayIteratorBase {
-  ~BSTArrayIteratorBase() {}
-};
-template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
-  T *current;
-  BSTArrayIterator(T *p) : current(p) {}
-  T &operator*() const { return *current; }
-  BSTArrayIterator &operator++() {
-    ++current;
-    return *this;
-  }
-  bool operator!=(const BSTArrayIterator &other) const { return current != other.current; }
-};
 struct FootstepArray : BSScrapArrayAllocator, BSTArrayBase {
   typedef BSTArrayIterator<BGSFootstepSet *> iterator;
   void Append(BGSFootstepSet *set) {
@@ -124,7 +114,6 @@ extern Actor *pPlayer_2;
 extern bool bFootstepSoundsEnabled_uValue_str;
 extern char NPCFootPool;
 class BGSImpactManager;
-template <class T> class BSTEventSource;
 struct BGSActorEvent {
   ActorHandle hActor;
 };

@@ -70,21 +70,6 @@ public:
     uint16_t usPendingValue;    // 0x4E
 };
 
-// A counted reference to an engine object.
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* pObject) : m_pObject(pObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    NiPointer(const NiPointer& rhs) : m_pObject(rhs.m_pObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    T* operator->() const { return m_pObject; }
-    T* get() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 
 // What one actor knows about another one.

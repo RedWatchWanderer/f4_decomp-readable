@@ -8,6 +8,10 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "Setting.h"
+#include "NiPoint3A.h"
+#include "AIProcess.h"
+#include "Actor.h"
+#include "NiPointer.h"
 
 // @f4 0x140efc210
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -15,10 +19,6 @@ namespace ns_PlayerCharacter_UpdateGunBlocked {
 #define NIPOINT3_SPECIAL_MEMBERS
 
 
-class __declspec(align(16)) NiPoint3A : public NiPoint3 {
-public:
-    float w;
-};
 
 class PlayerCharacter;
 class NiCamera;
@@ -411,8 +411,6 @@ void PlayerCharacter::UpdateGunBlocked(float afUpdateTime) {
 
 // @f4 0x140efc560
 namespace ns_PlayerCharacter_CanEnterIronSights {
-class AIProcess;
-class Actor;
 class ActorStance {
 public:
     bool a, b, c;
@@ -722,26 +720,6 @@ public:
     float strength;
 };
 
-template <class T> class NiPointer {
-public:
-    T* operator->() const { return object; }
-    operator bool() const { return object != 0; }
-    NiPointer& operator=(T* replacement)
-    {
-        T* previous = object;
-        if (previous != replacement) {
-            if (replacement)
-                replacement->IncRefCount();
-            object = replacement;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-private:
-    T* object;
-};
 
 class Actor {
 protected:

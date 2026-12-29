@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <windows.h>
 #include <new>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141dee340
 namespace ns_hkcdStaticMeshTreeBase_staticClass {
@@ -121,22 +122,6 @@ struct Elem {
     uint32_t f;
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_cleanupLoadedObjecthkcdStaticMeshTreeBaseSection

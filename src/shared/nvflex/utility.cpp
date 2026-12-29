@@ -23,6 +23,11 @@
 #include "shared/ScatterTableCounts.h"
 #include "shared/SortedRange.h"
 #include "shared/ValueBuffer.h"
+#include "havok_base.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpShapeKeyPath.h"
+#include "shared/BSIntToType.h"
+#include "shared/ScatterEntry.h"
 
 // @f4 0x1402745e0
 namespace ns_hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateDirectionH_utility {
@@ -636,13 +641,8 @@ uint32_t BSCRC32_CRC_NiPoint3(Object* object, uint32_t value)
 
 // @f4 0x14027d490
 namespace ns_BSCRC32_CRC_NiPoint3_BSIntToType_12 {
-// src: modding community (Buffout 4 PDB)
-template <uint32_t N>
-struct BSIntToType {
-};
 
 // class key unknown (no RTTI)
-class NiPoint3;
 
 // CRC-32 checksums of objects.  src: modding community (Buffout 4 PDB)
 struct BSCRC32 {
@@ -934,7 +934,6 @@ void* hkQuaternionf_ctor_hkRotationf(void* apThis)
 // @f4 0x14027e290
 namespace ns_hknpShapeCollectorWithInplaceTriangle_ctor {
 
-class hknpTriangleShape;
 
 class hknpInplaceTriangleShape
 {
@@ -1096,18 +1095,6 @@ public:
     virtual void bufFree(void* buffer, int numBytes);
 };
 
-// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
-
-    void _clearAndDeallocate(hkMemoryAllocator& allocator);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 // hkContainerHeapAllocator::s_alloc  // src: reasoned (the allocator ~hkArray frees through)
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
@@ -1333,50 +1320,6 @@ public:
     virtual void bufFree(void* p, int numBytes);
 };
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };
-class hkMemoryRouter {
-public:
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    hkMemoryAllocator* m_heap;   // 58
-};
-template <typename T>
-class hkArray {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    ~hkArray() {
-        m_size = 0;
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-            hkContainerHeapAllocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T));
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-class hkBaseObject { public: virtual ~hkBaseObject() {} };
-class hkReferencedObject : public hkBaseObject {
-public:
-    static void operator delete(void* p, size_t nbytes) {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, b->m_memSize == 0xffff ? static_cast<int>(nbytes) : b->m_memSize);
-    }
-    uint16_t m_referenceCount;   // 08
-    uint16_t m_memSize;          // 0a
-    uint32_t m_pad0c;
-};
 class hkGeometry : public hkReferencedObject {
 public:
     virtual ~hkGeometry();
@@ -2000,10 +1943,6 @@ void BSTScatterTableBase_Rehash_NiPoint3_uint(Table_BSTScatterTableBase_Rehash_N
 
 // @f4 0x14027f7d0
 namespace ns_BSTScatterTableKernel_SetAt_NiPoint3_BSTScatterTableHeapAllocator {
-struct ScatterEntry {
-    uint8_t payload[0x10];
-    ScatterEntry* next;
-};
 
 struct ScatterTable;
 extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_NiPoint3_uint(ScatterTable* table, ScatterEntry* entries);
@@ -2390,15 +2329,6 @@ namespace ns_hkArrayBase_hkVector4f_clearAndDeallocate {
 // Empties a Havok array of 16-byte elements and gives its buffer back to the allocator (unless the buffer is not
 // owned), leaving it with no storage.
 
-class hkMemoryAllocator
-{
-public:
-	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
-	virtual void bufFree(void* a_data, int32_t a_numBytes);
-};
 
 struct hkVector4
 {
@@ -2474,18 +2404,6 @@ public:
     int getId() const;
 };
 
-// src: PDB 1.10.155 (class, bases, members m_flags..m_properties, the layout; untouched ranges are gaps named by their offset); a private stand-in until include/ has the class
-class hknpShape : public hkReferencedObject
-{
-public:
-    hkUint16 m_flags;
-    hkUint8 m_numShapeKeyBits;
-    hkUint8 m_dispatchType;
-    float m_convexRadius;
-    hkUint64 m_userData;
-    void* m_properties;
-    unsigned char unknown028[8];
-};
 
 // src: PDB 1.10.155 (class, base, member m_vertices, the layout; the reserved range is a gap named by its offset); a private stand-in until include/ has the class
 class hknpConvexShape : public hknpShape
@@ -2703,18 +2621,6 @@ public:
     __forceinline int getId() const { return getInt24W(); }
 };
 
-// src: PDB 1.10.155 (class, bases, members m_flags..m_properties, the layout; the range after m_properties is a gap named by its offset); a private stand-in until include/ has the class
-class hknpShape : public hkReferencedObject
-{
-public:
-    hkUint16 m_flags;
-    hkUint8 m_numShapeKeyBits;
-    hkUint8 m_dispatchType;
-    float m_convexRadius;
-    hkUint64 m_userData;
-    void* m_properties;
-    unsigned char unknown028[8];
-};
 
 // src: PDB 1.10.155 (class, base, member m_vertices, the layout; the reserved range is a gap named by its offset); a private stand-in until include/ has the class
 class hknpConvexShape : public hknpShape
@@ -2772,12 +2678,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (struct, members m_key and m_size, the layout); a private stand-in until include/ has the type
-struct hknpShapeKeyPath
-{
-    unsigned int m_key;
-    int m_size;
-};
 
 // src: PC_PDB_2019 0x140280620 (function name and parameter)
 // src: PDB 1.10.155 (struct, members and layout; the shape tag path and the padding before the shape buffer are gaps named by their offsets)

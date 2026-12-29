@@ -2,6 +2,9 @@
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
+#include "MemoryManager.h"
+#include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x141c1dad0
 namespace ns_NiFloatInterpolator_CreateClone {
@@ -11,21 +14,6 @@ extern const float NiInterpolator_INVALID_FLOAT;
 extern "C" long _InterlockedIncrement(volatile long* addend);
 extern "C" long _InterlockedDecrement(volatile long* addend);
 
-class MemoryManager
-{
-public:
-    static MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    __declspec(nothrow) void* Allocate(size_t size, unsigned int alignment, bool aligned);
-
-protected:
-    static __declspec(nothrow) void UpdateInitState(char* buffer, unsigned int* fence);
-};
 
 enum MEM_CONTEXT : int
 {
@@ -51,26 +39,6 @@ private:
     MEM_CONTEXT previousContext;
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(&m_uiRefCount);
-    }
-
-    bool DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        return count != 0;
-    }
-
-private:
-    volatile long m_uiRefCount;
-};
 
 class NiObject : public NiRefObject
 {
@@ -85,30 +53,6 @@ public:
 
 class NiCloningProcess;
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_ptr(nullptr) {}
-
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* old = m_ptr;
-        T* fresh = other.m_ptr;
-        if (old != fresh)
-        {
-            if (fresh)
-                fresh->IncRefCount();
-            m_ptr = fresh;
-            if (old && !old->DecRefCount())
-                old->DeleteThis();
-        }
-        return *this;
-    }
-
-private:
-    T* m_ptr;
-};
 
 class NiKeyBasedInterpolator : public NiObject
 {

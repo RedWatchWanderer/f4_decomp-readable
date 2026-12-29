@@ -24,6 +24,11 @@
 #include "shared/ScatterTable.h"
 #include "shared/SortedRange.h"
 #include "shared/TableEntry.h"
+#include "shared/BGSLocalizedString.h"
+#include "shared/FixedString.h"
+#include "shared/BGSSaveLoadBuffer.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/TESCondition.h"
 
 // @f4 0x1402a44c0
 namespace ns_BGSCharacterTint_lambda_3917b636_operator_call {
@@ -2577,10 +2582,6 @@ namespace ns_BGSCharacterTint_Template_TextureSet_LoadImpl {
 struct PluginReader;
 struct StringEntry;
 
-struct FixedString
-{
-    StringEntry* entry;
-};
 
 struct TextureSetData
 {
@@ -2904,10 +2905,6 @@ int TintCleanupFunctor::BGSCharacterTint_lambda_40579570_operator_call(TintEntry
 
 // @f4 0x1402a7120
 namespace ns_BGSCharacterTint_lambda_36ffe065_operator_call {
-class BGSSaveLoadBuffer {
-public:
-  char *pBuffer;
-};
 
 class BGSSaveGameBuffer {
 public:
@@ -4042,9 +4039,6 @@ public:
 }
 }
 
-struct NoOpPreviousValueFunctor
-{
-};
 
 struct TintScatterEntry;
 
@@ -4145,13 +4139,7 @@ enum EntrySlot {
 };
 }
 
-struct BGSLocalizedString {
-    BSFixedString StringData;
-};
 
-struct TESCondition {
-    void* pHead;
-};
 
 namespace BGSCharacterTint {
 namespace Template {
@@ -5333,13 +5321,6 @@ TintTemplateEntry* BGSCharacterTint_Template_Entry_ctor(TintTemplateEntry* aEntr
 
 // @f4 0x1402a9900
 namespace ns_BGSCharacterTint_Template_Group_ctor {
-class BGSLocalizedString {
-public:
-    BGSLocalizedString();
-
-private:
-    const char* data;
-};
 
 extern "C" void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern "C" void BSTArrayBase_ctor(BSTArrayBase* array);

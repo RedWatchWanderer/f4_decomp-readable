@@ -18,6 +18,9 @@
 #include "shared/Member18_Object.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
+#include "TESForm.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "shared/BGSLocalizedString.h"
 
 // @f4 0x140561350
 namespace ns_BGSEntryPointFunction_lambda_3917b636_operator_call {
@@ -443,28 +446,7 @@ extern uint32_t BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount;
 
 class ActorValueInfo;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
 
-    uint64_t uiUnknown08;   // meaning unknown
-    uint32_t uiUnknown10;   // meaning unknown
-    uint32_t uiFormID;
-    uint16_t usUnknown18;   // meaning unknown
-    uint8_t cFormType;
-    uint8_t cUnknown1B;     // meaning unknown
-    uint32_t uiUnknown1C;   // meaning unknown
-};
-
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-
-    uint32_t uiRefCount;
-    uint32_t uiUnknown0C;   // meaning unknown
-};
 
 class BSTEventSinkA
 {
@@ -484,11 +466,6 @@ public:
     virtual ~BSTEventSinkC();
 };
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 class ActorValueOwner
@@ -1117,20 +1094,6 @@ public:
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-
-public:
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-
-    static MemoryManager& Instance() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-};
 
 class BGSEntryPointFunctionData {
 public:
@@ -2092,11 +2055,6 @@ extern const unsigned char BGSEntryPointFunctionDataActivateChoice_vftable[];
 struct BGSPerk;    // src: PDB 1.10.155
 struct SpellItem;  // src: PDB 1.10.155
 
-// BGSLocalizedString  // src: PDB 1.10.155
-struct BGSLocalizedString
-{
-    const void* StringData;
-};
 
 // BGSEntryPointFunctionDataActivateChoice : BGSEntryPointFunctionData  // src: PDB 1.10.155
 struct BGSEntryPointFunctionDataActivateChoice

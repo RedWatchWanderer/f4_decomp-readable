@@ -11,6 +11,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "shared/PolymorphicObject.h"
+#include "shared/BSPathingRequest.h"
 
 // @f4 0x140795a60
 namespace ns_PathingRequestFlyOrbit_ctor {
@@ -273,7 +274,6 @@ FlyOrbitFactory* FlyOrbitFactory::AutoRegisterCreator_ctor_PathingRequestFlyOrbi
 
 // @f4 0x140795d00
 namespace ns_AutoRegisterFactory_ctor_PathingRequestFlyOrbit {
-class BSPathingRequest;
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
 class PathingRequestFlyOrbit;
@@ -458,7 +458,6 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 
 // @f4 0x140795f60
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_PathingRequestFlyOrbit {
-class BSPathingRequest;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -555,10 +554,6 @@ namespace ns_BSTDerivedCreator_PathingRequestFlyOrbit_BSPathingRequest_Destroy {
 
 #ifndef BSPathingRequest_DESTRUCTOR_DECLARED
 #define BSPathingRequest_DESTRUCTOR_DECLARED
-class BSPathingRequest {
-public:
-    virtual ~BSPathingRequest();
-};
 #endif
 
 void BSTDerivedCreator_PathingRequestFlyOrbit_BSPathingRequest_Destroy(void*, BSPathingRequest* product)

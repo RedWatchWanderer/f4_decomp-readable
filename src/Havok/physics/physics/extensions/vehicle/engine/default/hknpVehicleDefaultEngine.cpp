@@ -4,6 +4,20 @@
 #include "havok_base.h"
 #include <xmmintrin.h>
 #include "shared/hkpVehicleFrictionStatus.h"
+#include "shared/hkBitFieldBase.h"
+#include "shared/hkBitFieldStorage.h"
+#include "shared/hkPtrAndInt.h"
+#include "shared/hkSignal2.h"
+#include "hkAabb16.h"
+#include "shared/hkSignal.h"
+#include "shared/hkSlot.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpBroadPhase.h"
+#include "shared/hknpConstraintIdDiscriminant.h"
+#include "shared/hknpSimulation.h"
+#include "hknpSolverInfo.h"
+#include "shared/hknpStepInput.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x141f964f0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -15,16 +29,11 @@ namespace ns_hknpVehicleDefaultEngine_calcEngineInfo {
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
-template<class T0> class hkBitFieldBase;
-template<class T0> struct hkBitFieldStorage;
 template<class T0> class hkBlockStream;
-template<class T0, class T1, int V2> class hkPtrAndInt;
 template<class T0> struct hkSignal1;
-template<class T0, class T1> struct hkSignal2;
 template<class T0, class T1, class T2> struct hkSignal3;
 struct _RTL_CRITICAL_SECTION;
 struct _RTL_CRITICAL_SECTION_DEBUG;
-struct hkAabb16;
 class hkBitField;
 class hkBlockStreamAllocator;
 namespace hkBlockStreamBase {
@@ -38,17 +47,12 @@ class hkCriticalSection;
 class hkIntSpaceUtil;
 class hkPrimaryCommandDispatcher;
 class hkSecondaryCommandDispatcher;
-struct hkSignal;
-struct hkSlot;
 class hknpAction;
 class hknpActionManager;
-class hknpBody;
 struct hknpBodyCinfo;
-struct hknpBodyId;
 struct hknpBodyIdBaseDiscriminant;
 class hknpBodyManager;
 class hknpBodyQualityLibrary;
-class hknpBroadPhase;
 class hknpBroadPhaseConfig;
 class hknpCollisionCacheManager;
 class hknpCollisionDispatcher;
@@ -57,36 +61,26 @@ class hknpCollisionQueryDispatcherBase;
 class hknpConstraint;
 class hknpConstraintAtomSolver;
 class hknpConstraintCinfo;
-struct hknpConstraintIdDiscriminant;
 class hknpConstraintManager;
 class hknpContactConstraintSolver;
-struct hknpContactSolverType;
 class hknpDeactivationManager;
 class hknpEventDispatcher;
 class hknpInternalCommandProcessor;
 class hknpMaterialLibrary;
-class hknpModifierManager;
-class hknpMotion;
 struct hknpMotionCinfo;
-struct hknpMotionId;
 struct hknpMotionIdBaseDiscriminant;
 class hknpMotionManager;
 class hknpMotionPropertiesLibrary;
 class hknpNullShapeTagCodec;
 class hknpPostCollideTask;
 class hknpPostSolveTask;
-class hknpShape;
 class hknpShapeManager;
 class hknpShapeTagCodec;
-class hknpSimulation;
 class hknpSimulationContext;
 class hknpSolverData;
-struct hknpSolverInfo;
 class hknpSolverSumVelocity;
 class hknpSolverVelocity;
 class hknpSpaceSplitter;
-struct hknpStepInput;
-class hknpThreadSafetyCheck;
 class hknpTyremarksInfo;
 class hknpTyremarksWheel;
 class hknpUnaryAction;
@@ -165,12 +159,6 @@ class hknpAction : public hkReferencedObject
 {
 public:
 	unsigned __int64 m_userData;
-};
-struct hknpBodyId : public hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>
-{
-	hknpBodyId() {}
-	explicit hknpBodyId(int value) : hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>(value) {}
-	hknpBodyId(const hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>& handle) : hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>(handle) {}
 };
 class hknpUnaryAction : public hknpAction
 {

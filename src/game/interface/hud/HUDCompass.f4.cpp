@@ -14,6 +14,14 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include "shared/BSTObjectArenaHeapAlloc.h"
+#include "TESObjectREFR.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/ScaleformHeap.h"
+#include "BSTEventSink.h"
+#include "shared/BSGFxDisplayObject.h"
+#include "shared/BSTValueEventSink.h"
+#include "shared/ShowingLongSubtitleEvent.h"
+#include "BSTEventSource.h"
 
 // @f4 0x140a1be10
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -24,7 +32,6 @@ namespace ns_HUDCompassBase_ProcessCompassMarkerFunctor {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-class TESObjectREFR;
 
 namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
@@ -106,10 +113,6 @@ return iterator(!size ? 0 : GetData() + size);
 };
 
 class ScrapHeap;
-struct BSTObjectArenaScrapAllocBase {
-  BSTObjectArenaScrapAllocBase();
-  ScrapHeap *pScrapHeap;
-};
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {};
 
 // The arena destructor for the scrap instance has no map name; its kept copy is 0x140a1eb00.
@@ -227,15 +230,6 @@ public:
   const void *pData;
 };
 
-// Scaleform's global heap (Memory::pGlobalHeap) has no map name; Free is its virtual slot 12.
-class ScaleformHeap {
-public:
-  virtual void reserved0() = 0; virtual void reserved1() = 0; virtual void reserved2() = 0;
-  virtual void reserved3() = 0; virtual void reserved4() = 0; virtual void reserved5() = 0;
-  virtual void reserved6() = 0; virtual void reserved7() = 0; virtual void reserved8() = 0;
-  virtual void reserved9() = 0; virtual void reserved10() = 0; virtual void reserved11() = 0;
-  virtual void Free(void *) = 0;
-};
 extern ScaleformHeap *Scaleform_Memory_pGlobalHeap;
 
 // Member record of DisplayObjectInit (0x28 bytes: Scaleform string node reference, then a Value); names are ours,
@@ -287,10 +281,6 @@ public:
 };
 
 struct ApplyColorUpdateEvent;
-template <class T> class BSTEventSink {
-public:
-  virtual ~BSTEventSink();
-};
 
 // Only the child list at +0x90 is used; its member name is ours (no PDB layout for this class in the folder).
 class BSGFxShaderFXTarget : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
@@ -494,20 +484,8 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// A receiver of one kind of event.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 struct ApplyColorUpdateEvent;
 
-// A movie object the game holds.  src: PC_PDB_2019 (class name and layout)
-class BSGFxDisplayObject {
-public:
-    virtual ~BSGFxDisplayObject();
-    uint8_t pad08[0x48];
-};
 // A display object drawn with the game's shader effects.  src: PC_PDB_2019 (class name, bases and field names)
 class BSGFxShaderFXTarget : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
 public:
@@ -552,15 +530,6 @@ public:
     uint8_t pad258[0x310];
 };
 
-// Receives the events of one kind and keeps the latest value.  src: PC_PDB_2019 (class name)
-template <class T>
-class BSTValueEventSink {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BSTValueEventSink();
-    uint8_t pad00[0x18];
-};
-class ShowingLongSubtitleEvent;
 
 // The compass.  src: PC_PDB_2019 (class name and field names)
 class HUDCompass : public HUDCompassBase {
@@ -756,18 +725,10 @@ public:
 };
 
 struct ApplyColorUpdateEvent;
-template <class Event> class BSTEventSource;
 enum BSEventNotifyControl {
     kContinue = 0,
 };
 
-// A receiver of one event type.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 // The HUD colours.  src: modding community (CommonLibF4)
 enum HUDColorTypes {

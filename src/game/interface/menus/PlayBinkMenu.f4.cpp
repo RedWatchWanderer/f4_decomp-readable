@@ -9,6 +9,11 @@
 #include "shared/BSInputEventUser.h"
 #include "shared/IMenu.h"
 #include "shared/SWFToCodeFunctionHandler.h"
+#include "MemoryManager.h"
+#include "shared/NiColor.h"
+#include "shared/BSGFxShaderFXTarget.h"
+#include "BSTEventSink.h"
+#include "BSFixedString.h"
 
 // @f4 0x140ba11a0
 namespace ns_nsPlayBinkMenu_PlayBink {
@@ -16,19 +21,6 @@ extern __declspec(thread) int32_t etMemContextS;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-
-public:
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned);
-
-    static MemoryManager& Instance() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-};
 
 class BSFixedString {
     const char* text;
@@ -161,23 +153,7 @@ enum BackgroundColorTypes {
     kBackgroundColor_Normal = 0,
     kBackgroundColor_HUD = 1,
 };
-// A colour.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class NiColor {
-public:
-    NiColor(float r, float g, float b) : r(r), g(g), b(b) {}
-    float r;
-    float g;
-    float b;
-};
 
-// A display object drawn with the game's shader effects.  src: PC_PDB_2019 (class name)
-class BSGFxShaderFXTarget {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void CreateAndSetFiltersToHUD(HUDColorTypes type, float alpha);
-    void EnableShadedBackground(BackgroundColorTypes type, float alpha);
-    void EnableShadedBackground(const NiColor& color, float alpha);
-};
 
 // A movie object the game holds.  src: PC_PDB_2019 (class name)
 class BSGFxObject {
@@ -276,12 +252,6 @@ public:
     uint8_t pad90[0x50];
 };
 
-// A receiver of one kind of event.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 // The data of a UI message.  src: PC_PDB_2019 (class name)
 class IUIMessageData;
@@ -368,15 +338,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// The engine's shared string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound names)
-    const char* QString() const;
-    unsigned int QLength() const;
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
-    const char* data;
-};
 
 // What a UI message asks of a menu.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_TYPE {
@@ -522,12 +483,6 @@ extern SettingT<INISettingCollection> sLanguage;
 
 struct BinkMovieStoppedPlayingEvent;
 
-// A receiver of one event type.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 // A source of one event.  src: PC_PDB_2019 (class name)
 template <class Event>
@@ -858,12 +813,6 @@ namespace BSTGlobalEvent {
 }
 struct BinkMovieStoppedPlayingEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();

@@ -39,6 +39,10 @@
 #include <stdint.h>
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "shared/TESChildCell.h"
+#include "shared/BSTArrayIterator.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpThreadSafetyCheck.h"
+#include "shared/BSNavmeshEdgeExtraInfo.h"
 
 // @f4 0x1424d6c20
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -117,27 +121,6 @@ inline unsigned int Add(BSTArray<T, BSTArrayHeapAllocator>& arArray, const T& ar
     return uiIndex;
 }
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject) : m_pObject(pObject) {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    // Q14: The copy stores the pointer on both sides of the reference increment.
-    NiPointer(const NiPointer& ptr) : m_pObject(ptr.m_pObject) {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-        m_pObject = ptr.m_pObject;
-    }
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class BSNavmeshObstacleData : public NiRefObject {
 public:
@@ -176,10 +159,6 @@ public:
     BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator> Triangles;
 };
 
-class TESChildCell {
-public:
-    virtual void* GetChildCell() = 0;
-};
 
 class NavMesh : public TESForm, public TESChildCell, public BSNavmesh {
 public:
@@ -372,17 +351,6 @@ void DynamicNavmesh::AddNavmeshForObject(const TESObjectREFR* const apRef,
 namespace ns_DynamicNavmesh_PartitionNavmeshByNormal {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 (BSTArrayIterator<T> is the array's iterator type)
-template <class T>
-class BSTArrayIterator {
-public:
-    BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    bool operator!=(const BSTArrayIterator& arRHS) const { return pEntry != arRHS.pEntry; }
-    T& operator*() const { return *pEntry; }
-    BSTArrayIterator& operator++() { ++pEntry; return *this; }
-
-    T* pEntry;
-};
 
 // src: PC_PDB_2019 (layout: BSTArray<T, Allocator> is the allocator followed by BSTArrayBase)
 template <class T, class Allocator>
@@ -965,10 +933,6 @@ class BSNavmesh : public BSIntrusiveRefCounted {
 };
 
 class TESObjectCELL;
-class TESChildCell {
-  public:
-    virtual TESObjectCELL* GetSaveParentCell() const;
-};
 
 class NavMesh : public TESForm, public TESChildCell, public BSNavmesh {};
 
@@ -1121,12 +1085,6 @@ namespace ns_DoPhysicsTrace {
 
 typedef hkHandle<unsigned short, 0xffff, struct hknpMaterialIdDiscriminant> hknpMaterialId;
 
-struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {
-  typedef hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> Base;
-  hknpBodyId() {}
-  explicit hknpBodyId(unsigned v) : Base(v) {}
-  static hknpBodyId invalid() { return hknpBodyId(0x7fffffff); }
-};
 
 class hknpCollisionFilter;
 
@@ -1189,7 +1147,6 @@ public:
   }
 };
 
-class hknpBody;
 
 struct hknpClosestPointsQuery : hknpCollisionQuery {
   hkPadSpu<const hknpShape *> m_shape;
@@ -1258,12 +1215,6 @@ public:
   hknpCollisionFilter *m_collisionFilter;
 };
 
-class hknpThreadSafetyCheck {
-public:
-  void acquireReadAccess();
-  void releaseReadAccess();
-  char m_state[56];
-};
 
 struct ReadAccessScope {
   hknpThreadSafetyCheck &check;
@@ -1430,8 +1381,6 @@ public:
     T* pPtr;
 };
 
-template <class T>
-class NiPointer;
 
 // src: PDB 1.10.155 (class template BSTArray over the kit's allocator and base: the index)
 template <class T, class TAllocator>
@@ -1451,7 +1400,6 @@ class BSPathingCell;
 class BSNavmeshObstacleUndoData;
 struct BSNavmeshClosedDoorInfo;
 class BSNavmeshCoverEdge;
-struct BSNavmeshEdgeExtraInfo;
 class BSNavmeshInfo;
 struct BSNavmeshTriangleDoorPortal;
 struct BSNavmeshWaypoint;
@@ -1518,13 +1466,6 @@ public:
     BSTArray<BSNavmeshWaypoint, BSTArrayHeapAllocator> WaypointsA;
 };
 
-// src: PDB 1.10.155 (the destructor, virtual slot 1, the size, 0x8)
-class TESChildCell
-{
-public:
-    virtual ~TESChildCell();
-    virtual TESObjectCELL* GetSaveParentCell() const = 0;
-};
 
 // src: PDB 1.10.155 (bases, the destructor, the overrides of the two bases' pure slots, the size, 0x230)
 class NavMesh : public TESForm, public TESChildCell, public BSNavmesh
@@ -1927,7 +1868,6 @@ namespace ns_SnapPositionToWorld {
 
 
 class bhkWorld;
-class hknpShape;
 class TESObjectREFR;
 class BGSDefaultObject;
 
@@ -1971,19 +1911,7 @@ public:
 struct hknpBodyIdBaseDiscriminant;
 struct hknpMaterialIdBaseDiscriminant;
 
-// src: PDB 1.10.155 (base class, the converting and default constructors, the size, 0x4)
-struct hknpBodyId : hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
-{
-    hknpBodyId() {}
-    hknpBodyId(const hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>& b) : hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>(b) {}
-};
 
-// src: PDB 1.10.155 (base class, the converting and default constructors, the size, 0x2)
-struct hknpMaterialId : hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>
-{
-    hknpMaterialId() {}
-    hknpMaterialId(const hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>& b) : hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>(b) {}
-};
 
 // src: PDB 1.10.155 (the enumerators)
 struct hknpCollisionQueryType

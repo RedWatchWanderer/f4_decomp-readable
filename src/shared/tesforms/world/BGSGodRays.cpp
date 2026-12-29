@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "shared/IFormFactory.h"
 #include "shared/ScrapBuffer.h"
+#include "shared/NiColor.h"
 
 // @f4 0x140373960
 namespace ns_BGSGodRays_ctor {
@@ -518,10 +519,6 @@ void* BGSGodRays_scalar_deleting_dtor(void** self, uint32_t flags) {
 namespace ns_BGSGodRays_GodRaysData_Clear {
 extern "C" __declspec(dllimport) int memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
-struct NiColor
-{
-    float r, g, b;
-};
 
 class BGSGodRays
 {

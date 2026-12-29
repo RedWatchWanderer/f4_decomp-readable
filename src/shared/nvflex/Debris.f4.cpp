@@ -4,6 +4,7 @@
 #include <new>
 #include "NiPoint3.h"
 #include <stdio.h>
+#include "MemoryManager.h"
 
 // @f4 0x14025e360
 namespace ns_NVFlex_InitDebris {
@@ -114,7 +115,6 @@ public:
   NiMatrix3 rotation;
   NiPoint3 translation;
 };
-class MemoryManager;
 struct FlexExtAsset;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];

@@ -21,6 +21,9 @@
 #include "TESObjectREFR.h"
 #include "Setting.h"
 #include <math.h>
+#include "TESForm.h"
+#include "BSTSingletonImplicit.h"
+#include "ActorValue.h"
 
 class AIProcess;
 class HitData;
@@ -43,7 +46,6 @@ class MovementMessageUpdateRequestImmediate;
 class Perks;
 class SpellItem;
 class TESFaction;
-class TESForm;
 class TESPackage;
 class TESRace;
 class bhkCharacterMoveFinishEvent;
@@ -53,9 +55,6 @@ namespace PerkValueEvents {
     struct PerkEntryUpdatedEvent;
     struct PerkValueChangedEvent;
 }
-template<class T0, class T1> class BSPointerHandle;
-template<class T0> class BSTEventSink;
-template<class T0> class BSTEventSource;
 template<class T0, int V1> class BSTSmallArray;
 template<class T0, template<class> class T1> class BSTSmartPointer;
 template<class T0> struct BSTSmartPointerIntrusiveRefCount;
@@ -157,59 +156,7 @@ namespace TESHavokUtilities {
 void AddExplosionImpulse(NiAVObject* apRoot, hkVector4f& arImpulse, float afMultiplier, HitData const* const apHitData);
 }
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
-// src: reasoned (the singleton's ActorValueInfo* fields in name order; pMASS is the one read at +0x148)
-// One ActorValueInfo* per actor value, in name order, up to the one this function reads.
-class ActorValue : public BSTSingletonImplicit<ActorValue> {
-public:
-    ActorValueInfo* pABSORB_CHANCE;
-    ActorValueInfo* pACTION_POINTS;
-    ActorValueInfo* pAGGRESSION;
-    ActorValueInfo* pAGILITY;
-    ActorValueInfo* pAIM_STABILITY;
-    ActorValueInfo* pALCHEMY;
-    ActorValueInfo* pANIMATION_MULT;
-    ActorValueInfo* pARMOR_PERKS;
-    ActorValueInfo* pASSISTANCE;
-    ActorValueInfo* pATTACK_DAMAGE_MULT;
-    ActorValueInfo* pBLINDNESS;
-    ActorValueInfo* pBLOCK;
-    ActorValueInfo* pBLOODY_MESS;
-    ActorValueInfo* pBOW_SPEED_BONUS;
-    ActorValueInfo* pBOW_STAGGER_BONUS;
-    ActorValueInfo* pBRAIN_CONDITION;
-    ActorValueInfo* pCARRY_WEIGHT;
-    ActorValueInfo* pCHARISMA;
-    ActorValueInfo* pCOMBAT_HEALTH_REGEN_MULT;
-    ActorValueInfo* pCONFIDENCE;
-    ActorValueInfo* pCRITICAL_CHANCE;
-    ActorValueInfo* pDAMAGE_RESISTANCE;
-    ActorValueInfo* pDEAFNESS;
-    ActorValueInfo* pENCHANTING;
-    ActorValueInfo* pENDURANCE;
-    ActorValueInfo* pENDURANCE_CONDITION;
-    ActorValueInfo* pEXPERIENCE;
-    ActorValueInfo* pHEALTH;
-    ActorValueInfo* pHEAL_RATE_MULT;
-    ActorValueInfo* pIDLE_CHATTER_TIME_MIN;
-    ActorValueInfo* pIDLE_CHATTER_TIME_MAX;
-    ActorValueInfo* pIGNORE_CRIPPLED_LIMBS;
-    ActorValueInfo* pINTELLIGENCE;
-    ActorValueInfo* pINVISIBILITY;
-    ActorValueInfo* pKARMA;
-    ActorValueInfo* pLEFT_ATTACK_CONDITION;
-    ActorValueInfo* pLEFT_ITEM_CHARGE;
-    ActorValueInfo* pLEFT_MOBILITY_CONDITION;
-    ActorValueInfo* pLEFT_WEAPON_SPEED_MULT;
-    ActorValueInfo* pLOCKPICKING;
-    ActorValueInfo* pLUCK;
-    ActorValueInfo* pMASS;
-};
 
 extern SettingT<GameSettingCollection> fDeathForceMassBase;
 extern SettingT<GameSettingCollection> fDeathForceMassMult;

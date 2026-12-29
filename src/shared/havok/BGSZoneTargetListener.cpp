@@ -17,6 +17,9 @@
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
+#include "TESObjectREFR.h"
+#include "hknpCollisionTypes.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14062f710
 namespace ns_ZoneEntry_ctor {
@@ -89,7 +92,6 @@ inline void operator delete(void* apPtr)
 // and template arguments of the stand-in types; our own template parameter names are T, Handle and T0; bytes with no
 // member names are gaps named by their offset)
 
-class TESObjectREFR;
 class bhkWorld;
 class TargetEntry;
 class ZoneEntry;
@@ -112,22 +114,6 @@ public:
     const BSPointerHandle& operator=(unsigned int);
 };
 
-// src: PDB 1.10.155 (struct, base, members, the constructor declarations and the nested enumeration)
-struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
-{
-    enum Preset
-    {
-        INVALID = 0x7fffffff,
-        PRESET_WORLD = 0,
-        NUM_PRESETS = 1
-    };
-
-    hknpBodyId(const hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>& b);
-    hknpBodyId(Preset p);
-    hknpBodyId(int i);
-    hknpBodyId(hkFinishLoadedObjectFlag flag);
-    hknpBodyId();
-};
 
 // src: PDB 1.10.155 (the class template, from its instance bhkTTNode<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > >
 // (the parameter name is ours), the constructor with its parameter names, the methods, members at their offsets, the size, 0x20)
@@ -301,7 +287,6 @@ public:
     }
 };
 
-class TESObjectREFR;
 
 template <unsigned int T_BITS, unsigned int T_AGE>
 class LocalBSUntypedPointerHandle {
@@ -316,12 +301,6 @@ public:
     }
 };
 
-template <class T, class THandle>
-class BSPointerHandle : public THandle {
-public:
-    BSPointerHandle() : THandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) : THandle(arOther) {}
-};
 
 typedef BSPointerHandle<TESObjectREFR, LocalBSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -474,7 +453,6 @@ namespace ns_BGSZoneTargetListener_RemoveTarget {
 // BGSZoneTargetListener::RemoveTarget (Shared/Havok/BGSZoneTargetListener.cpp): removes the target from every zone and
 // unlinks and deletes the zones that are left without targets.
 
-class TESObjectREFR;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, reduced)
 template <int INDEX_BITS, int AGE_BITS>
@@ -883,7 +861,6 @@ extern __m128 g_vectorfConstants_2_m128_f32_0;
 
 uint64_t BSPrecisionTimer_GetTimer();   // BSPrecisionTimer::GetTimer
 
-class TESObjectREFR;
 
 struct hknpBodyId
 {
@@ -898,12 +875,6 @@ public:
 	uint32_t handle;
 };
 
-template <class T, class U>
-class BSPointerHandle : public U
-{
-public:
-	BSPointerHandle(const BSPointerHandle& other) throw() : U(other) {}
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > REFRHandle;
 
@@ -1213,7 +1184,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
 }
 extern __m128 g_vectorfConstants_2_m128_f32_0;
 
-class TESObjectREFR;
 
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
@@ -1223,24 +1193,10 @@ public:
 	uint32_t iBits;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H
-{
-public:
-	BSPointerHandle(const BSPointerHandle& rhs) throw() : H(rhs) {}
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > REFRHandle;
 
 struct hknpBodyIdBaseDiscriminant;
-template <class T, T INVALID, class D>
-struct hkHandle
-{
-	T m_value;
-};
-struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
-{
-};
 
 struct hkVector4f
 {
@@ -1297,7 +1253,6 @@ extern int MemoryManager_Instance_uiinitFence;    // uiinitFence
 
 void MemoryManager_UpdateInitState(void* manager, int* state);   // MemoryManager::UpdateInitState
 
-class TESObjectREFR;
 class TargetEntry;
 
 struct hknpBodyId
@@ -1313,12 +1268,6 @@ public:
 	uint32_t handle;
 };
 
-template <class T, class U>
-class BSPointerHandle : public U
-{
-public:
-	BSPointerHandle(const BSPointerHandle& other) throw() : U(other) {}
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > REFRHandle;
 

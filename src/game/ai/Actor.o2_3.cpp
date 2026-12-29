@@ -29,6 +29,12 @@
 #include "shared/PointerBlockPool.h"
 #include "shared/RefObject.h"
 #include "shared/TableEntry.h"
+#include "Actor.h"
+#include "shared/RefCounted.h"
+#include "shared/CFilter.h"
+#include "BSTArray_inst.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140dde260
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_4f954974 {
@@ -139,7 +145,6 @@ namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_71c87d0d {
 // object's Havok NP collision object to the visitor, until the visitor asks to stop.
 
 class NiNode;
-class hkVector4f;
 
 // src: PC_PDB_2019 (bhkNPCollisionObject::SetVelocity); slot 25 tells whether the object is in a physics world
 class NiCollisionObject
@@ -2417,7 +2422,6 @@ public:
     BSAnimationGraphChannel_Member unk20;       // 0x20
 };
 
-class Actor;
 class ActorDirectionChannel;
 
 // src: RTTI
@@ -4180,14 +4184,7 @@ uint64_t BSTScatterTableDefaultKVStorage_ctor_BSResponse(uint64_t arg1, uint64_t
 namespace ns_BSTScatterTableEntry_ctor_BSResponse {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-struct BSFixedString {
-    void* data;
-};
 
-struct RefCounted {
-    void** vtable;
-    volatile long refCount;
-};
 
 struct Target {
     BSFixedString str;
@@ -5162,10 +5159,6 @@ struct hknpRayCastQuery : hknpCollisionQuery {
 };
 class hknpBSWorld : public hkReferencedObject {};
 class hknpCollisionQueryCollector;
-class CFilter {
-public:
-    unsigned uiFilter;
-};
 extern __declspec(align(16)) const __m128 vBS2HkScaleSC_Actor;
 extern __declspec(align(16)) const __m128 DirectX_g_XMMask3;
 class NiPoint3A {
@@ -6962,7 +6955,6 @@ void BSTSmartPointer_dtor_IMovementPlayIdleResult(char* arg0)
 
 // @f4 0x140de4720
 namespace ns_BSTTuple_dtor_BSPathingSolution {
-struct MemoryManager;
 
 struct RefCounted
 {
@@ -7738,8 +7730,6 @@ int AddPackagesToListFunc_operator_call(Container* object, void* value)
 namespace ns_AliasAddPackagesToListFunc_operator_call {
 class TESPackage;
 class BGSRefAlias;
-class BSScrapArrayAllocator;
-template<class T, class Allocator> class BSTArray;
 
 template<class T>
 class BSTArray<T, BSTArrayHeapAllocator> : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -7867,7 +7857,6 @@ class TESBoundObject : public TESForm
 {
 };
 
-class Actor;
 
 template <class T>
 class BSTSmartPointer
@@ -7989,10 +7978,6 @@ int CalculateFactionFightReactionFunctor_operator_call(Context* context, Arg* ar
 
 // @f4 0x140de5d70
 namespace ns_ClearActorCachedFightReactionFunctor_operator_call {
-struct RefCounted {
-    void** vtbl;
-    long refCount;
-};
 
 struct Entry {
     uint8_t pad00[0x18];
@@ -8232,25 +8217,7 @@ class Actor;
 
 extern const BSPointerHandle<Actor> BSUntypedPointerHandle_21_5_hNull;   // the null handle
 
-// src: modding community (NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    volatile long m_uiRefCount;     // 08
-};
-
-// src: PC_PDB_2019 (BSHandleRefObject: the low 10 bits of the count are references)
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if ((count & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 // src: modding community (NiPointer<T>)
 template <class T>
@@ -9144,7 +9111,6 @@ namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
 
 enum PACKAGE_OBJECT_TYPE { PACKAGE_OBJECT_TYPE_NONE = 0 };
 
-class TESForm;
 class TESBoundObject;
 
 class TESPackage
@@ -9813,7 +9779,6 @@ void* BSTAnimationGraphDataChannel_scalar_deleting_dtor_ActorCCSuportChannel(voi
 // @f4 0x140de73c0
 namespace ns_BSTEventSink_BSMovementDataChangedEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -9847,7 +9812,6 @@ void* BSTEventSink<BSMovementDataChangedEvent>::BSTEventSink_BSMovementDataChang
 // @f4 0x140de7410
 namespace ns_BSTEventSink_BSSubGraphActivationUpdate_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -9881,7 +9845,6 @@ void* BSTEventSink<BSSubGraphActivationUpdate>::BSTEventSink_BSSubGraphActivatio
 // @f4 0x140de7460
 namespace ns_BSTEventSink_bhkCharacterMoveFinishEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -9915,7 +9878,6 @@ void* BSTEventSink<bhkCharacterMoveFinishEvent>::BSTEventSink_bhkCharacterMoveFi
 // @f4 0x140de74b0
 namespace ns_BSTEventSink_bhkCharacterStateChangeEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -9949,7 +9911,6 @@ void* BSTEventSink<bhkCharacterStateChangeEvent>::BSTEventSink_bhkCharacterState
 // @f4 0x140de7500
 namespace ns_BSTEventSink_bhkNonSupportContactEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -10091,7 +10052,6 @@ RefHolder* BSTTuple_scalar_deleting_dtor_BSPathingRequest(RefHolder* a_this, uns
 
 // @f4 0x140de76b0
 namespace ns_BSTTuple_scalar_deleting_dtor_BSPathingSolution {
-struct OwnedObject;
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
@@ -10992,7 +10952,6 @@ void* ActorMovementMessageMap_IMessageHandlerWrapper_scalar_deleting_dtor(void**
 // @f4 0x140de8110
 namespace ns_IMovementState_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -12539,12 +12498,6 @@ void MemoryManager_UpdateInitState(MemoryManager*, uint32_t*) throw();
 
 void BSPathingSolution_dtor(BSPathingSolution*) throw();
 
-struct BSScrapArrayAllocator {
-    void Deallocate() throw();
-    void* pad00;
-    void* data;         // 0x08
-    uint64_t pad10;     // 0x10
-};
 
 struct PathSolutionPtr {
     BSPathingSolution* ptr;

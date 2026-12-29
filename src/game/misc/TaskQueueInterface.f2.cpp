@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <string.h>
+#include "TESForm.h"
 
 // @f4 0x140d59480
 namespace ns_TaskQueueInterface_QueueActorKill {
@@ -17,7 +18,6 @@ public:
 
 class TESObjectREFR;
 class Actor;
-class TESForm;
 class BGSLocation;
 
 template <int INDEX_BITS, int AGE_BITS>

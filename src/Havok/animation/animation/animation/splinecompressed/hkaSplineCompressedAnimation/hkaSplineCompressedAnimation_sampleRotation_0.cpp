@@ -1,26 +1,11 @@
 #include <stdint.h>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
-class hkQuaternionf;
 class hkaAnimatedReferenceFrame;
 class hkaAnnotationTrack;
-class hkContainerHeapAllocator;
 
-template <class Element, class Allocator>
-class hkArray
-{
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-
-private:
-    unsigned int m_memSizeAndRefCount;
-};
 
 class hkaAnimation : public hkReferencedObject
 {

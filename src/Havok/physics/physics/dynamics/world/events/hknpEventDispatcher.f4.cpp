@@ -1,13 +1,13 @@
 // Functions of Havok/physics/physics/dynamics/world/events/hknpEventDispatcher in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hknpThreadSafetyCheck.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1417733c0
 namespace ns_hknpEventDispatcher_ctor {
 class hkSecondaryCommandDispatcher : public hkReferencedObject {};
-class hknpThreadSafetyCheck {public:void acquireReadAccess();void releaseReadAccess();};
 class WorldReadAccess {hknpThreadSafetyCheck* check;public:WorldReadAccess(hknpThreadSafetyCheck& value) : check(&value) {check->acquireReadAccess();}~WorldReadAccess() {check->releaseReadAccess();}};
-class hknpBody;
 struct hknpBodyManager {unsigned char prefix[16];hkArray<hknpBody> m_bodies;};
 class hknpWorld
 {
@@ -19,7 +19,6 @@ public:
     int getBodyCapacity() {WorldReadAccess guard(m_threadSafetyCheck);return m_bodyManager.m_bodies.getCapacity();}
 };
 class hknpSolverData;
-class hknpSimulationThreadContext;
 class hknpEventDispatcher : public hkSecondaryCommandDispatcher
 {
     struct Entry {unsigned short m_nextEntry,m_eventType;void* m_signal;};

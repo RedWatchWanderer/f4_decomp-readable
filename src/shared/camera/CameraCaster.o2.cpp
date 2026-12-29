@@ -3,10 +3,14 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "hknpCollisionTypes.h"
+#include "hkcdRay.h"
+#include "hknpSolverInfo.h"
+#include "shared/hkDiagonalizedMassProperties.h"
+#include "shared/hknpShapeKeyPath.h"
 
 // @f4 0x140828ed0
 namespace ns_unwrapLodShapeShapeCastFunc_1_CameraCaster {
-class hknpBody;
 class hknpShapeKeyMask;
 class hknpTriangleShape;
 class hknpShapeTagCodec;
@@ -141,12 +145,6 @@ struct hknpCollisionQuery
     hkPadSpu<hkUint8> m_levelOfDetail;
 };
 
-struct hkcdRay
-{
-    hkVector4f m_origin;
-    hkVector4f m_direction;
-    hkVector4f m_invDirection;
-};
 
 struct hknpShapeCastQuery : hknpCollisionQuery
 {
@@ -229,7 +227,6 @@ void unwrapLodShapeShapeCastFunc_1_CameraCaster(hknpCollisionQueryContext* query
 // @f4 0x1408291d0
 namespace ns_unwrapLodShapeShapeCastFunc_2_CameraCaster {
 
-class hknpBody;
 class hknpShapeKeyMask;
 class hknpCollisionQueryCollector;
 class hknpCollisionQueryDispatcherBase;
@@ -346,7 +343,6 @@ public:
     }
 };
 
-struct hknpMaterialId : hkHandle<unsigned short, 65535, struct hknpMaterialIdBaseDiscriminant> {};
 
 struct hknpQueryFilterData
 {
@@ -378,13 +374,6 @@ struct hknpCollisionQuery
     unsigned char m_levelOfDetail;
 };
 
-// src: Havok 2014.1.0 SDK
-struct hkcdRay
-{
-    hkVector4f m_origin;
-    hkVector4f m_direction;
-    hkVector4f m_invDirection;
-};
 
 struct hknpShapeCastQuery : hknpCollisionQuery
 {
@@ -507,11 +496,9 @@ template<> void unwrapLodShapeShapeCastFunc<2>(
 namespace ns_unwrapMaskedShapeShapeCastFunc_1_CameraCaster {
 namespace hknpShapeType { enum Enum : int; }
 namespace hkcdGsk { struct Cache; }
-class hkcdVertex;
 class hknpShapeSignals;
 class hknpCollisionQueryCollector;
 class hkRefCountedProperties;
-struct hknpCdBody;
 struct hknpShapeKeyMask;
 struct hknpShapeCollector;
 struct hknpCollisionQueryContext;
@@ -520,107 +507,15 @@ struct hknpPointQuery;
 struct hknpAabbQuery;
 struct hknpQueryFilterData;
 struct hknpShapeQueryInfo;
-struct hknpSolverInfo;
-struct hkDiagonalizedMassProperties;
 struct hkGeometry;
 template <class T> class hkBlockStream { public: class Writer; };
 
-class __declspec(align(16)) hknpShape : public hkReferencedObject
-{
-public:
-    struct SdfQuery;
-    struct SdfContactPoint;
-    struct GetShapeKeysConfig;
-    struct MassConfig;
-    struct BuildSurfaceGeometryConfig;
 
-    virtual hknpShapeType::Enum getType() const;
-    virtual int calcSize() const;
-    virtual void calcAabb(hkTransformf const&, hkAabb&) const;
-    virtual hknpShapeSignals* getMutationSignals();
-    virtual int getNumberOfSupportVertices() const;
-    virtual hkcdVertex const* getSupportVertices(hkcdVertex*, int) const;
-    virtual void getSupportingVertex(hkVector4f const&, hkcdVertex*) const;
-    virtual void convertVertexIdsToVertices(unsigned char const*, int, hkcdVertex*) const;
-    virtual int getNumberOfFaces() const;
-    virtual void getFaceInfo(int, hkVector4f&, int&) const;
-    virtual int getFaceVertices(int, hkVector4f&, hkcdVertex* const) const;
-    virtual int getSupportingFace(
-        hkVector4f const&,
-        hkVector4f const&,
-        hkcdGsk::Cache const*,
-        bool,
-        unsigned int,
-        hkVector4f&,
-        int&) const;
-    virtual float calcMinAngleBetweenFaces() const;
-    virtual void getSignedDistances(SdfQuery const&, SdfContactPoint*) const;
-    virtual int getSignedDistanceContacts(
-        hknpCdBody const&,
-        float,
-        int,
-        hkBlockStream<SdfContactPoint>::Writer&) const;
-    virtual hknpShapeKeyMask* createShapeKeyMask() const;
-    virtual int getShapeKeys(unsigned int*, int, unsigned int, GetShapeKeysConfig const&) const;
-    virtual int getLeafShapes(unsigned int const*, int, hknpShapeCollector*) const;
-    virtual void castRayImpl(
-        hknpCollisionQueryContext*,
-        hknpRayCastQuery const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hknpCollisionQueryCollector*) const;
-    virtual void queryPointImpl(
-        hknpCollisionQueryContext*,
-        hknpPointQuery const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hknpCollisionQueryCollector*) const;
-    virtual void queryAabbImpl(
-        hknpCollisionQueryContext*,
-        hknpAabbQuery const&,
-        hknpShapeQueryInfo const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hkArray<unsigned int>*,
-        hkAabb*) const;
-    virtual void queryAabbImpl(
-        hknpCollisionQueryContext*,
-        hknpAabbQuery const&,
-        hknpShapeQueryInfo const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hknpCollisionQueryCollector*,
-        hkAabb*) const;
-    virtual int selectLevelOfDetail(hknpSolverInfo const&, hknpCdBody const&, int) const;
-    virtual void buildMassProperties(MassConfig const&, hkDiagonalizedMassProperties&) const;
-    virtual hkResult buildSurfaceGeometry(BuildSurfaceGeometryConfig const&, hkGeometry*) const;
-    virtual void checkConsistency() const;
-
-    hkUint16 m_flags;
-    hkUint8 m_numShapeKeyBits;
-    hkUint8 m_dispatchType;
-    hkReal m_convexRadius;
-    hkUint64 m_userData;
-    hkRefPtr<hkRefCountedProperties> m_properties;
-};
-
-struct hknpBody;
 class hknpCollisionQueryCollector;
 typedef hkUint32 hknpShapeKey;
 
 namespace hknpCollisionQueryType { enum Enum { QUERY_SHAPE_CAST = 2, QUERY_GET_CLOSEST_POINTS = 4 }; }
 
-struct hknpMaterialId
-{
-    hknpMaterialId() {}
-    hknpMaterialId& operator=(const hknpMaterialId& other)
-    {
-        m_value = other.m_value;
-        return *this;
-    }
-
-    hkUint16 m_value;
-};
 
 struct hknpQueryFilterData
 {
@@ -629,11 +524,6 @@ struct hknpQueryFilterData
     hkPadSpu<hkUint64> m_userData;
 };
 
-struct hknpShapeKeyPath
-{
-    hknpShapeKey m_key;
-    int m_size;
-};
 
 struct hknpShapeQueryInfo
 {
@@ -697,12 +587,6 @@ struct hknpClosestPointsQuery : public hknpCollisionQuery
     hkPadSpu<const hknpBody*> m_body;
 };
 
-struct hkcdRay
-{
-    hkVector4f m_origin;
-    hkVector4f m_direction;
-    hkVector4f m_invDirection;
-};
 
 struct hknpShapeCastQuery : public hknpCollisionQuery
 {
@@ -828,11 +712,9 @@ void unwrapMaskedShapeShapeCastFunc<1>(hknpCollisionQueryContext* queryContext, 
 namespace ns_unwrapMaskedShapeShapeCastFunc_2_CameraCaster {
 namespace hknpShapeType { enum Enum : int; }
 namespace hkcdGsk { struct Cache; }
-class hkcdVertex;
 class hknpShapeSignals;
 class hknpCollisionQueryCollector;
 class hkRefCountedProperties;
-struct hknpCdBody;
 struct hknpShapeKeyMask;
 struct hknpShapeCollector;
 struct hknpCollisionQueryContext;
@@ -841,107 +723,15 @@ struct hknpPointQuery;
 struct hknpAabbQuery;
 struct hknpQueryFilterData;
 struct hknpShapeQueryInfo;
-struct hknpSolverInfo;
-struct hkDiagonalizedMassProperties;
 struct hkGeometry;
 template <class T> class hkBlockStream { public: class Writer; };
 
-class __declspec(align(16)) hknpShape : public hkReferencedObject
-{
-public:
-    struct SdfQuery;
-    struct SdfContactPoint;
-    struct GetShapeKeysConfig;
-    struct MassConfig;
-    struct BuildSurfaceGeometryConfig;
 
-    virtual hknpShapeType::Enum getType() const;
-    virtual int calcSize() const;
-    virtual void calcAabb(hkTransformf const&, hkAabb&) const;
-    virtual hknpShapeSignals* getMutationSignals();
-    virtual int getNumberOfSupportVertices() const;
-    virtual hkcdVertex const* getSupportVertices(hkcdVertex*, int) const;
-    virtual void getSupportingVertex(hkVector4f const&, hkcdVertex*) const;
-    virtual void convertVertexIdsToVertices(unsigned char const*, int, hkcdVertex*) const;
-    virtual int getNumberOfFaces() const;
-    virtual void getFaceInfo(int, hkVector4f&, int&) const;
-    virtual int getFaceVertices(int, hkVector4f&, hkcdVertex* const) const;
-    virtual int getSupportingFace(
-        hkVector4f const&,
-        hkVector4f const&,
-        hkcdGsk::Cache const*,
-        bool,
-        unsigned int,
-        hkVector4f&,
-        int&) const;
-    virtual float calcMinAngleBetweenFaces() const;
-    virtual void getSignedDistances(SdfQuery const&, SdfContactPoint*) const;
-    virtual int getSignedDistanceContacts(
-        hknpCdBody const&,
-        float,
-        int,
-        hkBlockStream<SdfContactPoint>::Writer&) const;
-    virtual hknpShapeKeyMask* createShapeKeyMask() const;
-    virtual int getShapeKeys(unsigned int*, int, unsigned int, GetShapeKeysConfig const&) const;
-    virtual int getLeafShapes(unsigned int const*, int, hknpShapeCollector*) const;
-    virtual void castRayImpl(
-        hknpCollisionQueryContext*,
-        hknpRayCastQuery const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hknpCollisionQueryCollector*) const;
-    virtual void queryPointImpl(
-        hknpCollisionQueryContext*,
-        hknpPointQuery const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hknpCollisionQueryCollector*) const;
-    virtual void queryAabbImpl(
-        hknpCollisionQueryContext*,
-        hknpAabbQuery const&,
-        hknpShapeQueryInfo const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hkArray<unsigned int>*,
-        hkAabb*) const;
-    virtual void queryAabbImpl(
-        hknpCollisionQueryContext*,
-        hknpAabbQuery const&,
-        hknpShapeQueryInfo const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hknpCollisionQueryCollector*,
-        hkAabb*) const;
-    virtual int selectLevelOfDetail(hknpSolverInfo const&, hknpCdBody const&, int) const;
-    virtual void buildMassProperties(MassConfig const&, hkDiagonalizedMassProperties&) const;
-    virtual hkResult buildSurfaceGeometry(BuildSurfaceGeometryConfig const&, hkGeometry*) const;
-    virtual void checkConsistency() const;
-
-    hkUint16 m_flags;
-    hkUint8 m_numShapeKeyBits;
-    hkUint8 m_dispatchType;
-    hkReal m_convexRadius;
-    hkUint64 m_userData;
-    hkRefPtr<hkRefCountedProperties> m_properties;
-};
-
-struct hknpBody;
 class hknpCollisionQueryCollector;
 typedef hkUint32 hknpShapeKey;
 
 namespace hknpCollisionQueryType { enum Enum { QUERY_SHAPE_CAST = 2, QUERY_GET_CLOSEST_POINTS = 4 }; }
 
-struct hknpMaterialId
-{
-    hknpMaterialId() {}
-    hknpMaterialId& operator=(const hknpMaterialId& other)
-    {
-        m_value = other.m_value;
-        return *this;
-    }
-
-    hkUint16 m_value;
-};
 
 struct hknpQueryFilterData
 {
@@ -950,11 +740,6 @@ struct hknpQueryFilterData
     hkPadSpu<hkUint64> m_userData;
 };
 
-struct hknpShapeKeyPath
-{
-    hknpShapeKey m_key;
-    int m_size;
-};
 
 struct hknpShapeQueryInfo
 {
@@ -1018,12 +803,6 @@ struct hknpClosestPointsQuery : public hknpCollisionQuery
     hkPadSpu<const hknpBody*> m_body;
 };
 
-struct hkcdRay
-{
-    hkVector4f m_origin;
-    hkVector4f m_direction;
-    hkVector4f m_invDirection;
-};
 
 struct hknpShapeCastQuery : public hknpCollisionQuery
 {
@@ -1151,11 +930,9 @@ void unwrapMaskedShapeShapeCastFunc<2>(hknpCollisionQueryContext* queryContext, 
 namespace ns_unwrapScaledConvexShapeShapeCastFunc_1_CameraCaster {
 namespace hknpShapeType { enum Enum : int; }
 namespace hkcdGsk { struct Cache; }
-class hkcdVertex;
 class hknpShapeSignals;
 class hknpCollisionQueryCollector;
 class hkRefCountedProperties;
-struct hknpCdBody;
 struct hknpShapeKeyMask;
 struct hknpShapeCollector;
 struct hknpCollisionQueryContext;
@@ -1164,107 +941,15 @@ struct hknpPointQuery;
 struct hknpAabbQuery;
 struct hknpQueryFilterData;
 struct hknpShapeQueryInfo;
-struct hknpSolverInfo;
-struct hkDiagonalizedMassProperties;
 struct hkGeometry;
 template <class T> class hkBlockStream { public: class Writer; };
 
-class __declspec(align(16)) hknpShape : public hkReferencedObject
-{
-public:
-    struct SdfQuery;
-    struct SdfContactPoint;
-    struct GetShapeKeysConfig;
-    struct MassConfig;
-    struct BuildSurfaceGeometryConfig;
 
-    virtual hknpShapeType::Enum getType() const;
-    virtual int calcSize() const;
-    virtual void calcAabb(hkTransformf const&, hkAabb&) const;
-    virtual hknpShapeSignals* getMutationSignals();
-    virtual int getNumberOfSupportVertices() const;
-    virtual hkcdVertex const* getSupportVertices(hkcdVertex*, int) const;
-    virtual void getSupportingVertex(hkVector4f const&, hkcdVertex*) const;
-    virtual void convertVertexIdsToVertices(unsigned char const*, int, hkcdVertex*) const;
-    virtual int getNumberOfFaces() const;
-    virtual void getFaceInfo(int, hkVector4f&, int&) const;
-    virtual int getFaceVertices(int, hkVector4f&, hkcdVertex* const) const;
-    virtual int getSupportingFace(
-        hkVector4f const&,
-        hkVector4f const&,
-        hkcdGsk::Cache const*,
-        bool,
-        unsigned int,
-        hkVector4f&,
-        int&) const;
-    virtual float calcMinAngleBetweenFaces() const;
-    virtual void getSignedDistances(SdfQuery const&, SdfContactPoint*) const;
-    virtual int getSignedDistanceContacts(
-        hknpCdBody const&,
-        float,
-        int,
-        hkBlockStream<SdfContactPoint>::Writer&) const;
-    virtual hknpShapeKeyMask* createShapeKeyMask() const;
-    virtual int getShapeKeys(unsigned int*, int, unsigned int, GetShapeKeysConfig const&) const;
-    virtual int getLeafShapes(unsigned int const*, int, hknpShapeCollector*) const;
-    virtual void castRayImpl(
-        hknpCollisionQueryContext*,
-        hknpRayCastQuery const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hknpCollisionQueryCollector*) const;
-    virtual void queryPointImpl(
-        hknpCollisionQueryContext*,
-        hknpPointQuery const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hknpCollisionQueryCollector*) const;
-    virtual void queryAabbImpl(
-        hknpCollisionQueryContext*,
-        hknpAabbQuery const&,
-        hknpShapeQueryInfo const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hkArray<unsigned int>*,
-        hkAabb*) const;
-    virtual void queryAabbImpl(
-        hknpCollisionQueryContext*,
-        hknpAabbQuery const&,
-        hknpShapeQueryInfo const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hknpCollisionQueryCollector*,
-        hkAabb*) const;
-    virtual int selectLevelOfDetail(hknpSolverInfo const&, hknpCdBody const&, int) const;
-    virtual void buildMassProperties(MassConfig const&, hkDiagonalizedMassProperties&) const;
-    virtual hkResult buildSurfaceGeometry(BuildSurfaceGeometryConfig const&, hkGeometry*) const;
-    virtual void checkConsistency() const;
-
-    hkUint16 m_flags;
-    hkUint8 m_numShapeKeyBits;
-    hkUint8 m_dispatchType;
-    hkReal m_convexRadius;
-    hkUint64 m_userData;
-    hkRefPtr<hkRefCountedProperties> m_properties;
-};
-
-struct hknpBody;
 class hknpCollisionQueryCollector;
 typedef hkUint32 hknpShapeKey;
 
 namespace hknpCollisionQueryType { enum Enum { QUERY_SHAPE_CAST = 2, QUERY_GET_CLOSEST_POINTS = 4 }; }
 
-struct hknpMaterialId
-{
-    hknpMaterialId() {}
-    hknpMaterialId& operator=(const hknpMaterialId& other)
-    {
-        m_value = other.m_value;
-        return *this;
-    }
-
-    hkUint16 m_value;
-};
 
 struct hknpQueryFilterData
 {
@@ -1273,11 +958,6 @@ struct hknpQueryFilterData
     hkPadSpu<hkUint64> m_userData;
 };
 
-struct hknpShapeKeyPath
-{
-    hknpShapeKey m_key;
-    int m_size;
-};
 
 struct hknpShapeQueryInfo
 {
@@ -1341,12 +1021,6 @@ struct hknpClosestPointsQuery : public hknpCollisionQuery
     hkPadSpu<const hknpBody*> m_body;
 };
 
-struct hkcdRay
-{
-    hkVector4f m_origin;
-    hkVector4f m_direction;
-    hkVector4f m_invDirection;
-};
 
 struct hknpShapeCastQuery : public hknpCollisionQuery
 {
@@ -1485,11 +1159,9 @@ void unwrapScaledConvexShapeShapeCastFunc<1>(hknpCollisionQueryContext* queryCon
 namespace ns_unwrapScaledConvexShapeShapeCastFunc_2_CameraCaster {
 namespace hknpShapeType { enum Enum : int; }
 namespace hkcdGsk { struct Cache; }
-class hkcdVertex;
 class hknpShapeSignals;
 class hknpCollisionQueryCollector;
 class hkRefCountedProperties;
-struct hknpCdBody;
 struct hknpShapeKeyMask;
 struct hknpShapeCollector;
 struct hknpCollisionQueryContext;
@@ -1498,107 +1170,15 @@ struct hknpPointQuery;
 struct hknpAabbQuery;
 struct hknpQueryFilterData;
 struct hknpShapeQueryInfo;
-struct hknpSolverInfo;
-struct hkDiagonalizedMassProperties;
 struct hkGeometry;
 template <class T> class hkBlockStream { public: class Writer; };
 
-class __declspec(align(16)) hknpShape : public hkReferencedObject
-{
-public:
-    struct SdfQuery;
-    struct SdfContactPoint;
-    struct GetShapeKeysConfig;
-    struct MassConfig;
-    struct BuildSurfaceGeometryConfig;
 
-    virtual hknpShapeType::Enum getType() const;
-    virtual int calcSize() const;
-    virtual void calcAabb(hkTransformf const&, hkAabb&) const;
-    virtual hknpShapeSignals* getMutationSignals();
-    virtual int getNumberOfSupportVertices() const;
-    virtual hkcdVertex const* getSupportVertices(hkcdVertex*, int) const;
-    virtual void getSupportingVertex(hkVector4f const&, hkcdVertex*) const;
-    virtual void convertVertexIdsToVertices(unsigned char const*, int, hkcdVertex*) const;
-    virtual int getNumberOfFaces() const;
-    virtual void getFaceInfo(int, hkVector4f&, int&) const;
-    virtual int getFaceVertices(int, hkVector4f&, hkcdVertex* const) const;
-    virtual int getSupportingFace(
-        hkVector4f const&,
-        hkVector4f const&,
-        hkcdGsk::Cache const*,
-        bool,
-        unsigned int,
-        hkVector4f&,
-        int&) const;
-    virtual float calcMinAngleBetweenFaces() const;
-    virtual void getSignedDistances(SdfQuery const&, SdfContactPoint*) const;
-    virtual int getSignedDistanceContacts(
-        hknpCdBody const&,
-        float,
-        int,
-        hkBlockStream<SdfContactPoint>::Writer&) const;
-    virtual hknpShapeKeyMask* createShapeKeyMask() const;
-    virtual int getShapeKeys(unsigned int*, int, unsigned int, GetShapeKeysConfig const&) const;
-    virtual int getLeafShapes(unsigned int const*, int, hknpShapeCollector*) const;
-    virtual void castRayImpl(
-        hknpCollisionQueryContext*,
-        hknpRayCastQuery const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hknpCollisionQueryCollector*) const;
-    virtual void queryPointImpl(
-        hknpCollisionQueryContext*,
-        hknpPointQuery const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hknpCollisionQueryCollector*) const;
-    virtual void queryAabbImpl(
-        hknpCollisionQueryContext*,
-        hknpAabbQuery const&,
-        hknpShapeQueryInfo const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hkArray<unsigned int>*,
-        hkAabb*) const;
-    virtual void queryAabbImpl(
-        hknpCollisionQueryContext*,
-        hknpAabbQuery const&,
-        hknpShapeQueryInfo const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hknpCollisionQueryCollector*,
-        hkAabb*) const;
-    virtual int selectLevelOfDetail(hknpSolverInfo const&, hknpCdBody const&, int) const;
-    virtual void buildMassProperties(MassConfig const&, hkDiagonalizedMassProperties&) const;
-    virtual hkResult buildSurfaceGeometry(BuildSurfaceGeometryConfig const&, hkGeometry*) const;
-    virtual void checkConsistency() const;
-
-    hkUint16 m_flags;
-    hkUint8 m_numShapeKeyBits;
-    hkUint8 m_dispatchType;
-    hkReal m_convexRadius;
-    hkUint64 m_userData;
-    hkRefPtr<hkRefCountedProperties> m_properties;
-};
-
-struct hknpBody;
 class hknpCollisionQueryCollector;
 typedef hkUint32 hknpShapeKey;
 
 namespace hknpCollisionQueryType { enum Enum { QUERY_SHAPE_CAST = 2, QUERY_GET_CLOSEST_POINTS = 4 }; }
 
-struct hknpMaterialId
-{
-    hknpMaterialId() {}
-    hknpMaterialId& operator=(const hknpMaterialId& other)
-    {
-        m_value = other.m_value;
-        return *this;
-    }
-
-    hkUint16 m_value;
-};
 
 struct hknpQueryFilterData
 {
@@ -1607,11 +1187,6 @@ struct hknpQueryFilterData
     hkPadSpu<hkUint64> m_userData;
 };
 
-struct hknpShapeKeyPath
-{
-    hknpShapeKey m_key;
-    int m_size;
-};
 
 struct hknpShapeQueryInfo
 {
@@ -1675,12 +1250,6 @@ struct hknpClosestPointsQuery : public hknpCollisionQuery
     hkPadSpu<const hknpBody*> m_body;
 };
 
-struct hkcdRay
-{
-    hkVector4f m_origin;
-    hkVector4f m_direction;
-    hkVector4f m_invDirection;
-};
 
 struct hknpShapeCastQuery : public hknpCollisionQuery
 {

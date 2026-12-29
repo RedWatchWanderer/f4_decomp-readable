@@ -10,6 +10,7 @@
 #include <type_traits>
 #include <stdint.h>
 #include <stdlib.h>
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x1401e4ab0
 namespace ns_BSSplatterExtraData_InitSDM {
@@ -75,7 +76,6 @@ class ScreenSplatterTextureManager {
 public:
     void ReleaseAll();
 };
-template <class T> struct BSTSingletonImplicit { static T& QInstance(); };
 
 extern bool ScreenSplatter_bEnabled;
 extern NiNode* ScreenSplatter_spRoot;
@@ -242,9 +242,6 @@ private:
     BSResource::EntryBase* entry;
 };
 
-template <class T>
-class BSTSingletonImplicit
-{};
 
 // src: PC_PDB_2019 0x1401e62a0
 class ScreenSplatterTextureManager : public BSTSingletonImplicit<ScreenSplatterTextureManager>

@@ -43,6 +43,7 @@
 #include "shared/Less.h"
 #include "shared/StringBuffer.h"
 #include "shared/TwoPointers.h"
+#include "shared/TargetStruct.h"
 
 // @f4 0x141483090
 namespace ns_std_Tree_Buynode_if_nil_char {
@@ -5351,11 +5352,6 @@ Slot Json_ValueIterator_ctor_Tree_iterator(void* const& value)
 
 // @f4 0x141489ef0
 namespace ns_Json_ValueIterator_ctor_jsoncpp {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
 
 extern "C" TargetStruct* Json_ValueIterator_ctor_jsoncpp(TargetStruct* self, TargetStruct* source)
 {
@@ -5368,11 +5364,6 @@ extern "C" TargetStruct* Json_ValueIterator_ctor_jsoncpp(TargetStruct* self, Tar
 
 // @f4 0x141489f10
 namespace ns_Json_ValueIterator_ctor_ValueConstIterator {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
 
 extern "C" TargetStruct* Json_ValueIterator_ctor_ValueConstIterator(TargetStruct* self, TargetStruct* source)
 {

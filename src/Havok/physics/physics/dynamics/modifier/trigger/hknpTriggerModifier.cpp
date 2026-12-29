@@ -9,6 +9,7 @@
 #include <cstddef>
 #include <atomic>
 #include "hknpSolverInfo.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x14177e8e0
 namespace ns_hkMath_quadFabs_hknpTriggerModifier {
@@ -33,7 +34,6 @@ hkQuad hkMath::quadFabs(const hkQuad& q)
 // @f4 0x14177e900
 namespace ns_hknpTriggerModifier_manifoldCreatedCallback {
 struct hknpWorld;
-struct hknpBodyQuality;
 struct hknpMotionProperties;
 struct hknpModifierManager;
 struct hknpShapeTagCodec;
@@ -51,17 +51,12 @@ struct hknpMaterial;
 class hkCommand;
 class hkBlockStreamCommandWriter;
 struct hknpShape;
-struct hkTransformf;
 struct hknpManifold;
 
 enum hknpContactSolverType {
     HKNP_CONTACT_SOLVER_TYPE_INVALID = 0
 };
 
-struct hknpBodyId {
-    hknpBodyId() {}
-    uint32_t m_serialAndIndex;
-};
 
 struct __declspec(align(16)) hknpInplaceTriangleShape {
     uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70,
@@ -293,10 +288,6 @@ namespace ns_hknpTriggerModifier_manifoldProcessCallback {
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #define HK_DISABLE_OLD_VECTOR4_INTERFACE
 
-struct hknpBodyId
-{
-    unsigned int m_value;
-};
 
 class hkCommand
 {
@@ -447,16 +438,6 @@ struct hknpManifoldCollisionCache
     unsigned char unknown03b[0x15];
 };
 
-struct hkcdManifold4
-{
-    int m_numPoints;
-    float m_minimumDistance;
-    unsigned char unknown008[8];
-    hkVector4f m_normal;
-    hkVector4f m_weldNormal;
-    float m_distances[4];
-    hkVector4f m_positions[4];
-};
 
 struct hknpManifoldBase : public hkcdManifold4
 {
@@ -560,10 +541,6 @@ namespace ns_hknpTriggerModifier_manifoldDestroyedCallback {
 // src: PDB 1.10.155 (class, struct, member and enumerator names, layouts and virtual slots of the stand-in types below); the hknp classes are in source files the
 // Havok 2014.1.0 SDK does not ship
 
-struct hknpBodyId
-{
-    unsigned int m_value;
-};
 
 // src: PDB 1.10.155 (class, members m_sizePaddedTo16, m_filterBits, m_primaryType and m_secondaryType, the constructor): the header of a queued command
 class hkCommand
@@ -662,36 +639,9 @@ public:
     unsigned char unknown3a8[0x38];
 };
 
-class hknpModifierSharedData
-{
-public:
-    unsigned char unknown000[0x30];
-};
 
-class hknpBody
-{
-public:
-    unsigned char unknown000[0x60];
-    hknpBodyId m_id;
-    unsigned char unknown064[0x1c];
-};
 
-// src: PDB 1.10.155 (struct, members m_body and m_shapeKey)
-struct hknpCdBodyBase
-{
-    const hknpBody* m_body;
-    unsigned char unknown008[0x20];
-    unsigned int m_shapeKey;
-    unsigned char unknown02c[4];
-};
 
-struct hknpCollisionCacheDestructReason
-{
-    enum Enum
-    {
-        AABBS_DONT_OVERLAP = 0
-    };
-};
 
 // src: PDB 1.10.155 (struct, members m_qualityFlagsOrTriggerFlags and m_manifoldSolverInfo with its flags byte, the two enumerations)
 struct hknpManifoldCollisionCache
@@ -714,12 +664,6 @@ struct hknpManifoldCollisionCache
     unsigned char unknown024[0x2c];
 };
 
-// src: PDB 1.10.155 (class, base, manifoldDestroyedCallback)
-class hknpModifier
-{
-public:
-    virtual ~hknpModifier();
-};
 
 class hknpTriggerModifier : public hknpModifier
 {
@@ -775,32 +719,13 @@ namespace ns_hknpTriggerModifier_postContactSolve {
 #endif
 
 struct hknpContactJacobian;
-struct hknpManifoldCollisionCache;
 
-struct hknpContactSolverType
-{
-    enum Enum {};
-};
 
 struct hknpBodyIdBaseDiscriminant {};
 
-struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
-{
-    hknpBodyId() {}
-    explicit hknpBodyId(int value) : hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>(value) {}
-    hknpBodyId(const hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>& handle)
-        : hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>(handle) {}
-};
 
 struct hknpMaterialIdBaseDiscriminant {};
 
-struct hknpMaterialId : public hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>
-{
-    hknpMaterialId() {}
-    explicit hknpMaterialId(int value) : hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>(value) {}
-    hknpMaterialId(const hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>& handle)
-        : hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>(handle) {}
-};
 
 class hkCommand
 {
@@ -864,31 +789,9 @@ struct hknpTriggerEvent : public hkCommand
     unsigned int unk1c;
 };
 
-struct hknpCollisionCacheType
-{
-    enum Enum {};
-};
 
-struct hknpBodyQuality
-{
-    enum FlagsEnum {};
-};
 
-struct hknpCollisionCache
-{
-    hknpBodyId m_bodyA;
-    hknpBodyId m_bodyB;
-    hkEnum<hknpCollisionCacheType::Enum, unsigned char> m_type;
-    unsigned char m_sizeDiv16;
-    unsigned short m_scratch;
-    unsigned short m_linearTim;
-    hkFlags<hknpBodyQuality::FlagsEnum, unsigned short> m_qualityFlagsOrTriggerFlags;
-};
 
-struct hkPackedUnitVector8
-{
-    unsigned int m_packed;
-};
 
 namespace hkcdGsk {
     struct Cache
@@ -901,30 +804,8 @@ namespace hkcdGsk {
     };
 }
 
-struct hknpGskCollisionCache : public hknpCollisionCache
-{
-    hkcdGsk::Cache m_gskCache;
-    unsigned char m_propertyKeysUsed;
-    hknpMaterialId m_shapeBmaterialId;
-    unsigned int m_propertyOffsets;
-    hkPackedUnitVector8 m_separatingNormal;
-};
 
-struct hknpManifoldSolverInfo
-{
-    enum FlagsEnum {};
-    hkHalf m_frictionRhsMultiplier;
-    unsigned char m_manifoldIndex;
-    hkFlags<hknpManifoldSolverInfo::FlagsEnum, unsigned char> m_flags;
-};
 
-struct hknpManifoldCollisionCache : public hknpGskCollisionCache
-{
-    hknpManifoldSolverInfo m_manifoldSolverInfo;
-    unsigned int m_collisionFlags;
-    void* m_contactJacobianBlock;
-    unsigned short m_contactJacobianOffset;
-};
 
 struct hknpInplaceTriangleShapePlaceholder
 {

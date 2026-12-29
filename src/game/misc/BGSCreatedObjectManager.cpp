@@ -22,6 +22,9 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "shared/RemovedEntry.h"
 #include "shared/ScatterTable.h"
+#include "shared/TESDataHandler.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/EffectItemData.h"
 
 // @f4 0x140d139b0
 namespace ns_BGSCreatedObjectManager_ctor {
@@ -173,7 +176,6 @@ public:
   void ReleaseForm(TESForm *);
 };
 extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
@@ -327,14 +329,7 @@ public:
 template <class T, template <class, class> class Allocator>
 class BSTSingletonSDMBase {};
 
-template <class T>
-class BSTSingletonSDMOpStaticBuffer {};
 
-template <class T, template <class> class Storage = BSTSingletonSDMOpStaticBuffer>
-class BSTSingletonSDM {
-public:
-    uint8_t pad00[1];
-};
 
 template <class Key, class Value>
 struct BSTDefaultScatterTable {
@@ -1204,7 +1199,6 @@ extern void BSCRC32_GenerateCRC_uint64(unsigned &, unsigned __int64, unsigned);
 extern void BGSSaveLoadGame_ClearForm(BGSSaveLoadGame *, TESForm *);
 extern void BGSSaveLoadGame_ClearChanges(BGSSaveLoadGame *, unsigned);
 extern void BGSCreatedObjectManager_InitEnchantment(EnchantmentItem &, const EffectArray &, bool) throw();
-class TESDataHandler;
 extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern bool TESDataHandler_AddFormToDataHandler(TESDataHandler *, TESForm *) throw();
 extern BGSSaveLoadGame *pSaveLoadGame;
@@ -1486,10 +1480,6 @@ unsigned __int64 MagicItemCreationHelpers_CreateNewEnchantment(unsigned __int64 
 
 // @f4 0x140d15b00
 namespace ns_MagicItemCreationHelpers_CreateNewPotion {
-class MemoryManager {
-public:
-  void *Allocate(unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired) throw();
-};
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *apInstance, unsigned int *apuiInitFence) throw();
@@ -1567,10 +1557,6 @@ public:
 class BGSDefaultObjectManager {
 public:
   TESForm *objectArray[400];
-};
-template <class T> class BSTSingletonImplicit {
-public:
-  static T &QInstance() throw();
 };
 
 class TESDataHandler {
@@ -1985,19 +1971,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A spell, enchantment or other magic item.  src: RTTI
 class MagicItem : public TESForm {
@@ -2131,19 +2104,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A spell, enchantment or other magic item.  src: RTTI
 class MagicItem : public TESForm {
@@ -2249,12 +2209,6 @@ void MagicItemSet::BSTScatterTableBase_ForEachImpl_MagicItem<SetForEachShimFunct
 
 // @f4 0x140d168d0
 namespace ns_IndexForMatch {
-struct EffectItemData
-{
-    float fMagnitude;               // 0x00
-    int32_t iArea;                  // 0x04
-    int32_t iDuration;              // 0x08
-};
 
 struct EffectItem
 {

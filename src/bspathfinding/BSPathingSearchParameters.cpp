@@ -88,15 +88,7 @@ extern "C" void BSPathingSearchParameters_Read(Cls* self, void* reader)
 
 // @f4 0x142b404f0
 namespace ns_init_iDefaultRetryCountC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -120,16 +112,7 @@ void InitINISetting_iDefaultRetryCount_Pathfinding()
 
 // @f4 0x142c04000
 namespace ns_atexit_fDefaultPreferredFactorC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fDefaultPreferredFactorC;
@@ -149,16 +132,7 @@ void DestroyINISetting_fDefaultPreferredFactor_Pathfinding()
 
 // @f4 0x142c04080
 namespace ns_atexit_iDefaultRetryCountC {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* iDefaultRetryCountC;

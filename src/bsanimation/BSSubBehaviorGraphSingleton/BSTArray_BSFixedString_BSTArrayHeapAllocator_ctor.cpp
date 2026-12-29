@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include <new>
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 // src: PC_PDB_2019 0x141711830 (function name, parameter)
 // src: PDB 1.10.155 (class, struct, member, method and layout names of the stand-in types; template parameter names are ours)
@@ -12,15 +13,6 @@
 // src: PDB 1.10.155 (class ScrapHeap, only as declared here)
 class ScrapHeap;
 
-// src: PDB 1.10.155 (struct BSTObjectArenaScrapAllocBase: member, the constructors, the size 0x8)
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase(ScrapHeap* apScrapHeap);
-    BSTObjectArenaScrapAllocBase();
-    ~BSTObjectArenaScrapAllocBase();
-
-    ScrapHeap* pScrapHeap;
-};
 
 // src: PDB 1.10.155 (struct BSTObjectArenaScrapAlloc: base, the constructors, the assignment, the size 0x8)
 struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase

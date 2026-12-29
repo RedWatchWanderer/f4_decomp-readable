@@ -3,6 +3,8 @@
 #include <new>
 #include <stdint.h>
 #include <intrin.h>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141dea280
 namespace ns_finishLoadedObjecthkcdAdf {
@@ -24,8 +26,6 @@ void cleanupLoadedObjecthkcdAdf(void)
 
 // @f4 0x141dea2a0
 namespace ns_hkcdAdf_ctor {
-// src: PC_PDB_2019 0x141dea2a0
-class hkFinishLoadedObjectFlag { public: int m_finishing; };
 class hkcdAdf {
 public:
     hkcdAdf(class hkFinishLoadedObjectFlag);
@@ -40,40 +40,10 @@ hkcdAdf::hkcdAdf(class hkFinishLoadedObjectFlag)
 namespace ns_hkcdAdf_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-class hkMemoryRouter {
-public:
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    hkMemoryAllocator* m_heap;   // 58
-};
 
 struct hkcdAdf {
     static void operator delete(void* p, size_t nbytes);
     uint8_t m_data[0x80];
-};
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    uint16_t m_referenceCount;    // 08
-    uint16_t m_memSizeAndFlags;   // 0a
-    uint32_t m_pad;
 };
 
 // src: PC_PDB_2019 0x141dea350 (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR delete)

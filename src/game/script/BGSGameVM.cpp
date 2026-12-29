@@ -39,6 +39,12 @@
 #include "shared/StringHandle.h"
 #include "shared/TableEntry.h"
 #include "shared/ThreadScrapAllocatorCopy.h"
+#include "shared/BSTMessageQueue.h"
+#include "shared/FixedLengthMemoryManagementPol.h"
+#include "shared/BSStringT.h"
+#include "BSTEventSink.h"
+#include "shared/TargetStruct.h"
+#include "shared/FixedString.h"
 
 // @f4 0x141370c60
 namespace ns_BGSGameVM_lambda_3917b636_operator_call {
@@ -4260,17 +4266,6 @@ struct BSTFreeListElem
     BSTFreeListElem<T>* pNext;
 };
 
-// src: PC_PDB_2019 (BSTMessageQueue, BSTCommonMessageQueue, BSTCommonLLMessageQueue)
-template <class T>
-class BSTMessageQueue
-{
-public:
-    virtual ~BSTMessageQueue();
-    virtual bool Push(const T& arMessage) = 0;
-    virtual bool TryPush(const T& arMessage) = 0;
-    virtual bool Pop(T& arMessage) = 0;
-    virtual bool TryPop(T& arMessage) = 0;
-};
 
 template <class T>
 class BSTCommonMessageQueue : public BSTMessageQueue<T>
@@ -5217,11 +5212,6 @@ char* BGSGameVM_lambda_452e3826_ctor(char* p0, char* p1, void* p2, char* p3)
 
 // @f4 0x141378ad0
 namespace ns_BGSGameVM_lambda_4483c9eb_operator_call {
-// Stand-in for an interned string handle: one pointer, assigned from a text pointer.
-struct BSFixedString
-{
-    const char* handle;
-};
 
 // Stand-in for the owner: two object pointers, each resolved through the same lookup.
 struct Owner
@@ -5261,9 +5251,6 @@ void BGSGameVM_lambda_4483c9eb_operator_call(Owner* owner, BSFixedString* target
 
 // @f4 0x141378b80
 namespace ns_BGSGameVM_lambda_70e12aa8_operator_call {
-struct BSFixedString {
-    uint64_t bits;
-};
 
 // Text builder: a character buffer followed by the resulting string pointer and its length.
 struct TextBuilder {
@@ -5308,9 +5295,6 @@ void BGSGameVM_lambda_70e12aa8_operator_call(NodeOuter* self, BSFixedString* res
 
 // @f4 0x141378c40
 namespace ns_BGSGameVM_lambda_ad1e7e20_operator_call {
-struct BSFixedString {
-    uint64_t bits;
-};
 
 // Text builder: a character buffer followed by the resulting string pointer and its length.
 struct TextBuilder {
@@ -5355,9 +5339,6 @@ void BGSGameVM_lambda_ad1e7e20_operator_call(NodeOuter* self, BSFixedString* res
 
 // @f4 0x141378d00
 namespace ns_BGSGameVM_lambda_4b1b5559_operator_call {
-struct BSFixedString {
-    uint64_t bits;
-};
 
 // Text builder: a character buffer followed by the resulting string pointer and its length.
 struct TextBuilder {
@@ -5416,9 +5397,6 @@ public:
 template <class T, int N, class Policy>
 class BSStringT;
 
-class FixedLengthMemoryManagementPol {
-public:
-};
 
 template <class T, int N, class Policy>
 class BSStringT {
@@ -5481,19 +5459,7 @@ public:
     const char* pData;
 };
 
-class FixedLengthMemoryManagementPol;
 
-template <class T, unsigned N, class P> class BSStringT
-{
-public:
-    BSStringT() : pString(0), uiLength(0) {}
-    int SPrintF(const char* apFormat, ...);
-    const T* c_str() const { return pString ? pString : ""; }
-
-    T acBuffer[N];
-    T* pString;
-    uint32_t uiLength;
-};
 
 struct VersionErrorFunctor
 {
@@ -5572,11 +5538,6 @@ bool BGSGameVM_lambda_aef38fe0_operator_call(P1_187* p1, void** p2)
 
 // @f4 0x141379180
 namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameVM {
-// A pooled string handle.
-struct BSFixedString
-{
-    const char* data;                // 0x00
-};
 
 // Returns the handle's text.
 const char* BSFixedString_QString(const BSFixedString* string);
@@ -6725,7 +6686,6 @@ public:
 
 namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
 class PositionPlayerEvent;
-template<class Event> class BSTEventSink { public: virtual ~BSTEventSink(); };
 
 class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
 public:
@@ -9672,11 +9632,6 @@ PairB220* BSTObjectArena_Iterator_ctor_BSTSmartPointer_BSScript_Object_BSTSmartP
 
 // @f4 0x14137da80
 namespace ns_BSTObjectArena_Iterator_ctor_BGSGameVM {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
 
 extern "C" TargetStruct* BSTObjectArena_Iterator_ctor_BGSGameVM(TargetStruct* self, TargetStruct* source)
 {
@@ -10475,10 +10430,6 @@ struct Cls {
     volatile long lock;
 };
 
-struct RefCounted {
-    void* vtable;
-    volatile long refCount;
-};
 
 extern "C" void BSTCommonLLMessageQueue_dtor(Cls* self)
 {
@@ -11674,9 +11625,6 @@ uint32_t ScriptVisitor::EffectEventRelayFunctor_operator_call(NativeObject* cons
 
 // @f4 0x14137f660
 namespace ns_EventRelayFunctor_operator_call {
-struct FixedString {
-    const void* data;
-};
 
 struct CallbackPointer {
     void* object;
@@ -11913,14 +11861,6 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 (BSFixedString, 8 bytes)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    void* pData;
-};
 
 namespace BSStorageDefs
 {
@@ -12233,7 +12173,6 @@ void* ScalarDeletingDestructor(BSTEventSink<BSScript::StatsEvent>* object, unsig
 // @f4 0x14137fcd0
 namespace ns_BSTEventSink_TESFormDeleteEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -12267,7 +12206,6 @@ void* BSTEventSink<TESFormDeleteEvent>::BSTEventSink_TESFormDeleteEvent_scalar_d
 // @f4 0x14137fd20
 namespace ns_BSTEventSink_TESFormIDRemapEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -12301,7 +12239,6 @@ void* BSTEventSink<TESFormIDRemapEvent>::BSTEventSink_TESFormIDRemapEvent_scalar
 // @f4 0x14137fd70
 namespace ns_BSTEventSink_TESInitScriptEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -12335,7 +12272,6 @@ void* BSTEventSink<TESInitScriptEvent>::BSTEventSink_TESInitScriptEvent_scalar_d
 // @f4 0x14137fdc0
 namespace ns_BSTEventSink_TESResolveNPCTemplatesEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -12369,7 +12305,6 @@ void* BSTEventSink<TESResolveNPCTemplatesEvent>::BSTEventSink_TESResolveNPCTempl
 // @f4 0x14137fe10
 namespace ns_BSTEventSink_TESUniqueIDChangeEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -16725,10 +16660,6 @@ template class BSTSingletonImplicit<ScriptFoundCallback>;
 
 // @f4 0x1413836c0
 namespace ns_BSTScatterTableBase_Rehash_BSScript_ErrorLogger {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
 
 struct ScatterEntry
 {

@@ -8,6 +8,7 @@
 #include <vector>
 #include <stdarg.h>
 #include <cstdarg>
+#include "shared/CbBase.h"
 
 // @f4 0x142607670
 namespace ns_bnet_EventLog_BnetEnvironmentEnumToString {
@@ -755,10 +756,6 @@ inline void operator delete(void*, void*)
 {
 }
 
-// src: PC_PDB_2019 0x142625850 the callback base every bnet request carries
-struct CbBase
-{
-};
 
 namespace bnet
 {

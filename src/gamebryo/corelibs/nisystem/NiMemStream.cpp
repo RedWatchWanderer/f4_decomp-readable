@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141b40260
 namespace ns_NiMemStream_ctor_uint64 {
@@ -248,12 +249,6 @@ namespace ns_NiMemStream_DoWrite {
 void* NiMalloc(size_t size);
 void NiFree(void* p);
 
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    void* pad08;
-};
 
 class NiMemStream : public NiBinaryStream
 {

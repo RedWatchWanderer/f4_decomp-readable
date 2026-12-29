@@ -2,11 +2,12 @@
 #include "Actor.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "shared/TESObjectWEAP.h"
+#include "shared/HandleManager.h"
 
 class BGSEquipSlot;
 class SpellItem;
 class TESContainer;
-class TESObjectWEAP;
 class TESRace;
 
 namespace BSContainer
@@ -80,7 +81,6 @@ public:
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface

@@ -9,6 +9,7 @@
 #include "shared/FormFactoryBase.h"
 #include "shared/SaveSource.h"
 #include "shared/TESMagicTargetForm.h"
+#include "shared/BGSLocalizedString.h"
 
 // @f4 0x140069920
 namespace ns_AlchemyItem_ctor {
@@ -37,16 +38,6 @@ public:
     // src: PC_PDB_2019 (bound name)
     TESBoundAnimObject();
     virtual ~TESBoundAnimObject();
-};
-// A string from the string tables.  src: PC_PDB_2019 (class name)
-class BGSLocalizedString {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSLocalizedString();
-    ~BGSLocalizedString();
-    // src: PC_PDB_2019 (bound name)
-    void SetString(const char* text);
-    const char* data;
 };
 // A form's name.  src: PC_PDB_2019 (class name and field name)
 class TESFullName : public BaseFormComponent {

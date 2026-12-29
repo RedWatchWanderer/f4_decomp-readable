@@ -3,6 +3,8 @@
 #include "NiMatrix3.h"
 #include "Setting.h"
 #include <math.h>
+#include "NiTransform.h"
+#include "NiAVObject.h"
 
 // @f4 0x142841650
 namespace ns_BSMultiIndexTriShapeUtils_ProcessMultiIndexGeometry {
@@ -34,15 +36,7 @@ public:
 };
 
 
-class NiTransform {
-public:
-    NiMatrix3 m_Rotate;    // 00
-    NiPoint3 m_Translate;  // 30
-    float m_fScale;        // 3C
-};
 
-class NiAVObject {
-};
 
 class NiNode : public NiAVObject {
 };

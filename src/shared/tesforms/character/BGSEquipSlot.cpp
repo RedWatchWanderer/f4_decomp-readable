@@ -13,6 +13,10 @@
 #include "shared/MatchContext.h"
 #include "shared/PointerList.h"
 #include "shared/SavedContext.h"
+#include "TESForm.h"
+#include "TESFileContainer.h"
+#include "shared/IFormFactory.h"
+#include "ENUM_FORM_ID.h"
 
 // @f4 0x1405639a0
 namespace ns_BGSEquipSlot_ctor {
@@ -218,14 +222,6 @@ namespace ns_BGSEquipSlot_InitializeData {
 
 class ActorValueInfo;
 
-// src: RTTI (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned char unknown008[0x18];
-};
 
 // src: RTTI (BGSEquipSlot); members after CommonLibF4 TESForms.h
 class BGSEquipSlot : public TESForm
@@ -318,14 +314,6 @@ bool BGSEquipSlot::CheckForSlotConflict(const BGSEquipSlot* apCheckSlot) const
 // @f4 0x1405641b0
 namespace ns_BGSEquipSlot_UsesSlot {
 class TESFileArray;
-struct TESFileContainer { const TESFileArray* files; };
-class TESForm : public BaseFormComponent {
-    TESFileContainer SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -1916,26 +1904,8 @@ void BGSEquipSlotPtrArray::BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_dtor()
 
 // @f4 0x140565bb0
 namespace ns_ConcreteFormFactory_BGSEquipSlot_124_dtor {
-class TESForm;
 class BGSEquipSlot;
 
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -1964,7 +1934,6 @@ namespace ns_ConcreteObjectFormFactory_BGSEquipSlot_124_81_5_scalar_deleting_dto
 // runs the IFormFactory destructor and frees the object on the engine heap when asked.
 // src: RTTI (??_7?$ConcreteFormFactory@VBGSEquipSlot@@$0HM@@@6B@)
 
-enum ENUM_FORM_ID : int {};
 
 class BGSEquipSlot;
 
@@ -1974,13 +1943,8 @@ extern int32_t MemoryManager_Instance_uiinitFence;     // its initialisation sta
 void MemoryManager_UpdateInitState(void* heap, int32_t* state);
 void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 void IFormFactory_UnregisterFormFactory(uint8_t formType);   // clears the factory slot of a form type
-class IFormFactory;
 void IFormFactory_dtor(IFormFactory* factory);   // IFormFactory's destructor
 
-class IFormFactory {
-public:
-    virtual void* Create();
-};
 
 template <class T, ENUM_FORM_ID FORM_ID>
 class ConcreteFormFactory : public IFormFactory {

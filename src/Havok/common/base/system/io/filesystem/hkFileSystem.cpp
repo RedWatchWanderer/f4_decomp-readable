@@ -6,6 +6,7 @@
 #include <xmmintrin.h>
 #include <locale.h>
 #include <windows.h>
+#include "shared/hkRefObj.h"
 
 // @f4 0x1416de480
 namespace ns_hkFileSystem_Entry_getName {
@@ -36,19 +37,7 @@ const char* hkFileSystem_Entry_getName(PathHolder* holder)
 
 // @f4 0x1416de4f0
 namespace ns_hkFileSystem_Entry_setAll {
-class hkStringPtr
-{
-public:
-	hkStringPtr& operator=(const char* s);
-	const char* m_stringAndFlag;
-};
 
-template <class BITS, class STORAGE>
-class hkFlags
-{
-public:
-	STORAGE m_storage;
-};
 
 class hkFileSystem
 {
@@ -375,7 +364,6 @@ struct hkMemoryAllocator {
 };
 extern "C" unsigned char hkContainerHeapAllocator_s_alloc[8];
 
-struct hkStringPtr { const char* m_string; };
 
 struct hkRefCounted {
     virtual void slot0() = 0;
@@ -536,48 +524,6 @@ void hkBufferedStreamWriter_operator_new(unsigned long long value)
 
 // @f4 0x1416dee80
 namespace ns_hkRefPtr_hkFileSystem_Iterator_Impl_operator_assign {
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void calcContentStatistics();
-    virtual void getClassType();
-    virtual void deleteObj();
-
-    union {
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        long m_memSizeAndRefCount;
-    };
-
-    void addReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal + 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-        }
-    }
-
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(newVal) == 0) {
-                const_cast<hkReferencedObject*>(this)->deleteObj();
-            }
-        }
-    }
-};
 
 class Obj : public hkReferencedObject {};
 
@@ -603,24 +549,6 @@ void hkRefPtr<Obj>::operator=(Obj* e) {
 
 // @f4 0x1416def10
 namespace ns_hkRefPtr_hkFileSystem_Iterator_Impl_operator_assign_hkRefNew {
-// src: reasoned 0x1416def10
-class hkRefObj {
-public:
-    virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void deleteThisInternal();
-    long m_refDword;
-    void removeReference()
-    {
-        if ((short)(m_refDword >> 16)) {
-            long cur, nxt;
-            do {
-                cur = m_refDword;
-                nxt = cur ^ (((cur - 1) ^ cur) & 0xffff);
-            } while (_InterlockedCompareExchange(&m_refDword, nxt, cur) != cur);
-            if ((short)nxt == 0)
-                deleteThisInternal();
-        }
-    }
-};
 struct hkRefNew_x { hkRefObj* m_pntr; };
 struct hkRefPtr_x { hkRefObj* m_pntr; };
 void hkRefPtr_hkFileSystem_Iterator_Impl_operator_assign(hkRefPtr_x* self, hkRefNew_x e)
@@ -776,13 +704,6 @@ void hkFileSystem_DirectoryListing_addEntry(Object* apArg1, Object2* apArg2)
 
 // @f4 0x1416df150
 namespace ns_hkArrayBase_hkStringPtr_popBack {
-class hkStringPtr
-{
-    char* m_string;
-
-public:
-    ~hkStringPtr();
-};
 
 template <class Element>
 class hkArrayBase

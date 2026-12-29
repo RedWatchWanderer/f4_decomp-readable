@@ -4,6 +4,7 @@
 #include "TESObjectREFR.h"
 #include "shared/OpLessThan.h"
 #include "shared/OpNot.h"
+#include "shared/CombatState.h"
 
 // @f4 0x14115cc40
 namespace ns_CombatBehaviorBinaryExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorFunc2 {
@@ -28,13 +29,6 @@ unsigned int CombatBehaviorBinaryExpression_operator_cast_unsigned_int_unsigned_
 namespace ns_CombatBehaviorBinaryExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorUnaryExpression {
 // src: PC_PDB_2019 0x14115cc80
 
-class Actor;
-class TESObjectREFR;
-class CombatState
-{
-public:
-    uint64_t uiStateFlags;
-};
 
 CombatState* CombatBehaviorController_GetCurrentCombatState();
 
@@ -182,7 +176,6 @@ unsigned int LowDistanceOutOfStateCheck::CombatBehaviorBinaryExpression_operator
 
 // @f4 0x14115cd20
 namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_OpAnd {
-class CombatState { public: char pad; };
 
 namespace CombatBehaviorTree
 {

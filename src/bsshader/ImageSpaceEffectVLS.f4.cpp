@@ -1,6 +1,9 @@
 // Functions of bsshader/ImageSpaceEffectVLS in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "shared/NiTPrimitiveArray.h"
+#include "shared/RenderTargetManager.h"
+#include "shared/ImageSpaceEffectParam.h"
+#include "shared/BSShader.h"
 
 // @f4 0x1428d7df0
 namespace ns_ImageSpaceEffectVLSLight_Render {
@@ -90,7 +93,6 @@ struct RenderContext {
     uint8_t unknown00[0x1b70];
     RenderState shadowState;
 };
-class RenderTargetManager;
 extern RenderTargetManager BSGraphics_gRenderTargetManager;
 extern __declspec(thread) RenderContext* BSGraphics_pCurContext;
 extern RenderContext* BSGraphics_pDefaultContext;
@@ -217,7 +219,6 @@ public:
     uint8_t unk00[0x90];
 };
 
-class ImageSpaceEffectParam;
 
 // src: PC_PDB_2019 (class name)
 class ImageSpaceEffect {
@@ -238,13 +239,6 @@ public:
 // NiTArray<ImageSpaceTexture*>::SetSize (bound in the shared symbol map)
 void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(void* textures, unsigned int auiSize);
 
-// src: RTTI (class name)
-class BSShader {
-public:
-    virtual ~BSShader();
-
-    uint8_t unk008[0x118 - 0x08];
-};
 
 // src: PC_PDB_2019 (class name): a BSShader that is also an ImageSpaceEffect (base at +0x118).
 class ImageSpaceShader : public BSShader, public ImageSpaceEffect {
@@ -293,18 +287,6 @@ void ImageSpaceEffectVLS::Setup(ImageSpaceManager* apManager, ImageSpaceEffectPa
 
 // @f4 0x1428d8b20
 namespace ns_ImageSpaceEffectVLS_Render {
-// Gamebryo's NiTArray (vtable, base, max, size, used count, grow-by).  src: PC_PDB_2019 (class name)
-template <class T>
-class NiTPrimitiveArray {
-public:
-    virtual ~NiTPrimitiveArray();
-
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
 
 namespace BSGraphics {
     enum TextureFilterMode {
@@ -375,11 +357,6 @@ void ImageSpaceTexture_SetTextureRenderTarget(ImageSpaceTexture* texture, int ai
 
 class BSTriShape;
 
-// src: PC_PDB_2019 (class name)
-class ImageSpaceEffectParam {
-public:
-    virtual ~ImageSpaceEffectParam();
-};
 
 // src: PC_PDB_2019 (class name)
 class ImageSpaceShaderParam : public ImageSpaceEffectParam {

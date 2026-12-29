@@ -7,6 +7,7 @@
 #include <new>
 #include <emmintrin.h>
 #include "BSSpinLock.h"
+#include "IAnimationGraphManagerHolder.h"
 
 // @f4 0x140430ae0
 namespace ns_TESObjectREFR_InitAnimation {
@@ -31,9 +32,6 @@ struct NiNode {
     NiAVObjectVtable* vtable;
 };
 
-struct IAnimationGraphManagerHolder {
-    void* reserved;
-};
 
 struct TESObjectREFR;
 

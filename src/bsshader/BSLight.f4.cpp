@@ -8,41 +8,13 @@
 #include "NiPoint3.h"
 #include "NiObject.h"
 #include <intrin.h>
+#include "NiPointer.h"
+#include "NiPoint3A.h"
+#include "NiObjectNET.h"
+#include "shared/NiTObjectArray.h"
 
 // @f4 0x14285b6b0
 namespace ns_BSLight_AddFadeNode {
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& arOther)
-    {
-        T* pOld = m_pObject;
-        if (pOld != arOther.m_pObject)
-        {
-            if (arOther.m_pObject)
-                arOther.m_pObject->IncRefCount();
-            m_pObject = arOther.m_pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    bool operator==(T* apObject) const { return m_pObject == apObject; }
-
-    T* m_pObject;
-};
 
 typedef void* NiTListIterator;
 
@@ -179,14 +151,6 @@ void BSLight::AddFadeNode(BSFadeNode* apFadeNode)
 // @f4 0x14285b9c0
 namespace ns_BSLight_RemoveAllObjects {
 
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
-
-    T* pObject;
-};
 
 class BSLight;
 
@@ -465,22 +429,6 @@ class NiExtraDataContainer;
 class NiCollisionObject;
 class NiLight;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf(); // inferred name
-    long uiRefCount;
-
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    long DecRefCount()
-    {
-        long count = _InterlockedDecrement(&uiRefCount);
-        if (!count)
-            DeleteSelf();
-        return count;
-    }
-};
 
 
 template<class T>
@@ -516,18 +464,10 @@ public:
     }
 };
 
-struct __declspec(align(16)) NiPoint3A : NiPoint3 {};
 namespace DirectX {
 struct __declspec(align(16)) XMFLOAT4X4A { float m[4][4]; }; // projection matrix
 }
 
-class NiObjectNET : public NiObject
-{
-public:
-    const char* name;
-    NiTimeController* controllers;
-    NiExtraDataContainer* extraData;
-};
 
 template<class T, class Owner>
 struct NiTFlags
@@ -550,14 +490,6 @@ public:
     unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel, ucPreviousMeshLODLevel;
 };
 
-template<class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-    T* m_pBase;
-    unsigned short m_usMaxSize, m_usSize;
-};
 
 class NiNode : public NiAVObject
 {
@@ -658,47 +590,6 @@ void BSLight::UpdateGeometryForShadowLight_Recurse(NiAVObject* apObject)
 
 // @f4 0x14285f3a0
 namespace ns_NiTPointerListBase_Remove_NiPointer {
-// src: Gamebryo (NiPointer: an intrusive reference-counting smart pointer)
-template <class T> class NiPointer
-{
-public:
-    NiPointer(T* pObject = 0) : m_pObject(pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& ptr) : m_pObject(ptr.m_pObject)
-    {
-        T* pObject = m_pObject;
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* pObject)
-    {
-        if (m_pObject != pObject)
-        {
-            if (pObject)
-                pObject->IncRefCount();
-            T* pOld = m_pObject;
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    bool operator==(const NiPointer& ptr) const { return m_pObject == ptr.m_pObject; }
-
-protected:
-    T* m_pObject;
-};
 
 class BSFadeNode : public NiRefObject
 {
@@ -971,54 +862,6 @@ class BSFadeNode : public NiRefObject
 {
 };
 
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            if (m_pObject)
-                m_pObject->DecRefCount();
-            m_pObject = apObject;
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(const NiPointer& arPtr)
-    {
-        return operator=(arPtr.m_pObject);
-    }
-
-    bool operator==(const NiPointer& arOther) const
-    {
-        return m_pObject == arOther.m_pObject;
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (NiTListItem<T>)
 template <class T>

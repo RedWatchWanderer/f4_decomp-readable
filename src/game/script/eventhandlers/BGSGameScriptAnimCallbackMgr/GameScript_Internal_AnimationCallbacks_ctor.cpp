@@ -2,19 +2,13 @@
 // src: PDB 1.10.155 (class, base, member and method names, layouts)
 #include "f4_common.h"
 #include "BSScrapArray.h"
+#include "BSTEventSink.h"
+#include "shared/BSTArrayConstIterator.h"
 
 // Private stand-ins until include/ has the types.
 
 struct BSAnimationGraphEvent;
 
-// src: PDB 1.10.155 (the event sink)
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink() {}
-    virtual int ProcessEvent(const Event& arEvent, void* apSource) = 0;
-};
 
 // src: PDB 1.10.155 (RegisterSink with its parameter), shared map name
 template <class Event>
@@ -31,27 +25,6 @@ inline const void* BSScrapArrayAllocator::QBuffer() const
     return data;
 }
 
-// src: PDB 1.10.155 (member, the constructors and the destructor); the copy constructor member-wise and the
-// destructor empty
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-    BSTArrayConstIterator(const BSTArrayConstIterator& aIt) : pCurrent(aIt.pCurrent) {}
-    ~BSTArrayConstIterator() {}
-
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-    bool operator!=(const BSTArrayConstIterator& aCIt) const { return pCurrent != aCIt.pCurrent; }
-
-protected:
-    const T* pCurrent;
-};
 
 // src: PDB 1.10.155 (the array over the shared BSScrapArray.h and BSTArray.h base types: QEmpty, the const begin and
 // end); the inline members with their bodies as the template defines them; an empty array gives null iterators

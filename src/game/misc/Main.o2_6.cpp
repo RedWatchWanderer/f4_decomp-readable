@@ -5,6 +5,7 @@
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
 #include <new>
+#include "shared/BSTPointDefaultOps.h"
 
 // @f4 0x140d40eb0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -19,8 +20,6 @@ extern float real_3f800000;      // 1.0f
 // as non-throwing. The array base is passed as the first argument.
 uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* apArray, BSTArrayBase::IAllocatorFunctor& arFunctor, uint32_t auiCapacity, uint32_t auiItemSize) throw();   // Q14: throw() so the allocator functor needs no unwinding; the game's function has no exception frame
 
-template <class T>
-struct BSTPointDefaultOps {};
 
 template <class T, class Ops = BSTPointDefaultOps<T> >
 struct BSTPoint2

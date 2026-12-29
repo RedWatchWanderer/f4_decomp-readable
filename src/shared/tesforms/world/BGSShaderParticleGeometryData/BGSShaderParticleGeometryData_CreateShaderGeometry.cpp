@@ -16,6 +16,7 @@
 #include "TESForm.h"
 #include "Setting.h"
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 class NiColorA
 {
@@ -46,8 +47,6 @@ extern float DEG_TO_RAD_BGSShaderParticleGeometryData;   // DEG_TO_RAD
 extern float NiPoint3_ZERO_z;
 extern NiPoint2 NiPoint2_UNIT_X;
 
-class NiAVObject;
-class BSFixedString;
 
 // NiObjectNET::SetName, called with the property and the material name
 void NiObjectNET_SetName(void* apObject, const BSFixedString& arName);

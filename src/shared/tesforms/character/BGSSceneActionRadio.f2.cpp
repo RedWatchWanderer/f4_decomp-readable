@@ -2,10 +2,11 @@
 #include "f4_common.h"
 #include "BSSoundHandle.h"
 #include <intrin.h>
+#include "Actor.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1402c77e0
 namespace ns_BGSSceneActionRadio_UpdateAction {
-class Actor;
 class BGSKeyword;
 class BGSScene;
 class BGSSoundOutput;
@@ -19,11 +20,6 @@ extern unsigned BSUntypedPointerHandle_21_5_hNull;
 template <unsigned Bits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned value;
-};
-template <class T, class Base> class BSPointerHandle : public Base {
-public:
-  BSPointerHandle() { this->value = BSUntypedPointerHandle_21_5_hNull; }
-  BSPointerHandle(const BSPointerHandle &other) { this->value = other.value; }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectHandle;

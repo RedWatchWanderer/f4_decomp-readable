@@ -635,12 +635,6 @@ public:
   T *end() { return at(size); }
   void Remove(uint32_t aiIndex, uint32_t aiHowMany);
 };
-class BSFixedString {
-  const char *data;
-
-public:
-  const char *QString() const;
-};
 namespace BSResource {
 class Location {
 public:
@@ -3163,13 +3157,6 @@ extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);
 extern volatile long BSResource_PauseBlockMutex_uiCount;
 extern volatile long BSResource_CachePauseEvent_uiCount;
 
-// Pointee with its vtable pointer at +0 and an atomic reference count at +8.
-// src: reasoned
-class RefObject {
-public:
-    virtual ~RefObject();
-    volatile long refCount;   // +0x08
-};
 
 // Stand-in for the resource being torn down.  src: reasoned
 class Resource {
@@ -4012,12 +3999,6 @@ public:
     void* pThreadParam;                // 0x48
 };
 
-// The engine's intrusive reference count, a base of Impl at +0x50.
-class BSIntrusiveRefCounted
-{
-public:
-    volatile unsigned int uiRefCount;  // 0x00
-};
 
 namespace BSResource
 {
@@ -4383,10 +4364,6 @@ public:
     char pad08[0x48];
 };
 
-class BSIntrusiveRefCounted {
-public:
-    volatile unsigned int uiRefCount;
-};
 
 namespace BSResource {
 

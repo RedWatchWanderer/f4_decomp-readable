@@ -35,6 +35,17 @@
 #include "shared/Sorter.h"
 #include "shared/ValueChainNode.h"
 #include "shared/Vector3.h"
+#include "BSExtraData.h"
+#include "BSHandleRefObject.h"
+#include "shared/HandleManager.h"
+#include "BSPointerHandle.h"
+#include "BSFixedString.h"
+#include "NiAVObject.h"
+#include "shared/TESObjectWEAP.h"
+#include "MagicTarget.h"
+#include "shared/IProcedure.h"
+#include "NiPointer.h"
+#include "shared/ContainerObject.h"
 
 // @f4 0x140e27ec0
 namespace ns_AIProcess_lambda_3917b636_operator_call {
@@ -75,7 +86,6 @@ namespace ns_AIProcessUtils_UnLockDoorsatLocation {
 // partner, makes the connected cells public as well.
 // Real name: AIProcessUtils::UnLockDoorsatLocation  // src: PDB 1.10.155
 
-struct BSExtraData;
 struct TESObjectREFR;
 struct Actor;
 
@@ -738,24 +748,7 @@ public:
     NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis() throw();
 
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    volatile long m_uiRefCount;
-};
-
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 template <class T>
 class NiPointer {
@@ -790,10 +783,7 @@ public:
     uint32_t uiHandle;
 };
 
-class HandleManager;
 
-template <class T, class H>
-class BSPointerHandle;
 
 template <class T, class M>
 class BSPointerHandleManagerInterface {
@@ -803,14 +793,6 @@ public:
     static __declspec(noalias) bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& handle, NiPointer<T>& out) throw();
 };
 
-template <class T, class H>
-class BSPointerHandle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& other) { handle.uiHandle = other.handle.uiHandle; }
-
-    H handle;
-};
 
 template <class T, class M>
 class BSPointerHandleSmartPointer : public NiPointer<T> {
@@ -1503,8 +1485,6 @@ void AIProcess_SetNumberOfItemsActivated(HolderState* holder, uint32_t value)
 namespace ns_AIProcess_GetBoneScaleMap {
 // src: PC_PDB_2019 0x140e2a390
 
-class BSFixedString;
-class NiAVObject;
 struct BSTDefaultScatterTable;
 
 class NiPoint3 {
@@ -2254,7 +2234,6 @@ public:
   }
 };
 class BGSLocation;
-class NiPoint3;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   virtual void Predestroy();
@@ -2298,7 +2277,6 @@ public:
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;
-class HandleManager;
 struct HandleEntry {
   unsigned state;
   BSHandleRefObject *object;
@@ -3375,10 +3353,6 @@ struct MemoryContextScope {
     ~MemoryContextScope() { etMemContextS = previous; }
 };
 class BGSEquipSlot;
-class BGSEquipIndex {
-public:
-    unsigned uiIndex;
-};
 class TESObjectREFR {
 public:
     BGSEquipIndex GetEquipIndex(const BGSEquipSlot*) const;
@@ -3400,7 +3374,6 @@ public:
     TBO_InstanceData* spInstanceData;
 };
 template<class T> class BGSObjectInstanceT : public BGSObjectInstance {};
-class TESObjectWEAP;
 class EquippedItemData : public NiRefObject {};
 class EquippedWeaponData : public EquippedItemData {
 public:
@@ -4252,12 +4225,6 @@ public:
     char pad08[0x110 - 8];
 };
 
-class MagicTarget
-{
-public:
-    virtual void m0();
-    char pad08[16];
-};
 
 class ActorState
 {
@@ -5112,7 +5079,6 @@ public:
   TESPackage *pPackage;
   char runtimeData[0x20];
 };
-class IProcedure;
 class BGSProcessContext;
 class IVisitProcedures {
 public:
@@ -5883,14 +5849,6 @@ uint32_t AIProcess_lambda_207bcdb4_operator_call(SearchContainerEntry* visitor, 
 
 // @f4 0x140e323f0
 namespace ns_AIProcess_lambda_1ba3314c_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -6257,9 +6215,7 @@ class TESBoundObject;
 class BGSInstanceData;
 class BGSEquipSlot;
 class EquippedItemData;
-struct BGSObjectInstance { TESBoundObject* object; BGSInstanceData* instanceData; };
 class BGSEquipIndex { public: unsigned index; };
-template<class T> class NiPointer { public: T* pointer; };
 class EquippedItem {
 public:
     BGSObjectInstance Item;
@@ -6706,11 +6662,6 @@ namespace ns_TESContainer_ForEachContainerObject_lambda_207bcdb4 {
 extern bool BGSInventoryItem_IsEquipped_uint(const void* item, uint32_t stackIndex);
 extern bool TESPackage_FormMatchesPackageObjectType(void* form, uint32_t packageObjectType);
 
-struct ContainerObject
-{
-    uint32_t uiCount;
-    void* pObject;
-};
 
 struct InventoryStack
 {
@@ -7888,7 +7839,6 @@ void BSTArray_EquippedItem_BSTArrayHeapAllocator_Clear(Object* apArg1, unsigned 
 
 // @f4 0x140e34200
 namespace ns_BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_DestructItems {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);

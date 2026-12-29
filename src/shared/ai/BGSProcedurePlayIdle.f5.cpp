@@ -20,6 +20,10 @@
 #include "BSHandleRefObject.h"
 #include "TESForm.h"
 #include "OBJ_REFR.h"
+#include "shared/BGSPackageDataList.h"
+#include "TESObjectREFR.h"
+#include "shared/HandleManager.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x140012c70
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -45,12 +49,9 @@ extern float fDefaultAngleTolerance_uValue_str;
 class Actor;
 class AIProcess;
 class BGSAction;
-class BGSPackageDataList;
 class NiAVObject;
 class PackageTarget;
 class TESIdleForm;
-class TESObjectREFR;
-class HandleManager;
 
 enum PACK_TARG_TYPE : int
 {
@@ -131,13 +132,6 @@ public:
     }
 };
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    uint8_t unknown030[0x90];
-    OBJ_REFR data;
-    uint8_t unknown0f0[0x20];
-};
 
 class AIProcess
 {
@@ -335,21 +329,6 @@ protected:
     const T* pCurrent;
 };
 
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-public:
-    BSTArrayIterator(T* apCurrent) : BSTArrayConstIterator<T>(apCurrent) {}
-    BSTArrayIterator(const BSTArrayIterator& aIt) : BSTArrayConstIterator<T>(aIt) {}
-    ~BSTArrayIterator() {}
-
-    T& operator*() const { return const_cast<T&>(*this->pCurrent); }
-    BSTArrayIterator& operator++()
-    {
-        ++this->pCurrent;
-        return *this;
-    }
-};
 
 template<class TMapValue, class TMapAllocator> class BSTArray : public TMapAllocator, public BSTArrayBase
 {

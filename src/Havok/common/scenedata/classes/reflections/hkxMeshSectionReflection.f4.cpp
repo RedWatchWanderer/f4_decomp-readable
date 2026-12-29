@@ -1,6 +1,7 @@
 // Functions of Havok/common/scenedata/classes/reflections/hkxMeshSectionReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141a86aa0
 namespace ns_hkxMeshSection_dtor {
@@ -57,18 +58,6 @@ public:
     }
 };
 
-template <class T>
-class hkRefPtr {
-public:
-    T* m_pntr;
-
-    __forceinline ~hkRefPtr() {
-        if (m_pntr) {
-            m_pntr->removeReference();
-        }
-        m_pntr = 0;
-    }
-};
 
 template <class T>
 struct hkPodArray {

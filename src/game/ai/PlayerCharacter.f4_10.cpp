@@ -4,6 +4,10 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
+#include "shared/HandleManager.h"
+#include "shared/CFilter.h"
+#include "NiAVObject.h"
 
 // @f4 0x140eb3980
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -73,15 +77,6 @@ public:
 };
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() {
-    long remaining =
-        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(remaining & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char referenceState[0xb8 - 0x30];
@@ -100,8 +95,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
@@ -136,10 +129,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>
     RefrHandles;
 
-class CFilter {
-public:
-  unsigned uiFilter;
-};
 class Actor : public TESObjectREFR {
 public:
   CFilter GetCollisionFilter() const;
@@ -158,7 +147,6 @@ public:
   NiCamera *spCamera;
 };
 extern BSSceneGraph *Main_spWorldRoot;
-class NiAVObject;
 struct ViewCasterData {
   RefHandle hActivatePickRef, hMagnetismRef, hTelekinesisPickRef,
       hDialoguePickRef;

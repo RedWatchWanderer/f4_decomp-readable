@@ -18,6 +18,9 @@
 #include "shared/BSTIteratorBase.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/BSTSetKeyValuePolicy.h"
+#include "shared/BSAnimationDBData.h"
+#include "shared/OwnedObject.h"
+#include "shared/BSTScatterTableEntry.h"
 
 // @f4 0x1416a6b70
 namespace ns_AnimationFileManagerSingleton_LoadSavedIdle {
@@ -115,10 +118,6 @@ bool AnimationFileManagerSingleton::LoadSavedIdle(const BSFixedString& arAnimati
 
 // @f4 0x1416a6c20
 namespace ns_AnimationFileManagerSingleton_Update {
-class BSFixedString {
-public:
-  const char *data;
-};
 struct LoadedIdleAnimData {
   BSFixedString AnimationFilename;
   void *IdleHandle;
@@ -238,7 +237,6 @@ void AnimationFileManagerSingleton::Update() {
 namespace ns_AnimationFileManagerSingleton_UpdateForManager {
 class BSAnimationGraphManager;
 class BShkbAnimationGraph;
-class BSAnimationDBData;
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
@@ -717,14 +715,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    bool operator==(const BSFixedString& arRhs) const { return pData == arRhs.pData; }
-
-    void* pData;
-};
 
 // A loaded idle animation (0x28 bytes; field names assumed).
 struct LoadedIdleAnimData
@@ -947,15 +937,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PC_PDB_2019 (BSFixedString, 8 bytes; its destructor and pointer comparison)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    bool operator==(const BSFixedString& arOther) const { return pData == arOther.pData; }
-
-    BSStringPool::Entry* pData;   // 0x0
-};
 
 // src: PC_PDB_2019 (LoadedIdleAnimData, 40 bytes: its key at 0x20; names assumed)
 struct LoadedIdleAnimData
@@ -1222,15 +1203,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PC_PDB_2019 (BSFixedString, 8 bytes; its destructor and pointer comparison)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    bool operator==(const BSFixedString& arOther) const { return pData == arOther.pData; }
-
-    BSStringPool::Entry* pData;   // 0x0
-};
 
 // src: PC_PDB_2019 (LoadingIdleAnimData, 40 bytes)
 struct LoadingIdleAnimData
@@ -1353,15 +1325,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PC_PDB_2019 (BSFixedString, 8 bytes; its destructor and pointer comparison)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    bool operator==(const BSFixedString& arOther) const { return pData == arOther.pData; }
-
-    BSStringPool::Entry* pData;   // 0x0
-};
 
 // src: PC_PDB_2019 (LoadedIdleAnimData, 40 bytes: its key at 0x20; names assumed)
 struct LoadedIdleAnimData
@@ -1490,7 +1453,6 @@ public:
     const char* data;
 };
 
-class BSAnimationDBData;
 
 namespace BShkbHkxDB {
 struct DBTraits;
@@ -1623,7 +1585,6 @@ public:
 	const char* data;  // 00
 };
 
-struct OwnedObject;
 
 struct OwnedPointer
 {
@@ -2002,7 +1963,6 @@ struct BSFixedString {
 
 class hkbAnimationBindingWithTriggers : public hkReferencedObject {};
 
-class BSAnimationDBData;
 namespace BShkbHkxDB { struct DBTraits {}; }
 
 namespace BSResource {
@@ -2137,13 +2097,6 @@ struct LoadingIdleAnimData
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
-};
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key key;
-    Value value;
-    BSTScatterTableEntry* pNext;
 };
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, int N>
 struct BSTScatterTableTraits

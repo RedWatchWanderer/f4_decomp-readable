@@ -10,6 +10,9 @@
 #include <new>
 #include <stdint.h>
 #include <stddef.h>
+#include "NiPointer.h"
+#include "BSTSingletonSDM.h"
+#include "NiAVObject.h"
 
 // @f4 0x14018a5d0
 namespace ns_BGSDecalNode_CreateClone {
@@ -582,29 +585,12 @@ public:
     virtual const NiRTTI* GetRTTI() const;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class BSTempEffect : public NiObject {};
 
 extern const NiRTTI BSTempEffectGeometryDecal_ms_RTTI;   // BSTempEffectGeometryDecal::ms_RTTI
 
-template <class T> struct BSTSingletonSDMOpStaticBuffer {};
-template <class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
-template <class T, template <class> class Storage>
-struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Storage<T> > > {};
 
 class BGSDecalManager : public BSTSingletonSDM<BGSDecalManager, BSTSingletonSDMOpStaticBuffer>
 {
@@ -720,20 +706,6 @@ public:
     virtual const NiRTTI* GetRTTI() const;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
-
-    T* pObject;
-};
 
 class TESObjectCELL;
 
@@ -748,7 +720,6 @@ public:
     uint32_t uiEffectID;      // +0x28
 };
 
-class NiAVObject;
 class NiNode;
 
 class BSTempEffectGeometryDecal : public BSTempEffect

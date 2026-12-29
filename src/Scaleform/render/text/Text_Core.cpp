@@ -8,6 +8,9 @@
 #include "shared/AllocInfo.h"
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 #include "shared/TableType.h"
+#include "shared/MemoryHeap.h"
+#include "shared/RefCounted.h"
+#include "MemoryManager.h"
 
 // @f4 0x14226dc40
 namespace ns_Scaleform_HashSetBase_Add_ParagraphFormat {
@@ -1056,9 +1059,6 @@ Object* Scaleform_Render_Text_TextFormat_ctor_Allocator_Text_Core(Object* apArg1
 
 // @f4 0x14226e8a0
 namespace ns_Scaleform_Render_Text_TextFormat_ctor_Allocator_Text_Core_2 {
-struct MemoryHeap
-{
-};
 
 struct StringDH
 {
@@ -1231,11 +1231,6 @@ void Scaleform_Render_Text_ParagraphFormat_dtor(Object* apArg1)
 
 // @f4 0x14226eab0
 namespace ns_Scaleform_Ptr_Scaleform_Render_Text_HTMLImageTagDesc_operator_assign_Text_Core {
-struct RefCounted
-{
-    uint8_t unknown000[8];
-    int32_t refCount;
-};
 
 struct Holder
 {
@@ -2857,12 +2852,6 @@ void Scaleform_Render_Text_TextFormat_SetFontSizeInFixp(void* self, unsigned int
 namespace ns_Scaleform_Render_Text_TextFormat_SetImageDesc {
 void Scaleform_RefCountNTSImpl_Release(void* ptr);
 
-struct RefCounted
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t refCount;
-};
 
 struct Object
 {
@@ -3191,7 +3180,6 @@ namespace Scaleform
 
 // @f4 0x142271ad0
 namespace ns_Scaleform_Render_Text_ParagraphFormat_SetTabStops_Text_Core_2 {
-struct MemoryManager;
 
 struct HandleObject
 {

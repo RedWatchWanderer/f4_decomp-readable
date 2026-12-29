@@ -4,6 +4,8 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <float.h>
+#include "shared/HandleManager.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1403e2d30
 namespace ns_TESObjectCELL_FindParentMultiBoundNode {
@@ -36,14 +38,12 @@ public:
 
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > ObjectRefHandle;
-class HandleManager;
 template<class T, class Manager> class BSPointerHandleManagerInterface {
 public:
     static ObjectRefHandle CreateHandle(T*);
 };
 extern const ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;
 
-class BSHandleRefObject : public NiRefObject {};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     virtual void unresolved_vfunc_74();

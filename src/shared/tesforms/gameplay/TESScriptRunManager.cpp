@@ -293,7 +293,6 @@ enum EXPRESSION_ERROR
 
 class TESObject;
 class TESGlobal;
-class ScriptLocals;
 class TESForm;
 
 struct SCRIPT_REFERENCED_OBJECT
@@ -451,10 +450,6 @@ public:
     virtual void unk00();
 };
 
-class TESObjectREFR : public TESForm {
-public:
-    virtual void unk08();
-};
 
 class Script : public TESForm {
 public:

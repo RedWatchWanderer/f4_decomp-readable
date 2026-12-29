@@ -19,6 +19,7 @@
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 #include "shared/StaticDispatchReceiver_State.h"
 #include "shared/StaticDispatchReceiver_Target.h"
+#include "shared/Local.h"
 
 // @f4 0x1422c6980
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_object_8 {
@@ -7081,7 +7082,6 @@ void VectorBase<Value>::PushBack(const Value& v)
 
 // @f4 0x1422cc520
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_PushBack {
-struct Local;
 struct LocalRefCounted;
 
 struct RefCounted {

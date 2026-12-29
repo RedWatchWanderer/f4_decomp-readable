@@ -1095,15 +1095,6 @@ namespace ns_hkArray_hkVector4f_hkContainerHeapAllocator_expandBy {
 
 class hkMemoryAllocator;
 
-// src: Havok (hkResult)
-class hkResult
-{
-public:
-    hkResult() {}
-    hkResult(int value) : m_enum(value) {}
-
-    int m_enum;
-};
 
 struct Element
 {

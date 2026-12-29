@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include <intrin.h>
+#include "BSNonReentrantSpinLock.h"
 
 // BSJobs::JobListLocal::JOB_SIGNAL, JOB_SYNCHRONIZE and JOB_LIST_DONE (src: PDB 1.10.155): .data globals with
 // no names in the shared map, read through their addresses.
@@ -79,7 +80,6 @@ public:
     void* hEvent;
 };
 
-class BSNonReentrantSpinLock;
 
 namespace BSJobs
 {

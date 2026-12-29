@@ -24,6 +24,7 @@
 #include "TESFileContainer.h"
 #include "OBJ_REFR.h"
 #include "BSScript_IVirtualMachine.h"
+#include "BSFixedString.h"
 
 // Thread-local flags and context (etMemContextS declared in Setting.h)
 extern __declspec(thread) bool TESDataHandler_bHotLoading;     // TESDataHandler::bHotLoading
@@ -106,7 +107,6 @@ class BGSLoadFormBuffer;
 class BGSPreviewTransform;
 class BGSSaveFormBuffer;
 class BGSSoundTagComponent;
-class BSFixedString;
 class ExtraDataList;
 class HandleManager;
 class NavMesh;

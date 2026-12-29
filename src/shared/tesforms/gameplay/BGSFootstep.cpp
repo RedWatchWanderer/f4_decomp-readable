@@ -6,6 +6,8 @@
 #include "BSFixedString.h"
 #include <stdint.h>
 #include <new>
+#include "TESForm.h"
+#include "shared/IFormFactory.h"
 
 // @f4 0x1404a9f80
 namespace ns_BGSFootstep_lambda_b4f61d57_operator_call {
@@ -215,26 +217,8 @@ ConcreteFormFactory<BGSFootstep, 114>::ConcreteFormFactory(const char *name)
 
 // @f4 0x1404aa410
 namespace ns_ConcreteFormFactory_BGSFootstep_114_dtor {
-class TESForm;
 class BGSFootstep;
 
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);

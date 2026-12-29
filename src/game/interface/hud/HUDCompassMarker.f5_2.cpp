@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "Scaleform_GFx_Value.h"
 #include <memory>
+#include "shared/ScaleformHeap.h"
 
 // @f4 0x140a216c0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -73,22 +74,6 @@ class BSGFxObject : public ManagedValue {
 };
 // The array destructor takes its member buffer and count. Its elements are opaque here.
 extern void Scaleform_ConstructorCPP_Scaleform_GFx_MemberValue_DestructArray(void *, size_t);
-class ScaleformHeap {
-  public:
-    virtual void reserved0() = 0;
-    virtual void reserved1() = 0;
-    virtual void reserved2() = 0;
-    virtual void reserved3() = 0;
-    virtual void reserved4() = 0;
-    virtual void reserved5() = 0;
-    virtual void reserved6() = 0;
-    virtual void reserved7() = 0;
-    virtual void reserved8() = 0;
-    virtual void reserved9() = 0;
-    virtual void reserved10() = 0;
-    virtual void reserved11() = 0;
-    virtual void Free(void *) = 0;
-};
 extern ScaleformHeap *Scaleform_Memory_pGlobalHeap;
 class BSGFxDisplayObject : public BSGFxObject {
     BSGFxDisplayObject *pParentDisplayObject;

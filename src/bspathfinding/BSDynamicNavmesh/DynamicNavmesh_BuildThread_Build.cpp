@@ -7,6 +7,13 @@
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "NiPointer.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSNavmeshEdgeExtraInfo.h"
+#include "shared/NavMeshInfo.h"
+#include "shared/TESChildCell.h"
+#include "shared/BSEventFlag.h"
 
 // src: PC_PDB_2019 0x1400030d0 (the game's global new over the memory manager, and its parameter)
 inline void* operator new(unsigned __int64 aSize)
@@ -73,66 +80,8 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the conversion and the dereference)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer();
-    NiPointer(T* apObject);
-    ~NiPointer();
 
-    operator T*() const;
-    T* operator->() const;
 
-    T* m_pObject;
-};
-
-// src: PDB 1.10.155 (class template BSTArrayIterator: the pointer member, the pointer constructor, the
-// destructor, the comparison, the dereference and the increment)
-template <class T>
-class BSTArrayIterator
-{
-    template <class TElement, class TArrayAllocator>
-    friend class BSTArray;
-
-public:
-    ~BSTArrayIterator() {}
-
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-protected:
-    BSTArrayIterator(T* apItem) : pCurrent(apItem) {}
-
-    T* pCurrent;
-};
-
-// src: PDB 1.10.155 (class template BSTArrayConstIterator: the pointer member, the pointer constructor, the
-// destructor, the comparison, the dereference and the increment)
-template <class T>
-class BSTArrayConstIterator
-{
-    template <class TElement, class TArrayAllocator>
-    friend class BSTArray;
-
-public:
-    ~BSTArrayConstIterator() {}
-
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const;
-    BSTArrayConstIterator& operator++();
-
-protected:
-    BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
-
-    const T* pCurrent;
-};
 
 // src: PDB 1.10.155 (class BSTArray over the kit's allocator and base: the constructor, the destructor, begin and
 // end, operator[], AddUninitialized, Add and Clear with their parameters)
@@ -199,12 +148,10 @@ class BSNavmeshInfo;
 class BSNavmeshCoverEdge;
 class BSNavmeshObstacleData;
 class BSNavmeshObstacleUndoData;
-struct BSNavmeshEdgeExtraInfo;
 struct BSNavmeshClosedDoorInfo;
 struct BSNavmeshTriangleDoorPortal;
 struct BSNavmeshWaypoint;
 class TESObjectCELL;
-class NavMeshInfo;
 
 // src: PDB 1.10.155 (base, the destructor, virtual slot 1, the size, 0x10)
 class BSPathingCell : public BSIntrusiveRefCounted
@@ -282,13 +229,6 @@ public:
     BSTArray<BSNavmeshWaypoint, BSTArrayHeapAllocator> WaypointsA;
 };
 
-// src: PDB 1.10.155 (the destructor, virtual slot 1, the size, 0x8)
-class TESChildCell
-{
-public:
-    virtual ~TESChildCell();
-    virtual TESObjectCELL* GetSaveParentCell() const = 0;
-};
 
 // src: PDB 1.10.155 (bases, the destructor, the constructor, the overrides declared, the size, 0x230)
 class NavMesh : public TESForm, public TESChildCell, public BSNavmesh
@@ -337,15 +277,6 @@ public:
     unsigned char unknown008[0x48];
 };
 
-// src: PDB 1.10.155 (the constructor, the destructor, members at their offsets, the size, 0x8)
-class BSEventFlag
-{
-public:
-    BSEventFlag(bool abManual, bool abInitialState, const char* apName);
-    ~BSEventFlag();
-
-    void* hEvent;
-};
 
 // src: PDB 1.10.155 (the memory context this function uses, with its literal value)
 enum MEM_CONTEXT

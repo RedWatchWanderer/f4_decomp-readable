@@ -26,6 +26,12 @@
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
+#include "shared/IProcedureTreeExecState.h"
+#include "Actor.h"
+#include "shared/BGSPackageDataList.h"
+#include "shared/IAIWorldLocation.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/BSPathingRequest.h"
 
 // @f4 0x1406c1a50
 namespace ns_BGSProcedureAcquire_lambda_3917b636_operator_call {
@@ -151,7 +157,6 @@ uint64_t BGSProcedureAcquire_Process(uint64_t arg1, uint64_t arg2)
 // @f4 0x1406c1df0
 namespace ns_BGSProcedureAcquire_InitSDM {
 class BGSProcedureAcquire;
-class IProcedure;
 
 class BSFixedString {
 public:
@@ -318,7 +323,6 @@ public:
     Actor* pUnknownActor00;
 };
 
-class IProcedureTreeExecState;
 
 class BGSProcessContext {
 public:
@@ -354,12 +358,9 @@ void BGSProcedureAcquire::SubProcessSneakAndActivate(BGSProcessContext& arContex
 
 // @f4 0x1406c23e0
 namespace ns_BGSProcedureAcquire_SubProcedureComplete {
-class Actor;
 class TESQuest;
 class TESObjectREFR;
 class TESBoundObject;
-class BGSPackageDataList;
-class IAIWorldLocation;
 class AIWorldLocationContext;
 class AITargetContext;
 class PackageTarget;
@@ -529,10 +530,6 @@ template <class T> struct IBSTCreator {
     virtual void Recycle(T* object) const = 0;
 };
 
-template <class T> class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 template <class Key, class Creator, unsigned int InlineCapacity, template <class> class Singleton>
 class BSTFactoryManager : public Singleton<BSTFactoryManager<Key, Creator, InlineCapacity, Singleton>> {
@@ -792,14 +789,6 @@ public:
 
 class CustomActorPackageData;
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    volatile long m_refCount;   // 08
-};
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
@@ -846,44 +835,7 @@ struct PathingStreamSaveGame
     BGSSaveGameBuffer* m_buffer;    // 08
 };
 
-// src: RTTI (IAIWorldLocation)
-class IAIWorldLocation
-{
-public:
-    virtual ~IAIWorldLocation();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void vf0a();
-    virtual void vf0b();
-    virtual void vf0c();
-    virtual void vf0d();
-    virtual void vf0e();
-    virtual void vf0f();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    // src: reasoned name (slot 23, the type name saved before the location)
-    virtual const BSFixedString& GetSaveTypeName() const;
-    virtual void SaveGame(BGSSaveFormBuffer* buffer) const;       // slot 24
-};
 
-// src: RTTI (IPackageData)
-class IPackageData
-{
-public:
-    virtual ~IPackageData();
-};
 
 // src: PC_PDB_2019 (IProcedureTreeExecState)
 class IProcedureTreeExecState
@@ -1372,12 +1324,8 @@ IAITarget* BGSProcedureBase::GetParam<IAITarget>(BGSProcessContext& context, uin
 
 // @f4 0x1406c3170
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureAcquire {
-class BSFixedString;
-class IProcedure;
 class BGSProcedureAcquire;
 
-template <class Product, class Base>
-struct BSTDerivedCreator {};
 
 template <class Key, class Product, int Buckets>
 class BSTCreateFactoryManager
@@ -1577,11 +1525,6 @@ extern "C" BSTSmallArrayHeapAllocator* BSTSmallArray_TESFaction_128_ctor_uint(BS
 namespace ns_BGSProcedureAcquire_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedureAcquire)
 
-struct BGSProcedureParamInfo
-{
-    const char* name;
-    uint32_t type;
-};
 
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -1634,7 +1577,6 @@ BGSProcedureAcquire::BGSProcedureAcquire()
 
 // @f4 0x1406c3440
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureAcquire {
-class IProcedure;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1749,7 +1691,6 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureAcquireExecState(Polymorphic
 
 // @f4 0x1406c3590
 namespace ns_BSTDerivedCreator_BGSProcedureAcquire_IProcedure_scalar_deleting_dtor {
-class IProcedure;
 
 // Interface for factory creators producing objects of type T.
 template <class T>

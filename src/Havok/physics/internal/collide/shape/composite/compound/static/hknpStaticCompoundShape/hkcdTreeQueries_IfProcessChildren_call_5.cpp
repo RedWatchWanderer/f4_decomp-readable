@@ -6,10 +6,10 @@
 #include "f4_common.h"
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "hkPlanarPrelude.h"
+#include "shared/hknpStaticCompoundShapeInternals.h"
 
 class hknpCollisionQueryCollector;
 
-struct hknpStaticCompoundShapeInternals;
 template <typename T>
 struct hknpCompoundShapeInternals
 {

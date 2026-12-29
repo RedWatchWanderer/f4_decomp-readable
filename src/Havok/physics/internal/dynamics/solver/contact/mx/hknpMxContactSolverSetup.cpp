@@ -75,10 +75,6 @@ namespace ns_hknpMxContactSolverSetup_initConstants {
 // src: PC_PDB_2019 0x14191cdd0
 // hknpMxContactSolverSetup::initConstants
 
-struct __declspec(align(16)) hkVector4f
-{
-    __m128 m_quad;
-};
 
 extern "C" hkVector4f hknpContactJacobianSetupLinearErrorRecoveryVelocity;
 extern "C" hkVector4f hknpContactJacobianSetupExponentialErrorRecoveryVelocityNeg;
@@ -101,17 +97,6 @@ namespace ns_hknpMxContactSolverSetup_getConstants {
 extern float hknpContactJacobianSetupLinearErrorRecoveryVelocity;
 extern float hknpContactJacobianSetupExponentialErrorRecoveryVelocityNeg;
 
-class hkSimdFloat32 {
-public:
-    __m128 m_real;
-
-    static hkSimdFloat32 fromFloat(const float& x) {
-        hkSimdFloat32 r;
-        __m128 v = _mm_load_ss(&x);
-        r.m_real = _mm_shuffle_ps(v, v, 0);
-        return r;
-    }
-};
 
 class hknpMxContactSolverSetup {
 public:
@@ -267,39 +252,6 @@ namespace ns_hknpCalculateCorrectedDistances_hknpMxContactSolverSetup {
 extern __declspec(align(16)) const hkUint32 hknpContactJacobianSetupLinearErrorRecoveryVelocity[4];
 extern __declspec(align(16)) const hkUint32 hknpContactJacobianSetupExponentialErrorRecoveryVelocityNeg[4];
 
-struct hknpSolverInfo
-{
-    float m_tau;   // 0x0
-    float m_frictionTau;   // 0x4
-    hkSimdFloat32 m_damping;   // 0x10
-    hkSimdFloat32 m_deltaTime;   // 0x20
-    hkSimdFloat32 m_invDeltaTime;   // 0x30
-    hkSimdFloat32 m_subStepDeltaTime;   // 0x40
-    hkSimdFloat32 m_subStepInvDeltaTime;   // 0x50
-    hkSimdFloat32 m_distanceToLinearTim;   // 0x60
-    hkSimdFloat32 m_linearTimToDistance;   // 0x70
-    hkSimdFloat32 m_collisionTolerance;   // 0x80
-    hkSimdFloat32 m_unitScale;   // 0x90
-    hkSimdFloat32 m_collisionAccuracy;   // 0xa0
-    float m_maxApproachSpeedForHighQualitySolver;   // 0xb0
-    int m_numSteps;   // 0xb4
-    float m_invNumSteps;   // 0xb8
-    int m_numMicroSteps;   // 0xbc
-    float m_invNumMicroSteps;   // 0xc0
-    float m_nominalGravityLength;   // 0xc4
-    float m_expectedDeltaTime;   // 0xc8
-    unsigned int m_stepSolveCount;   // 0xcc
-    hkVector4f m_globalAccelerationPerSubStep;   // 0xd0
-    hkVector4f m_globalAccelerationPerStep;   // 0xe0
-    hkVector4f m_integrateVelocityFactor;   // 0xf0
-    hkVector4f m_invIntegrateVelocityFactor;   // 0x100
-    hkSimdFloat32 m_rhsFactor;   // 0x110
-    hkSimdFloat32 m_frictionRhsFactor;   // 0x120
-    float m_dampDivTau;   // 0x130
-    float m_tauDivDamp;   // 0x134
-    float m_dampDivFrictionTau;   // 0x138
-    float m_frictionTauDivDamp;   // 0x13c
-};
 
 // src: PDB facts (Mathisto), local names; function name from the PDB line table (hknpmxcontactsolversetup.inl)
 void hknpCalculateCorrectedDistances(const hkVector4f& velocities, const hkVector4f& distance, hkVector4f& distanceOffset,

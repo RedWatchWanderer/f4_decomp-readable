@@ -506,7 +506,6 @@ public:
     }
 };
 
-class BSFixedString;
 
 namespace BSResource
 {

@@ -7,6 +7,12 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "MemoryManager.h"
+#include "shared/HandleManager.h"
+#include "NiAVObject.h"
+#include "BSSoundHandle.h"
+#include "shared/ReferenceEffectController.h"
+#include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140c7ffb0
 namespace ns_ShaderReferenceEffect_ctor {
@@ -126,7 +132,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -151,17 +156,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
   return spSmartPointerOut.pObject != 0;
 }
 
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  long m_uiRefCount;
-  void IncRefCount() throw() { _InterlockedIncrement(&m_uiRefCount); }
-  void DecRefCount() throw() {
-    if (_InterlockedDecrement(&m_uiRefCount) == 0)
-      DeleteThis();
-  }
-};
 class NiTexture : public NiRefObject {};
 class NiAVObject : public NiRefObject {
 public:
@@ -473,9 +467,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -671,7 +662,6 @@ void ShaderReferenceEffect::UpdatePosition()
 namespace ns_ShaderReferenceEffect_Update3D {
 // addr: 0x140c80d20
 
-class NiAVObject;
 class NiNode;
 class BSEffectShaderData;
 
@@ -1004,18 +994,6 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
 
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  volatile long m_uiRefCount;
-  void IncRefCount() throw() { _InterlockedIncrement(&m_uiRefCount); }
-  void DecRefCount() throw() {
-    if (_InterlockedDecrement(&m_uiRefCount) == 0)
-      DeleteThis();
-  }
-};
-class NiAVObject : public NiRefObject {};
 
 class BSHandleRefObject {
 public:
@@ -1058,8 +1036,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -1271,12 +1247,6 @@ public:
   char particleState2[0x20 - 0x11];
   void Remove() throw();
 };
-class BSSoundHandle {
-public:
-  unsigned uiID;
-  bool bAssumeSuccess;
-  int iState;
-};
 extern void *BSEffectShaderData_scalar_deleting_dtor(BSEffectShaderData *self, unsigned int) throw();
 extern bool BSSoundHandle_IsValid(const BSSoundHandle *) throw();
 extern bool BSSoundHandle_Stop(BSSoundHandle *) throw();
@@ -1399,27 +1369,14 @@ void ShaderReferenceEffect::ClearTarget() {
 
 // @f4 0x140c81400
 namespace ns_ShaderReferenceEffect_GetStackableMatch {
-class NiAVObject;
 class NiTexture;
 class NiNode;
 class TESObjectCELL;
 class TESObjectREFR;
 class TESEffectShader;
 class BSEffectShaderData;
-class ReferenceEffectController;
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-protected:
-    volatile long refCount;
-};
-
-template <class T> class NiPointer {
-    T* object;
-};
 
 namespace BSTextureDB { struct DBTraits; }
 namespace BSModelDB { struct DBTraits; }
@@ -1608,13 +1565,6 @@ private:
     uint8_t formType;
 };
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
@@ -1685,18 +1635,6 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
 
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  volatile long m_uiRefCount;
-  void IncRefCount() throw() { _InterlockedIncrement(&m_uiRefCount); }
-  void DecRefCount() throw() {
-    if (_InterlockedDecrement(&m_uiRefCount) == 0)
-      DeleteThis();
-  }
-};
-class NiAVObject : public NiRefObject {};
 
 class BSHandleRefObject {
 public:
@@ -1739,8 +1677,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -1958,12 +1894,6 @@ public:
   char particleState2[0x20 - 0x11];
   void Remove() throw();
 };
-class BSSoundHandle {
-public:
-  unsigned uiID;
-  bool bAssumeSuccess;
-  int iState;
-};
 extern void *BSEffectShaderData_scalar_deleting_dtor(BSEffectShaderData *self, unsigned int) throw();
 extern bool BSSoundHandle_IsValid(const BSSoundHandle *) throw();
 extern bool BSSoundHandle_Stop(BSSoundHandle *) throw();
@@ -2094,8 +2024,6 @@ void ShaderReferenceEffect::DetachImpl() {
 
 // @f4 0x140c81cf0
 namespace ns_ShaderReferenceEffect_ClearEffectShaderData {
-class HandleManager;
-class NiAVObject;
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle {
@@ -2112,20 +2040,6 @@ public:
     bool operator!=(const BSPointerHandle& other) const { return this->handle != other.handle; }
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&refCountAndHandle, -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCountAndHandle;
-};
 
 class TESForm {
 public:

@@ -2,6 +2,9 @@
 #include "hkbContext.h"
 #include "havok_base.h"
 #include "hkbGeneratorOutput.h"
+#include "shared/hkbVariableBindingSet.h"
+#include "shared/hkbEvent.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
 
 // src: PDB 1.10.155 for the behavior graph layouts and member names.
 class hkbBehaviorGraph;
@@ -17,8 +20,6 @@ class hkbHandIkDriver;
 class hkbRagdollDriver;
 class hkbRagdollInterface;
 class hkbStateMachine;
-class hkbVariableBindingSet;
-struct hkbEvent;
 struct hkbNodeChildInfo;
 
 struct hkbNodeInfo
@@ -96,13 +97,6 @@ public:
 	hkbNodeInfo* m_nodeInfo;                                                 // 0x48
 };
 
-struct hkbGeneratorPartitionInfo
-{
-	hkUint32 m_boneMask[8];
-	hkUint32 m_partitionMask[1];
-	hkInt16 m_numBones;
-	hkInt16 m_numMaxPartitions;
-};
 
 class hkbGenerator : public hkbNode
 {

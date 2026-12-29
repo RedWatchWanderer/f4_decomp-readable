@@ -16,6 +16,11 @@
 #include <cmath>
 #include "BSPointerHandle.h"
 #include "NiPoint2.h"
+#include "BSHandleRefObject.h"
+#include "BSTEventSink.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "BSTArray_inst.h"
+#include "BSTEventSource.h"
 
 // @f4 0x140a386e0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -106,14 +111,7 @@ public:
     float GetNorthRotation();
 };
 
-class BSHandleRefObject : public NiRefObject {
-};
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -124,26 +122,10 @@ namespace ActorValueEvents {
 class ActorValueChangedEvent;
 }
 
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
-template <class T>
-class BSTEventSource {
-public:
-    BSTArray<BSTEventSink<T>*> sinks;
-    BSTArray<BSTEventSink<T>*> pendingAdds;
-    BSTArray<BSTEventSink<T>*> pendingRemoves;
-    BSSpinLock lock;
-    bool bNotifying;
-};
 
 struct OBJ_REFR {
     NiPoint3A angle;

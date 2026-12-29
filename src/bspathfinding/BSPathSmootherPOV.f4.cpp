@@ -5,6 +5,9 @@
 #include "BSTArray.h"
 #include <new>
 #include "shared/BSPathingSearchParameters.h"
+#include "shared/BSPathingLockData.h"
+#include "shared/BSPathingActorAttributes.h"
+#include "shared/BSPrecisionTimer.h"
 
 // @f4 0x1424cc940
 namespace ns_BSPathSmootherPOVSearch_dtor {
@@ -272,17 +275,7 @@ public:
 
 extern Unknown_AvoidNodeSource* BSTSingletonExplicit_IStaticAvoidNodeManager_QinstancePtr_pInstanceS;
 
-class BSPathingLockData;
 
-// The size of the actor a path is for.  src: PC_PDB_2019 BSPathingActorAttributes
-struct BSPathingActorAttributes {
-    float fRadius;
-    float fHeight;
-    float fFloatHeight;
-    BSPathingLockData* spLockData;
-    uint32_t uiData;
-    uint8_t ucTraversalFlags;
-};
 
 
 // Where a path starts.  src: PC_PDB_2019 BSPathingStart
@@ -374,11 +367,6 @@ struct Unknown_SearchQueue {
     void* unkA0;
 };
 
-// A timer.  src: PC_PDB_2019 BSPrecisionTimer
-struct BSPrecisionTimer {
-    int64_t iStartTime;
-    int64_t iTargetTime;
-};
 
 // A BSTSmallArray of up to 12 node pointers kept in place.  src: PC_PDB_2019 (BSTSmallArray<AStarNode*,12>)
 struct Unknown_NodeArray {

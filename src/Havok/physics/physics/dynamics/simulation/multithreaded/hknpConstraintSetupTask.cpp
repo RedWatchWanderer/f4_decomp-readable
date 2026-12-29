@@ -8,6 +8,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x1418fd440
 namespace ns_hknpPrepareConstraintsTask_ctor {
@@ -314,11 +315,6 @@ struct hkMonitorStream {
   void timer(const char *name);
 };
 
-class hknpThreadSafetyCheck {
-public:
-  void acquireReadAccess();
-  void releaseReadAccess();
-};
 struct ReadAccess {
   hknpThreadSafetyCheck &check;
   explicit ReadAccess(hknpThreadSafetyCheck &c) : check(c) { check.acquireReadAccess(); }

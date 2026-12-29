@@ -27,6 +27,9 @@
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
 #include "shared/SortedRange.h"
+#include "Setting.h"
+#include "shared/Form.h"
+#include "BSTEventSink.h"
 
 // @f4 0x14125a680
 namespace ns_Console_lambda_3917b636_operator_call {
@@ -216,7 +219,6 @@ public:
     }
 };
 
-class TESObjectREFR;
 
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -1475,14 +1477,6 @@ int Console_lambda_31c0e77e_operator_call(void* apArg1)
 
 // @f4 0x14125fb40
 namespace ns_Console_lambda_be43f16e_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -2050,7 +2044,6 @@ unsigned int Find_ConsoleMacro_lambda_bdaf523c_BSTArrayHeapAllocator_char(BSTArr
 
 // @f4 0x141260530
 namespace ns_FindFirstGreaterEqualSorted_Console {
-class TESObjectREFR;
 
 template <uint32_t Bits, uint32_t Index>
 struct BSUntypedPointerHandle {
@@ -2064,8 +2057,6 @@ struct BSPointerHandle : public Base {
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
-template <class T, class Allocator>
-class BSTArray;
 
 template <>
 class BSTArray<RefHandle, BSTArrayHeapAllocator> : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -2168,7 +2159,6 @@ unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, 
     return FindFirstGreaterEqualSortedImpl(arArray, arValue, arFunctor, arbFoundExact);
 }
 
-struct TESObjectREFR;
 template <int IndexBits, int GenerationBits>
 struct BSUntypedPointerHandle {
     uint32_t handle;
@@ -2201,74 +2191,6 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 (TESForm vtable slot 58 is GetFormEditorID). Only the slot this function calls is named;
-// the earlier slots keep the layout.
-class TESForm
-{
-public:
-    virtual void VirtualSlot00();
-    virtual void VirtualSlot01();
-    virtual void VirtualSlot02();
-    virtual void VirtualSlot03();
-    virtual void VirtualSlot04();
-    virtual void VirtualSlot05();
-    virtual void VirtualSlot06();
-    virtual void VirtualSlot07();
-    virtual void VirtualSlot08();
-    virtual void VirtualSlot09();
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
-    virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
-    virtual void VirtualSlot21();
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
-    virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
-    virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
-    virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
-    virtual void VirtualSlot44();
-    virtual void VirtualSlot45();
-    virtual void VirtualSlot46();
-    virtual void VirtualSlot47();
-    virtual void VirtualSlot48();
-    virtual void VirtualSlot49();
-    virtual void VirtualSlot50();
-    virtual void VirtualSlot51();
-    virtual void VirtualSlot52();
-    virtual void VirtualSlot53();
-    virtual void VirtualSlot54();
-    virtual void VirtualSlot55();
-    virtual void VirtualSlot56();
-    virtual void VirtualSlot57();
-    virtual const char* GetFormEditorID() const;
-
-    char pad08[0x14 - 0x08];
-    unsigned int iFormID;   // 14
-};
 
 // src: PC_PDB_2019 (BSStringT<char, -1, DynamicMemoryManagementPol>)
 template <class T, int N, class Pol>
@@ -2465,7 +2387,6 @@ public:
 
 namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
 class PositionPlayerEvent;
-template<class Event> class BSTEventSink { public: virtual ~BSTEventSink(); };
 
 class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
 public:
@@ -2845,7 +2766,6 @@ int32_t SortedInsert_TESObjectREFR(SortedPointerArray* entries, ArrayEntry* cons
 
 // @f4 0x141260ec0
 namespace ns_SortedInsert_Console {
-class TESObjectREFR;
 template<unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
     unsigned value;
@@ -4341,15 +4261,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Console()
 
 // @f4 0x142ac7190
 namespace ns_init_bUseConsoleHotkeys {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -4448,15 +4360,7 @@ uint64_t init_g_ConsoleFactory()
 
 // @f4 0x142ac72d0
 namespace ns_init_iConsoleHistoryCharBufferSize {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -4480,15 +4384,7 @@ void InitINISetting_iConsoleHistoryCharBufferSize_Menu()
 
 // @f4 0x142ac7330
 namespace ns_init_iConsoleSelectedRefColor {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -4543,15 +4439,7 @@ int init_iConsoleSizeScreenPercent()
 
 // @f4 0x142ac73f0
 namespace ns_init_iConsoleTextSize {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -4575,15 +4463,7 @@ void InitINISetting_iConsoleTextSize_Menu()
 
 // @f4 0x142ac7450
 namespace ns_init_rConsoleHistoryTextColor {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -4607,15 +4487,7 @@ void InitINISetting_rConsoleHistoryTextColor_Menu()
 
 // @f4 0x142ac74b0
 namespace ns_init_rConsoleTextColor {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -4668,15 +4540,7 @@ void init_sConsoleDefaultINIFile()
 
 // @f4 0x142ac7570
 namespace ns_init_sConsoleINIFile {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -4700,15 +4564,7 @@ void InitINISetting_sConsoleINI_Menu()
 
 // @f4 0x142ac75d0
 namespace ns_init_sConsoleNetworkPath {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -4986,16 +4842,7 @@ void atexit_UserEvents_QPickPrevious_PickPreviousStr() { BSFixedString_dtor(&Use
 
 // @f4 0x142bf0c10
 namespace ns_atexit_bUseConsoleHotkeys {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bUseConsoleHotkeys;
@@ -5015,16 +4862,7 @@ void DestroyINISetting_bUseConsoleHotkeys_Menu()
 
 // @f4 0x142bf0c50
 namespace ns_atexit_iConsoleHistoryCharBufferSize {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* iConsoleHistoryCharBufferSize;
@@ -5044,16 +4882,7 @@ void DestroyINISetting_iConsoleHistoryCharBufferSize_Menu()
 
 // @f4 0x142bf0c90
 namespace ns_atexit_iConsoleSelectedRefColor {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* iConsoleSelectedRefColor;
@@ -5073,16 +4902,7 @@ void DestroyINISetting_iConsoleSelectedRefColor_Menu()
 
 // @f4 0x142bf0cd0
 namespace ns_atexit_iConsoleSizeScreenPercent {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* iConsoleSizeScreenPercent;
@@ -5102,16 +4922,7 @@ void DestroyINISetting_iConsoleSizeScreenPercent_Menu()
 
 // @f4 0x142bf0d10
 namespace ns_atexit_iConsoleTextSize {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* iConsoleTextSize;
@@ -5178,16 +4989,7 @@ void atexit_rConsoleHistoryTextColor()
 
 // @f4 0x142bf0d90
 namespace ns_atexit_rConsoleTextColor {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* rConsoleTextColor;
@@ -5207,16 +5009,7 @@ void DestroyINISetting_rConsoleTextColor_Menu()
 
 // @f4 0x142bf0dd0
 namespace ns_atexit_sConsoleDefaultINIFile {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* sConsoleDefaultINIFile;
@@ -5236,16 +5029,7 @@ void DestroyINISetting_sConsoleDefaultINI_Menu()
 
 // @f4 0x142bf0e10
 namespace ns_atexit_sConsoleINIFile {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* sConsoleINIFile;
@@ -5265,16 +5049,7 @@ void DestroyINISetting_sConsoleINI_Menu()
 
 // @f4 0x142bf0e50
 namespace ns_atexit_sConsoleNetworkPath {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* sConsoleNetworkPath;

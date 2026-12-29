@@ -1,15 +1,10 @@
 // Functions of Havok/behavior/utilities/classes/reflections/hkbCustomTestGeneratorReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141dee200
 namespace ns_getVtablehkbCustomTestGeneratorSimpleTypes {
-class hkFinishLoadedObjectFlag
-{
-public:
-    hkFinishLoadedObjectFlag() : m_finishing(0) {}
-    int m_finishing;
-};
 
 struct hkbCustomTestGeneratorSimpleTypes
 {

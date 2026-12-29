@@ -324,21 +324,7 @@ void NiTCBPosKey::Interpolate(float fraction, const NiAnimationKey* startKey, co
 
 // @f4 0x141c53800
 namespace ns_NiTCBPosKey_InterpolateD1 {
-struct NiPoint3
-{
-    float x, y, z;
 
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    NiPoint3 operator*(float s) const { return NiPoint3(x * s, y * s, z * s); }
-    NiPoint3 operator+(const NiPoint3& o) const { return NiPoint3(x + o.x, y + o.y, z + o.z); }
-};
-
-class NiAnimationKey
-{
-public:
-    float m_fTime;
-};
 
 class NiTCBPosKey
 {
@@ -372,10 +358,6 @@ public:
     float x, y, z;
 };
 
-class NiAnimationKey {
-public:
-    float m_fTime;
-};
 
 class NiPosKey : public NiAnimationKey {
 public:

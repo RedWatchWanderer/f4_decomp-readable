@@ -10,6 +10,13 @@
 #include "Setting.h"
 #include "shared/IMenu.h"
 #include "shared/NiColorA.h"
+#include "shared/SWFToCodeFunctionHandler.h"
+#include "shared/BSInputEventUser.h"
+#include "shared/BSGFxShaderFXTarget.h"
+#include "shared/BSTValueRequestEvent.h"
+#include "BSTEventSink.h"
+#include "shared/BSTValueEvent.h"
+#include "BSTEventSource.h"
 
 // @f4 0x14126d330
 namespace ns_FaderMenu_ctor {
@@ -77,19 +84,7 @@ public:
     static void make_unique_ptr(std::unique_ptr<T>& arObject, V& arParent, P& arPath);
 };
 
-class SWFToCodeFunctionHandler
-{
-public:
-    virtual ~SWFToCodeFunctionHandler();
-    void* pad08;
-};
 
-class BSInputEventUser
-{
-public:
-    virtual ~BSInputEventUser();
-    bool bInputEventHandlingEnabled;
-};
 
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser
 {
@@ -257,7 +252,6 @@ public:
     uint32_t saved;
 };
 
-class BSGFxShaderFXTarget;
 
 // The callback a fade runs when it ends.  src: reasoned (the virtual destructor, the call, the count at +8)
 class FadeCallback {
@@ -441,7 +435,6 @@ public:
 } // namespace Scaleform
 
 
-class BSFixedString;
 class IFadeDoneCallback;
 
 // src: PC_PDB_2019 (BSTSmartPointerIntrusiveRefCount)
@@ -638,12 +631,7 @@ public:
     void Notify(const T& event);
 };
 
-template <class T> class BSTValueRequestEvent;
 
-template <class T> class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 class BSTGlobalEvent {
 public:
@@ -734,8 +722,6 @@ struct BSTOptional {
 
 // src: modding community (Buffout 4 PDB)
 class FaderMenuDisplayState;
-template <class Event>
-struct BSTValueRequestEvent;
 
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
@@ -752,20 +738,6 @@ struct BSTValueEventValue<FaderMenuDisplayState> {
     typedef FaderMenuDisplayStateData Type;
 };
 
-// The event a value source sends: the value, or none.  src: modding community (Buffout 4 PDB)
-template <class Event>
-struct BSTValueEvent {
-    typedef typename BSTValueEventValue<Event>::Type ValueType;
-
-    BSTValueEvent() { optionalValue.hasValue = false; }
-    explicit BSTValueEvent(const ValueType& value)
-    {
-        optionalValue.value = value;
-        optionalValue.hasValue = true;
-    }
-
-    BSTOptional<ValueType> optionalValue;
-};
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -773,22 +745,8 @@ enum BSEventNotifyControl {
     kStop = 1
 };
 
-template <class Event>
-class BSTEventSource;
 
-// Receives events of one type.  src: RTTI
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
-// Asks a value source for its value: the sink to send it to.  src: modding community (Buffout 4 PDB)
-template <class Event>
-struct BSTValueRequestEvent {
-    BSTEventSink<BSTValueEvent<Event> >* requester;
-};
 
 // Keeps the latest value of an event and sends it to whoever asks.  src: RTTI
 template <class Event>
@@ -972,8 +930,6 @@ enum BSEventNotifyControl {
     kStop = 1
 };
 
-template <class Event>
-class BSTEventSource;
 
 // Receives events of one type.  src: RTTI
 template <class Event>

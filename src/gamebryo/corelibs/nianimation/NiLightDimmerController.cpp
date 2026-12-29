@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include <stddef.h>
 #include "MemoryManager.h"
+#include "NiObject.h"
 
 // @f4 0x141c3c920
 namespace ns_NiLightDimmerController_CreateClone {
@@ -251,14 +252,6 @@ namespace ns_NiLightDimmerController_GetTargetFloatValue {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-// Private stand-ins until include/ has the types.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
 
 // src: RTTI (NiObjectNET)
 class NiObjectNET : public NiObject

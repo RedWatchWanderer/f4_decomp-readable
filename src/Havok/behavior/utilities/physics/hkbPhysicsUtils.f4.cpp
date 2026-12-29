@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hkbEvent.h"
+#include "shared/hkBitFieldBase.h"
 
 // @f4 0x1418a94a0
 #pragma push_macro("g_vectorfConstants")
@@ -28,7 +30,6 @@ public:
   explicit hkLocalBuffer(int size) { m_data = hkAllocateStack<T>(size); m_size = size; }
   ~hkLocalBuffer() { hkDeallocateStack<T>(m_data.val(), m_size.val()); }
 };
-class hkbEvent;
 class hkbGenerator;
 class hkbBehaviorGraphData;
 class hkbContext;
@@ -63,9 +64,6 @@ template <class Array> struct hkBitFieldStorage {
   Array m_words;
   int m_numBits;
   hkBitFieldStorage() : m_numBits(0) {}
-};
-template <class Storage> class hkBitFieldBase {
-  Storage m_storage;
 };
 class hkBitField : public hkBitFieldBase<hkBitFieldStorage<hkArray<hkUint32> > > {};
 class hkbGeneratorOutput {

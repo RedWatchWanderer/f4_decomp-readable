@@ -26,6 +26,14 @@
 #include "shared/Member10_Object.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "TESObjectREFR.h"
+#include "shared/IAIWorldLocation.h"
+#include "TESForm.h"
+#include "shared/BSPathingRequest.h"
+#include "BSPointerHandle.h"
+#include "shared/ArrayEqualFunctor.h"
 
 // @f4 0x1406f2fd0
 namespace ns_BGSProcedureSandbox_lambda_3763db3e_ctor {
@@ -104,47 +112,7 @@ struct Record {
     volatile uint32_t flags;
 };
 
-// Receiver at 0x100 inside the dispatcher.
-struct DispatchSink {
-    uint32_t unk00;
-};
 
-// Global dispatcher; only the sink at 0x100 is used here.
-struct Dispatcher {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
-    uint64_t unkC8;
-    uint64_t unkD0;
-    uint64_t unkD8;
-    uint64_t unkE0;
-    uint64_t unkE8;
-    uint64_t unkF0;
-    uint64_t unkF8;
-    DispatchSink sink;
-};
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -301,7 +269,6 @@ uint32_t BGSProcedureSandbox::GetNumParamsExpected()
 // @f4 0x1406f40b0
 namespace ns_BGSProcedureSandbox_InitSDM {
 class BGSProcedureSandbox; // src: RTTI
-class IProcedure;          // src: RTTI
 
 class BSFixedString // src: RTTI
 {
@@ -642,9 +609,7 @@ void Handler::BGSProcedureSandboxExecState_Process(Actor** const* actor)
 
 // @f4 0x1406f5e30
 namespace ns_BGSProcedureSandboxExecState_SetProcedureAndTarget {
-class TESObjectREFR;
 class IAITarget;
-class IAIWorldLocation;
 class PackageTarget;
 class BGSProcessParams;
 
@@ -1146,13 +1111,6 @@ void BGSProcedureSandboxExecState::SetUpNextActivity() {
 
 // @f4 0x1406f8ad0
 namespace ns_BGSProcedureSandboxExecState_SaveGame {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject
@@ -1253,14 +1211,6 @@ public:
 
 class CustomActorPackageData;
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    volatile long m_refCount;   // 08
-};
 
 // src: RTTI (PathingRequest)
 class PathingRequest : public BSPathingRequest
@@ -2032,7 +1982,6 @@ unsigned int BSTArray_int_BSScrapArrayAllocator_Add_unsigned_int(Object* apThis,
 
 // @f4 0x1406fbbc0
 namespace ns_AddUnique_SandBoxTarget_BSTArrayHeapAllocator {
-class TESObjectREFR;
 
 template <int IndexBits, int FlagBits>
 class BSUntypedPointerHandle
@@ -2041,10 +1990,6 @@ public:
     uint32_t uiHandle;
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 namespace BGSSandbox
 {
@@ -2159,10 +2104,6 @@ public:
     }
 };
 
-template<class T, class U>
-struct ArrayEqualFunctor {
-    bool operator()(const T& left, const U& right) const { return left == right; }
-};
 
 template<class T, class F, class A, class V>
 // src: PC_PDB_2019 0x1406fbd70
@@ -2260,10 +2201,8 @@ void BGSListForm_ForEachInList_lambda_b3b0934e(ElementArray* array, Result* resu
 // @f4 0x1406fbeb0
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureSandbox {
 class BGSProcedureSandbox;
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class IProcedure;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
 template <class T>
@@ -2500,11 +2439,6 @@ Obj* BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_ctor(Obj* self)
 namespace ns_BGSProcedureSandbox_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedureSandbox)
 
-struct BGSProcedureParamInfo
-{
-    const char* name;
-    uint32_t type;
-};
 
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -3008,7 +2942,6 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureSandboxExecState(Polymorphic
 
 // @f4 0x1406fc900
 namespace ns_BSTDerivedCreator_BGSProcedureSandbox_IProcedure_scalar_deleting_dtor {
-class IProcedure;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -3789,14 +3722,6 @@ unsigned int SandboxFurnitureInfo_HasWalkingEnter(UnkObject* self) {
 
 // @f4 0x1406fd210
 namespace ns_BSTArray_int_BSScrapArrayAllocator_InitialReserve {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -4041,15 +3966,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base);                 // BSTArrayBase::~BS
 // The thread scrap-heap allocator. Its constructor is inline in the game (three zero stores); Deallocate is out of
 // line (0x141b114b0, bound by name). No destructor runs for it.  src: RTTI (class key), PC_PDB_2019 (Deallocate)
 class ScrapHeap;
-class BSScrapArrayAllocator {
-public:
-    BSScrapArrayAllocator() : heap(0), data(0), capacity(0) {}
-    void Deallocate();
-
-    ScrapHeap* heap;
-    void* data;
-    uint32_t capacity;
-};
 
 // Allocator-specific halves of the BSTArray constructor and destructor (overloads, so no traits types are needed).
 inline void BSTArrayConstructAllocator(BSTArrayHeapAllocator* allocator) { BSTArrayHeapAllocator_ctor(allocator); }

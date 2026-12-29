@@ -9,6 +9,8 @@
 #include <new>
 #include "BSTArray.h"
 #include <utility>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableScrapAllocator.h"
 
 // @f4 0x14271da00
 namespace ns_BSScript_CompiledScriptLoader_Clone {
@@ -1183,7 +1185,6 @@ struct BSTScatterTableKV {
     V value;
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 template <class K, class V, class Storage = BSTScatterTableDefaultKVStorage>
 struct BSTScatterTableEntry {
     K key;
@@ -1192,7 +1193,6 @@ struct BSTScatterTableEntry {
 };
 
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
-template <class E> class BSTScatterTableScrapAllocator {};
 
 template <class K, class V, class Storage, class HashPolicy, class Allocator, unsigned int MinSize>
 struct BSTScatterTableTraits {};

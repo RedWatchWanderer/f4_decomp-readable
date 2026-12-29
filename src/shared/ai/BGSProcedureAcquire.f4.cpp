@@ -8,48 +8,20 @@
 #include "BSFixedString.h"
 #include "shared/IPackageData.h"
 #include "shared/IProcedureTreeExecState.h"
+#include "shared/HandleManager.h"
+#include "BSHandleRefObject.h"
+#include "TESObjectREFR.h"
+#include "NiPointer.h"
+#include "Actor.h"
+#include "BSPointerHandle.h"
+#include "shared/IAIWorldLocation.h"
+#include "shared/IBSTCreator.h"
 
 // @f4 0x1406c1b60
 namespace ns_BGSProcedureAcquire_InitExecState {
-class HandleManager;
 
-// src: the handle reference count lives in a base at +0x20 of the reference.
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&iRefCount, -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
 
-    long iRefCount;
-};
-
-class TESObjectREFR
-{
-public:
-    uint64_t uiFormData[4];
-    BSHandleRefObject kHandleRef;
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->kHandleRef.DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle
@@ -72,7 +44,6 @@ public:
      __declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer);
 };
 
-class Actor;
 
 class BGSProcessParams
 {
@@ -223,7 +194,6 @@ void BGSProcedureAcquire::InitExecState(BGSProcessContext& arContext) const
 namespace ns_BGSProcedureAcquire_ProcessHigh {
 class Actor;
 class AIProcess;
-class HandleManager;
 class TESObjectREFR;
 
 template <class Base, int N>
@@ -241,17 +211,6 @@ class VTablePad<Base, 0> : public Base
 {
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-        {
-            DeleteThis();
-        }
-    }
-};
 
 template <class T>
 class NiPointer
@@ -269,12 +228,6 @@ public:
     uint32_t iBits;
 };
 
-template <class T, class HandleT = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    HandleT handle;
-};
 
 template <class T, class ManagerT>
 class BSPointerHandleManagerInterface
@@ -491,22 +444,8 @@ extern BSFixedString BGSTypedItem_TypeName_BGSProcedureActivateExecState;
 class TESBoundObject;
 class PackageTarget;
 class BGSProcessParams;
-class IAIWorldLocation;
 class IAITarget;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class TESObjectREFR
 {
@@ -526,13 +465,6 @@ public:
     uint32_t m_handle;
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    BSPointerHandle() {}
-    Handle m_handle;
-};
 
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& arHandle, TESObjectREFR*& arOut) throw();
 
@@ -643,13 +575,6 @@ public:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetRef(AITargetContext& arContext) const throw();
 };
 
-template <class T>
-class IBSTCreator
-{
-public:
-    virtual ~IBSTCreator();
-    virtual T* Create() throw();
-};
 
 void BSCRC32_GenerateCRC_uint64(uint32_t& arCRC, BSFixedString aKey, uint32_t aInit) throw();
 

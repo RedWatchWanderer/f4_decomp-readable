@@ -4,19 +4,15 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include <new>
+#include "NiAVObject.h"
+#include "hknpCollisionTypes.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
-class TESObjectREFR;
 class TESObjectCELL;
 class TESWorldSpace;
-class NiAVObject;
 class bhkNPCollisionObject;
-class hknpShape;
 class ScrapHeap;
 
-struct BSTObjectArenaScrapAllocBase {
-    BSTObjectArenaScrapAllocBase();
-    ScrapHeap* scrapHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
     void* Allocate(unsigned size) const;
@@ -134,9 +130,6 @@ private:
     }
 };
 
-struct hknpBodyId {
-    unsigned value;
-};
 typedef BSTObjectArena<TESObjectREFR*, BSTObjectArenaScrapAlloc, 32> ReferenceArena;
 typedef BSTObjectArena<bhkNPCollisionObject*, BSTObjectArenaScrapAlloc, 32> BodyArena;
 typedef BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32> BodyIdArena;

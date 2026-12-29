@@ -6,20 +6,10 @@
 #include <stddef.h>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c6fac0
 namespace ns_NiPSysEmitterCtlrData_LoadBinary {
-class NiBinaryStream {
-public:
-    struct Methods {
-        void* operations[5];
-        size_t (*read)(NiBinaryStream*, void*, size_t);
-    } *methods;
-    size_t absolutePosition;
-    void Read(void* destination, size_t bytes) {
-        absolutePosition += methods->read(this, destination, bytes);
-    }
-};
 class NiStream {
 public:
     char header[0x200];

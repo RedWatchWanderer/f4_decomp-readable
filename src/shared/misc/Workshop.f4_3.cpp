@@ -11,6 +11,12 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include "shared/SetForEachConstShimFunctor.h"
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "BSPointerHandle.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x1401f5900
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -34,24 +40,7 @@ public:
     Handle kHandle;
 };
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-class HandleManager;
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer)
 template <class T, class Manager>
@@ -250,11 +239,6 @@ public:
     }
 };
 
-struct BSTObjectArenaScrapAllocBase {
-    BSTObjectArenaScrapAllocBase();
-
-    void* heap;
-};
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
     void* Allocate(unsigned int size) const;
@@ -538,15 +522,9 @@ template <unsigned I, unsigned A> class BSUntypedPointerHandle {
 public:
   unsigned value;
 };
-template <class T, class H> class BSPointerHandle : public H {
-public:
-  BSPointerHandle(unsigned bits = 0) { value = bits; }
-  BSPointerHandle(const BSPointerHandle &rhs) throw() { value = rhs.value; }
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;
-class HandleManager;
 struct HandleEntry {
   unsigned state;
   BSHandleRefObject *object;
@@ -602,19 +580,6 @@ public:
 struct UsedItem {
   TESBoundObject *object;
   unsigned count;
-};
-struct BSTArrayIteratorBase {
-  ~BSTArrayIteratorBase() {}
-};
-template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
-  T *p;
-  explicit BSTArrayIterator(T *ptr) : p(ptr) {}
-  T &operator*() const { return *p; }
-  BSTArrayIterator &operator++() {
-    ++p;
-    return *this;
-  }
-  bool operator!=(BSTArrayIterator const &other) const { return p != other.p; }
 };
 template <class T>
 class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {

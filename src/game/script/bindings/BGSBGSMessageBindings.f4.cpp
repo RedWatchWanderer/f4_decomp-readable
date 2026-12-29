@@ -10,6 +10,11 @@
 #include <intrin.h>
 #include "shared/VMRefHandle.h"
 #include "BSFixedString.h"
+#include "TESForm.h"
+#include "TESObjectREFR.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "BSIntrusiveRefCounted.h"
+#include "Actor.h"
 
 // @f4 0x1413af080
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -18,9 +23,6 @@ namespace ns_GameScript_latentMem_Message_Show {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class TESForm;
-class TESObjectREFR;
-class DynamicMemoryManagementPol;
 namespace BSStringPool { class Entry; }
 
 // Private stand-in (the shared header's class is incomplete): layout and
@@ -88,10 +90,6 @@ struct MESSAGEBOX_BUTTON {
     TESCondition conditions;
 };
 
-class TESForm {
-public:
-    uint8_t unknown000[0x20];
-};
 
 class BGSMessage : public TESForm {
 public:
@@ -289,15 +287,7 @@ bool latentMem_Message_Show(BSScript::IVirtualMachine* apVM, unsigned int auiSta
 namespace ns_BSScript_NativeFunction9_StubHandler_CallStub_BGSMessage {
 // src: PC_PDB_2019 0x1414398b0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -313,7 +303,6 @@ public:
     T* p;
 };
 
-class Actor;
 class ActorValueInfo;
 class BGSComponent;
 class BGSEncounterZone;
@@ -327,7 +316,6 @@ class BGSSoundDescriptorForm;
 class IngredientItem;
 class SpellItem;
 class TESFaction;
-class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;

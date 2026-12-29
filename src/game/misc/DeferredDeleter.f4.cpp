@@ -16,26 +16,23 @@
 #include "TESForm.h"
 #include "shared/BSTObjectArenaHeapAlloc.h"
 #include "shared/IGCQueue.h"
+#include "shared/Container.h"
+#include "BSHandleRefObject.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
+#include "shared/HandleManager.h"
+#include "shared/TESObjectWEAP.h"
+#include "TESObjectREFR.h"
+#include "BSTEventSink.h"
+#include "BSTSingletonSDM.h"
+#include "NiObjectNET.h"
 
 // @f4 0x140d24b50
 namespace ns_DDQueueCollection_Add_MuzzleFlash {
-class NiAVObject;
 class NiLight;
 class BGSProjectile;
-class TESObjectWEAP;
-class TESObjectREFR;
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
-template <class T, class Handle>
-class BSPointerHandle {
-public:
-    uint32_t m_handle;
-};
 
 template <unsigned int N, unsigned int M>
 class BSUntypedPointerHandle {};
@@ -85,11 +82,6 @@ extern MuzzleFlashCleanupQueue* BSTSingletonSDMBase_pinstanceS_MuzzleFlashQueueP
 
 struct PositionPlayerEvent;
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-};
 
 class IDDQueueCollection {
 public:
@@ -277,37 +269,10 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-};
 
-class NiAVObject : public NiRefObject
-{
-};
 
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(const NiPointer& other) throw() : m_pObject(other.m_pObject)
-    {
-        if (m_pObject)
-            _InterlockedIncrement(&m_pObject->m_uiRefCount);
-    }
-    ~NiPointer() throw()
-    {
-        T* p = m_pObject;
-        if (p && AtomicDecrement(&p->m_uiRefCount) == 0)
-            p->DeleteThis();
-    }
-    T* m_pObject;
-};
 
 template <class T, int N>
 class QueueWithOverflow
@@ -317,11 +282,6 @@ public:
     char data[0xf00];
 };
 
-class IGCQueue
-{
-public:
-    virtual bool IsUsingPool() const;
-};
 
 struct Actor3DQueue : public IGCQueue
 {
@@ -540,11 +500,6 @@ namespace ns_CleanupQueue_dtor_BaseObjectQueuePolicy {
 // CleanupQueue<BaseObjectQueuePolicy, FormPointerCleanupPolicy, DoNothingProcessPolicy,
 // DoNothingPostCleanupPolicy>::~CleanupQueue() -- Game/Misc/DeferredDeleter.cpp
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-};
 
 class TESBoundObject : public TESForm
 {
@@ -586,9 +541,6 @@ namespace BSTLocklessQueue
     };
 }
 
-struct BSTObjectArenaHeapAlloc
-{
-};
 
 template <class T, class ALLOCATOR, int PAGE_SIZE>
 class BSTObjectArena
@@ -650,10 +602,6 @@ public:
     BSTObjectArena<T, BSTObjectArenaHeapAlloc, 256> kOverflow;
 };
 
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer
-{
-};
 
 template <class T, template <class> class OP>
 struct BSTSingletonSDM
@@ -800,9 +748,6 @@ namespace BSTLocklessQueue
     };
 }
 
-struct BSTObjectArenaHeapAlloc
-{
-};
 
 template <class T, class ALLOCATOR, int PAGE_SIZE>
 class BSTObjectArena
@@ -845,10 +790,6 @@ public:
     BSTObjectArena<T, BSTObjectArenaHeapAlloc, 256> kOverflow;
 };
 
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer
-{
-};
 
 template <class T, template <class> class OP>
 struct BSTSingletonSDM
@@ -981,9 +922,6 @@ namespace BSTLocklessQueue
     };
 }
 
-struct BSTObjectArenaHeapAlloc
-{
-};
 
 template <class T, class ALLOCATOR, int PAGE_SIZE>
 class BSTObjectArena
@@ -1045,10 +983,6 @@ public:
     BSTObjectArena<T, BSTObjectArenaHeapAlloc, 256> kOverflow;
 };
 
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer
-{
-};
 
 template <class T, template <class> class OP>
 struct BSTSingletonSDM
@@ -1126,7 +1060,6 @@ namespace ns_CleanupQueue_dtor_ReferenceQueuePolicy {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 typedef volatile long VolatileLong;
 
@@ -1243,17 +1176,6 @@ private:
     BSTObjectArena<T, BSTObjectArenaHeapAlloc, 256> overflow;
 };
 
-class IGCQueue
-{
-public:
-    virtual ~IGCQueue() {}
-    virtual bool PumpQueue() = 0;
-    virtual const char* GetName() const = 0;
-    virtual bool HasItems() const = 0;
-    virtual uint32_t ItemCount() const = 0;
-    virtual void Reset() = 0;
-    virtual void PostCleanup() = 0;
-};
 
 class IDDQueueCollection
 {
@@ -1264,15 +1186,7 @@ public:
 extern IDDQueueCollection* BSTSingletonExplicit_IDDQueueCollection_QinstancePtr_pInstanceS;
 extern void* BSTSingletonSDMBase_pinstanceS_ReferenceQueuePolicy;
 
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer
-{
-};
 
-template <class T, class Alloc>
-struct BSTSDMTraits
-{
-};
 
 template <class Traits>
 struct BSTSingletonSDMBase;
@@ -1408,65 +1322,8 @@ namespace ns_CleanupQueue_dtor_TempEffectQueuePolicy {
 // src: PDB 1.10.155 0x140d2a4d0 (function name; the shared map does not name this address)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and local names, layouts and template arguments of the stand-in types)
 
-// src: PDB 1.10.155 (bases)
-class NiObjectNET : public NiObject
-{
-};
 
-class NiAVObject : public NiObjectNET
-{
-};
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the conversion, the assignments, Acquire, Release and
-// their parameters)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(Acquire(apObject)) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(Acquire(arPtr.m_pObject)) {}
-    ~NiPointer() { Release(m_pObject); }
-
-    operator T*() const { return m_pObject; }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(const NiPointer& arPtr)
-    {
-        if (m_pObject != arPtr.m_pObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(arPtr.m_pObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 
 // src: PDB 1.10.155 (base)
@@ -1598,18 +1455,6 @@ public:
     BSTObjectArena<T, BSTObjectArenaHeapAlloc, 256> OverflowA;
 };
 
-// src: PDB 1.10.155 (the queue interface's virtual functions)
-class IGCQueue
-{
-public:
-    virtual ~IGCQueue() {}
-    virtual bool PumpQueue() = 0;
-    virtual const char* GetName() const = 0;
-    virtual bool HasItems() const = 0;
-    virtual unsigned int ItemCount() const = 0;
-    virtual unsigned int QueueSize() const = 0;
-    virtual void PostCleanup() = 0;
-};
 
 class IDDQueueCollection;
 
@@ -1635,17 +1480,7 @@ public:
     void UnregisterQueue(IGCQueue& arQueue);
 };
 
-// src: PDB 1.10.155 (the traits, the static-buffer policy, the singleton base with its policy as its private base and
-// QInstancePtr, the singleton and its destructor, which clears the instance pointer)
-template <class T, class Op>
-struct BSTSDMTraits
-{
-};
 
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer
-{
-};
 
 template <class Traits>
 struct BSTSingletonSDMBase;
@@ -1833,7 +1668,6 @@ public:
     T* m_pObject;
 };
 
-struct BSTObjectArenaHeapAlloc;
 
 template <class T, class ALLOC, unsigned int PAGE_SIZE>
 class BSTObjectArena
@@ -1943,25 +1777,8 @@ template class QueueWithOverflow<NiPointer<BSTempEffect>, 2048>;
 // @f4 0x140d2ad00
 namespace ns_QueueWithOverflow_NiPointer_NiAVObject_64_dtor {
 
-class NiAVObject : public NiRefObject
-{
-};
 
-// src: modding community (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
 
-    T* m_pObject;
-};
-
-struct BSTObjectArenaHeapAlloc;
 
 template <class T, class ALLOC, unsigned int PAGE_SIZE>
 class BSTObjectArena
@@ -3162,17 +2979,11 @@ public:
     bool Pop(T& arOut);
 };
 
-class TESObjectREFR;
 template <uint32_t A, uint32_t B>
 class BSUntypedPointerHandle {
 public:
     uint32_t uiHandle;
     __forceinline BSUntypedPointerHandle() : uiHandle(0) {}
-};
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H {
-public:
-    __forceinline BSPointerHandle() {}
 };
 
 typedef QueueWithOverflow<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, 64> TargetQueue;
@@ -3286,17 +3097,11 @@ public:
     bool Pop(T& arOut);
 };
 
-class TESObjectREFR;
 template <uint32_t A, uint32_t B>
 class BSUntypedPointerHandle {
 public:
     uint32_t uiHandle;
     __forceinline BSUntypedPointerHandle() : uiHandle(0) {}
-};
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H {
-public:
-    __forceinline BSPointerHandle() {}
 };
 
 typedef QueueWithOverflow<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, 2048> TargetQueue;
@@ -4055,61 +3860,7 @@ public:
     bool Pop(T& arOut);
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-};
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-    __forceinline NiPointer() : m_pObject(0) {}
-    __forceinline ~NiPointer() {
-        T* p = m_pObject;
-        if (p) {
-            long c = _InterlockedExchangeAdd(&p->m_uiRefCount, -1) - 1;
-            if (c == 0) {
-                p->DeleteThis();
-            }
-        }
-    }
-    __forceinline NiPointer& operator=(T* p) {
-        if (m_pObject != p) {
-            T* old = m_pObject;
-            if (p) {
-                _InterlockedIncrement(&p->m_uiRefCount);
-            }
-            m_pObject = p;
-            if (old) {
-                long c = _InterlockedExchangeAdd(&old->m_uiRefCount, -1) - 1;
-                if (c == 0) {
-                    old->DeleteThis();
-                }
-            }
-        }
-        return *this;
-    }
-    __forceinline NiPointer& operator=(const NiPointer& o) {
-        T* old = m_pObject;
-        T* p = o.m_pObject;
-        if (old != p) {
-            if (p) {
-                _InterlockedIncrement(&p->m_uiRefCount);
-            }
-            m_pObject = p;
-            if (old) {
-                long c = _InterlockedExchangeAdd(&old->m_uiRefCount, -1) - 1;
-                if (c == 0) {
-                    old->DeleteThis();
-                }
-            }
-        }
-        return *this;
-    }
-};
 class BSTempEffect : public NiRefObject {};
 
 typedef QueueWithOverflow<NiPointer<BSTempEffect>, 2048> TargetQueue;
@@ -4486,9 +4237,6 @@ struct MovieResource
     uint32_t uiQueueFrame;
 };
 
-struct Container
-{
-};
 
 struct Object
 {
@@ -4757,31 +4505,7 @@ public:
     Handle kHandle;
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 enum EXTRA_DATA_TYPE
 {
@@ -4812,7 +4536,6 @@ public:
     mutable BSReadWriteLock kLock_;         // 0x20
 };
 
-class NiAVObject;
 class TESObjectREFR;
 class Actor;
 
@@ -5058,7 +4781,6 @@ public:
     static void Destroy(const BSPointerHandle<T>& aItem);
 };
 
-class HandleManager;
 
 __declspec(noalias) bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandle<TESObjectREFR>& arHandle, NiPointer<TESObjectREFR>& arspRefr) throw();   // BSPointerHandleManagerInterface<TESObjectREFR>::GetSmartPointer
 // Not in the shared symbol map under their own names: TESObjectREFR::GetPersistFlagValue and TESObjectREFR::IsLODWater.

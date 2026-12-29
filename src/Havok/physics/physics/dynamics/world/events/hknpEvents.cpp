@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <windows.h>
 #include <cstdint>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x1418eed50
 namespace ns_hknpBodyActivationEvent_printCommand {
@@ -46,11 +47,6 @@ void hknpBodyExitedBroadPhaseEvent_printCommand(int64_t argument1,uint64_t argum
 
 // @f4 0x1418eedf0
 namespace ns_hknpBodyBreachedExpandedAabbEvent_printCommand {
-class hkOstream {
-public:
-    hkOstream& operator<<(const char* s);
-    hkOstream& operator<<(unsigned int u);
-};
 class hknpWorld;
 
 struct hknpEvent {

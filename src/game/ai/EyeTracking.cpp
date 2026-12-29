@@ -16,6 +16,11 @@
 #include <cstdint>
 #include "BSTArray.h"
 #include "shared/RefCounted.h"
+#include "NiPoint3.h"
+#include "NiTransform.h"
+#include "NiObjectNET.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x1409be340
 namespace ns_GetEyeWorldSpaceTransforms {
@@ -23,28 +28,8 @@ class NiNode;
 class NiTimeController;
 class NiExtraDataContainer;
 
-class NiPoint3
-{
-public:
-    NiPoint3& operator=(const NiPoint3& kPt)
-    {
-        x = kPt.x;
-        y = kPt.y;
-        z = kPt.z;
-        return *this;
-    }
-
-    float x, y, z;
-};
 
 
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
 class NiBound
 {
@@ -53,13 +38,6 @@ public:
     float fRadius;     // name is a guess
 };
 
-class NiObjectNET : public NiObject
-{
-public:
-    const char* m_kName;
-    NiTimeController* pUnknown18;      // meaning unknown
-    NiExtraDataContainer* pUnknown20;  // meaning unknown
-};
 
 class NiAVObject : public NiObjectNET
 {
@@ -79,14 +57,6 @@ class BSGeometry : public NiAVObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 namespace
 {
@@ -169,78 +139,13 @@ float PickRandomFromArray(SomeClass* this_, uint32_t mask)
 
 // @f4 0x1409bf5f0
 namespace ns_SwapEyeTrackingEntry {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if (!_InterlockedDecrement(&m_uiRefCount))
-            DeleteThis();
-    }
 
-    long m_uiRefCount;   // +0x08
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& aPtr) : m_pObject(aPtr.m_pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& aPtr)
-    {
-        if (m_pObject != aPtr.m_pObject)
-        {
-            T* pOld = m_pObject;
-            if (aPtr.m_pObject)
-                aPtr.m_pObject->IncRefCount();
-            m_pObject = aPtr.m_pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
-
-// Hierarchy shortened: only the reference count matters here.
-class NiAVObject : public NiRefObject {};
 class NiNode : public NiAVObject {};
 class BSGeometry : public NiAVObject {};
 class BSFaceGenAnimationData : public NiRefObject {};
 
 
-class NiPoint3
-{
-public:
-    float x, y, z;
-
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
 
 template <class T>
 void BSSwap(T& to, T& from)

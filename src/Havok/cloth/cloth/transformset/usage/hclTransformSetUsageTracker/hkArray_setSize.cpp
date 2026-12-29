@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkBitFieldBase.h"
 
 // Havok 2014.1 hkBitField.h
 template <class Storage>
@@ -18,17 +19,6 @@ struct hkBitFieldStorage
 
 typedef hkBitFieldStorage< hkArray<hkUint32> > hkBitFieldArrayStorage;
 
-// Havok 2014.1 hkBitField.h
-template <class Storage>
-class hkBitFieldBase
-{
-	public:
-		__forceinline hkBitFieldBase() : m_storage() {}
-		inline ~hkBitFieldBase() {}
-
-	public:
-		Storage m_storage;
-};
 
 // Havok 2014.1 hkBitField.h
 class hkBitField : public hkBitFieldBase< hkBitFieldArrayStorage >

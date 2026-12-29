@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include "BSSimpleList.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14008ea30
 namespace ns_ExtraDataList_AddActivateParent {
@@ -71,13 +72,6 @@ public:
     unsigned int uiHandle;
 };
 
-// src: PC_PDB_2019 (class name)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arHandle) : Handle(arHandle) {}
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -228,13 +222,6 @@ public:
     unsigned int uiHandle;
 };
 
-// src: PC_PDB_2019 (class name)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arHandle) : Handle(arHandle) {}
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 

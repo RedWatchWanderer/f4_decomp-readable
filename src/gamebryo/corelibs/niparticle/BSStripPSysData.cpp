@@ -10,6 +10,8 @@
 #include <float.h>
 #include <intrin.h>
 #include "shared/NiColorA.h"
+#include "NiPoint2.h"
+#include "NiPointer.h"
 
 // @f4 0x141c7d160
 namespace ns_BSStripPSysData_CopyMembers {
@@ -19,13 +21,7 @@ class NiCloningProcess;
 
 
 class NiAdditionalGeometryData;
-class NiPoint2;
 
-template <class T> class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 
 class NiGeometryData : public NiObject

@@ -11,6 +11,9 @@
 #include "BSSpinLock.h"
 #include "shared/ArrayCount.h"
 #include "shared/ManagedObject.h"
+#include "BaseFormComponent.h"
+#include "shared/FixedString.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x14015fd20
 namespace ns_TESModel_ctor {
@@ -104,11 +107,6 @@ int atexit_atonexit(void (*a_function)());
 
 struct Saved { unsigned int value; };
 
-class BaseFormComponent
-{
-public:
-    virtual void InitializeDataComponent();
-};
 
 class TESModel : public BaseFormComponent
 {
@@ -185,10 +183,6 @@ struct MemoryContextScope {
 };
 
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESModel : public BaseFormComponent {
 public:
@@ -227,18 +221,6 @@ void TESModel::ClearDataComponent()
 
 // @f4 0x14015ff70
 namespace ns_TESModel_CopyComponent {
-// Base of every form component.  src: RTTI
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void CopyComponent(BaseFormComponent* other);  // slot 6
-};
 
 // Form component naming a model file.  src: RTTI
 class TESModel : public BaseFormComponent
@@ -280,10 +262,6 @@ uint32_t TESModel_LoadFlags(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x140160010
 namespace ns_TESModel_SetModel {
-struct FixedString
-{
-    const char* text;
-};
 
 struct ModelMaterialSwap
 {
@@ -441,7 +419,6 @@ struct TESForm {
     uint8_t formType;
 };
 
-struct TESObjectREFR;
 
 extern uint8_t str_empty;
 extern uint8_t TESModel_RTTI_Type_Descriptor[];
@@ -1052,10 +1029,6 @@ struct BSTArrayBase {
                        uint32_t requested, uint32_t elementSize);
 };
 
-struct BSTArrayHeapAllocator {
-    void* data;
-    uint32_t capacity;
-};
 
 struct HeapArrayStorage {
     BSTArrayHeapAllocator allocator;
@@ -1347,14 +1320,6 @@ void NiCamera::BSTArray_BSResource_ID_BSScrapArrayAllocator_Clear(bool enable)
 
 // @f4 0x140161c00
 namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_SetAllocSize {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -1375,14 +1340,6 @@ void Array::BSTArray_unsigned_int_BSScrapArrayAllocator_SetAllocSize(uint32_t co
 
 // @f4 0x140161c40
 namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_SetAllocSize {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {

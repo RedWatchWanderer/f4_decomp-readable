@@ -1,6 +1,8 @@
 // src: PC_PDB_2019 0x1427749d0
 #include "f4_common.h"
 #include <string.h>
+#include "shared/BSBitReader.h"
+#include "BSFixedString.h"
 
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_e24d17b2_vftable[];
 extern const void* const std_Func_impl_vftable_lambda_4651b87c[];
@@ -9,9 +11,7 @@ extern const void* const std_Func_impl_vftable_lambda_a448cbea[];
 extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-class BSBitReader;
 class ScrapHeap;
-struct BSFixedString { void* pData; };
 void BSFixedString_ctor(BSFixedString*);
 void BSFixedString_dtor(BSFixedString*);
 ScrapHeap* MemoryManager_GetThreadScrapHeap(char*);

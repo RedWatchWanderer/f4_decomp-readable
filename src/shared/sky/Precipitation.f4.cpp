@@ -7,6 +7,8 @@
 #include <xmmintrin.h>
 #include "NiTransform.h"
 #include "Setting.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x140649190
 namespace ns_Precipitation_dtor {
@@ -14,38 +16,6 @@ class BSGeometry : public NiRefObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(const NiPointer& arOther)
-    {
-        if (m_pObject != arOther.m_pObject)
-        {
-            T* pOld = m_pObject;
-            if (arOther.m_pObject)
-                arOther.m_pObject->IncRefCount();
-            m_pObject = arOther.m_pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 struct TextureEntry;
 
@@ -143,12 +113,6 @@ Precipitation::~Precipitation()
 namespace ns_Precipitation_RenderOcclusionMapImpl {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
-class NiAVObject : public NiRefObject
-{
-  public:
-    char sceneData[0x60];
-    NiTransform m_kWorld;
-};
 class NiCamera : public NiAVObject
 {
 };

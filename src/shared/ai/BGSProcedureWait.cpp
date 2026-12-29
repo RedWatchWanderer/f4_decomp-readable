@@ -18,6 +18,10 @@
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
+#include "shared/BGSPackageDataList.h"
+#include "ActorPackage.h"
+#include "shared/Form.h"
+#include "BSFixedString.h"
 
 // @f4 0x140713f50
 namespace ns_BGSProcedureWait_lambda_3917b636_operator_call {
@@ -93,8 +97,6 @@ private:
 };
 
 class TESQuest;
-class BGSPackageDataList;
-class ActorPackage;
 class IVisitProcedures;
 
 class BGSProcessParams {
@@ -191,7 +193,6 @@ void BGSProcedureWait::Process(BGSProcessContext& context) const
 // @f4 0x140714120
 namespace ns_BGSProcedureWait_InitSDM {
 class BGSProcedureWait; // src: RTTI
-class IProcedure;       // src: RTTI
 
 class BSFixedString // src: RTTI
 {
@@ -635,14 +636,6 @@ int BGSProcedureWait_lambda_d9b91817_operator_call(void* apArg1)
 
 // @f4 0x140714720
 namespace ns_BGSProcedureWait_lambda_3b8562a6_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -668,10 +661,8 @@ uint32_t BGSProcedureWait_lambda_3b8562a6_operator_call(Functor* self, Form** fo
 // @f4 0x140714750
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureWait {
 class BGSProcedureWait;
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class IProcedure;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
 template <class T>

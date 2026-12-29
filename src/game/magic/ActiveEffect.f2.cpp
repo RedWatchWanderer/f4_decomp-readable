@@ -5,13 +5,19 @@
 #include "Setting.h"
 #include "NiRefObject.h"
 #include <math.h>
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "shared/EffectItemData.h"
+#include "shared/HandleManager.h"
+#include "BSHandleRefObject.h"
+#include "NiPointer.h"
+#include "TESObjectREFR.h"
+#include "Actor.h"
 
 // @f4 0x140c4e230
 namespace ns_ActiveEffectFactory_CheckTargetLevelMagnitude {
-struct MagicTarget;
 struct Actor;
 struct MagicItem;
-struct ActorValueOwner;
 struct TBO_InstanceData;
 
 // CheckTargetArgs layout from the symbols of the 2019-10-20 PC development build.
@@ -184,12 +190,6 @@ public:
 
 };
 
-class EffectItemData {
-public:
-    float magnitude;
-    unsigned int area;
-    unsigned int duration;
-};
 
 class TESCondition {
 public:
@@ -232,7 +232,6 @@ public:
     Handle handle;
 };
 
-class HandleManager;
 typedef BSUntypedPointerHandle<21, 5> UntypedRefHandle;
 typedef BSPointerHandle<Actor, UntypedRefHandle> ActorHandle;
 
@@ -724,50 +723,10 @@ public:
     Handle kHandle;
 };
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
 
-    T* m_pObject;
-};
 
-class HandleManager;
 
-// src: PC_PDB_2019 (TESObjectREFR: its BSHandleRefObject at 0x20)
-class TESObjectREFR
-{
-public:
-    void DecRefCount() { kHandleRefObject.DecRefCount(); }
-
-    char cFormData[0x20];
-    BSHandleRefObject kHandleRefObject;   // 0x20
-};
-
-// src: PC_PDB_2019 (Actor)
-class Actor : public TESObjectREFR
-{
-};
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
 template <class T, class Manager>
@@ -794,14 +753,6 @@ public:
     TESCondition kConditions;   // 0x20
 };
 
-// src: PC_PDB_2019 (MagicTarget)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    virtual bool AddTarget(void* apData);
-    virtual TESObjectREFR* GetTargetStatsObject() throw();
-};
 
 // src: PC_PDB_2019 (ActiveEffect; fields from 0x38 on)
 class ActiveEffect

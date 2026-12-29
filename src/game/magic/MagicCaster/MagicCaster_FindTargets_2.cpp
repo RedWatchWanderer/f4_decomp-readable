@@ -5,6 +5,8 @@
 #include "NiPoint3.h"
 #include "BSTArray_inst.h"
 #include "Actor.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTArrayIterator.h"
 
 class ActorValueInfo;
 class BGSProjectile;
@@ -22,23 +24,7 @@ enum CastingType { ConstantEffect = 0, FireAndForget = 1, Concentration = 2 };
 enum CastingSource { LeftHand = 0 };
 }
 
-class BSTArrayIteratorBase {
-  public:
-    ~BSTArrayIteratorBase() {}
-};
 
-template <class T> class BSTArrayIterator : public BSTArrayIteratorBase {
-  public:
-    BSTArrayIterator(T *apItem) : pItem(apItem) {}
-    bool operator!=(const BSTArrayIterator &arOther) const { return pItem != arOther.pItem; }
-    BSTArrayIterator &operator++() {
-        ++pItem;
-        return *this;
-    }
-    T &operator*() const { return *pItem; }
-
-    T *pItem;
-};
 
 template <class T> class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
   public:

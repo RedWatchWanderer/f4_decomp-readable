@@ -233,36 +233,6 @@ public:
     virtual void bufFree(void* p, int numBytes);
 };
 extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;   // hkContainerTempAllocator::s_alloc
-struct hkContainerTempAllocator { static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; } };
-template <typename T, typename Allocator>
-class hkArray {
-public:
-    ~hkArray() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0)
-            Allocator::get().bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(T));
-        m_data = 0;
-        m_capacityAndFlags = 0x80000000;
-    }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-template <typename T, int N, typename Allocator>
-class hkInplaceArray : public hkArray<T, Allocator> {
-public:
-    T m_storage[N];
-};
-class hkStringBuf {
-public:
-    hkStringBuf(const char* s);
-    int indexOf(const char* s, int startIndex = 0, int endIndex = 0x7fffffff) const;
-    int lastIndexOf(const char* s, int startIndex = 0, int endIndex = 0x7fffffff) const;
-    void chompStart(int n);
-    hkStringBuf& operator+=(const char* other);
-    const char* cString() const { return m_string.m_data; }
-    hkInplaceArray<char, 128, hkContainerTempAllocator> m_string;
-};
 extern const char str_empty_3[];   // path separator string
 void _printStackTrace(const char* text, void* context);
 

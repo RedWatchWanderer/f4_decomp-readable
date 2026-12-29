@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x141248500
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -40,16 +41,6 @@ public:
   void ToRotation(NiMatrix3 &rot) const;
 };
 
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  T *operator->() const { return m_pObject; }
-};
 class NiUpdateData {
 public:
   NiUpdateData()

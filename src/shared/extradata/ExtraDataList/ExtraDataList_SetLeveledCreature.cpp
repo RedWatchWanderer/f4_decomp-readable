@@ -3,8 +3,8 @@
 #include <stdio.h>
 #include <wchar.h>
 #include <math.h>
+#include "BSExtraData.h"
 
-class BSExtraData;
 class ExtraDataList;
 class MemoryManager;
 class TESActorBase;

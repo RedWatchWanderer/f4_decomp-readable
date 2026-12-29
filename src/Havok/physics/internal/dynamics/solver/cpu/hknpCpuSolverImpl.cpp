@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include "havok_base.h"
 #include "shared/Vector4.h"
+#include "shared/hknpDeactivationState.h"
 
 // @f4 0x141a7b0a0
 namespace ns_hkMath_quadReciprocalSquareRoot_hknpCpuSolverImpl {
@@ -93,7 +94,6 @@ class hknpSolverSumVelocity
     char data[32];
 };
 class hknpMotion;
-struct hknpDeactivationState;
 class hknpMotionProperties;
 struct hknpSpaceSplitterData;
 struct hknpSolverStep

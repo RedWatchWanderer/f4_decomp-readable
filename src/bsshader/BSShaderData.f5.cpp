@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "BSIntrusiveRefCounted.h"
+#include "NiAVObject.h"
 
 // @f4 0x1427bd9e0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -84,10 +85,6 @@ public:
   int SkyObjectType;
 };
 
-class NiAVObject : public NiObjectNET {
-public:
-  char sceneState[248];
-};
 
 class NiGeometry : public NiAVObject {
 public:

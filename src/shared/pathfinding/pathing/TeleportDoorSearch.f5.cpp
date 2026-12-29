@@ -7,13 +7,15 @@
 #include "TESObjectREFR.h"
 #include <new>
 #include "shared/BSTObjectArenaHeapAlloc.h"
+#include "shared/BSPathingLockData.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/AStarSearchBase.h"
 
 // @f4 0x14077cb60
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_TeleportDoorSearch_GetNodeConnections {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSPathingLockData;
 class TeleportDoorSearch;
 class TESWorldSpace;
 class TESObjectCELL;
@@ -80,10 +82,6 @@ public:
 
 typedef BSTSmallArray<Node *, 1> Connections;
 
-struct BSTObjectArenaScrapAllocBase {
-  void *pScrapHeap;
-  BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 
 template <class T, class Allocator, unsigned PageSize>
@@ -179,7 +177,6 @@ struct NodeIndex {
   }
 };
 
-class AStarSearchBase : public BSIntrusiveRefCounted {};
 template <class Data, class Link, int N>
 class AStarSearch : public AStarSearchBase {
 protected:

@@ -1,13 +1,9 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "shared/CombatBehaviorStackFrame.h"
+#include "NiPointer.h"
 
-struct CombatBehaviorStackFrame
-{
-    uint64_t unk00;
-    uint32_t uiDataOffset;
-    uint32_t unk0c;
-};
 
 struct CombatBehaviorStack
 {
@@ -56,23 +52,6 @@ class CombatPath : public CombatPathRefObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    NiPointer(const NiPointer& aPtr)
-    {
-        T* pObject = aPtr.m_pObject;
-        m_pObject = pObject;
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-
-    T* m_pObject;
-};
 
 class CombatBehaviorContextAcquireObject
 {

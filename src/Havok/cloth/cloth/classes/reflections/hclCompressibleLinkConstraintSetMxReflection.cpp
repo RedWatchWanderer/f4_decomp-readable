@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <limits.h>
 #include <xmmintrin.h>
+#include "havok_base.h"
 
 // @f4 0x141dfa780
 namespace ns_cleanupLoadedObjecthclCompressibleLinkConstraintSetMxBatch {
@@ -132,13 +133,6 @@ void hkArray_dtor_hclCompressibleLinkConstraintSetMx_Batch(hkArray48* self) {
 
 // @f4 0x141dfa920
 namespace ns_hkArray_dtor_hclCompressibleLinkConstraintSetMx_Single {
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
 struct hkArray48 {
@@ -337,16 +331,6 @@ void* DeletehclCompressibleLinkConstraintSetMx(void* object, uint32_t flags) {
 
 // @f4 0x141dfaaf0
 namespace ns_hkArrayBase_hclCompressibleLinkConstraintSetMx_Batch_clearAndDeallocate {
-// Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
-class hkMemoryAllocator {
-public:
-    // Slot order: src: reasoned (bufFree is slot 4)
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* block, int numBytes);
-    virtual void* bufAlloc(int& numBytes);
-    virtual void bufFree(void* buffer, int numBytes);
-};
 
 // src: RTTI (class key)
 class hclCompressibleLinkConstraintSetMx {
@@ -453,13 +437,6 @@ void hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSetMx_Batch(hkArray
 
 // @f4 0x141dfac10
 namespace ns_hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSetMx_Single {
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
 struct hkArray48 {

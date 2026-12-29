@@ -10,6 +10,7 @@
 #include <windows.h>
 #include "hkPlanarPrelude.h"
 #include "shared/AllocatorVtable.h"
+#include "shared/ThreadData.h"
 
 // @f4 0x14175afd0
 namespace ns_hkMultiThreadCheck_disableChecks {
@@ -573,20 +574,6 @@ struct AllocatorHolder
     Object* allocator;
 };
 
-struct ThreadData
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    AllocatorHolder* holder;
-};
 
 CRITICAL_SECTION* hkCriticalSection_scalar_deleting_dtor(CRITICAL_SECTION* section, uint32_t flags)
 {

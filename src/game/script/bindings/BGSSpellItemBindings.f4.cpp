@@ -11,6 +11,12 @@
 #include "BSFixedString.h"
 #include "Setting.h"
 #include "shared/VMRefHandle.h"
+#include "NiPointer.h"
+#include "Actor.h"
+#include "shared/HandleManager.h"
+#include "shared/BSStorage.h"
+#include "shared/TESObjectWEAP.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x1413e73d0
 #pragma push_macro("VSLOT")
@@ -123,25 +129,6 @@ namespace BSScript
 }
 
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
 class BSUntypedPointerHandle
@@ -157,13 +144,9 @@ public:
     Handle kHandle;
 };
 
-class Actor : public TESObjectREFR
-{
-};
 
 class SpellItem;
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -241,7 +224,6 @@ BSScript::Variable GameScript::CastFunctor::operator()()
 
 // @f4 0x1413e75b0
 namespace ns_GameScript_CastFunctor_SaveImpl {
-class BSStorage;
 
 // src: PC_PDB_2019 (NiRefObject)
 class NiRefObject
@@ -294,21 +276,6 @@ public:
     T* m_pObject;
 };
 
-// src: PC_PDB_2019 (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    unsigned int GetFormID() const { return iFormID; }
-
-    void* SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-    unsigned char cPad1B;
-    unsigned int uiPad1C;
-};
 
 // src: PC_PDB_2019 (TESObjectREFR)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -330,7 +297,6 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointe
 {
 };
 
-class HandleManager;
 
 // src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::Entry
 struct HandleEntry
@@ -618,12 +584,10 @@ class TESAmmo { public: enum { kTypeID = 0x2C }; };
 class TESNPC { public: enum { kTypeID = 0x2D }; };
 class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
 class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESObjectWEAP { public: enum { kTypeID = 0x2B }; };
 class TESLevItem { public: enum { kTypeID = 0x38 }; };
 class TESWeather { public: enum { kTypeID = 0x39 }; };
 class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
-class Actor { public: enum { kTypeID = 0x41 }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
 class TESEffectShader { public: enum { kTypeID = 0x57 }; };
@@ -902,7 +866,6 @@ class TESAmmo { public: enum { kTypeID = 0x2C }; };
 class TESNPC { public: enum { kTypeID = 0x2D }; };
 class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
 class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESObjectWEAP { public: enum { kTypeID = 0x2B }; };
 class TESLevItem { public: enum { kTypeID = 0x38 }; };
 class TESWeather { public: enum { kTypeID = 0x39 }; };
 class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
@@ -1127,9 +1090,6 @@ template NativeFunction3<SpellItem, bool, TESObjectREFR*, Actor*, TESObjectREFR*
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_SpellItem {
 // src: PC_PDB_2019 0x1413e8ae0
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -1145,7 +1105,6 @@ public:
     T* p;
 };
 
-class Actor;
 class ActorValueInfo;
 class BGSComponent;
 class BGSEncounterZone;
@@ -1159,7 +1118,6 @@ class BGSSoundDescriptorForm;
 class IngredientItem;
 class SpellItem;
 class TESFaction;
-class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;

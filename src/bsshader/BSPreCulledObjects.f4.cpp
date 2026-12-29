@@ -8,6 +8,8 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x142809720
 namespace ns_BSPreCulledObjects_AddVisibilityCallBackForObj {
@@ -220,36 +222,7 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 };
 
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& ptr)
-    {
-        if (m_pObject != ptr.m_pObject)
-        {
-            if (m_pObject)
-                m_pObject->DecRefCount();
-            m_pObject = ptr.m_pObject;
-            if (m_pObject)
-                m_pObject->IncRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-class NiAVObject : public NiRefObject
-{
-};
 
 namespace BSPreCulledObjects
 {

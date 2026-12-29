@@ -3,11 +3,12 @@
 #include <intrin.h>
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
+#include "AIProcess.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1403060d0
 namespace ns_BGSTalkingActivator_Activate {
 class Actor;
-class AIProcess;
 class BGSDialogueBranch;
 class BGSKeyword;
 class BGSStoryTeller;
@@ -38,17 +39,6 @@ struct ReferenceOps {
     bool (*SetDialogueWithPlayer)(TESObjectREFR*, bool, bool, TESTopicInfo*);
     void (*dialogueOperations[14])();
     void (*StopCurrentDialogue)(TESObjectREFR*, bool);
-};
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    long refCount;
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (!(count & 0x3ff))
-            DeleteThis();
-    }
 };
 class TESObjectREFR {
 public:

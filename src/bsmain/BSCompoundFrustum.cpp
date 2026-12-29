@@ -12,6 +12,7 @@
 #include <string.h>
 #include "Setting.h"
 #include <stdlib.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x141cf06f0
 namespace ns_BSCompoundFrustum_ctor {
@@ -1024,7 +1025,6 @@ public:
 
 namespace BSCoreUtils { struct BSCPUFeatures; }
 
-template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
 
 class BSCompoundFrustum {
 public:

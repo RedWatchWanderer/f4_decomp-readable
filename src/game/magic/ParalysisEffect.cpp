@@ -10,6 +10,8 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "shared/EffectSetting.h"
+#include "ActorState.h"
 
 // @f4 0x140c78f40
 namespace ns_ParalysisEffect_lambda_3917b636_operator_call {
@@ -629,7 +631,7 @@ uint32_t ParalysisEffect_lambda_555e120d_operator_call(const AppendVisitor* visi
 namespace ns_CheckTarget {
 class Actor;
 class MagicTarget {public:Actor* GetTargetAsActor();};
-class EffectSetting;class MagicItem;
+class MagicItem;
 class ActiveEffectFactory {
 public:struct CheckTargetArgs {
  enum FailReason { NONE=0 };
@@ -637,12 +639,6 @@ public:struct CheckTargetArgs {
 };
 };
 class ValueModifierEffect {public:static bool CheckTarget(ActiveEffectFactory::CheckTargetArgs&);};
-class ActorState {
-public:
- void* movementStateVTable;
- unsigned int nMoveMode:14,nFlyState:3,nLifeState:4,nKnockState:4,nMeleeAttackState:3,bTalkingToPlayer:1,bForceRun:1,bForceSneak:1,bHeadTracking:1;
- unsigned int secondaryState;
-};
 template<class T,class Owner>class NiTFlags {public:T value;bool IsSet(unsigned int bit)const{return (value>>bit)&1;}};
 class Actor {
 public:
@@ -850,14 +846,6 @@ int ParalysisEffect_lambda_f3c635ff_operator_call(void* apArg1)
 
 // @f4 0x140c79700
 namespace ns_ParalysisEffect_lambda_846d2b4c_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 

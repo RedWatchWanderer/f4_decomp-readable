@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <new>
 #include <stddef.h>
+#include "NiObject.h"
 
 // @f4 0x141bcfd80
 namespace ns_NiBinaryExtraData_CreateClone {
@@ -50,13 +51,6 @@ struct MemoryContextScope {
     uint32_t saved;
 };
 
-// The base of Gamebryo's streamable objects: a vtable and a reference count.  src: RTTI
-class NiObject {
-public:
-    virtual ~NiObject();
-protected:
-    uint32_t refCount;
-};
 
 // src: RTTI
 class NiExtraData : public NiObject {

@@ -5,6 +5,7 @@
 #include <new>
 #include "hknpSolverInfo.h"
 #include <intrin.h>
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x1418f9660
 namespace ns_hknpPrepareNarrowPhaseTask_process {
@@ -83,9 +84,6 @@ struct CommandWriter
     StreamWriter writer;
 };
 class hknpCollisionCacheManager;
-class hknpThreadSafetyCheck
-{
-};
 struct Splitter
 {
     char config[0x1c];

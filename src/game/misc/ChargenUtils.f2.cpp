@@ -13,6 +13,8 @@
 #include <intrin.h>
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "Actor.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
 
 // @f4 0x140cacea0
 namespace ns_BGSChargenUtils_ConvertTriangleCoordToWeight {
@@ -380,7 +382,6 @@ namespace BGSCharacterMorph
     };
 }
 
-class Actor;
 
 class BGSChargenUtils
 {
@@ -993,12 +994,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
-struct BSTScatterTableDefaultKVStorage {
-    template <class E>
-    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
-    template <class E>
-    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
-};
 
 template <class K, class V, class Storage>
 struct BSTScatterTableEntry {
@@ -1131,18 +1126,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
-struct BSTScatterTableDefaultKVStorage {
-    template <class E>
-    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
-    template <class E>
-    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
-    template <class E, class K, class V>
-    static void Construct(E& entry, const K& key, const V& value)
-    {
-        entry.first = key;
-        entry.second = value;
-    }
-};
 
 template <class K, class V, class Storage>
 struct BSTScatterTableEntry {

@@ -5,13 +5,13 @@
 #include <math.h>
 #include <float.h>
 #include <cmath>
+#include "NiObjectNET.h"
+#include "shared/NiQuaternion.h"
 
 // @f4 0x141c2b8c0
 namespace ns_BSBlendTreadTransfInterpolator_StoreSingleValue {
-class NiObjectNET;
 extern const float NiBlendInterpolator_INVALID_TIME;
 extern const float real_ff7fffff;
-class NiQuaternion { public: float w, x, y, z; };
 class NiQuatTransform {
 public:
     NiPoint3 m_kTranslate;
@@ -63,7 +63,6 @@ bool BSBlendTreadTransfInterpolator::StoreSingleValue(float fTime, NiObjectNET* 
 // @f4 0x141c2ba20
 #pragma push_macro("VF")
 namespace ns_BSBlendTreadTransfInterpolator_BlendValues {
-class NiObjectNET;
 
 
 class NiQuaternion {

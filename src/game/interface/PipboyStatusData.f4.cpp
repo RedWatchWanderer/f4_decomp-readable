@@ -3,6 +3,8 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "shared/PipboyDataGroup.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
 
 // @f4 0x140c44370
 namespace ns_PipboyStatusData_ctor {
@@ -46,12 +48,6 @@ public:
 void PipboyArray_CreateElement_float(PipboyArray_ctor_* array, float value);
 void PipboyObject_AddMember(PipboyObject* object, const BSFixedString& name, void* value);
 
-template <class Event> struct BSTEventSource;
-template <class Event> class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual int ProcessEvent(const Event& event, BSTEventSource<Event>* source);
-};
 
 struct PlayerLifeStateChanged { struct Event; };
 struct PlayerInDialogueChanged { struct Event; };

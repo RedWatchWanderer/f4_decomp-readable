@@ -15,10 +15,13 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "shared/HandleManager.h"
+#include "BSExtraData.h"
+#include "BSHandleRefObject.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
 
 // src: PDB 1.10.155 (class, struct, member, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
 
-class HandleManager;
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent
@@ -33,7 +36,6 @@ class NiAVObject;
 class BGSInventoryList;
 class TESObjectCELL;
 struct LOADED_REF_DATA;
-class BSExtraData;
 template <class T> class hkRefPtr;
 class hknpBSMouseSpringAction;
 
@@ -43,20 +45,6 @@ enum EXTRA_DATA_TYPE
     EXTRA_GUARDED_REF_DATA = 0x78
 };
 
-// src: PDB 1.10.155 (base over the shared NiRefObject, IncRefCount, DecRefCount and QHandleEntryIndex): the low ten bits
-// of the count are the references, the bits from eleven up the object's handle entry; a private stand-in because the
-// shared header declares no QHandleEntryIndex
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-};
 
 // src: PDB 1.10.155 (member, the constructors, the assignment from a pointer, the conversion,
 // operator->, operator* and getPtr, Acquire and Release with their parameters)
@@ -178,13 +166,6 @@ namespace TESHavokUtilities
 }
 
 
-// src: PDB 1.10.155 (struct BSAutoLockWriteLockPolicy: Lock and Unlock)
-template <class T>
-struct BSAutoLockWriteLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForWrite(); }
-    static void Unlock(T& arLock) { arLock.UnlockWrite(); }
-};
 
 
 // src: PDB 1.10.155 (members)

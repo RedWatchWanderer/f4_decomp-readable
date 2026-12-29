@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
+#include "Setting.h"
 
 // @f4 0x1429d7ab0
 namespace ns_init_ActorTypeHuman_DO {
@@ -100,15 +101,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESRace()
 
 // @f4 0x1429d7c00
 namespace ns_init_bValidateStanceData {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton

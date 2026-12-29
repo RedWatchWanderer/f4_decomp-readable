@@ -15,6 +15,12 @@
 #include <cstring>
 #include "BSSpinLock.h"
 #include "shared/BSTSmallIndexScatterTableUtil.h"
+#include "BSTEventSource.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSTSetKeyValuePolicy.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x141b6f390
 namespace ns_BSResource_RegisterArchiveRegisteredEventSink {
@@ -26,7 +32,6 @@ struct MemoryContextScope {
     int32_t saved;
 };
 namespace BSResource { struct ArchiveRegisteredEvent; }
-template <class T> class BSTEventSink;
 template <class T> class BSTEventSource {
 public:
     void RegisterSink(BSTEventSink<T>* apSink);
@@ -47,7 +52,6 @@ void RegisterArchiveRegisteredEventSink(BSTEventSink<ArchiveRegisteredEvent>* ap
 
 // @f4 0x141b703c0
 namespace ns_BSResource_Archive2_ReaderStream_ctor_BSTSmartPointer {
-class BSFixedString { void* pData; public: BSFixedString(const BSFixedString&); };
 namespace BSResource {
 class StreamBase
 {
@@ -245,19 +249,6 @@ namespace BSStringPool {
     class Entry;
 }
 
-// Q5: private copy of the layout-only shared BSFixedString (the shared header declares no members yet); methods by
-// their symbol-map names
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    BSFixedString(const BSFixedString& arString);
-    BSFixedString(BSFixedString&& arString);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& arString);
-
-    BSStringPool::Entry* pData;   // 0x0
-};
 
 namespace BSResource {
 class Location;
@@ -338,9 +329,6 @@ public:
 };
 }
 
-// src: PC_PDB_2019 BSTSmallIndexScatterTableUtil (empty base)
-struct BSTSmallIndexScatterTableUtil {
-};
 
 // src: PC_PDB_2019 type name of Index::NameTable
 template <class Ptr, class Access>
@@ -472,16 +460,6 @@ void Register(const BSTSmartPointer<Cursor, WriterHandlePolicy>& arWriter, const
 // @f4 0x141b718c0
 namespace ns_BSResource_SDirectory2_Register_BSFixedString {
 namespace BSStringPool { class Entry; }
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString&);
-    BSFixedString(BSFixedString&&);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString&);
-    BSStringPool::Entry* pData;
-};
 
 template<class T, class Policy> class BSTSmartPointer
 {
@@ -489,11 +467,6 @@ public:
     T* pPtr;
 };
 struct BSTSmartPointerIntrusiveRefCount;
-template<class Event> class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 template<class Container, class Access> struct BSTSmallIndexScatterTableTraits;
 template<class Traits> class BSTSmallIndexScatterTable
@@ -625,14 +598,6 @@ void BSResource::SDirectory2::Register(const BSTSmartPointer<Cursor, WriterHandl
 
 // @f4 0x141b719d0
 namespace ns_BSResource_SDirectory2_ReplicateTo {
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-private:
-    const char* data;
-};
 
 template <class T, class Policy>
 class BSTSmartPointer {
@@ -1206,11 +1171,6 @@ namespace ns_BSResource_SDirectory2_ReplicateDirTo {
 
 class ScrapHeap;
 
-// src: PDB 1.10.155 (the scrap allocator base: the scrap heap pointer)
-struct BSTObjectArenaScrapAllocBase {
-  ScrapHeap *pScrapHeap;
-  BSTObjectArenaScrapAllocBase();
-};
 
 // src: PDB 1.10.155 (the scrap allocator: its private base and the allocate call)
 struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase {
@@ -1514,13 +1474,6 @@ void ReplicateDirTo(const ID &arSourceDirID, const ID &arDestDirID,
 
 // @f4 0x141b72a50
 namespace ns_BSResourceArchive2_lambda_427b6610_operator_call {
-class BSFixedString {
-public:
-    BSFixedString(const char* string);
-    ~BSFixedString();
-
-    void* data;
-};
 
 struct NameRegistry {
     void BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(const BSFixedString& key, const BSFixedString& value);
@@ -1551,14 +1504,6 @@ void NameRegistrar::BSResourceArchive2_lambda_427b6610_operator_call(const char*
 // @f4 0x141b72b60
 namespace ns_ClearArray_BSResource_SDirectory2_Cursor_BSTArrayHeapAllocator {
 namespace BSStringPool { struct Entry; }
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-private:
-    BSStringPool::Entry* pData;
-};
 
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned MemoryManager_Instance_uiinitFence;
@@ -1712,23 +1657,6 @@ namespace BSContainer {
     };
 }
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-private:
-    T* pCurrent;
-};
 
 // src: PC_PDB_2019 (class and member names)
 template <class T, class Allocator>
@@ -1773,13 +1701,6 @@ namespace BSContainer {
     };
 }
 
-// src: PC_PDB_2019 (class and member names)
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 namespace BSResource {
     class SDirectory2 {
@@ -1827,13 +1748,6 @@ template BSContainer::ForEachResult BSTArray<BSResource::SDirectory2::Cursor*, B
 
 // @f4 0x141b736b0
 namespace ns_BSResource_TraverseNameTextList_lambda_31941621 {
-// The engine's pooled string handle.  src: PC_PDB_2019 BSFixedString, f4decomp_symbols.json (its constructor)
-class BSFixedString {
-public:
-    BSFixedString(const char* apString);
-
-    const char* data;
-};
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -2879,24 +2793,12 @@ void BSResource_TraverseNameTextList_lambda_31941621(const char* apNameTextList,
 
 // @f4 0x141b73810
 namespace ns_BSResource_TraverseNameTextList_lambda_427b6610 {
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-    const char* pData;
-};
 
-struct BSTSetKeyValuePolicy;
 
 template <class K>
 struct BSTScatterTableDefaultHashPolicy;
 
-template <class K, class V, class P>
-struct BSTScatterTableEntry;
 
-template <class E>
-struct BSTScatterTableHeapAllocator;
 
 template <class K, class V, class P, class H, class A, int N>
 struct BSTScatterTableTraits;
@@ -3000,12 +2902,6 @@ template void TraverseNameTextList<NameCollectorFunctor>(const char*, const Name
 
 // @f4 0x141b73ff0
 namespace ns_BSResource_Archive2_AsyncReaderStream_ctor_BSTSmartPointer {
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-
-    const char* data;
-};
 
 namespace BSResource {
     class __declspec(novtable) Stream {
@@ -3072,7 +2968,6 @@ namespace BSResource {
 
 // @f4 0x141b74500
 namespace ns_BSResource_Archive2_Index_Entry_ctor_Loose {
-class BSFixedString {public:const char* data;BSFixedString();BSFixedString(BSFixedString&&);~BSFixedString();BSFixedString& operator=(const BSFixedString&);};
 namespace BSResource {
 struct FileID {unsigned uiFile,uiExt;};struct ID:FileID {unsigned uiDir;ID(const ID& other){uiFile=other.uiFile;uiExt=other.uiExt;uiDir=other.uiDir;}};class Location;
 namespace Archive2 {class Index {public:
@@ -3107,13 +3002,6 @@ namespace BSThreadEvent
     struct ThreadEvent;
 }
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink() {}
-    virtual void ProcessEvent(const Event* event, void* source) = 0;
-};
 
 namespace BSResource
 {
@@ -3167,14 +3055,6 @@ namespace BSResource
 
 // @f4 0x141b75ac0
 namespace ns_BSResource_Archive2_Index_Entry_operator_assign {
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& arOther);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& arOther);
-
-    const char* pData;
-};
 
 namespace BSResource {
 
@@ -3256,14 +3136,6 @@ const Index::Entry& Index::Entry::operator=(const Index::Entry& arRhs) {
 // @f4 0x141b768f0
 namespace ns_BSResource_Archive2_Index_AddDataFromReader {
 class BSStringPool {public:class Entry;};
-class BSFixedString
-{
-public:
- BSFixedString();
- ~BSFixedString();
- BSFixedString& operator=(const char*);
- BSStringPool::Entry* pData;
-};
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Policy=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer
 {
@@ -3721,11 +3593,6 @@ extern "C" __declspec(dllimport) void *__stdcall TlsGetValue(unsigned long dwTls
 extern "C" __declspec(dllimport) int __stdcall TlsSetValue(unsigned long dwTlsIndex, void *lpTlsValue);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-class BSFixedString {
-public:
-  BSFixedString();
-  const char *pString;
-};
 
 struct SpinWait {
   unsigned count;
@@ -4153,16 +4020,7 @@ enum BSEventNotifyControl {
     BSEventNotify_Stop = 1
 };
 
-template <class T>
-class BSTEventSource;
 
-// Event sink interface.  src: RTTI
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const T& arEvent, BSTEventSource<T>* source) = 0;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -4329,14 +4187,6 @@ BSEventNotifyControl Index::ProcessEvent(const RegisteredEvent& arEvent, BSTEven
 // @f4 0x141b7a7b0
 namespace ns_BSResource_Archive2_Manager_RegisterBSA {
 class BSStringPool {public:class Entry;};
-class BSFixedString
-{
-public:
- BSFixedString();
- ~BSFixedString();
- BSFixedString& operator=(const char*);
- BSStringPool::Entry* pData;
-};
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Policy=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer
 {

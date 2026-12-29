@@ -5,6 +5,12 @@
 #include <intrin.h>
 #include <utility>
 #include "shared/VMRefHandle.h"
+#include "shared/FixedLengthMemoryManagementPol.h"
+#include "TESForm.h"
+#include "shared/TESObjectWEAP.h"
+#include "TESObjectREFR.h"
+#include "Actor.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x141449550
 namespace ns_GameScript_latentMem_Quest_SetCurrentStageID {
@@ -140,9 +146,6 @@ public:
 };
 } // namespace BSScript
 
-class FixedLengthMemoryManagementPol
-{
-};
 
 // src: PC_PDB_2019 (BSStringT)
 template <class T, unsigned int N, class Policy> class BSStringT
@@ -165,20 +168,6 @@ template <class T, unsigned int N, class Policy> inline const T* BSStringT<T, N,
     return pString ? pString : str_empty;
 }
 
-// src: PC_PDB_2019 (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned int GetFormID() const { return iFormID; }
-
-    void* SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 // src: PC_PDB_2019 (TESQuest)
 class TESQuest : public TESForm
@@ -405,9 +394,6 @@ public:
 };
 } // namespace BSScript
 
-class FixedLengthMemoryManagementPol
-{
-};
 
 // src: PC_PDB_2019 (BSStringT)
 template <class T, unsigned int N, class Policy> class BSStringT
@@ -430,20 +416,6 @@ template <class T, unsigned int N, class Policy> inline const T* BSStringT<T, N,
     return pString ? pString : str_empty;
 }
 
-// src: PC_PDB_2019 (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned int GetFormID() const { return iFormID; }
-
-    void* SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 // src: PC_PDB_2019 (TESQuest)
 class TESQuest : public TESForm
@@ -582,12 +554,9 @@ class TESAmmo { public: enum { kTypeID = 0x2C }; };
 class TESNPC { public: enum { kTypeID = 0x2D }; };
 class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
 class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESObjectWEAP { public: enum { kTypeID = 0x2B }; };
 class TESLevItem { public: enum { kTypeID = 0x38 }; };
 class TESWeather { public: enum { kTypeID = 0x39 }; };
 class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
-class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
-class Actor { public: enum { kTypeID = 0x41 }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
 class TESEffectShader { public: enum { kTypeID = 0x57 }; };
@@ -939,9 +908,6 @@ ScriptNativeFunction1_14144b610* ScriptNativeFunction1_14144b610::BSScript_Nativ
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESQuest_0_BGSTESQuestBindings {
 // src: PC_PDB_2019 0x14144be70
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -957,7 +923,6 @@ public:
     T* p;
 };
 
-class Actor;
 class ActorValueInfo;
 class BGSComponent;
 class BGSEncounterZone;
@@ -971,7 +936,6 @@ class BGSSoundDescriptorForm;
 class IngredientItem;
 class SpellItem;
 class TESFaction;
-class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
@@ -1463,15 +1427,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BGSBaseAlias(Variable_14144bf
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESQuest_int {
 // src: PC_PDB_2019 0x14144c460
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -1487,7 +1443,6 @@ public:
     T* p;
 };
 
-class Actor;
 class ActorValueInfo;
 class BGSComponent;
 class BGSEncounterZone;
@@ -1501,7 +1456,6 @@ class BGSSoundDescriptorForm;
 class IngredientItem;
 class SpellItem;
 class TESFaction;
-class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
@@ -1921,15 +1875,7 @@ template bool NativeFunction1<TESQuest, bool, int>::StubHandler<bool, int, false
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESQuest_bool_0_BGSTESQuestBindings_2 {
 // src: PC_PDB_2019 0x14144c530
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -1945,7 +1891,6 @@ public:
     T* p;
 };
 
-class Actor;
 class ActorValueInfo;
 class BGSComponent;
 class BGSEncounterZone;
@@ -1959,7 +1904,6 @@ class BGSSoundDescriptorForm;
 class IngredientItem;
 class SpellItem;
 class TESFaction;
-class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;

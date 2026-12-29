@@ -20,6 +20,8 @@
 #include <float.h>
 #include <new>
 #include <DirectXMath.h>
+#include "shared/NiColor.h"
+#include "NiAVObject.h"
 
 // @f4 0x141cd94a0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -88,11 +90,6 @@ public:
     }
 };
 
-class NiColor
-{
-public:
-    float r, g, b;
-};
 
 class NiColorA
 {
@@ -130,18 +127,6 @@ class NiProperty : public NiObject
 {
 };
 
-class NiAVObject : public NiObject
-{
-public:
-    virtual void unknown150(); virtual void unknown158(); virtual void unknown160(); virtual void unknown168();
-    virtual void unknown170(); virtual void unknown178(); virtual void unknown180(); virtual void unknown188();
-    virtual void unknown190(); virtual void unknown198(); virtual void unknown1a0(); virtual void unknown1a8();
-    virtual void unknown1b0(); virtual void unknown1b8(); virtual void unknown1c0(); virtual void unknown1c8();
-
-    uint64_t unk010, unk018, unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058, unk060, unk068;
-    uint64_t unk070, unk078, unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0, unk0b8, unk0c0, unk0c8;
-    uint64_t unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8, unk100, unk108, unk110, unk118;
-};
 
 class BSGeometry : public NiAVObject
 {

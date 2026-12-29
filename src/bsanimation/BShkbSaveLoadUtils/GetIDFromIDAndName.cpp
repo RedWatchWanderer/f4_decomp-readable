@@ -3,6 +3,8 @@
 #include "hkPlanarPrelude.h"
 
 #include <type_traits>
+#include "shared/hkbVariableBindingSet.h"
+#include "shared/hkbEvent.h"
 
 namespace BSStringPool
 {
@@ -13,7 +15,6 @@ bool operator==(const BSFixedString& string, const char* text);
 bool operator!=(const BSFixedString& string, const char* text);
 
 class hkbEventPayload;
-class hkbVariableBindingSet;
 class hkbStateListener;
 class hkbCustomIdSelector;
 class hkbGenerator;
@@ -32,13 +33,6 @@ class hkbGenerator
     std::aligned_storage<0x88, 8>::type m_generatorState;
 };
 
-// src: Havok behavior event data
-class hkbEvent
-{
-    int m_id;
-    hkbEventPayload* m_payload;
-    const hkbGenerator* m_sender;
-};
 
 // src: PC_PDB_2019 0x14172f610 and the StateInfo constructor symbols
 class hkbStateMachine : public hkbGenerator

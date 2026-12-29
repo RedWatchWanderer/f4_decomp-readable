@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #define g_intVectorConstants g_intVectorConstants_2
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
 
 // src: PC_PDB_2019 0x14180f5a0
 
@@ -10,9 +11,6 @@ class hkFourTransposedPointsf
 		hkVector4f m_vertices[3];
 };
 
-class hkcdVertex : public hkVector4f
-{
-};
 
 void hkcdSupportingVertexPointsTranposed( const hkFourTransposedPointsf* transposedVertices, int numVertexBatches, hkVector4Parameter direction, hkcdVertex* vertexOut )
 {

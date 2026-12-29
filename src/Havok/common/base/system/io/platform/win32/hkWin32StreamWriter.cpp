@@ -8,6 +8,7 @@
 #include <cstddef>
 #include "BSTArray.h"
 #include "shared/hkObj.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141896eb0
 namespace ns_hkWin32StreamWriter_open {
@@ -152,9 +153,6 @@ public:
     unsigned int m_memSizeAndRefCount;
 };
 
-class hkStreamWriter : public hkReferencedObject
-{
-};
 
 class hkWin32StreamWriter : public hkStreamWriter
 {
@@ -227,21 +225,6 @@ namespace ns_hkWin32StreamWriter_isOk {
 // The Havok boolean wrapper and the Win32 stream writer are not part of the shared headers, so
 // the part of them this override needs is declared here.
 
-// The engine's own boolean: one byte, handed back through the caller's buffer so the wrapper
-// behaves like the class it is.
-class hkBool
-{
-public:
-    hkBool(bool value) : m_bool(value ? 1 : 0)
-    {
-    }
-
-    hkBool(const hkBool& other) : m_bool(other.m_bool)
-    {
-    }
-
-    char m_bool;
-};
 
 // A stream writer that hands its bytes to a Win32 file handle.
 class hkWin32StreamWriter

@@ -19,6 +19,11 @@
 #include "shared/OwnedRef.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/ScatterEntry.h"
+#include "BSFixedString.h"
+#include "NiPointer.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "BSReadWriteLock.h"
+#include "shared/RefObject.h"
 
 // @f4 0x14067fe20
 namespace ns_BSFaceGenModelMap_lambda_3917b636_operator_call {
@@ -64,8 +69,6 @@ bool BSFaceGenModelMap_lambda_4b841932_operator_call(void* unused, Record** reco
 
 // @f4 0x14067fec0
 namespace ns_BSFaceGenModelMap_ctor {
-class BSFixedString;
-template <class T> class NiPointer;
 
 class BSReadWriteLock {
     uint32_t writerThread;
@@ -91,7 +94,6 @@ protected:
         : size(0), freeCount(0), lastFree(0), terminator(endEntry) {}
 };
 
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 template <class Key, class Value> class BSTDefaultScatterTable : BSTScatterTableKernel<Key, Value> {
     typedef BSTScatterTableEntry<Key, Value> Entry;
@@ -151,15 +153,6 @@ void BSFaceGenModelMap_dtor(Object* apArg1)
 
 // @f4 0x140680a20
 namespace ns_BSFaceGenModelMap_Remove {
-class BSReadWriteLock
-{
-public:
-    void LockForWrite() throw();     // LockForWrite
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct BSAutoWriteLock
 {
@@ -493,13 +486,6 @@ struct FixedString
     FixedString(const char* text) { BSFixedString_ctor_2(this, text); }
 };
 
-// Reference-counted object (NiRefObject layout).
-struct RefObject
-{
-    virtual ~RefObject();
-
-    long refCount;  // 0x08
-};
 
 // Counted pointer: copying takes a reference.
 struct RefPointer

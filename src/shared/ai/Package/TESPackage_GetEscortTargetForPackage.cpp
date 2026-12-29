@@ -5,9 +5,10 @@
 #include "TESForm.h"
 #include "Actor.h"
 #include "Setting.h"
+#include "shared/HandleManager.h"
+#include "shared/TESPackageData.h"
 
 class BGSKeyword;
-class HandleManager;
 class TESObjectCELL;
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>)
@@ -132,7 +133,6 @@ struct EscortContext
     bool bSkipExistingFollowers;     // 10
 };
 
-class TESPackageData;
 class PackageLocation;
 
 // src: PC_PDB_2019 (TESPackage: PackData at 20, pPackTarg at 40)

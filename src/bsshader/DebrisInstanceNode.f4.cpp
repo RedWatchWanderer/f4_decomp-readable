@@ -1,6 +1,7 @@
 // Functions of bsshader/DebrisInstanceNode in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x142834550
 namespace ns_NVFlex_DebrisInstanceNode_ctor_NiNode {
@@ -56,19 +57,6 @@ extern unsigned int BSCRC32_GenerateCRC_char_ForceCaseMode(unsigned int &aiCRC, 
 extern void BSCRC32_GenerateCRC(unsigned int &aiCRC, void const *__restrict apData, unsigned int aiByteCount, unsigned int aInitialValue);
 extern void *NiAVObject_operator_new(unsigned __int64 blocksize);
 
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  NiPointer() : m_pObject(0) {}
-  NiPointer(T *apObject) : m_pObject(apObject) {
-    if (m_pObject)
-      m_pObject->IncRefCount();
-  }
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-};
 
 class TextureSet : public NiRefObject {
 public:

@@ -20,6 +20,13 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/BSTSetKeyValuePolicy.h"
 #include "shared/VarType.h"
+#include "TESObjectREFR.h"
+#include "shared/EffectSetting.h"
+#include "BSTArray_inst.h"
+#include "shared/AlwaysMatchFunctor.h"
+#include "TESForm.h"
+#include "shared/HandleManager.h"
+#include "NiPointer.h"
 
 // @f4 0x1412ea6e0
 namespace ns_GameScript_CombatEventHandler_DropAllRunningData {
@@ -1239,7 +1246,6 @@ void CombatEventHandler::HandleChanged(unsigned __int64 aOldHandle, unsigned __i
 
 // @f4 0x1412ec5b0
 namespace ns_GameScript_FormPassesFilter_uint64 {
-class HandleManager;
 class TESObjectREFR;
 
 // src: RTTI (BSHandleRefObject: the reference count of a form; the low 10 bits hold the references)
@@ -1312,35 +1318,6 @@ class BSPointerHandle : public H
 {
 };
 
-// src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // The handle manager's table entry, 0x10 bytes: the entry's handle bits, then the object.
 struct BSHandleEntry
@@ -1880,18 +1857,6 @@ namespace GameScript
 namespace ns_GameScript_MagicEffectApplyFilterSet_RemoveFilter {
 // src: PC_PDB_2019 0x1412edb50
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    uint64_t pSourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-    uint8_t pad1B;
-    uint32_t pad1C;
-};
 
 struct MagicEffectApplyFilter {
     uint64_t hCasterFilter;
@@ -1987,8 +1952,6 @@ namespace ns_GameScript_MagicEffectApplyFilterSet_CheckFilterAndRemove {
 // src: PC_PDB_2019 0x1412edc80 (function name and parameters)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method, lambda parameter and capture names, and layouts of the stand-in types)
 
-class TESObjectREFR;
-class EffectSetting;
 
 namespace BSScript
 {
@@ -3844,8 +3807,6 @@ namespace GameScript
 
 typedef BSTHashMap<unsigned __int64, BSTSmartPointer<GameScript::Internal::HitRegistrationList>, BSTDefaultScatterTable> HitMap_t;
 
-class TESObjectREFR;
-class TESForm;
 class BGSProjectile;
 
 // The inner functor for the per-object HitFilterSet table (0x1412f3800 is
@@ -3922,7 +3883,6 @@ template void AddToMapAndCall<unsigned __int64, Internal::HitRegistrationList, l
 
 // @f4 0x1412f3dd0
 namespace ns_GameScript_AddToMapAndCall_MagicEffectApplyRegistrationList {
-class TESForm;
 
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& aruiCRC, unsigned __int64 auiData, uint32_t auiSeed);
@@ -3986,7 +3946,6 @@ const BSTSmartPointer<T, RefManager>& BSTSmartPointer<T, RefManager>::operator=(
     return *this;
 }
 
-struct BSTScatterTableDefaultKVStorage;
 template <class K>
 struct BSTScatterTableDefaultHashPolicy;
 template <class K, class V, class Storage>
@@ -3997,8 +3956,6 @@ struct BSTScatterTableEntry {
     V kValue;
     BSTScatterTableEntry* pNext;
 };
-template <class Entry>
-struct BSTScatterTableHeapAllocator;
 template <class K, class V, class Storage, class Hash, class Allocator, int N>
 struct BSTScatterTableTraits {
     typedef K key_type;
@@ -4650,7 +4607,6 @@ public:
     }
 };
 
-class TESForm;
 
 // Removes every tuple whose key is akKey; abFast swaps the last element in instead of keeping the order.
 void BSTArray_ConditionalRemove_lambda_378afe6a(BSTArray<BSTTuple<TESForm*, uint64_t> >& arArray, TESForm* const& arKey, bool abFast)
@@ -4732,7 +4688,6 @@ public:
     }
 };
 
-class TESForm;
 
 namespace BSContainer
 {
@@ -5174,8 +5129,6 @@ public:
     void ConditionalRemove(F& aFunctor, bool abRemoveFast);
 };
 
-class TESObjectREFR;
-class EffectSetting;
 
 namespace BSScript
 {
@@ -5273,13 +5226,6 @@ struct RemoveFunctor
     }
 };
 
-struct BSTArrayHeapAllocator
-{
-    void* pData;
-    uint32_t uiCapacity;
-
-    void* QBuffer() { return pData; }
-};
 
 template <class T>
 class LocalBSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -5633,20 +5579,6 @@ public:
 }
 typedef BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> ObjectPtr;
 
-// src: PC_PDB_2019 (BSTArray<T, Allocator>: the allocator's block first, then the count)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    ~BSTArray()
-    {
-        if (Allocator::QBuffer())
-        {
-            Allocator::Deallocate();
-            size = 0;
-        }
-    }
-};
 
 namespace GameScript
 {
@@ -6321,7 +6253,6 @@ struct Owner {
     RegMap map;
 };
 
-struct AlwaysMatchFunctor {};
 
 struct Lambda {
     const uint64_t* pKey;
@@ -7525,7 +7456,6 @@ template void HandleChangedMap<RegListPtr>(unsigned __int64 aOldHandle, unsigned
 namespace ns_GameScript_LoadMap_HitFilterSet {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class TESForm;
 
 namespace BSStorageDefs {
 enum ErrorCode { kSuccess = 0 };
@@ -7854,7 +7784,6 @@ bool GameScript_LoadMap_HitFilterSet(FilterSetMap& aMapToLoad, const LoadKeyFunc
 namespace ns_GameScript_LoadMap_MagicEffectApplyFilterSet {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class TESForm;
 
 namespace BSStorageDefs {
 enum ErrorCode { kSuccess = 0 };
@@ -8184,7 +8113,6 @@ namespace ns_GameScript_LoadMap_HitRegistrationList {
 
 class BSStorage;
 
-class TESForm;
 
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& aruiCRC, unsigned __int64 auiData, uint32_t auiSeed);
@@ -8253,7 +8181,6 @@ const BSTSmartPointer<T, RefManager>& BSTSmartPointer<T, RefManager>::operator=(
     return *this;
 }
 
-struct BSTScatterTableDefaultKVStorage;
 template <class K>
 struct BSTScatterTableDefaultHashPolicy;
 template <class K, class V, class Storage>
@@ -8264,8 +8191,6 @@ struct BSTScatterTableEntry {
     V kValue;
     BSTScatterTableEntry* pNext;
 };
-template <class Entry>
-struct BSTScatterTableHeapAllocator;
 template <class K, class V, class Storage, class Hash, class Allocator, int N>
 struct BSTScatterTableTraits {
     typedef K key_type;
@@ -8591,7 +8516,6 @@ bool GameScript_LoadMap_HitRegistrationList(BSTHashMap<unsigned __int64, ListPtr
 namespace ns_GameScript_LoadMap_MagicEffectApplyRegistrationList {
 class BSStorage;
 
-class TESForm;
 
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& aruiCRC, unsigned __int64 auiData, uint32_t auiSeed);
@@ -8660,7 +8584,6 @@ const BSTSmartPointer<T, RefManager>& BSTSmartPointer<T, RefManager>::operator=(
     return *this;
 }
 
-struct BSTScatterTableDefaultKVStorage;
 template <class K>
 struct BSTScatterTableDefaultHashPolicy;
 template <class K, class V, class Storage>
@@ -8671,8 +8594,6 @@ struct BSTScatterTableEntry {
     V kValue;
     BSTScatterTableEntry* pNext;
 };
-template <class Entry>
-struct BSTScatterTableHeapAllocator;
 template <class K, class V, class Storage, class Hash, class Allocator, int N>
 struct BSTScatterTableTraits {
     typedef K key_type;

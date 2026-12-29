@@ -1,5 +1,6 @@
 // Functions of Havok/physics/physics/classes/reflections/hknpVehicleDefaultBrakeReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "havok_base.h"
 
 // @f4 0x141e08580
 namespace ns_hknpVehicleDefaultBrake_scalar_deleting_dtor {
@@ -76,11 +77,6 @@ struct Element
     uint8_t unk00[0xc];
 };
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {

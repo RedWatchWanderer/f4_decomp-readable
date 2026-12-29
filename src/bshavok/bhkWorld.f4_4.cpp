@@ -1,19 +1,13 @@
 // Functions of bshavok/bhkWorld in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTAlignedHeapArrayAllocatorBase.h"
 
 // @f4 0x141d78870
 namespace ns_bhkCharRigidBodyManager_ThreadLocalCharRBDeferredCmds_dtor {
 // Destroys the three deferred-command arrays of one thread: each array gives its block back to its allocator, then
 // its base and its allocator are destroyed (the last of them called in tail position).
 
-// The heap block of a BSTArray over a 16-byte aligned allocator.  src: PDB 1.10.155 (type and member layout)
-class BSTAlignedHeapArrayAllocatorBase
-{
-public:
-    void*    pBuffer;
-    uint32_t iAllocSize;
-};
 
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(BSTAlignedHeapArrayAllocatorBase* allocator);   // BSTAlignedHeapArrayAllocatorBase::Deallocate (src: PDB 1.10.155)
 void BSTAlignedHeapArrayAllocatorBase_dtor(BSTAlignedHeapArrayAllocatorBase* allocator);   // its destructor (src: PDB 1.10.155)

@@ -23,6 +23,15 @@
 #include "shared/IMenu.h"
 #include "shared/NiRect.h"
 #include "shared/SWFToCodeFunctionHandler.h"
+#include "shared/BSTValueRequestEvent.h"
+#include "shared/BSTOptional.h"
+#include "shared/BSGFxShaderFXTarget.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "TESObjectREFR.h"
+#include "NiObjectNET.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
+#include "shared/BSGFxDisplayObject.h"
 
 // @f4 0x141278970
 namespace ns_HUDMenu_ctor {
@@ -86,14 +95,6 @@ public:
     float b;
 };
 
-// A display object drawn with the game's shader effects.  src: PC_PDB_2019 (class name)
-class BSGFxShaderFXTarget {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void CreateAndSetFiltersToHUD(HUDColorTypes type, float alpha);
-    void EnableShadedBackground(BackgroundColorTypes type, float alpha);
-    void EnableShadedBackground(const NiColor& color, float alpha);
-};
 
 // A movie object the game holds.  src: PC_PDB_2019 (class name)
 class BSGFxObject {
@@ -198,12 +199,6 @@ public:
     uint8_t pad90[0x50];
 };
 
-// A receiver of one kind of event.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
@@ -600,13 +595,6 @@ public:
     uint32_t saved;
 };
 
-// The Scaleform callback side of a menu.  src: PC_PDB_2019 (class name and virtual order)
-class SWFToCodeFunctionHandler {
-public:
-    virtual ~SWFToCodeFunctionHandler();
-    virtual void Call(void* params);
-    virtual void MapCodeObjectFunctions();
-};
 
 // A menu.  src: PC_PDB_2019 (class name and virtual order)
 class IMenu : public SWFToCodeFunctionHandler {
@@ -837,7 +825,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-class DynamicMemoryManagementPol;
 // The engine's string.  src: PC_PDB_2019 (class name and layout)
 template <class C, int N, class Policy>
 class BSStringT {
@@ -910,11 +897,6 @@ void HUDMenu::Call(const Scaleform::GFx::FunctionHandler::Params& params)
 
 // @f4 0x141279470
 namespace ns_HUDMenu_InitializeHUD {
-class BSFixedString
-{
-public:
-    const char* data;
-};
 
 struct PickRefStateChangedEvent
 {
@@ -1025,7 +1007,6 @@ public:
     static void OnBeginFastTravel();
 };
 
-class TESObjectREFR;
 template <unsigned int A = 21, unsigned int B = 5>
 class BSUntypedPointerHandle
 {
@@ -1111,7 +1092,6 @@ public:
     operator bool() const { return m_pObject != 0; }
 };
 
-class BSTArrayHeapAllocator;
 
 template <class T, class Alloc = BSTArrayHeapAllocator>
 class BSTArray
@@ -1261,14 +1241,7 @@ public:
     int32_t eType;
 };
 
-class IMenu {};
 
-class SWFToCodeFunctionHandler
-{
-public:
-    virtual ~SWFToCodeFunctionHandler();
-    uint64_t unk08;
-};
 
 class BSInputEventUser
 {
@@ -1486,13 +1459,6 @@ private:
 };
 
 
-// src: PDB 1.10.155 (the slots NiObject adds, by their offset)
-// src: PDB 1.10.155 (base)
-class NiObjectNET : public NiObject
-{
-public:
-    uint8_t unknown010[0x18];
-};
 
 
 class NiCamera;
@@ -1563,42 +1529,6 @@ public:
     virtual void DetachChild(NiAVObject* apChild);
 };
 
-// src: PDB 1.10.155 (member, the conversion, operator->, operator*, operator=, Acquire, Release and their parameters)
-template <class T>
-class NiPointer
-{
-public:
-    // takes a reference to the new object before it lets go of the old one
-    NiPointer& operator=(const NiPointer& arPtr)
-    {
-        if (m_pObject != arPtr.m_pObject)
-        {
-            T* previous = m_pObject;
-            m_pObject = Acquire(arPtr.m_pObject);
-            Release(previous);
-        }
-        return *this;
-    }
-
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (the array's layout: the allocator's block, then the element count; operator[])
 template <class T, class Storage>
@@ -2131,7 +2061,6 @@ private:
 class BSAnimationGraphChannel;
 class BSAnimationGraphManager;
 class BShkbAnimationGraph;
-class NiAVObject;
 template <class TArrElem> class BSScrapArray;
 template <class TSmartVal, template <class> class TSmartRef> class BSTSmartPointer;
 template <class TRefObj> struct BSTSmartPointerIntrusiveRefCount;
@@ -2372,12 +2301,6 @@ void PowerArmorGeometry::UpdateAmmoCount()
 namespace ns_PowerArmorGeometry_RequestPowerArmorGeometry {
 class NiNode;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 namespace BSModelDB
 {
@@ -2684,13 +2607,6 @@ enum BSEventNotifyControl {
     kContinue = 0,
 };
 
-// A receiver of one event type.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 // The HUD colours.  src: modding community (CommonLibF4)
 enum HUDColorTypes {
@@ -3076,8 +2992,6 @@ class MemoryManager { protected: static void UpdateInitState(char*,unsigned*); p
 extern MemoryManager MemoryManager_Instance_cbuffer; extern unsigned MemoryManager_Instance_uiinitFence;
 inline MemoryManager& MemoryManager::Get() { if(MemoryManager_Instance_uiinitFence != 2) UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer),&MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer; }
 namespace Scaleform { namespace GFx { class Value {}; } }
-class BSGFxDisplayObject { public: virtual ~BSGFxDisplayObject(); char objectState[72]; };
-template<class E> class BSTEventSink { public: virtual ~BSTEventSink(); };
 struct ApplyColorUpdateEvent;
 class BSTValueEventSink_DirectionalHitIndicatorResultEvent { public: BSTValueEventSink_DirectionalHitIndicatorResultEvent(); char eventState[56]; };
 class HUDComponentBase : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
@@ -3129,8 +3043,6 @@ class MemoryManager { protected: static void UpdateInitState(char*,unsigned*); p
 extern MemoryManager MemoryManager_Instance_cbuffer; extern unsigned MemoryManager_Instance_uiinitFence;
 inline MemoryManager& MemoryManager::Get() { if(MemoryManager_Instance_uiinitFence != 2) UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer),&MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer; }
 namespace Scaleform { namespace GFx { class Value {}; } }
-class BSGFxDisplayObject { public: virtual ~BSGFxDisplayObject(); char objectState[72]; };
-template<class E> class BSTEventSink { public: virtual ~BSTEventSink(); };
 struct ApplyColorUpdateEvent;
 class BSTValueEventSink_ExplosiveIndicatorResultEvent { public: BSTValueEventSink_ExplosiveIndicatorResultEvent(); char eventState[56]; };
 class HUDComponentBase : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
@@ -3182,8 +3094,6 @@ class MemoryManager { protected: static void UpdateInitState(char*,unsigned*); p
 extern MemoryManager MemoryManager_Instance_cbuffer; extern unsigned MemoryManager_Instance_uiinitFence;
 inline MemoryManager& MemoryManager::Get() { if(MemoryManager_Instance_uiinitFence != 2) UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer),&MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer; }
 namespace Scaleform { namespace GFx { class Value {}; } }
-class BSGFxDisplayObject { public: virtual ~BSGFxDisplayObject(); char objectState[72]; };
-template<class E> class BSTEventSink { public: virtual ~BSTEventSink(); };
 struct ApplyColorUpdateEvent;
 struct LocationQueue { void* first; void** tail; void* entries[4]; unsigned count;
     LocationQueue(): first(0),tail(&first) { for(unsigned i=0;i<4;++i) entries[i]=0; count=0; }
@@ -3281,12 +3191,6 @@ struct RequestHUDModesEvent;
 class HUDDataBase;
 enum BSEventNotifyControl { kContinue, kStop };
 
-template <class Event> class BSTEventSource;
-template <class Event> class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const Event&, BSTEventSource<Event>*) = 0;
-};
 
 class BSGFxShaderFXTarget : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
 public:
@@ -3376,13 +3280,6 @@ private:
     unsigned char handlerState[8];
 };
 
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser();
-
-private:
-    unsigned char inputState[8];
-};
 
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
     unsigned char beforeShaderTargets[0x50];
@@ -3426,12 +3323,6 @@ namespace BSTGlobalEvent {
 }
 struct PowerArmorLightData;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -3502,12 +3393,6 @@ namespace BSTGlobalEvent {
 }
 struct RequestHUDModesEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -3577,14 +3462,7 @@ namespace BSTGlobalEvent {
     template <class T> class EventSource;
 }
 class PipboyLightEvent;
-template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -3648,63 +3526,10 @@ namespace ns_BSTValueEventSink_DirectionalHitIndicatorResultEvent_dtor {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
-// Holds a spin lock for its lifetime.  src: modding community (CommonLibF4)
-struct BSAutoLock {
-    explicit BSAutoLock(BSSpinLock& spinLock) : lock(&spinLock) { BSSpinLock_Lock(lock, 0); }
-    ~BSAutoLock()
-    {
-        if (lock) {
-            lock->Unlock();
-        }
-    }
 
-    BSSpinLock* lock;
-};
-
-// A value that may be absent.  src: modding community (Buffout 4 PDB)
-template <class T>
-struct BSTOptional {
-    BSTOptional() : hasValue(false) {}
-    ~BSTOptional() { Reset(); }
-
-    bool operator==(const T& other) const { return HasValue() && GetValue() == other; }
-    bool HasValue() const { return hasValue; }
-
-    BSTOptional& operator=(T& other)
-    {
-        if (HasValue()) {
-            GetValue() = other;
-        } else {
-            new (storage) T(other);
-            hasValue = true;
-        }
-        return *this;
-    }
-
-    // Destroys the value, if any.  src: modding community (CommonLibF4)
-    void Reset()
-    {
-        if (hasValue) {
-            GetValue().~T();
-            hasValue = false;
-        }
-    }
-
-    T& GetValue() { return *reinterpret_cast<T*>(storage); }
-    const T& GetValue() const { return *reinterpret_cast<const T*>(storage); }
-
-    // The value's storage (a T only while hasValue is set).  src: reasoned
-    union {
-        uint8_t storage[sizeof(T)];
-        void* alignment;
-    };
-    bool hasValue;
-};
 
 // src: modding community (Buffout 4 PDB)
 class DirectionalHitIndicatorResultEvent;
-template <class Event>
-struct BSTValueRequestEvent;
 
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
@@ -3814,63 +3639,10 @@ namespace ns_BSTValueEventSink_ExplosiveIndicatorResultEvent_dtor {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
-// Holds a spin lock for its lifetime.  src: modding community (CommonLibF4)
-struct BSAutoLock {
-    explicit BSAutoLock(BSSpinLock& spinLock) : lock(&spinLock) { BSSpinLock_Lock(lock, 0); }
-    ~BSAutoLock()
-    {
-        if (lock) {
-            lock->Unlock();
-        }
-    }
 
-    BSSpinLock* lock;
-};
-
-// A value that may be absent.  src: modding community (Buffout 4 PDB)
-template <class T>
-struct BSTOptional {
-    BSTOptional() : hasValue(false) {}
-    ~BSTOptional() { Reset(); }
-
-    bool operator==(const T& other) const { return HasValue() && GetValue() == other; }
-    bool HasValue() const { return hasValue; }
-
-    BSTOptional& operator=(T& other)
-    {
-        if (HasValue()) {
-            GetValue() = other;
-        } else {
-            new (storage) T(other);
-            hasValue = true;
-        }
-        return *this;
-    }
-
-    // Destroys the value, if any.  src: modding community (CommonLibF4)
-    void Reset()
-    {
-        if (hasValue) {
-            GetValue().~T();
-            hasValue = false;
-        }
-    }
-
-    T& GetValue() { return *reinterpret_cast<T*>(storage); }
-    const T& GetValue() const { return *reinterpret_cast<const T*>(storage); }
-
-    // The value's storage (a T only while hasValue is set).  src: reasoned
-    union {
-        uint8_t storage[sizeof(T)];
-        void* alignment;
-    };
-    bool hasValue;
-};
 
 // src: modding community (Buffout 4 PDB)
 class ExplosiveIndicatorResultEvent;
-template <class Event>
-struct BSTValueRequestEvent;
 
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
@@ -4034,11 +3806,6 @@ enum CopyEventDataAction {
     kCopyEventData_ClearEvent = 2
 };
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 template <class Event>
 class BSTValueEventSink : public BSTEventSink<Event> {
@@ -4127,11 +3894,6 @@ enum CopyEventDataAction {
     kCopyEventData_ClearEvent = 2
 };
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 template <class Event>
 class BSTValueEventSink : public BSTEventSink<Event> {

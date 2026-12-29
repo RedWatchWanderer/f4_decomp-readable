@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include <io.h>
 #include "shared/BSEventFlag.h"
+#include "shared/BSTAtomicValue.h"
 
 // @f4 0x141b503d0
 namespace ns_BSJobs_JobList_AddJob {
@@ -236,15 +237,6 @@ public:
     uint32_t uiOldContext;
 };
 
-template <class T>
-class BSTAtomicValue
-{
-public:
-    BSTAtomicValue() : value(0) {}
-    BSTAtomicValue& operator=(T aValue) { value = aValue; return *this; }
-
-    T value;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -273,7 +265,6 @@ public:
     uint32_t GetSize() const { return size; }
 };
 
-class BSEventFlag;
 extern char BSJobs_JobListLocal_Nop;
 extern char BSJobs_JobListLocal_JOB_SIGNAL;
 extern char BSJobs_JobListLocal_JOB_SYNCHRONIZE;
@@ -409,7 +400,6 @@ public:
     uint32_t GetSize() const { return size; }
 };
 
-class BSEventFlag;
 extern char BSJobs_JobListLocal_Nop;
 extern char BSJobs_JobListLocal_JOB_LIST_DONE;
 
@@ -693,12 +683,6 @@ public:
     iterator back() { return iterator(size == 0 ? 0 : static_cast<T*>(data) + (size - 1)); }
 };
 
-template <class T>
-class BSTAtomicValue
-{
-public:
-    T value;
-};
 
 namespace BSJobs {
 

@@ -7,6 +7,11 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include <new>
+#include "MemoryManager.h"
+#include "NiAVObject.h"
+#include "NiPoint2.h"
+#include "NiPointer.h"
+#include "NiObjectNET.h"
 
 // @f4 0x140396450
 namespace ns_ImageSpaceModifierInstanceForm_dtor {
@@ -79,7 +84,6 @@ ImageSpaceModifierInstanceForm::~ImageSpaceModifierInstanceForm()
 
 // @f4 0x140396840
 namespace ns_ImageSpaceModifierInstanceForm_Trigger_TESImageSpaceModifier {
-class MemoryManager;
 extern void MemoryManager_UpdateInitState(char*, unsigned*);
 extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -96,7 +100,6 @@ static inline void* Allocate(size_t size) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     return MemoryManager_Allocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), size, 0, false);
 }
-class NiAVObject;
 class TESImageSpaceModifier;
 class ImageSpaceModifierInstance {
 public:
@@ -176,7 +179,6 @@ ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::Trigger(
 
 // @f4 0x140396a70
 namespace ns_ImageSpaceModifierInstanceForm_TriggerIfNotActive {
-class MemoryManager;
 extern void MemoryManager_UpdateInitState(char*, unsigned*);
 extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -193,7 +195,6 @@ static __forceinline void* Allocate(size_t size) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     return MemoryManager_Allocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), size, 0, false);
 }
-class NiAVObject;
 class TESImageSpaceModifier;
 class ImageSpaceModifierInstanceForm;
 class ImageSpaceModifierInstance {
@@ -325,7 +326,6 @@ ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::TriggerIfNotActi
 
 // @f4 0x1403979a0
 namespace ns_ImageSpaceModifierInstanceRB_ctor {
-class NiPoint2 { public: float x, y; };
 class NiNode;
 class NiTimeController;
 class NiExtraDataContainer;
@@ -343,27 +343,7 @@ private:
     long refCount;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* object) : ptr(object)
-    {
-        if (ptr)
-            ptr->IncRefCount();
-    }
-    ~NiPointer();
 
-private:
-    T* ptr;
-};
-
-class NiObjectNET : public NiObject
-{
-    const char* name;
-    NiPointer<NiTimeController> controllers;
-    NiExtraDataContainer* extra;
-};
 
 class NiAVObject : public NiObjectNET
 {
@@ -462,8 +442,7 @@ namespace ns_ImageSpaceModifierInstanceRB_Trigger_NiAVObject {
 extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Allocator MemoryManager_Instance_cbuffer;
 inline void* Allocate(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,0,false);}
 extern __declspec(thread) unsigned etMemContextS;struct MemoryContext{unsigned old;MemoryContext(unsigned n):old(etMemContextS){etMemContextS=n;}~MemoryContext(){etMemContextS=old;}};
-class NiPoint2{public:float x,y;NiPoint2():x(0),y(0){}};class NiAVObject;
-class ImageSpaceModifierInstanceRB{public:virtual void Delete(unsigned);virtual void Release();long refs;unsigned unk0c;unsigned long long unk10;unsigned long long unk18;unsigned long long unk20;unsigned long long unk28;unsigned long long unk30;unsigned long long unk38;unsigned long long unk40;unsigned long long unk48;unsigned long long unk50;unsigned long long unk58;unsigned long long unk60;unsigned long long unk68;unsigned long long unk70;unsigned long long unk78;
+class NiPoint2{public:float x,y;NiPoint2():x(0),y(0){}};class ImageSpaceModifierInstanceRB{public:virtual void Delete(unsigned);virtual void Release();long refs;unsigned unk0c;unsigned long long unk10;unsigned long long unk18;unsigned long long unk20;unsigned long long unk28;unsigned long long unk30;unsigned long long unk38;unsigned long long unk40;unsigned long long unk48;unsigned long long unk50;unsigned long long unk58;unsigned long long unk60;unsigned long long unk68;unsigned long long unk70;unsigned long long unk78;
 ImageSpaceModifierInstanceRB(float,NiAVObject*,float,float,float,float,float,const NiPoint2&);static void* operator new(size_t n){return Allocate(n);}static ImageSpaceModifierInstanceRB* Trigger(float,float,float,float,float,NiAVObject*,float);
 void Add(){_InterlockedIncrement(&refs);}void Drop(){if(!_InterlockedDecrement(&refs))Release();}};
 struct Smart{ImageSpaceModifierInstanceRB* ptr;Smart(){}Smart(ImageSpaceModifierInstanceRB* p):ptr(p){if(p){p->Add();ptr=p;}}};

@@ -7,6 +7,11 @@
 #include <math.h>
 #include <functional>
 #include "shared/IPipboyThrottledValue.h"
+#include "BSPointerHandle.h"
+#include "BSHandleRefObject.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x140c25940
 namespace ns_PipboyMapData_UpdatePlayerMarkerRotation {
@@ -121,29 +126,7 @@ public:
     uint32_t m_handle;          // 00
 };
 
-// src: PC_PDB_2019 0x140c26200 (BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle
-{
-};
 
-// src: symbol map (BSHandleRefObject)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits count them)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-
-    long m_uiRefCount;          // 08
-};
 
 // src: symbol map (TESForm)
 class TESForm
@@ -297,10 +280,7 @@ public:
     BSTHashMap<BSFixedString, PipboyValue*> MemberMap;  // 18
 };
 
-struct BSTScatterTableDefaultKVStorage;
 template <class Key> struct BSTScatterTableDefaultHashPolicy;
-template <class Key, class Value, class Storage> struct BSTScatterTableEntry;
-template <class Entry> struct BSTScatterTableHeapAllocator;
 template <class Key, class Value, class Storage, class Policy, class Allocator, int N>
 struct BSTScatterTableTraits;
 

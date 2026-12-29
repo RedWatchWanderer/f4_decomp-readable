@@ -2,13 +2,13 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141e06f30
 namespace ns_hknpRefWorldCinfo_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141e06f30 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-class hkFinishLoadedObjectFlag { public: int unk00; };
 
 class hkReferencedObject
 {

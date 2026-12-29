@@ -5,28 +5,16 @@
 #include "MagicTarget.h"
 #include "Setting.h"
 #include "TESObjectREFR.h"
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
+#include "BSTSingletonImplicit.h"
 
 class ActorMover;
 class BGSAction;
 class ExtraDataList;
 class TESClass;
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject) {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
 
-    T* m_pObject;
-};
-
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -117,11 +105,6 @@ public:
     bool pObjectInitArray[394];
 };
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 // src: PC_PDB_2019 (TESActorBase)
 class TESActorBase {

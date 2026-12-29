@@ -6,6 +6,8 @@
 #include "NiObject.h"
 #include "Setting.h"
 #include <xmmintrin.h>
+#include "shared/NiBinaryStream.h"
+#include "NiExtraData.h"
 
 // @f4 0x141bd0330
 namespace ns_NiBooleanExtraData_CopyMembers {
@@ -42,28 +44,7 @@ namespace ns_NiBooleanExtraData_LoadBinary {
 
 // Private stand-ins until include/ has the types.
 
-// Gamebryo's binary stream (layout after CommonLibF4 NiBinaryStream.h).
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual size_t DoRead(void* buffer, size_t bytes);           // src: CommonLibF4 NiBinaryStream.h, slot 05
-    virtual size_t DoWrite(const void* buffer, size_t bytes);    // src: CommonLibF4 NiBinaryStream.h, slot 06
 
-    // Reads the bytes and advances the stream's position by what was read.
-    void Read(void* buffer, size_t bytes) { absoluteCurrentPos += DoRead(buffer, bytes); }
-
-    // Writes the bytes and advances the stream's position by what was written.
-    void Write(const void* buffer, size_t bytes) { absoluteCurrentPos += DoWrite(buffer, bytes); }
-
-    size_t absoluteCurrentPos;   // src: CommonLibF4 NiBinaryStream.h
-};
-
-class BSFixedString;
 
 // Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
@@ -145,28 +126,7 @@ namespace ns_NiBooleanExtraData_SaveBinary {
 
 // Private stand-ins until include/ has the types.
 
-// Gamebryo's binary stream (layout after CommonLibF4 NiBinaryStream.h).
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual size_t DoRead(void* buffer, size_t bytes);           // src: CommonLibF4 NiBinaryStream.h, slot 05
-    virtual size_t DoWrite(const void* buffer, size_t bytes);    // src: CommonLibF4 NiBinaryStream.h, slot 06
 
-    // Reads the bytes and advances the stream's position by what was read.
-    void Read(void* buffer, size_t bytes) { absoluteCurrentPos += DoRead(buffer, bytes); }
-
-    // Writes the bytes and advances the stream's position by what was written.
-    void Write(const void* buffer, size_t bytes) { absoluteCurrentPos += DoWrite(buffer, bytes); }
-
-    size_t absoluteCurrentPos;   // src: CommonLibF4 NiBinaryStream.h
-};
-
-class BSFixedString;
 
 // Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
@@ -223,14 +183,6 @@ namespace ns_NiBooleanExtraData_IsEqual {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-// Private stand-ins until include/ has the types.
-// src: RTTI (NiObject)
-// src: RTTI (NiExtraData); name after CommonLibF4 NiExtraData.h
-class NiExtraData : public NiObject
-{
-public:
-    BSFixedString name;   // 010
-};
 
 // src: RTTI (NiBooleanExtraData); the field as the NIF format names it (src: nif.xml (NifTools), Boolean Data).
 class NiBooleanExtraData : public NiExtraData

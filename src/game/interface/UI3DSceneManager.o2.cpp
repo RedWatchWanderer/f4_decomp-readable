@@ -10,6 +10,8 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x1412b5fd0
 namespace ns_UI3DSceneManager_ctor {
@@ -88,36 +90,11 @@ UI3DSceneManager::UI3DSceneManager()
 
 // @f4 0x1412b7bf0
 namespace ns_BSTArray_NiPointer_ImageSpaceModifierInstance_BSTArrayHeapAllocator_Add {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class ImageSpaceModifierInstance : public NiRefObject {
 };
 
-// A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& other) : object(other.object)
-    {
-        T* pointer = other.object;
-        if (pointer) {
-            pointer->IncRefCount();
-        }
-        object = pointer;
-    }
-
-    T* object;
-};
 
 // BSTArray<NiPointer<ImageSpaceModifierInstance>, BSTArrayHeapAllocator>
 struct ImageSpaceModifierInstanceNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {

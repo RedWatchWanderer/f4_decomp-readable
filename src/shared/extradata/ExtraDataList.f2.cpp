@@ -101,7 +101,6 @@ void ExtraDataList::SetHealthPerc(float afHealthPerc) throw()
 
 // @f4 0x1400875f0
 namespace ns_ExtraDataList_SetCreatureAwakeSound {
-struct MemoryManager;
 struct ExtraDataList;
 
 // Sound settings a creature plays when it wakes up.

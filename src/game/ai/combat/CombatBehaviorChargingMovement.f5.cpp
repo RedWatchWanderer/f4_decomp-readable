@@ -24,6 +24,17 @@
 #include "BSPathingLocation.h"
 #include "NiPointer.h"
 #include "shared/CombatProblematicTargets.h"
+#include "BSPointerHandle.h"
+#include "BSFixedString.h"
+#include "shared/CombatBehaviorStack.h"
+#include "shared/CombatBehaviorEventSink.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/HandleManager.h"
+#include "shared/BSPointerHandleManagerInterface.h"
+#include "shared/CombatBehaviorAction.h"
+#include "shared/CombatBehaviorContext.h"
+#include "NiAVObject.h"
+#include "shared/CombatPathController.h"
 
 // @f4 0x1408467a0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -45,10 +56,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 template <class T>
 class NiPointer
 {
@@ -315,7 +322,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<Key, Value, Table<Key,
 {
 };
 
-class BSFixedString;
 class CombatDelegateBase;
 class CombatBehaviorTree;
 class CombatBehaviorThread;
@@ -389,13 +395,6 @@ public:
     CombatController* pCombatController;
 };
 
-class CombatBehaviorStack
-{
-public:
-    char* pBuffer;  // name inferred
-    unsigned uiCapacity;  // name inferred from buffer growth
-    unsigned uiUsed;  // name inferred from stack allocation
-};
 
 template <class T, class U>
 struct BSTTuple
@@ -465,10 +464,6 @@ class CombatBehaviorContextCloseMovement
     NiPointer<CombatTargetLocation> spTargetLocation;
 };
 
-template <class Owner, class Event>
-class CombatBehaviorEventSink
-{
-};
 class CombatActorHitEvent;
 class CombatMeleeAttackEvent;
 
@@ -588,10 +583,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 template <class T>
 class NiPointer
 {
@@ -859,7 +850,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<Key, Value, Table<Key,
 {
 };
 
-class BSFixedString;
 class CombatDelegateBase;
 class CombatBehaviorTree;
 class CombatBehaviorThread;
@@ -1009,10 +999,6 @@ class CombatBehaviorContextCloseMovement
     NiPointer<CombatTargetLocation> spTargetLocation;
 };
 
-template <class Owner, class Event>
-class CombatBehaviorEventSink
-{
-};
 class CombatActorHitEvent;
 class CombatMeleeAttackEvent;
 
@@ -1050,21 +1036,6 @@ public:
     T* pPtr;
 };
 
-// bspathfinding/bspathinglocation.h
-class BSPathingLocation
-{
-public:
-    BSPathingLocation();
-    ~BSPathingLocation();
-
-    NiPoint3 Location;                       // +00
-    const BSNavmeshInfo* pNavMesh;           // +10
-    const void* pNavMeshes;                  // +18
-    BSPathingCell* spCell;                   // +20
-    unsigned short usTriangle;               // +28
-    unsigned char uiFlags;                   // +2a
-    unsigned char uiClientData;              // +2b
-};
 
 class BSPathingStart
 {
@@ -1084,14 +1055,6 @@ public:
     float fNormalizedSpeedAtGoal;            // +48
 };
 
-class BSPathingRequest : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~BSPathingRequest();
-
-    BSPathingStart Start;                    // +10
-    BSPathingGoal Goal;                      // +48
-};
 
 class BSPathing
 {
@@ -1464,7 +1427,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<Key, Value, Table<Key,
 {
 };
 
-class BSFixedString;
 class CombatDelegateBase;
 class CombatBehaviorTree;
 class CombatBehaviorThread;
@@ -2092,44 +2054,7 @@ namespace ns_CombatBehaviorSideswipe_Update {
 // (the unreachable distance of its destination is then recorded on the combat state) or when the
 // path is no longer moving the actor close enough to its target.
 
-// gamebryo/corelibs/nimain/nirefobject.h
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    // src: PC_PDB_2019 0x1400118f0 (NiRefObject::DecRefCount returns the new count)
-    unsigned int DecRefCount()
-    {
-        const unsigned int uiCount =
-            static_cast<unsigned int>(_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-        if (uiCount == 0)
-            DeleteThis();
-        return uiCount;
-    }
-
-    unsigned int m_uiRefCount;
-};
-
-// The handled objects keep the free-list bits of their handle in the low bits of the count.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    unsigned int DecRefCount()
-    {
-        const unsigned int uiCount =
-            static_cast<unsigned int>(_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-        if ((uiCount & 0x3ff) == 0)
-            DeleteThis();
-        return uiCount;
-    }
-};
 
 // src: PC_PDB_2019 NiPointer<Actor>  (gamebryo/corelibs/nimain/nismartpointer.h)
 template <class T>
@@ -2187,21 +2112,8 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle() { }
-    BSPointerHandle(const BSPointerHandle& arHandle) : H(arHandle) { }
-    BSPointerHandle& operator=(const BSPointerHandle& arHandle)
-    {
-        H::operator=(arHandle);
-        return *this;
-    }
-};
 
 class Actor;
-class HandleManager;
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
@@ -2210,16 +2122,8 @@ typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 // behaviour step stays private to that action.
 __declspec(noalias) bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const ActorHandle& arHandle, NiPointer<Actor>& arspOut);
 
-template <class T, class M>
-class BSPointerHandleManagerInterface
-{
-public:
-    static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle,
-                                NiPointer<T>& arspOut);
-};
 
 // src: PC_PDB_2019 BGSWorldLocation  (shared/tesforms/world/bgsworldlocation.h)
-class BSPathingLocation;
 class TESForm;
 
 class BGSWorldLocation
@@ -2335,13 +2239,6 @@ public:
     unsigned int eSearchState;                               // +0x018
 };
 
-class BSPathingLocation
-{
-public:
-    NiPoint3 Point;
-    unsigned int uiFlags;
-    unsigned long long uiTarget;
-};
 
 class BSPathingRequest
 {
@@ -2419,17 +2316,8 @@ class CombatTrackTargetAimController;
 class CombatActorHitEvent;
 class CombatMeleeAttackEvent;
 class CombatNonSupportContactEvent;
-class CombatBehaviorAction;
 
-template <class TContext>
-class CombatBehaviorContext
-{
-};
 
-template <class TSink, class TEvent>
-class CombatBehaviorEventSink
-{
-};
 
 class AITimeStamp
 {
@@ -2705,7 +2593,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool
@@ -2727,7 +2614,6 @@ public:
   }
 };
 class BGSKeyword;
-class NiAVObject;
 class bhkNPCollisionObject;
 class BGSWorldLocation {
 public:
@@ -2943,7 +2829,6 @@ public:
   float GetSpeed() const { return fSpeed; }
   void SetSpeed(float f) { fSpeed = f; }
 };
-class CombatPathController;
 class CombatPath : public NiRefObject {
 public:
   virtual unsigned GetObjectType() const;
@@ -3230,7 +3115,6 @@ public:
   float GetSpeed() const { return fSpeed; }
   void SetSpeed(float f) { fSpeed = f; }
 };
-class CombatPathController;
 class CombatPath : public NiRefObject {
 public:
   virtual unsigned GetObjectType() const;

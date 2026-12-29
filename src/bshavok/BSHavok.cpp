@@ -13,6 +13,11 @@
 #include "shared/InstancePool.h"
 #include "shared/PoolState.h"
 #include "shared/RefCountedBlock.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/NoOpFunctor.h"
+#include "shared/HashTable.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x141dbacf0
 namespace ns_BSHavok_InitSDM {
@@ -140,7 +145,6 @@ struct BSTTuple
     T2 Second;
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 
 template <class K>
 struct BSTScatterTableDefaultHashPolicy {};
@@ -403,7 +407,6 @@ struct HandleEntry {
     HandlePair pair;
     HandleEntry* next;
 };
-struct NoOpFunctor {};
 
 class HandleKernel {
 public:
@@ -1050,13 +1053,6 @@ struct HashEntry
     HashEntry* next;
 };
 
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-};
 
 // Finds an unused entry by scanning the table backwards from its free cursor; returns it, or null when none are free.
 HashEntry* BSTScatterTableKernel_GetNewEntry_BSThread(HashTable* table, HashEntry* entries)
@@ -1443,15 +1439,9 @@ struct BSTTuple
     B second;
 };
 
-struct BSTScatterTableDefaultKVStorage;
 template <class T> struct BSTScatterTableDefaultHashPolicy;
-template <class T, class V, class S> struct BSTScatterTableEntry;
 template <class T, class V, int N, class H> struct BSTStaticHashMapBase;
 
-struct NoOpPreviousValueFunctor
-{
-    char unused;
-};
 
 struct BSThreadValue
 {

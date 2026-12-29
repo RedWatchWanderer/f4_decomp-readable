@@ -10,6 +10,10 @@
 #include "shared/ScriptVirtualMachine.h"
 #include "shared/VMRefHandle.h"
 #include "BSFixedString.h"
+#include "BSHandleRefObject.h"
+#include "shared/HandleManager.h"
+#include "TESForm.h"
+#include "Actor.h"
 
 // @f4 0x1413ea350
 namespace ns_GameScript_mem_Faction_SendAssaultAlarm {
@@ -23,18 +27,6 @@ public:
     void* pData;
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 class Actor;
 class AIProcess
@@ -70,7 +62,6 @@ public:
 
 template <int A, int B> class BSUntypedPointerHandle { public: unsigned int uiHandle; };
 template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public H {};
-class HandleManager;
 template <class T, class M> class BSPointerHandleManagerInterface
 {
 public:
@@ -224,18 +215,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return MemoryManager_Instance_cbuffer;
 }
 
-// src: PC_PDB_2019 (TESForm, only what is used here)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned int GetFormID() const { return uiFormID; }
-
-    void* pSourceFiles;         // 08
-    unsigned int uiFormFlags;   // 10
-    unsigned int uiFormID;      // 14
-};
 
 // src: PC_PDB_2019 (TESFaction, a TESForm)
 class TESFaction : public TESForm
@@ -650,15 +629,7 @@ ScriptNativeFunction3* ScriptNativeFunction3::BSScript_NativeFunction3_TESFactio
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESFaction_0_BGSTESFactionBindings {
 // src: PC_PDB_2019 0x1413ec980
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -674,7 +645,6 @@ public:
     T* p;
 };
 
-class Actor;
 class ActorValueInfo;
 class BGSComponent;
 class BGSEncounterZone;
@@ -688,7 +658,6 @@ class BGSSoundDescriptorForm;
 class IngredientItem;
 class SpellItem;
 class TESFaction;
-class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
@@ -1108,15 +1077,7 @@ template bool NativeFunction0<TESFaction, unsigned int>::StubHandler<unsigned in
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESFaction_Actor {
 // src: PC_PDB_2019 0x1413eca40
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -1132,7 +1093,6 @@ public:
     T* p;
 };
 
-class Actor;
 class ActorValueInfo;
 class BGSComponent;
 class BGSEncounterZone;
@@ -1146,7 +1106,6 @@ class BGSSoundDescriptorForm;
 class IngredientItem;
 class SpellItem;
 class TESFaction;
-class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
@@ -1566,11 +1525,6 @@ template bool NativeFunction1<TESFaction, unsigned int, Actor *>::StubHandler<un
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESFaction_bool_0_BGSTESFactionBindings_2 {
 // src: PC_PDB_2019 0x1413ed240
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 
 template <class T>
@@ -1587,7 +1541,6 @@ public:
     T* p;
 };
 
-class Actor;
 class ActorValueInfo;
 class BGSComponent;
 class BGSEncounterZone;
@@ -1601,7 +1554,6 @@ class BGSSoundDescriptorForm;
 class IngredientItem;
 class SpellItem;
 class TESFaction;
-class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;

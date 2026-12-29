@@ -70,19 +70,6 @@ Object* bnet_Url_ctor(Object* apThis, Arg1* apArg1)
 // @f4 0x1426841f0
 namespace ns_bnet_Url_ctor_2 {
 
-// The growing part of the string. Only this has a destructor, so only this is undone when a
-// constructor fails.
-struct TextBuffer
-{
-    TextBuffer() : first(0), last(0), end(0) {}
-    ~TextBuffer();
-
-    void Clear() { last = first; }
-
-    char* first;
-    char* last;
-    char* end;
-};
 
 struct DynFixedString
 {
@@ -122,19 +109,6 @@ UrlRecord::UrlRecord(const UrlRecord& other)
 // @f4 0x142684270
 namespace ns_bnet_Url_ctor_char {
 
-// The growing part of the string. Only this has a destructor, so only this is undone when a
-// constructor fails.
-struct TextBuffer
-{
-    TextBuffer() : first(0), last(0), end(0) {}
-    ~TextBuffer();
-
-    void Clear() { last = first; }
-
-    char* first;
-    char* last;
-    char* end;
-};
 
 struct Body;
 void bnet_impl_detail_FixedString_Append_char_4000_0(Body* a_object);

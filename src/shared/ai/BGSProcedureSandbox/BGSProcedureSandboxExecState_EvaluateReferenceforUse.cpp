@@ -10,6 +10,8 @@
 #include <float.h>
 #include <intrin.h>
 #include <new>
+#include "shared/HandleManager.h"
+#include "shared/ArrayEqualFunctor.h"
 
 class BGSProcedureSandboxExecState;
 class BSFurnitureMarker;
@@ -68,8 +70,6 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
     return spSmartPointerOut != 0;
 }
 
-// PC_PDB_2019 BSPointerHandleManagerInterface and BSPointerHandleSmartPointer wrappers.
-class HandleManager {};
 template <class T, class M> class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(ObjectRefHandle& aHandle, NiPointer<TESObjectREFR>& spOut) {
@@ -332,10 +332,6 @@ public:
 extern unsigned int BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_Add(BSTArray<SandboxFurnitureInfo, BSTArrayHeapAllocator>* self,
                                   SandboxFurnitureInfo&& amValue);
 
-// PC_PDB_2019 ArrayEqualFunctor and free Find<T, ArrayEqualFunctor<T, T>> (cf. 0x140fbcce0).
-template <class T, class U> struct ArrayEqualFunctor {
-    bool operator()(const T& a, const U& b) const { return a == b; }
-};
 template <class T, class Functor, class ArrayT, class U>
 static __forceinline unsigned int Find(const ArrayT& arArray, const U& arItem, unsigned int auiStartIndex, const Functor& arFunctor) {
     unsigned int idx = ~0u;

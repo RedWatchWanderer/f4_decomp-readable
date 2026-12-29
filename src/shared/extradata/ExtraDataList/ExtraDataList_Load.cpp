@@ -12,6 +12,8 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
+#include "shared/BGSLocalizedString.h"
+#include "shared/BSSystemFile.h"
 template <unsigned InvalidValue, unsigned AgeBits> class BSUntypedPointerHandle
 {
 public:
@@ -109,7 +111,6 @@ class DoorTeleportData;
 
 class BSFixedStringCS;
 
-class BGSLocalizedString;
 
 class TESFullName;
 
@@ -287,12 +288,6 @@ public:
     class Entry;
 };
 
-// BSSystemFile holds the nested types the type table names
-class BSSystemFile
-{
-public:
-    class Info;
-};
 
 // CompactingStore holds the nested types the type table names
 class CompactingStore

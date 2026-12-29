@@ -1,5 +1,7 @@
 // Functions of Havok/physics/physics/classes/reflections/hknpVehicleDataReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141e079a0
 namespace ns_hknpVehicleData_dtor {
@@ -32,35 +34,8 @@ inline hkMemoryAllocator& hkContainerHeapAllocator::get()
     return hkContainerHeapAllocator_s_alloc;
 }
 
-template <typename T>
-class hkArray
-{
-public:
-    ~hkArray()
-    {
-        m_size = 0;
-        if (m_capacityAndFlags >= 0)
-            hkContainerHeapAllocator::get().bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * (int)sizeof(T));
-        m_data = 0;
-        m_capacityAndFlags = (int)0x80000000;
-    }
 
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
-
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    uint32_t m_memSizeAndRefCount;
-};
 
 struct hknpVehicleWheel
 {

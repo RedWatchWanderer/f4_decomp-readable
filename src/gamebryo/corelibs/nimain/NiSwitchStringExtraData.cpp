@@ -5,6 +5,7 @@
 #include <string.h>
 #include <new>
 #include <intrin.h>
+#include "MemoryManager.h"
 
 // @f4 0x141bd5480
 namespace ns_NiSwitchStringExtraData_CopyMembers {
@@ -457,7 +458,6 @@ void __thiscall NiStringsExtraData::NiSwitchStringExtraData_dtor()
 
 // @f4 0x141bd5b20
 namespace ns_NiSwitchStringExtraData_scalar_deleting_dtor {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;

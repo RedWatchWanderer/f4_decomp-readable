@@ -13,6 +13,8 @@
 #include "shared/hkCachedHashMap.h"
 #include "shared/hkObj.h"
 #include "shared/hkStringMapOperations.h"
+#include "hkMultiMap.h"
+#include "shared/ListNode.h"
 
 // @f4 0x141935b30
 namespace ns_hkTypeManager_Type_findTerminal {
@@ -229,10 +231,6 @@ struct PtrArray {
     uint32_t unk0c;
 };
 
-struct ListNode {
-    uint64_t unk00;
-    ListNode* next;
-};
 
 extern char hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*, EntryArray*, uint32_t);
@@ -397,7 +395,6 @@ namespace ns_hkTypeManager_addClass {
 // Havok/Common/Serialize/TypeManager/hkTypeManager.cpp
 
 class Dummy;
-struct hkStringMapOperations;
 
 // The class-name map: an opaque handle plus the hash/value pairs stored in it.
 template <class OPS, class ALLOC>
@@ -414,10 +411,6 @@ struct hkCachedHashMap
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_setValue(hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator>* map,
                    Dummy* dummy, void* value);
 
-template <class KEY>
-struct hkMultiMapOperations
-{
-};
 
 template <class KEY, class VALUE, class OPS, class ALLOC>
 struct hkMultiMap
@@ -960,15 +953,6 @@ void hkTypeManager_getClass(Object* apArg1, void* apArg2)
 namespace ns_hkTypeManager_garbageCollect {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-class hkMemoryAllocator
-{
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void bufFree(void* p, int numBytes);
-};
 
 struct hkFreeListBlock
 {
@@ -988,11 +972,6 @@ extern "C" int hkFreeList_findGarbage(hkFreeList* list);
 extern "C" int hkFreeList_freeAllFreeBlocks(hkFreeList* list);
 extern "C" void freeListCallback(void* block, uint64_t size, bool isFree, int flags, void* array);
 
-class hkReferencedObject
-{
-public:
-    uint8_t pad00[0x10];
-};
 
 class hkTypeManager : public hkReferencedObject
 {
@@ -1075,13 +1054,6 @@ namespace ns_hkTypeManager_makeArray {
 // Havok type-system types. The shared headers do not declare them.
 // src: PC_PDB_2019 0x1419368f0
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-
-    unsigned int m_memSizeAndRefCount; // 0x08
-};
 
 class hkTypeManager : public hkReferencedObject
 {
@@ -1713,13 +1685,6 @@ hkStringMap<hkTypeManager::Type*, hkContainerHeapAllocator>::hkStringMap() {
 namespace ns_hkArray_hkTypeManager_Type_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141937880)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1751,13 +1716,6 @@ template struct hkArray<Elem>;
 namespace ns_hkInplaceArray_hkTypeManager_Type_16_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419378f0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1873,11 +1831,6 @@ void hkArrayBase_hkTypeManager_Type_clearAndDeallocate(ValueBuffer* buffer, Allo
 
 // @f4 0x141937ae0
 namespace ns_hkArrayBase_hkTypeManager_Type_pushBack {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -1934,19 +1887,9 @@ namespace hkString {
 void strFree(char* s, hkMemoryAllocator& alloc);
 }
 
-class hkBool {
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    operator bool() const { return m_bool != 0; }
-
-    char m_bool;
-};
 
 class Dummy;
 
-struct hkStringMapOperations {};
-struct hkContainerHeapAllocator {};
 
 template <class Operations, class Allocator> class hkCachedHashMap {
 public:
@@ -1997,13 +1940,6 @@ void hkStorageStringMap<hkTypeManager::Type*, hkContainerHeapAllocator>::clear()
 namespace ns_hkArray_hkTypeManager_Type_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x141937c30)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -2051,19 +1987,9 @@ extern char hkContainerHeapAllocator_s_alloc;
 class Dummy;
 
 // src: PC_PDB_2019 0x141654ea0
-class hkMemoryAllocator;
 
-// src: PC_PDB_2019 hkBool
-class hkBool {
-public:
-    operator bool() const { return m_bool != 0; }
-
-private:
-    char m_bool;
-};
 
 // src: PC_PDB_2019 hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator>
-struct hkContainerHeapAllocator;
 
 // src: PC_PDB_2019 hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator>
 template <class Operations, class Allocator>
@@ -2207,18 +2133,12 @@ template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 
 // @f4 0x1419380a0
 namespace ns_hkPointerMultiMap_unsigned_int_hkTypeManager_Type_remove {
-struct hkResult {
-    int m_enum;
-};
 
 struct hkTypeManager {
     struct Type;
 };
 
-template <typename T>
-struct hkMultiMapOperations {};
 
-struct hkContainerHeapAllocator {};
 
 template <typename K, typename V, typename Ops = hkMultiMapOperations<K>, typename Alloc = hkContainerHeapAllocator>
 class hkMultiMap {
@@ -2247,7 +2167,6 @@ template hkResult hkPointerMultiMap<unsigned int, hkTypeManager::Type*>::remove(
 namespace ns_hkStorageStringMap_hkTypeManager_Type_hkContainerHeapAllocator_remove_char {
 class Dummy;
 class hkMemoryAllocator;
-struct hkStringMapOperations {};
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;     // hkContainerHeapAllocator::s_alloc
 
@@ -2256,14 +2175,6 @@ struct hkContainerHeapAllocator
     hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    operator bool() const { return m_bool != 0; }
-    char m_bool;
-};
 
 namespace hkString
 {

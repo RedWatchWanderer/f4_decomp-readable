@@ -2,6 +2,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "shared/PipboyDataGroup.h"
 
 class BSFixedStringCS {
 public:
@@ -142,11 +143,6 @@ template <class E> class BSTEventSink {
 public:
   virtual ~BSTEventSink();
   virtual BSEventNotifyControl ProcessEvent(const E &, BSTEventSource<E> *) = 0;
-};
-class PipboyDataGroup {
-public:
-  virtual ~PipboyDataGroup();
-  char groupData[0x90];
 };
 typedef ActorValueEvents::ActorValueChangedEvent ChangedEvent;
 class PipboyWorkshopData : public PipboyDataGroup,

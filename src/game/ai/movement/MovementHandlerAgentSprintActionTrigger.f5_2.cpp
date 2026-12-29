@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include <xmmintrin.h>
 #include <math.h>
+#include "shared/HandleManager.h"
 
 // @f4 0x140f398f0
 namespace ns_MovementHandlerAgentSprintActionTrigger_UpdateSmallDelta {
@@ -86,7 +87,6 @@ public:
     bool IsRunning() const;
 };
 
-class HandleManager;
 
 template <class HandleType> class BSPointerHandleManager;
 template <> class BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >

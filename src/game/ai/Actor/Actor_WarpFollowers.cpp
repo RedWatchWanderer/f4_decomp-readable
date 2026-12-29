@@ -19,6 +19,7 @@
 #include "IMovementInterface.h"
 #include <intrin.h>
 #include <math.h>
+#include "shared/BSPathingLockData.h"
 
 // src: PC_PDB_2019 0x1400030d0, 0x140003110: the engine's global allocation and release over its memory manager.
 inline void* operator new(size_t apSize)
@@ -86,7 +87,6 @@ public:
     bool InitializingPosition;   // 0xe6
 };
 
-class BSPathingLockData;
 class BSPathingRequest;
 class BSPathingSolution;
 class MovementControllerNPC;

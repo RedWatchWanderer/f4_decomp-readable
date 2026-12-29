@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "BSTSingletonImplicit.h"
 #include <xmmintrin.h>
+#include "shared/SubgraphIdentifier.h"
 
 class BGSAction;
 class BGSAnimationSequencer;
@@ -96,7 +97,6 @@ public:
     const BSFurnitureMarker* GetMarker(unsigned aiMarkerIndex);
 };
 class TaskQueueInterface;
-struct SubgraphIdentifier;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 // The reference and actor methods below take the object in the first argument slot.
 extern bool TESObjectREFR_IsFurniture(TESObjectREFR const *self);

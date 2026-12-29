@@ -1,37 +1,10 @@
 // Functions of Havok/physics/physics/extensions/vehicle/tyremarks/hknpTyremarksInfo in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141f949d0
 namespace ns_hknpTyremarksInfo_updateTyremarksInfo {
-struct hknpBodyId
-    : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdDiscriminant> {};
-struct hknpMotionId
-    : hkHandle<unsigned, 0x7fffffff, struct hknpMotionIdDiscriminant> {};
-struct hknpBody {
-  hkTransformf m_transform;
-  unsigned m_flags, m_collisionFilterInfo;
-  const void *m_shape;
-  hkUint16 m_aabb[8];
-  hknpBodyId m_id, m_nextAttachedBodyId;
-  hknpMotionId m_motionId;
-  unsigned m_broadPhaseId;
-  unsigned char m_collisionProperties[24];
-  hkUlong m_userData;
-};
-struct hknpMotion {
-  hkVector4f m_centerOfMassAndMassFactor;
-  hkQuaternionf m_orientation;
-  hkUint16 m_inverseInertia[4];
-  hknpBodyId m_firstAttachedBodyId;
-  unsigned m_solverId;
-  hkUint16 m_linearVelocityCage[3], m_integrationFactor, m_motionPropertiesId;
-  hkUint16 m_maxLinearAccelerationDistancePerStep,
-      m_maxRotationToPreventTunneling;
-  unsigned char m_cellIndex, m_spaceSplitterWeight;
-  hkVector4f m_linearVelocity, m_angularVelocity, m_previousStepLinearVelocity,
-      m_previousStepAngularVelocity;
-};
 class hknpThreadSafetyCheck {
 public:
   template <int Mode> struct Accessor;

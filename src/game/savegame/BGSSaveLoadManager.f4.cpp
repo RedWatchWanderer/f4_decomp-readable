@@ -21,6 +21,15 @@
 #include "BSScrapArray.h"
 #include "shared/DynamicMemoryManagementPol.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "NiPointer.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
+#include "BSHandleRefObject.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "NiAVObject.h"
+#include "hknpCollisionTypes.h"
+#include "havok_base.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x140cec500
 namespace ns_BGSSaveLoadThread_ExecuteTask {
@@ -1243,26 +1252,6 @@ struct AutoMemContext
 	int iOld;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer(T* pObject = 0) : m_pObject(pObject) { if (m_pObject) m_pObject->IncRefCount(); }
-	~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-	NiPointer& operator=(const NiPointer& rhs)
-	{
-		if (m_pObject != rhs.m_pObject)
-		{
-			T* pOld = m_pObject;
-			T* pNew = rhs.m_pObject;
-			if (pNew) pNew->IncRefCount();
-			m_pObject = pNew;
-			if (pOld) pOld->DecRefCount();
-		}
-		return *this;
-	}
-	T* m_pObject;
-};
 
 class NiTexture : public NiRefObject {};
 
@@ -1311,18 +1300,12 @@ public:
 };
 
 enum BSEventNotifyControl { kContinue = 0, kStopSending = 1 };
-template <class T> class BSTEventSource;
 namespace SPECIALMenuEvent {
 struct NameChangedEvent {
   const char *name;
   bool bChanged;
 };
 }
-template <class T> class BSTEventSink {
-public:
-  virtual ~BSTEventSink();
-  virtual BSEventNotifyControl ProcessEvent(const T &arEvent, BSTEventSource<T> *);
-};
 
 struct PlayerEntry {
   unsigned __int64 key;
@@ -1657,33 +1640,9 @@ public:
     T* pPtr;  // guess
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSTArray<BSTEventSink<Event>*> Sinks;               // +00 guess
-    BSTArray<BSTEventSink<Event>*> PendingRegisters;    // +18 guess
-    BSTArray<BSTEventSink<Event>*> PendingUnregisters;  // +30 guess
-    BSSpinLock Lock;                                    // +48 guess
-    bool bNotifying;                                    // +50 guess
-};
 
-class BSHandleRefObject : public NiRefObject
-{
-};
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 
@@ -1693,7 +1652,6 @@ namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 
 class BGSInventoryList;
-class NiAVObject;
 class ExtraDataList;
 class TESObjectCELL;
 class TESBoundObject;
@@ -2473,21 +2431,8 @@ public:
     unsigned char m_pad_0000[8];
 };
 
-struct hknpBodyId
-{
-    unsigned int m_value;
-};
 
-struct hkContainerHeapAllocator
-{
-};
 
-template <class T, class Alloc>
-class hkArray
-{
-public:
-    unsigned char m_pad_0000[16];
-};
 
 class hknpBodyManager
 {

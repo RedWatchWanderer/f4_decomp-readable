@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // The game heap: a static buffer that is set up on first use.
 extern char MemoryManager_Instance_cbuffer[];          // cbuffer
@@ -108,20 +109,6 @@ protected:
     volatile long m_uiRefCount;   // 30
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        T* pObject = m_pObject;
-        if (pObject)
-            pObject->DecRefCount();
-    }
-
-protected:
-    T* m_pObject;
-};
 
 class BSFixedString
 {

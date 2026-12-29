@@ -4,6 +4,10 @@
 #include "BSTArray.h"
 #include "BSTSmallArrayHeapAllocator_48.h"
 #include "BSNonReentrantSpinLock.h"
+#include "shared/BSTAtomicValue.h"
+#include "NiPointer.h"
+#include "shared/IOTask.h"
+#include "shared/QueuedFile.h"
 
 // Layouts: PC_PDB_2019 class facts (credit mathisto), names and offsets as the PDB gives them.
 
@@ -36,44 +40,15 @@ public:
 template <class T, unsigned int N>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<N * sizeof(T)> > {};
 
-template <class T>
-class BSTAtomicValue {
-public:
-    T Value;   // 0x0
-};
 
 enum MEM_CONTEXT {};
 enum IO_TASK_PRIORITY {};
 enum BS_TASK_STATE {};
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;   // 0x0
-};
 
-class IOTask {
-public:
-    virtual ~IOTask();
-    unsigned __int64 iKey;              // 0x08
-    IOTask* pLeft;                      // 0x10
-    IOTask* pRight;                     // 0x18
-    IOTask** ppRoot;                    // 0x20
-    unsigned __int64 uiParentAndBlack;  // 0x28
-    volatile int iRefCount;             // 0x30  src: PC_PDB_2019 IOTask::iRefCount volatile
-    BS_TASK_STATE eState;               // 0x34
-    const bool bPausable;               // 0x38
-};
 
 class QueuedChildren;
 
-class QueuedFile : public IOTask {
-public:
-    MEM_CONTEXT eContext;               // 0x40
-    NiPointer<QueuedFile> spParent;     // 0x48
-    QueuedChildren* pChildren;          // 0x50
-    volatile unsigned int uiState;      // 0x58  src: PC_PDB_2019 QueuedFile::uiState volatile
-};
 
 namespace BSResource {
     class Location;

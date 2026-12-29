@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSPathingLocation.h"
 
 // @f4 0x14074cd80
 namespace ns_NavMeshInfo_RemoveDuplicateConnections {
@@ -67,7 +68,6 @@ public:
     T* pPtr;
 };
 
-class BSPathingLocation;
 
 // src: RTTI and the shared map (BSPathingDoor's virtual table: all slots pure; names and signatures from PathingDoor's
 // overrides in the map; slots 2, 4, 5 and 12 have no map name and slot 1 is folded with a non-virtual GetType)

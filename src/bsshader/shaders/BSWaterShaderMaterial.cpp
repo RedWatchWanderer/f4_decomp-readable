@@ -5,6 +5,8 @@
 #include <DirectXMath.h>
 #include "NiPoint3A.h"
 #include <xmmintrin.h>
+#include "shared/NiColorA.h"
+#include "NiPointer.h"
 
 // @f4 0x142889dc0
 namespace ns_BSWaterShaderMaterial_ctor {
@@ -23,13 +25,6 @@ struct VftableWriter
     explicit VftableWriter(const unsigned char** s) : slot(s) { *slot = BSWaterShaderMaterial_vftable; }
 };
 
-struct NiColorA
-{
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 struct NiPlane
 {
@@ -231,11 +226,6 @@ public:
 
 class NiTexture;
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& uiCRC, const void* __restrict pData, unsigned int uiSize, unsigned int uiSeed);

@@ -25,6 +25,17 @@
 #include <utility>
 #include "Setting.h"
 #include "shared/NiQuaternion.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
+#include "TESForm.h"
+#include "TESObjectREFR.h"
+#include "shared/BSInputEventUser.h"
+#include "ENUM_FORM_ID.h"
+#include "BSExtraData.h"
+#include "shared/IOTask.h"
+#include "shared/QueuedFile.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x141289f80
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -125,8 +136,6 @@ struct ManagerTable {
     }
 };
 extern ManagerTable nsInventory3DManager_Active3DManagers_at_8;
-class TESForm;
-class TESObjectREFR;
 class TESBoundObject;
 class BGSInventoryItem {
   public:
@@ -152,10 +161,6 @@ template <class T> class NiPointer {
   public:
     NiPointer() : m_pObject(0) {}
     T *m_pObject;
-};
-class NiQuaternion {
-  public:
-    float w, x, y, z;
 };
 
 struct ModelRotation : NiMatrix3 {
@@ -389,12 +394,6 @@ template<class T,class Allocator> class BSTArray : public Allocator,public BSTAr
 public:
     T& back() { return static_cast<T*>(this->data)[this->size-1]; }
 };
-class BSInputEventUser
-{
-public:
-    virtual ~BSInputEventUser();
-    bool InputEventHandlingEnabled;
-};
 namespace nsInventory3DManager { void CalcWorldBound(NiAVObject*,NiBound&); }
 class Inventory3DManager : public BSInputEventUser
 {
@@ -473,9 +472,6 @@ static_assert(sizeof(Inventory3DManager)==320 && offsetof(Inventory3DManager,Loa
 
 // @f4 0x14128d350
 namespace ns_Inventory3DManager_UnloadModel {
-enum ENUM_FORM_ID
-{
-};
 
 class TESForm
 {
@@ -785,42 +781,9 @@ public:
 };
 
 
-class NiAVObject : public NiRefObject
-{
-};
 
 class NiNode;
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            if (apObject)
-                apObject->IncRefCount();
-            T* pOld = m_pObject;
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiObjectGarbage
 {
@@ -875,14 +838,7 @@ struct LoadedInventoryModel : public BaseLoadedInventoryModel
 };
 
 
-struct NiMatrix3 { float entry[3][4]; };
 
-class BSInputEventUser
-{
-public:
-    virtual ~BSInputEventUser();
-    bool bInputEventHandlingEnabled;
-};
 
 class Inventory3DManager : public BSInputEventUser
 {
@@ -1024,7 +980,6 @@ struct Closure {
   ScatterTable &objsToIgnore;
 };
 
-class TESForm;
 struct LoadedInventoryModel {
   TESForm *spItemBase;
   void *pModelObj;
@@ -1118,7 +1073,6 @@ namespace ns_nsInventory3DManager_NewInventoryMenuItemLoadTask_DoRequestHandles 
 
 class TESModel;
 class BGSMaterialSwap;
-struct BSExtraData;
 class TESObjectREFR;
 class QueuedFile;
 
@@ -1682,19 +1636,6 @@ public:
     struct Entry;
 };
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, QString); a private stand-in until include/ has it
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(BSFixedString&& arString);
-    ~BSFixedString();
-
-    const char* QString() const;
-
-private:
-    BSStringPool::Entry* pData;
-};
 
 namespace BSResource
 {
@@ -1884,8 +1825,6 @@ namespace BSResource
     };
 }
 
-template <class T>
-class NiPointer;
 
 namespace BSTextureDB
 {
@@ -1914,34 +1853,6 @@ namespace BSTextureDB
                                   bool abForce);
 }
 
-// src: PDB 1.10.155 (members, the constructors, the destructor, the conversion, Acquire, Release and their parameters)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(Acquire(arPtr.m_pObject)) {}
-    ~NiPointer() { Release(m_pObject); }
-
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* getPtr() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (class BSTArrayConstIterator: the destructor, the comparison, the dereference and the increment)
 template <class T>
@@ -2083,29 +1994,7 @@ enum IO_TASK_PRIORITY
     IO_TASK_PRIORITY_LOWEST = 5
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x40)
-class IOTask
-{
-public:
-    virtual ~IOTask();
 
-private:
-    uint8_t unknown008[0x38];
-};
-
-// src: PDB 1.10.155 (base, the virtual destructor, member; the size, 0x60)
-class QueuedFile : public IOTask
-{
-public:
-    virtual ~QueuedFile();
-
-    void QueueMe();
-
-protected:
-    uint8_t unknown040[0x8];
-    NiPointer<QueuedFile> spParent;  // 48
-    uint8_t unknown050[0x10];
-};
 
 // src: PDB 1.10.155 (bases, the constructor and its parameters; the size, 0x88)
 class BSQueuedResourceCollectionBase : public QueuedFile, protected BSResource::IEntryDB::PostFlushNotify
@@ -2210,19 +2099,6 @@ public:
     struct Entry;
 };
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, QString); a private stand-in until include/ has it
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(BSFixedString&& arString);
-    ~BSFixedString();
-
-    const char* QString() const;
-
-private:
-    BSStringPool::Entry* pData;
-};
 
 namespace BSResource
 {
@@ -2438,34 +2314,6 @@ namespace BSMaterialDB
                                   bool abBusy, unsigned int auiPriority);
 }
 
-// src: PDB 1.10.155 (members, the constructors, the destructor, the conversion, Acquire, Release and their parameters)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(Acquire(arPtr.m_pObject)) {}
-    ~NiPointer() { Release(m_pObject); }
-
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* getPtr() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (class BSTArrayConstIterator: the destructor, the comparison, the dereference and the increment)
 template <class T>
@@ -2599,29 +2447,7 @@ enum IO_TASK_PRIORITY
     IO_TASK_PRIORITY_LOWEST = 5
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x40)
-class IOTask
-{
-public:
-    virtual ~IOTask();
 
-private:
-    uint8_t unknown008[0x38];
-};
-
-// src: PDB 1.10.155 (base, the virtual destructor, member; the size, 0x60)
-class QueuedFile : public IOTask
-{
-public:
-    virtual ~QueuedFile();
-
-    void QueueMe();
-
-protected:
-    uint8_t unknown040[0x8];
-    NiPointer<QueuedFile> spParent;  // 48
-    uint8_t unknown050[0x10];
-};
 
 // src: PDB 1.10.155 (bases, the constructor and its parameters; the size, 0x88)
 class BSQueuedResourceCollectionBase : public QueuedFile, protected BSResource::IEntryDB::PostFlushNotify
@@ -3090,15 +2916,6 @@ enum IO_TASK_PRIORITY
     IO_TASK_PRIORITY_LOWEST = 5
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x40)
-class IOTask
-{
-public:
-    virtual ~IOTask();
-
-private:
-    uint8_t unknown008[0x38];
-};
 
 // src: PDB 1.10.155 (base, the virtual destructor, member; the size, 0x60)
 class QueuedFile : public IOTask
@@ -3214,15 +3031,6 @@ namespace nsInventory3DManager
 // @f4 0x14128e9b0
 namespace ns_nsInventory3DManager_CalcWorldBound {
 class NiNode;
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &o) {
-    x = o.x;
-    y = o.y;
-    z = o.z;
-    return *this;
-  }
-};
 struct NiBound {
   NiPoint3 center;
   float radius;
@@ -3469,9 +3277,7 @@ struct CollectMaterial {
     }
 };
 
-struct BSTScatterTableDefaultKVStorage;
 template<class Key> struct BSTScatterTableDefaultHashPolicy;
-template<class Entry> struct BSTScatterTableHeapAllocator;
 template<class Key, class Value, class Storage>
 struct BSTScatterTableEntry {
     Key key;
@@ -3543,13 +3349,6 @@ namespace ns_nsInventory3DManager_NewInventoryMenuItemMaterialSwapTextureLoadTas
 // src: PC_PDB_2019 0x1412931d0 (function name, parameter name)
 // src: PDB 1.10.155 (class, base, member, method, parameter and enumerator names, layouts)
 
-// src: PDB 1.10.155 (the array over the shared BSTArray.h base types and its default constructor)
-template <class T, class BlockAllocator>
-class BSTArray : protected BlockAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-};
 
 // src: PDB 1.10.155 (members, Initialize with the body of the game's own copy 0x14000e110); the buffer union is not
 // used here
@@ -3605,25 +3404,7 @@ enum IO_TASK_PRIORITY
     IO_TASK_PRIORITY_LOWEST = 5
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x40)
-class IOTask
-{
-public:
-    virtual ~IOTask();
 
-private:
-    uint8_t unknown008[0x38];
-};
-
-// src: PDB 1.10.155 (base, the virtual destructor; the size, 0x60)
-class QueuedFile : public IOTask
-{
-public:
-    virtual ~QueuedFile();
-
-private:
-    uint8_t unknown040[0x20];
-};
 
 // src: PDB 1.10.155 (the nested notification class, its virtual destructor; the size, 0x18)
 namespace BSResource
@@ -3701,7 +3482,6 @@ private:
 
 template <class, class>
 struct BSTTuple;
-class BSFixedString;
 
 namespace nsInventory3DManager
 {
@@ -3738,11 +3518,6 @@ NewInventoryMenuItemMaterialSwapTextureLoadTask::NewInventoryMenuItemMaterialSwa
 // @f4 0x141293780
 namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BSMaterialDB_1 {
 class BSShaderData;
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BSMaterialDB { struct DBTraits {}; }
 
@@ -3813,12 +3588,6 @@ BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 1>::Hand
 // @f4 0x1412937e0
 namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BSTextureDB_1 {
 class NiTexture;
-template <class T> class NiPointer { public: T* m_pObject; };
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BSTextureDB { struct DBTraits {}; }
 
@@ -4263,16 +4032,6 @@ uint32_t BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DB
 
 // @f4 0x1412947a0
 namespace ns_nsInventory3DManager_NewInventoryMenuItemMaterialSwapTextureLoadTask_AddTexture {
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString constructors and destructor)
-class BSFixedString {
-public:
-    BSFixedString(const char* string);
-    BSFixedString(const BSFixedString& other);
-    BSFixedString(BSFixedString&& other);
-    ~BSFixedString();
-
-    const char* data;
-};
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -4365,11 +4124,6 @@ void NewInventoryMenuItemMaterialSwapTextureLoadTask::AddTexture(const char* apT
 // @f4 0x141294ab0
 namespace ns_BSTArray_Clear_BSMaterialDB_1 {
 class BSShaderData;
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BSMaterialDB { struct DBTraits {}; }
 
@@ -4476,12 +4230,6 @@ void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<24> >::Clear(bool abDeallocat
 // @f4 0x141294b80
 namespace ns_BSTArray_Clear_BSTextureDB_1 {
 class NiTexture;
-template <class T> class NiPointer { public: T* m_pObject; };
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BSTextureDB { struct DBTraits {}; }
 
@@ -4588,11 +4336,6 @@ void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<24> >::Clear(bool abDeallocat
 // @f4 0x141294da0
 namespace ns_BSTArray_DestructItems_BSMaterialDB_1 {
 namespace BSMaterialDB { struct DBTraits; }
-class BSFixedString {
-    const char* data;
-public:
-    ~BSFixedString();
-};
 
 namespace BSResource {
     struct EntryBase;
@@ -4675,11 +4418,6 @@ void BSTArray<MaterialHandleEntry, BSTSmallArrayHeapAllocator<24> >::DestructIte
 // @f4 0x141294e40
 namespace ns_BSTArray_DestructItems_BSTextureDB_1 {
 namespace BSTextureDB { struct DBTraits; }
-class BSFixedString {
-    const char* data;
-public:
-    ~BSFixedString();
-};
 
 namespace BSResource {
     struct EntryBase;
@@ -4793,23 +4531,6 @@ public:
     }
 };
 
-class NiAVObject {
-public:
-    virtual ~NiAVObject();
-    virtual void DeleteThis();
-    long refCount;
-
-    void DecRefCount() {
-        const long newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-};
-template<class T> class NiPointer {
-    T* ptr;
-public:
-    ~NiPointer() { if (ptr) ptr->DecRefCount(); }
-};
 
 struct BaseLoadedInventoryModel {
     BSTSmartPointer<TESForm, BGSCreatedObjectManager::BSTCreatedObjectSmartPointerPolicy> spItemBase;

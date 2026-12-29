@@ -6,6 +6,8 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "NiPoint3.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
 
 // @f4 0x141bdb810
 namespace ns_NiPick_ctor {
@@ -153,18 +155,7 @@ namespace ns_NiPick_PickObjects {
 //      the root NiPointer at +0x18 and the Results array at +0x20 with its valid-result count at +0x38;
 //      Results::ClearArray(bool) is the header inline whose out-of-line copy is at 0x141bdbfd0)
 
-class NiPoint3;
-class NiAVObject;
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiPick;
 

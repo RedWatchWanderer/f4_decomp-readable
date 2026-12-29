@@ -64,7 +64,6 @@ struct bhkLimitedHingeConstraint;
 class bhkNPCollisionObject;
 struct bhkNiCollisionObject;
 struct bhkRigidBody;
-class BSFixedString;
 class NiAlphaProperty;
 class NiCollisionObject;
 class NiCullingProcess;

@@ -1,7 +1,6 @@
 #include "f4_common.h"
+#include "hkPlanarPrelude.h"
 
-// src: PC_PDB_2019 0x141ec71c0
-class hkQuaternionf { public: float m_vec[4]; };
 
 class hkaSignedQuaternion
 {

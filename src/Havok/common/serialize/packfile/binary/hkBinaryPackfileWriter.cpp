@@ -13,6 +13,7 @@
 #include "shared/HashSlot.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x1417dfdc0
 namespace ns_hkBinaryPackfileWriter_ctor {
@@ -68,8 +69,6 @@ void hkBinaryPackfileWriter_dtor(Object* apArg1)
 
 // @f4 0x1417e0040
 namespace ns_hkBinaryPackfileWriter_writeClassName {
-struct hkStringMapOperations {};
-struct hkContainerHeapAllocator {};
 
 template <typename Ops, typename Alloc>
 class hkCachedHashMap
@@ -96,20 +95,6 @@ public:
     unsigned int getSignature(int = 0) const;
 };
 
-class hkStreamWriter
-{
-public:
-    virtual ~hkStreamWriter();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual int write(const void* buf, int nbytes);
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual int tell() const;
-};
 
 class hkBinaryPackfileWriter
 {
@@ -326,15 +311,7 @@ void hkArrayUtil_construct_hkPackfileSectionHeader(int64_t argument1,uint32_t ar
 
 // @f4 0x1417e13f0
 namespace ns_hkArrayUtil_destruct_hkRelocationInfo {
-class hkContainerHeapAllocator;
 
-template <class Element, class Allocator>
-class hkArray
-{
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class Value, class Allocator>
 class hkStorageStringMap;
@@ -398,18 +375,7 @@ struct hkPackfileSectionHeader
     int m_pad[4];
 };
 
-template <typename T>
-class hkArrayBase
-{
-public:
-    int getSize() const { return m_size; }
 
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-struct hkContainerHeapAllocator;
 
 template <typename T, typename Allocator>
 class hkArray : public hkArrayBase<T>
@@ -722,9 +688,6 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator
-{
-};
 
 class hkRelocationInfo
 {
@@ -827,13 +790,7 @@ struct hkRelocationInfo {
     unsigned char m_data[72];
 };
 
-struct hkStringMapOperations {
-    int m_ops;
-};
 
-struct hkContainerHeapAllocator {
-    int m_alloc;
-};
 
 template <class OPS, class ALLOC>
 struct hkCachedHashMap {
@@ -1100,18 +1057,6 @@ namespace ns_hkArrayBase_hkRelocationInfo_clearAndDeallocate {
 // Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
 // to every operation that allocates or frees.
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-
-    template <class T>
-    void _bufFree(T* p, int numElements) { bufFree(p, numElements * int(sizeof(T))); }
-};
 
 namespace hkArrayUtil
 {
@@ -1192,17 +1137,10 @@ namespace ns_hkArrayBase_hkRelocationInfo_Import_expandOne {
 // addr: 0x1414f8f70
 // src: reasoned name -- Havok array expand-by-one for a 16-byte element type
 
-class hkMemoryAllocator;
 
 // Grows the array storage when it is full.
 void hkArrayUtil_reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
 
-struct hkVector4f {
-    float x;
-    float y;
-    float z;
-    float w;
-};
 
 struct hkArrayBase {
     hkVector4f* m_data;
@@ -1224,18 +1162,6 @@ namespace ns_hkArrayBase_hkRelocationInfo_Local_pushBack {
 // Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
 // to every operation that allocates or frees.
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-
-    template <class T>
-    void _bufFree(T* p, int numElements) { bufFree(p, numElements * int(sizeof(T))); }
-};
 
 struct hkArrayUtil
 {
@@ -1393,7 +1319,6 @@ LocalHashSlot* hkArrayBase_WriteLocation_reserve(LocalHashTable* table, LocalHas
 
 // @f4 0x1417e1d60
 namespace ns_hkArrayBase_hkPackfileSectionHeader_reserve {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -1428,7 +1353,6 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 
 // @f4 0x1417e1db0
 namespace ns_hkArrayBase_hkRelocationInfo_reserve {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -1501,18 +1425,6 @@ struct TraitBool
 };
 }
 
-struct hkResult
-{
-    enum hkResultEnum
-    {
-        HK_SUCCESS,
-        HK_FAILURE
-    };
-
-    hkResult(hkResultEnum e) : m_enum(e) {}
-
-    hkResultEnum m_enum;
-};
 
 struct hkArrayUtil
 {
@@ -1613,10 +1525,6 @@ __forceinline void hkArrayBase<T>::_setSize(hkMemoryAllocator& alloc, int n, con
 // The container heap allocator's shared instance.
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator
-{
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
 template <class T, class Allocator>
 class hkArray : public hkArrayBase<T>
@@ -1673,11 +1581,6 @@ void hkArrayBase<char>::_setSize(hkMemoryAllocator& alloc, int n, char const& fi
 
 // @f4 0x1417e1e90
 namespace ns_hkArrayBase_hkRelocationInfo_Global_setSize {
-class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -1743,18 +1646,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 
 // @f4 0x1417e1ff0
 namespace ns_hkArrayBase_hkRelocationInfo_setSize {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 class hkMemoryAllocator
 {
@@ -1965,13 +1857,6 @@ void hkRelocationInfo::addLocal(int fromOffset, int toOffset)
 
 // @f4 0x1417e2170
 namespace ns_hkArrayBase_hkRelocationInfo_clear {
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-
-    const char* m_stringAndFlag;
-};
 
 namespace hkArrayUtil
 {
@@ -2063,9 +1948,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_hkRelocationInfo_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x1417e2220
 
-struct hkContainerHeapAllocator
-{
-};
 
 class hkMemoryAllocator
 {
@@ -2099,14 +1981,6 @@ private:
     void* m_nameMap;
 };
 
-template <typename T>
-class hkArrayBase
-{
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <typename T, typename A>
 class hkArray : public hkArrayBase<T>
@@ -2150,7 +2024,6 @@ public:
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator {};
 
 class hkArrayUtil
 {
@@ -2158,14 +2031,6 @@ public:
     static void _reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
 };
 
-template <class Element>
-class hkArrayBase
-{
-protected:
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class Element, class Allocator>
 class hkArray : public hkArrayBase<Element>
@@ -2217,49 +2082,11 @@ void hkSubStreamWriter_flush(Object* apArg1)
 namespace ns_hkPointerMap_void_int_hkContainerHeapAllocator_get {
 typedef unsigned __int64 hkUlong;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
 
-    bool operator==(hkResultEnum e) const { return m_enum == e; }
 
-    hkResultEnum m_enum;
-};
 
-struct hkContainerHeapAllocator;
 
-template<typename KEY>
-struct hkMapOperations
-{
-};
-
-template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
-class hkMapBase
-{
-public:
-    struct Pair
-    {
-        KEY key;
-        VAL val;
-    };
-
-    hkResult get(KEY key, VAL* out) const;
-
-    Pair* m_elem;
-    int   m_numElems;
-    int   m_hashMod;
-};
-
-template<typename KEY, typename VAL, typename OPS, typename Allocator>
-class hkMap : public hkMapBase<KEY, VAL, OPS>
-{
-};
 
 template<typename K, typename V, typename Allocator>
 class hkPointerMap
@@ -2414,38 +2241,7 @@ namespace ns_hkSubStreamWriter_seekTellSupported {
 // The Havok stream writer classes are not part of the shared headers, so the part of them this
 // override needs is declared here.
 
-// The engine's own boolean: one byte, handed back through the caller's buffer.
-class hkBool
-{
-public:
-    hkBool(bool value) : m_bool(value ? 1 : 0)
-    {
-    }
 
-    hkBool(const hkBool& other) : m_bool(other.m_bool)
-    {
-    }
-
-    char m_bool;
-};
-
-// The stream writer base: the virtual table and the media type the writer handles. The seek
-// support query is slot 7 of that table, at 0x38.
-class hkStreamWriter
-{
-public:
-    virtual void Unk_00();
-    virtual void Unk_08();
-    virtual void Unk_10();
-    virtual void Unk_18();
-    virtual void Unk_20();
-    virtual void Unk_28();
-    virtual void Unk_30();
-
-    virtual hkBool seekTellSupported() const;   // 0x38
-
-    unsigned __int64 m_state;     // 0x08
-};
 
 // A writer that writes into another writer, used while building a sub-stream.
 class hkSubStreamWriter : public hkStreamWriter
@@ -2465,18 +2261,7 @@ hkBool hkSubStreamWriter::seekTellSupported() const
 
 // @f4 0x1417e25e0
 namespace ns_hkArray_char_hkContainerHeapAllocator_setSize_hkBinaryPackfileWriter {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 class hkMemoryAllocator
 {
@@ -2569,10 +2354,6 @@ template void hkArray<char, hkContainerHeapAllocator>::setSize(int n, char const
 // @f4 0x1417e2670
 namespace ns_hkArray_hkRelocationInfo_Global_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -2582,13 +2363,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[32];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {
@@ -2612,10 +2386,6 @@ void hkArray<Elem, LocalAlloc>::setSize(int n) {
 // @f4 0x1417e26d0
 namespace ns_hkArray_WriteLocation_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -2625,13 +2395,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[8];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {
@@ -2654,7 +2417,6 @@ void hkArray<Elem, LocalAlloc>::setSize(int n) {
 
 // @f4 0x1417e2730
 namespace ns_hkArray_hkPackfileSectionHeader_hkContainerHeapAllocator_setSize {
-struct hkResult { hkResult() {} int res; };
 class hkMemoryAllocator;
 struct hkArrayUtil
 {
@@ -2712,18 +2474,7 @@ void hkArray<hkPackfileSectionHeader>::setSize(int size)
 
 // @f4 0x1417e27d0
 namespace ns_hkArray_hkRelocationInfo_hkContainerHeapAllocator_setSize {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 class hkMemoryAllocator
 {
@@ -2966,25 +2717,6 @@ namespace ns_hkSubStreamWriter_tell {
 // The Havok stream writer classes are not part of the shared headers, so the part of them this
 // override needs is declared here.
 
-// The stream writer base: the virtual table and the media type the writer handles. The position
-// query is slot 9 of that table, at 0x48.
-class hkStreamWriter
-{
-public:
-    virtual void Unk_00();
-    virtual void Unk_08();
-    virtual void Unk_10();
-    virtual void Unk_18();
-    virtual void Unk_20();
-    virtual void Unk_28();
-    virtual void Unk_30();
-    virtual void Unk_38();
-    virtual void Unk_40();
-
-    virtual int tell() const;     // 0x48
-
-    unsigned __int64 m_state;     // 0x08
-};
 
 // A writer that writes into another writer, used while building a sub-stream: the position it
 // reports is relative to where the sub-stream started.

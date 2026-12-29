@@ -3,6 +3,7 @@
 #include <new>
 #include "shared/NameString.h"
 #include "shared/hclOperator.h"
+#include "havok_base.h"
 
 // @f4 0x141e00d40
 namespace ns_finishLoadedObjecthclSimpleMeshBoneDeformOperator {
@@ -46,7 +47,6 @@ const void* getVtablehclSimpleMeshBoneDeformOperator()
 namespace ns_hclSimpleMeshBoneDeformOperator_dtor {
 // Reference: saved FNV hkxsparselyanimatedenumclass.cpp array teardown; target allocator helper adapted from task-0828.
 struct Allocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void slot3();virtual void ReturnMemory(void*,int);};extern Allocator hkContainerHeapAllocator_s_alloc;
-struct hkBaseObject {virtual ~hkBaseObject(){};};
 template<class T>struct Array {T* data;int count,capacity;void Clear(Allocator& allocator){count=0;if((capacity&0x80000000)==0)allocator.ReturnMemory(data,(capacity&0x3fffffff)*sizeof(T));data=0;capacity=0x80000000;}};
 // src: target vtable sequence hclObjectSpaceSkinOperator -> hclOperator -> hkBaseObject.
 struct BaseMember {void* field0;void hkStringPtr_dtor();};

@@ -4,6 +4,9 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "shared/hknpMaterialIdDiscriminant.h"
+#include "shared/hknpShapeKeyPath.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpCollisionQueryContext.h"
 
 // @f4 0x1414eaaf0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -28,10 +31,6 @@ struct hknpCollisionQuery {
     hkUint8 m_pad19[7];                        // 0x19
 };
 
-struct hknpShapeKeyPath {
-    hkUint32 m_key;  // 0x00
-    hkInt32 m_size;  // 0x04
-};
 
 class hknpBody {
 public:
@@ -45,8 +44,6 @@ public:
     hkUint8 m_pad64[0x2c];                    // 0x64
 };
 
-class hkcdVertex : public hkVector4f {
-};
 
 struct hkRelArrayHeader {
     hkUint16 m_size;
@@ -181,7 +178,6 @@ namespace hkcdGsk {
         GetClosestPointOutput& output);
 }
 
-class hknpCollisionQueryContext;
 
 extern "C" {
     extern const __m128 hkMath_hkSse_floatThree;

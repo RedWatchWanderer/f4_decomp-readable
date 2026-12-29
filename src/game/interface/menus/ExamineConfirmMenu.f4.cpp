@@ -7,6 +7,9 @@
 #include <intrin.h>
 #include <memory>
 #include "shared/IMenu.h"
+#include "shared/BSInputEventUser.h"
+#include "shared/SWFToCodeFunctionHandler.h"
+#include "shared/BSGFxShaderFXTarget.h"
 
 // @f4 0x140b14dc0
 #pragma push_macro("LocalBSInputEventUser")
@@ -400,21 +403,7 @@ class BSTArray : public Allocator, public BSTArrayBase
 {
 };
 
-class BSInputEventUser
-{
-public:
-    virtual ~BSInputEventUser();
 
-    bool bInputEventHandlingEnabled;
-};
-
-class SWFToCodeFunctionHandler
-{
-public:
-    virtual ~SWFToCodeFunctionHandler();
-
-    long RefCount;
-};
 
 namespace Scaleform
 {
@@ -437,7 +426,6 @@ public:
     unsigned int uiUnknown68;   // meaning unknown
 };
 
-class BSGFxShaderFXTarget;
 class ButtonHintBar;
 struct UIShaderFXInfo;
 

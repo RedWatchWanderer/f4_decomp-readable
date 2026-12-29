@@ -6,6 +6,13 @@
 #include <stdint.h>
 #include "shared/HashSlot.h"
 #include "shared/ValueBuffer.h"
+#include "havok_base.h"
+#include "hkAabb16.h"
+#include "hkcdRay.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpCollisionQueryContext.h"
+#include "shared/hknpQueryFilterData.h"
+#include "shared/hknpShapeQueryInfo.h"
 
 // @f4 0x1417939a0
 namespace ns_hknpHybridBroadPhaseUtils_buildLeaf {
@@ -64,9 +71,6 @@ namespace hkAlgorithm
 
 struct hknpBodyIdBaseDiscriminant;
 
-struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
-{
-};
 
 class __declspec(align(16)) hknpBody
 {
@@ -312,10 +316,6 @@ public:
   hkArray<LeafData> m_leafDatas;
 };
 typedef hknpHybridAabbTree<unsigned, unsigned, hkAabb16> Tree;
-struct hknpBodyId {
-  unsigned m_value;
-};
-class hknpBody;
 class hknpHybridBroadPhaseUtils {
   static void removeFromLeaf(hknpBodyId *, int, hknpBody *,
                              hknpHybridAabbTree<unsigned, unsigned, hkAabb16> *,
@@ -576,13 +576,6 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 namespace ns_hkArrayBase_OptimizeStruct_clearAndDeallocate {
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x14179a440)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 struct Elem {
     uint64_t f[4];
@@ -665,12 +658,6 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 
 // @f4 0x14179a550
 namespace ns_hkArrayBase_BuildWorkStruct_expandOne {
-// src: PC_PDB_2019 0x14179a550
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-};
 
 class hkArrayUtil
 {
@@ -736,9 +723,7 @@ Object* hkArrayBase_expandOne_LeafData(EntryArray* array, void* lock)
 
 // @f4 0x14179a5f0
 namespace ns_hkArrayBase_pushBack_hknpHybridBroadPhase {
-class hkMemoryAllocator;
 
-struct hkAabb16;
 
 // src: PC_PDB_2019 (hknpHybridAabbTree<KeyType, ValueType, AabbType>::Node)
 template <class KeyType, class ValueType, class AabbType>
@@ -749,11 +734,6 @@ public:
 };
 typedef hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node hknpHybridAabbTreeNode;
 
-// src: PC_PDB_2019 (hkArrayUtil::_reserveMore)
-struct hkArrayUtil
-{
-	static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
 
 // Copy-constructs n elements in place (Havok's hkArrayUtil::construct).
 template <class T>
@@ -1007,10 +987,6 @@ HashSlot* hkArrayBase_hkRadixSort_SortData32_reserve(HashTable* table, HashSlot*
 // @f4 0x14179a870
 namespace ns_hkArrayBase_setSize_hknpHybridBroadPhase {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -1041,14 +1017,6 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 
 // @f4 0x14179a8d0
 namespace ns_hkArrayBase_setSize_TraverseHelper {
-class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
 struct Elem {
     uint8_t unk00[20];
 };
@@ -1078,11 +1046,6 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 namespace ns_hkArrayBase_hkRadixSort_SortData32_setSize {
 class hkMemoryAllocator;
 
-struct hkResult {
-    hkResult() {}
-
-    int m_enum;
-};
 
 class hkArrayUtil {
 public:
@@ -1134,14 +1097,6 @@ namespace ns_hknpHybridAabbTree_allocateLeafDataIdx {
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
 template<class T0, class T1, class T2> class hknpHybridAabbTree;
-struct hkAabb16;
-struct hkAabb16
-{
-	unsigned short m_min[3];
-	unsigned short m_key;
-	unsigned short m_max[3];
-	unsigned short m_key1;
-};
 template<> class hknpHybridAabbTree<unsigned int,unsigned int,hkAabb16>
 {
 public:
@@ -1248,9 +1203,6 @@ static __forceinline void timer_begin(hkMonitorStream* tls, const char* name)
 }
 
 
-struct hknpCollisionQueryContext;
-struct hknpQueryFilterData;
-struct hknpShapeQueryInfo;
 class hknpCollisionQueryCollector;
 
 struct hkcdRay
@@ -1382,9 +1334,7 @@ struct hknpCollisionQueryContext
 {
     const hknpCollisionQueryDispatcherBase *m_dispatcher;
 };
-class hknpShape;
 class hknpBody;
-struct hknpQueryFilterData;
 struct hknpShapeQueryInfo
 {
     hkPadSpu<const hknpBody *> m_body;
@@ -1464,13 +1414,6 @@ void hknpShapeQueryInterface::castShape(hknpCollisionQueryContext *queryContext,
 namespace ns_hkArray_int_hkContainerTempAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x14179bee0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerTempAllocator_s_alloc;
 
@@ -1502,13 +1445,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_unsigned_int_hkContainerTempAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x14179bf40)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerTempAllocator_s_alloc;
 
@@ -1540,13 +1476,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_clearAndDeallocate_hknpHybridAabbTree_uint_hkAabb16_hknpHybridBroadPhase {
 // src: PC_PDB_2019 0x140060630 (twin 0x14179bfa0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1578,13 +1507,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_clearAndDeallocate_hknpHybridAabbTree_uint_hkAabb16_hknpHybridBroadPhase_2 {
 // src: PC_PDB_2019 0x140060630 (twin 0x14179c000)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1616,13 +1538,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_clearAndDeallocate_hknpHybridAabbTree_hkAabb16_Node_hkContainerTempAllocator {
 // src: PC_PDB_2019 0x140060630 (twin 0x14179c060)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerTempAllocator_s_alloc;
 
@@ -1654,13 +1569,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_BuildWorkStruct_hkContainerTempAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x14179c0c0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerTempAllocator_s_alloc;
 
@@ -1692,13 +1600,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_clearAndDeallocate_TraverseHelper {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x14179c120)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerTempAllocator_s_alloc;
 
@@ -1730,13 +1631,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_OptimizeStruct_hkContainerTempAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x14179c180)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerTempAllocator_s_alloc;
 
@@ -1768,13 +1662,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_clearAndDeallocate_hkRadixSort_SortData32_hkContainerHeapAllocator {
 // src: PC_PDB_2019 0x140060630 (twin 0x14179c1e0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1806,13 +1693,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_UpdateWorkStruct_hkContainerTempAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x14179c240)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerTempAllocator_s_alloc;
 
@@ -1850,15 +1730,6 @@ namespace ns_hkIntSpaceUtil_convert4IntToFloatAabbIntSpaceTransposed {
 // corners, maxXYZOut[0..2] those of the four maximum corners.
 #define HK_DISABLE_MATH_CONSTRUCTORS   // this unit's own setting; the shared header asks such a unit to define it first
 
-// src: Havok 2014.1.0 SDK, Common/Base/Types/Geometry/Aabb16/hkAabb16.h (its data members); a private stand-in until
-// include/ has the struct
-struct hkAabb16
-{
-    __declspec(align(16)) hkUint16 m_min[3];
-    hkUint16 m_key;
-    hkUint16 m_max[3];
-    hkUint16 m_key1;
-};
 
 // src: Havok 2014.1.0 SDK, Common/Base/Types/Geometry/IntSpaceUtil/hkIntSpaceUtil.h (the one member this file
 // defines); a private stand-in until include/ has the class
@@ -2117,16 +1988,8 @@ Record* hkArray_expandOne_hknpHybridAabbTree(RecordArray* array)
 
 // @f4 0x14179c570
 namespace ns_TraverseHelper_unsigned_int_unsigned_int_hkAabb16_fillAndReturn {
-// Havok's quantized bounding box.  src: PC_PDB_2019 (class name)
-struct hkAabb16 {
-    uint16_t m_min[3];  // src: reasoned name
-    uint16_t m_key;     // src: reasoned name
-    uint16_t m_max[3];  // src: reasoned name
-    uint16_t m_key1;    // src: reasoned name
-};
 
 // The allocator of temporary Havok containers.  src: PC_PDB_2019 (class name)
-struct hkContainerTempAllocator;
 
 // Havok's dynamic array: data pointer, element count, capacity and flags.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -2247,12 +2110,6 @@ namespace ns_hkcdIntersectRayAabbBundle {
 // src: name from the game PDB 1.10.155 (hkcdIntersectRayAabbBundle); hkcdRay layout from the PDB
 // hkcdIntersectRayAabbBundle (0x14179d650); follows Havok 2014 SDK Geometry/Internal/Algorithms/Intersect/hkcdIntersectRayAabb.inl:176-207 and Common/Base/Math/Vector/hkFourTransposedPointsf.inl (setSub/setMulC/setMin/setMax)
 
-struct hkcdRay
-{
-	hkVector4f m_origin;
-	hkVector4f m_direction;
-	hkVector4f m_invDirection;
-};
 
 class hkFourTransposedPointsf
 {
@@ -2417,7 +2274,6 @@ void DirtyBodyDispatcher_256_onBitSet(Object* apArg1, int apArg2)
 
 // @f4 0x14179dba0
 namespace ns_hknpBroadPhase_optimize {
-class hknpBody;
 
 class hknpBroadPhase
 {

@@ -11,6 +11,9 @@
 
 #include <windows.h>
 #include <string.h>
+#include "shared/BSTHashMapTraits.h"
+#include "shared/BSTScatterTableTraits.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 extern unsigned BSFixedString_QLength(const BSFixedString*);
 extern const char* BSFixedString_QString(const BSFixedString*);
@@ -76,10 +79,7 @@ extern MessageSource* BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent;
 extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 extern std::aligned_storage<104,8>::type BSTSingletonSDMOpStaticBuffer_cBuffer_SaveLoadMessageTypeEvent;
 
-template<class Key, class Value> struct BSTHashMapTraits {};
 template<class Key> struct BSTScatterTableDefaultHashPolicy {};
-template<class Key, class Value> struct BSTScatterTableTraits {};
-template<class Entry> struct BSTScatterTableHeapAllocator {};
 template<class Key, class Value> struct BSTScatterTableEntry;
 template<class Key, class Value>
 struct BSTScatterTableKernel : BSTScatterTableTraits<Key, Value>, BSTScatterTableDefaultHashPolicy<Key> {

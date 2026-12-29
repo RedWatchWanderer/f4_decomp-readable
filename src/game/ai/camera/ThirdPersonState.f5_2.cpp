@@ -14,6 +14,7 @@
 #include <xmmintrin.h>
 #include <stdlib.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x141251020
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -39,21 +40,6 @@ public:
     void* pData;   // 0x0 (BSStringPool::Entry*)
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        T* pTemp = m_pObject;
-        if (pTemp)
-            pTemp->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // gamebryo/corelibs/nimain/nipoint3.h: the SIMD point (16-byte aligned, w unused)
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {

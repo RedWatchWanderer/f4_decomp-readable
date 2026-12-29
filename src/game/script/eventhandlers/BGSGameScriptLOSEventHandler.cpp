@@ -21,6 +21,9 @@
 #include "shared/ScriptArrayCallbackFunction.h"
 #include "shared/StringHandle.h"
 #include "shared/ThreadScrapAllocatorCopy.h"
+#include "Actor.h"
+#include "TESObjectREFR.h"
+#include "shared/FixedString.h"
 
 // @f4 0x14132fd00
 namespace ns_BGSGameScriptLOSEventHandler_lambda_3917b636_operator_call {
@@ -533,8 +536,6 @@ fail:
 
 // @f4 0x141331950
 namespace ns_GameScript_Internal_LOSDetectionEventData_Update {
-class Actor;
-class TESObjectREFR;
 
 // Only the form type byte is needed here.
 class TESForm {
@@ -2100,9 +2101,6 @@ void BSScript_ErrorLogger_PostError_lambda_30da130d(void* logger, void* lambda, 
 
 // @f4 0x141334090
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_19 {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -2197,9 +2195,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_19(Target* target, char* te
 
 // @f4 0x141334110
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_4713f507 {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -2294,9 +2289,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_4713f507(Target* target, 
 
 // @f4 0x141334190
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_5ae089e4 {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -2391,9 +2383,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_5ae089e4(Target* target, 
 
 // @f4 0x141334210
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_89635543 {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -2825,7 +2814,6 @@ namespace ns_GameScript_Internal_LOSDirectEventData_ctor_BSTSmartPointer {
 extern void* GameScript_Internal_LOSEventData_vftable;
 extern void* GameScript_Internal_LOSDirectEventData_vftable;
 
-struct BSFixedString { void* unk00; };
 extern "C" void BSFixedString_ctor_2(BSFixedString* self, const BSFixedString* src);
 extern "C" void BSScript_Object_IncRef(void* object);
 
@@ -3412,13 +3400,11 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
 
 // @f4 0x141335130
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_4713f507 {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-struct FixedString { const char* text; };
 struct NamedValue
 {
     const void* operations;
@@ -3926,9 +3912,6 @@ public:
     const char* pData;
 };
 
-class FixedLengthMemoryManagementPol
-{
-};
 
 typedef BSStringT<char, 1024, FixedLengthMemoryManagementPol> ErrorText;
 

@@ -14,6 +14,7 @@
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
+#include "AIProcess.h"
 
 // @f4 0x14123caa0
 namespace ns_CombatAIFormulas_Cover_lambda_3917b636_operator_call {
@@ -50,12 +51,10 @@ bool CombatAIFormulas_Cover_lambda_4b841932_operator_call(void* context, Managed
 
 // @f4 0x14123cb40
 namespace ns_CombatAIFormulas_CalcCoverRanges {
-class AIProcess;
 class ActorMover;
 class BGSKeyword;
 class BGSLocation;
 class MovementControllerNPC;
-class TESForm;
 class TESPackage;
 
 // src: reasoned layout for the cover distance limits

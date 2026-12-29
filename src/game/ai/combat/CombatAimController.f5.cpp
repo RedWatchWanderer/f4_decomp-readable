@@ -21,21 +21,19 @@
 #include "Actor.h"
 #include "shared/BSTHashMapTraits.h"
 #include "shared/BSTScatterTableTraits.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "BSFixedString.h"
+#include "shared/HandleManager.h"
+#include "NiAVObject.h"
+#include "TESObjectREFR.h"
+#include "TESForm.h"
+#include "shared/CombatTargetPtrProxy.h"
+#include "shared/CombatRange.h"
 
 // @f4 0x140fef2d0
 namespace ns_CombatAimController_CheckAim_float {
 class HandleManager;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 // Only the members this function needs. No virtual function of TESForm is called here.
 class TESForm
@@ -250,7 +248,6 @@ struct BSTScatterTableEntry : BSTScatterTableDefaultKVStorage<Key, Value>
 };
 
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 // Scatter table types cut down to the two template arguments this layout needs (the real traits take more).
 template <class Key, class Value>
@@ -275,7 +272,6 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 {
 };
 
-class BSFixedString;
 class CombatDelegateBase;
 template <class T, int N> class BSTSmallArray;
 class CombatBehaviorTree;
@@ -410,9 +406,6 @@ namespace ns_CombatProjectileAimController_CalculateAimLocation_CombatAimControl
 class Actor;
 class BGSProjectile;
 class CombatController;
-class HandleManager;
-class NiAVObject;
-class TESObjectREFR;
 
 extern const BSUntypedPointerHandle<21, 5> BSUntypedPointerHandle_21_5_hNull;  // BSUntypedPointerHandle<21,5>::hNull
 extern float AITimer_fTimer;                                // AITimer::fTimer
@@ -450,23 +443,7 @@ public:
     T* m_pObject;
 };
 
-// src: PDB 1.10.155 (the virtual destructor, members; the size, 0x20)
-class TESForm
-{
-public:
-    virtual ~TESForm();
 
-    uint8_t unknown008[0x18];
-};
-
-// src: PDB 1.10.155 (bases, member data at 0xc0; the size, 0x110)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    uint8_t unknown030[0x90];
-    OBJ_REFR data;
-    uint8_t unknown0f0[0x20];
-};
 
 // src: PDB 1.10.155 (class template, base, constructors, the size, 0x4)
 template <class T, class T1>
@@ -534,10 +511,6 @@ public:
     T* pObject;
 };
 
-// src: PDB 1.10.155 (bases, the size, 0x20)
-class CombatTargetPtrProxy : public CombatHandlePtrProxy<Actor>, public CombatHandlePtrProxy<TESObjectREFR>
-{
-};
 
 // src: PDB 1.10.155 (base, member, constructor from the proxy, the size, 0x18)
 class CombatTargetPtr : public CombatHandlePtr<TESObjectREFR>
@@ -619,13 +592,6 @@ public:
     uint8_t unknown330[0x160];
 };
 
-// src: PDB 1.10.155 (class, members; the size, 0x8)
-class CombatRange
-{
-public:
-    float fMinRange;
-    float fMaxRange;
-};
 
 // src: PDB 1.10.155 (base, the nested enumeration FLAGS with its enumerators, members at their offsets, QFlag with its
 // parameter, SetFlag, GetAttacker, GetTarget; the size, 0x40)
@@ -855,12 +821,6 @@ public:
 };
 // GetHeight takes the actor as receiver. The shared class omits this member.
 extern float Actor_GetHeight(const Actor *self);
-class CombatTargetPtrProxy {
-public:
-    ActorSource attacker;
-    TESObjectREFR *reference;
-    ReferenceHandle referenceHandle;
-};
 class CombatTargetPtr {
 public:
     NiPointer<TESObjectREFR> held;
@@ -903,10 +863,6 @@ public:
 };
 
 extern float AITimer_fTimer;
-class CombatRange {
-public:
-    float fMin, fMax;
-};
 class CombatProjectileAimController : public CombatAimController {
 public:
     class BGSProjectile *pProjectile;

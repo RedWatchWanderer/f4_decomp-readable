@@ -1110,13 +1110,6 @@ struct hkDataClass_MemberInfo
     const void* m_valuePtr;
 };
 
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
-    hkBool32 operator==(const hkDataObject_Handle& h) const { return p0 == h.p0 && p1 == h.p1; }
-    hkBool32 operator!=(const hkDataObject_Handle& h) const { return p0 != h.p0 || p1 != h.p1; }
-};
 
 // src: Havok 2014.1 Common/Serialize/Data/hkDataObjectImpl.h:23-72 (hkDataRefCounted)
 class hkDataRefCounted

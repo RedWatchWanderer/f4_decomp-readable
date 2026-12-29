@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include <stddef.h>
+#include "shared/FixedString.h"
+#include "NiAVObject.h"
 
 // @f4 0x140b67cc0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -24,9 +26,7 @@ struct SomeObj
 };
 
 struct Value;
-struct FixedString;
 struct ScrapArray;
-struct NiAVObject;
 
 void* Scaleform_GFx_Value_ObjectInterface_GetMember(void*, void*, const char*, void*, unsigned char);
 void Scaleform_GFx_Movie_CreateObject(__int64, __int64, int, int, int);
@@ -171,10 +171,6 @@ static_assert(offsetof(BSPlatform::BSUserContent, workInProgress) == 0x62, "work
 static_assert(offsetof(BSPlatform::BSUserContent, projectId) == 0x78, "projectId offset");
 static_assert(offsetof(BSPlatform::BSUserContent, thumbnailSize) == 0xc0, "thumbnailSize offset");
 
-struct FixedString
-{
-    const char* string;
-};
 
 static __forceinline void DestroyFixedString(FixedString* string)
 {

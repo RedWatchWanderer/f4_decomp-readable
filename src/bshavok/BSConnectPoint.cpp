@@ -31,6 +31,17 @@
 #include "shared/Member8_Object.h"
 #include "shared/PointerEntry.h"
 #include "shared/RefObj.h"
+#include "shared/HashTable.h"
+#include "shared/NiBinaryStream.h"
+#include "shared/BSStreamHeader.h"
+#include "shared/FixedString.h"
+#include "NiExtraData.h"
+#include "NiAVObject.h"
+#include "NiObjectNET.h"
+#include "shared/NiTFlags.h"
+#include "shared/BSTAtomicValue.h"
+#include "shared/NiTObjectArray.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x141d66700
 namespace ns_BSConnectPoint_Children_CreateClone {
@@ -55,39 +66,8 @@ namespace ns_BSConnectPoint_Children_LoadBinary {
 
 class NiObjectGroup;
 class NiSearchPath;
-class NiObject;
 
-// src: PC_PDB_2019 NiBinaryStream
-class NiBinaryStream
-{
-  public:
-    virtual ~NiBinaryStream();
-    virtual bool IsValid();
-    virtual void Seek(int64_t aiNumBytes);
-    virtual uint64_t GetPosition();
-    virtual void GetBufferInfo(void* arInfo);
-    virtual uint64_t DoRead(void* apvBuffer, uint64_t auiBytes);
 
-    // reads raw bytes and advances the stream position
-    uint64_t Read(void* apvBuffer, uint64_t auiBytes)
-    {
-        uint64_t uiRead = DoRead(apvBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiRead;
-        return uiRead;
-    }
-
-    uint64_t m_uiAbsoluteCurrentPos;
-};
-
-// src: PC_PDB_2019 BSStreamHeader
-struct BSStreamHeader
-{
-    unsigned int uiVersion;
-    char pAuthor[64];
-    char pProcessScript[64];
-    char pExportScript[64];
-    char pMaxFilePath[260];
-};
 
 // src: PC_PDB_2019 BSTSmallArray<NiObjectGroup *,4>
 struct NiObjectGroupSmallArray
@@ -289,14 +269,6 @@ void BSConnectPoint_Children_RegisterStreamables(void)
 namespace ns_BSConnectPoint_Children_SaveBinary {
 // Saves a BSConnectPoint::Children extra-data block: the base data, a flag, the child count and each child name.
 
-// A reference-counted engine string.  src: modding community
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 0x141b41fe0
-    const char* QString() const;
-
-    void* data;  // 00
-};
 
 // A byte stream the NIF writer saves into.  src: RTTI (class key)
 class NiBinaryStream {
@@ -597,15 +569,6 @@ NiObject* BSConnectPoint::Children::CreateObject()
 
 // @f4 0x141d66a40
 namespace ns_BSConnectPoint_Children_ctor_uint {
-// BSConnectPoint_Children_ctor_uint: constructs a BSConnectPoint::Children record (src: RTTI — the
-// vftable of BSConnectPoint::Children installed at +0x00).  It builds an array
-// of referenced NiExtraData children and copy-assigns each supplied element
-// with the engine's refcounting store.
-// NiExtraData-like referenced object: refcount at +8 (src: BSFixedString_ctor_2).
-struct NiRefObject {
-    void* vftable;
-    uint32_t refCount;
-};
 
 extern "C" {
 extern char BSConnectPoint_Children_TagS;                 // src: data reference at +0x18
@@ -812,10 +775,6 @@ void Obj::BSConnectPoint_Parent_LoadBinary(NiStream* s) {
 
 // @f4 0x141d670b0
 namespace ns_BSConnectPoint_Parent_FindParent {
-struct FixedString
-{
-    const char* text;
-};
 
 struct SceneObject
 {
@@ -1030,20 +989,6 @@ void BSConnectPoint_Parents_RegisterStreamables(void)
 
 // @f4 0x141d676a0
 namespace ns_BSConnectPoint_Parents_SaveBinary {
-class NiBinaryStream {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual uint64_t WriteRaw(const void* data, uint32_t size);
-
-    void Write(const void* data, uint32_t size) { position += WriteRaw(data, size); }
-
-    uint64_t position;
-};
 
 class NiStream {
 public:
@@ -1126,7 +1071,6 @@ void BSConnectPoint_Parents_IsEqual(void)
 // @f4 0x141d67870
 namespace ns_BSConnectPoint_Parents_ctor {
 namespace BSStringPool { struct Entry; }
-class BSFixedString { const BSStringPool::Entry* entry; };
 
 class NiExtraData : public NiObject {
 public:
@@ -1237,7 +1181,6 @@ void BSConnectPoint_ChildOrigin_ClearAllOriginData(Object* __restrict node)
 
 // @f4 0x141d67dc0
 namespace ns_BSConnectPoint_Connect {
-class NiExtraData;
 
 class NiObjectNET
 {
@@ -1673,66 +1616,6 @@ void GenerateCRC(uint32_t& crc, uint64_t value, uint32_t seed) throw();
 }
 
 
-// src: RTTI and modding community
-class NiAVObject : public NiRefObject {
-public:
-    virtual void GetRTTI();
-    virtual void IsNode();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriStrips();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLines();
-    virtual void IsLight();
-    virtual void IsCollisionObject();
-    virtual void IsBlendCollisionObject();
-    virtual void IsRigidBody();
-    virtual void IsLimitedHingeConstraint();
-    virtual void IsNPCollisionObject();
-    virtual void IsPhysicsSystem();
-    virtual void IsNPCollisionObjectWithPhysics();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual void IsEqual();
-    virtual void ProcessClone();
-    virtual void PostLinkObject();
-    virtual void StreamCanSkip();
-    virtual void GetStreamableRTTI();
-    virtual void GetBlockAllocationSize();
-    virtual void GetGroup();
-    virtual void SetGroup();
-    virtual void AsControllerManager();
-    virtual void UpdateControllers();
-    virtual void PerformOp();
-    virtual void AttachProperty();
-    virtual void SetMaterialNeedsUpdate();
-    virtual void SetDefaultMaterialNeedsUpdate();
-    virtual void SetAppCulled();
-    virtual void GetObjectByName();
-    virtual void SetSelectiveUpdateFlags();
-    virtual void UpdateDownwardPass();
-    virtual void UpdateSelectedDownwardPass();
-    virtual void UpdateRigidDownwardPass();
-    virtual void UpdateWorldBound();
-    virtual void UpdateWorldData();
-    virtual void UpdateTransformAndBounds();
-    virtual void PreAttachUpdate();
-    virtual void PostAttachUpdate();
-};
 
 // src: PC_PDB_2019 0x141b98a10
 class NiNode : public NiAVObject {
@@ -1892,10 +1775,6 @@ class PerformOpFunc;
 class NiAlphaProperty;
 class NiCullingProcess;
 
-// src: PDB 1.10.155
-class NiObject : public NiRefObject
-{
-};
 
 // src: PDB 1.10.155
 class NiTimeController : public NiObject
@@ -1907,117 +1786,11 @@ class NiCollisionObject : public NiObject
 {
 };
 
-// src: PDB 1.10.155
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    void* pExtra;
-};
 
 
-// src: PDB 1.10.155
-template <class T, class Owner>
-struct NiTFlags
-{
-    T Flags;
-};
 
-// src: PDB 1.10.155
-template <class T>
-struct BSTAtomicValue
-{
-    T Value;
-};
 
-// src: PDB 1.10.155
-class NiAVObject : public NiObjectNET
-{
-public:
-    virtual const NiRTTI* GetRTTI();
-    virtual const NiNode* IsNode();
-    virtual NiNode* IsNode_2();
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-    virtual NiTriStrips* IsTriStrips();
-    virtual BSTriShape* IsTriShape();
-    virtual BSDynamicTriShape* IsDynamicTriShape();
-    virtual BSSegmentedTriShape* IsSegmentedTriShape();
-    virtual BSSubIndexTriShape* IsSubIndexTriShape();
-    virtual NiGeometry* IsNiGeometry();
-    virtual NiTriBasedGeom* IsNiTriBasedGeom();
-    virtual NiTriShape* IsNiTriShape();
-    virtual NiParticles* IsParticlesGeom();
-    virtual NiParticleSystem* IsParticleSystem();
-    virtual BSLines* IsLinesGeom();
-    virtual NiLight* IsLight();
-    virtual bhkNiCollisionObject* IsBhkNiCollisionObject();
-    virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();
-    virtual bhkRigidBody* IsBhkRigidBody() const;
-    virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();
-    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
-    virtual NiObject* CreateClone(NiCloningProcess*);
-    virtual void LoadBinary(NiStream*);
-    virtual void LinkObject(NiStream*);
-    virtual bool RegisterStreamables(NiStream*);
-    virtual void SaveBinary(NiStream*);
-    virtual bool IsEqual(NiObject*);
-    virtual void ProcessClone(NiCloningProcess*);
-    virtual void PostLinkObject(NiStream*);
-    virtual bool StreamCanSkip();
-    virtual const NiRTTI* GetStreamableRTTI() const;
-    virtual unsigned int GetBlockAllocationSize();
-    virtual NiObjectGroup* GetGroup();
-    virtual void SetGroup(NiObjectGroup*);
-    virtual NiControllerManager* IsNiControllerManager();
-    virtual void UpdateControllers(NiUpdateData*);
-    virtual void PerformOp(PerformOpFunc*);
-    virtual void AttachProperty(NiAlphaProperty*);
-    virtual void SetMaterialNeedsUpdate(bool);
-    virtual void SetDefaultMaterialNeedsUpdateFlag(bool);
-    virtual void SetAppCulled(bool) throw();
-    virtual NiAVObject* GetObjectByName(const BSFixedString*);
-    virtual void SetSelectiveUpdateFlags(bool*, bool, bool*);
-    virtual void UpdateDownwardPass(NiUpdateData*, unsigned int);
-    virtual void UpdateSelectedDownwardPass(NiUpdateData*, unsigned int);
-    virtual void UpdateRigidDownwardPass(NiUpdateData*, unsigned int);
-    virtual void UpdateWorldBound();
-    virtual void UpdateWorldData(NiUpdateData*);
-    virtual void UpdateTransformAndBounds(NiUpdateData*);
-    virtual void UpdateTransforms(NiUpdateData*);
-    virtual void PreAttachUpdate(NiNode*, NiUpdateData*);
-    virtual void PostAttachUpdate();
-    virtual void OnVisible(NiCullingProcess*);
 
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiPointer<NiCollisionObject> m_spCollisionObject;
-    NiTFlags<unsigned __int64, NiAVObject> m_uFlags;
-    unsigned __int64 uiUserData;
-    float fFadeAmount;
-    unsigned char eMultType;
-    unsigned char cMeshLODFadingLevel;
-    unsigned char ucCurrentMeshLODLevel;
-    unsigned char ucPreviousMeshLODLevel;
-};
-
-// src: PDB 1.10.155
-template <class T>
-struct NiTObjectArray
-{
-    void* __vftable;
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
 
 // src: PDB 1.10.155
 class NiNode : public NiAVObject
@@ -2085,10 +1858,6 @@ namespace BSSkin
     };
 }
 
-// src: PDB 1.10.155
-struct NoOpPreviousValueFunctor
-{
-};
 
 // src: PDB 1.10.155
 struct BSTScatterTableEntry
@@ -2475,13 +2244,6 @@ public:
     virtual const NiNode* IsNode() const;
 };
 
-template <class T> class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 class NiObjectNET : public NiObject {
     BSFixedString m_kName;
@@ -2831,7 +2593,6 @@ uint32_t Unknown::BSConnectPoint_lambda_439febf3_operator_call(const Unknown_Eve
 
 // @f4 0x141d695e0
 namespace ns_BSConnectPoint_lambda_67436ce3_operator_call {
-class NiAVObject;
 class bhkNPPhysicsSystem;
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -3362,7 +3123,6 @@ namespace BSContainer {
     };
 }
 
-class BSFixedString;
 extern "C" BSFixedString const BSConnectPoint_ChildOrigin_TagS;
 
 class NiObjectNET {
@@ -3541,13 +3301,6 @@ public:
     NiTransform m_kLocal;       // 30
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-    operator T*() const { return m_pObject; }
-};
 
 template <class T>
 class NiTObjectArray
@@ -5598,24 +5351,6 @@ BSTScatterTableBase<BoneMapTraits>::~BSTScatterTableBase()
 
 // @f4 0x141d6afa0
 namespace ns_BSTScatterTableDefaultKVStorage_dtor_NiAVObject {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -5649,24 +5384,6 @@ void PointerPair::BSTScatterTableDefaultKVStorage_dtor_NiAVObject()
 
 // @f4 0x141d6aff0
 namespace ns_BSTScatterTableEntry_dtor_NiAVObject {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -6062,24 +5779,6 @@ void StaticAllocator_Deallocate_NiPointer()
 
 // @f4 0x141d6b5a0
 namespace ns_BSTScatterTableKernel_DestructEntry_NiAVObject {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -6171,13 +5870,6 @@ struct HashEntry
     HashEntry* next;
 };
 
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-};
 
 // Finds an unused entry by scanning the table backwards from its free cursor; returns it, or null when none are free.
 HashEntry* BSTScatterTableKernel_GetNewEntry_BSFlattenedBoneRef(HashTable* table, HashEntry* entries)
@@ -6360,13 +6052,6 @@ void BSConnectPoint_ConnectPointName_Init(SplitName* output, const FixedString* 
 
 // @f4 0x141d6b890
 namespace ns_BSTArray_BSGeometry_BSScrapArrayAllocator_InitialReserve {
-// The stack-scrap block of a BSScrapArray.  src: RTTI (class key)
-class BSScrapArrayAllocator {
-public:
-    void* data;
-    uint32_t capacity;
-    void* scrapHeap;
-};
 
 extern uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
 

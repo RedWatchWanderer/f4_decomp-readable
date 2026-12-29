@@ -23,6 +23,16 @@
 #include "shared/NiRefObj.h"
 #include "shared/ScatterGrowSlot.h"
 #include "shared/ScatterTableCounts.h"
+#include "shared/OwnedObject.h"
+#include "shared/RefCounted.h"
+#include "shared/ScatterEntry.h"
+#include "shared/QueuedFile.h"
+#include "NiPointer.h"
+#include "shared/IOTask.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "TESForm.h"
+#include "BSHandleRefObject.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x140391250
 namespace ns_ExteriorCellLoader_lambda_3917b636_operator_call {
@@ -348,30 +358,8 @@ public:
     bool CellIsQueued(short asX, short asY) const;
 };
 
-class QueuedFile;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
-class IOTask
-{
-public:
-    virtual ~IOTask();
-    virtual void Cancel();
-    virtual void Run() = 0;
-
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-};
 
 class CellLoaderTask : public IOTask
 {
@@ -793,10 +781,6 @@ void MemoryManager_UpdateInitState(void *manager, int *state) throw();
 struct LockWord { volatile uint64_t word; };
 LockWord *BSReadWriteLock_ctor(void *self) throw();
 
-class MemoryManager {
-public:
-  void *Allocate(size_t size, uint32_t alignment, bool aligned) throw();
-};
 
 struct Entry {
   char data[0x10];
@@ -1317,11 +1301,6 @@ class NiNode;
 class ExteriorCellLoader;
 
 
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
 class TESObjectCELL {
 public:
@@ -1912,25 +1891,7 @@ bool ExteriorCellLoader_lambda_ae255a08_helper_func_cdecl(ManagedObject* const& 
 namespace ns_ExteriorCellLoader_lambda_67051cf4_operator_call {
 // src: reasoned name unknown; kept as the placeholder.
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint8_t unk08[0x20 - 0x08];
-};
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;
-};
 
 class DoorTeleportData {
 public:
@@ -1959,7 +1920,6 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
 
-class HandleManager;
 
 template <class T, class M>
 class BSPointerHandleManagerInterface {
@@ -2987,7 +2947,6 @@ ChunkQueue::~ChunkQueue() {
 
 // @f4 0x140394a80
 namespace ns_BSTScatterTableBase_dtor_CellLoaderTask {
-struct OwnedObject;
 
 struct RefObject
 {
@@ -3216,7 +3175,6 @@ bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_CellLoad
 
 // @f4 0x140394e30
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CellLoaderTask {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
@@ -4039,17 +3997,11 @@ void* BSTHashMapBase_RemoveAt_NiPointer_CellLoaderTask_BSTScatterTableBase(void*
 namespace ns_BSTHashMapBase_RemoveAt_uint_NiPointer_CellLoaderTask {
 void BSCRC32_GenerateCRC_2(uint32_t& crc, uint32_t key, uint32_t seed);
 
-struct RefCounted;
 
 struct RefPointer {
     RefCounted* object;
 };
 
-struct ScatterEntry {
-    uint32_t key;
-    RefPointer value;
-    ScatterEntry* next;
-};
 
 struct CopyValue {
     RefPointer* out;
@@ -4346,12 +4298,6 @@ void* BSTObjectArena_Reserve_CellLoaderTask(Queue* q) {
 
 // @f4 0x140395ec0
 namespace ns_BSTScatterTableKernel_SetAt_NiPointer_CellLoaderTask_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

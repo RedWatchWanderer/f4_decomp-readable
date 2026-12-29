@@ -36,6 +36,20 @@
 #include "shared/ScatterTableEntry.h"
 #include "shared/SearchValue.h"
 #include "shared/TreeBlock.h"
+#include "shared/StringHandle.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/FixedLengthMemoryManagementPol.h"
+#include "shared/Interface.h"
+#include "shared/StreamBuffer.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "BSTEventSource.h"
+#include "shared/RefCountedObject.h"
+#include "shared/LookupKey.h"
+#include "shared/PointerList.h"
+#include "shared/BSStorage.h"
+#include "BSTArray_inst.h"
+#include "shared/ManagedObject.h"
+#include "shared/FixedStr.h"
 
 // @f4 0x142730650
 namespace ns_BSScript_Internal_FunctionMessage_PreSave {
@@ -51,7 +65,6 @@ void BSScript_Internal_FunctionMessage_PreSave(char* apThis)
 
 // @f4 0x142730670
 namespace ns_BSScript_Internal_FunctionMessage_WriteMessage {
-struct Interface;
 
 struct StreamBuffer
 {
@@ -250,12 +263,6 @@ bool SavedEntry::BSScript_Internal_FunctionMessage_ReadMessage(Storage* storage,
 
 // @f4 0x142730940
 namespace ns_BSScript_Internal_SuspendedStack_WriteStack {
-// The memory a stream writes into directly.
-struct StreamBuffer {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t* cursor;
-};
 
 // An output stream: writes go straight into its buffer when it has one, else through the stream's own routine.
 // Results are error codes, 0 for success.
@@ -2527,12 +2534,6 @@ private:
     BSSpinLock* lock;
 };
 
-// src: PC_PDB_2019 0x141b13830
-struct BSTObjectArenaScrapAllocBase {
-    BSTObjectArenaScrapAllocBase();
-
-    class ScrapHeap* heap;
-};
 
 // src: PC_PDB_2019 0x141b138a0
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
@@ -2637,15 +2638,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 0x14273cc00
-template <class Event>
-class BSTEventSource {
-    BSSpinLock lock;
-    BSTArray<void*> sinks;
-    BSTArray<void*> pendingRegistrations;
-    BSTArray<void*> pendingUnregistrations;
-    bool notifying;
-};
 
 // src: PC_PDB_2019 0x14273cc00
 template <class Key, class Value>
@@ -3508,11 +3500,6 @@ public:
     T* pPtr;
 };
 
-class BSFixedString
-{
-public:
-    void* pData;
-};
 
 namespace BSScript {
 
@@ -3802,7 +3789,6 @@ namespace BSScript {
     }
 }
 
-struct SavedContext { unsigned value; };
 struct TaskRef { BSScript::Internal::CodeTasklet* ptr; };
 
 bool BSScript::Internal::VirtualMachine::StartScriptExecution(BSScript::Stack* apStack) {
@@ -4971,22 +4957,6 @@ public:
     bool UseStreamBuffer;                           // 0x18
 };
 
-// A position in an array.
-template <class T>
-class BSTArrayIterator
-{
-public:
-    explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    T& operator*() const { return *pEntry; }
-    BSTArrayIterator& operator++()
-    {
-        ++pEntry;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pEntry != arOther.pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -5187,10 +5157,6 @@ uint32_t BSScriptInternalVirtualMachine_lambda_51394d9e_operator_call(Owner** ho
 
 // @f4 0x14274be20
 namespace ns_BSScriptInternalVirtualMachine_lambda_9605dbb6_operator_call {
-struct FixedString
-{
-    const void* entry;
-};
 
 struct HandlePolicy;
 struct HandlePolicyOperations
@@ -5685,11 +5651,6 @@ bool ValueVisitor::BSScriptInternalVirtualMachine_lambda_b16391e4_operator_call(
 
 // @f4 0x14274c4a0
 namespace ns_BSScriptInternalVirtualMachine_lambda_3a565003_operator_call {
-// Stand-in for an interned string handle: one pointer, assigned from a text pointer.
-struct BSFixedString
-{
-    const char* handle;
-};
 
 // Stand-in for the owner: two object pointers, each resolved through the same lookup.
 struct Owner
@@ -5915,13 +5876,8 @@ extern "C" void BSScriptInternalVirtualMachine_lambda_be3baeb0_operator_call(Cls
 
 // @f4 0x14274cc70
 namespace ns_BSScriptInternalVirtualMachine_lambda_3176f3e9_operator_call {
-class BSFixedString;
 int BSsprintf(char *, unsigned __int64, char const *, ...);
 void BSScriptInternalVirtualMachine_lambda_3176f3e9_operator_call(uint64_t *a1,uint8_t *a2);
-class BSFixedString {
-public:
-    char const * QString() const;
-};
 
 uint8_t * BSFixedString_operator_shl(uint8_t *, char *);
 
@@ -6124,10 +6080,6 @@ public:
     void* m_pData;
 };
 
-// A fixed-length string buffer policy.  src: PC_PDB_2019
-class FixedLengthMemoryManagementPol
-{
-};
 
 // A sized string.  src: reasoned
 template <class T, int N, class MP>
@@ -7440,12 +7392,6 @@ bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, con
 
 // @f4 0x14274f310
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_uint64_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine_2 {
-struct ScatterTableEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterTableEntry* next;
-};
 
 extern void BSTScatterTableEntry_dtor_EventRelay(ScatterTableEntry* entry);   // entry destructor
 
@@ -7617,11 +7563,6 @@ namespace ns_BSTScatterTableBase_ConditionalRemoveAtImpl_BSFixedString {
 struct Entry;
 struct LookupOwner;
 
-struct LookupKey
-{
-    LookupOwner* owner;
-    uint32_t index;
-};
 
 struct PointerTable
 {
@@ -7693,12 +7634,9 @@ struct Cursor {
   Entry *p, *limit;
   Cursor() : p(0), limit(0) {}
 };
-struct BSTScatterTableDefaultKVStorage;
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy> class BSTSmartPointer;
 template <class K> struct BSTScatterTableDefaultHashPolicy;
-template <class K, class V, class Storage> struct BSTScatterTableEntry;
-template <class EntryType> struct BSTScatterTableHeapAllocator;
 template <class K, class V, class Storage, class Hash, class Alloc,
           unsigned Alignment>
 struct BSTScatterTableTraits;
@@ -9110,15 +9048,6 @@ uint32_t BSTArray_ForEach_Array_PreSaveFunctor(ElementArray* array, Visitor* vis
 
 // @f4 0x142750cb0
 namespace ns_BSTArray_ForEach_Object_PreSaveFunctor {
-// A list of element pointers: the block, its capacity and the number of elements in use.
-struct PointerList {
-    void** items;
-    uint64_t capacity;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : items; }
-    void** end() const { return count == 0 ? 0 : items + count; }
-};
 
 void BSScript_Object_PreSave(void* element, void* value);
 
@@ -9732,7 +9661,6 @@ namespace BSContainer
 }
 
 // src: RTTI
-class BSStorage;
 
 namespace BSScript
 {
@@ -10758,19 +10686,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // The reference count policy of a smart pointer.  src: modding community (Buffout 4 PDB, name)
 template <class T>
@@ -10993,19 +10908,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // The reference count policy of a smart pointer.  src: modding community (Buffout 4 PDB, name)
 struct BSTSmartPointerIntrusiveRefCount;
@@ -11469,19 +11371,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 namespace BSScript {
 namespace Internal {
@@ -11777,7 +11666,6 @@ struct BSTScatterTableEntry : Storage<Key, Value>
 };
 
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry> struct BSTScatterTableHeapAllocator;
 
 template <class K, class V, template <class, class> class Storage,
           class HashPolicy, class Allocator, unsigned int InitialSize>
@@ -12100,7 +11988,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_
 
 // @f4 0x142752810
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_3 {
-struct ManagedObject;
 
 struct ManagedPointer
 {
@@ -12582,7 +12469,6 @@ extern "C" void BSTScatterTableBase_KillTable_BSScript_Stack_BSTScatterTableScra
 
 // @f4 0x142753250
 namespace ns_BSTScatterTableBase_KillTable_BSScript_ObjectTypeInfo_BSTSmartPointerIntrusiveRefCount {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -12768,14 +12654,6 @@ inline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-// An intrusively reference-counted object with a virtual destructor.
-class RefCountedObject
-{
-public:
-    virtual ~RefCountedObject();
-
-    volatile long refCount;  // 08
-};
 
 // Smart pointer that releases its object when the last reference goes away.
 struct RefCountedPtr
@@ -14215,9 +14093,6 @@ void BSScript_ErrorLogger_PostError_lambda_f8b52b4d(void* logger, void* lambda, 
 
 // @f4 0x142754b40
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_32_BSScriptInternalVirtualMachine {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -14312,9 +14187,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_32_BSScriptInternalVirtualM
 
 // @f4 0x142754bc0
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_33_BSScriptInternalVirtualMachine {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -14409,9 +14281,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_33_BSScriptInternalVirtualM
 
 // @f4 0x142754c40
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_36_BSScriptInternalVirtualMachine {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -14506,9 +14375,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_36_BSScriptInternalVirtualM
 
 // @f4 0x142754cc0
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_37_BSScriptInternalVirtualMachine {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -14604,9 +14470,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_37_BSScriptInternalVirtualM
 // @f4 0x142754d40
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_39_BSScriptInternalVirtualMachine {
 
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -14702,9 +14565,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_39_BSScriptInternalVirtualM
 // @f4 0x142754dc0
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_40_BSScriptInternalVirtualMachine {
 
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -14800,9 +14660,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_40_BSScriptInternalVirtualM
 // @f4 0x142754e40
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_41_BSScriptInternalVirtualMachine {
 
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -14898,9 +14755,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_41_BSScriptInternalVirtualM
 // @f4 0x142754ec0
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_42_BSScriptInternalVirtualMachine {
 
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -14996,9 +14850,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_42_BSScriptInternalVirtualM
 // @f4 0x142754f40
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_43_BSScriptInternalVirtualMachine {
 
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -15094,9 +14945,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_43_BSScriptInternalVirtualM
 // @f4 0x142754fc0
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_44_BSScriptInternalVirtualMachine {
 
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -15191,9 +15039,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_44_BSScriptInternalVirtualM
 
 // @f4 0x142755040
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_45_BSScriptInternalVirtualMachine {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -15288,9 +15133,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_45_BSScriptInternalVirtualM
 
 // @f4 0x1427550c0
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_46_BSScriptInternalVirtualMachine {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -15385,9 +15227,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_46_BSScriptInternalVirtualM
 
 // @f4 0x142755140
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_48_BSScriptInternalVirtualMachine {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -15482,9 +15321,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_48_BSScriptInternalVirtualM
 
 // @f4 0x1427551c0
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_50_BSScriptInternalVirtualMachine {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -15579,9 +15415,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_50_BSScriptInternalVirtualM
 
 // @f4 0x142755240
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_54_BSScriptInternalVirtualMachine {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -15676,9 +15509,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_54_BSScriptInternalVirtualM
 
 // @f4 0x1427552c0
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_55_BSScriptInternalVirtualMachine {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -15773,9 +15603,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_55_BSScriptInternalVirtualM
 
 // @f4 0x142755340
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_58_BSScriptInternalVirtualMachine {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -15870,9 +15697,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_58_BSScriptInternalVirtualM
 
 // @f4 0x1427553c0
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_59_BSScriptInternalVirtualMachine {
-struct FixedString {
-    const void* entry;
-};
 
 struct CachedErrorMessage {
     const void* const* dispatch;
@@ -15914,9 +15738,6 @@ void ScriptVM::BSScript_IVirtualMachine_PostErrorToLogger_char_59_BSScriptIntern
 
 // @f4 0x142755440
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_81 {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -16011,9 +15832,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_81(Target* target, char* te
 
 // @f4 0x1427554c0
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_03937cd3 {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -16150,9 +15968,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_305d2cc5(void *this_, con
 
 // @f4 0x1427555c0
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_313bb608 {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -16247,9 +16062,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_313bb608(Target* target, 
 
 // @f4 0x142755640
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_523ce1a6 {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -16344,9 +16156,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_523ce1a6(Target* target, 
 
 // @f4 0x1427556c0
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_65ce5eb2 {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -16441,9 +16250,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_65ce5eb2(Target* target, 
 
 // @f4 0x142755740
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_7ae6587c {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -16538,9 +16344,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_7ae6587c(Target* target, 
 
 // @f4 0x1427557c0
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_7d3df9f8 {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -16635,9 +16438,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_7d3df9f8(Target* target, 
 
 // @f4 0x142755840
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_86ddea8a {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -16732,9 +16532,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_86ddea8a(Target* target, 
 
 // @f4 0x1427558c0
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_897dc3f8 {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -16829,9 +16626,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_897dc3f8(Target* target, 
 
 // @f4 0x142755940
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_9455d53f {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -16967,9 +16761,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_94a0b9b0(TheSink* a1, voi
 
 // @f4 0x142755a40
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_9605dbb6 {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -17064,9 +16855,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_9605dbb6(Target* target, 
 
 // @f4 0x142755ac0
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_9c72b51f {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -17161,9 +16949,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_9c72b51f(Target* target, 
 
 // @f4 0x142755b40
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_d269bb3c {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -17258,9 +17043,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_d269bb3c(Target* target, 
 
 // @f4 0x142755bc0
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_d3213256 {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -17355,9 +17137,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_d3213256(Target* target, 
 
 // @f4 0x142755c40
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_ece9c0d9 {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -17452,9 +17231,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_ece9c0d9(Target* target, 
 
 // @f4 0x142755cc0
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_fb99de77 {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -18150,9 +17926,6 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint3
 
 // @f4 0x142756690
 namespace ns_BSTScatterTableKernel_SetAt_BSScriptInternalVirtualMachine {
-struct FixedStr {
-    const void* pData;
-};
 
 extern "C" void BSFixedString_ctor_2(FixedStr* dst, const FixedStr* src);
 

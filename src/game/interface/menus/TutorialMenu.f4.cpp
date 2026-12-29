@@ -6,6 +6,8 @@
 #include <new>
 #include "Setting.h"
 #include "BSFixedString.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "TESForm.h"
 
 // @f4 0x1412b5300
 #pragma push_macro("SF_INLINE")
@@ -248,7 +250,6 @@ protected:
     static unsigned int MemoryManager_Instance_uiinitFence;
 };
 
-class DynamicMemoryManagementPol;
 
 // The engine's string.  src: PC_PDB_2019 (class name and layout); member functions src: reasoned (the inlined code)
 template <class C, int N, class Policy>
@@ -280,7 +281,6 @@ public:
 class BSString : public BSStringT<char, -1, DynamicMemoryManagementPol> {
 };
 
-class TESForm;
 
 // The part of a form that has a name.  src: PC_PDB_2019 (class name); the earlier virtual functions are not named here
 class TESFullName {

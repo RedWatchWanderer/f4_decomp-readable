@@ -5,11 +5,8 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSSimpleList.h"
-template <class Event> class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
-template <class T> class BSTValueRequestEvent;
+#include "BSTEventSink.h"
+#include "shared/BSTValueRequestEvent.h"
 template <class T> struct BSTOptional {
     T value;
     bool engaged;

@@ -6,6 +6,7 @@
 #include <malloc.h>
 #include "hkPlanarPrelude.h"
 #include "shared/ByteBuffer.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141894b90
 namespace ns_hknpSolverUtil_initSolverJacGrids {
@@ -263,34 +264,7 @@ void hknpSolverUtil::allocateSolverTemps(const hknpSimulationThreadContext& tl, 
 
 // @f4 0x141895300
 namespace ns_hknpSolverUtil_calculateProjectedPointVelocitiesUsingIntegratedVelocities {
-struct hkcdManifold4 {
-    int m_numPoints;
-    float m_minimumDistance;
-    hkVector4f m_normal;
-    hkVector4f m_weldNormal;
-    float m_distances[4];
-    hkVector4f m_positions[4];
-};
 
-class hknpMotion {
-public:
-    hkVector4f m_centerOfMassAndMassFactor;
-    hkQuaternionf m_orientation;
-    hkHalf m_inverseInertia[4];
-    hkUint32 m_firstAttachedBodyId;
-    hkUint32 m_solverId;
-    hkHalf m_linearVelocityCage[3];
-    hkHalf m_integrationFactor;
-    hkUint16 m_motionPropertiesId;
-    hkHalf m_maxLinearAccelerationDistancePerStep;
-    hkHalf m_maxRotationToPreventTunneling;
-    hkUint8 m_cellIndex;
-    hkUint8 m_spaceSplitterWeight;
-    hkVector4f m_linearVelocity;
-    hkVector4f m_angularVelocity;
-    hkVector4f m_previousStepLinearVelocity;
-    hkVector4f m_previousStepAngularVelocity;
-};
 
 class hknpSolverUtil {
 public:
@@ -336,38 +310,7 @@ void hknpSolverUtil::calculateProjectedPointVelocitiesUsingIntegratedVelocities(
 
 // @f4 0x141895660
 namespace ns_hknpSolverUtil_calculateProjectedPointVelocities {
-// src: PC_PDB_2019 (manifold layout and member names)
-struct hkcdManifold4
-{
-    int m_numPoints;
-    float m_minimumDistance;
-    hkVector4f m_normal;
-    hkVector4f m_weldNormal;
-    float m_distances[4];
-    hkVector4f m_positions[4];
-};
 
-// src: PC_PDB_2019 (motion layout and member names)
-class hknpMotion
-{
-public:
-    hkVector4f m_centerOfMassAndMassFactor;
-    hkQuaternionf m_orientation;
-    hkHalf m_inverseInertia[4];
-    unsigned int m_firstAttachedBodyId;
-    unsigned int m_solverId;
-    hkHalf m_linearVelocityCage[3];
-    hkHalf m_integrationFactor;
-    unsigned short m_motionPropertiesId;
-    hkHalf m_maxLinearAccelerationDistancePerStep;
-    hkHalf m_maxRotationToPreventTunneling;
-    unsigned char m_cellIndex;
-    unsigned char m_spaceSplitterWeight;
-    hkVector4f m_linearVelocity;
-    hkVector4f m_angularVelocity;
-    hkVector4f m_previousStepLinearVelocity;
-    hkVector4f m_previousStepAngularVelocity;
-};
 
 class hknpSolverUtil
 {

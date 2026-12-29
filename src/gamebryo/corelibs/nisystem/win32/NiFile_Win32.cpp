@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <windows.h>
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141b3e8f0
 namespace ns_NiFile_dtor {
@@ -159,19 +160,6 @@ uint64_t NiFile::DoRead(void* dst, uint64_t size)
 
 // @f4 0x141b3eb20
 namespace ns_NiFile_DoWrite {
-// src: PC_PDB_2019 0x141b3eb20
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual bool GetGood() const = 0;
-    virtual unsigned __int64 GetBufferAllocSize() const = 0;
-    virtual unsigned __int64 GetBufferReadSize() const = 0;
-    virtual unsigned __int64 GetPosition() const = 0;
-    virtual void SetEndianSwap(bool bDoSwap) = 0;
-
-    void* m_pvUserData;
-};
 
 class NiFile : public NiBinaryStream
 {

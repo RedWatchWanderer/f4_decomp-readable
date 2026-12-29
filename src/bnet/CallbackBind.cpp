@@ -455,13 +455,6 @@ void bnet_CallbackBind_dtor_DownloadFlow(void* self)
 
 // @f4 0x14261b620
 namespace ns_bnet_CallbackBind_dtor_CdpFileInfoResult {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -478,13 +471,6 @@ Callback::~Callback() {
 
 // @f4 0x14261b670
 namespace ns_bnet_CallbackBind_dtor_CdpKeyResult {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -501,13 +487,6 @@ Callback::~Callback() {
 
 // @f4 0x14261b6c0
 namespace ns_bnet_CallbackBind_dtor_FileChunk_DownloadFlow {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -1473,13 +1452,6 @@ bnet_CallbackBind_dtor_AccountQuickCreateFlow::~bnet_CallbackBind_dtor_AccountQu
 
 // @f4 0x142652840
 namespace ns_bnet_CallbackBind_dtor_BeamUserData {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -2722,13 +2694,6 @@ CallbackWrapper::CallbackWrapper(const CallbackWrapper& o)
 
 // @f4 0x142657660
 namespace ns_bnet_CallbackBind_dtor_BeamAuthResult_UserCredentialsAuthenticationFlow {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -3165,13 +3130,6 @@ void bnet_CallbackBind_dtor_bnet_std_ExternalAuthenticationFlow(void* self)
 
 // @f4 0x142659730
 namespace ns_bnet_CallbackBind_dtor_BeamAuthResult_ExternalAuthenticationFlow {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -3854,13 +3812,6 @@ void bnet_CallbackBind_dtor_UnlinkAccountFlow(void* self)
 
 // @f4 0x14265bf10
 namespace ns_bnet_CallbackBind_dtor_UpgradeTokenResult {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -4140,13 +4091,6 @@ bnet_UniquePtr_dtor_UpgradeTokenResult_HttpResponseInfo LocalCallbackBind::MakeP
 
 // @f4 0x142661cd0
 namespace ns_bnet_CallbackBind_dtor_ExternalAccountInfo {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -5272,13 +5216,6 @@ CallbackWrapper::CallbackWrapper(const CallbackWrapper& o)
 
 // @f4 0x14266b4e0
 namespace ns_bnet_CallbackBind_dtor_BeamAuthResult_GameAccountUserCredentialsAuthenticationFlow {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -6882,13 +6819,6 @@ void bnet_CallbackBind_dtor_UgcMtxPurchaseFlow(void* self)
 
 // @f4 0x142688bc0
 namespace ns_bnet_CallbackBind_dtor_PurchaseResult_UgcMtxPurchaseFlow {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -7156,13 +7086,6 @@ bnet_UniquePtr_dtor_VCCS_Wallet_PurchaseResult_HttpResponseInfo LocalCallbackBin
 
 // @f4 0x1426bac20
 namespace ns_bnet_CallbackBind_dtor_FileChunk_LegalDocument {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -7419,13 +7342,6 @@ void bnet_CallbackBind_dtor_FixedString(LocalCallback* p)
 
 // @f4 0x1426beca0
 namespace ns_bnet_CallbackBind_dtor_LegalDocument_AuthenticationFlow {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -7442,13 +7358,6 @@ Callback::~Callback() {
 
 // @f4 0x1426becf0
 namespace ns_bnet_CallbackBind_dtor_CdpAuthenticationResult {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();

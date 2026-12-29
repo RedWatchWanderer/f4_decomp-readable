@@ -17,17 +17,23 @@
 #include "shared/RefOwner.h"
 #include "shared/RefPtr.h"
 #include "shared/WordPair.h"
+#include "shared/CombatObjectBase.h"
+#include "shared/CombatInventoryItemMagicT.h"
+#include "NiRefObject.h"
+#include "NiPointer.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/BSTDerivedCreator.h"
+#include "shared/IBSTCreator.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141071b40
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterRestore_CombatObjectBase {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -55,13 +61,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141071b90
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterScript_CombatObjectBase {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -89,13 +93,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141071be0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterStagger_CombatObjectBase {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -123,13 +125,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141071c30
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterSummon_CombatObjectBase {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -156,7 +156,6 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 
 // @f4 0x141071c80
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterTargetEffect_CombatObjectBase {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -172,7 +171,6 @@ inline void GameHeapFree(void* memory)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
 }
 
-class CombatObjectBase;
 
 // Creator interface for one product type.
 template <class T>
@@ -202,13 +200,11 @@ CombatMagicCasterTargetEffectFactory* CombatMagicCasterTargetEffectFactory::Auto
 // @f4 0x141071cd0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterWard_CombatObjectBase {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -236,13 +232,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141071d20
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterArmor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -269,7 +263,6 @@ void* IBSTCreator<CombatObjectBase>::BSTDerivedCreator_scalar_deleting_dtor_Comb
 
 // @f4 0x141071d70
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterBoundItem {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -303,7 +296,6 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatInventoryItemMagicT_Comba
 
 // @f4 0x141071dc0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterChameleon {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -337,7 +329,6 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatInventoryItemMagicT_Comba
 
 // @f4 0x141071e10
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterCloak {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -371,7 +362,6 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatInventoryItemMagicT_Comba
 
 // @f4 0x141071e60
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterDisarm {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -405,7 +395,6 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatInventoryItemMagicT_Comba
 
 // @f4 0x141071eb0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterInvisibility {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -439,7 +428,6 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatInventoryItemMagicT_Comba
 
 // @f4 0x141071f00
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterLight {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -473,7 +461,6 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatInventoryItemMagicT_Comba
 
 // @f4 0x141071f50
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterOffensive {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -507,7 +494,6 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatInventoryItemMagicT_Comba
 
 // @f4 0x141071fa0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterParalyze {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -542,13 +528,11 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatInventoryItemMagicT_Comba
 // @f4 0x141071ff0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterReanimate {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -575,7 +559,6 @@ void* IBSTCreator<CombatObjectBase>::BSTDerivedCreator_scalar_deleting_dtor_Comb
 
 // @f4 0x141072040
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterRestore {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -613,7 +596,6 @@ namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemMagic_Com
 // magic inventory item.  The vtable slot is the class's virtual destructor.
 // src: RTTI (?$BSTDerivedCreator@...@VCombatObjectBase@@, virtual function slot 0)
 
-class CombatObjectBase;
 
 // src: RTTI (??_7?$IBSTCreator@VCombatObjectBase@@@@6B@)
 template <class U>
@@ -626,8 +608,6 @@ public:
 class CombatInventoryItemMagic;
 class CombatMagicCasterScript;
 
-template <class TItem, class TCaster>
-class CombatInventoryItemMagicT;
 
 // The generic creator pair for a combat object and the item type it builds.
 template <class T, class TBase>
@@ -658,7 +638,6 @@ void* BSTDerivedCreator<ScriptItemMagic, CombatObjectBase>::BSTDerivedCreator_sc
 
 // @f4 0x1410720e0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterStagger {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -692,7 +671,6 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatInventoryItemMagicT_Comba
 
 // @f4 0x141072130
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterSummon {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -726,7 +704,6 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatInventoryItemMagicT_Comba
 
 // @f4 0x141072180
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterTargetEffect {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -4230,7 +4207,6 @@ extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
 void MemoryManager_UpdateInitState(uint64_t*, int*);
-struct OwnedObject;
 void MemoryManager_Deallocate(uint64_t*, OwnedObject*, int);
 void CombatObjectBase_dtor(ManagedObject*);
 
@@ -5048,7 +5024,6 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_C
 
 // @f4 0x141074770
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterChameleon {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -5365,7 +5340,6 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_C
 
 // @f4 0x141074b70
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterRestore {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -5518,7 +5492,6 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_C
 
 // @f4 0x141074d70
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -7044,28 +7017,7 @@ void MemoryManager_UpdateInitState(void* singleton, int* state);
 void MemoryManager_Deallocate(void* manager, void* block, bool alignedBlock);
 void CombatObjectBase_dtor(void* object) throw();   // NiRefObject destructor body
 
-class __declspec(novtable) NiRefObject
-{
-public:
-    virtual ~NiRefObject() { CombatObjectBase_dtor(this); }
-    virtual void DeleteThis() throw();
 
-    long m_uiRefCount;  // 08
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        T* object = m_pObject;
-        if (object && _InterlockedDecrement(&object->m_uiRefCount) == 0)
-            object->DeleteThis();
-    }
-
-    T* m_pObject;
-};
 
 // src: RTTI (CombatObject, CombatMagicCaster, CombatMagicCasterScript).
 class __declspec(novtable) CombatObject : public NiRefObject
@@ -7283,7 +7235,6 @@ void* ScalarDeletingDestructor(CombatMagicCasterTargetEffect* object, unsigned i
 
 // @f4 0x141076020
 namespace ns_CombatMagicCasterWard_scalar_deleting_dtor {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -7414,9 +7365,6 @@ namespace ns_CombatMagicEffectDataManager_AddEffectData {
 struct CombatMagicEffectData;
 struct Entry;
 
-struct NoOpPreviousValueFunctor
-{
-};
 
 struct Table
 {
@@ -11171,10 +11119,6 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
 
 // @f4 0x14107a240
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterArmor {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -11211,10 +11155,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a290
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterBoundItem {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -11251,10 +11191,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a2e0
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterChameleon {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -11291,10 +11227,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a330
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterCloak {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -11331,10 +11263,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a380
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterDisarm {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -11371,10 +11299,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a3d0
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterInvisibility {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -11411,10 +11335,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a420
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterLight {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -11451,10 +11371,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a470
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterOffensive {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -11491,10 +11407,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a4c0
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterParalyze {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -11531,10 +11443,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a510
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterReanimate {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -11571,10 +11479,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a560
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterRestore {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -11611,10 +11515,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a5b0
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterScript {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -11651,10 +11551,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a600
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterStagger {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -11691,10 +11587,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a650
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterSummon {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -11731,10 +11623,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a6a0
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterTargetEffect {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -11771,10 +11659,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a6f0
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterWard {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -11811,10 +11695,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a740
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterArmor {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -11851,10 +11731,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a790
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterBoundItem {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -11891,10 +11767,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a7e0
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterChameleon {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -11931,10 +11803,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a830
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterCloak {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -11971,10 +11839,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a880
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterDisarm {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -12011,10 +11875,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a8d0
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterInvisibility {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -12051,10 +11911,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a920
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterLight {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -12117,10 +11973,6 @@ OffensivePotionItem* BSTDerivedCreator_Create_CombatInventoryItemPotion()
 
 // @f4 0x14107a9c0
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterParalyze {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -12157,10 +12009,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107aa10
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterReanimate {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -12197,10 +12045,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107aa60
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterRestore {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -12237,10 +12081,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107aab0
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterScript {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -12277,10 +12117,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107ab00
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterStagger {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -12317,10 +12153,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107ab50
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterSummon {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -12357,10 +12189,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107aba0
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterTargetEffect {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -12397,10 +12225,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107abf0
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterWard {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -12437,10 +12261,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107ac40
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterArmor {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -12477,10 +12297,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107ac90
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterBoundItem {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -12517,10 +12333,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107ace0
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterChameleon {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -12557,10 +12369,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107ad30
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterCloak {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -12597,10 +12405,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107ad80
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterDisarm {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -12637,10 +12441,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107add0
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterInvisibility {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -12677,10 +12477,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107ae20
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterLight {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -12717,10 +12513,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107ae70
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterOffensive {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -12757,10 +12549,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107aec0
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterParalyze {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -12797,10 +12585,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107af10
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterReanimate {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -12837,10 +12621,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107af60
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterRestore {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -12877,10 +12657,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107afb0
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterScript {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -12917,10 +12693,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107b000
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterStagger {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -12957,10 +12729,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107b050
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterSummon {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -12997,10 +12765,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107b0a0
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterTargetEffect {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -13037,10 +12801,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107b0f0
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterWard {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -13077,10 +12837,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107b140
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterArmor {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -13117,10 +12873,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107b190
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterBoundItem {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -13178,10 +12930,6 @@ MenuInstance* BSTDerivedCreator_Create_CombatInventoryItemStaff()
 
 // @f4 0x14107b230
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterCloak {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -13218,10 +12966,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107b280
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterDisarm {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -13258,10 +13002,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107b2d0
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterInvisibility {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -13298,10 +13038,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107b320
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterLight {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -13338,10 +13074,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107b370
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterOffensive {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -13378,10 +13110,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107b3c0
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterParalyze {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -13418,10 +13146,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107b410
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterReanimate {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -13458,10 +13182,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107b460
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterRestore {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -13498,10 +13218,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107b4b0
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterScript {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -13538,10 +13254,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107b500
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterStagger {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -13578,10 +13290,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107b550
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterSummon {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -13618,10 +13326,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107b5a0
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterTargetEffect {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -13658,10 +13362,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107b5f0
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterWard {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -13672,11 +13372,8 @@ class CombatInventoryItemStaff;
 
 class CombatMagicCasterWard;
 
-class CombatObjectBase;
 
-template <class TDerived, class TBase> struct BSTDerivedCreator;
 
-template <class T0, class T1> class CombatInventoryItemMagicT;
 
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterWard(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterWard>'s constructor; returns the new object
@@ -14034,7 +13731,6 @@ MagicCasterScript* Creator::BSTDerivedCreator_CombatMagicCasterLight_CombatObjec
 
 // @f4 0x14107b950
 namespace ns_BSTDerivedCreator_CombatMagicCasterOffensive_CombatObjectBase_Create {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -14082,12 +13778,6 @@ public:
     virtual ~CombatMagicCasterOffensive();
 };
 
-template<class Base>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator();
-    virtual Base* Create() const = 0;
-};
 
 template<class Derived, class Base>
 class BSTDerivedCreator : public IBSTCreator<Base> {
@@ -14262,13 +13952,6 @@ void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
 void BSTArrayHeapAllocator_ctor(void* allocator);
 
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
 
 // Makes objects of a class derived from Base.  src: modding community (Buffout 4 PDB)
 template <class T, class Base>
@@ -14294,13 +13977,6 @@ public:
     virtual ~CombatObjectBase();
 };
 
-// A counted pointer to a NiRefObject.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-template <class T>
-struct NiPointer {
-    NiPointer() : object(0) {}
-
-    T* object;
-};
 
 // A number that starts at zero.  src: reasoned
 struct Counter {

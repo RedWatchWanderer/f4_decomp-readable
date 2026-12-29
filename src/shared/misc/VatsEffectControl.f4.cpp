@@ -11,6 +11,12 @@
 #include "BSScrapArray.h"
 #include "shared/BSTArrayConstIterator.h"
 #include "shared/BSTArrayIteratorBase.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x1401e8040
 namespace ns_VatsEffectControl_InitSDM {
@@ -114,27 +120,6 @@ public:
     uint64_t uiUnknown580, uiUnknown588;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 extern NiPointer<BSShaderAccumulator> spAccumulator; // spAccumulator
 
@@ -212,8 +197,6 @@ class NiAccumulator {
 };
 class ShadowSceneNode;
 
-class NiAVObject {
-};
 
 class NiCamera : public NiAVObject {
 };
@@ -549,7 +532,6 @@ public:
     void* pShadowSceneNode;    // 558
     uint32_t uiRenderMode;     // 560
 };
-class NiAVObject;
 struct BSGeometry {
     uint32_t UpdateShaderProperty();
 };
@@ -561,21 +543,6 @@ public:
     void* data;            // 10
     char inlineStore[0x18];
     uint32_t count;        // 30
-};
-template <class T>
-class BSTArrayIterator {
-public:
-    BSTArrayIterator(T* apItem) { pItem[0] = apItem; }
-    T& operator*() const { return *pItem[0]; }
-    T* operator->() const { return pItem[0]; }
-    BSTArrayIterator& operator++()
-    {
-        ++pItem[0];
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& kOther) const { return pItem[0] != kOther.pItem[0]; }
-
-    T* pItem[1];
 };
 
 struct TargetArray {
@@ -761,7 +728,6 @@ void VatsEffectControl::RenderMask(NiCamera* apCamera)
 
 // @f4 0x1401ea820
 namespace ns_VatsEffectControl_lambda_f4b82b16_operator_call {
-class NiAVObject;
 class NiCamera;
 class BSCullingProcess;
 class BSShaderAccumulator;
@@ -788,16 +754,11 @@ extern BSShaderAccumulator* spAccumulator;
 void AccumulateVatsTarget(NiCamera* apCamera, VatsEffectTarget& arTarget, BSCullingProcess& arCulling);
 }
 
-struct BSTScatterTableDefaultKVStorage {};
 
 template <class KeyT>
 struct BSTScatterTableDefaultHashPolicy {};
 
-template <class KeyT, class ValueT, class StorageT>
-struct BSTScatterTableEntry {};
 
-template <class EntryT>
-struct BSTScatterTableHeapAllocator {};
 
 template <class KeyT, class ValueT, class StorageT, class HashPolicyT, class AllocatorT, uint32_t MinSize>
 struct BSTScatterTableTraits {};
@@ -879,7 +840,6 @@ public:
         EShaderPropertyFlag aeMaskFlag);
 };
 
-class NiAVObject {};
 
 class BSGeometry : public NiAVObject {
 public:

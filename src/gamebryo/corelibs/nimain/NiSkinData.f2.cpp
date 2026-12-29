@@ -4,15 +4,13 @@
 #include "NiPoint3.h"
 #include <cmath>
 #include <math.h>
+#include "NiMatrix3.h"
+#include "NiObject.h"
 
 // @f4 0x141bcccb0
 namespace ns_NiSkinData_IsEqual {
 // src: PC_PDB_2019 0x141bcccb0
 
-class NiMatrix3 {
-public:
-    float m_pEntry[3][4];
-};
 
 class NiTransform {
 public:
@@ -36,10 +34,6 @@ public:
     float m_fRadius;
 };
 
-class NiObject : public NiRefObject {
-public:
-    virtual bool IsEqual(NiObject* pkObject);
-};
 
 class NiSkinData : public NiObject {
 public:

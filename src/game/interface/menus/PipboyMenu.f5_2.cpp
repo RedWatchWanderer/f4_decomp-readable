@@ -1,16 +1,14 @@
 // Functions of game/interface/menus/PipboyMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "TESForm.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
+#include "TESObjectREFR.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x140b969b0
 namespace ns_nsPipboyMenu_CheckHardcoreFastTravel {
-class TESForm {
-public:
-    virtual ~TESForm();
-
-private:
-    char formFields[0x18];
-};
 
 class TESGlobal : public TESForm {
 public:
@@ -23,25 +21,8 @@ public:
     int GetItemIndex(const TESForm* form) const;
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-protected:
-    volatile long refCount;
-};
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
 template <class T> class NiPointer {
 public:
@@ -82,7 +63,6 @@ public:
     NiPointer<T> get() const;
 };
 
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(const BSPointerHandle<T>& handle, NiPointer<T>& result);

@@ -2,6 +2,9 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "shared/ShowingLongSubtitleEvent.h"
+#include "shared/BSTValueRequestEvent.h"
+#include "BSTEventSink.h"
 
 // @f4 0x140a1e440
 namespace ns_BSTGlobalEvent_EventSource_ctor_ShowingLongSubtitleEvent {
@@ -13,15 +16,7 @@ namespace BSTGlobalEvent {
     struct KillSDMEvent;
     template <class T> class EventSource;
 }
-class ShowingLongSubtitleEvent;
-template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -92,12 +87,6 @@ namespace BSTGlobalEvent {
 }
 class ShowingLongSubtitleEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();

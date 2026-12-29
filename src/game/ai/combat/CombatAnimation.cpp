@@ -19,6 +19,14 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "shared/Vector3.h"
+#include "TESObjectREFR.h"
+#include "BSHandleRefObject.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "Actor.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x140ff9560
 namespace ns_CombatAnimation_lambda_3917b636_operator_call {
@@ -496,10 +504,6 @@ bool CombatAnimation::GetEventData(const BSFixedString& arEvent, float& arfTime,
 
 // @f4 0x140ff9c50
 namespace ns_CombatAnimation_GetTranslation {
-struct Vector3
-{
-    float x, y, z;
-};
 
 struct Owner;
 
@@ -554,11 +558,6 @@ namespace AnimationSystemUtils
     void GetTranslationFromClipData(const BSScrapArray& clipData, float time, NiPoint3& translation);
 }
 
-class TESObjectREFR
-{
-public:
-    float GetScale() const;
-};
 
 class CombatAnimation
 {
@@ -627,38 +626,14 @@ public:
     __declspec(align(16)) NiPoint4 m_pEntry[3];
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-};
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 };
 
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;                                   // +00
-    BSTArray<BSTEventSink<Event>*> pSinksA;             // +08
-    BSTArray<BSTEventSink<Event>*> pPendingRegistersA;  // +20
-    BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;// +38
-    unsigned char cNotifying;                           // +50
-};
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 
@@ -714,13 +689,6 @@ class TESActionData : public BGSActionData
 {
 };
 
-class BSScrapArrayAllocator
-{
-public:
-    void* pScrapHeap;             // name guessed
-    void* data;
-    uint32_t capacity;
-};
 
 template <class T>
 class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase
@@ -981,10 +949,7 @@ namespace ns_CombatAnimation_Execute_TESObjectREFR {
 // CombatAnimation::Execute (Game/AI/Combat/CombatAnimation.cpp): builds a combat animation for the actor and runs its
 // action once.
 
-class TESObjectREFR;
-class Actor;
 class BGSAction;
-class TESForm;
 
 // src: PC_PDB_2019 (BSFixedString)
 class BSFixedString
@@ -1081,12 +1046,6 @@ public:
     TESForm* pDefaultObjectA[1];    // 20 (one per default object)
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 namespace AnimationSystemUtils
 {

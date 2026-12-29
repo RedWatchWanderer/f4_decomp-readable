@@ -12,6 +12,12 @@
 #include "IPostAnimationChannelUpdateFunctor.h"
 #include "IMovementState.h"
 #include "NiPoint3.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BGSObjectInstance.h"
+#include "BSFixedString.h"
+#include "BSPathingLocation.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/BGSObjectInstanceT.h"
 
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names (TA, IA, ...) are ours; bytes no
@@ -30,12 +36,10 @@ class BGSAnimationSequencer;
 struct BGSBehaviorRootData;
 class BGSDecalGroup;
 class BGSDialogueBranch;
-class BGSEquipIndex;
 class BGSEquipSlot;
 class BGSKeyword;
 class BGSLoadFormBuffer;
 class BGSLocation;
-class BGSObjectInstance;
 class BGSOutfit;
 class BGSPreviewTransform;
 class BGSSaveFormBuffer;
@@ -48,10 +52,7 @@ class BSAnimationGraphManager;
 struct BSAnimationUpdateData;
 enum BSEventNotifyControl;
 class BSFaceGenNiNode;
-class BSFixedString;
 struct BSMovementDataChangedEvent;
-class BSPathingLocation;
-class BSPathingRequest;
 class BSReadWriteLock;
 struct BSSubGraphActivationUpdate;
 class BSTransformDeltaEvent;
@@ -140,7 +141,6 @@ namespace PerkValueEvents
     struct PerkEntryUpdatedEvent;
     struct PerkValueChangedEvent;
 }
-template <class TA> class BGSObjectInstanceT;
 template <class TA, class TB> class BSPointerHandle;
 template <class TA, class TB> class BSPointerHandleManagerInterface;
 template <class TA> class BSPointerHandleSmartPointer;

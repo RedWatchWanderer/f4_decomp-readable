@@ -28,6 +28,14 @@
 #include "shared/OwnedRef.h"
 #include "shared/PointerEntry.h"
 #include "shared/RefBase.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
+#include "NiPoint4.h"
+#include "shared/BSTArrayIterator.h"
+#include "NiExtraData.h"
+#include "NiObjectNET.h"
+#include "shared/NiTObjectArray.h"
+#include "shared/BSTArrayIteratorBase.h"
 
 // @f4 0x14280f220
 namespace ns_ShadowSceneNode_PreOnVisible {
@@ -66,16 +74,9 @@ namespace ns_ShadowSceneNode_AddLight_bool {
 // src: PDB 1.10.155 (class, member, method and enumerator names, layouts)
 
 class BSLensFlareRenderData;
-class NiAVObject;
 class NiLight;
 class NiTexture;
 
-// src: PDB 1.10.155 (16 bytes, aligned to 16 as the PDB's layouts show: the creation parameters' rotation sits at
-// 0x80 and the structure is 0xB0 long; its union is not used here)
-class __declspec(align(16)) NiPoint4
-{
-    uint8_t unknown000[0x10];
-};
 
 
 // src: PDB 1.10.155 (the light shapes)
@@ -552,7 +553,6 @@ void Owner::ShadowSceneNode_RemoveLight_NiLight(void* key)
 
 // @f4 0x142810020
 namespace ns_ShadowSceneNode_RemoveQueuedLight {
-class NiAVObject;
 class BSPortalGraph;
 
 class BSLensFlareRenderData
@@ -568,18 +568,6 @@ public:
     T* m_pObject;
 };
 
-// Pointer iterator over a BSTArray's items.
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* apItem) : pItem(apItem) {}
-    T& operator*() const { return *pItem; }
-    BSTArrayIterator& operator++() { ++pItem; return *this; }
-    bool operator!=(const BSTArrayIterator& arIter) const { return pItem != arIter.pItem; }
-
-    T* pItem;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -1108,14 +1096,6 @@ public:
     uint32_t shadowAccumIndex;
 };
 
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return pointer; }
-
-private:
-    T* pointer;
-};
 
 template <class T>
 class BSTArrayIterator {
@@ -1325,8 +1305,6 @@ class NiExtraDataContainer;
 class NiCollisionObject;
 struct NiRTTI;
 namespace BSStringPool { struct Entry; }
-class BSFixedString { BSStringPool::Entry* entry; };
-template <class T> class NiPointer { T* object; };
 class NiObject : public NiRefObject {
 public:
     virtual const NiRTTI* GetRTTI() const;
@@ -1374,52 +1352,15 @@ bool ShadowSceneNode::UpdateQueuedObjectLightingStart(NiAVObject* object, Shadow
 namespace ns_ShadowSceneNode_SetCloudSunLight {
 class NiNode;
 class NiTimeController;
-class NiExtraData;
 class NiCollisionObject;
 namespace BSDeferredDecal {
 class BSDFDecal;
 }
 
-// src: modding community (NiPointer layout)
-template <class T>
-class NiPointer {
-    T* m_pObject;
-};
-
-// src: modding community (scene object layouts)
-class NiObjectNET : public NiObject {
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraData** m_ppkExtra;
-    unsigned short m_usExtraDataSize;
-    unsigned short m_usMaxSize;
-};
 
 
-class NiAVObject : public NiObjectNET {
-    NiNode* m_pkParent;
-    NiPointer<NiCollisionObject> m_spCollisionObject;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiTransform m_kPreviousWorld;
-    NiBound m_kWorldBound;
-    unsigned int m_uFlags;
-    void* m_pUserData;
-};
 
-template <class T>
-class NiTObjectArray {
-public:
-    virtual ~NiTObjectArray();
 
-private:
-
-    T* m_pBase;
-    unsigned int m_uiMaxSize;
-    unsigned int m_uiSize;
-    unsigned int m_uiESize;
-    unsigned int m_uiGrowBy;
-};
 
 class NiNode : public NiAVObject {
     NiTObjectArray<NiPointer<NiAVObject>> m_kChildren;
@@ -1597,16 +1538,6 @@ public:
     const_iterator end() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(data) + size); }
 };
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiLight;
 
@@ -2481,9 +2412,6 @@ public:
       ptr->release();
   }
   T *operator->() const { return ptr; }
-};
-struct BSTArrayIteratorBase {
-  ~BSTArrayIteratorBase() throw() {}
 };
 template <class T> struct ArrayIterator : BSTArrayIteratorBase {
   T *current;
@@ -4535,21 +4463,6 @@ namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Add {
 class BSLight : public NiRefObject {
 };
 
-// A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& other) : object(other.object)
-    {
-        T* pointer = other.object;
-        if (pointer) {
-            pointer->IncRefCount();
-        }
-        object = pointer;
-    }
-
-    T* object;
-};
 
 // BSTArray<NiPointer<BSLight>, BSTArrayHeapAllocator>
 struct BSLightNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -5157,16 +5070,6 @@ namespace ns_BSTArray_Remove_BSDeferredDecal {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
 
-template <class T> class NiPointer {
-public:
-    ~NiPointer() {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-
-private:
-    T* ptr;
-};
 
 class BSDeferredDecal {
 public:
@@ -5213,19 +5116,6 @@ namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Remove {
 class BSLight : public NiRefObject {
 };
 
-// A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 // BSTArray<NiPointer<BSLight>, BSTArrayHeapAllocator>
 struct NiPointerBSLightArray : BSTArrayHeapAllocator, BSTArrayBase {

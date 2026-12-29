@@ -21,6 +21,11 @@
 #include "shared/Member18_Object.h"
 #include "shared/PolymorphicObject.h"
 #include "shared/RefStub.h"
+#include "TESForm.h"
+#include "BSReadWriteLock.h"
+#include "shared/BSTArrayIterator.h"
+#include "BSExtraData.h"
+#include "shared/DynamicMemoryManagementPol.h"
 
 // @f4 0x140513be0
 namespace ns_TESScriptFunctions_lambda_79ff84d7_operator_call {
@@ -392,15 +397,6 @@ uint32_t BSTArray_ForEach_DisplayInventoryFunctor(EntryArray* entries, void* con
 
 // @f4 0x1405141e0
 namespace ns_BGSInventoryList_ForEach_DisplayInventoryFunctor {
-// src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
-class BSReadWriteLock {
-public:
-    void LockForRead();  // LockForRead: re-entrant for the thread that holds the write lock
-    void UnlockRead();  // UnlockRead
-
-    uint32_t writerThread;  // 0
-    uint32_t lockCount;     // 4
-};
 
 // Holds a read lock for its lifetime.
 class BSAutoReadLock {
@@ -458,23 +454,6 @@ namespace BSContainer {
     };
 }
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-private:
-    T* pCurrent;
-};
 
 // src: PC_PDB_2019 (class and member names)
 template <class T, class Allocator>
@@ -559,15 +538,6 @@ template BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAlloc
 
 // @f4 0x1405142d0
 namespace ns_BGSInventoryList_ForEach_GatherDataFunctor {
-// src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
-class BSReadWriteLock {
-public:
-    void LockForRead();  // LockForRead: re-entrant for the thread that holds the write lock
-    void UnlockRead();  // UnlockRead
-
-    uint32_t writerThread;  // 0
-    uint32_t lockCount;     // 4
-};
 
 // Holds a read lock for its lifetime.
 class BSAutoReadLock {
@@ -1542,26 +1512,12 @@ void* BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_ctor_TESScriptFunction
 
 // @f4 0x140515330
 namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_ctor_uint {
-class BSTArrayHeapAllocator
-{
-public:
-    void* storage;
-    uint32_t capacity;
-};
 
 struct BSTArrayCount
 {
     uint32_t count;
 };
 
-template <class Allocator>
-struct BSTArrayAllocatorFunctor
-{
-    virtual bool Reserve(uint32_t count, uint32_t elementSize);
-    Allocator* allocator;
-
-    explicit BSTArrayAllocatorFunctor(Allocator* heap) : allocator(heap) {}
-};
 
 struct PointerArray : BSTArrayHeapAllocator
 {
@@ -2380,10 +2336,8 @@ enum ForEachResult { Stop, Continue };
 }
 
 class ExtraDataList;
-class BSExtraData;
 BSExtraData* GetOutfitItemExtraData(const ExtraDataList*);
 
-class DynamicMemoryManagementPol;
 template <class Char, int Size, class Policy> class BSStringT {
 public:
     bool Set(const Char*, uint64_t);
@@ -2858,57 +2812,6 @@ void BSInputEnableLayer_EnableOtherEvent(const uint32_t& source, uint32_t second
 
 // @f4 0x140516cc0
 namespace ns_TESImageSpaceModifier_GetGetHit {
-// src: modding community (TESForm; only the virtual table up to slot 0x2e is modelled)
-class TESForm {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk1A();
-    virtual void Unk1B();
-    virtual void Unk1C();
-    virtual void Unk1D();
-    virtual void Unk1E();
-    virtual void Unk1F();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk2A();
-    virtual void Unk2B();
-    virtual void Unk2C();
-    virtual void Unk2D();
-    virtual bool PassesCollectTest() const;  // slot 0x2e (reasoned name: the visitor keeps the forms it accepts)
-};
 
 // src: RTTI .?AVTESImageSpaceModifier@@ (a TESForm)
 class TESImageSpaceModifier : public TESForm {

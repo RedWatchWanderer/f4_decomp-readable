@@ -12,6 +12,7 @@
 #include <intrin.h>
 #include "BSPathingLocation.h"
 #include <float.h>
+#include "shared/BSTSmallArrayHeapAllocatorCore.h"
 
 // @f4 0x14249cbd0
 namespace ns_BSPathingSolution_ComputeVirtualPathLength_uint {
@@ -301,10 +302,6 @@ public:
     char cData[0x48 - 0xc];
 };
 
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    uint32_t uiCapacity;
-};
 
 template <uint32_t BYTES>
 class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore {
@@ -739,13 +736,6 @@ bool PathFollower::BSPathingSolution_ComputeDistanceFromPathAndGoal(const PathLo
 
 // @f4 0x14249f470
 namespace ns_BSPathingSolution_FindMaximumSpeedAtParameter {
-// src: PC_PDB_2019 0x14249f470
-class NiPoint3
-{
-public:
-    float GetZAngleFromVector() const;
-    float x, y, z;
-};
 extern const NiPoint3 NiPoint3_ZERO; // NiPoint3::ZERO
 
 namespace MovementUtils

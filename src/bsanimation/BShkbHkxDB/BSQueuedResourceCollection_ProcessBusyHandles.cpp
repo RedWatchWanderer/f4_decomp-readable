@@ -1,6 +1,7 @@
 #include "f4_common.h"
 
 #include "BSTArray.h"
+#include "shared/BSAnimationDBData.h"
 
 // src: PC_PDB_2019 0x141b41ca0
 class BSFixedString {
@@ -13,7 +14,6 @@ private:
     const char* data; // src: reasoned from the interned string representation
 };
 
-class BSAnimationDBData;
 
 namespace BShkbHkxDB {
 struct DBTraits;

@@ -6,6 +6,9 @@
 #include <emmintrin.h>
 #include <stddef.h>
 #include "shared/DispatchObject.h"
+#include "IMovementState.h"
+#include "TESForm.h"
+#include "MemoryManager.h"
 
 // @f4 0x140e22df0
 namespace ns_ActorState_SetWeaponMagicDrawn {
@@ -26,12 +29,6 @@ enum class WEAPON_STATE : uint32_t
     kSheathing
 };
 
-// src: RTTI (IMovementState)
-class IMovementState
-{
-public:
-    virtual ~IMovementState();
-};
 
 // src: RTTI (ActorState), members after CommonLibF4 Actor.h
 class ActorState : public IMovementState
@@ -206,12 +203,6 @@ namespace ns_ActorState_DoSetMoveMode {
 
 // Private stand-ins until include/ has the types.
 
-// src: RTTI (IMovementState)
-class IMovementState
-{
-public:
-    virtual ~IMovementState();
-};
 
 // src: RTTI (ActorState), members after CommonLibF4 Actor.h
 class ActorState : public IMovementState
@@ -245,12 +236,6 @@ namespace ns_ActorState_DoSetMoveModeBits {
 
 // Private stand-ins until include/ has the types.
 
-// src: RTTI (IMovementState)
-class IMovementState
-{
-public:
-    virtual ~IMovementState();
-};
 
 // src: RTTI (ActorState), members after CommonLibF4 Actor.h
 class ActorState : public IMovementState
@@ -284,12 +269,6 @@ namespace ns_ActorState_DoClearMoveModeBits {
 
 // Private stand-ins until include/ has the types.
 
-// src: RTTI (IMovementState)
-class IMovementState
-{
-public:
-    virtual ~IMovementState();
-};
 
 // src: RTTI (ActorState), members after CommonLibF4 Actor.h
 class ActorState : public IMovementState
@@ -349,12 +328,6 @@ namespace ns_ActorState_DoGetMoveModeBits {
 
 // Private stand-ins until include/ has the types.
 
-// src: RTTI (IMovementState)
-class IMovementState
-{
-public:
-    virtual ~IMovementState();
-};
 
 // src: RTTI (ActorState), members after CommonLibF4 Actor.h
 class ActorState : public IMovementState
@@ -407,7 +380,6 @@ bool ActorState_DoGetSprinting(Self* self)
 
 // @f4 0x140e230b0
 namespace ns_ActorState_SaveGame {
-class TESForm;
 
 // src: PC_PDB_2019 (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
@@ -461,12 +433,6 @@ public:
     TESForm* pForm;         // 28
 };
 
-// src: RTTI (IMovementState)
-class IMovementState
-{
-public:
-    virtual ~IMovementState();
-};
 
 // src: PC_PDB_2019 (ActorState)
 class ActorState : public IMovementState
@@ -705,7 +671,6 @@ DispatchObject* IMovementState_ctor(DispatchObject* self)
 // @f4 0x140e23880
 namespace ns_ActorState_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);

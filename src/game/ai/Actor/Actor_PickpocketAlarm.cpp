@@ -24,6 +24,7 @@
 #include "BSSpinLock.h"
 #include "BSScrapArray.h"
 #include <intrin.h>
+#include "shared/BGSEquipIndex.h"
 
 // src: PC_PDB_2019 0x140d83530 (function name, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -84,7 +85,6 @@ struct hknpBodyId;
 struct LOADED_REF_DATA;
 enum ACTOR_LIFE_STATE;
 enum ACTOR_LOS_LOCATION;
-enum BGSEquipIndex;
 enum BIPED_OBJECT;
 enum BSEventNotifyControl;
 enum IO_TASK_PRIORITY;

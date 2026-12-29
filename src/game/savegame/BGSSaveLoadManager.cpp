@@ -37,6 +37,12 @@
 #include "shared/Part.h"
 #include "shared/ScatterEntry.h"
 #include "shared/ScatterTable.h"
+#include "NiPointer.h"
+#include "shared/NoOpFunctor.h"
+#include "Setting.h"
+#include "BSTEventSink.h"
+#include "shared/RefPtr.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
 
 // @f4 0x140cec3b0
 namespace ns_BGSSaveLoadManager_lambda_3917b636_operator_call {
@@ -2568,7 +2574,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& aruiCRC, unsigned __int64 auiValue, unsigned int auiSeed) throw();
 }
 
-struct BSTScatterTableDefaultKVStorage;
 
 // src: PC_PDB_2019 (BSTScatterTableDefaultHashPolicy<Key>)
 template <class Key>
@@ -5088,7 +5093,6 @@ public:
 
 namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
 class PositionPlayerEvent;
-template<class Event> class BSTEventSink { public: virtual ~BSTEventSink(); };
 
 class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
 public:
@@ -5138,12 +5142,6 @@ done:
 
 // @f4 0x140cf5970
 namespace ns_BSTScatterTableKernel_GetAt_uint64_NoOpPreviousValueFunctor {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
 
 struct HashTableHeader
 {
@@ -6299,9 +6297,6 @@ RecordHead* BSTScatterTableDefaultKVStorage_unsigned_int_BSFixedString_ctor(Reco
 
 // @f4 0x140cf71b0
 namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int64_BSFixedString_ctor {
-struct RefPtr {
-    void* pointee;
-};
 void BSFixedString_ctor_2(void*,void*);
 
 struct RefCountedHolder {
@@ -7274,7 +7269,6 @@ public:
     BSTMessageQueue* BSTMessageQueue_BGSSaveLoadThread_AsyncRequest_scalar_deleting_dtor(uint32_t flags);
 };
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -8016,20 +8010,6 @@ void BGSSaveLoadFileEntryPtrArray::Clear(bool freeMemory)
 // @f4 0x140cf92d0
 namespace ns_BSTArray_NiPointer_bhkCharProxyController_BSScrapArrayAllocator_Clear {
 
-// A counted reference to an object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 // The first base of bhkCharProxyController; it is not identified yet.
 class Unknown_Base
@@ -8044,16 +8024,6 @@ class bhkCharProxyController : public Unknown_Base, public NiRefObject
 {
 };
 
-// The block of a BSTArray taken from a thread's scrap heap.  src: PC_PDB_2019 (class name)
-class BSScrapArrayAllocator
-{
-public:
-    void Deallocate();
-
-    uint64_t unk00;
-    void* data;
-    uint32_t capacity;
-};
 
 // The engine's dynamic array: the allocator's block followed by the element count.  src: PC_PDB_2019 (class name)
 template <class T, class Allocator>
@@ -8295,18 +8265,6 @@ class bhkCharacterController : public bhkNPCollisionObjectUnlinked {};
 class hknpCharacterProxyListener : public hkReferencedObject {};
 class bhkCharProxyController : public hknpCharacterProxyListener, public bhkCharacterController {};
 
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (object)
-            object->DecRefCount();
-    }
-
-private:
-    T* object;
-};
 
 class ScrapHeap;
 template <class T, class Allocator>
@@ -8786,14 +8744,6 @@ uint32_t BSTScatterTableDefaultHashPolicy_BGSLocation_Hash(void* unused, const u
 
 // @f4 0x140cfa8b0
 namespace ns_BSTArray_InitialReserve_BSStringT_char_1_DynamicMemoryManagementPol_BSScrapArrayAllocator {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -9429,12 +9379,6 @@ void BSTHashMapBase_QContainsKey_uint64(Object* apArg1)
 
 // @f4 0x140cfb380
 namespace ns_BSTScatterTableKernel_QContainsKey_uint64_BSFixedString {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
 
 struct HashTableHeader
 {
@@ -9470,7 +9414,6 @@ bool BSTScatterTableKernel_QContainsKey_uint64_BSFixedString(HashTableHeader* ta
 namespace ns_BSTScatterTableBase_QContainsKeyImpl_uint64_BSFixedString {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
-struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
 
 struct ScatterTable {
     uint32_t pad0;
@@ -9533,12 +9476,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint32_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 // src: modding community
 struct BSTScatterTable;
@@ -9941,12 +9878,6 @@ extern "C" void BSTArray_RemoveLast_BSStringT(Cls* self)
 
 // @f4 0x140cfbd10
 namespace ns_BSTScatterTableKernel_SetAt_BGSSaveLoadManager_2 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -10123,7 +10054,6 @@ extern "C" void BSCRC32_GenerateCRC_2(uint32_t& crc, uint32_t key, uint32_t seed
 extern "C" int BSTScatterTableKernel_SetAtIfNotPresent_BGSSaveLoadManager(void* self, void* table, uint32_t crc, const uint32_t& key, const uint32_t& value, void* functor);
 extern "C" void BSTScatterTableBase_Rehash_uint_BSFixedString(void* self);
 
-struct NoOpFunctor { };
 struct Table { uint8_t pad[0x20]; void* entries; };
 
 bool BSTScatterTableBase_SetAtIfNotPresentImpl_uint_BSFixedString_BSTScatterTableDefaultKVStorage(Table* self, const uint32_t& key, const uint32_t& value)
@@ -10473,15 +10403,7 @@ int RegisterExitDestructor_PlayerIDUpdater()
 
 // @f4 0x142a9d400
 namespace ns_init_bOutputSaveGameScreenshot {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton

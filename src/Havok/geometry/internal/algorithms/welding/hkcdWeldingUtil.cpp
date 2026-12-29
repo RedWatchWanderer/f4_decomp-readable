@@ -3,6 +3,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1418ff660
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
@@ -439,22 +440,11 @@ namespace ns_hkcdWeldingUtil_applyModifiedNormal {
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
 
-struct hkcdManifold4;
 struct hkcdWeldingUtil;
 // Havok/geometry/internal/algorithms/welding/hkcdweldingutil.h:21  (size 0x1)
 struct hkcdWeldingUtil
 {
     static void applyModifiedNormal(hkVector4f const & newNormal, hkSimdFloat32 const & radiusA, hkcdManifold4 * __restrict manifoldBInOut);   // the target
-};
-// havok/source/geometry/internal/types/hkcdmanifold4.h:19  (size 0x80)
-struct hkcdManifold4
-{
-    int m_numPoints;   // 0x0
-    float m_minimumDistance;   // 0x4
-    hkVector4f m_normal;   // 0x10
-    hkVector4f m_weldNormal;   // 0x20
-    float m_distances[4];   // 0x30
-    hkVector4f m_positions[4];   // 0x40
 };
 
 // Layout checks (PDB size and field offsets): a wrong layout fails to compile; no code is generated.

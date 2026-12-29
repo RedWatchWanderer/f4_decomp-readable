@@ -1,11 +1,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "hkPlanarPrelude.h"
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
 class hkaAnimation
 {

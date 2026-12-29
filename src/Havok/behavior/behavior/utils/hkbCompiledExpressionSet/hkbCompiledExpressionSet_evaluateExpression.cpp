@@ -1,8 +1,14 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hkbContext.h"
+#include "shared/hkbVariableBindingSet.h"
+#include "shared/hkbVariableBounds.h"
+#include "hkbGeneratorOutput.h"
+#include "shared/hkbProjectData.h"
+#include "shared/hkbSpatialQueryInterface.h"
+#include "shared/hkbVariableValue.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
 
-class hkbVariableBindingSet;
 class hkbNodeInfo;
 class hkbGeneratorSyncInfo;
 class hkbGenerator;
@@ -13,21 +19,17 @@ class hkbGenerateNodesJob;
 class hkbSymbolIdMap;
 class hkbBehaviorGraphStringData;
 class hkbEventInfo;
-class hkbVariableBounds;
 class hkaSkeleton;
 class hkaSkeletonMapper;
 class hkaMirroredSkeleton;
 class hkbAnimationBindingSet;
 class hkCriticalSection;
-class hkbGeneratorOutput;
 class hkbRagdollDriver;
 class hkbRagdollInterface;
 class hkbCharacterControllerDriver;
 class hkbFootIkDriver;
 class hkbHandIkDriver;
 class hkbDockingDriver;
-class hkbProjectData;
-class hkbSpatialQueryInterface;
 class hkbWorld;
 class hkaBoneAttachment;
 class hkbProjectAssetManager;
@@ -105,11 +107,6 @@ public:
     hkEnum<VariableType, hkInt8> m_type;
 };
 
-class hkbVariableValue
-{
-public:
-    int m_value;
-};
 
 class hkbVariableValueSet : public hkReferencedObject
 {
@@ -166,14 +163,6 @@ public:
     hkRefPtr<hkbBehaviorGraphStringData> m_stringData;
 };
 
-class hkbGeneratorPartitionInfo
-{
-public:
-    hkUint32 m_boneMask[8];
-    hkUint32 m_partitionMask[1];
-    hkInt16 m_numBones;
-    hkInt16 m_numMaxPartitions;
-};
 
 class hkbBindable : public hkReferencedObject
 {

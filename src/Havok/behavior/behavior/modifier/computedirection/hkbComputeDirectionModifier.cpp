@@ -8,6 +8,8 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "hkbContext.h"
+#include "havok_base.h"
 
 // @f4 0x141ece160
 namespace ns_hkbComputeDirectionModifier_ctor {
@@ -94,7 +96,6 @@ extern "C" Ctx* hkbComputeDirectionModifier_ctor_2(Ctx* self, const Ctx* that)
 
 // @f4 0x141ece240
 namespace ns_hkbComputeDirectionModifier_activate {
-struct hkbContext;
 
 struct hkVector4f
 {
@@ -228,8 +229,6 @@ void hkbComputeDirectionModifier_modify(void* firstArg, Outer** holder, void* th
 
 // @f4 0x141ece2f0
 namespace ns_hkbComputeDirectionModifier_ctor_hkFinishLoadedObjectFlag {
-// src: PC_PDB_2019 141ece2f0 hkbComputeDirectionModifier::hkbComputeDirectionModifier
-class hkFinishLoadedObjectFlag { public: int m_finishing; };
 class hkbNode {
 public:
   virtual ~hkbNode();
@@ -260,37 +259,7 @@ hkbComputeDirectionModifier::hkbComputeDirectionModifier(hkFinishLoadedObjectFla
 namespace ns_hkbComputeDirectionModifier_operator_new {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-class hkMemoryRouter {
-public:
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    hkMemoryAllocator* m_heap;   // 58
-};
 
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    uint16_t m_referenceCount;    // 08
-    uint16_t m_memSizeAndFlags;   // 0a
-    uint32_t m_pad;
-};
 class hkbComputeDirectionModifier : public hkReferencedObject {
 public:
     static void* operator new(size_t nbytes);

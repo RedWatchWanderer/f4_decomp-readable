@@ -21,6 +21,8 @@
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
+#include "BaseFormComponent.h"
+#include "IAnimationGraphManagerHolder.h"
 
 // @f4 0x140fa2db0
 namespace ns_BarrierProjectile_ctor {
@@ -32,12 +34,6 @@ void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator) throw();   // 
 void BSTArrayBase_ctor(BSTArrayBase* base) throw();                 // BSTArrayBase::BSTArrayBase
 
 
-// src: RTTI (base classes and their subobject offsets in TESObjectREFR)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent
 {
@@ -51,11 +47,6 @@ public:
     uint8_t formType;               // 1A
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-};
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
@@ -64,18 +55,7 @@ namespace BGSInventoryListEvent
     struct Event;
 }
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 

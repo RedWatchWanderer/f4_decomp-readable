@@ -8,6 +8,8 @@
 #include "Actor.h"
 #include "BSPointerHandle.h"
 #include <float.h>
+#include "NiAVObject.h"
+#include "shared/TESDataHandler.h"
 
 typedef hkHandle<unsigned short, 0xffff, struct hknpMaterialIdDiscriminant> hknpMaterialId;
 class hknpCollisionFilter;
@@ -103,9 +105,7 @@ struct LOADED_REF_DATA {
 
 class TESObjectCELL;
 class TESObjectLAND;
-class NiAVObject;
 class TESLandTexture;
-class TESDataHandler;
 class TESWorldSpace;
 class TES {
 public:

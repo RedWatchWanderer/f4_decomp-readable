@@ -1,6 +1,7 @@
 // Functions of bscore/MemoryManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x141b0eb00
 namespace ns_MemoryManager_ProcessMemoryProblem {
@@ -31,12 +32,6 @@ public:
     void Notify(const Event& arEvent);
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 namespace MemoryManagement
 {

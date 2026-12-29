@@ -1,11 +1,11 @@
 // Functions of bnet/UgcEditRequest in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <vector>
+#include "shared/CbBase.h"
 
 // @f4 0x14262d400
 namespace ns_bnet_UgcEditRequest_ctor {
 namespace bnet_std { struct void_t; }
-struct CbBase {};
 extern const void *bnet_UgcEditRequest_ENDPOINT;
 extern void *bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity, bnet_Logger_s_maxDetail;

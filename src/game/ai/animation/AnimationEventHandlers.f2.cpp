@@ -1,6 +1,7 @@
 // Functions of game/ai/animation/AnimationEventHandlers in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140f6cc10
 namespace ns_BowZoomStartHandler_executeHandler {
@@ -49,7 +50,6 @@ struct EquipInst
     uint64_t m10;
 };
 
-struct BSFixedString {};
 
 struct BowZoomStartHandler
 {

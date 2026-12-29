@@ -10,6 +10,8 @@
 #include "shared/Factory.h"
 #include "shared/PolymorphicObject.h"
 #include "shared/VtableObject.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/BSTDerivedCreator.h"
 
 // @f4 0x14077b570
 namespace ns_PathingRequest_ctor {
@@ -108,12 +110,7 @@ void PathingRequest_Read(void)
 // @f4 0x14077b6a0
 namespace ns_AutoRegisterCreator_ctor_PathingRequest {
 class PathingRequest;
-class BSPathingRequest;
 
-template <class Derived, class Base>
-struct BSTDerivedCreator
-{
-};
 
 // Registry that maps keys to the factories creating pathing requests.
 template <class Product, int Buckets>
@@ -298,7 +295,6 @@ void* AutoRegisterCreator_scalar_deleting_dtor_PathingRequest(PolymorphicObject*
 
 // @f4 0x14077b8a0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PathingRequest {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -312,7 +308,6 @@ inline void FreeCreator(void* creator)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, creator, false);
 }
 
-class BSPathingRequest;
 
 template<class Request>
 class IBSTCreator
@@ -365,7 +360,6 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 
 // @f4 0x14077b940
 namespace ns_BSTDerivedCreator_PathingRequest_BSPathingRequest_scalar_deleting_dtor {
-class BSPathingRequest;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -466,10 +460,6 @@ namespace ns_BSTDerivedCreator_PathingRequest_BSPathingRequest_Destroy {
 
 #ifndef BSPathingRequest_DESTRUCTOR_DECLARED
 #define BSPathingRequest_DESTRUCTOR_DECLARED
-class BSPathingRequest {
-public:
-    virtual ~BSPathingRequest();
-};
 #endif
 
 void BSTDerivedCreator_PathingRequest_BSPathingRequest_Destroy(void*, BSPathingRequest* product)

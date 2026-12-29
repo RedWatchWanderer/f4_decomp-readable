@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "shared/BSTArrayConstIterator.h"
 
 // @f4 0x1400a3d70
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -18,16 +19,6 @@ public:
     };
 };
 
-template <class T>
-class BSTArrayConstIterator {
-public:
-    BSTArrayConstIterator(const T* ptr) : current(ptr) {}
-    const T& operator*() const { return *current; }
-    BSTArrayConstIterator& operator++() { ++current; return *this; }
-    bool operator!=(BSTArrayConstIterator rhs) const { return current != rhs.current; }
-private:
-    const T* current;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {

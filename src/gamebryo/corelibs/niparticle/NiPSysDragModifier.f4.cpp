@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
+#include "NiObject.h"
 
 // @f4 0x141c6f2f0
 namespace ns_NiPSysDragModifier_CreateObject {
@@ -37,9 +38,6 @@ struct MemoryContextScope {
     uint32_t saved;
 };
 
-// The base of Gamebryo's streamable objects.  src: RTTI
-class NiObject {
-};
 
 // src: RTTI
 class NiPSysDragModifier : public NiObject {

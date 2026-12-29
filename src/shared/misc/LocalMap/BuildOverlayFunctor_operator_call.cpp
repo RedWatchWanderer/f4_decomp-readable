@@ -9,12 +9,12 @@
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "shared/NiColorA.h"
 
 class TESObjectCELL : public TESForm {
 public:
     bool SkipOverlay() const { return ((iFormFlags >> 13) & 1) != 0; }
 };
-class NiColorA { public: float r, g, b, a; };
 struct TES { char worldState[0x58]; void *interiorCell; };
 extern TES *tes_2;
 class ScrapHeap;

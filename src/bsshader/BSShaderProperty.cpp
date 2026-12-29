@@ -10,6 +10,10 @@
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include "shared/HandleOwner.h"
+#include "NiObject.h"
+#include "shared/NiBinaryStream.h"
+#include "shared/RefCounted.h"
+#include "shared/NiTNewInterface.h"
 
 // @f4 0x1427bb720
 namespace ns_BSShaderProperty_CreateClone {
@@ -117,30 +121,8 @@ namespace ns_BSShaderProperty_SaveBinary {
 
 
 // Private stand-ins until include/ has the types.
-class NiObject;
 
-// Gamebryo's binary stream (layout after CommonLibF4 NiBinaryStream.h).
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual size_t DoRead(void* buffer, size_t bytes);           // src: CommonLibF4 NiBinaryStream.h, slot 05
-    virtual size_t DoWrite(const void* buffer, size_t bytes);    // src: CommonLibF4 NiBinaryStream.h, slot 06
 
-    // Reads the bytes and advances the stream's position by what was read.
-    void Read(void* buffer, size_t bytes) { absoluteCurrentPos += DoRead(buffer, bytes); }
-
-    // Writes the bytes and advances the stream's position by what was written.
-    void Write(const void* buffer, size_t bytes) { absoluteCurrentPos += DoWrite(buffer, bytes); }
-
-    size_t absoluteCurrentPos;   // src: CommonLibF4 NiBinaryStream.h
-};
-
-class BSFixedString;
 
 // Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
@@ -955,10 +937,6 @@ namespace ns_BSShaderProperty_SetPreRegisteredMaterial {
 extern "C" void BSMaterialManager_UnregisterMaterial(void* self, void* ptr);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
 
-struct RefCounted {
-    uint64_t unk00;
-    volatile long refCount;
-};
 
 struct Target {
     uint64_t unk00[11];
@@ -1125,7 +1103,6 @@ class NiAVObject : public NiObjectNET {
     uint8_t ucPreviousMeshLODLevel;
 };
 
-template <class T> class NiTNewInterface;
 
 template <class T, class Allocator> class NiTArray {
 public:

@@ -4,6 +4,8 @@
 #include <float.h>
 #include "NiObject.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
+#include "shared/NiTFlags.h"
 
 // @f4 0x141c29a90
 namespace ns_NiBlendInterpolator_LoadBinary {
@@ -216,36 +218,6 @@ public:
     }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* oldObject = m_pObject;
-        T* newObject = other.m_pObject;
-        if (oldObject != newObject)
-        {
-            if (newObject)
-                newObject->IncRefCount();
-            m_pObject = newObject;
-            if (oldObject)
-                oldObject->DecRefCount();
-        }
-        return *this;
-    }
-
-private:
-    T* m_pObject;
-};
 
 class NiInterpolator : public NiObject
 {
@@ -253,11 +225,6 @@ protected:
     float m_fLastTime;
 };
 
-template <class T, class Owner>
-struct NiTFlags
-{
-    T m_uFlags;
-};
 
 // src: PC_PDB_2019 0x141c2ab00 (array growth setting read by ReallocateArrays).
 extern unsigned char NiBlendInterpolator_ms_ucArrayGrowBy;

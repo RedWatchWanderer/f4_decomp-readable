@@ -2,18 +2,15 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hkbVariableBindingSet.h"
+#include "shared/hkbEventBase.h"
+#include "shared/hkbEventProperty.h"
 
 // @f4 0x141ef39a0
 namespace ns_hkbSenseHandleModifier_isValid {
 class hkbCharacter;
 class hkbNodeInfo;
 
-class hkbVariableBindingSet : public hkReferencedObject
-{
-public:
-    struct Binding;
-    const Binding* findBindingByMemberPath(const char* memberPath) const;
-};
 
 class hkbBindable : public hkReferencedObject
 {
@@ -55,16 +52,7 @@ public:
 
 class hkbEventPayload;
 
-class hkbEventBase
-{
-public:
-    int m_id;
-    hkRefPtr<hkbEventPayload> m_payload;
-};
 
-class hkbEventProperty : public hkbEventBase
-{
-};
 
 class hkbSenseHandleModifier : public hkbModifier
 {

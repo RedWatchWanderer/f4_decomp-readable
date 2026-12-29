@@ -4,6 +4,20 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hkPtrAndInt.h"
+#include "shared/hkSignal2.h"
+#include "shared/hkBitFieldStorage.h"
+#include "shared/hkBitFieldBase.h"
+#include "hkAabb16.h"
+#include "shared/hkSignal.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpBroadPhase.h"
+#include "shared/hknpConstraintIdDiscriminant.h"
+#include "shared/hknpSimulation.h"
+#include "hknpSolverInfo.h"
+#include "shared/hknpStepInput.h"
+#include "shared/hknpThreadSafetyCheck.h"
+#include "shared/hknpBodyIdDiscriminant.h"
 
 // @f4 0x141a75410
 namespace ns_hknpRagdollKeyFrameHierarchyUtility_initialize_hknpWorld {
@@ -66,14 +80,9 @@ namespace ns_hknpRagdollKeyFrameHierarchyUtility_initialize_RagdollControl {
 #endif
 template<class T0> class hkBlockStream;
 template<class T0> struct hkSignal1;
-template<class T0, class T1, int V2> class hkPtrAndInt;
-template<class T0, class T1> struct hkSignal2;
 template<class T0, class T1, class T2> struct hkSignal3;
-template<class T0> struct hkBitFieldStorage;
-template<class T0> class hkBitFieldBase;
 struct _RTL_CRITICAL_SECTION;
 struct _RTL_CRITICAL_SECTION_DEBUG;
-struct hkAabb16;
 class hkBitField;
 class hkBlockStreamAllocator;
 namespace hkBlockStreamBase {
@@ -86,17 +95,13 @@ class hkCriticalSection;
 class hkIntSpaceUtil;
 class hkPrimaryCommandDispatcher;
 class hkSecondaryCommandDispatcher;
-struct hkSignal;
 struct hkSlot;
 class hkaSkeleton;
 class hknpActionManager;
-class hknpBody;
 struct hknpBodyCinfo;
-struct hknpBodyId;
 struct hknpBodyIdBaseDiscriminant;
 class hknpBodyManager;
 class hknpBodyQualityLibrary;
-class hknpBroadPhase;
 class hknpBroadPhaseConfig;
 class hknpCollisionCacheManager;
 class hknpCollisionDispatcher;
@@ -105,18 +110,13 @@ class hknpCollisionQueryDispatcherBase;
 class hknpConstraint;
 class hknpConstraintAtomSolver;
 class hknpConstraintCinfo;
-struct hknpConstraintIdDiscriminant;
 class hknpConstraintManager;
 class hknpContactConstraintSolver;
-struct hknpContactSolverType;
 class hknpDeactivationManager;
 class hknpEventDispatcher;
 class hknpInternalCommandProcessor;
 class hknpMaterialLibrary;
-class hknpModifierManager;
-class hknpMotion;
 struct hknpMotionCinfo;
-struct hknpMotionId;
 struct hknpMotionIdBaseDiscriminant;
 class hknpMotionManager;
 class hknpMotionPropertiesLibrary;
@@ -132,18 +132,13 @@ namespace hknpRagdollKeyFrameHierarchyUtility {
 namespace hknpRagdollKeyFrameHierarchyUtility {
 	struct WorkElem;
 }
-class hknpShape;
 class hknpShapeManager;
 class hknpShapeTagCodec;
-class hknpSimulation;
 class hknpSimulationContext;
 class hknpSolverData;
-struct hknpSolverInfo;
 class hknpSolverSumVelocity;
 class hknpSolverVelocity;
 class hknpSpaceSplitter;
-struct hknpStepInput;
-class hknpThreadSafetyCheck;
 class hknpWorld;
 struct hknpWorldCinfo;
 struct hknpWorldSignals;
@@ -212,12 +207,6 @@ public:
 	hkVector4f m_bitScaleInv;
 	hkAabb m_aabb;
 };
-struct hknpBodyId : public hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>
-{
-	hknpBodyId() {}
-	explicit hknpBodyId(int value) : hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>(value) {}
-	hknpBodyId(const hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>& handle) : hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>(handle) {}
-};
 class hknpBodyManager
 {
 public:
@@ -254,16 +243,6 @@ public:
 	unsigned int m_numDestroyedConstraints;
 	hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> m_peakConstraintId;
 };
-struct hknpContactSolverType
-{
-	enum Enum {};
-};
-struct hknpMotionId : public hkHandle<unsigned int,2147483647,hknpMotionIdBaseDiscriminant>
-{
-	hknpMotionId() {}
-	explicit hknpMotionId(int value) : hkHandle<unsigned int,2147483647,hknpMotionIdBaseDiscriminant>(value) {}
-	hknpMotionId(const hkHandle<unsigned int,2147483647,hknpMotionIdBaseDiscriminant>& handle) : hkHandle<unsigned int,0x7fffffff,hknpMotionIdBaseDiscriminant>(handle) {}
-};
 class hknpMotionManager
 {
 public:
@@ -287,39 +266,6 @@ public:
 	hkArray<hknpShapeManager::MutableShapeInfo *,hkContainerHeapAllocator> m_freeMutableShapeInfos;
 	hkBool m_isAnyShapeMutated;
 };
-struct hknpSolverInfo
-{
-	float m_tau;
-	float m_frictionTau;
-	hkSimdFloat32 m_damping;
-	hkSimdFloat32 m_deltaTime;
-	hkSimdFloat32 m_invDeltaTime;
-	hkSimdFloat32 m_subStepDeltaTime;
-	hkSimdFloat32 m_subStepInvDeltaTime;
-	hkSimdFloat32 m_distanceToLinearTim;
-	hkSimdFloat32 m_linearTimToDistance;
-	hkSimdFloat32 m_collisionTolerance;
-	hkSimdFloat32 m_unitScale;
-	hkSimdFloat32 m_collisionAccuracy;
-	float m_maxApproachSpeedForHighQualitySolver;
-	int m_numSteps;
-	float m_invNumSteps;
-	int m_numMicroSteps;
-	float m_invNumMicroSteps;
-	float m_nominalGravityLength;
-	float m_expectedDeltaTime;
-	unsigned int m_stepSolveCount;
-	hkVector4f m_globalAccelerationPerSubStep;
-	hkVector4f m_globalAccelerationPerStep;
-	hkVector4f m_integrateVelocityFactor;
-	hkVector4f m_invIntegrateVelocityFactor;
-	hkSimdFloat32 m_rhsFactor;
-	hkSimdFloat32 m_frictionRhsFactor;
-	float m_dampDivTau;
-	float m_tauDivDamp;
-	float m_dampDivFrictionTau;
-	float m_frictionTauDivDamp;
-};
 struct _RTL_CRITICAL_SECTION
 {
 	_RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
@@ -333,20 +279,6 @@ class hkCriticalSection
 {
 public:
 	_RTL_CRITICAL_SECTION m_section;
-};
-class hknpThreadSafetyCheck
-{
-public:
-	struct State;
-	struct State
-	{
-		unsigned int m_numReaders : 5;
-		unsigned int m_numWriters : 3;
-		unsigned int m_writerThreadId : 24;
-	};
-	hknpThreadSafetyCheck::State m_state;
-	hkCriticalSection m_criticalSection;
-	hkBool m_enabled;
 };
 struct hknpWorldCinfo
 {
@@ -400,10 +332,6 @@ struct hkSlot
 	virtual ~hkSlot();
 	hkPtrAndInt<hkSlot,unsigned int,3> m_next;
 	void* m_object;
-};
-struct hkSignal
-{
-	hkPtrAndInt<hkSlot,unsigned int,3> m_slots;
 };
 template<> struct hkSignal1<hknpWorld *> : public hkSignal
 {
@@ -709,16 +637,8 @@ namespace ns_hknpRagdollKeyFrameHierarchyUtility_applyKeyFrame {
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #define HK_DISABLE_OLD_VECTOR4_INTERFACE
 
-// src: PC_PDB_2019 0x141a75530 and the shared Havok 2014.1 headers.
-// Secondary record names are inferred from the fields used by the controller.
-struct hknpBodyId
-{
-    explicit hknpBodyId(int v) : m_value((uint32_t)v) {}
-    uint32_t m_value;
-};
 
 struct hknpBody;
-struct hknpMotion;
 
 class hknpWorld
 {
@@ -742,12 +662,6 @@ struct hknpBody
     uint8_t unknown06c[0x24];
 };
 
-struct hknpMotion
-{
-    hkVector4f m_centerOfMassAndMassFactor;
-    hkQuaternionf m_orientation;
-    uint8_t unknown020[0x60];
-};
 
 struct hkaSkeleton
 {
@@ -1056,7 +970,6 @@ namespace ns_hknpRagdollKeyFrameHierarchyUtility_calcComPoseUsingHierarchy {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define g_vectorfConstants g_vectorfConstants_2
 
-struct hknpBodyIdDiscriminant;
 typedef hkHandle<unsigned, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
 struct hknpBody {
     hkTransformf m_transform;

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "Setting.h"
 
 // @f4 0x142bf1f60
 namespace ns_atexit_anonymous_namespace_QfHUD_cLegRLamp_fHUD_cLegRLampStr {
@@ -35,16 +36,7 @@ void atexit_anonymous_namespace_QfHUD_cTorsoLamp_fHUD_cTorsoLampStr() { BSFixedS
 
 // @f4 0x142bf2190
 namespace ns_atexit_fUIPowerArmorGeometry_TranslateZ {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fUIPowerArmorGeometry_TranslateZ;
@@ -64,16 +56,7 @@ void DestroyINISetting_fUIPowerArmorGeometry_TranslateZ_Interface()
 
 // @f4 0x142bf2290
 namespace ns_atexit_iHUDColorAltWarningR {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* iHUDColorAltWarningR;
@@ -93,16 +76,7 @@ void DestroyINISetting_iHUDColorAltWarningR_Interface()
 
 // @f4 0x142bf22d0
 namespace ns_atexit_iHUDColorB {
-class Setting;
 
-// src: RTTI (INIPrefSettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INIPrefSettingCollection
-{
-public:
-	virtual ~INIPrefSettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;
 extern void* iHUDColorB;
@@ -122,7 +96,6 @@ void DestroyINIPrefSetting_iHUDColorB_Interface()
 
 // @f4 0x142bf2310
 namespace ns_atexit_iHUDColorG {
-class INIPrefSettingCollection;
 
 // src: RTTI
 template <class Collection>
@@ -159,16 +132,7 @@ void atexit_iHUDColorG()
 
 // @f4 0x142bf2350
 namespace ns_atexit_iHUDColorR {
-class Setting;
 
-// src: RTTI (INIPrefSettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INIPrefSettingCollection
-{
-public:
-	virtual ~INIPrefSettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;
 extern void* iHUDColorR;
@@ -188,16 +152,7 @@ void DestroyINIPrefSetting_iHUDColorR_Interface()
 
 // @f4 0x142bf2410
 namespace ns_atexit_iHUDColorWarningR {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* iHUDColorWarningR;

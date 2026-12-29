@@ -9,6 +9,7 @@
 #include <array>
 #include <string.h>
 #include <windows.h>
+#include "shared/Vector3.h"
 
 // @f4 0x141bf3d70
 namespace ns_NiTriIntersect_ctor {
@@ -1751,25 +1752,6 @@ bool TestSecondEdgePairContact(TriangleSweep* sweep) {
 
 // @f4 0x141bf7ba0
 namespace ns_NiTriIntersect_FindE2xF0 {
-struct Vector3 {
-    float x, y, z;
-
-    Vector3& operator=(const Vector3& rhs) {
-        x = rhs.x;
-        y = rhs.y;
-        z = rhs.z;
-        return *this;
-    }
-
-    float dot(const Vector3& b) const {
-        return x * b.x + y * b.y + z * b.z;
-    }
-
-    Vector3 cross(const Vector3& b) const {
-        Vector3 result = {y * b.z - z * b.y, z * b.x - x * b.z, x * b.y - y * b.x};
-        return result;
-    }
-};
 
 static inline void sortProjections(float a, float b, float c, float (&moving)[3], int (&order)[3]) {
     if (b <= c) {
@@ -1889,25 +1871,6 @@ bool TestThirdEdgeAgainstFirstEdgeContact(TriangleSweep* sweep) {
 
 // @f4 0x141bf7e20
 namespace ns_NiTriIntersect_FindE2xF1 {
-struct Vector3 {
-    float x, y, z;
-
-    Vector3& operator=(const Vector3& rhs) {
-        x = rhs.x;
-        y = rhs.y;
-        z = rhs.z;
-        return *this;
-    }
-
-    float dot(const Vector3& b) const {
-        return x * b.x + y * b.y + z * b.z;
-    }
-
-    Vector3 cross(const Vector3& b) const {
-        Vector3 result = {y * b.z - z * b.y, z * b.x - x * b.z, x * b.y - y * b.x};
-        return result;
-    }
-};
 
 static inline void sortProjections(float a, float b, float c, float (&moving)[3], int (&order)[3]) {
     if (b <= c) {
@@ -2445,9 +2408,6 @@ bool NiTriIntersect_FindMxF1(TriangleSweep* sweep) {
 
 // @f4 0x141bf8a20
 namespace ns_NiTriIntersect_FindMxF2 {
-struct Vector3 {
-  float x, y, z;
-};
 
 static inline void sortProjections(float a, float b, float c,
                                    float (&moving)[3], int (&order)[3]) {
@@ -2884,25 +2844,6 @@ bool TestFirstTriangleNormalCrossEdge1(TriangleSweep* sweep) {
 
 // @f4 0x141bf93e0
 namespace ns_NiTriIntersect_FindNxE2 {
-struct Vector3 {
-    float x, y, z;
-
-    Vector3& operator=(const Vector3& rhs) {
-        x = rhs.x;
-        y = rhs.y;
-        z = rhs.z;
-        return *this;
-    }
-
-    float dot(const Vector3& b) const {
-        return x * b.x + y * b.y + z * b.z;
-    }
-
-    Vector3 cross(const Vector3& b) const {
-        Vector3 result = {y * b.z - z * b.y, z * b.x - x * b.z, x * b.y - y * b.x};
-        return result;
-    }
-};
 
 static inline void sortProjections(float a, float b, float c, float (&moving)[3], int (&order)[3]) {
     if (b <= c) {

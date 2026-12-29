@@ -4,6 +4,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141df3350
 namespace ns_hkpWheelFrictionConstraintData_Runtime_staticClass {
@@ -101,14 +102,6 @@ void cleanupLoadedObjecthkpWheelFrictionConstraintData(Object* apArg1)
 namespace ns_getVtablehkpWheelFrictionConstraintData {
 // src: PC_PDB_2019 0x141df3430
 
-// The flag a Havok object is built with when it is created from loaded data.
-class hkFinishLoadedObjectFlag
-{
-public:
-    hkFinishLoadedObjectFlag() : m_flag(0) {}
-
-    int m_flag;
-};
 
 // The constraint data base; its constructor is external.
 class hkpConstraintData
@@ -141,10 +134,6 @@ const void* getVtablehkpWheelFrictionConstraintData()
 
 // @f4 0x141df34a0
 namespace ns_hkpWheelFrictionConstraintData_ctor {
-class hkFinishLoadedObjectFlag {
-public:
-    int m_finishing;
-};
 
 class hkpConstraintData {
 public:

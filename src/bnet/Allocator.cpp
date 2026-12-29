@@ -4,14 +4,10 @@
 #include <algorithm>
 #include <stdarg.h>
 #include <string.h>
+#include "shared/TargetStruct.h"
 
 // @f4 0x1425a7e40
 namespace ns_bnet_Allocator_ctor {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
 
 extern "C" TargetStruct* bnet_Allocator_ctor(TargetStruct* self, TargetStruct* source)
 {
@@ -60,11 +56,6 @@ CallbackHolder* bnet_Allocator_ctor_2(CallbackHolder* self) {
 
 // @f4 0x1425a7e90
 namespace ns_bnet_Allocator_operator_assign {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
 
 extern "C" TargetStruct* bnet_Allocator_operator_assign(TargetStruct* self, TargetStruct* source)
 {

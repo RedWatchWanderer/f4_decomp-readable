@@ -5,16 +5,11 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141f49290
 namespace ns_hkbComputeWorldFromModelModifier_ctor {
 enum hkbNodeType { HKB_NODE_TYPE_COMPUTE_WORLD_FROM_MODEL_MODIFIER = 0x67 };
-class hkBool {
-public:
-    hkBool() {}
-    hkBool(bool b) : m_bool(static_cast<char>(b)) {}
-    char m_bool;
-};
 class hkbNode {
 public:
     hkbNode(hkbNodeType type);
@@ -83,13 +78,6 @@ hkbNode* hkbComputeWorldFromModelModifier::cloneNode(hkbBehaviorGraph& rootBehav
 namespace ns_hkbComputeWorldFromModelModifier_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141f49820
 
-// The finish-loaded-object flag Havok passes to constructors when an object
-// is built from a packfile.
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_finishing;
-};
 
 // A behavior graph node. Only the layout and the constructor are needed here.
 class hkbNode

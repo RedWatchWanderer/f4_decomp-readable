@@ -4,11 +4,12 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BSTArray.h"
+#include "MemoryManager.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140f53660
 namespace ns_EscortActorPackageData_GetNumEscortedActorsOfType {
 class Actor;
-class MemoryManager;
 class TESBoundObject;
 class TESObjectREFR;
 extern bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(void * aHandle, void * spSmartPointerOut);
@@ -21,16 +22,6 @@ extern bool TESObjectREFR_GetIsOfType(TESObjectREFR *self, class TESBoundObject 
 
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
-struct BSHandleRefObject {
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    long refCount;
-    void DecRefCount() {
-        long remaining = _InterlockedDecrement(&refCount);
-        if (!(remaining & 0x3ff))
-            DeleteThis();
-    }
-};
 class TESObjectREFR {
 public:
     char formHeader[16];

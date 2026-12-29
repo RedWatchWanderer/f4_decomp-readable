@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
+#include "NiAVObject.h"
 extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison_TESObjectREFR[16 * 4];
 
 // @f4 0x14040c4f0
@@ -13,7 +14,6 @@ namespace ns_TESObjectREFR_GetLinearVelocity {
 
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_TESObjectREFR
 
-class NiAVObject;
 
 // src: PC_PDB_2019 0x141d7f8a0
 class bhkNPCollisionObject {

@@ -7,6 +7,10 @@
 #include "TESForm.h"
 #include <new>
 #include "shared/IAIWorldLocationHandle.h"
+#include "shared/IAIWorldLocation.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "shared/BGSNamedPackageData.h"
 
 // @f4 0x1406a9970
 namespace ns_BGSPackageDataRefOLD_AllocateLocation {
@@ -28,13 +32,6 @@ private:
     unsigned int previous;
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-private:
-    unsigned char formState[0x18];
-};
 
 template <class T> class NiPointer {
 public:
@@ -68,7 +65,6 @@ inline NiPointer<TESObjectREFR> GetSmartPointer(ObjectRefHandle handle)
     return reference;
 }
 
-class IAIWorldLocation {};
 class AIWorldLocationContext;
 
 class BGSAIWorldLocationRefRadius : public IAIWorldLocation {
@@ -205,10 +201,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -221,9 +213,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -321,12 +310,6 @@ public:
 class IPackageDataAIWorldLocationHandle : public IAIWorldLocationHandle, public IPackageData {
 };
 
-// src: PC_PDB_2019 BGSNamedPackageData
-template <class T>
-class BGSNamedPackageData : public T {
-public:
-    unsigned __int64 NameAndFlags;
-};
 
 // src: PC_PDB_2019 kPackageDataLocationTypeName
 extern const char kPackageDataLocationTypeName[];

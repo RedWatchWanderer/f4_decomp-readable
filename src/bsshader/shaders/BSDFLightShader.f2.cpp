@@ -14,6 +14,7 @@
 #include "NiTransform.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "shared/BSShader.h"
 
 // @f4 0x1428c0780
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -291,22 +292,6 @@ struct TechniqueMap {
     void *sentinel;
     uint64_t allocatorState;
     void *entries;
-};
-class BSShader {
-  public:
-    virtual ~BSShader();
-    virtual void DeleteThis() = 0;
-    virtual bool SetupTechnique(unsigned) = 0;
-    virtual void RestoreTechnique(unsigned) = 0;
-    virtual void SetupMaterial(const void *) = 0;
-    virtual void RestoreMaterial(const void *) = 0;
-    virtual void SetupMaterialSecondary(const void *) = 0;
-    virtual void SetupGeometry(BSRenderPass *) = 0;
-    uint32_t refCount;
-    void *reloadInterface;
-    int shaderType;
-    TechniqueMap vertexShaders, hullShaders, domainShaders, pixelShaders, computeShaders;
-    const char *fxpFilename;
 };
 class BSDFLightShader : public BSShader {
   public:

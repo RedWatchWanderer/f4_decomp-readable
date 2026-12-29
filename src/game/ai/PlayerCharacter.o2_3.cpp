@@ -15,6 +15,11 @@
 #include "shared/RemovedEntry.h"
 #include "shared/ScatterEntry.h"
 #include "shared/SourceStruct.h"
+#include "shared/TableEntry.h"
+#include "NiPointer.h"
+#include "Actor.h"
+#include "BSPointerHandle.h"
+#include "Setting.h"
 
 // @f4 0x140eee710
 namespace ns_BSTEventSource_DaysJailed_Event_RegisterSink {
@@ -2746,12 +2751,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint32_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 // src: modding community
 struct BSTScatterTable;
@@ -3200,12 +3199,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint32_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 // src: modding community
 struct BSTScatterTable;
@@ -3404,16 +3397,6 @@ namespace ns_BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_Remo
 extern "C" long _InterlockedDecrement(long volatile* value);
 
 
-template <class T> class NiPointer {
-public:
-    ~NiPointer() {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-
-private:
-    T* ptr;
-};
 
 class NiLight : public NiRefObject {};
 template <class K, class V>
@@ -5392,14 +5375,6 @@ void BSTScatterTableDefaultKVStorage_unsigned_int_SayOnceTimeStampStruct_Set_Pla
 
 // @f4 0x140ef4490
 namespace ns_BSTArray_NiAVObject_BSScrapArrayAllocator_SetAllocSize {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -5420,14 +5395,6 @@ void Array::BSTArray_NiAVObject_BSScrapArrayAllocator_SetAllocSize(uint32_t coun
 
 // @f4 0x140ef44d0
 namespace ns_BSTArray_SetAllocSize_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -5448,14 +5415,6 @@ void Array::BSTArray_SetAllocSize_TESObjectREFR(uint32_t count)
 
 // @f4 0x140ef4510
 namespace ns_BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_SetAllocSize {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -5476,12 +5435,6 @@ void Array::BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_SetAllocSize(uint
 
 // @f4 0x140ef45c0
 namespace ns_BSTScatterTableKernel_SetAt_SayOnceTimeStampStruct_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -5753,12 +5706,6 @@ bool BSTScatterTableKernel_SetAt_TESFaction_StolenItemValueStruct_BSTScatterTabl
 
 // @f4 0x140ef4ca0
 namespace ns_BSTScatterTableKernel_SetAt_PlayerCharacter_3 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -5810,12 +5757,6 @@ bool BSTScatterTableKernel_SetAt_PlayerCharacter_3(ScatterTable* table, ScatterE
 
 // @f4 0x140ef4df0
 namespace ns_BSTScatterTableKernel_SetAt_PlayerCharacter_4 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -5959,12 +5900,6 @@ struct TableValue
     uint32_t second;
 };
 
-struct TableEntry
-{
-    TableKey* key;
-    TableValue value;
-    TableEntry* next;
-};
 
 struct PointerTable
 {
@@ -6230,13 +6165,6 @@ void TESObjectREFR_SetPlayerRefr(void* self) {
 namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_SetSize {
 class ScrapHeap;
 
-// BSScrapArrayAllocator: a BSTArray block taken from a scrap heap.
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* heap;
-    void* data;
-    uint32_t capacity;
-};
 // BSScrapArrayAllocator::Allocate  // src: modding community (Buffout 4 PDB)
 bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* allocator, uint32_t count, uint32_t itemSize);
 // BSScrapArrayAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
@@ -6505,7 +6433,6 @@ void NiTMapBase_SetValue_uchar(MapItem* unusedThis, MapItem* item, unsigned int 
 
 // @f4 0x140ef5b50
 namespace ns_BSTOptional_SetValueIfDifferent {
-class Actor;
 
 template <uint32_t A, uint32_t B>
 class BSUntypedPointerHandle {
@@ -6516,9 +6443,6 @@ public:
     }
 };
 
-template <class T, class Base>
-class BSPointerHandle : public Base {
-};
 
 template <class T>
 class BSTOptional {
@@ -11962,10 +11886,6 @@ void* BSTArray_begin_PlayerAutoAimActorEvent(Source* self, void* out)
 
 // @f4 0x140efa530
 namespace ns_BSTArray_Actor_BSScrapArrayAllocator_begin {
-struct SourceStruct
-{
-    uint8_t unk00[24];
-};
 
 extern "C" uint64_t* BSTArray_Actor_BSScrapArrayAllocator_begin(SourceStruct* self, uint64_t* dest)
 {
@@ -13411,15 +13331,7 @@ void init_SpellExpiredFeedback_RWLock()
 
 // @f4 0x142aa9fa0
 namespace ns_init_bDialogueCameraDrawDebug {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -13443,15 +13355,7 @@ void InitINISetting_bDialogueCameraDrawDebug_Interface()
 
 // @f4 0x142aaa2a0
 namespace ns_init_bLowHealthIModEnabled {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -13475,15 +13379,7 @@ void InitINISetting_bLowHealthIModEnabled_Display()
 
 // @f4 0x142aaa360
 namespace ns_init_bPlayDialogueRotationsS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -13507,15 +13403,7 @@ void InitINISetting_bPlayDialogueRotations_Dialogue()
 
 // @f4 0x142aaa3c0
 namespace ns_init_bPlayerGrabThrowEnable {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -13551,7 +13439,6 @@ float init_bhkConvert_fBS2HkScaleSC_PlayerCharacter()
 
 // @f4 0x142aaaae0
 namespace ns_init_fLowHealthIModInterval {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -13611,7 +13498,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 
 // @f4 0x142aab220
 namespace ns_init_fPlayerFirstPowerArmorDecelerationDampenTimeS {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -13649,7 +13535,6 @@ void InitINISetting_fPlayerFirstPowerArmorDecelerationDampenTime_Controls()
 
 // @f4 0x142aab290
 namespace ns_init_fPlayerGrabThrowImpulseBase {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -13687,7 +13572,6 @@ void InitINISetting_fPlayerGrabThrowImpulseBase_Gameplay()
 
 // @f4 0x142aab300
 namespace ns_init_fPlayerGrabThrowImpulseMax {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -13725,7 +13609,6 @@ void InitINISetting_fPlayerGrabThrowImpulseMax_Gameplay()
 
 // @f4 0x142aab3e0
 namespace ns_init_fPlayerHealthSaveOnPauseLimit {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -13763,7 +13646,6 @@ void InitINISetting_fPlayerHealthSaveOnPauseLimit_GamePlay()
 
 // @f4 0x142aab450
 namespace ns_init_fPlayerThirdAccelerationDampenTimeS {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -13845,7 +13727,6 @@ void init_hPipBoyLightGoboTexture()
 
 // @f4 0x142aab9f0
 namespace ns_init_iActorsDismemberedPerFrame {
-class Setting;
 
 // INISettingCollection (src: RTTI): the registry the game's INI settings add themselves to.
 class INISettingCollection

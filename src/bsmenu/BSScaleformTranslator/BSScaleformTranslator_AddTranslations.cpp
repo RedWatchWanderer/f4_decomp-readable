@@ -7,6 +7,7 @@
 #include <string.h>
 #include "MemoryManager.h"
 #include "BSFixedString.h"
+#include "shared/NiBinaryStream.h"
 
 // src: PC_PDB_2019 0x140042ee0 (the parameter aSize)
 inline void* operator new[](size_t aSize)
@@ -20,7 +21,6 @@ inline void operator delete[](void* apPtr)
     MemoryManager::Instance().Deallocate(apPtr, false);
 }
 
-class NiBinaryStream;
 
 // The parsers' thread-local delimiter bit table (the PDB's uiMatchTableG, src: PDB 1.10.155): one bit per character
 // value, at offset 0x1570 of the thread's TLS block. The shared map does not name it, so it is bound by its address.

@@ -9,6 +9,12 @@
 #include "BSTArray.h"
 #include "shared/Matrix3x4.h"
 #include "shared/Member18_Object.h"
+#include "shared/ItemList.h"
+#include "shared/CreatedObject.h"
+#include "shared/AllocInfo.h"
+#include "shared/RefCounted.h"
+#include "shared/MemoryHeap.h"
+#include "shared/Resource.h"
 
 // @f4 0x142397c10
 namespace ns_Scaleform_Ptr_Scaleform_Render_ComplexMesh_ctor_Render_PrimitiveBundle {
@@ -1766,11 +1772,6 @@ void Scaleform_RefCountBaseStatImpl_Scaleform_RefCountNTSImpl_67_operator_new(ui
 
 // @f4 0x142399400
 namespace ns_Scaleform_Ptr_Scaleform_Render_Bundle_operator_assign {
-struct RefCounted
-{
-    uint8_t unknown000[8];
-    int32_t refCount;
-};
 
 struct Holder
 {
@@ -2186,23 +2187,6 @@ uint64_t * Scaleform_Render_DrawableBundle_scalar_deleting_dtor(uint64_t *argume
 
 // @f4 0x1423999c0
 namespace ns_Scaleform_Render_FilterPrimitive_scalar_deleting_dtor {
-class MemoryHeap
-{
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Free(void* memory);
-};
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
@@ -2994,7 +2978,6 @@ struct StringHandle
     StringData* data;
 };
 
-struct Resource;
 
 extern StringHandle Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle;
 void Scaleform_RefCountImpl_AddRef(Resource* resource) throw();
@@ -5175,9 +5158,6 @@ struct Item {
     uint64_t unk08;
 };
 
-struct ItemList {
-    char unk00[1];
-};
 
 // Scaleform_Render_Primitive_GetMatrix: returns the address of the item at an index in the list stored at offset 0x40.  src: reasoned name (placeholder kept)
 Item* Scaleform_Render_Primitive_GetMatrix(char* self, uint32_t index)
@@ -6392,7 +6372,6 @@ public:
 
 extern ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 
-struct CreatedObject;
 
 CreatedObject* Scaleform_Render_MaskBundle_ctor(void* a_memory) throw();
 void Scaleform_RefCountNTSImpl_Release(CreatedObject* a_object) throw();
@@ -6573,10 +6552,6 @@ namespace ns_Scaleform_Render_SKI_UserData_UpdateBundleEntry {
 // Makes sure the movie object has its 0x58-byte helper: when it has none, creates one on the given heap from the
 // source, hands it over and drops the local reference.  Returns whether the object now has a helper.
 
-struct AllocInfo
-{
-	uint32_t statID;  // 00
-};
 
 class MemoryHeap
 {
@@ -6640,10 +6615,6 @@ bool HelperInstaller::Scaleform_Render_SKI_UserData_UpdateBundleEntry(void* a_so
 
 // @f4 0x14239ba50
 namespace ns_Scaleform_Render_SKI_ViewMatrix3D_UpdateBundleEntry {
-struct AllocInfo
-{
-    uint32_t statId;
-};
 
 struct MemoryHeap
 {

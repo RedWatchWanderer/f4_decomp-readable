@@ -6,6 +6,8 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
 
 // @f4 0x141b8d010
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -72,8 +74,6 @@ struct BSTScatterTableDefaultHashPolicy {
 template <class TKey, class TValue, template <class, class> class TStorage>
 struct BSTScatterTableEntry {};
 
-template <class TEntry>
-struct BSTScatterTableHeapAllocator {};
 
 template <
     class TKey,
@@ -250,13 +250,6 @@ struct BSAutoWriteLockPolicy
     static void Unlock(T& arLock) { arLock.UnlockWrite(); }
 };
 
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -398,19 +391,8 @@ inline MemoryManager& GetMemoryManager()
     return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
 }
 
-struct BSFixedString
-{
-    ~BSFixedString();
-    const char* pData;
-};
 
 
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
 struct BSTSmartPointerIntrusiveRefCount {};
 

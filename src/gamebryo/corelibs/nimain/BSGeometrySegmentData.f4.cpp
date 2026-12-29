@@ -9,6 +9,8 @@
 #include <float.h>
 #include <intrin.h>
 #include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141b9a670
 namespace ns_BSGeometrySegmentFlagData_SetSegmentBoneName {
@@ -43,13 +45,6 @@ struct BSTScatterTableDefaultHashPolicy
     }
 };
 
-template <class K, class V, class S>
-struct BSTScatterTableEntry
-{
-    K key;
-    V value;
-    BSTScatterTableEntry* next;
-};
 
 template <class E>
 struct BSTScatterTableHeapAllocator
@@ -155,17 +150,6 @@ void BSGeometrySegmentFlagData::SetSegmentBoneName(unsigned int aSegmentID, cons
 
 // @f4 0x141b9a770
 namespace ns_BSGeometrySegmentFlagData_GetSegmentBoneName {
-// src: PC_PDB_2019 BSFixedString
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& arOther);
-    const char* QString() const;
-
-    const char* pData;
-};
 
 namespace BSCRC32
 {
@@ -455,18 +439,6 @@ void BSGeometrySegmentFlagData::ReadFromJson(const Json::Value &arData) {
 
 // @f4 0x141b9b3c0
 namespace ns_BSGeometrySegmentSharedData_LoadBinary {
-class NiBinaryStream {
-public:
-  virtual ~NiBinaryStream();
-  virtual bool IsValid() const;
-  virtual void Seek(int);
-  virtual size_t GetPosition() const;
-  struct BufferInfo;
-  virtual void GetBufferInfo(BufferInfo &);
-  virtual size_t DoRead(void *, size_t);
-  size_t m_uiAbsoluteCurrentPos;
-  void Read(void *dest, size_t bytes) { m_uiAbsoluteCurrentPos += DoRead(dest, bytes); }
-};
 class NiStream {
 public:
   virtual ~NiStream();

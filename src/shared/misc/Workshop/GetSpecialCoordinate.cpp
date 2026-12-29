@@ -3,10 +3,11 @@
 #include "MemoryManager.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "NiExtraData.h"
+#include "shared/NiQuaternion.h"
 
 class TESObjectREFR;
 class NiAVObject;
-class NiExtraData;
 
 extern void BSFixedString_dtor(BSFixedString *self);   // BSFixedString::~BSFixedString (not in the PDB mapping; named from the call site)
 
@@ -18,10 +19,6 @@ public:
     float m_pEntry[3][4];
 };
 
-class NiQuaternion {
-public:
-    float m_fW, m_fX, m_fY, m_fZ;
-};
 
 class NiTransform {
 public:

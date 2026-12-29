@@ -20,6 +20,7 @@
 #include <emmintrin.h>
 
 #include <DirectXMath.h>
+#include "shared/HandleManager.h"
 
 // src: PC_PDB_2019 0x1402ae970 (function name, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -429,7 +430,6 @@ struct DISMEMBERMENT_CREATION_DATA
 };
 
 // src: PDB 1.10.155 (the handle manager interface, GetSmartPointer)
-class HandleManager;
 template <class T, class TManager>
 class BSPointerHandleManagerInterface
 {

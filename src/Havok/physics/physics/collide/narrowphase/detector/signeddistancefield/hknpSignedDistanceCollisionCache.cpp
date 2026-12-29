@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <type_traits>
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1418eb9f0
 namespace ns_hknpSignedDistanceFieldCollisionCache_construct {
@@ -21,20 +22,7 @@ class hknpSignedDistanceFieldCollisionCache;
 
 // hkTransformf (64 bytes) comes from the shared hkPlanarPrelude.h.
 
-struct hknpBodyId
-{
-    unsigned int m_value;
-};
 
-struct hknpBody
-{
-    hkTransformf m_transform;              // 0x00
-    unsigned int m_flags;                  // 0x40 hknpCollisionFlags
-    unsigned int m_collisionFilterInfo;    // 0x44
-    const void* m_shape;                   // 0x48 const hknpShape*
-    hkAabb16 m_aabb;                       // 0x50
-    hknpBodyId m_id;                       // 0x60
-};
 
 namespace hkBlockStreamBase
 {

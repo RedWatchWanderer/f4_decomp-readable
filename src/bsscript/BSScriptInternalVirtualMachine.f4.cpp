@@ -26,6 +26,16 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSTScatterTableBase.h"
+#include "shared/Shared.h"
+#include "shared/StreamBuffer.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "shared/BSStorage.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x142730b50
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -116,8 +126,6 @@ public:
     void* pEntries;
 };
 
-template <class Event>
-class BSTEventSink;
 
 // src: modding community (member names)
 template <class Event>
@@ -157,16 +165,6 @@ public:
     char cElements[N * 0x20];
 };
 
-template <class T>
-class BSTMessageQueue
-{
-public:
-    virtual ~BSTMessageQueue();
-    virtual bool Push(const T& arMessage) = 0;
-    virtual bool TryPush(const T& arMessage) = 0;
-    virtual bool Pop(T& arMessage) = 0;
-    virtual bool TryPop(T& arMessage) = 0;
-};
 
 template <class T>
 class BSTCommonMessageQueue : public BSTMessageQueue<T>
@@ -647,14 +645,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-// src: PDB 1.10.155 (member, IncRef and DecRef)
-struct BSIntrusiveRefCounted
-{
-    unsigned int IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
-
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155 (Acquire and Release with their parameter): the count is the object's reference-counted base
 template <class T>
@@ -962,7 +952,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored, TTab
 {
 };
 
-class BSStorage;
 
 namespace BSScript
 {
@@ -2187,12 +2176,6 @@ public:
 
 class ScrapHeap;
 
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();   // fetches the thread's scrap heap
-
-    ScrapHeap* pHeap;   // name is a guess
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {
@@ -2919,28 +2902,7 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PC_PDB_2019 0x141b41d40, 0x141b41e60, 0x141b41ed0; src: PDB 1.10.155 (its member)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& arString);
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
-
-// src: PDB 1.10.155 (member, IncRef and DecRef)
-struct BSIntrusiveRefCounted
-{
-    unsigned int IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
-
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155 (Acquire and Release with their parameter): the count is the object's reference-counted base
 template <class T>
@@ -2998,75 +2960,7 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (class template, member, the destructor, the comparison, the dereference and the increment)
-template <class T>
-class BSTArrayConstIterator
-{
-    template <class TElement, class TArrayAllocator>
-    friend class BSTArray;
 
-public:
-    ~BSTArrayConstIterator() {}
-
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-protected:
-    BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
-
-    const T* pCurrent;
-};
-
-// src: PDB 1.10.155 (class BSTArray over the kit's allocator and base: the constructor, the destructor, begin, end, operator[],
-// AddUninitialized, Add, Clear with its parameter and the member template ForEach)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-    ~BSTArray() { Clear(true); }
-
-    BSTArrayConstIterator<T> begin() const { return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer())); }
-    BSTArrayConstIterator<T> end() const
-    {
-        return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer()) + size);
-    }
-
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-
-    unsigned int AddUninitialized()
-    {
-        return BSTArrayBase::AddUninitialized(BSTArrayAllocatorFunctor<TAllocator>(this), this->QAllocSize(), sizeof(T));
-    }
-
-    unsigned int Add(const T& arItem)
-    {
-        const unsigned int uiIndex = AddUninitialized();
-        if (uiIndex != 0xffffffff) new (&(*this)[uiIndex]) T(arItem);
-        return uiIndex;
-    }
-
-    void Clear(bool abFreeMemory)
-    {
-        T* pElement = static_cast<T*>(this->QBuffer());
-        if (pElement)
-        {
-            const unsigned int uiCount = size;
-            for (unsigned int uiElement = 0; uiElement < uiCount; ++uiElement)
-            {
-                pElement->~T();
-                ++pElement;
-            }
-            if (abFreeMemory) this->Deallocate();
-            size = 0;
-        }
-    }
-};
 
 
 namespace BSContainer
@@ -3078,15 +2972,12 @@ namespace BSJobs
     class JobList;
 }
 struct BSTObjectArenaScrapAlloc;
-class BSStorage;
 template <class T0> class BSScrapArray;
-template <class T0> class BSTEventSink;
 template <class T0, class T1, unsigned int I2> class BSTObjectArena;
 template <class T0> struct BSTScatterTableDefaultHashPolicy;
 template <class T0, class T1> class BSTScrapHashMap;
 template <class T0, template <class> class T1> class BSTSet;
 template <class T0> class BSTThreadScrapFunction;
-class BSScrapArrayAllocator;
 
 namespace BSScript
 {
@@ -3368,21 +3259,6 @@ public:
     EntryType* pTerminator;
 };
 
-// src: PDB 1.10.155 (class template BSTScatterTableBase: the bases, the table, ForEachImpl)
-template <class TTraits>
-class BSTScatterTableBase : protected BSTScatterTableKernel<TTraits>, public TTraits::AllocatorType
-{
-public:
-    typedef BSTScatterTableKernel<TTraits> KernelType;
-    typedef typename TTraits::LookupType LookupType;
-    typedef typename TTraits::StoredType StoredType;
-    typedef typename TTraits::EntryType EntryType;
-
-    template <class TFunctor>
-    void ForEachImpl(const TFunctor& aFunctor) const;
-
-    EntryType* pTable;
-};
 
 // src: PDB 1.10.155 (class template BSTScatterTable over its traits)
 template <class TLookup, class TStored, template <class, class> class TKVStorage, template <class> class THashPolicy,
@@ -3428,10 +3304,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored, TTab
 
 // src: PDB 1.10.155 (struct BSTObjectArenaScrapAllocBase: the member)
 class ScrapHeap;
-struct BSTObjectArenaScrapAllocBase
-{
-    ScrapHeap* pScrapHeap;
-};
 
 // src: PDB 1.10.155 (struct BSTObjectArenaScrapAlloc: the base, Deallocate)
 struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase
@@ -4121,19 +3993,6 @@ namespace BSScript
 
 }
 
-// src: modding community, event sink lists and pending changes
-template <class Event>
-class BSTEventSource
-{
-    struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
-    {};
-
-    BSSpinLock lock;
-    SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    bool notifying;
-};
 
 namespace BSScript
 {
@@ -4640,18 +4499,6 @@ bool VirtualMachine::CastObject(const BSTSmartPointer<Object>& apSourceObj, cons
 namespace ns_BSScript_Internal_VirtualMachine_GetPropertyValue {
 extern __declspec(thread) unsigned int etMemContextS;
 
-class BSFixedString
-{
-public:
-    BSFixedString() throw();
-    BSFixedString(const char* s) throw();
-    BSFixedString(const BSFixedString& other) throw();
-    ~BSFixedString() throw();
-    const char* QString() const throw();
-
-
-    const char* data;
-};
 
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
@@ -6008,16 +5855,6 @@ struct EventSinkArray
     uint32_t uiSize;                        // 10
 };
 
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSSpinLock kLock;                       // 00
-    EventSinkArray kSinks;                  // 08
-    EventSinkArray kPendingRegisters;       // 20
-    EventSinkArray kPendingUnregisters;     // 38
-    bool bNotifying;                        // 50
-};
 
 namespace BSScript
 {
@@ -6903,7 +6740,6 @@ template <class K> struct BSTScatterTableDefaultHashPolicy
         return uiCRC;
     }
 };
-template <class E> struct BSTScatterTableHeapAllocator {};
 template <class K, class V, template <class, class> class S, class Hash, class Alloc, unsigned int N>
 struct BSTScatterTableTraits
 {
@@ -7131,7 +6967,6 @@ struct MemAccess {
 
 // src: PC_PDB_2019 0x142739080 BSScript::Internal::VirtualMachine::CreateObject
 
-class BSFixedString;
 struct BSTSmartPointerIntrusiveRefCount {};
 template<class T, class R = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
@@ -8301,10 +8136,7 @@ public:
 }
 
 struct BSTSmartPointerIntrusiveRefCount;
-struct BSTScatterTableDefaultKVStorage;
 template <class K> struct BSTScatterTableDefaultHashPolicy;
-template <class K, class V, class S> struct BSTScatterTableEntry;
-template <class E> struct BSTScatterTableHeapAllocator;
 template <class K, class V, class S, class H, class A, unsigned N> struct BSTScatterTableTraits;
 
 template <class T, class RefManager>
@@ -8368,14 +8200,6 @@ namespace ns_BSScript_Internal_VirtualMachine_GetObjectBySaveHandle_TypeInfo {
 namespace BSStringPool {
 class Entry;
 }
-class BSFixedString {
-public:
-  BSStringPool::Entry *pData;
-  BSFixedString();
-  BSFixedString(const BSFixedString &);
-  ~BSFixedString();
-  const char *QString() const;
-};
 namespace BSCRC32 {
 void GenerateCRC(unsigned &, uint64_t, unsigned);
 }
@@ -8653,10 +8477,7 @@ public:
 }
 
 struct BSTSmartPointerIntrusiveRefCount;
-struct BSTScatterTableDefaultKVStorage;
 template <class K> struct BSTScatterTableDefaultHashPolicy;
-template <class K, class V, class S> struct BSTScatterTableEntry;
-template <class E> struct BSTScatterTableHeapAllocator;
 template <class K, class V, class S, class H, class A, unsigned N> struct BSTScatterTableTraits;
 
 template <class T, class RefManager>
@@ -9235,10 +9056,7 @@ public:
 }
 
 struct BSTSmartPointerIntrusiveRefCount;
-struct BSTScatterTableDefaultKVStorage;
 template <class K> struct BSTScatterTableDefaultHashPolicy;
-template <class K, class V, class S> struct BSTScatterTableEntry;
-template <class E> struct BSTScatterTableHeapAllocator;
 template <class K, class V, class S, class H, class A, unsigned N> struct BSTScatterTableTraits;
 
 template <class T, class RefManager>
@@ -9690,20 +9508,6 @@ bool VirtualMachine::QueueReturn(Stack *apStack) {
 
 // @f4 0x14273faf0
 namespace ns_BSScript_Internal_VirtualMachine_TasksToJobs {
-template <class T>
-class BSTArrayIterator : public BSTArrayIteratorBase {
-public:
-    explicit BSTArrayIterator(T* a_ptr) : ptr(a_ptr) {}
-    T& operator*() const { return *ptr; }
-    BSTArrayIterator& operator++()
-    {
-        ++ptr;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& a_other) const { return ptr != a_other.ptr; }
-
-    T* ptr;
-};
 
 template <class T>
 struct PtrArray {
@@ -10057,18 +9861,10 @@ public:
     T* pPtr;
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy {};
 
-template <class Key, class Value, class KVStorage>
-struct BSTScatterTableEntry
-{
-    Key key;
-    Value value;
-    BSTScatterTableEntry* pNext;
-};
 
 template <class Entry>
 class BSTScatterTableScrapAllocator
@@ -10106,8 +9902,6 @@ public:
     void* pSentinel;
 };
 
-template <class Traits>
-class BSTScatterTableBase;
 
 namespace BSScript
 {
@@ -10514,15 +10308,6 @@ namespace ns_BSScript_Internal_VirtualMachine_CreateStack_BSScriptInternalVirtua
 void BSTArrayBase_ctor(BSTArrayBase* apBase);
 void BSTArrayBase_dtor(BSTArrayBase* apBase);
 
-class BSScrapArrayAllocator {
-public:
-    BSScrapArrayAllocator() : pScrapHeap(nullptr), data(nullptr), capacity(0) {}
-    void Deallocate();
-
-    void* pScrapHeap;
-    void* data;
-    uint32_t capacity;
-};
 
 struct BSTArrayBasePart : BSTArrayBase {
     BSTArrayBasePart() { BSTArrayBase_ctor(this); }
@@ -10557,16 +10342,6 @@ template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
 };
 
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& arOther);
-    ~BSFixedString();
-    const char* QString() const;
-    bool operator==(const BSFixedString& arOther) const { return pData == arOther.pData; }
-    bool operator!=(const BSFixedString& arOther) const { return pData != arOther.pData; }
-    const char* pData;
-};
 
 int FormatTextBuffer(char* apBuffer, size_t aiBufferSize, const char* apFormat, ...);
 
@@ -11487,15 +11262,6 @@ namespace ns_BSScript_Internal_VirtualMachine_DispatchPropCallImpl {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& arRhs);
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 // The per-thread memory context (TLS 0x9c0), set for the scope.
 extern __declspec(thread) unsigned int etMemContextS;
@@ -11872,10 +11638,8 @@ inline void operator delete(void* apPtr)
 // src: PDB 1.10.155 (namespace, class, struct, enumeration, member, method, virtual function and template argument
 // names, the layouts, the sizes and the virtual slots of the stand-in types; untouched ranges are gaps named by their offset)
 
-class BSFixedString;
 struct BSTObjectArenaScrapAlloc;
 template <class T0> class BSScrapArray;
-template <class T0> class BSTEventSink;
 template <class T0, class T1, int I2> class BSTObjectArena;
 template <class T0> struct BSTScatterTableDefaultHashPolicy;
 template <class T0, class T1> class BSTScrapHashMap;
@@ -11901,14 +11665,6 @@ namespace BSContainer
     };
 }
 
-// src: PDB 1.10.155 (member, IncRef and DecRef)
-struct BSIntrusiveRefCounted
-{
-    unsigned int IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
-
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155 (Acquire and Release with their parameters)
 template <class T>
@@ -11943,16 +11699,6 @@ public:
     T* pPtr;
 };
 
-// src: PC_PDB_2019 0x141b41ca0, 0x141b41d40, 0x141b41e60; src: PDB 1.10.155 (its member)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 inline const BSFixedString& BSShaderDataEmptyPath()
 {
@@ -12391,17 +12137,6 @@ class BSTScrapHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored,
 {
 };
 
-// src: PDB 1.10.155 (class template BSTMessageQueue: the destructor, virtual slots 1 to 4, the size, 0x8)
-template <class T>
-class BSTMessageQueue
-{
-public:
-    virtual ~BSTMessageQueue();
-    virtual bool Push(const T& arObject) = 0;
-    virtual bool TryPush(const T& arObject) = 0;
-    virtual bool Pop(T& arObject) = 0;
-    virtual bool TryPop(T& arObject) = 0;
-};
 
 // src: PDB 1.10.155 (class template BSTCommonMessageQueue: the base, the members at their offsets, the size, 0x10, TryLock and Unlock)
 template <class T>
@@ -12481,18 +12216,6 @@ public:
     BSTLocklessQueue::ObjMultiProdCons<T, QueueSize, 0>* pLLQueue;  // 1c80
 };
 
-// src: PDB 1.10.155 (class template BSTEventSource, members)
-template <class T>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<T>*, BSTArrayHeapAllocator> pSinksA;
-    BSTArray<BSTEventSink<T>*, BSTArrayHeapAllocator> pPendingRegistersA;
-    BSTArray<BSTEventSink<T>*, BSTArrayHeapAllocator> pPendingUnregistersA;
-    unsigned char cNotifying;
-    uint8_t unknown051[0x7];
-};
 
 namespace BSScript
 {
@@ -12907,14 +12630,6 @@ namespace ns_BSScript_Internal_VirtualMachine_LoadStructTable {
 // BSScript::Internal::VirtualMachine::LoadStructTable (0x1427464e0): reads the save's struct handle table and creates
 // an empty struct of the named type for every handle.
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    void* pData;
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // the thread's memory context id
 
@@ -13604,12 +13319,6 @@ public:
     }
 };
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 
 struct BSTSmartPointerIntrusiveRefCount {};
 
@@ -13755,16 +13464,6 @@ namespace ns_BSScript_Internal_VirtualMachine_LoadArrayTable {
 // BSScript::Internal::VirtualMachine::LoadArrayTable (0x142746af0): reads the save's array handle table and creates
 // an empty array of the saved element type and size for every handle.
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& arRhs);
-
-    void* pData;
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // the thread's memory context id
 
@@ -14525,16 +14224,9 @@ namespace BSScript
 
 // @f4 0x142747290
 namespace ns_BSScript_Internal_VirtualMachine_SaveStackTable {
-class BSFixedString;
 void BSFixedString_ctor(BSFixedString *);
 void BSFixedString_dtor(BSFixedString *);
 
-class BSFixedString {
-public:
-  const char *entry;
-  BSFixedString() { BSFixedString_ctor(this); }
-  ~BSFixedString() { BSFixedString_dtor(this); }
-};
 
 namespace BSScript {
 class ICachedErrorMessage;
@@ -14691,28 +14383,12 @@ namespace ns_BSScript_Internal_VirtualMachine_SaveObjects {
 // Uses __forceinline on the hash-map ForEach and on the closure's operator() (the game inlines both). Builds on the
 // layout notes of two earlier contributors' attempts (the hash-map entry and the error-message frame).
 
-class BSStorage;
 
-// src: PC_PDB_2019 (class BSFixedString, 8 bytes); private copy: needs the constructor and destructor
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 
 namespace BSContainer {
 enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 
-template<class T> class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* p) : pItem(p) {}
-    bool operator!=(const BSTArrayIterator& rhs) const { return pItem != rhs.pItem; }
-    T& operator*() const { return *pItem; }
-    BSTArrayIterator& operator++() { ++pItem; return *this; }
-    T* pItem;
-};
 
 template<class T, class Allocator = BSTArrayHeapAllocator> class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -14943,15 +14619,9 @@ bool VirtualMachine::SaveObjects(BSStorage& akStorage) const {
 
 // @f4 0x142748070
 namespace ns_BSScript_Internal_VirtualMachine_LoadObjects {
-struct BSFixedString;
 void BSFixedString_ctor(BSFixedString *);
 void BSFixedString_dtor(BSFixedString *);
 
-struct BSFixedString {
-  const char *entry;
-  BSFixedString() { BSFixedString_ctor(this); }
-  ~BSFixedString() { BSFixedString_dtor(this); }
-};
 
 namespace BSScript {
 class ICachedErrorMessage;
@@ -14990,7 +14660,6 @@ public:
 };
 typedef unsigned __int64 ObjectHandle;
 extern __declspec(thread) unsigned etMemContextS;
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
@@ -15184,14 +14853,6 @@ bool VirtualMachine::LoadObjects(
 namespace ns_BSScript_Internal_VirtualMachine_SaveStructs {
 // BSScript_Internal_VirtualMachine_SaveStructs  // src: PDB 1.10.155 BSScript::Internal::VirtualMachine::SaveStructs
 
-// src: PDB 1.10.155 (the decorated name in the listing is not in the BSScript namespace)
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    void* data;
-};
 
 namespace BSScript {
 
@@ -15339,15 +15000,9 @@ bool BSScript_Internal_VirtualMachine_SaveStructs(BSScript::Internal::VirtualMac
 
 // @f4 0x142748530
 namespace ns_BSScript_Internal_VirtualMachine_LoadStructs {
-struct BSFixedString;
 void BSFixedString_ctor(BSFixedString *);
 void BSFixedString_dtor(BSFixedString *);
 
-struct BSFixedString {
-  const char *entry;
-  BSFixedString() { BSFixedString_ctor(this); }
-  ~BSFixedString() { BSFixedString_dtor(this); }
-};
 
 namespace BSScript {
 struct MessageMethods;
@@ -15388,7 +15043,6 @@ public:
 };
 typedef unsigned __int64 ObjectHandle;
 extern __declspec(thread) unsigned etMemContextS;
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
@@ -15564,15 +15218,9 @@ bool VirtualMachine::LoadStructs(const BSStorage &aStorage,
 
 // @f4 0x142748970
 namespace ns_BSScript_Internal_VirtualMachine_LoadArrays {
-struct BSFixedString;
 void BSFixedString_ctor(BSFixedString *);
 void BSFixedString_dtor(BSFixedString *);
 
-struct BSFixedString {
-  const char *entry;
-  BSFixedString() { BSFixedString_ctor(this); }
-  ~BSFixedString() { BSFixedString_dtor(this); }
-};
 
 namespace BSScript {
 class ICachedErrorMessage;
@@ -15765,15 +15413,6 @@ bool BSScript_Internal_VirtualMachine_LoadArrays(VM *vm, IStore *store, unsigned
 
 // @f4 0x142748d00
 namespace ns_BSScript_Internal_VirtualMachine_SaveStacks {
-// src: PC_PDB_2019 (BSFixedString: the pooled string entry; constructor 0x141b41ca0, destructor 0x141b41e60)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    void* pData;
-};
 
 namespace BSContainer
 {
@@ -15784,7 +15423,6 @@ enum ForEachResult
 };
 }
 
-class BSStorage;
 struct BSTSmartPointerIntrusiveRefCount;
 
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
@@ -16076,13 +15714,6 @@ public:
     MEM_CONTEXT eOldContext;
 };
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 class BSStorage {
 public:
@@ -16325,13 +15956,6 @@ struct MemoryContextScope {
     uint32_t uiPrevious;
 };
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    const char* data;
-};
 
 namespace BSStorageDefs {
 enum ErrorCode {
@@ -16633,12 +16257,6 @@ protected:
     BSStorageDefs::ErrorCode PrepareStreamBuffer(unsigned long long aSize) throw();
 };
 
-class BSFixedString {
-public:
-    BSFixedString() throw();
-    ~BSFixedString() throw();
-    void* m_data;
-};
 
 namespace BSScript {
 
@@ -16830,13 +16448,6 @@ namespace BSStringPool {
 class Entry;
 }
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 namespace BSStorageDefs {
 enum ErrorCode {
@@ -16902,14 +16513,7 @@ public:
     T* pObj;
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 
-template <class Key, class Value, class KVStorage>
-struct BSTScatterTableEntry {
-    Key first;
-    Value second;
-    BSTScatterTableEntry* pNext;
-};
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy {
@@ -18952,12 +18556,6 @@ void SuspendedStackArray::ConditionalRemove(BSScript::Internal::DeadlockedStacks
 
 // @f4 0x142751900
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_c6b68e8a {
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arRHS);
-    const char* pString;
-};
 
 struct BSTSmartPointerIntrusiveRefCount
 {
@@ -19304,12 +18902,6 @@ extern int MemoryManager_Instance_uiinitFence;    // its initialization state (2
 
 void MemoryManager_UpdateInitState(void* manager, int* state);
 
-// A reference-counted object (count at +0x28).
-struct Shared
-{
-    char pad00[0x28];
-    volatile long refCount;      // 0x28
-};
 
 void BSScript_Object_IncRef(Shared* object);           // IncRef
 int BSScript_Object_DecRef(Shared* object);            // DecRef, returns the new count
@@ -20644,7 +20236,6 @@ struct AttachedScript {
 };
 struct Storage;
 struct StorageOps { void* operations[5]; int (*Write)(Storage*,size_t,const void*); };
-struct StreamBuffer { void* start; void* end; char* cursor; };
 int BSStorage_PrepareStreamBuffer(Storage*,size_t);
 struct Storage {
     StorageOps* ops;
@@ -20729,14 +20320,6 @@ int WriteObjectTableEntryFunctor::BSScript_Internal_WriteObjectTableEntryFunctor
 namespace ns_BSScript_Internal_WriteStackTableFunctor_operator_call {
 namespace BSStringPool { class Entry; }
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-private:
-    BSStringPool::Entry* pData;
-};
 
 namespace BSContainer {
     enum ForEachResult { Stop, Continue };
@@ -20915,14 +20498,6 @@ BSContainer::ForEachResult WriteStackTableFunctor::operator()(unsigned int auiSt
 namespace ns_BSScript_Internal_WriteStacksFunctor_operator_call {
 namespace BSStringPool { class Entry; }
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-private:
-    BSStringPool::Entry* pData;
-};
 
 namespace BSContainer {
     enum ForEachResult { Stop, Continue };
@@ -21136,7 +20711,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
-struct BSTScatterTableDefaultKVStorage {};
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy {
@@ -21147,8 +20721,6 @@ struct BSTScatterTableDefaultHashPolicy {
     }
 };
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator {};
 
 template <class Key, class Value, class Storage>
 struct BSTScatterTableEntry {
@@ -21314,7 +20886,6 @@ void BuildReloadListFunctor::BSScript_Internal_BuildReloadListFunctor_BuildChild
 
 // @f4 0x142763ea0
 namespace ns_BSTArray_DestructItems_FunctionMessage {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();

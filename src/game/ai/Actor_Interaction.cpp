@@ -15,6 +15,8 @@
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
 #include "shared/RefObject.h"
+#include "shared/Handler.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x140e0ea00
 namespace ns_Actor_Interaction_lambda_3917b636_operator_call {
@@ -476,7 +478,6 @@ struct Ref {
     Condition condition;
 };
 
-struct Handler;
 
 bool Actor_IsBeingRidden(Ref* ref);
 void* InteractionUtils_GetPassengerMountKeyword();
@@ -775,10 +776,6 @@ struct Cls {
     void* unk00;
 };
 
-struct RefCounted {
-    void* vtable;
-    volatile long refCount;
-};
 
 extern "C" int Actor_Interaction_lambda_7d285814_operator_call(Cls* self, void** other)
 {
@@ -807,14 +804,6 @@ extern "C" int Actor_Interaction_lambda_7d285814_operator_call(Cls* self, void**
 
 // @f4 0x140e103c0
 namespace ns_Actor_Interaction_lambda_dfaec0af_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 

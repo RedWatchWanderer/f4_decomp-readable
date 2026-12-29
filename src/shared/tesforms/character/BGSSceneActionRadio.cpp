@@ -10,6 +10,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1402c6f60
 namespace ns_BGSSceneActionRadio_lambda_3917b636_operator_call {
@@ -288,10 +289,6 @@ class TESTopic;
 template <unsigned Bits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned value;
-};
-template <class T, class Base> class BSPointerHandle : public Base {
-public:
-  BSPointerHandle(const BSPointerHandle &other) { this->value = other.value; }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectHandle;
@@ -592,7 +589,6 @@ void SceneActionRadio_1402c7ad0::BGSSceneActionRadio_LoadGame(void* arg, File_14
 
 // @f4 0x1402c7bd0
 namespace ns_BGSSceneActionRadio_SaveGame {
-class TESForm;
 class TESTopic;
 class BGSSoundDescriptorForm;
 

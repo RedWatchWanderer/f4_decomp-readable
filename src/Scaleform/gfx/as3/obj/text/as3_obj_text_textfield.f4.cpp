@@ -8,6 +8,8 @@
 #include <ctype.h>
 #include <stdlib.h>
 #include "shared/Subject.h"
+#include "shared/CheckResult.h"
+#include "shared/ThunkInfo.h"
 
 // @f4 0x1423a1f40
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFormat_17 {
@@ -5975,12 +5977,6 @@ public:
     }
 };
 
-class CheckResult
-{
-public:
-    CheckResult(bool value) : result(value) {}
-    bool result;
-};
 
 class InstanceBase0
 {
@@ -6022,7 +6018,6 @@ public:
     bool IsException() const { return exceptionPending; }
 };
 
-class ThunkInfo;
 
 extern void (Instance::*Scaleform_GFx_AS3_ThunkFunc2_Method_TextSnapshot_5)(SPtr<ASObject>& result, uint32_t first, uint32_t second);
 

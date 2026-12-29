@@ -2,13 +2,13 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1414fe290
 namespace ns_hknpCompressedHeightFieldShape_ctor_hknpHeightFieldShape {
 struct hknpShapeCollector;
 namespace hknpShapeType { enum Enum : int; }
 class hknpShapeSignals;
-class hkcdVertex;
 struct hkcdGsk { struct Cache; };
 template<class T> class hkBlockStream { public: class Writer; };
 struct __declspec(align(16)) hknpShape : hkReferencedObject {
@@ -112,13 +112,6 @@ hknpCompressedHeightFieldShape::hknpCompressedHeightFieldShape(
 
 // @f4 0x1414fe5c0
 namespace ns_hknpCompressedHeightFieldShape_ctor_hkArray_ushort {
-struct hknpCollisionDispatchType
-{
-    enum Enum
-    {
-        NONE
-    };
-};
 
 class hknpHeightFieldShapeCinfo
 {
@@ -173,47 +166,8 @@ namespace ns_hknpCompressedHeightFieldShape_ctor_hkArray_float {
 struct hknpShapeCollector;
 namespace hknpShapeType { enum Enum : int; }
 class hknpShapeSignals;
-class hkcdVertex;
 struct hkcdGsk { struct Cache; };
 template<class T> class hkBlockStream { public: class Writer; };
-struct __declspec(align(16)) hknpShape : hkReferencedObject {
-    enum ScaleMode { Surface, Vertices };
-    unsigned short m_flags;
-    unsigned char m_numShapeKeyBits, m_dispatchType;
-    float m_convexRadius;
-    hkUint64 m_userData;
-    void* m_properties;
-    struct SdfQuery; struct SdfContactPoint; struct GetShapeKeysConfig;
-    virtual hknpShapeType::Enum getType(void) const;
-    virtual int calcSize(void) const;
-    virtual void calcAabb(hkTransformf const &,hkAabb &) const;
-    virtual hknpShapeSignals * getMutationSignals(void);
-    virtual int getNumberOfSupportVertices(void) const;
-    virtual hkcdVertex const * getSupportVertices(hkcdVertex *,int) const;
-    virtual void getSupportingVertex(hkVector4f const &,hkcdVertex *) const;
-    virtual void convertVertexIdsToVertices(unsigned char const *,int,hkcdVertex *) const;
-    virtual int getNumberOfFaces(void) const;
-    virtual void getFaceInfo(int,hkVector4f &,int &) const;
-    virtual int getFaceVertices(int,hkVector4f &,hkcdVertex * const) const;
-    virtual int getSupportingFace(hkVector4f const &,hkVector4f const &,hkcdGsk::Cache const *,bool,unsigned int,hkVector4f &,int &) const;
-    virtual float calcMinAngleBetweenFaces(void) const;
-    virtual void getSignedDistances(SdfQuery const &,SdfContactPoint *) const;
-    virtual int getSignedDistanceContacts(struct hknpCdBody const &,float,int,hkBlockStream<SdfContactPoint>::Writer &) const;
-    virtual struct hknpShapeKeyMask * createShapeKeyMask(void) const;
-    virtual int getShapeKeys(unsigned int *,int,unsigned int,GetShapeKeysConfig const &) const;
-    virtual int getLeafShapes(unsigned int const *,int,struct hknpShapeCollector *) const;
-
-    struct MassConfig;
-    struct BuildSurfaceGeometryConfig;
-    virtual void castRayImpl(class hknpCollisionQueryContext*, const class hknpRayCastQuery&, const class hknpQueryFilterData&, const class hknpShapeQueryInfo&, class hknpCollisionQueryCollector*) const;
-    virtual void queryPointImpl(hknpCollisionQueryContext*, const class hknpPointQuery&, const hknpQueryFilterData&, const hknpShapeQueryInfo&, hknpCollisionQueryCollector*) const;
-    virtual void queryAabbImpl(hknpCollisionQueryContext*, const class hknpAabbQuery&, const hknpShapeQueryInfo&, const hknpQueryFilterData&, const hknpShapeQueryInfo&, hkArray<unsigned>*, hkAabb*) const;
-    virtual void queryAabbImpl(hknpCollisionQueryContext*, const hknpAabbQuery&, const hknpShapeQueryInfo&, const hknpQueryFilterData&, const hknpShapeQueryInfo&, hknpCollisionQueryCollector*, hkAabb*) const;
-    virtual int selectLevelOfDetail(const class hknpSolverInfo&, const hknpCdBody&, int) const;
-    virtual void buildMassProperties(const MassConfig&, class hkDiagonalizedMassProperties&) const;
-    virtual hkResult buildSurfaceGeometry(const BuildSurfaceGeometryConfig&, class hkGeometry*) const;
-    virtual void checkConsistency() const;
-};
 class hknpCompositeShape : public hknpShape {
     char m_edgeWeldingMap[40];
     unsigned m_shapeTagCodecInfo;

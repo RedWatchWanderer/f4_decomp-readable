@@ -2,13 +2,14 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hkbVariableBindingSet.h"
+#include "hkbGeneratorOutput.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
 
 // @f4 0x1418d32a0
 namespace ns_hkbGeneratorTransitionEffect_activate {
 class hkbBehaviorGraph;
 class hkbCharacterSetup;
-class hkbVariableBindingSet;
-class hkbGeneratorOutput;
 class hkbGeneratorSyncInfo;
 class hkbNodeInfo;
 class hkbRagdollDriver;
@@ -75,13 +76,6 @@ class hkbNode : public hkbBindable
     hkbNodeInfo* m_nodeInfo;
 };
 
-struct hkbGeneratorPartitionInfo
-{
-    hkUint32 m_boneMask[8];
-    hkUint32 m_partitionMask[1];
-    hkInt16 m_numBones;
-    hkInt16 m_numMaxPartitions;
-};
 
 class hkbGenerator : public hkbNode
 {
@@ -177,7 +171,6 @@ void hkbGeneratorTransitionEffect::activate(const hkbContext& context)
 // @f4 0x1418d33d0
 namespace ns_hkbGeneratorTransitionEffect_update {
 class hkbContext;
-class hkbVariableBindingSet;
 class hkbNodeInfo;
 
 class hkbBindable : public hkReferencedObject {
@@ -444,18 +437,6 @@ public:
     static void getCappedBlendInAndBlendOutDuration(const hkbGeneratorTransitionEffect& effect, float& blendInDuration, float& blendOutDuration);
 };
 
-// src: Havok (hkEnum<ENUM, STORAGE>)
-template <typename ENUM, typename STORAGE>
-class hkEnum
-{
-public:
-    hkEnum() {}
-    hkEnum(ENUM e) { m_storage = (STORAGE)e; }
-    operator ENUM() const { return (ENUM)m_storage; }
-    void operator=(ENUM e) { m_storage = (STORAGE)e; }
-
-    STORAGE m_storage;
-};
 
 // src: Havok (hkMath::max2)
 namespace hkMath

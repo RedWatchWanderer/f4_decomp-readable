@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include "shared/EntryManager.h"
 #include "shared/ManagedObject.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1412c57a0
 namespace ns_BGSGameScriptArgumentHelpers_lambda_3917b636_operator_call {
@@ -88,7 +89,6 @@ namespace ns_GameScript_SingleObjectRefrHandleArgument_operator_call {
 extern unsigned tls_index;                  // _tls_index  // src: PDB 1.10.155
 extern __declspec(thread) int etMemContextS;
 
-class TESObjectREFR;
 class ScrapHeap;
 
 // Saves the thread-local allocation tag on construction.  // src: PDB 1.10.155
@@ -370,11 +370,6 @@ bool BGSGameScriptArgumentHelpers_lambda_38fc3407_operator_call(unsigned int* ap
 
 // @f4 0x1412c5bc0
 namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptArgumentHelpers {
-// A pooled string handle.
-struct BSFixedString
-{
-    const char* data;                // 0x00
-};
 
 // Returns the handle's text.
 const char* BSFixedString_QString(const BSFixedString* string);

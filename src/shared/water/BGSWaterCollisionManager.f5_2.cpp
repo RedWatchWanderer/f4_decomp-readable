@@ -1,6 +1,7 @@
 // Functions of shared/water/BGSWaterCollisionManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1407d8e80
 #pragma push_macro("g_vectorfConstants")
@@ -9,8 +10,6 @@ namespace ns_BGSWaterCollisionManager_SetWaterGravityFactor {
 
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;       // thread is inside a physics step
 
-struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdDiscriminant> {};
-struct hknpMotionId : hkHandle<unsigned, 0x7fffffff, struct hknpMotionIdDiscriminant> {};
 struct hknpMotionPropertiesId : hkHandle<unsigned short, 0xffff, struct hknpMotionPropertiesIdDiscriminant> {};
 struct hknpBody {
     hkTransformf m_transform;

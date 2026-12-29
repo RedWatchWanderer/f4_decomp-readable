@@ -5,6 +5,10 @@
 #include "NiPoint3.h"
 #include <stddef.h>
 #include "BSFixedString.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
+#include "shared/NiQuaternion.h"
+#include "shared/NiTFlags.h"
 
 // @f4 0x141c30300
 namespace ns_NiOldAnimationConverter_ConvertLookAtController {
@@ -27,36 +31,6 @@ inline const BSFixedString& BSShaderDataEmptyPath()
 
 inline const BSFixedString& BSFixedString::QEmptyString() { return BSShaderDataEmptyPath(); }
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = 0) : m_pObject(pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* pObject)
-    {
-        if (m_pObject != pObject) {
-            T* pOld = m_pObject;
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiRTTI {
 public:
@@ -136,7 +110,6 @@ public:
     NiTimeController* GetController(const NiRTTI* pkRTTI) const;
 };
 
-class NiAVObject;
 
 class NiAnimationKey {
 public:
@@ -170,13 +143,6 @@ public:
     float m_fLastTime;
 };
 
-class NiQuaternion {
-public:
-    float m_fW;
-    float m_fX;
-    float m_fY;
-    float m_fZ;
-};
 
 class NiQuatTransform {
 public:
@@ -462,36 +428,6 @@ void NiOldAnimationConverter::ConvertLookAtController(NiLookAtController* pkCont
 
 // @f4 0x141c306f0
 namespace ns_NiOldAnimationConverter_ConvertRollController {
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = 0) : m_pObject(pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* pObject)
-    {
-        if (m_pObject != pObject) {
-            T* pOld = m_pObject;
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiRTTI {
 public:
@@ -579,7 +515,6 @@ inline NiTimeController* NiObjectNET::GetControllers() const
     return m_spControllers;
 }
 
-class NiAVObject;
 
 class NiFloatData : public NiObject {
 };
@@ -606,13 +541,6 @@ public:
     float m_fLastTime;
 };
 
-class NiQuaternion {
-public:
-    float m_fW;
-    float m_fX;
-    float m_fY;
-    float m_fZ;
-};
 
 class NiQuatTransform {
 public:
@@ -630,22 +558,6 @@ public:
     unsigned int m_uiLastIdx;
 };
 
-template <class T, class Owner>
-class NiTFlags {
-public:
-    void SetField(T uVal, T uMask, T uPos) { m_uFlags = (m_uFlags & ~uMask) | (uVal << uPos); }
-    T GetField(T uMask, T uPos) const { return (m_uFlags & uMask) >> uPos; }
-    void SetBit(bool bVal, T uMask)
-    {
-        if (bVal)
-            m_uFlags |= uMask;
-        else
-            m_uFlags &= ~uMask;
-    }
-    bool GetBit(T uMask) const { return (m_uFlags & uMask) != 0; }
-
-    T m_uFlags;
-};
 
 class NiLookAtInterpolator : public NiInterpolator {
 public:
@@ -776,51 +688,6 @@ class NiFloatData;
 
 extern const NiRTTI NiTransformController_ms_RTTI;
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pkObject = 0)
-        : m_pObject(pkObject)
-    {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-
-    ~NiPointer()
-    {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    operator T*() const
-    {
-        return m_pObject;
-    }
-
-    T* operator->() const
-    {
-        return m_pObject;
-    }
-
-    NiPointer& operator=(T* pkObject)
-    {
-        T* pkOld = m_pObject;
-        if (pkOld != pkObject) {
-            if (pkObject) {
-                pkObject->IncRefCount();
-            }
-            m_pObject = pkObject;
-            if (pkOld) {
-                pkOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 template <class T, class Owner>
 class NiTFlags {

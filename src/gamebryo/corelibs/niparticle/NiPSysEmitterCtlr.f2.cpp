@@ -5,6 +5,7 @@
 #include "NiRefObject.h"
 #include <math.h>
 #include <cmath>
+#include "MemoryManager.h"
 
 // @f4 0x141c5d050
 namespace ns_NiPSysEmitterCtlr_CopyMembers {
@@ -120,7 +121,6 @@ public:
         if (!count) DeleteThis();
     }
 };
-class MemoryManager;
 class NiFloatKey;
 class NiBoolKey;
 class NiFloatData;

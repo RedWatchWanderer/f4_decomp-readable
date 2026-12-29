@@ -11,6 +11,8 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSNonReentrantSpinLock.h"
 #include "BSTEventSource.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "BSTEventSink.h"
 
 // @f4 0x141dbada0
 namespace ns_BSHavok_SetHavokStackSize {
@@ -93,9 +95,6 @@ struct ScatterEntry
     ScatterEntry* next;
 };
 
-struct NoOpPreviousValueFunctor
-{
-};
 
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSThread_BSTTuple_BSHavok(void*, void*, uint32_t, const BSThread* const*, ThreadMemoryRouterValue*, NoOpPreviousValueFunctor*);
 
@@ -202,14 +201,6 @@ struct ThreadEvent
 
 class BSEventNotifyControl;
 
-// src: PDB 1.10.155 (the event sink)
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink() {}
-    virtual int ProcessEvent(const Event& arEvent, void* apSource) = 0;
-};
 
 // BSThreadEvent::RegisterSink (src: PDB 1.10.155), which the shared map does not name, called through its placeholder
 void BSThreadEvent_RegisterSink(BSTEventSink<BSThreadEvent::ThreadEvent>* apSink);

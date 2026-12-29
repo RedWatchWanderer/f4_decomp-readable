@@ -2,17 +2,13 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <new>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141f8ef90
 namespace ns_hclTaperedCapsuleShape_createTransformedShape {
 // src: PC_PDB_2019 0x141f8ef90
 // hclTaperedCapsuleShape::createTransformedShape
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
 class hkRotationf
 {

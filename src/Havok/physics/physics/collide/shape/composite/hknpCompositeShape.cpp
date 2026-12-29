@@ -14,6 +14,7 @@
 #include "shared/HashSlot.h"
 #include "shared/ThreadData.h"
 #include "shared/ValueBuffer.h"
+#include "havok_base.h"
 
 // @f4 0x1414e2d40
 namespace ns_hknpCompositeShape_ctor {
@@ -66,16 +67,6 @@ namespace ns_hknpSparseCompactMap_unsigned_short_ctor {
 // carries a secondary key alongside every value.
 // src: PC_PDB_2019 0x1414e3020
 
-template <typename T>
-class hkArray
-{
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
-};
 
 template <typename T>
 class hknpSparseCompactMap
@@ -103,10 +94,6 @@ namespace ns_hkStringBuf_ctor_hknpCompositeShape {
 // The Havok in-place array and the string built on it are not part of the shared headers, so
 // the part of them this constructor needs is declared here.
 
-// The allocator the array would use once it grows past the in-place storage.
-class hkContainerTempAllocator
-{
-};
 
 // An array whose first N elements live inside the object itself. The top bit of the capacity
 // word says the storage is still the in-place one.
@@ -252,36 +239,6 @@ public:
     virtual void bufFree(void* p, int numBytes);
 };
 extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;   // hkContainerTempAllocator::s_alloc
-struct hkContainerTempAllocator { static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; } };
-template <typename T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T> {
-public:
-    ~hkArray() {
-        this->m_size = 0;
-        releaseMemory();
-    }
-    void releaseMemory() {
-        if ((this->m_capacityAndFlags & hkArrayBase<T>::DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get().bufFree(this->m_data, this->getCapacity() * sizeof(T));
-        this->m_data = 0;
-        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-    }
-};
-template <typename T, int N, typename Allocator>
-class hkInplaceArray : public hkArray<T, Allocator> {
-public:
-    ~hkInplaceArray() {}
-    T m_storage[N];
-};
 class hkStringBuf {
 public:
     ~hkStringBuf();
@@ -498,14 +455,6 @@ HashSlot* hkArrayBase_hknpSparseCompactMapUtil_Entry_reserve(HashTable* table, H
 
 // @f4 0x1414e3430
 namespace ns_hkArrayBase_char_setSize_hknpCompositeShape {
-class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
 struct Elem {
     uint8_t unk00[1];
 };
@@ -566,13 +515,6 @@ void hkArray_char_hkContainerTempAllocator_clearAndDeallocate(ByteBuffer* buffer
 namespace ns_hkArray_clearAndDeallocate_hknpSparseCompactMapUtil {
 // src: PC_PDB_2019 0x140060630 (twin 0x1414e3760)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -580,22 +522,6 @@ struct Elem {
     uint64_t f;
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hknpSparseCompactMapUtil
@@ -639,13 +565,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[2];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {
@@ -741,18 +660,7 @@ namespace ns_hkArray_char_hkContainerTempAllocator_setSize {
 
 class hkMemoryAllocator;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-};
 
-struct hkResult
-{
-    hkResult() {}
-    hkResult(hkResultEnum b) { m_enum = b; }
-
-    hkResultEnum m_enum;
-};
 
 struct hkArrayUtil
 {

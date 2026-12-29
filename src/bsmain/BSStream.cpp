@@ -12,6 +12,11 @@
 #include "shared/BSFixedStringIBSTCreatorIProcedureEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/TableEntry.h"
+#include "shared/NiBinaryStream.h"
+#include "NiObject.h"
+#include "shared/ScatterTableEntry.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "NiObjectNET.h"
 
 // @f4 0x141cdfb40
 namespace ns_BSStream_ObjectRefRec {
@@ -275,9 +280,6 @@ extern "C" void BSStream_FreeAllObjects(Self* self)
 
 // @f4 0x141cdfe20
 namespace ns_BSStream_Load_char_NiBinaryStream {
-struct NiBinaryStream {
-    virtual ~NiBinaryStream() throw();
-};
 
 NiBinaryStream* NiFile_GetFile(const char* apName, int aeMode, uint32_t auiFlags) throw();
 void NiStandardizeFilePath(char* apPath) throw();
@@ -512,7 +514,6 @@ void BSStream_RegisterLoadersINI(const char* filename)
 // @f4 0x141ce0420
 namespace ns_BSStream_GetCreatorFunction {
 // src: RTTI
-class NiObject;
 
 typedef NiObject* (*CreateFunction)();
 
@@ -914,12 +915,6 @@ bool BSStream_lambda_e53af82e_helper_func_cdecl(void* item)
 
 // @f4 0x141ce0db0
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_char {
-struct ScatterTableEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterTableEntry* next;
-};
 
 struct ScatterTable
 {
@@ -1018,9 +1013,6 @@ public:
     void* pData;
 };
 
-class NiObject : public NiRefObject
-{
-};
 
 class NiTimeController;
 class NiExtraDataContainer;
@@ -1052,8 +1044,6 @@ public:
     };
 };
 
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry;
 
 // An object reference map entry: the key is the object's name string (24 bytes: key, value, next).
 template <>
@@ -2033,7 +2023,6 @@ void BSTScatterTableBase_Rehash_NiObjectNET(Table_BSTScatterTableBase_Rehash_NiO
 
 // @f4 0x141ce1c00
 namespace ns_BSTHashMapBase_RemoveAt_char {
-struct ScatterTableEntry;
 unsigned int BSCRC32_GenerateCRC_char_ForceCaseMode(unsigned int* hash, const char* name, unsigned int mode, unsigned int seed);
 struct ScatterTable
 {
@@ -2061,7 +2050,6 @@ inline unsigned int HashKey(const char* key)
     return hash;
 }
 
-class NiObjectNET;
 
 struct StreamObjectRefMap
 {

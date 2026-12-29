@@ -7,6 +7,7 @@
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hknpMxContactSolver
 #endif
 #include "hknpSolverInfo.h"
+#include "shared/hkBlockStreamBase.h"
 
 class hkMonitorStream;
 extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;	// hkMonitorStream::m_instance
@@ -52,11 +53,6 @@ public:
     hkBool m_isBufferAllocatedOnTheHeap;
 };
 
-class hkBlockStreamBase
-{
-public:
-    struct Block;
-};
 
 struct hknpBodyIdBaseDiscriminant {};
 struct hknpMotionIdBaseDiscriminant {};

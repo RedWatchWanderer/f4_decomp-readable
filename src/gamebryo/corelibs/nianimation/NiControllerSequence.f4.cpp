@@ -14,6 +14,8 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include "shared/SavedContext.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x141c11d00
 namespace ns_NiControllerSequence_CreateClone {
@@ -107,14 +109,6 @@ public:
     unsigned long newRefCount = _InterlockedDecrement(&m_uiRefCount);
     if (newRefCount == 0)
       DeleteThis();
-  }
-};
-template <class T> struct NiPointer {
-  T *ptr;
-  NiPointer() : ptr(0) {}
-  ~NiPointer() {
-    if (ptr)
-      ptr->DecRefCount();
   }
 };
 extern const unsigned char NiBlendInterpolator_INVALID_INDEX;
@@ -283,14 +277,6 @@ public:
       DeleteThis();
   }
 };
-template <class T> struct NiPointer {
-  T *ptr;
-  NiPointer() : ptr(0) {}
-  ~NiPointer() {
-    if (ptr)
-      ptr->DecRefCount();
-  }
-};
 extern const unsigned char NiBlendInterpolator_INVALID_INDEX;
 class NiControllerSequence : public NiObject {
 public:
@@ -425,57 +411,6 @@ inline const BSFixedString& EmptyString()
     return BSFixedString_QEmptyString_empty;
 }
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* pObject) : m_pObject(pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& ptr)
-    {
-        T* pObject = ptr.m_pObject;
-        m_pObject = pObject;
-        if (pObject)
-            pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    NiPointer& operator=(const NiPointer& ptr)
-    {
-        T* pOld = m_pObject;
-        T* pObject = ptr.m_pObject;
-        if (pOld != pObject) {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(T* pObject)
-    {
-        if (m_pObject != pObject) {
-            T* pOld = m_pObject;
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 class NiObject : public NiRefObject {
 };
@@ -485,7 +420,6 @@ class NiInterpolator : public NiObject {
 
 class NiBlendInterpolator;
 class NiControllerManager;
-class NiAVObject;
 class NiTextKeyExtraData;
 class NiStringPalette;
 class BSAnimNote;
@@ -700,7 +634,6 @@ void NiControllerSequence::PopulatePoseSequence(NiControllerSequence* pkPoseSequ
 
 // @f4 0x141c16ab0
 namespace ns_NiControllerSequence_CopySequenceMembers {
-class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
@@ -1034,22 +967,6 @@ class NiCloningProcess;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-// src: PDB 1.10.155 (Instance, Allocate, UpdateInitState and their parameters); the main heap's instance buffer and
-// init fence are the placeholders of Instance's statics
-class MemoryManager
-{
-public:
-    static MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired);
-
-protected:
-    static void UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence);
-};
 
 // src: PDB 1.10.155 (the game's global array new over the memory manager, and its parameter)
 inline void* operator new[](unsigned __int64 aSize)
@@ -1097,64 +1014,6 @@ public:
     unsigned int m_uiRefCount;
 };
 
-// src: PDB 1.10.155 (member, constructors, destructor, both assignments, Acquire, Release and their parameters); an
-// assignment takes the new object through Acquire, stores it, then lets the old one go through Release, as the
-// game does
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr)
-    {
-        T* object = arPtr.m_pObject;
-        if (object)
-            object->IncRefCount();
-        m_pObject = object;
-    }
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* previous = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(previous);
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(const NiPointer& arPtr)
-    {
-        if (m_pObject != arPtr.m_pObject)
-        {
-            T* previous = m_pObject;
-            m_pObject = Acquire(arPtr.m_pObject);
-            Release(previous);
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-private:
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (base, slot 26 CreateClone, CopyMembers, CreateSharedClone and their parameters); the slots this
 // function does not call are named by their vtable offsets
@@ -1340,7 +1199,6 @@ void NiControllerSequence::SortByBlendInterpolator()
 
 // @f4 0x141c17f40
 namespace ns_NiControllerSequence_ReallocateArrays {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
@@ -1368,16 +1226,6 @@ public:
     unsigned newRefCount = _InterlockedDecrement(&refCount);
     if (newRefCount == 0)
       DeleteThis();
-  }
-};
-template <class T> class NiPointer {
-  T *ptr;
-
-public:
-  NiPointer() : ptr(0) {}
-  ~NiPointer() {
-    if (ptr)
-      ptr->DecRefCount();
   }
 };
 class BSFixedString {

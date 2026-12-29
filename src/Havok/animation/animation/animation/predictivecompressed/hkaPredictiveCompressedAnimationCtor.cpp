@@ -321,10 +321,6 @@ void* hkMemoryAllocator_bufAlloc_hkEnum(Object* object, int& value)
 namespace ns_hkMemoryAllocator_bufAlloc_hkaPredictiveCompressedAnimationUtil_Range {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-struct hkMatrix3f
-{
-    uint8_t unknown000[0x30];
-};
 
 struct hkMemoryAllocator
 {
@@ -455,15 +451,6 @@ template struct hkArray<Elem>;
 
 // @f4 0x141fa6620
 namespace ns_hkArray_dtor_short_hkContainerTempAllocator {
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Free(void* p, int numBytes);
-};
 
 class hkContainerTempAllocator
 {
@@ -725,39 +712,10 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator
-{
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
 class hkaSkeleton;
 
-template <class T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
 
-    void _clearAndDeallocate(hkMemoryAllocator& alloc)
-    {
-        m_size = 0;
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-            alloc.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T));
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template <class T, class A>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    ~hkArray() throw() { this->_clearAndDeallocate(A::get()); }
-};
 
 class hkaAnimation
 {
@@ -938,37 +896,11 @@ public:
 	virtual void Free(void* p, int numBytes);
 };
 
-class hkContainerHeapAllocator : public hkMemoryAllocator
-{
-};
 
-class hkContainerTempAllocator : public hkMemoryAllocator
-{
-};
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 extern hkContainerTempAllocator hkContainerTempAllocator_s_alloc;
 
-template <typename T, typename A>
-class hkArray
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	~hkArray()
-	{
-		m_size = 0;
-		if (m_capacityAndFlags >= 0)
-		{
-			A& alloc = hkContainerTempAllocator_s_alloc;
-			alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-		}
-		m_data = 0;
-		m_capacityAndFlags = 0x80000000;
-	}
-};
 
 
 template <typename T>
@@ -1174,7 +1106,6 @@ template void hkArrayBase<float>::_optimizeCapacity(hkMemoryAllocator& alloc, in
 
 // @f4 0x141fa6df0
 namespace ns_hkArrayBase_hkArray_short_hkContainerTempAllocator_reserve {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -1209,18 +1140,7 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 
 // @f4 0x141fa6e60
 namespace ns_hkArrayBase_hkArray_short_hkContainerTempAllocator_setSize {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 class hkMemoryAllocator
 {
@@ -1352,48 +1272,12 @@ template void hkArrayBase<hkArray<short, hkContainerTempAllocator> >::_setSize(h
 
 // @f4 0x141fa7040
 namespace ns_hkArrayBase_hkArray_short_hkContainerTempAllocator_clear {
-// src: PC_PDB_2019 0x141fa7040
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Free(void* p, int numBytes);
-};
 
-class hkContainerHeapAllocator : public hkMemoryAllocator
-{
-};
 
-class hkContainerTempAllocator : public hkMemoryAllocator
-{
-};
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 extern hkContainerTempAllocator hkContainerTempAllocator_s_alloc;
 
-template <typename T, typename A>
-class hkArray
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	~hkArray()
-	{
-		m_size = 0;
-		if (m_capacityAndFlags >= 0)
-		{
-			A& alloc = hkContainerTempAllocator_s_alloc;
-			alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-		}
-		m_data = 0;
-		m_capacityAndFlags = 0x80000000;
-	}
-};
 
 
 template <typename T>
@@ -1475,15 +1359,6 @@ template struct hkArray<Elem>;
 
 // @f4 0x141fa7160
 namespace ns_hkArray_clearAndDeallocate_short_hkContainerTempAllocator {
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Free(void* p, int numBytes);
-};
 
 class hkContainerTempAllocator
 {
@@ -1628,7 +1503,6 @@ template struct hkArray<Elem>;
 namespace ns_hkaPredictiveCompressedAnimationUtil_BitmapWriteIterator_flush_hkaPredictiveCompressedAnimationCtor {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-struct hkContainerHeapAllocator;
 
 template <class T, class Allocator>
 class hkArray
@@ -2100,7 +1974,6 @@ typedef float hkFloat32;
 typedef hkFloat32 hkReal;
 typedef unsigned int hkUint32;
 
-struct hkContainerHeapAllocator;
 
 template <typename T>
 class hkArrayBase
@@ -2127,10 +2000,6 @@ inline int hkArrayBase<T>::getSize() const
     return m_size;
 }
 
-template <typename T, typename Allocator = hkContainerHeapAllocator>
-class hkArray : public hkArrayBase<T>
-{
-};
 
 class hkaPredictiveCompressedAnimation
 {
@@ -2195,11 +2064,6 @@ namespace hkaPredictiveCompressedAnimation
     };
 }
 
-class hkSimdFloat32
-{
-public:
-    __m128 m_real;
-};
 
 namespace hkaPredictiveCompressedAnimationUtil
 {
@@ -2415,41 +2279,8 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator
-{
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
-struct hkArrayUtil
-{
-    static void _reserveMore(hkMemoryAllocator& alloc, void* arr, int elemSize);
-    template <typename T>
-    static void constructWithCopy(T* p, int n, const T& t)
-    {
-        for (int i = 0; i < n; ++i)
-            p[i] = t;
-    }
-};
 
-template <typename T, typename Allocator>
-struct hkArray
-{
-    void pushBack(const T& t)
-    {
-        if (m_size == (m_capacityAndFlags & 0x3fffffff))
-            hkArrayUtil::_reserveMore(Allocator::get(), this, sizeof(T));
-        pushBackUnchecked(t);
-    }
-    void pushBackUnchecked(const T& t)
-    {
-        hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
-        m_size++;
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 struct hkaPredictiveCompressedAnimationUtil
 {

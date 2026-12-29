@@ -10,6 +10,9 @@
 #include <string.h>
 #include "shared/DFALL.h"
 #include "shared/SourceStruct.h"
+#include "BSReadWriteLock.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/ListNode.h"
 
 // @f4 0x14211a970
 namespace ns_DebugText_Instance {
@@ -592,22 +595,8 @@ extern "C" void DebugText_ClearFloatingText_NiAVObject(Cls* self, uint32_t value
 namespace ns_DebugText_ClearFloatingText_NiNode {
 // src: PC_PDB_2019 0x14211bc70
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
-struct ListNode {
-    void* item;
-    ListNode* next;
-};
 
 struct NodeVTable {
     void* reserved[2];

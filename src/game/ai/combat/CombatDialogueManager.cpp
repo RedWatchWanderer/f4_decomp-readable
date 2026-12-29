@@ -23,6 +23,20 @@
 #include "shared/HandleRefObject.h"
 #include "shared/KeyObject.h"
 #include "shared/ManagedObject.h"
+#include "BSHandleRefObject.h"
+#include "TESObjectREFR.h"
+#include "shared/HandleManager.h"
+#include "shared/CombatState.h"
+#include "shared/CombatInventory.h"
+#include "shared/CombatViewController.h"
+#include "BSFixedString.h"
+#include "shared/CombatBehaviorTree.h"
+#include "shared/BSAudioManager.h"
+#include "shared/NiTMallocInterface.h"
+#include "shared/NiTArray.h"
+#include "shared/NiTPrimitiveArray.h"
+#include "shared/CombatPathController.h"
+#include "shared/Form.h"
 
 // @f4 0x141022c60
 namespace ns_CombatDialogueManager_lambda_3917b636_operator_call {
@@ -61,37 +75,8 @@ bool CombatDialogueManager_lambda_4b841932_operator_call(void* context, ManagedO
 namespace ns_CombatDialogueManager_StartDialogue_CombatController {
 // src: modding community
 class TESFile;
-class TESForm {
-public:
-    virtual ~TESForm();
 
-private:
-    TESFile** sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-    uint32_t loadOrder;
-};
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis() throw();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-
-private:
-    volatile long refCount;
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject {};
-class Actor : public TESObjectREFR {};
 
 // src: PC_PDB_2019 0x140023870
 template <class T>
@@ -129,7 +114,6 @@ public:
     operator bool() const { return this->handle != 0; }
 };
 
-class HandleManager;
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
 public:
@@ -201,18 +185,13 @@ template <class T>
 class BSTArray : private BSTArrayHeapAllocator, private BSTArrayBase {};
 
 class CombatGroup;
-class CombatState;
-class CombatInventory;
 class CombatBlackboard;
 class CombatBehaviorController;
 class TESCombatStyle;
 class CombatAimController;
-class CombatViewController;
 class CombatArea;
 class CombatTargetSelector;
 class CombatObject;
-class BSFixedString;
-class CombatBehaviorTree;
 
 enum COMBAT_STANCE : int;
 
@@ -304,15 +283,12 @@ bool CombatDialogueManager_StartDialogue_Actor_TESObjectREFR(void* object, void*
 // @f4 0x1410231b0
 namespace ns_CombatDialogueManager_FindDialogue {
 class BGSDialogueBranch;
-class BSAudioManager;
 class TESTopic;
 class TESTopicInfo;
 
 extern float AITimer_fTimer; // src: reasoned as the clock for dialogue timers
 
 // src: PC_PDB_2019 0x1409baf30
-template <class T>
-class CombatBlackboardKey;
 
 class CombatBlackboard;
 
@@ -337,26 +313,8 @@ struct CombatDialogueTopicData
 class CombatGroup;
 
 // src: modding community (Gamebryo array layout) and RTTI (template class names).
-template <class T>
-class NiTMallocInterface;
 
-template <class T, class Allocator>
-class NiTArray
-{
-public:
-    virtual ~NiTArray();
 
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usEffectiveSize;
-    unsigned short m_usGrowBy;
-};
-
-template <class T>
-class NiTPrimitiveArray : public NiTArray<T, NiTMallocInterface<T> >
-{
-};
 
 // src: reasoned prefix layout from the combat group array and global dialogue timer access.
 class CombatManager
@@ -813,7 +771,6 @@ private:
     float duration;
 };
 
-template <class T> class CombatBlackboardKey;
 class CombatBlackboard
 {
 public:
@@ -830,8 +787,6 @@ private:
     CombatBlackboard* blackboard;
 };
 
-class CombatState;
-class CombatPathController;
 class CombatController
 {
 public:
@@ -909,8 +864,6 @@ enum TIMER
 };
 
 // src: one entry of a combat blackboard (the key of CombatBlackboard::Set, 0x1409bb070)
-template <class T>
-class CombatBlackboardKey;
 
 class CombatBlackboard
 {
@@ -1177,14 +1130,6 @@ int CombatDialogueManager_lambda_163d60cf_operator_call(void* apArg1)
 
 // @f4 0x141023d80
 namespace ns_CombatDialogueManager_lambda_187b0f5d_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -1492,7 +1437,6 @@ int init_CombatDialogueProvideSupportTimerKey() {
 
 // @f4 0x142ab87f0
 namespace ns_init_CombatDialogueRequestSupportTimerKey {
-class AITimer;
 
 // Named key into a combat blackboard holding a value of type T.
 template <class T>

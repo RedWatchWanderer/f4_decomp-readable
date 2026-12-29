@@ -7,6 +7,9 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "shared/hkRefObj.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include "shared/AllocatorVtable.h"
 
 // @f4 0x141ddfd80
 namespace ns_finishLoadedObjecthkbBehaviorGraphInternalState {
@@ -70,13 +73,6 @@ void cleanupLoadedObjecthkbNodeInternalStateInfo(Object* apArg1)
 namespace ns_getVtablehkbNodeInternalStateInfo {
 // src: PC_PDB_2019 0x141ddfe00
 
-class hkFinishLoadedObjectFlag
-{
-public:
-    hkFinishLoadedObjectFlag() : m_flag(0) {}
-
-    int m_flag;
-};
 
 class hkStringPtr
 {
@@ -114,59 +110,11 @@ namespace ns_hkArrayUtil_destruct_hkRefPtr_hkbNodeInternalStateInfo {
 // Written after the Havok 2014.1.0 SDK headers (hkArrayUtil, hkRefPtr, hkReferencedObject, hkBaseObject), whose
 // HK_FORCE_INLINE is __forceinline on this compiler; private stand-ins of those classes until include/ has them.
 
-// src: Havok 2014.1.0 SDK, Common/Base/Object/hkBaseObject.h
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 // src: Havok 2014.1.0 SDK, Common/Base/Object/hkReferencedObject.h and .inl
 class hkClass;
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual const hkClass* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
 
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-
-    void removeReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            long* addr = reinterpret_cast<long*>(const_cast<uint32_t*>(&m_memSizeAndRefCount));
-            uint32_t oldVal, newVal;
-            do
-            {
-                oldVal = *addr;
-                newVal = (oldVal & 0xFFFF0000) | (((oldVal & 0xFFFF) - 1) & 0xFFFF);
-            } while (_InterlockedCompareExchange(addr, newVal, oldVal) != (long)oldVal);
-
-            if ((newVal & 0xFFFF) == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    uint32_t m_memSizeAndRefCount;
-};
-
-// src: Havok 2014.1.0 SDK, Common/Base/Types/hkRefPtr.h and .inl
-template <class TYPE>
-class hkRefPtr
-{
-public:
-    __forceinline ~hkRefPtr()
-    {
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = 0;
-    }
-
-    TYPE* m_pntr;
-};
 
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the class-type overload)
 struct hkArrayUtil
@@ -232,24 +180,7 @@ public:
     mutable long m_memSizeAndRefCount;
 };
 
-template <class T>
-class hkRefPtr
-{
-public:
-    ~hkRefPtr()
-    {
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = 0;
-    }
 
-    T* m_pntr;
-};
-
-// A reference to any referenced object (it also keeps its class, not used here).
-class hkRefVariant : public hkRefPtr<hkReferencedObject>
-{
-};
 
 namespace hkArrayUtil
 {
@@ -327,13 +258,6 @@ struct hkObjectHeader
     unsigned __int16 m_allocatedSize;   // 0x0a
 };
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
 struct hkMemoryRouter
 {
@@ -387,13 +311,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIn
 
 void hkbBehaviorGraphInternalState_dtor(void* self);  // hkbBehaviorGraphInternalState::~hkbBehaviorGraphInternalState
 
-// hkMemoryAllocator interface, only the free slot is used here.
-struct AllocatorVtable
-{
-    void* reserved;
-    void* (__fastcall* allocate)(void* allocator, unsigned __int64 size);
-    void (__fastcall* deallocate)(void* allocator, void* p, unsigned int size);
-};
 
 struct Allocator
 {
@@ -461,13 +378,6 @@ struct hkRefPtr {
     }
 };
 
-struct hkMemoryAllocator {
-    virtual void f00() = 0;
-    virtual void f08() = 0;
-    virtual void f10() = 0;
-    virtual void f18() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 struct hkArrayBase {
     hkRefPtr* m_data;

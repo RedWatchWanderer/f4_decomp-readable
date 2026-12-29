@@ -3,6 +3,10 @@
 #include "BSExtraData.h"
 #include "BSReadWriteLock.h"
 #include <intrin.h>
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x1409ce860
 namespace ns_PowerArmor_SwitchFromPowerArmorFurnitureLoaded {
@@ -17,36 +21,8 @@ class TESBoundObject : public TESForm {};
 
 class TESRace : public TESForm {};
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    volatile long m_uiRefCount;
-};
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
-
-template <class T> class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
@@ -61,7 +37,6 @@ public:
 
 typedef BSPointerHandle<class TESObjectREFR> ObjectRefHandle;
 
-class HandleManager;
 
 template <class T, class T_Manager> class BSPointerHandleManagerInterface {
 public:

@@ -2,6 +2,7 @@
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hkbContext.h"
 
 class hkbNode {
 public:
@@ -49,10 +50,6 @@ class hkbCharacter {
 public:
   char m_characterData[0x30];
   hkbGeneratorOutput *m_generatorOutput;
-};
-class hkbContext {
-public:
-  hkbCharacter *m_character;
 };
 class BSRootTwistModifier : public hkbModifier {
 public:

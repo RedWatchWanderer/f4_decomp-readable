@@ -3,27 +3,14 @@
 #include "BSScrapArray.h"
 #include "BSTArray_inst.h"
 #include "Actor.h"
+#include "shared/BSTArrayIterator.h"
+#include "BSTSingletonImplicit.h"
 
 void BSTArrayBase_ctor(BSTArrayBase* apArray);
 void BSTArrayBase_dtor(BSTArrayBase* apArray);
 
 class ActorValueInfo;
 
-// Range-for support of BSTArray.  src: PC_PDB_2019 (BSTArray iterator)
-template <class T> class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* apItem) : pItem(apItem) {}
-    T& operator*() const { return *pItem; }
-    BSTArrayIterator& operator++()
-    {
-        ++pItem;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pItem != arOther.pItem; }
-
-    T* pItem;
-};
 
 template <class T, class A> inline BSTArrayIterator<T> begin(BSTArray<T, A>& arArray)
 {
@@ -213,12 +200,6 @@ public:
     BSTArray<ActorValueInfo*, BSTArrayHeapAllocator> ConditionActorValuesA;
 };
 
-// src: PC_PDB_2019 (BSTSingletonImplicit)
-template <class T> class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 // ActorValueOwner's virtual functions up to ModActorValue.  src: vtable of ActorValueOwner
 class ActorValueOwnerInterface

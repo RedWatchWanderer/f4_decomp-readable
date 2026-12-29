@@ -13,6 +13,12 @@
 #include "shared/IMovementQueryPathingState.h"
 #include "shared/MovementArbiter.h"
 #include "shared/StaticObject.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/BSPathingSolution.h"
+#include "BSReadWriteLock.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "BSFixedString.h"
+#include "shared/BSTDerivedCreator.h"
 
 // @f4 0x1424fee20
 namespace ns_IMovementPathManagerAgent_AddRestrictionsForRepath {
@@ -230,8 +236,6 @@ public:
     T* pObject;
 };
 
-class BSPathingRequest;
-class BSPathingSolution;
 class IMovementControllerRegisterInterface;
 
 // src: PC_PDB_2019
@@ -309,14 +313,8 @@ MovementPathManagerArbiter::MovementPathManagerArbiter()
 
 // @f4 0x1424ff000
 namespace ns_MovementPathManagerArbiter_dtor {
-class BSReadWriteLock;
 class MemoryManager;
 void MovementPathManagerArbiter_dtor(uint8_t *self);
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 class MemoryManager {
     friend void MovementPathManagerArbiter_dtor(uint8_t *self);
 public:
@@ -602,11 +600,6 @@ void MovementPathManagerArbiter_UpdateLargeDelta(void)
 namespace ns_MovementPathManagerArbiter_AddAgent {
 // 0x1424ff380
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 struct BSAutoWriteLock {
     BSReadWriteLock* lock;
@@ -695,10 +688,6 @@ extern "C" bool MovementPathManagerArbiter_AddAgent(Manager* self, const Factory
 
 // @f4 0x1424ff490
 namespace ns_MovementPathManagerArbiter_RemoveAgent {
-struct BSReadWriteLock {
-    volatile int32_t writerThread;
-    volatile int32_t lockCount;
-};
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);  // lock for write
 void BSReadWriteLock_UnlockWrite(BSReadWriteLock* lock);  // unlock for write
@@ -870,11 +859,6 @@ void MovementPathManagerArbiter_ForcePathFailure_Inner::MovementPathManagerArbit
 
 // @f4 0x1424ffcc0
 namespace ns_MovementPathManagerArbiter_GetCurrentRequest {
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
@@ -1019,11 +1003,6 @@ uint32_t MovementPathManagerArbiter::DidRequestComplete(const MovementPathPointe
 
 // @f4 0x1424ffe30
 namespace ns_MovementPathManagerArbiter_DidRequestFail {
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
@@ -1087,7 +1066,6 @@ uint32_t GetPathStatus(MovementPathManagerArbiter* arbiter, const PathRequestHan
 
 // @f4 0x1424ffeb0
 namespace ns_MovementPathManagerArbiter_IsRequestProcessing {
-class BSPathingRequest;
 
 struct BSTSmartPointerIntrusiveRefCount {};
 
@@ -1097,20 +1075,7 @@ public:
     T* pPtr;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    uint32_t uiThreadID;
-    volatile uint32_t uiLockCount;
-};
-
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& aLock) { aLock.LockForRead(); }
-    static void Unlock(T& aLock) { aLock.UnlockRead(); }
-};
 
 class IMovementQueryPathingState {
 public:
@@ -1435,11 +1400,6 @@ void MovementPathManagerArbiter_LoadGame(Object2* apArg1, Object* apArg2)
 namespace ns_MovementPathManagerArbiter_DidPathingFail {
 class MovementPathManagerArbiter;
 
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
@@ -1471,11 +1431,6 @@ bool MovementPathManagerArbiter_DidPathingFail(MovementPathManagerArbiter* objec
 namespace ns_MovementPathManagerArbiter_IsPathingComplete {
 class MovementPathManagerArbiter;
 
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
@@ -1505,12 +1460,6 @@ bool MovementPathManagerArbiter_IsPathingComplete(MovementPathManagerArbiter* ob
 
 // @f4 0x142500230
 namespace ns_MovementPathManagerArbiter_IsPathing {
-// src: PC_PDB_2019 0x142500230
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 // src: reasoned
 struct AutoReadLock {
@@ -1588,11 +1537,6 @@ bool MovementPathManagerArbiter_IsPathValid(MovementPathManagerArbiter* self)
 namespace ns_MovementPathManagerArbiter_IsWaitingOnPath {
 class MovementPathManagerArbiter;
 
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
@@ -2375,10 +2319,8 @@ void* BSPathingStreamRead_ReadEnum_MovementPathManagerArbiter(Source* source, ui
 
 // @f4 0x142501270
 namespace ns_AutoRegisterCreator_ctor_MovementPathManagerArbiter {
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class MovementArbiter;
 class MovementPathManagerArbiter;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
@@ -2926,13 +2868,11 @@ template void InstantiateVtable<MovementPathManagerArbiter>();
 // @f4 0x142501950
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementPathManagerArbiter {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementArbiter;
 
 // src: RTTI (IBSTCreator<MovementArbiter>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -2960,13 +2900,11 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterCreator_scalar_deleting_dtor_Mov
 // @f4 0x1425019a0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementPathManagerArbiter {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementArbiter;
 
 // src: RTTI (IBSTCreator<MovementArbiter>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -2994,13 +2932,11 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 // @f4 0x1425019f0
 namespace ns_AutoRegisterMovementArbiterCreator_scalar_deleting_dtor_MovementPathManagerArbiter {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementArbiter;
 
 // src: RTTI (IBSTCreator<MovementArbiter>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -3027,7 +2963,6 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterMovementArbiterCreator_scalar_de
 
 // @f4 0x142501a40
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementPathManagerArbiter {
-class MovementArbiter;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -3137,7 +3072,6 @@ void* IMovementPathManagerDataTracker_scalar_deleting_dtor(void** self, uint32_t
 // @f4 0x142501b90
 namespace ns_IMovementQueryPathingState_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -3464,21 +3398,15 @@ void BSTArray_MovementPathManagerAgentReturnData_BSScrapArrayAllocator_Clear(int
 
 // @f4 0x1425020a0
 namespace ns_BSTDerivedCreator_MovementPathManagerArbiter_MovementArbiter_Create {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-class MovementArbiter;
 
 class MovementPathManagerArbiter;
 
-template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 MovementArbiter* MovementPathManagerArbiter_ctor(void* memory);  // MovementPathManagerArbiter's constructor; returns the new object
@@ -3525,12 +3453,6 @@ void BSTArray_IMovementPathManagerAgent_BSTArrayHeapAllocator_DestructItems()
 // @f4 0x142502120
 namespace ns_BSTArray_DestructItems_MovementPathManagerAgentReturnData {
 class ScrapHeap;
-class BSScrapArrayAllocator {
-protected:
-    ScrapHeap* allocator;
-    void* data;
-    uint32_t capacity;
-};
 
 struct PathLocation;
 extern void BSPathingLocation_dtor(PathLocation* location);
@@ -3595,14 +3517,6 @@ int MovementMessageUpdateRequestImmediate_GetType()
 
 // @f4 0x1425021e0
 namespace ns_BSTArray_InitialReserve_MovementPathManagerAgentReturnData {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {

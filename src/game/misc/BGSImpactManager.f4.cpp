@@ -18,6 +18,13 @@
 #include "BSPointerHandle.h"
 #include "BSSpinLock.h"
 #include "shared/BSTListHeapAllocator.h"
+#include "shared/BGSEquipIndex.h"
+#include "BSTEventSource.h"
+#include "BSTSingletonSDM.h"
+#include "NiPoint3A.h"
+#include "TESObjectREFR.h"
+#include "TESForm.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x140d19120
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -43,9 +50,6 @@ public:
 };
 
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
 class BGSImpactManager {
 public:
@@ -168,11 +172,6 @@ static inline BGSImpactDataSet* weaponImpact(const Weapon& weapon)
     return weapon.instanceData ? static_cast<WeaponInstanceData*>(weapon.instanceData)->impactDataSet
                                : static_cast<TESObjectWEAP*>(weapon.object)->impactDataSet;
 }
-class BGSEquipIndex
-{
-  public:
-    unsigned index;
-};
 // The shared Actor layout lacks these methods. Each returns an object through the second argument.
 class ImpactActor : public Actor
 {
@@ -404,7 +403,6 @@ namespace ns_BGSImpactManager_ProcessEvent_BGSCollisionSoundEvent {
 // src: PC_PDB_2019 return type of the BSTEventSink<T>::ProcessEvent overrides (decorated W4BSEventNotifyControl)
 enum BSEventNotifyControl { kContinue, kStop };   // src: reasoned (0 = keep notifying)
 
-template <class T0> class BSTEventSource;
 
 // src: PC_PDB_2019 BSTEventSink<T> (flag-only copy of BSTEventSink.h, with the ProcessEvent slot the overrides name)
 template <class T0> class BSTEventSink {
@@ -482,12 +480,7 @@ public:
     BSTListNode<T>* pList;   // 0x0
 };
 
-// src: PC_PDB_2019 BSTSingletonSDM<T, S> : BSTSingletonSDMBase<BSTSDMTraits<T, S<T> > > (two empty bases at 0 and 1)
-template <class T, class S> struct BSTSDMTraits {};
-template <class T> struct BSTSingletonSDMOpStaticBuffer {};
 template <class Tr, class S> struct BSTSingletonSDMBase : public Tr, public S {};
-template <class T, template <class> class S> struct BSTSingletonSDM
-    : public BSTSingletonSDMBase<BSTSDMTraits<T, S<T> >, S<T> > {};
 
 // src: PC_PDB_2019 BGSImpactManager (bases at 0x0/0x8/0x10/0x18; CollisionSoundHistory 0x20)
 class BGSImpactManager : public BSTEventSink<BGSFootstepEvent>,
@@ -654,77 +647,8 @@ public:
     BSStringPool::Entry* pData;
 };
 
-class NiPoint3A
-{
-public:
-    float x, y, z, w;
-};
 
-class TESObjectREFR;
 
-class TESForm
-{
-public:
-    virtual void vf00();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void vf41();
-    virtual void vf42();
-    virtual void vf43();
-    virtual void vf44();
-    virtual void vf45();
-    virtual void vf46();
-    virtual void vf47();
-    virtual void vf48();
-    virtual void vf49();
-    virtual void vf50();
-    virtual void vf51();
-    virtual void vf52();
-    virtual void vf53();
-    virtual void vf54();
-    virtual void vf55();
-    virtual void vf56();
-    virtual void vf57();
-    virtual const char* GetFormEditorID();
-};
 
 class BGSImpactDataSet : public TESForm
 {
@@ -827,7 +751,6 @@ namespace ns_BGSImpactManager_KnockAreaEffect {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class HandleManager;
 
 template <class T>
 class NiPointer {

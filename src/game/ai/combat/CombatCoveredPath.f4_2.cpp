@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiPointer.h"
+#include "shared/BSPathingSolution.h"
 
 // @f4 0x1408aef90
 namespace ns_CombatCoveredPathDebugData_ctor {
@@ -37,12 +39,6 @@ public:
     unsigned int m_uiRefCount;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 class BSFixedString
 {
@@ -70,7 +66,6 @@ struct BSTTuple
 };
 
 struct BSTSmartPointerIntrusiveRefCount;
-class BSPathingSolution;
 class CombatCoverSearchDebugData;
 
 class CombatObject : public NiRefObject

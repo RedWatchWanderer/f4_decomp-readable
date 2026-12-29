@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "shared/BGSSaveLoadBuffer.h"
 
 // src: PC_PDB_2019 0x1403ef430 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, parameter and enumerator names, slots, bases, layouts, the save helpers'
@@ -54,12 +55,6 @@ struct BGSSaveLoadFormHeader
 };
 #include <poppack.h>
 
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
-};
 
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, the two SaveData overloads used
 // here and SaveSimpleData, SaveFormID, GetBufferPosition, StartVariableSizedValue and SaveVariableSizedValue, with

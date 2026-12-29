@@ -20,6 +20,12 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/ReferenceEffectController.h"
+#include "shared/Hazard.h"
+#include "BSPointerHandle.h"
+#include "TESObjectREFR.h"
+#include "MagicTarget.h"
+#include "BSSimpleList.h"
+#include "NiPointer.h"
 
 // @f4 0x140c5d950
 namespace ns_GuideEffect_lambda_3917b636_operator_call {
@@ -387,11 +393,6 @@ void GuardedTableOwner::PlayerCharacter_ForEachQuestTarget_FindNearestObjectiveF
 
 // @f4 0x140c5e1b0
 namespace ns_BGSLoadGameBuffer_LoadFormID_Hazard {
-class Hazard : public TESForm
-{
-public:
-	virtual ~Hazard();
-};
 
 bool BGSLoadGameBuffer_LoadFormID(void* a_stream, uint32_t* a_formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t a_formID);
@@ -407,7 +408,6 @@ bool BGSLoadGameBuffer_LoadFormID_Hazard(void* a_stream, Hazard** a_spell)
 
 // @f4 0x140c5e210
 namespace ns_BGSLoadGameBuffer_LoadFormID_Hazard_BSUntypedPointerHandle_21_5 {
-struct TESForm;
 
 // The reference the cast produces; only the flag word at +0x28 is looked at.
 struct TESObjectREFR
@@ -1003,12 +1003,6 @@ public:
 	volatile long m_uiRefCount;	// 0x08
 };
 
-class TESForm
-{
-public:
-	virtual void Unk_00();
-	char pad08[0x18];	// 0x08
-};
 
 // A reference keeps its handle-counted part at 0x20.
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -1067,10 +1061,6 @@ public:
 	uint32_t uiHandle;	// 0x00
 };
 
-template <class T, class Untyped>
-class BSPointerHandle : public Untyped
-{
-};
 
 struct HandleEntry
 {
@@ -1126,14 +1116,7 @@ public:
     uint32_t iHandle;
 };
 
-// A handle to a reference.  src: PC_PDB_2019 BSPointerHandle
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-};
 
-class Hazard;
-class TESObjectREFR;
-class Actor;
 
 // A save game being read.  src: f4decomp_symbols.json (BGSLoadGameBuffer members)
 class BGSLoadGameBuffer {
@@ -1166,18 +1149,9 @@ public:
 class NiNode;
 class MagicItem;
 class EffectItem;
-class MagicTarget;
 class TESBoundObject;
 class ReferenceEffect;
-template <class T>
-class BSSimpleList;
 
-// A counted pointer.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 MagicSystem
 namespace MagicSystem {

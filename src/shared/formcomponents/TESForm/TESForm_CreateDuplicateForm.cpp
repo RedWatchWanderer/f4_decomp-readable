@@ -4,6 +4,10 @@
 #include "TESForm.h"
 #include "MemoryManager.h"
 #include <string.h>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/DynamicMemoryManagementPol.h"
 
 namespace BSCRC32
 {
@@ -27,9 +31,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -42,18 +43,7 @@ struct BSTScatterTableDefaultHashPolicy
     }
 };
 
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
 struct BSTScatterTableTraits
@@ -295,9 +285,6 @@ class BSTHashMap : public Table<Key, Value>
 {
 };
 
-class DynamicMemoryManagementPol
-{
-};
 
 // the empty string
 extern const char str_empty[];

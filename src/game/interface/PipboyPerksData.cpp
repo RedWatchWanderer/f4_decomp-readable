@@ -15,6 +15,10 @@
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
 #include "shared/TreeBlock.h"
+#include "BSTEventSink.h"
+#include "NiPointer.h"
+#include "shared/PipboyDataGroup.h"
+#include "shared/PipboyValue.h"
 
 // @f4 0x140c332f0
 namespace ns_PipboyPerksData_lambda_3917b636_operator_call {
@@ -210,11 +214,6 @@ namespace PerkValueEvents {
     struct PerkValueChangedEvent;
 }
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 template <class Event>
 class BSTEventSource {
@@ -230,22 +229,9 @@ public:
     BSTEventSource<PerkValueEvents::PerkValueChangedEvent> perkValueChangedSource;  // 1C8
 };
 
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 extern NiPointer<PlayerCharacter> pPlayer_2;  // the player
 
-class PipboyDataGroup {
-public:
-    virtual ~PipboyDataGroup();
-    uint8_t unk008[0x98 - 0x8];
-};
 
 // src: RTTI
 class PipboyPerksData : public PipboyDataGroup, public BSTEventSink<PerkValueEvents::PerkValueChangedEvent> {
@@ -1204,23 +1190,8 @@ void Tree::BSTBTreePolicy_dtor_BGSPerk() {
 namespace ns_PipboyPerksData_vector_deleting_dtor {
 // src: PC_PDB_2019 0x140c05010
 class PipboyThrottleManager;
-class PipboyValue;
 struct PipboyValueChangedEvent;
 
-// src: RTTI, primary base of PipboyPerksData
-class PipboyDataGroup
-{
-public:
-    PipboyDataGroup(PipboyThrottleManager&, PipboyValue&);
-    virtual ~PipboyDataGroup();
-
-private:
-    // src: reasoned from the constructor dependencies and event sink offset
-    PipboyThrottleManager& throttleManager;
-    PipboyValue& root;
-    CRITICAL_SECTION lock;
-    BSTEventSource<PipboyValueChangedEvent> valueChanged;
-};
 
 namespace PerkValueEvents
 {

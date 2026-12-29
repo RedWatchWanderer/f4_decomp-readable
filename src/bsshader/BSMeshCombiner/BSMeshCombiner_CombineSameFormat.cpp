@@ -26,6 +26,7 @@
 #include <utility>
 #include <DirectXMath.h>
 #include <DirectXPackedVector.h>
+#include "shared/NiColorA.h"
 
 // Private stand-ins until include/ has the types.
 
@@ -52,15 +53,6 @@ public:
     unsigned char pad_000c[0x4];
 };
 
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-    ~NiColorA() {}
-};
 
 extern const NiColorA NiColorA_WHITE;  // NiColorA::WHITE (src: PDB 1.10.155)
 

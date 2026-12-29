@@ -11,13 +11,14 @@
 #include "BSTSingletonSDM.h"
 #include "NiPoint2.h"
 #include "NiPoint3.h"
+#include "Actor.h"
+#include "shared/BSTArrayConstIterator.h"
 
 // @f4 0x140f443b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_PlayerControls_PerformInputProcessing {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-class Actor;
 class ButtonEvent;
 class CharacterEvent;
 class CursorMoveEvent;
@@ -63,24 +64,6 @@ enum INPUT_DEVICE
 {
 };
 
-// src: PDB 1.10.155 (BSTArrayConstIterator: element iteration over BSTArray)
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    explicit BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
-
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-private:
-    const T* pCurrent;
-};
 
 // Const begin/end helpers over BSTArray_inst.h's BSTArray (QBuffer + size).
 template <class T, class TAllocator>

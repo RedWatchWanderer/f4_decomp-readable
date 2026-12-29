@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "NiObject.h"
 
 // @f4 0x141c6dc20
 namespace ns_NiPSysColorModifier_CreateObject {
@@ -38,13 +39,6 @@ struct MemoryContextScope {
     uint32_t saved;
 };
 
-// The base of Gamebryo's streamable objects: a vtable and a reference count.  src: RTTI
-class NiObject {
-public:
-    virtual ~NiObject();
-protected:
-    uint32_t refCount;
-};
 
 // src: RTTI
 class NiPSysModifier : public NiObject {

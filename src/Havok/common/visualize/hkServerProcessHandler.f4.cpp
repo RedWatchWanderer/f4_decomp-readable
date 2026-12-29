@@ -2,11 +2,11 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hkMultiMap.h"
 
 // @f4 0x141a77390
 namespace ns_hkServerProcessHandler_ctor {
 class hkStreamReader;
-class hkStreamWriter;
 class hkProcessContext;
 class hkDisplaySerializeIStream : public hkReferencedObject {
   char streamState[0x20 - sizeof(hkReferencedObject)];
@@ -47,7 +47,6 @@ public:
   hkServerDebugDisplayHandler(hkDisplaySerializeOStream *,
                               hkDisplaySerializeIStream *);
 };
-template <class K> struct hkMultiMapOperations;
 template <class K, class V, class Ops, class Alloc> class hkMultiMap {
   void *m_elem;
   int m_numElems, m_hashMod;

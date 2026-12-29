@@ -14,6 +14,10 @@
 #include "BSFixedString.h"
 #include <cmath>
 #include "shared/NiTFlags.h"
+#include "shared/NiColorA.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "shared/NiQuaternion.h"
 
 // @f4 0x141c5f270
 namespace ns_NiPSysGravityModifier_IsEqual {
@@ -237,33 +241,10 @@ struct FieldTransform {
     }
 };
 
-class NiColorA {
-public:
-    float r, g, b, a;
-};
 class NiTimeController;
 class NiExtraDataContainer;
-class NiObjectNET : public NiObject {
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer *pExtra;
-};
 class NiNode;
 class NiCollisionObject;
-class __declspec(align(16)) NiAVObject : public NiObjectNET {
-public:
-    NiNode *m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiPointer<NiCollisionObject> m_spCollisionObject;
-    NiTFlags<unsigned __int64, NiAVObject> m_uFlags;
-    unsigned __int64 uiUserData;
-    float fFadeAmount;
-    unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel, ucPreviousMeshLODLevel;
-};
 class NiParticleSystem : public NiAVObject {};
 class NiPSysModifier : public NiObject {
 public:
@@ -272,7 +253,6 @@ public:
     NiParticleSystem *m_pkTarget;
     bool m_bActive;
 };
-class NiQuaternion;
 class NiParticlesData : public NiObject {
 public:
     bool m_bIsOldRotatingParticlesObject;

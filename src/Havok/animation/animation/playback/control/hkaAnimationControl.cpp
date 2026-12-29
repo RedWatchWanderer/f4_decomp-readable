@@ -469,30 +469,8 @@ namespace ns_hkaAnimationControl_getExtractedMotionDeltaReferenceFrameInternal {
 extern __m128 g_vectorfConstants_3_m128_f32_0;    // the unit scale triple
 extern __m128 g_vectorfConstants_32_m128_f32_0;    // the identity rotation
 
-struct hkVector4f
-{
-    __m128 m_quad;
-};
 
-struct hkQuaternionf
-{
-    __m128 m_vec;
-};
 
-class hkQsTransformf
-{
-public:
-    hkVector4f m_translation;   // 0x00
-    hkQuaternionf m_rotation;   // 0x10
-    hkVector4f m_scale;         // 0x20
-
-    void setIdentity()
-    {
-        m_translation.m_quad = _mm_setzero_ps();
-        m_rotation.m_vec = g_vectorfConstants_32_m128_f32_0;
-        m_scale.m_quad = g_vectorfConstants_3_m128_f32_0;
-    }
-};
 
 class hkaAnimation;
 
@@ -637,13 +615,6 @@ void hkaAnimationControl::initWeights()
 namespace ns_hkArray_hkaAnimationControlListener_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419abf20)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -785,11 +756,6 @@ void hkArrayBase_hkaAnimationControlListener_clearAndDeallocate(ValueBuffer* buf
 
 // @f4 0x1419ac110
 namespace ns_hkArrayBase_hkaAnimationControlListener_pushBack {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -839,13 +805,6 @@ template void hkArrayBase<hkaAnimationControlListener*>::_pushBack(hkMemoryAlloc
 namespace ns_hkArray_clearAndDeallocate_hkaAnimationControlListener {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419ac170)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 

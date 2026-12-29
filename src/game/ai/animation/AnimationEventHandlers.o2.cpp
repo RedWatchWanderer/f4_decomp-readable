@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "Actor.h"
+#include "shared/BSTDerivedCreator.h"
 
 // @f4 0x140f76cd0
 namespace ns_AutoRegisterFactory_ctor_KillMoveEndHandler {
@@ -1847,17 +1849,11 @@ RightHandSpellFireRegistration* AutoRegisterFactory_ctor_RightHandSpellFireHandl
 
 // @f4 0x140f77810
 namespace ns_AutoRegisterFactory_ctor_SandManKillHandler {
-class Actor;
-class BSFixedString;
 class SandManKillHandler;
 
 template <class Receiver, class Key>
 class IHandlerFunctor;
 
-template <class Derived, class Base>
-struct BSTDerivedCreator
-{
-};
 
 template <class Key, class Product, int Buckets>
 class BSTCreateFactoryManager
@@ -9982,12 +9978,9 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<PlayerBedEnterHandler, BSTCre
 
 // @f4 0x140f7dfe0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PlayerChairEnterHandler {
-class Actor;
-class BSFixedString;
 
 template <class Receiver, class EventName>
 class IHandlerFunctor;
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
@@ -10911,15 +10904,12 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<ReloadStateChangeHandler, BST
 
 // @f4 0x140f7e440
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_RemoveRagdollHandler {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
-class Actor;
-class BSFixedString;
 
 template<class Subject, class Key>
 class IHandlerFunctor;
@@ -11934,9 +11924,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<UncullWeaponsHandler, BSTCrea
 
 // @f4 0x140f7e940
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_UpdateSightedHandler {
-struct MemoryManager;
-class Actor;
-class BSFixedString;
 template <class Subject, class Argument> class IHandlerFunctor;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -13510,7 +13497,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AnticipateA
 
 // @f4 0x140f7f110
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_ArrowAttachHandler {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -13526,8 +13512,6 @@ inline void GameHeapFree(void* memory)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
 }
 
-class Actor;
-class BSFixedString;
 
 template <class Owner, class Key>
 class IHandlerFunctor;
@@ -19105,8 +19089,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<PlayerTermi
 
 // @f4 0x140f80ec0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_RagdollAndGetUpHandler {
-class Actor;
-class BSFixedString;
 
 // src: RTTI
 template <class Target, class Key>
@@ -19510,14 +19492,11 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<ReloadCompl
 
 // @f4 0x140f810f0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_ReloadStateChangeHandler {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
 void MemoryManager_Deallocate(MemoryManager*, void*, bool);
 
-class Actor;
-class BSFixedString;
 
 template <class Receiver, class Argument>
 class IHandlerFunctor;
@@ -20139,7 +20118,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<StopFloatin
 
 // @f4 0x140f81460
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_StopMountCameraHandler {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -20155,8 +20133,6 @@ inline void GameHeapFree(void* memory)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
 }
 
-class Actor;
-class BSFixedString;
 
 template <class Target, class Key>
 class IHandlerFunctor;
@@ -20310,14 +20286,11 @@ void* AutoRegisterFactory_scalar_deleting_dtor_UncullBoneHandler(UncullBoneHandl
 
 // @f4 0x140f815a0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_UncullFurnitureBoneHandler {
-class Actor;
-class BSFixedString;
 
 template <class Object, class Argument>
 class IHandlerFunctor;
 
 // The heap allocator every game object returns its memory to.  src: modding community
-class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -20707,10 +20680,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<VoiceSpellF
 
 // @f4 0x140f817d0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_WeaponAttachHandler {
-class Actor;
-class BSFixedString;
 template <class Receiver, class Argument> class IHandlerFunctor;
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
@@ -21196,8 +21166,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHa
 
 // @f4 0x140f81aa0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_ActionActivateDoneHandler {
-class Actor;
-class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
 
 // Interface for factory creators producing objects of type T.
@@ -21280,8 +21248,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<AddRagdollHandler, IHandlerFunc
 
 // @f4 0x140f81b40
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AlertStateChangeHandler {
-class Actor;
-class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
 
 // Interface for factory creators producing objects of type T.
@@ -21345,8 +21311,6 @@ ActorStringHandlerCreator* BSTDerivedCreator_scalar_deleting_dtor_AllowRotationH
 
 // @f4 0x140f81be0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimatedCameraDeltaStartHandler {
-class Actor;
-class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
 
 // Interface for factory creators producing objects of type T.
@@ -21381,8 +21345,6 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AnimatedCa
 
 // @f4 0x140f81c30
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimatedCameraEndHandler {
-class Actor;
-class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
 
 // Interface for factory creators producing objects of type T.
@@ -21450,8 +21412,6 @@ void* BSTDerivedCreator_scalar_deleting_dtor_AnimatedCameraStartHandler(Animated
 
 // @f4 0x140f81cd0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationDrivenHandler {
-class Actor;
-class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
 
 // Interface for factory creators producing objects of type T0.
@@ -21486,8 +21446,6 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AnimationD
 
 // @f4 0x140f81d20
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationObjectDrawHandler {
-class Actor;
-class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
 
 // Interface for factory creators producing objects of type T.
@@ -21522,8 +21480,6 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AnimationO
 
 // @f4 0x140f81d70
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationObjectLoadHandler {
-class Actor;
-class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
 
 // Interface for factory creators producing objects of type T.
@@ -21558,8 +21514,6 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AnimationO
 
 // @f4 0x140f81dc0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnticipateAttackHandler {
-class Actor;
-class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
 
 // Interface for factory creators producing objects of type T.
@@ -21594,8 +21548,6 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_Anticipate
 
 // @f4 0x140f81e10
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_ArrowAttachHandler {
-class Actor;
-class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
 
 // Interface for factory creators producing objects of type T0.
@@ -21630,8 +21582,6 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_ArrowAttac
 
 // @f4 0x140f81e60
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_ArrowDetachHandler {
-class Actor;
-class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
 
 // Interface for factory creators producing objects of type T.
@@ -21666,8 +21616,6 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_ArrowDetac
 
 // @f4 0x140f81eb0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AttachReferenceHandler {
-class Actor;
-class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
 
 // Interface for factory creators producing objects of type T.
@@ -21702,8 +21650,6 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AttachRefe
 
 // @f4 0x140f81f00
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AttackStateChangeHandler0 {
-class Actor;
-class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
 
 // Interface for factory creators producing objects of type T.
@@ -21738,8 +21684,6 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AttackStat
 
 // @f4 0x140f81f50
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AttackStateChangeHandler1 {
-class Actor;
-class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
 
 // Interface for factory creators producing objects of type T.
@@ -21774,8 +21718,6 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AttackStat
 
 // @f4 0x140f81fa0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AttackStateChangeHandler2 {
-class Actor;
-class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
 
 // Interface for factory creators producing objects of type T0.
@@ -21858,8 +21800,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<AttackStateChangeHandler3, IHan
 
 // @f4 0x140f82040
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AttackStateChangeHandler4 {
-class Actor;
-class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
 
 // Interface for factory creators producing objects of type T.
@@ -21894,8 +21834,6 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AttackStat
 
 // @f4 0x140f82090
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AttackStateChangeHandler {
-class Actor;
-class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
 
 // Interface for factory creators producing objects of type T.
@@ -21930,8 +21868,6 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AttackStat
 
 // @f4 0x140f820e0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AttackStopHandler {
-class Actor;
-class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
 
 // Interface for factory creators producing objects of type T.
@@ -21966,8 +21902,6 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AttackStop
 
 // @f4 0x140f82130
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AttackWinEndHandler {
-class Actor;
-class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
 
 // Interface for factory creators producing objects of type T0.
@@ -22002,15 +21936,12 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AttackWinE
 
 // @f4 0x140f82180
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AttackWinStartHandler {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
-class Actor;
-class BSFixedString;
 
 template <class Receiver, class Event>
 class IHandlerFunctor;
@@ -22073,8 +22004,6 @@ AwakeSoundFadeCreator* BSTDerivedCreator_scalar_deleting_dtor_AwakeSoundFadeHand
 
 // @f4 0x140f82220
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AwakeSoundPauseHandler {
-class Actor;
-class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
 
 // Interface for factory creators producing objects of type T.
@@ -22109,8 +22038,6 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AwakeSound
 
 // @f4 0x140f82270
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AwakeSoundResumeHandler {
-class Actor;
-class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
 
 // Interface for factory creators producing objects of type T.
@@ -22174,8 +22101,6 @@ HandlerCreator* BSTDerivedCreator_scalar_deleting_dtor_AwakeSoundStopHandler(Han
 
 // @f4 0x140f82310
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BedEnterHandler {
-class Actor;
-class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
 
 // Interface for factory creators producing objects of type T.
@@ -22210,8 +22135,6 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_BedEnterHa
 
 // @f4 0x140f82360
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BedFurnitureExitHandler {
-class Actor;
-class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
 
 // Interface for factory creators producing objects of type T.
@@ -22246,8 +22169,6 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_BedFurnitu
 
 // @f4 0x140f823b0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BowDrawnHandler {
-class Actor;
-class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
 
 // Interface for factory creators producing objects of type T.
@@ -22282,8 +22203,6 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_BowDrawnHa
 
 // @f4 0x140f82400
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BowReleaseHandler {
-class Actor;
-class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
 
 // Interface for factory creators producing objects of type T.
@@ -22318,8 +22237,6 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_BowRelease
 
 // @f4 0x140f82450
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BowZoomStartHandler {
-class Actor;
-class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
 
 // Interface for factory creators producing objects of type T.
@@ -22354,8 +22271,6 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_BowZoomSta
 
 // @f4 0x140f824a0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BowZoomStopHandler {
-class Actor;
-class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
 
 // Interface for factory creators producing objects of type T.
@@ -22438,8 +22353,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CameraOverrideStartHandler, IHa
 
 // @f4 0x140f82540
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CameraOverrideStopHandler {
-class Actor;
-class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
 
 // Interface for factory creators producing objects of type T.
@@ -22474,8 +22387,6 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_CameraOver
 
 // @f4 0x140f82590
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CameraShakeHandler {
-class Actor;
-class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
 
 // Interface for factory creators producing objects of type T.
@@ -22510,8 +22421,6 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_CameraShak
 
 // @f4 0x140f825e0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_ChairEnterHandler {
-class Actor;
-class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
 
 // Interface for factory creators producing objects of type T.
@@ -22546,8 +22455,6 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_ChairEnter
 
 // @f4 0x140f82630
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_ChairFurnitureExitHandler {
-class Actor;
-class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
 
 // Interface for factory creators producing objects of type T.
@@ -22582,8 +22489,6 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_ChairFurni
 
 // @f4 0x140f82680
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CullFurnitureBoneHandler {
-class Actor;
-class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
 
 // Interface for factory creators producing objects of type T.
@@ -22618,8 +22523,6 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_CullFurnit
 
 // @f4 0x140f826d0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CullWeaponsHandler {
-class Actor;
-class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
 
 // Interface for factory creators producing objects of type T.
@@ -22654,8 +22557,6 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_CullWeapon
 
 // @f4 0x140f82720
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_DeathEmoteHandler {
-class Actor;
-class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
 
 // Interface for factory creators producing objects of type T.
@@ -22690,8 +22591,6 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_DeathEmote
 
 // @f4 0x140f82770
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_DeathStopHandler {
-class Actor;
-class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
 
 // Interface for factory creators producing objects of type T.
@@ -22726,8 +22625,6 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_DeathStopH
 
 // @f4 0x140f827c0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_DesyncInteractionHandler {
-class Actor;
-class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
 
 // Interface for factory creators producing objects of type T.
@@ -22762,15 +22659,12 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_DesyncInte
 
 // @f4 0x140f82810
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_DisableCharacterBumperHandler {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* object, bool aligned);
 
-class Actor;
-class BSFixedString;
 
 template <class TTarget, class TArgument>
 class IHandlerFunctor;
@@ -22807,8 +22701,6 @@ DisableCharacterBumperHandlerCreator* BSTDerivedCreator_scalar_deleting_dtor_Dis
 
 // @f4 0x140f82860
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_DisableCharacterPitchHandler {
-class Actor;
-class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
 
 // Interface for factory creators producing objects of type T.
@@ -22843,7 +22735,6 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_DisableCha
 
 // @f4 0x140f828b0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_DisableCollisionHandler {
-struct MemoryManager;
 
 struct FactoryCreator
 {
@@ -22874,8 +22765,6 @@ FactoryCreator* FactoryCreator::BSTDerivedCreator_scalar_deleting_dtor_DisableCo
 
 // @f4 0x140f82900
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_DoNotInterruptAnimationHandler {
-class Actor;
-class BSFixedString;
 template <class T0, class T1> class IHandlerFunctor;
 
 // Interface for factory creators producing objects of type T.

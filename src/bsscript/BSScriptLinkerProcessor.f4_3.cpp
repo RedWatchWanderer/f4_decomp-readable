@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSFixedString.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x14279b1b0
 namespace ns_BSScript_LinkerProcessor_ConvertPropertyGroupData {
@@ -34,10 +35,6 @@ struct BSScrapArray {
     const T* end() const { return base.size ? static_cast<const T*>(alloc.data) + base.size : 0; }
     BSScrapArrayAllocator alloc;
     BSTArrayBase base;
-};
-struct BSTObjectArenaScrapAllocBase {
-    BSTObjectArenaScrapAllocBase();
-    void* pScrapHeap;
 };
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
     void* Allocate(unsigned int auiSize) const;

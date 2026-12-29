@@ -38,6 +38,18 @@
 #include "shared/BSTIteratorBase.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/BSTSetKeyValuePolicy.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
+#include "shared/CombatTarget.h"
+#include "AIProcess.h"
+#include "ActorState.h"
+#include "shared/HandleManager.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/CombatBlackboardKey.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "TESFileContainer.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/CombatMember.h"
 
 // @f4 0x141024020
 namespace ns_CombatActor_SaveGame {
@@ -109,10 +121,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class Untyped>
-class BSPointerHandle : public Untyped
-{
-};
 
 // src: PDB 1.10.155 (Entry with its members, IsValid, IsInUse, QAge)
 template <class Handle>
@@ -136,7 +144,6 @@ public:
 // instance of a class-template static the shared map does not name, read through its placeholder
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 
 // src: PDB 1.10.155 (GetSmartPointer and its parameters)
 template <class T, class Manager>
@@ -363,10 +370,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class Untyped>
-class BSPointerHandle : public Untyped
-{
-};
 
 // src: PDB 1.10.155 (Entry with its members, IsValid, IsInUse, QAge)
 template <class Handle>
@@ -390,7 +393,6 @@ public:
 // instance of a class-template static the shared map does not name, read through its placeholder
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 
 // src: PDB 1.10.155 (GetSmartPointer and its parameters)
 template <class T, class Manager>
@@ -762,7 +764,6 @@ public:
     bool CopyTo(BSTArray<OtherT, OtherAllocator>& arDest) const;
 };
 
-class Actor;
 
 class CombatObject
 {
@@ -818,7 +819,6 @@ CombatCluster* CombatCluster::Clone() const
 
 // @f4 0x141025460
 namespace ns_CombatCluster_SaveGame {
-class HandleManager;
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle {
@@ -843,13 +843,6 @@ private:
     long refCountAndHandle;
 };
 
-class TESForm {
-protected:
-    virtual ~TESForm();
-
-private:
-    uint8_t formData[0x18];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {};
@@ -985,21 +978,7 @@ void CombatCluster::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 namespace ns_CombatGroup_dtor {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    virtual ~BSHandleRefObject();
 
-    void DecRefCount() {
-        if (((_InterlockedExchangeAdd(reinterpret_cast<long*>(&m_uiRefCount), -1) - 1) & 0x3FFu) == 0) {
-            DeleteThis();
-        }
-    }
-};
-
-class Actor
-    : public TESForm
-    , public BSHandleRefObject {
-};
 
 template <class T>
 class NiPointer {
@@ -1043,7 +1022,6 @@ public:
     uint32_t uiHandle;
 };
 
-class HandleManager;
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {};
@@ -1191,7 +1169,6 @@ public:
     uint32_t uiFlags;
 };
 
-class TESObjectREFR;
 
 
 class BSPathingLOSGridMap {
@@ -1297,7 +1274,6 @@ CombatGroup::~CombatGroup() {
 
 // @f4 0x141025e60
 namespace ns_CombatGroup_CopyTarget {
-class HandleManager;
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle {
@@ -1325,13 +1301,6 @@ private:
     long refCountAndHandle;
 };
 
-class TESForm {
-protected:
-    virtual ~TESForm();
-
-private:
-    uint8_t formData[0x18];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
@@ -1449,7 +1418,6 @@ bool CombatGroup_IsTarget(Owner* owner, void* object)
 
 // @f4 0x1410260c0
 namespace ns_CombatGroup_CanAddTarget {
-class HandleManager;
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle {
@@ -1541,7 +1509,6 @@ private:
     uint8_t memberData[0x14];
 };
 
-class CombatTarget;
 
 class CombatGroup {
 public:
@@ -1573,7 +1540,6 @@ bool CombatGroup::CanAddTarget(Actor* apActor) const
 namespace ns_CombatGroup_CheckSplitGroupForTarget {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-class HandleManager;
 class CombatGroup;
 
 template <class T, class Allocator>
@@ -1587,29 +1553,6 @@ public:
     bool CanAttackActor(Actor* apTarget) throw();
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& arOther) : m_pObject(arOther.m_pObject)
-    {
-        if (arOther.m_pObject)
-            arOther.m_pObject->IncRefCount();
-    }
-    ~NiPointer() throw()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -1639,7 +1582,6 @@ public:
     uint64_t uiUnknown10;
 };
 
-class CombatTarget;
 
 class BSAutoReadAndWriteLock {
 public:
@@ -1651,10 +1593,6 @@ public:
 
 extern "C" void BSReadWriteLock_StartWriteLock(BSReadWriteLock* apLock) throw();
 
-struct BSTObjectArenaScrapAllocBase {
-    BSTObjectArenaScrapAllocBase() throw();
-    void* pScrapHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
     void* Allocate(unsigned int auiSize) const throw();
@@ -1794,7 +1732,6 @@ namespace ns_CombatGroup_AddMember {
 extern "C" unsigned BSUntypedPointerHandle_21_5_hNull;           // hNull.iBits // src: PDB 1.10.155
 extern "C" unsigned __int64 BSTSingletonSDMBase_pinstanceS_CombatManager;    // CombatManager instance // src: PDB 1.10.155
 
-struct Actor;                                 // src: PDB 1.10.155
 
 
 extern "C" void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);  // LockForRead
@@ -1884,12 +1821,6 @@ struct CombatGroup
     bool AddMember(Actor* apActor);
 };
 
-// Actor  // src: PDB 1.10.155
-struct Actor
-{
-    char pad00[0x28];
-    uint32_t m_uiRefCount;                     // 0x28
-};
 
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(BSPointerHandle* out, Actor* actor);  // CreateHandle
 extern "C" bool CombatGroup_IsTarget(CombatGroup* group, Actor* actor);    // IsTarget
@@ -1982,7 +1913,6 @@ bool CombatGroup_IsMember(LockedMap* self, void* key)
 
 // @f4 0x1410268e0
 namespace ns_CombatGroup_CanAddMember {
-class HandleManager;
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle {
@@ -2007,13 +1937,6 @@ private:
     long refCountAndHandle;
 };
 
-class TESForm {
-protected:
-    virtual ~TESForm();
-
-private:
-    uint8_t formData[0x18];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
@@ -2116,12 +2039,6 @@ extern "C" float fCombatDetectionSuspectedAttackTimeLimit_uValue_str;
 extern "C" float fCombatDetectionSuspectedDistanceLimit_uValue_str;
 
 
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
 class BGSWorldLocation
 {
@@ -2228,7 +2145,6 @@ namespace ns_CombatGroup_BuildTargetLastSeenLocationArray {
 
 
 class Actor;
-class HandleManager;
 
 
 // The engine's array template, cut down to what this function uses.
@@ -2293,7 +2209,6 @@ extern float AITimer_fTimer;          // the current AI time
 
 // Only the size (0x20) matters here: Actor reaches its handle count through the second base.
 class TESFile;
-struct TESFileContainer { TESFile** pFiles; };
 
 class TESForm
 {
@@ -2447,11 +2362,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject,
 
 class Actor : public TESObjectREFR {};
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class ActorValue : public BSTSingletonImplicit<ActorValue> {
 public:
@@ -2553,15 +2463,6 @@ public:
     const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(data)[auiIndex]; }
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 class Actor
 {
@@ -2596,7 +2497,6 @@ class BSPointerHandle : public Handle
 {
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -2673,26 +2573,13 @@ Actor* CombatGroup::IsInCombatWithGuard() const
 
 // @f4 0x14102d020
 namespace ns_CombatGroup_BuildSearchTeleportDoorArray {
-class TESForm;
-class TESObjectREFR;
-class Actor;
-class CombatTarget;
-class CombatMember;
 class CombatCluster;
 class CombatBlackboard;
 class CombatGroupDetectionListener;
 class BSPathingLOSGridMap;
 struct BSTSmartPointerIntrusiveRefCount;
 
-template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
-template <class T> class NiPointer
-{
-public:
-	T* pObject;
-};
 
 template <class T, class RefCountPolicy> class BSTSmartPointer
 {
@@ -2715,14 +2602,6 @@ public:
 	TESForm* pSpace;    // +0x10
 };
 
-class BSTObjectArenaScrapAllocBase
-{
-public:
-	BSTObjectArenaScrapAllocBase();
-	~BSTObjectArenaScrapAllocBase();
-
-	void* pAllocator;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {
@@ -2861,7 +2740,6 @@ namespace ns_CombatGroup_AddSearchLocation {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class TESForm;
 class Actor;
 class CombatSearchDoor;
 
@@ -2930,12 +2808,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* apLock);   // BSReadWriteLock::LockForWrite
 void BSReadWriteLock_UnlockWrite(BSReadWriteLock* apLock);   // BSReadWriteLock::UnlockWrite
 
-// src: symbol map (BSAutoLockWriteLockPolicy<BSReadWriteLock>)
-template <class T>
-struct BSAutoLockWriteLockPolicy {
-    static void Lock(T& arLock) { BSReadWriteLock_LockForWrite(&arLock); }
-    static void Unlock(T& arLock) { BSReadWriteLock_UnlockWrite(&arLock); }
-};
 
 // src: PC_PDB_2019 (layout, from offset 0xd8)
 class CombatGroup {
@@ -3204,7 +3076,6 @@ extern float fCombatClusterDistanceMin_uValue_str, fCombatClusterDistanceMax_uVa
 extern bool BSTArray_NiPointer_CombatCluster_BSTArrayHeapAllocator_SetSize(CombatArray<NiPointer<CombatCluster>> *, unsigned);
 // The cell check takes only the reference as its receiver.
 extern bool TESObjectREFR_IsCellAttached(const TESObjectREFR *);
-class CombatTarget;
 class CombatGroup {
 public:
   unsigned uiGroupID, uiGroupNum;
@@ -3263,7 +3134,6 @@ void CombatGroup::UpdateClusters() {
 // @f4 0x14102fc80
 namespace ns_CombatGroup_FinishLoadGame {
 class HandleManager;
-class AIProcess;
 class TESPackage;
 class TESObjectCELL;
 class CombatController;
@@ -3375,14 +3245,6 @@ public:
 };
 
 
-class ActorState
-{
-public:
-    virtual ~ActorState();
-
-    unsigned int uiUnknown08;  // meaning unknown
-    unsigned int uiUnknown0C;  // meaning unknown
-};
 
 class IPostAnimationChannelUpdateFunctor
 {
@@ -3806,45 +3668,10 @@ public:
 
 extern BSPointerHandle<TESObjectREFR> BSUntypedPointerHandle_21_5_hNull;   // the invalid handle
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
 
-    T* m_pObject;
-};
 
-// src: PC_PDB_2019 (TESObjectREFR: its BSHandleRefObject at 0x20)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
-// src: PC_PDB_2019 (Actor)
-class Actor : public TESObjectREFR
-{
-};
-
-class HandleManager;
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface)
 template <class T, class Manager>
@@ -3946,7 +3773,6 @@ void CombatGroup::RemoveMember(unsigned int auiIndex)
 // @f4 0x141030850
 namespace ns_CombatGroup_CheckRemoveCombatTarget {
 class Actor;
-class HandleManager;
 
 extern float AITimer_fTimer;
 extern SettingT<GameSettingCollection> fCombatDetectionFleeingLostRemoveTime;
@@ -4253,10 +4079,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -4269,9 +4091,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -4327,9 +4146,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     return spSmartPointerOut.m_pObject != nullptr;
 }
 
-// src: RTTI (Actor)
-class Actor : public TESObjectREFR {
-};
 
 // What a container's visitor tells the loop after one item.  src: PC_PDB_2019 BSContainer::ForEachResult
 namespace BSContainer {
@@ -4403,26 +4219,7 @@ public:
     uint64_t unk18;
 };
 
-// An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
-
-// A placed reference.  src: PC_PDB_2019 (TESObjectREFR bases)
-class TESObjectREFR : public Unknown_Form, public BSHandleRefObject {
-};
 
 // A BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> >.  src: PC_PDB_2019 (class name)
 class Unknown_RefPtr {
@@ -4531,14 +4328,6 @@ void WeightedItemArray::BSTArray_ConstructItems_CombatStrengthActorData(uint32_t
 
 // @f4 0x141033ec0
 namespace ns_BSTArray_ConstructItems_CombatTarget {
-class TESForm {
-public:
-    virtual ~TESForm();
-    void* sourceFiles;
-    unsigned formFlags, formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
-};
 class BSHandleRefObject {
 public:
     virtual ~BSHandleRefObject();
@@ -4546,7 +4335,6 @@ public:
     long refCount;
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
-class Actor : public TESObjectREFR {};
 
 template<class T> class CombatHandlePtr {
 public:
@@ -4733,7 +4521,6 @@ struct HandleEntry
 
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -4805,21 +4592,6 @@ struct LookupActorFunctor
     Ctx* pContext;
 };
 
-template <class T>
-class BSTArrayIterator : public BSTIteratorBase
-{
-public:
-    explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    T& operator*() const { return *pEntry; }
-    BSTArrayIterator& operator++()
-    {
-        ++pEntry;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pEntry != arOther.pEntry; }
-
-    T* pEntry;
-};
 
 template <>
 class BSTArray<ActorHandle, BSTArrayHeapAllocator> : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -4854,7 +4626,6 @@ template BSContainer::ForEachResult BSTArray<ActorHandle, BSTArrayHeapAllocator>
 
 // @f4 0x141036440
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_39929875 {
-class HandleManager;
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -5058,10 +4829,6 @@ namespace ns_CombatBlackboard_HasData_Actor {
 // (BSAutoReadLock), lock callees after F4SE 0.6.23 GameTypes.h. The types are private stand-ins until include/ has
 // them, with offset names for the ranges this function does not touch.
 
-struct BSReadWriteLock
-{
-    uint8_t unknown000[8];
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);  // BSReadWriteLock::LockForRead (src: F4SE 0.6.23 GameTypes.h)
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);  // BSReadWriteLock::UnlockRead (src: F4SE 0.6.23 GameTypes.h)
@@ -5085,7 +4852,6 @@ private:
     BSReadWriteLock* lock;
 };
 
-class Actor;   // src: RTTI
 
 // src: PDB 1.10.155 (member)
 class BSUntypedPointerHandle
@@ -5105,8 +4871,6 @@ public:
     bool BSTSetBase_GetIsElement_Actor(const T& element) const;   // GetIsElement (src: PDB 1.10.155)
 };
 
-template <class T>
-class CombatBlackboardKey;   // src: PDB 1.10.155
 
 typedef BSTSet<BSPointerHandle<Actor> > ActorHandleSet;
 
@@ -5466,7 +5230,6 @@ namespace ns_CombatCluster_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class Actor;
 
 extern long NiRefObject_ms_uiObjects;          // NiRefObject::ms_uiObjects
 extern volatile int CombatMathUtilities_ShapeT_CombatMathUtilities_Box_uiShapeType;
@@ -5539,29 +5302,6 @@ CombatCluster::CombatCluster()
 
 // @f4 0x14103bd40
 namespace ns_CombatMember_QActiveCluster {
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPointer)
-    {
-        T* pObject = arPointer.m_pObject;
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (CombatObject: a reference-counted combat object)
 class CombatObject : public NiRefObject

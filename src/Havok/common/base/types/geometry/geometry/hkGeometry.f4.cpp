@@ -5,6 +5,7 @@
 #include <xmmintrin.h>
 #include "shared/hkTypeIsClass.h"
 #include "shared/hkTypeIsPod.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x14182ef90
 #pragma push_macro("HK_FORCE_INLINE")
@@ -35,13 +36,6 @@ enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
 struct hkResult {
     hkResult(hkResultEnum b) : m_enum(b) {}
     hkResultEnum m_enum;
-};
-// Havok's untyped array helpers.  src: modding community (Buffout 4 PDB)
-struct hkArrayUtil {
-    // src: PC_PDB_2019 (bound name)
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-    // src: PC_PDB_2019 (bound name)
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
 };
 // The thread-local slot of the thread's memory router.  src: reasoned
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -188,14 +182,6 @@ public:
     HK_FORCE_INLINE hkVector4f(const hkVector4f& v) { m_quad = v.m_quad; }
     HK_FORCE_INLINE void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
     __m128 m_quad;
-};
-// Havok's one-byte boolean.  src: modding community (Buffout 4 PDB)
-class hkBool {
-public:
-    HK_FORCE_INLINE hkBool() {}
-    HK_FORCE_INLINE hkBool(bool b) { m_bool = static_cast<char>(b); }
-    HK_FORCE_INLINE operator bool() const { return m_bool != 0; }
-    char m_bool;
 };
 // A rotation.  src: modding community (Buffout 4 PDB)
 class hkQuaternionf {

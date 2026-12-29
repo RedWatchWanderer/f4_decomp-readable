@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "shared/PoolEntry.h"
 #include "shared/PoolOwner.h"
+#include "MemoryManager.h"
+#include "shared/FixedString.h"
 
 // @f4 0x141b2e1e0
 namespace ns_ThumbstickDirectionHandler_ResetRepeat {
@@ -279,16 +281,11 @@ void BSTScatterTableBase_dtor_BSInputDevice(Collection* object)
 
 // @f4 0x141b2eab0
 namespace ns_BSTScatterTableBase_dtor_BSFixedStringCS_uint {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
-struct FixedString
-{
-    const char* text;
-};
 
 struct ScatterEntry
 {

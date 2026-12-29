@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "TESObjectREFR.h"
 #include "Workshop_ExtraData.h"
+#include "BSTSingletonImplicit.h"
 
 // src: reasoned name from the built-in actor value registry.
 class ActorValue {
@@ -9,12 +10,6 @@ public:
     ActorValueInfo* builtinValues[kBuiltinValueCount];
 };
 
-// src: PC_PDB_2019 0x14006b1f0
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 namespace PowerUtils {
 

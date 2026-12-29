@@ -20,6 +20,7 @@
 #include "shared/NiBinaryStream.h"
 #include "shared/RefCountedBlock.h"
 #include "shared/VirtualObject.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x141b9a610
 namespace ns_BSGeometrySegmentFlagData_EnableAll {
@@ -777,11 +778,6 @@ BSGeometrySegmentData::~BSGeometrySegmentData() throw()
 
 // @f4 0x141b9c710
 namespace ns_BSGeometrySegmentData_CopyFrom {
-class MemoryManager {
-public:
-  void *Allocate(size_t size, unsigned alignment, bool aligned);
-  void Deallocate(void *ptr, bool aligned);
-};
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);
@@ -1061,7 +1057,6 @@ extern "C" void BSGeometrySegmentData_EnableAllSegments(BSGeometrySegmentData_En
 
 // @f4 0x141b9cd40
 namespace ns_BSGeometrySegmentData_DisableAllSegments {
-class NiObject : public NiRefObject {};
 class BSGeometrySegmentSharedData;
 
 class BSGeometrySegmentData : public NiObject {
@@ -2503,15 +2498,6 @@ float RowLookup::BSGeometrySegmentData_GetValidCutOffset(unsigned int a_slot, un
 
 // @f4 0x141b9dc40
 namespace ns_BSGeometrySegmentData_FindClosestValidCutOffset {
-// src: symbol ??0BSTObjectArenaScrapAllocBase@@QEAA@XZ: grabs the calling thread's scrap heap.
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-    ~BSTObjectArenaScrapAllocBase();
-
-    void* pScrapHeap;  // +0x00
-};
 
 struct QueueChunk;
 

@@ -9,6 +9,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "havok_base.h"
 
 // @f4 0x141a604e0
 namespace ns_hkBsdSocket_ctor {
@@ -105,26 +106,8 @@ void hkBsdSocket_close(SocketHolder* self)
 namespace ns_hkBsdSocket_read {
 class hkClass;
 
-struct hkBool
-{
-    char m_bool;
-};
 
-class hkBaseObject
-{
-public:
-    virtual void __first_virtual_table_function__();
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual const hkClass* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
-
-    uint32_t m_memSizeAndRefCount;
-};
 
 class hkSocket : public hkReferencedObject
 {
@@ -178,26 +161,8 @@ int hkBsdSocket::read(void* buf, int nbytes)
 namespace ns_hkBsdSocket_write {
 class hkClass;
 
-struct hkBool
-{
-    char m_bool;
-};
 
-class hkBaseObject
-{
-public:
-    virtual void __first_virtual_table_function__();
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual const hkClass* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
-
-    uint32_t m_memSizeAndRefCount;
-};
 
 class hkSocket : public hkReferencedObject
 {
@@ -484,9 +449,6 @@ void hkBsdSocket_getAddress(SocketInfo* info, void* arg, uint32_t* outPort)
 
 // @f4 0x141a60ca0
 namespace ns_hkBsdSocket_setBlocking {
-enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
-struct hkResult { hkResultEnum m_enum; hkResult() : m_enum(HK_SUCCESS) {} hkResult(hkResultEnum e) : m_enum(e) {} };
-struct hkBool { char m_bool; operator bool() const { return m_bool != 0; } };
 struct hkSocket { char pad[64]; };
 extern "C" __declspec(dllimport) int __stdcall ioctlsocket(unsigned __int64 s, long cmd, unsigned long* argp);
 

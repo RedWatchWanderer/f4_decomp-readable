@@ -3,6 +3,7 @@
 #include <math.h>
 #include "BSTArray.h"
 #include "NiPoint3.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1407a11a0
 namespace ns_PathBuilderFlight_ValidateVector {
@@ -118,13 +119,6 @@ public:
     uint64_t unk40;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T& operator[](uint32_t index) const { return static_cast<const T*>(this->data)[index]; }
-    const T& Back() const { return (*this)[this->size - 1]; }
-};
 
 class PathingRequestFly
 {

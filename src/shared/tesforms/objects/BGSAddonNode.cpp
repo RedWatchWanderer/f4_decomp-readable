@@ -15,6 +15,12 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/SortList.h"
 #include "shared/TableEntry.h"
+#include "shared/HashEntry.h"
+#include "NiPoint3.h"
+#include "shared/ScatterTableEntry.h"
+#include "BSTArray_inst.h"
+#include "shared/Bucket.h"
+#include "shared/IFormFactory.h"
 
 // @f4 0x1402e11d0
 namespace ns_BGSAddonNode_ctor {
@@ -609,13 +615,7 @@ namespace ns_BGSAddonNode_lambda_a2bb76b9_operator_call {
 // src: reasoned from disassembly; PC_PDB_2019 0x1402e2430
 // BGSAddonNode lambda call operator
 
-class BSScrapArrayAllocator;
 
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 struct LocalBSAudioManager;
 
@@ -777,12 +777,6 @@ bool BGSAddonNode_lambda_21809acd_helper_func_cdecl(void** handle)
 // @f4 0x1402e26f0
 namespace ns_ArrayPartitionRecursive_BGSAddonNodeSoundHandleExtra {
 class ScrapHeap;
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* pScrapHeap;
-    void* data;
-    unsigned capacity;
-};
 
 struct ScoredEntry {
     unsigned char storage[16];
@@ -905,12 +899,6 @@ uint32_t BSCRC32_CRC_BGSAddonNodeSoundHandleExtra_BSIntToType(Key** key, int fla
 
 // @f4 0x1402e28b0
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSAddonNodeSoundHandleExtra {
-struct ScatterTableEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterTableEntry* next;
-};
 
 extern void BSTScatterTableEntry_dtor_BGSAddonNodeSoundHandleExtra(ScatterTableEntry* entry);   // entry destructor
 
@@ -1274,19 +1262,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // The reference count policy of a smart pointer.  src: modding community (Buffout 4 PDB, name)
 struct BSTSmartPointerIntrusiveRefCount;
@@ -1368,12 +1343,6 @@ void AddonSoundTable::BSTScatterTableBase_ForEachImpl_lambda_a2bb76b9<Worka2bb76
 
 // @f4 0x1402e2bd0
 namespace ns_BSTScatterTableKernel_GetAt_BGSAddonNode {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
 
 struct HashTableHeader
 {
@@ -1635,12 +1604,6 @@ struct ValuePointer
     SharedValue* value;
 };
 
-struct Bucket
-{
-    uint64_t key;
-    ValuePointer value;
-    Bucket* next;
-};
 
 struct ValueMap
 {
@@ -2149,26 +2112,8 @@ extern "C" void BSTSmartPointer_dtor_AddonLoopingSoundEntry(RefCounted** self)
 
 // @f4 0x1402e3800
 namespace ns_ConcreteFormFactory_BGSAddonNode_97_dtor {
-class TESForm;
 class BGSAddonNode;
 
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -2934,12 +2879,6 @@ void BSTScatterTableKernel_NoOpFunctor_BGSAddonNodeSoundHandleExtra()
 
 // @f4 0x1402e4270
 namespace ns_BSTScatterTableKernel_QContainsKey_BGSAddonNodeSoundHandleExtra {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
 
 struct HashTableHeader_1402e4270
 {

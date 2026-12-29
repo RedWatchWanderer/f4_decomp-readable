@@ -15,6 +15,10 @@
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
 #include "shared/ReferenceEffectController.h"
+#include "shared/RefCounted.h"
+#include "NiAVObject.h"
+#include "shared/TESObjectWEAP.h"
+#include "shared/BGSEquipIndex.h"
 
 // @f4 0x140c7ce20
 namespace ns_ReferenceEffectControllers_lambda_3763db3e_ctor {
@@ -733,10 +737,6 @@ bool OwnedController_EffectShouldFaceTarget(char* arg0)
 namespace ns_OwnedController_GetFacingTarget {
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void* self, void** out);
 
-struct RefCounted {
-    void* vtable;
-    volatile long refCount;
-};
 
 extern "C" void* OwnedController_GetFacingTarget(void* self)
 {
@@ -1810,7 +1810,6 @@ void* ActiveEffectReferenceEffectController_GetWindPoint(UnkObject* self) {
 
 // @f4 0x140c7dbf0
 namespace ns_ActiveEffectReferenceEffectController_GetAllowNo3D {
-class NiAVObject;
 class TESObjectREFR
 {
 public:
@@ -2167,13 +2166,10 @@ namespace ns_WeaponEnchantmentController_GetAttachRoot {
 // src: PC_PDB_2019 0x140c7de00
 // WeaponEnchantmentController::GetAttachRoot -- virtual function slot 15.
 
-class TESObjectWEAP;
 class BGSEquipSlot;
-class NiAVObject;
 
 namespace MagicSystem { enum CastingSource { kCastingSource_Default = 0 }; }
 
-class BGSEquipIndex { public: unsigned int value; };
 
 class RefObj {
 public:
@@ -2764,14 +2760,6 @@ int ReferenceEffectControllers_lambda_90a6dff4_operator_call(void* apArg1)
 
 // @f4 0x140c7e7d0
 namespace ns_ReferenceEffectControllers_lambda_5c2f1f68_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 

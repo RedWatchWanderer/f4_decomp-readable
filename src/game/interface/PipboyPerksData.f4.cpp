@@ -6,6 +6,8 @@
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "BSTEventSink.h"
+#include "shared/PipboyDataGroup.h"
 
 // @f4 0x140c334d0
 namespace ns_PipboyPerksData_Populate {
@@ -125,12 +127,6 @@ public:
 };
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 template <class Event>
 class BSTEventSource
@@ -158,14 +154,6 @@ public:
     void Clear();
 };
 
-class PipboyDataGroup
-{
-public:
-    virtual ~PipboyDataGroup();
-    virtual void Populate(bool abForce) = 0;
-
-    char cPad08[0x98 - 0x08];
-};
 
 class PipboyPerksData : public PipboyDataGroup, public BSTEventSink<PerkValueEvents::PerkValueChangedEvent>
 {

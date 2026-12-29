@@ -1,5 +1,8 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "shared/IBSTCreator.h"
+#include "BSTSingletonImplicit.h"
+#include "MemoryManager.h"
 
 // src: symbol map (BSCRC32::GenerateCRC)
 namespace BSCRC32
@@ -7,13 +10,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& crc, uint64_t key, uint32_t seed);
 }
 
-// src: symbol map (IBSTCreator<T>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const;          // slot 1
-};
 
 // src: symbol map (BSTFactoryManager<BSFixedString, IBSTCreator<T>, N, BSTSingletonImplicit>)
 template <class Key, class Creator, int N, template <class> class Singleton>
@@ -67,19 +63,7 @@ public:
     Entry* m_entries;           // 20 + N * 0x18
 };
 
-// src: symbol map (BSTSingletonImplicit<T>)
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
-class MemoryManager {
-public:
-    void* Allocate(size_t auiSize, uint32_t auiAlignment, bool abAligned);
-    void Deallocate(void* apMemory, bool abAligned);
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* apInstance, uint32_t* apState);     // UpdateInitState: creates the singleton
 extern MemoryManager MemoryManager_Instance_cbuffer;                                   // the memory manager singleton

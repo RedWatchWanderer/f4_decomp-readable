@@ -5,6 +5,9 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x1409e7fc0
 namespace ns_BuildABot_InputHandler_HandleEvent_ButtonEvent {
@@ -30,16 +33,6 @@ const BSFixedString& QRotateLeft();
 const BSFixedString& QRotateRight();
 }
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    unsigned int DecRefCount()
-    {
-        unsigned int uiCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (!(uiCount & 0x3FF))
-            DeleteThis();
-        return uiCount;
-    }
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -97,13 +90,7 @@ public:
     uint32_t uiHandle;
 };
 
-template <class T, class Handle>
-class BSPointerHandle {
-public:
-    Handle Handle_;
-};
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {

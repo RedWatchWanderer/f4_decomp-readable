@@ -23,6 +23,15 @@
 #include "shared/SharedObject.h"
 #include "shared/TreeBlock.h"
 #include "shared/ValueBuffer.h"
+#include "shared/ScatterEntry.h"
+#include "havok_base.h"
+#include "shared/hkBitFieldStorage.h"
+#include "NiAVObject.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "hknpCollisionTypes.h"
+#include "NiPointer.h"
+#include "shared/KeyObject.h"
 
 // @f4 0x140f9bc80
 namespace ns_BSRagdollContactListenerModifierInterface_ctor {
@@ -176,16 +185,8 @@ void BSRagdollContactListenerModifierInterface_ProcessQueue()
 namespace ns_BSRagdollContactListenerModifierInterface_ReleaseRagdoll {
 // Types the shared headers do not carry yet.  src: PC_PDB_2019 (class names and layouts).
 
-class NiAVObject;
 class bhkPhysicsSystem;
 
-// The arena the ragdoll set's nodes come from.  src: PC_PDB_2019
-class BSTObjectArenaScrapAllocBase {
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    void* m_pScrap;
-};
 
 class BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
 public:
@@ -614,11 +615,6 @@ struct BSTScatterTableEntry : protected TStorage<TLookup, TStored>
     BSTScatterTableEntry* pNext;
 };
 
-// src: PDB 1.10.155 (struct template BSTScatterTableHeapAllocator)
-template <class TEntry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 // src: PDB 1.10.155 (struct template BSTScatterTableDefaultHashPolicy)
 template <class TLookup>
@@ -881,10 +877,6 @@ class hknpWorld;
 
 struct hknpBodyIdBaseDiscriminant;
 
-// src: PDB 1.10.155 (struct, base hkHandle and its template arguments); the hknp source is not shipped with the Havok 2014.1.0 SDK
-struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
-{
-};
 
 // src: PDB 1.10.155 (struct and its enumeration with the enumerators); the hknp source is not shipped with the Havok 2014.1.0 SDK
 struct hknpEventType
@@ -921,12 +913,6 @@ struct hknpEventType
     };
 };
 
-// src: PDB 1.10.155 (struct, base hkFlags, the constructors); the hknp source is not shipped with the Havok 2014.1.0 SDK
-struct hknpCollisionFlags : public hkFlags<void, int>
-{
-    hknpCollisionFlags() {}
-    hknpCollisionFlags(const int& other) : hkFlags<void, int>(other) {}
-};
 
 // src: PDB 1.10.155 (class, members m_flags and m_collisionFilterInfo, isValid; the layout, 0x90); the hknp source is not shipped with the Havok 2014.1.0 SDK
 class hknpBody
@@ -1245,7 +1231,6 @@ public:
 
 
 // src: PC_PDB_2019 (NiAVObject)
-class NiAVObject;
 
 // src: PC_PDB_2019 (hkClass)
 class hkClass;
@@ -2054,11 +2039,6 @@ void BSTSetBase_ForEach_bhkPhysicsSystem(void* self, void* value)
 
 // @f4 0x140f9d880
 namespace ns_BSTScatterTableBase_ForEachImpl_bhkPhysicsSystem {
-// src: reasoned names for the table iterator and the body lookup callback
-struct hknpBodyId
-{
-    uint32_t value;
-};
 
 class bhkPhysicsSystem
 {
@@ -2161,27 +2141,6 @@ namespace ns_BSTScatterTableKernel_GetAt_bhkPhysicsSystem_BSTSetKeyValuePolicy {
 
 class bhkPhysicsSystem : public NiObject {};
 
-template <class T> class NiPointer {
-public:
-    bool operator==(const NiPointer& other) const { return object == other.object; }
-
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* previous = object;
-        T* replacement = other.object;
-        if (previous != replacement) {
-            if (replacement)
-                replacement->IncRefCount();
-            object = replacement;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-private:
-    T* object;
-};
 
 template <class K, class V> struct BSTSetKeyValuePolicy {
     K key;
@@ -2194,7 +2153,6 @@ struct BSTScatterTableEntry : Storage<K, V> {
 };
 
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry> struct BSTScatterTableHeapAllocator;
 
 template <class K, class V, template <class, class> class Storage,
           class HashPolicy, class Allocator, unsigned int InitialSize>
@@ -2691,7 +2649,6 @@ void BSTBTreePolicy_SetAtIfNotPresentImpl_bhkPhysicsSystem_NoOpFunctor(void* fir
 
 // @f4 0x140f9e130
 namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_NiPointer_bhkPhysicsSystem_BSTSetKeyValuePolicy_BSRagdollContactList {
-struct KeyObject;
 
 void BSCRC32_GenerateCRC_uint64(uint32_t& crc, const KeyObject* value, uint32_t seed);
 
@@ -2701,11 +2658,6 @@ struct KeyPointer
     KeyObject* object;
 };
 
-struct ScatterEntry
-{
-    KeyObject* key;
-    ScatterEntry* next;
-};
 
 // Hash table keyed by an object pointer (entries at +0x20).
 struct KeyedTable
@@ -3760,17 +3712,6 @@ public:
 
 extern const char BSTScatterTableKernel_deadbeef_NiPointer_bhkPhysicsSystem[];
 
-// Havok hkArray (hkArrayBase layout: m_data, m_size, m_capacityAndFlags)
-template <class T>
-class hkArray
-{
-public:
-    hkArray() throw() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 struct LocalContactListenerData
 {
@@ -4795,12 +4736,6 @@ namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_NiPointer_bhkPhysicsSyste
 // Folds an eight-byte value into a CRC-32 hash, writing the result.
 void BSCRC32_GenerateCRC_uint64(unsigned int* a_result, unsigned __int64 a_value, unsigned int a_seed);
 
-// One entry of the scatter table as far as this function needs it: the key and the next entry of the chain.
-struct ScatterEntry
-{
-	unsigned __int64 m_key;           // 00
-	ScatterEntry* m_next;   // 08
-};
 
 // A scatter (open hash) table keyed by an eight-byte value, its entries at +0x20.
 struct ScatterTable
@@ -4859,20 +4794,8 @@ void BSTBTreePolicy_ShiftRight_bhkPhysicsSystem(uint64_t* items, uint32_t index,
 // @f4 0x140fa0890
 namespace ns_hkArrayBase_unsigned_int_reserve {
 // Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
-class hkMemoryAllocator;
 
-// Success or failure.  src: modding community (Buffout 4 PDB)
-enum hkResultEnum {
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-// src: modding community (Buffout 4 PDB)
-struct hkResult {
-    hkResult(hkResultEnum value) : m_enum(value) {}
-
-    hkResultEnum m_enum;
-};
 
 // Havok's untyped array growth.  src: modding community (Buffout 4 PDB)
 struct hkArrayUtil {
@@ -4917,17 +4840,7 @@ namespace ns_hkArrayBase_unsigned_int_setSize_BSRagdollContactListenerModifierIn
 // src: Havok (hkArrayBase<T>::_setSize for a 4-byte element): sets the size to n, first reserving
 // max(n, twice the capacity) through hkArrayUtil::_reserve when the capacity is too small.
 
-class hkMemoryAllocator;
 
-// src: Havok (hkResult)
-class hkResult
-{
-public:
-    hkResult() {}
-    hkResult(int value) : m_enum(value) {}
-
-    int m_enum;
-};
 
 struct Element
 {
@@ -4968,7 +4881,6 @@ template class LocalHkArrayBase<Element>;
 namespace ns_hkBitFieldBase_assignRange {
 typedef uint32_t hkUint32;
 
-struct hkContainerHeapAllocator;
 
 template<typename T, typename Allocator>
 class hkArray
@@ -4981,12 +4893,6 @@ public:
     int m_capacityAndFlags;
 };
 
-template<typename T, unsigned N, typename Allocator = hkContainerHeapAllocator>
-class hkInplaceArray : public hkArray<T, Allocator>
-{
-public:
-    T m_storage[N];
-};
 
 namespace hkString
 {
@@ -4999,12 +4905,6 @@ namespace hkString
     }
 }
 
-template<typename ARRAY>
-struct hkBitFieldStorage
-{
-    ARRAY m_words;
-    int m_numBits;
-};
 
 template<typename T>
 class hkLocalArray : public hkArray<T, hkContainerHeapAllocator>
@@ -5143,15 +5043,6 @@ namespace ns_hkBitFieldStorage_hkArray_unsigned_int_hkContainerHeapAllocator_res
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
 
-// src: Havok (hkResult)
-class hkResult
-{
-public:
-    hkResult() {}
-    hkResult(int value) : m_enum(value) {}
-
-    int m_enum;
-};
 
 // src: Havok (hkArrayUtil::_reserve)
 hkResult hkArrayUtil_reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
@@ -5197,18 +5088,7 @@ namespace ns_hkArray_unsigned_int_hkContainerHeapAllocator_setSize_BSRagdollCont
 // Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
 class hkMemoryAllocator;
 
-// Success or failure.  src: modding community (Buffout 4 PDB)
-enum hkResultEnum {
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-// src: modding community (Buffout 4 PDB)
-struct hkResult {
-    hkResult(hkResultEnum value) : m_enum(value) {}
-
-    hkResultEnum m_enum;
-};
 
 // Havok's untyped array growth.  src: modding community (Buffout 4 PDB)
 struct hkArrayUtil {
@@ -5218,21 +5098,6 @@ struct hkArrayUtil {
     static void hkArrayUtil_reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
 };
 
-// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    hkResult _reserve(hkMemoryAllocator& allocator, int n);
-    T& _expandOne(hkMemoryAllocator& allocator);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 // hkContainerHeapAllocator::s_alloc  // src: reasoned (the allocator Havok containers use)
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;

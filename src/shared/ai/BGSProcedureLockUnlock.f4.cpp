@@ -6,11 +6,12 @@
 #include <float.h>
 #include "Actor.h"
 #include <string.h>
+#include "TESForm.h"
+#include "TESObjectREFR.h"
+#include "shared/IProcedureTreeExecState.h"
 
 // @f4 0x1406e8a40
 namespace ns_BGSProcedureLockUnlockExecState_Process {
-class TESForm;
-class TESObjectREFR;
 class Actor;
 class AIProcess;
 class TESObjectCELL;
@@ -158,7 +159,6 @@ struct BGSProcessParams
     int iCount;
 };
 
-class IProcedureTreeExecState;
 
 class BGSProcessContext
 {

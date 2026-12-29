@@ -221,10 +221,6 @@ uint64_t BSScript_MemoryPage_ctor(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x14271d6d0
 namespace ns_BSScript_MemoryPage_operator_new {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 

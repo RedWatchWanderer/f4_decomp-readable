@@ -24,6 +24,7 @@
 #include "shared/IMovementQueryState.h"
 #include "shared/IMovementSetState.h"
 #include "shared/MovementPlannerUpdateDataSmallDelta.h"
+#include "shared/IMovementControllerRegisterInterface.h"
 
 // @f4 0x142540250
 namespace ns_MovementAgentPathFollowerFlight_SetNewPath {
@@ -32,27 +33,6 @@ namespace ns_MovementAgentPathFollowerFlight_SetNewPath {
 // pathing request and solution under the agent's write lock, restarts the path following, and measures the
 // solution up to the node at the request's goal.
 
-// src: PC_PDB_2019 (NiPoint3)
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& pt) : x(pt.x), y(pt.y), z(pt.z) {}
-    NiPoint3 operator-(const NiPoint3& pt) const
-    {
-        NiPoint3 result;
-        result.x = x - pt.x;
-        result.y = y - pt.y;
-        result.z = z - pt.z;
-        return result;
-    }
-    bool operator==(const NiPoint3& pt) const { return x == pt.x && y == pt.y && z == pt.z; }
-    float Length() const { return sqrtf(x * x + y * y + z * z); }
-
-    float x;   // 00
-    float y;   // 04
-    float z;   // 08
-};
 
 
 // src: PC_PDB_2019 (BSAutoWriteLock: write-locks a non-null lock for its scope)
@@ -203,7 +183,6 @@ public:
     NiPoint3 kPoints[4];
 };
 
-class IMovementControllerRegisterInterface;
 
 // src: PC_PDB_2019 (MovementAgentPathFollowerFlight, reduced)
 class MovementAgentPathFollowerFlight : public MovementAgent, public IMovementSetState, public IMovementQueryState,
@@ -282,7 +261,6 @@ struct MovementHandlerUpdateDataSmallDelta {
   char obstaclesAndMovement[0xc4];
   float fTimeDelta;
 };
-class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
 struct MovementData {
   NiPoint3A MovementRotation, RotationSpeed;
   float fMovementSpeed;
@@ -293,10 +271,6 @@ struct MovementHandlerOutputDataSmallDelta : public MovementData {
 struct MovementHandlerAgentUpdateDataSmallDelta {
   MovementHandlerUpdateDataSmallDelta &rUpdateData;
   MovementHandlerOutputDataSmallDelta &rOutputDataSoFar;
-};
-class BSIntrusiveRefCounted {
-public:
-  unsigned uiRefCount;
 };
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>

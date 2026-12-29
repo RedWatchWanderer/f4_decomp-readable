@@ -15,6 +15,9 @@
 #include "Setting.h"
 #include <stdlib.h>
 #include "shared/SettingLifetime.h"
+#include "shared/NiRect.h"
+#include "NiPointer.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x141d21220
 namespace ns_BSGraphics_State_ctor {
@@ -222,12 +225,6 @@ BSGraphics::State::~State()
 
 // @f4 0x141d215c0
 namespace ns_BSGraphics_State_SetCameraData {
-template <class T>
-class NiRect
-{
-public:
-    T left, right, top, bottom;
-};
 
 class NiCamera
 {
@@ -978,31 +975,6 @@ namespace BSRandom
 }
 
 
-// src: PC_PDB_2019
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* other)
-    {
-        T* old = object;
-        if (old != other)
-        {
-            if (other)
-            {
-                other->IncRefCount();
-            }
-            object = other;
-            if (old)
-            {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* object;
-};
 
 class NiTexture;
 
@@ -1097,16 +1069,6 @@ void BSGraphics::CreateDefaultTexture(NiPointer<NiTexture>& texture, const char*
 
 // @f4 0x141d234a0
 namespace ns_BSTArray_ForEach_lambda_7daeea06 {
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : current(item) {}
-    T& operator*() const { return *current; }
-    bool operator!=(const BSTArrayIterator& other) const { return current != other.current; }
-    BSTArrayIterator& operator++() { ++current; return *this; }
-private:
-    T* current;
-};
 
 namespace BSContainer {
     enum ForEachResult { Stop, Continue };
@@ -1188,18 +1150,6 @@ struct CameraStateData
 };
 }
 
-template <class T>
-class BSTArrayIterator
-{
-public:
-    explicit BSTArrayIterator(T* item) : pItem(item) {}
-    bool operator!=(const BSTArrayIterator& other) const { return pItem != other.pItem; }
-    BSTArrayIterator& operator++() { ++pItem; return *this; }
-    T& operator*() const { return *pItem; }
-
-private:
-    T* pItem;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -1523,9 +1473,6 @@ struct ContextScope {
     ~ContextScope() { etMemContextS = previous; }
 };
 
-struct SettingLifetime {
-    ~SettingLifetime();   // Setting::~Setting
-};
 
 struct SettingInit : SettingLifetime {
     __forceinline SettingInit()
@@ -1544,11 +1491,6 @@ int init_BSGraphics_bAsyncResourceCopies()
 
 // @f4 0x142af68a0
 namespace ns_init_BSGraphics_bBorderless {
-// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
-struct SettingLifetime
-{
-    ~SettingLifetime();
-};
 
 // src: placeholder name init_BSGraphics_bBorderless (dynamic initializer for 'bBorderless', PC_PDB_2019 0x142af68a0)
 
@@ -1605,9 +1547,6 @@ struct ContextScope {
     ~ContextScope() { etMemContextS = previous; }
 };
 
-struct SettingLifetime {
-    ~SettingLifetime();   // Setting::~Setting
-};
 
 struct SettingInit : SettingLifetime {
     __forceinline SettingInit()
@@ -1626,11 +1565,6 @@ int init_BSGraphics_bEnableCameraCache()
 
 // @f4 0x142af6980
 namespace ns_init_BSGraphics_bFullScreen {
-// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
-struct SettingLifetime
-{
-    ~SettingLifetime();
-};
 
 // src: placeholder name init_BSGraphics_bFullScreen (dynamic initializer for 'bFullScreen', PC_PDB_2019 0x142af6980)
 
@@ -1668,11 +1602,6 @@ int init_BSGraphics_bFullScreen()
 
 // @f4 0x142af69f0
 namespace ns_init_BSGraphics_bMaximizeWindow {
-// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
-struct SettingLifetime
-{
-    ~SettingLifetime();
-};
 
 // src: placeholder name init_BSGraphics_bMaximizeWindow (dynamic initializer for 'bMaximizeWindow', PC_PDB_2019 0x142af69f0)
 
@@ -1710,11 +1639,6 @@ int init_BSGraphics_bMaximizeWindow()
 
 // @f4 0x142af6a60
 namespace ns_init_BSGraphics_bTopMostWindow {
-// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
-struct SettingLifetime
-{
-    ~SettingLifetime();
-};
 
 // src: placeholder name init_BSGraphics_bTopMostWindow (dynamic initializer for 'bTopMostWindow', PC_PDB_2019 0x142af6a60)
 
@@ -1768,11 +1692,6 @@ int init_BSGraphics_gState()
 
 // @f4 0x142af6af0
 namespace ns_init_BSGraphics_iINIScreenHeight {
-// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
-struct SettingLifetime
-{
-    ~SettingLifetime();
-};
 
 // src: placeholder name init_BSGraphics_iINIScreenHeight (dynamic initializer for 'iINIScreenHeight', PC_PDB_2019 0x142af6af0)
 
@@ -1829,9 +1748,6 @@ struct ContextScope {
     ~ContextScope() { etMemContextS = previous; }
 };
 
-struct SettingLifetime {
-    ~SettingLifetime();   // Setting::~Setting
-};
 
 struct SettingInit : SettingLifetime {
     __forceinline SettingInit()
@@ -1869,9 +1785,6 @@ struct ContextScope {
     ~ContextScope() { etMemContextS = previous; }
 };
 
-struct SettingLifetime {
-    ~SettingLifetime();   // Setting::~Setting
-};
 
 struct SettingInit : SettingLifetime {
     __forceinline SettingInit()
@@ -1890,11 +1803,6 @@ int init_BSGraphics_iINIScreenPosY()
 
 // @f4 0x142af6c40
 namespace ns_init_BSGraphics_iINIScreenWidth {
-// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
-struct SettingLifetime
-{
-    ~SettingLifetime();
-};
 
 // src: placeholder name init_BSGraphics_iINIScreenWidth (dynamic initializer for 'iINIScreenWidth', PC_PDB_2019 0x142af6c40)
 
@@ -1932,11 +1840,6 @@ int init_BSGraphics_iINIScreenWidth()
 
 // @f4 0x142af6cb0
 namespace ns_init_BSGraphics_iPresentInterval {
-// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
-struct SettingLifetime
-{
-    ~SettingLifetime();
-};
 
 // src: placeholder name init_BSGraphics_iPresentInterval (dynamic initializer for 'iPresentInterval', PC_PDB_2019 0x142af6cb0)
 

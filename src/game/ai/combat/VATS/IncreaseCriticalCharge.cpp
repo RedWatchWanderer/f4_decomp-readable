@@ -2,6 +2,8 @@
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
 #include <intrin.h>
+#include "shared/BGSEquipIndex.h"
+#include "BSHandleRefObject.h"
 
 
 class TESForm;
@@ -37,18 +39,7 @@ class BGSObjectInstanceT : public BGSObjectInstance
 {
 };
 
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;
-};
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    uint32_t uiRefCount;  // +08
-};
 
 template <class Event>
 class BSTEventSink

@@ -9,6 +9,7 @@
 #include "BSSpinLock.h"
 #include <string.h>
 #include "BSFixedString.h"
+#include "shared/BSAudio.h"
 
 // @f4 0x141af0f20
 namespace ns_BSNullImplAudio_Init {
@@ -155,14 +156,6 @@ public:
     BSNullImplGameSound(const BSResource::ID& arFile);
 };
 
-class BSAudio
-{
-public:
-    virtual ~BSAudio();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual BSGameSound* GetGameSound(const BSResource::ID& arFile);
-};
 
 class BSNullImplAudio : public BSAudio
 {
@@ -198,11 +191,6 @@ public:
     virtual ~BSGameSound();         // src: reasoned
 };
 
-// src: PC_PDB_2019 0x141af10e0
-class BSAudio {
-public:
-    virtual void VSlot00();         // src: reasoned
-};
 
 // src: PC_PDB_2019 0x141af10e0
 class BSNullImplAudio : public BSAudio {

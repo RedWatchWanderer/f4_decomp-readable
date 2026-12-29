@@ -22,6 +22,14 @@
 #include "shared/ResultSlot.h"
 #include "shared/ResultValue.h"
 #include "shared/ScaleformVMState.h"
+#include "shared/MemoryHeap.h"
+#include "shared/ASStringNode.h"
+#include "shared/CheckResult.h"
+#include "shared/ThunkInfo.h"
+#include "shared/FirstBase.h"
+#include "shared/SecondBase.h"
+#include "shared/HandlerBaseA.h"
+#include "shared/HandlerBaseB.h"
 
 // @f4 0x1423a2080
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_TextField_82 {
@@ -1603,16 +1611,7 @@ namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_TextFormat_26 {
 
 class Value;
 
-// Two bases, as the script object classes have, so its member-function pointers carry an adjustor.
-class FirstBase {
-public:
-    void* unk00;
-};
 
-class SecondBase {
-public:
-    void* unk00;
-};
 
 class Instance : public FirstBase, public SecondBase {
 };
@@ -1625,7 +1624,6 @@ public:
     Instance* object;  // 10
 };
 
-class ThunkInfo;
 class VM;
 
 extern void (Instance::*Scaleform_GFx_AS3_ThunkFunc0_Method_TextFormat_26)(Value& result);
@@ -1999,15 +1997,7 @@ struct GFxValue
     ConvertResult Scaleform_GFx_AS3_Value_Convert2UInt32(uint32_t* out) const;
 };
 
-struct HandlerBaseA
-{
-    virtual ~HandlerBaseA();
-};
 
-struct HandlerBaseB
-{
-    virtual ~HandlerBaseB();
-};
 
 struct Handler : public HandlerBaseA, public HandlerBaseB
 {
@@ -2359,15 +2349,7 @@ struct GFxValue
     ConvertResult Scaleform_GFx_AS3_Value_Convert2UInt32(uint32_t* out) const;
 };
 
-struct HandlerBaseA
-{
-    virtual ~HandlerBaseA();
-};
 
-struct HandlerBaseB
-{
-    virtual ~HandlerBaseB();
-};
 
 struct Handler : public HandlerBaseA, public HandlerBaseB
 {
@@ -3045,7 +3027,6 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_22(void* unused, Source* source
 
 // @f4 0x1423a5270
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Font_Array {
-struct CheckResult { bool ok; };
 struct RefCount { uint8_t pad00[0x20]; uint32_t refCount; };
 struct Value { uint32_t flags; uint32_t pad04; void* bonus; uint64_t val0; uint64_t val1; };
 struct LocalVM { uint8_t pad00[0xa8]; bool exception; };
@@ -4999,7 +4980,6 @@ Pickable<ClassTraits::fl_text::CSMSettings> ClassTraits::fl_text::CSMSettings::M
 
 // @f4 0x1423a7780
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextLineMetrics {
-struct CheckResult { bool ok; };
 struct RefCount { uint8_t pad00[0x20]; uint32_t refCount; };
 struct Value { uint32_t flags; uint32_t pad04; void* bonus; uint64_t val0; uint64_t val1; };
 struct LocalVM { uint8_t pad00[0xa8]; bool exception; };
@@ -5355,14 +5335,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_37(void* unused, Source* source
 
 // @f4 0x1423a8240
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextSnapshot_7 {
-struct ThunkInfo;
 
-struct CheckResult
-{
-    bool result;
-
-    CheckResult(bool r) : result(r) {}
-};
 
 struct VM
 {
@@ -5659,7 +5632,6 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_39_ASString(void* owner, SceneObject* obj
 
 // @f4 0x1423a8640
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_TextSnapshot_8 {
-struct CheckResult { bool ok; };
 struct LocalValue { uint32_t flags; uint32_t pad04; void* bonus; uint64_t val0; uint64_t val1; };
 struct LocalVM { uint8_t pad00[0xa8]; bool exception; };
 struct BaseA { void* a; };
@@ -13059,23 +13031,6 @@ void* Owner_Destroy(Owner* object, unsigned int flags)
 
 // @f4 0x1423ae1b0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_Font_scalar_deleting_dtor {
-class MemoryHeap
-{
-public:
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v0a();
-    virtual void v0b();
-    virtual void Free(void* block);     // 0x60
-};
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
@@ -13917,23 +13872,6 @@ struct CollectedPointer {
     CollectedObject* object;
 };
 
-// The library's memory heap.
-class MemoryHeap {
-public:
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
-    virtual void Unknown10();
-    virtual void Unknown11();
-    virtual void Free(void* block);
-};
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
@@ -15540,11 +15478,6 @@ extern const float real_454ccccd;
 extern const double real_4086800000000000;
 extern const double real_c086800000000000;
 
-struct ASStringNode {
-    const char* pData;
-    char metadata[0x10];
-    unsigned RefCount;
-};
 
 struct StringManager {
     char storage[0x40];
@@ -15617,9 +15550,6 @@ struct TextFormat {
     TextValue mTarget, mUnderline, mUrl;
 };
 
-struct CheckResult {
-    bool success;
-};
 
 extern bool Scaleform_GFx_AS3_Value_Convert2Boolean(const TextValue*);
 extern void Scaleform_GFx_AS3_Value_Convert2Int32(const TextValue*, CheckResult*, int*);

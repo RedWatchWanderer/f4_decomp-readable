@@ -11,6 +11,9 @@
 #include "shared/SetEntry.h"
 #include "shared/SetTable.h"
 #include "shared/SubgraphHandle.h"
+#include "NiRefObject.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
 
 // @f4 0x1400b5a30
 namespace ns_BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
@@ -1127,43 +1130,8 @@ namespace ns_BSTArray_ExtraAttachedArrows3D_DataItem_BSTArrayHeapAllocator_SetSi
 // src: PC_PDB_2019 0x1400b6710 (function name, parameter name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
 
-// The heap allocator's two accessors, which BSTArray.h declares, with the bodies of the game's own copies
-// (0x140011fe0, 0x1400248d0); the game's code inlines them.// src: PDB 1.10.155 (members, virtual slots 0 and 1, DecRefCount); the decremented count in a named local
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount()
-    {
-        unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0)
-            DeleteThis();
-    }
 
-protected:
-    unsigned int m_uiRefCount;
-};
-
-// src: PDB 1.10.155 (a reference-counted object; its own members are not used here)
-class NiAVObject : public NiRefObject
-{
-};
-
-// src: PDB 1.10.155 (member, the destructor)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (the nested item type); a private stand-in until include/ has it
 class ExtraAttachedArrows3D

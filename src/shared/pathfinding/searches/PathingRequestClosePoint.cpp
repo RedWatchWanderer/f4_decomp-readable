@@ -8,6 +8,8 @@
 #include "shared/PolymorphicObject.h"
 #include "shared/RefCounted.h"
 #include "shared/RefObject.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/BSTDerivedCreator.h"
 
 // @f4 0x14078e5e0
 namespace ns_PathingRequestClosePoint_ctor {
@@ -460,10 +462,8 @@ void PathingRequestClosePoint_Read(Object* apThis, Arg1* apArg1)
 // @f4 0x14078e9e0
 namespace ns_AutoRegisterCreator_ctor_PathingRequestClosePoint {
 class PathingRequestClosePoint;
-class BSPathingRequest;
 
 template<class Goal, class Search> class CombatPathingRequestGeneric;
-template<class Derived, class Base> struct BSTDerivedCreator;
 
 struct CreatorTable {};
 struct PathingFactoryManager
@@ -754,7 +754,6 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 
 // @f4 0x14078ed80
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_PathingRequestClosePoint {
-class BSPathingRequest;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -873,10 +872,6 @@ namespace ns_BSTDerivedCreator_PathingRequestClosePoint_BSPathingRequest_Destroy
 
 #ifndef BSPathingRequest_DESTRUCTOR_DECLARED
 #define BSPathingRequest_DESTRUCTOR_DECLARED
-class BSPathingRequest {
-public:
-    virtual ~BSPathingRequest();
-};
 #endif
 
 void BSTDerivedCreator_PathingRequestClosePoint_BSPathingRequest_Destroy(void*, BSPathingRequest* product)
@@ -888,10 +883,6 @@ void BSTDerivedCreator_PathingRequestClosePoint_BSPathingRequest_Destroy(void*, 
 
 // @f4 0x14078eee0
 namespace ns_PathingRequestClosePoint_SetValidateGoalFunctor {
-struct RefCounted {
-    void* vtable;
-    long refCount;
-};
 
 extern "C" void PathingRequestClosePoint_SetValidateGoalFunctor(uint8_t* self, RefCounted** src)
 {

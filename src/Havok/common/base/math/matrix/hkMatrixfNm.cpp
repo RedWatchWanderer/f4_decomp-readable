@@ -10,6 +10,7 @@
 #include "shared/ByteBuffer.h"
 #include "shared/HashSlot.h"
 #include "shared/ValueBuffer.h"
+#include "havok_base.h"
 
 // @f4 0x1418c8ef0
 namespace ns_hkMatrixfNm_setIdentity {
@@ -18,69 +19,11 @@ extern const __m128 g_vectorfConstants_3_m128_f32_0;
 
 typedef float hkReal;
 
-class hkVector4f
-{
-public:
-    void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
 
-    void setZero() { m_quad = _mm_setzero_ps(); }
 
-    void setSub(const hkVector4f& a, const hkVector4f& b) { m_quad = _mm_sub_ps(a.m_quad, b.m_quad); }
-
-    // Clears component i (0..3).
-    void zeroComponent(const int i)
-    {
-        switch (i)
-        {
-        case 1:
-            m_quad = _mm_shuffle_ps(_mm_unpacklo_ps(m_quad, _mm_setzero_ps()), m_quad, _MM_SHUFFLE(3, 2, 1, 0));
-            break;
-        case 2:
-            m_quad = _mm_shuffle_ps(m_quad, _mm_unpackhi_ps(m_quad, _mm_setzero_ps()), _MM_SHUFFLE(2, 3, 1, 0));
-            break;
-        case 3:
-            m_quad = _mm_castsi128_ps(_mm_srli_si128(_mm_slli_si128(_mm_castps_si128(m_quad), 4), 4));
-            break;
-        default:
-            m_quad = _mm_move_ss(m_quad, _mm_setzero_ps());
-            break;
-        }
-    }
-
-    __m128 m_quad;
-};
-
-struct hkContainerHeapAllocator;
-
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-
-    T* begin() { return m_data; }
-
-    const T* begin() const { return m_data; }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkMatrixfNm;
 
-class hkVectorNf
-{
-    friend class hkMatrixfNm;
-
-protected:
-    void _setSize(int size);
-
-public:
-    hkVector4f* m_elements;
-    int         m_size;
-    int         m_flags;
-};
 
 // Column-major N x M matrix; each column is padded to a multiple of four reals.
 class hkMatrixfNm
@@ -130,77 +73,12 @@ extern const __m128 g_vectorfConstants_3_m128_f32_0;
 
 typedef float hkReal;
 
-class hkBool
-{
-public:
-    hkBool(bool b) : m_bool(static_cast<char>(b)) {}
 
-    char m_bool;
-};
 
-class hkVector4f
-{
-public:
-    void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
 
-    void setZero() { m_quad = _mm_setzero_ps(); }
-
-    void setSub(const hkVector4f& a, const hkVector4f& b) { m_quad = _mm_sub_ps(a.m_quad, b.m_quad); }
-
-    // Clears component i (0..3).
-    void zeroComponent(const int i)
-    {
-        switch (i)
-        {
-        case 1:
-            m_quad = _mm_shuffle_ps(_mm_unpacklo_ps(m_quad, _mm_setzero_ps()), m_quad, _MM_SHUFFLE(3, 2, 1, 0));
-            break;
-        case 2:
-            m_quad = _mm_shuffle_ps(m_quad, _mm_unpackhi_ps(m_quad, _mm_setzero_ps()), _MM_SHUFFLE(2, 3, 1, 0));
-            break;
-        case 3:
-            m_quad = _mm_castsi128_ps(_mm_srli_si128(_mm_slli_si128(_mm_castps_si128(m_quad), 4), 4));
-            break;
-        default:
-            m_quad = _mm_move_ss(m_quad, _mm_setzero_ps());
-            break;
-        }
-    }
-
-    __m128 m_quad;
-};
-
-struct hkContainerHeapAllocator;
-
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-
-    T* begin() { return m_data; }
-
-    const T* begin() const { return m_data; }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkMatrixfNm;
 
-class hkVectorNf
-{
-    friend class hkMatrixfNm;
-
-protected:
-    void _setSize(int size);
-
-public:
-    hkVector4f* m_elements;
-    int         m_size;
-    int         m_flags;
-};
 
 // Column-major N x M matrix; each column is padded to a multiple of four reals.
 class hkMatrixfNm
@@ -277,13 +155,6 @@ void hkMatrixfNm_setSize(int64_t argument1,int argument2,int argument3)
 namespace ns_hkMatrixfNm_isSymmetric {
 typedef float hkReal;
 
-class hkBool
-{
-public:
-    hkBool(bool b) : m_bool(static_cast<char>(b)) {}
-
-    char m_bool;
-};
 
 namespace hkMath
 {
@@ -297,47 +168,11 @@ namespace hkMath
     }
 }
 
-class hkVector4f
-{
-public:
-    void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
 
-    void add(const hkVector4f& a) { m_quad = _mm_add_ps(m_quad, a.m_quad); }
 
-    __m128 m_quad;
-};
-
-struct hkContainerHeapAllocator;
-
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-
-    T* begin() { return m_data; }
-
-    const T* begin() const { return m_data; }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkMatrixfNm;
 
-class hkVectorNf
-{
-    friend class hkMatrixfNm;
-
-protected:
-    void _setSize(int size);
-
-public:
-    hkVector4f* m_elements;
-    int         m_size;
-    int         m_flags;
-};
 
 // Column-major N x M matrix; each column is padded to a multiple of four reals.
 class hkMatrixfNm
@@ -417,7 +252,6 @@ void hkMatrixfNm::set(int rows, int cols, const float* v) {
 
 // @f4 0x1418c93b0
 namespace ns_hkMatrixfNm_setTranspose {
-class hkVector4f { public: float m_f[4]; };
 
 struct hkArrayVec4
 {
@@ -461,47 +295,11 @@ void hkMatrixfNm::setTranspose(const hkMatrixfNm& rhs)
 namespace ns_hkMatrixfNm_add {
 typedef float hkReal;
 
-class hkVector4f
-{
-public:
-    void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
 
-    void add(const hkVector4f& a) { m_quad = _mm_add_ps(m_quad, a.m_quad); }
 
-    __m128 m_quad;
-};
-
-struct hkContainerHeapAllocator;
-
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-
-    T* begin() { return m_data; }
-
-    const T* begin() const { return m_data; }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkMatrixfNm;
 
-class hkVectorNf
-{
-    friend class hkMatrixfNm;
-
-protected:
-    void _setSize(int size);
-
-public:
-    hkVector4f* m_elements;
-    int         m_size;
-    int         m_flags;
-};
 
 // Column-major N x M matrix; each column is padded to a multiple of four reals.
 class hkMatrixfNm
@@ -547,47 +345,11 @@ void hkMatrixfNm_setAdd(void* apArg1, void* apArg2, void* apArg3)
 namespace ns_hkMatrixfNm_sub {
 typedef float hkReal;
 
-class hkVector4f
-{
-public:
-    void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
 
-    void sub(const hkVector4f& a) { m_quad = _mm_sub_ps(m_quad, a.m_quad); }
 
-    __m128 m_quad;
-};
-
-struct hkContainerHeapAllocator;
-
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-
-    T* begin() { return m_data; }
-
-    const T* begin() const { return m_data; }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkMatrixfNm;
 
-class hkVectorNf
-{
-    friend class hkMatrixfNm;
-
-protected:
-    void _setSize(int size);
-
-public:
-    hkVector4f* m_elements;
-    int         m_size;
-    int         m_flags;
-};
 
 // Column-major N x M matrix; each column is padded to a multiple of four reals.
 class hkMatrixfNm
@@ -633,28 +395,8 @@ void hkMatrixfNm_setSub(void* apArg1, void* apArg2, void* apArg3)
 namespace ns_hkMatrixfNm_getColumn {
 typedef float hkReal;
 
-class hkVector4f
-{
-public:
-    void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
 
-    __m128 m_quad;
-};
 
-struct hkContainerHeapAllocator;
-
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    T* begin() { return m_data; }
-
-    const T* begin() const { return m_data; }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkMatrixfNm;
 
@@ -704,26 +446,8 @@ void hkMatrixfNm::getColumn(int col, hkVectorNf& colOut) const
 namespace ns_hkMatrixfNm_getRow {
 typedef float hkReal;
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
-struct hkContainerHeapAllocator;
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    T* begin() { return m_data; }
-
-    const T* begin() const { return m_data; }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkMatrixfNm;
 
@@ -777,41 +501,8 @@ extern const unsigned int hkVector4fComparison_maskToComparison_hkMatrixfNm[64];
 
 typedef float hkReal;
 
-class hkVector4f
-{
-public:
-    void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
 
-    void setMul(const hkVector4f& a, const hkVector4f& b) { m_quad = _mm_mul_ps(a.m_quad, b.m_quad); }
 
-    // Sets all lanes to lane i of v (i known only at run time).
-    void setBroadcast(const hkVector4f& v, int i)
-    {
-        const __m128 mask = _mm_load_ps(reinterpret_cast<const float*>(&hkVector4fComparison_maskToComparison_hkMatrixfNm[(1 << i) * 4]));
-        __m128 t = _mm_and_ps(mask, v.m_quad);
-        t = _mm_or_ps(_mm_shuffle_ps(t, t, _MM_SHUFFLE(1, 0, 3, 2)), t);
-        m_quad = _mm_or_ps(_mm_shuffle_ps(t, t, _MM_SHUFFLE(2, 3, 0, 1)), t);
-    }
-
-    __m128 m_quad;
-};
-
-struct hkContainerHeapAllocator;
-
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-
-    T* begin() { return m_data; }
-
-    const T* begin() const { return m_data; }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkMatrixfNm;
 
@@ -879,22 +570,7 @@ public:
     __m128 m_quad;
 };
 
-struct hkContainerHeapAllocator;
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-
-    T* begin() { return m_data; }
-
-    const T* begin() const { return m_data; }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkMatrixfNm;
 
@@ -993,37 +669,10 @@ public:
     __m128 m_quad;
 };
 
-struct hkContainerHeapAllocator;
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-
-    T* begin() { return m_data; }
-
-    const T* begin() const { return m_data; }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkMatrixfNm;
 
-class hkVectorNf
-{
-    friend class hkMatrixfNm;
-
-protected:
-    void _setSizeAndZeroLast(int size);
-
-public:
-    hkVector4f* m_elements;
-    int         m_size;
-    int         m_flags;
-};
 
 // Column-major N x M matrix; each column is padded to a multiple of four reals.
 class hkMatrixfNm
@@ -1183,14 +832,9 @@ namespace ns_hkMatrixfNm_ctor_float {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
 struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };
-struct hkResult {
-    hkResult() {}
-    int m_enum;
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int elemSize);
 };
-class hkVector4f { public: float m_f[4]; };
 template <typename T, typename Allocator = hkContainerHeapAllocator>
 class hkArray {
 public:
@@ -1239,18 +883,7 @@ hkMatrixfNm::hkMatrixfNm(int numRows, int numCols, const float* values) {
 
 // @f4 0x1418ca890
 namespace ns_hkMatrixfNm_setSize_2 {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 class hkMemoryAllocator
 {
@@ -1281,13 +914,6 @@ inline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
     return hkContainerHeapAllocator_s_alloc;
 }
 
-class hkVector4f
-{
-public:
-    void setZero() { m_quad = _mm_setzero_ps(); }
-
-    __m128 m_quad;
-};
 
 template<typename T>
 class hkArrayBase
@@ -1378,13 +1004,6 @@ extern const unsigned int hkVector4fComparison_maskToComparison_hkMatrixfNm[64];
 // Byte copy (the symbol map names this address hkString::memSet).
 void hkString_memCpy(void* dst, const void* src, int numBytes);
 
-class hkVector4f
-{
-public:
-    void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
-
-    __m128 m_quad;
-};
 
 class hkMatrixfNm
 {
@@ -1435,13 +1054,6 @@ void hkMatrixfNm::_setValues(int numRows, int numCols, const hkReal* v, hkVector
 namespace ns_hkArray_float_hkContainerHeapAllocator_dtor_hkMatrixfNm {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418cab40)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1449,22 +1061,6 @@ struct Elem {
     uint64_t f;
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_float_hkContainerHeapAllocator_dtor_hkMatrixfNm
@@ -1710,10 +1306,6 @@ template void hkArray<float*, hkContainerHeapAllocator>::clearAndDeallocate();
 // @f4 0x1418cafa0
 namespace ns_hkArray_float_hkContainerHeapAllocator_setSize_hkMatrixfNm {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -1723,13 +1315,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[8];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {

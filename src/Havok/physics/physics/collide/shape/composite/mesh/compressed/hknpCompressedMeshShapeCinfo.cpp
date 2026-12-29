@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141e13ba0
 namespace ns_hknpCompressedMeshShapeCinfo_ctor {
@@ -132,31 +134,8 @@ namespace ns_hknpDefaultCompressedMeshShapeCinfo_getVertex {
 // Havok geometry and shape-cinfo types. The shared headers do not declare them.
 // src: PC_PDB_2019 0x141e13c30
 
-class hkVector4f
-{
-public:
-    __m128 m_quad; // 0x00
-};
 
-template <typename T>
-class hkArray
-{
-public:
-    T* m_data;              // 0x00
-    int m_size;             // 0x08
-    int m_capacityAndFlags; // 0x0c
 
-    T& operator[](int i) { return m_data[i]; }
-    const T& operator[](int i) const { return m_data[i]; }
-};
-
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-
-    unsigned int m_memSizeAndRefCount; // 0x08
-};
 
 class hkGeometry : public hkReferencedObject
 {

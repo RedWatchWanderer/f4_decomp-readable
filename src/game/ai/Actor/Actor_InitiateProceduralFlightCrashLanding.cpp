@@ -11,6 +11,8 @@
 #include "NiPoint3.h"
 #include <float.h>
 #include <intrin.h>
+#include "AIProcess.h"
+#include "NiAVObject.h"
 
 inline void* __cdecl operator new(size_t, void* p) { return p; }
 inline void __cdecl operator delete(void*, void*) {}
@@ -18,10 +20,8 @@ inline void __cdecl operator delete(void*, void*) {}
 class TES;
 class TESObjectCELL;
 class TESPackage;
-class AIProcess;
 class ActorMover;
 class bhkWorld;
-class NiAVObject;
 class bhkCharacterController;
 class BSPathingRequest;
 

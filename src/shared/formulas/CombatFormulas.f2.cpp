@@ -8,6 +8,10 @@
 #include "Setting.h"
 #include "BSTArray.h"
 #include "shared/BGSEquipIndex.h"
+#include "BSHandleRefObject.h"
+#include "BSTEventSink.h"
+#include "BSTSingletonImplicit.h"
+#include "Actor.h"
 
 // @f4 0x14065fa90
 namespace ns_CombatFormulas_CalcWeaponAnimationSpeed {
@@ -509,22 +513,7 @@ public:
     unsigned char formType;             // 1a
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
 
-    long m_uiRefCount;                  // 08
-};
-
-// src: PC_PDB_2019 (BSTEventSink<T>)
-template <class T>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 // src: PC_PDB_2019 (IAnimationGraphManagerHolder)
 class IAnimationGraphManagerHolder
@@ -685,13 +674,6 @@ public:
     ActorValueInfo* pEnduranceCondition;    // d8
 };
 
-// src: PC_PDB_2019 (BSTSingletonImplicit<T>)
-template <class T>
-struct BSTSingletonImplicit
-{
-    // src: PC_PDB_2019 0x14006b1f0
-    static T& QInstance();
-};
 
 namespace ActorUtils
 {
@@ -772,7 +754,6 @@ namespace ns_CombatFormulas_CalcWeaponRangeDamageMult {
 extern "C" const float real_3f800000;
 
 // src: PC_PDB_2019 0x140661ac0
-class Actor;
 class TESObjectWEAP {
 public:
     char pad268[0x268];

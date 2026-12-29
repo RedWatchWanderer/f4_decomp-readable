@@ -2,6 +2,8 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "Setting.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "TESObjectREFR.h"
 
 namespace Scaleform {
 namespace GFx {
@@ -64,9 +66,6 @@ public:
 
 extern const char str_empty[1];
 
-class DynamicMemoryManagementPol
-{
-};
 
 template <class T, int N, class Policy>
 class BSStringT
@@ -114,7 +113,6 @@ extern SettingT<GameSettingCollection> sExit;
 extern SettingT<GameSettingCollection> sEjectTape;
 extern SettingT<GameSettingCollection> sTerminalLoadHolotape;
 
-class TESObjectREFR;
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle

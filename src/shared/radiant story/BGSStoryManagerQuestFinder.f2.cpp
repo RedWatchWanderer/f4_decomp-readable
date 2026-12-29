@@ -1,5 +1,7 @@
 // Functions of shared/radiant story/BGSStoryManagerQuestFinder in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "TESObjectREFR.h"
+#include "TESForm.h"
 
 // @f4 0x1407f2680
 namespace ns_BGSStoryManagerQuestFinder_VisitQuestNode {
@@ -69,8 +71,6 @@ public:
 // A quest node of the story manager tree.  src: PC_PDB_2019
 class BGSStoryManagerQuestNode : public BGSStoryManagerTreeForm {
 };
-class TESObjectREFR;
-class TESForm;
 // The parameters of a condition test.  src: PC_PDB_2019 (the constructor)
 struct ConditionCheckParams {
     ConditionCheckParams() {}

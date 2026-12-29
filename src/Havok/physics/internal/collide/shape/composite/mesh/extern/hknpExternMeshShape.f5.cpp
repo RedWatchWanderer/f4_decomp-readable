@@ -2,6 +2,8 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkcdRay.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141660c80
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -14,12 +16,6 @@ extern "C" {
 	extern const unsigned int hknpShapeKeyPath_usedBitsMaskTable[33];
 }
 
-struct hkcdRay
-{
-	hkVector4f m_origin;
-	hkVector4f m_direction;
-	hkVector4f m_invDirection;
-};
 
 struct hkcdFourAabb
 {
@@ -202,7 +198,6 @@ struct hknpCollisionQueryType
 	};
 };
 
-class hknpBody;
 class hknpShapeKeyMask;
 
 class hknpShape

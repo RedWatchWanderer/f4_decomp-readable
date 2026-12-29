@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "shared/BSIntToType.h"
 
 extern "C"
 {
@@ -154,11 +155,6 @@ public:
     operator bool() const { return pPtr != 0; }
 
     T* pPtr;
-};
-// src: PDB 1.10.155 (struct template BSIntToType)
-template <int TypeValue>
-struct BSIntToType
-{
 };
 
 // src: PDB 1.10.155 (function templates CRC: the eight-byte form and the one that picks it by size)

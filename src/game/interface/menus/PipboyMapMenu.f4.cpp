@@ -9,6 +9,9 @@
 #include "Setting.h"
 #include "shared/BSPathingLockData.h"
 #include "shared/MemberValue.h"
+#include "shared/FixedString.h"
+#include "shared/PipboyValue.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140b85d60
 namespace ns_PipboyMapMenu_SetMapPageObj {
@@ -169,7 +172,6 @@ void PipboyMapMenu::SetMapPageObj(Scaleform::GFx::Value& object)
 
 // @f4 0x140b86000
 namespace ns_PipboyMapMenu_UpdateData {
-struct FixedString { const char* text; };
 struct MovieInterface {void* methods; void* movie;};
 struct MovieValue;
 void Scaleform_GFx_Value_ObjectInterface_SetMember(MovieInterface*, void*, const char*, const MovieValue*, bool);
@@ -990,16 +992,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, uint64_t key, unsigned int seed);
 }
 
-class PipboyValue {
-public:
-    virtual ~PipboyValue();
-
-private:
-    unsigned int uiId;
-    bool IsDirtyToGame;
-    bool IsDirtyToCompanion;
-    PipboyValue* pParentValue;
-};
 
 template <class T>
 class PipboyPrimitiveValue : public PipboyValue {
@@ -1174,13 +1166,6 @@ public:
 
 extern BSFixedString PipboyMapData_MarkerVisibleKeySC;
 
-// src: RTTI (class name)
-class PipboyValue {
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
 
 // src: RTTI (class name)
 template <class T>
@@ -1607,16 +1592,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, uint64_t key, unsigned int seed);
 }
 
-class PipboyValue {
-public:
-    virtual ~PipboyValue();
-
-private:
-    unsigned int uiId;
-    bool IsDirtyToGame;
-    bool IsDirtyToCompanion;
-    PipboyValue* pParentValue;
-};
 
 template <class T>
 class PipboyPrimitiveValue : public PipboyValue {
@@ -1972,13 +1947,6 @@ private:
 }
 }
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-private:
-    unsigned char formData[0x18];
-};
 
 class TESObjectCELL : public TESForm {};
 
@@ -2495,15 +2463,6 @@ int PipboyMapMenu_lambda_ccbe45fa_operator_call(MarkerContext* ctx, void* key, P
 
 // @f4 0x140b89950
 namespace ns_PipboyMapMenu_lambda_f1f1bb7a_operator_call {
-// src: RTTI and the handle reference count's low ten bits
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 // src: RTTI and the reference's handle-counted base
 class BGSLocation;
@@ -2589,14 +2548,6 @@ namespace Scaleform { namespace GFx {
     };
 }}
 
-// src: RTTI and PipboyValue's parent and identifier operations
-class PipboyValue {
-public:
-    virtual ~PipboyValue();
-    PipboyValue* parent;
-    uint32_t id;
-    uint32_t unknown14;
-};
 
 // src: PipboyObject::GetPrimitiveMember and its typed payload
 template <class T>

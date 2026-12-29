@@ -4,6 +4,10 @@
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "TESObjectREFR.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
+#include "BSFixedString.h"
 
 // @f4 0x14147fa60
 namespace ns_GameScript_WaitEventHandler_ProcessEvent_TESWaitStartEvent {
@@ -50,7 +54,6 @@ struct BSTThreadScrapSTLAllocator
     int state;   // set by the default constructor; copies leave it unset
 };
 
-class TESObjectREFR;
 
 // src: PC_PDB_2019
 struct TESWaitStartEvent
@@ -58,7 +61,6 @@ struct TESWaitStartEvent
     bool bInterrupted;   // 00
 };
 
-template <class Event> class BSTEventSource;
 
 // src: PC_PDB_2019
 enum BSEventNotifyControl
@@ -67,14 +69,6 @@ enum BSEventNotifyControl
     BSEventNotifyControl_Stop = 1
 };
 
-// src: PC_PDB_2019 (BSTEventSink<Event>)
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(const Event& arEvent, BSTEventSource<Event>* apSource) = 0;
-};
 
 struct TESWaitStartEvent;
 struct BSTSmartPointerIntrusiveRefCount;
@@ -95,7 +89,6 @@ namespace BSScript
 }
 
 template <class T> class BSScrapArray;
-class BSFixedString;
 
 // src: PC_PDB_2019 (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
@@ -272,7 +265,6 @@ struct BSTThreadScrapSTLAllocator
     int state;   // set by the default constructor; copies leave it unset
 };
 
-class TESObjectREFR;
 
 // src: PC_PDB_2019
 struct TESWaitStopEvent
@@ -280,7 +272,6 @@ struct TESWaitStopEvent
     bool bInterrupted;   // 00
 };
 
-template <class Event> class BSTEventSource;
 
 // src: PC_PDB_2019
 enum BSEventNotifyControl
@@ -317,7 +308,6 @@ namespace BSScript
 }
 
 template <class T> class BSScrapArray;
-class BSFixedString;
 
 // src: PC_PDB_2019 (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>

@@ -13,6 +13,15 @@
 #include "BSSimpleList.h"
 #include <intrin.h>
 #include "shared/QUEST_DATA.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/BSTArrayIterator.h"
+#include "TESObjectREFR.h"
+#include "TESFileContainer.h"
+#include "shared/HandleManager.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
+#include "NiPointer.h"
+#include "shared/TESCondition.h"
 
 // @f4 0x1407f8d40
 namespace ns_BGSStoryTeller_AddStoryEvent {
@@ -49,11 +58,6 @@ public:
     const BGSRegisteredStoryEvent* GetEventData(unsigned int auiIndex) const;
 };
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class BGSStoryTeller {
 public:
@@ -979,23 +983,6 @@ namespace BSContainer {
     };
 }
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-private:
-    T* pCurrent;
-};
 
 // src: PC_PDB_2019 (class and member names)
 template <class T, class Allocator>
@@ -1018,7 +1005,6 @@ private:
     uint32_t uiPrevious;
 };
 
-class TESObjectREFR;
 
 // src: PC_PDB_2019 (class and member names).  Reasoned field: the running flag.
 class TESQuest {
@@ -1120,16 +1106,6 @@ uint32_t BSTArray<BGSStoryEvent, BSTArrayHeapAllocator>::Add(const BGSStoryEvent
 
 // @f4 0x1407fd040
 namespace ns_GetRunningQuestTopicInfoFunctor_PickRandomTopic {
-struct TESFileContainer {
-    const class TESFileArray* pSourceFiles;
-};
-class TESForm : public BaseFormComponent {
-public:
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags, iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
 {
@@ -1148,59 +1124,10 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle
 {
 };
-class HandleManager;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    long m_uiRefCount;   // +0x08
-};
 
-// The low 10 bits of the count are references, the rest are handle data.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 // One slot of the global reference handle table (names are guesses).
 struct HandleEntry
 {
@@ -1245,7 +1172,6 @@ class TESTopic;
 class TESGlobal;
 class DialogueItem;
 struct TESConditionItem;
-class TESCondition { TESConditionItem* head; };
 
 // Partial layout. Private member names describe their observed uses.
 class TESTopicInfo : public TESForm {

@@ -1,6 +1,7 @@
 // Functions of Havok/behavior/behavior/character/hkbAnimationBindingSet in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x1418784c0
 namespace ns_hkbAnimationBindingWithTriggers_dtor {
@@ -67,32 +68,7 @@ struct hkRefPtr {
     }
 };
 
-class hkStringPtr {
-public:
-    const char* m_stringAndFlag;
-    ~hkStringPtr();
-};
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    __forceinline ~hkArray() {
-        T* p = m_data;
-        for (long long i = m_size - 1; i >= 0; --i) {
-            p[i].~T();
-        }
-        m_size = 0;
-        if (m_capacityAndFlags >= 0) {
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3fffffff) * (int)sizeof(T));
-        }
-        m_data = 0;
-        m_capacityAndFlags = (int)0x80000000;
-    }
-};
 
 struct hkbTrigger {
     unsigned long long m_fields[2];
@@ -168,17 +144,6 @@ public:
     }
 };
 
-template <class T>
-struct hkRefPtr {
-    T* m_pntr;
-
-    __forceinline ~hkRefPtr() {
-        if (m_pntr) {
-            m_pntr->removeReference();
-        }
-        m_pntr = 0;
-    }
-};
 
 template <class T>
 struct hkPodArray {

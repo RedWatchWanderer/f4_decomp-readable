@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "shared/IPackageData.h"
 
 void MemoryManager_UpdateInitState(MemoryManager* apInstance, uint32_t* apState);     // UpdateInitState: creates the singleton
 extern MemoryManager MemoryManager_Instance_cbuffer;                                   // the memory manager singleton
@@ -16,11 +17,6 @@ __forceinline MemoryManager& GetMemoryManager()
 inline void* operator new[](size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0, false); }
 inline void operator delete[](void* apMemory) { GetMemoryManager().Deallocate(apMemory, false); }
 
-// src: PC_PDB_2019
-class IPackageData {
-public:
-    virtual ~IPackageData();
-};
 
 // src: PC_PDB_2019
 class BGSPackageDataList {

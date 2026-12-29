@@ -29,6 +29,16 @@
 #include "shared/NiColor.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "NiAVObject.h"
+#include "shared/RefCountedObject.h"
+#include "shared/RefCounted.h"
+#include "TESForm.h"
+#include "shared/BGSEquipIndex.h"
+#include "BSPointerHandle.h"
+#include "OBJ_REFR.h"
+#include "shared/RefStub.h"
+#include "shared/HandleManager.h"
+#include "NiPointer.h"
 
 // @f4 0x140d57f00
 namespace ns_TaskQueueInterface_lambda_3917b636_operator_call {
@@ -275,7 +285,6 @@ void TaskQueueInterface::ForceFlushQueues() {
 // @f4 0x140d58300
 namespace ns_TaskQueueInterface_QueueSkyEmittanceUpdate {
 
-class NiAVObject : public NiRefObject {};
 class NiNode : public NiAVObject {};
 
 // One queued task: its type and the packed arguments.
@@ -651,12 +660,6 @@ void TaskQueueInterface_TaskUnpackFunc(void*);
 extern __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 }
 
-// NiAVObject ref-count header  // src: PDB 1.10.155
-struct RefCountedObject
-{
-    void* vtable;
-    long refCount;
-};
 
 // TaskQueueInterface  // src: PDB 1.10.155
 struct TaskQueueInterface
@@ -738,10 +741,6 @@ struct Msg {
 	uint8_t rest[0x80 - 0x18];
 };
 
-struct RefCounted {
-	uint64_t unk00;
-	long refCount;
-};
 
 struct DispatchTarget {
 	virtual void unk00();
@@ -789,8 +788,6 @@ void TaskQueueInterface_QueueNodeRemoveAllChildren(Dispatcher* dispatcher, RefCo
 // @f4 0x140d58c80
 namespace ns_TaskQueueInterface_QueueBiped3DDetach {
 
-class NiAVObject : public NiRefObject {};
-class TESObjectREFR;
 
 // The bits of a handle: an index into the handle table and an age.
 template <int FREE_LIST_BITS, int AGE_SHIFT>
@@ -883,7 +880,6 @@ void TaskQueueInterface::QueueBiped3DDetach(BSPointerHandle<TESObjectREFR> ahOwn
 // @f4 0x140d58d70
 namespace ns_TaskQueueInterface_QueueSSNRemoveObject {
 
-class NiAVObject : public NiRefObject {};
 
 // One queued task: its type and the packed arguments.
 struct BSPackedTask {
@@ -954,7 +950,6 @@ void TaskQueueInterface::QueueSSNRemoveObject(NiAVObject* __restrict apObject, i
 // @f4 0x140d59100
 namespace ns_TaskQueueInterface_QueueMHEInstantiateHitEffects {
 
-class NiAVObject : public NiRefObject {};
 class ActiveEffect;
 
 // One queued task: its type and the packed arguments.
@@ -1078,17 +1073,7 @@ void TaskQueueInterface_QueueActiveEffectStart(Handler* handler, void* payload)
 // @f4 0x140d592a0
 namespace ns_TaskQueueInterface_QueueUpdateDestructibleObject {
 
-class NiAVObject : public NiRefObject {};
-// The common head of every form.
-class TESForm {
-public:
-    virtual ~TESForm();
 
-    uint8_t ucFormData[0x18];
-};
-
-// A placed reference: a form that is also reference counted.
-class TESObjectREFR : public TESForm, public NiRefObject {};
 
 class ActorValueInfo;
 
@@ -1350,9 +1335,6 @@ struct LocalActor {
     uint32_t handle;
 };
 
-struct BGSEquipIndex {
-    uint32_t uiIndex;
-};
 
 struct ActorHandle {
     uint32_t value;
@@ -1791,7 +1773,6 @@ void TaskQueueInterface_QueueHavokRemove(Object* source, void* payload)
 // @f4 0x140d5a350
 namespace ns_TaskQueueInterface_QueueHavokCollisionLayerChange {
 
-class NiAVObject : public NiRefObject {};
 
 // One queued task: its type and the packed arguments.
 struct BSPackedTask {
@@ -1862,7 +1843,6 @@ void TaskQueueInterface::QueueHavokCollisionLayerChange(NiAVObject* __restrict a
 // @f4 0x140d5a430
 namespace ns_TaskQueueInterface_QueueHavokCollisionFilterChange {
 
-class NiAVObject : public NiRefObject {};
 class bhkNPCollisionObject : public NiRefObject {};
 
 // One queued task: its type and the packed arguments.
@@ -1937,11 +1917,6 @@ enum COL_LAYER {
     COL_LAYER_UNIDENTIFIED = 0
 };
 
-class NiAVObject {
-public:
-    void* vftable;
-    volatile long m_uiRefCount;
-};
 
 struct BSPackedTask {
     uint32_t eType;
@@ -2007,7 +1982,6 @@ void TaskQueueInterface::QueueHavokCollisionLayerGroupChange(NiAVObject* ap3D, C
 // @f4 0x140d5a600
 namespace ns_TaskQueueInterface_QueueHavokScaleDynamicMass {
 
-class NiAVObject : public NiRefObject {};
 
 // One queued task: its type and the packed arguments.
 struct BSPackedTask {
@@ -2078,17 +2052,7 @@ void TaskQueueInterface::QueueHavokScaleDynamicMass(NiAVObject* __restrict ap3D,
 // @f4 0x140d5a6e0
 namespace ns_TaskQueueInterface_QueueHavokMove {
 
-class NiAVObject : public NiRefObject {};
-// The common head of every form.
-class TESForm {
-public:
-    virtual ~TESForm();
 
-    uint8_t ucFormData[0x18];
-};
-
-// A placed reference: a form that is also reference counted.
-class TESObjectREFR : public TESForm, public NiRefObject {};
 
 // One queued task: its type and the packed arguments.
 struct BSPackedTask {
@@ -2162,12 +2126,6 @@ class TESBoundObject;
 class TESWaterForm;
 class TESFileArray;
 
-// src: PDB 1.10.155
-class NiAVObject {
-public:
-    const void* vtable;
-    long m_uiRefCount;
-};
 
 struct LOADED_REF_DATA {
     const void* HandleList;
@@ -2197,17 +2155,6 @@ struct ActorValueChangedEventSource {
     unsigned char cNotifying;
 };
 
-struct OBJ_REFR {
-    struct __declspec(align(16)) Point {
-        float x;
-        float y;
-        float z;
-    };
-
-    Point Angle;
-    Point Location;
-    TESBoundObject* pObjectReference;
-};
 
 class TESObjectREFR {
 public:
@@ -2420,7 +2367,6 @@ void TaskQueueInterface::QueueHavokConstrainObjectsAndAdd(int32_t a, TESObjectRE
 // @f4 0x140d5ac10
 namespace ns_TaskQueueInterface_QueueKillHavok {
 
-class NiAVObject : public NiRefObject {};
 
 // One queued task: its type and the packed arguments.
 struct BSPackedTask {
@@ -2489,17 +2435,7 @@ void TaskQueueInterface::QueueKillHavok(NiAVObject* ap3D) {
 // @f4 0x140d5adb0
 namespace ns_TaskQueueInterface_QueueAttachEnchantmentVisuals {
 
-class NiAVObject : public NiRefObject {};
-// The common head of every form.
-class TESForm {
-public:
-    virtual ~TESForm();
 
-    uint8_t ucFormData[0x18];
-};
-
-// A placed reference: a form that is also reference counted.
-class TESObjectREFR : public TESForm, public NiRefObject {};
 
 // One queued task: its type and the packed arguments.
 struct BSPackedTask {
@@ -3593,9 +3529,6 @@ struct Handle {
     Handle(const Handle& o) : id(o.id) {}
 };
 
-struct RefStub {
-    char pad_00[8];
-};
 
 struct QuickParams {
     void* spell;
@@ -3687,7 +3620,6 @@ public:
     uint32_t handle;
 };
 
-class HandleManager;
 class Hazard;
 
 template <class T, class M>
@@ -4212,11 +4144,6 @@ public:
     unsigned int handle;
 };
 
-template <typename T, typename U>
-class BSPointerHandle {
-public:
-    U handle;
-};
 
 class TESObjectREFR {
 public:
@@ -4831,7 +4758,6 @@ void Owner::TaskQueueInterface_QueueActorHeadPostLoad(Target* target)
 namespace ns_TaskQueueInterface_QueueTransferActiveEffect {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-class TESObjectREFR;
 
 template <uint32_t BITS, uint32_t FLAGS>
 class BSUntypedPointerHandle
@@ -4927,10 +4853,6 @@ void TaskQueueInterface::QueueTransferActiveEffect(RefHandle ahFromTarget, RefHa
 namespace ns_TaskQueueInterface_QueueBreakableParticleFX {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-struct RefCounted {
-    void* vtable;
-    volatile long refCount;
-};
 
 struct Message {
     uint32_t type;
@@ -4983,8 +4905,6 @@ void TaskQueueInterface_QueueBreakableParticleFX(Owner* self, uint32_t value, Re
 // @f4 0x140d5f120
 namespace ns_TaskQueueInterface_QueueRebuildBendableSpline {
 struct NiRefObject { void* vtbl; long refCount; };
-struct TESObjectREFR;
-struct NiAVObject;
 struct BSPackedTask {
     unsigned int type;
     unsigned int pad4;
@@ -5137,11 +5057,6 @@ public:
     unsigned int handle;
 };
 
-template <typename T, typename U>
-class BSPointerHandle {
-public:
-    U handle;
-};
 
 class TESObjectREFR {
 public:
@@ -5418,11 +5333,6 @@ public:
     unsigned int handle;
 };
 
-template <typename T, typename U>
-class BSPointerHandle {
-public:
-    U handle;
-};
 
 class Actor {
 public:
@@ -6072,25 +5982,8 @@ enum ForEachResult
 }
 
 // src: RTTI
-// src: RTTI
-class NiAVObject : public NiObject {};
-// src: RTTI
 class NiNode : public NiAVObject {};
 
-// src: modding community, intrusive reference ownership
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (RunAnimationsParams, 0x18 bytes: fDeltaTime, fElapsedTime, pAnimJobList, pPostRenderJobList)
 struct RunAnimationsParams;
@@ -6799,14 +6692,6 @@ int TaskQueueInterface_lambda_3bdb9d06_operator_call(void* apArg1)
 
 // @f4 0x140d641b0
 namespace ns_TaskQueueInterface_lambda_45be05ef_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 

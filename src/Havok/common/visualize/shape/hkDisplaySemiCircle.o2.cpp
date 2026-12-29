@@ -4,6 +4,8 @@
 #include <emmintrin.h>
 #include <intrin.h>
 #include <windows.h>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141aaa450
 namespace ns_hkDisplaySemiCircle_generatePoints {
@@ -11,31 +13,11 @@ namespace ns_hkDisplaySemiCircle_generatePoints {
 
 extern "C" unsigned char hkContainerHeapAllocator_s_alloc[];
 
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 
-class hkMemoryAllocator {};
 
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
 
-struct hkContainerHeapAllocator {};
 
-class hkVector4f {
-public:
-    __m128 m_quad;
-    void setRotatedDir(const class hkMatrix3f& r, const hkVector4f& v);
-};
 
-class hkMatrix3f {
-public:
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-};
 
 extern "C" void hkRotationf_setAxisAngle_float(hkMatrix3f* mat, const hkVector4f& axis, float angle);
 

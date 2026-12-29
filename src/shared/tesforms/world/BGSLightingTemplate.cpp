@@ -9,6 +9,7 @@
 #include "BSScrapArray.h"
 #include <new>
 #include "shared/IFormFactory.h"
+#include "shared/NiColor.h"
 
 // @f4 0x140378bb0
 namespace ns_BGSLightingTemplate_ctor {
@@ -339,10 +340,6 @@ unsigned int BGSLightingTemplate_GetDataFogHighFar(C* self)
 namespace ns_BGSLightingTemplate_GetDataFogColorNear {
 extern const float real_3b808081;
 
-struct NiColor
-{
-    float r, g, b;
-};
 
 // src: PDB 1.10.155 (BGSLightingTemplate::Data) - packed RGB fog color at +0x28
 struct BGSLightingTemplate

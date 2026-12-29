@@ -6,6 +6,9 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <new>
+#include "BSFixedString.h"
+#include "BSIntrusiveRefCounted.h"
+#include "shared/BSTArrayConstIterator.h"
 
 // @f4 0x14271a270
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -23,28 +26,7 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PDB 1.10.155 (member pData)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& arString);
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
-
-// src: PDB 1.10.155 (member, IncRef and DecRef)
-struct BSIntrusiveRefCounted
-{
-    unsigned int IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
-
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155 (Acquire and Release with their parameter)
 template <class T>
@@ -102,27 +84,6 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (class BSTArrayConstIterator: member, the destructor, the comparison, the dereference and the increment)
-template <class T>
-class BSTArrayConstIterator
-{
-    template <class TElement, class TArrayAllocator>
-    friend class BSTArray;
-
-public:
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-protected:
-    BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
-
-    const T* pCurrent;
-};
 
 // src: PDB 1.10.155 (class BSTArray over the kit's allocator and base: the constructor, the destructor, begin,
 // end, operator[], AddUninitialized, Add and Clear with its parameter)

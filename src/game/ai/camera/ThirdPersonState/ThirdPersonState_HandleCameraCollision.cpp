@@ -13,6 +13,7 @@
 #include <intrin.h>
 #include <nmmintrin.h>
 #include <cstddef>
+#include "shared/NiQuaternion.h"
 
 extern NiPoint3 NiPoint3_ZERO;
 extern float fCameraRecoveryMult_G_uValue_str;
@@ -26,12 +27,6 @@ class NiCollisionObject;
 class NiObjectNET;
 
 
-struct NiQuaternion {
-    float w;
-    float x;
-    float y;
-    float z;
-};
 
 __declspec(align(16)) struct NiMatrix3 {
     float entry[3][4];

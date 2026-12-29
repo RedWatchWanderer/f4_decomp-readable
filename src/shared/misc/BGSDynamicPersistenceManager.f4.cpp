@@ -6,10 +6,13 @@
 #include "Setting.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "shared/HandleManager.h"
+#include "BSHandleRefObject.h"
+#include "TESObjectREFR.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14018beb0
 namespace ns_BGSDynamicPersistenceManager_DemoteReferences {
-class HandleManager;
 
 // src: reasoned name (the memory context of the current thread; 100 is the context of reference persistence)
 extern __declspec(thread) int32_t etMemContextS;
@@ -43,28 +46,7 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
-
-// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 // src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T>
@@ -661,23 +643,6 @@ struct BSTTuple {
     T2 second;
 };
 
-// src: PC_PDB_2019 (class and member names)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-    void RemoveAt(unsigned int auiIndex)
-    {
-        if (size == 1) {
-            if (this->data) {
-                size = 0;
-            }
-        } else {
-            MoveItems(this->data, auiIndex, auiIndex + 1, size - auiIndex - 1, sizeof(T));
-            --size;
-        }
-    }
-};
 
 extern BGSSaveLoadGame* pSaveLoadGame;  // the save/load manager
 extern BSSpinLock PromoteLock;         // guards the promoted references
@@ -734,7 +699,6 @@ bool BGSDynamicPersistenceManager::DemoteReference(TESObjectREFR* apRef, TESForm
 
 // @f4 0x14018c340
 namespace ns_BGSDynamicPersistenceManager_DemoteQueuedActors {
-class HandleManager;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -752,28 +716,7 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
-
-// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 // src: RTTI (Actor: its TESObjectREFR base is at 0; its own members are not used here)
 class Actor : public TESObjectREFR

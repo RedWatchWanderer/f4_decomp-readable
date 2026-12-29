@@ -20,6 +20,8 @@
 #include "BSTSmartPointer_BSPathingCell_BSTSmartPointerIntrusiveRefCount.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "NiPointer.h"
+#include "IMovementInterface.h"
 
 class TESObjectCELL;
 class ActorMover;
@@ -27,18 +29,6 @@ class BSNavmesh;
 class BSNavmeshInfo;
 class Actor;
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { Release(m_pObject); }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-protected:
-    void Release(T* apObject) { if (apObject) apObject->DecRefCount(); }
-    T* m_pObject;
-};
 
 // Q14: a 16-byte aligned point whose SIMD results are written with the store intrinsic
 struct __declspec(align(16)) AlignedPoint3A : public NiPoint3A
@@ -246,11 +236,6 @@ public:
 
 class MovementControllerNPC;
 
-class IMovementInterface
-{
-public:
-    virtual ~IMovementInterface();
-};
 
 class IMovementSetWarp : public IMovementInterface
 {

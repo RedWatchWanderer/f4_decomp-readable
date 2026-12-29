@@ -12,6 +12,7 @@
 #include "NiRefObject.h"
 #include <new>
 #include "BSTArray_inst.h"
+#include "NiAVObject.h"
 
 // @f4 0x14026bb10
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -26,8 +27,6 @@ namespace ns_NVFlex_Simulation_addRigid {
 
 
 class TESObjectCELL;
-class NiAVObject : public NiRefObject {
-};
 
 class PlayerCharacter {
 public:

@@ -1,8 +1,9 @@
 #include "BSPointerHandle.h"
 #include "BSTArray.h"
 #include "TESObjectREFR.h"
+#include "NiAVObject.h"
+#include "shared/AlwaysMatchFunctor.h"
 
-class NiAVObject;
 // Set3D is the virtual call at slot 136, after the form and reference methods.
 struct ReferenceVTable {
     void (*formAndReferenceMethods[136])();
@@ -136,7 +137,6 @@ template <class Value> struct CellMap {
         return exists;
     }
 };
-struct AlwaysMatchFunctor {};
 // ConditionalRemoveAt takes the task table, the hash and a reference to the cell key.
 extern bool BSTScatterTableKernel_ConditionalRemoveAt_QueuedPromoteLargeReferencesTask(CellMap<TaskPtr>::Kernel *, CellMap<TaskPtr>::Entry *, unsigned, const unsigned &,
                           AlwaysMatchFunctor &);

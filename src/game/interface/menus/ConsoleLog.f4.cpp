@@ -5,11 +5,11 @@
 #include "BSSpinLock.h"
 #include <string.h>
 #include <memory>
+#include "BSFixedString.h"
+#include "shared/DynamicMemoryManagementPol.h"
 
 // @f4 0x141262f50
 namespace ns_ConsoleLog_AddString {
-class BSFixedString;
-class DynamicMemoryManagementPol;
 
 template <class T, int N, class Pol> class BSStringT {
 public:

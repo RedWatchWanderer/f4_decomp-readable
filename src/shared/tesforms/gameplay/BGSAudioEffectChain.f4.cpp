@@ -5,6 +5,9 @@
 #include "Setting.h"
 #include "shared/BSIAudioEffectChain.h"
 #include "shared/FormFactoryBase.h"
+#include "shared/BSIAudioEffectParameters.h"
+#include "TESForm.h"
+#include "MemoryManager.h"
 
 // @f4 0x1402c9b80
 namespace ns_BGSAudioEffectChain_dtor {
@@ -30,19 +33,7 @@ public:
     BSTArrayBase base;
 };
 
-class BSIAudioEffectParameters;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitializeData();
-    virtual void ClearData();
-
-    char formState[0x18];
-};
 
 class BGSAudioEffectChain : public TESForm, public BSIAudioEffectChain
 {
@@ -656,7 +647,6 @@ template void ConcreteFormFactory<BGSAudioEffectChain, 149>::ConcreteObjectFormF
 
 // @f4 0x1402cad80
 namespace ns_ConcreteFormFactory_BGSAudioEffectChain_149_Create {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
@@ -679,7 +669,6 @@ public:
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 extern void BSTArrayBase_ctor(BSTArrayBase*);
 extern void TESForm_InitializeData(TESForm*);
-class BSIAudioEffectParameters;
 
 template<class T, class Allocator> class BSTArray {
     Allocator allocator;
@@ -691,10 +680,6 @@ public:
     }
 };
 
-class __declspec(novtable) BSIAudioEffectChain {
-public:
-    virtual ~BSIAudioEffectChain();
-};
 class BGSAudioEffectChain : public TESForm, public BSIAudioEffectChain {
     BSTArray<BSIAudioEffectParameters*, BSTArrayHeapAllocator> EffectA;
 public:

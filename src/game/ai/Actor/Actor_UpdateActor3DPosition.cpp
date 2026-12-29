@@ -12,6 +12,7 @@
 #include "BSExtraData.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "stddef.h"
+#include "NiPointer.h"
 
 class NiNode;
 class BSFadeNode;
@@ -21,7 +22,6 @@ class PlayerCharacter;
 class TESObjectCELL;
 class TESObjectREFR;
 struct LOADED_REF_DATA;
-template <class T> class NiPointer;
 template <class T, template <class> class T1> class BSTSmartPointer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
@@ -117,15 +117,6 @@ public:
     virtual BSFadeNode* GetAsBSFadeNode();   // slot 6: returns this
 };
 
-// NiPointer<T>: the engine's smart pointer over a referenced object; the global pPlayer is one (its pointer at 0).
-// src: PC_PDB_2019 (the layout; only the access this function needs)
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;   // 0x0
-};
 
 class PlayerCharacter
 {

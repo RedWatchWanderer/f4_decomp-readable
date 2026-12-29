@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <new>
 #include "BSTArray.h"
+#include "MemoryManager.h"
 
 // @f4 0x140c35e90
 namespace ns_PipboyQuestData_GenerateStandardQuest {
@@ -43,10 +44,6 @@ public:
   char elementsAndTracking[0x80-sizeof(PipboyValue)];
 };
 
-struct MemoryManager {
-  void *Allocate(unsigned __int64 size, unsigned alignment, bool aligned);
-  void Deallocate(void *mem, bool aligned);
-};
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;

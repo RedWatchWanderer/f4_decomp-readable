@@ -7,6 +7,10 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include "shared/RefBase.h"
+#include "NiRefObject.h"
+#include "NiPointer.h"
+#include "TESForm.h"
+#include "shared/IFormFactory.h"
 
 // @f4 0x1402ef740
 namespace ns_BGSLensFlare_ctor {
@@ -82,37 +86,12 @@ BGSLensFlare::BGSLensFlare()
 
 // @f4 0x1402ef7a0
 namespace ns_BGSLensFlare_dtor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-        return count;
-    }
-    volatile long m_refCount;
-};
 
 class BSLensFlareSpriteRenderData : public NiRefObject {
 public:
     uint64_t unk10;
 };
 
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer() throw()
-    {
-        if (m_object) {
-            m_object->DecRefCount();
-        }
-    }
-    T* m_object;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -138,13 +117,6 @@ public:
     }
 };
 
-class TESForm {
-public:
-    virtual ~TESForm() throw();
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
 
 class BSLensFlareRenderData {
 public:
@@ -171,34 +143,7 @@ namespace ns_BGSLensFlare_ClearData {
 // addr: 0x1402efbb0
 // src: RTTI (BGSLensFlare, virtual slot 8 ClearData)
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    long DecRefCount() throw()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0)
-            DeleteThis();
-        return count;
-    }
-
-    volatile long m_uiRefCount;
-};
-
-template <class T>
-struct NiPointer
-{
-    ~NiPointer() throw()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 struct SpriteArray : BSTArrayHeapAllocator, BSTArrayBase
 {
@@ -383,26 +328,8 @@ void ScrapArr::BSTArray_dtor_BSLensFlareSpriteRenderData() {
 
 // @f4 0x1402efe20
 namespace ns_ConcreteFormFactory_BGSLensFlare_155_dtor {
-class TESForm;
 class BGSLensFlare;
 
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);

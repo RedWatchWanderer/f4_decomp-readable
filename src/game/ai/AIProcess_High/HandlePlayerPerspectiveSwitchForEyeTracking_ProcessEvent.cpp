@@ -1,5 +1,9 @@
 #include "Actor.h"
 #include "BSFixedString.h"
+#include "shared/HandleManager.h"
+#include "AIProcess.h"
+#include "BSFaceGenAnimationData.h"
+#include "NiPoint2.h"
 template <class T> class NiPointer {
 public:
   NiPointer() : m_pObject(0) {}
@@ -34,7 +38,6 @@ struct HandleEntry {
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(
@@ -65,12 +68,6 @@ struct HighProcessData {
   char processState[0x26c];
   unsigned uiEyeTrackHandle;
 };
-class AIProcess {
-public:
-  void *pMiddleLow;
-  void *pMiddleHigh;
-  HighProcessData *pHigh;
-};
 class BGSHeadPart {
 public:
   char headPartData[0x170];
@@ -92,8 +89,6 @@ struct ReferenceMethods {
         ->get3D(actor, firstPerson);
   }
 };
-class BSFaceGenAnimationData;
-class NiPoint2;
 class TESNPC;
 extern void EyeTrackingService_RemoveEyeTarget(unsigned &, NiPoint2 *) throw();
 extern BSFaceGenAnimationData *AIProcess_GetFaceAnimationData(AIProcess *, Actor &) throw();

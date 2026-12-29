@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <windows.h>
+#include "shared/BSEventFlag.h"
 
 // @f4 0x141b83bb0
 namespace ns_BSResource_LooseFileLocation_CreateStreamFromNames {
@@ -806,7 +807,6 @@ namespace ns_BSResource_LooseFileAsyncStream_DoOpen {
 
 // Stand-in declarations for the types this function needs; include/ does not define them yet.
 
-class BSEventFlag;
 
 namespace BSResource
 {

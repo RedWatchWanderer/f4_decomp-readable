@@ -5,6 +5,8 @@
 #include "shared/ConstructedObject.h"
 #include "shared/RCntPtr.h"
 #include "shared/ScaleformHeap.h"
+#include "shared/RefCounted.h"
+#include "shared/CheckResult.h"
 
 // @f4 0x1422abaa0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_vec_Vector_double_ulong {
@@ -7086,7 +7088,6 @@ void Scaleform_GFx_AS3_Value_Pick_Vector_uint(Scaleform::GFx::AS3::Value* self, 
 namespace ns_Scaleform_GFx_AS3_VectorBase_double_Pop_double {
 struct Object;
 struct PtrArray;
-struct RefCounted;
 struct Variant;
 
 struct RefNode {
@@ -7726,7 +7727,6 @@ template void VectorBase<double>::Shift<double>(double& result);
 // @f4 0x1422b3e40
 namespace ns_Scaleform_GFx_AS3_VectorBase_Shift_Ptr {
 struct Object;
-struct RefCounted;
 struct Variant;
 
 struct Counted {
@@ -8484,8 +8484,6 @@ struct UnboxArgV1_2b8ac0 {
     UnboxArgV1_2b8ac0(VM& vm_, Value& result_, unsigned int argc_, Value const* argv_, DefArgs1 const& da);
 };
 
-struct CheckResult {
-};
 
 CheckResult Scaleform_GFx_AS3_Value_Convert2UInt32(Value const* self, CheckResult* result, unsigned long* out);
 

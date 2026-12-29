@@ -2,10 +2,10 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <new>
+#include "NiAVObject.h"
+#include "AIProcess.h"
 
-class NiAVObject;
 class ExtraDataList;
-class AIProcess;
 class UI;
 class BSInputEnableManager;
 struct ObjectRefHandle {

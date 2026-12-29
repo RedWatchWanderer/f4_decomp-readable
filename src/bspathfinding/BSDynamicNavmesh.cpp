@@ -25,6 +25,9 @@
 #include "shared/RefCountedBlock.h"
 #include "shared/SavedContext.h"
 #include "shared/TESChildCell.h"
+#include "NiPointer.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
 
 // @f4 0x1424d6bb0
 namespace ns_DynamicNavmesh_Shutdown {
@@ -489,10 +492,6 @@ private:
 
 class BSNavmeshObstacleData;
 
-template <class T>
-class NiPointer {
-    T* pointer;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -2623,17 +2622,6 @@ unsigned int BSTArray_Add_InjectedNavmeshRecord(Object* apThis, Arg1* apArg1)
 
 // @f4 0x1424e47c0
 namespace ns_BSTArray_Add_InjectNewNavmeshes {
-// The allocator a scratch array takes its blocks from: block, count and capacity, then two more words.
-// src: RTTI (the symbol map names the vtable of BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
-class BSScrapArrayAllocator
-{
-public:
-    void* data;         // 0x00
-    uint32_t count;     // 0x08
-    uint32_t unk0C;     // 0x0C
-    uint32_t capacity;  // 0x10
-    uint32_t unk14;     // 0x14
-};
 
 // An array of 8-byte items grown on demand; the element count lives in its base.
 class ItemArray : public BSScrapArrayAllocator
@@ -2653,14 +2641,6 @@ uint32_t BSTArray_Add_InjectNewNavmeshes(ItemArray* array)
 
 // @f4 0x1424e4800
 namespace ns_BSTArray_DynamicNavmesh_NavmeshPartition_BSScrapArrayAllocator_Add {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -4170,7 +4150,6 @@ struct AxisAlignedBoundingBox { NiPoint3 min, max; };
 }
 class NavMesh;
 class BSNavmeshObstacleData;
-template<class T> struct NiPointer { T* ptr; };
 class DynamicNavmesh {
 public:
     struct OperationRecord {
@@ -4359,7 +4338,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& aCRC, unsigned int auiData, unsigned int auiSeed);
 } // namespace BSCRC32
 
-struct BSTScatterTableDefaultKVStorage {};
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy {
@@ -4370,12 +4348,6 @@ struct BSTScatterTableDefaultHashPolicy {
     }
 };
 
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry {
-    Key key;
-    Value value;
-    BSTScatterTableEntry* pNext;
-};
 
 template <class Entry>
 class BSTScatterTableScrapAllocator {
@@ -4513,22 +4485,6 @@ bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t c
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
 
 
-// A counted reference to an object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : object(0) {}
-
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 // src: PC_PDB_2019 (class name)
 class BSNavmeshObstacleData : public NiRefObject

@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "hknpSolverInfo.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141997c10
 namespace ns_hkMath_quadReciprocalSquareRoot_hknpMxContactJacobianUtil {
@@ -27,8 +28,6 @@ __m128 hkMath_quadReciprocalSquareRoot_hknpMxContactJacobianUtil(const __m128& r
 
 // @f4 0x141997c40
 namespace ns_hkHalf8Util_unpackInterleaved_hknpMxContactJacobianUtil {
-class hkVector4f { public: __m128 m_quad; };
-class hkIntVector { public: __m128i m_quad; };
 
 // addr: 0x141997c40
 // src: reasoned from instruction sequence matching
@@ -201,13 +200,7 @@ namespace ns_hknpMxContactJacobianUtil_scaleAngularPart {
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #define HK_SIMDFLOAT32_MEMBER_COMPARISONS
 
-class hknpManifoldCollisionCache;
 
-// Handle of a body in the physics world (hkHandle<unsigned int, 2147483647, ...>).
-struct hknpBodyId
-{
-    unsigned int m_value;
-};
 
 namespace hknpContactJacobianTypes
 {
@@ -373,30 +366,13 @@ namespace hkBlockStreamBase {
 namespace hkBlockStreamBase {
 	class Stream;
 }
-struct hkPackedUnitVector8;
 namespace hkcdGsk {
 	struct Cache;
 }
-struct hknpBodyId;
 struct hknpBodyIdBaseDiscriminant;
-class hknpBodyQuality;
-struct hknpCollisionCache;
-struct hknpCollisionCacheType;
-struct hknpCollisionFlags;
 struct hknpContactFrictionJacobian;
 struct hknpContactJacobianTypes;
-struct hknpGskCollisionCache;
-struct hknpManifoldCollisionCache;
-struct hknpManifoldSolverInfo;
-struct hknpMaterialId;
 struct hknpMaterialIdBaseDiscriminant;
-struct hknpCollisionFlags : public hkFlags<void,int>
-{
-};
-struct hkPackedUnitVector8
-{
-	unsigned int m_packed;
-};
 namespace hkcdGsk {
 	struct Cache
 	{
@@ -404,71 +380,6 @@ namespace hkcdGsk {
 		unsigned char m_dimAb;
 	};
 }
-struct hknpBodyId : public hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>
-{
-	hknpBodyId() {}
-	explicit hknpBodyId(int value) : hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>(value) {}
-	hknpBodyId(const hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>& handle) : hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>(handle) {}
-};
-class hknpBodyQuality
-{
-public:
-	enum FlagsEnum {};
-	int m_priority;
-	hkFlags<hknpBodyQuality::FlagsEnum,unsigned int> m_supportedFlags;
-	hkFlags<hknpBodyQuality::FlagsEnum,unsigned int> m_requestedFlags;
-	float m_contactCachingRelativeMovementThreshold;
-};
-struct hknpCollisionCacheType
-{
-	enum Enum {};
-};
-struct hknpCollisionCache
-{
-	hknpBodyId m_bodyA;
-	hknpBodyId m_bodyB;
-	hkEnum<hknpCollisionCacheType::Enum,unsigned char> m_type;
-	unsigned char m_sizeDiv16;
-	__declspec(align(2)) unsigned char m_scratch[0x2];
-	unsigned short m_linearTim;
-	hkFlags<hknpBodyQuality::FlagsEnum,unsigned short> m_qualityFlagsOrTriggerFlags;
-};
-struct hknpMaterialId : public hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>
-{
-	hknpMaterialId() {}
-	explicit hknpMaterialId(int value) : hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>(value) {}
-	hknpMaterialId(const hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>& handle) : hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>(handle) {}
-};
-struct hknpGskCollisionCache : public hknpCollisionCache
-{
-	hkcdGsk::Cache m_gskCache;
-	unsigned char m_propertyKeysUsed;
-	hknpMaterialId m_shapeBmaterialId;
-	unsigned int m_propertyOffsets;
-	hkPackedUnitVector8 m_separatingNormal;
-};
-struct hknpManifoldSolverInfo
-{
-	enum FlagsEnum {};
-	hkHalf m_frictionRhsMultiplier;
-	unsigned char m_manifoldIndex;
-	hkFlags<hknpManifoldSolverInfo::FlagsEnum,unsigned char> m_flags;
-};
-struct hknpManifoldCollisionCache : public hknpGskCollisionCache
-{
-	hknpManifoldSolverInfo m_manifoldSolverInfo;
-	hknpCollisionFlags m_collisionFlags;
-	hkBlockStreamBase::Block* m_contactJacobianBlock;
-	unsigned short m_contactJacobianOffset;
-	hkHalf m_friction;
-	hkHalf m_staticFrictionExtra;
-	hkHalf m_restitution;
-	hkHalf m_maxImpulse;
-	unsigned char m_fractionOfClippedImpulseToApply;
-	unsigned char m_numContactPoints;
-	__declspec(align(4)) unsigned char m_scratch2[0x4];
-	hkVector4f m_integratedFrictionRhs;
-};
 struct hknpBodyIdBaseDiscriminant
 {
 };
@@ -604,7 +515,6 @@ namespace ns_hknpMxContactJacobianUtil_calculateContactPointsPosition {
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #define HK_SIMDFLOAT32_MEMBER_COMPARISONS
 
-class hknpManifoldCollisionCache;
 
 namespace hknpContactJacobianTypes
 {
@@ -651,22 +561,7 @@ struct hknpMxContactJacobianBase
     hknpContactJacobianTypes::ContactPointData<M> m_contactPointData[4];
 };
 
-class hknpMotion
-{
-public:
-    hkVector4f m_centerOfMassAndMassFactor;
-    hkQuaternionf m_orientation;
-};
 
-struct hkcdManifold4
-{
-    int m_numPoints;
-    float m_minimumDistance;
-    hkVector4f m_normal;
-    hkVector4f m_weldNormal;
-    __declspec(align(16)) float m_distances[4];
-    hkVector4f m_positions[4];
-};
 
 namespace hknpMxContactJacobianUtil
 {

@@ -507,19 +507,7 @@ __m128d twoAsin(const __m128d& xx)
 
 // @f4 0x141aacfd0
 namespace ns_hkQuaterniond_setAxisAngle_double {
-class hkSimdDouble64
-{
-public:
-    void setFromFloat(const double& x) { m_real = _mm_load1_pd(&x); }
 
-    __m128d m_real;
-};
-
-class hkVector4d
-{
-public:
-    __m128d m_quad[2];
-};
 
 class hkQuaterniond
 {
@@ -672,28 +660,8 @@ void setQuaternionAxisAngle(hkQuaterniond& rotation, hkVector4dParameter axis, h
 
 // @f4 0x141aad310
 namespace ns_hkQuaterniond_setFromEulerAngles_double {
-class hkSimdDouble64
-{
-public:
-    explicit hkSimdDouble64(double value)
-    {
-        m_real = _mm_load1_pd(&value);
-    }
 
-    __m128d m_real;
-};
 
-struct hkQuadDouble64
-{
-    __m128d xy;
-    __m128d zw;
-};
-
-class hkVector4d
-{
-public:
-    hkQuadDouble64 m_quad;
-};
 
 class hkQuaterniond
 {
@@ -1050,9 +1018,6 @@ extern const __declspec(align(16)) double hkMath_hkSse_D_cosCoeff5[2];
 
 #define K(n) (*(const __m128d *)n)
 
-struct hkSimdDouble64 {
-    __m128d m_real;
-};
 
 template <typename T> struct hkVector4UtilImpl;
 

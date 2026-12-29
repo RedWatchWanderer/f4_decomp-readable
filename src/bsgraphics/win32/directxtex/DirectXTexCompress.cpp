@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <string.h>
 #include <windows.h>
+#include "shared/TexMetadata.h"
 
 // @f4 0x141d544f0
 namespace ns_DirectX_Compress_DirectXTexCompress {
@@ -34,17 +35,6 @@ struct Image
     uint8_t*    pixels;
 };
 
-struct TexMetadata
-{
-    size_t      width;
-    size_t      height;
-    size_t      depth;
-    size_t      arraySize;
-    size_t      mipLevels;
-    uint32_t    miscFlags;
-    DXGI_FORMAT format;
-    uint32_t    dimension;
-};
 
 struct ScratchImage
 {
@@ -156,17 +146,6 @@ struct Image
     uint8_t*    pixels;
 };
 
-struct TexMetadata
-{
-    size_t      width;
-    size_t      height;
-    size_t      depth;
-    size_t      arraySize;
-    size_t      mipLevels;
-    uint32_t    miscFlags;
-    DXGI_FORMAT format;
-    uint32_t    dimension;
-};
 
 struct ScratchImage
 {
@@ -300,17 +279,6 @@ struct Image
     uint8_t*    pixels;
 };
 
-struct TexMetadata
-{
-    size_t      width;
-    size_t      height;
-    size_t      depth;
-    size_t      arraySize;
-    size_t      mipLevels;
-    uint32_t    miscFlags;
-    DXGI_FORMAT format;
-    uint32_t    dimension;
-};
 
 struct ScratchImage
 {
@@ -411,17 +379,6 @@ struct Image
     uint8_t*    pixels;
 };
 
-struct TexMetadata
-{
-    size_t      width;
-    size_t      height;
-    size_t      depth;
-    size_t      arraySize;
-    size_t      mipLevels;
-    uint32_t    miscFlags;
-    DXGI_FORMAT format;
-    uint32_t    dimension;
-};
 
 struct ScratchImage
 {

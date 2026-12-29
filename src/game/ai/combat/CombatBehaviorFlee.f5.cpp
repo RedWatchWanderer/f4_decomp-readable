@@ -11,6 +11,13 @@
 #include "AITimer.h"
 #include <type_traits>
 #include "Setting.h"
+#include "shared/CombatPathDestinationNone.h"
+#include "BSHandleRefObject.h"
+#include "shared/HandleManager.h"
+#include "BSPointerHandle.h"
+#include "TESForm.h"
+#include "shared/CombatBehaviorAction.h"
+#include "shared/CombatBehaviorContextChild.h"
 
 // @f4 0x14113c060
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -199,7 +206,6 @@ struct CombatPathingGoalPolicyFlee : CombatPathingGoalPolicy {
   CombatPathingGoalPolicyFlee(const NiPoint3 &target, float distance)
       : TargetLocation(target), fFleeDistance(distance) {}
 };
-struct CombatPathDestinationNone {};
 typedef CombatPathRequestGeneric<CombatPathingGoalPolicyFlee> FleeRequest;
 extern CombatPath *CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFlee(Actor *, const FleeRequest &,
                                  const CombatPathDestinationNone &,
@@ -298,27 +304,11 @@ void CombatBehaviorFlee::Enter() {
 // @f4 0x14113c7d0
 namespace ns_CombatBehaviorHide_Update {
 
-// The handled objects keep the free-list bits of their handle in the low bits of the count.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    unsigned int DecRefCount()
-    {
-        const unsigned int uiCount =
-            static_cast<unsigned int>(_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-        if ((uiCount & 0x3ff) == 0)
-            DeleteThis();
-        return uiCount;
-    }
-};
 
-class HandleManager;
 
 template <unsigned int FREE_LIST_BITS, unsigned int AGE_SHIFT>
 class BSUntypedPointerHandle;
 
-template <class T, class H>
-class BSPointerHandle;
 
 template <class T, class M>
 class BSPointerHandleManagerInterface;
@@ -375,18 +365,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle() { }
-    BSPointerHandle(const BSPointerHandle& arHandle) : H(arHandle) { }
-    BSPointerHandle& operator=(const BSPointerHandle& arHandle)
-    {
-        H::operator=(arHandle);
-        return *this;
-    }
-};
 
 class Actor;
 class TESObjectREFR;
@@ -431,18 +409,6 @@ public:
     }
 };
 
-// src: modding community form layout
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void* pSourceFiles;
-    unsigned int uiFormFlags;
-    unsigned int uiFormID;
-    unsigned short usInGameFormFlags;
-    unsigned char ucFormType;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -494,7 +460,6 @@ public:
     float fTimeStamp;
 };
 
-class NiPoint3;
 
 class CombatState
 {
@@ -642,12 +607,7 @@ public:
     }
 };
 
-class CombatBehaviorAction;
 
-template <class TContext, class TAction>
-class CombatBehaviorContextChild
-{
-};
 
 template <class TContext>
 class CombatBehaviorContextAction : public CombatBehaviorContextChild<TContext, CombatBehaviorAction>

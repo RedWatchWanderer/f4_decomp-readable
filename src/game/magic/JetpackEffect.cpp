@@ -9,6 +9,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140c60640
 namespace ns_JetpackEffect_lambda_3917b636_operator_call {
@@ -96,10 +97,6 @@ void* JetpackEffect_ctor(Object* apArg1)
 
 // @f4 0x140c60760
 namespace ns_JetpackEffect_Instantiate {
-// The engine's heap.  src: reasoned name
-struct MemoryManager {
-    char unknown000[1];
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -208,7 +205,6 @@ public:
     ~BSFixedString() throw();
 };
 class BGSAction;
-class TESObjectREFR;
 
 class ActionInput {
 public:
@@ -265,10 +261,6 @@ public:
         : BGSActionData(priority, source, action, target, data) {}
 };
 
-class TESObjectREFR {
-public:
-    virtual ~TESObjectREFR();
-};
 class bhkCharacterController;
 class Actor : public TESObjectREFR {
 public:

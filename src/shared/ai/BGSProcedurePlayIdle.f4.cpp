@@ -7,6 +7,11 @@
 #include <new>
 #include "shared/BGSTypedItem.h"
 #include "shared/IProcedureTreeExecState.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "BSTEventSink.h"
+#include "TESObjectREFR.h"
+#include "NiPointer.h"
 
 // @f4 0x1400132d0
 namespace ns_BGSProcedurePlayIdleExecState_SaveGame {
@@ -79,10 +84,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -95,9 +96,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -182,12 +180,6 @@ class TESIdleForm : public TESForm {
 
 struct TESPickNewIdleEvent;
 
-// Event sink interface.  src: RTTI
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 // The running state of a PlayIdle procedure.  src: PC_PDB_2019 BGSProcedurePlayIdleExecState
 class BGSProcedurePlayIdleExecState : public BGSTypedItem<BGSProcedurePlayIdleExecState, IProcedureTreeExecState>,
@@ -213,7 +205,6 @@ void BGSProcedurePlayIdleExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer
 // @f4 0x140013bf0
 namespace ns_BGSActionData_ctor_BGSProcedurePlayIdle {
 class BGSAction;
-class TESObjectREFR;
 class BSFixedString
 {
 public:
@@ -267,7 +258,6 @@ BGSActionData::BGSActionData() : ActionInput(kDefault, 0, 0, 0, Data()), uiFlags
 
 // @f4 0x140013c70
 namespace ns_BGSActionData_ctor_ActionInput {
-class TESObjectREFR;
 class BGSAction;
 class TESIdleForm;
 
@@ -404,14 +394,7 @@ public:
     const char* pString;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
-class TESObjectREFR;
 class BGSAction;
 class TESIdleForm;
 
@@ -496,14 +479,7 @@ public:
     const char* pString;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
-class TESObjectREFR;
 class BGSAction;
 class TESIdleForm;
 

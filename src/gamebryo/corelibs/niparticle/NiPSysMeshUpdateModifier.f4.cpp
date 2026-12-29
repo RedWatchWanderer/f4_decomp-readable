@@ -7,6 +7,10 @@
 #include "NiPoint3.h"
 #include <stddef.h>
 #include "shared/NiTNewInterface.h"
+#include "NiObject.h"
+#include "NiAVObject.h"
+#include "shared/BSStreamHeader.h"
+#include "NiPointer.h"
 
 // @f4 0x141c65420
 namespace ns_NiPSysMeshUpdateModifier_CopyMembers {
@@ -155,17 +159,7 @@ public:
     T* m_pObject;
 };
 
-// src: RTTI (NiObject)
-class NiObject : public NiRefObject {
-};
-// src: RTTI (NiAVObject)
-class NiAVObject : public NiObject {
-};
 
-// src: RTTI (NiTNewInterface)
-template <class T>
-class NiTNewInterface {
-};
 
 // src: PDB 1.10.155 (NiTArray: m_pBase, m_usMaxSize, m_usSize, m_usESize, m_usGrowBy and the methods SetSize, SetAt, AddFirstEmpty; bodies are the library's usual ones)
 template <class T, class Interface>
@@ -219,11 +213,6 @@ template <class T>
 class NiTObjectArray : public NiTArray<T, NiTNewInterface<T> > {
 };
 
-// src: PDB 1.10.155 (BSStreamHeader: uiVersion first; size 0x1c8)
-struct BSStreamHeader {
-    unsigned int uiVersion;
-    unsigned char unknown004[0x1c4];
-};
 
 // src: PDB 1.10.155 (NiStream: m_BSStreamHeader at +0x8)
 class NiStream {
@@ -350,8 +339,6 @@ protected:
     bool m_bActive;
 };
 
-class NiAVObject;
-template<class T> class NiPointer { T* m_pObject; };
 
 template<class T> class NiTNewInterface
 {
@@ -488,7 +475,6 @@ class NiNode;
 class BSFadeNode;
 class BSDynamicTriShape;
 class BSFadeNode;
-class BSFixedString;
 class BSGeometry;
 class BSLines;
 class BSMultiBoundNode;
@@ -719,57 +705,7 @@ void NiPSysMeshUpdateModifier::Initialize(NiPSysData *pkData,
 
 // @f4 0x141c66080
 namespace ns_NiMeshPSysData_RemoveFromPool {
-// The scene graph object (only its reference count, from NiRefObject, is used here).
-class NiAVObject : public NiRefObject
-{
-};
 
-// The engine's intrusive smart pointer (Gamebryo's NiPointer; only what this function uses).
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arOther) : m_pObject(arOther.m_pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& arOther)
-    {
-        if (m_pObject != arOther.m_pObject)
-        {
-            T* pOld = m_pObject;
-            T* pNew = arOther.m_pObject;
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            T* pOld = m_pObject;
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 template <class T, class TAlloc>
 class NiTArray

@@ -37,11 +37,6 @@ struct hkbBindable : public hkReferencedObject
     bool m_hasEnableChanges;             // 29
 };
 
-struct hkStringPtr
-{
-    hkStringPtr() { hkStringPtr_ctor(this); }
-    const char* m_stringAndFlag;
-};
 
 struct hkbNodeVtbl
 {
@@ -233,52 +228,11 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-// The allocator of Havok's containers: the heap allocator.
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
-// The key operations of hkMapBase.
-template <class KEY>
-struct hkMapOperations {};
 
-// An open-addressing hash map of 64-bit keys and values.
-template <class KEY, class VAL, class OPS = hkMapOperations<KEY> >
-class hkMapBase {
-public:
-    unsigned int insert(hkMemoryAllocator& alloc, KEY key, VAL val);
-};
 
-// A map of pointer-sized keys and values on top of hkMapBase.
-template <class KEY, class VAL, class ALLOCATOR>
-class hkPointerMap {
-public:
-    void insert(KEY key, VAL val)
-    {
-        m_map.insert(ALLOCATOR::get(), (unsigned __int64)key, (unsigned __int64)val);
-    }
 
-    hkMapBase<unsigned __int64, unsigned __int64> m_map;
-};
 
-// The base of Havok's reference-counted objects.
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-
-    unsigned int m_memSizeAndRefCount;
-};
-
-// A growable array of T allocated through ALLOCATOR.
-template <class T, class ALLOCATOR>
-struct hkArray {
-    T& operator[](int i) { return m_data[i]; }
-    int getSize() const { return m_size; }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 // The bindings of a node's members to behavior variables.
 class hkbVariableBindingSet : public hkReferencedObject {
@@ -406,48 +360,11 @@ void hkAllocateChunk_void(uint32_t argument1)
 namespace ns_hkbNode_BoundVariablesCollector_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(uintptr_t)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    uint32_t m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {

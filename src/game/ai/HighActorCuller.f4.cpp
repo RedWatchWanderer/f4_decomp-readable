@@ -5,6 +5,10 @@
 #include "BSTArray.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "MemoryManager.h"
+#include "shared/NiFrustum.h"
+#include "shared/HandleManager.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e92c00
 namespace ns_HighActorCuller_dtor {
@@ -95,7 +99,6 @@ HighActorCuller::~HighActorCuller()
 
 // @f4 0x140e92d30
 namespace ns_HighActorCuller_Init {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned int *);
@@ -161,10 +164,6 @@ public:
   int CullingMode;
   float fLastAccumTime;
 };
-class NiFrustum {
-  float planes[6];
-  bool orthographic;
-};
 class NiCamera {
 public:
   char sceneAndTransform[352];
@@ -210,7 +209,6 @@ void HighActorCuller::Init(NiCamera *apCamera) {
 
 // @f4 0x140e93480
 namespace ns_HighActorCuller_lambda_264b3742_operator_call {
-class HandleManager;
 
 // src: PC_PDB_2019 (BSContainer::ForEachResult, the answer of a for-each callback)
 // src: reasoned name (the enumerators: 1 lets the walk go on)
@@ -239,24 +237,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -352,7 +332,6 @@ BSContainer::ForEachResult HighActorCullerEditorDeadLambda::operator()(const uin
 
 // @f4 0x140e93520
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_264b3742 {
-class HandleManager;
 
 // src: PC_PDB_2019 (BSContainer::ForEachResult, the answer of a for-each callback)
 // src: reasoned name (the enumerators: 1 lets the walk go on)
@@ -381,24 +360,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
 class TESObjectREFR : public TESForm, public BSHandleRefObject

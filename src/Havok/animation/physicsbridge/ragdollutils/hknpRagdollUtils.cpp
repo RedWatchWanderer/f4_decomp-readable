@@ -12,6 +12,7 @@
 #include "shared/HashSlot.h"
 #include "shared/HkReferencedObject.h"
 #include "shared/ValueBuffer.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1419c3420
 namespace ns_hknpRagdollUtils_matchBoneToBody {
@@ -27,13 +28,11 @@ struct hkResult {
     hkResult(int e = 0) : m_enum(e) {}
 };
 
-class hkMemoryAllocator {};
 
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
 
-class hkContainerHeapAllocator {};
 
 template <typename T, typename Alloc = hkContainerHeapAllocator>
 class hkArray {
@@ -43,13 +42,6 @@ public:
     int m_capacityAndFlags;
 };
 
-class hkStringPtr {
-public:
-    const char* m_stringAndFlag;
-    __forceinline const char* cString() const {
-        return (const char*)((unsigned long long)m_stringAndFlag & ~1ULL);
-    }
-};
 
 struct hkaBone {
     hkStringPtr m_name;
@@ -243,29 +235,7 @@ void hknpRagdollUtils_optimizeInertias(void* obj, float value)
 
 // @f4 0x1419c3740
 namespace ns_hknpRagdollUtils_setCollisionLayer {
-// src: Havok SDK (hknpBodyId: a 32-bit handle, 0x7fffffff = invalid)
-struct hknpBodyId
-{
-    hknpBodyId() {}
-    explicit hknpBodyId(unsigned int i) : m_serialAndIndex(i) {}
 
-    static hknpBodyId invalid() { return hknpBodyId(0x7fffffff); }
-    bool isValid() const { return m_serialAndIndex != 0x7fffffff; }
-
-    unsigned int m_serialAndIndex;
-};
-
-template <class T>
-struct hkArray
-{
-    T& operator[](int i) { return m_data[i]; }
-    const T& operator[](int i) const { return m_data[i]; }
-    int getSize() const { return m_size; }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkaSkeleton
 {
@@ -480,7 +450,6 @@ namespace ns_hknpRagdollUtils_optimizeInertiaOfConstraintTreeRecursive {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 struct hknpMotionIdDiscriminant;
-struct hknpMotionId : hkHandle<hkUint32, 0x7fffffff, hknpMotionIdDiscriminant> {};
 // layout read off the listing (stride 0x60): the motion id at +0x0c, the body flags at +0x18
 class hknpBodyCinfo {
 public:
@@ -962,13 +931,10 @@ public:
 };
 extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-struct hkResult { hkResult() {} hkResult(int e) : m_enum(e) {} int m_enum; };
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
     static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
 };
-struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };   // hkContainerTempAllocator::s_alloc
-struct hkContainerTempAllocator { static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; } };
 template <typename T>
 class hkArrayBase {
 public:
@@ -978,20 +944,6 @@ public:
     T* m_data;
     int m_size;
     int m_capacityAndFlags;
-};
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T> {
-public:
-    ~hkArray() {
-        this->m_size = 0;
-        releaseMemory();
-    }
-    void releaseMemory() {
-        if ((this->m_capacityAndFlags & hkArrayBase<T>::DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get().bufFree(this->m_data, this->getCapacity() * sizeof(T));
-        this->m_data = 0;
-        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-    }
 };
 
 
@@ -1066,7 +1018,6 @@ Object* hkArrayBase_hkaBone_expandOne(EntryArray* array, void* lock)
 
 // @f4 0x1419c46f0
 namespace ns_hkArrayBase_hknpRagdollUtils_ConstraintTreeNode_pushBack {
-class hkMemoryAllocator;
 
 // src: PC_PDB_2019 (hkArrayUtil::_reserveMore)
 struct hkArrayUtil
@@ -1111,43 +1062,7 @@ template void hkArrayBase<void*>::_pushBack(hkMemoryAllocator& alloc, void* cons
 
 // @f4 0x1419c4740
 namespace ns_hkArrayBase_hknpConstraintCinfo_pushBack {
-class hkMemoryAllocator;
-struct hkArrayUtil {
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int elemSize);
-};
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    void addReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long lOld, lNew;
-            do {
-                lOld = m_refCountWord;
-                lNew = (((lOld + 1) ^ lOld) & 0xffff) ^ lOld;
-            } while (_InterlockedCompareExchange(&m_refCountWord, lNew, lOld) != lOld);
-        }
-    }
-    union {
-        mutable volatile long m_refCountWord;
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-    };
-};
-template <class T>
-class hkRefPtr {
-public:
-    hkRefPtr(const hkRefPtr& rp) {
-        if (rp.m_pntr)
-            rp.m_pntr->addReference();
-        m_pntr = rp.m_pntr;
-    }
-    T* m_pntr;
-};
 class hkpConstraintData : public hkReferencedObject {};
-struct hknpBodyId { hknpBodyId(const hknpBodyId& o) : m_serialAndIndex(o.m_serialAndIndex) {} uint32_t m_serialAndIndex; };
-template <class E, class S> class hkFlags { public: hkFlags(const hkFlags& o) : m_storage(o.m_storage) {} S m_storage; };
 namespace hknpConstraint { enum FlagsEnum { NO_FLAGS = 0 }; }
 class hknpConstraintCinfo {
 public:
@@ -1492,13 +1407,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter::s_memoryRouter (TLS index)
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);     // 0x10
-};
 
 class LocalHkMemoryRouter
 {
@@ -1547,13 +1455,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[8];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {

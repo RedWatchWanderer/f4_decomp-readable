@@ -4,6 +4,8 @@
 #include <math.h>
 #include "BSTArray.h"
 #include <xmmintrin.h>
+#include "BSHandleRefObject.h"
+#include "TESForm.h"
 
 // @f4 0x14076b340
 namespace ns_Pathing_FindFirstDoorToGoal {
@@ -206,26 +208,6 @@ public:
     BSPointerHandle(const BSPointerHandle& arOther) : H(arOther) {}
 };
 
-// The engine's reference-counted base object: the count follows the vtable pointer.
-class BSHandleRefObject
-{
-public:
-    virtual void Unused00();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    uint32_t m_uiRefCount;      // 0x08
-};
 
 // The counted pointer the handle manager hands out.
 template <class T>
@@ -237,15 +219,6 @@ public:
     T* m_pObject;       // 0x00
 };
 
-// The base form: a form's vtable and its data.
-class TESForm
-{
-public:
-    virtual void Unused00();
-    virtual void Unused08();
-
-    uint8_t aucUnk10[0x18];     // 0x10
-};
 
 // The polymorphic sub-object of an actor that reports the radius used for avoid nodes.  Only the
 // slot this function calls is modelled; the preceding slots keep it at 0x58.

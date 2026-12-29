@@ -9,6 +9,9 @@
 #include "shared/PmfBaseB.h"
 #include "shared/StaticDispatchReceiver_State.h"
 #include "shared/StaticDispatchReceiver_Target.h"
+#include "shared/MemoryHeap.h"
+#include "shared/ASStringNode.h"
+#include "shared/RefObj.h"
 
 // @f4 0x1423b3bb0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_embedFontsSet {
@@ -96,23 +99,6 @@ struct ASString
     ASStringNode* pNode;
 };
 
-class MemoryHeap
-{
-public:
-    virtual void Destructor();
-    virtual void CreateArena(unsigned __int64 arena, void* sysAlloc);
-    virtual void DestroyArena(unsigned __int64 arena);
-    virtual bool ArenaIsEmpty(unsigned __int64 arena);
-    virtual MemoryHeap* CreateHeap(const char* name, const void* desc);
-    virtual void SetLimitHandler(void* handler);
-    virtual void SetLimit(unsigned __int64 limit);
-    virtual void AddRef();
-    virtual void Release();
-    virtual void* Alloc(unsigned __int64 size, unsigned __int64 align, const void* info);
-    virtual void* Alloc_2(unsigned __int64 size, const void* info);
-    virtual void* Realloc(void* ptr, unsigned __int64 size);
-    virtual void Free(void* ptr);
-};
 
 // Scaleform::GFx::StaticTextSnapshotData, only used here by reference.
 struct StaticTextSnapshotData
@@ -219,15 +205,6 @@ void Holder::GetObject(ObjectRef& result)
 
 // @f4 0x1423b41d0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_Font_fontNameGet {
-struct ASStringNode
-{
-    const char* pData;
-    void* pManager;
-    void* pLowerOrNext;
-    unsigned int RefCount;
-    unsigned int HashFlags;
-    unsigned int Size;
-};
 
 struct ASString
 {
@@ -764,7 +741,6 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getSelectedText(Owner* sel
 
 // @f4 0x1423b6300
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getText {
-struct RefObj;
 
 struct IntermediateC;
 struct IntermediateB;
@@ -1028,16 +1004,6 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_hitTestTextNearPos(Physics
 
 // @f4 0x1423b6820
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_htmlTextGet {
-// ASStringNode: ref-counted string node // src: PDB 1.10.155
-struct ASStringNode {
-    int32_t pad0;       // 0x00
-    int32_t pad4;       // 0x04
-    int32_t pad8;       // 0x08
-    int32_t padC;       // 0x0C
-    int32_t pad10;      // 0x10
-    int32_t pad14;      // 0x14
-    int32_t RefCount;   // 0x18
-};
 
 // ASString: holds pointer to ASStringNode // src: PDB 1.10.155
 struct ASString {
@@ -1798,9 +1764,6 @@ int strncmp_2(const char* a, const char* b, size_t n);
 
 extern void* Scaleform_Memory_pGlobalHeap;
 
-struct ASStringNode {
-    const char* pData;
-};
 
 struct ASString {
     ASStringNode* pNode;
@@ -2362,23 +2325,6 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextField_setSelection(Record* self, vo
 
 // @f4 0x1423b7d50
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_setStyle {
-// Global heap interface (virtual slots in table order).
-struct MemoryHeap
-{
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void* Alloc(size_t size, const void* info);
-    virtual void Unk11();
-    virtual void Free(void* block);
-};
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 

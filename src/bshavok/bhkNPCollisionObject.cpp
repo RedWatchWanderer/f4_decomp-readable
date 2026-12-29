@@ -7,12 +7,16 @@
 #include <intrin.h>
 #include "shared/CFilter.h"
 #include "shared/HashMap.h"
+#include "hknpCollisionTypes.h"
+#include "NiPointer.h"
+#include "shared/hknpThreadSafetyCheck.h"
+#include "NiAVObject.h"
+#include "shared/NiTFlags.h"
 
 // @f4 0x141d80350
 namespace ns_bhkNPCollisionObject_SetTransform {
 struct hknpBodyId { hknpBodyId() : value(0x7fffffff) {} uint32_t value; };
 struct hknpActivationBehavior { enum Enum { KEEP_ACTIVATION = 0, ACTIVATE = 1 }; };
-class hkTransformf { public: char pad[64]; };
 
 class hknpBSWorld
 {
@@ -53,13 +57,6 @@ bool bhkNPCollisionObject::SetTransform(const hkTransformf& arTransf)
 
 // @f4 0x141d803e0
 namespace ns_bhkNPCollisionObject_GetMass {
-struct hknpBodyId
-{
-    hknpBodyId() {}
-    explicit hknpBodyId(unsigned int v) : m_value(v) {}
-    bool operator==(const hknpBodyId& o) const { return m_value == o.m_value; }
-    unsigned int m_value;
-};
 
 class hknpThreadSafetyCheck
 {
@@ -177,27 +174,7 @@ float bhkNPCollisionObject::GetMass() const
 
 // @f4 0x141d804e0
 namespace ns_bhkNPCollisionObject_SetMass {
-struct hknpMotionId {
-    uint32_t m_value;
-};
 
-class hknpBody {
-public:
-    uint64_t m_unk00;
-    uint64_t m_unk08;
-    uint64_t m_unk10;
-    uint64_t m_unk18;
-    uint64_t m_unk20;
-    uint64_t m_unk28;
-    uint64_t m_unk30;
-    uint64_t m_unk38;
-    uint64_t m_unk40;
-    uint64_t m_unk48;
-    uint64_t m_unk50;
-    uint64_t m_unk58;
-    uint64_t m_unk60;
-    hknpMotionId m_motionId;
-};
 
 class hknpMotion {
 public:
@@ -219,12 +196,6 @@ public:
     hknpBSWorld* accessWorld();
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-    T* operator->() const { return m_pObject; }
-};
 
 class bhkNPCollisionObjectBase {
 public:
@@ -272,24 +243,7 @@ namespace ns_bhkNPCollisionObject_GetCollisionFilterInfo {
 // BSHavok/bhkNPCollisionObject.cpp: the filter comes from the live body when the system is in a world,
 // otherwise from the system's body construction info.
 
-// src: PC_PDB_2019 (hknpBodyId)
-struct hknpBodyId
-{
-    hknpBodyId() {}
-    explicit hknpBodyId(uint32_t aValue) : m_serialAndIndex(aValue) {}
-    bool isValid() const { return m_serialAndIndex != 0x7fffffff; }
-    int value() const { return m_serialAndIndex; }
 
-    uint32_t m_serialAndIndex;
-};
-
-// src: Havok (thread safety check of a world, read access bracket)
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess() throw();
-    void releaseReadAccess() throw();
-};
 
 // src: Havok (scoped read access on a thread safety check)
 class hknpReadAccessScope
@@ -301,25 +255,7 @@ public:
     hknpThreadSafetyCheck& m_check;
 };
 
-// src: PC_PDB_2019 (hknpBody, reduced)
-struct hknpBody
-{
-    char m_pad[0x44];
-    uint32_t m_collisionFilterInfo;     // 0x44
-    char m_pad2[0x48];
-};
 
-// src: Havok (hkArray, reduced)
-template <typename T>
-class hkArray
-{
-public:
-    const T& operator[](int i) const { return m_data[i]; }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 // src: PC_PDB_2019 (hknpBSWorld, reduced)
 class hknpBSWorld
@@ -353,16 +289,6 @@ public:
     const hknpBodyCinfo* bhkPhysicsSystem_GetBodyCinfo(unsigned int auiIndex) const;
 };
 
-// src: Gamebryo (NiPointer, reduced)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (CFilter)
 class CFilter
@@ -401,24 +327,13 @@ CFilter bhkNPCollisionObject::GetCollisionFilterInfo() const
 
 // @f4 0x141d80740
 namespace ns_bhkNPCollisionObject_SetCollisionFilterInfo {
-class NiAVObject;
 class NiCollisionObject : public NiObject {
 protected:
     NiAVObject* m_pkSceneObject;
 };
-template <class T, class Owner> class NiTFlags {
-    T m_value;
-};
 class bhkNPCollisionObjectBase : public NiCollisionObject {
 protected:
     NiTFlags<unsigned short, bhkNPCollisionObjectBase> flags;
-};
-template <class T> class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-private:
-    T* m_pObject;
 };
 
 struct hknpBodyIdBaseDiscriminant;
@@ -687,12 +602,6 @@ public:
     hknpBodyId m_nextAttachedBodyId;
 };
 
-struct hknpMotionId
-{
-    unsigned int m_value;
-    bool isValid() const { return m_value != 0x7fffffff; }
-    bool operator==(hknpMotionId r) const { return m_value == r.m_value; }
-};
 struct hknpBodyCinfo
 {
     unsigned char pad00[0xc];
@@ -765,12 +674,6 @@ struct hknpBodyId
     uint32_t m_serialAndIndex;
 };
 
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 struct hknpReadAccess
 {
@@ -1006,12 +909,6 @@ bool bhkNPCollisionObject::IsBodyStaticOrKeyframed() const
 
 // @f4 0x141d80d70
 namespace ns_bhkNPCollisionObject_IsBodyStatic {
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 // scoped read access on the world's thread-safety check
 struct ReadAccessScope
@@ -1061,14 +958,6 @@ public:
     hknpBodyId GetBodyId(unsigned int auiIndex) const;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class bhkNPCollisionObject
 {
@@ -1234,12 +1123,6 @@ bool bhkNPCollisionObject::IsBodyKeyframed() const
 
 // @f4 0x141d80eb0
 namespace ns_bhkNPCollisionObject_IsActive {
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 // scoped read access on the world's thread-safety check
 struct ReadAccessScope
@@ -1289,14 +1172,6 @@ public:
     hknpBodyId GetBodyId(unsigned int auiIndex) const;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class bhkNPCollisionObject
 {
@@ -1341,29 +1216,6 @@ public:
     void releaseReadAccess();
 };
 
-struct hknpBody
-{
-    unsigned long long unk00;
-    unsigned long long unk08;
-    unsigned long long unk10;
-    unsigned long long unk18;
-    unsigned long long unk20;
-    unsigned long long unk28;
-    unsigned long long unk30;
-    unsigned long long unk38;
-    unsigned int m_flags;
-    unsigned int m_collisionFilterInfo;
-    unsigned long long unk48;
-    unsigned long long unk50;
-    unsigned long long unk58;
-    unsigned long long unk60;
-    unsigned int unk68;
-    unsigned int m_broadPhaseId;
-    unsigned long long unk70;
-    unsigned long long unk78;
-    unsigned long long unk80;
-    unsigned long long unk88;
-};
 
 class hknpWorld
 {

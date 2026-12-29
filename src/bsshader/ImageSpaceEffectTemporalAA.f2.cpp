@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include "shared/ImageSpaceEffectParam.h"
+#include "shared/NiTPrimitiveArray.h"
 
 // @f4 0x1428742e0
 namespace ns_ImageSpaceEffectTemporalAA_UpdateParams {
@@ -13,12 +14,6 @@ public:
 class ImageSpaceTexture;
 extern int ImageSpaceTexture_GetRenderTarget(const ImageSpaceTexture *self);
 
-template <class T> class NiTPrimitiveArray {
-public:
-  virtual ~NiTPrimitiveArray();
-  T *m_pBase;
-  unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
-};
 class ImageSpaceEffect {
 public:
   struct EffectInput;

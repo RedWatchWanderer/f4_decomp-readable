@@ -25,6 +25,9 @@
 #include "shared/NiTLargeArray.h"
 #include "shared/NiTLargeObjectArray.h"
 #include "shared/NiTNewInterface.h"
+#include "shared/NiTMallocInterface.h"
+#include "NiPointer.h"
+#include "shared/NiTMapItem.h"
 
 // @f4 0x141bb94c0
 namespace ns_NiStream_RemoveAllObjects {
@@ -142,7 +145,6 @@ bool NiStream_Load_uint64(StreamConsumer* self, void* data, size_t size)
 
 // @f4 0x141bb97e0
 namespace ns_NiStream_Load_NiBinaryStream {
-class NiObject;
 class NiSearchPath;
 
 // NiBinaryStream and NiStream are not in the shared headers yet; the layouts are the
@@ -156,8 +158,6 @@ public:
     unsigned long long m_uiAbsoluteCurrentPos;      // 0x08
 };
 
-// Stand-ins for the member types of NiStream: only their sizes matter here.
-struct BSStreamHeader { char m_acOpaque[456]; };
 struct NiStreamGroupArray { char m_acOpaque[48]; };
 struct NiStreamObjectArray { char m_acOpaque[32]; };
 struct NiStreamSizeArray { char m_acOpaque[32]; };
@@ -227,27 +227,8 @@ namespace ns_NiStream_Save_NiBinaryStream {
 
 
 // Private stand-ins until include/ has the types.
-class NiObject;
 
-// Gamebryo's binary stream (layout after CommonLibF4 NiBinaryStream.h).
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual size_t DoWrite(const void* buffer, size_t bytes);   // src: CommonLibF4 NiBinaryStream.h, slot 06
 
-    // Writes the bytes and advances the stream's position by what was written.
-    void Write(const void* buffer, size_t bytes) { absoluteCurrentPos += DoWrite(buffer, bytes); }
-
-    size_t absoluteCurrentPos;   // src: CommonLibF4 NiBinaryStream.h
-};
-
-class BSFixedString;
 
 // Gamebryo's object stream: virtual slots 00-0F and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
@@ -363,64 +344,8 @@ namespace ns_NiStream_SaveCString {
 // src: PC_PDB_2019 0x141bb99c0
 // Gamebryo/CoreLibs/NiMain/NiStream.cpp
 
-class MemoryManager
-{
-public:
-    class AutoScrapBuffer
-    {
-    public:
-        AutoScrapBuffer(unsigned __int64 uiSize, unsigned __int64 uiAlignment);
-        ~AutoScrapBuffer();
 
-        void* GetPtr() const { return pData; }
 
-        void* pData;
-    };
-};
-
-class BSFixedString
-{
-public:
-    BSFixedString(const char* pcString);
-    ~BSFixedString();
-
-    const char* QString() const;
-    unsigned int QLength() const;
-
-    const char* pString;
-};
-
-class NiBinaryStream
-{
-public:
-    struct BufferInfo;
-
-    virtual ~NiBinaryStream();
-    virtual operator bool() const = 0;
-    virtual void Seek(int iNumBytes) = 0;
-    virtual unsigned __int64 GetPosition() const;
-    virtual void GetBufferInfo(BufferInfo& kInfo);
-
-    unsigned __int64 Read(void* pvBuffer, unsigned __int64 uiBytes)
-    {
-        unsigned __int64 uiBytesRead = DoRead(pvBuffer, uiBytes);
-        m_uiAbsoluteCurrentPos += uiBytesRead;
-        return uiBytesRead;
-    }
-
-    unsigned __int64 Write(const void* pvBuffer, unsigned __int64 uiBytes)
-    {
-        unsigned __int64 uiBytesWritten = DoWrite(pvBuffer, uiBytes);
-        m_uiAbsoluteCurrentPos += uiBytesWritten;
-        return uiBytesWritten;
-    }
-
-protected:
-    virtual unsigned __int64 DoRead(void* pvBuffer, unsigned __int64 uiBytes) = 0;
-    virtual unsigned __int64 DoWrite(const void* pvBuffer, unsigned __int64 uiBytes) = 0;
-
-    unsigned __int64 m_uiAbsoluteCurrentPos;
-};
 
 template <class T>
 inline void NiStreamLoadBinary(NiBinaryStream& kStream, T& kValue)
@@ -434,10 +359,6 @@ inline void NiStreamSaveBinary(NiBinaryStream& kStream, const T& kValue)
     kStream.Write(&kValue, sizeof(T));
 }
 
-template <class T>
-class NiTMallocInterface
-{
-};
 
 template <class T>
 class NiTLargePrimitiveArray : public NiTLargeArray<T, NiTMallocInterface<T> >
@@ -457,14 +378,7 @@ public:
     unsigned int uiSize;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
-class NiObject;
 class NiObjectGroup;
 class NiSearchPath;
 
@@ -506,20 +420,6 @@ namespace ns_NiStream_SaveFixedString {
 // src: PC_PDB_2019 0x141bb9af0
 // Gamebryo/CoreLibs/NiMain/NiStream.cpp
 
-class MemoryManager
-{
-public:
-    class AutoScrapBuffer
-    {
-    public:
-        AutoScrapBuffer(unsigned __int64 uiSize, unsigned __int64 uiAlignment);
-        ~AutoScrapBuffer();
-
-        void* GetPtr() const { return pData; }
-
-        void* pData;
-    };
-};
 
 class BSFixedString
 {
@@ -535,37 +435,6 @@ public:
     const char* pString;
 };
 
-class NiBinaryStream
-{
-public:
-    struct BufferInfo;
-
-    virtual ~NiBinaryStream();
-    virtual operator bool() const = 0;
-    virtual void Seek(int iNumBytes) = 0;
-    virtual unsigned __int64 GetPosition() const;
-    virtual void GetBufferInfo(BufferInfo& kInfo);
-
-    unsigned __int64 Read(void* pvBuffer, unsigned __int64 uiBytes)
-    {
-        unsigned __int64 uiBytesRead = DoRead(pvBuffer, uiBytes);
-        m_uiAbsoluteCurrentPos += uiBytesRead;
-        return uiBytesRead;
-    }
-
-    unsigned __int64 Write(const void* pvBuffer, unsigned __int64 uiBytes)
-    {
-        unsigned __int64 uiBytesWritten = DoWrite(pvBuffer, uiBytes);
-        m_uiAbsoluteCurrentPos += uiBytesWritten;
-        return uiBytesWritten;
-    }
-
-protected:
-    virtual unsigned __int64 DoRead(void* pvBuffer, unsigned __int64 uiBytes) = 0;
-    virtual unsigned __int64 DoWrite(const void* pvBuffer, unsigned __int64 uiBytes) = 0;
-
-    unsigned __int64 m_uiAbsoluteCurrentPos;
-};
 
 template <class T>
 inline void NiStreamLoadBinary(NiBinaryStream& kStream, T& kValue)
@@ -579,10 +448,6 @@ inline void NiStreamSaveBinary(NiBinaryStream& kStream, const T& kValue)
     kStream.Write(&kValue, sizeof(T));
 }
 
-template <class T>
-class NiTMallocInterface
-{
-};
 
 template <class T>
 class NiTLargePrimitiveArray : public NiTLargeArray<T, NiTMallocInterface<T> >
@@ -602,14 +467,7 @@ public:
     unsigned int uiSize;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
-class NiObject;
 class NiObjectGroup;
 class NiSearchPath;
 
@@ -1550,15 +1408,6 @@ class NiRTTI;
 class NiSearchPath;
 class NiObjectGroup;
 
-// src: PDB 1.10.155
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual bool IsValid() const;
-    virtual void Seek(int64_t offset);
-    virtual uint64_t GetPosition() const;
-};
 
 // src: PDB 1.10.155
 class NiObject : public NiRefObject
@@ -1598,30 +1447,6 @@ public:
     virtual void PostLinkObject(NiStream& stream);
 };
 
-// src: modding community
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-
-    NiPointer& operator=(T* object)
-    {
-        T* previous = m_pObject;
-        if (previous != object)
-        {
-            m_pObject = object;
-            if (previous)
-                previous->DecRefCount();
-            if (object)
-                object->IncRefCount();
-        }
-        return *this;
-    }
-
-private:
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155
 template <class T, class Size>
@@ -1644,16 +1469,6 @@ public:
     Size m_growBy;
 };
 
-// src: modding community
-struct BSStreamHeader
-{
-    uint32_t version;
-    char author[64];
-    uint32_t userVersion;
-    char processScript[64];
-    char exportScript[64];
-    char maxFilePath[256];
-};
 
 // src: reasoned name from the inline group storage
 struct StreamObjectGroups
@@ -2119,16 +1934,6 @@ public:
     unsigned char unknown008[0x8];
 };
 
-// Layouts after CommonLibF4 NiSmartPointer.h and NiTLargeArray.h.
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return _ptr; }
-    T* operator->() const { return _ptr; }
-
-    T* _ptr;
-};
 
 template <class T>
 class NiTLargeObjectArray
@@ -2143,25 +1948,7 @@ public:
     uint32_t _growBy;
 };
 
-// Gamebryo's binary stream (layout after CommonLibF4 NiBinaryStream.h).
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual size_t DoWrite(const void* buffer, size_t bytes);   // src: CommonLibF4 NiBinaryStream.h, slot 06
 
-    // Writes the bytes and advances the stream's position by what was written.
-    void Write(const void* buffer, size_t bytes) { absoluteCurrentPos += DoWrite(buffer, bytes); }
-
-    size_t absoluteCurrentPos;   // src: CommonLibF4 NiBinaryStream.h
-};
-
-class BSFixedString;
 
 // src: RTTI (NiStream). Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
@@ -2229,55 +2016,7 @@ class bhkNPCollisionObject;
 class NiCloningProcess;
 class NiStream;
 
-// Gamebryo's base object: its virtual slots 00-1F after CommonLibF4 NiObject.h and NiRefObject.h.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-    virtual NiTriStrips* IsTriStrips();
-    virtual BSTriShape* IsTriShape();
-    virtual BSDynamicTriShape* IsDynamicTriShape();
-    virtual BSSegmentedTriShape* IsSegmentedTriShape();
-    virtual BSSubIndexTriShape* IsSubIndexTriShape();
-    virtual NiGeometry* IsNiGeometry();
-    virtual NiTriBasedGeom* IsNiTriBasedGeom();
-    virtual NiTriShape* IsNiTriShape();
-    virtual NiParticles* IsParticlesGeom();
-    virtual NiParticleSystem* IsParticleSystem();
-    virtual BSLines* IsLinesGeom();
-    virtual NiLight* IsLight();
-    virtual bhkNiCollisionObject* IsBhkNiCollisionObject();
-    virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();
-    virtual bhkRigidBody* IsBhkRigidBody() const;
-    virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();
-    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
-    virtual NiObject* CreateClone(NiCloningProcess& cloneData);
-    virtual void LoadBinary(NiStream& stream);
-    virtual void LinkObject(NiStream& stream);
-    virtual bool RegisterStreamables(NiStream& stream);
-    virtual void SaveBinary(NiStream& stream);
-    virtual bool IsEqual(NiObject* object);
 
-    unsigned char unknown008[0x8];
-};
-
-// Layouts after CommonLibF4 NiSmartPointer.h and NiTLargeArray.h.
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return _ptr; }
-
-    T* _ptr;
-};
 
 template <class T>
 class NiTLargeObjectArray
@@ -2292,25 +2031,7 @@ public:
     uint32_t _growBy;
 };
 
-// Gamebryo's binary stream (layout after CommonLibF4 NiBinaryStream.h).
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual size_t DoWrite(const void* buffer, size_t bytes);   // src: CommonLibF4 NiBinaryStream.h, slot 06
 
-    // Writes the bytes and advances the stream's position by what was written.
-    void Write(const void* buffer, size_t bytes) { absoluteCurrentPos += DoWrite(buffer, bytes); }
-
-    size_t absoluteCurrentPos;   // src: CommonLibF4 NiBinaryStream.h
-};
-
-class BSFixedString;
 
 // src: RTTI (NiStream). Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
@@ -2670,30 +2391,6 @@ namespace ns_NiStream_SaveFixedStringTable {
 // src: PC_PDB_2019 0x141bbc2f0
 // Gamebryo/CoreLibs/NiMain/NiStream.cpp
 
-class NiBinaryStream
-{
-public:
-    struct BufferInfo;
-
-    virtual ~NiBinaryStream();
-    virtual operator bool() const = 0;
-    virtual void Seek(int iNumBytes) = 0;
-    virtual unsigned __int64 GetPosition() const;
-    virtual void GetBufferInfo(BufferInfo& kInfo);
-
-    unsigned __int64 Write(const void* pvBuffer, unsigned __int64 uiBytes)
-    {
-        unsigned __int64 uiBytesWritten = DoWrite(pvBuffer, uiBytes);
-        m_uiAbsoluteCurrentPos += uiBytesWritten;
-        return uiBytesWritten;
-    }
-
-protected:
-    virtual unsigned __int64 DoRead(void* pvBuffer, unsigned __int64 uiBytes) = 0;
-    virtual unsigned __int64 DoWrite(const void* pvBuffer, unsigned __int64 uiBytes) = 0;
-
-    unsigned __int64 m_uiAbsoluteCurrentPos;
-};
 
 template <class T>
 inline void NiStreamSaveBinary(NiBinaryStream& kStream, const T& kValue)
@@ -2719,10 +2416,6 @@ protected:
     unsigned int m_uiGrowBy;
 };
 
-template <class T>
-class NiTLargeObjectArray : public NiTLargeArray<T>
-{
-};
 
 template <class T>
 class NiTLargePrimitiveArray : public NiTLargeArray<T>
@@ -2742,14 +2435,7 @@ public:
     unsigned int uiSize;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
-class NiObject;
 class NiObjectGroup;
 class NiSearchPath;
 
@@ -2890,20 +2576,6 @@ public:
     BSTArrayBase base;
 };
 
-// A stream of bytes.  src: PC_PDB_2019 NiBinaryStream
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual uint64_t DoRead(void* buffer, uint32_t bytes);
-
-    void Read(void* buffer, uint32_t bytes) { m_uiAbsoluteCurrentPos += DoRead(buffer, bytes); }
-
-    uint64_t m_uiAbsoluteCurrentPos;
-};
 
 // A reader or writer of NIF files.  src: PC_PDB_2019 NiStream
 class NiStream {
@@ -3207,8 +2879,6 @@ uint64_t NiTLargeArray_NiPointer_NiObject_NiTNewInterface_NiPointer_NiObject_cto
 namespace ns_NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_ctor {
 void* NiTNewInterface_BSFixedString_Allocate(uint32_t count); // allocates count fixed strings
 
-class BSFixedString;
-template <class T> class NiTNewInterface;
 
 // src: RTTI
 template <class T, class Alloc>
@@ -3553,7 +3223,6 @@ NiTPointerMap<const NiObject*, unsigned int>::NiTPointerMap(unsigned int hashSiz
 // @f4 0x141bbd030
 namespace ns_NiTPrimitiveArray_void_cdecl_NiStream_NiObject_ctor {
 class NiStream;
-class NiObject;
 
 void* NiMalloc_uint64(size_t size);
 
@@ -5127,20 +4796,10 @@ namespace ns_NiTStringTemplateMap_ClearValue_NiObject {
 // constructs instances of it. The map is a NiTStringTemplateMap: a string-keyed hash map
 // that owns its keys, so ClearValue (vtable slot 4) releases an entry's key string.
 // src: PDB 1.10.155 (NiStream.obj)
-class NiObject;
 
 // The registered factory: creates one NiObject instance.  // src: reasoned
 typedef NiObject* (*NiObjectCreator)();
 
-// One hash-bucket entry.  // src: PDB 1.10.155 (member names)
-template <class Key, class Value>
-class NiTMapItem
-{
-public:
-    NiTMapItem* m_pkNext;
-    Key m_key;
-    Value m_val;
-};
 
 // Tag base of the block allocator the map's items come from.  // src: PDB 1.10.155
 struct BSPointerAllocator
@@ -5500,14 +5159,6 @@ class NiTPointerAllocator
 {
 };
 
-template <class TKey, class TVal>
-class NiTMapItem
-{
-public:
-    NiTMapItem* m_pkNext;
-    TKey m_key;
-    TVal m_val;
-};
 
 template <class TAllocator, class TKey, class TVal>
 class NiTMapBase
@@ -5967,13 +5618,6 @@ uint8_t * NiTLargeArray_RemoveAt(uint8_t *self, uint8_t *a1,uint32_t a2)
 
 // @f4 0x141bbee30
 namespace ns_NiTMapBase_RemoveAt_char {
-template <class TKEY, class TVAL>
-struct NiTMapItem
-{
-	NiTMapItem* m_pkNext;  // 00
-	TKEY        m_key;     // 08
-	TVAL        m_val;     // 10
-};
 
 // src: Gamebryo NiTMapBase::RemoveAt (hash map with virtual key policy)
 template <class TKEY, class TVAL>
@@ -6138,35 +5782,7 @@ namespace ns_NiTLargeArray_SetAt {
 // src: PC_PDB_2019 0x141bbf050
 // src: New Vegas twin NiTLargeArray::SetAt (fnv_decomp gamebryo2.2/corelibs/nimain/nistream.cpp), CC0
 
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer(T* apObject = 0) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-	~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-	NiPointer& operator=(const NiPointer& arPtr)
-	{
-		T* pNew = arPtr.m_pObject;
-		T* pOld = m_pObject;
-		if (pOld != pNew)
-		{
-			if (pNew)
-				pNew->IncRefCount();
-			m_pObject = pNew;
-			if (pOld)
-				pOld->DecRefCount();
-		}
-		return *this;
-	}
-	bool operator==(const NiPointer& arPtr) const { return m_pObject == arPtr.m_pObject; }
-	bool operator!=(const NiPointer& arPtr) const { return m_pObject != arPtr.m_pObject; }
-	T* m_pObject;
-};
 
-template <class T>
-class NiTNewInterface
-{
-};
 
 template <class T, class TAlloc>
 class NiTLargeArray

@@ -323,10 +323,6 @@ public:
   virtual ~BGSNativeTerminalForm();
   void *pTerminal;
 };
-class BGSNavmeshableObject {
-public:
-  virtual ~BGSNavmeshableObject();
-};
 
 class TESForm {
 public:

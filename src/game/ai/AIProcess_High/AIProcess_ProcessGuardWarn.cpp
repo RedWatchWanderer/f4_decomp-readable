@@ -5,6 +5,7 @@
 #include "AIProcess.h"
 #include "BSPathingLocation.h"
 #include <intrin.h>
+#include "shared/BGSDefaultObjectManager.h"
 
 class TESIdleForm;
 class BGSAction;
@@ -158,11 +159,6 @@ public:
       : BGSActionData(priority, source, action, target, data) {}
 };
 
-class BGSDefaultObjectManager {
-public:
-  char formData[32];
-  BGSAction *objects[394];
-};
 class BGSDialogueBranch;
 extern bool Actor_IsKnockedOut(Actor const *self);
 extern bool Actor_IsKnockedDown(Actor const *self);

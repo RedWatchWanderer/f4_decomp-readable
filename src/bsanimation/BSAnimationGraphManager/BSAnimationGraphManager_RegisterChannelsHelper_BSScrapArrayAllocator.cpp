@@ -8,13 +8,8 @@
 #include <intrin.h>
 #include <new>
 #include "BSScrapArray.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
-class BSTObjectArenaScrapAllocBase {
-  ScrapHeap *scrapHeap;
-
-public:
-  BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 template <class T, class Alloc, unsigned N> class BSTObjectArena : private Alloc {
   struct Page {

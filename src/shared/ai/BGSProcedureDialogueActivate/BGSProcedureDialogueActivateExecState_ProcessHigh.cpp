@@ -7,9 +7,9 @@
 #include "BSFixedString.h"
 #include "NiPointer.h"
 #include "BSIntrusiveRefCounted.h"
+#include "TESObjectREFR.h"
+#include "shared/IProcedureTreeExecState.h"
 
-class Actor;
-class AIProcess;
 class BGSLocation;
 class BGSProcedureDialogueExecState;
 class BGSStoryEventManager;
@@ -18,7 +18,6 @@ class BSPathingAvoidNodeArray;
 class BSPathingRequest;
 
 class TESObjectCELL;
-class TESObjectREFR;
 class TESWorldSpace;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 struct HandleEntry {
@@ -153,10 +152,6 @@ class IAIWorldLocation {
     virtual float GetRadius() const;
 };
 
-class IProcedureTreeExecState {
-  public:
-    virtual ~IProcedureTreeExecState();
-};
 struct ExecStateCreator {
     virtual void unresolved_vfunc_0();
     virtual IProcedureTreeExecState *Create();

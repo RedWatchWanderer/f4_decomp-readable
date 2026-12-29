@@ -13,45 +13,15 @@
 #include "shared/ValueBuffer.h"
 #include "shared/hkObj.h"
 #include "shared/hkbVariableBindingSet.h"
+#include "hkbGeneratorOutput.h"
 
 // @f4 0x141ee5bc0
 namespace ns_hkbJigglerModifier_ctor {
-struct hkContainerHeapAllocator;
 
-template <typename T>
-class hkArrayBase {
-public:
-    enum { DONT_DEALLOCATE_FLAG = 0x80000000 };
 
-    hkArrayBase() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
 
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T> {
-};
 
-template <typename ENUM, typename STORAGE>
-class hkEnum {
-public:
-    hkEnum(ENUM e) { m_storage = static_cast<STORAGE>(e); }
-
-    STORAGE m_storage;
-};
-
-class hkBool {
-public:
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-
-    char m_bool;
-};
-
-struct hkVector4f {
-    float v[4];
-};
 
 enum hkbNodeType {
     HKB_NODE_TYPE_JIGGLER_MODIFIER = 0x60,
@@ -298,11 +268,6 @@ void hkbJigglerModifier_cloneNode(uint64_t argument1)
 // @f4 0x141ee6290
 namespace ns_hkbJigglerModifier_modify {
 
-struct hkbGeneratorOutput
-{
-    void*  m_tracks;      // 0x00
-    bool   m_deleteTracks; // 0x08
-};
 
 struct hkbJigglerModifier
 {
@@ -358,35 +323,6 @@ public:
     static void _reserveMore(hkMemoryAllocator& allocator, void* arrayPtr, int elementSize);
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-
-    void addReference()
-    {
-        if (m_memSizeAndFlags)
-        {
-            long expected;
-            long updated;
-            do
-            {
-                expected = m_refAndSize;
-                updated = (((expected + 1) ^ expected) & 0xffff) ^ expected;
-            } while (_InterlockedCompareExchange(&m_refAndSize, updated, expected) != expected);
-        }
-    }
-
-    union
-    {
-        volatile long m_refAndSize;
-        struct
-        {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-    };
-};
 
 class hkbJigglerGroup : public hkReferencedObject
 {
@@ -796,13 +732,6 @@ void hkbJigglerModifier::rotateModelFromBone(const hkQuaternionf& rotation, cons
 namespace ns_hkbJigglerModifier_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141ee8640
 
-// Passed by value to constructors of Havok objects that are being read from a
-// file, so that they can tell loading from ordinary construction.
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_finishing;
-};
 
 // Tells the behavior graph which kind of node this is.
 enum hkbNodeType : unsigned char
@@ -811,23 +740,7 @@ enum hkbNodeType : unsigned char
     HKB_NODE_TYPE_JIGGLER_MODIFIER = 0x60
 };
 
-class hkStringPtr
-{
-public:
-    hkStringPtr(hkFinishLoadedObjectFlag flag);
 
-    void* m_data;
-};
-
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void getClassType();
-
-    unsigned int m_referenceCount;    // 0x08
-    unsigned int m_memSizeAndFlags;   // 0x0c
-};
 
 class hkbBindable : public hkReferencedObject
 {
@@ -1061,11 +974,6 @@ void hkArrayBase_hkbJigglerGroup_clearAndDeallocate(ValueBuffer* buffer, Allocat
 
 // @f4 0x141ee8930
 namespace ns_hkArrayBase_hkbJigglerGroup_pushBack {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -1113,39 +1021,10 @@ template void hkArrayBase<hkbJigglerGroup*>::_pushBack(hkMemoryAllocator& alloc,
 
 // @f4 0x141ee8980
 namespace ns_hkArrayBase_hkQsTransformf_pushBack {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
 
-class hkVector4f
-{
-public:
-    void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
 
-    __m128 m_quad;
-};
 
-class hkQuaternionf
-{
-public:
-    hkVector4f m_vec;
-};
-
-class hkQsTransformf
-{
-public:
-    hkVector4f    m_translation;
-    hkQuaternionf m_rotation;
-    hkVector4f    m_scale;
-};
 
 template<typename T>
 class hkArrayBase

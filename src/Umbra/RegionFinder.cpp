@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <math.h>
 #include <stddef.h>
+#include "shared/StackAlloc.h"
 
 // @f4 0x14290b740
 namespace ns_Umbra_RegionFinder_ctor {
@@ -290,10 +291,6 @@ namespace ns_Umbra_RegionFinder_dtor {
 void Umbra_StackAlloc_deallocate(void* allocator, void* ptr);
 void Umbra_ArrayMapper_dtor(void* mapper);
 
-struct StackAlloc
-{
-    uint64_t unk00;
-};
 
 struct AllocWrapper
 {

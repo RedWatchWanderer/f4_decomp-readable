@@ -10,6 +10,9 @@
 #include "NiObject.h"
 #include "TESObjectREFR.h"
 #include "Setting.h"
+#include "shared/HandleManager.h"
+#include "BSPointerHandle.h"
+#include "NiObjectNET.h"
 
 // @f4 0x1401430f0
 namespace ns_BGSOpenCloseForm_HandleAnimEnd_bool {
@@ -23,15 +26,6 @@ public:
 };
 extern NiRTTI BSAutoCloseController_ms_RTTI;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() {
-    unsigned count =
-        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(count & 0x3ff))
-      DeleteThis();
-  }
-};
 template <class T> class NiPointer {
 public:
   T *m_pObject;
@@ -160,8 +154,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
@@ -274,7 +266,6 @@ class MemoryManager;
 class NiObjectNET;
 class NiRTTI;
 class NiTimeController;
-class TESObjectREFR;
 class BGSOpenCloseForm {
 public:
     static void AutoCloseRef(TESObjectREFR * apRef);
@@ -734,9 +725,6 @@ public:
         NiPointer<BSHandleRefObject> spPointer;
     };
 };
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 // Turns handles into objects.  src: PC_PDB_2019 BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>
@@ -936,10 +924,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -952,9 +936,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -1010,7 +991,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     return spSmartPointerOut.m_pObject != nullptr;
 }
 
-class NiObjectNET;
 class NiUpdateData;
 
 // The base of every Gamebryo object.  src: PC_PDB_2019 NiObject (via NiRefObject)

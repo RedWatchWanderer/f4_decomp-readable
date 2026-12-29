@@ -9,6 +9,7 @@
 #include "havok_base.h"
 #include "shared/ByteBuffer.h"
 #include "shared/Vector4.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141655150
 namespace ns_hkMath_quadReciprocal_hknpConvexPolytopeShape {
@@ -145,11 +146,6 @@ float asin(float r) {
 
 // @f4 0x1416553d0
 namespace ns_hknpConvexPolytopeShape_ctor {
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_finishing;
-};
 
 class hknpShape
 {
@@ -224,38 +220,9 @@ uint32_t hknpConvexPolytopeShape_calcSize(Layout* layout)
 
 // @f4 0x141655490
 namespace ns_hknpConvexPolytopeShape_getFaceVertices {
-class hkcdVertex : public hkVector4f {};
 
-template <class T>
-struct hkRelArray
-{
-    hkUint16 m_size;
-    hkUint16 m_offset;
 
-    const T* begin() const
-    {
-        return reinterpret_cast<const T*>(reinterpret_cast<const char*>(this) + m_offset);
-    }
-};
 
-class hknpShape : public hkReferencedObject
-{
-protected:
-    hkUint16 m_flags;
-    hkUint8 m_numShapeKeyBits;
-    hkUint8 m_dispatchType;
-    hkReal m_convexRadius;
-    hkUlong m_userData;
-    class hkRefCountedProperties* m_properties;
-    hkUint8 m_shapeState[8];
-};
-
-class hknpConvexShape : public hknpShape
-{
-protected:
-    hkRelArray<hkcdVertex> m_vertices;
-    hkUint8 m_convexState[12];
-};
 
 class hknpConvexPolytopeShape : public hknpConvexShape
 {
@@ -594,8 +561,6 @@ namespace ns_hknpConvexPolytopeShape_getSignedDistances {
 template<class T0> class hkRelArray;
 class hkRefCountedProperties;
 class hkcdDistancePointConvex;
-class hkcdVertex;
-struct hknpCollisionDispatchType;
 class hknpConvexPolytopeShape;
 class hknpConvexShape;
 class hknpShape;
@@ -606,14 +571,6 @@ public:
 	int getSize() const { return m_size; }
 	unsigned short m_size;
 	unsigned short m_offset;
-};
-class hkcdVertex : public hkVector4f
-{
-public:
-};
-struct hknpCollisionDispatchType
-{
-	enum Enum {};
 };
 class hknpShape : public hkReferencedObject
 {
@@ -736,7 +693,6 @@ int hknpConvexPolytopeShape_calcConvexPolytopeShapeSize(int first, int second, i
 
 // @f4 0x141656e30
 namespace ns_checkForDegenerateTriangles {
-class hkVector4f { public: __m128 m_quad; };
 class hkSimdFloat32
 {
 public:
@@ -894,48 +850,6 @@ hkRefPtr::~hkRefPtr() {
 
 // @f4 0x1416578c0
 namespace ns_hkRefPtr_hkgpConvexHull_operator_assign {
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void calcContentStatistics();
-    virtual void getClassType();
-    virtual void deleteObj();
-
-    union {
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        long m_memSizeAndRefCount;
-    };
-
-    void addReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal + 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-        }
-    }
-
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(newVal) == 0) {
-                const_cast<hkReferencedObject*>(this)->deleteObj();
-            }
-        }
-    }
-};
 
 class Obj : public hkReferencedObject {};
 
@@ -961,11 +875,6 @@ void hkRefPtr<Obj>::operator=(Obj* e) {
 
 // @f4 0x1416579a0
 namespace ns_hkArrayBase_unsigned_char_setSize_hknpConvexPolytopeShape {
-class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -1019,15 +928,6 @@ void hknpConvexPolytopeShape_allocateConvexPolytopeShape(uint64_t argument1,uint
 namespace ns_hknpConvexPolytopeShapeUtils_findBestFaceFromSingleVertex {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hknpConvexPolytopeShape
-{
-    struct Face
-    {
-        unsigned short m_firstIndex;
-        unsigned char m_numIndices;
-        unsigned char m_minHalfAngle;
-    };
-};
 
 namespace hknpConvexPolytopeShapeUtils
 {
@@ -1106,15 +1006,6 @@ int hknpConvexPolytopeShapeUtils::findBestFaceFromSingleVertex(
 
 // @f4 0x141657cd0
 namespace ns_hknpConvexPolytopeShapeUtils_findBestFaceFromTwoVertices {
-class hknpConvexPolytopeShape
-{
-public:
-    struct Face {
-        hkUint16 m_firstIndex;
-        hkUint8 m_numIndices;
-        hkUint8 m_minHalfAngle;
-    };
-};
 
 namespace hknpConvexPolytopeShapeUtils
 {
@@ -1166,7 +1057,6 @@ namespace ns_hknpConvexPolytopeShapeEx_getSupportingFaceFromNormal {
 // the shared map has no name for the table, so the row is declared by its address.
 extern const hkIntVector g_intVectorConstants_5_0;   // the 0,1,2,3 row of the int-vector constant table (no map name)
 
-class hkcdVertex : public hkVector4f {};
 class hkRefCountedProperties;
 
 template <typename T>
@@ -1188,22 +1078,7 @@ private:
     hkUint16 m_offset;
 };
 
-class hknpShape : public hkReferencedObject
-{
-protected:
-    hkUint16 m_flags;
-    hkUint8 uiUnknown12;                // meaning unknown
-    hkUint8 uiUnknown13;                // meaning unknown
-    hkReal fUnknown14;                  // meaning unknown
-    hkUint64 m_userData;
-    hkRefCountedProperties* pUnknown20; // meaning unknown
-};
 
-class hknpConvexShape : public hknpShape
-{
-protected:
-    __declspec(align(16)) hkRelArray<hkcdVertex> m_vertices;
-};
 
 class hknpConvexPolytopeShape : public hknpConvexShape
 {
@@ -1391,10 +1266,6 @@ void hkRefPtr<Obj>::setAndDontIncrementRefCount(Obj* e) {
 // @f4 0x141658250
 namespace ns_hkArray_unsigned_char_hkContainerHeapAllocator_setSize_hknpConvexPolytopeShape {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -1404,13 +1275,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[1];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {

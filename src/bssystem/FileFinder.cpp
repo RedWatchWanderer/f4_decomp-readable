@@ -10,6 +10,7 @@
 #include <stdlib.h>
 #include <io.h>
 #include "shared/ListNode.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141b4ec90
 namespace ns_FileFinder_ctor {
@@ -381,10 +382,6 @@ void FileFinder::CombineFileNames(char* apBase, char* apAddition, char* apOutput
 
 // @f4 0x141b4fb50
 namespace ns_FileFinder_LookForFile {
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 enum ARCHIVE_TYPE
 {
@@ -640,11 +637,6 @@ void BSTArray_char_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t
 
 // @f4 0x141b50000
 namespace ns_BSSimpleList_char_RemoveAll_FileFinder {
-struct ListNode
-{
-    void* item;
-    ListNode* next;
-};
 
 struct ItemList
 {

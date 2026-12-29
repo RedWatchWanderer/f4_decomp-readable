@@ -200,11 +200,6 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_secur
 
 // @f4 0x142417610
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_dtor {
-struct Counted
-{
-    char pad00[0x20];
-    uint32_t refs;              // 0x20
-};
 
 class Owner
 {

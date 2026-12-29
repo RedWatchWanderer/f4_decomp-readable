@@ -12,6 +12,8 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/BSTScatterTableScrapAllocator.h"
+#include "shared/BSTSmallArrayHeapAllocatorCore.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x14270e710
 namespace ns_BSScript_Internal_WritableStringTable_AddToStringTable {
@@ -395,15 +397,6 @@ public:
     void Deallocate(void* apMem);
 };
 
-class BSScrapArrayAllocator
-{
-public:
-    void Deallocate();
-
-    ScrapHeap* pAllocator;
-    void* data;
-    uint32_t capacity;
-};
 
 void BSTArrayBase_dtor(BSTArrayBase* apArray);  // BSTArrayBase::~BSTArrayBase
 
@@ -504,15 +497,6 @@ public:
     void Deallocate(void* apMem);
 };
 
-class BSScrapArrayAllocator
-{
-public:
-    void Deallocate();
-
-    ScrapHeap* pAllocator;
-    void* data;
-    unsigned int capacity;
-};
 
 template <class T>
 class BSScrapArray
@@ -612,15 +596,6 @@ public:
     unsigned int uiCapacity;// 10
 };
 
-// src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore)
-class BSTSmallArrayHeapAllocatorCore
-{
-public:
-    void Deallocate();
-
-    unsigned int uiCapacity : 31;    // 00
-    unsigned int bLocal : 1;
-};
 
 // src: PC_PDB_2019 (BSTSmallArrayHeapAllocator<N>: N bytes of local storage, heap beyond that)
 template <unsigned int N>
@@ -670,12 +645,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {
 };
 
-// src: PC_PDB_2019 (BSIntrusiveRefCounted)
-class BSIntrusiveRefCounted
-{
-public:
-    volatile unsigned int uiRefCount;   // 00
-};
 
 namespace BSScript {
 namespace Internal {
@@ -863,15 +832,6 @@ public:
     unsigned int uiCapacity;// 10
 };
 
-// src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore)
-class BSTSmallArrayHeapAllocatorCore
-{
-public:
-    void Deallocate();
-
-    unsigned int uiCapacity : 31;    // 00
-    unsigned int bLocal : 1;
-};
 
 // src: PC_PDB_2019 (BSTSmallArrayHeapAllocator<N>: N bytes of local storage, heap beyond that)
 template <unsigned int N>

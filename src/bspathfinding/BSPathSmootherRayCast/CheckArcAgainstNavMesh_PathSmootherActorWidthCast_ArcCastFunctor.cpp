@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <math.h>
+#include "shared/FindMatchingEdgeFunctorUseHandles.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -264,14 +265,6 @@ public:
     const NiPoint3& rGoalLocation;
 };
 
-// src: PDB 1.10.155 (class, the constructors, operator() with its parameters, the copy assignment)
-class FindMatchingEdgeFunctorUseHandles
-{
-public:
-    FindMatchingEdgeFunctorUseHandles() {}
-
-    bool operator()(const BSFastNavmeshEdgeHandle& arSource, BSFastNavmeshEdgeHandle& arDest);
-};
 
 // src: PDB 1.10.155 (class, members at their offsets, the size, 0x28)
 class PathSmootherActorWidthCast

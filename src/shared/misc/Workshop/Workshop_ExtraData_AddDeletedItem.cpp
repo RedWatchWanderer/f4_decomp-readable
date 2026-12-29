@@ -7,6 +7,8 @@
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSTArrayIterator.h"
 
 // src: PC_PDB_2019 0x1400030d0
 void* operator new(uint64_t auiSize)
@@ -33,38 +35,7 @@ struct DeletedItemInfo
 };
 }
 
-// src: PDB 1.10.155 (class template BSTArrayConstIterator: the member, operator!=, operator* and operator++)
-template <class T>
-class BSTArrayConstIterator
-{
-    // the PDB's protected pointer constructor, which BSTArray::begin and end build, implies this friend
-    template <class, class> friend class BSTArray;
 
-public:
-    bool operator!=(const BSTArrayConstIterator& aCIt) const { return pCurrent != aCIt.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++() { ++pCurrent; return *this; }
-
-protected:
-    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-
-    const T* pCurrent;
-};
-
-// src: PDB 1.10.155 (class template BSTArrayIterator: the base, the protected pointer constructor, operator* and operator++)
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-    // the PDB's protected pointer constructor, which BSTArray::begin and end build, implies this friend
-    template <class, class> friend class BSTArray;
-
-protected:
-    BSTArrayIterator(T* apCurrent) : BSTArrayConstIterator<T>(apCurrent) {}
-
-public:
-    T& operator*() const { return *const_cast<T*>(this->pCurrent); }
-    BSTArrayIterator& operator++() { ++this->pCurrent; return *this; }
-};
 
 // src: PDB 1.10.155 (class template BSTArray: the bases, begin, end, operator[] and Add)
 template <class T, class BlockAllocator>

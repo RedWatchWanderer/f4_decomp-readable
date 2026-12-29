@@ -6,6 +6,7 @@
 #include <float.h>
 #include <cmath>
 #include <math.h>
+#include "NiPointer.h"
 
 // @f4 0x141c1fde0
 namespace ns_NiTransformInterpolator_LoadBinary {
@@ -358,17 +359,6 @@ public:
   }
 };
 
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  long m_uiRefCount;
-  void DecRefCount() {
-    unsigned newRefCount = _InterlockedDecrement(&m_uiRefCount);
-    if (newRefCount == 0)
-      DeleteThis();
-  }
-};
 class NiTransformData : public NiRefObject {
 public:
   unsigned short m_usNumRotKeys, m_usNumPosKeys, m_usNumScaleKeys;
@@ -377,22 +367,6 @@ public:
   NiRotKey *m_pkRotKeys;
   NiPosKey *m_pkPosKeys;
   NiFloatKey *m_pkScaleKeys;
-};
-template <class T> struct NiPointer {
-  T *m_pObject;
-  T *operator->() const { return m_pObject; }
-  operator T *() const { return m_pObject; }
-  NiPointer &operator=(T *p) {
-    if (m_pObject != p) {
-      T *old = m_pObject;
-      m_pObject = p;
-      if (p)
-        _InterlockedIncrement(&p->m_uiRefCount);
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
-  }
 };
 class NiKeyBasedInterpolator {
 public:

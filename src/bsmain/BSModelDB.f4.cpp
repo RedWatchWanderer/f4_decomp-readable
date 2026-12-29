@@ -9,6 +9,8 @@
 #include "BSTArray.h"
 #include "BSTSmallArrayHeapAllocator_48.h"
 #include <string.h>
+#include "shared/BSTAtomicValue.h"
+#include "NiPointer.h"
 
 // @f4 0x141c8df60
 namespace ns_BSModelDB_Demand_BSResource {
@@ -24,13 +26,7 @@ struct MemoryContextScope {   // src: reasoned (save/set/restore of the context 
     uint32_t saved;   // src: reasoned
 };
 
-template <class T>
-class BSTAtomicValue {
-public:
-    T Value;   // 0x0
-};
 
-template <class T> class NiPointer;
 class NiNode;
 
 namespace BSResource {
@@ -279,23 +275,6 @@ namespace ns_BSModelDB_FindModel {
 
 class NiNode : public NiRefObject {};
 
-template <class T> class NiPointer {
-public:
-    NiPointer& operator=(const NiPointer& arRHS) {
-        T* pOld = m_pObject;
-        T* pNew = arRHS.m_pObject;
-        if (pOld != pNew) {
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 namespace BSModelDB {
     struct DBTraits {};
@@ -386,14 +365,6 @@ bool BSModelDB::FindModel(const char* apNameText, NiPointer<NiNode>& arResult) {
 namespace ns_BSModelDB_QueuedHandles_AddRequest {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-template <class T> struct BSTAtomicValue {
-  T value;
-  long compareExchange(T expected, T desired) {
-    return _InterlockedCompareExchange(&value, desired, expected);
-  }
-  void decrement() { _InterlockedDecrement(&value); }
-  void increment() { _InterlockedIncrement(&value); }
-};
 struct BSSafeSleep {
   unsigned attempts;
   BSSafeSleep() : attempts(0) {}
@@ -710,11 +681,6 @@ namespace BSResource {
 
 class NiNode;
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 namespace BSModelDB {
     struct DBTraits;
@@ -819,20 +785,8 @@ void BSResource::EntryDBBase<ModelDBTraits>::CachedForEach<BSModelDB::OutputMode
 
 // @f4 0x141c900c0
 namespace ns_BSResource_Streamer_ctor_NiNode {
-// src: PC_PDB_2019 (BSFixedString default constructor 0x141b41ca0, destructor out of line)
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 class NiNode;
-template <class T> class NiPointer {
-public:
-    T* m_pObject;
-};
 
 namespace BSModelDB {
     struct DBTraits {
@@ -944,21 +898,9 @@ namespace BSResource {
 
 // @f4 0x141c90f60
 namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BSModelDB {
-class BSFixedString
-{
-public:
-  BSFixedString();
-  BSFixedString(const BSFixedString& arRHS);
-  ~BSFixedString();
-  void* data;
-};
 
 class NiNode;
 
-template <class T> class NiPointer {
-public:
-  T* pObject;
-};
 
 namespace BSModelDB {
   struct DBTraits {

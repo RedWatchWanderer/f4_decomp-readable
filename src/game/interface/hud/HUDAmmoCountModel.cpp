@@ -19,6 +19,7 @@
 #include "shared/PointerPair.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140a19b50
 namespace ns_HUDAmmoCountModel_lambda_3917b636_operator_call {
@@ -673,7 +674,6 @@ namespace BSContainer {
     };
 }
 
-class TESObjectREFR;
 
 class TESForm {
 public:

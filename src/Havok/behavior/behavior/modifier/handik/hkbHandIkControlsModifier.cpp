@@ -8,30 +8,10 @@
 #include "shared/Handler.h"
 #include "shared/HashSlot.h"
 #include "shared/ThreadData.h"
+#include "hkbContext.h"
 
 // @f4 0x141edf850
 namespace ns_hkbHandIkControlsModifier_deactivate {
-// src: PC_PDB_2019 0x141edf850
-struct hkReferencedObject {
-    virtual ~hkReferencedObject();
-    virtual void getClass();
-    virtual void getStatistics();
-    virtual void deleteThis();
-    union { volatile long references; struct { unsigned short count, allocatedSize; }; };
-    void removeReference() {
-        if (!allocatedSize) return;
-        long before,after;
-        do {
-            before=references;
-            union PackedCount { long word; struct { unsigned count : 16; unsigned allocation : 16; }; } next;
-            next.word = before;
-            --next.count;
-            after = next.word;
-        } while (_InterlockedCompareExchange(&references,after,before)!=before);
-        if (!static_cast<unsigned short>(after)) deleteThis();
-    }
-};
-class hkbContext;
 class hkbHandIkControlsModifier {
     struct Hand { char controls[48]; hkReferencedObject* target; char handState[56]; };
     char modifierState[0x50];
@@ -82,8 +62,6 @@ void hkbHandIkControlsModifier_modify(void* apArg1, void* apArg2, void* apArg3)
 
 // @f4 0x141edfaa0
 namespace ns_hkbHandIkControlsModifier_ctor_hkFinishLoadedObjectFlag {
-// src: PC_PDB_2019 141edfaa0 hkbHandIkControlsModifier::hkbHandIkControlsModifier
-class hkFinishLoadedObjectFlag { public: int m_finishing; };
 class hkbNode {
 public:
   virtual ~hkbNode();
@@ -280,18 +258,6 @@ namespace ns_hkArrayBase_hkbHandIkControlsModifier_Hand_clearAndDeallocate {
 // Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
 // to every operation that allocates or frees.
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-
-    template <class T>
-    void _bufFree(T* p, int numElements) { bufFree(p, numElements * int(sizeof(T))); }
-};
 
 namespace hkArrayUtil
 {
@@ -448,34 +414,9 @@ typedef uint8_t hkUint8;
 typedef int8_t hkInt8;
 typedef uint32_t hkUint32;
 
-class hkVector4f
-{
-public:
-    void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
 
-    __m128 m_quad;
-};
 
-class hkQuaternionf
-{
-public:
-    void operator=(const hkQuaternionf& q) { m_vec = q.m_vec; }
 
-    hkVector4f m_vec;
-};
-
-template<typename ENUM, typename STORAGE>
-class hkEnum
-{
-public:
-    STORAGE m_storage;
-};
-
-class hkBool
-{
-public:
-    char m_bool;
-};
 
 template<typename T>
 class hkArrayBase

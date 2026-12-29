@@ -7,23 +7,11 @@
 #include <cstdint>
 #include "BSTArray.h"
 #include "shared/HashSlot.h"
+#include "havok_base.h"
 
 // @f4 0x141a7c620
 namespace ns_hkMemorySnapshot_ctor_hkMemoryAllocator {
-class hkMemoryAllocator;
 
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { DONT_DEALLOCATE_FLAG = 0x80000000 };
-
-    hkArrayBase() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkStackTracer
 {
@@ -71,17 +59,7 @@ namespace ns_hkMemorySnapshot_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
-// Havok's allocator interface.  src: modding community (Buffout 4 PDB)
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-};
 
-// Havok's untyped array helpers.  src: modding community (Buffout 4 PDB)
-struct hkArrayUtil {
-    // src: PC_PDB_2019 (bound name)
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
 
 // Havok's string helpers.  src: modding community (Buffout 4 PDB)
 namespace hkString {
@@ -434,12 +412,7 @@ void hkMemorySnapshot_addParentProvider(uint64_t *argument1,int argument2,uint32
 
 // @f4 0x141a7caf0
 namespace ns_hkMemorySnapshot_addItem {
-class hkMemoryAllocator;
 
-struct hkArrayUtil
-{
-    static void _reserveMore(hkMemoryAllocator& alloc, void* arr, int elemSize);
-};
 
 template <class T>
 struct hkArrayBase
@@ -713,41 +686,10 @@ begin:
 namespace ns_hkMemorySnapshot_Provider_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(uintptr_t)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    uint32_t m_refObjLocalStore;
-};
 
 void hkMemorySnapshot_Provider_operator_delete(void* p)
 {
@@ -781,16 +723,8 @@ int64_t hkMemorySnapshot_Provider_scalar_deleting_dtor(int64_t argument1,uint64_
 namespace ns_hkArrayBase_hkMemorySnapshot_Allocation_append {
 // src: PDB 1.10.155
 
-struct hkResult {
-    int m_enum;
-    hkResult(int e) : m_enum(e) {}
-};
 
-class hkMemoryAllocator;
 
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
 
 struct hkMemorySnapshot { struct Allocation { uint64_t a[3]; }; };
 
@@ -885,12 +819,6 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 
 // @f4 0x141a7d650
 namespace ns_hkArrayBase_hkMemorySnapshot_Allocation_expandOne {
-// src: PC_PDB_2019 0x141a7d650
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-};
 
 class hkArrayUtil
 {
@@ -1056,7 +984,6 @@ namespace ns_hkArray_hkMemorySnapshot_Allocation_hkContainerHeapAllocator_pushBa
 // the container heap allocator instance
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-struct hkContainerHeapAllocator;
 
 class hkMemorySnapshot
 {

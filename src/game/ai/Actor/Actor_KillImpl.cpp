@@ -9,10 +9,10 @@
 #include "BSReadWriteLock.h"
 #include "Setting.h"
 #include <DirectXMath.h>
+#include "NiAVObject.h"
 
 class Actor;
 class TESObjectREFR;
-class NiAVObject;
 class bhkCharacterController;
 
 template<class T> inline T& Member(void* owner, size_t offset) {

@@ -10,6 +10,12 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
+#include "shared/MovementMessage.h"
+#include "shared/IMovementTweenerAgent.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/IMovementHandlerAgent.h"
+#include "BSFixedString.h"
+#include "shared/IMovementControllerRegisterInterface.h"
 
 // @f4 0x140283b00
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -68,10 +74,6 @@ struct MovementHandlerAgentUpdateDataSmallDelta {
   MovementData *pOutput;
 };
 
-class MovementMessage : public BSIntrusiveRefCounted {
-public:
-  virtual ~MovementMessage();
-};
 class MovementMessageFreezeDirection : public MovementMessage {
 public:
   MovementMessageFreezeDirection(unsigned int aeDirection, float afAngle);
@@ -196,9 +198,6 @@ struct IMovementSetPlayerControls {
 };
 struct IMovementQueryDesiredDeltas {
   virtual ~IMovementQueryDesiredDeltas();
-};
-struct IMovementTweenerAgent {
-  virtual ~IMovementTweenerAgent();
 };
 
 class MovementHandlerAgentPlayerControls : public MovementHandlerAgent,
@@ -445,13 +444,7 @@ struct MovementTweenerAgentOutputData {
 };
 
 
-template<class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
-struct IMovementState;
 class MovementAgent {
 public:
     virtual ~MovementAgent();
@@ -459,11 +452,9 @@ public:
     IMovementState* pMovementState; // inferred from constructor
 };
 
-struct IMovementHandlerAgent { virtual ~IMovementHandlerAgent(); };
 class MovementHandlerAgent : public MovementAgent, public IMovementHandlerAgent {};
 struct IMovementSetPlayerControls { virtual ~IMovementSetPlayerControls(); };
 struct IMovementQueryDesiredDeltas { virtual ~IMovementQueryDesiredDeltas(); };
-class BSFixedString;
 struct IMovementTweenerAgent {
     virtual ~IMovementTweenerAgent();
     virtual const BSFixedString& GetAgentType() const = 0;
@@ -479,7 +470,6 @@ namespace MovementLargeDelta {
     };
 }
 
-struct IMovementControllerRegisterInterface;
 class MovementHandlerAgentPlayerControls : public MovementHandlerAgent, public IMovementSetPlayerControls,
                                           public IMovementQueryDesiredDeltas, public IMovementTweenerAgent {
     virtual void Update(const MovementHandlerOutputDataSmallDelta& arUpdateData, MovementTweenerAgentOutputData& arRetData);

@@ -9,8 +9,8 @@
 #include "Workshop_ContextData.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
 
-class HandleManager;
 
 // src: PC_PDB_2019 0x14000ab60 (GetSmartPointer, the non-const handle overload); src: PDB 1.10.155 (member, the default and copy constructors, the destructor, the assignment from a pointer, the dereference, getPtr, Acquire and Release)
 template <class TObject>

@@ -7,8 +7,9 @@
 #include "BSSpinLock.h"
 #include <float.h>
 #include "NiPoint3.h"
+#include "AIProcess.h"
+#include "shared/SubgraphIdentifier.h"
 
-class AIProcess;
 class TESQuest;
 class TESIdleForm;
 class Calendar;
@@ -32,9 +33,6 @@ static inline ObjectRefHandle invalidTarget() {
   return h;
 }
 
-struct SubgraphIdentifier {
-  unsigned __int64 id;
-};
 extern void BGSProcedureSandboxExecState_SetUpNextActivity(BGSProcedureSandboxExecState *self);
 extern void BGSProcedureSandboxExecState_ScanWorld(BGSProcedureSandboxExecState *self,
                           class Actor &arActor, class TESQuest *apQuest,

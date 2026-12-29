@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "shared/BSTArrayIterator.h"
 #include "shared/DispatchObject.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x1404a8e20
 namespace ns_DefaultObjectsReadyEvent_RegisterSink {
@@ -163,10 +164,6 @@ struct DefaultObjectEntry
     uint32_t formID;            // 04
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-};
 
 // src: PC_PDB_2019
 class BGSDefaultObjectManager : public TESForm, public BSTSingletonImplicit<BGSDefaultObjectManager>
@@ -618,11 +615,6 @@ struct DefaultObjectsReadyEvent_EventSinkPtrArray : BSTArrayHeapAllocator, BSTAr
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<DefaultObjectsReadyEvent::Event>
 struct DefaultObjectsReadyEvent_EventSource {

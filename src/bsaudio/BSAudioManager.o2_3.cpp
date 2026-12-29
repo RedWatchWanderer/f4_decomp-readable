@@ -5,6 +5,12 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
+#include "NiAVObject.h"
+#include "shared/BSISoundOutputModel.h"
+#include "NiPointer.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x141acdbd0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -83,16 +89,10 @@ struct CachedSoundListType {
   CachedSoundNode *head;
 };
 
-class NiAVObject;
-class BSISoundOutputModel;
 class BSGameSound;
 class BSSoundInfo;
 class BSMultisound;
-template <class T> class NiPointer;
-struct BSTScatterTableDefaultKVStorage {};
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
-template <class K, class V, class Storage> struct BSTScatterTableEntry {};
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 template <class K, class V, class Storage, class Hash, class Allocator,
           unsigned Minimum>
 struct BSTScatterTableTraits {};

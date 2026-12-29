@@ -9,13 +9,9 @@
 #include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
 
-// src: PC_PDB_2019 0x140e705d0
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 class BGSProjectile;
 class QueuedFile;
@@ -346,12 +342,6 @@ public:
     BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount>* stackData;
 };
 
-// src: the read-lock methods used by the scoped inventory lock
-template <class T> struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
 namespace BSContainer
 {

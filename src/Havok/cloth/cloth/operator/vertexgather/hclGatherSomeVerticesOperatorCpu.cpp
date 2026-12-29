@@ -4,6 +4,7 @@
 #include "havok_base.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "shared/hclOperator.h"
 
 // @f4 0x141e267b0
 namespace ns_hclGatherSomeVerticesOperator_ctor_hclGatherSomeVerticesOperatorCpu {
@@ -259,12 +260,6 @@ public:
     hkMatrix4f m_meshFromWorld;
     unsigned int m_currentShadowIndex;
 };
-class hclOperator : public hkReferencedObject {
-public:
-    hkStringPtr m_name;
-    unsigned int m_type;
-    unsigned int m_userId;
-};
 class hclGatherSomeVerticesOperator : public hclOperator {
 public:
     struct VertexPair {
@@ -311,9 +306,6 @@ typedef unsigned int hkUint32;
 typedef unsigned long long hkUint64;
 typedef int hkInt32;
 
-struct hkBool {
-    char m_bool;
-};
 
 struct hkVector4f {
     __m128 m_quad;
@@ -379,12 +371,6 @@ struct hclTriangleBuffer {
     hkUint64 m_unk08;
 };
 
-class hkReferencedObject {
-public:
-    void* m_vtable;
-    hkUint32 m_memSizeAndRefCount;
-    hkUint32 m_pad0C;
-};
 
 class hclBuffer : public hkReferencedObject {
 public:
@@ -398,11 +384,6 @@ public:
     hkUint32 m_currentShadowIndex;
 };
 
-class hclOperator : public hkReferencedObject {
-public:
-    hkUint64 m_unk10;
-    hkUint64 m_unk18;
-};
 
 class hclGatherSomeVerticesOperator : public hclOperator {
 public:
@@ -492,11 +473,6 @@ public:
     hkMatrix4f m_meshFromWorld;
 };
 
-class hclOperator : public hkReferencedObject
-{
-    hkStringPtr operatorName; // Inferred from construction with the operator name.
-    hkUint32 operatorKind; // Inferred from the CPU dispatcher.
-};
 
 class hclGatherSomeVerticesOperator : public hclOperator
 {
@@ -555,11 +531,6 @@ public:
   hkMatrix4f m_worldFromMesh, m_meshFromWorld;
 };
 enum hclOperatorType {};
-class hclOperator : public hkReferencedObject {
-protected:
-  hkStringPtr m_name;
-  hkEnum<hclOperatorType, unsigned> m_type;
-};
 class hclGatherSomeVerticesOperator : public hclOperator {
 protected:
   struct VertexPair {

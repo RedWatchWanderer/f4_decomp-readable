@@ -8,6 +8,7 @@
 #include <xmmintrin.h>
 #include "shared/KeyPair.h"
 #include "shared/ValueBuffer.h"
+#include "hkAabb16.h"
 
 // @f4 0x1419e28e0
 namespace ns_hkMemoryAllocator_bufAlloc_hkRadixSort_SortData16 {
@@ -39,9 +40,6 @@ public:
     template <class T> T* _bufAlloc(int& numElemsInOut);
 };
 
-struct hkAabb16 {
-    char d[16];   // src: reasoned
-};
 
 // src: PC_PDB_2019 0x14193b610
 template <class T>
@@ -826,15 +824,6 @@ namespace ns_hk1AxisSweepT_scanListPadding2_1_unsigned_int_hkAabb24_16_24_WithKe
 typedef unsigned int hkUint32;
 typedef unsigned __int64 hkUint64;
 
-// src: Havok (hkPadSpu<T>, reduced)
-template <class T>
-class hkPadSpu
-{
-public:
-    void operator++() { ++m_storage; }
-
-    T m_storage;
-};
 
 // src: Havok (hkAabb24_16_24: min and max packed as 24/16/24 bits in 64-bit words; x is in the high word)
 struct hkAabb24_16_24
@@ -1129,13 +1118,6 @@ KeyPair* hk1AxisSweepT_scanListPadding2(
 
 // @f4 0x1419e3a40
 namespace ns_hk1AxisSweepT_scanListSIMD_1_unsigned_short_hkAabb16 {
-// src: Havok 2014.1.0 SDK, Common/Base/Types/Geometry/Aabb16/hkAabb16.h:105-108 (layout); body ported from the matched sibling scanListSIMD
-struct hkAabb16 {
-    __declspec(align(16)) hkUint16 m_min[3];
-    hkUint16 m_key;
-    hkUint16 m_max[3];
-    hkUint16 m_key1;
-};
 template <typename T, typename AABB> class hk1AxisSweepT {
 public:
     struct KeyPair { T m_keyA; T m_keyB; };
@@ -1215,13 +1197,6 @@ hk1AxisSweepT_scanListSIMD<1, unsigned short, hkAabb16>(
 
 // @f4 0x1419e3bb0
 namespace ns_hk1AxisSweepT_scanListSIMD_1_unsigned_int_hkAabb16 {
-// src: Havok 2014.1.0 SDK, Common/Base/Types/Geometry/Aabb16/hkAabb16.h:105-108 (layout); body ported from the matched sibling scanListSIMD
-struct hkAabb16 {
-    __declspec(align(16)) hkUint16 m_min[3];
-    hkUint16 m_key;
-    hkUint16 m_max[3];
-    hkUint16 m_key1;
-};
 template <typename T, typename AABB> class hk1AxisSweepT {
 public:
     struct KeyPair { T m_keyA; T m_keyB; };
@@ -1404,13 +1379,6 @@ hk1AxisSweepT_scanListSIMD<1, unsigned int, hkAabb24_16_24_WithKey>(
 
 // @f4 0x1419e3ed0
 namespace ns_hk1AxisSweepT_scanListSIMD_0_unsigned_short_hkAabb16 {
-// src: Havok 2014.1.0 SDK, Common/Base/Types/Geometry/Aabb16/hkAabb16.h:105-108 (layout); body ported from the matched sibling scanListSIMD
-struct hkAabb16 {
-    __declspec(align(16)) hkUint16 m_min[3];
-    hkUint16 m_key;
-    hkUint16 m_max[3];
-    hkUint16 m_key1;
-};
 template <typename T, typename AABB> class hk1AxisSweepT {
 public:
     struct KeyPair { T m_keyA; T m_keyB; };
@@ -1490,13 +1458,6 @@ hk1AxisSweepT_scanListSIMD<0, unsigned short, hkAabb16>(
 
 // @f4 0x1419e4040
 namespace ns_hk1AxisSweepT_scanListSIMD_0_unsigned_int_hkAabb16 {
-// src: Havok 2014.1.0 SDK, Common/Base/Types/Geometry/Aabb16/hkAabb16.h:105-108 (layout); body ported from the matched sibling scanListSIMD
-struct hkAabb16 {
-    __declspec(align(16)) hkUint16 m_min[3];
-    hkUint16 m_key;
-    hkUint16 m_max[3];
-    hkUint16 m_key1;
-};
 template <typename T, typename AABB> class hk1AxisSweepT {
 public:
     struct KeyPair { T m_keyA; T m_keyB; };
@@ -1970,13 +1931,6 @@ template struct hkArrayBase<Elem>;
 namespace ns_hkArray_clearAndDeallocate_SortData16 {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419e4750)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1984,22 +1938,6 @@ struct Elem {
     uint32_t f;
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_SortData16
@@ -2141,12 +2079,6 @@ int collide(
 
 // @f4 0x1419e50d0
 namespace ns_hk1AxisSweepT_unsigned_int_hkAabb16_collide_hk1AxisSweep16_2 {
-struct hkAabb16 {
-  unsigned short m_min[3];
-  unsigned short m_key;
-  unsigned short m_max[3];
-  unsigned short m_key1;
-};
 
 template <typename T, typename AABB> class hk1AxisSweepT {
 public:
@@ -2484,12 +2416,6 @@ int collide(
 
 // @f4 0x1419e57d0
 namespace ns_hk1AxisSweepT_unsigned_short_hkAabb16_collidePadding2_hk1AxisSweep16 {
-struct hkAabb16 {
-    unsigned short m_min[3];
-    unsigned short m_key;
-    unsigned short m_max[3];
-    unsigned short m_key1;
-};
 
 
 struct KeyPair16 {
@@ -2679,12 +2605,6 @@ int hk1AxisSweepT<unsigned short, hkAabb16>::collidePadding2(
 
 // @f4 0x1419e5b00
 namespace ns_hk1AxisSweepT_unsigned_int_hkAabb16_collidePadding2_hk1AxisSweep16 {
-struct hkAabb16 {
-    unsigned short m_min[3];
-    unsigned short m_key;
-    unsigned short m_max[3];
-    unsigned short m_key1;
-};
 
 template <typename TYPE>
 class hkPadSpu {
@@ -3059,9 +2979,6 @@ int32_t hk1AxisSweepT::collide(const hkAabb* pa, int32_t numA, KeyPair* __restri
 
 // @f4 0x1419e6590
 namespace ns_hk1AxisSweepT_unsigned_short_hkAabb16_collideSIMD_hk1AxisSweep16_2 {
-struct __declspec(align(16)) hkAabb16 {
-  unsigned short m_min[3], m_key, m_max[3], m_key1;
-};
 extern const __m128i hk1AxisSweepT_unsigned_short_hkAabb16_collideSIMD_maxU16;
 extern const __m128i hk1AxisSweepT_andBitsCst;
 
@@ -3735,17 +3652,7 @@ struct hkString
     }
 };
 
-class hkContainerHeapAllocator;
 
-template <class T, class A>
-struct hkArray
-{
-    T* begin() { return m_data; }
-    T& operator[](int i) { return m_data[i]; }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 struct hkRadixSort
 {

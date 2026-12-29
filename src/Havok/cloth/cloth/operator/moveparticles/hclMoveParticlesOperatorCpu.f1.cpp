@@ -1,6 +1,7 @@
 // Functions of Havok/cloth/cloth/operator/moveparticles/hclMoveParticlesOperatorCpu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hclOperator.h"
 
 // @f4 0x141eb1c30
 namespace ns_hclMoveParticlesOperator_execute_simd {
@@ -67,12 +68,6 @@ public:
     hkArray<hkVector4f, hkContainerHeapAllocator> m_particlePositionsPrevious;  // 0x28
 };
 
-class hclOperator : public hkReferencedObject
-{
-public:
-    hkStringPtr m_name;       // 0x10
-    unsigned int m_type;      // 0x18
-};
 
 class hclMoveParticlesOperator : public hclOperator
 {

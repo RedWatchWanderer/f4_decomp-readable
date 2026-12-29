@@ -6,6 +6,8 @@
 #include <intrin.h>
 #include "BSSimpleList.h"
 #include <new>
+#include "TESObjectREFR.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1403b8680
 namespace ns_TESObjectCELL_PickRandomTeleportDoorInSpace {
@@ -16,7 +18,6 @@ public:
 };
 
 class TESObjectCELL;
-class TESObjectREFR;
 class TESWorldSpace : public TESForm {
 public:
     TESObjectCELL* GetPersistentCell() const;
@@ -159,22 +160,6 @@ public:
     uint32_t uiPad1C;
 };
 
-// The reference-counted part of a reference.  src: PC_PDB_2019 BSHandleRefObject (base NiRefObject)
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 // BSTSmartPointer<ExtraDataList>.  src: PC_PDB_2019
 class Unknown_ExtraListPtr {

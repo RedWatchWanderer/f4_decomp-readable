@@ -36,6 +36,12 @@
 #include "shared/Range2_.h"
 #include "shared/Registrant.h"
 #include "shared/Vector3.h"
+#include "NiPointer.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "shared/IBSTCreator.h"
+#include "shared/BSTDerivedCreator.h"
+#include "BSPathingLocation.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140ffb2d0
 namespace ns_CombatArea_lambda_3917b636_operator_call {
@@ -354,7 +360,6 @@ bool CombatAreaShape_CheckLocation(CombatAreaShape* pShape, const BGSWorldLocati
 
 // @f4 0x140ffb630
 namespace ns_CombatAreaShape_CheckLocation_BSPathingLocation {
-class TESForm;
 class PathingCell
 {
 public:
@@ -433,11 +438,8 @@ public:
 };
 
 
-class TESForm;
 class CombatController;
-class BSPathingLocation;
 class BGSWorldLocation;
-class BGSSaveGameBuffer;
 
 
 namespace CombatMathUtilities
@@ -722,7 +724,6 @@ uint32_t CombatAreaShape_GetObjectType()
 
 // @f4 0x140ffbf50
 namespace ns_CombatAreaReference_SaveGame {
-struct BGSSaveGameBuffer;
 struct TESObjectREFR;
 struct CombatMathUtilitiesShape;
 
@@ -736,11 +737,6 @@ struct NiPointer_TESObjectREFR
     TESObjectREFR* object;
 };
 
-struct TESForm
-{
-    virtual void Dummy();
-    char pad[0x18];
-};
 
 struct BSHandleRefObject
 {
@@ -861,14 +857,7 @@ extern float fCombatAreaStandardMinimumRadius_uValue_str;
 // src: PC_PDB_2019 CombatController
 class CombatController;
 // src: RTTI
-class TESForm;
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 
 // src: PC_PDB_2019 BGSWorldLocation
 class BGSWorldLocation
@@ -1503,7 +1492,6 @@ uint32_t CombatAreaHoldPosition_GetObjectType()
 
 // @f4 0x140ffd7b0
 namespace ns_CombatAreaHoldPosition_SetActiveArea {
-struct TESForm;
 
 namespace CombatMathUtilities
 {
@@ -2625,15 +2613,12 @@ class CombatBlackboardKey : public CombatBlackboardMemberBase
 {
 };
 
-class TESObjectREFR;
 
 // src: symbol map (BSUntypedPointerHandle<IndexBits, AgeBits>)
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle;
 
 // src: symbol map (BSPointerHandle<T, Handle>)
-template <class T, class Handle>
-class BSPointerHandle;
 
 // src: symbol map (BSTSet<Key, HashPolicy>)
 template <class Key, template <class> class HashPolicy>
@@ -5421,10 +5406,6 @@ void BSTArray_ConstructDefaultItems_CombatAreaHoldPosition(HoldAreaArrayData* ar
 
 // @f4 0x141000cb0
 namespace ns_BSTDerivedCreator_CombatAreaHoldPosition_CombatObjectBase_Create {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -5433,7 +5414,6 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 
 class CombatAreaHoldPosition;
 
-class CombatObjectBase;
 
 template <class TDerived, class TBase> struct BSTDerivedCreator;
 
@@ -5516,13 +5496,6 @@ public:
     virtual ~CombatObjectBase();
 };
 
-// A counted pointer to a NiRefObject.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-template <class T>
-struct NiPointer {
-    NiPointer() : object(0) {}
-
-    T* object;
-};
 
 // A number that starts at zero.  src: reasoned
 struct Counter {
@@ -5612,7 +5585,6 @@ public:
 };
 
 class CombatObjectSaveLoadManager;
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 template<class T, class Manager, class Save, class Load>
 class CombatObjectT : public CombatObjectBase {};
@@ -5639,12 +5611,6 @@ public:
     virtual ~CombatAreaShape();
 };
 
-template<class Base>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator();
-    virtual Base* Create() const = 0;
-};
 
 template<class Derived, class Base>
 class BSTDerivedCreator : public IBSTCreator<Base> {
@@ -5787,13 +5753,7 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 
 class CombatAreaHoldPosition;
 
-template <class TDerived, class TBase> struct BSTDerivedCreator;
 
-// src: RTTI (.?AVCombatObjectBase@@)
-class CombatObjectBase : public NiRefObject {
-public:
-    virtual ~CombatObjectBase() {}
-};
 
 // src: RTTI (slot 2 of BSTDerivedCreator<CombatAreaHoldPosition, CombatObjectBase>'s vtable, shared by the factory classes built on it). Destroys an object
 // this creator made: deletes it through its virtual destructor.

@@ -21,6 +21,7 @@
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableEntry.h"
 #include "shared/TableEntry.h"
+#include "shared/StringHandle.h"
 
 // @f4 0x1413422f0
 namespace ns_GameScript_Profiler_dtor {
@@ -1043,13 +1044,6 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
 
 // @f4 0x141345360
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_uint64_BSLog {
-// One slot of a scatter table whose key and value are 8 bytes each.
-struct ScatterTableEntry
-{
-    uint64_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next; // NULL when the slot is free, the table's sentinel at the end of a chain
-};
 
 // The part of the engine's scatter table (hash map) that does not depend on the allocator.
 // Layout src: modding community (BSTScatterTable).
@@ -2555,10 +2549,6 @@ struct ResourceValue
     uintptr_t payload;
 };
 
-struct StringHandle
-{
-    const char* text;
-};
 
 struct ResourceRecord
 {
@@ -4187,10 +4177,6 @@ void BSTScatterTableBase_Rehash_uint_BSLog(Table_BSTScatterTableBase_Rehash_uint
 
 // @f4 0x141348390
 namespace ns_BSTScatterTableBase_Rehash_BSFixedString_BSLog {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
 
 struct ScatterEntry
 {
@@ -4265,10 +4251,6 @@ void BSTScatterTableBase_Rehash_BSFixedString_BSLog(ScatterTable* table)
 
 // @f4 0x1413484a0
 namespace ns_BSTScatterTableBase_Rehash_uint64_BSLog {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
 
 struct ScatterEntry
 {
@@ -4842,12 +4824,6 @@ bool StaticString::Set(const char* src, size_t maxLen) {
 
 // @f4 0x141348cf0
 namespace ns_BSTScatterTableKernel_SetAt_BSLog_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

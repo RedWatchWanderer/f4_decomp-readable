@@ -6,26 +6,17 @@
 #include <math.h>
 #include "shared/NiColor.h"
 #include "shared/NiColorA.h"
+#include "NiObject.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "NiPoint4.h"
 
 // @f4 0x141bb59d0
 namespace ns_NiLight_IsEqual {
 // src: PC_PDB_2019 0x141bb59d0
 
-class NiObject;
 
-class NiObjectNET : public NiRefObject
-{
-public:
-    virtual bool IsEqual(NiObject* pObject);
-};
 
-class NiAVObject : public NiObjectNET
-{
-public:
-    virtual bool IsEqual(NiObject* pObject);
-private:
-    unsigned char m_kAVObject[0x110];
-};
 
 class NiColor
 {
@@ -121,12 +112,6 @@ public:
     NiPoint3A operator*(const float fScalar) const { return NiPoint3A(_mm_mul_ps(*this, _mm_set1_ps(fScalar))); }
 };
 
-// src: PDB 1.10.155 (member)
-class NiPoint4
-{
-public:
-    float m_pt[4];
-};
 
 // src: PDB 1.10.155 (member, operator*)
 class NiMatrix3

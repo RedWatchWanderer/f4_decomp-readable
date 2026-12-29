@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "havok_base.h"
+#include "hkAabb16.h"
 
 // @f4 0x14178b0a0
 namespace ns_hknpHybridBroadPhase_update {
@@ -142,12 +143,6 @@ void* hknpHybridBroadPhase_buildTaskGraph(Object* apArg1, void* apArg2, void* ap
 namespace ns_hknpHybridBroadPhase_getExtents {
 // src: PC_PDB_2019 0x14178b5c0
 
-struct hkAabb16 {
-    unsigned short m_min[3];
-    unsigned short m_key;
-    unsigned short m_max[3];
-    unsigned short m_key1;
-};
 
 struct hknpHybridAabbTree {
     char* m_nodes;
@@ -255,7 +250,6 @@ public:
 
 class hknpWorld;
 class hknpCollisionFilter;
-struct hkAabb16;
 struct hknpBodyIdPair;
 
 template <class T>

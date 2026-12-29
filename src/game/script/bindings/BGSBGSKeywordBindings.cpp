@@ -12,6 +12,7 @@
 #include "shared/PapyrusVariable.h"
 #include "shared/ScriptObjectRef.h"
 #include "shared/Sink.h"
+#include "MemoryManager.h"
 
 // @f4 0x1413a82a0
 namespace ns_BGSBGSKeywordBindings_lambda_3763db3e_ctor {
@@ -361,7 +362,6 @@ void* BSScript_NativeFunction5_scalar_deleting_dtor_BGSKeyword_BGSLocation_TESOb
 
 // @f4 0x1413a8de0
 namespace ns_BSScript_NativeFunction5_scalar_deleting_dtor_BGSKeyword_bool_BGSLocation {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 

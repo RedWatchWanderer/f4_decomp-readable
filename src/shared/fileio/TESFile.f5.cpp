@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <errno.h>
 #include <string.h>
+#include "shared/BSStaticStringT.h"
 
 // @f4 0x14012e4a0
 namespace ns_TESFile_OpenTES_char {
@@ -14,15 +15,6 @@ struct MemoryContext {
   unsigned previous;
   MemoryContext(unsigned id) : previous(etMemContextS) { etMemContextS = id; }
   ~MemoryContext() { etMemContextS = previous; }
-};
-template <unsigned N> class BSStaticStringT {
-  char storage[N];
-  char *text;
-  unsigned length;
-
-public:
-  BSStaticStringT() : text(0), length(0) {}
-  char const *c_str() const { return text ? text : ""; }
 };
 class NiFile {
 public:

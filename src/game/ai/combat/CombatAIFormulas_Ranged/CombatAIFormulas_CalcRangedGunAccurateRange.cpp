@@ -10,10 +10,11 @@
 #include "Setting.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 #include "NiPoint3.h"
+#include "BSTArray_inst.h"
+#include "shared/BGSLocalizedString.h"
+#include "shared/BGSLocalizedStringDL.h"
+#include "shared/BGSPreloadable.h"
 
 class TESAmmo;
 class BGSMaterialSwap;
@@ -95,15 +96,6 @@ public:
     BGSSoundTagComponent SoundTagComponent;   // 0x60
 };
 
-// src: PC_PDB_2019 form components
-class BGSLocalizedString {
-public:
-    BSFixedString StringData;   // 0x0 (BSFixedStringCS, same layout)
-};
-class BGSLocalizedStringDL {
-public:
-    unsigned int uiID;   // 0x0
-};
 class TESFullName : public BaseFormComponent {
 public:
     BGSLocalizedString strFullName;   // 0x8
@@ -144,8 +136,6 @@ public:
 class BGSEquipType : public BaseFormComponent {
 public:
     BGSEquipSlot* pEquipSlot;   // 0x8
-};
-class BGSPreloadable : public BaseFormComponent {
 };
 class BGSMessageIcon : public BaseFormComponent {
 public:

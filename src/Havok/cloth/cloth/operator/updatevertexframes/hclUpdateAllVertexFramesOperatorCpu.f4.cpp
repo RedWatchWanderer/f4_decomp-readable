@@ -2,6 +2,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hclOperator.h"
 
 // @f4 0x141e284c0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -197,12 +198,6 @@ public:
     }
 };
 
-class hclOperator : public hkReferencedObject
-{
-public:
-    hkStringPtr m_name;
-    hkEnum<hclOperatorType, hkUint32> m_type;
-};
 
 class hclUpdateAllVertexFramesOperator : public hclOperator
 {
@@ -680,12 +675,6 @@ public:
     }
 };
 
-class hclOperator : public hkReferencedObject
-{
-public:
-    hkStringPtr m_name;
-    hkEnum<hclOperatorType, hkUint32> m_type;
-};
 
 class hclUpdateAllVertexFramesOperator : public hclOperator
 {

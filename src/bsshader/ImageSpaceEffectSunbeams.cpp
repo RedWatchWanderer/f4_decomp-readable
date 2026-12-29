@@ -9,6 +9,8 @@
 #include <utility>
 #include "shared/HandleOwner.h"
 #include "shared/ImageSpaceEffectParam.h"
+#include "shared/NiTPrimitiveArray.h"
+#include "shared/NiColor.h"
 
 // @f4 0x142870e60
 namespace ns_ImageSpaceEffectSunbeams_ctor {
@@ -98,13 +100,6 @@ public:
     int GetStencilBuffer() const;
 };
 
-template <class T>
-class NiTPrimitiveArray {
-public:
-    virtual ~NiTPrimitiveArray();
-    T* m_pBase;
-    unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
-};
 
 class ImageSpaceEffect {
 public:
@@ -132,9 +127,6 @@ struct CameraState {
 struct Target {
     unsigned width, height;
     char properties[24];
-};
-struct NiColor {
-    float r, g, b;
 };
 
 extern CameraState* BSShaderManager_spCamera;

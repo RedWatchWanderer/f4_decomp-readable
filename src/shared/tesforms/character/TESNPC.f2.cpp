@@ -16,6 +16,10 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "SEX.h"
+#include "TESForm.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/Shape.h"
 
 // @f4 0x1405b4500
 namespace ns_TESNPC_SetMorphSliderValue {
@@ -439,11 +443,6 @@ void TESNPC::SetFacialBoneMorphIntensity(float aIntensity)
 
 // @f4 0x1405ba6f0
 namespace ns_TESNPC_GetHeight {
-enum SEX
-{
-    SEX_MALE = 0,
-    SEX_FEMALE = 1,
-};
 
 class TESForm
 {
@@ -580,15 +579,6 @@ namespace BSRandom
     float Float0To1Seed(unsigned int aSeed);
 }
 
-// src: PDB 1.10.155 (member; the ranges this function does not touch are gaps)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t unknown008[0xC];
-    unsigned int iFormID;
-};
 
 // src: PDB 1.10.155 (member, GetWeight and its parameters; the range this function does not touch is a gap)
 class TESNPC
@@ -961,13 +951,6 @@ namespace ns_NPCAutoCalc_DistributePoints {
 
 class ActorValueInfo;
 
-// src: PDB 1.10.155 (the class template, from its instance BSTSingletonImplicit<ActorValue>: the size, 0x1, and QInstance)
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 // src: PDB 1.10.155 (base, members at their offsets, the size, 0x478; untouched ranges are gaps)
 class ActorValue : public BSTSingletonImplicit<ActorValue>
@@ -1147,7 +1130,6 @@ struct Point3 {
 extern const Point3 NiPoint3_UNIT_ALL;
 struct PointAdjustment { float negativeY, negativeZ, positiveY, positiveZ; };
 struct ShapeContext;
-struct Shape;
 struct ShapeIndex;
 struct VertexBlend {
     const Point3** weights;
@@ -1299,17 +1281,6 @@ unsigned lambda_7ea81543200614987cce10756ce56dcb::operator()(NiAVObject* apObj) 
 
 // @f4 0x1405cfe90
 namespace ns_BGSCharacterMorph_Transform_GetIsIdentity {
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    bool operator==(const NiPoint3& other) const
-    {
-        return x == other.x && y == other.y && z == other.z;
-    }
-};
 
 extern "C" const NiPoint3 NiPoint3_ZERO; // NiPoint3::ZERO
 

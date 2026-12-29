@@ -23,6 +23,17 @@
 #include "shared/PolymorphicObject.h"
 #include "shared/ReadWriteLock.h"
 #include "BSFixedString.h"
+#include "shared/IProcedureTreeExecState.h"
+#include "shared/BGSTypedItem.h"
+#include "BSTEventSink.h"
+#include "shared/IAIWorldLocation.h"
+#include "BSPointerHandle.h"
+#include "shared/BSPathingRequest.h"
+#include "BSTArray_inst.h"
+#include "shared/BGSPackageDataList.h"
+#include "shared/IBSTCreator.h"
+#include "shared/BSPathingStreamRead.h"
+#include "AITimeStamp.h"
 
 // @f4 0x14070b820
 namespace ns_BGSProcedureUseMagic_lambda_3763db3e_ctor {
@@ -339,7 +350,6 @@ extern "C" void BGSProcedureUseMagic_Process(void* self, void* arg)
 // @f4 0x14070bb60
 namespace ns_BGSProcedureUseMagic_InitSDM {
 class BGSProcedureUseMagic; // src: RTTI
-class IProcedure;           // src: RTTI
 
 class BSFixedString // src: RTTI
 {
@@ -479,11 +489,6 @@ public:
   void Process(BGSProcessContext &arContext, bool abRideHorse);
 };
 
-class IProcedureTreeExecState {
-public:
-  virtual void v0();
-  virtual void v1();
-};
 
 struct ExecStateCreator {
   virtual void dummy();
@@ -594,19 +599,13 @@ void BGSProcedureUseMagic::ProcessLow(BGSProcessContext &arContext) const {
 
 // @f4 0x14070cdd0
 namespace ns_BGSProcedureUseMagicExecState_ctor {
-class IProcedureTreeExecState {public:virtual ~IProcedureTreeExecState();};
-template<class T,class B> class BGSTypedItem:public B {};
-template<class T> class BSTEventSink {public:virtual ~BSTEventSink();};
 struct TESSpellCastEvent;
-class TESObjectREFR;
-class IAIWorldLocation;
 class BGSProcedureTravelExecState;
 class MagicItem;
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 template<unsigned IndexBits,unsigned AgeBits> class BSUntypedPointerHandle {
 public:unsigned int uiHandle;BSUntypedPointerHandle():uiHandle(BSUntypedPointerHandle_21_5_hNull) {}
 };
-template<class T,class H> class BSPointerHandle:public H {};
 namespace MagicSystem {enum CastingSource {};}
 extern "C" void TESObjectREFR_Events_RegisterForSpellCast(BSTEventSink<TESSpellCastEvent>* sink);
 class BGSProcedureUseMagicExecState:public BGSTypedItem<BGSProcedureUseMagicExecState,IProcedureTreeExecState>,public BSTEventSink<TESSpellCastEvent> {
@@ -1015,14 +1014,6 @@ public:
 
 class CustomActorPackageData;
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    volatile long m_refCount;   // 08
-};
 
 // src: RTTI (PathingRequest)
 class PathingRequest : public BSPathingRequest
@@ -1254,15 +1245,6 @@ public:
 
 class TESObjectREFR;
 
-// src: symbol map (BSTArray<T, BSTArrayHeapAllocator>::SetSize)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    bool SetSize(uint32_t size);
-
-    T& operator[](uint32_t index) const { return static_cast<T*>(data)[index]; }
-};
 
 // src: symbol map (BGSLoadGameBuffer)
 class BGSLoadGameBuffer
@@ -1297,14 +1279,6 @@ class IPackageDataAIWorldLocationHandle : public IPackageDataAIWorldLocationHand
 {
 };
 
-// src: PC_PDB_2019 (BGSPackageDataList)
-class BGSPackageDataList
-{
-public:
-    IPackageData* GetByUID(uint8_t uid) const;
-
-    uint8_t pad00[0x18];
-};
 
 // src: PC_PDB_2019 (CustomActorPackageData)
 class CustomActorPackageData
@@ -1348,13 +1322,6 @@ public:
     virtual void LoadGame(BGSLoadFormBuffer* buffer);
 };
 
-// src: symbol map (IBSTCreator<IAIWorldLocation>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const;          // slot 1
-};
 
 // src: symbol map (BSTFactoryManager<BSFixedString, IBSTCreator<T>, 16, BSTSingletonImplicit>)
 template <class Key, class Creator, int N, template <class> class Singleton>
@@ -1415,14 +1382,6 @@ public:
 
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IAIWorldLocation>, 16, BSTSingletonImplicit> AIWorldLocationFactory;
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    volatile long m_refCount;   // 08
-};
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
@@ -1447,26 +1406,6 @@ struct BSTSmartPointer
     T* m_pointer;
 };
 
-// src: RTTI (BSPathingStreamRead)
-class BSPathingStreamRead
-{
-public:
-    virtual void vf00();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void vf0a();
-    virtual void vf0b();
-    virtual void vf0c();
-    // src: reasoned name (slot 13, reads a pathing request smart pointer)
-    virtual void ReadRequest(BSTSmartPointer<BSPathingRequest>& request);
-};
 
 // src: symbol map (PathingStreamLoadGame); constructor and destructor are out of line
 struct PathingStreamLoadGame
@@ -1480,13 +1419,6 @@ struct PathingStreamLoadGame
     BGSLoadGameBuffer* m_buffer;    // 08
 };
 
-// src: PC_PDB_2019 (AITimeStamp)
-struct AITimeStamp
-{
-    void LoadGame(BGSLoadGameBuffer* buffer);
-
-    float m_time;
-};
 
 // src: PC_PDB_2019 (IProcedureTreeExecState)
 class IProcedureTreeExecState
@@ -2292,10 +2224,8 @@ bool BGSLoadGameBuffer_LoadFormID_MagicItem(LoadStream* a_stream, MagicItem** a_
 // @f4 0x14070e5f0
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureUseMagic {
 class BGSProcedureUseMagic;
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class IProcedure;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
 template <class T>
@@ -2639,7 +2569,6 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureUseMagicExecState(Polymorphi
 
 // @f4 0x14070e940
 namespace ns_BSTDerivedCreator_BGSProcedureUseMagic_IProcedure_scalar_deleting_dtor {
-class IProcedure;
 
 // Interface for factory creators producing objects of type T.
 template <class T>

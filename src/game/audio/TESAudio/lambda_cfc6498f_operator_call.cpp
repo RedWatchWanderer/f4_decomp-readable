@@ -2,13 +2,12 @@
 #include "BSPointerHandle.h"
 #include "MemoryManager.h"
 #include "TESObjectREFR.h"
-class BSAudio;
-class BSAudioManager;
-class BSISoundDescriptor;
-class MemoryManager;
-class NiPoint3;
-class NiPoint3A;
-class TESObjectREFR;
+#include "shared/BSAudio.h"
+#include "shared/BSAudioManager.h"
+#include "shared/BSISoundDescriptor.h"
+#include "NiPoint3.h"
+#include "NiPoint3A.h"
+#include "shared/HandleManager.h"
 extern bool BSSoundHandle_IsPaused(BSSoundHandle const *self);
 extern bool BSSoundHandle_Release(BSSoundHandle *self, bool abImmediate);
 extern class BSAudio &BSAudioManager_QInstance();
@@ -24,10 +23,6 @@ extern bool BSSoundHandle_Play(BSSoundHandle *self);
 extern float BSRandom_Float(float aMin, float aMax);
 extern bool BSSoundHandle_FadeOutAndRelease(BSSoundHandle *self, unsigned short ausMilliseconds);
 
-class BSISoundDescriptor {
-public:
-  virtual ~BSISoundDescriptor();
-};
 struct BGSSoundDescriptorForm : TESForm, BSISoundDescriptor {};
 namespace TESSoundDefs {
 struct RepeaterData {
@@ -87,7 +82,6 @@ public:
     return *this;
   }
 };
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
@@ -119,8 +113,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
 }
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefResolver;
 
-class BSAudioManager {};
-class BSAudio : public BSAudioManager {};
 struct UpdateRepeater {
   const float &frameTime;
 };

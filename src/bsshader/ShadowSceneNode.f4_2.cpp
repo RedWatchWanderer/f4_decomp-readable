@@ -9,29 +9,10 @@
 #include "NiPoint3.h"
 #include "NiTransform.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x14280ebb0
 namespace ns_ShadowSceneNode_dtor {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-    void DecRefCount() {
-        unsigned newRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-};
-template<class T> class NiPointer {
-public:
-    T *m_pObject;
-    ~NiPointer() {
-        T *object = m_pObject;
-        if (object)
-            object->DecRefCount();
-    }
-};
 class BSLight : public NiRefObject {};
 class BSShadowDirectionalLight : public BSLight {};
 class BSFogProperty : public NiRefObject {};

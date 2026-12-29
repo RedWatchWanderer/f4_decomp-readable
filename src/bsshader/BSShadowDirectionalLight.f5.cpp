@@ -23,7 +23,6 @@ namespace ns_init_fShadowDistance {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
-struct Setting;
 
 struct SettingCollection
 {
@@ -81,7 +80,6 @@ namespace ns_init_fSunUpdateThreshold {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
-struct Setting;
 
 struct SettingCollection
 {

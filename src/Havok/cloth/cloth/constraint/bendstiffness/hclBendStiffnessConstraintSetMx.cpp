@@ -1,6 +1,7 @@
 // Functions of Havok/cloth/cloth/constraint/bendstiffness/hclBendStiffnessConstraintSetMx in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hclConstraintSet.h"
 
 // @f4 0x14200fd80
 namespace ns_hclBendStiffnessConstraintSetMx_solveSinglesRestPoseConfig {
@@ -26,12 +27,6 @@ extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
 // src: Reasoned from the end command in the monitor stream.
 extern const char str_Et[];
 
-// src: RTTI and constraint set constructor, with a reasoned name for the type field.
-class hclConstraintSet : public hkReferencedObject
-{
-    hkStringPtr m_name;
-    int m_type;
-};
 
 // src: PC_PDB_2019 0x14200fd80
 class hclBendStiffnessConstraintSetMx : public hclConstraintSet

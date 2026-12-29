@@ -1,5 +1,6 @@
 // Functions of game/interface/menus/MainMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/SWFToCodeFunctionHandler.h"
 
 // @f4 0x1412a1b20
 namespace ns_MainMenu_HandleEvent {
@@ -71,13 +72,6 @@ private:
     bool inputEnabled;
 };
 
-class SWFToCodeFunctionHandler {
-public:
-    virtual ~SWFToCodeFunctionHandler();
-
-private:
-    unsigned int refCount;
-};
 
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 public:

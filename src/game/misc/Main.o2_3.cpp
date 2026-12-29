@@ -10,6 +10,8 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "NiPointer.h"
+#include "NiPoint3.h"
 
 // @f4 0x140d360a0
 namespace ns_Main_StartUp {
@@ -785,13 +787,6 @@ struct HighActorCuller {
     void Run(class NiCamera* camera);
 };
 
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class NiCamera;
 
@@ -2989,12 +2984,6 @@ void InitializeStaticServices() {
 
 // @f4 0x140d3f900
 namespace ns_Main_InitPlayerStart {
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 
 class TESObjectCELL
 {

@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "NiObject.h"
 
 // @f4 0x141c463f0
 namespace ns_NiStringPalette_LoadBinary {
@@ -156,16 +157,6 @@ namespace ns_NiStringPalette_IsEqual {
 // same bytes.
 
 
-// Base class of every game object: a vtable pointer plus the reference count.
-// Declared here in the shape the shared headers give it (16 bytes).
-class NiObject
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);
-
-    unsigned int m_uiRefCount;   // 0x08
-    unsigned int m_uiUnknown;    // 0x0c
-};
 
 // A string palette owns a character buffer of a fixed capacity and records how
 // much of it is used.

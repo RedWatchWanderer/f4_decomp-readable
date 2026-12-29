@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1428dc240
 namespace ns_NVFlex_DebrisInstanceData_dtor {
@@ -31,19 +32,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	~NiPointer()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(BSTArrayHeapAllocator* a_allocator);
 void BSTArrayBase_dtor(BSTArrayBase* a_base);

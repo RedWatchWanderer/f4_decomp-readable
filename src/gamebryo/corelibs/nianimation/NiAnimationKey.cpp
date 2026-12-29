@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "shared/VirtualObject.h"
+#include "shared/NiQuaternion.h"
 
 // @f4 0x141c2bf80
 namespace ns_NiAnimationKey_CreateFromStream {
@@ -210,10 +211,6 @@ public:
     float m_fValue;
 };
 
-class NiQuaternion {
-public:
-    float m_fW, m_fX, m_fY, m_fZ;
-};
 
 class NiRotKey : public NiAnimationKey {
 public:

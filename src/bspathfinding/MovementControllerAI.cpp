@@ -14,6 +14,12 @@
 #include "shared/BSFixedString_dtor_.h"
 #include "shared/IMovementControllerRegisterInterface.h"
 #include "shared/StaticObject.h"
+#include "shared/RefCounted.h"
+#include "IMovementInterface.h"
+#include "shared/SourceStruct.h"
+#include "BSIntrusiveRefCounted.h"
+#include "shared/MovementAgent.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1424ec510
 namespace ns_MovementControllerAI_dtor {
@@ -399,10 +405,6 @@ public:
     uint32_t count;
 };
 
-class BSIntrusiveRefCounted {
-public:
-    long refCount;
-};
 
 extern "C" bool FindAgentByNameFunctor(MovementAgent* agent, BSFixedString const& name);
 
@@ -1149,8 +1151,6 @@ void EntryArray::BSTArray_ConstructItems_IMovementInterface(uint32_t index, uint
 
 // @f4 0x1424efc00
 namespace ns_Find_ActiveAgentSmartPtr {
-class BSFixedString;
-class MovementAgent;
 class MovementControllerAI {
 public:
     class ActiveAgentSmartPtr {
@@ -2154,12 +2154,6 @@ public:
 
 extern const NiPoint3 NiPoint3_ZERO;
 
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-    void* m_pScrap;
-};
 
 class BSTObjectArenaMovingSphere : public BSTObjectArenaScrapAllocBase
 {
@@ -3231,7 +3225,6 @@ Holder* MovementControllerAI_ActiveArbiterSmartPtr_scalar_deleting_dtor(Holder* 
 // @f4 0x1424f1c10
 namespace ns_BSPathingStreamSimpleBufferRead_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -3291,7 +3284,6 @@ void* IMovementControllerDataTracker::IMovementControllerDataTracker_scalar_dele
 // @f4 0x1424f1cb0
 namespace ns_IMovementControllerRegisterInterface_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -3556,10 +3548,6 @@ public:
 
 inline void* operator new(size_t, void* where) { return where; }
 
-struct RefCounted {
-    uint64_t unk00;
-    volatile long refCount;
-};
 
 struct TaggedPointer {
     __forceinline TaggedPointer(const TaggedPointer& other) {
@@ -3818,15 +3806,6 @@ void SmallArr::ClearElements(bool freeMem) {
 
 // @f4 0x1424f2260
 namespace ns_BSTArray_Clear_MovementArbiter {
-// The block of a BSTArray on the scrap heap: the heap, then the data.  src: RTTI (class key)
-class BSScrapArrayAllocator {
-public: // members
-    BSScrapArrayAllocator() : scrapHeap(0), data(0), capacity(0) {}
-
-    void* scrapHeap;
-    void* data;
-    uint32_t capacity;
-};
 
 // A reference-counted object deleted through its virtual destructor.
 class ScrapArrayRefObject {
@@ -4380,14 +4359,6 @@ void BSTArray<MovementControllerAI::ActiveArbiterSmartPtr, BSTSmallArrayHeapAllo
 
 // @f4 0x1424f28d0
 namespace ns_BSTArray_BSTTuple_char_unsigned_int_BSScrapArrayAllocator_InitialReserve {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -4666,8 +4637,6 @@ struct BSFixedString {
     ~BSFixedString();
 };
 
-struct IMovementInterface {
-};
 
 struct MoveElement {
     BSFixedString key;
@@ -4954,14 +4923,6 @@ void List::BSTObjectArena_RemoveHeadPage_ObstaclePolygon(uint8_t flag)
 
 // @f4 0x1424f3140
 namespace ns_BSTArray_SetAllocSize_BSTTuple_BSScrapArrayAllocator {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -4987,10 +4948,6 @@ int TupleFirstIndexMapping(void* p) { return *(int*)p; }
 
 // @f4 0x1424f3210
 namespace ns_BSTArray_BSTTuple_unsigned_int_unsigned_int_BSScrapArrayAllocator_begin {
-struct SourceStruct
-{
-    uint8_t unk00[24];
-};
 
 extern "C" uint64_t* BSTArray_BSTTuple_unsigned_int_unsigned_int_BSScrapArrayAllocator_begin(SourceStruct* self, uint64_t* dest)
 {

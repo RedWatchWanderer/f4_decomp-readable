@@ -307,11 +307,6 @@ struct ThreadMemory {
     BlockAllocator* allocator;  // +0x58
 };
 
-struct hkBool {
-    char value;
-    hkBool(bool b) { value = (char)b; }
-    operator bool() const { return value != 0; }
-};
 
 struct SimSettings {
     __m128 gravity;           // +0x00

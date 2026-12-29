@@ -319,7 +319,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_N
 
 // @f4 0x140287350
 namespace ns_BSTScatterTableBase_KillTable_BSNavmeshObstacleCoverDataArray {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
@@ -1080,7 +1079,6 @@ struct BSPathingStreamRead
     const BSPathingStreamReadVTable* vtable;
 };
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern const BSPathingStreamReadVTable BSPathingStreamRead_vftable;

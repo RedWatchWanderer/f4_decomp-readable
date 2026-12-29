@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "MemoryManager.h"
 
 // src: PC_PDB_2019 0x141c196a0
 // NiControllerSequence::IDTag's vector deleting destructor: walk the tag array backwards,
@@ -12,14 +13,6 @@ public:
     void* m_pcStr;              // +0x00
 };
 
-class MemoryManager
-{
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-
-public:
-    void Deallocate(void* apBlock, bool abFreeMemory);
-};
 
 // A derived helper reaches the protected static function without changing MemoryManager itself.
 class MemoryManagerAccess : public MemoryManager

@@ -18,6 +18,12 @@
 #include "shared/NiRefObj.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "BSFixedString.h"
+#include "TESForm.h"
+#include "NiPointer.h"
+#include "Actor.h"
+#include "NiAVObject.h"
+#include "shared/FixedString.h"
 
 // @f4 0x140838f30
 namespace ns_DialogueCameraState_lambda_3917b636_operator_call {
@@ -136,10 +142,6 @@ struct ObjectWithHandleRef
     NiRefObject handleRef;
 };
 
-struct BSFixedString // src: PDB 1.10.155
-{
-    const char* m_pString;
-};
 
 // Fields used by this destructor, at their real offsets.  // src: PDB 1.10.155
 struct DialogueCameraState
@@ -263,33 +265,12 @@ void DialogueCameraState_dtor(DialogueCameraState* self)
 // @f4 0x1408392e0
 namespace ns_DialogueCameraState_Begin {
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    char pad08[0x20 - 8];
-};
 class Actor : public TESObjectREFR {
 public:
     const NiPoint3& GetLocationOnActor() const;
 };
 class NiNode;
 
-template<class T>
-class NiPointer {
-public:
-    T* ptr;
-    NiPointer& operator=(T* p) {
-        T* old = ptr;
-        if (old != p) {
-            if (p)
-                p->IncRefCount();
-            ptr = p;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-};
 
 class ImageSpaceModifierInstance {
 public:
@@ -297,7 +278,6 @@ public:
 };
 class ImageSpaceModifierInstanceForm;
 class BGSCameraShot;
-template<class T> class BSSimpleList;
 class BGSCameraPath;
 class HUDModeType;
 namespace HUDMode {
@@ -926,58 +906,8 @@ namespace ns_DialogueCameraState_PlayEventCamera {
 // remembers the location and target references it plays at, and resets the
 // per-shot state.
 
-// Private stand-ins until include/ has these types (Q5).
-class TESForm
-{
-public:
-    virtual void Unused00();
-    virtual void Unused08();
 
-    uint8_t aucUnk10[0x18];     // 0x10
-};
 
-// The engine's reference-counted base for references.
-class BSHandleRefObject
-{
-public:
-    virtual void Unused00();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    uint32_t m_uiRefCount;      // 0x08
-};
-
-// A counted pointer to a reference.
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* pObject)
-    {
-        T* pPrevious = m_pObject;
-        if (pPrevious != pObject)
-        {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pPrevious)
-                pPrevious->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 class TESModel
 {
@@ -1006,7 +936,6 @@ public:
 };
 
 class ImageSpaceModifierInstanceForm;
-class Actor;
 class NiNode;
 class BGSCameraPath;
 
@@ -1323,10 +1252,7 @@ void TwoStepObject::DialogueCameraState_Revert()
 
 // @f4 0x14083b4d0
 namespace ns_DialogueCameraState_SetCameraLocationAndTarget {
-class NiAVObject;
-class BSFixedString;
 class TESObjectREFR;
-class Actor;
 struct ReferenceMethods {
   void *referenceMethods[139];
   NiAVObject *(*get3D)(TESObjectREFR *, bool);
@@ -1443,7 +1369,6 @@ void DialogueCameraState::SetCameraLocationAndTarget(
 
 // @f4 0x14083b800
 namespace ns_DialogueCameraState_UseNextCamera {
-class TESObjectREFR;
 class TESConditionItem;
 
 class TESCondition {
@@ -1646,21 +1571,10 @@ rememberShot:
 
 // @f4 0x14083bb00
 namespace ns_DialogueCameraState_FindNewCameraList {
-class Actor;
 class BGSCameraShot;
 class ImageSpaceModifierInstanceForm;
 class NiNode;
-class TESObjectREFR;
 
-// src: PC_PDB_2019 0x14083bb00
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return object; }
-
-private:
-    T* object; // src: reasoned name for the stored pointer
-};
 
 // src: reasoned name for the path's embedded camera-shot list
 class BGSCameraPath {
@@ -2643,10 +2557,6 @@ void* UserEvents_QForward()
 
 // @f4 0x14083d5a0
 namespace ns_UserEvents_QLook {
-struct FixedString
-{
-    const char* text;
-};
 
 extern FixedString UserEvents_QLook_LookStr;
 extern uint32_t UserEvents_QLook_local_static_guard;

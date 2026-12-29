@@ -8,6 +8,9 @@
 #include <math.h>
 #include "Setting.h"
 #include "shared/NiColor.h"
+#include "NiObject.h"
+#include "NiObjectNET.h"
+#include "shared/NiTFlags.h"
 
 // @f4 0x14031fec0
 namespace ns_TESObjectLIGH_Load {
@@ -271,8 +274,6 @@ namespace ns_TESObjectLIGH_Update_NiPointer {
 class NiCamera;
 class NiLight;
 class NiNode;
-class NiObject;
-class NiObjectNET;
 class NiRTTI;
 class NiStream;
 class NiTimeController;
@@ -285,7 +286,6 @@ namespace BSRandom
 }
 
 
-template <class T> class NiTFlags;
 
 class NiUpdateData
 {

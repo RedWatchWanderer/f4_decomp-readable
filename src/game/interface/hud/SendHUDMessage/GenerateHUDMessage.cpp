@@ -1,7 +1,7 @@
 #include "f4_common.h"
+#include "BSFixedString.h"
 typedef uint64_t vfunc_t(...);
 
-class BSFixedString;
 class MemoryManager;
 void ** AssignStringHandle(void **, char const *);
 namespace InterfaceStrings { ::BSFixedString const & QHUDMenu(); }

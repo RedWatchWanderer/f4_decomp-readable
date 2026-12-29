@@ -9,10 +9,10 @@
 #include "TESObjectREFR.h"
 #include <ctype.h>
 #include <new>
+#include "shared/DynamicMemoryManagementPol.h"
 
 // @f4 0x1404eaed0
 namespace ns_ScriptCompiler_MessageBoxCompile_bool {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
@@ -305,7 +305,6 @@ struct SCRIPT_WORD {
     memset(pWord, 0, sizeof(pWord));
   }
 };
-class DynamicMemoryManagementPol;
 template <class CharT, int MaxLength, class Policy> class BSStringT {
 public:
   CharT *pString;

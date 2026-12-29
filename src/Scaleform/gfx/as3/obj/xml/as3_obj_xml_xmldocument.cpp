@@ -7,6 +7,7 @@
 #include "shared/Counted.h"
 #include "shared/HandleTarget.h"
 #include "shared/Less.h"
+#include "shared/MemoryHeap.h"
 
 // @f4 0x1424177b0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLDocument_MakeClassTraits {
@@ -640,11 +641,6 @@ void Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLDocument_dtor(HandleOwner* object) 
 
 // @f4 0x142417d90
 namespace ns_Scaleform_GFx_AS3_Instances_fl_xml_XMLDocument_dtor {
-struct Counted
-{
-    char pad00[0x20];
-    uint32_t refs;              // 0x20
-};
 
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* object);
 
@@ -1128,23 +1124,6 @@ struct CollectedPointer {
     CollectedObject* object;
 };
 
-// The library's memory heap.
-class MemoryHeap {
-public:
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
-    virtual void Unknown10();
-    virtual void Unknown11();
-    virtual void Free(void* block);
-};
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 

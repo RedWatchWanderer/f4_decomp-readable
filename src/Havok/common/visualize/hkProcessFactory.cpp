@@ -8,6 +8,8 @@
 #include "shared/HashSlot.h"
 #include "shared/ThreadData.h"
 #include "shared/hkSignal.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x1419d1020
 namespace ns_hkProcessFactory_getProcessName {
@@ -253,13 +255,6 @@ public:
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 namespace hkProcessFactory
 {
@@ -432,29 +427,6 @@ void* target(void* self, uint32_t flags) {
 namespace ns_hkProcessFactory_scalar_deleting_dtor {
 extern "C" void* (__stdcall* imp_TlsGetValue)(unsigned long dwTlsIndex);   // __imp_TlsGetValue
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-class hkMemoryRouter {
-public:
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(imp_TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    hkMemoryAllocator* m_heap;   // 58
-};
 
 class hkReferencedObject {
 public:
@@ -581,12 +553,6 @@ HashSlot* hkArrayBase_hkProcessFactory_ProcessIdPair_reserve(HashTable* table, H
 
 // @f4 0x1419d16d0
 namespace ns_hkArrayBase_hkProcessFactory_ProcessIdPair_clear {
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-    const char* m_stringAndFlags;
-};
 
 class hkProcessFactory
 {

@@ -11,6 +11,7 @@
 #include "shared/BSFixedString_dtor_.h"
 #include "shared/FixedString.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140f30bb0
 namespace ns_LoadedSetForHighActorDescription_ctor {
@@ -366,7 +367,6 @@ Registry::Registry()
 
 // @f4 0x140f31230
 namespace ns_ActiveSetForMotionDrivenActorDescription_ctor {
-struct BSFixedString { const char* value; };
 void BSTArrayBase_ctor(BSTArrayBase*);
 void BSTArrayBase_dtor(BSTArrayBase*);
 void BSFixedString_ctor_2(BSFixedString*, const BSFixedString*);
@@ -538,7 +538,6 @@ Registry* ActiveSetForMotionDrivenActorDescription_ctor(Registry* registry)
 
 // @f4 0x140f31c30
 namespace ns_ActiveSetForGraphDrivenAnimationDrivenTargetPosAndVelTweenerActorDescription_ctor {
-struct BSFixedString { const char* value; };
 void BSTArrayBase_ctor(BSTArrayBase*);
 void BSTArrayBase_dtor(BSTArrayBase*);
 void BSFixedString_ctor_2(BSFixedString*, const BSFixedString*);
@@ -706,7 +705,6 @@ Registry* ActiveSetForGraphDrivenAnimationDrivenTargetPosAndVelTweenerActorDescr
 
 // @f4 0x140f32110
 namespace ns_ActiveSetForGraphDrivenAnimationDrivenUpdateToFaceTargetDescription_ctor {
-struct BSFixedString { const char* value; };
 void BSTArrayBase_ctor(BSTArrayBase*);
 void BSTArrayBase_dtor(BSTArrayBase*);
 void BSFixedString_ctor_2(BSFixedString*, const BSFixedString*);
@@ -874,7 +872,6 @@ Registry* ActiveSetForGraphDrivenAnimationDrivenUpdateToFaceTargetDescription_ct
 
 // @f4 0x140f325f0
 namespace ns_ActiveSetForGraphDrivenAnimationDrivenFixedDeltaTweenerActorDescription_ctor {
-struct BSFixedString { const char* value; };
 void BSTArrayBase_ctor(BSTArrayBase*);
 void BSTArrayBase_dtor(BSTArrayBase*);
 void BSFixedString_ctor_2(BSFixedString*, const BSFixedString*);
@@ -1041,7 +1038,6 @@ Registry* ActiveSetForGraphDrivenAnimationDrivenFixedDeltaTweenerActorDescriptio
 
 // @f4 0x140f33300
 namespace ns_ActiveSetForPlannerDirectControlActorDescription_ctor {
-struct BSFixedString { const char* value; };
 void BSTArrayBase_ctor(BSTArrayBase*);
 void BSTArrayBase_dtor(BSTArrayBase*);
 void BSFixedString_ctor_2(BSFixedString*, const BSFixedString*);
@@ -1197,7 +1193,6 @@ Registry* ActiveSetForPlannerDirectControlActorDescription_ctor(Registry* regist
 
 // @f4 0x140f33d90
 namespace ns_ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription_ctor {
-struct BSFixedString { const char* value; };
 void BSTArrayBase_ctor(BSTArrayBase*);
 void BSTArrayBase_dtor(BSTArrayBase*);
 void BSFixedString_ctor_2(BSFixedString*, const BSFixedString*);
@@ -1369,7 +1364,6 @@ Registry* ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription_ctor(R
 
 // @f4 0x140f343c0
 namespace ns_ActiveSetForGraphDrivenAnimationDrivenAllowPlannerRotationActorDescription_ctor {
-struct BSFixedString { const char* value; };
 void BSTArrayBase_ctor(BSTArrayBase*);
 void BSTArrayBase_dtor(BSTArrayBase*);
 void BSFixedString_ctor_2(BSFixedString*, const BSFixedString*);
@@ -1625,9 +1619,6 @@ extern "C" Cls* ActiveSetForMotionDrivenFlightLowActorDescription_ctor(Cls* self
 namespace ns_MovementControllerActiveSetDescription_Description_ctor_4_BSFixedString {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-struct BSFixedString {
-    void* data;
-};
 
 struct Result {
     BSFixedString str0;
@@ -1756,12 +1747,6 @@ void BSTArray_ConstructItems_BSFixedString_256(ElementArray* object, uint32_t in
 
 // @f4 0x140f36250
 namespace ns_BSTArray_ConstructItems_BSFixedString_24 {
-// An interned, reference-counted string; the object is one pointer to the string pool entry.  src: CommonLibF4
-class BSFixedString
-{
-public:
-    const void* _data;
-};
 
 // The callee: BSFixedString's copy constructor (keeps the shared string pool entry alive).  src: PDB 1.10.155
 void BSFixedString_ctor_2(BSFixedString* pThis, const BSFixedString* aOther);
@@ -3054,12 +3039,6 @@ public:
     void* Data() const { return (capacity & 0x80000000) ? (void*)&heap : heap; }
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T* Elements() const { return (T*)this->Data(); }
-};
 
 class BSPathingStreamWrite
 {
@@ -3101,11 +3080,6 @@ namespace ns_BSPathingStream_Trait_Write_BSFixedString_32 {
 // addr: 0x140f37a50
 // src: public symbol name, PC_PDB_2019 0x140f37a50
 
-class BSFixedString
-{
-public:
-    void* data;
-};
 
 class BSPathingStream
 {

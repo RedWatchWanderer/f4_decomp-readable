@@ -2,8 +2,8 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define g_intVectorConstants g_intVectorConstants_2
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
 
-class hkcdVertex : public hkVector4f {};
 
 class hkFourTransposedPointsf
 {

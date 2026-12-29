@@ -8,6 +8,7 @@
 #include "shared/ThreadData.h"
 #include "shared/ValueBuffer.h"
 #include "shared/hkObj.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141e07170
 namespace ns_hknpTyremarkPoint_staticClass {
@@ -173,8 +174,6 @@ void* Obj::hkArray_hknpTyremarkPoint_hkContainerHeapAllocator_ctor()
 
 // @f4 0x141e07280
 namespace ns_hkArrayBase_hknpTyremarksWheel_ctor {
-// src: PC_PDB_2019 0x141e07280
-class hkFinishLoadedObjectFlag { public: int m_finishing; };
 class hknpTyremarkPoint {
 public:
     hknpTyremarkPoint(class hkFinishLoadedObjectFlag);

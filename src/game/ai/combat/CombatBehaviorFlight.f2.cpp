@@ -14,6 +14,12 @@
 #include <float.h>
 #include <type_traits>
 #include "Setting.h"
+#include "BSHandleRefObject.h"
+#include "shared/CombatState.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "IMovementInterface.h"
+#include "ActorState.h"
 
 // @f4 0x14114ebf0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -50,14 +56,6 @@ public:
   T *operator->() const { return m_pObject; }
 };
 
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() {
-    if (!(_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) &
-          0x3ff))
-      DeleteThis();
-  }
-};
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
 public:
   NiPoint3A(const NiPoint3 &pt) {
@@ -143,7 +141,6 @@ public:
   char inventoryState[0x1b0];
   float fMaxRange, fOptimalMinRange;
 };
-class CombatState;
 class CombatController {
 public:
   bool ChooseBestMovementDirection(const NiPoint3 &arDirection1,
@@ -316,19 +313,6 @@ public:
     unsigned int m_uiRefCount;
 };
 
-// The handled objects keep the free-list bits of their handle in the low bits of the count.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    unsigned int DecRefCount()
-    {
-        const unsigned int uiCount = static_cast<unsigned int>(
-            _InterlockedExchangeAdd(reinterpret_cast<long*>(&m_uiRefCount), -1) - 1);
-        if ((uiCount & 0x3ff) == 0)
-            DeleteThis();
-        return uiCount;
-    }
-};
 
 // src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
 template <class T>
@@ -375,21 +359,8 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle() { }
-    BSPointerHandle(const BSPointerHandle& arHandle) : H(arHandle) { }
-    BSPointerHandle& operator=(const BSPointerHandle& arHandle)
-    {
-        H::operator=(arHandle);
-        return *this;
-    }
-};
 
 class Actor;
-class HandleManager;
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
@@ -413,32 +384,11 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 };
 
-// src: PC_PDB_2019 IMovementState  (bspathfinding/imovementstate.h)
-class IMovementInterface
-{
-public:
-    virtual ~IMovementInterface();
-};
 
 class IMovementState : public IMovementInterface
 {
 };
 
-// src: PC_PDB_2019 ActorState  (game/ai/actorstate.h)
-class ActorState : public IMovementState
-{
-public:
-    unsigned int nMoveMode : 14;
-    unsigned int nFlyState : 3;
-    unsigned int nLifeState : 4;
-    unsigned int nKnockState : 4;
-    unsigned int nMeleeAttackState : 3;
-    unsigned int bTalkingToPlayer : 1;
-    unsigned int bForceRun : 1;
-    unsigned int bForceSneak : 1;
-    unsigned int bHeadTracking : 1;
-    unsigned int uiStateFlags;
-};
 
 // The flight states an actor can be in.
 enum FLY_STATE
@@ -846,7 +796,6 @@ struct Actor {
 
 extern bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const unsigned &, Actor *&);
 
-struct CombatState;
 struct CombatController {
   char behaviorState[0x48];
   CombatState *pCombatState;

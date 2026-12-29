@@ -4,16 +4,18 @@
 #include <intrin.h>
 #include "shared/BSTFactoryManager.h"
 #include "shared/BSTScatterTable.h"
+#include "MemoryManager.h"
+#include "shared/IMovementControllerRegisterInterface.h"
+#include "shared/IBSTCreator.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x140282210
 namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentAnimationDriven {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, unsigned*);
 extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
 
-class IMovementControllerRegisterInterface;
 class MovementController;
 struct MovementAgent {
     const void* vtable;
@@ -49,11 +51,6 @@ public:
     }
 };
 
-template<class Base> class IBSTCreator {
-public:
-    virtual ~IBSTCreator();
-    virtual Base* Create() const = 0;
-};
 
 template<class Derived, class Base>
 class BSTDerivedCreator : public IBSTCreator<Base> {
@@ -89,9 +86,6 @@ public:
     static void RegisterSaveType(uint8_t saveType, const BSFixedString& name);
 };
 
-struct NoOpPreviousValueFunctor {
-    uint8_t dummy;
-};
 
 extern "C" {
 extern uint32_t S2_MovementHandlerAgentAnimationDriven;

@@ -6,6 +6,10 @@
 #include "BSSpinLock.h"
 #include <math.h>
 #include "shared/BSTValueEventSink.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
+#include "Actor.h"
+#include "shared/BSTValueRequestEvent.h"
 
 // @f4 0x140a2e380
 namespace ns_HUDExperienceMeter_ctor {
@@ -134,18 +138,10 @@ public:
 };
 
 struct ApplyColorUpdateEvent;
-template <class Event> class BSTEventSource;
 enum BSEventNotifyControl {
     kContinue = 0,
 };
 
-// A receiver of one event type.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 // The HUD colours.  src: modding community (CommonLibF4)
 enum HUDColorTypes {
@@ -481,7 +477,6 @@ struct FixedString260
 
 int BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(FixedString260* apString, const char* apFormat, ...);
 
-class Actor;
 unsigned short Actor_GetLevel(const Actor* apActor);
 extern Actor* pPlayer_2;
 
@@ -570,14 +565,7 @@ namespace BSTGlobalEvent {
     template <class T> class EventSource;
 }
 class ExperienceMeterDisplayEvent;
-template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -648,12 +636,6 @@ namespace BSTGlobalEvent {
 }
 class ExperienceMeterDisplayEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();

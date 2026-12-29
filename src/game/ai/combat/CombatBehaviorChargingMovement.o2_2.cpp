@@ -31,6 +31,20 @@
 #include "shared/Member18_Object.h"
 #include "shared/ObjectPtr.h"
 #include "shared/ScatterEntry.h"
+#include "Actor.h"
+#include "shared/CombatState.h"
+#include "shared/CombatInventory.h"
+#include "shared/CombatPathDestinationActor.h"
+#include "shared/BehaviorFrame.h"
+#include "shared/BehaviorFrames.h"
+#include "NiPointer.h"
+#include "shared/CombatTargetLocationSearch.h"
+#include "shared/BSFastNavmeshTriHandle.h"
+#include "shared/CombatPathingGoalPolicy.h"
+#include "shared/CombatPathingSearchPolicyStandard.h"
+#include "shared/BSPathingLockData.h"
+#include "shared/BSPathingActorAttributes.h"
+#include "shared/CombatObjectBase.h"
 
 // @f4 0x14086ead0
 namespace ns_BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyCharge {
@@ -680,13 +694,6 @@ void CombatBehaviorTreeCreateContextNodeCombatBehaviorContextChargingMovement::E
 // @f4 0x14086f000
 namespace ns_CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorDynamicSelector {
 
-// src: PDB 1.10.155
-struct CombatBehaviorStack
-{
-	unsigned __int8* pBuffer;
-	unsigned int uiBufferSize;
-	unsigned int uiSize;
-};
 
 // src: PDB 1.10.155 (only the members this function touches; StackFrameArray and the tail are padding here)
 struct CombatBehaviorThread
@@ -1654,24 +1661,8 @@ public:
 };
 
 // src: RTTI (class key)
-class Actor;
 
-// The combat state of an actor.  src: RTTI
-class CombatState {
-public:
-    // CombatState::GetUnreachableTargetDistance(Actor*)  // src: modding community (Buffout 4 PDB)
-    float CombatState_GetUnreachableTargetDistance(Actor* target);
 
-    uint8_t pad000[0x6D];
-    bool fleeing;  // src: reasoned (set when a flee context starts)
-};
-
-// The items an actor uses in combat.  src: RTTI
-class CombatInventory {
-public:
-    // CombatInventory::ForceEquipmentUpdate(void)  // src: modding community (Buffout 4 PDB)
-    void CombatInventory_ForceEquipmentUpdate();
-};
 
 // Runs an actor's combat.  src: RTTI
 class CombatController {
@@ -3605,10 +3596,6 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorForceFail_GetClassType()
 // @f4 0x1408711e0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorIdle_GetClassType {
 struct StringEntry;
-struct FixedString
-{
-    StringEntry* entry;
-};
 
 extern FixedString CombatBehaviorTreeNodeObjectBase_CombatBehaviorIdle_GetClassType_type;
 extern uint32_t CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorIdle;
@@ -3692,10 +3679,6 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorSequence_GetClassType()
 // @f4 0x140871360
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorSetBlackboardFlag {
 struct StringEntry;
-struct FixedString
-{
-    StringEntry* entry;
-};
 
 extern FixedString CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorSetBlackboardFlag;
 extern uint32_t CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorSetBlackboardFlag;
@@ -4313,10 +4296,6 @@ uint32_t CombatSharedPathT_CombatPath_GetClassType()
 
 // @f4 0x140872120
 namespace ns_CombatBehaviorTreeCreateContextNodeBase_GetClassType {
-struct FixedString
-{
-    const char* entry;
-};
 
 extern FixedString CombatBehaviorTreeCreateContextNodeBase_GetClassType_type;
 extern uint32_t CombatBehaviorTreeCreateContextNodeBase_GetClassType_local_static_guard;
@@ -5315,10 +5294,6 @@ uint8_t* CombatPathT_GetPathDestination_CombatBehaviorChargingMovement_2(Locatio
 
 // @f4 0x140874ec0
 namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
-struct CombatPathDestinationActor
-{
-    uint32_t targetHandle;
-};
 
 struct CombatPath
 {
@@ -6664,10 +6639,6 @@ void* CombatBehaviorTreeNodeExecuteFunction_GetType_float()
 
 // @f4 0x140875c60
 namespace ns_CombatBehaviorTreeNodeExecuteFunction_GetType_CombatBehaviorMemberFunc {
-struct FixedString
-{
-    const char* text;
-};
 
 extern FixedString CombatBehaviorTreeNodeExecuteFunction_type_CombatBehaviorMemberFunc;
 extern uint32_t CombatBehaviorTreeNodeExecuteFunction_local_static_guard_CombatBehaviorMemberFunc;
@@ -6924,10 +6895,6 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlipDynamicObject_GetType()
 
 // @f4 0x1408760e0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorForceFail_GetType {
-struct FixedString
-{
-    const char* text;
-};
 
 extern FixedString CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorForceFail;
 extern uint32_t CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorForceFail;
@@ -7367,18 +7334,6 @@ uint32_t CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorMemberFunc_CombatBe
 // @f4 0x140876620
 namespace ns_CombatBehaviorTreeValueNodeT_GetValue_uint_CombatBehaviorExpression_CombatBehaviorMemberFunc {
 struct CombatBehaviorTreeNode;
-struct BehaviorFrame {
-    const CombatBehaviorTreeNode* node;
-    unsigned int offset;
-};
-struct BehaviorFrames {
-    unsigned int capacity;
-    union { BehaviorFrame* heap; BehaviorFrame local[16]; } storage;
-    unsigned int size;
-    const BehaviorFrame* data() const {
-        return (capacity & 0x80000000) ? storage.local : storage.heap;
-    }
-};
 class CombatBehaviorThread {
 public:
     struct ObjectPtr {
@@ -8895,13 +8850,6 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorRepeat>::LoadGame(CombatBeha
 
 // @f4 0x1408776a0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorReposition_LoadGame {
-// src: PDB 1.10.155
-struct CombatBehaviorStack
-{
-    unsigned char* pBuffer;    // 0x0
-    unsigned char  pad8[4];    // 0x8
-    unsigned int   uiSize;     // 0xc
-};
 
 // src: PDB 1.10.155
 struct CombatBehaviorThread
@@ -9119,30 +9067,8 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSurround_LoadGame(void* cont
 namespace ns_CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyCharge {
 // A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
 class BGSLoadGameBuffer;
-class BGSSaveGameBuffer;
 
 
-// A counted reference.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* object)
-    {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            m_pObject = object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public NiRefObject {
@@ -9162,29 +9088,16 @@ public:
 class CombatChargingSearchData : public CombatObject {
 };
 
-// src: PC_PDB_2019 (CombatTargetLocationSearch)
-class CombatTargetLocationSearch : public CombatObject {
-};
 
 class CombatPathingRequest;
 class BSNavmesh;
 
-// A triangle of a navmesh.  src: PC_PDB_2019 BSFastNavmeshTriHandle
-struct BSFastNavmeshTriHandle {
-    BSNavmesh* pNavMesh;
-    uint16_t usTriangle;
-};
 
 // A point on a triangle of a navmesh.  src: PC_PDB_2019 BSFastNavmeshTriLocation
 struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {
     NiPoint3 Location;
 };
 
-// The head of every pathing goal policy.  src: PC_PDB_2019 CombatPathingGoalPolicy
-class CombatPathingGoalPolicy {
-public:
-    CombatNavmeshSearch* pSearch;
-};
 
 // Goal policy: a goal location.  src: PC_PDB_2019 CombatPathingGoalPolicyLocation
 class CombatPathingGoalPolicyLocation : public CombatPathingGoalPolicy {
@@ -9216,18 +9129,6 @@ public:
     NiPointer<CombatChargingSearchData> spSearchData;
 };
 
-// Search policy: the standard search.  src: PC_PDB_2019 CombatPathingSearchPolicyStandard
-class CombatPathingSearchPolicyStandard : public CombatPathingSearchPolicy {
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    CombatPathingRequest* pRequest;
-    bool bBackwardSearch;
-    bool bLargeActor;
-    bool bCanWalk;
-    bool bCanSwim;
-    bool bCanFloat;
-};
 
 // src: PC_PDB_2019 CombatPathingSearchPolicyCharge
 class CombatPathingSearchPolicyCharge : public CombatPathingSearchPolicyStandard {
@@ -10279,7 +10180,6 @@ void CombatPathT::LoadGame(void* arg) {
 namespace ns_CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicyCharge {
 // A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
 class BGSLoadGameBuffer;
-class BGSSaveGameBuffer;
 
 
 // A counted reference.  src: PC_PDB_2019 NiPointer
@@ -10344,7 +10244,6 @@ public:
 
 
 
-class BSPathingLockData;
 class BSPathingAvoidNodeArray;
 class IMovementParameters;
 
@@ -10391,15 +10290,6 @@ struct BSPathingRestrictions {
     BSPathingSearchAreaRestrictions AreaRestrictions;
 };
 
-// The actor a path is for.  src: PC_PDB_2019 BSPathingActorAttributes
-struct BSPathingActorAttributes {
-    float fRadius;
-    float fHeight;
-    float fFloatHeight;
-    BSTSmartPointer<BSPathingLockData> spLockData;
-    uint32_t uiData;
-    uint8_t ucTraversalFlags;
-};
 
 // A BSTSmallArray<unsigned int, 1>.  src: PC_PDB_2019 BSTSmallArray layout
 struct Unknown_SmallArray {
@@ -10444,7 +10334,6 @@ public:
     bool bDisablePathEndIdle;
 };
 
-class Actor;
 class BSPathingSolution;
 class CombatPathingSearchArea;
 
@@ -10476,11 +10365,6 @@ public:
     BSTSmartPointer<BSPathingSolution> spUpdatingPath;
 };
 
-// A triangle of a navmesh.  src: PC_PDB_2019 BSFastNavmeshTriHandle
-struct BSFastNavmeshTriHandle {
-    BSNavmesh* pNavMesh;
-    uint16_t usTriangle;
-};
 
 // A point on a triangle of a navmesh.  src: PC_PDB_2019 BSFastNavmeshTriLocation
 struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {
@@ -10816,10 +10700,6 @@ void CombatBehaviorThread_Pause(void* obj)
 // @f4 0x140878e80
 namespace ns_AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_PopFront {
 class BSNavmesh;
-struct BSFastNavmeshTriHandle {
-    BSNavmesh* mesh;
-    unsigned short triangle;
-};
 
 struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
     int edge;
@@ -11407,7 +11287,6 @@ namespace ns_BSTSingletonImplicit_QInstance_CombatObjectBase {
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-class CombatObjectBase;
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_CombatObjectBase_512;

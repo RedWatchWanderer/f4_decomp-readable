@@ -9,33 +9,12 @@
 // @f4 0x141fd4560
 namespace ns_hkbTransformVectorModifierUtils_modifyInternal {
 // src: PC_PDB_2019 0x141fd4560
-class hkQuaternionf;
-class hkQsTransformf;
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-    void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
-    void setRotatedDir(const hkQuaternionf& quat, const hkVector4f& vec);
-    void setRotatedInverseDir(const hkQuaternionf& quat, const hkVector4f& vec);
-    void setTransformedPos(const hkQsTransformf& a, const hkVector4f& b);
-    void setTransformedInversePos(const hkQsTransformf& a, const hkVector4f& b);
-};
 
-class hkQuaternionf { public: hkVector4f m_vec; void operator=(const hkQuaternionf& q) { m_vec = q.m_vec; } };
 
-class hkQsTransformf
-{
-public:
-    hkVector4f m_translation;
-    hkQuaternionf m_rotation;
-    hkVector4f m_scale;
-};
 
 extern hkVector4f xmm_000000003f8000003f8000003f800000; // (1,1,1,1)
 
-struct hkBool { char m_bool; operator bool() const { return m_bool != 0; } };
 
 class hkbTransformVectorModifier
 {

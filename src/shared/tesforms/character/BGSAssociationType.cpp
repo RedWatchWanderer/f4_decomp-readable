@@ -2,6 +2,9 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "shared/IFormFactory.h"
+#include "shared/ScrapBuffer.h"
+#include "shared/TESModel.h"
+#include "MemoryManager.h"
 
 // @f4 0x14055b010
 namespace ns_BGSAssociationType_ctor {
@@ -173,13 +176,6 @@ public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
 
-struct ScrapBuffer
-{
-    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, uint32_t alignment);       // constructor: allocates the buffer
-    void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
-
-    char* m_data;
-};
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
@@ -280,14 +276,6 @@ public:
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);                           // looks a form up by its form ID
 
-class TESModel
-{
-public:
-    virtual ~TESModel();
-    void TESModel_LoadModelChunk(TESFile* file);                            // loads MODL/MODT
-
-    uint8_t pad08[0x30 - 0x08];
-};
 
 class TESTexture
 {
@@ -496,7 +484,6 @@ ConcreteFormFactory<BGSAssociationType, 127>::~ConcreteFormFactory()
 
 // @f4 0x14055b5b0
 namespace ns_ConcreteFormFactory_BGSAssociationType_127_scalar_deleting_dtor {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);

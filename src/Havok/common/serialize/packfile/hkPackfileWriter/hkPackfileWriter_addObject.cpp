@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkStringMapOperations.h"
 
 // Havok 2014.1 hkClass.h
 class hkClass
@@ -78,8 +79,6 @@ class hkRelocationInfo
 		hkStorageStringMap<int, hkContainerHeapAllocator>* m_pool;
 };
 
-// Havok 2014.1 hkCachedHashMap.h
-struct hkStringMapOperations {};
 
 template <typename Operations, typename Allocator = hkContainerHeapAllocator>
 class hkCachedHashMap

@@ -22,6 +22,11 @@
 #include <intrin.h>
 #include <atomic>
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
+#include "ENUM_FORM_ID.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/BGSDefaultObjectManager.h"
+#include "shared/CFilter.h"
 
 // @f4 0x140e86810
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -55,7 +60,6 @@ class EquippedItem;
 class HitData;
 class bhkWorld;
 class hknpBSWorld;
-class hknpShape;
 class bhkCharacterController;
 class bhkRagdollPenetrationUtil;
 struct MiddleHighProcessData;
@@ -73,12 +77,6 @@ namespace ActorValueEvents
     struct ActorValueChangedEvent;
 }
 
-// src: PDB 1.10.155 (enumerators WEAP_ID and ACHR_ID)
-enum ENUM_FORM_ID
-{
-    WEAP_ID = 0x2B,
-    ACHR_ID = 0x41
-};
 
 // src: PDB 1.10.155 (enumerators SIT_SLEEP_NORMAL to SIT_SLEEP_COUNT)
 enum SIT_SLEEP_STATE
@@ -357,23 +355,7 @@ private:
     uint8_t unknown01B[0x5];
 };
 
-// src: PDB 1.10.155 (base, the static member template QInstance)
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
-// src: PDB 1.10.155 (bases, member pObjectArray, GetDefaultObject and its parameter; the size, 0xE00)
-class BGSDefaultObjectManager : public TESFormX, public BSTSingletonImplicit<BGSDefaultObjectManager>
-{
-public:
-    static TESFormX* GetDefaultObject(DEFAULT_OBJECT aeObject) { return QInstance().pObjectArray[aeObject]; }
-
-    TESFormX* pObjectArray[394];
-    uint8_t unknownC70[0xE00 - 0xC70];
-};
 
 // src: PDB 1.10.155 (base, Get3D in slots 139 and 140 and IsDead in slot 192, its parameter unnamed there,
 // member pParentCell; the size, 0x110); its other slots by their offset
@@ -587,14 +569,6 @@ public:
     unsigned int unknown00C;
 };
 
-// src: PDB 1.10.155 (member uiFilter, GetGroup)
-class CFilter
-{
-public:
-    unsigned int GetGroup() const { return (uiFilter >> 16) & 0xffff; }
-
-    unsigned int uiFilter;
-};
 
 // src: PDB 1.10.155 (base, members, QNoKnockedDowns; the size, 0x6D8); the race data by its members
 struct RACE_DATA
@@ -1054,7 +1028,6 @@ struct hknpCollisionResult
 };
 
 class hknpCollisionFilter;
-class hknpBody;
 
 // src: PDB 1.10.155 (struct hknpQueryFilterData: its members in their order, the size 0x10)
 struct hknpQueryFilterData

@@ -6,6 +6,9 @@
 #include "NiPointer.h"
 #include "NiTransform.h"
 #include "shared/NiColor.h"
+#include "shared/BSShader.h"
+#include "shared/ImageSpaceEffectParam.h"
+#include "NiAVObject.h"
 
 // @f4 0x14281b3c0
 #pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
@@ -23,9 +26,7 @@ class BSLight;
 class BSShadowLight;
 class BSGeometry;
 class BSTriShape;
-class BSShader;
 class BSShaderProperty;
-class ImageSpaceEffectParam;
 class ImageSpaceEffect;
 class ImageSpaceEffectScalableAmbientObscuranceCS;
 class BSCuller;
@@ -37,16 +38,6 @@ namespace CullingJob
     struct SubGroup;
 }
 
-class NiAVObject : public NiRefObject
-{
-public:
-    unsigned char pad10[0x60];
-    NiTransform m_kWorld;       // 0x70
-    NiBound m_kWorldBound;      // 0xb0
-    unsigned char padC0[0x48];
-    unsigned __int64 m_uFlags;  // 0x108
-    unsigned char pad110[0x10];
-};
 
 class NiNode : public NiAVObject
 {
@@ -263,11 +254,6 @@ public:
     void Render();
 };
 
-class BSShader : public NiRefObject
-{
-public:
-    unsigned char pad10[0x108];
-};
 
 class BSDFLightShader : public BSShader
 {

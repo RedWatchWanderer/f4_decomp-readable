@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "Setting.h"
 
 // @f4 0x142a8c5b0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSMenu {
@@ -228,15 +229,7 @@ void init_VATSMenuPrivate_VATSMenuFactory()
 
 // @f4 0x142a8c7a0
 namespace ns_init_bVATSMovementEvents {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton

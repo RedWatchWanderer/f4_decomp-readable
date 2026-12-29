@@ -2,10 +2,11 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "MemoryManager.h"
+#include "shared/IBSTCreator.h"
 
 // @f4 0x1416b0b30
 namespace ns_BSTDerivedCreator_Create_AnimationBoneTransform {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
@@ -38,11 +39,6 @@ template<class T> class AnimationStanceData : public IAnimationStanceData {
     BSTArray<BSTTuple<unsigned, AnimationStanceFireLocationData<T> >, BSTArrayHeapAllocator> FireLocationDataArray;
 public:
     virtual ~AnimationStanceData();
-};
-template<class Base> class IBSTCreator {
-public:
-    virtual ~IBSTCreator();
-    virtual Base* Create() const = 0;
 };
 template<class Derived, class Base> class BSTDerivedCreator : public IBSTCreator<Base> {
 public:

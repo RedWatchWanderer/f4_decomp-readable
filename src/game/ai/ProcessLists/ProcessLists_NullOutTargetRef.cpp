@@ -2,6 +2,8 @@
 #include "AIProcess.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTArrayIterator.h"
 
 class PackageLocation;
 class PackageTarget;
@@ -153,21 +155,7 @@ class PackageTarget {
     ObjectRefHandle GetTargReference() const;
 };
 
-class BSTArrayIteratorBase {
-  public:
-    ~BSTArrayIteratorBase() {}
-};
 
-template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
-    T *pCurrent;
-    explicit BSTArrayIterator(T *p) : pCurrent(p) {}
-    T &operator*() const { return *pCurrent; }
-    BSTArrayIterator &operator++() {
-        ++pCurrent;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator &arOther) const { return pCurrent != arOther.pCurrent; }
-};
 
 template <class T> struct TargetArray : BSTArray<T, BSTArrayHeapAllocator> {
     typedef BSTArrayIterator<T> Iterator;

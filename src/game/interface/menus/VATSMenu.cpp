@@ -42,6 +42,19 @@
 #include "shared/SortList.h"
 #include "shared/SortedRange.h"
 #include "shared/Sorter.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
+#include "shared/TESObjectWEAP.h"
+#include "shared/MemoryHeap.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BGSObjectInstance.h"
+#include "BSTSingletonImplicit.h"
+#include "BSIntrusiveRefCounted.h"
+#include "shared/SmartPtr.h"
+#include "BSTEventSource.h"
+#include "shared/BGSObjectInstanceT.h"
+#include "Actor.h"
 
 // @f4 0x140bd38f0
 namespace ns_VATSMenu_lambda_3917b636_operator_call {
@@ -667,13 +680,7 @@ public:
     uint32_t handle;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H {
-public:
-    ~BSPointerHandle() {}
-};
 
-class TESObjectREFR;
 class Actor;
 
 struct SmartPtr {
@@ -1155,13 +1162,6 @@ public:
     bool OtherEventEnabled(unsigned int auiMask) const;
 };
 
-template <class T>
-struct NiPointer
-{
-    T* m_pObject;
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-};
 
 extern NiPointer<Actor> pPlayer_2;
 extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
@@ -1213,10 +1213,8 @@ class ActorCause;
 class ActorValueInfo;
 class BGSAnimationSequencer;
 class BGSDialogueBranch;
-class BGSEquipIndex;
 class BGSEquipSlot;
 class BGSLocation;
-class BGSObjectInstance;
 class BGSOutfit;
 class BGSScene;
 class BSFaceGenNiNode;
@@ -1450,16 +1448,6 @@ public:
 
 extern NiPointer<PlayerCharacter> pPlayer_2;  // pPlayer (src: PDB 1.10.155; no shared-map name)
 
-// src: PDB 1.10.155 (class template, the destructor, QInstance)
-template <class TSingleton>
-class BSTSingletonImplicit
-{
-public:
-    static TSingleton& QInstance();
-
-protected:
-    ~BSTSingletonImplicit();
-};
 
 // src: PDB 1.10.155 (class, base, member, the destructor, QAP_RATE_MULT; the size, 0x478)
 class ActorValue : public BSTSingletonImplicit<ActorValue>
@@ -1627,7 +1615,6 @@ int VATSMenu_lambda_6e54f413_operator_call(void* unused, State* object)
 namespace ns_VATSMenuPrivate_SetVATSCommandValues {
 // src: RTTI and matching handle specializations
 class TESObjectREFR;
-class NiAVObject;
 class SpellItem;
 
 extern const unsigned int BSUntypedPointerHandle_21_5_hNull;
@@ -1656,7 +1643,6 @@ private:
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 
-class NiAVObject : public NiRefObject {};
 
 template <class T>
 class NiPointer {
@@ -1723,9 +1709,6 @@ private:
 
 // src: PC_PDB_2019 0x140bd5bf0
 
-struct BSIntrusiveRefCounted {
-    unsigned int refCount;
-};
 
 class VATSCommand : public BSIntrusiveRefCounted {
 public:
@@ -2085,11 +2068,6 @@ struct RefCounted
     int refCount;
 };
 
-struct SmartPtr
-{
-    uint8_t pad0[0x20];
-    RefCounted* ptr;
-};
 
 extern "C" __declspec(noalias) bool VATSMenuPrivate_VatsMenuObj_GetCurrentTarget(Object* a1, SmartPtr** a2);
 extern "C" void VATSMenuPrivate_VatsMenuObj_SetMenuState(Object* a1, int state);
@@ -2374,16 +2352,7 @@ enum BSEventNotifyControl {
     BSEventNotify_Stop = 1
 };
 
-template <class T>
-class BSTEventSource;
 
-// Event sink interface.  src: RTTI
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const T& arEvent, BSTEventSource<T>* source) = 0;
-};
 
 class ActorValueInfo;
 class TBO_InstanceData;
@@ -2503,12 +2472,6 @@ public:
     InstanceData WeaponData;
 };
 
-// A form together with its instance data.  src: PC_PDB_2019 (BGSObjectInstanceT<TESObjectWEAP>)
-template <class T>
-struct BGSObjectInstanceT {
-    T* pObject;
-    TBO_InstanceData* pInstanceData;
-};
 
 // The first bases of a reference; not modelled.  src: PC_PDB_2019 (TESObjectREFR)
 class Unknown_Form {
@@ -2605,16 +2568,7 @@ enum BSEventNotifyControl {
     BSEventNotify_Stop = 1
 };
 
-template <class T>
-class BSTEventSource;
 
-// Event sink interface.  src: RTTI
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const T& arEvent, BSTEventSource<T>* source) = 0;
-};
 
 class ActorValueInfo;
 class BGSKeyword;
@@ -2901,21 +2855,6 @@ void VATSMenuPrivate_VatsMenuObj_OnCritAnimationComplete(Obj* self) {
 
 // @f4 0x140bdb7a0
 namespace ns_VATSMenuPrivate_VatsMenuObj_GetCurrentTarget {
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&iRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&iRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long iRefCount;    // 0x08
-};
 
 class TESObjectREFR
 {
@@ -3634,18 +3573,11 @@ int Finder::VATSMenu_lambda_b157552f_operator_call(Container* c)
 
 // @f4 0x140bdef50
 namespace ns_VATSMenu_lambda_eef387d6_operator_call {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();
 extern void MemoryManager_Deallocate(MemoryManager*, void*, bool) throw();
 
-class NiAVObject {
-public:
-    virtual ~NiAVObject() throw();
-    virtual void DeleteThis();
-    long refCount;
-};
 
 template <class T>
 class NiPointer {
@@ -3661,7 +3593,6 @@ public:
     }
 };
 
-class TESForm;
 
 class TBO_InstanceData {
 public:
@@ -3782,7 +3713,6 @@ public:
     bool bFlag;
 };
 
-class TESObjectWEAP;
 
 class BGSObjectInstance {
 public:
@@ -3947,7 +3877,6 @@ uint32_t VATSMenu_lambda_d8db24ab_helper_func_cdecl(char* arg0)
 namespace ns_VATSMenu_lambda_dee02a39_operator_call {
 class BGSPerk;
 class ActorValueInfo;
-class BSScrapArrayAllocator;
 
 template <class T, class Allocator>
 class BSTArray {
@@ -4152,12 +4081,6 @@ struct Base {
     volatile long m_refCount;   // +0x08
 };
 
-// The actor: the handle-refcount base is at +0x20.  src: reasoned name
-class Actor {
-public:
-    uint8_t m_pad000[0x20];
-    Base m_handleRef;   // +0x20
-};
 
 // The closure.  src: PC_PDB_2019 0x140bdf5f0 (lambda_ad3e34fb)
 struct Lambda {
@@ -5380,7 +5303,6 @@ private:
 };
 
 class BGSBodyPart;
-class NiAVObject;
 
 namespace VATSMenuPrivate {
 // src: PC_PDB_2019
@@ -5933,34 +5855,8 @@ void ArrayQuickSortRecursive_VATSMenuPrivate(SortedRange* range, void* items, un
 
 // @f4 0x140be0e10
 namespace ns_BSTArray_ConstructItems_ActionInfo_168 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    volatile long m_uiRefCount;
-};
-class BSHandleRefObject : public NiRefObject {};
 class TESFileArray;
-class TESForm {
-public:
-    virtual ~TESForm();
-    TESFileArray* sourceFiles;
-    unsigned formFlags, formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
-};
-class TESObjectREFR : public TESForm, public BSHandleRefObject {};
-class NiAVObject : public NiRefObject {};
 class BGSBodyPart;
-template<class T> class NiPointer {
-    T* m_pObject;
-public:
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject) {
-        T* object = other.m_pObject;
-        if (object)
-            _InterlockedIncrement(&object->m_uiRefCount);
-        m_pObject = object;
-    }
-};
 namespace ActionPoints { enum Action : int; }
 class VATSMenuPrivate {
 public:
@@ -6055,35 +5951,9 @@ void BSTArray<ActionList, BSTSmallArrayHeapAllocator<2944> >::ConstructItems<con
 
 // @f4 0x140be0fd0
 namespace ns_BSTArray_ConstructItems_PartInfo {
-class NiAVObject {
-public:
-    virtual ~NiAVObject();
-    virtual void DeleteThis();
-    long refCount;
-};
 
-template <class T>
-class NiPointer {
-    T* ptr;
-public:
-    NiPointer(T* value) : ptr(value) {
-        if (ptr)
-            _InterlockedIncrement(&ptr->refCount);
-    }
-    NiPointer(const NiPointer& other) : ptr(other.ptr) {
-        T* object = other.ptr;
-        if (object)
-            _InterlockedIncrement(&object->refCount);
-        ptr = object;
-    }
-    ~NiPointer() {
-        if (ptr && !_InterlockedDecrement(&ptr->refCount))
-            ptr->DeleteThis();
-    }
-};
 
 class BGSBodyPart;
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();
@@ -6171,7 +6041,6 @@ void BSTArray<PartInfo, BSTSmallArrayHeapAllocator<896>>::ConstructItems<const B
 
 // @f4 0x140be10d0
 namespace ns_BSTArray_ConstructItems_PotentialVATSTarget {
-class TESObjectREFR;
 template<unsigned IndexBits, unsigned AgeBits>
 class BSUntypedPointerHandle {
     unsigned value;
@@ -6179,9 +6048,6 @@ public:
     BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : value(other.value) {}
 };
 
-template<class T, class Handle> class BSPointerHandle {
-    Handle handle;
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 class VatsEffectTarget;
@@ -6471,25 +6337,7 @@ struct BSPointerHandle {
     BSUntypedPointerHandle handle;  // +0x00
 };
 
-// The reference count shared by every handle-tracked object.  src: PDB 1.10.155 NiRefObject
-class NiRefObject {
-public:
-    virtual ~NiRefObject();    // vtable +0x00
-    virtual void DeleteThis();  // vtable +0x08
 
-    unsigned int uiRefCount;  // +0x08
-};
-
-// src: PDB 1.10.155 BSHandleRefObject
-class BSHandleRefObject : public NiRefObject {
-public:
-    // The low 10 bits count the references; the rest carries the handle index.
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 // Only the handle-tracking base of a reference is needed here.  src: PDB 1.10.155
 struct Actor {
@@ -6751,7 +6599,6 @@ BSTArray<VATSMenuPrivate::ActionInfo, BSTSmallArrayHeapAllocator<168> >::ForEach
 
 // @f4 0x140be18e0
 namespace ns_BSTArray_ForEach_lambda_518534b9 {
-class TESObjectREFR;
 
 template <int INDEX_BITS, int AGE_SHIFT>
 class BSUntypedPointerHandle
@@ -6900,42 +6747,6 @@ public:
     BSContainer::ForEachResult ForEach(F& functor) const;
 };
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(const NiPointer& arPointer)
-    {
-        T* pOld = m_pObject;
-        if (pOld != arPointer.m_pObject)
-        {
-            T* pNew = arPointer.m_pObject;
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (VATSMenuPrivate::ActionInfo, 0x38 bytes; the object it targets at 0x10)
 namespace VATSMenuPrivate
@@ -7030,7 +6841,6 @@ namespace BSContainer
     };
 }
 
-class HandleManager;
 
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -7596,26 +7406,13 @@ void LockedUpdater::UpdateMember(void* arg) {
 
 // @f4 0x140be1e70
 namespace ns_BGSBodyPartData_ForEachPart_lambda_eef387d6 {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();
 extern void MemoryManager_Deallocate(MemoryManager*, void*, bool) throw();
 extern void* operator_new(unsigned __int64 aSize) throw();
 
-class NiAVObject {
-public:
-    virtual ~NiAVObject() throw();
-    virtual void DeleteThis();
-    long refCount;
-};
 
-template <class T>
-class NiPointer {
-public:
-    T* ptr;
-    operator T*() const { return ptr; }
-};
 
 class VatsEffectTarget {
 public:
@@ -7717,7 +7514,6 @@ public:
     unsigned char uiPart;
 };
 
-class TESForm;
 class TBO_InstanceData {
 public:
     virtual ~TBO_InstanceData() throw();
@@ -7734,7 +7530,6 @@ public:
     TESForm* object;
     TBO_InstanceData* inst;
 };
-class TESObjectWEAP;
 template <class T>
 class BGSObjectInstanceT : public BGSObjectInstance {
 public:
@@ -8373,27 +8168,7 @@ namespace ActionPoints {  // src: PDB 1.10.155
     };
 }
 
-// NiPointer<T>: the engine's reference-counted pointer; copying one takes a reference.
-// src: PDB 1.10.155
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(const NiPointer& arOther)
-    {
-        m_pObject = arOther.m_pObject;
-        T* pObject = arOther.m_pObject;
-        if (pObject != nullptr)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
 
-    T* m_pObject;
-};
-
-class NiAVObject : public NiRefObject
-{
-};
 
 class BGSBodyPart;
 
@@ -10058,23 +9833,6 @@ void* ScalarDeletingDestructor(BSTValueEventSource<ShowingVATSCritAnim>* object,
 
 // @f4 0x140be5230
 namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_FunctionHandler {
-// src: reasoned (the Scaleform memory heap; Free is v-table slot 12)
-class MemoryHeap {
-public:
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Free(void* apMem);     // +0x60
-};
 
 // src: shared symbol (the global heap pointer)
 extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -10099,23 +9857,6 @@ extern "C" void* Scaleform_RefCountBase_scalar_deleting_dtor_FunctionHandler(voi
 
 // @f4 0x140be5270
 namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_2 {
-// src: reasoned (the Scaleform memory heap; Free is v-table slot 12)
-class MemoryHeap {
-public:
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Free(void* apMem);     // +0x60
-};
 
 // src: shared symbol (the global heap pointer)
 extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -11854,7 +11595,6 @@ void BSTArray_DestructItems_ActionInfo_168(ElementArray* object, uint32_t index,
 
 // @f4 0x140be64e0
 namespace ns_BSTArray_DestructItems_PotentialVATSTarget {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();
@@ -11948,7 +11688,6 @@ void BSTArray_DestructItems_VatsMenuObj(ElementArray* object, uint32_t index, ui
 
 // @f4 0x140be6700
 namespace ns_BSTArray_DestructItems_PartInfo {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();
@@ -11983,18 +11722,7 @@ public:
 };
 
 
-template <class T> class NiPointer {
-public:
-    ~NiPointer() {
-        if (ptr)
-            ptr->DecRefCount();
-    }
 
-private:
-    T* ptr;
-};
-
-class NiAVObject : public NiRefObject {};
 class BGSBodyPart;
 class VATSMenuPrivate {
 public:
@@ -12268,13 +11996,6 @@ struct __declspec(align(16)) NiPoint3A : NiPoint3 {
     }
 };
 
-template<class T>
-class NiPointer {
-public:
-    T* ptr;
-    operator bool() const { return ptr != 0; }
-    T* operator->() const { return ptr; }
-};
 struct NiTransform {
     float rotate[12];
     NiPoint3 translate;
@@ -13558,10 +13279,7 @@ void BSTEventSource_BSTValueRequestEvent_ShowingVATSCritAnim_RegisterSink(Regist
 
 // @f4 0x140be83d0
 namespace ns_BSTArray_Remove_BSTSmallArray {
-class TESObjectREFR;
 class BGSBodyPart;
-class NiAVObject;
-template<class T> class NiPointer { T* ptr; };
 namespace ActionPoints { enum Action : int; }
 namespace VATSMenuPrivate {
     struct ActionInfo {
@@ -13619,10 +13337,7 @@ void ActionListArray::Remove(unsigned aiIndex, unsigned aiHowMany)
 
 // @f4 0x140be8480
 namespace ns_BSTArray_RemoveAt_BSTSmallArray {
-class TESObjectREFR;
 class BGSBodyPart;
-class NiAVObject;
-template<class T> class NiPointer { T* ptr; };
 namespace ActionPoints { enum Action : int; }
 namespace VATSMenuPrivate {
     struct ActionInfo {
@@ -13686,10 +13401,7 @@ ActionListIterator ActionListArray::RemoveAt(ActionListIterator aWhere)
 
 // @f4 0x140be8530
 namespace ns_BSTArray_RemoveFast_BSTSmallArray_VATSMenuPrivate_ActionInfo_3_BSTSmallArrayHeapAllocator_2944_BSTArrayIterator {
-class TESObjectREFR;
 class BGSBodyPart;
-class NiAVObject;
-template<class T> class NiPointer { T* ptr; };
 namespace ActionPoints { enum Action : int; }
 namespace VATSMenuPrivate {
     struct ActionInfo {

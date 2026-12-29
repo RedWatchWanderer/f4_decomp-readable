@@ -4,6 +4,7 @@
 #include <utility>
 #include <stdexcept>
 #include <new>
+#include "shared/CbBase.h"
 
 // @f4 0x142665120
 namespace ns_bnet_ExternalServiceRetrieveAccountRequest_ctor {
@@ -130,7 +131,6 @@ void bnet_impl_JsonBuilder_ArrayEnd(JsonWriter*);
 void bnet_impl_JsonBuilder_ObjectEnd(JsonWriter*);
 
 
-struct CbBase;
 
 namespace bnet
 {

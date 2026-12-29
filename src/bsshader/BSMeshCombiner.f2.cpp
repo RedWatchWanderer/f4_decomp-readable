@@ -9,6 +9,7 @@
 #include <math.h>
 #include <new>
 #include "BSFixedString.h"
+#include "NiObjectNET.h"
 
 // @f4 0x14283b090
 namespace ns_BSMeshCombiner_AddTriShape {
@@ -41,12 +42,6 @@ class NiCollisionObject;
 class NiProperty;
 namespace BSSkin { class Instance; }
 
-class NiObjectNET : public NiObject {
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
 
 struct NiPoint4 {
     float x, y, z, w;

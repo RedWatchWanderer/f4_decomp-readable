@@ -3,6 +3,7 @@
 #include "NiRefObject.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NiObject.h"
 
 // @f4 0x141bd91b0
 namespace ns_NiAdditionalGeometryData_CreateObject {
@@ -91,9 +92,6 @@ inline MemoryManager& GeometryMemoryManager()
 }
 
 
-class NiObject : public NiRefObject
-{
-};
 
 class NiAdditionalGeometryData : public NiObject
 {

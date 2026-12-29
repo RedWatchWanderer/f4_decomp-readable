@@ -1,5 +1,7 @@
 #include "f4_common.h"
 #include "TESForm.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
 
 // src: PC_PDB_2019 0x141b107a0
 namespace BSCRC32 {
@@ -24,8 +26,6 @@ struct ConstructFormData {
 };
 
 // src: PC_PDB_2019 0x14017b730
-struct BSTScatterTableDefaultKVStorage;
-template <class Key, class Value, class Storage> struct BSTScatterTableEntry;
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy {

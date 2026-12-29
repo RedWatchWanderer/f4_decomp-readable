@@ -1,5 +1,6 @@
 #include <cstdint>
 #include <cstddef>
+#include "shared/DynamicMemoryManagementPol.h"
 #define _VARIADIC_MAX 10
 
 extern "C" {
@@ -23,7 +24,6 @@ void __cdecl operator delete(void* p) throw();
 #include "f4_common.h"
 #include "BSTArray.h"
 
-class DynamicMemoryManagementPol;
 template <class T, int N, class Alloc>
 class BSStringT {
 public:

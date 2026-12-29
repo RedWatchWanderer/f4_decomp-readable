@@ -2174,13 +2174,6 @@ void AllocatorArray::BSTArray_EditorNavMeshBoundsVertex_BSScrapArrayAllocator_dt
 
 // @f4 0x142513980
 namespace ns_EditorNavMeshBoundsVertex_dtor {
-// src: RTTI (BSTArrayAllocatorFunctor<BSScrapArrayAllocator>): the allocator of scrap-heap arrays.
-class BSScrapArrayAllocator {
-public:
-    void* heap;         // 00
-    void* data;         // 08
-    uint32_t capacity;  // 10
-};
 
 // src: reasoned name. A scrap-heap array, seen as its allocator and base parts.
 struct ScrapArrayParts {
@@ -2329,14 +2322,6 @@ uint32_t BSTArray_EditorNavMeshBoundsVertex_BSScrapArrayAllocator_Add(ScrapArray
 
 // @f4 0x142513b90
 namespace ns_BSTArray_AddUninitialized_EditorNavMeshBoundsTriangle {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -2539,14 +2524,6 @@ void UnorderedPointerList::BSTArray_EditorNavMeshBoundsVertex_BSScrapArrayAlloca
 
 // @f4 0x142513e50
 namespace ns_BSTArray_EditorNavMeshBoundsTriangle_BSScrapArrayAllocator_SetAllocSize {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -2570,13 +2547,6 @@ namespace ns_BSTArray_EditorNavMeshBoundsTriangle_BSScrapArrayAllocator_SetSize 
 struct EditorNavMeshBoundsTriangle;  // EditorNavMeshBoundsTriangle
 class ScrapHeap;
 
-// BSScrapArrayAllocator: a BSTArray block taken from a scrap heap.
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* heap;
-    void* data;
-    uint32_t capacity;
-};
 // BSScrapArrayAllocator::Allocate  // src: modding community (Buffout 4 PDB)
 bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* allocator, uint32_t count, uint32_t itemSize);
 // BSScrapArrayAllocator::Reallocate  // src: modding community (Buffout 4 PDB)

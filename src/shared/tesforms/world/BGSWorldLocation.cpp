@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <float.h>
+#include "NiPoint3.h"
 
 // @f4 0x140390c00
 namespace ns_BGSWorldLocation_ctor_BSPathingLocation {
@@ -57,12 +58,6 @@ public:
     TESObjectCELL* TESWorldSpace_GetCellFromKey(unsigned int auiKey) const;
 };
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 
 inline int FastFloor(float afValue)
 {

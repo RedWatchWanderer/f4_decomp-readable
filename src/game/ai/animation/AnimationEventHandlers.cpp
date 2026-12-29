@@ -27,6 +27,20 @@
 #include "shared/PointerList.h"
 #include "shared/PointerPair.h"
 #include "shared/ReferenceHandle.h"
+#include "NiAVObject.h"
+#include "AIProcess.h"
+#include "NiPoint3A.h"
+#include "shared/HandleManager.h"
+#include "shared/BSTDerivedCreator.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/BGSObjectInstance.h"
+#include "shared/BGSObjectInstanceT.h"
+#include "shared/TESObjectWEAP.h"
+#include "BSPointerHandle.h"
+#include "BSHandleRefObject.h"
+#include "shared/TESCameraState.h"
+#include "NiTransform.h"
+#include "ActorPackage.h"
 
 // @f4 0x140f673a0
 namespace ns_AnimationEventHandlers_lambda_3917b636_operator_call {
@@ -1186,7 +1200,6 @@ uint8_t AttackWinStartHandler_executeHandler(void* apThis, void* arActor, Tag)
 
 // @f4 0x140f6b300
 namespace ns_AttackWinEndHandler_executeHandler {
-class BSFixedString;
 
 // src: PC_PDB_2019 (BGSEquipIndex)
 class BGSEquipIndex
@@ -1238,19 +1251,10 @@ bool AttackWinEndHandler::executeHandler(Actor& arActor, const BSFixedString& ar
 // @f4 0x140f6b350
 namespace ns_AttackStopHandler_executeHandler {
 /* Forward declarations */
-struct AIProcess; // src: PDB 1.10.155
-struct BSFixedString; // src: PDB 1.10.155
 struct AttackStopHandler; // src: PDB 1.10.155
 
-struct BGSEquipIndex { // src: PDB 1.10.155
-    unsigned int uiIndex;
-};
 
 /* Actor minimal declaration — pCurrentProcess at offset 0x300 */
-struct Actor { // src: PDB 1.10.155
-    char pad_000[0x300];
-    AIProcess *pCurrentProcess;
-};
 
 /* Callee declarations */
 void __fastcall AIProcess_ClearAttackData(AIProcess *pCurrentProcess); // AIProcess::ClearAttackData // src: PDB 1.10.155
@@ -1639,11 +1643,6 @@ enum VOICE_STATE {
     VOICE_STATE_SPELL_FIRE = 5
 };
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class ActorValue {
 public:
@@ -2408,31 +2407,8 @@ public:
     long iRefCount;
 };
 
-// An object form and its instance data.
-class BGSObjectInstance
-{
-public:
-    BGSObjectInstance(TESForm* apObject, TBO_InstanceData* apInstanceData);
-    ~BGSObjectInstance()
-    {
-        if (pInstanceData && --pInstanceData->iRefCount == 0)
-            delete pInstanceData;
-    }
 
-    TESForm* pObject;
-    TBO_InstanceData* pInstanceData;
-};
 
-template <class T>
-class BGSObjectInstanceT : public BGSObjectInstance
-{
-public:
-    BGSObjectInstanceT(T* apObject, TBO_InstanceData* apInstanceData) : BGSObjectInstance(apObject, apInstanceData) {}
-};
-
-class TESObjectWEAP : public TESForm
-{
-};
 
 // Which equipped item an attack uses.
 class BGSEquipIndex
@@ -2754,22 +2730,10 @@ public:
       : iBits(aRhs.iBits) {}
   unsigned iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() {}
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;
 extern const ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;
 
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() {
-    if (!(_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) &
-          0x3ff))
-      DeleteThis();
-  }
-};
 class IKeywordFormBase {
 public:
   virtual ~IKeywordFormBase();
@@ -2825,8 +2789,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
@@ -2991,7 +2953,6 @@ bool PlayerChairEnterHandler::executeHandler(
 
 // @f4 0x140f6bfc0
 namespace ns_BedEnterHandler_executeHandler {
-class BSFixedString;
 
 // Sit and sleep states (names as in the modding community's Fallout 4 headers).
 enum SIT_SLEEP_STATE
@@ -3193,7 +3154,6 @@ bool ChairFurnitureExitHandler_executeHandler(void* handler, Actor* actor)
 
 // @f4 0x140f6c190
 namespace ns_BedFurnitureExitHandler_executeHandler {
-class BSFixedString;
 class Actor;
 
 enum SIT_SLEEP_STATE
@@ -3298,9 +3258,7 @@ struct BSPointerHandle;
 struct HandleSource;
 struct LocalTESObjectREFR;
 struct LocalUI;
-struct BSFixedString;
 struct PlayerCamera;
-struct TESCameraState;
 struct Actor;
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -3335,9 +3293,6 @@ struct HandleSource {
     uint64_t unk00;
 };
 
-struct BSFixedString {
-    uint64_t unk00;
-};
 
 struct HandleRef {
     virtual void unk00();
@@ -3357,9 +3312,6 @@ struct LocalUI {
     uint64_t unk00;
 };
 
-struct TESCameraState {
-    uint64_t unk00;
-};
 
 struct PlayerCamera {
     uint64_t unk000;
@@ -4036,9 +3988,6 @@ const char* BSFixedString_QString(void* aPayload);               // BSFixedStrin
 __declspec(dllimport) int atoi(const char* aString);     // msvcr110.dll!atoi
 }
 
-struct BGSEquipIndex {
-    unsigned int uiIndex;
-};
 
 struct TBO_InstanceData;
 
@@ -4052,7 +4001,6 @@ struct TBO_InstanceData {
     volatile long refCount;
 };
 
-struct Actor;
 
 extern "C" {
 void BGSObjectInstance_ctor_TESForm(BGSObjectInstance* aInstance, void* aForm, void* aExtra); // BGSObjectInstance constructor
@@ -5187,10 +5135,8 @@ bool ExecuteHandler(StopMountCameraHandler* handler, Actor& actor, const BSFixed
 // @f4 0x140f6d1a0
 namespace ns_PairedStopHandler_executeHandler {
 class AIProcess;
-class Actor;
 class RefrInteraction;
 enum SIT_SLEEP_STATE {};
-class TESObjectREFR;
 bool PairedStopHandler_executeHandler(uint8_t *self,uint8_t *a1,uint8_t *a2);
 class AIProcess {
 public:
@@ -5440,8 +5386,6 @@ unsigned char RagdollAndGetUpHandler_executeHandler(void*, unsigned __int64 auiA
 
 // @f4 0x140f6ddc0
 namespace ns_NPCAttachHandler_executeHandler {
-class NiAVObject;
-class NiTransform;
 struct HandleRefObject
 {
     virtual void v0();
@@ -6028,7 +5972,6 @@ bool IdleDialogueEnterHandler_executeHandler(const IdleDialogueEnterHandler*)
 namespace ns_IdleDialogueExitHandler_executeHandler {
 struct Actor;
 struct ActorProcess;
-struct ActorPackage;
 struct ObjectReference;
 
 struct ActorProcess { const ReferenceHandle* AIProcess_GetCurrentProcessIdleTarget(ReferenceHandle* result); };
@@ -6448,7 +6391,6 @@ bool ExecuteHandler(ReloadStateChangeHandler* handler, Actor& actor, const BSFix
 
 // @f4 0x140f6e560
 namespace ns_ReloadCompleteHandler_executeHandler {
-class TESForm { };
 class TESObjectWEAP : public TESForm { };
 
 // Q14: the out-of-line functions declared in this file carry throw(); see the note above ReloadCurrentWeapon.
@@ -8421,7 +8363,6 @@ bool WeaponDetachHandler::executeHandler(Actor& arActor, const BSFixedString& ar
 
 // @f4 0x140f6f980
 namespace ns_StartPCapVoiceHandler_executeHandler {
-class BSFixedString;
 class Actor;
 class BGSSoundOutput;
 class DialogueResponse;
@@ -8532,7 +8473,6 @@ public:
 	volatile long uiRefCount;   // 08
 };
 
-class TESForm;
 class TESObjectWEAP;
 
 // src: PC_PDB_2019
@@ -8647,7 +8587,6 @@ bool ExecuteHandler(SandManKillHandler* handler, Actor& actor, const BSFixedStri
 
 // @f4 0x140f6fba0
 namespace ns_KnockdownHandler_executeHandler {
-struct AIProcess;
 struct BGSAction;
 
 struct ActionInputData { // ActionInput::Data  // src: PDB 1.10.155
@@ -8683,12 +8622,6 @@ struct BGSActionData : ActionInput, ActionOutput { // src: PDB 1.10.155
 struct TESActionData : BGSActionData { // src: PDB 1.10.155
 };
 
-struct NiPoint3A { // src: PDB 1.10.155
-    float x;
-    float y;
-    float z;
-    float pad;
-};
 
 struct ObjectRefData { // OBJ_REFR  // src: PDB 1.10.155
     NiPoint3A Angle;
@@ -8779,9 +8712,7 @@ class BSPointerHandle : public U
 {
 };
 
-class BSFixedString;
 class Actor;
-class HandleManager;
 class AIProcess;
 
 template <class T>
@@ -10745,14 +10676,6 @@ int AnimationEventHandlers_lambda_e14575f6_operator_call(void* apArg1)
 
 // @f4 0x140f71530
 namespace ns_AnimationEventHandlers_lambda_8edccceb_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -10902,8 +10825,6 @@ namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_fd55d80e
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
 
 class BGSSoundDescriptorForm;
-class NiPoint3;
-class NiAVObject;
 namespace BGSAudio
 {
     void PlayOneShot(const BGSSoundDescriptorForm* apSound, unsigned int auiFlags, const NiPoint3* apPosition, NiAVObject* apNode);
@@ -11851,10 +11772,6 @@ AutoRegisterCreator<AddRagdollHandler, BSTCreateFactoryManager<BSFixedString, IH
 
 // @f4 0x140f72720
 namespace ns_AutoRegisterCreator_ctor_AlertStateChangeHandler {
-struct FixedString
-{
-    const char* text;
-};
 
 struct HandlerRegistry {};
 struct HandlerFactoryManager
@@ -15663,7 +15580,6 @@ AutoRegisterCreator<FlightActionReleaseHandler, BSTCreateFactoryManager<BSFixedS
 
 // @f4 0x140f738a0
 namespace ns_AutoRegisterCreator_ctor_FlightCrashLandStartHandler {
-struct BSFixedString;   // src: PDB 1.10.155
 
 // BSTCreateFactoryManager<BSFixedString,IHandlerFunctor<Actor,BSFixedString>,256> // src: PDB 1.10.155
 struct FactoryManager
@@ -16244,17 +16160,11 @@ AutoRegisterCreator<GetUpEndHandler, BSTCreateFactoryManager<BSFixedString, IHan
 
 // @f4 0x140f73b70
 namespace ns_AutoRegisterCreator_ctor_GetUpStartHandler {
-class Actor;
-class BSFixedString;
 class GetUpStartHandler;
 
 template <class Subject, class Key>
 class IHandlerFunctor;
 
-template <class Derived, class Base>
-struct BSTDerivedCreator
-{
-};
 
 template <class Key, class Product, int Buckets>
 class BSTCreateFactoryManager
@@ -17978,15 +17888,11 @@ AutoRegisterCreator<NPCDetachHandler, BSTCreateFactoryManager<BSFixedString, IHa
 
 // @f4 0x140f74340
 namespace ns_AutoRegisterCreator_ctor_PairedAttackDialogueHandler {
-class BSFixedString;
-class Actor;
 template <class Receiver, class Event>
 class IHandlerFunctor;
 typedef IHandlerFunctor<Actor, BSFixedString> Handler;
 class PairedAttackDialogueHandler;
 
-template <class Product, class Base>
-struct BSTDerivedCreator {};
 
 template <class Key, class Product, int Buckets>
 class BSTCreateFactoryManager
@@ -18042,17 +17948,11 @@ PairedAttackDialogueCreator* PairedAttackDialogueCreator::AutoRegisterCreator_ct
 
 // @f4 0x140f74390
 namespace ns_AutoRegisterCreator_ctor_PairedStopHandler {
-class Actor;
-class BSFixedString;
 class PairedStopHandler;
 
 template <class Subject, class Key>
 class IHandlerFunctor;
 
-template <class Derived, class Base>
-struct BSTDerivedCreator
-{
-};
 
 template <class Key, class Product, int Buckets>
 class BSTCreateFactoryManager
@@ -18118,8 +18018,6 @@ template <class Owner, class Key>
 class IHandlerFunctor;
 
 // src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator;
 
 // The name-to-creator map; its layout is not known yet.
 struct CreatorMap
@@ -18265,8 +18163,6 @@ class IHandlerFunctor;
 template <class Key, class Product, unsigned int Size>
 class BSTCreateFactoryManager;
 
-template <class T, class Base>
-struct BSTDerivedCreator;
 
 void* BSTSingletonImplicit_QInstance_IHandlerFunctor();   // the factory manager singleton
 void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* map, const BSFixedString& key, const void* const& creator);   // map insert
@@ -18810,7 +18706,6 @@ AutoRegisterCreator<PlayerSightedStateChangeHandler, BSTCreateFactoryManager<BSF
 
 // @f4 0x140f74700
 namespace ns_AutoRegisterCreator_ctor_PlayerSneakStateChangeHandler {
-struct BSFixedString;   // src: PDB 1.10.155
 
 // BSTCreateFactoryManager<BSFixedString,IHandlerFunctor<Actor,BSFixedString>,256> // src: PDB 1.10.155
 struct FactoryManager
@@ -22809,14 +22704,10 @@ AutoRegisterFactory<BSTDerivedCreator<AwakeSoundPauseHandler, IHandlerFunctor<Ac
 // @f4 0x140f75b50
 namespace ns_AutoRegisterFactory_ctor_AwakeSoundResumeHandler {
 class AwakeSoundResumeHandler;
-class Actor;
-class BSFixedString;
 
 template<class Target, class Key>
 class IHandlerFunctor;
 
-template<class Product, class Interface>
-struct BSTDerivedCreator;
 
 template<class Key, class Product, unsigned BucketCount>
 class BSTCreateFactoryManager;
@@ -23735,15 +23626,11 @@ AutoRegisterFactory<BSTDerivedCreator<DisableCharacterBumperHandler, ActorHandle
 
 // @f4 0x140f76140
 namespace ns_AutoRegisterFactory_ctor_DisableCharacterPitchHandler {
-class Actor;
-class BSFixedString;
 class DisableCharacterPitchHandler;
 
 template <class Receiver, class Argument>
 class IHandlerFunctor;
 
-template <class Product, class Base>
-struct BSTDerivedCreator;
 
 template <class Key, class Base, int Capacity>
 class BSTCreateFactoryManager

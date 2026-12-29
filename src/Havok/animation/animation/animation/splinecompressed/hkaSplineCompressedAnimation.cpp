@@ -278,10 +278,6 @@ inline hkQuadFloat32 quadFloor(const hkQuadFloat32& v)
 }
 }
 
-class hkVector4fComparison {
-public:
-    hkQuadFloat32 m_mask;
-};
 
 class hkSimdFloat32 {
 public:
@@ -352,33 +348,9 @@ public:
     hkQuadFloat32 m_real;
 };
 
-class hkVector4f {
-public:
-    hkQuadFloat32 m_quad;
-};
 
-class hkQuaternionf {
-public:
-    hkVector4f m_vec;
-};
 
-class hkQsTransformf {
-public:
-    hkVector4f m_translation;
-    hkQuaternionf m_rotation;
-    hkVector4f m_scale;
-};
 
-template <class T>
-class hkArray {
-public:
-    T* begin() const { return m_data; }
-    T& operator[](int i) const { return m_data[i]; }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 struct hkaCompression {
     static const hkUint8* computePackedNurbsOffsets(const hkUint8* base, const hkUint32* p, hkUint32 i, hkUint32 d);
@@ -1868,11 +1840,6 @@ void hkaSplineCompressedAnimation_readPackedQuaternions_1(void* unused, BufferSt
 
 // @f4 0x141ec6f50
 namespace ns_hkaSplineCompressedAnimation_readPackedQuaternions_2 {
-class hkQuaternionf
-{
-public:
-    float m_vec[4];
-};
 
 class hkaSignedQuaternion
 {
@@ -1909,11 +1876,6 @@ void hkaSplineCompressedAnimation::readPackedQuaternions<2>(const unsigned char*
 
 // @f4 0x141ec6ff0
 namespace ns_hkaSplineCompressedAnimation_readPackedQuaternions_3 {
-class hkQuaternionf
-{
-public:
-    float m_vec[4];
-};
 
 class hkaSignedQuaternion
 {
@@ -1951,19 +1913,7 @@ void hkaSplineCompressedAnimation::readPackedQuaternions<3>(const unsigned char*
 namespace ns_hkaSplineCompressedAnimation_readPackedQuaternions_4 {
 typedef unsigned char hkUint8;
 
-// src: Havok SDK (hkVector4f: one SSE quad)
-class hkVector4f
-{
-public:
-    __m128 m_vec;
-};
 
-// src: PC_PDB_2019 (hkQuaternionf)
-class hkQuaternionf
-{
-public:
-    hkVector4f m_vec;
-};
 
 // src: PC_PDB_2019 (hkaSignedQuaternion)
 class hkaSignedQuaternion
@@ -2000,8 +1950,6 @@ template void hkaSplineCompressedAnimation::readPackedQuaternions<4>(const hkUin
 
 // @f4 0x141ec7120
 namespace ns_hkaSplineCompressedAnimation_readPackedQuaternions_5 {
-// src: PC_PDB_2019 0x141ec7120
-class hkQuaternionf { public: float m_vec[4]; };
 
 class hkaSignedQuaternion
 {
@@ -2092,24 +2040,8 @@ namespace ns_hkaSplineCompressedAnimation_sampleRotation_1 {
 class hkQuaternionf;
 class hkaAnimatedReferenceFrame;
 class hkaAnnotationTrack;
-class hkContainerHeapAllocator;
 
-template <class Element, class Allocator>
-class hkArray
-{
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-
-private:
-    unsigned int m_memSizeAndRefCount;
-};
 
 class hkaAnimation : public hkReferencedObject
 {
@@ -2159,24 +2091,8 @@ namespace ns_hkaSplineCompressedAnimation_sampleRotation_2 {
 class hkQuaternionf;
 class hkaAnimatedReferenceFrame;
 class hkaAnnotationTrack;
-class hkContainerHeapAllocator;
 
-template <class Element, class Allocator>
-class hkArray
-{
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-
-private:
-    unsigned int m_memSizeAndRefCount;
-};
 
 class hkaAnimation : public hkReferencedObject
 {
@@ -2226,24 +2142,8 @@ namespace ns_hkaSplineCompressedAnimation_sampleRotation_3 {
 class hkQuaternionf;
 class hkaAnimatedReferenceFrame;
 class hkaAnnotationTrack;
-class hkContainerHeapAllocator;
 
-template <class Element, class Allocator>
-class hkArray
-{
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-
-private:
-    unsigned int m_memSizeAndRefCount;
-};
 
 class hkaAnimation : public hkReferencedObject
 {
@@ -2293,24 +2193,8 @@ namespace ns_hkaSplineCompressedAnimation_sampleRotation_4 {
 class hkQuaternionf;
 class hkaAnimatedReferenceFrame;
 class hkaAnnotationTrack;
-class hkContainerHeapAllocator;
 
-template <class Element, class Allocator>
-class hkArray
-{
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-
-private:
-    unsigned int m_memSizeAndRefCount;
-};
 
 class hkaAnimation : public hkReferencedObject
 {
@@ -2360,24 +2244,8 @@ namespace ns_hkaSplineCompressedAnimation_sampleRotation_5 {
 class hkQuaternionf;
 class hkaAnimatedReferenceFrame;
 class hkaAnnotationTrack;
-class hkContainerHeapAllocator;
 
-template <class Element, class Allocator>
-class hkArray
-{
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-
-private:
-    unsigned int m_memSizeAndRefCount;
-};
 
 class hkaAnimation : public hkReferencedObject
 {
@@ -2427,11 +2295,6 @@ namespace ns_hkaSplineCompressedAnimation_sampleScale_1 {
 // src: PC_PDB_2019 0x141ec7560
 // Samples a compressed scale track using readNURBSCurve<1> or defaults to (1,1,1,1), then aligns dataInOut to 4 bytes.
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
 extern const hkVector4f g_vectorfConstants_3_m128_f32_0;
 

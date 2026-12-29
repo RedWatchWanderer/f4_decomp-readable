@@ -9,6 +9,8 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "shared/NiBinaryStream.h"
+#include "NiPoint4.h"
+#include "shared/Writer.h"
 
 // @f4 0x141b8f880
 namespace ns_NiPoint3_TransformPoint {
@@ -59,12 +61,6 @@ public:
     NiPoint3A operator+(const NiPoint3A& pt) const { return NiPoint3A(_mm_add_ps(pt, *this)); }
 };
 
-// src: PDB 1.10.155 (members)
-class NiPoint4
-{
-public:
-    float m_pt[4];
-};
 
 // src: PDB 1.10.155 (member, operator*); column i is entry i
 class NiMatrix3
@@ -105,10 +101,6 @@ struct Stream {
     uint64_t unk08;
 };
 
-struct Writer {
-    uint64_t unk00;
-    uint64_t unk08;
-};
 
 struct Context {
     uint8_t unk00[0x398];

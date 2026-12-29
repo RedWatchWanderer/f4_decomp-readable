@@ -16,6 +16,8 @@
 #include "BSPointerHandle.h"
 #include "NiPointer_NiTexture.h"
 #include "TESForm.h"
+#include "TESObjectREFR.h"
+#include "shared/NiColor.h"
 
 using namespace DirectX;
 
@@ -52,7 +54,6 @@ class bhkRigidBody;
 class bhkLimitedHingeConstraint;
 class bhkNPCollisionObject;
 class TESObjectCELL;
-class TESObjectREFR;
 struct SkinnedDecalCSData;
 
 template<class T0>
@@ -66,12 +67,6 @@ public:
     T0* m_pObject;
 };
 
-class NiColor {
-public:
-    float r;
-    float g;
-    float b;
-};
 
 class NiObjectNET : public NiObject {
 public:

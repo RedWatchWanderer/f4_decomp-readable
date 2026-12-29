@@ -6,28 +6,17 @@
 #include "NiObject.h"
 #include <type_traits>
 #include "NiPoint3.h"
+#include "MemoryManager.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpThreadSafetyCheck.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x141d7e7d0
 namespace ns_bhkNPCollisionObject_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-class MemoryManager
-{
-public:
-    static MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    __declspec(nothrow) void* Allocate(size_t size, unsigned int alignment, bool aligned);
-    void Deallocate(void* memory, bool aligned);
-
-protected:
-    static __declspec(nothrow) void UpdateInitState(char* buffer, unsigned int* fence);
-};
 
 enum MEM_CONTEXT : int
 {
@@ -114,8 +103,6 @@ struct hknpBodyId : hkHandle<hkUint32, 0x7fffffff, hknpBodyId>
     static hknpBodyId invalid() { return hknpBodyId(InvalidValue); }
 };
 
-struct hknpMotionId : hkHandle<hkUint32, 0x7fffffff, hknpMotionId>
-{};
 
 struct hknpMotionPropertiesId
 {
@@ -127,7 +114,6 @@ struct hknpMotionPropertiesId
     };
 };
 
-class hknpShape;
 
 struct hknpBodyCinfo
 {
@@ -186,12 +172,6 @@ struct hknpMotion
     unsigned char m_remainingMotionState[0x54];
 };
 
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 class hknpScopedReadAccess
 {
@@ -368,45 +348,9 @@ void bhkNPCollisionObject::SetMotionType(hknpMotionPropertiesId::Preset motionTy
 
 // @f4 0x141d7f060
 namespace ns_bhkNPCollisionObject_dtor {
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyId : hkHandle<unsigned int, 0x7fffffff, hknpBodyIdBaseDiscriminant>
-{
-};
 
-class hknpBody
-{
-public:
-    hkUint8 pad00[0x88];
-    hkUlong m_userData;   // 88
-};
 
 class hknpThreadSafetyCheck
 {
@@ -505,7 +449,6 @@ public:
     void* pSystem;   // 18
 };
 
-class NiAVObject;
 
 class NiCollisionObject : public NiObject
 {
@@ -553,50 +496,10 @@ namespace ns_bhkNPCollisionObject_ApplyHardKeyframe {
 
 extern __declspec(thread) unsigned etMemContextS;
 
-struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdDiscriminant> {
-    hknpBodyId() {}
-    explicit hknpBodyId(unsigned id) { m_value = id; }
-};
-struct hknpMotionId : hkHandle<unsigned, 0x7fffffff, struct hknpMotionIdDiscriminant> {};
-struct hknpMotionPropertiesId : hkHandle<unsigned short, 0xffff, struct hknpMotionPropertiesIdDiscriminant> {};
-struct hknpBody {
-    hkTransformf m_transform;
-    unsigned m_flags, m_collisionFilterInfo;
-    const void* m_shape;
-    hkUint16 m_aabb[8];
-    hknpBodyId m_id, m_nextAttachedBodyId;
-    hknpMotionId m_motionId;
-    unsigned m_broadPhaseId;
-    unsigned char m_collisionProperties[24];
-    hkUlong m_userData;
-};
-class hknpMotion {
-public:
-    hkVector4f m_centerOfMassAndMassFactor;
-    hkQuaternionf m_orientation;
-    hkUint16 m_inverseInertia[4];
-    hknpBodyId m_firstAttachedBodyId;
-    unsigned m_solverId;
-    hkUint16 m_linearVelocityCage[3], m_integrationFactor;
-    hknpMotionPropertiesId m_motionPropertiesId;
-    char m_motionState[0x80 - 0x3a];
-};
-class __declspec(align(16)) hknpMotionProperties {
-public:
-    unsigned m_isExclusive, m_flags;
-    float m_gravityFactor;
-    float m_timeFactor, m_maxLinearSpeed, m_maxAngularSpeed;
-    char m_propertiesState[0x40 - 24];
-};
 struct hknpMotionPropertiesLibrary {
     char m_signals[40];
     hkArray<hknpMotionProperties> m_entries;
     const hknpMotionProperties& getEntry(hknpMotionPropertiesId id) const { return m_entries[id.value()]; }
-};
-class hknpThreadSafetyCheck {
-  public:
-    void acquireReadAccess();
-    void releaseReadAccess();
 };
 struct ReadAccess {
     hknpThreadSafetyCheck& m_owner;
@@ -697,17 +600,6 @@ namespace ns_bhkNPCollisionObject_GetTransform {
 class bhkPhysicsSystem;
 class hknpBSWorld;
 
-// src: modding community (NetImmerse smart pointer layout)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 0x141d80260
 class bhkNPCollisionObjectBase
@@ -740,15 +632,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 0x1414b9980
-class hknpBody
-{
-public:
-    hkTransformf m_transform; // src: reasoned name for the body transform
-
-private:
-    std::aligned_storage<0x50, 16>::type m_bodyState; // src: reasoned name for the remaining body state
-};
 
 // src: PC_PDB_2019 0x14063acc0
 class hknpWorld
@@ -901,31 +784,8 @@ public:
     NiTransform m_kWorld;  // 70
 };
 
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
 
-// Havok physics side (hknp). Layouts as used by this function.
-struct hknpBodyId {
-    hknpBodyId() {}
-    explicit hknpBodyId(hkUint32 uiValue) : m_serialAndIndex(uiValue) {}
-    hkUint32 value() const { return m_serialAndIndex; }
-    bool isValid() const { return m_serialAndIndex != 0x7fffffff; }
-    bool operator==(const hknpBodyId& kOther) const { return m_serialAndIndex == kOther.m_serialAndIndex; }
-
-    hkUint32 m_serialAndIndex;
-};
-
-struct hknpMotionId {
-    hkUint32 value() const { return m_serialAndIndex; }
-
-    hkUint32 m_serialAndIndex;
-};
 
 struct hknpActivationBehavior {
     enum Enum { KEEP_DEACTIVATED, ACTIVATE, KEEP_ACTIVATION };
@@ -942,18 +802,7 @@ public:
     char pad6c[0x90 - 0x6c];
 };
 
-class __declspec(align(16)) hknpMotion {
-public:
-    char pad00[0x28];
-    hknpBodyId m_firstAttachedBodyId;  // 28
-    char pad2c[0x80 - 0x2c];
-};
 
-class hknpThreadSafetyCheck {
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 class hknpReadAccessScope {
 public:

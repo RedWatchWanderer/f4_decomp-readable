@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <new>
+#include "Setting.h"
 
 // @f4 0x14287d2a0
 namespace ns_BSRenderPass_ctor {
@@ -484,15 +485,7 @@ void DeallocateLightArray(void* object, uint32_t value)
 
 // @f4 0x142b4e1a0
 namespace ns_init_iRenderPassCacheSize {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -516,16 +509,7 @@ void InitINISetting_iRenderPassCacheSize_Display()
 
 // @f4 0x142c0adb0
 namespace ns_atexit_iRenderPassCacheSize {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* iRenderPassCacheSize;

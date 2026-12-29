@@ -1,14 +1,10 @@
 #include "f4_common.h"
 #include "hkbContext.h"
+#include "shared/hkbEventProperty.h"
 
 struct hkbEventPayload;
 class hkbNode;
 
-struct hkbEventProperty
-{
-    int m_id;
-    hkbEventPayload* m_payload;
-};
 
 class hkbEvent : public hkbEventProperty
 {

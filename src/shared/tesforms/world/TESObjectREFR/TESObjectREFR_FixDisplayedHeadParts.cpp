@@ -7,8 +7,10 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "SEX.h"
+#include "TESObjectREFR.h"
 
-class AIProcess;
 class BGSBodyPart;
 class BGSHeadPart;
 class BSGeometry;
@@ -139,10 +141,6 @@ static __forceinline BSContainer::ForEachResult ForEach(HeadPartArray &parts, Fu
   return BSContainer::Continue;
 }
 
-template <class T> struct BSAutoLockReadLockPolicy {
-  static void Lock(T &lock) { lock.LockForRead(); }
-  static void Unlock(T &lock) { lock.UnlockRead(); }
-};
 
 class TESBoundObject : public TESForm {
 public:
@@ -180,7 +178,6 @@ public:
 };
 
 enum BIPED_OBJECT {};
-enum SEX {};
 static inline unsigned int BipedObjectMask(BIPED_OBJECT aeObject) {
   unsigned int uiMask = 0;
   if (static_cast<unsigned int>(aeObject) <= 31)
@@ -276,7 +273,6 @@ struct LOADED_REF_DATA {
   NiPointer<NiAVObject> m_spData3D;
 };
 
-class TESObjectREFR;
 extern __declspec(thread) TESObjectREFR *TESObjectREFR_pBackgroundLoadingRef;
 extern __declspec(thread) NiAVObject *TESObjectREFR_pBackgroundLoading3D;
 extern BSFixedString FixedStrings_strRaceHeadSkinned;

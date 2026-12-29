@@ -9,12 +9,14 @@
 #include "Setting.h"
 #include <float.h>
 #include <intrin.h>
+#include "BSSoundHandle.h"
+#include "hkPlanarPrelude.h"
+#include "shared/BGSEquipIndex.h"
 
 #define VPAD(n) virtual void VirtualPad##n();
 
 class BGSAction;
 class BSInputEnableManager;
-class BSSoundHandle;
 class ExtraDataList;
 class NiAVObject;
 class PlayerCamera;
@@ -25,9 +27,7 @@ class TESTopicInfo;
 class UI;
 class VATS;
 class bhkRagdollPenetrationUtil;
-class hkVector4f;
 class hknpBSMouseSpringAction;
-template <class T> class hkRefPtr;
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -190,10 +190,6 @@ public:
     }
 };
 
-class BGSEquipIndex {
-public:
-    unsigned int uiIndex;
-};
 
 class ActionInput {
 public:

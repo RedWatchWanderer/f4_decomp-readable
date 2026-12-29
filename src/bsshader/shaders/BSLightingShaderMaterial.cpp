@@ -14,14 +14,14 @@
 #include "shared/OwnedRef.h"
 #include "shared/PoolState.h"
 #include "shared/VirtualObject.h"
+#include "NiRefObject.h"
+#include "NiPointer.h"
+#include "shared/NiColorA.h"
+#include "shared/RefObject.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x142825a00
 namespace ns_BSLightingShaderMaterialBase_ctor {
-struct RefObject
-{
-    void* vtable;
-    long refCount;
-};
 
 struct LightingMaterial
 {
@@ -311,48 +311,7 @@ namespace ns_BSLightingShaderMaterialBase_CopyMembers {
 // lighting values.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-// Private stand-ins until include/ has the types.
-// Gamebryo's reference-counted base (after CommonLibF4 NiRefObject.h).
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&refCount)); }
-    // src: CommonLibF4 NiRefObject.h
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&refCount));
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-    uint32_t refCount;
-};
-
-// Gamebryo's reference-counting pointer (after CommonLibF4 NiSmartPointer.h).
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* previous = _ptr;
-        T* object = other._ptr;
-        if (previous != object)
-        {
-            if (object)
-                object->IncRefCount();
-            _ptr = object;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* _ptr;
-};
 
 // src: RTTI (NiTexture, BSTextureSet)
 class NiTexture : public NiRefObject
@@ -842,10 +801,6 @@ void BSLightingShaderMaterial_DestroyDefault()
 
 // @f4 0x142827430
 namespace ns_BSLightingShaderMaterialEnvmap_ctor {
-struct RefCounted {
-    void* vtable;
-    long refCount;
-};
 
 struct Material {
     void* vtable;
@@ -1058,48 +1013,7 @@ namespace ns_BSLightingShaderMaterialEnvmap_CopyMembers {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-// Private stand-ins until include/ has the types.
-// Gamebryo's reference-counted base (after CommonLibF4 NiRefObject.h).
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&refCount)); }
-    // src: CommonLibF4 NiRefObject.h
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&refCount));
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-    uint32_t refCount;
-};
-
-// Gamebryo's reference-counting pointer (after CommonLibF4 NiSmartPointer.h).
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* previous = _ptr;
-        T* object = other._ptr;
-        if (previous != object)
-        {
-            if (object)
-                object->IncRefCount();
-            _ptr = object;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* _ptr;
-};
 
 // src: RTTI (NiTexture)
 class NiTexture : public NiRefObject
@@ -2599,38 +2513,7 @@ void BSLightingShaderMaterialEye_OnPrefetchTextures(void* self, void* target, vo
 
 // @f4 0x142828160
 namespace ns_BSLightingShaderMaterialEye_OnLoadTextureSet {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
 
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 
 // The base part (0xc0 bytes): its copy BSLightingShaderMaterialBase_CopyMembers copies the words at +0xc to +0x2c (through BSShaderMaterial_CopyMembers), the
@@ -2753,38 +2636,7 @@ void GlowmapMaterialTextures::BSLightingShaderMaterialEye_OnLoadTextureSet(Textu
 
 // @f4 0x1428281b0
 namespace ns_BSLightingShaderMaterialEye_OnLoadTextureSet_BSResource {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
 
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 
 // The base part (0xc0 bytes): its copy BSLightingShaderMaterialBase_CopyMembers copies the words at +0xc to +0x2c (through BSShaderMaterial_CopyMembers), the
@@ -3035,24 +2887,6 @@ GlowmapMaterialCtor* GlowmapMaterialCtor::BSLightingShaderMaterialGlowmap_ctor()
 
 // @f4 0x142828260
 namespace ns_BSLightingShaderMaterialGlowmap_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -3279,24 +3113,6 @@ void CountedCopyC0D::BSLightingShaderMaterialGlowmap_CopyMembers(const CountedCo
 
 // @f4 0x1428283c0
 namespace ns_BSLightingShaderMaterialGlowmap_ComputeCRC32 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -3618,38 +3434,7 @@ int BSLightingShaderMaterialGlowmap_GetFeature(void* self) { return 2; }
 
 // @f4 0x1428284f0
 namespace ns_BSLightingShaderMaterialGlowmap_OnLoadTextureSet {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
 
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 
 // The base part (0xc0 bytes): its copy BSLightingShaderMaterialBase_CopyMembers copies the words at +0xc to +0x2c (through BSShaderMaterial_CopyMembers), the
@@ -3772,38 +3557,7 @@ void ParallaxMaterialTextures::BSLightingShaderMaterialGlowmap_OnLoadTextureSet(
 
 // @f4 0x142828530
 namespace ns_BSLightingShaderMaterialGlowmap_OnLoadTextureSet_BSResource {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
 
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 
 // The base part (0xc0 bytes): its copy BSLightingShaderMaterialBase_CopyMembers copies the words at +0xc to +0x2c (through BSShaderMaterial_CopyMembers), the
@@ -4054,24 +3808,6 @@ ParallaxMaterialCtor* ParallaxMaterialCtor::BSLightingShaderMaterialParallax_cto
 
 // @f4 0x1428285e0
 namespace ns_BSLightingShaderMaterialParallax_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -4191,48 +3927,7 @@ namespace ns_BSLightingShaderMaterialParallax_CopyMembers {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-// Private stand-ins until include/ has the types.
-// Gamebryo's reference-counted base (after CommonLibF4 NiRefObject.h).
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&refCount)); }
-    // src: CommonLibF4 NiRefObject.h
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&refCount));
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-    uint32_t refCount;
-};
-
-// Gamebryo's reference-counting pointer (after CommonLibF4 NiSmartPointer.h).
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* previous = _ptr;
-        T* object = other._ptr;
-        if (previous != object)
-        {
-            if (object)
-                object->IncRefCount();
-            _ptr = object;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* _ptr;
-};
 
 // src: RTTI (NiTexture)
 class NiTexture : public NiRefObject
@@ -4267,24 +3962,6 @@ void BSLightingShaderMaterialParallax::CopyMembers(BSShaderMaterial* source)
 
 // @f4 0x142828740
 namespace ns_BSLightingShaderMaterialParallax_ComputeCRC32 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -4630,38 +4307,7 @@ void ParallaxOccMaterialSlots::BSLightingShaderMaterialParallax_OnPrefetchTextur
 
 // @f4 0x1428288d0
 namespace ns_BSLightingShaderMaterialParallax_OnLoadTextureSet {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
 
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 
 // The base part (0xc0 bytes): its copy BSLightingShaderMaterialBase_CopyMembers copies the words at +0xc to +0x2c (through BSShaderMaterial_CopyMembers), the
@@ -4784,38 +4430,7 @@ void ParallaxOccMaterialTextures::BSLightingShaderMaterialParallax_OnLoadTexture
 
 // @f4 0x142828910
 namespace ns_BSLightingShaderMaterialParallax_OnLoadTextureSet_BSResource {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
 
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 
 // The base part (0xc0 bytes): its copy BSLightingShaderMaterialBase_CopyMembers copies the words at +0xc to +0x2c (through BSShaderMaterial_CopyMembers), the
@@ -5070,24 +4685,6 @@ ParallaxOccMaterialCtor* ParallaxOccMaterialCtor::BSLightingShaderMaterialParall
 
 // @f4 0x1428289d0
 namespace ns_BSLightingShaderMaterialParallaxOcc_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -5244,48 +4841,7 @@ namespace ns_BSLightingShaderMaterialParallaxOcc_CopyMembers {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-// Private stand-ins until include/ has the types.
-// Gamebryo's reference-counted base (after CommonLibF4 NiRefObject.h).
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&refCount)); }
-    // src: CommonLibF4 NiRefObject.h
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&refCount));
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-    uint32_t refCount;
-};
-
-// Gamebryo's reference-counting pointer (after CommonLibF4 NiSmartPointer.h).
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* previous = _ptr;
-        T* object = other._ptr;
-        if (previous != object)
-        {
-            if (object)
-                object->IncRefCount();
-            _ptr = object;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* _ptr;
-};
 
 // src: RTTI (NiTexture)
 class NiTexture : public NiRefObject
@@ -5325,24 +4881,6 @@ void BSLightingShaderMaterialParallaxOcc::CopyMembers(BSShaderMaterial* source)
 
 // @f4 0x142828b60
 namespace ns_BSLightingShaderMaterialParallaxOcc_ComputeCRC32 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -5873,38 +5411,7 @@ void DismembermentMaterialSlots::BSLightingShaderMaterialParallaxOcc_OnPrefetchT
 
 // @f4 0x142828e20
 namespace ns_BSLightingShaderMaterialParallaxOcc_OnLoadTextureSet {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
 
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 
 // The base part (0xc0 bytes): its copy BSLightingShaderMaterialBase_CopyMembers copies the words at +0xc to +0x2c (through BSShaderMaterial_CopyMembers), the
@@ -6027,38 +5534,7 @@ void DismembermentMaterialTextures::BSLightingShaderMaterialParallaxOcc_OnLoadTe
 
 // @f4 0x142828e60
 namespace ns_BSLightingShaderMaterialParallaxOcc_OnLoadTextureSet_BSResource {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
 
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 
 // The base part (0xc0 bytes): its copy BSLightingShaderMaterialBase_CopyMembers copies the words at +0xc to +0x2c (through BSShaderMaterial_CopyMembers), the
@@ -6309,24 +5785,6 @@ DismembermentMaterialCtor* DismembermentMaterialCtor::BSLightingShaderMaterialDi
 
 // @f4 0x142828f10
 namespace ns_BSLightingShaderMaterialDismemberment_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -6825,24 +6283,6 @@ void FaceMaterialSlots::BSLightingShaderMaterialDismemberment_OnPrefetchTextures
 
 // @f4 0x142829220
 namespace ns_BSLightingShaderMaterialDismemberment_OnLoadTextureSet {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -6990,24 +6430,6 @@ void FaceMaterialTextures::BSLightingShaderMaterialDismemberment_OnLoadTextureSe
 
 // @f4 0x142829270
 namespace ns_BSLightingShaderMaterialDismemberment_OnLoadTextureSet_BSResource {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -7283,24 +6705,6 @@ FaceMaterialCtor* FaceMaterialCtor::BSLightingShaderMaterialFace_ctor()
 
 // @f4 0x142829330
 namespace ns_BSLightingShaderMaterialFace_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -7527,24 +6931,6 @@ void CountedCopyC0B::BSLightingShaderMaterialFace_CopyMembers(const CountedCopyC
 
 // @f4 0x142829490
 namespace ns_BSLightingShaderMaterialFace_ComputeCRC32 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -8282,13 +7668,6 @@ namespace ns_BSLightingShaderMaterialHairTint_CopyMembers {
 // Private stand-ins until include/ has the types.
 class BSShaderMaterial;
 
-// Layout after CommonLibF4 NiColor.h.
-struct NiColor
-{
-    float r;
-    float g;
-    float b;
-};
 
 // src: RTTI (BSLightingShaderMaterialBase)
 class BSLightingShaderMaterialBase
@@ -8324,13 +7703,6 @@ namespace ns_BSLightingShaderMaterialHairTint_ComputeCRC32 {
 
 // Private stand-ins until include/ has the types.
 
-// NiColor after CommonLibF4 NiColor.h.
-struct NiColor
-{
-    float r;
-    float g;
-    float b;
-};
 
 void BSCRC32_GenerateCRC(uint32_t* out, const void* data, uint32_t size, uint32_t previous);   // CalculateCRC32_SIZE (src: F4SE 0.6.23 GameUtilities.h)
 
@@ -8478,20 +7850,6 @@ void BSLightingShaderMaterialHairTint::LoadBinary(NiStream* stream)
 
 // @f4 0x142829c20
 namespace ns_BSLightingShaderMaterialLandscape_ctor {
-struct NiRefObject {
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long refCount;
-
-    unsigned IncRefCount() {
-        return static_cast<unsigned>(_InterlockedIncrement(&refCount));
-    }
-    unsigned DecRefCount() {
-        unsigned count = static_cast<unsigned>(_InterlockedDecrement(&refCount));
-        if (count == 0) DeleteThis();
-        return count;
-    }
-};
 struct NiTexture : NiRefObject {};
 
 struct TextureRef {
@@ -8697,44 +8055,11 @@ LandscapeMaterial* BSLightingShaderMaterialLandscape_Create(const LandscapeMater
 
 // @f4 0x14282a080
 namespace ns_BSLightingShaderMaterialLandscape_CopyMembers {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() {
-        unsigned int uiNewRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (uiNewRefCount == 0)
-            DeleteThis();
-    }
-    long m_uiRefCount;
-};
 
 class NiTexture : public NiRefObject {
 };
 
-template <class T>
-class NiPointer {
-public:
-    T *m_pObject;
-    NiPointer &operator=(const NiPointer &ptr) {
-        T *pOld = m_pObject;
-        T *pNew = ptr.m_pObject;
-        if (pOld != pNew) {
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-};
 
-class NiColorA {
-public:
-    float r, g, b, a;
-};
 
 class BSShaderMaterial {
 public:
@@ -9035,36 +8360,11 @@ uint32_t BSLightingShaderMaterialLandscape_InitINISettings()
 
 // @f4 0x14282a4b0
 namespace ns_BSLightingShaderMaterialLODLandscape_ctor {
-// Gamebryo NiRefObject: vtable then the reference count.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-
-    uint32_t m_uiRefCount;      // 0x08
-};
 
 class NiTexture : public NiRefObject
 {
 };
 
-// Gamebryo NiPointer (src: Gamebryo SDK).
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(const NiPointer& ptr) : m_pObject(ptr.m_pObject)
-    {
-        T* object = ptr.m_pObject;
-        if (object)
-            object->IncRefCount();
-        m_pObject = object;
-    }
-
-    T* m_pObject;
-};
 
 extern NiPointer<NiTexture> BSGraphics_gState_pDefaultTextureDiffuseMap_m_pObject;     // default texture
 extern NiPointer<NiTexture> BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;     // default (normal) texture
@@ -9275,51 +8575,9 @@ BSLightingShaderMaterialLODLandscape* BSLightingShaderMaterialLODLandscape::Crea
 
 // @f4 0x14282a6c0
 namespace ns_BSLightingShaderMaterialLODLandscape_CopyMembers {
-// Reference-counted base of the engine's shared objects.  src: Gamebryo naming
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (IsZero(count)) {
-            DeleteThis();
-        }
-    }
-
-    // Whether a reference count has run out.
-    static bool IsZero(const long& count) { return count == 0; }
-
-    long refCount;
-};
 
 class NiTexture : public NiRefObject {};
 
-// Counted pointer.  src: Gamebryo naming
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* previous = object;
-        T* replacement = other.object;
-        if (previous != replacement) {
-            if (replacement) {
-                replacement->IncRefCount();
-            }
-            object = replacement;
-            if (previous) {
-                previous->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* object;
-};
 
 class BSShaderMaterial {
 public:
@@ -9645,14 +8903,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return MemoryManager_Instance_cbuffer;
 }
 
-// src: modding community (NiColorA)
-struct NiColorA
-{
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 extern NiColorA NiColorA_WHITE; // the default snow spark colour
 
@@ -10429,21 +9679,6 @@ int BSLightingShaderMaterialMultiLayerParallax_GetFeature(void* self) { return 1
 
 // @f4 0x14282b060
 namespace ns_BSLightingShaderMaterialMultiLayerParallax_SaveBinary {
-// A stream of bytes the engine saves to.  src: modding community (NiBinaryStream)
-class NiBinaryStream {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual size_t DoWrite(const void* buffer, size_t bytes);
-
-    void Write(const void* buffer, size_t bytes) { position += DoWrite(buffer, bytes); }
-
-    uint64_t position;
-};
 
 struct NiStream;
 

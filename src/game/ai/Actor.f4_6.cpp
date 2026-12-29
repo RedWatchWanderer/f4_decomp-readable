@@ -22,6 +22,9 @@
 #include <new>
 #include <stdlib.h>
 #include "shared/BSTIteratorBase.h"
+#include "shared/BGSObjectInstance.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x140d84a60
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -29,7 +32,6 @@
 namespace ns_Actor_TrespassAlarm {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
-class BGSObjectInstance;
 class Crime;
 class PlayerCharacter;
 class ProcessLists;
@@ -155,9 +157,6 @@ public:
   TESActorBaseData actorData;
   char npcData[0x2c8 - 0x78];
   TESFaction *pCrimeFaction;
-};
-struct BSTArrayIteratorBase {
-  ~BSTArrayIteratorBase() {}
 };
 struct FormIterator : BSTArrayIteratorBase {
   TESForm **pos;
@@ -376,21 +375,6 @@ enum ForEachResult
 };
 }
 
-template <class T>
-class BSTArrayIterator : public BSTIteratorBase
-{
-public:
-    explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    T& operator*() const { return *pEntry; }
-    BSTArrayIterator& operator++()
-    {
-        ++pEntry;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pEntry != arOther.pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -481,20 +465,6 @@ public:
     T* pPtr;
 };
 
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        T* pObject = m_pObject;
-        if (pObject)
-            pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BGSObjectInstance)
 class BGSObjectInstance
@@ -936,11 +906,6 @@ namespace BGSInventoryListEvent
 struct Event;
 }
 
-// src: PC_PDB_2019 (TESObjectREFR's first bases; IAnimationGraphManagerHolder sits at 0x48)
-class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>,
-    public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder
-{
-};
 
 class Actor : public TESObjectREFR
 {

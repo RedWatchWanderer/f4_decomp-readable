@@ -21,6 +21,15 @@
 #include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include "shared/BSAutoLockWriteLockPolicy.h"
+#include "shared/NiColor.h"
+#include "NiPointer.h"
+#include "shared/NiRect.h"
+#include "shared/NiColorA.h"
+#include "shared/UIShaderColors.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/ImageSpaceEffectParam.h"
+#include "shared/RenderTargetManager.h"
+#include "NiAVObject.h"
 
 // @f4 0x140ae57c0
 namespace ns_Interface3D_Renderer_InitSDM {
@@ -584,16 +593,6 @@ static inline NiMatrix3 ComposePitchAndHeading(const NiMatrix3 &pitch, const NiM
 
 extern const NiMatrix3 NiMatrix3_IDENTITY;
 
-class NiColor {
-public:
-  float r, g, b;
-  NiColor &operator=(const NiColor &other) {
-    r = other.r;
-    g = other.g;
-    b = other.b;
-    return *this;
-  }
-};
 
 class NiUpdateData {
 public:
@@ -720,15 +719,6 @@ public:
     NiAVObjectArray children;   // 120
 };
 
-// src: PC_PDB_2019 (NiPointer<T>, reduced)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (VatsEffectTarget, reduced)
 class VatsEffectTarget
@@ -843,45 +833,8 @@ public:
     MEM_CONTEXT iOldMemContext;
 };
 
-// src: PDB 1.10.155 (class template, members at their offsets, the size, 0x10)
-template <class T>
-class NiRect
-{
-public:
-    NiRect(T left, T right, T top, T bottom);
 
-    T m_left;
-    T m_right;
-    T m_top;
-    T m_bottom;
-};
 
-// src: PDB 1.10.155 (members, the size, 0x10)
-class NiColorA
-{
-public:
-    NiColorA(const NiColorA&, float);
-    NiColorA(const class NiColor&, float);
-    NiColorA(const class NiColor&);
-    NiColorA(float fR, float fG, float fB, float fA);
-
-    float r;
-    float g;
-    float b;
-    float a;
-};
-
-// src: PDB 1.10.155 (members, the size, 0x38)
-struct UIShaderColors
-{
-    UIShaderColors();
-
-    NiRect<float> BackgroundQuad;
-    NiColorA BackgroundColor;
-    NiColorA ColorMultipliers;
-    float ColorBrightness;
-    int EnabledStates;
-};
 
 // src: PDB 1.10.155 (members at their offsets, the size, 0x50)
 struct UIShaderFXInfo
@@ -938,26 +891,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (class template, member, the destructor, the comparison, the dereference and the increment)
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator() : pCurrent(0) {}
-    BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
-    ~BSTArrayConstIterator() {}
-
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-protected:
-    const T* pCurrent;
-};
 
 // src: PDB 1.10.155 (class template over the kit's BSTArrayBase and the aligned allocator: begin, end, operator[],
 // AddUninitialized and Add); a private stand-in until include/ has the instantiation
@@ -1036,14 +969,6 @@ extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
 void atexit_BSFixedString_QEmptyString_empty();
 
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiObjectNET : public NiObject {
 public:
@@ -1225,37 +1150,15 @@ void Interface3D::Renderer::SetUpDisplayAndMask(BSGeometry* apGeometry)
 
 // @f4 0x140ae8110
 namespace ns_Interface3D_Renderer_RenderPrepassesAndMenus {
-class ImageSpaceEffectParam;
 class UI;
 class NiCamera;
 class ShadowSceneNode;
 class ImageSpaceManager;
 struct ImageSpaceBaseData;
-struct RenderTargetManager;
 struct GraphicsRenderer;
 
-class NiAVObject {
-public:
-    virtual void Reserved00();
-    virtual void Reserved01();
-    virtual void Reserved02();
-    virtual void Reserved03();
-    virtual void Reserved04();
-    virtual void Reserved05();
-    virtual NiAVObject *IsFadeNode();
-};
 
-struct NiColorA {
-    float r, g, b, a;
-};
 
-template <class T>
-class NiPointer {
-public:
-    operator T *() const { return pObject; }
-    T *operator->() const { return pObject; }
-    T *pObject;
-};
 
 namespace Interface3D {
 class Renderer;
@@ -1859,10 +1762,6 @@ public:
     float r, g, b;
 };
 
-class NiColorA {
-public:
-    float r, g, b, a;
-};
 
 class NiAVObject {
 public:
@@ -2565,19 +2464,6 @@ void Renderer::SetupDisplay(BSGeometry* apDisplay)
 // @f4 0x140aebf50
 namespace ns_BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_Clear {
 
-// A smart pointer that drops its reference when it goes away (layout inferred from how this function uses it).
-template <class T>
-class NiPointer {
-public:
-	~NiPointer()
-	{
-		if (m_pObject) {
-			m_pObject->DecRefCount();
-		}
-	}
-
-	T* m_pObject;
-};
 
 namespace Interface3D {
 class Renderer {

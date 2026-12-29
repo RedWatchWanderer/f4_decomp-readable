@@ -1,14 +1,11 @@
 // Functions of bssystem/BSTBTreeFile in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/BSSystemFile.h"
 
 // @f4 0x141b59380
 namespace ns_BSBTreeFile_PageFile_dtor {
 // BSBTreeFile::PageFile destructor  // src: PDB 1.10.155
 
-struct BSSystemFile {
-    unsigned int uiFlags;
-    void* hFile;
-};
 
 struct PageFile {
     BSSystemFile File;

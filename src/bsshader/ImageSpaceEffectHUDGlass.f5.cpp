@@ -9,7 +9,6 @@ namespace ns_init_fHUDQuadsOffset {
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
-struct Setting;
 
 struct SettingCollection
 {

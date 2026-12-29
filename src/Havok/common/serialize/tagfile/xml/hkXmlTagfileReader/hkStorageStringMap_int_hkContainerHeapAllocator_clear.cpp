@@ -3,12 +3,10 @@
 // Original source: Havok/Common/Serialize/Tagfile/Xml/hkXmlTagfileReader.cpp
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkStringMapOperations.h"
 
 class Dummy;
 
-struct hkStringMapOperations
-{
-};
 
 template <class OPS, class ALLOC>
 class hkCachedHashMap

@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "shared/IOTask.h"
 
 // @f4 0x14128af80
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -12,16 +13,6 @@ namespace ns_Inventory3DManager_UnloadInventoryItem {
 #define NIPOINT3_SPECIAL_MEMBERS
 
 class IOManager;
-class IOTask {
-public:
-    virtual ~IOTask();
-    unsigned __int64 iKey;
-    IOTask* pLeft;
-    IOTask* pRight;
-    IOTask** ppRoot;
-    unsigned __int64 uiParentAndBlack;
-    long iRefCount;
-};
 class NiQuaternion {
 public:
     float m_fW, m_fX, m_fY, m_fZ;

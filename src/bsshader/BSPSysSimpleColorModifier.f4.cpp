@@ -1,27 +1,14 @@
 // Functions of bsshader/BSPSysSimpleColorModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiRefObject.h"
+#include "MemoryManager.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x1428c6b10
 namespace ns_BSPSysSimpleColorModifier_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-class MemoryManager
-{
-public:
-    static MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    __declspec(nothrow) void* Allocate(size_t size, unsigned int alignment, bool aligned);
-
-protected:
-    static __declspec(nothrow) void UpdateInitState(char* buffer, unsigned int* fence);
-};
 
 enum MEM_CONTEXT : int
 {
@@ -60,12 +47,6 @@ public:
 
 class NiCloningProcess;
 
-struct NiColorA
-{
-    float r, g, b, a;
-
-    NiColorA() : r(0), g(0), b(0), a(0) {}
-};
 
 class NiPSysModifier : public NiObject
 {

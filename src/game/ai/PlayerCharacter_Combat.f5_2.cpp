@@ -33,6 +33,8 @@
 #include "BSFixedString.h"
 #include "BSTSingletonImplicit.h"
 #include <intrin.h>
+#include "shared/HandleManager.h"
+#include "shared/BGSEquipIndex.h"
 
 // @f4 0x140efb120
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -60,7 +62,6 @@ namespace ns_PlayerCharacter_UpdateMagnetism {
 // inferred from the calls and offsets in GetAutoAimActor (0x140efe5b0),
 // ActorTargetFinder (0x140f00900), its actor visitor (0x140f00bd0), and
 // CalculateMagnetism (0x140f014f0). The handle lookup follows 0x14000ab60.
-class HandleManager;
 class TESObjectCELL;
 class NiNode;
 class AIProcess;
@@ -313,11 +314,6 @@ public:
     BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> spInstanceData;
 };
 
-class BGSEquipIndex
-{
-public:
-    unsigned int iIndex;
-};
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
 {
@@ -1298,25 +1294,6 @@ unsigned PlayerCharacter::UseAmmo(const BGSObjectInstanceT<TESObjectWEAP> &arWea
 
 // @f4 0x140f00900
 namespace ns_PlayerMagnetismUtil_ActorTargetFinder_ctor {
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3& operator=(const NiPoint3& pt)
-    {
-        x = pt.x;
-        y = pt.y;
-        z = pt.z;
-        return *this;
-    }
-
-    bool operator==(const NiPoint3& pt) const { return x == pt.x && y == pt.y && z == pt.z; }
-    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
-    void Unitize();
-
-    float x, y, z;
-};
 
 // NiPoint3::ZERO
 extern const NiPoint3 NiPoint3_ZERO;
@@ -1343,28 +1320,6 @@ public:
 };
 
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* pObject = 0) : m_pObject(pObject) {}
-    ~NiPointer()
-    {
-        T* p = m_pObject;
-        DecRef(p);
-    }
-
-    static void DecRef(T*& rp)
-    {
-        if (rp)
-            rp->DecRefCount();
-    }
-
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiAVObject : public NiRefObject
 {
@@ -1377,9 +1332,6 @@ class NiNode : public NiAVObject
 {
 };
 
-class Actor : public NiRefObject
-{
-};
 
 class TESCamera
 {

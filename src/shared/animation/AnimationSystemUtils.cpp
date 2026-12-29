@@ -22,6 +22,14 @@
 #include "shared/RegistryKey.h"
 #include "shared/SubgraphIdentifier.h"
 #include "shared/TreeBlock.h"
+#include "shared/SubgraphHandle.h"
+#include "Setting.h"
+#include "NiPoint4.h"
+#include "shared/TESObjectWEAP.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "Actor.h"
+#include "TESForm.h"
+#include "shared/Filter.h"
 
 // @f4 0x1407ff740
 namespace ns_AnimationSystemUtils_lambda_3917b636_operator_call {
@@ -603,14 +611,8 @@ struct NiQuaternion {  // src: PDB 1.10.155
     float m_fZ;
 };
 
-struct NiPoint4 {  // src: PDB 1.10.155
-    float m_pt[4];
-};
 
 
-struct NiMatrix3 {  // src: PDB 1.10.155
-    NiPoint4 m_pEntry[3];
-};
 
 struct AnimationData {  // src: PDB 1.10.155
     char pad0[0xC];
@@ -1847,18 +1849,11 @@ void KillSDM()
 
 // @f4 0x140803440
 namespace ns_AnimationSystemUtils_PreloadAnimationData {
-class MemoryManager;
-class TESObjectWEAP;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence) throw();
 extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired) throw();
 
-class BSTObjectArenaScrapAllocBase {
-public:
-  BSTObjectArenaScrapAllocBase() throw();
-  void *pArena;
-};
 class BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
 public:
   BSTObjectArenaScrapAlloc() : uiUsed(0), uiShift(6) {}
@@ -1867,7 +1862,6 @@ public:
   unsigned int uiShift;
 };
 
-struct SubgraphIdentifier;
 struct BTreeNode {
   char pad00[0x30];
   BTreeNode *pChild;
@@ -2189,7 +2183,6 @@ uint32_t AnimationSystemUtils_lambda_a3494641_operator_call(KindTestArguments* a
 
 // @f4 0x140804170
 namespace ns_QueuedTextDataCallback {
-struct Actor;
 void WeaponUtils_FillWeaponAnimationTimes(Actor* actor);
 
 template <class T>
@@ -2804,7 +2797,6 @@ void BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils(Owner_BS
 
 // @f4 0x140804b40
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_c5973651 {
-class TESForm;
 
 void WeaponUtils_FillWeaponAnimationTimes(TESForm* form);
 
@@ -2848,7 +2840,6 @@ struct FormKey
 };
 
 struct Database;
-struct Filter;
 
 // Node of an order-7 search tree: up to six keys and seven children.
 struct TreeNode
@@ -3926,9 +3917,6 @@ struct SubgraphIdentifier {
     void* pData;
 };
 
-struct SubgraphHandle {
-    void* pData;
-};
 
 extern "C" void SubgraphIdentifier_ctor_BSSubGraphDataTypes(SubgraphIdentifier* identifier);
 
@@ -5779,15 +5767,7 @@ int init_SyncPointEventNames()
 
 // @f4 0x142a6c080
 namespace ns_init_bApplyFootSyncVelocityChangeS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton

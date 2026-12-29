@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "shared/BSStaticStringT.h"
 
 class BSFixedString {
 public:
@@ -13,16 +14,6 @@ private:
 bool operator==(const BSFixedString&, const char*);
 extern "C" const char str_empty[];
 
-template <unsigned int N> class BSStaticStringT {
-public:
-    BSStaticStringT() : data(nullptr), length(0) {}
-    const char* c_str() const { return data ? data : str_empty; }
-
-private:
-    char buffer[N];
-    const char* data;
-    unsigned int length;
-};
 
 namespace FilePathUtilities {
 bool SplitPath(const char*, BSStaticStringT<260>&, BSStaticStringT<260>&);

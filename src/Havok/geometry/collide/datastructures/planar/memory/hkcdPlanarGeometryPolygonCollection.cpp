@@ -5,6 +5,8 @@
 #include "shared/GameObject.h"
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141f2a7e0
 namespace ns_hkcdPlanarGeometryPolygonCollection_ctor {
@@ -152,40 +154,9 @@ void *hkcdPlanarGeometryPolygonCollection_scalar_deleting_dtor(hkDerivedStub *se
 
 // @f4 0x141f2ae20
 namespace ns_hkArrayBase_int_expandBy {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
 
-    hkResultEnum m_enum;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqElem, int sizeElem);
-
-    // Copies tcopy into n elements (the POD path assigns).
-    template<typename T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            t[i] = tcopy;
-        }
-    }
-};
 
 template<typename T>
 class hkArrayBase
@@ -227,18 +198,7 @@ template int* hkArrayBase<int>::_expandBy(hkMemoryAllocator& alloc, int n);
 
 // @f4 0x141f2ae90
 namespace ns_hkArrayBase_int_optimizeCapacity {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 typedef unsigned int hkBool32;
 typedef unsigned int hkUint32;
@@ -254,28 +214,7 @@ inline hkUint32 hkNextPowerOf2(hkUint32 in)
     return in + 1;
 }
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqElem, int sizeElem);
-
-    // Copies tcopy into n elements (the POD path assigns).
-    template<typename T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            t[i] = tcopy;
-        }
-    }
-    static void _reduce(hkMemoryAllocator& alloc, void* array, int sizeElem, char* inplaceMem, int requestedCapacity);
-};
 
 template<typename T>
 class hkArrayBase
@@ -329,7 +268,6 @@ namespace ns_hkArray_int_hkContainerHeapAllocator_expandBy {
 // src: placeholder name hkArray_int_hkContainerHeapAllocator_expandBy (the real member is an hkArray method; shape and callee from local disassembly)
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct hkResult { int res; hkResult(int r) : res(r) {} };
 struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator &allocator, void *array, int numElem, int sizeElem); };
 struct hkElemStub { char bytes[4]; };
 struct hkArrayStub {

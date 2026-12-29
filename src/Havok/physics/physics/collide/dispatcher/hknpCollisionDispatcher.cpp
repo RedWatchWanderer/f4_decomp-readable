@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include <stddef.h>
 #include <stdint.h>
+#include "hknpCollisionTypes.h"
+#include "havok_base.h"
 
 // @f4 0x14176a090
 namespace ns_hknpCollisionDispatcher_ctor {
@@ -104,19 +106,10 @@ public:
   void releaseReadAccess();
 };
 struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, hknpBodyIdBaseDiscriminant> {
-};
 struct hknpBodyIdPair {
   hknpBodyId m_bodyA, m_bodyB;
 };
 
-class hknpShape {
-public:
-  char referenceState[16];
-  unsigned short m_flags;
-  unsigned char m_numShapeKeyBits;
-  unsigned char m_dispatchType;
-};
 
 class hknpBody {
 public:
@@ -136,13 +129,6 @@ public:
   hkUlong m_userData;
 };
 
-class hknpMaterial {
-public:
-  const char *m_name;
-  unsigned m_isExclusive, m_flags;
-  unsigned char m_triggerType;
-  char contactProperties[63];
-};
 
 class hknpMaterialLibrary {
 public:
@@ -394,7 +380,6 @@ struct hkResult {
 struct hknpCollisionCacheRange;
 
 // src: PDB 1.10.155
-struct hkContainerHeapAllocator;
 
 // src: PDB 1.10.155
 template <typename T, typename Alloc> class hkArray;

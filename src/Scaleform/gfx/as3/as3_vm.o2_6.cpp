@@ -11,6 +11,7 @@
 #include "shared/ArrData.h"
 #include "shared/ArrayData.h"
 #include "shared/StringView.h"
+#include "MemoryManager.h"
 
 // @f4 0x1420bc880
 namespace ns_Scaleform_GFx_AS3_MovieRoot_OnOpCode {
@@ -12869,7 +12870,6 @@ void Scaleform_GFx_AS3_STPtr_Release(uint64_t* handle)
 
 // @f4 0x1420c6630
 namespace ns_Scaleform_GFx_AS3_Value_Release {
-struct MemoryManager;
 
 struct RefCounted
 {

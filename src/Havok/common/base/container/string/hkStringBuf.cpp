@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <atomic>
 #include "shared/ValueBuffer.h"
+#include "havok_base.h"
 
 // @f4 0x14175b850
 namespace ns_hkStringBuf_ctor_char {
@@ -173,16 +174,6 @@ StringDest* hkStringBuf_ctor(StringDest* dest, StringSource* source)
 
 // @f4 0x14175bac0
 namespace ns_hkStringBuf_operator_assign {
-// Havok's memory allocator interface, as used by the string buffer. The game reaches it
-// through the vtable of the global temp allocator.
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& numBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 // The allocator object is only known by address here.
 extern char hkContainerTempAllocator_s_alloc[];
@@ -304,26 +295,8 @@ int hkStringBuf_indexOf_2(Object* buffer, int unused, int offset)
 
 // @f4 0x14175bd50
 namespace ns_hkStringBuf_lastIndexOf {
-struct hkContainerTempAllocator;
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    const T& operator[](int i) const { return m_data[i]; }
 
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template<typename T, unsigned N, typename Allocator>
-class hkInplaceArray : public hkArray<T, Allocator>
-{
-public:
-    T m_storage[N];
-};
 
 class hkStringBuf
 {
@@ -419,11 +392,6 @@ void hkStringBuf_compareToIgnoreCase(Object* apArg1)
 
 // @f4 0x14175be20
 namespace ns_hkStringBuf_operator_lt {
-class hkBool {
-public:
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
 namespace hkString {
 int strCmp(const char* a, const char* b);
@@ -462,27 +430,8 @@ namespace hkString
     int strLen(const char* s);
 }
 
-struct hkContainerTempAllocator;
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    const T* begin() const { return m_data; }
-    const T& operator[](int i) const { return m_data[i]; }
 
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template<typename T, unsigned N, typename Allocator>
-class hkInplaceArray : public hkArray<T, Allocator>
-{
-public:
-    T m_storage[N];
-};
 
 class hkStringBuf
 {
@@ -524,27 +473,8 @@ namespace hkString
     }
 }
 
-struct hkContainerTempAllocator;
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    const T* begin() const { return m_data; }
-    const T& operator[](int i) const { return m_data[i]; }
 
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template<typename T, unsigned N, typename Allocator>
-class hkInplaceArray : public hkArray<T, Allocator>
-{
-public:
-    T m_storage[N];
-};
 
 class hkStringBuf
 {
@@ -579,26 +509,8 @@ namespace hkString
     int strLen(const char* s);
 }
 
-struct hkContainerTempAllocator;
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    const T* begin() const { return m_data; }
 
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template<typename T, unsigned N, typename Allocator>
-class hkInplaceArray : public hkArray<T, Allocator>
-{
-public:
-    T m_storage[N];
-};
 
 class hkStringBuf
 {
@@ -717,13 +629,6 @@ public:
     int m_capacityAndFlags;    // 0c
 };
 
-// src: Havok (hkInplaceArray<T, N, Allocator>)
-template <class T, unsigned int N, class Allocator>
-class hkInplaceArray : public hkArray<T, Allocator>
-{
-public:
-    T m_storage[N];
-};
 
 // src: PC_PDB_2019 (hkStringBuf)
 class hkStringBuf
@@ -755,18 +660,7 @@ int hkStringBuf::split(int sep, hkArray<const char*, hkContainerTempAllocator>& 
 
 // @f4 0x14175c140
 namespace ns_hkStringBuf_clear {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 class hkMemoryAllocator
 {
@@ -923,36 +817,9 @@ namespace hkMemUtil
     }
 }
 
-struct hkContainerTempAllocator;
 
-template<typename T>
-class hkArrayBase
-{
-public:
-    int getSize() const { return m_size; }
 
-    void removeAtAndCopy(int index, int numToRemove)
-    {
-        m_size -= numToRemove;
-        hkMemUtil::memMove(m_data + index, m_data + index + numToRemove, (m_size - index) * int(sizeof(T)));
-    }
 
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template<typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-};
-
-template<typename T, unsigned N, typename Allocator>
-class hkInplaceArray : public hkArray<T, Allocator>
-{
-public:
-    T m_storage[N];
-};
 
 class hkStringBuf
 {
@@ -983,36 +850,7 @@ namespace ns_hkStringBuf_chompEnd {
 // The Havok in-place array and the string built on it are not part of the shared headers, so
 // the part of them this member needs is declared here.
 
-// The allocator the array would use once it grows past the in-place storage.
-class hkContainerTempAllocator
-{
-};
 
-// An array whose first N elements live inside the object itself. The top bit of the capacity
-// word says the storage is still the in-place one.
-template <class T, int N, class Alloc>
-class hkInplaceArray
-{
-public:
-    hkInplaceArray(int aSize, const T& aFill)
-    {
-        m_capacityAndFlags = (int)(N | 0x80000000u);
-        m_size = aSize;
-        m_data = m_localStore;
-        for (int i = 0; i < aSize; ++i)
-            m_localStore[i] = aFill;
-    }
-
-    int getSize() const
-    {
-        return m_size;
-    }
-
-    T* m_data;                  // 0x00
-    int m_size;                 // 0x08
-    int m_capacityAndFlags;     // 0x0c
-    T m_localStore[N];          // 0x10
-};
 
 // A string that keeps short contents in the object and moves to the heap once it outgrows it.
 class hkStringBuf
@@ -1042,7 +880,6 @@ void hkStringBuf::chompEnd(int aNumChars)
 
 // @f4 0x14175c730
 namespace ns_hkStringBuf_slice {
-struct hkResult { int m_enum; hkResult(int value) : m_enum(value) {} };
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 class hkArrayUtil {
@@ -1091,14 +928,6 @@ class hkMemoryAllocator;
 
 extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;   // hkContainerTempAllocator::s_alloc (src: Havok)
 
-// src: Havok (hkResult)
-struct hkResult
-{
-    hkResult() {}
-    hkResult(int value) : m_enum(value) {}
-
-    int m_enum;
-};
 
 // src: Havok (hkArrayUtil)
 struct hkArrayUtil
@@ -1268,26 +1097,8 @@ void hkStringBuf_pathExtension(Parser* parser)
 namespace ns_hkStringBuf_replace {
 typedef unsigned int hkBool32;
 
-struct hkContainerTempAllocator;
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    T& operator[](int i) { return m_data[i]; }
 
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template<typename T, unsigned N, typename Allocator>
-class hkInplaceArray : public hkArray<T, Allocator>
-{
-public:
-    T m_storage[N];
-};
 
 class hkStringBuf
 {
@@ -1353,26 +1164,8 @@ namespace hkString
     }
 }
 
-struct hkContainerTempAllocator;
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    T& operator[](int i) { return m_data[i]; }
 
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template<typename T, unsigned N, typename Allocator>
-class hkInplaceArray : public hkArray<T, Allocator>
-{
-public:
-    T m_storage[N];
-};
 
 class hkStringBuf
 {
@@ -1559,13 +1352,6 @@ Object* hkArrayBase_char_ctor(Object* apArg1)
 namespace ns_hkArray_char_hkContainerTempAllocator_dtor_hkStringBuf {
 // src: PC_PDB_2019 0x140060630 (twin 0x14175d370)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerTempAllocator_s_alloc;
 
@@ -1645,21 +1431,7 @@ struct hkContainerTempAllocator
     static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; }
 };
 
-template <class T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
 
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template <class T, class Allocator>
-class hkArray : public hkArrayBase<T>
-{
-};
 
 template <class T, int N, class Allocator>
 class hkInplaceArray : public hkArray<T, Allocator>
@@ -1695,24 +1467,8 @@ hkArray<char, hkContainerTempAllocator>& hkInplaceArray<char, 128, hkContainerTe
 
 // @f4 0x14175d530
 namespace ns_hkArrayBase_char_append_hkStringBuf {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
 
-    hkResultEnum m_enum;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -1803,9 +1559,6 @@ namespace ns_hkArrayBase_char_insertAt {
 // hkArrayBase<char>::_insertAt
 // Inserts count elements at the given index through the splice path.
 
-class hkMemoryAllocator
-{
-};
 
 template <class T>
 class hkArrayBase
@@ -1826,11 +1579,6 @@ template void hkArrayBase<char>::_insertAt(hkMemoryAllocator& alloc, int i, char
 
 // @f4 0x14175d650
 namespace ns_hkArrayBase_char_pushBack_hkStringBuf {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -1877,11 +1625,6 @@ template void hkArrayBase<char>::_pushBack(hkMemoryAllocator& alloc, char const&
 
 // @f4 0x14175d6a0
 namespace ns_hkArrayBase_char_pushBack_hkStringBuf_2 {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -1928,29 +1671,13 @@ template void hkArrayBase<const char*>::_pushBack(hkMemoryAllocator& alloc, cons
 
 // @f4 0x14175d6f0
 namespace ns_hkArrayBase_char_spliceInto {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 namespace hkMemUtil
 {
     void memMove(void* dst, const void* src, int nbytes);
 }
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -2024,13 +1751,6 @@ template void hkArrayBase<char>::_spliceInto(hkMemoryAllocator& alloc, int index
 namespace ns_hkArray_char_hkContainerTempAllocator_clearAndDeallocate_hkStringBuf {
 // src: PC_PDB_2019 0x140060630 (twin 0x14175d800)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerTempAllocator_s_alloc;
 
@@ -2098,18 +1818,6 @@ struct TraitBool
 };
 }
 
-struct hkResult
-{
-    enum hkResultEnum
-    {
-        HK_SUCCESS,
-        HK_FAILURE
-    };
-
-    hkResult(hkResultEnum e) : m_enum(e) {}
-
-    hkResultEnum m_enum;
-};
 
 struct hkArrayUtil
 {
@@ -2210,10 +1918,6 @@ __forceinline void hkArrayBase<T>::_setSize(hkMemoryAllocator& alloc, int n, con
 // The container heap allocator's shared instance.
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator
-{
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
 template <class T, class Allocator>
 class hkArray : public hkArrayBase<T>
@@ -2279,13 +1983,7 @@ class hkMemoryAllocator
 {
 };
 
-struct hkContainerHeapAllocator
-{
-};
 
-struct hkContainerTempAllocator
-{
-};
 
 // The engine's allocator instances.
 extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;

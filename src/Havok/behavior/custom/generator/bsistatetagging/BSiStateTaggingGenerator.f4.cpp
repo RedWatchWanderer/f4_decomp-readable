@@ -1,5 +1,6 @@
 // Functions of Havok/behavior/custom/generator/bsistatetagging/BSiStateTaggingGenerator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
 
 // @f4 0x14171c4e0
 namespace ns_BSiStateTaggingGenerator_ctor {
@@ -19,13 +20,6 @@ public:
     unsigned char reserved2[0x18];  // 0x38
 };
 
-// src: RTTI
-class hkbGeneratorPartitionInfo {
-public:
-    hkbGeneratorPartitionInfo();
-
-    unsigned char data[0x28];
-};
 
 // src: RTTI
 class hkbGenerator : public hkbNode {

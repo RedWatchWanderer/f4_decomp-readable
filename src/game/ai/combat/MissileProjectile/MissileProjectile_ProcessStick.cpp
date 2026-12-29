@@ -6,6 +6,8 @@
 #include <math.h>
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "shared/HandleManager.h"
+#include "TESForm.h"
 namespace TransformMath {
 static inline __m128 SplatX(__m128 v) { return _mm_shuffle_ps(v, v, _MM_SHUFFLE(0,0,0,0)); }
 static inline __m128 SplatY(__m128 v) { return _mm_shuffle_ps(v, v, _MM_SHUFFLE(1,1,1,1)); }
@@ -33,7 +35,6 @@ class BGSProjectile;
 class BGSKeyword;
 class TBO_InstanceData;
 class TESBoundObject;
-class HandleManager;
 class hknpBSWorld;
 class TaskQueueInterface;
 
@@ -125,7 +126,6 @@ public:
     virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const;
 };
 
-class TESForm;
 
 class BGSDefaultObjectManager
 {

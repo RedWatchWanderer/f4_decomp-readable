@@ -358,12 +358,6 @@ struct hkAtomTypeEnum
 	hkAtomTypeEnum(AtomType e) : m_storage((unsigned short)e) {}
 };
 
-struct hkBool
-{
-	char m_bool;
-
-	hkBool& operator=(bool b) { m_bool = (char)b; return *this; }
-};
 
 struct hkpConstraintAtom
 {

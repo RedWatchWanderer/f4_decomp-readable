@@ -12,6 +12,9 @@
 #include "shared/NiRect.h"
 #include "shared/SWFToCodeFunctionHandler.h"
 #include "BSFixedString.h"
+#include "shared/NiColor.h"
+#include "BSTEventSink.h"
+#include "shared/BGSSaveLoadManager.h"
 
 // @f4 0x140b7e6d0
 #pragma push_macro("SF_INLINE")
@@ -206,14 +209,6 @@ enum BackgroundColorTypes {
     kBackgroundColor_Normal = 0,
     kBackgroundColor_HUD = 1,
 };
-// A colour.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class NiColor {
-public:
-    NiColor(float r, float g, float b) : r(r), g(g), b(b) {}
-    float r;
-    float g;
-    float b;
-};
 
 // A display object drawn with the game's shader effects.  src: PC_PDB_2019 (class name)
 class BSGFxShaderFXTarget {
@@ -327,12 +322,6 @@ public:
     uint8_t pad90[0x50];
 };
 
-// A receiver of one kind of event.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
@@ -663,7 +652,6 @@ public:
   void AddMessage(const struct BSFixedString &arMenu, int aeType);
 };
 class MessageMenuManager;
-class BGSSaveLoadManager;
 class BSSystemUtility;
 class BackgroundScreenModel;
 class PlayerCharacter;

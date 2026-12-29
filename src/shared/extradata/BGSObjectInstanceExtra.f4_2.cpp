@@ -11,6 +11,9 @@
 #include "Setting.h"
 #include <emmintrin.h>
 #include "BSFixedString.h"
+#include "shared/BSDataBufferHeapAllocator.h"
+#include "shared/BSTDataBuffer.h"
+#include "NiAVObject.h"
 
 // @f4 0x14003b5c0
 namespace ns_BGSObjectInstanceExtra_ctor_BGSMod {
@@ -19,9 +22,7 @@ extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 class ScrapHeap;
-class TESForm;
 class BGSKeyword;
-class BSDataBufferHeapAllocator;
 struct BSTObjectArenaScrapAlloc;
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 (layout), f4decomp_symbols.json (Deallocate)
@@ -85,13 +86,6 @@ struct INSTANCE_FILTER {
     BSScrapArray<Unknown_KeywordChance> KeywordChanceA;
 };
 
-// A data buffer.  src: PC_PDB_2019 BSTDataBuffer
-template <int N, class Allocator>
-class BSTDataBuffer {
-public:
-    void* pBuffer;
-    uint32_t uiSize;
-};
 
 // An arena of objects.  src: PC_PDB_2019 BSTObjectArena
 template <class T, class Allocator, unsigned int N>
@@ -252,63 +246,7 @@ enum LIMB_ENUM
 };
 }
 
-class BSFixedString
-{
-public:
-    const char* data;
-};
 
-class NiAVObject
-{
-public:
-    virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual void Unk_09();
-    virtual void Unk_0A();
-    virtual void Unk_0B();
-    virtual void Unk_0C();
-    virtual void Unk_0D();
-    virtual void Unk_0E();
-    virtual void Unk_0F();
-    virtual void Unk_10();
-    virtual void Unk_11();
-    virtual void Unk_12();
-    virtual void Unk_13();
-    virtual void Unk_14();
-    virtual void Unk_15();
-    virtual void Unk_16();
-    virtual void Unk_17();
-    virtual void Unk_18();
-    virtual void Unk_19();
-    virtual void Unk_1A();
-    virtual void Unk_1B();
-    virtual void Unk_1C();
-    virtual void Unk_1D();
-    virtual void Unk_1E();
-    virtual void Unk_1F();
-    virtual void Unk_20();
-    virtual void Unk_21();
-    virtual void Unk_22();
-    virtual void Unk_23();
-    virtual void Unk_24();
-    virtual void Unk_25();
-    virtual void Unk_26();
-    virtual void Unk_27();
-    virtual void Unk_28();
-    virtual void Unk_29();
-    virtual void Unk_2A();
-    virtual void Unk_2B();
-    virtual void Unk_2C();
-    virtual void Unk_2D();
-    virtual NiAVObject* GetObjectByName(const BSFixedString& name);
-};
 
 class NiNode : public NiAVObject
 {
@@ -640,7 +578,6 @@ class AIProcess;
 class BGSArtObject;
 class BGSExplosion;
 class BGSKeyword;
-class NiAVObject;
 class NiNode;
 class TESObjectCELL;
 class TESObjectREFR;
@@ -712,12 +649,6 @@ struct NiAVObjectVTable {
     NiAVObject* (*GetObjectByName)(NiAVObject*, const BSFixedString&);
 };
 
-class NiAVObject {
-public:
-    NiAVObjectVTable* vtable;
-
-    NiAVObject* GetObjectByName(const BSFixedString& name) { return vtable->GetObjectByName(this, name); }
-};
 
 class NiNode : public NiAVObject {};
 

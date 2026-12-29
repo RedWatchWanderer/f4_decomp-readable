@@ -1,12 +1,12 @@
 // Functions of Havok/common/geometryutilities/classes/reflections/hkMemoryMeshTextureReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141df0730
 namespace ns_hkMemoryMeshTexture_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141df0730 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-class hkFinishLoadedObjectFlag { public: int unk00; };
 
 class hkMeshTexture
 {
@@ -16,14 +16,6 @@ public:
     uint8_t pad08[0x8];
 };
 
-class hkStringPtr
-{
-public:
-    hkStringPtr(hkFinishLoadedObjectFlag);
-    ~hkStringPtr();
-
-    uint8_t data[0x8];
-};
 
 class hkMemoryMeshTexture : public hkMeshTexture
 {
@@ -134,13 +126,6 @@ public:
     uint16_t m_memSizeAndFlags;
 };
 
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-
-    uint8_t unk00[0x8];
-};
 
 class __declspec(novtable) hkMemoryMeshTexture : public hkReferencedObject
 {

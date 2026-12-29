@@ -1,5 +1,6 @@
 // Functions of shared/formcomponents/TESDescription in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 
 // @f4 0x14014fa60
 namespace ns_TESDescription_CopyComponent {
@@ -10,11 +11,6 @@ struct MemoryContextScope {
     int32_t saved;
 };
 
-class BaseFormComponent {
-public:
-    virtual void Slot0();
-    virtual void CopyComponent(BaseFormComponent* apCopyFC);
-};
 
 // src: reasoned (stand-in layout)
 class TESDescription : public BaseFormComponent {

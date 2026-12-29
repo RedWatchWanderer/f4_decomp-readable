@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <emmintrin.h>
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141900110
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -269,7 +270,6 @@ public:
 	const hknpShape* m_shape;          // 0x48
 };
 
-class hknpBodyQuality;
 class hknpMotion;
 class hknpMaterial;
 
@@ -531,7 +531,6 @@ namespace ns_hknpWeldingUtil_setupMotionWeldConfigBodyB {
 struct hknpShapeCollector;
 namespace hknpShapeType { enum Enum : int; }
 class hknpShapeSignals;
-class hkcdVertex;
 struct hkcdGsk { struct Cache; };
 template<class T> class hkBlockStream { public: class Writer; };
 struct hknpShape : hkReferencedObject {
@@ -608,8 +607,6 @@ public:
   hkRelArray<hkVector4f> m_planes;
 };
 
-struct hknpBody { hkTransformf m_transform; };
-struct hknpBodyQuality; struct hknpMotion; class hknpMaterial;
 struct hknpCdBodyBase {
     const hknpBody *m_body;
     const hknpBodyQuality *m_quality;
@@ -617,9 +614,6 @@ struct hknpCdBodyBase {
     const hknpShape *m_rootShape;
     const hknpMaterial *m_material;
     unsigned m_shapeKey;
-};
-struct hknpCdBody : hknpCdBodyBase {
-    const hknpShape *m_leafShape;
 };
 struct hknpShapeKeyPath {
     unsigned m_key;
@@ -647,13 +641,6 @@ struct hknpShapeCollector {
         : m_triangleShapePrototype(prototype), m_numShapeTags(0) {}
 };
 struct hknpManifoldCollisionCache { union { unsigned m_bodyIdA; unsigned m_shapeKey; }; };
-struct hkcdManifold4 {
-    int m_numPoints;
-    float m_minimumDistance;
-    hkVector4f m_normal, m_weldNormal;
-    float m_distances[4];
-    hkVector4f m_positions[4];
-};
 struct hknpManifold : hkcdManifold4 {
     hkVector4f m_gskPosition;
     unsigned char m_manifoldType, m_useIncreasedIterations, m_isNewSurface, m_isNewManifold;
@@ -663,7 +650,6 @@ struct hknpManifold : hkcdManifold4 {
     const struct hknpManifoldCollisionCache *m_collisionCache, *m_collisionCacheInMainMemory;
     hkVector4f m_comAOffset, m_comBOffset, m_invInertiaAndMassFactorA, m_invInertiaAndMassFactorB;
 };
-class hkcdVertex : public hkVector4f {};
 class hkcdWeldingUtil {
 public:
     struct MotionWeldConfig {
@@ -811,40 +797,10 @@ template void hkAlgorithm::quickSort<hknpWeldingUtil::ManifoldData, hkAlgorithm:
 namespace ns_hkAlgorithm_quickSortRecursive_hknpWeldingUtil {
 // src: PC_PDB_2019 0x141901870
 
-class hkBool {
-    char m_bool;
-public:
-    __forceinline hkBool() {}
-    __forceinline hkBool(bool b) : m_bool(static_cast<char>(b)) {}
-    __forceinline operator bool() const { return m_bool != 0; }
-};
 
-template <typename TYPE, uint32_t INVALID_VALUE, typename DISCRIMINANT>
-struct hkHandle {
-    TYPE m_value;
-    __forceinline hkHandle() {}
-    __forceinline hkHandle& operator=(hkHandle other) {
-        m_value = other.m_value;
-        return *this;
-    }
-};
 
-template <typename T>
-struct hkPadSpu {
-    T m_storage;
-    __forceinline hkPadSpu() {}
-    __forceinline void operator=(T val) { m_storage = val; }
-    __forceinline operator T() const { return m_storage; }
-};
 
-struct __declspec(align(16)) hkVector4f {
-    __m128 m_quad;
-    __forceinline void operator=(const hkVector4f& v) {
-        m_quad = v.m_quad;
-    }
-};
 
-struct hknpManifold;
 namespace hknpWeldingUtil {
 struct ManifoldData {
     hkVector4f m_triangleNormal;

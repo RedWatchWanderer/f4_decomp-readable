@@ -15,6 +15,10 @@
 #include <stdint.h>
 #include "shared/ArrayCount.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/ScatterTable.h"
+#include "NiPointer.h"
 
 // @f4 0x14255b100
 namespace ns_BSNavmeshObstacleCutter_ctor {
@@ -664,7 +668,6 @@ void BSNavmeshObstacleCutter::BreakTriangleAlongEdge(BSNavmesh& arNavmesh, unsig
 // @f4 0x14255e040
 namespace ns_BSNavmeshObstacleCutter_BreakTriangleWithInteriorVert {
 class BSNavmesh;
-class NiPoint3;
 
 enum { kInvalidNavmeshIndex = 0xffff };
 
@@ -1589,8 +1592,6 @@ struct BSTScatterTableDefaultKVStorage {
 template <class K>
 struct BSTScatterTableDefaultHashPolicy {};
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator {};
 
 template <class K, class V, class StoragePolicy>
 struct BSTScatterTableEntry : public StoragePolicy::template Storage<K, V> {
@@ -1855,16 +1856,11 @@ unsigned int FindFirstGreaterEqualSorted<ObstacleCoverEdgeSegment, ArrayQuickSor
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_20d549fb {
 class BSNavmeshObstacleData;
 
-template <class T>
-class NiPointer {
-    T* pointer;
-};
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
-struct BSTScatterTableDefaultKVStorage {};
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy {
@@ -1875,8 +1871,6 @@ struct BSTScatterTableDefaultHashPolicy {
     }
 };
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator {};
 
 template <class Key, class Value, class Storage>
 struct BSTScatterTableEntry {
@@ -2059,19 +2053,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A navmesh triangle.  src: modding community (CommonLibF4, name); layout src: reasoned (0x18 bytes: the linked
 // triangles at +6, flags at +0x10)
@@ -2211,19 +2192,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A navmesh.  src: modding community (Buffout 4 PDB, name)
 class BSNavmesh {
@@ -2427,13 +2395,11 @@ struct BSNavmeshEdgeHandle {
                iEdge == o.iEdge;
     }
 };
-struct BSTScatterTableDefaultKVStorage;
 template <class K, class V, class S> struct BSTScatterTableEntry {
     K key;
     V value;
     BSTScatterTableEntry *next;
 };
-template <class E> struct BSTScatterTableHeapAllocator;
 template <class K> struct BSTScatterTableDefaultHashPolicy;
 template <class K, class V, class S, class H, class A, int N> struct BSTScatterTableTraits;
 
@@ -2546,13 +2512,11 @@ struct BSNavmeshEdgeHandle {
                iEdge == o.iEdge;
     }
 };
-struct BSTScatterTableDefaultKVStorage;
 template <class K, class V, class S> struct BSTScatterTableEntry {
     K key;
     V value;
     BSTScatterTableEntry *next;
 };
-template <class E> struct BSTScatterTableHeapAllocator;
 template <class K> struct BSTScatterTableDefaultHashPolicy;
 template <class K, class V, class S, class H, class A, int N> struct BSTScatterTableTraits;
 
@@ -3444,14 +3408,6 @@ ScatterEntry* ScatterTable::BSTScatterTableKernel_GetNewEntry_BSNavmeshEdgeHandl
 
 // @f4 0x142561860
 namespace ns_BSTArray_ObstacleCoverEdgeSegment_BSScrapArrayAllocator_InitialReserve {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -3551,16 +3507,11 @@ struct BSNavmeshEdgeHandle : BSNavmeshTriHandle {
     int iEdgeIndex;
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy {};
 
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry {};
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator {};
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int MinSize>
 struct BSTScatterTableTraits {};
@@ -3803,10 +3754,6 @@ struct ScatterTableEntry {
     uint16_t id;
 };
 
-struct ScatterTable {
-    uint8_t unk_00[0x20];
-    void* entries;
-};
 
 struct ScatterTableKey {
     unsigned int hash;

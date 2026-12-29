@@ -32,6 +32,9 @@
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableEntry.h"
 #include "BSFixedString.h"
+#include "MemoryManager.h"
+#include "shared/MapEntry.h"
+#include "Setting.h"
 
 // @f4 0x140611a00
 namespace ns_TESResponse_lambda_3917b636_operator_call {
@@ -2399,69 +2402,6 @@ void TESResponse::SetStopOnSceneEnd(bool abFlag)
 
 // @f4 0x1406135d0
 namespace ns_TESResponse_GetAudioFullPath {
-class TESForm
-{
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
-    virtual void Slot33();
-    virtual void Slot34();
-    virtual void Slot35();
-    virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
-    virtual void Slot40();
-    virtual void Slot41();
-    virtual void Slot42();
-    virtual void Slot43();
-    virtual void Slot44();
-    virtual void Slot45();
-    virtual void Slot46();
-    virtual void Slot47();
-    virtual void Slot48();
-    virtual void Slot49();
-    virtual void Slot50();
-    virtual void Slot51();
-    virtual void Slot52();
-    virtual void Slot53();
-    virtual void Slot54();
-    virtual void Slot55();
-    virtual void Slot56();
-    virtual void Slot57();
-    virtual const char* GetFormEditorID();   // 0x1d0
-};
 
 struct TopicInfo
 {
@@ -2542,7 +2482,6 @@ bool TESResponse_GetAudioFullPath(const void* owner, char* path, TESForm* voiceT
 
 // @f4 0x1406136f0
 namespace ns_TESResponse_KillSDM {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager *, int *);
@@ -2589,7 +2528,6 @@ template <class Pair> struct ScatterTable {
   }
 };
 struct DialogueResponse;
-struct TESForm;
 struct TESIdleForm;
 struct BGSSoundDescriptorForm;
 void BSTScatterTableKernel_NoOpFunctor_BGSCameraPath(DialogueResponse *&, TESForm *&);
@@ -3375,12 +3313,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_TESIdleForm_T
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESResponse_bool_TESResponse {
 // Scatter-table lookup: finds the entry for a key in a bucket chain and copies out its byte value.
 
-struct ScatterEntry
-{
-    unsigned long long key;
-    unsigned char value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -3577,7 +3509,6 @@ void BSTScatterTableBase_KillTable_TESResponse_BGSSoundDescriptorForm(PoolOwner*
 
 // @f4 0x140614970
 namespace ns_BSTScatterTableBase_KillTable_TESIdleForm {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -3593,13 +3524,6 @@ inline void GameHeapFree(void* memory)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
 }
 
-// Hash-map bucket: key, value and the chain link (null marks a free bucket).
-struct HashEntry
-{
-    void* key;
-    void* value;      // 0x08
-    HashEntry* next;  // 0x10
-};
 
 typedef void (*EntryDestroyer)(void* key, void* value);
 
@@ -4077,12 +4001,6 @@ bool BSTScatterTableKernel_SetAt_TESResponse_bool_NoOpPreviousValueFunctor(HashT
 
 // @f4 0x140615220
 namespace ns_BSTScatterTableBase_SetAtImpl_TESResponse_uint_BSTScatterTableKernel {
-struct MapEntry
-{
-    uint64_t key;
-    uint32_t value;
-    MapEntry* next;
-};
 
 struct HashMap
 {
@@ -6510,10 +6428,6 @@ bool BSTScatterTableBase_RemoveImpl_BGSSoundDescriptorForm(HashMap* a_map, void*
 
 // @f4 0x140617c70
 namespace ns_BSTScatterTableBase_RemoveImpl_TESIdleForm {
-struct ScatterTable {
-    char unk00[0x20];
-    void* entries;
-};
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_TESIdleForm(ScatterTable* table, void* entries, uint32_t hash, void* const* key, uint8_t* value);
@@ -6969,15 +6883,7 @@ int RegisterIStandardEmotionValue() {
 
 // @f4 0x1429d8000
 namespace ns_init_TESResponse_sFileTypeFUZ {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -7001,15 +6907,7 @@ void InitINISetting_sFileTypeFUZ_Voice()
 
 // @f4 0x1429d8060
 namespace ns_init_TESResponse_sFileTypeGame {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -7033,15 +6931,7 @@ void InitINISetting_sFileTypeGame_Voice()
 
 // @f4 0x1429d80c0
 namespace ns_init_TESResponse_sFileTypeLTF {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -7065,15 +6955,7 @@ void InitINISetting_sFileTypeLTF_Voice()
 
 // @f4 0x1429d8120
 namespace ns_init_TESResponse_sFileTypeLip {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -7097,15 +6979,7 @@ void InitINISetting_sFileTypeLip_Voice()
 
 // @f4 0x1429d8180
 namespace ns_init_TESResponse_sFileTypeSource {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton

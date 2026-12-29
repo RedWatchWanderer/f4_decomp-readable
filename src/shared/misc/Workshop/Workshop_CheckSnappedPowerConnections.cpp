@@ -10,6 +10,10 @@
 #include "BSReadWriteLock.h"
 #include "BSScrapArray.h"
 #include <new>
+#include "BSExtraData.h"
+#include "NiAVObject.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTArrayIterator.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 
@@ -40,9 +44,7 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 }
 
 
-class BSExtraData;
 class bhkWorld;
-class NiAVObject;
 
 // Get3D occupies the virtual slot at byte offset 0x460.
 struct ReferenceMethods {
@@ -125,24 +127,7 @@ struct ScrapFunctor {
     BSScrapArrayAllocator* allocator;
 };
 
-class BSTArrayIteratorBase {
-public:
-    ~BSTArrayIteratorBase() {}
-};
 
-template <class T>
-class BSTArrayIterator : public BSTArrayIteratorBase {
-public:
-    T* p;
-    BSTArrayIterator(T* a) : p(a) {}
-    bool operator!=(const BSTArrayIterator& o) const { return p != o.p; }
-    BSTArrayIterator& operator++()
-    {
-        ++p;
-        return *this;
-    }
-    T& operator*() const { return *p; }
-};
 
 template <class T>
 class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {

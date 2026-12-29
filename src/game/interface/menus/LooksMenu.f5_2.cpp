@@ -6,6 +6,9 @@
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include "Setting.h"
+#include "shared/BSInputEventUser.h"
+#include "shared/SWFToCodeFunctionHandler.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x140b3c000
 namespace ns_LooksInputRepeatHandler_HandleEvent {
@@ -109,14 +112,6 @@ public:
     float fHeldDownSecs;  // 3C
 };
 
-// src: PDB 1.10.155 (virtual destructor, layout)
-class BSInputEventUser
-{
-public:
-    virtual ~BSInputEventUser();
-
-    uint8_t unknown008[0x8];
-};
 
 // src: PC_PDB_2019 0x140b3c000 (HandleEvent); src: PDB 1.10.155 (struct, base, members)
 struct LooksInputRepeatHandler : public BSInputEventUser
@@ -459,14 +454,6 @@ protected:
     bool InputEventHandlingEnabled;
 };
 
-// src: PDB 1.10.155 (class, virtual slots 1 and 8, member MenuObj; the size, 0x70)
-class SWFToCodeFunctionHandler
-{
-public:
-    virtual ~SWFToCodeFunctionHandler();
-
-    unsigned char unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (class, bases, virtual slots 1 and 8, member MenuObj)
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser
@@ -825,11 +812,6 @@ class MenuCursor;
 // The function-local static the shared map does not name (src: PDB 1.10.155 for its name)
 extern MenuCursor* BSTSingletonSDMBase_pinstanceS_MenuCursor;   // QInstancePtr's pinstanceS, MenuCursor's singleton
 
-// src: PDB 1.10.155 (struct template BSTSingletonSDMOpStaticBuffer)
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer
-{
-};
 
 // src: PDB 1.10.155 (struct template BSTSDMTraits: the singleton's type and its storage operations; both typedef names
 // are ours)

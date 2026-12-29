@@ -7,6 +7,11 @@
 #include <string.h>
 #include <stddef.h>
 #include "shared/NiBinaryStream.h"
+#include "NiRefObject.h"
+#include "NiPointer.h"
+#include "NiObject.h"
+#include "NiAVObject.h"
+#include "shared/NiTFlags.h"
 
 // @f4 0x141c29d10
 namespace ns_NiBlendInterpolator_LinkObject {
@@ -228,50 +233,7 @@ namespace ns_NiBlendInterpolator_AddInterpInfo {
 // src: PC_PDB_2019 0x141c2a1c0 (function name, parameter names)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
 
-// src: PDB 1.10.155 (members, virtual slots 0 and 1, IncRefCount, DecRefCount); the decremented count in a named local
-// as CommonLibF4 NiRefObject.h spells it
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-    unsigned int m_uiRefCount;
-};
-
-// src: PDB 1.10.155 (member, the assignment and its parameter); the assignment takes the new object, stores it, then
-// releases the old one, as the game does
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        T* previous = m_pObject;
-        if (previous != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (base)
 class NiObject : public NiRefObject
@@ -475,55 +437,8 @@ namespace ns_NiBlendInterpolator_RemoveInterpInfo {
 // src: PC_PDB_2019 0x141c2a300 (function name, parameter name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
 
-// src: PDB 1.10.155 (members, virtual slots 0 and 1, IncRefCount, DecRefCount); the decremented count in a named local
-// as CommonLibF4 NiRefObject.h spells it
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0)
-            DeleteThis();
-    }
 
-    unsigned int m_uiRefCount;
-};
-
-// src: PDB 1.10.155 (member, the assignment and its parameter); the assignment takes the new object, stores it, then
-// releases the old one, as the game does
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        T* previous = m_pObject;
-        if (previous != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
-
-// src: PDB 1.10.155 (base)
-class NiObject : public NiRefObject
-{
-};
 
 // src: PDB 1.10.155 (base); the slots of this class and its bases that this function does not call are named by their
 // vtable offsets
@@ -868,7 +783,6 @@ uint8_t WeightedSelector::NiBlendInterpolator_GetHighestWeightedIndex() const
 namespace ns_NiBlendInterpolator_ProcessClone {
 class NiCloningProcess;
 class NiObject;
-class NiAVObject;
 class bhkBlendCollisionObject;
 class bhkLimitedHingeConstraint;
 class bhkNiCollisionObject;
@@ -1023,17 +937,6 @@ namespace ns_NiBlendInterpolator_GuaranteeTimeRange {
 // src: PC_PDB_2019 0x141c2a8c0 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
 
-// src: PDB 1.10.155 (member)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (the destructor and slot 53, GuaranteeTimeRange, members); the slots this function does not call
 // are named by their vtable offsets
@@ -1458,12 +1361,6 @@ public:
 // src: RTTI (class key)
 class NiBlendInterpolator;
 
-// Bit flags stored in a T, owned by class Owner.  src: modding community (Buffout 4 PDB)
-template <class T, class Owner>
-class NiTFlags {
-public:
-    T flags;
-};
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -1580,12 +1477,6 @@ public:
 // src: RTTI (class key)
 class NiBlendInterpolator;
 
-// Bit flags stored in a T, owned by class Owner.  src: modding community (Buffout 4 PDB)
-template <class T, class Owner>
-class NiTFlags {
-public:
-    T flags;
-};
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
 template <class T>

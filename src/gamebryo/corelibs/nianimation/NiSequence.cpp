@@ -9,6 +9,8 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include "shared/OwnedRef.h"
+#include "shared/NiTMallocInterface.h"
+#include "shared/NiTNewInterface.h"
 
 // @f4 0x141c44c90
 namespace ns_NiSequence_LoadBinary {
@@ -401,11 +403,7 @@ public:
     NiPointer() throw() : m_pObject(0) {}
 };
 
-template <class T>
-class NiTMallocInterface {};
 
-template <class T>
-class NiTNewInterface {};
 
 template <class T, class Alloc>
 class NiTArray {
@@ -1275,7 +1273,6 @@ extern "C" {
     int atexit_atonexit(void (*)());
 }
 
-template <class Element> class NiTNewInterface;
 template <class Element, class Allocator> class NiTArray;
 
 template <>

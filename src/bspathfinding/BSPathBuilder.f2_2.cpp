@@ -4,6 +4,8 @@
 #include <math.h>
 #include <float.h>
 #include "shared/IPathBuilderTracker.h"
+#include "shared/BSPathingActorAttributes.h"
+#include "BSScrapArray.h"
 
 // @f4 0x142525910
 namespace ns_BSPathBuilder_FindEntryPoint {
@@ -84,9 +86,6 @@ class BSNavmesh {
     }
 };
 class NullPathBuilderTracker : public IPathBuilderTracker {};
-struct BSPathingActorAttributes {
-    float fRadius;
-};
 class BSPathingRequest {
   public:
     char pathingParameters[192];
@@ -301,12 +300,6 @@ public:
 };
 extern void BSTArrayBase_ctor(BSTArrayBase *) throw(),
     BSTArrayBase_dtor(BSTArrayBase *) throw();
-class BSScrapArrayAllocator {
-public:
-  void *heap, *data;
-  unsigned capacity;
-  void Deallocate() throw();
-};
 struct InfoList : BSScrapArrayAllocator, BSTArrayBase {
   InfoList() throw() {
     heap = 0;
@@ -325,7 +318,6 @@ struct InfoList : BSScrapArrayAllocator, BSTArrayBase {
     return static_cast<const BSNavmeshInfo **>(data)[i];
   }
 };
-class IPathBuilderTracker;
 class BSPathingRequest {
 public:
   char settings[140];

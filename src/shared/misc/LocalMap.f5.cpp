@@ -10,6 +10,10 @@
 #include "NiTransform.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "shared/BSTPointDefaultOps.h"
+#include "shared/BSTPoint2.h"
+#include "shared/InputEvent.h"
+#include "shared/BSInputEventUser.h"
 
 // @f4 0x1401ddf10
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -61,8 +65,6 @@ public:
     void SetViewFrustum(const NiFrustum& kFrustum);
 };
 
-template<class T> struct BSTPointDefaultOps;
-template<class T, class Ops> struct BSTPoint2 { T x, y; };
 template<class T, class Ops> struct BSTPoint3 { T x, y, z; };
 template<class T> struct BSTSmartPointerIntrusiveRefCount;
 template<class T, template<class> class RefCount> class BSTSmartPointer {
@@ -84,7 +86,6 @@ public:
     bool bEnabled;
 };
 
-class InputEvent;
 class KinectEvent;
 class DeviceConnectEvent;
 class ThumbstickEvent;
@@ -93,20 +94,6 @@ class MouseMoveEvent;
 class CharacterEvent;
 class ButtonEvent;
 
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser();
-    virtual bool ShouldHandleEvent(const InputEvent* apEvent);
-    virtual void HandleKinectEvent(const KinectEvent* apEvent);
-    virtual void HandleDeviceConnectEvent(const DeviceConnectEvent* apEvent);
-    virtual void HandleThumbstickEvent(const ThumbstickEvent* apEvent);
-    virtual void HandleCursorMoveEvent(const CursorMoveEvent* apEvent);
-    virtual void HandleMouseMoveEvent(const MouseMoveEvent* apEvent);
-    virtual void HandleCharacterEvent(const CharacterEvent* apEvent);
-    virtual void HandleButtonEvent(const ButtonEvent* apEvent);
-
-    bool InputEventHandlingEnabled;
-};
 
 class TESCameraState : public BSInputEventUser, public BSIntrusiveRefCounted {
 public:

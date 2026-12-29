@@ -19,6 +19,8 @@
 #include "shared/HashMap.h"
 #include "shared/HashTable.h"
 #include "shared/TableEntry.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "NiPointer.h"
 
 // @f4 0x1401b14f0
 namespace ns_BGSKeywordFunc_RemapNode {
@@ -273,9 +275,6 @@ namespace ns_BGSKeywordFunc_RegisterFunctions {
 struct KeywordFunctionParameters;
 typedef void (*KeywordFunction)(const KeywordFunctionParameters* params);
 
-struct NoOpPreviousValueFunctor {
-    unsigned char unused;
-};
 
 extern "C" {
 extern unsigned char bFunctionsRegistered;         // registration flag
@@ -525,7 +524,6 @@ bool ScatterTable_1401b1a00::BSTScatterTableKernel_SetAt_BGSKeywordFunc(ScatterE
 
 // @f4 0x1401b1b70
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSKeywordFunc {
-struct HashEntry;
 struct EntryValue;
 struct InsertResult;
 struct HashTable
@@ -568,14 +566,6 @@ class NiNode;
 
 void BSFixedString_dtor(BSFixedString* string);
 
-// src: PDB 1.10.155
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 
 
@@ -1067,7 +1057,6 @@ struct EntryTable
     TableEntry* entries;
 };
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -1654,10 +1643,6 @@ void* BSTScatterTableEntry_QValue_BGSKeywordFunc(UnkObject* self) {
 
 // @f4 0x1401b28d0
 namespace ns_BSTScatterTableBase_Rehash_BGSKeywordFunc {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
 
 struct ScatterEntry
 {

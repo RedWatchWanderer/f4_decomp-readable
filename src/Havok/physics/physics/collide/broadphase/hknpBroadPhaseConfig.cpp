@@ -13,6 +13,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "havok_base.h"
 
 // @f4 0x141769dc0
 namespace ns_hknpBroadPhaseConfig_ctor_hkFinishLoadedObjectFlag {
@@ -205,13 +206,6 @@ void* hknpDefaultBroadPhaseConfig_dtor(Object* apArg1)
 
 // @f4 0x141769f30
 namespace ns_hknpBroadPhaseConfig_operator_delete {
-class hkMemoryAllocator
-{
-public:
-	virtual void Unk00();
-	virtual void Unk01();
-	virtual void blockFree(void* p, int numBytes);  // 10
-};
 
 struct hkMemoryRouter
 {

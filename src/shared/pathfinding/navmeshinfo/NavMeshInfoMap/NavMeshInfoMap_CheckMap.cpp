@@ -16,6 +16,9 @@
 #include "BSReadWriteLock.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "shared/TESChildCell.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/HandleManager.h"
 
 class TESWorldSpace;
 class DoorTeleportData;
@@ -186,11 +189,6 @@ public:
     unsigned int GetDoorPortalCount() const { return DoorPortals.size; }
 };
 
-class TESChildCell
-{
-public:
-    virtual ~TESChildCell();
-};
 
 class NavMesh : public TESForm, public TESChildCell, public BSNavmesh
 {
@@ -307,7 +305,6 @@ public:
 
 template <class T0, class T1>
 struct BSTDefaultScatterTable;
-struct BSTScatterTableDefaultKVStorage;
 
 template <class K, class V, class Storage>
 struct BSTScatterTableEntry
@@ -449,9 +446,6 @@ private:
     unsigned int previousContext;
 };
 
-class HandleManager
-{
-};
 
 struct ObjectHandleEntry
 {

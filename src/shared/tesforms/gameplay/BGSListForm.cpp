@@ -9,6 +9,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <intrin.h>
+#include "shared/IFormFactory.h"
 
 // @f4 0x1404b0210
 namespace ns_BGSListForm_ctor {
@@ -112,21 +113,6 @@ public:
     BSTArrayBase base;
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void ClearData();
-
-    char pad08[0x20 - 8];
-};
 
 class BGSListForm : public TESForm
 {
@@ -490,33 +476,6 @@ int BGSListForm_QSizeOfArray(Owner* p) { return p->value; }
 namespace ns_BGSListForm_RemoveScriptAddedForm {
 // src: PC_PDB_2019 0x1404b0c70 (BGSListForm::RemoveScriptAddedForm, Shared/TESForms/Gameplay/BGSListForm.cpp)
 
-// src: RTTI / CommonLibF4 (TESForm vtable: slot 13 AddChange)
-class TESForm
-{
-public:
-	virtual ~TESForm();
-	virtual void VirtualSlot01();
-	virtual void VirtualSlot02();
-	virtual void VirtualSlot03();
-	virtual void VirtualSlot04();
-	virtual void VirtualSlot05();
-	virtual void VirtualSlot06();
-	virtual void VirtualSlot07();
-	virtual void VirtualSlot08();
-	virtual void VirtualSlot09();
-	virtual void VirtualSlot10();
-	virtual void VirtualSlot11();
-	virtual void VirtualSlot12();
-	virtual bool AddChange(uint32_t auiChangeFlags);
-
-	uint32_t GetFormID() const { return iFormID; }
-
-	void* pSourceFiles;      // 08
-	uint32_t iFormFlags;     // 10
-	uint32_t iFormID;        // 14
-	uint16_t sInGameFormFlags; // 18
-	uint8_t cFormType;       // 1A
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -1057,7 +1016,6 @@ int32_t Find_TESForm_BSTArrayHeapAllocator_TESForm_uint(BSTPointerArray* array, 
 
 // @f4 0x1404b12d0
 namespace ns_ConcreteFormFactory_BGSListForm_94_ctor {
-class TESForm;
 class BGSListForm;
 
 // Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
@@ -1151,26 +1109,8 @@ template ConcreteObjectFormFactory<BGSListForm, 0x5E, 0x26, 4>::ConcreteObjectFo
 
 // @f4 0x1404b1340
 namespace ns_ConcreteFormFactory_BGSListForm_94_dtor {
-class TESForm;
 class BGSListForm;
 
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);

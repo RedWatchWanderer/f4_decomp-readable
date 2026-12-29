@@ -1,5 +1,6 @@
 // Functions of Havok/physics/constraint/classes/reflections/hkpPointToPlaneConstraintDataReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141df2aa0
 namespace ns_finishLoadedObjecthkpPointToPlaneConstraintDataAtoms {
@@ -51,14 +52,6 @@ void cleanupLoadedObjecthkpPointToPlaneConstraintData(Object* apArg1)
 namespace ns_getVtablehkpPointToPlaneConstraintData {
 // src: PC_PDB_2019 0x141df2b00
 
-// The flag a Havok object is built with when it is created from loaded data.
-class hkFinishLoadedObjectFlag
-{
-public:
-    hkFinishLoadedObjectFlag() : m_flag(0) {}
-
-    int m_flag;
-};
 
 // The constraint data base; its constructor is external.
 class hkpConstraintData

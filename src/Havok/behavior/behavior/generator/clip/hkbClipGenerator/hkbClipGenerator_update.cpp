@@ -3,6 +3,11 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "hkbContext.h"
+#include "shared/hkbVariableBindingSet.h"
+#include "hkbGeneratorOutput.h"
+#include "shared/hkbProjectData.h"
+#include "shared/hkbSpatialQueryInterface.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
 
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[];
@@ -29,7 +34,6 @@ private:
 };
 #define TIMER_INTERN(NAME) { hkMonitorStream &mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { hkMonitorStream::TimerCommand *__restrict h = reinterpret_cast<hkMonitorStream::TimerCommand *>(mStream.getEnd()); h->m_commandAndMonitor = NAME; h->setTime(); mStream.setEnd((char *)(h + 1)); } }
 
-class hkbVariableBindingSet;
 class hkbBindableCollector;
 class hkbBehaviorGraph;
 class hkbClipTriggerArray;
@@ -50,23 +54,19 @@ class hkbDockingDriver;
 class hkbEventQueue;
 class hkbFootIkDriver;
 class hkbFootIkDriverInfo;
-class hkbGeneratorOutput;
 class hkbHandIkDriver;
 class hkbHandIkDriverInfo;
 class hkbMirroredSkeletonInfo;
 class hkbNodeInfo;
-class hkbProjectData;
 class hkbProjectAssetManager;
 class hkbRagdollDriver;
 class hkbRagdollInterface;
-class hkbSpatialQueryInterface;
 class hkbSymbolIdMap;
 struct hkbSyncVariableSetup;
 class hkbVariableValueSet;
 class hkbGeneratorSyncInfo;
 class hkbWorld;
 struct hkbVariableInfo;
-class hkMatrix4f;
 enum hkbNodeType { };
 
 struct hkbBindable : hkReferencedObject
@@ -100,13 +100,6 @@ public:
     virtual void handleEvent() = 0;
 };
 
-struct hkbGeneratorPartitionInfo
-{
-    unsigned int m_boneMask[8];
-    unsigned int m_partitionMask[1];
-    short m_numBones;
-    short m_numMaxPartitions;
-};
 
 struct hkbGenerator : hkbNode
 {

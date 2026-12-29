@@ -11,6 +11,10 @@
 #include <float.h>
 #include <math.h>
 #include <xmmintrin.h>
+#include "TESForm.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "NiPoint2.h"
 
 // @f4 0x14128ba20
 namespace ns_Inventory3DManager_HandleEvent_MouseMoveEvent {
@@ -251,10 +255,6 @@ public:
   NiCamera *camera;
 };
 
-class BSFixedString {
-public:
-  const char *data;
-};
 
 struct LoadedInventoryModel {
   void *spItemBase;
@@ -620,12 +620,6 @@ void Inventory3DManager::UpdateModelTransform(LoadedInventoryModel &arModel,
 
 // @f4 0x14128d950
 namespace ns_Inventory3DManager_StartItemInterpolation {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-};
 class NiQuaternion {
 public:
   float m_fW, m_fX, m_fY, m_fZ;
@@ -864,12 +858,6 @@ int Closure::Inventory3DManager_lambda_cf545824_operator_call(BSGeometry *apGeom
 
 // @f4 0x141290790
 namespace ns_BinarySearch_lambda_21a0c683 {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(float x,float y,float z) : x(x),y(y),z(z) {}
-    NiPoint3 operator+(const NiPoint3& v) const { return NiPoint3(x + v.x, y + v.y, z + v.z); }
-};
 class NiCamera {
 public:
     void WorldPtToScreenPtNoClip(const NiPoint3&, float&, float&, float) const;
@@ -918,17 +906,10 @@ public:
     void WorldPtToScreenPtNoClip(const NiPoint3&, float&, float&, float) const;
 };
 
-class TESForm;
 class TESBoundObject;
-class NiAVObject;
 
 namespace BGSCreatedObjectManager { struct BSTCreatedObjectSmartPointerPolicy; }
 template<class T, class Policy> struct BSTSmartPointer { T* ptr; };
-template<class T> struct NiPointer { T* ptr; };
-class NiPoint2 {
-public:
-    float x, y;
-};
 
 struct BaseLoadedInventoryModel {
     BSTSmartPointer<TESForm, BGSCreatedObjectManager::BSTCreatedObjectSmartPointerPolicy> spItemBase;
@@ -978,12 +959,6 @@ float BinarySearch(float aMin, float aMax, float aGranularity, const ScreenHeigh
 
 // @f4 0x141290bb0
 namespace ns_BinarySearch_lambda_ef5de1e7 {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(float x,float y,float z) : x(x),y(y),z(z) {}
-    NiPoint3 operator+(const NiPoint3& v) const { return NiPoint3(x + v.x, y + v.y, z + v.z); }
-};
 class NiCamera {
 public:
     void WorldPtToScreenPtNoClip(const NiPoint3&, float&, float&, float) const;

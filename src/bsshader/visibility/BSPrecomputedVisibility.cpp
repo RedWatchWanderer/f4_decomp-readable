@@ -25,6 +25,11 @@
 #include "shared/LookupKey.h"
 #include "shared/RefBase.h"
 #include "shared/RefCountedBlock.h"
+#include "NiPointer.h"
+#include "shared/NiTFlags.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "shared/HashEntry.h"
 
 // @f4 0x1427acf10
 namespace ns_BSPrecomputedVisibility_InitSDM {
@@ -478,23 +483,6 @@ public:
 };
 extern IOManager* pIOManager_2;
 
-template <class T> class NiPointer {
-public:
-    NiPointer& operator=(T* apObject) throw() {
-        T* pOld = pObject;
-        if (pOld != apObject) {
-            if (apObject)
-                apObject->IncRefCount();
-            pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const throw() { return pObject; }
-    operator T*() const throw() { return pObject; }
-    T* pObject;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount>
@@ -803,46 +791,10 @@ class NiExtraDataContainer;
 class NiNode;
 class NiTimeController;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
-
-template <class T, class Owner>
-class NiTFlags
-{
-public:
-    T uiUnknown00;  // meaning unknown
-};
-
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
 
 
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiPointer<NiCollisionObject> m_spCollisionObject;
-    NiTFlags<unsigned __int64, NiAVObject> m_uFlags;
-    unsigned __int64 uiUserData;
-    float fFadeAmount;
-    unsigned char eMultType;
-    unsigned char cMeshLODFadingLevel;
-    unsigned char ucCurrentMeshLODLevel;
-    unsigned char ucPreviousMeshLODLevel;
-};
+
+
 
 class NiFrustum
 {
@@ -2781,11 +2733,6 @@ namespace ns_BSTScatterTableBase_SetAtImpl_NiAVObject_BSTSetKeyValuePolicy_BSTSc
 struct HashPolicy;
 struct EqualityPolicy;
 
-struct HashEntry
-{
-    uintptr_t key;
-    HashEntry* next;
-};
 
 struct HashTable
 {
@@ -5450,15 +5397,7 @@ void init_BSPrecomputedVisibility_DoorStateData_ClosedDoorSet()
 
 // @f4 0x142b49930
 namespace ns_init_BSPrecomputedVisibility_DoMultithreadedVisQuery {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -5482,15 +5421,7 @@ void InitINISetting_bDoMultithreadedVisQuery_General()
 
 // @f4 0x142b49990
 namespace ns_init_BSPrecomputedVisibility_bPreCulledObjectsEnabled {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -5555,16 +5486,7 @@ void atexit_BSPrecomputedVisibility_DoMultithreadedVisQuery()
 
 // @f4 0x142c07ea0
 namespace ns_atexit_BSPrecomputedVisibility_bPreCulledObjectsEnabled {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* BSPrecomputedVisibility_bPreCulledObjectsEnabled;
@@ -5584,16 +5506,7 @@ void DestroyINISetting_bPreCulledObjectsEnabled_General()
 
 // @f4 0x142c07ee0
 namespace ns_atexit_BSPrecomputedVisibility_fAccurateOcclusionThresholdDefault {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* BSPrecomputedVisibility_fAccurateOcclusionThresholdDefault;
@@ -5613,16 +5526,7 @@ void DestroyINISetting_fAccurateOcclusionThreshold_General()
 
 // @f4 0x142c07f20
 namespace ns_atexit_BSPrecomputedVisibility_fPreVisCameraBufferNear {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* BSPrecomputedVisibility_fPreVisCameraBufferNear;
@@ -5642,16 +5546,7 @@ void DestroyINISetting_fPreVisCameraBufferNear_General()
 
 // @f4 0x142c07f60
 namespace ns_atexit_BSPrecomputedVisibility_fPreVisCameraZShift {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* BSPrecomputedVisibility_fPreVisCameraZShift;

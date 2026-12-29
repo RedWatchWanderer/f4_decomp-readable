@@ -222,11 +222,6 @@ void hkMemUtil_memCpy(void* dst, const void* src, int numBytes);
 
 class hkStreamReader;
 
-template <class T>
-struct hkRefPtr
-{
-    T* m_pntr;
-};
 
 class hkLoadUtil
 {

@@ -15,6 +15,11 @@
 #include "BSFixedString.h"
 #include "BSReadWriteLock.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "MemoryManager.h"
+#include "NiAVObject.h"
+#include "shared/NiQuaternion.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x141da5d80
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -178,10 +183,6 @@ struct SkeletonFunctor {
   BSContainer::ForEachResult operator()(hkaSkeleton *apSkeleton) throw() { return BSClothExtraData_lambda_aad48b3b_operator_call(this, apSkeleton); }
 };
 
-class BSTArrayIteratorBase {
-public:
-  ~BSTArrayIteratorBase() throw() {}
-};
 template <class T> struct ClothArray : BSTArrayHeapAllocator, BSTArrayBase {
   struct iterator : BSTArrayIteratorBase {
     T *ptr;
@@ -275,22 +276,6 @@ namespace ns_BSClothExtraData_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-class MemoryManager
-{
-public:
-    static MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    __declspec(nothrow) void* Allocate(size_t size, unsigned int alignment, bool aligned);
-    void Deallocate(void* memory, bool aligned);
-
-protected:
-    static __declspec(nothrow) void UpdateInitState(char* buffer, unsigned int* fence);
-};
 
 enum MEM_CONTEXT : int
 {
@@ -661,15 +646,10 @@ void Object::BSClothExtraData_dtor(){vtable=BSClothExtraData_vftable;{Tag tag(0x
 namespace ns_BSClothExtraData_CreateInstance {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
-class NiAVObject;
 class NiTransform {
 public:
   NiMatrix3 rotate;
   __m128 translateAndScale;
-};
-class NiQuaternion {
-public:
-  float w, x, y, z;
 };
 extern void NiQuaternion_FromRotation(NiQuaternion *, const NiMatrix3 &);
 extern void hkRotationf_set(hkRotationf *, const hkQuaternionf &);
@@ -852,7 +832,6 @@ struct hclTransformSetUsage;
 class hclSimClothInstance;
 class hclBuffer;
 class hclAction;
-struct hkContainerHeapAllocator;
 
 // src: PDB 1.10.155 (enumeration MEM_CONTEXT, the enumerator the code sets)
 enum MEM_CONTEXT
@@ -881,7 +860,6 @@ public:
     MEM_CONTEXT iOldMemContext;
 };
 
-template <class T> class BSTArrayIterator;
 template <class T> class BSTArrayConstIterator;
 
 // src: PDB 1.10.155 (class BSTArrayConstIterator: the member, the constructor, the destructor, operator!=)
@@ -902,26 +880,6 @@ protected:
     const T* pCurrent;
 };
 
-// src: PDB 1.10.155 (class BSTArrayIterator: the base, the constructor, the destructor, operator* and operator++)
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-    // the PDB's protected pointer constructor, which BSTArray::begin and end build, implies this friend
-    template <class, class> friend class BSTArray;
-
-public:
-    ~BSTArrayIterator() {}
-
-    T& operator*() const { return *const_cast<T*>(this->pCurrent); }
-    BSTArrayIterator& operator++()
-    {
-        ++this->pCurrent;
-        return *this;
-    }
-
-protected:
-    BSTArrayIterator(T* apCurrent) : BSTArrayConstIterator<T>(apCurrent) {}
-};
 
 // src: PDB 1.10.155 (class template over the kit's allocator and base: begin and end)
 template <class T, class TAllocator>
@@ -1248,67 +1206,10 @@ int32_t BSClothExtraData_lambda_aad48b3b_operator_call(Ctx* ctx, void* arg)
 
 // @f4 0x141daaa60
 namespace ns_hkArrayBase_hkRootLevelContainer_NamedVariant_pushBack {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
 
-    __forceinline void addReference() const
-    {
-        if (m_memSizeAndFlags != 0)
-        {
-            long oldValue;
-            long newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (oldValue & 0xffff0000) | ((oldValue + 1) & 0x0000ffff);
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
-        }
-    }
 
-    union
-    {
-        mutable volatile long m_memSizeAndRefCount;
-        struct
-        {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-    };
-};
 
-template <class TYPE>
-class hkRefPtr
-{
-public:
-    __forceinline hkRefPtr(const hkRefPtr& rp)
-    {
-        if (rp.m_pntr)
-            rp.m_pntr->addReference();
-        m_pntr = rp.m_pntr;
-    }
-
-    TYPE* m_pntr;
-};
-
-class hkRefVariant : public hkRefPtr<hkReferencedObject>
-{
-};
-
-class hkStringPtr
-{
-public:
-    hkStringPtr(const hkStringPtr& strRef);
-
-    const char* m_stringAndFlag;
-};
 
 class hkRootLevelContainer
 {
@@ -1327,11 +1228,6 @@ public:
     };
 };
 
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
 
 template <typename T>
 class hkArrayBase

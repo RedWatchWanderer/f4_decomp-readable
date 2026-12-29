@@ -7,6 +7,8 @@
 #include <string.h>
 #include "MemoryManager.h"
 #include "shared/BSTSetKeyValuePolicy.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x140c04260
 namespace ns_PipboyArray_GetSize {
@@ -219,14 +221,11 @@ private:
     BSTArrayBase elements;
 };
 
-struct BSTSetKeyValuePolicy;
 template <class K> struct BSTScatterTableDefaultHashPolicy;
-template <class K, class V, class Storage> struct BSTScatterTableEntry;
 template <class K, class V> struct BSTScatterTableEntry<K, V, BSTSetKeyValuePolicy> {
     K key;
     BSTScatterTableEntry* next;
 };
-template <class Entry> struct BSTScatterTableHeapAllocator;
 template <class K, class V, class Storage, class Hash, class Allocator, unsigned MinimumBits> struct BSTScatterTableTraits;
 
 template <class Traits> class BSTScatterTableKernel;
@@ -328,7 +327,6 @@ public:
     }
 };
 
-struct BSTSetKeyValuePolicy;
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy {
@@ -339,8 +337,6 @@ struct BSTScatterTableDefaultHashPolicy {
     }
 };
 
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry;
 
 template <class Key>
 struct BSTScatterTableEntry<Key, Key, BSTSetKeyValuePolicy> {
@@ -348,8 +344,6 @@ struct BSTScatterTableEntry<Key, Key, BSTSetKeyValuePolicy> {
     BSTScatterTableEntry* next;
 };
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator;
 
 template <class Key, class Value, class Storage, class Hash, class Allocator, unsigned int InitialCapacity>
 struct BSTScatterTableTraits {

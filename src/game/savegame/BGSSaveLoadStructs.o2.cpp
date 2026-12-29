@@ -5,16 +5,15 @@
 #include "BSScrapArray.h"
 #include <new>
 #include <stdint.h>
+#include "ENUM_FORM_ID.h"
+#include "shared/BGSChangeFlags.h"
+#include "BSHandleRefObject.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x140d00110
 namespace ns_BGSSaveLoadStatsMap_AddUnloadedForm {
-enum ENUM_FORM_ID { kFormNone = 0 };
 enum INITIAL_DATA_TYPE { kInitialDataNone = 0 };
 
-class BGSChangeFlags {
-public:
-    unsigned int uiFlags;
-};
 
 class BGSFormChanges {
 public:
@@ -55,12 +54,6 @@ public:
 
 extern void TESForm_SetPersistentFlag(TESForm* self, bool abValue) throw();
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    void IncRefCount() { _InterlockedIncrement(&uiRefCountAndHandle); }
-    long uiRefCountAndHandle;
-};
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle {
@@ -71,7 +64,6 @@ public:
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {};
 
-class HandleManager;
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
 public:
@@ -190,10 +182,6 @@ public:
 	uint8_t cFormType;
 };
 
-class BGSChangeFlags {
-public:
-	uint32_t uiFlags;
-};
 
 class BGSSaveFormBuffer {
 public:
@@ -218,7 +206,6 @@ public:
 	BGSUnloadedFormBuffer UnloadedFormBuffer;
 };
 
-enum ENUM_FORM_ID { kFormIDDummy = 0x7FFFFFFF };
 
 namespace BGSSaveLoadGameUtil { struct BuildStatsFunctor; }
 

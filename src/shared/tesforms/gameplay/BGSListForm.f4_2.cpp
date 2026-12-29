@@ -10,6 +10,8 @@
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
+#include "shared/BSTSmallArrayHeapAllocatorCore.h"
+#include "MemoryManager.h"
 
 // @f4 0x1404b0270
 namespace ns_BGSListForm_dtor {
@@ -21,15 +23,6 @@ namespace ns_BGSListForm_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
-// src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore)
-class BSTSmallArrayHeapAllocatorCore
-{
-public:
-    void Deallocate();
-
-    unsigned int uiCapacity : 31;    // 00
-    unsigned int bLocal : 1;
-};
 
 // src: PC_PDB_2019 (BSTSmallArrayHeapAllocator<N>)
 template <unsigned int N>
@@ -95,15 +88,6 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * 
 {
 };
 
-// src: PC_PDB_2019 (TESForm, reduced; its destructor is out of line)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void ClearData();
-
-    char unk08[0x20 - 0x08];
-};
 
 // src: PC_PDB_2019 (BGSListForm)
 class BGSListForm : public TESForm
@@ -125,7 +109,6 @@ BGSListForm::~BGSListForm()
 
 // @f4 0x1404b0ac0
 namespace ns_BGSListForm_AddScriptAddedForm {
-class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
@@ -218,7 +201,6 @@ void BGSListForm::AddScriptAddedForm(TESForm *apAddedForm) {
 
 // @f4 0x1404b15a0
 namespace ns_ConcreteFormFactory_BGSListForm_94_Create {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);

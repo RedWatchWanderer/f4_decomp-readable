@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <cmath>
 #include <math.h>
+#include "shared/NiAnimationKey.h"
 
 // @f4 0x141c54860
 namespace ns_NiTCBRotKey_Equal {
@@ -16,10 +17,6 @@ public:
 
 bool NiQuaternion_operator_eq(const NiQuaternion& q0, const NiQuaternion& q1);
 
-class NiAnimationKey {
-public:
-    float m_fTime;
-};
 
 class NiRotKey : public NiAnimationKey {
 protected:

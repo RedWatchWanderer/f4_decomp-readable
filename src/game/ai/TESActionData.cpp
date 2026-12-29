@@ -15,6 +15,8 @@
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
+#include "ActorState.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140f1e6c0
 namespace ns_TESActionData_lambda_3917b636_operator_call {
@@ -82,12 +84,6 @@ public:
 };
 
 
-// src: RTTI (ActorState; a base of Actor at +0x128)
-class ActorState
-{
-public:
-    virtual ~ActorState();
-};
 
 // src: RTTI (Actor; TESObjectREFR at +0, MagicTarget at +0x110, ActorState at +0x128)
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
@@ -364,7 +360,6 @@ ConstructedObject* TESActionData_ctor(ConstructedObject* object)
 
 // @f4 0x140f1eb10
 namespace ns_TESActionData_CopyTo {
-class TESObjectREFR;
 class BGSAction;
 class TESIdleForm;
 struct BSTSmartPointerIntrusiveRefCount;

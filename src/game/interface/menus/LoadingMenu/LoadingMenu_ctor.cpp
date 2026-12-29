@@ -11,10 +11,14 @@
 #include <xmmintrin.h>
 #include <new>
 #include <stdlib.h>
+#include "shared/BSGFxShaderFXTarget.h"
+#include "NiAVObject.h"
+#include "shared/SWFToCodeFunctionHandler.h"
+#include "shared/BSInputEventUser.h"
+#include "NiPointer.h"
 
 using Scaleform::GFx::Value;
 using Scaleform::GFx::Movie;
-class BSGFxShaderFXTarget;
 class BSScaleformManager;
 class BackgroundScreenModel;
 class ImageSpaceManager;
@@ -23,7 +27,6 @@ class HUDModeType;
 class UIMessage;
 class BGSLocation;
 class TESLoadScreen;
-class NiAVObject;
 class BGSModelMaterialSwap;
 class BSFixedStringCS;
 
@@ -35,16 +38,6 @@ namespace Scaleform {
     };
     namespace GFx { class Movie { public: enum ScaleModeType : int; }; }
 }
-class SWFToCodeFunctionHandler {
-public:
-    virtual ~SWFToCodeFunctionHandler();
-    unsigned refCount;
-};
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser();
-    bool inputEnabled;
-};
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 public:
     Value menuObj;
@@ -84,7 +77,6 @@ public:
     void Reset() { iSoundID = ~0u; bAssumeSuccess = false; eState = 0; }
 };
 class NiNode;
-template<class T> class NiPointer;
 namespace BSModelDB { struct DBTraits; }
 namespace BSResource {
     template<class Traits> class EntryDB;

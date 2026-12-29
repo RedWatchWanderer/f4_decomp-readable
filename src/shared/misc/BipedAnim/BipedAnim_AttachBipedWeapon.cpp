@@ -9,6 +9,7 @@
 #include "TESFileContainer.h"
 #include "OBJ_REFR.h"
 #include "BSTEventSink.h"
+#include "shared/BGSEquipIndex.h"
 
 // src: PC_PDB_2019 0x1401c0040 (function name, parameter names, local names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumerator names, enumerator values, bases, layouts
@@ -310,7 +311,6 @@ class ActorCause;
 struct TargetEntry;
 struct TrapData;
 struct TrapEntry;
-class BGSEquipIndex;
 namespace BGSInventoryItem
 {
     struct Stack;
@@ -756,12 +756,6 @@ public:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hOwner;
 };
 
-// src: PDB 1.10.155 (member; the size, 0x4)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 // src: PDB 1.10.155 (base, members, the destructor, SetBipedWeapon, AttachBipedWeapon, LoadAndAttachAddOn, GetBipedObject
 // and CreateAnimationGraphManagerHolder (private) with their parameters)

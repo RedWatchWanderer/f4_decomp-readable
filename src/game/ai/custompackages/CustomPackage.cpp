@@ -561,14 +561,6 @@ int CustomPackage_lambda_705d8f51_operator_call(void* apArg1)
 
 // @f4 0x140f52760
 namespace ns_CustomPackage_lambda_f1ff24dc_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 

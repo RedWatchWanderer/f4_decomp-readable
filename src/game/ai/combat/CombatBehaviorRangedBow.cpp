@@ -19,6 +19,15 @@
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
+#include "BSHandleRefObject.h"
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
+#include "Actor.h"
+#include "shared/FixedString.h"
+#include "shared/CombatBehaviorStack.h"
+#include "shared/CombatBehaviorContextBase.h"
+#include "shared/CombatBehaviorStaticBlackboardBase.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x141188350
 namespace ns_CombatBehaviorRangedBow_lambda_3763db3e_ctor {
@@ -383,37 +392,8 @@ public:
     Handle kHandle;
 };
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-class HandleManager;
-class Actor;
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
 template <class T, class Manager>
@@ -423,15 +403,6 @@ public:
     __declspec(noalias) static bool GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer) throw();
 };
 
-// src: PC_PDB_2019 (Actor: its BSHandleRefObject at 0x20)
-class Actor
-{
-public:
-    void DecRefCount() { kHandleRefObject.DecRefCount(); }
-
-    char cFormData[0x20];
-    BSHandleRefObject kHandleRefObject;   // 0x20
-};
 
 extern const BSPointerHandle<Actor> BSUntypedPointerHandle_21_5_hNull;   // the invalid actor handle
 
@@ -492,11 +463,6 @@ struct CombatBehaviorThread
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;   // the thread's current combat behavior thread
 
-// src: PC_PDB_2019 (BGSEquipIndex)
-struct BGSEquipIndex
-{
-    unsigned int uiIndex;
-};
 
 namespace ActionInput
 {
@@ -570,36 +536,8 @@ public:
     Handle kHandle;
 };
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-class HandleManager;
 class Actor;
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
@@ -783,27 +721,6 @@ void SavedRecord::CombatBehaviorContextBow_SaveGame(SaveStream* a_stream)
 // @f4 0x141188c30
 namespace ns_CombatBehaviorContextBow_LoadGame {
 
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer& operator=(T* a_object)
-	{
-		T* old = m_object;
-		if (old != a_object) {
-			if (a_object) {
-				a_object->IncRefCount();
-			}
-			m_object = a_object;
-			if (old) {
-				old->DecRefCount();
-			}
-		}
-		return *this;
-	}
-
-	T* m_object;
-};
 
 class BGSLoadGameBuffer;
 
@@ -860,8 +777,6 @@ void CombatBehaviorBowAttack_LoadGame(char* apThis, void* apArg)
 // @f4 0x141189250
 namespace ns_CombatBehaviorTreeBow_Initialize {
 struct BehaviorTree;
-struct MemoryManager;
-struct FixedString { const char* text; };
 struct TreeNode {
     const void* dispatch;
     FixedString name;
@@ -907,7 +822,6 @@ inline T* AllocateNode() {
 }
 
 
-class Actor;
 class EquipContext;
 struct InventoryItem;
 struct Attacker {};
@@ -2112,12 +2026,6 @@ struct ObjectPtr
     uint32_t uiStackIndex;         // 0x8
 };
 
-struct CombatBehaviorStack
-{
-    uint8_t* pBuffer;      // 0x0
-    uint32_t uiBufferSize; // 0x8
-    uint32_t uiSize;       // 0xc
-};
 
 struct CombatBehaviorThread
 {
@@ -2161,9 +2069,7 @@ extern "C" void CombatBehaviorTreeCreateContextNode_EnterContext_CombatBehaviorC
 
 // @f4 0x14118a6f0
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBow_Exit {
-class CombatBehaviorContextBase;
 class CombatBehaviorTreeNode;
-template <class T, class Base> class CombatBehaviorStaticBlackboardBase;
 
 class CombatBehaviorContextBow
 {
@@ -2179,12 +2085,6 @@ public:
     uint32_t uiSize;            // 0x18
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 template <class A, class B>
 struct BSTTuple
@@ -2283,11 +2183,6 @@ namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBowAttack_Exit {
 class CombatBehaviorBowAttack;
 extern void CombatBehaviorContextBow_LowerBow(CombatBehaviorBowAttack*);
 
-struct CombatBehaviorStack {
-    unsigned char* pBuffer;
-    unsigned uiBufferSize;
-    unsigned uiSize;
-};
 
 struct BehaviorFrame {
     const void* node;

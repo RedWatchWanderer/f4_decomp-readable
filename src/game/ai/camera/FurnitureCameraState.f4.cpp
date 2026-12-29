@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include "Setting.h"
 #include "shared/TESCamera.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x141246100
 namespace ns_FurnitureCameraState_Begin {
@@ -23,23 +25,7 @@ private:
     const VTable* vtable;
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-protected:
-    volatile long refCount;
-};
-
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class Actor {
 public:

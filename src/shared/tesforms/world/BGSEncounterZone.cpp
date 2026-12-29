@@ -10,6 +10,8 @@
 #include "shared/Dispatcher.h"
 #include "shared/IFormFactory.h"
 #include "shared/ManagedObject.h"
+#include "MemoryManager.h"
+#include "TESFileContainer.h"
 
 // @f4 0x1403726a0
 namespace ns_BGSEncounterZone_lambda_3763db3e_ctor {
@@ -559,15 +561,6 @@ public:
 extern Actor* pPlayer_2;
 extern float fLevelScalingMult_uValue_str;
 
-class TESForm {
-public:
-    virtual ~TESForm();
-private:
-    void* sourceFiles;
-    uint32_t formFlags, formID;
-    uint16_t changeFlags;
-    uint8_t formType, pad1B;
-};
 
 struct ENCOUNTER_ZONE_DATA {
     TESForm* owner;
@@ -1196,7 +1189,6 @@ void* BGSEncounterZone::BGSEncounterZone_scalar_deleting_dtor(unsigned int flags
 
 // @f4 0x140373800
 namespace ns_ConcreteFormFactory_BGSEncounterZone_106_Create {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();
@@ -1204,7 +1196,6 @@ extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool) thro
 class TESForm;
 extern void TESForm_ctor(TESForm*) throw();
 class TESFileArray;
-struct TESFileContainer { const TESFileArray* array; };
 class __declspec(novtable) TESForm {
 public:
     virtual ~TESForm() throw();

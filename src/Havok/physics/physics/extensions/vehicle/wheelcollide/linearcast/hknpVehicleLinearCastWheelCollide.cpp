@@ -10,19 +10,16 @@
 #include <emmintrin.h>
 #include "hkcdRay.h"
 #include <string.h>
+#include "hknpCollisionTypes.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x141f9be40
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hknpVehicleLinearCastWheelCollide_init {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-class hknpConvexShape;
 class hknpVehicleInstance;
 
-struct hknpBodyId
-{
-    hkUint32 m_serialAndIndex;
-};
 
 struct hknpVehicleData
 {
@@ -114,14 +111,7 @@ void hknpVehicleLinearCastWheelCollide::init(const hknpVehicleInstance* vehicle)
 
 // @f4 0x141f9bf40
 namespace ns_hknpVehicleLinearCastWheelCollide_createWheelShape {
-class hkVector4f {
-public:
-    void set(float x, float y, float z, float w) { m_quad = _mm_setr_ps(x, y, z, w); }
 
-    __m128 m_quad;
-};
-
-class hknpConvexShape;
 
 hknpConvexShape* createCylinderShape(float halfWidth, float radius, int numVertices, const hkVector4f& axis);
 
@@ -140,7 +130,6 @@ hknpConvexShape* hknpVehicleLinearCastWheelCollide::createWheelShape(float width
 
 // @f4 0x141f9bf80
 namespace ns_hknpVehicleLinearCastWheelCollide_setWheelShapes {
-class hknpShape:public hkReferencedObject {};
 class hknpVehicleData {public:unsigned __int64 field00,field08,field10,field18;hkUint8 m_numWheels;};
 class hknpVehicleInstance {public:unsigned __int64 field00,field08,field10,field18,field20;hknpVehicleData* m_data;};
 class hknpVehicleLinearCastWheelCollide {public:struct WheelState {unsigned __int64 field00,field08,field10,field18;hknpShape* m_shape;unsigned __int64 field28; unsigned __int64 field30; unsigned __int64 field38; unsigned __int64 field40; unsigned __int64 field48; unsigned __int64 field50; unsigned __int64 field58; unsigned __int64 field60; unsigned __int64 field68; unsigned __int64 field70; unsigned __int64 field78;};unsigned __int64 field00,field08,field10;hkArray<WheelState,hkContainerHeapAllocator> m_wheelStates;void setWheelShapes(hknpVehicleInstance const*,hkArray<hknpShape*,hkContainerHeapAllocator> const&);};
@@ -205,31 +194,7 @@ void hknpVehicleLinearCastWheelCollide_wheelCollideCallback(void)
 namespace ns_hknpVehicleLinearCastWheelCollide_centerWheelContactPoint {
 // src: PC_PDB_2019 0x141f9c100
 
-class hkTransformf;
 
-class hkVector4f
-{
-public:
-    template <int I>
-    inline void zeroComponent()
-    {
-        if (I == 2)
-        {
-            m_quad = _mm_shuffle_ps(m_quad, _mm_unpackhi_ps(m_quad, _mm_setzero_ps()), _MM_SHUFFLE(2, 3, 1, 0));
-        }
-    }
-
-    __m128 m_quad;
-
-    inline hkVector4f& operator=(const hkVector4f& a_rhs)
-    {
-        m_quad = a_rhs.m_quad;
-        return *this;
-    }
-
-    void setTransformedPos(const hkTransformf& a_transform, const hkVector4f& a_pos);
-    void setTransformedInversePos(const hkTransformf& a_transform, const hkVector4f& a_pos);
-};
 
 struct hkContactPoint
 {
@@ -237,10 +202,6 @@ struct hkContactPoint
     hkVector4f m_separatingNormal;
 };
 
-struct hknpBodyId
-{
-    int m_serialAndIndex;
-};
 
 class hknpVehicleWheelCollide
 {
@@ -258,33 +219,9 @@ public:
     };
 };
 
-class hkRotationf
-{
-public:
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-};
 
-class hkTransformf
-{
-public:
-    hkRotationf m_rotation;
-    hkVector4f m_translation;
-};
 
-template <typename T, typename Allocator = void>
-struct hkArray
-{
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 
-    inline T& operator[](int a_index) { return m_data[a_index]; }
-    inline const T& operator[](int a_index) const { return m_data[a_index]; }
-};
-
-struct hkContainerHeapAllocator {};
 
 class hknpVehicleInstance;
 
@@ -453,7 +390,6 @@ struct hknpMotionId {
     hkInt32 getIndex() const { return m_value; }
 };
 
-class hknpShape;
 class hknpVehicleDriverInput;
 class hknpVehicleSteering;
 class hknpVehicleEngine;
@@ -508,16 +444,6 @@ struct __declspec(align(16)) hknpBody {
     hknpMotionId getMotionId() const { return m_motionId; }
 };
 
-struct __declspec(align(16)) hknpMotion {
-    hkVector4f m_centerOfMass;
-    hkQuaternionf m_orientation;
-    hkVector4f m_linearVelocity;
-    hkVector4f m_angularVelocity;
-    hkVector4f m_previousLinearVelocity;
-    hkVector4f m_previousAngularVelocity;
-    hkVector4f m_inertiaAndMassInv;
-    hkVector4f m_motionProperties;
-};
 
 struct hknpBodyManager {
     hkArray<hknpBody, hkContainerHeapAllocator> m_bodies;
@@ -784,9 +710,7 @@ namespace ns_hknpVehicleLinearCastWheelCollide_castSingleWheel {
 extern const unsigned char hknpClosestHitCollector_vftable[];
 
 class hknpVehicleInstance;
-class hknpShape;
 class hknpCollisionFilter;
-class hknpBody;
 class hknpCollisionQueryCollector;
 
 // src: PC_PDB_2019 0x141f9c600
@@ -795,11 +719,6 @@ struct hknpBodyId
 	int m_value;
 };
 
-// src: PC_PDB_2019 0x141f9c600
-struct hknpMaterialId
-{
-	unsigned short m_value;
-};
 
 // src: PC_PDB_2019 0x141f9c600
 struct hknpQueryFilterData
@@ -906,13 +825,6 @@ struct hknpClosestHitCollector
     hknpClosestHitCollector(const hknpClosestHitCollector& rhs_) : m_vtable(rhs_.m_vtable), m_hints(rhs_.m_hints), m_earlyOutThreshold(rhs_.m_earlyOutThreshold), m_hit(rhs_.m_hit), m_hasHit(rhs_.m_hasHit) {  }
 };
 
-// src: PC_PDB_2019 0x141f9c600
-class hknpThreadSafetyCheck
-{
-	public:
-		void acquireReadAccess();
-		void releaseReadAccess();
-};
 
 enum hknpShapeTagCodecQueryType
 {
@@ -1087,8 +999,6 @@ namespace ns_hknpVehicleLinearCastWheelCollide_getCollisionOutputFromCastResult 
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 #define g_vectorfConstants g_vectorfConstants_2
 
-struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdDiscriminant> {};
-struct hknpMotionId : hkHandle<unsigned, 0x7fffffff, struct hknpMotionIdDiscriminant> {};
 struct hknpBody {
   hkTransformf m_transform;
   unsigned m_flags, m_collisionFilterInfo;
@@ -1113,12 +1023,6 @@ struct hknpMotion {
   unsigned char m_cellIndex, m_spaceSplitterWeight;
   hkVector4f m_linearVelocity, m_angularVelocity, m_previousStepLinearVelocity,
       m_previousStepAngularVelocity;
-};
-struct hknpMaterial {
-  char m_nameAndFlags[16];
-  unsigned char m_triggerType, m_triggerManifoldTolerance;
-  hkHalf m_dynamicFriction;
-  char m_contactProperties[60];
 };
 struct hknpMaterialLibrary {
   char m_signals[40];
@@ -1470,14 +1374,6 @@ LocalHashSlot* hkArrayBase_hknpVehicleLinearCastWheelCollide_WheelState_reserve(
 
 // @f4 0x141f9d140
 namespace ns_hkArrayBase_hknpVehicleLinearCastWheelCollide_WheelState_setSize {
-class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
 struct Elem {
     uint8_t unk00[128];
 };
@@ -1506,10 +1402,6 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 // @f4 0x141f9d230
 namespace ns_hkArray_setSize_hknpVehicleLinearCastWheelCollide {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -1519,13 +1411,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[128];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {

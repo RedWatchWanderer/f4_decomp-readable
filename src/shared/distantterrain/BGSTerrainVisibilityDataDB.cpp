@@ -20,6 +20,7 @@
 #include "shared/TreeNode.h"
 #include "shared/VolInt.h"
 #include "BSFixedString.h"
+#include "NiPointer.h"
 
 // @f4 0x1407cbca0
 namespace ns_BGSTerrainVisibilityDataDB_DBTraits_Destroy {
@@ -444,21 +445,6 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* apBuffer, uint32_t* apInitState);
-
-public:
-    void* Allocate(size_t auiSize, uint32_t auiAlign, bool abAligned);
-
-    static __forceinline MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager&>(MemoryManager_Instance_cbuffer);
-    }
-};
 
 template <class T>
 class BSTAtomicValue {
@@ -507,12 +493,6 @@ public:
     T* pPtr;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-    __forceinline NiPointer() : m_pObject(0) {}
-};
 
 class BGSTerrainVisibilityData;
 namespace BGSTerrainVisibilityDataDB { struct DBTraits {}; }
@@ -768,15 +748,6 @@ CacheWrapper::TEntry* CacheWrapper::AcquireImpl(
 
 // @f4 0x1407cc7c0
 namespace ns_BSTIntrusiveRBTree_Iterate_BGSTerrainVisibilityData {
-struct TreeNode
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    TreeNode* left;           // 10
-    TreeNode* right;          // 18
-    uint64_t unk20;
-    uintptr_t parentAndColor; // 28 low bit is the color
-};
 
 // In-order successor of a node in a tree whose parent pointer carries a tag bit.
 TreeNode* BSTIntrusiveRBTree_Iterate_BGSTerrainVisibilityData(TreeNode* node)
@@ -1188,23 +1159,6 @@ void RotateTaggedTreeLeft(TaggedTreeNode*& root, TaggedTreeNode* node)
 
 // @f4 0x1407cceb0
 namespace ns_BSTIntrusiveRBTree_Rotate_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB_64_RightLeft {
-// Right rotation of a red-black tree about a_node: the parent pointer shares its word with the colour bit (bit 0).
-struct TreeNode
-{
-	void* unk00;
-	void* unk08;
-	TreeNode* left;
-	TreeNode* right;
-	void* unk20;
-	uintptr_t parentAndColor;
-
-	TreeNode* GetParent() const { return reinterpret_cast<TreeNode*>(parentAndColor & ~static_cast<uintptr_t>(1)); }
-	void SetParent(TreeNode* a_parent)
-	{
-		parentAndColor &= 1;
-		parentAndColor |= reinterpret_cast<uintptr_t>(a_parent);
-	}
-};
 
 struct Tree
 {

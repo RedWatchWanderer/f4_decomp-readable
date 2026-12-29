@@ -16,6 +16,10 @@
 #include "ENUM_FORM_ID.h"
 #include "OBJ_REFR.h"
 #include "TESFileContainer.h"
+#include "shared/BGSSaveLoadScrapBuffer.h"
+#include "shared/BGSTypedKeywordValue.h"
+#include "shared/BGSLocalizedString.h"
+#include "shared/BGSNavmeshableObject.h"
 
 namespace BGSInventoryListEvent {
     struct Event;
@@ -41,7 +45,6 @@ class BGSLoadFormBuffer;
 class BGSPreviewTransform;
 class BGSSaveFormBuffer;
 class BGSSoundTagComponent;
-class BSFixedString;
 struct FORM;
 struct FORM_GROUP;
 class HandleManager;
@@ -178,14 +181,6 @@ struct BGSChangeFlags
     int iFlags;   // 0x0
 };
 
-// src: PC_PDB_2019 BGSSaveLoadScrapBuffer (game/savegame/buffers/bgssaveloadbuffer.h:61, size 0x18)
-class BGSSaveLoadScrapBuffer
-{
-public:
-    char* pBuffer;   // 0x0
-    ScrapHeap* pScrapHeap;   // 0x8
-    unsigned int uiSize;   // 0x10
-};
 
 // src: PC_PDB_2019 BGSLoadGameBuffer (game/savegame/buffers/bgsloadgamebuffer.h:36, size 0x28)
 class BGSLoadGameBuffer
@@ -311,7 +306,6 @@ namespace BGSTypedFormValuePair {
     union SharedVal;
 }
 template<class T0, class T1> struct BSTTuple;
-template<int V0> class BGSTypedKeywordValue;
 
 // src: PC_PDB_2019 TESObject (shared/tesforms/objects/tesobject.h:81, size 0x20)
 class TESObject : public TESForm
@@ -377,12 +371,6 @@ public:
     BSStringPool::Entry* pData;   // 0x0
 };
 
-// src: PC_PDB_2019 BGSLocalizedString (shared/misc/bgslocalizedstring.h:65, size 0x8)
-class BGSLocalizedString
-{
-public:
-    BSFixedStringCS StringData;   // 0x0
-};
 
 // src: PC_PDB_2019 TESFullName (shared/formcomponents/tesfullname.h:41, size 0x10)
 class TESFullName : public BaseFormComponent
@@ -472,12 +460,6 @@ public:
     NavMesh* pPtr;   // 0x0
 };
 
-// src: PC_PDB_2019 BGSNavmeshableObject (shared/tesforms/objects/bgsnavmeshableobject.h:24, size 0x8)
-class BGSNavmeshableObject
-{
-public:
-    BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount> spEmbeddedNavmesh;   // 0x0
-};
 
 // src: PC_PDB_2019 TESObjectACTI (size 0x148; base list in the PDB order)
 class TESObjectACTI : public TESBoundAnimObject, public TESFullName, public BGSModelMaterialSwap, public TESMagicTargetForm, public BGSDestructibleObjectForm, public BGSOpenCloseForm, public BGSKeywordForm, public BGSPropertySheet, public BGSForcedLocRefType, public BGSNativeTerminalForm, public BGSNavmeshableObject

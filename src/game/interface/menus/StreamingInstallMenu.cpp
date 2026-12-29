@@ -10,6 +10,8 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/MessageData.h"
 
 // @f4 0x140bc58b0
 namespace ns_StreamingInstallMenu_dtor {
@@ -121,7 +123,6 @@ public:
 class IUIMessageData : public UIMessage {
 };
 
-class DynamicMemoryManagementPol;
 // The engine's string.  src: PC_PDB_2019 (class name and layout)
 template <class C, int N, class Policy>
 class BSStringT {
@@ -390,12 +391,6 @@ struct MoviePlayer {
     uint8_t flag51;
 };
 
-struct MessageData {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
 
 struct MessageResult {
     void* unk00;

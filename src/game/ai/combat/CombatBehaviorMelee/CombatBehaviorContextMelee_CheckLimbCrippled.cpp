@@ -8,8 +8,8 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "NiPoint3.h"
 #include "AITimer.h"
+#include "shared/HandleManager.h"
 
-class HandleManager;
 class BGSEquipSlot;
 class TESRace;
 

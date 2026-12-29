@@ -9,6 +9,8 @@
 #include "MemoryManager.h"
 #include <stddef.h>
 #include <string.h>
+#include "NiAVObject.h"
+#include "NiPoint4.h"
 
 // @f4 0x141c03560
 namespace ns_NiOBBNode_dtor {
@@ -179,16 +181,6 @@ bool OBBNode::CompareTreeRecursive(OBBNode* other, SceneData* apThisData, SceneD
 namespace ns_NiOBBNode_FindCollisions {
 class NiNode;
 
-class NiAVObject
-{
-public:
-    virtual ~NiAVObject();
-
-    void* m_pvRefData[4];
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-};
 
 class NiOBBox
 {
@@ -435,12 +427,6 @@ namespace ns_NiOBBNode_ComputeCovarianceAndMean {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 layout (size 0x10; the PDB shows m_pt in a union with an x/y/z/w struct)
-class NiPoint4
-{
-public:
-    float m_pt[4];
-};
 
 // src: PC_PDB_2019 layout (size 0x30); Gamebryo 2.6 NiMatrix3.h
 class NiMatrix3
@@ -650,28 +636,8 @@ namespace ns_NiOBBNode_ctor {
 // src: PC_PDB_2019 0x141c05190 (function name)
 // src: PDB 1.10.155 (class, member and parameter names, layouts, virtual slots)
 class NiOBBRoot;
-class NiAVObject;
 class NiPick;
 
-// src: PDB 1.10.155 (members, constructors, assignment)
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& arOther) : x(arOther.x), y(arOther.y), z(arOther.z) {}
-
-    NiPoint3& operator=(const NiPoint3& arOther)
-    {
-        x = arOther.x;
-        y = arOther.y;
-        z = arOther.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // NiPoint3::ZERO (src: PDB 1.10.155), a static member the shared map does not name
 extern const NiPoint3 NiPoint3_ZERO;
@@ -731,25 +697,6 @@ namespace ns_NiOBBox_ctor {
 // src: PDB 1.10.155 (class, member and parameter names, layouts)
 class NiOBBRoot;
 
-// src: PDB 1.10.155 (members, constructors, assignment)
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& arOther) : x(arOther.x), y(arOther.y), z(arOther.z) {}
-
-    NiPoint3& operator=(const NiPoint3& arOther)
-    {
-        x = arOther.x;
-        y = arOther.y;
-        z = arOther.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // NiPoint3::ZERO (src: PDB 1.10.155), a static member the shared map does not name
 extern const NiPoint3 NiPoint3_ZERO;

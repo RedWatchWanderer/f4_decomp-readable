@@ -1,6 +1,7 @@
 // Functions of Havok/behavior/behavior/classes/reflections/hkbEvaluateExpressionModifierInternalStateReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "havok_base.h"
 
 // @f4 0x141de24e0
 namespace ns_hkbEvaluateExpressionModifierInternalState_scalar_deleting_dtor {
@@ -78,11 +79,6 @@ struct Element_10
     uint8_t unk00[0x2];
 };
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {

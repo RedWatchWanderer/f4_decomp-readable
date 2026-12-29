@@ -10,6 +10,15 @@
 #include "shared/hknpConstraintIdDiscriminant.h"
 #include "shared/hknpSimulation.h"
 #include "shared/hkpVehicleFrictionStatus.h"
+#include "shared/hkSignal2.h"
+#include "shared/hkBitFieldStorage.h"
+#include "shared/hkBitFieldBase.h"
+#include "hkAabb16.h"
+#include "shared/hkSignal.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpCollisionQueryContext.h"
+#include "shared/hknpDeactivationState.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x141f9d2e0
 namespace ns_hknpVehicleRayCastWheelCollide_dtor {
@@ -73,17 +82,6 @@ void hknpVehicleRayCastWheelCollide::setCollisionFilterInfo(unsigned int value)
 
 // @f4 0x141f9d500
 namespace ns_hknpVehicleRayCastWheelCollide_calcWheelsAABB {
-class hkVector4f {
-public:
-    void setMin(const hkVector4f& a, const hkVector4f& b) { m_quad = _mm_min_ps(a.m_quad, b.m_quad); }
-    void setMax(const hkVector4f& a, const hkVector4f& b) { m_quad = _mm_max_ps(a.m_quad, b.m_quad); }
-    __m128 m_quad;
-};
-class hkAabb {
-public:
-    hkVector4f m_min;
-    hkVector4f m_max;
-};
 struct hknpVehicleData {
     uint64_t unk00;
     uint64_t unk08;
@@ -167,17 +165,13 @@ namespace ns_hknpVehicleRayCastWheelCollide_castSingleWheel {
 template<class T0> class hkBlockStream;
 template<class T0> struct hkSignal1;
 template<class T0, class T1, int V2> class hkPtrAndInt;
-template<class T0, class T1> struct hkSignal2;
 template<class T0, class T1, class T2> struct hkSignal3;
-template<class T0> struct hkBitFieldStorage;
-template<class T0> class hkBitFieldBase;
 template<class T0> class hknpGrid;
 template<class T0, class T1, int V2, class T3> struct hkFreeListArray;
 template<class T0> struct hkFreeListArrayElement;
 struct _LIST_ENTRY;
 struct _RTL_CRITICAL_SECTION;
 struct _RTL_CRITICAL_SECTION_DEBUG;
-struct hkAabb16;
 class hkBitField;
 class hkBlockStreamAllocator;
 namespace hkBlockStreamBase {
@@ -204,7 +198,6 @@ class hkLocalFrame;
 class hkPrimaryCommandDispatcher;
 class hkRefCountedProperties;
 class hkSecondaryCommandDispatcher;
-struct hkSignal;
 struct hkSignal0;
 struct hkSlot;
 class hkTask;
@@ -212,30 +205,21 @@ struct hkTaskGraph;
 class hkThreadLocalBlockStreamAllocator;
 class hknpAction;
 class hknpActionManager;
-class hknpBody;
 struct hknpBodyCinfo;
-struct hknpBodyId;
 struct hknpBodyIdBaseDiscriminant;
 struct hknpBodyIdPair;
 class hknpBodyManager;
-class hknpBodyQuality;
-struct hknpBodyQualityId;
 struct hknpBodyQualityIdBaseDiscriminant;
 class hknpBodyQualityLibrary;
 class hknpBroadPhaseConfig;
 struct hknpClosestPointsQuery;
-struct hknpCollisionCache;
 class hknpCollisionCacheManager;
 class hknpCollisionCacheRange;
 class hknpCollisionCacheStream;
-struct hknpCollisionCacheType;
 class hknpCollisionDetector;
-struct hknpCollisionDispatchType;
 class hknpCollisionDispatcher;
 class hknpCollisionFilter;
-struct hknpCollisionFlags;
 class hknpCollisionQueryCollector;
-struct hknpCollisionQueryContext;
 class hknpCollisionQueryDispatcherBase;
 class hknpCommandGrid;
 class hknpConstraint;
@@ -244,7 +228,6 @@ class hknpConstraintCinfo;
 class hknpConstraintManager;
 class hknpConstraintSolver;
 class hknpContactConstraintSolver;
-struct hknpContactSolverType;
 class hknpCsAtomJacGrid;
 class hknpCsAtomJacRange;
 class hknpCsContactJacGrid;
@@ -255,20 +238,16 @@ class hknpCsJacAndTempsRange;
 class hknpCsJacRange;
 class hknpDeactivatedIsland;
 class hknpDeactivationManager;
-struct hknpDeactivationState;
 class hknpDeactivationStepInfo;
 struct hknpDeactivationThreadData;
 class hknpEventDispatcher;
 struct hknpIdxRange;
 struct hknpImmediateConstraintIdDiscriminant;
-class hknpInplaceTriangleShape;
 class hknpInternalCommandProcessor;
 struct hknpIslandIdDiscriminant;
 class hknpMaterial;
-struct hknpMaterialId;
 struct hknpMaterialIdBaseDiscriminant;
 class hknpMaterialLibrary;
-class hknpModifier;
 class hknpModifierManager;
 class hknpMotion;
 struct hknpMotionCinfo;
@@ -333,12 +312,6 @@ class hkContactPoint
 public:
 	hkVector4f m_position;
 	hkVector4f m_separatingNormal;
-};
-struct hknpBodyId : public hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>
-{
-	hknpBodyId() {}
-	explicit hknpBodyId(int value) : hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>(value) {}
-	hknpBodyId(const hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>& handle) : hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>(handle) {}
 };
 class hknpAction : public hkReferencedObject
 {
@@ -510,10 +483,6 @@ public:
 	unsigned int m_numDestroyedConstraints;
 	hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> m_peakConstraintId;
 };
-struct hknpContactSolverType
-{
-	enum Enum {};
-};
 struct hknpMotionId : public hkHandle<unsigned int,2147483647,hknpMotionIdBaseDiscriminant>
 {
 	hknpMotionId() {}
@@ -549,10 +518,6 @@ struct hkSlot
 	virtual ~hkSlot();
 	hkPtrAndInt<hkSlot,unsigned int,3> m_next;
 	void* m_object;
-};
-struct hkSignal
-{
-	hkPtrAndInt<hkSlot,unsigned int,3> m_slots;
 };
 struct hkSignal0 : public hkSignal
 {
@@ -1046,53 +1011,6 @@ class hknpVehicleDriverInputStatus : public hkReferencedObject
 {
 public:
 };
-struct hkAabb16
-{
-	unsigned short m_min[3];
-	unsigned short m_key;
-	unsigned short m_max[3];
-	unsigned short m_key1;
-};
-struct hknpBodyQualityId : public hkHandle<unsigned char,255,hknpBodyQualityIdBaseDiscriminant>
-{
-	hknpBodyQualityId() {}
-	explicit hknpBodyQualityId(int value) : hkHandle<unsigned char,255,hknpBodyQualityIdBaseDiscriminant>(value) {}
-	hknpBodyQualityId(const hkHandle<unsigned char,255,hknpBodyQualityIdBaseDiscriminant>& handle) : hkHandle<unsigned char,255,hknpBodyQualityIdBaseDiscriminant>(handle) {}
-};
-struct hknpCollisionFlags : public hkFlags<void,int>
-{
-};
-struct hknpMaterialId : public hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>
-{
-	hknpMaterialId() {}
-	explicit hknpMaterialId(int value) : hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>(value) {}
-	hknpMaterialId(const hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>& handle) : hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>(handle) {}
-};
-class hknpBody
-{
-public:
-	enum SpuFlagsEnum {};
-	hkTransformf m_transform;
-	hknpCollisionFlags m_flags;
-	unsigned int m_collisionFilterInfo;
-	const hknpShape* m_shape;
-	hkAabb16 m_aabb;
-	hknpBodyId m_id;
-	hknpBodyId m_nextAttachedBodyId;
-	hknpMotionId m_motionId;
-	unsigned int m_broadPhaseId;
-	hknpMaterialId m_materialId;
-	hknpBodyQualityId m_qualityId;
-	unsigned char m_timAngle;
-	unsigned short m_maxTimDistance;
-	unsigned short m_maxContactDistance;
-	unsigned int m_indexIntoActiveListOrDeactivatedIslandId;
-	hkHalf m_radiusOfComCenteredBoundingSphere;
-	hkFlags<hknpBody::SpuFlagsEnum,unsigned char> m_spuFlags;
-	unsigned char m_shapeSizeDiv16;
-	hkPackedUnitVector<4> m_motionToBodyRotation;
-	unsigned __int64 m_userData;
-};
 struct hknpMotionPropertiesId : public hkHandle<unsigned short,65535,hknpMotionPropertiesIdBaseDiscriminant>
 {
 	hknpMotionPropertiesId() {}
@@ -1200,29 +1118,6 @@ namespace hkBlockStreamBase {
 template<> class hkBlockStream<hknpCollisionCache> : public hkBlockStreamBase::Stream
 {
 public:
-};
-class hknpBodyQuality
-{
-public:
-	enum FlagsEnum {};
-	int m_priority;
-	hkFlags<hknpBodyQuality::FlagsEnum,unsigned int> m_supportedFlags;
-	hkFlags<hknpBodyQuality::FlagsEnum,unsigned int> m_requestedFlags;
-	float m_contactCachingRelativeMovementThreshold;
-};
-struct hknpCollisionCacheType
-{
-	enum Enum {};
-};
-struct hknpCollisionCache
-{
-	hknpBodyId m_bodyA;
-	hknpBodyId m_bodyB;
-	hkEnum<hknpCollisionCacheType::Enum,unsigned char> m_type;
-	unsigned char m_sizeDiv16;
-	__declspec(align(2)) unsigned char m_scratch[0x2];
-	unsigned short m_linearTim;
-	hkFlags<hknpBodyQuality::FlagsEnum,unsigned short> m_qualityFlagsOrTriggerFlags;
 };
 class hknpCollisionCacheStream : public hkBlockStream<hknpCollisionCache>
 {
@@ -1361,10 +1256,6 @@ struct hknpMotionCinfo
 	hkQuaternionf m_orientation;
 	hkVector4f m_linearVelocity;
 	hkVector4f m_angularVelocity;
-};
-struct hknpCollisionDispatchType
-{
-	enum Enum {};
 };
 class hknpShape : public hkReferencedObject
 {
@@ -1695,11 +1586,6 @@ class hknpCommandGrid : public hknpGrid<hkBlockStreamBase::LinkedRange>
 {
 public:
 };
-class hknpInplaceTriangleShape
-{
-public:
-	unsigned char m_buffer[240];
-};
 class hknpSimulationThreadContext
 {
 public:
@@ -1898,10 +1784,6 @@ namespace ns_hknpVehicleRayCastWheelCollide_getCollisionOutputFromCastResult {
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 #define g_vectorfConstants g_vectorfConstants_2
 
-struct hknpBodyId
-    : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdDiscriminant> {};
-struct hknpMotionId
-    : hkHandle<unsigned, 0x7fffffff, struct hknpMotionIdDiscriminant> {};
 struct hknpBody {
   hkTransformf m_transform;
   unsigned m_flags, m_collisionFilterInfo;
@@ -1927,12 +1809,6 @@ struct hknpMotion {
   unsigned char m_cellIndex, m_spaceSplitterWeight;
   hkVector4f m_linearVelocity, m_angularVelocity, m_previousStepLinearVelocity,
       m_previousStepAngularVelocity;
-};
-struct hknpMaterial {
-  char m_nameAndFlags[16];
-  unsigned char m_triggerType, m_triggerManifoldTolerance;
-  hkHalf m_dynamicFriction;
-  char m_contactProperties[60];
 };
 struct hknpMaterialLibrary {
   char m_signals[40];
@@ -2225,12 +2101,6 @@ void hknpVehicleRayCastWheelCollide_getCollisionOutputWithoutHit(void* unused, I
 
 // @f4 0x141f9daa0
 namespace ns_getMotion_hknpVehicleRayCastWheelCollide {
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 // scoped read access on the world's thread-safety check (stand-in name)
 struct ReadAccessGuard
@@ -2268,25 +2138,6 @@ struct hknpBody
     uint64_t unk088;
 };
 
-struct hknpMotion
-{
-    uint64_t unk000;
-    uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
-    uint64_t unk070;
-    uint64_t unk078;
-};
 
 class hknpWorld
 {

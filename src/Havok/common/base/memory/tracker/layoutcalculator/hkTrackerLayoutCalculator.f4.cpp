@@ -4,14 +4,10 @@
 #include "havok_base.h"
 #include <intrin.h>
 #include "shared/hkSubString.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x141abce10
 namespace ns_hkTrackerLayoutCalculator_getHandler {
-struct hkResult
-{
-    hkResult() {}
-    int m_enum;
-};
 
 class hkMemoryAllocator
 {
@@ -40,7 +36,6 @@ namespace hkString
     void memCpy(void* dst, const void* src, int n);     // memCpy
 }
 
-struct hkStringMapOperations;
 
 template <class Ops, class Allocator>
 class hkCachedHashMap
@@ -120,74 +115,10 @@ public:
 extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-// src: Havok (class name)
-struct hkContainerTempAllocator {
-    hkMemoryAllocator& get(const void*) { return hkContainerTempAllocator_s_alloc; }
-};
 
-// src: Havok (class name)
-struct hkContainerHeapAllocator {
-    hkMemoryAllocator& get(const void*) { return hkContainerHeapAllocator_s_alloc; }
-};
 
-// src: Havok (class name)
-struct hkArrayUtil {
-    // src: PC_PDB_2019 0x1414d7200
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
 
-// src: Havok (class name)
-template <class T>
-class hkArrayBase {
-public:
-    // src: Havok (enum names)
-    enum {
-        CAPACITY_MASK = 0x3FFFFFFF,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
 
-    hkArrayBase() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
-
-    int getSize() const { return m_size; }
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    T* begin() { return m_data; }
-    const T& operator[](int i) const { return m_data[i]; }
-
-    void clear() { m_size = 0; }
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc)
-    {
-        clear();
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0) {
-            alloc.bufFree(m_data, getCapacity() * sizeof(T));
-        }
-    }
-
-    void _pushBack(hkMemoryAllocator& alloc, const T& t)
-    {
-        if (m_size == getCapacity()) {
-            hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-        }
-        m_data[m_size++] = t;
-    }
-
-    // src: PC_PDB_2019 0x141ac04c0 (for const hkTrackerLayoutBlock*)
-    void _append(hkMemoryAllocator& alloc, const T* a, int numElems);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// src: Havok (class name)
-template <class T, class Allocator = hkContainerHeapAllocator>
-class hkArray : public hkArrayBase<T> {
-public:
-    ~hkArray() { this->_clearAndDeallocate(Allocator().get(this)); }
-
-    void pushBack(const T& t) { this->_pushBack(Allocator().get(this), t); }
-    void append(const T* a, int numElems) { this->_append(Allocator().get(this), a, numElems); }
-};
 
 // src: Havok (class name)
 class hkTrackerTypeTreeNode {
@@ -382,8 +313,6 @@ class hkTrackerTypeTreeCache : public hkReferencedObject
 {
 };
 
-// Havok 2014.1 hkCachedHashMap.h
-struct hkStringMapOperations {};
 
 template <typename Operations, typename Allocator = hkContainerHeapAllocator>
 class hkCachedHashMap
@@ -640,10 +569,6 @@ namespace ns_hkTrackerLayoutCalculator_dtor {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;  // container heap allocator
 
-struct hkContainerHeapAllocator
-{
-	static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
 class hkBaseObject
 {
@@ -651,72 +576,12 @@ public:
 	virtual ~hkBaseObject() {}
 };
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-	virtual void v01();
-	virtual void v02();
-	virtual void deleteThisReferencedObject();  // 18
-
-	union
-	{
-		uint32_t memSizeAndRefCount;  // 08
-		struct
-		{
-			uint16_t referenceCount;  // 08
-			uint16_t memSize;         // 0A
-		};
-	};
-
-	void removeReference()
-	{
-		if (memSize != 0) {
-			uint32_t oldValue;
-			uint32_t newValue;
-			do {
-				oldValue = memSizeAndRefCount;
-				newValue = (((oldValue - 1) ^ oldValue) & 0xFFFF) ^ oldValue;
-			} while ((uint32_t)_InterlockedCompareExchange((long*)&memSizeAndRefCount, newValue, oldValue) != oldValue);
-			if ((uint16_t)newValue == 0)
-				deleteThisReferencedObject();
-		}
-	}
-};
 
 
-template <class T> class hkRefPtr
-{
-public:
-	~hkRefPtr()
-	{
-		if (m_pntr)
-			m_pntr->removeReference();
-		m_pntr = 0;
-	}
-	T* m_pntr;
-};
 
-template <class K> struct hkMapOperations {};
 
-template <class K, class V, class Ops>
-class hkMapBase
-{
-public:
-	~hkMapBase() throw();
-	void clearAndDeallocate(hkMemoryAllocator& alloc) throw();
-	void* m_elem;
-	int m_numElems;
-	int m_hashMod;
-};
 
-template <class K, class V, class Allocator = hkContainerHeapAllocator, class Ops = hkMapOperations<K> >
-class hkMap : public hkMapBase<K, V, Ops>
-{
-public:
-	~hkMap() { this->clearAndDeallocate(Allocator::get()); }
-};
 
-struct hkStringMapOperations {};
 
 template <class Ops, class Allocator>
 class hkCachedHashMap
@@ -916,66 +781,12 @@ hkTrackerTypeLayout* hkTrackerLayoutCalculator::createClassLayout(const hkTracke
 namespace ns_hkTrackerTypeLayout_dtor {
 // src: PC_PDB_2019 0x141abf710
 
-// The Havok heap allocator interface. Only the block release entry (slot 4) is
-// used here; the earlier slots belong to the allocator's own interface.
-class hkMemoryAllocator
-{
-public:
-    virtual void Unused0();
-    virtual void Unused1();
-    virtual void Unused2();
-    virtual void Unused3();
-    virtual void blockFree(void* p, int numBytes);
-};
 
-// The heap singleton the layout's arrays release their blocks through.
-class hkContainerHeapAllocator : public hkMemoryAllocator
-{
-};
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-// The root of every Havok object: nothing but its virtual destructor.
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-// A reference-counted Havok object.
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual ~hkReferencedObject() {}
 
-    unsigned short m_memSizeAndFlags;   // 0x08
-    short m_referenceCount;             // 0x0a
-    unsigned int m_pad0c;               // 0x0c
-};
-
-// A growable array; the top bit of the capacity word marks storage it does not own.
-template <typename T>
-class hkArray
-{
-public:
-    ~hkArray()
-    {
-        m_size = 0;
-
-        if (m_capacityAndFlags >= 0)
-        {
-            hkMemoryAllocator& allocator = hkContainerHeapAllocator_s_alloc;
-            allocator.blockFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(T));
-        }
-
-        m_data = 0;
-        m_capacityAndFlags = (int)0x80000000;
-    }
-
-    T* m_data;                  // 0x00
-    int m_size;                 // 0x08
-    int m_capacityAndFlags;     // 0x0c
-};
 
 struct hkTrackerTypeTreeNode;
 

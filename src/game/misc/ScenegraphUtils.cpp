@@ -6,11 +6,15 @@
 #include "NiPoint3.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "NiAVObject.h"
+#include "NiObjectNET.h"
+#include "BSFixedString.h"
+#include "NiTransform.h"
+#include "shared/NiTFlags.h"
+#include "shared/NiTObjectArray.h"
 
 // @f4 0x140d56250
 namespace ns_ScenegraphUtils_IsRigidBodyActive {
-class NiAVObject;
-class NiObjectNET;
 class hknpBody { public: char unk00[0x40]; unsigned int uiFlags; };
 struct hknpBodyId { unsigned int value; };
 class bhkNPCollisionObject
@@ -73,7 +77,6 @@ BSFadeNode::AppFrustrumResult IsRigidBodyActive(BSFadeNode* apScene)
 
 // @f4 0x140d562f0
 namespace ns_ScenegraphUtils_ReparentChildrenByName {
-class BSFixedString;
 class NiNode;
 
 // src: reasoned
@@ -334,7 +337,6 @@ class NiExtraDataContainer;
 class NiCollisionObject;
 
 
-struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
 class NiRTTI;
 class BSGeometry;
 class NiSwitchNode;
@@ -362,13 +364,6 @@ public:
     NiExtraDataContainer* m_pExtraData;
 };
 
-template <class T, class Owner>
-struct NiTFlags
-{
-    T flags;
-    bool Get(unsigned int bit) const { return static_cast<bool>((flags >> bit) & 1); }
-    void Set(T mask) { flags |= mask; }
-};
 
 class NiAVObject : public NiObjectNET
 {
@@ -391,13 +386,6 @@ struct NiPointer
     T* m_pObject;
 };
 
-template <class T>
-struct NiTObjectArray
-{
-    virtual ~NiTObjectArray();
-    T* m_pBase;
-    uint16_t m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
-};
 
 class NiNode : public NiAVObject
 {

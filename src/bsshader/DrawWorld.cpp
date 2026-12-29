@@ -28,6 +28,13 @@
 #include "shared/NiColor.h"
 #include "shared/Texture.h"
 #include "shared/Viewport.h"
+#include "NiPointer.h"
+#include "MemoryManager.h"
+#include "NiObjectNET.h"
+#include "shared/NiFrustum.h"
+#include "shared/Point3.h"
+#include "NiExtraData.h"
+#include "shared/ImageSpaceEffect.h"
 
 // @f4 0x14284d120
 namespace ns_DrawWorld_lambda_466e87fd_ctor {
@@ -103,24 +110,6 @@ void DrawWorld_InitShadowSceneNode(void* target)
 // @f4 0x14284d7d0
 namespace ns_DrawWorld_Shutdown {
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* object)
-    {
-        if (m_pObject != object) {
-            T* previous = m_pObject;
-            m_pObject = object;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // A render object the draw pass holds; the class is not identified yet.
 class Unknown_Object
@@ -285,9 +274,6 @@ struct NiPoint3 {
     z = other.z;
     return *this;
   }
-};
-class NiFrustum {
-  float bounds[7];
 };
 class NiCamera {
 public:
@@ -860,9 +846,6 @@ int NodeVisitor::DrawWorld_lambda_3fba9338_operator_call(ListNode* node)
 
 // @f4 0x14284fcb0
 namespace ns_DrawWorld_Move1stPersonToOrigin {
-struct Point3 {
-  float x, y, z;
-};
 struct Transform {
   __m128 rotation[3];
   Point3 position;
@@ -1121,7 +1104,6 @@ struct NiPoint3 {
     float z;
 };
 
-class NiFrustum;
 
 // src: PC_PDB_2019 (class name)
 struct NiRect {
@@ -2887,15 +2869,8 @@ struct NiTransform {
 };
 
 class NiTimeController;
-class NiExtraData;
 class NiNode;
 
-class NiObjectNET : public NiObject {
-public:
-    BSFixedString m_kName;
-    NiTimeController* m_spControllers;
-    NiExtraData** m_ppkExtra;
-};
 
 class NiAVObject : public NiObjectNET {
 public:
@@ -2915,8 +2890,6 @@ namespace BSGraphics {
     };
 }
 
-class ImageSpaceEffect {
-};
 
 class ImageSpaceEffectScalableAmbientObscuranceCS : public ImageSpaceEffect {
 public:
@@ -3901,13 +3874,6 @@ bool DrawWorld_lambda_7404c88b_helper_func_cdecl(ManagedObject* const& object)
 // @f4 0x142857ec0
 namespace ns_FindFirstGreaterThanSorted_BSDeferredDecal {
 class BSDeferredDecal { public: class BSDFDecal; };
-class BSScrapArrayAllocator
-{
-public:
-    void* m_scrapHeap;
-    void* data;
-    unsigned int capacity;
-};
 template<class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
@@ -4008,15 +3974,6 @@ public:
     void Add(NiAVObject* apObject, const NiBound& arBound, unsigned int auiFlags);
 };
 
-// src: PC_PDB_2019 (NiPointer<T>, reduced)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (NiTObjectArray<T>, reduced)
 template <class T>
@@ -4200,19 +4157,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 
 // The collision object of a scene-graph object.  src: RTTI
@@ -4667,12 +4611,6 @@ public:
     T& GetAt(unsigned int i) const { return m_pBase[i]; }
 };
 
-template <class T> class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class NiNode : public NiAVObject
 {
@@ -5217,7 +5155,6 @@ void* BSGeometryListCullingProcess_scalar_deleting_dtor(void* apArg1, int apArg2
 // @f4 0x142859010
 namespace ns_BSImagespaceShaderCopyParam_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -5627,13 +5564,6 @@ namespace ns_BSImagespaceShaderLensFlare_QueueLight {
 // When the global switch (bLensFlare_uValue_str) is on, appends the object to the global NiPointer array (taking a
 // reference). Real name unknown.
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-
-    volatile long m_uiRefCount;   // 08
-};
 
 template <class T>
 struct LocalNiPointer
@@ -5674,23 +5604,7 @@ void BSImagespaceShaderLensFlare_QueueLight(NiRefObject* object)
 namespace ns_DrawWorld_ComputeShaderDecalsInput_Set {
 // src: PC_PDB_2019 0x1428598a0
 
-struct NiPoint3 {
-	float x;
-	float y;
-	float z;
 
-	NiPoint3& operator=(const NiPoint3& o)
-	{
-		x = o.x;
-		y = o.y;
-		z = o.z;
-		return *this;
-	}
-};
-
-struct NiPoint3A : NiPoint3 {
-	float pad;
-};
 
 struct NiPoint4 {
 	float x;
@@ -5725,11 +5639,6 @@ struct NiTransform {
 };
 
 
-struct NiObjectNET : NiRefObject {
-	const void* m_kName;
-	void* m_spControllers;
-	void* pExtra;
-};
 
 struct NiAVObject : NiObjectNET {
 	void* m_pkParent;

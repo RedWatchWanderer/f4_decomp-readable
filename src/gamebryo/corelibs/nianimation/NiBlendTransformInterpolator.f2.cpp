@@ -9,10 +9,13 @@
 #include <stddef.h>
 #include <intrin.h>
 #include <cmath>
+#include "NiObjectNET.h"
+#include "shared/NiColorA.h"
+#include "NiObject.h"
+#include "NiPointer.h"
 
 // @f4 0x141c24930
 namespace ns_NiBlendTransformInterpolator_StoreSingleValue {
-class NiObjectNET;
 
 // src: Gamebryo (NiSqrt, SSE form)
 inline float NiSqrt(float fValue)
@@ -200,12 +203,10 @@ class BSSegmentedTriShape;
 class BSSubIndexTriShape;
 class BSTriShape;
 class NiCloningProcess;
-class NiColorA;
 class NiControllerManager;
 class NiGeometry;
 class NiLight;
 class NiNode;
-class NiObject;
 class NiObjectGroup;
 class NiParticleSystem;
 class NiParticles;
@@ -220,7 +221,6 @@ class bhkLimitedHingeConstraint;
 class bhkNPCollisionObject;
 class bhkNiCollisionObject;
 class bhkRigidBody;
-class NiObjectNET;
 
 // src: PDB 1.10.155 (members, accessors, SetValues, Dot, operators, Normalize and their parameters)
 class NiQuaternion
@@ -335,16 +335,6 @@ public:
     float m_fScale;
 };
 
-// src: PDB 1.10.155 (member, conversion, operator->)
-template <class Object>
-class NiPointer
-{
-public:
-    operator Object*() const { return m_pObject; }
-    Object* operator->() const { return m_pObject; }
-
-    Object* m_pObject;
-};
 
 // src: PDB 1.10.155 (virtual slots 0 to 45; the Update overloads listed so that MSVC gives the PDB's order); the
 // reference count and the last time are not touched here

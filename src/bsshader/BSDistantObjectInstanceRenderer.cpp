@@ -8,6 +8,10 @@
 #include <new>
 #include <stdint.h>
 #include "shared/HandleOwner.h"
+#include "shared/BSTArrayIterator.h"
+#include "NiMatrix3.h"
+#include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x14282fb00
 namespace ns_BSDistantObjectInstanceRenderer_ctor {
@@ -256,23 +260,6 @@ namespace BSGraphics
 
 extern BSGraphics::Renderer BSGraphics_gRenderer;
 
-// Points at one element of a BSTArray.  src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* item) : ptr(item) {}
-
-    bool operator!=(const BSTArrayIterator& other) const { return ptr != other.ptr; }
-    BSTArrayIterator& operator++()
-    {
-        ++ptr;
-        return *this;
-    }
-    T& operator*() const { return *ptr; }
-
-    T* ptr;
-};
 
 // The engine's dynamic array.  src: PC_PDB_2019 (class name)
 template <class T, class Allocator>
@@ -383,13 +370,9 @@ public:
   iterator end() const { return iterator(empty() ? 0 : static_cast<T *>(data) + size); }
   T &operator[](unsigned i) const { return static_cast<T *>(data)[i]; }
 };
-struct __declspec(align(16)) NiMatrix3 {
-  float m_pEntry[3][4];
-};
 class BSTriShape;
 class BSRenderPass;
 class BSLightingShaderMaterial;
-class MemoryManager;
 class ScrapHeap;
 namespace BSGraphics {
 class StructuredBuffer;
@@ -490,9 +473,6 @@ public:
   iterator begin() const { return iterator(empty() ? 0 : static_cast<T *>(data)); }
   iterator end() const { return iterator(empty() ? 0 : static_cast<T *>(data) + size); }
   T &operator[](unsigned i) const { return static_cast<T *>(data)[i]; }
-};
-struct __declspec(align(16)) NiMatrix3 {
-  float m_pEntry[3][4];
 };
 class BSTriShape;
 class BSRenderPass;
@@ -719,15 +699,6 @@ class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
   T *begin() const { return !size ? 0 : static_cast<T *>(data); }
   T *end() const { return !size ? 0 : static_cast<T *>(data) + size; }
-};
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
 };
 struct NiPoint4 {
   float x, y, z, w;
@@ -1019,23 +990,8 @@ public:
     template<class P0> void ConstructItems(unsigned aiStartIndex, unsigned aiCount, P0 aP0);
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    long refCount;
-};
 class BSGeometry : public NiRefObject {};
 
-template<class T> class NiPointer {
-    T* ptr;
-public:
-    NiPointer(const NiPointer& other) : ptr(other.ptr) {
-        T* incoming = other.ptr;
-        if (incoming)
-            _InterlockedIncrement(&incoming->refCount);
-        ptr = incoming;
-    }
-};
 
 class BSDistantObjectInstanceRenderer {
 public:

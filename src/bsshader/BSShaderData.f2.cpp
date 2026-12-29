@@ -1,6 +1,8 @@
 // Functions of bsshader/BSShaderData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "NiPoint2.h"
+#include "shared/NiColor.h"
 
 // @f4 0x1427be6f0
 // src: PC_PDB_2019 BSShaderData::SetupDataLightingShader (bsshaderdata.cpp:627)
@@ -11,18 +13,7 @@ namespace ns_BSShaderData_SetupDataLightingShader {
 // shared material settings (alpha, colours, texture offsets and scales).
 
 
-struct NiPoint2
-{
-    float x;
-    float y;
-};
 
-struct NiColor
-{
-    float r;
-    float g;
-    float b;
-};
 
 void BSLightingShaderMaterialBase_dtor(void* material);
 

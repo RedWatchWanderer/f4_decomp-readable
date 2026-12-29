@@ -51,6 +51,24 @@
 #include "shared/SetTable.h"
 #include "shared/TraversalChildren.h"
 #include "shared/TraversalNode.h"
+#include "shared/Part.h"
+#include "shared/TESDataHandler.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "NiExtraData.h"
+#include "BSExtraData.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/PointerList.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BGSLocalizedString.h"
+#include "shared/BGSLocalizedStringDL.h"
+#include "shared/BSDataBufferHeapAllocator.h"
+#include "shared/BSTDataBuffer.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "BSTSingletonSDM.h"
+#include "TESFileContainer.h"
 
 // @f4 0x1409e6d70
 namespace ns_BuildABot_lambda_3917b636_operator_call {
@@ -641,7 +659,6 @@ public:
     void* pData;
 };
 
-class TESDataHandler;
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;  // TESDataHandler singleton
 
 namespace BGSMod { namespace Attachment { class Mod; } }
@@ -840,23 +857,8 @@ uint32_t BuildABot_lambda_2b190df0_operator_call(VisitedItem* const& item)
 // @f4 0x1409e8a80
 namespace ns_BuildABot_VATSHighlightUtils_ClearHighlightedMod {
 
-class NiAVObject : public NiRefObject {};
 class BSGeometry : public NiAVObject {};
 
-template<class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        T* object = m_pObject;
-        if (object)
-            object->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-private:
-    T* m_pObject;
-};
 
 class VatsEffectControl
 {
@@ -1557,22 +1559,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 {
 };
 
-// TESForm, only the members these functions read.  src: modding community (layout)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    static TESForm* GetFormByNumericID(unsigned int auiFormID);
-
-    unsigned int GetFormID() const { return uiFormID; }
-
-    void* pSourceFiles;
-    unsigned int uiFormFlags;
-    unsigned int uiFormID;
-    unsigned short usInGameFormFlags;
-    unsigned char cFormType;
-};
 
 namespace BGSMod
 {
@@ -1639,7 +1625,6 @@ uint32_t BuildABot_lambda_f618be34_operator_call(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x1409e9710
 namespace ns_BuildABot_lambda_50dbdd85_operator_call {
-class NiExtraData;
 // The NiExtraData subclass behind BSConnectPoint_ChildOrigin_TagS; only its +0x20 pointer is read here.
 class BuildABotExtraData
 {
@@ -2928,17 +2913,10 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& crc, uint32_t data, uint32_t seed);
 }
 
-struct BSTScatterTableDefaultKVStorage {};
 
-template <class Key, class Value, class Storage> struct BSTScatterTableEntry {
-    Key key;
-    Value value;
-    BSTScatterTableEntry* next;
-};
 
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
 
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, int MinSize> struct BSTScatterTableTraits {
     typedef Key key_type;
@@ -3804,13 +3782,6 @@ struct BSTTuple {
 
 typedef BSTTuple<const BGSMod::Attachment::Mod*, uint8_t> ModTuple;
 
-class BSScrapArrayAllocator {
-public:
-    void* scrapHeap;
-    void* data;
-    uint32_t capacity;
-    uint32_t pad;
-};
 
 template <class T, class Allocator = BSScrapArrayAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -4150,8 +4121,6 @@ namespace ns_BuildABot_lambda_1ef4ff48_operator_call {
 // tagged with the default object keyword at 0xb18), gives the player that loose mod unless the item already
 // carries the same mod at the same rank.
 
-class TESForm;
-class BSExtraData;
 class TESBoundObject;
 class TESObjectMISC;
 class BGSKeyword;
@@ -4189,12 +4158,6 @@ public:
     BGSKeyword* pModNoLooseModKeyword;   // b18 (reasoned name)
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 // src: PC_PDB_2019 (ExtraDataList)
 class ExtraDataList
@@ -6083,11 +6046,6 @@ class EquippedItemData;
 class BGSKeyword;
 class KeywordSet;
 
-// src: PC_PDB_2019 (BSTArray).
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 // src: modding community (equip slot layout and flags).
 class BGSEquipSlot : public TESForm
@@ -6337,10 +6295,8 @@ void BSTSetBase_ForEach_BGSMod(void* self, void* value)
 
 // @f4 0x1409ef290
 namespace ns_BSTArray_TESBoundObject_BSScrapArrayAllocator_ForEach_lambda_5340594c {
-class TESForm;
 struct TESBoundObject;
 class TBO_InstanceData;
-class Actor;
 class BGSEquipSlot;
 
 struct RefObj
@@ -6731,15 +6687,6 @@ uint32_t BSTArray_ForEach_lambda_a986462d(TupleArray* array, void* functor)
 
 // @f4 0x1409ef6f0
 namespace ns_BSTArray_ForEach_lambda_bb5ba120 {
-// A list of element pointers: the block, its capacity and the number of elements in use.
-struct PointerList {
-    void** items;
-    uint64_t capacity;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : items; }
-    void** end() const { return count == 0 ? 0 : items + count; }
-};
 
 void BuildABot_CollectModsUnderNode(void* element, void* value);
 
@@ -6858,18 +6805,8 @@ uint32_t BSTArray_TESBoundObject_BSTArrayHeapAllocator_ForEach_lambda_d4369bdd(c
 
 // @f4 0x1409ef8a0
 namespace ns_BSTSetBase_ForEach_BSGeometry {
-class NiAVObject
-{
-};
 class BSGeometry : public NiAVObject
 {
-};
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
 };
 
 namespace BSCRC32
@@ -7296,22 +7233,6 @@ enum ForEachResult
 };
 }
 
-// A position in an array.
-template <class T>
-class BSTArrayIterator
-{
-public:
-    explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    T& operator*() const { return *pEntry; }
-    BSTArrayIterator& operator++()
-    {
-        ++pEntry;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pEntry != arOther.pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -7610,24 +7531,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_e0ef3388_lambda_326af00f(ItemList* 
 
 // @f4 0x1409eff00
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_f618be34 {
-// src: PC_PDB_2019 0x1409eff00
-template<class T> class BSTArrayConstIterator {
-protected:
-    T* pCurrent;
-public:
-    explicit BSTArrayConstIterator(T* current) : pCurrent(current) {}
-    bool operator!=(const BSTArrayConstIterator& other) const { return pCurrent != other.pCurrent; }
-};
 
-template<class T> class BSTArrayIterator : public BSTArrayConstIterator<T> {
-public:
-    explicit BSTArrayIterator(T* current) : BSTArrayConstIterator<T>(current) {}
-    T& operator*() const { return *this->pCurrent; }
-    BSTArrayIterator& operator++() {
-        ++this->pCurrent;
-        return *this;
-    }
-};
 
 template<class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -7654,9 +7558,7 @@ public:
 };
 
 class BSFixedStringCS { BSStringPool::Entry* pData; };
-class BGSLocalizedString { BSFixedStringCS StringData; };
 class TESFullName : public BaseFormComponent { BGSLocalizedString strFullName; };
-class BGSLocalizedStringDL { unsigned uiID; };
 class TESDescription : public BaseFormComponent {
     unsigned uiFileOffset;
     unsigned uiChunkOffset;
@@ -7681,11 +7583,6 @@ template<int Type> class BGSTypedKeywordValueArray {
     unsigned uiSize;
 };
 class BGSAttachParentArray : public BaseFormComponent, public BGSTypedKeywordValueArray<2> {};
-class BSDataBufferHeapAllocator;
-template<unsigned Count, class Allocator> class BSTDataBuffer {
-    char* pBuffer;
-    unsigned uiSize;
-};
 namespace BGSMod {
 class Container : public BSTDataBuffer<2, BSDataBufferHeapAllocator> {};
 namespace Attachment {
@@ -7730,20 +7627,10 @@ struct AvailableModFilter {
 }
 
 class BGSHotloadCompletedEvent;
-template<class Event> class BSTEventSink;
-template<class Event> class BSTEventSource {
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*> pSinksA, pPendingRegistersA, pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 class TESObjectList;
-template<class T> struct BSTSingletonSDMOpStaticBuffer {};
-template<class T, class Storage> struct BSTSDMTraits {};
 template<class Traits> struct BSTSingletonSDMBase;
 template<class T, class Storage>
 struct BSTSingletonSDMBase<BSTSDMTraits<T, Storage> > : BSTSDMTraits<T, Storage>, Storage {};
-template<class T, template<class> class Storage>
-struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Storage<T> > > {};
 class TESDataHandler : public BSTEventSource<BGSHotloadCompletedEvent>,
                        public BSTSingletonSDM<TESDataHandler, BSTSingletonSDMOpStaticBuffer> {
     TESObjectList* pObjectList;
@@ -7898,19 +7785,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A keyword.  src: RTTI
 class BGSKeyword;
@@ -8226,33 +8100,8 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
 
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
-// A pointer that holds a reference on its object.  src: RTTI (NiPointer); layout src: reasoned
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return ptr; }
-    T* operator->() const { return ptr; }
-
-    T* ptr;
-};
-
-// An object in the scene graph.  src: RTTI
-class NiAVObject {
-};
 
 // A piece of geometry.  src: RTTI
 class BSGeometry : public NiAVObject {
@@ -8334,23 +8183,7 @@ struct Unknown_Functor {
 
 class TESFile;
 
-// The files that define a form.  src: PC_PDB_2019 TESForm (field type)
-class TESFileContainer {
-public:
-    TESFile** pArray;
-};
 
-// src: PC_PDB_2019 TESForm (layout)
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    TESFileContainer SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 // Two form ids.
 struct Unknown_Tuple {
@@ -8620,23 +8453,7 @@ struct Unknown_Functor {
 
 class TESFile;
 
-// The files that define a form.  src: PC_PDB_2019 TESForm (field type)
-class TESFileContainer {
-public:
-    TESFile** pArray;
-};
 
-// src: PC_PDB_2019 TESForm (layout)
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    TESFileContainer SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 // Two form ids.
 struct Unknown_Tuple {
@@ -10883,7 +10700,6 @@ void BSTScatterTableBase_dtor_uint_uchar(uint8_t* self) {
 
 // @f4 0x1409f2ce0
 namespace ns_BSTScatterTableBase_dtor_BSTScatterTableTraits_BuildABot {
-struct MemoryManager;
 struct TableEntry
 {
     void* key;
@@ -11249,11 +11065,6 @@ int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_BuildABot(UnkOwner* 
 
 // @f4 0x1409f36c0
 namespace ns_BuildABot_ChangeRegistrationForTransformDelta_operator_call {
-// src: reasoned (the part of the source object at 0x140)
-struct Part
-{
-    uint8_t unk00[0x10];
-};
 
 void BSTEventSource_BSTransformDeltaEvent_UnregisterSink(void* list, Part* part);
 void BSTEventSource_BSTransformDeltaEvent_RegisterSink(void* list, Part* part);
@@ -13110,7 +12921,6 @@ HashEntry1581f0* BSTScatterTableKernel_GetAt_uchar_BSTScatterTableHeapAllocator(
 namespace ns_BSTScatterTableKernel_GetAt_BGSMod_Attachment_Mod_BSTSetKeyValuePolicy {
 namespace BGSMod { namespace Attachment { class Mod; } }
 
-struct BSTSetKeyValuePolicy {};
 
 template <class T>
 struct BSTScatterTableDefaultHashPolicy {};
@@ -13121,8 +12931,6 @@ struct BSTScatterTableEntry {
     BSTScatterTableEntry* next;
 };
 
-template <class T>
-struct BSTScatterTableHeapAllocator {};
 
 template <class Traits>
 class BSTScatterTableKernel {
@@ -13599,14 +13407,6 @@ uint32_t BSTScatterTableDefaultHashPolicy_NiPointer_BSGeometry_Hash(Context* con
 
 // @f4 0x1409f54c0
 namespace ns_BSTArray_InitialReserve_BSTTuple_BGSMod_Attachment_Mod_uchar_BSScrapArrayAllocator {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -14980,14 +14780,6 @@ void* BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32_Reserve(It
 
 // @f4 0x1409f6970
 namespace ns_BSTArray_SetAllocSize_BGSMod {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -15347,13 +15139,6 @@ namespace ns_BSTArray_SetSize_BGSMod {
 struct BSTTupleBGSMod_Attachment_ModUchar;  // BSTTuple<BGSMod::Attachment::Mod*,uchar>
 class ScrapHeap;
 
-// BSScrapArrayAllocator: a BSTArray block taken from a scrap heap.
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* heap;
-    void* data;
-    uint32_t capacity;
-};
 // BSScrapArrayAllocator::Allocate  // src: modding community (Buffout 4 PDB)
 bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* allocator, uint32_t count, uint32_t itemSize);
 // BSScrapArrayAllocator::Reallocate  // src: modding community (Buffout 4 PDB)

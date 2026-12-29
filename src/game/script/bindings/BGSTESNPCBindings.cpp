@@ -510,11 +510,6 @@ bool BGSTESNPCBindings_lambda_1c265fda_helper_func_cdecl(void* entry)
 
 // @f4 0x1413f50e0
 namespace ns_BSScript_Internal_CreateVarFromValue_TESClass {
-// A pooled string handle.
-struct BSFixedString
-{
-    const char* data;                // 0x00
-};
 
 // Returns the handle's text.
 const char* BSFixedString_QString(const BSFixedString* string);

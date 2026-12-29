@@ -22,6 +22,11 @@
 #include "shared/AlwaysMatch.h"
 #include "shared/RefObj.h"
 #include "shared/VarType.h"
+#include "TESObjectREFR.h"
+#include "BSTEventSource.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1412c8bb0
 namespace ns_GameScript_Internal_LatentAnimationCallback_Send {
@@ -289,11 +294,6 @@ public:
     static TESForm* GetFormByNumericID(unsigned int formID);
 };
 
-class TESObjectREFR
-{
-public:
-    void** vftable;
-};
 
 class AnimationEventArguments
 {
@@ -465,7 +465,6 @@ class BSTThreadScrapFunction : public std::function<F>
 template <class T>
 class BSScrapArray;
 
-class TESObjectREFR;
 
 namespace BSScript
 {
@@ -511,29 +510,9 @@ class BSTArray : public Allocator, public BSTArrayBase
 {
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*> pSinksA;
-    BSTArray<BSTEventSink<Event>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 
-template <class T> struct BSTSingletonSDMOpStaticBuffer {};
-template <class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
-template <class T, template <class> class Storage>
-struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Storage<T> > > {};
 
 struct InputEnableLayerDestroyedEvent;
 struct PositionPlayerEvent;
@@ -1635,7 +1614,6 @@ struct MemoryContextTracker {
     }
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 
 template<class Key>
 struct BSTScatterTableDefaultHashPolicy {};
@@ -1647,8 +1625,6 @@ struct BSTScatterTableEntry {
     BSTScatterTableEntry* pNext;
 };
 
-template<class Entry>
-struct BSTScatterTableHeapAllocator {};
 
 template<class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int InitialSize>
 struct BSTScatterTableTraits {};
@@ -1924,7 +1900,6 @@ struct MemoryContextTracker {
     }
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 
 template<class Key>
 struct BSTScatterTableDefaultHashPolicy {};
@@ -1936,8 +1911,6 @@ struct BSTScatterTableEntry {
     BSTScatterTableEntry* pNext;
 };
 
-template<class Entry>
-struct BSTScatterTableHeapAllocator {};
 
 template<class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int InitialSize>
 struct BSTScatterTableTraits {};
@@ -2212,15 +2185,7 @@ public:
     long uiRefCount;
 };
 
-template <class E>
-class BSTEventSource;
 
-template <class E>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual int ProcessEvent(const E& aEvent, BSTEventSource<E>* apSource) = 0;
-};
 
 struct BSAnimationGraphEvent;
 
@@ -2228,18 +2193,6 @@ namespace BSScript {
 class Object;
 }
 
-struct BSTScatterTableDefaultKVStorage {
-    template <class E>
-    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
-    template <class E>
-    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
-    template <class E, class K, class V>
-    static void Construct(E& entry, const K& key, const V& value)
-    {
-        entry.first = key;
-        entry.second = value;
-    }
-};
 
 template <class K, class V, class Storage>
 struct BSTScatterTableEntry {
@@ -2855,12 +2808,6 @@ public:
     virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>& arspManager) const;
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-
-    uint32_t uiRefCount;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>,
                       public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>,

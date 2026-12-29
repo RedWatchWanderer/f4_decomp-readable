@@ -36,6 +36,7 @@
 #include "shared/RefStub.h"
 #include "shared/SortedRange.h"
 #include "shared/bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor.h"
+#include "shared/DynamicMemoryManagementPol.h"
 
 // @f4 0x1425c3fb0
 namespace ns_BSPlatform_BSCreationClubManager_dtor {
@@ -138,7 +139,6 @@ extern bool BSPlatform_BSBethesdaPlatform_AddRequest(void* platform, uint64_t re
 extern void BSPlatform_BSBNetLogger_SubmitRequestForLogging(uint64_t reqId, const char* name);
 extern void bnet_impl_Observer_Release(void* op);
 
-class DynamicMemoryManagementPol;
 
 template <class T, int N, class Alloc>
 class BSStringT {
@@ -151,11 +151,6 @@ public:
     BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
 };
 
-template <class T, class Alloc = BSTArrayHeapAllocator>
-class BSTArray : public Alloc, public BSTArrayBase {
-public:
-    BSTArray() : Alloc(), BSTArrayBase() {}
-};
 
 namespace bnet {
 
@@ -977,7 +972,6 @@ public:
 
 }
 
-class DynamicMemoryManagementPol;
 
 template <class T, int N, class Policy>
 class BSStringT;
@@ -7521,17 +7515,11 @@ void std_Func_class_Do_alloc_lambda_5168267b(CallbackOwner* owner, const Callbac
 
 // @f4 0x1425cf110
 namespace ns_std_Func_class_Do_alloc_lambda_5e1d7808 {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
-struct CallbackCapture
-{
-    void* receiver;
-    void* context;
-};
 
 struct CallbackImplementation
 {
@@ -7670,15 +7658,11 @@ void std_Func_class_Do_alloc_lambda_e3889e3f(CallbackOwner* owner, const Callbac
 
 // @f4 0x1425cf4b0
 namespace ns_std_Func_class_Do_alloc_lambda_f0b55f18 {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
-template <class T, class Allocator>
-class BSTArray;
-class BSTArrayHeapAllocator;
 
 namespace BSPlatform {
 enum BNetResult;
@@ -7974,7 +7958,6 @@ void CreationCallbackFunction::std_Func_class_Reset_lambda_72b2a867(const Creati
 
 // @f4 0x1425cfa80
 namespace ns_std_Func_class_Reset_lambda_ac270bf7 {
-struct MemoryManager;
 struct ContentRequest;
 struct ResultReceiver;
 struct RequestContext;
@@ -8470,8 +8453,6 @@ namespace ns_BSPlatform_BSAsyncRequest_ctor_uint {
 
 extern "C" __declspec(dllimport) __int64 __cdecl _Xtime_get_ticks();
 
-template <class T, class Allocator>
-class BSTArray;
 
 class BSFixedString
 {
@@ -9509,13 +9490,6 @@ template class BSTArray<bnet::VCCS::Fulfillment::EntitlementId, BSTArrayHeapAllo
 
 // @f4 0x1425d3730
 namespace ns_bnet_Callback_dtor_Balance {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -9532,13 +9506,6 @@ Callback::~Callback() {
 
 // @f4 0x1425d3780
 namespace ns_bnet_Callback_dtor_Catalog {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -9555,13 +9522,6 @@ Callback::~Callback() {
 
 // @f4 0x1425d37d0
 namespace ns_bnet_Callback_dtor_PurchaseResult {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -9592,13 +9552,6 @@ void bnet_CallbackBind_dtor_BSCreationClubManager(void* self)
 
 // @f4 0x1425d3830
 namespace ns_bnet_CallbackBind_dtor_UniquePtr_FixedVector_UgcContent_25_1_HttpResponseInfo_BSPlatform_BSCreationClubManager {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -9615,13 +9568,6 @@ Callback::~Callback() {
 
 // @f4 0x1425d3880
 namespace ns_bnet_CallbackBind_dtor_Balance {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -9638,13 +9584,6 @@ Callback::~Callback() {
 
 // @f4 0x1425d38d0
 namespace ns_bnet_CallbackBind_dtor_Catalog {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -9661,13 +9600,6 @@ Callback::~Callback() {
 
 // @f4 0x1425d3920
 namespace ns_bnet_CallbackBind_dtor_Wallet_PurchaseResult {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -9684,13 +9616,6 @@ Callback::~Callback() {
 
 // @f4 0x1425d3970
 namespace ns_bnet_CallbackBind_dtor_UgcContent_BSCreationClubManager {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -9707,13 +9632,6 @@ Callback::~Callback() {
 
 // @f4 0x1425d39c0
 namespace ns_bnet_CallbackBind_dtor_UgcCreationResult_BSCreationClubManager {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -9730,13 +9648,6 @@ Callback::~Callback() {
 
 // @f4 0x1425d3a10
 namespace ns_bnet_CallbackBind_dtor_UgcListCategoriesResult_BSCreationClubManager {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -9753,13 +9664,6 @@ Callback::~Callback() {
 
 // @f4 0x1425d3a60
 namespace ns_bnet_CallbackBind_dtor_UgcPagedContentListResult_BSCreationClubManager {
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback();
@@ -10529,7 +10433,6 @@ void Function::std_Func_class_operator_call_BSPlatform_int(uint32_t a, void* b, 
 
 // @f4 0x1425d4570
 namespace ns_BSPlatform_BSAsyncRequest_scalar_deleting_dtor_BSTArray {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -10797,13 +10700,6 @@ extern "C" {
     void MemoryManager_Deallocate(void* mgr, void* p, int zero);
 }
 
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback() {
@@ -10836,13 +10732,6 @@ extern "C" {
     void MemoryManager_Deallocate(void* mgr, void* p, int zero);
 }
 
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback() {
@@ -10875,13 +10764,6 @@ extern "C" {
     void MemoryManager_Deallocate(void* mgr, void* p, int zero);
 }
 
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback() {
@@ -10914,13 +10796,6 @@ extern "C" {
     void MemoryManager_Deallocate(void* mgr, void* p, int zero);
 }
 
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback() {
@@ -10953,13 +10828,6 @@ extern "C" {
     void MemoryManager_Deallocate(void* mgr, void* p, int zero);
 }
 
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback() {
@@ -10992,13 +10860,6 @@ extern "C" {
     void MemoryManager_Deallocate(void* mgr, void* p, int zero);
 }
 
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback() {
@@ -11031,13 +10892,6 @@ extern "C" {
     void MemoryManager_Deallocate(void* mgr, void* p, int zero);
 }
 
-struct CallbackBase {
-    char unk08[0x10];
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    virtual ~CallbackBase() {}
-};
 
 struct Callback : public CallbackBase {
     virtual ~Callback() {
@@ -11737,7 +11591,6 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_fe01bf3e(void** self, uint32_t f
 
 // @f4 0x1425d5510
 namespace ns_BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_Add_BSCreationClubManager {
-class DynamicMemoryManagementPol;
 template <class T, int N, class Policy>
 class BSStringT {
     T* pString;
@@ -11800,11 +11653,6 @@ struct HeapFunctor {
     BSTArrayHeapAllocator* allocator;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    unsigned int Add(T&& amValue);
-};
 
 unsigned int BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_Add_BSCreationClubManager(BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator>* array, BSPlatform::BSCreation&& amValue)
 {
@@ -12089,25 +11937,6 @@ extern "C" {
     bool bnet_impl_OnAssertFail(const char* cond, const char* file, const char* func, int line);
 }
 
-struct CallbackMove {
-    void* m_ctx;
-    void (*m_fn)(void*);
-
-    CallbackMove() : m_ctx(0), m_fn(0) {}
-    void Take(void*& ctx, void (*&fn)(void*)) {
-        void (*tmp_fn)(void*) = fn;
-        fn = 0;
-        m_fn = tmp_fn;
-        void* tmp_ctx = ctx;
-        ctx = 0;
-        m_ctx = tmp_ctx;
-    }
-    ~CallbackMove() {
-        if (m_fn) {
-            m_fn(0);
-        }
-    }
-};
 
 struct CallbackBind {
     void* vftable;

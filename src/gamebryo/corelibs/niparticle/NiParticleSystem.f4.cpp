@@ -7,6 +7,11 @@
 #include "BSFixedString.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
+#include "NiRefObject.h"
+#include "NiPointer.h"
+#include "NiObjectNET.h"
+#include "NiTransform.h"
+#include "NiAVObject.h"
 
 // @f4 0x141c56f90
 namespace ns_NiParticleSystem_CopyMembers {
@@ -427,83 +432,13 @@ class NiTimeController;
 class NiExtraDataContainer;
 class NiCollisionObject;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf(); // inferred name
-    long uiRefCount;
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    long DecRefCount()
-    {
-        long count = _InterlockedDecrement(&uiRefCount);
-        if (!count)
-            DeleteSelf();
-        return count;
-    }
-};
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(const NiPointer& rhs) { return *this = rhs.m_pObject; }
-    NiPointer(T* p) : m_pObject(p) { if (p) p->IncRefCount(); }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-private:
-    T* m_pObject;
-};
 class NiRTTI;
 class BSGeometry;
 class NiSwitchNode;
 class BSFadeNode;
 
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString name;
-    NiPointer<NiTimeController> controllers;
-    NiExtraDataContainer* extraData;
-};
 
 
-struct NiTransform
-{
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiPointer<NiCollisionObject> m_spCollisionObject;
-    uint64_t m_uFlags;
-    uint64_t uiUserData;
-    float fFadeAmount;
-    unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel, ucPreviousMeshLODLevel;
-};
 
 class BSGeometry : public NiAVObject
 {

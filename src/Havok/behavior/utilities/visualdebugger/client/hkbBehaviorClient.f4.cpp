@@ -6,6 +6,7 @@
 #include <xmmintrin.h>
 #include <new>
 #include "shared/hkbVariableValue.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x141f437c0
 namespace ns_hkbClientCharacterState_ctor_uint64 {
@@ -16,14 +17,6 @@ extern "C" unsigned long hkMemoryRouter_s_memoryRouter;
 extern "C" __m128 g_vectorfConstants_32_m128_f32_0;
 extern "C" __m128 g_vectorfConstants_3_m128_f32_0;
 
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-    virtual void* bufAlloc(int& reqNumBytesInOut) = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 struct hkMemoryRouter {
     unsigned char m_fields[0x58];
@@ -33,33 +26,9 @@ struct hkMemoryRouter {
     }
 };
 
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject {
-public:
-    short m_referenceCount;
-    unsigned short m_memSizeAndFlags;
 
-    __forceinline hkReferencedObject() : m_referenceCount(1), m_memSizeAndFlags(0xffff) {}
-};
 
-class hkStringPtr {
-public:
-    const char* m_stringAndFlag;
-    hkStringPtr();
-};
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    hkArray() : m_data(0), m_size(0), m_capacityAndFlags((int)0x80000000) {}
-};
 
 struct hkbClientSub16 {
     void* m_ptr;
@@ -123,7 +92,6 @@ namespace ns_hkbClientCharacterState_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141f43940 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-class hkFinishLoadedObjectFlag { public: int unk00; };
 
 class hkReferencedObject
 {
@@ -133,14 +101,6 @@ public:
     uint8_t pad08[0x8];
 };
 
-class hkStringPtr
-{
-public:
-    hkStringPtr(hkFinishLoadedObjectFlag);
-    ~hkStringPtr();
-
-    uint8_t data[0x8];
-};
 
 class hkbClientCharacterState : public hkReferencedObject
 {
@@ -184,14 +144,6 @@ extern "C" {
     extern char hkContainerHeapAllocator_s_alloc[];
 }
 
-class hkMemoryAllocator {
-public:
-    virtual void f00();
-    virtual void f08();
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 class hkMemoryRouter {
 public:
@@ -214,53 +166,8 @@ public:
     virtual ~hkBaseObject() {}
 };
 
-class hkReferencedObject : public hkBaseObject {
-public:
-    virtual void vfn08();
-    virtual void vfn10();
-    virtual void deleteThis() const;
 
-    union {
-        long m_refCountAndSize;
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-    };
 
-    __forceinline void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long oldVal;
-            long nextVal;
-            do {
-                oldVal = m_refCountAndSize;
-                nextVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xFFFF);
-            } while (_InterlockedCompareExchange(const_cast<long*>(&m_refCountAndSize), nextVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(nextVal) == 0) {
-                deleteThis();
-            }
-        }
-    }
-};
-
-template <class T>
-class hkRefPtr {
-public:
-    T* m_pntr;
-
-    __forceinline ~hkRefPtr() {
-        if (m_pntr) {
-            m_pntr->removeReference();
-        }
-        m_pntr = 0;
-    }
-};
-
-class hkStringPtr {
-public:
-    const char* m_stringAndFlag;
-    ~hkStringPtr();
-};
 
 template <class T>
 struct hkPodArray {
@@ -300,16 +207,7 @@ struct hkObjectArray {
     }
 };
 
-template <class KEY>
-struct hkMapOperations {};
 
-template <class KEY, class VAL, class OPS>
-class hkMapBase {
-public:
-    ~hkMapBase();
-    void clearAndDeallocate(hkMemoryAllocator& alloc);
-    uint8_t m_storage[0x10];
-};
 
 template <class KEY, class VAL, class OPS, class ALLOC>
 class hkMap : public hkMapBase<KEY, VAL, OPS> {
@@ -328,9 +226,6 @@ class hkbBehaviorGraphData : public hkReferencedObject {};
 class hkbBehaviorGraphInternalState : public hkReferencedObject {};
 class hkaSkeleton : public hkReferencedObject {};
 
-struct __declspec(align(16)) hkQsTransformf {
-    float m_data[12];
-};
 
 // src: PC_PDB_2019 0x141f439b0
 class hkbClientCharacterState : public hkReferencedObject {
@@ -370,14 +265,6 @@ hkbClientCharacterState::~hkbClientCharacterState() {
 namespace ns_hkbBehaviorClient_dtor {
 // src: PC_PDB_2019 0x141f43e30
 
-class hkMemoryAllocator {
-public:
-    virtual void f00();
-    virtual void f08();
-    virtual void f10();
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 extern "C" char hkContainerHeapAllocator_s_alloc[];
 
@@ -392,46 +279,7 @@ public:
     virtual ~hkBaseObject() {}
 };
 
-class hkReferencedObject : public hkBaseObject {
-public:
-    virtual void vfn08();
-    virtual void vfn10();
-    virtual void deleteThis() const;
 
-    union {
-        long m_refCountAndSize;
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-    };
-
-    __forceinline void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long oldVal;
-            long nextVal;
-            do {
-                oldVal = m_refCountAndSize;
-                nextVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xFFFF);
-            } while (_InterlockedCompareExchange(const_cast<long*>(&m_refCountAndSize), nextVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(nextVal) == 0) {
-                deleteThis();
-            }
-        }
-    }
-};
-
-template <class T>
-struct hkRefPtr {
-    T* m_pntr;
-
-    __forceinline ~hkRefPtr() {
-        if (m_pntr) {
-            m_pntr->removeReference();
-        }
-        m_pntr = 0;
-    }
-};
 
 template <class T>
 struct hkPodArray {
@@ -471,7 +319,6 @@ struct hkObjArray {
     }
 };
 
-struct hkStringMapOperations {};
 
 template <class Ops, class Alloc>
 class hkCachedHashMap {
@@ -505,29 +352,8 @@ namespace ns_hkbBehaviorClient_setVariableValueWord {
 // hkbBehaviorClient::setVariableValueWord: sends a "set word variable" command for one character.
 // src: symbol map (?setVariableValueWord@hkbBehaviorClient@@QEAAX_KPEBDAEBVhkbVariableValue@@W4VariableType@hkbVariableInfo@@@Z)
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    hkReferencedObject() : m_memSizeAndRefCount(0xffff0001) {}
 
-    uint32_t m_memSizeAndRefCount;
-};
-
-class hkStringPtr
-{
-public:
-    hkStringPtr();
-    ~hkStringPtr();
-    hkStringPtr& operator=(const char* s);
-
-    const char* m_stringAndFlag;
-};
 
 struct hkbVariableInfo
 {
@@ -537,14 +363,6 @@ struct hkbVariableInfo
     };
 };
 
-template <typename ENUM, typename STORAGE>
-class hkEnum
-{
-public:
-    void operator=(ENUM e) { m_storage = (STORAGE)e; }
-
-    STORAGE m_storage;
-};
 
 __declspec(align(16)) struct hkVector4f
 {
@@ -595,31 +413,13 @@ void hkbBehaviorClient::setVariableValueWord(unsigned __int64 characterId, const
 
 // @f4 0x141f44440
 namespace ns_hkbBehaviorClient_setVariableValueQuadForAll {
-class hkReferencedObject {
-public:
-    virtual void Reserved() {}
 
-    uint32_t m_memSizeAndRefCount;
-};
-
-class hkVector4f {
-public:
-    __m128 m_quad;
-};
 
 class hkbVariableInfo {
 public:
     enum VariableType {};
 };
 
-class hkStringPtr {
-public:
-    hkStringPtr();
-    ~hkStringPtr();
-    hkStringPtr& operator=(char const* string);
-
-    uintptr_t m_stringAndFlags;
-};
 
 class hkbSetWordVariableCommand {
 public:
@@ -662,22 +462,13 @@ void hkbBehaviorClient::setVariableValueQuadForAll(char const* variableName, hkV
 namespace ns_hkbBehaviorClient_updateCameraVariables {
 // src: PC_PDB_2019 0x141f444e0
 
-struct hkContainerHeapAllocator {};
 class hkMemoryAllocator {};
 
 extern "C" {
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 }
 
-class hkStringPtr {
-public:
-    const char* m_string;
-};
 
-class hkVector4f {
-public:
-    float m_values[4];
-};
 
 template <class T>
 class hkArrayBase {
@@ -817,11 +608,6 @@ void hkbBehaviorClient::setBehavior(hkUint64 characterId,
 
 // @f4 0x141f45200
 namespace ns_hkbBehaviorClient_aiControlPathTo {
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
 class hkReferencedObject
 {
@@ -1165,73 +951,14 @@ namespace ns_hkbBehaviorClient_handleEventRaisedInfo {
 
 typedef unsigned long long hkUint64;
 
-// src: Havok (class name)
-class hkBool {
-public:
-    operator bool() const { return m_bool != 0; }
 
-private:
-    char m_bool;
-};
 
 // src: Havok (class name)
-class hkStringPtr {
-public:
-    enum {
-        OWNED_FLAG = 0x1  // src: Havok
-    };
 
-    const char* cString() const
-    {
-        return reinterpret_cast<const char*>(reinterpret_cast<uintptr_t>(m_stringAndFlag) & ~uintptr_t(OWNED_FLAG));
-    }
 
-    const char* m_stringAndFlag;  // src: Havok
-};
 
-// src: Havok (class name)
-struct hkContainerHeapAllocator;
 
-// src: Havok (class name)
-template <class T, class Allocator>
-class hkArray {
-public:
-    int getSize() const { return m_size; }
-    T& operator[](int i) const { return m_data[i]; }
 
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// src: Havok (class name)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-
-    uint16_t m_memSizeAndFlags;  // src: Havok SDK
-    int16_t m_referenceCount;    // src: Havok SDK
-};
-
-class hkStreamWriter;
-
-// src: PC_PDB_2019 (class name)
-class hkOstream : public hkReferencedObject {
-public:
-    // src: PC_PDB_2019 0x14174d030
-    hkOstream& operator<<(const char* str);
-
-    hkStreamWriter* m_writer;  // src: Havok SDK
-};
-
-// src: PC_PDB_2019 (class name)
-class hkErrStream : public hkOstream {
-public:
-    // src: PC_PDB_2019 0x1416de070
-    hkErrStream(void* buffer, int bufferSize);
-    // src: PC_PDB_2019 0x1416de130
-    virtual ~hkErrStream();
-};
 
 int hkError_messageWarning(int id, const char* description, const char* file, int line);
 
@@ -1864,14 +1591,7 @@ namespace ns_hkArrayBase_hkStringPtr_append {
 // hkArrayBase<hkStringPtr>::_append: grows the capacity (at least doubling) when needed, copy-constructs the given
 // strings after the existing ones and sets the size.
 
-class hkMemoryAllocator;
 
-struct hkResult
-{
-    hkResult() {}
-
-    int m_enum;
-};
 
 struct hkArrayUtil
 {
@@ -1885,13 +1605,6 @@ struct hkArrayUtil
     }
 };
 
-class hkStringPtr
-{
-public:
-    hkStringPtr(const hkStringPtr& strRef);
-
-    const char* m_stringAndFlag;
-};
 
 template <class T>
 class hkArrayBase

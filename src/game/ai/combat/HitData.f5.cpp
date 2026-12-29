@@ -22,6 +22,12 @@
 #include "BSIntrusiveRefCounted.h"
 #include "hkPlanarPrelude.h"
 #include "shared/BGSEquipIndex.h"
+#include "TESForm.h"
+#include "shared/HandleManager.h"
+#include "shared/TESObjectWEAP.h"
+#include "shared/BGSObjectInstanceT.h"
+#include "BSTArray_inst.h"
+#include "BSTArray.h"
 
 // @f4 0x140fbe300
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -582,16 +588,13 @@ namespace ns_HitData_SetTargetedLimb {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 
-class TESForm;
 class BGSBodyPart;
 class BGSBodyPartData;
 class NiAVObject;
 class NiNode;
 class AIProcess;
 class VATSCommand;
-class HandleManager;
 class TBO_InstanceData;
-class TESObjectWEAP;
 class bhkNPCollisionObject;
 
 namespace BGSBodyPartDefs
@@ -603,90 +606,6 @@ namespace BGSBodyPartDefs
     };
 }
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void unknownVirtual008();
-    virtual void unknownVirtual010();
-    virtual void unknownVirtual018();
-    virtual void unknownVirtual020();
-    virtual void unknownVirtual028();
-    virtual void unknownVirtual030();
-    virtual void unknownVirtual038();
-    virtual void unknownVirtual040();
-    virtual void unknownVirtual048();
-    virtual void unknownVirtual050();
-    virtual void unknownVirtual058();
-    virtual void unknownVirtual060();
-    virtual void unknownVirtual068();
-    virtual void unknownVirtual070();
-    virtual void unknownVirtual078();
-    virtual void unknownVirtual080();
-    virtual void unknownVirtual088();
-    virtual void unknownVirtual090();
-    virtual void unknownVirtual098();
-    virtual void unknownVirtual0a0();
-    virtual void unknownVirtual0a8();
-    virtual void unknownVirtual0b0();
-    virtual void unknownVirtual0b8();
-    virtual void unknownVirtual0c0();
-    virtual void unknownVirtual0c8();
-    virtual void unknownVirtual0d0();
-    virtual void unknownVirtual0d8();
-    virtual void unknownVirtual0e0();
-    virtual void unknownVirtual0e8();
-    virtual void unknownVirtual0f0();
-    virtual void unknownVirtual0f8();
-    virtual void unknownVirtual100();
-    virtual void unknownVirtual108();
-    virtual void unknownVirtual110();
-    virtual void unknownVirtual118();
-    virtual void unknownVirtual120();
-    virtual void unknownVirtual128();
-    virtual void unknownVirtual130();
-    virtual void unknownVirtual138();
-    virtual void unknownVirtual140();
-    virtual void unknownVirtual148();
-    virtual void unknownVirtual150();
-    virtual void unknownVirtual158();
-    virtual void unknownVirtual160();
-    virtual void unknownVirtual168();
-    virtual void unknownVirtual170();
-    virtual void unknownVirtual178();
-    virtual void unknownVirtual180();
-    virtual void unknownVirtual188();
-    virtual void unknownVirtual190();
-    virtual void unknownVirtual198();
-    virtual void unknownVirtual1a0();
-    virtual void unknownVirtual1a8();
-    virtual void unknownVirtual1b0();
-    virtual void unknownVirtual1b8();
-    virtual void unknownVirtual1c0();
-    virtual void unknownVirtual1c8();
-    virtual void unknownVirtual1d0();
-    virtual void unknownVirtual1d8();
-    virtual void unknownVirtual1e0();
-    virtual void unknownVirtual1e8();
-    virtual void unknownVirtual1f0();
-    virtual void unknownVirtual1f8();
-    virtual void unknownVirtual200();
-    virtual void unknownVirtual208();
-    virtual void unknownVirtual210();
-    virtual void unknownVirtual218();
-    virtual void unknownVirtual220();
-    virtual void unknownVirtual228();
-    virtual void unknownVirtual230();
-    virtual void unknownVirtual238();
-    virtual void unknownVirtual240();
-    virtual void unknownVirtual248();
-    uint64_t unk08;   // 0x8
-    uint64_t unk10;   // 0x10
-    uint16_t unk18;   // 0x18
-    unsigned char cFormType;   // 0x1a
-    uint8_t unk1b;   // 0x1b
-    uint32_t unk1c;   // 0x1c
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -1221,10 +1140,6 @@ public:
     TBO_InstanceData *pInstanceData;   // 0x8
 };
 
-template<class T>
-class BGSObjectInstanceT : public BGSObjectInstance
-{
-};
 
 class DamageImpactData
 {
@@ -1330,8 +1245,6 @@ namespace BSRandom
 }
 
 template<class TTupleKey, class TTupleValue> struct BSTTuple;
-template<class TArrayElement, class TArrayAllocator> class BSTArray;
-class BSTArrayHeapAllocator;
 class BGSTypedFormValuePair
 {
 public:

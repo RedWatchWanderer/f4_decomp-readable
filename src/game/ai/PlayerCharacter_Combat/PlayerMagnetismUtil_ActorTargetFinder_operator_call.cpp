@@ -7,6 +7,21 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "BSPointerHandle.h"
+#include "ActorState.h"
+#include "BSTArray_inst.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "BSPathingLocation.h"
+#include "shared/CombatObjectBase.h"
+#include "shared/CombatPathController.h"
+#include "shared/HandleManager.h"
+#include "BSIntrusiveRefCounted.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BGSObjectInstance.h"
+#include "BSFixedString.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/BGSObjectInstanceT.h"
+#include "shared/BSStaticStringT.h"
+#include "shared/NiTFlags.h"
 
 class TESObjectREFR;
 
@@ -74,45 +89,6 @@ enum ACTOR_LIFE_STATE
     ACTOR_LIFE_STATE_RESTRAINED = 6
 };
 
-// src: PDB layout of ActorState (size 0x10); slots 35 to 37 named from Actor's overrides
-class ActorState : public IMovementState
-{
-public:
-    virtual ~ActorState();
-    virtual bool SetWeaponMagicDrawn(bool abTF);
-    virtual bool SetWeaponState(WEAPON_STATE aeState);
-protected:
-    virtual bool DoSetSitSleepState(SIT_SLEEP_STATE aeState);
-    virtual SIT_SLEEP_STATE DoGetSitSleepState() const;
-    virtual bool SetInIronSightsImpl(bool abSighted);
-    virtual void SetReloadingImpl(bool __formal);
-public:
-    SIT_SLEEP_STATE GetSitSleepState() const { return DoGetSitSleepState(); }
-    ACTOR_LIFE_STATE GetLifeState() const { return static_cast<ACTOR_LIFE_STATE>(nLifeState); }
-
-    unsigned int nMoveMode : 14;
-    unsigned int nFlyState : 3;
-    unsigned int nLifeState : 4;
-    unsigned int nKnockState : 4;
-    unsigned int nMeleeAttackState : 3;
-    unsigned int bTalkingToPlayer : 1;
-    unsigned int bForceRun : 1;
-    unsigned int bForceSneak : 1;
-    unsigned int bHeadTracking : 1;
-    unsigned int bReanimating : 1;
-    unsigned int nWeaponState : 3;
-    unsigned int bWantBlocking : 1;
-    unsigned int bFlightBlocked : 1;
-    unsigned int nRecoil : 2;
-    unsigned int bAllowFlying : 1;
-    unsigned int bStaggered : 1;
-    unsigned int bInWrongProcessLevel : 1;
-    unsigned int nStance : 3;
-    unsigned int nGunState : 4;
-    unsigned int nInteractingState : 2;
-    unsigned int bHeadTrackRotation : 1;
-    unsigned int bInSyncAnim : 1;
-};
 
 // src: PDB 1.10.155 (the members at their offsets, the size, 0x18)
 class BGSWorldLocation
@@ -125,7 +101,6 @@ public:
 };
 
 // src: PDB 1.10.155 (Clear, DestructItems of the scrap-allocated array; its destructor frees the buffer)
-template <class TElement, class TAllocator> class BSTArray;
 
 template <class TElement> class BSTArray<TElement, BSScrapArrayAllocator> : public BSScrapArrayAllocator, public BSTArrayBase
 {
@@ -168,31 +143,17 @@ class BGSInventoryList;
 // and template arguments of the stand-in types; template parameter names (T0, T1, T2, T3) are ours; bytes no
 // member names are gaps named by their offset)
 class BGSLoadGameBuffer;
-class BGSSaveGameBuffer;
 class BSNavmeshInfo;
-class BSPathingLocation;
 class CombatAimController;
 class CombatCoverLocation;
 class CombatCoverSearchResult;
 class CombatNavmeshSearch;
 class CombatObject;
-class CombatObjectBase;
 class CombatObjectSaveLoadManager;
-class CombatPathController;
 class CombatSuppressiveFireBehavior;
-class HandleManager;
 template <class T0> class CombatFlagsT;
-template <class T0, class T1> class BSTArray;
 
 #include "NiPointer.h"
-// src: PDB 1.10.155 (member, IncRef and DecRef)
-struct BSIntrusiveRefCounted
-{
-    unsigned int IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
-
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155 (Acquire and Release with their parameters)
 template <class T>
@@ -272,11 +233,9 @@ class BGSAnimationSequencer;
 struct BGSBehaviorRootData;
 class BGSDecalGroup;
 class BGSDialogueBranch;
-class BGSEquipIndex;
 class BGSEquipSlot;
 class BGSKeyword;
 class BGSLocation;
-class BGSObjectInstance;
 class BGSOutfit;
 class BGSScene;
 enum BIPED_OBJECT;
@@ -286,10 +245,7 @@ class BSAnimationGraphManager;
 struct BSAnimationUpdateData;
 enum BSEventNotifyControl;
 class BSFaceGenNiNode;
-class BSFixedString;
 struct BSMovementDataChangedEvent;
-class BSPathingLocation;
-class BSPathingRequest;
 struct BSSubGraphActivationUpdate;
 class BSTransformDeltaEvent;
 class BShkbAnimationGraph;
@@ -300,22 +256,17 @@ class CombatGroup;
 class DialogueResponse;
 class Explosion;
 class ExtraDataList;
-class HandleManager;
 class IMovementParameters;
 class INISettingCollection;
 enum IO_TASK_PRIORITY;
 enum ITEM_REMOVE_REASON;
 class MagicCaster;
 class MagicItem;
-class MagicTarget;
 class MovementControllerNPC;
 class MovementMessageActorCollision;
 class MovementMessageNewPath;
 class MovementMessageUpdateRequestImmediate;
 class NiNode;
-class NiPoint3;
-class NiPoint3A;
-class NiTransform;
 enum POWER_ATTACK_TYPE;
 class PackageLocation;
 class PerkEntryVisitor;
@@ -372,13 +323,10 @@ namespace PerkValueEvents
     struct PerkEntryUpdatedEvent;
     struct PerkValueChangedEvent;
 }
-template <class T0> class BGSObjectInstanceT;
 template <class T0, class T1> class BSPointerHandle;
 template <class T0, class T1> class BSPointerHandleManagerInterface;
 template <class T0> class BSPointerHandleSmartPointer;
 template <class T0> class BSScrapArray;
-template <int I0> class BSStaticStringT;
-template <class T0> class BSTEventSource;
 template <class T0, int I1> class BSTSmallArray;
 template <class T0, template <class> class T1> class BSTSmartPointer;
 template <class T0> struct BSTSmartPointerIntrusiveRefCount;
@@ -556,16 +504,6 @@ public:
     bool bPredestroyed;
 };
 
-// src: PDB 1.10.155 (the class template, from its instance NiTFlags<unsigned int, Actor> (the parameter names are ours), the constructors, members at their offsets, the size, 0x4)
-template <class T0, class T1>
-class NiTFlags
-{
-public:
-    NiTFlags();
-    NiTFlags(const T0&);
-
-    T0 Flags;
-};
 
 
 class BGSListForm;

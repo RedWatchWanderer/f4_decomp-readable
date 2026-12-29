@@ -12,6 +12,7 @@
 #include "shared/HandleOwner.h"
 #include "shared/Member38_Object.h"
 #include "shared/Scratch.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x142841790
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -1016,12 +1017,6 @@ struct BSMultiIndexTriShape;
 struct BSFadeNode;
 struct BSGeometry;
 
-struct NiColorA {
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 struct BSMultiIndexTriShape {
     char padding[0x1cc];

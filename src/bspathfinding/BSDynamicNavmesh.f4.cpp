@@ -33,6 +33,14 @@
 #include "shared/BSTArrayIteratorBase.h"
 #include "shared/BSTIteratorBase.h"
 #include "shared/TESChildCell.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/hknpThreadSafetyCheck.h"
+#include "BSTSingletonSDM.h"
+#include "shared/NavMeshInfo.h"
+#include "NiPointer.h"
+#include "shared/BSEventFlag.h"
+#include "shared/BSNavmeshEdgeExtraInfo.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
 
 // @f4 0x1424d75d0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -76,14 +84,6 @@ public:
     MEM_CONTEXT iOldMemContext;
 };
 
-// src: PDB 1.10.155 (base, IncRef and DecRef)
-struct BSIntrusiveRefCounted
-{
-    unsigned int IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
-
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155 (Acquire and Release with their parameter): the count is the object's reference-counted base
 template <class T>
@@ -165,23 +165,6 @@ protected:
     const T* pCurrent;
 };
 
-// src: PDB 1.10.155 (class template BSTArrayIterator: base, the pointer constructor, the destructor, the
-// dereference, the arrow and the increment)
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-public:
-    BSTArrayIterator(T* apItem) : BSTArrayConstIterator<T>(apItem) {}
-    ~BSTArrayIterator() {}
-
-    T& operator*() const { return const_cast<T&>(*pCurrent); }
-    T* operator->() const { return const_cast<T*>(pCurrent); }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-};
 
 // src: PDB 1.10.155 (class BSTArray over the kit's allocator and base: the constructor, the destructor, begin and end)
 template <class T, class TAllocator>
@@ -653,11 +636,6 @@ public:
 
 extern NavMeshObstacleManager* BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
 
-class hknpThreadSafetyCheck {
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 struct hknpReadScope {
     hknpReadScope(hknpThreadSafetyCheck& arCheck) : pCheck(&arCheck) { pCheck->acquireReadAccess(); }
@@ -1300,12 +1278,7 @@ public:
 };
 
 // src: PC_PDB_2019, singleton base and active precut set
-class BSTSingletonSDMOpStaticBuffer;
 
-template <class T, class Operations>
-class BSTSingletonSDM {
-    uintptr_t singletonState; // src: reasoned name, singleton base storage
-};
 
 class BSTScatterTableDefaultHashPolicy;
 
@@ -1983,10 +1956,6 @@ public:
     char data1f0[0x208 - 0x1f0];
 };
 
-class TESChildCell {
-public:
-    virtual void* GetChildCell() = 0;
-};
 class NavMesh : public TESForm, public TESChildCell, public BSNavmesh {
 public:
     virtual ~NavMesh();
@@ -2323,7 +2292,6 @@ template <class T>
 class BSScrapArray : public NavmeshArrayOps<T, BSScrapArrayAllocator> {};
 
 #define GetSaveParentCell GetParentCell
-class NavMeshInfo;
 class BSNavmeshInfo;
 class TESObjectCELL;
 class bhkWorld;
@@ -2345,10 +2313,6 @@ public:
   char gridAndPortals[0x208 - 0x40];
   void CreateGrid();
   BSNavmeshInfo *QNavmeshInfo() const;
-};
-class TESChildCell {
-public:
-  virtual void *GetChildCell() const = 0;
 };
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <class T,
@@ -2428,10 +2392,6 @@ public:
                       BSTSmartPointer<BSPathingCell> &aspRetCell);
 };
 extern Pathing *BSTSingletonSDMBase_pinstanceS_Pathing;
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-};
 class BSNavmeshObstacleCutter {
 public:
   char cuttingState[0x28];
@@ -2537,9 +2497,6 @@ inline int AddUnique(NavmeshArrayOps<T, Allocator> &arArray, const T &arItem) {
   return found;
 }
 
-struct BSEventFlag {
-  void *handle;
-};
 class BSThread {
 public:
   virtual ~BSThread();
@@ -2748,20 +2705,6 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the conversion and the dereference)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer();
-    NiPointer(T* apObject);
-    ~NiPointer();
-
-    operator T*() const;
-    T* operator->() const;
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (class template, member, the destructor, the comparison, the dereference and the increment)
 template <class T>
@@ -2784,23 +2727,6 @@ protected:
     const T* pCurrent;
 };
 
-// src: PDB 1.10.155 (class template BSTArrayIterator: base, the pointer constructor, the destructor, the
-// dereference, the arrow and the increment)
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-public:
-    BSTArrayIterator(T* apItem) : BSTArrayConstIterator<T>(apItem) {}
-    ~BSTArrayIterator() {}
-
-    T& operator*() const { return const_cast<T&>(*pCurrent); }
-    T* operator->() const;
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-};
 
 // src: PDB 1.10.155 (class BSTArray over the kit's allocator and base: the constructor, the destructor, begin and end)
 template <class T, class TAllocator>
@@ -2818,12 +2744,10 @@ public:
 };
 
 class BSPathingCell;
-class NavMeshInfo;
 class BSNavmeshObstacleData;
 class BSNavmeshObstacleUndoData;
 struct BSNavmeshClosedDoorInfo;
 class BSNavmeshCoverEdge;
-struct BSNavmeshEdgeExtraInfo;
 class BSNavmeshInfo;
 struct BSNavmeshTriangle;
 struct BSNavmeshTriangleDoorPortal;
@@ -2876,13 +2800,6 @@ public:
     BSTArray<BSNavmeshWaypoint, BSTArrayHeapAllocator> WaypointsA;
 };
 
-// src: PDB 1.10.155 (the destructor, virtual slot 1, the size, 0x8)
-class TESChildCell
-{
-public:
-    virtual ~TESChildCell();
-    virtual TESObjectCELL* GetSaveParentCell() const = 0;
-};
 
 // src: PDB 1.10.155 (bases, the destructor, the constructor, the overrides declared, the size, 0x230)
 class NavMesh : public TESForm, public TESChildCell, public BSNavmesh
@@ -2929,15 +2846,6 @@ public:
     unsigned char unknown008[0x48];
 };
 
-// src: PDB 1.10.155 (the constructor, the destructor, members at their offsets, the size, 0x8)
-class BSEventFlag
-{
-public:
-    BSEventFlag(bool abManual, bool abInitialState, const char* apName);
-    ~BSEventFlag();
-
-    void* hEvent;
-};
 
 namespace DynamicNavmesh
 {
@@ -3036,25 +2944,7 @@ namespace ns_DynamicNavmesh_BuildThread_ConnectExternalPortals {
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 
-template <class T>
-struct BSTArrayConstIterator {
-    explicit BSTArrayConstIterator(const T* current) : pCurrent(current) {}
-    ~BSTArrayConstIterator() {}
-    bool operator!=(const BSTArrayConstIterator& other) const { return pCurrent != other.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++() {
-        pCurrent += 1;
-        return *this;
-    }
 
-    const T* pCurrent;
-};
-
-template <class T>
-struct BSTArrayIterator : BSTArrayConstIterator<T> {
-    explicit BSTArrayIterator(T* current) : BSTArrayConstIterator<T>(current) {}
-    T& operator*() const { return *const_cast<T*>(this->pCurrent); }
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -3244,12 +3134,6 @@ class BSNavmeshObstacleData;
 
 extern BSReadWriteLock NavMeshArray_ArrayAccessLock;   // NavMeshArray::ArrayAccessLock
 
-// src: PDB 1.10.155
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
 // src: PDB 1.10.155
 class NavMeshArray {
@@ -3615,19 +3499,6 @@ namespace ns_BSTArray_AppendTo_BSNavmeshObstacleData {
 class BSNavmeshObstacleData : public NiRefObject {
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& arSource) : m_pObject(arSource.m_pObject)
-    {
-        T* pObject = arSource.m_pObject;
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-
-    T* m_pObject;
-};
 
 typedef NiPointer<BSNavmeshObstacleData> ObstaclePointer;
 
@@ -3847,7 +3718,6 @@ template void BSTArray<DynamicNavmesh::OperationRecord, BSTArrayHeapAllocator>::
 // @f4 0x1424e2080
 namespace ns_BSTArray_ConstructItems_OperationRecord {
 class BSNavmeshObstacleData;
-template<class T> class NiPointer { T* ptr; };
 
 class TESForm {
 public:
@@ -3884,10 +3754,6 @@ public:
     template<class P> void ConstructItems(unsigned aiStartIndex, unsigned aiCount, P aP0);
 };
 
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3(const NiPoint3& rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-};
 struct NiMatrix3 {
     __declspec(align(16)) float rows[3][4];
     NiMatrix3(const NiMatrix3& rhs) {

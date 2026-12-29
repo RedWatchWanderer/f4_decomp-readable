@@ -11,6 +11,12 @@
 #include "TESForm.h"
 #include "shared/BSTHashMapTraits.h"
 #include "shared/BSTScatterTableTraits.h"
+#include "BSFixedString.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "BSHandleRefObject.h"
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x1410a2e50
 namespace ns_CombatTargetSelectorStandard_SelectTarget {
@@ -249,7 +255,6 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 {
 };
 
-class BSFixedString;
 class CombatDelegateBase;
 template <class T, int N> class BSTSmallArray;
 class CombatBehaviorTree;
@@ -320,7 +325,6 @@ class CombatObject : public NiRefObject
 {
 };
 
-class BGSSaveGameBuffer;
 
 class CombatTargetSelector : public CombatObject
 {
@@ -631,7 +635,6 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 {
 };
 
-class BSFixedString;
 class CombatDelegateBase;
 template <class T, int N> class BSTSmallArray;
 class CombatBehaviorTree;
@@ -741,7 +744,6 @@ public:
     uint64_t uiUnknown28;  // meaning unknown
 };
 
-class BGSSaveGameBuffer;
 
 class CombatObjectBase : public NiRefObject
 {
@@ -1076,10 +1078,6 @@ public:
   }
   operator T *() const { return pObject; }
 };
-class AITimer {
-public:
-  float fStart, fEnd;
-};
 namespace BSRandom {
 int Int(int aMin, int aMax);
 }
@@ -1122,16 +1120,6 @@ ActorHandle CombatTargetSelectorRandom::PickRandomTarget() const {
 
 // @f4 0x1410a5040
 namespace ns_CombatTargetSelectorData_ctor {
-// Reference-counted object behind a pointer handle: the low 10 bits of the count are the references.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 class ActorValueInfo;
 
@@ -1193,19 +1181,6 @@ public:
     float GetDamagePerSecond(Actor* apTarget);
 };
 
-template<class T> class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template<unsigned int A, unsigned int B> class BSUntypedPointerHandle
 {
@@ -1220,7 +1195,6 @@ public:
     operator bool() const { return this->uiHandle != 0; }
 };
 
-class HandleManager;
 
 template<class T, class M> class BSPointerHandleManagerInterface
 {
@@ -1322,11 +1296,6 @@ public:
     ActorValueInfo* pHealth;   // 0xd8
 };
 
-template<class T> class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 extern Actor* TESObjectREFR_pPlayerRefr;
 extern SettingT<GameSettingCollection> fCombatTargetSelectorOptimalRangeMult;

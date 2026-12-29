@@ -4,6 +4,8 @@
 #include "NiPoint3.h"
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
+#include "TESForm.h"
+#include "shared/NiColor.h"
 
 // @f4 0x1404b2eb0
 namespace ns_BGSMaterialType_dtor {
@@ -43,24 +45,7 @@ public:
     char cNumAddons;               // 29
 };
 
-// src: PC_PDB_2019 (TESForm, reduced)
-class TESForm : public BaseFormComponent
-{
-public:
-    virtual ~TESForm();
 
-    void* pSourceFiles;            // 08
-    unsigned int iFormFlags;       // 10
-    unsigned int iFormID;          // 14
-    unsigned short sInGameFormFlags;   // 18
-    unsigned char cFormType;       // 1a
-};
-
-// src: PC_PDB_2019 (NiColor)
-struct NiColor
-{
-    float r, g, b;
-};
 
 class BGSImpactDataSet;
 

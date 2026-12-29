@@ -6,13 +6,13 @@
 #include <functional>
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140242160
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_PowerUtils_PowerGrid_GatherAndCachePowered {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-class TESObjectREFR;
 
 namespace BSContainer
 {
@@ -353,7 +353,6 @@ public:
     }
 };
 
-class TESObjectREFR;
 class TESFile;
 
 class TESForm

@@ -5,6 +5,11 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "Setting.h"
+#include "shared/BSPathingSolution.h"
+#include "BSPathingLocation.h"
+#include "TESObjectREFR.h"
+#include "BSPointerHandle.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x140f1ee00
 namespace ns_ActorMover_SetGoal_NiPoint3 {
@@ -304,7 +309,6 @@ public:
     void SetActorAvoidanceParametersNoActor();
 };
 
-class BSPathingSolution;
 
 // src: PC_PDB_2019 (BSPathing::MakeSimpleRequestFromPath)
 class BSPathing
@@ -922,24 +926,6 @@ public:
 class BSNavmeshInfo;
 class BSPathingCell;
 
-// src: PC_PDB_2019 (BSPathingLocation layout and operator=)
-class BSPathingLocation
-{
-public:
-    BSPathingLocation& operator=(const BSPathingLocation& arOther);
-
-    NiPoint3 Location;                                   // 0x00
-    const BSNavmeshInfo* pNavMesh;                       // 0x10
-    const void* pNavMeshes;                              // 0x18: const BSTArray<const BSNavmeshInfo*>*
-    BSTSmartPointer<BSPathingCell> spCell;               // 0x20
-    unsigned short usTriangle;                           // 0x28
-    unsigned char uiFlags;                               // 0x2a
-    unsigned char uiClientData;                          // 0x2b
-    unsigned int uiPad2C;
-
-    // bit 1 of the location flags
-    bool IsFlag1Set() const { return (uiFlags & 2u) > 0u; }
-};
 
 struct DistanceFromPointToPathInfo;
 
@@ -1013,7 +999,6 @@ bool ActorMover::ComputeDistanceFromPathAndGoal(const BSPathingLocation& arLocat
 
 // @f4 0x140f214a0
 namespace ns_ActorMover_GetNextTeleportDoorOnLoadedPath {
-class TESObjectREFR;
 
 template <unsigned int N, unsigned int I>
 class BSUntypedPointerHandle {
@@ -1021,13 +1006,6 @@ public:
     uint32_t uiHandle;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther);
-    BSPointerHandle& operator=(const BSPointerHandle& arOther) { this->uiHandle = arOther.uiHandle; return *this; }
-};
 
 struct BSTSmartPointerIntrusiveRefCount {};
 
@@ -1046,10 +1024,6 @@ public:
     T* pPtr;
 };
 
-class BSIntrusiveRefCounted {
-public:
-    volatile long refCount;
-};
 
 class PathingDoor {
 public:

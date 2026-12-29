@@ -16,6 +16,13 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/FormFactoryBase.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/HandleManager.h"
+#include "BSPointerHandle.h"
+#include "BSHandleRefObject.h"
+#include "TESObjectREFR.h"
+#include "NiPointer.h"
+#include "shared/TESCondition.h"
 
 // @f4 0x14061fa30
 namespace ns_TESTopicInfo_Load {
@@ -821,17 +828,6 @@ namespace ns_TESTopicInfo_GetForcedAlias {
 // src: RTTI (class key)
 class TESTopicInfo;
 
-// A lock that many readers or one writer can hold.  src: modding community (Buffout 4 PDB)
-class BSReadWriteLock {
-public:
-    // BSReadWriteLock::LockForRead  // src: modding community (Buffout 4 PDB)
-    void LockForRead();
-    // BSReadWriteLock::UnlockRead  // src: modding community (Buffout 4 PDB)
-    void UnlockRead();
-
-    uint32_t writerThread;
-    long lockCount;
-};
 
 // Holds a read lock for its lifetime.  src: modding community (Buffout 4 PDB)
 struct BSAutoReadLock {
@@ -916,17 +912,6 @@ namespace ns_TESTopicInfo_GetChallengeLevel {
 // src: RTTI (class key)
 class TESTopicInfo;
 
-// A lock that many readers or one writer can hold.  src: modding community (Buffout 4 PDB)
-class BSReadWriteLock {
-public:
-    // BSReadWriteLock::LockForRead  // src: modding community (Buffout 4 PDB)
-    void LockForRead();
-    // BSReadWriteLock::UnlockRead  // src: modding community (Buffout 4 PDB)
-    void UnlockRead();
-
-    uint32_t writerThread;
-    long lockCount;
-};
 
 // Holds a read lock for its lifetime.  src: modding community (Buffout 4 PDB)
 struct BSAutoReadLock {
@@ -1011,17 +996,6 @@ namespace ns_TESTopicInfo_GetSuccessLevel {
 // src: RTTI (class key)
 class TESTopicInfo;
 
-// A lock that many readers or one writer can hold.  src: modding community (Buffout 4 PDB)
-class BSReadWriteLock {
-public:
-    // BSReadWriteLock::LockForRead  // src: modding community (Buffout 4 PDB)
-    void LockForRead();
-    // BSReadWriteLock::UnlockRead  // src: modding community (Buffout 4 PDB)
-    void UnlockRead();
-
-    uint32_t writerThread;
-    long lockCount;
-};
 
 // Holds a read lock for its lifetime.  src: modding community (Buffout 4 PDB)
 struct BSAutoReadLock {
@@ -1103,16 +1077,7 @@ uint32_t TESTopicInfo::GetSuccessLevel() const
 
 // @f4 0x140621f00
 namespace ns_TESTopicInfo_GetPrompt {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
-template <class T> struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
 class BSFixedStringCS {
 public:
@@ -1211,17 +1176,6 @@ class TESNPC;
 // src: RTTI (class key)
 class TESTopicInfo;
 
-// A lock that many readers or one writer can hold.  src: modding community (Buffout 4 PDB)
-class BSReadWriteLock {
-public:
-    // BSReadWriteLock::LockForRead  // src: modding community (Buffout 4 PDB)
-    void LockForRead();
-    // BSReadWriteLock::UnlockRead  // src: modding community (Buffout 4 PDB)
-    void UnlockRead();
-
-    uint32_t writerThread;
-    long lockCount;
-};
 
 // Holds a read lock for its lifetime.  src: modding community (Buffout 4 PDB)
 struct BSAutoReadLock {
@@ -1306,17 +1260,6 @@ namespace ns_TESTopicInfo_GetGreetDistance {
 // src: RTTI (class key)
 class TESTopicInfo;
 
-// A lock that many readers or one writer can hold.  src: modding community (Buffout 4 PDB)
-class BSReadWriteLock {
-public:
-    // BSReadWriteLock::LockForRead  // src: modding community (Buffout 4 PDB)
-    void LockForRead();
-    // BSReadWriteLock::UnlockRead  // src: modding community (Buffout 4 PDB)
-    void UnlockRead();
-
-    uint32_t writerThread;
-    long lockCount;
-};
 
 // Holds a read lock for its lifetime.  src: modding community (Buffout 4 PDB)
 struct BSAutoReadLock {
@@ -1401,7 +1344,6 @@ namespace ns_TESTopicInfo_RunResult {
 class BGSScene;
 class TESTopic;
 class TESGlobal;
-class HandleManager;
 
 enum TOPIC_INFO_RESULT_SCRIPT
 {
@@ -1428,50 +1370,9 @@ public:
     uint32_t uiHandle;
 };
 
-template <class T, class HandleT = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public HandleT
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) : HandleT(arOther) {}
-};
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-        {
-            DeleteThis();
-        }
-    }
-};
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-        {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    operator T*() const
-    {
-        return m_pObject;
-    }
-
-    T* m_pObject;
-};
 
 template <class T, class HandleManagerT = HandleManager>
 class BSPointerHandleManagerInterface
@@ -1689,20 +1590,6 @@ BGSScene* TESTopicInfo::RunResult(
 
 // @f4 0x1406234f0
 namespace ns_TESTopicInfo_StartSceneOnEnd {
-// The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    // Form flag 0x20 marks a deleted form.
-    bool IsDeleted() const { return (formFlags >> 5) & 1; }
-
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -1774,10 +1661,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -1790,9 +1673,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -1854,11 +1734,6 @@ class TESConditionItem;
 class TESResponse;
 class BGSScene;
 
-// src: PC_PDB_2019 TESCondition
-class TESCondition {
-public:
-    TESConditionItem* pHead;
-};
 
 // src: PC_PDB_2019 TOPIC_INFO_DATA
 struct TOPIC_INFO_DATA {
@@ -1915,38 +1790,8 @@ namespace ns_TESTopicInfo_StartScene {
 class TESQuest;
 class TESObjectREFR;
 class BGSScenePhase;
-class HandleManager;
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&iRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long iRefCount;
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <int FREE_LIST_BITS, int AGE_SHIFT>
 class BSUntypedPointerHandle

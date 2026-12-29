@@ -7,13 +7,6 @@
 
 // @f4 0x141f96aa0
 namespace ns_hknpVehicleDefaultTransmission_calcTransmission {
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) : m_bool(b ? 1 : 0) {}
-    char m_bool;
-};
 
 template <class T>
 struct hkArray

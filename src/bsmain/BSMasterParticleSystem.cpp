@@ -14,6 +14,8 @@
 #include "shared/SortedRange.h"
 #include "shared/TraversalChildren.h"
 #include "shared/TraversalNode.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x141cf9d80
 namespace ns_BSMasterParticleSystem_CopyMembers {
@@ -920,15 +922,6 @@ protected:
     unsigned int m_uiRefCount;
 };
 
-// src: PDB 1.10.155 (the smart pointer's member and its conversion)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (member, GetNext); a private stand-in until include/ has it
 class NiTimeController : public NiObject
@@ -1109,7 +1102,6 @@ void CreateNS_BSMasterParticleSystem_Create(void)
 
 // @f4 0x141cfab20
 namespace ns_ArrayPartitionRecursive_NiPointer_SortFunctor {
-class NiAVObject;
 
 namespace {
 struct SortFunctor { int SortFunctor_operator_call(const NiAVObject* apFirst, const NiAVObject* apSecond) const; };
@@ -1191,19 +1183,6 @@ void ArrayQuickSortRecursive_NiPointer_SortFunctor(SortedRange* range, void* ite
 namespace ns_BSTArray_ConditionalRemove_NiAVObject {
 // BSTArray_ConditionalRemove_NiAVObject: removes NiAVObject pointers that nothing else holds or that are hidden, from a BSTArray of them.
 
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiAVObject : public NiRefObject {
 public:
@@ -1631,23 +1610,7 @@ uint16_t Object::BSPSysMultiTargetEmitterCtlr_QMaxEmitters()
 // @f4 0x141cfb3a0
 namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_Remove {
 
-// src: RTTI (class key)
-class NiAVObject : public NiRefObject {
-};
 
-// A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 // BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>
 struct NiPointerNiAVObjectArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -1680,15 +1643,7 @@ void NiPointerNiAVObjectArray::Remove(uint32_t index, uint32_t count)
 
 // @f4 0x141cfb480
 namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_RemoveAt {
-class NiAVObject;
 
-// A counted reference to an object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    T* object;
-};
 
 // Points at one element of a BSTArray.  src: PC_PDB_2019 (class name)
 template <class T>

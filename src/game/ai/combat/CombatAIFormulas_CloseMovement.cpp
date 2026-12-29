@@ -22,6 +22,11 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/NiTFlags.h"
+#include "BSHandleRefObject.h"
+#include "AIProcess.h"
+#include "BSTEventSink.h"
+#include "ActorState.h"
+#include "shared/BGSObjectInstance.h"
 
 // @f4 0x14123bfe0
 namespace ns_CombatAIFormulas_CloseMovement_lambda_3917b636_operator_call {
@@ -65,13 +70,11 @@ bool CombatAIFormulas_CloseMovement_lambda_4b841932_operator_call(void* context,
 
 // @f4 0x14123c080
 namespace ns_CombatAIFormulas_CalcAdvanceRanges {
-class BSHandleRefObject : public NiRefObject {};
 class TESFile;
 class CombatController;
 template<class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
 class TESBoundObject;
-class AIProcess;
 class ActorMover;
 class BGSKeyword;
 class MovementControllerNPC;
@@ -86,12 +89,6 @@ public:
     T* pPtr;  // guess
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 template <class Event>
 class BSTEventSource
@@ -149,14 +146,6 @@ public:
 };
 
 
-class ActorState
-{
-public:
-    virtual ~ActorState();
-
-    unsigned int uiFlags01;  // +08 guess
-    unsigned int uiFlags02;  // +0C guess
-};
 
 class IPostAnimationChannelUpdateFunctor
 {
@@ -276,7 +265,6 @@ class CombatEquipment
     uint16_t uiUnknown28; // meaning unknown
 };
 
-class BGSObjectInstance;
 class CombatInventory
 {
 public:

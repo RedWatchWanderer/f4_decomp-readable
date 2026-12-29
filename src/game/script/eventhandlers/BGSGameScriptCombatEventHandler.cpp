@@ -37,6 +37,19 @@
 #include "shared/StringHandle.h"
 #include "shared/TableEntry.h"
 #include "shared/ThreadScrapAllocatorCopy.h"
+#include "TESObjectREFR.h"
+#include "shared/EffectSetting.h"
+#include "shared/FixedString.h"
+#include "shared/BSStorage.h"
+#include "BSScrapArray.h"
+#include "shared/FixedLengthMemoryManagementPol.h"
+#include "BSSimpleList.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
+#include "BSTSingletonSDM.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x1412ea370
 namespace ns_BGSGameScriptCombatEventHandler_lambda_3917b636_operator_call {
@@ -446,7 +459,6 @@ namespace ns_GameScript_CombatEventHandler_ValidHitCauseFilter {
 // whether a hit-event filter handle names something that can cause a hit (no filter, a bound object, a reference,
 // a keyword, faction or form list, or a script of one of the two accepted handle types).
 
-class TESObjectREFR;
 
 namespace BSScript
 {
@@ -641,7 +653,6 @@ bool GameScript::CombatEventHandler::ValidHitCauseFilter(unsigned __int64 ahFilt
 // @f4 0x1412eb000
 namespace ns_GameScript_CombatEventHandler_ValidHitSourceFilter {
 class TESFile;
-template <class T> class BSSimpleList;
 enum ENUM_FORM_ID {
     kKYWD = 4, kENCH = 24, kSPEL = 25, kINGR = 33,
     kWEAP = 43, kALCH = 48, kEXPL = 90, kFLST = 94
@@ -1226,16 +1237,7 @@ class TESHitEvent;
 struct TESMagicEffectApplyEvent;
 struct BGSRadiationDamageEvent;
 enum class BSEventNotifyControl : int;
-template <class Event> class BSTEventSource;
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const Event&, BSTEventSource<Event>*) = 0;
-};
 
-template <class T> struct BSTSingletonSDMOpStaticBuffer {};
 template <class T, class Policy> struct BSTSDMTraits { typedef Policy Storage; };
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Storage {};
 template <class T, template <class> class Policy = BSTSingletonSDMOpStaticBuffer>
@@ -2567,8 +2569,6 @@ public:
     unsigned char cFormType; // +0x1a
 };
 
-class TESObjectREFR;
-class EffectSetting;
 namespace BSScript { struct IObjectHandlePolicy { virtual ~IObjectHandlePolicy(); }; }
 
 struct ListLambda
@@ -3737,9 +3737,6 @@ struct Arguments {
 };
 struct Object;
 struct VM;
-struct FixedString {
-  const char *entry;
-};
 extern void BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(Arguments *, unsigned);
 extern Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptCombatEventHandler(Object *, VM *);
 extern Variable BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptCombatEventHandler(Object *, VM *);
@@ -4134,10 +4131,6 @@ namespace ns_GameScript_Internal_MagicEffectApplyRegistrationList_RemoveRegistra
 struct EventRegistry;
 struct EventListener;
 struct EventContext;
-struct FixedString
-{
-    const char* text;
-};
 
 struct EventOwner
 {
@@ -4913,7 +4906,6 @@ class IVMSaveLoadInterface;
 struct IHandleReaderWriter;
 }
 
-class BSStorage;
 class BSTSmartPointerIntrusiveRefCount;
 class BSTScatterTableDefaultHashPolicy;
 template <class T, class Counter> class BSTSmartPointer;
@@ -5010,8 +5002,6 @@ namespace ns_BGSGameScriptCombatEventHandler_lambda_39ffcfa6_operator_call {
 // <lambda_39ffcfa6da85b565c1035d777af94bf4>::operator()
 // Game/Script/EventHandlers/BGSGameScriptCombatEventHandler.cpp
 
-class TESObjectREFR;
-class BSScrapArrayAllocator;
 
 namespace BSScript {
 class Variable;
@@ -5911,11 +5901,6 @@ bool BGSGameScriptCombatEventHandler_lambda_e0c003c7_operator_call(unsigned int*
 
 // @f4 0x1412f1100
 namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptCombatEventHandler {
-// A pooled string handle.
-struct BSFixedString
-{
-    const char* data;                // 0x00
-};
 
 // Returns the handle's text.
 const char* BSFixedString_QString(const BSFixedString* string);
@@ -6643,7 +6628,6 @@ struct TableKey
     uint64_t value;
 };
 
-struct TableEntry;
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t value, uint32_t seed);
 
@@ -6703,7 +6687,6 @@ struct TableKey
     uint64_t value;
 };
 
-struct TableEntry;
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t value, uint32_t seed);
 
@@ -7060,9 +7043,6 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptCombatEventHandler
 
 // @f4 0x1412f2660
 namespace ns_BSScript_Internal_BindCObject_TESForm_BGSGameScriptCombatEventHandler {
-struct BSFixedString {
-    const char* data;
-};
 
 struct NiRefObject {
     virtual ~NiRefObject();
@@ -8146,7 +8126,6 @@ struct Entry {
   MagicEffectApplyRegistrationList *value;
   Entry *next;
 };
-struct MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void BSCRC32_GenerateCRC_uint64(unsigned &, unsigned __int64, unsigned);
@@ -8281,7 +8260,6 @@ struct Entry {
   RadiationDamageRegistrationList *value;
   Entry *next;
 };
-struct MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void BSCRC32_GenerateCRC_uint64(unsigned &, unsigned __int64, unsigned);
@@ -8633,7 +8611,6 @@ void BSTScatterTableBase_ConditionalRemoveImpl_lambda_75e24f64(MagicEffectFilter
 // @f4 0x1412f5da0
 namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_lambda_889af603 {
 struct BSTSmartPointerIntrusiveRefCount;
-struct BSTScatterTableDefaultKVStorage;
 template <class T, class Policy> class BSTSmartPointer;
 namespace GameScript {
 namespace Internal {
@@ -8782,12 +8759,9 @@ static inline Entry *Seek(Entry *p, Entry *end) {
     ++p;
   return p;
 }
-struct BSTScatterTableDefaultKVStorage;
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy> class BSTSmartPointer;
 template <class K> struct BSTScatterTableDefaultHashPolicy;
-template <class K, class V, class Storage> struct BSTScatterTableEntry;
-template <class EntryType> struct BSTScatterTableHeapAllocator;
 template <class K, class V, class Storage, class Hash, class Alloc,
           unsigned Alignment>
 struct BSTScatterTableTraits;
@@ -8896,7 +8870,6 @@ struct Entry {
   MagicEffectApplyRegistrationList *value;
   Entry *next;
 };
-struct MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void BSCRC32_GenerateCRC_uint64(unsigned &, unsigned __int64, unsigned);
@@ -8949,12 +8922,9 @@ struct Cursor {
   Entry *p, *limit;
   Cursor() : p(0), limit(0) {}
 };
-struct BSTScatterTableDefaultKVStorage;
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy> class BSTSmartPointer;
 template <class K> struct BSTScatterTableDefaultHashPolicy;
-template <class K, class V, class Storage> struct BSTScatterTableEntry;
-template <class EntryType> struct BSTScatterTableHeapAllocator;
 template <class K, class V, class Storage, class Hash, class Alloc,
           unsigned Alignment>
 struct BSTScatterTableTraits;
@@ -9828,7 +9798,6 @@ struct MagicEffectApplyFilterSet : public BSIntrusiveRefCounted { void* filters;
 }}
 typedef struct {} BSTScatterTableDefaultKVStorage;
 template <class T> struct BSTScatterTableDefaultHashPolicy {};
-template <class T> struct BSTScatterTableHeapAllocator {};
 template <class K, class V, class S>
 struct BSTScatterTableEntry { K key; V value; BSTScatterTableEntry* next; };
 
@@ -10371,11 +10340,8 @@ void BSTScatterTableBase_ForEachImpl_lambda_4c76fae2(const HitRegistrationTable*
 
 // @f4 0x1412f7760
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_61b0de2b {
-struct BSTScatterTableDefaultKVStorage;
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T> struct BSTScatterTableDefaultHashPolicy;
-template <class E> struct BSTScatterTableHeapAllocator;
-template <class K, class V, class S> struct BSTScatterTableEntry;
 template <class K, class V, class S, class H, class A, unsigned int N> struct BSTScatterTableTraits;
 
 template <class T, class RefCount>
@@ -10659,8 +10625,6 @@ struct BSTScatterTableEntry
     BSTScatterTableEntry* pNext;
 };
 
-template <class TEntry>
-struct BSTScatterTableHeapAllocator;
 
 template <
     class TKey,
@@ -10764,17 +10728,6 @@ public:
     Entry* pTable;              // 20
 };
 
-template <class T>
-class BSTArrayIterator
-{
-public:
-    explicit BSTArrayIterator(T* apCur) : pCur(apCur) {}
-    T& operator*() const { return *pCur; }
-    T* operator->() const { return pCur; }
-    BSTArrayIterator& operator++() { ++pCur; return *this; }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCur != arOther.pCur; }
-    T* pCur;
-};
 
 namespace GameScript
 {
@@ -11354,7 +11307,6 @@ struct HitFilterSet : public BSIntrusiveRefCounted { void* filters; };
 }}
 typedef struct {} BSTScatterTableDefaultKVStorage;
 template <class T> struct BSTScatterTableDefaultHashPolicy {};
-template <class T> struct BSTScatterTableHeapAllocator {};
 template <class K, class V, class S>
 struct BSTScatterTableEntry { K key; V value; BSTScatterTableEntry* next; };
 
@@ -11764,7 +11716,6 @@ struct SaveObject {
 template<class T> class BSTSmartPointerIntrusiveRefCount;
 template<class T, template<class> class Policy> struct BSTSmartPointer { T* ptr; };
 template<class T> class BSTScatterTableDefaultHashPolicy;
-template<class T> class BSTScatterTableHeapAllocator;
 template<class K, class V> class BSTSetKeyValuePolicy;
 template<class K, class V, template<class,class> class Policy>
 struct BSTScatterTableEntry {
@@ -12802,22 +12753,8 @@ class RadiationDamageRegistrationList;
 
 typedef BSTSmartPointer<GameScript::Internal::RadiationDamageRegistrationList, BSTSmartPointerIntrusiveRefCount> ListPtr;
 
-struct BSTScatterTableDefaultKVStorage;
 template <class K>
 struct BSTScatterTableDefaultHashPolicy;
-template <class K, class V, class Storage>
-struct BSTScatterTableEntry {
-    BSTScatterTableEntry(const K& arKey, const V& arValue, BSTScatterTableEntry* apNext) :
-        kKey(arKey), kValue(arValue), pNext(apNext)
-    {
-    }
-
-    K kKey;
-    V kValue;
-    BSTScatterTableEntry* pNext;
-};
-template <class Entry>
-struct BSTScatterTableHeapAllocator;
 template <class K, class V, class Storage, class Hash, class Allocator, int N>
 struct BSTScatterTableTraits {
     typedef K key_type;
@@ -13367,9 +13304,6 @@ void BSScript_ErrorLogger_PostError_lambda_58947988(void* logger, void* lambda, 
 
 // @f4 0x1412fb340
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_06ae5809 {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -13464,9 +13398,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_06ae5809(Target* target, 
 
 // @f4 0x1412fb3c0
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_12ff1bd3 {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -13561,9 +13492,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_12ff1bd3(Target* target, 
 
 // @f4 0x1412fb440
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_5f801f6d {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -14935,8 +14863,6 @@ public:
     T* pPtr;
 };
 
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry;
 
 // A set's entry holds the key only (16 bytes: key, next).
 template <class Key, class Value>
@@ -16304,7 +16230,6 @@ extern "C" void BSTSetKeyValuePolicy_dtor_BSTSmartPointer(GameScript_CleanupList
 
 // @f4 0x1412ff460
 namespace ns_BSTSmartPointer_dtor_HitRegistrationList {
-struct MemoryManager;
 
 struct RefCounted
 {
@@ -16344,7 +16269,6 @@ void BSTSmartPointer_dtor_HitRegistrationList(Reference* reference)
 
 // @f4 0x1412ff4e0
 namespace ns_BSTSmartPointer_dtor_MagicEffectApplyRegistrationList {
-struct MemoryManager;
 
 struct RefCounted
 {
@@ -16384,7 +16308,6 @@ void BSTSmartPointer_dtor_MagicEffectApplyRegistrationList(Reference* reference)
 
 // @f4 0x1412ff540
 namespace ns_BSTSmartPointer_dtor_RadiationDamageRegistrationList {
-struct MemoryManager;
 
 struct RefCounted
 {
@@ -17782,7 +17705,6 @@ void std_Func_class_operator_call_RadiationDamageRegistrationList(char* apThis)
 // @f4 0x141300a00
 namespace ns_BSTEventSink_BGSRadiationDamageEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -17816,7 +17738,6 @@ void* BSTEventSink<BGSRadiationDamageEvent>::BSTEventSink_BGSRadiationDamageEven
 // @f4 0x141300a50
 namespace ns_BSTEventSink_TESMagicEffectApplyEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -19778,9 +19699,6 @@ public:
     const char* pData;
 };
 
-class FixedLengthMemoryManagementPol
-{
-};
 
 typedef BSStringT<char, 1024, FixedLengthMemoryManagementPol> ErrorText;
 

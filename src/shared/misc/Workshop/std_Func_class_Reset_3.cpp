@@ -1,10 +1,7 @@
 #include "f4_common.h"
 #include <memory>
+#include "MemoryManager.h"
 
-struct MemoryManager
-{
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;

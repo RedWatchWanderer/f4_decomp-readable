@@ -33,6 +33,11 @@
 #include "NiPointer_NiTexture.h"
 #include "shared/BSTIteratorBase.h"
 #include "shared/BSTMessageQueue.h"
+#include "BSTSingletonSDM.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpThreadSafetyCheck.h"
+#include "shared/hknpQueryFilterData.h"
+#include "NiObject.h"
 
 // @f4 0x140180860
 namespace ns_BGSDecalManager_AddDecal {
@@ -46,16 +51,6 @@ struct MemoryContextScope {
     uint32_t uiPrevious;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 extern const __m128 DirectX_g_XMInfinity;   // all lanes +infinity
 
@@ -273,12 +268,6 @@ public:
     void AddDecalID(unsigned int auiID);
 };
 
-template <class T, class Op>
-class BSTSingletonSDM {
-public:
-    bool bInitialized;
-};
-class BSTSingletonSDMOpStaticBuffer;
 
 extern SettingT<INISettingCollection> BGSDecalManager_bDecals;   // bDecals
 extern SettingT<INISettingCollection> BGSDecalManager_bForceAllDecals;   // bForceAllDecals
@@ -349,9 +338,6 @@ void BGSDecalManager::AddDecal(DECAL_CREATION_DATA& arDecalData, bool abForceAdd
 namespace ns_BGSDecalManager_ProcessQueuedSkinnedDecals {
 // BGSDecalManager::ProcessQueuedSkinnedDecals
 
-class NiAVObject : public NiRefObject
-{
-};
 
 class BSTempEffectGeometryDecal : public NiRefObject
 {
@@ -399,39 +385,6 @@ public:
 	virtual void Attach();   // slot 41 (+0x148)
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer(T* apObject = 0) : m_pObject(apObject)
-	{
-		if (m_pObject)
-			m_pObject->IncRefCount();
-	}
-	~NiPointer()
-	{
-		if (m_pObject)
-			m_pObject->DecRefCount();
-	}
-	NiPointer& operator=(T* apObject)
-	{
-		T* pOld = m_pObject;
-		if (pOld != apObject)
-		{
-			if (apObject)
-				apObject->IncRefCount();
-			m_pObject = apObject;
-			if (pOld)
-				pOld->DecRefCount();
-		}
-		return *this;
-	}
-	NiPointer& operator=(const NiPointer& arPtr) { return operator=(arPtr.m_pObject); }
-	operator T*() const { return m_pObject; }
-	T* operator->() const { return m_pObject; }
-
-	T* m_pObject;
-};
 
 template <class T, unsigned int N>
 class BSTCommonStaticMessageQueue : public BSTMessageQueue<T>
@@ -596,25 +549,6 @@ class BGSDecalNode : public NiNode
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : pObject(apObject)
-    {
-        if (pObject)
-            pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    T* operator->() const { return pObject; }
-    operator T*() const { return pObject; }
-
-    T* pObject;
-};
 
 struct BSDecalGeometry
 {
@@ -889,7 +823,6 @@ struct hknpBodyId : public hkHandle<hkUint32, 0x7fffffff, struct hknpBodyIdBaseD
 	hknpBodyId(Preset aePreset) : hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant>(aePreset) {}
 };
 
-class hknpShape;
 
 // src: Havok 2014.1.0 SDK, hknpBody (the quality at its offset)
 struct hknpBody
@@ -910,12 +843,6 @@ struct hknpBody
 	hkUint64 unknown088;
 };
 
-class hknpThreadSafetyCheck
-{
-public:
-	void acquireReadAccess();
-	void releaseReadAccess();
-};
 
 // src: Havok 2014.1.0 SDK, hknpWorld (the bodies and the thread check at their offsets)
 class hknpBSWorld
@@ -1048,13 +975,6 @@ public:
 	hkInplaceArray<hknpCollisionResult, 10> m_hits;
 };
 
-// src: PDB 1.10.155 (struct hknpCollisionQuery and its filter data: members at their offsets, the size, 0x20)
-struct hknpQueryFilterData
-{
-	hkUint16 m_materialId;               // 00
-	hkUint32 m_collisionFilterInfo;      // 04
-	hkUint64 m_userData;                 // 08
-};
 
 struct hknpCollisionQuery
 {
@@ -1426,23 +1346,7 @@ namespace ns_BGSDecalManager_lambda_b048149b_operator_call {
 extern long NiRefObject_ms_uiObjects;
 extern const void* BSTempEffectScreenSpaceDecal_ms_RTTI;
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
 
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-};
-
-struct __declspec(align(16)) NiPoint3A
-{
-    float x;
-    float y;
-    float z;
-    float pad;
-};
 
 struct __declspec(align(16)) NiMatrix3
 {
@@ -1451,16 +1355,6 @@ struct __declspec(align(16)) NiMatrix3
     NiPoint3A row2;
 };
 
-class NiRefObject
-{
-public:
-    long m_uiRefCount;
-
-    virtual ~NiRefObject()
-    {
-        _InterlockedDecrement(&NiRefObject_ms_uiObjects);
-    }
-};
 
 class BSMultiBound;
 
@@ -1543,32 +1437,6 @@ public:
     BSDFDecal* spDecal;
 };
 
-struct NiAVObject
-{
-    void* vftable;
-    uint64_t refCount;
-    uint64_t objectName;
-    uint64_t controllers;
-    uint64_t extraData;
-    uint64_t extraDataCount;
-    void* parentNode;
-    uint64_t collisionObject;
-    uint64_t localTransform0;
-    uint64_t localTransform1;
-    uint64_t localTransform2;
-    uint64_t localTransform3;
-    uint64_t localTransform4;
-    uint64_t localTransform5;
-    uint64_t worldTransform0;
-    uint64_t worldTransform1;
-    uint64_t worldTransform2;
-    uint64_t worldTransform3;
-    uint64_t worldTransform4;
-    uint64_t worldTransform5;
-    uint64_t worldTransform6;
-    uint64_t worldTransform7;
-    NiBound m_kWorldBound;
-};
 
 namespace BSContainer
 {
@@ -1617,7 +1485,6 @@ BSContainer::ForEachResult DecalRemoveFunctor::BGSDecalManager_lambda_b048149b_o
 // @f4 0x140184280
 namespace ns_BSTArray_ConditionalRemove_BGSDecalNode {
 class BSTempEffect;
-template <class T> class NiPointer;
 
 namespace BSContainer
 {
@@ -1804,25 +1671,6 @@ public:
     unsigned long long uiFlags;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class BGSDecalNode : public NiNode
 {
@@ -1945,7 +1793,6 @@ public:
     virtual NiControllerManager * IsNiControllerManager();
     virtual void unresolved_vfunc_39();
 };
-class NiAVObject;
 class TESObjectCELL;
 class NiUpdateData;
 class PerformOpFunc;
@@ -1971,15 +1818,6 @@ public:
     unsigned uiEffectID;
 };
 
-class NiAVObject : public NiObject {
-public:
-    virtual void UpdateControllers(NiUpdateData&);
-    virtual void PerformOp(PerformOpFunc&);
-    virtual void AttachProperty(NiAlphaProperty*);
-    virtual void SetDefaultMaterialNeedsUpdateFlag(bool);
-    virtual void unresolved_vfunc_44();
-    virtual void SetAppCulled(bool);
-};
 
 template<class T>
 class NiPointer {
@@ -2142,11 +1980,7 @@ public:
     T* m_pObject;
 };
 
-class NiObject : public NiRefObject {
-};
 
-class NiAVObject : public NiObject {
-};
 
 class NiNode : public NiAVObject {
 };
@@ -2366,19 +2200,6 @@ class BSTempEffect : public NiRefObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    operator T*() const { return pObject; }
-
-    T* pObject;
-};
 
 // The engine's array template; its iterator has a destructor (the loop test keeps a flag for the end() temporary).
 template <class T, class Allocator>
@@ -2548,7 +2369,6 @@ public:
     virtual NiControllerManager * IsNiControllerManager();
     virtual void unresolved_vfunc_39();
 };
-class NiAVObject;
 class TESObjectCELL;
 class NiUpdateData;
 class PerformOpFunc;
@@ -2574,15 +2394,6 @@ public:
     unsigned uiEffectID;
 };
 
-class NiAVObject : public NiObject {
-public:
-    virtual void UpdateControllers(NiUpdateData&);
-    virtual void PerformOp(PerformOpFunc&);
-    virtual void AttachProperty(NiAlphaProperty*);
-    virtual void SetDefaultMaterialNeedsUpdateFlag(bool);
-    virtual void unresolved_vfunc_44();
-    virtual void SetAppCulled(bool);
-};
 
 template<class T>
 class NiPointer {
@@ -2717,12 +2528,6 @@ public:
     static MemoryManager& GetSingleton(){if(MemoryManager_Instance_uiinitFence!=2)UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer),&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer;}
     void Deallocate(void*,bool);
 };
-template<class T> class NiPointer {
-    T* m_pObject;
-public:
-    ~NiPointer(){if(m_pObject)m_pObject->DecRefCount();}
-    NiPointer& operator=(T* next){T* old=m_pObject;if(old!=next){if(next)next->IncRefCount();m_pObject=next;if(old)old->DecRefCount();}return *this;}
-};
 class BGSImpactData;
 class BSTempEffectParticle : public NiRefObject {};
 class BGSDecalEmitter {
@@ -2777,7 +2582,6 @@ template<> template<> BSContainer::ForEachResult BSTArray<BGSDecalEmitter*,BSTAr
 namespace ns_BSTempEffectScreenSpaceDecal_LoadGame {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 class TESObjectCELL : public TESForm {};
-class NiAVObject : public NiRefObject {};
 class BGSLoadGameBuffer {
 public:
     virtual ~BGSLoadGameBuffer();

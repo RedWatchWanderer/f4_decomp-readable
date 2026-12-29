@@ -6,6 +6,16 @@
 #include "shared/hkPseudoRandomGenerator.h"
 #include "shared/hkStringMapOperations.h"
 #include "shared/hkbEventBase.h"
+#include "shared/hkCachedHashMap.h"
+#include "hkbContext.h"
+#include "shared/hkbEvent.h"
+#include "hkbGeneratorOutput.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
+#include "shared/hkbVariableBindingSet.h"
+#include "shared/hkbVariableBounds.h"
+#include "shared/hkbVariableValue.h"
+#include "shared/hkbProjectData.h"
+#include "shared/hkbSpatialQueryInterface.h"
 
 // @f4 0x141a7fb80
 namespace ns_hkbBehaviorQueryUtils_getReferencedBundles {
@@ -89,7 +99,6 @@ namespace ns_hkbBehaviorQueryUtils_getReferencedBundles {
 // enums:      hkJobSpuType, hkJobType, hkbBehaviorGraph::VariableMode, hkbNode::CloneState, hkbNodeInfo::Flags, hkbNodeType, hkbStateMachine::StartStateMode, hkbStateMachine::StateMachineSelfTransitionMode (no class record: taken as enums, 4 bytes; enumerators not in the facts)
 // Every field below is at its PDB offset; the checks at the end generate no code.
 
-template<class T0, class T1> class hkCachedHashMap;
 class Dummy;
 struct hkJob;
 struct hkbAssetBundleStringData;
@@ -100,15 +109,11 @@ class hkbBehaviorJob;
 class hkbBehaviorQueryUtils;
 class hkbBindable;
 class hkbBindableCollector;
-class hkbContext;
 class hkbCustomIdSelector;
-class hkbEvent;
 class hkbEventInfo;
 class hkbGenerateNodesJob;
 struct hkbGenerateNodesJobNodeSetup;
 class hkbGenerator;
-class hkbGeneratorOutput;
-class hkbGeneratorPartitionInfo;
 class hkbGeneratorSyncInfo;
 class hkbNode;
 struct hkbNodeChildInfo;
@@ -119,10 +124,7 @@ class hkbStateMachine;
 class hkbSymbolIdMap;
 struct hkbSyncVariableSetup;
 class hkbUtils;
-class hkbVariableBindingSet;
-struct hkbVariableBounds;
 class hkbVariableInfo;
-class hkbVariableValue;
 class hkbVariableValueSet;
 enum hkJobSpuType {};   // enumerators are not in the PDB facts
 enum hkJobType {};   // enumerators are not in the PDB facts
@@ -132,15 +134,6 @@ class hkbBehaviorQueryUtils
 {
 public:
     static int getReferencedBundles(hkbBehaviorGraph const * behavior, hkArray<hkbAssetBundleStringData,hkContainerHeapAllocator> & referencedBundlesOut);   // the target
-};
-// havok/source/behavior/behavior/generator/hkbgeneratorpartitioninfo.h:16  (size 0x28)
-class hkbGeneratorPartitionInfo
-{
-public:
-    unsigned int m_boneMask[8];   // 0x0
-    unsigned int m_partitionMask[1];   // 0x20
-    short m_numBones;   // 0x24
-    short m_numMaxPartitions;   // 0x26
 };
 // havok/source/behavior/behavior/node/hkbbindable.h:30  (size 0x30)
 class hkbBindable : public hkReferencedObject
@@ -232,16 +225,6 @@ public:
     hkBool m_checkNodeValidity;   // 0x1ae
     hkBool m_stateOrTransitionChanged;   // 0x1af
 };
-// havok/source/behavior/behavior/variables/hkbvariablebindingset.h:25  (size 0x28)
-class hkbVariableBindingSet : public hkReferencedObject
-{
-public:
-    struct Binding;
-    hkArray<hkbVariableBindingSet::Binding,hkContainerHeapAllocator> m_bindings;   // 0x10
-    int m_indexOfBindingToEnable;   // 0x20
-    hkBool m_hasOutputBinding;   // 0x24
-    hkBool m_initializedOffsets;   // 0x25
-};
 // havok/source/behavior/behavior/node/hkbnodeinfo.h:52  (size 0x40)
 struct hkbNodeInfo
 {
@@ -285,12 +268,6 @@ public:
     hkBool m_isAdditive;   // 0x8f
     hkbGeneratorSyncInfo::ActiveInterval m_activeInterval;   // 0x90
     float m_nativePlaybackSpeed;   // 0xa4
-};
-// havok/source/behavior/behavior/event/hkbevent.h:82  (size 0x18)
-class hkbEvent : public hkbEventBase
-{
-public:
-    hkbNode* m_sender;   // 0x10
 };
 // Havok/behavior/behavior/statemachine/hkbstatemachine.h:44  (size 0x148)
 class hkbStateMachine : public hkbGenerator
@@ -389,14 +366,6 @@ class hkbBehaviorJob : public hkJob
 public:
     hkbBehaviorGraph::GenerateWorkingData* m_behaviorGenerateData;   // 0x10
     unsigned char pad_0018[0x8];
-};
-// havok/source/behavior/behavior/generator/hkbgeneratoroutput.h:18  (size 0x10)
-class hkbGeneratorOutput
-{
-public:
-    struct Tracks;
-    hkbGeneratorOutput::Tracks* m_tracks;   // 0x0
-    bool m_deleteTracks;   // 0x8
 };
 // Havok/behavior/behavior/multithreaded/hkbbehaviorjob.h:127  (size 0x80)
 class hkbGenerateNodesJob : public hkbBehaviorJob
@@ -696,9 +665,7 @@ class hkbCharacterControllerDriver;
 class hkbFootIkDriver;
 class hkbHandIkDriver;
 class hkbDockingDriver;
-class hkbProjectData;
 class hkbAnimationBindingSet;
-class hkbSpatialQueryInterface;
 class hkaBoneAttachment;
 class hkbEventQueue;
 class hkbProjectAssetManager;
@@ -1097,15 +1064,6 @@ int hkbBehaviorQueryUtils::getNodesByName(
 
 // @f4 0x141a81280
 namespace ns_hkArrayUtil_construct_hkbAssetBundleStringData {
-class hkStringPtr
-{
-public:
-    hkStringPtr();
-    hkStringPtr(const char* value);
-
-private:
-    const char* m_stringAndFlag;
-};
 
 namespace hkTrait
 {
@@ -1119,19 +1077,7 @@ public:
     template <class Type>
     static void construct(Type* elements, int count, hkTrait::TraitBool<0>);
 };
-class hkContainerHeapAllocator;
 
-template <class Element, class Allocator>
-class hkArray
-{
-public:
-    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
-
-private:
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 struct hkbAssetBundleStringData
 {
@@ -1201,10 +1147,6 @@ protected:
 	void slowBlockFree(void* p, int numBytes);
 };
 
-template <typename K>
-struct hkMapOperations
-{
-};
 
 template <typename K, typename V, typename OPS>
 class hkMapBase
@@ -1238,11 +1180,6 @@ template class hkLocalPointerMap<unsigned __int64, unsigned __int64, hkMapOperat
 namespace ns_hkArrayBase_hkbAssetBundleStringData_expandOne {
 typedef unsigned short hkUint16;
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -1285,30 +1222,8 @@ public:
     int m_capacityAndFlags;
 };
 
-struct hkContainerHeapAllocator;
 
-template<typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    enum { DONT_DEALLOCATE_FLAG = 0x80000000 };
 
-    hkArray()
-    {
-        this->m_data = 0;
-        this->m_size = 0;
-        this->m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-};
-
-class hkStringPtr
-{
-public:
-    hkStringPtr();
-    ~hkStringPtr();
-
-    const char* m_stringAndFlag;
-};
 
 struct hkbAssetBundleStringData
 {
@@ -1321,18 +1236,7 @@ template hkbAssetBundleStringData& hkArrayBase<hkbAssetBundleStringData>::_expan
 
 // @f4 0x141a819a0
 namespace ns_hkArrayBase_hkbAssetBundleStringData_setSize {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 class hkMemoryAllocator
 {
@@ -1459,14 +1363,6 @@ public:
     }
 };
 
-class hkStringPtr
-{
-public:
-    hkStringPtr();
-    ~hkStringPtr();
-
-    const char* m_stringAndFlag;
-};
 
 struct hkbAssetBundleStringData
 {
@@ -1565,14 +1461,6 @@ public:
     }
 };
 
-class hkStringPtr
-{
-public:
-    hkStringPtr();
-    ~hkStringPtr();
-
-    const char* m_stringAndFlag;
-};
 
 struct hkbAssetBundleStringData
 {
@@ -1585,18 +1473,7 @@ template hkbAssetBundleStringData& hkArray<hkbAssetBundleStringData, hkContainer
 
 // @f4 0x141a82110
 namespace ns_hkArray_hkbAssetBundleStringData_hkContainerHeapAllocator_setSize {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 class hkMemoryAllocator
 {
@@ -1729,14 +1606,6 @@ public:
     }
 };
 
-class hkStringPtr
-{
-public:
-    hkStringPtr();
-    ~hkStringPtr();
-
-    const char* m_stringAndFlag;
-};
 
 struct hkbAssetBundleStringData
 {

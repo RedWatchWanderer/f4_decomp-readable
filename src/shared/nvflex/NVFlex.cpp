@@ -13,6 +13,9 @@
 #include <windows.h>
 #include <atomic>
 #include "shared/ManagedObject.h"
+#include "MemoryManager.h"
+#include "shared/BSTArrayIterator.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x140267cd0
 namespace ns_NVFlex_lambda_3917b636_operator_call {
@@ -141,11 +144,6 @@ namespace ns_NVFlex_Reset {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 
-class MemoryManager {
-public:
-    void *Allocate(unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired) throw();
-    void Deallocate(void *apMem, bool abAlignmentRequired) throw();
-};
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence) throw();
@@ -331,19 +329,6 @@ extern BSFixedString *BSFixedString_ctor_char(BSFixedString*, const char*);
 extern void BSFixedString_dtor(BSFixedString*);
 extern const char str_empty[];
 namespace BSRandom { int Int(int, int); }
-template <class T> struct BSTArrayIterator {
-  BSTArrayIterator(T *p) : m_ptr(p) {}
-  BSTArrayIterator &operator++() {
-    ++m_ptr;
-    return *this;
-  }
-  bool operator!=(const BSTArrayIterator &other) const {
-    return m_ptr != other.m_ptr;
-  }
-  T &operator*() const { return *m_ptr; }
-
-  T *m_ptr;
-};
 
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1563,8 +1548,6 @@ public:
     long m_uiRefCount;         // src: PDB 1.10.155
 };
 
-template <class T, class Op>
-struct BSTSDMTraits;
 
 // Holds the instance pointer of a singleton. // src: PDB 1.10.155
 template <class Traits>

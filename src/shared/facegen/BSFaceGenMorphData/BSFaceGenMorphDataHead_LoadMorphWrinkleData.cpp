@@ -2,6 +2,8 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
+#include "shared/NiTObjectArray.h"
 
 class ScrapHeap {
 public:
@@ -70,22 +72,6 @@ public:
 class BSGeometry;
 class NiNode;
 
-// src: PC_PDB_2019 NiPointer (gamebryo/corelibs/nimain/nismartpointer.h)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 NiAVObject (only the virtual slots this function calls)
 class NiAVObject : public NiRefObject
@@ -100,18 +86,6 @@ public:
     virtual BSGeometry* IsGeometry();   // slot 8 (+0x40)
 };
 
-// src: PC_PDB_2019 NiTObjectArray
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
 
 // src: PC_PDB_2019 NiNode (m_kChildren at 0x120)
 class NiNode : public NiAVObject

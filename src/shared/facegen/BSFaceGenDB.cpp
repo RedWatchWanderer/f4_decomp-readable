@@ -36,6 +36,9 @@
 #include "shared/Token.h"
 #include "shared/TreeNode.h"
 #include "shared/VolInt.h"
+#include "shared/FixedString.h"
+#include "shared/RefPtr.h"
+#include "shared/RefObj.h"
 
 // @f4 0x14066b440
 namespace ns_BSFaceGenDB_lambda_3917b636_ctor {
@@ -939,12 +942,6 @@ struct Cls {
     void* ptr;
 };
 
-struct RefObj {
-    volatile long refCount;
-    uint8_t unk04[4];
-    uint8_t unk08[8];
-    uint8_t unk10[0x10];
-};
 
 extern "C" void BSFaceGenDB_FG_DBTraits_Destroy(Cls* self)
 {
@@ -3337,27 +3334,6 @@ void BSResource_EntryBucketQueue_Process_lambda_f09b7d07(SlotRing* ring, NodeSin
 
 // @f4 0x14066e3b0
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BSFaceGenDB {
-// A red-black tree node: the parent pointer and the colour share one word (bit 0 set = black).
-struct TreeNode {
-    void* unk00;
-    void* unk08;
-    TreeNode* left;         // 10
-    TreeNode* right;        // 18
-    void* unk20;
-    uintptr_t parentColor;  // 28
-
-    TreeNode* GetParent() const { return reinterpret_cast<TreeNode*>(parentColor & ~static_cast<uintptr_t>(1)); }
-    void SetParent(TreeNode* parent)
-    {
-        parentColor &= 1;
-        parentColor |= reinterpret_cast<uintptr_t>(parent);
-    }
-    bool IsBlack() const { return (parentColor & 1) != 0; }
-    bool IsRed() const { return !IsBlack(); }
-    void SetBlack() { parentColor |= 1; }
-    void SetRed() { parentColor &= ~static_cast<uintptr_t>(1); }
-    void SetColor(bool black) { parentColor = black ? (parentColor | 1) : (parentColor & ~static_cast<uintptr_t>(1)); }
-};
 
 struct RBTree {
     TreeNode* root;
@@ -4716,9 +4692,6 @@ uint64_t BSResource_EntryDBTraits_CArgs_ctor_bool(uint64_t arg1, uint64_t arg2, 
 
 // @f4 0x14066fa90
 namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSFaceGenDB_FG_BSFaceGenDB {
-struct RefPtr {
-    void* pointee;
-};
 
 void BSFixedString_ctor_2(RefPtr* self, const RefPtr* rhs);
 
@@ -5439,10 +5412,6 @@ void BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_dtor(Object* apArg1)
 // @f4 0x140670520
 namespace ns_BSResource_EntryDBBase_dtor_BSFaceGenDB_FG {
 struct ResourcePool;
-struct FixedString
-{
-    const void* entry;
-};
 
 struct StringRecord
 {
@@ -5872,10 +5841,6 @@ struct FanFgFileDataS {
     unsigned int egtKey;
 };
 
-// Object with an intrusive reference count. // src: PDB 1.10.155
-struct BSIntrusiveRefCounted {
-    unsigned int uiRefCount;
-};
 
 namespace BSFaceGenDB {
     // Common header of the facegen database entries. // src: PDB 1.10.155
@@ -6305,9 +6270,6 @@ RHandleType<
 
 // @f4 0x140670f40
 namespace ns_BSResource_EntryDBTraits_CArgs_operator_assign_BSFaceGenDB_FG {
-struct RefPtr {
-    void* pointee;
-};
 
 void BSFixedString_operator_assign(RefPtr* self, const RefPtr* rhs);
 

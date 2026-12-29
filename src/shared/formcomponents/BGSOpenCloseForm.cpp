@@ -26,6 +26,15 @@
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableCounts.h"
 #include "shared/TableEntry.h"
+#include "NiAVObject.h"
+#include "NiObjectNET.h"
+#include "BSHandleRefObject.h"
+#include "BSTEventSink.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "BSTArray_inst.h"
+#include "BSTEventSource.h"
+#include "NiPoint3A.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140142a40
 namespace ns_BGSOpenCloseForm_lambda_3917b636_operator_call {
@@ -440,7 +449,6 @@ void BGSOpenCloseForm_HandleAnimEnd_NiControllerSequence(void* self, void* other
 
 // @f4 0x1401433d0
 namespace ns_BGSOpenCloseForm_HandleAnimEndHavok {
-class NiAVObject;
 class bhkWorld;
 enum BIPED_PART;
 
@@ -681,8 +689,6 @@ bool BGSOpenCloseForm::IsOpenCloseEvent(const BSFixedString& event, bool& open)
 
 // @f4 0x1401434c0
 namespace ns_BGSOpenCloseForm_HasOnlyOpenCloseAnims {
-class TESForm;
-struct NiObjectNET {};
 class NiAVObject : public NiObjectNET {};
 
 class BSFixedString {
@@ -795,7 +801,6 @@ bool BGSOpenCloseForm::HasOnlyOpenCloseAnims(TESObjectREFR* reference)
 
 // @f4 0x140143720
 namespace ns_BGSOpenCloseForm_SetOpenState {
-class BSFixedString;
 class ExtraDataList;
 class NiAVObject;
 class NiControllerManager;
@@ -1150,11 +1155,6 @@ extern "C" {
     extern BSFixedString FixedStrings_strCloseString;
 }
 
-class NiObjectNET : public NiRefObject {
-public:
-    BSFixedString m_kName;
-    void* m_spControllers;
-};
 
 class NiAVObject : public NiObjectNET {};
 
@@ -1188,13 +1188,7 @@ public:
 
 class TESBoundObject : public TESForm {};
 
-class BSHandleRefObject : public NiRefObject {};
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
@@ -1202,25 +1196,10 @@ namespace BGSInventoryListEvent {
     struct Event;
 }
 
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
-template <class T>
-class BSTEventSource {
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<T>*> pSinksA;
-    BSTArray<BSTEventSink<T>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<T>*> pPendingUnregistersA;
-    uint8_t cNotifying;
-};
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
@@ -1235,7 +1214,6 @@ public:
     T* pObject;
 };
 
-class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
 
 struct OBJ_REFR {
     NiPoint3A Angle;
@@ -1986,7 +1964,6 @@ extern "C" BSAutoCloseController* BSAutoCloseController_ctor(BSAutoCloseControll
 
 // @f4 0x140144a70
 namespace ns_BSTScatterTableBase_dtor_TESObjectREFR_bool_BSTScatterTableHeapAllocator {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -2763,7 +2740,6 @@ void* BSTScatterTableEntry_QValue_BGSOpenCloseForm(UnkObject* self) {
 
 // @f4 0x140145340
 namespace ns_QueueStateChange {
-class TESObjectREFR;
 
 
 namespace BSCRC32

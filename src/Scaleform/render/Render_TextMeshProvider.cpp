@@ -11,6 +11,9 @@
 #include <intrin.h>
 #include "shared/Matrix.h"
 #include "shared/Matrix3x4.h"
+#include "shared/MemoryHeap.h"
+#include "shared/RefCounted.h"
+#include "shared/Rect.h"
 
 // @f4 0x1424688e0
 namespace ns_Scaleform_Alg_QuickSort_TmpTextMeshEntry {
@@ -346,7 +349,6 @@ Scaleform::Render::TextMeshProvider::TextMeshProvider(Scaleform::Render::GlyphCa
 
 // @f4 0x142469760
 namespace ns_Scaleform_Render_TmpTextStorage_ctor {
-class MemoryHeap;
 struct BlockPool;
 
 // One of the two lists of the pool; it knows the pool it belongs to.
@@ -888,11 +890,6 @@ Cls* Cls::Scaleform_Ptr_Scaleform_Render_Mesh_operator_assign_Render_TextMeshPro
 
 // @f4 0x142469b90
 namespace ns_Scaleform_Ptr_Scaleform_Render_PrimitiveFill_operator_assign_Render_TextMeshProvider {
-struct RefCounted
-{
-    uint8_t unknown000[8];
-    int32_t refCount;
-};
 
 struct Holder
 {
@@ -1722,13 +1719,6 @@ void* Scaleform_Render_TextLayout_GetClipBox(UnkObject* self) {
 
 // @f4 0x14246b780
 namespace ns_Scaleform_Render_VectorGlyphShape_GetCorrectBounds {
-struct Rect
-{
-    int32_t left;
-    int32_t top;
-    int32_t right;
-    int32_t bottom;
-};
 
 class Owner
 {

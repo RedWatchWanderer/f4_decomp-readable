@@ -4,20 +4,15 @@
 #include <intrin.h>
 #include "shared/VMRefHandle.h"
 #include "BSFixedString.h"
+#include "BSIntrusiveRefCounted.h"
+#include "Actor.h"
+#include "TESForm.h"
 
 // @f4 0x1413d61d0
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSMathBindings {
 // src: PC_PDB_2019 0x1414398b0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -33,7 +28,6 @@ public:
     T* p;
 };
 
-class Actor;
 class ActorValueInfo;
 class BGSComponent;
 class BGSEncounterZone;
@@ -47,7 +41,6 @@ class BGSSoundDescriptorForm;
 class IngredientItem;
 class SpellItem;
 class TESFaction;
-class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
@@ -468,15 +461,7 @@ template bool NativeFunction1<StaticFunctionTag, float, float>::StubHandler<floa
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSMathBindings {
 // src: PC_PDB_2019 0x1414398b0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -492,7 +477,6 @@ public:
     T* p;
 };
 
-class Actor;
 class ActorValueInfo;
 class BGSComponent;
 class BGSEncounterZone;
@@ -506,7 +490,6 @@ class BGSSoundDescriptorForm;
 class IngredientItem;
 class SpellItem;
 class TESFaction;
-class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;

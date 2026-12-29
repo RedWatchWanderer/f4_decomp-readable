@@ -12,6 +12,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "shared/ActorHandle.h"
 
 // @f4 0x140c839d0
 namespace ns_SoulTrapEffect_lambda_3917b636_operator_call {
@@ -100,11 +101,6 @@ namespace ns_SoulTrapEffect_CheckTarget {
 struct LocalActor;
 extern LocalActor* TESObjectREFR_pPlayerRefr;        // the player
 
-struct ActorHandle {
-    ActorHandle() : handle(0) {}
-    ActorHandle(const ActorHandle& other) : handle(other.handle) {}
-    uint32_t handle;
-};
 
 struct LocalMagicTarget {
     uint64_t unk00;

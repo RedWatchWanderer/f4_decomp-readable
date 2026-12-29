@@ -19,6 +19,10 @@
 #include "shared/Member10_Object.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "BSPointerHandle.h"
+#include "Actor.h"
+#include "shared/HandleManager.h"
+#include "shared/IAIWorldLocation.h"
 
 // @f4 0x140f56700
 namespace ns_GuardPackage_lambda_3917b636_operator_call {
@@ -263,20 +267,8 @@ public:
     uint32_t m_handle;
 };
 
-// src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
 
-// src: PC_PDB_2019
-class Actor : public TESObjectREFR
-{
-};
 
-class HandleManager;
 
 // src: PC_PDB_2019 (NiPointer<T>; released explicitly here)
 template <class T>
@@ -361,7 +353,6 @@ public:
     uint8_t pad18[0x30 - 0x18];
 };
 
-class IAIWorldLocation;
 
 // src: symbol map (IAIWorldLocationSaveLoadUtils::SaveGame)
 namespace IAIWorldLocationSaveLoadUtils
@@ -701,14 +692,6 @@ int GuardPackage_lambda_38cb66cb_operator_call(void* apArg1)
 
 // @f4 0x140f57290
 namespace ns_GuardPackage_lambda_9c1c5d6b_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 

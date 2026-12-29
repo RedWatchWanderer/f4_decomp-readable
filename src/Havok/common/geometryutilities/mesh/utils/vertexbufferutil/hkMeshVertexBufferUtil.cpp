@@ -419,19 +419,7 @@ uint64_t hkMeshVertexBufferUtil_setElementVectorArray(uint64_t argument1,int64_t
 
 // @f4 0x142000ae0
 namespace ns_hkMeshVertexBufferUtil_setElementVectorArray_2 {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult() {}
-    hkResult(hkResultEnum e) : m_enum(e) {}
-
-    hkResultEnum m_enum;
-};
 
 class hkMeshVertexBuffer
 {
@@ -3431,31 +3419,6 @@ void* hkAllocateStack_hkMeshVertexBuffer_LockedVertices_Buffer(int count)
 namespace ns_hkDeallocateStack_hkMeshVertexBuffer_LockedVertices_Buffer {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter TLS slot
-class hkLifoAllocator {
-public:
-    virtual ~hkLifoAllocator();
-    void fastBlockFree(void* p, int numBytesIn) {
-        int numBytes = (numBytesIn + 15) & ~15;
-        if (numBytesIn <= m_slabSize && (static_cast<char*>(p) + numBytes == m_cur) && (m_firstNonLifoEnd != p))
-            m_cur = p;
-        else
-            slowBlockFree(p, numBytes);
-    }
-protected:
-    void slowBlockFree(void* p, int numBytes);
-public:
-    void* m_impl;              // 08
-    int m_slabSize;            // 10
-    void* m_cur;               // 18
-    void* m_end;               // 20
-    void* m_firstNonLifoEnd;   // 28
-};
-class hkMemoryRouter {
-public:
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-    hkLifoAllocator& stack() { return m_stack; }
-    hkLifoAllocator m_stack;
-};
 template <class T>
 void hkDeallocateStack(T* ptr, int n) {
     hkMemoryRouter::getInstance().stack().fastBlockFree(ptr, (n * static_cast<int>(sizeof(T)) + 127) & ~127);
@@ -3524,57 +3487,12 @@ begin:
 namespace ns_hkLocalArray_hkMeshVertexBuffer_LockedVertices_Buffer_ctor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter TLS slot
-class hkLifoAllocator {
-public:
-    virtual ~hkLifoAllocator();
-    void fastBlockFree(void* p, int numBytesIn) {
-        int numBytes = (numBytesIn + 15) & ~15;
-        if (numBytesIn <= m_slabSize && (static_cast<char*>(p) + numBytes == m_cur) && (m_firstNonLifoEnd != p))
-            m_cur = p;
-        else
-            slowBlockFree(p, numBytes);
-    }
-    void* fastBlockAlloc(int numBytesIn) {
-        int numBytes = (numBytesIn + 15) & ~15;
-        void* cur = m_cur;
-        void* next = static_cast<char*>(cur) + numBytes;
-        if (numBytes <= m_slabSize && next <= m_end) {
-            m_cur = next;
-            return cur;
-        }
-        return allocateFromNewSlab(numBytes);
-    }
-protected:
-    void slowBlockFree(void* p, int numBytes);
-    void* allocateFromNewSlab(int nbytes);
-public:
-    void* m_impl;              // 08
-    int m_slabSize;            // 10
-    void* m_cur;               // 18
-    void* m_end;               // 20
-    void* m_firstNonLifoEnd;   // 28
-};
-class hkMemoryRouter {
-public:
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-    hkLifoAllocator& stack() { return m_stack; }
-    hkLifoAllocator m_stack;
-};
 template <typename T>
 T* hkAllocateStack(int n, const char* what = 0) {
     (void)what;
     hkLifoAllocator& a = hkMemoryRouter::getInstance().stack();
     return static_cast<T*>(a.fastBlockAlloc((n * static_cast<int>(sizeof(T)) + 127) & ~127));
 }
-template <class T>
-class hkArrayBase {
-public:
-    enum { DONT_DEALLOCATE_FLAG = 0x80000000 };
-    hkArrayBase() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 template <class T>
 class hkLocalArray : public hkArrayBase<T> {
 public:
@@ -3596,13 +3514,6 @@ template hkLocalArray<hkMeshVertexBuffer::LockedVertices::Buffer>::hkLocalArray(
 namespace ns_hkArray_dtor_hkMeshVertexBuffer {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x142005010)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -3672,13 +3583,6 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 namespace ns_hkArray_clearAndDeallocate_hkMeshVertexBuffer {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x142005240)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 

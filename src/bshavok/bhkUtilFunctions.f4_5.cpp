@@ -13,6 +13,8 @@
 #include "NiRefObject.h"
 #include "MemoryManager.h"
 #include <new>
+#include "NiAVObject.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141d8e5e0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -39,11 +41,9 @@ inline void operator delete(void* apPtr)
     MemoryManager::Instance().Deallocate(apPtr, false);
 }
 
-class NiAVObject;
 class bhkWorld;
 class hknpBSWorld;
 class hknpCollisionQueryCollector;
-struct hknpBodyId;
 struct hknpCollisionResult;
 
 // src: PDB 1.10.155 (class CFilter, its member uiFilter, the constructor and its parameter)
@@ -80,17 +80,9 @@ struct hknpThreadSafetyCheck::Accessor<0>
 
 struct hknpBodyIdBaseDiscriminant;
 
-// src: PDB 1.10.155 (struct hknpBodyId, its base hkHandle and the discriminant type)
-struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
-{
-};
 
 struct hknpMaterialIdBaseDiscriminant;
 
-// src: PDB 1.10.155 (struct hknpMaterialId, its base hkHandle and the discriminant type)
-struct hknpMaterialId : public hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>
-{
-};
 
 // src: PDB 1.10.155 (struct hknpCollisionResult, its position and normal members and the nested BodyInfo)
 struct hknpCollisionResult
@@ -156,13 +148,6 @@ public:
     bool bPickFailed;
 };
 
-// src: PDB 1.10.155 (class hknpBody, its size and m_userData)
-class hknpBody
-{
-public:
-    unsigned char unknown000[0x88];
-    unsigned __int64 m_userData;
-};
 
 class hknpWorld;
 class hknpMotionManager;

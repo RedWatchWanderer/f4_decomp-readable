@@ -20,6 +20,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
+#include "shared/BGSLoadFormData.h"
 
 // @f4 0x1405746c0
 namespace ns_BGSQuestInstanceText_lambda_3917b636_operator_call {
@@ -133,30 +134,6 @@ BGSQuestInstanceText::BGSQuestInstanceText(uint32_t instanceID) : instanceID(ins
 namespace ns_BGSQuestInstanceText_SaveGame {
 class BGSSaveFormBuffer;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);    // slot 17
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // src: PC_PDB_2019 (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
@@ -315,12 +292,6 @@ public:
     uint8_t pad00[0x28];
 };
 
-// src: PC_PDB_2019 (BGSLoadFormData)
-class BGSLoadFormData
-{
-public:
-    uint8_t pad00[0x28];
-};
 
 // src: PC_PDB_2019 (BGSLoadFormBuffer)
 class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData

@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "BSPointerHandle.h"
 #include "TESObjectREFR.h"
+#include "NiObjectNET.h"
 
 // @f4 0x140ec4430
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -92,10 +93,6 @@ static inline const Methods& MethodsOf(Object* object) {
     return **reinterpret_cast<const Methods* const*>(object);
 }
 
-class NiObjectNET : public NiRefObject {
-public:
-    char objectData[0x20];
-};
 class NiAVObject : public NiObjectNET {
 public:
     static void *operator new(size_t);

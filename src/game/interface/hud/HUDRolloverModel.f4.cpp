@@ -10,15 +10,22 @@
 #include <stdlib.h>
 #include "BSIntrusiveRefCounted.h"
 #include "MemoryManager.h"
+#include "shared/BSTValueRequestEvent.h"
+#include "BSTEventSink.h"
+#include "shared/RolloverSuppressedEvent.h"
+#include "shared/HUDRolloverIsCrime.h"
+#include "shared/BSTValueEventSink.h"
+#include "TESObjectREFR.h"
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
+#include "shared/BSTOptional.h"
+#include "shared/BSTValueEvent.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "BSHandleRefObject.h"
+#include "BSTEventSource.h"
 
 // @f4 0x140ab6100
 namespace ns_HUDRolloverModel_ctor {
-// A receiver of one kind of event.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 // An object that takes input events.  src: PC_PDB_2019 (class name)
 class BSInputEventUser {
 public:
@@ -57,7 +64,6 @@ struct HUDReinitializedEvent;
 class PlayerCommandTypeEvent;
 class CompanionMenuEnabled;
 class QuickContainerStateRequiresUpdate;
-class RolloverSuppressedEvent;
 class IsPipboyActiveEvent;
 class PlayerCrosshairModeEvent;
 class PlayerActivatePickRefEvent;
@@ -189,19 +195,16 @@ class MultiActivateUseRolloverEvent { int v; };
 class CompanionMenuEnabled { };
 class InventoryUpdateEvent { int v; };
 class QuickContainerStateRequiresUpdate { };
-class RolloverSuppressedEvent { };
 class IsPipboyActiveEvent { };
 struct HUDCommmandModeEvent { };
 class HUDRolloverStateEvent { };
 class PlayerCrosshairModeEvent { };
-struct HUDRolloverIsCrime { };
 class PlayerActivatePickRefEvent { };
 
 template <class T> class BSTEventSink { public: virtual ~BSTEventSink() {} virtual void ProcessEvent() {} };
 template <class T> struct BSTEventSource { void UnregisterSink(BSTEventSink<T>* s); char pad[8]; };
 template <class T> struct GlobalSource { char pad[0x10]; BSTEventSource<T> src; };
 
-template <class T> struct BSTValueEventSink;
 template <class T> struct BSTValueEventSource { virtual ~BSTValueEventSource(); char pad[0x10]; };
 template <> struct BSTValueEventSource<HUDRolloverStateEvent> { virtual ~BSTValueEventSource(); char pad[0x38]; };
 
@@ -992,7 +995,6 @@ namespace ns_HUDRolloverModel_lambda_eb92ed9c_operator_call {
 // robot workbench, looked up once through BuildABot::QBuildRobot and then kept as a handle; returns a smart pointer
 // to it (null when the handle no longer resolves).
 
-class TESObjectREFR;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21, 5>)
 template <int INDEX_BITS, int AGE_BITS>
@@ -1012,18 +1014,7 @@ public:
     Handle Handle;    // 00
 };
 
-// src: modding community (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer();
 
-    T* m_pObject;    // 00
-};
-
-class HandleManager;
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<T, Manager>)
 template <class T, class Manager>
@@ -1246,15 +1237,7 @@ struct BSTOptional {
     bool hasValue;
 };
 
-template <class E>
-class BSTValueRequestEvent;
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual int ProcessEvent(const T& a_event, void* a_source) = 0;
-};
 
 template <class T>
 class BSTEventSource {
@@ -1322,12 +1305,6 @@ namespace BSTGlobalEvent {
 }
 struct HUDCommmandModeEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -1398,12 +1375,6 @@ namespace BSTGlobalEvent {
 }
 struct HUDReinitializedEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -1475,12 +1446,6 @@ namespace BSTGlobalEvent {
 struct AutoLoadDoorRolloverEvent;
 template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -1552,12 +1517,6 @@ namespace BSTGlobalEvent {
 struct HUDCommmandModeEvent;
 template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -1629,12 +1588,6 @@ namespace BSTGlobalEvent {
 struct HUDReinitializedEvent;
 template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -1706,12 +1659,6 @@ namespace BSTGlobalEvent {
 struct PickRefStateChangedEvent;
 template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -1783,12 +1730,6 @@ namespace BSTGlobalEvent {
 class CompanionMenuEnabled;
 template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -1860,12 +1801,6 @@ namespace BSTGlobalEvent {
 class InventoryUpdateEvent;
 template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -1937,12 +1872,6 @@ namespace BSTGlobalEvent {
 class PlayerCommandTypeEvent;
 template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -2014,12 +1943,6 @@ namespace BSTGlobalEvent {
 class QuickContainerStateRequiresUpdate;
 template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -2090,12 +2013,6 @@ namespace BSTGlobalEvent {
 }
 class InventoryUpdateEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -2166,12 +2083,6 @@ namespace BSTGlobalEvent {
 }
 class PipboyLightEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -2242,12 +2153,6 @@ namespace BSTGlobalEvent {
 }
 class PlayerCommandTypeEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -2311,63 +2216,10 @@ namespace ns_BSTValueEventSource_HUDRolloverStateEvent_dtor {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
-// Holds a spin lock for its lifetime.  src: modding community (CommonLibF4)
-struct BSAutoLock {
-    explicit BSAutoLock(BSSpinLock& spinLock) : lock(&spinLock) { BSSpinLock_Lock(lock, 0); }
-    ~BSAutoLock()
-    {
-        if (lock) {
-            lock->Unlock();
-        }
-    }
 
-    BSSpinLock* lock;
-};
-
-// A value that may be absent.  src: modding community (Buffout 4 PDB)
-template <class T>
-struct BSTOptional {
-    BSTOptional() : hasValue(false) {}
-    ~BSTOptional() { Reset(); }
-
-    bool operator==(const T& other) const { return HasValue() && GetValue() == other; }
-    bool HasValue() const { return hasValue; }
-
-    BSTOptional& operator=(T& other)
-    {
-        if (HasValue()) {
-            GetValue() = other;
-        } else {
-            new (storage) T(other);
-            hasValue = true;
-        }
-        return *this;
-    }
-
-    // Destroys the value, if any.  src: modding community (CommonLibF4)
-    void Reset()
-    {
-        if (hasValue) {
-            GetValue().~T();
-            hasValue = false;
-        }
-    }
-
-    T& GetValue() { return *reinterpret_cast<T*>(storage); }
-    const T& GetValue() const { return *reinterpret_cast<const T*>(storage); }
-
-    // The value's storage (a T only while hasValue is set).  src: reasoned
-    union {
-        uint8_t storage[sizeof(T)];
-        void* alignment;
-    };
-    bool hasValue;
-};
 
 // src: modding community (Buffout 4 PDB)
 class HUDRolloverStateEvent;
-template <class Event>
-class BSTValueRequestEvent;
 
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
@@ -2419,16 +2271,6 @@ struct BSTValueEventValue<HUDRolloverStateEvent> {
     typedef ShowRolloverParameters Type;
 };
 
-// The event a value source sends: the value, or none.  src: modding community (Buffout 4 PDB)
-template <class Event>
-struct BSTValueEvent {
-    typedef typename BSTValueEventValue<Event>::Type ValueType;
-
-    BSTValueEvent() {}
-    explicit BSTValueEvent(ValueType& value) { optionalValue = value; }
-
-    BSTOptional<ValueType> optionalValue;
-};
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -2464,12 +2306,6 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
 };
 
-// Asks a value source for its value: the sink to send it to.  src: modding community (Buffout 4 PDB)
-template <class Event>
-class BSTValueRequestEvent {
-public:
-    BSTEventSink<BSTValueEvent<Event> >* requester;
-};
 
 // Keeps the latest value of an event and sends it to whoever asks.  src: RTTI
 template <class Event>
@@ -2724,7 +2560,6 @@ public:
     T* pPtr;
 };
 
-class DynamicMemoryManagementPol;
 
 // src: PDB 1.10.155 (class template, members, constructors, destructor, QString and assignment;
 // Set is bound in the shared symbol map at 0x140044040)
@@ -3035,7 +2870,6 @@ public:
     T* pPtr;
 };
 
-class DynamicMemoryManagementPol;
 
 // src: PDB 1.10.155 (class template, members, constructors, destructor, QString and assignment;
 // Set is bound in the shared symbol map at 0x140044040)
@@ -3211,22 +3045,6 @@ namespace ns_BSTCachedCalculation_lambda_eb92ed9c_operator_call {
 // it. The lambda's own name cannot be spelled in source, so this instance is written as a plain member under its
 // placeholder name.
 
-// src: RTTI (BSHandleRefObject: NiRefObject whose low 10 count bits are the reference count)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis() throw();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long refCount;  // 08
-};
 
 // src: RTTI (TESObjectREFR; its BSHandleRefObject base sits at +0x20)
 class TESObjectREFR
@@ -3294,7 +3112,6 @@ public:
 
 typedef NiPointer<TESObjectREFR> ObjectRefPtr;
 
-class HandleManager;
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<T,HandleManager>::GetSmartPointer)
 template <class T, class Manager>
@@ -3686,8 +3503,6 @@ struct BSTOptional {
 
 // src: modding community (Buffout 4 PDB)
 class HUDRolloverStateEvent;
-template <class Event>
-struct BSTValueRequestEvent;
 
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
@@ -3739,16 +3554,6 @@ struct BSTValueEventValue<HUDRolloverStateEvent> {
     typedef ShowRolloverParameters Type;
 };
 
-// The event a value source sends: the value, or none.  src: modding community (Buffout 4 PDB)
-template <class Event>
-struct BSTValueEvent {
-    typedef typename BSTValueEventValue<Event>::Type ValueType;
-
-    BSTValueEvent() {}
-    explicit BSTValueEvent(ValueType& value) { optionalValue = value; }
-
-    BSTOptional<ValueType> optionalValue;
-};
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -3756,22 +3561,8 @@ enum BSEventNotifyControl {
     kStop = 1
 };
 
-template <class Event>
-class BSTEventSource;
 
-// Receives events of one type.  src: RTTI
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
-// Asks a value source for its value: the sink to send it to.  src: modding community (Buffout 4 PDB)
-template <class Event>
-struct BSTValueRequestEvent {
-    BSTEventSink<BSTValueEvent<Event> >* requester;
-};
 
 // Keeps the latest value of an event and sends it to whoever asks.  src: RTTI
 template <class Event>
@@ -3863,8 +3654,6 @@ struct BSTOptional {
 
 // src: modding community (Buffout 4 PDB)
 class HUDRolloverStateEvent;
-template <class Event>
-struct BSTValueRequestEvent;
 
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
@@ -3916,16 +3705,6 @@ struct BSTValueEventValue<HUDRolloverStateEvent> {
     typedef ShowRolloverParameters Type;
 };
 
-// The event a value source sends: the value, or none.  src: modding community (Buffout 4 PDB)
-template <class Event>
-struct BSTValueEvent {
-    typedef typename BSTValueEventValue<Event>::Type ValueType;
-
-    BSTValueEvent() {}
-    explicit BSTValueEvent(ValueType& value) { optionalValue = value; }
-
-    BSTOptional<ValueType> optionalValue;
-};
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -3933,22 +3712,8 @@ enum BSEventNotifyControl {
     kStop = 1
 };
 
-template <class Event>
-class BSTEventSource;
 
-// Receives events of one type.  src: RTTI
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
-// Asks a value source for its value: the sink to send it to.  src: modding community (Buffout 4 PDB)
-template <class Event>
-struct BSTValueRequestEvent {
-    BSTEventSink<BSTValueEvent<Event> >* requester;
-};
 
 // Keeps the latest value of an event and sends it to whoever asks.  src: RTTI
 template <class Event>
@@ -3993,21 +3758,6 @@ inline void UnlockSpinLock(BSSpinLock* lock) {
     }
 }
 
-// Holds a spin lock for a scope.  src: modding community (BSAutoLock)
-struct BSAutoLock {
-    explicit BSAutoLock(BSSpinLock* lock) : lock(lock) {
-        if (lock) {
-            BSSpinLock_Lock(lock, 0);
-        }
-    }
-    ~BSAutoLock() {
-        if (lock) {
-            UnlockSpinLock(lock);
-        }
-    }
-
-    BSSpinLock* lock;
-};
 
 
 struct LockGuard {
@@ -4158,8 +3908,6 @@ enum BSEventNotifyControl {
     BSEventNotify_Stop = 1
 };
 
-template <class T>
-class BSTEventSource;
 
 // Event sink interface.  src: RTTI
 template <class T>
@@ -4607,8 +4355,6 @@ struct BSTOptional {
 
 // src: modding community (Buffout 4 PDB)
 class PlayerActivatePickRefEvent;
-template <class Event>
-struct BSTValueRequestEvent;
 
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
@@ -4618,12 +4364,6 @@ struct BSTValueEventValue<PlayerActivatePickRefEvent> {
     typedef uint32_t Type;  // BSPointerHandle<TESObjectREFR>: its 32-bit handle value  // src: reasoned
 };
 
-// Receives events of one type.  src: RTTI
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-};
 
 // Keeps the latest value of an event and sends it to whoever asks.  src: RTTI
 template <class Event>
@@ -4697,8 +4437,6 @@ class PlayerCrosshairModeEvent;
 // src: modding community (Buffout 4 PDB)
 enum CrosshairMode {
 };
-template <class Event>
-struct BSTValueRequestEvent;
 
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
@@ -4708,12 +4446,6 @@ struct BSTValueEventValue<PlayerCrosshairModeEvent> {
     typedef CrosshairMode Type;
 };
 
-// Receives events of one type.  src: RTTI
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-};
 
 // Keeps the latest value of an event and sends it to whoever asks.  src: RTTI
 template <class Event>

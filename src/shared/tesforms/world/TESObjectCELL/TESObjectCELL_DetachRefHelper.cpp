@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "fields/TESObjectCELL.h"
+#include "NiPoint3.h"
 typedef uint64_t vfunc_t(...);
 
 class BGSLoadedReferenceCollection;
@@ -11,7 +12,6 @@ class BSMultiBoundNode;
 class BSTreeNode;
 class ExtraDataList;
 class NiNode;
-class NiPoint3;
 class TESForm;
 class TESObjectCELL;
 class TESObjectREFR;

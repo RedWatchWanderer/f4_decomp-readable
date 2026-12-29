@@ -7,6 +7,8 @@
 #include "shared/HkReferencedObject.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "havok_base.h"
+#include "hkMultiMap.h"
 
 // @f4 0x141a91760
 namespace ns_hkCommandRouter_registerProcess {
@@ -51,15 +53,8 @@ namespace ns_hkCommandRouter_unregisterProcess {
 // src: PC_PDB_2019 0x141a917e0
 // Real name: hkCommandRouter::unregisterProcess(hkProcess* handler)
 
-struct hkResult {
-    hkResult() : m_value(0) {}
-    int m_value;
-};
 
-struct hkContainerHeapAllocator {};
 
-template <class T>
-struct hkMultiMapOperations {};
 
 template <class K, class V, class OPS, class ALLOC>
 struct hkMultiMap {
@@ -75,11 +70,6 @@ public:
     virtual void getCommands(const unsigned char*& commands, int& numCommands) = 0;
 };
 
-class hkReferencedObject {
-    void* m_vfptr;
-    uint32_t m_memSizeAndFlags;
-    uint16_t m_referenceCount;
-};
 
 class hkCommandRouter : public hkReferencedObject {
 public:

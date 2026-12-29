@@ -15,6 +15,7 @@
 #include <windows.h>
 #include "BSSpinLock.h"
 #include "shared/Member10_Object.h"
+#include "NiObject.h"
 
 // @f4 0x141b974b0
 namespace ns_NiObjectNET_LoadBinary {
@@ -616,10 +617,6 @@ Owner_NiObjectNET_GetExtraData::NiObjectNET_GetExtraData(const char* name)
 namespace ns_NiObjectNET_RemoveExtraData {
 struct NiRTTI;
 
-class NiObject : public NiRefObject {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 class NiTimeController;
 class NiExtraDataContainer;

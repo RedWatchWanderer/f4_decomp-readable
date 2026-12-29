@@ -31,6 +31,15 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/BSTSetKeyValuePolicy.h"
 #include "shared/DynamicMemoryManagementPol.h"
+#include "shared/PipboyValue.h"
+#include "ActorValue.h"
+#include "shared/HandleManager.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "NiAVObject.h"
+#include "shared/BSTArrayIterator.h"
+#include "NiPointer.h"
+#include "Actor.h"
 
 // @f4 0x140c23490
 namespace ns_PipboyMapData_ctor {
@@ -52,15 +61,7 @@ struct LocalMapCameraUpdate { struct Event; };
 struct TESLocationClearedEvent;
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 
-template <class Event>
-class BSTEventSource;
 
-template <class Event>
-class __declspec(novtable) BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual uint32_t ProcessEvent(const Event& arEvent, BSTEventSource<Event>* apSource) = 0;
-};
 
 // BSTHashMap<K, V> scatter table; S is the instantiation's empty-chain sentinel.
 template <const uint32_t* S>
@@ -88,10 +89,6 @@ struct PipboyArray {
 };
 
 class PipboyThrottleManager;
-class PipboyValue {
-public:
-    virtual ~PipboyValue();
-};
 class PipboyObject : public PipboyValue {
 };
 
@@ -180,8 +177,6 @@ namespace BSCRC32
 
 class MapMarkerData;
 class PipboyObject;
-class ActorValue;
-class HandleManager;
 class BGSLocation;
 class BGSKeyword;
 class TESObjectCELL;
@@ -239,10 +234,6 @@ public:
     unsigned int iBits;   // 0x0
 };
 
-template <class T0, class T1>
-class BSPointerHandle : public T1
-{
-};
 
 // A reference.  src: PC_PDB_2019 class layouts (TESForm 0x20, the reference counter at 0x20, data at 0xc0, size 0x110)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -1034,7 +1025,6 @@ public:
     T* m_pObject;
 };
 
-class HandleManager;
 template<class T, class Manager> class BSPointerHandleManagerInterface
 {
 public:
@@ -1085,11 +1075,6 @@ public:
     TESForm* pObjectArray[256];         // 0x20
 };
 
-template<class T> class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 // The editor-location slot the shared TESObjectREFR does not name yet (slot 76).
 struct TESObjectREFR_vtbl
@@ -1161,10 +1146,6 @@ inline unsigned int CalculateHash(unsigned int auiKey)
     return crc;
 }
 
-// The map from a marker to its pipboy object, and from a pipboy id to its marker.  // src: reasoned
-struct NoOpPreviousValueFunctor
-{
-};
 
 struct MarkerObjectEntry;
 struct MarkerObjectTable;
@@ -1394,9 +1375,7 @@ BSContainer::ForEachResult PipboyMapData::UpdateQuestTargetFunctor::operator()(T
 
 // @f4 0x140c257e0
 namespace ns_PipboyMapData_UpdatePlayerMarkerPosition {
-class HandleManager;
 class TESWorldSpace;
-class NiAVObject;
 class PipboyObject;
 struct _RTL_CRITICAL_SECTION;
 
@@ -1439,23 +1418,6 @@ public:
     float z;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
 // src: modding-community layout (the position at d0)
@@ -1723,16 +1685,10 @@ namespace BSContainer
     };
 }
 
-class TESObjectREFR;
 template <unsigned int N, unsigned int M> class BSUntypedPointerHandle { public: unsigned int uiHandle; };
 template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public H {};
 
 class PipboyObject;
-class PipboyValue
-{
-public:
-    virtual ~PipboyValue();
-};
 class PipboyArray : public PipboyValue
 {
 public:
@@ -1799,15 +1755,6 @@ struct RefrHandleMap
 
 typedef BSPointerHandle<TESObjectREFR> RefrHandle;
 
-template <class T>
-struct BSTArrayIterator
-{
-    BSTArrayIterator(T* apItem) : pItem(apItem) {}
-    bool operator!=(const BSTArrayIterator& arOther) const { return pItem != arOther.pItem; }
-    BSTArrayIterator& operator++() { ++pItem; return *this; }
-    T& operator*() const { return *pItem; }
-    T* pItem;
-};
 
 struct HandleArray
 {
@@ -1935,14 +1882,6 @@ private:
 template <class T>
 class BSScrapList : public BSTList<T, BSTListScrapAllocator> {};
 
-template <class T>
-class NiPointer {
-public:
-    T* operator->() const { return object; }
-
-private:
-    T* object;
-};
 
 template <unsigned IndexBits, unsigned AgeBits>
 class BSUntypedPointerHandle {
@@ -2230,7 +2169,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& aruiCRC, unsigned int auiData, unsigned int auiSeed);
 }
 
-class TESObjectREFR;
 class TESQuest;
 class PipboyObject;
 class QuestTargetArray;
@@ -2991,14 +2929,7 @@ public:
     unsigned int uiHandle;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle(const BSPointerHandle& aRhs) throw() : H(aRhs) {}
-};
 
-class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 class BGSQuestObjective;
@@ -3270,12 +3201,6 @@ public:
     uint8_t unknown030[0xe0];
 };
 
-// src: PDB 1.10.155 (class Actor: the primary base and the size)
-class Actor : public TESObjectREFR
-{
-public:
-    uint8_t unknown110[0x380];
-};
 
 // src: PDB 1.10.155 (class PlayerCharacter: primary base, QPlayerMapMarker and QLastUsedPowerArmor (the handles by value),
 // QPlayerMarkerPath and QLastUsedPowerArmorMarkerPath, hPlayerMapMarker at +0xbc4, pPlayerMarkerPath at +0xbc8,
@@ -3761,12 +3686,6 @@ public:
     uint8_t unknown030[0xe0];
 };
 
-// src: PDB 1.10.155 (class Actor: the primary base and the size)
-class Actor : public TESObjectREFR
-{
-public:
-    uint8_t unknown110[0x380];
-};
 
 // src: PDB 1.10.155 (class PlayerCharacter: primary base, QLastUsedPowerArmor (the handle by value) and
 // QLastUsedPowerArmorMarkerPath, hLastUsedPowerArmor at +0xd90, pLastUsedPowerArmorMarkerPath at +0xd98; size 0xe10); the
@@ -4153,23 +4072,6 @@ public:
     Handle kHandle;
 };
 
-// NiRefObject's reference count with the handle index above its low ten bits: the object is deleted when they reach zero.
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer
@@ -4331,8 +4233,6 @@ NiPoint3 PipboyMapData::GetPositionFromRef(BSPointerHandle<TESObjectREFR> ahRef,
 
 // @f4 0x140c28430
 namespace ns_PipboyMapData_lambda_9253dbdd_operator_call {
-class HandleManager;
-class BSFixedString;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -4350,23 +4250,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members)
@@ -4715,12 +4598,6 @@ namespace BSTGlobalEvent {
 }
 struct PlayerUpdateEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -4802,8 +4679,6 @@ protected:
 
 extern const char str_empty[];
 
-class DynamicMemoryManagementPol
-{};
 
 template <class Char, int Capacity, class Policy>
 class BSStringT

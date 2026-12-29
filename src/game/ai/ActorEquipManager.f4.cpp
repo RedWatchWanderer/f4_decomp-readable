@@ -17,6 +17,9 @@
 #include "shared/BGSEquipIndex.h"
 #include "shared/BSTArrayIteratorBase.h"
 #include "shared/BSTIteratorBase.h"
+#include "Actor.h"
+#include "NiPointer.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x140e1c0b0
 namespace ns_ActorEquipManager_UnequipObject {
@@ -128,7 +131,6 @@ bool ActorEquipManager::UnequipObject(Actor* apActor, const BGSObjectInstance& a
 
 // @f4 0x140e1c270
 namespace ns_ActorEquipManager_UnequipSpell_BGSEquipSlot {
-class Actor;
 class BGSEquipSlot;
 
 class SpellItem : public TESForm
@@ -218,14 +220,6 @@ public:
     BSTSmartPointer<TBO_InstanceData> spInstanceData;
 };
 class EquippedItemData : public NiRefObject {};
-template<class T> class NiPointer {
-public:
-    T* m_pObject;
-    ~NiPointer() {
-        T* object = m_pObject;
-        if (object) object->DecRefCount();
-    }
-};
 class EquippedItem {
 public:
     BGSObjectInstance Item;
@@ -336,9 +330,6 @@ namespace BSContainer
     };
 }
 
-enum ENUM_FORM_ID
-{
-};
 
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
@@ -1103,16 +1094,6 @@ public:
 };
 
 class ScrapHeap;
-class BSScrapArrayAllocator
-{
-public:
-    BSScrapArrayAllocator() : pScrapHeap(0), data(0), capacity(0) {}
-    void Deallocate();
-
-    ScrapHeap* pScrapHeap;   // name is a guess
-    void* data;
-    uint32_t capacity;
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
@@ -1421,22 +1402,6 @@ struct ObjectEquipParams
     bool bExtraWasDeleted;                        // 0x1d
 };
 
-// src: PC_PDB_2019 (BSTArray iterator: a pointer to the current element)
-template <class T>
-class BSTArrayIterator : public BSTIteratorBase
-{
-public:
-    BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-    T& operator*() const { return *pCurrent; }
-
-    T* pCurrent;
-};
 
 // src: PC_PDB_2019 (BSTArray<T, Allocator>)
 template <class T, class Allocator>
@@ -1517,29 +1482,6 @@ class NiRefCountedData : public NiRefObject
 {
 };
 
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    // Q14: the initializer's store is repeated after the count, as in the game's copies (verified form of 0x14075fae0)
-    NiPointer(const NiPointer& arOther) : m_pObject(arOther.m_pObject)
-    {
-        T* pObject = arOther.m_pObject;
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-    ~NiPointer()
-    {
-        T* pObject = m_pObject;
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (EquippedItem, 0x28 bytes; as in the verified 0x140effa80 family)
 class EquippedItem
@@ -1667,13 +1609,6 @@ enum ForEachResult
 };
 }
 
-// src: PC_PDB_2019 (TESForm: the form type at 0x1a)
-class TESForm
-{
-public:
-    char cTESForm[0x1a];
-    unsigned char cFormType;   // 0x1a
-};
 
 class TESBoundObject : public TESForm
 {

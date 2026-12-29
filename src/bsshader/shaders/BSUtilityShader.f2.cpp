@@ -8,29 +8,21 @@
 #include <d3d11.h>
 #include <DirectXMath.h>
 #include <emmintrin.h>
+#include "shared/BSShader.h"
+#include "shared/NiColorA.h"
+#include "NiBound.h"
 
 // @f4 0x1428bab50
 namespace ns_BSUtilityShader_SetupGeometry {
 
 // Classes the shared headers do not declare yet. Names and offsets are the PDB layouts of these classes, cut down to
 // what this function uses.
-class BSShader;
 class BSInstanceGroupPass;
 class BSLight;
 class BSMergeInstancedTriShape;
 class BSLeafAnimNode;
 
-struct NiColorA
-{
-    float r, g, b, a;
-};
 
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 extern float BSGraphics_Renderer_GetShaderConstantPointer_tmp[]; // scratch vertex constants
 extern float BSGraphics_Renderer_GetShaderConstantPointer_tmp_2[]; // scratch pixel constants

@@ -13,6 +13,7 @@
 #include "havok_base.h"
 #include <new>
 #include "shared/CFilter.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x14027bd40
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -129,13 +130,6 @@ namespace hknpShapeType
 {
 enum Enum : int;
 }
-class hknpShape : public hkReferencedObject
-{
-  public:
-    virtual hknpShapeType::Enum getType() const;
-    virtual int calcSize() const;
-    virtual void calcAabb(const hkTransformf&, hkAabb&) const;
-};
 struct FlexTriangleMesh;
 
 static inline void SetPoint(NiPoint4& out, float x, float y, float z, float w)

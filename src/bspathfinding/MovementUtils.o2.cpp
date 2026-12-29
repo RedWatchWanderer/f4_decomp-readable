@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include "shared/Vector3.h"
+#include "NiPoint3A.h"
 
 // @f4 0x1424e9ac0
 namespace ns_MovementUtils_ComputeRotationFromDelta_2 {
@@ -292,7 +293,6 @@ void MovementUtils_ClampEulerAngleVector(const Vec3* v, const Vec3* limit, Vec3*
 namespace ns_MovementVector_SetDirectionAndSpeed_float {
 extern "C" float atan2f(float, float);
 
-class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
 
 class MovementVector {
 public:

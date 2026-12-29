@@ -17,6 +17,9 @@
 #include "shared/ManagedObject.h"
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "shared/OwnerStandIn.h"
+#include "shared/BGSPackageDataList.h"
+#include "TESObjectREFR.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1406b1110
 namespace ns_BGSPackageDataRef_lambda_3917b636_operator_call {
@@ -118,7 +121,6 @@ public:
 };
 
 class TESQuest;
-class BGSPackageDataList;
 
 struct AIWorldLocationContext {
     TESObjectREFR* rUser;
@@ -363,7 +365,6 @@ uint32_t BGSPackageDataRef::GetCount()
 
 // @f4 0x1406b14f0
 namespace ns_BGSPackageDataRef_Validate {
-class TESObjectREFR;
 class TESQuest;
 
 extern const uint32_t BSUntypedPointerHandle_21_5_hNull;    // invalid handle
@@ -390,13 +391,6 @@ public:
     uint32_t iBits;
 };
 
-template <class T, class Base>
-class BSPointerHandle : public Base
-{
-public:
-    BSPointerHandle() { this->iBits = BSUntypedPointerHandle_21_5_hNull; }
-    BSPointerHandle(const BSPointerHandle& o) { this->iBits = o.iBits; }
-};
 
 inline bool IsHandleValid(uint32_t handle)
 {
@@ -928,7 +922,6 @@ void BGSPackageDataPointerTemplate_dtor_IAITarget(uint64_t *argument1)
 
 // @f4 0x1406b1ed0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSPackageDataRef {
-class IPackageData;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -962,7 +955,6 @@ IBSTCreator<IPackageData>* AutoRegisterCreator_BGSPackageDataRef_ScalarDeletingD
 
 // @f4 0x1406b1f20
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageDataRef {
-class IPackageData;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1020,7 +1012,6 @@ void* BGSPackageDataPointerTemplate_scalar_deleting_dtor_IAITarget(void* object,
 
 // @f4 0x1406b1fd0
 namespace ns_BSTDerivedCreator_BGSPackageDataRef_IPackageData_scalar_deleting_dtor {
-class IPackageData;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1079,13 +1070,6 @@ void* BGSPackageDataRef_scalar_deleting_dtor(void* object, uint32_t flags)
 namespace ns_BGSPackageDataPointerTemplate_Compare_IAITarget {
 // src: PC_PDB_2019 0x1406b2080
 
-// The interface every piece of package data implements.
-class IPackageData
-{
-public:
-	virtual ~IPackageData();
-	virtual bool Compare(const IPackageData* apCompare) const;
-};
 
 // A resolved package target: what the package acts on.
 class PackageTarget

@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141a99350
 namespace ns_hkxAttributeGroup_getBoolValue {
@@ -361,9 +362,6 @@ namespace ns_hkArrayBase_hkxAttribute_insertAt {
 // hkArrayBase<hkxAttribute>::_insertAt
 // Inserts count elements at the given index through the splice path.
 
-class hkMemoryAllocator
-{
-};
 
 struct hkxAttribute
 {
@@ -388,7 +386,6 @@ template void hkArrayBase<hkxAttribute>::_insertAt(hkMemoryAllocator& alloc, int
 
 // @f4 0x141a9a060
 namespace ns_hkArrayBase_hkxAttribute_reserve {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}

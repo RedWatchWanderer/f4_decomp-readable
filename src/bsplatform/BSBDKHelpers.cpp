@@ -4311,11 +4311,6 @@ LargeBlock* BSTScatterTable_ctor_char(LargeBlock* block)
 
 // @f4 0x1425a6130
 namespace ns_BSTScatterTableBase_ctor_bnet {
-struct ScatterEntry
-{
-    uint64_t unk00;
-    void* next;
-};
 
 extern ScatterEntry BSTScatterTableKernel_deadbeef_bnet;
 
@@ -5465,12 +5460,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpe
 
 // @f4 0x1425a6dc0
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers_2 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -5830,11 +5819,6 @@ struct Element
     void* unk08;
 };
 
-// A comparison functor passed by value.
-struct Less
-{
-    bool unused;
-};
 
 void std_Adjust_heap_StringCountryPair(Element* first, int start, int64_t count, void* d, Less pred);
 

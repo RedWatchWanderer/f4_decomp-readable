@@ -4,6 +4,11 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include <memory>
+#include "shared/HandleManager.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
+#include "TESObjectREFR.h"
+#include "NiPointer.h"
 
 // @f4 0x1404341e0
 namespace ns_REFREventCallbacks_IEventCallback_LoadAndCreate {
@@ -302,9 +307,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -408,45 +410,9 @@ unsigned int TESHitEvent::GetSourceFormID() const
 
 // @f4 0x140434d40
 namespace ns_TESObjectREFR_Events_SendBookRead {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    long m_uiRefCount;
-};
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-};
-
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& o) : m_pObject(o.m_pObject) { Attach(o.m_pObject); }
-    void Attach(T* p)
-    {
-        if (p)
-            p->IncRefCount();
-        m_pObject = p;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 struct TESBookReadEvent {
     TESBookReadEvent(const NiPointer<TESObjectREFR>& ref, uint32_t baseID, uint16_t uniqueID) : hRef(ref), uiBaseID(baseID), usUniqueID(uniqueID) {}
@@ -1301,46 +1267,9 @@ void TESObjectREFR_Events_SendReset(const ObjectRef* reference)
 
 // @f4 0x1404380e0
 namespace ns_TESObjectREFR_Events_SendSwitchRaceCompleteEvent {
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRef() { _InterlockedIncrement(&refCount); }
-    void DecRef()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    long refCount;  // 08
-};
 
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(const NiPointer& rhs) : object(rhs.object)
-    {
-        T* obj = rhs.object;
-        if (obj)
-            obj->IncRef();
-        object = obj;
-    }
-    ~NiPointer()
-    {
-        if (object)
-            object->DecRef();
-    }
-
-    T* object;
-};
 
 void* QSource_TESSwitchRaceCompleteEvent();
 void BSTEventSource_TESSwitchRaceCompleteEvent_Notify(void* manager, const NiPointer<TESObjectREFR>& ref);

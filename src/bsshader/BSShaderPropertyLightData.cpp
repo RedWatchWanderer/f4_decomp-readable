@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "shared/HandleOwner.h"
+#include "NiBound.h"
 
 // @f4 0x1428b0b80
 namespace ns_Umbra_QueryState_ctor_caller {
@@ -161,7 +162,6 @@ struct MemoryContextScope {
 };
 
 class BSLight;
-class NiBound;
 
 extern void BSTArray_BSLight_BSTArrayHeapAllocator_Remove(void *self, unsigned int aiIndex, unsigned int aiHowMany) throw();
 extern bool BSTArrayBase_InsertUninitialized(BSTArrayBase *self, void *arFunctor, void *apBuffer, unsigned int auiAllocSize,

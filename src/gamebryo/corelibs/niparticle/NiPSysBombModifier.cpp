@@ -8,6 +8,7 @@
 #include <type_traits>
 #include "shared/VirtualObject.h"
 #include "BSFixedString.h"
+#include "NiAVObject.h"
 
 // @f4 0x141c6a790
 namespace ns_NiPSysBombModifier_CopyMembers {
@@ -228,7 +229,6 @@ uint64_t NiPSysBombModifier_SaveBinary(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x141c6ab60
 namespace ns_NiPSysBombModifier_ctor_char {
-class NiAVObject;
 class NiPSysModifier;
 
 BSFixedString* BSFixedString_ctor_char(BSFixedString* str, const char* text);

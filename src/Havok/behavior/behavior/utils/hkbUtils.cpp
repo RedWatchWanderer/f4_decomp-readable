@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
+#include "havok_base.h"
 
 // @f4 0x141881c50
 namespace ns_hkMath_quadAsin_hkbUtils {
@@ -198,7 +199,6 @@ struct ProfileLog {
     ProfileEvent* end;
 };
 
-struct hkContainerHeapAllocator {};
 struct hkbNodeInfo {
     unsigned char m_data[0x3a];
     unsigned char m_flags3a;
@@ -676,9 +676,6 @@ namespace ns_hkLocalPointerMap_int_hkbEventPayload_hkContainerHeapAllocator_ctor
 extern unsigned hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
-template <typename T> struct hkMapOperations
-{
-};
 
 class hkLifoAllocator
 {
@@ -694,17 +691,6 @@ protected:
     friend struct hkMapUser;
 };
 
-template <typename K, typename V, typename Ops>
-class hkMapBase
-{
-public:
-    static int getSizeInBytesFor(int numElements);
-    void init(void* buffer, int sizeInBytes);
-
-    void* elem;             // 0x00
-    int numElems;           // 0x08
-    int hashMod;            // 0x0c
-};
 
 typedef hkMapBase<unsigned long long, unsigned long long, hkMapOperations<unsigned long long> > hkMap64;
 
@@ -960,18 +946,7 @@ namespace ns_hkArray_short_hkContainerHeapAllocator_reserveExactly {
 // Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
 class hkMemoryAllocator;
 
-// Success or failure.  src: modding community (Buffout 4 PDB)
-enum hkResultEnum {
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-// src: modding community (Buffout 4 PDB)
-struct hkResult {
-    hkResult(hkResultEnum value) : m_enum(value) {}
-
-    hkResultEnum m_enum;
-};
 
 // Havok's untyped array growth.  src: modding community (Buffout 4 PDB)
 struct hkArrayUtil {
@@ -981,21 +956,6 @@ struct hkArrayUtil {
     static void hkArrayUtil_reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
 };
 
-// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    hkResult _reserve(hkMemoryAllocator& allocator, int n);
-    T& _expandOne(hkMemoryAllocator& allocator);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 // hkContainerHeapAllocator::s_alloc  // src: reasoned (the allocator Havok containers use)
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;

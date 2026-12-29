@@ -18,6 +18,8 @@
 #include "shared/PoolBlock.h"
 #include "shared/QueueNode.h"
 #include "shared/TwoPointers.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/ScriptParameter.h"
 
 // @f4 0x1413edcc0
 namespace ns_BGSTESFormBindings_lambda_3763db3e_ctor {
@@ -144,12 +146,6 @@ class TESObjectREFR : public TESObjectREFRBases, public IKeywordFormBase
 {
 };
 
-// src: PC_PDB_2019 (BSTObjectArenaScrapAllocBase)
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    void* pScrapHeap;
-};
 
 // src: PC_PDB_2019 (BSTObjectArenaScrapAlloc)
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
@@ -512,7 +508,6 @@ void GameScript_BindTESFormTypeToScript(Object* apThis)
 
 // @f4 0x1413ee410
 namespace ns_GameScript_BindTESFormToScript {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
@@ -573,11 +568,6 @@ struct ScriptType
     }
 };
 
-struct ScriptParameter
-{
-    const char* name;
-    ScriptType type;
-};
 
 typedef void (*NativeCallback)();
 

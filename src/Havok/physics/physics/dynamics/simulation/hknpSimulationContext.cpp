@@ -155,12 +155,6 @@ namespace ns_hknpSimulationContext_clear {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-class hkLifoAllocator {
-public:
-    virtual ~hkLifoAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
 class hkThreadLocalBlockStreamAllocator {
 public:

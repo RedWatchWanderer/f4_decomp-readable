@@ -9,22 +9,18 @@
 #include "BSSpinLock.h"
 #include "shared/IPackageData.h"
 #include "shared/IProcedureTreeExecState.h"
+#include "shared/BGSPackageDataList.h"
+#include "BSHandleRefObject.h"
+#include "shared/HandleManager.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
 
 // @f4 0x1406d1c60
 namespace ns_BGSProcedureFind_Process {
 class Actor;
-class BGSPackageDataList;
 class TESContainer;
 class TESWorldSpace;
 class TESBoundObject;
 
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() {
-    if (((_InterlockedExchangeAdd(reinterpret_cast<long *>(&m_uiRefCount), -1) - 1) & 0x3ff) == 0)
-      DeleteThis();
-  }
-};
 
 template <class T> class NiPointer {
 public:
@@ -55,7 +51,6 @@ public:
   unsigned int iBits;
 };
 template <class T, class Manager> class BSPointerHandleManagerInterface;
-class HandleManager;
 template <class T, class Handle> class BSPointerHandle : public Handle {
 public:
   NiPointer<T> get() const {
@@ -72,7 +67,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -116,10 +110,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
   return spSmartPointerOut.m_pObject != 0;
 }
 
-template <class T> struct BSAutoLockReadLockPolicy {
-  static void Lock(T &lock) { lock.LockForRead(); }
-  static void Unlock(T &lock) { lock.UnlockRead(); }
-};
 
 class BGSInventoryItem {
 public:

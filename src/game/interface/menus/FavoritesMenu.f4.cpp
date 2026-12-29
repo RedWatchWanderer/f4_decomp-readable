@@ -18,6 +18,14 @@
 #include "shared/IMenu.h"
 #include "shared/PipboyValue.h"
 #include "shared/SWFToCodeFunctionHandler.h"
+#include "shared/BGSEquipIndex.h"
+#include "TESObjectREFR.h"
+#include "shared/NiColor.h"
+#include "shared/BSGFxShaderFXTarget.h"
+#include "shared/UsesBSGFXFunctionHandler.h"
+#include "shared/BSGFxDisplayObject.h"
+#include "shared/NiColorA.h"
+#include "shared/UIShaderColors.h"
 
 // @f4 0x14126f6c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -515,7 +523,6 @@ bool FavoritesManager::ShouldHandleEvent(const InputEvent* apEvent)
 
 // @f4 0x14126fcb0
 namespace ns_FavoritesManager_UseQuickkeyItem {
-class BSFixedString;
 class ActorValueInfo;
 class BGSEquipSlot;
 class Actor;
@@ -543,16 +550,6 @@ public:
     unsigned char weaponType;
 };
 
-class PipboyValue {
-public:
-    virtual ~PipboyValue();
-
-private:
-    unsigned int uiId;
-    bool IsDirtyToGame;
-    bool IsDirtyToCompanion;
-    PipboyValue* pParentValue;
-};
 
 template <class T>
 class PipboyPrimitiveValue : public PipboyValue {
@@ -574,7 +571,6 @@ public:
     template <class T> const PipboyPrimitiveValue<T>* GetPrimitiveMember(const BSFixedString& name) const;
 };
 
-struct BGSEquipIndex { unsigned int index; };
 
 class AIProcess {
 public:
@@ -1554,7 +1550,6 @@ typedef BSAutoQueuedResourceCollection<
     ModelCollection;
 class FavoritesManager;
 class BGSInventoryInterface;
-class TESObjectREFR;
 class TBO_InstanceData;
 struct ModelPart;
 struct ModelMethods {
@@ -1572,14 +1567,9 @@ public:
   char formData[229];
   ModelPart model;
 };
-struct PipboyValue;
 struct ValueMethods {
   void (*base[5])();
   void (*Changed)(PipboyValue *);
-};
-struct PipboyValue {
-  ValueMethods *methods;
-  char valueState[16];
 };
 struct PipboyUInt : PipboyValue {
   unsigned value;
@@ -1734,14 +1724,6 @@ enum BackgroundColorTypes {
     kBackgroundColor_Normal = 0,
     kBackgroundColor_HUD = 1,
 };
-// A colour.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class NiColor {
-public:
-    NiColor(float r, float g, float b) : r(r), g(g), b(b) {}
-    float r;
-    float g;
-    float b;
-};
 
 // A display object drawn with the game's shader effects.  src: PC_PDB_2019 (class name)
 class BSGFxShaderFXTarget {
@@ -1835,12 +1817,6 @@ public:
     uint8_t pad90[0x50];
 };
 
-// A receiver of one kind of event.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 // The names of the game's menus.  src: PC_PDB_2019 (namespace name)
 namespace InterfaceStrings {
@@ -1954,10 +1930,6 @@ void MemoryManager_Deallocate(void* apBuffer, void* apMemory, bool aDeallocate);
 void GameMenuBase_dtor(void* apThis);  // GameMenuBase::~GameMenuBase
 }
 
-struct BSGFxShaderFXTarget
-{
-    virtual ~BSGFxShaderFXTarget() {}
-};
 
 struct ClipArray
 {
@@ -2145,30 +2117,11 @@ public:
 class BSGFxFunctionBase;
 class ButtonHintBar;
 
-// src: PC_PDB_2019 UsesBSGFXFunctionHandler (layout)
-class UsesBSGFXFunctionHandler {
-public:
-    BSTArray<BSGFxFunctionBase*> pFunctionsA;
-};
 
 // src: PC_PDB_2019 BSGFxObject (bases)
 class BSGFxObject : public Scaleform::GFx::Value, public UsesBSGFXFunctionHandler {
 };
 
-// A display object of a movie.  src: PC_PDB_2019 BSGFxDisplayObject (layout)
-class BSGFxDisplayObject : public BSGFxObject {
-public:
-    // src: PC_PDB_2019 BSGFxDisplayObject::InitialDisplayState
-    struct InitialDisplayState {
-        float OriginalWidth;
-        float OriginalHeight;
-    };
-
-    virtual ~BSGFxDisplayObject();
-
-    BSGFxDisplayObject* pParentDisplayObject;
-    InitialDisplayState InitialState;
-};
 
 // src: PC_PDB_2019 BSTEventSink<ApplyColorUpdateEvent>
 class Unknown_ColorSink {
@@ -2184,22 +2137,7 @@ struct Unknown_Rect {
     float m_bottom;
 };
 
-// src: PC_PDB_2019 NiColorA
-struct NiColorA {
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
-// src: PC_PDB_2019 UIShaderColors (layout)
-struct UIShaderColors {
-    Unknown_Rect BackgroundQuad;
-    NiColorA BackgroundColor;
-    NiColorA ColorMultipliers;
-    float ColorBrightness;
-    int32_t EnabledStates;
-};
 
 // A display object whose colors follow the HUD colors.  src: PC_PDB_2019 BSGFxShaderFXTarget (layout)
 class BSGFxShaderFXTarget : public BSGFxDisplayObject, public Unknown_ColorSink {
@@ -2266,17 +2204,7 @@ public:
 // The user event that refreshes the favorites.
 extern uint32_t hPlayer_2;
 
-// src: PC_PDB_2019 SWFToCodeFunctionHandler
-class SWFToCodeFunctionHandler : public Scaleform::GFx::FunctionHandler {
-};
 
-// The input handler part of a menu.  src: PC_PDB_2019 BSInputEventUser (layout)
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser();
-
-    bool InputEventHandlingEnabled;
-};
 
 // The base of every menu.  src: PC_PDB_2019 IMenu (layout)
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {

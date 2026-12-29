@@ -19,6 +19,13 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "TESObjectREFR.h"
+#include "NiPointer.h"
+#include "BSTArray_inst.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "ENUM_FORM_ID.h"
+#include "NiAVObject.h"
 
 // @f4 0x140cea690
 namespace ns_BGSSaveLoadInitialData_lambda_3917b636_operator_call {
@@ -190,7 +197,6 @@ namespace ns_ReferenceInitialData_GetLocationCellAndWorld {
 class TESBoundObject;
 class TESObjectCELL;
 class TESObjectLAND;
-class TESObjectREFR;
 class TESWorldSpace;
 class NavMeshArray;
 class LOADED_CELL_DATA;
@@ -212,15 +218,7 @@ public:
     T* pPtr;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
-template <class T, class A = BSTArrayHeapAllocator>
-class BSTArray : public A, public BSTArrayBase {
-};
 
 class TESFullName : public BaseFormComponent {
 public:
@@ -228,15 +226,8 @@ public:
     BSFixedString fullName;
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
 
-template <class K, class V, class Storage>
-struct BSTScatterTableEntry {
-    K key;
-    V value;
-    BSTScatterTableEntry* next;
-};
 
 template <class Entry>
 struct BSTScatterTableHeapAllocator {
@@ -390,9 +381,6 @@ bool ReferenceInitialData_GetOriginalLocationCellAndWorld(char* arg0, char* arg1
 
 // @f4 0x140ceaa80
 namespace ns_BGSSaveLoadInitialData_GetInitialDataType_TESForm {
-// A form type id.  src: modding community (Buffout 4 PDB)
-enum ENUM_FORM_ID {
-};
 
 // The game's form records.  src: modding community (Buffout 4 PDB)
 class TESForm {
@@ -830,7 +818,6 @@ unsigned BGSSaveLoadInitialData_LoadInitialDataStruct_char(const void *data, int
 // @f4 0x140ceb030
 namespace ns_BGSSaveLoadInitialData_SaveInitialData {
 class TESObjectREFR;
-class NiAVObject;
 class BGSChangeFlags {
 public:
   int iFlags;
@@ -847,7 +834,6 @@ enum INITIAL_DATA_TYPE {
   Created,
   Moved
 };
-enum ENUM_FORM_ID {};
 class TESForm {
 public:
   virtual void FormMethod0();

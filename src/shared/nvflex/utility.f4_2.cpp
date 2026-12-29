@@ -10,6 +10,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "BSTArray_inst.h"
+#include "hknpCollisionTypes.h"
 extern "C"
 {
     extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_utility[16 * 4];
@@ -27,15 +28,6 @@ namespace ns_NVFlex_convertCompressedHeightFieldShape {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_utility
 
 
-class __declspec(align(16)) hknpShape : public hkReferencedObject
-{
-  public:
-    unsigned short m_flags;
-    unsigned char m_numShapeKeyBits, m_dispatchType;
-    float m_convexRadius;
-    hkUint64 m_userData;
-    void* m_properties;
-};
 class hknpCompositeShape : public hknpShape
 {
     char m_edgeWeldingMap[40];

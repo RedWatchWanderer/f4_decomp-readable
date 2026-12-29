@@ -9,6 +9,7 @@
 #include "shared/DataDesc.h"
 #include "shared/MemoryHeap.h"
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x14212f990
 namespace ns_Scaleform_GFx_GFx_NullLoader {
@@ -5421,11 +5422,6 @@ struct Local
     uint32_t fourth;
 };
 
-struct RefCounted
-{
-    void* unk00;
-    long refCount;
-};
 
 struct Deleter
 {

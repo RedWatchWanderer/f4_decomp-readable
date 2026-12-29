@@ -8,15 +8,18 @@
 #include <float.h>
 #include <math.h>
 #include <intrin.h>
+#include "BSFaceGenAnimationData.h"
+#include "NiAVObject.h"
+#include "shared/TESPackageData.h"
+#include "shared/HandleManager.h"
+#include "shared/BSPointerHandleManagerInterface.h"
 
 class BGSEquipSlot;
 class BGSScene;
 class BGSSoundOutput;
-class BSFaceGenAnimationData;
 class Calendar;
 class DialogueResponse;
 class ModelLoader;
-class NiAVObject;
 class PackageLocation;
 class PackageTarget;
 class TES;
@@ -92,10 +95,6 @@ struct PACK_SCHED_DATA {
 class PackageSchedule {
 public:
     PACK_SCHED_DATA PSData;
-};
-class TESPackageData {
-public:
-    virtual ~TESPackageData();
 };
 class TESFollowPackageData : public TESPackageData {
 public:
@@ -270,8 +269,6 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
 // bsmain/bspointerhandlesmartpointer.h:57 (PDB layout: NiPointer<TESObjectREFR> base, size 8). Stand-in for the PDB
 // class with its const-handle constructor (out-of-line copy at 0x14000a0b0, inlined here): the handle argument is
 // evaluated first, then the null store and the GetSmartPointer call, which is the listing's order at +0x2a3 and +0xd9b.
-class HandleManager;
-template <class T, class M> class BSPointerHandleManagerInterface;
 template <class Interface> class BSPointerHandleSmartPointer;
 template <>
 class BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> >

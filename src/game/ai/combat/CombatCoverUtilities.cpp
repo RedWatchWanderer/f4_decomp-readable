@@ -49,6 +49,20 @@
 #include "shared/PathSource.h"
 #include "shared/PointerEntry.h"
 #include "shared/Registrant.h"
+#include "shared/CombatPathingGoalPolicyFindCover.h"
+#include "shared/CombatPathingSearchPolicyStandard.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "NiPointer.h"
+#include "shared/AStarNode.h"
+#include "BSHandleRefObject.h"
+#include "shared/BSTDerivedCreator.h"
+#include "shared/CombatCoveredPath.h"
+#include "shared/CombatPathRequestGeneric.h"
+#include "shared/BSPathingRequest.h"
+#include "TESObjectREFR.h"
+#include "Actor.h"
+#include "shared/CombatPathingSearchPolicy.h"
+#include "shared/CombatBehaviorStack.h"
 
 // @f4 0x141007f70
 namespace ns_CombatCoverUtilities_lambda_3917b636_operator_call {
@@ -1235,13 +1249,6 @@ bool CombatCoverSearchData::CheckSecondaryThreatDistance(const NiPoint3& arLocat
 
 // @f4 0x14100a310
 namespace ns_CombatCoverSearchData_SaveGame {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject
@@ -1683,10 +1690,6 @@ struct CombatCoverEdgeSegment
     uint32_t unk00;
 };
 
-struct CombatCoverEdgeLocation
-{
-    uint32_t unk00;
-};
 
 // The search's working data: three pointers, the edge list it walks, and a zeroed key.
 class CombatCoverSearchData
@@ -2447,26 +2450,6 @@ CombatCoverSearchResult::CombatCoverSearchResult(CombatCoverSearch* s) : search(
 namespace ns_CombatCoverSearchResult_GetResult {
 typedef volatile long InterlockedLong;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(&m_uiRefCount);
-    }
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0)
-            DeleteThis();
-    }
-
-    InterlockedLong m_uiRefCount;
-};
 
 template <class T>
 class NiPointer
@@ -2571,47 +2554,8 @@ namespace ns_CombatCoverSearchResult_LoadGame {
 class BGSLoadGameBuffer {
 };
 
-class BGSSaveGameBuffer;
 
-// A reference-counted object.  src: RTTI (NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount));
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
-
-// A counted reference.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* object)
-    {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            m_pObject = object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
@@ -2786,13 +2730,6 @@ extern "C" void CombatCoverLocation_UnreserveCoverLocation(void* self)
 
 // @f4 0x14100be90
 namespace ns_CombatCoverLocation_SaveGame {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject
@@ -3247,14 +3184,6 @@ extern const float fCombatCoverEdgeAimHeadingInnerAngleMax_uValue_str; // 30.0f
 extern const float fCombatCoverEdgeAimHeadingOuterAngle_uValue_str; // 60.0f
 extern const float fCombatCoverAimHeadingAngle_uValue_str; // 65.0f
 
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    float GetUnclampedZAngleFromVector() const; // 0x141b8f7d0
-};
 
 float GetAngleDelta(float afFrom, float afTo); // 0x1406c7d90
 
@@ -4536,7 +4465,6 @@ public:
 
 struct BSFastNavmeshTriLocation;
 struct BSFastNavmeshEdgeHandle;
-template <class Node, class Edge> class AStarNode;
 template <class T, unsigned int Capacity> class BSTSmallArray;
 typedef AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> CoverSearchNode;
 
@@ -4685,13 +4613,6 @@ public:
     CombatNavmeshSearch* pSearch;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-    T* operator->() const { return m_pObject; }
-};
 
 class CombatPathingGoalPolicyFindCover : public CombatPathingGoalPolicy
 {
@@ -4837,24 +4758,11 @@ CombatEnterCoverPathController::CombatEnterCoverPathController(CombatCoverLocati
 // @f4 0x141012400
 namespace ns_CombatEnterCoverPathController_Start {
 template <int A, int B> class BSUntypedPointerHandle { public: unsigned int h; };
-template <class T, class U> class BSPointerHandle { public: unsigned int h; };
 class Actor;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 class NiPoint3 { public: float x, y, z; NiPoint3() {} NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {} };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    long uiRefCount;
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&uiRefCount, -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class TESObjectREFR
 {
@@ -5122,40 +5030,7 @@ namespace ns_CombatEnterCoverPathController_LoadGame {
 // addr: 0x141012b10
 // src: reasoned from PC_PDB_2019 0x141012b10 (CombatEnterCoverPathController::LoadGame)
 
-class NiRefObject {
-public:
-    virtual void Reserved() = 0;
-    virtual void DeleteThis() = 0;
 
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    long DecRefCount()
-    {
-        long count = _InterlockedDecrement(&uiRefCount);
-        if (count == 0)
-            DeleteThis();
-        return count;
-    }
-
-    volatile long uiRefCount;
-};
-
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* object) {
-        T* previous = m_pObject;
-        if (previous != object) {
-            if (object)
-                object->IncRefCount();
-            m_pObject = object;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 class BGSLoadGameBuffer {
 public:
@@ -5353,39 +5228,9 @@ uint32_t CombatMantlePathController::GetTypeId() const
 
 // @f4 0x141013620
 namespace ns_CombatCoverSearchDebugData_SaveGame {
-class TESForm
-{
-public:
-    virtual ~TESForm();
 
-    uint8_t pad08[0x20 - 0x08];
-};
 
-// stand-in: BSHandleRefObject (the refcount of a reference)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();          // 08
 
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&m_refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long m_refCount;           // 08
-};
-
-// src: RTTI (TESObjectREFR)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
-
-// src: RTTI (Actor)
-class Actor : public TESObjectREFR
-{
-};
 
 // src: symbol map (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ActorHandle& handle, Actor*& actor);
@@ -5747,10 +5592,6 @@ void CombatCoverSearchDebugData_LoadGame(Object* apArg1, void* apArg2)
 // @f4 0x1410139d0
 namespace ns_CombatCoverUtilities_lambda_d07c7cfd_operator_call {
 struct BSNavmesh;
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3& operator=(const NiPoint3& o) { x = o.x; y = o.y; z = o.z; return *this; }
-};
 
 struct BSFastNavmeshEdgeHandle {
     BSNavmesh* navmesh;
@@ -7864,41 +7705,12 @@ class CombatBlackboardKey : public CombatBlackboardMemberBase
 {
 };
 
-// src: PC_PDB_2019
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    volatile long m_uiRefCount;     // 08
-};
 
 // src: PC_PDB_2019
 class CombatCoverLocation : public NiRefObject
 {
 };
 
-// src: PC_PDB_2019
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(const NiPointer& arRHS)
-    {
-        if (m_pObject != arRHS.m_pObject) {
-            T* pOld = m_pObject;
-            T* pObject = arRHS.m_pObject;
-            if (pObject)
-                _InterlockedIncrement(&pObject->m_uiRefCount);
-            m_pObject = pObject;
-            if (pOld && _InterlockedDecrement(&pOld->m_uiRefCount) == 0)
-                pOld->DeleteThis();
-        }
-        return *this;
-    }
-    T* m_pObject;               // 00
-};
 
 typedef BSTScatterTableTraits<const CombatBlackboardMemberBase*, uint32_t, BSTScatterTableDefaultKVStorage,
                               BSTScatterTableDefaultHashPolicy<const CombatBlackboardMemberBase*>,
@@ -8110,11 +7922,6 @@ namespace BSCRC32
 extern unsigned CombatPathingSearchPolicyStandard_GetClassType_uiclassType;
 extern unsigned CombatPathingSearchPolicyStandard_GetClassType_local_static_guard;
 
-class CombatPathingSearchPolicy
-{
-public:
-	virtual ~CombatPathingSearchPolicy();
-};
 
 class CombatPathingSearchPolicyStandard : public CombatPathingSearchPolicy
 {
@@ -8685,8 +8492,6 @@ class CombatBlackboardKey : public CombatBlackboardMemberBase
 class CombatCoverLocation;
 
 // src: PC_PDB_2019
-template <class T>
-class NiPointer;
 
 typedef BSTScatterTableTraits<const CombatBlackboardMemberBase*, uint32_t, BSTScatterTableDefaultKVStorage,
                               BSTScatterTableDefaultHashPolicy<const CombatBlackboardMemberBase*>,
@@ -8702,28 +8507,6 @@ struct BlackboardMemberMap
     BSTScatterTable<BlackboardMemberTraits> m_table;    // 08
 };
 
-// src: PC_PDB_2019
-class CombatBehaviorStack
-{
-public:
-    void CheckBuffer(uint32_t auiSize);
-
-    // Address of the value stored at auiOffset.  src: reasoned name
-    void* GetData(uint32_t auiOffset) const { return pBuffer + auiOffset; }
-    // Reserves auiSize bytes (rounded up to 4) on top of the stack.  src: reasoned name
-    uint32_t Allocate(uint32_t auiSize)
-    {
-        const uint32_t uinewSize = ((auiSize + 3) & ~3) + uiSize;
-        CheckBuffer(uinewSize);
-        const uint32_t uioffset = uiSize;
-        uiSize = uinewSize;
-        return uioffset;
-    }
-
-    char* pBuffer;              // 00
-    uint32_t uiCapacity;        // 08
-    uint32_t uiSize;            // 0c
-};
 
 // src: PC_PDB_2019
 class CombatBlackboard
@@ -9231,8 +9014,6 @@ class CombatBlackboardKey : public CombatBlackboardMemberBase
 class CombatCoverLocation;
 
 // src: PC_PDB_2019
-template <class T>
-class NiPointer;
 
 typedef BSTScatterTableTraits<const CombatBlackboardMemberBase*, uint32_t, BSTScatterTableDefaultKVStorage,
                               BSTScatterTableDefaultHashPolicy<const CombatBlackboardMemberBase*>,
@@ -9479,42 +9260,12 @@ class CombatBlackboardKey : public CombatBlackboardMemberBase
 {
 };
 
-// src: PC_PDB_2019
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    volatile long m_uiRefCount;     // 08
-};
 
 // src: PC_PDB_2019
 class CombatCoverLocation : public NiRefObject
 {
 };
 
-// src: PC_PDB_2019
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(const NiPointer& arRHS)
-    {
-        T* pObject = arRHS.m_pObject;
-        if (m_pObject != pObject) {
-            T* pOld = m_pObject;
-            if (pObject)
-                _InterlockedIncrement(&pObject->m_uiRefCount);
-            m_pObject = pObject;
-            if (pOld && _InterlockedDecrement(&pOld->m_uiRefCount) == 0)
-                pOld->DeleteThis();
-        }
-        return *this;
-    }
-
-    T* m_pObject;               // 00
-};
 
 typedef BSTScatterTableTraits<const CombatBlackboardMemberBase*, uint32_t, BSTScatterTableDefaultKVStorage,
                               BSTScatterTableDefaultHashPolicy<const CombatBlackboardMemberBase*>,
@@ -10329,10 +10080,6 @@ class CombatPathT
 {
 };
 
-template <class Derived, class Base>
-struct BSTDerivedCreator
-{
-};
 
 template <class Key, class Base, int Size>
 class BSTCreateFactoryManager
@@ -11574,11 +11321,8 @@ AutoRegisterFactory<BSTDerivedCreator<CombatMantlePathController, CombatObjectBa
 
 // @f4 0x141017be0
 namespace ns_AutoRegisterPathBuilderFactory_ctor_CombatPathingGoalPolicyFindCover {
-class CombatPathingGoalPolicyFindCover;
-class CombatPathingSearchPolicyStandard;
 template <class T0, class T1>
 class CombatPathingRequestGeneric;
-class CombatPathingRequestBuilder;
 
 char* BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase();
 void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
@@ -12194,12 +11938,6 @@ public:
     char pad08[0xd0 - 0x8];
 };
 
-class CombatCoveredPath;
-class CombatPathingGoalPolicyFindCover;
-class CombatPathingSearchPolicyStandard;
-class CombatPathDestinationNone;
-template <class Path> class CombatSharedPathT;
-template <class GoalPolicy, class SearchPolicy> class CombatPathRequestGeneric;
 
 struct PathFields
 {
@@ -13596,24 +13334,6 @@ void CombatPathBuilderT_dtor_CombatPathingGoalPolicyFindCover(void* apArg1)
 
 // @f4 0x141019480
 namespace ns_CombatPathRequestGeneric_dtor_CombatPathingGoalPolicyFindCover {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -13669,24 +13389,6 @@ void CombatPathRequestFindCover19480::CombatPathRequestGeneric_dtor_CombatPathin
 
 // @f4 0x1410194d0
 namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -13761,24 +13463,6 @@ void CombatPathFindCover194d0::CombatPathT_dtor_CombatSharedPathT_CombatCoveredP
 
 // @f4 0x141019540
 namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -13852,24 +13536,6 @@ void CombatPathFindCover19540::CombatPathT_dtor_CombatSharedPathT_CombatPath_Com
 
 // @f4 0x1410195b0
 namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -13949,24 +13615,6 @@ void CombatPathFindCover195b0::CombatPathT_dtor_CombatCoveredPath_CombatPathRequ
 
 // @f4 0x141019620
 namespace ns_CombatPathT_dtor_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -15234,7 +14882,6 @@ void* Creators::ScalarDtor(uint32_t flags) {
 
 // @f4 0x141019fc0
 namespace ns_AutoRegisterCombatPathingRequestGenericPath_scalar_deleting_dtor_CombatPathingGoalPolicyFindCover {
-class CombatObjectBase;
 
 template<class Product>
 class IBSTCreator
@@ -15250,7 +14897,6 @@ struct CombatCreatorGroup
     CombatCreator creators[4];
 };
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -19032,7 +18678,6 @@ void BSTArray_ConstructDefaultItems_EdgeData()
 namespace ns_CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyFindCover {
 // src: PDB 1.10.155
 
-class BSPathingRequest;
 extern "C" void CombatPathingRequest_CopyTo(const void* self, BSPathingRequest* dst);
 
 struct RefObj {
@@ -19094,21 +18739,12 @@ extern int MemoryManager_Instance_uiinitFence;       // its initialization state
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 
-class CombatObjectBase
-{
-};
 
 class CombatPath
 {
 };
 
-class CombatPathingGoalPolicyFindCover
-{
-};
 
-class CombatPathingSearchPolicyStandard
-{
-};
 
 // Path request: two 16-bit settings and a flag (0x10000 = {0, 1}).
 template <class GoalPolicy, class SearchPolicy>
@@ -19257,14 +18893,7 @@ class CombatPathingGoalPolicyFindCover
 {
 };
 
-class CombatPathingSearchPolicyStandard
-{
-};
 
-template <class GoalPolicy, class SearchPolicy>
-class CombatPathRequestGeneric
-{
-};
 
 class CombatPathData : public NiRefObject
 {
@@ -19457,10 +19086,6 @@ CombatCoverLocation* BSTDerivedCreator_CombatCoverLocation_CombatObjectBase_Crea
 
 // @f4 0x14101d080
 namespace ns_BSTDerivedCreator_CombatCoverSearch_CombatObjectBase_Create {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -19469,9 +19094,7 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 
 class CombatCoverSearch;
 
-class CombatObjectBase;
 
-template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatCoverSearch_ctor(void* memory);  // CombatCoverSearch's constructor; returns the new object
@@ -19520,13 +19143,6 @@ void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
 void BSTArrayHeapAllocator_ctor(void* allocator);
 
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
 
 // Makes objects of a class derived from Base.  src: modding community (Buffout 4 PDB)
 template <class T, class Base>
@@ -19597,7 +19213,6 @@ CombatObjectBase* BSTDerivedCreator<CombatCoverSearchResult, CombatObjectBase>::
 
 // @f4 0x14101d1f0
 namespace ns_BSTDerivedCreator_CombatEnterCoverPathController_CombatObjectBase_Create {
-struct MemoryManager;
 struct CombatPath;
 struct CoverLocation;
 struct CoverReservation;
@@ -20010,10 +19625,6 @@ namespace ns_BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathing
 
 #ifndef BSPathingRequest_DESTRUCTOR_DECLARED
 #define BSPathingRequest_DESTRUCTOR_DECLARED
-class BSPathingRequest {
-public:
-    virtual ~BSPathingRequest();
-};
 #endif
 
 void BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindCover(void*, BSPathingRequest* product)
@@ -20803,15 +20414,7 @@ namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyFindCover
 // classes; GetGoalPolicy hands out the goal-policy base of a typed search.
 // src: PDB 1.10.155
 
-class CombatPathingGoalPolicyFindCover
-{
-public:
-    void* spCoverSearch;  // NiPointer<CombatCoverSearch>
-};
 
-class CombatPathingSearchPolicyStandard
-{
-};
 
 template <class GoalPolicy, class SearchPolicy>
 class CombatNavmeshSearchT

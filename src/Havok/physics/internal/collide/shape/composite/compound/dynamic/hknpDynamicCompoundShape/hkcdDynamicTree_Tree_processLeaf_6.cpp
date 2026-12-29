@@ -2,6 +2,9 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "shared/hknpDynamicCompoundShapeInternals.h"
+#include "shared/hknpMaterialIdDiscriminant.h"
+#include "shared/hknpCollisionQueryContext.h"
 
 extern "C" {
 extern hkUint32 hkMonitorStream_m_instance;
@@ -12,7 +15,6 @@ extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[33];
 class hknpShape;
 class hknpCompoundShape;
 class hknpStaticCompoundShapeInternals;
-struct hknpDynamicCompoundShapeInternals;
 struct hknpCollisionQueryDispatcherBase;
 
 
@@ -47,7 +49,6 @@ struct hknpCollisionQueryType {
     };
 };
 
-struct hknpMaterialIdDiscriminant {};
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
 
 struct hknpQueryFilterData {
@@ -201,10 +202,6 @@ public:
     hkSimdFloat32 m_earlyOutThreshold;
 };
 
-struct hknpCollisionQueryContext {
-    hknpCollisionQueryDispatcherBase* m_dispatcher;
-    const hknpShapeTagCodec* m_shapeTagCodec;
-};
 
 class hknpShape : public hkReferencedObject {
 public:

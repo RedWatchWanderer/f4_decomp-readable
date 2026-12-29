@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <windows.h>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
 
 void BSSpinLock::Lock(const char*)
 {
@@ -130,7 +131,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
-struct BSTScatterTableDefaultKVStorage;
 template <class K>
 struct BSTScatterTableDefaultHashPolicy;
 template <class E>

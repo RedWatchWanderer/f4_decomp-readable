@@ -8,14 +8,6 @@
 
 // @f4 0x141f79c30
 namespace ns_hclBendLinkConstraintSetMx_ctor_hclBendLinkConstraintSetMxCpu {
-template <class T>
-struct hkArray {
-    __forceinline hkArray() : data(0), size(0), capacityAndFlags(0x80000000) {}
-
-    T* data;
-    int32_t size;
-    int32_t capacityAndFlags;
-};
 
 class __declspec(novtable) hclConstraintSet {
 public:

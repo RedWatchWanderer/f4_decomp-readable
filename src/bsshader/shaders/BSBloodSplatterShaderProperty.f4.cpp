@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1428325e0
 namespace ns_BSBloodSplatterShaderProperty_CreateClone {
@@ -19,30 +20,6 @@ BSBloodSplatterShaderProperty* BSBloodSplatterShaderProperty::CreateClone(Clone*
 // @f4 0x1428327b0
 namespace ns_BSBloodSplatterShaderProperty_dtor {
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* pObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != pObject)
-        {
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 class NiTexture : public NiRefObject
 {

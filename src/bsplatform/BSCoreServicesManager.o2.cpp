@@ -19,6 +19,7 @@
 #include "shared/CallbackStub.h"
 #include "shared/DeleterPtrStub.h"
 #include "shared/MovePair.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1425da080
 namespace ns_BSPlatform_BSCoreServicesManager_ctor {
@@ -1875,7 +1876,6 @@ void std_Func_class_Reset_alloc_BSExternalServerStatusInfo(FuncClass *func, Lamb
 namespace ns_BSPlatform_BSAsyncRequest_ctor_BSExternalServerStatusInfo {
 #define _VARIADIC_MAX 10
 
-template<class T, class Allocator> class BSTArray;
 class BSFixedString {
 public:
     BSFixedString();

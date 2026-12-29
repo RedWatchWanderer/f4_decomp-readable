@@ -11,6 +11,8 @@
 #include <new>
 #include <xmmintrin.h>
 #include "BaseFormComponent.h"
+#include "BSTEventSource.h"
+#include "shared/SubgraphIdentifier.h"
 
 // @f4 0x140812a50
 namespace ns_CharacterData_ctor_BGSSynchronizedAnimationManager {
@@ -88,8 +90,6 @@ inline const BSFixedString& EmptyString()
 }
 
 class BSTransformDeltaEvent;
-template <class Event>
-class BSTEventSource;
 
 // A heap-allocated array: the allocator's block followed by the element count.
 template <class T>
@@ -336,10 +336,6 @@ public:
     const char* data;
 };
 
-// src: PC_PDB_2019 (type of GetMatchingSyncEvent's first parameter)
-struct SubgraphIdentifier {
-    uint64_t identifier;
-};
 
 // src: PC_PDB_2019 0x140431bf0 (constructor arguments)
 struct BGSBehaviorRootData {

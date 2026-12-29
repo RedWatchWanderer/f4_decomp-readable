@@ -24,6 +24,20 @@
 #include "shared/Point3.h"
 #include "shared/PolymorphicObject.h"
 #include "shared/RefCounted.h"
+#include "shared/BGSPackageDataList.h"
+#include "ActorPackage.h"
+#include "shared/IProcedureTreeExecState.h"
+#include "TESForm.h"
+#include "shared/ReferenceHandle.h"
+#include "TESObjectREFR.h"
+#include "BSTArray_inst.h"
+#include "shared/IBSTCreator.h"
+#include "shared/BSPathingSolution.h"
+#include "BSPointerHandle.h"
+#include "shared/BGSTypedItem.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x1406da3c0
 namespace ns_BGSProcedureFollow_lambda_3763db3e_ctor {
@@ -307,11 +321,8 @@ public:
     void FindHorsetoRideOnLoad();
 };
 
-class BGSPackageDataList;
 class TESQuest;
-class ActorPackage;
 class IVisitProcedures;
-class IProcedureTreeExecState;
 
 class BGSProcessParams {
 public:
@@ -351,7 +362,6 @@ private:
     ParameterArray parameters;
 };
 
-struct BGSProcedureParamInfo;
 extern const BGSProcedureParamInfo kProcedureFollowParamTypes[];
 
 template <class Base, const BGSProcedureParamInfo* Parameters>
@@ -470,7 +480,6 @@ unsigned char GetDataByteValue(const void*, const Record* record)
 // @f4 0x1406daa00
 namespace ns_BGSProcedureFollow_InitSDM {
 class BGSProcedureFollow; // src: RTTI
-class IProcedure;         // src: RTTI
 
 class BSFixedString // src: RTTI
 {
@@ -814,7 +823,6 @@ ObjectRefHandle BGSProcedureFollow::BGSProcedureFollowTo_GetFollowTarget(Procedu
 // @f4 0x1406db000
 namespace ns_BGSProcedureFollowTo_InitSDM {
 class BGSProcedureFollowTo; // src: RTTI
-class IProcedure;           // src: RTTI
 
 class BSFixedString // src: RTTI
 {
@@ -1369,9 +1377,6 @@ public:
 
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {};
 
-struct TESForm {
-  char formData[0x20];
-};
 extern void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer *, TESForm *, bool);
 extern void BGSSaveGameBuffer_SaveString(BGSSaveGameBuffer *, const char *, bool);
 struct TypeName;
@@ -1409,9 +1414,6 @@ struct ResolvedReference {
     if (old)
       old->handle.release();
   }
-};
-struct ReferenceHandle {
-  unsigned value;
 };
 extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const ReferenceHandle &, ObjectReference *&);
 
@@ -1537,17 +1539,7 @@ public:
     Handle m_handle;
 };
 
-class TESObjectREFR;
 
-// src: symbol map (BSTArray<T, BSTArrayHeapAllocator>::SetSize)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    bool SetSize(uint32_t size);
-
-    T& operator[](uint32_t index) const { return static_cast<T*>(data)[index]; }
-};
 
 // src: symbol map (BGSLoadGameBuffer)
 class BGSLoadGameBuffer
@@ -1582,14 +1574,6 @@ class IPackageDataAIWorldLocationHandle : public IPackageDataAIWorldLocationHand
 {
 };
 
-// src: PC_PDB_2019 (BGSPackageDataList)
-class BGSPackageDataList
-{
-public:
-    IPackageData* GetByUID(uint8_t uid) const;
-
-    uint8_t pad00[0x18];
-};
 
 // src: PC_PDB_2019 (CustomActorPackageData)
 class CustomActorPackageData
@@ -1633,13 +1617,6 @@ public:
     virtual void LoadGame(BGSLoadFormBuffer* buffer);
 };
 
-// src: symbol map (IBSTCreator<IAIWorldLocation>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const;          // slot 1
-};
 
 // src: symbol map (BSTFactoryManager<BSFixedString, IBSTCreator<T>, 16, BSTSingletonImplicit>)
 template <class Key, class Creator, int N, template <class> class Singleton>
@@ -1705,17 +1682,6 @@ class PathingRequest : public BSPathingRequest
 {
 };
 
-// src: RTTI (BSPathingSolution)
-class BSPathingSolution
-{
-public:
-    virtual ~BSPathingSolution();
-
-    // src: reasoned name (frees the object once its last reference is gone)
-    void Destroy() { delete this; }
-
-    volatile long m_refCount;   // 08
-};
 
 // src: PC_PDB_2019 (BSActorPathingMessageQueue)
 class BSActorPathingMessageQueue
@@ -1814,19 +1780,6 @@ struct PathingStreamLoadGame
     BGSLoadGameBuffer* m_buffer;    // 08
 };
 
-// src: PC_PDB_2019 (IProcedureTreeExecState)
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, CustomActorPackageData* apCustomData);   // slot 7
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
 extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
@@ -2052,34 +2005,17 @@ public:
     void Initialize(unsigned int, float, unsigned int, bool);
     unsigned char state[12];
 };
-class TESObjectREFR;
 template<unsigned int IndexBits, unsigned int AgeBits> class BSUntypedPointerHandle
 {
 public:
     unsigned int value;
 };
-template<class T, class Handle>
-class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ReferenceHandle;
 
 extern void AIProcess_SetFollowTarget(ActorProcess*, const ReferenceHandle&);
 extern unsigned int uFollowingCompanionFailsBeforeWarpAttempt_uValue_str;
 extern float fFollowingCompanionFailsAtDistanceRatio_uValue_str;
 
-class IProcedureTreeExecState
-{
-public:
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void InitLoadGame(BGSLoadFormBuffer*);
-};
-template<class Item, class Base> class BGSTypedItem : public Base {};
 
 class BGSProcedureFollowExecState : public BGSTypedItem<BGSProcedureFollowExecState, IProcedureTreeExecState>
 {
@@ -2862,11 +2798,6 @@ BGSProcedureTyped<BGSProcedureBase, kProcedureFollowToParamTypes>::BGSProcedureT
 namespace ns_BGSProcedureFollow_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedureFollow)
 
-struct BGSProcedureParamInfo
-{
-    const char* name;
-    uint32_t type;
-};
 
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -2982,23 +2913,7 @@ namespace BSContainer
 	};
 }
 
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();       // 0x00
-	virtual void DeleteThis();    // 0x08
-	long m_uiRefCount;            // 0x08
 
-	void DecRefCount()
-	{
-		if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-			DeleteThis();
-	}
-};
-
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 // The handle-carrying base subobject sits at 0x20.
 class ActorBaseObject
@@ -3029,13 +2944,7 @@ public:
 	unsigned int iBits;
 };
 
-template <class T, class Untyped> class BSPointerHandle
-{
-public:
-	unsigned int iBits;
-};
 
-class HandleManager;
 
 template <class T, class Manager> class BSPointerHandleManagerInterface
 {
@@ -3148,7 +3057,6 @@ ProcedureCreator* ProcedureCreator::AutoRegisterCreator_scalar_deleting_dtor_BGS
 
 // @f4 0x1406e02d0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureFollowTo {
-class IProcedure;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -3344,7 +3252,6 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureFollowExecState(PolymorphicO
 
 // @f4 0x1406e0520
 namespace ns_BSTDerivedCreator_BGSProcedureFollow_IProcedure_scalar_deleting_dtor {
-class IProcedure;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -3378,7 +3285,6 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureFollow_ScalarDeletingDest
 
 // @f4 0x1406e0570
 namespace ns_BSTDerivedCreator_BGSProcedureFollowTo_IProcedure_scalar_deleting_dtor {
-class IProcedure;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -3795,12 +3701,6 @@ const char* BGSProcedureTyped_QExpectedParamName_kProcedureFollowToParamTypes(co
 
 // @f4 0x1406e0a70
 namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureFollowParamTypes {
-struct BGSProcedureParamInfo
-{
-    const char* name;    // 0x00
-    uint64_t unk08;
-    uint64_t unk10;
-};
 
 extern const BGSProcedureParamInfo kProcedureFollowParamTypes_0_pTypeCheck[];
 

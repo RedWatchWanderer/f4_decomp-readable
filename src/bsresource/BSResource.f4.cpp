@@ -9,18 +9,12 @@
 #include <new>
 #include <string.h>
 #include "BSFixedString.h"
+#include "BSReadWriteLock.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
 
 // @f4 0x141b7d350
 namespace ns_BSResource_RegisterDBForExtension {
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 namespace BSResource {
 class IEntryDB;
@@ -29,8 +23,6 @@ template <class T> struct HPol;
 }
 }
 
-struct BSTScatterTableDefaultKVStorage;
-template <class Key, class Value, class Storage> struct BSTScatterTableEntry;
 template <class Key, class Value, class Storage, class Hash, class Allocator, unsigned int Capacity>
 struct BSTScatterTableTraits {
     typedef Key KeyType;
@@ -1265,21 +1257,6 @@ inline void UnlockSpinLock(BSSpinLock* lock) {
     }
 }
 
-// Holds a spin lock for a scope.  src: modding community (BSAutoLock)
-struct BSAutoLock {
-    explicit BSAutoLock(BSSpinLock* lock) : lock(lock) {
-        if (lock) {
-            BSSpinLock_Lock(lock, 0);
-        }
-    }
-    ~BSAutoLock() {
-        if (lock) {
-            UnlockSpinLock(lock);
-        }
-    }
-
-    BSSpinLock* lock;
-};
 
 struct LockGuard {
     __forceinline explicit LockGuard(BSSpinLock* lock) : lock(lock) {

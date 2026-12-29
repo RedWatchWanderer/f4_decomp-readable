@@ -12,6 +12,7 @@
 #include <stdexcept>
 #include <intrin.h>
 #include <utility>
+#include "shared/CbBase.h"
 
 // @f4 0x1425e2a60
 namespace ns_bnet_Ugc_AcknowledgeNotification {
@@ -1092,10 +1093,6 @@ bnet::AsyncOperationProxy bnet_Ugc_ListBlacklistedContent(const bnet::BlacklistC
 namespace ns_bnet_Ugc_ListCategories {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
 
-struct CbBase
-{
-    uint8_t m_callbackData[8];
-};
 
 struct RequestTag
 {
@@ -1441,10 +1438,6 @@ namespace bnet
     };
 }
 
-struct CbBase
-{
-    uint8_t data[8];
-};
 
 struct RequestTag
 {

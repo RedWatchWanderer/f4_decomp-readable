@@ -11,6 +11,7 @@
 #include "TESObjectREFR.h"
 #include <string.h>
 #include <new>
+#include "shared/BSTArrayIteratorBase.h"
 
 class Actor;
 class SpellItem;
@@ -66,11 +67,6 @@ template <class T> class BGSObjectInstanceT : public BGSObjectInstance
 {
 };
 
-class BSTArrayIteratorBase
-{
-public:
-    ~BSTArrayIteratorBase() {}
-};
 
 // Stand-in: the iterator class of the array (empty base destructor keeps iterators in memory).
 template <class T> class BSTArrayIterator : public BSTArrayIteratorBase

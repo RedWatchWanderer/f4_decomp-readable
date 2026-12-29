@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include <new>
+#include "shared/TESDataHandler.h"
 
 // @f4 0x14056a950
 namespace ns_BGSLocAlias_dtor {
@@ -50,12 +51,6 @@ public:
     void* pHead;
 };
 
-class TESDataHandler
-{
-public:
-    uint8_t unk0000[0x100d];
-    bool bClearingData;  // +0x100d
-};
 
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 

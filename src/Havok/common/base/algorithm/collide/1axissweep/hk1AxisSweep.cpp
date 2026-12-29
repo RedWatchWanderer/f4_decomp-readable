@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include <cstdint>
+#include "havok_base.h"
 
 // @f4 0x1419842a0
 namespace ns_hk1AxisSweep_AabbInt_set {
@@ -795,13 +796,6 @@ Array* hkArray_hk1AxisSweep_AabbInt_hkContainerTempAllocator_ctor(Array* array, 
 namespace ns_hkArray_hk1AxisSweep_AabbInt_hkContainerTempAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141985de0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerTempAllocator_s_alloc;
 
@@ -833,13 +827,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_hkRadixSort_SortData32_hkContainerTempAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141985e40)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerTempAllocator_s_alloc;
 
@@ -869,12 +856,6 @@ template struct hkArray<Elem>;
 
 // @f4 0x141985ea0
 namespace ns_hkArrayBase_hkKeyPair_expandOne {
-// src: PC_PDB_2019 0x141985ea0
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-};
 
 class hkArrayUtil
 {
@@ -916,13 +897,6 @@ template class hkArrayBase<hkKeyPair>;
 namespace ns_hkArray_hk1AxisSweep_AabbInt_hkContainerTempAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x141985ef0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerTempAllocator_s_alloc;
 
@@ -954,13 +928,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_clearAndDeallocate_hkRadixSort_SortData32_hkContainerTempAllocator {
 // src: PC_PDB_2019 0x140060630 (twin 0x141985f50)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerTempAllocator_s_alloc;
 

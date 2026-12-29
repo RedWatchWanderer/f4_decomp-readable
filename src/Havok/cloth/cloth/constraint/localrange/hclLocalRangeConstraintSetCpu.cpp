@@ -8,6 +8,7 @@
 #include "havok_base.h"
 #include "shared/NoOffsetCalc.h"
 #include "shared/hclFloatVectorAccessor.h"
+#include "shared/hclConstraintSet.h"
 
 // @f4 0x141f85330
 namespace ns_hclLocalRangeConstraintSet_ctor_hclLocalRangeConstraintSetCpu {
@@ -136,9 +137,6 @@ namespace ns_hclLocalRangeConstraintSet_getBufferUsage {
 struct hclBufferUsage {enum Component {Position=0,Normal=1};};
 class hclBufferUsageTracker {public:void flagVertexRead(unsigned int,unsigned int,hclBufferUsage::Component);};
 enum hclConstraintSetType {UnknownConstraintSet=0};
-class hclConstraintSet:public hkReferencedObject {
-public:hkStringPtr m_name;hkEnum<hclConstraintSetType,unsigned int> m_type;
-};
 class hclLocalRangeConstraintSet:public hclConstraintSet {
 public:
     struct LocalConstraint {unsigned short m_particleIndex,m_referenceVertex;float m_maximumDistance,m_maxNormalDistance,m_minNormalDistance;};
@@ -253,13 +251,6 @@ void hclLocalRangeConstraintSet_applyCpu_PN_hclSimdVectorAccessor_PreserveVeloci
 void hclLocalRangeConstraintSet_applyCpu_PN_hclSimdVectorAccessor_hclFloatVectorAccessor_EmptyFunctor(const void* self, hkVector4f* positions, hkVector4f* previous, hclBuffer* buffer, int shape, hkVector4f stiffness);
 void hclLocalRangeConstraintSet_applyCpu_PN_hclSimdVectorAccessor_hclFloatVectorAccessor(const void* self, hkVector4f* positions, hkVector4f* previous, hclBuffer* buffer, int shape, hkVector4f stiffness);
 
-class hclConstraintSet {
-public:
-    struct EmptyFunctor {};
-    struct PreserveVelocityFunctor {};
-    char m_pad[0x18];
-    virtual void apply(hclSimClothInstance* simClothInstance, const hclClothInstance* clothInstance, int index, float constraintStiffness, bool preserveVelocity) const;
-};
 
 class hclLocalRangeConstraintSet : public hclConstraintSet {
 public:
@@ -551,7 +542,6 @@ public:
 };
 
 struct hclSimdVectorAccessor;
-struct NoOffsetCalc;
 
 class hclConstraintSet
 {
@@ -838,7 +828,6 @@ public:
 };
 
 struct hclSimdVectorAccessor;
-struct NoOffsetCalc;
 class hclConstraintSet {
 public:
     class EmptyFunctor;
@@ -1205,9 +1194,7 @@ namespace ns_executeLocalRangePN_hclFloatVectorAccessor_hclSimdVectorAccessor_Pr
 
 // The accessors name how the reference vertices are read: the position as four floats at a byte
 // offset, the normal as one aligned hkVector4f per vertex.
-struct hclFloatVectorAccessor;
 struct hclSimdVectorAccessor;
-struct NoOffsetCalc;
 
 class hclLocalRangeConstraintSet
 {
@@ -1409,9 +1396,7 @@ public:
     hkUint32 m_currentShadowIndex;      // 0x100
 };
 
-struct hclFloatVectorAccessor;
 struct hclSimdVectorAccessor;
-struct NoOffsetCalc;
 
 class hclConstraintSet
 {
@@ -1694,7 +1679,6 @@ struct hclConstraintSet
     struct EmptyFunctor {};
 };
 
-struct NoOffsetCalc {};
 
 struct hclFloatVectorAccessor
 {
@@ -1826,8 +1810,6 @@ public:
     };
 };
 
-struct hclFloatVectorAccessor;
-struct NoOffsetCalc;
 
 class hclConstraintSet
 {
@@ -2207,7 +2189,6 @@ struct hclConstraintSet
     struct EmptyFunctor {};
 };
 
-struct NoOffsetCalc {};
 
 struct hclFloatVectorAccessor
 {
@@ -2285,10 +2266,6 @@ namespace ns_executeLocalRangeP_hclFloatVectorAccessor_PreserveVelocityFunctor {
 extern "C" const hkQuadReal g_vectorfConstants_35_m128_f32_0;
 extern "C" const hkQuadReal g_vectorfConstants_2_m128_f32_0;
 
-struct NoOffsetCalc
-{
-    hkUint16 m_offset;
-};
 
 struct hclLocalRangeConstraintSet
 {
@@ -2310,9 +2287,6 @@ namespace hclConstraintSet
     struct PreserveVelocityFunctor {};
 }
 
-// The accessor names how the reference buffer is read (float vertices, one hkVector4f per vertex); the read
-// itself is hclBuffer::getPosition below.
-struct hclFloatVectorAccessor {};
 
 // A cloth buffer: reference vertices at m_data, m_stride bytes apart, in mesh space; m_transform places them in world space.
 struct hclBuffer
@@ -2385,8 +2359,6 @@ void _executeLocalRangeP<hclFloatVectorAccessor, NoOffsetCalc, hclConstraintSet:
 // @f4 0x141f87820
 namespace ns_executeLocalRangeP_hclFloatVectorAccessor_EmptyFunctor {
 // src: PC_PDB_2019
-struct hclFloatVectorAccessor;
-struct NoOffsetCalc;
 
 class hclConstraintSet
 {
@@ -2500,16 +2472,6 @@ enum hclConstraintSetType
     HCL_CONSTRAINT_SET_TYPE_INVALID = 0
 };
 
-class hclConstraintSet : public hkReferencedObject
-{
-public:
-    class EmptyFunctor
-    {
-    };
-
-    hkStringPtr m_name;
-    hkEnum<hclConstraintSetType, unsigned int> m_type;
-};
 
 class hclLocalRangeConstraintSet : public hclConstraintSet
 {
@@ -2624,9 +2586,6 @@ public:
 };
 
 
-class hclFloatVectorAccessor
-{
-};
 
 class hclConstraintSet : public hkReferencedObject
 {

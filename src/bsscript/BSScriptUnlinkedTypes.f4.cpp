@@ -12,6 +12,8 @@
 #include <stdint.h>
 #include <utility>
 #include <new>
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14278abd0
 namespace ns_BSScript_UnlinkedTypes_InstructionStream_dtor {
@@ -42,18 +44,6 @@ public:
     void Deallocate(void* memory);
 };
 
-class MemoryManager
-{
-public:
-    class AutoScrapBuffer
-    {
-    public:
-        ~AutoScrapBuffer();
-
-    private:
-        void* buffer;
-    };
-};
 
 namespace BSScript
 {
@@ -279,14 +269,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (struct BSTObjectArenaScrapAllocBase and its member and constructors)
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();   // src: PC_PDB_2019 0x141b13830
-    BSTObjectArenaScrapAllocBase(ScrapHeap* apScrapHeap);
-
-    ScrapHeap* pScrapHeap;   // 00
-};
 
 // src: PDB 1.10.155 (struct BSTObjectArenaScrapAlloc, its base and Allocate)
 struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase
@@ -1550,7 +1532,6 @@ struct ScriptMemoryScope
     }
 };
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
@@ -2298,31 +2279,6 @@ class BSTScrapHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored,
 {
 };
 
-// src: PDB 1.10.155 (class template BSTArray over the kit's allocator and base: the constructor, the
-// destructor and Clear)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-    ~BSTArray() { Clear(true); }
-
-    void Clear(bool abFreeMemory)
-    {
-        T* pElement = static_cast<T*>(this->QBuffer());
-        if (pElement)
-        {
-            const unsigned int uiCount = size;
-            for (unsigned int uiElement = 0; uiElement < uiCount; ++uiElement)
-            {
-                pElement->~T();
-                ++pElement;
-            }
-            if (abFreeMemory) this->Deallocate();
-            size = 0;
-        }
-    }
-};
 
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult: the enumerators)
 namespace BSContainer
@@ -2675,14 +2631,6 @@ public:
     void* pData;
 };
 
-class BSScrapArrayAllocator
-{
-public:
-    void Deallocate();
-    void* allocator;
-    uint32_t* data;
-    uint32_t capacity;
-};
 
 struct BSTArrayBase_dtor_ : public BSTArrayBase
 {

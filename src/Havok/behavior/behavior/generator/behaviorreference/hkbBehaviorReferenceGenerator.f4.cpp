@@ -5,11 +5,6 @@
 
 // @f4 0x1418a9e00
 namespace ns_hkbBehaviorReferenceGenerator_ctor_hkFinishLoadedObjectFlag {
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_finishing;
-};
 
 class hkbNode
 {
@@ -42,12 +37,6 @@ inline hkbGenerator::hkbGenerator(hkFinishLoadedObjectFlag flag)
 {
 }
 
-class hkStringPtr
-{
-public:
-    hkStringPtr(hkFinishLoadedObjectFlag flag);
-    const char* m_string;
-};
 
 class hkbBehaviorReferenceGenerator : public hkbGenerator
 {

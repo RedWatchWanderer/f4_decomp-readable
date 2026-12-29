@@ -14,6 +14,10 @@
 #include "shared/ManagedObject.h"
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "shared/SharedObject.h"
+#include "hknpCollisionTypes.h"
+#include "havok_base.h"
+#include "TESForm.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x1400599c0
 namespace ns_BGSMotorAction_Add {
@@ -1099,13 +1103,6 @@ extern unsigned int hkMemoryRouter_s_memoryRouter;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-// The allocator interface used by the memory router.
-struct hkMemoryAllocator
-{
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
 // Per-thread Havok memory router; only the heap allocator at 0x58 is used here.
 struct hkMemoryRouter
@@ -1163,13 +1160,6 @@ extern unsigned int hkMemoryRouter_s_memoryRouter;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-// The allocator interface used by the memory router.
-struct hkMemoryAllocator
-{
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
 // Per-thread Havok memory router; only the heap allocator at 0x58 is used here.
 struct hkMemoryRouter
@@ -1228,13 +1218,6 @@ extern unsigned int hkMemoryRouter_s_memoryRouter;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-// The allocator interface used by the memory router.
-struct hkMemoryAllocator
-{
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
 // Per-thread Havok memory router; only the heap allocator at 0x58 is used here.
 struct hkMemoryRouter
@@ -1267,11 +1250,6 @@ struct hknpAction : hkReferencedObject
     unsigned __int64 m_userData; // 0x10
 };
 
-// The body identifier attached to a unary action.
-struct hknpBodyId
-{
-    unsigned int m_value;
-};
 
 // A unary action: the action plus the body it applies to.
 struct hknpUnaryAction : hknpAction
@@ -1372,22 +1350,7 @@ namespace ns_BGSMotorAction_Action_Detach {
 class hknpBSWorld;
 class hknpAction;
 
-struct hkVector4f
-{
-    float x;
-    float y;
-    float z;
-    float w;
-};
 
-// Havok returns its result object through a hidden pointer.
-struct hkResult
-{
-    int m_enum;
-
-    hkResult(int aeResult) : m_enum(aeResult) {}
-    hkResult(const hkResult& arResult) : m_enum(arResult.m_enum) {}
-};
 
 class hknpAction
 {
@@ -1493,14 +1456,6 @@ public:
     uint8_t pad28[0x50 - 0x28];
 };
 
-// src: Havok (hkVector4f)
-class hkVector4f
-{
-public:
-    void set(float x, float y, float z, float w) { m_quad = _mm_setr_ps(x, y, z, w); }
-
-    __m128 m_quad;
-};
 
 class ExtraInitActions;
 
@@ -1556,7 +1511,6 @@ void BGSMotorAction::FanMotor::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, Ext
 
 // @f4 0x14005b140
 namespace ns_BGSMotorAction_FanMotor_SaveGame {
-class TESForm;
 
 // src: PC_PDB_2019 (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
@@ -1611,15 +1565,6 @@ public:
     TESForm* pForm;         // 28
 };
 
-// src: Havok (hkVector4f)
-class hkVector4f
-{
-public:
-    template <int I>
-    float getComponent() const { return _mm_cvtss_f32(_mm_shuffle_ps(m_quad, m_quad, _MM_SHUFFLE(I, I, I, I))); }
-
-    __m128 m_quad;
-};
 
 // src: RTTI (InitActionI)
 class InitActionI
@@ -1669,11 +1614,6 @@ void BGSMotorAction::FanMotor::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) con
 
 // @f4 0x14005b4f0
 namespace ns_hknpUnaryAction_getBodies {
-class hknpBodyId
-{
-public:
-    unsigned int m_value;
-};
 
 class hknpAction
 {
@@ -1709,17 +1649,11 @@ namespace ns_hknpWorld_getBodyUnchecked {
 // src: public symbol name, PC_PDB_2019 0x14005b500
 // hknpWorld::getBodyUnchecked(bodyId): read-locked body lookup by body id
 
-struct hknpBody {
-    char pad[0x90];
-};
 
 struct hknpBodyId {
     int32_t value;
 };
 
-struct hknpThreadSafetyCheck {
-    char pad[1];
-};
 
 extern "C" {
 // acquireReadAccess
@@ -2157,10 +2091,6 @@ void hknpAction::onWorldShifted(hkVector4f const& offset)
 
 // @f4 0x14005b690
 namespace ns_hknpAction_removeBody {
-struct hknpBodyId
-{
-    unsigned int m_uiId;   // 0x00
-};
 
 class hknpAction
 {
@@ -2181,17 +2111,6 @@ namespace ns_hknpUnaryAction_removeBody {
 // The Havok physics action classes are not part of the shared headers, so the pieces this
 // override needs are declared here.
 
-// A body id: the id value. The engine keeps the top value of the id space for "no body".
-class hknpBodyId
-{
-public:
-    bool operator==(const hknpBodyId& other) const
-    {
-        return m_value == other.m_value;
-    }
-
-    unsigned int m_value;
-};
 
 // The base action: its virtual table and the world it was registered with.
 class hknpAction

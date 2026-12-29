@@ -23,6 +23,14 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include "BSPointerHandle.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BGSObjectInstance.h"
+#include "shared/BGSObjectInstanceT.h"
+#include "NiPointer.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "BSExtraData.h"
+#include "shared/HandleManager.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x140e0eaa0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -106,12 +114,10 @@ class BGSAnimationSequencer;
 struct BGSBehaviorRootData;
 class BGSDecalGroup;
 class BGSDialogueBranch;
-class BGSEquipIndex;
 class BGSEquipSlot;
 class BGSKeyword;
 class BGSLoadFormBuffer;
 class BGSLocation;
-class BGSObjectInstance;
 class BGSOutfit;
 class BGSPreviewTransform;
 
@@ -204,7 +210,6 @@ namespace PerkValueEvents
     struct PerkEntryUpdatedEvent;
     struct PerkValueChangedEvent;
 }
-template <class TInstanceObject> class BGSObjectInstanceT;
 template <class TReferredObject, class TPointerHandle> class BSPointerHandle;
 template <class TObjectType, class TManagerType> class BSPointerHandleManagerInterface;
 template <class TManagerInterface> class BSPointerHandleSmartPointer;
@@ -1463,34 +1468,7 @@ bool LocalFn(ObjE0efa0* self) {
 
 // @f4 0x140e0f050
 namespace ns_Actor_PutActorOnMountQuick {
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSTSmartPointerIntrusiveRefCount: the count kept in the object)
 struct BSTSmartPointerIntrusiveRefCount
@@ -1630,15 +1608,6 @@ public:
 
 class Actor;
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 class BSAutoReadLock
 {
@@ -1772,10 +1741,6 @@ public:
 
 extern ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;
 
-struct BSReadWriteLock {
-    void LockForRead();
-    void UnlockRead();
-};
 
 struct ExtraDataList {
     bool BaseExtraList_HasExtra(uint8_t type);
@@ -1831,22 +1796,8 @@ ObjectRefHandle Reference::Actor_GetRiderHandle()
 
 // @f4 0x140e0f2c0
 namespace ns_Actor_GetMount {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
-};
 
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
-
-class BSExtraData;
 
 class BaseExtraList {
 public:
@@ -1894,50 +1845,8 @@ public:
     T* pObject;
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
 
-    void* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
-};
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long m_uiRefCount;
-};
-
-template <class T>
-class NiPointer {
-public:
-    // __forceinline: the game has this assignment inline in GetMount; VC2012's inliner leaves it out of line there
-    // with plain inline.
-    __forceinline NiPointer& operator=(T* pObject) {
-        T* pOld = m_pObject;
-        if (pOld != pObject) {
-            m_pObject = pObject;
-            if (pOld) {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class RefrInteraction;
 
@@ -2058,11 +1967,6 @@ bool Actor::GetMount(NiPointer<Actor>& arspMount) const
 
 // @f4 0x140e0f3d0
 namespace ns_Actor_GetRider {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 class BSAutoReadLock {
 public:
@@ -2115,11 +2019,6 @@ public:
 
 class Actor;
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 class RefrInteraction {
 public:
@@ -2411,32 +2310,6 @@ namespace ns_Actor_GetControllingActor_NiPointer {
 
 class RefrInteraction;
 
-// the game's intrusive smart pointer (stand-in: reference counting, assignment from a raw pointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pkObject(0) {}
-    ~NiPointer() { if (m_pkObject) m_pkObject->DecRefCount(); }
-
-    NiPointer& operator=(T* pkObject)
-    {
-        T* pkOld = m_pkObject;
-        if (pkOld != pkObject)
-        {
-            if (pkObject)
-                pkObject->IncRefCount();
-            m_pkObject = pkObject;
-            if (pkOld)
-                pkOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pkObject; }
-
-    T* m_pkObject;   // 0x00
-};
 
 // an interaction between two references (stand-in: reference count and the tested virtual)
 class RefrInteraction
@@ -2928,10 +2801,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -2944,9 +2813,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -3015,11 +2881,6 @@ public:
     }
 };
 
-// The count of an intrusively counted object.  src: PC_PDB_2019 BSIntrusiveRefCounted
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
 // An object queued for syncing.  src: PC_PDB_2019 SyncQueueObj (vtable, BSIntrusiveRefCounted at 8)
 class SyncQueueObj : public BSIntrusiveRefCounted {
@@ -3096,7 +2957,6 @@ namespace ns_BSTArray_ForEach_lambda_7d285814 {
 // decides whether the walk goes on. The lambda's own name cannot be spelled in source, so its closure is a struct
 // of that name.
 
-class Actor;
 
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer

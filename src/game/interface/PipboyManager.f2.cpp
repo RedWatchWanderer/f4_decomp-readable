@@ -14,6 +14,8 @@
 #include <float.h>
 #include "Setting.h"
 #include "shared/BSTPointDefaultOps.h"
+#include "BSSoundHandle.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140c20210
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
@@ -88,8 +90,6 @@ class Inventory3DManager : public BSInputEventUser
 };
 
 // src: PC_PDB_2019 0x140c20210 for the vector type. The component names are reasoned.
-template <class T>
-class BSTPointDefaultOps;
 
 template <class T, class Ops>
 class BSTPoint2
@@ -101,12 +101,6 @@ public:
     T y;
 };
 
-// src: PC_PDB_2019 0x140c20210 for the member type. The handle fields are reasoned.
-struct BSSoundHandle
-{
-    unsigned int soundID;
-    unsigned int state;
-};
 
 // src: PC_PDB_2019 0x140c20210 for the controller and handle member types.
 class PipboyRadioController
@@ -127,7 +121,6 @@ class BSTriShape;
 class BGSNote;
 class BGSTerminal;
 class TESBoundObject;
-class TESObjectREFR;
 class BSInputDeviceManager;
 
 // src: PC_PDB_2019 0x140c20210 for the member type. The pointer layout follows the texture specialization.

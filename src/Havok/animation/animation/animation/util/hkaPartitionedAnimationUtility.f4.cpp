@@ -76,13 +76,7 @@ public:
     static void _reserveMore(hkMemoryAllocator& alloc, void* arr, int elemSize);
 };
 
-class hkStringPtr {
-public:
-    hkStringPtr(const hkStringPtr& other);
-    const char* m_stringAndFlag;
-};
 
-struct hkContainerHeapAllocator {};
 
 template <typename T>
 class hkArrayBase {
@@ -221,59 +215,11 @@ public:
 // The container heap allocator's shared instance.
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator
-{
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
-// Last-in first-out allocator for short-lived per-thread buffers.
-class hkLifoAllocator
-{
-public:
-    void* fastBlockAlloc(int numBytes)
-    {
-        void* oldCur = m_cur;
-        void* nextCur = static_cast<char*>(oldCur) + numBytes;
-        if (numBytes <= m_slabSize && nextCur <= m_end)
-        {
-            m_cur = nextCur;
-            return oldCur;
-        }
-        return allocateFromNewSlab(numBytes);
-    }
-
-    void fastBlockFree(void* p, int numBytesIn)
-    {
-        int numBytes = (numBytesIn + 15) & ~15;
-        if (numBytesIn <= m_slabSize && static_cast<char*>(p) + numBytes == m_cur && m_firstNonLifoEnd != p)
-            m_cur = p;
-        else
-            slowBlockFree(p, numBytes);
-    }
-
-    void* vtable;
-    void* m_jobQueue;
-    int m_slabSize;
-    void* m_cur;
-    void* m_end;
-    void* m_firstNonLifoEnd;
-
-protected:
-    void slowBlockFree(void* p, int numBytes);
-    void* allocateFromNewSlab(int numBytes);
-};
 
 // The thread-local memory router index.
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-    hkLifoAllocator& stack() { return m_stack; }
-
-    hkLifoAllocator m_stack;
-};
 
 // Takes room for n elements from the thread's stack allocator.
 template <class T>
@@ -290,31 +236,6 @@ inline void hkDeallocateStack(T* p, int n)
     hkMemoryRouter::getInstance().stack().fastBlockFree(p, (sizeof(T) * n + 127) & ~127);
 }
 
-template <class T, class Allocator>
-class hkArray
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3fffffff,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
-
-    ~hkArray()
-    {
-        m_size = 0;
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T));
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class T>
 class hkLocalArray : public hkArray<T, hkContainerHeapAllocator>
@@ -327,12 +248,6 @@ public:
     int m_initialCapacity;
 };
 
-class hkStringPtr
-{
-public:
-    int unk00;
-    int unk04;
-};
 
 // src: PC_PDB_2019 0x14198a0f0
 template <>
@@ -368,66 +283,10 @@ struct hkContainerHeapAllocator
     static Allocator hkContainerHeapAllocator_s_alloc;
 };
 
-class hkLifoAllocator : public hkMemoryAllocator
-{
-public:
-    struct Implementation;
-
-    // (Havok declares these HK_FORCE_INLINE.)
-    __forceinline void* fastBlockAlloc(int numBytesIn)
-    {
-        const int numBytes = (numBytesIn + 127) & ~127;
-        void* ret = m_cur;
-        void* nextPtr = static_cast<char*>(ret) + numBytes;
-        if (numBytes <= m_slabSize && nextPtr <= m_end)
-        {
-            m_cur = nextPtr;
-            return ret;
-        }
-        return allocateFromNewSlab(numBytes);
-    }
-
-    __forceinline void fastBlockFree(void* p, int numBytes)
-    {
-        const int numBytesAligned = (numBytes + 15) & ~15;
-        if (numBytes <= m_slabSize && static_cast<char*>(p) + numBytesAligned == m_cur && m_firstNonLifoEnd != p)
-        {
-            m_cur = p;
-        }
-        else
-        {
-            slowBlockFree(p, numBytesAligned);
-        }
-    }
-
-protected:
-    void* allocateFromNewSlab(int nbytes);
-    void slowBlockFree(void* p, int numBytes);
-
-public:
-    Implementation* m_impl;
-    int m_slabSize;
-    void* m_cur;
-    void* m_end;
-    void* m_firstNonLifoEnd;
-    void* m_cachedEmptySlab;
-    hkMemoryAllocator* m_slabAllocator;
-    hkMemoryAllocator* m_largeAllocator;
-    hkMemoryAllocator* m_internalAllocator;
-};
 
 // hkMemoryRouter::s_memoryRouter (the TLS slot of the thread's router)
 extern DWORD hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    static __forceinline hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-
-    hkLifoAllocator& stack() { return m_stack; }
-
-    hkLifoAllocator m_stack;
-};
 
 template<typename T>
 __forceinline T* hkAllocateStack(int n)
@@ -676,18 +535,7 @@ template void hkArrayBase<hkStringPtr>::_setSize(hkMemoryAllocator& alloc, int n
 
 // @f4 0x14198a3d0
 namespace ns_hkArray_hkStringPtr_hkContainerHeapAllocator_setSize_hkaPartitionedAnimationUtility {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 class hkMemoryAllocator
 {
@@ -820,14 +668,6 @@ public:
     }
 };
 
-class hkStringPtr
-{
-public:
-    hkStringPtr();
-    ~hkStringPtr();
-
-    const char* m_stringAndFlag;
-};
 
 template void hkArray<hkStringPtr, hkContainerHeapAllocator>::setSize(int n);
 }   // namespace ns_hkArray_hkStringPtr_hkContainerHeapAllocator_setSize_hkaPartitionedAnimationUtility

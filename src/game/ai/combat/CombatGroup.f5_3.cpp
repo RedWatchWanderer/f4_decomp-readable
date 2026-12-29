@@ -11,6 +11,12 @@
 #include "Setting.h"
 #include <math.h>
 #include "shared/BSAutoLockReadLockPolicy.h"
+#include "TESObjectREFR.h"
+#include "BSPathingLocation.h"
+#include "TESForm.h"
+#include "NiPointer.h"
+#include "shared/CombatTarget.h"
+#include "shared/CombatMember.h"
 
 // @f4 0x14102d2e0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -57,12 +63,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (the reference type and its base; the size, 0x110)
-class TESObjectREFR
-{
-public:
-    uint8_t unknown000[0x110];
-};
 
 // src: PDB 1.10.155 (base, the member at its offset, the size, 0x490; the handle and radius accessors)
 class Actor : public TESObjectREFR
@@ -80,8 +80,6 @@ public:
 // shared map, read where the code calls the singleton.
 extern class CombatThreatMap* BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
 
-class BSPathingLocation;
-class TESForm;
 
 // src: PDB 1.10.155 (the constructors, members at their offsets, the size, 0x18)
 class BGSWorldLocation
@@ -209,12 +207,6 @@ class CombatBlackboard;
 class BSPathingLOSGridMap;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 template <class T, template <class> class U>
 class BSTSmartPointer
@@ -223,8 +215,6 @@ public:
     T* pPtr;
 };
 
-class CombatTarget;
-class CombatMember;
 class CombatSearchDoor;
 
 // src: PDB 1.10.155 (the class, members at their offsets, the size, 0x128)

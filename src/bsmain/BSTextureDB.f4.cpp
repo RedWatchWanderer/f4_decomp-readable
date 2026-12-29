@@ -8,6 +8,8 @@
 #include "NiRefObject.h"
 #include <cstdint>
 #include <new>
+#include "NiPointer.h"
+#include "shared/BSTAtomicValue.h"
 
 // @f4 0x141c95ac0
 namespace ns_BSTextureDB_DBTraits_Create {
@@ -26,15 +28,6 @@ private:
     MEM_CONTEXT previousContext;
 };
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-
-private:
-    const char* m_data;
-};
 
 namespace BSResource {
 enum ErrorCode : int;
@@ -73,21 +66,6 @@ private:
 };
 typedef BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> TextureStreamPtr;
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-
-private:
-    volatile long m_uiRefCount;
-};
 
 class NiTexture : public NiRefObject {
 public:
@@ -97,24 +75,6 @@ public:
                              bool streamable, bool allowDeferredLoading);
 };
 
-template <class T> class NiPointer {
-public:
-    NiPointer& operator=(T* object)
-    {
-        T* previous = m_pObject;
-        if (previous != object) {
-            if (object)
-                object->IncRefCount();
-            m_pObject = object;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-private:
-    T* m_pObject;
-};
 
 namespace BSTextureDB {
 struct DBTraits {
@@ -190,52 +150,11 @@ private:
     MEM_CONTEXT iOldMemContext;
 };
 
-// src: PDB 1.10.155 (members, virtual slots 0 and 1, IncRefCount, DecRefCount); the decremented count in a named
-// local; a private stand-in until include/ has it
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-protected:
-    unsigned int m_uiRefCount;
-};
 
 class NiTexture : public NiRefObject
 {
 };
 
-// src: PDB 1.10.155 (member, assignment and its parameter): takes a reference to the new object before it lets go of
-// the old one
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        T* previous = m_pObject;
-        if (previous != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (Destroy and its parameter)
 class BSTextureDB
@@ -258,10 +177,6 @@ void BSTextureDB::DBTraits::Destroy(NiPointer<NiTexture>& arpTexture)
 // @f4 0x141c95c70
 namespace ns_BSTextureDB_DBTraits_UserWaitForEntry {
 class NiTexture;
-template <class T> class NiPointer {
-public:
-    T* m_pObject;
-};
 
 namespace BSTextureDB {
     struct DBTraits;
@@ -457,18 +372,6 @@ void MemoryManager_UpdateInitState(MemoryManager *, int *);
 void *BSResource_DAP_Allocate(unsigned);
 void BSResource_DAP_Deallocate(void *);
 
-template <class T> struct BSTAtomicValue {
-  T value;
-  unsigned compareExchange(T expected, T desired) {
-    return _InterlockedCompareExchange((long *)&value, desired, expected);
-  }
-  void releaseWriter(T desired) {
-    _mm_mfence();
-    _InterlockedExchange((long *)&value, desired);
-  }
-  void decrement() { _InterlockedDecrement((long *)&value); }
-  void increment() { _InterlockedIncrement((long *)&value); }
-};
 struct BSSafeSleep {
   unsigned attempts;
   BSSafeSleep() : attempts(0) {}
@@ -819,45 +722,6 @@ namespace BSResource
     class Stream;
 }
 
-// src: PDB 1.10.155 (the smart pointer: the member, the constructor, the destructor, the assignments and the conversions)
-template <class TObjectType>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(TObjectType* apObject) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-
-    NiPointer& operator=(TObjectType* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            TObjectType* pPrevious = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pPrevious)
-                pPrevious->DecRefCount();
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(const NiPointer& arOther)
-    {
-        if (m_pObject != arOther.m_pObject)
-        {
-            TObjectType* pPrevious = m_pObject;
-            TObjectType* pObject = arOther.m_pObject;
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pPrevious)
-                pPrevious->DecRefCount();
-        }
-        return *this;
-    }
-
-    TObjectType* m_pObject;
-};
 
 // src: PDB 1.10.155 (the base and the layout up to the members used)
 class NiTexture : public NiRefObject
@@ -1426,15 +1290,7 @@ namespace ns_BSTextureDB_QueuedHandles_AddRequest_char {
 // src: PC_PDB_2019 0x141c97ef0
 
 class NiTexture;
-template <class T> class NiPointer { public: T* m_pObject; };
 
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString(const char* apStr);
-    BSFixedString(BSFixedString&& arOther);
-    ~BSFixedString();
-};
 
 namespace BSTextureDB { struct DBTraits {}; }
 
@@ -1606,16 +1462,8 @@ void BSTextureDB::QueuedHandles::AddRequest(const char* apName, bool ab1, bool a
 
 // @f4 0x141c984c0
 namespace ns_BSTextureDB_StreamerRequest_ID {
-class BSFixedString {
-    const char* data;
-
-public:
-    BSFixedString();
-    ~BSFixedString();
-};
 
 class NiTexture;
-template <class T> class NiPointer;
 
 namespace BSResource {
 enum ErrorCode { kNotFound = 1 };
@@ -1726,12 +1574,6 @@ struct TextureHeader {
 };
 }
 
-// Fixed-capacity engine string.
-class BSFixedString {
-public:
-    ~BSFixedString();
-    const char* data;
-};
 
 namespace BSTextureStreamer {
 
@@ -1919,14 +1761,7 @@ void BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 2>::
 namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BSTextureDB {
 // src: PDB 1.10.155
 
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString();
-    ~BSFixedString();
-};
 
-template <class T> class NiPointer { public: T* m_pObject; };
 class NiTexture;
 namespace BSTextureDB { struct DBTraits {}; }
 
@@ -2226,18 +2061,8 @@ bool Owner::BSResource_EntryDBBase_PopIfSameOrBetter_BSTextureDB(uint32_t id, bo
 namespace ns_BSResource_Streamer_Request_NiTexture {
 namespace BSStringPool { class Entry; }
 
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& arOther);
-    BSStringPool::Entry* pData;
-};
 
 class NiTexture;
-template<class T> class NiPointer {
-public:
-    T* m_pObject;
-};
 
 namespace BSTextureDB {
     struct DBTraits {

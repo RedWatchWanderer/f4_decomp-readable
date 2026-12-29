@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x1419b3380
 namespace ns_finishLoadedObjecthkbExpressionCondition {
@@ -39,11 +40,6 @@ void cleanupLoadedObjecthkbExpressionCondition(Object* apArg1)
 
 // @f4 0x1419b33c0
 namespace ns_getVtablehkbExpressionCondition {
-class hkFinishLoadedObjectFlag {
-public:
-    int value;
-    hkFinishLoadedObjectFlag() : value(0) {}
-};
 
 class hkStringPtr {
 public:

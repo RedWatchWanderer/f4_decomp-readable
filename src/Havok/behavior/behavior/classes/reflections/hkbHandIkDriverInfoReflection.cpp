@@ -8,6 +8,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x1419b5830
 namespace ns_finishLoadedObjecthkbHandIkDriverInfoHand {
@@ -136,13 +137,6 @@ public:
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 namespace hkbHandIkDriverInfo
 {
@@ -322,13 +316,6 @@ public:
 	virtual void Free(void* p, int numBytes);
 };
 
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 namespace hkbHandIkDriverInfo
 {
@@ -372,11 +359,6 @@ template class hkArrayBase<hkbHandIkDriverInfo::Hand>;
 namespace ns_hkArrayBase_hkbHandIkDriverInfo_Hand_clear {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-struct hkStringPtr
-{
-    uint8_t unknown000[8];
-    ~hkStringPtr();
-};
 
 namespace hkbHandIkDriverInfo
 {
@@ -422,14 +404,6 @@ struct hkContainerHeapAllocator
 {
 };
 
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-
-private:
-    const char* m_string;
-};
 
 namespace hkbHandIkDriverInfo
 {
@@ -445,14 +419,6 @@ namespace hkbHandIkDriverInfo
     };
 }
 
-template <class Element>
-class hkArrayBase
-{
-protected:
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class Element, class Allocator>
 class hkArray : public hkArrayBase<Element>

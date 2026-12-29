@@ -23,6 +23,9 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/Part.h"
+#include "shared/Form.h"
+#include "BSFixedString.h"
+#include "shared/BSInputEventUser.h"
 
 // @f4 0x1412a7a50
 namespace ns_MenuControls_lambda_3917b636_operator_call {
@@ -975,14 +978,6 @@ int MenuControls_lambda_c4883228_operator_call(void* apArg1)
 
 // @f4 0x1412a8f30
 namespace ns_MenuControls_lambda_9dd66571_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -1519,11 +1514,6 @@ LockedLists1412A9570::LockedLists1412A9570() : flag(false)
 
 // @f4 0x1412a96c0
 namespace ns_BSTValueEventSink_BlockPipboyOpeningEvent_ctor {
-// Value event BlockPipboyOpeningEvent.  src: RTTI
-class BlockPipboyOpeningEvent {
-public:
-    bool value;
-};
 
 // Request sent to the value source asking it to resend its current value.  src: RTTI
 template <class T>
@@ -1779,7 +1769,6 @@ void BSTGlobalEvent_EventSource_BGSAppPausedEvent_dtor(BSTGlobalEvent_EventSourc
 
 // @f4 0x1412a9c00
 namespace ns_CameraZoomHandler_dtor {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1890,13 +1879,11 @@ PipboyOpeningUser_PipboyHandler_dtor::~PipboyOpeningUser_PipboyHandler_dtor() th
 // @f4 0x1412a9e10
 namespace ns_BSTEventSink_BlockPipboyOpeningEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class BlockPipboyOpeningEvent;
 
 // src: RTTI (BSTEventSink<BlockPipboyOpeningEvent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -2004,7 +1991,6 @@ void* CameraZoomHandler_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x1412a9fc0
 namespace ns_ClickHandler_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -2034,7 +2020,6 @@ void* BSInputEventUser::ClickHandler_scalar_deleting_dtor(unsigned int flags)
 // @f4 0x1412aa010
 namespace ns_DisconnectHandler_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -2064,7 +2049,6 @@ void* BSInputEventUser::DisconnectHandler_scalar_deleting_dtor(unsigned int flag
 // @f4 0x1412aa060
 namespace ns_GFxConvertHandler_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -2094,7 +2078,6 @@ void* BSInputEventUser::GFxConvertHandler_scalar_deleting_dtor(unsigned int flag
 // @f4 0x1412aa0b0
 namespace ns_MenuOpenHandler_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -2179,7 +2162,6 @@ void* PipboyHandler_scalar_deleting_dtor(Object* apArg1, int apArg2)
 // @f4 0x1412aa1a0
 namespace ns_QuickSaveLoadHandler_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -2209,7 +2191,6 @@ void* BSInputEventUser::QuickSaveLoadHandler_scalar_deleting_dtor(unsigned int f
 // @f4 0x1412aa1f0
 namespace ns_ScreenshotHandler_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -2426,7 +2407,6 @@ extern "C" void DisconnectHandler_HandleEvent(void* unused, uint8_t* obj)
 
 // @f4 0x1412aaf50
 namespace ns_GFxConvertHandler_HandleEvent_CharacterEvent {
-class BSFixedString;
 
 namespace Scaleform {
 namespace GFx {
@@ -2552,11 +2532,6 @@ public:
     DIRECTION_VAL eCurrDir;
 };
 
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser();
-    unsigned char pad08[8];
-};
 
 class GFxConvertHandler : public BSInputEventUser {
 public:

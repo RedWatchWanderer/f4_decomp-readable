@@ -2,10 +2,11 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hkbVariableBindingSet.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
 
 // @f4 0x1418abfc0
 namespace ns_hkbClipGenerator_startEcho {
-class hkbVariableBindingSet;
 class hkbNodeInfo;
 class hkbGeneratorSyncInfo;
 class hkbClipTriggerArray;
@@ -88,14 +89,6 @@ public:
     hkbNodeInfo* m_nodeInfo;
 };
 
-// src: PC_PDB_2019 0x1418abfc0 (layout of the class)
-struct hkbGeneratorPartitionInfo
-{
-    unsigned int m_boneMask[8];
-    unsigned int m_partitionMask[1];
-    short m_numBones;
-    short m_numMaxPartitions;
-};
 
 // src: PC_PDB_2019 0x1418abfc0 (layout of the class)
 class hkbGenerator : public hkbNode

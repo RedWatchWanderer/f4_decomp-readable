@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "shared/BSIntToType.h"
 
 // Game/Script/EventHandlers/BGSGameScriptCombatEventHandler.cpp
 
@@ -17,10 +18,6 @@ inline void operator delete(void* apMemory)
     MemoryManager::Instance().Deallocate(apMemory, false);
 }
 
-template <int TypeValue>
-struct BSIntToType
-{
-};
 
 namespace BSCRC32
 {

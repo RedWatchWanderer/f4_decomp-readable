@@ -18,6 +18,11 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "BSTSingletonImplicit.h"
+#include "NiAVObject.h"
+#include "Actor.h"
+#include "TESForm.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x140c735b0
 namespace ns_MagicUtilities_lambda_3917b636_operator_call {
@@ -273,12 +278,6 @@ public:
     ActorValueInfo* RightItemCharge;    // 0x200
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 namespace MagicSystem
 {
@@ -373,7 +372,6 @@ bool MagicUtilities::UsesResourceWhileCasting(const MagicItem* apSpell, MagicSys
 
 // @f4 0x140c73930
 namespace ns_MagicUtilities_IsValidTelekinesisRef {
-struct NiAVObject;
 struct bhkNPCollisionObject;
 
 struct hknpBodyId {
@@ -450,7 +448,6 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // An actor.  src: RTTI
-class Actor;
 
 // A form.  src: RTTI
 class TESForm {
@@ -863,13 +860,6 @@ extern "C" void* MagicUtilities_GetSpellResistance(void* self)
 
 // @f4 0x140c73c90
 namespace ns_MagicItemDataCollector_ctor {
-class TESForm:public BaseFormComponent {
-public:
-    void* SourceFiles;
-    unsigned int iFormFlags,iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 class MagicItem:public TESForm {};
 class EffectItem;
 extern "C" void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
@@ -1522,17 +1512,6 @@ public:
     operator bool() const { return pPtr != 0; }
 };
 
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    bool operator!=(const BSTArrayIterator& aRhs) const { return pEntry != aRhs.pEntry; }
-    BSTArrayIterator& operator++() { ++pEntry; return *this; }
-    T& operator*() const { return *pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase

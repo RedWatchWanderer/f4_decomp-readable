@@ -14,6 +14,9 @@
 #include "BSSpinLock.h"
 #include "shared/ManagedObject.h"
 #include "shared/RefCounted.h"
+#include "TESObjectREFR.h"
+#include "NiMatrix3.h"
+#include "NiObjectNET.h"
 
 // @f4 0x1401c8f80
 namespace ns_BSAttachRefController_lambda_3763db3e_ctor {
@@ -104,7 +107,6 @@ class NiCollisionObject;
 class NiExtraDataContainer;
 class NiNode;
 class NiTimeController;
-class TESObjectREFR;
 
 template <class T>
 class NiPointer
@@ -120,10 +122,6 @@ public:
     T flags;
 };
 
-struct __declspec(align(16)) NiMatrix3
-{
-    float entry[3][4];
-};
 
 class NiTransform
 {
@@ -149,22 +147,7 @@ public:
     unsigned int FadeNodeDepth;
 };
 
-class NiObject
-{
-public:
-    virtual ~NiObject();
 
-private:
-    unsigned int refCount;
-};
-
-class NiObjectNET : public NiObject
-{
-private:
-    const char* name;
-    NiPointer<NiTimeController> controllers;
-    NiExtraDataContainer* extra;
-};
 
 class NiAVObject : public NiObjectNET
 {
@@ -403,7 +386,6 @@ struct NiAVObject {
   bool GetFlag(unsigned int uiBit) const { return ((flags >> uiBit) & 1) != 0; }
 };
 
-class TESObjectREFR;
 class BSAttachRefController {
 public:
   void *vtable;

@@ -38,6 +38,12 @@
 #include "shared/ScatterEntry.h"
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableEntry.h"
+#include "shared/RefPtr.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "BSTArray_inst.h"
+#include "shared/BGSLocalizedString.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/TESCondition.h"
 
 // @f4 0x14061ef80
 namespace ns_TESTopicInfo_lambda_3917b636_operator_call {
@@ -438,18 +444,15 @@ public:
     static void KillSDM();
 };
 
-class MemoryManager;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
 extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
 
 class BSFixedStringCS { public: const char *data; ~BSFixedStringCS(); };
-class BGSLocalizedString : public BSFixedStringCS {};
 struct TOPIC_INFO_SCENEDATA { unsigned scene, phase; };
 struct TOPIC_INFO_QUESTSTAGEDATA { unsigned quest, stage; };
 enum CHARISMA_CHALLENGE_SUCCESS : unsigned;
-template<class T, class A> class BSTArray;
 typedef BSTArray<unsigned, BSTArrayHeapAllocator> ResponseArray;
 
 extern void BSTScatterTableBase_KillTable_TESTopicInfo_BSTArray_BSContainer(void *, void *, bool);
@@ -696,10 +699,6 @@ public:
     BGSSoundOutput* defaultDialogueOutput;
 };
 
-template <class T> class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class TESCondition {
 public:
@@ -999,9 +998,6 @@ namespace ns_TESTopicInfo_ClearData {
 class TESTopicInfo;
 class TESTopic;
 class TESGlobal;
-struct TESCondition {
-  void *head;
-};
 struct ResponseListWrapper {
   void *responses;
 };
@@ -1040,7 +1036,6 @@ template <class T> struct TopicTable {
   }
 };
 enum CHARISMA_CHALLENGE_DIFFICULTY { ChallengeNone };
-struct AlwaysMatchFunctor {};
 extern TopicTable<unsigned> AllForcedREFAliasMap_at_8;
 extern TopicTable<CHARISMA_CHALLENGE_DIFFICULTY> AllSpeechChallengeMap_at_8;
 extern TopicTable<TESTopicInfo *> AllParentInfoGroupMap_at_8;
@@ -1634,7 +1629,6 @@ bool TESTopicInfo_CheckChildInfoSaid(F20Form* form, F20Item* item)
 
 // @f4 0x140621210
 namespace ns_TESTopicInfo_ClearChildInfoSaidData {
-class MemoryManager;
 extern void BSCRC32_GenerateCRC_uint64(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue) throw();
 extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence) throw();
 extern void MemoryManager_Deallocate(MemoryManager* self, void* apMem, bool abAlignmentRequired) throw();
@@ -1643,13 +1637,6 @@ extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* self) throw();
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-class BSReadWriteLock {
-public:
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
-};
 
 class BSAutoWriteLock {
 public:
@@ -1676,9 +1663,7 @@ public:
 };
 
 
-struct BSTScatterTableDefaultKVStorage {};
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
-template <class E> struct BSTScatterTableHeapAllocator {};
 template <class K, class V, class S> struct BSTScatterTableEntry {
     K key;
     V value;
@@ -1833,7 +1818,6 @@ extern "C" void TESTopicInfo_SetHasPlayerHeardAlready(Cls* self, bool enable)
 
 // @f4 0x140621400
 namespace ns_TESTopicInfo_GetParentInfoGroup {
-struct BSReadWriteLock;
 extern BSReadWriteLock InfoMapLock;
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
@@ -1893,16 +1877,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
 }
 
-// src: PC_PDB_2019
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;    // 00
-    volatile long iLock;        // 04
-};
 
 class TESTopicInfo;
 
@@ -2265,16 +2239,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
 }
 
-// src: PC_PDB_2019
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;    // 00
-    volatile long iLock;        // 04
-};
 
 // src: symbol map
 template <class Key>
@@ -2481,16 +2445,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
 }
 
-// src: PC_PDB_2019
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;    // 00
-    volatile long iLock;        // 04
-};
 
 // src: PC_PDB_2019
 enum CHARISMA_CHALLENGE_DIFFICULTY
@@ -2725,16 +2679,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
 }
 
-// src: PC_PDB_2019
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;    // 00
-    volatile long iLock;        // 04
-};
 
 // src: PC_PDB_2019
 enum CHARISMA_CHALLENGE_DIFFICULTY
@@ -2984,10 +2928,6 @@ void __fastcall BSFixedStringCS_dtor(const void* str);
 // BSCRC32::GenerateCRC writes the CRC of the key into the first argument.
 void __fastcall BSCRC32_GenerateCRC_uint64(unsigned int* crc, unsigned __int64 key, unsigned int seed);
 
-// Scatter-table operations on the all-prompts map.
-struct NoOpPreviousValueFunctor
-{
-};
 char __fastcall BSTScatterTableKernel_SetAt_TESTopicInfo_BGSLocalizedString_NoOpPreviousValueFunctor(void* base, void* table, unsigned int crc,
                               const void** key, const BGSLocalizedString* value,
                               NoOpPreviousValueFunctor* previous);
@@ -5871,13 +5811,6 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
 
 // @f4 0x140624390
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESTopicInfo_2 {
-// One slot of a scatter table whose key and value are 8 bytes each.
-struct ScatterTableEntry
-{
-    uint64_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next; // NULL when the slot is free, the table's sentinel at the end of a chain
-};
 
 // The part of the engine's scatter table (hash map) that does not depend on the allocator.
 // Layout src: modding community (BSTScatterTable).
@@ -6457,19 +6390,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // The buffer a save game is written to.  src: modding community (Buffout 4 PDB, name)
 class BGSSaveGameBuffer {
@@ -6741,12 +6661,6 @@ bool BSTScatterTableKernel_GetAt_TESTopicInfo_2(BSTScatterTableKernel_GetAt_TEST
 
 // @f4 0x140624f10
 namespace ns_BSTScatterTableKernel_GetAt_TESTopicInfo_BGSLocalizedString_NoOpPreviousValueFunctor {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
 
 struct HashTableHeader
 {
@@ -6908,12 +6822,6 @@ bool BSTScatterTableKernel_GetAt_TESTopicInfo_5(Table* t, Entry* entries, uint32
 
 // @f4 0x1406251b0
 namespace ns_BSTScatterTableKernel_GetAt_TESTopicInfo_6 {
-struct HashEntry
-{
-    uint64_t key;
-    uint32_t value;
-    HashEntry* next;
-};
 
 struct HashTable
 {
@@ -8855,9 +8763,6 @@ BSFixedStringCSScrapBSTArray* BSFixedStringCSScrapBSTArray::BSTArray(uint32_t co
 
 // @f4 0x140627f20
 namespace ns_BSTScatterTableDefaultKVStorage_TESTopicInfo_BGSLocalizedString_ctor {
-struct RefPtr {
-    void* pointee;
-};
 
 void BSFixedStringCS_ctor_2(RefPtr* self, const RefPtr* rhs);
 
@@ -8876,9 +8781,6 @@ RefCountedHolder* BSTScatterTableDefaultKVStorage_TESTopicInfo_BGSLocalizedStrin
 
 // @f4 0x140627f50
 namespace ns_BSTScatterTableDefaultKVStorage_TESTopicInfo_BSFixedString_ctor {
-struct RefPtr {
-    void* pointee;
-};
 
 void BSFixedString_ctor_2(RefPtr* self, const RefPtr* rhs);
 
@@ -9739,26 +9641,8 @@ void REFREventCallbacks_ConcreteEventCallbackFactory_TopicResultCallBack_dtor(vo
 
 // @f4 0x140629390
 namespace ns_ConcreteFormFactory_TESTopicInfo_79_dtor {
-class TESForm;
 class TESTopicInfo;
 
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -12228,12 +12112,6 @@ ScatterEntry24* BSTScatterTableKernel_GetNewEntry_CHARISMA_CHALLENGE_DIFFICULTY(
 
 // @f4 0x14062b7d0
 namespace ns_BSTScatterTableKernel_GetNewEntry_CHARISMA_CHALLENGE_SUCCESS {
-struct ScatterEntry
-{
-    void* key;
-    void* value;
-    ScatterEntry* next;
-};
 
 struct ScatterTableState
 {
@@ -12478,12 +12356,6 @@ void BSTHashMapBase_QContainsKey_TESTopicInfo(Object* apArg1)
 
 // @f4 0x14062be80
 namespace ns_BSTScatterTableKernel_QContainsKey_TESTopicInfo {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
 
 struct HashTableHeader
 {
@@ -14753,7 +14625,6 @@ void BSTScatterTableBase_SetAtImpl_TESTopicInfo_TOPIC_INFO_QUESTSTAGEDATA_BSTSca
 
 // @f4 0x14062ea60
 namespace ns_BSTScatterTableBase_SetAtImpl_TESTopicInfo_TOPIC_INFO_SCENEDATA_BSTScatterTableHeapAllocator {
-struct ScatterEntry;
 struct ScatterTable
 {
     uint32_t allocationFlags;
@@ -14849,9 +14720,6 @@ struct ScatterTableBase
 	void* m_pTable; // +0x20
 };
 
-struct NoOpPreviousValueFunctor
-{
-};
 
 extern "C" void BSCRC32_GenerateCRC_uint64(unsigned int* aiCRC, unsigned __int64 value, int initial);
 extern "C" bool BSTScatterTableKernel_SetAt_TESTopicInfo_CHARISMA_CHALLENGE_SUCCESS_NoOpPreviousValueFunctor(ScatterTableBase* pTableBase, void* pTable, unsigned int aiCRC, const void** aKey, int* aValue, NoOpPreviousValueFunctor* pPreviousValue);

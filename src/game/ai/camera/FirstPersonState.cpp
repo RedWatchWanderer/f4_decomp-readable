@@ -14,6 +14,9 @@
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
+#include "shared/BGSEquipIndex.h"
+#include "NiAVObject.h"
+#include "shared/Form.h"
 
 // @f4 0x141242ff0
 namespace ns_FirstPersonState_lambda_3917b636_operator_call {
@@ -717,20 +720,6 @@ namespace ns_FirstPersonState_Revert {
 
 struct BGSLoadFormBuffer;  // src: RTTI
 
-// A point or direction in world space.  src: modding community
-struct NiPoint3 {
-    NiPoint3& operator-=(const NiPoint3& a_other)
-    {
-        x -= a_other.x;
-        y -= a_other.y;
-        z -= a_other.z;
-        return *this;
-    }
-
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
 
 extern const NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 
@@ -863,10 +852,6 @@ public:
     typename T::InstanceData* instanceData;
 };
 
-class BGSEquipIndex {
-public:
-    uint32_t index;
-};
 
 class Actor {
 public:
@@ -931,7 +916,6 @@ void FirstPersonState::GetGeometryOffset(NiPoint3& offset) const {
 
 // @f4 0x1412447c0
 namespace ns_FirstPersonState_Set3rdPersonSittingValues {
-class NiAVObject;
 class NiNode;
 
 class TESCameraState {
@@ -1562,14 +1546,6 @@ int FirstPersonState_lambda_f0c2c854_operator_call(void* apArg1)
 
 // @f4 0x141245230
 namespace ns_FirstPersonState_lambda_1f662d45_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -1968,16 +1944,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_FirstPerso
 
 // @f4 0x142beea70
 namespace ns_atexit_fFirstPersonSittingAngleLimit_G {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fFirstPersonSittingAngleLimit_G;

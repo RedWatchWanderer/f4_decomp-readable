@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <string.h>
 #include "shared/DispatchObject.h"
+#include "shared/AStarNode.h"
 
 // @f4 0x14078c1b0
 namespace ns_NavMeshSearchMaxCost_ctor {
@@ -239,8 +240,6 @@ namespace ns_AStarSearch_ClearSearchData_BSFastNavmeshTriLocation {
 struct BSFastNavmeshTriLocation;
 struct BSFastNavmeshEdgeHandle;
 
-template <class L, class E>
-class AStarNode;
 
 struct BSTObjectArenaHeapAlloc
 {

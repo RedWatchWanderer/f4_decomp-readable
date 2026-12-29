@@ -15,6 +15,7 @@
 #include "Setting.h"
 #include <float.h>
 #include <intrin.h>
+#include "shared/BGSEquipIndex.h"
 
 class BGSBodyPart;
 class BGSKeyword;
@@ -113,10 +114,6 @@ public:
     }
 };
 
-class BGSEquipIndex {
-public:
-    unsigned int uiIndex;
-};
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;

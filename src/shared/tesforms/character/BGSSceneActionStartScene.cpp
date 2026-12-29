@@ -10,6 +10,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/TableEntry.h"
+#include "shared/TESCondition.h"
 
 // @f4 0x1402c8390
 namespace ns_BGSSceneActionStartScene_lambda_3917b636_operator_call {
@@ -497,11 +498,6 @@ namespace ns_ClearArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator {
 extern "C" unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
 
-// TESCondition // src: PDB 1.10.155
-struct TESCondition
-{
-    unsigned __int64 data[3];
-};
 
 struct BGSScene; // src: PDB 1.10.155
 struct TESQuest; // src: PDB 1.10.155

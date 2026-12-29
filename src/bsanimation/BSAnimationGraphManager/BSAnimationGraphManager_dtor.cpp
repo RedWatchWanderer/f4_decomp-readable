@@ -2,6 +2,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 class BSIntrusiveRefCounted {
 public:
@@ -63,7 +64,6 @@ template <class T, unsigned int N>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * N> > {
 };
 
-class BSFixedString;
 template <class A, class B>
 struct BSTTuple {
     A first;

@@ -6,46 +6,19 @@
 #include "BSSpinLock.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "TESForm.h"
+#include "BSHandleRefObject.h"
+#include "BSTEventSink.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140fa4220
 namespace ns_BeamProjectile_ctor {
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formState[0x12];
-  unsigned char cFormType;
-};
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  long refs;
-};
-template <class E> class BSTEventSink {
-public:
-  virtual ~BSTEventSink();
-};
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
 struct Event;
 }
-class IAnimationGraphManagerHolder {
-public:
-  virtual ~IAnimationGraphManagerHolder();
-};
-class TESObjectREFR : public TESForm,
-                      public BSHandleRefObject,
-                      public BSTEventSink<BSActiveGraphIfInactiveEvent>,
-                      public BSTEventSink<BSAnimationGraphEvent>,
-                      public BSTEventSink<BGSInventoryListEvent::Event>,
-                      public IAnimationGraphManagerHolder,
-                      public IKeywordFormBase,
-                      public ActorValueOwner {
-  char referenceState[0xb0];
-
-public:
-  TESObjectREFR();
-};
 class Projectile : public TESObjectREFR {
     char projectileState[0x160];
 public:
@@ -114,43 +87,11 @@ BeamProjectile::BeamProjectile() {
 
 // @f4 0x140fa4350
 namespace ns_BeamProjectile_ctor_ProjectileLaunchData {
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formState[0x12];
-  unsigned char cFormType;
-};
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  long refs;
-};
-template <class E> class BSTEventSink {
-public:
-  virtual ~BSTEventSink();
-};
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
 struct Event;
 }
-class IAnimationGraphManagerHolder {
-public:
-  virtual ~IAnimationGraphManagerHolder();
-};
-class TESObjectREFR : public TESForm,
-                      public BSHandleRefObject,
-                      public BSTEventSink<BSActiveGraphIfInactiveEvent>,
-                      public BSTEventSink<BSAnimationGraphEvent>,
-                      public BSTEventSink<BGSInventoryListEvent::Event>,
-                      public IAnimationGraphManagerHolder,
-                      public IKeywordFormBase,
-                      public ActorValueOwner {
-  char referenceState[0xb0];
-
-public:
-  TESObjectREFR();
-};
 class ProjectileLaunchData;
 class Projectile : public TESObjectREFR {
     char projectileState[0x160];

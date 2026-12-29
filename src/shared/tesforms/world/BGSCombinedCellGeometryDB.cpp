@@ -48,6 +48,10 @@
 #include "shared/TreeBlock.h"
 #include "shared/TreeNode.h"
 #include "shared/VolInt.h"
+#include "shared/CriticalSection.h"
+#include "shared/NoOpFunctor.h"
+#include "shared/NiRefObj.h"
+#include "NiPointer.h"
 
 // @f4 0x14035bf00
 namespace ns_BGSCombinedCellGeometryDB_lambda_3763db3e_ctor {
@@ -1552,7 +1556,6 @@ void BGSCombinedCellGeometryDB_lambda_58464e6e_operator_call(void** param_ptr, v
 // @f4 0x14035ef10
 namespace ns_BGSCombinedCellGeometryDB_lambda_c1dcb444_operator_call {
 // src: RTTI
-class QueuedFile;
 // src: RTTI
 class TESBoundObject;
 // src: symbol map
@@ -2293,10 +2296,6 @@ Entry* REntryCache::Acquire(const LocalID& arID, void (&arFunctor)(const Entry&)
 // @f4 0x14035fb50
 namespace ns_BSResource_REntryCache_Acquire_lambda_34deed59 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-class MemoryManager {
-public:
-  void *Allocate(size_t, unsigned, bool);
-};
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager *, int *);
@@ -2517,10 +2516,6 @@ ResourceEntry *Cache::Acquire<CursorInitializer<ResourceEntry>>(
 // @f4 0x14035ff00
 namespace ns_BSResource_REntryCache_Acquire_lambda_c19c35a0 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-class MemoryManager {
-public:
-  void *Allocate(size_t, unsigned, bool);
-};
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager *, int *);
@@ -2841,9 +2836,6 @@ struct BTreePolicy
     BTreePolicyNode* pAvailNodes;
 };
 
-struct NoOpFunctor  // src: PDB 1.10.155
-{
-};
 
 void BSTBTreePolicy_ClearNode_TESBoundObject(BTreePolicy*, BTreePolicyNode**, NoOpFunctor*, bool);
 void BSTObjectArenaScrapAlloc_Deallocate(BTreePolicy*, void*);
@@ -4232,11 +4224,6 @@ void RotateTreeRightWithParentTagAt28(uintptr_t* root, uintptr_t* node) {
 
 // @f4 0x140361a20
 namespace ns_BSTScatterTableKernel_SetAt_NiPointer_NiNode_NoOpPreviousValueFunctor {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    volatile long refCount;
-};
 
 struct NiPtr {
     NiRefObj* ptr;
@@ -4336,11 +4323,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* k
 
 // @f4 0x140361bf0
 namespace ns_BSTScatterTableKernel_SetAt_BSGeometry_NiPointer_BSFadeNode_NoOpPreviousValueFunctor {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    volatile long refCount;
-};
 
 struct NiPtr {
     NiRefObj* ptr;
@@ -4580,12 +4562,6 @@ public:
     T& GetAt(unsigned int i) const { return m_pBase[i]; }
 };
 
-template <class T> class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class NiNode : public NiAVObject
 {
@@ -7736,16 +7712,6 @@ void BGSCombinedCellGeometryDB_Unpacker_Thread_dtor(void)
 
 // @f4 0x140365a00
 namespace ns_BGSCombinedCellGeometryDB_Unpacker_ThreadData_dtor {
-// Win32 critical section (RTL_CRITICAL_SECTION, 0x28 bytes).
-struct CriticalSection
-{
-    void* debugInfo;
-    long lockCount;
-    long recursionCount;
-    void* owningThread;
-    void* lockSemaphore;
-    uint64_t spinCount;
-};
 
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(CriticalSection* section);
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);
@@ -7801,15 +7767,6 @@ void StorageMessageQueue::BGSCombinedCellGeometryDB_Unpacker_ThreadData_dtor()
 namespace ns_BGSCombinedCellGeometryDB_Unpacker_dtor {
 typedef void* Handle;
 
-struct CriticalSection
-{
-    void* debugInfo;
-    int32_t lockCount;
-    int32_t recursionCount;
-    Handle owningThread;
-    Handle lockSemaphore;
-    size_t spinCount;
-};
 
 extern "C" __declspec(dllimport) int ReleaseSemaphore(Handle semaphore, long releaseCount, long* previousCount);
 extern "C" __declspec(dllimport) void Sleep(unsigned long milliseconds);
@@ -8657,7 +8614,6 @@ BGSCombinedCellGeometryDB::CDX* BGSCombinedCellGeometryDB::CDX::BGSCombinedCellG
 
 // @f4 0x1403668f0
 namespace ns_BGSCombinedCellGeometryDB_Data_scalar_deleting_dtor {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -8940,10 +8896,6 @@ void BSResource_IEntryDB_PostFlushNotify_dtor(LockBase* lock) throw();
 void BSTArray_Clear_BGSCombinedCellGeometryDB(HandleArray* array, bool freeMemory) throw();   // BSTArray<...>::Clear
 void BSTArrayBase_dtor(ArrayBase* base) throw();
 
-// The engine's heap.  src: reasoned name
-struct MemoryManager {
-    char unknown000[1];
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;

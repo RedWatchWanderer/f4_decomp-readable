@@ -14,6 +14,7 @@
 #include "shared/BSIMusicTrack.h"
 #include "shared/FactoryMapEntry.h"
 #include "shared/IBSTCreator.h"
+#include "shared/TESCondition.h"
 
 // @f4 0x1404b68f0
 namespace ns_BGSMusicPaletteTrack_GetTrackTypeS {
@@ -112,8 +113,6 @@ public:
     PlaybackState PlaybackStatus() const { return GetPlaybackState(); }
 };
 
-class TESForm;
-class TESCondition;
 class BGSMusicTrack : public BSIMusicTrack
 {
 public:
@@ -1069,7 +1068,6 @@ struct BSIMusicTrack {
     int eTrackStatus;
 };
 
-struct TESForm;
 struct TESFile;
 
 TESFile *TESForm_GetFile(TESForm *pOwner, int a_fileIndex);
@@ -1157,7 +1155,6 @@ unsigned int PlayFunctor_operator_call(void*, Arg1* apArg1)
 
 // @f4 0x1404b7c80
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSMusicPaletteTrack {
-class BSIMusicTrack;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1191,7 +1188,6 @@ IBSTCreator<BSIMusicTrack>* AutoRegisterCreator_BGSMusicPaletteTrack_ScalarDelet
 
 // @f4 0x1404b7cd0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSMusicPaletteTrack {
-class BSIMusicTrack;
 
 template <class Product>
 struct IBSTCreator
@@ -1199,7 +1195,6 @@ struct IBSTCreator
     virtual ~IBSTCreator() {}
 };
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -1221,7 +1216,6 @@ IBSTCreator<BSIMusicTrack>* AutoRegisterFactory_scalar_deleting_dtor_BGSMusicPal
 
 // @f4 0x1404b7d20
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSMusicPaletteTrack {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1237,7 +1231,6 @@ inline void GameHeapFree(void* memory)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
 }
 
-class BSIMusicTrack;
 
 // Factory interface that creates objects of a base type.  src: RTTI
 template <class Base>
@@ -1312,7 +1305,6 @@ UintIBSTCreatorBSIMusicTrackEntry* UintIBSTCreatorBSIMusicTrackEntry::BSTScatter
 
 // @f4 0x1404b7dc0
 namespace ns_IBSTCreator_BSIMusicTrack_scalar_deleting_dtor {
-class BSIMusicTrack;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1817,7 +1809,6 @@ namespace ns_BSTSingletonImplicit_QInstance_BSIMusicTrack {
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-class BSIMusicTrack;
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_BSIMusicTrack;

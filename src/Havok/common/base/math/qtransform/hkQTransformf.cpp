@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x1420055e0
 namespace ns_hkQTransformf_setInverse {
@@ -122,11 +123,6 @@ void hkQTransformf::setInverse(const hkQTransformf& qt)
 namespace ns_hkQTransformf_isOk {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-struct hkQuaternionf
-{
-    uint8_t unknown000[0x10];
-    unsigned int isOk(float tolerance) const;
-};
 
 struct hkQTransformf
 {

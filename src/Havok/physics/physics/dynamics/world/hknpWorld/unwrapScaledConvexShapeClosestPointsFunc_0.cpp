@@ -1,4 +1,6 @@
 #include "hkPlanarPrelude.h"
+#include "shared/hkDiagonalizedMassProperties.h"
+#include "hkcdRay.h"
 
 namespace hknpShapeType { enum Enum : int; }
 namespace hkcdGsk { struct Cache; }
@@ -16,7 +18,6 @@ struct hknpAabbQuery;
 struct hknpQueryFilterData;
 struct hknpShapeQueryInfo;
 struct hknpSolverInfo;
-struct hkDiagonalizedMassProperties;
 struct hkGeometry;
 template <class T> class hkBlockStream { public: class Writer; };
 
@@ -192,12 +193,6 @@ struct hknpClosestPointsQuery : public hknpCollisionQuery
     hkPadSpu<const hknpBody*> m_body;
 };
 
-struct hkcdRay
-{
-    hkVector4f m_origin;
-    hkVector4f m_direction;
-    hkVector4f m_invDirection;
-};
 
 struct hknpShapeCastQuery : public hknpCollisionQuery
 {

@@ -12,6 +12,7 @@
 #include "shared/OwnedObject.h"
 #include "shared/PoolEntry.h"
 #include "shared/PoolOwner.h"
+#include "shared/ScatterEntry.h"
 
 // @f4 0x140b97010
 namespace ns_PipboyMenu_lambda_11da5daa_helper_func_cdecl {
@@ -1098,12 +1099,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint16_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint16_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 // src: modding community
 struct BSTScatterTable;
@@ -1171,11 +1166,6 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_ushort_char() {
 
 // @f4 0x140b982b0
 namespace ns_BSTScatterTableKernel_SetAt_ushort_char_BSTScatterTableHeapAllocator {
-struct ScatterEntry {
-    uint16_t key;
-    uint8_t valueBytes[0xe];
-    ScatterEntry* next;
-};
 
 struct ScatterTable;
 extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_ushort_char(ScatterTable* table, ScatterEntry* entries);

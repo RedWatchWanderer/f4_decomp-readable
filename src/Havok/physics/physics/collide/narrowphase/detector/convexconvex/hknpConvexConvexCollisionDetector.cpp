@@ -2,40 +2,16 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hknpThreadSafetyCheck.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1417871e0
 namespace ns_hknpConvexConvexCollisionDetector_destructAndKillJacobian {
-struct hknpThreadSafetyCheck
-{
-};
 struct hknpContactJacobian
-{
-};
-struct hknpManifoldCollisionCache
 {
 };
 struct hknpCollisionCacheStream
 {
-};
-struct hknpCdBodyBase
-{
-};
-struct hknpModifierSharedData
-{
-};
-struct hknpContactSolverType
-{
-    enum Enum
-    {
-        ENUM_0
-    };
-};
-struct hknpCollisionCacheDestructReason
-{
-    enum Enum
-    {
-        ENUM_0
-    };
 };
 
 struct hknpWorld
@@ -169,10 +145,7 @@ void hknpConvexConvexCollisionDetector_destructCollisionCache(uint8_t *self,uint
 
 // @f4 0x141787380
 namespace ns_hknpManifoldCollisionCache_fireManifoldDestroyed_hknpConvexConvexCollisionDetector {
-struct hknpCdBodyBase;
 class hknpManifoldCollisionCache;
-class hknpModifierSharedData;
-class hknpSimulationThreadContext;
 namespace hknpCollisionCacheDestructReason {
 enum Enum {};
 }

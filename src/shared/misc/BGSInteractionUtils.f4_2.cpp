@@ -3,6 +3,9 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSScrapArray.h"
+#include "shared/SubgraphIdentifier.h"
+#include "shared/BSTArrayIterator.h"
+#include "SEX.h"
 
 // @f4 0x140199410
 namespace ns_InteractionUtils_CollectActionIdlesAndInteractionData {
@@ -47,9 +50,6 @@ public:
   }
 };
 
-struct SubgraphIdentifier {
-  unsigned __int64 identifier;
-};
 struct BGSBehaviorRootData {
   BSFixedString BehaviorRootFilename;
   BSFixedString BehaviorRootName;
@@ -273,9 +273,6 @@ public:
     ~BSFixedString();
 };
 
-struct SubgraphIdentifier {
-    void* pData;
-};
 
 struct BGSBehaviorRootData {
     BSFixedString str0;
@@ -307,16 +304,6 @@ public:
     void Deallocate();
 };
 
-template <class T>
-class BSTArrayIterator {
-public:
-    T* ptr;
-    BSTArrayIterator(T* p = 0) : ptr(p) {}
-    T& operator*() const { return *ptr; }
-    T* operator->() const { return ptr; }
-    BSTArrayIterator& operator++() { ++ptr; return *this; }
-    bool operator!=(const BSTArrayIterator& o) const { return ptr != o.ptr; }
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -650,12 +637,7 @@ public:
 };
 
 class TESRace;
-enum SEX { SEX_MALE = 0, SEX_FEMALE = 1 };
 
-struct SubgraphIdentifier
-{
-    uint64_t ulIdentifier;
-};
 
 struct Unknown_SubGraphArray;
 struct Unknown_RootArray;
@@ -770,7 +752,6 @@ class BSFixedString {
 public:
     ~BSFixedString();
 };
-struct SubgraphIdentifier { unsigned __int64 value; };
 namespace InteractionUtils {
     struct InteractionData {
         BSTArray<AnimationSystemUtils::UtilsClipData, BSScrapArrayAllocator> clips;

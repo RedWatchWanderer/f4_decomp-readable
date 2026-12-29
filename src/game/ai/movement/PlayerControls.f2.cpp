@@ -22,6 +22,14 @@
 #include <emmintrin.h>
 #include <stdint.h>
 #include <type_traits>
+#include "shared/TESObjectWEAP.h"
+#include "shared/ProcessLists.h"
+#include "TESObjectREFR.h"
+#include "BSTEventSource.h"
+#include "shared/Sound.h"
+#include "shared/Factory.h"
+#include "shared/BGSEquipIndex.h"
+#include "IAnimationGraphManagerHolder.h"
 
 // @f4 0x140f42340
 namespace ns_HeldStateHandler_UpdateHeldStateActive {
@@ -303,14 +311,7 @@ void PlayerControls::HandleMovementInput()
 
 // @f4 0x140f458c0
 namespace ns_PlayerControls_CalculateCameraLockedMovement {
-struct NiPoint2 {
-    float x;
-    float y;
-};
 
-struct NiPoint3A : public NiPoint3 {
-    float w;
-};
 
 class IMovementState {
 public:
@@ -656,12 +657,6 @@ void PlayerControls::CalculateScreenSpaceMovement(const Actor& arActor, PlayerCo
 
 // @f4 0x140f45de0
 namespace ns_PlayerControlsUtils_RemoveDeadzone {
-// A 2D float vector used by the renderer and the input system. // src: PDB 1.10.155
-struct NiPoint2
-{
-    float x;
-    float y;
-};
 
 namespace PlayerControlsUtils // src: PDB 1.10.155
 {
@@ -997,9 +992,6 @@ class TESBoundObject
 {
 };
 
-class TESObjectWEAP : public TESBoundObject
-{
-};
 
 // src: PC_PDB_2019 (TBO_InstanceData: intrusively counted, count at +8, virtual destructor in slot 0)
 class TBO_InstanceData
@@ -1023,9 +1015,6 @@ class PlayerControls
 {
 };
 
-class ProcessLists
-{
-};
 
 // src: PC_PDB_2019 (PlayerCharacter; IsInCombat is vftable slot 254, +0x7f0)
 class PlayerCharacter
@@ -1420,7 +1409,6 @@ public:
   virtual MagicSystem::CastingSource GetCastingSource() const;
 };
 class ActorMagicCaster : public MagicCaster {};
-class TESObjectREFR;
 
 class ActorState {
 public:
@@ -1477,7 +1465,6 @@ struct Event {
   MagicItem *spell;
 };
 }
-template <class T> class BSTEventSource;
 
 extern BSTEventSource<SpellAttack::Event> &SpellAttack_QEventSource();
 extern void BSTEventSource_SpellAttack_Event_Notify(BSTEventSource<SpellAttack::Event> *self,
@@ -1985,11 +1972,9 @@ extern uint32_t UserEvents_QForceRelease_local_static_guard;
 extern uint8_t atexit_UserEvents_QForceRelease_ForceReleaseStr;
 extern float fThrowDelay_G_uValue_str;
 
-struct Sound { uint8_t data; };
 extern Sound* PlayerGrenadeMineArmedSound_DO_pForm;
 void UIUtils_PlayMenuSound_BGSSoundDescriptorForm(Sound* sound, bool play);
 
-struct Factory { uint8_t unk00[0x10]; };
 struct EventSource { uint8_t unk00[0x10]; };
 extern Factory BSTSingletonSDMOpStaticBuffer_cBuffer_MeleeAttackJustReleasedEvent;
 extern EventSource* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
@@ -2308,10 +2293,6 @@ public:
   }
 };
 template <class T> class BGSObjectInstanceT : public BGSObjectInstance {};
-class BGSEquipIndex {
-public:
-  unsigned index;
-};
 
 class TESAmmo { public: static bool GetReloadsWithAmmoRef(const TESAmmo*) throw(); };
 class TESObjectWEAP : public TESForm {
@@ -2547,7 +2528,6 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern void* pPlayer_2;
 
-struct BSFixedString;
 
 struct ButtonEvent
 {
@@ -2802,10 +2782,6 @@ public:
     TBO_InstanceData* instanceData;
 };
 
-class BGSEquipIndex {
-public:
-    unsigned int index;
-};
 
 class TESObjectWEAP {
 public:
@@ -2826,9 +2802,6 @@ namespace MagicSystem {
 enum CastingSource { kLeftHand };
 }
 
-class IAnimationGraphManagerHolder {
-    void* vtable;
-};
 
 bool IAnimationGraphManagerHolder_SetGraphVariable_int(IAnimationGraphManagerHolder* holder, const BSFixedString& variable, int value);
 extern BSFixedString FixedStrings_strSyncSightedState;
@@ -3263,7 +3236,6 @@ public:
   State state;
 };
 class ActorMagicCaster : public MagicCaster {};
-class TESObjectREFR;
 
 class Actor {
 public:
@@ -3416,7 +3388,6 @@ struct Event {
   MagicItem *spell;
 };
 }
-template <class T> class BSTEventSource;
 
 extern bool Actor_GetIsDualCasting(Actor const *self) throw();
 extern void MagicCaster_InterruptCast(MagicCaster *self, bool abRefund) throw();
@@ -3533,10 +3504,6 @@ public:
   }
 };
 template <class T> class BGSObjectInstanceT : public BGSObjectInstance {};
-class BGSEquipIndex {
-public:
-  unsigned index;
-};
 class TESObjectWEAP : public TESForm {
 public:
   class InstanceData : public TBO_InstanceData {

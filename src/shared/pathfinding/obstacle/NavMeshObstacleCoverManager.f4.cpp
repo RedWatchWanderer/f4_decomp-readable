@@ -14,6 +14,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "NiPointer.h"
 
 // @f4 0x1402868e0
 namespace ns_NavMeshObstacleCoverManager_ctor {
@@ -29,17 +30,7 @@ public:
 	unsigned char pad1b[0x20 - 0x1b];
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-};
 
-template <class T>
-class NiPointer
-{
-public:
-	T* m_pObject;
-};
 
 class BSNavmeshObstacleCoverDataArray;
 
@@ -341,14 +332,6 @@ bool NavMeshObstacleCoverManager::Load(TESFile *apFile) {
 
 // @f4 0x1402881a0
 namespace ns_BSTScatterTableKernel_ConstructEntry_BSNavmeshObstacleCoverDataArray {
-// An interned string handle.  src: modding community (BSFixedString)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    void* data;
-};
 
 struct CountedObject {
     uint8_t unk00[0x18];

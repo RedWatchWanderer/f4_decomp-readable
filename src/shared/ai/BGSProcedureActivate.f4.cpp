@@ -8,6 +8,18 @@
 #include <intrin.h>
 #include "shared/IPackageData.h"
 #include "shared/IProcedureTreeExecState.h"
+#include "shared/IBSTCreator.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/BSPathingRequest.h"
+#include "BSHandleRefObject.h"
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
+#include "TESObjectREFR.h"
+#include "shared/IAIWorldLocation.h"
+#include "shared/BGSPackageDataList.h"
+#include "BSPointerHandle.h"
+#include "shared/BGSTypedItem.h"
+#include "BSTEventSource.h"
 
 // @f4 0x1406c3e30
 namespace ns_BGSProcedureActivateExecState_RecycleChildren {
@@ -56,8 +68,6 @@ public:
     virtual const uint64_t& vb8(); // +0xb8
 };
 
-template <class T>
-struct IBSTCreator {};
 
 template <class Key, class Creator, int N, template <class> class Singleton>
 class BSTFactoryManager {
@@ -65,11 +75,6 @@ public:
     void* Find(const uint64_t& key);
 };
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class BGSProcedureActivateExecState_Factory {
 public:
@@ -139,7 +144,6 @@ class TESBoundObject;
 class BGSKeyword;
 class TBO_InstanceData;
 class BSPathingAvoidNodeArray;
-class BSPathingRequest;
 struct BSTSmartPointerIntrusiveRefCount;
 
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
@@ -148,28 +152,7 @@ public:
     T* pPtr;
 };
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 // Q14: the invalid handle value has no name in the symbol map
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
@@ -188,7 +171,6 @@ class BSUntypedPointerHandle;
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-class HandleManager;
 
 template <class T, class M>
 class BSPointerHandleManagerInterface {
@@ -409,7 +391,6 @@ struct TargetContext {
     void* pPackage;      // 08
 };
 
-class IProcedureTreeExecState;
 
 class BGSProcessContext {
 public:
@@ -596,29 +577,7 @@ struct MemoryContext {
   ~MemoryContext() { etMemContextS = previous; }
 };
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  void DecRefCount() throw() {
-    if ((_InterlockedDecrement(reinterpret_cast<long *>(&uiRefCount)) &
-         0x3ff) == 0)
-      DeleteThis();
-  }
-  unsigned uiRefCount;
-};
 
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() throw() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  operator T *() const { return m_pObject; }
-  T *operator->() const { return m_pObject; }
-  T *m_pObject;
-};
 
 template <int I, int J> class BSUntypedPointerHandle {
 public:
@@ -631,7 +590,6 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
 
-class HandleManager;
 class TESObjectREFR;
 
 template <class T, class M> class BSPointerHandleManagerInterface {
@@ -640,17 +598,11 @@ public:
                               NiPointer<T> &spSmartPointerOut);
 };
 
-class TESForm {
-public:
-  virtual ~TESForm();
-  char pad8[0x18];
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   float GetRadius() const;
 };
 
-class BSFixedString;
 class IAIWorldLocation {
 public:
   virtual ~IAIWorldLocation();
@@ -789,12 +741,9 @@ void BGSProcedureActivateExecState::SetLocationFromTarget(
 
 // @f4 0x1406c6880
 namespace ns_BGSProcedureActivateExecState_AdvanceToNextTargetOrSetProcedureComplete {
-class TESObjectREFR;
 class TESBoundObject;
 class TESQuest;
-class IAIWorldLocation;
 class AIWorldLocationContext;
-class BGSPackageDataList;
 class Actor;
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -955,12 +904,6 @@ public:
   unsigned value;
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() throw() { this->value = 0; }
-  BSPointerHandle(const BSPointerHandle &h) throw() { this->value = h.value; }
-};
 
 template <class T> class NiPointer {
 public:
@@ -1084,7 +1027,6 @@ class IProcedureTreeExecState {
 public:
   virtual ~IProcedureTreeExecState() throw();
 };
-template <class T, class Base> class BGSTypedItem : public Base {};
 
 class BGSProcedureActivateExecState
     : public BGSTypedItem<BGSProcedureActivateExecState, IProcedureTreeExecState>,
@@ -1154,7 +1096,6 @@ BSEventNotifyControl BGSProcedureActivateExecState::ProcessEvent(const AttachRef
 
 // @f4 0x1406c6b90
 namespace ns_BGSProcedureActivateExecState_ProcessEvent_TESFurnitureEvent {
-class HandleManager;
 
 // src: reasoned name (the memory context of the current thread; 0x70 is the context used here)
 extern __declspec(thread) int32_t etMemContextS;
@@ -1188,23 +1129,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -1280,7 +1204,6 @@ struct TESFurnitureEvent
     FurnitureEventType eType;                   // 10
 };
 
-template <class Event> class BSTEventSource;
 
 // src: PC_PDB_2019 (BSTEventSink<TESFurnitureEvent>)
 template <class Event>
@@ -1367,7 +1290,6 @@ BSEventNotifyControl BGSProcedureActivateExecState::ProcessEvent(const TESFurnit
 // @f4 0x1406c7250
 namespace ns_ShouldExitPowerArmor {
 class BGSKeyword;
-class HandleManager;
 class TBO_InstanceData;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -1391,23 +1313,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members; bit 11 of the form flags marks a disabled form)

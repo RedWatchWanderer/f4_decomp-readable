@@ -6,6 +6,7 @@
 #include <Windows.h>
 #include "shared/StackAlloc.h"
 #include "shared/hkFixedArray.h"
+#include "havok_base.h"
 
 // @f4 0x1419e8d00
 namespace ns_hkFreeList_ctor {
@@ -835,16 +836,6 @@ int64_t hkFreeList_calcTotalNumElements(uint64_t *argument1)
 
 // @f4 0x1419e9700
 namespace ns_hkFreeList_freeBlocks {
-// src: PC_PDB_2019 0x1419e9700
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);   // slot 2 (+0x10)
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);      // slot 4 (+0x20)
-};
 
 class hkFreeList
 {
@@ -893,20 +884,6 @@ int hkFreeList::_freeBlocks(Block* cur)
 
 // @f4 0x1419e97b0
 namespace ns_hkFreeList_calculateBlockAllocatedSize {
-class hkMemoryAllocator
-{
-public:
-	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
-	virtual void Unk04();
-	virtual void Unk05();
-	virtual void Unk06();
-	virtual void Unk07();
-	virtual void Unk08();
-	virtual int getAllocatedSize(const void* obj, int nbytes);  // 48
-};
 
 class hkFreeList
 {
@@ -1037,14 +1014,7 @@ void hkFreeList_walkMemoryBlockList(RangeList* list, RangeNode* node, void (*cal
 
 // @f4 0x1419e99d0
 namespace ns_hkFreeList_checkFreeBlocks {
-class hkBool
-{
-public:
-    hkBool(bool b) : m_bool(b ? 1 : 0) {}
-    char m_bool;
-};
 
-class hkMemoryAllocator;
 
 class hkFreeList
 {
@@ -1295,16 +1265,6 @@ namespace ns_hkAlgorithm_quickSortRecursive_hkFreeList {
 // src: Havok 2014.1.0 SDK, Common/Base/Algorithm/Sort/hkSort.h and hkSort.inl,
 // Common/Base/Memory/Allocator/FreeList/hkFreeList.h, Common/Base/Types/hkBaseTypes.h
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    operator bool() const { return m_bool != 0; }
-
-private:
-    char m_bool;
-};
 
 class hkFreeList
 {

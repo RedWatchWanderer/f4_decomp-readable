@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1407afe80
 namespace ns_BGSDistantTreeBlock_ClearTrees {
@@ -34,25 +35,6 @@ public:
 };
 extern NiNode* BGSTerrainManager_spTreeNode;
 
-template <class T> class NiPointer {
-public:
-    T* m_pObject;
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* pObject) {
-        if (m_pObject != pObject) {
-            T* old = m_pObject;
-            m_pObject = pObject;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-};
 
 template <class T> struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {
     ~BSTArray() {

@@ -12,15 +12,6 @@ namespace ns_hkOffsetOnlyStreamWriter_ctor {
 // src: PC_PDB_2019 0x1419347d0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-class hkStreamWriter
-{
-public:
-    hkStreamWriter() : unk08((uint32_t)0xffff0001) {}
-    virtual ~hkStreamWriter();
-
-    uint32_t unk08;   // 08
-    uint8_t pad0C[0x4];
-};
 
 class hkOffsetOnlyStreamWriter : public hkStreamWriter
 {
@@ -50,12 +41,6 @@ unsigned char* hkOffsetOnlyStreamWriter_isOk(const void* context, unsigned char*
 namespace ns_hkOffsetOnlyStreamWriter_write {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
-class hkStreamWriter
-{
-public:
-    virtual void unknown000();
-    uint8_t unknown008[8];
-};
 
 class hkOffsetOnlyStreamWriter : public hkStreamWriter
 {

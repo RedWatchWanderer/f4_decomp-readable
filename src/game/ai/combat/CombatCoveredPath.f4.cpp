@@ -24,6 +24,21 @@
 #include "shared/CombatPathingGoalPolicyStandard.h"
 #include "shared/IPathBuilderFactoryBase.h"
 #include "BSFixedString.h"
+#include "shared/IBSTCreator.h"
+#include "shared/BSPathingSolution.h"
+#include "shared/BSPathingActorAttributes.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "BSHandleRefObject.h"
+#include "shared/HandleManager.h"
+#include "shared/CombatPathingSearchPolicyStandard.h"
+#include "shared/BSPathingLockData.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "NiPointer.h"
+#include "shared/BGSSaveLoadBuffer.h"
+#include "shared/MovementMessage.h"
+#include "shared/CombatPathBuilder.h"
+#include "shared/OwnedObject.h"
+#include "shared/Handler.h"
 
 // @f4 0x1408ab830
 namespace ns_CombatCoveredPath_GetPathDistance {
@@ -418,7 +433,6 @@ public:
     T* pObject;
 };
 
-class BSPathingSolution;
 
 class CombatPathingRequest
 {
@@ -474,8 +488,6 @@ public:
     virtual CombatPathBuilder* CreateBuilder(const BSTSmartPointer<BSPathingSolution>& arspSolution);
 };
 
-class CombatPathingGoalPolicyStandard;
-class CombatPathingSearchPolicyStandard;
 
 namespace CombatPathBuilderUtilities
 {
@@ -510,7 +522,6 @@ public:
 
 
 
-class BSPathingLockData;
 class BSPathingAvoidNodeArray;
 class IMovementParameters;
 
@@ -557,15 +568,6 @@ struct BSPathingRestrictions {
     BSPathingSearchAreaRestrictions AreaRestrictions;
 };
 
-// The actor a path is for.  src: PC_PDB_2019 BSPathingActorAttributes
-struct BSPathingActorAttributes {
-    float fRadius;
-    float fHeight;
-    float fFloatHeight;
-    BSTSmartPointer<BSPathingLockData> spLockData;
-    uint32_t uiData;
-    uint8_t ucTraversalFlags;
-};
 
 // A BSTSmallArray<unsigned int, 1>.  src: PC_PDB_2019 BSTSmallArray layout
 struct Unknown_SmallArray {
@@ -615,9 +617,6 @@ class BGSLoadGameBuffer {
 public:
     void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiEndianSize);
 };
-class BGSSaveGameBuffer;
-class Actor;
-class BSPathingSolution;
 class CombatPathingSearchArea;
 class CombatNavmeshSearch;
 
@@ -636,27 +635,6 @@ public:
 };
 
 
-// A counted reference.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* object)
-    {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            m_pObject = object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public NiRefObject {
@@ -771,18 +749,11 @@ void CombatPathingRequestCovered::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 namespace ns_CombatCoveredPathDebugData_SaveGame {
 // src: PC_PDB_2019 0x1408af000
 
-class BSPathingSolution;
 class CombatObjectSaveLoadManager;
 class BGSLoadGameBuffer;
 class CombatCoverSearchDebugData;
 class BSTSmartPointerIntrusiveRefCount { };
 
-// The raw save block a save game buffer writes into.
-class BGSSaveLoadBuffer
-{
-public:
-    void* pBuffer;                  // 0x00
-};
 
 // The buffer a save file is written through.
 class BGSSaveGameBuffer;
@@ -950,30 +921,8 @@ public:
     void LoadStringA(BSFixedString& arFixedString);
 };
 
-class BGSSaveGameBuffer;
 
 
-// A counted reference.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* object)
-    {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            m_pObject = object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // A pair of values.  src: PC_PDB_2019 BSTTuple
 template <class T1, class T2>
@@ -1026,7 +975,6 @@ public:
     T* pObject;
 };
 
-class BSPathingSolution;
 
 // A stream a pathing object is read from.  src: RTTI (BSPathingStreamRead), RTTI (vtable order)
 class BSPathingStreamRead {
@@ -1213,8 +1161,6 @@ public:
 // src: RTTI
 class CombatPathingGoalPolicyCovered {};
 // src: RTTI
-class CombatPathingSearchPolicyStandard {};
-// src: RTTI
 template<class B, class G, class S> class CombatPathBuilderT : public B {
 public:
     CombatPathBuilderT(const NiPointer<NiRefObject>& actor, void* data) : B(actor, data) {}
@@ -1252,8 +1198,6 @@ public:
     char pad[0x1c8];
 };
 // src: RTTI
-class CombatPathingSearchPolicyStandard {};
-// src: RTTI
 template<class B, class G, class S> class CombatPathBuilderT : public B {
 public:
     CombatPathBuilderT(const NiPointer<NiRefObject>& actor, void* data) : B(actor, data) {}
@@ -1273,7 +1217,6 @@ extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 class ScrapHeap;
-class MovementMessage;
 
 // A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
 struct Unknown_Functor {
@@ -1403,7 +1346,6 @@ public:
 };
 
 class CombatNavmeshSearch;
-class CombatPathBuilder;
 
 class CombatPathingRequest
 {
@@ -1504,7 +1446,6 @@ public:
 };
 
 class CombatNavmeshSearch;
-class CombatPathBuilder;
 
 class CombatPathingRequest
 {
@@ -1636,7 +1577,6 @@ namespace ns_CombatPathRequest_CombatPathingRequestCovered_Build {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
-struct OwnedObject;
 
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t alignment, bool aligned);    // src: symbol map (MemoryManager::Allocate)
@@ -1708,7 +1648,6 @@ struct Source {
 };
 
 struct Queue;
-struct Handler;
 
 extern Queue* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 extern Handler* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
@@ -1972,13 +1911,6 @@ public:
     BSFixedString strName;           // 0x30
 };
 
-// src: PC_PDB_2019 (BSTDerivedCreator<T, Base>::Create)
-template <class Base>
-class IBSTCreator
-{
-public:
-    virtual Base* Create() const = 0;
-};
 
 template <class T, class Base>
 class BSTDerivedCreator : public IBSTCreator<Base>
@@ -2043,7 +1975,6 @@ public:
 };
 
 class CombatCoverSearch;
-class BSPathingSolution;
 
 template <class T> class NiPointer {
 public:
@@ -2194,12 +2125,6 @@ public:
   unsigned short uiRetryCount, uiFlags;
   bool CheckGoal() const { return (uiFlags >> 4) & 1; }
 };
-class BSPathingActorAttributes {
-public:
-  float fRadius;
-  char padMovement[24];
-  unsigned char ucTraversalFlags;
-};
 class BSPathingGoal {
 public:
   NiPoint3 TargetPoint;
@@ -2239,10 +2164,6 @@ public:
   bool GetNodeConnections(const SearchNode *apNode, ConnectionArray &arConnectionArray);
 };
 
-struct BSTObjectArenaScrapAllocBase {
-  ScrapHeap *pScrapHeap;
-  BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 
 template <> class BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> {
@@ -2604,16 +2525,6 @@ public:
     long m_uiRefCount;
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 template <class T>
 class NiPointer
@@ -2699,7 +2610,6 @@ public:
     bool SetPathfindingGoal(const BSTSmartPointer<BSPathingRequest>& aRequest);
 };
 
-class HandleManager;
 struct HandleEntry
 {
     uint32_t uiBits;             // +0x00 age bits and the in-use bit, as in a handle

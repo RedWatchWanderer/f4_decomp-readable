@@ -9,6 +9,10 @@
 #include <intrin.h>
 #include "shared/CreatorObject.h"
 #include "shared/FactoryBase.h"
+#include "shared/IMovementHandlerAgent.h"
+#include "BSReadWriteLock.h"
+#include "BSFixedString.h"
+#include "shared/MovementAgent.h"
 
 // @f4 0x140f37bd0
 namespace ns_MovementHandlerAgentDirectControl_ctor {
@@ -19,10 +23,6 @@ private:
     unsigned char state[0x10];
 };
 
-class __declspec(novtable) IMovementHandlerAgent {
-public:
-    virtual void Handle() = 0;
-};
 
 class __declspec(novtable) HandlerAgentBase_MovementHandlerAgent_ctor
     : public MovementAgent, public IMovementHandlerAgent {
@@ -423,9 +423,6 @@ void MovementHandlerAgentDirectControl_SetMovementDirection(TargetObject* self, 
 
 // @f4 0x140f381e0
 namespace ns_MovementHandlerAgentDirectControl_SetMovementSpeed {
-struct BSReadWriteLock {
-  void UnlockWrite();
-};
 extern void BSReadWriteLock_LockForWrite(BSReadWriteLock *lock);
 
 class ScopedWriteLock {
@@ -628,10 +625,8 @@ void RampValueAndDecrementTimer_NiPoint3(NiPoint3& arCurrent, const NiPoint3& ar
 
 // @f4 0x140f387b0
 namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentDirectControl {
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class MovementAgent;
 class MovementHandlerAgentDirectControl;
 
 // The interface of a factory that creates objects of type T.  src: RTTI

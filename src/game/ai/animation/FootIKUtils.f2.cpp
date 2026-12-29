@@ -3,14 +3,12 @@
 #include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "BSFixedString.h"
+#include "NiPoint3A.h"
 
 // @f4 0x140fa1b80
 namespace ns_FootIKUtils_FootIKUtilFunctor_operator_call {
-class BSFixedString;
 class PlayerCamera;
-struct NiPoint3A : NiPoint3 {
-  float padding;
-};
 class hkbFootIkDriver {
 public:
   hkBool getHitSomething() const;

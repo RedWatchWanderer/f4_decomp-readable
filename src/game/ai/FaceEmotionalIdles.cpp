@@ -8,6 +8,8 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <cstdint>
+#include "SEX.h"
+#include "MemoryManager.h"
 
 // @f4 0x1409c1030
 namespace ns_FaceEmotionalIdles_InstanceData_ctor {
@@ -1212,7 +1214,6 @@ void FaceEmotionalIdles::ReplaceStateValues(const char *apStateName, float *afVa
 
 // @f4 0x1409c2a40
 namespace ns_FaceEmotionalIdles_FillPhonemesAndModifiersFromStates {
-enum SEX { SEX_MALE = 0, SEX_FEMALE = 1, SEX_COUNT = 2 };
 
 extern void LipSynchUtility_UpdateOldPhoneme(unsigned int auiPhoneme, const float *apData,
                           SEX aeSex); // LipSynchUtility::UpdateOldPhoneme
@@ -1267,7 +1268,6 @@ struct StringArrayHeader
     uint32_t reserved;
 };
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 

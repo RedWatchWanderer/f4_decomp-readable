@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "Setting.h"
+#include "TESForm.h"
 
 // src: PC_PDB_2019 0x14015ba50
 // Shared/FormComponents/TESLeveledList.cpp
@@ -8,7 +9,6 @@
 // The memory context a leveled-list free runs in.
 const uint32_t kContextFreeLeveledList = 0x62;
 
-class TESForm;
 
 class ContainerItemExtra
 {

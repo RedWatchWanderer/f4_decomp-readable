@@ -6,6 +6,9 @@
 #include "MemoryManager.h"
 #include "BSScrapArray.h"
 #include <new>
+#include "shared/NiTMapItem.h"
+#include "shared/DFALL.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1405aa120
 namespace ns_TESIdleManager_ctor {
@@ -18,8 +21,6 @@ public:
     IdleManagerSingleton() { BSTSingletonSDMBase_pinstanceS_TESIdleManager = reinterpret_cast<TESIdleManager*>(this); }
 };
 void* NiMalloc(unsigned __int64);
-template<class K, class V> class NiTMapItem;
-template<class T> class DFALL {};
 template<class Allocator, class K, class V> class NiTMapBase {
 public:
     virtual ~NiTMapBase();
@@ -443,8 +444,6 @@ bool TESIdleManager::GetIdleAnimRootOverrides(const TESObjectREFR& arRefr, BSScr
 // @f4 0x1405ab380
 namespace ns_TESIdleManager_HasAction {
 class ScrapHeap;      // src: PDB 1.10.155
-class TESForm;        // src: PDB 1.10.155
-class TESObjectREFR;  // src: PDB 1.10.155
 
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>::`vftable`  // src: PDB 1.10.155
 extern const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];

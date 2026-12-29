@@ -5,6 +5,7 @@
 #include <xmmintrin.h>
 #include <float.h>
 #include <intrin.h>
+#include "shared/CombatTargetPtrProxy.h"
 
 // @f4 0x140ff0e90
 namespace ns_CombatTrackTargetAimController_Update {
@@ -66,12 +67,6 @@ struct CombatActorPtr {
   }
 };
 
-class CombatTargetPtrProxy {
-public:
-  CombatActorProxy attacker;
-  TESObjectREFR *reference;
-  unsigned referenceHandle;
-};
 class CombatTargetPtr {
 public:
   TESObjectREFR *held, *ref;

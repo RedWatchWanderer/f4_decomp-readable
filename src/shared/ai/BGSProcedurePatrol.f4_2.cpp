@@ -5,6 +5,8 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x1406efd40
 namespace ns_BGSProcedurePatrol_ProcessStaticPath {
@@ -150,21 +152,6 @@ public:
     volatile long iRefCount;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : pObject(0) {}
-    ~NiPointer()
-    {
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
-
-    T* pObject;
-};
 
 template <int A, int B> class BSUntypedPointerHandle { public: uint32_t iHandle; };
 
@@ -175,7 +162,6 @@ public:
     H kHandle;
 };
 
-class HandleManager;
 template <class T, class M>
 class BSPointerHandleManagerInterface
 {

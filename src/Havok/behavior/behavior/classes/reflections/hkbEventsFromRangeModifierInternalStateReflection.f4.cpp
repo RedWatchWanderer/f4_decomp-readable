@@ -1,6 +1,8 @@
 // Functions of Havok/behavior/behavior/classes/reflections/hkbEventsFromRangeModifierInternalStateReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141de3340
 namespace ns_hkbEventsFromRangeModifierInternalState_scalar_deleting_dtor {
@@ -32,32 +34,6 @@ public:
     uint64_t unk48;
     uint64_t unk50;
     hkMemoryAllocator* m_heap;   // 58
-};
-template <typename T>
-class hkArray {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    ~hkArray() {
-        m_size = 0;
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-            hkContainerHeapAllocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T));
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-class hkBaseObject { public: virtual ~hkBaseObject() {} };
-class hkReferencedObject : public hkBaseObject {
-public:
-    static void operator delete(void* p, size_t nbytes) {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, b->m_memSize == 0xffff ? static_cast<int>(nbytes) : b->m_memSize);
-    }
-    uint16_t m_referenceCount;   // 08
-    uint16_t m_memSize;          // 0a
-    uint32_t m_pad0c;
 };
 class __declspec(novtable) hkbEventsFromRangeModifierInternalState : public hkReferencedObject {
 public:

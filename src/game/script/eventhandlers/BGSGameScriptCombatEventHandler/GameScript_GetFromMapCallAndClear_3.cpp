@@ -1,6 +1,8 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "shared/BSIntToType.h"
+#include "TESForm.h"
 
 // src: PDB 1.10.155 (GameScript::GetFromMapCallAndClear<unsigned __int64, GameScript::Internal::HitRegistrationList, <lambda_4bdb1f7dcab3694cd5af1006044ddcb0> >, parameters and local pvalue)
 // src: PDB 1.10.155 (class, struct, enumeration, enumerator, member, method and layout of the stand-in types)
@@ -17,11 +19,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 }
 
-// src: PDB 1.10.155 (struct template BSIntToType)
-template <int TypeValue>
-struct BSIntToType
-{
-};
 
 namespace BSCRC32
 {
@@ -287,7 +284,6 @@ namespace BSScript
     class Object;
 }
 
-class TESForm;
 
 namespace GameScript
 {

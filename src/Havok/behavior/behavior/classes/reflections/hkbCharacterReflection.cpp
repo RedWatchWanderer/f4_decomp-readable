@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <intrin.h>
 #include <stdint.h>
+#include "shared/hkTypeInfo.h"
 
 // @f4 0x141de0970
 namespace ns_finishLoadedObjecthkbCharacter {
@@ -78,16 +79,6 @@ void init_hkbCharacterClass()
 
 // @f4 0x142afa1a0
 namespace ns_init_hkbCharacterTypeInfo {
-// Havok type registration record.  src: Havok SDK naming (hkTypeInfo)
-struct hkTypeInfo
-{
-    const char* typeName;
-    const char* scopedName;
-    void (*finishLoadedObject)(void* object, int32_t finishing);
-    void (*cleanupLoadedObject)(void* object);
-    const void* vtable;
-    size_t      size;
-};
 
 extern hkTypeInfo hkbCharacterTypeInfo; // hkbCharacterTypeInfo
 

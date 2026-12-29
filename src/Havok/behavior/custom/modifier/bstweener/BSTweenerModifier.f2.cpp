@@ -1,6 +1,8 @@
 // Functions of Havok/behavior/custom/modifier/bstweener/BSTweenerModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkbContext.h"
+#include "shared/hkbVariableBindingSet.h"
 
 // @f4 0x141f76470
 namespace ns_BSTweenerModifier_modifySyncInfo {
@@ -54,9 +56,7 @@ private:
     char* m_capacityMinusCommandSize;
 };
 
-class hkbContext;
 class hkbNodeInfo;
-class hkbVariableBindingSet;
 
 class hkbBindable : public hkReferencedObject
 {

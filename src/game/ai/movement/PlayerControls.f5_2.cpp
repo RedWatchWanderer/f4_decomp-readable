@@ -6,6 +6,9 @@
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x140f49160
 namespace ns_AttackBlockHandler_HandleEvent {
@@ -532,24 +535,6 @@ struct ActivateHandler
     bool CanActivateRegisteredPress(const PlayerCharacter& player) const;
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(&m_uiRefCount);
-    }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 template<unsigned IndexBits, unsigned AgeBits>
 class BSUntypedPointerHandle
@@ -558,10 +543,6 @@ public:
     unsigned iBits;
 };
 
-template<class T, class Handle>
-class BSPointerHandle : public Handle
-{
-};
 
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ReferenceHandle;
@@ -699,7 +680,6 @@ public:
     bool bTogglePOV;
 };
 
-class HandleManager;
 template<class T, class Manager>
 class BSPointerHandleManagerInterface
 {

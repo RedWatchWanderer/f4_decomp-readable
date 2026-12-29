@@ -5,6 +5,7 @@
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkInertiaTensorComputer
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1417fe320
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -23,9 +24,6 @@ namespace ns_hkcdConvexPenetrationUtil_builtTetrahedron {
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #define HK_DISABLE_OLD_VECTOR4_INTERFACE
 
-// src: PC_PDB_2019 0x1417fe320, Mathisto edec9b8.
-// Status names inferred from the simplex expansion and fallback paths.
-class hkcdVertex : public hkVector4f {};
 namespace hkcdGsk {
     struct GetClosestPointOutput {
         hkSimdFloat32 m_distance;

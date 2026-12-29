@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include <new>
+#include "havok_base.h"
 
 // @f4 0x141f9f660
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -234,11 +235,6 @@ struct Element
     uint8_t unk00[0x10];
 };
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {

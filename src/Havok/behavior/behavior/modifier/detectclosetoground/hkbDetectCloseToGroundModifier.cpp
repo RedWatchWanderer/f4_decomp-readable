@@ -7,18 +7,13 @@
 #include "shared/Handler.h"
 #include "shared/HkReferencedObject.h"
 #include "shared/ThreadData.h"
+#include "shared/hkbEventBase.h"
+#include "shared/hkbEventProperty.h"
 
 // @f4 0x141ecf1c0
 namespace ns_hkbDetectCloseToGroundModifier_ctor {
 enum hkbNodeType { HKB_NODE_TYPE_DETECT_CLOSE_TO_GROUND_MODIFIER = 0x5c };
 
-struct hkBool
-{
-    hkBool() {}
-    hkBool(bool b) { m_bool = (char)b; }
-    hkBool& operator=(bool b) { m_bool = (char)b; return *this; }
-    char m_bool;
-};
 
 class hkbEventPayload;
 
@@ -429,12 +424,6 @@ class hkbModifier : public hkbNode {
 public:
     hkBool m_enable;
 };
-class hkbEventBase {
-public:
-    int m_id;
-    class hkbEventPayload* m_payload;
-};
-class hkbEventProperty : public hkbEventBase {};
 class hkbDetectCloseToGroundModifier : public hkbModifier {
 public:
     virtual void modify(const hkbContext& context, hkbGeneratorOutput& inOut);
@@ -493,11 +482,6 @@ void hkbDetectCloseToGroundModifier::modify(const hkbContext& context, hkbGenera
 
 // @f4 0x141ecf660
 namespace ns_hkbDetectCloseToGroundModifier_ctor_hkFinishLoadedObjectFlag {
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_finishing;
-};
 
 class hkbNode_ctor_hkFinishLoadedObjectFlag_
 {

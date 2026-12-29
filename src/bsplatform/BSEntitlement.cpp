@@ -30,6 +30,7 @@
 #include "shared/NonscalarPtrIteratorTag.h"
 #include "shared/Pointer.h"
 #include "shared/TargetStruct.h"
+#include "shared/Alloc.h"
 
 // @f4 0x1425f6880
 namespace ns_std_vector_Reallocate_BNetErrorResult {
@@ -1107,7 +1108,6 @@ BSEntitlement::BSEntitlement()
 
 // @f4 0x1426066a0
 namespace ns_BSPlatform_BSEntitlement_ctor_bnet {
-class DynamicMemoryManagementPol;
 
 template <typename T, int Size, typename Policy>
 class BSStringT
@@ -1241,8 +1241,6 @@ void BSPlatform_BSEntitlement_SetEntitlement(Dest* self, const Source* src)
 
 // @f4 0x142606820
 namespace ns_BSPlatform_BSEntitlement_Clear {
-// The allocator policy used by the engine's string type.
-class DynamicMemoryManagementPol {};
 
 // Minimal stand-in for the engine string: 16 bytes, with the Set entry point
 // declared so calls bind to the shared symbol.
@@ -6584,7 +6582,6 @@ struct Elem16
     uint64_t b;
 };
 
-struct Alloc { int unk; };
 
 Elem16* std_Uninit_move_JsonSubString(Elem16* first, Elem16* last, Elem16* dest, Alloc& al)
 {

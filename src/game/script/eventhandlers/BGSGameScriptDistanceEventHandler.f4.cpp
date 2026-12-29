@@ -14,6 +14,16 @@
 #include "NiRefObject.h"
 #include "shared/BSTArrayIteratorBase.h"
 #include "shared/BSTIteratorBase.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/FixedLengthMemoryManagementPol.h"
+#include "shared/BSStringT.h"
+#include "shared/HandleManager.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "NiPoint3A.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x14147a4c0
 namespace ns_GameScript_DistanceEventHandler_Update {
@@ -25,7 +35,6 @@ struct MemoryContextScope {
     uint32_t saved;
 };
 
-class BSTArrayHeapAllocator;
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefManager> class BSTSmartPointer { public: T* ptr; };
 namespace GameScript { namespace Internal { class DistanceEventData; } }
@@ -160,14 +169,6 @@ public:
     T* operator->() const { return ptr; }
 };
 
-template<class T> class BSTArrayConstIterator {
-    const T* current;
-public:
-    explicit BSTArrayConstIterator(const T* p) : current(p) {}
-    bool operator!=(const BSTArrayConstIterator& rhs) const { return current != rhs.current; }
-    const T& operator*() const { return *current; }
-    BSTArrayConstIterator& operator++() { ++current; return *this; }
-};
 
 template<class T, class Allocator = BSTArrayHeapAllocator> class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -632,20 +633,6 @@ namespace GameScript
 
 // @f4 0x14147ae90
 namespace ns_GameScript_DistanceEventHandler_HandleChanged {
-template <class T>
-class BSTArrayIterator : public BSTArrayIteratorBase {
-public:
-    explicit BSTArrayIterator(T* a_ptr) : ptr(a_ptr) {}
-    T& operator*() const { return *ptr; }
-    BSTArrayIterator& operator++()
-    {
-        ++ptr;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& a_other) const { return ptr != a_other.ptr; }
-
-    T* ptr;
-};
 
 template <class T>
 struct PtrArray {
@@ -829,21 +816,7 @@ public:
     BSStringPool::Entry* pData;
 };
 
-class FixedLengthMemoryManagementPol;
 
-// src: PC_PDB_2019 (BSStringT<char,64,FixedLengthMemoryManagementPol>: 64-byte buffer, pString +0x40, length/max +0x48)
-template <class T, int SIZE, class Pol>
-class BSStringT {
-public:
-    BSStringT() : pString(0), uiLength(0), uiMaxLength(0) {}
-    int SPrintF(const char* apFormat, ...);
-    const T* c_str() const { return pString ? pString : ""; }
-
-    T Buffer[SIZE];
-    T* pString;
-    unsigned short uiLength;
-    unsigned short uiMaxLength;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
@@ -855,15 +828,6 @@ public:
     operator bool() const { return ptr != 0; }
 };
 
-template <class T>
-class BSTArrayConstIterator {
-    const T* current;
-public:
-    explicit BSTArrayConstIterator(const T* p) : current(p) {}
-    bool operator!=(const BSTArrayConstIterator& rhs) const { return current != rhs.current; }
-    const T& operator*() const { return *current; }
-    BSTArrayConstIterator& operator++() { ++current; return *this; }
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -1155,7 +1119,6 @@ void DistanceEventHandler::RegisterForDistanceEventImpl(const BSTSmartPointer<BS
 
 // @f4 0x14147b6c0
 namespace ns_GameScript_Internal_DistanceEventData_LoadAndCreate {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
@@ -1327,7 +1290,6 @@ bool DistanceEventData::LoadAndCreate(
 
 // @f4 0x14147bbd0
 namespace ns_GameScript_Internal_DistanceEventData_GetObjectA {
-class HandleManager;
 class TESBoundObject;
 class TESObjectCELL;
 class LOADED_REF_DATA;
@@ -1369,35 +1331,15 @@ public:
     long m_uiRefCount;
 };
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-};
 
 template <class T, class A = BSTArrayHeapAllocator>
 class BSTArray : public A, public BSTArrayBase {
 };
 
-template <class T>
-class BSTEventSource {
-public:
-    BSTArray<BSTEventSink<T>*> kSinks;
-    BSTArray<BSTEventSink<T>*> kPendingRegisters;
-    BSTArray<BSTEventSink<T>*> kPendingUnregisters;
-    BSSpinLock kLock;
-    bool bNotifying;
-};
-
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder() {}
-};
 
 
 
-class __declspec(align(16)) NiPoint3A : public NiPoint3 {
-};
+
 
 struct OBJ_REFR {
     NiPoint3A Angle;
@@ -1561,7 +1503,6 @@ struct BSTThreadScrapSTLAllocator
     int state;   // set by the default constructor; copies leave it unset
 };
 
-class TESObjectREFR;
 struct BSTSmartPointerIntrusiveRefCount;
 
 namespace BSScript
@@ -1580,7 +1521,6 @@ namespace BSScript
 }
 
 template <class T> class BSScrapArray;
-class BSFixedString;
 
 // src: PC_PDB_2019 (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>

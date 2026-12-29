@@ -18,6 +18,7 @@
 #include <utility>
 #include "Setting.h"
 #include "shared/DynamicMemoryManagementPol.h"
+#include "shared/BSTArrayConstIterator.h"
 
 // @f4 0x14256cc50
 namespace ns_BSPlatform_BSUserContent_ReleaseNote_SetReleaseNote {
@@ -1270,7 +1271,6 @@ namespace ns_BSPlatform_BSUserContent_SetContent {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 extern const char str_empty[];
-class DynamicMemoryManagementPol;
 template<class Char, int Max, class Policy> class BSStringT {
 public:
     Char* pString;
@@ -2120,7 +2120,6 @@ namespace ns_BSPlatform_BSCreation_SetCreation {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 extern const char str_empty[];
-class DynamicMemoryManagementPol;
 template <class Char, int Max, class Policy> class BSStringT {
 public:
   Char *pString;
@@ -2796,7 +2795,6 @@ unsigned int BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayH
 
 // @f4 0x14256f8e0
 namespace ns_BSTArray_ConstructItems_BSUserContent {
-class DynamicMemoryManagementPol;
 
 template <class Char, int N, class Pol>
 class BSStringT
@@ -3073,20 +3071,6 @@ namespace BSPlatform
     }
 }
 
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    BSTArrayConstIterator() : pCurrent(0) {}
-    const T* pCurrent;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -3460,13 +3444,6 @@ void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
 void BSTArrayHeapAllocator_ctor(void* allocator);
 
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
 
 // The empty string.  src: reasoned (.rdata)
 extern const char str_empty[];
@@ -3720,7 +3697,6 @@ void BSPlatform_BNetImage_Clear(Object* apThis)
 namespace ns_BSTArray_ConstructDefaultItems_BNetImage {
 // src: PC_PDB_2019 0x1425706b0
 #pragma pack(push, 4)
-class DynamicMemoryManagementPol {};
 template <typename CharT, int MaxLen, class MemoryPolicy>
 class BSStringT {
 public:
@@ -4687,7 +4663,6 @@ void BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_Remove(void* st
 namespace ns_BSTArray_RemoveAt_BSStringT {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class DynamicMemoryManagementPol;
 
 template <class Char, int MaxLength, class Policy>
 class BSStringT {

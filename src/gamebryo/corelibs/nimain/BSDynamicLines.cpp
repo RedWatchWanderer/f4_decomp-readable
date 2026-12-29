@@ -12,6 +12,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <new>
+#include "shared/NiColorA.h"
 
 // @f4 0x142976910
 namespace ns_BSDynamicLines_CopyMembers {
@@ -460,12 +461,6 @@ void BSDynamicLines::UpdateDynamicPositions(NiPoint3* apPositions, bool abComput
 
 // @f4 0x142976f50
 namespace ns_BSDynamicLines_UpdateDynamicColors {
-struct NiColorA {
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 struct BSDynamicLines {
     uint8_t pad0[0x150];

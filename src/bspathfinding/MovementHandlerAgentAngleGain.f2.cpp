@@ -7,6 +7,7 @@
 #include <xmmintrin.h>
 #include <DirectXMath.h>
 #include <math.h>
+#include "NiPoint4.h"
 
 // @f4 0x142547090
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -21,11 +22,6 @@ public:
     float w;
 };
 
-class __declspec(align(16)) NiPoint4
-{
-public:
-    float x, y, z, w;
-};
 
 
 class NiQuaternion

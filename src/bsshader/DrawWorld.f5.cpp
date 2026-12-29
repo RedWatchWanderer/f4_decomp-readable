@@ -15,6 +15,10 @@
 #include <intrin.h>
 #include <string.h>
 #include <math.h>
+#include "shared/ImageSpaceEffectParam.h"
+#include "shared/NiColor.h"
+#include "shared/BSShader.h"
+#include "shared/NiTPrimitiveArray.h"
 
 // @f4 0x1428529b0
 #pragma push_macro("ClearComputeTexture")
@@ -41,12 +45,7 @@ class BSRenderPass;
 class BSCullingGroup;
 class BSLight;
 class BSShadowLight;
-class ImageSpaceEffectParam;
 
-class NiColor {
-public:
-    float r, g, b;
-};
 
 
 struct NiRefObjectVTable {
@@ -1230,31 +1229,9 @@ class BSGeometry;
 class BSLight;
 class ImageSpaceManager;
 
-template <class T> class NiPointer {
-public:
-  NiPointer(const NiPointer &arOther) : m_pObject(arOther.m_pObject) {
-    if (m_pObject)
-      m_pObject->IncRefCount();
-  }
-  NiPointer(T *apObject) : m_pObject(apObject) {
-    if (m_pObject)
-      m_pObject->IncRefCount();
-  }
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  operator T *() const { return m_pObject; }
-  T *m_pObject;
-};
 
 class BSTriShape : public NiRefObject {};
 
-class BSShader {
-public:
-  virtual ~BSShader();
-  char cShaderState[0x110]; // not decoded here
-};
 
 // Offsets below are the ones this function reads; the names of the last two fields are inferred.
 class BSDFCompositeShader : public BSShader {
@@ -1310,12 +1287,6 @@ public:
   bool bEnabled; // 0x121
 };
 
-template <class T> struct NiTPrimitiveArray {
-  void *vtable;
-  T *m_pBase;
-  unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
-  T GetAt(unsigned int auiIndex) const { return m_pBase[auiIndex]; }
-};
 
 class ImageSpaceManager {
 public:

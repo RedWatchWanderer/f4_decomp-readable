@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "hkPlanarPrelude.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
 
 // @f4 0x141ef2b70
 namespace ns_hkbScriptGenerator_ctor_2 {
@@ -47,14 +49,6 @@ public:
     T* m_pntr;
 };
 
-// src: PC_PDB_2019 (class name)
-class hkStringPtr {
-public:
-    // src: PC_PDB_2019 (symbol ??0hkStringPtr@@QEAA@AEBV0@@Z)
-    hkStringPtr(const hkStringPtr& other);
-
-    const char* m_stringAndFlag;  // src: Havok
-};
 
 // src: PC_PDB_2019 (class name)
 class hkbNode : public hkReferencedObject {
@@ -72,17 +66,6 @@ public:
     uint64_t unk48;
 };
 
-// src: PC_PDB_2019 (class name)
-class hkbGeneratorPartitionInfo {
-public:
-    hkbGeneratorPartitionInfo();
-
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-};
 
 // src: PC_PDB_2019 (class name)
 class hkbGeneratorSyncInfo;
@@ -133,20 +116,7 @@ hkbScriptGenerator::hkbScriptGenerator(const hkbScriptGenerator& other)
 
 // @f4 0x141ef2ca0
 namespace ns_hkbScriptGenerator_ctor_hkFinishLoadedObjectFlag {
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_finishing;
-};
 
-class hkStringPtr
-{
-public:
-    hkStringPtr(hkFinishLoadedObjectFlag flag);
-
-private:
-    const char* m_string;
-};
 
 class hkbNode
 {
@@ -256,18 +226,7 @@ public:
     };
 };
 
-template <class T>
-class hkRefPtr {
-public:
-    ~hkRefPtr() {
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = 0;
-    }
-    T* m_pntr;
-};
 
-class hkStringPtr { public: ~hkStringPtr(); const char* m_stringAndFlag; };
 class hkbGenerator { public: virtual ~hkbGenerator(); uint8_t m_base[0x80]; };
 class __declspec(novtable) hkbScriptGenerator : public hkbGenerator {
 public:

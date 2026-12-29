@@ -11,6 +11,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
+#include "BSFixedString.h"
 
 // @f4 0x14009d540
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -238,8 +239,6 @@ public:
 };
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> ReferenceHandleManager;
 
-// ---- the buffer
-class BSFixedString { public: const void* pData; };
 class BGSLoadGameBuffer
 {
 public:

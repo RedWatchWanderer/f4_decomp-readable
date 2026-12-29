@@ -1,18 +1,15 @@
 #include "TESForm.h"
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
+#include "BSHandleRefObject.h"
+#include "TESObjectREFR.h"
+#include "shared/BGSSaveLoadBuffer.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "shared/IProcedureTreeExecState.h"
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        long count = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if ((count & 0x3ff) == 0) DeleteThis();
-    }
-};
-class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {};
 
-struct BGSSaveLoadBuffer { char* pBuffer; };
 class BGSSaveGameBuffer {
 public:
   virtual ~BGSSaveGameBuffer();
@@ -76,7 +73,6 @@ public:
   BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 
 template <class Handle> class BSPointerHandleManager {
 public:
@@ -85,7 +81,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -129,7 +124,6 @@ public:
     bool IsFormIDCreated(unsigned);
 };
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-class IProcedureTreeExecState;
 class ActorPackageData {
 public:
     virtual ~ActorPackageData();

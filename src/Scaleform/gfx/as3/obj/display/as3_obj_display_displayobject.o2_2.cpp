@@ -8,6 +8,8 @@
 #include "shared/PmfBaseB.h"
 #include "shared/StaticDispatchReceiver_State.h"
 #include "shared/StaticDispatchReceiver_Target.h"
+#include "shared/RefObject.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x142256680
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_addChild_AS3_Obj_Display_All {
@@ -4925,22 +4927,12 @@ public:
     virtual void unk60(void* block);
 };
 
-struct RefObject {
-    uint64_t unk00;
-    int32_t refCount;
-    uint32_t unk0c;
-};
 
 struct RefBase {
     uint64_t unk00;
     int32_t refCount;
 };
 
-struct RefCounted {
-    uint64_t unk00;
-    int32_t refCount;
-    uint32_t unk0c;
-};
 
 struct Handle {
     int32_t refCount;
@@ -9667,7 +9659,6 @@ void* Scaleform_GFx_AS3_Instances_fl_display_SimpleButton_overStateGet_AS3_Obj_D
 
 // @f4 0x142260f40
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_SimpleButton_overStateGet_SPtr {
-struct RefCounted;
 
 struct RefObject
 {
@@ -11835,7 +11826,6 @@ void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_scale9GridGet_AS3_Obj
 
 // @f4 0x142262750
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_scaleModeGet {
-struct RefCounted;
 
 struct CreatedObject {
     uint64_t unk00;
@@ -17113,15 +17103,7 @@ void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_accessibility()
 
 // @f4 0x142b1dce0
 namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_16 {
-struct HandlerBaseA
-{
-    virtual ~HandlerBaseA();
-};
 
-struct HandlerBaseB
-{
-    virtual ~HandlerBaseB();
-};
 
 // Handler class with two bases, so its member-function pointers carry a this adjustment.
 struct DualBaseHandler : HandlerBaseA, HandlerBaseB

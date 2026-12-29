@@ -12,6 +12,9 @@
 #include "BSPointerHandle.h"
 #include "TESObjectREFR.h"
 #include "shared/BSTArrayConstIterator.h"
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
+#include "shared/DetectionLevels.h"
 
 // @f4 0x140f5fba0
 namespace ns_DetectionManager_RunDetection {
@@ -21,7 +24,6 @@ extern __declspec(thread) unsigned etMemContextS;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern float BSPrecisionTimer_fFrequencyMS, BSPrecisionTimer_fFrequencyMSRecip, AITimer_fTimer;
-class MemoryManager;
 class ScrapHeap;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
 extern ScrapHeap *MemoryManager_GetThreadScrapHeap(MemoryManager *);
@@ -215,44 +217,6 @@ namespace ns_DetectionManager_RunDetection_ActorKnowledge {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    NiPointer(const NiPointer& aPtr) : m_pObject(aPtr.m_pObject)
-    {
-        T* pObject = aPtr.m_pObject;
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            T* pOld = m_pObject;
-            if (apObject) apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld) pOld->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(const NiPointer& aPtr)
-    {
-        if (m_pObject != aPtr.m_pObject) {
-            if (m_pObject) m_pObject->DecRefCount();
-            m_pObject = aPtr.m_pObject;
-            if (m_pObject) m_pObject->IncRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-
-    T* m_pObject;
-};
 
 struct HandleEntry
 {
@@ -261,7 +225,6 @@ struct HandleEntry
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -297,12 +260,6 @@ extern const NiPoint3 NiPoint3_ZERO;
 enum DETECTION_TYPE {};
 enum ACTOR_LOS_LOCATION {};
 
-class DetectionLevels
-{
-public:
-    short sVisualLevel;
-    short sSoundLevel;
-};
 
 struct DetectionData
 {
@@ -649,19 +606,6 @@ namespace ns_BSTArray_AppendTo_DetectionState {
 class BSTempEffect : public NiRefObject {
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& arSource) : m_pObject(arSource.m_pObject)
-    {
-        T* pObject = arSource.m_pObject;
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-
-    T* m_pObject;
-};
 
 typedef NiPointer<BSTempEffect> TempEffectPointer;
 

@@ -17,6 +17,10 @@
 #include "shared/FactoryCreator.h"
 #include "shared/RefCounted.h"
 #include "shared/RefObject.h"
+#include "shared/Shared.h"
+#include "NiPoint2.h"
+#include "shared/FindTriangleForLocationFilter.h"
+#include "shared/NavMeshInfo.h"
 
 // @f4 0x142488da0
 namespace ns_BSPathingLocation_ctor {
@@ -45,11 +49,6 @@ uint32_t * BSPathingLocation_ctor(uint32_t *argument1)
 
 // @f4 0x142488de0
 namespace ns_BSPathingLocation_ctor_2 {
-struct RefCounted {
-    uint32_t unk00;
-    uint32_t unk04;
-    volatile long refCount;
-};
 
 struct Cls {
     uint32_t unk00;
@@ -85,11 +84,6 @@ extern "C" Cls* BSPathingLocation_ctor_2(Cls* self, Cls* src)
 
 // @f4 0x142488e40
 namespace ns_BSPathingLocation_ctor_BSNavmeshTriLocation {
-struct Shared {
-    uint32_t pad00;
-    uint32_t pad04;
-    volatile long refCount;     // 0x08
-};
 
 struct Owner {
     char pad00[0x50];
@@ -1371,22 +1365,12 @@ void FormatPathingLocation(const PathingLocation& location, char* output, int si
 namespace ns_BSPathingLocation_IsValidLocation {
 // src: PC_PDB_2019 0x14248acf0
 
-class NiPoint2 {
-public:
-    float x;
-    float y;
-    NiPoint2() {}
-    NiPoint2(float ax, float ay) : x(ax), y(ay) {}
-};
 
 struct BSNavmeshInfo {
     uint8_t pad00[0x40];
     void* pNavMesh;
 };
 
-struct FindTriangleForLocationFilter {
-    uint8_t pad00[8];
-};
 
 class BSPathingLocation;
 
@@ -1483,7 +1467,6 @@ public:
 };
 
 typedef BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> SmartPtr;
-struct FindTriangleForLocationFilter { char pad[0x20]; };
 class BSNavmeshInfo { public: char pad[0x40]; void* x; bool GetNavMesh(SmartPtr& out) const throw(); };
 class BSPathingCell;
 extern unsigned char* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
@@ -1554,7 +1537,6 @@ public:
 };
 
 class NavMesh;
-class NavMeshInfo;
 
 // A location on the navmesh: the mesh it is on and the triangle index.
 struct NavMeshLocation {
@@ -2486,13 +2468,6 @@ namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_SetSize {
 struct BSNavmeshInfo;  // BSNavmeshInfo
 class ScrapHeap;
 
-// BSScrapArrayAllocator: a BSTArray block taken from a scrap heap.
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* heap;
-    void* data;
-    uint32_t capacity;
-};
 // BSScrapArrayAllocator::Allocate  // src: modding community (Buffout 4 PDB)
 bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* allocator, uint32_t count, uint32_t itemSize);
 // BSScrapArrayAllocator::Reallocate  // src: modding community (Buffout 4 PDB)

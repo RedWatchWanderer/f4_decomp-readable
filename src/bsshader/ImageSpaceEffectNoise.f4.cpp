@@ -1,6 +1,7 @@
 // Functions of bsshader/ImageSpaceEffectNoise in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "shared/NiTPrimitiveArray.h"
+#include "shared/ImageSpaceEffectParam.h"
 
 // @f4 0x1428d5360
 namespace ns_ImageSpaceEffectNoise_Setup {
@@ -40,7 +41,6 @@ public:
     uint8_t unk00[0x90];
 };
 
-class ImageSpaceEffectParam;
 
 // src: PC_PDB_2019 (class name)
 class ImageSpaceEffect {

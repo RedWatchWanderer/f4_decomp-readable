@@ -18,6 +18,9 @@
 #include <intrin.h>
 #include <math.h>
 #include <new>
+#include "shared/BSPathingRequest.h"
+#include "BSHandleRefObject.h"
+#include "ActorState.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(size_t aSize)
@@ -56,7 +59,6 @@ class TESObjectCELL;
 class TESWorldSpace;
 class BGSObjectInstance;
 class TESBoundObject;
-class BSPathingRequest;
 class BSPathingLocation;
 struct LOADED_REF_DATA;
 class BGSInventoryList;
@@ -98,20 +100,6 @@ enum SIT_SLEEP_STATE
     SIT_SLEEP_COUNT = 9
 };
 
-// src: PDB 1.10.155 (base over the shared NiRefObject, IncRefCount, DecRefCount and QHandleEntryIndex): the low ten
-// bits of the count are the references, the bits from eleven up the object's handle entry; a private stand-in
-// because the shared header declares no QHandleEntryIndex
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-};
 
 // src: PDB 1.10.155 (member, the constructors, the destructor, the assignment from a pointer, the conversion,
 // operator->, operator* and getPtr, Acquire and Release with their parameters)
@@ -343,73 +331,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (the destructor in slot 0, DoGetSitSleepState in slot 36, GetSitSleepState, the bit-field
-// members; the size, 0x10); the other slots by their offset
-class ActorState
-{
-public:
-    virtual ~ActorState();
-        virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0A0();
-    virtual void unknown0A8();
-    virtual void unknown0B0();
-    virtual void unknown0B8();
-    virtual void unknown0C0();
-    virtual void unknown0C8();
-    virtual void unknown0D0();
-    virtual void unknown0D8();
-    virtual void unknown0E0();
-    virtual void unknown0E8();
-    virtual void unknown0F0();
-    virtual void unknown0F8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual SIT_SLEEP_STATE DoGetSitSleepState() const = 0;
-
-    SIT_SLEEP_STATE GetSitSleepState() const { return DoGetSitSleepState(); }
-
-    unsigned int nMoveMode : 14;   // 0x8
-    unsigned int nFlyState : 3;
-    unsigned int nLifeState : 4;
-    unsigned int nKnockState : 4;
-    unsigned int nMeleeAttackState : 3;
-    unsigned int bTalkingToPlayer : 1;
-    unsigned int bForceRun : 1;
-    unsigned int bHeadTracking : 1;
-    unsigned int bReanimating : 1;   // 0xc
-    unsigned int nWeaponState : 3;
-    unsigned int bWantBlocking : 1;
-    unsigned int bFlightBlocked : 1;
-    unsigned int nRecoil : 2;
-    unsigned int bAllowFlying : 1;
-    unsigned int bStaggered : 1;
-    unsigned int bInWrongProcessLevel : 1;
-    unsigned int nStance : 3;
-    unsigned int nGunState : 4;
-    unsigned int nInteractingState : 2;
-    unsigned int bHeadTrackRotation : 1;
-    unsigned int bInSyncAnim : 1;
-};
 
 // src: PDB 1.10.155 (bases, GetCurrentScene in slot 92, IsDead in slot 192, GetDistanceSqFromReference and
 // InitDefaultWorn with their parameters, the members at their offsets; the size, 0x110); its other slots by

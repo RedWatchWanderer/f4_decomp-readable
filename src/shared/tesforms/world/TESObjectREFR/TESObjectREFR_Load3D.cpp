@@ -14,6 +14,9 @@
 #include <intrin.h>
 #include <math.h>
 #include <malloc.h>
+#include "AIProcess.h"
+#include "shared/NiColor.h"
+#include "TESForm.h"
 
 // The virtual slot labels, names of partial views, and local names for
 // base subobjects and register values are ours where the symbols omit them.
@@ -36,9 +39,7 @@ struct BGSDestructibleObjectForm;
 struct TBO_InstanceData;
 struct ExtraDataList;
 struct BaseExtraList;
-struct BSReadWriteLock;
 class Actor;
-struct AIProcess;
 struct LOADED_REF_DATA;
 struct OBJ_REFR;
 struct IKeywordFormBase;
@@ -635,11 +636,6 @@ struct BSExtraDataByte
     unsigned char ucValue;
 };
 
-class NiColor
-{
-  public:
-    float r, g, b;
-};
 
 // BSProceduralGeometry::BendableSpline::GenerationParams
 struct GenerationParams
@@ -775,7 +771,6 @@ struct WorldRoot
     NiAVObject *spCamera;
 };
 
-struct TESForm;
 struct BGSDefaultObjectManager
 {
     virtual void vf000();

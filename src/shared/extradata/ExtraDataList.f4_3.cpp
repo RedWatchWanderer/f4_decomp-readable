@@ -6,6 +6,8 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "NiRefObject.h"
+#include "BSHandleRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140090390
 namespace ns_ExtraDataList_SetLocation {
@@ -46,21 +48,6 @@ enum EXTRA_DATA_TYPE {
 };
 
 
-// src: PC_PDB_2019 (class name).  The reference count's low 10 bits count references.
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long m_uiRefCount;
-};
 
 // src: PC_PDB_2019 (class name).  Reasoned layout.
 class TESObjectREFR {
@@ -178,27 +165,6 @@ enum EXTRA_DATA_TYPE {
 
 
 
-// Intrusive reference-counted pointer.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* pkObject)
-    {
-        T* pkOld = m_pObject;
-        if (pkOld != pkObject) {
-            if (pkObject) {
-                pkObject->IncRefCount();
-            }
-            m_pObject = pkObject;
-            if (pkOld) {
-                pkOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 class BSMultiBound : public NiRefObject {};
 
@@ -296,27 +262,6 @@ enum EXTRA_DATA_TYPE {
 // src: PC_PDB_2019 (class name)
 class BSOcclusionShape : public NiRefObject {};
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
-                apObject->IncRefCount();
-            }
-            m_pObject = apObject;
-            if (pOld) {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (class name)
 class BSExtraData {
@@ -408,27 +353,6 @@ enum EXTRA_DATA_TYPE {
 
 
 
-// Intrusive reference-counted pointer.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* pkObject)
-    {
-        T* pkOld = m_pObject;
-        if (pkOld != pkObject) {
-            if (pkObject) {
-                pkObject->IncRefCount();
-            }
-            m_pObject = pkObject;
-            if (pkOld) {
-                pkOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 class BSPortal : public NiRefObject {};
 
@@ -524,21 +448,6 @@ enum EXTRA_DATA_TYPE {
 };
 
 
-// src: PC_PDB_2019 (class name).  The reference count's low 10 bits count references.
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long m_uiRefCount;
-};
 
 // src: PC_PDB_2019 (class name).  Reasoned layout.
 class TESObjectREFR {
@@ -596,24 +505,6 @@ public:
     volatile long m_uiRefCount;  // 08
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* pObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != pObject) {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (class name).  Reasoned layout.
 class ExtraRoom : public BSExtraData {

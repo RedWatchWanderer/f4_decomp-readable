@@ -213,11 +213,6 @@ void hkbVariableBindingSet::removeBinding(const char* memberPath, int variableIn
 namespace ns_hkbVariableBindingSet_removeAllBindings {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-struct hkStringPtr
-{
-    uint8_t unknown000[8];
-    ~hkStringPtr();
-};
 
 struct Binding
 {
@@ -247,20 +242,7 @@ void hkbVariableBindingSet_removeAllBindings(hkbVariableBindingSet* object)
 
 // @f4 0x1419b6500
 namespace ns_hkbVariableBindingSet_removeBindingsByType {
-class hkStringPtr
-{
-public:
-    const char* m_stringAndFlag;
-    ~hkStringPtr();
-};
 
-class hkReferencedObject
-{
-public:
-    void* vftable;
-    uint16_t m_memSizeAndFlags;
-    int16_t m_referenceCount;
-};
 
 class hkbVariableBindingSet : public hkReferencedObject
 {
@@ -371,7 +353,6 @@ uint64_t * hkbVariableBindingSet_findBindingByMemberPath(int64_t argument1,uint6
 // @f4 0x1419b6660
 namespace ns_hkbVariableBindingSet_initMemberOffsetsInternal {
 struct hkClass;
-struct hkClassMember;
 struct hkbBindable;
 
 struct hkVariant
@@ -504,14 +485,6 @@ void Copy(Elem* pDst, int n, const Elem* pSrc)
 
 // @f4 0x1419b67c0
 namespace ns_hkArrayUtil_destruct_hkbVariableBindingSet_Binding {
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-
-private:
-    const char* m_string;
-};
 
 class hkClass;
 
@@ -681,14 +654,6 @@ hkbVariableBindingSet::Binding::Binding(char const* memberPath, int variableInde
 
 // @f4 0x1419b6930
 namespace ns_hkArray_hkbVariableBindingSet_Binding_hkContainerHeapAllocator_dtor {
-// src: PC_PDB_2019 0x1419b6930
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 class hkContainerHeapAllocator
 {
@@ -868,13 +833,6 @@ public:
 	virtual void Free(void* p, int numBytes);
 };
 
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 namespace hkbVariableBindingSet
 {
@@ -990,13 +948,6 @@ void hkArrayBase_hkbVariableBindingSet_Binding_pushBack(Object* apArg1, void* ap
 
 // @f4 0x1419b6c60
 namespace ns_hkArrayBase_hkbVariableBindingSet_Binding_clear {
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-
-    const char* m_stringAndFlag;
-};
 
 namespace hkArrayUtil
 {
@@ -1057,12 +1008,6 @@ struct hkMemoryAllocator
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-    const char* m_stringAndFlag;
-};
 
 struct hkbVariableBindingSet_Binding
 {
@@ -1096,12 +1041,6 @@ void hkArray_Binding::hkArray_clearAndDeallocate_hkbVariableBindingSet()
 
 // @f4 0x1419b6e00
 namespace ns_hkArrayBase_hkbVariableBindingSet_Binding_removeAt {
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-    const char* m_stringAndFlag;
-};
 
 class hkbVariableBindingSet
 {
@@ -1159,19 +1098,7 @@ void hkArrayBase<hkbVariableBindingSet::Binding>::removeAt(int index)
 
 // @f4 0x1419b6e80
 namespace ns_hkbVariableBindingSet_removeBinding {
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-    const char* m_stringAndFlag;
-};
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    uint64_t m_memSizeAndFlags;
-};
 
 namespace hkMemUtil
 {

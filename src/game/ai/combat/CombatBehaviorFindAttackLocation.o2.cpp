@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "AITimeStamp.h"
 
 // @f4 0x142abd3b0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorFindAttackLocation {
@@ -19,7 +20,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorFindAttackLocation()
 
 // @f4 0x142abd3c0
 namespace ns_init_FindAttackLocationFailedTimeStampKey {
-class AITimeStamp;
 
 // Named key into a combat blackboard holding a value of type T.
 template <class T>

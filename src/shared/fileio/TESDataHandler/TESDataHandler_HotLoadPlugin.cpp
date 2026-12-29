@@ -22,6 +22,9 @@
 #include "AIProcess.h"
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
+#include "shared/BSIntToType.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/ArrayEqualFunctor.h"
 
 inline void* operator new(size_t auiSize)
 {
@@ -80,11 +83,6 @@ namespace BSContainer
     };
 }
 
-template <int N>
-struct BSIntToType
-{
-    enum { value = N };
-};
 
 namespace BSCRC32
 {
@@ -145,33 +143,7 @@ public:
     const T* pCurrent;
 };
 
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-public:
-    BSTArrayIterator() : BSTArrayConstIterator<T>() {}
-    BSTArrayIterator(T* apCurrent) : BSTArrayConstIterator<T>(apCurrent) {}
-    BSTArrayIterator(const BSTArrayIterator& arRhs) : BSTArrayConstIterator<T>(arRhs) {}
-    ~BSTArrayIterator() {}
 
-    const BSTArrayIterator& operator=(const BSTArrayIterator& arRhs)
-    {
-        this->pCurrent = arRhs.pCurrent;
-        return *this;
-    }
-
-    T& operator*() const { return *const_cast<T*>(this->pCurrent); }
-    BSTArrayIterator& operator++() { ++this->pCurrent; return *this; }
-};
-
-template <class T1, class T2>
-struct ArrayEqualFunctor
-{
-    bool operator()(const T1& arOne, const T2& arTwo) const
-    {
-        return arOne == arTwo;
-    }
-};
 
 template <class T, class Functor, class Allocator, class U>
 unsigned int Find(const BSTArray<T, Allocator>& arArray, const U& arValue, unsigned int aiStartIndex, const Functor& arFunctor)

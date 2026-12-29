@@ -13,6 +13,12 @@
 #include "shared/ManagedObject.h"
 #include "shared/RefObject.h"
 #include "shared/SourceStruct.h"
+#include "TESObjectREFR.h"
+#include "shared/BGSObjectInstance.h"
+#include "BSTArray_inst.h"
+#include "MemoryManager.h"
+#include "BSExtraData.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x1401a5530
 namespace ns_BGSInventoryItem_lambda_3763db3e_ctor {
@@ -683,7 +689,6 @@ void BGSInventoryItem::Stack::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
 // @f4 0x1401a5ca0
 namespace ns_BGSInventoryItem_Stack_operator_assign {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
@@ -1842,8 +1847,6 @@ class BGSLoadFormBuffer;
 class TESBoundObject;
 class TBO_InstanceData;
 class TESObjectREFR;
-class BSExtraData;
-class HandleManager;
 
 struct Record;
 
@@ -1891,12 +1894,6 @@ public:
     void InitLoadGame(BGSLoadFormBuffer* aBuffer);
 };
 
-class MemoryManager {
-public:
-    void Deallocate(void* aData, bool aForce);
-protected:
-public:
-};
 
 struct Record;
 void ClearEmbeddedList(Record* aList);
@@ -2346,7 +2343,6 @@ void *GetIndexedStackNodeValue(const void *owner, uint32_t index) {
 // @f4 0x1401a6e90
 namespace ns_BGSInventoryItem_SetEquipStateLocked {
 class TESBoundObject;
-class TESObjectREFR;
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
@@ -2649,7 +2645,6 @@ void BGSInventoryItem_SetQuickkeyIndex(List* self, int id, unsigned char arg)
 // @f4 0x1401a7370
 namespace ns_BGSInventoryItem_ToggleFavorite {
 class TESBoundObject;
-class TESObjectREFR;
 
 struct BSIntrusiveRefCounted {
   long uiRefCount;
@@ -3214,7 +3209,6 @@ void BGSInventoryItem::Enchant(EnchantmentItem* apEnch) const
 namespace ns_BGSInventoryItem_RemoveFromStack {
 // src: PC_PDB_2019 0x1401a7af0
 
-class TESObjectREFR;
 class TESBoundObject;
 class ExtraDataList;
 
@@ -3971,7 +3965,6 @@ LocalLAB:
 
 // @f4 0x1401a8580
 namespace ns_BGSInventoryItem_MassWriteStackData {
-class TESObjectREFR;
 class TESBoundObject;
 
 extern const uint32_t BSUntypedPointerHandle_21_5_hNull;    // invalid handle
@@ -4815,7 +4808,6 @@ uint32_t Find_BSTEventSink_BGSInventoryItemEvent_Event(BSTEventSinkBGSInventoryI
 namespace ns_BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_2f6af06e {
 class ScrapHeap;
 class BGSEquipSlot;
-class BGSObjectInstance;
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
 class BSScrapArrayAllocator {
@@ -5089,22 +5081,8 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A form.  src: RTTI
-class TESForm;
 
 // A base object that can be placed in the world.  src: RTTI
 class TESBoundObject;
@@ -5316,22 +5294,8 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A form.  src: RTTI
-class TESForm;
 
 // A base object that can be placed in the world.  src: RTTI
 class TESBoundObject;
@@ -5659,11 +5623,6 @@ struct BGSInventoryItemEvent_EventSinkPtrArray : BSTArrayHeapAllocator, BSTArray
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<BGSInventoryItemEvent::Event>
 struct BGSInventoryItemEvent_EventSource {

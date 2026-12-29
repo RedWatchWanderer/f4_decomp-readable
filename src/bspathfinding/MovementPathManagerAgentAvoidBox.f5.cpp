@@ -9,6 +9,7 @@
 #include "Setting.h"
 #include "BSReadWriteLock.h"
 #include "shared/IMovementPathManagerAgent.h"
+#include "shared/BSPathingSolution.h"
 
 // @f4 0x14254b9a0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -174,7 +175,6 @@ public:
     virtual bool unknown020(const BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount>& arspDoor) const;
 };
 
-class BSPathingSolution;
 
 class MovementMessage : public BSIntrusiveRefCounted
 {

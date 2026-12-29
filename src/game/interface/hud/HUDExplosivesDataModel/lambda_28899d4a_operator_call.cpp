@@ -4,6 +4,8 @@
 #include <xmmintrin.h>
 #include "Setting.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
+#include "TESForm.h"
+#include "BSTArray.h"
 
 namespace BSContainer
 {
@@ -22,11 +24,6 @@ enum ExplosiveIndicatorType
     MINE = 2
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm() {}
-};
 
 class BGSKeyword : public TESForm
 {
@@ -34,7 +31,6 @@ class BGSKeyword : public TESForm
 
 class TBO_InstanceData;
 class BGSExplosion;
-class BSTArrayHeapAllocator;
 
 
 class IKeywordFormBase

@@ -5,6 +5,8 @@
 #include <new>
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "BSIntrusiveRefCounted.h"
+#include "shared/BSPathingStreamRead.h"
 
 // @f4 0x140f40360
 namespace ns_BSTArray_Add_BSPathingRequest {
@@ -23,13 +25,6 @@ public:
     BSIntrusiveRefCounted kRef; // +0x08
 };
 
-class BSScrapArrayAllocator
-{
-public:
-    void* pAllocator;     // +0x00
-    void* data;           // +0x08
-    uint32_t capacity;    // +0x10
-};
 
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer
@@ -98,11 +93,6 @@ inline MemoryManager& GetMemoryManager()
     return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
 }
 
-// Intrusive reference count.  src: PC_PDB_2019 (BSIntrusiveRefCounted)
-class BSIntrusiveRefCounted {
-public:
-    unsigned int uiRefCount;
-};
 
 // A computed path.  src: PC_PDB_2019 (BSPathingSolution : BSIntrusiveRefCounted)
 class BSPathingSolution : public BSIntrusiveRefCounted {
@@ -307,16 +297,6 @@ public:
     unsigned int Add(K akKey, V aValue);   // 0x140f40430
 };
 
-// src: PC_PDB_2019 (BSPathingStreamRead: the pathing save-game reader)
-class BSPathingStreamRead
-{
-public:
-    virtual ~BSPathingStreamRead();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void ReadUInt32(unsigned int& auiValue);   // src: reasoned name (reads the 4-byte key)
-};
 
 template <class T, unsigned int N>
 class BSTSmartPointerPathingFactoryManager;
@@ -474,16 +454,6 @@ public:
     unsigned int Add(K akKey, V aValue);   // 0x140f40430
 };
 
-// src: PC_PDB_2019 (BSPathingStreamRead: the pathing save-game reader)
-class BSPathingStreamRead
-{
-public:
-    virtual ~BSPathingStreamRead();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void ReadUInt32(unsigned int& auiValue);   // src: reasoned name (reads the 4-byte key)
-};
 
 template <class T, unsigned int N>
 class BSTSmartPointerPathingFactoryManager;
@@ -1069,13 +1039,6 @@ struct IMovementPlayIdleResultDummyFactory
 {
 };
 
-class BSScrapArrayAllocator
-{
-public:
-    void* pHeap;
-    void* data;
-    uint32_t capacity;
-};
 
 struct BSTSmartPointerIntrusiveRefCount
 {

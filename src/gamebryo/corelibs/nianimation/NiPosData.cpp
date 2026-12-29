@@ -5,6 +5,7 @@
 #include <type_traits>
 #include <stdint.h>
 #include "shared/OwnedRef.h"
+#include "NiObject.h"
 
 // @f4 0x141c2fba0
 namespace ns_NiPosData_LoadBinary {
@@ -288,10 +289,6 @@ public:
 struct NiPosKey;
 
 
-// src: PDB 1.10.155
-struct NiObject : NiRefObject
-{
-};
 
 // src: PDB 1.10.155
 struct NiPosData : NiObject

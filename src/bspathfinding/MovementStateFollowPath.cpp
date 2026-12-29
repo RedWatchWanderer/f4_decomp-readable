@@ -17,6 +17,9 @@
 #include <intrin.h>
 #include "shared/FixedString.h"
 #include "shared/MovementAgent.h"
+#include "NiPoint3A.h"
+#include "BSPathingLocation.h"
+#include "MemoryManager.h"
 
 // @f4 0x14254e6c0
 namespace ns_MovementStateFollowPath_ctor {
@@ -264,22 +267,11 @@ void* MovementStateFollowPath_GetBaseMovementState(void* self) {
 
 // @f4 0x14254e980
 namespace ns_MovementStateFollowPath_DoGetLocation {
-struct __declspec(align(16)) NiPoint3A : NiPoint3
-{
-};
 
-class BSPathingLocation;
-class IMovementInterface;
 class IMovementState;
 
 extern unsigned char IMovementQueryPathFollowing_TypeString[];  // IMovementQueryPathFollowing::TypeString, src: PDB 1.10.155
 
-// src: PDB 1.10.155 (IMovementInterface / IMovementState)
-class IMovementInterface
-{
-public:
-    virtual ~IMovementInterface() = 0;                                                                      // 00
-};
 
 class IMovementState : public IMovementInterface
 {
@@ -560,24 +552,6 @@ void MovementStateFollowPath_DoGetCurrentSpeed_Inner::MovementStateFollowPath_Do
 
 // @f4 0x14254ee50
 namespace ns_MovementStateFollowPath_DoGetRotationSpeed {
-// src: PC_PDB_2019 (NiPoint3)
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& kPt) : x(kPt.x), y(kPt.y), z(kPt.z) {}
-    NiPoint3& operator=(const NiPoint3& kPt)
-    {
-        x = kPt.x;
-        y = kPt.y;
-        z = kPt.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // NiPoint3::ZERO
 extern const NiPoint3 NiPoint3_ZERO;
@@ -701,7 +675,6 @@ static inline NiMatrix3 multiply(const NiMatrix3 &lhs, const NiMatrix3 &rhs) {
     return result;
 }
 
-struct BSPathingLocation;
 
 // Slot nine is unresolved on IMovementState. The call passes a point by reference.
 class MovementRotationSource : public IMovementInterface {
@@ -814,10 +787,8 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Mov
 
 // @f4 0x14254f120
 namespace ns_AutoRegisterFactory_ctor_MovementStateFollowPath {
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class MovementAgent;
 class MovementStateFollowPath;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
@@ -903,7 +874,6 @@ Cls* Cls::AutoRegisterMovementAgentCreator_MovementStateFollowPath_ctor(void* p2
 
 // @f4 0x14254f240
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementStateFollowPath {
-class MovementAgent;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -938,13 +908,11 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementStateFollowPath_ScalarDe
 // @f4 0x14254f290
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementStateFollowPath {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementAgent;
 
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -972,13 +940,11 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 // @f4 0x14254f2e0
 namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementStateFollowPath {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementAgent;
 
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1005,7 +971,6 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 
 // @f4 0x14254f330
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementStateFollowPath {
-class MovementAgent;
 
 // Interface for factory creators producing objects of type T.
 template <class T>

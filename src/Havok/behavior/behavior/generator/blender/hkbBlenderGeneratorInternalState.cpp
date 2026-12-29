@@ -9,6 +9,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "havok_base.h"
 
 // @f4 0x1419b9f60
 namespace ns_hkbBlenderGenerator_createInternalState {
@@ -16,41 +17,9 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-};
 
-class hkMemoryRouter {
-public:
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-    hkMemoryAllocator& heap() { return *m_heap; }
 
-    uint8_t pad00[0x58];
-    hkMemoryAllocator* m_heap;
-};
 
-class hkReferencedObject {
-public:
-    hkReferencedObject() : m_memSizeAndRefCount(0xffff0001u) {}
-    virtual ~hkReferencedObject() {}
-
-    static void* operator new(size_t numBytes) { return hkMemoryRouter::getInstance().heap().blockAlloc(static_cast<int>(numBytes)); }
-    static void operator delete(void*, size_t) {}
-
-    unsigned int m_memSizeAndRefCount;
-};
-
-template <class T>
-class hkArray {
-public:
-    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkbBlenderGeneratorInternalState : public hkReferencedObject {
 public:
@@ -205,11 +174,6 @@ void hkbBlenderGenerator::setInternalState(const hkReferencedObject& state)
 
 // @f4 0x1419ba310
 namespace ns_hkMemoryAllocator_bufAlloc_hkbBlenderGenerator_ChildInternalState {
-class hkBool
-{
-public:
-	char m_bool;
-};
 
 class hkbBlenderGenerator
 {
@@ -248,12 +212,6 @@ hkbBlenderGenerator::ChildInternalState* hkMemoryAllocator::_bufAlloc<hkbBlender
 
 // @f4 0x1419ba3a0
 namespace ns_hkbBlenderGeneratorInternalState_dtor {
-// src: reasoned 0x1419ba3a0
-class hkMemoryAllocator {
-public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void bufFree(void* p, int size);
-};
 extern char hkContainerHeapAllocator_s_alloc[];
 class hkBaseObject {
 public:
@@ -358,13 +316,6 @@ struct hkbBlenderGenerator
     };
 };
 
-template <class T>
-struct hkArrayBase
-{
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class T, class A>
 struct hkArray : hkArrayBase<T>
@@ -466,18 +417,6 @@ struct TraitBool
 };
 }
 
-struct hkResult
-{
-    enum hkResultEnum
-    {
-        HK_SUCCESS,
-        HK_FAILURE
-    };
-
-    hkResult(hkResultEnum e) : m_enum(e) {}
-
-    hkResultEnum m_enum;
-};
 
 struct hkArrayUtil
 {
@@ -578,10 +517,6 @@ __forceinline void hkArrayBase<T>::_setSize(hkMemoryAllocator& alloc, int n, con
 // The container heap allocator's shared instance.
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator
-{
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
 template <class T, class Allocator>
 class hkArray : public hkArrayBase<T>

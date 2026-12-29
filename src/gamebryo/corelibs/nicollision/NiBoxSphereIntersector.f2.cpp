@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include "NiPoint3.h"
+#include "shared/NiBoundingVolume.h"
 
 // @f4 0x141bfc1c0
 namespace ns_NiBoxSphereIntersector_ComputeContactInformation {
@@ -62,9 +63,6 @@ struct NiPoint3 {
     }
 };
 
-struct NiBoundingVolume {
-    virtual ~NiBoundingVolume();
-};
 
 struct NiBoxBV : NiBoundingVolume {
     NiPoint3 center;

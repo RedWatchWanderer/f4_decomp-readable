@@ -8,6 +8,7 @@
 #include "NiTransform.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
+#include "shared/NiColor.h"
 
 // @f4 0x140ae9fb0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -57,9 +58,6 @@ public:
             CopyRow(m_kLocal.m_Rotate.m_pEntry[i], rot.m_pEntry[i]);
         }
     }
-};
-struct NiColor {
-    float r, g, b;
 };
 class NiLight : public NiAVObject {
 public:

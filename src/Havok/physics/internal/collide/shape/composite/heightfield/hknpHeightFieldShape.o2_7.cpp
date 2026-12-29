@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1414f2b80
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -109,17 +110,10 @@ enum Enum
     AABB = 5
 };
 }
-class hknpBody;
 struct hknpShape;
 class hknpWorld;
 struct hknpBodyIdPair;
 struct hknpShapeKeyMask;
-struct hknpMaterialId
-{
-    unsigned short m_value;
-    hknpMaterialId() : m_value(0xffff) {}
-    explicit hknpMaterialId(unsigned short v) : m_value(v) {}
-};
 struct hknpQueryFilterData
 {
     hknpMaterialId m_materialId;
@@ -189,7 +183,6 @@ namespace hknpShapeType
 enum Enum : int;
 }
 class hknpShapeSignals;
-class hkcdVertex;
 struct hkcdGsk
 {
     struct Cache;

@@ -1013,10 +1013,6 @@ struct LocalVM {
     virtual bool ResolveType(uint32_t kind, TypeInfo** out);
 };
 
-struct VarType {
-    uint32_t raw;
-    uint32_t pad;
-};
 
 extern "C" VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
 

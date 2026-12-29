@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include <type_traits>
 #include "havok_base.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141788830
 namespace ns_hknpCachedVertexReader_consumeRemaining {
@@ -38,19 +39,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 (class name)
-class hkBool {
-public:
-    hkBool& operator=(bool value)
-    {
-        m_bool = static_cast<char>(value);
-        return *this;
-    }
-    operator bool() const { return m_bool != 0; }
-
-private:
-    char m_bool;
-};
 
 // src: PC_PDB_2019 (class name)
 struct hknpBody {
@@ -214,14 +202,11 @@ namespace hkBlockStreamBase
 	class Stream;
 	struct Range;
 }
-struct hkPackedUnitVector8;
 namespace hkcdGsk
 {
 	struct Cache;
 }
-struct hknpBodyId;
 struct hknpBodyIdBaseDiscriminant;
-class hknpBodyQuality;
 struct hknpCollisionCache;
 struct hknpCollisionCacheType;
 struct hknpCollisionCacheDestructReason;
@@ -253,10 +238,6 @@ struct hknpCollisionFlags : public hkFlags<void, int>
 {
 };
 
-struct hkPackedUnitVector8
-{
-	unsigned int m_packed;
-};
 
 namespace hkcdGsk
 {
@@ -275,13 +256,6 @@ struct hknpMaterialIdBaseDiscriminant
 {
 };
 
-struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
-{
-	hknpBodyId() {}
-	explicit hknpBodyId(int value) : hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>(value) {}
-	hknpBodyId(const hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>& handle)
-		: hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>(handle) {}
-};
 
 struct hknpMaterialId : public hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>
 {
@@ -291,15 +265,6 @@ struct hknpMaterialId : public hkHandle<unsigned short, 65535, hknpMaterialIdBas
 		: hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>(handle) {}
 };
 
-class hknpBodyQuality
-{
-public:
-	enum FlagsEnum {};
-	int m_priority;
-	hkFlags<hknpBodyQuality::FlagsEnum, unsigned int> m_supportedFlags;
-	hkFlags<hknpBodyQuality::FlagsEnum, unsigned int> m_requestedFlags;
-	float m_contactCachingRelativeMovementThreshold;
-};
 
 struct hknpCollisionCacheType
 {
@@ -731,28 +696,12 @@ namespace hkBlockStreamBase {
 namespace hkBlockStreamBase {
 	class Stream;
 }
-struct hkPackedUnitVector8;
 namespace hkcdGsk {
 	struct Cache;
 }
-struct hknpBodyId;
 struct hknpBodyIdBaseDiscriminant;
-class hknpBodyQuality;
-struct hknpCollisionCache;
-struct hknpCollisionCacheType;
-struct hknpCollisionFlags;
-struct hknpGskCollisionCache;
 struct hknpManifoldCollisionCache;
-struct hknpManifoldSolverInfo;
-struct hknpMaterialId;
 struct hknpMaterialIdBaseDiscriminant;
-struct hknpCollisionFlags : public hkFlags<void,int>
-{
-};
-struct hkPackedUnitVector8
-{
-	unsigned int m_packed;
-};
 namespace hkcdGsk {
 	struct Cache
 	{
@@ -760,56 +709,6 @@ namespace hkcdGsk {
 		unsigned char m_dimAb;
 	};
 }
-struct hknpBodyId : public hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>
-{
-	hknpBodyId() {}
-	explicit hknpBodyId(int value) : hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>(value) {}
-	hknpBodyId(const hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>& handle) : hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>(handle) {}
-};
-class hknpBodyQuality
-{
-public:
-	enum FlagsEnum {};
-	int m_priority;
-	hkFlags<hknpBodyQuality::FlagsEnum,unsigned int> m_supportedFlags;
-	hkFlags<hknpBodyQuality::FlagsEnum,unsigned int> m_requestedFlags;
-	float m_contactCachingRelativeMovementThreshold;
-};
-struct hknpCollisionCacheType
-{
-	enum Enum {};
-};
-struct hknpCollisionCache
-{
-	hknpBodyId m_bodyA;
-	hknpBodyId m_bodyB;
-	hkEnum<hknpCollisionCacheType::Enum,unsigned char> m_type;
-	unsigned char m_sizeDiv16;
-	__declspec(align(2)) unsigned char m_scratch[0x2];
-	unsigned short m_linearTim;
-	hkFlags<hknpBodyQuality::FlagsEnum,unsigned short> m_qualityFlagsOrTriggerFlags;
-};
-struct hknpMaterialId : public hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>
-{
-	hknpMaterialId() {}
-	explicit hknpMaterialId(int value) : hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>(value) {}
-	hknpMaterialId(const hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>& handle) : hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>(handle) {}
-};
-struct hknpGskCollisionCache : public hknpCollisionCache
-{
-	hkcdGsk::Cache m_gskCache;
-	unsigned char m_propertyKeysUsed;
-	hknpMaterialId m_shapeBmaterialId;
-	unsigned int m_propertyOffsets;
-	hkPackedUnitVector8 m_separatingNormal;
-};
-struct hknpManifoldSolverInfo
-{
-	enum FlagsEnum {};
-	hkHalf m_frictionRhsMultiplier;
-	unsigned char m_manifoldIndex;
-	hkFlags<hknpManifoldSolverInfo::FlagsEnum,unsigned char> m_flags;
-};
 struct hknpManifoldCollisionCache : public hknpGskCollisionCache
 {
 	void setNumContactPoints(int numContacts, bool keepImpulses);

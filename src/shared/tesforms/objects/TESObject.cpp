@@ -22,6 +22,16 @@
 #include "shared/Point3.h"
 #include "shared/PolymorphicObject.h"
 #include "shared/VtableObject.h"
+#include "NiPoint3A.h"
+#include "BSTArray_inst.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "BSHandleRefObject.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "OBJ_REFR.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "ENUM_FORM_ID.h"
+#include "shared/Form.h"
 
 // @f4 0x1403234d0
 namespace ns_TESObject_lambda_3763db3e_ctor {
@@ -1813,14 +1823,7 @@ bool AlchemyItem::TESBoundObject_Activate(TESBoundObject* item, TESObjectREFR* t
 namespace ns_TESBoundObject_GetActivateText {
 class TESBoundObject;
 
-struct __declspec(align(16)) NiPoint3A : public NiPoint3
-{
-};
 
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-};
 
 class BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefCount>
@@ -1830,33 +1833,9 @@ public:
     T* pPtr;  // guess
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSTArray<BSTEventSink<Event>*> Sinks;               // +00 guess
-    BSTArray<BSTEventSink<Event>*> PendingRegisters;    // +18 guess
-    BSTArray<BSTEventSink<Event>*> PendingUnregisters;  // +30 guess
-    BSSpinLock Lock;                                    // +48 guess
-    bool bNotifying;                                    // +50 guess
-};
 
-class BSHandleRefObject : public NiRefObject
-{
-};
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 
@@ -1869,12 +1848,6 @@ class LOADED_REF_DATA;
 class BGSInventoryList;
 class ExtraDataList;
 
-struct OBJ_REFR
-{
-    NiPoint3A Angle;                    // +00 guess
-    NiPoint3A Location;                 // +10 guess
-    TESBoundObject* pObjectReference;   // +20 guess
-};
 
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,
@@ -1907,7 +1880,6 @@ public:
     short GetCount() const;
 };
 
-class DynamicMemoryManagementPol;
 template <class T, int N, class Policy>
 class BSStringT
 {
@@ -1917,7 +1889,6 @@ public:
 
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 
-enum ENUM_FORM_ID : int;
 class TESContainer
 {
 public:
@@ -2271,14 +2242,6 @@ int TESObject_lambda_422b75b6_operator_call(void* apArg1)
 
 // @f4 0x1403271d0
 namespace ns_TESObject_lambda_75457fb2_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 

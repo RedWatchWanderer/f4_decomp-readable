@@ -3,6 +3,9 @@
 #include "TESForm.h"
 #include "BSTArray_inst.h"
 #include "BSReadWriteLock.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 class BGSSaveGameBuffer {
 public:
@@ -91,10 +94,7 @@ public:
 };
 
 class BGSLocation;
-struct BSTScatterTableDefaultKVStorage {};
 template <class T> struct BSTScatterTableDefaultHashPolicy {};
-template <class K, class V, class S> struct BSTScatterTableEntry {};
-template <class E> struct BSTScatterTableHeapAllocator {};
 template <class K, class V, class S, class H, class A, unsigned int N> struct BSTScatterTableTraits {};
 
 struct lambda_5b4d7653ebb31ef07cbd58b968724462 {

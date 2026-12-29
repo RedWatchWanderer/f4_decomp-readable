@@ -13,16 +13,18 @@
 #include "shared/RefCounted.h"
 #include "shared/RemovedEntry.h"
 #include "shared/ScatterEntry.h"
+#include "BSScrapArray.h"
+#include "shared/BSTMessageQueue.h"
+#include "shared/ScatterTableEntry.h"
+#include "shared/HashTable.h"
+#include "shared/HashEntry.h"
+#include "BSNonReentrantSpinLock.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
+#include "shared/RefObject.h"
 
 // @f4 0x142766f90
 namespace ns_BSTScatterTableKernel_GetNewEntry_ScriptNode {
-// One 24-byte slot of a scatter table; a null next pointer marks it free.
-struct ScatterTableEntry
-{
-    void* key;
-    void* value;
-    ScatterTableEntry* next;  // +0x10
-};
 
 // The counters of a BSTScatterTable (the entries live in the allocator, passed in).
 struct ScatterTableHeader
@@ -63,13 +65,6 @@ struct HashEntry
     HashEntry* next;
 };
 
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-};
 
 // Finds an unused entry by scanning the table backwards from its free cursor; returns it, or null when none are free.
 HashEntry* BSTScatterTableKernel_GetNewEntry_VirtualMachine(HashTable* table, HashEntry* entries)
@@ -98,13 +93,6 @@ struct HashEntry
     HashEntry* next;
 };
 
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-};
 
 // Finds an unused entry by scanning the table backwards from its free cursor; returns it, or null when none are free.
 HashEntry* BSTScatterTableKernel_GetNewEntry_AttachedScript(HashTable* table, HashEntry* entries)
@@ -165,20 +153,7 @@ UInt64BSTSmartPointerBSScript_Internal_EventRelayBSTSmartPointerIntrusiveRefCoun
 
 // @f4 0x1427670f0
 namespace ns_BSTScatterTableKernel_GetNewEntry_uint64_Object {
-struct HashEntry
-{
-    uintptr_t key;
-    void* value;
-    HashEntry* next;
-};
 
-struct HashTable
-{
-    uint32_t size;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-};
 
 HashEntry* BSTScatterTableKernel_GetNewEntry_uint64_Object(HashTable* table, HashEntry* entries)
 {
@@ -786,47 +761,8 @@ namespace ns_BSTCommonMessageQueue_BSScript_Internal_FunctionMessage_Push {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);   // __imp_Sleep 0x142c175b8
 
 
-// 4 bytes, one word: 0 free, 1 taken. Both halves are inline in the game; Lock below is byte for byte the
-// out-of-line copy at 0x140004c90.
-class BSNonReentrantSpinLock {
-public:
-    void Lock() {
-        uint32_t tries = 0;
-        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&word), 1, 0) != 0) {
-            if (tries < 10000) {
-                ++tries;
-                Sleep(0);
-            } else {
-                Sleep(1);
-            }
-        }
-        _mm_mfence();
-    }
-    void Unlock() {
-        _mm_mfence();
-        _InterlockedExchange(reinterpret_cast<long*>(&word), 0);
-    }
 
-    uint32_t word;
-};
 
-// The scoped guard BSAutoLock<T, Policy> and its BSAutoLockDefaultPolicy come from the shared BSSpinLock.h (kit
-// 2026-11-23.3; Q5 refuses private copies). Its reference constructor locks without a test, its pointer constructor
-// locks only a non-null lock, and its destructor unlocks only a non-null lock: the `test reg,reg; je` before every
-// unlock. Construct from the lock object (reference) where the game shows no test before the lock call.
-//
-// The read and write policies over BSReadWriteLock (BSAutoLock*Policy<M>::Lock in the symbols) are ours.
-template <class M>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(M& m) { m.LockForRead(); }
-    static void Unlock(M& m) { m.UnlockRead(); }
-};
-
-template <class M>
-struct BSAutoLockWriteLockPolicy {
-    static void Lock(M& m) { m.LockForWrite(); }
-    static void Unlock(M& m) { m.UnlockWrite(); }
-};
 
 typedef BSAutoLock<BSSpinLock> BSSpinLockGuard;
 typedef BSAutoLock<BSNonReentrantSpinLock> BSNonReentrantSpinLockGuard;
@@ -853,15 +789,6 @@ inline void UnlockWord(uint32_t& word) {
 
 namespace BSScript { namespace Internal { struct FunctionMessage; } }
 
-template <class T>
-class BSTMessageQueue {
-public:
-    virtual ~BSTMessageQueue();
-    virtual bool Push(const T& message) = 0;
-    virtual bool TryPush(const T& message) = 0;
-    virtual bool Pop(T& message) = 0;
-    virtual bool TryPop(T& message) = 0;
-};
 
 template <class T>
 class BSTCommonMessageQueue : public BSTMessageQueue<T> {
@@ -2411,10 +2338,6 @@ void ScatterTable::Rehash()
 
 // @f4 0x142768e00
 namespace ns_BSTScatterTableBase_Rehash_BSScript_ObjectTypeInfo_BSTSmartPointerIntrusiveRefCount {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
 
 struct ScatterEntry
 {
@@ -2489,10 +2412,6 @@ void BSTScatterTableBase_Rehash_BSScript_ObjectTypeInfo_BSTSmartPointerIntrusive
 
 // @f4 0x142768f10
 namespace ns_BSTScatterTableBase_Rehash_ScriptNode {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
 
 struct ScatterEntry
 {
@@ -2725,10 +2644,6 @@ void BSTScatterTableBase_Rehash_AttachedScript(Table_BSTScatterTableBase_Rehash_
 
 // @f4 0x142769240
 namespace ns_BSTScatterTableBase_Rehash_Internal_EventRelay {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
 
 struct ScatterEntry
 {
@@ -2803,10 +2718,6 @@ void BSTScatterTableBase_Rehash_Internal_EventRelay(ScatterTable* table)
 
 // @f4 0x142769350
 namespace ns_BSTScatterTableBase_Rehash_uint64_Object {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
 
 struct ScatterEntry
 {
@@ -2881,10 +2792,6 @@ void BSTScatterTableBase_Rehash_uint64_Object(ScatterTable* table)
 
 // @f4 0x142769460
 namespace ns_BSTScatterTableBase_Rehash_Struct {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
 
 struct ScatterEntry
 {
@@ -2959,10 +2866,6 @@ void BSTScatterTableBase_Rehash_Struct(ScatterTable* table)
 
 // @f4 0x142769570
 namespace ns_BSTScatterTableBase_Rehash_uint64_BSTScatterTableHeapAllocator {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
 
 struct ScatterEntry
 {
@@ -3225,12 +3128,6 @@ struct SharedData_BSScript_Stack_dtor {
     }
 };
 
-class RefObject {
-public:
-    virtual ~RefObject() throw();
-
-    volatile long refCount;
-};
 
 struct Entry {
     SharedData_BSScript_Stack_dtor* data;
@@ -4589,14 +4486,6 @@ void BSScript_Internal_WritableTypeTable_ReserveStructTypes(void* object, uint32
 
 // @f4 0x14276ac20
 namespace ns_BSTArray_SetAllocSize_Internal {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -4617,12 +4506,6 @@ void Array::BSTArray_SetAllocSize_Internal(uint32_t count)
 
 // @f4 0x14276ad20
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine_3 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -4674,12 +4557,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_
 
 // @f4 0x14276ae70
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine_4 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -5462,13 +5339,6 @@ namespace ns_BSTArray_BSScript_Internal_CodeTasklet_BSScrapArrayAllocator_SetSiz
 struct BSScript_Internal_CodeTasklet;  // BSScript::Internal::CodeTasklet
 class ScrapHeap;
 
-// BSScrapArrayAllocator: a BSTArray block taken from a scrap heap.
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* heap;
-    void* data;
-    uint32_t capacity;
-};
 // BSScrapArrayAllocator::Allocate  // src: modding community (Buffout 4 PDB)
 bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* allocator, uint32_t count, uint32_t itemSize);
 // BSScrapArrayAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
@@ -5678,16 +5548,6 @@ namespace BSScript
     }
 }
 
-template <class T>
-class BSTMessageQueue
-{
-public:
-    virtual ~BSTMessageQueue();
-    virtual bool Push(const T& aMessage) = 0;
-    virtual bool TryPush(const T& aMessage) = 0;
-    virtual bool Pop(T& aMessage) = 0;
-    virtual bool TryPop(T& aMessage) = 0;
-};
 
 template <class T>
 class BSTCommonMessageQueue : public BSTMessageQueue<T>

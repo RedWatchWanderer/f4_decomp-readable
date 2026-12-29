@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include <cstdint>
 #include <intrin.h>
+#include "havok_base.h"
 
 // @f4 0x1418e1750
 namespace ns_hkDeepCopier_freeDeepCopy {
@@ -54,13 +55,6 @@ hkResult hkDeepCopier::freeDeepCopy(void* data)
 namespace ns_hkArray_Copy_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1418e18f0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -179,13 +173,6 @@ void hkArrayBase_Copy_pushBack(Object* apArg1, void* apArg2, Object2* apArg3)
 namespace ns_hkArray_Copy_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1418e1a70)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 

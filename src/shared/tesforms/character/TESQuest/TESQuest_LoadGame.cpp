@@ -14,12 +14,16 @@
 #include "NiPointer.h"
 #include <new>
 #include <string.h>
+#include "shared/HandleManager.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/QUEST_DATA.h"
 
 // The engine routes every heap allocation through its memory manager.
 inline void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
 inline void operator delete(void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
 
-class HandleManager;
 class BGSKeyword;
 class TESQuest;
 
@@ -180,11 +184,6 @@ namespace BSCRC32
 	void GenerateCRC(unsigned int& arCRC, unsigned int auiValue, unsigned int auiSeed);
 }
 
-// Q14: stand-in array iterator: an empty base with a user destructor, and the element pointer.
-struct BSTArrayIteratorBase
-{
-	~BSTArrayIteratorBase() {}
-};
 
 template <class T>
 class BSTArrayIterator : public BSTArrayIteratorBase
@@ -288,7 +287,6 @@ public:
 	}
 };
 
-struct BSTScatterTableDefaultKVStorage;
 template <class Key> struct BSTScatterTableDefaultHashPolicy
 {
 	unsigned int operator()(const Key& arKey) const
@@ -312,7 +310,6 @@ template <class Key, class Value, class Storage> struct BSTScatterTableEntry
 	Value value;
 	BSTScatterTableEntry* pNext;
 };
-template <class Entry> struct BSTScatterTableHeapAllocator;
 template <class Key, class Value, class Storage, class Hash, class Allocator, unsigned int N> struct BSTScatterTableTraits
 {
 	typedef Key key_type;
@@ -527,13 +524,6 @@ public:
 	uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
 };
 
-struct QUEST_DATA
-{
-	float fQuestDelayTime;      // 0xf0
-	unsigned short usFlags;     // 0xf4
-	char cPriority;
-	char cType;
-};
 
 // Stand-in: TESQuest with the PDB's field offsets for the members used here.
 class TESQuest : public TESForm

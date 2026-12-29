@@ -17,6 +17,13 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "shared/PoolState.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "shared/ScatterEntry.h"
+#include "TESForm.h"
+#include "shared/ReadWriteLock.h"
+#include "BSExtraData.h"
+#include "BSReadWriteLock.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "MemoryManager.h"
 
 // @f4 0x140056dc0
 namespace ns_BGSConveyorBelt_ContainsConveyorBelt {
@@ -31,7 +38,6 @@ bool BGSConveyorBelt_ContainsConveyorBelt(void* a)
 
 // @f4 0x140056df0
 namespace ns_BGSConveyorBelt_Add_NiAVObject {
-class BSFixedString { public: const char* p; };
 class NiAVObject { public: char unk00[0x60]; float tx, ty, tz; };
 class hkVector4f { public: __m128 v; };
 class InitActionI;
@@ -76,11 +82,6 @@ Errors Add(TESObjectREFR& arReference, NiAVObject& ar3d)
 
 // @f4 0x1400571a0
 namespace ns_BGSConveyorBelt_GetLinVelLocalSpace {
-struct ReadWriteLock
-{
-    uint32_t writer;
-    uint32_t state;
-};
 
 struct ExtraDataList;
 struct ExtraValueList;
@@ -167,25 +168,11 @@ bool ObjectReference::BGSConveyorBelt_GetLinVelLocalSpace(__m128& result) const
 
 // @f4 0x140057230
 namespace ns_BGSConveyorBelt_SetLinVelLocalSpace {
-class BSExtraData;
 class TESObjectCELL;
 class BGSInventoryList;
 struct LOADED_REF_DATA;
 
-// src: PC_PDB_2019, read-lock methods and policy.
-class BSReadWriteLock
-{
-public:
-    void LockForRead() throw();
-    void UnlockRead() throw();
-};
 
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
 // src: PC_PDB_2019, extra-data lookup.
 class BaseExtraList
@@ -1516,7 +1503,6 @@ struct ConveyorBeltActionRegistrar : IBSTCreator<InitActionI>
     ConveyorBeltActionRegistrar* AutoRegisterFactory_scalar_deleting_dtor_BGSConveyorBelt(uint32_t deletionFlags);
 };
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -1870,14 +1856,6 @@ public:
     uint8_t pad28[0x50 - 0x28];
 };
 
-// src: Havok (hkVector4f)
-class hkVector4f
-{
-public:
-    void set(float x, float y, float z, float w) { m_quad = _mm_setr_ps(x, y, z, w); }
-
-    __m128 m_quad;
-};
 
 class ExtraInitActions;
 
@@ -2252,12 +2230,6 @@ char BSTFactoryManager_RegisterFactory_InitActionI(BSTFactoryManagerInitAction* 
 namespace ns_BSTScatterTableBase_Rehash_InitActionI {
 void BSCRC32_GenerateCRC_2(uint32_t& crc, uint32_t key, uint32_t seed);
 
-struct ScatterEntry {
-    uint32_t key;
-    uint32_t unk04;
-    void* value;
-    ScatterEntry* next;
-};
 
 // Scatter table with a fixed inline buffer of 16 entries.
 struct FixedScatterTable {
@@ -2311,7 +2283,6 @@ void FixedScatterTable::BSTScatterTableBase_Rehash_InitActionI()
 
 // @f4 0x1400591c0
 namespace ns_BGSConveyorBelt_ConveyorBelt_SaveGame {
-class TESForm;
 
 // src: PC_PDB_2019 (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
@@ -2366,16 +2337,6 @@ public:
     TESForm* pForm;         // 28
 };
 
-// src: Havok (hkVector4f)
-class hkVector4f
-{
-public:
-    template <int I>
-    float getComponent() const { return _mm_cvtss_f32(_mm_shuffle_ps(m_quad, m_quad, _MM_SHUFFLE(I, I, I, I))); }
-    float operator()(int i) const { return m_quad.m128_f32[i]; }
-
-    __m128 m_quad;
-};
 
 // src: RTTI (InitActionI)
 class InitActionI
@@ -2425,12 +2386,6 @@ void BGSConveyorBelt::ConveyorBelt::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer
 
 // @f4 0x140059330
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt_2 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

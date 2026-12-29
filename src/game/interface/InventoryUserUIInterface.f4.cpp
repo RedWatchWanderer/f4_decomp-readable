@@ -16,10 +16,18 @@
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/HandleManager.h"
+#include "TESObjectREFR.h"
+#include "BSPointerHandle.h"
+#include "Actor.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
 
 // @f4 0x140aec980
 namespace ns_InventoryUserUIInterfaceEntry_GetEquipState {
-class HandleManager;
 class TESForm;
 
 // src: PC_PDB_2019 (EQUIP_TYPE)
@@ -44,23 +52,6 @@ class BSPointerHandle : public Handle
 {
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members)
@@ -449,7 +440,6 @@ void InventoryUserUIInterface::UpdateInventory_Full()
 
 // @f4 0x140aed6d0
 namespace ns_InventoryUserUIUtils_PopulateMenuObj {
-class TESObjectREFR;
 class BGSInventoryItem;
 
 template <int INDEX_BITS, int AGE_BITS>
@@ -459,11 +449,6 @@ public:
     uint32_t iHandle;
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -521,13 +506,9 @@ namespace ns_InventoryUserUIUtils_GetIsBetterThanEquipped {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class Actor;
 class BGSInventoryInterface;
 class BGSKeyword;
-class NiAVObject;
-class TESObjectREFR;
 class TESWaterForm;
-template <class T> class NiPointer;
 
 // src: PC_PDB_2019 (BSTTuple)
 template <class First, class Second>
@@ -872,18 +853,6 @@ namespace ns_InventoryUserUIUtils_GetTotalDamageTypesInfo {
 // src: PC_PDB_2019 0x140aef920 (function name and parameter)
 // src: PDB 1.10.155 (class, struct, member and layout of the stand-in types, the local names DamageValuesPerType and tempVal)
 
-// src: PC_PDB_2019 (BSTArrayConstIterator and BSTArray's const begin() / end(), the shared map's names); src: PDB 1.10.155 (the member)
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++() { ++pCurrent; return *this; }
-
-    const T* pCurrent;
-};
 
 // src: PDB 1.10.155 (class BSTArray over the kit's allocator and base: its constructor, destructor and const begin() / end())
 template <class T, class TAllocator>
@@ -1160,19 +1129,6 @@ namespace ns_InventoryUserUIUtils_GetTotalResistTypesInfo {
 // src: PDB 1.10.155 (class, struct, member and layout of the stand-in types, the local names TotalResistanceValues,
 // SlotResistanceValues, tempArray and tempVal)
 
-// src: PC_PDB_2019 (BSTArrayConstIterator and BSTArray's const begin() / end(), the shared map's names); src: PDB 1.10.155 (the member and the declared destructor)
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
-    ~BSTArrayConstIterator() {}
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++() { ++pCurrent; return *this; }
-
-    const T* pCurrent;
-};
 
 // src: PDB 1.10.155 (class BSTArray over the kit's allocator and base: its constructor, destructor and const begin() / end())
 template <class T, class TAllocator>
@@ -1612,23 +1568,7 @@ public:
     T* pPtr;
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*> pSinksA;
-    BSTArray<BSTEventSink<Event>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 
 class NiRefObject
 {
@@ -1639,17 +1579,6 @@ public:
     long m_uiRefCount;   // +0x08
 };
 
-// The low 10 bits of the count are references, the rest are handle data.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 template <class T>
 class NiPointer
@@ -1743,7 +1672,6 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle
 {
 };
-class HandleManager;
 struct HandleEntry
 {
     uint32_t uiBits;             // +0x00 age bits and the in-use bit, as in a handle
@@ -1792,12 +1720,6 @@ public:
 };
 
 
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
 class BGSInventoryList : public BSTEventSource<BGSInventoryListEvent::Event>
 {
@@ -1915,23 +1837,7 @@ public:
     T* pPtr;
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*> pSinksA;
-    BSTArray<BSTEventSink<Event>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 
 class NiRefObject
 {
@@ -1942,17 +1848,6 @@ public:
     long m_uiRefCount;   // +0x08
 };
 
-// The low 10 bits of the count are references, the rest are handle data.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 template <class T>
 class NiPointer
@@ -2046,7 +1941,6 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle
 {
 };
-class HandleManager;
 struct HandleEntry
 {
     uint32_t uiBits;             // +0x00 age bits and the in-use bit, as in a handle
@@ -2095,12 +1989,6 @@ public:
 };
 
 
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
 class BGSInventoryList : public BSTEventSource<BGSInventoryListEvent::Event>
 {
@@ -2410,17 +2298,6 @@ namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_0c8d
 
 class ScrapHeap;
 
-// src: PDB 1.10.155 (members, QAllocSize and QBuffer); a private stand-in until include/ has it
-class BSScrapArrayAllocator
-{
-public:
-    unsigned int QAllocSize() const { return uiAllocSize; }
-    void* QBuffer() { return pBuffer; }
-
-    ScrapHeap* pScrapHeap;
-    void* pBuffer;
-    unsigned int uiAllocSize;
-};
 
 // src: PDB 1.10.155 (enumerators)
 namespace BSContainer
@@ -2433,24 +2310,6 @@ enum ForEachResult
 };
 }
 
-// src: PDB 1.10.155 (member, the constructor, comparison, dereference and increment)
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-
-    bool operator!=(const BSTArrayConstIterator& other) const { return pCurrent != other.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-private:
-    const T* pCurrent;
-};
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: QAllocSize, begin, end, ForEach, Add and
 // ConstructItems with their parameters); the inline members with their bodies as the template defines them; an empty
@@ -2516,15 +2375,6 @@ struct BSTTuple
     SecondType Second;
 };
 
-// src: PDB 1.10.155 (the virtual destructor, the form type member); a private stand-in until include/ has it
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t unknown008[0x12];
-    unsigned char cFormType;
-};
 
 // src: PDB 1.10.155 (base); a private stand-in until include/ has it
 class TESObject : public TESForm
@@ -2613,14 +2463,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct TESForm
-{
-    void* pVtable;
-    uint64_t uiFlagsAndID;
-    uint64_t pFileAndSource;
-    uint16_t usUnk18;
-    uint8_t cFormType;
-};
 
 class BGSInventoryItem
 {

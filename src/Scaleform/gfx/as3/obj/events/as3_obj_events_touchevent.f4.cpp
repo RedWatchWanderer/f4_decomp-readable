@@ -2980,7 +2980,6 @@ struct UnboxArgV5 : UnboxArgV4 {
     }
 };
 
-struct ThunkInfo {};
 
 struct ThunkFunc5 {
     static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
@@ -6117,7 +6116,6 @@ struct UnboxArgV3 : UnboxArgV2 {
     }
 };
 
-struct ThunkInfo {};
 
 struct ThunkFunc3 {
     static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
@@ -8435,10 +8433,6 @@ struct LocalVM {
     uint64_t f18[18];
     bool ExceptionThrown;
 };
-struct ThunkInfo {
-    uint64_t f0[2];
-    void* obj;
-};
 struct MemberFnPtr {
     void (*fn)(void*, Scaleform::GFx::AS3::Value&, const Scaleform::GFx::ASString&);
     int32_t adj;
@@ -8984,10 +8978,6 @@ struct LocalVM {
     uint64_t f18[18];
     bool ExceptionThrown;
 };
-struct ThunkInfo {
-    uint64_t f0[2];
-    void* obj;
-};
 struct MemberFnPtr {
     void (*fn)(void*, Scaleform::GFx::AS3::Value&, const Scaleform::GFx::ASString&);
     int32_t adj;
@@ -9412,10 +9402,6 @@ struct LocalVM {
     VMInner* Inner;
     uint64_t f18[18];
     bool ExceptionThrown;
-};
-struct ThunkInfo {
-    uint64_t f0[2];
-    void* obj;
 };
 struct MemberFnPtr {
     void (*fn)(void*, Scaleform::GFx::AS3::Value&, const Scaleform::GFx::ASString&);
@@ -15255,10 +15241,6 @@ struct LocalVM {
     uint64_t f18[18];
     bool ExceptionThrown;
 };
-struct ThunkInfo {
-    uint64_t f0[2];
-    void* obj;
-};
 struct MemberFnPtr {
     void (*fn)(void*, Scaleform::GFx::AS3::Value&, const Scaleform::GFx::ASString&);
     int32_t adj;
@@ -15952,10 +15934,6 @@ struct LocalVM {
     VMInner* Inner;
     uint64_t f18[18];
     bool ExceptionThrown;
-};
-struct ThunkInfo {
-    uint64_t f0[2];
-    void* obj;
 };
 struct MemberFnPtr {
     void (*fn)(void*, Scaleform::GFx::AS3::Value&, const Scaleform::GFx::ASString&);
@@ -16888,10 +16866,6 @@ struct LocalVM {
     VMInner* Inner;
     uint64_t f18[18];
     bool ExceptionThrown;
-};
-struct ThunkInfo {
-    uint64_t f0[2];
-    void* obj;
 };
 struct MemberFnPtr {
     void (*fn)(void*, Scaleform::GFx::AS3::Value&, const Scaleform::GFx::ASString&);

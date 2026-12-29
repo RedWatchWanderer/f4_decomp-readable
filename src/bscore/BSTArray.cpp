@@ -327,14 +327,6 @@ bool BSTAlignedHeapArrayAllocatorBase_Allocate(int64_t *argument1,uint8_t argume
 
 // @f4 0x141b115a0
 namespace ns_BSTAlignedHeapArrayAllocatorBase_Reallocate {
-class MemoryManager {
-public:
-    void* Allocate(size_t aeSize, unsigned int aeAlignment, bool abAligned);
-    void Deallocate(void* apMem, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apManager, unsigned int* apInitState);
-};
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];

@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
 #include <cstdint>
+#include "hknpCollisionTypes.h"
 
 // @f4 0x140067af0
 namespace ns_hknpFlippedGetClosestPointsQueryCollector_addHit {
@@ -11,13 +12,11 @@ namespace ns_hknpFlippedGetClosestPointsQueryCollector_addHit {
 // target: ?addHit@hknpFlippedGetClosestPointsQueryCollector@@UEAAXAEBUhknpCollisionResult@@@Z
 // unit:   -Zi -Wall -WX -O2 -GF -Gm- -MD -GS- -fp:fast -Zc:wchar_t -Zc:forScope -YuAppPCH.h -Gd -TP
 // source: Shared/Havok/HeightFieldCaster.cpp (submit form: comments, line map and layout checks left out; full header: hklayout.h)
-struct hknpBodyId;
 struct hknpBodyIdBaseDiscriminant;
 class hknpCollisionQueryCollector;
 struct hknpCollisionQueryType;
 struct hknpCollisionResult;
 class hknpFlippedGetClosestPointsQueryCollector;
-struct hknpMaterialId;
 struct hknpMaterialIdBaseDiscriminant;
 class hknpCollisionQueryCollector : public hkBaseObject
 {
@@ -33,21 +32,9 @@ public:
 	virtual void addHit(hknpCollisionResult const & flippedHit);
 	hknpCollisionQueryCollector* m_childCollector;
 };
-struct hknpBodyId : public hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>
-{
-	hknpBodyId() {}
-	explicit hknpBodyId(int value) : hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>(value) {}
-	hknpBodyId(const hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>& handle) : hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>(handle) {}
-};
 struct hknpCollisionQueryType
 {
 	enum Enum {};
-};
-struct hknpMaterialId : public hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>
-{
-	hknpMaterialId() {}
-	explicit hknpMaterialId(int value) : hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>(value) {}
-	hknpMaterialId(const hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>& handle) : hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>(handle) {}
 };
 struct hknpCollisionResult
 {

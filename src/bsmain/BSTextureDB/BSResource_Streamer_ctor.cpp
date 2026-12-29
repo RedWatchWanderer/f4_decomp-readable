@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <string.h>
+#include "NiPointer.h"
 
 class BSFixedString;
 
@@ -23,8 +24,6 @@ public:
 
 class NiTexture;
 
-template <class T>
-class NiPointer;
 
 namespace BSTextureDB
 {

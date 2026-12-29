@@ -1,5 +1,8 @@
 // Functions of bspathfinding/MovementTweenerAgentFixedDelta in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/IMovementTweenerAgent.h"
+#include "shared/IMovementSetCorrectionData.h"
+#include "shared/IMovementQueryTweenerState.h"
 
 // @f4 0x1424f8a40
 namespace ns_MovementTweenerAgentFixedDelta_GetTweenerActive {
@@ -63,9 +66,6 @@ struct MovementAgent {
     unsigned refCount;
     void* movementController;
 };
-struct IMovementTweenerAgent { virtual ~IMovementTweenerAgent(); };
-struct IMovementSetCorrectionData { virtual ~IMovementSetCorrectionData(); };
-struct IMovementQueryTweenerState { virtual ~IMovementQueryTweenerState(); };
 struct MovementTweenerAgent : MovementAgent, IMovementTweenerAgent, IMovementSetCorrectionData, IMovementQueryTweenerState {
     float elapsed;
 };

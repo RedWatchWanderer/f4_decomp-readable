@@ -9,6 +9,11 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <new>
+#include "shared/NiBinaryStream.h"
+#include "NiExtraData.h"
+#include "NiPointer.h"
+#include "NiObjectNET.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141c54f00
 namespace ns_NiExtraDataController_CopyMembers {
@@ -128,24 +133,6 @@ class bhkNPCollisionObject;
 class NiCloningProcess;
 class NiStream;
 
-// Gamebryo's base object: its virtual slots 00-1F after CommonLibF4 NiObject.h and NiRefObject.h.
-// Gamebryo's binary stream (layout after CommonLibF4 NiBinaryStream.h).
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual size_t DoWrite(const void* buffer, size_t bytes);   // src: CommonLibF4 NiBinaryStream.h, slot 06
-
-    // Writes the bytes and advances the stream's position by what was written.
-    void Write(const void* buffer, size_t bytes) { absoluteCurrentPos += DoWrite(buffer, bytes); }
-
-    size_t absoluteCurrentPos;   // src: CommonLibF4 NiBinaryStream.h
-};
 
 // Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
@@ -222,42 +209,6 @@ void NiExtraDataController_SaveBinary(Object* apThis, unsigned __int64 auiArg1)
 
 // @f4 0x141c55020
 namespace ns_NiExtraDataController_IsEqual {
-// src: modding community (Gamebryo NiObject: IsEqual is vtable slot 31)
-class NiExtraData {
-public:
-    virtual ~NiExtraData();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk30();
-    virtual bool IsEqual(NiExtraData* other);
-};
 
 // src: RTTI (.?AVNiExtraDataController@@); fields from this function, names from the modding community (Gamebryo)
 class NiExtraDataController {
@@ -375,32 +326,7 @@ void GenerateCRC(unsigned int& crc, uint64_t value, unsigned int seed);
 }
 
 
-class NiExtraData : public NiObject
-{
-};
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_object; }
-
-    NiPointer& operator=(T* object)
-    {
-        T* previous = m_object;
-        if (previous != object) {
-            if (object)
-                object->IncRefCount();
-            m_object = object;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-private:
-    T* m_object;
-};
 
 class NiCloneMap
 {
@@ -457,7 +383,6 @@ public:
     NiCloneMap m_kCloneMap;
 };
 
-class NiObjectNET;
 class NiTimeController : public NiObject
 {
 protected:
@@ -520,7 +445,6 @@ struct NiExtraData
     long references;
 };
 
-struct NiObjectNET;
 struct NiInterpolator;
 struct NiFixedString
 {
@@ -603,10 +527,6 @@ namespace ns_NiExtraDataController_ctor_BSFixedString {
 extern const unsigned char NiExtraDataController_vftable[];
 
 struct BSStringPoolEntry;
-struct BSFixedString
-{
-    BSStringPoolEntry* pData;
-};
 
 void NiSingleInterpController_ctor(void* p);
 void BSFixedString_ctor(BSFixedString* p);
@@ -676,17 +596,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock {
-public:
-    // src: BSReadWriteLock::LockForRead
-    void LockForRead();
-    // src: BSReadWriteLock::UnlockRead
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    int32_t uiLock;
-};
 
 // Holds a read-write lock for reading while in scope.
 class BSAutoReadLock {

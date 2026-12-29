@@ -317,7 +317,6 @@ struct BSTArray
     BSTArrayBase          base;
 };
 
-class Actor;   // src: RTTI
 
 // src: PDB 1.10.155 (member)
 class BSUntypedPointerHandle

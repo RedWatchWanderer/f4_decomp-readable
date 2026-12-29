@@ -8,6 +8,7 @@
 #include "Actor.h"
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
 
 class BSAutoReadLock {
 public:
@@ -52,7 +53,6 @@ class TESBoundObject : public TESForm {
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
-class HandleManager;
 
 template <class T, class M>
 class BSPointerHandleManagerInterface {

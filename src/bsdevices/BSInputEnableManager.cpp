@@ -11,6 +11,8 @@
 #include <emmintrin.h>
 #include "shared/BSTArrayIterator.h"
 #include "shared/StreamBuffer.h"
+#include "shared/SmartPtr.h"
+#include "shared/QueueEntry.h"
 
 // @f4 0x141b20510
 namespace ns_BSInputEnableManager_ctor {
@@ -2718,12 +2720,6 @@ void Array::BSTArray_InitialReserve_BSInputEnableManager(uint32_t count)
 
 // @f4 0x141b24290
 namespace ns_BSTArray_InitialSetup_BSInputEnableLayer {
-struct SmartPtr
-{
-    void* ptr;
-
-    SmartPtr() : ptr(0) {}
-};
 
 bool BSTArrayBase_InitialReserve(void* arrayBase, const void* functor, uint32_t reserveSize, uint32_t elemSize);
 
@@ -3564,12 +3560,6 @@ void BSTArray_RemoveFast_UserEventEnabledEvent(void* storage, uint32_t first, ui
 namespace ns_BSTObjectArena_Reserve_BSInputEnableManager {
 struct Arena;
 
-struct QueueEntry
-{
-    void* callback;
-    void* context;
-    void* argument;
-};
 
 struct EntryBlock
 {

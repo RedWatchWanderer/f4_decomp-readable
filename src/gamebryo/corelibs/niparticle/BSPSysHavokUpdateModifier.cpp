@@ -13,6 +13,9 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include "shared/OwnedRef.h"
+#include "NiPointer.h"
+#include "shared/NiBinaryStream.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x141c605d0
 namespace ns_BSPSysHavokUpdateModifier_CopyMembers {
@@ -106,27 +109,6 @@ void BSPSysHavokUpdateModifier_LoadBinary(void* apArg1, void* apArg2)
 // @f4 0x141c60670
 namespace ns_BSPSysHavokUpdateModifier_LinkObject {
 
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer& operator=(T* a_object)
-	{
-		T* old = m_object;
-		if (old != a_object) {
-			if (a_object) {
-				a_object->IncRefCount();
-			}
-			m_object = a_object;
-			if (old) {
-				old->DecRefCount();
-			}
-		}
-		return *this;
-	}
-
-	T* m_object;
-};
 
 struct LoadSource;
 
@@ -254,26 +236,7 @@ class bhkNPCollisionObject;
 class NiCloningProcess;
 class NiStream;
 
-// Gamebryo's base object: its virtual slots 00-1F after CommonLibF4 NiObject.h and NiRefObject.h.
-// Gamebryo's binary stream (layout after CommonLibF4 NiBinaryStream.h).
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual size_t DoWrite(const void* buffer, size_t bytes);   // src: CommonLibF4 NiBinaryStream.h, slot 06
 
-    // Writes the bytes and advances the stream's position by what was written.
-    void Write(const void* buffer, size_t bytes) { absoluteCurrentPos += DoWrite(buffer, bytes); }
-
-    size_t absoluteCurrentPos;   // src: CommonLibF4 NiBinaryStream.h
-};
-
-class BSFixedString;
 
 // Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
@@ -690,7 +653,6 @@ class NiStream;
 class NiNode;
 class NiPSysData;
 class NiParticleSystem;
-class NiColorA;
 class NiQuaternion;
 class NiTimeController;
 class NiCollisionObject;

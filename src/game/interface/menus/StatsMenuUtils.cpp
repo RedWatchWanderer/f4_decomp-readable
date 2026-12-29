@@ -9,6 +9,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x140bc47e0
 namespace ns_StatsMenuUtils_lambda_3917b636_operator_call {
@@ -83,11 +84,6 @@ public:
     }
 };
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 extern PlayerCharacter* pPlayer_2;
 extern SettingT<GameSettingCollection> fLethalRads;

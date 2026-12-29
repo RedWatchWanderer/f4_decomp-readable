@@ -3,6 +3,7 @@
 #include "NiTransform.h"
 #include <DirectXMath.h>
 #include <math.h>
+#include "shared/NiColor.h"
 
 extern float BSGraphics_Renderer_GetShaderConstantPointer_tmp_2[4];
 extern float BSShadowLight_fDepthBiasScale;
@@ -59,11 +60,6 @@ public:
 
 } // namespace BSGraphics
 
-struct NiColor {
-    float r;
-    float g;
-    float b;
-};
 
 class NiDirectionalLight;
 class ShadowDepthTarget;

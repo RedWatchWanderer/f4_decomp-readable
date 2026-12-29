@@ -10,12 +10,16 @@
 #include <new>
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "shared/BGSAimModel.h"
+#include "shared/BGSLocalizedString.h"
+#include "shared/BGSPreloadable.h"
+#include "shared/BGSLocalizedStringDL.h"
+#include "Actor.h"
 
 // @f4 0x14065f340
 namespace ns_CombatFormulas_CalcWeaponAttacksPerSecond {
 class ActorValueInfo;
 class BGSImpactDataSet;
-class BGSAimModel;
 class BGSKeyword;
 class BGSMaterialSwap;
 class BGSSoundDescriptorForm;
@@ -66,9 +70,6 @@ class TESBoundObject : public TESObject {
     BGSSoundTagComponent SoundTagComponent;
 };
 
-class BGSLocalizedString {
-    BSFixedString uiUnknown00; // meaning unknown
-};
 
 class TESFullName : public BaseFormComponent {
     BGSLocalizedString uiUnknown08; // meaning unknown
@@ -110,7 +111,6 @@ class BGSEquipType : public BaseFormComponent {
     BGSEquipSlot* uiUnknown08; // meaning unknown
 };
 
-class BGSPreloadable : public BaseFormComponent {};
 
 class BGSMessageIcon : public BaseFormComponent {
     TESIcon uiUnknown08; // meaning unknown
@@ -131,9 +131,6 @@ class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
     unsigned int uiNumKeywords;
 };
 
-class BGSLocalizedStringDL {
-    unsigned int uiID;
-};
 
 class TESDescription : public BaseFormComponent {
     unsigned int uiFileOffset;
@@ -580,7 +577,6 @@ struct EquippedItem {
     EquippedWeaponData* data;
 };
 
-struct Actor;
 
 struct CombatModeState {
     uint8_t pad00[0x40];

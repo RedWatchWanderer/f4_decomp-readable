@@ -5,6 +5,7 @@
 #include <new>
 #include "shared/hkTypeIsClass.h"
 #include "shared/hkTypeIsPod.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x1419b5fa0
 #pragma push_macro("HK_FORCE_INLINE")
@@ -35,13 +36,6 @@ enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
 struct hkResult {
     hkResult(hkResultEnum b) : m_enum(b) {}
     hkResultEnum m_enum;
-};
-// Havok's untyped array helpers.  src: modding community (Buffout 4 PDB)
-struct hkArrayUtil {
-    // src: PC_PDB_2019 (bound name)
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-    // src: PC_PDB_2019 (bound name)
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
 };
 // Havok's stack-like allocator for short-lived blocks.  src: modding community (Buffout 4 PDB)
 class hkLifoAllocator : public hkMemoryAllocator {
@@ -310,15 +304,6 @@ public:
     STORAGE m_storage;
 };
 
-// Havok's one-byte bool.  src: modding community (Buffout 4 PDB)
-class hkBool {
-public:
-    HK_FORCE_INLINE hkBool() {}
-    HK_FORCE_INLINE hkBool(bool b) { m_bool = static_cast<char>(b); }
-    HK_FORCE_INLINE hkBool& operator=(bool e) { m_bool = static_cast<char>(e); return *this; }
-    HK_FORCE_INLINE operator bool() const { return m_bool != 0; }
-    char m_bool;
-};
 // Copies of small aligned blocks.  src: modding community (Havok headers); loop form src: reasoned
 namespace hkMemUtil {
 template <unsigned int ALIGNMENT> struct TypeFromAlign;
@@ -386,11 +371,6 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapA
 struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };
 struct hkArrayUtil {
     static void _reserveMore(hkMemoryAllocator& alloc, void* array, int elemSize);
-};
-class hkStringPtr {
-public:
-    hkStringPtr(const hkStringPtr& strRef);
-    const char* m_stringAndFlag;
 };
 class hkClass;
 class hkbVariableBindingSet {

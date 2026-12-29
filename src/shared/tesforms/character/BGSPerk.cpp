@@ -24,6 +24,10 @@
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
+#include "Actor.h"
+#include "MemoryManager.h"
+#include "BSPointerHandle.h"
+#include "shared/TESCondition.h"
 
 // @f4 0x14056f1c0
 namespace ns_BGSPerk_lambda_3763db3e_ctor {
@@ -1141,11 +1145,6 @@ public:
     uint32_t m_uHandle;
 };
 
-template <class T, class H>
-class BSPointerHandle {
-public:
-    H m_handle;
-};
 
 class Actor;
 class BGSEntryPointPerkEntry;
@@ -1257,10 +1256,6 @@ extern const unsigned char BGSPerk_vftable_TESDescription[]; // BGSPerk vftable 
 extern const unsigned char BGSPerk_vftable_TESIcon[]; // BGSPerk vftable for TESIcon
 extern const unsigned char BaseFormComponent_vftable[]; // BaseFormComponent vftable
 
-struct BSFixedString
-{
-    void* data;
-};
 
 struct TESForm
 {
@@ -1290,10 +1285,6 @@ struct TESIcon : TESTexture
 {
 };
 
-struct TESCondition
-{
-    void* conditionList;
-};
 
 // BGSPerk, laid out as the PDB records it.  src: PDB 1.10.155
 class BGSPerk
@@ -1556,8 +1547,6 @@ struct ConditionItem {
     NiPointer item;
 };
 
-class TESCondition {
-};
 
 class BSFixedStringCS {
 };
@@ -2459,7 +2448,6 @@ void Container::BGSPerk_RemovePerk(void* arg)
 
 // @f4 0x1405711f0
 namespace ns_BGSPerk_AddPerkEntryPoints {
-class Actor;
 
 class BGSPerkEntry {
 public:
@@ -3278,7 +3266,6 @@ namespace BSContainer
     };
 }
 
-class Actor;
 
 enum PERK_ENTRY_TYPE
 {
@@ -4076,7 +4063,6 @@ LockedLists::LockedLists() : flag(false)
 
 // @f4 0x1405729b0
 namespace ns_ConcreteFormFactory_BGSPerk_95_ctor {
-class TESForm;
 class BGSPerk;
 
 // Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
@@ -4304,7 +4290,6 @@ void BSTEventSource_PerkAdded_Event_dtor(Object* object) {
 
 // @f4 0x140572cd0
 namespace ns_ConcreteFormFactory_BGSPerk_95_dtor {
-class TESForm;
 class BGSPerk;
 
 // Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
@@ -4514,7 +4499,6 @@ struct StringArrayHeader
     uint32_t reserved;
 };
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -5043,7 +5027,6 @@ inline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer_global;
 }
 
-class TESForm;
 
 // BGSPerk: a form class (0x98 bytes).
 class BGSPerk {
@@ -5926,14 +5909,6 @@ struct ExtraInstanceData // src: PDB 1.10.155
     unsigned char unused[32];
 };
 
-// The scratch allocator lives at offset 0 of the array.
-struct BSScrapArrayAllocator // src: PDB 1.10.155
-{
-    void* unk00;
-    void* data;
-    unsigned int capacity;
-    unsigned int unk14;
-};
 
 // Layout: allocator at 0, count at 0x18. // src: PDB 1.10.155
 template <class T, class Allocator>

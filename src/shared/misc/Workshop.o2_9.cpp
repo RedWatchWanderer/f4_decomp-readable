@@ -2,31 +2,13 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "shared/BSTArrayConstIterator.h"
 
 // @f4 0x1401f8cd0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_Workshop_GetSelectedWorkshopMenuNode {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator() : pCurrent(0) {}
-    explicit BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
-
-    bool operator==(const BSTArrayConstIterator& arOther) const { return pCurrent == arOther.pCurrent; }
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-private:
-    const T* pCurrent;
-};
 
 template <class T, class TAllocator>
 class BSTArray : public TAllocator, public BSTArrayBase

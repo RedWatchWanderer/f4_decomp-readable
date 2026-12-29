@@ -4,6 +4,9 @@
 #include <atomic>
 #include "shared/IAIWorldLocationHandle.h"
 #include "shared/IPackageData.h"
+#include "BSTArray_inst.h"
+#include "TESObjectREFR.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1406ae9e0
 namespace ns_ObjectListItem_operator_gt {
@@ -50,14 +53,6 @@ namespace ns_BGSPackageDataObjectList_Compare {
 // One entry of a package data object list.  src: PC_PDB_2019
 class ObjectListItem;
 
-// The engine's dynamic array of items: the allocator block, then the element count.  src: modding community
-template <class T, class Allocator>
-class BSTArray
-{
-public:
-    Allocator allocator;  // 0x00 data, 0x08 capacity
-    BSTArrayBase base;    // 0x10 size
-};
 
 // The AI target a package data item is bound to.  src: RTTI
 class IAITarget : public IPackageData
@@ -157,7 +152,6 @@ extern "C" void BGSPackageDataObjectList_SortedInsert(BGSPackageDataObjectList_S
 
 // @f4 0x1406b0140
 namespace ns_FindFirstGreaterEqualSorted_ObjectListItem_ArrayQuickSortFunctor_bool {
-class TESObjectREFR;
 class TESBoundObject;
 
 // A handle's packed index/age bits.  src: PC_PDB_2019 (name)
@@ -167,12 +161,6 @@ public:
     uint32_t uiHandle;
 };
 
-// A typed handle to a game object.  src: PC_PDB_2019 (name)
-template <class T, class Handle>
-class BSPointerHandle {
-public:
-    Handle hHandle;
-};
 
 // A package target: both interfaces.  src: RTTI (vtables ??_7IAITarget@@6BIAIWorldLocationHandle@@@ / 6BIPackageData@@@)
 class IAITarget : public IAIWorldLocationHandle, public IPackageData {

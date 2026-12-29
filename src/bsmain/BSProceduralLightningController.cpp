@@ -14,6 +14,8 @@
 #include "shared/BSTArrayIterator.h"
 #include "shared/HandleOwner.h"
 #include "shared/OwnedRef.h"
+#include "NiObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x141cf5110
 namespace ns_BSProceduralLightningController_CreateClone {
@@ -38,7 +40,6 @@ struct ScopedMemoryContext_141cf5110
 };
 
 class NiCloningProcess;
-class NiObject;
 
 class BSProceduralLightningController
 {
@@ -213,14 +214,6 @@ struct ProceduralLightningPart178
     unsigned char unknown000[0x8];
 };
 
-// src: RTTI (NiObject)
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
 
 // src: RTTI (NiTimeController; NiObject first)
 class NiTimeController : public NiObject
@@ -545,45 +538,6 @@ void BSProceduralLightningController_SaveBinary(BSProceduralLightningController*
 namespace ns_BSProceduralLightningController_IsEqual {
 // Compares a lightning controller with another one of the same type.
 
-// src: PC_PDB_2019 (class name)
-class NiObject {
-public:
-    virtual ~NiObject();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk1A();
-    virtual void Unk1B();
-    virtual void Unk1C();
-    virtual void Unk1D();
-    virtual void Unk1E();
-    // src: PC_PDB_2019 0x141b94a90
-    virtual bool IsEqual(NiObject* object);
-
-    uint64_t unk08;
-};
 
 // src: PC_PDB_2019 (class name)
 class NiTimeController : public NiObject {
@@ -888,14 +842,6 @@ namespace ns_BSProceduralLightningController_GetInterpolator {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-// Private stand-ins until include/ has the types.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
 
 // src: RTTI (NiInterpolator)
 class NiInterpolator : public NiObject
@@ -1233,7 +1179,6 @@ void BSProceduralLightningController_PostLinkObject(void)
 
 // @f4 0x141cf6190
 namespace ns_BSProceduralLightningController_InitSDM {
-class NiAVObject;
 class NiNode;
 
 // The thread's current memory context id (a field of the thread-local block).
@@ -1287,7 +1232,6 @@ namespace
 extern Jobber* BSTSingletonSDMBase_pinstanceS_Jobber;   // BSTSingletonSDM<Jobber>::pinstanceS
 extern char BSTSingletonSDMOpStaticBuffer_Jobber_QBuffer_cBuffer[];    // its static buffer (cBuffer)
 
-class NiAVObject;
 extern void (*QueueRemoveGeom)(NiAVObject*);           // QueueRemoveGeom
 extern void (*QueueAddGeom)(NiAVObject*, NiNode*);  // QueueAddGeom
 

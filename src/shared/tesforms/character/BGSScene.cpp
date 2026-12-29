@@ -36,6 +36,16 @@
 #include "shared/ScatterEntry.h"
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableEntry.h"
+#include "shared/BSTArrayIterator.h"
+#include "Actor.h"
+#include "ENUM_FORM_ID.h"
+#include "TESObjectREFR.h"
+#include "shared/TESCondition.h"
+#include "shared/BGSSceneAction.h"
+#include "BSPointerHandle.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "BSTSingletonImplicit.h"
+#include "NiRefObject.h"
 
 // @f4 0x14058a4a0
 namespace ns_BGSScene_lambda_3917b636_operator_call {
@@ -439,14 +449,6 @@ void BGSScene::RemoveActorAlias(unsigned int aiAliasID)
 namespace ns_BGSScene_AddPhase {
 class BGSScenePhase;
 
-class BGSSceneAction {
-public:
-    virtual ~BGSSceneAction();
-
-    uint32_t iActorID;
-    uint16_t iStartPhase;
-    uint16_t iEndPhase;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -718,13 +720,6 @@ class TBO_InstanceData;
 template <class T> class BSScrapArray;
 
 
-class TESForm : public BaseFormComponent {
-    const void* sourceFiles;
-    unsigned int flags;
-    unsigned int formID;
-    unsigned short inGameFlags;
-    unsigned char formType;
-};
 
 class IKeywordFormBase {
 public:
@@ -833,10 +828,6 @@ private:
     unsigned char cFormType;
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class TESQuest : public TESForm {
 public:
@@ -848,11 +839,6 @@ public:
     unsigned int uiEventID;
 };
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class BGSStoryEventManager : public BSTSingletonImplicit<BGSStoryEventManager> {
 public:
@@ -1655,7 +1641,6 @@ enum SCENE_ACTOR_FLAG
 };
 
 class BGSScenePhase;
-class BGSSceneAction;
 class TESQuest;
 
 // src: PC_PDB_2019 (layout from offset 0x28; the TESForm / IKeywordFormBase bases are not used here)
@@ -2735,7 +2720,6 @@ Handle Object::BGSScene_GetLastTarget()
 
 // @f4 0x14058e660
 namespace ns_BGSScene_IsScenePackageActionActive {
-class Actor;
 class TESPackage;
 class LocalBGSScene;
 
@@ -3149,22 +3133,7 @@ namespace ns_BGSScene_EndAllSceneDialogue {
 
 class LocalBGSScene;
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    volatile long m_uiRefCount;
-};
-
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class LocalTESForm {
 public:
@@ -3632,25 +3601,7 @@ namespace ns_BGSScene_GetReferencesSceneID {
 // BGSScene::GetReferencesSceneID looks a reference up in the scene's actor list and returns the
 // alias it is registered under, or an invalid id when the reference does not belong to it.
 
-struct BSHandleRefObject
-{
-    virtual void V00() throw();
-    virtual void DeleteThis() throw();
-    volatile long m_uiRefCount;
-};
 
-struct TESObjectREFR
-{
-    char pad00[0x20];
-    BSHandleRefObject handleRefObject;
-
-    void DecRefCount() throw()
-    {
-        BSHandleRefObject* o = &handleRefObject;
-        if ((_InterlockedDecrement(&o->m_uiRefCount) & 0x3ff) == 0)
-            o->DeleteThis();
-    }
-};
 
 struct ObjectRefHandle
 {
@@ -4023,10 +3974,6 @@ public:
 };
 
 
-class TESCondition
-{
-    TESConditionItem* head;
-};
 
 // src: PC_PDB_2019 0x14058f910
 class BGSScene : public TESForm, public IKeywordFormBase
@@ -4284,7 +4231,6 @@ void Node::BGSScene_UpdateCurrentPhaseActions()
 namespace ns_BGSScene_AddorRemoveSceneOnActors {
 class BGSScene;
 class BGSScenePhase;
-class BGSSceneAction;
 class TESQuest;
 
 namespace BSContainer {
@@ -4688,10 +4634,6 @@ public:
     uint32_t handle;
 };
 
-// src: decorated symbol of TESQuest::GetAliasedRef
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 struct BSHandleRefObject
 {
@@ -6346,23 +6288,6 @@ namespace BSContainer {
     };
 }
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-private:
-    T* pCurrent;
-};
 
 // src: PC_PDB_2019 (class and member names)
 template <class T, class Allocator>
@@ -6548,23 +6473,6 @@ namespace BSContainer {
     };
 }
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-private:
-    T* pCurrent;
-};
 
 // src: PC_PDB_2019 (class and member names)
 template <class T, class Allocator>
@@ -6688,23 +6596,6 @@ namespace BSContainer {
     };
 }
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-private:
-    T* pCurrent;
-};
 
 // src: PC_PDB_2019 (class and member names)
 template <class T, class Allocator>
@@ -6719,7 +6610,6 @@ public:
 
 class BGSScene;
 class TESPackage;
-class Actor;
 
 // src: PC_PDB_2019 (class name).  Reasoned layout and virtual functions: alias, phase range, flags and run status.
 class BGSSceneAction {
@@ -6913,23 +6803,6 @@ namespace BSContainer {
     };
 }
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-private:
-    T* pCurrent;
-};
 
 // src: PC_PDB_2019 (class and member names)
 template <class T, class Allocator>
@@ -6944,7 +6817,6 @@ public:
 
 class BGSScene;
 class TESPackage;
-class Actor;
 
 // src: PC_PDB_2019 (class name).  Reasoned layout and virtual functions: alias, phase range, flags and run status.
 class BGSSceneAction {
@@ -7037,23 +6909,6 @@ namespace BSContainer {
     };
 }
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-private:
-    T* pCurrent;
-};
 
 // src: PC_PDB_2019 (class and member names)
 template <class T, class Allocator>
@@ -7068,7 +6923,6 @@ public:
 
 class BGSScene;
 class TESPackage;
-class Actor;
 
 // src: PC_PDB_2019 (class name).  Reasoned layout and virtual functions: alias, phase range, flags and run status.
 class BGSSceneAction {
@@ -7257,23 +7111,6 @@ namespace BSContainer {
     };
 }
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-private:
-    T* pCurrent;
-};
 
 // src: PC_PDB_2019 (class and member names)
 template <class T, class Allocator>
@@ -7288,7 +7125,6 @@ public:
 
 class BGSScene;
 class TESPackage;
-class Actor;
 
 // src: PC_PDB_2019 (class name).  Reasoned layout and virtual functions: alias, phase range, flags and run status.
 class BGSSceneAction {
@@ -7464,10 +7300,6 @@ struct RemovePhaseLambda
     BGSScenePhase** phaseArgument;
 };
 
-enum ENUM_FORM_ID
-{
-    kFormNone = 0
-};
 
 class TESDataHandler
 {
@@ -7669,7 +7501,6 @@ void BSTScatterTableBase_KillTable_BGSScene_float_BSTScatterTableHeapAllocator(P
 
 // @f4 0x140593580
 namespace ns_BSTScatterTableBase_KillTable_BGSScene_BGSKeywordForm {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -11156,18 +10987,7 @@ struct SCENE_QUESTSTAGEDATA
     uint16_t usEndStageID;
 };
 
-// BSTScatterTableEntry<BGSScene const*, SCENE_QUESTSTAGEDATA, BSTScatterTableDefaultKVStorage>  // src: PDB 1.10.155
-struct ScatterTableEntry
-{
-    const BGSScene* Key;
-    SCENE_QUESTSTAGEDATA Value;
-    ScatterTableEntry* pNext;
-};
 
-// BSTScatterTableKernel<...>::NoOpPreviousValueFunctor  // src: PDB 1.10.155
-struct NoOpPreviousValueFunctor
-{
-};
 
 // BSTScatterTableBase<BSTScatterTableTraits<BGSScene const*, SCENE_QUESTSTAGEDATA, ...>>  // src: PDB 1.10.155
 struct BSTScatterTableBase

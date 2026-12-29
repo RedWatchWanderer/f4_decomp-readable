@@ -9,6 +9,7 @@
 #include "shared/GameObject.h"
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
+#include "havok_base.h"
 
 // @f4 0x141a775e0
 namespace ns_hkServerProcessHandler_dtor {
@@ -106,17 +107,7 @@ void* hkServerProcessHandler_getConsumableCommands(void* apArg1, Object* apArg2,
 
 // @f4 0x141a77770
 namespace ns_hkServerProcessHandler_consumeCommand {
-class hkBool
-{
-public:
-    char m_bool;
-    operator bool() const { return m_bool != 0; }
-};
 
-struct hkResult
-{
-    int m_enum;
-};
 
 class hkIArchive
 {
@@ -125,12 +116,6 @@ public:
     hkBool isOk() const;
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    char pad08[8];
-};
 
 class hkProcessHandler
 {
@@ -379,13 +364,7 @@ hkResult hkServerProcessHandler::createProcess(int id)
 namespace ns_hkServerProcessHandler_deleteProcess {
 // src: PC_PDB_2019 0x141a77a40
 
-enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
 
-struct hkResult {
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 #define HK_FORCE_INLINE __forceinline
 
@@ -401,35 +380,9 @@ namespace hkMemUtil {
     }
 }
 
-struct hkContainerHeapAllocator {};
 
-template <class T>
-class hkArrayBase {
-public:
-    // Removes the element at index by moving the last element into its place (order not kept).
-    HK_FORCE_INLINE void removeAt(int index) {
-        m_size--;
-        if (m_size != index) {
-            hkMemUtil::memCpyOneAligned<sizeof(T), sizeof(T)>(m_data + index, m_data + m_size);
-        }
-    }
 
-    T& operator[](int i) { return m_data[i]; }
 
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template <class T, class Allocator>
-class hkArray : public hkArrayBase<T> {};
-
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-
-    unsigned int m_memSizeAndRefCount;
-};
 
 class hkProcessContext;
 
@@ -601,12 +554,6 @@ void hkServerProcessHandler::getProcessesByType( int type, hkArray<hkProcess*>& 
 namespace ns_hkServerProcessHandler_step {
 class hkDisplaySerializeIStream;
 
-class hkBool {
-public:
-    hkBool();
-    hkBool(const hkBool& other);
-    unsigned char m_value;
-};
 
 class hkCommandRouter {
 public:
@@ -684,12 +631,6 @@ struct hkResult
     int m_enum;
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    char pad08[8];
-};
 
 class hkProcessHandler
 {
@@ -851,26 +792,7 @@ void* hkCommandRouter_dtor(Object* apArg1)
 namespace ns_hkDisplaySerializeIStream_operator_new {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
-// Havok's allocator interface: slot 0 is the destructor, slot 1 allocates a block.
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-};
 
-// Each thread's allocators; heap() serves the class allocators of Havok objects.
-class hkMemoryRouter {
-public:
-    hkMemoryAllocator& heap() { return *m_heap; }
-
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-
-    char m_stackAndTemp[0x58];
-    hkMemoryAllocator* m_heap;
-
-    // s_memoryRouter: the thread-local slot that holds each thread's router
-    static unsigned long hkMemoryRouter_s_memoryRouter;
-};
 
 // src: PC_PDB_2019 (class)
 class hkDisplaySerializeOStream {
@@ -982,13 +904,6 @@ void hkServerProcessHandler_operator_delete(GameObject* object, uint64_t index)
 
 // @f4 0x141a77fe0
 namespace ns_hkArray_hkProcessContext_hkContainerHeapAllocator_operator_assign {
-struct hkMemoryAllocator {
-    virtual void f00();
-    virtual void f08();
-    virtual void f10();
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 extern "C" {
     extern char hkContainerHeapAllocator_s_alloc[];
@@ -1030,40 +945,9 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // memory router TLS slot
 
-class hkMemoryAllocator
-{
-public:
-    virtual void Unknown00();
-    virtual void Unknown08();
-    virtual void BlockFree(void* memory, int bytes);   // 0x10
-};
 
-struct hkMemoryRouter
-{
-    char pad00[0x58];
-    hkMemoryAllocator* heap;   // 0x58
-};
 
-// src: RTTI (vtable ??_7hkBaseObject@@6B@)
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    static void operator delete(void* memory, size_t bytes)
-    {
-        hkReferencedObject* object = static_cast<hkReferencedObject*>(memory);
-        int size = object->memSizeAndFlags == 0xffff ? (int)bytes : object->memSizeAndFlags;
-        static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter))->heap->BlockFree(memory, size);
-    }
-
-    uint16_t referenceCount;    // 0x08
-    uint16_t memSizeAndFlags;   // 0x0A
-};
 
 class hkMultiMap_dtor_hkMultiMapOperations_
 {
@@ -1120,26 +1004,7 @@ namespace ns_hkServerProcessHandler_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsSlot);
 extern unsigned int hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter's thread-local slot index
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(unsigned int numBytes);              // +0x08
-    virtual void blockFree(void* memory, unsigned int numBytes);   // +0x10
-};
 
-struct hkMemoryRouter
-{
-    static hkMemoryRouter& getInstance()
-    {
-        return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    }
-
-    hkMemoryAllocator& heap() { return *m_heap; }
-
-    char m_stack[0x58];
-    hkMemoryAllocator* m_heap;   // +0x58
-};
 
 class hkServerProcessHandler;
 
@@ -1177,11 +1042,6 @@ void* hkServerProcessHandler_scalar_deleting_dtor(hkServerProcessHandler* self, 
 
 // @f4 0x141a781c0
 namespace ns_hkArrayBase_hkProcess_pushBack {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {

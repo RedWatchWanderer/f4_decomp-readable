@@ -4,32 +4,12 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "NiPointer.h"
+#include "shared/CombatBlackboardKey.h"
+#include "shared/FindTriangleForLocationFilter.h"
 
 // @f4 0x141011160
 namespace ns_CombatCoverActorUtilities_GetCoverLocation {
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPointer)
-    {
-        T* pObject = arPointer.m_pObject;
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (CombatObject: a reference-counted combat object)
 class CombatObject : public NiRefObject
@@ -41,13 +21,6 @@ class CombatCoverLocation : public CombatObject
 {
 };
 
-// The key of a value on a combat blackboard.  src: PC_PDB_2019 (CombatBlackboardKey<T>)
-template <class T>
-class CombatBlackboardKey
-{
-public:
-    unsigned int uiID;
-};
 
 // src: PC_PDB_2019 (CombatBlackboard)
 class CombatBlackboard
@@ -230,12 +203,6 @@ namespace BSCRC32
 void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiData, unsigned int auiInit);
 }
 
-template <class T>
-class CombatBlackboardKey
-{
-public:
-    uint64_t KeyData;
-};
 
 extern CombatBlackboardKey<NiPointer<CombatCoverLocation> > CombatCurrentCoverLocationKey;
 
@@ -380,12 +347,6 @@ public:
     static void RotateVector(NiPoint3& arVector, float afAngle, unsigned int auiAxis);
 };
 
-struct FindTriangleForLocationFilter
-{
-    uint64_t vtable;
-    float fMinHeight;
-    float fMaxHeight;
-};
 
 class FindTriangleForLocationTraversableFilter : public FindTriangleForLocationFilter
 {

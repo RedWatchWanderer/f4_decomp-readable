@@ -373,12 +373,6 @@ namespace ns_NiTCBFloatKey_CalculateDVals {
 // src: PC_PDB_2019 0x141c52b40 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
 
-// src: PDB 1.10.155 (member)
-class NiAnimationKey
-{
-public:
-    float m_fTime;
-};
 
 // src: PDB 1.10.155 (base, member, GetValue)
 class NiFloatKey : public NiAnimationKey

@@ -10,6 +10,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "shared/Vector4.h"
 
 // @f4 0x141929670
 namespace ns_hkDisplayAABB_ctor {
@@ -22,10 +23,6 @@ extern "C" const __m128 g_vectorfConstants_29_m128_f32_0;
 extern "C" const __m128 g_vectorfConstants_30_m128_f32_0;
 extern "C" const __m128 g_vectorfConstants_31_m128_f32_0;
 
-struct Vector4
-{
-    __m128 m_quad;
-};
 
 struct DisplayGeometry
 {

@@ -602,7 +602,6 @@ struct LEVELED_OBJECT {
   unsigned short count, level;
   signed char chanceNone;
 };
-class BaseFormComponent;
 class TESLeveledList {
 public:
   virtual ~TESLeveledList();
@@ -1236,11 +1235,6 @@ bool BSSimpleList_SpellItem_IsInList(ListNode* node, const uint64_t& value)
 
 // @f4 0x14031f8d0
 namespace ns_BSSimpleList_SpellItem_RemoveAll {
-struct ListNode
-{
-    void* item;
-    ListNode* next;
-};
 
 struct ItemList
 {

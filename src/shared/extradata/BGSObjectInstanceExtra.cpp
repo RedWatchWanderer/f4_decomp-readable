@@ -33,6 +33,14 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "shared/RecordTable.h"
 #include "shared/ScatterTableEntry.h"
+#include "shared/ArrayCount.h"
+#include "shared/BSDataBufferHeapAllocator.h"
+#include "Setting.h"
+#include "shared/FixedString.h"
+#include "BSTArray_inst.h"
+#include "shared/Form.h"
+#include "shared/NiTObjectArray.h"
+#include "TESFileContainer.h"
 
 // @f4 0x14003b520
 namespace ns_BGSObjectInstanceExtra_lambda_3917b636_operator_call {
@@ -952,7 +960,6 @@ struct ModArray
     uint32_t count;     // 0x18
 };
 
-class BSDataBufferHeapAllocator;
 template <int N, class Allocator> class BSTDataBuffer;
 class BGSObjectInstanceExtra;
 
@@ -1251,7 +1258,6 @@ protected:
 };
 
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {};
-class BSDataBufferHeapAllocator;
 template<int N, class Allocator> class BSTDataBuffer {
 public:
     const unsigned char* uiUnknown00; // meaning unknown
@@ -1602,10 +1608,6 @@ int Collector::BGSObjectInstanceExtra_lambda_d88ac1c4_operator_call(Object* obje
 
 // @f4 0x14003df90
 namespace ns_BGSObjectInstanceExtra_lambda_c05dacfe_operator_call {
-struct FixedString
-{
-    const char* entry;
-};
 
 struct ItemForm
 {
@@ -2333,19 +2335,7 @@ bool HasDecalPrefix(const char* text)
 
 // @f4 0x14003eae0
 namespace ns_DoUpdate_BSScrapArray {
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T* begin() { return size ? static_cast<T*>(data) : 0; }
-    T* end() { return size ? static_cast<T*>(data) + size : 0; }
-};
 
-class BSScrapArrayAllocator {
-public:
-    void* pAllocator;
-    void* data;
-    uint32_t capacity;
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
@@ -2742,13 +2732,6 @@ struct ExtraData {
     uint32_t formID; // +0x28
 };
 
-struct Form {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType; // +0x1a
-};
 
 struct ModAttachment {};
 
@@ -3380,14 +3363,6 @@ PairB220* BGSObjectInstanceExtra_lambda_7fd46142_ctor(PairB220* self, void* firs
 
 // @f4 0x14003f960
 namespace ns_BGSObjectInstanceExtra_lambda_7fd46142_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -3999,10 +3974,7 @@ namespace BSContainer
     };
 }
 
-class BSScrapArrayAllocator;
 
-template <class T, class Allocator>
-class BSTArray;
 
 template <class T, class Allocator>
 unsigned int AddUnique(BSTArray<T, Allocator>& arArray, const T& arItem);
@@ -4135,15 +4107,6 @@ public:
     T* m_pObject;
 };
 
-template <class T>
-class NiTObjectArray
-{
-public:
-    void* pVtbl;            // 00
-    T* m_pBase;             // 08
-    unsigned short m_usMaxSize;     // 10
-    unsigned short m_usSize;        // 12
-};
 
 // the extra data naming a dismembered limb
 extern BSFixedString BSConnectPoint_ChildOrigin_TagS;
@@ -4429,7 +4392,6 @@ struct SceneOwner {
     void BSFadeNode_ForEachGeometry_lambda_6afe6ea4(const FormSelection& selected);
 };
 
-struct FixedString;
 extern FixedString BSConnectPoint_ChildOrigin_TagS;
 extern SceneFormLink* NiObjectNET_GetExtraData(SceneObject* object, const FixedString* name);
 extern Form* TESForm_GetFormByNumericID(uint32_t formId);
@@ -5074,7 +5036,6 @@ namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_400aa30d {
 // addr: 0x140040aa0
 // src: public symbol name, PC_PDB_2019 0x140040aa0
 
-class BSDataBufferHeapAllocator;
 class TESForm;
 TESForm* TESForm_GetFormByNumericID(unsigned int aiSearchID);
 
@@ -5129,11 +5090,6 @@ public:
     unsigned int unk0c;                     // 0x0c
 };
 
-class BSExtraData
-{
-public:
-    char unk00[0x18];
-};
 
 struct ModIndexFunctor
 {
@@ -5298,7 +5254,6 @@ void BGSObjectInstanceExtra::BGSObjectInstanceExtra_ForEachModIndexData_lambda_4
 // @f4 0x140040c30
 namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_94790ec9 {
 class TESFileArray;
-class BSDataBufferHeapAllocator;
 
 template<int V0, class T1>
 class BSTDataBuffer
@@ -5308,10 +5263,6 @@ public:
     uint32_t uiSize;
 };
 
-class BSDataBufferHeapAllocator
-{
-public:
-};
 
 
 class BGSObjectInstanceExtra : public BSExtraData
@@ -5322,11 +5273,6 @@ public:
 };
 
 
-class TESFileContainer
-{
-public:
-    const TESFileArray* pArray;
-};
 
 class TESForm : public BaseFormComponent
 {
@@ -6528,7 +6474,6 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSObjectInstanceExtra(
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSObjectInstanceExtra {
 struct Key;
 struct Value;
-struct HashEntry;
 
 struct HashTable
 {
@@ -6664,19 +6609,7 @@ public:
 
 };
 
-template <class Allocator>
-struct BSTArrayAllocatorFunctor
-{
-    virtual bool Reserve(uint32_t capacity, uint32_t elementSize);
-    Allocator* allocator;
 
-    explicit BSTArrayAllocatorFunctor(Allocator* storage) : allocator(storage) {}
-};
-
-struct ArrayCount
-{
-    uint32_t count;
-};
 
 struct ScrapPointerArray : BSScrapArrayAllocator
 {
@@ -8101,7 +8034,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return MemoryManager_Instance_cbuffer;
 }
 
-class TESForm;
 struct ContainerItemExtra;
 
 struct LEVELED_OBJECT
@@ -8300,14 +8232,6 @@ uint32_t BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_Add_BGSObjectInsta
 
 // @f4 0x140042fa0
 namespace ns_ExtraDataList_AddExtra {
-struct BSReadWriteLock
-{
-    void LockForWrite() throw();     // LockForWrite
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct BSAutoWriteLock
 {
@@ -8633,12 +8557,6 @@ void ExtraDataBuffer::BSTDataBuffer_1_BSDataBufferHeapAllocator_FreeBuffer()
 
 // @f4 0x140043550
 namespace ns_BSTScatterTableKernel_GetAt_BGSObjectInstanceExtra_2 {
-struct HashEntry
-{
-    uint64_t key;
-    void* value;
-    HashEntry* next;
-};
 
 struct HashTable
 {
@@ -9968,13 +9886,6 @@ namespace ns_BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_SetSize {
 struct BGSMod_Attachment_Mod;  // BGSMod::Attachment::Mod
 class ScrapHeap;
 
-// BSScrapArrayAllocator: a BSTArray block taken from a scrap heap.
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* heap;
-    void* data;
-    uint32_t capacity;
-};
 // BSScrapArrayAllocator::Allocate  // src: modding community (Buffout 4 PDB)
 bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* allocator, uint32_t count, uint32_t itemSize);
 // BSScrapArrayAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
@@ -10012,7 +9923,6 @@ bool BGSMod_Attachment_ModPtrArrayScrap::SetSize(uint32_t newSize)
 
 // @f4 0x140044570
 namespace ns_BSTDataBuffer_1_BSDataBufferHeapAllocator_AllocateBlock {
-class BSDataBufferHeapAllocator;
 
 template <unsigned int BlockCount, class Allocator>
 class BSTDataBuffer {
@@ -10166,15 +10076,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSObjectInstanceExtra()
 
 // @f4 0x1429a2600
 namespace ns_init_bWarnOnRemoveInvalidMod {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton

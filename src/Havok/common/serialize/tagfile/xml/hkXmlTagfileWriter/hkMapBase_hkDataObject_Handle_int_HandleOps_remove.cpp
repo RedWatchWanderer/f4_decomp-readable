@@ -1,11 +1,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkDataObject_Handle.h"
 
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
-};
 
 namespace {
 struct HandleOps

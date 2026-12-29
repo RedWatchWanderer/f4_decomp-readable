@@ -1,3 +1,4 @@
+#include "hknpCollisionTypes.h"
 // src: PC_PDB_2019 0x141915bc0
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hkcdPlanarGeometryPredicates[16 * 4]; }
 #define g_vectorfConstants g_vectorfConstants_2
@@ -62,6 +63,5 @@ namespace hkRadixSort { struct SortData32 { hkUint32 a, b; }; }
 namespace hkTaskScheduler { struct TaskInfo { hkUint8 d[24]; }; }
 struct hkMassElement { hkUint8 d[80]; };
 namespace hknpShapeScalingUtil { struct ShapePair { hkUint8 d[16]; }; }
-struct hknpMotion { hkUint8 d[160]; };
 
 void (hk4xVector2f::*g_ref)(const hkVector4f&, const hkVector4f&, const hkVector4f&, const hkVector4f&, const hkVector4f&, const hkVector4f&) = &hk4xVector2f::set;

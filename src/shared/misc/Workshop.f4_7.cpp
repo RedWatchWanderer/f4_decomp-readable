@@ -5,6 +5,10 @@
 #include "NiTransform.h"
 #include "BSFixedString.h"
 #include <new>
+#include "shared/BGSObjectInstance.h"
+#include "MagicTarget.h"
+#include "NiPoint3.h"
+#include "TESForm.h"
 
 // @f4 0x1402003e0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -17,15 +21,11 @@ class ActorCause;
 class BGSEquipSlot;
 class BGSLoadFormBuffer;
 class BGSLocation;
-class BGSObjectInstance;
 class BGSSaveFormBuffer;
 class DialogueResponse;
 class MagicCaster;
-class MagicTarget;
 class NiAVObject;
-class NiPoint3;
 class TESFile;
-class TESForm;
 struct FORM;
 struct TESBoundObject;
 

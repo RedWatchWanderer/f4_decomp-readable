@@ -1,5 +1,6 @@
 // Functions of game/interface/hud/HUDCriticalMeter in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPointer.h"
 
 // @f4 0x140a233f0
 namespace ns_HUDCriticalMeter_SetPercent {
@@ -140,13 +141,6 @@ public:
     unsigned char pad_0d54[0xe10 - 0xd54];
 };
 
-// src: PC_PDB_2019 template class NiPointer<T> (one pointer at 0x0)
-template<class T> class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 extern NiPointer<PlayerCharacter> pPlayer;
 

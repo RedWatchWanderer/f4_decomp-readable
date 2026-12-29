@@ -9,6 +9,7 @@
 #include <new>
 #include "BSTArray_inst.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/ArrayEqualFunctor.h"
 
 // @f4 0x14004a8d0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -66,12 +67,6 @@ struct BSTTuple
     T2 second;
 };
 
-// Q14: stand-ins for the engine's inline array search (first index of a value, or all bits set)
-template <class T, class V>
-struct ArrayEqualFunctor
-{
-    bool operator()(const T& arItem, const V& arValue) const { return arItem == arValue; }
-};
 
 template <class T, class F, class V>
 unsigned int Find(const BSScrapArray<T>& arArray, const V& arValue, unsigned int auiStartIndex, const F& arFunctor)

@@ -10,6 +10,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "BSFixedString.h"
+#include "shared/ScriptVirtualMachine.h"
 
 // @f4 0x1413a0200
 namespace ns_BSScript_TypeTraits_BGSKeyword_GetFromStackFrame_BGSActorBindings {
@@ -6573,7 +6574,6 @@ bool BSScript::NativeFunction3<Actor, void, bool, bool, bool>::MarshallAndDispat
 
 // @f4 0x1413a3830
 namespace ns_BSScript_NativeFunction4_MarshallAndDispatch_Actor_BSFixedString {
-struct BSFixedString { const char* data; };
 
 struct Variable {
     uint64_t type;
@@ -7222,7 +7222,6 @@ public:
     volatile long referenceCount;
 };
 
-class ScriptVirtualMachine;
 
 union ScriptTypeInfo {
     uintptr_t value;

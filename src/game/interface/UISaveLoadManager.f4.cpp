@@ -7,6 +7,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include "BSFixedString.h"
+#include "NiPointer.h"
 
 // @f4 0x1412bc300
 namespace ns_UISaveLoadManager_StartSaveLoadListLoading {
@@ -438,23 +439,6 @@ class NiTexture : public NiRefObject
 {
 };
 
-// src: PC_PDB_2019 0x140cdaaa0 (class template NiPointer); src: PDB 1.10.155 (its member)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-
-protected:
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 0x140cdaa90 (class BGSSaveLoadFileEntry and the members the function calls); src: PDB 1.10.155 (the
 // members it reads, QVersion, GetPlayerLevelProgress and IsLoaded)

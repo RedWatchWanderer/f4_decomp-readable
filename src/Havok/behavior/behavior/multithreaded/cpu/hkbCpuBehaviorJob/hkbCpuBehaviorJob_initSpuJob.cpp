@@ -3,6 +3,7 @@
 #include "hkbContext.h"
 #include "hkbGeneratorOutput.h"
 #include <new.h>
+#include "shared/hkbVariableBounds.h"
 
 #define HK_NULL 0
 
@@ -13,13 +14,11 @@ class hkbAnimationBindingSet;
 class hkbCharacterData;
 class hkbCharacterSetup;
 class hkbGenerator;
-class hkbGeneratorOutput;
 class hkbBehaviorGraphData;
 class hkbNode;
 class hkbProjectData;
 class hkbStateMachine;
 class hkbSymbolIdMap;
-class hkbVariableBounds;
 class hkbVariableInfo;
 class hkbVariableValueSet;
 struct hkbNodeChildInfo;

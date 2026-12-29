@@ -3,6 +3,9 @@
 #include "MemoryManager.h"
 #include <new>
 #include <intrin.h>
+#include "NiPoint3.h"
+#include "shared/NiColorA.h"
+#include "NiPoint2.h"
 
 // @f4 0x141bc9f50
 namespace ns_NiTriShape_ctor_ushort_NiColorA_NiPoint2 {
@@ -26,9 +29,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return MemoryManager_Instance_cbuffer;
 }
 
-class NiPoint3;
-class NiColorA;
-class NiPoint2;
 
 class NiGeometryData
 {

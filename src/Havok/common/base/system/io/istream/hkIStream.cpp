@@ -621,74 +621,7 @@ namespace ns_hkIstream_setStreamReader {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void __first_virtual_table_function__();
-    virtual const void* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
 
-    hkUint16 getMemorySizeAndFlags() const { return static_cast<hkUint16>(m_memSizeAndRefCount >> 16); }
-
-    // The low 16 bits are the reference count; objects without a memory size are not counted.
-    // (Havok declares these HK_FORCE_INLINE.)
-    __forceinline void addReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            hkUint32 oldValue;
-            hkUint32 newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue + 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
-                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
-        }
-    }
-
-    __forceinline void removeReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            hkUint32 oldValue;
-            hkUint32 newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
-                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
-            if ((newValue & 0xffff) == 0)
-            {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    mutable hkUint32 m_memSizeAndRefCount;
-};
-
-template<typename T>
-class hkRefPtr
-{
-public:
-    __forceinline void operator=(T* e)
-    {
-        if (e)
-        {
-            e->addReference();
-        }
-        if (m_pntr)
-        {
-            m_pntr->removeReference();
-        }
-        m_pntr = e;
-    }
-
-    T* m_pntr;
-};
 
 class hkStreamReader : public hkReferencedObject
 {
@@ -979,38 +912,7 @@ void readInteger_unsigned_int64(Object* object, int64_t* result)
 
 // @f4 0x1417ca2e0
 namespace ns_hkRefPtr_hkStreamReader_dtor {
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() throw() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void deleteThisReferencedObject();   // 0x18
-
-    void removeReference()
-    {
-        if (m_memSizeAndFlags)
-        {
-            long expected;
-            long updated;
-            do
-            {
-                expected = *(long*)&m_referenceCount;
-                updated = (((expected - 1) ^ expected) & 0xffff) ^ expected;
-            } while (_InterlockedCompareExchange((long*)&m_referenceCount, updated, expected) != expected);
-            if ((updated & 0xffff) == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    uint16_t m_referenceCount;
-    uint16_t m_memSizeAndFlags;
-};
 
 class hkStreamReader : public hkReferencedObject
 {
@@ -1115,52 +1017,7 @@ void hkIstream_operator_delete(GameObject* object, uint64_t index)
 
 // @f4 0x1417ca3f0
 namespace ns_hkRefPtr_hkStreamReader_operator_assign_hkIStream {
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() throw() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void deleteThisReferencedObject();   // 0x18
-
-    void addReference()
-    {
-        if (m_memSizeAndFlags)
-        {
-            long expected;
-            long updated;
-            do
-            {
-                expected = *(long*)&m_referenceCount;
-                updated = (((expected + 1) ^ expected) & 0xffff) ^ expected;
-            } while (_InterlockedCompareExchange((long*)&m_referenceCount, updated, expected) != expected);
-        }
-    }
-
-    void removeReference()
-    {
-        if (m_memSizeAndFlags)
-        {
-            long expected;
-            long updated;
-            do
-            {
-                expected = *(long*)&m_referenceCount;
-                updated = (((expected - 1) ^ expected) & 0xffff) ^ expected;
-            } while (_InterlockedCompareExchange((long*)&m_referenceCount, updated, expected) != expected);
-            if ((updated & 0xffff) == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    uint16_t m_referenceCount;
-    uint16_t m_memSizeAndFlags;
-};
 
 class hkStreamReader : public hkReferencedObject
 {
@@ -1190,35 +1047,6 @@ template void hkRefPtr<hkStreamReader>::operator=(hkStreamReader* e);
 
 // @f4 0x1417ca480
 namespace ns_hkRefPtr_hkStreamReader_operator_assign_hkRefNew {
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void pad1();
-    virtual void pad2();
-    virtual void deleteThisReferencedObject() const;
-
-    union {
-        struct {
-            short m_referenceCount;
-            unsigned short m_memSizeAndFlags;
-        };
-        long m_memSizeAndRefCount;
-    };
-
-    void removeReference() {
-        if (m_memSizeAndFlags != 0) {
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = m_memSizeAndRefCount;
-                newVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xFFFF);
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newVal, oldVal) != oldVal);
-            if ((newVal & 0xFFFF) == 0) {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-};
 
 class hkStreamReader : public hkReferencedObject {};
 
@@ -1253,15 +1081,6 @@ namespace ns_hkIstream_scalar_deleting_dtor {
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 class hkMemoryRouter
 {
@@ -1280,11 +1099,6 @@ inline hkMemoryRouter& hkMemoryRouter::getInstance()
     return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
 }
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {

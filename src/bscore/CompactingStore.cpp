@@ -22,6 +22,8 @@
 #include "shared/PoolBlock.h"
 #include "shared/QueueNode.h"
 #include "shared/TwoPointers.h"
+#include "shared/RefCounted.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x141b16bb0
 namespace ns_CompactingStore_HandleType_Access {
@@ -141,11 +143,6 @@ void CompactingStore_Accessor_dtor(const Holder* holder)
 
 // @f4 0x141b16d00
 namespace ns_CompactingStore_Accessor_operator_assign {
-struct RefCounted
-{
-    uint8_t unknown000[8];
-    long refCount;
-};
 
 struct Object
 {
@@ -661,12 +658,6 @@ int CompactingStore_Store_BeginBatchDeallocate(Owner* owner, void* target, uint8
 
 // @f4 0x141b17760
 namespace ns_CompactingStore_Store_FlushBatchDeallocates {
-class BSNonReentrantSpinLock
-{
-public:
-    uint32_t lock;
-    uint32_t unk04;
-};
 
 namespace CompactingStore
 {
@@ -1094,10 +1085,6 @@ namespace ns_CompactingStore_Store_QSizePinned {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-// BSNonReentrantSpinLock  src: PDB 1.10.155
-struct BSNonReentrantSpinLock {
-    unsigned int uiLock;
-};
 
 // CompactingStore::Store  src: PDB 1.10.155
 struct CompactingStoreStore {
@@ -2470,13 +2457,7 @@ bool Heap::CompactingStore_Store_QNextBlockIsValid(Block* block)
 
 // @f4 0x141b19420
 namespace ns_CompactingStore_Store_ValidateBlocks {
-struct IMemoryStoreBase {
-    uint8_t pad00[8];
-};
 
-struct BSNonReentrantSpinLock {
-    uint8_t pad00[8];
-};
 
 struct CompactingStoreBlockHeader {
     uint64_t size;
@@ -2587,13 +2568,6 @@ void CompactingStore::Store::ValidateBlocks() const
 namespace ns_CompactingStore_BatchDeallocateOperation_ctor {
 // src: PC_PDB_2019 0x141b19570
 
-// Base allocator whose constructor is shared with the other arena types.
-class BSTObjectArenaScrapAllocBase {
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    void* arenaStorage;  // +0x00
-};
 
 class CompactingStore;
 class IMemoryTracker;

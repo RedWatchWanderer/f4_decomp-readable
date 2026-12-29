@@ -23,6 +23,11 @@
 #include "shared/SetEntry.h"
 #include "shared/SetTable.h"
 #include "BSFixedString.h"
+#include "shared/BSInputEventUser.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140b3bab0
 namespace ns_LooksMenu_lambda_3763db3e_ctor {
@@ -314,15 +319,6 @@ public:
     HANDLED_RESULT eHandled;
 };
 
-// src: PDB 1.10.155
-class BSInputEventUser
-{
-public:
-    virtual ~BSInputEventUser();
-    virtual bool ShouldHandleEvent(const InputEvent *apEvent);
-
-    bool InputEventHandlingEnabled;
-};
 
 // src: PC_PDB_2019 0x140b3be60
 class LooksInputRepeatHandler : public BSInputEventUser
@@ -485,7 +481,6 @@ skip:
 
 // @f4 0x140b3c280
 namespace ns_LooksInputRepeatHandler_SetBumpersRepeat {
-class BSFixedString;
 
 extern "C" void BSFixedString_ctor_char(BSFixedString* str, const char* text);
 extern "C" void atexit_atonexit(void (*function)());
@@ -914,13 +909,8 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& crc, uint32_t value, uint32_t seed);
 }
 
-struct BSTScatterTableDefaultKVStorage;
 template <class K>
 struct BSTScatterTableDefaultHashPolicy;
-template <class K, class V, class Storage>
-struct BSTScatterTableEntry;
-template <class Entry>
-struct BSTScatterTableHeapAllocator;
 template <class K, class V, class Storage, class Hash, class Allocator, unsigned MinimumBits>
 struct BSTScatterTableTraits;
 
@@ -1715,19 +1705,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A head part.  src: RTTI
 class BGSHeadPart {

@@ -5,6 +5,8 @@
 #include "TESObjectREFR.h"
 #include <string.h>
 #include <utility>
+#include "shared/HandleManager.h"
+#include "shared/BSPointerHandleManagerInterface.h"
 
 namespace BSScript {
 static __forceinline void PostError(IVirtualMachine *vm, const char *text,
@@ -43,10 +45,8 @@ public:
   T *ptr;
   NiPointer() : ptr(0) {}
 };
-class HandleManager;
 extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const RefHandle &aHandle,
                           NiPointer<TESObjectREFR> &spSmartPointerOut);
-template <class T, class Manager> class BSPointerHandleManagerInterface;
 template <class Interface>
 class BSPointerHandleSmartPointer : public NiPointer<TESObjectREFR> {
 public:

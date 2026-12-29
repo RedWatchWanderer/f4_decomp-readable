@@ -18,6 +18,13 @@
 #include <stddef.h>
 #include "shared/IOTask.h"
 #include "BSFixedString.h"
+#include "TESObjectREFR.h"
+#include "TESForm.h"
+#include "BSHandleRefObject.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/TESDataHandler.h"
+#include "shared/ProcessLists.h"
 
 // @f4 0x1400f4420
 namespace ns_AddCellGrassTask_CreateGrassLoadTaskForCell {
@@ -241,19 +248,6 @@ void TES::InitializeWater()
 // @f4 0x1400f6fc0
 namespace ns_TES_ClearTransitionCells {
 
-template <class T>
-struct BSAutoLockWriteLockPolicy
-{
-    static void Lock(T& arLock)
-    {
-        arLock.LockForWrite();
-    }
-
-    static void Unlock(T& arLock)
-    {
-        arLock.UnlockWrite();
-    }
-};
 
 class BaseExtraList
 {
@@ -1797,7 +1791,6 @@ struct TESInteriorState {
 
 extern TESInteriorState* tes_2;
 
-class TESObjectREFR;
 
 namespace {
 // Collects the references of the loaded cells for the save.
@@ -2031,25 +2024,6 @@ public:
     uint8_t pad40[0x20];
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* apRhs) {
-        T* pOld = pObject;
-        if (pOld != apRhs) {
-            if (apRhs)
-                apRhs->IncRefCount();
-            pObject = apRhs;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
-
-    T* pObject;
-};
 
 struct BSTSmartPointerGamebryoRefCount {
     template <class T> static void Release(T* apObject) { apObject->DecRefCount(); }
@@ -2684,22 +2658,6 @@ void TES::InitSDM()
 
 // @f4 0x1400ff970
 namespace ns_TES_ReloadGridCells {
-// An array position.
-template <class T> class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-    BSTArrayIterator(const BSTArrayIterator& arOther) : pCurrent(arOther.pCurrent) {}
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-
-    T* pCurrent;
-};
 
 // src: PC_PDB_2019 (BSTArray)
 template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase
@@ -2971,8 +2929,6 @@ public:
     char formHeader[20];
     unsigned formID;
 };
-class TESDataHandler;
-class ProcessLists;
 class BGSSaveLoadGame {
 public:
     char loadState[0x360];
@@ -3127,7 +3083,6 @@ void TES::GridArrayLoad()
 
 // @f4 0x140101000
 namespace ns_SetCullCellMarkers {
-struct TESObjectREFR;
 struct NiAVObject;
 
 // One element of a cell's reference array: an intrusive object pointer.
@@ -3562,46 +3517,6 @@ struct Unknown_Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-// A placed object.  src: PC_PDB_2019 TESObjectREFR (usRefScale at 0x108, eModelState at 0x10a)
-class TESObjectREFR {
-public:
-    void* vtable;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    void* unk60;
-    void* unk68;
-    void* unk70;
-    void* unk78;
-    void* unk80;
-    void* unk88;
-    void* unk90;
-    void* unk98;
-    void* unka0;
-    void* unka8;
-    void* unkb0;
-    void* pParentCell;
-    void* unkc0;
-    void* unkc8;
-    void* unkd0;
-    void* unkd8;
-    void* pObjectReference;
-    void* unke8;
-    void* unkf0;
-    void* unkf8;
-    void* unk100;
-    uint16_t usRefScale;
-    uint8_t eModelState;
-    bool bPredestroyed;
-};
 
 // A BSTArray<TESObjectREFR*> on the heap allocator.
 class Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -3928,7 +3843,6 @@ uint32_t TESObjectCELL::ForEachReference(const LocalSetCullMarkersMultiBoundFunc
 
 // @f4 0x1401043f0
 namespace ns_TESObjectCELL_ForEachReference_lambda_563a471e {
-class TESObjectREFR;
 
 template <class T>
 class NiPointer {
@@ -3967,7 +3881,6 @@ uint32_t TESObjectCELL_ForEachReference_lambda_563a471e(LocalTESObjectCELL* a_ce
 namespace ns_FilterReferencesOfBaseObject_CollectReferences_operator_call {
 
 class ScrapHeap;
-class TESForm;
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
 class BSScrapArrayAllocator {
@@ -3995,22 +3908,6 @@ enum ForEachResult {
 };
 }
 
-// The reference-counted part of a reference.  src: PC_PDB_2019 BSHandleRefObject (base NiRefObject)
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 // A placed object.  src: PC_PDB_2019 TESObjectREFR (BSHandleRefObject at 0x20, data.pObjectReference at 0xe0)
 class TESObjectREFR {
@@ -4253,7 +4150,6 @@ inline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-class Setting;
 
 // Collection of settings read from a file.
 template <class T>
@@ -4329,11 +4225,6 @@ public:
     void* data;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 struct BSTSmartPointerIntrusiveRefCount {
     template <class T>

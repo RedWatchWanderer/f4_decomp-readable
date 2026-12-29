@@ -15,6 +15,11 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include <new>
+#include "shared/BSIntToType.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTScatterTableBase.h"
+#include "shared/IOTask.h"
 
 // The audio manager's message pump: handles one queued sound message (51 kinds) on the audio thread and reports whether it
 // was processed, has to be queued again, or stops the thread.
@@ -61,7 +66,6 @@ public:
     uint32_t iOldMemContext;
 };
 
-template <int N> struct BSIntToType {};
 
 namespace BSCRC32
 {
@@ -177,7 +181,6 @@ public:
 
 extern unsigned int BSTScatterTableKernel_deadbeef_BSISoundCategoryUtils;   // the scatter tables' end-of-chain marker
 
-struct BSTScatterTableDefaultKVStorage {};
 
 template <class K> struct BSTScatterTableDefaultHashPolicy
 {
@@ -207,7 +210,6 @@ template <class K, class V, class Storage> struct BSTScatterTableEntry : public 
     BSTScatterTableEntry* pNext;
 };
 
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 template <class K, class V, class Storage, class HashPolicy, class Allocator, unsigned int MinSize> struct BSTScatterTableTraits {};
 
 template <class Traits> class BSTScatterTableKernel;
@@ -362,7 +364,6 @@ bool BSTScatterTableKernel<BSTScatterTableTraits<K, V, BSTScatterTableDefaultKVS
     return bset;
 }
 
-template <class Traits> class BSTScatterTableBase;
 
 template <class K, class V> class BSTScatterTableBase<BSTScatterTableTraits<K, V, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<K>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > : public BSTScatterTableKernel<BSTScatterTableTraits<K, V, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<K>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> >
 {
@@ -836,7 +837,6 @@ public:
     BSAudioListener* pListener;   // 0x8
 };
 
-class IOTask;
 class AudioLoadForPlaybackTask
 {
 public:

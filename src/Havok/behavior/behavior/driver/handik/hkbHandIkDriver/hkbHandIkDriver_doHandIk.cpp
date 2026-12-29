@@ -3,6 +3,7 @@
 #include "hkbGeneratorOutput.h"
 #include <intrin.h>
 #include "stddef.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
 
 class hkMonitorStream;
 extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
@@ -97,7 +98,6 @@ public:
     ~PoseBuffer() { hkDeallocateStack(data,size); }
 };
 
-class hkbGeneratorPartitionInfo;
 struct hkbHandIkControlData;
 
 struct hkbGeneratorOutput::Tracks

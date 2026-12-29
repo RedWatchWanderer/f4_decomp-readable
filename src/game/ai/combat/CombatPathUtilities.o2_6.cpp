@@ -9,6 +9,8 @@
 #include "shared/HandleRefObject.h"
 #include "shared/IPathBuilderFactoryBase.h"
 #include "shared/StaticObject.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/CombatObjectBase.h"
 
 // @f4 0x14123abd0
 namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath {
@@ -2203,8 +2205,6 @@ void atexit_autoRegisterCombatPathMovementMessageTeleportEvent()
 
 // @f4 0x142bedb40
 namespace ns_atexit_autoRegisterCombatPathingRequestFollowActor {
-class BSPathingRequest;
-class CombatObjectBase;
 
 // Creates objects of one kind for a factory.
 template <class T>
@@ -2235,8 +2235,6 @@ void atexit_autoRegisterCombatPathingRequestFollowActor()
 
 // @f4 0x142bedb80
 namespace ns_atexit_autoRegisterCombatPathingRequestRetreat {
-class BSPathingRequest;
-class CombatObjectBase;
 
 // Creates objects of one kind for a factory.
 template <class T>
@@ -2293,7 +2291,6 @@ void atexit_registerCombatFollowTargetPathController()
 
 // @f4 0x142bedc20
 namespace ns_atexit_registerCombatPath_Flight_Actor {
-class CombatObjectBase;
 
 // Creates objects of one kind for a factory.
 template <class T>

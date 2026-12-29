@@ -6,6 +6,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include <cstddef>
+#include "hknpCollisionTypes.h"
 
 // @f4 0x14177e5f0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -20,10 +21,6 @@ namespace ns_hknpContactImpulseEventCreator_manifoldDestroyedCallback {
 struct hknpBodyIdBaseDiscriminant;
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant> hknpBodyIdBase;
 
-struct hknpBodyId : public hknpBodyIdBase
-{
-    hknpBodyId() {}
-};
 
 class LocalHkCommand
 {
@@ -97,18 +94,8 @@ public:
     LocalHkBlockStreamCommandWriter* m_commandWriter;     // 3a0
 };
 
-class hknpModifierSharedData;
 
-struct hknpBody
-{
-    uint8_t unk00[0x60];
-    hknpBodyId m_id;   // 60
-};
 
-struct hknpCdBodyBase
-{
-    const hknpBody* m_body;   // 00
-};
 
 struct hknpManifoldCollisionCache
 {
@@ -123,13 +110,6 @@ struct hknpManifoldCollisionCache
     hkUint8 m_impulseEventFlags;   // 23
 };
 
-struct hknpCollisionCacheDestructReason
-{
-    enum Enum
-    {
-        UNKNOWN = 0
-    };
-};
 
 // src: RTTI
 class hknpContactImpulseEventCreator
@@ -169,13 +149,6 @@ void hknpContactImpulseEventCreator::manifoldDestroyedCallback(const hknpSimulat
 namespace ns_hknpContactImpulseEventCreator_postContactSolve {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hknpBodyId
-{
-    hknpBodyId() {}
-    hknpBodyId(const hknpBodyId& other) : m_serialAndIndex(other.m_serialAndIndex) {}
-    void operator=(const hknpBodyId& other) { m_serialAndIndex = other.m_serialAndIndex; }
-    hkUint32 m_serialAndIndex;
-};
 
 struct hknpContactJacobian;
 

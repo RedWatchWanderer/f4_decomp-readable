@@ -3,6 +3,7 @@
 #include "TESObjectREFR.h"
 #include "Actor.h"
 #include "BSFixedString.h"
+#include "shared/HandleManager.h"
 
 namespace BSContainer
 {
@@ -17,7 +18,6 @@ class BGSScene;
 class BGSSceneAction;
 class TESQuest;
 class BGSBaseAlias;
-class HandleManager;
 
 enum SCENE_ACTOR_FLAG
 {

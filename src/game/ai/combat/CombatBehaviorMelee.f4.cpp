@@ -25,6 +25,22 @@
 #include "shared/CombatBehaviorContextBase.h"
 #include "shared/CombatBehaviorStackFrame.h"
 #include "shared/CombatState.h"
+#include "shared/CombatBehaviorStaticBlackboardBase.h"
+#include "shared/CombatStaticBlackboardMemberArray.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/CombatStaticBlackboard.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "NiPointer.h"
+#include "shared/BGSObjectInstance.h"
+#include "BSFixedString.h"
+#include "shared/HandleManager.h"
+#include "shared/CombatBlackboardMemberBase.h"
+#include "shared/CombatBlackboardKey.h"
+#include "IMovementState.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/CombatBehaviorStack.h"
+#include "Actor.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1411649e0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -516,7 +532,6 @@ CombatBehaviorContextMelee::CombatBehaviorContextMelee(const CombatInventoryItem
 namespace ns_CombatBehaviorContextMelee_StartChargeAttack {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class TESObjectREFR;
 class BGSAction;
 
 class BSFixedString
@@ -530,20 +545,7 @@ public:
 	const char* pData;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	operator T*() const { return m_pObject; }
-	T* operator->() const { return m_pObject; }
-	T* m_pObject;
-};
 
-class BGSEquipIndex
-{
-public:
-	uint32_t uiIndex;
-};
 
 class ActionInput
 {
@@ -636,9 +638,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {
 };
 
-class TESObjectREFR
-{
-};
 
 class BGSAttackData
 {
@@ -732,15 +731,8 @@ extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurren
 extern const float fCombatAttackCheckTargetRangeDistance_uValue_str;
 extern const float fCombatAttackStrikeAngleMult_uValue_str;
 
-class TESForm;
 class TBO_InstanceData;
 
-class BGSObjectInstance
-{
-public:
-	TESForm* pObject;
-	TBO_InstanceData* pInstanceData;
-};
 
 template <class T>
 class BSTHeapArray
@@ -1050,7 +1042,6 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 {
 };
 
-class BSFixedString;
 class CombatDelegateBase;
 class CombatBehaviorTree;
 class CombatEventSource
@@ -1176,12 +1167,6 @@ public:
 
 class TESForm;
 class TBO_InstanceData;
-class BGSObjectInstance
-{
-public:
-    TESForm* pObject;              // name inferred
-    TBO_InstanceData* pInstanceData;  // name inferred
-};
 
 class CombatMeleeAimController;
 class CombatAttackData;
@@ -1231,51 +1216,10 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    long m_uiRefCount;
-};
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        long lCount = _InterlockedDecrement(&m_uiRefCount);
-        if ((lCount & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = nullptr) : m_pObject(pObject) {}
-    ~NiPointer() {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
 
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    void* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-};
 
 class Actor : public TESObjectREFR {
 public:
@@ -1283,7 +1227,6 @@ public:
     void ForceRepath();
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -1326,17 +1269,7 @@ public:
     T* pPtr;
 };
 
-class CombatBlackboardMemberBase {
-public:
-    CombatBlackboardMemberBase(const char* apName);
-    virtual ~CombatBlackboardMemberBase();
 
-    void* pUnknown08;
-};
-
-template <class T>
-class CombatBlackboardKey : public CombatBlackboardMemberBase {
-};
 
 class CombatBlackboard {
 public:
@@ -1500,11 +1433,6 @@ inline CombatController* CombatBehaviorController::GetCurrentCombatController()
 
 class BGSAttackData;
 
-class AITimer {
-public:
-    float fStartTime;
-    float fDuration;
-};
 
 class CombatAttackData {
 public:
@@ -1674,7 +1602,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(
@@ -1781,7 +1708,6 @@ void CombatBehaviorContextMelee::GatherAttackData() {
 
 // @f4 0x141166da0
 namespace ns_CombatBehaviorAttack_Enter {
-class HandleManager;
 class TESObjectWEAP;
 
 class BSHandleRefObject : public NiRefObject
@@ -1800,12 +1726,6 @@ class TESObjectREFR : public TESForm
 {
 };
 
-class BGSEquipIndex
-{
-public:
-	BGSEquipIndex& operator=(const BGSEquipIndex& a) { uiIndex = a.uiIndex; return *this; }
-	uint32_t uiIndex;
-};
 
 enum ATTACK_STATE_ENUM
 {
@@ -1819,30 +1739,6 @@ public:
 	void SetAttackState(BGSEquipIndex aEquipIndex, ATTACK_STATE_ENUM aeState);
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer(T* apObject = 0) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-	~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-	NiPointer& operator=(T* apObject)
-	{
-		if (m_pObject != apObject)
-		{
-			if (apObject)
-				apObject->IncRefCount();
-			T* pOld = m_pObject;
-			m_pObject = apObject;
-			if (pOld)
-				pOld->DecRefCount();
-		}
-		return *this;
-	}
-	operator T*() const { return m_pObject; }
-	T* operator->() const { return m_pObject; }
-
-	T* m_pObject;
-};
 
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
 class BSUntypedPointerHandle
@@ -2112,7 +2008,6 @@ void CombatBehaviorAttack::Enter()
 
 // @f4 0x141167020
 namespace ns_CombatBehaviorAttack_Update {
-class HandleManager;
 class TESObjectWEAP;
 
 class BSHandleRefObject : public NiRefObject
@@ -2131,12 +2026,6 @@ class TESObjectREFR : public TESForm
 {
 };
 
-class BGSEquipIndex
-{
-public:
-	BGSEquipIndex& operator=(const BGSEquipIndex& a) { uiIndex = a.uiIndex; return *this; }
-	uint32_t uiIndex;
-};
 
 enum ATTACK_STATE_ENUM
 {
@@ -2156,30 +2045,6 @@ public:
 	uint32_t uiPad130b : 4;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer(T* apObject = 0) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-	~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-	NiPointer& operator=(T* apObject)
-	{
-		if (m_pObject != apObject)
-		{
-			if (apObject)
-				apObject->IncRefCount();
-			T* pOld = m_pObject;
-			m_pObject = apObject;
-			if (pOld)
-				pOld->DecRefCount();
-		}
-		return *this;
-	}
-	operator T*() const { return m_pObject; }
-	T* operator->() const { return m_pObject; }
-
-	T* m_pObject;
-};
 
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
 class BSUntypedPointerHandle
@@ -2469,93 +2334,12 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        long lCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long m_uiRefCount;
-};
-
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        long lCount = _InterlockedDecrement(&m_uiRefCount);
-        if ((lCount & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
-
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = nullptr) : m_pObject(pObject) {}
-    ~NiPointer() {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    void* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-public:
-    void* pUnknown030;
-    void* pUnknown038;
-    void* pUnknown040;
-    void* pUnknown048;
-    void* pUnknown050;
-    void* pUnknown058;
-    void* pUnknown060;
-    void* pUnknown068;
-    void* pUnknown070;
-    void* pUnknown078;
-    void* pUnknown080;
-    void* pUnknown088;
-    void* pUnknown090;
-    void* pUnknown098;
-    void* pUnknown0A0;
-    void* pUnknown0A8;
-    void* pUnknown0B0;
-    void* pUnknown0B8;
-    void* pUnknown0C0;
-    void* pUnknown0C8;
-    void* pUnknown0D0;
-    void* pUnknown0D8;
-    void* pUnknown0E0;
-    void* pUnknown0E8;
-    void* pUnknown0F0;
-    void* pUnknown0F8;
-    void* pUnknown100;
-    void* pUnknown108;
-};
 
 
-class IMovementState {
-public:
-    virtual ~IMovementState();
-};
+
+
+
+
 
 class ActorState : public IMovementState {
 public:
@@ -2569,7 +2353,6 @@ public:
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState {
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -2613,7 +2396,6 @@ public:
     T* pPtr;
 };
 
-class CombatState;
 
 class CombatController {
 public:
@@ -2785,11 +2567,6 @@ public:
     static bool Execute(Actor* apActor, ANIM aeAnim, ActionInput::Data aData);
 };
 
-class AITimer {
-public:
-    float fStartTime;
-    float fDuration;
-};
 
 template <class T>
 class CombatBehaviorContextAction {
@@ -2819,16 +2596,6 @@ void CombatBehaviorAttack::Exit()
 namespace ns_CombatBehaviorAttack_ProcessEvent {
 class HandleManager;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 // Only the members this function needs. No virtual function of TESForm is called here.
 struct TESFileContainer
@@ -3011,7 +2778,6 @@ struct BSTScatterTableEntry : BSTScatterTableDefaultKVStorage<Key, Value>
 };
 
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 // Scatter table field names are guesses from their use here; offsets are the real ones.
 template <class Key, class Value>
@@ -3036,7 +2802,6 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 {
 };
 
-class BSFixedString;
 class CombatDelegateBase;
 class CombatBehaviorTree;
 class CombatEventSource
@@ -3047,10 +2812,6 @@ class CombatEventSource
 };
 
 enum COMBAT_STANCE : int;
-struct AITimer
-{
-    float fStartTime, fDuration; // names inferred
-};
 
 class CombatController : public CombatEventSource
 {
@@ -3100,13 +2861,6 @@ public:
     CombatController* pCombatController;
 };
 
-class CombatBehaviorStack
-{
-public:
-    char* pBuffer;  // name inferred
-    unsigned uiCapacity;  // name inferred from buffer growth
-    unsigned uiUsed;  // name inferred from stack allocation
-};
 
 template <class T, class U>
 struct BSTTuple
@@ -3304,7 +3058,6 @@ void CombatBehaviorAttack::LoadGame(BGSLoadFormBuffer* apBuffer)
 
 // @f4 0x141167760
 namespace ns_CombatBehaviorSpecialAttack_Enter {
-class HandleManager;
 class TESObjectWEAP;
 
 class BSHandleRefObject : public NiRefObject
@@ -3342,30 +3095,6 @@ public:
 	void SetAttackState(BGSEquipIndex aEquipIndex, ATTACK_STATE_ENUM aeState);
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer(T* apObject = 0) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-	~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-	NiPointer& operator=(T* apObject)
-	{
-		if (m_pObject != apObject)
-		{
-			if (apObject)
-				apObject->IncRefCount();
-			T* pOld = m_pObject;
-			m_pObject = apObject;
-			if (pOld)
-				pOld->DecRefCount();
-		}
-		return *this;
-	}
-	operator T*() const { return m_pObject; }
-	T* operator->() const { return m_pObject; }
-
-	T* m_pObject;
-};
 
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
 class BSUntypedPointerHandle
@@ -3933,7 +3662,6 @@ public:
 template <class T, int N>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * N> > {};
 
-class BSFixedString;
 class CombatDelegateBase;
 class CombatBehaviorTree;
 class CombatEventSource
@@ -4218,7 +3946,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(
@@ -4397,22 +4124,13 @@ public:
 };
 
 // src: modding community (Buffout 4 PDB)
-class CombatBehaviorContextBase;
 // src: RTTI (class key)
 class CombatBehaviorContextMelee;
 
 // src: modding community (Buffout 4 PDB)
-template <class Context, class Base>
-class CombatBehaviorStaticBlackboardBase;
 
 typedef CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMelee, CombatBehaviorContextBase> ContextBlackboard;
 
-// A singleton made on first use.  src: modding community (Buffout 4 PDB)
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T* QInstance();
-};
 
 // The singleton holding the context's blackboard layout.  src: modding community (Buffout 4 PDB)
 template <>
@@ -4458,9 +4176,6 @@ CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorConte
 
 // @f4 0x14116adf0
 namespace ns_CombatHandlePtrProxy_Actor_operator_cast_Actor_CombatBehaviorMelee {
-// src: RTTI (Actor)
-class Actor : public TESObjectREFR {
-};
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<Actor>)
 template <class T>
@@ -4501,10 +4216,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -4517,9 +4228,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -4654,22 +4362,13 @@ public:
 };
 
 // src: modding community (Buffout 4 PDB)
-class CombatBehaviorContextBase;
 // src: RTTI (class key)
 class CombatBehaviorContextMelee;
 
 // src: modding community (Buffout 4 PDB)
-template <class Context, class Base>
-class CombatBehaviorStaticBlackboardBase;
 
 typedef CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMelee, CombatBehaviorContextBase> ContextBlackboard;
 
-// A singleton made on first use.  src: modding community (Buffout 4 PDB)
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T* QInstance();
-};
 
 // The singleton holding the context's blackboard layout.  src: modding community (Buffout 4 PDB)
 template <>
@@ -4751,30 +4450,10 @@ public:
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class CombatBehaviorTreeNode;
 
-template <class DerivedT, class BaseT>
-class CombatBehaviorStaticBlackboardBase {};
 
-template <class T>
-class CombatStaticBlackboardMemberArray {
-public:
-    uint64_t aBase[3];
-    uint32_t uiDataSize;
-};
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
-template <class T>
-class CombatStaticBlackboard {
-public:
-    CombatStaticBlackboard();
-    void LoadGame(BGSLoadGameBuffer* apBuffer);
-};
 
-class BGSSaveGameBuffer;
 class CombatObjectSaveLoadManager;
 class CombatObjectSharedSaveLoadManager;
 

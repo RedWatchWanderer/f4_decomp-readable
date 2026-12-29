@@ -2,25 +2,13 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <new>
+#include "havok_base.h"
 
 // @f4 0x1418733a0
 namespace ns_hkaSkeletonMapper_dtor {
 // src: PC_PDB_2019 0x1418733a0
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual ~hkReferencedObject() {}
-
-private:
-    unsigned int m_referenceCount;
-};
 
 class hkaSkeletonMapperData
 {
@@ -631,14 +619,6 @@ void hkaSkeletonMapper::checkMappingLocalSpace(const hkaSkeletonMapperData& mapp
 
 // @f4 0x1418770c0
 namespace ns_hkArrayUtil_constructWithCopy_hkaSkeleton_Partition {
-class hkStringPtr
-{
-public:
-    hkStringPtr(const hkStringPtr& value);
-
-private:
-    const char* m_stringAndFlag;
-};
 
 class hkaSkeleton
 {

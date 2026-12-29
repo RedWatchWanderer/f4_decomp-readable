@@ -651,7 +651,6 @@ template void* ConcreteFormFactory<BGSEquipSlot, 124>::DeletingDestructor(uint32
 
 // @f4 0x140565db0
 namespace ns_ConcreteFormFactory_BGSEquipSlot_124_Create {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);

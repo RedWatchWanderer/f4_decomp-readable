@@ -10,6 +10,8 @@
 #include "shared/IFormFactory.h"
 #include "shared/InstancePool.h"
 #include "shared/PoolState.h"
+#include "shared/ScrapBuffer.h"
+#include "shared/TESModel.h"
 
 // @f4 0x1404bb220
 namespace ns_BGSMusicType_DoUpdate {
@@ -138,14 +140,6 @@ public:
     int32_t typeStatus;                 // 48 (MUSIC_STATUS)
 };
 
-// src: RTTI (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned char unknown008[0x18];
-};
 
 // src: RTTI (BGSMusicType; BSIMusicType at +0x20)
 class BGSMusicType : public TESForm, public BSIMusicType
@@ -490,13 +484,6 @@ public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
 
-struct ScrapBuffer
-{
-    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, uint32_t alignment);       // constructor: allocates the buffer
-    void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
-
-    char* m_data;
-};
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
@@ -591,14 +578,6 @@ public:
     uint8_t pad18[0x20 - 0x18];
 };
 
-class TESModel
-{
-public:
-    virtual ~TESModel();
-    void TESModel_LoadModelChunk(TESFile* file);                            // loads MODL/MODT
-
-    uint8_t pad08[0x30 - 0x08];
-};
 
 class TESTexture
 {
@@ -627,7 +606,6 @@ public:
 };
 
 
-class BSIMusicTrack;
 
 // stand-in: BSTArray<BSIMusicTrack*> (the template is not in include/ yet)
 class MusicTrackArray : public BSTArrayHeapAllocator, public BSTArrayBase

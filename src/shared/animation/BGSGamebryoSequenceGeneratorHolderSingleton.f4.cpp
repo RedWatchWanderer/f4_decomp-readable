@@ -8,6 +8,9 @@
 #include <new>
 #include <string.h>
 #include <intrin.h>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "BSTEventSource.h"
+#include "shared/BSIRagdollDriver.h"
 
 // @f4 0x14080b090
 namespace ns_BGSGamebryoSequenceGeneratorHolderSingleton_RetrieveEventsFromSequence {
@@ -38,7 +41,6 @@ namespace BSCRC32
 }
 
 // src: PC_PDB_2019
-struct BSTScatterTableDefaultKVStorage;
 
 // src: PC_PDB_2019
 template <class Key>
@@ -192,23 +194,6 @@ namespace BShkbHkxDB
     };
 }
 
-// src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSource
-{
-public:
-    uint64_t unk000;  // 000
-    uint64_t unk008;  // 008
-    uint64_t unk010;  // 010
-    uint64_t unk018;  // 018
-    uint64_t unk020;  // 020
-    uint64_t unk028;  // 028
-    uint64_t unk030;  // 030
-    uint64_t unk038;  // 038
-    uint64_t unk040;  // 040
-    uint64_t unk048;  // 048
-    uint64_t unk050;  // 050
-};
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
@@ -216,12 +201,6 @@ struct BSMovementDataChangedEvent;
 struct BSSubGraphActivationUpdate;
 class BSTransformDeltaEvent;
 
-// src: PC_PDB_2019 (class name)
-class BSIRagdollDriver
-{
-public:
-    uint64_t unk00;  // 00
-};
 
 
 // src: PC_PDB_2019 (class name)

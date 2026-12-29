@@ -23,6 +23,10 @@
 #include "shared/PoolEntry.h"
 #include "shared/PoolOwner.h"
 #include "shared/ScatterTable.h"
+#include "TESForm.h"
+#include "shared/TESCondition.h"
+#include "shared/ConditionCheckParams.h"
+#include "shared/BSStorage.h"
 
 // @f4 0x14059ec90
 namespace ns_BGSScenePhase_lambda_3917b636_operator_call {
@@ -305,7 +309,6 @@ extern "C" void BGSScenePhase_ClearData(Cls* self)
 
 // @f4 0x14059ef90
 namespace ns_BGSScenePhase_Copy {
-class TESForm;
 
 struct SCENE_QUESTSTAGEDATA
 {
@@ -636,20 +639,7 @@ void BGSScenePhase::SetQuestStages(uint16_t ausBeginStage, uint16_t ausEndStage)
 namespace ns_BGSScenePhase_EndPhase {
 // Forward declarations
 
-// TESCondition: pHead at offset 0x00 (from PDB layout) // src: PDB 1.10.155
-struct TESCondition
-{
-    void* pHead;
-};
 
-// ConditionCheckParams — local at [rsp+20h]
-// Frame: 0x90 total, shadow 0x20, locals 0x70
-// pParentQuest (8 bytes) + ConditionCheckParams = 0x70
-// ConditionCheckParams = 0x68 bytes
-struct ConditionCheckParams
-{
-    char pad[0x68];
-};
 
 // BGSScenePhase layout from PDB 1.10.155
 struct BGSScenePhase
@@ -1793,16 +1783,6 @@ uint32_t BSTScatterTableDefaultHashPolicy_BGSScenePhase_Hash(void* unused, const
 
 // @f4 0x1405a07e0
 namespace ns_ScenePhaseResultsCallBack_Load {
-// Storage interface used by the save/load stream. The Read method occupies
-// virtual slot 4 of its vtable. // src: reasoned
-struct BSStorage
-{
-    virtual void Slot0() {}
-    virtual void Slot1() {}
-    virtual void Slot2() {}
-    virtual void Slot3() {}
-    virtual int Read(unsigned int aSize, unsigned char* aBuffer) { return 0; }
-};
 
 // Compact three-byte numeric form ID as stored in the save file. // src: PDB 1.10.155
 struct BGSNumericIDIndex

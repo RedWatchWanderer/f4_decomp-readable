@@ -8,6 +8,7 @@
 #include <new>
 #include <stdint.h>
 #include "shared/OwnerStandIn.h"
+#include "NiAVObject.h"
 
 // @f4 0x1407c5010
 namespace ns_BGSTerrainNode_dtor {
@@ -741,10 +742,6 @@ TerrainNode* TerrainNode::BGSTerrainNode_GetNodeForPoint(const Point2& point, ui
 
 // @f4 0x1407c6860
 namespace ns_BGSTerrainNode_DistToSquareSq {
-struct NiPoint2 {
-    float x;
-    float y;
-};
 
 float BGSTerrainNode_DistToSquareSq(NiPoint2 const& aCenter, float afWidth, NiPoint2 const& aPt)
 {
@@ -777,7 +774,6 @@ float BGSTerrainNode_DistToSquareSq(NiPoint2 const& aCenter, float afWidth, NiPo
 
 // @f4 0x1407c6900
 namespace ns_BGSTerrainNode_SetMapMode {
-class NiAVObject;
 
 namespace BSResource {
     enum ErrorCode : int;
@@ -805,56 +801,6 @@ public:
     bool bAttached;
 };
 
-// src: RTTI. Only the slot this unit calls is named.
-class NiAVObject {
-public:
-    virtual ~NiAVObject();
-    virtual void VirtualFunction01();
-    virtual void VirtualFunction02();
-    virtual void VirtualFunction03();
-    virtual void VirtualFunction04();
-    virtual void VirtualFunction05();
-    virtual void VirtualFunction06();
-    virtual void VirtualFunction07();
-    virtual void VirtualFunction08();
-    virtual void VirtualFunction09();
-    virtual void VirtualFunction10();
-    virtual void VirtualFunction11();
-    virtual void VirtualFunction12();
-    virtual void VirtualFunction13();
-    virtual void VirtualFunction14();
-    virtual void VirtualFunction15();
-    virtual void VirtualFunction16();
-    virtual void VirtualFunction17();
-    virtual void VirtualFunction18();
-    virtual void VirtualFunction19();
-    virtual void VirtualFunction20();
-    virtual void VirtualFunction21();
-    virtual void VirtualFunction22();
-    virtual void VirtualFunction23();
-    virtual void VirtualFunction24();
-    virtual void VirtualFunction25();
-    virtual void VirtualFunction26();
-    virtual void VirtualFunction27();
-    virtual void VirtualFunction28();
-    virtual void VirtualFunction29();
-    virtual void VirtualFunction30();
-    virtual void VirtualFunction31();
-    virtual void VirtualFunction32();
-    virtual void VirtualFunction33();
-    virtual void VirtualFunction34();
-    virtual void VirtualFunction35();
-    virtual void VirtualFunction36();
-    virtual void VirtualFunction37();
-    virtual void VirtualFunction38();
-    virtual void VirtualFunction39();
-    virtual void VirtualFunction40();
-    virtual void VirtualFunction41();
-    virtual void VirtualFunction42();
-    virtual void VirtualFunction43();
-    virtual void VirtualFunction44();
-    virtual void SetAppCulled(bool abCulled);   // slot 45, src: modding community
-};
 
 // src: PC_PDB_2019 (class name)
 class BGSDistantObjectBlock {
@@ -952,19 +898,6 @@ void BGSTerrainNode::SetMapMode()
 
 // @f4 0x1407c6ae0
 namespace ns_BGSTerrainNode_LeaveMapMode {
-class NiAVObject
-{
-public:
-    void SetAppCulled(bool culled) { dispatch->SetAppCulled(this, culled); }
-
-private:
-    struct Dispatch
-    {
-        void (*precedingMethods[45])();
-        void (*SetAppCulled)(NiAVObject*, bool);
-    };
-    const Dispatch* dispatch;
-};
 
 class BGSTerrainChunk
 {
@@ -1118,7 +1051,6 @@ void BGSTerrainNode::LeaveMapMode()
 
 // @f4 0x1407c6c60
 namespace ns_BGSTerrainNode_LoadMapData {
-class NiAVObject;
 
 namespace BSResource {
     enum ErrorCode : int;
@@ -1146,56 +1078,6 @@ public:
     bool bAttached;
 };
 
-// src: RTTI. Only the slot this unit calls is named.
-class NiAVObject {
-public:
-    virtual ~NiAVObject();
-    virtual void VirtualFunction01();
-    virtual void VirtualFunction02();
-    virtual void VirtualFunction03();
-    virtual void VirtualFunction04();
-    virtual void VirtualFunction05();
-    virtual void VirtualFunction06();
-    virtual void VirtualFunction07();
-    virtual void VirtualFunction08();
-    virtual void VirtualFunction09();
-    virtual void VirtualFunction10();
-    virtual void VirtualFunction11();
-    virtual void VirtualFunction12();
-    virtual void VirtualFunction13();
-    virtual void VirtualFunction14();
-    virtual void VirtualFunction15();
-    virtual void VirtualFunction16();
-    virtual void VirtualFunction17();
-    virtual void VirtualFunction18();
-    virtual void VirtualFunction19();
-    virtual void VirtualFunction20();
-    virtual void VirtualFunction21();
-    virtual void VirtualFunction22();
-    virtual void VirtualFunction23();
-    virtual void VirtualFunction24();
-    virtual void VirtualFunction25();
-    virtual void VirtualFunction26();
-    virtual void VirtualFunction27();
-    virtual void VirtualFunction28();
-    virtual void VirtualFunction29();
-    virtual void VirtualFunction30();
-    virtual void VirtualFunction31();
-    virtual void VirtualFunction32();
-    virtual void VirtualFunction33();
-    virtual void VirtualFunction34();
-    virtual void VirtualFunction35();
-    virtual void VirtualFunction36();
-    virtual void VirtualFunction37();
-    virtual void VirtualFunction38();
-    virtual void VirtualFunction39();
-    virtual void VirtualFunction40();
-    virtual void VirtualFunction41();
-    virtual void VirtualFunction42();
-    virtual void VirtualFunction43();
-    virtual void VirtualFunction44();
-    virtual void SetAppCulled(bool abCulled);   // slot 45, src: modding community
-};
 
 // src: PC_PDB_2019 (class name)
 class BGSDistantObjectBlock {

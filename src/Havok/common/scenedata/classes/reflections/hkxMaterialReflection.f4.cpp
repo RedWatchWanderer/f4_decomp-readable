@@ -1,12 +1,12 @@
 // Functions of Havok/common/scenedata/classes/reflections/hkxMaterialReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141a97eb0
 namespace ns_hkxMaterial_ctor {
 // src: PC_PDB_2019 0x141a97eb0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-class hkFinishLoadedObjectFlag { public: int unk00; };
 
 class hkxAttributeHolder
 {
@@ -16,14 +16,6 @@ public:
     uint8_t pad08[0x18];
 };
 
-class hkStringPtr
-{
-public:
-    hkStringPtr(hkFinishLoadedObjectFlag);
-    ~hkStringPtr();
-
-    uint8_t data[0x8];
-};
 
 class hkxMaterial : public hkxAttributeHolder
 {

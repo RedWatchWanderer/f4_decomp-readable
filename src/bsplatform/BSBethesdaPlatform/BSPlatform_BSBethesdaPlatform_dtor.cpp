@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include <map>
 #include <windows.h>
+#include "shared/DynamicMemoryManagementPol.h"
 
 extern char MemoryManager_Instance_cbuffer[];          // cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
@@ -35,7 +36,6 @@ public:
     CRITICAL_SECTION kSection;
 };
 
-struct DynamicMemoryManagementPol {};
 
 // Heap-backed string: the buffer is released with the game heap.
 template <class T, int N, class MemoryPolicy>

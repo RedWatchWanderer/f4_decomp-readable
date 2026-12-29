@@ -19,6 +19,10 @@
 #include "shared/NiRefObj.h"
 #include "shared/SourceStruct.h"
 #include "BSFixedString.h"
+#include "shared/HandleManager.h"
+#include "NiAVObject.h"
+#include "shared/ReferenceEffectController.h"
+#include "NiPointer.h"
 
 // @f4 0x140c7ff10
 namespace ns_ShaderReferenceEffect_lambda_3917b636_operator_call {
@@ -230,7 +234,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -823,13 +826,6 @@ void* TargetOwner::ShaderReferenceEffect_GetAttachRoot()
 
 // @f4 0x140c80fe0
 namespace ns_ShaderReferenceEffect_SaveGame {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 class TESBoundObject : public TESForm
 {
@@ -1171,18 +1167,12 @@ bool ShaderReferenceEffect_GetStackable(const ShaderReferenceEffect*)
 
 // @f4 0x140c81710
 namespace ns_ShaderReferenceEffect_ClearTextureRequests {
-class NiAVObject;
 class NiTexture;
 class NiNode;
 class TESObjectCELL;
-class TESObjectREFR;
 class TESEffectShader;
 class BSEffectShaderData;
-class ReferenceEffectController;
 
-template <class T> class NiPointer {
-    T* object;
-};
 
 namespace BSTextureDB { struct DBTraits; }
 namespace BSModelDB { struct DBTraits; }
@@ -2607,7 +2597,6 @@ ShaderReferenceEffect* ConcreteTempEffectFactory<ShaderReferenceEffect, static_c
 
 // @f4 0x140c82ae0
 namespace ns_BSTArray_DestructItems_NiTexture {
-template<class T> class NiPointer;
 class NiTexture;
 namespace BSTextureDB { struct DBTraits; }
 namespace BSResource {
@@ -2745,7 +2734,6 @@ namespace ns_BSTArray_Remove_RHandleType {
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void *apEntry);
 extern void BSResource_EntryQueue_Push_NiTexture(void *self, void *apEntry);
 
-template<class T> class NiPointer;
 class NiTexture;
 namespace BSTextureDB { struct DBTraits; }
 namespace BSResource {

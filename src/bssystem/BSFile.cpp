@@ -8,15 +8,16 @@
 #include <wchar.h>
 #include <stdlib.h>
 #include "shared/BSSystemFile.h"
+#include "shared/CriticalSection.h"
+#include "shared/NiBinaryStream.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/BSEventFlag.h"
 
 // @f4 0x141b544c0
 namespace ns_BSFile_PageCache_dtor {
 extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* address, size_t size, uint32_t freeType);
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);
 
-struct CriticalSection {
-    uint64_t unk00, unk08, unk10, unk18, unk20;
-};
 
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -704,21 +705,6 @@ public:
     unsigned short sMaxLen;   // 0x0a
 };
 
-// src: PC_PDB_2019 NiBinaryStream (16 bytes, vtable from ??_7NiBinaryStream@@6B@)
-class NiBinaryStream {
-public:
-    struct BufferInfo;   // src: PC_PDB_2019 NiBinaryStream::BufferInfo
-    virtual ~NiBinaryStream();
-    virtual bool IsGood() = 0;                                 // src: reasoned (slot 1, pure in the base vtable)
-    virtual void Seek(int64_t iNumBytes) = 0;                  // src: PC_PDB_2019 NiFile::Seek (slot 2)
-    virtual uint64_t GetPosition() const;                      // src: PC_PDB_2019 NiBinaryStream::GetPosition (slot 3)
-    virtual void GetBufferInfo(BufferInfo& aInfo);             // src: PC_PDB_2019 NiFile::GetBufferInfo (slot 4)
-private:
-    virtual uint64_t DoRead(void* apBuffer, uint64_t auiBytes) = 0;          // src: PC_PDB_2019 BSFile::DoRead (slot 5)
-    virtual uint64_t DoWrite(const void* apBuffer, uint64_t auiBytes) = 0;   // src: PC_PDB_2019 BSFile::DoWrite (slot 6)
-public:
-    uint64_t m_uiAbsoluteCurrentPos;   // 0x08
-};
 
 // src: PC_PDB_2019 NiFile (80 bytes)
 class NiFile : public NiBinaryStream {
@@ -787,7 +773,6 @@ uint64_t BSFile::ReadString(BSStringT<wchar_t, -1, DynamicMemoryManagementPol>& 
 
 // @f4 0x141b55500
 namespace ns_BSFile_ReadString_char {
-class DynamicMemoryManagementPol;
 
 template <class T, int N, class Policy>
 class BSStringT
@@ -977,7 +962,6 @@ extern "C" uint64_t BSFile_WriteString(Cls* self, Arg* arg, uint8_t flag)
 namespace ns_BSFile_WriteString_char {
 // src: PC_PDB_2019 0x141b55750
 
-class DynamicMemoryManagementPol {};
 
 template <typename CharT, int MaxLen, class MemoryPolicy>
 class BSStringT {
@@ -1646,7 +1630,6 @@ namespace ns_BSFile_lambda_3c105f59_operator_call {
 #define RET_T uint64_t
 #endif
 
-class BSEventFlag;
 
 class BSSystemFile
 {

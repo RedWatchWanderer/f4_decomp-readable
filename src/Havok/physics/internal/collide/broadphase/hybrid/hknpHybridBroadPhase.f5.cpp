@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141794460
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -70,11 +71,6 @@ struct __declspec( align( 16 ) ) hkAabb16
 	}
 };
 
-// src: PDB 1.10.155
-struct hknpBodyId
-{
-	unsigned int m_value;
-};
 
 // src: PDB 1.10.155
 class hknpBody

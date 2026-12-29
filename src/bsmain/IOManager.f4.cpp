@@ -12,6 +12,8 @@
 #include "Setting.h"
 #include "shared/BSTArrayIteratorBase.h"
 #include "shared/BSTaskManagerTaskCycleComleteEvent.h"
+#include "NiPointer.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x141ca2820
 namespace ns_IOManager_ProcessQueue_RemoveAll {
@@ -336,7 +338,6 @@ enum BSTaskManagerWaitAction
     BS_TASK_MANAGER_WAIT_ACTION_NONE = 0
 };
 
-struct BSTaskManagerTaskCycleComleteEvent;
 
 // src: reasoned name (the task states the cancel switch tells apart)
 enum BS_TASK_STATE
@@ -403,17 +404,6 @@ public:
     const bool bPausable;             // 0x38
 };
 
-// src: reasoned name (NiPointer<IOTask>, as the map's IOManager::ProcessQueue::Pop names it)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-
-protected:
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (IOManager, 0x1480; only the fields read here are spelled out)
 class IOManager : public BSTEventSource<BSTaskManagerWaitAction>
@@ -599,34 +589,6 @@ public:
     const bool bPausable;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* pObject)
-    {
-        if (m_pObject != pObject)
-        {
-            T* pOld = m_pObject;
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 enum BSTaskManagerWaitAction
 {
@@ -859,13 +821,6 @@ public:
     }
 };
 
-template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
-    T* current;
-    explicit BSTArrayIterator(T* p) : current(p) {}
-    T& operator*() const { return *current; }
-    BSTArrayIterator& operator++() { ++current; return *this; }
-    bool operator!=(const BSTArrayIterator& other) const { return current != other.current; }
-};
 
 template <class T> struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {
     typedef BSTArrayIterator<T> Iterator;
@@ -993,7 +948,6 @@ enum BSTaskManagerWaitAction
     kWaitAction_5
 };
 
-struct BSTaskManagerTaskCycleComleteEvent;
 class IOManager;
 class IOManagerThread;
 class IOSystemTask;
@@ -1024,35 +978,6 @@ public:
     const bool bPausable;              // 0x38
 };
 
-// The engine's intrusive smart pointer over types providing IncRefCount / DecRefCount.
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* pObject)
-    {
-        if (m_pObject != pObject)
-        {
-            T* pOld = m_pObject;
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;   // 0x0
-};
 
 typedef CRITICAL_SECTION BSCriticalSection;
 
@@ -1397,7 +1322,6 @@ class IEntryDB;
 }
 class IOManager;
 class IOManagerThread;
-struct BSTaskManagerTaskCycleComleteEvent;
 // Notify receives the task cycle event source as its first argument.
 extern void BSTEventSource_BSTaskManagerTaskCycleComleteEvent_Notify(BSTEventSource<BSTaskManagerTaskCycleComleteEvent> *source,
                           const BSTaskManagerTaskCycleComleteEvent &event);
@@ -1508,9 +1432,6 @@ class IEntryDB {
     void FlushPostFlushNotify(unsigned);
 };
 } // namespace BSResource
-struct BSTaskManagerTaskCycleComleteEvent {
-    unsigned threadID;
-};
 class IOManagerThread {
   public:
     virtual unsigned ThreadProc();

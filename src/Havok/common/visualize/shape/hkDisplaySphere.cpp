@@ -86,23 +86,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter::s_memoryRouter (TLS index)
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
-class hkMemoryRouter
-{
-public:
-    static hkMemoryRouter& getInstance() { return *(hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-
-    char pad00[0x58];
-    hkMemoryAllocator* m_heap;          // 0x58
-};
 
 template <class T> struct hkArray
 {
@@ -112,13 +96,6 @@ template <class T> struct hkArray
     int m_capacityAndFlags;
 };
 
-class hkReferencedObject
-{
-public:
-    hkReferencedObject() throw() : m_memSizeAndRefCount(0xffff0001) {}
-    virtual ~hkReferencedObject();
-    unsigned int m_memSizeAndRefCount;      // 0x08
-};
 
 // src: RTTI.
 struct hkGeometry : public hkReferencedObject

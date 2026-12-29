@@ -8,6 +8,9 @@
 #include "IPostAnimationChannelUpdateFunctor.h"
 #include "BSTArray_inst.h"
 #include "BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "shared/BSTArrayIterator.h"
 
 class AIProcess;
 class Actor;
@@ -86,12 +89,6 @@ public:
     unsigned int iBits;   // 0x0
 };
 
-template<class T0, class T1> class BSPointerHandle : public T1
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arRhs) : T1(arRhs) {}
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle_t;
 
@@ -171,7 +168,6 @@ public:
     }
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arSmartPointer);
 };
-class HandleManager;
 
 template<class T>
 inline NiPointer<T> GetSmartPointerFromHandle(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle)
@@ -198,15 +194,6 @@ public:
     const T* pCurrent;
 };
 
-template<class T> class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-public:
-    BSTArrayIterator(T* apCurrent) : BSTArrayConstIterator<T>(apCurrent) {}
-    ~BSTArrayIterator() {}
-    T& operator*() const { return *const_cast<T*>(this->pCurrent); }
-    BSTArrayIterator& operator++() { ++this->pCurrent; return *this; }
-    bool operator!=(const BSTArrayIterator& arRhs) const { return this->pCurrent != arRhs.pCurrent; }
-};
 
 // src: PC_PDB_2019 ActiveEffectList (DataA 0x0, ucIterating 0x18)
 class ActiveEffectList

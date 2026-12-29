@@ -2,10 +2,10 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "shared/BSIMusicTrack.h"
 
 // @f4 0x140832600
 namespace ns_BGSMusicUtil_PickRandomTrack {
-class BSIMusicTrack;
 class ScrapHeap;
 
 void BSTArrayBase_ctor(BSTArrayBase* array);

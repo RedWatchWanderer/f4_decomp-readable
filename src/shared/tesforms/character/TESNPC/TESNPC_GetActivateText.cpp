@@ -14,6 +14,11 @@
 #include "BSFixedString.h"
 #include "Setting.h"
 #include <new>
+#include "shared/BGSObjectInstance.h"
+#include "shared/BGSObjectInstanceT.h"
+#include "shared/BSStaticStringT.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/HandleManager.h"
 
 // src: PC_PDB_2019 0x1405b6fe0 (function name, parameter names and the locals)
 // src: PDB 1.10.155 (class, member, method, enumeration and layout names of the stand-in types; template parameter
@@ -29,7 +34,6 @@ class BGSBehaviorRootData;
 class BGSDialogueBranch;
 class BGSEquipSlot;
 class BGSLocation;
-class BGSObjectInstance;
 class BGSOutfit;
 class BSAnimationUpdateData;
 class BSFaceGenNiNode;
@@ -59,9 +63,7 @@ struct BSAnimationGraphEvent;
 struct bhkCharacterMoveFinishEvent;
 struct bhkCharacterStateChangeEvent;
 struct bhkNonSupportContactEvent;
-template <class T> class BGSObjectInstanceT;
 template <class T> class BSScrapArray;
-template <int N> class BSStaticStringT;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 struct MenuOpenCloseEvent;
 namespace BGSInventoryListEvent
@@ -78,9 +80,6 @@ namespace MagicSystem
     {
     };
 }
-enum BGSEquipIndex
-{
-};
 enum BIPED_OBJECT
 {
 };
@@ -153,7 +152,6 @@ public:
 	T* m_pObject;
 };
 
-class HandleManager;
 
 // src: PC_PDB_2019 0x14000ac90; src: PDB 1.10.155 (BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>::GetSmartPointer, the const-reference overload)
 template <class T, class Manager> class BSPointerHandleManagerInterface
@@ -291,7 +289,6 @@ public:
 // src: PDB 1.10.155 (class template, members, the handle type)
 
 
-class HandleManager;
 
 // src: PDB 1.10.155 (flags template: the member, GetBit with its parameter)
 template <class T, class U>

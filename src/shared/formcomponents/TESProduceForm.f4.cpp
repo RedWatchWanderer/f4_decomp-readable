@@ -3,6 +3,9 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
+#include "BSTEventSink.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x1401636d0
 namespace ns_BSTGlobalEvent_EventSource_PickRefStateChangedEvent_ctor {
@@ -16,12 +19,6 @@ namespace BSTGlobalEvent {
 }
 struct PickRefStateChangedEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -82,29 +79,6 @@ BSTGlobalEvent::EventSource<PickRefStateChangedEvent>::EventSource(void* manager
 
 // @f4 0x140163e80
 namespace ns_NiSwitchNode_GetActiveChild {
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPointer)
-    {
-        T* pObject = arPointer.m_pObject;
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: Gamebryo (NiTArray: base pointer at 0x8, its size at 0x12)
 template <class T>
@@ -123,12 +97,6 @@ public:
     unsigned short m_usGrowBy;
 };
 
-// src: PC_PDB_2019 (NiAVObject, 288 bytes)
-class NiAVObject : public NiRefObject
-{
-public:
-    char cData[0x120 - 0x10];
-};
 
 // src: Gamebryo (NiNode: its children at 0x120)
 class NiNode : public NiAVObject

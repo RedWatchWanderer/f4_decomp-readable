@@ -8,6 +8,8 @@
 #include <string.h>
 #include "shared/IFormFactory.h"
 #include "shared/ScrapBuffer.h"
+#include "shared/TESModel.h"
+#include "BSFixedString.h"
 
 // @f4 0x1402e6d00
 namespace ns_BGSBendableSpline_ctor {
@@ -205,23 +207,7 @@ public:
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);                           // looks a form up by its form ID
 
-class TESModel
-{
-public:
-    virtual ~TESModel();
-    void TESModel_LoadModelChunk(TESFile* file);                            // loads MODL/MODT
 
-    uint8_t pad08[0x30 - 0x08];
-};
-
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string);
-    const char* BSFixedString_QString() const;                            // the string (c_str)
-
-    const char* m_data;
-};
 
 class TESTexture
 {

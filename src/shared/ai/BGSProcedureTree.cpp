@@ -19,6 +19,15 @@
 #include "shared/IProcedureTreeItem.h"
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/IBSTCreator.h"
+#include "BSTSingletonImplicit.h"
+#include "TESForm.h"
+#include "shared/TESCondition.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/IAIWorldLocation.h"
+#include "AIProcess.h"
 
 // @f4 0x140705700
 namespace ns_BGSProcedureTree_lambda_3763db3e_ctor {
@@ -97,47 +106,7 @@ struct Record {
     volatile uint32_t flags;
 };
 
-// Receiver at 0x100 inside the dispatcher.
-struct DispatchSink {
-    uint32_t unk00;
-};
 
-// Global dispatcher; only the sink at 0x100 is used here.
-struct Dispatcher {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
-    uint64_t unkC8;
-    uint64_t unkD0;
-    uint64_t unkD8;
-    uint64_t unkE0;
-    uint64_t unkE8;
-    uint64_t unkF0;
-    uint64_t unkF8;
-    DispatchSink sink;
-};
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -557,13 +526,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& crc, uint64_t key, uint32_t seed);
 }
 
-// src: symbol map (IBSTCreator<T>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const;          // slot 1
-};
 
 // src: symbol map (BSTFactoryManager<BSFixedString, IBSTCreator<T>, N, BSTSingletonImplicit>)
 template <class Key, class Creator, int N, template <class> class Singleton>
@@ -617,13 +579,6 @@ public:
     Entry* m_entries;           // 20 + N * 0x18
 };
 
-// src: symbol map (BSTSingletonImplicit<T>)
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 // src: PC_PDB_2019
 enum CHUNK_ID
@@ -1250,8 +1205,6 @@ void Holder::BGSProcedureTreeProcedure_SetProcedure(Owned* newObject)
 
 // @f4 0x140705fd0
 namespace ns_BGSProcedureTreeBranch_Copy {
-class TESForm;
-class TESCondition;
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned& aiCRC, unsigned __int64 auiData, unsigned aInitialValue);
@@ -1469,7 +1422,6 @@ public:
     TESConditionItem* pHead;
 };
 
-class IProcedureTreeItem;
 
 // src: PC_PDB_2019 0x140706260 (callee name)
 IProcedureTreeItem* LoadProcedureTreeItem(TESFile* apFile);
@@ -2018,7 +1970,6 @@ public:
 };
 
 class BGSProcessContext;
-class BSFixedString;
 
 // src: symbol map (BGSProcedureCleanUpContext)
 struct BGSProcedureCleanUpContext
@@ -2353,7 +2304,6 @@ extern "C" void BGSProcedureTreeSequenceExecState_InitLoadGame(BGSProcedureTreeS
 
 // @f4 0x140706c00
 namespace ns_BGSProcedureTreeStacked_Process {
-class TESForm;
 class TESPackage;
 class BGSProcessContext;
 
@@ -2655,7 +2605,6 @@ extern "C" void BGSProcedureTreeStackedExecState_InitLoadGame(BGSProcedureTreeSe
 
 // @f4 0x140706f40
 namespace ns_BGSProcedureTreeSimultaneous_Process {
-class TESForm;
 class TESPackage;
 class BGSPackageFlagOverrides;
 class BGSProcessContext;
@@ -2674,22 +2623,6 @@ struct HeapAllocatorFunctor
     BSTArrayHeapAllocator* pAllocator;
 };
 
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* apItem) : pItem(apItem) {}
-
-    T& operator*() const { return *pItem; }
-    BSTArrayIterator& operator++()
-    {
-        ++pItem;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pItem != arOther.pItem; }
-
-    T* pItem;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -3506,7 +3439,6 @@ public:
 
 class TESForm;
 class TESPackage;
-class IAIWorldLocation;
 
 // src: symbol map (ActorPackage)
 class ActorPackage
@@ -3740,7 +3672,6 @@ void BGSProcedureTreeRandom::Process(BGSProcessContext& arContext) const
 
 // @f4 0x140707be0
 namespace ns_BGSProcedureTreeRandom_CreateExecState {
-class BSFixedString;
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -4035,7 +3966,6 @@ namespace ns_ApplyFlagOverrides {
 struct Actor;
 struct ActorPackage;
 struct FlagOverrides;
-struct AIProcess;
 struct TaskQueue;
 struct HandleManager;
 
@@ -4083,9 +4013,6 @@ struct ActorPackage
     uint32_t flags;
 };
 
-struct AIProcess
-{
-};
 
 struct HandleManager
 {
@@ -4413,13 +4340,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& crc, uint64_t key, uint32_t seed);
 }
 
-// src: symbol map (IBSTCreator<T>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const;          // slot 1
-};
 
 // src: symbol map (BSTFactoryManager<BSFixedString, IBSTCreator<T>, N, BSTSingletonImplicit>)
 template <class Key, class Creator, int N, template <class> class Singleton>
@@ -4473,20 +4393,7 @@ public:
     Entry* m_entries;           // 20 + N * 0x18
 };
 
-// src: symbol map (BSTSingletonImplicit<T>)
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
-// src: symbol map (IProcedureTreeItem)
-class IProcedureTreeItem
-{
-public:
-    virtual ~IProcedureTreeItem();
-};
 
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IProcedureTreeItem>, 32, BSTSingletonImplicit> ProcedureTreeItemFactory;
 
@@ -4714,7 +4621,6 @@ uint32_t FindDwordKeyAt0Stride10FromIndex(const BSTArrayHeapAllocator* entries, 
 
 // @f4 0x140708870
 namespace ns_FindFirstGreaterEqualSorted_BGSProcedureTree {
-class IProcedureTreeExecState;
 
 class BGSProcedureTreeSimultaneousExecState {
 public:
@@ -4788,7 +4694,6 @@ template unsigned int FindFirstGreaterEqualSorted<
 
 // @f4 0x1407088f0
 namespace ns_FindFirstGreaterEqualSorted_BGSProcedureTreeSimultaneousExecState_ChildInfo_ArrayQuickSortFunctor_bool {
-class IProcedureTreeExecState;
 class BGSProcedureTreeSimultaneousExecState
 {
 public:
@@ -4930,7 +4835,6 @@ int32_t SortedInsert_BGSProcedureTreeSimultaneousExecState(SortedArray* entries,
 
 // @f4 0x140708a50
 namespace ns_SortedInsert_BGSProcedureTreeSimultaneousExecState {
-class IProcedureTreeExecState;
 class BGSProcedureTreeSimultaneousExecState {
 public:
     struct ChildInfo {

@@ -3,8 +3,10 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "shared/HandleManager.h"
+#include "BSHandleRefObject.h"
+#include "TESObjectREFR.h"
 
-class HandleManager;
 
 template <uint32_t uiBits, uint32_t uiAgeBits>
 class BSUntypedPointerHandle
@@ -22,13 +24,7 @@ public:
     BSPointerHandle() {}
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-};
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 template <class T, class M>
 class BSPointerHandleManagerInterface

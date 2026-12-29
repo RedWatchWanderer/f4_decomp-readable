@@ -14,6 +14,10 @@
 #include <windows.h>
 #include <new>
 #include <stdlib.h>
+#include "shared/HandleManager.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // src: PC_PDB_2019 0x140c239f0
 // Game/Interface/PipboyMapData.cpp
@@ -26,7 +30,6 @@ inline void* operator new(size_t auiSize)
 
 class MapMarkerData;
 class PipboyObject;
-class HandleManager;
 class BGSLocation;
 class BGSKeyword;
 class TESObjectCELL;
@@ -269,23 +272,8 @@ struct BSTScatterTableDefaultHashPolicy
     unsigned int operator()(const Key& kKey) const;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
 
-// One slot of a scatter table: the key, the value and the next slot of its chain
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key kKey;
-    Value kValue;
-    BSTScatterTableEntry* pNext;
-};
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
 struct BSTScatterTableTraits

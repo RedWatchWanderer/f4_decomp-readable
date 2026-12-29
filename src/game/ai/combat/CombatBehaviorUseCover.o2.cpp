@@ -39,6 +39,17 @@
 #include "shared/HandleRefObject.h"
 #include "shared/KeyObject.h"
 #include "shared/PopStackObject.h"
+#include "shared/FixedString.h"
+#include "shared/CombatPathDestinationNone.h"
+#include "shared/BehaviorFrame.h"
+#include "shared/BehaviorFrames.h"
+#include "NiPointer.h"
+#include "BSPointerHandle.h"
+#include "Actor.h"
+#include "shared/BSPathingLockData.h"
+#include "shared/BSPathingActorAttributes.h"
+#include "shared/BSPathingSolution.h"
+#include "shared/CombatPathDestination.h"
 
 // @f4 0x1411d00a0
 namespace ns_CombatPathT_CreateRequest_CombatBehaviorUseCover {
@@ -2120,10 +2131,6 @@ uint8_t* CombatBehaviorContext_CombatBehaviorContextCover_GetClass(OffsetTableOw
 
 // @f4 0x1411d1480
 namespace ns_CombatBehaviorTreeConditionalNode_GetClassType_OpLessThan {
-struct FixedString
-{
-    const char* entry;
-};
 
 extern FixedString CombatBehaviorTreeConditionalNode_type_OpLessThan;
 extern uint32_t CombatBehaviorTreeConditionalNode_local_static_guard_OpLessThan;
@@ -3025,12 +3032,6 @@ extern unsigned int CombatPathDestinationNone_GetClassType_local_static_guard; /
 // CombatObjectBase::GenerateClassType
 unsigned int CombatObjectBase_GenerateClassType(const char* apClassName);
 
-// src: PDB 1.10.155
-class CombatPathDestinationNone
-{
-public:
-    char m_Data[0x108];
-};
 
 // src: PDB 1.10.155
 // CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<
@@ -3955,18 +3956,6 @@ void CombatPathingRequestGeneric_GetType_CombatPathingGoalPolicyFindFlankCover(v
 // @f4 0x1411d3c10
 namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorContextCover_bool {
 struct CombatBehaviorTreeNode;
-struct BehaviorFrame {
-    const CombatBehaviorTreeNode* node;
-    unsigned int offset;
-};
-struct BehaviorFrames {
-    unsigned int capacity;
-    union { BehaviorFrame* heap; BehaviorFrame local[16]; } storage;
-    unsigned int size;
-    const BehaviorFrame* data() const {
-        return (capacity & 0x80000000) ? storage.local : storage.heap;
-    }
-};
 class CombatBehaviorThread {
 public:
     struct ObjectPtr {
@@ -4019,18 +4008,6 @@ unsigned int CombatBehaviorTreeValueNodeT<unsigned int, CombatBehaviorExpression
 // @f4 0x1411d3c70
 namespace ns_CombatBehaviorTreeValueNodeT_GetValue_float_CombatBehaviorContextCover {
 struct CombatBehaviorTreeNode;
-struct BehaviorFrame {
-    const CombatBehaviorTreeNode* node;
-    unsigned int offset;
-};
-struct BehaviorFrames {
-    unsigned int capacity;
-    union { BehaviorFrame* heap; BehaviorFrame local[16]; } storage;
-    unsigned int size;
-    const BehaviorFrame* data() const {
-        return (capacity & 0x80000000) ? storage.local : storage.heap;
-    }
-};
 class CombatBehaviorThread {
 public:
     struct ObjectPtr {
@@ -4609,21 +4586,10 @@ public:
     void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiEndianSize);
 };
 
-// A counted reference.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 class CombatCoverSearch;
 class CombatPathingRequest;
 
-// The head of every pathing goal policy.  src: PC_PDB_2019 CombatPathingGoalPolicy
-class CombatPathingGoalPolicy {
-public:
-    CombatNavmeshSearch* pSearch;
-};
 
 // Goal policy: find cover.  src: PC_PDB_2019 CombatPathingGoalPolicyFindCover
 class CombatPathingGoalPolicyFindCover : public CombatPathingGoalPolicy {
@@ -4708,15 +4674,7 @@ public:
     uint32_t m_handle;
 };
 
-// src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
 
-class Actor;
 
 class BGSLoadGameBuffer
 {
@@ -5005,15 +4963,7 @@ public:
     uint32_t m_handle;
 };
 
-// src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
 
-class Actor;
 
 class BGSLoadGameBuffer
 {
@@ -5289,15 +5239,7 @@ public:
     uint32_t m_handle;
 };
 
-// src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
 
-class Actor;
 
 class BGSLoadGameBuffer
 {
@@ -5571,15 +5513,7 @@ public:
     uint32_t m_handle;
 };
 
-// src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
 
-class Actor;
 
 class BGSLoadGameBuffer
 {
@@ -5847,7 +5781,6 @@ public:
 
 
 
-class BSPathingLockData;
 class BSPathingAvoidNodeArray;
 class IMovementParameters;
 
@@ -5894,15 +5827,6 @@ struct BSPathingRestrictions {
     BSPathingSearchAreaRestrictions AreaRestrictions;
 };
 
-// The actor a path is for.  src: PC_PDB_2019 BSPathingActorAttributes
-struct BSPathingActorAttributes {
-    float fRadius;
-    float fHeight;
-    float fFloatHeight;
-    BSTSmartPointer<BSPathingLockData> spLockData;
-    uint32_t uiData;
-    uint8_t ucTraversalFlags;
-};
 
 // A BSTSmallArray<unsigned int, 1>.  src: PC_PDB_2019 BSTSmallArray layout
 struct Unknown_SmallArray {
@@ -5952,9 +5876,6 @@ class BGSLoadGameBuffer {
 public:
     void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiEndianSize);
 };
-class BGSSaveGameBuffer;
-class Actor;
-class BSPathingSolution;
 class CombatPathingSearchArea;
 
 // A handle to an actor.  src: PC_PDB_2019 BSPointerHandle
@@ -5972,27 +5893,6 @@ public:
 };
 
 
-// A counted reference.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* object)
-    {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            m_pObject = object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public NiRefObject {
@@ -6016,11 +5916,6 @@ public:
     BSTSmartPointer<BSPathingSolution> spUpdatingPath;
 };
 
-// The head of every pathing goal policy.  src: PC_PDB_2019 CombatPathingGoalPolicy
-class CombatPathingGoalPolicy {
-public:
-    CombatNavmeshSearch* pSearch;
-};
 
 // Goal policy: find cover.  src: PC_PDB_2019 CombatPathingGoalPolicyFindCover
 class CombatPathingGoalPolicyFindCover : public CombatPathingGoalPolicy {
@@ -6936,15 +6831,6 @@ namespace ns_CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestGeneric_Com
 
 class BSPathingStreamWrite;
 
-// The destination block at +0x78 of the path.
-// src: RTTI (the class's third template argument, CombatPathDestinationNone)
-struct CombatPathDestination {
-    void* target;       // +0x00 ref-counted target the destination save hands to the stream
-    void* unk08;        // +0x08
-    uint64_t unk10;     // +0x10
-    float unk18;        // +0x18 written to the stream directly
-    uint64_t unk20;     // +0x20 sub-object with its own save
-};
 
 // A stream writer that also remembers the write stream it serialises into.
 // src: RTTI (??_7PathingStreamSaveGame@@6B@ over ??_7BSPathingStreamWrite@@6B@)
@@ -7413,11 +7299,6 @@ public:
     uint8_t unk00[0x20];
 };
 
-template <class BasePolicy>
-class CombatPathingSearchPolicyTunnel {
-public:
-    uint8_t unk00[0x20];
-};
 
 template <class GoalPolicy, class SearchPolicy>
 class CombatNavmeshSearchT : public CombatNavmeshSearch, public GoalPolicy, public SearchPolicy {

@@ -1,6 +1,7 @@
 // Functions of bshavok/bhkUtilFunctions in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x141d90130
 namespace ns_bhkUtilFunctions_lambda_b4a1bce6_operator_call {
@@ -9,12 +10,6 @@ struct hknpBodyId
     int m_value;
 };
 
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 class hknpReadAccess
 {

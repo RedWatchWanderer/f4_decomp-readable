@@ -7,15 +7,6 @@
 
 // @f4 0x141db5110
 namespace ns_bhkWorldM_CheckForMove_hkVector4f {
-class hkVector4f
-{
-public:
-    hkVector4f() {}
-    hkVector4f(const hkVector4f& v) : m_quad(v.m_quad) {}
-    float operator()(int i) const { return reinterpret_cast<const float*>(&m_quad)[i]; }
-
-    __m128 m_quad;
-};
 
 extern const __m128 xmm_3f0000003f0000003f0000003f000000;
 

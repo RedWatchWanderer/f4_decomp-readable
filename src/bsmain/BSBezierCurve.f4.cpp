@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <math.h>
+#include "NiMatrix3.h"
 
 // @f4 0x141cf7f90
 namespace ns_BSBezierCurve_GenerateDebugGeometry {
@@ -27,7 +28,6 @@ public:
       : r(red), g(green), b(blue), a(alpha) {}
   float r, g, b, a;
 };
-class NiMatrix3;
 extern const NiMatrix3 NiMatrix3_IDENTITY;
 extern const NiPoint3 NiPoint3_ZERO;
 class NiUpdateData {

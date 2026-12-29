@@ -1670,8 +1670,6 @@ void hkServerDebugDisplayHandler_sendGeometryData(int64_t argument1,int64_t *arg
 
 // @f4 0x141a93b20
 namespace ns_hkServerDebugDisplayHandler_addGeometryLazily {
-struct hkResult { hkResult() {} int m_enum; };
-class hkReferencedObject { public: virtual ~hkReferencedObject(); uint32_t m_memSizeAndRefCount; uint32_t m_pad0c; };
 class hkProcess {
 public:
     virtual ~hkProcess();
@@ -1682,7 +1680,6 @@ public:
     uint64_t unk28;
 };
 class hkDisplayGeometryBuilder;
-class hkTransformf;
 class hkDebugDisplayHandler {
 public:
     virtual ~hkDebugDisplayHandler();
@@ -1893,8 +1890,6 @@ namespace ns_hkServerDebugDisplayHandler_addGeometryPart {
 // Stand-ins for the Havok visualization types used by this unit.
 class hkDisplayGeometry;
 
-template <class T>
-class hkArrayBase;
 
 class hkBool {
 public:
@@ -1902,28 +1897,8 @@ public:
     char m_bool;
 };
 
-enum hkResultEnum {
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult {
-    hkResult() : m_enum(HK_SUCCESS) {}
-    hkResult(hkResultEnum e) : m_enum(e) {}
-    hkResultEnum m_enum;
-};
 
-struct hkVector4f {
-    float m[4];
-};
-struct hkRotationf {
-    hkVector4f m_col[3];
-};
-class hkTransformf {
-public:
-    hkRotationf m_rotation;
-    hkVector4f m_translation;
-};
 
 struct CRITICAL_SECTION_STANDIN {
     void* data[5];
@@ -2220,13 +2195,6 @@ void updateGeometry(void* apArg1, void* apArg2, void* apArg3, int apArg4)
 namespace ns_hkArray_dtor_hkServerDebugDisplayHandler {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141a94a00)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -2356,15 +2324,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x141a94b70
 namespace ns_hkArrayBase_clearAndDeallocate_hkServerDebugDisplayHandler {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-    virtual void* bufAlloc(int& reqNumBytesInOut) = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 namespace hkServerDebugDisplayHandler
 {
@@ -2401,12 +2360,6 @@ template void hkArrayBase<hkServerDebugDisplayHandler::UnbuiltGeometryInfo>::_cl
 
 // @f4 0x141a94bc0
 namespace ns_hkArrayBase_hkServerDebugDisplayHandler_UnbuiltGeometryInfo_expandOne {
-// src: PC_PDB_2019 0x141a94bc0
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-};
 
 class hkArrayUtil
 {
@@ -2451,13 +2404,6 @@ template class hkArrayBase<hkServerDebugDisplayHandler::UnbuiltGeometryInfo>;
 namespace ns_hkArray_clearAndDeallocate_hkServerDebugDisplayHandler {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141a94c20)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -2487,7 +2433,6 @@ template struct hkArray<Elem>;
 
 // @f4 0x141a94c80
 namespace ns_hkArray_expandOne_hkServerDebugDisplayHandler {
-class hkReferencedObject;
 class hkDisplayGeometryBuilder;
 
 class hkServerDebugDisplayHandler
@@ -2504,7 +2449,6 @@ public:
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator {};
 
 class hkArrayUtil
 {
@@ -2512,14 +2456,6 @@ public:
     static void _reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
 };
 
-template <class Element>
-class hkArrayBase
-{
-protected:
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class Element, class Allocator>
 class hkArray : public hkArrayBase<Element>

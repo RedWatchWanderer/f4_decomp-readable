@@ -4,6 +4,7 @@
 #include <string.h>
 #include "BSSpinLock.h"
 #include <functional>
+#include "shared/FixedLengthMemoryManagementPol.h"
 
 // @f4 0x14271b860
 namespace ns_BSScript_Struct_CastToString {
@@ -440,7 +441,6 @@ private:
     BSStringPool::Entry* pData;
 };
 
-class FixedLengthMemoryManagementPol;
 
 template <class Char, unsigned int Capacity, class Policy>
 class BSStringT

@@ -45,6 +45,19 @@
 #include "shared/SortList.h"
 #include "shared/Sorter.h"
 #include "shared/ValueChainNode.h"
+#include "shared/RefBase.h"
+#include "shared/SyncQueueObj.h"
+#include "shared/HandleRefObject.h"
+#include "shared/HandleManager.h"
+#include "hkPlanarPrelude.h"
+#include "shared/CFilter.h"
+#include "shared/ActorHandle.h"
+#include "shared/TESObjectWEAP.h"
+#include "shared/BSTArrayIterator.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
+#include "shared/BSPathingSolution.h"
+#include "shared/NiTFlags.h"
 
 // @f4 0x140f02ca0
 namespace ns_ProcessLists_lambda_3763db3e_ctor {
@@ -215,12 +228,6 @@ struct MemoryContext {
 };
 extern __declspec(thread) MemoryContext etMemContextS;
 struct PositionPlayerEvent;
-template <class T> struct BSTEventSource;
-template <class T> class BSTEventSink {
-public:
-  virtual ~BSTEventSink() {}
-  virtual unsigned ProcessEvent(const T &, BSTEventSource<T> *) = 0;
-};
 template <class T> struct BSTSingletonSDMOpStaticBuffer {};
 template <class T, class Storage> struct BSTSDMTraits {
   typedef T Value;
@@ -249,7 +256,6 @@ struct ActorHandle {
   ActorHandle() : value(0) {}
 };
 struct TempEffect;
-struct SyncQueueObj;
 template <class T> struct ProcessList {
   T value;
   void *next;
@@ -628,8 +634,6 @@ ProcessLists::~ProcessLists() throw()
 namespace ns_ProcessLists_AddReferenceUnique {
 // src: PC_PDB_2019 0x140f03790
 
-class Actor;
-class HandleManager;
 
 template <unsigned int Bits, unsigned int Shift>
 class BSUntypedPointerHandle {
@@ -678,11 +682,6 @@ public:
 };
 
 
-template <class T, class Alloc> class BSTArray {
-public:
-    Alloc m_alloc;
-    unsigned int m_size;
-};
 
 template <class T, class Alloc>
 unsigned int AddUnique(BSTArray<T, Alloc>& arr, const T& item);
@@ -725,14 +724,7 @@ public:
     uint32_t uiHandle;
 };
 
-class Actor;
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle(const BSPointerHandle& r) : H(r) {}
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
@@ -894,7 +886,6 @@ public:
 	uint32_t GetSize() const { return size; }
 };
 
-class Actor;
 // BSPointerHandle<Actor> (the handle value)
 typedef uint32_t ActorHandle;
 
@@ -1038,7 +1029,6 @@ class BSUntypedPointerHandle {
     uint32_t bits;
 };
 
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface;
 template <class T> class NiPointer;
 
@@ -1071,22 +1061,7 @@ void BSPointerHandle<T, Handle>::GetSmartPointer(NiPointer<T>& result) const {
     BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(copy, result);
 }
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-protected:
-    volatile long refCount;
-};
-
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        if (((_InterlockedExchangeAdd(&refCount, -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 enum BUMP_TYPE { BUMP_NONE = -1 };
 
@@ -1173,7 +1148,6 @@ void ProcessLists::UpdateActorsMovementImmediate(float delta) const {
 namespace ns_ProcessLists_UpdateActorsMovementPlayerSleepWait {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
-class Actor;
 
 struct HandleArray
 {
@@ -1704,12 +1678,10 @@ void ProcessLists_UpdateLowProcessStaticGameTimeValues()
 
 // @f4 0x140f05d90
 namespace ns_ProcessLists_ProcessInitPackageLocationsQueue {
-class Actor;
 template<int IndexBits, int AgeBits> class BSUntypedPointerHandle {
 public:
     unsigned iBits;
 };
-template<class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> > ActorHandle;
 
 template<class T> struct BSTArrayIterator : BSTArrayIteratorBase {
@@ -1739,10 +1711,6 @@ public:
 class BSPathingRequest {
 public:
     virtual ~BSPathingRequest();
-    long refCount;
-};
-class BSPathingSolution {
-public:
     long refCount;
 };
 extern void BSPathingSolution_dtor(BSPathingSolution *);
@@ -1868,7 +1836,6 @@ void* ProcessLists_GetAliveActorList(void* self)
 
 // @f4 0x140f06210
 namespace ns_ProcessLists_InsertAliveActor {
-class Actor;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>
@@ -2001,7 +1968,6 @@ public:
     T* m_pObject;   // 0x0
 };
 
-class HandleManager;
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
 {
@@ -2117,7 +2083,6 @@ void ProcessLists::PopIdleChatterActorList()
 
 // @f4 0x140f066d0
 namespace ns_ProcessLists_InsertIdleChatterActorList {
-class Actor;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>
@@ -2444,7 +2409,6 @@ namespace ns_ProcessLists_UpdateHighListTargets {
 // src: PC_PDB_2019 0x140f07150
 
 class Actor;
-class HandleManager;
 class AIProcess;
 
 template <unsigned int Bits, unsigned int Shift>
@@ -2649,12 +2613,6 @@ struct ActorVtbl {
     void (*StopCombat)(Actor* apActor);           // 0x800
 };
 
-// A word of named bits, as the engine keeps them.  src: PDB 1.10.155 (NiTFlags)
-template <class Integral, class T>
-class NiTFlags {
-public:
-    Integral Flags;   // 0x00
-};
 
 // Only the members this routine touches: the handle reference object at 0x20 and the flags word at 0x2D0.
 // src: PDB 1.10.155 (Actor : TESObjectREFR, whose bases hold the reference object at 0x20)
@@ -2680,11 +2638,6 @@ public:
     uint32_t uiHandle;   // 0x00
 };
 
-template <class T, class Handle>
-class BSPointerHandle {
-public:
-    Handle _handle;   // 0x00
-};
 
 // A counted pointer to an object.  src: PDB 1.10.155
 template <class T>
@@ -2695,7 +2648,6 @@ public:
     T* m_pObject;   // 0x00
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -3001,14 +2953,6 @@ public:
       DeleteThis();
   }
 };
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *sourceFiles;
-  unsigned flags;
-  unsigned formID;
-  char formState[8];
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {};
 template <class T> class NiPointer {
@@ -3046,7 +2990,6 @@ public:
 };
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> CreateHandle(T *) throw();
@@ -3488,9 +3431,6 @@ public:
   char propertyData[0x60];
   unsigned uiLastAccumTime;
 };
-struct BSTArrayIteratorBase {
-  ~BSTArrayIteratorBase() {}
-};
 template <class T, class A> class BSTArray : public A, public BSTArrayBase {
 public:
   struct Iterator : BSTArrayIteratorBase {
@@ -3705,8 +3645,6 @@ public:
 extern void TESObjectREFR_SetTargeted(TESObjectREFR* self, bool abVal) throw();  // TESObjectREFR::SetBypassHavokSettleOnLoad
 
 class BGSProjectile;
-class TESObjectWEAP;
-class TESForm;
 class Projectile {
 public:
     BGSProjectile* GetProjectileBase() const throw();
@@ -4896,11 +4834,6 @@ class LocalActor : public LocalTESForm, public LocalNiRefObject
 {
 };
 
-// src: PC_PDB_2019 (BSPointerHandle<Actor>)
-struct ActorHandle
-{
-    uint32_t uiHandle;
-};
 
 // src: modding community (NiPointer<Actor>)
 struct ActorPtr
@@ -5044,15 +4977,6 @@ void ProcessLists::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 
 // @f4 0x140f0f8a0
 namespace ns_ProcessLists_LoadGame {
-// src: PC_PDB_2019
-class MemoryManager
-{
-public:
-    void* Allocate(size_t auiSize, uint32_t auiAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apInstance, uint32_t* apState);
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;     // the memory manager singleton
 extern uint32_t MemoryManager_Instance_uiinitFence;          // its initialization fence (2 = ready)
@@ -5240,12 +5164,6 @@ void ProcessLists::Revert(BGSLoadGameBuffer*)
 namespace ns_ProcessLists_SaveTempEffects {
 class BSTempEffect;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 
 class BGSSaveGameBuffer
@@ -5415,20 +5333,6 @@ public:
     uint8_t unknown008[0x18];
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    long refCount;
-};
 
 class Reference : public FormPart, public BSHandleRefObject
 {
@@ -5598,28 +5502,9 @@ uint64_t ProcessLists_GetClosestActorWithinRangeOfPoint(uint64_t arg1, uint64_t 
 namespace ns_ProcessLists_GetActorsWithinRangeOfPoint_BSScrapArray {
 
 class TESFileArray;
-class TESForm : public BaseFormComponent {
-    const TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
-class NiPoint3;
 class ScrapHeap;
 
-template <class T> class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-
-private:
-    T* ptr;
-};
 
 template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -5664,14 +5549,6 @@ void ProcessLists::GetActorsWithinRangeOfPoint(const NiPoint3& center, float rad
 
 // @f4 0x140f10af0
 namespace ns_ProcessLists_GetMovementState {
-class RefBase
-{
-public:
-	virtual void v0();
-	virtual void Destroy();
-
-	volatile long refCount;     // 0x08
-};
 
 struct Object
 {
@@ -5803,12 +5680,6 @@ struct MovementControllerNPC
     long refCount;
 };
 
-struct HandleRefObject
-{
-    virtual void unknown();
-    virtual void DeleteThis();
-    long refCount;
-};
 
 struct Actor
 {
@@ -6224,7 +6095,6 @@ void ProcessLists::RemoveTempEffect(BSTempEffect* apEffect) {
 namespace ns_ProcessLists_CountFullyEnabledHighProcessActors {
 // Counts the fully enabled high-process actors held by a process list.
 
-class HandleManager;
 
 // The raw bits of a pointer handle.  src: PDB 1.10.155 (BSUntypedPointerHandle<0x15, 5>)
 template <uint32_t HandleBits, uint32_t HandleCount>
@@ -6233,12 +6103,6 @@ public:
     uint32_t value;
 };
 
-// A handle to an object of type T.  src: PDB 1.10.155
-template <class T, class HandleType>
-class BSPointerHandle {
-public:
-    HandleType handle;
-};
 
 // A counted pointer.  src: PDB 1.10.155
 template <class T>
@@ -6646,12 +6510,6 @@ void ProcessListJobs_ActorProcessJob(void* jobIndex)
 
 // @f4 0x140f12550
 namespace ns_ProcessListJobs_ActorSGUpdateJob {
-class Actor
-{
-public:
-    void IncRefCount();
-    void DecRefCount();
-};
 class ProcessLists
 {
 public:
@@ -6719,14 +6577,7 @@ extern "C" const unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vf
 // Vtable of BSTArrayBase::IAllocatorFunctor.  // src: PDB 1.10.155
 extern "C" const unsigned char BSTArrayBase_IAllocatorFunctor_vftable[];
 
-struct TESObjectREFR;
 
-// Actor: reference-count field at +0x28 (lock inc dword ptr [actor+0x28]).  // src: PDB 1.10.155
-struct Actor
-{
-    char pad[0x28];
-    long m_uiRefCount;
-};
 
 // BSHandleRefObject embedded at TESObjectREFR+0x20.  // src: CommonLibF4
 struct BSHandleRefObject
@@ -7163,23 +7014,8 @@ bool ProcessLists_lambda_6a25d20a_operator_call(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x140f12ee0
 namespace ns_ProcessLists_lambda_bd804c1c_operator_call {
-// Bounding-volume types of the physics library.  src: PDB 1.10.155
-struct hkVector4f
-{
-    __m128 m_quad;
-};
 
-struct hkAabb
-{
-    hkVector4f m_min;
-    hkVector4f m_max;
-};
 
-// Collision filter information of one rigid body.  src: PDB 1.10.155
-struct CFilter
-{
-    unsigned int uiFilter;
-};
 
 struct bhkNPCollisionObject;
 
@@ -8335,14 +8171,6 @@ uint32_t ProcessLists_lambda_c12dc436_operator_call(uint64_t arg1, uint64_t arg2
 
 // @f4 0x140f14590
 namespace ns_ProcessLists_lambda_cd5992cc_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -8476,14 +8304,6 @@ uint32_t BSTArray_Actor_BSScrapArrayAllocator_Add_NiPointer_Actor(PreviewArray* 
 namespace ns_BSTArray_Add_NiPointer_TESObjectREFR {
 struct ScrapHeap;
 
-// Array block taken from a scrap heap.  src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    virtual void v00();    // +0x00 vtable
-    void** data;           // +0x08
-    uint32_t capacity;     // +0x10
-};
 
 // Handle-counted part of a tracked object: reference count in the low ten bits of a flags word.
 class HandleRefObject
@@ -8550,7 +8370,6 @@ uint32_t TrackedArray::BSTArray_Add_NiPointer_TESObjectREFR(TrackedObject** valu
 namespace ns_AddUnique_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_BSTArray {
 // src: PC_PDB_2019 0x140f147e0
 
-class Actor;
 
 template <int ID, int Version>
 class BSUntypedPointerHandle
@@ -8682,7 +8501,6 @@ unsigned int PointerArray::AddUnique_SyncQueueObj(const NiPointer<Element>& a_ob
 namespace ns_ArrayPartitionRecursive_lambda_0877561c {
 // src: PC_PDB_2019 0x140f14a00
 
-class Actor;
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -8800,7 +8618,6 @@ namespace ns_BSTArray_ConditionalRemove_lambda_14823080 {
 // src: PDB 1.10.155 0x140f14ec0 (the function's name and parameters)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method and layout names of the stand-in types)
 
-class Actor;
 
 template <class T, class TAllocator>
 class BSTArray;
@@ -8931,7 +8748,6 @@ private:
     unsigned int GetIndex(BSTArrayIterator<T> aIter) { return static_cast<unsigned int>(&(*aIter) - static_cast<T*>(this->QBuffer())); }
 };
 
-class HandleManager;
 
 // ours: a descriptive name for the handle table's entry (the PDB has no such type); its flags word and object pointer are read from the game's instructions and unproven
 struct BSPointerHandleEntryStandIn
@@ -9743,16 +9559,6 @@ struct FindTempEffectFunctor {
 };
 }
 
-template <class T>
-class BSTArrayIterator {
-public:
-    BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    bool operator!=(const BSTArrayIterator& aRhs) const { return pEntry != aRhs.pEntry; }
-    BSTArrayIterator& operator++() { ++pEntry; return *this; }
-    T& operator*() const { return *pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -9910,16 +9716,6 @@ struct FindTempEffectFunctor {
 };
 }
 
-template <class T>
-class BSTArrayIterator {
-public:
-    BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    bool operator!=(const BSTArrayIterator& aRhs) const { return pEntry != aRhs.pEntry; }
-    BSTArrayIterator& operator++() { ++pEntry; return *this; }
-    T& operator*() const { return *pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -10245,23 +10041,6 @@ public:
     uint32_t ownerID;  // src: reasoned name
 };
 
-// Points at one element of a BSTArray.  src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* item) : ptr(item) {}
-
-    T& operator*() const { return *ptr; }
-    BSTArrayIterator& operator++()
-    {
-        ++ptr;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return ptr != other.ptr; }
-
-    T* ptr;
-};
 
 // The engine's dynamic array.  src: PC_PDB_2019 (class name)
 template <class T, class Allocator>
@@ -10784,13 +10563,6 @@ public:
     virtual void SaveGame(BGSSaveGameBuffer* pBuffer); // 30 (0x180)
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 namespace BSContainer {
     enum ForEachResult {
@@ -11199,10 +10971,6 @@ struct BSHandleRefObject {
       DeleteThis();
   }
 };
-struct TESForm {
-  virtual ~TESForm();
-  char formData[0x18];
-};
 struct TESObjectREFR : TESForm, BSHandleRefObject {
   char referenceState[0x90];
   NiPoint3A angle, position;
@@ -11222,9 +10990,6 @@ struct ActorPtr {
 private:
   ActorPtr(const ActorPtr &);
   ActorPtr &operator=(const ActorPtr &);
-};
-struct ActorHandle {
-  unsigned value;
 };
 extern bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ActorHandle &, Actor *&) throw();
 extern Actor *pPlayer_2;
@@ -11317,10 +11082,6 @@ struct BSHandleRefObject {
       DeleteThis();
   }
 };
-struct TESForm {
-  virtual ~TESForm();
-  char formData[0x18];
-};
 struct TESObjectREFR : TESForm, BSHandleRefObject {
   char referenceState[0x90];
   NiPoint3A angle, position;
@@ -11340,9 +11101,6 @@ struct ActorPtr {
 private:
   ActorPtr(const ActorPtr &);
   ActorPtr &operator=(const ActorPtr &);
-};
-struct ActorHandle {
-  unsigned value;
 };
 extern bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ActorHandle &, Actor *&) throw();
 extern Actor *pPlayer_2;
@@ -13281,7 +13039,6 @@ uint32_t TESObjectCELL_RunAnimationsRunAnimationsParams_8_AttachedRefDataArraySc
 
 // @f4 0x140f19cc0
 namespace ns_BSTArray_ProcessListJobs_ActorProcessData_BSTArrayHeapAllocator_Add {
-class Actor;  // src: PDB 1.10.155
 
 // NiPointer<Actor>: one raw pointer member; its default constructor clears it.
 // src: PDB 1.10.155
@@ -13419,21 +13176,6 @@ namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_Add {
 class BSTempEffect : public NiRefObject {
 };
 
-// A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& other) : object(other.object)
-    {
-        T* pointer = other.object;
-        if (pointer) {
-            pointer->IncRefCount();
-        }
-        object = pointer;
-    }
-
-    T* object;
-};
 
 // BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>
 struct BSTempEffectNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -14532,14 +14274,6 @@ void* BSSimpleList_MuzzleFlash_GetItem(void* value)
 
 // @f4 0x140f1ac90
 namespace ns_ProcessListMovementInterface_GetMovementState {
-class RefBase
-{
-public:
-	virtual void v0();
-	virtual void Destroy();
-
-	volatile long refCount;     // 0x08
-};
 
 struct Object
 {
@@ -14571,14 +14305,6 @@ void* ProcessListMovementInterface_GetMovementState(void* self, uint32_t id)
 
 // @f4 0x140f1ad70
 namespace ns_BSTArray_BSTTuple_Actor_float_BSScrapArrayAllocator_InitialReserve {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -14600,14 +14326,6 @@ void Array::BSTArray_BSTTuple_Actor_float_BSScrapArrayAllocator_InitialReserve(u
 
 // @f4 0x140f1adb0
 namespace ns_BSTArray_InitialReserve_Actor_bhkNPCollisionObject {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -15513,7 +15231,6 @@ EntryIterator EntryArray::BSTArray_PackageLocationsAwaitingPaths_BSTArrayHeapAll
 
 // @f4 0x140f1ba60
 namespace ns_BSTArray_RemoveAt_SyncQueueObj {
-class SyncQueueObj;
 
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -15742,7 +15459,6 @@ inline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-class Actor;   // src: RTTI
 
 // src: PDB 1.10.155 (member and special members)
 class BSUntypedPointerHandle
@@ -16413,15 +16129,7 @@ void init_TempChangeListLock()
 
 // @f4 0x142aad720
 namespace ns_init_bTaskletActorSceneGraphUpdates {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -16515,15 +16223,7 @@ void init_processListMovementInterfaceSingleton()
 
 // @f4 0x142aadb40
 namespace ns_init_uMaxAnimatedClothCount {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -16547,15 +16247,7 @@ void InitINISetting_uMaxClothCount_Cloth()
 
 // @f4 0x142aadba0
 namespace ns_init_uMaxSimulatedClothCount {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -16992,16 +16684,7 @@ void* atexit_processListMovementInterfaceSingleton()
 
 // @f4 0x142be4b90
 namespace ns_atexit_uMaxAnimatedClothCount {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* uMaxAnimatedClothCount;
@@ -17020,16 +16703,7 @@ void atexit_uMaxAnimatedClothCount()
 
 // @f4 0x142be4bd0
 namespace ns_atexit_uMaxSimulatedClothCount {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* uMaxSimulatedClothCount;

@@ -4,6 +4,7 @@
 #include <math.h>
 #include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "NiPoint3A.h"
 
 // @f4 0x1425499b0
 namespace ns_MovementPlannerAgentNavmeshBounds_CheckVelocity {
@@ -115,14 +116,6 @@ bool PathBoundary::MovementPlannerAgentNavmeshBounds_CheckVelocity(const PathPoi
 
 // @f4 0x14254a4b0
 namespace ns_CheckPathAgainstPolygonFunctor_ctor {
-// A point padded to 16 bytes.  src: f4decomp_symbols.json (NiPoint3A)
-class NiPoint3A {
-public:
-    float x;
-    float y;
-    float z;
-    float w;
-};
 
 // A path the pathing code found.  src: f4decomp_symbols.json (BSPathingSolution)
 class BSPathingSolution {

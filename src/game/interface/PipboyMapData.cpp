@@ -29,6 +29,16 @@
 #include "shared/SetEntry.h"
 #include "shared/SetTable.h"
 #include "shared/TableEntry.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
+#include "TESObjectREFR.h"
+#include "shared/PipboyValue.h"
+#include "TESForm.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "shared/PipboyDataGroup.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/CriticalSection.h"
 
 // @f4 0x140c233f0
 namespace ns_PipboyMapData_lambda_3917b636_operator_call {
@@ -321,15 +331,6 @@ public:
     Entry* pEntries;          // 28
 };
 
-// src: RTTI (PipboyValue, reduced)
-class PipboyValue
-{
-public:
-    virtual ~PipboyValue();
-
-    uint32_t uiId;            // 08
-    PipboyValue* pParent;     // 10
-};
 
 // src: RTTI (PipboyPrimitiveValue<T>)
 template <class T>
@@ -467,15 +468,6 @@ public:
     Entry* pEntries;          // 28
 };
 
-// src: RTTI (PipboyValue, reduced)
-class PipboyValue
-{
-public:
-    virtual ~PipboyValue();
-
-    uint32_t uiId;            // 08
-    PipboyValue* pParent;     // 10
-};
 
 // src: RTTI (PipboyPrimitiveValue<T>)
 template <class T>
@@ -613,15 +605,6 @@ public:
     Entry* pEntries;          // 28
 };
 
-// src: RTTI (PipboyValue, reduced)
-class PipboyValue
-{
-public:
-    virtual ~PipboyValue();
-
-    uint32_t uiId;            // 08
-    PipboyValue* pParent;     // 10
-};
 
 // src: RTTI (PipboyPrimitiveValue<T>)
 template <class T>
@@ -858,10 +841,6 @@ void PipboyMapData_DoClearData(MapData* data)
 
 // @f4 0x140c24200
 namespace ns_PipboyMapData_DoClearSink {
-template <class E> class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-};
 template <class E> class BSTEventSource {
 public:
     void UnregisterSink(BSTEventSink<E>* pSink) throw();
@@ -876,14 +855,6 @@ public:
         if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
             DeleteThis();
     }
-};
-class TESForm {
-public:
-    virtual ~TESForm();
-    void* sourceFiles;
-    unsigned formFlags, formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
 };
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -917,7 +888,6 @@ template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
     unsigned value;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 template <class T, class Allocator = BSTArrayHeapAllocator> class BSTArray : public Allocator, public BSTArrayBase {
@@ -939,7 +909,6 @@ struct HandleEntry {
     NiPointer<BSHandleRefObject> spPointer;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut) throw();
@@ -1002,12 +971,6 @@ inline void PlayerUpdateEvent::UnregisterSink(BSTEventSink<PlayerUpdateEvent>* a
 }
 extern ActorCellSourceHolder* pPlayer_2;
 
-class PipboyDataGroup {
-public:
-    virtual ~PipboyDataGroup();
-    virtual void DoClearSink();
-    char pad[0x98 - 8];
-};
 
 class PipboyMapData : public PipboyDataGroup,
                       public BSTEventSink<TravelMarkerStateChange::Event>,
@@ -1264,12 +1227,7 @@ class BGSDefaultObjectManager {
 public:
     BGSKeyword* clearableLocationKeyword;
 };
-template<class T> class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 struct TESLocationClearedEvent { const BGSLocation* pLoc; };
-template<class T> class BSTEventSource;
 enum BSEventNotifyControl { kContinue, kStop };
 template<class T> class BSTEventSink {
 public:
@@ -1315,11 +1273,6 @@ struct TravelMarkerTable {
     };
 };
 
-class PipboyDataGroup {
-protected:
-    virtual ~PipboyDataGroup();
-    char data[0x90];
-};
 class PipboyMapEventSinks : public PipboyDataGroup {
     char otherSinks[0x40];
 };
@@ -1670,17 +1623,8 @@ void PipboyMapData_UpdateCurrLocationNames(int64_t argument1)
 
 // @f4 0x140c269c0
 namespace ns_PipboyMapData_UpdateQuestAndDoorMarkers {
-struct CriticalSection {
-  void *state[5];
-};
 extern "C" __declspec(dllimport) void EnterCriticalSection(CriticalSection *);
 extern "C" __declspec(dllimport) void LeaveCriticalSection(CriticalSection *);
-struct PipboyValue {
-  void *vtable;
-  unsigned id;
-  bool dirtyGame, dirtyCompanion;
-  PipboyValue *parent;
-};
 struct PipboyObject;
 struct Entry {
   const char *key;
@@ -2346,7 +2290,6 @@ int PipboyMapData_lambda_ab494eda_operator_call(MapMarkerPipboyClosure* self, Ma
 
 // @f4 0x140c283a0
 namespace ns_PipboyMapData_lambda_f6114e88_operator_call {
-struct TESObjectREFR;
 
 struct FormEvent
 {
@@ -2932,10 +2875,6 @@ public:
 
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 
-class PipboyValue {
-public:
-	char header[24]; // src: PC_PDB_2019 0x140c299f0
-};
 
 template <class T>
 class PipboyPrimitiveValue : public PipboyValue {
@@ -4643,7 +4582,6 @@ private:
     uint32_t uiPreviousContext;
 };
 
-class TESObjectREFR;
 
 // src: reasoned (a quest target: the references it currently points at in an array at 0x20)
 class TESQuestTarget
@@ -7019,12 +6957,6 @@ MapMarkerDataPipboyObjectEntry* MapMarkerDataPipboyObjectEntryKernel::GetNewEntr
 
 // @f4 0x140c2e750
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSPointerHandle_PipboyObject {
-// reasoned name: hands out the next free slot of a scatter (hash) table, scanning down from the free offset
-struct ScatterEntry {
-    void* key;
-    void* value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable {
     uint32_t unk00;
@@ -7317,16 +7249,7 @@ enum BSEventNotifyControl {
     BSEventNotifyControl_Stop = 1
 };
 
-template <class Event>
-class BSTEventSource;
 
-// Receives events of one type.  src: RTTI
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 struct PlayerUpdateEvent;
 
@@ -8351,12 +8274,6 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_MapMarkerData_PipboyObject_BST
 
 // @f4 0x140c2fae0
 namespace ns_BSTScatterTableKernel_SetAt_PipboyMapData_3 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

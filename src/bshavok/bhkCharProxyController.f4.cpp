@@ -12,11 +12,12 @@
 #include <xmmintrin.h>
 #include "BSScrapArray.h"
 #include "NiObject.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpMaterialIdDiscriminant.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x141dc2a90
 namespace ns_bhkCharProxyController_dtor {
-struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {
-};
 
 class hknpThreadSafetyCheck {
 public:
@@ -290,20 +291,8 @@ void bhkCharProxyController::BeforeWholePhysicsUpdate_UpdateTriggersSeen()
 
 // @f4 0x141dc5130
 namespace ns_bhkCharProxyController_InitPhysicsSystemImpl {
-class hknpShape : public hkReferencedObject {};
 struct hknpBodyQualityIdDiscriminant;
-struct hknpBodyQualityId
-    : hkHandle<hkUint8, 0xff, hknpBodyQualityIdDiscriminant> {
-};
-struct hknpMaterialIdDiscriminant;
-struct hknpMaterialId : hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> {
-};
 struct hknpMotionIdDiscriminant;
-struct hknpMotionId : hkHandle<hkUint32, 0x7fffffff, hknpMotionIdDiscriminant> {
-  hknpMotionId() {}
-  explicit hknpMotionId(int value)
-      : hkHandle<hkUint32, 0x7fffffff, hknpMotionIdDiscriminant>(value) {}
-};
 
 enum hknpBodyFlags { PROXY_BODY_FLAGS = 0x4000100 };
 
@@ -326,26 +315,7 @@ struct hknpBodyCinfo {
   hkReferencedObject *m_localFrame;
 };
 
-struct hknpMaterial {
-  hknpMaterial();
 
-  const char *m_name;
-  hkUint32 m_isExclusive;
-  hkInt32 m_flags;
-  hkUint8 m_triggerType;
-  unsigned char m_triggerManifoldTolerance;
-  hkHalf m_dynamicFriction, m_staticFriction, m_restitution;
-  unsigned char m_frictionCombinePolicy, m_restitutionCombinePolicy;
-  hkHalf m_weldingTolerance;
-  float m_maxContactImpulse, m_fractionOfClippedImpulseToApply;
-  unsigned char m_massChangerCategory;
-  hkHalf m_massChangerHeavyObjectFactor;
-  char contactSettings[0x28];
-};
-
-struct hknpMotionPropertiesId : hkHandle<hkUint16, 0xffff, struct MotionPropertiesTag> {
-  explicit hknpMotionPropertiesId(int id) : hkHandle<hkUint16, 0xffff, MotionPropertiesTag>(id) {}
-};
 class hknpMotionCinfo {
 public:
   hknpMotionPropertiesId m_motionPropertiesId;
@@ -359,7 +329,6 @@ public:
   void initializeAsKeyFramed(const hknpBodyCinfo *, int);
 };
 
-class hknpMotionProperties;
 class hknpPhysicsSystemData : public hkReferencedObject {
 public:
   hknpPhysicsSystemData();
@@ -496,10 +465,6 @@ struct WorldLock
     }
 };
 
-struct hkVector4f
-{
-    __m128 m_quad;
-};
 
 struct hkTransformf
 {
@@ -610,40 +575,8 @@ public:
 // hkContainerHeapAllocator::s_alloc.  src: Havok SDK
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
-// Havok's dynamic array.  src: Havok SDK (hkArray)
-template <class T, class Allocator>
-class hkArray {
-public:
-    enum {
-        CAPACITY_MASK = 0x3fffffff,
-        DONT_DEALLOCATE_FLAG = 0x80000000,
-    };
 
-    hkArray() : m_data(nullptr), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
-    ~hkArray()
-    {
-        int capacityAndFlags = m_capacityAndFlags;
-        m_size = 0;
-        if (capacityAndFlags >= 0) {
-            Allocator::get().bufFree(m_data, (capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// Havok's 4-float vector.  src: Havok SDK (hkVector4f)
-struct hkVector4f {
-    __m128 m_quad;
-};
 
 // The times of a simulation step.  src: PC_PDB_2019 hkStepInfo
 class hkStepInfo {
@@ -752,7 +685,6 @@ struct ThreadLocalCharRBDeferredCmds {
     Unknown_CmdArray DeferredHkObjectInteractionsCmdA;
 };
 
-class hkReferencedObject;
 // The collision objects whose release is deferred.
 class Unknown_ReleaseArray;
 
@@ -1189,13 +1121,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {
 };
 
-// src: Havok SDK (hknpThreadSafetyCheck)
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 struct hknpBodyId
 {
@@ -1212,12 +1137,6 @@ public:
     hknpThreadSafetyCheck& rCheck;
 };
 
-// src: Havok SDK (hknpBody, 0x90 bytes)
-class hknpBody
-{
-public:
-    char cData[0x90];
-};
 
 // src: Havok SDK (hknpWorld)
 class hknpWorld
@@ -1390,9 +1309,7 @@ bool bhkCharProxyController::GetCurrentCollisionsImpl(BSScrapArray<const hknpBod
 
 // @f4 0x141dc6040
 namespace ns_bhkCharProxyController_CheckPenetrationImpl {
-class hkTransformf;
 class hknpCollisionFilter;
-class hknpShape;
 
 struct hknpBody {
     char m_transform[0x40];
@@ -1457,11 +1374,6 @@ public:
     char pad2c[0x400 - 0x2c];
 };
 
-class hknpThreadSafetyCheck {
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 struct ReadAccessScope {
     hknpThreadSafetyCheck &check;
@@ -1605,10 +1517,6 @@ public:
     hkPadSpu<float> m_invDeltaTime;    // 0C
 };
 
-struct hknpBodyId
-{
-    hkUint32 m_serialAndIndex;
-};
 
 class hknpThreadSafetyCheck
 {

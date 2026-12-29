@@ -4,21 +4,11 @@
 #include "BSFixedString.h"
 #include "BSReadWriteLock.h"
 #include "Scaleform_GFx_Value.h"
+#include "shared/SWFToCodeFunctionHandler.h"
+#include "shared/BSInputEventUser.h"
+#include "shared/BSGFxShaderFXTarget.h"
 
-// src: RTTI and modding community, menu layout
-class SWFToCodeFunctionHandler
-{
-public:
-    virtual ~SWFToCodeFunctionHandler();
-    unsigned int refCount;
-};
 
-class BSInputEventUser
-{
-public:
-    virtual ~BSInputEventUser();
-    bool inputEventHandlingEnabled;
-};
 
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser
 {
@@ -35,7 +25,6 @@ public:
     uint64_t lastAdvanceTime;
 };
 
-class BSGFxShaderFXTarget;
 class BSGFxShaderFXTargetContainer;
 struct UIShaderFXInfo;
 

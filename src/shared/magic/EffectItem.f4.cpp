@@ -2,12 +2,12 @@
 #include "f4_common.h"
 #include <new>
 #include "Setting.h"
+#include "TESForm.h"
 
 // @f4 0x14006cea0
 namespace ns_EffectItem_Copy {
 // src: PC_PDB_2019 0x14006cea0
 
-class TESForm;
 
 class TESCondition
 {

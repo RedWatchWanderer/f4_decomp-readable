@@ -31,6 +31,15 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/Point3.h"
 #include "shared/SortedRange.h"
+#include "NiObjectNET.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "SEX.h"
+#include "shared/TESDataHandler.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "NiTransform.h"
+#include "ENUM_FORM_ID.h"
+#include "shared/Visitor.h"
 
 // @f4 0x1406877b0
 namespace ns_BSFaceGenUtils_lambda_3917b636_operator_call {
@@ -313,9 +322,6 @@ struct Cls {
     uint8_t unk00[0x18];
 };
 
-struct BSFixedString {
-    void* data;
-};
 
 struct Param {
     BSFixedString str;
@@ -434,9 +440,7 @@ namespace ns_BSFaceGenUtils_GetFaceGenMorphDataHead {
 // addr: 0x140687d80
 // src: reasoned; PC_PDB_2019 0x140687d80 (BSFaceGenUtils::GetFaceGenMorphDataHead, param apGeom)
 
-struct BSFixedString;
 struct NiRTTI;
-struct NiObjectNET;
 struct BSFaceGenModel;
 
 struct NiObject {
@@ -501,9 +505,7 @@ namespace ns_BSFaceGenUtils_GetFaceGenMorphDataHair {
 // addr: 0x140687e10
 // src: reasoned; PC_PDB_2019 0x140687e10 (BSFaceGenUtils::GetFaceGenMorphDataHair, param apGeom)
 
-struct BSFixedString;
 struct NiRTTI;
-struct NiObjectNET;
 struct BSFaceGenModel;
 
 struct NiObject {
@@ -594,10 +596,6 @@ class BSFaceGenAnimationData : public NiExtraData {};
 extern "C" const NiRTTI BSFaceGenAnimationData_ms_RTTI; // BSFaceGenAnimationData RTTI.
 
 
-template <class T> struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
 template <class T> class NiPointer {
 public:
@@ -1322,9 +1320,6 @@ extern "C" void BSFixedString_ctor_char(void* self, const char* str);
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" bool BSFaceGenUtils_PrepareHeadGeometry(void* self, void* a, void* b);
 
-struct BSFixedString {
-    void* data;
-};
 
 extern "C" bool BSFaceGenUtils_PreparePreprocessedHeadPart(void* self, void* arg2, void* arg3)
 {
@@ -2151,7 +2146,6 @@ class Actor;
 class BGSColorForm;
 class TESRace;
 
-enum SEX { kMale, kFemale };
 
 class BGSHeadPart {
 public:
@@ -2320,7 +2314,6 @@ public:
     TESNPC* GetNPC() const;
 };
 
-class TESDataHandler;
 extern Actor* pPlayer_2;
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern TESRace* DefaultRace_pForm;
@@ -4410,25 +4403,6 @@ namespace BSContainer {
 enum class ForEachResult { Stop, Continue };
 }
 
-// src: PC_PDB_2019
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-    T& operator*() const { return *item; }
-
-    BSTArrayIterator operator++(int)
-    {
-        BSTArrayIterator previous = *this;
-        ++item;
-        return previous;
-    }
-
-private:
-    T* item;
-};
 
 // src: modding community
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -4699,34 +4673,7 @@ namespace BSContainer
 	};
 }
 
-enum SEX
-{
-	SEX_NONE = -1,
-	SEX_MALE = 0,
-	SEX_FEMALE = 1,
-	SEX_COUNT = 2
-};
 
-// src: PDB 1.10.155 (class, member and method names)
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-	bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-	const T& operator*() const { return *pCurrent; }
-	BSTArrayConstIterator& operator++()
-	{
-		++pCurrent;
-		return *this;
-	}
-
-protected:
-	BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
-	template <class TElement, class TAllocator>
-	friend class BSTArray;
-
-	const T* pCurrent;
-};
 
 // src: PDB 1.10.155 (class template and its begin and end)
 template <class T, class TAllocator>
@@ -4891,7 +4838,6 @@ public:
     void* pData;
 };
 
-class NiTransform;
 class hclBSWorld;
 
 class NiAVObject
@@ -5248,21 +5194,6 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* apBuffer, uint32_t* apInitState);
-
-public:
-    void* Allocate(size_t auiSize, uint32_t auiAlign, bool abAligned);
-
-    static __forceinline MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager&>(MemoryManager_Instance_cbuffer);
-    }
-};
 
 template <class T>
 class BSTAtomicValue {
@@ -6479,7 +6410,6 @@ void BGSHeadPart_ForEachExtraHeadPart_lambda_a18f3f1b(const EntryGroup& group, c
 
 // @f4 0x140691c20
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_aa13ca36 {
-enum ENUM_FORM_ID {}; enum SEX {};
 namespace BSContainer {enum ForEachResult {Stop,Continue};}
  class TESRace; class BGSTextureSet;
 class TESNPC {public:SEX GetSex();TESRace* Race()const{return *reinterpret_cast<TESRace*const*>(reinterpret_cast<const char*>(this)+440);}};
@@ -7756,7 +7686,6 @@ public:
     NiTObjectArray children;
 };
 
-class Visitor;
 
 uint32_t BSFaceGenUtils_lambda_801245ce_operator_call(Visitor* visitor, NiNode* node);
 

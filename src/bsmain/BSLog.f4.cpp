@@ -6,6 +6,7 @@
 #include <time.h>
 #include <windows.h>
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141cf37f0
 namespace ns_BSLog_ctor {
@@ -287,10 +288,6 @@ struct InitializedSpinLock : BSSpinLock
     }
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 class BSThread
 {

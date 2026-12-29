@@ -12,12 +12,13 @@
 #include <new>
 #include <string.h>
 #include "shared/FixedString.h"
+#include "shared/InputEvent.h"
+#include "shared/Factory.h"
 
 // @f4 0x142113b00
 namespace ns_MenuCursor_ctor {
 extern SettingT<INISettingCollection> fDefaultGamepadCursorSpeed_G;
 
-class InputEvent;
 class BSInputEventReceiver {
 public:
     virtual void PerformInputProcessing(const InputEvent* apEvent) = 0;
@@ -611,7 +612,6 @@ void MenuCursor_RestoreDefaultGamepadCursorSpeed(Object* apThis)
 namespace ns_MenuCursor_SetCursorPos {
 struct Event;
 struct Queue;
-struct Factory;
 
 Event* BSGFxEventBuffer_GetMouseEvent(Factory* factory, int type, int flags, int x, int y, float value, int extra);
 Queue* InterfaceStrings_QTopMenu();

@@ -9,6 +9,7 @@
 #include "hkbGeneratorOutput.h"
 #include "hkbContext.h"
 #include "havok_base.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
 
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[];
@@ -169,7 +170,6 @@ extern const hkArray<hkQsTransformf>& hkaPose_getSyncedPoseLocalSpace(const hkaP
 // The second argument passes the source pose address at full pointer width.
 extern void hkString_memCpy(void* dst, const void* src, int nbytes);
 
-class hkbGeneratorPartitionInfo;
 struct hkbGeneratorOutput::Tracks {
     enum StandardTracks { TRACK_WORLD_FROM_MODEL, TRACK_EXTRACTED_MOTION, TRACK_POSE };
 

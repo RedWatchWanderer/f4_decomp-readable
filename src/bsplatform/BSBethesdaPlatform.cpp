@@ -22,6 +22,8 @@
 #include "shared/CallbackSlot.h"
 #include "shared/RefStub.h"
 #include "shared/SettingLifetime.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/BSStaticStringT.h"
 
 // @f4 0x142571ec0
 namespace ns_BSPlatform_BSBethesdaPlatform_InitSDM {
@@ -3281,7 +3283,6 @@ protected:
     static void UpdateInitState(char*, unsigned int*);
 };
 
-struct DynamicMemoryManagementPol {};
 
 template <class T, int N, class MemoryPolicy>
 class BSStringT {
@@ -3385,11 +3386,6 @@ struct BSStringT<CharT, N, DynamicMemoryManagementPol> : DynamicMemoryManagement
 	}
 };
 
-// src: PDB 1.10.155
-template <int N>
-struct BSStaticStringT : BSStringT<char, N, FixedLengthMemoryManagementPol>
-{
-};
 
 namespace BSPlatform
 {
@@ -7052,9 +7048,6 @@ struct ContextScope {
     ~ContextScope() { etMemContextS = previous; }
 };
 
-struct SettingLifetime {
-    ~SettingLifetime();   // Setting::~Setting
-};
 
 struct SettingInit : SettingLifetime {
     __forceinline SettingInit()
@@ -7092,9 +7085,6 @@ struct ContextScope {
     ~ContextScope() { etMemContextS = previous; }
 };
 
-struct SettingLifetime {
-    ~SettingLifetime();   // Setting::~Setting
-};
 
 struct SettingInit : SettingLifetime {
     __forceinline SettingInit()

@@ -6,6 +6,12 @@
 #include <string.h>
 #include <new>
 #include "shared/BSTArrayIteratorBase.h"
+#include "BSPointerHandle.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
+#include "BSExtraData.h"
+#include "Actor.h"
+#include "TESForm.h"
 
 // @f4 0x140baa5b0
 namespace ns_RobotModMenu_dtor {
@@ -69,7 +75,6 @@ public:
 };
 class TESObjectREFR;
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle;
-template <class T, class Handle> class BSPointerHandle;
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -104,10 +109,6 @@ extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntr
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
     unsigned value;
-};
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle(const BSPointerHandle& h) { this->value = h.value; }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 class HandleManager;
@@ -242,25 +243,7 @@ void BSTArrayBase_ctor(BSTArrayBase* apBase);
 void BSTArrayBase_dtor(BSTArrayBase* apBase);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* apAllocator);
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    long m_uiRefCount;
-};
-
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 template <class T>
 class NiPointer
@@ -302,7 +285,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class BSExtraData;
 
 class BaseExtraList
 {
@@ -346,7 +328,6 @@ public:
     ExtraDataList* pExtraList;
 };
 
-class Actor;
 
 class BSUntypedPointerHandle
 {
@@ -655,7 +636,6 @@ void RobotModMenu::BaseBotBuildConfirmed()
 namespace ns_BSTArray_ConstructItems_WorkbenchMenuBase_RobotModMenu {
 class BGSConstructibleObject;
 class TESBoundObject;
-class TESForm;
 class BGSPerk;
 namespace BGSMod { namespace Attachment { class Mod; } }
 struct BGSTypedFormValuePair { union SharedVal; };

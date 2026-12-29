@@ -8,6 +8,9 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include <new>
+#include "NiPointer.h"
+#include "BSTArray_inst.h"
+#include "NiAVObject.h"
 
 // @f4 0x141cd5970
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -38,27 +41,6 @@ public:
 class NiCloningProcess;
 
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject) {}
-    NiPointer& operator=(const NiPointer& arPointer)
-    {
-        T* pOld = m_pObject;
-        T* pNew = arPointer.m_pObject;
-        if (pOld != pNew)
-        {
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* m_pObject;
-};
 
 class __declspec(align(16)) NiAVObject : public NiObject
 {
@@ -75,10 +57,6 @@ public:
     char cUnk10[0x130];
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 class BSParticleSystem;
 
@@ -223,19 +201,9 @@ BSMasterParticleSystem* BSParticleSystemManager::MakeMasterParticleSystem(NiNode
 // @f4 0x141cd7060
 namespace ns_BSParticleSystemManager_QueuedMPS_dtor {
 
-class NiAVObject : public NiRefObject {};
 class NiNode : public NiAVObject {};
 class BSValueNode : public NiNode {};
 
-template <class T> class NiPointer {
-public:
-    ~NiPointer() {
-        if (pObject)
-            pObject->DecRefCount();
-    }
-
-    T* pObject;
-};
 
 template <class T, class A> class BSTArray : public A, public BSTArrayBase {
 public:

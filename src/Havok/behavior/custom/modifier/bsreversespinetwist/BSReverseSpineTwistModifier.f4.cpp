@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "hkbGeneratorOutput.h"
 
 // @f4 0x141f73b70
 namespace ns_BSReverseSpineTwistModifier_ctor {
@@ -104,7 +105,7 @@ class HavokReference{public:virtual void slot0();virtual void slot1();virtual vo
 class hkaSkeleton:public HavokReference{public:void*f10;void*f18;void*f20;void*f28;void*f30;void*referencePose;};
 template<class T>class hkRefPtr{public:T*p;hkRefPtr(T*value=0):p(value){if(p)p->Add();}hkRefPtr(const hkRefPtr&other){if(other.p)other.p->Add();p=other.p;}~hkRefPtr(){if(p)p->Drop();}};
 class hkbCharacterSetup{public:void*f0;void*f8;void*f10;void*f18;hkRefPtr<hkaSkeleton>m_skeleton;};class hkbCharacter{public:void*f0;void*f8;void*f10;void*f18;void*f20;void*f28;void*f30;void*f38;void*f40;void*f48;void*f50;void*f58;void*f60;void*f68;void*f70; hkbCharacterSetup*m_setup;};
-class hkbContext{public:hkbCharacter*m_character;};class hkbGeneratorOutput;class BSReverseSpineTwistModifier;
+class hkbContext{public:hkbCharacter*m_character;};class BSReverseSpineTwistModifier;
 void BSReverseSpineTwistModifierUtils_modifyInternal(BSReverseSpineTwistModifier*,hkbGeneratorOutput*,void*);
 class BSReverseSpineTwistModifier{public:virtual void modify(const hkbContext&,hkbGeneratorOutput&);};
 void BSReverseSpineTwistModifier::modify(const hkbContext&context,hkbGeneratorOutput&inOut){hkaSkeleton*skeleton=(context.m_character&&context.m_character->m_setup?context.m_character->m_setup->m_skeleton:hkRefPtr<hkaSkeleton>()).p;if(skeleton)BSReverseSpineTwistModifierUtils_modifyInternal(this,&inOut,skeleton->referencePose);}

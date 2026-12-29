@@ -30,6 +30,13 @@
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
 #include "shared/VtableObject.h"
+#include "shared/CombatObjectBase.h"
+#include "NiPointer.h"
+#include "NiRefObject.h"
+#include "Actor.h"
+#include "shared/CombatBlackboardKey.h"
+#include "shared/HandleManager.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1409b5490
 namespace ns_CombatSuppressiveFireBehavior_LoadGame {
@@ -70,30 +77,12 @@ uint32_t CombatSuppressiveFireBehavior_GetObjectType()
 
 // @f4 0x1409b5a70
 namespace ns_CombatSuppressiveFireRequest_CreateSuppressiveFireBehavior {
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 
 void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
 
-class Actor;
 
 template <class T>
 class CombatFlagsT
@@ -112,27 +101,6 @@ public:
 	CombatSuppressiveFireBehavior(Actor* a_suppressor, Actor* a_actor, const NiPoint3& a_threat, TYPE a_type, CombatFlagsT<int> a_flags) throw();
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer& operator=(T* a_object)
-	{
-		T* old = m_object;
-		if (old != a_object) {
-			if (a_object) {
-				_InterlockedIncrement(&a_object->m_refCount);
-			}
-			m_object = a_object;
-			if (old) {
-				old->DecRefCount();
-			}
-		}
-		return *this;
-	}
-
-	T* m_object;
-};
 
 class CombatSuppressiveFireRequest
 {
@@ -176,7 +144,6 @@ public:
     char targets[16];
     unsigned first, second;
 };
-template<class T> class CombatBlackboardKey {};
 class CombatBlackboard {
 public:
     template<class T> bool Get(const CombatBlackboardKey<T>& key, T& value) const;
@@ -257,7 +224,6 @@ extern "C" bool CombatTacticalUtilities_CheckSuppressiveFireAvailable(Cls* self)
 
 // @f4 0x1409b5c40
 namespace ns_CombatTacticalUtilities_RequestSuppressiveFireBehavior {
-class HandleManager;
 class BSHandleRefObject {
 public:
   virtual ~BSHandleRefObject() throw();
@@ -269,15 +235,6 @@ public:
   }
 };
 
-class TESForm {
-public:
-  virtual ~TESForm() throw();
-  char pad08[0x8];
-  unsigned flags;
-  char pad14[6];
-  unsigned char formType;
-  char pad1b[5];
-};
 
 template <class T> class NiPointer {
 public:
@@ -1134,7 +1091,6 @@ protected:
     unsigned int uiAllocSize;
 };
 
-class Actor;
 template<unsigned IndexBits, unsigned AgeBits>
 class BSUntypedPointerHandle {
 public:
@@ -1175,7 +1131,6 @@ void BSTArray<Entry, BSScrapArrayAllocator>::ConstructItems<const Entry&>(
 namespace ns_FindFirstGreaterEqualSorted_BSTTuple_BSPointerHandle_Actor_CombatTacticalUtilities {
 // src: PC_PDB_2019 0x1409b7320
 
-class Actor;
 
 template <unsigned int T_BITS, unsigned int T_FLAGS>
 class BSUntypedPointerHandle
@@ -1184,12 +1139,6 @@ public:
     unsigned int uiHandle;
 };
 
-template <class T, class T_HANDLE>
-class BSPointerHandle
-{
-public:
-    T_HANDLE kHandle;
-};
 
 template <class T1, class T2>
 struct BSTTuple
@@ -1299,14 +1248,10 @@ unsigned int FindFirstGreaterEqualSorted<
 
 // @f4 0x1409b73b0
 namespace ns_FindFirstGreaterEqualSorted_BSTTuple_BSPointerHandle_Actor_CombatTacticalUtilities_2 {
-class Actor;
 template <unsigned int A, unsigned int B>
 class BSUntypedPointerHandle {
 public:
     uint32_t iBits;
-};
-template <class T, class H>
-class BSPointerHandle : public H {
 };
 
 template <class A, class B>
@@ -1399,13 +1344,6 @@ extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 class ScrapHeap;
 
-// The allocator of a BSScrapArray.  src: RTTI (BSScrapArrayAllocator)
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* pScrapHeap;
-    void* data;
-    uint32_t capacity;
-};
 
 // A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
 struct Unknown_Functor {
@@ -2929,7 +2867,6 @@ Registrant* AutoRegisterCombatObject_CombatSuppressiveFireBehavior_ctor(Registra
 namespace ns_AutoRegisterCreator_ctor_CombatSuppressiveFireBehavior {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class CombatObjectBase;
 class CombatSuppressiveFireBehavior;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
@@ -3432,7 +3369,6 @@ void* AutoRegisterFactory_scalar_deleting_dtor_CombatSuppressiveFireBehavior(Pol
 
 // @f4 0x1409b8d50
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatSuppressiveFireBehavior {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -3661,13 +3597,6 @@ public:
     virtual ~CombatObjectBase();
 };
 
-// A counted pointer to a NiRefObject.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-template <class T>
-struct NiPointer {
-    NiPointer() : object(0) {}
-
-    T* object;
-};
 
 // A number that starts at zero.  src: reasoned
 struct Counter {
@@ -3828,7 +3757,6 @@ namespace ns_BSTArray_Insert_Actor {
 // src: PC_PDB_2019 0x1409b90d0
 // src: public symbol name BSTArray<BSTTuple<BSPointerHandle<Actor>,float>, BSScrapArrayAllocator>::Insert
 
-class BSScrapArrayAllocator;
 
 // BSTArrayBase::InsertUninitialized
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* self, const BSTArrayBase::IAllocatorFunctor& allocator, void* items, uint32_t capacity, uint32_t index, uint32_t itemSize);

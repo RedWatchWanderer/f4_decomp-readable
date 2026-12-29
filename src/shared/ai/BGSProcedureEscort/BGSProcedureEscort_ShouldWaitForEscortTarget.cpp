@@ -6,6 +6,8 @@
 #include "BSTArray.h"
 #include <stdlib.h>
 #include <float.h>
+#include "shared/BSPathingSearchParameters.h"
+#include "shared/BSPathingActorAttributes.h"
 
 class TESObjectCELL {
 public:
@@ -100,18 +102,6 @@ public:
         BSPathingLocation_operator_assign(&Location, loc);
         Location.uiClientData = clientData;
     }
-};
-class BSPathingSearchParameters {
-public:
-    float fPreferredCostFactor, fTangentSmoothingFactor;
-    unsigned short uiRetryCount, uiFlags;
-};
-class BSPathingActorAttributes {
-public:
-    float fRadius, fHeight, fFloatHeight;
-    PathingPtr<BSPathingLockData> spLockData;
-    unsigned uiData;
-    unsigned char ucTraversalFlags;
 };
 class BSPathingRequest {
 public:

@@ -1,12 +1,12 @@
 #include "f4_common.h"
 #include "Actor.h"
+#include "NiAVObject.h"
 
 class BGSSoundDescriptorForm;
 class BSISoundDescriptor {
 public:
     struct ExtraResolutionData;
 };
-class NiAVObject;
 
 // Sound handle: id and state bytes as written by the constructor path in this function.
 class BSSoundHandle {

@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BSFixedString.h"
 template<class K,class V>struct BSTScatterTableDefaultKVStorage;
 template<class K>struct BSTScatterTableDefaultHashPolicy {};
 template<class T>struct BSTScatterTableHeapAllocator {};
@@ -35,7 +36,6 @@ public:BSTHashMap(void* sentinel):Base(sentinel){}
 };
 #include "BSTArray.h"
 #include <windows.h>
-class BSFixedString;
 extern unsigned int BSTScatterTableKernel_deadbeef_BSFixedString_uint;
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 void BSTArrayBase_ctor(BSTArrayBase*);

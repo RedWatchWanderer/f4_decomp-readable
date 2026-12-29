@@ -21,95 +21,11 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-// src: Havok (class name)
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
-// src: Havok (class name)
-class hkArrayUtil {
-public:
-    // src: PC_PDB_2019 0x1414d7200
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int elementSize);
-};
 
-// src: Havok (class name)
-template <class T, class Allocator = hkContainerHeapAllocator>
-class hkArray {
-public:
-    enum {
-        CAPACITY_MASK = 0x3FFFFFFF,         // src: Havok
-        DONT_DEALLOCATE_FLAG = 0x80000000   // src: Havok
-    };
 
-    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
 
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
 
-    void pushBack(const T& t)
-    {
-        if (m_size == getCapacity()) {
-            hkArrayUtil::_reserveMore(Allocator::get(), this, sizeof(T));
-        }
-        new (m_data + m_size) T(t);
-        m_size++;
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// src: Havok (class name)
-class hkStringPtr {
-public:
-    // src: PC_PDB_2019 0x1414b0100
-    hkStringPtr();
-    // src: PC_PDB_2019 0x1414b0120
-    hkStringPtr(const char* string);
-    // src: PC_PDB_2019 0x1414b0180
-    hkStringPtr(const hkStringPtr& strRef);
-    // src: PC_PDB_2019 0x1414b01c0
-    ~hkStringPtr();
-
-    const char* m_stringAndFlag;  // src: Havok
-};
-
-// src: Havok (class name)
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
-
-// src: Havok (class name)
-class hkReferencedObject : public hkBaseObject {
-public:
-    // Size of the object in the upper half; zero marks an object that is not reference counted.
-    uint16_t getMemorySizeAndFlags() const { return m_counts.m_memSizeAndFlags; }
-
-    void addReference() const
-    {
-        if (getMemorySizeAndFlags() != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue + 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
-        }
-    }
-
-    // src: reasoned name
-    struct Counts {
-        uint16_t m_referenceCount;   // src: Havok
-        uint16_t m_memSizeAndFlags;  // src: Havok
-    };
-
-    union {
-        mutable long m_memSizeAndRefCount;  // src: Havok
-        Counts m_counts;                    // src: reasoned name
-    };
-};
 
 // src: Havok (class name)
 template <class TYPE>
@@ -357,13 +273,6 @@ namespace ns_hkArrayUtil_constructWithCopy_hkFileSystem_Entry {
 // hkArrayUtil::constructWithCopy<hkFileSystem::Entry>: copy-constructs n entries from one.
 // src: symbol map (signature from the claim; the specialisation for non-POD types)
 
-class hkStringPtr
-{
-public:
-    hkStringPtr(const hkStringPtr& strRef);
-
-    const char* m_stringAndFlag;
-};
 
 class hkFileSystem
 {

@@ -6,6 +6,10 @@
 #include "Setting.h"
 #include "shared/BSTFactoryManager.h"
 #include "shared/BSTScatterTable.h"
+#include "shared/BSPathingSolution.h"
+#include "BSReadWriteLock.h"
+#include "BSFixedString.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x142549480
 namespace ns_MovementPlannerAgentNavmeshBounds_PathManagerUpdate {
@@ -35,7 +39,6 @@ public:
 class BSPathingCell;
 class BSNavmeshInfo;
 class BSNavmesh;
-class BSPathingSolution;
 
 // src: PC_PDB_2019 0x142488da0, with reasoned names for the location data
 class BSPathingLocation {
@@ -51,16 +54,6 @@ public:
     unsigned short triangleIndex;
 };
 
-// src: PC_PDB_2019, MovementPlannerAgentNavmeshBounds layout
-class BSReadWriteLock {
-public:
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-
-private:
-    unsigned int owningThread;
-    unsigned int lockCount;
-};
 
 // src: reasoned from the write-lock operations
 template <class T>
@@ -100,7 +93,6 @@ struct IMovementState {
     float DenormalizeAcceleration(float) const throw();
 };
 
-class BSFixedString;
 
 // src: RTTI and the virtual interface lookup
 struct IMovementInterface {
@@ -310,9 +302,6 @@ public:
     static void RegisterSaveType(uint8_t saveType, const BSFixedString& name);
 };
 
-struct NoOpPreviousValueFunctor {
-    uint8_t dummy;
-};
 
 extern "C" {
 extern uint32_t S4_MovementPlannerAgentNavmeshBounds;

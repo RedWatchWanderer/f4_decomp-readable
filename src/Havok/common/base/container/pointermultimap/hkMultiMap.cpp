@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include <Windows.h>
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include "hkMultiMap.h"
 
 // @f4 0x1419ea200
 namespace ns_hkMultiMap_ctor_hkMultiMapOperations_int {
@@ -221,56 +223,12 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {
@@ -303,56 +261,12 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {
@@ -379,48 +293,11 @@ void* hkMultiMap_operator_new_hkMultiMapIntegralOperations()
 namespace ns_hkMultiMap_operator_delete_hkMultiMapOperations {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(uintptr_t)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    uint32_t m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {
@@ -446,48 +323,11 @@ void hkMultiMap_operator_delete_hkMultiMapOperations(void* p, uint64_t __formal)
 namespace ns_hkMultiMap_operator_delete_hkMultiMapIntegralOperations {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(uintptr_t)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    uint32_t m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {
@@ -669,9 +509,6 @@ namespace ns_hkMultiMap_findKeyWithValue_hkMultiMapIntegralOperations {
 
 class Dummy;
 
-struct hkContainerHeapAllocator
-{
-};
 
 struct hkMultiMapIntegralOperations
 {
@@ -759,26 +596,8 @@ typedef int hkBool32;
 
 class Dummy;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
 
-    hkResultEnum m_enum;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
 namespace hkMath
 {
@@ -789,29 +608,6 @@ namespace hkMath
     }
 }
 
-template<typename KEY>
-struct hkMultiMapOperations
-{
-    static hkUint32 hash(KEY key, hkUint32 mod)
-    {
-        return hkUint32(hkUlong(key) >> 4) * 2654435761U & mod;
-    }
-
-    static void invalidate(KEY& key)
-    {
-        key = KEY(-1);
-    }
-
-    static hkBool32 isValid(KEY key)
-    {
-        return key != KEY(-1);
-    }
-
-    static hkBool32 equal(KEY key0, KEY key1)
-    {
-        return key0 == key1;
-    }
-};
 
 template<typename KEY, typename VAL, typename OPS, typename Allocator>
 class hkMultiMap
@@ -860,30 +656,7 @@ public:
     int   m_hashMod;
 };
 
-struct hkContainerHeapAllocator;
 
-struct hkMultiMapIntegralOperations
-{
-    static hkUint32 hash(hkUlong key, hkUint32 mod)
-    {
-        return hkUint32(key) * 2654435761U & mod;
-    }
-
-    static void invalidate(hkUlong& key)
-    {
-        key = hkUlong(-1);
-    }
-
-    static hkBool32 isValid(hkUlong key)
-    {
-        return key != hkUlong(-1);
-    }
-
-    static hkBool32 equal(hkUlong key0, hkUlong key1)
-    {
-        return key0 == key1;
-    }
-};
 
 template int hkMultiMap<unsigned __int64, unsigned __int64, hkMultiMapIntegralOperations, hkContainerHeapAllocator>::findNumEntries(unsigned __int64 key, unsigned __int64 val) const;
 }   // namespace ns_hkMultiMap_findNumEntries_hkMultiMapIntegralOperations
@@ -896,26 +669,8 @@ typedef int hkBool32;
 
 class Dummy;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
 
-    hkResultEnum m_enum;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
 namespace hkMath
 {
@@ -926,29 +681,6 @@ namespace hkMath
     }
 }
 
-template<typename KEY>
-struct hkMultiMapOperations
-{
-    static hkUint32 hash(KEY key, hkUint32 mod)
-    {
-        return hkUint32(hkUlong(key) >> 4) * 2654435761U & mod;
-    }
-
-    static void invalidate(KEY& key)
-    {
-        key = KEY(-1);
-    }
-
-    static hkBool32 isValid(KEY key)
-    {
-        return key != KEY(-1);
-    }
-
-    static hkBool32 equal(KEY key0, KEY key1)
-    {
-        return key0 == key1;
-    }
-};
 
 template<typename KEY, typename VAL, typename OPS, typename Allocator>
 class hkMultiMap
@@ -1010,7 +742,6 @@ public:
     int   m_hashMod;
 };
 
-struct hkContainerHeapAllocator;
 
 template Dummy* hkMultiMap<unsigned __int64, unsigned __int64, hkMultiMapOperations<unsigned __int64>, hkContainerHeapAllocator>::findOrInsertKey(unsigned __int64 key, unsigned __int64 def);
 }   // namespace ns_hkMultiMap_findOrInsertKey_hkMultiMapOperations
@@ -1023,26 +754,8 @@ typedef int hkBool32;
 
 class Dummy;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
 
-    hkResultEnum m_enum;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
 namespace hkMath
 {
@@ -1053,29 +766,6 @@ namespace hkMath
     }
 }
 
-template<typename KEY>
-struct hkMultiMapOperations
-{
-    static hkUint32 hash(KEY key, hkUint32 mod)
-    {
-        return hkUint32(hkUlong(key) >> 4) * 2654435761U & mod;
-    }
-
-    static void invalidate(KEY& key)
-    {
-        key = KEY(-1);
-    }
-
-    static hkBool32 isValid(KEY key)
-    {
-        return key != KEY(-1);
-    }
-
-    static hkBool32 equal(KEY key0, KEY key1)
-    {
-        return key0 == key1;
-    }
-};
 
 template<typename KEY, typename VAL, typename OPS, typename Allocator>
 class hkMultiMap
@@ -1137,30 +827,7 @@ public:
     int   m_hashMod;
 };
 
-struct hkContainerHeapAllocator;
 
-struct hkMultiMapIntegralOperations
-{
-    static hkUint32 hash(hkUlong key, hkUint32 mod)
-    {
-        return hkUint32(key) * 2654435761U & mod;
-    }
-
-    static void invalidate(hkUlong& key)
-    {
-        key = hkUlong(-1);
-    }
-
-    static hkBool32 isValid(hkUlong key)
-    {
-        return key != hkUlong(-1);
-    }
-
-    static hkBool32 equal(hkUlong key0, hkUlong key1)
-    {
-        return key0 == key1;
-    }
-};
 
 template Dummy* hkMultiMap<unsigned __int64, unsigned __int64, hkMultiMapIntegralOperations, hkContainerHeapAllocator>::findOrInsertKey(unsigned __int64 key, unsigned __int64 def);
 }   // namespace ns_hkMultiMap_findOrInsertKey_hkMultiMapIntegralOperations
@@ -1173,18 +840,7 @@ typedef int hkBool32;
 
 class Dummy;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 class hkMemoryAllocator
 {
@@ -1203,29 +859,6 @@ namespace hkMath
     }
 }
 
-template<typename KEY>
-struct hkMultiMapOperations
-{
-    static hkUint32 hash(KEY key, hkUint32 mod)
-    {
-        return hkUint32(hkUlong(key) >> 4) * 2654435761U & mod;
-    }
-
-    static void invalidate(KEY& key)
-    {
-        key = KEY(-1);
-    }
-
-    static hkBool32 isValid(KEY key)
-    {
-        return key != KEY(-1);
-    }
-
-    static hkBool32 equal(KEY key0, KEY key1)
-    {
-        return key0 == key1;
-    }
-};
 
 template<typename KEY, typename VAL, typename OPS, typename Allocator>
 class hkMultiMap
@@ -1534,26 +1167,8 @@ typedef int hkBool32;
 
 class Dummy;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
 
-    hkResultEnum m_enum;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
 namespace hkMath
 {
@@ -1564,29 +1179,6 @@ namespace hkMath
     }
 }
 
-template<typename KEY>
-struct hkMultiMapOperations
-{
-    static hkUint32 hash(KEY key, hkUint32 mod)
-    {
-        return hkUint32(hkUlong(key) >> 4) * 2654435761U & mod;
-    }
-
-    static void invalidate(KEY& key)
-    {
-        key = KEY(-1);
-    }
-
-    static hkBool32 isValid(KEY key)
-    {
-        return key != KEY(-1);
-    }
-
-    static hkBool32 equal(KEY key0, KEY key1)
-    {
-        return key0 == key1;
-    }
-};
 
 template<typename KEY, typename VAL, typename OPS, typename Allocator>
 class hkMultiMap
@@ -1642,7 +1234,6 @@ public:
     int   m_hashMod;
 };
 
-struct hkContainerHeapAllocator;
 
 template void hkMultiMap<unsigned __int64, unsigned __int64, hkMultiMapOperations<unsigned __int64>, hkContainerHeapAllocator>::insert(unsigned __int64 key, unsigned __int64 val);
 }   // namespace ns_hkMultiMap_insert_uint64_hkMultiMapOperations
@@ -1655,26 +1246,8 @@ typedef int hkBool32;
 
 class Dummy;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
 
-    hkResultEnum m_enum;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
 namespace hkMath
 {
@@ -1685,29 +1258,6 @@ namespace hkMath
     }
 }
 
-template<typename KEY>
-struct hkMultiMapOperations
-{
-    static hkUint32 hash(KEY key, hkUint32 mod)
-    {
-        return hkUint32(hkUlong(key) >> 4) * 2654435761U & mod;
-    }
-
-    static void invalidate(KEY& key)
-    {
-        key = KEY(-1);
-    }
-
-    static hkBool32 isValid(KEY key)
-    {
-        return key != KEY(-1);
-    }
-
-    static hkBool32 equal(KEY key0, KEY key1)
-    {
-        return key0 == key1;
-    }
-};
 
 template<typename KEY, typename VAL, typename OPS, typename Allocator>
 class hkMultiMap
@@ -1763,43 +1313,13 @@ public:
     int   m_hashMod;
 };
 
-struct hkContainerHeapAllocator;
 
-struct hkMultiMapIntegralOperations
-{
-    static hkUint32 hash(hkUlong key, hkUint32 mod)
-    {
-        return hkUint32(key) * 2654435761U & mod;
-    }
-
-    static void invalidate(hkUlong& key)
-    {
-        key = hkUlong(-1);
-    }
-
-    static hkBool32 isValid(hkUlong key)
-    {
-        return key != hkUlong(-1);
-    }
-
-    static hkBool32 equal(hkUlong key0, hkUlong key1)
-    {
-        return key0 == key1;
-    }
-};
 
 template void hkMultiMap<unsigned __int64, unsigned __int64, hkMultiMapIntegralOperations, hkContainerHeapAllocator>::insert(unsigned __int64 key, unsigned __int64 val);
 }   // namespace ns_hkMultiMap_insert_hkMultiMapIntegralOperations
 
 // @f4 0x1419eaf80
 namespace ns_hkMultiMap_isOk_hkMultiMapOperations {
-template <typename KEY>
-struct hkMultiMapOperations
-{
-    static unsigned hash(KEY key, unsigned mod) { return ((unsigned)((hkUint64)key >> 4) * 0x9e3779b1u) & mod; }
-    static hkBool32 isValid(KEY key) { return key != KEY(-1); }
-    static hkBool32 equal(KEY a, KEY b) { return a == b; }
-};
 
 template <typename KEY, typename VAL, typename OPS, typename Allocator>
 class hkMultiMap
@@ -1840,15 +1360,7 @@ hkBool hkMultiMap<hkUint64, hkUint64, hkMultiMapOperations<hkUint64>, hkContaine
 
 // @f4 0x1419eb010
 namespace ns_hkMultiMap_isOk_hkMultiMapIntegralOperations {
-// A bool stored in one byte.
-class hkBool {
-public:
-    hkBool(bool b) : m_bool((char)b) {}
 
-    char m_bool;
-};
-
-struct hkContainerHeapAllocator {};
 
 // Hashing of integer keys for hkMultiMap.
 struct hkMultiMapIntegralOperations {
@@ -1925,26 +1437,8 @@ typedef int hkBool32;
 
 class Dummy;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
 
-    hkResultEnum m_enum;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
 namespace hkMath
 {
@@ -1955,29 +1449,6 @@ namespace hkMath
     }
 }
 
-template<typename KEY>
-struct hkMultiMapOperations
-{
-    static hkUint32 hash(KEY key, hkUint32 mod)
-    {
-        return hkUint32(hkUlong(key) >> 4) * 2654435761U & mod;
-    }
-
-    static void invalidate(KEY& key)
-    {
-        key = KEY(-1);
-    }
-
-    static hkBool32 isValid(KEY key)
-    {
-        return key != KEY(-1);
-    }
-
-    static hkBool32 equal(KEY key0, KEY key1)
-    {
-        return key0 == key1;
-    }
-};
 
 template<typename KEY, typename VAL, typename OPS, typename Allocator>
 class hkMultiMap
@@ -2032,7 +1503,6 @@ public:
     int   m_hashMod;
 };
 
-struct hkContainerHeapAllocator;
 
 template hkResult hkMultiMap<unsigned __int64, unsigned __int64, hkMultiMapOperations<unsigned __int64>, hkContainerHeapAllocator>::remove(unsigned __int64 key);
 }   // namespace ns_hkMultiMap_remove_uint64_hkMultiMapOperations_2
@@ -2045,26 +1515,8 @@ typedef int hkBool32;
 
 class Dummy;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
 
-    hkResultEnum m_enum;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
 namespace hkMath
 {
@@ -2075,29 +1527,6 @@ namespace hkMath
     }
 }
 
-template<typename KEY>
-struct hkMultiMapOperations
-{
-    static hkUint32 hash(KEY key, hkUint32 mod)
-    {
-        return hkUint32(hkUlong(key) >> 4) * 2654435761U & mod;
-    }
-
-    static void invalidate(KEY& key)
-    {
-        key = KEY(-1);
-    }
-
-    static hkBool32 isValid(KEY key)
-    {
-        return key != KEY(-1);
-    }
-
-    static hkBool32 equal(KEY key0, KEY key1)
-    {
-        return key0 == key1;
-    }
-};
 
 template<typename KEY, typename VAL, typename OPS, typename Allocator>
 class hkMultiMap
@@ -2174,7 +1603,6 @@ public:
     int   m_hashMod;
 };
 
-struct hkContainerHeapAllocator;
 
 template void hkMultiMap<unsigned __int64, unsigned __int64, hkMultiMapOperations<unsigned __int64>, hkContainerHeapAllocator>::remove(Dummy* it);
 }   // namespace ns_hkMultiMap_remove_hkMultiMapOperations_Dummy
@@ -2241,26 +1669,8 @@ typedef int hkBool32;
 
 class Dummy;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
 
-    hkResultEnum m_enum;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
 namespace hkMath
 {
@@ -2271,29 +1681,6 @@ namespace hkMath
     }
 }
 
-template<typename KEY>
-struct hkMultiMapOperations
-{
-    static hkUint32 hash(KEY key, hkUint32 mod)
-    {
-        return hkUint32(hkUlong(key) >> 4) * 2654435761U & mod;
-    }
-
-    static void invalidate(KEY& key)
-    {
-        key = KEY(-1);
-    }
-
-    static hkBool32 isValid(KEY key)
-    {
-        return key != KEY(-1);
-    }
-
-    static hkBool32 equal(KEY key0, KEY key1)
-    {
-        return key0 == key1;
-    }
-};
 
 template<typename KEY, typename VAL, typename OPS, typename Allocator>
 class hkMultiMap
@@ -2370,30 +1757,7 @@ public:
     int   m_hashMod;
 };
 
-struct hkContainerHeapAllocator;
 
-struct hkMultiMapIntegralOperations
-{
-    static hkUint32 hash(hkUlong key, hkUint32 mod)
-    {
-        return hkUint32(key) * 2654435761U & mod;
-    }
-
-    static void invalidate(hkUlong& key)
-    {
-        key = hkUlong(-1);
-    }
-
-    static hkBool32 isValid(hkUlong key)
-    {
-        return key != hkUlong(-1);
-    }
-
-    static hkBool32 equal(hkUlong key0, hkUlong key1)
-    {
-        return key0 == key1;
-    }
-};
 
 template void hkMultiMap<unsigned __int64, unsigned __int64, hkMultiMapIntegralOperations, hkContainerHeapAllocator>::remove(Dummy* it);
 }   // namespace ns_hkMultiMap_remove_hkMultiMapIntegralOperations_Dummy
@@ -2471,16 +1835,8 @@ typedef unsigned __int64 hkUlong;
 // src: Havok (hkMultiMap iterator type)
 class Dummy;
 
-// src: Havok (hkMultiMapIntegralOperations)
-struct hkMultiMapIntegralOperations
-{
-    static unsigned int hash(hkUlong key, hkUlong mod) { return (unsigned int)(key * 0x9e3779b1) & (unsigned int)mod; }
-    static bool isValid(hkUlong key) { return key != hkUlong(-1); }
-    static bool equal(hkUlong key0, hkUlong key1) { return key0 == key1; }
-};
 
 // src: Havok (hkContainerHeapAllocator)
-struct hkContainerHeapAllocator;
 
 // src: PC_PDB_2019 (hkMultiMap)
 template <typename KEY, typename VAL, typename OPS, typename Allocator>
@@ -2533,20 +1889,8 @@ namespace ns_hkMultiMap_reserve_hkMultiMapOperations {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-struct hkResult
-{
-    uint8_t unknown000[4];
-    hkResult();
-};
 
-struct hkContainerHeapAllocator
-{
-};
 
-template <typename T>
-struct hkMultiMapOperations
-{
-};
 
 template <typename KEY, typename VALUE, typename OPERATIONS, typename ALLOCATOR>
 class hkMultiMap
@@ -2569,19 +1913,8 @@ void hkMultiMap_reserve(hkMultiMap<unsigned __int64, unsigned __int64, hkMultiMa
 namespace ns_hkMultiMap_reserve_hkMultiMapIntegralOperations {
 // src: PC_PDB_2019 0x1419eb560
 
-struct hkResult
-{
-    hkResult(int status = 0) : m_status(status) {}
-    int m_status;
-};
 
-struct hkMultiMapIntegralOperations
-{
-};
 
-struct hkContainerHeapAllocator
-{
-};
 
 template <typename KEY, typename VALUE, typename OPS, typename ALLOC>
 class hkMultiMap
@@ -2623,7 +1956,6 @@ template void hkMultiMap<unsigned __int64, unsigned __int64, hkMultiMapIntegralO
 namespace ns_hkMultiMap_resizeTable_uint64_hkMultiMapOperations {
 // src: PC_PDB_2019 0x1419eb590
 
-template <typename K> struct hkMultiMapOperations {};
 
 template <typename K, typename V, typename OPS, typename A>
 class hkMultiMap
@@ -2705,28 +2037,8 @@ typedef int hkBool32;
 
 class Dummy;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
 
-    bool operator!=(hkResultEnum e) const { return m_enum != e; }
-
-    hkResultEnum m_enum;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
 namespace hkMath
 {
@@ -2737,29 +2049,6 @@ namespace hkMath
     }
 }
 
-template<typename KEY>
-struct hkMultiMapOperations
-{
-    static hkUint32 hash(KEY key, hkUint32 mod)
-    {
-        return hkUint32(hkUlong(key) >> 4) * 2654435761U & mod;
-    }
-
-    static void invalidate(KEY& key)
-    {
-        key = KEY(-1);
-    }
-
-    static hkBool32 isValid(KEY key)
-    {
-        return key != KEY(-1);
-    }
-
-    static hkBool32 equal(KEY key0, KEY key1)
-    {
-        return key0 == key1;
-    }
-};
 
 template<typename KEY, typename VAL, typename OPS, typename Allocator>
 class hkMultiMap
@@ -2820,15 +2109,12 @@ public:
     int   m_hashMod;
 };
 
-struct hkContainerHeapAllocator;
 
 template hkResult hkMultiMap<unsigned __int64, unsigned __int64, hkMultiMapOperations<unsigned __int64>, hkContainerHeapAllocator>::tryInsert(unsigned __int64 key, unsigned __int64 val);
 }   // namespace ns_hkMultiMap_tryInsert_hkMultiMapOperations
 
 // @f4 0x1419eb900
 namespace ns_hkMultiMap_tryInsert_hkMultiMapIntegralOperations {
-struct hkMultiMapIntegralOperations {};
-struct hkContainerHeapAllocator {};
 
 struct hkResult
 {

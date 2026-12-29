@@ -12,6 +12,7 @@
 #include "NiTransform.h"
 #include "NiRefObject.h"
 #include <xmmintrin.h>
+#include "NiObjectNET.h"
 
 // @f4 0x1428be6d0
 namespace ns_BSOrderedNode_CopyMembers {
@@ -254,12 +255,6 @@ public:
     };
 };
 
-class NiObjectNET : public NiObject {
-public:
-    BSFixedString m_kName;
-    void* m_spControllers;
-    void* pExtra;
-};
 
 class NiNode;
 

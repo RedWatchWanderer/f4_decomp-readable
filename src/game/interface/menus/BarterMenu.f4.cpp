@@ -18,6 +18,18 @@
 #include "shared/IMenu.h"
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "shared/SWFToCodeFunctionHandler.h"
+#include "shared/InvInterfaceStateChangeEvent.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "BSHandleRefObject.h"
+#include "shared/HandleManager.h"
+#include "BSTArray_inst.h"
+#include "TESObjectREFR.h"
+#include "ENUM_FORM_ID.h"
+#include "shared/BGSObjectInstance.h"
+#include "Actor.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140af9a80
 namespace ns_BarterMenuTentativeInventoryUIInterface_RemoveEntry {
@@ -104,18 +116,7 @@ public:
 };
 
 // Layout and names from PC_PDB_2019 (BSTEventSource<...>, 0x58 bytes).
-struct InvInterfaceStateChangeEvent;
-template <class Event> class BSTEventSink;
 
-template <class Event>
-class BSTEventSource {
-protected:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*> pSinksA;
-    BSTArray<BSTEventSink<Event>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 
 class InventoryUserUIInterface : public BSTEventSource<InvInterfaceStateChangeEvent> {
 protected:
@@ -254,13 +255,6 @@ public:
     uint8_t pad90[0x50];
 };
 
-// A receiver of one kind of event.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
-struct InvInterfaceStateChangeEvent;
 class MenuOpenCloseEvent;
 
 // The base of the container and barter menus.  src: PC_PDB_2019 (class name and bases)
@@ -358,23 +352,13 @@ class SWFToCodeFunctionHandler {
 public:
     virtual ~SWFToCodeFunctionHandler();
 };
-class BSInputEventUser {
-    bool inputEnabled;
-public:
-    virtual ~BSInputEventUser();
-};
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
     char menuState[0x50];
 };
 class GameMenuBase : public IMenu {
     char gameMenuState[0x70];
 };
-struct InvInterfaceStateChangeEvent;
 class MenuOpenCloseEvent;
-template<class Event> class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 class ContainerMenuBase : public GameMenuBase, public BSTEventSink<InvInterfaceStateChangeEvent>,
                           public BSTEventSink<MenuOpenCloseEvent> {
     char containerMenuState[0x340];
@@ -823,33 +807,8 @@ public:
     BSPointerHandle(const BSPointerHandle& other) { iHandle = other.iHandle; }
 };
 
-// A reference-counted object.  src: PC_PDB_2019 (class name)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long refCount;
-};
 
-// A reference-counted object that handles can point to; the low 10 bits of the count are references.
-// src: PC_PDB_2019 (class name)
-class BSHandleRefObject : public NiRefObject {
-public:
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
-class TESForm {
-public:
-    // src: PC_PDB_2019 (bound name)
-    virtual ~TESForm();
-    uint8_t pad08[0x18];
-};
 
 // A placed object.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4: BSHandleRefObject at
 // +20)
@@ -913,7 +872,6 @@ public:
     uint32_t saved;
 };
 
-class HandleManager;
 class Actor;
 
 // Turns handles into pointers.  src: PC_PDB_2019 (class name)
@@ -996,19 +954,10 @@ public:
 
 // src: PC_PDB_2019 (bound names)
 template <class T, class Allocator>
-class BSTArray;
-template <class T, class Allocator>
 bool IsInSortedArray(const BSTArray<T, Allocator>& array, const T& item);
 template <class T, class Allocator>
 unsigned int SortedInsert(BSTArray<T, Allocator>& array, const T& item);
 
-// The engine's dynamic array.  src: PC_PDB_2019 (class name)
-template <class T, class Allocator>
-class BSTArray {
-public:
-    Allocator allocator;
-    BSTArrayBase base;
-};
 
 // The data of an inventory update message.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4 InventoryUpdateData)
@@ -1464,8 +1413,6 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 };
 
-class TESForm;
-class TESObjectREFR;
 class TBO_InstanceData;
 // The player's handle.  src: reasoned
 extern BSPointerHandle<TESObjectREFR> hPlayer_2;
@@ -1633,7 +1580,6 @@ void BarterMenu::PopulateMenuObj(BSPointerHandle<TESObjectREFR> ahInventoryRef,
 
 // @f4 0x140afbed0
 namespace ns_BarterMenu_UpdateEncumbranceAndCaps {
-class TESForm;
 class TESObjectREFR;
 class BarterMenu;
 
@@ -1686,11 +1632,6 @@ public:
   }
 };
 
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formData[0x18];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -2141,29 +2082,7 @@ public:
     BSPointerHandle(const BSPointerHandle<Y, Handle>& other) { Handle::handle = other.handle; }
 };
 
-// A reference-counted object; the low 10 bits of the count are references from handles.  src: PC_PDB_2019 (class
-// name)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long refCount;
-};
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&refCount, -1) - 1) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
-// The kinds of forms.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
-enum ENUM_FORM_ID {
-    kWEAP = 0x2b,
-    kACHR = 0x41,
-};
 
 // Data that an instance of an object adds (the mods on a weapon).  src: PC_PDB_2019 (class name); layout src:
 // modding community (CommonLibF4: a counted object)
@@ -2185,23 +2104,7 @@ public:
     T* ptr;
 };
 
-// A record of the game's data.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint8_t pad08[0x12];
-    uint8_t formType;         // +1A
-};
 
-// An object with its instance data.  src: PC_PDB_2019 (class name)
-class BGSObjectInstance {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSObjectInstance(TESForm* object, TBO_InstanceData* instanceData);
-
-    TESForm* object;
-    BSTSmartPointer<TBO_InstanceData> instanceData;
-};
 
 // The extra data of a reference.  src: PC_PDB_2019 (class name)
 class ExtraDataList {
@@ -2251,7 +2154,6 @@ public:
     T* ptr;
 };
 
-class HandleManager;
 // Finds objects by handle.  src: PC_PDB_2019 (class name)
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -2260,9 +2162,6 @@ public:
     static bool GetSmartPointer(const BSPointerHandle<T>& handle, NiPointer<T>& object);
 };
 
-// A character.  src: PC_PDB_2019 (class name)
-class Actor : public TESObjectREFR {
-};
 class PlayerCharacter : public Actor {
 };
 // The player.  src: reasoned
@@ -2404,23 +2303,6 @@ private:
 };
 }
 
-template <class T>
-class BSTArrayConstIterator {
-public:
-    explicit BSTArrayConstIterator(const T* entry = nullptr) : entry(entry) {}
-    bool operator==(const BSTArrayConstIterator& other) const { return entry == other.entry; }
-    bool operator!=(const BSTArrayConstIterator& other) const { return !(*this == other); }
-    const T& operator*() const { return *entry; }
-
-    BSTArrayConstIterator& operator++()
-    {
-        ++entry;
-        return *this;
-    }
-
-private:
-    const T* entry;
-};
 
 class InventoryUserUIInterfaceEntry {
     class StackIndexArray {
@@ -2775,10 +2657,6 @@ BSContainer::ForEachResult AppendLambda::BarterMenu_lambda_e5130195_operator_cal
 
 // @f4 0x140afd800
 namespace ns_BarterMenu_lambda_87787bd6_operator_call {
-class TESForm {
-public:
-  uint8_t pad[8];
-};
 class TESObject : public TESForm {};
 class TESBoundObject : public TESObject {};
 class TESNPC : public TESForm {};
@@ -2786,12 +2664,6 @@ class TESNPC : public TESForm {};
 template <int A, int B> class BSUntypedPointerHandle {
 public:
   unsigned handle;
-};
-template <class T, class U> class BSPointerHandle {
-public:
-  unsigned handle;
-  BSPointerHandle() : handle(0) {}
-  BSPointerHandle(const BSPointerHandle &o) : handle(o.handle) {}
 };
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >
@@ -4028,10 +3900,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -4044,9 +3912,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];

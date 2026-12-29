@@ -12,6 +12,9 @@
 #include <new>
 #include <intrin.h>
 #include <math.h>
+#include "shared/BGSObjectInstanceT.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BGSObjectInstance.h"
 
 // src: PC_PDB_2019 0x140003110
 inline void operator delete(void* apPtr)
@@ -35,7 +38,6 @@ class MagicItem;
 enum POWER_ATTACK_TYPE;
 enum ACTOR_LIFE_STATE;
 template <class TSmallArrayValue, int ISmallArraySize> class BSTSmallArray;
-template <class TInstanceObject> class BGSObjectInstanceT;
 class BGSBodyPart;
 class BGSBodyPartData;
 class HitData;
@@ -49,12 +51,10 @@ class BGSAnimationSequencer;
 struct BGSBehaviorRootData;
 class BGSDecalGroup;
 class BGSDialogueBranch;
-class BGSEquipIndex;
 class BGSEquipSlot;
 class BGSKeyword;
 class BGSLoadFormBuffer;
 class BGSLocation;
-class BGSObjectInstance;
 class BGSOutfit;
 class BGSSaveFormBuffer;
 class BGSScene;
@@ -120,7 +120,6 @@ namespace MagicSystem
 {
     enum CastingSource;
 }
-template <class TInstanceObject> class BGSObjectInstanceT;
 template <class TReferencedObject, class THandlePolicy> class BSPointerHandle;
 template <class TScrapArrayValue> class BSScrapArray;
 template <int IStaticStringSize> class BSStaticStringT;

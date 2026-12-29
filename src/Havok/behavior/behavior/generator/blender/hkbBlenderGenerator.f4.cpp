@@ -4,6 +4,8 @@
 #include <new>
 #include <xmmintrin.h>
 #include "shared/hkbGeneratorPartitionInfo.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x1418cb4b0
 #pragma push_macro("HK_FORCE_INLINE")
@@ -243,14 +245,6 @@ public:
     void* m_syncInfo;                           // +78
     uint64_t pad80;
 };
-// Havok's one-byte boolean.  src: modding community (Buffout 4 PDB)
-class hkBool {
-public:
-    HK_FORCE_INLINE hkBool() {}
-    HK_FORCE_INLINE hkBool(bool b) { m_bool = static_cast<char>(b); }
-    HK_FORCE_INLINE operator bool() const { return m_bool != 0; }
-    char m_bool;
-};
 class hkbBoneWeightArray : public hkbBindable {
 };
 // One child of a blender generator.  src: PC_PDB_2019 (class name, field names and types of 0x1419b9a60)
@@ -317,14 +311,6 @@ hkbBlenderGenerator::hkbBlenderGenerator(const hkbBlenderGenerator& gen) :
 namespace ns_hkbBlenderGenerator_dtor {
 // src: PC_PDB_2019 0x1418cb6a0
 
-class hkMemoryAllocator {
-public:
-    virtual void f00();
-    virtual void f08();
-    virtual void f10();
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 extern "C" char hkContainerHeapAllocator_s_alloc[];
 

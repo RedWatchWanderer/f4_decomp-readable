@@ -4,6 +4,18 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "shared/hkbEventBase.h"
+#include "shared/hkBitFieldBase.h"
+#include "shared/hkBitFieldStorage.h"
+#include "shared/hkCachedHashMap.h"
+#include "shared/hkPseudoRandomGenerator.h"
+#include "shared/hkStringMapOperations.h"
+#include "hkbContext.h"
+#include "shared/hkbEvent.h"
+#include "hkbGeneratorOutput.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
+#include "shared/hkbVariableBindingSet.h"
+#include "shared/hkbVariableBounds.h"
+#include "shared/hkbVariableValue.h"
 
 // @f4 0x1417415d0
 namespace ns_hkbBehaviorGraph_copyVariablesToMembersRoot {
@@ -378,15 +390,10 @@ namespace ns_hkbBehaviorGraph_startEchoOnSubgraphInternal {
 // target: ?startEchoOnSubgraphInternal@hkbBehaviorGraph@@AEAA_NMPEAVhkbNode@@AEAV?$hkArray@PEAUhkbNodeInfo@@UhkContainerHeapAllocator@@@@_N@Z
 // unit:   -Zi -W4 -WX- -Ox -Ob1 -Oi -Ot -GF -Gm- -MD -GS- -fp:fast -Zc:wchar_t -Zc:forScope -GR -YuBehavior/Behavior/hkbBehavior.h -Gd -TP
 // source: Havok/Behavior/Behavior/BehaviorGraph/hkbBehaviorGraph.cpp (submit form: comments, line map and layout checks left out; full header: hklayout.h)
-template<class T0> class hkBitFieldBase;
-template<class T0> struct hkBitFieldStorage;
-template<class T0, class T1> class hkCachedHashMap;
 template<class T0, class T1> class hkStringMap;
 class hkBitField;
 class hkClass;
 struct hkJob;
-class hkPseudoRandomGenerator;
-struct hkStringMapOperations;
 class hkaBone;
 class hkaFootPlacementIkSolver;
 class hkaMirroredSkeleton;
@@ -399,18 +406,14 @@ class hkbBehaviorJob;
 class hkbBindable;
 class hkbBindableCollector;
 class hkbCharacter;
-class hkbContext;
 class hkbCustomIdSelector;
-class hkbEvent;
 class hkbEventInfo;
 class hkbEventQueue;
 class hkbFootIkDriver;
 class hkbGenerateNodesJob;
 struct hkbGenerateNodesJobNodeSetup;
 class hkbGenerator;
-class hkbGeneratorOutput;
 class hkbGeneratorOutputListener;
-class hkbGeneratorPartitionInfo;
 class hkbGeneratorSyncInfo;
 class hkbNode;
 struct hkbNodeChildInfo;
@@ -425,22 +428,11 @@ class hkbStateMachine;
 class hkbSymbolIdMap;
 struct hkbSyncVariableSetup;
 class hkbTransitionEffect;
-class hkbVariableBindingSet;
-struct hkbVariableBounds;
 class hkbVariableInfo;
-class hkbVariableValue;
 class hkbVariableValueSet;
 enum hkJobSpuType {};
 enum hkJobType {};
 enum hkbNodeType {};
-class hkbGeneratorPartitionInfo
-{
-public:
-	unsigned int m_boneMask[8];
-	unsigned int m_partitionMask[1];
-	short m_numBones;
-	short m_numMaxPartitions;
-};
 class hkbBindable : public hkReferencedObject
 {
 public:
@@ -558,11 +550,6 @@ struct hkbNodeChildInfo
 	hkBool m_reset;
 	hkBool m_syncToParent;
 	hkBool m_stopped;
-};
-class hkbEvent : public hkbEventBase
-{
-public:
-	hkbNode* m_sender;
 };
 class hkbStateMachine : public hkbGenerator
 {

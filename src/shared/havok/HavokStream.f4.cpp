@@ -172,10 +172,6 @@ public:
     virtual void bufFree(void* p, int numBytes);
 };
 
-struct hkContainerHeapAllocator
-{
-    static hkMemoryAllocator s_alloc;
-};
 struct Allocator
 {
     struct VTable
@@ -218,11 +214,6 @@ public:
     void clearAndDeallocate(Allocator& alloc) { clearAndDeallocate((hkMemoryAllocator&)alloc); }
 };
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {

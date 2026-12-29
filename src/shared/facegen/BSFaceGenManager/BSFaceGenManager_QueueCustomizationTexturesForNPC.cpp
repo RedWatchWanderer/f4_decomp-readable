@@ -7,6 +7,9 @@
 #include "BSReadWriteLock.h"
 #include <intrin.h>
 #include <new>
+#include "shared/BSTMessageQueue.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
+#include "BSTArray_inst.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -258,17 +261,6 @@ namespace BSFaceGenUtils
     };
 }
 
-// src: PDB 1.10.155 (class template, the destructor, virtual slots 0 to 4, the size, 0x8)
-template <class T>
-class BSTMessageQueue
-{
-public:
-    virtual ~BSTMessageQueue();
-    virtual bool Push(const T& arData) = 0;
-    virtual bool TryPush(const T& arData) = 0;
-    virtual bool Pop(T& arData) = 0;
-    virtual bool TryPop(T& arData) = 0;
-};
 
 // src: PDB 1.10.155 (base, virtual slots 0 to 4, the members at their offsets, the size, 0x3100, gaps named by their offset)
 template <class T, int I0>
@@ -287,24 +279,10 @@ public:
     unsigned char unknown3088[0x78];
 };
 
-// src: PDB 1.10.155 (class, the constructor, the destructor, the size, 0x1)
-struct BSTObjectArenaHeapAlloc
-{
-    BSTObjectArenaHeapAlloc();
-    ~BSTObjectArenaHeapAlloc();
-};
 
 class BSFaceGenManager;
 class NiCamera;
 
-// src: PDB 1.10.155 (class template over the kit allocator and base, the size, 0x18)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    BSTArray();
-    ~BSTArray();
-};
 
 // src: PDB 1.10.155 (the members at their offsets, the size, 0x40, gaps named by their offset)
 class BSFaceGenModelMap

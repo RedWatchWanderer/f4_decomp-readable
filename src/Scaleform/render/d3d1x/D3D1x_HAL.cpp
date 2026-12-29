@@ -12,6 +12,8 @@
 #include "shared/MovieDefRootNode.h"
 #include "shared/ObjectSlot.h"
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
+#include "shared/Interface.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x142145990
 namespace ns_Scaleform_Ptr_Scaleform_Render_RenderTarget_ctor_D3D1x_HAL {
@@ -126,10 +128,6 @@ struct Object
     virtual void unknown008();
 };
 
-struct ObjectSlot
-{
-    Object* object;
-};
 
 ObjectSlot* Scaleform_Ptr_ID3D11DepthStencilView_ctor(ObjectSlot* slot, Object* object)
 {
@@ -148,10 +146,6 @@ struct Object
     virtual void unknown008();
 };
 
-struct ObjectSlot
-{
-    Object* object;
-};
 
 ObjectSlot* Scaleform_Ptr_ID3D11RenderTargetView_ctor(ObjectSlot* slot, Object* object)
 {
@@ -1138,7 +1132,6 @@ void Scaleform_ArrayData_dtor_HAL(Object* apArg1)
 
 // @f4 0x1421474c0
 namespace ns_Scaleform_ArrayDataBase_dtor_FilterStackEntry {
-struct Interface;
 struct Object1478a0;
 
 struct RefCounted
@@ -2358,7 +2351,6 @@ void Scaleform_Render_D3D1x_FragShader_dtor(FragShader* const object)
 
 // @f4 0x142147f00
 namespace ns_Scaleform_Render_D3D1x_HAL_dtor {
-struct Interface;
 
 extern uint8_t Scaleform_Render_D3D1x_HAL_vftable;
 
@@ -2566,7 +2558,6 @@ void Scaleform_Render_RenderBuffer_dtor(Object* apArg1)
 
 // @f4 0x142148150
 namespace ns_Scaleform_Render_D3D1x_RenderSync_dtor {
-struct Interface;
 
 class RefCounted
 {
@@ -4527,11 +4518,6 @@ void* Scaleform_Render_RenderTarget_scalar_deleting_dtor(Object* apArg1, int apA
 
 // @f4 0x142149d10
 namespace ns_Scaleform_Render_RenderBuffer_AddRef {
-struct RefCounted {
-    uint32_t unk00;
-    uint32_t unk04;
-    long refCount;
-};
 
 int Scaleform_Render_RenderBuffer_AddRef(RefCounted* object)
 {
@@ -8470,7 +8456,6 @@ int Rect<int>::Height() const
 
 // @f4 0x14214d5a0
 namespace ns_Scaleform_Render_D3D1x_HAL_InitHAL {
-struct Interface;
 struct Object1478a0;
 
 struct Hal;

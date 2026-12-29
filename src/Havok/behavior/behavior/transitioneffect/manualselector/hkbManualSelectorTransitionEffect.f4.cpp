@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141eee490
 namespace ns_hkbManualSelectorTransitionEffect_dtor {
@@ -57,16 +58,6 @@ public:
     int m_dummy;
 };
 
-template <typename T>
-struct hkRefPtr {
-    T* m_pntr;
-    ~hkRefPtr() {
-        if (m_pntr) {
-            m_pntr->removeReference();
-        }
-        m_pntr = 0;
-    }
-};
 
 template <typename T>
 struct hkArray {
@@ -191,46 +182,6 @@ public:
     };
 };
 
-// A counted reference to a Havok object.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkRefPtr {
-public:
-    hkRefPtr() : m_pntr(0) {}
-    HK_FORCE_INLINE hkRefPtr(const hkRefPtr& rp)
-    {
-        if (rp.m_pntr)
-            rp.m_pntr->addReference();
-        m_pntr = rp.m_pntr;
-    }
-    HK_FORCE_INLINE hkRefPtr& operator=(T* e)
-    {
-        if (e)
-            e->addReference();
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = e;
-        return *this;
-    }
-    HK_FORCE_INLINE hkRefPtr& operator=(const hkRefPtr& rp)
-    {
-        if (rp.m_pntr)
-            rp.m_pntr->addReference();
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = rp.m_pntr;
-        return *this;
-    }
-    HK_FORCE_INLINE void setAndDontIncrementRefCount(T* e)
-    {
-        if (m_pntr && m_pntr != e)
-            m_pntr->removeReference();
-        m_pntr = e;
-    }
-    T* val() const { return m_pntr; }
-    T* operator->() const { return m_pntr; }
-    operator T*() const { return m_pntr; }
-    T* m_pntr;
-};
 
 // Havok's dynamic array.  src: modding community (Buffout 4 PDB)
 template <class T, class Allocator = hkContainerHeapAllocator>
@@ -311,28 +262,7 @@ namespace ns_hkbManualSelectorTransitionEffect_selectCurrentTransitionEffect {
 class hkbCharacter;
 class hkbBehaviorGraph;
 
-// src: Havok (class name)
-class hkStringPtr {
-public:
-    // src: PC_PDB_2019 0x1414b0100
-    hkStringPtr();
-    // src: PC_PDB_2019 0x1414b01c0
-    ~hkStringPtr();
 
-    const char* m_stringAndFlag;  // src: Havok
-};
-
-// src: Havok (class name)
-template <class T>
-class hkArray {
-public:
-    int getSize() const { return m_size; }
-    T& operator[](int index) { return m_data[index]; }
-
-    T* m_data;              // src: Havok
-    int m_size;             // src: Havok
-    int m_capacityAndFlags; // src: Havok
-};
 
 // src: Havok (class name)
 class hkbCharacter {
@@ -525,11 +455,6 @@ void hkbManualSelectorTransitionEffect::selectCurrentTransitionEffect(const hkbC
 
 // @f4 0x141eeeda0
 namespace ns_hkbManualSelectorTransitionEffect_ctor_hkFinishLoadedObjectFlag {
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_finishing;
-};
 
 template <class T>
 struct hkArray

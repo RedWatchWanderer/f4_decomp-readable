@@ -27,6 +27,12 @@
 #include "shared/ScatterEntry.h"
 #include "shared/ScatterTable.h"
 #include "shared/TableEntry.h"
+#include "shared/HashEntry.h"
+#include "shared/RefCountedObject.h"
+#include "shared/SubgraphIdentifier.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
+#include "BSTSingletonSDM.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x1416ab540
 namespace ns_AnimationStanceDataSingleton_InitSDM {
@@ -322,12 +328,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
 
 // @f4 0x1416ab9c0
 namespace ns_BSTScatterTableKernel_GetAt_SubgraphIdentifier_IAnimationStanceData_NoOpPreviousValueFunctor {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
 
 struct HashTableHeader
 {
@@ -458,14 +458,6 @@ inline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-// An intrusively reference-counted object with a virtual destructor.
-class RefCountedObject
-{
-public:
-    virtual ~RefCountedObject();
-
-    long refCount;  // 08
-};
 
 // Smart pointer that releases its object when the last reference goes away.
 struct RefCountedPtr
@@ -727,8 +719,6 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Ani
 // @f4 0x1416abf10
 namespace ns_AutoRegisterFactory_ctor_AnimationStanceDataSingletonDBData {
 class AnimationStanceDataSingletonDBData;
-class BSAnimationDBData;
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 
@@ -779,7 +769,6 @@ AutoRegisterFactory<BSTDerivedCreator<AnimationStanceDataSingletonDBData, BSAnim
 
 // @f4 0x1416ac220
 namespace ns_AnimationStanceDataHelperSingleton_ctor {
-struct SubgraphIdentifier { uint64_t ulIdentifier; };
 class IAnimationStanceData;
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class P> class BSTSmartPointer {
@@ -907,14 +896,9 @@ public:
     unsigned int uiWriterThread; // inferred name
     volatile unsigned int uiLockCount; // inferred name
 };
-template<class T> struct BSAutoLockWriteLockPolicy {
-    static void Lock(T& lock) throw() { lock.LockForWrite(); }
-    static void Unlock(T& lock) throw() { lock.UnlockWrite(); }
-};
 
 class AnimationStanceDataHelperSingleton;
 extern AnimationStanceDataHelperSingleton* BSTSingletonSDMBase_pinstanceS_AnimationStanceDataHelperSingleton;
-template<class T> struct BSTSingletonSDMOpStaticBuffer {};
 template<class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
 template<class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
 template<class T, template<class> class Storage>
@@ -1094,7 +1078,6 @@ extern "C" bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_ca
 
 // @f4 0x1416ac790
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationStanceDataSingletonDBData {
-class BSAnimationDBData;
 
 // The engine's heap.  src: modding community (MemoryManager)
 struct MemoryManager
@@ -1141,13 +1124,11 @@ void* IBSTCreator<BSAnimationDBData>::AutoRegisterCreator_scalar_deleting_dtor_A
 // @f4 0x1416ac7e0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationStanceDataSingletonDBData {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class BSAnimationDBData;
 
 // src: RTTI (IBSTCreator<BSAnimationDBData>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1174,7 +1155,6 @@ void* IBSTCreator<BSAnimationDBData>::AutoRegisterFactory_scalar_deleting_dtor_A
 
 // @f4 0x1416ac830
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationStanceDataSingletonDBData {
-class BSAnimationDBData;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1931,14 +1911,6 @@ public:
 	virtual bool LoadBinary(NiBinaryStream* apStream);
 };
 
-// src: PDB 1.10.155
-template <class T>
-struct IBSTCreator
-{
-	virtual ~IBSTCreator();
-	virtual T* Create();
-	virtual void Destroy(const T* apObject);
-};
 
 // src: PDB 1.10.155
 template <class KeyT, class ValueT>
@@ -1968,13 +1940,6 @@ struct BSTScatterTableKernel
 	EntryT* pTable;
 };
 
-// src: PDB 1.10.155
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-	static T& QInstance();
-};
 
 // src: PDB 1.10.155
 template <class KeyT, class ValueT, unsigned int N, template <class> class SingletonPolicy>
@@ -1996,13 +1961,6 @@ public:
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IAnimationStanceData>, 4, BSTSingletonImplicit> AnimationStanceDataFactoryManager;
 typedef AnimationStanceDataFactoryManager::TableEntry AnimationStanceDataFactoryEntry;
 
-// src: PDB 1.10.155
-class BSAnimationDBData
-{
-public:
-	virtual ~BSAnimationDBData();          // vtable slot 0
-	virtual bool GetDBDataTypeImpl();      // vtable slot 1
-};
 
 // src: PDB 1.10.155
 struct AnimationStanceDataSingletonDBData : BSAnimationDBData
@@ -2219,12 +2177,6 @@ void BSTHashMapBase_QContainsKey_IAnimationStanceData(Object* apArg1)
 
 // @f4 0x1416ad520
 namespace ns_BSTScatterTableKernel_QContainsKey_IAnimationStanceData {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
 
 struct HashTableHeader
 {
@@ -2260,7 +2212,6 @@ bool BSTScatterTableKernel_QContainsKey_IAnimationStanceData(HashTableHeader* ta
 namespace ns_BSTScatterTableBase_QContainsKeyImpl_IAnimationStanceData {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
-struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
 
 struct ScatterTable {
     uint32_t pad0;
@@ -2303,7 +2254,6 @@ namespace ns_BSTSingletonImplicit_QInstance_IAnimationStanceData {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 class IAnimationStanceData;
-class BSFixedString { const char* m_data; };
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_IAnimationStanceData_4;
@@ -2387,10 +2337,6 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
 
 // @f4 0x1416ad7e0
 namespace ns_BSTScatterTableBase_Rehash_SubgraphIdentifier_IAnimationStanceData {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
 
 struct ScatterEntry
 {

@@ -30,26 +30,9 @@ void* hkRotationd_setAxisAngle_double(void* arg)
 namespace ns_hkRotationd_setAxisAngle_hkSimdDouble64 {
 // src: PC_PDB_2019 0x141a96030
 
-// A quaternion stored as four doubles, aligned for SIMD access.
-struct __declspec(align(32)) hkQuaterniond
-{
-    double m_quad[4];
-};
 
-struct hkVector4d
-{
-    double m_quad[4];
-};
 
-struct hkSimdDouble64
-{
-    double m_real;
-};
 
-struct hkRotationd
-{
-    double m_matrix[9];
-};
 
 // Builds a quaternion from an axis and an angle, then installs it as the rotation.
 void hkQuaterniond_setAxisAngle_hkSimdDouble64(hkQuaterniond* q, const hkVector4d* axis, const hkSimdDouble64* angle);
@@ -89,10 +72,6 @@ struct __declspec(align(32)) hkQuadDouble64
     __m128d m_real[2];
 };
 
-struct hkSimdDouble64
-{
-    __m128d m_real;
-};
 
 unsigned int hkVector4d_allEqual_3(const hkQuadDouble64* self, const hkQuadDouble64* other,
                            const hkSimdDouble64* epsilon)

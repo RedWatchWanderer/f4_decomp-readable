@@ -7,6 +7,9 @@
 #include "BSTArray.h"
 #include <math.h>
 #include <new>
+#include "hknpCollisionTypes.h"
+#include "shared/hknpThreadSafetyCheck.h"
+#include "shared/TESMagicTargetForm.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_ConeProjectile[16 * 4]; }
 
 // @f4 0x140fa80f0
@@ -17,17 +20,8 @@ namespace ns_ConeProjectile_HandleHits {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_ConeProjectile
 
 
-struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {
-    typedef hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> Base;
-    hknpBodyId() {}
-    explicit hknpBodyId(int v) : Base(v) {}
-};
 
-struct hknpMotionId : hkHandle<unsigned, 0x7fffffff, struct hknpMotionIdBaseDiscriminant> {
-};
 
-struct hknpMaterialId : hkHandle<unsigned short, 0xffff, struct hknpMaterialIdBaseDiscriminant> {
-};
 
 struct hknpCollisionResult {
     struct BodyInfo {
@@ -66,11 +60,6 @@ public:
     const hknpCollisionResult *getHits() const;
 };
 
-class hknpThreadSafetyCheck {
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 struct hknpBody {
     char pad00[0x40];
@@ -175,10 +164,6 @@ public:
     unsigned value;
 };
 
-class TESMagicTargetForm {
-public:
-    virtual ~TESMagicTargetForm();
-};
 
 class TESForm {
 public:

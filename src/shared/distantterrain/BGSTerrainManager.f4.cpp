@@ -14,6 +14,9 @@
 #include "NiMatrix3.h"
 #include <xmmintrin.h>
 #include "shared/BSTIteratorBase.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
+#include "shared/NiTNewInterface.h"
 
 // @f4 0x1407c0ec0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -116,28 +119,6 @@ public:
 
 void NiObjectNET_SetName_2(NiAVObject* apObject, BSFixedString&& aName); // NiObjectNET::SetName
 
-template <class T>
-class NiPointer {
-public:
-    T* operator->() const { return pObject; }
-    operator T*() const { return pObject; }
-
-    NiPointer& operator=(T* apObject) {
-        if (pObject != apObject) {
-            T* pOldObject = pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            pObject = apObject;
-            if (pOldObject)
-                pOldObject->DecRefCount();
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(const NiPointer& aOther) { return *this = aOther.pObject; }
-
-    T* pObject;
-};
 
 class TESWorldSpace : public TESForm {
 public:
@@ -512,23 +493,8 @@ struct MemoryContext {
 
 class NiTexture;
 
-class NiAVObject : public NiRefObject {};
 
-template <class T> class NiPointer {
-public:
-    T *m_pObject;
-    NiPointer(T *pObject) throw() : m_pObject(pObject) {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer() throw() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    bool operator!=(const NiPointer &ptr) const { return m_pObject != ptr.m_pObject; }
-};
 
-template <class T> class NiTNewInterface {};
 
 template <class T, class TAlloc> class NiTArray {
 public:
@@ -690,29 +656,7 @@ struct AutoMemContext {
     }
 };
 
-class NiAVObject : public NiRefObject {
-};
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            if (apObject)
-                apObject->IncRefCount();
-            T* pOld = m_pObject;
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 namespace BSPrecomputedVisibility {
 class MultiCellVisibilityData {

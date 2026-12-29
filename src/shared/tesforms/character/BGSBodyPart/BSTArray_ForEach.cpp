@@ -2,6 +2,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <new>
+#include "shared/BSTArrayIterator.h"
 
 namespace BSContainer
 {
@@ -156,22 +157,6 @@ public:
     BGSArtObject* pArtObject;    // 0x108 src: reasoned name (compared with the effect's art object)
 };
 
-// A position in an array.
-template <class T>
-class BSTArrayIterator
-{
-public:
-    explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    T& operator*() const { return *pEntry; }
-    BSTArrayIterator& operator++()
-    {
-        ++pEntry;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pEntry != arOther.pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase

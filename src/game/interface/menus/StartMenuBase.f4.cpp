@@ -6,6 +6,7 @@
 #include <new>
 #include "shared/BSGFxShaderFXTarget.h"
 #include "shared/BSInputEventUser.h"
+#include "shared/SWFToCodeFunctionHandler.h"
 
 // @f4 0x140bbba70
 namespace ns_StartMenuBase_ctor {
@@ -69,12 +70,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// The Scaleform callback side of a menu.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class SWFToCodeFunctionHandler {
-public:
-    virtual ~SWFToCodeFunctionHandler();
-    uint32_t refCount;
-};
 
 // What a menu does while it is open.  src: modding community (CommonLibF4 UI_MENU_FLAGS)
 enum UI_MENU_FLAGS : unsigned int {
@@ -260,12 +255,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// The Scaleform callback side of a menu.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class SWFToCodeFunctionHandler {
-public:
-    virtual ~SWFToCodeFunctionHandler();
-    uint32_t refCount;
-};
 
 // What a menu does while it is open.  src: modding community (CommonLibF4 UI_MENU_FLAGS)
 enum UI_MENU_FLAGS : unsigned int {
@@ -716,7 +705,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-class BSFixedString;
 
 // What a UI message asks of a menu.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_TYPE {

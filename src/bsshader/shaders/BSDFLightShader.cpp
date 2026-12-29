@@ -14,6 +14,10 @@
 #include <new>
 #include "BSTArray.h"
 #include "shared/HandleOwner.h"
+#include "shared/NiColorA.h"
+#include "shared/BSShader.h"
+#include "shared/NiColor.h"
+#include "shared/RenderTargetManager.h"
 
 // @f4 0x1428c0130
 namespace ns_BSDFLightShader_ctor {
@@ -70,9 +74,6 @@ struct BSDFLightShader {
     char programState[0x104];
   } header;
   GeometryPtr quad, sphere, cone, lightVolume;
-};
-struct NiColorA {
-  float r, g, b, a;
 };
 extern const unsigned char BSDFLightShader_vftable_NiRefObject[], BSDFLightShader_vftable_BSReloadShaderI[];
 extern BSDFLightShader *BSDFLightShader_pInstance;
@@ -372,7 +373,6 @@ void BSDFLightShader::RestoreMaterial(const BSShaderMaterial* material)
 // @f4 0x1428c31a0
 namespace ns_BSDFLightShader_SetupPointLightGeometryStencil {
 class BSLight;
-class BSShader {};
 class BSDFLightShader : public BSShader {
 public:
     bool SetupPointLightGeometryStencil(BSLight *apLight);
@@ -528,10 +528,6 @@ XMMATRIX XMMatrixMultiplyTranspose(const XMMATRIX& M1, const XMMATRIX& M2)
 }
 using DirectX::XMMATRIX;
 
-struct NiColor
-{
-    float r, g, b;
-};
 
 class NiLight
 {
@@ -874,7 +870,6 @@ struct DeviceMethods {
 struct Device {
     DeviceMethods *pMethods;
 };
-struct RenderTargetManager;
 struct RendererShadowState;
 
 extern __declspec(thread) Renderer *BSGraphics_pCurContext;

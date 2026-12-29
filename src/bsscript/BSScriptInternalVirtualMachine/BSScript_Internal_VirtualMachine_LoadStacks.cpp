@@ -13,6 +13,10 @@
 #include <intrin.h>
 #include <new>
 #include <memory>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSIntToType.h"
+#include "BSTEventSink.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(unsigned __int64 aSize)
@@ -115,15 +119,7 @@ public:
 
     T* pPtr;
 };
-// the default key-value storage tag, the hash policy and the heap allocator
-struct BSTScatterTableDefaultKVStorage
-{
-};
 
-template <int TypeValue>
-struct BSIntToType
-{
-};
 
 namespace BSCRC32
 {
@@ -448,8 +444,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TKey, TValue, TTable> 
 {
 };
 
-class BSFixedString;
-template <class T> class BSTEventSink;
 template <class T> class BSTSmallSharedArray;
 namespace BSScript { namespace Internal { class AttachedScript; class EventRelay; } }
 
@@ -502,13 +496,6 @@ int BSsprintf(char* apBuffer, size_t auiBufferSize, const char* apFormat, ...);
 
 class ScrapHeap;
 
-// src: PC_PDB_2019 0x141b13830 (the constructor), 0x141b138a0 (Allocate)
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();
-
-    ScrapHeap* pScrapHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {

@@ -86,7 +86,6 @@ namespace ns_hkcdPlanarEntity_ctor {
 // src: PC_PDB_2019 0x141de9480 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-class hkFinishLoadedObjectFlag { public: int unk00; };
 
 class hkReferencedObject
 {

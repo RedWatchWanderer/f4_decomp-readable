@@ -83,16 +83,6 @@ void hkaReferencePoseAnimation_samplePartialTracks(MainObject_1419ae5c0* object,
 
 // @f4 0x1419ae620
 namespace ns_hkaReferencePoseAnimation_sampleIndividualTransformTracks {
-// src: PC_PDB_2019 0x1419ae620
-class hkVector4f { public: __m128 m_quad; };
-class hkQuaternionf { public: __m128 m_vec; };
-class hkQsTransformf
-{
-public:
-    hkVector4f m_translation;
-    hkQuaternionf m_rotation;
-    hkVector4f m_scale;
-};
 
 class hkaSkeleton
 {
@@ -140,17 +130,7 @@ public:
     int m_capacityAndFlags;
 };
 
-// src: Havok (class name)
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
 
-// src: Havok (class name)
-class hkReferencedObject : public hkBaseObject {
-public:
-    long m_memSizeAndRefCount;  // src: Havok
-};
 
 struct hkaBone;              // src: Havok
 struct hkQsTransform;        // src: Havok
@@ -506,11 +486,6 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkStringPtr {
-public:
-    ~hkStringPtr();
-    const char* m_stringAndFlag;
-};
 
 struct hkaAnnotationTrack {
     struct Annotation {
@@ -525,18 +500,6 @@ struct hkContainerHeapAllocator {
     }
 };
 
-template <typename T>
-class hkArrayBase {
-public:
-    enum {
-        CAPACITY_MASK = 0x3FFFFFFF,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <typename T, typename Allocator>
 class hkArray : public hkArrayBase<T> {
@@ -577,13 +540,6 @@ public:
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 class hkaAnnotationTrack
 {
@@ -757,48 +713,11 @@ void hkaReferencePoseAnimation_dtor(Object* apArg1)
 namespace ns_hkaAnnotationTrack_Annotation_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(uintptr_t)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    uint32_t m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {
@@ -841,41 +760,10 @@ void hkaAnimation_operator_delete(GameObject* object, uint64_t index)
 namespace ns_hkaAnnotationTrack_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(uintptr_t)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    uint32_t m_refObjLocalStore;
-};
 
 void hkaAnnotationTrack_operator_delete(void* p)
 {
@@ -906,48 +794,6 @@ void hkaReferencePoseAnimation_operator_delete(GameObject* object, uint64_t inde
 
 // @f4 0x1419aef70
 namespace ns_hkRefPtr_hkaAnimatedReferenceFrame_operator_assign_hkaReferencePoseAnimation {
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void calcContentStatistics();
-    virtual void getClassType();
-    virtual void deleteObj();
-
-    union {
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        long m_memSizeAndRefCount;
-    };
-
-    void addReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal + 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-        }
-    }
-
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(newVal) == 0) {
-                const_cast<hkReferencedObject*>(this)->deleteObj();
-            }
-        }
-    }
-};
 
 class Obj_1419aef70 : public hkReferencedObject {};
 
@@ -1151,19 +997,7 @@ public:
 	virtual void Free(void* p, int numBytes);
 };
 
-class hkStringPtr
-{
-public:
-	void* m_ptr;
 
-	~hkStringPtr();
-};
-
-class hkSignal
-{
-public:
-	void destroy();
-};
 
 namespace hkaAnnotationTrack
 {
@@ -1216,19 +1050,7 @@ public:
 	virtual void Free(void* p, int numBytes);
 };
 
-class hkStringPtr
-{
-public:
-	void* m_ptr;
 
-	~hkStringPtr();
-};
-
-class hkSignal
-{
-public:
-	void destroy();
-};
 
 class hkaAnnotationTrack
 {
@@ -1268,13 +1090,6 @@ template class hkArrayBase<hkaAnnotationTrack>;
 
 // @f4 0x1419af2e0
 namespace ns_hkArrayBase_hkaAnnotationTrack_Annotation_clear {
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-
-    const char* m_stringAndFlag;
-};
 
 namespace hkArrayUtil
 {
@@ -1316,13 +1131,6 @@ template void hkArrayBase<hkaAnnotationTrack::Annotation>::clear();
 
 // @f4 0x1419af340
 namespace ns_hkArrayBase_hkaAnnotationTrack_clear {
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-
-    const char* m_stringAndFlag;
-};
 
 namespace hkArrayUtil
 {
@@ -1381,13 +1189,6 @@ public:
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 namespace hkaAnnotationTrack
 {
@@ -1472,18 +1273,6 @@ struct TraitBool
 };
 }
 
-struct hkResult
-{
-    enum hkResultEnum
-    {
-        HK_SUCCESS,
-        HK_FAILURE
-    };
-
-    hkResult(hkResultEnum e) : m_enum(e) {}
-
-    hkResultEnum m_enum;
-};
 
 struct hkArrayUtil
 {
@@ -1655,40 +1444,10 @@ typedef hkFloat32 hkReal;
 typedef unsigned int hkUint32;
 
 class hkClass;
-class hkQsTransformf;
 typedef hkQsTransformf hkQsTransform;
 
-template <class TYPE>
-class hkRefPtr
-{
-public:
-    TYPE* operator->() const { return m_pntr; }
 
-private:
-    TYPE* m_pntr;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-
-    virtual void __first_virtual_table_function__() {}
-};
-
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual ~hkReferencedObject() {}
-
-    virtual const hkClass* getClassType() const;
-
-protected:
-    virtual void deleteThisReferencedObject() const;
-
-private:
-    hkUint32 m_memSizeAndRefCount;
-};
 
 class hkaAnimatedReferenceFrame : public hkReferencedObject
 {

@@ -8,6 +8,9 @@
 #include "BSHandleRefObject.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "shared/BGSEquipIndex.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
 
 // @f4 0x140ea1400
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -152,11 +155,6 @@ public:
 
 class BGSEquipSlot;
 
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;
-};
 
 class EquippedItem
 {
@@ -672,18 +670,7 @@ struct BSAnimationGraphEvent;
 struct BSMovementDataChangedEvent;
 class BSTransformDeltaEvent;
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class T>
-class BSTEventSource {
-public:
-    void RegisterSink(BSTEventSink<T>* apSink);
-    void UnregisterSink(BSTEventSink<T>* apSink);
-};
 
 class BSAnimationGraphManager;
 

@@ -6,6 +6,13 @@
 #include <intrin.h>
 #include "shared/BSTOptional.h"
 #include "shared/UsesBSGFXFunctionHandler.h"
+#include "BSTSingletonSDM.h"
+#include "shared/BSTValueEvent.h"
+#include "BSTEventSink.h"
+#include "shared/HasHUDMessagesEvent.h"
+#include "shared/CanDisplayNextHUDMessage.h"
+#include "BSTEventSource.h"
+#include "shared/BSTValueRequestEvent.h"
 
 // @f4 0x140a3dae0
 #pragma push_macro("SF_INLINE")
@@ -195,12 +202,6 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// A receiver of one kind of event.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 struct ApplyColorUpdateEvent;
 
 // A movie object the game holds.  src: PC_PDB_2019 (class name, bases and size)
@@ -318,8 +319,6 @@ public:
     BSTValueEventSink_HUDMessageDisplayDataEvent();
     uint8_t pad00[0x38];
 };
-class HasHUDMessagesEvent;
-class CanDisplayNextHUDMessage;
 class HUDQuestVaultBoySwfName;
 class ShowingFeaturedItemVaultBoyEvent;
 
@@ -503,8 +502,6 @@ public:
 // Sent to clear the HUD's messages.  src: RTTI
 class ClearHUDMessagesEvent;
 
-template <class Event>
-class BSTEventSource;
 
 // What a sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -656,15 +653,8 @@ public:
     unsigned char pad2[0xf8 - 0xb0];
 };
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual void SinkSlot0();
-};
 
 class ClearHUDMessagesEvent;
-class HasHUDMessagesEvent;
-class CanDisplayNextHUDMessage;
 class HUDQuestVaultBoySwfName;
 class ShowingFeaturedItemVaultBoyEvent;
 
@@ -909,15 +899,7 @@ struct BSTOptional {
     bool hasValue;
 };
 
-template <class E>
-class BSTValueRequestEvent;
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual int ProcessEvent(const T& a_event, void* a_source) = 0;
-};
 
 template <class T>
 class BSTEventSource {
@@ -938,7 +920,6 @@ public:
 };
 }
 
-class HasHUDMessagesEvent;
 
 extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HasHUDMessagesEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HasHUDMessagesEvent;
 extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HasHUDMessagesEvent[];
@@ -983,12 +964,6 @@ namespace BSTGlobalEvent {
 }
 struct ClearHUDMessagesEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -1060,12 +1035,6 @@ namespace BSTGlobalEvent {
 class CanDisplayNextHUDMessage;
 template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -1137,12 +1106,6 @@ namespace BSTGlobalEvent {
 class HUDMessageDisplayDataEvent;
 template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -1214,12 +1177,6 @@ namespace BSTGlobalEvent {
 class HUDQuestVaultBoySwfName;
 template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -1291,12 +1248,6 @@ namespace BSTGlobalEvent {
 class HasHUDMessagesEvent;
 template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -1368,12 +1319,6 @@ namespace BSTGlobalEvent {
 class ShowingFeaturedItemVaultBoyEvent;
 template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -1444,12 +1389,6 @@ namespace BSTGlobalEvent {
 }
 class CanDisplayNextHUDMessage;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -1520,12 +1459,6 @@ namespace BSTGlobalEvent {
 }
 class HUDMessageDisplayDataEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -1596,12 +1529,6 @@ namespace BSTGlobalEvent {
 }
 class HUDQuestVaultBoySwfName;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -1672,12 +1599,6 @@ namespace BSTGlobalEvent {
 }
 class HasHUDMessagesEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -1748,12 +1669,6 @@ namespace BSTGlobalEvent {
 }
 class ShowingFeaturedItemVaultBoyEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -1924,10 +1839,6 @@ struct BSTSingletonSDMOpStaticBuffer
 {
 };
 
-template <class T, class Policy>
-struct BSTSDMTraits
-{
-};
 
 template <class Traits>
 struct BSTSingletonSDMBase : public Traits
@@ -2076,10 +1987,6 @@ struct BSTSingletonSDMOpStaticBuffer
 {
 };
 
-template <class T, class Policy>
-struct BSTSDMTraits
-{
-};
 
 template <class Traits>
 struct BSTSingletonSDMBase : public Traits
@@ -2314,19 +2221,9 @@ public:
     bool hasValue;       // +0x18
 };
 
-template <class T>
-class BSTValueEvent {
-public:
-    BSTOptional<T> OptionalValue;
-};
 
 class HUDMessageDisplayDataEvent : public BSTValueEvent<ShowHUDMessageEvent> {};
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 template <class T>
 class BSTValueEventSink : public BSTEventSink<T> {
@@ -2412,19 +2309,9 @@ public:
     bool hasValue;       // +0x08
 };
 
-template <class T>
-class BSTValueEvent {
-public:
-    BSTOptional<T> OptionalValue;
-};
 
 class HUDQuestVaultBoySwfName : public BSTValueEvent<BSFixedString> {};
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 template <class T>
 class BSTValueEventSink : public BSTEventSink<T> {

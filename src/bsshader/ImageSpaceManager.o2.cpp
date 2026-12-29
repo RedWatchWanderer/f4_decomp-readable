@@ -13,6 +13,8 @@
 #include <cstring>
 #include "shared/RenderTargetManager.h"
 #include "shared/ShaderMacro.h"
+#include "shared/BSShader.h"
+#include "shared/ImageSpaceEffectParam.h"
 
 // @f4 0x142803280
 namespace ns_BSImagespaceShaderHUDGlassCopy_GetImagespaceFXMacros {
@@ -2240,13 +2242,6 @@ extern void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* se
 extern void BSGraphics_RenderTargetManager_SetCurrentViewportDefault(void* self);
 
 struct BSTriShape;
-struct BSShader {
-    virtual void Destroy();
-    unsigned char shaderData[0x110];
-};
-struct ImageSpaceEffectParam {
-    unsigned char paramData[0x88];
-};
 struct ImageSpaceEffect {
     virtual void Render(BSTriShape* apGeometry, ImageSpaceEffectParam* apParam);
 };
@@ -2333,10 +2328,8 @@ namespace ns_BSImagespaceShaderDownsampleDepth_Render {
 
 class BSGeometry;
 class BSTriShape;
-class BSShader;
 class BSShaderProperty;
 class BSLight;
-class ImageSpaceEffectParam;
 
 struct BSRenderPass { unsigned char data[0x60]; };
 
@@ -2353,7 +2346,6 @@ struct RenderTargetState
     unsigned int field3a0;       // +0x3a0
 };
 
-struct RenderTargetManager { unsigned char data[0x10]; };
 
 extern RenderTargetManager BSGraphics_gRenderTargetManager;
 extern RenderTargetState* BSGraphics_pDefaultContext;
@@ -5316,7 +5308,6 @@ inline RenderPassState& CurrentPassState()
 
 extern RenderTargetManager BSGraphics_gRenderTargetManager;
 
-class BSShader;
 extern bool BSShader_BeginTechnique(BSShader* self, unsigned int auiVsID, unsigned int auiHsID, unsigned int auiDsID, unsigned int auiPsID);
 extern void BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(void* self, unsigned int aStage, int aRenderTarget, bool aCopy);
 extern ConstantGroup* BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(void* self, void* apShader, int aeLevel);
@@ -5324,11 +5315,6 @@ extern unsigned int BSGraphics_RenderTargetManager_QCurrentRenderTargetWidth(voi
 extern unsigned int BSGraphics_RenderTargetManager_QCurrentRenderTargetHeight(void* self);
 extern void BSGraphics_CheckCurrentThread();
 
-class BSShader {
-public:
-    virtual void Destroy();
-    unsigned char shaderData[0x110];
-};
 class BSImagespaceShader : public BSShader {
 public:
     unsigned char effectData[0x118];
@@ -5447,15 +5433,9 @@ inline RenderPassState& CurrentPassState()
 
 extern RenderTargetManager BSGraphics_gRenderTargetManager;
 
-class BSShader;
 extern bool BSShader_BeginTechnique(BSShader* self, unsigned int auiVsID, unsigned int auiHsID, unsigned int auiDsID, unsigned int auiPsID);
 extern void BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(void* self, unsigned int aStage, int aRenderTarget, bool aCopy);
 
-class BSShader {
-public:
-    virtual void Destroy();
-    unsigned char shaderData[0x110];
-};
 class BSImagespaceShader : public BSShader {
 public:
     unsigned char effectData[0x118];

@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
 #include "TESForm.h"
+#include "shared/BGSLocalizedString.h"
 
 // src: PC_PDB_2019 0x1405af310, Shared/TESForms/Character/TESNPC.cpp (names, layouts, local names).
 
@@ -134,18 +135,6 @@ struct MorphTransform
         scale.x = NiPoint3_ZERO.x; scale.y = NiPoint3_ZERO.y; scale.z = NiPoint3_ZERO.z;
     }
     MorphPoint position, rotation, scale;
-};
-class BGSLocalizedString
-{
-public:
-    BGSLocalizedString() throw();
-    BGSLocalizedString(const BGSLocalizedString& other) { BSFixedStringCS_ctor_2(other); }
-    ~BGSLocalizedString() { BSFixedStringCS_dtor(); }
-    BGSLocalizedString& operator=(const BGSLocalizedString& other) { BSFixedStringCS_operator_assign(other); return *this; }
-    void BSFixedStringCS_ctor_2(const BGSLocalizedString&);
-    void BSFixedStringCS_dtor();
-    void BSFixedStringCS_operator_assign(const BGSLocalizedString&);
-    void* text;
 };
 
 inline unsigned HashKey(const unsigned& key)

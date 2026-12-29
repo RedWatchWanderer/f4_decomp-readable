@@ -7,6 +7,8 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "shared/XMMATRIX.h"
+#include "AIProcess.h"
+#include "NiAVObject.h"
 
 // @f4 0x140d78420
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -14,8 +16,6 @@ namespace ns_Actor_KillDying {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
 class Actor;
-class AIProcess;
-class NiAVObject;
 class BGSKeyword;
 class hknpBSWorld;
 class TESObjectCELL;

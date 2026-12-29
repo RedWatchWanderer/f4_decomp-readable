@@ -1,5 +1,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "MemoryManager.h"
+#include "shared/BSTaskManagerTaskCycleComleteEvent.h"
 struct CRITICAL_SECTION {
   void *debugInfo;
   long lockCount, recursionCount;
@@ -8,7 +10,6 @@ struct CRITICAL_SECTION {
 };
 extern "C" __declspec(dllimport) void __stdcall
 InitializeCriticalSection(CRITICAL_SECTION *);
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
@@ -40,7 +41,6 @@ template <class Event> struct BSTEventSource {
   BSTEventSource() : lock(), notifying(false) {}
 };
 enum BSTaskManagerWaitAction { Wait };
-struct BSTaskManagerTaskCycleComleteEvent;
 template <class T> class BSTAtomicValue {
 public:
   T Value;

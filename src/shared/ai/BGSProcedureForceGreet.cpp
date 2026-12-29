@@ -14,6 +14,10 @@
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
+#include "BSHandleRefObject.h"
+#include "shared/IAIWorldLocation.h"
+#include "shared/IProcedureTreeExecState.h"
+#include "BSFixedString.h"
 
 // @f4 0x1406e0c10
 namespace ns_BGSProcedureForceGreet_lambda_3763db3e_ctor {
@@ -271,20 +275,6 @@ bool BGSProcedureForceGreet_ValidateExecState(void* context, Object* object)
 
 // @f4 0x1406e0e00
 namespace ns_BGSProcedureForceGreet_InitExecState {
-struct BSHandleRefObject
-{
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    long refCount;
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-        {
-            DeleteThis();
-        }
-    }
-};
 
 class Actor
 {
@@ -307,7 +297,6 @@ struct NiPointerHolder
 };
 
 class TESPackage;
-class IAIWorldLocation;
 class IPackageDataAIWorldLocationHandle;
 
 struct BGSProcessParams
@@ -317,10 +306,6 @@ struct BGSProcessParams
     TESPackage* package; // 0x10
 };
 
-struct IProcedureTreeExecState
-{
-    virtual ~IProcedureTreeExecState();
-};
 
 class BGSProcessContext
 {
@@ -560,7 +545,6 @@ void BGSProcedureForceGreet::BGSProcedureForceGreet_Process(BGSProcessContext& a
 // @f4 0x1406e1020
 namespace ns_BGSProcedureForceGreet_InitSDM {
 class BGSProcedureForceGreet; // src: RTTI
-class IProcedure;             // src: RTTI
 
 class BSFixedString // src: RTTI
 {
@@ -915,10 +899,8 @@ int BGSProcedureForceGreet_lambda_37d78912_operator_call(TypeMatcher* matcher, F
 // @f4 0x1406e15a0
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureForceGreet {
 class BGSProcedureForceGreet;
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class IProcedure;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
 template <class T>
@@ -985,12 +967,8 @@ AutoRegisterCreator<BGSProcedureForceGreet, BSTCreateFactoryManager<BSFixedStrin
 
 // @f4 0x1406e15f0
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureForceGreet {
-class BSFixedString;
-class IProcedure;
 class BGSProcedureForceGreet;
 
-template <class Product, class Base>
-struct BSTDerivedCreator {};
 
 template <class Key, class Product, int Buckets>
 class BSTCreateFactoryManager
@@ -1153,7 +1131,6 @@ BGSProcedureForceGreet::BGSProcedureForceGreet()
 
 // @f4 0x1406e1740
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureForceGreet {
-class IProcedure;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1239,7 +1216,6 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureForceGreetParamTypes(void
 
 // @f4 0x1406e1840
 namespace ns_BSTDerivedCreator_BGSProcedureForceGreet_IProcedure_scalar_deleting_dtor {
-class IProcedure;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>

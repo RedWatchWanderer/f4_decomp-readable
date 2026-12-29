@@ -140,15 +140,6 @@ class ShortVert
 	unsigned char m_storage[6];
 };
 
-class BSScrapArrayAllocator
-{
-public:
-	void Deallocate();
-
-	void* data;
-	unsigned int capacity;
-	unsigned char m_padding[8];
-};
 
 template <class T, class A = BSScrapArrayAllocator>
 class BSTArray : public BSScrapArrayAllocator, public BSTArrayBase

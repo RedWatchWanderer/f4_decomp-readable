@@ -14,6 +14,8 @@
 #include <intrin.h>
 #include <string.h>
 #include <new>
+#include "shared/HandleManager.h"
+#include "shared/BGSSaveLoadScrapBuffer.h"
 
 // @f4 0x1410866a0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -25,14 +27,7 @@ namespace ns_CombatManager_LoadGame {
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 
 class CombatBlackboard;
-class HandleManager;
 
-class BGSSaveLoadScrapBuffer {
-public:
-  char *pBuffer;
-  ScrapHeap *pScrapHeap;
-  unsigned uiSize;
-};
 class BGSLoadGameBuffer {
 public:
   virtual ~BGSLoadGameBuffer();

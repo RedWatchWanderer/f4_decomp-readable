@@ -4,6 +4,7 @@
 #include <float.h>
 #include <math.h>
 #include <cmath>
+#include "NiObjectNET.h"
 
 // @f4 0x141c1c5f0
 namespace ns_NiMultiTargetTransformController_Update {
@@ -77,7 +78,6 @@ public:
     unsigned int FadeNodeDepth;
 };
 
-class NiObjectNET;
 
 // src: PC_PDB_2019 (class name).  Reasoned: the transform Update is virtual slot 40, AlwaysUpdate slot 57.
 class NiInterpolator {

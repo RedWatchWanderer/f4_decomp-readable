@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 
 #include <functional>
+#include "shared/DynamicMemoryManagementPol.h"
 
 // src: PC_PDB_2019 0x1400030d0
 inline void* operator new(size_t size)
@@ -79,7 +80,6 @@ private:
 }
 
 // src: PC_PDB_2019 for the string and its memory policy
-class DynamicMemoryManagementPol;
 
 template <class CharT, int MaxSize, class MemoryPolicy>
 class BSStringT {

@@ -17,6 +17,11 @@
 #include "shared/BSInputEventUser.h"
 #include "shared/IMenu.h"
 #include "shared/SWFToCodeFunctionHandler.h"
+#include "shared/BSGFxShaderFXTarget.h"
+#include "BSTEventSink.h"
+#include "BSScaleformExternalTexture.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "IAnimationGraphManagerHolder.h"
 
 // @f4 0x141257720
 namespace ns_BookMenu_ctor {
@@ -71,12 +76,6 @@ enum HUDColorTypes {
     kGameplayHUDColor = 2,
 };
 
-// A display object drawn with the game's shader effects.  src: PC_PDB_2019 (class name)
-class BSGFxShaderFXTarget {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void CreateAndSetFiltersToHUD(HUDColorTypes type, float alpha);
-};
 
 // A movie object the game holds.  src: PC_PDB_2019 (class name)
 class BSGFxObject {
@@ -180,12 +179,6 @@ public:
     uint8_t pad08[0x10];
 };
 
-// A receiver of one kind of event.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 struct BSAnimationGraphEvent;
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -193,7 +186,6 @@ void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
 void BSTArrayHeapAllocator_ctor(void* allocator);
 
-class BSScaleformExternalTexture;
 // The book's page textures.  src: PC_PDB_2019 (field type BSTArray<BSScaleformExternalTexture>)
 struct BookTextureArray {
     BookTextureArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
@@ -438,7 +430,6 @@ void BookMenu::SetButtonVisibility(int aiPrev, int aiTake, int aiNext)
 
 // @f4 0x141258680
 namespace ns_BookMenu_OpenBookMenu {
-class DynamicMemoryManagementPol;
 template <class T, int N, class Pol> class BSStringT {
 public:
     T *pString;
@@ -447,7 +438,6 @@ class ExtraTextDisplayData;
 class TESObjectBOOK;
 class PipboyManager;
 class UIMessageQueue;
-class BSFixedString;
 template <class T> struct NiPointer;
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const unsigned *, NiPointer<TESObjectREFR> &);
 
@@ -778,7 +768,6 @@ protected:
 // The empty string.  src: reasoned
 extern const char str_empty[];
 
-class DynamicMemoryManagementPol;
 
 // The engine's string.  src: PC_PDB_2019 (class name and layout); member functions src: reasoned (the inlined code)
 template <class C, int N, class Policy>
@@ -1204,21 +1193,7 @@ namespace Scaleform
     }
 }
 
-class SWFToCodeFunctionHandler
-{
-public:
-    virtual ~SWFToCodeFunctionHandler();
 
-    uint32_t uiUnknown08;   // meaning unknown
-};
-
-class BSInputEventUser
-{
-public:
-    virtual ~BSInputEventUser();
-
-    bool uiUnknown08;   // meaning unknown
-};
 
 namespace UserEvents { enum INPUT_CONTEXT_ID : int; }
 
@@ -1261,11 +1236,6 @@ protected:
 class BSAnimationGraphManager;
 class SimpleAnimationGraphManagerLoadingTask;
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 class SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder
 {
@@ -1276,12 +1246,6 @@ protected:
 
 class BSAnimationGraphEvent;
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 class NiNode;
 class BSGeometry;
@@ -1449,7 +1413,6 @@ public:
     unsigned flags, renderObjects, fadeNodeDepth;
     NiUpdateData() : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
 };
-class BSFixedString { const char *name; };
 class SimpleAnimationGraphManagerHolder { char graphState[0x18]; };
 struct Rect { float left,top,right,bottom; };
 extern float fFPBookViewportX1,fFPBookViewportX2,fFPBookViewportY1,fFPBookViewportY2;
@@ -1570,16 +1533,6 @@ public:
     uint32_t Add();
 };
 
-// src: PC_PDB_2019
-class BSScaleformExternalTexture {
-public:
-    // src: PC_PDB_2019
-    BSScaleformExternalTexture();
-
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
 
 // src: PC_PDB_2019 0x141259ec0
 template <>

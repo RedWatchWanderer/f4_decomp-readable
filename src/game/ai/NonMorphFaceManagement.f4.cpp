@@ -9,6 +9,8 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "shared/BSTIteratorBase.h"
+#include "BSTArray_inst.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x1409c4890
 namespace ns_RetrieveInternalHandle_uint {
@@ -33,14 +35,6 @@ protected:
 
 namespace BSStringPool { struct Entry; }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-
-private:
-    BSStringPool::Entry* pData;
-};
 
 namespace
 {
@@ -216,7 +210,6 @@ namespace ns_BSAnimationGraphManager_ForEachSubGraphManager_EachGraphMgrFunctor 
 // BSAnimationGraphManager::ForEachSubGraphManager<EachGraphMgrFunctor> (0x1409c5010): sets a float graph variable on every
 // sub graph manager, under the dependent manager lock.
 
-template <class T0, class T1> class BSTArray;
 
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -270,21 +263,6 @@ public:
     T* pPtr;
 };
 
-template <class T>
-class BSTArrayIterator : public BSTIteratorBase
-{
-public:
-    explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    T& operator*() const { return *pEntry; }
-    BSTArrayIterator& operator++()
-    {
-        ++pEntry;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pEntry != arOther.pEntry; }
-
-    T* pEntry;
-};
 
 class BSAnimationGraphManager
 {

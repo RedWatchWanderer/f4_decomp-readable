@@ -4,6 +4,8 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "shared/BSTArrayIterator.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1402abd90
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -15,21 +17,6 @@ void BSTArrayBase_dtor(BSTArrayBase* pBase);
 bool BSTArrayBase_InitialReserve(BSTArrayBase* pBase, const BSTArrayBase::IAllocatorFunctor& kFunctor, uint32_t uiCapacity,
                    uint32_t uiItemSize);
 
-template <class T>
-class BSTArrayIterator {
-public:
-    BSTArrayIterator(T* apItem) { pItem[0] = apItem; }
-
-    T& operator*() const { return *pItem[0]; }
-    BSTArrayIterator& operator++()
-    {
-        ++pItem[0];
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& kOther) const { return pItem[0] != kOther.pItem[0]; }
-
-    T* pItem[1];
-};
 
 template <class T>
 class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -73,7 +60,6 @@ public:
     long m_uiRefCount;
 };
 
-class BSHandleRefObject : public NiRefObject {};
 
 template <class T>
 class NiPointer {

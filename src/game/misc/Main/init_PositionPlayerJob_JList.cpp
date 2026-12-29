@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <stdlib.h>
+#include "shared/BSEventFlag.h"
 
 // src: PC_PDB_2019 0x142a9f6b0
 // PositionPlayerJob::`dynamic initializer for 'JList''
@@ -10,7 +11,6 @@ public:
     ~BSFixedString() throw();
 };
 
-class BSEventFlag;
 
 extern "C" { extern char PositionPlayerJob_JList[]; }
 extern "C" void BSJobs_JobList_ctor(void*, const BSFixedString&, unsigned char, unsigned int, unsigned int, unsigned int, bool, ::BSEventFlag*, bool);

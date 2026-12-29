@@ -4,6 +4,9 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "NiRefObject.h"
+#include "NiPointer.h"
+#include "NiExtraData.h"
 
 // @f4 0x1401cc5b0
 namespace ns_BSMagicShaderParticles_dtor {
@@ -12,38 +15,9 @@ namespace BSModelDB { struct DBTraits {}; }
 
 class NiNode;
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    uint32_t m_uiRefCount;
-
-    void DecRefCount() {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-};
 
 class NiNode : public NiRefObject {};
 
-template <class T> class NiPointer {
-public:
-    T* m_pObject;
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject) {
-        if (m_pObject != apObject) {
-            T* pOld = m_pObject;
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-};
 
 namespace BSResource {
     struct EntryBase;
@@ -190,12 +164,6 @@ Entry* Map::NiExtraDataContainer_GetOrCreate_lambda_13df97d2(const void* key)
 
 // @f4 0x1401cdd00
 namespace ns_NiExtraDataContainer_scalar_deleting_dtor {
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* mem, uint32_t* state);
-public:
-    void Deallocate(void* ptr, bool aligned);
-};
 
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -219,13 +187,7 @@ struct BSAutoWriteLock {
     }
 };
 
-class NiExtraData;
 
-template <class T>
-class NiPointer {
-public:
-    T* ptr;
-};
 
 template <class T, class Alloc = BSTArrayHeapAllocator>
 class BSTArray : public Alloc, public BSTArrayBase {

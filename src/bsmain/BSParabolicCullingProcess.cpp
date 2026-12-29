@@ -4,6 +4,8 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <new>
+#include "NiRefObject.h"
+#include "NiBound.h"
 
 // @f4 0x1429771c0
 namespace ns_BSParabolicCullingProcess_ctor {
@@ -112,24 +114,6 @@ BSParabolicCullingProcess::BSParabolicCullingProcess()
 
 // @f4 0x142977250
 namespace ns_BSParabolicCullingProcess_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -181,13 +165,6 @@ void BSParabolicCullingProcess::BSParabolicCullingProcess_dtor()
 
 // @f4 0x1429772b0
 namespace ns_BSParabolicCullingProcess_Process {
-struct NiBound {
-  float center[3];
-  union {
-    float radius;
-    unsigned radiusBits;
-  };
-};
 class BSCullingProcess;
 class NiAVObject {
 public:

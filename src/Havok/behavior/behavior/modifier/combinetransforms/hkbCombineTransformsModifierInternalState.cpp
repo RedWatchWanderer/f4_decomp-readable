@@ -5,17 +5,13 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "havok_base.h"
 
 // @f4 0x141fca0c0
 namespace ns_hkbCombineTransformsModifier_createInternalState {
 // src: PC_PDB_2019 0x141fca0c0 hkbCombineTransformsModifierInternalState allocation helper (heap blockAlloc + placement construct)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-class hkMemoryAllocator {
-public:
-  virtual void v0();
-  virtual void* blockAlloc(int numBytes);
-};
 class hkbCombineTransformsModifierInternalState {
 public:
   virtual ~hkbCombineTransformsModifierInternalState();
@@ -62,11 +58,6 @@ void hkbCombineTransformsModifier_getInternalState(const hkbCombineTransformsMod
 namespace ns_hkbCombineTransformsModifier_setInternalState {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
-class hkReferencedObject
-{
-public:
-    uint8_t unknown000[0x10];
-};
 
 class hkbCombineTransformsModifier
 {

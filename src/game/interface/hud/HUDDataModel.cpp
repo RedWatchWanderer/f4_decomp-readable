@@ -17,6 +17,11 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/SinkFlag.h"
 #include "shared/SinkLock.h"
+#include "BSTEventSource.h"
+#include "shared/NiColorA.h"
+#include "shared/InputEvent.h"
+#include "BSTSingletonSDM.h"
+#include "shared/BSTValueRequestEvent.h"
 
 // @f4 0x140a50c90
 namespace ns_HUDDataModel_lambda_3917b636_operator_call {
@@ -213,13 +218,6 @@ GameUIModel::~GameUIModel()
 
 // @f4 0x140a510c0
 namespace ns_GameUIModel_GetFaderColor {
-struct NiColorA
-{
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 struct GameUIModelLayout
 {
@@ -386,7 +384,6 @@ public:
     unsigned char valid;
 };
 
-template <class T> class BSTEventSource {};
 
 extern "C" void BSFixedStringCS_ctor_char(void* out, const char* text);
 extern "C" void BSFixedString_ctor_char(void* out, const char* text);
@@ -679,10 +676,8 @@ void GameUIModel_ResetHUDDataModel()
 // @f4 0x140a51910
 namespace ns_HUDDataModel_ctor {
 class HUDDataModel;
-class InputEvent;
 extern "C" HUDDataModel* BSTSingletonSDMBase_pinstanceS_HUDDataModel;
 
-template <class T> struct BSTSingletonSDMOpStaticBuffer {};
 template <class T, class Policy> struct BSTSDMTraits { typedef Policy Storage; };
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Storage {};
 template <class T, template <class> class Policy> class BSTSingletonSDM
@@ -7086,7 +7081,6 @@ void BSTValueEvent_SaveLoadMessageStringData_dtor(char* apThis)
 
 // @f4 0x140a59450
 namespace ns_BSTValueEventSink_FaderMenuDisplayState_dtor {
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
@@ -7989,7 +7983,6 @@ StringPair* SaveLoadMessageStringData_operator_assign(StringPair* pair, const St
 // @f4 0x140a5a320
 namespace ns_BSTEventSink_ColorUpdateEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -8023,7 +8016,6 @@ void* BSTEventSink<ColorUpdateEvent>::BSTEventSink_ColorUpdateEvent_scalar_delet
 // @f4 0x140a5a370
 namespace ns_BSTEventSink_DoBeforeNewOrLoadCompletedEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -8057,7 +8049,6 @@ void* BSTEventSink<DoBeforeNewOrLoadCompletedEvent>::BSTEventSink_DoBeforeNewOrL
 // @f4 0x140a5a3c0
 namespace ns_BSTEventSink_QueueSurvivalBumpDownMessage_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -8091,7 +8082,6 @@ void* BSTEventSink<QueueSurvivalBumpDownMessage>::BSTEventSink_QueueSurvivalBump
 // @f4 0x140a5a410
 namespace ns_BSTEventSink_RevertPlayerCharacterEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -8204,8 +8194,6 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 
 class PlayerAmmoCountEvent;
 
-template <class T>
-class BSTValueRequestEvent;
 
 template <class Event>
 class BSTEventSink  // src: RTTI
@@ -8269,7 +8257,6 @@ EventSink* EventSink::BSTEventSink_scalar_deleting_dtor_SaveLoadMessageStringEve
 // @f4 0x140a5a5a0
 namespace ns_BSTEventSink_FaderMenuDisplayState_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -8303,7 +8290,6 @@ void* BSTEventSink<FaderMenuDisplayState>::BSTEventSink_FaderMenuDisplayState_sc
 // @f4 0x140a5a5f0
 namespace ns_BSTEventSink_PlayerActivatePickRefEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -8337,7 +8323,6 @@ void* BSTEventSink<PlayerActivatePickRefEvent>::BSTEventSink_PlayerActivatePickR
 // @f4 0x140a5a640
 namespace ns_BSTEventSink_PlayerAutoAimActorEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -8371,7 +8356,6 @@ void* BSTEventSink<PlayerAutoAimActorEvent>::BSTEventSink_PlayerAutoAimActorEven
 // @f4 0x140a5a690
 namespace ns_BSTEventSink_SaveLoadMessageTypeEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -8405,7 +8389,6 @@ void* BSTEventSink<SaveLoadMessageTypeEvent>::BSTEventSink_SaveLoadMessageTypeEv
 // @f4 0x140a5a6e0
 namespace ns_BSTEventSink_VATSCommandTargetEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -8439,7 +8422,6 @@ void* BSTEventSink<VATSCommandTargetEvent>::BSTEventSink_VATSCommandTargetEvent_
 // @f4 0x140a5a730
 namespace ns_BSTEventSink_VATSForcedEnemyHealthPercentEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -8477,7 +8459,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
@@ -8544,7 +8525,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
@@ -8610,7 +8590,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
@@ -8676,7 +8655,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
@@ -8742,7 +8720,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
@@ -10415,8 +10392,6 @@ namespace BSTGlobalEvent
     struct KillSDMEvent;
 }
 
-template <class Event>
-class BSTEventSource;
 
 class HUDEnemyHealthDisplayEvent;
 
@@ -10888,10 +10863,6 @@ void BSTEventSinkVATSForcedEnemyHealthPercentEventPtrArray::Clear(bool freeMemor
 
 // @f4 0x140a5c860
 namespace ns_BSTOptional_SaveLoadMessageStringData_ClearValue {
-struct FixedString
-{
-    const char* text;
-};
 
 struct OptionalStringPair
 {

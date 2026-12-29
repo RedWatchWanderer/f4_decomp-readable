@@ -399,12 +399,6 @@ void IndexArray::HeapSort_ushort(const Comparison& compare)
 namespace ns_HeapSort_unsigned_short_BSScrapArrayAllocator {
 // src: PC_PDB_2019 0x14250da50
 
-class BSScrapArrayAllocator {
-public:
-    void* pAllocator;  // +0x00
-    void* data;        // +0x08
-    uint32_t capacity; // +0x10
-};
 
 template <typename T, class Allocator = BSScrapArrayAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {

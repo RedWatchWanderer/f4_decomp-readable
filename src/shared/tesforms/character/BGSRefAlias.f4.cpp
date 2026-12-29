@@ -8,6 +8,12 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "shared/TESCondition.h"
+#include "BSExtraData.h"
+#include "BSPointerHandle.h"
+#include "BSHandleRefObject.h"
+#include "shared/HandleManager.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
 
 // @f4 0x14057a030
 namespace ns_BGSRefAlias_dtor {
@@ -487,11 +493,9 @@ class TESPackage;
 class TESFaction;
 class SpellItem;
 class BGSMessage;
-class TESCondition;
 class BGSLocation;
 class BGSStoryEvent;
 class BSFixedStringCS;
-class BSExtraData;
 class BGSRefAlias;
 class Actor;
 
@@ -521,8 +525,6 @@ public:
     unsigned handle;
 };
 
-template<class T, class Handle>
-class BSPointerHandle : public Handle {};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
@@ -547,13 +549,6 @@ public:
     void ApplyToRef(RefHandle ahRef, bool abRecalc) const;
 };
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        if (!(_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff))
-            DeleteThis();
-    }
-};
 
 struct BaseExtraList {
     bool HasExtra(unsigned char type) const;
@@ -634,13 +629,6 @@ public:
     unsigned uiNumContainerObjects;
 };
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 
 class BSFixedStringCS {
 public:
@@ -669,7 +657,6 @@ public:
     T* m_pObject;
 };
 
-class HandleManager;
 template<class T, class Manager>
 class BSPointerHandleManagerInterface {
 public:
@@ -783,11 +770,6 @@ struct AutoMemContext {
     const MEM_CONTEXT iOldMemContext;
 };
 
-template<class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
 typedef BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> BSAutoReadLock;
 
@@ -971,8 +953,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 

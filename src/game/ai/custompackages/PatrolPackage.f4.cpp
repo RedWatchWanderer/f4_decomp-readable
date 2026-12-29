@@ -7,6 +7,13 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "BSFixedString.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "NiPoint3A.h"
+#include "OBJ_REFR.h"
+#include "TESFileContainer.h"
+#include "TESObjectREFR.h"
+#include "Actor.h"
 
 // @f4 0x140f57660
 namespace ns_PatrolActorPackageData_SetNextReferenceForPatrol {
@@ -23,12 +30,6 @@ public:
 };
 class Actor;
 class ExtraDataList;
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formState[0x12];
-  unsigned char cFormType;
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     char referenceData[0xd0];
@@ -59,14 +60,12 @@ template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned value;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 struct HandleEntry {
   unsigned state;
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool
@@ -177,18 +176,10 @@ struct BSTArray_BSTEventSink_ActorValueEvents__ActorValueChangedEvent____BSTArra
 struct BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCount_;
 struct ExtraDataList;
 struct LOADED_REF_DATA;
-struct NiPoint3A;
-struct OBJ_REFR;
 struct PackageLocation;
 struct TESBoundObject;
 struct TESFileArray;
-struct TESFileContainer;
-struct TESForm;
 struct TESObjectCELL;
-struct TESObjectREFR;
-struct TESFileContainer {
-    TESFileArray *pArray;
-};
 static_assert(sizeof(TESFileContainer) == 8, "size of TESFileContainer");
 static_assert(offsetof(TESFileContainer, pArray) == 0, "pArray offset");
 static_assert(sizeof(BSFixedString) == 8, "size of BSFixedString");
@@ -223,22 +214,10 @@ struct BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCount_ {
 };
 static_assert(sizeof(BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCount_) == 8, "size of BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCount_");
 static_assert(offsetof(BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCount_, pPtr) == 0, "pPtr offset");
-struct NiPoint3A {
-    float x;
-    float y;
-    float z;
-    uint8_t pad_c[4];
-};
 static_assert(sizeof(NiPoint3A) == 16, "size of NiPoint3A");
 static_assert(offsetof(NiPoint3A, x) == 0, "x offset");
 static_assert(offsetof(NiPoint3A, y) == 4, "y offset");
 static_assert(offsetof(NiPoint3A, z) == 8, "z offset");
-struct OBJ_REFR {
-    NiPoint3A Angle;
-    NiPoint3A Location;
-    TESBoundObject *pObjectReference;
-    uint8_t pad_28[8];
-};
 static_assert(sizeof(OBJ_REFR) == 48, "size of OBJ_REFR");
 static_assert(offsetof(OBJ_REFR, Angle) == 0, "Angle offset");
 static_assert(offsetof(OBJ_REFR, Location) == 16, "Location offset");
@@ -257,32 +236,6 @@ static_assert(offsetof(PackageLocation, eLocType) == 8, "eLocType offset");
 static_assert(offsetof(PackageLocation, iRad) == 12, "iRad offset");
 static_assert(offsetof(PackageLocation, uiRefCollectionIndex) == 16, "uiRefCollectionIndex offset");
 static_assert(offsetof(PackageLocation, pObject) == 24, "pObject offset");
-struct TESObjectREFR {
-    uint8_t pad_0[8];
-    TESFileContainer SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-    uint8_t pad_1b[13];
-    uint32_t m_uiRefCount;
-    uint8_t pad_2c[52];
-    BSSpinLock mLock;
-    BSTArray_BSTEventSink_ActorValueEvents__ActorValueChangedEvent____BSTArrayHeapAllocator_ pSinksA;
-    BSTArray_BSTEventSink_ActorValueEvents__ActorValueChangedEvent____BSTArrayHeapAllocator_ pPendingRegistersA;
-    BSTArray_BSTEventSink_ActorValueEvents__ActorValueChangedEvent____BSTArrayHeapAllocator_ pPendingUnregistersA;
-    uint8_t cNotifying;
-    uint8_t pad_b1[7];
-    TESObjectCELL *pParentCell;
-    OBJ_REFR data;
-    LOADED_REF_DATA *pLoadedData;
-    BGSInventoryList *pInventoryList;
-    BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCount_ spExtraList;
-    uint16_t usRefScale;
-    uint8_t eModelState;
-    bool bPredestroyed;
-    uint8_t pad_10c[4];
-};
 static_assert(sizeof(TESObjectREFR) == 272, "size of TESObjectREFR");
 static_assert(offsetof(TESObjectREFR, SourceFiles) == 8, "SourceFiles offset");
 static_assert(offsetof(TESObjectREFR, iFormFlags) == 16, "iFormFlags offset");
@@ -469,10 +422,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -485,9 +434,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -550,7 +496,6 @@ public:
     bool SetPatrolRefInUse(TESObjectREFR* apRef);
 };
 
-class Actor;
 
 // What a package keeps per actor.  src: PC_PDB_2019 ActorPackageData
 class ActorPackageData {

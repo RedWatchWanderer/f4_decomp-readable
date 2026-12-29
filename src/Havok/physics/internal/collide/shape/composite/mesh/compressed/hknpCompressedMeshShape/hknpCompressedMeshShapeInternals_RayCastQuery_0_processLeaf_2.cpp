@@ -6,6 +6,8 @@
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #include "hkcdRay.h"
 #include "hkAabb16.h"
+#include "shared/hkBitFieldStorage.h"
+#include "shared/hkBitFieldBase.h"
 
 // Compressed mesh shape raycast leaf processor: tests each leaf primitive (triangle, quad, or custom
 // sphere/capsule/convex) against the query ray, applies shape key mask, shape tag codec, and collision
@@ -634,19 +636,7 @@ class hknpCompositeShape : public hknpShape
 		hkUint32 m_shapeTagCodecInfo;
 };
 
-template <typename Words>
-struct hkBitFieldStorage
-{
-	Words m_words;
-	int m_numBits;
-};
 
-template <typename Storage>
-class hkBitFieldBase
-{
-	public:
-		Storage m_storage;
-};
 
 class hkBitField : public hkBitFieldBase<hkBitFieldStorage<hkArray<hkUint32> > >
 {

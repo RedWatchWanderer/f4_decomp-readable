@@ -5,6 +5,9 @@
 #include "BSPointerHandle.h"
 #include "BSTArray_inst.h"
 #include "BSTEventSink.h"
+#include "shared/HandleManager.h"
+#include "BSTSingletonSDM.h"
+#include "shared/BSSemaphore.h"
 
 // @f4 0x140c5b5d0
 namespace ns_DisguiseEffect_CheckTarget {
@@ -333,9 +336,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -474,7 +474,6 @@ struct HandleEntry
 
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[]; // the handle manager's entry table
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -513,18 +512,8 @@ public:
 
 struct PositionPlayerEvent;
 
-struct BSTSingletonSDMOpStaticBuffer {};
 
-template <class T, class Op>
-struct BSTSingletonSDM
-{
-    Op Storage;
-};
 
-struct BSSemaphore
-{
-    void* pHandle;
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 

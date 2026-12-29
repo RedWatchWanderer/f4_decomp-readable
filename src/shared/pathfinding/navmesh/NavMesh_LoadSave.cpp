@@ -18,6 +18,9 @@
 #include "shared/PoolOwner.h"
 #include "shared/SortList.h"
 #include "shared/Sorter.h"
+#include "BSScrapArray.h"
+#include "shared/ArrayQuickSortFunctor.h"
+#include "shared/Less.h"
 
 // @f4 0x140749cb0
 namespace ns_NavMesh_Save {
@@ -508,14 +511,6 @@ bool NavMesh_LoadSave_lambda_256f71bc_helper_func_cdecl(void* const& item)
 
 // @f4 0x14074ab60
 namespace ns_AddUnique_unsigned_short_BSScrapArrayAllocator {
-// The scrap-heap block of a BSTArray: the scrap heap, then the data and its capacity.
-class BSScrapArrayAllocator
-{
-public:
-	void* pScrapHeap;
-	void* data;
-	uint32_t capacity;
-};
 
 template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase
 {
@@ -570,10 +565,6 @@ class BSTArray : public Allocator, public BSTArrayBase {
 public:
     unsigned char* QBuffer() const { return this->pBuffer; }
     T& operator[](unsigned index) { return reinterpret_cast<T*>(this->pBuffer)[index]; }
-};
-template<class T>
-struct ArrayQuickSortFunctor {
-    int operator()(const T& value, const T& pivot) const;
 };
 
 template<class T, class F, class A>
@@ -852,8 +843,6 @@ void QuickSort_ushort(SortList* list, void* context)
 
 // @f4 0x14074b050
 namespace ns_QuickSort_unsigned_short_BSScrapArrayAllocator {
-// The empty ordering functor passed by address.  src: reasoned name
-struct Less {};
 
 // An array sorted in place; the element count sits at +0x18.  src: reasoned name
 struct SortedArray {

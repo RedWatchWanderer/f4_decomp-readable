@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x141196db0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -16,16 +17,6 @@ class HandleManager;
 class TESWorldSpace;
 class BSNavmesh;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-	void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-	void DecRefCount()
-	{
-		if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-			DeleteThis();
-	}
-};
 
 class TESForm
 {

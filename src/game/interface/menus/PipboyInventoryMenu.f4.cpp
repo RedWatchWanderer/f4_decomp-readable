@@ -12,6 +12,12 @@
 #include "MemoryManager.h"
 #include "shared/MemberValue.h"
 #include "shared/PipboyPrimitiveValue.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "BSTEventSink.h"
+#include "shared/PipboyValue.h"
+#include "Actor.h"
+#include "TESForm.h"
+#include "shared/DynamicMemoryManagementPol.h"
 
 // @f4 0x140b8d5c0
 namespace ns_PipboyInventoryMenu_UpdateData {
@@ -354,18 +360,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-// src: PC_PDB_2019 (BSTArrayConstIterator and BSTArray's const begin() / end(), the shared map's names for other element types); src: PDB 1.10.155 (the member)
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++() { ++pCurrent; return *this; }
-
-    const T* pCurrent;
-};
 
 // src: PDB 1.10.155 (class BSTArray over the kit's allocator and base)
 template <class T, class TAllocator>
@@ -518,13 +512,6 @@ public:
 
 struct PipboyValueChangedEvent;
 
-// src: PDB 1.10.155 (class BSTEventSink<T>: the event sink interface; only its virtual destructor is written)
-template <class EventT>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 // src: PDB 1.10.155 (class PipboySubMenu: the menu's data and movie objects; its virtual functions are not written)
 class PipboySubMenu : public BSTEventSink<PipboyValueChangedEvent>
@@ -576,14 +563,6 @@ void PipboyInventoryMenu::UpdateSelectionData(int aSelectedIndex, Scaleform::GFx
 
 // @f4 0x140b8e4b0
 namespace ns_PipboyInventoryMenu_ExamineCurrentItem {
-class BSFixedString;
-class PipboyValue {
-public:
-    virtual ~PipboyValue();
-
-private:
-    unsigned char valueState[0x10];
-};
 
 class PipboyObject;
 
@@ -1492,7 +1471,6 @@ class BGSListForm : public TESForm {
 public:
     int GetItemIndex(const TESForm*) const;
 };
-class Actor;
 class BGSEquipSlot;
 
 class PlayerCharacter {
@@ -1681,7 +1659,6 @@ namespace ns_PipboyInventoryMenu_ReadItem {
 
 class BGSInventoryItem;
 class ExtraDataList;
-class TESForm;
 class TESObjectREFR;
 class TESObjectBOOK;
 
@@ -1693,7 +1670,6 @@ public:
 extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 extern const ExtraDataList* BGSInventoryItem_GetExtraDataAt(const BGSInventoryItem* self, unsigned int auiIndex);
 
-class DynamicMemoryManagementPol;
 template <class T, int N, class Pol>
 class BSStringT {
 public:

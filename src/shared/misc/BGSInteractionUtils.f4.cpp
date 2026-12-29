@@ -11,6 +11,11 @@
 #include "Setting.h"
 #include "shared/BGSOpenCloseForm.h"
 #include "shared/SubgraphIdentifier.h"
+#include "SEX.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "TESObjectREFR.h"
+#include "BSFixedString.h"
 
 // @f4 0x140198e80
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -84,12 +89,6 @@ class TESRace : public TESForm
 {
 };
 
-// src: PC_PDB_2019 (SEX)
-enum SEX
-{
-    SEX_MALE = 0,
-    SEX_FEMALE = 1
-};
 
 struct EVENT_COLLECT_FILTER;
 struct SubGraphData;
@@ -123,11 +122,6 @@ public:
 
 extern BGSAnimationSubGraphDataSingleton* BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton;   // the singleton
 
-// src: PC_PDB_2019 (SubgraphIdentifier: 8 bytes)
-struct SubgraphIdentifier
-{
-    unsigned __int64 uiID;
-};
 
 // src: PC_PDB_2019 (CollectQualifyingSubgraphsHelperData: 0x30 bytes, the subgraph at 0x20)
 struct CollectQualifyingSubgraphsHelperData
@@ -290,12 +284,6 @@ class TESRace : public TESForm
 {
 };
 
-// src: PC_PDB_2019 (SEX)
-enum SEX
-{
-    SEX_MALE = 0,
-    SEX_FEMALE = 1
-};
 
 struct EVENT_COLLECT_FILTER;
 struct SubGraphData;
@@ -329,11 +317,6 @@ public:
 
 extern BGSAnimationSubGraphDataSingleton* BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton;   // the singleton
 
-// src: PC_PDB_2019 (SubgraphIdentifier: 8 bytes)
-struct SubgraphIdentifier
-{
-    unsigned __int64 uiID;
-};
 
 // src: PC_PDB_2019 (CollectQualifyingSubgraphsHelperData: 0x30 bytes, the subgraph at 0x20)
 struct CollectQualifyingSubgraphsHelperData
@@ -428,7 +411,6 @@ namespace ns_InteractionUtils_GetFurnitureExitTranslation_TESFurniture {
 
 class TESObjectREFR { public: float GetScale() const; };
 class TESRace;
-enum SEX : int;
 class BGSKeyword : public TESForm {};
 class IKeywordFormBase {
 public:
@@ -490,7 +472,6 @@ class BGSDestructibleObjectForm : public BaseFormComponent { class DestructibleO
 class TESObjectACTI : public TESBoundObject, public TESFullName, public BGSModelMaterialSwap,
                       public BGSDestructibleObjectForm, public BGSOpenCloseForm, public BGSKeywordForm {};
 class TESFurniture : public TESObjectACTI {};
-template<class T> class BSTSingletonImplicit { public: static T& QInstance(); };
 class BGSDefaultObjectManager : public TESForm, public BSTSingletonImplicit<BGSDefaultObjectManager> {
 public:
     TESForm* pObjectArray[394];
@@ -584,10 +565,6 @@ namespace BehaviorNameRemappingSingleton {
 bool GetRemappedBehaviorName(BSFixedString& arName);
 }
 
-// The id of an animation subgraph.  src: PC_PDB_2019 SubgraphIdentifier
-struct SubgraphIdentifier {
-    uint64_t ulIdentifier;
-};
 
 // One behavior root to load.  src: PC_PDB_2019 BGSBehaviorRootData
 class BGSBehaviorRootData {
@@ -602,13 +579,6 @@ public:
 
 class ScrapHeap;
 
-// The scrap-heap allocator of an object arena.  src: PC_PDB_2019 BSTObjectArenaScrapAllocBase
-class BSTObjectArenaScrapAllocBase {
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    ScrapHeap* pScrapHeap;
-};
 
 // src: PC_PDB_2019 BSTObjectArenaScrapAlloc
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
@@ -649,8 +619,6 @@ public:
     uint32_t iFormID;
 };
 
-enum SEX {
-};
 
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -804,7 +772,6 @@ struct BGSBehaviorRootData
 };
 
 class TESIdleForm;
-class TESObjectREFR;
 class IDLE_ANIM_ROOT;
 class TESIdleManager;
 
@@ -951,10 +918,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-// Names a behavior subgraph.  src: PC_PDB_2019 (layout)
-struct SubgraphIdentifier {
-    uint64_t ulIdentifier;
-};
 
 // A behavior root to load.  src: PC_PDB_2019 (layout), f4decomp_symbols.json
 class BGSBehaviorRootData {
@@ -1007,13 +970,6 @@ class ScrapHeap;
 class ClipGeneratorData;
 class BoundAnimationData;
 
-// The allocator of a BSScrapArray.  src: RTTI (BSScrapArrayAllocator)
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* pScrapHeap;
-    void* data;
-    uint32_t capacity;
-};
 
 // A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
 struct Unknown_Functor {
@@ -1041,10 +997,6 @@ struct AnimationClipData {
 
 }
 
-// Names a behaviour sub-graph.  src: PC_PDB_2019 SubgraphIdentifier
-struct SubgraphIdentifier {
-    uint64_t ulIdentifier;
-};
 
 namespace InteractionUtils {
 
@@ -1112,8 +1064,6 @@ public:
     uint32_t Add(A1 first, A2 second, A3 third, A4 fourth);
 };
 
-class BSFixedString;
-struct SubgraphIdentifier;
 
 // src: PC_PDB_2019
 struct BGSBehaviorRootData {
@@ -1146,14 +1096,6 @@ uint32_t BSTArray<BGSBehaviorRootData, BSScrapArrayAllocator>::Add<const BSFixed
 
 // @f4 0x14019e340
 namespace ns_BSTArray_Add_BGSInteractionUtils_3 {
-// The engine's pooled string handle.  src: f4decomp_symbols.json
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    const char* data;
-};
 
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -1217,7 +1159,6 @@ class BSFixedString {
 public:
     BSFixedString(const BSFixedString&);
 };
-struct SubgraphIdentifier { unsigned __int64 value; };
 class AnimationClipDataSingleton {
 public:
     class AnimationClipData {
@@ -1273,7 +1214,6 @@ class BSFixedString {
 public:
     BSFixedString(const BSFixedString&);
 };
-struct SubgraphIdentifier { unsigned __int64 value; };
 struct CollectQualifyingIdlesHelperData {
     SubgraphIdentifier identifier;
     BSFixedString graph, event;

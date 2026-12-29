@@ -99,23 +99,9 @@ void* hkVdbCommandWriter_isOk(Object* apArg1, void* apArg2)
 
 // @f4 0x141a9e0c0
 namespace ns_hkVdbCommandWriter_write {
-// src: PC_PDB_2019 0x141a9e0c0
-class hkBool
-{
-public:
-    hkBool(bool b) : m_bool((char)b) {}
-    char m_bool;
-};
 
 template <class T> static inline T min2(T a, T b) { return a < b ? a : b; }
 
-class hkStreamWriter
-{
-public:
-    virtual ~hkStreamWriter();
-    virtual int write(const void* buf, int nbytes) = 0;
-    void* m_memSizeAndRefCount;
-};
 
 class hkVdbCommandWriter : public hkStreamWriter
 {

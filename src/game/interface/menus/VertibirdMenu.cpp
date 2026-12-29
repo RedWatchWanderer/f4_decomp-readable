@@ -5,6 +5,7 @@
 #include "shared/Collector.h"
 #include "shared/HandleOwner.h"
 #include "shared/ManagedObject.h"
+#include "shared/Form.h"
 
 // @f4 0x140be9460
 namespace ns_VertibirdMenu_lambda_3917b636_operator_call {
@@ -254,14 +255,6 @@ int VertibirdMenu_lambda_642c3c25_operator_call(void* apArg1)
 
 // @f4 0x140be9b40
 namespace ns_VertibirdMenu_lambda_9f98d7c0_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 

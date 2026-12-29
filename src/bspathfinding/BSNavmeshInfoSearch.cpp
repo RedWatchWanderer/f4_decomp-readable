@@ -12,6 +12,7 @@
 #include <cstdint>
 #include "shared/BSTObjectArenaHeapAlloc.h"
 #include "shared/DispatchObject.h"
+#include "shared/AStarNode.h"
 
 // @f4 0x1424fba90
 namespace ns_BSNavmeshInfoSearch_ctor {
@@ -266,7 +267,6 @@ namespace ns_AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPa
 class BSNavmeshInfo;
 class BSPathingDoor;
 struct BSTSmartPointerIntrusiveRefCount;
-struct BSTObjectArenaHeapAlloc;
 
 template <class T, class RefManager>
 class BSTSmartPointer
@@ -1095,8 +1095,6 @@ private:
     unsigned int Size;
 };
 
-template <class SearchNode, class SearchLink>
-class AStarNode;
 
 // src: PDB 1.10.155 (member, the constructor, as the game's own copy 0x1424d2fe0 builds it)
 template <class SearchNode, class SearchLink, unsigned int ArenaItems>

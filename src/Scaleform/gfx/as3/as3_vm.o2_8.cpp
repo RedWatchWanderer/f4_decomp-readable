@@ -13,6 +13,7 @@
 #include "shared/SecondBase.h"
 #include "shared/TableType.h"
 #include "shared/WeakProxy.h"
+#include "shared/MemoryHeap.h"
 
 // @f4 0x1420edc40
 namespace ns_Scaleform_GFx_AS3_TR_State_exec_subtract_i {
@@ -772,22 +773,6 @@ void TR::State::exec_throw(Scaleform::UPInt bcp)
 
 // @f4 0x1420ee130
 namespace ns_Scaleform_GFx_AS3_VM_exec_throw {
-struct MemoryHeap
-{
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Free(void* memory);
-};
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 

@@ -4,6 +4,8 @@
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include <string.h>
+#include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x142890fe0
 namespace ns_BSShader_FlushBoneMatrices {
@@ -15,14 +17,6 @@ struct MemoryContextScope {
     uint32_t uiPrevious;
 };
 
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 struct ID3D11Buffer;
 
@@ -77,10 +71,6 @@ namespace BSSkin {
     };
 }
 
-class NiAVObject : public NiRefObject {
-public:
-    unsigned char pad010[0x120 - 0x10];
-};
 
 class BSGeometry : public NiAVObject {
 public:

@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
+#include "SEX.h"
 enum IO_TASK_PRIORITY { Immediate = 0 };
 struct EngineAllocated {
     static void *operator new(size_t size) throw() {
@@ -149,7 +150,6 @@ class TESObjectREFR : public TESForm {
     BGSInventoryList *pInventoryList;
     ExtraDataList *spExtraList;
 };
-enum SEX { Male, Female };
 class Actor : public TESObjectREFR {
   public:
     char actorData[0x418 - sizeof(TESObjectREFR)];

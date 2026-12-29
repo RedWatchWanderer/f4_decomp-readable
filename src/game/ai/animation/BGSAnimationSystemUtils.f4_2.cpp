@@ -5,6 +5,13 @@
 #include "BSFixedString.h"
 #include <new>
 #include <stdlib.h>
+#include "shared/SubgraphHandle.h"
+#include "IKeywordFormBase.h"
+#include "shared/SubgraphIdentifier.h"
+#include "AIProcess.h"
+#include "BSScrapArray.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140f917c0
 namespace ns_BGSAnimationSystemUtils_RequestAnimationSubGraph_BGSAnimationSubGraphDataSingleton_BSScrapArray {
@@ -31,9 +38,6 @@ void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(void* allocator);
 void BSTObjectArenaScrapAllocBase_ctor(void* allocBase);
 
-struct SubgraphHandle { uint64_t id; };
-struct IKeywordFormBase;
-struct SubgraphIdentifier { uint64_t id; };
 
 template <class T>
 struct BSTSmallArrayLocal {
@@ -79,7 +83,6 @@ struct GraphHolder {
     virtual bool GetAnimationGraphManager(SpGraphManager& out);
 };
 
-struct AIProcess;
 
 struct ChunkIter {
     uint8_t allocBase[8];
@@ -414,22 +417,12 @@ bool RequestAnimationSubGraph(const Actor& arActorC, const uint32_t& areRole, co
 
 // @f4 0x140f91980
 namespace ns_BGSAnimationSystemUtils_RequestAnimationSubGraph_BSAnimationGraphManager {
-class AIProcess;
-class IKeywordFormBase;
 class BSAnimationGraphManager;
-struct SubgraphHandle { unsigned __int64 value; };
-struct SubgraphIdentifier { unsigned __int64 value; };
 enum IO_TASK_PRIORITY {};
 namespace BGSAnimationSubGraphDataSingleton { enum Role {}; }
 
 extern const void *BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[]; // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> vtable
 
-class BSScrapArrayAllocator {
-public:
-  void *heap;
-  void *data;
-  unsigned capacity;
-};
 class BSTSmallArrayHeapAllocatorCore {
 public:
   unsigned capacity : 31;
@@ -498,11 +491,6 @@ template <class T, unsigned N> struct BSTSmallArray {
 
 template <class A, class B> struct BSTTuple { A first; B second; };
 
-class BSTObjectArenaScrapAllocBase {
-public:
-  void *pScrapHeap;
-  BSTObjectArenaScrapAllocBase() throw();
-};
 class ChunkQueue : private BSTObjectArenaScrapAllocBase {
 public:
   typedef BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier> Value;
@@ -640,7 +628,6 @@ private:
     BSStringPool::Entry* pData;
 };
 
-class TESObjectREFR;
 
 // Field names and types from PC_PDB_2019; the constructor form is a guess (the holder pointer is stored as its id).
 struct BSAnimationGraphEvent {

@@ -4,6 +4,9 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "NiRefObject.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140270780
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -13,44 +16,8 @@ namespace ns_BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_SetSize {
 // src: PC_PDB_2019 0x140270780 (function name, parameter name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
 
-// The heap allocator's two accessors, which BSTArray.h declares, with the bodies of the game's own copies
-// (0x140011fe0, 0x1400248d0); the game's code inlines them.// src: PDB 1.10.155 (members, virtual slots 0 and 1, DecRefCount); the decremented count in a named local
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount()
-    {
-        unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0)
-            DeleteThis();
-    }
 
-protected:
-    unsigned int m_uiRefCount;
-};
-
-// src: PDB 1.10.155 (a reference-counted object; its own members are not used here)
-class NiAVObject : public NiRefObject
-{
-};
-
-// src: PDB 1.10.155 (member, the default constructor and the destructor)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 namespace NVFlex
 {

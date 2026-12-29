@@ -27,45 +27,18 @@
 #include "NiTransform.h"
 #include "shared/BGSSaveLoadBuffer.h"
 #include "shared/TESModel.h"
+#include "shared/HandleManager.h"
+#include "BSTEventSink.h"
+#include "shared/TESRegionList.h"
+#include "shared/TESDataHandler.h"
 
 // @f4 0x140f8c8f0
 namespace ns_AnimationObject_dtor {
 class TESObjectANIO;
-class HandleManager;
 class NiLight;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    long DecRefCount()
-    {
-        long lRefCount = _InterlockedDecrement((long*)&m_uiRefCount);
-        if (lRefCount == 0)
-            DeleteThis();
-        return lRefCount;
-    }
 
-    unsigned int m_uiRefCount;  // +08
-};
-
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
-
-class NiAVObject : public NiRefObject
-{
-};
 
 class ShadowSceneNode
 {
@@ -73,41 +46,7 @@ public:
     void RemoveLight(NiLight* apLight);
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
 
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        T* pObject = m_pObject;
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* const& apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-};
-
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;  // +08 in a class with a vtable
-};
 
 struct BSTSmartPointerIntrusiveRefCount
 {
@@ -171,12 +110,6 @@ protected:
     unsigned __int64 uiUnknown10;                                       // +10 meaning unknown
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 class BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { class Event; }
@@ -405,43 +338,8 @@ public:
     volatile long iLock;
 };
 
-template <class T>
-class BSAutoLock
-{
-public:
-    explicit BSAutoLock(T& arLock) : pLock(&arLock) { pLock->Lock(); }
-    ~BSAutoLock()
-    {
-        if (pLock)
-        {
-            pLock->Unlock();
-        }
-    }
 
-    T* pLock;
-};
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    volatile long m_uiRefCount;
-};
-
-// Reference count whose low ten bits count the strong references.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-        {
-            DeleteThis();
-        }
-    }
-};
 
 class TESForm
 {
@@ -459,7 +357,6 @@ class TESObjectANIO : public TESForm, public TESModel
 {
 };
 
-class HandleManager;
 
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
@@ -477,22 +374,6 @@ class BSPointerHandle : public Handle
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(nullptr) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-        {
-            m_pObject->DecRefCount();
-        }
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -700,7 +581,6 @@ namespace ns_AnimationObjects_DrawAnimationObject {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 class BSInputEnableLayer;
-class HandleManager;
 class TESObjectANIO;
 class SimpleAnimationGraphManagerLoadingTask;
 
@@ -1049,36 +929,10 @@ public:
     BSPointerHandle(const BSPointerHandle& arOther) : Handle(arOther) {}
 };
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        if ((_InterlockedDecrement(
-                 reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : pObject(0) {}
-    ~NiPointer() {
-        if (pObject) {
-            pObject->DecRefCount();
-        }
-    }
 
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
-
-    T* pObject;
-};
-
-class NiAVObject;
 class TESObjectANIO;
 class QueuedAnimationObject;
-class HandleManager;
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -1234,55 +1088,12 @@ public:
     }
 };
 
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer {
-};
 
-template <class T, template <class> class Op>
-class BSTSingletonSDM {
-public:
-    uint8_t cSingletonStorage;
-};
 
 class TESObjectList;
-class TESRegionList;
 class TESObjectCELL;
 class BGSAddonNode;
 
-class TESDataHandler {
-public:
-    uint8_t cSingletonBase;
-    TESObjectList* pObjects;
-    BSTArray<TESForm*> formArrays[159];
-    TESRegionList* pRegionList;
-    void* pInteriorCellsVtbl;
-    TESObjectCELL** pInteriorCellsData;
-    uint32_t uiInteriorCellsCapacity;
-    uint32_t uiInteriorCellsSize;
-    void* pAddonNodesVtbl;
-    BGSAddonNode** pAddonNodesData;
-    uint32_t uiAddonNodesCapacity;
-    uint32_t uiAddonNodesSize;
-    void* pBadFormsVtbl;
-    void* pBadFormsHead;
-    uint64_t uiBadFormsCount;
-    uint32_t uiNextID;
-    TESFile* pActiveFile;
-    BSSimpleList<TESFile*> Files;
-    BSTArray<TESFile*> CompiledFiles;
-    BSTArray<TESFile*> SmallCompiledFiles;
-    BSTArray<uint32_t> ReleasedFormIDs;
-    BSTArray<void*> ActivePlugins;
-    BSTArray<void*> ReservedCollections[2];
-    uint64_t uiLoadedFormCount;
-    uint64_t uiLoadedModState;
-    bool bMasterSave;
-    bool bBlockSave;
-    bool bSaveLoadGame;
-    bool bAutoSaving;
-    bool bExportingPlugin;
-    bool bClearingData;
-};
 
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern uint32_t hPlayer_2;
@@ -1341,7 +1152,6 @@ void AnimationObjects::ReleaseAnimationObjectForRef(
 namespace ns_AnimationObjects_SaveGame {
 class AnimationObject;
 class BSInputEnableLayer;
-class HandleManager;
 class NiAVObject;
 class NiNode;
 
@@ -1520,28 +1330,12 @@ void AnimationObjects::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)   // src: P
 
 // @f4 0x140f8e370
 namespace ns_AnimationObjects_SaveAnimation {
-class HandleManager;
 
 // src: PC_PDB_2019 (TESObjectANIO: an animation object form)
 class TESObjectANIO : public TESForm
 {
 };
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -1736,7 +1530,6 @@ public:
 class TESObjectANIO : public TESForm {
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -1865,12 +1658,7 @@ public:
     iterator end() { return iterator(!size ? 0 : (T*)this->data + size); }
 };
 
-template <class T, class Buffer>
-struct BSTSingletonSDM {
-    uint8_t unk00;
-};
 
-struct BSTSingletonSDMOpStaticBuffer;
 class BSInputEnableLayer;
 
 class AnimationObjects : public BSTSingletonSDM<AnimationObjects, BSTSingletonSDMOpStaticBuffer> {

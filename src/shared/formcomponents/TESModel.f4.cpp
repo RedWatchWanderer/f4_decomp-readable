@@ -5,6 +5,9 @@
 #include "BSTArray.h"
 #include <new>
 #include "Setting.h"
+#include "NiPointer.h"
+#include "shared/QueuedFile.h"
+#include "MemoryManager.h"
 
 // @f4 0x1401600f0
 namespace ns_TESModel_LoadModelChunk {
@@ -104,7 +107,6 @@ namespace ns_TESModel_QueueChildData {
 enum IO_TASK_PRIORITY {};
 enum MEM_CONTEXT {};
 class QueuedChildren;
-template<class T> class NiPointer { public: T* m_pObject; };
 
 class IOTask
 {
@@ -261,7 +263,6 @@ enum IO_TASK_PRIORITY {
 };
 
 // src: PC_PDB_2019 (class name)
-class QueuedFile;
 
 namespace BSResource {
     // src: PC_PDB_2019 (class name)
@@ -408,18 +409,6 @@ void TESModel::QueueTextures(BSAutoQueuedResourceCollection<BSTextureDB::QueuedH
 
 // @f4 0x140161210
 namespace ns_LoadModelChildDataChunkIntoArrays_Helper_BSScrapArrayAllocator {
-// The engine heap.  src: f4decomp_symbols.json (MemoryManager::AutoScrapBuffer)
-class MemoryManager {
-public:
-    // A scrap-heap block freed when it goes out of scope.
-    class AutoScrapBuffer {
-    public:
-        AutoScrapBuffer(size_t auiSize, size_t auiAlignment);
-        ~AutoScrapBuffer();
-
-        void* pPtr;
-    };
-};
 
 // A record header of a plugin file.  src: PC_PDB_2019 (FORM, 24 bytes)
 struct Unknown_Form {
@@ -578,18 +567,6 @@ void LoadModelChildDataChunkIntoArrays_Helper_BSScrapArrayAllocator(Unknown_Arra
 
 // @f4 0x140161520
 namespace ns_LoadModelChildDataChunkIntoArrays_Helper_BSTArrayHeapAllocator {
-// The engine heap.  src: f4decomp_symbols.json (MemoryManager::AutoScrapBuffer)
-class MemoryManager {
-public:
-    // A scrap-heap block freed when it goes out of scope.
-    class AutoScrapBuffer {
-    public:
-        AutoScrapBuffer(size_t auiSize, size_t auiAlignment);
-        ~AutoScrapBuffer();
-
-        void* pPtr;
-    };
-};
 
 // A record header of a plugin file.  src: PC_PDB_2019 (FORM, 24 bytes)
 struct Unknown_Form {

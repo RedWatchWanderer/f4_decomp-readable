@@ -8,6 +8,10 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <functional>
+#include "shared/TESObjectWEAP.h"
+#include "TESObjectREFR.h"
+#include "Actor.h"
+#include "shared/VarType.h"
 
 // @f4 0x1412c7940
 namespace ns_GameScript_BindBGSInstanceNamingRulesToScript {
@@ -151,12 +155,9 @@ class TESAmmo { public: enum { kTypeID = 0x2C }; };
 class TESNPC { public: enum { kTypeID = 0x2D }; };
 class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
 class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESObjectWEAP { public: enum { kTypeID = 0x2B }; };
 class TESLevItem { public: enum { kTypeID = 0x38 }; };
 class TESWeather { public: enum { kTypeID = 0x39 }; };
 class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
-class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
-class Actor { public: enum { kTypeID = 0x41 }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
 class TESEffectShader { public: enum { kTypeID = 0x57 }; };
@@ -401,10 +402,6 @@ struct LocalVM {
     virtual bool ResolveType(uint32_t kind, TypeInfo** out);
 };
 
-struct VarType {
-    uint32_t raw;
-    uint32_t pad;
-};
 
 extern "C" VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
 

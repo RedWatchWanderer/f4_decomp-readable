@@ -21,6 +21,12 @@
 #include "shared/HashMapCtl.h"
 #include "shared/ManagedObject.h"
 #include "shared/TableEntry.h"
+#include "NiPoint4.h"
+#include "shared/Form.h"
+#include "TESObjectREFR.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/Point3.h"
 
 // @f4 0x140139240
 namespace ns_DestructibleObjectStage_dtor {
@@ -389,12 +395,6 @@ struct DestructibleObjectData
     void* spPreloadedReplacementModels;
 };
 
-// src: PC_PDB_2019 0x140139950
-class BaseFormComponent
-{
-public:
-    virtual void BaseFormComponent_CopyComponent_TESForm(BaseFormComponent* apFetch);
-};
 
 class BGSDestructibleObjectForm;
 
@@ -536,11 +536,6 @@ extern "C" void BGSDestructibleObjectForm_InitHealthFromOwner(Cls* self, Cls_arg
 
 // @f4 0x140139f90
 namespace ns_BGSDestructibleObjectForm_SortStages {
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class DestructionStageData
 {
@@ -656,11 +651,6 @@ void PrioritizedEntryOwner::BGSDestructibleObjectForm_AddStage(PrioritizedEntry*
 namespace ns_BGSDestructibleObjectForm_RemoveStage {
 // src: PC_PDB_2019 0x14013a1a0
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class StageObject
 {
@@ -810,10 +800,6 @@ uint32_t BGSDestructibleObjectForm_GetObjectHealth()
 
 // @f4 0x14013a360
 namespace ns_BGSDestructibleObjectForm_GetDestructionForm {
-struct Form {
-    char unk00[0x1a];
-    unsigned char formType;
-};
 
 // src: PC_PDB_2019 0x14013a360
 void* LocalFn(Form* f) {
@@ -1021,32 +1007,11 @@ namespace ns_BGSDestructibleObjectForm_DamageObject_ActorValueInfo {
 // shared BSTArray.h; BSTArray<T, Allocator> as BSTArray_inst.h (flag-only copy, Q5 debt); BaseFormComponent.h, TESForm.h.
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-class TESObjectREFR;
 class ActorValueInfo;
 class MagicItem;
 class DestructibleObjectStage;
 
-// src: PC_PDB_2019 BSTArrayConstIterator<T> (pCurrent)
-template<class T> class BSTArrayConstIterator
-{
-public:
-    // src: reasoned (iterator constructor, body from the disassembly)
-    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
 
-    const T* pCurrent;
-};
-
-// src: PC_PDB_2019 BSTArrayIterator<T> : BSTArrayConstIterator<T>
-template<class T> class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-public:
-    // src: reasoned (iterator members, bodies from the disassembly)
-    BSTArrayIterator(T* apCurrent) : BSTArrayConstIterator<T>(apCurrent) {}
-    T& operator*() const { return *const_cast<T*>(this->pCurrent); }
-    T* operator->() const { return const_cast<T*>(this->pCurrent); }
-    BSTArrayIterator& operator++() { ++this->pCurrent; return *this; }
-    bool operator!=(const BSTArrayIterator& arOther) const { return this->pCurrent != arOther.pCurrent; }
-};
 
 // src: PC_PDB_2019 bscore/bstarray.h:255 (BSTArray<T, Allocator> : Allocator, BSTArrayBase; flag-only copy of BSTArray_inst.h)
 template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase
@@ -1142,9 +1107,6 @@ struct ObjectMethods {
   const NiType *(*type)(SceneObject *);
   void *asObject;
   SceneNode *(*asNode)(SceneObject *);
-};
-struct Point3 {
-  float x, y, z;
 };
 struct Rotation {
   float row[3][4];
@@ -3536,12 +3498,6 @@ namespace ns_NiMatrix3_Transpose_BGSDestructibleObjectForm {
 
 extern const __m128 DirectX_g_XMIdentityR3; // DirectXMath identity row 3
 
-// src: PC_PDB_2019 NiPoint4
-class __declspec(align(16)) NiPoint4
-{
-public:
-    float m_pt[4];
-};
 
 // src: PC_PDB_2019 NiMatrix3
 class NiMatrix3
@@ -3581,12 +3537,6 @@ NiMatrix3 NiMatrix3::Transpose() const
 namespace ns_NiMatrix3_Transpose_BGSDestructibleObjectForm_2 {
 extern const __m128 DirectX_g_XMIdentityR3; // DirectXMath identity row 3
 
-// src: PC_PDB_2019 NiPoint4
-class __declspec(align(16)) NiPoint4
-{
-public:
-    float m_pt[4];
-};
 
 // src: PC_PDB_2019 NiMatrix3
 class NiMatrix3

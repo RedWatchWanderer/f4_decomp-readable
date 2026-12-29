@@ -6,6 +6,7 @@
 #include "BSPointerHandle.h"
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x1404d3b50
 namespace ns_Script_IsPlayerInConversationConditionFunction {
@@ -171,7 +172,6 @@ public:
   unsigned int iBits;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 
 template <class Handle> class BSPointerHandleManager {
 public:
@@ -181,7 +181,6 @@ public:
   };
 };
 
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
@@ -279,7 +278,6 @@ bool Script::IsPlayerInConversationConditionFunction(ConditionCheckParams &arDat
 // @f4 0x1404d98f0
 namespace ns_Script_LocationHasPlayerOwnedWorkshopConditionFunction {
 class BGSLocation;
-class HandleManager;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > TESObjectREFRHandle;
 
 struct ConditionCheckParams
@@ -336,9 +334,6 @@ public:
     };
 };
 
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >
-{
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];

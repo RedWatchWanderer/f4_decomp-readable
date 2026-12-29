@@ -5,6 +5,12 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSScrapArray.h"
+#include "BSPointerHandle.h"
+#include "AITimeStamp.h"
+#include "shared/BGSObjectInstance.h"
+#include "shared/HandleManager.h"
+#include "shared/CombatBlackboardKey.h"
+#include "shared/CombatBehaviorContext.h"
 
 // @f4 0x1410cc7f0
 namespace ns_CombatBehaviorContextAcquireObject_Enter {
@@ -307,18 +313,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle() { }
-    BSPointerHandle(const BSPointerHandle& arHandle) : H(arHandle) { }
-    BSPointerHandle& operator=(const BSPointerHandle& arHandle)
-    {
-        H::operator=(arHandle);
-        return *this;
-    }
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
@@ -360,14 +354,6 @@ public:
     float fTargetTime;
 };
 
-// src: PC_PDB_2019 AITimeStamp  (game/ai/aitimer.h)
-class AITimeStamp
-{
-public:
-    AITimeStamp() { }
-
-    float fTimeStamp;
-};
 
 // src: PC_PDB_2019 CombatBlackboard  (game/ai/combat/combatblackboard.h)
 template <class T>
@@ -639,7 +625,6 @@ public:
     void Fail();                                    // 0x1410d7f70
 };
 
-class BGSObjectInstance;
 class CombatPath;
 
 // src: PC_PDB_2019 CombatAcquireObject  (game/ai/combat/combatbehavioracquire.h)
@@ -773,14 +758,9 @@ public:
   unsigned iBits;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() {}
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   typedef BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> HandleType;
@@ -874,10 +854,6 @@ public:
   }
   float fStartTime, fTimer;
 };
-template <class T> class CombatBlackboardKey {
-public:
-  unsigned uiKey;
-};
 class CombatBlackboard {
 public:
   template <class T> T GetValue(const CombatBlackboardKey<T> &arKey) const throw();
@@ -917,7 +893,6 @@ struct CombatAcquireObject {
   char objectData[0x20];
 };
 class CombatPath;
-template <class Context> class CombatBehaviorContext {};
 class CombatBehaviorContextAcquireObject : public CombatBehaviorContext<CombatBehaviorContextAcquireObject> {
 public:
   CombatAcquireObject Object;

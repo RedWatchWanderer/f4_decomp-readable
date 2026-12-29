@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include <new>
 #include <type_traits>
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x140af68f0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -38,11 +39,6 @@ public:
     T* pPtr;
 };
 
-// src: modding community
-class BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;
-};
 
 class BGSInventoryItem {
 public:

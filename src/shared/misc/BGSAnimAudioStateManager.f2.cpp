@@ -3,6 +3,7 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include "BSFixedString.h"
+#include "NiAVObject.h"
 
 // @f4 0x14016d240
 namespace ns_BGSAnimAudioStateManager_lambda_0d39bfce_operator_call {
@@ -10,7 +11,6 @@ namespace ns_BGSAnimAudioStateManager_lambda_0d39bfce_operator_call {
 // Per-entry update functor from BGSAnimAudioStateManager (anonymous lambda in
 // the original source, written as a named functor here).
 
-class NiAVObject;
 class BSISoundDescriptor { public: struct ExtraResolutionData; };
 
 class BSUtilities {

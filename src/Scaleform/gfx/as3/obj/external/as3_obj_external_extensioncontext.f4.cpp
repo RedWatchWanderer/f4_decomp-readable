@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <new>
 #include "shared/CheckResult.h"
+#include "shared/ThunkInfo.h"
 
 // @f4 0x1424007c0
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_external_ExtensionContext_1 {
@@ -809,7 +810,6 @@ struct UnboxArgV2 : UnboxArgV1 {
     }
 };
 
-struct ThunkInfo {};
 
 struct ThunkFunc2 {
     static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);

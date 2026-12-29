@@ -2,45 +2,16 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141f67dc0
 namespace ns_BSIStateManagerModifier_dtor {
-class hkMemoryAllocator {
-public:
-    virtual void f0() throw();
-    virtual void f1() throw();
-    virtual void f2() throw();
-    virtual void f3() throw();
-    virtual void bufFree(void* p, int32_t numBytes) throw();
-};
-struct hkContainerHeapAllocator;
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 static inline hkMemoryAllocator& ContainerHeap() throw() {
     return *(hkMemoryAllocator*)&hkContainerHeapAllocator_s_alloc;
 }
 
-template <class T>
-class hkArray {
-public:
-    T* data;
-    int32_t size;
-    int32_t capacityAndFlags;
 
-    hkArray() : data(0), size(0), capacityAndFlags(0x80000000) {}
-    ~hkArray() {
-        size = 0;
-        if (capacityAndFlags >= 0) {
-            ContainerHeap().bufFree(data, (capacityAndFlags & 0x3fffffff) * sizeof(T));
-        }
-        data = 0;
-        capacityAndFlags = 0x80000000;
-    }
-};
-
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
 
 struct hkVector4 {
     float x;
@@ -95,76 +66,10 @@ public:
 
 extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 
-// src: Havok (class name)
-struct hkContainerTempAllocator {
-    static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; }
-};
 
-// src: Havok (class name)
-template <class T, class Allocator>
-class hkArray {
-public:
-    enum {
-        CAPACITY_MASK = 0x3FFFFFFF,          // src: Havok
-        DONT_DEALLOCATE_FLAG = 0x80000000    // src: Havok
-    };
 
-    ~hkArray() { clearAndDeallocate(); }
 
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
 
-    void clearAndDeallocate()
-    {
-        m_size = 0;
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0) {
-            Allocator::get().bufFree(m_data, getCapacity() * int(sizeof(T)));
-        }
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// src: Havok (class name)
-template <class T, unsigned N, class Allocator>
-class hkInplaceArray : public hkArray<T, Allocator> {
-public:
-    hkInplaceArray()
-    {
-        this->m_data = m_storage;
-        this->m_size = 0;
-        this->m_capacityAndFlags = N | hkArray<T, Allocator>::DONT_DEALLOCATE_FLAG;
-    }
-
-    T m_storage[N];
-};
-
-// src: Havok (class name)
-class hkStringBuf {
-public:
-    hkStringBuf()
-    {
-        m_string.m_size = 1;
-        m_string.m_data[0] = 0;
-    }
-
-    const char* cString() const { return m_string.m_data; }  // src: Havok
-
-    // src: PC_PDB_2019 0x14175c1a0
-    void printf(const char* format, ...);
-
-    hkInplaceArray<char, 128, hkContainerTempAllocator> m_string;  // src: Havok
-};
-
-// src: PC_PDB_2019 (class name)
-class hkStringPtr {
-public:
-    // src: PC_PDB_2019 0x1414b01e0
-    hkStringPtr& operator=(const char* string);
-
-    const char* m_stringAndFlag;  // src: Havok
-};
 
 // src: PC_PDB_2019 (class name)
 class hkbCharacter;

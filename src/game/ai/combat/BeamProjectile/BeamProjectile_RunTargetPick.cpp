@@ -6,9 +6,10 @@
 #include "NiTransform.h"
 #define NDEBUG
 #include <DirectXMath.h>
+#include "shared/HandleManager.h"
+#include "NiPointer.h"
 
 class bhkWorld;
-class HandleManager;
 class BGSProjectile;
 
 class TESObjectCELL
@@ -25,15 +26,6 @@ public:
     unsigned int uiFilter;
 };
 
-template <class T> class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 template <class T, class M> class BSPointerHandleManagerInterface
 {

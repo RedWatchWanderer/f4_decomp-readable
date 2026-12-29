@@ -35,6 +35,12 @@
 #include "shared/ScriptArrayCallbackFunction.h"
 #include "shared/StringHandle.h"
 #include "shared/ThreadScrapAllocatorCopy.h"
+#include "BSTArray_inst.h"
+#include "shared/BSStorage.h"
+#include "BSTEventSink.h"
+#include "TESObjectREFR.h"
+#include "shared/ScatterEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x141326980
 namespace ns_GameScript_InventoryEventHandler_ctor {
@@ -254,11 +260,6 @@ void GameScript_InventoryEventHandler_UnregisterForAllGameEvents(void* apArg1)
 
 // @f4 0x141327600
 namespace ns_GameScript_InventoryEventHandler_ValidInventoryFilter {
-struct TESForm
-{
-    uint8_t pad00[0x1a];
-    uint8_t cFormType;
-};
 
 extern "C" bool TESContainer_ContainerCanHoldType(uint32_t type);
 
@@ -287,18 +288,6 @@ bool GameScript::InventoryEventHandler::ValidInventoryFilter(TESForm const* apFi
 
 // @f4 0x141328a50
 namespace ns_GameScript_InventoryEventHandler_DumpEventInformationToLog {
-template <class Char, unsigned int Capacity, class MemoryPolicy>
-class BSStringT {
-public:
-    BSStringT() : heapBuffer(0), length(0), capacity(0) {}
-    int SPrintF(const char* format, ...);
-
-private:
-    Char localBuffer[Capacity]; // src: reasoned name for the inline string buffer
-    Char* heapBuffer;
-    unsigned short length;
-    unsigned short capacity;
-};
 
 typedef BSStringT<char, 64, FixedLengthMemoryManagementPol> IndentedPrefix;
 
@@ -349,12 +338,6 @@ class HolotapePlayEvent;
 class TESContainerChangedEvent;
 class TESEquipEvent;
 
-// src: PC_PDB_2019, inventory event sink bases
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 namespace GameScript {
 class HandlePolicy;
@@ -478,7 +461,6 @@ class TESForm;
 class BGSKeyword;
 class TBO_InstanceData;
 template <class T1, class T2> struct BSTTuple;
-template <class T, class Allocator> class BSTArray;
 
 namespace BGSTypedFormValuePair
 {
@@ -600,13 +582,7 @@ bool SimpleFormPassesFilter(const TESForm& aBaseObjectToCheck, const TESObjectRE
 
 // @f4 0x141328cf0
 namespace ns_FormPassesFilter {
-struct TESForm
-{
-    uint8_t pad0[0x1a];
-    uint8_t cFormType;
-};
 
-struct TESObjectREFR;
 
 bool SimpleFormPassesFilter_TESForm_TESObjectREFR(TESForm const* apBaseObjectToCheck, TESObjectREFR const* apRefrToCheck, TESForm const* apFormToCheckAgainst);
 void BGSListForm_ForEachIDAndItemInList_lambda_e8f792d5(TESForm const* form, void** args);
@@ -666,21 +642,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& uiCRC, unsigned int uiData, unsigned int uiSeed);
 }
 
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-public:
-    void Insert(uint32_t auiIndex, const T& arItem)
-    {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kFunctor(this);
-        if (InsertUninitialized(kFunctor, data, capacity, auiIndex, sizeof(T)))
-        {
-            T* pItem = &static_cast<T*>(data)[auiIndex];
-            if (pItem)
-                *pItem = arItem;
-        }
-    }
-};
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -1044,7 +1005,6 @@ public:
 
 uint32_t BSStorage_PrepareStreamBuffer(BSStorage* storage, uint64_t size);
 
-struct ScatterEntry;
 
 struct FilterSet
 {
@@ -1184,14 +1144,12 @@ namespace BSCRC32 {
     void GenerateCRC(uint32_t& arCRC, uint32_t aValue, uint32_t aSeed);
 }
 
-struct BSTSetKeyValuePolicy {};
 template <typename K> struct BSTScatterTableDefaultHashPolicy {};
 template <typename K, typename V, typename Policy>
 struct BSTScatterTableEntry {
     K key;
     BSTScatterTableEntry* next;
 };
-template <typename Entry> struct BSTScatterTableHeapAllocator {};
 template <typename K, typename V, typename Policy, typename Hash, typename Alloc, uint32_t N>
 struct BSTScatterTableTraits {};
 
@@ -1596,7 +1554,6 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-class TESObjectREFR;
 class ScrapHeap;
 
 namespace BSScript
@@ -1688,7 +1645,6 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-class TESObjectREFR;
 class ScrapHeap;
 
 namespace BSScript
@@ -2114,11 +2070,6 @@ bool BGSGameScriptInventoryEventHandler_lambda_d1a4e331_operator_call(unsigned i
 
 // @f4 0x14132a720
 namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptInventoryEventHandler {
-// A pooled string handle.
-struct BSFixedString
-{
-    const char* data;                // 0x00
-};
 
 // Returns the handle's text.
 const char* BSFixedString_QString(const BSFixedString* string);
@@ -2536,9 +2487,6 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptInventoryEventHand
 
 // @f4 0x14132ad90
 namespace ns_BSScript_Internal_BindCObject_TESForm_BGSGameScriptInventoryEventHandler {
-struct BSFixedString {
-    const char* data;
-};
 
 struct NiRefObject {
     virtual ~NiRefObject();
@@ -3186,22 +3134,8 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A store that script data is written to.  src: modding community (Buffout 4 PDB, name)
-class BSStorage;
 
 namespace GameScript {
 // GameScript::WriteFormIDToSave  // src: modding community (Buffout 4 PDB)
@@ -3452,9 +3386,6 @@ void BSScript_ErrorLogger_PostError_lambda_93e4c1ed(void* logger, void* lambda, 
 
 // @f4 0x14132c590
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_ded7290a {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -4625,7 +4556,6 @@ template void InstantiateVtable<GameScript::InventoryEventHandler>();
 // @f4 0x14132ddf0
 namespace ns_BSTEventSink_HolotapeChatterEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -4659,7 +4589,6 @@ void* BSTEventSink<HolotapeChatterEvent>::BSTEventSink_HolotapeChatterEvent_scal
 // @f4 0x14132de40
 namespace ns_BSTEventSink_HolotapePlayEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -4693,7 +4622,6 @@ void* BSTEventSink<HolotapePlayEvent>::BSTEventSink_HolotapePlayEvent_scalar_del
 // @f4 0x14132de90
 namespace ns_BSTEventSink_TESEquipEvent_scalar_deleting_dtor {
 struct TESEquipEvent;
-struct MemoryManager;
 
 template<class Event>
 struct BSTEventSink {
@@ -5322,9 +5250,6 @@ public:
     const char* pData;
 };
 
-class FixedLengthMemoryManagementPol
-{
-};
 
 typedef BSStringT<char, 1024, FixedLengthMemoryManagementPol> ErrorText;
 
@@ -5647,10 +5572,6 @@ void* BSTScatterTableEntry_QValue_InventoryFilter(UnkObject* self) {
 
 // @f4 0x14132ea90
 namespace ns_BSTScatterTableBase_Rehash_InventoryFilter {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
 
 struct ScatterEntry
 {

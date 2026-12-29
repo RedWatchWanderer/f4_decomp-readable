@@ -9,6 +9,7 @@
 #include "shared/HandlePolicy.h"
 #include "shared/ScriptObjectRef.h"
 #include "shared/TESLeveledList.h"
+#include "TESForm.h"
 
 // @f4 0x1413f3660
 namespace ns_GameScript_mem_LeveledSpell_AddForm {
@@ -17,11 +18,6 @@ namespace BSScript
 struct IVirtualMachine;
 }
 
-struct TESForm
-{
-    char pad00[0x1a];
-    uint8_t cFormType;
-};
 
 struct TESLeveledList
 {

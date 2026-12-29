@@ -1,4 +1,5 @@
 #include "BSFixedString.h"
+#include "shared/StreamBuffer.h"
 class GameVM;
 void BSFixedString_ctor(BSFixedString *) throw();
 void BSFixedString_dtor(BSFixedString *) throw();
@@ -44,14 +45,6 @@ typedef unsigned __int64 StorageSize;
 struct ScratchMemory {
   char *memory;
   char *data() const { return memory; }
-};
-struct StreamBuffer {
-  StorageSize capacity;
-  ScratchMemory storage;
-  char *cursor;
-  StorageSize used() const { return cursor - storage.data(); }
-  StorageSize remaining() const { return capacity - used(); }
-  void rewind() { cursor = storage.data(); }
 };
 class BSStorage;
 extern StorageError BSStorage_PrepareStreamBuffer(BSStorage *, StorageSize) throw();

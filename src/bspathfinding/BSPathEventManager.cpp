@@ -18,6 +18,7 @@
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableEntry.h"
 #include "shared/TableEntry.h"
+#include "shared/BSPathingRequest.h"
 
 // @f4 0x1425329c0
 namespace ns_BSPathEventManager_ctor {
@@ -93,8 +94,6 @@ BSPathEventManager::BSPathEventManager() throw()
 
 // @f4 0x142532d60
 namespace ns_BSPathEventManager_TriggerEvents {
-class MemoryManager;
-class BSPathingRequest;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void BSCRC32_GenerateCRC_uint64(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue) throw();
@@ -1204,10 +1203,6 @@ void Unknown::BSTEventSource_BSPathEvent_Notify(const UnknownEvent* event)
 
 // @f4 0x142534170
 namespace ns_BSTScatterTableBase_Rehash_BSPathingRequest_BSTArray {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
 
 struct ScatterEntry
 {

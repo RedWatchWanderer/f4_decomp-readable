@@ -9,6 +9,12 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "Setting.h"
+#include "BSTSingletonSDM.h"
+#include "shared/BSInputEventUser.h"
+#include "BSTArray_inst.h"
+#include "TESObjectREFR.h"
+#include "NiPointer.h"
+#include "shared/BSTArrayConstIterator.h"
 
 // @f4 0x140bea5a0
 #pragma push_macro("SF_INLINE")
@@ -576,16 +582,7 @@ public:
     unsigned int uiCurrInputTimeCount;
 };
 
-// src: PDB 1.10.155 (the singleton's empty bases)
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer
-{
-};
 
-template <class T, class StaticBuffer>
-struct BSTSDMTraits
-{
-};
 
 template <class Traits>
 struct BSTSingletonSDMBase;
@@ -595,10 +592,6 @@ struct BSTSingletonSDMBase<BSTSDMTraits<T, StaticBuffer> > : public BSTSDMTraits
 {
 };
 
-template <class T, template <class> class StaticBuffer>
-struct BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T, StaticBuffer<T> > >
-{
-};
 
 // src: PDB 1.10.155 (bases, in their order)
 class UI : public BSTSingletonSDM<UI, BSTSingletonSDMOpStaticBuffer>,
@@ -754,14 +747,6 @@ public:
     uint8_t unknown008[0x8];
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x10)
-class BSInputEventUser
-{
-public:
-    virtual ~BSInputEventUser();
-
-    uint8_t unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (bases, member, virtual slots 3 to 18)
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser
@@ -794,7 +779,6 @@ template <unsigned int Alignment> struct BSTAlignedHeapArrayAllocator
 {
     class Allocator;
 };
-template <class T, class ArrayAllocator> class BSTArray;
 
 // src: PDB 1.10.155 (base, virtual slot 19; the size, 0xE0)
 class GameMenuBase : public IMenu
@@ -1008,9 +992,7 @@ public:
 };
 
 
-class TESForm;
 class TESBoundObject;
-class TESObjectREFR;
 class BGSSoundDescriptorForm;
 
 // A pair of values.  src: PC_PDB_2019 (class name)
@@ -1037,14 +1019,6 @@ class BSPointerHandle : public Untyped {
 // The empty handle.  src: reasoned
 extern const BSPointerHandle<TESObjectREFR> BSUntypedPointerHandle_21_5_hNull;
 
-// The engine's dynamic array.  src: PC_PDB_2019 (class name)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T* GetData() const { return static_cast<T*>(this->data); }
-    T* begin() const { return size == 0 ? 0 : GetData(); }
-    T* end() const { return size == 0 ? 0 : GetData() + size; }
-};
 
 // Forms with typed values, as kept in a recipe.  src: PC_PDB_2019 (class name)
 class BGSTypedFormValuePair {
@@ -1274,7 +1248,6 @@ namespace ns_WorkbenchMenuBase_ModChoiceData_ctor_BGSConstructibleObject_BGSMod_
 // src: PC_PDB_2019 0x140beb980 (function name, parameter names)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
 
-class TESForm;
 class BGSPerk;
 
 namespace BGSMod
@@ -1305,13 +1278,6 @@ union BGSTypedFormValuePair::SharedVal
     uint8_t unknown000[0x4];
 };
 
-// src: PDB 1.10.155 (the array over the shared BSTArray.h base types and its default constructor)
-template <class T, class BlockAllocator>
-class BSTArray : protected BlockAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-};
 
 // src: PDB 1.10.155 (CalcRequiredItemListForTier and its parameters)
 class BGSConstructibleObject
@@ -1371,7 +1337,6 @@ namespace ns_WorkbenchMenuBase_ModChoiceData_ctor_BGSConstructibleObject_TESBoun
 // src: PC_PDB_2019 0x140bebb30 (function name, parameter names)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
 
-class TESForm;
 class BGSPerk;
 
 class TESBoundObject;
@@ -1396,13 +1361,6 @@ union BGSTypedFormValuePair::SharedVal
     uint8_t unknown000[0x4];
 };
 
-// src: PDB 1.10.155 (the array over the shared BSTArray.h base types and its default constructor)
-template <class T, class BlockAllocator>
-class BSTArray : protected BlockAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-};
 
 // src: PDB 1.10.155 (CalcRequiredItemListForTier and its parameters)
 class BGSConstructibleObject
@@ -1484,7 +1442,6 @@ struct BSTTuple
     T2 second;
 };
 
-class TESForm;
 class TESBoundObject;
 
 namespace BGSMod
@@ -1623,45 +1580,8 @@ void WorkbenchMenuBase::ModChoiceData::FillPerkRankInfo()
 namespace ns_BSTArray_AppendTo_TESObjectREFR {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 (TESObjectREFR: TESForm, then BSHandleRefObject at 0x20; the rest is not used here)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    // Copies the pointer and counts the new reference. The game's copy writes the member twice, once before and once
-    // after the count (the form verified for 0x14075fae0 and in AppendTo<NiPointer<BSNavmeshObstacleData>> 0x1424e17d0).
-    // Q14: the initializer's store is repeated after the count.
-    NiPointer(const NiPointer& arOther) : m_pObject(arOther.m_pObject)
-    {
-        T* pObject = arOther.m_pObject;
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
 
-    T* m_pObject;
-};
-
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator(const T* apElement) : pElement(apElement) {}
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pElement != arOther.pElement; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pElement;
-        return *this;
-    }
-    const T& operator*() const { return *pElement; }
-
-    const T* pElement;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase

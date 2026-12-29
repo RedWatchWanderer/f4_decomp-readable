@@ -25,6 +25,13 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "BSTArray_inst.h"
+#include "shared/BSPathingActorAttributes.h"
+#include "shared/BSPathingRequest.h"
+#include "BSFixedString.h"
+#include "IMovementInterface.h"
+#include "shared/RefBase.h"
+#include "shared/Form.h"
 
 // @f4 0x140f1ebd0
 namespace ns_ActorMover_lambda_3917b636_operator_call {
@@ -377,15 +384,6 @@ struct BSPathingGoal
     float fNormalizedSpeedAtGoal;  // 0x48
 };
 
-struct BSPathingActorAttributes
-{
-    float fRadius;                   // 0x0
-    float fHeight;                   // 0x4
-    float fFloatHeight;              // 0x8
-    void* spLockData;                // 0x10
-    unsigned int uiData;             // 0x18
-    unsigned char ucTraversalFlags;  // 0x1c
-};
 
 class BSPathingRequest
 {
@@ -984,7 +982,6 @@ public:
     virtual unsigned int check(void** p) = 0;
 };
 
-class BSPathingRequest : public RefObj {};
 
 struct BSTSmartPointerIntrusiveRefCount {};
 
@@ -1236,8 +1233,6 @@ unsigned char ActorMover_IsPathing(Object* apArg1)
 
 // @f4 0x140f20df0
 namespace ns_ActorMover_IsStopping {
-class BSFixedString;
-struct IMovementInterface;
 struct BSTSmartPointerIntrusiveRefCount {};
 
 // src: RTTI and movement controller symbols. Reference count inferred from ownership operations.
@@ -1718,10 +1713,6 @@ class MovementControllerNPC;
 class PathingRequestSafeStraightLine;
 struct BSTSmartPointerIntrusiveRefCount {};
 
-struct RefBase {
-    void** vtable; // +0
-    volatile long refCount; // +8
-};
 
 template <class T, class Policy>
 class BSTSmartPointer {
@@ -1991,14 +1982,6 @@ int ActorMover_lambda_c46ea825_operator_call(void* apArg1)
 
 // @f4 0x140f22fc0
 namespace ns_ActorMover_lambda_d5ae8381_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -3138,13 +3121,6 @@ void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
 void BSTArrayHeapAllocator_ctor(void* allocator);
 
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
 
 // Makes objects of a class derived from Base.  src: modding community (Buffout 4 PDB)
 template <class T, class Base>

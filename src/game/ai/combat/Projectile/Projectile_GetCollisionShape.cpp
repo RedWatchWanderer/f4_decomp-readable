@@ -2,6 +2,8 @@
 #include "hkPlanarPrelude.h"
 #include "Setting.h"
 #include "TESObjectREFR.h"
+#include "shared/TESObjectWEAP.h"
+#include "hknpCollisionTypes.h"
 
 // src: PC_PDB_2019 0x140fd23a0 (function name)
 // src: PDB 1.10.155 (class, struct, member, method, enumeration and template argument names of the stand-in types,
@@ -12,7 +14,6 @@ class BGSProjectile;
 class BGSTextureSet;
 class BGSCollisionLayer;
 class TESObjectLIGH;
-class TESObjectWEAP;
 
 // fBS2HkScaleSC, the Havok scale constant (src: PDB 1.10.155); the shared map does not name it, so it is read through its placeholder
 extern const float fBS2HkScaleSC_Projectile;
@@ -44,18 +45,6 @@ private:
     MEM_CONTEXT iOldMemContext;
 };
 
-// src: PDB 1.10.155 (class, members at their offsets, the size, 0x30)
-class hknpShape : public hkReferencedObject
-{
-public:
-    unsigned short m_flags;
-    unsigned char m_numShapeKeyBits;
-    unsigned char m_dispatchType;
-    float m_convexRadius;
-    unsigned __int64 m_userData;
-    void* m_properties;
-    uint8_t unknown028[0x8];
-};
 
 // src: PDB 1.10.155 (class, the base, the size, 0x40, and createSphereShape with its parameters)
 class hknpSphereShape : public hknpShape

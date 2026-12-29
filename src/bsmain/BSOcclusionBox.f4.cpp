@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "NiMatrix3.h"
+#include "NiPoint3A.h"
 
 // @f4 0x141cc7bd0
 namespace ns_BSOcclusionBox_ctor {
@@ -81,7 +82,6 @@ BSOcclusionBox::BSOcclusionBox()
 
 // @f4 0x141cc7ca0
 namespace ns_BSOcclusionBox_ctor_NiPoint3 {
-class NiPoint3A { public: NiPoint3A() {} NiPoint3A(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {} float x, y, z, w; };
 class NiPlane { public: NiPlane(); float v[4]; };
 class BSMultiBoundShape;
 

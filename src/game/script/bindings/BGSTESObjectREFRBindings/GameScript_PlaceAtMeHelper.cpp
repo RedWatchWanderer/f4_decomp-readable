@@ -8,10 +8,11 @@
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include <new>
+#include "shared/TESLeveledList.h"
+#include "BSExtraData.h"
 
 class TESWorldSpace;
 class TESBoundObject : public TESForm {};
-class TESLeveledList {};
 class LeveledObject : public TESBoundObject {
 public:
     char modelAndBoundData[0x68 - sizeof(TESBoundObject)];
@@ -58,7 +59,6 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
     return out.ptr != 0;
 }
 
-class BSExtraData;
 struct BaseExtraList {
     BSExtraData *pHead, **ppTail;
     unsigned char *pFlags;

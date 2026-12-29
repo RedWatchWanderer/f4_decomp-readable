@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include <new>
+#include "BSTEventSink.h"
 
 // @f4 0x141608880
 namespace ns_BSAnimationGraphManager_SetActiveGraph {
@@ -86,10 +87,6 @@ public:
 };
 
 struct BSAnimationGraphEvent;
-template <class Event> class BSTEventSink {
-public:
-    virtual ~BSTEventSink() throw();
-};
 
 template <class Event> class BSTEventSource {
 public:

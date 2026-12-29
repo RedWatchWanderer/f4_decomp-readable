@@ -1,6 +1,7 @@
 // Functions of Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkAabb16.h"
 
 // @f4 0x14183f720
 #pragma push_macro("IREFIT_GET_INLINE")
@@ -16,12 +17,6 @@ namespace ns_hkcdSimdTreeUtils_Build_IRefit_refitBranch_GetClusterAabb_GetLeafAa
 #define g_vectorfConstants g_vectorfConstants_2
 #define g_vectordConstants g_vectordConstants_2
 
-struct hkAabb16 {
-    hkUint16 m_min[3];
-    hkUint16 m_key;
-    hkUint16 m_max[3];
-    hkUint16 m_key1;
-};
 
 class hkIntSpaceUtil {
 public:
@@ -283,12 +278,6 @@ namespace ns_hkcdSimdTreeUtils_Build_IRefit_refitNode_GetClusterAabb_GetLeafAabb
 #define g_vectorfConstants g_vectorfConstants_2
 #define g_vectordConstants g_vectordConstants_2
 
-struct hkAabb16 {
-    hkUint16 m_min[3];
-    hkUint16 m_key;
-    hkUint16 m_max[3];
-    hkUint16 m_key1;
-};
 
 class hkIntSpaceUtil {
 public:

@@ -6,6 +6,7 @@
 #include <stddef.h>
 #include "shared/AllocInfo.h"
 #include "shared/TableType.h"
+#include "shared/ScaleformHeap.h"
 
 // @f4 0x14228e9c0
 namespace ns_Scaleform_HashSetBase_RemoveAlt_StringLH_HashNode {
@@ -1934,14 +1935,7 @@ bool Scaleform::GFx::TextField::ChangeUrlFormat(LinkEvent event, unsigned mouseI
 
 // @f4 0x1422920b0
 namespace ns_Scaleform_GFx_TextField_CollectUrlZones {
-struct ScaleformHeap;
 extern ScaleformHeap *Scaleform_Memory_pGlobalHeap;
-struct ScaleformHeap {
-  void Free(void *p) {
-    typedef void (*FreeFn)(ScaleformHeap *, void *);
-    (*reinterpret_cast<FreeFn **>(this))[12](this, p);
-  }
-};
 struct RefObject {
   void *methods;
   int refs;

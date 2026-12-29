@@ -14,6 +14,8 @@
 #include <intrin.h>
 #include "shared/ListNode.h"
 #include "shared/ManagedObject.h"
+#include "shared/TESCondition.h"
+#include "shared/TESDataHandler.h"
 
 // @f4 0x14006e5e0
 namespace ns_EffectSetting_ctor {
@@ -133,9 +135,6 @@ void BSTArrayHeapAllocator_dtor(void*);   // BSTArrayHeapAllocator::~BSTArrayHea
 void BSFixedStringCS_dtor(void*);   // BSFixedStringCS::~BSFixedStringCS
 }
 
-struct TESCondition {
-    char data[8];
-};
 
 struct SoundPairArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
@@ -870,7 +869,6 @@ public:
     uint32_t associatedItemLoadedCount;
     TESCondition conditions;
 };
-struct TESDataHandler;
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 void TESForm_CopyAllComponents(TESForm*, TESForm*) throw();
 void EffectArchetypes_GetEffectSettingFlags(uint32_t archetype, uint32_t* flags, uint32_t* settings) throw();

@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include <new>
 #include <windows.h>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x1419bba80
 namespace ns_hkArrayUtil_constructWithArray_float {
@@ -81,16 +83,8 @@ namespace ns_hkArrayBase_float_append {
 // src: PDB 1.10.155
 
 
-struct hkResult {
-    int m_enum;
-    hkResult(int e) : m_enum(e) {}
-};
 
-class hkMemoryAllocator;
 
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
 
 template <class T>
 class hkArrayBase {
@@ -127,18 +121,7 @@ void hkArrayBase<float>::append(hkMemoryAllocator& alloc, const float* t, int nu
 
 // @f4 0x1419bbdd0
 namespace ns_hkArrayBase_hkbGenerator_append {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 class hkMemoryAllocator
 {
@@ -204,18 +187,7 @@ template void hkArrayBase<hkbGenerator*>::_append(hkMemoryAllocator& alloc, hkbG
 
 // @f4 0x1419bbe70
 namespace ns_hkArrayBase_hkbGeneratorSyncInfo_append {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 class hkMemoryAllocator
 {

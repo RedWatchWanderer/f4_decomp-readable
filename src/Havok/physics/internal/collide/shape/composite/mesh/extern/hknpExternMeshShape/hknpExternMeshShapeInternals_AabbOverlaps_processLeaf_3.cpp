@@ -1,6 +1,8 @@
 #include "f4_common.h"
 
 #include "hkPlanarPrelude.h"
+#include "shared/hknpBodyIdDiscriminant.h"
+#include "shared/hknpCollisionQueryContext.h"
 
 // hknpShapeKeyPath: masks of the bits already used, by path length
 extern "C" const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
@@ -84,7 +86,6 @@ struct hknpCollisionQueryType
     };
 };
 
-struct hknpBodyIdDiscriminant;
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
 
 class hknpBody
@@ -131,11 +132,6 @@ public:
 
 class hknpCollisionQueryDispatcherBase;
 
-struct hknpCollisionQueryContext
-{
-    const hknpCollisionQueryDispatcherBase* m_dispatcher;
-    const hknpShapeTagCodec* m_shapeTagCodec;
-};
 
 struct hknpCollisionQuery
 {

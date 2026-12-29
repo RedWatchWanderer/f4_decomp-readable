@@ -31,12 +31,6 @@ public:
     uint8_t pad08[0x178];
 };
 
-struct hkVector4f
-{
-    hkVector4f(__m128 aunk00) : unk00(aunk00) {}
-
-    __m128 unk00;   // 00
-};
 
 struct hkVector4f_190
 {

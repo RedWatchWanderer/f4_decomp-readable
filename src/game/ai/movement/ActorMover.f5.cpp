@@ -25,6 +25,15 @@
 #include "NiPoint3A.h"
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
+#include "Actor.h"
+#include "shared/BSPathingLockData.h"
+#include "shared/BSPathingSolution.h"
+#include "shared/BSPathingStreamRead.h"
+#include "shared/IDebugText.h"
+#include "shared/BSPathingSearchParameters.h"
+#include "shared/BSPathingActorAttributes.h"
+#include "AIProcess.h"
+#include "SEX.h"
 
 // @f4 0x140f1ff70
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -345,19 +354,12 @@ namespace ns_ActorMover_RequestRotateActor_BSTSmartPointer_BSPathingRequest {
 // src: PC_PDB_2019 0x140f20350
 // src: fnv_decomp src/fallout/ai/movement/actormover.cpp:491 ActorMover::RequestRotateActor
 
-class Actor;
 
 class BSNavmeshInfo;
 class BSPathingAvoidNodeArray;
-class BSPathingLockData;
-class BSPathingSolution;
-class BSPathingStreamRead;
 class BSPathingStreamWrite;
-class BSTArrayHeapAllocator;
-class IDebugText;
 class IMovementParameters;
 class Pathing;
-template<class T0, class T1> class BSTArray;
 
 extern BSFixedString IMovementQueryPathingState_TypeString; // IMovementQueryPathingState
 extern BSFixedString IMovementSetGoal_TypeString; // IMovementSetGoal
@@ -500,25 +502,7 @@ public:
     BSPathingSearchAreaRestrictions AreaRestrictions;
 };
 
-class BSPathingSearchParameters
-{
-public:
-    float fPreferredCostFactor;
-    float fTangentSmoothingFactor;
-    unsigned short uiRetryCount;
-    unsigned short uiFlags;
-};
 
-class BSPathingActorAttributes
-{
-public:
-    float fRadius;
-    float fHeight;
-    float fFloatHeight;
-    BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount> spLockData;
-    unsigned int uiData;
-    unsigned char ucTraversalFlags;
-};
 
 class BSPathingRequest : public BSIntrusiveRefCounted
 {
@@ -715,7 +699,6 @@ namespace ns_ActorMover_RequestRotateActor_NiPoint3_BSTSmartPointer {
 class Actor;
 class BSNavmeshInfo;
 class BSPathingAvoidNodeArray;
-class BSPathingLockData;
 class BSPathingSolution;
 class BSPathingStreamRead;
 class BSPathingStreamWrite;
@@ -867,25 +850,7 @@ public:
     BSPathingSearchAreaRestrictions AreaRestrictions;
 };
 
-class BSPathingSearchParameters
-{
-public:
-    float fPreferredCostFactor;
-    float fTangentSmoothingFactor;
-    unsigned short uiRetryCount;
-    unsigned short uiFlags;
-};
 
-class BSPathingActorAttributes
-{
-public:
-    float fRadius;
-    float fHeight;
-    float fFloatHeight;
-    BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount> spLockData;
-    unsigned int uiData;
-    unsigned char ucTraversalFlags;
-};
 
 class BSPathingRequest : public BSIntrusiveRefCounted
 {
@@ -1259,9 +1224,7 @@ class TESRace;
 class TESFurniture;
 class TESObjectREFR;
 class Actor;
-class AIProcess;
 class BGSKeyword;
-enum SEX { kMale, kFemale };
 class ReferenceKeywordInterface {
 public:
     virtual void unk_vfunc_000();

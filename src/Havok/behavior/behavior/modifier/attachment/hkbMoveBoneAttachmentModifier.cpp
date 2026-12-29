@@ -168,10 +168,6 @@ namespace ns_hkbMoveBoneAttachmentModifier_ctor_hkFinishLoadedObjectFlag {
 
 extern char hkbMoveBoneAttachmentModifier_vftable[];
 
-struct hkFinishLoadedObjectFlag
-{
-    int m_finishing;
-};
 
 struct hkbNode
 {

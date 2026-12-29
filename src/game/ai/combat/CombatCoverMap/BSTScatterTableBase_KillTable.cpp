@@ -2,6 +2,7 @@
 #include "NiPoint3.h"
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "BSTArray.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
 
 extern char MemoryManager_Instance_cbuffer[];          // cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
@@ -101,7 +102,6 @@ namespace BSContainer
     };
 }
 
-struct BSTScatterTableDefaultKVStorage {};
 
 template <class K, class V, class S>
 struct BSTScatterTableEntry

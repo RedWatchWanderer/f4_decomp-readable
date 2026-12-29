@@ -10,6 +10,7 @@
 #include "shared/MessageObject.h"
 #include "shared/PapyrusVariable.h"
 #include "shared/StringHandle.h"
+#include "MemoryManager.h"
 
 // @f4 0x141451a60
 namespace ns_BGSUtilityBindings_lambda_ac92e720_operator_call {
@@ -1015,7 +1016,6 @@ bool OverBudgetNotSupported(BSScript::IVirtualMachine* vm, uint32_t stackID)
 
 // @f4 0x141452c30
 namespace ns_GameScript_BindUtilityToScript {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
@@ -3978,9 +3978,6 @@ void BSScript_NativeFunction2_MarshallAndDispatch_BGSUtilityBindings(NativeFunct
 
 // @f4 0x141456640
 namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_StaticFunctionTag_BSFixedString_bool {
-struct BSFixedString {
-    void* unk00;
-};
 
 struct Item {
     void* unk00;
@@ -4049,7 +4046,6 @@ void BSScript_NativeFunction2_MarshallAndDispatch_StaticFunctionTag_BSFixedStrin
 
 // @f4 0x141456760
 namespace ns_BSScript_NativeFunction3_MarshallAndDispatch_StaticFunctionTag_BSFixedString_ArrayWrapper {
-struct BSFixedString { const char* data; };
 
 struct Variable {
     uint64_t type;
@@ -4133,7 +4129,6 @@ bool NativeFunction::MarshallAndDispatch(
 
 // @f4 0x141456900
 namespace ns_BSScript_NativeFunction3_MarshallAndDispatch_StaticFunctionTag_bool_BSFixedString_ArrayWrapper {
-struct BSFixedString { const char* data; };
 
 struct Variable {
     uint64_t type;
@@ -4217,7 +4212,6 @@ bool NativeFunction::MarshallAndDispatch(
 
 // @f4 0x141456aa0
 namespace ns_BSScript_NativeFunction5_MarshallAndDispatch_StaticFunctionTag_BSFixedString {
-struct BSFixedString { const char* data; };
 
 struct Variable {
     uint64_t type;

@@ -3,10 +3,12 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "Setting.h"
+#include "MemoryManager.h"
+#include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x1412b6330
 namespace ns_UI3DSceneManager_CreateUICamera {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
@@ -278,27 +280,6 @@ void UI3DSceneManager::AttachChild(NiAVObject* apNewChild, INTERFACE_LIGHT_SCHEM
 namespace ns_UI3DSceneManager_SetVatsEffectCamera {
 // src: PC_PDB_2019 0x1412b7170
 
-// The reference-counted head of every engine object: its virtual table, the
-// destroy slot the counts reach through it, and the count itself.
-class NiRefObject
-{
-public:
-	virtual void Unk_00();
-	virtual void DeleteThis();
-
-	void IncRefCount()
-	{
-		_InterlockedIncrement(&m_uiRefCount);
-	}
-
-	void DecRefCount()
-	{
-		if (_InterlockedDecrement(&m_uiRefCount) == 0)
-			DeleteThis();
-	}
-
-	volatile long m_uiRefCount;   // +0x8
-};
 
 class NiCamera : public NiRefObject
 {
@@ -306,34 +287,6 @@ class NiCamera : public NiRefObject
 
 class BSShaderAccumulator;
 
-// A counted pointer: holding one adds a reference, dropping it removes one.
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer() : m_pObject(0) {}
-
-	NiPointer(const NiPointer& aCopy)
-	{
-		T* pObject = aCopy.m_pObject;
-		if (pObject)
-			pObject->IncRefCount();
-		m_pObject = pObject;
-	}
-
-	~NiPointer()
-	{
-		if (m_pObject)
-			m_pObject->DecRefCount();
-	}
-
-	operator T*() const
-	{
-		return m_pObject;
-	}
-
-	T* m_pObject;
-};
 
 class VatsEffectControl
 {

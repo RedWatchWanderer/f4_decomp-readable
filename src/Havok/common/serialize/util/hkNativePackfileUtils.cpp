@@ -267,29 +267,6 @@ public:
     void cleanupLoadedObject(void* obj) const;
 };
 
-template <typename T>
-class hkArray
-{
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    T* begin() { return m_data; }
-    T* end() { return m_data + m_size; }
-
-    void clearAndDeallocate()
-    {
-        m_size = 0;
-        if (m_capacityAndFlags >= 0)
-        {
-            hkMemoryAllocator& allocator = hkContainerHeapAllocator_s_alloc;
-            allocator.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(T));
-        }
-        m_data = 0;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 struct ExportedClass
 {
@@ -1075,15 +1052,6 @@ template struct hkArray<Elem>;
 namespace ns_LOCALNAMESPACE_InplaceDataHeader_dtor {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-class hkMemoryAllocator
-{
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void bufFree(void* p, int numBytes);
-};
 
 struct TrackedObjectsArray_Element
 {
@@ -1143,11 +1111,6 @@ InplaceDataHeader::~InplaceDataHeader()
 
 // @f4 0x14174bb60
 namespace ns_LOCALNAMESPACE_hkNativeResource_dtor {
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() throw() {}
-};
 
 class hkMemoryAllocator {
 public:
@@ -1165,12 +1128,6 @@ namespace hkNativePackfileUtils
     void unload(void* buffer, int bufferSize);
 }
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    uint16_t m_memSizeAndFlags;
-    uint16_t m_referenceCount;
-};
 
 class hkResource : public hkReferencedObject
 {
@@ -1480,11 +1437,6 @@ template struct hkArrayBase<Elem>;
 
 // @f4 0x14174bf50
 namespace ns_hkArrayBase_hkPackfileSectionHeader_pushBack {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -1566,7 +1518,6 @@ namespace ns_hkArrayBase_hkVariant_pushBack {
 // addr: 0x14174c000
 // src: reasoned name -- Havok array push-back for a 16-byte element type
 
-class hkMemoryAllocator;
 
 // Grows the array storage when it is full.
 void hkArrayUtil_reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
@@ -1749,13 +1700,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_clearAndDeallocate_LOCALNAMESPACE {
 // src: PC_PDB_2019 0x140060630 (twin 0x14174c150)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1787,13 +1731,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_hkVariant_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x14174c1b0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -2234,10 +2171,6 @@ void hkArray_hkVariant_hkContainerHeapAllocator_pushBack(Array* array, const Ent
 // @f4 0x14174c530
 namespace ns_hkArray_char_hkContainerHeapAllocator_setSize_hkNativePackfileUtils {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -2247,13 +2180,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[1];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {

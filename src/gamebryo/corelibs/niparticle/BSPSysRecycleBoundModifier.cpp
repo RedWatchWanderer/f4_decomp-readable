@@ -17,6 +17,10 @@
 #include "Setting.h"
 #include "shared/BSTHashMapTraits.h"
 #include "shared/BSTScatterTableTraits.h"
+#include "shared/NiColorA.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x141c7eba0
 namespace ns_BSPSysRecycleBoundModifier_CopyMembers {
@@ -80,48 +84,7 @@ void BSPSysRecycleBoundModifier_LoadBinary(Object* apThis, unsigned __int64 auiA
 
 // @f4 0x141c7ec40
 namespace ns_BSPSysRecycleBoundModifier_LinkObject {
-// Reference-counted base of the engine's shared objects.  src: Gamebryo naming
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (IsZero(count)) {
-            DeleteThis();
-        }
-    }
-
-    // Whether a reference count has run out.
-    static bool IsZero(const long& count) { return count == 0; }
-
-    long refCount;
-};
-
-// Counted pointer.  src: Gamebryo naming
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* replacement)
-    {
-        T* previous = object;
-        if (previous != replacement) {
-            if (replacement) {
-                replacement->IncRefCount();
-            }
-            object = replacement;
-            if (previous) {
-                previous->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* object;
-};
 
 // The stream objects are loaded from.
 class NiStream {
@@ -461,7 +424,6 @@ public:
   unsigned short GetActiveVertexCount() const { return m_usActiveCount; }
 };
 
-class NiColorA;
 struct BSPSysRecycleBoundModifier {
   unsigned char modifierState[0x28];
   NiPoint3 BoundOffset, BoundExtents;
@@ -508,44 +470,9 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, uint64_t value, unsigned int seed);
 }
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-
-private:
-    volatile long m_uiRefCount;
-};
-
-class NiObjectNET : public NiObject {};
-class NiAVObject : public NiObjectNET {};
 class NiParticleSystem;
 
-template <class T> class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-
-    NiPointer& operator=(T* object) {
-        T* previous = m_pObject;
-        if (previous != object) {
-            if (object)
-                object->IncRefCount();
-            m_pObject = object;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-private:
-    T* m_pObject;
-};
 
 template <class Key, class Value> struct BSTScatterTableEntry {
     Key key;
@@ -554,7 +481,6 @@ template <class Key, class Value> struct BSTScatterTableEntry {
 };
 
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 template <class Key, class Value> class BSTScatterTableKernel
     : BSTScatterTableTraits<Key, Value>, BSTScatterTableDefaultHashPolicy<Key> {

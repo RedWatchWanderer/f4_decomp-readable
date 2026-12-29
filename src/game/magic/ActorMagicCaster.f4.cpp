@@ -8,6 +8,9 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "shared/ReferenceEffectController.h"
+#include "MagicTarget.h"
+#include "TESForm.h"
+#include "NiPointer.h"
 
 // @f4 0x140c52c60
 namespace ns_ActorMagicCaster_Update {
@@ -16,8 +19,6 @@ class ActorMagicCaster;
 class ActorValueInfo;
 class EffectItem;
 class MagicItemTraversalFunctor;
-class MagicTarget;
-class TESForm;
 class TESObjectCELL;
 
 namespace MagicSystem {
@@ -407,14 +408,6 @@ public:
     ReferenceEffectController* pController;   // 30
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T>
 class BSTArrayIterator

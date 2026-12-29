@@ -2,6 +2,9 @@
 #define HKVOLATILE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpQueryFilterData.h"
+#include "shared/hknpShapeKeyPath.h"
 
 // @f4 0x1417ba120
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -17,13 +20,8 @@ struct hkDiagonalizedMassProperties;
 class hkInertiaTensorComputer;
 struct hkMassProperties;
 class hkRefCountedProperties;
-struct hknpCollisionDispatchType;
 class hknpShape;
 class hknpShapeUtil;
-struct hknpCollisionDispatchType
-{
-	enum Enum {};
-};
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -212,14 +210,6 @@ struct Monitor
 typedef hkHandle<unsigned short, 0xffff, struct hknpMaterialIdDiscriminant>
     hknpMaterialId;
 class hknpCollisionFilter;
-struct hknpQueryFilterData {
-  hknpMaterialId m_materialId;
-  hkPadSpu<unsigned> m_collisionFilterInfo;
-  hkPadSpu<hkUlong> m_userData;
-  hknpQueryFilterData()
-      : m_materialId(hknpMaterialId::invalid()), m_collisionFilterInfo(0),
-        m_userData(0) {}
-};
 struct hknpCollisionQuery {
   hkPadSpu<hknpCollisionFilter *> m_filter;
   hknpQueryFilterData m_filterData;
@@ -294,11 +284,6 @@ struct hknpClosestPointsQuery : hknpCollisionQuery
     hkPadSpu<const hknpShape *> m_shape;
     hkPadSpu<float> m_maxDistance;
     const void *m_body;
-};
-struct hknpShapeKeyPath
-{
-    unsigned m_key;
-    unsigned m_size;
 };
 extern const hkVector4f xmm_3f8000003f8000003f8000003f800000;
 struct hknpShapeQueryInfo

@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "BSScrapArray.h"
 #include "BSTSmartPointer_BSPathingCell_BSTSmartPointerIntrusiveRefCount.h"
+#include "shared/AngleSinCos.h"
 
 enum ANGLE_DIRECTION
 {
@@ -54,11 +55,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 public:
 };
 
-struct AngleSinCos
-{
-    float fCos;
-    float fSin;
-};
 
 struct AngleSinCosArc
 {

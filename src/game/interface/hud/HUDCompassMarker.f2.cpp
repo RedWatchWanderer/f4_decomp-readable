@@ -1,5 +1,6 @@
 // Functions of game/interface/hud/HUDCompassMarker in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/BSGFxDisplayObject.h"
 
 // @f4 0x140a21260
 namespace ns_HUDCompassMarkerBase_UpdateCompassMarkerDisplay {
@@ -19,13 +20,6 @@ public:
 
 class BSGFxObject : public Scaleform::GFx::Value {
   char handler[24];
-};
-class BSGFxDisplayObject : public BSGFxObject {
-  BSGFxDisplayObject *pParentDisplayObject;
-  unsigned __int64 InitialState;
-
-public:
-  virtual ~BSGFxDisplayObject() throw();
 };
 class BSGFxDisplayObjectScopedUpdate {
   __declspec(align(16)) char displayInfo[464];

@@ -12,6 +12,8 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpSparseCompactMap.h"
 
 // @f4 0x141dd8240
 namespace ns_hknpWorldSnapshot_save_char {
@@ -241,21 +243,12 @@ namespace
 namespace ns_synchronizeMotion {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-// Layout from the game's PDB (hknpMotion, size 0x80) via tools\pdb_types.py.
-struct hknpBodyId
-{
-	hkUint32 m_value;
-};
 
 struct hknpSolverId
 {
 	hkUint32 m_value;
 };
 
-struct hknpMotionPropertiesId
-{
-	hkUint16 m_value;
-};
 
 struct hknpMotion
 {
@@ -530,13 +523,6 @@ Object* ObjectConverter_ReplacedGeometry_ctor(Object* apArg1, void* apArg2, void
 namespace ns_hkArray_ObjectConverter_ReplacedGeometry_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141dd8a40)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -544,22 +530,6 @@ struct Elem {
     uint64_t f[2];
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_ObjectConverter_ReplacedGeometry_hkContainerHeapAllocator_dtor
@@ -693,13 +663,6 @@ void hknpExternMeshShape_operator_new(unsigned long long value)
 
 // @f4 0x141dd8c40
 namespace ns_hkPackfileWriter_AddObjectListener_operator_delete {
-// src: PDB 1.10.155 hkMemoryAllocator
-struct hkMemoryAllocator
-{
-    virtual void* blockAlloc(int numBytes);
-    virtual void* fastBlockAlloc(int numBytes);
-    virtual void blockFree(void* p, unsigned int numBytes);
-};
 
 // src: PDB 1.10.155 hkMemoryRouter
 struct hkMemoryRouter
@@ -1028,26 +991,7 @@ public:
 
 class hknpShapeProperties;
 
-// src: reasoned shape and composite members from the shape property and welding interfaces
-class __declspec(align(16)) hknpShape : public hkReferencedObject
-{
-protected:
-    hkUint16 m_flags;
-    hkUint8 m_numShapeKeyBits;
-    hkUint8 m_dispatchType;
-    float m_convexRadius;
-    hkUint64 m_userData;
-    hkRefPtr<hknpShapeProperties> m_properties;
-};
 
-// src: PC_PDB_2019 type name and reasoned lookup members
-template <typename T>
-class hknpSparseCompactMap
-{
-    hkArray<hkUint32> m_primaryKeyOffsets;
-    hkArray<T> m_values;
-    int m_secondaryKeyBits;
-};
 
 class hknpCompositeShape : public hknpShape
 {
@@ -1231,12 +1175,7 @@ void EntryArray::push_back(const Entry* entry) {
 namespace ns_hkArray_hknpBody_hkContainerHeapAllocator_pushBack {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-struct hknpBody
-{
-    unsigned char data[0x90];
-};
 
-struct hkContainerHeapAllocator;
 
 void hkArrayUtil_reserveMore(void*, void*, int);
 

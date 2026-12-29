@@ -28,6 +28,11 @@
 #include "shared/PoolOwner.h"
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableEntry.h"
+#include "shared/ScatterEntry.h"
+#include "BSFixedString.h"
+#include "shared/SubgraphIdentifier.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x14164ae90
 namespace ns_AnimationSpeedInformationSingleton_InitSDM {
@@ -235,12 +240,6 @@ bool BSTScatterTableKernel_GetAt_AnimationSpeedInformationSingleton(HashMapCtl* 
 
 // @f4 0x14164b1a0
 namespace ns_BSTScatterTableKernel_GetAt_SubgraphIdentifier_AnimationSpeedInformation_NoOpPreviousValueFunctor {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
 
 struct HashTableHeader
 {
@@ -442,8 +441,6 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Ani
 // @f4 0x14164b520
 namespace ns_AutoRegisterFactory_ctor_AnimationSpeedInformationDBData {
 class AnimationSpeedInformationDBData;
-class BSAnimationDBData;
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 
@@ -525,7 +522,6 @@ Object* AnimationSpeedInformationDBData_ctor(Object* apThis)
 
 // @f4 0x14164b6f0
 namespace ns_AnimationSpeedInformationHelperSingleton_ctor {
-struct SubgraphIdentifier { uint64_t ulIdentifier; };
 class AnimationSpeedInformation;
 
 template<class T, class A, unsigned N> class BSTObjectArena : public A {
@@ -647,14 +643,9 @@ public:
     unsigned int uiWriterThread; // inferred name
     volatile unsigned int uiLockCount; // inferred name
 };
-template<class T> struct BSAutoLockWriteLockPolicy {
-    static void Lock(T& lock) throw() { lock.LockForWrite(); }
-    static void Unlock(T& lock) throw() { lock.UnlockWrite(); }
-};
 
 class AnimationSpeedInformationHelperSingleton;
 extern AnimationSpeedInformationHelperSingleton* BSTSingletonSDMBase_pinstanceS_AnimationSpeedInformationHelperSingleton;
-template<class T> struct BSTSingletonSDMOpStaticBuffer {};
 template<class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
 template<class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
 template<class T, template<class> class Storage>
@@ -694,7 +685,6 @@ AnimationSpeedInformationHelperSingleton::AnimationSpeedInformationHelperSinglet
 
 // @f4 0x14164b960
 namespace ns_BSTScatterTableBase_dtor_AnimationSpeedInformation {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -806,7 +796,6 @@ void AnimationSpeedInformationHelperSingleton_dtor(Object* apThis)
 
 // @f4 0x14164bb00
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_AnimationSpeedInformationDBData {
-class BSAnimationDBData;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -841,13 +830,11 @@ IBSTCreator<BSAnimationDBData>* AutoRegisterCreator_AnimationSpeedInformationDBD
 // @f4 0x14164bb50
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationSpeedInformationDBData {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class BSAnimationDBData;
 
 // src: RTTI (IBSTCreator<BSAnimationDBData>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -874,7 +861,6 @@ void* IBSTCreator<BSAnimationDBData>::AutoRegisterFactory_scalar_deleting_dtor_A
 
 // @f4 0x14164bba0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_AnimationSpeedInformationDBData {
-class BSAnimationDBData;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1481,12 +1467,6 @@ void BSTHashMapBase_QContainsKey_AnimationSpeedInformation(Object* apArg1)
 
 // @f4 0x14164c520
 namespace ns_BSTScatterTableKernel_QContainsKey_AnimationSpeedInformation {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
 
 struct HashTableHeader
 {
@@ -1522,7 +1502,6 @@ bool BSTScatterTableKernel_QContainsKey_AnimationSpeedInformation(HashTableHeade
 namespace ns_BSTScatterTableBase_QContainsKeyImpl_AnimationSpeedInformation {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
-struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
 
 struct ScatterTable {
     uint32_t pad0;

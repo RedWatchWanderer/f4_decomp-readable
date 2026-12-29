@@ -14,6 +14,10 @@
 #include "shared/InstancePool.h"
 #include "shared/PoolState.h"
 #include "shared/SortedRange.h"
+#include "shared/TESCondition.h"
+#include "shared/BSISoundCategory.h"
+#include "shared/Less.h"
+#include "Setting.h"
 
 // @f4 0x1404b8df0
 namespace ns_BGSMusicSingleTrack_GetTrackTypeS {
@@ -358,7 +362,6 @@ protected:
     Status eStatus;
 };
 
-class TESCondition;
 class BGSMusicTrack : public BSIMusicTrack {
     TESCondition* pConditions; // inferred from InitItem and LoadConditions
 };
@@ -549,10 +552,6 @@ struct ID {
 };
 }
 
-class BSISoundCategory {
-public:
-    unsigned int categoryID;
-};
 
 class BSSoundHandle {
 public:
@@ -866,8 +865,6 @@ void QuickSort_float_ArrayQuickSortFunctor_float_BSTArrayHeapAllocator(CountedLi
 
 // @f4 0x1404b9b20
 namespace ns_QuickSort_float_BSTArrayHeapAllocator {
-// The empty ordering functor passed by address.  src: reasoned name
-struct Less {};
 
 // An array sorted in place; the element count sits at +0x10.  src: reasoned name
 struct SortedArray {
@@ -995,7 +992,6 @@ void* BGSAudio_MusicContext_ctor(char* apThis, const char* apName)
 
 // @f4 0x1404b9d80
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSMusicSingleTrack {
-class BSIMusicTrack;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -1029,7 +1025,6 @@ IBSTCreator<BSIMusicTrack>* AutoRegisterCreator_BGSMusicSingleTrack_BSTCreateFac
 
 // @f4 0x1404b9dd0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSMusicSingleTrack {
-class BSIMusicTrack;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -1214,7 +1209,6 @@ void ResetAndReserveHeapArrayFor4ByteEntries(uint8_t* fields, uint32_t minimum, 
 
 // @f4 0x1429d01d0
 namespace ns_init_fMusicDuckingSeconds {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -1252,7 +1246,6 @@ void InitINISetting_fMusicDuckingSeconds_Audio()
 
 // @f4 0x1429d0240
 namespace ns_init_fMusicFinaleCrossFadeTimeIn {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -1290,7 +1283,6 @@ void InitINISetting_fMusicFinaleCrossFadeTimeIn_Audio()
 
 // @f4 0x1429d02b0
 namespace ns_init_fMusicFinaleCrossFadeTimeOut {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -1328,7 +1320,6 @@ void InitINISetting_fMusicFinaleCrossFadeTimeOut_Audio()
 
 // @f4 0x1429d0320
 namespace ns_init_fMusicUnDuckingSeconds {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();

@@ -3,13 +3,13 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include <new>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x1418ba910
 namespace ns_hkaSkeletonMapper_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x1418ba910 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-class hkFinishLoadedObjectFlag { public: int unk00; };
 
 class hkReferencedObject
 {

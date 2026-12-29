@@ -11,6 +11,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "NiPoint3.h"
 #include <new>
+#include "shared/BSTObjectArenaHeapAlloc.h"
 
 // @f4 0x140785bb0
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -156,7 +157,6 @@ public:
     AStarNode* next;
 };
 
-struct BSTObjectArenaHeapAlloc;
 
 template<class T, class Allocator, unsigned Count>
 class BSTObjectArena {

@@ -7,6 +7,9 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "hkbContext.h"
+#include "hkbGeneratorOutput.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141ecda60
 namespace ns_hkbCharacterControllerModifier_ctor {
@@ -235,8 +238,6 @@ struct hkMonitorStream
     static hkMonitorStream& getInstance() { return *(hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance); }
 };
 
-class hkbContext;
-class hkbGeneratorOutput;
 class hkbCharacterControllerModifier;
 
 class hkbCharacterControllerModifierUtils
@@ -270,11 +271,6 @@ namespace ns_hkbCharacterControllerModifier_ctor_hkFinishLoadedObjectFlag {
 // hkbCharacterControllerModifier's finish-loading constructor.
 // src: symbol map (??0hkbCharacterControllerModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z)
 
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_finishing;
-};
 
 class hkbNode
 {

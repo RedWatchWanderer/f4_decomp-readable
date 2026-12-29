@@ -9,6 +9,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
+#include "shared/FixedString.h"
 
 // @f4 0x140646eb0
 namespace ns_Moon_UpdatePhase {
@@ -390,9 +391,6 @@ struct TypeNode {
 
 extern TypeNode BSSkyShaderProperty_ms_RTTI;
 
-struct FixedString {
-    uint64_t unk00;
-};
 
 extern FixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;

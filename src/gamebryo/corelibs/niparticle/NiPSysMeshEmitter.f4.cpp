@@ -11,34 +11,11 @@
 #include <float.h>
 #include "shared/NiColorA.h"
 #include "shared/NiTNewInterface.h"
+#include "NiPointer.h"
+#include "shared/BSStreamHeader.h"
 
 // @f4 0x141c58ae0
 namespace ns_NiPSysMeshEmitter_LinkObject {
-// src: PDB 1.10.155 (NiPointer: the member m_pObject and the member Acquire; the constructors, assignment and destructor are the library's usual bodies)
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject) { if (apObject) apObject->IncRefCount(); }
-    NiPointer(const NiPointer& arPtr) : m_pObject(Acquire(arPtr.m_pObject)) {}
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    NiPointer& operator=(const NiPointer& arPtr)
-    {
-        if (m_pObject != arPtr.m_pObject) {
-            T* pkPrevious = m_pObject;
-            m_pObject = Acquire(arPtr.m_pObject);
-            if (pkPrevious)
-                pkPrevious->DecRefCount();
-        }
-        return *this;
-    }
-    bool operator==(const NiPointer& arPtr) const { return m_pObject == arPtr.m_pObject; }
-    bool operator!=(const NiPointer& arPtr) const { return m_pObject != arPtr.m_pObject; }
-
-    T* Acquire(T* apObject) { if (apObject) apObject->IncRefCount(); return apObject; }
-
-    T* m_pObject;
-};
 
 // src: RTTI (NiObject)
 class NiGeometry : public NiObject {
@@ -98,11 +75,6 @@ template <class T>
 class NiTObjectArray : public NiTArray<T, NiTNewInterface<T> > {
 };
 
-// src: PDB 1.10.155 (BSStreamHeader: uiVersion first; size 0x1c8)
-struct BSStreamHeader {
-    unsigned int uiVersion;
-    unsigned char unknown004[0x1c4];
-};
 
 // src: PDB 1.10.155 (NiStream: m_BSStreamHeader at +0x8)
 class NiStream {
@@ -226,40 +198,6 @@ class NiGeometry : public NiRefObject
 {
 };
 
-// Smart pointer that holds one reference on a NiRefObject.
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* object) : object(object)
-    {
-        if (object)
-            object->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (object)
-            object->DecRefCount();
-    }
-
-    NiPointer& operator=(const NiPointer& other)
-    {
-        if (object != other.object)
-        {
-            if (other.object)
-                other.object->IncRefCount();
-            T* previous = object;
-            object = other.object;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-    bool operator==(const NiPointer& other) const { return object == other.object; }
-    bool operator!=(const NiPointer& other) const { return object != other.object; }
-
-    T* object;
-};
 
 template <class T>
 class NiTNewInterface
@@ -506,7 +444,6 @@ public:
       m_pObject->DecRefCount();
   }
 };
-template <class T> class NiTNewInterface {};
 template <class T, class Allocator> class NiTArray {
 public:
   virtual ~NiTArray();
@@ -634,9 +571,6 @@ class NiPSysModifier : public NiObject {
     bool m_bActive;
 };
 
-class NiColorA {
-    float r, g, b, a;
-};
 
 class NiPSysEmitter : public NiPSysModifier {
 public:
@@ -661,10 +595,6 @@ private:
 class BSTriShape;
 class NiGeometry;
 
-template <class T>
-class NiPointer {
-    T* m_pObject;
-};
 
 template <class T>
 class NiTNewInterface {

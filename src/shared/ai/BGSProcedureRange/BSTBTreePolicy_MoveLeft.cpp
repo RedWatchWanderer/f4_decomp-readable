@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "Setting.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
 
 // One key/value pair of the settings B-tree: an interned name and the setting it names (16 bytes). Setting.h does not
 // declare SettingCollectionMap<Setting>::Entry yet, so this stands in for that nested type.
@@ -10,10 +11,6 @@ struct SettingCollectionMapEntry
     Setting*      value;  // 0x08
 };
 
-// Arena allocator the settings tree allocates its nodes from (an empty policy class).
-struct BSTObjectArenaHeapAlloc
-{
-};
 
 // Policy of a B-tree over the settings. A node holds four entries, one child pointer more than entries, then the
 // number of entries in use.

@@ -15,6 +15,10 @@
 #include "Setting.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/FormFactoryBase.h"
+#include "TESObjectREFR.h"
+#include "SEX.h"
+#include "BaseFormComponent.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x14032e1d0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -49,7 +53,6 @@ class BGSPreviewTransform;
 class BGSSoundTagComponent;
 class TBO_InstanceData;
 class TESBoundObject;
-class TESObjectREFR;
 class TESRace;
 struct FORM;
 struct FORM_GROUP;
@@ -59,28 +62,8 @@ namespace BGSMod { namespace Template {
 class Items;
 }}
 
-// src: PDB 1.10.155 (enumeration SEX: the enumerators)
-enum SEX
-{
-    SEX_NONE = -1,
-    SEX_MALE = 0,
-    SEX_FEMALE = 1,
-    SEX_COUNT = 2,
-};
 
 class TESForm;
-// src: PDB 1.10.155 (class BaseFormComponent: its virtuals in slot order)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual unsigned int GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent(TESForm *formal);
-    virtual void CopyComponent(BaseFormComponent *formal);
-    virtual void CopyComponent(BaseFormComponent *, TESForm *);
-};
 
 // src: PDB 1.10.155 (class TESForm: its virtuals in slot order and its members)
 class TESForm : public BaseFormComponent
@@ -741,9 +724,6 @@ template<class K> struct BSTScatterTableDefaultHashPolicy {
     }
 };
 
-// src: PC_PDB_2019 struct BSTScatterTableHeapAllocator
-template<class E> struct BSTScatterTableHeapAllocator {
-};
 
 // src: PC_PDB_2019 struct BSTScatterTableTraits
 template<class K, class V, template<class, class> class S, class H, class A, int N> struct BSTScatterTableTraits {
@@ -903,15 +883,6 @@ template void ConcreteFormFactory<TESObjectARMA, 105>::ConcreteObjectFormFactory
 
 // @f4 0x1403304f0
 namespace ns_BSTScatterTableKernel_ConstructEntry_NiPoint3 {
-// Stand-in for the engine string type: the function uses its copy constructor.
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& other);
-
-private:
-    const char* m_data;
-};
 
 // Three dwords copied into the object.
 struct Values

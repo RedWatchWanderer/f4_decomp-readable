@@ -4,17 +4,11 @@
 #include "f4_common.h"
 #include "NiTransform.h"
 #include "NiPoint3.h"
+#include "NiAVObject.h"
 
 extern const NiPoint3 NiPoint3_ZERO;   // NiPoint3::ZERO
 
 
-// src: PC_PDB_2019 (NiAVObject; only the local transform is modelled)
-class NiAVObject
-{
-public:
-    uint8_t aUnknown00[0x30];   // 0x00
-    NiTransform m_kLocal;       // 0x30
-};
 
 // src: PC_PDB_2019 (AnimationStanceNodeLocationData<T>: one location per stance)
 template <class T>

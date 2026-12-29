@@ -25,6 +25,14 @@
 #include "shared/IMovementSetPathFollowing.h"
 #include "shared/IMovementTweenerAgent.h"
 #include "shared/IPathFollowerState.h"
+#include "shared/MovementMessage.h"
+#include "shared/BSPathingStreamRead.h"
+#include "shared/IMovementControllerRegisterInterface.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/MovementAgent.h"
+#include "shared/Point3.h"
+#include "shared/BSPathingSolution.h"
+#include "NiPoint3A.h"
 
 // @f4 0x142503e40
 namespace ns_CheckGoalReachedFunctor_IsEndReached {
@@ -85,12 +93,9 @@ inline float Length3(const NiPoint3A& v)
 
 // src: PDB 1.10.155 (class, enumeration, member, method and parameter names and layouts of the stand-in types)
 
-class BSFixedString;
-class BSPathingLocation;
 class BSPathingNode;
 class BSPathingRequest;
 class BSPathingSolution;
-class MovementMessage;
 struct PathFollowerStateUpdateData;
 
 namespace BSContainer
@@ -134,22 +139,7 @@ public:
     unsigned int unknown014;
 };
 
-class BSTArrayHeapAllocator;
 
-// src: PDB 1.10.155 (the class, its members, the size)
-class BSPathingLocation
-{
-public:
-    NiPoint3 Location;
-    unsigned int unknown00c;
-    const void* pNavMesh;
-    const void* pNavMeshes;
-    BSTSmartPointer<class BSPathingCell, BSTSmartPointerIntrusiveRefCount> spCell;
-    unsigned short usTriangle;
-    unsigned char uiFlags;
-    unsigned char uiClientData;
-    unsigned int unknown02c;
-};
 
 // src: PDB 1.10.155 (the class, its members, the size)
 class BSPathingNode
@@ -310,9 +300,7 @@ public:
     unsigned int unknown13c;
 };
 
-class BSPathingStreamRead;
 class BSPathingStreamWrite;
-class IMovementControllerRegisterInterface;
 
 // src: PDB 1.10.155 (the class, its base, virtual slots 0 to 5, the methods used)
 struct IMovementState
@@ -539,7 +527,6 @@ struct IMovementQueryPathFollowing
     };
 };
 
-struct BSPathingRequest;
 
 // MovementAgentPathFollowerStandard: the members this function touches, at their offsets.  // src: PDB 1.10.155
 class MovementAgentPathFollowerStandard
@@ -628,11 +615,6 @@ public:
     }
 };
 
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-    uint64_t unk08, unk10;
-};
 class IMovementQueryPathFollowing {
 public:
     virtual BSPathingNode const* GetNextNode() const;
@@ -695,11 +677,6 @@ public:
     }
 };
 
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-    uint64_t unk08, unk10;
-};
 class IMovementQueryPathFollowing {
 public:
     virtual BSPathingNode const* GetLastNode() const;
@@ -905,7 +882,6 @@ MovementAgentPathFollowerStandard::StopMoving(
 
 // @f4 0x142507e30
 namespace ns_MovementAgentPathFollowerStandard_StartMovingTowardsGoal {
-struct Point3 { float x, y, z; };
 extern const Point3 NiPoint3_ZERO;
 struct __declspec(align(16)) PathVector {
     float x, y, z, w;
@@ -1004,7 +980,6 @@ namespace ns_MovementAgentPathFollowerStandard_EndIdleIsValid {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
 class BSPathingFaceTarget;
-class BSPathingSolution;
 class IMovementControllerRegisterInterface {
 public:
     virtual ~IMovementControllerRegisterInterface();
@@ -1147,7 +1122,6 @@ private:
     float w;
 };
 
-class BSPathingSolution;
 class BSPathingRequest {
 public:
     float GetActorRadius() const { return actorRadius; }
@@ -1198,7 +1172,6 @@ private:
     BSPathingFaceTarget faceTarget;
 };
 
-struct IMovementState;
 class MovementAgent {
 public:
     virtual ~MovementAgent();
@@ -1208,13 +1181,6 @@ protected:
     const IMovementState* movementState;
 };
 
-struct IMovementPlannerAgent { virtual ~IMovementPlannerAgent(); };
-struct IMovementPathManagerAgent { virtual ~IMovementPathManagerAgent(); };
-struct IMovementQueryPathFollowing { virtual ~IMovementQueryPathFollowing(); };
-struct IMovementSetPathFollowing { virtual ~IMovementSetPathFollowing(); };
-struct IMovementPlayIdleResult { virtual ~IMovementPlayIdleResult(); };
-struct IMovementHandlerAgent { virtual ~IMovementHandlerAgent(); };
-struct IMovementTweenerAgent { virtual ~IMovementTweenerAgent(); };
 
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -1287,9 +1253,6 @@ struct PathFollowerStateUpdateData {
 };
 
 
-// The engine's aligned point sits at a 16-byte boundary.
-class __declspec(align(16)) NiPoint3A : public NiPoint3 {
-};
 
 struct BSPathingFaceTarget {
     uint32_t type;      // +0x00
@@ -1351,7 +1314,6 @@ uint32_t MovementAgentPathFollowerStandard_StartRotateDuringPathState(MovementAg
 
 // @f4 0x1425098c0
 namespace ns_MovementAgentPathFollowerStandard_PickPathStartIdle {
-struct BSPathingLocation;
 class IMovementSelectIdle;
 struct IMovementState {
   virtual ~IMovementState();
@@ -1679,12 +1641,6 @@ float MovementAgentPathFollowerStandard::ComputeDistanceToCurrentGoal(float afPa
 
 // @f4 0x14250a4e0
 namespace ns_MovementAgentPathFollowerStandard_ComputePointOnGoalRadiusParameter {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(const NiPoint3 &arPt) : x(arPt.x), y(arPt.y), z(arPt.z) {}
-};
 extern const NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 
 struct BSPathingNode {

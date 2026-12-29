@@ -8,13 +8,15 @@
 #include "TESObjectREFR.h"
 #include "Actor.h"
 #include <intrin.h>
+#include "SEX.h"
+#include "shared/BGSOpenCloseForm.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
 
 // Names and layouts: src: PDB 1.10.155 unless noted.
 
 enum MEM_CONTEXT {};
 enum IO_TASK_PRIORITY {};
 enum ENUM_LOD_MULT {};
-enum SEX {};
 
 // Form types tested here (src: CommonLibF4 ENUM_FORM_ID)
 enum
@@ -211,9 +213,6 @@ public:
     void* pData;
 };
 
-class BGSOpenCloseForm : public BaseFormComponent
-{
-};
 
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
 {
@@ -367,13 +366,6 @@ const char* BSFixedString_QString(const BSFixedString* apString);
 // BSFixedString::QLength
 unsigned int BSFixedString_QLength(const BSFixedString* apString);
 
-// Write-lock policy of the engine's scoped lock guard.  // src: PDB 1.10.155
-template <class T>
-struct BSAutoLockWriteLockPolicy
-{
-    static void Lock(T& arLock) { BSReadWriteLock_LockForWrite(&arLock); }
-    static void Unlock(T& arLock) { BSReadWriteLock_UnlockWrite(&arLock); }
-};
 
 template<class T> class NiPointer
 {

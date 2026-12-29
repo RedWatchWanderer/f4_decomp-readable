@@ -15,6 +15,11 @@
 #include "shared/PathPoint.h"
 #include "shared/SearchLimits.h"
 #include "shared/SearchSettings.h"
+#include "shared/CombatPathingGoalPolicy.h"
+#include "Actor.h"
+#include "shared/BSPathingSolution.h"
+#include "shared/BSTTuple3.h"
+#include "shared/CombatPathingSearchPolicyStandard.h"
 
 // @f4 0x1411f9780
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -1500,11 +1505,6 @@ public:
                                            float, unsigned short, unsigned char,
                                            CombatFlagsT<char>) throw();
 };
-class CombatPathingGoalPolicy {
-protected:
-  CombatNavmeshSearch *pSearch;
-};
-class Actor;
 class BSPathingLOSGridMap;
 class BSPathingLOSMap;
 template <class T> class BSPointerHandle {
@@ -1516,12 +1516,6 @@ public:
   T *pPtr;
 };
 template <class T> class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {};
-class BSPathingSolution;
-template <class A, class B, class C> struct BSTTuple3 {
-  A first;
-  B second;
-  C third;
-};
 class CombatPathingSolution {
 public:
   BSTSmartPointer<BSPathingSolution> spSolution;
@@ -1554,10 +1548,6 @@ extern const float real_38d1b717;
 template <class V, class K> struct BSTTuple {
   V first;
   K second;
-};
-struct BSScrapArrayAllocator {
-  void *heap, *data;
-  unsigned capacity;
 };
 extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
@@ -1876,11 +1866,6 @@ public:
                                            float, unsigned short, unsigned char,
                                            CombatFlagsT<char>) throw();
 };
-class CombatPathingGoalPolicy {
-protected:
-  CombatNavmeshSearch *pSearch;
-};
-class Actor;
 class BSPathingLOSGridMap;
 class BSPathingLOSMap;
 template <class T> class BSPointerHandle {
@@ -1892,12 +1877,6 @@ public:
   T *pPtr;
 };
 template <class T> class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {};
-class BSPathingSolution;
-template <class A, class B, class C> struct BSTTuple3 {
-  A first;
-  B second;
-  C third;
-};
 class CombatPathingSolution {
 public:
   BSTSmartPointer<BSPathingSolution> spSolution;
@@ -1930,10 +1909,6 @@ extern const float real_38d1b717;
 template <class V, class K> struct BSTTuple {
   V first;
   K second;
-};
-struct BSScrapArrayAllocator {
-  void *heap, *data;
-  unsigned capacity;
 };
 extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
@@ -2124,7 +2099,6 @@ void BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(void* arr1a8, It
 }
 
 struct CombatPathingGoalPolicyFollow {};
-struct CombatPathingSearchPolicyStandard {};
 template <class T0, class T1>
 struct CombatNavmeshSearchTunnel {
     uint8_t pad000[0x178];

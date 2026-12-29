@@ -1,10 +1,10 @@
 #include "NiPoint2.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
+#include "shared/NiColor.h"
+#include "shared/NiColorA.h"
 class ScrapHeap { public: void *Allocate(size_t size, size_t alignment); void Deallocate(void *memory); };
 extern MemoryManager &MemoryManager_Instance();
-struct NiColor { float r, g, b; };
-struct NiColorA { float r, g, b, a; };
 class NiTexture;
 class BSTextureSet;
 template<class T> class NiPointer { T *pObject; };

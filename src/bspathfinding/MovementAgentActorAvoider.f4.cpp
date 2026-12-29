@@ -15,6 +15,9 @@
 #include "shared/IMovementPathManagerAgent.h"
 #include "shared/IMovementPlannerAgent.h"
 #include "shared/IMovementQueryActorAvoidance.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/IMovementControllerRegisterInterface.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x142543b70
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -26,8 +29,6 @@ namespace ns_MovementAgentActorAvoider_ctor {
 // src: PC_PDB_2019 0x142543b70 (function name)
 // src: PDB 1.10.155 (class, base, member and enumerator names, the members' constructors, layouts)
 
-class BSPathingRequest;
-class IMovementControllerRegisterInterface;
 struct BSTSmartPointerIntrusiveRefCount;
 
 // src: PDB 1.10.155 (member, the default constructor)
@@ -40,13 +41,6 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (the array over the shared BSTArray.h base types and its default constructor)
-template <class T, class BlockAllocator>
-class BSTArray : protected BlockAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-};
 
 // src: PDB 1.10.155 (the size, 0x40; its members are not used here)
 struct AvoidActorInfo
@@ -76,17 +70,7 @@ private:
     uint8_t unknown008[0x10];
 };
 
-// src: PDB 1.10.155 (the virtual destructor in slot 0); a private stand-in until include/ has it
-struct IMovementPlannerAgent
-{
-    virtual ~IMovementPlannerAgent();
-};
 
-// src: PDB 1.10.155 (the virtual destructor in slot 0); a private stand-in until include/ has it
-struct IMovementPathManagerAgent
-{
-    virtual ~IMovementPathManagerAgent();
-};
 
 // src: PDB 1.10.155 (bases, members, states, the default constructor and the virtual destructor); a private stand-in
 // until include/ has it
@@ -620,7 +604,6 @@ public:
     virtual float GetRadius() const;
 };
 
-class IMovementControllerRegisterInterface;
 
 class MovementAgent {
 public:

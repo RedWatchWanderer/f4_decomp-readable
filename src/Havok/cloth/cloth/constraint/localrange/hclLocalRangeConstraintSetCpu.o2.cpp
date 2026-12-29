@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "shared/hclFloatVectorAccessor.h"
+#include "shared/NoOffsetCalc.h"
 
 // @f4 0x141f86080
 namespace ns_executeLocalRangePNCylinder_hclSimdVectorAccessor_hclFloatVectorAccessor_PreserveVelocityFunctor {
@@ -39,9 +41,7 @@ public:
     hkUint32 m_currentShadowIndex;      // 0x100
 };
 
-struct hclFloatVectorAccessor;
 struct hclSimdVectorAccessor;
-struct NoOffsetCalc;
 
 class hclConstraintSet
 {
@@ -185,7 +185,6 @@ struct hclConstraintSet
     struct EmptyFunctor {};
 };
 
-struct NoOffsetCalc {};
 
 struct hclFloatVectorAccessor
 {
@@ -272,7 +271,6 @@ namespace ns_executeLocalRangeP_hclSimdVectorAccessor_PreserveVelocityFunctor {
 // The local range constraint keeps one cloth particle inside a sphere around a vertex of the
 // reference buffer (mesh space vertex, placed in world space by the buffer's transform).
 
-struct NoOffsetCalc {};
 
 class hclLocalRangeConstraintSet
 {
@@ -377,7 +375,6 @@ namespace ns_executeLocalRangeP_hclSimdVectorAccessor_EmptyFunctor {
 // The local range constraint keeps one cloth particle inside a sphere around a vertex of the
 // reference buffer (mesh space vertex, placed in world space by the buffer's transform).
 
-struct NoOffsetCalc {};
 
 class hclLocalRangeConstraintSet
 {

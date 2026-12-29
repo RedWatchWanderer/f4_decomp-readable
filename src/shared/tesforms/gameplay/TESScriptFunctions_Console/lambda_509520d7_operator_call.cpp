@@ -6,9 +6,11 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "OBJ_REFR.h"
+#include "NiExtraData.h"
+#include "shared/NiTFlags.h"
+#include "NiPointer.h"
 
 class NiRTTI;
-class NiExtraData;
 class NiNode;
 class NiSwitchNode;
 class BSMultiBoundNode;
@@ -19,10 +21,6 @@ class GeometryData;
 class TESObjectCELL;
 struct LOADED_REF_DATA;
 
-template<class TFlagStorage, class TFlagTag> struct NiTFlags
-{
-    TFlagStorage Flags;
-};
 
 class NiObjectNET : public NiObject
 {
@@ -56,14 +54,6 @@ public:
     unsigned __int64 unknown030;   // 0x30
 };
 
-template<class T0> class NiPointer
-{
-public:
-    T0* m_pObject;   // 0x0
-    T0* operator->() const { return m_pObject; }
-    operator T0*() const { return m_pObject; }
-    bool operator!() const { return m_pObject == 0; }
-};
 
 class BSGeometry : public NiAVObject
 {

@@ -7,6 +7,8 @@
 #include <windows.h>
 #include <Windows.h>
 #include "shared/hkFixedArray.h"
+#include "hkbContext.h"
+#include "hkbGeneratorOutput.h"
 
 // @f4 0x1419b76a0
 namespace ns_hkbSceneCharacters_ctor {
@@ -53,8 +55,6 @@ namespace ns_hkbGenerateUtils_generateWithSceneModifiers {
 // hkbGenerateUtils::generateWithSceneModifiers (Havok/Behavior/Behavior/Utils/hkbGenerateUtils.cpp): generates every
 // scene character's behavior graph, then applies the scene modifiers, inside a Havok timer list.
 
-class hkbContext;
-class hkbGeneratorOutput;
 class hkbSceneModifier;
 class hkbCharacter;
 
@@ -273,34 +273,13 @@ void* hkAllocateStack_hkbBehaviorGraph_GenerateWorkingData(int count)
 
 // @f4 0x1419b7d60
 namespace ns_hkDeallocateStack_hkbBehaviorGraph_GenerateWorkingData {
-struct hkLifoAllocator;
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* p, int numBytes);
 
-struct hkLifoAllocator {
-    void* vtable;
-    void* m_impl;
-    int m_slabSize;
-    char* m_cur;
-    char* m_end;
-    char* m_firstNonLifoEnd;
 
-
-    void fastBlockFree(char* p, int numBytes) {
-        int rounded = (numBytes + 15) & ~15;
-        if (numBytes <= m_slabSize && p + rounded == m_cur && m_firstNonLifoEnd != p) {
-            m_cur = p;
-            return;
-        }
-        hkLifoAllocator_slowBlockFree(this, p, rounded);
-    }
-};
-
-struct hkLifoAllocator;
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* p, int numBytes);  // src: reasoned
 
 extern DWORD hkMemoryRouter_s_memoryRouter;  // src: reasoned
 
-struct hkbGeneratorOutput { char d[96]; };
 
 // src: PC_PDB_2019 0x1419b7d60
 void hkDeallocateStack_hkbBehaviorGraph_GenerateWorkingData(hkbGeneratorOutput* ptr, int n) {

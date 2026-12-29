@@ -4,6 +4,9 @@
 #include "Setting.h"
 #include <string.h>
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BGSSaveLoadBuffer.h"
+#include "TESForm.h"
+#include "shared/BGSSaveLoadScrapBuffer.h"
 
 // @f4 0x140d07330
 namespace ns_BGSLoadGameSubBuffer_LoadCharController {
@@ -122,10 +125,6 @@ public:
 
 void SaveGameWarning(const char* format, ...);
 
-class BGSSaveLoadBuffer {
-public:
-    void* unk00;
-};
 
 class BGSLoadGameSubBuffer {
 public:
@@ -186,7 +185,6 @@ namespace BSCRC32
 unsigned int GetVariableSizedValueSize(unsigned int auiValue);
 void SaveVariableSizedValueToBuffer(char* apBuffer, unsigned int auiValue);
 
-class TESForm;
 
 class BGSSaveLoadBuffer
 {
@@ -204,14 +202,6 @@ public:
     BGSSaveLoadBuffer Buffer;
 };
 
-// A block of thread scrap memory (field names are guesses).
-class BGSSaveLoadScrapBuffer
-{
-public:
-    char* pBuffer;
-    void* pScrapHeap;
-    unsigned int uiSize;
-};
 
 class BGSLoadGameBuffer
 {

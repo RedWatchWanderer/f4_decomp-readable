@@ -7,48 +7,12 @@
 namespace ns_hkPlaneEquationUtil_getConvexVerticesFromPlaneEquations {
 // src: PC_PDB_2019 0x1418922a0 (hkPlaneEquationUtil::getConvexVerticesFromPlaneEquations); body follows the Havok source.
 
-// src: Havok (hkResultEnum / hkResult)
-enum hkResultEnum
-{
-	HK_SUCCESS = 0,
-	HK_FAILURE = 1
-};
 
-struct hkResult
-{
-	hkResult() {}
-	hkResult(hkResultEnum b) { m_enum = b; }
 
-	hkResultEnum m_enum;
-};
-
-// src: Havok (hkVector4f)
-class hkVector4f
-{
-public:
-	float m_quad[4];
-};
 
 // src: Havok (hkContainerHeapAllocator)
-struct hkContainerHeapAllocator;
 
-// src: Havok (hkArrayBase<T> / hkArray<T, Allocator>)
-template <class T>
-class hkArrayBase
-{
-public:
-	int getSize() const { return m_size; }
-	const T* begin() const { return m_data; }
 
-	T* m_data;                 // 00
-	int m_size;                // 08
-	int m_capacityAndFlags;    // 0c
-};
-
-template <class T, class Allocator>
-class hkArray : public hkArrayBase<T>
-{
-};
 
 // src: Havok (hkgpConvexHull)
 class hkgpConvexHull

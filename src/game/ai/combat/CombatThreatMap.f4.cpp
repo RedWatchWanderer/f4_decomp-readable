@@ -7,23 +7,17 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "Setting.h"
+#include "TESForm.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "NiRefObject.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "NiPointer.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x1410a6300
 namespace ns_CombatThreat_Update {
-// The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    // Form flag 0x20 marks a deleted form.
-    bool IsDeleted() const { return (formFlags >> 5) & 1; }
-
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -96,10 +90,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -112,9 +102,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -172,19 +159,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 
 
 
-// A reference-counted object.  src: PC_PDB_2019 NiRefObject
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
 
-protected:
-    virtual void DeleteThis();
-
-public:
-    uint32_t uiRefCount;
-};
-
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 class CombatThreatData;
 
@@ -516,10 +491,6 @@ public:
   BSReadWriteLock *pLock;
 };
 
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-};
 class CombatThreat;
 
 namespace BSPathingAvoidNode {
@@ -540,7 +511,6 @@ template <class Key, class Value> struct BSTScatterTableEntry {
   BSTScatterTableEntry *pNext;
 };
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-struct BSTScatterTableDefaultKVStorage {};
 template <class Key, class Value> class BSTScatterTable {
 public:
   typedef BSTScatterTableEntry<Key, Value> entry_type;
@@ -590,10 +560,7 @@ template <class Key, class Value>
 class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatterTableDefaultKVStorage,
                    public BSTScatterTable<Key, Value> {};
 
-template <class T> struct BSTSingletonSDMOpStaticBuffer {};
 struct BSTSingletonSDMBase {};
-template <class T, template <class> class Policy>
-struct BSTSingletonSDM : public Policy<T>, public BSTSingletonSDMBase {};
 
 
 class CombatThreatMap : public BSTSingletonSDM<CombatThreatMap, BSTSingletonSDMOpStaticBuffer> {

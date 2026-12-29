@@ -5,17 +5,13 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "havok_base.h"
 
 // @f4 0x141fcab50
 namespace ns_hkbComputeRotationToTargetModifier_createInternalState {
 // src: PC_PDB_2019 0x141fcab50 hkbComputeRotationToTargetModifierInternalState allocation helper (heap blockAlloc + placement construct)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-class hkMemoryAllocator {
-public:
-  virtual void v0();
-  virtual void* blockAlloc(int numBytes);
-};
 class hkbComputeRotationToTargetModifierInternalState {
 public:
   virtual ~hkbComputeRotationToTargetModifierInternalState();
@@ -55,17 +51,7 @@ void hkbComputeRotationToTargetModifier_getInternalState(Source* src, Dest* dst)
 
 // @f4 0x141fcabb0
 namespace ns_hkbComputeRotationToTargetModifier_setInternalState {
-// A quaternion: the four floats as one 16-byte, 16-byte-aligned unit, the way the runtime holds it.
-struct __declspec(align(16)) hkQuaternionf {
-    __m128 m_quad;
-};
 
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-
-    unsigned int m_memSizeAndRefCount;   // +0x08
-};
 
 // The internal state of the rotation-to-target modifier: the reference-counted base, then the
 // rotation the modifier publishes.

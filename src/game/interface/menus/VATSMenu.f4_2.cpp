@@ -11,6 +11,10 @@
 #include "havok_base.h"
 #include <emmintrin.h>
 #include <xmmintrin.h>
+#include "shared/HandleManager.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140bd4740
 namespace ns_VATSMenuPrivate_IsValidVATSTarget_Actor {
@@ -32,71 +36,10 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle
 {
 };
-class HandleManager;
 class ExtraDataList;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    long DecRefCount()
-    {
-        long lRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lRefCount == 0)
-            DeleteThis();
-        return lRefCount;
-    }
 
-    long m_uiRefCount;   // +0x08
-};
-
-// The low 10 bits of the count are references, the rest are handle data.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* const& apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiAVObject : public NiRefObject
 {
@@ -418,7 +361,6 @@ public:
 
 template <class T>
 class BSPointerHandleSmartPointer;
-class HandleManager;
 template <class T, class Manager>
 class BSPointerHandleManagerInterface;
 
@@ -673,19 +615,6 @@ struct __declspec(align(16)) NiPoint3A : NiPoint3 {
     }
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    unsigned refCount;
-    void IncRefCount() { _InterlockedIncrement((long*)&refCount); }
-    unsigned DecRefCount() {
-        unsigned newRefCount = _InterlockedDecrement((long*)&refCount);
-        if (newRefCount == 0)
-            DeleteThis();
-        return newRefCount;
-    }
-};
 template<class T>
 class NiPointer {
 public:

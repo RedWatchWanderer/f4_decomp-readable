@@ -4,6 +4,10 @@
 #include "hkPlanarPrelude.h"
 #include "hkAabb16.h"
 #include "hknpSolverInfo.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpQueryFilterData.h"
+#include "shared/hknpDeactivationState.h"
+#include "havok_base.h"
 
 // @f4 0x1414bdbd0
 #pragma push_macro("HK_MASKTOCMP_F")
@@ -145,13 +149,6 @@ public:
     hknpThreadSafetyCheck& m_check;
 };
 
-class hknpShape : public hkReferencedObject
-{
-public:
-    virtual void vslot04();
-    virtual void vslot05();
-    virtual void calcAabb(const hkTransformf& transform, hkAabb& aabbOut) const;
-};
 
 class hknpBody
 {
@@ -199,11 +196,6 @@ public:
     hkUint8 m_rest[0x80 - 0x30];                             // 0x30
 };
 
-class hknpBodyQuality
-{
-public:
-    hkUint8 m_pad[16];
-};
 
 class hknpBodyQualityLibrary : public hkReferencedObject
 {
@@ -240,13 +232,6 @@ public:
 
 class hknpCollisionFilter;
 
-struct hknpQueryFilterData
-{
-    hkUint16 m_materialId;
-    hkUint16 m_pad02;
-    hkUint32 m_collisionFilterInfo;
-    hkUint64 m_userData;
-};
 
 class hknpBroadPhase
 {
@@ -300,16 +285,6 @@ public:
     hkBool m_isMarkedForActivation;                          // 0x59
 };
 
-struct hknpDeactivationState
-{
-    hkUint32 m_referencePosition;                            // 0x00
-    hkUint32 m_referenceOrientation;                         // 0x04
-    hkInt16 m_accumVelocityDiff;                             // 0x08
-    hkUint8 m_frameCounter;                                  // 0x0a
-    hkUint8 m_numDeactivationChecks;                         // 0x0b
-    hkUint8 m_velocityScaleSquared[2];                       // 0x0c
-    hkUint16 m_pad0e;                                        // 0x0e
-};
 
 class hknpWorld;
 
@@ -728,7 +703,6 @@ struct hknpBodyIdPair
     hknpBodyId m_bodyB;
 };
 
-class hkQuaternionf;
 
 class hknpMotion
 {
@@ -998,17 +972,7 @@ struct __declspec(align(16)) hkAabb16
 struct hknpBodyIdBaseDiscriminant;
 struct hknpMotionIdBaseDiscriminant;
 
-struct hknpBodyId : public hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant>
-{
-    __forceinline hknpBodyId() {}
-    __forceinline explicit hknpBodyId(int i) { m_value = i; }
-};
 
-struct hknpMotionId : public hkHandle<hkUint32, 0x7fffffff, hknpMotionIdBaseDiscriminant>
-{
-    __forceinline hknpMotionId() {}
-    __forceinline explicit hknpMotionId(int i) { m_value = i; }
-};
 
 struct hknpBodyIdPair
 {
@@ -1016,7 +980,6 @@ struct hknpBodyIdPair
     hknpBodyId m_bodyB;
 };
 
-class hkReferencedObject;
 
 // hkString::memCmp (a static member in the game; the shared header has hkString as a namespace)
 int hkString_memCmp(const void* buf1, const void* buf2, int n);
@@ -1586,7 +1549,6 @@ struct hknpMotionId
     unsigned int m_serialAndIndex;
 };
 
-class hkReferencedObject;
 
 class hkRefCountedProperties
 {

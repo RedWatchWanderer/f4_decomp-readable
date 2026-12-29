@@ -13,6 +13,9 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "ActorValueOwner.h"
+#include "shared/HandleManager.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSTArrayIterator.h"
 
 // src: PC_PDB_2019 0x140c02260 (function name, parameter and locals)
 // src: PDB 1.10.155 (namespace, class, struct, enumeration, enumerator, member, method, virtual function and template
@@ -27,7 +30,6 @@ public:
 extern float fPotentialVassalDistance_uValue_str;
 class BGSLocation;
 class TESObjectREFR;
-class HandleManager;
 class ActorValueInfo;
 class TBO_InstanceData;
 struct BSActiveGraphIfInactiveEvent;
@@ -137,53 +139,7 @@ struct BSPointerHandleSmartPointer : public NiPointer<typename TInterface::Objec
     }
 };
 
-// src: PDB 1.10.155 (class template, member, the destructor, the comparison, the dereference and the increment)
-template <class T>
-class BSTArrayConstIterator
-{
-    template <class TElement, class TArrayAllocator>
-    friend class BSTArray;
 
-public:
-    ~BSTArrayConstIterator() {}
-
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-protected:
-    BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
-
-    const T* pCurrent;
-};
-
-// src: PDB 1.10.155 (class template, member, the destructor, the comparison, the dereference and the increment)
-template <class T>
-class BSTArrayIterator
-{
-    template <class TElement, class TArrayAllocator>
-    friend class BSTArray;
-
-public:
-    ~BSTArrayIterator() {}
-
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-protected:
-    BSTArrayIterator(T* apItem) : pCurrent(apItem) {}
-
-    T* pCurrent;
-};
 
 // src: PDB 1.10.155 (class template over the shared array base and its heap allocator: begin and end)
 template <class T, class TAllocator>

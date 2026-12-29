@@ -15,13 +15,13 @@
 #include <math.h>
 #include <DirectXMath.h>
 #include <xmmintrin.h>
+#include "shared/HandleManager.h"
 
 class Actor;
 class AIProcess;
 class BGSDialogueBranch;
 class BGSKeyword;
 class BSPathingAvoidNodeArray;
-class HandleManager;
 class TESObjectCELL;
 class TESObjectREFR;
 class TESTopic;

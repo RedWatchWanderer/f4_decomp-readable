@@ -96,15 +96,6 @@ void hkbDelayedModifier_activate(Object* apArg1)
 
 // @f4 0x141eced90
 namespace ns_hkbDelayedModifier_update {
-class hkBool
-{
-public:
-	hkBool() {}
-	hkBool(bool b) : m_bool(static_cast<char>(b)) {}
-	operator bool() const { return m_bool != 0; }
-
-	char m_bool;
-};
 
 typedef float hkReal;
 
@@ -422,11 +413,6 @@ void hkbDelayedModifier_modifySyncInfo(Object* apArg1, Object3* __restrict apArg
 namespace ns_hkbDelayedModifier_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141ecf090
 
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_finishing;
-};
 
 class hkbNode
 {

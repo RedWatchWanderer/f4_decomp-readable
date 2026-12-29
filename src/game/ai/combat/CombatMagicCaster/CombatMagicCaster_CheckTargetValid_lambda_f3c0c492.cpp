@@ -1,6 +1,6 @@
 #include "Actor.h"
 #include "BSPointerHandle.h"
-class HandleManager;
+#include "shared/HandleManager.h"
 template <class T> class NiPointer {
 public:
   T *ptr;

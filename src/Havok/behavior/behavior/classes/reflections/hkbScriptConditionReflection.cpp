@@ -6,6 +6,7 @@
 #include "shared/GameObject.h"
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141de6340
 namespace ns_finishLoadedObjecthkbScriptCondition {
@@ -45,13 +46,6 @@ void cleanupLoadedObjecthkbScriptCondition(Object* apArg1)
 namespace ns_getVtablehkbScriptCondition {
 // src: PC_PDB_2019 0x141de6380
 
-class hkFinishLoadedObjectFlag
-{
-public:
-    hkFinishLoadedObjectFlag() : m_flag(0) {}
-
-    int m_flag;
-};
 
 class hkStringPtr
 {

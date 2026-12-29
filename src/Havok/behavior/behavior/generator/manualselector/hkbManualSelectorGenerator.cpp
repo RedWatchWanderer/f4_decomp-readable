@@ -9,14 +9,10 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "hkbContext.h"
 
 // @f4 0x141eed0e0
 namespace ns_hkbManualSelectorGenerator_activate {
-class hkbContext
-{
-public:
-    char m_state[0x60];
-};
 
 class hkbManualSelectorGenerator
 {
@@ -49,24 +45,7 @@ class hkbContainerHeapAllocator
 {
 };
 
-template <class T>
-class hkArrayBase
-{
-protected:
-    T* m_data;                  // 0x00
-    int m_size;                 // 0x08
-    int m_capacityAndFlags;     // 0x0C
-};
 
-template <class T, class A>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    int getSize() const
-    {
-        return m_size;
-    }
-};
 
 class hkbGenerator
 {
@@ -170,11 +149,6 @@ void hkbManualSelectorGenerator::getChildren(int flags, ChildrenInfo &childrenIn
 namespace ns_hkbManualSelectorGenerator_isValid {
 // src: PC_PDB_2019 0x141eed820
 class hkbCharacter;
-class hkStringPtr {
-public:
-    hkStringPtr& operator=(const char* s);
-    const char* m_stringAndFlag;
-};
 class hkbGenerator { public: virtual ~hkbGenerator(); char pad[0x80]; };
 class hkbManualSelectorGenerator : public hkbGenerator {
 public:
@@ -615,16 +589,7 @@ namespace ns_hkbManualSelectorGenerator_setGenerator {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator
-{
-};
 
-enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
-struct hkResult
-{
-    hkResult(hkResultEnum value) : m_enum(value) {}
-    hkResultEnum m_enum;
-};
 
 class hkArrayUtil
 {
@@ -632,60 +597,6 @@ public:
     static hkResult _reserve(hkMemoryAllocator& allocator, void* array, int capacity, int elementSize);
 };
 
-class hkReferencedObject
-{
-public:
-    virtual void hkVirtual0() {}
-    virtual void hkVirtual1() {}
-    virtual void hkVirtual2() {}
-    virtual void destroyIt() {}
-    virtual ~hkReferencedObject();
-
-    void addReference() const
-    {
-        if (m_memSizeAndFlags != 0)
-        {
-            long oldValue;
-            long newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                const unsigned long value = static_cast<unsigned long>(oldValue);
-                newValue = static_cast<long>((value & 0xffff0000UL) | ((value + 1) & 0xffffUL));
-            } while (_InterlockedCompareExchange(
-                         &m_memSizeAndRefCount, newValue, oldValue) != oldValue);
-        }
-    }
-
-    void removeReference() const
-    {
-        if (m_memSizeAndFlags != 0)
-        {
-            long oldValue;
-            long newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                const unsigned long value = static_cast<unsigned long>(oldValue);
-                newValue = static_cast<long>((value & 0xffff0000UL) | ((value - 1) & 0xffffUL));
-            } while (_InterlockedCompareExchange(
-                         &m_memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((newValue & 0xffff) == 0)
-                const_cast<hkReferencedObject*>(this)->destroyIt();
-        }
-    }
-
-private:
-    union
-    {
-        struct
-        {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        mutable volatile long m_memSizeAndRefCount;
-    };
-};
 
 class hkbGenerator : public hkReferencedObject
 {
@@ -798,10 +709,6 @@ namespace ns_hkbManualSelectorGenerator_ctor_hkFinishLoadedObjectFlag {
 extern char hkbGenerator_vftable[];
 extern char hkbManualSelectorGenerator_vftable[];
 
-struct hkFinishLoadedObjectFlag
-{
-    int m_finishing;
-};
 
 struct hkbNode
 {
@@ -902,12 +809,6 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 
 extern "C" __declspec(dllimport) void *TlsGetValue(unsigned long dwTlsIndex);
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void *blockAlloc(int numBytes);
-};
 
 class hkThreadMemory
 {
@@ -949,13 +850,6 @@ void hkbManualSelectorGenerator_operator_delete(GameObject* object, uint64_t ind
 
 // @f4 0x141eee0f0
 namespace ns_hkArray_hkbGenerator_hkContainerHeapAllocator_operator_assign {
-struct hkMemoryAllocator {
-    virtual void f00();
-    virtual void f08();
-    virtual void f10();
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 extern "C" {
     extern char hkContainerHeapAllocator_s_alloc[];
@@ -1060,18 +954,6 @@ struct TraitBool
 };
 }
 
-struct hkResult
-{
-    enum hkResultEnum
-    {
-        HK_SUCCESS,
-        HK_FAILURE
-    };
-
-    hkResult(hkResultEnum e) : m_enum(e) {}
-
-    hkResultEnum m_enum;
-};
 
 struct hkArrayUtil
 {
@@ -1172,10 +1054,6 @@ __forceinline void hkArrayBase<T>::_setSize(hkMemoryAllocator& alloc, int n, con
 // The container heap allocator's shared instance.
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator
-{
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
 template <class T, class Allocator>
 class hkArray : public hkArrayBase<T>
@@ -1277,16 +1155,7 @@ namespace ns_hkArray_hkbGenerator_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator
-{
-};
 
-enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
-struct hkResult
-{
-    hkResult(hkResultEnum value) : m_enum(value) {}
-    hkResultEnum m_enum;
-};
 
 class hkArrayUtil
 {
@@ -1296,14 +1165,6 @@ public:
 
 class hkbGenerator;
 
-template <class Element>
-class hkArrayBase
-{
-protected:
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class Element, class Allocator>
 class hkArray : public hkArrayBase<Element>

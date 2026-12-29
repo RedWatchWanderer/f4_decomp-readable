@@ -10,6 +10,9 @@
 #include <string.h>
 #include <new>
 #include "shared/HashMap.h"
+#include "NiPointer.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x1422e5860
 namespace ns_BSScaleformImageLoader_ctor {
@@ -166,12 +169,6 @@ public:
     BSGraphics::Texture* rendererTexture; // src: modding community
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* object; // src: modding community
-};
 
 class BSScaleformExternalTexture
 {
@@ -293,11 +290,8 @@ protected:
 }
 }
 
-struct BSTScatterTableDefaultKVStorage;
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy;
-template <class Entry>
-struct BSTScatterTableHeapAllocator;
 template <class Key, class Value, class Storage = BSTScatterTableDefaultKVStorage>
 struct BSTScatterTableEntry
 {
@@ -631,7 +625,6 @@ namespace BSScaleformImageLoader
     };
 }
 
-struct BSTScatterTableDefaultKVStorage {};
 
 template <class K>
 struct BSTScatterTableDefaultHashPolicy {};
@@ -644,8 +637,6 @@ struct BSTScatterTableEntry
     BSTScatterTableEntry* next;
 };
 
-template <class E>
-struct BSTScatterTableHeapAllocator {};
 
 template <class K, class V, class Storage, class Hash, class Alloc, unsigned int N>
 struct BSTScatterTableTraits {};
@@ -976,11 +967,6 @@ public:
 	unsigned int                uiUseCount;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-	unsigned int key;
-	TextureEntry value;
-};
 
 template <class Key, class Value, class Storage>
 struct BSTScatterTableEntry
@@ -1107,7 +1093,6 @@ namespace BSScaleformImageLoader
     };
 }
 
-struct BSTScatterTableDefaultKVStorage {};
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
 template <class K, class V, class S> struct BSTScatterTableEntry
 {
@@ -1115,7 +1100,6 @@ template <class K, class V, class S> struct BSTScatterTableEntry
     V value;
     BSTScatterTableEntry* next;
 };
-template <class E> struct BSTScatterTableHeapAllocator {};
 template <class K, class V, class S, class H, class A, int N> struct BSTScatterTableTraits
 {
     typedef K key_type;
@@ -1487,7 +1471,6 @@ public:
 	struct TextureEntry { uint8_t raw[0x18]; };
 };
 
-struct BSTScatterTableDefaultKVStorage;
 
 template <class K, class V, class S>
 struct BSTScatterTableEntry
@@ -1498,7 +1481,6 @@ struct BSTScatterTableEntry
 };
 
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
-template <class E> struct BSTScatterTableHeapAllocator {};
 
 template <class K, class V, class S, class H, class A, int N>
 struct BSTScatterTableTraits

@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "shared/ManagedObject.h"
 #include "shared/PolymorphicObject.h"
+#include "BaseFormComponent.h"
 
 // @f4 0x14016a140
 namespace ns_TESWeightForm_lambda_3917b636_operator_call {
@@ -94,10 +95,6 @@ void TESWeightForm_ClearDataComponent()
 namespace ns_TESWeightForm_CopyComponent {
 // src: RTTI (AlchemyItem virtual slot 6).
 
-class BaseFormComponent {
-public:
-    virtual void Update();
-};
 
 class TESWeightForm : public BaseFormComponent {
 public:

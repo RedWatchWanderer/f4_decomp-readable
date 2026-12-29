@@ -12,6 +12,10 @@
 #include "shared/FactoryMapEntry.h"
 #include "shared/IBSTCreator.h"
 #include "shared/PolymorphicObject.h"
+#include "TESFileContainer.h"
+#include "shared/HashEntry.h"
+#include "shared/BSTDerivedCreator.h"
+#include "BSScrapArray.h"
 
 // @f4 0x1402cb2f0
 namespace ns_BGSAutoWeaponSoundDef_ctor {
@@ -345,14 +349,6 @@ public:
 };
 
 class TESFileArray;
-struct TESFileContainer { const TESFileArray* pSourceFiles; }; // inferred member name
-class TESForm : public BaseFormComponent {
-    TESFileContainer SourceFiles;
-    unsigned iFormFlags;
-    unsigned iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor {};
 class BGSSoundCategory;
 
@@ -665,7 +661,6 @@ inline uint32_t Hash(uint32_t key)
     return hash;
 }
 
-struct HashEntry;
 struct MapValue;
 
 // Hash map keyed by 32-bit values with its buckets at 0xd8.
@@ -693,10 +688,6 @@ namespace ns_AutoRegisterCreator_ctor_BGSAutoWeaponSoundDef {
 class BGSSoundDescriptor;
 class BGSAutoWeaponSoundDef;
 
-template <class Derived, class Base>
-struct BSTDerivedCreator
-{
-};
 
 // Registry that maps keys to the factories creating products of one base type.
 template <class Key, class Product, int Buckets>
@@ -761,10 +752,6 @@ namespace ns_AutoRegisterFactory_ctor_BGSAutoWeaponSoundDef {
 class BGSSoundDescriptor;
 class BGSAutoWeaponSoundDef;
 
-template <class Derived, class Base>
-struct BSTDerivedCreator
-{
-};
 
 // Registry that maps keys to the factories creating products of one base type.
 template <class Key, class Product, int Buckets>
@@ -1693,7 +1680,6 @@ void ResolutionArray::BSTArray_ConstructDefaultItems_BSISoundDescriptor(uint32_t
 
 // @f4 0x1402ccad0
 namespace ns_BSTDerivedCreator_BGSAutoWeaponSoundDef_BGSSoundDescriptor_Create {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -1729,12 +1715,6 @@ public:
     virtual ~BGSAutoWeaponSoundDef();
 };
 
-template<class Base>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator();
-    virtual Base* Create() const = 0;
-};
 
 template<class Derived, class Base>
 class BSTDerivedCreator : public IBSTCreator<Base> {
@@ -1798,12 +1778,6 @@ void BSTArray_DestructItems_BGSAutoWeaponSoundDef()
 // @f4 0x1402ccbb0
 namespace ns_BSTArray_DestructItems_BSISoundDescriptor {
 class ScrapHeap;
-class BSScrapArrayAllocator {
-protected:
-    ScrapHeap* allocator;
-    void* data;
-    unsigned capacity;
-};
 
 template<unsigned N>
 class BSTSmallArrayHeapAllocator {

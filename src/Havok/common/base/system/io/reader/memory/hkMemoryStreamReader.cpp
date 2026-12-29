@@ -138,19 +138,8 @@ int32_t hkMemoryStreamReader_peek(Stream* stream, void* destination, int32_t req
 
 // @f4 0x1419359f0
 namespace ns_hkMemoryStreamReader_seek {
-enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
 
-struct hkResult
-{
-	hkResult(hkResultEnum b) : m_enum(b) {}
-	hkResultEnum m_enum;
-};
 
-struct hkBool
-{
-	hkBool& operator=(bool b) { m_bool = static_cast<char>(b); return *this; }
-	char m_bool;
-};
 
 class hkSeekableStreamReader
 {

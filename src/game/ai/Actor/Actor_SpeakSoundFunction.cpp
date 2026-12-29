@@ -8,8 +8,9 @@
 #include <intrin.h>
 #include <float.h>
 #include "NiPoint3.h"
+#include "NiAVObject.h"
+#include "shared/BSISoundOutputModel.h"
 
-class NiAVObject;
 class PlayerCamera;
 class PlayerCharacter;
 class SubtitleManager;
@@ -58,9 +59,6 @@ class BGSKeyword
         typedef const char *(*Get)(BGSKeyword *);
         return reinterpret_cast<Get>(vtable[58])(this);
     }
-};
-class BSISoundOutputModel
-{
 };
 class BGSSoundOutput
 {

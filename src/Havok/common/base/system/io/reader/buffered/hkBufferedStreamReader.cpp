@@ -6,6 +6,8 @@
 #include "shared/HkReferencedObject.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141749970
 namespace ns_hkBufferedStreamReader_ctor {
@@ -400,28 +402,9 @@ hkResult hkBufferedStreamReader_seek(hkBufferedStreamReader* object, uint64_t of
 
 // @f4 0x141749d60
 namespace ns_hkBufferedStreamReader_tell {
-class hkBool {
-public:
-    char m_bool;
-};
 
-struct hkResult {
-    int m_enum;
-};
 
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject();
-    virtual void __first_virtual_table_function__();
-};
 
-class hkReferencedObject : public hkBaseObject {
-public:
-    virtual void unk02();
-    virtual void deleteThisReferencedObject() const;
-
-    uint32_t m_memSizeAndRefCount;
-};
 
 class hkStreamReader : public hkReferencedObject {
 public:

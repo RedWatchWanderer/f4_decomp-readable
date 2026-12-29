@@ -12,6 +12,10 @@
 #include <string.h>
 #include <math.h>
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "NiExtraData.h"
+#include "BSFixedString.h"
+#include "NiPointer.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x1407af600
 namespace ns_BGSBttDB_DBTraits_Create {
@@ -374,13 +378,11 @@ class NiNode;
 class BSTriShape;
 class BSGeometry;
 class NiShadeProperty;
-class NiExtraData;
 class NiTimeController;
 class NiStream;
 class NiCloningProcess;
 class NiCullingProcess;
 class NiCollisionObject;
-class BSFixedString;
 struct NiRTTI;
 
 // src: modding community, intrusive ownership of scene graph objects
@@ -864,41 +866,6 @@ public:
     unsigned int previous;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    // Q14: the game stores the pointer both before and after taking the reference
-    NiPointer(const NiPointer& arOther) : m_pObject(arOther.m_pObject)
-    {
-        Assign(arOther.m_pObject);
-    }
-    void Assign(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        m_pObject = apObject;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            T* pPrevious = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pPrevious)
-                pPrevious->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -928,24 +895,6 @@ public:
     }
 };
 
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual size_t DoRead(void* apBuffer, size_t auiBytes);
-
-    size_t Read(void* apBuffer, size_t auiBytes)
-    {
-        size_t uiRead = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiRead;
-        return uiRead;
-    }
-
-    uint64_t m_uiAbsoluteCurrentPos;
-};
 
 class BGSDistantTreeBlock {
 public:
@@ -1004,36 +953,6 @@ void BGSDistantTreeBlock::ReadTypes(NiBinaryStream& arInputFile)
 
 // @f4 0x1407b0bb0
 namespace ns_BGSDistantTreeBlock_DeallocateStaticData {
-// src: modding community, the intrusive scene object pointer.
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (object)
-            object->DecRefCount();
-    }
-
-    operator T*() const { return object; }
-
-    NiPointer& operator=(T* replacement)
-    {
-        T* previous = object;
-        if (previous != replacement)
-        {
-            object = replacement;
-            if (previous)
-                previous->DecRefCount();
-            if (replacement)
-                replacement->IncRefCount();
-        }
-        return *this;
-    }
-
-private:
-    T* object;
-};
 
 // src: modding community, the engine's resizable array.
 template <class T, class Allocator>
@@ -1482,13 +1401,6 @@ public:
     T& operator[](unsigned int index) { return static_cast<T*>(this->data)[index]; }
 };
 
-template<class T> class NiPointer
-{
-public:
-    T* operator->() const { return object; }
-private:
-    T* object;
-};
 
 struct TreeTypeData
 {
@@ -1784,11 +1696,6 @@ public:
     void* data;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 struct BSTSmartPointerIntrusiveRefCount {
     template <class T>

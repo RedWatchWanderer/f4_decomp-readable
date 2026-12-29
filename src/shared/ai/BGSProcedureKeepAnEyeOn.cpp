@@ -18,6 +18,10 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
 #include "BSFixedString.h"
+#include "shared/IProcedureTreeExecState.h"
+#include "shared/IBSTCreator.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/BSPathingRequest.h"
 
 // @f4 0x1406e6e70
 namespace ns_BGSProcedureKeepAnEyeOn_lambda_3763db3e_ctor {
@@ -188,7 +192,6 @@ label_74:
 // @f4 0x1406e7040
 namespace ns_BGSProcedureKeepAnEyeOn_InitSDM {
 class BGSProcedureKeepAnEyeOn; // src: RTTI
-class IProcedure;              // src: RTTI
 
 class BSFixedString // src: RTTI
 {
@@ -857,19 +860,6 @@ public:
     virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const = 0;
 };
 
-// src: PDB 1.10.155 (the virtual destructor, slots 1 to 5, SaveGame and LoadGame in slots 6 and 7)
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
-    virtual void unknownVirtual008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, CustomActorPackageData* apPackageData);
-    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, CustomActorPackageData* apPackageData);
-};
 
 // src: PDB 1.10.155 (base: BGSTypedItem<BGSProcedureKeepAnEyeOnExecState, IProcedureTreeExecState>, members, SaveGame;
 // the size, 0x18)
@@ -971,13 +961,6 @@ public:
     virtual void LoadGame(BGSLoadFormBuffer* buffer);
 };
 
-// src: symbol map (IBSTCreator<IAIWorldLocation>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const;          // slot 1
-};
 
 // src: symbol map (BSTFactoryManager<BSFixedString, IBSTCreator<T>, 16, BSTSingletonImplicit>)
 template <class Key, class Creator, int N, template <class> class Singleton>
@@ -1028,24 +1011,9 @@ public:
     Entry* m_entries;           // 1a0
 };
 
-// src: symbol map (BSTSingletonImplicit<T>::QInstance)
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IAIWorldLocation>, 16, BSTSingletonImplicit> AIWorldLocationFactory;
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    volatile long m_refCount;   // 08
-};
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
@@ -1064,19 +1032,6 @@ struct BSTSmartPointer
     T* m_pointer;
 };
 
-// src: PC_PDB_2019 (IProcedureTreeExecState)
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, CustomActorPackageData* apCustomData);   // slot 7
-};
 
 // src: PC_PDB_2019 (BGSProcedureKeepAnEyeOnExecState)
 class BGSProcedureKeepAnEyeOnExecState : public IProcedureTreeExecState
@@ -1422,12 +1377,8 @@ void* BGSProcedureBase_GetParam_IPackageDataAIWorldLocationHandle(void* a1, void
 
 // @f4 0x1406e7d60
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureKeepAnEyeOn {
-class BSFixedString;
-class IProcedure;
 class BGSProcedureKeepAnEyeOn;
 
-template <class Product, class Base>
-struct BSTDerivedCreator {};
 
 template <class Key, class Product, int Buckets>
 class BSTCreateFactoryManager
@@ -1569,11 +1520,6 @@ BGSProcedureTyped<BGSProcedureBase, kProcedureKeepAnEyeOnParamTypes>::BGSProcedu
 namespace ns_BGSProcedureKeepAnEyeOn_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedureKeepAnEyeOn)
 
-struct BGSProcedureParamInfo
-{
-    const char* name;
-    uint32_t type;
-};
 
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -1708,7 +1654,6 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureKeepAnEyeOnParamTypes(voi
 
 // @f4 0x1406e8020
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureKeepAnEyeOn {
-class IProcedure;
 
 // Interface for factory creators producing objects of type T.
 template <class T>

@@ -3,6 +3,8 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
+#include "shared/BGSLocalizedString.h"
 
 class ActorValueInfo;
 class BGSAction;
@@ -25,8 +27,6 @@ public:
     virtual void ModActorValue(ACTOR_VALUE_MODIFIER modifier, const ActorValueInfo& value, float amount);
 };
 
-// src: PC_PDB_2019 vtable bases of TESObjectREFR
-class BSHandleRefObject : public NiRefObject {};
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
@@ -238,11 +238,6 @@ namespace BGSBodyPartDefs
     };
 }
 
-// src: PC_PDB_2019 BGSBodyPart member layout
-class BGSLocalizedString
-{
-    BSStringPool::Entry* pData;
-};
 
 class TESModel : public BaseFormComponent
 {

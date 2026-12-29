@@ -5,6 +5,10 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <float.h>
+#include "BSPointerHandle.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "NiPointer.h"
+#include "shared/CombatBehaviorEventSink.h"
 
 // @f4 0x14084e230
 namespace ns_CombatBehaviorFlipDynamicObject_LoadGame {
@@ -15,10 +19,6 @@ public:
     uint32_t iHandle;
 };
 
-// A typed handle to a reference.  src: PC_PDB_2019 BSPointerHandle
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
 class BGSLoadGameBuffer {
@@ -37,32 +37,8 @@ public:
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 };
 
-class BGSSaveGameBuffer;
 
 
-// A counted reference.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-
-    NiPointer& operator=(T* object)
-    {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            m_pObject = object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public NiRefObject {
@@ -112,10 +88,6 @@ class CombatBehaviorContextAction {
 // src: PC_PDB_2019 (CombatNonSupportContactEvent)
 class CombatNonSupportContactEvent;
 
-// The event-sink base of a behavior.  src: PC_PDB_2019 CombatBehaviorEventSink
-template <class Behavior, class Event>
-class CombatBehaviorEventSink {
-};
 
 // Flips a dynamic object out of the way.  src: PC_PDB_2019 CombatBehaviorFlipDynamicObject
 class CombatBehaviorFlipDynamicObject : public CombatBehaviorContextAction<CombatBehaviorContextChargingMovement>, public CombatBehaviorEventSink<CombatBehaviorFlipDynamicObject, const CombatNonSupportContactEvent> {

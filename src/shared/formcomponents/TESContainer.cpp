@@ -18,6 +18,17 @@
 #include <string.h>
 #include "shared/ManagedObject.h"
 #include "shared/Vector3.h"
+#include "TESFileContainer.h"
+#include "BSFixedString.h"
+#include "shared/BGSLocalizedString.h"
+#include "shared/BGSPreloadable.h"
+#include "shared/BGSOpenCloseForm.h"
+#include "IKeywordFormBase.h"
+#include "BSHandleRefObject.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "NiPoint3A.h"
 
 // @f4 0x14014e1a0
 namespace ns_TESContainer_lambda_3763db3e_ctor {
@@ -452,10 +463,6 @@ struct ContainerObject {
     ContainerItemExtra* pItemExtra;
 };
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESContainer : public BaseFormComponent {
 public:
@@ -742,7 +749,6 @@ bool TESContainer_ContainerCanHoldType(int32_t kind)
 // @f4 0x14014f2a0
 namespace ns_TESContainer_ContainerCanHoldForm {
 class TESFileArray;
-struct TESFileContainer { const TESFileArray* files; };
 enum ENUM_FORM_ID { kLIGH = 34, kPROJ = 51 };
 class TESObjectREFR;
 class TESForm : public BaseFormComponent {
@@ -783,8 +789,6 @@ class TESBoundObject : public TESObject {
 };
 class TESBoundAnimObject : public TESBoundObject {};
 
-class BSFixedString { const char* data; };
-class BGSLocalizedString { BSFixedString string; };
 class TESFullName : public BaseFormComponent { BGSLocalizedString fullName; };
 namespace BSResource { struct ID; }
 class TESModel : public BaseFormComponent {
@@ -805,7 +809,6 @@ class TESIcon : public TESTexture {};
 class BGSMessageIcon : public BaseFormComponent { TESIcon icon; };
 class TESWeightForm : public BaseFormComponent { float weight; };
 class TESValueForm : public BaseFormComponent { int value; };
-class BGSPreloadable : public BaseFormComponent {};
 struct DestructibleObjectData;
 class BGSDestructibleObjectForm : public BaseFormComponent { DestructibleObjectData* data; };
 class BGSEquipSlot;
@@ -815,14 +818,8 @@ namespace BGSTypedFormValuePair { union SharedVal { uint32_t integer; float real
 class BGSPropertySheet : public BaseFormComponent {
     BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal> >* properties;
 };
-class BGSOpenCloseForm : public BaseFormComponent {};
 class BGSKeyword;
 class TBO_InstanceData;
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword*, const TBO_InstanceData*) const = 0;
-};
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
     BGSKeyword** pKeywordsA;
     uint32_t uiNumKeywords;
@@ -849,20 +846,11 @@ public:
     BGSProjectileData Data;
 };
 
-class BSHandleRefObject : public NiRefObject {};
-template <class Event> class BSTEventSink { public: virtual ~BSTEventSink(); };
-template <class Event> class BSTEventSource {
-    BSSpinLock lock;
-    BSTArray<BSTEventSink<Event>*> sinks, pendingRegisters, pendingUnregisters;
-    bool notifying;
-};
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
-class IAnimationGraphManagerHolder { protected: virtual ~IAnimationGraphManagerHolder(); };
 class TESObjectCELL;
-struct NiPoint3A { __m128 value; };
 struct OBJ_REFR { NiPoint3A angle, location; TESBoundObject* objectReference; };
 class TESObjectREFR : public TESForm, public BSHandleRefObject,
     public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>,
@@ -922,13 +910,6 @@ class ScrapHeap;
 class TESBoundObject;
 class ContainerItemExtra;
 
-// The allocator of a BSScrapArray.  src: RTTI (BSScrapArrayAllocator)
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* pScrapHeap;
-    void* data;
-    uint32_t capacity;
-};
 
 // A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
 struct Unknown_Functor {
@@ -1210,14 +1191,6 @@ uint32_t BSTArray_ContainerObject_BSScrapArrayAllocator_Add(ScrapArray* array, v
 
 // @f4 0x14014f980
 namespace ns_BSTArray_ContainerObject_BSScrapArrayAllocator_AddUninitialized {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {

@@ -1,6 +1,7 @@
 // Functions of Havok/behavior/custom/classes/reflections/BSDirectAtCapturePoseModifierReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
+#include "shared/hkTypeInfo.h"
 
 // @f4 0x141df1080
 namespace ns_BSDirectAtCapturePoseModifier_staticClass {
@@ -88,15 +89,6 @@ namespace ns_init_BSDirectAtCapturePoseModifierTypeInfo {
 // init_BSDirectAtCapturePoseModifierTypeInfo: static initialiser of the BSDirectAtCapturePoseModifier type info: records the
 // type name, the scoped name, the finish/clean-up callbacks, the vtable and the object size.
 
-struct hkTypeInfo
-{
-    const char* typeName;
-    const char* scopedName;
-    void (*finishLoadedObject)(void*, int);
-    void (*cleanupLoadedObject)(void*);
-    const void* vtable;
-    unsigned long long size;
-};
 
 const void* getVtableBSDirectAtCapturePoseModifier();
 void finishLoadedObjectBSDirectAtCapturePoseModifier(void* a_object, int a_finishing);

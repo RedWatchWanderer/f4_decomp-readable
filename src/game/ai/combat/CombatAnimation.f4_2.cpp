@@ -7,6 +7,10 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSScrapArray.h"
+#include "shared/SubgraphIdentifier.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "BSHandleRefObject.h"
+#include "BSTEventSink.h"
 
 // @f4 0x140ffa4a0
 namespace ns_CombatAnimation_CalculateEventTime {
@@ -14,10 +18,6 @@ namespace BSStringPool {
 struct Entry;
 }
 
-// src: reasoned layout from the weighted clip constructor and event lookup
-struct SubgraphIdentifier {
-    uint64_t id;
-};
 
 namespace AnimationGraphData {
 struct WeightedClipData {
@@ -34,12 +34,6 @@ struct WeightedClipData {
 
 class ScrapHeap;
 
-// src: PC_PDB_2019 allocator and arena names, reasoned page and cursor names
-struct BSTObjectArenaScrapAllocBase {
-    BSTObjectArenaScrapAllocBase();
-
-    ScrapHeap* heap;
-};
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 
@@ -159,12 +153,6 @@ public:
 
 class TESFile;
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-
-    uint32_t refCount;
-};
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
@@ -172,11 +160,6 @@ namespace BGSInventoryListEvent {
 struct Event;
 }
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,

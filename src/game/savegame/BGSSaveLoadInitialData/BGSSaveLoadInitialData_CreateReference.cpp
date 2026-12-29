@@ -1,6 +1,9 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
+#include "NiPoint3A.h"
+#include "OBJ_REFR.h"
+#include "shared/HandleManager.h"
 
 class TESBoundObject : public TESForm {};
 class TESActorBase : public TESBoundObject {};
@@ -42,12 +45,6 @@ public:
 class ExtraDataList {
 public:
     TESActorBase* GetLevCreaOriginalBase() const;
-};
-class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
-struct OBJ_REFR {
-    NiPoint3A Angle;
-    NiPoint3A Location;
-    TESBoundObject* pObjectReference;
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -102,7 +99,6 @@ bool BSPointerHandleManagerInterface<T,Manager>::GetSmartPointer(BSPointerHandle
     }
     return spSmartPointerOut.ptr != 0;
 }
-class HandleManager;
 typedef BSPointerHandleManagerInterface<TESObjectREFR,HandleManager> ReferenceHandles;
 extern TESForm* TESForm_GetFormByNumericID(unsigned);
 extern const char str_Bound_object_08X_no_longer_exists_Refere[]; // Missing bound object warning.

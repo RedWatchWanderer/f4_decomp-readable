@@ -295,7 +295,6 @@ Object* BGSMusicSilenceTrack_ctor(Object* apThis)
 
 // @f4 0x1404b8bc0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSMusicSilenceTrack {
-class BSIMusicTrack;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -329,7 +328,6 @@ IBSTCreator<BSIMusicTrack>* AutoRegisterCreator_BGSMusicSilenceTrack_ScalarDelet
 
 // @f4 0x1404b8c10
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSMusicSilenceTrack {
-class BSIMusicTrack;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -363,7 +361,6 @@ IBSTCreator<BSIMusicTrack>* AutoRegisterFactory_BSTDerivedCreator_BGSMusicSilenc
 
 // @f4 0x1404b8c60
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSMusicSilenceTrack {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -379,7 +376,6 @@ inline MemoryManager* GetMemoryManager()
     return &MemoryManager_Instance_cbuffer;
 }
 
-class BSIMusicTrack;
 
 // src: RTTI
 template <class T>
@@ -430,7 +426,6 @@ extern int MemoryManager_Instance_uiinitFence;       // its initialization state
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 
-class BSIMusicTrack;
 
 class BSIMusicTrack_BGSMusicTrack_ctor
 {

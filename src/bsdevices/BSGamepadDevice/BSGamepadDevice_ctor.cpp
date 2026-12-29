@@ -1,7 +1,8 @@
 #include "f4_common.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/NiBinaryStream.h"
 template<class K,class V>struct BSTScatterTableDefaultKVStorage;
 template<class K>struct BSTScatterTableDefaultHashPolicy {};
-template<class T>struct BSTScatterTableHeapAllocator {};
 template<class K,class V,template<class,class>class Storage>struct BSTScatterTableEntry;
 template<class K,class V,template<class,class>class Storage,class Hash,class Allocator,int Count>struct BSTScatterTableTraits {
     typedef K Key;typedef Allocator Alloc;typedef BSTScatterTableEntry<K,V,Storage> Entry;
@@ -53,7 +54,6 @@ public:
     DIRECTION_VAL eLastPressedDir;unsigned int uiNumRepeats;float fHeldTime;bool bRepeat,bDebounce;
     ThumbstickDirectionHandler():fRepeatTimer(fThumbstickRepeatLong_uValue_str),fLongRepeatRate(fThumbstickRepeatLong_uValue_str),fShortRepeatRate(fThumbstickRepeatShort_uValue_str),eLastPressedDir(NoDirection),uiNumRepeats(0),fHeldTime(0),bRepeat(true),bDebounce(false){}
 };
-class NiBinaryStream {public:virtual ~NiBinaryStream();unsigned __int64 m_uiAbsoluteCurrentPos;};
 class NiMemStream:public NiBinaryStream {
 public:char* m_pBuffer;unsigned __int64 m_uiPos,m_uiEnd,m_uiAllocSize;bool m_bUserMemory,m_bFreeze;
     NiMemStream(void*,size_t);virtual ~NiMemStream();

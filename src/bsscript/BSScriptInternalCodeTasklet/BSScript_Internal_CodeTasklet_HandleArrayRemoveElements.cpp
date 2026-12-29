@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <string.h>
+#include "shared/BSBitReader.h"
 
 // src: PC_PDB_2019 0x142776560 (function name, parameter and local names)
 
@@ -18,12 +19,6 @@ extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_20df7b2
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_aa90b4a2_vftable[];   // CachedErrorMessageImpl<index range lambda> table
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_char_vftable_2[];   // CachedErrorMessageImpl<char*> table
 
-class BSBitReader
-{
-public:
-    unsigned __int64* pPtr;        // +0x00
-    unsigned __int64 uiBitOffset;  // +0x08
-};
 
 struct BSTSmartPointerIntrusiveRefCount
 {

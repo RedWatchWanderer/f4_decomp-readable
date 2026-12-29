@@ -16,6 +16,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
+#include "shared/BSPathingRequest.h"
 
 // @f4 0x140794f40
 namespace ns_PathingRequestFlyLand_ctor {
@@ -350,7 +351,6 @@ void* BSPathingStreamRead_ReadEnum_LANDING_TYPE(Source* source, uint32_t* value)
 
 // @f4 0x140795670
 namespace ns_AutoRegisterCreator_ctor_PathingRequestFlyLand {
-class BSPathingRequest;
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
 class PathingRequestFlyLand;
@@ -514,7 +514,6 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyLand(Facto
 
 // @f4 0x140795830
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PathingRequestFlyLand {
-class BSPathingRequest;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -606,7 +605,6 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 
 // @f4 0x140795920
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_PathingRequestFlyLand {
-class BSPathingRequest;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -707,10 +705,6 @@ namespace ns_BSTDerivedCreator_PathingRequestFlyLand_BSPathingRequest_Destroy {
 
 #ifndef BSPathingRequest_DESTRUCTOR_DECLARED
 #define BSPathingRequest_DESTRUCTOR_DECLARED
-class BSPathingRequest {
-public:
-    virtual ~BSPathingRequest();
-};
 #endif
 
 void BSTDerivedCreator_PathingRequestFlyLand_BSPathingRequest_Destroy(void*, BSPathingRequest* product)

@@ -4,22 +4,23 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
+#include "shared/NiTLargeObjectArray.h"
+#include "shared/NiTNewInterface.h"
+#include "shared/NiTLargeArray.h"
+#include "shared/NiTMallocInterface.h"
+#include "shared/NiTMapItem.h"
+#include "shared/BSStreamHeader.h"
+#include "shared/NiBinaryStream.h"
+#include "NiObject.h"
+#include "shared/hkTypeInfo.h"
 
 template<class T0, int V1> class BSTSmallArray;
-template<class T0> class NiPointer;
-template<class T0> class NiTLargeObjectArray;
-template<class T0> class NiTNewInterface;
-template<class T0, class T1> class NiTLargeArray;
 template<class T0> class NiTLargePrimitiveArray;
-template<class T0> class NiTMallocInterface;
 template<class T0, class T1> class NiTPointerMap;
 template<class T0> class NiTPointerAllocator;
 template<class T0, class T1, class T2> class NiTMapBase;
-template<class T0, class T1> class NiTMapItem;
 class BSPointerAllocator;
-struct BSStreamHeader;
-class NiBinaryStream;
-class NiObject;
 class NiObjectGroup;
 class NiSearchPath;
 class NiStream;
@@ -31,16 +32,7 @@ class hkRootLevelContainer;
 class hkClassNameRegistry;
 class hkTypeInfoRegistry;
 class hkVtableClassRegistry;
-class hkTypeInfo;
 
-struct BSStreamHeader
-{
-    unsigned int uiVersion;
-    char pAuthor[64];
-    char pProcessScript[64];
-    char pExportScript[64];
-    char pMaxFilePath[260];
-};
 
 template<> class BSTSmallArrayHeapAllocator<32>
 {
@@ -150,26 +142,6 @@ template<> class NiTPointerMap<NiObject const*, unsigned int> : public NiTMapBas
 public:
 };
 
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual operator bool() const = 0;
-    virtual void Seek(__int64 iNumBytes) = 0;
-    virtual unsigned __int64 GetPosition() const;
-    virtual void GetBufferInfo(void* kInfo);
-    virtual unsigned __int64 DoRead(void* pvBuffer, unsigned __int64 uiBytes) = 0;
-    virtual unsigned __int64 DoWrite(const void* pvBuffer, unsigned __int64 uiBytes) = 0;
-
-    inline unsigned __int64 Read(void* pvBuffer, unsigned __int64 uiBytes)
-    {
-        unsigned __int64 uiBytesRead = DoRead(pvBuffer, uiBytes);
-        m_uiAbsoluteCurrentPos += uiBytesRead;
-        return uiBytesRead;
-    }
-
-    unsigned __int64 m_uiAbsoluteCurrentPos;
-};
 
 class NiStream
 {

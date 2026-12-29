@@ -9,6 +9,7 @@
 #include <xmmintrin.h>
 #include <type_traits>
 #include "shared/ConstructedObject.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x141c39d70
 namespace ns_NiColorExtraDataController_CreateClone {
@@ -307,13 +308,6 @@ public:
     virtual const ColorControllerRTTI* GetRTTI();  // slot 2
 };
 
-// src: modding community (Gamebryo NiColorA)
-struct NiColorA {
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 // src: reasoned layout: NiColorExtraData holds its color at +0x18
 struct ColorExtraDataView {

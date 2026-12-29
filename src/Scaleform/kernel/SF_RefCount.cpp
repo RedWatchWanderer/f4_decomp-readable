@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <windows.h>
 #include <intrin.h>
+#include "shared/RefCounted.h"
 
 // @f4 0x14210ead0
 namespace ns_Scaleform_RefCountImplCore_dtor {
@@ -199,11 +200,6 @@ uint32_t Scaleform_RefCountImpl_AddRef_RefCounted::Scaleform_RefCountImpl_AddRef
 
 // @f4 0x14210ec00
 namespace ns_Scaleform_RefCountVImpl_AddRef {
-struct RefCounted {
-    uint32_t unk00;
-    uint32_t unk04;
-    long refCount;
-};
 
 int Scaleform_RefCountVImpl_AddRef(RefCounted* object)
 {

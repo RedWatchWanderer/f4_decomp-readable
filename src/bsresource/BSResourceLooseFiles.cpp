@@ -14,6 +14,7 @@
 #include "BSFixedString.h"
 #include "shared/BSSystemFile.h"
 #include "shared/Member18_Object.h"
+#include "shared/BSEventFlag.h"
 
 // @f4 0x141b83b20
 namespace ns_BSResource_EnableSignalOnPrefetch {
@@ -2742,7 +2743,6 @@ bool BSResource_LooseFileStream_DoQTaggedPrioritizedReadSupported(const Object* 
 
 // @f4 0x141b86360
 namespace ns_BSResource_LooseFileStream_DoRead {
-class BSEventFlag;
 namespace BSResource { namespace { class LooseFileStream; } }
 
 class BSSystemFile {
@@ -2842,8 +2842,6 @@ BSResource::ErrorCode BSResource::LooseFileStream::DoRead(void* apBuffer, uint64
 // @f4 0x141b864a0
 namespace ns_BSResource_LooseFileStream_DoReadAt {
 class BSStringPool { public: class Entry; };
-class BSFixedString { BSStringPool::Entry* pData; };
-class BSEventFlag;
 namespace BSResource { namespace { class LooseFileStream; } }
 
 class BSSystemFile {
@@ -3054,7 +3052,6 @@ namespace ns_BSResource_LooseFileStream_DoSetEndOfStream {
 
 // Stand-in declarations for the types this function needs; include/ does not define them yet.
 
-class BSEventFlag;
 
 namespace BSResource
 {
@@ -3569,7 +3566,6 @@ namespace ns_BSResource_StreamBuffer_BSResource_LooseFileSBTraits_Flush {
 
 // Stand-in declarations for the types this function needs; include/ does not define them yet.
 
-class BSEventFlag;
 
 namespace BSResource
 {

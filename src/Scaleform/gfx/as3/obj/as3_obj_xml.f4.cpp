@@ -11,6 +11,7 @@
 #include "shared/MemberFnPtr.h"
 #include "shared/TableType.h"
 #include "shared/ThunkInfo.h"
+#include "shared/RefObj.h"
 
 // @f4 0x142155c10
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Math_0 {
@@ -5410,7 +5411,6 @@ struct Value
     Payload payload;
 };
 
-struct ThunkInfo;
 
 struct ObjectBase
 {
@@ -5950,7 +5950,6 @@ struct Value
     Payload payload;
 };
 
-struct ThunkInfo;
 
 struct ObjectBase
 {
@@ -6397,7 +6396,6 @@ struct Value
     Payload payload;
 };
 
-struct ThunkInfo;
 
 struct ObjectBase
 {
@@ -7198,7 +7196,6 @@ struct Value
     Payload payload;
 };
 
-struct ThunkInfo;
 
 struct ObjectBase
 {
@@ -7408,7 +7405,6 @@ struct Value
     Payload payload;
 };
 
-struct ThunkInfo;
 
 struct ObjectBase
 {
@@ -74426,10 +74422,6 @@ struct ASString {
     }
 };
 
-struct RefObj {
-    uint8_t unk00[0x20];
-    uint32_t refCount;
-};
 
 struct SPtr {
     RefObj* pObject;
@@ -74533,7 +74525,6 @@ struct UnboxArgV1 : UnboxBase {
     }
 };
 
-struct ThunkInfo {};
 
 struct ThunkFunc1 {
     static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
@@ -74956,10 +74947,6 @@ struct LocalVM {
     uint64_t f18[18];
     bool ExceptionThrown;
 };
-struct ThunkInfo {
-    uint64_t f0[2];
-    void* obj;
-};
 struct MemberFnPtr {
     void (*fn)(void*, Scaleform::GFx::AS3::Value&, const Scaleform::GFx::ASString&);
     int32_t adj;
@@ -75149,7 +75136,6 @@ struct UnboxArgV1 : UnboxBase {
     }
 };
 
-struct ThunkInfo {};
 
 struct ThunkFunc1 {
     static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
@@ -79338,7 +79324,6 @@ struct UnboxArgV2 : UnboxArgV1 {
     }
 };
 
-struct ThunkInfo {};
 
 struct ThunkFunc2 {
     static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
@@ -80125,7 +80110,6 @@ struct UnboxArgV2 : UnboxArgV1 {
         }
     }
 };
-struct ThunkInfo {};
 struct ThunkFunc2 {
     static void Scaleform_GFx_AS3_ThunkFunc2_Func_13_long(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
@@ -80227,7 +80211,6 @@ struct UnboxArgV2 : UnboxArgV1 {
         }
     }
 };
-struct ThunkInfo {};
 struct ThunkFunc2 {
     static void Scaleform_GFx_AS3_ThunkFunc2_Func_14_long(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };

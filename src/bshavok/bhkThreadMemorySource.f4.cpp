@@ -3,16 +3,11 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "BSFixedString.h"
+#include "shared/CriticalSection.h"
+#include "MemoryManager.h"
 
 // @f4 0x141e21b10
 namespace ns_bhkThreadMemorySource_ctor {
-struct CriticalSection {
-  void *debugInfo;
-  long lockCount, recursionCount;
-  void *owner;
-  void *semaphore;
-  size_t spinCount;
-};
 extern "C" __declspec(dllimport) void InitializeCriticalSection(CriticalSection *);
 extern "C" __declspec(dllimport) void *VirtualAlloc(void *, size_t, unsigned long, unsigned long);
 enum { MEM_RESERVE = 0x2000, MEM_COMMIT = 0x1000, PAGE_READWRITE = 4 };
@@ -32,7 +27,6 @@ struct __declspec(novtable) IMemoryStore {
 struct __declspec(novtable) IMemoryHeap : public IMemoryStore {
 };
 
-class MemoryManager;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;

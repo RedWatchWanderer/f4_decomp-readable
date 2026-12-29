@@ -13,6 +13,12 @@
 #include "TESForm.h"
 #include <new>
 #include "shared/BSTIteratorBase.h"
+#include "BSIntrusiveRefCounted.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSTSmallArrayHeapAllocatorCore.h"
+#include "BSTEventSource.h"
+#include "shared/ArrayEqualFunctor.h"
 
 // @f4 0x140a0a030
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -236,16 +242,6 @@ namespace BSContainer
     };
 }
 
-// src: PDB 1.10.155 (member, IncRef and DecRef)
-struct BSIntrusiveRefCounted
-{
-public:
-    unsigned int IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
-
-private:
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155 (Acquire and Release with their parameters)
 template <class T>
@@ -280,60 +276,8 @@ private:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (class template, member, the destructor, the comparison and the dereference)
-template <class T>
-class BSTArrayConstIterator
-{
-    template <class, class> friend class BSTArray;
 
-public:
-    ~BSTArrayConstIterator() {}
 
-    bool operator!=(const BSTArrayConstIterator& aCIt) const { return pCurrent != aCIt.pCurrent; }
-
-protected:
-    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-
-    const T* pCurrent;
-};
-
-// src: PDB 1.10.155 (class template, the dereference and the increment)
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-    template <class, class> friend class BSTArray;
-
-public:
-    ~BSTArrayIterator() {}
-
-    T& operator*() const { return *const_cast<T*>(this->pCurrent); }
-    BSTArrayIterator& operator++()
-    {
-        ++this->pCurrent;
-        return *this;
-    }
-
-protected:
-    BSTArrayIterator(T* apCurrent) : BSTArrayConstIterator<T>(apCurrent) {}
-};
-
-// src: PC_PDB_2019 0x141b11be0 (Deallocate); src: PDB 1.10.155 (members, QAllocSize and QBuffer)
-class BSTSmallArrayHeapAllocatorCore
-{
-public:
-    unsigned int QAllocSize() const { return uiAllocSize; }
-    const void* QBuffer() const { return uiUsingInternalBuffer ? Buffer.InternalA : Buffer.pExternal; }
-    void* QBuffer() { return uiUsingInternalBuffer ? Buffer.InternalA : Buffer.pExternal; }
-
-private:
-    unsigned int uiAllocSize : 31;
-    unsigned int uiUsingInternalBuffer : 1;
-    union
-    {
-        unsigned char InternalA[8];
-        void* pExternal;
-    } Buffer;
-};
 
 // src: PDB 1.10.155 (the buffer union, QAllocSize and QBuffer)
 template <int SIZE>
@@ -535,16 +479,7 @@ enum BSEventNotifyControl {
     BSEventNotifyControl_Stop = 1
 };
 
-template <class Event>
-class BSTEventSource;
 
-// src: RTTI
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const Event& arEvent, BSTEventSource<Event>* apSource) = 0;
-};
 
 // src: RTTI
 struct PlayerActiveEffectChanged {
@@ -582,11 +517,6 @@ public:
     void RemoveFast(uint32_t index, uint32_t count);
 };
 
-// src: PC_PDB_2019 (struct name)
-template <class T, class U>
-struct ArrayEqualFunctor {
-    bool operator()(const T& a, const U& b) const { return a == b; }
-};
 
 // Returns the index of the first element at or after aiStartIndex that the functor matches with arValue, or
 // 0xFFFFFFFF.  src: PC_PDB_2019 0x140a0b360

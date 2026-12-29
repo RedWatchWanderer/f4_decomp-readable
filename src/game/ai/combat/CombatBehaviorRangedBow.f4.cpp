@@ -18,21 +18,18 @@
 #include "shared/BSTScatterTableTraits.h"
 #include "shared/CombatBehaviorContextBase.h"
 #include "shared/CombatStaticBlackboardMemberArray.h"
+#include "BSFixedString.h"
+#include "shared/HandleManager.h"
+#include "NiPointer.h"
+#include "shared/CombatBehaviorStaticBlackboardBase.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/CombatStaticBlackboard.h"
+#include "shared/BGSSaveGameBuffer.h"
 
 // @f4 0x141188770
 namespace ns_CombatBehaviorContextBow_DrawBow {
 class HandleManager;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 // Only the members this function needs. No virtual function of TESForm is called here.
 struct TESFileContainer
@@ -236,7 +233,6 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 {
 };
 
-class BSFixedString;
 class CombatDelegateBase;
 class CombatBehaviorTree;
 class CombatEventSource
@@ -385,7 +381,6 @@ bool CombatBehaviorContextBow::DrawBow()
 
 // @f4 0x141188c90
 namespace ns_CombatBehaviorBowAttack_Enter {
-class HandleManager;
 class CombatBehaviorThread;
 class CombatBehaviorController;
 class CombatState;
@@ -715,14 +710,6 @@ void CombatBehaviorBowAttack::Enter()
 
 // @f4 0x14118a170
 namespace ns_CombatBehaviorContextBow_dtor {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    volatile long refCount;
-};
 
 // A registered member handler: knows the offset of its member inside the owner.
 class MemberHandler
@@ -751,28 +738,7 @@ class CombatProjectileAimController : public NiRefObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        T* current = m_pObject;
-        if (current)
-        {
-            long count = _InterlockedDecrement(&current->refCount);
-            if (count == 0)
-                current->DeleteThis();
-        }
-    }
 
-    T* m_pObject;
-};
-
-struct BGSEquipIndex
-{
-    uint32_t uiIndex;
-};
 
 template <class T>
 class CombatBehaviorContext
@@ -870,22 +836,13 @@ public:
 };
 
 // src: modding community (Buffout 4 PDB)
-class CombatBehaviorContextBase;
 // src: RTTI (class key)
 class CombatBehaviorContextBow;
 
 // src: modding community (Buffout 4 PDB)
-template <class Context, class Base>
-class CombatBehaviorStaticBlackboardBase;
 
 typedef CombatBehaviorStaticBlackboardBase<CombatBehaviorContextBow, CombatBehaviorContextBase> ContextBlackboard;
 
-// A singleton made on first use.  src: modding community (Buffout 4 PDB)
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T* QInstance();
-};
 
 // The singleton holding the context's blackboard layout.  src: modding community (Buffout 4 PDB)
 template <>
@@ -897,15 +854,6 @@ public:
     static CombatStaticBlackboardMemberArray<ContextBlackboard>* QInstance() { return BSTSingletonImplicit_QInstance_CombatBehaviorContextBow(); }
 };
 
-// The blackboard part of a context.  src: modding community (Buffout 4 PDB)
-template <class Blackboard>
-class CombatStaticBlackboard {
-public:
-    CombatStaticBlackboard() { CombatStaticBlackboard_ctor_CombatBehaviorContextBow(); }
-
-    // CombatStaticBlackboard<...Bow...>::CombatStaticBlackboard(void)  // src: modding community (Buffout 4 PDB)
-    CombatStaticBlackboard* CombatStaticBlackboard_ctor_CombatBehaviorContextBow();
-};
 
 // The context CombatBehaviorContextBow behaviors run in.  src: RTTI (name); layout src: reasoned (16 bytes)
 class CombatBehaviorContextBow : public CombatStaticBlackboard<ContextBlackboard> {
@@ -974,14 +922,7 @@ public:
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class CombatBehaviorTreeNode;
 
-template <class DerivedT, class BaseT>
-class CombatBehaviorStaticBlackboardBase {};
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 template <class T>
 class CombatStaticBlackboard {
@@ -990,7 +931,6 @@ public:
     void LoadGame(BGSLoadGameBuffer* apBuffer);
 };
 
-class BGSSaveGameBuffer;
 class CombatObjectSaveLoadManager;
 class CombatObjectSharedSaveLoadManager;
 

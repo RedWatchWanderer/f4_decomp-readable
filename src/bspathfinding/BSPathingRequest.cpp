@@ -19,6 +19,18 @@
 #include "shared/Factory.h"
 #include "shared/FactoryCreator.h"
 #include "shared/StaticObject.h"
+#include "shared/BSPathingRequest.h"
+#include "MemoryManager.h"
+#include "shared/BSTDerivedCreator.h"
+#include "shared/BSPathingLockData.h"
+#include "BSFixedString.h"
+#include "shared/BSPathingStreamRead.h"
+#include "BSPathingLocation.h"
+#include "shared/BSPathingSearchParameters.h"
+#include "shared/BSPathingActorAttributes.h"
+#include "shared/RefObject.h"
+#include "shared/IPathBuilderTracker.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1424c1f50
 namespace ns_BSPathingRequest_ctor {
@@ -66,7 +78,6 @@ public:
 };
 
 class AvoidNodeArray;
-class BSPathingLockData;
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {
 public:
@@ -505,8 +516,6 @@ void BSPathingRequest::CopyTo(BSPathingRequest *apDest) const {
 
 // @f4 0x1424c2480
 namespace ns_BSPathingRequest_Write {
-class BSFixedString;
-class BSPathingStreamRead;
 class BSPathingStreamWrite {
 public:
     virtual bool WriteFixedString(const BSFixedString&) = 0;
@@ -522,9 +531,6 @@ public:
     virtual bool WriteBool(bool) = 0;
 };
 
-struct BSIntrusiveRefCounted {
-    uint32_t refCount;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
@@ -554,15 +560,6 @@ class BSTSmallArrayHeapAllocator {
 
 class BSNavmeshInfo;
 class BSPathingCell;
-class BSPathingLocation {
-    NiPoint3 position;
-    const BSNavmeshInfo* navmeshInfo;
-    const BSTArray<const BSNavmeshInfo*>* navmeshInfos;
-    BSTSmartPointer<BSPathingCell> cell;
-    uint16_t triangleIndex;
-    uint8_t flags;
-    uint8_t userData;
-};
 
 class BSPathingStart {
 public:
@@ -608,7 +605,6 @@ private:
     uint16_t flags;
 };
 
-class BSPathingLockData;
 class BSPathingActorAttributes {
 public:
     void Write(BSPathingStreamWrite& stream) const;
@@ -725,13 +721,7 @@ struct BSPathingRestrictions {
     unsigned char data[0x18];
 };
 
-struct BSPathingSearchParameters {
-    unsigned char data[0x10];
-};
 
-struct BSPathingActorAttributes {
-    unsigned char data[0x20];
-};
 
 struct MovementActorAvoidanceParameters {
     unsigned char data[0x20];
@@ -956,14 +946,6 @@ void BSPathingRequest_PrintDebugText(int64_t argument1,int64_t *argument2)
 
 // @f4 0x1424c29d0
 namespace ns_BSPathingRequest_GetSmoothingParameters {
-// Intrusively counted object (NiRefObject): deleted through its virtual destructor on the last release.
-class RefObject
-{
-public:
-    virtual ~RefObject();
-
-    volatile long refCount;  // 0x08
-};
 
 // Counted pointer (NiPointer): assignment takes the new reference before dropping the old one.
 struct RefPointer
@@ -1018,12 +1000,6 @@ void BSPathingRequest_GetSmoothingParameters(StateSource* source, SourceState* s
 
 // @f4 0x1424c2a60
 namespace ns_BSPathingRequest_GetPathBuilderTracker {
-// src: PC_PDB_2019 0x1424c2a60
-class IPathBuilderTracker
-{
-public:
-    virtual ~IPathBuilderTracker();
-};
 
 class NullPathBuilderTracker : public IPathBuilderTracker, public BSTSingletonImplicit<NullPathBuilderTracker>
 {
@@ -1045,10 +1021,8 @@ IPathBuilderTracker& BSPathingRequest::GetPathBuilderTracker() const
 
 // @f4 0x1424c2a70
 namespace ns_BSPathingRequest_IsValid {
-class BSTArrayHeapAllocator;
 
 class BSNavmeshInfo;
-template <class T, class Allocator> class BSTArray;
 
 // src: PC_PDB_2019 (BSPathingLocation, 0x30 bytes; the shared layout with its GetCell)
 class BSPathingLocation
@@ -1373,7 +1347,6 @@ bool BSTScatterTableKernel_GetAt_BSPathingRequest(TableHeader* table, TableEntry
 
 // @f4 0x1424c2fd0
 namespace ns_AutoRegisterCreator_ctor_BSPathingRequest_BSTSmartPointerPathingFactoryManager {
-class BSPathingRequest;
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
 
@@ -1767,7 +1740,6 @@ TargetObject* BSPathingStart_operator_assign(TargetObject* self, TargetObject* s
 
 // @f4 0x1424c3620
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BSPathingRequest_BSTSmartPointerPathingFactoryManager {
-class BSPathingRequest;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1801,7 +1773,6 @@ IBSTCreator<BSPathingRequest>* AutoRegisterCreator_BSPathingRequest_ScalarDeleti
 
 // @f4 0x1424c3670
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSPathingRequest_BSTSmartPointerPathingFactoryManager {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1817,7 +1788,6 @@ inline void GameHeapFree(void* memory)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
 }
 
-class BSPathingRequest;
 
 // Interface for objects that create instances of T.
 template <class T>
@@ -1850,13 +1820,11 @@ PathingRequestFactory* PathingRequestFactory::AutoRegisterFactory_scalar_deletin
 // @f4 0x1424c36c0
 namespace ns_AutoRegisterPathing_scalar_deleting_dtor_BSPathingRequest {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class BSPathingRequest;
 
 // src: RTTI (IBSTCreator<BSPathingRequest>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1883,7 +1851,6 @@ void* IBSTCreator<BSPathingRequest>::AutoRegisterPathing_scalar_deleting_dtor_BS
 
 // @f4 0x1424c3710
 namespace ns_BSTDerivedCreator_BSPathingRequest_BSPathingRequest_scalar_deleting_dtor {
-class BSPathingRequest;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -2172,19 +2139,13 @@ void* CreateByName(const BSFixedString& name)
 
 // @f4 0x1424c3a80
 namespace ns_BSTDerivedCreator_BSPathingRequest_BSPathingRequest_Create {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-class BSPathingRequest;
 
-template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 BSPathingRequest* BSPathingRequest_ctor(void* memory);  // BSPathingRequest's constructor; returns the new object
@@ -2211,10 +2172,6 @@ namespace ns_BSTDerivedCreator_BSPathingRequest_BSPathingRequest_Destroy {
 
 #ifndef BSPathingRequest_DESTRUCTOR_DECLARED
 #define BSPathingRequest_DESTRUCTOR_DECLARED
-class BSPathingRequest {
-public:
-    virtual ~BSPathingRequest();
-};
 #endif
 
 void BSTDerivedCreator_BSPathingRequest_BSPathingRequest_Destroy(void*, BSPathingRequest* product)

@@ -17,13 +17,20 @@
 #include "BSIntrusiveRefCounted.h"
 #include <new>
 #include "shared/IPathBuilder.h"
+#include "shared/IPathBuilderTracker.h"
+#include "shared/BSPathingSearchParameters.h"
+#include "shared/BSPathingStreamRead.h"
+#include "shared/MovementMessage.h"
+#include "shared/BSPathingActorAttributes.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/BSPathingSolution.h"
+#include "shared/BSTScatterTableScrapAllocator.h"
 
 // @f4 0x142520750
 namespace ns_BSPathBuilder_BuildPath {
 class BSNavmesh;
 class BSNavmeshInfo;
 class BSPathingCell;
-class NiPoint3;
 struct FindTriangleForLocationFilter;
 
 class BSPathingLocation {
@@ -126,11 +133,6 @@ public:
 
 class NullPathBuilderTracker : public IPathBuilderTracker {};
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 void IPathBuilderTracker_Error(IPathBuilderTracker*, const char*, ...);
 
@@ -483,24 +485,12 @@ class BSPathingSolution : public BSIntrusiveRefCounted
     bool bRequestGoalUnused;
 };
 
-// src: PC_PDB_2019 IPathBuilderTracker
-class IPathBuilderTracker
-{
-  public:
-    virtual ~IPathBuilderTracker();
-    void Error(const char* apFormatString, ...);
-};
 
 // src: PC_PDB_2019 NullPathBuilderTracker
 class NullPathBuilderTracker : public IPathBuilderTracker
 {
 };
 
-// src: PC_PDB_2019 BSTSingletonImplicit
-template <class T> struct BSTSingletonImplicit
-{
-    static T& QInstance();
-};
 
 // src: PC_PDB_2019 BSPathingStart
 class BSPathingStart
@@ -529,14 +519,6 @@ class BSPathingRestrictions
     void* pRestrictions[3];
 };
 
-// src: PC_PDB_2019 BSPathingSearchParameters
-class BSPathingSearchParameters
-{
-  public:
-    float fMaxDistance;
-    float fMaxCost;
-    void* pParameters;
-};
 
 // src: PC_PDB_2019 BSPathingActorAttributes
 class BSPathingActorAttributes
@@ -712,7 +694,6 @@ class BSNavmeshInfo;
 class BSPathingCell;
 class BSPathingDoor;
 class BSPathingSpace;
-class BSPathingStreamRead;
 class BSPathingStreamWrite;
 class BSPathingNumericIDVisitor;
 class BSTArrayHeapAllocator;
@@ -997,7 +978,6 @@ namespace ns_BSPathBuilder_AddNodesFromNavMesh {
 
 class BSNavmesh;
 class BSNavmeshInfo;
-class MovementMessage;
 
 template <class T, template<class> class RefManager = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {
 public:
@@ -1428,7 +1408,6 @@ namespace ns_BSPathBuilder_BuildPathToValidNavMeshTriangle {
 
 class BSNavmeshInfo;
 class BSPathingCell;
-class MovementMessage;
 template <class T, class Allocator> class BSTArray;
 
 struct BSIntrusiveRefCounted
@@ -1558,22 +1537,7 @@ public:
     unsigned __int64 uiUnknown00, uiUnknown08, uiUnknown10;   // meaning unknown
 };
 
-class BSPathingSearchParameters
-{
-public:
-    unsigned __int64 uiUnknown00, uiUnknown08;   // meaning unknown
-};
 
-class BSPathingActorAttributes
-{
-public:
-    float fRadius;                    // 0x00  src: reasoned
-    float fHeight;                    // 0x04  src: reasoned
-    float fFloatHeight;               // 0x08  src: reasoned
-    void* pUnknown10;                 // 0x10  meaning unknown
-    unsigned int uiData;              // 0x18  src: reasoned
-    unsigned char ucTraversalFlags;   // 0x1c  src: reasoned
-};
 
 class BSPathingRequest : public BSIntrusiveRefCounted
 {
@@ -2081,9 +2045,7 @@ struct TriangleFilters : FilterStorage, BSTArrayBase {
         }
     }
 };
-class BSPathingRequest;
 struct RequestPtr { BSPathingRequest* request; void CreateFilters(TriangleFilters&) const; };
-class BSPathingSolution;
 class BSPathing { public:
     struct CheckLineOfSightFilter { virtual ~CheckLineOfSightFilter() {} };
     bool BuildStraightPath(BSPathingLocation&, BSPathingLocation&, const BSPathingRequest&, CheckLineOfSightFilter&, BSPathingSolution*) const;
@@ -2190,10 +2152,6 @@ struct BSTScatterTableEntry : Storage<K, V>
 
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
 
-template <class Entry> struct BSTScatterTableScrapAllocator
-{
-    ScrapHeap* pScrapHeap;
-};
 
 template <class K, class V, template <class, class> class Storage, class Hash, class Alloc, unsigned N>
 struct BSTScatterTableTraits

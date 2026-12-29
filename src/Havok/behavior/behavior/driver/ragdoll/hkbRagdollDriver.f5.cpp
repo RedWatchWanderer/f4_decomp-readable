@@ -2,6 +2,9 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkbProjectData.h"
+#include "shared/hkbSpatialQueryInterface.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
 
 // @f4 0x1416fde80
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -25,16 +28,13 @@ class hkbNode;
 class hkbNodeInternalStateInfo;
 class hkbPhysicsInterface;
 class hkbProjectAssetManager;
-class hkbProjectData;
 class hkbRagdollController : public hkReferencedObject {};
 class hkbRagdollInterface;
 class hkbSharedEventQueue;
-class hkbSpatialQueryInterface;
 class hkbSymbolIdMap;
 class hkbSyncVariableSetup;
 class hkbWorld;
 class hkbAttachmentManager;
-class hkbGeneratorPartitionInfo;
 class hkaMirroredSkeleton;
 class hkCriticalSection;
 class hkLocalFrame;

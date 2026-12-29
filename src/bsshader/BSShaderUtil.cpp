@@ -24,6 +24,14 @@
 #include "shared/NiTObjectArray.h"
 #include "shared/TraversalChildren.h"
 #include "shared/TraversalNode.h"
+#include "NiPointer.h"
+#include "shared/NiColorA.h"
+#include "NiAVObject.h"
+#include "NiPoint4.h"
+#include "NiObjectNET.h"
+#include "shared/NiFrustum.h"
+#include "NiPoint3A.h"
+#include "NiExtraData.h"
 
 // @f4 0x14281a880
 namespace ns_BSShaderUtil_SetMaterialAlpha {
@@ -105,11 +113,6 @@ extern "C" int BSShaderUtil_KillSDM()
 
 // @f4 0x14281aaa0
 namespace ns_BSShaderUtil_SetShadowFlags {
-struct NiAVObject
-{
-    uint8_t pad00[0x108];
-    uint64_t m_uFlags;
-};
 
 struct ShadowFlagResult
 {
@@ -171,11 +174,6 @@ class NiExtraDataContainer;
 class NiCollisionObject;
 
 
-class __declspec(align(16)) NiPoint4
-{
-public:
-    float x, y, z, w;
-};
 
 
 
@@ -198,51 +196,10 @@ public:
 };
 
 
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    NiTimeController* pControllers;
-    NiExtraDataContainer* pExtraData;
-};
 
 
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiCollisionObject* m_spCollisionObject;
-    unsigned __int64 m_uFlags;
-    unsigned __int64 uiUserData;
-    float fFadeAmount;
-    unsigned char eMultType;
-    unsigned char cMeshLODFadingLevel;
-    unsigned char ucCurrentMeshLODLevel;
-    unsigned char ucPreviousMeshLODLevel;
-};
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-    T* pBase;
-    unsigned short usMaxSize;
-    unsigned short usSize;
-    unsigned short usUnknown14; // meaning unknown
-    unsigned short usUnknown16; // meaning unknown
-};
 
 class NiNode : public NiAVObject
 {
@@ -258,17 +215,6 @@ class NiCamera : public NiAVObject
 
 class NiVisibleArray;
 
-class NiFrustum
-{
-public:
-    float fUnknown00; // meaning unknown
-    float fUnknown04; // meaning unknown
-    float fUnknown08; // meaning unknown
-    float fUnknown0C; // meaning unknown
-    float fUnknown10; // meaning unknown
-    float fUnknown14; // meaning unknown
-    bool bUnknown18; // meaning unknown
-};
 
 class NiCullingProcess
 {
@@ -315,9 +261,6 @@ public:
     NiFrustumPlanes kCachedPlanes;
 };
 
-class __declspec(align(16)) NiPoint3A : public NiPoint3
-{
-};
 
 class BSOcclusionBox : public BSOcclusionShape
 {
@@ -449,10 +392,6 @@ bool BSShaderUtil::GetMultiBoundVisibleAgainstActiveOccluders(const NiPoint3& ak
 
 // @f4 0x14281acb0
 namespace ns_BSShaderUtil_GetMultiBoundDebugColor {
-class NiColorA {
-public:
-    float r, g, b, a;
-};
 
 struct NiFrustumPlanes {
     char data[112];
@@ -1169,7 +1108,6 @@ struct NiColorA {
     NiColorA() : r(0), g(0), b(0), a(0) {}
 };
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
@@ -1373,12 +1311,7 @@ struct NiPoint3 {
     }
 };
 
-struct NiColorA {
-    float r, g, b, a;
-    NiColorA() : r(0), g(0), b(0), a(0) {}
-};
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
@@ -1505,12 +1438,7 @@ struct NiPoint3 {
   }
 };
 
-struct NiColorA {
-  float r, g, b, a;
-  NiColorA() : r(0), g(0), b(0), a(0) {}
-};
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *, int *);
@@ -4030,7 +3958,6 @@ class NiNode;
 class BSGeometry;
 class NiCollisionObject;
 class NiTimeController;
-class NiExtraData;
 class NiSwitchNode;
 class BSFadeNode;
 class BSMultiBoundNode;
@@ -4311,12 +4238,6 @@ class NiTimeController;
 class NiExtraDataContainer;
 class NiCollisionObject;
 
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 
 
@@ -5305,13 +5226,6 @@ extern unsigned char BSGrassShaderProperty_ms_RTTI[];  // BSGrassShaderProperty:
 
 void BSShaderProperty_SetFlag(void* apProperty, int aFlag, bool aEnable);  // BSShaderProperty::SetFlag  // src: PDB 1.10.155
 
-struct NiColorA
-{
-    float r;  // 0
-    float g;  // 4
-    float b;  // 8
-    float a;  // c
-};
 
 struct BSShaderPropertyLike
 {
@@ -5400,14 +5314,6 @@ int DoSetProjectedUVData_operator_call(DoSetProjectedUVData* apThis, NiUpdateDat
 
 // @f4 0x142824640
 namespace ns_DoSetProjectedUVParams_operator_call {
-// src: modding community (NiColorA)
-struct NiColorA
-{
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 // src: modding community (NiRTTI)
 struct NiRTTI

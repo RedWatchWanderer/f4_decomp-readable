@@ -2,16 +2,11 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hknpThreadSafetyCheck.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141a6bd10
 namespace ns_hkbnpCharacterController_isInWorld {
-// src: PC_PDB_2019 (hknpThreadSafetyCheck: read access is taken around every body lookup)
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 // Holds read access to a physics world for its scope (as in the verified calcAerodynamics 0x141f957f0).
 class hknpReadAccessScope
@@ -26,10 +21,6 @@ private:
 
 struct hknpBodyIdBaseDiscriminant;
 
-// The handle of a physics body (0x7FFFFFFF is the invalid id).
-struct hknpBodyId : public hkHandle<hkUint32, 0x7FFFFFFF, hknpBodyIdBaseDiscriminant>
-{
-};
 
 // One physics body (0x90 bytes); only the members used here.
 struct hknpBody

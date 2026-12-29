@@ -8,6 +8,9 @@
 #include "NiPoint3.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "NiRefObject.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // A filler virtual named by its slot number: the slots the function does not use, so the called slots sit at the game's positions.
 #define VSLOT(n) virtual void VirtualSlot##n();
@@ -142,10 +145,6 @@ public:
     TPtrObject* m_pObject;
 };
 
-// src: PDB 1.10.155 (the scatter table traits arguments of the cloning maps: empty)
-struct BSTScatterTableDefaultKVStorage
-{
-};
 
 // src: PDB 1.10.155 (the scatter table traits arguments of the cloning maps: empty)
 template <class TMapKey>
@@ -153,17 +152,7 @@ struct BSTScatterTableDefaultHashPolicy
 {
 };
 
-// src: PDB 1.10.155 (the scatter table traits arguments of the cloning maps: empty)
-template <class TMapKey, class TMapValue, class TMapStorage>
-struct BSTScatterTableEntry
-{
-};
 
-// src: PDB 1.10.155 (the scatter table traits arguments of the cloning maps: empty)
-template <class TMapEntry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 // src: PDB 1.10.155 (the scatter table traits arguments of the cloning maps: empty)
 template <class TMapKey, class TMapValue, class TMapStorage, class TMapHashPolicy, class TMapAllocator, int TiTableSize>

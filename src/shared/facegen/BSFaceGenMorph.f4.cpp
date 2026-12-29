@@ -3,11 +3,11 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <emmintrin.h>
+#include "BSFixedString.h"
+#include "NiExtraData.h"
 
 // @f4 0x140682290
 namespace ns_BSFaceGenMorph_ApplyMorphs {
-class BSFixedString;
-class NiExtraData;
 
 class NiObjectNET
 {
@@ -197,8 +197,6 @@ void ApplyMorphs(unsigned int morphCount, FffTriMorphS** morphs, WrinkleWeightDa
 
 // @f4 0x140682580
 namespace ns_BSFaceGenMorph_ApplyMorphsToBase {
-class BSFixedString;
-class NiPoint3;
 class NiExtraData {};
 class NiObjectNET {
 public:

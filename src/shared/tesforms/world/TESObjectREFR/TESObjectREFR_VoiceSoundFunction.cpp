@@ -1,4 +1,10 @@
 #include "BSReadWriteLock.h"
+#include "shared/BSAudio.h"
+#include "shared/BSAudioManager.h"
+#include "shared/BSISoundCategory.h"
+#include "shared/BSISoundDescriptor.h"
+#include "shared/BSISoundOutputModel.h"
+#include "NiAVObject.h"
 extern const char str_sound[];
 #include "Setting.h"
 extern SettingT<GameSettingCollection> fSubtitleSpeechDelay;
@@ -11,19 +17,13 @@ class BGSDefaultObjectManager;
 class BGSScene;
 class BGSSoundDescriptorForm;
 class BGSSoundOutput;
-class BSAudio;
-class BSAudioManager;
 class BSFixedStringCS;
-class BSISoundCategory;
-class BSISoundDescriptor;
-class BSISoundOutputModel;
 class BSSoundHandle;
 class BaseExtraList;
 class DialogueItem;
 class DialogueResponse;
 class ExtraDataList;
 class ExtraSayToTopicInfo;
-class NiAVObject;
 class SubtitleManager;
 class TESObjectREFR;
 class TESTopic;
@@ -74,18 +74,6 @@ extern void SubtitleManager_ShowSubtitle(SubtitleManager *self, class TESObjectR
                           class TESTopicInfo *apTopicInfo,
                           bool aSpokenToPlayer);
 class BSFixedStringCS : public BSFixedString {};
-class BSISoundDescriptor {
-public:
-  virtual ~BSISoundDescriptor();
-};
-class BSISoundOutputModel {
-public:
-  virtual ~BSISoundOutputModel();
-};
-class BSISoundCategory {
-public:
-  virtual ~BSISoundCategory();
-};
 class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor {};
 class BGSSoundOutput : public TESForm, public BSISoundOutputModel {
 public:
@@ -136,8 +124,6 @@ public:
   bool bAssumeSuccess;
   unsigned char eState;
 };
-class BSAudioManager {};
-class BSAudio : public BSAudioManager {};
 class DialogueItem {
 public:
   bool FirstResponse();

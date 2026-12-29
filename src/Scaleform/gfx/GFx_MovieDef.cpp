@@ -13,6 +13,12 @@
 #include "shared/MemoryHeap.h"
 #include "shared/ObjectSlot.h"
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
+#include "shared/TableType.h"
+#include "shared/HandleManager.h"
+#include "MemoryManager.h"
+#include "shared/RefCounted.h"
+#include "shared/RefObject.h"
+#include "shared/Resource.h"
 
 // @f4 0x1421ed1e0
 namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDefImpl_BindTaskData_ctor {
@@ -2332,11 +2338,6 @@ struct NoCaseKey
 
 uint64_t Scaleform_String_BernsteinHashFunctionCIS(const void* pdata, uint64_t size, uint64_t seed);
 
-struct TableType
-{
-    uint64_t EntryCount;
-    uint64_t SizeMask;
-};
 
 struct HashSet
 {
@@ -2394,11 +2395,6 @@ struct NoCaseKey
 
 uint64_t Scaleform_String_BernsteinHashFunctionCIS(const void* pdata, uint64_t size, uint64_t seed);
 
-struct TableType
-{
-    uint64_t EntryCount;
-    uint64_t SizeMask;
-};
 
 struct HashSet
 {
@@ -2456,11 +2452,6 @@ struct NoCaseKey
 
 uint64_t Scaleform_String_BernsteinHashFunctionCIS(const void* pdata, uint64_t size, uint64_t seed);
 
-struct TableType
-{
-    uint64_t EntryCount;
-    uint64_t SizeMask;
-};
 
 struct HashSet
 {
@@ -6100,23 +6091,6 @@ struct LocalSceneInfo;
 
 void Scaleform_ConstructorMov_DestructArray_SceneInfo(LocalSceneInfo* data, size_t count);   // ConstructorMov<SceneInfo>::DestructArray
 
-class MemoryHeap
-{
-public:
-    virtual void v00();
-    virtual void v08();
-    virtual void v10();
-    virtual void v18();
-    virtual void v20();
-    virtual void v28();
-    virtual void v30();
-    virtual void v38();
-    virtual void v40();
-    virtual void v48();
-    virtual void v50();
-    virtual void v58();
-    virtual void Free(void* p);
-};
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Scaleform's global heap
 
@@ -6159,16 +6133,6 @@ void ScenesPtr::Scaleform_AutoPtr_dtor_MovieDataDef()
 
 // @f4 0x1421f2d90
 namespace ns_Scaleform_HashSet_dtor_uint_FixedSizeHash {
-// src: PC_PDB_2019 0x1421f2d90
-// Scaleform HashSet destructor: frees every used entry (NextInChain -2 = empty), then the table through the global heap.
-class MemoryHeap
-{
-public:
-    virtual void V0(); virtual void V1(); virtual void V2(); virtual void V3();
-    virtual void V4(); virtual void V5(); virtual void V6(); virtual void V7();
-    virtual void V8(); virtual void V9(); virtual void V10(); virtual void V11();
-    virtual void Free(void* p); // slot 12
-};
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap; // Scaleform::Memory::pGlobalHeap
 
 struct Entry
@@ -6179,11 +6143,6 @@ struct Entry
     void Free() { NextInChain = -2; }
 };
 
-struct TableType
-{
-    unsigned __int64 EntryCount;
-    unsigned __int64 SizeMask;
-};
 
 struct LocalHashSet
 {
@@ -6382,7 +6341,6 @@ struct Table {
     Slot slots[1];
 };
 
-class HandleManager;
 
 extern LocalMemoryManager* Scaleform_Memory_pGlobalHeap;
 
@@ -6849,14 +6807,9 @@ public:
     virtual void unk60(void* block);
 };
 
-class HandleManager;
 
 extern LocalMemoryManager* Scaleform_Memory_pGlobalHeap;
 
-struct RefCounted {
-    void* vtable;
-    long refCount;
-};
 
 struct Slot {
     int64_t key;
@@ -6904,7 +6857,6 @@ void Scaleform_HashSetBase_dtor_StringLH_HashNode_ResourceHandle(Table** self)
 namespace ns_Scaleform_HashSetBase_dtor_String_NoCaseHashFunctor_AllocatorGH_HashsetCachedEntry {
 struct LocalMemoryManager;
 
-class HandleManager;
 
 class MemoryManager {
 public:
@@ -6925,10 +6877,6 @@ public:
 
 extern LocalMemoryManager* Scaleform_Memory_pGlobalHeap;
 
-struct RefObject {
-    uint64_t unk00;
-    long refCount;
-};
 
 struct Slot {
     int64_t key;
@@ -7667,16 +7615,6 @@ void Scaleform_GFx_MovieDataDef_SceneInfo_dtor(Owner* owner)
 
 // @f4 0x1421f40e0
 namespace ns_Scaleform_GFx_TempBindData_dtor {
-// src: PC_PDB_2019 0x1421f40e0
-// Scaleform HashSet destructor: frees every used entry (NextInChain -2 = empty), then the table through the global heap.
-class MemoryHeap
-{
-public:
-    virtual void V0(); virtual void V1(); virtual void V2(); virtual void V3();
-    virtual void V4(); virtual void V5(); virtual void V6(); virtual void V7();
-    virtual void V8(); virtual void V9(); virtual void V10(); virtual void V11();
-    virtual void Free(void* p); // slot 12
-};
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap; // Scaleform::Memory::pGlobalHeap
 
 struct Entry
@@ -7687,11 +7625,6 @@ struct Entry
     void Free() { NextInChain = -2; }
 };
 
-struct TableType
-{
-    unsigned __int64 EntryCount;
-    unsigned __int64 SizeMask;
-};
 
 struct LocalHashSet
 {
@@ -8232,11 +8165,6 @@ namespace Scaleform
 
 // @f4 0x1421f46d0
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ImagePacker_operator_assign_GFx_MovieDef_2 {
-struct RefCounted
-{
-    uint8_t unknown000[8];
-    int32_t refCount;
-};
 
 struct Holder
 {
@@ -9556,15 +9484,8 @@ void* Scaleform_GFx_FontDataUseNode_scalar_deleting_dtor(Object* apArg1, int apA
 
 // @f4 0x1421f5ba0
 namespace ns_Scaleform_GFx_GFxMovieDataDefFileKeyData_scalar_deleting_dtor {
-struct MemoryManager;
 struct Object;
 
-struct RefCounted
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t refCount;
-};
 
 struct LocalObject
 {
@@ -9774,7 +9695,6 @@ namespace ns_Scaleform_GFx_ImportData_scalar_deleting_dtor {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 struct ImportData;
 struct StringDataDesc;
-struct MemoryHeap;
 
 struct ImportData
 {
@@ -9788,22 +9708,6 @@ struct StringDataDesc
     long RefCount; // +0x8
 };
 
-struct MemoryHeap
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void* Free(StringDataDesc*);
-};
 
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -9896,23 +9800,6 @@ extern void* Scaleform_Memory_pGlobalHeap;
 // Scaleform::RefCountImplCore::~RefCountImplCore (PDB 1.10.155)
 void Scaleform_RefCountImplCore_dtor(void* object);
 
-// Stand-in for the game's heap interface; the slot this unit calls is 0x60 (Free).
-class MemoryHeap {
-public:
-    virtual void*  Alloc(size_t size, size_t align) = 0;
-    virtual void*  Realloc(void* oldPtr, size_t size) = 0;
-    virtual size_t GetUsableSize(void* ptr) = 0;
-    virtual size_t GetTotalFootprint() = 0;
-    virtual size_t GetUsedSpace() = 0;
-    virtual size_t GetTotalSize() = 0;
-    virtual size_t GetTotalAllocated() = 0;
-    virtual void*  GetBase() = 0;
-    virtual void   ReportMemory(void* reportType) = 0;
-    virtual void   GetHeapStats(void* stats) = 0;
-    virtual void   SetHeapLimit(size_t limit) = 0;
-    virtual void   WalkHeap(void* visitor) = 0;
-    virtual void   Free(void* ptr) = 0;         // +0x60
-};
 
 inline MemoryHeap* GetGlobalHeap()
 {
@@ -10770,7 +10657,6 @@ void Scaleform_GFx_GFxMovieDefImplKeyInterface_AddRef(void* apArg1, void* apArg2
 
 // @f4 0x1421f6470
 namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_AddResource {
-struct Resource;
 
 struct ResourceId
 {
@@ -11297,7 +11183,6 @@ struct Table {
     Slot slots[1];
 };
 
-class HandleManager;
 extern LocalMemoryManager* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_GFx_Resource_Release(void* object);
@@ -12430,13 +12315,6 @@ void Scaleform_ConstructorMov_Scaleform_GFx_TimelineDef_Frame_Destruct() {
 
 // @f4 0x1421f85e0
 namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_MovieDataDef_SceneInfo_Destruct {
-// src: PC_PDB_2019 0x1421f85e0
-class MemoryHeap {
-public:
-  virtual void VS0(); virtual void VS1(); virtual void VS2(); virtual void VS3(); virtual void VS4(); virtual void VS5();
-  virtual void VS6(); virtual void VS7(); virtual void VS8(); virtual void VS9(); virtual void VS10(); virtual void VS11();
-  virtual void Free(void* p);
-};
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_ArrayDataBase_dtor_FrameLabelInfo(void* arr);
 struct StrData { __int64 Size; long RefCount; };
@@ -13343,7 +13221,6 @@ void Scaleform_HashsetCachedNodeEntry_Free_StringLH(Object* apArg1)
 
 // @f4 0x1421f9220
 namespace ns_Scaleform_HashsetCachedNodeEntry_Free_String_bool {
-struct MemoryManager;
 
 struct MemoryManagerVtbl;
 

@@ -17,6 +17,13 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "NiAVObject.h"
+#include "TESObjectREFR.h"
+#include "BSPointerHandle.h"
+#include "hknpCollisionTypes.h"
+#include "NiExtraData.h"
+#include "shared/NiTObjectArray.h"
+#include "NiObjectNET.h"
 
 // @f4 0x1404872b0
 namespace ns_TESObjectREFR_Sync_lambda_3917b636_operator_call {
@@ -263,7 +270,6 @@ void Owner::TESObjectREFRSync_Add_BSPointerHandle(void* handle, Named* named)
 
 // @f4 0x140487410
 namespace ns_TESObjectREFRSync_Add_NiTransform {
-class NiAVObject;
 
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
 class BSUntypedPointerHandle {
@@ -611,18 +617,14 @@ void TESObjectREFRSync_REFRSyncController_CopyMembers(void* a, void* b, void* c)
 
 // @f4 0x140487c40
 namespace ns_TESObjectREFRSync_REFRSyncController_Add {
-class TESObjectREFR;
 template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
 public:
   BSUntypedPointerHandle(const BSUntypedPointerHandle &rhs) throw()
       : iBits(rhs.iBits) {}
   unsigned iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, hknpBodyIdBaseDiscriminant> {
-};
 class bhkNPCollisionObject {
 public:
   hknpBodyId GetBodyId() const throw();
@@ -851,7 +853,6 @@ namespace ns_BSVisit_TraverseScenegraphAVObjects_BSVisitControl {
 class NiAVObject;
 class NiNode;
 class NiTimeController;
-class NiExtraData;
 class NiCollisionObject;
 struct NiRTTI;
 
@@ -898,19 +899,6 @@ public:
     uint8_t ucPreviousMeshLODLevel;
 };
 
-// src: RTTI for the child array type, Gamebryo array layout
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-
-    T* m_pBase;
-    uint16_t m_usMaxSize;
-    uint16_t m_usSize;
-    uint16_t m_usEffectiveSize;
-    uint16_t m_usGrowBy;
-};
 
 class NiNode : public NiAVObject
 {
@@ -1005,7 +993,6 @@ namespace ns_TESObjectREFRSync_REFRSyncController_ctor_BSPointerHandle {
 // TESObjectREFRSync::REFRSyncController::REFRSyncController: keeps the source and target handles,
 // the counted source objects and the offset transform, then attaches to the target object.
 
-struct NiObjectNET;
 struct NiTimeControllerBase;
 
 // NiTimeController::NiTimeController

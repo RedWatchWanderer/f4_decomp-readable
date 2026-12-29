@@ -12,6 +12,7 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include <float.h>
+#include "shared/HandleManager.h"
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 // Q14: The by-value actor handles have nontrivial copies at these call sites.
@@ -39,7 +40,6 @@ public:
     BSSpinLock lock;
 };
 
-class HandleManager;
 template<class T, class Manager> class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(ActorHandle&, NiPointer<T>&);

@@ -7,10 +7,10 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include <new>
+#include "Actor.h"
 
 // @f4 0x14015bdb0
 namespace ns_TESLeveledList_CalculateCurrentFormList {
-class Actor;
 class TESGlobal;
 class TESBoundObject;
 class BGSKeyword;
@@ -377,7 +377,6 @@ private:
 };
 
 class TESBoundObject;
-class TESForm;
 class TESGlobal;
 class BGSKeyword;
 class ContainerItemExtra;

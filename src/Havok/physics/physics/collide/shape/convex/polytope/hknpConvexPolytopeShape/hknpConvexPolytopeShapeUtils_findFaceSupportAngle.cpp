@@ -4,15 +4,8 @@
 #define hkSse_floatOne hkMath_hkSse_floatOne
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
 
-class hknpConvexPolytopeShape {
-public:
-    struct Face {
-        hkUint16 m_firstIndex;
-        hkUint8 m_numIndices;
-        hkUint8 m_minHalfAngle;
-    };
-};
 
 extern const __m128 linearLimit_hknpConvexPolytopeShape;
 extern const __m128 coeff4_hknpConvexPolytopeShape;

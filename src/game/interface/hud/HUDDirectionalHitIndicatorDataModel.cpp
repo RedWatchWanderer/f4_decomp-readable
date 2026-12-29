@@ -15,6 +15,10 @@
 #include "shared/ManagedObject.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "BSTEventSource.h"
+#include "Actor.h"
+#include "MemoryManager.h"
+#include "shared/BSTValueRequestEvent.h"
 
 // @f4 0x140a26c50
 namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_3917b636_operator_call {
@@ -140,7 +144,6 @@ uint32_t HUDDirectionalHitIndicatorDataModel_ProcessEvent(CollectionAt58* object
 // @f4 0x140a276b0
 namespace ns_HUDDirectionalHitIndicatorDataModel_ProcessEvent_TESHitEvent {
 class Actor;
-class NiPoint3;
 
 class NiCamera {
 public:
@@ -207,7 +210,6 @@ private:
     }
 };
 
-template <class Event> class BSTEventSource;
 enum class BSEventNotifyControl { kContinue };
 
 template <class Event> class BSTEventSink {
@@ -969,7 +971,6 @@ void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator) throw();
 void BSTArrayBase_ctor(BSTArrayBase* base) throw();
 bool BSTArrayBase_InitialReserve(BSTArrayBase* base, Unknown_Functor& functor, uint32_t count, uint32_t itemSize);
 
-class Actor;
 
 // A handle to an Actor.  src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
 struct Unknown_Handle {
@@ -1725,7 +1726,6 @@ void HUDDirectionalHitIndicatorDataArray_dtor(Arr* self)
 // @f4 0x140a29890
 namespace ns_BSTEventSink_HUDModeEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -1839,7 +1839,6 @@ void* BSTGlobalEvent_EventSource_HUDModeEvent_scalar_deleting_dtor(EventSinkObje
 
 // @f4 0x140a29a00
 namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1855,8 +1854,6 @@ inline void GameHeapFree(void* memory)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
 }
 
-template <class Event>
-class BSTEventSource;
 
 // Receiver of events of one type.  src: RTTI
 template <class Event>
@@ -3009,8 +3006,6 @@ enum BSEventNotifyControl {
     BSEventNotifyControl_Stop = 1
 };
 
-template <class Event>
-class BSTEventSource;
 
 // Receives events of one type.  src: RTTI
 template <class Event>
@@ -3020,8 +3015,6 @@ public:
     virtual BSEventNotifyControl ProcessEvent(Event& event, BSTEventSource<Event>* source) = 0;
 };
 
-template <class T0>
-class BSTValueRequestEvent;
 class DirectionalHitIndicatorResultEvent;
 
 namespace BSTGlobalEvent {

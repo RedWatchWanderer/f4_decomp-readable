@@ -10,6 +10,8 @@
 #include "IKeywordFormBase.h"
 #include <string.h>
 #include "shared/ManagedObject.h"
+#include "shared/NameString.h"
+#include "shared/BGSDefaultObjectManager.h"
 
 // @f4 0x140069b10
 namespace ns_AlchemyItem_dtor {
@@ -535,10 +537,6 @@ namespace ns_AlchemyItem_CopyMagicItemData {
 // CopyMagicItemData: AlchemyItem, virtual function slot 125. Copies the potion data and the name
 // string from another form of the same type.
 
-struct NameString
-{
-    void* data;
-};
 
 void BSFixedStringCS_operator_assign(NameString* a_dst, NameString* a_src);
 
@@ -2535,11 +2533,6 @@ void* Factory::BSTSingletonImplicit_ActorValue_QInstance()
 
 // @f4 0x14006b2a0
 namespace ns_BSTSingletonImplicit_BGSDefaultObjectManager_QInstance {
-// The default-object manager singleton; only its address and constructor matter here.
-// src: PDB 1.10.155 BGSDefaultObjectManager
-struct BGSDefaultObjectManager {
-    unsigned char storage[0x10];
-};
 
 extern "C" {
     // src: PDB 1.10.155 BGSDefaultObjectManager::BGSDefaultObjectManager

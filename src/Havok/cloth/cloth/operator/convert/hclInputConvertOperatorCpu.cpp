@@ -4,6 +4,7 @@
 #include "havok_base.h"
 #include <intrin.h>
 #include <emmintrin.h>
+#include "shared/hclOperator.h"
 
 // @f4 0x141ec07a0
 namespace ns_hclInputConvertOperator_ctor_hclInputConvertOperatorCpu {
@@ -77,11 +78,6 @@ unsigned int hclInputConvertOperator_spuElfsSupported(const hclInputConvertOpera
 
 // @f4 0x141ec0860
 namespace ns_hclInputConvertOperator_spuSupported {
-// One-byte boolean class returned through a hidden pointer.
-struct hkBool {
-    char value;
-    hkBool(bool b) { value = static_cast<char>(b); }
-};
 
 // Conversion entry: type code and two buffer indices.
 struct ConvertEntry {
@@ -205,10 +201,6 @@ struct hclRuntimeConversionInfo {
     hkUint8 m_numSlotsConverted, m_numElementsConverted;
 };
 
-class hclOperator : public hkReferencedObject {
-    hkStringPtr m_name;
-    unsigned m_type;
-};
 
 class hclInputConvertOperator : public hclOperator {
     unsigned m_userBufferIndex, m_shadowBufferIndex;
@@ -429,11 +421,6 @@ namespace ns_hclConverterByte4_read {
 extern const __m128 hclConverterByte4_s_q1over127p5;
 extern const __m128 g_vectorfConstants_1_m128_f32_0;
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
 class hclConverterByte4
 {

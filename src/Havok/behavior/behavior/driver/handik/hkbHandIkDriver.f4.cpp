@@ -1,5 +1,6 @@
 // Functions of Havok/behavior/behavior/driver/handik/hkbHandIkDriver in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "havok_base.h"
 
 // @f4 0x14187cd80
 namespace ns_hkbHandIkDriver_dtor {
@@ -65,22 +66,7 @@ public:
     int m_capacityAndFlags;  // 0C
 };
 
-// src: Havok (hkBaseObject)
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-// src: Havok (hkReferencedObject)
-class __declspec(novtable) hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual ~hkReferencedObject() {}
-
-    int16_t  m_referenceCount;   // 08
-    uint16_t m_memSizeAndFlags;  // 0a
-};
 
 // src: PC_PDB_2019 (hkbHandIkDriver)
 class __declspec(novtable) hkbHandIkDriver : public hkReferencedObject

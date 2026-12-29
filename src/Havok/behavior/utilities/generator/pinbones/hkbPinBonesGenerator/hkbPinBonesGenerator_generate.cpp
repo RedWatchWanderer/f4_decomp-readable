@@ -5,6 +5,7 @@
 #define hkQsTransformf_identityStorage hkQsTransformf_identityStorage_2
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hkbContext.h"
 
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[];
@@ -84,10 +85,6 @@ struct hkbCharacter {
   hkbCharacterSetup *m_setup;
 };
 
-class hkbContext {
-public:
-  hkbCharacter *m_character;
-};
 
 class hkbBoneIndexArray {
 public:

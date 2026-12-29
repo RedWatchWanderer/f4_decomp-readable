@@ -22,7 +22,6 @@ public:
     HANDLE hSemaphore;
 };
 
-class BSTListHeapAllocator;
 
 template <class T, class Allocator>
 class BSTList {

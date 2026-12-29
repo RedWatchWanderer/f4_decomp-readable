@@ -28,6 +28,7 @@
 #include "shared/HkReferencedObject.h"
 #include "shared/ScatterTable.h"
 #include "shared/SharedObject.h"
+#include "shared/BSTScatterTableEntry.h"
 
 // @f4 0x141da6040
 namespace ns_BSClothExtraData_LinkObject {
@@ -198,7 +199,6 @@ namespace ns_BSClothExtraData_Teleport {
 
 class hclClothInstance;
 class hkBitField;
-class hkQsTransformf {};
 
 namespace BSClothUtils
 {
@@ -1569,8 +1569,6 @@ class hkaSkeleton : public hkReferencedObject
 {
 };
 
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry;
 
 // src: PC_PDB_2019 (BSTSetKeyValuePolicy: a set's entry holds the key only, 16 bytes: key, next)
 template <class Key, class Value>
@@ -2361,36 +2359,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_hkRefPtr(void* apArg1, int apArg
 
 // @f4 0x141da9910
 namespace ns_hkRefPtr_hclClothData_scalar_deleting_dtor {
-// src: reasoned (Havok hkReferencedObject: the low 16 bits of the word count references, the high 16 bits hold the
-// memory size, 0 for objects that are not reference counted)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void deleteThisReferencedObject();
-
-    void removeReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((uint16_t)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union {
-        volatile long memSizeAndRefCount;
-        struct {
-            uint16_t refCount;
-            uint16_t memSize;
-        };
-    };
-};
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
 struct LocalHkRefPtr {
@@ -2411,36 +2379,6 @@ LocalHkRefPtr& LocalHkRefPtr::Clear()
 
 // @f4 0x141da9980
 namespace ns_hkRefPtr_hclClothInstance_scalar_deleting_dtor {
-// src: reasoned (Havok hkReferencedObject: the low 16 bits of the word count references, the high 16 bits hold the
-// memory size, 0 for objects that are not reference counted)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void deleteThisReferencedObject();
-
-    void removeReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((uint16_t)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union {
-        volatile long memSizeAndRefCount;
-        struct {
-            uint16_t refCount;
-            uint16_t memSize;
-        };
-    };
-};
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
 struct LocalHkRefPtr {
@@ -2535,12 +2473,6 @@ extern "C" void* BSClothUtils_BSInstantiationUtil_Mesh_scalar_deleting_dtor(Mesh
 
 // @f4 0x141da9ad0
 namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Add {
-// Reference-counted base of the Havok objects held by the array.  src: Havok 2014.1.0 SDK
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject();
-};
 
 class hkReferencedObject : public hkBaseObject
 {
@@ -2571,22 +2503,6 @@ inline void hkReferencedObject::addReference() const
     }
 }
 
-// Smart pointer that adds a reference to the object it copies.  src: Havok 2014.1.0 SDK
-template <class T>
-class hkRefPtr
-{
-public:
-    hkRefPtr(const hkRefPtr& rp)
-    {
-        if (rp.m_pntr)
-        {
-            rp.m_pntr->addReference();
-        }
-        m_pntr = rp.m_pntr;
-    }
-
-    T* m_pntr;
-};
 
 struct ArrayStorage
 {
@@ -2955,47 +2871,6 @@ extern "C" void BSTObjectArena_ClearFront_BSClothUtils(Cls* self, uint8_t flag)
 
 // @f4 0x141daa0c0
 namespace ns_BSTScatterTableKernel_ConstructEntry_hkRefPtr {
-// src: reasoned (Havok hkReferencedObject: the low 16 bits of the word count references, the high 16 bits hold the
-// memory size, 0 for objects that are not reference counted)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void deleteThisReferencedObject();
-
-    void addReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-        }
-    }
-
-    void removeReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((uint16_t)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union {
-        volatile long memSizeAndRefCount;
-        struct {
-            uint16_t refCount;
-            uint16_t memSize;
-        };
-    };
-};
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
 struct LocalHkRefPtr {
@@ -3045,47 +2920,6 @@ void BSTScatterTableHeapAllocator_Deallocate_hkRefPtr(void*, void* block)
 
 // @f4 0x141daa170
 namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_DestructItems {
-// src: reasoned (Havok hkReferencedObject: the low 16 bits of the word count references, the high 16 bits hold the
-// memory size, 0 for objects that are not reference counted)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void deleteThisReferencedObject();
-
-    void addReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-        }
-    }
-
-    void removeReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((uint16_t)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union {
-        volatile long memSizeAndRefCount;
-        struct {
-            uint16_t refCount;
-            uint16_t memSize;
-        };
-    };
-};
 
 // An hkArray of hkRefPtr<T>: only its data pointer is used here.  src: reasoned
 struct hkRefPtrArray {
@@ -3106,47 +2940,6 @@ void ClearReferences(hkRefPtrArray* array, unsigned int start, unsigned int coun
 
 // @f4 0x141daa1f0
 namespace ns_BSTArray_hkRefPtr_hclClothInstance_BSTArrayHeapAllocator_DestructItems {
-// src: reasoned (Havok hkReferencedObject: the low 16 bits of the word count references, the high 16 bits hold the
-// memory size, 0 for objects that are not reference counted)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void deleteThisReferencedObject();
-
-    void addReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-        }
-    }
-
-    void removeReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((uint16_t)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union {
-        volatile long memSizeAndRefCount;
-        struct {
-            uint16_t refCount;
-            uint16_t memSize;
-        };
-    };
-};
 
 // An hkArray of hkRefPtr<T>: only its data pointer is used here.  src: reasoned
 struct hkRefPtrArray {
@@ -3798,43 +3591,8 @@ extern uint8_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*, void*, int) throw();
 void hkStringPtr_ctor_2(void*, const void*) throw();
 
-struct hkStringPtr {
-    void* m_stringAndFlag;
 
-    hkStringPtr(const hkStringPtr& other) throw() {
-        hkStringPtr_ctor_2(this, &other);
-    }
-};
 
-struct hkReferencedObject {
-    void* vtbl;
-    union {
-        volatile long m_combined;
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-    };
-};
-
-struct hkRefVariant {
-    hkReferencedObject* m_pntr;
-
-    hkRefVariant(const hkRefVariant& other) throw() {
-        hkReferencedObject* p = other.m_pntr;
-        if (p) {
-            if (p->m_memSizeAndFlags != 0) {
-                long oldVal;
-                long newVal;
-                do {
-                    oldVal = p->m_combined;
-                    newVal = (oldVal & 0xffff0000u) | ((oldVal + 1) & 0xffffu);
-                } while (_InterlockedCompareExchange(&p->m_combined, newVal, oldVal) != oldVal);
-            }
-        }
-        m_pntr = other.m_pntr;
-    }
-};
 
 struct NamedVariant {
     hkStringPtr m_name;

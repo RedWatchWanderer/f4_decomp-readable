@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "shared/NameString.h"
 #include "shared/hclOperator.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141e040e0
 namespace ns_finishLoadedObjecthclUpdateAllVertexFramesOperator {
@@ -95,11 +96,6 @@ struct hkPodArray {
     }
 };
 
-class hkStringPtr {
-public:
-    const char* m_stringAndFlag;
-    ~hkStringPtr();
-};
 
 class hclOperator : public hkReferencedObject {
 public:

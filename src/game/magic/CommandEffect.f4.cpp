@@ -6,6 +6,14 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "shared/ReferenceEffectController.h"
+#include "shared/HandleManager.h"
+#include "BSHandleRefObject.h"
+#include "NiPointer.h"
+#include "TESObjectREFR.h"
+#include "MagicTarget.h"
+#include "TESForm.h"
+#include "BSPointerHandle.h"
+#include "BSSimpleList.h"
 
 // @f4 0x140c58050
 namespace ns_CommandEffect_ClearTargetImpl {
@@ -27,63 +35,9 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle
 {
 };
-class HandleManager;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
 
-    long m_uiRefCount;   // +0x08
-};
-
-// The low 10 bits of the count are references, the rest are handle data.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* const& apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class TESForm
 {
@@ -97,38 +51,6 @@ public:
     uint64_t uiUnknown18;   // meaning unknown
 };
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    uint64_t uiUnknown30;   // meaning unknown
-    uint64_t uiUnknown38;   // meaning unknown
-    uint64_t uiUnknown40;   // meaning unknown
-    uint64_t uiUnknown48;   // meaning unknown
-    uint64_t uiUnknown50;   // meaning unknown
-    uint64_t uiUnknown58;   // meaning unknown
-    uint64_t uiUnknown60;   // meaning unknown
-    uint64_t uiUnknown68;   // meaning unknown
-    uint64_t uiUnknown70;   // meaning unknown
-    uint64_t uiUnknown78;   // meaning unknown
-    uint64_t uiUnknown80;   // meaning unknown
-    uint64_t uiUnknown88;   // meaning unknown
-    uint64_t uiUnknown90;   // meaning unknown
-    uint64_t uiUnknown98;   // meaning unknown
-    uint64_t uiUnknownA0;   // meaning unknown
-    uint64_t uiUnknownA8;   // meaning unknown
-    uint64_t uiUnknownB0;   // meaning unknown
-    uint64_t uiUnknownB8;   // meaning unknown
-    uint64_t uiUnknownC0;   // meaning unknown
-    uint64_t uiUnknownC8;   // meaning unknown
-    uint64_t uiUnknownD0;   // meaning unknown
-    uint64_t uiUnknownD8;   // meaning unknown
-    uint64_t uiUnknownE0;   // meaning unknown
-    uint64_t uiUnknownE8;   // meaning unknown
-    uint64_t uiUnknownF0;   // meaning unknown
-    uint64_t uiUnknownF8;   // meaning unknown
-    uint64_t uiUnknown100;   // meaning unknown
-    uint64_t uiUnknown108;   // meaning unknown
-};
 
 class ActiveEffect;
 
@@ -272,7 +194,6 @@ void CommandEffect::ClearTargetImpl()
 
 // @f4 0x140c58200
 namespace ns_CommandEffect_Update {
-class HandleManager;
 class ExtraDataList;
 class TESObjectCELL;
 
@@ -437,15 +358,6 @@ enum ACTOR_LIFE_STATE
     ACTOR_LIFE_STATE_ESSENTIAL_DOWN = 7
 };
 
-// src: RTTI (MagicTarget: Actor base sub-object at 110, 0x18 bytes)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t pPostUpdateDispelList;                         // 08
-    uint64_t uiMagicTargetFlags;                         // 10
-};
 
 // src: RTTI (ActorState: Actor base sub-object at 128, 0x10 bytes)
 // src: modding-community layout (move mode in bits 0 to 13, fly state in 14 to 16, life state in 17 to 20)
@@ -475,37 +387,6 @@ class Actor : public TESObjectREFR, public MagicTarget, public ActorState
 public:
     // src: PC_PDB_2019 0x140e14fa0
     void UpdateCommandedActor(Actor* apCommander, ActiveEffect* apEffect);
-};
-// src: PC_PDB_2019 (NiPointer<Hazard>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    // Takes a reference on the new object before the old one is let go.
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
 };
 
 // src: reasoned name (one entry of the handle table of BSPointerHandleManager<BSUntypedPointerHandle<21,5> >)
@@ -570,7 +451,6 @@ public:
 };
 class MagicItem;
 class EffectItem;
-class MagicTarget;
 class TESBoundObject;
 
 // src: RTTI (ActiveEffect; the count of its BSIntrusiveRefCounted base sits behind the virtual table pointer)
@@ -656,39 +536,10 @@ public:
     Handle kHandle;
 };
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-class HandleManager;
 class Actor;
 class TESForm;
-class TESObjectREFR;
 class ActiveEffect;
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer, both overloads)
@@ -700,15 +551,6 @@ public:
     __declspec(noalias) static bool GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer) throw();
 };
 
-// src: PC_PDB_2019 (TESObjectREFR: its BSHandleRefObject at 0x20)
-class TESObjectREFR
-{
-public:
-    void DecRefCount() { kHandleRefObject.DecRefCount(); }
-
-    char cFormData[0x20];
-    BSHandleRefObject kHandleRefObject;   // 0x20
-};
 
 // src: PC_PDB_2019 (Actor::InitCommandedActor)
 class Actor : public TESObjectREFR
@@ -775,20 +617,6 @@ void CommandEffect::Start()
 
 // @f4 0x140c58590
 namespace ns_CommandEffect_Finish {
-// The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    // Form flag 0x20 marks a deleted form.
-    bool IsDeleted() const { return (formFlags >> 5) & 1; }
-
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -869,10 +697,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -885,9 +709,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -970,11 +791,8 @@ public:
 class NiNode;
 class MagicItem;
 class EffectItem;
-class MagicTarget;
 class TESBoundObject;
 class ReferenceEffect;
-template <class T>
-class BSSimpleList;
 
 // src: PC_PDB_2019 MagicSystem
 namespace MagicSystem {

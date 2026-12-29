@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x1418a7250
 namespace ns_hkbRagdollUtils_scaleCharacter {
@@ -12,9 +13,6 @@ typedef int					hkInt32;
 typedef short				hkInt16;
 typedef unsigned __int64	hkUint64;
 
-struct hkContainerHeapAllocator
-{
-};
 
 class hkReferencedObject
 {
@@ -36,14 +34,6 @@ public:
 	T& operator[]( int index ) const { return m_data[ index ]; }
 };
 
-template< typename T >
-class hkRefPtr
-{
-public:
-	T* m_pntr;
-
-	operator T*() const { return m_pntr; }
-};
 
 class hkVector4
 {
@@ -59,13 +49,6 @@ public:
 	__m128 m_vec;
 };
 
-class hkQsTransformf
-{
-public:
-	hkVector4		m_translation;	// 0x00
-	hkQuaternion	m_rotation;		// 0x10
-	hkVector4		m_scale;		// 0x20
-};
 
 typedef char* hkStringPtr;
 
@@ -249,15 +232,7 @@ float hkbRagdollUtils::computeRagdollCenterOfMassFromModelPose(
 namespace ns_hkbRagdollUtils_computeRagdollBalancedCom {
 // src: PC_PDB_2019 0x1418a88f0
 
-struct hkVector4f {
-    __m128 m_quad;
-};
 
-struct hkQsTransformf {
-    hkVector4f m_translation;
-    hkVector4f m_rotation;
-    hkVector4f m_scale;
-};
 
 class hkbPhysicsInterface;
 class hkbRagdollInterface;

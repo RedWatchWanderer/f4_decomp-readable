@@ -3,6 +3,8 @@
 #include "TESObjectREFR.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hknpThreadSafetyCheck.h"
+#include "hknpCollisionTypes.h"
 
 class hknpCollisionFilter;
 struct hknpQueryFilterData {
@@ -83,18 +85,10 @@ public:
 struct hknpAabbQuery : hknpCollisionQuery {
   hkAabb m_aabb;
 };
-struct hknpThreadSafetyCheck {
-  void acquireReadAccess();
-  void releaseReadAccess();
-};
 struct ReadAccess {
   hknpThreadSafetyCheck &check;
   ReadAccess(hknpThreadSafetyCheck &c) : check(c) { check.acquireReadAccess(); }
   ~ReadAccess() { check.releaseReadAccess(); }
-};
-struct hknpModifierManager {
-  char m_modifiers[0x5e8];
-  hknpCollisionFilter *m_collisionFilter;
 };
 class hknpWorld {
 public:

@@ -9,19 +9,18 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "shared/CombatBehaviorAction.h"
+#include "BSHandleRefObject.h"
+#include "AIProcess.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "shared/BGSObjectInstance.h"
+#include "shared/CombatBehaviorContext.h"
+#include "BSFixedString.h"
+#include "BSTArray_inst.h"
+#include "shared/HandleManager.h"
+#include "NiPointer.h"
 
 // @f4 0x1410cf900
 namespace ns_CombatBehaviorAcquireItem_Update {
-class BSHandleRefObject : public NiRefObject {
-  public:
-    unsigned int IncRefCount() {
-        return _InterlockedIncrement(reinterpret_cast<long *>(&m_uiRefCount));
-    }
-    void DecRefCount() {
-        if ((_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 template <class T> class NiPointer {
   public:
     T *m_pObject;
@@ -88,7 +87,6 @@ class TESForm : public BaseFormComponent {
     bool IsDeleted() const { return ((unsigned char)(iFormFlags >> 5) & 1) != 0; }
 };
 class TESObjectCELL;
-class AIProcess;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
   public:
     unsigned char unmodeledInterfaces[136];
@@ -195,7 +193,6 @@ class AITimer {
 class CombatObjectBase : public NiRefObject {};
 class CombatObject;
 class CombatObjectSaveLoadManager;
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 template <class C, class M, class S, class L> class CombatObjectT : public CombatObjectBase {};
 class CombatObject : public CombatObjectT<CombatObject, CombatObjectSaveLoadManager,
@@ -226,11 +223,6 @@ template <class T, class M> class BSTSmartPointer {
   public:
     T *ptr;
 };
-class BGSObjectInstance {
-  public:
-    TESForm *pObject;
-    BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> spInstanceData;
-};
 class CombatAcquireObject {
   public:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> hRef;
@@ -240,8 +232,6 @@ class CombatAcquireObject {
     float fAngle;
 };
 class CombatBehavior {};
-class CombatBehaviorAction : public CombatBehavior {};
-template <class C> class CombatBehaviorContext {};
 template <class C, class Base> class CombatBehaviorContextChild : public Base {
   public:
     C *GetContext() const;
@@ -297,9 +287,6 @@ class CombatBehaviorAccessors {
   public:
     static void Fail();
 };
-class BSFixedString {
-    const char *data;
-};
 extern "C" BSFixedString FixedStrings_strPickup;
 class BGSAction;
 class ActionInput {
@@ -336,7 +323,6 @@ class BGSActionData : public ActionInput, public ActionOutput {
 };
 class TESActionData : public BGSActionData {};
 class ScrapHeap;
-template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
 template <class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
 namespace AnimationSystemUtils {
 class UtilsClipData;
@@ -445,7 +431,6 @@ static_assert(sizeof(BSScrapArray<AnimationSystemUtils::UtilsClipData>) == 32, "
 
 // @f4 0x1410cfdf0
 namespace ns_CombatBehaviorAcquireFurniture_Enter {
-class HandleManager;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -519,37 +504,6 @@ class Actor : public TESObjectREFR
 {
 };
 
-// src: PC_PDB_2019 (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class BSPointerHandleManagerEntry
 {

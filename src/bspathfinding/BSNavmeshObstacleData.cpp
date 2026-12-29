@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x1424fae00
 namespace ns_BSNavmeshObstacleData_ctor {
@@ -20,8 +21,6 @@ public:
     virtual void UnknownVirtual();
     volatile unsigned int m_uiRefCount;
 };
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 typedef BSTArray<void*, BSTArrayHeapAllocator> NavArray;
 
 struct FieldsBase {

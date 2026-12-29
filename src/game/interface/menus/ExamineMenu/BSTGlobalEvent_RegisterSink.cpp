@@ -1,6 +1,8 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSTEventSink.h"
+#include "shared/BSTValueRequestEvent.h"
 
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -11,13 +13,6 @@ enum BSEventNotifyControl {
 template <class Event>
 class BSTEventSource;
 
-// Receives events of one type.  src: RTTI
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 // BSTArray<BSTEventSink<Event>*>
 template <class Event>
@@ -77,8 +72,6 @@ public:
     KillSDMEventSource killSDMSource;
 };
 
-template <class T0>
-class BSTValueRequestEvent;
 class ShowingFeaturedItemVaultBoyEvent;
 
 template <class Event>

@@ -8,6 +8,7 @@
 #include <math.h>
 #include <stdint.h>
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
+#include "shared/Container.h"
 
 // @f4 0x141a5b430
 namespace ns_hkbInternal_hks_FrequencyProfiler_opcodeFrequency {
@@ -4833,11 +4834,6 @@ struct Source
     uint8_t index;
 };
 
-struct Container
-{
-    uint8_t unk00[0x10];
-    uint64_t slots[1];
-};
 
 struct Owner
 {

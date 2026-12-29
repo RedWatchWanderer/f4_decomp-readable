@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hknpThreadSafetyCheck.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1418ed0e0
 namespace ns_hknpCollisionCacheSorter_sortCaches {
@@ -294,12 +296,6 @@ public:
     int m_numLinks;
 };
 
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 class hknpWorld
 {
@@ -516,7 +512,6 @@ public:
 };
 
 class hknpSimulationThreadContext;
-class hknpModifierSharedData;
 class hknpDeactivatedIsland;
 class hknpCollisionCacheStream;
 class hkThreadLocalBlockStreamAllocator;
@@ -590,11 +585,6 @@ inline void Range::setStartPoint(const Writer &writer) {
 } // namespace hkBlockStreamBase
 class hknpCollisionCacheStream : public hkBlockStreamBase::Stream {};
 class hknpCollisionCacheWriter : public hkBlockStreamBase::Writer {};
-class hknpThreadSafetyCheck {
-public:
-  void acquireReadAccess();
-  void releaseReadAccess();
-};
 struct hknpBody {
   char m_transform[64];
   unsigned m_flags;

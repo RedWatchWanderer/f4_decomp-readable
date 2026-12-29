@@ -7,6 +7,9 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <new>
+#include "shared/NavMeshInfo.h"
+#include "shared/TESChildCell.h"
+#include "NiPointer.h"
 
 // @f4 0x1424da2c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -17,7 +20,6 @@ namespace ns_DynamicNavmesh_BuildThread_GetOrCreateNavmeshReplacementRecord {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
 extern __declspec(thread) unsigned etMemContextS;
-class NavMeshInfo;
 class BSNavmesh {
 public:
   virtual ~BSNavmesh();
@@ -28,10 +30,6 @@ public:
   void ClearAllClosedDoors();
 };
 
-class TESChildCell {
-public:
-  virtual void *GetChildCell() const = 0;
-};
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
@@ -71,14 +69,6 @@ public:
   }
 };
 class BSNavmeshObstacleData : public NiRefObject {};
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-};
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:

@@ -14,6 +14,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/ScrapBuffer.h"
 #include "shared/VtableObject.h"
+#include "shared/TESModel.h"
 
 // @f4 0x1404c2cc0
 namespace ns_BGSTextureSet_lambda_3917b636_ctor {
@@ -311,14 +312,6 @@ public:
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);                           // looks a form up by its form ID
 
-class TESModel
-{
-public:
-    virtual ~TESModel();
-    void TESModel_LoadModelChunk(TESFile* file);                            // loads MODL/MODT
-
-    uint8_t pad08[0x30 - 0x08];
-};
 
 class BSFixedString
 {

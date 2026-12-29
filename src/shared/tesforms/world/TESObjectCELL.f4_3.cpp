@@ -4,6 +4,9 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "shared/BGSLocalizedString.h"
+#include "BSHandleRefObject.h"
+#include "shared/SetForEachConstShimFunctor.h"
 
 // @f4 0x1403add60
 namespace ns_TESObjectCELL_InitItem {
@@ -114,10 +117,6 @@ public:
     }
 };
 
-class BGSLocalizedString {
-public:
-    const char* pData;
-};
 
 extern void BGSLocalizedString_SetString(BGSLocalizedString* self, const char* apData);
 
@@ -161,19 +160,6 @@ public:
     BGSLocalizedString cFullName;
 };
 
-struct BSHandleRefObject {
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long uiRefCount;
-};
 
 class TESBoundObject;
 
@@ -382,12 +368,6 @@ struct RefVisitor {
     void operator()(TESObjectREFR* apRef) const;
 };
 
-template <class F>
-struct SetForEachConstShimFunctor {
-    SetForEachConstShimFunctor(const F& arFunctor) : rFunctor(arFunctor) {}
-
-    const F& rFunctor;
-};
 
 extern void BSTScatterTableBase_ForEachImpl_lambda_e6907606(const class RefSet* self, const void* aFunctor);
 

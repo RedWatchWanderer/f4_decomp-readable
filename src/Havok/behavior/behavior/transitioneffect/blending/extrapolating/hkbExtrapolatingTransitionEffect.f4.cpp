@@ -4,6 +4,7 @@
 #include <new>
 #include <xmmintrin.h>
 #include "shared/hkbGeneratorPartitionInfo.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141ed5350
 #pragma push_macro("HK_FORCE_INLINE")
@@ -32,13 +33,6 @@ enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
 struct hkResult {
     hkResult(hkResultEnum b) : m_enum(b) {}
     hkResultEnum m_enum;
-};
-// Havok's untyped array helpers.  src: modding community (Buffout 4 PDB)
-struct hkArrayUtil {
-    // src: PC_PDB_2019 (bound name)
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-    // src: PC_PDB_2019 (bound name)
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
 };
 // The thread-local slot of the thread's memory router.  src: reasoned
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -243,14 +237,6 @@ public:
     void* m_syncInfo;                           // +78
     uint64_t pad80;
 };
-// Havok's one-byte boolean.  src: modding community (Buffout 4 PDB)
-class hkBool {
-public:
-    HK_FORCE_INLINE hkBool() {}
-    HK_FORCE_INLINE hkBool(bool b) { m_bool = static_cast<char>(b); }
-    HK_FORCE_INLINE operator bool() const { return m_bool != 0; }
-    char m_bool;
-};
 // A rotation.  src: modding community (Buffout 4 PDB)
 class hkQuaternionf {
 public:
@@ -273,23 +259,10 @@ public:
     hkQuaternionf m_rotation;
     hkVector4f m_scale;
 };
-// Havok's bit flags stored in a smaller integer.  src: modding community (Havok headers)
-template <typename BITS, typename STORAGE>
-class hkFlags {
-public:
-    STORAGE m_storage;
-};
 // Blend curve shapes.  src: PC_PDB_2019 (class name)
 class hkbBlendCurveUtils {
 public:
     enum BlendCurve { BLEND_CURVE_SMOOTH = 0, BLEND_CURVE_LINEAR = 1, BLEND_CURVE_LINEAR_TO_SMOOTH = 2, BLEND_CURVE_SMOOTH_TO_LINEAR = 3 };
-};
-// Havok's enum stored in a smaller integer.  src: modding community (Havok headers)
-template <typename ENUM, typename STORAGE>
-class hkEnum {
-public:
-    HK_FORCE_INLINE hkEnum(ENUM e) : m_storage(static_cast<STORAGE>(e)) {}
-    STORAGE m_storage;
 };
 
 // A generator that blends between two others during a transition.  src: PC_PDB_2019 (class name, field names and types)
@@ -421,13 +394,6 @@ struct hkResult {
     hkResult(hkResultEnum b) : m_enum(b) {}
     hkResultEnum m_enum;
 };
-// Havok's untyped array helpers.  src: modding community (Buffout 4 PDB)
-struct hkArrayUtil {
-    // src: PC_PDB_2019 (bound name)
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-    // src: PC_PDB_2019 (bound name)
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
 // The thread-local slot of the thread's memory router.  src: reasoned
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 // The allocators of one thread.  src: modding community (Buffout 4 PDB)
@@ -631,14 +597,6 @@ public:
     void* m_syncInfo;                           // +78
     uint64_t pad80;
 };
-// Havok's one-byte boolean.  src: modding community (Buffout 4 PDB)
-class hkBool {
-public:
-    HK_FORCE_INLINE hkBool() {}
-    HK_FORCE_INLINE hkBool(bool b) { m_bool = static_cast<char>(b); }
-    HK_FORCE_INLINE operator bool() const { return m_bool != 0; }
-    char m_bool;
-};
 // A rotation.  src: modding community (Buffout 4 PDB)
 class hkQuaternionf {
 public:
@@ -661,23 +619,10 @@ public:
     hkQuaternionf m_rotation;
     hkVector4f m_scale;
 };
-// Havok's bit flags stored in a smaller integer.  src: modding community (Havok headers)
-template <typename BITS, typename STORAGE>
-class hkFlags {
-public:
-    STORAGE m_storage;
-};
 // Blend curve shapes.  src: PC_PDB_2019 (class name)
 class hkbBlendCurveUtils {
 public:
     enum BlendCurve { BLEND_CURVE_SMOOTH = 0, BLEND_CURVE_LINEAR = 1, BLEND_CURVE_LINEAR_TO_SMOOTH = 2, BLEND_CURVE_SMOOTH_TO_LINEAR = 3 };
-};
-// Havok's enum stored in a smaller integer.  src: modding community (Havok headers)
-template <typename ENUM, typename STORAGE>
-class hkEnum {
-public:
-    HK_FORCE_INLINE hkEnum(ENUM e) : m_storage(static_cast<STORAGE>(e)) {}
-    STORAGE m_storage;
 };
 
 // A generator that blends between two others during a transition.  src: PC_PDB_2019 (class name, field names and types)
@@ -811,13 +756,6 @@ struct hkResult {
     hkResult(hkResultEnum b) : m_enum(b) {}
     hkResultEnum m_enum;
 };
-// Havok's untyped array helpers.  src: modding community (Buffout 4 PDB)
-struct hkArrayUtil {
-    // src: PC_PDB_2019 (bound name)
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-    // src: PC_PDB_2019 (bound name)
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
 // The thread-local slot of the thread's memory router.  src: reasoned
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 // The allocators of one thread.  src: modding community (Buffout 4 PDB)
@@ -1021,14 +959,6 @@ public:
     void* m_syncInfo;                           // +78
     uint64_t pad80;
 };
-// Havok's one-byte boolean.  src: modding community (Buffout 4 PDB)
-class hkBool {
-public:
-    HK_FORCE_INLINE hkBool() {}
-    HK_FORCE_INLINE hkBool(bool b) { m_bool = static_cast<char>(b); }
-    HK_FORCE_INLINE operator bool() const { return m_bool != 0; }
-    char m_bool;
-};
 // A rotation.  src: modding community (Buffout 4 PDB)
 class hkQuaternionf {
 public:
@@ -1051,23 +981,10 @@ public:
     hkQuaternionf m_rotation;
     hkVector4f m_scale;
 };
-// Havok's bit flags stored in a smaller integer.  src: modding community (Havok headers)
-template <typename BITS, typename STORAGE>
-class hkFlags {
-public:
-    STORAGE m_storage;
-};
 // Blend curve shapes.  src: PC_PDB_2019 (class name)
 class hkbBlendCurveUtils {
 public:
     enum BlendCurve { BLEND_CURVE_SMOOTH = 0, BLEND_CURVE_LINEAR = 1, BLEND_CURVE_LINEAR_TO_SMOOTH = 2, BLEND_CURVE_SMOOTH_TO_LINEAR = 3 };
-};
-// Havok's enum stored in a smaller integer.  src: modding community (Havok headers)
-template <typename ENUM, typename STORAGE>
-class hkEnum {
-public:
-    HK_FORCE_INLINE hkEnum(ENUM e) : m_storage(static_cast<STORAGE>(e)) {}
-    STORAGE m_storage;
 };
 
 // A generator that blends between two others during a transition.  src: PC_PDB_2019 (class name, field names and types)

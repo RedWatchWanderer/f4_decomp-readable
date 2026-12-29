@@ -5,6 +5,13 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "Setting.h"
+#include "BSTEventSink.h"
+#include "shared/HUDModes.h"
+#include "shared/ShowingExperienceEvent.h"
+#include "shared/CanDisplayNextHUDObjective.h"
+#include "shared/HasHUDMessagesEvent.h"
+#include "shared/XPChangeData.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140a660f0
 namespace ns_HUDNotificationsModel_UpdateQuestVignette_QuestCompleted {
@@ -18,13 +25,6 @@ public:
     T* Elements() const { return static_cast<T*>(this->data); }
 };
 
-// src: RTTI
-template <class T>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 // src: PC_PDB_2019 0x141b426a0
 class BSFixedStringCS
@@ -38,12 +38,6 @@ private:
     BSStringPool::Entry* pData;
 };
 
-// src: PC_PDB_2019 0x140a4eef0
-class HUDModes
-{
-    BSTArray<BSFixedString> ModesA;
-    uint64_t : 64;
-};
 
 class HUDExperienceUpdateEvent;
 struct HUDNotificationEvent;
@@ -52,9 +46,6 @@ class HUDTutorialTextEvent;
 class HUDObjectiveDisplayEvent;
 class HUDQuestVaultBoySwfName;
 class HUDNotificationDisplayEvent;
-class ShowingExperienceEvent;
-class CanDisplayNextHUDObjective;
-class HasHUDMessagesEvent;
 class ShowingFeaturedItemVaultBoyEvent;
 
 namespace nsHUDTypes
@@ -63,14 +54,6 @@ namespace nsHUDTypes
     class ObjectiveData;
 }
 
-// src: PC_PDB_2019 0x140a66ec0
-struct XPChangeData
-{
-    unsigned int amount;
-    float progressBefore;
-    float progressAfter;
-    bool levelGained;
-};
 
 // src: reasoned names for the completed quest notification strings
 struct HUDNotificationDisplayData
@@ -330,10 +313,6 @@ namespace ns_HUDNotificationsModel_UpdateDisplayTimers {
 extern float appTimer_fRealTimeDelta;
 extern uint32_t uNotificationPostDisplayCooldown_uValue_str;
 
-struct XPChangeData {
-    uint64_t unk00;
-    uint64_t unk08;
-};
 
 template <class T>
 struct BSTOptional {
@@ -544,16 +523,6 @@ struct CountdownTimer {
     active = true;
   }
 };
-template <class Lock> class BSAutoLock {
-  Lock *pLock;
-
-public:
-  explicit BSAutoLock(Lock &guard) : pLock(&guard) { pLock->Lock(); }
-  ~BSAutoLock() {
-    if (pLock)
-      pLock->Unlock();
-  }
-};
 
 struct XPChangeData {
   unsigned change[3];
@@ -596,12 +565,6 @@ bool BSTValueEventSource_ExperienceMeterDisplayEvent_QHasValue(ExperienceSource 
 void BSTValueEventSource_ExperienceMeterDisplayEvent_SetValueIfDifferent(ExperienceSource *,
                    const ExperienceMeterDisplayData &) throw();
 float ExperienceModelData_ConvertProgressToExperience(ExperienceModelData *, float) throw();
-template <class T> struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {};
-struct HUDModes {
-  BSTArray<unsigned> ValidHUDModesA;
-  unsigned powerArmorRule;
-  bool bCanBeVisible;
-};
 
 struct ExperienceArena {
   void *storage[5];

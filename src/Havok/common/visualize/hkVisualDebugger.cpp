@@ -9,6 +9,7 @@
 #include "shared/ThreadData.h"
 #include "shared/ValueBuffer.h"
 #include "shared/hkObj.h"
+#include "havok_base.h"
 
 // @f4 0x1419c5450
 namespace ns_hkVisualDebugger_capture_hkMemoryTrack {
@@ -234,27 +235,7 @@ void hkVisualDebugger::shutdown()
 
 // @f4 0x1419c5880
 namespace ns_hkVisualDebugger_clearDefaultAndRequiredProcesses {
-class hkStringPtr {
-public:
-    ~hkStringPtr();
-    const char* m_stringAndFlag;
-};
 
-template <typename T>
-class hkArray {
-public:
-    static void destruct(T* p, int n) {
-        for (int i = n - 1; i >= 0; --i)
-            p[i].~T();
-    }
-    void clear() {
-        destruct(m_data, m_size);
-        m_size = 0;
-    }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkVisualDebugger {
 public:
@@ -422,14 +403,6 @@ namespace ns_hkVisualDebugger_removeTrackedObject {
 class hkClass;
 typedef unsigned __int64 hkUlong;
 
-// src: Havok (hkBool, one byte)
-class hkBool
-{
-public:
-    hkBool(bool b) : m_bool((char)b) {}
-
-    char m_bool;
-};
 
 // src: Havok (hkMemUtil::memCpyOneAligned: copy one element in aligned words)
 namespace hkMemUtil
@@ -716,16 +689,6 @@ void hkVisualDebugger::deleteClient(int i)
 namespace ns_hkVisualDebugger_writeStep {
 // src: PC_PDB_2019 0x1419c6cb0
 
-class hkStreamWriter {
-public:
-    virtual ~hkStreamWriter();
-    virtual void dummy1();
-    virtual void dummy2();
-    virtual void dummy3();
-    virtual void dummy4();
-    virtual void dummy5();
-    virtual void flush();
-};
 
 class hkOArchive {
 public:
@@ -738,16 +701,7 @@ extern "C" {
     void hkOArchive_writeFloat32(hkOArchive* archive, float val);
 }
 
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject();
-};
 
-class hkReferencedObject : public hkBaseObject {
-public:
-    int m_memSizeAndFlags;
-    int m_referenceCount;
-};
 
 class hkProcessHandler {
 public:
@@ -780,14 +734,6 @@ struct hkVisualDebuggerClient {
     hkServerProcessHandler* m_processHandler;
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    inline T& operator[](int i) { return m_data[i]; }
-};
 
 class hkVisualDebugger : public hkReferencedObject {
 protected:
@@ -900,23 +846,7 @@ public:
 };
 extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-struct hkResult { hkResult() {} hkResult(int e) : m_enum(e) {} int m_enum; };
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
 struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };   // hkContainerTempAllocator::s_alloc
-struct hkContainerTempAllocator { static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; } };
-template <typename T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    void clear() { m_size = 0; }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 template <typename T, typename Allocator>
 class hkArray : public hkArrayBase<T> {
 public:
@@ -1256,13 +1186,6 @@ public:
     virtual void bufFree(void* p, int numBytes);
 };
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-struct hkResult {
-    hkResult() {}
-    int m_enum;
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& a, void* array, int reqCapacity, int sizeElem);
 };
@@ -1283,17 +1206,6 @@ public:
     T* m_data;
     int m_size;
     int m_capacityAndFlags;
-};
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T> {
-public:
-    ~hkArray();
-    void releaseMemory() {
-        if ((this->m_capacityAndFlags & hkArrayBase<T>::DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get().bufFree(this->m_data, this->getCapacity() * sizeof(T));
-        this->m_data = 0;
-        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-    }
 };
 
 struct hkVisualDebuggerClient {
@@ -1594,29 +1506,13 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 
 // @f4 0x1419c7770
 namespace ns_hkArrayBase_hkProcess_spliceInto {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 namespace hkMemUtil
 {
     void memMove(void* dst, const void* src, int nbytes);
 }
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -1691,13 +1587,6 @@ template void hkArrayBase<hkProcess*>::_spliceInto(hkMemoryAllocator& alloc, int
 namespace ns_hkArray_clearAndDeallocate_hkClass {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419c78b0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1729,13 +1618,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_hkProcess_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419c7910)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1767,13 +1649,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_hkProcessContext_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419c7970)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1879,18 +1754,7 @@ template struct hkArray<Elem>;
 
 // @f4 0x1419c7a90
 namespace ns_hkArray_hkVisualDebuggerClient_hkContainerHeapAllocator_expandBy {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 class hkMemoryAllocator
 {
@@ -2086,35 +1950,6 @@ namespace hkString
     int strCmp(const char* s1, const char* s2);
 }
 
-// src: PC_PDB_2019 (hkStringPtr)
-class hkStringPtr
-{
-public:
-    enum
-    {
-        OWNED_FLAG = 0x1
-    };
-
-    const char* cString() const
-    {
-        return reinterpret_cast<const char*>(reinterpret_cast<unsigned __int64>(m_stringAndFlag) & ~static_cast<unsigned __int64>(OWNED_FLAG));
-    }
-
-    static int compare(const char* a, const char* b)
-    {
-        if (a)
-        {
-            if (b)
-                return hkString::strCmp(a, b);
-            return 1;
-        }
-        return b ? -1 : 0;
-    }
-
-    bool operator==(const hkStringPtr& other) const { return compare(cString(), other.cString()) == 0; }
-
-    const char* m_stringAndFlag;   // 00
-};
 
 // src: PC_PDB_2019 (hkArrayBase<T>)
 template <typename T>
@@ -2155,9 +1990,6 @@ class hkMemoryAllocator
 {
 };
 
-struct hkContainerHeapAllocator
-{
-};
 
 class hkProcess;
 
@@ -2318,13 +2150,6 @@ template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 
 // @f4 0x1419c8070
 namespace ns_hkArrayBase_hkStringPtr_removeAtAndCopy {
-class hkStringPtr
-{
-    char* m_string;
-
-public:
-    ~hkStringPtr();
-};
 
 namespace hkMemUtil
 {

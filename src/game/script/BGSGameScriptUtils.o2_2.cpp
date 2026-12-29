@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
+#include "shared/FixedString.h"
 
 // @f4 0x142ad5010
 namespace ns_init_GameScript_sOnStoryPickLockEventNameC {
@@ -102,10 +103,6 @@ void init_GameScript_sOnStoryScriptEventNameC()
 
 // @f4 0x142ad5130
 namespace ns_init_GameScript_sOnStoryServedTimeEventNameC {
-struct FixedString
-{
-    const char* entry;
-};
 
 extern FixedString sOnStoryServedTimeEventNameC;
 FixedString* BSFixedString_ctor_char(FixedString* target, const char* text);

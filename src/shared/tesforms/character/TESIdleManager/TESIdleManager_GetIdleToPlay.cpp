@@ -2,6 +2,9 @@
 // TESIdleManager, BGSActionData, ActionInput, ActionOutput, TESIdleForm, IDLE_DATA; shared TESForm.h; decorated names of every callee.
 #include "f4_common.h"
 #include "TESForm.h"
+#include "TESObjectREFR.h"
+#include "NiPointer.h"
+#include "shared/TESCondition.h"
 
 namespace BSStringPool {
     class Entry;
@@ -15,23 +18,12 @@ public:
 };
 bool operator==(const BSFixedString& arString, const char* apText);   // src: decorated callee ??8@YA_NAEBVBSFixedString@@PEBD@Z
 
-class TESObjectREFR;
 class BGSAction;
 class NiFormArray;
 
-// src: PC_PDB_2019 NiPointer<T> (one pointer m_pObject); only the read is used here
-template<class T> class NiPointer {
-public:
-    operator T*() const { return m_pObject; }   // src: reasoned (smart pointer read)
-    T* m_pObject;   // 0x0
-};
 
 // src: PC_PDB_2019 class TESCondition (head pointer)
 class TESConditionItem;
-class TESCondition {
-public:
-    TESConditionItem* pHead;   // 0x0
-};
 
 // src: PC_PDB_2019 struct IDLE_DATA
 struct IDLE_DATA {

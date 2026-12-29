@@ -2,6 +2,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x141aa0b10
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -1196,7 +1197,6 @@ void mergeSubTree(Node* mainTree, Node* subTree, int destTimerId, int sourceTime
 
 // @f4 0x141aa4570
 namespace ns_printStatisticsByType {
-struct hkStringMapOperations {};
 class Dummy;
 
 template <typename Ops, typename Allocator = hkContainerHeapAllocator>

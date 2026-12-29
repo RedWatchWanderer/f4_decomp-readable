@@ -10,6 +10,7 @@
 #include "PowerUtils_GridConnection.h"
 #include <new>
 #include <memory>
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 namespace BSContainer {
     enum ForEachResult { Stop, Continue };
@@ -108,10 +109,6 @@ public:
     ~BSScrapArray() { Clear(); }
 };
 
-struct BSTObjectArenaScrapAllocBase {
-    BSTObjectArenaScrapAllocBase();
-    ScrapHeap* heap;
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
     void* Allocate(unsigned bytes) const;
 };

@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "BSPointerHandle.h"
 
 // @f4 0x140c8c5c0
 namespace ns_TESAudio_UpdateTimeSensitiveAudio {
@@ -156,11 +157,6 @@ public:
 template <int Bits, int Age> class BSUntypedPointerHandle {
 public:
   unsigned value;
-};
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() {}
-  BSPointerHandle(const BSPointerHandle &rhs) { value = rhs.value; }
 };
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;

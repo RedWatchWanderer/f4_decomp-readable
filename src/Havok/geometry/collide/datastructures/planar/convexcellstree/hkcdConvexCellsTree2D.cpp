@@ -5,6 +5,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "shared/HkReferencedObject.h"
 
 // @f4 0x1420372d0
 namespace ns_hkInt64Vector4Impl_vec2x64_max_hkcdConvexCellsTree2D {
@@ -38,14 +39,6 @@ extern uint64_t PTR_hkcdConvexCellsTree_vftable_hkcdPlanarGeometryPolygonCollect
 extern "C" __declspec(dllimport) uint64_t TlsGetValue(...);
 uint64_t * hkcdPlanarGeometry_ctor_int(uint64_t *a1,int64_t a2,int32_t a3,int64_t a4);
 
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    int m8; // +0x8
-};
 static inline void HkAddReference(void* p)
 {
     HkReferencedObject* o = (HkReferencedObject*)p;

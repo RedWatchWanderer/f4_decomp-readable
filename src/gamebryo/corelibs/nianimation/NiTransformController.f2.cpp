@@ -4,23 +4,12 @@
 #include <float.h>
 #include <math.h>
 #include <cmath>
+#include "NiPoint3.h"
+#include "NiObjectNET.h"
+#include "NiPointer.h"
 
 // @f4 0x141c26390
 namespace ns_NiTransformController_Update {
-// src: PC_PDB_2019 (class names)
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& kPt) : x(kPt.x), y(kPt.y), z(kPt.z) {}
-    NiPoint3& operator=(const NiPoint3& kPt)
-    {
-        x = kPt.x;
-        y = kPt.y;
-        z = kPt.z;
-        return *this;
-    }
-
-    float x, y, z;
-};
 
 // src: PC_PDB_2019 (class and member names)
 class NiQuaternion {
@@ -73,7 +62,6 @@ public:
     unsigned int FadeNodeDepth;
 };
 
-class NiObjectNET;
 
 // src: PC_PDB_2019 (class name).  Reasoned: the transform Update is virtual slot 40, AlwaysUpdate slot 57.
 class NiInterpolator {
@@ -138,15 +126,6 @@ public:
     virtual bool AlwaysUpdate() const;   // slot 57
 };
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (class and member names)
 class NiTimeController {

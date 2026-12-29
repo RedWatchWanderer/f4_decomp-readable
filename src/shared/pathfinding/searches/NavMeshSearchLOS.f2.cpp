@@ -6,6 +6,8 @@
 #include <new>
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "BSTArray_inst.h"
+#include "MemoryManager.h"
 
 // @f4 0x14078a9e0
 namespace ns_NavMeshSearchLOS_BuildNodePath {
@@ -102,9 +104,7 @@ public:
     }
   }
 };
-template <class T, class Allocator> class BSTArray;
 class BSPathingLocation;
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);

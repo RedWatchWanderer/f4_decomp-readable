@@ -19,6 +19,7 @@
 #include "IPostAnimationChannelUpdateFunctor.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "NiTransform.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
@@ -56,11 +57,6 @@ namespace MagicSystem {
 }
 
 
-struct NiTransform {
-    NiMatrix3 m_Rotate;      // 0x00
-    NiPoint3 m_Translate;    // 0x30
-    float m_fScale;          // 0x3c
-};
 
 class NiAVObject : public NiRefObject {
 public:

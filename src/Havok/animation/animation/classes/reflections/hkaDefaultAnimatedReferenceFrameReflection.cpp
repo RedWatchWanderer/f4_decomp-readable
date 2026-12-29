@@ -9,6 +9,8 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141e12830
 namespace ns_finishLoadedObjecthkaDefaultAnimatedReferenceFrame {
@@ -75,34 +77,9 @@ unsigned char* hkEnum_ctor(unsigned char* destination, unsigned char value)
 namespace ns_hkaAnimatedReferenceFrame_ctor {
 typedef signed char hkInt8;
 
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_finishing;
-};
 
-template <typename ENUM, typename STORAGE>
-class hkEnum
-{
-public:
-    hkEnum(ENUM e) { m_storage = static_cast<STORAGE>(e); }
-    STORAGE m_storage;
-};
 
-class hkBaseObject
-{
-public:
-    hkBaseObject(hkFinishLoadedObjectFlag flag) {}
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    hkReferencedObject(hkFinishLoadedObjectFlag flag) : hkBaseObject(flag) {}
-    unsigned short m_memSizeAndFlags;
-    short m_referenceCount;
-};
 
 class hkaAnimatedReferenceFrame : public hkReferencedObject
 {

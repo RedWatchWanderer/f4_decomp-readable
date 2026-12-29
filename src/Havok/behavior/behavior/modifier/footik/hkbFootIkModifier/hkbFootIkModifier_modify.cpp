@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "hkbContext.h"
+#include "shared/hkbEventProperty.h"
 class hkbGeneratorOutput;
 
 // src: PC_PDB_2019 0x141ed9570
@@ -37,12 +38,6 @@ void hkbFootIkModifier_alignWorldFromModelUpWithGroundNormal(hkbFootIkModifier* 
 
 class hkbEventPayload;
 
-struct hkbEventProperty
-{
-    int m_id;
-    int m_reserved;
-    hkbEventPayload* m_payload;
-};
 
 class hkaRaycastInterface
 {

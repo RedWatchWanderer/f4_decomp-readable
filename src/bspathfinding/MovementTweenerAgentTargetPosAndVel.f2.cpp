@@ -7,6 +7,8 @@
 #include "f4_common.h"
 #include "NiPoint3A.h"
 #include "IMovementState.h"
+#include "shared/IMovementSetCorrectionData.h"
+#include "shared/IMovementQueryTweenerState.h"
 
 // @f4 0x14254f960
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -84,12 +86,6 @@ struct IMovementTweenerAgent {
                         MovementTweenerAgentOutputData &) = 0;
 };
 struct MovementTweenerAgent : MovementAgent, IMovementTweenerAgent {};
-struct IMovementSetCorrectionData {
-    virtual ~IMovementSetCorrectionData();
-};
-struct IMovementQueryTweenerState {
-    virtual ~IMovementQueryTweenerState();
-};
 class MovementTweenerAgentTargetPosAndVel : public MovementTweenerAgent,
                                             public IMovementSetCorrectionData,
                                             public IMovementQueryTweenerState {

@@ -16,6 +16,10 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "shared/NiTMapItem.h"
 #include "shared/TESMagicTargetForm.h"
+#include "BaseFormComponent.h"
+#include "shared/DFALL.h"
+#include "BSHandleRefObject.h"
+#include "shared/BSTScatterTableEntry.h"
 
 // @f4 0x1404902c0
 namespace ns_TESWorldSpace_ctor {
@@ -46,11 +50,6 @@ public:
     // src: PC_PDB_2019 (bound name)
     TESBoundAnimObject();
     virtual ~TESBoundAnimObject();
-};
-// The base of the forms' parts.  src: PC_PDB_2019 (class name)
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
 };
 // A form's name.  src: PC_PDB_2019 (class name and field name)
 class TESFullName : public BaseFormComponent {
@@ -194,10 +193,6 @@ extern uint32_t BSTScatterTableKernel_deadbeef_BSTArray_NiPointer;
 extern uint32_t BSTScatterTableKernel_deadbeef_BSSimpleList_TESObjectREFR;
 extern uint32_t BSTScatterTableKernel_deadbeef_uint_BGSLocation;
 
-// Gamebryo's default map item allocator.  src: PC_PDB_2019 (class name)
-template <class T>
-class DFALL {
-};
 // Gamebryo's chained hash map.  src: PC_PDB_2019 (class name); layout and constructor src: modding community
 // (CommonLibF4, Gamebryo's NiTMapBase)
 template <class TheAllocator, class TKEY, class TVAL>
@@ -424,19 +419,6 @@ public:
     uint32_t refCount;
 };
 
-// src: RTTI
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&refCount));
-        if ((newRefCount & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t unk0C;
-};
 
 // src: PC_PDB_2019 (class name)
 template <class T>
@@ -497,13 +479,6 @@ template <class Key>
 struct BSTScatterTableDefaultHashPolicy {
 };
 
-// src: PC_PDB_2019
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry {
-    Key key;
-    Value value;
-    BSTScatterTableEntry* next;
-};
 
 // src: PC_PDB_2019
 template <class Entry>

@@ -24,8 +24,9 @@
 #include "ActorValueOwner.h"
 #include "Workshop_ContextData.h"
 #include "Workshop_PlacementItemData.h"
+#include "shared/HandleManager.h"
+#include "shared/NiQuaternion.h"
 
-class HandleManager;
 class NiNode;
 class NiTimeController;
 class NiExtraDataContainer;
@@ -107,15 +108,6 @@ public:
     virtual NiAVObject* Get3D() const;   // slot 140 (+0x460), src: PDB 1.10.155
 };
 
-// src: PC_PDB_2019 layouts (BSConnectPoint::Parent, NiQuaternion)
-class NiQuaternion
-{
-public:
-    float m_fW;   // 0x0
-    float m_fX;   // 0x4
-    float m_fY;   // 0x8
-    float m_fZ;   // 0xc
-};
 
 namespace BSConnectPoint
 {

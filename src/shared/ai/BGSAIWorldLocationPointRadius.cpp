@@ -11,6 +11,7 @@
 #include "shared/BGSTypedItem.h"
 #include "shared/ManagedObject.h"
 #include "shared/Writer.h"
+#include "shared/IAIWorldLocation.h"
 
 // @f4 0x140007d40
 namespace ns_BGSAIWorldLocationPointRadius_ctor {
@@ -77,7 +78,6 @@ void BGSAIWorldLocationPointRadius_Clone(BGSAIWorldLocationPointRadius* apThis)
 
 // @f4 0x140007e00
 namespace ns_BGSAIWorldLocationPointRadius_GetRefDistanceSqFrom {
-class IAIWorldLocation;
 class TESObjectCELL;
 class TESWorldSpace;
 
@@ -442,7 +442,6 @@ public:
     TESWorldSpace* pWorldSpace; // C8
 };
 
-class IAIWorldLocation;
 
 // src: reasoned name: the registered creator of a world-location type (BSTDerivedCreator, a factory entry)
 class IAIWorldLocationCreator

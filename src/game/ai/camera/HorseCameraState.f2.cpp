@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include <cstdlib>
 #include "NiRefObject.h"
+#include "BSHandleRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x141247800
 namespace ns_HorseCameraState_HandleEvent {
@@ -78,30 +80,7 @@ void HorseCameraState::HandleEvent(const ButtonEvent* apEvent)
 
 // @f4 0x141247c60
 namespace ns_HorseCameraState_HandleLookInput {
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (NiPoint2, 8 bytes)
 class NiPoint2

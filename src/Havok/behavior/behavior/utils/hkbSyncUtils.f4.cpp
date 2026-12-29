@@ -329,10 +329,6 @@ protected:
 	void slowBlockFree(void* p, int numBytes);
 };
 
-template <typename K>
-struct hkMapOperations
-{
-};
 
 template <typename K, typename V, typename OPS>
 class hkMapBase

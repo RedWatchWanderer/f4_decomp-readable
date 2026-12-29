@@ -39,10 +39,6 @@ public:
     int m_capacityAndFlags;
 };
 
-template <class K>
-struct hkMapOperations
-{
-};
 
 template <class K, class V, class Ops>
 class hkMapBase
@@ -69,12 +65,6 @@ namespace hkDeepCopier
     hkResult freeDeepCopy(void* p);
 }
 
-// src: RTTI (vtable ??_7hkBaseObject@@6B@)
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {

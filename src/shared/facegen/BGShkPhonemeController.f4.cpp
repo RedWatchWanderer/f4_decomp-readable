@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include <new>
+#include "shared/BShkNonTransformController.h"
 
 // @f4 0x142a519b0
 namespace ns_init_registerPhonemeController {
@@ -13,7 +14,6 @@ public:
     const char* data;
 };
 
-class BShkNonTransformController;
 class BGShkPhonemeController;
 
 // Creates objects of one interface.  src: RTTI

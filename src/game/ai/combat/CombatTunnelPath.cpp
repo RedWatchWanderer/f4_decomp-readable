@@ -28,6 +28,11 @@
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
 #include "shared/VtableObject.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/BSPathingSolution.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "shared/CombatObjectBase.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1409b94a0
 namespace ns_CombatTunnelPath_lambda_3917b636_operator_call {
@@ -336,8 +341,6 @@ float CombatTunnelPathController::CalculateTunnelCost(const CombatPathingRequest
 // @f4 0x1409b9f90
 namespace ns_CombatTunnelPathController_SaveGame {
 class BGSLoadGameBuffer;
-class BSPathingRequest;
-class BSPathingSolution;
 class BSPathingCell;
 class BSPathingDoor;
 class CombatPath;
@@ -406,7 +409,6 @@ class BSPointerHandle : public Handle
 {
 };
 
-class BGSSaveGameBuffer;
 extern "C" bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >& handle, Actor*& actor);
 extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer* buffer, const TESForm* form, unsigned int flags);
 
@@ -1386,7 +1388,6 @@ Registrant* AutoRegisterCombatObject_CombatTunnelPathController_ctor(Registrant*
 // @f4 0x1409bb3a0
 namespace ns_AutoRegisterCreator_ctor_CombatTunnelPathController {
 class CombatTunnelPathController;
-class CombatObjectBase;
 
 template<class Derived, class Base>
 struct BSTDerivedCreator
@@ -1679,7 +1680,6 @@ void* AutoRegisterFactory_scalar_deleting_dtor_CombatTunnelPathController(Polymo
 
 // @f4 0x1409bb720
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatTunnelPathController {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1843,13 +1843,6 @@ void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
 void BSTArrayHeapAllocator_ctor(void* allocator);
 
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
 
 // Makes objects of a class derived from Base.  src: modding community (Buffout 4 PDB)
 template <class T, class Base>

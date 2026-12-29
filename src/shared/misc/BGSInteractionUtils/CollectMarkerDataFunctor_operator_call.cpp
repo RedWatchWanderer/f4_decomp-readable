@@ -16,6 +16,9 @@
 #include <float.h>
 #include <new.h>
 #include <xmmintrin.h>
+#include "SEX.h"
+#include "shared/SubgraphIdentifier.h"
+#include "NiAVObject.h"
 
 namespace DirectX
 {
@@ -154,7 +157,6 @@ namespace ActorValueEvents
 struct ActorValueChangedEvent;
 }
 
-enum SEX : int;
 
 // The enumerator names and the functor member names below are ours.
 namespace BSContainer
@@ -522,10 +524,6 @@ bool GetEventTimeFromClipData(const BSScrapArray<UtilsClipData>& arClipData, con
                               float& arTime, bool abFlag);
 }
 
-struct SubgraphIdentifier
-{
-    unsigned __int64 ulIdentifier;
-};
 
 void SubgraphIdentifier_ctor_BSSubGraphDataTypes(SubgraphIdentifier* pSubgraph);
 
@@ -842,7 +840,6 @@ class bhkWorld : public NiRefObject
     }
 };
 
-class NiAVObject;
 extern bhkWorld* TESObjectCELL_GetbhkWorld(const TESObjectCELL* self);
 extern void hknpBSWorld_markForRead(const hknpBSWorld*);
 extern void hknpBSWorld_unmarkForRead(const hknpBSWorld*);

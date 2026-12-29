@@ -8,6 +8,7 @@
 #include <new>
 #include <functional>
 #include <type_traits>
+#include "shared/HandleManager.h"
 
 // src: PC_PDB_2019 0x141026dc0
 class CombatGroup;
@@ -50,7 +51,6 @@ public:
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > DoorHandle;
 
-class HandleManager;
 template<class T, class Manager> class BSPointerHandleManagerInterface {
 public:
     typedef BSPointerHandle<T, BSUntypedPointerHandle<21,5> > Handle;

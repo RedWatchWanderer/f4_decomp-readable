@@ -3,6 +3,7 @@
 #include "ActorValue.h"
 #include "PowerUtils_GridConnection.h"
 #include "TESObjectREFR.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 class BGSKeyword;
 
@@ -67,10 +68,6 @@ struct BSTScatterTableEntry : protected TStorage<TLookup, TStored>
     BSTScatterTableEntry* pNext;
 };
 
-template <class TEntry>
-class BSTScatterTableHeapAllocator
-{
-};
 
 template <class TLookup, class TStored, template <class, class> class TStorage, class THashPolicy, class TAllocator,
           unsigned int CHUNK>

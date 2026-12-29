@@ -2,6 +2,8 @@
 #include "NiPoint3.h"
 #include "NiTransform.h"
 #include "Actor.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
 
 class BGSSoundDescriptorForm;
 class BGSTerrainManager;
@@ -40,15 +42,7 @@ public:
 };
 
 
-struct NiAVObject {
-    unsigned char pad_0000[0x70];
-    NiTransform m_kWorld;   // 0x70
-};
 
-template <class T> struct NiPointer {
-    T *m_pObject;
-    T *operator->() const { return m_pObject; }
-};
 
 class BSSceneGraph {
 public:

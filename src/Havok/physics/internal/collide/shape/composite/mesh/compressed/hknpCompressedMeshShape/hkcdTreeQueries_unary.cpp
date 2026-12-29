@@ -14,13 +14,16 @@
 // Our accessor for the shared ray layout.
 static __forceinline const hkVector4f& getDirection(const hkcdRay& ray) { return ray.m_direction; }
 #include "hknpCollisionTypes.h"
+#include "shared/hkBitFieldStorage.h"
+#include "shared/hkBitFieldBase.h"
+#include "shared/hknpSparseCompactMap.h"
+#include "shared/hknpCollisionQueryContext.h"
 
 extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[33];       // shape key masks, by the number of bits in use
 extern const hkIntVector hkcdStaticTree_Codec3Axis_v_mask;         // the low four bits of every component
 extern const signed char hkcdRayCastTriangle_flagsToRayResultTable[64];     // ray cast results, by the query flags and the outcome of the edge tests
 extern hkSimdFloat32 hkcdRayCastTriangle_g_tolerance;             // the tolerance added around every triangle
 
-class hknpBody;
 class hknpWorld;
 class hkRefCountedProperties;
 class hknpCompressedMeshShapeData;
@@ -42,22 +45,7 @@ struct hknpCollisionQueryType
 	};
 };
 
-// src: PDB 1.10.155 (struct and members)
-template <typename STORAGE>
-struct hkBitFieldStorage
-{
 
-	STORAGE m_words;
-	int m_numBits;
-};
-
-// src: PDB 1.10.155 (class and members)
-template <typename STORAGE>
-class hkBitFieldBase
-{
-public:
-	STORAGE m_storage;
-};
 
 // src: PDB 1.10.155 (class)
 class hkBitField : public hkBitFieldBase<hkBitFieldStorage<hkArray<hkUint32, hkContainerHeapAllocator> > >
@@ -589,16 +577,6 @@ static __forceinline void setTriangleVertices(hknpTriangleShape& triangle, hkVec
     planes[3] = plane;
 }
 
-// src: PDB 1.10.155 (class and members)
-template <typename T>
-class hknpSparseCompactMap
-{
-public:
-	hkUint32 m_secondaryKeyMask;
-	hkUint32 m_sencondaryKeyBits;
-	hkArray<hkUint16, hkContainerHeapAllocator> m_primaryKeyToIndex;
-	hkArray<T, hkContainerHeapAllocator> m_valueAndSecondaryKeys;
-};
 
 // src: PDB 1.10.155 (class and members)
 class hknpCompositeShape : public hknpShape
@@ -729,15 +707,6 @@ public:
 	hkSimdFloat32 m_earlyOutThreshold;
 };
 
-// src: PDB 1.10.155 (struct and members)
-struct hknpCollisionQueryContext
-{
-	const hknpCollisionQueryDispatcherBase* m_dispatcher;
-	const hknpShapeTagCodec* m_shapeTagCodec;
-	hknpTriangleShape* m_queryTriangle;
-	hknpTriangleShape* m_targetTriangle;
-	hkUint32 m_externallyAllocatedTriangles;
-};
 
 // src: PDB 1.10.155 (struct and members)
 struct hknpCollisionQuery

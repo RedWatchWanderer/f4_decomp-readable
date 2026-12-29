@@ -12,6 +12,9 @@
 #include "shared/HashMap.h"
 #include "shared/IFormFactory.h"
 #include "shared/ScrapBuffer.h"
+#include "shared/TESModel.h"
+#include "shared/ScatterTableEntry.h"
+#include "shared/ScatterEntry.h"
 
 // @f4 0x1404b2e30
 namespace ns_BGSMaterialType_ctor {
@@ -205,14 +208,6 @@ public:
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);                           // looks a form up by its form ID
 
-class TESModel
-{
-public:
-    virtual ~TESModel();
-    void TESModel_LoadModelChunk(TESFile* file);                            // loads MODL/MODT
-
-    uint8_t pad08[0x30 - 0x08];
-};
 
 class BSFixedString
 {
@@ -1851,12 +1846,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint32_t, 8-byte value> (24-byte entry)  // src: modding community
-struct ScatterTableEntry {
-    uint32_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-};
 
 struct BSTScatterTable;
 extern "C" void BSTScatterTableKernel_SetAt_BGSMaterialType_BSTScatterTableHeapAllocator(
@@ -1984,12 +1973,6 @@ void* BSTScatterTableBase_RemoveImpl_BGSMaterialType(UnkMap* map, const uint32_t
 
 // @f4 0x1404b4570
 namespace ns_BSTScatterTableKernel_SetAt_BGSMaterialType_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

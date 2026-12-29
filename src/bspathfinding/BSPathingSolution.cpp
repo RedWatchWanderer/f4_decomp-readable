@@ -22,6 +22,11 @@
 #include "shared/ArrayCount.h"
 #include "shared/Factory.h"
 #include "shared/InitializedOwner.h"
+#include "shared/PathPoint.h"
+#include "shared/MovementMessage.h"
+#include "shared/BSPathingSolution.h"
+#include "shared/ScatterEntry.h"
+#include "BSFixedString.h"
 
 // @f4 0x14249c410
 namespace ns_BSPathingSolution_ctor {
@@ -519,11 +524,6 @@ float BSPathingSolution::ComputeTotalPathLength() const
 
 // @f4 0x14249d410
 namespace ns_BSPathingSolution_ComputeDistanceBetweenParameters {
-struct PathPoint {
-  float x, y, z;
-  PathPoint() {}
-  PathPoint(const PathPoint &p) : x(p.x), y(p.y), z(p.z) {}
-};
 struct HermiteSegment {
   PathPoint cubic, quadratic, linear, origin, displacement;
   float inversePlanarLengthSquared;
@@ -622,7 +622,6 @@ private:
     unsigned char navigationData[0x24];
 };
 
-class MovementMessage;
 
 class BSPathingNode {
 public:
@@ -752,7 +751,6 @@ namespace ns_BSPathingSolution_FindTangentOnPath {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-class MovementMessage;
 class BSVirtualPathingNode;
 
 class BSPathingNode {
@@ -1802,7 +1800,6 @@ uint8_t BSPathingStreamWrite_Write_BSTArray_BSPathingNode_BSTArrayHeapAllocator(
 
 // @f4 0x1424a2b50
 namespace ns_AutoRegisterCreator_ctor_BSPathingSolution {
-class BSPathingSolution;
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
 
@@ -2277,7 +2274,6 @@ PathingLocation* BSVirtualPathingNode_operator_assign(PathingLocation* self, con
 
 // @f4 0x1424a3180
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BSPathingSolution {
-class BSPathingSolution;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -2317,7 +2313,6 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class BSPathingSolution;
 
 // src: RTTI (IBSTCreator<BSPathingSolution>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -2350,7 +2345,6 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class BSPathingSolution;
 
 // src: RTTI (IBSTCreator<BSPathingSolution>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -2377,7 +2371,6 @@ void* IBSTCreator<BSPathingSolution>::AutoRegisterPathing_scalar_deleting_dtor_B
 
 // @f4 0x1424a3270
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BSPathingSolution {
-class BSPathingSolution;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -2411,7 +2404,6 @@ IBSTCreator<BSPathingSolution>* BSTDerivedCreator_BSPathingSolution_ScalarDeleti
 
 // @f4 0x1424a32c0
 namespace ns_IBSTCreator_BSPathingSolution_scalar_deleting_dtor {
-class BSPathingSolution;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -3095,12 +3087,6 @@ void BSTArray_BSPathingNode_BSTArrayHeapAllocator_Remove(Arr* arr, uint32_t inde
 
 // @f4 0x1424a3c10
 namespace ns_BSTScatterTableKernel_SetAt_BSPathingSolution_2 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -3175,13 +3161,6 @@ namespace ns_BSTArray_SetSize_BSPathingSolution {
 struct BSPathingSolution_SmoothHeightsBSPathingRequest_5_SmoothingData;  // `BSPathingSolution::SmoothHeights(BSPathingRequest*)'::`5'::SmoothingData
 class ScrapHeap;
 
-// BSScrapArrayAllocator: a BSTArray block taken from a scrap heap.
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* heap;
-    void* data;
-    uint32_t capacity;
-};
 // BSScrapArrayAllocator::Allocate  // src: modding community (Buffout 4 PDB)
 bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* allocator, uint32_t count, uint32_t itemSize);
 // BSScrapArrayAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
@@ -3441,7 +3420,6 @@ bool BSPathingStream_Trait_BSTArray_BSPathingNode_BSTArrayHeapAllocator_Write(Ou
 
 // @f4 0x1424a4230
 namespace ns_BSPathingStream_Trait_Write_BSVirtualPathingNode {
-class BSFixedString;
 class BSPathingStreamWrite {
 public:
     // The count overload writes four bytes in PathingStreamSaveGame (0x140f400d0).
@@ -3478,7 +3456,6 @@ class BSTSmartPointer {
     T* pPtr;
 };
 
-class MovementMessage;
 class BSVirtualPathingNode {
     // The copy constructor at 0x1424fb530 copies the location, then retains the message.
     BSPathingLocation location;

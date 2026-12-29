@@ -13,6 +13,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "MemoryManager.h"
 
 // @f4 0x1409dd170
 namespace ns_VATSEmotions_lambda_3763db3e_ctor {
@@ -364,7 +365,6 @@ void* BSTEventSink_VATSEvents_ModeChange_scalar_deleting_dtor(void** self, uint3
 // @f4 0x1409dd750
 namespace ns_BSTEventSink_VATSCommand_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);

@@ -23,6 +23,8 @@
 #include "hkcdRay.h"
 #include "havok_base.h"
 #include "shared/BGSEquipIndex.h"
+#include "shared/CombatInventory.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1410090e0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -38,7 +40,6 @@ namespace ns_CombatCoverSearchData_ctor_CombatController {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
 class CombatBehaviorController;
-class CombatInventory;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 struct HandleEntry {
   unsigned iHandleEntryBits;
@@ -384,12 +385,6 @@ public:
     BSUntypedPointerHandle(const BSUntypedPointerHandle& akOther) : iBits(akOther.iBits) {}
     unsigned int iBits;
 };
-template<class T0, class T1> class BSPointerHandle : public T1
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& akOther) : T1(akOther) {}
-};
 
 extern const float DEG_1_CombatCoverUtilities;
 extern float fCombatCoverSecondaryThreatMinDistance_uValue_str;
@@ -404,11 +399,6 @@ enum ACTOR_STANCE
     ACTOR_STANCE_NONE = 0
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t index) { return static_cast<T*>(Allocator::data)[index]; }
-};
 
 class BSNavmeshInfo;
 class BSPathingLocation
@@ -427,7 +417,6 @@ public:
     unsigned char uiClientData;
 };
 
-class Actor;
 class CombatCoverLocation;
 class CombatPathingRequest
 {
@@ -1845,7 +1834,6 @@ struct bhkCollisionQueryResultHandle {
   unsigned __int64 uiHandle;
   bhkCollisionQueryResultHandle() {}
 };
-class hknpShape : public hkReferencedObject {};
 class bhkCollisionQueryRequest {
 public:
   bhkCollisionQueryRequest(const hknpRayCastQuery &, unsigned char);

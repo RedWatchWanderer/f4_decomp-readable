@@ -107,15 +107,6 @@ void hkxVertexBuffer::setNumVertices(int n,
 
 // @f4 0x141ab56f0
 namespace ns_hkArrayUtil_construct_hkxVertexDescription_ElementDecl {
-class hkStringPtr
-{
-public:
-    hkStringPtr();
-    hkStringPtr(const char* value);
-
-private:
-    const char* m_stringAndFlag;
-};
 
 namespace hkTrait
 {
@@ -131,15 +122,6 @@ public:
 };
 extern const char str_empty[];
 
-template <class Enum, class Storage>
-class hkEnum
-{
-public:
-    hkEnum(Enum value) : m_storage(static_cast<Storage>(value)) {}
-
-private:
-    Storage m_storage;
-};
 
 class hkxVertexDescription
 {
@@ -175,32 +157,8 @@ void hkArrayUtil::construct<hkxVertexDescription::ElementDecl>(
 namespace ns_hkxVertexBuffer_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
-// Havok's allocator interface: slot 0 is the destructor, slot 2 frees a block.
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-// Each thread's allocators; heap() serves the class allocators of Havok objects.
-class hkMemoryRouter {
-public:
-    hkMemoryAllocator& heap() { return *m_heap; }
 
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-
-    char m_stackAndTemp[0x58];
-    hkMemoryAllocator* m_heap;
-
-    // s_memoryRouter: the thread-local slot that holds each thread's router
-    static unsigned long hkMemoryRouter_s_memoryRouter;
-};
-
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
 
 // The reference-counted base of Havok objects; the allocated size lives in the top half of the count word.
 class hkReferencedObject : public hkBaseObject {
@@ -256,11 +214,6 @@ template void ConstructInPlace<hkxVertexBuffer>(void*);
 namespace ns_hkArrayBase_hkxVertexDescription_ElementDecl_expandOne {
 typedef unsigned short hkUint16;
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -303,22 +256,7 @@ public:
     int m_capacityAndFlags;
 };
 
-class hkStringPtr
-{
-public:
-    hkStringPtr(const char* s);
 
-    const char* m_stringAndFlag;
-};
-
-template<typename ENUM, typename STORAGE>
-class hkEnum
-{
-public:
-    hkEnum(ENUM e) : m_storage(static_cast<STORAGE>(e)) {}
-
-    STORAGE m_storage;
-};
 
 // The default channel name string (in the game's read-only data).
 extern const char str_empty[];
@@ -406,22 +344,7 @@ public:
     int m_capacityAndFlags;
 };
 
-class hkStringPtr
-{
-public:
-    hkStringPtr(const char* s);
 
-    const char* m_stringAndFlag;
-};
-
-template<typename ENUM, typename STORAGE>
-class hkEnum
-{
-public:
-    hkEnum(ENUM e) : m_storage(static_cast<STORAGE>(e)) {}
-
-    STORAGE m_storage;
-};
 
 // The default channel name string (in the game's read-only data).
 extern const char str_empty[];

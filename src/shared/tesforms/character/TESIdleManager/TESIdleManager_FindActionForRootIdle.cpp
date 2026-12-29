@@ -1,10 +1,10 @@
 #include "f4_common.h"
+#include "TESForm.h"
 
 class BGSAction;
 class IDLE_ANIM_ROOT;
 class NiFormArray;
 class TESDataHandler;
-class TESForm;
 class TESIdleForm;
 class TESIdleManager;
 class NiFormArray {

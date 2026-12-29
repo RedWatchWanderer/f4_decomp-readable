@@ -11,6 +11,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray_inst.h"
 #include "shared/hkObj.h"
+#include "havok_base.h"
 
 // @f4 0x1416a5fe0
 namespace ns_hknpCharacterContext_ctor {
@@ -73,41 +74,7 @@ hknpCharacterContext::hknpCharacterContext(hknpCharacterStateManager const* Mana
 
 // @f4 0x1416a6060
 namespace ns_hknpCharacterContext_dtor {
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual void getClassType();
-    virtual void calcContentStatistics();
-    virtual void deleteThisReferencedObject();
-
-    void removeReference()
-    {
-        if (m_memSize != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((short)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union {
-        long m_memSizeAndRefCount;
-        struct {
-            short m_referenceCount;
-            unsigned short m_memSize;
-        };
-    };
-};
 
 class hknpCharacterStateManager : public hkReferencedObject
 {

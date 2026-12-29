@@ -24,6 +24,9 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/RefCountedBlock.h"
 #include "shared/TESPackageData.h"
+#include "TESForm.h"
+#include "shared/IBSTCreator.h"
+#include "shared/IAIWorldLocation.h"
 
 // @f4 0x14071fe20
 namespace ns_PackageDataCustom_lambda_3763db3e_ctor {
@@ -138,8 +141,6 @@ int32_t PackageDataCustom_lambda_2228d060_operator_call(void** owner)
 namespace ns_TESCustomPackageData_ctor_TESFile {
 class TESFile;
 class TESPackage;
-class TESForm;
-class IProcedureTreeItem;
 
 void MemoryManager_UpdateInitState(MemoryManager* apInstance, uint32_t* apState);     // UpdateInitState: creates the singleton
 extern MemoryManager MemoryManager_Instance_cbuffer;                                   // the memory manager singleton
@@ -445,12 +446,6 @@ public:
     T* pPointer;
 };
 
-// src: PC_PDB_2019
-class TESPackageData {
-public:
-    virtual ~TESPackageData();
-    virtual void InitItem(TESForm* apOwner);
-};
 
 // src: PC_PDB_2019
 class TESCustomPackageData : public TESPackageData {
@@ -653,13 +648,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& crc, uint64_t key, uint32_t seed);
 }
 
-// src: symbol map (IBSTCreator<T>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const;          // slot 1
-};
 
 // src: symbol map (BSTFactoryManager<BSFixedString, IBSTCreator<T>, N, BSTSingletonImplicit>)
 template <class Key, class Creator, int N, template <class> class Singleton>
@@ -713,13 +701,6 @@ public:
     Entry* m_entries;           // 20 + N * 0x18
 };
 
-// src: symbol map (BSTSingletonImplicit<T>)
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 class TESFile;
 
@@ -896,13 +877,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& crc, uint64_t key, uint32_t seed);
 }
 
-// src: symbol map (IBSTCreator<T>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const;          // slot 1
-};
 
 // src: symbol map (BSTFactoryManager<BSFixedString, IBSTCreator<T>, N, BSTSingletonImplicit>)
 template <class Key, class Creator, int N, template <class> class Singleton>
@@ -956,13 +930,6 @@ public:
     Entry* m_entries;           // 20 + N * 0x18
 };
 
-// src: symbol map (BSTSingletonImplicit<T>)
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 class TESFile;
 
@@ -1223,11 +1190,6 @@ template <class T> struct IBSTCreator
     virtual T* Create() const = 0;
 };
 
-template <class T> class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 // Fixed-capacity hash map of creators keyed by type name.
 template <class K, class V, unsigned int N>
@@ -1365,13 +1327,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& crc, uint64_t key, uint32_t seed);
 }
 
-// src: symbol map (IBSTCreator<T>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const;          // slot 1
-};
 
 // src: symbol map (BSTFactoryManager<BSFixedString, IBSTCreator<T>, N, BSTSingletonImplicit>)
 template <class Key, class Creator, int N, template <class> class Singleton>
@@ -1425,13 +1380,6 @@ public:
     Entry* m_entries;           // 20 + N * 0x18
 };
 
-// src: symbol map (BSTSingletonImplicit<T>)
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 class TESFile;
 
@@ -1667,13 +1615,6 @@ public:
     uint8_t pad00[0x20];
 };
 
-// src: symbol map (IBSTCreator<IPackageData>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const;          // slot 1
-};
 
 // src: symbol map (BSTFactoryManager<BSFixedString, IBSTCreator<T>, 256, BSTSingletonImplicit>)
 template <class Key, class Creator, int N, template <class> class Singleton>
@@ -1724,13 +1665,6 @@ public:
     Entry* m_entries;           // 1820
 };
 
-// src: symbol map (BSTSingletonImplicit<T>)
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IPackageData>, 256, BSTSingletonImplicit> PackageDataFactory;
 
@@ -1812,13 +1746,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& crc, uint64_t key, uint32_t seed);
 }
 
-// src: symbol map (IBSTCreator<T>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const;          // slot 1
-};
 
 // src: symbol map (BSTFactoryManager<BSFixedString, IBSTCreator<T>, N, BSTSingletonImplicit>)
 template <class Key, class Creator, int N, template <class> class Singleton>
@@ -1907,7 +1834,6 @@ public:
 class TESObjectREFR;
 class Actor;
 class TESQuest;
-class IAIWorldLocation;
 
 // src: symbol map (BSUntypedPointerHandle<21, 5>)
 template <int IndexBits, int AgeBits>
@@ -2425,10 +2351,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned &, unsigned __int64, unsigned);
 }
 
-template <class T> struct IBSTCreator {
-  virtual ~IBSTCreator();
-  virtual T *Create() const;
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ReferenceHandle;
 

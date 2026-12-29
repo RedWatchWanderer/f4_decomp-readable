@@ -3,6 +3,8 @@
 #include "IKeywordFormBase.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "TESForm.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x14037d8e0
 namespace ns_BGSLocation_dtor {
@@ -94,13 +96,6 @@ public:
     char pad10[0x10];
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void ClearData();
-    char pad08[0x18];
-};
 
 template <class T>
 class NiPointer
@@ -241,7 +236,6 @@ public:
     char taskState[0x38];
 };
 
-class TESObjectREFR;
 class BGSLocation;
 
 class QueuedPromoteReferencesTask : public IOTask

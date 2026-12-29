@@ -489,35 +489,10 @@ int hkaSampleAndCombineUtils::getMaxTrackIndex(const short* trackToBoneMapping, 
 
 // @f4 0x141889b20
 namespace ns_hkaSampleAndCombineUtils_scaleTranslations {
-class __declspec(align(16)) hkSimdFloat32
-{
-public:
-    __m128 m_real;
-    void setFromFloat(const float& x) { const __m128 xx = _mm_load_ss(&x); m_real = _mm_shuffle_ps(xx, xx, 0); }
-    static hkSimdFloat32 fromFloat(const float& x) { hkSimdFloat32 r; r.setFromFloat(x); return r; }
-};
 typedef const hkSimdFloat32& hkSimdFloat32Parameter;
 
-class __declspec(align(16)) hkVector4f
-{
-public:
-    __m128 m_quad;
-    void mul(hkSimdFloat32Parameter s) { m_quad = _mm_mul_ps(m_quad, s.m_real); }
-};
 
-class __declspec(align(16)) hkQuaternionf
-{
-public:
-    __m128 m_vec;
-};
 
-class hkQsTransformf
-{
-public:
-    hkVector4f m_translation;
-    hkQuaternionf m_rotation;
-    hkVector4f m_scale;
-};
 
 class hkaSampleAndCombineUtils
 {

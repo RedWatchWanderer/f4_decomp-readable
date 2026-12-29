@@ -7,6 +7,8 @@
 #include "BSIntrusiveRefCounted.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "shared/BSFastNavmeshTriHandle.h"
+#include "shared/FindMatchingEdgeFunctorUseHandles.h"
 
 // @f4 0x14252a7b0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -21,10 +23,6 @@ namespace ns_PathSmootherActorWidthCast_TripleCheckSegmentAgainstNavMesh {
 extern float fPseudoSweptSegmentMinObstacleWidth_uValue_str;
 
 class BSNavmesh;
-struct BSFastNavmeshTriHandle {
-    BSNavmesh *pNavmesh;
-    unsigned short usTriangle;
-};
 struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
     int iEdge;
     BSFastNavmeshEdgeHandle() {}
@@ -68,7 +66,6 @@ struct EdgeFilterFunctor {
         }
     }
 };
-struct FindMatchingEdgeFunctorUseHandles {};
 struct BSNavmeshRaycast {
     const BSFastNavmeshEdgeLocation &rStartLocation;
     const NiPoint3 &rGoalLocation;

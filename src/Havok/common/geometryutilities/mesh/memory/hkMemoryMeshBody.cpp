@@ -10,6 +10,7 @@
 #include "shared/ThreadData.h"
 #include "shared/ValueBuffer.h"
 #include "shared/hkObj.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141ac2640
 namespace ns_hkAllocateStack_hkMeshVertexBuffer {
@@ -1290,10 +1291,6 @@ void hkArray<Elem, LocalAlloc>::setSize(int n) {
 namespace ns_hkMemoryMeshBody_setTransform {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
-struct hkTransformf
-{
-    __m128 data[4];
-};
 
 class hkSimpleLocalFrame
 {

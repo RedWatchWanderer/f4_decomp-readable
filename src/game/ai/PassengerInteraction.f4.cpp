@@ -14,6 +14,13 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "shared/SyncQueueObj.h"
+#include "BSHandleRefObject.h"
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
+#include "NiAVObject.h"
+#include "BSTEventSink.h"
+#include "BSFixedString.h"
+#include "shared/Visitor.h"
 
 // @f4 0x1409c5600
 namespace ns_PassengerInteraction_InitHavok {
@@ -34,37 +41,8 @@ public:
     Handle kHandle;
 };
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-class HandleManager;
-class NiAVObject;
 class bhkCharacterController;
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
@@ -344,14 +322,6 @@ public:
     T* pObject;
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    void* sourceFiles;
-    uint32_t flags;
-    uint32_t formID;
-    char formState[8];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 };
@@ -375,7 +345,6 @@ struct HandleEntry {
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut);
@@ -546,14 +515,6 @@ public:
     T* pObject;
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    void* sourceFiles;
-    uint32_t flags;
-    uint32_t formID;
-    char formState[8];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 };
@@ -587,7 +548,6 @@ struct HandleEntry {
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut);
@@ -705,7 +665,6 @@ bool PassengerInteraction::EndInteractionImpl(TESActionData& arActionData, bool 
 
 // @f4 0x1409c60c0
 namespace ns_PassengerInteraction_QueuedSync {
-class HandleManager;
 class BGSKeyword;
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -723,19 +682,6 @@ public:
     Handle m_handle;
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 struct BSHandleEntry
 {
@@ -899,7 +845,6 @@ public:
 };
 
 
-struct NiAVObject;
 struct NiNode;
 struct CFilter { uint16_t lo; uint16_t group; };
 struct TaskQueueInterface;
@@ -1015,7 +960,6 @@ public:
 };
 
 class ExtraDataList;
-class NiAVObject;
 class bhkCharacterController {
 public:
     void SetNoSim(bool abNoSim);
@@ -1063,7 +1007,6 @@ struct HandleEntry {
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut)
@@ -1289,12 +1232,6 @@ class BSTArray : public Allocator, public BSTArrayBase
 {
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 template <class Event>
 class BSTEventSource
@@ -1392,7 +1329,6 @@ class NiNode;
 class NiTimeController;
 class NiExtraDataContainer;
 struct BSStringPool { struct Entry; };
-class BSFixedString { public: BSStringPool::Entry* pData; };
 class NiObjectNET : public NiObject {
 public:
     BSFixedString name;   // field names inferred
@@ -1604,7 +1540,6 @@ private:
 
 extern BSSpinLock ExtraInteraction_Lock;
 
-class Visitor;
 
 // Passes each element on to the visitor it holds.
 struct VisitorForwarder

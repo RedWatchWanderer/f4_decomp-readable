@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <math.h>
+#include "shared/NiColorA.h"
+#include "NiPointer.h"
 
 // @f4 0x1401bbf60
 namespace ns_BGSPrimitive_CreateSphere {
@@ -36,12 +38,6 @@ protected:
     static void UpdateInitState(char* apBuffer, unsigned int* apFence) throw();
 };
 
-// src: PC_PDB_2019 (NiColorA)
-class NiColorA
-{
-public:
-    float r, g, b, a;
-};
 
 class BSFadeNode;
 
@@ -214,15 +210,8 @@ public:
     }
     NiPoint3(float xValue, float yValue, float zValue) : x(xValue), y(yValue), z(zValue) {}
 };
-template<class T> class NiPointer {
-public:
-    ~NiPointer();
-private:
-    T* m_pObject;
-};
 
 class BSFadeNode;
-class NiColorA;
 class BSMultiBoundShape;
 class BGSPrimitive {
 public:
@@ -293,15 +282,8 @@ public:
     float x, y, z;
     NiPoint3(float xValue, float yValue, float zValue) : x(xValue), y(yValue), z(zValue) {}
 };
-template<class T> class NiPointer {
-public:
-    ~NiPointer();
-private:
-    T* m_pObject;
-};
 
 class BSFadeNode;
-class NiColorA;
 class BSMultiBoundShape;
 class BGSPrimitive {
 public:
@@ -366,15 +348,8 @@ public:
     }
     NiPoint3(float xValue, float yValue, float zValue) : x(xValue), y(yValue), z(zValue) {}
 };
-template<class T> class NiPointer {
-public:
-    ~NiPointer();
-private:
-    T* m_pObject;
-};
 
 class BSFadeNode;
-class NiColorA;
 class BSMultiBoundShape;
 class BGSPrimitive {
 public:

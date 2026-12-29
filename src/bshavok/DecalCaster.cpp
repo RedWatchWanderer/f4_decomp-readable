@@ -11,6 +11,8 @@
 #include <windows.h>
 #include "BSTArray.h"
 #include <xmmintrin.h>
+#include "shared/CFilter.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141da5810
 namespace ns_DecalCaster_QLargeDecalWidth {
@@ -177,11 +179,6 @@ public:
     unsigned char m_type;            // 0x10
 };
 
-// src: PC_PDB_2019 (CFilter)
-struct CFilter
-{
-    unsigned int uiFilter;   // 0x00
-};
 
 // src: PC_PDB_2019 (hknpBSCustomCollisionFilter)
 class hknpBSCustomCollisionFilter : public hknpCollisionFilter
@@ -386,9 +383,6 @@ namespace DirectX
     extern const XMVECTORI32 g_XMMask3;
 }
 
-class hkcdVertex : public hkVector4f
-{
-};
 
 template <typename T>
 struct hkRelArray
@@ -399,15 +393,6 @@ struct hkRelArray
     hkUint16 m_offset;
 };
 
-struct hknpShapeType
-{
-    enum Enum
-    {
-        CONVEX,
-        CONVEX_POLYTOPE,
-        SPHERE
-    };
-};
 
 class hknpShape : public hkReferencedObject
 {
@@ -478,10 +463,6 @@ public:
     }
 };
 
-struct hknpMaterialId
-{
-    hkUint16 m_value;
-};
 
 struct hknpQueryFilterData
 {

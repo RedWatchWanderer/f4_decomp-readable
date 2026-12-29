@@ -22,6 +22,8 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/ScatterEntry.h"
 #include "shared/ScatterTableEntry.h"
+#include "NiPointer.h"
+#include "shared/BSTScatterTableEntry.h"
 
 // @f4 0x140737170
 namespace ns_BSTempEffectSPG_lambda_3917b636_operator_call {
@@ -280,12 +282,6 @@ public:
     BSTArray<SETTING_VALUE, BSTArrayHeapAllocator> values;
 };
 
-template<class T> class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class BSTempEffect
 {
@@ -541,15 +537,6 @@ namespace BSCRC32
 class BGSLoadGameBuffer;
 class BSGeometry;
 
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    bool operator!() const { return m_pObject == 0; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019
 class BGSShaderParticleGeometryData
@@ -577,14 +564,6 @@ struct BSTScatterTableDefaultHashPolicy
 {
 };
 
-// src: symbol map (BSTScatterTableEntry<Key, Value, Storage>)
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-    Key key;                        // 00
-    Value value;                    // 08
-    BSTScatterTableEntry* next;     // 10
-};
 
 // src: symbol map (BSTScatterTableTraits<Key, Value, Storage, HashPolicy, Allocator, N>)
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, int N>
@@ -896,14 +875,6 @@ class BSGeometry : public NiAVObject
 
 class BGSShaderParticleGeometryData;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-};
 
 class BSTempEffect
 {

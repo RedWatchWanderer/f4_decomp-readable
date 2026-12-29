@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <new>
 #include "Setting.h"
+#include "BSTEventSink.h"
 
 // @f4 0x141276af0
 namespace ns_HelpMessageManager_ResetHelpMessage {
@@ -508,7 +509,6 @@ void HelpMessageManager_Data_GetConvertedDescriptionFromMessageForm(char* arg0)
 
 // @f4 0x141277600
 namespace ns_HelpMessageManager_Data_SaveGame {
-class TESForm;
 
 // src: PC_PDB_2019
 class BGSSaveGameBuffer
@@ -549,14 +549,6 @@ public:
     uint32_t m_size;        // 14
 };
 
-// src: PC_PDB_2019
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_data;
-};
 
 class BGSMessage;
 
@@ -758,9 +750,6 @@ uint32_t Find_HelpMessageManager_Data_BSTArrayHeapAllocator_BGSMessage(Array* ar
 
 // @f4 0x141277b00
 namespace ns_Find_HelpMessageManager_Data_BSTArrayHeapAllocator_BSFixedString {
-struct BSFixedString {
-    __int64* pData;
-};
 
 // HelpMessageManager::Data is 64 bytes with a BSFixedString member at offset 8
 // src: PDB 1.10.155
@@ -866,11 +855,6 @@ public:
     uint32_t uiData08;
 };
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 class ControlsRemappedEvent;
 

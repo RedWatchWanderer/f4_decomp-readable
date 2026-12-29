@@ -6,6 +6,7 @@
 #include "BSScrapArray.h"
 #include <new>
 #include "TESForm.h"
+#include "shared/ArrayEqualFunctor.h"
 
 // @f4 0x140ec5440
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -88,12 +89,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 };
 
 
-// src: PDB 1.10.155 (struct template, the equality call)
-template <class TFirst, class TSecond>
-struct ArrayEqualFunctor
-{
-    bool operator()(const TFirst& arLeft, const TSecond& arRight) const { return arLeft == arRight; }
-};
 
 // src: PDB 1.10.155 (function templates Find over a BSTArray, with their parameters)
 template <class T, class TFunctor, class TAllocator, class TValue>

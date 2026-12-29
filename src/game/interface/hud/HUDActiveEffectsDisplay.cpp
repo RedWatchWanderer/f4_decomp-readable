@@ -19,6 +19,9 @@
 #include "shared/RegistryKey.h"
 #include "shared/SinkFlag.h"
 #include "shared/SinkLock.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "shared/BSTValueRequestEvent.h"
 
 // @f4 0x140a06b60
 namespace ns_HUDActiveEffectsDisplay_lambda_3917b636_operator_call {
@@ -118,10 +121,6 @@ template <class T> struct BSTValueEventSinkData {
   bool changed;
 };
 
-template <class E> class BSTEventSink {
-public:
-  virtual ~BSTEventSink() throw() {}
-};
 struct PlayerActiveEffectIconsEvent;
 template <class E> class BSTValueEventSink : public BSTEventSink<E> {
 public:
@@ -1599,7 +1598,6 @@ void Scaleform_GFx_MemberValueSet_dtor(ScaleformArrayData* array)
 // @f4 0x140a087d0
 namespace ns_BSTEventSink_PlayerActiveEffectIconsEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -1637,7 +1635,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
@@ -2518,19 +2515,8 @@ enum BSEventNotifyControl {
     BSEventNotifyControl_Stop = 1
 };
 
-template <class Event>
-class BSTEventSource;
 
-// Receives events of one type.  src: RTTI
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(Event& event, BSTEventSource<Event>* source) = 0;
-};
 
-template <class T0>
-class BSTValueRequestEvent;
 struct PlayerActiveEffectIconsEvent;
 
 namespace BSTGlobalEvent {

@@ -3,6 +3,8 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 #include <new>
+#include "NiAVObject.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x141c62270
 namespace ns_NiPSysCylinderEmitter_CopyMembers {
@@ -178,15 +180,7 @@ void SaveBinary(NiPSysCylinderEmitterView* object, PairStream& stream)
 
 // @f4 0x141c624b0
 namespace ns_NiPSysCylinderEmitter_ctor_char {
-class NiAVObject;
 
-struct NiColorA
-{
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 extern uint8_t NiPSysCylinderEmitter_vftable[];
 

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x1406a8150
 namespace ns_BGSPackageDataNameMap_Load {
@@ -40,11 +41,6 @@ public:
     bool NextChunk();
 };
 
-// A reference count kept in the object.  src: PC_PDB_2019 BSIntrusiveRefCounted
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
 // The names of the package data of a package template.  src: PC_PDB_2019 BGSPackageDataNameMap
 class BGSPackageDataNameMap : public BSIntrusiveRefCounted {

@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hknpCollisionTypes.h"
 extern "C" __declspec(align(16)) const int HK_MASKTOCMP_F[64];
 
 // @f4 0x140057570
@@ -17,12 +18,6 @@ namespace ns_BGSConveyorBelt_lambda_fc2cdbda_operator_call {
 
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hknpBodyId {
-  hkUint32 m_value;
-};
-struct hknpMaterialId {
-  unsigned short m_value;
-};
 class hknpSurfaceVelocity : public hkReferencedObject {
 public:
   enum Space { WORLD, LOCAL };
@@ -48,11 +43,6 @@ public:
   char m_signals[0x28];
   hknpMaterial *m_entries;
   hknpMaterialId addEntry(const hknpMaterial &);
-};
-class hknpBody {
-public:
-  char m_transformAndShape[0x70];
-  hknpMaterialId m_materialId;
 };
 class hknpThreadSafetyCheck {
 public:

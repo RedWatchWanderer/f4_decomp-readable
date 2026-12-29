@@ -2,19 +2,11 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141751350
 namespace ns_hknpMotionUtil_buildSolverVelocities {
-class hknpSimulationThreadContext;
 class hknpWorld;
-struct hknpMotionId
-{
-    unsigned int value;
-};
-struct hknpMotionPropertiesId
-{
-    unsigned short value;
-};
 // src: PDB 1.10.155
 class hknpSolverVelocity
 {

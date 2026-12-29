@@ -7,6 +7,13 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "shared/BGSPackageDataList.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "BSHandleRefObject.h"
+#include "shared/IProcedureTreeExecState.h"
+#include "shared/IAIWorldLocation.h"
+#include "shared/BSPathingRequest.h"
 
 // @f4 0x1406ff250
 #pragma push_macro("VF1")
@@ -17,7 +24,6 @@ class TESPackage;
 class Actor;
 class AIProcess;
 class TESObjectREFR;
-class BGSPackageDataList;
 
 class BSHandleRefObject {
 public:
@@ -63,8 +69,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H {};
 
 template <class H>
 class BSPointerHandleManager {
@@ -75,7 +79,6 @@ public:
     };
 };
 
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
@@ -262,13 +265,6 @@ void BGSProcedureSit::InitActorLocation(BGSProcessContext &arContext, BGSVisitPr
 namespace ns_BGSProcedureSitSleepExecState_ProcessHigh {
 class Actor;
 class TESPackage;
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() {
-    if (!(_InterlockedDecrement((long *)&m_uiRefCount) & 1023))
-      DeleteThis();
-  }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   bool HasFormFlag(unsigned bit) const { return (iFormFlags >> bit) & 1; }
@@ -303,7 +299,6 @@ public:
       : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectHandle;
 
@@ -314,8 +309,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
@@ -415,7 +408,6 @@ public:
     void (*NextTarget)(IAITarget *);
   } *methods;
 };
-class IProcedureTreeExecState {};
 class BGSProcedureActivateExecState : public IProcedureTreeExecState {};
 class BSPathingRequest {
 public:
@@ -592,7 +584,6 @@ public:
   unsigned iBits;
   BSUntypedPointerHandle(const BSUntypedPointerHandle &other) : iBits(other.iBits) {}
 };
-template <class T, class Storage> class BSPointerHandle : public Storage {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectHandle;
 template <class T> class NiPointer {
 public:
@@ -628,7 +619,6 @@ struct HandleEntry {
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
@@ -700,7 +690,6 @@ public:
   unsigned char ucProcessLevel;
   ObjectHandle GetCurrentFurniture() const;
 };
-class IProcedureTreeExecState {};
 class BGSProcedureActivateExecState : public IProcedureTreeExecState {};
 class BGSProcessContext {
 public:
@@ -710,8 +699,6 @@ public:
   BGSProcessContext(TargetContext *data, IProcedureTreeExecState *state)
       : pData(data), pExecState(state), bNodeSucceeded(false), bNodeFailed(false), bNodeRunning(false) {}
 };
-class IAIWorldLocation;
-class BSPathingRequest;
 class BGSProcedureSitSleepExecState {
   void *dispatch;
   IAITarget *pFurniture;

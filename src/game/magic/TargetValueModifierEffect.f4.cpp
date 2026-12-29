@@ -4,6 +4,9 @@
 #include "BSPointerHandle.h"
 #include "BSTArray_inst.h"
 #include "BSTEventSink.h"
+#include "shared/HandleManager.h"
+#include "BSTSingletonSDM.h"
+#include "shared/BSSemaphore.h"
 
 // @f4 0x140c889f0
 namespace ns_ProcessLists_ForHighProcessArray_FinishFrenzyFunctor {
@@ -55,7 +58,6 @@ struct HandleEntry
 
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -89,18 +91,8 @@ public:
 
 struct PositionPlayerEvent;
 
-struct BSTSingletonSDMOpStaticBuffer {};
 
-template <class T, class Op>
-struct BSTSingletonSDM
-{
-    Op Storage;
-};
 
-struct BSSemaphore
-{
-    void* pHandle;
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 

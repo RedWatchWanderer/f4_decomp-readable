@@ -22,6 +22,16 @@
 #include "shared/Member8_Object.h"
 #include "shared/PointerList.h"
 #include "BSFixedString.h"
+#include "NiPointer.h"
+#include "shared/CombatBehaviorExpression.h"
+#include "shared/CombatBehaviorContextBase.h"
+#include "shared/CombatBehaviorStaticBlackboardBase.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/BehaviorFrame.h"
+#include "shared/BehaviorFrames.h"
+#include "BSHandleRefObject.h"
+#include "shared/HandleManager.h"
+#include "Actor.h"
 
 // @f4 0x14115e6c0
 namespace ns_CombatBehaviorMagic_lambda_3763db3e_ctor {
@@ -398,36 +408,8 @@ public:
     Handle kHandle;
 };
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-class HandleManager;
 class Actor;
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
@@ -573,8 +555,6 @@ bool CombatBehaviorContextMagic::CheckDetection() const
 namespace ns_CombatBehaviorContextMagic_CheckAim {
 // src: PC_PDB_2019 0x14115f4b0
 
-class Actor;
-class HandleManager;
 
 template <unsigned int Bits, unsigned int Shift>
 class BSUntypedPointerHandle {
@@ -992,12 +972,6 @@ namespace ns_CombatBehaviorCastImmediateSpell_Update {
 // src: PDB 1.10.155
 struct CombatBehaviorThread;
 
-struct CombatBehaviorStack
-{
-    unsigned __int8* pBuffer;
-    unsigned int uiBufferSize;
-    unsigned int uiSize;
-};
 
 struct CombatBehaviorObjectPtr
 {
@@ -1382,13 +1356,6 @@ struct CombatBehaviorContextMagic
     NiPointer<CombatProjectileAimController> spAimController;  // 0x18
 };
 
-// src: PDB 1.10.155
-struct CombatBehaviorStack
-{
-    unsigned char* pBuffer;      // 0x00
-    unsigned int uiBufferSize;   // 0x08
-    unsigned int uiSize;         // 0x0c
-};
 
 // src: PDB 1.10.155
 struct CombatBehaviorObjectPtr
@@ -2708,10 +2675,6 @@ Cursor* CombatBehaviorStack_Allocate_CombatBehaviorPrepareDualCast(Buffer* buffe
 
 // @f4 0x141161f30
 namespace ns_CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextMagic {
-// The engine's heap.  src: reasoned name
-struct MemoryManager {
-    char unknown000[1];
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -4350,12 +4313,6 @@ class CombatBehaviorThread;
 class CombatInventoryItem;
 class CombatBehaviorContextMagic;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 class CombatBehaviorEquipContext;
 
@@ -4366,12 +4323,6 @@ public:
     Func pFunc;
 };
 
-template <class Func>
-class CombatBehaviorExpression
-{
-public:
-    Func Function;
-};
 
 // The byte stack the contexts of a behaviour thread live on.
 class CombatBehaviorStack
@@ -4802,8 +4753,6 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMagic>::EnterConte
 
 // @f4 0x1411638f0
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMagic_Exit {
-class CombatBehaviorContextBase;
-template <class T, class Base> class CombatBehaviorStaticBlackboardBase;
 template <class T> class CombatStaticBlackboardMemberArray;
 
 class CombatBehaviorContextMagic
@@ -4820,12 +4769,6 @@ public:
     uint32_t uiSize;            // 0x18
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 class CombatBehaviorStack
 {
@@ -4904,11 +4847,6 @@ struct SpellContext {
 };
 extern void CombatBehaviorContextMagic_StopCast(SpellContext*);
 
-struct CombatBehaviorStack {
-    unsigned char* pBuffer;
-    unsigned uiBufferSize;
-    unsigned uiSize;
-};
 
 struct BehaviorFrame {
     const void* node;
@@ -5349,18 +5287,6 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorPrepareDualCast_GetType()
 // @f4 0x141163fc0
 namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorContextMagic {
 struct CombatBehaviorTreeNode;
-struct BehaviorFrame {
-    const CombatBehaviorTreeNode* node;
-    unsigned int offset;
-};
-struct BehaviorFrames {
-    unsigned int capacity;
-    union { BehaviorFrame* heap; BehaviorFrame local[16]; } storage;
-    unsigned int size;
-    const BehaviorFrame* data() const {
-        return (capacity & 0x80000000) ? storage.local : storage.heap;
-    }
-};
 class CombatBehaviorThread {
 public:
     struct ObjectPtr {

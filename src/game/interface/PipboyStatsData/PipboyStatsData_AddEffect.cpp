@@ -4,6 +4,8 @@
 #include "BSFixedString.h"
 #include "BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount.h"
 #include "ActorValue.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 class BSFixedStringCS {
 public:
@@ -96,7 +98,6 @@ static inline void FreeBlock(void *mem) {
     MemoryManager::Instance().Deallocate(mem, false);
 }
 
-class DynamicMemoryManagementPol;
 template <class T, int Limit, class Policy> class BSStringT {
 public:
     T *pString;
@@ -151,7 +152,6 @@ struct Entry {
     PipboyObject *value;
     Entry *next;
 };
-struct NoOpPreviousValueFunctor {};
 // Each map passes its kernel as the receiver, followed by the entries and hash.
 struct Kernel;
 struct EffectKernel;

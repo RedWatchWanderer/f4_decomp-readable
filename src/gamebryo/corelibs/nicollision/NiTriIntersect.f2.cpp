@@ -139,18 +139,6 @@ bool NiTriIntersect::Test(float fTime)
 
 // @f4 0x141bf5010
 namespace ns_NiTriIntersect_TestE0xF0 {
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) { x = fX; y = fY; z = fZ; }
-    NiPoint3& operator=(const NiPoint3& pt) { x = pt.x; y = pt.y; z = pt.z; return *this; }
-    NiPoint3 Cross(const NiPoint3& pt) const { return NiPoint3(y * pt.z - z * pt.y, z * pt.x - x * pt.z, x * pt.y - y * pt.x); }
-    float operator*(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
-};
 
 class NiTriIntersect {
 public:
@@ -293,18 +281,6 @@ bool NiTriIntersect::TestE0xF0()
 
 // @f4 0x141bf5190
 namespace ns_NiTriIntersect_TestE0xF1 {
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) { x = fX; y = fY; z = fZ; }
-    NiPoint3& operator=(const NiPoint3& pt) { x = pt.x; y = pt.y; z = pt.z; return *this; }
-    NiPoint3 Cross(const NiPoint3& pt) const { return NiPoint3(y * pt.z - z * pt.y, z * pt.x - x * pt.z, x * pt.y - y * pt.x); }
-    float operator*(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
-};
 
 class NiTriIntersect {
 public:
@@ -504,18 +480,6 @@ bool NiTriIntersect::TestE0xF2()
 
 // @f4 0x141bf53d0
 namespace ns_NiTriIntersect_TestE1xF0 {
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) { x = fX; y = fY; z = fZ; }
-    NiPoint3& operator=(const NiPoint3& pt) { x = pt.x; y = pt.y; z = pt.z; return *this; }
-    NiPoint3 Cross(const NiPoint3& pt) const { return NiPoint3(y * pt.z - z * pt.y, z * pt.x - x * pt.z, x * pt.y - y * pt.x); }
-    float operator*(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
-};
 
 class NiTriIntersect {
 public:

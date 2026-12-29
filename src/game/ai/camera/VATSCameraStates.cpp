@@ -17,6 +17,11 @@
 #include "shared/NiRefObj.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "NiMatrix3.h"
+#include "shared/HandleRefObject.h"
+#include "NiPointer.h"
+#include "NiTransform.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14083e400
 namespace ns_VATSCameraStates_lambda_3917b636_operator_call {
@@ -65,11 +70,6 @@ namespace ns_VATSCamera_ModFuncLookAtObject_Execute {
 // aim the camera rotation and field of view at the tracked object, then apply
 // the first-person offset when the player is riding a moving object.
 
-class NiMatrix3
-{
-public:
-    float m_afData[12];
-};
 
 class NiAVObject
 {
@@ -146,9 +146,6 @@ extern "C" void VATSCamera_ModFuncLookAtObject_Execute(StateOutput& arOutput, co
 
 // @f4 0x14083e940
 namespace ns_VATSCamera_ModFuncLookAtEuler_Execute {
-struct NiMatrix3 {
-    char pad00[0x30];
-};
 
 namespace VATSCamera {
     struct StateOutput {
@@ -204,12 +201,6 @@ public:
     float unknown004;
 };
 
-class NiMatrix3
-{
-public:
-    bool ToEulerAnglesZYX(float&, float&, float&) const;
-    void FromEulerAnglesZXY(float, float, float);
-};
 
 struct VATSCamera_StateOutput
 {
@@ -259,14 +250,6 @@ public:
     float components[3];
 };
 
-class NiMatrix3 {
-public:
-    bool ToEulerAnglesZYX(float& z, float& y, float& x) const;
-    void FromEulerAnglesZXY(float z, float x, float y);
-
-private:
-    float entry[3][3];
-};
 
 namespace BSSpring {
 template <class T> class SpringState {
@@ -948,12 +931,6 @@ public:
     }
 };
 
-struct HandleRefObject
-{
-    virtual void Unknown00();
-    virtual void DeleteThis();          // 0x08
-    volatile long refCount;
-};
 
 class TargetObject
 {
@@ -1002,31 +979,6 @@ ActorLookCameraState::~ActorLookCameraState() throw()
 // @f4 0x14083f930
 namespace ns_VATSCamera_ActorLookCameraState_Activate {
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(const NiPointer& ptr)
-    {
-        return operator=(ptr.m_pObject);
-    }
-
-    NiPointer& operator=(T* pObject)
-    {
-        if (m_pObject != pObject)
-        {
-            T* pOld = m_pObject;
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 // A matrix row. Assignment goes through the by-value setter: the game copies the first component through a general
 // register and the other three through SSE registers, which is how this forwarding compiles.
 class __declspec(align(16)) NiPoint4
@@ -1058,29 +1010,8 @@ public:
     NiPoint4 m_pEntry[3];
 };
 
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
-// The handle-managed part of a reference: the low 10 bits of its count are the references.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        unsigned int uiNewRefCount = _InterlockedDecrement((long*)&m_uiRefCount);
-        if ((uiNewRefCount & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-class Actor : public TESForm, public BSHandleRefObject
-{
-};
 
 class VATSCamera
 {

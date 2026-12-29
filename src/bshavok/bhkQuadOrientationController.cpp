@@ -10,6 +10,9 @@
 #include <intrin.h>
 #include <type_traits>
 #include "BSSpinLock.h"
+#include "shared/Matrix.h"
+#include "shared/hknpThreadSafetyCheck.h"
+#include "Setting.h"
 
 // @f4 0x141e168c0
 namespace ns_bhkQuadOrientationController_SetSizeImpl {
@@ -23,10 +26,6 @@ void bhkQuadOrientationController_SetSizeImpl(bhkQuadOrientationController* obje
 
 // @f4 0x141e168d0
 namespace ns_bhkQuadOrientationController_UpdateSupportQueryLocationsImpl {
-// A 4x4 float matrix.  src: reasoned name
-struct Matrix {
-    float m[16];  // 0x00
-};
 
 // Four floats in one 16-byte record.  src: reasoned name
 struct Vec4 {
@@ -585,13 +584,6 @@ private:
     hknpCollisionResult m_hit;
 };
 
-// src: PC_PDB_2019 callee names.
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 // src: reasoned names from the physics body and motion lookups.
 struct hknpBody
@@ -802,15 +794,7 @@ void init_StabilityRightC()
 
 // @f4 0x142b14aa0
 namespace ns_init_bUseCastFromOffset {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -901,16 +885,7 @@ void atexit_StabilityRightC() { BSFixedString_dtor(&StabilityRightC); }
 
 // @f4 0x142c00a60
 namespace ns_atexit_bUseCastFromOffset {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bUseCastFromOffset;

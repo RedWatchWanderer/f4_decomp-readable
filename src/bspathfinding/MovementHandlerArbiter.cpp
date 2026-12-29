@@ -14,6 +14,10 @@
 #include "shared/MovementArbiter.h"
 #include "shared/ScatterEntry.h"
 #include "shared/StaticObject.h"
+#include "shared/IMovementHandlerAgent.h"
+#include "BSTArray_inst.h"
+#include "shared/BSTDerivedCreator.h"
+#include "MemoryManager.h"
 
 // @f4 0x1424e7d30
 namespace ns_MovementHandlerArbiter_ctor {
@@ -24,7 +28,6 @@ public:
     uint8_t data[0x18];
 };
 
-class IMovementHandlerAgent;
 struct MovementHandlerUpdateDataSmallDelta;
 struct MovementHandlerOutputDataSmallDelta;
 
@@ -381,7 +384,6 @@ void MovementHandlerArbiter_UpdateLargeDelta_MovementUpdateDataLargeDelta(Moveme
 
 // @f4 0x1424e8120
 namespace ns_MovementHandlerArbiter_AddAgent {
-class IMovementHandlerAgent;
 class MovementInterfaceType;
 
 class MovementAgent {
@@ -882,9 +884,6 @@ bool FindAgentByType(NamedObject* object, const FixedString* name)
 
 // @f4 0x1424e85a0
 namespace ns_Find_IMovementHandlerAgent_BSFixedString {
-struct IMovementHandlerAgent;
-class BSFixedString;
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
 
 template<class T, class Predicate, class Allocator, class Value>
 unsigned Find(const BSTArray<T, Allocator>&, const Value&, unsigned, Predicate&);
@@ -1081,10 +1080,8 @@ unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** item, void* arg3, v
 
 // @f4 0x1424e88f0
 namespace ns_AutoRegisterCreator_ctor_MovementHandlerArbiter {
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class MovementArbiter;
 class MovementHandlerArbiter;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
@@ -1205,18 +1202,11 @@ AutoRegisterFactory<BSTDerivedCreator<MovementHandlerArbiter, MovementArbiter >,
 
 // @f4 0x1424e8990
 namespace ns_AutoRegisterMovementArbiterCreator_MovementHandlerArbiter_ctor {
-class MovementArbiter
-{
-};
 
 class MovementHandlerArbiter
 {
 };
 
-template <class Derived, class Base>
-struct BSTDerivedCreator
-{
-};
 
 template <class Key, class Base, int Size>
 class BSTCreateFactoryManager
@@ -1347,13 +1337,11 @@ void IMovementHandlerAgentPtrArray::BSTArray_IMovementHandlerAgent_BSTArrayHeapA
 // @f4 0x1424e8cd0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementHandlerArbiter {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementArbiter;
 
 // src: RTTI (IBSTCreator<MovementArbiter>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1381,13 +1369,11 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterCreator_scalar_deleting_dtor_Mov
 // @f4 0x1424e8d20
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementHandlerArbiter {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementArbiter;
 
 // src: RTTI (IBSTCreator<MovementArbiter>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1415,13 +1401,11 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 // @f4 0x1424e8d70
 namespace ns_AutoRegisterMovementArbiterCreator_scalar_deleting_dtor_MovementHandlerArbiter {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementArbiter;
 
 // src: RTTI (IBSTCreator<MovementArbiter>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1448,7 +1432,6 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterMovementArbiterCreator_scalar_de
 
 // @f4 0x1424e8dc0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementHandlerArbiter {
-class MovementArbiter;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1482,7 +1465,6 @@ IBSTCreator<MovementArbiter>* BSTDerivedCreator_MovementHandlerArbiter_ScalarDel
 
 // @f4 0x1424e8e10
 namespace ns_IBSTCreator_MovementArbiter_scalar_deleting_dtor {
-class MovementArbiter;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1776,21 +1758,15 @@ void BSTScatterTableKernel_ConstructEntry_MovementArbiter(ChainTarget* target, v
 
 // @f4 0x1424e9210
 namespace ns_BSTDerivedCreator_MovementHandlerArbiter_MovementArbiter_Create {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-class MovementArbiter;
 
 class MovementHandlerArbiter;
 
-template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 MovementArbiter* MovementHandlerArbiter_ctor(void* memory);  // MovementHandlerArbiter's constructor; returns the new object
@@ -2188,10 +2164,6 @@ void BSTScatterTableBase_SetAtImpl_MovementArbiter(Object* self, void** arg2, vo
 
 // @f4 0x1424e98b0
 namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize {
-struct FixedString
-{
-    const char* text;
-};
 
 struct StringArray
 {

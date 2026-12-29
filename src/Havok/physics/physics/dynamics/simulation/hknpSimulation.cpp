@@ -5,11 +5,11 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1418f9610
 namespace ns_hknpSimulation_checkConsistencyOfCacheGrids {
 class hknpWorld;
-class hknpCollisionCache;
 class hknpCollisionCacheStream;
 
 // src: PC_PDB_2019 (hkBlockStream<T>)

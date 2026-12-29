@@ -313,14 +313,7 @@ ConcreteFormFactory<BGSMovableStatic, 38>::~ConcreteFormFactory()
 
 // @f4 0x1402f12b0
 namespace ns_ConcreteObjectFormFactory_BGSMovableStatic_38_42_3_dtor {
-class BGSMovableStatic;
 
-// Creates forms of one type.  src: RTTI
-class IFormFactory
-{
-public:
-    virtual void* Create();
-};
 
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 void IFormFactory_dtor(IFormFactory* factory);

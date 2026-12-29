@@ -8,6 +8,7 @@
 #include <math.h>
 #include <stdarg.h>
 #include "shared/ArrData.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x1422f9d80
 namespace ns_Scaleform_GFx_Stream_ctor_File {
@@ -113,11 +114,6 @@ struct ResourceHolder
     uint64_t unk38;
 };
 
-struct RefCounted
-{
-    uint64_t unk00;
-    long refCount;
-};
 
 struct Manager
 {

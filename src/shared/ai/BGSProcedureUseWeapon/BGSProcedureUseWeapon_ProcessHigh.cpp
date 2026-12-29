@@ -21,12 +21,18 @@
 #include <intrin.h>
 #include <math.h>
 #include <stddef.h>
+#include "shared/BGSPackageDataList.h"
+#include "shared/BGSAimModel.h"
+#include "shared/BGSLocalizedString.h"
+#include "shared/BGSPreloadable.h"
+#include "shared/BGSLocalizedStringDL.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "ActorPackage.h"
 
 class TESRace;
 
 class BGSAction;
 class BGSEquipSlot;
-class BGSPackageDataList;
 class ExtraDataList;
 class TBO_InstanceData;
 // src: PC_PDB_2019 TESBoundObject and its embedded components
@@ -101,7 +107,6 @@ enum WEAPON_TYPE {};
 enum STAGGER_MAGNITUDE {};
 enum SOUND_LEVEL {};
 enum WEAPONHITBEHAVIOR {};
-class BGSAimModel;
 class BGSBlockBashData;
 class BGSImpactDataSet;
 class BGSKeywordForm;
@@ -116,10 +121,6 @@ class TESLevItem;
 class BSFixedStringCS {
 public:
   BSStringPool::Entry *pData;
-};
-class BGSLocalizedString {
-public:
-  BSFixedStringCS StringData;
 };
 class TESFullName : public BaseFormComponent {
 public:
@@ -158,7 +159,6 @@ class BGSEquipType : public BaseFormComponent {
 public:
   BGSEquipSlot *pEquipSlot;
 };
-class BGSPreloadable : public BaseFormComponent {};
 class BGSMessageIcon : public BaseFormComponent {
 public:
   TESIcon Icon;
@@ -178,10 +178,6 @@ class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
 public:
   BGSKeyword **pKeywordsA;
   unsigned int uiNumKeywords;
-};
-class BGSLocalizedStringDL {
-public:
-  unsigned int uiID;
 };
 class TESDescription : public BaseFormComponent {
 public:
@@ -504,19 +500,6 @@ static_assert(offsetof(BGSAttackDataMap, AttackDataMap.pTable) == 0x38, "attack 
 namespace BSContainer {
 enum ForEachResult { kStop = 0, kContinue = 1 };
 }
-template <class T> class BSTArrayConstIterator {
-public:
-  BSTArrayConstIterator(const T *apCurrent) : pCurrent(apCurrent) {}
-  BSTArrayConstIterator(const BSTArrayConstIterator &arRhs) : pCurrent(arRhs.pCurrent) {}
-  ~BSTArrayConstIterator() {}
-  bool operator!=(const BSTArrayConstIterator &arRhs) const { return pCurrent != arRhs.pCurrent; }
-  const T &operator*() const { return *pCurrent; }
-  BSTArrayConstIterator &operator++() {
-    ++pCurrent;
-    return *this;
-  }
-  const T *pCurrent;
-};
 template <class T, class Allocator> class BSTArrayWithOps : public BSTArray<T, Allocator> {
 public:
   BSTArrayWithOps() {}
@@ -872,7 +855,6 @@ public:
 };
 
 class BGSProcessContext;
-class ActorPackage;
 class IVisitProcedures;
 enum PROCESS_TYPE {};
 class IProcedureTreeExecState {

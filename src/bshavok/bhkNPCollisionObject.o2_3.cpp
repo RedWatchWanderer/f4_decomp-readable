@@ -10,6 +10,10 @@
 #include <atomic>
 #include <xmmintrin.h>
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "NiAVObject.h"
+#include "shared/NiTFlags.h"
+#include "NiPointer.h"
+#include "NiExtraData.h"
 
 // @f4 0x141d810a0
 namespace ns_bhkNPCollisionObject_HasInstance {
@@ -122,27 +126,13 @@ bool bhkNPCollisionObject_RemoveProperty(Object* self, uint16_t flags)
 
 // @f4 0x141d81840
 namespace ns_bhkNPCollisionObject_ReleaseSystemInstance {
-class NiAVObject;
 class NiCollisionObject : public NiObject {
     NiAVObject* m_pkSceneObject;
-};
-template <class T, class Owner>
-class NiTFlags {
-    T m_value;
 };
 class bhkNPCollisionObjectBase : public NiCollisionObject {
     NiTFlags<uint16_t, bhkNPCollisionObjectBase> flags;
 };
 
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 class hknpPhysicsSystemData;
 class hknpPhysicsSystem;
@@ -196,17 +186,7 @@ void bhkNPCollisionObject_LockMotionImpl(BhkNpcSelf* self)
 
 // @f4 0x141d81890
 namespace ns_bhkNPCollisionObjectUnlinked_LinkExtraData_dtor {
-// src: Gamebryo object hierarchy and scene object accessors.
-class NiExtraData : public NiObject
-{
-public:
-    virtual ~NiExtraData() throw(); // Q14: This cleanup does not propagate exceptions.
 
-private:
-    BSFixedString m_kName;
-};
-
-class NiAVObject;
 
 class NiCollisionObject : public NiObject
 {
@@ -217,16 +197,6 @@ private:
     NiAVObject* m_pkSceneObject;
 };
 
-// src: PC_PDB_2019 scatter table specialization; field names follow their roles.
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 struct BSTSetKeyValuePolicy
 {
@@ -380,22 +350,7 @@ bhkNPCollisionObjectUnlinked::LinkExtraData::~LinkExtraData()
 // @f4 0x141d81930
 namespace ns_bhkNPCollisionObjectUnlinked_ctor_uint {
 
-// src: RTTI (NiObject)
-// Gamebryo smart pointer: holds a reference on the object.  src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* pObject) : m_pObject(pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
 
-    T* m_pObject;
-};
-
-class NiAVObject;
 
 // src: PC_PDB_2019 (NiCollisionObject::NiCollisionObject is protected)
 class NiCollisionObject : public NiObject

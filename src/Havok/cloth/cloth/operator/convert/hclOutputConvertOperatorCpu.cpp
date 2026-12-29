@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <emmintrin.h>
 #include <xmmintrin.h>
+#include "shared/hclOperator.h"
 
 // @f4 0x141ec0f70
 namespace ns_hclOutputConvertOperator_ctor_hclOutputConvertOperatorCpu {
@@ -156,14 +157,6 @@ public:
     unsigned int m_currentShadowIndex;
 };
 
-// src: RTTI and the operator's buffer index layout.
-class hclOperator : public hkReferencedObject
-{
-public:
-    const char* m_name;
-    unsigned int m_operatorId;
-    unsigned int m_operatorType;
-};
 
 // src: Reasoned names for the input and output vertex format mappings.
 struct hclRuntimeConversionInfo
@@ -445,10 +438,6 @@ void convertVerts_hclConverterHalfFloat3_hclOutputConvertOperatorCpu(const void*
 
 // @f4 0x141ec17b0
 namespace ns_hclConverterHalfFloat3_write {
-struct hkVector4f
-{
-    __m128 m_quad;
-};
 
 struct hclConverterHalfFloat3
 {

@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "shared/BSShapeConstructor.h"
 #include "shared/NiColorA.h"
+#include "NiMatrix3.h"
 
 // @f4 0x141ce2a50
 namespace ns_BSGeometryConstructor_AddOrientedWireBox {
@@ -15,15 +16,7 @@ public:
     NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
 };
 extern const NiPoint3 NiPoint3_ZERO; // NiPoint3::ZERO
-class NiColorA;
-class NiMatrix3;
 
-class BSShapeConstructor
-{
-public:
-    BSShapeConstructor() {}
-    virtual ~BSShapeConstructor();
-};
 
 class BSOrientedBoxConstructor : public BSShapeConstructor
 {
@@ -65,8 +58,6 @@ public:
     float z;
 };
 
-class NiColorA;
-class NiMatrix3;
 
 // Builds an arrow of the given head size along a direction.
 class BSArrowConstructor : public BSShapeConstructor {
@@ -96,16 +87,7 @@ void BSGeometryConstructor::AddWireArrow(const NiPoint3& arStart, const NiPoint3
 
 // @f4 0x141ce2e00
 namespace ns_BSGeometryConstructor_AddDisk {
-class NiPoint3;
-class NiColorA;
-class NiMatrix3;
 
-class BSShapeConstructor
-{
-public:
-    BSShapeConstructor() {}
-    virtual ~BSShapeConstructor();
-};
 
 extern float DEG_360_BSGeometryConstructor;
 
@@ -137,16 +119,7 @@ void BSGeometryConstructor::AddDisk(float afRadius, const NiPoint3& arCenter, co
 
 // @f4 0x141ce2ee0
 namespace ns_BSGeometryConstructor_AddShape {
-class NiColorA
-{
-public:
-    float red;
-    float green;
-    float blue;
-    float alpha;
-};
 
-class NiMatrix3;
 class ScrapHeap;
 
 class BSScrapArrayAllocator
@@ -245,7 +218,6 @@ namespace ns_BSGeometryConstructor_AddWireShape {
 // Adds the wireframe of a shape, placed at a position with a rotation, in one colour.
 
 // src: PC_PDB_2019 (class name)
-class NiMatrix3;
 
 // src: PC_PDB_2019 (class name)
 class BSScrapArrayAllocator {

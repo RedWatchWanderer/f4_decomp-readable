@@ -7,6 +7,8 @@
 #include <cstdint>
 #include "shared/Vector4.h"
 #include "shared/hkbVariableBindingSet.h"
+#include "shared/AllocatorVtable.h"
+#include "shared/hkArr.h"
 
 // @f4 0x1419bc110
 namespace ns_hkMath_quadReciprocal_hkbPoseMatchingGenerator {
@@ -37,37 +39,9 @@ namespace ns_hkbPoseMatchingGenerator_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
-// The base of Havok's reference-counted objects.  src: modding community (Buffout 4 PDB)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    long m_memSizeAndRefCount;
-};
-// Havok's four-float vector.  src: modding community (Buffout 4 PDB)
-struct hkVector4f {
-    __m128 m_quad;
-};
 // Entry of Havok's vector constant table: the identity rotation (0, 0, 0, 1).  src: reasoned (value read from the
 // game's data; the symbol map has no name for it)
 extern __m128 g_vectorfConstants_32_m128_f32_0;
-// A rotation.  src: modding community (Buffout 4 PDB)
-struct hkQuaternionf {
-    HK_FORCE_INLINE void setIdentity() { m_vec.m_quad = g_vectorfConstants_32_m128_f32_0; }
-    hkVector4f m_vec;
-};
-// Havok's one-byte boolean.  src: modding community (Buffout 4 PDB)
-class hkBool {
-public:
-    HK_FORCE_INLINE hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
-// Havok's enum stored in a smaller integer.  src: modding community (Havok headers)
-template <typename ENUM, typename STORAGE>
-class hkEnum {
-public:
-    HK_FORCE_INLINE hkEnum(ENUM e) : m_storage(static_cast<STORAGE>(e)) {}
-    STORAGE m_storage;
-};
 // A generator that blends its children by weight.  src: PC_PDB_2019 (class name)
 class hkbBlenderGenerator : public hkReferencedObject {
 public:
@@ -158,13 +132,6 @@ struct HeapAllocator
 };
 extern HeapAllocator hkContainerHeapAllocator_s_alloc;  // hkContainerHeapAllocator::s_alloc
 
-// Havok memory-router allocator interface.
-struct AllocatorVtable
-{
-    void* reserved;
-    void* (__fastcall* allocate)(void* allocator, unsigned __int64 size);
-    void (__fastcall* deallocate)(void* allocator, void* p, unsigned __int64 size);
-};
 struct Allocator
 {
     AllocatorVtable* vtable;
@@ -305,13 +272,6 @@ namespace ns_hkbPoseMatchingGenerator_isValid {
 // Havok behaviour-graph types; layouts and names from the 2019-10-20 PC build.
 // src: PC_PDB_2019 0x1419bcbd0
 
-class hkStringPtr
-{
-public:
-    const char* m_stringAndFlag;  // 0x00
-
-    hkStringPtr& operator=(const char* string);  // src: PC_PDB_2019 0x1414b01e0
-};
 
 class hkbCharacter;
 
@@ -640,11 +600,6 @@ struct TlsBlock {
     TlsAlloc* alloc58;
 };
 
-struct hkArr {
-    void* data;
-    uint32_t size;
-    uint32_t capAndFlags;
-};
 
 hkArr* target(hkArr* self, uint32_t flags) {
     uint32_t cap = self->capAndFlags;

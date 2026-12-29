@@ -10,6 +10,7 @@
 #include "BSScript_IVirtualMachine.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "shared/BSTArrayIteratorBase.h"
 
 extern const char str_s_2[];
 extern const char str_No_variables[];
@@ -23,7 +24,6 @@ public:
 };
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
-struct BSTArrayIteratorBase { ~BSTArrayIteratorBase() {} };
 template<class T>
 struct NameIterator : BSTArrayIteratorBase {
     T* current;

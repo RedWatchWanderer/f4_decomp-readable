@@ -9,6 +9,11 @@
 #include "BSTEventSink.h"
 #include <intrin.h>
 #include <new>
+#include "BSTEventSource.h"
+#include "shared/BSIntToType.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSTArray_inst.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -22,7 +27,6 @@ inline void operator delete(void* apPtr)
 struct AnimationDataCleanupEvent;
 struct AnimationDataSetupEvent;
 enum BSEventNotifyControl;
-template <class TSourceEvent> class BSTEventSource;
 
 namespace BSStringPool
 {
@@ -40,11 +44,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiData, unsigned int auiInitialValue);
 }
 
-// src: PDB 1.10.155 (struct template BSIntToType)
-template <int TypeValue>
-struct BSIntToType
-{
-};
 
 namespace BSCRC32
 {
@@ -276,16 +275,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored, TTab
 {
 };
 
-// src: PDB 1.10.155 (struct BSIntrusiveRefCounted: the member, the constructor, IncRef and DecRef)
-struct BSIntrusiveRefCounted
-{
-    BSIntrusiveRefCounted() : uiRefCount(0) {}
-
-    unsigned int IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
-
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155 (struct template BSTSmartPointerIntrusiveRefCount: Acquire and Release)
 template <class T>
@@ -362,30 +351,6 @@ public:
     uint8_t unknown036[0x2];
 };
 
-// src: PDB 1.10.155 (class template BSTArray: the bases, the constructor, the destructor and Clear)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-    ~BSTArray() { Clear(true); }
-
-    void Clear(bool abFreeMemory)
-    {
-        T* pElement = static_cast<T*>(this->QBuffer());
-        if (pElement)
-        {
-            const unsigned int uiCount = size;
-            for (unsigned int uiElement = 0; uiElement < uiCount; ++uiElement)
-            {
-                pElement->~T();
-                ++pElement;
-            }
-            if (abFreeMemory) this->Deallocate();
-            size = 0;
-        }
-    }
-};
 
 
 // A name that is released with its owner: ??_GSubgraphClipData 0x141617ad0 calls ~BSFixedString for it.
@@ -411,13 +376,6 @@ struct SubgraphClipData
     bool bBindingsAddedToSingleton;                                                         // 51
 };
 
-// src: PDB 1.10.155 (struct template BSAutoLockWriteLockPolicy: Lock and Unlock)
-template <class TLockObj>
-struct BSAutoLockWriteLockPolicy
-{
-    static void Lock(TLockObj& aLock) { aLock.LockForWrite(); }
-    static void Unlock(TLockObj& aLock) { aLock.UnlockWrite(); }
-};
 
 // src: PDB 1.10.155 (struct template BSTSDMTraits; the size, 0x1)
 template <class TSDMInstance, class TSDMOp>

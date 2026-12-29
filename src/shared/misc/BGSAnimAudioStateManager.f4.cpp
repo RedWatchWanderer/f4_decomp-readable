@@ -20,6 +20,7 @@
 #include <emmintrin.h>
 #include "TESForm.h"
 #include <new>
+#include "shared/HandleManager.h"
 
 // @f4 0x14016c210
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -39,7 +40,6 @@ public:
 
 class TESObjectREFR;
 class BGSSoundDescriptorForm;
-class HandleManager;
 
 struct HandleEntry
 {
@@ -678,10 +678,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -694,9 +690,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -995,28 +988,7 @@ struct Unknown_Functor {
 // The empty string.
 extern const char str_empty[];
 
-// The engine heap.  src: f4decomp_symbols.json (MemoryManager::AutoScrapBuffer members)
-class MemoryManager {
-public:
-    // A block of scrap memory freed when it goes out of scope.
-    class AutoScrapBuffer {
-    public:
-        AutoScrapBuffer(size_t auiSize, size_t auiAlignment);
-        ~AutoScrapBuffer();
 
-        void* pPtr;
-    };
-};
-
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString members)
-class BSFixedString {
-public:
-    BSFixedString(const char* apString);
-    BSFixedString(BSFixedString&& arString);
-    ~BSFixedString();
-
-    const char* pString;
-};
 
 // A BSTArray<BSFixedString, BSScrapArrayAllocator>.  src: PC_PDB_2019 (BSTArray layout)
 struct Unknown_Array {
@@ -1086,13 +1058,6 @@ void BSStringUtilities_Split_BSFixedString_BSScrapArrayAllocator(const char* apS
 
 // @f4 0x14016ff00
 namespace ns_BSTScatterTableKernel_ConstructEntry_AnimSoundEntry {
-// The engine's interned string; its copy constructor lives in the shared
-// symbol map.  src: reasoned name (shared symbol map)
-class BSFixedString {
-public:
-    void* data;  // +0x00
-    BSFixedString(const BSFixedString& aOther);
-};
 
 // A reference counted object whose count is its first field.  src: reasoned name
 struct RefCountedObject {

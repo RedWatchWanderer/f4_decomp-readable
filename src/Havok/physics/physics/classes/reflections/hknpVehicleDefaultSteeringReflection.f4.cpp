@@ -1,5 +1,6 @@
 // Functions of Havok/physics/physics/classes/reflections/hknpVehicleDefaultSteeringReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "havok_base.h"
 
 // @f4 0x141e08a80
 namespace ns_hknpVehicleDefaultSteering_scalar_deleting_dtor {
@@ -76,11 +77,6 @@ struct Element
     uint8_t unk00[0x1];
 };
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {

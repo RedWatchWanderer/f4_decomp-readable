@@ -9,6 +9,7 @@
 #include "shared/RCntPtr.h"
 #include "shared/ScaleformHeap.h"
 #include "shared/ThunkInfo.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x14220b850
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_PressAndTapGestureEvent_1 {
@@ -12375,7 +12376,6 @@ ElemArray::~ElemArray() {
 
 // @f4 0x142218670
 namespace ns_Scaleform_ArrayStaticBuff_dtor {
-struct RefCounted;
 
 struct RefObject
 {

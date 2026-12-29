@@ -5,6 +5,7 @@
 #include <new>
 #include "hknpSolverInfo.h"
 #include <intrin.h>
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1418f9e00
 namespace ns_hknpNarrowPhaseTask_init {
@@ -163,10 +164,6 @@ public:
 };
 
 class hkBlockStreamAllocator;
-class hknpBody;
-class hknpMotion;
-class hknpBodyQuality;
-class hknpMaterial;
 class hknpSolverData;
 struct hkIntSpaceUtil
 {
@@ -1592,20 +1589,7 @@ namespace ns_hkArray_setSize_hknpNarrowPhaseTask {
 
 class hkMemoryAllocator;
 
-// src: Havok (hkResult)
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult() {}
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 // src: Havok (hkArrayUtil)
 struct hkArrayUtil
@@ -1653,17 +1637,6 @@ public:
     };
 };
 
-// src: Havok (hkArrayBase<T>)
-template <class T>
-class hkArrayBase
-{
-public:
-    int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
-
-    T* m_data;                  // 00
-    int m_size;                 // 08
-    int m_capacityAndFlags;     // 0c
-};
 
 // src: PC_PDB_2019 0x1418fc820
 template <class T, class Allocator>

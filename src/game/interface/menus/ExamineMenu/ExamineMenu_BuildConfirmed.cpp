@@ -2,15 +2,15 @@
 #include "BSFixedString.h"
 #include "BSReadWriteLock.h"
 #include "BSTArray.h"
+#include "Actor.h"
+#include "BSExtraData.h"
 
-class Actor;
 class ActorEquipManager;
 class BGSConstructibleObject;
 class BGSEquipSlot;
 class BGSInventoryInterface;
 class BGSObjectInstanceExtra;
 class BGSSoundDescriptorForm;
-class BSExtraData;
 class TBO_InstanceData;
 class TESContainer;
 class TESFurniture;

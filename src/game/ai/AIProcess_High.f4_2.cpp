@@ -7,6 +7,10 @@
 #include "Setting.h"
 #include <new>
 #include <float.h>
+#include "BSHandleRefObject.h"
+#include "shared/HandleManager.h"
+#include "shared/BSPathingStreamRead.h"
+#include "Actor.h"
 
 // @f4 0x140e3b8f0
 namespace ns_AIProcess_CallforHelpQueued {
@@ -18,19 +22,6 @@ private:
     uint8_t formState[0x18];
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-private:
-    volatile long refCount;
-};
 
 class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -82,7 +73,6 @@ public:
 template <class T, class Handle = BSUntypedPointerHandle<> >
 class BSPointerHandle : public Handle {};
 
-class HandleManager;
 template <class T, class Manager = HandleManager>
 class BSPointerHandleManagerInterface {
 public:
@@ -214,7 +204,6 @@ class BSNavmeshInfo;
 class BSPathingCell;
 class BSPathingAvoidNodeArray;
 class BSPathingStreamWrite;
-class BSPathingStreamRead;
 class Pathing;
 class ObjectstoAcquire;
 struct KeySource;
@@ -244,18 +233,6 @@ private:
     char remainingFormData[5];
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&refCountAndHandle) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCountAndHandle;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -725,7 +702,6 @@ public:
     }
 };
 class TESObjectREFR;
-class Actor;
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 typedef BSPointerHandle<Actor> ActorHandle;
 extern const ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;

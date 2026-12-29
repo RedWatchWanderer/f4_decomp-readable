@@ -2,6 +2,9 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x140c1d900
 namespace ns_PipboyLogData_PopulateStatsVisitor_Visit {
@@ -95,23 +98,13 @@ extern const BSFixedString PipboyLogData_StatNameKeySC;
 extern const BSFixedString PipboyLogData_StatShowIfZeroKeySC;
 extern const BSFixedString PipboyLogData_StatValueKeySC;
 
-struct BSTScatterTableDefaultKVStorage {};
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
 };
 
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-	Key key;
-	Value value;
-	BSTScatterTableEntry* pNext;
-};
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator {};
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, int InitialSize>
 struct BSTScatterTableTraits {};

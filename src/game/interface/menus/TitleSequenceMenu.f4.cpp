@@ -7,16 +7,10 @@
 #include <ctype.h>
 #include <string.h>
 #include "shared/IMenu.h"
+#include "BSFixedString.h"
 
 // @f4 0x1412b4ce0
 namespace ns_TitleSequenceMenu_ProcessMessage {
-class BSFixedString {
-public:
-    const char* QString() const;
-
-private:
-    const char* data;
-};
 
 namespace Scaleform {
 namespace GFx {

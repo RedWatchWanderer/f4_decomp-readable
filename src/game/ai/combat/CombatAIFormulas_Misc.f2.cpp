@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "Setting.h"
 #include <math.h>
+#include "shared/CombatBlackboardKey.h"
 
 // @f4 0x14123eb60
 namespace ns_CombatAIFormulas_CalcDetectionRange {
@@ -161,10 +162,6 @@ class AITimeStamp {
 public:
   float fTime;
   float GetAge() const { return AITimer_fTimer - fTime; }
-};
-template <class T> class CombatBlackboardKey {
-public:
-  unsigned int uiKey;
 };
 class CombatBlackboard {
 public:

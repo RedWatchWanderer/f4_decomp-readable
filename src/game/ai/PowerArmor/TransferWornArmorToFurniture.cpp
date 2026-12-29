@@ -4,6 +4,7 @@
 #include "BSTArray_inst.h"
 #include "BSReadWriteLock.h"
 #include "Actor.h"
+#include "shared/BSTArrayIterator.h"
 
 void BSTArrayBase_ctor(BSTArrayBase* apArray);
 void BSTArrayBase_dtor(BSTArrayBase* apArray);
@@ -51,21 +52,6 @@ public:
     }
 };
 
-// Range-for support of BSTArray.  src: PC_PDB_2019 (BSTArray iterator)
-template <class T> class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* apItem) : pItem(apItem) {}
-    T& operator*() const { return *pItem; }
-    BSTArrayIterator& operator++()
-    {
-        ++pItem;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pItem != arOther.pItem; }
-
-    T* pItem;
-};
 
 template <class T, class A> inline BSTArrayIterator<T> begin(BSTArray<T, A>& arArray)
 {

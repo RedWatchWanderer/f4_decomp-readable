@@ -8,6 +8,8 @@
 #include "BSPointerHandle.h"
 #include <math.h>
 #include <new>
+#include "BSFixedString.h"
+#include "shared/HandleManager.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
@@ -15,7 +17,6 @@ class TESWorldSpace;
 class TESObjectCELL;
 class TESDataHandler;
 class TaskQueueInterface;
-class BSFixedString;
 
 
 class ExtraDataList {
@@ -30,7 +31,6 @@ public:
     T* m_pObject;
 };
 
-class HandleManager {};
 struct HandleEntry {
     uint32_t iHandleEntryBits;
     uint32_t pad04;

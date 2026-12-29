@@ -2,15 +2,10 @@
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141a68d50
 namespace ns_finishLoadedObjecthkaAnnotationTrackAnnotation {
-class hkFinishLoadedObjectFlag { public: int m_finishing; };
-class hkStringPtr {
-public:
-    hkStringPtr(hkFinishLoadedObjectFlag f);
-    const char* m_stringAndFlag;
-};
 struct NamedEntry {
     NamedEntry(hkFinishLoadedObjectFlag f) : m_name(f) {}
     uint64_t m_id;          // 00
@@ -27,12 +22,6 @@ void finishLoadedObjecthkaAnnotationTrackAnnotation(void* p, int finishing) {
 
 // @f4 0x141a68d80
 namespace ns_finishLoadedObjecthkaAnnotationTrack {
-class hkFinishLoadedObjectFlag { public: int m_finishing; };
-class hkStringPtr {
-public:
-    hkStringPtr(hkFinishLoadedObjectFlag f);
-    const char* m_stringAndFlag;
-};
 
 // Havok type-info finishLoadedObject callback
 void finishLoadedObjecthkaAnnotationTrack(void* p, int finishing) {

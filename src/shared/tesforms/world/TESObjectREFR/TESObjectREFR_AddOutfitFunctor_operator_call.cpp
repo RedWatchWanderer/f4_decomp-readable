@@ -15,6 +15,10 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
+#include "shared/ContainerObject.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "BSFixedString.h"
 inline void operator delete(void* apPtr)
 {
     MemoryManager::Instance().Deallocate(apPtr, false);
@@ -23,7 +27,6 @@ class BGSKeyword;
 class BGSOutfit;
 class BGSInventoryItem;
 class ContainerItemExtra;
-class ContainerObject;
 class ExtraDataList;
 class ExtraOutfitItem;
 class TESBoundObject;
@@ -62,12 +65,6 @@ enum LeveledListAllBelowForce
     DEFAULT = 0,
     ALWAYS = 1,
     SHIFT_UP = 2
-};
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
 };
 struct BSIntrusiveRefCounted
 {
@@ -113,28 +110,8 @@ public:
     T* GetPtr() const { return pPtr; }
     T* pPtr;
 };
-template <class T>
-class BSTArrayConstIterator;
 template <class T, class TAllocator>
 class BSTArray;
-template <class T>
-class BSTArrayConstIterator
-{
-    template <class TElement, class TArrayAllocator>
-    friend class BSTArray;
-public:
-    ~BSTArrayConstIterator() {}
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-protected:
-    BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
-    const T* pCurrent;
-};
 template <class T, class TAllocator>
 class BSTArray : protected TAllocator, public BSTArrayBase
 {
@@ -236,7 +213,6 @@ class BGSLoadFormBuffer;
 class BGSPreviewTransform;
 class BGSSaveFormBuffer;
 class BGSSoundTagComponent;
-class BSFixedString;
 class TESFile;
 namespace BGSMod
 {

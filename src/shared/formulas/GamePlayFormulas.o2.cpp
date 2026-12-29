@@ -9,6 +9,7 @@
 #include "shared/Dispatcher.h"
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
+#include "Actor.h"
 
 // @f4 0x1406639d0
 namespace ns_GamePlayFormulas_lambda_3917b636_operator_call {
@@ -958,7 +959,6 @@ struct ItemData
     ItemExtra* extra;  // 0x08
 };
 
-struct Actor;
 
 extern const float fVATSCriticalChargeMult_uValue_str;
 extern const float fVATSCriticalChargeBase_uValue_str;

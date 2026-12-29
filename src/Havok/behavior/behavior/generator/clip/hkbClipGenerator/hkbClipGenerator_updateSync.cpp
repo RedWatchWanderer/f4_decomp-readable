@@ -1,6 +1,11 @@
 #include "f4_common.h"
 #include "hkbContext.h"
 #include "havok_base.h"
+#include "shared/hkbVariableBindingSet.h"
+#include "shared/hkPseudoRandomGenerator.h"
+#include "shared/hkbVariableBounds.h"
+#include "shared/hkbEventProperty.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
 
 class hkaAnimation;
 class hkaAnimationControlListener;
@@ -13,11 +18,8 @@ class hkbNodeInfo;
 class hkbNodePartitionInfo;
 class hkbStateListener;
 class hkbStateMachine;
-class hkbVariableBindingSet;
 class hkbVariableInfo;
 class hkbVariableValueSet;
-class hkPseudoRandomGenerator;
-struct hkbVariableBounds;
 
 class hkaAnimationBinding : public hkReferencedObject
 {
@@ -85,12 +87,6 @@ public:
     hkaDefaultAnimationControlMapperData* m_mapper;
 };
 
-class hkbEventProperty
-{
-public:
-    int m_id;
-    hkRefPtr<hkbEventPayload> m_payload;
-};
 
 class hkbClipTrigger
 {
@@ -170,14 +166,6 @@ public:
     hkbNodeInfo* m_nodeInfo;
 };
 
-class hkbGeneratorPartitionInfo
-{
-public:
-    unsigned int m_boneMask[8];
-    unsigned int m_partitionMask[1];
-    short m_numBones;
-    short m_numMaxPartitions;
-};
 
 class hkbGeneratorSyncInfo
 {

@@ -25,6 +25,9 @@
 #include <DirectXMath.h>
 #include <math.h>
 #include <new>
+#include "shared/HandleManager.h"
+#include "SEX.h"
+#include "shared/BSPathingActorAttributes.h"
 
 class BSNavmeshInfo;
 
@@ -51,7 +54,6 @@ public:
 
 class BSPathingDoor;
 class BGSAction;
-class HandleManager;
 
 template<class T0> struct BSTSmartPointerIntrusiveRefCount
 {
@@ -283,7 +285,6 @@ inline float FlightACos(float fValue)
 struct EVENT_COLLECT_FILTER;
 struct MeasuredObject;
 struct Vec3;
-enum SEX { SEX_NONE = 0 };
 namespace BGSAnimationSubGraphDataSingleton { enum Role { ROLE_NONE = 0 }; }
 namespace AnimationSystemUtils { struct UtilsClipData { uint64_t unk[4]; ~UtilsClipData(); }; }
 namespace InteractionUtils
@@ -341,17 +342,6 @@ public:
     float fNormalizedSpeedAtGoal;
 };
 
-// src: PC_PDB_2019 BSPathingActorAttributes
-class BSPathingActorAttributes
-{
-public:
-    float fRadius;
-    float fHeight;
-    float fFloatHeight;
-    void* spLockData;
-    unsigned int uiData;
-    unsigned char ucTraversalFlags;
-};
 
 // src: PC_PDB_2019 BSPathingRequest
 class BSPathingRequest : public BSIntrusiveRefCounted

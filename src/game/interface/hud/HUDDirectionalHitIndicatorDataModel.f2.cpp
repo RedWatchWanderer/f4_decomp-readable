@@ -1,21 +1,15 @@
 // Functions of game/interface/hud/HUDDirectionalHitIndicatorDataModel in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <math.h>
+#include "NiPoint3.h"
+#include "Actor.h"
 
 // @f4 0x140a27820
 namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_932a4241_operator_call {
 // addr: 0x140a27820
 // src: reasoned name (PC_PDB_2019 0x140a27820, hit indicator lambda)
 
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
 
-struct Actor;
 
 struct HitIndicatorData
 {

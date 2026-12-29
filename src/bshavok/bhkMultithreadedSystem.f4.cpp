@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "MemoryManager.h"
+#include "shared/BSEventFlag.h"
 
 // @f4 0x141db8f30
 namespace ns_bhkMultithreadedSystem_ctor {
@@ -49,10 +50,6 @@ struct ScopedMemoryContext {
   uint32_t saved;
 };
 
-class BSEventFlag {
-public:
-  void *handle;
-};
 
 namespace BSJobs {
 class JobList {

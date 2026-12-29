@@ -4,6 +4,7 @@
 #include <windows.h>
 #include "hkPlanarPrelude.h"
 #include "shared/Pointer.h"
+#include "havok_base.h"
 
 // @f4 0x1414b0100
 namespace ns_hkStringPtr_ctor {
@@ -282,13 +283,6 @@ void hkAllocate_char(unsigned int value)
 
 // @f4 0x1414b05f0
 namespace ns_hkArray_char_hkContainerHeapAllocator_dtor_hkStringPtr {
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
 struct hkArray48 {
@@ -310,13 +304,6 @@ void hkArray_char_hkContainerHeapAllocator_dtor(hkArray48* self) {
 
 // @f4 0x1414b0660
 namespace ns_hkInplaceArray_char_255_hkContainerHeapAllocator_dtor {
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
 struct hkArray48 {
@@ -399,13 +386,6 @@ int32_t* hkArrayBase_char_reserve_hkStringPtr(hkArray16* self, int32_t* res, voi
 
 // @f4 0x1414b0790
 namespace ns_hkArray_char_hkContainerHeapAllocator_clearAndDeallocate_hkStringPtr {
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
 struct hkArray48 {

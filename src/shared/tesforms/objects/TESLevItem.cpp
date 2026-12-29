@@ -20,6 +20,8 @@
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableCounts.h"
 #include "shared/TableEntry.h"
+#include "shared/FixedString.h"
+#include "shared/RefPtr.h"
 
 // @f4 0x14031c630
 namespace ns_TESLevItem_lambda_b4f61d57_ctor {
@@ -179,10 +181,6 @@ int TESLevItem_GetMaxLevelDifference(void)
 namespace ns_TESLevItem_GetOverrideName {
 struct NamedForm;
 struct FullNameComponent;
-struct FixedString
-{
-    const char* text;
-};
 
 struct NameEntry
 {
@@ -908,9 +906,6 @@ void BSTScatterTableBase_SetAtImpl_TESLevItem_BGSLocalizedString_BSTScatterTable
 
 // @f4 0x14031d430
 namespace ns_BSTScatterTableDefaultKVStorage_TESLevItem_BGSLocalizedString_ctor {
-struct RefPtr {
-    void* pointee;
-};
 
 void BSFixedStringCS_ctor_2(RefPtr* self, const RefPtr* rhs);
 

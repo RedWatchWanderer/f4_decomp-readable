@@ -19,6 +19,7 @@
 #include "BSScrapArray.h"
 #include "NiObject.h"
 #include <xmmintrin.h>
+#include "NiMatrix3.h"
 
 // @f4 0x141bccb10
 namespace ns_NiSkinData_LinkObject {
@@ -190,19 +191,6 @@ private:
     MEM_CONTEXT previousContext;
 };
 
-class NiObject : public NiRefObject
-{
-public:
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
-};
 
 class NiSkinData : public NiObject
 {
@@ -257,21 +245,6 @@ int NiSkinData_BoneVertData_Compare(Object* apArg1, Object2* apArg2)
 
 // @f4 0x141bcced0
 namespace ns_NiSkinData_BoneData_ctor {
-// A point of three floats, copied member by member.
-struct NiPoint3
-{
-	float x;  // 00
-	float y;  // 04
-	float z;  // 08
-
-	NiPoint3& operator=(const NiPoint3& a_other)
-	{
-		x = a_other.x;
-		y = a_other.y;
-		z = a_other.z;
-		return *this;
-	}
-};
 
 // A row of four floats, copied member by member.
 struct NiPoint4
@@ -565,27 +538,9 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 
 extern "C" int NiSkinData_BoneVertData_Compare(const void* first, const void* second);
 
-class NiMatrix3
-{
-public:
-    float m_pEntry[3][4];
-};
-
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
 
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    unsigned int m_uiRefCount;
-};
+
 
 class NiSkinData : public NiObject
 {

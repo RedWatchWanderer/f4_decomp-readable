@@ -7,6 +7,7 @@
 #include <emmintrin.h>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "havok_base.h"
 
 // @f4 0x141ec7b80
 namespace ns_hkaSplineCompressedAnimation_TrackCompressionParams_ctor {
@@ -267,22 +268,8 @@ namespace ns_hkaSplineCompressedAnimation_writeReal {
 typedef float hkReal;
 typedef unsigned char hkUint8;
 
-template <class T>
-class hkArrayBase {
-public:
-    int getSize() const { return m_size; }
-    T& operator[](int i) { return m_data[i]; }
 
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
-struct hkContainerHeapAllocator {};
-
-template <class T, class Allocator>
-class hkArray : public hkArrayBase<T> {
-};
 
 class hkaSplineCompressedAnimation {
 private:
@@ -846,12 +833,6 @@ void hkaSplineCompressedAnimation_handleEndianQuaternion(int index, void* arg)
 
 // @f4 0x141ec9960
 namespace ns_hkaSplineCompressedAnimation_isStatic {
-// src: PC_PDB_2019 0x141ec9960
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
 __forceinline __m128 quadFabs(__m128 v)
 {
@@ -914,29 +895,9 @@ hkVector4f hkaSplineCompressedAnimation::getMean(const hkArray<hkVector4f>& P)
 
 // @f4 0x141ec9a80
 namespace ns_hkaSplineCompressedAnimation_getMin {
-class hkVector4f {
-public:
-    void setMin(const hkVector4f& a, const hkVector4f& b) { m_quad = _mm_min_ps(a.m_quad, b.m_quad); }
 
-    __m128 m_quad;
-};
 
-template <class T>
-class hkArrayBase {
-public:
-    int getSize() const { return m_size; }
-    const T& operator[](int i) const { return m_data[i]; }
 
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-struct hkContainerHeapAllocator {};
-
-template <class T, class Allocator>
-class hkArray : public hkArrayBase<T> {
-};
 
 class hkaSplineCompressedAnimation {
 private:
@@ -955,29 +916,9 @@ hkVector4f hkaSplineCompressedAnimation::getMax(const hkArray<hkVector4f, hkCont
 
 // @f4 0x141ec9ac0
 namespace ns_hkaSplineCompressedAnimation_getMax {
-class hkVector4f {
-public:
-    void setMax(const hkVector4f& a, const hkVector4f& b) { m_quad = _mm_max_ps(a.m_quad, b.m_quad); }
 
-    __m128 m_quad;
-};
 
-template <class T>
-class hkArrayBase {
-public:
-    int getSize() const { return m_size; }
-    const T& operator[](int i) const { return m_data[i]; }
 
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-struct hkContainerHeapAllocator {};
-
-template <class T, class Allocator>
-class hkArray : public hkArrayBase<T> {
-};
 
 class hkaSplineCompressedAnimation {
 private:
@@ -1401,18 +1342,6 @@ namespace ns_hkArrayBase_clearAndDeallocate_hkaSplineCompressedAnimation {
 // Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
 // to every operation that allocates or frees.
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-
-    template <class T>
-    void _bufFree(T* p, int numElements) { bufFree(p, numElements * int(sizeof(T))); }
-};
 
 namespace hkArrayUtil
 {

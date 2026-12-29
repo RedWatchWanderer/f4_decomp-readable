@@ -1,6 +1,8 @@
 // Functions of shared/tesforms/gameplay/TESScriptRunManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSSpinLock.h"
+#include "ScriptLocals.h"
+#include "SCRIPT_PARAMETER.h"
 
 // @f4 0x140556a50
 namespace ns_ScriptRunner_EvaluateLine {
@@ -154,13 +156,7 @@ public:
     char* data;
 };
 
-struct ScriptLocals;
 
-struct SCRIPT_PARAMETER {
-    const char* paramName;
-    int32_t paramType;
-    bool optional;
-};
 
 struct SCRIPT_REFERENCED_OBJECT {
     BSString editorID;

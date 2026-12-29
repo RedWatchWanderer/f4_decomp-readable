@@ -17,14 +17,15 @@
 #include <intrin.h>
 #include <math.h>
 #include "shared/TESChildCell.h"
+#include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x1403a09e0
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
 namespace ns_TESObjectLAND_LoadVerticesIntoArrays {
 #define NIPOINT2_SPECIAL_MEMBERS
 
-template<class T> class hkRefPtr;
-class hknpShape;
 // Our local typedef name for the BSTArray<hkRefPtr<const hknpShape>, BSTArrayHeapAllocator> field.
 typedef BSTArray<hkRefPtr<const hknpShape>, BSTArrayHeapAllocator> ShapeArray;
 
@@ -433,12 +434,6 @@ public:
     operator T*() const { return pObject; }
     T* operator->() const { return pObject; }
     T* pObject;
-};
-struct NiColorA
-{
-    NiColorA() {}
-    NiColorA(float afR, float afG, float afB, float afA) : r(afR), g(afG), b(afB), a(afA) {}
-    float r, g, b, a;
 };
 class NiTexture : public NiRefObject
 {

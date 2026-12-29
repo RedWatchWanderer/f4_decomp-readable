@@ -37,6 +37,26 @@
 #include "shared/RefObject.h"
 #include "shared/RemovedEntry.h"
 #include "shared/ScatterEntry.h"
+#include "NiPointer.h"
+#include "shared/TESChildCell.h"
+#include "BSTArray_inst.h"
+#include "shared/NiRefObj.h"
+#include "TESObjectREFR.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "NiAVObject.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/ItemList.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/ScatterTableEntry.h"
+#include "shared/Scratch.h"
+#include "hknpCollisionTypes.h"
+#include "shared/ScatterTable.h"
+#include "NiExtraData.h"
+#include "hkPlanarPrelude.h"
+#include "NiPoint3A.h"
+#include "havok_base.h"
+#include "shared/PointerEntry.h"
 
 // @f4 0x140756860
 namespace ns_NavMeshObstacleManager_ctor {
@@ -314,8 +334,6 @@ namespace ns_NavMeshObstacleManager_ClearAllObstacles {
 template <class T> struct NiPointer;
 class BSNavmeshReferenceObstacleArray;
 class BSNavmeshObstacleData;
-class BSReadWriteLock;
-class MemoryManager;
 class NavMeshObstacleManager;
 class bhkNPCollisionObject;
 class ObstacleTaskData;
@@ -333,11 +351,6 @@ extern void BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObject_BSNavmeshObst
                           const NiPointer<BSNavmeshObstacleData> &arg1) throw();
 extern void BSTScatterTableKernel_NoOpFunctor_ObstacleTaskData(unsigned const &key,
                           ObstacleTaskData *const &value) throw();
-class BSReadWriteLock {
-public:
-  void LockForWrite() throw();
-  void UnlockWrite() throw();
-};
 extern BSReadWriteLock UpdateLock;
 extern unsigned __declspec(thread) etMemContextS;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -428,7 +441,6 @@ public:
     }
   }
 };
-class TESObjectREFR;
 class NavMeshObstacleManager {
   char state[8];
   ObstacleTable<unsigned, NiPointer<BSNavmeshReferenceObstacleArray>> FormIDMap;
@@ -726,35 +738,6 @@ struct MemoryContextScope {
   ~MemoryContextScope() throw() { etMemContextS = previous; }
 };
 
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  long refCount;
-  void DecRefCount() throw() {
-    if (!_InterlockedDecrement(&refCount))
-      DeleteThis();
-  }
-};
-template <class T> struct NiPointer {
-  T *ptr;
-  NiPointer() throw() : ptr(0) {}
-  ~NiPointer() throw() {
-    if (ptr)
-      ptr->DecRefCount();
-  }
-  void Set(T *next) throw() {
-    if (ptr != next) {
-      T *old = ptr;
-      ptr = next;
-      if (next)
-        _InterlockedIncrement(&next->refCount);
-      if (old)
-        old->DecRefCount();
-    }
-  }
-  T *operator->() const throw() { return ptr; }
-};
 
 struct BSNavmeshObstacleData;
 struct ObstacleCollisionData {
@@ -1167,12 +1150,6 @@ uint32_t NavMeshObstacleManager_Resume(uint64_t arg1)
 
 // @f4 0x140758890
 namespace ns_NavMeshObstacleManager_IsDoorInLists {
-class TESObjectREFR;
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 extern "C" BSReadWriteLock UpdateLock;
 class DoorArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
@@ -1200,20 +1177,7 @@ bool NavMeshObstacleManager::IsDoorInLists(TESObjectREFR* door) const
 
 // @f4 0x140758910
 namespace ns_NavMeshObstacleManager_AddObstaclesForReference {
-class NiAVObject;
 
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -1445,7 +1409,6 @@ bool NavMeshObstacleManager::AddObstaclesForReference(TESObjectREFR* apRef, NiPo
 
 // @f4 0x140758a50
 namespace ns_NavMeshObstacleManager_AddObstaclesFor3D {
-class NiAVObject;
 class TESObjectREFR;
 class bhkNPCollisionObject;
 
@@ -1472,19 +1435,6 @@ public:
     T* m_pObject;
 };
 
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    // Guess: the assignment operator tests for self-assignment (the bytes need it).
-    BSTArrayIterator& operator=(const BSTArrayIterator& aRhs) { if (this != &aRhs) pEntry = aRhs.pEntry; return *this; }
-    bool operator!=(const BSTArrayIterator& aRhs) const { return pEntry != aRhs.pEntry; }
-    BSTArrayIterator& operator++() { ++pEntry; return *this; }
-    T& operator*() const { return *pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -1656,7 +1606,6 @@ public:
 };
 
 // Stand-in for the item collection forwarded through to the callee.
-struct ItemList;
 
 // Placeholder callees (Q9): signatures inferred from this call site and the callees' prologues.
 extern TESForm* TESForm_GetFormByNumericID(uint32_t handle);
@@ -1768,7 +1717,6 @@ namespace ns_NavMeshObstacleManager_ProcessLostCollisionObjects {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 
-class TESObjectREFR;
 class bhkNPCollisionObject;
 
 extern void BSTArrayBase_ctor(BSTArrayBase*) throw();
@@ -1911,7 +1859,6 @@ void NavMeshObstacleManager::ProcessLostCollisionObjects()
 
 // @f4 0x140759a50
 namespace ns_NavMeshObstacleManager_ProcessAllClosedDoors {
-class TESObjectREFR;
 class BSNavmeshReferenceObstacleArray;
 class BSNavmeshObstacleData;
 class bhkNPCollisionObject;
@@ -2377,9 +2324,7 @@ public:
   }
 };
 
-struct BSTScatterTableDefaultKVStorage;
 template <class K> struct BSTScatterTableDefaultHashPolicy;
-template <class E> struct BSTScatterTableHeapAllocator;
 template <class K, class V, class S, class H, class A, int N> struct BSTScatterTableTraits;
 
 template <class K, class V, class S> struct BSTScatterTableEntry {
@@ -2885,7 +2830,6 @@ namespace ns_NavMeshObstacleManager_onBodyRemovedSignal {
 // src: PC_PDB_2019 0x14075bed0
 class hknpWorld;
 class hknpBSWorld;
-struct hknpBodyId { unsigned int m_serialAndIndex; };
 
 class bhkNPCollisionObject
 {
@@ -3007,14 +2951,6 @@ public:
     bool m_bActive;                            // +0x120
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;   // +0x00
-};
 
 class NavMeshObstacleManager
 {
@@ -3068,9 +3004,6 @@ bool NavMeshObstacleManager_FindFirstObstacleFor3D(void* context, TargetState* t
 
 // @f4 0x14075cf30
 namespace ns_NavMeshObstacleManager_CheckTasks {
-struct ScatterTable {
-    uint64_t unk00;
-};
 
 extern uint8_t ValidateTask;
 void BSTScatterTableBase_ForEachImpl_BSNavmeshReferenceObstacleArray_ForEachResult(ScatterTable* table, const void* callback);
@@ -3311,18 +3244,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
-struct BSTScatterTableDefaultKVStorage {
-    template <class E>
-    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
-    template <class E>
-    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
-    template <class E, class K, class V>
-    static void Construct(E& entry, const K& key, const V& value)
-    {
-        entry.first = key;
-        entry.second = value;
-    }
-};
 
 template <class K, class V, class Storage>
 struct BSTScatterTableEntry {
@@ -3512,7 +3433,6 @@ bool GetCurrentOrPendingNavmeshAndTask(BSNavmeshInfo* apNavmeshInfo, BSTScrapHas
 namespace ns_HasNavmmeshObstacleCollider_Recursive {
 class NiNode;
 class NiCollisionObject;
-class NiExtraData;
 class NiTimeController;
 struct NiRTTI;
 
@@ -3770,13 +3690,6 @@ public:
     float w;
 };
 
-// src: PC_PDB_2019 hkQuaternionf
-struct hkQuaternionf {
-    float x;
-    float y;
-    float z;
-    float w;
-};
 
 
 class bhkNPCollisionObject;
@@ -3906,24 +3819,6 @@ public:
     void DecRefCount() { if (_InterlockedDecrement(&m_uiRefCount) == 0) DeleteThis(); }
 };
 
-template <class T> class NiPointer
-{
-public:
-    NiPointer& operator=(T* p)
-    {
-        T* old = m_pObject;
-        if (old != p)
-        {
-            if (p)
-                p->IncRefCount();
-            m_pObject = p;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-    T* m_pObject;
-};
 
 class BSNavmeshObstacleData
 {
@@ -4151,21 +4046,7 @@ public:
     BSTArrayBase base;
 };
 
-// src: PC_PDB_2019 NiPoint3A
-struct NiPoint3A {
-    float x;
-    float y;
-    float z;
-    float w;
-};
 
-// src: PC_PDB_2019 hkQuaternionf
-struct hkQuaternionf {
-    float x;
-    float y;
-    float z;
-    float w;
-};
 
 
 class bhkNPCollisionObject;
@@ -5409,19 +5290,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 
 // The collision object of a scene-graph object.  src: RTTI
@@ -5552,19 +5420,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 
 // The collision object of a scene-graph object.  src: RTTI
@@ -5695,28 +5550,7 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
 
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
-
-// A pointer that holds a reference on its object.  src: RTTI (NiPointer); layout src: reasoned
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return ptr; }
-
-    T* ptr;
-};
 
 // The navmesh obstacles of a reference.  src: RTTI
 class BSNavmeshReferenceObstacleArray;
@@ -5893,19 +5727,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 
 
@@ -6065,28 +5886,7 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
 
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
-
-// A pointer that holds a reference on its object.  src: RTTI (NiPointer); layout src: reasoned
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return ptr; }
-
-    T* ptr;
-};
 
 // A collision object.  src: RTTI
 class bhkNPCollisionObject;
@@ -7473,11 +7273,6 @@ bool BSTScatterTableKernel_SetAt_ObstacleTaskData_NoOpPreviousValueFunctor(HashT
 
 // @f4 0x140760eb0
 namespace ns_BSTScatterTableKernel_SetAt_NiPointer_BSNavmeshReferenceObstacleArray_NoOpPreviousValueFunctor {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    volatile long refCount;
-};
 
 struct NiPtr {
     NiRefObj* ptr;
@@ -7646,11 +7441,6 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint6
 
 // @f4 0x1407611b0
 namespace ns_BSTScatterTableKernel_SetAt_NavMeshObstacleManager {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    volatile long refCount;
-};
 
 struct NiPtr {
     NiRefObj* ptr;
@@ -7930,15 +7720,6 @@ public:
     virtual void blockFree(void* p, int numBytes);
 };
 
-// src: Havok 2014.1.0 SDK, Common/Base/Thread/Thread/hkThreadLocalData.h (Win32)
-template <typename T>
-class hkThreadLocalData
-{
-public:
-    __forceinline T getData() const { return (T)TlsGetValue(m_slotID); }
-
-    unsigned long m_slotID;
-};
 
 // src: Havok 2014.1.0 SDK, Common/Base/Memory/Router/hkMemoryRouter.h
 class hkMemoryRouter
@@ -8052,16 +7833,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIn
 
 class __multiple_inheritance NavMeshObstacleManager;
 class hknpWorld;
-struct hknpBodyId {
-    uint32_t serialAndIndex;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-};
 
 extern unsigned long hkMemoryRouter_s_memoryRouter; // hkMemoryRouter thread-local index
 
@@ -8718,71 +8490,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator new of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void* hkSignal2_MemberSlot_operator_new_hknpEventHandlerInput_NavMeshObstacleManager()
@@ -8804,71 +8518,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator new of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void* hkSignal2_MemberSlot_operator_new_hknpBodyId_NavMeshObstacleManager()
@@ -8909,71 +8565,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void hkSignal2_MemberSlot_operator_delete_hknpEventHandlerInput_NavMeshObstacleManager(void* p)
@@ -8998,71 +8596,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void hkSignal2_MemberSlot_operator_delete_hknpBodyId_NavMeshObstacleManager(void* p)
@@ -9440,71 +8980,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // a Havok base class with an inline virtual destructor (only its vtable matters here)
 class hkSlot
@@ -9556,7 +9038,6 @@ void* NiPointer_BSNavmeshObstacleData_scalar_deleting_dtor(void** self, uint32_t
 
 // @f4 0x140763140
 namespace ns_BSNavmeshReferenceObstacleArray_scalar_deleting_dtor {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -9643,13 +9124,6 @@ uint32_t BSTArray_ObstacleTaskData_BSTArrayHeapAllocator_Add(PointerArray* array
 
 // @f4 0x140763240
 namespace ns_BSTArray_bhkNPCollisionObject_BSTArrayHeapAllocator_Add_NavMeshObstacleManager {
-// One stored element: a single pointer plus its copy constructor.
-struct PointerEntry
-{
-    void* value;
-
-    PointerEntry(const PointerEntry& source) : value(source.value) {}
-};
 
 // The array object: the heap block and its capacity, followed by the element count.
 struct PointerSlotArray
@@ -9725,36 +9199,11 @@ unsigned int BSTArray_Add_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCou
 
 // @f4 0x140763310
 namespace ns_BSTArray_NiPointer_BSNavmeshObstacleData_BSScrapArrayAllocator_Add {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class BSNavmeshObstacleData : public NiRefObject {
 };
 
-// A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& other) : object(other.object)
-    {
-        T* pointer = other.object;
-        if (pointer) {
-            pointer->IncRefCount();
-        }
-        object = pointer;
-    }
-
-    T* object;
-};
 class ScrapHeap;
 
 // BSTArray<NiPointer<BSNavmeshObstacleData>, BSScrapArrayAllocator>
@@ -9777,36 +9226,11 @@ uint32_t BSNavmeshObstacleDataNiPtrArrayScrap::Add(const NiPointer<BSNavmeshObst
 
 // @f4 0x140763380
 namespace ns_BSTArray_NiPointer_BSNavmeshObstacleData_BSTArrayHeapAllocator_Add {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class BSNavmeshObstacleData : public NiRefObject {
 };
 
-// A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& other) : object(other.object)
-    {
-        T* pointer = other.object;
-        if (pointer) {
-            pointer->IncRefCount();
-        }
-        object = pointer;
-    }
-
-    T* object;
-};
 
 // BSTArray<NiPointer<BSNavmeshObstacleData>, BSTArrayHeapAllocator>
 struct BSNavmeshObstacleDataNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -10229,10 +9653,6 @@ void BSTScatterTableHeapAllocator_Deallocate_bhkNPCollisionObject_BSNavmeshObsta
 // @f4 0x140763cc0
 namespace ns_BSTArray_DestructItems_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator {
 class TESFileArray;
-class TESChildCell {
-public:
-    virtual void* GetChildCell() = 0;
-};
 class BSNavmesh {
 public:
     virtual ~BSNavmesh();
@@ -11367,12 +10787,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint32_t, 8-byte value> (24-byte entry)  // src: modding community
-struct ScatterTableEntry {
-    uint32_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-};
 
 struct BSTScatterTable;
 extern "C" void BSTScatterTableKernel_SetAt_ObstacleTaskData_BSTScatterTableHeapAllocator(
@@ -11454,12 +10868,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint32_t, 8-byte value> (24-byte entry)  // src: modding community
-struct ScatterTableEntry {
-    uint32_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-};
 
 struct BSTScatterTable;
 extern "C" void BSTScatterTableKernel_SetAt_NiPointer_BSNavmeshReferenceObstacleArray_BSTScatterTableHeapAllocator(
@@ -11835,11 +11243,6 @@ uintptr_t BSTScatterTableKernel_Remove_ObstacleTaskData(void* self, void* a, voi
 
 // @f4 0x1407655a0
 namespace ns_BSTScatterTableKernel_Remove_BSNavmeshReferenceObstacleArray {
-struct Scratch
-{
-    void* a;
-    void* b;
-};
 
 void* BSTScatterTableKernel_ConditionalRemoveAt_BSNavmeshReferenceObstacleArray(void* p1, void* p2, void* p3, void* p4, Scratch* scratch);
 
@@ -12138,12 +11541,6 @@ bool BSTScatterTableBase_RemoveImpl_bhkNPCollisionObject_BSNavmeshObstacleData(H
 
 // @f4 0x140765a60
 namespace ns_BSTScatterTableKernel_SetAt_ObstacleTaskData_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -12195,12 +11592,6 @@ bool BSTScatterTableKernel_SetAt_ObstacleTaskData_BSTScatterTableHeapAllocator(S
 
 // @f4 0x140765bb0
 namespace ns_BSTScatterTableKernel_SetAt_NiPointer_BSNavmeshReferenceObstacleArray_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -12497,12 +11888,6 @@ namespace ns_hkSignal2_MemberSlot_call_hknpBodyId_NavMeshObstacleManager {
 
 class hknpWorld;
 
-// The body identifier the signal carries: the same payload the physics interface's
-// two argument signal carries.
-struct hknpBodyId
-{
-    unsigned int value;
-};
 
 // A two argument signal slot bound to a member of NavMeshObstacleManager: the same
 // signal shape as the physics interface's, and so the same fields, but a slot of

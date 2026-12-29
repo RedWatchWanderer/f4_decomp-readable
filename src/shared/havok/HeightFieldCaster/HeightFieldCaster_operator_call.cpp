@@ -13,6 +13,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <intrin.h>
+#include "shared/hknpThreadSafetyCheck.h"
 
 class TESObjectCELL;
 // src: PC_PDB_2019 hkcdRay (fields)
@@ -324,12 +325,6 @@ struct hknpBody
     bhkCollisionObject* collisionObject;
 };
 
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess() throw();
-    void releaseReadAccess() throw();
-};
 
 // The scoped read access the world's accessors share (class and member names are ours: the game keeps no copy of it)
 class hknpReadAccessScope

@@ -9,6 +9,12 @@
 #include <intrin.h>
 #include "Setting.h"
 #include "shared/IAnimationStreamWrite.h"
+#include "shared/NiTObjectArray.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "TESForm.h"
+#include "BSHandleRefObject.h"
+#include "BSTEventSink.h"
+#include "BSFixedString.h"
 
 // @f4 0x140430d30
 namespace ns_TESObjectREFR_CheckAndFixSkinAndBoneOrder {
@@ -41,18 +47,6 @@ public:
     T *m_pObject;
 };
 
-// Child array stored inside NiNode; m_usSize counts active slots.  // src: PC_PDB_2019
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-    T *m_pBase;                   // 0x08
-    unsigned short m_usMaxSize;   // 0x10
-    unsigned short m_usSize;      // 0x12
-    unsigned short m_usESize;     // 0x14
-    unsigned short m_usGrowBy;    // 0x16
-};
 
 // Scene graph base object; virtual type queries sit at fixed vtable slots.  // src: CommonLibF4
 class NiAVObject : public NiRefObject
@@ -188,11 +182,6 @@ bool TESObjectREFR::CheckAndFixSkinAndBoneOrder(NiNode& arNodeToTest)
 // @f4 0x140431240
 namespace ns_TESObjectREFR_EventSuccessfullyProcessed {
 
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
 
 class BSAnimationGraphManager;
@@ -234,16 +223,6 @@ public:
     static void QueueAnimatedRefOperation(TESObjectREFR* ref, bool queue);
 };
 
-class TESForm {
-protected:
-    virtual ~TESForm();
-    char data[0x18];
-};
-class BSHandleRefObject : public NiRefObject {};
-template <class T> class BSTEventSink {
-protected:
-    virtual ~BSTEventSink();
-};
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
@@ -296,15 +275,8 @@ void TESObjectREFR::EventSuccessfullyProcessed() {
 
 // @f4 0x140431690
 namespace ns_TESObjectREFR_IsAnimationGraphInactive {
-class BSFixedString;
 struct BSAnimationGraphEvent;
 
-template<class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 struct BSIntrusiveRefCounted
 {
@@ -382,7 +354,6 @@ class TESForm : public BaseFormComponent
     unsigned short sInGameFormFlags;
     unsigned char cFormType;
 };
-class BSHandleRefObject : public NiRefObject {};
 struct BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { struct Event; }
 class TESObjectREFR : public TESForm, public BSHandleRefObject,
@@ -713,11 +684,6 @@ public:
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 template <class Event>
 class BSTEventSource {

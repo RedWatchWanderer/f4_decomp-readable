@@ -6,16 +6,12 @@
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #include "hkPlanarPrelude.h"
 #include "hknpSolverInfo.h"
+#include "shared/hkpSolverResults.h"
+#include "shared/hknpConstraintIdDiscriminant.h"
 
 class hkThreadLocalBlockStreamAllocator;
 class hknpSimulationThreadContext;
 
-class hkpSolverResults
-{
-public:
-	float m_impulseApplied;
-	float m_internalSolverData;
-};
 
 struct hkpSolverElemTemp
 {
@@ -169,7 +165,6 @@ public:
 };
 
 struct hknpSolverIdDiscriminant {};
-struct hknpConstraintIdDiscriminant {};
 struct hknpImmediateConstraintIdDiscriminant {};
 class hknpJacobianHeaderSchema
 {

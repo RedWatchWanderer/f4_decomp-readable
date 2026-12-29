@@ -1,5 +1,6 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hkbVariableValue.h"
 
 struct hkbRoleAttribute {
   short m_role, m_flags;
@@ -9,9 +10,6 @@ public:
   enum VariableType { VARIABLE_TYPE_INVALID = -1, VARIABLE_TYPE_BOOL, VARIABLE_TYPE_INT8, VARIABLE_TYPE_INT16, VARIABLE_TYPE_INT32, VARIABLE_TYPE_REAL, VARIABLE_TYPE_POINTER };
   hkbRoleAttribute m_role;
   hkEnum<VariableType, hkInt8> m_type;
-};
-struct hkbVariableValue {
-  int m_value;
 };
 struct hkbVariableBounds {
   hkbVariableValue m_min;

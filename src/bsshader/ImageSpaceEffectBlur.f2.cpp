@@ -2,10 +2,10 @@
 #include "f4_common.h"
 #include <stddef.h>
 #include <math.h>
+#include "shared/ImageSpaceEffectParam.h"
 
 // @f4 0x142897b10
 namespace ns_ImageSpaceEffectBlur_UpdateParams {
-class ImageSpaceEffectParam;
 class ImageSpaceShaderParam {
 public:
   char parameterData[0x80];
@@ -237,11 +237,6 @@ public:
     void SetPixelConstant(int aiIndex, float afX, float afY, float afZ, float afW);
 };
 
-class ImageSpaceEffectParam
-{
-public:
-    virtual ~ImageSpaceEffectParam();
-};
 
 template <class T>
 struct PointerArray

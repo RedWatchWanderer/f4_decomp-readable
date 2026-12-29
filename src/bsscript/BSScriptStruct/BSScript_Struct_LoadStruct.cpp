@@ -2,6 +2,7 @@
 #include "BSScript_IVirtualMachine.h"
 #include "BSScript_ICachedErrorMessage.h"
 #include <string.h>
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 extern __declspec(thread) unsigned etMemContextS;
 
@@ -19,10 +20,6 @@ public:
     virtual int Read(size_t size, void* dest) const = 0;
 };
 
-struct BSTObjectArenaScrapAllocBase {
-    class ScrapHeap* pScrapHeap;
-    BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 
 template<class T, class Alloc, unsigned N>

@@ -1,20 +1,17 @@
 // Functions of Havok/physics/physics/dynamics/solver/event/hknpSolverEvents in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x1416dbd90
 namespace ns_hknpContactSolverEvent_calculateContactPointPositions {
 struct hknpBodyIdBaseDiscriminant;
 struct hknpMotionIdDiscriminant;
-struct hknpBodyId : hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant> {};
 struct hknpMotionId : hkHandle<hkUint32, 0x7fffffff, hknpMotionIdDiscriminant> {};
 
 struct hknpContactJacobian;
-struct hkcdManifold4;
 
-struct hknpContactSolverType {
-    enum Enum : int;
-};
 
 struct hknpSolverInfo {
     unsigned char m_stepState[0x20];
@@ -32,9 +29,6 @@ public:
     unsigned char m_remainingState[0x24];
 };
 
-class __declspec(align(16)) hknpMotion {
-    unsigned char m_motionState[0x80];
-};
 
 class hknpBodyManager {
 public:
@@ -135,43 +129,10 @@ void hknpContactSolverEvent::calculateContactPointPositions(hknpWorld* world, hk
 namespace ns_hknpContactSolverEvent_predictCurrentContactPointDistances {
 // src: PC_PDB_2019 0x1416dbee0  hknpContactSolverEvent::predictCurrentContactPointDistances (Havok 2014.1, hknpEvents)
 
-struct hknpBodyId
-{
-    hkUint32 m_serialAndIndex;
-    __forceinline int value() const { return (int)m_serialAndIndex; }
-};
 
-struct hknpMotionId
-{
-    hkUint32 m_serialAndIndex;
-    __forceinline int value() const { return (int)m_serialAndIndex; }
-};
 
-class hknpBody
-{
-public:
-    hkUint8 m_pad0[0x68];
-    hknpMotionId m_motionId;
-    hkUint8 m_pad6c[0x90 - 0x6c];
-};
 
-class hknpMotion
-{
-public:
-    hkUint8 m_pad0[0x2c];
-    int m_solverId;
-    hkUint8 m_pad30[0x80 - 0x30];
-};
 
-struct hkcdManifold4
-{
-    int m_numPoints;
-    hkReal m_minimumDistance;
-    hkVector4f m_normal;
-    hkVector4f m_weldNormal;
-    __declspec(align(16)) hkReal m_distances[4];
-    hkVector4f m_positions[4];
-};
 
 class hknpSolverUtil
 {
@@ -180,13 +141,6 @@ public:
                                                                           const hknpMotion* motionB, hkVector4f* __restrict projectedPointVelocitiesOut);
 };
 
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-    hkUint8 m_state[0x10];
-};
 
 struct hknpReadScope
 {
@@ -335,14 +289,6 @@ namespace ns_hknpContactImpulseEvent_printCommand {
 // contact normal, the four contact positions and the accumulated impulses.
 
 
-// The four contact points of a manifold, with the contact normal in between.
-struct __declspec(align(16)) hkcdManifold4
-{
-    char m_unknown00[0x10];
-    hkVector4f m_normal;             // 0x10
-    char m_unknown20[0x20];
-    hkVector4f m_positions[4];       // 0x40
-};
 
 class hknpWorld;
 
@@ -405,25 +351,8 @@ namespace ns_hknpContactImpulseClippedEvent_printCommand {
 
 class hknpWorld;
 
-class __declspec(align(16)) hkVector4f {
-public:
-    float m_x, m_y, m_z, m_w;
-};
 
-struct __declspec(align(16)) hkcdManifold4 {
-    int m_numPoints;
-    int m_reserved0[3];
-    hkVector4f m_normal;
-    hkVector4f m_reserved1[2];
-    hkVector4f m_positions[4];
-};
 
-class hkOstream {
-public:
-    hkOstream& operator<<(const char* text);
-    hkOstream& operator<<(unsigned int value);
-    hkOstream& operator<<(const hkVector4f& value);
-};
 
 struct hknpContactSolverEvent {
     void calculateContactPointPositions(hknpWorld* world, hkcdManifold4* manifold) const;
@@ -476,19 +405,7 @@ void hknpConstraintForceExceededEvent_printCommand(void* apArg1, void* apArg2, v
 
 // @f4 0x1416dc400
 namespace ns_hknpLinearIntegrationClippedEvent_printCommand {
-class hkVector4f
-{
-public:
-    float m_quad[4];
-};
 
-class hkOstream
-{
-public:
-    hkOstream& operator<<(const char* text);
-    hkOstream& operator<<(uint32_t value);
-    hkOstream& operator<<(const hkVector4f& value);
-};
 
 class hknpWorld;
 

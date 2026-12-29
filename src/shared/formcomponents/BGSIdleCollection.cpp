@@ -12,6 +12,8 @@
 #include "IKeywordFormBase.h"
 #include <intrin.h>
 #include "shared/ManagedObject.h"
+#include "TESForm.h"
+#include "BSScrapArray.h"
 
 // @f4 0x14013fdb0
 namespace ns_BGSIdleCollection_lambda_3917b636_operator_call {
@@ -57,21 +59,8 @@ namespace ns_BGSIdleCollection_ctor {
 
 // Private stand-ins until include/ has the types.
 
-class TESForm;
 class TESIdleForm;
 
-// src: CommonLibF4 FormComponents.h (BaseFormComponent slots 00-06)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();                                                  // 00
-    virtual uint32_t GetFormComponentType() const;                                 // 01
-    virtual void InitializeDataComponent() = 0;                                    // 02
-    virtual void ClearDataComponent() = 0;                                         // 03
-    virtual void InitComponent();                                                  // 04
-    virtual void CopyComponent(BaseFormComponent* copy);                           // 06
-    virtual void CopyComponent(BaseFormComponent* copy, TESForm* owner);           // 05
-};
 
 // src: RTTI (BGSIdleCollection), members after CommonLibF4 FormComponents.h
 class BGSIdleCollection : public BaseFormComponent
@@ -538,14 +527,6 @@ uint32_t BSTArray_TESIdleForm_BSScrapArrayAllocator_Add_BGSIdleCollection(ScrapP
 
 // @f4 0x140140ea0
 namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_AddUninitialized_BGSIdleCollection {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {

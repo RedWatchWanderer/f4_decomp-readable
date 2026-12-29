@@ -44,15 +44,20 @@
 #include "shared/ObjectArena.h"
 #include "shared/PoolBlock.h"
 #include "shared/QueueNode.h"
+#include "NiAVObject.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "BSReadWriteLock.h"
+#include "shared/Sink.h"
+#include "shared/NiColorA.h"
+#include "NiPointer.h"
+#include "shared/NiTNewInterface.h"
+#include "shared/BSStaticStringT.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141d23a20
 namespace ns_BSGraphics_Utility_CalculateBoneMatrices {
-class NiTransform;
-class NiPoint3A;
 namespace BSSkin { class BoneData; }
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 namespace BSSkin {
     class Instance {
@@ -334,7 +339,6 @@ uint64_t PackVertexData(unsigned int auiNumVertices, NiPoint3* apPositions, NiPo
 
 // @f4 0x141d26960
 namespace ns_BSGraphics_Utility_CreateTriShape {
-class NiColorA { public: float r, g, b, a; };
 class ScrapHeap {
 public:
   void* Allocate(unsigned long long size, unsigned long long align);
@@ -430,7 +434,6 @@ BSTriShape* CreateTriShape(unsigned int auiNumTriangles, unsigned short* apIndic
 
 // @f4 0x141d26d40
 namespace ns_BSGraphics_Utility_CreateDynamicTriShape {
-class NiColorA { public: float r, g, b, a; };
 class ScrapHeap {
 public:
   void* Allocate(unsigned long long size, unsigned long long align);
@@ -509,8 +512,6 @@ BSDynamicTriShape* CreateDynamicTriShape(unsigned int auiDynamicFlags, unsigned 
 
 // @f4 0x141d27060
 namespace ns_BSGraphics_Utility_CreateSubIndexTriShape {
-class NiPoint2 { public: float x, y; };
-class NiColorA { public: float r, g, b, a; };
 class ScrapHeap {
 public:
   void* Allocate(unsigned long long size, unsigned long long align);
@@ -581,8 +582,6 @@ BSSubIndexTriShape* CreateSubIndexTriShape(unsigned int auiNumTriangles, unsigne
 
 // @f4 0x141d27340
 namespace ns_BSGraphics_Utility_CreateLineShape {
-class NiPoint2 { public: float x, y; };
-class NiColorA { public: float r, g, b, a; };
 class ScrapHeap {
 public:
   void* Allocate(unsigned long long size, unsigned long long align);
@@ -695,11 +694,8 @@ inline MemoryManager& MemoryManager::Instance()
 }
 
 // src: PC_PDB_2019
-class NiPoint2;
 // src: PC_PDB_2019
-class NiPoint3;
 // src: PC_PDB_2019
-class NiColorA;
 
 // src: PC_PDB_2019
 class NiBound {
@@ -1380,15 +1376,6 @@ public:
     virtual void* GetGroup() const;
 };
 
-template <class T> class NiPointer {
-public:
-    NiPointer(T* object) : m_pObject(object) { if (object) object->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    operator T*() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 class NiObjectNET : public NiObject {
 public:
@@ -1439,7 +1426,6 @@ private:
     uint8_t m_ucPreviousMeshLODLevel;
 };
 
-template <class T> class NiTNewInterface;
 template <class T, class Allocator> class NiTArray {
 public:
     virtual ~NiTArray();
@@ -1561,16 +1547,6 @@ namespace ns_BSGraphics_Utility_GetSSFMetadataFilename {
 // src: PC_PDB_2019 0x141d2a020
 extern const char* pstartPrefix; // pstartPrefix ("meshes\\")
 
-template <unsigned int N> class BSStaticStringT
-{
-public:
-    BSStaticStringT() : pString(0), uiLength(0) {}
-    ~BSStaticStringT() { uiLength = 0; }
-    const char* c_str() const { return pString ? pString : ""; }
-    char cBuffer[N];
-    const char* pString;     // +0x108
-    unsigned int uiLength;   // +0x110
-};
 
 namespace FilePathUtilities
 {
@@ -1860,24 +1836,6 @@ namespace BSResource {
 class Location;
 }
 
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual size_t DoRead(void* apBuffer, size_t auiBytes);   // slot 0x28/8
-
-    size_t Read(void* apBuffer, size_t auiBytes)
-    {
-        size_t uiBytesRead = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytesRead;
-        return uiBytesRead;
-    }
-
-    size_t m_uiAbsoluteCurrentPos;   // 0x08
-};
 
 class BSResourceNiBinaryStream : public NiBinaryStream {
 public:
@@ -2034,10 +1992,6 @@ protected:
     static void UpdateInitState(char* storage, unsigned int* state);
 };
 
-class BSFixedString
-{
-    const char* m_data;
-};
 
 class NiExtraData : public NiObject
 {
@@ -2231,15 +2185,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PDB 1.10.155 (members, the constructor taking a string and the destructor)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* acText);
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (member)
 template <class T>
@@ -3110,13 +3055,6 @@ void BSGraphics_Utility_GetTriShapeDataAccess(Owner* owner, bool flag)
 
 // @f4 0x141d2c2d0
 namespace ns_BSGraphics_Utility_UndoCombinations {
-struct BSFixedString {
-    BSFixedString(const char* text);
-    ~BSFixedString();
-    const char* QString() const;
-    void* data;
-};
-struct NiAVObject;
 
 struct NiNode {
     virtual void virtual00();
@@ -3255,11 +3193,6 @@ void BSGraphics::Utility::UndoCombinations(NiNode* apNode)
 namespace ns_BSGraphics_Utility_CombineIntoTriShapes {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
-class BSTObjectArenaScrapAllocBase {
-  public:
-    void *pScrapHeap;
-    BSTObjectArenaScrapAllocBase() throw();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 template <class T, class Allocator, int PageSize> class BSTObjectArena : private Allocator {
   public:
@@ -3392,7 +3325,6 @@ class NiObject : public NiRefObject {
     virtual NiControllerManager *IsNiControllerManager();
     virtual const NiControllerManager *IsNiControllerManager() const;
 };
-class NiExtraData;
 class NiObjectNET : public NiObject {
   public:
     BSFixedString m_kName;
@@ -3504,7 +3436,6 @@ class BSMeshCombiner {
                      unsigned *);
     NiNode *DoCombine(const char *);
 };
-class FixedLengthMemoryManagementPol {};
 template <class C, int N, class Policy> class BSStringT {
   public:
     C storage[N];
@@ -3662,19 +3593,7 @@ class NiAVObject;
 class NiNode;
 class BSFadeNode;
 
-class BSFixedString {
-public:
-    BSFixedString(const char* apStr);
-    ~BSFixedString();
-    const char* QString() const;
 
-    void* pData;
-};
-
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-};
 
 template <class T>
 class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -4556,7 +4475,6 @@ inline XMMATRIX XMMatrixTranslationFromVector(XMVECTOR position) {
 }
 
 
-class MemoryManager;
 class ScrapHeap;
 class BSDynamicTriShape;
 class BSTriShape;
@@ -5205,7 +5123,6 @@ bool BSGraphicsUtility_lambda_ce115d5e_helper_func_cdecl(ManagedObject* const& o
 
 // @f4 0x141d2e720
 namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_Add_NiAVObject {
-class NiAVObject;
 
 extern const void* const BSTArrayBase_IAllocatorFunctor_vftable[];   // BSTArrayBase::IAllocatorFunctor vtable
 extern const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];   // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> vtable
@@ -5388,10 +5305,6 @@ namespace ns_NiObjectNET_ForEachExtraData_lambda_4d91f0af {
 // as include/BSTArray.h, the lock at +0x18) and the visitor are private stand-ins; the lock scope after CommonLibF4
 // BSLock.h (BSAutoReadLock).
 
-struct BSReadWriteLock
-{
-    uint8_t unknown000[8];
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);  // BSReadWriteLock::LockForRead (src: F4SE 0.6.23 GameTypes.h)
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);  // BSReadWriteLock::UnlockRead (src: F4SE 0.6.23 GameTypes.h)
@@ -5415,7 +5328,6 @@ private:
     BSReadWriteLock* lock;
 };
 
-class NiExtraData;   // src: RTTI
 
 struct NiExtraDataContainer
 {
@@ -5518,7 +5430,6 @@ struct ReadLockScope {
 };
 
 struct Item;
-struct Sink;
 
 struct ItemList {
     Item** items;

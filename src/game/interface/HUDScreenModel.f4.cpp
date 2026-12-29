@@ -4,6 +4,8 @@
 #include "BSSpinLock.h"
 #include <math.h>
 #include <new>
+#include "BSTEventSink.h"
+#include "NiPointer.h"
 
 // @f4 0x140a02df0
 namespace ns_HUDScreenModel_ctor {
@@ -20,12 +22,6 @@ namespace InterfaceStrings {
     const BSFixedString& QHUDScreenModel();
 }
 
-// A receiver of one kind of event.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-};
 // A source of one event.  src: PC_PDB_2019 (class name)
 template <class Event>
 class BSTEventSource {
@@ -74,12 +70,6 @@ public:
 };
 
 class NiNode;
-// A counted pointer to a scene object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    T* pObject;
-};
 // The engine's resource loaders.  src: PC_PDB_2019 (namespace and class names)
 namespace BSResource {
     enum ErrorCode {

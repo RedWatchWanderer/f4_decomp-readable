@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include "shared/InstancePool.h"
 #include "shared/PoolState.h"
+#include "NiRefObject.h"
+#include "shared/NiQuaternion.h"
 
 // @f4 0x141c49290
 namespace ns_BSRotAccumTransfInterpolator_LoadBinary {
@@ -131,15 +133,6 @@ private:
     MEM_CONTEXT previousContext;
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();
-
-private:
-    volatile long m_uiRefCount;
-};
 
 class NiObject : public NiRefObject
 {
@@ -171,14 +164,6 @@ private:
 
 static_assert(sizeof(NiTransformInterpolator) == 72, "layout");
 
-struct NiQuaternion
-{
-    unsigned int x, y, z, w;
-
-    NiQuaternion() {}
-    NiQuaternion(const NiQuaternion& other)
-        : x(other.x), y(other.y), z(other.z), w(other.w) {}
-};
 
 extern const NiQuaternion NiQuaternion_IDENTITY;
 
@@ -279,13 +264,6 @@ Object* BSRotAccumTransfInterpolator_ctor(Object* apThis)
 namespace ns_BSRotAccumTransfInterpolator_ctor_NiTransformInterpolator {
 // src: PC_PDB_2019 0x141c495a0 BSRotAccumTransfInterpolator::BSRotAccumTransfInterpolator(NiTransformInterpolator*)
 
-struct NiQuaternion
-{
-    float w;
-    float x;
-    float y;
-    float z;
-};
 
 struct NiRotKey
 {

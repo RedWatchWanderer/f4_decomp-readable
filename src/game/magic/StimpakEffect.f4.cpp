@@ -2,12 +2,13 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "shared/HandleManager.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x140c84f70
 namespace ns_StimpakEffect_Start {
 class Actor;
 class ActorValueInfo;
-class HandleManager;
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle {
@@ -39,13 +40,6 @@ public:
     virtual float GetPermanentActorValue(const ActorValueInfo& value) const;
 };
 
-class TESForm {
-protected:
-    virtual ~TESForm();
-
-private:
-    uint8_t formData[0x18];
-};
 
 struct ReferenceInterfaces {
     virtual ~ReferenceInterfaces();
@@ -107,11 +101,6 @@ public:
     static __declspec(noalias) bool GetSmartPointer(const BSPointerHandle<T>& handle, NiPointer<T>& pointer);
 };
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class ActorValue : public BSTSingletonImplicit<ActorValue> {
 public:

@@ -10,6 +10,11 @@
 #include "shared/IAIWorldLocation.h"
 #include "shared/IAIWorldLocationHandle.h"
 #include "shared/IPackageData.h"
+#include "shared/BGSPackageDataList.h"
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
+#include "BSFixedString.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140727110
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -21,7 +26,6 @@ namespace ns_PackageLocation_AllocateLocation {
 struct AITargetContext;
 class BGSKeyword;
 class BGSLocation;
-class BGSPackageDataList;
 class BGSPrimitive;
 class TESObjectCELL;
 class TESWorldSpace;
@@ -76,17 +80,6 @@ struct AIWorldLocationContext {
     TESQuest* quest;
 };
 
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  NiPointer() : m_pObject(0) {}
-  NiPointer(T *ref) : m_pObject(ref) { if (ref) ref->IncRefCount(); }
-  operator T*() const { return m_pObject; }
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-};
 
 extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const Handle& aHandle, NiPointer<TESObjectREFR>& spSmartPointerOut);
 extern BGSPrimitive* ExtraDataList_GetPrimitive(ExtraDataList const* self);
@@ -113,11 +106,6 @@ struct MemoryContext {
     ~MemoryContext() { etMemContextS = previous; }
 };
 
-class IAIWorldLocationHandle {
-public:
-    virtual ~IAIWorldLocationHandle();
-    virtual const IAIWorldLocation* AllocateLocation(AIWorldLocationContext& arContext) const = 0;
-};
 
 class PackageLocation : public IAIWorldLocationHandle {
 public:
@@ -283,7 +271,6 @@ namespace ns_PackageLocation_IsRefAtLocation {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
 class BGSPackageDataList;
-class HandleManager;
 
 // src: PC_PDB_2019 (the thread's current memory context, TLS offset 0x9c0)
 extern __declspec(thread) uint32_t etMemContextS;
@@ -315,38 +302,6 @@ class BSPointerHandle : public H
 
 class TESObjectREFR;
 
-// src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    // the engine's release form: the pointer copied to a local first (as in other verified NiPointer matches)
-    ~NiPointer()
-    {
-        T* pObject = m_pObject;
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // The handle manager's table entry, 0x10 bytes: the entry's handle bits, then the object.
 struct BSHandleEntry
@@ -477,7 +432,6 @@ public:
     IPackageData* GetByUID(unsigned char aucUID) const;   // 0x1406a7120
 };
 
-class IAIWorldLocation;
 
 // src: PC_PDB_2019 (IAIWorldLocationHandle: four slots)
 class IAIWorldLocationHandle
@@ -671,9 +625,6 @@ bool PackageLocation::IsRefAtLocation(AIWorldLocationContext& arContext, TESObje
 // @f4 0x140727d70
 namespace ns_PackageLocation_GetDescription {
 class BGSBaseAlias;
-class BGSPackageDataList;
-class BSFixedString;
-class IPackageData;
 class TESCustomPackageData;
 class BSString;
 
@@ -772,20 +723,7 @@ public:
     TESQuest* pQuest;
 };
 
-template <class T> class NiPointer {
-public:
-    NiPointer() : ptr(0) {}
-    ~NiPointer() { if (ptr) ptr->DecRefCount(); }
-    operator T*() const { return ptr; }
-    T* operator->() const { return ptr; }
-    T* ptr;
-};
 
-class BSPointerHandle {
-public:
-    BSPointerHandle(unsigned h = 0) : handle(h) {}
-    unsigned handle;
-};
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 
 struct HandleEntry {

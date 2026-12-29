@@ -37,12 +37,6 @@ void cleanupLoadedObjecthknpWorldSnapshot(Object* apArg1)
 namespace ns_getVtablehknpWorldSnapshot {
 // src: PC_PDB_2019 0x141e0a110
 
-class hkFinishLoadedObjectFlag
-{
-public:
-    hkFinishLoadedObjectFlag() : m_finishing(0) {}
-    int m_finishing; // 0x00
-};
 
 class hknpWorldSnapshot
 {

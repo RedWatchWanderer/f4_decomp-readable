@@ -21,6 +21,15 @@
 #include "shared/SetEntry.h"
 #include "shared/SetTable.h"
 #include "shared/TableEntry.h"
+#include "shared/ScatterEntry.h"
+#include "shared/OwnedObject.h"
+#include "Setting.h"
+#include "BSFixedString.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
 
 // @f4 0x140128760
 namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_BShkbHkxDB {
@@ -2483,7 +2492,6 @@ public:
     volatile long iLock;
 };
 
-class BSFixedString;
 
 namespace BSResource
 {
@@ -2506,16 +2514,11 @@ public:
     T* pObject;
 };
 
-struct BSTScatterTableDefaultKVStorage;
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy;
 
-template <class Key, class T, class Storage>
-struct BSTScatterTableEntry;
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator;
 
 template <class Key, class T, class Storage, class HashPolicy, class Allocator, unsigned int Shift>
 struct BSTScatterTableTraits
@@ -2561,16 +2564,7 @@ enum BSEventNotifyControl
     BSEventNotifyControl_Stop = 1
 };
 
-template <class Event>
-class BSTEventSource;
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(const Event& aEvent, BSTEventSource<Event>* apSource) = 0;
-};
 
 namespace
 {
@@ -2707,12 +2701,6 @@ bool BSTScatterTableKernel12aa60::QContainsKey(BSTScatterTableEntry12aa60 const*
 
 // @f4 0x14012aab0
 namespace ns_BSTScatterTableKernel_QContainsKey_BSResource {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
 
 struct HashTableHeader
 {
@@ -4236,12 +4224,6 @@ bool BSTScatterTableKernel_SetAt_bool_BSTScatterTableHeapAllocator(SetTable* tab
 
 // @f4 0x14012c2f0
 namespace ns_BSTScatterTableKernel_SetAt_TESDataHandler_3 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -4841,7 +4823,6 @@ void std_unique_ptr_InitJL_std_default_delete_InitJL_Delete(Reference* reference
 
 // @f4 0x14012d5e0
 namespace ns_std_unique_ptr_InitJL_std_default_delete_InitJL_reset {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -4857,11 +4838,6 @@ inline void GameHeapFree(void* memory)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
 }
 
-// Heap object torn down by BSJobs_JobList_dtor.
-struct OwnedObject
-{
-    uint64_t data;
-};
 
 void BSJobs_JobList_dtor(OwnedObject* object);
 
@@ -5227,15 +5203,7 @@ void init_VendorKeywordLinkedRefFormList()
 
 // @f4 0x1429aa040
 namespace ns_init_bSkipAnimationTextExport {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton

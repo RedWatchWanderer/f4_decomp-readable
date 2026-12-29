@@ -3,13 +3,16 @@
 #include <math.h>
 #include "BSFixedString.h"
 #include "Setting.h"
+#include "TESForm.h"
+#include "TESObjectREFR.h"
+#include "shared/TESObjectWEAP.h"
+#include "shared/InputEvent.h"
+#include "BSTEventSink.h"
+#include "shared/BSInputEventUser.h"
 
 // @f4 0x140b1a6f0
 namespace ns_ExamineMenu_RewardExperienceForBuildingConstructibleObject {
-class TESForm;
 class TBO_InstanceData;
-class TESObjectREFR;
-class TESObjectWEAP;
 class BGSConstructibleObject;
 
 class TESValueForm
@@ -52,7 +55,6 @@ void ExamineMenu::RewardExperienceForBuildingConstructibleObject(const BGSConstr
 
 // @f4 0x140b1ac00
 namespace ns_ExamineMenu_HandleEvent_ButtonEvent {
-class InputEvent;
 class IDEvent;
 class ButtonEvent;
 class CharacterEvent;
@@ -653,10 +655,6 @@ public:
   bool Invoke(const char *name, Scaleform::GFx::Value *presult) throw();
 };
 
-template <class T> class BSTEventSink {
-public:
-  virtual ~BSTEventSink();
-};
 class ApplyColorUpdateEvent;
 
 class BSGFxShaderFXTarget : public BSGFxObject,
@@ -764,13 +762,6 @@ public:
     float fHeldDownSecs;
 };
 
-class BSInputEventUser
-{
-public:
-    virtual ~BSInputEventUser();
-
-    uint64_t uiUnknown08;   // meaning unknown
-};
 
 extern uint64_t appTimer_uiLastTime;
 

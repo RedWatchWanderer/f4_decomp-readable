@@ -5,6 +5,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "BSTArray.h"
+#include "shared/ImageSpaceEffectParam.h"
 
 // @f4 0x1428689f0
 namespace ns_ImageSpaceEffectHDR_ctor {
@@ -233,7 +234,6 @@ void ImageSpaceEffectHDR_ClearAdaptedLight()
 // @f4 0x142869a60
 namespace ns_ImageSpaceEffectHDR_UpdateParams {
 class BSTriShape;
-class ImageSpaceEffectParam;
 class ImageSpaceManager;
 struct EffectDesc;
 class ImageSpaceTexture;

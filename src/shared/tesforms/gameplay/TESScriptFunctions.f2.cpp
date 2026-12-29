@@ -7,12 +7,11 @@
 #include "ScriptLocals.h"
 #include "TESObjectREFR.h"
 #include "shared/ConditionCheckParams.h"
+#include "shared/BSISoundCategory.h"
 
 // @f4 0x1404f0f90
 namespace ns_Script_SetActorValueFunction {
-struct SCRIPT_PARAMETER;
 class Script;
-class ScriptLocals;
 
 // stand-in: ActorValueInfo (TESForm virtuals up to the editor id; only the fields used here)
 class ActorValueInfo {
@@ -97,9 +96,7 @@ bool Cmd_SetValue_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scriptD
 
 // @f4 0x1404f4690
 namespace ns_Script_ModScaleFunction {
-struct SCRIPT_PARAMETER;
 class Script;
-class ScriptLocals;
 
 // stand-in: TESObjectREFR
 class TESObjectREFR {
@@ -146,14 +143,8 @@ bool Cmd_ModScale_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scriptD
 
 // @f4 0x1404f55f0
 namespace ns_Script_FadeSFXFunction {
-struct SCRIPT_PARAMETER;
 class Script;
-class ScriptLocals;
-class TESObjectREFR;
 
-// stand-in: the sound category the effects fade through
-struct BSISoundCategory {
-};
 
 // stand-in: a fader of a sound category
 struct SoundCategoryFader {
@@ -204,9 +195,7 @@ bool Cmd_FadeSFX_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scriptDa
 
 // @f4 0x1404fda70
 namespace ns_Script_AddFlamesFunction {
-struct SCRIPT_PARAMETER;
 class Script;
-class ScriptLocals;
 class NiNode;
 class NiCamera;
 
@@ -312,18 +301,8 @@ bool Cmd_AddFlames_Execute(const SCRIPT_PARAMETER* paramInfo, const char* script
 
 // @f4 0x140503d00
 namespace ns_Script_GetIgnoreFriendlyHitsFunction {
-struct SCRIPT_PARAMETER;
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
 
-// stand-in: what a condition function is evaluated on
-struct ConditionCheckParams {
-    void ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subject);     // the constructor: subject reference, no target
-    void ConditionCheckParams_ctor_TESCondition();                           // the constructor: no subject or target
-
-    uint8_t data[0x70];
-};
 
 bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, uint32_t& opcodeOffset,
     TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, ...);
@@ -353,9 +332,7 @@ bool Cmd_GetIgnoreFriendlyHits_Execute(const SCRIPT_PARAMETER* paramInfo, const 
 
 // @f4 0x140503ec0
 namespace ns_Script_SetActorRefractionFunction {
-struct SCRIPT_PARAMETER;
 class Script;
-class ScriptLocals;
 class TESObjectREFR;
 
 bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, uint32_t& opcodeOffset,
@@ -712,9 +689,7 @@ bool Cmd_SetActorRefraction_Execute(const SCRIPT_PARAMETER* paramInfo, const cha
 
 // @f4 0x140507b10
 namespace ns_Script_GetLeveledEncounterValueFunction {
-struct SCRIPT_PARAMETER;
 class Script;
-class ScriptLocals;
 
 // stand-in: TESObjectREFR (only the level query is used here)
 class TESObjectREFR {
@@ -935,8 +910,6 @@ bool Script::ApplyHavokImpulse(const SCRIPT_PARAMETER* apParameters, const char*
 // @f4 0x14050d530
 namespace ns_Script_IsSmallBumpFunction {
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
 // The in-game console's message log.
 class ConsoleLog {
@@ -974,8 +947,6 @@ bool Cmd_IsSmallBump_Execute(const SCRIPT_PARAMETER* parameters, const char* com
 // @f4 0x14050d9e0
 namespace ns_Script_IsRotatingFunction {
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
 // The in-game console's message log.
 class ConsoleLog {
@@ -1013,8 +984,6 @@ bool Cmd_IsRotating_Execute(const SCRIPT_PARAMETER* parameters, const char* comp
 // @f4 0x14050f850
 namespace ns_Script_IsInWaterFunction {
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
 // The in-game console's message log.
 class ConsoleLog {
@@ -1049,8 +1018,6 @@ bool Cmd_IsInWater_Execute(const SCRIPT_PARAMETER* parameters, const char* compi
 // @f4 0x14050f8d0
 namespace ns_Script_IsUnderWaterFunction {
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
 // The in-game console's message log.
 class ConsoleLog {

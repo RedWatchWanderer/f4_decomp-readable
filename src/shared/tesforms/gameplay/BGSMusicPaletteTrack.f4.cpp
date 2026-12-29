@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "MemoryManager.h"
+#include "shared/TESCondition.h"
 
 // @f4 0x1404b69c0
 namespace ns_BGSMusicPaletteTrack_Load {
@@ -111,17 +113,6 @@ public:
     uint32_t m_actualChunkSize;
 };
 
-// A scrap-heap block freed when it goes out of scope.  src: f4decomp_symbols.json (MemoryManager::AutoScrapBuffer)
-class MemoryManager {
-public:
-    class AutoScrapBuffer {
-    public:
-        AutoScrapBuffer(size_t auiSize, size_t auiAlignment);
-        ~AutoScrapBuffer();
-
-        void* pPtr;
-    };
-};
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -151,7 +142,6 @@ struct Unknown_Array {
     BSTArrayBase base;
 };
 
-class TESCondition;
 
 // src: PC_PDB_2019 BSIMusicTrack
 class BSIMusicTrack {

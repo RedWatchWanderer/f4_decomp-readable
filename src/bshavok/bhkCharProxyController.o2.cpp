@@ -9,6 +9,11 @@
 #include "BSFixedString.h"
 #include "BSTEventSource.h"
 #include "havok_base.h"
+#include "NiPointer.h"
+#include "BSTArray.h"
+#include "BSTArray_inst.h"
+#include "NiAVObject.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141dc4350
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -26,13 +31,8 @@ extern float real_3d4ccccd;
 extern hkVector4f g_vectorfConstants_33_m128_f32_0;
 extern char str_Et;
 
-template <class TMapPointer>
-class NiPointer;
 
-class BSTArrayHeapAllocator;
 
-template <class TMapValue, class TMapAllocator>
-class BSTArray;
 
 class bhkNPCollisionObject;
 
@@ -194,7 +194,6 @@ public:
     virtual void UpdateSupportedImpl(bool& supported) = 0;
 };
 
-class NiAVObject;
 class bhkPhysicsSystem;
 
 class bhkNPCollisionObject
@@ -260,7 +259,6 @@ public:
 class bhkCharacterMoveFinishEvent;
 class bhkNonSupportContactEvent;
 class bhkCharacterStateChangeEvent;
-class hknpShape;
 class DamageImpactData;
 
 struct hkStepInfo

@@ -80,13 +80,6 @@ void hkTgaDecoderImpl::flipY(unsigned char*& data, hkImage::Descriptor& textureI
 namespace ns_hkArray_hkImage_ChannelInfo_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1420383d0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -180,18 +173,7 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 
 // @f4 0x142038520
 namespace ns_hkArrayBase_hkImage_ChannelInfo_expandOne {
-// src: PC_PDB_2019 0x142038520
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-};
 
-class hkArrayUtil
-{
-public:
-	static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
 
 struct Quad
 {
@@ -226,13 +208,6 @@ template class hkArrayBase<Quad>;
 namespace ns_hkArray_hkImage_ChannelInfo_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x142038580)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 

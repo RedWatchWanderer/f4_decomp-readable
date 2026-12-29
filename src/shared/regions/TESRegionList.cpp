@@ -9,6 +9,7 @@
 #include "BSSpinLock.h"
 #include <math.h>
 #include "shared/ListNode.h"
+#include "shared/NiColor.h"
 
 // @f4 0x140292180
 namespace ns_TESRegionList_ctor {
@@ -125,10 +126,6 @@ class TESRegionDataList;
 class TESRegionPointList;
 class TESWorldSpace;
 class TESWeather;
-struct NiColor
-{
-    float r, g, b;
-};
 
 // src: PC_PDB_2019 (layout: TESForm at 0, size 0x58)
 class TESRegion : public TESForm
@@ -971,7 +968,6 @@ void BSSimpleList_TESRegion_Remove(ListNode* list, void* const* item, NodeDelete
 
 // @f4 0x1402931e0
 namespace ns_BSSimpleList_TESRegion_RemoveAll {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 

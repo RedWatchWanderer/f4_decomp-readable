@@ -11,6 +11,7 @@
 #include "shared/HandleOwner.h"
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
+#include "shared/Form.h"
 
 // @f4 0x1410225c0
 namespace ns_CombatDebugManager_lambda_3917b636_operator_call {
@@ -288,14 +289,6 @@ int CombatDebugManager_lambda_89ddda00_operator_call(void* apArg1)
 
 // @f4 0x141022b80
 namespace ns_CombatDebugManager_lambda_6450b3a1_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 

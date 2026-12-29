@@ -11,6 +11,12 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
+#include "shared/OwnedObject.h"
+#include "TESObjectREFR.h"
+#include "Actor.h"
+#include "shared/BGSPackageDataList.h"
+#include "TESForm.h"
+#include "shared/ConditionCheckParams.h"
 
 // @f4 0x14072a680
 namespace ns_TESCondition_lambda_3917b636_operator_call {
@@ -681,7 +687,6 @@ bool TESCondition_Compare(Node* const& first, Node* const& second)
 
 // @f4 0x14072ad90
 namespace ns_TESCondition_RemoveConditionItem_TESConditionItem {
-struct OwnedObject;
 
 struct ListNode
 {
@@ -824,12 +829,8 @@ namespace ns_TESCondition_IsTrue_TESObjectREFR {
 // Written after the matched Skyrim SE source of the same function (skyrim_decomp, CC0).
 
 
-class TESObjectREFR;
 class TESQuest;
 class BGSStoryEvent;
-class Actor;
-class BGSPackageDataList;
-class TESForm;
 class TESConditionItem;
 
 namespace BGSMod
@@ -1040,7 +1041,6 @@ bool TESCondition::IsTrue(ConditionCheckParams& aParamData) const
 // @f4 0x14072aff0
 namespace ns_TESCondition_IsTrueForAllButFunction {
 class TESCondition;
-struct ConditionCheckParams;
 
 bool TESCondition_IsTrue_lambda_b348be30(const TESCondition* condition, ConditionCheckParams& params, const uint32_t& function);
 
@@ -1444,12 +1444,8 @@ int TESCondition_lambda_0c7fb8cc_operator_call(TypeMatcher* matcher, Form** slot
 
 // @f4 0x14072b6b0
 namespace ns_TESCondition_IsTrue_ConditionItemIsTrue {
-class TESObjectREFR;
 class TESQuest;
 class BGSStoryEvent;
-class Actor;
-class BGSPackageDataList;
-class TESForm;
 
 // src: PC_PDB_2019
 struct ConditionCheckParams {
@@ -1554,12 +1550,8 @@ template bool TESCondition::IsTrue<ConditionItemIsTrue>(ConditionCheckParams& aP
 
 // @f4 0x14072b810
 namespace ns_TESCondition_IsTrue_lambda_b348be30 {
-class TESObjectREFR;
 class TESQuest;
 class BGSStoryEvent;
-class Actor;
-class BGSPackageDataList;
-class TESForm;
 
 // src: PC_PDB_2019
 struct ConditionCheckParams {

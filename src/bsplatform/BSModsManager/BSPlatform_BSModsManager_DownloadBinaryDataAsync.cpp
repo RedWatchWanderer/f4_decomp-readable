@@ -2,6 +2,7 @@
 #include "MemoryManager.h"
 #include <functional>
 #include <memory>
+#include "shared/DynamicMemoryManagementPol.h"
 
 extern void *AllocateDefaultAlignedBytes(size_t);
 inline void operator delete[](void *p) { MemoryManager::Instance().Deallocate(p, false); }
@@ -29,7 +30,6 @@ class BSSystemFileStorage : public BSStorage {
     bool FileIsGood;
 };
 
-class DynamicMemoryManagementPol;
 template <class T, int Limit, class Policy> class BSStringT {
   public:
     T *pString;

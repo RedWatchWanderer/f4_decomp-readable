@@ -145,7 +145,6 @@ void hkDefaultMemoryTracker_onDeleteRaw(void)
 
 // @f4 0x141ac37c0
 namespace ns_hkDefaultMemoryTracker_clearTypeDefinitions {
-struct hkStringMapOperations {};
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
@@ -201,22 +200,10 @@ namespace ns_hkDefaultMemoryTracker_getTypeDefinitions {
 // hkDefaultMemoryTracker::getTypeDefinitions (Havok/Common/Base/Memory/Tracker/Default/hkDefaultMemoryTracker.cpp):
 // copies every registered type definition into the caller's array (when given) and returns how many there are.
 
-// src: Havok (hkBool)
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = char(b); }
-    operator bool() const { return m_bool != 0; }
-
-    char m_bool;
-};
 
 // src: Havok (opaque iterator type of the hash maps)
 class Dummy;
 
-struct hkStringMapOperations;
-struct hkDefaultMemoryTrackerAllocator;
 
 // src: Havok (hkCachedHashMap)
 template <class Operations, class Allocator>
@@ -352,15 +339,8 @@ namespace ns_hkDefaultMemoryTracker_addClassAlloc {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* apSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* apSection);
 
-class hkMemoryAllocator { public: virtual ~hkMemoryAllocator(); };
 extern hkMemoryAllocator* hkDefaultMemoryTrackerAllocator_s_allocator;
 
-template <class K> struct hkMapOperations {};
-template <class K, class V, class Ops>
-struct hkMapBase {
-    unsigned int insert(hkMemoryAllocator& alloc, K key, V value);
-    void* storage; int size; int cap;
-};
 typedef hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64> > hkPointerMapBase;
 
 struct FreeLink { FreeLink* next; };
@@ -537,8 +517,6 @@ void* hkMap_ctor_hkDefaultMemoryTrackerAllocator(Object* apArg1, int apArg2)
 namespace ns_hkStringMap_ctor_hkMemoryTracker {
 // src: PC_PDB_2019 0x141ac3e50
 
-class hkStringMapOperations {
-};
 
 extern void hkCachedHashMap_ctor(void* self, hkStringMapOperations operations);
 
@@ -659,41 +637,10 @@ void hkCachedHashMap_operator_new_hkDefaultMemoryTrackerAllocator(void)
 namespace ns_hkCachedHashMap_operator_delete_hkDefaultMemoryTrackerAllocator {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(uintptr_t)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    uint32_t m_refObjLocalStore;
-};
 
 void hkCachedHashMap_operator_delete_hkDefaultMemoryTrackerAllocator(void* p)
 {
@@ -707,13 +654,6 @@ void hkCachedHashMap_operator_delete_hkDefaultMemoryTrackerAllocator(void* p)
 
 // @f4 0x141ac4080
 namespace ns_hkCachedHashMap_operator_assign_hkDefaultMemoryTrackerAllocator {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
 extern hkMemoryAllocator* hkDefaultMemoryTrackerAllocator_s_allocator;
 
@@ -722,9 +662,6 @@ namespace hkString
     void memCpy(void* dst, const void* src, int n);
 }
 
-struct hkDefaultMemoryTrackerAllocator
-{
-};
 
 template <class Ops, class Allocator>
 class hkCachedHashMap
@@ -777,13 +714,6 @@ typedef unsigned __int64 hkUlong;
 
 class Dummy;
 
-class hkBool
-{
-public:
-    hkBool(bool b) : m_bool(static_cast<char>(b)) {}
-
-    char m_bool;
-};
 
 namespace hkString
 {
@@ -875,7 +805,6 @@ public:
     Operations m_ops;
 };
 
-struct hkDefaultMemoryTrackerAllocator;
 
 template Dummy* hkCachedHashMap<hkStringMapOperations, hkDefaultMemoryTrackerAllocator>::findKey(hkUlong key) const;
 }   // namespace ns_hkCachedHashMap_findKey
@@ -975,28 +904,10 @@ template Dummy* hkCachedHashMap<hkStringMapOperations, hkDefaultMemoryTrackerAll
 namespace ns_hkCachedHashMap_get {
 typedef uint64_t hkUlong;
 
-enum hkResultEnum {
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult {
-    hkResult(hkResultEnum b) : m_enum(b) {}
-    hkResultEnum m_enum;
-};
 
-class hkBool {
-public:
-    hkBool(bool b) : m_bool(static_cast<char>(b)) {}
-    operator bool() const { return m_bool != 0; }
-    char m_bool;
-};
 
-struct hkStringMapOperations {
-    void* m_unused;
-};
 
-struct hkDefaultMemoryTrackerAllocator;
 
 template <typename Operations, typename Allocator>
 class hkCachedHashMap {
@@ -1043,15 +954,7 @@ void* hkDefaultMemoryTracker_getClassType()
 
 // @f4 0x141ac4450
 namespace ns_hkCachedHashMap_getIterator_hkDefaultMemoryTrackerAllocator {
-struct hkStringMapOperations
-{
-    char m_unused;
-};
 
-struct hkDefaultMemoryTrackerAllocator
-{
-    char m_unused;
-};
 
 class Dummy
 {
@@ -1112,7 +1015,6 @@ void hkStringMap_getIterator_hkMemoryTracker(void)
 
 // @f4 0x141ac4490
 namespace ns_hkCachedHashMap_getKey {
-struct hkStringMapOperations {};
 template <class Ops, class Allocator>
 class hkCachedHashMap {
 public:
@@ -1139,7 +1041,6 @@ typedef size_t hkUlong;
 
 class Dummy;
 
-struct hkStringMapOperations {};
 
 template <typename OPS, typename Allocator>
 class hkCachedHashMap {
@@ -1272,13 +1173,7 @@ hkStringMap<const hkMemoryTracker::TypeDefinition*, hkDefaultMemoryTrackerAlloca
 
 // @f4 0x141ac45a0
 namespace ns_hkCachedHashMap_getWithDefault_hkDefaultMemoryTrackerAllocator {
-struct hkStringMapOperations {};
 
-struct hkResult {
-    enum Result { HK_SUCCESS = 0, HK_FAILURE = 1 };
-    Result m_result;
-    hkResult(Result r) : m_result(r) {}
-};
 
 template<class OPS, class ALLOC>
 struct hkCachedHashMap {
@@ -1342,7 +1237,6 @@ struct hkStringMapOperations {
 };
 
 // src: PC_PDB_2019 (allocator tag type)
-struct hkDefaultMemoryTrackerAllocator;
 
 // src: PC_PDB_2019 (hkCachedHashMap: open-addressing map that keeps each key's hash)
 template <class Operations, class Allocator>
@@ -1400,13 +1294,6 @@ typedef unsigned __int64 hkUlong;
 
 class Dummy;
 
-class hkBool
-{
-public:
-    hkBool(bool b) : m_bool(static_cast<char>(b)) {}
-
-    char m_bool;
-};
 
 namespace hkString
 {
@@ -1505,7 +1392,6 @@ public:
     Operations m_ops;
 };
 
-struct hkDefaultMemoryTrackerAllocator;
 
 template hkBool hkCachedHashMap<hkStringMapOperations, hkDefaultMemoryTrackerAllocator>::isOk() const;
 }   // namespace ns_hkCachedHashMap_isOk
@@ -1558,25 +1444,6 @@ namespace hkString
     int strCmp(const char* a, const char* b);
 }
 
-struct hkStringMapOperations
-{
-    // Java-style string hash, kept non-negative.
-    hkUlong hash(hkUlong key) const
-    {
-        const char* p = reinterpret_cast<const char*>(key);
-        hkUlong h = 0;
-        for (int i = 0; p[i] != 0; ++i)
-        {
-            h = 31 * h + p[i];
-        }
-        return h & (hkUlong(-1) >> 1);
-    }
-
-    hkBool32 equal(hkUlong key0, hkUlong key1) const
-    {
-        return hkString::strCmp(reinterpret_cast<const char*>(key0), reinterpret_cast<const char*>(key1)) == 0;
-    }
-};
 
 class hkMemoryAllocator
 {
@@ -1642,7 +1509,6 @@ public:
     Operations m_ops;
 };
 
-struct hkDefaultMemoryTrackerAllocator;
 
 template void hkCachedHashMap<hkStringMapOperations, hkDefaultMemoryTrackerAllocator>::merge(const hkCachedHashMap<hkStringMapOperations, hkDefaultMemoryTrackerAllocator>& other);
 }   // namespace ns_hkCachedHashMap_merge
@@ -1695,27 +1561,7 @@ namespace hkString
     int strCmp(const char* a, const char* b);
 }
 
-struct hkStringMapOperations
-{
-    // Java-style string hash, kept non-negative.
-    hkUlong hash(hkUlong key) const
-    {
-        const char* p = reinterpret_cast<const char*>(key);
-        hkUlong h = 0;
-        for (int i = 0; p[i] != 0; ++i)
-        {
-            h = 31 * h + p[i];
-        }
-        return h & (hkUlong(-1) >> 1);
-    }
 
-    hkBool32 equal(hkUlong key0, hkUlong key1) const
-    {
-        return hkString::strCmp(reinterpret_cast<const char*>(key0), reinterpret_cast<const char*>(key1)) == 0;
-    }
-};
-
-struct hkDefaultMemoryTrackerAllocator;
 
 template<typename Operations, typename Allocator>
 class hkCachedHashMap
@@ -1792,7 +1638,6 @@ namespace ns_hkStringMap_reset {
 // addr: 0x141ac4b00
 // src: reasoned name -- map swap helper
 
-struct hkStringMapOperations {};
 
 struct hkCachedHashMap {
     uint8_t storage[0x20];
@@ -1826,25 +1671,6 @@ namespace hkString
     int strCmp(const char* a, const char* b);
 }
 
-struct hkStringMapOperations
-{
-    // Java-style string hash, kept non-negative.
-    hkUlong hash(hkUlong key) const
-    {
-        const char* p = reinterpret_cast<const char*>(key);
-        hkUlong h = 0;
-        for (int i = 0; p[i] != 0; ++i)
-        {
-            h = 31 * h + p[i];
-        }
-        return h & (hkUlong(-1) >> 1);
-    }
-
-    hkBool32 equal(hkUlong key0, hkUlong key1) const
-    {
-        return hkString::strCmp(reinterpret_cast<const char*>(key0), reinterpret_cast<const char*>(key1)) == 0;
-    }
-};
 
 class hkMemoryAllocator
 {

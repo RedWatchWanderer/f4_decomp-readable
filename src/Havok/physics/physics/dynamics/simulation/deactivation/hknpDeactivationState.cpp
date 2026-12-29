@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "hknpSolverInfo.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141771ba0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -64,64 +65,9 @@ struct hknpBodyIdBaseDiscriminant;
 struct hknpSolverIdDiscriminant;
 struct hknpMotionPropertiesIdBaseDiscriminant;
 
-struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
-{
-};
 
-struct hknpMotionPropertiesId : public hkHandle<unsigned short, 65535, hknpMotionPropertiesIdBaseDiscriminant>
-{
-};
 
-class hknpMotion
-{
-public:
-    hkVector4f m_centerOfMassAndMassFactor;
-    hkQuaternionf m_orientation;
-    hkHalf m_inverseInertia[4];
-    hknpBodyId m_firstAttachedBodyId;
-    hkHandle<unsigned int, 2147483647, hknpSolverIdDiscriminant> m_solverId;
-    hkHalf m_linearVelocityCage[3];
-    hkHalf m_integrationFactor;
-    hknpMotionPropertiesId m_motionPropertiesId;
-    hkHalf m_maxLinearAccelerationDistancePerStep;
-    hkHalf m_maxRotationToPreventTunneling;
-    unsigned char m_cellIndex;
-    unsigned char m_spaceSplitterWeight;
-    hkVector4f m_linearVelocity;
-    hkVector4f m_angularVelocity;
-    hkVector4f m_previousStepLinearVelocity;
-    hkVector4f m_previousStepAngularVelocity;
-};
 
-class hknpMotionProperties
-{
-public:
-    enum FlagsEnum
-    {
-        NEVER_REBUILD_MASS_PROPERTIES = 2
-    };
-
-    unsigned int m_isExclusive;
-    hkFlags<FlagsEnum, unsigned int> m_flags;
-    float m_gravityFactor;
-    float m_timeFactor;
-    float m_maxLinearSpeed;
-    float m_maxAngularSpeed;
-    float m_linearDamping;
-    float m_angularDamping;
-    float m_solverStabilizationSpeedThreshold;
-    float m_solverStabilizationSpeedReduction;
-    float m_maxDistSqrd;
-    float m_maxRotSqrd;
-    float m_invBlockSize;
-    short m_pathingUpperThreshold;
-    short m_pathingLowerThreshold;
-    unsigned char m_numDeactivationFrequencyPasses;
-    unsigned char m_deactivationVelocityScaleSquare;
-    unsigned char m_minimumPathingVelocityScaleSquare;
-    unsigned char m_spikingVelocityScaleThresholdSquared;
-    unsigned char m_minimumSpikingVelocityScaleSquared;
-};
 
 struct hknpDeactivationState
 {

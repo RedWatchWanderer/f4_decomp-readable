@@ -10,6 +10,7 @@
 #include "shared/HkReferencedObject.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "havok_base.h"
 
 // @f4 0x141ddf8b0
 namespace ns_finishLoadedObjecthkbStateChooserWrapper {
@@ -217,17 +218,7 @@ namespace ns_hkbStateChooserWrapper_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* TlsGetValue(uint32_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject();
-};
 
 class hkReferencedObject : public hkBaseObject {
 public:

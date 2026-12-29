@@ -10,6 +10,8 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include <new>
+#include "shared/BSTObjectArenaHeapAlloc.h"
+#include "shared/AStarSearchBase.h"
 
 // @f4 0x14251a950
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -132,7 +134,6 @@ public:
   }
 };
 typedef BSTSmallArray<Node *, 3> Connections;
-struct BSTObjectArenaHeapAlloc;
 template <class T, class Allocator, unsigned N> class BSTObjectArena {
   void *Reserve();
   struct Page;
@@ -191,7 +192,6 @@ struct NodeIndex {
   }
 };
 
-class AStarSearchBase : public BSIntrusiveRefCounted {};
 template <class Data, class Link, int N>
 class AStarSearch : public AStarSearchBase {
 protected:

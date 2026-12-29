@@ -13,6 +13,8 @@
 #include "shared/Factory.h"
 #include "shared/FixedString.h"
 #include "shared/PolymorphicObject.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSPathingRequest.h"
 
 // @f4 0x140793d20
 namespace ns_PathingRequestFlyHover_ctor_2 {
@@ -258,10 +260,6 @@ private:
     unsigned char locationType, flags;
 };
 
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-};
 
 class BSPathingGoal {
     NiPoint3 position;
@@ -342,28 +340,6 @@ public:
     float fNormalizedSpeedAtGoal;
 };
 
-// src: PDB 1.10.155 (class template, member pCurrent, the constructor with its parameter,
-// operator!= with its parameter, operator* and operator++)
-template <class T>
-class BSTArrayConstIterator
-{
-    template <class TElement, class TAllocatorElement>
-    friend class BSTArray;
-
-public:
-    bool operator!=(const BSTArrayConstIterator& aCIt) const { return pCurrent != aCIt.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-protected:
-    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-
-    const T* pCurrent;
-};
 
 // src: PDB 1.10.155 (class template over the kit's BSTArrayHeapAllocator and BSTArrayBase: bases, begin, end,
 // operator[] with its parameter, QAllocSize, SetSize with its parameter, SetAllocSize with its parameter, Add
@@ -489,7 +465,6 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Pat
 
 // @f4 0x1407942d0
 namespace ns_AutoRegisterFactory_ctor_PathingRequestFlyHover {
-class BSPathingRequest;
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
 class PathingRequestFlyHover;
@@ -1006,7 +981,6 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 
 // @f4 0x140794820
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_PathingRequestFlyHover {
-class BSPathingRequest;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -1209,10 +1183,6 @@ namespace ns_BSTDerivedCreator_PathingRequestFlyHover_BSPathingRequest_Destroy {
 
 #ifndef BSPathingRequest_DESTRUCTOR_DECLARED
 #define BSPathingRequest_DESTRUCTOR_DECLARED
-class BSPathingRequest {
-public:
-    virtual ~BSPathingRequest();
-};
 #endif
 
 void BSTDerivedCreator_PathingRequestFlyHover_BSPathingRequest_Destroy(void*, BSPathingRequest* product)

@@ -7,12 +7,16 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "shared/IProcedureTreeExecState.h"
+#include "Actor.h"
+#include "shared/BGSPackageDataList.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "AIProcess.h"
+#include "shared/IAIWorldLocation.h"
 
 // @f4 0x1406f22e0
 namespace ns_BGSProcedurePursue_InitExecState {
-class Actor;
 class TESPackage;
-class BGSPackageDataList;
 
 template <class T> class NiPointer {
 public:
@@ -42,7 +46,6 @@ public:
   BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectHandle;
 
 template <class Handle> class BSPointerHandleManager {
@@ -52,7 +55,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -97,15 +99,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 }
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefrHandles;
 
-class AIProcess {
-public:
-  void AIProcess_SetFollowTarget(ObjectHandle ahRef);
-};
-class Actor {
-public:
-  char actorData[0x300];
-  AIProcess *currentProcess;
-};
 
 struct TargetContext {
   Actor *actor;
@@ -135,7 +128,6 @@ class TargetData : public IAITarget, public IPackageData {};
 
 extern float fFollowSlowdownZoneWidth_uValue_str;
 extern float fFollowMatchSpeedZoneWidth_uValue_str;
-class IAIWorldLocation;
 class BGSProcedurePursueExecState {
 public:
   void *vtable;
@@ -225,7 +217,6 @@ void BGSProcedurePursue::InitExecState(BGSProcessContext &arContext) const {
 // @f4 0x1406f2500
 namespace ns_BGSProcedurePursue_Process {
 class BGSProcessParams;
-class HandleManager;
 class TESFile;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)

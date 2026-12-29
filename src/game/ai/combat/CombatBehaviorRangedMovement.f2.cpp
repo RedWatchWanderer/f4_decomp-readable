@@ -15,6 +15,9 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "NiRefObject.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "shared/CombatInventory.h"
 
 // @f4 0x14118b5a0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -584,7 +587,6 @@ void CombatBehaviorCheckRangedTarget::Update() {
 
 // @f4 0x14118e1e0
 namespace ns_CombatBehaviorAcquireOptimalRange_Update {
-class Actor : public TESObjectREFR {};
 template <class T> class NiPointer {
 public:
   NiPointer() : m_pObject(0) {}
@@ -615,7 +617,6 @@ public:
       : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 
 template <class Handle> class BSPointerHandleManager {
 public:
@@ -624,8 +625,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
@@ -666,7 +665,6 @@ class CombatState {
 public:
   bool GetTargetLastSuspectedLocation(NiPoint3 &) const;
 };
-class CombatInventory;
 struct CombatController {
   char controllerData[0x40];
   CombatGroup *pCombatGroup;

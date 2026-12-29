@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "shared/Pointer.h"
+#include "NiPointer.h"
 
 // @f4 0x141caa600
 namespace ns_BSMultiBound_CopyMembers {
@@ -95,27 +96,6 @@ void BSMultiBound_LoadBinary(void* apArg1, void* apArg2)
 // @f4 0x141caa6a0
 namespace ns_BSMultiBound_LinkObject {
 
-// src: modding community (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* other)
-    {
-        if (object != other)
-        {
-            T* previous = object;
-            if (other)
-                other->IncRefCount();
-            object = other;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* object;
-};
 
 class NiStream;
 class BSMultiBoundShape;

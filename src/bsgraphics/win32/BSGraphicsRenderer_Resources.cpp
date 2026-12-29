@@ -9,6 +9,8 @@
 #include <d3d11.h>
 #include "shared/HandleOwner.h"
 #include "shared/ManagedObject.h"
+#include "shared/BSEventFlag.h"
+#include "shared/BSTAtomicValue.h"
 
 // @f4 0x141d35ac0
 namespace ns_BSGraphics_Renderer_SetTextureLoadLevel {
@@ -2147,13 +2149,7 @@ const uint32_t DDS_FOURCC_DX10 = 0x30315844;
 struct ID3D11ShaderResourceView;
 struct ID3D11Texture2D;
 struct ID3D11UnorderedAccessView;
-class BSEventFlag;
 
-template <class T>
-class BSTAtomicValue
-{
-    volatile T unk00;    // layout from the PDB (one T); the member's name is not known
-};
 
 namespace BSGraphics
 {

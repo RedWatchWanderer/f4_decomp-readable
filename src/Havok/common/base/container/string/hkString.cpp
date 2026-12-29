@@ -303,13 +303,6 @@ void hkString_strStr(void)
 
 // @f4 0x141654b00
 namespace ns_hkString_findAllOccurrences {
-class hkBool
-{
-public:
-    hkBool(bool b) : m_bool(static_cast<char>(b)) {}
-
-    char m_bool;
-};
 
 class hkMemoryAllocator
 {
@@ -485,13 +478,6 @@ CompareResult* hkString_beginsWithCase(CompareResult* result, const char* a, con
 
 // @f4 0x141654cc0
 namespace ns_hkString_endsWith {
-class hkBool
-{
-public:
-    hkBool(bool b) : m_bool(static_cast<char>(b)) {}
-
-    char m_bool;
-};
 
 namespace hkString
 {
@@ -522,13 +508,6 @@ namespace hkString
 
 // @f4 0x141654d50
 namespace ns_hkString_endsWithCase {
-class hkBool
-{
-public:
-    hkBool(bool b) : m_bool(static_cast<char>(b)) {}
-
-    char m_bool;
-};
 
 namespace hkString
 {

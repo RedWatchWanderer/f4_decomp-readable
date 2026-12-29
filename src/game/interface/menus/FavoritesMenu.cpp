@@ -34,6 +34,13 @@
 #include "shared/ScatterEntry.h"
 #include "shared/ScatterTable.h"
 #include "shared/TableEntry.h"
+#include "BSTEventSink.h"
+#include "NiPointer.h"
+#include "TESObjectREFR.h"
+#include "shared/SWFToCodeFunctionHandler.h"
+#include "shared/IMenu.h"
+#include "shared/PipboyValue.h"
+#include "shared/Form.h"
 
 // @f4 0x14126f220
 namespace ns_FavoritesMenu_lambda_3917b636_operator_call {
@@ -453,11 +460,6 @@ namespace BGSInventoryListEvent {
     struct Event;
 }
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 class TESObjectREFR {
 public:
@@ -467,14 +469,6 @@ public:
 class PlayerCharacter : public TESObjectREFR {
 };
 
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 extern NiPointer<PlayerCharacter> pPlayer_2;  // the player
 
@@ -499,7 +493,6 @@ void FavoritesManager::UnregisterPlayer()
 
 // @f4 0x14126fa80
 namespace ns_FavoritesManager_ProcessEvent_BGSInventoryListEvent {
-class TESObjectREFR;
 class TESBoundObject;
 class PipboyObject;
 
@@ -546,7 +539,6 @@ namespace BGSInventoryListEvent
     };
 }
 
-template <class T> class BSTEventSource;
 template <class T>
 class BSTEventSink
 {
@@ -2140,17 +2132,7 @@ public:
 // The favorites manager.  src: PC_PDB_2019 (FavoritesManager* pinstanceS)
 extern FavoritesManager* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 
-// The Scaleform callback side of a menu.  src: PC_PDB_2019 (class name and virtual order)
-class SWFToCodeFunctionHandler {
-public:
-    virtual ~SWFToCodeFunctionHandler();
-    virtual void Call(const Scaleform::GFx::FunctionHandler::Params& params);
-    virtual void MapCodeObjectFunctions();
-};
 
-// A menu.  src: PC_PDB_2019 (class name and virtual order)
-class IMenu : public SWFToCodeFunctionHandler {
-};
 
 // The base of the game's menus.  src: PC_PDB_2019 (class name)
 class GameMenuBase : public IMenu {
@@ -2383,15 +2365,6 @@ public:
 
 extern BSFixedString PipboyInventoryData_FavoriteKeySC;
 
-// src: RTTI and the PipboyObject::GetPrimitiveMember<uint32_t> specialization
-class PipboyValue {
-public:
-    virtual ~PipboyValue();
-
-private:
-    uintptr_t reserved0;
-    uintptr_t reserved1;
-};
 
 template <class T>
 class PipboyPrimitiveValue : public PipboyValue {
@@ -2881,14 +2854,6 @@ int FavoritesMenu_lambda_4712f1c6_operator_call(void* apArg1)
 
 // @f4 0x141272f50
 namespace ns_FavoritesMenu_lambda_59bd0590_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -3609,19 +3574,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // The buffer a save game is written to.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (the
 // data at +8, its capacity at +0x10, the bytes written at +0x14)
@@ -3758,22 +3710,8 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A form.  src: RTTI
-class TESForm;
 
 // A recipe for crafting.  src: RTTI
 class BGSConstructibleObject;
@@ -3785,9 +3723,6 @@ public:
     void SaveFormID(TESForm* form, uint32_t flags);
 };
 
-// src: RTTI
-class TESForm {
-};
 
 // src: RTTI
 class BGSConstructibleObject : public TESForm {

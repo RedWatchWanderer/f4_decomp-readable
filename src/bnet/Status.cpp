@@ -181,11 +181,6 @@ struct HttpRequestBase {
     char pad08[0x215d0];
 };
 
-struct JsonBuilder {
-    ~JsonBuilder();
-
-    char data[0x1070];
-};
 
 struct HttpRequest : HttpRequestBase {
     virtual ~HttpRequest()

@@ -11,6 +11,10 @@
 #include "shared/IMenu.h"
 #include "shared/NiRect.h"
 #include "shared/SWFToCodeFunctionHandler.h"
+#include "shared/NiColor.h"
+#include "BSTEventSink.h"
+#include "BSScaleformExternalTexture.h"
+#include "shared/DynamicMemoryManagementPol.h"
 
 // @f4 0x140b38060
 namespace ns_LevelUpMenu_ctor {
@@ -56,14 +60,6 @@ enum HUDColorTypes {
 enum BackgroundColorTypes {
     kBackgroundColor_Normal = 0,
     kBackgroundColor_HUD = 1,
-};
-// A colour.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class NiColor {
-public:
-    NiColor(float r, float g, float b) : r(r), g(g), b(b) {}
-    float r;
-    float g;
-    float b;
 };
 
 // A display object drawn with the game's shader effects.  src: PC_PDB_2019 (class name)
@@ -175,12 +171,6 @@ public:
     uint8_t pad90[0x50];
 };
 
-// A receiver of one kind of event.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 // A handle to a playing sound.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 struct BSSoundHandle {
@@ -190,14 +180,6 @@ struct BSSoundHandle {
     int8_t state;
 };
 
-// A texture a Scaleform movie shows.  src: PC_PDB_2019 (class name)
-class BSScaleformExternalTexture {
-public:
-    // src: PC_PDB_2019 (bound names)
-    BSScaleformExternalTexture();
-    ~BSScaleformExternalTexture();
-    uint8_t pad00[0x18];
-};
 
 // The event of a perk being added.  src: PC_PDB_2019 (namespace name)
 namespace PerkAdded {
@@ -410,7 +392,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-class BSFixedString;
 
 // What a UI message asks of a menu.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_TYPE {
@@ -1006,7 +987,6 @@ protected:
 extern const char str_empty[];
 
 // The heap policy of BSStringT.  src: PC_PDB_2019 (class name)
-class DynamicMemoryManagementPol;
 
 // The engine's string.  src: PC_PDB_2019 (class name and layout); member functions src: reasoned (the inlined code)
 template <class C, int N, class Policy>

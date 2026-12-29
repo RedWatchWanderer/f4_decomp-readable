@@ -7,6 +7,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include <windows.h>
+#include "shared/hclOperator.h"
 
 // @f4 0x141e36a60
 namespace ns_hclSkinOperator_ctor_hclSkinOperatorCpu {
@@ -76,15 +77,6 @@ public:
     void flagVertexWritten(unsigned int buffer, unsigned int vertex, hclBufferUsage::Component component);
 };
 
-class hclOperator : public hkReferencedObject {
-public:
-    virtual void getBufferUsage(hclBufferUsageTracker&) const = 0;
-
-private:
-    hkStringPtr m_name;
-    unsigned int m_type;
-    unsigned int m_operatorID;
-};
 
 class hclSkinOperator : public hclOperator {
 public:
@@ -232,14 +224,6 @@ public:
     char* m_capacityMinus16;
 };
 
-// src: reasoned (Havok Cloth operator base, 32 bytes)
-class hclOperator : public hkReferencedObject
-{
-public:
-    const char* m_name;
-    unsigned int m_operatorID;
-    unsigned int m_type;
-};
 
 // src: reasoned (one vertex channel of a cloth buffer, 24 bytes)
 struct hclVectorBuffer
@@ -494,14 +478,6 @@ public:
     char* m_capacityMinus16;
 };
 
-// src: reasoned (Havok Cloth operator base, 32 bytes)
-class hclOperator : public hkReferencedObject
-{
-public:
-    const char* m_name;
-    unsigned int m_operatorID;
-    unsigned int m_type;
-};
 
 // src: reasoned (one vertex channel of a cloth buffer, 24 bytes)
 struct hclVectorBuffer
@@ -923,10 +899,6 @@ inline T* hkAllocateStack(int numElements)
     return static_cast<T*>(allocator.blockAlloc(numBytes));
 }
 
-// class key unknown (no RTTI)
-struct hkMatrix4f {
-    uint8_t data[0x40];  // src: reasoned (the size the code uses)
-};
 
 // Havok's dynamic array.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -1193,17 +1165,8 @@ namespace ns_hkMatrix4f_add_hclSkinOperatorCpu {
 
 typedef __m128 hkQuadFloat32;
 
-class hkVector4f;
 typedef const hkVector4f& hkVector4fParameter;
 
-class hkVector4f
-{
-public:
-    void setAdd(hkVector4fParameter v0, hkVector4fParameter v1) { m_quad = _mm_add_ps(v0.m_quad, v1.m_quad); }
-    void add(hkVector4fParameter a) { setAdd(*this, a); }
-
-    hkQuadFloat32 m_quad;
-};
 
 class hkMatrix4f
 {

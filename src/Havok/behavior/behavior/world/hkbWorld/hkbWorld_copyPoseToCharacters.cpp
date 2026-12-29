@@ -3,12 +3,15 @@
 
 #include "hkPlanarPrelude.h"
 #include "hkbContext.h"
+#include "shared/hkStringMapOperations.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
+#include "shared/hkbProjectData.h"
+#include "shared/hkbSpatialQueryInterface.h"
 
 
 template<class T0, class T1> class hkStringMap;
 template<class T0, class T1> class hkCachedHashMap;
 class hkCriticalSection;
-struct hkStringMapOperations;
 class hkaBoneAttachment;
 class hkaMirroredSkeleton;
 class hkaSkeleton;
@@ -25,17 +28,14 @@ class hkbEventQueue;
 class hkbFootIkDriver;
 class hkbGeneratorOutput;
 class hkbGeneratorOutputUtils;
-class hkbGeneratorPartitionInfo;
 class hkbHandIkDriver;
 class hkbLodUtils;
 class hkbPhysicsInterface;
 class hkbProjectAssetManager;
-class hkbProjectData;
 class hkbRagdollDriver;
 class hkbRagdollInterface;
 class hkbSceneModifier;
 class hkbSharedEventQueue;
-class hkbSpatialQueryInterface;
 class hkbSymbolIdMap;
 class hkbSymbolLinker;
 class hkbUnloadedAnimationListener;
@@ -43,14 +43,6 @@ class hkbWorld;
 struct hkbWorldEnums;
 class hkbWorldListener;
 
-class hkbGeneratorPartitionInfo
-{
-public:
-    unsigned int m_boneMask[8];   // 0x0
-    unsigned int m_partitionMask[1];   // 0x20
-    short m_numBones;   // 0x24
-    short m_numMaxPartitions;   // 0x26
-};
 
 template<class T0, class T1> class hkCachedHashMap
 {
@@ -62,9 +54,6 @@ public:
     T0 m_ops;   // 0x10
 };
 
-struct hkStringMapOperations
-{
-};
 
 template<class T0, class T1> class hkStringMap
 {

@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include <emmintrin.h>
 #include "havok_base.h"
+#include "shared/hclConstraintSet.h"
 
 // @f4 0x141f81780
 namespace ns_hclCompressibleLinkConstraintSetMx_ctor_hclCompressibleLinkConstraintSetMxCpu {
@@ -81,10 +82,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Et[];
 
-class hkVector4f {
-public:
-    __m128 m_quad;
-};
 
 class hkSimdFloat32 {
 public:
@@ -232,12 +229,6 @@ struct hclMxBatchReaderCpu
 	}
 };
 
-class hclConstraintSet : public hkReferencedObject
-{
-public:
-	hkStringPtr m_name;
-	hkEnum<int, unsigned int> m_type;
-};
 
 class hclCompressibleLinkConstraintSetMx : public hclConstraintSet
 {

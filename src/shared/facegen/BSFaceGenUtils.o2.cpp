@@ -41,9 +41,6 @@ void AllocateSufficient(BGSHeadPartPtrArrayScrap& array, uint32_t count)
 
 // @f4 0x140692f00
 namespace ns_BSFaceGenUtils_CopyOutHeadParts_ctor {
-// The scrap allocator the array uses; only the type name matters here.
-class BSScrapArrayAllocator {
-};
 
 // A dynamic array with the scrap allocator: data at 0, capacity at 0x10 and
 // the shared size bookkeeping at 0x18.
@@ -121,14 +118,6 @@ uint32_t PointerCollector::BSFaceGenUtils_CopyOutHeadParts_operator_call(void* a
 
 // @f4 0x140694300
 namespace ns_BSTArray_BGSHeadPart_BSScrapArrayAllocator_SetAllocSize {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {

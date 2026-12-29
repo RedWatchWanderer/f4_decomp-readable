@@ -8,6 +8,7 @@
 #include "BSSimpleList.h"
 #include "TESForm.h"
 #include "MemoryManager.h"
+#include "shared/BSIntToType.h"
 
 static inline size_t BSstrlen(const char* apString)
 {
@@ -91,10 +92,6 @@ public:
     static INITIAL_DATA_TYPE SaveInitialData(BGSSaveFormBuffer* apBuffer, TESForm* apForm, BGSChangeFlags aChangeFlags);
 };
 
-template <unsigned int uiVal>
-struct BSIntToType
-{
-};
 
 namespace BSCRC32
 {

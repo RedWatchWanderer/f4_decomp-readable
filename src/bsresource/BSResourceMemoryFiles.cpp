@@ -10,6 +10,8 @@
 #include "MemoryManager.h"
 #include <windows.h>
 #include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/OwnedObject.h"
+#include "shared/BGSObjectInstance.h"
 
 // @f4 0x141b8ced0
 namespace ns_BSResource_MemoryFileLocation_ctor {
@@ -415,7 +417,6 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_ID_BSResourceM
 
 // @f4 0x141b8d730
 namespace ns_BSTScatterTableBase_KillTable_MemoryFileBuffer {
-struct OwnedObject;
 
 struct RefCounted;
 struct SlotEntry;
@@ -705,12 +706,6 @@ void* BSTScatterTable_ctor_BSResource(void* apThis)
 
 // @f4 0x141b8dbb0
 namespace ns_BSTScatterTableBase_ctor_BSResource {
-class BGSObjectInstance
-{
-public:
-    void* pForm;
-    void* pInstanceData;
-};
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy

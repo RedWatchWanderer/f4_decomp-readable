@@ -17,6 +17,7 @@
 #include "shared/HashMap.h"
 #include "shared/ScatterEntry.h"
 #include "shared/ScatterTable.h"
+#include "shared/BSIntToType.h"
 
 // @f4 0x140c312d0
 namespace ns_PipboyObject_ctor {
@@ -518,12 +519,6 @@ void PipboyObject::RemoveMember(const BSFixedString& arName)
 
 // @f4 0x140c31460
 namespace ns_PipboyObject_Clear {
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    const char* pString;
-};
 
 namespace BSCRC32
 {
@@ -1027,10 +1022,6 @@ class BSBinarySerializer {
 public:
   BSByteBuffer *buffer;
 };
-class BSFixedString {
-public:
-  const char *text;
-};
 class PipboyValue {
 public:
   virtual ~PipboyValue();
@@ -1214,9 +1205,6 @@ void PipboyObject::SerializeChanges(BSBinarySerializer &arSerializer,
 namespace ns_PipboyObject_AddMember {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 (BSIntToType and BSCRC32::CRC)
-template <int N>
-struct BSIntToType {};
 
 namespace BSCRC32
 {
@@ -1256,7 +1244,6 @@ struct BSTScatterTableDefaultHashPolicy
     }
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 struct BSTSetKeyValuePolicy {};
 
 template <class Key, class Value, class Storage>
@@ -1601,9 +1588,6 @@ public:
     }
 };
 
-class BSFixedString {
-    const char* data;
-};
 
 template <class Key, class Value>
 struct BSTHashMap {
@@ -1756,14 +1740,6 @@ namespace BSContainer
     };
 }
 
-class BSFixedString
-{
-public:
-    unsigned int QLength() const;
-    const char* QString() const;
-
-    void* data;
-};
 
 class BSByteBuffer
 {

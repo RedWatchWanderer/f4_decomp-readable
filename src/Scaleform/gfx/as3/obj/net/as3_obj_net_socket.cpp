@@ -12,6 +12,7 @@
 #include "shared/CreatedObject.h"
 #include "shared/RCntPtr.h"
 #include "shared/ScaleformHeap.h"
+#include "shared/CheckResult.h"
 
 // @f4 0x1421ba950
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Socket_30 {
@@ -318,11 +319,6 @@ Pickable<Traits> Responder::MakeClassTraits(VM& vm)
 
 // @f4 0x1421baf40
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_Socket_32 {
-struct CheckResult
-{
-    uint8_t ok;
-    CheckResult(bool v) : ok(v ? 1 : 0) {}
-};
 
 struct Value
 {
@@ -3383,11 +3379,6 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_net_URLRequest_3(void* object, Conditi
 
 // @f4 0x1421be250
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_Socket_18 {
-struct CheckResult
-{
-    uint8_t ok;
-    CheckResult(bool v) : ok(v ? 1 : 0) {}
-};
 
 struct Value
 {

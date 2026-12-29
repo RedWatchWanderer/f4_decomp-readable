@@ -18,6 +18,10 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/PointerList.h"
 #include "shared/ScatterEntry.h"
+#include "shared/FixedString.h"
+#include "shared/SubgraphIdentifier.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x1406a3670
 namespace ns_BGSAttackData_lambda_3917b636_operator_call {
@@ -162,10 +166,6 @@ BGSAttackData::BGSAttackData() throw()
 
 // @f4 0x1406a3ab0
 namespace ns_BGSAttackData_Copy {
-struct FixedString
-{
-    const char* text;
-};
 
 void BSFixedString_operator_assign(FixedString* destination, const FixedString* source);
 
@@ -343,9 +343,6 @@ public:
 };
 }
 
-struct SubgraphIdentifier {
-    uint64_t unk00;
-};
 
 namespace InteractionUtils {
 struct InteractionCombatData {
@@ -620,15 +617,7 @@ public:
     bool TESFile_GetChunkDataStructStream_AttackData(AttackData& arData);                          // GetChunkDataStructStream<AttackData>
 };
 
-// src: PC_PDB_2019 (layout)
-class TESForm {
-public:
-    uint8_t pad00[0x1a];
-    uint8_t cFormType;
-};
 
-struct NoOpPreviousValueFunctor {
-};
 
 // src: PC_PDB_2019 (BSTHashMap<BSFixedString, NiPointer<BGSAttackData>, BSTDefaultScatterTable>)
 struct AttackDataTable {
@@ -1302,10 +1291,6 @@ struct Cls {
     void* unk08;
 };
 
-struct RefCounted {
-    uint64_t unk00;
-    volatile long refCount;
-};
 
 extern "C" Cls* BSTScatterTableDefaultKVStorage_ctor_BGSAttackData(Cls* self, void* a2, RefCounted** src)
 {

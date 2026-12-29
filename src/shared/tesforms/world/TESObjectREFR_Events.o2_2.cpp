@@ -12,6 +12,7 @@
 #include "shared/PolymorphicObject.h"
 #include "shared/PoolState.h"
 #include "shared/RefObject.h"
+#include "shared/HandleRefObject.h"
 
 // @f4 0x140446e00
 namespace ns_BSTEventSource_TESExitFurnitureEvent_ctor {
@@ -4265,11 +4266,6 @@ struct BGSEventProcessedEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase 
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<BGSEventProcessedEvent>
 struct BGSEventProcessedEventSource {
@@ -4325,11 +4321,6 @@ struct BGSLocationLoadedEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase 
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<BGSLocationLoadedEvent>
 struct BGSLocationLoadedEventSource {
@@ -4385,11 +4376,6 @@ struct BGSOnPlayerCompanionDismissSinkPtrArray : BSTArrayHeapAllocator, BSTArray
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<BGSOnPlayerCompanionDismiss>
 struct BGSOnPlayerCompanionDismissSource {
@@ -4445,11 +4431,6 @@ struct BGSOnPlayerCreateRobotEventSinkPtrArray : BSTArrayHeapAllocator, BSTArray
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<BGSOnPlayerCreateRobotEvent>
 struct BGSOnPlayerCreateRobotEventSource {
@@ -4505,11 +4486,6 @@ struct BGSOnPlayerEnterVertibirdEventSinkPtrArray : BSTArrayHeapAllocator, BSTAr
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<BGSOnPlayerEnterVertibirdEvent>
 struct BGSOnPlayerEnterVertibirdEventSource {
@@ -4565,11 +4541,6 @@ struct BGSOnPlayerFallLongDistancesSinkPtrArray : BSTArrayHeapAllocator, BSTArra
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<BGSOnPlayerFallLongDistances>
 struct BGSOnPlayerFallLongDistancesSource {
@@ -4625,11 +4596,6 @@ struct BGSOnPlayerFireWeaponEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayB
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<BGSOnPlayerFireWeaponEvent>
 struct BGSOnPlayerFireWeaponEventSource {
@@ -4685,11 +4651,6 @@ struct BGSOnPlayerHealTeammateEventSinkPtrArray : BSTArrayHeapAllocator, BSTArra
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<BGSOnPlayerHealTeammateEvent>
 struct BGSOnPlayerHealTeammateEventSource {
@@ -4745,11 +4706,6 @@ struct BGSOnPlayerModArmorWeaponEventSinkPtrArray : BSTArrayHeapAllocator, BSTAr
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<BGSOnPlayerModArmorWeaponEvent>
 struct BGSOnPlayerModArmorWeaponEventSource {
@@ -4805,11 +4761,6 @@ struct BGSOnPlayerModRobotEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBas
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<BGSOnPlayerModRobotEvent>
 struct BGSOnPlayerModRobotEventSource {
@@ -4865,11 +4816,6 @@ struct BGSOnPlayerSwimmingEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBas
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<BGSOnPlayerSwimmingEvent>
 struct BGSOnPlayerSwimmingEventSource {
@@ -4925,11 +4871,6 @@ struct BGSOnPlayerUseWorkBenchEventSinkPtrArray : BSTArrayHeapAllocator, BSTArra
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<BGSOnPlayerUseWorkBenchEvent>
 struct BGSOnPlayerUseWorkBenchEventSource {
@@ -4985,11 +4926,6 @@ struct BGSOnSpeechChallengeAvailableSinkPtrArray : BSTArrayHeapAllocator, BSTArr
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<BGSOnSpeechChallengeAvailable>
 struct BGSOnSpeechChallengeAvailableSource {
@@ -5045,11 +4981,6 @@ struct BGSRadiationDamageEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<BGSRadiationDamageEvent>
 struct BGSRadiationDamageEventSource {
@@ -5105,11 +5036,6 @@ struct HolotapeChatterEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<HolotapeChatterEvent>
 struct HolotapeChatterEventSource {
@@ -5165,11 +5091,6 @@ struct HolotapePlayEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<HolotapePlayEvent>
 struct HolotapePlayEventSource {
@@ -5225,11 +5146,6 @@ struct TESActivateEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESActivateEvent>
 struct TESActivateEventSource {
@@ -5285,11 +5201,6 @@ struct TESActiveEffectApplyRemoveEventSinkPtrArray : BSTArrayHeapAllocator, BSTA
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESActiveEffectApplyRemoveEvent>
 struct TESActiveEffectApplyRemoveEventSource {
@@ -5345,11 +5256,6 @@ struct TESActorLocationChangeEventSinkPtrArray : BSTArrayHeapAllocator, BSTArray
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESActorLocationChangeEvent>
 struct TESActorLocationChangeEventSource {
@@ -5405,11 +5311,6 @@ struct TESBookReadEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESBookReadEvent>
 struct TESBookReadEventSource {
@@ -5465,11 +5366,6 @@ struct TESCellAttachDetachEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBas
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESCellAttachDetachEvent>
 struct TESCellAttachDetachEventSource {
@@ -5525,11 +5421,6 @@ struct TESCellFullyLoadedEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESCellFullyLoadedEvent>
 struct TESCellFullyLoadedEventSource {
@@ -5585,11 +5476,6 @@ struct TESCellReadyToApplyDecalsEventSinkPtrArray : BSTArrayHeapAllocator, BSTAr
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESCellReadyToApplyDecalsEvent>
 struct TESCellReadyToApplyDecalsEventSource {
@@ -5645,11 +5531,6 @@ struct TESCombatEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESCombatEvent>
 struct TESCombatEventSource {
@@ -5705,11 +5586,6 @@ struct TESCommandModeCompleteCommandEventSinkPtrArray : BSTArrayHeapAllocator, B
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESCommandModeCompleteCommandEvent>
 struct TESCommandModeCompleteCommandEventSource {
@@ -5765,11 +5641,6 @@ struct TESCommandModeEnterEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBas
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESCommandModeEnterEvent>
 struct TESCommandModeEnterEventSource {
@@ -5825,11 +5696,6 @@ struct TESCommandModeExitEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESCommandModeExitEvent>
 struct TESCommandModeExitEventSource {
@@ -5885,11 +5751,6 @@ struct TESCommandModeGiveCommandEventSinkPtrArray : BSTArrayHeapAllocator, BSTAr
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESCommandModeGiveCommandEvent>
 struct TESCommandModeGiveCommandEventSource {
@@ -5945,11 +5806,6 @@ struct TESConsciousnessEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESConsciousnessEvent>
 struct TESConsciousnessEventSource {
@@ -6005,11 +5861,6 @@ struct TESContainerChangedEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBas
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESContainerChangedEvent>
 struct TESContainerChangedEventSource {
@@ -6065,11 +5916,6 @@ struct TESDeathEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESDeathEvent>
 struct TESDeathEventSource {
@@ -6125,11 +5971,6 @@ struct TESDeferredKillEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESDeferredKillEvent>
 struct TESDeferredKillEventSource {
@@ -6185,11 +6026,6 @@ struct TESDestructionStageChangedEventSinkPtrArray : BSTArrayHeapAllocator, BSTA
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESDestructionStageChangedEvent>
 struct TESDestructionStageChangedEventSource {
@@ -6245,11 +6081,6 @@ struct TESEnterBleedoutEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESEnterBleedoutEvent>
 struct TESEnterBleedoutEventSource {
@@ -6305,11 +6136,6 @@ struct TESEnterSneakingEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESEnterSneakingEvent>
 struct TESEnterSneakingEventSource {
@@ -6365,11 +6191,6 @@ struct TESEquipEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESEquipEvent>
 struct TESEquipEventSource {
@@ -6425,11 +6246,6 @@ struct TESEscortWaitStartEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESEscortWaitStartEvent>
 struct TESEscortWaitStartEventSource {
@@ -6485,11 +6301,6 @@ struct TESEscortWaitStopEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase 
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESEscortWaitStopEvent>
 struct TESEscortWaitStopEventSource {
@@ -6545,11 +6356,6 @@ struct TESExitFurnitureEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESExitFurnitureEvent>
 struct TESExitFurnitureEventSource {
@@ -6605,11 +6411,6 @@ struct TESFormDeleteEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESFormDeleteEvent>
 struct TESFormDeleteEventSource {
@@ -6665,11 +6466,6 @@ struct TESFormIDRemapEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESFormIDRemapEvent>
 struct TESFormIDRemapEventSource {
@@ -6725,11 +6521,6 @@ struct TESFurnitureEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESFurnitureEvent>
 struct TESFurnitureEventSource {
@@ -6785,11 +6576,6 @@ struct TESGrabReleaseEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESGrabReleaseEvent>
 struct TESGrabReleaseEventSource {
@@ -6845,11 +6631,6 @@ struct TESInitScriptEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESInitScriptEvent>
 struct TESInitScriptEventSource {
@@ -6905,11 +6686,6 @@ struct TESLimbCrippleEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESLimbCrippleEvent>
 struct TESLimbCrippleEventSource {
@@ -6965,11 +6741,6 @@ struct TESLoadGameEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESLoadGameEvent>
 struct TESLoadGameEventSource {
@@ -7025,11 +6796,6 @@ struct TESLocationClearedEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESLocationClearedEvent>
 struct TESLocationClearedEventSource {
@@ -7085,11 +6851,6 @@ struct TESLockChangedEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESLockChangedEvent>
 struct TESLockChangedEventSource {
@@ -7145,11 +6906,6 @@ struct TESMagicEffectApplyEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBas
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESMagicEffectApplyEvent>
 struct TESMagicEffectApplyEventSource {
@@ -7205,11 +6961,6 @@ struct TESMagicWardHitEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESMagicWardHitEvent>
 struct TESMagicWardHitEventSource {
@@ -7265,11 +7016,6 @@ struct TESObjectLoadedEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESObjectLoadedEvent>
 struct TESObjectLoadedEventSource {
@@ -7325,11 +7071,6 @@ struct TESObjectREFRTranslationEventSinkPtrArray : BSTArrayHeapAllocator, BSTArr
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESObjectREFRTranslationEvent>
 struct TESObjectREFRTranslationEventSource {
@@ -7385,11 +7126,6 @@ struct TESOnPCDialogueTargetEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayB
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESOnPCDialogueTargetEvent>
 struct TESOnPCDialogueTargetEventSource {
@@ -7445,11 +7181,6 @@ struct TESOpenCloseEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESOpenCloseEvent>
 struct TESOpenCloseEventSource {
@@ -7505,11 +7236,6 @@ struct TESPackageEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESPackageEvent>
 struct TESPackageEventSource {
@@ -7565,11 +7291,6 @@ struct TESPerkEntryRunEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESPerkEntryRunEvent>
 struct TESPerkEntryRunEventSource {
@@ -7625,11 +7346,6 @@ struct TESPickNewIdleEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESPickNewIdleEvent>
 struct TESPickNewIdleEventSource {
@@ -7685,11 +7401,6 @@ struct TESPickpocketFailedEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBas
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESPickpocketFailedEvent>
 struct TESPickpocketFailedEventSource {
@@ -7745,11 +7456,6 @@ struct TESQuestInitEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESQuestInitEvent>
 struct TESQuestInitEventSource {
@@ -7805,11 +7511,6 @@ struct TESQuestStageEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESQuestStageEvent>
 struct TESQuestStageEventSource {
@@ -7865,11 +7566,6 @@ struct TESQuestStageItemDoneEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayB
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESQuestStageItemDoneEvent>
 struct TESQuestStageItemDoneEventSource {
@@ -7925,11 +7621,6 @@ struct TESQuestStartStopEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase 
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESQuestStartStopEvent>
 struct TESQuestStartStopEventSource {
@@ -7985,11 +7676,6 @@ struct TESResetEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESResetEvent>
 struct TESResetEventSource {
@@ -8045,11 +7731,6 @@ struct TESResolveNPCTemplatesEventSinkPtrArray : BSTArrayHeapAllocator, BSTArray
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESResolveNPCTemplatesEvent>
 struct TESResolveNPCTemplatesEventSource {
@@ -8105,11 +7786,6 @@ struct TESSceneActionEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESSceneActionEvent>
 struct TESSceneActionEventSource {
@@ -8165,11 +7841,6 @@ struct TESSceneEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESSceneEvent>
 struct TESSceneEventSource {
@@ -8225,11 +7896,6 @@ struct TESScenePhaseEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESScenePhaseEvent>
 struct TESScenePhaseEventSource {
@@ -8285,11 +7951,6 @@ struct TESSellEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESSellEvent>
 struct TESSellEventSource {
@@ -8345,11 +8006,6 @@ struct TESSleepStartEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESSleepStartEvent>
 struct TESSleepStartEventSource {
@@ -8405,11 +8061,6 @@ struct TESSleepStopEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESSleepStopEvent>
 struct TESSleepStopEventSource {
@@ -8465,11 +8116,6 @@ struct TESSpellCastEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESSpellCastEvent>
 struct TESSpellCastEventSource {
@@ -8525,11 +8171,6 @@ struct TESSwitchRaceCompleteEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayB
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESSwitchRaceCompleteEvent>
 struct TESSwitchRaceCompleteEventSource {
@@ -8585,11 +8226,6 @@ struct TESTopicInfoEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESTopicInfoEvent>
 struct TESTopicInfoEventSource {
@@ -8645,11 +8281,6 @@ struct TESTrackedStatsEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESTrackedStatsEvent>
 struct TESTrackedStatsEventSource {
@@ -8705,11 +8336,6 @@ struct TESTrapHitEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESTrapHitEvent>
 struct TESTrapHitEventSource {
@@ -8765,11 +8391,6 @@ struct TESTriggerEnterEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESTriggerEnterEvent>
 struct TESTriggerEnterEventSource {
@@ -8825,11 +8446,6 @@ struct TESTriggerEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESTriggerEvent>
 struct TESTriggerEventSource {
@@ -8885,11 +8501,6 @@ struct TESTriggerLeaveEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESTriggerLeaveEvent>
 struct TESTriggerLeaveEventSource {
@@ -8945,11 +8556,6 @@ struct TESUniqueIDChangeEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase 
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESUniqueIDChangeEvent>
 struct TESUniqueIDChangeEventSource {
@@ -9005,11 +8611,6 @@ struct TESWaitStartEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESWaitStartEvent>
 struct TESWaitStartEventSource {
@@ -9065,11 +8666,6 @@ struct TESWaitStopEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESWaitStopEvent>
 struct TESWaitStopEventSource {
@@ -9125,11 +8721,6 @@ struct TerminalMenuItemRunEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBas
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TerminalMenuItemRunEvent>
 struct TerminalMenuItemRunEventSource {
@@ -9185,11 +8776,6 @@ struct WorkshopNPCTransferEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBas
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<WorkshopNPCTransferEvent>
 struct WorkshopNPCTransferEventSource {
@@ -9245,11 +8831,6 @@ struct TESHitEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESHitEvent>
 struct TESHitEventSource {
@@ -9528,12 +9109,6 @@ void TESCommandModeGiveCommandEvent_dtor(Pair* p) {
 
 // @f4 0x14044e9d0
 namespace ns_TESDeathEvent_dtor {
-struct HandleRefObject
-{
-    virtual void Unknown00();
-    virtual void DeleteThis();          // 0x08
-    volatile long refCount;
-};
 
 struct Reference
 {

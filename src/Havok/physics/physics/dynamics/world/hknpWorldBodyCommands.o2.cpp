@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <intrin.h>
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1414b3b40
 #pragma push_macro("g_vectorfConstants")
@@ -10,8 +11,6 @@ namespace ns_hknpWorld_setBodyVelocity {
 #define g_vectorfConstants g_vectorfConstants_2
 
 struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, hknpBodyIdBaseDiscriminant> {
-};
 class hknpThreadSafetyCheck {
 public:
   void acquireWriteAccess();

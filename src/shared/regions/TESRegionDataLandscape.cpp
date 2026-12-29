@@ -7,6 +7,8 @@
 #include <stddef.h>
 #include "MemoryManager.h"
 #include "BSSimpleList.h"
+#include "BSFixedString.h"
+#include "shared/TESRegionData.h"
 
 // @f4 0x14028cc70
 namespace ns_TESRegionDataLandscape_ctor {
@@ -247,14 +249,6 @@ namespace ns_TESRegionDataLandscape_Validate {
 
 // Private stand-ins until include/ has the types.
 
-// src: RTTI (BSFixedString); its pointer to the pooled string
-class BSFixedString
-{
-public:
-    uint32_t QLength() const;
-
-    void* data;
-};
 
 // src: RTTI (TESTexture), textureName after CommonLibF4 FormComponents.h
 class TESTexture
@@ -265,12 +259,6 @@ public:
     BSFixedString textureName;   // 08
 };
 
-// src: RTTI (TESRegionData)
-class TESRegionData
-{
-public:
-    virtual ~TESRegionData();
-};
 
 // src: RTTI (TESRegionDataLandscape; TESRegionData first); its field is named by its offset
 class TESRegionDataLandscape : public TESRegionData

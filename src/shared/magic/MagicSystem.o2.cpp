@@ -9,6 +9,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/MatchContext.h"
 #include "shared/PointerList.h"
+#include "shared/MagicItemTraversalFunctor.h"
 
 // @f4 0x14007b8a0
 namespace ns_MagicSystem_SetShowMagicStats {
@@ -728,10 +729,6 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef MagicItemTraversalFunctor_DESTRUCTOR_DECLARED
 #define MagicItemTraversalFunctor_DESTRUCTOR_DECLARED
-class MagicItemTraversalFunctor {
-public:
-    virtual ~MagicItemTraversalFunctor() {}
-};
 #endif
 
 MagicItemTraversalFunctor* GetMagicItemDescriptionFunctor_scalar_deleting_dtor(MagicItemTraversalFunctor* object, unsigned int flags)

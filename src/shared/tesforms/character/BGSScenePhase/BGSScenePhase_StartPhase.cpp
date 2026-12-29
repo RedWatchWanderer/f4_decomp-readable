@@ -4,6 +4,8 @@
 #include <intrin.h>
 
 #include "MemoryManager.h"
+#include "shared/BGSPackageDataList.h"
+#include "shared/BGSSceneAction.h"
 
 // src: PDB 1.10.155 (the game's global new over the memory manager)
 inline void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
@@ -28,8 +30,6 @@ class TESObjectREFR;
 class TESQuest : public TESForm {};
 class BGSStoryEvent;
 class Actor;
-class BGSPackageDataList;
-class BGSSceneAction;
 namespace BGSMod { namespace Template { class Item; } }
 struct TESConditionItem;
 class TESCondition

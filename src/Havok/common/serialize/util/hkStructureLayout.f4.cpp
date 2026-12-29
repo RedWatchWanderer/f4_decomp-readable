@@ -1,6 +1,7 @@
 // Functions of Havok/common/serialize/util/hkStructureLayout in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x1417fa130
 namespace ns_computeMemberSize {
@@ -13,67 +14,6 @@ public:
     int getObjectSize() const;
 };
 
-// src: PC_PDB_2019 (class name)
-class hkClassMember {
-public:
-    // src: Havok SDK (enum hkClassMember::Type)
-    enum Type {
-        TYPE_VOID,
-        TYPE_BOOL,
-        TYPE_CHAR,
-        TYPE_INT8,
-        TYPE_UINT8,
-        TYPE_INT16,
-        TYPE_UINT16,
-        TYPE_INT32,
-        TYPE_UINT32,
-        TYPE_INT64,
-        TYPE_UINT64,
-        TYPE_REAL,
-        TYPE_VECTOR4,
-        TYPE_QUATERNION,
-        TYPE_MATRIX3,
-        TYPE_ROTATION,
-        TYPE_QSTRANSFORM,
-        TYPE_MATRIX4,
-        TYPE_TRANSFORM,
-        TYPE_ZERO,
-        TYPE_POINTER,
-        TYPE_FUNCTIONPOINTER,
-        TYPE_ARRAY,
-        TYPE_INPLACEARRAY,
-        TYPE_ENUM,
-        TYPE_STRUCT,
-        TYPE_SIMPLEARRAY,
-        TYPE_HOMOGENEOUSARRAY,
-        TYPE_VARIANT,
-        TYPE_CSTRING,
-        TYPE_ULONG,
-        TYPE_FLAGS,
-        TYPE_HALF,
-        TYPE_STRINGPTR,
-        TYPE_RELARRAY,
-        TYPE_MAX
-    };
-
-    // src: PC_PDB_2019 0x1417c4730
-    int getSizeInBytes() const;
-    // src: PC_PDB_2019 0x1417c4ce0
-    int getCstyleArraySize() const;
-
-    // src: Havok SDK
-    Type getSubType() const { return static_cast<Type>(m_subtype); }
-
-    const char* m_name;     // src: Havok SDK
-    const hkClass* m_class; // src: Havok SDK
-    void* m_enum;           // src: Havok SDK
-    uint8_t m_type;         // src: Havok SDK
-    uint8_t m_subtype;      // src: Havok SDK
-    int16_t m_cArraySize;   // src: Havok SDK
-    uint16_t m_flags;       // src: Havok SDK
-    uint16_t m_offset;      // src: Havok SDK
-    const void* m_attributes;  // src: Havok SDK
-};
 
 // The struct class of a struct member (hkClassMember::getStructClass in the Havok SDK).
 const hkClass& hkClassMember_getStructClass(const hkClassMember* member);
@@ -90,41 +30,10 @@ public:
     };
 };
 
-// src: PC_PDB_2019 (class name)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
 
-    uint16_t m_memSizeAndFlags;  // src: Havok SDK
-    int16_t m_referenceCount;    // src: Havok SDK
-};
 
-class hkStreamWriter;
 
-// src: PC_PDB_2019 (class name)
-class hkOstream : public hkReferencedObject {
-public:
-    // src: PC_PDB_2019 0x14174d030
-    hkOstream& operator<<(const char* text);
 
-    hkStreamWriter* m_writer;  // src: Havok SDK
-};
-
-// src: PC_PDB_2019 (class name)
-class hkErrStream : public hkOstream {
-public:
-    // src: PC_PDB_2019 0x1416de070
-    hkErrStream(void* buffer, int bufferSize);
-    // src: PC_PDB_2019 0x1416de130
-    virtual ~hkErrStream();
-};
-
-// src: PC_PDB_2019 (class name)
-class hkError {
-public:
-    // src: PC_PDB_2019 0x1416de030
-    static int messageError(int id, const char* description, const char* file, int line);
-};
 
 // src: a string in the executable ("structureLayout::getMemberSize()")
 int getMemberSize(const hkClassMember& member, const hkStructureLayout::LayoutRules& rules, hkClassMember::Type type)

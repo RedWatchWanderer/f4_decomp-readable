@@ -26,6 +26,17 @@
 #include "BSTArray.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
+#include "shared/HandleManager.h"
+#include "shared/TESObjectWEAP.h"
+#include "NiAVObject.h"
+#include "shared/CFilter.h"
+#include "shared/FindMatchingEdgeFunctorUseHandles.h"
+#include "BSHandleRefObject.h"
+#include "IMovementInterface.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/BSPathingSolution.h"
+#include "shared/IMovementControllerRegisterInterface.h"
+#include "AIProcess.h"
 
 // @f4 0x1410ae1c0
 namespace ns_CombatUtilities_GetFacingTarget {
@@ -77,7 +88,6 @@ struct HandleEntry
 
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[]; // the handle manager's entry table
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -384,7 +394,6 @@ Actor* CombatUtilities::GetFacingTarget(Actor* apAttacker, float afRadius, BGSAt
 namespace ns_CombatUtilities_CalculateAnticipatedMeleeAttackResult {
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 
-class TESObjectWEAP;
 class BGSAttackData;
 class TBO_InstanceData : public BSIntrusiveRefCounted {
 public:
@@ -487,13 +496,7 @@ enum COL_LAYER
 };
 
 class hknpBSWorld;
-class NiAVObject;
 
-// src: PC_PDB_2019 0x1410b0dc0
-struct CFilter
-{
-    unsigned int uiFilter;
-};
 
 // src: PC_PDB_2019 0x1410b0dc0
 class bhkWorld
@@ -1123,8 +1126,6 @@ struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle {
     BSFastNavmeshEdgeLocation() {}
 };
 
-struct FindMatchingEdgeFunctorUseHandles {
-};
 
 class CombatPathingSearchPolicyStandard {
 public:
@@ -1299,7 +1300,6 @@ public:
 };
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
-class HandleManager;
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
 public:
@@ -1557,48 +1557,6 @@ namespace ns_CalculateAnticipatedPathLocationAndDirection {
 
 // Private stand-ins until include/ has the types.
 
-// src: PDB 1.10.155 (members, the copy constructor and assignment it declares, operator-, operator+=, operator*=,
-// GetZAngleFromVector, GetUnclampedZAngleFromVector)
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3(const NiPoint3& arOther) : x(arOther.x), y(arOther.y), z(arOther.z) {}
-
-    NiPoint3& operator=(const NiPoint3& arOther)
-    {
-        x = arOther.x;
-        y = arOther.y;
-        z = arOther.z;
-        return *this;
-    }
-
-    NiPoint3 operator-(const NiPoint3& pt) const { return NiPoint3(x - pt.x, y - pt.y, z - pt.z); }
-
-    NiPoint3& operator+=(const NiPoint3& pt)
-    {
-        x += pt.x;
-        y += pt.y;
-        z += pt.z;
-        return *this;
-    }
-
-    NiPoint3& operator*=(float fScalar)
-    {
-        x *= fScalar;
-        y *= fScalar;
-        z *= fScalar;
-        return *this;
-    }
-
-    float GetZAngleFromVector() const;
-    float GetUnclampedZAngleFromVector() const;
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: PDB 1.10.155 (base, constructors, the conversion to __m128, operator-); a point held in one SSE register,
 // 16-byte aligned, as its size and the game's aligned copies show
@@ -1612,17 +1570,6 @@ public:
     NiPoint3A operator-(const NiPoint3A& pt) const { return NiPoint3A(_mm_sub_ps(*this, pt)); }
 };
 
-// src: PDB 1.10.155 (DecRefCount): the low ten bits of the count word are the references, which the game's own copy
-// of DecRefCount (0x14000aa20) tests
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, the conversion)
 template <class T>
@@ -1655,14 +1602,7 @@ private:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (the virtual destructor)
-struct IMovementInterface
-{
-    virtual ~IMovementInterface();
-};
 
-class BSPathingRequest;
-class BSPathingSolution;
 
 // src: PDB 1.10.155 (base, virtual slots 0-12, QClassType)
 class IMovementQueryPathFollowing : public IMovementInterface
@@ -1693,16 +1633,6 @@ inline const BSFixedString& IMovementQueryPathFollowing::QClassType()
     return IMovementQueryPathFollowing_TypeString;
 }
 
-// src: PDB 1.10.155 (virtual slots 0-4)
-class IMovementControllerRegisterInterface
-{
-public:
-    virtual ~IMovementControllerRegisterInterface();
-    virtual bool RegisterInterface(const BSFixedString&, IMovementInterface&) = 0;
-    virtual IMovementInterface* GetInterface(const BSFixedString&) = 0;
-    virtual const IMovementInterface* GetInterface(const BSFixedString&) const = 0;
-    virtual void UnregisterInterface(const BSFixedString&) = 0;
-};
 
 // src: PDB 1.10.155 (base, the overrides of slots 1-4, the GetInterface member template): an interface is looked up
 // by the name its class registers it under
@@ -1840,11 +1770,7 @@ bool CalculateAnticipatedPathLocationAndDirection(Actor* apActor, float afTime, 
 
 // @f4 0x1410b9b60
 namespace ns_CalculateActorRange_lambda_303410dd_lambda_45b2f58a {
-class TESForm;
-class TESObjectWEAP;
-class TESObjectREFR {};
 class EquippedItem;
-class AIProcess;
 
 class TBO_InstanceData {
 public:
@@ -2061,7 +1987,6 @@ float CalculateActorRange(Actor* apActor, TESObjectREFR* apTarget,
 // @f4 0x1410ba080
 namespace ns_CalculateActorRange_lambda_563a82c3_lambda_ba5e8452 {
 class AIProcess;
-class TESObjectREFR : public TESForm {};
 class TESObjectWEAP : public TESForm {
 public:
     signed char WeaponType() const {

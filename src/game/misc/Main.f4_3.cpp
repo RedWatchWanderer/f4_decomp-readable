@@ -7,6 +7,9 @@
 #include <string.h>
 #include <intrin.h>
 #include "shared/BSTMessageQueue.h"
+#include "BSTEventSink.h"
+#include "Actor.h"
+#include "NiPointer.h"
 
 // @f4 0x140d35c10
 namespace ns_Main_ctor {
@@ -37,12 +40,6 @@ template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public BSTArrayHeapAllocatorPart, public BSTArrayBasePart {
 };
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual int ProcessEvent(const Event& arEvent, void* apSource) = 0;
-};
 
 template <class Event>
 class BSTEventSource {
@@ -52,7 +49,6 @@ public:
 
 struct PositionPlayerEvent;
 struct BGSFootstepEvent;
-struct Actor;
 
 template <class A, class B>
 struct BSTTuple {
@@ -295,21 +291,6 @@ public:
 };
 
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* apObject) {
-        if (pObject != apObject) {
-            T* pOld = pObject;
-            pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* pObject;
-};
 
 template <class Event>
 class BSTEventSink {
@@ -326,7 +307,6 @@ public:
 
 struct PositionPlayerEvent;
 struct BGSFootstepEvent;
-struct Actor;
 
 template <class A, class B>
 struct BSTTuple {

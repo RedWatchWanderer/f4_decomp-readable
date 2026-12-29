@@ -11,6 +11,10 @@
 #include "BSSpinLock.h"
 #include "BSPointerHandle.h"
 #include <stddef.h>
+#include "shared/BGSEquipIndex.h"
+#include "TESObjectREFR.h"
+#include "BSTEventSink.h"
+#include "shared/BSTArrayConstIterator.h"
 
 // @f4 0x140af0630
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -46,10 +50,6 @@ public:
   } WeaponData;
 };
 template <class T> class BGSObjectInstanceT : public BGSObjectInstance {};
-class BGSEquipIndex {
-public:
-  unsigned uiIndex;
-};
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 class BGSInventoryItem {
 public:
@@ -211,24 +211,9 @@ enum ForEachResult
 }
 
 class TESBoundObject;
-class TESObjectREFR;
 
 
-template <class TEvent>
-class BSTEventSink;
 
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++() { ++pCurrent; return *this; }
-
-    const T* pCurrent;
-};
 
 template <class T, class TAllocator>
 class BSTArray : protected TAllocator, public BSTArrayBase
@@ -575,24 +560,9 @@ enum ForEachResult
 }
 
 class TESBoundObject;
-class TESObjectREFR;
 
 
-template <class TEvent>
-class BSTEventSink;
 
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++() { ++pCurrent; return *this; }
-
-    const T* pCurrent;
-};
 
 template <class T, class TAllocator>
 class BSTArray : protected TAllocator, public BSTArrayBase

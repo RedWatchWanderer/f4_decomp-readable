@@ -4,6 +4,7 @@
 #endif
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkDataObject_Handle.h"
 
 #ifndef HK_NULL
 #define HK_NULL 0
@@ -102,13 +103,6 @@ struct hkDataClass_MemberInfo
     const void* m_valuePtr;
 };
 
-struct hkDataObject_Handle
-{
-    void* p0;
-    void* p1;
-    hkBool32 operator==(const hkDataObject_Handle& h) const { return p0 == h.p0 && p1 == h.p1; }
-    hkBool32 operator!=(const hkDataObject_Handle& h) const { return p0 != h.p0 || p1 != h.p1; }
-};
 
 class hkDataRefCounted
 {

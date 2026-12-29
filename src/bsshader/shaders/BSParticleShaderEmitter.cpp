@@ -15,6 +15,11 @@
 #include <new>
 #include <stdint.h>
 #include "shared/NiTObjectArray.h"
+#include "NiExtraData.h"
+#include "NiMatrix3.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
+#include "shared/NiTNewInterface.h"
 
 // @f4 0x14284a840
 namespace ns_BSParticleShaderEmitter_dtor {
@@ -71,7 +76,6 @@ class BSGeometry;
 class NiAVObject;
 class NiNode;
 class NiTimeController;
-class NiExtraData;
 class NiCollisionObject;
 struct NiRTTI;
 
@@ -128,17 +132,6 @@ public:
     bool SetAllocSize(unsigned int count);
 };
 
-// src: modding community, scene graph classes and transform components
-struct NiMatrix3
-{
-    float entries[3][4];
-};
-struct NiTransform
-{
-    NiMatrix3 rotation;
-    NiPoint3 translation;
-    float scale;
-};
 
 class NiObject : public NiRefObject
 {
@@ -398,24 +391,6 @@ void BSParticleShaderGeometryEmitter::CollectObjects(NiAVObject* apObject, unsig
 namespace ns_BSParticleShaderGeometryEmitter_Generate {
 // src: PC_PDB_2019 0x14284abf0
 
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(float initX, float initY, float initZ) : x(initX), y(initY), z(initZ) {}
-
-    NiPoint3 operator+(const NiPoint3& other) const { return NiPoint3(x + other.x, y + other.y, z + other.z); }
-    friend NiPoint3 operator*(float scale, const NiPoint3& point) { return NiPoint3(scale * point.x, scale * point.y, scale * point.z); }
-    void Unitize();
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-
-    float x, y, z;
-};
 
 class NiMatrix3 {
 public:
@@ -621,22 +596,12 @@ static inline float randomSigned() { return BSRandom::Float(-1.0f, 1.0f); }
 
 class NiNode;
 class NiAVObject;
-template <class T> class NiPointer;
 
 template <> class NiPointer<NiNode> {
   public:
     NiNode *m_pObject;
 };
 
-template <class T> class NiTObjectArray {
-  public:
-    const void *operations;
-    T *m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
 
 class NiAVObject {
   public:
@@ -703,11 +668,6 @@ namespace ns_BSParticleShaderRayEmitter_Generate {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 
-class NiAVObject {
-public:
-    unsigned char objectState[0x70];
-    NiTransform m_kWorld;
-};
 
 template <class T> class NiPointer {
 public:
@@ -1007,24 +967,6 @@ void BSTArray_dtor_BSParticleShaderGeometryEmitter(ResourceArray* array)
 
 // @f4 0x14284b870
 namespace ns_BSFlattenedBoneSmartRef_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -1071,24 +1013,6 @@ void PointerHolder::BSFlattenedBoneSmartRef_dtor()
 
 // @f4 0x14284b8d0
 namespace ns_BSParticleShaderGeometryEmitter_BonePair_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -1233,93 +1157,12 @@ uint32_t Unknown_Array::BSTArray_Add_EmissionSource()
 
 // @f4 0x14284baa0
 namespace ns_NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_AddFirstEmpty {
-// The base of Gamebryo's reference-counted objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class NiNode : public NiRefObject {
 };
 
-// A counted reference to a NiRefObject.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* p = 0) : object(p)
-    {
-        if (object) {
-            object->IncRefCount();
-        }
-    }
-    NiPointer(const NiPointer& other) : object(other.object)
-    {
-        if (object) {
-            object->IncRefCount();
-        }
-    }
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-    bool operator==(const NiPointer& other) const { return object == other.object; }
-    bool operator!=(const NiPointer& other) const { return object != other.object; }
 
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* old = object;
-        T* newObject = other.object;
-        if (old != newObject) {
-            if (newObject) {
-                newObject->IncRefCount();
-            }
-            object = newObject;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-    NiPointer& operator=(T* other)
-    {
-        T* old = object;
-        if (old != other) {
-            if (other) {
-                other->IncRefCount();
-            }
-            object = other;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* object;
-};
-
-// Gamebryo's array allocator that uses new and delete.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiTNewInterface {
-public:
-    static T* Allocate(unsigned int count);
-    static void Deallocate(T* block);
-};
 
 // Gamebryo's growable array.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4 NiTArray)
 template <class T, class Allocator>

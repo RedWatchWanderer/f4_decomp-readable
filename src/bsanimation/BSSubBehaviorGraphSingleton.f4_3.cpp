@@ -4,6 +4,9 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x141713d30
 namespace ns_SharedBehaviorGraphData_dtor {
@@ -21,10 +24,7 @@ public:
 };
 typedef BSTSmartPointer<hkbAnimationBindingWithTriggers,BSTSmartPointerHavokRefCount> AnimationPointer;
 void BSTScatterTableKernel_NoOpFunctor_hkbAnimationBindingWithTriggers(const BSFixedString&,const AnimationPointer&);
-struct BSTScatterTableDefaultKVStorage {};
 template<class Key> struct BSTScatterTableDefaultHashPolicy {};
-template<class Key,class Value,class Storage> struct BSTScatterTableEntry {};
-template<class Entry> struct BSTScatterTableHeapAllocator {};
 template<class Key,class Value,class Storage,class Hash,class Allocator,unsigned int Alignment> struct BSTScatterTableTraits {};
 template<class Key,class Value> struct ScatterTraitsFor {
     typedef BSTScatterTableDefaultKVStorage Storage;

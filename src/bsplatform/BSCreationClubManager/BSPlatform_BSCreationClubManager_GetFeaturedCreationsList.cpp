@@ -2,6 +2,8 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <functional>
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/BSStringT.h"
 
 extern char MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -15,9 +17,6 @@ inline void* operator new(size_t size)
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, static_cast<int>(size), 0, 0);
 }
 
-class DynamicMemoryManagementPol;
-template <class Char, int MaxLength, class MemoryPolicy>
-class BSStringT;
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase

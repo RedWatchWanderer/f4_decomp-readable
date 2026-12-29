@@ -15,6 +15,14 @@
 #include "shared/BSGFxDisplayObject.h"
 #include "shared/BSTOptional.h"
 #include "shared/BSTValueEventSink.h"
+#include "shared/ShowingExperienceEvent.h"
+#include "shared/BSTValueRequestEvent.h"
+#include "shared/CanDisplayNextHUDObjective.h"
+#include "BSTEventSource.h"
+#include "shared/NiColorA.h"
+#include "shared/HUDModes.h"
+#include "shared/BSTValueEvent.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x140a83bc0
 namespace ns_HUDQuestVaultBoy_dtor {
@@ -39,7 +47,6 @@ template<class T> class BSTValueEventSink : public BSTEventSink<T>
 public:
     virtual ~BSTValueEventSink() {if(BSTSingletonSDMBase_pinstanceS_EventSource_HUDQuestVaultBoySwfName) BSTSingletonSDMBase_pinstanceS_EventSource_HUDQuestVaultBoySwfName->source.UnregisterSink(this);}
 };
-class BSGFxDisplayObject {unsigned char displayLayout[72];public: virtual ~BSGFxDisplayObject();};
 class BSGFxShaderFXTarget : public BSGFxDisplayObject,public BSTEventSink<ApplyColorUpdateEvent> {unsigned char shaderLayout[88];};
 class HUDComponentBase : public BSGFxShaderFXTarget {unsigned char componentLayout[72];public: virtual ~HUDComponentBase();};
 class HUDQuestVaultBoy : public HUDComponentBase
@@ -109,10 +116,6 @@ template <class T> struct BSTValueEventSinkData {
   bool changed;
 };
 
-template <class E> class BSTEventSink {
-public:
-  virtual ~BSTEventSink() throw() {}
-};
 struct HUDQuestVaultBoySwfName;
 template <class E> class BSTValueEventSink : public BSTEventSink<E> {
 public:
@@ -322,10 +325,7 @@ public:
 };
 
 class HUDObjectiveDisplayEvent;
-class ShowingExperienceEvent;
 
-template <class T>
-class BSTValueRequestEvent {};
 
 template <class T>
 class BSTEventSource {
@@ -402,8 +402,6 @@ public:
     BSSpinLock lock;
 };
 
-template <class T>
-class BSTValueEventSink;
 
 template <>
 class BSTValueEventSink<HUDObjectiveDisplayEvent> {
@@ -547,7 +545,6 @@ public:
 }
 class HUDObjectiveDisplayEvent;
 class ShowingExperienceEvent;
-class CanDisplayNextHUDObjective;
 class ObjectivesInWayOfXP;
 template<class E> struct EventValueType;
 template<> struct EventValueType<HUDObjectiveDisplayEvent> { typedef nsHUDTypes::ObjectiveData Type; };
@@ -555,12 +552,6 @@ template<> struct EventValueType<ShowingExperienceEvent> { typedef bool Type; };
 template<> struct EventValueType<CanDisplayNextHUDObjective> { typedef bool Type; };
 template<> struct EventValueType<ObjectivesInWayOfXP> { typedef bool Type; };
 enum BSEventNotifyControl { BSEvent_Continue=0 };
-template<class E> class BSTEventSource;
-template<class E> class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const E&,BSTEventSource<E>*);
-};
 enum CopyEventDataAction { CopyOnly=0,ClearReceived=1,ResetValue=2 };
 template<class E> class BSTValueEventSink : public BSTEventSink<E> {
 public:
@@ -579,7 +570,6 @@ public:
         return result;
     }
 };
-template<class E> class BSTValueRequestEvent;
 template<class E> class BSTValueEventSource : public BSTEventSink<BSTValueRequestEvent<E> > {
 public:
     BSTOptional<typename EventValueType<E>::Type> OptionalValue;
@@ -599,7 +589,6 @@ public:
     enum InitialDisplayState { INITIAL_DEFAULT=0 } InitialState;
 };
 template<class T> class NiRect { public: T m_left,m_right,m_top,m_bottom; };
-class NiColorA { public: float r,g,b,a; };
 struct UIShaderColors {
     NiRect<float> BackgroundQuad;
     NiColorA BackgroundColor;
@@ -620,12 +609,6 @@ public:
 };
 class CountdownTimer { public: unsigned __int64 StartTime,EndTime; bool IsActive; };
 class HUDModeType;
-class HUDModes {
-public:
-    BSTArray<HUDModeType> ValidHUDModesA;
-    int ePowerArmorHUDVisibilityRule;
-    bool bCanBeVisible;
-};
 class HUDDataBase;
 class HUDComponentBase : public BSGFxShaderFXTarget {
 public:
@@ -835,18 +818,10 @@ public:
 };
 
 struct ApplyColorUpdateEvent;
-template <class Event> class BSTEventSource;
 enum BSEventNotifyControl {
     kContinue = 0,
 };
 
-// A receiver of one event type.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 // The HUD colours.  src: modding community (CommonLibF4)
 enum HUDColorTypes {
@@ -980,11 +955,6 @@ HUDQuestUpdates::HUDQuestUpdates(const Scaleform::GFx::Value& arFlashObject, con
 namespace ns_HUDQuestUpdates_dtor {
 class BSFixedStringCS {const char* data;public:~BSFixedStringCS();};
 struct HUDNotificationDisplayData {BSFixedStringCS PrefixText,MessageText;};
-template<class T> class BSTOptional {
- typename std::aligned_storage<sizeof(T),__alignof(T)>::type storage;bool initialized;
-public:~BSTOptional() {if(initialized){reinterpret_cast<T*>(&storage)->~T();initialized=false;}}
-};
-template<class T> class BSTValueEvent {BSTOptional<T> OptionalValue;};
 class HUDNotificationDisplayEvent:public BSTValueEvent<HUDNotificationDisplayData> {};
 template<class T> class BSTEventSink {public:virtual ~BSTEventSink(){};};
 template<class T> class BSTEventSource {public:void UnregisterSink(BSTEventSink<T>*);};
@@ -1139,63 +1109,10 @@ namespace ns_BSTValueEventSink_HUDNotificationDisplayEvent_dtor {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
-// Holds a spin lock for its lifetime.  src: modding community (CommonLibF4)
-struct BSAutoLock {
-    explicit BSAutoLock(BSSpinLock& spinLock) : lock(&spinLock) { BSSpinLock_Lock(lock, 0); }
-    ~BSAutoLock()
-    {
-        if (lock) {
-            lock->Unlock();
-        }
-    }
 
-    BSSpinLock* lock;
-};
-
-// A value that may be absent.  src: modding community (Buffout 4 PDB)
-template <class T>
-struct BSTOptional {
-    BSTOptional() : hasValue(false) {}
-    ~BSTOptional() { Reset(); }
-
-    bool operator==(const T& other) const { return HasValue() && GetValue() == other; }
-    bool HasValue() const { return hasValue; }
-
-    BSTOptional& operator=(const T& other)
-    {
-        if (HasValue()) {
-            GetValue() = other;
-        } else {
-            new (storage) T(other);
-            hasValue = true;
-        }
-        return *this;
-    }
-
-    // Destroys the value, if any.  src: modding community (CommonLibF4)
-    void Reset()
-    {
-        if (hasValue) {
-            GetValue().~T();
-            hasValue = false;
-        }
-    }
-
-    T& GetValue() { return *reinterpret_cast<T*>(storage); }
-    const T& GetValue() const { return *reinterpret_cast<const T*>(storage); }
-
-    // The value's storage (a T only while hasValue is set).  src: reasoned
-    union {
-        uint8_t storage[sizeof(T)];
-        void* alignment;
-    };
-    bool hasValue;
-};
 
 // src: modding community (Buffout 4 PDB)
 class HUDNotificationDisplayEvent;
-template <class Event>
-struct BSTValueRequestEvent;
 
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
@@ -1340,15 +1257,7 @@ public:
     bool bNotifying;
 };
 
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer
-{
-};
 
-template <class T, class Policy>
-struct BSTSDMTraits
-{
-};
 
 template <class Traits>
 struct BSTSingletonSDMBase : public Traits
@@ -1489,15 +1398,7 @@ public:
     bool bNotifying;
 };
 
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer
-{
-};
 
-template <class T, class Policy>
-struct BSTSDMTraits
-{
-};
 
 template <class Traits>
 struct BSTSingletonSDMBase : public Traits

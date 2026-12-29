@@ -1,29 +1,13 @@
 // Functions of Scaleform/gfx/GFx_StaticText in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "shared/MemoryHeap.h"
 
 // @f4 0x1422fe4d0
 namespace ns_Scaleform_Render_TextLayout_Builder_dtor {
 // src: PC_PDB_2019 0x1422fe4d0
 // Releases the four static-buffer arrays the text layout builder owns.
 
-class MemoryHeap
-{
-public:
-    virtual void Vtbl00(void);
-    virtual void Vtbl08(void);
-    virtual void Vtbl10(void);
-    virtual void Vtbl18(void);
-    virtual void Vtbl20(void);
-    virtual void Vtbl28(void);
-    virtual void Vtbl30(void);
-    virtual void Vtbl38(void);
-    virtual void Vtbl40(void);
-    virtual void Vtbl48(void);
-    virtual void Vtbl50(void);
-    virtual void Vtbl58(void);
-    virtual void Free(void* apBlock);
-};
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 

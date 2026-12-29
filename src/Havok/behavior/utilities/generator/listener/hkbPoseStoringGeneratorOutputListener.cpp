@@ -122,82 +122,14 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-// src: Havok (class name)
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
+
+
 
 // src: Havok (class name)
-class hkBool {
-public:
-    hkBool& operator=(bool b)
-    {
-        m_bool = static_cast<char>(b);
-        return *this;
-    }
 
-    char m_bool;  // src: Havok
-};
 
-// src: Havok (class name)
-template <class T, class Allocator = hkContainerHeapAllocator>
-class hkArray {
-public:
-    int getSize() const { return m_size; }
-    T& operator[](int i) { return m_data[i]; }
 
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
-// src: Havok (class name)
-template <typename KEY>
-struct hkMapOperations;
-
-// src: Havok (class name)
-template <typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
-class hkMapBase {
-public:
-    // src: PC_PDB_2019 0x1416dc6e0
-    void clear();
-    // src: PC_PDB_2019 0x1416dcd00
-    void reserve(hkMemoryAllocator& alloc, int numElements);
-    // src: PC_PDB_2019 0x1416dca50
-    hkBool32 insert(hkMemoryAllocator& alloc, KEY key, VAL val);
-
-    struct Pair {
-        KEY key;  // src: Havok
-        VAL val;  // src: Havok
-    };
-
-    Pair* m_elem;     // src: Havok
-    int m_numElems;   // src: Havok
-    int m_hashMod;    // src: Havok
-};
-
-// src: Havok (class name)
-template <typename KEY, typename VAL, typename Allocator = hkContainerHeapAllocator>
-class hkPointerMap {
-public:
-    void clear() { m_map.clear(); }
-    void reserve(int numElements) { m_map.reserve(Allocator::get(), numElements); }
-    hkBool32 insert(KEY key, VAL val) { return m_map.insert(Allocator::get(), hkUlong(key), hkUlong(val)); }
-
-    hkMapBase<hkUlong, hkUlong> m_map;  // src: Havok
-};
-
-// src: RTTI
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject();
-};
-
-// src: RTTI
-class hkReferencedObject : public hkBaseObject {
-public:
-    uint32_t m_memSizeAndRefCount;  // src: Havok
-};
 
 // src: PC_PDB_2019 (class name)
 class hkbNode;
@@ -244,48 +176,11 @@ void hkbPoseStoringGeneratorOutputListener::recomputeNodeToIndexMap()
 namespace ns_hkPointerMap_hkbNode_int_hkContainerHeapAllocator_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(uintptr_t)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    uint32_t m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {

@@ -17,6 +17,9 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/SourceStruct.h"
+#include "BSFixedString.h"
+#include "shared/FactoryManager.h"
+#include "shared/FixedString.h"
 
 // @f4 0x1406be6b0
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
@@ -2782,10 +2785,6 @@ void BGSProcedureTreeOneChildExecState_RecycleChildren(int64_t argument1)
 
 // @f4 0x1406bf810
 namespace ns_BGSProcedureTreeSimultaneousExecState_RecycleChildren {
-class BSFixedString {
-public:
-    const char* data;
-};
 
 class IProcedureTreeExecState {
 public:
@@ -2803,7 +2802,6 @@ struct IBSTCreator_IProcedureTreeExecState {
     virtual void Destroy(const IProcedureTreeExecState* object) const;
 };
 
-struct FactoryManager;
 
 extern FactoryManager& BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 extern IBSTCreator_IProcedureTreeExecState* BSTFactoryManager_GetFactory_IProcedureTreeExecState(FactoryManager* manager, const BSFixedString& key);
@@ -3806,9 +3804,6 @@ void init_BGSProcedureTyped_ProcedureTypeName_kProcedureHeadtrackParamTypes_BGSP
 
 // @f4 0x142a57070
 namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_BGSPackageProcedureSDM {
-struct FixedString {
-    const char* text;
-};
 
 extern FixedString BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes;
 
@@ -3825,10 +3820,6 @@ int init_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_BG
 
 // @f4 0x142a57090
 namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureHoverParamTypes_BGSPackageProcedureSDM {
-struct FixedString
-{
-    const void* entry;
-};
 
 extern FixedString BGSProcedureTyped_ProcedureTypeName_kProcedureHoverParamTypes;
 

@@ -18,6 +18,10 @@
 #include "shared/Point3.h"
 #include "shared/PointerList.h"
 #include "shared/PolymorphicObject.h"
+#include "shared/Form.h"
+#include "shared/FixedString.h"
+#include "shared/Visitor.h"
+#include "Setting.h"
 
 // @f4 0x14031f9d0
 namespace ns_TESLight_lambda_3917b636_operator_call {
@@ -258,11 +262,6 @@ void TESObjectLIGH::InitItemImpl()
 
 // @f4 0x140320970
 namespace ns_TESObjectLIGH_SwitchLight {
-struct Form
-{
-    uint8_t unk00[0x1a];
-    uint8_t formType;
-};
 
 struct Object
 {
@@ -481,10 +480,6 @@ void TESObjectLIGH_HandleCloseStart(void* self, Object* object)
 // @f4 0x140321510
 namespace ns_TESObjectLIGH_GetLightAttachNode {
 struct SceneNode;
-struct FixedString
-{
-    const char* text;
-};
 
 struct SceneOwner
 {
@@ -1220,7 +1215,6 @@ public:
     NiTObjectArray children;
 };
 
-class Visitor;
 
 uint32_t TESLight_lambda_94a5d1d5_operator_call(Visitor* visitor, NiNode* node);
 
@@ -2393,15 +2387,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLight(void) {
 
 // @f4 0x1429c42d0
 namespace ns_init_ATTENUATION_SETTINGS_bOutQuadInLin {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -2425,15 +2411,7 @@ void InitINISetting_bOutQuadInLin_bLightAttenuation()
 
 // @f4 0x1429c4330
 namespace ns_init_ATTENUATION_SETTINGS_eLinearMethod {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -2457,15 +2435,7 @@ void InitINISetting_uLinearMethod_bLightAttenuation()
 
 // @f4 0x1429c4390
 namespace ns_init_ATTENUATION_SETTINGS_eQuadraticMethod {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -2489,7 +2459,6 @@ void InitINISetting_uQuadraticMethod_bLightAttenuation()
 
 // @f4 0x1429c43f0
 namespace ns_init_ATTENUATION_SETTINGS_fConstantValue {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -2527,7 +2496,6 @@ void InitINISetting_fConstantValue_bLightAttenuation()
 
 // @f4 0x1429c4460
 namespace ns_init_ATTENUATION_SETTINGS_fLinearRadiusMult {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -2565,7 +2533,6 @@ void InitINISetting_fLinearRadiusMult_bLightAttenuation()
 
 // @f4 0x1429c44d0
 namespace ns_init_ATTENUATION_SETTINGS_fLinearValue {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -2603,7 +2570,6 @@ void InitINISetting_fLinearValue_bLightAttenuation()
 
 // @f4 0x1429c4540
 namespace ns_init_ATTENUATION_SETTINGS_fQuadraticRadiusMult {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -2641,7 +2607,6 @@ void InitINISetting_fQuadraticRadiusMult_bLightAttenuation()
 
 // @f4 0x1429c45b0
 namespace ns_init_ATTENUATION_SETTINGS_fQuadraticValue {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();

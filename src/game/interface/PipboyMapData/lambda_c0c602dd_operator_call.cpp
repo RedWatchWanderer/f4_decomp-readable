@@ -10,6 +10,7 @@
 #include <functional>
 #include <new>
 #include "NiPointer.h"
+#include "shared/BSIntToType.h"
 
 // src: PC_PDB_2019 0x140c287e0 (function name and locals)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method, virtual function and template argument names, the layouts
@@ -154,11 +155,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& aiCRC, unsigned int auiData, unsigned int aInitialValue);
 }
 
-// src: PDB 1.10.155 (struct template BSIntToType)
-template <int TypeValue>
-struct BSIntToType
-{
-};
 
 namespace BSCRC32
 {

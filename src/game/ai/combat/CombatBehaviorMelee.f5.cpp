@@ -15,6 +15,10 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSFixedString.h"
 #include "AITimer.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BGSObjectInstance.h"
+#include "shared/BGSEquipIndex.h"
 
 // @f4 0x1411665f0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -196,33 +200,7 @@ namespace InteractionUtils
 	};
 }
 
-// src: PC_PDB_2019 BSTArrayConstIterator<T>
-// proven body, kept copy 0x1400353f0 / 0x140035450 / 0x1400ad150
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-	explicit BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-	BSTArrayConstIterator(const BSTArrayConstIterator& arOther) : pCurrent(arOther.pCurrent) {}
-	~BSTArrayConstIterator() {}
-	const T& operator*() const { return *pCurrent; }
-	BSTArrayConstIterator& operator++() { ++pCurrent; return *this; }
-	bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-protected:
-	const T* pCurrent;
-};
 
-// src: PC_PDB_2019 BSTArrayIterator<T>
-// proven body, kept copy 0x1400ad540 / 0x1400ad600
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-public:
-	explicit BSTArrayIterator(T* apCurrent) : BSTArrayConstIterator<T>(apCurrent) {}
-	~BSTArrayIterator() {}
-	T& operator*() const { return const_cast<T&>(BSTArrayConstIterator<T>::operator*()); }
-	BSTArrayIterator& operator++() { BSTArrayConstIterator<T>::operator++(); return *this; }
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -346,18 +324,7 @@ public:
 	static CombatController* GetCombatController() { return CombatBehaviorController_pCurrentThread->pBehaviorTree->pCombatController; }
 };
 
-class BGSObjectInstance
-{
-public:
-	TESForm* pObject;
-	TBO_InstanceData* pInstanceData;
-};
 
-class BGSEquipIndex
-{
-public:
-	uint32_t uiIndex;
-};
 
 static const float fCHARGE_ATTACK_MIN_DISTANCE = 192.0f;
 static const float fPOWER_ATTACK_TIME = 1.5f;

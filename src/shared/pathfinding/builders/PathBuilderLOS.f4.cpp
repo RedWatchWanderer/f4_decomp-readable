@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include "BSPathingLocation.h"
 #include "MemoryManager.h"
+#include "shared/BSPathingActorAttributes.h"
 
 // @f4 0x1407a4f60
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -140,12 +141,6 @@ struct BSPathingGoal {
 struct BSPathingStart {
   BSPathingLocation Location;
   float Tangent;
-};
-struct BSPathingActorAttributes {
-  float fRadius, fHeight, fFloatHeight;
-  class BSPathingLockData *spLockData;
-  unsigned uiData;
-  unsigned char ucTraversalFlags;
 };
 class BSPathingRequest : public BSIntrusiveRefCounted {
 public:

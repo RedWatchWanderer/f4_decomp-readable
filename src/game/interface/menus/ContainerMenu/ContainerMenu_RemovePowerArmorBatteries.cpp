@@ -15,6 +15,11 @@
 #include <intrin.h>
 #include <new>
 #include "MemoryManager.h"
+#include "shared/BGSObjectInstance.h"
+#include "BSFixedString.h"
+#include "shared/BSStringT.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
 
 // src: PC_PDB_2019 0x141266530 (function name and the locals)
 // src: PDB 1.10.155 (namespace, class, struct, enumeration, enumerator, member, method, virtual function and template
@@ -23,7 +28,6 @@
 class Actor;
 class BGSAnimationSequencer;
 class BGSLocation;
-class BGSObjectInstance;
 class BGSOutfit;
 class BGSScene;
 class BGSEquipSlot;
@@ -35,7 +39,6 @@ class DialogueResponse;
 class NiAVObject;
 class TESActorBase;
 class BGSVoiceType;
-class BSFixedString;
 class TBO_InstanceData;
 class TESWaterForm;
 class BGSSoundTagComponent;
@@ -46,8 +49,6 @@ class MagicCaster;
 class TrapData;
 class BSFaceGenNiNode;
 class DynamicMemoryManagementPol;
-template <class T, int CharacterCount, class Policy>
-class BSStringT;
 namespace MagicSystem
 {
     enum CastingSource {};
@@ -59,7 +60,6 @@ namespace BGSInventoryListEvent
     struct Event;
 }
 enum BIPED_OBJECT {};
-enum BGSEquipIndex {};
 enum RESET_3D_FLAGS {};
 enum IO_TASK_PRIORITY {};
 enum MENU_RENDER_CONTEXT {};
@@ -302,13 +302,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (the read-lock policy: its two static members)
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
 // src: PDB 1.10.155 (class template, member, the destructor, the comparison, the dereference and the increment)
 template <class T>

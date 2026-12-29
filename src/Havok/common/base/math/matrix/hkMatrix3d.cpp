@@ -52,23 +52,8 @@ namespace ns_hkMatrix3d_isApproximatelyEqualSimd {
 // src: PC_PDB_2019 0x141ab0b70
 // Havok/Common/Base/Math/Matrix/hkMatrix3d.cpp
 
-struct __declspec(align(32)) hkQuadDouble64
-{
-	__m128d xy;
-	__m128d zw;
-};
 
-class hkSimdDouble64
-{
-public:
-	__m128d m_real;
-};
 
-class hkVector4d
-{
-public:
-	hkQuadDouble64 m_quad;
-};
 
 class hkMatrix3d
 {
@@ -182,16 +167,7 @@ void transpose(hkMatrix3d* self)
 
 // @f4 0x141ab1730
 namespace ns_hkMatrix3d_setMul {
-struct hkQuadDouble64
-{
-    __m128d xy;
-    __m128d zw;
-};
 
-struct hkVector4d
-{
-    __declspec(align(32)) hkQuadDouble64 m_quad;
-};
 
 struct hkMatrix3d
 {
@@ -263,17 +239,7 @@ void hkMatrix3d_changeBasis(void* first, void* second)
 
 // @f4 0x141ab1f20
 namespace ns_hkMatrix3d_mul {
-struct __declspec(align(32)) hkQuadDouble64
-{
-	__m128d xy;
-	__m128d zw;
-};
 
-class hkVector4d
-{
-public:
-	hkQuadDouble64 m_quad;
-};
 
 class hkMatrix3d
 {
@@ -300,11 +266,6 @@ namespace ns_hkMatrix3d_isOk {
 typedef uint32_t hkUint32;
 typedef hkUint32 hkBool32;
 
-struct hkQuadDouble64
-{
-    __m128d xy;
-    __m128d zw;
-};
 
 class hkVector4d
 {
@@ -356,16 +317,7 @@ hkSimdDouble64& hkMatrix3dGetDeterminant(const hkMatrix3d& matrix, hkSimdDouble6
 
 // @f4 0x141ab3470
 namespace ns_hkMatrix3d_setMulMat3Mat3 {
-struct hkQuadDouble64
-{
-    __m128d xy;
-    __m128d zw;
-};
 
-struct hkVector4d
-{
-    __declspec(align(32)) hkQuadDouble64 m_quad;
-};
 
 struct hkMatrix3d
 {
@@ -527,17 +479,7 @@ template<> void hkMatrix3UtilImpl<double>::_computeTransposeMul(const hkMatrix3d
 
 // @f4 0x141ab4370
 namespace ns_hkMatrix3d_getRows {
-struct hkQuadDouble64
-{
-    __m128d xy;
-    __m128d zw;
-};
 
-class __declspec(align(32)) hkVector4d
-{
-public:
-    hkQuadDouble64 m_quad;
-};
 
 class hkMatrix3d
 {

@@ -163,32 +163,9 @@ void BSCustomUtils::DrawDebugVector(const hkVector4f &arVectorC, const hkVector4
 
 // @f4 0x142008ef0
 namespace ns_BSCustomUtils_DrawDebugTripod {
-class hkVector4f {
-public:
-    __m128 m_quad;
-};
 
-class hkQuaternionf {
-public:
-    hkVector4f m_vec;
-};
 
-class hkRotationf {
-public:
-    void set(const hkQuaternionf& q);
-    const hkVector4f& getColumn(int i) const { return m_col[i]; }
 
-    hkVector4f m_col[3];
-};
-
-class hkQsTransformf {
-public:
-    bool isOk(float epsilon) const;
-
-    hkVector4f m_translation;
-    hkQuaternionf m_rotation;
-    hkVector4f m_scale;
-};
 
 namespace BSCustomUtils {
 void DrawDebugVector(const hkVector4f& arVector, const hkVector4f& arOrigin, float aScale, int aiColor);

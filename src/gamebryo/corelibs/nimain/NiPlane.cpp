@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include <new>
+#include "shared/Vector3.h"
 
 // @f4 0x141baac60
 namespace ns_NiPlane_ctor {
@@ -35,7 +36,7 @@ Point* Point::init()
 
 // @f4 0x141baaca0
 namespace ns_NiPlane_ctor_float {
-struct Vector3 { float x,y,z; }; struct Plane { Vector3 normal; float constant; Plane(const Vector3& n,float c); };
+struct Plane { Vector3 normal; float constant; Plane(const Vector3& n,float c); };
 Plane::Plane(const Vector3& n,float c):normal(n),constant(c) {}
 }   // namespace ns_NiPlane_ctor_float
 

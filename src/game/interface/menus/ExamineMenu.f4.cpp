@@ -39,6 +39,21 @@
 #include "shared/IMenu.h"
 #include "shared/InvInterfaceStateChangeEvent.h"
 #include "shared/SWFToCodeFunctionHandler.h"
+#include "shared/BSInputEventUser.h"
+#include "NiAVObject.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSGFxDisplayObject.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "TESObjectREFR.h"
+#include "NiObjectNET.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/ContainerObject.h"
+#include "shared/HandleManager.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
 
 // @f4 0x140b176c0
 namespace ns_ExamineMenu_ctor_UIMessage {
@@ -55,19 +70,7 @@ public:
 };
 } }
 
-class SWFToCodeFunctionHandler
-{
-public:
-    virtual ~SWFToCodeFunctionHandler();
-    void* pMovieRoot;
-};
 
-class BSInputEventUser
-{
-public:
-    virtual ~BSInputEventUser();
-    bool bInputEventHandlingEnabled;
-};
 
 class WorkbenchMenuBase : public SWFToCodeFunctionHandler, public BSInputEventUser
 {
@@ -110,7 +113,6 @@ class BSTArray : public BSTArrayHeapAllocator_ctor_, public BSTArrayBase_ctor_
 };
 
 class TESBoundObject;
-class NiAVObject;
 class BGSKeyword;
 class BGSComponent;
 
@@ -840,22 +842,6 @@ public:
     const T* pCurrent;
 };
 
-// src: PDB 1.10.155 (class BSTArrayIterator: the base, the constructor, operator* and operator++)
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-public:
-    BSTArrayIterator(T* apItem) : BSTArrayConstIterator<T>(apItem) {}
-    ~BSTArrayIterator() {}
-
-    T& operator*() const { return *const_cast<T*>(this->pCurrent); }
-    T* operator->() const { return const_cast<T*>(this->pCurrent); }
-    BSTArrayIterator& operator++()
-    {
-        ++this->pCurrent;
-        return *this;
-    }
-};
 
 // src: PDB 1.10.155 (class BSTArray over the kit's allocator and base: begin, end, AddUninitialized and Add)
 template <class T, class TAllocator>
@@ -1069,34 +1055,8 @@ namespace SendHUDMessage
     void ShowHUDMessage(const char* apText, const char* apSubText, bool abWarning, bool abDoSubText);
 }
 
-// src: PDB 1.10.155 (base, size, the virtual destructor)
-class BSGFxDisplayObject
-{
-public:
-    virtual ~BSGFxDisplayObject();
 
-    uint64_t unk008; uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t unk048;
-};
 
-// src: PC_PDB_2019 0x1420f1d90 (CreateAndSetFiltersToHUD); src: PDB 1.10.155 (base, size, the virtual destructor)
-class BSGFxShaderFXTarget : public BSGFxDisplayObject
-{
-public:
-    virtual ~BSGFxShaderFXTarget();
-
-    void CreateAndSetFiltersToHUD(HUDColorTypes aeColorType, float afBrightness);
-
-    uint64_t unk050; uint64_t unk058; uint64_t unk060; uint64_t unk068; uint64_t unk070; uint64_t unk078; uint64_t unk080; uint64_t unk088; uint64_t unk090; uint64_t unk098; uint64_t unk0A0; uint64_t unk0A8;
-};
-
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x10)
-class BSInputEventUser
-{
-public:
-    virtual ~BSInputEventUser();
-
-    uint64_t unk008;
-};
 
 // src: PC_PDB_2019 0x14128b630 (SetModelScreenPosition), 0x14128b3d0 (Zoom); src: PDB 1.10.155 (base, size, the zoom members)
 class Inventory3DManager : public BSInputEventUser
@@ -1406,7 +1366,6 @@ enum EQUIP_TYPE
 class TESBoundObject;
 class BGSObjectInstanceExtra;
 class ExtraDataList;
-class NiAVObject;
 
 namespace Scaleform
 {
@@ -3302,7 +3261,6 @@ class BGSKeyword;
 class BGSObjectInstanceExtra;
 class ExamineMenu;
 class ExtraDataList;
-class NiAVObject;
 class TESBoundObject;
 
 namespace Scaleform
@@ -3733,12 +3691,6 @@ public:
 }  // namespace Scaleform
 
 
-// A record of the game's data.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint8_t pad08[0x18];
-};
 
 // An object that can be placed in the world.  src: PC_PDB_2019 (class name)
 class TESBoundObject : public TESForm {
@@ -3898,7 +3850,6 @@ void ExamineMenu::FindMiscItemComponents(TESBoundObject* apObj)
 
 // @f4 0x140b1bda0
 namespace ns_ExamineMenu_CreatePropertyModList {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *, int *) throw();
@@ -3913,7 +3864,6 @@ public:
   long refCount;
 };
 
-class DynamicMemoryManagementPol;
 template <class T, int Max, class Policy> class BSStringT {
 public:
   bool Set(const char *, unsigned __int64);
@@ -4326,7 +4276,6 @@ public:
     uint8_t pad00[0x140];
 };
 
-class NiAVObject;
 
 // A menu.  src: PC_PDB_2019 (class name)
 class IMenu {
@@ -4539,11 +4488,8 @@ using Scaleform::GFx::Value;
 
 class TESBoundObject;
 class BGSKeyword;
-class NiAVObject;
 class ExtraDataList;
-class BSExtraData;
 class Inventory3DManager;
-class TESObjectREFR;
 
 class BGSObjectInstanceExtra;
 extern BGSObjectInstanceExtra *BGSObjectInstanceExtra_MakeCopy(const BSExtraData &arCopy);
@@ -4961,7 +4907,6 @@ public:
     uint64_t unk00;
 };
 
-class TESObjectREFR;
 
 // The menu that inspects an item.  src: PC_PDB_2019 ExamineMenu
 class ExamineMenu {
@@ -5257,13 +5202,6 @@ public:
     uint16_t m_usMaxSize;      // +10
     uint16_t m_usSize;         // +12
 };
-// A smart pointer to an object with a reference count.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 // A node of the scene graph with children.  src: PC_PDB_2019 (class name and field names)
 class NiNode : public NiAVObject {
 public:
@@ -5323,11 +5261,6 @@ public:
     static void AddTarget(const BSTSmartPointer<VatsEffectTarget>& aspTarget);
 };
 
-// A menu.  src: PC_PDB_2019 (class name)
-class IMenu {
-public:
-    virtual ~IMenu();
-};
 
 // The menu that examines and modifies an item.  src: PC_PDB_2019 (class name)
 class ExamineMenu : public IMenu {
@@ -5371,15 +5304,6 @@ struct Unknown_Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-// The engine heap.  src: f4decomp_symbols.json (MemoryManager)
-class MemoryManager {
-public:
-    void* Allocate(size_t auiSize, uint32_t auiAlignment, bool abAligned);
-    void Deallocate(void* apBlock, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apManager, uint32_t* apState);
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -5420,33 +5344,6 @@ public:
 class NiAVObject : public NiObjectNET {
 };
 
-// A smart pointer to a scene graph object.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-    NiPointer(const NiPointer& arOther) : m_pObject(arOther.m_pObject)
-    {
-        T* pObject = arOther.m_pObject;
-        if (pObject) {
-            pObject->IncRefCount();
-        }
-        m_pObject = pObject;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    T* m_pObject;
-};
 
 // An array of children.  src: PC_PDB_2019 NiTObjectArray<NiPointer<NiAVObject> >
 class Unknown_ChildArray {
@@ -5905,7 +5802,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-class TESForm;
 
 // The engine's containers.  src: PC_PDB_2019 (namespace name)
 namespace BSContainer {
@@ -6223,23 +6119,7 @@ public:
     uint8_t unknown008[0x18];
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x10)
-class SWFToCodeFunctionHandler
-{
-public:
-    virtual ~SWFToCodeFunctionHandler();
 
-    uint8_t unknown008[0x8];
-};
-
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x10)
-class BSInputEventUser
-{
-public:
-    virtual ~BSInputEventUser();
-
-    uint8_t unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (bases; the size, 0x70)
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser
@@ -6610,20 +6490,7 @@ namespace ns_ExamineMenu_GetCurrent3D {
 // src: PDB 1.10.155 (class, struct, member and method names and the layouts of the stand-in types; untouched ranges are gaps
 // named by their offset)
 
-// src: PDB 1.10.155 (base; the size, 0x10)
-// src: PDB 1.10.155 (base; the size, 0x28)
-class NiObjectNET : public NiObject
-{
-public:
-    uint8_t unknown010[0x18];
-};
 
-// src: PDB 1.10.155 (base; the size, 0x120)
-class NiAVObject : public NiObjectNET
-{
-public:
-    uint8_t unknown028[0xF8];
-};
 
 // src: PDB 1.10.155 (base; the size, 0x140)
 class NiNode : public NiAVObject
@@ -6632,34 +6499,6 @@ public:
     uint8_t unknown120[0x20];
 };
 
-// src: PDB 1.10.155 (class template, member, the default and copy constructors, the destructor, the conversion, Acquire and
-// Release)
-template <class TObject>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    ~NiPointer() { Release(m_pObject); }
-
-    operator TObject*() const { return m_pObject; }
-
-protected:
-    TObject* Acquire(TObject* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(TObject* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    TObject* m_pObject;
-};
 
 // src: PDB 1.10.155 (class template over the shared allocator and base: operator[] and GetLast)
 template <class TElement, class TAllocator>
@@ -6788,24 +6627,7 @@ struct LoadedInventoryModel : public BaseLoadedInventoryModel
     uint8_t unknown040[0x60];
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x10). The PDB's base class is left out: the virtual destructor
-// and the gap stand for its bytes.
-class SWFToCodeFunctionHandler
-{
-public:
-    virtual ~SWFToCodeFunctionHandler();
 
-    uint8_t unknown008[0x8];
-};
-
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x10)
-class BSInputEventUser
-{
-public:
-    virtual ~BSInputEventUser();
-
-    uint8_t unknown008[0x8];
-};
 
 // src: PC_PDB_2019 0x14128b450 (GetModelAvailable); src: PDB 1.10.155 (base, member, GetLastInventoryModel; the size, 0x140)
 class Inventory3DManager : public BSInputEventUser
@@ -6958,14 +6780,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// A counted pointer to a scene object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return ptr; }
-    T* ptr;
-};
-class TESObjectREFR;
 
 // An item in an inventory.  src: PC_PDB_2019 (class name)
 class BGSInventoryItem;
@@ -7225,7 +7039,6 @@ public:
     }
 };
 
-class NiAVObject;
 class BGSKeyword;
 class BGSComponent;
 
@@ -7433,9 +7246,6 @@ struct ScrapMap {
   }
 };
 
-struct BSTArrayIteratorBase {
-  ~BSTArrayIteratorBase() {}
-};
 template <class T> struct ArrayIterator : BSTArrayIteratorBase {
   T *ptr;
   ArrayIterator(T *p) : ptr(p) {}
@@ -8178,9 +7988,7 @@ public:
 };
 
 
-class TESForm;
 class TESBoundObject;
-class TESObjectREFR;
 class BGSSoundDescriptorForm;
 
 // A pair of values.  src: PC_PDB_2019 (class name)
@@ -8443,18 +8251,10 @@ public:
 };
 
 struct ApplyColorUpdateEvent;
-template <class Event> class BSTEventSource;
 enum BSEventNotifyControl {
     kContinue = 0,
 };
 
-// A receiver of one event type.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 enum BackgroundColorTypes {
     kBackgroundColorDefault = 0,
@@ -8840,18 +8640,10 @@ public:
 };
 
 struct ApplyColorUpdateEvent;
-template <class Event> class BSTEventSource;
 enum BSEventNotifyControl {
     kContinue = 0,
 };
 
-// A receiver of one event type.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 enum BackgroundColorTypes {
     kBackgroundColorDefault = 0,
@@ -9130,40 +8922,6 @@ public:
 // NiObjectNET::SetName
 void NiObjectNET_SetName_2(NiAVObject* apObject, const BSFixedString& arName);
 
-// A counted reference to a Gamebryo object.
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer() : m_pObject(0) {}
-	NiPointer& operator=(T* apObject)
-	{
-		if (m_pObject != apObject)
-		{
-			if (apObject)
-				apObject->IncRefCount();
-			T* pOld = m_pObject;
-			m_pObject = apObject;
-			if (pOld)
-				pOld->DecRefCount();
-		}
-		return *this;
-	}
-	NiPointer(T* apObject) : m_pObject(apObject)
-	{
-		if (m_pObject)
-			m_pObject->IncRefCount();
-	}
-	~NiPointer()
-	{
-		if (m_pObject)
-			m_pObject->DecRefCount();
-	}
-	operator T*() const { return m_pObject; }
-	T* operator->() const { return m_pObject; }
-
-	T* m_pObject;
-};
 
 class BGSKeyword
 {
@@ -10601,37 +10359,7 @@ public:
 };
 
 
-// src: PDB 1.10.155 (the read-lock policy: its two static members)
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
-// src: PDB 1.10.155 (class template, member, the destructor, the comparison, the dereference and the increment)
-template <class T>
-class BSTArrayConstIterator
-{
-    template <class TElement, class TArrayAllocator>
-    friend class BSTArray;
-
-public:
-    ~BSTArrayConstIterator() {}
-
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-protected:
-    BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
-
-    const T* pCurrent;
-};
 
 // src: PDB 1.10.155 (class BSTArray over the kit's allocator and base: the constructor, the destructor, the count, begin, end,
 // operator[], AddUninitialized, Add, Clear and the member template ForEach)
@@ -10701,26 +10429,6 @@ public:
     BSScrapArray() {}
 };
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the conversion and the dereference)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 0x1401a5f80 (GetScratchItem); src: PDB 1.10.155 (members)
 class BGSInventoryItem
@@ -10732,12 +10440,6 @@ public:
     uint8_t unknown008[0x8];
 };
 
-// src: PDB 1.10.155 (members)
-class ContainerObject
-{
-public:
-    uint8_t unknown000[0x18];
-};
 
 namespace
 {
@@ -10926,10 +10628,6 @@ namespace ns_ExamineMenu_lambda_10867f62_operator_call {
 // src: PC_PDB_2019 0x140b259a0
 
 
-struct BSReadWriteLock {
-    void LockForRead();
-    void UnlockRead();
-};
 
 template <class T>
 struct BSAutoReadLockPolicy {
@@ -11055,14 +10753,6 @@ struct BSTTuple
     TSecond Second;
 };
 
-// src: PDB 1.10.155 (member, IncRef and DecRef)
-struct BSIntrusiveRefCounted
-{
-    unsigned int IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
-
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155 (Acquire and Release with their parameter): the count is the object's reference-counted base
 template <class T>
@@ -11121,29 +10811,6 @@ public:
     uint8_t unknown020[0x48];
 };
 
-// src: PDB 1.10.155 (class template, member, the destructor, the comparison, the dereference and the increment)
-template <class T>
-class BSTArrayConstIterator
-{
-    template <class TElement, class TArrayAllocator>
-    friend class BSTArray;
-
-public:
-    ~BSTArrayConstIterator() {}
-
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-protected:
-    BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
-
-    const T* pCurrent;
-};
 
 // src: PDB 1.10.155 (class template, member, the destructor, the comparison, the dereference and the increment)
 template <class T>
@@ -11691,7 +11358,6 @@ struct BSTTuple {
     T2 second;
 };
 
-class TESForm;
 class TESBoundObject;
 class TESContainer;
 class BGSInventoryItem;
@@ -12355,11 +12021,6 @@ public:
 };
 
 
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
 class BGSInventoryItem {
 public:
@@ -12563,7 +12224,6 @@ namespace ns_ExamineMenu_lambda_0f881832_operator_call {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class TESObjectREFR;
 class TESBoundObject;
 
 template <int A, int B>
@@ -12830,23 +12490,7 @@ public:
     T* pPtr;  // guess
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*> pSinksA;
-    BSTArray<BSTEventSink<Event>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 
 class NiRefObject
 {
@@ -12857,17 +12501,6 @@ public:
     long m_uiRefCount;   // +0x08
 };
 
-// The low 10 bits of the count are references, the rest are handle data.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 template <class T>
 class NiPointer
@@ -12961,7 +12594,6 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle
 {
 };
-class HandleManager;
 struct HandleEntry
 {
     uint32_t uiBits;             // +0x00 age bits and the in-use bit, as in a handle
@@ -13010,12 +12642,6 @@ public:
 };
 
 
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
 class BGSInventoryList : public BSTEventSource<BGSInventoryListEvent::Event>
 {
@@ -13728,40 +13354,6 @@ public:
 // NiObjectNET::SetName
 void NiObjectNET_SetName_2(NiAVObject* apObject, const BSFixedString& arName);
 
-// A counted reference to a Gamebryo object.
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer() : m_pObject(0) {}
-	NiPointer& operator=(T* apObject)
-	{
-		if (m_pObject != apObject)
-		{
-			if (apObject)
-				apObject->IncRefCount();
-			T* pOld = m_pObject;
-			m_pObject = apObject;
-			if (pOld)
-				pOld->DecRefCount();
-		}
-		return *this;
-	}
-	NiPointer(T* apObject) : m_pObject(apObject)
-	{
-		if (m_pObject)
-			m_pObject->IncRefCount();
-	}
-	~NiPointer()
-	{
-		if (m_pObject)
-			m_pObject->DecRefCount();
-	}
-	operator T*() const { return m_pObject; }
-	T* operator->() const { return m_pObject; }
-
-	T* m_pObject;
-};
 
 class BGSKeyword
 {
@@ -14833,7 +14425,6 @@ namespace ns_BSTArray_Add_PropertyModInfo {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-class DynamicMemoryManagementPol;
 
 // The engine's string.  src: PC_PDB_2019 (BSStringT<char,-1,DynamicMemoryManagementPol>)
 template <class T, int MaxLength, class Policy>
@@ -15321,11 +14912,6 @@ public:
 };
 
 
-template <class T>
-struct BSAutoLockWriteLockPolicy {
-    static void Lock(T& lock) { lock.LockForWrite(); }
-    static void Unlock(T& lock) { lock.UnlockWrite(); }
-};
 
 
 class ExtraDataList : public BSIntrusiveRefCounted {

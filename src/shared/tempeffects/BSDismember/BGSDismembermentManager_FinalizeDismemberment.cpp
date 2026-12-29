@@ -10,6 +10,7 @@
 #include "NiTransform.h"
 #include <intrin.h>
 #include <string.h>
+#include "shared/HandleManager.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -17,7 +18,6 @@ class NiAVObject;
 class NiNode;
 class BSShaderTextureSet;
 class ActorValueInfo;
-class HandleManager;
 struct FinalizeDismembermentData;
 
 template <class T>

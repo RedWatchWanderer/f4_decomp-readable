@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include "BSReadWriteLock.h"
 #include "AIProcess.h"
+#include "BSExtraData.h"
 
 // @f4 0x140da0660
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -18,7 +19,6 @@ template<class F> struct PtrTo { typedef F* T; };
 
 struct RefObj { virtual void Delete(uint32_t flag); long refCount; };
 
-class BSExtraData;
 class BaseExtraList;
 class ExtraDataList {
 public:

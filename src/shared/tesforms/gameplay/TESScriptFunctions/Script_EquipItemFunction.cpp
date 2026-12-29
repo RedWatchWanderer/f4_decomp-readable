@@ -4,6 +4,7 @@
 #include "SCRIPT_PARAMETER.h"
 #include "ScriptLocals.h"
 #include "Setting.h"
+#include "shared/DynamicMemoryManagementPol.h"
 
 class BGSEquipSlot;
 class PlayerCharacter;
@@ -127,8 +128,6 @@ public:
     static const char* GetFullName(const TESForm*) throw(); // Q14: The HUD update introduces no exception frame.
 };
 
-// src: PC_PDB_2019, BSStringT::SPrintF.
-class DynamicMemoryManagementPol {};
 
 template <class Char, int Size, class MemoryPolicy>
 class BSStringT {

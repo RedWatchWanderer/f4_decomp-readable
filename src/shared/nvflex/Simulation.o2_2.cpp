@@ -5,19 +5,15 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <new>
+#include "hknpCollisionTypes.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x14026c720
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_NVFlex_Simulation_updateCollisionGeometryCache {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {};
 struct __declspec(align(16)) hkAabb16 { union { __m128i bounds; double packed[2]; }; };
-struct hknpShapeType { enum Enum : int; };
-class hknpShape : public hkReferencedObject {
-public:
-    virtual hknpShapeType::Enum getType() const;
-};
 class hknpBody {
 public:
     hkTransformf m_transform;
@@ -29,11 +25,6 @@ public:
     hknpBodyId m_id, m_nextAttachedBodyId;
     unsigned m_motionId, m_broadPhaseId;
     char motionProperties[32];
-};
-class hknpThreadSafetyCheck {
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
 };
 struct hknpBodyManager {
     class hknpWorld* m_world;

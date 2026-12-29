@@ -3,18 +3,10 @@
 #include "MemoryManager.h"
 #include <new>
 #include "BSSimpleList.h"
+#include "BSExtraData.h"
 
 // @f4 0x14008b010
 namespace ns_ExtraDataList_GetOwnerAsNPC {
-// src: PC_PDB_2019 (class name)
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint16_t usFlags;
-    uint8_t ucType;
-};
 
 // ExtraDataList::GetByType (bound in the shared symbol map)
 const BSExtraData* ExtraDataList_GetExtraData(const class ExtraDataList* apList, uint8_t aeType);

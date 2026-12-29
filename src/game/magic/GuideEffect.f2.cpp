@@ -4,11 +4,12 @@
 #include <intrin.h>
 #include <math.h>
 #include <xmmintrin.h>
+#include "TESObjectREFR.h"
+#include "shared/TESCondition.h"
 
 // @f4 0x140c5da70
 namespace ns_GuideEffect_lambda_536608b6_operator_call {
 // src: TeleportPath::ComputeLength and TESQuestTarget::REF_DATA::GetTrackingRef
-class TESObjectREFR;
 template<unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {};
 template<class T, class Base> class BSPointerHandle {
 public:
@@ -146,7 +147,6 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
 
-class TESObjectREFR;
 class BGSKeyword;
 class TESQuest
 {
@@ -161,11 +161,6 @@ public:
 };
 
 struct TESConditionItem;
-class TESCondition
-{
-public:
-    TESConditionItem* pHead;
-};
 
 // The field names below are inferred from construction, loading and use.
 class TESQuestTarget

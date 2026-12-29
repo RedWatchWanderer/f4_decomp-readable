@@ -2,12 +2,10 @@
 #include "BSTArray.h"
 #include "BSSimpleList.h"
 #include <new>
+#include "MemoryManager.h"
+#include "shared/BSStaticStringT.h"
+#include "BSTArray_inst.h"
 
-// The engine heap.  src: modding community (MemoryManager)
-class MemoryManager {
-public:
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -41,19 +39,6 @@ public:
     const char* pData;
 };
 
-// A fixed-size string.  src: PC_PDB_2019 BSStaticStringT<260>
-template <int N>
-class BSStaticStringT {
-public:
-    BSStaticStringT() : pString(nullptr), sLen(0), sMaxLen(0) {}
-
-    const char* c_str() const { return pString ? pString : ""; }
-
-    char cBuffer[N];
-    char* pString;
-    uint16_t sLen;
-    uint16_t sMaxLen;
-};
 
 namespace FilePathUtilities {
 bool SplitPath(const char* apPath, BSStaticStringT<260>& arDirectory, BSStaticStringT<260>& arFileName);
@@ -64,8 +49,6 @@ bool Join(const char* apFirst, const char* apSecond, BSStaticStringT<260>& arRes
 bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, const Unknown_Functor& functor, uint32_t allocSize, uint32_t newAllocSize, uint32_t itemSize);
 
 // The engine's dynamic array.  src: PC_PDB_2019 (BSTArray layout)
-template <class T, class Allocator>
-class BSTArray;
 
 // A BSTArray of strings on the heap allocator.  src: PC_PDB_2019 (BSTArray layout)
 template <>

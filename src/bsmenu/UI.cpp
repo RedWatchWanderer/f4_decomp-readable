@@ -21,6 +21,12 @@
 #include "shared/ObjectSlot.h"
 #include "shared/Part.h"
 #include "shared/ScatterTable.h"
+#include "shared/IMenu.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/SWFToCodeFunctionHandler.h"
+#include "shared/BSInputEventUser.h"
+#include "shared/Cursor.h"
 
 // @f4 0x1420419c0
 namespace ns_UI_ctor {
@@ -886,12 +892,6 @@ public:
     void SetCaptureThreadID();
 };
 
-struct BSReadWriteLock
-{
-    void LockForRead();
-    void UnlockRead();
-    uint32_t m_state[2];
-};
 
 struct MenuMapEntry
 {
@@ -1040,13 +1040,6 @@ namespace ns_UI_IsMenuRegistered {
 // bool UI::IsMenuRegistered(const BSFixedString& aMenuName) (BSMenu/UI.cpp): looks the name up in the menu map
 // under the map's read lock.
 
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 // src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -1234,10 +1227,6 @@ void UI::UpdateControllerType()
 
 // @f4 0x142043f30
 namespace ns_UI_CloseAllMenus {
-struct BSReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern BSReadWriteLock MenuStackRWLock;
@@ -1841,9 +1830,7 @@ struct UIMenuEntry {
     void *pMovie;
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
-template <class E> struct BSTScatterTableHeapAllocator {};
 template <class K, class V, class S> struct BSTScatterTableEntry {
     K key;
     V value;
@@ -2109,25 +2096,7 @@ namespace Scaleform
     }
 }
 
-// src: RTTI, first base of IMenu
-class SWFToCodeFunctionHandler
-{
-public:
-    virtual ~SWFToCodeFunctionHandler();
 
-private:
-    uint32_t refCount;
-};
-
-// src: RTTI, second base of IMenu
-class BSInputEventUser
-{
-public:
-    virtual ~BSInputEventUser();
-
-private:
-    bool inputEventHandlingEnabled;
-};
 
 // src: modding community, menu layout and depth priority
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser
@@ -2790,10 +2759,6 @@ void Dispatcher::UI_EnumerateMenuStack_lambda_5be6560c(void* context)
 namespace ns_UI_EnumerateMenuStack_lambda_98c18928 {
 // src: reasoned name (UI::EnumerateMenuStack<lambda> from the PC PDB; the lambda type cannot be spelled, so the placeholder is kept)
 
-struct BSReadWriteLock {
-    void LockForRead();
-    void UnlockRead();
-};
 extern "C" {
     extern unsigned char Scaleform_System_HasMemoryLeaks[];
 }
@@ -2843,9 +2808,6 @@ struct MenuArray {
 struct UIObject {
     char pad0[0x190];
     MenuArray menuStack;
-};
-struct Cursor {
-    MenuEntry* p;
 };
 struct RenderLambda {
     unsigned char* first;
@@ -3088,7 +3050,6 @@ void Dispatcher::UI_EnumerateMenuStack_lambda_cac9fe86(Event* event)
 
 // @f4 0x1420461d0
 namespace ns_UI_EnumerateMenuStack_lambda_ea11dcdf {
-class BSFixedString;
 
 
 namespace Scaleform {
@@ -3174,7 +3135,6 @@ void UI_EnumerateMenuStack_lambda_ea11dcdf(UI* ui)
 
 // @f4 0x1420462d0
 namespace ns_UI_EnumerateMenuStack_lambda_fbafdd68 {
-class BSFixedString;
 
 
 namespace Scaleform {
@@ -3266,7 +3226,6 @@ namespace ns_FindFirstGreaterThanSorted_Scaleform {
 // src: PC_PDB_2019 0x142046410
 // FindFirstGreaterThanSorted<Scaleform::Ptr<IMenu>,int (Scaleform::Ptr<IMenu> const&,Scaleform::Ptr<IMenu> const&),BSTArrayHeapAllocator,Scaleform::Ptr<IMenu> >
 
-class IMenu;
 
 namespace Scaleform {
 template <class T>
@@ -3607,19 +3566,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->pData); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->pData) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A registered menu.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (0x18 bytes)
 struct UIMenuEntry {
@@ -3723,7 +3669,6 @@ struct UIMenuEntry
     }
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
 template <class K, class V, class S> struct BSTScatterTableEntry
 {
@@ -3731,7 +3676,6 @@ template <class K, class V, class S> struct BSTScatterTableEntry
     V value;
     BSTScatterTableEntry* pNext;
 };
-template <class E> struct BSTScatterTableHeapAllocator {};
 template <class K, class V, class S, class H, class A, int N> struct BSTScatterTableTraits {};
 
 template <class Traits> class BSTScatterTableKernel;
@@ -4382,7 +4326,6 @@ struct UIMenuEntry
     void* pData;
 };
 
-struct BSTScatterTableDefaultKVStorage;
 
 template <class K, class V, class S> class BSTScatterTableEntry
 {
@@ -6131,7 +6074,6 @@ bool ScrapPointerArray::BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator_Initi
 namespace ns_BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Insert {
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& allocator, void* items, uint32_t capacity, uint32_t index, uint32_t itemSize);
 
-class IMenu;
 void Scaleform_RefCountImpl_AddRef(IMenu* p);
 
 namespace Scaleform
@@ -7057,7 +6999,6 @@ extern "C" void BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Remove(Cls* s
 
 // @f4 0x142049fb0
 namespace ns_BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_RemoveAt {
-class IMenu;
 
 // A counted reference to an object.  src: PC_PDB_2019 (class name)
 namespace Scaleform {

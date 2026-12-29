@@ -48,6 +48,15 @@
 #include "shared/Sound.h"
 #include "shared/TreeBlock.h"
 #include "shared/Visitor.h"
+#include "NiAVObject.h"
+#include "shared/BSISoundOutputModel.h"
+#include "NiPointer.h"
+#include "shared/BSISoundCategory.h"
+#include "BSTArray_inst.h"
+#include "shared/NiRefObj.h"
+#include "shared/SharedObject.h"
+#include "shared/FormEntry.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x141ac8b60
 namespace ns_BSAudioManager_SyncedPlaybackManager_GetSyncFamily {
@@ -1145,8 +1154,6 @@ bool TaskQueue::BSAudioManager_GetSoundHandleFromResolution(TaskHandle* handle, 
 
 // @f4 0x141acab90
 namespace ns_BSAudioManager_RegisterObjectOutputOverride {
-class NiAVObject;              // src: PDB 1.10.155
-class BSISoundOutputModel;     // src: PDB 1.10.155
 
 // CRC of the object pointer, written to apCRC.  src: PC_PDB_2019 0x141b10830
 void BSCRC32_GenerateCRC_uint64(unsigned int* apCRC, NiAVObject const* apValue, unsigned int auiSeed);
@@ -1645,8 +1652,6 @@ extern BSSpinLock MessageSpinLock;
 extern unsigned char NiPoint3_ZERO;
 
 class BSSoundMessage;
-class NiAVObject;
-class NiPoint3;
 
 struct RenderCommand;
 class RenderCommandList {
@@ -3714,44 +3719,7 @@ void BSAudioManager_HandleUnRegisterMovingSound(AudioManager* manager, uint32_t 
 
 // @f4 0x141ad1c60
 namespace ns_BSAudioManager_HandleStopMovingSoundOnTarget {
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-        {
-            m_pObject->IncRefCount();
-        }
-    }
 
-    NiPointer(const NiPointer& arOther)
-    {
-        T* pObject = arOther.m_pObject;
-        m_pObject = pObject;
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-
-    ~NiPointer()
-    {
-        T* pObject = m_pObject;
-        if (pObject)
-        {
-            pObject->DecRefCount();
-        }
-    }
-
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-class NiAVObject : public NiRefObject
-{
-};
 
 class SoundMessageList;
 class SoundMessageStack;
@@ -4353,8 +4321,6 @@ public:
     unsigned char storage[40];
 };
 
-class BSISoundCategory;
-class BSISoundOutputModel;
 
 class BSISoundDescriptor {
 public:
@@ -4990,7 +4956,6 @@ namespace ns_BSAudioManager_lambda_67678690_operator_call {
 
 struct BSMultisoundComponent {};
 
-template <class T, class A> class BSTArray;
 template <> class BSTArray<BSMultisoundComponent, BSTArrayHeapAllocator> {
 public:
     ~BSTArray();
@@ -5105,7 +5070,6 @@ namespace BSContainer
 }
 
 class BSGameSound;
-class BSISoundCategory;
 
 // src: PDB 1.10.155 (struct template BSTScatterTableDefaultKVStorage: the members, QKey and QValue)
 template <class TLookupKey, class TMappedValue>
@@ -7212,13 +7176,11 @@ void FadeScatterTable::BSTScatterTableBase_ConditionalRemoveImpl_VolumeFadeDesc(
 
 // @f4 0x141ad69a0
 namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_BSISoundCategory {
-struct BSISoundCategory;
 struct Entry {
   BSISoundCategory *key;
   struct CategoryFadeEntry *value;
   Entry *next;
 };
-struct MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void BSCRC32_GenerateCRC_uint64(unsigned &, unsigned __int64, unsigned);
@@ -7271,12 +7233,9 @@ struct Cursor {
   Entry *p, *limit;
   Cursor() : p(0), limit(0) {}
 };
-struct BSTScatterTableDefaultKVStorage;
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy> class BSTSmartPointer;
 template <class K> struct BSTScatterTableDefaultHashPolicy;
-template <class K, class V, class Storage> struct BSTScatterTableEntry;
-template <class EntryType> struct BSTScatterTableHeapAllocator;
 template <class K, class V, class Storage, class Hash, class Alloc,
           unsigned Alignment>
 struct BSTScatterTableTraits;
@@ -7694,23 +7653,6 @@ namespace BSContainer {
     };
 }
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-private:
-    T* pCurrent;
-};
 
 // src: PC_PDB_2019 (class and member names)
 template <class T, class Allocator>
@@ -8373,7 +8315,6 @@ int BSTScatterTableBase_ForEachImpl_lambda_09be600c(EntryTable* table, Visitor* 
 
 // @f4 0x141ad7750
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_12d2e65b {
-class BSISoundCategory;
 
 class BSGameSound {
 public:
@@ -8989,19 +8930,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A playing sound.  src: RTTI; layout src: reasoned (volume at +0xa4)
 class BSGameSound {
@@ -10742,7 +10670,6 @@ void BSTScatterTableBase_KillTable_BSISoundCategory(EntryTable* table, EntryCall
 
 // @f4 0x141ad9210
 namespace ns_BSTScatterTableBase_KillTable_BSISoundOutputModel_float {
-struct MemoryManager;
 struct TableValue;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -11867,11 +11794,6 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* k
 
 // @f4 0x141ada450
 namespace ns_BSTScatterTableKernel_SetAt_NiPointer_NiAVObject_NoOpPreviousValueFunctor {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    volatile long refCount;
-};
 
 struct NiPtr {
     NiRefObj* ptr;
@@ -12453,19 +12375,12 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BS
 
 // @f4 0x141adb110
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BSAudioManager_2 {
-struct SharedObject;
 
 struct SharedObjectRef
 {
     SharedObject* object;
 };
 
-struct FormEntry
-{
-    uint32_t id;
-    SharedObjectRef value;
-    FormEntry* next;
-};
 
 struct FormTable;
 
@@ -14374,7 +14289,6 @@ struct ScatterTable
     Entry* entries;
 };
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -14741,10 +14655,6 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-// Reference-counted block whose count is the first word.
-struct RefCountedBlock {
-    long refCount;
-};
 
 // Holder of one reference: the counted block at offset 8 and a second pointer at offset 0x10.
 struct ReferenceHolder {
@@ -14823,10 +14733,6 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-// Reference-counted block whose count is the first word.
-struct RefCountedBlock {
-    long refCount;
-};
 
 // Holder of one reference: the counted block at offset 8 and a second pointer at offset 0x10.
 struct ReferenceHolder {
@@ -15061,7 +14967,6 @@ extern "C" void BSTSmartPointer_CategoryFadeDesc_BSTSmartPointerIntrusiveRefCoun
 
 // @f4 0x141adede0
 namespace ns_BSTSmartPointer_CategoryFadeEntry_BSTSmartPointerIntrusiveRefCount_dtor {
-struct MemoryManager;
 
 struct RefCounted
 {
@@ -16911,7 +16816,6 @@ void* BSMultisound_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141ae0d00
 namespace ns_BSMultisoundComponent_scalar_deleting_dtor {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -18395,7 +18299,6 @@ struct IntrusiveList
     ListNode* sentinel;
 };
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);

@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include <cmath>
+#include "shared/NiColorA.h"
 
 // @f4 0x141c7d4b0
 namespace ns_BSStripPSysData_IsEqual {
@@ -70,10 +71,6 @@ namespace ns_BSStripPSysData_UpdatePoints {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
 extern const float real_3c888889;
-class NiColorA {
-  public:
-    float r, g, b, a;
-};
 class NiParticleInfo {
   public:
     NiPoint3 m_kVelocity;

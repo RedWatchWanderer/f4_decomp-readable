@@ -9,6 +9,10 @@
 #include <intrin.h>
 #include <new>
 #include <string.h>
+#include "BSIntrusiveRefCounted.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
+#include "shared/BSAudio.h"
 
 // @f4 0x141afb760
 #pragma push_macro("X3DAUDIO_PI")
@@ -578,14 +582,6 @@ private:
     MEM_CONTEXT iOldMemContext;
 };
 
-// src: PDB 1.10.155 (member, IncRef and DecRef)
-struct BSIntrusiveRefCounted
-{
-    unsigned int IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
-
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155 (Acquire and Release with their parameter): the count is the object's reference-counted base
 template <class T> struct BSTSmartPointerIntrusiveRefCount
@@ -762,15 +758,7 @@ public:
     unsigned char unknown000[0x28];
 };
 
-template <class TEvent> class BSTEventSource;
 
-// src: PDB 1.10.155 (the event sink: the virtual destructor and ProcessEvent)
-template <class TEvent> class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const TEvent& arEvent, BSTEventSource<TEvent>* apSource) = 0;
-};
 
 // src: PDB 1.10.155 (class template BSAudioDataSrc over BSAudioDataSrcBase; the size, 0x20)
 template <class T> class BSAudioDataSrc : public BSAudioDataSrcBase
@@ -813,15 +801,6 @@ public:
     unsigned int unknown0dc;
 };
 
-// src: PDB 1.10.155 (class template BSTEventSource; the size of this instance, 0x58, and its members at their offsets)
-template <class TEvent> class BSTEventSource
-{
-public:
-    BSTEventSource();
-    ~BSTEventSource();
-
-    unsigned char unknown000[0x58];
-};
 
 // src: PDB 1.10.155 (class BSXAudio2StreamState over its intrusive base and the event source; its members at their
 // offsets and the size, 0x98)
@@ -989,29 +968,6 @@ extern const float fSecondsPerMillisecondC_BSXAudio2GameSound;
 
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
 
-// src: PDB 1.10.155 (class BSAudio: its members at their offsets and the size, 0x18)
-class BSAudio
-{
-public:
-    virtual ~BSAudio();
-    virtual bool Init();
-    virtual void Shutdown();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual unsigned int unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-
-    unsigned char unknown008[0x8];
-    unsigned int uiOutputChannels; // 10
-    bool bInitialized;             // 14
-    unsigned char unknown015[0x3];
-};
 
 // src: PDB 1.10.155 (class BSXAudio2Audio over BSAudio; the size, 0x30)
 class BSXAudio2Audio : public BSAudio

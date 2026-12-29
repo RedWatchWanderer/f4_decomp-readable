@@ -7,6 +7,8 @@
 #include "NiPointer.h"
 #include "shared/AllocatorStub.h"
 #include "shared/ManagedObject.h"
+#include "BSFixedString.h"
+#include "shared/MemoryHeap.h"
 
 // @f4 0x140b34030
 namespace ns_GenericMenu_lambda_f831fef2_operator_call {
@@ -230,7 +232,6 @@ void *ObjectStub::GenericMenu_scalar_deleting_dtor(unsigned int flag)
 
 // @f4 0x140b34370
 namespace ns_PipboyOpeningSequenceMenu_scalar_deleting_dtor {
-class BSFixedString;
 
 const BSFixedString& InterfaceStrings_QPipboyMenu();  // static "PipboyMenu" name
 
@@ -240,23 +241,6 @@ public:
     void AddMessage(const BSFixedString& menu, uint32_t type);
 };
 
-class MemoryHeap
-{
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Free(void* memory);
-};
 
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern bool TES_bLoadingMenuOpen;

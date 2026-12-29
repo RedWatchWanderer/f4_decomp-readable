@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include "BSTArray_inst.h"
 #include <intrin.h>
+#include "shared/FindMatchingEdgeFunctorUseHandles.h"
 
 // src: PC_PDB_2019 struct BSIntrusiveRefCounted (uiRefCount at 0); DecRef inline, the body of its kept copy 0x140003ed0
 struct BSIntrusiveRefCounted
@@ -145,10 +146,6 @@ public:
     bool IgnoreLocks;                                                                       // 0x09
 };
 
-// src: PC_PDB_2019 (FindMatchingEdgeFunctorUseHandles, empty)
-class FindMatchingEdgeFunctorUseHandles
-{
-};
 
 // src: PC_PDB_2019 (BSNavmeshRaycast: the start and goal of a cast and the start triangle location)
 class BSNavmeshRaycast

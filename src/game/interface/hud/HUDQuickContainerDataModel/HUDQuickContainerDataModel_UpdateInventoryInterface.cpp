@@ -6,8 +6,8 @@
 #include "BSHandleRefObject.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "shared/HandleManager.h"
 
-class HandleManager;
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -253,7 +253,6 @@ class HUDQuickContainerDataModel
     InventoryUserUIInterface InvInterface;
 };
 
-class INISettingCollection;
 extern SettingT<INISettingCollection> uQCInventorySortThreshold;
 
 // src: PC_PDB_2019 0x140a91e20

@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <intrin.h>
 #include <new>
+#include "havok_base.h"
 
 // @f4 0x141a9a8e0
 namespace ns_hkxMeshSection_getNumTriangles {
@@ -281,41 +282,7 @@ void call(hkRefPtr* a, const hkRefPtr& b) {
 
 // @f4 0x141a9b160
 namespace ns_hkArrayBase_hkRefPtr_hkxIndexBuffer_pushBack {
-// src: PC_PDB_2019 0x141a9b160
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-};
 
-class hkReferencedObject
-{
-public:
-	void* m_vtable;
-
-	union
-	{
-		mutable volatile long m_memSizeAndRefCount;
-		struct
-		{
-			unsigned short m_refCount;
-			unsigned short m_memSize;
-		};
-	};
-
-	void addReference() const
-	{
-		if (m_memSize == 0)
-			return;
-		for (;;)
-		{
-			long old = m_memSizeAndRefCount;
-			long value = (long)((((unsigned int)old + 1) ^ (unsigned int)old) & 0xFFFF) ^ old;
-			if (_InterlockedCompareExchange(&m_memSizeAndRefCount, value, old) == old)
-				break;
-		}
-	}
-};
 
 class hkxIndexBuffer : public hkReferencedObject
 {
@@ -336,11 +303,6 @@ public:
 	}
 };
 
-class hkArrayUtil
-{
-public:
-	static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
 
 template <typename T>
 class hkArrayBase
@@ -369,7 +331,6 @@ template class hkArrayBase<hkRefPtr<hkxIndexBuffer>>;
 
 // @f4 0x141a9b1f0
 namespace ns_hkArrayBase_hkMeshBoneIndexMapping_reserve {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -404,18 +365,7 @@ hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
 
 // @f4 0x141a9b240
 namespace ns_hkArrayBase_hkMeshBoneIndexMapping_setSize {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 class hkMemoryAllocator
 {
@@ -576,38 +526,6 @@ hkxVertexDescription::ElementDecl* hkxVertexDescription::getElementDecl(unsigned
 
 // @f4 0x141a9b460
 namespace ns_hkArray_hkRefPtr_hkxIndexBuffer_hkContainerHeapAllocator_pushBack {
-// src: PC_PDB_2019 0x141a9b460
-class hkReferencedObject
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void DeleteThis() const;
-
-	union
-	{
-		mutable volatile long m_memSizeAndRefCount;
-		struct
-		{
-			unsigned short m_refCount;
-			unsigned short m_memSize;
-		};
-	};
-
-	void addReference() const
-	{
-		if (m_memSize == 0)
-			return;
-		for (;;)
-		{
-			long old = m_memSizeAndRefCount;
-			long value = (long)((((unsigned int)old + 1) ^ (unsigned int)old) & 0xFFFF) ^ old;
-			if (_InterlockedCompareExchange(&m_memSizeAndRefCount, value, old) == old)
-				break;
-		}
-	}
-};
 
 class hkMemoryAllocator
 {
@@ -619,9 +537,6 @@ class hkContainerHeapAllocator : public hkMemoryAllocator
 {
 };
 
-class hkContainerTempAllocator : public hkMemoryAllocator
-{
-};
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
@@ -678,18 +593,7 @@ template class hkArray<hkRefPtr<hkxIndexBuffer>, hkContainerHeapAllocator>;
 
 // @f4 0x141a9b4f0
 namespace ns_hkArray_hkMeshBoneIndexMapping_hkContainerHeapAllocator_setSize {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 class hkMemoryAllocator
 {

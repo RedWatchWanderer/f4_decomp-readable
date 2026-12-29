@@ -5,6 +5,9 @@
 #include "BSTSingletonImplicit.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESForm.h"
+#include "shared/FUNCTION_DATA.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x14072c530
 namespace ns_TESConditionItem_IsTrue_ConditionCheckParams {
@@ -34,11 +37,9 @@ class IPackageData;
 class IAITarget;
 class BGSKeyword;
 class TESGlobal;
-class TESForm;
 class BGSStoryEventManager;
 struct ConditionCheckParams;
 struct AITargetContext;
-struct FUNCTION_DATA;
 
 namespace BGSMod { namespace Template {
     struct Item;
@@ -59,7 +60,6 @@ public:
     template<class OtherReferencedObject> BSPointerHandle(const BSPointerHandle<OtherReferencedObject, HandleType>& other) : HandleType(other) {}
 };
 
-class HandleManager {};
 
 template<class ReferencedObject, class ManagerType> class BSPointerHandleManagerInterface
 {
@@ -68,18 +68,6 @@ public:
     static bool GetSmartPointer(BSPointerHandle<ReferencedObject, BSUntypedPointerHandle<21, 5> >& handle, NiPointer<ReferencedObject>& spRef);
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    uint64_t unk008;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-    unsigned char unk01b;
-    unsigned int unk01c;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -191,13 +179,6 @@ inline Actor* AsActor(TESObjectREFR* apRef)
     return apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : nullptr;
 }
 
-struct FUNCTION_DATA
-{
-    unsigned short iFunction;
-    unsigned short unk002;
-    unsigned int unk004;
-    void* pParam[2];
-};
 
 struct CONDITION_ITEM_DATA
 {

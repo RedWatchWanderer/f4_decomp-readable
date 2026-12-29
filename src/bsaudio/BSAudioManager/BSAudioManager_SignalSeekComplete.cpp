@@ -3,6 +3,8 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "shared/BSTIteratorBase.h"
+#include "shared/BSTArrayIterator.h"
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -187,21 +189,7 @@ public:
         BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
 };
 
-class BSTIteratorBase {
-public:
-    ~BSTIteratorBase() {}
-};
 
-template <class T>
-class BSTArrayIterator : public BSTIteratorBase {
-public:
-    explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    T& operator*() const { return *pEntry; }
-    BSTArrayIterator& operator++() { ++pEntry; return *this; }
-    bool operator!=(const BSTArrayIterator& other) const { return pEntry != other.pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {

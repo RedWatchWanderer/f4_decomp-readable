@@ -8,6 +8,9 @@
 #include "TESObjectREFR.h"
 #include <float.h>
 #include <limits>
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTArrayIterator.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;
@@ -137,7 +140,6 @@ static inline unsigned RadioHash(unsigned key) {
   return hash;
 }
 typedef RadioMap<RangeInfo> RangeMap;
-struct NoOpPreviousValueFunctor {};
 extern bool BSTScatterTableBase_GetAtImpl_RangeInfo(RangeMap::Storage *, const ObjectRefHandle &,
                           RangeInfo *&);
 extern RangeInfo *StaticObjectCache_RangeInfo_256_Acquire(void *);
@@ -199,24 +201,7 @@ struct RepeaterData {
 };
 extern RadioMap<RepeaterData> RepeaterMap_2;
 
-class BSTArrayIteratorBase {
-public:
-  ~BSTArrayIteratorBase() {}
-};
 
-template <class T> class BSTArrayIterator : public BSTArrayIteratorBase {
-public:
-  BSTArrayIterator(T *apCurrent) : pCurrent(apCurrent) {}
-  T &operator*() const { return *pCurrent; }
-  BSTArrayIterator &operator++() {
-    ++pCurrent;
-    return *this;
-  }
-  bool operator!=(const BSTArrayIterator &other) const {
-    return pCurrent != other.pCurrent;
-  }
-  T *pCurrent;
-};
 
 struct RangeUpdates : BSScrapArrayAllocator, BSTArrayBase {
   explicit RangeUpdates(unsigned count) {

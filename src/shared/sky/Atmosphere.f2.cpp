@@ -2,6 +2,11 @@
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
+#include "shared/NiColor.h"
+#include "shared/NiFrustum.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // @f4 0x140644bd0
 namespace ns_Atmosphere_Update {
@@ -14,24 +19,7 @@ namespace ns_Atmosphere_Update {
 class NiNode;
 class BSTriShape;
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
-class NiColor
-{
-public:
-    NiColor(float fR = 0.0f, float fG = 0.0f, float fB = 0.0f) : r(fR), g(fG), b(fB) {}
-
-    float r;
-    float g;
-    float b;
-};
 
 class NiColorA
 {
@@ -70,23 +58,7 @@ public:
     float w;
 };
 
-class NiFrustum
-{
-public:
-    float m_fLeft;
-    float m_fRight;
-    float m_fTop;
-    float m_fBottom;
-    float m_fNear;
-    float m_fFar;
-    bool m_bOrtho;
-};
 
-class NiObjectNET : public NiObject
-{
-public:
-    unsigned char pad_0010[0x18];
-};
 
 class NiProperty : public NiObjectNET
 {
@@ -128,11 +100,6 @@ public:
     float fClamp;
 };
 
-class NiAVObject : public NiObjectNET
-{
-public:
-    unsigned char pad_0028[0xF8];
-};
 
 class NiCamera : public NiAVObject
 {

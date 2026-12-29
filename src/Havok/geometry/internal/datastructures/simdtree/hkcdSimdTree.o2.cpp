@@ -3,6 +3,7 @@
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTree
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkAabb16.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hkcdSimdTree[64]; }
 
 // @f4 0x14183ef50
@@ -14,13 +15,6 @@ namespace ns_hkcdSimdTreeUtils_Build_IRefit_refitBranch_GetClusterAabb_GetLeafAa
 
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTree
 
-struct hkAabb16
-{
-	hkUint16 m_min[3];
-	hkUint16 m_key;
-	hkUint16 m_max[3];
-	hkUint16 m_key1;
-};
 
 struct hkIntSpaceUtil
 {
@@ -274,13 +268,6 @@ namespace ns_hkcdSimdTreeUtils_Build_IRefit_refitBranch_GetLeafAabbFromICustomRe
 
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTree
 
-struct hkAabb16
-{
-	hkUint16 m_min[3];
-	hkUint16 m_key;
-	hkUint16 m_max[3];
-	hkUint16 m_key1;
-};
 
 struct hkIntSpaceUtil
 {
@@ -534,13 +521,6 @@ namespace ns_hkcdSimdTreeUtils_Build_IRefit_refitNode_GetClusterAabb_GetLeafAabb
 
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTree
 
-struct hkAabb16
-{
-	hkUint16 m_min[3];
-	hkUint16 m_key;
-	hkUint16 m_max[3];
-	hkUint16 m_key1;
-};
 
 struct hkIntSpaceUtil
 {
@@ -775,13 +755,6 @@ namespace ns_hkcdSimdTreeUtils_Build_IRefit_refitNode_GetLeafAabbFromAabbs16 {
 
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTree
 
-struct hkAabb16
-{
-	hkUint16 m_min[3];
-	hkUint16 m_key;
-	hkUint16 m_max[3];
-	hkUint16 m_key1;
-};
 
 struct hkIntSpaceUtil
 {
@@ -1016,13 +989,6 @@ namespace ns_hkcdSimdTreeUtils_Build_IRefit_refitNode_GetLeafAabbFromICustomRefi
 
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTree
 
-struct hkAabb16
-{
-	hkUint16 m_min[3];
-	hkUint16 m_key;
-	hkUint16 m_max[3];
-	hkUint16 m_key1;
-};
 
 struct hkIntSpaceUtil
 {
@@ -1257,13 +1223,6 @@ namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitNode_GetLeafAabbFromAabbs16 {
 
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTree
 
-struct hkAabb16
-{
-	hkUint16 m_min[3];
-	hkUint16 m_key;
-	hkUint16 m_max[3];
-	hkUint16 m_key1;
-};
 
 struct hkIntSpaceUtil
 {
@@ -1515,13 +1474,6 @@ namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitNode_GetLeafAabbFromAabbs {
 
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTree
 
-struct hkAabb16
-{
-	hkUint16 m_min[3];
-	hkUint16 m_key;
-	hkUint16 m_max[3];
-	hkUint16 m_key1;
-};
 
 struct hkIntSpaceUtil
 {
@@ -1774,13 +1726,6 @@ namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitNode_GetLeafAabbFromICustomRefi
 
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTree
 
-struct hkAabb16
-{
-	hkUint16 m_min[3];
-	hkUint16 m_key;
-	hkUint16 m_max[3];
-	hkUint16 m_key1;
-};
 
 struct hkIntSpaceUtil
 {
@@ -2032,13 +1977,6 @@ namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitNode_GetLeafAabbFromSpheres {
 
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTree
 
-struct hkAabb16
-{
-	hkUint16 m_min[3];
-	hkUint16 m_key;
-	hkUint16 m_max[3];
-	hkUint16 m_key1;
-};
 
 struct hkIntSpaceUtil
 {

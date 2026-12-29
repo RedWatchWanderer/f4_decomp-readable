@@ -1,6 +1,8 @@
 // Functions of game/interface/menus/TerminalMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "NiPoint3.h"
+#include "shared/IMenu.h"
 
 // @f4 0x140bcae50
 namespace ns_TerminalMenu_RemoveHolotape {
@@ -80,7 +82,6 @@ class BSPointerHandle : public Handle {
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 
-class NiPoint3;
 // An object that has a size in the world.  src: PC_PDB_2019 (class name)
 class TESBoundObject {
 };
@@ -272,11 +273,6 @@ namespace TerminalMenuUtils {
     BGSNote* GetCurrentHolotape(ObjectRefHandle& holotapeRef, unsigned int& index, unsigned short& stack);
 }
 
-// A menu.  src: PC_PDB_2019 (class name)
-class IMenu {
-public:
-    virtual ~IMenu();
-};
 
 // The terminal menu.  src: PC_PDB_2019 (class name)
 class TerminalMenu : public IMenu {

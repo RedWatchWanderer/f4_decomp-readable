@@ -12,6 +12,9 @@
 #include <new>
 #include <memory>
 #include <utility>
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
 
 // @f4 0x140a36e10
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -339,23 +342,6 @@ protected:
     const T* pCurrent;
 };
 
-// src: PDB 1.10.155 (class BSTArrayIterator: the base, the constructor, operator* and operator++)
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-    template <class, class> friend class BSTArray;
-
-public:
-    T& operator*() const { return *const_cast<T*>(this->pCurrent); }
-    BSTArrayIterator& operator++()
-    {
-        ++this->pCurrent;
-        return *this;
-    }
-
-protected:
-    BSTArrayIterator(T* apCurrent) : BSTArrayConstIterator<T>(apCurrent) {}
-};
 
 // src: PDB 1.10.155 (class template BSTArray over the kit's allocator and base: the constructors, the destructor, begin, end,
 // operator[], GetLast, Add, AddUninitialized, RemoveLast, Clear and InitialReserve); StoredType is our own name for the element type
@@ -583,13 +569,6 @@ private:
     bool ShowFQMSettingEnabled;
 };
 
-// src: PC_PDB_2019 0x141b13830 (the constructor); src: PDB 1.10.155 (struct, member)
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();
-
-    ScrapHeap* pScrapHeap;
-};
 
 // src: PDB 1.10.155 (struct, base, the constructor)
 struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase
@@ -597,10 +576,6 @@ struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase
     BSTObjectArenaScrapAlloc() {}
 };
 
-// src: PDB 1.10.155 (struct)
-struct BSTObjectArenaHeapAlloc
-{
-};
 
 // src: PC_PDB_2019 0x140a1d620 (CopyTo), 0x140a1eb00 (the destructor); src: PDB 1.10.155 (class template, base, members, Page,
 // Iterator, PageEnd, the constructor, QSize, begin, end, Begin and End)

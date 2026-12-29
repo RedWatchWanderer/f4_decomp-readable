@@ -22,6 +22,9 @@
 #include "shared/ScatterGrowSlot.h"
 #include "shared/ScatterTableCounts.h"
 #include "shared/SearchValue.h"
+#include "shared/FixedString.h"
+#include "shared/HashEntry.h"
+#include "shared/HashTable.h"
 
 // @f4 0x1400376e0
 namespace ns_DynamicIdleDataSingleton_lambda_3763db3e_ctor {
@@ -1504,10 +1507,6 @@ void BSTArray_BSFixedString_BSScrapArrayAllocator_dtor(ArrayOwner* owner)
 
 // @f4 0x1400390c0
 namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor {
-struct FixedString
-{
-    const void* entry;
-};
 
 struct StringPage
 {
@@ -2707,7 +2706,6 @@ void BSTSingletonSDMBase_InitSDM_DynamicIdleDataSingletonHelper()
 
 // @f4 0x14003a970
 namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_InitialReserve {
-class BSScrapArrayAllocator {};
 
 void BSTArrayBase_InitialReserve(void*, void*, uint32_t, uint32_t);
 
@@ -3221,21 +3219,7 @@ template bool BSStringT<char, 260, FixedLengthMemoryManagementPol>::Set(const ch
 
 // @f4 0x14003b1d0
 namespace ns_BSTScatterTableKernel_SetAt_DynamicIdleDataSingleton_2 {
-struct HashEntry
-{
-    uint32_t key;
-    uintptr_t value;
-    HashEntry* next;
-};
 
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
 
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_DynamicIdleDataSingletonHelper(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);

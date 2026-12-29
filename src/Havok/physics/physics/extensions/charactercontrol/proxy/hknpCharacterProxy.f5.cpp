@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hkAabb16.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141a6c890
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
@@ -178,7 +179,6 @@ struct hknpCharacterSurfaceInfo
 };
 
 struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyId : hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant> {};
 
 class hknpAllHitsCollector;
 class hknpCharacterProxyInternals;
@@ -521,7 +521,6 @@ extern "C"
 }
 
 struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyId : hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant> {};
 
 // src: PC_PDB_2019 hknpCollisionQueryCollector, hknpAllHitsCollector
 struct hknpCollisionResult;
@@ -557,7 +556,6 @@ template<int MODE>
 inline hknpThreadSafetyCheck::Accessor<MODE>::Accessor(hknpThreadSafetyCheck& check) : m_check(check) { if (MODE == 0) m_check.acquireReadAccess(); else m_check.acquireWriteAccess(); }
 
 // src: PC_PDB_2019 hknpCollisionResult, hknpShapeCastQuery, hknpCollisionQuery, hknpQueryFilterData
-class hknpShape;
 class hknpCollisionFilter;
 class hknpCollisionQueryCollector;
 struct hknpMaterialIdBaseDiscriminant;
@@ -630,13 +628,6 @@ __forceinline void hkcdRay::setEndPoints(const hkVector4f& start, const hkVector
         hkcdRay_setDirection(direction,fraction,this);
         m_origin = start;
     }
-// src: PC_PDB_2019 hknpBody, hknpShapeCastQuery
-class hknpBody {
-public:
-    hkTransformf m_transform;
-    unsigned char pad_40[0x48];
-    hkUint64 m_userData;
-};
 // src: PC_PDB_2019 0x140065000 hknpCollisionQuery.inl:210-220
 struct hknpShapeCastQuery : hknpCollisionQuery {
     hkPadSpu<const hknpShape*> m_shape;
@@ -1013,8 +1004,6 @@ public:
 
 struct hknpBodyIdBaseDiscriminant;
 struct hknpMotionIdBaseDiscriminant;
-struct hknpBodyId : hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant> {};
-struct hknpMotionId : hkHandle<hkUint32, 0x7fffffff, hknpMotionIdBaseDiscriminant> {};
 
 // src: PC_PDB_2019 hknpBody
 class hknpBody

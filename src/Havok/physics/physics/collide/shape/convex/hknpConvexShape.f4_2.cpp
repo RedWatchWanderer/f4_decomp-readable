@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hkStridedVertices.h"
 
 // @f4 0x14164de40
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -75,10 +76,6 @@ public:
   }
 };
 
-struct hkStridedVertices {
-  const float *m_vertices;
-  int m_numVertices, m_striding;
-};
 extern const float real_3f800000;
 class hkInertiaTensorComputer {
 public:

@@ -6,6 +6,7 @@
 #include "shared/GameObject.h"
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
+#include "havok_base.h"
 
 // @f4 0x141a94e40
 namespace ns_hkDisplaySerializeIStream_ctor {
@@ -61,13 +62,6 @@ void hkDisplaySerializeIStream::readQuadVector4(hkVector4f& v)
 namespace ns_hkDisplaySerializeIStream_readTransform {
 // src: PC_PDB_2019 0x141a94ea0
 extern const float real_3f800000;
-class hkVector4f { public: __m128 q; };
-class hkQuaternionf { public: __declspec(align(16)) float v[4]; };
-class hkRotationf {
-public:
-  __declspec(align(16)) float m[12];
-  void set(const hkQuaternionf& q);
-};
 class hkTransformf {
 public:
   hkRotationf m_rotation;
@@ -174,78 +168,11 @@ class hkMemoryAllocator;
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
 
-// src: Havok (hkResult)
-struct hkResult
-{
-public:
-    hkResult() {}
-    hkResult(int value) : m_enum(value) {}
 
-    int m_enum;
-};
 
-// src: Havok (hkArrayUtil)
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-};
 
-// src: Havok (hkVector4f)
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
-// src: Havok (hkContainerHeapAllocator)
-struct hkContainerHeapAllocator
-{
-    struct Allocator
-    {
-        hkMemoryAllocator& get(const void*) { return hkContainerHeapAllocator_s_alloc; }
-    };
-};
 
-// src: Havok (hkArrayBase<T>, the parts used here)
-template <class T>
-class hkArrayBase
-{
-public:
-    int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
-
-    hkResult _reserve(hkMemoryAllocator& alloc, int n)
-    {
-        const int capacity = getCapacity();
-        if (capacity < n)
-        {
-            int cap2 = 2 * capacity;
-            int newSize = (n < cap2) ? cap2 : n;
-            return hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
-        }
-        return 0;
-    }
-
-    T* _expandBy(hkMemoryAllocator& alloc, int n)
-    {
-        const int oldSize = m_size;
-        _reserve(alloc, oldSize + n);
-        m_size += n;
-        return m_data + oldSize;
-    }
-
-    T* m_data;                // 00
-    int m_size;               // 08
-    int m_capacityAndFlags;   // 0c
-};
-
-// src: Havok (hkArray<T, Allocator>)
-template <class T, class Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    T* expandBy(int n) { return this->_expandBy(typename Allocator::Allocator().get(this), n); }
-};
 
 // src: PC_PDB_2019 (hkIArchive)
 class hkIArchive

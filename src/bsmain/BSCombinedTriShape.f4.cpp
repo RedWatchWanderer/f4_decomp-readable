@@ -10,6 +10,10 @@
 #include <intrin.h>
 #include <new>
 #include "MemoryManager.h"
+#include "NiPoint4.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
 
 // @f4 0x141cfff30
 namespace ns_BSCombinedTriShape_ctor_uint64 {
@@ -78,13 +82,6 @@ public:
 
 extern BSGraphics::Renderer BSGraphics_gRenderer;
 
-// src: PC_PDB_2019 NiPoint4
-struct __declspec(align(16)) NiPoint4 {
-    float x;
-    float y;
-    float z;
-    float w;
-};
 
 
 
@@ -105,32 +102,7 @@ class NiExtraDataContainer;
 class NiCollisionObject;
 class NiProperty;
 
-// src: PC_PDB_2019 NiObject
-// src: PC_PDB_2019 NiObjectNET
-class NiObjectNET : public NiObject {
-public:
-    const char* m_kName;
-    NiTimeController* m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
 
-// src: PC_PDB_2019 NiAVObject
-class NiAVObject : public NiObjectNET {
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiCollisionObject* m_spCollisionObject;
-    uint64_t m_uFlags;
-    uint64_t uiUserData;
-    float fFadeAmount;
-    uint8_t eMultType;
-    uint8_t cMeshLODFadingLevel;
-    uint8_t ucCurrentMeshLODLevel;
-    uint8_t ucPreviousMeshLODLevel;
-};
 
 // src: PC_PDB_2019 BSGeometry
 class BSGeometry : public NiAVObject {
@@ -376,18 +348,6 @@ public:
 };
 
 
-template <class T>
-class NiPointer
-{
-public:
-    __forceinline ~NiPointer() throw()
-    {
-        T* pObject = m_pObject;
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    T* m_pObject;
-};
 
 class BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefManager>

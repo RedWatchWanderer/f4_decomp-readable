@@ -15,6 +15,17 @@
 #include "NiMatrix3.h"
 #include "NiPoint3A.h"
 #include "shared/CFilter.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "NiPointer.h"
+#include "BSTArray_inst.h"
+#include "TESFileContainer.h"
+#include "OBJ_REFR.h"
+#include "AIProcess.h"
+#include "BSFixedString.h"
+#include "shared/EffectSetting.h"
+#include "shared/Hazard.h"
+#include "NiAVObject.h"
 
 // @f4 0x140fcc3b0
 namespace ns_Projectile_Update {
@@ -169,14 +180,8 @@ template <unsigned I, unsigned A> class BSUntypedPointerHandle {
 public:
   unsigned value;
 };
-template <class T, class H> class BSPointerHandle : public H {
-public:
-  BSPointerHandle(unsigned bits = 0) { value = bits; }
-  BSPointerHandle(const BSPointerHandle &rhs) { value = rhs.value; }
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;
-class HandleManager;
 struct HandleEntry {
   unsigned state;
   BSHandleRefObject *object;
@@ -466,12 +471,6 @@ class __declspec(align(16)) NiPoint3A : public NiPoint3
 
 
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -482,110 +481,9 @@ public:
     T* pPtr;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
-class TESFileContainer
-{
-public:
-    uint64_t uiUnknown0;   // meaning unknown
-};
 
-class TESForm
-{
-public:
-    // Unused virtual slots: placeholders that only keep the vtable layout.
-    virtual ~TESForm();
-    virtual void UnknownVirtual8();
-    virtual void UnknownVirtual10();
-    virtual void UnknownVirtual18();
-    virtual void UnknownVirtual20();
-    virtual void UnknownVirtual28();
-    virtual void UnknownVirtual30();
-    virtual void UnknownVirtual38();
-    virtual void UnknownVirtual40();
-    virtual void UnknownVirtual48();
-    virtual void UnknownVirtual50();
-    virtual void UnknownVirtual58();
-    virtual void UnknownVirtual60();
-    virtual void UnknownVirtual68();
-    virtual void UnknownVirtual70();
-    virtual void UnknownVirtual78();
-    virtual void UnknownVirtual80();
-    virtual void UnknownVirtual88();
-    virtual void UnknownVirtual90();
-    virtual void UnknownVirtual98();
-    virtual void UnknownVirtualA0();
-    virtual void UnknownVirtualA8();
-    virtual void UnknownVirtualB0();
-    virtual void UnknownVirtualB8();
-    virtual void UnknownVirtualC0();
-    virtual void UnknownVirtualC8();
-    virtual void UnknownVirtualD0();
-    virtual void UnknownVirtualD8();
-    virtual void UnknownVirtualE0();
-    virtual void UnknownVirtualE8();
-    virtual void UnknownVirtualF0();
-    virtual void UnknownVirtualF8();
-    virtual void UnknownVirtual100();
-    virtual void UnknownVirtual108();
-    virtual void UnknownVirtual110();
-    virtual void UnknownVirtual118();
-    virtual void UnknownVirtual120();
-    virtual void UnknownVirtual128();
-    virtual void UnknownVirtual130();
-    virtual void UnknownVirtual138();
-    virtual void UnknownVirtual140();
-    virtual void UnknownVirtual148();
-    virtual void UnknownVirtual150();
-    virtual void UnknownVirtual158();
-    virtual void UnknownVirtual160();
-    virtual void UnknownVirtual168();
-    virtual void UnknownVirtual170();
-    virtual void UnknownVirtual178();
-    virtual void UnknownVirtual180();
-    virtual void UnknownVirtual188();
-    virtual void UnknownVirtual190();
-    virtual void UnknownVirtual198();
-    virtual void UnknownVirtual1A0();
-    virtual void UnknownVirtual1A8();
-    virtual void UnknownVirtual1B0();
-    virtual void UnknownVirtual1B8();
-    virtual void UnknownVirtual1C0();
-    virtual void UnknownVirtual1C8();
-    virtual void UnknownVirtual1D0();
-    virtual void UnknownVirtual1D8();
-    virtual void UnknownVirtual1E0();
-    virtual void UnknownVirtual1E8();
-    virtual void UnknownVirtual1F0();
-    virtual void UnknownVirtual1F8();
-    virtual void UnknownVirtual200();
-    virtual void UnknownVirtual208();
-    virtual void UnknownVirtual210();
-    virtual void UnknownVirtual218();
-    virtual void UnknownVirtual220();
-    virtual void UnknownVirtual228();
-    virtual void UnknownVirtual230();
-    virtual void UnknownVirtual238();
-    virtual void UnknownVirtual240();
-    virtual void UnknownVirtual248();
 
-    TESFileContainer SourceFiles;      // +08
-    unsigned int iFormFlags;           // +10
-    unsigned int iFormID;              // +14
-    unsigned short sInGameFormFlags;   // +18
-    unsigned char cFormType;           // +1A
-};
-
-class OBJ_REFR
-{
-public:
-    NiPoint3A Angle;                      // +00
-    NiPoint3A Location;                   // +10
-    TESBoundObject* pObjectReference;     // +20
-};
 
 class TESObjectREFR : public TESForm
 {
@@ -957,7 +855,6 @@ namespace ns_Projectile_CastSpell {
 
 
 struct HitData;
-struct AIProcess;
 struct MagicCaster;
 struct MagicItem;
 struct Actor;
@@ -981,13 +878,6 @@ struct BSHandleRefObject  // src: PDB 1.10.155
     }
 };
 
-struct TESForm  // src: PDB 1.10.155
-{
-    virtual void slot0();
-    unsigned char pad08[0x12];   // 0x08
-    unsigned char cFormType;     // 0x1a
-    unsigned char pad1b[5];      // 0x1b
-};
 
 struct TESObjectREFR : TESForm, BSHandleRefObject  // src: PDB 1.10.155
 {
@@ -1203,21 +1093,15 @@ void Projectile_Sync3DWithReference(Projectile* projectile, bool rotate, bool el
 namespace ns_Projectile_SpawnCollisionEffects {
 class Actor;
 class ActorCause;
-class AIProcess;
 class BGSDecalGroup;
 class BGSHazard;
 class BGSImpactData;
 class BGSImpactDataSet;
 class BGSImpactManager;
 class BGSMaterialType;
-class BSFixedString;
 class BSTempEffectParticle;
-class EffectSetting;
-class Hazard;
 class MagicItem;
-class NiAVObject;
 class NiCamera;
-class NiMatrix3;
 class TESObjectCELL;
 class TESObjectREFR;
 
@@ -1273,8 +1157,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -1338,10 +1220,6 @@ public:
   NiPoint3A operator-() const {
     return NiPoint3A(_mm_sub_ps(_mm_setzero_ps(), _mm_load_ps(&x)));
   }
-};
-class NiMatrix3 {
-public:
-  __m128 entry[3];
 };
 
 class TESForm {

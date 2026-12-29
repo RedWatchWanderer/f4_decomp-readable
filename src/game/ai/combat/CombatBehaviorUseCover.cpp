@@ -69,6 +69,20 @@
 #include "shared/RefCounted.h"
 #include "shared/Registrant.h"
 #include "shared/ThreadStateOwner.h"
+#include "shared/CombatObjectBase.h"
+#include "Actor.h"
+#include "shared/Form.h"
+#include "shared/CombatPathBuilder.h"
+#include "shared/CombatTarget.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/SmartPtr.h"
+#include "shared/HandleManager.h"
+#include "AITimeStamp.h"
+#include "NiPointer.h"
+#include "shared/CombatPathRequestFlight.h"
+#include "shared/CombatPathingGoalPolicySearch.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "shared/IBSTCreator.h"
 
 // @f4 0x1411b9b50
 namespace ns_CombatBehaviorUseCover_lambda_3763db3e_ctor {
@@ -180,11 +194,6 @@ struct AITimeStamp
     float fTime;
 };
 
-struct SmartPtr
-{
-    SmartPtr() throw() : p(0) {}
-    void* p;
-};
 
 // src: PC_PDB_2019 0x1411b9c60
 struct CombatBehaviorContextCover : CombatStaticBlackboard_ctor_CombatBehaviorContextCover_
@@ -1019,19 +1028,6 @@ typedef BSPointerHandle<Actor> ActorHandle;
 
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        if (((_InterlockedExchangeAdd(&uiRefCount, -1) - 1) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long uiRefCount;
-};
 
 enum ACTOR_STANCE { ACTOR_STANCE_2 = 2, ACTOR_STANCE_3 = 3 };
 
@@ -1054,7 +1050,6 @@ public:
     T* m_pObject;
 };
 
-class HandleManager;
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
 public:
@@ -1160,7 +1155,6 @@ public:
     T* m_pObject;
 };
 
-struct AITimeStamp { float fTime; };
 
 class CombatBehaviorContextCover {
 public:
@@ -1696,28 +1690,6 @@ void CombatBehaviorContextCover::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
 // @f4 0x1411bd3b0
 namespace ns_CombatBehaviorFindCover_Exit {
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        T* old = m_pObject;
-        if (old != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class CombatPath : public NiRefObject
 {
@@ -1775,13 +1747,6 @@ struct BSTTuple
 
 class CombatBehaviorTreeNode;
 
-class CombatBehaviorStack
-{
-public:
-    unsigned char* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiSize;
-};
 
 struct StackFrameArray
 {
@@ -3018,7 +2983,6 @@ extern float fCombatCoverSuppressiveFireAttackTime_uValue_str;
 extern float AITimer_fTimer;
 
 class CombatController;
-class Actor;
 class CombatSuppressiveFireBehavior;
 class CombatBehaviorContextCover;
 
@@ -4624,14 +4588,6 @@ int CombatBehaviorUseCover_lambda_580d7e7f_operator_call(MeasureSelf* self, Meas
 
 // @f4 0x1411c4d20
 namespace ns_CombatBehaviorUseCover_lambda_e0849816_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -6801,11 +6757,8 @@ template CombatBehaviorTreeNode* CombatBehaviorTreeCreateContextNode<CombatBehav
 // @f4 0x1411c6e40
 namespace ns_CombatPathUtilities_CreateGenericPath_CombatBehaviorUseCover {
 struct CombatPath;
-struct CombatPathBuilder;
-struct CombatTarget;
 struct FlankCoverRequest;
 struct PathingSearchPolicy;
-struct CombatPathDestinationNone {};
 
 CombatPath* CombatPathUtilities_CreateGenericPath_CombatBehaviorUseCover_2(CombatPathBuilder* builder, const CombatTarget& target,
                           const FlankCoverRequest& request, const CombatPathDestinationNone& destination,
@@ -10348,13 +10301,7 @@ AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathR
 namespace ns_AutoRegisterFactory_ctor_CombatPath_CombatPathingGoalPolicyFindFlankCover_CombatPathDestinationNone {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class CombatObjectBase;
 class CombatPath;
-class CombatPathDestinationNone;
-template <class T0, class T1>
-class CombatPathRequestGeneric;
-template <class T0, class T1, class T2>
-class CombatPathT;
 class CombatPathingGoalPolicyFindFlankCover;
 class CombatPathingSearchPolicyStandard;
 
@@ -12041,12 +11988,6 @@ public:
     char data[sizeof(Path) + 0x50];
 };
 
-// src: RTTI (CombatPathRequestFlight)
-class CombatPathRequestFlight {
-public:
-    void* request;
-    CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
-};
 
 // Search goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathSearchGoalData {
@@ -12054,11 +11995,6 @@ struct CombatPathSearchGoalData {
     char data[0x50];
 };
 
-// src: RTTI (CombatPathingGoalPolicySearch)
-class CombatPathingGoalPolicySearch {
-public:
-    CombatPathSearchGoalData search;
-};
 
 // src: RTTI (CombatPathRequestGeneric<Goal, Search>)
 template <class Goal, class Search>
@@ -13024,24 +12960,6 @@ void Object::CombatPathBuilderT_dtor_CombatPathingGoalPolicyFindFlankCover()
 
 // @f4 0x1411cb7d0
 namespace ns_CombatPathRequestGeneric_dtor_CombatPathingGoalPolicyFindFlankCover {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -13378,24 +13296,6 @@ void CombatPathFlankCoverCoveredcb900::CombatPathT_dtor_CombatCoveredPath_Combat
 
 // @f4 0x1411cb970
 namespace ns_CombatPathT_dtor_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -14044,13 +13944,11 @@ PointerRecordcbec0& PointerRecordcbec0::CombatPathingGoalPolicyFindFlankCover_op
 // @f4 0x1411cbfb0
 namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorUseCover {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -14146,13 +14044,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCombatObject_scalar_deleting_dt
 // @f4 0x1411cc0a0
 namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatPathT_CombatPath_CombatBehaviorUseCover {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -14361,7 +14257,6 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatPathT_CombatSharedPathT
 
 // @f4 0x1411cc2c0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorUseCover {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -14497,7 +14392,6 @@ IBSTCreator<BSPathingRequest>* AutoRegisterCreator_CombatPathingRequestGeneric_C
 
 // @f4 0x1411cc400
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatChangePositionPathController {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -14648,13 +14542,11 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_BS
 // @f4 0x1411cc540
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSTDerivedCreator_CombatPathT_CombatCoveredPath_CombatBehaviorUseCover {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CombatObjectBase;
 
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -14881,7 +14773,6 @@ void* IBSTCreator<BSPathingRequest>::AutoRegisterSmartPtrDerivedPathingType_scal
 
 // @f4 0x1411cc770
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorUseCover {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -15017,7 +14908,6 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatPathT_CombatPath_CombatPa
 
 // @f4 0x1411cc8b0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindFlankCover {
-class BSPathingRequest;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -18443,7 +18333,6 @@ CombatObjectBase* BSTDerivedCreator<FlankCoverPath, CombatObjectBase>::Create() 
 
 // @f4 0x1411cf6f0
 namespace ns_BSTDerivedCreator_Create_CombatChangePositionPathController {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -18465,7 +18354,6 @@ public:
 };
 
 class CombatObjectSaveLoadManager;
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 template<class T, class Manager, class Save, class Load>
 class CombatObjectT : public CombatObjectBase {};
@@ -18488,12 +18376,6 @@ public:
     virtual ~CombatChangePositionPathController();
 };
 
-template<class Base>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator();
-    virtual Base* Create() const = 0;
-};
 
 template<class Derived, class Base>
 class BSTDerivedCreator : public IBSTCreator<Base> {

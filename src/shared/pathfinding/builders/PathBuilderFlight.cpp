@@ -19,6 +19,12 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
 #include "shared/RefCounted.h"
+#include "Setting.h"
+#include "shared/Point3.h"
+#include "TESObjectREFR.h"
+#include "shared/HandleManager.h"
+#include "shared/BSPointerHandleManagerInterface.h"
+#include "shared/NiQuaternion.h"
 
 // @f4 0x14079b400
 namespace ns_PathBuilderFlight_lambda_3917b636_operator_call {
@@ -170,9 +176,6 @@ struct QueryData {
     uint32_t queryState[28];
 };
 
-struct Point3 {
-    float x, y, z;
-};
 
 struct ShapeQuery;
 typedef bool (*ReadShape)(ShapeQuery*, QueryData&);
@@ -269,11 +272,7 @@ void ActorQuery::PathBuilderFlight_GetMaxSpeeds(float& height, float& offset)
 
 // @f4 0x1407a1ba0
 namespace ns_PathBuilderFlight_AddAvoidNodesForLandingActors {
-class TESObjectREFR;
-class HandleManager;
 
-template <class T, class Manager>
-class BSPointerHandleManagerInterface;
 
 template <class Interface>
 class BSPointerHandleSmartPointer;
@@ -578,11 +577,6 @@ struct NiPoint3 {
     NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
 };
 
-struct NiQuaternion {
-    float w, x, y, z;
-    NiQuaternion() {}
-    NiQuaternion(const NiQuaternion& o) : w(o.w), x(o.x), y(o.y), z(o.z) {}
-};
 
 class TESIdleForm;
 
@@ -1937,14 +1931,6 @@ void BSPathingNodeArray::DestructItems(uint32_t start, uint32_t count)
 
 // @f4 0x1407a42d0
 namespace ns_BSTArray_InitialReserve_PathBuilderFlight {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -1966,14 +1952,6 @@ void Array::BSTArray_InitialReserve_PathBuilderFlight(uint32_t count)
 
 // @f4 0x1407a4310
 namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_InitialReserve {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -2442,15 +2420,7 @@ void init_PathBuilderFlight_autoRegisterPathBuilderFlyTakeOffPath()
 
 // @f4 0x142a66b60
 namespace ns_init_bFlightFavorXYCorrectionOnPathFailure {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton

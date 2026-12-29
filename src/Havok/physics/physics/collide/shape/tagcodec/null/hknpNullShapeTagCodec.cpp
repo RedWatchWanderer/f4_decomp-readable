@@ -9,6 +9,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "havok_base.h"
 
 // @f4 0x14176a6d0
 namespace ns_hknpNullShapeTagCodec_ctor {
@@ -55,15 +56,6 @@ namespace ns_hknpShapeTagCodec_ctor {
 // src: PC_PDB_2019 0x14176a710 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-class hkReferencedObject
-{
-public:
-    hkReferencedObject() : unk08((uint32_t)0xffff0001) {}
-    virtual ~hkReferencedObject();
-
-    uint32_t unk08;   // 08
-    uint8_t pad0C[0x4];
-};
 
 struct hkEnum_enum_hknpShapeTagCodec_Type_unsigned_char
 {

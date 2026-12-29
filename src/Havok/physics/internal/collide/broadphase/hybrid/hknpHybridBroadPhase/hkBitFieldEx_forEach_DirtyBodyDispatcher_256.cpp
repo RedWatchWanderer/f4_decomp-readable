@@ -2,38 +2,11 @@
 
 #include "hkPlanarPrelude.h"
 #include "hkAabb16.h"
+#include "hknpCollisionTypes.h"
 
-struct hknpBodyId : hkHandle<hkUint32, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {};
-struct hknpMotionId : hkHandle<hkUint32, 0x7fffffff, struct hknpMotionIdBaseDiscriminant> {};
-struct hknpMaterialId : hkHandle<hkUint16, 0xffff, struct hknpMaterialIdBaseDiscriminant> {};
-struct hknpBodyQualityId : hkHandle<hkUint8, 0xff, struct hknpBodyQualityIdBaseDiscriminant> {};
-struct hknpCollisionFlags : hkFlags<void, int> {};
 
 
 class hknpHybridBroadPhase;
-class hknpBody
-{
-public:
-    enum SpuFlagsEnum {};
-    hkTransformf m_transform;
-    hknpCollisionFlags m_flags;
-    hkUint32 m_collisionFilterInfo;
-    const class hknpShape* m_shape;
-    hkAabb16 m_aabb;
-    hknpBodyId m_id, m_nextAttachedBodyId;
-    hknpMotionId m_motionId;
-    hkUint32 m_broadPhaseId;
-    hknpMaterialId m_materialId;
-    hknpBodyQualityId m_qualityId;
-    hkUint8 m_timAngle;
-    hkUint16 m_maxTimDistance, m_maxContactDistance;
-    hkUint32 m_indexIntoActiveListOrDeactivatedIslandId;
-    hkHalf m_radiusOfComCenteredBoundingSphere;
-    hkFlags<SpuFlagsEnum, hkUint8> m_spuFlags;
-    hkUint8 m_shapeSizeDiv16;
-    hkPackedUnitVector<4> m_motionToBodyRotation;
-    hkUint64 m_userData;
-};
 
 extern void hknpHybridBroadPhaseInternals_assignBodiesToTrees(hknpHybridBroadPhase*, hknpBodyId*, unsigned char*, int, hknpBody*);
 

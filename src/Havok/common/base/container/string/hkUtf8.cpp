@@ -5,6 +5,8 @@
 #include <stdio.h>
 #include <windows.h>
 #include "shared/HashSlot.h"
+#include "hknpCollisionTypes.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141896380
 namespace ns_hkUtf8_strLen {
@@ -472,10 +474,6 @@ namespace ns_hkArray_wchar_t_hkContainerTempAllocator_pushBack {
 // Common/Base/Container/hkContainerAllocators.h
 // src: PC_PDB_2019 0x1414e27b0 (the real name: void hkArray<struct hknpMotionPropertiesId,struct hkContainerTempAllocator>::pushBack(struct hknpMotionPropertiesId const &)); 0x1414d7200 (hkArrayUtil::_reserveMore)
 
-struct hknpMotionPropertiesId
-{
-    uint8_t unknown000[0x2];
-};
 
 class hkMemoryAllocator;
 
@@ -567,13 +565,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[2];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {

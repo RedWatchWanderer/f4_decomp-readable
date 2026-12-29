@@ -3,6 +3,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x141266150
 namespace ns_ContainerMenu_TakeAllItems {
@@ -149,7 +150,6 @@ public:
 };
 
 // A string the engine shares by pointer.  src: PC_PDB_2019 (class name)
-class BSFixedString;
 // The interface's menu names.  src: PC_PDB_2019 (namespace name)
 namespace InterfaceStrings {
     // src: PC_PDB_2019 (bound name)
@@ -561,13 +561,6 @@ extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 class ScrapHeap;
 
-// The allocator of a BSScrapArray.  src: RTTI (BSScrapArrayAllocator)
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* pScrapHeap;
-    void* data;
-    uint32_t capacity;
-};
 
 // A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
 struct Unknown_Functor {

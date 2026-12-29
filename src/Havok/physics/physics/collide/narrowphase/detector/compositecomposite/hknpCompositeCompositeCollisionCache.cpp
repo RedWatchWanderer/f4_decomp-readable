@@ -7,19 +7,11 @@
 #include "hkAabb16.h"
 #include "hknpSolverInfo.h"
 #include <type_traits>
+#include "hknpCollisionTypes.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x1418eab50
 namespace ns_hknpCompositeCompositeCollisionCache_construct {
-class __declspec(align(16)) hknpShape : public hkReferencedObject {
-public:
-  unsigned short m_flags;
-  unsigned char m_numShapeKeyBits;
-  unsigned char m_dispatchType;
-  float m_convexRadius;
-  hkUint64 m_userData;
-  void *m_properties;
-  virtual int getType() const;
-};
 struct hknpShapeInstance {
   hkTransformf m_transform;
   hkVector4f m_scale;
@@ -109,11 +101,6 @@ struct hknpBodyQualityLibrary {
   char m_header[32];
   hknpBodyQuality m_qualities[32];
 };
-class hknpThreadSafetyCheck {
-public:
-  void acquireReadAccess();
-  void releaseReadAccess();
-};
 class hknpWorld {
 public:
   char m_managers[0x5d8];
@@ -193,16 +180,6 @@ void hknpCompositeCompositeCollisionCache::construct(
 
 // @f4 0x1418eae80
 namespace ns_hknpCompositeCompositeCollisionCache_checkForBodySwap {
-class __declspec(align(16)) hknpShape : public hkReferencedObject {
-public:
-  unsigned short m_flags;
-  unsigned char m_numShapeKeyBits;
-  unsigned char m_dispatchType;
-  float m_convexRadius;
-  hkUint64 m_userData;
-  void *m_properties;
-  virtual int getType() const;
-};
 struct hknpShapeInstance {
   hkTransformf m_transform;
   hkVector4f m_scale;
@@ -285,12 +262,6 @@ bool hknpCompositeCompositeCollisionCache_checkForBodySwap(
 namespace ns_hknpCompositeCompositeCollisionCache_init {
 // src: PC_PDB_2019 0x1418eb0a0
 
-class hkAabb
-{
-public:
-    float m_min[4];
-    float m_max[4];
-};
 
 class hknpQueryAabbNmpUtil
 {

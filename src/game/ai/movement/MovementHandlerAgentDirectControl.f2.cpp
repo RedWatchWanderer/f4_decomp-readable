@@ -1,17 +1,9 @@
 // Functions of game/ai/movement/MovementHandlerAgentDirectControl in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140f38550
 namespace ns_MovementHandlerAgentDirectControl_RampToRotationSpeed {
-class BSReadWriteLock
-{
-public:
-    void LockForWrite() throw();     // LockForWrite
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct BSAutoWriteLock
 {

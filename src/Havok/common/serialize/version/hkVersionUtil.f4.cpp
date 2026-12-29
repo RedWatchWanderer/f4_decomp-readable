@@ -4,24 +4,8 @@
 
 // @f4 0x1417f9ef0
 namespace ns_hkVersionUtil_copyDefaults {
-struct hkResult { int m_enum; };
 
-class hkBool
-{
-public:
-    hkBool(bool b) throw() : m_bool(b ? 1 : 0) {}
-    char m_bool;
-};
 
-class hkClassMember
-{
-public:
-    const char* getName() const throw() { return m_name; }
-    int getOffset() const throw() { return m_offset; }
-    const char* m_name;
-    char pad08[0x1e - 8];
-    unsigned short m_offset;
-};
 
 class hkStreamWriter
 {

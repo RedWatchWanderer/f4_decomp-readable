@@ -15,6 +15,9 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray_inst.h"
 #include <new>
+#include "shared/AStarNode.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
+#include "shared/AStarSearchBase.h"
 
 // @f4 0x140780c10
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -244,8 +247,6 @@ public:
     void* unk188;
 };
 
-template <class NODE, class LINK>
-class AStarNode;
 
 template <class NODE, class LINK, int HEAPS>
 class AStarSearch {
@@ -454,7 +455,6 @@ public:
 // pointer by reference.
 extern unsigned BSTArray_Add_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(Connections *, Node *const &);
 
-struct BSTObjectArenaHeapAlloc;
 template <class T, class Allocator, unsigned N> class BSTObjectArena {
   void *Reserve();
   struct Page;
@@ -513,7 +513,6 @@ struct NodeIndex {
   }
 };
 
-class AStarSearchBase : public BSIntrusiveRefCounted {};
 template <class Data, class Link, int N>
 class AStarSearch : public AStarSearchBase {
 protected:

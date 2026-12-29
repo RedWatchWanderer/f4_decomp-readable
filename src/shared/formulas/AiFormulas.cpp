@@ -12,6 +12,8 @@
 #include "NiPoint3.h"
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x14065cbf0
 namespace ns_AiFormulas_GetSpeechChallengeChance {
@@ -124,8 +126,6 @@ extern float fBarterBuyMax_uValue_str;               // src: PDB 1.10.155  fBart
 extern float fBarterSellMax_uValue_str;               // src: PDB 1.10.155  fBarterSellMax
 extern unsigned __int64 pPlayer_2;    // src: PDB 1.10.155  pPlayer.m_pObject
 
-class TESObjectREFR : public TESForm {};  // src: PDB 1.10.155
-class Actor;
 
 class TBO_InstanceData                    // src: PDB 1.10.155
 {
@@ -284,13 +284,7 @@ template <unsigned I, unsigned A> class BSUntypedPointerHandle {
 public:
   unsigned value;
 };
-template <class T, class H> class BSPointerHandle : public H {
-public:
-  BSPointerHandle(unsigned bits = 0) { value = bits; }
-  BSPointerHandle(const BSPointerHandle &rhs) throw() { value = rhs.value; }
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
-class HandleManager;
 struct HandleEntry {
   unsigned state;
   BSHandleRefObject *object;

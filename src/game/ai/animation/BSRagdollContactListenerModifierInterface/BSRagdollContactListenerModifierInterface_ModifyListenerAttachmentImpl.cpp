@@ -1,6 +1,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "BSSpinLock.h"
+#include "NiAVObject.h"
 class hkbRagdollInterface;
 class hkbCharacter {
   public:
@@ -13,7 +14,6 @@ static inline hkbRagdollInterface *GetRagdollInterface(const hkbContext &context
     return context.m_character->m_ragdollInterface;
 }
 class hknpBSWorld;
-class NiAVObject;
 class BShkbAnimationGraph;
 struct BoneList {
     char state[0x30];

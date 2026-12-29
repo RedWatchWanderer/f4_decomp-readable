@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "shared/BSPathingStreamRead.h"
 
 // src: PC_PDB_2019 0x140d98f10
 
@@ -14,7 +15,6 @@ class BSNavmeshInfo;
 class BSPathingCell;
 class BSPathingSpace;
 class BSPathingStreamWrite;
-class BSPathingStreamRead;
 class BSPathingNumericIDVisitor;
 class bhkWorld;
 

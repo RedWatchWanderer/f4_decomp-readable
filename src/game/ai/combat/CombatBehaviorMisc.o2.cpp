@@ -25,6 +25,19 @@
 #include "shared/RefCounted.h"
 #include "shared/SetEntry.h"
 #include "shared/SetTable.h"
+#include "shared/CombatObjectBase.h"
+#include "shared/FixedString.h"
+#include "ActorState.h"
+#include "NiRefObject.h"
+#include "NiPointer.h"
+#include "BSPointerHandle.h"
+#include "Actor.h"
+#include "shared/CombatPathingGoalPolicy.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "shared/CombatCoveredPath.h"
+#include "shared/CombatPathDestinationLocation.h"
+#include "shared/CombatPathingSearchPolicyStandard.h"
+#include "shared/BSPathingSolution.h"
 
 // @f4 0x14117c390
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorReturnToCombatArea_Exit {
@@ -2584,8 +2597,6 @@ unsigned int BSTScatterTableKernel_HashToIndex_AITimeStamp(unsigned int* ring, u
 // @f4 0x14117ff00
 namespace ns_CombatBehaviorTreeFindValidLocation_Initialize {
 struct BehaviorTree;
-struct MemoryManager;
-struct FixedString { const char* text; };
 struct TreeNode {
     const void* dispatch;
     FixedString name;
@@ -2632,7 +2643,6 @@ inline T* AllocateNode() {
 
 
 struct ActorReference { virtual ~ActorReference(); };
-struct ActorState { virtual ~ActorState(); };
 struct Actor : ActorReference, ActorState {
     bool IsOnInvalidTriangle() const;
     bool IsOnWaterTriangle() const;
@@ -3248,48 +3258,7 @@ uint64_t CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyFindValidLocat
 
 // @f4 0x141180b00
 namespace ns_CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyReturnToCombatArea {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
 
-	void IncRefCount() { _InterlockedIncrement(&m_refCount); }
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer& operator=(T* a_object)
-	{
-		T* old = m_object;
-		if (old != a_object) {
-			if (a_object) {
-				a_object->IncRefCount();
-			}
-			m_object = a_object;
-			if (old) {
-				old->DecRefCount();
-			}
-		}
-		return *this;
-	}
-
-	T* m_object;
-};
 
 struct LoadSource;
 
@@ -3345,15 +3314,7 @@ public:
     uint32_t m_handle;
 };
 
-// src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
 
-class Actor;
 
 class BGSLoadGameBuffer
 {
@@ -3526,12 +3487,6 @@ public:
     uint8_t padShared44[0x58 - 0x44];
 };
 
-// src: PC_PDB_2019 (CombatPathingGoalPolicy)
-class CombatPathingGoalPolicy
-{
-public:
-    uint8_t pad00[0x08];
-};
 
 // src: PC_PDB_2019 (CombatPathingGoalPolicyFindValidLocation)
 class CombatPathingGoalPolicyFindValidLocation : public CombatPathingGoalPolicy
@@ -3775,15 +3730,7 @@ public:
     uint32_t m_handle;
 };
 
-// src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
 
-class Actor;
 
 class BGSLoadGameBuffer
 {
@@ -3943,12 +3890,6 @@ public:
     uint8_t padShared44[0x58 - 0x44];
 };
 
-// src: PC_PDB_2019 (CombatPathingGoalPolicy)
-class CombatPathingGoalPolicy
-{
-public:
-    uint8_t pad00[0x08];
-};
 
 // src: PC_PDB_2019 (CombatPathingGoalPolicyFindValidLocation)
 class CombatPathingGoalPolicyFindValidLocation : public CombatPathingGoalPolicy
@@ -4185,15 +4126,7 @@ public:
     uint32_t m_handle;
 };
 
-// src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
 
-class Actor;
 
 class BGSLoadGameBuffer
 {
@@ -4351,12 +4284,6 @@ public:
     uint8_t pad44[0x78 - 0x44];
 };
 
-// src: PC_PDB_2019 (CombatPathingGoalPolicy)
-class CombatPathingGoalPolicy
-{
-public:
-    uint8_t pad00[0x08];
-};
 
 // src: PC_PDB_2019 (CombatPathingGoalPolicyFindValidLocation)
 class CombatPathingGoalPolicyFindValidLocation : public CombatPathingGoalPolicy
@@ -4589,15 +4516,7 @@ public:
     uint32_t m_handle;
 };
 
-// src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
 
-class Actor;
 
 class BGSLoadGameBuffer
 {
@@ -4742,12 +4661,6 @@ public:
 
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;    // the combat path manager
 
-// src: PC_PDB_2019 (CombatPathingGoalPolicy)
-class CombatPathingGoalPolicy
-{
-public:
-    uint8_t pad00[0x08];
-};
 
 // src: PC_PDB_2019 (CombatPathingGoalPolicyFindValidLocation)
 class CombatPathingGoalPolicyFindValidLocation : public CombatPathingGoalPolicy
@@ -5018,7 +4931,6 @@ public:
 
 // CombatObjectT<CombatObject,CombatObjectSaveLoadManager,BGSSaveGameBuffer,BGSLoadGameBuffer>::Load
 class CombatObjectSaveLoadManager;
-class BGSSaveGameBuffer;
 template <class T, class M, class S, class L> class CombatObjectT
 {
 public:
@@ -6404,12 +6316,8 @@ void CombatPathT_SaveGame_CombatCoveredPath_CombatPathingGoalPolicyFindValidLoca
 // @f4 0x1411826a0
 namespace ns_CombatPathT_SaveGame_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea {
 class BGSSaveFormBuffer;
-class CombatCoveredPath;
-class CombatPathDestinationLocation;
 class CombatPathingGoalPolicyReturnToCombatArea;
-class CombatPathingSearchPolicyStandard;
 class CombatPathManager;
-class MemoryManager;
 
 template <class Goal, class Search>
 class CombatPathRequestGeneric;
@@ -6566,8 +6474,6 @@ void CombatPathT_SaveGame_CombatPathingGoalPolicyFindValidLocation_CombatPathDes
 
 // @f4 0x141182840
 namespace ns_CombatPathT_SaveGame_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea {
-class BGSSaveGameBuffer;     // src: PDB 1.10.155
-class BSPathingSolution;     // src: PDB 1.10.155
 
 // Path state of a combat path; 0x40 bytes.  src: PDB 1.10.155
 struct CombatPath {
@@ -6583,10 +6489,6 @@ struct CombatPathRequest {
     unsigned char pad0[0x60];
 };
 
-// Subobject at offset 0xA0.  src: PDB 1.10.155
-struct CombatPathDestinationLocation {
-    unsigned char pad0[0x18];
-};
 
 // CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea,
 // CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>.  src: RTTI
@@ -6901,11 +6803,6 @@ public:
     uint8_t unk00[0x20];
 };
 
-template <class BasePolicy>
-class CombatPathingSearchPolicyTunnel {
-public:
-    uint8_t unk00[0x20];
-};
 
 template <class GoalPolicy, class SearchPolicy>
 class CombatNavmeshSearchT : public CombatNavmeshSearch, public GoalPolicy, public SearchPolicy {
@@ -7397,11 +7294,6 @@ public:
     uint8_t unk00[0x20];
 };
 
-template <class BasePolicy>
-class CombatPathingSearchPolicyTunnel {
-public:
-    uint8_t unk00[0x20];
-};
 
 template <class GoalPolicy, class SearchPolicy>
 class CombatNavmeshSearchT : public CombatNavmeshSearch, public GoalPolicy, public SearchPolicy {
@@ -9340,8 +9232,6 @@ void atexit_ReturnToCombatAreaTree() { CombatBehaviorTree_dtor(&ReturnToCombatAr
 
 // @f4 0x142becc30
 namespace ns_atexit_autoRegisterCombatPathingRequestFindValidLocation {
-class BSPathingRequest;
-class CombatObjectBase;
 
 // Creates objects of one kind for a factory.
 template <class T>
@@ -9372,8 +9262,6 @@ void atexit_autoRegisterCombatPathingRequestFindValidLocation()
 
 // @f4 0x142becc70
 namespace ns_atexit_autoRegisterCombatPathingRequestReturnToCombatArea {
-class BSPathingRequest;
-class CombatObjectBase;
 
 // Creates objects of one kind for a factory.
 template <class T>
@@ -9404,7 +9292,6 @@ void atexit_autoRegisterCombatPathingRequestReturnToCombatArea()
 
 // @f4 0x142beccb0
 namespace ns_atexit_registerCombatDisableActionController {
-class CombatObjectBase;
 
 // Creates objects of one kind for a factory.
 template <class T>

@@ -1,3 +1,5 @@
+#include "shared/hknpQueryFilterData.h"
+#include "shared/BSPathingActorAttributes.h"
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
@@ -40,11 +42,6 @@ public:
 typedef hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> hknpBodyId;
 typedef hkHandle<unsigned short, 0xffff, struct hknpMaterialIdDiscriminant> hknpMaterialId;
 class hknpCollisionFilter;
-struct hknpQueryFilterData {
-  hknpMaterialId m_materialId;
-  hkPadSpu<unsigned> m_collisionFilterInfo;
-  hkPadSpu<hkUlong> m_userData;
-};
 struct hknpCollisionQuery {
   hkPadSpu<hknpCollisionFilter *> m_filter;
   hknpQueryFilterData m_filterData;
@@ -219,14 +216,6 @@ struct BSPathingGoal {
   float fZDelta;
   float fGoalRadius;
   float fNormalizedSpeedAtGoal;
-};
-struct BSPathingActorAttributes {
-  float fRadius;
-  float fHeight;
-  float fFloatHeight;
-  void *spLockData;
-  unsigned uiData;
-  unsigned char ucTraversalFlags;
 };
 class __declspec(novtable) BSPathingRequest : public BSIntrusiveRefCounted {
 public:

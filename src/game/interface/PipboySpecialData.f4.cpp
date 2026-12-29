@@ -3,6 +3,8 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "TESForm.h"
+#include "BSTEventSink.h"
+#include "shared/PipboyDataGroup.h"
 
 // @f4 0x140c3f8e0
 namespace ns_PipboySpecialData_Populate {
@@ -151,10 +153,6 @@ private:
 namespace ActorValueEvents {
 struct ActorValueChangedEvent;
 }
-template <class T> class BSTEventSink {
-public:
-  virtual ~BSTEventSink();
-};
 template <class T> class BSTEventSource {
 public:
   void RegisterSink(BSTEventSink<T> *);
@@ -167,11 +165,6 @@ public:
 extern PlayerCharacter *pPlayer_2;
 extern ActorValueInfo *PipboySpecialData_SpecialStatTypesSC[7];
 extern BSFixedString PipboySpecialData_SpecialNameKeySC, PipboySpecialData_SpecialValueKeySC, PipboySpecialData_SpecialModifierKeySC, PipboySpecialData_SpecialDescriptionKeySC;
-class PipboyDataGroup {
-public:
-  virtual ~PipboyDataGroup();
-  char groupState[0x90];
-};
 class PipboySpecialData
     : public PipboyDataGroup,
       public BSTEventSink<ActorValueEvents::ActorValueChangedEvent> {

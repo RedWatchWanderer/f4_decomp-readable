@@ -7,6 +7,11 @@
 #include <locale>
 #include "shared/Factory.h"
 #include "shared/MovementMessage.h"
+#include "MemoryManager.h"
+#include "shared/BSPathingSolution.h"
+#include "shared/BSTDerivedCreator.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/IBSTCreator.h"
 
 // @f4 0x1425540c0
 namespace ns_MovementMessage_dtor {
@@ -279,7 +284,6 @@ MovementMessagePathComplete* MovementMessagePathComplete::MovementMessagePathCom
 
 // @f4 0x1425542f0
 namespace ns_MovementMessagePathComplete_dtor {
-struct MemoryManager;
 struct MessageOperations;
 
 struct NavmeshBounds
@@ -387,7 +391,6 @@ uint64_t * MovementMessagePathFailed_ctor(uint64_t *argument1,int64_t *argument2
 
 // @f4 0x142554420
 namespace ns_MovementMessagePathFailed_dtor {
-class BSPathingSolution;
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -396,11 +399,6 @@ void BSPathingSolution_dtor(BSPathingSolution* solution) throw();
 void MemoryManager_UpdateInitState(void* pool, unsigned int* initFlag) throw();
 void MemoryManager_Deallocate(void* pool, void* block, unsigned int flags) throw();
 
-class BSPathingSolution
-{
-public:
-    volatile long refCount;  // 00
-};
 
 class PathEventPayload
 {
@@ -500,7 +498,6 @@ uint64_t * MovementMessagePathCleared_ctor(uint64_t *argument1,int64_t *argument
 
 // @f4 0x142554550
 namespace ns_MovementMessagePathCleared_dtor {
-class BSPathingSolution;
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -509,11 +506,6 @@ void BSPathingSolution_dtor(BSPathingSolution* solution) throw();
 void MemoryManager_UpdateInitState(void* pool, unsigned int* initFlag) throw();
 void MemoryManager_Deallocate(void* pool, void* block, unsigned int flags) throw();
 
-class BSPathingSolution
-{
-public: // members
-    volatile long refCount;  // 00
-};
 
 class PathEventPayload
 {
@@ -680,19 +672,11 @@ AutoRegisterCreator<MovementMessagePathComplete, BSTSmartPointerPathingFactoryMa
 
 // @f4 0x142554690
 namespace ns_AutoRegisterCreator_ctor_MovementMessagePathFailed {
-// Class and template names from RTTI (the two vtables this constructor stores).
-class MovementMessage
-{
-};
 
 class MovementMessagePathFailed
 {
 };
 
-template <class Derived, class Base>
-struct BSTDerivedCreator
-{
-};
 
 template <class T, int Size>
 class BSTSmartPointerPathingFactoryManager
@@ -1018,7 +1002,6 @@ Factory* AutoRegisterPathing_ctor_MovementMessagePathFailed(Factory* factory, ui
 
 // @f4 0x142554b20
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementMessageNewPath {
-class MovementMessage;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -1052,7 +1035,6 @@ IBSTCreator<MovementMessage>* AutoRegisterCreator_MovementMessageNewPath_ScalarD
 
 // @f4 0x142554b70
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementMessagePathComplete {
-class MovementMessage;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1086,7 +1068,6 @@ IBSTCreator<MovementMessage>* AutoRegisterCreator_MovementMessagePathComplete_Sc
 
 // @f4 0x142554bc0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementMessagePathFailed {
-class MovementMessage;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -1121,13 +1102,11 @@ IBSTCreator<MovementMessage>* AutoRegisterCreator_MovementMessagePathFailed_Scal
 // @f4 0x142554c10
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementMessageNewPath {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementMessage;
 
 // src: RTTI (IBSTCreator<MovementMessage>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1155,13 +1134,11 @@ void* IBSTCreator<MovementMessage>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 // @f4 0x142554c60
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementMessagePathComplete {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementMessage;
 
 // src: RTTI (IBSTCreator<MovementMessage>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1188,8 +1165,6 @@ void* IBSTCreator<MovementMessage>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 
 // @f4 0x142554cb0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementMessagePathFailed {
-class MovementMessage;
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
@@ -1230,13 +1205,11 @@ template class IBSTCreator<MovementMessage>;
 // @f4 0x142554d00
 namespace ns_AutoRegisterPathing_scalar_deleting_dtor_MovementMessageNewPath {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementMessage;
 
 // src: RTTI (IBSTCreator<MovementMessage>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1264,13 +1237,11 @@ void* IBSTCreator<MovementMessage>::AutoRegisterPathing_scalar_deleting_dtor_Mov
 // @f4 0x142554d50
 namespace ns_AutoRegisterPathing_scalar_deleting_dtor_MovementMessagePathComplete {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementMessage;
 
 // src: RTTI (IBSTCreator<MovementMessage>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1298,13 +1269,11 @@ void* IBSTCreator<MovementMessage>::AutoRegisterPathing_scalar_deleting_dtor_Mov
 // @f4 0x142554da0
 namespace ns_AutoRegisterPathing_scalar_deleting_dtor_MovementMessagePathFailed {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementMessage;
 
 // src: RTTI (IBSTCreator<MovementMessage>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1332,13 +1301,11 @@ void* IBSTCreator<MovementMessage>::AutoRegisterPathing_scalar_deleting_dtor_Mov
 // @f4 0x142554df0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementMessageNewPath {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementMessage;
 
 // src: RTTI (IBSTCreator<MovementMessage>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1365,7 +1332,6 @@ void* IBSTCreator<MovementMessage>::BSTDerivedCreator_scalar_deleting_dtor_Movem
 
 // @f4 0x142554e40
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementMessagePathComplete {
-class MovementMessage;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1399,7 +1365,6 @@ IBSTCreator<MovementMessage>* BSTDerivedCreator_MovementMessagePathComplete_Scal
 
 // @f4 0x142554e90
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementMessagePathFailed {
-class MovementMessage;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1552,7 +1517,6 @@ void* MovementMessagePathFailed_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x142555080
 namespace ns_BSTDerivedCreator_MovementMessageNewPath_MovementMessage_Create {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
@@ -1568,8 +1532,6 @@ public:
     virtual ~MovementMessage();
 };
 
-class BSPathingRequest;
-class BSPathingSolution;
 
 template<class T>
 class BSTSmartPointer {
@@ -1598,11 +1560,6 @@ public:
     BSTSmartPointer<BSPathingSolution> path;
 };
 
-template<class Base>
-class IBSTCreator {
-public:
-    virtual Base* Create() const = 0;
-};
 
 template <class Derived, class Base>
 class BSTDerivedCreator : public IBSTCreator<Base> {

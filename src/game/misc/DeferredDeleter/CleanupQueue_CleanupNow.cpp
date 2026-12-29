@@ -1,8 +1,8 @@
 #include "f4_common.h"
+#include "TESForm.h"
 typedef uint64_t vfunc_t(...);
 
 class TESDataHandler;
-class TESForm;
 void CleanupQueue_CleanupNow_BaseObjectQueuePolicy(uint64_t a1,uint64_t *a2);
 class TESDataHandler {
 public:

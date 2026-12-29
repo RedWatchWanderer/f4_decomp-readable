@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiTransform.h"
 #include <xmmintrin.h>
+#include "shared/BSShader.h"
 
 // @f4 0x1428bf180
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -190,11 +191,6 @@ extern __declspec(thread) DeviceContext *BSGraphics_pContext;
 extern ShaderLayout *BSShader_pCurrentVertexShader, *BSShader_pCurrentPixelShader;
 extern float BSGraphics_Renderer_GetShaderConstantPointer_tmp[], BSGraphics_Renderer_GetShaderConstantPointer_tmp_2[];
 extern int BSShaderManager_St_uiCameraInWaterState;
-class BSShader {
-public:
-    virtual void Destroy();
-    unsigned char shaderData[0x110];
-};
 class BSParticleShader : public BSShader {
 public:
     unsigned int uiCurrentTechniqueID;

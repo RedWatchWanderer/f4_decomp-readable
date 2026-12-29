@@ -133,17 +133,7 @@ void hkDebugCommandProcessor::print(const hkCommand& command, hkOstream& stream)
 
 // @f4 0x141769d30
 namespace ns_hkDebugLineCommand_printCommand {
-class hkVector4f {
-public:
-    float m_quad[4];
-};
 
-class hkOstream {
-public:
-    hkOstream& operator<<(const char* str);
-    hkOstream& operator<<(const hkVector4f& v);
-    hkOstream& operator<<(unsigned int val);
-};
 
 struct hkDebugCommand {
     uint64_t m_pad;

@@ -6,6 +6,10 @@
 #include "BSTArray.h"
 #include "shared/EntryManager.h"
 #include "shared/ManagedObject.h"
+#include "TESForm.h"
+#include "TESObjectREFR.h"
+#include "shared/BGSChangeFlags.h"
+#include "Actor.h"
 
 // @f4 0x140d06340
 namespace ns_BGSLoadFormData_ctor {
@@ -47,7 +51,6 @@ enum SIZE_TYPE
 };
 
 struct BSFile;
-struct TESForm;
 
 // src: PDB 1.10.155
 class BGSSaveLoadFile
@@ -201,7 +204,6 @@ TESForm* BGSLoadFormData::GetForm()
 
 // @f4 0x140d06470
 namespace ns_BGSLoadFormData_GetReference {
-class TESObjectREFR;
 
 class TESForm {
 public:
@@ -222,9 +224,6 @@ public:
     static TESForm* GetFormByNumericID(unsigned int auiFormID);
 };
 
-struct BGSChangeFlags {
-    unsigned int iFlags;
-};
 
 struct BGSSaveLoadFormInfo {
     unsigned char ucInfo;
@@ -267,7 +266,6 @@ TESObjectREFR* BGSLoadFormData::GetReference()
 
 // @f4 0x140d064c0
 namespace ns_BGSLoadFormData_GetActor {
-class Actor;
 
 class TESForm {
 public:

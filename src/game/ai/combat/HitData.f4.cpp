@@ -6,6 +6,16 @@
 #include "Actor.h"
 #include "ActorValue.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
+#include "ActorValueOwner.h"
+#include "shared/TESObjectWEAP.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/HandleManager.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
+#include "TESForm.h"
+#include "TESObjectREFR.h"
+#include "shared/BGSObjectInstanceT.h"
 
 // @f4 0x140fbf390
 namespace ns_HitData_PredictVATSCommandHealthDamage {
@@ -135,7 +145,6 @@ class BSPointerHandle : public Handle
 {
 };
 
-class Actor;
 class TESObjectREFR;
 
 class BGSEquipIndex
@@ -153,8 +162,6 @@ struct BSTTuple
     T2 second;
 };
 
-class BSTArrayHeapAllocator;
-template <class T, class Allocator> class BSTArray;
 
 namespace BGSTypedFormValuePair
 {
@@ -272,7 +279,6 @@ float HitData::PredictVATSCommandHealthDamage(const BSTSmartPointer<VATSCommand,
 
 // @f4 0x140fbf4e0
 namespace ns_HitData_PredictBaseDamage {
-class Actor;
 class TESAmmo;
 class EnchantmentItem;
 class VATSCommand;
@@ -487,14 +493,12 @@ float HitData::PredictBaseDamage(Actor *apAggressor, Actor *apTarget,
 // @f4 0x140fbf8f0
 namespace ns_HitData_CalculateStagger {
 enum STAGGER_MAGNITUDE { kNone, kSmall };
-class ActorValueOwner;
 class TESForm {
 public:
   char formData[0x2a0];
   int stagger;
 };
 class TESObjectARMO : public TESForm {};
-class TESObjectWEAP : public TESForm {};
 class TBO_InstanceData {
 public:
   virtual ~TBO_InstanceData();
@@ -523,15 +527,6 @@ public:
 template <class T> class BGSObjectInstanceT : public BGSObjectInstance {
 public:
   BGSObjectInstanceT() : BGSObjectInstance(0, 0) {}
-};
-class BGSEquipIndex {
-public:
-  unsigned index;
-  BGSEquipIndex();
-};
-class ActorValueOwner {
-public:
-  virtual ~ActorValueOwner();
 };
 class ActorBase {
 public:
@@ -640,64 +635,10 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle
 {
 };
-class HandleManager;
 class BSTSmartPointerIntrusiveRefCount;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
 
-    long m_uiRefCount;   // +0x08
-};
-
-// The low 10 bits of the count are references, the rest are handle data.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* const& apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer
@@ -708,94 +649,7 @@ public:
 
 class TBO_InstanceData;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void UnknownVirtual008();
-    virtual void UnknownVirtual010();
-    virtual void UnknownVirtual018();
-    virtual void UnknownVirtual020();
-    virtual void UnknownVirtual028();
-    virtual void UnknownVirtual030();
-    virtual void UnknownVirtual038();
-    virtual void UnknownVirtual040();
-    virtual void UnknownVirtual048();
-    virtual void UnknownVirtual050();
-    virtual void UnknownVirtual058();
-    virtual void UnknownVirtual060();
-    virtual void UnknownVirtual068();
-    virtual void UnknownVirtual070();
-    virtual void UnknownVirtual078();
-    virtual void UnknownVirtual080();
-    virtual void UnknownVirtual088();
-    virtual void UnknownVirtual090();
-    virtual void UnknownVirtual098();
-    virtual void UnknownVirtual0A0();
-    virtual void UnknownVirtual0A8();
-    virtual void UnknownVirtual0B0();
-    virtual void UnknownVirtual0B8();
-    virtual void UnknownVirtual0C0();
-    virtual void UnknownVirtual0C8();
-    virtual void UnknownVirtual0D0();
-    virtual void UnknownVirtual0D8();
-    virtual void UnknownVirtual0E0();
-    virtual void UnknownVirtual0E8();
-    virtual void UnknownVirtual0F0();
-    virtual void UnknownVirtual0F8();
-    virtual void UnknownVirtual100();
-    virtual void UnknownVirtual108();
-    virtual void UnknownVirtual110();
-    virtual void UnknownVirtual118();
-    virtual void UnknownVirtual120();
-    virtual void UnknownVirtual128();
-    virtual void UnknownVirtual130();
-    virtual void UnknownVirtual138();
-    virtual void UnknownVirtual140();
-    virtual void UnknownVirtual148();
-    virtual void UnknownVirtual150();
-    virtual void UnknownVirtual158();
-    virtual void UnknownVirtual160();
-    virtual void UnknownVirtual168();
-    virtual void UnknownVirtual170();
-    virtual void UnknownVirtual178();
-    virtual void UnknownVirtual180();
-    virtual void UnknownVirtual188();
-    virtual void UnknownVirtual190();
-    virtual void UnknownVirtual198();
-    virtual void UnknownVirtual1A0();
-    virtual void UnknownVirtual1A8();
-    virtual void UnknownVirtual1B0();
-    virtual void UnknownVirtual1B8();
-    virtual void UnknownVirtual1C0();
-    virtual void UnknownVirtual1C8();
-    virtual void UnknownVirtual1D0();
-    virtual void UnknownVirtual1D8();
-    virtual void UnknownVirtual1E0();
-    virtual void UnknownVirtual1E8();
-    virtual void UnknownVirtual1F0();
-    virtual void UnknownVirtual1F8();
-    virtual void UnknownVirtual200();
-    virtual void UnknownVirtual208();
-    virtual void UnknownVirtual210();
-    virtual void UnknownVirtual218();
-    virtual void UnknownVirtual220();
-    virtual void UnknownVirtual228();
-    virtual void UnknownVirtual230();
-    virtual void UnknownVirtual238();
-    virtual void UnknownVirtual240();
-    virtual void UnknownVirtual248();
 
-    void* pSourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t usInGameFormFlags;
-    uint8_t cFormType;
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 class Actor : public TESObjectREFR
 {
@@ -1139,8 +993,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -1304,7 +1156,6 @@ void HitData::AdjustAttackDamage() {
 // @f4 0x140fc17e0
 namespace ns_HitData_DetermineOutcome {
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
-class HandleManager;
 
 struct ActorHandleEntry {
     unsigned int flags;
@@ -1365,14 +1216,7 @@ public:
 
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorHandleManager;
 
-class TESObjectWEAP;
 
-template<class T>
-class BGSObjectInstanceT {
-public:
-    T* object;
-    void* instanceData;
-};
 
 // These fields are not yet exposed by the shared headers.
 static inline ActorValue::AVType GetValueType(const ActorValueInfo* info)

@@ -109,12 +109,6 @@ bool TESRegionPointList::Add(TESRegionPoint *apPoint, float afMaxDelta) {
 
 // @f4 0x140297510
 namespace ns_TESRegionPointList_AddBetweenPoints {
-// src: PC_PDB_2019 (layouts of the classes this function touches)
-class NiPoint2 {
-public:
-    float x;
-    float y;
-};
 
 class TESRegionPoint {
 public:
@@ -212,11 +206,6 @@ namespace ns_TESRegionPointList_Move {
 // src: PC_PDB_2019 0x1402978f0
 // Shared/Regions/TESRegionPointList.cpp
 
-struct NiPoint2
-{
-    float x;
-    float y;
-};
 
 class TESRegionPoint
 {
@@ -317,10 +306,6 @@ Point2* TESRegionPointList_Find(PointNode* list, Point2* point, float tolerance)
 
 // @f4 0x140297c10
 namespace ns_TESRegionPointList_IntersectsRect {
-class NiPoint2 {
-public:
-  float x, y;
-};
 class TESRegionPoint {
 public:
   NiPoint2 Point;

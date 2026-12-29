@@ -63,6 +63,7 @@
 #include "shared/hknpMaterialIdDiscriminant.h"
 #include "shared/hknpQueryFilterData.h"
 #include "shared/hknpShapeKeyPath.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x1403ac1f0
 namespace ns_TESObjectCELL_lambda_3917b636_operator_call {
@@ -2248,13 +2249,6 @@ void TESObjectCELL_GetDataAmbientColor(Cell* self, float* acolColor)
 
 // @f4 0x1403b01c0
 namespace ns_TESObjectCELL_GetDataDirectionalColor {
-// src: PDB 1.10.155
-struct NiColor
-{
-    float r;
-    float g;
-    float b;
-};
 
 // src: PDB 1.10.155
 struct INTERIOR_DATA
@@ -6022,28 +6016,7 @@ public:
     BSFixedString m_name;   // +0x10 (NiObjectNET)
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-template <class T>
-class BSTArrayIterator
-{
-public:
-    explicit BSTArrayIterator(T* item) : current(item) {}
-    bool operator!=(const BSTArrayIterator& other) const { return current != other.current; }
-    BSTArrayIterator& operator++() { ++current; return *this; }
-    T& operator*() const { return *current; }
-
-private:
-    T* current;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -15763,27 +15736,6 @@ public:
     virtual NiNode* IsNode();
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(&refCount);
-    }
-
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&refCount, -1) - 1) & 0x3ff) == 0)
-        {
-            DeleteThis();
-        }
-    }
-
-    volatile long refCount;
-};
 
 struct ObjectRefLoadedData
 {
@@ -19595,7 +19547,6 @@ int TESObjectCELL_lambda_2d4453cd_operator_call(Object2* apArg1, void* apArg2)
 
 // @f4 0x1403ca1d0
 namespace ns_SkipVisibleDistantFadeFunc {
-class TESObjectREFR;
 class BSFadeNode;
 
 class NiAVObject

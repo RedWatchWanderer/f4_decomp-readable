@@ -1,6 +1,7 @@
 // Functions of game/script/BGSGameScriptUtils in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
+#include "shared/FixedString.h"
 
 // @f4 0x14136f900
 namespace ns_std_Func_impl_Target_type_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_10 {
@@ -1564,10 +1565,6 @@ void init_GameScript_sNoneObjNameC()
 
 // @f4 0x142ad4ad0
 namespace ns_init_GameScript_sOnStoryActivateActorEventNameC {
-struct FixedString
-{
-    const char* text;
-};
 
 extern FixedString sOnStoryActivateActorEventNameC;
 extern void BSFixedString_ctor_char(FixedString*, const char*);

@@ -15,6 +15,10 @@
 #include "shared/ScatterGrowSlot.h"
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableCounts.h"
+#include "TESObjectREFR.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "MemoryManager.h"
+#include "shared/FixedString.h"
 
 // @f4 0x14016adf0
 namespace ns_BGSAnimationSequencer_dtor {
@@ -150,7 +154,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& aCRC, unsigned __int64 aValue, unsigned int aSeed);
 }
 
-class TESObjectREFR;
 class BGSAction;
 
 class BGSActionData
@@ -177,9 +180,6 @@ struct ActionMapEntry
     ActionMapEntry* next;
 };
 
-struct NoOpPreviousValueFunctor
-{
-};
 
 struct ActionMapKernel
 {
@@ -252,11 +252,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& aCRC, unsigned __int64 aValue, unsigned int aSeed);
 }
 
-class BSFixedString
-{
-public:
-    const void* pData;
-};
 
 class ActionOutput
 {
@@ -494,11 +489,6 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
 
 // @f4 0x14016b630
 namespace ns_BSTScatterTableBase_KillTable_ClearFunctor {
-struct MemoryManager;
-struct FixedString
-{
-    const char* text;
-};
 
 struct StoredValue
 {

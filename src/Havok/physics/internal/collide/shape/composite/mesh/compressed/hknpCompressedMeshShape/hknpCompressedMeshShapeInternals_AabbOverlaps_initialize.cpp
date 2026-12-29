@@ -1,5 +1,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hknpShapeKeyPath.h"
+#include "shared/hknpQueryFilterData.h"
 
 struct hknpCollisionQueryContext
 {
@@ -7,11 +9,6 @@ struct hknpCollisionQueryContext
     const struct hknpShapeTagCodec* m_shapeTagCodec;
 };
 
-struct hknpShapeKeyPath
-{
-    unsigned int m_key;
-    int m_numBitsUsed; // inferred key-path layout
-};
 
 struct hknpShapeQueryInfo
 {
@@ -25,7 +22,6 @@ struct hknpShapeQueryInfo
 
 struct hknpAabbQuery;
 class hknpCompressedMeshShape;
-struct hknpQueryFilterData;
 
 namespace hkcdStaticTree
 {

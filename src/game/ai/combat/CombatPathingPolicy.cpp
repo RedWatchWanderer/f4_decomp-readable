@@ -15,6 +15,8 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "shared/CombatPathingGoalPolicy.h"
+#include "shared/BSPathingLockData.h"
 
 // @f4 0x1411ec530
 namespace ns_CombatPathingPolicy_lambda_3917b636_operator_call {
@@ -153,9 +155,6 @@ struct CombatPathingRequest {
     uint8_t padDD[0x23];
 };
 
-struct CombatPathingGoalPolicy {
-    uint8_t data[8];
-};
 
 class CombatPathingGoalPolicyLocation : public CombatPathingGoalPolicy {
 public:
@@ -223,7 +222,6 @@ void CombatPathingGoalPolicyStandard_Setup_View::CombatPathingGoalPolicyStandard
 // @f4 0x1411ec800
 namespace ns_CombatPathingSearchPolicyStandard_CanCrossEdge {
 class BSNavmesh;
-class BSPathingLockData;
 class CombatPathingRequest;
 
 // The kind of record an edge's extra information entry carries.

@@ -9,6 +9,11 @@
 #include "shared/ManagedObject.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "BSPointerHandle.h"
+#include "shared/CombatBlackboardKey.h"
+#include "shared/HandleManager.h"
+#include "shared/BGSEquipIndex.h"
+#include "AITimer.h"
 
 // @f4 0x1409b4d80
 namespace ns_CombatTacticalUtilities_lambda_3917b636_operator_call {
@@ -74,12 +79,6 @@ public:
 
 class Actor;
 
-template <class T, class U>
-class BSPointerHandle
-{
-public:
-    uint32_t bits;
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
@@ -100,12 +99,6 @@ public:
 
 class CombatSuppressiveFireBehavior;
 
-template <class T>
-class CombatBlackboardKey
-{
-public:
-    int id;
-};
 
 class CombatBlackboard
 {
@@ -242,7 +235,6 @@ void CombatSuppressiveFireBehavior_ClearSuppressor(LocalCombatSuppressiveFireBeh
 
 // @f4 0x1409b4fc0
 namespace ns_CombatSuppressiveFireBehavior_CheckReady {
-class HandleManager;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -260,12 +252,6 @@ public:
     Handle m_handle;
 };
 
-// src: PC_PDB_2019 (BGSEquipIndex)
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;
-};
 
 // src: RTTI (Actor: its TESObjectREFR base is at 0)
 class Actor : public TESObjectREFR
@@ -316,14 +302,6 @@ extern float AITimer_fTimer;
 // src: reasoned name (the equip index the attack check uses)
 extern BGSEquipIndex BGSEquipIndex_INVALID;
 
-// src: PC_PDB_2019 (AITimer; 8 bytes)
-// src: reasoned name (the two times the timer keeps)
-class AITimer
-{
-public:
-    float fStartTime;           // 00
-    float fTargetTime;          // 04
-};
 
 // src: PC_PDB_2019 (CombatSharedObject; 0x10 bytes)
 // src: reasoned name (a counted object shared by combat members; the count at 08)

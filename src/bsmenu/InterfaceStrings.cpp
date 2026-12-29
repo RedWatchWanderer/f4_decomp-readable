@@ -737,10 +737,6 @@ void* InterfaceStrings_QInventoryMenu()
 
 // @f4 0x14204b5b0
 namespace ns_InterfaceStrings_QJournalSetttingsSaved {
-struct FixedString
-{
-    const char* text;
-};
 
 extern FixedString JournalSetttingsSavedStr;
 extern uint32_t S37_InterfaceStrings;
@@ -862,10 +858,6 @@ void* InterfaceStrings_QLoadingMenuNewLocation()
 
 // @f4 0x14204b7f0
 namespace ns_InterfaceStrings_QLockpickingMenu {
-struct FixedString
-{
-    const char* text;
-};
 
 extern FixedString LockpickingMenuStr;
 extern uint32_t S43_InterfaceStrings;
@@ -1407,10 +1399,6 @@ void* InterfaceStrings_QScopeMenu()
 
 // @f4 0x14204c210
 namespace ns_InterfaceStrings_QShowJournal {
-struct FixedString
-{
-    const char* text;
-};
 
 extern FixedString ShowJournalStr;
 extern uint32_t S70_InterfaceStrings;
@@ -1813,10 +1801,6 @@ void* InterfaceStrings_QVignetteMenu()
 
 // @f4 0x14204c990
 namespace ns_InterfaceStrings_QVoiceHolotape {
-struct FixedString
-{
-    const char* text;
-};
 
 extern FixedString VoiceHolotapeStr;
 extern uint32_t S90_InterfaceStrings;

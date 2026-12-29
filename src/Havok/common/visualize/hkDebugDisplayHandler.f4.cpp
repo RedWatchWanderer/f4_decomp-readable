@@ -2,28 +2,15 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x1419cf5d0
 namespace ns_hkDebugDisplayHandler_addGeometry {
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
 
-struct hkResult
-{
-    int m_enum;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    mutable hkUint32 m_memSizeAndRefCount;
-};
 
 class hkMemoryAllocator
 {
@@ -48,45 +35,8 @@ namespace hkArrayUtil
     }
 }
 
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    // (Havok declares this HK_FORCE_INLINE.)
-    __forceinline void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    // Destroys the elements and frees the buffer (unless it is not owned).
-    void _clearAndDeallocate(hkMemoryAllocator& alloc)
-    {
-        clear();
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        {
-            alloc.bufFree(m_data, getCapacity() * static_cast<int>(sizeof(T)));
-        }
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 struct hkContainerHeapAllocator;
-template<typename T, int N, typename Allocator = hkContainerHeapAllocator>
-class hkInplaceArray;
 
 struct hkContainerHeapAllocator
 {
@@ -105,46 +55,9 @@ inline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
     return hkContainerHeapAllocator_s_alloc;
 }
 
-template<typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    ~hkArray()
-    {
-        this->_clearAndDeallocate(Allocator().get(this));
-    }
-};
 
-template<typename T, int N, typename Allocator>
-class hkInplaceArray : public hkArray<T, Allocator>
-{
-public:
-    hkInplaceArray()
-    {
-        this->m_data = m_storage;
-        this->m_size = 0;
-        this->m_capacityAndFlags = N | hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-    }
 
-    void pushBackUnchecked(const T& t) { this->m_data[this->m_size++] = t; }
 
-    T m_storage[N];
-};
-
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
-
-class hkTransformf
-{
-public:
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-    hkVector4f m_translation;
-};
 
 class hkDisplayGeometry : public hkReferencedObject
 {

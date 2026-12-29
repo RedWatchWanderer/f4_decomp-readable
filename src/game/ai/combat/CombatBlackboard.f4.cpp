@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <string.h>
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x1410013b0
 namespace ns_CombatBlackboardFlag_ctor {
@@ -13,7 +14,6 @@ public:
 };
 class CombatBlackboardFlag;
 class CombatBlackboardManager { public: void AddFlag(const CombatBlackboardFlag*); };
-template<class T> class BSTSingletonImplicit { public: static T& QInstance(); };
 class ScriptContextGuard {
     unsigned int previous;
 public:

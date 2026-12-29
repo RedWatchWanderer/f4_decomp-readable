@@ -506,11 +506,6 @@ void AddVerticesForCorner(const EdgeData& arPrevEdge, const NiPoint3& arCurrentv
 
 // @f4 0x1425655f0
 namespace ns_VelocityObstacle_Utilities_DoBuildVOsFromNavmeshEdges_BSScrapArrayAllocator {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-};
 class BSPathingLocation {
 public:
   NiPoint3 Location;

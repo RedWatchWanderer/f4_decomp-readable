@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "shared/ObjectSlot.h"
+#include "shared/AllocInfo.h"
 
 // @f4 0x1422e9ad0
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ResourceLib_ctor {
@@ -1242,7 +1243,6 @@ typedef DrawTextImpl DrawText;
 class DrawTextManager;
 struct TextParams;
 struct TreeContainer;
-struct AllocInfo;
 class MemoryHeap;
 
 namespace Render
@@ -1260,10 +1260,6 @@ extern "C" void Scaleform_GFx_DrawTextManager_SetTextParams(DrawTextManager* man
 extern "C" bool Scaleform_Render_TreeContainer_Add(TreeContainer* container, void* node);
 extern "C" bool Scaleform_Render_TreeContainer_Insert(TreeContainer* container, uint64_t depth, void* node);
 
-struct AllocInfo
-{
-    uint32_t statId;
-};
 
 class MemoryHeap
 {

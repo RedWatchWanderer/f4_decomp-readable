@@ -5,54 +5,18 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include "shared/hkStringMapOperations.h"
+#include "havok_base.h"
 
 // @f4 0x141a9e570
 namespace ns_hkMonitorStreamColorTable_addColor {
 class hkMemoryAllocator { public: virtual ~hkMemoryAllocator(); };
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkArrayUtil {
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* arr, int elemSize);
-};
 
-class hkStringPtr {
-public:
-    hkStringPtr(const char* string);
-    hkStringPtr(const hkStringPtr& other);
-    ~hkStringPtr();
-    const char* m_stringAndFlag;
-};
 
-struct hkContainerHeapAllocator {};
 
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
-template <typename T, typename A>
-class hkArray : public hkArrayBase<T> {
-public:
-    void pushBack(const T& e)
-    {
-        if (m_size == (m_capacityAndFlags & 0x3fffffff))
-            hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(T));
-        new (m_data + m_size) T(e);
-        m_size++;
-    }
-};
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    uint16_t m_memSizeAndFlags;
-    uint16_t m_referenceCount;
-};
 
 struct hkMonitorStreamColorTable : public hkReferencedObject
 {
@@ -715,7 +679,6 @@ hkMonitorStreamAnalyzer::Node* hkMonitorStreamAnalyzer::makeStatisticsTreeForSin
 namespace ns_hkMonitorStreamAnalyzer_showCombinedThreadSummaryForSingleFrame {
 // src: PC_PDB_2019 0x141aa0730
 
-struct hkContainerHeapAllocator;
 
 struct hkMemoryAllocatorVTable
 {
@@ -874,54 +837,6 @@ public:
 };
 extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-struct hkResult { hkResult() {} hkResult(int e) : m_enum(e) {} int m_enum; };
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
-struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };   // hkContainerTempAllocator::s_alloc
-struct hkContainerTempAllocator { static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; } };
-template <typename T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    hkArrayBase() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
-    void clear() { m_size = 0; }
-    void _pushBack(hkMemoryAllocator& alloc, const T& t);
-    void pushBack(const T& t) {
-        if (m_size == getCapacity())
-            hkArrayUtil::_reserveMore(hkContainerHeapAllocator::get(), this, sizeof(T));
-        m_data[m_size++] = t;
-    }
-    int getSize() const { return m_size; }
-    T& operator[](int i) { return m_data[i]; }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T> {
-public:
-    hkResult reserve(int n) {
-        const int cap = this->getCapacity();
-        if (cap < n) {
-            int cc = (n < 2 * cap) ? 2 * cap : n;
-            return hkArrayUtil::_reserve(Allocator::get(), this, cc, sizeof(T));
-        }
-        return hkResult(0);
-    }
-    ~hkArray() {
-        this->m_size = 0;
-        releaseMemory();
-    }
-    void releaseMemory() {
-        if ((this->m_capacityAndFlags & hkArrayBase<T>::DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get().bufFree(this->m_data, this->getCapacity() * sizeof(T));
-        this->m_data = 0;
-        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-    }
-};
 class hkMonitorStreamAnalyzer {
 public:
     struct Node {
@@ -2226,14 +2141,6 @@ void drawStatistics(const hkMonitorStreamFrameInfo& info, int frameIndex, const 
 
 // @f4 0x141aa56f0
 namespace ns_hkArrayUtil_constructWithCopy_hkMonitorStreamColorTable_ColorPair {
-class hkStringPtr
-{
-public:
-    hkStringPtr(const hkStringPtr& value);
-
-private:
-    const char* m_string;
-};
 
 class hkMonitorStreamColorTable
 {
@@ -2291,59 +2198,11 @@ public:
 // The container heap allocator's shared instance.
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator
-{
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
-// Last-in first-out allocator for short-lived per-thread buffers.
-class hkLifoAllocator
-{
-public:
-    void* fastBlockAlloc(int numBytes)
-    {
-        void* oldCur = m_cur;
-        void* nextCur = static_cast<char*>(oldCur) + numBytes;
-        if (numBytes <= m_slabSize && nextCur <= m_end)
-        {
-            m_cur = nextCur;
-            return oldCur;
-        }
-        return allocateFromNewSlab(numBytes);
-    }
-
-    void fastBlockFree(void* p, int numBytesIn)
-    {
-        int numBytes = (numBytesIn + 15) & ~15;
-        if (numBytesIn <= m_slabSize && static_cast<char*>(p) + numBytes == m_cur && m_firstNonLifoEnd != p)
-            m_cur = p;
-        else
-            slowBlockFree(p, numBytes);
-    }
-
-    void* vtable;
-    void* m_jobQueue;
-    int m_slabSize;
-    void* m_cur;
-    void* m_end;
-    void* m_firstNonLifoEnd;
-
-protected:
-    void slowBlockFree(void* p, int numBytes);
-    void* allocateFromNewSlab(int numBytes);
-};
 
 // The thread-local memory router index.
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-    hkLifoAllocator& stack() { return m_stack; }
-
-    hkLifoAllocator m_stack;
-};
 
 // Takes room for n elements from the thread's stack allocator.
 template <class T>
@@ -2360,31 +2219,6 @@ inline void hkDeallocateStack(T* p, int n)
     hkMemoryRouter::getInstance().stack().fastBlockFree(p, (sizeof(T) * n + 127) & ~127);
 }
 
-template <class T, class Allocator>
-class hkArray
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3fffffff,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
-
-    ~hkArray()
-    {
-        m_size = 0;
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T));
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class T>
 class hkLocalArray : public hkArray<T, hkContainerHeapAllocator>
@@ -2433,46 +2267,11 @@ public:
 // The container heap allocator's shared instance.
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator
-{
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
-// Last-in first-out allocator for short-lived per-thread buffers.
-class hkLifoAllocator
-{
-public:
-    void fastBlockFree(void* p, int numBytesIn)
-    {
-        int numBytes = (numBytesIn + 15) & ~15;
-        if (numBytesIn <= m_slabSize && static_cast<char*>(p) + numBytes == m_cur && m_firstNonLifoEnd != p)
-            m_cur = p;
-        else
-            slowBlockFree(p, numBytes);
-    }
-
-    void* vtable;
-    void* m_jobQueue;
-    int m_slabSize;
-    void* m_cur;
-    void* m_end;
-    void* m_firstNonLifoEnd;
-
-protected:
-    void slowBlockFree(void* p, int numBytes);
-};
 
 // The thread-local memory router index.
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-    hkLifoAllocator& stack() { return m_stack; }
-
-    hkLifoAllocator m_stack;
-};
 
 // Returns a buffer of n elements to the thread's stack allocator.
 template <class T>
@@ -2481,29 +2280,6 @@ inline void hkDeallocateStack(T* p, int n)
     hkMemoryRouter::getInstance().stack().fastBlockFree(p, (sizeof(T) * n + 127) & ~127);
 }
 
-template <class T, class Allocator>
-class hkArray
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3fffffff,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    ~hkArray()
-    {
-        m_size = 0;
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T));
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class T>
 class hkLocalArray : public hkArray<T, hkContainerHeapAllocator>
@@ -2535,14 +2311,6 @@ hkLocalArray<hkMonitorStreamAnalyzer::Node*>::~hkLocalArray()
 namespace ns_hkMonitorStreamAnalyzerPrintByTypeInfo_dtor {
 // src: PC_PDB_2019 0x141aa6a90
 
-class hkMemoryAllocator {
-public:
-    virtual void f00();
-    virtual void f08();
-    virtual void f10();
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 extern "C" char hkContainerDebugAllocator_s_alloc[];
 
@@ -2595,11 +2363,6 @@ hkMonitorStreamAnalyzerPrintByTypeInfo::~hkMonitorStreamAnalyzerPrintByTypeInfo(
 namespace ns_hkArrayBase_hkMonitorStreamFrameInfo_expandOne {
 typedef unsigned short hkUint16;
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -2642,11 +2405,6 @@ public:
     int m_capacityAndFlags;
 };
 
-class hkStringPtr
-{
-public:
-    const char* m_stringAndFlag;
-};
 
 struct hkMonitorStreamFrameInfo
 {

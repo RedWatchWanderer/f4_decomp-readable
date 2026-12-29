@@ -7,6 +7,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141ed36e0
 namespace ns_hkbEventDrivenModifier_ctor {
@@ -77,11 +78,6 @@ int hkbEventDrivenModifier_activate(Object* apArg1)
 
 // @f4 0x141ed3780
 namespace ns_hkbEventDrivenModifier_getChildren {
-struct hkResult
-{
-    hkResult() {}
-    int m_enum;
-};
 
 class hkMemoryAllocator { public: virtual ~hkMemoryAllocator(); };
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;

@@ -4,6 +4,11 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "shared/VMRefHandle.h"
+#include "shared/TESObjectWEAP.h"
+#include "TESObjectREFR.h"
+#include "Actor.h"
+#include "BSIntrusiveRefCounted.h"
+#include "TESForm.h"
 
 // @f4 0x141450840
 namespace ns_BSScript_NativeFunction1_ctor_TESWeather {
@@ -69,12 +74,9 @@ class TESAmmo { public: enum { kTypeID = 0x2C }; };
 class TESNPC { public: enum { kTypeID = 0x2D }; };
 class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
 class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESObjectWEAP { public: enum { kTypeID = 0x2B }; };
 class TESLevItem { public: enum { kTypeID = 0x38 }; };
 class TESWeather { public: enum { kTypeID = 0x39 }; };
 class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
-class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
-class Actor { public: enum { kTypeID = 0x41 }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
 class TESEffectShader { public: enum { kTypeID = 0x57 }; };
@@ -292,9 +294,6 @@ template NativeFunction1<StaticFunctionTag, TESWeather*, unsigned int>::NativeFu
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESWeather_int {
 // src: PC_PDB_2019 0x141450d40
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -310,7 +309,6 @@ public:
     T* p;
 };
 
-class Actor;
 class ActorValueInfo;
 class BGSComponent;
 class BGSEncounterZone;
@@ -324,7 +322,6 @@ class BGSSoundDescriptorForm;
 class IngredientItem;
 class SpellItem;
 class TESFaction;
-class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;
@@ -744,9 +741,6 @@ template bool NativeFunction0<TESWeather, int>::StubHandler<int, false, NativeFu
 namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_TESWeather {
 // src: PC_PDB_2019 0x1414513d0
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T1, class T2>
 struct BSTTuple {
@@ -754,13 +748,10 @@ struct BSTTuple {
     T2 second;
 };
 
-class Actor;
 class BGSEncounterZone;
 class BGSKeyword;
 class BGSLocation;
-class TESForm;
 class TESNPC;
-class TESObjectREFR;
 class TESWeather;
 
 namespace GameScript {

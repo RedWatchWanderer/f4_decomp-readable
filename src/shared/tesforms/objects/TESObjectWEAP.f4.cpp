@@ -35,6 +35,12 @@
 #include "shared/BGSPreloadable.h"
 #include "shared/FormFactoryBase.h"
 #include "shared/SaveSource.h"
+#include "NiAVObject.h"
+#include "shared/HandleManager.h"
+#include "ENUM_FORM_ID.h"
+#include "SEX.h"
+#include "shared/SubgraphIdentifier.h"
+#include "shared/BSDataBufferHeapAllocator.h"
 
 // @f4 0x14034a9d0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -56,7 +62,6 @@ class Actor;
 class PlayerCharacter;
 class AIProcess;
 class NiNode;
-class NiAVObject;
 class TESBoundObject;
 
 class TBO_InstanceData
@@ -95,32 +100,6 @@ struct __declspec(align(16)) OBJ_REFR
     TESBoundObject* pObjectReference;   // 0x20
 };
 
-// src: PC_PDB_2019 template class NiPointer<T> (size 0x8)
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-
-    NiPointer(T* apObject = nullptr) : m_pObject(apObject)
-    {
-        if (m_pObject)
-        {
-            m_pObject->IncRefCount();
-        }
-    }
-
-    ~NiPointer()
-    {
-        if (m_pObject)
-        {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-};
 
 // src: PC_PDB_2019 class TESModel (BaseFormComponent@0, cModel@0x8, GetModel at slot 7 +0x38)
 class TESModel : public BaseFormComponent
@@ -144,13 +123,6 @@ public:
     TESModel ShellCasing;           // 0x180
 };
 
-// src: PC_PDB_2019 class NiAVObject (m_kWorld@0x70)
-class NiAVObject
-{
-public:
-    unsigned char pad_0000[0x70];   // 0x00
-    NiTransform m_kWorld;           // 0x70
-};
 
 // src: PC_PDB_2019 class NiNode
 class NiNode : public NiAVObject
@@ -619,7 +591,6 @@ class Actor;
 class AlchemyItem;
 class BGSProjectile;
 class CombatController;
-class HandleManager;
 class MagicItem;
 class TESObjectCELL;
 class TESObjectREFR;
@@ -2073,8 +2044,6 @@ namespace ns_TESObjectWEAP_lambda_8cecbd2a_operator_call {
 
 class BGSKeyword;
 class TBO_InstanceData;
-enum ENUM_FORM_ID : int;
-enum SEX : int;
 
 class BaseFormComponent
 {
@@ -2160,10 +2129,6 @@ public:
 
 extern BGSKeyword* WeaponRequiresMods_pForm;
 
-struct SubgraphIdentifier
-{
-    uint64_t uiHash;
-};
 void SubgraphIdentifier_ctor_BSSubGraphDataTypes(SubgraphIdentifier* apIdentifier);   // SubgraphIdentifier::SubgraphIdentifier
 
 namespace BSSubBehaviorUtils
@@ -2330,7 +2295,6 @@ namespace ns_BGSObjectInstanceExtra_ForEachObjectModPropertyModAndRank_lambda_e1
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class BSDataBufferHeapAllocator;
 template <int N, class Allocator> class BSTDataBuffer {
   struct Header {
     unsigned bytes : 24;

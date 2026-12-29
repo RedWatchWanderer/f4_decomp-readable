@@ -1,5 +1,6 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hkAabb16.h"
 
 struct hknpBodyId
     : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {};
@@ -22,7 +23,6 @@ struct hknpBody {
   hkUlong m_userData;
 };
 
-struct hkAabb16 { unsigned short min[4], max[4]; };
 extern bool hknpBody_s_isShapeReferenceCountingEnabled;
 class hknpBodyManager {
 public:

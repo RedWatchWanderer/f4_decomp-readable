@@ -18,6 +18,7 @@
 #include <math.h>
 #include <new.h>
 #include <string.h>
+#include "Actor.h"
 
 extern SettingT<GameSettingCollection> fCombatCoveredPathCoverSearchRadius;
 extern SettingT<GameSettingCollection> fCombatCoveredPathCoverSearchRadiusStartMin;
@@ -42,7 +43,6 @@ namespace CombatMathUtilities
 class BSNavmeshInfo;
 class BSNavmesh;
 class BSPathingCell;
-class Actor;
 struct BSFastNavmeshTriLocation;
 struct BSFastNavmeshEdgeHandle;
 class CombatPathingRequest;
@@ -173,8 +173,6 @@ public:
     TNode unknown008;
 };
 
-template <class TElement, class TArrayAllocator>
-class BSTArray;
 
 template <class TElement>
 class BSTArray<TElement, BSScrapArrayAllocator> : public BSScrapArrayAllocator, public BSTArrayBase

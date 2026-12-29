@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "shared/hkRefObj.h"
 #include "shared/hkbClipTrigger.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141de6e20
 namespace ns_finishLoadedObjecthkbSenseHandleModifierRange {
@@ -198,20 +199,6 @@ public:
     };
 };
 
-// src: Havok (hkRefPtr<T>)
-template <class T>
-class hkRefPtr
-{
-public:
-    ~hkRefPtr()
-    {
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = 0;
-    }
-
-    T* m_pntr;
-};
 
 class hkbEventPayload : public hkReferencedObject
 {

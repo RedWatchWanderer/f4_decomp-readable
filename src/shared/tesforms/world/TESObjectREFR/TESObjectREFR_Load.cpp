@@ -2,6 +2,7 @@
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include "TESObjectREFR.h"
+#include "BSExtraData.h"
 
 // Chunk identifiers this function switches on (stored as four-character codes).
 enum {
@@ -147,7 +148,6 @@ public:
 class TESObject : public TESForm {};
 class TESBoundObject : public TESObject {};
 
-class BSExtraData;
 class BaseExtraList {
 public:
   void RemoveAll(bool abDelete);

@@ -20,6 +20,13 @@
 #include "NiPoint3.h"
 #include "OBJ_REFR.h"
 #include "BSScrapArray.h"
+#include "shared/BSTArrayIterator.h"
+#include "BSReadWriteLock.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BGSObjectInstance.h"
+#include "shared/BGSObjectInstanceT.h"
+#include "shared/BSStaticStringT.h"
+#include "shared/BSTAtomicValue.h"
 
 inline void* operator new(size_t aSize)
 {
@@ -34,7 +41,6 @@ inline void operator delete(void* apPtr) throw()
 class BSCombinedTriShape;
 class BSDynamicTriShape;
 class BSFadeNode;
-class BSFixedString;
 class BSGeometry;
 class BSGeometrySegmentData;
 class BSLines;
@@ -390,31 +396,6 @@ protected:
     const T* pCurrent;
 };
 
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-    template <class TElement, class TArrayAllocator>
-    friend class BSTArray;
-
-public:
-    ~BSTArrayIterator() throw() {}
-
-    bool operator==(const BSTArrayIterator& arOther) const { return this->pCurrent == arOther.pCurrent; }
-    bool operator!=(const BSTArrayIterator& arOther) const { return this->pCurrent != arOther.pCurrent; }
-    T& operator*() const { return const_cast<T&>(*this->pCurrent); }
-    T* operator->() const { return this->pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++this->pCurrent;
-        return *this;
-    }
-
-public:
-    BSTArrayIterator(T* apItem) : BSTArrayConstIterator<T>(apItem) {}
-protected:
-
-    using BSTArrayConstIterator<T>::pCurrent;
-};
 
 template <class T, class TAllocator>
 class BSTArray : protected TAllocator, public BSTArrayBase
@@ -456,8 +437,6 @@ class BGSLoadFormBuffer;
 class BGSPreviewTransform;
 class BGSSaveFormBuffer;
 class BGSSoundTagComponent;
-class BSFixedString;
-class BSReadWriteLock;
 enum CHUNK_ID;
 enum ENUM_FORM_ID;
 struct FORM;
@@ -586,12 +565,10 @@ class BGSAnimationSequencer;
 struct BGSBehaviorRootData;
 class BGSDecalGroup;
 class BGSDialogueBranch;
-class BGSEquipIndex;
 class BGSEquipSlot;
 class BGSInventoryList;
 class BGSKeyword;
 class BGSLocation;
-class BGSObjectInstance;
 class BGSOutfit;
 class BGSScene;
 enum BIPED_OBJECT;
@@ -601,7 +578,6 @@ class BSAnimationGraphManager;
 struct BSAnimationUpdateData;
 enum BSEventNotifyControl;
 class BSFaceGenNiNode;
-class BSFixedString;
 class BShkbAnimationGraph;
 class BipedAnim;
 class DialogueResponse;
@@ -653,10 +629,7 @@ namespace MagicSystem
 {
     enum CastingSource;
 }
-template <class T0> class BGSObjectInstanceT;
-template <class T0, class T1> class BSPointerHandle;
 template <class T0> class BSScrapArray;
-template <int I0> class BSStaticStringT;
 template <class T0> class BSTEventSource;
 template <class T0, template <class> class T1> class BSTSmartPointer;
 template <class T0> struct BSTSmartPointerIntrusiveRefCount;
@@ -929,14 +902,6 @@ struct BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T0, T1<T0> > >
 };
 
 
-template <class T0>
-class BSTAtomicValue
-{
-public:
-    BSTAtomicValue(T0 aValue);
-
-    T0 Value;
-};
 
 
 class BGSDismembermentManager : public BSTSingletonSDM<BGSDismembermentManager, BSTSingletonSDMOpStaticBuffer>

@@ -23,7 +23,6 @@ private:
     const char* entry;
 };
 
-class hkbVariableValue;
 
 class BShkbAnimationGraph {
 public:

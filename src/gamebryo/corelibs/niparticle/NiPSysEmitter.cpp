@@ -3,6 +3,7 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 #include <new>
+#include "shared/NiColorA.h"
 
 // @f4 0x141c62c90
 namespace ns_NiPSysEmitter_CopyMembers {
@@ -103,10 +104,6 @@ inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 
 void NiStream_ReadLinkID(NiStream* stream);
 void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
-struct NiColorA
-{
-	float r, g, b, a;
-};
 
 struct NiPSysEmitter
 {

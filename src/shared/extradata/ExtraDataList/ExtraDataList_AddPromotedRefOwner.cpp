@@ -1,10 +1,10 @@
 #include "f4_common.h"
+#include "BSExtraData.h"
+#include "TESForm.h"
 
-class BSExtraData;
 class ExtraDataList;
 class ExtraPromotedRef;
 class MemoryManager;
-class TESForm;
 class ExtraDataList {
 public:
     ::BSExtraData * AddExtra(::BSExtraData *);

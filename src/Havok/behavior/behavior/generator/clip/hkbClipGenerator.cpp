@@ -22,6 +22,11 @@
 #include "shared/hkRefObj.h"
 #include "shared/hkaRaycastInterface.h"
 #include "shared/hkbSpatialQueryInterface.h"
+#include "shared/RefCounted.h"
+#include "shared/hkbEventBase.h"
+#include "shared/hkbVariableBindingSet.h"
+#include "hkbGeneratorOutput.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
 
 // @f4 0x1418aa030
 namespace ns_hkbClipTrigger_ctor_hkFinishLoadedObjectFlag {
@@ -969,7 +974,6 @@ class hkbContext;
 class hkbCustomIdSelector;
 class hkbDockingDriver;
 class hkbEvent;
-class hkbEventBase;
 class hkbEventInfo;
 class hkbEventPayload;
 class hkbEventProperty;
@@ -1281,12 +1285,6 @@ class hkbClipTriggerArray : public hkReferencedObject
 public:
     virtual ~hkbClipTriggerArray();   // slot 0 (+0x0)
     hkArray<hkbClipTrigger,hkContainerHeapAllocator> m_triggers;   // 0x10
-};
-class hkbEventBase
-{
-public:
-    int m_id;   // 0x0
-    hkbEventPayload* m_payload;   // 0x8
 };
 class hkbEventProperty : public hkbEventBase
 {
@@ -1703,10 +1701,8 @@ void hkbClipGenerator::processAcyclicTriggers(float beginTime, float endTime, hk
 // @f4 0x1418ad040
 namespace ns_hkbClipGenerator_processCyclicTriggersNoLoop {
 class hkbEventPayload;
-class hkbVariableBindingSet;
 class hkbGeneratorSyncInfo;
 struct hkbNodeInfo;
-class hkbGeneratorOutput;
 class hkbCharacterSetup;
 class hkbVariableInfo;
 class hkbBehaviorGraphStringData;
@@ -1732,13 +1728,6 @@ class hkbNode : public hkbBindable
     hkbNodeInfo* m_nodeInfo;
 };
 
-struct hkbGeneratorPartitionInfo
-{
-    hkUint32 m_boneMask[8];
-    hkUint32 m_partitionMask[1];
-    hkInt16 m_numBones;
-    hkInt16 m_numMaxPartitions;
-};
 
 class hkbGenerator : public hkbNode
 {
@@ -2203,43 +2192,11 @@ typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    mutable hkUint32 m_memSizeAndRefCount;
-};
 
-class hkStringPtr
-{
-public:
-    const char* m_stringAndFlag;
-};
 
-class hkBool
-{
-public:
-    char m_bool;
-};
 
-template<typename ENUM, typename STORAGE>
-class hkEnum
-{
-public:
-    STORAGE m_storage;
-};
 
-template<typename BITS, typename STORAGE>
-class hkFlags
-{
-public:
-    STORAGE m_storage;
-};
 
 template<typename T>
 class hkRefPtr
@@ -2248,21 +2205,8 @@ public:
     T* m_pntr;
 };
 
-struct hkContainerHeapAllocator;
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    T& operator[](int i) const { return m_data[i]; }
 
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-class hkbVariableBindingSet;
 class hkbNodeInfo;
 class hkbGeneratorSyncInfo;
 class hkbEventPayload;
@@ -2295,14 +2239,6 @@ public:
     hkbNodeInfo* m_nodeInfo;
 };
 
-class hkbGeneratorPartitionInfo
-{
-public:
-    hkUint32 m_boneMask[8];
-    hkUint32 m_partitionMask[1];
-    hkInt16 m_numBones;
-    hkInt16 m_numMaxPartitions;
-};
 
 class hkbGenerator : public hkbNode
 {
@@ -2318,11 +2254,6 @@ class hkaDefaultAnimationControlMapperData;
 class hkaAnimationBinding;
 class hkaAnimationControlListener;
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
 namespace hkMath
 {
@@ -2809,57 +2740,6 @@ void* getDefaultAnimation(void* a1, void* a2)
 
 // @f4 0x1418ae6c0
 namespace ns_hkArrayUtil_constructWithArray_hkbClipTrigger {
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void vfn0() {}
-    virtual void vfn1() {}
-    virtual void vfn2() {}
-
-    __forceinline void addReference() const
-    {
-        if (m_memSizeAndFlags != 0)
-        {
-            long oldValue;
-            long newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                const unsigned long value = static_cast<unsigned long>(oldValue);
-                newValue = static_cast<long>((value & 0xffff0000UL) | ((value + 1) & 0xffffUL));
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
-        }
-    }
-
-    __forceinline void removeReference()
-    {
-        if (m_memSizeAndFlags != 0)
-        {
-            long oldValue;
-            long newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                const unsigned long value = static_cast<unsigned long>(oldValue);
-                newValue = static_cast<long>((value & 0xffff0000UL) | ((value - 1) & 0xffffUL));
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((newValue & 0xffff) == 0)
-                vfn2();
-        }
-    }
-
-private:
-    union
-    {
-        struct
-        {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        mutable volatile long m_memSizeAndRefCount;
-    };
-};
 
 class hkbEventPayload : public hkReferencedObject
 {
@@ -2931,42 +2811,6 @@ void hkArrayUtil::constructWithArray<hkbClipTrigger>(
 
 // @f4 0x1418ae8e0
 namespace ns_hkArrayUtil_destruct_hkbClipTrigger {
-// src: PC_PDB_2019 0x1418ae8e0
-class hkReferencedObject
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void DeleteThis() const;
-
-	union
-	{
-		mutable volatile long m_memSizeAndRefCount;
-		struct
-		{
-			unsigned short m_refCount;
-			unsigned short m_memSize;
-		};
-	};
-
-	void removeReference() const
-	{
-		if (m_memSize == 0)
-			return;
-		for (;;)
-		{
-			long old = m_memSizeAndRefCount;
-			long value = (long)((((unsigned int)old - 1) ^ (unsigned int)old) & 0xFFFF) ^ old;
-			if (_InterlockedCompareExchange(&m_memSizeAndRefCount, value, old) == old)
-			{
-				if ((unsigned short)value == 0)
-					DeleteThis();
-				break;
-			}
-		}
-	}
-};
 
 class ClipTrigger
 {
@@ -3195,59 +3039,8 @@ public:
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkStringPtr
-{
-public:
-	void* m_ptr;
 
-	~hkStringPtr();
-};
 
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Free(void* p, int numBytes);
-};
-
-class hkReferencedObject
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void DeleteThis() const;
-
-	union
-	{
-		mutable volatile long m_memSizeAndRefCount;
-		struct
-		{
-			unsigned short m_refCount;
-			unsigned short m_memSize;
-		};
-	};
-
-	void removeReference() const
-	{
-		if (m_memSize == 0)
-			return;
-		for (;;)
-		{
-			long old = m_memSizeAndRefCount;
-			long value = (long)((((unsigned int)old - 1) ^ (unsigned int)old) & 0xFFFF) ^ old;
-			if (_InterlockedCompareExchange(&m_memSizeAndRefCount, value, old) == old)
-			{
-				if ((unsigned short)value == 0)
-					DeleteThis();
-				break;
-			}
-		}
-	}
-};
 
 namespace hkTrait
 {
@@ -3308,13 +3101,6 @@ template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 namespace ns_hkArray_hkbClipGenerator_Echo_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418aee70)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -3322,22 +3108,6 @@ struct Elem {
     uint64_t f[2];
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkbClipGenerator_Echo_hkContainerHeapAllocator_dtor
@@ -3379,16 +3149,6 @@ public:
     };
 };
 
-template <class T>
-class hkRefPtr {
-public:
-    ~hkRefPtr() {
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = 0;
-    }
-    T* m_pntr;
-};
 
 template <typename T>
 class hkArrayBase {
@@ -3440,40 +3200,6 @@ hkArray<hkbClipTrigger, hkContainerHeapAllocator>::~hkArray() {
 
 // @f4 0x1418aefd0
 namespace ns_hkRefPtr_hkaDefaultAnimationControl_dtor {
-// src: reasoned - Havok-style reference counted object (count in the low half of +8,
-// memory size in the high half; size 0 = not heap owned, never released).
-class hkReferencedObject
-{
-public:
-	virtual void v00();
-	virtual void v01();
-	virtual void v02();
-	virtual void deleteThisReferencedObject();  // 18
-
-	union
-	{
-		uint32_t memSizeAndRefCount;  // 08
-		struct
-		{
-			uint16_t referenceCount;  // 08
-			uint16_t memSize;         // 0A
-		};
-	};
-
-	void removeReference()
-	{
-		if (memSize != 0) {
-			uint32_t oldValue;
-			uint32_t newValue;
-			do {
-				oldValue = memSizeAndRefCount;
-				newValue = (((oldValue - 1) ^ oldValue) & 0xFFFF) ^ oldValue;
-			} while ((uint32_t)_InterlockedCompareExchange((long*)&memSizeAndRefCount, newValue, oldValue) != oldValue);
-			if ((uint16_t)newValue == 0)
-				deleteThisReferencedObject();
-		}
-	}
-};
 
 class hkaDefaultAnimationControl : public hkReferencedObject
 {
@@ -3801,48 +3527,6 @@ void hkbClipTriggerArray_operator_delete(GameObject* object, uint64_t index)
 
 // @f4 0x1418af930
 namespace ns_hkRefPtr_hkaDefaultAnimationControl_operator_assign {
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void calcContentStatistics();
-    virtual void getClassType();
-    virtual void deleteObj();
-
-    union {
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        long m_memSizeAndRefCount;
-    };
-
-    void addReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal + 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-        }
-    }
-
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(newVal) == 0) {
-                const_cast<hkReferencedObject*>(this)->deleteObj();
-            }
-        }
-    }
-};
 
 class Obj : public hkReferencedObject {};
 
@@ -3926,48 +3610,6 @@ void call(hkRefPtr* a, const hkRefPtr& b) {
 
 // @f4 0x1418afa60
 namespace ns_hkRefPtr_hkbClipTriggerArray_operator_assign_hkbClipGenerator_2 {
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void calcContentStatistics();
-    virtual void getClassType();
-    virtual void deleteObj();
-
-    union {
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        long m_memSizeAndRefCount;
-    };
-
-    void addReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal + 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-        }
-    }
-
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(newVal) == 0) {
-                const_cast<hkReferencedObject*>(this)->deleteObj();
-            }
-        }
-    }
-};
 
 class Obj : public hkReferencedObject {};
 
@@ -4118,32 +3760,8 @@ void* hkaAnimationSampleOnlyJob_AnimationData_scalar_deleting_dtor(void* pointer
 namespace ns_hkaAnimationBinding_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
-// Havok's allocator interface: slot 0 is the destructor, slot 2 frees a block.
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-// Each thread's allocators; heap() serves the class allocators of Havok objects.
-class hkMemoryRouter {
-public:
-    hkMemoryAllocator& heap() { return *m_heap; }
 
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-
-    char m_stackAndTemp[0x58];
-    hkMemoryAllocator* m_heap;
-
-    // s_memoryRouter: the thread-local slot that holds each thread's router
-    static unsigned long hkMemoryRouter_s_memoryRouter;
-};
-
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
 
 // The reference-counted base of Havok objects; the allocated size lives in the top half of the count word.
 class hkReferencedObject : public hkBaseObject {
@@ -4295,71 +3913,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 extern void hkbClipTriggerArray_dtor(hkReferencedObject* self);
 
@@ -4436,56 +3996,8 @@ void hkArrayBase_hkbClipGenerator_Echo_clearAndDeallocate(PooledPairArray* array
 
 // @f4 0x1418b0000
 namespace ns_hkArrayBase_hkbClipTrigger_clearAndDeallocate {
-// The base of Havok's reference-counted objects.  src: modding community (Buffout 4 PDB)
-class hkReferencedObject {
-public:
-    // Slot order: src: reasoned (deleteThisReferencedObject is slot 3)
-    virtual ~hkReferencedObject();
-    virtual void* getClassType();
-    virtual void* __first_virtual_table_function__();
-    virtual void deleteThisReferencedObject();
-
-    // Drops one reference (the count is the low 16 bits; objects with no size are static and never counted).
-    // src: reasoned
-    void removeReference()
-    {
-        if (m_memSize != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((newValue & 0xFFFF) == 0) {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    union {
-        long m_memSizeAndRefCount;
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSize;
-        };
-    };
-};
 
 
-// A counted reference to a Havok object.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkRefPtr {
-public:
-    ~hkRefPtr()
-    {
-        if (m_pntr) {
-            m_pntr->removeReference();
-        }
-        m_pntr = 0;
-    }
-
-    T* m_pntr;
-};
 
 
 // class key unknown (no RTTI)
@@ -4503,27 +4015,7 @@ struct TraitBool {
 };
 }
 
-// Havok's untyped array helpers.  src: modding community (Buffout 4 PDB)
-struct hkArrayUtil {
-    template <class T>
-    static void destruct(T* elements, int count, hkTrait::TraitBool<0> hasTrivialDestructor)
-    {
-        for (int i = count - 1; i >= 0; i--) {
-            elements[i].~T();
-        }
-    }
-};
 
-// Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
-class hkMemoryAllocator {
-public:
-    // Slot order: src: reasoned (bufFree is slot 4)
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* block, int numBytes);
-    virtual void* bufAlloc(int& numBytes);
-    virtual void bufFree(void* buffer, int numBytes);
-};
 
 // The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -4733,20 +4225,6 @@ public:
 };
 
 
-// A counted reference to a Havok object.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkRefPtr {
-public:
-    ~hkRefPtr()
-    {
-        if (m_pntr) {
-            m_pntr->removeReference();
-        }
-        m_pntr = 0;
-    }
-
-    T* m_pntr;
-};
 
 
 // class key unknown (no RTTI)
@@ -4764,27 +4242,7 @@ struct TraitBool {
 };
 }
 
-// Havok's untyped array helpers.  src: modding community (Buffout 4 PDB)
-struct hkArrayUtil {
-    template <class T>
-    static void destruct(T* elements, int count, hkTrait::TraitBool<0> hasTrivialDestructor)
-    {
-        for (int i = count - 1; i >= 0; i--) {
-            elements[i].~T();
-        }
-    }
-};
 
-// Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
-class hkMemoryAllocator {
-public:
-    // Slot order: src: reasoned (bufFree is slot 4)
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* block, int numBytes);
-    virtual void* bufAlloc(int& numBytes);
-    virtual void bufFree(void* buffer, int numBytes);
-};
 
 // The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -4864,13 +4322,6 @@ void hkArray_clearAndDeallocate_hkbClipGenerator(PhysicsArrayStorage* array) {
 
 // @f4 0x1418b05c0
 namespace ns_hkArray_hkbClipTrigger_hkContainerHeapAllocator_clearAndDeallocate {
-// Havok base class: one virtual destructor plus the dummy entry that pins the vtable layout.  // src: reasoned
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 // The packed size and reference count of a reference-counted object.  // src: PDB 1.10.155
 union hkMemSizeAndRefCount
@@ -4936,10 +4387,6 @@ struct hkbEventProperty : hkbEventBase
 {
 };
 
-struct hkBool
-{
-    char m_bool;
-};
 
 // One time-stamped event of a clip generator.  // src: PDB 1.10.155
 struct hkbClipTrigger
@@ -4961,23 +4408,6 @@ extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;  // s_alloc
 
 typedef void (*hkBufFreeFn)(hkContainerHeapAllocator* allocator, void* p, int numBytes);
 
-// Growable array header shared by all Havok arrays.  // src: PDB 1.10.155
-template <typename T>
-class hkArrayBase
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    T* m_data;               // +0x00
-    int m_size;              // +0x08
-    int m_capacityAndFlags;  // +0x0C
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-};
 
 template <typename T, typename Allocator>
 class hkArray : public hkArrayBase<T>
@@ -5051,11 +4481,6 @@ struct Src {
     uint8_t unk1a;
 };
 
-struct RefCounted {
-    uint8_t unk00[8];
-    volatile long refCount;
-    uint16_t unk0c;
-};
 
 extern "C" void hkArray_hkbClipTrigger_hkContainerHeapAllocator_pushBack(Cls* self, Src* src)
 {

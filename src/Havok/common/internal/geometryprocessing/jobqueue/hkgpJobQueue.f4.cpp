@@ -1,6 +1,7 @@
 // Functions of Havok/common/internal/geometryprocessing/jobqueue/hkgpJobQueue in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x1419ee200
 namespace ns_hkgpJobQueue_dtor {
@@ -14,14 +15,6 @@ extern "C" {
     void hkSemaphore_acquire_hkWin32Semaphore(void* semaphore);
 }
 
-class hkMemoryAllocator {
-public:
-    virtual void f00();
-    virtual void f08();
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 class hkMemoryRouter {
 public:
@@ -39,10 +32,6 @@ struct hkContainerHeapAllocator {
     }
 };
 
-class hkArrayUtil {
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
 
 template <class T>
 struct hkPodArray {

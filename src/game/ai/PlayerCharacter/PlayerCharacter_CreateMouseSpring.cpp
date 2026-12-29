@@ -25,12 +25,12 @@
 #include "BSPointerHandle.h"
 #include "BSTArray.h"
 #include "OBJ_REFR.h"
+#include "shared/HandleManager.h"
 
 // src: PC_PDB_2019 0x140eaea50 (function name, parameters and locals)
 
 class NiNode;
 class TESObjectCELL;
-class HandleManager;
 class bhkCharacterController;
 class hknpBSWorld;
 

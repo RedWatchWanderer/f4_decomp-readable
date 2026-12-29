@@ -1,10 +1,10 @@
 // Functions of Havok/behavior/behavior/utils/hkbCompiledExpressionSet in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x141a62e30
 namespace ns_hkbCompiledExpressionSet_addExpression {
-struct hkStringMapOperations;
 template <typename TMapOperations, typename TMapAllocator>
 class hkCachedHashMap
 {

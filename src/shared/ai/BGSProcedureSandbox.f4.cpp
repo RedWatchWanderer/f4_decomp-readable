@@ -18,6 +18,9 @@
 #include "shared/IAIWorldLocationHandle.h"
 #include "shared/IPackageData.h"
 #include "shared/IProcedureTreeExecState.h"
+#include "BSHandleRefObject.h"
+#include "Actor.h"
+#include "shared/ProcessLists.h"
 
 // @f4 0x1406f3170
 namespace ns_SandBoxTarget_ctor {
@@ -2915,23 +2918,6 @@ public:
     Handle kHandle;
 };
 
-// NiRefObject's reference count with the handle index above its low ten bits: the object is deleted when they reach zero.
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer
@@ -3033,7 +3019,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     return arspPointer.get() != 0;
 }
 
-class Actor;
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -3043,7 +3028,6 @@ public:
 
 extern BSPointerHandle<TESObjectREFR> BSUntypedPointerHandle_21_5_hNull; // the null reference handle
 
-class ProcessLists;
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_TESDataHandler; // the process lists
 
 // The flag at offset 0x100d of the process lists is not in the shared headers yet.

@@ -1,22 +1,10 @@
 // Functions of Havok/behavior/behavior/modifier/gethandleonbone/hkbGetHandleOnBoneModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141ede050
 namespace ns_hkbGetHandleOnBoneModifier_ctor_hkFinishLoadedObjectFlag {
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_finishing;
-};
 
-class hkStringPtr
-{
-public:
-    hkStringPtr(hkFinishLoadedObjectFlag flag);
-
-private:
-    const char* m_string;
-};
 
 class hkbNode
 {

@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x1404a70c0
 namespace ns_BGSCollisionLayer_InitItemImpl {
@@ -114,8 +115,6 @@ public:
     uint32_t uiDescriptionText;
 };
 
-struct NoOpPreviousValueFunctor {
-};
 
 struct Unknown_Entry;
 class Unknown_Map;

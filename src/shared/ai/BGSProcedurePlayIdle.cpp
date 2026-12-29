@@ -16,6 +16,10 @@
 #include "shared/IProcedure.h"
 #include "shared/ManagedObject.h"
 #include "shared/PolymorphicObject.h"
+#include "TESObjectREFR.h"
+#include "shared/BGSProcedureParamInfo.h"
+#include "BSTEventSink.h"
+#include "shared/IProcedureTreeExecState.h"
 
 // @f4 0x140012980
 namespace ns_BGSProcedurePlayIdle_lambda_3763db3e_ctor {
@@ -173,7 +177,6 @@ void BGSProcedurePlayIdle_Process(void* a0, void** a1)
 // @f4 0x140012b40
 namespace ns_BGSProcedurePlayIdle_InitSDM {
 class BGSProcedurePlayIdle; // src: RTTI
-class IProcedure;           // src: RTTI
 
 class BSFixedString // src: RTTI
 {
@@ -364,7 +367,6 @@ void BGSProcedurePlayIdleExecState_RecycleChildren()
 namespace ns_BGSProcedurePlayIdleExecState_ProcessEvent {
 // BGSProcedurePlayIdleExecState::ProcessEvent  // src: PDB 1.10.155
 
-struct TESObjectREFR;
 struct TESIdleForm;
 
 struct NiPointerTESObjectREFR {
@@ -957,11 +959,6 @@ void *ObjStub::InitializeMembers()
 namespace ns_BGSProcedurePlayIdle_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedurePlayIdle)
 
-struct BGSProcedureParamInfo
-{
-    const char* name;
-    uint32_t type;
-};
 
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -1170,7 +1167,6 @@ TESActionData::~TESActionData()
 
 // @f4 0x140013fd0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedurePlayIdle {
-class IProcedure;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1204,7 +1200,6 @@ IBSTCreator<IProcedure>* AutoRegisterCreator_BGSProcedurePlayIdle_ScalarDeleting
 
 // @f4 0x140014020
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedurePlayIdle {
-class IProcedure;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -1320,7 +1315,6 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedurePlayIdleExecState(Polymorphi
 
 // @f4 0x140014170
 namespace ns_BSTDerivedCreator_BGSProcedurePlayIdle_IProcedure_scalar_deleting_dtor {
-class IProcedure;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1418,8 +1412,6 @@ namespace ns_BGSProcedurePlayIdleExecState_scalar_deleting_dtor {
 // src: RTTI vtables ??_7BGSProcedurePlayIdleExecState@@6B@, ??_7?$BSTEventSink@UTESPickNewIdleEvent@@@@6B@, ??_7IProcedureTreeExecState@@6B@
 class BGSProcedurePlayIdleExecState { public: virtual void f() {} };
 struct TESPickNewIdleEvent {};
-template<class T> class BSTEventSink { public: virtual void g() {} };
-class IProcedureTreeExecState { public: virtual void h() {} };
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* a, void* b);
@@ -1494,7 +1486,6 @@ void ActionOutput_CopyTo(C* src, C* dst)
 
 // @f4 0x140014490
 namespace ns_BGSActionData_CopyTo {
-class TESObjectREFR;
 class BGSAction;
 class TESIdleForm;
 struct BSTSmartPointerIntrusiveRefCount;
@@ -1932,7 +1923,6 @@ unsigned char* NiAVObject_GetWorldTranslate(unsigned char* object)
 
 // @f4 0x140014730
 namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_InitialReserve {
-class BSScrapArrayAllocator {};
 void BSTArrayBase_InitialReserve(void* a, void* b, uint32_t c, uint32_t d);
 
 void BSTArray_unsigned_int_BSScrapArrayAllocator_InitialReserve(void* self, uint32_t n)

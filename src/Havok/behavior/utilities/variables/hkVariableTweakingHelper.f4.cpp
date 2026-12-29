@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141f553f0
 namespace ns_hkVariableTweakingHelper_dtor {
@@ -22,41 +24,7 @@ struct hkContainerHeapAllocator {
     }
 };
 
-class hkStringPtr {
-public:
-    ~hkStringPtr();
-    const char* m_stringAndFlag;
-};
 
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void vfn08();
-    virtual void vfn10();
-    virtual void deleteThis() const;
-
-    union {
-        long m_refCountAndSize;
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-    };
-
-    __forceinline void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long oldVal;
-            long nextVal;
-            do {
-                oldVal = m_refCountAndSize;
-                nextVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xFFFF);
-            } while (_InterlockedCompareExchange(const_cast<long*>(&m_refCountAndSize), nextVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(nextVal) == 0) {
-                deleteThis();
-            }
-        }
-    }
-};
 
 template <class T>
 struct hkPodArray {
@@ -129,19 +97,7 @@ hkVariableTweakingHelper::~hkVariableTweakingHelper() {
 
 // @f4 0x141f55bf0
 namespace ns_hkArrayUtil_constructWithCopy_hkVariableTweakingHelper_BoolVariableInfo {
-class hkStringPtr
-{
-public:
-    hkStringPtr(const hkStringPtr& value);
 
-private:
-    const char* m_string;
-};
-
-class hkBool
-{
-    char m_bool;
-};
 
 class hkVariableTweakingHelper
 {
@@ -207,19 +163,7 @@ void hkArrayUtil::constructWithCopy<hkVariableTweakingHelper::BoolVariableInfo>(
 
 // @f4 0x141f55c50
 namespace ns_hkArrayUtil_constructWithCopy_hkVariableTweakingHelper_IntVariableInfo {
-class hkStringPtr
-{
-public:
-    hkStringPtr(const hkStringPtr& value);
 
-private:
-    const char* m_string;
-};
-
-class hkBool
-{
-    char m_bool;
-};
 
 class hkVariableTweakingHelper
 {
@@ -267,19 +211,7 @@ void hkArrayUtil::constructWithCopy<hkVariableTweakingHelper::IntVariableInfo>(
 
 // @f4 0x141f55cb0
 namespace ns_hkArrayUtil_constructWithCopy_hkVariableTweakingHelper_RealVariableInfo {
-class hkStringPtr
-{
-public:
-    hkStringPtr(const hkStringPtr& value);
 
-private:
-    const char* m_string;
-};
-
-class hkBool
-{
-    char m_bool;
-};
 
 class hkVariableTweakingHelper
 {
@@ -327,19 +259,7 @@ void hkArrayUtil::constructWithCopy<hkVariableTweakingHelper::RealVariableInfo>(
 
 // @f4 0x141f55d10
 namespace ns_hkArrayUtil_constructWithCopy_hkVariableTweakingHelper {
-class hkStringPtr
-{
-public:
-    hkStringPtr(const hkStringPtr& value);
 
-private:
-    const char* m_string;
-};
-
-class hkBool
-{
-    char m_bool;
-};
 
 class hkVariableTweakingHelper
 {

@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <intrin.h>
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x141941f30
 namespace ns_hkXmlStreamParser_ctor {
@@ -27,7 +28,6 @@ private:
     int m_token;
 };
 
-struct hkStringMapOperations {};
 
 template <class Operations, class Allocator>
 class hkCachedHashMap {

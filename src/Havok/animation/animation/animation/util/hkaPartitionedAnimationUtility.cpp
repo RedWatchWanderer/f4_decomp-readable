@@ -93,14 +93,6 @@ namespace ns_hkaPartitionedAnimationUtility_setPartitionPoseToReference {
 // Havok/Animation/Animation/Animation/Util/hkaPartitionedAnimationUtility.cpp: fills the output pose with the
 // skeleton's reference pose for each listed partition, packing the partitions one after another.
 
-// src: PC_PDB_2019 (hkQsTransformf)
-class hkQsTransformf
-{
-public:
-    __m128 m_translation;   // 00
-    __m128 m_rotation;      // 10
-    __m128 m_scale;         // 20
-};
 
 // src: Havok (hkString::memCpy16)
 class hkString
@@ -117,17 +109,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 (hkArray<T, hkContainerHeapAllocator>)
-template <class T>
-class hkArray
-{
-public:
-    const T& operator[](int i) const { return m_data[i]; }
-
-    T* m_data;                 // 00
-    int m_size;                // 08
-    int m_capacityAndFlags;    // 0c
-};
 
 // src: PC_PDB_2019 (hkaSkeleton)
 class hkaSkeleton
@@ -281,30 +262,9 @@ void hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose_hkArray(void** ta
 namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose_short {
 typedef int16_t hkInt16;
 
-class hkStringPtr
-{
-public:
-    const char* m_stringAndFlag;
-};
 
-struct hkContainerHeapAllocator;
 
-template<typename T>
-class hkArrayBase
-{
-public:
-    int getSize() const { return m_size; }
-    const T& operator[](int i) const { return m_data[i]; }
 
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template<typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-};
 
 struct hkUint128
 {
@@ -333,25 +293,8 @@ namespace hkString
     }
 }
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
-class hkQuaternionf
-{
-public:
-    hkVector4f m_vec;
-};
 
-class hkQsTransformf
-{
-public:
-    hkVector4f m_translation;
-    hkQuaternionf m_rotation;
-    hkVector4f m_scale;
-};
 
 class hkaSkeleton
 {
@@ -389,30 +332,9 @@ void hkaPartitionedAnimationUtility::mapPartitionPoseToFullPose(const hkaSkeleto
 namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose_hkArray {
 typedef int16_t hkInt16;
 
-class hkStringPtr
-{
-public:
-    const char* m_stringAndFlag;
-};
 
-struct hkContainerHeapAllocator;
 
-template<typename T>
-class hkArrayBase
-{
-public:
-    int getSize() const { return m_size; }
-    const T& operator[](int i) const { return m_data[i]; }
 
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template<typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-};
 
 struct hkUint128
 {
@@ -441,25 +363,8 @@ namespace hkString
     }
 }
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
-class hkQuaternionf
-{
-public:
-    hkVector4f m_vec;
-};
 
-class hkQsTransformf
-{
-public:
-    hkVector4f m_translation;
-    hkQuaternionf m_rotation;
-    hkVector4f m_scale;
-};
 
 class hkaSkeleton
 {
@@ -604,30 +509,9 @@ void hkaPartitionedAnimationUtility::mapPartitionPoseToFullPoseWithWeights(
 namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights_hkArray_hkContainerHeapAllocator_uchar {
 typedef int16_t hkInt16;
 
-class hkStringPtr
-{
-public:
-    const char* m_stringAndFlag;
-};
 
-struct hkContainerHeapAllocator;
 
-template<typename T>
-class hkArrayBase
-{
-public:
-    int getSize() const { return m_size; }
-    const T& operator[](int i) const { return m_data[i]; }
 
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template<typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-};
 
 struct hkUint128
 {
@@ -659,25 +543,8 @@ namespace hkString
     }
 }
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
-class hkQuaternionf
-{
-public:
-    hkVector4f m_vec;
-};
 
-class hkQsTransformf
-{
-public:
-    hkVector4f m_translation;
-    hkQuaternionf m_rotation;
-    hkVector4f m_scale;
-};
 
 class hkaSkeleton
 {
@@ -898,45 +765,11 @@ namespace hkString
     int strCmp(const char* string1, const char* string2);
 }
 
-class hkStringPtr
-{
-public:
-    enum { OWNED_FLAG = 0x1 };
 
-    const char* cString() const
-    {
-        return reinterpret_cast<const char*>(reinterpret_cast<uintptr_t>(m_stringAndFlag) & ~uintptr_t(OWNED_FLAG));
-    }
 
-    operator const char*() const { return cString(); }
 
-    const char* m_stringAndFlag;
-};
-
-struct hkContainerHeapAllocator;
-
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    const T& operator[](int i) const { return m_data[i]; }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-
-    uint32_t m_memSizeAndRefCount;
-};
 
 struct hkaBone;
-struct hkQsTransformf;
 
 class hkaSkeleton : public hkReferencedObject
 {

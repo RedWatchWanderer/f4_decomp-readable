@@ -15,6 +15,10 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "shared/ItemList.h"
+#include "AIProcess.h"
+#include "shared/TESDataHandler.h"
+#include "Actor.h"
 
 // @f4 0x140c7ab00
 namespace ns_ReanimateEffect_lambda_3917b636_operator_call {
@@ -39,11 +43,6 @@ struct StatefulItem
 	volatile unsigned int m_flags0C;
 };
 
-// The list at +0x100 of the manager object.
-struct ItemList
-{
-	unsigned long long m_word00;
-};
 
 struct ItemManager
 {
@@ -328,14 +327,6 @@ int ReanimateEffect_lambda_6f7da447_operator_call(void* apArg1)
 
 // @f4 0x140c7b030
 namespace ns_ReanimateEffect_lambda_3384d8be_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -452,7 +443,6 @@ namespace ns_ReanimateEffect_Finish {
 // ReanimateEffect::Finish  // src: PC_PDB_2019 0x140c7b190
 
 struct Actor;
-struct AIProcess;
 
 // The reference-count base carried by handle objects.  // src: PDB 1.10.155
 struct NiRefObject
@@ -514,12 +504,6 @@ struct ReanimateEffect
     void Finish();
 };
 
-// The data handler singleton; only its clearing flag is read.  // src: PDB 1.10.155
-struct TESDataHandler
-{
-    char pad000[0x100D];
-    bool bClearingData;
-};
 
 extern "C"
 {
@@ -632,7 +616,6 @@ struct MemoryContextScope
     uint32_t saved;
 };
 
-class Actor;
 class MagicItem;
 class EffectItem;
 
@@ -700,7 +683,6 @@ public:
     void* Allocate(size_t size, uint32_t alignment, bool aligned) throw();
 };
 
-class Actor;
 class MagicItem;
 class EffectItem;
 

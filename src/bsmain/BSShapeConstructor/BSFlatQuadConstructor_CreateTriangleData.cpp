@@ -3,11 +3,12 @@
 #include "BSScrapArray.h"
 #include "BSTArray_inst.h"
 #include "NiPoint3.h"
+#include "shared/NiColorA.h"
+#include "shared/BSShapeConstructor.h"
 
 inline void* operator new(size_t, void* p) { return p; }
 inline void operator delete(void*, void*) {}
 
-class NiColorA;
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
@@ -26,14 +27,6 @@ public:
     }
 };
 
-class BSShapeConstructor {
-public:
-    virtual ~BSShapeConstructor();
-    virtual bool CreateTriangleData(
-        BSScrapArray<NiPoint3>& arVertexArray,
-        BSScrapArray<NiColorA>& arColorArray,
-        BSScrapArray<unsigned short>& arIndicesArray) = 0;
-};
 
 class BSFlatQuadConstructor : public BSShapeConstructor {
 public:

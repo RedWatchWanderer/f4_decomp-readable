@@ -4,15 +4,10 @@
 #include <new>
 #include <type_traits>
 #include <emmintrin.h>
+#include "shared/HttpResp.h"
 
 // @f4 0x1426dc7d0
 namespace ns_bnet_CdpAuthenticationRequest_ApplyResponse {
-// src: reasoned names from the HTTP response and token lookup.
-struct HttpResp
-{
-    int transportStatus;
-    int statusCode;
-};
 
 struct JsonObject;
 

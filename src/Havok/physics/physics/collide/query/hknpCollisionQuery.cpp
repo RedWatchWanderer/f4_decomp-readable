@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x1416582c0
 namespace ns_hknpCollisionQueryContext_ctor {
@@ -35,13 +36,6 @@ namespace ns_hknpCollisionQueryContext_initializeFromWorld {
 class hknpShapeTagCodec;
 class hknpCollisionQueryDispatcherBase;
 
-class hknpThreadSafetyCheck {
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-
-    uint8_t unk00[0x10];
-};
 
 // Holds read access to a world for its lifetime.
 class hknpReadAccess {
@@ -85,14 +79,6 @@ void hknpCollisionQueryContext::initializeFromWorld(hknpWorld* world)
 
 // @f4 0x141658360
 namespace ns_hknpWorld_getShapeTagCodec {
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-
-    unsigned char m_pad_0000[8];
-};
 
 class hknpShapeTagCodec
 {

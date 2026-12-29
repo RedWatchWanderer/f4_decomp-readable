@@ -1,6 +1,8 @@
 #include "f4_common.h"
 #define HKVOLATILE_SPECIAL_MEMBERS
 #include "hkbContext.h"
+#include "shared/hkbProjectData.h"
+#include "hkbGeneratorOutput.h"
 
 // src: PC_PDB_2019 0x1418795d0
 class hkbSymbolIdMap : public hkReferencedObject
@@ -22,11 +24,9 @@ class hkbFootIkDriver;
 class hkbHandIkDriver;
 class hkbAnimationBindingSet;
 class hkbCharacterData;
-class hkbProjectData;
 class hkbCharacterStringData;
 class hkbCharacterController;
 class hkbGeneratorSyncInfo;
-class hkbGeneratorOutput;
 class hkbVariableValueSet;
 struct hkbNodeInfo;
 

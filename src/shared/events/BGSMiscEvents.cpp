@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x1407e71d0
 namespace ns_BGSChangeLocationEvent_ctor {
@@ -155,7 +156,6 @@ Descriptor* BGSDialogueEvent_ctor(Descriptor* self, void* object, IndexSource* f
 // @f4 0x1407e7380
 namespace ns_BGSHelloEvent_ctor {
 class BGSLocation;
-class HandleManager;
 
 template <int N, int M>
 class BSUntypedPointerHandle
@@ -1215,15 +1215,8 @@ struct RefHandle {
     unsigned int iBits;
 };
 
-struct TESObjectREFR;  // src: PDB 1.10.155
 struct BGSLocation;    // src: PDB 1.10.155
 
-// Reference at offset 0x28 is the count whose low ten bits mark a valid handle.
-// src: PDB 1.10.155 TESForm
-struct TESObjectREFR {
-    unsigned char reserved[0x28];
-    unsigned int m_uiRefCount;
-};
 
 // Null handle bits shared by all typed reference handles.
 // src: PDB 1.10.155 BSUntypedPointerHandle<21, 5>::hNull

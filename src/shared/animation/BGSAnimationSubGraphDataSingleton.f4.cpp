@@ -19,6 +19,10 @@
 #include "TESForm.h"
 #include "shared/BSTArrayConstIterator.h"
 #include "shared/BSTSmallArrayHeapAllocatorCore.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
+#include "BSTSingletonSDM.h"
+#include "shared/SubgraphIdentifier.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1400301e0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -34,12 +38,6 @@ template <class T, class Allocator, unsigned int N>
 class BSTObjectArena;
 
 
-// Write-lock policy for the engine's scoped lock guard.  src: symbol map (BSAutoLockWriteLockPolicy<BSReadWriteLock>::Lock)
-template <class T>
-struct BSAutoLockWriteLockPolicy {
-    static void Lock(T& arLock) { arLock.LockForWrite(); }
-    static void Unlock(T& arLock) { arLock.UnlockWrite(); }
-};
 
 // The memory contexts the game files allocations under; their names are not known here.
 enum MEM_CONTEXT {
@@ -89,23 +87,12 @@ template <class T, unsigned int N>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * N> > {
 };
 
-// The scrap-heap block of a BSScrapArray.  src: RTTI (BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
-class BSScrapArrayAllocator {
-public:
-    void* pScrapHeap;   // guessed name
-    void* data;
-    uint32_t capacity;
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
 };
 
-template <class T> struct BSTSingletonSDMOpStaticBuffer {};
-template <class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
-template <class T, template <class> class Storage>
-struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Storage<T> > > {};
 struct BSTDefaultScatterTable;
 
 // The race-to-index map; its layout is not used here.
@@ -207,14 +194,6 @@ public:
     uint32_t previous;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 class BSAutoWriteLock {
 public:
@@ -547,14 +526,6 @@ public:
     uint32_t previous;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 class BSAutoWriteLock {
 public:
@@ -1031,10 +1002,6 @@ namespace ns_BGSAnimationSubGraphDataSingleton_RetrieveSubGraphData_BSScrapArray
 // Class, function and member names from the PDB (src: PDB 1.10.155); the lock scope after CommonLibF4 BSLock.h
 // (BSAutoReadLock); the types are private stand-ins with offset names for the ranges this function does not touch.
 
-struct BSReadWriteLock
-{
-    uint8_t unknown000[8];
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);  // BSReadWriteLock::LockForRead (src: F4SE 0.6.23 GameTypes.h)
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);  // BSReadWriteLock::UnlockRead (src: F4SE 0.6.23 GameTypes.h)
@@ -1077,7 +1044,6 @@ public:
     uint8_t unknown000[0x18];
 };
 
-struct SubgraphIdentifier;   // src: PDB 1.10.155
 
 // src: PDB 1.10.155 (type and member names)
 struct SubGraphData
@@ -1121,9 +1087,6 @@ bool BGSAnimationSubGraphDataSingleton::RetrieveSubGraphData(uint32_t raceFormID
 
 // @f4 0x140030bf0
 namespace ns_BGSAnimationSubGraphDataSingleton_RetrieveSubGraphData_SubGraphData {
-struct BSReadWriteLock {
-    uint32_t data[2];
-};
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
@@ -1167,13 +1130,6 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& arCRC, uint32_t auiData, uint32_t auiSeed);
 }
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 class BSAutoReadLock {
 public:
@@ -1323,12 +1279,6 @@ void BGSAnimationSubGraphDataSingleton::ForEachDataOfRace(uint32_t auiRaceFormID
 
 // @f4 0x140030d50
 namespace ns_BGSAnimationSubGraphDataSingleton_ForEachDataOfRace_2 {
-class BSReadWriteLock {
-public:
-    unsigned __int64 state;
-    void LockForRead();
-    void UnlockRead();
-};
 template<class T> struct BSAutoReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
     static void Unlock(T& lock) { lock.UnlockRead(); }
@@ -1754,13 +1704,7 @@ public:
     uint8_t ucUseCount;
 };
 
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer;
 
-template <class T, template <class> class Operation>
-class BSTSingletonSDM {
-    bool initialized;
-};
 
 class BGSAnimationSubGraphDataSingleton : public BSTSingletonSDM<BGSAnimationSubGraphDataSingleton, BSTSingletonSDMOpStaticBuffer> {
 public:
@@ -2021,9 +1965,6 @@ struct KeywordFormVTable {
     void (*CollectKeywords)(const IKeywordFormBase*, ActorKeywords&, bool);
 };
 
-struct SubgraphIdentifier {
-    uint64_t ulIdentifier;
-};
 struct SmallKeywordArray : BSTArray<const BGSKeyword*, BSTSmallArrayHeapAllocator<8>> {
     struct Storage {
         unsigned capacity : 31;
@@ -2306,21 +2247,9 @@ bool RaceSubGraphData_HasSubGraphData(
 
 // @f4 0x140032cc0
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_BSTObjectArenaScrapAlloc {
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-
-    const char* data;
-};
 
 class ScrapHeap;
 
-// The scrap-heap allocator of an object arena.  src: PC_PDB_2019 BSTObjectArenaScrapAllocBase
-class BSTObjectArenaScrapAllocBase {
-public:
-    ScrapHeap* pScrapHeap;
-};
 
 // src: PC_PDB_2019 BSTObjectArenaScrapAlloc
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
@@ -2542,12 +2471,6 @@ template bool BSTArray<const BGSKeyword*, BSTSmallArrayHeapAllocator<8> >::Appen
 namespace ns_BSTArray_AppendTo_BSFixedString_8_32 {
 // src: PC_PDB_2019 0x1400330c0
 
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& arSource);
-
-    void* pData;
-};
 
 struct BSTObjectArenaScrapAlloc {
     void* Allocate(unsigned int auiSize) const;
@@ -2665,12 +2588,6 @@ namespace ns_BSTArray_AppendTo_BSFixedString_BSTSmallArrayHeapAllocator_8_BSScra
 // src: PC_PDB_2019 0x1400332a0
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& arSource);
-
-    void* pData;
-};
 
 template <unsigned int N>
 class BSTSmallArrayHeapAllocator {

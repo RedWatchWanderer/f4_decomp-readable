@@ -21,6 +21,7 @@
 #include "BSTArray.h"
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x1405516e0
 namespace ns_BSTArrayInternal_SwapItems_Swap_BSPointerHandle {
@@ -2564,7 +2565,6 @@ struct ManagedObject
     virtual void Destroy(uint32_t flags);
 };
 
-struct MemoryManager;
 struct ObjectHeap;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -4819,10 +4819,6 @@ extern "C" {
     void* BSFixedString_ctor_2(void* dst, const void* src);
 }
 
-struct RefCounted {
-    void* vtbl;
-    volatile long refCount;
-};
 
 struct SetPapyrusVarFunctor {
     RefCounted* ref;

@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <intrin.h>
 #include <stdint.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141de0e80
 namespace ns_finishLoadedObjecthkpPointToPathConstraintData {
@@ -61,14 +62,6 @@ void cleanupLoadedObjecthkpPointToPathConstraintData(Object* apArg1)
 namespace ns_getVtablehkpPointToPathConstraintData {
 // src: PC_PDB_2019 0x141de0ee0
 
-// The flag a Havok object is built with when it is created from loaded data.
-class hkFinishLoadedObjectFlag
-{
-public:
-    hkFinishLoadedObjectFlag() : m_flag(0) {}
-
-    int m_flag;
-};
 
 // The constraint data base; its constructor is external.
 class hkpConstraintData
@@ -145,11 +138,6 @@ void* hkpBridgeConstraintAtom_ctor(Object* apArg1, int apArg2)
 
 // @f4 0x141de0f60
 namespace ns_hkpPointToPathConstraintData_ctor_hkFinishLoadedObjectFlag {
-class hkFinishLoadedObjectFlag
-{
-public:
-	int m_finishing;
-};
 
 class hkpConstraintData
 {

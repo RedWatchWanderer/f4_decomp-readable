@@ -17,6 +17,10 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "shared/NiTNewInterface.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "NiObjectNET.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141b984c0
 namespace ns_NiNode_CopyMembers {
@@ -222,53 +226,6 @@ class NiStream;
 class NiObjectGroup;
 class NiControllerManager;
 
-// Gamebryo's base object: its virtual slots 00-27 after CommonLibF4 NiObject.h and NiRefObject.h.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-    virtual NiTriStrips* IsTriStrips();
-    virtual BSTriShape* IsTriShape();
-    virtual BSDynamicTriShape* IsDynamicTriShape();
-    virtual BSSegmentedTriShape* IsSegmentedTriShape();
-    virtual BSSubIndexTriShape* IsSubIndexTriShape();
-    virtual NiGeometry* IsNiGeometry();
-    virtual NiTriBasedGeom* IsNiTriBasedGeom();
-    virtual NiTriShape* IsNiTriShape();
-    virtual NiParticles* IsParticlesGeom();
-    virtual NiParticleSystem* IsParticleSystem();
-    virtual BSLines* IsLinesGeom();
-    virtual NiLight* IsLight();
-    virtual bhkNiCollisionObject* IsBhkNiCollisionObject();
-    virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();
-    virtual bhkRigidBody* IsBhkRigidBody() const;
-    virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();
-    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
-    virtual NiObject* CreateClone(NiCloningProcess& cloneData);
-    virtual void LoadBinary(NiStream& stream);
-    virtual void LinkObject(NiStream& stream);
-    virtual bool RegisterStreamables(NiStream& stream);
-    virtual void SaveBinary(NiStream& stream);
-    virtual bool IsEqual(NiObject* object);
-    virtual void ProcessClone(NiCloningProcess& cloning);
-    virtual void PostLinkObject(NiStream& stream);
-    virtual bool StreamCanSkip();
-    virtual const NiRTTI* GetStreamableRTTI() const;
-    virtual uint32_t GetBlockAllocationSize() const;
-    virtual NiObjectGroup* GetGroup() const;
-    virtual void SetGroup(NiObjectGroup* group);
-    virtual NiControllerManager* IsNiControllerManager();
-
-    uint32_t refCount;   // 008
-};
 
 // src: CommonLibF4 NiStream.h (BSStreamHeader)
 struct BSStreamHeader
@@ -288,7 +245,6 @@ public:
     BSStreamHeader bsStreamHeader;   // 008
 };
 
-template <class T> class NiPointer;
 
 // src: CommonLibF4 NiTArray.h (the node's array of children)
 template <class T>
@@ -300,12 +256,6 @@ public:
     unsigned char unknown000[0x18];
 };
 
-// src: RTTI (NiObjectNET; NiObject first)
-class NiObjectNET : public NiObject
-{
-public:
-    unsigned char unknown010[0x18];
-};
 
 // src: RTTI (NiAVObject; NiObjectNET first); its own slots 28-39 are named by their offset
 class NiAVObject : public NiObjectNET
@@ -525,65 +475,8 @@ class bhkNPCollisionObject;
 class NiCloningProcess;
 class NiStream;
 
-// Gamebryo's base object: its virtual slots 00-1F after CommonLibF4 NiObject.h and NiRefObject.h.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-    virtual NiTriStrips* IsTriStrips();
-    virtual BSTriShape* IsTriShape();
-    virtual BSDynamicTriShape* IsDynamicTriShape();
-    virtual BSSegmentedTriShape* IsSegmentedTriShape();
-    virtual BSSubIndexTriShape* IsSubIndexTriShape();
-    virtual NiGeometry* IsNiGeometry();
-    virtual NiTriBasedGeom* IsNiTriBasedGeom();
-    virtual NiTriShape* IsNiTriShape();
-    virtual NiParticles* IsParticlesGeom();
-    virtual NiParticleSystem* IsParticleSystem();
-    virtual BSLines* IsLinesGeom();
-    virtual NiLight* IsLight();
-    virtual bhkNiCollisionObject* IsBhkNiCollisionObject();
-    virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();
-    virtual bhkRigidBody* IsBhkRigidBody() const;
-    virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();
-    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
-    virtual NiObject* CreateClone(NiCloningProcess& cloneData);
-    virtual void LoadBinary(NiStream& stream);
-    virtual void LinkObject(NiStream& stream);
-    virtual bool RegisterStreamables(NiStream& stream);
-    virtual void SaveBinary(NiStream& stream);
-    virtual bool IsEqual(NiObject* object);
 
-    unsigned char unknown008[0x8];
-};
 
-// Gamebryo's binary stream (layout after CommonLibF4 NiBinaryStream.h).
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual size_t DoWrite(const void* buffer, size_t bytes);   // src: CommonLibF4 NiBinaryStream.h, slot 06
-
-    // Writes the bytes and advances the stream's position by what was written.
-    void Write(const void* buffer, size_t bytes) { absoluteCurrentPos += DoWrite(buffer, bytes); }
-
-    size_t absoluteCurrentPos;   // src: CommonLibF4 NiBinaryStream.h
-};
-
-class BSFixedString;
 
 // Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
@@ -729,7 +622,7 @@ bool Node::NiNode_IsEqual(Node* other){if(!NiAVObject_IsEqual(other))return fals
 // @f4 0x141b98920
 namespace ns_NiNode_ctor {
 // src: RTTI NiNode/NiTObjectArray<NiPointer<NiAVObject>>; FNV capacity-array constructor reference.
-class NiAVObject;template<class T>class NiPointer{public:T* value;};void* NiTNewInterface_NiPointer_NiAVObject_Allocate(unsigned);
+void* NiTNewInterface_NiPointer_NiAVObject_Allocate(unsigned);
 template<class T>class NiTNewInterface{public:static T* Allocate(unsigned count){return (T*)NiTNewInterface_NiPointer_NiAVObject_Allocate(count);}};
 template<class T,class Allocator>class NiTArray{public:virtual ~NiTArray();T* data;unsigned short capacity,size,occupied,growth;NiTArray(unsigned cap,unsigned grow){capacity=(unsigned short)cap;growth=(unsigned short)grow;size=0;occupied=0;if(capacity)data=Allocator::Allocate(capacity);else data=0;}};
 template<class T>class NiTObjectArray:public NiTArray<T,NiTNewInterface<T>>{public:NiTObjectArray(unsigned cap,unsigned grow):NiTArray<T,NiTNewInterface<T>>(cap,grow){}virtual ~NiTObjectArray();};
@@ -994,27 +887,6 @@ uint64_t NiNode_DetachChildAt(uint64_t arg1, uint64_t arg2)
 // @f4 0x141b98df0
 namespace ns_NiNode_DetachAllChildren {
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* pObject) {
-        T* pOld = m_pObject;
-        if (pOld != pObject) {
-            if (pObject) {
-                pObject->IncRefCount();
-            }
-            m_pObject = pObject;
-            if (pOld) {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T, class TAlloc>
 class NiTArray {
@@ -1169,54 +1041,6 @@ struct NiAVObject {
     }
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-
-    inline NiPointer(T* pObject = 0) : m_pObject(pObject) {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-    inline NiPointer(const NiPointer& ptr) : m_pObject(ptr.m_pObject) {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-    inline ~NiPointer() {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-    inline NiPointer& operator=(const NiPointer& ptr) {
-        if (m_pObject != ptr.m_pObject) {
-            T* pOld = m_pObject;
-            if (ptr.m_pObject) {
-                ptr.m_pObject->IncRefCount();
-            }
-            m_pObject = ptr.m_pObject;
-            if (pOld) {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-    inline NiPointer& operator=(T* pObject) {
-        if (m_pObject != pObject) {
-            T* pOld = m_pObject;
-            if (pObject) {
-                pObject->IncRefCount();
-            }
-            m_pObject = pObject;
-            if (pOld) {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-    inline operator T*() const { return m_pObject; }
-};
 
 void NiTArray_SetSize_NiAVObject_NiTNewInterface(void*, unsigned int);
 void NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt(void*, unsigned int, void*);
@@ -2115,7 +1939,6 @@ class NiTimeController;
 class NiObjectNET;
 class NiStream;
 class NiCloningProcess;
-class BSFixedString;
 struct NiRTTI;
 
 class NiUpdateData
@@ -2580,15 +2403,6 @@ bool SceneNode::NiNode_SameTopology(const SceneNode* other) const
 namespace ns_NiNode_SetSelectiveUpdateFlags {
 class NiTimeController;
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (class name)
 template <class T, class OWNER>
@@ -2679,8 +2493,6 @@ protected:
     bool HasTransformController() const;
 };
 
-template <class T>
-class NiTNewInterface;
 
 // src: PC_PDB_2019 (class and member names)
 template <class T, class TAlloc>
@@ -2994,15 +2806,10 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return MemoryManager_Instance_cbuffer;
 }
 
-class NiAVObject;
 
 // src: RTTI
-template <class T>
-class NiPointer;
 
 // src: RTTI
-template <class T>
-class NiTNewInterface;
 
 // src: RTTI
 template <class T, class Allocator>
@@ -3082,93 +2889,9 @@ unsigned int StringArray::NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointe
 
 // @f4 0x141b9a120
 namespace ns_NiTArray_AddFirstEmpty_NiAVObject {
-// The base of Gamebryo's reference-counted objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
 
-    long refCount;
-};
 
-// src: RTTI (class key)
-class NiAVObject : public NiRefObject {
-};
-
-// A counted reference to a NiRefObject.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* p = 0) : object(p)
-    {
-        if (object) {
-            object->IncRefCount();
-        }
-    }
-    NiPointer(const NiPointer& other) : object(other.object)
-    {
-        if (object) {
-            object->IncRefCount();
-        }
-    }
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-    bool operator==(const NiPointer& other) const { return object == other.object; }
-    bool operator!=(const NiPointer& other) const { return object != other.object; }
-
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* old = object;
-        T* newObject = other.object;
-        if (old != newObject) {
-            if (newObject) {
-                newObject->IncRefCount();
-            }
-            object = newObject;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-    NiPointer& operator=(T* other)
-    {
-        T* old = object;
-        if (old != other) {
-            if (other) {
-                other->IncRefCount();
-            }
-            object = other;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* object;
-};
-
-// Gamebryo's array allocator that uses new and delete.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiTNewInterface {
-public:
-    static T* Allocate(unsigned int count);
-    static void Deallocate(T* block);
-};
 
 // Gamebryo's growable array.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4 NiTArray)
 template <class T, class Allocator>
@@ -3247,8 +2970,6 @@ uint32_t Flags::NiAVObject_GetSelectiveUpdateTransformsOverride() const
 
 // @f4 0x141b9a220
 namespace ns_NiTArray_InsertAt {
-class NiAVObject : public NiRefObject {
-};
 
 template <class T>
 class NiPointer {
@@ -3261,7 +2982,6 @@ public:
     T* m_pObject;
 };
 
-template <class T> class NiTNewInterface;
 
 template <class T, class TAlloc>
 class NiTArray {
@@ -3449,18 +3169,7 @@ NiPointer NiTArrayAV::NiTArray_RemoveAt_NiAVObject_NiTNewInterface(uint32_t inde
 
 // @f4 0x141b9a460
 namespace ns_NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long DecRefCount() { long c = _InterlockedDecrement(&m_uiRefCount); if (c == 0) DeleteThis(); return c; }
-    volatile long m_uiRefCount;  // 08
-};
 
-class NiAVObject : public NiRefObject
-{
-};
 
 template <class T> class NiPointer
 {
@@ -3491,7 +3200,6 @@ extern "C" {
     int atexit_atonexit(void (*)());
 }
 
-template <class Element> class NiTNewInterface;
 template <class Element, class Allocator> class NiTArray;
 
 template <>

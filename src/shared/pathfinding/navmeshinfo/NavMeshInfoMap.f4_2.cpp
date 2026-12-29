@@ -9,6 +9,7 @@
 #include "shared/BGSNavmeshableObject.h"
 #include "shared/BGSOpenCloseForm.h"
 #include "shared/TESMagicTargetForm.h"
+#include "shared/NavMeshInfo.h"
 
 // @f4 0x14074d9b0
 namespace ns_NavMeshInfoMap_ctor {
@@ -196,7 +197,6 @@ extern bool BSTArrayBase_InitialReserve(BSTArrayBase* self, void* functor, unsig
 extern void BSNavmeshInfo_FixupNumericIDs(void* info, class BSPathingNumericIDVisitor& visitor);
 extern void BSCRC32_GenerateCRC_2(unsigned& crc, unsigned data, unsigned init);
 extern void BSCRC32_GenerateCRC_uint64(unsigned& crc, unsigned __int64 data, unsigned init);
-class NavMeshInfo;
 extern bool BSTScatterTableKernel_SetAt_NavMeshInfo_NoOpPreviousValueFunctor(void* self, void* table, unsigned hash, unsigned const& key, NavMeshInfo* const& value, void* handler);
 extern void BSTScatterTableBase_Rehash_NavMeshInfo(void* self);
 extern bool BSTScatterTableKernel_SetAt_uint64_BSTArray_BSNavmeshInfo_NoOpPreviousValueFunctor(void* self, void* table, unsigned hash, unsigned __int64 const& key, void* const& value, void* handler);

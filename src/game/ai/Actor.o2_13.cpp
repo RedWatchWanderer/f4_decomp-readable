@@ -1,6 +1,7 @@
 // Functions of game/ai/Actor in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "AIProcess.h"
 
 // @f4 0x140dbb280
 namespace ns_Actor_UpdateSceneGraph {
@@ -37,7 +38,6 @@ public:
     void Update(NiUpdateData& arData) throw();
 };
 
-class AIProcess;
 
 // Main::MenuRootCamera  src: PC_PDB_2019
 NiCamera* Main_WorldRootCamera() throw();

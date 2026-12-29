@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include <string.h>
 #include <intrin.h>
+#include "SEX.h"
 
 // @f4 0x1405aef10
 namespace ns_TESNPC_ClearData {
@@ -567,11 +568,6 @@ public:
     }
 };
 
-// The sex of a character.  src: PC_PDB_2019 SEX
-enum SEX {
-    SEX_MALE = 0,
-    SEX_FEMALE = 1
-};
 
 // Whether a head part type allows only one part per character.  src: PC_PDB_2019
 bool IsSelectedValue(int aiValue);

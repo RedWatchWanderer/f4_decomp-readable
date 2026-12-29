@@ -11,6 +11,14 @@
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/ScatterEntry.h"
+#include "TESObjectREFR.h"
+#include "TESForm.h"
+#include "Actor.h"
+#include "shared/BGSPackageDataList.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTSetKeyValuePolicy.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x1407f23a0
 namespace ns_BGSStoryManagerQuestFinder_lambda_3917b636_operator_call {
@@ -48,7 +56,6 @@ bool BGSStoryManagerQuestFinder_lambda_4b841932_operator_call(void* context, Man
 
 // @f4 0x1407f2440
 namespace ns_BGSStoryManagerQuestFinder_VisitBranchNode {
-class TESObjectREFR;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -288,13 +295,9 @@ extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 class ScrapHeap;
-class TESObjectREFR;
-class TESForm;
 class TESQuest;
-class Actor;
 class BGSStoryEvent;
 class PeriodicUpdateTimer;
-class BGSPackageDataList;
 class BGSStoryManagerBranchNode;
 
 namespace BGSMod {
@@ -387,17 +390,6 @@ public:
     void* pHead;
 };
 
-// The base of every form.  src: PC_PDB_2019 TESForm
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    void* pSourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 // A form in the story manager tree.  src: PC_PDB_2019 BGSStoryManagerTreeForm
 class BGSStoryManagerTreeForm : public TESForm {
@@ -578,11 +570,7 @@ class BGSStoryEvent;
 class TESQuest;
 template <class T> class BSScrapArray;
 
-struct BSTScatterTableDefaultKVStorage;
-struct BSTSetKeyValuePolicy;
 template <class Key> struct BSTScatterTableDefaultHashPolicy;
-template <class Key, class Value, class Storage> struct BSTScatterTableEntry;
-template <class Entry> struct BSTScatterTableHeapAllocator;
 template <class Key, class Value, class Storage, class Hash, class Allocator, unsigned int Minimum>
 struct BSTScatterTableTraits {
     typedef Key KeyType;

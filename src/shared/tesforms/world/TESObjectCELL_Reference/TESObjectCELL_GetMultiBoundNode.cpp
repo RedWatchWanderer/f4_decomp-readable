@@ -13,6 +13,7 @@
 #include "TESObjectREFR.h"
 // BSPointerHandle is a private stand-in (flag-only shared header): the PDB copy constructor makes the handle non-trivial, so it passes by reference to a copy
 #include <intrin.h>
+#include "shared/BSIntToType.h"
 
 class TESObjectREFR;
 class BSMultiBoundNode;
@@ -136,10 +137,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& aiCRC, unsigned int auiData, unsigned int aInitialValue);
 }
 
-template <int TypeValue>
-struct BSIntToType
-{
-};
 
 namespace BSCRC32
 {

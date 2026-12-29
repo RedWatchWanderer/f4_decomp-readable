@@ -9,6 +9,10 @@
 #include "TESObjectREFR.h"
 #include <stdint.h>
 #include "shared/BSIMusicType.h"
+#include "Actor.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "shared/CombatTarget.h"
 
 // @f4 0x1410855d0
 namespace ns_CombatManager_CheckExplosionAttack {
@@ -26,7 +30,6 @@ public:
     float z;
 };
 
-class Actor;
 
 extern const float fDangerousProjectileExplosionRadius_uValue_str;   // 30.0f, the smallest damage radius worth reacting to
 
@@ -174,10 +177,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 template <class T>
 class NiPointer {
@@ -217,7 +216,6 @@ public:
     T* m_pObject;
 };
 
-class HandleManager;
 
 // Turns handles into objects.  src: PC_PDB_2019 BSPointerHandleManagerInterface<Actor,HandleManager>
 template <class T, class Manager>
@@ -241,7 +239,6 @@ struct CombatMember
 };
 
 class CombatGroup;
-class CombatTarget;
 
 // The lambda of this function, written out as the closure the compiler generates (its captures), because the checker binds only placeholders.
 struct PlayerCombatStrengthCapture
@@ -425,7 +422,6 @@ bool CombatManager::ShouldPlayCombatMusic() const
 namespace ns_CombatManager_Revert {
 extern const float real_ff7fffff;   // -FLT_MAX (unset time stamp)
 
-class BSIMusicType;
 
 class BGSMusicType {
 public:

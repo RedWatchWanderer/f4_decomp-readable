@@ -7,6 +7,10 @@
 #include "NiPoint3.h"
 #include "shared/InstancePool.h"
 #include "shared/PoolState.h"
+#include "shared/NiBinaryStream.h"
+#include "BSFixedString.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x141cd84e0
 namespace ns_BSMultiBoundNode_CopyMembers {
@@ -203,26 +207,7 @@ class bhkNPCollisionObject;
 class NiCloningProcess;
 class NiStream;
 
-// Gamebryo's base object: its virtual slots 00-1F after CommonLibF4 NiObject.h and NiRefObject.h.
-// Gamebryo's binary stream (layout after CommonLibF4 NiBinaryStream.h).
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual size_t DoWrite(const void* buffer, size_t bytes);   // src: CommonLibF4 NiBinaryStream.h, slot 06
 
-    // Writes the bytes and advances the stream's position by what was written.
-    void Write(const void* buffer, size_t bytes) { absoluteCurrentPos += DoWrite(buffer, bytes); }
-
-    size_t absoluteCurrentPos;   // src: CommonLibF4 NiBinaryStream.h
-};
-
-class BSFixedString;
 
 // Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
@@ -554,13 +539,6 @@ public:
     virtual void Slot45();
     virtual bool GetNiBound(NiBound*);
 };
-template<class T> class NiPointer
-{
-public:
-    T* ptr;
-    T* operator->() const { return ptr; }
-    operator T*() const { return ptr; }
-};
 class BSMultiBound
 {
 public:
@@ -642,64 +620,6 @@ namespace ns_BSMultiBoundNode_UpdateUpwardPass {
 
 class NiUpdateData;
 
-// Private stand-ins until include/ has the types; slots and names after CommonLibF4 NiAVObject.h and NiNode.h,
-// slots no allowed source names by their vtable offset.
-class NiAVObject
-{
-public:
-    virtual ~NiAVObject();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0A0();
-    virtual void unknown0A8();
-    virtual void unknown0B0();
-    virtual void unknown0B8();
-    virtual void unknown0C0();
-    virtual void unknown0C8();
-    virtual void unknown0D0();
-    virtual void unknown0D8();
-    virtual void unknown0E0();
-    virtual void unknown0E8();
-    virtual void unknown0F0();
-    virtual void unknown0F8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150();
-    virtual void unknown158();
-    virtual void unknown160();
-    virtual void unknown168();
-    virtual void unknown170();
-    virtual void unknown178();
-    virtual void unknown180();
-    virtual void unknown188();
-    virtual void unknown190();
-    virtual void UpdateWorldBound();   // src: CommonLibF4 NiAVObject.h, slot 0x33
-};
 
 // src: RTTI (NiNode)
 class NiNode : public NiAVObject
@@ -763,7 +683,6 @@ public:
 class NiNode : public NiAVObject { unsigned char childState[0x20]; };
 class BSNiNode : public NiNode {};
 class BSMultiBound;
-template<class T> class NiPointer { T* ptr; };
 class BSCullingProcess { public: enum BSCPCullingType : int; };
 
 class BSMultiBoundNode : public BSNiNode

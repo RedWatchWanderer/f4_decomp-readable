@@ -6,6 +6,7 @@
 #include <xmmintrin.h>
 #include <locale.h>
 #include "shared/hkObj.h"
+#include "havok_base.h"
 
 // @f4 0x1416ddf70
 namespace ns_hkError_messageReport {
@@ -108,39 +109,8 @@ void hkError_messageError(unsigned int auiArg0, unsigned __int64 auiArg1, unsign
 namespace ns_hkErrStream_ctor {
 class hkClass;
 
-// src: Havok 2014.1.0 SDK (Common/Base/Object/hkBaseObject.h)
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject();
-    virtual void __first_virtual_table_function__();
-};
 
-// src: Havok 2014.1.0 SDK (Common/Base/Object/hkReferencedObject.h and .inl)
-class hkReferencedObject : public hkBaseObject {
-public:
-    virtual const hkClass* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
 
-    void removeReference() const {
-        if ((memSizeAndRefCount >> 16 & 0xFFFF) != 0) {
-            uint32_t oldVal;
-            uint32_t newVal;
-            do {
-                oldVal = memSizeAndRefCount;
-                newVal = (oldVal & 0xFFFF0000) | (((oldVal & 0xFFFF) - 1) & 0xFFFF);
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(const_cast<uint32_t*>(&memSizeAndRefCount)), newVal, oldVal) != oldVal);
-            if ((newVal & 0xFFFF) == 0) {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    uint32_t memSizeAndRefCount;
-};
-
-// src: Havok 2014.1.0 SDK (Common/Base/System/Io/Writer/hkStreamWriter.h)
-class hkStreamWriter : public hkReferencedObject {
-};
 
 // Stand-in for the error stream: a ref-counted object whose writer sits at offset 0x10.
 // src: Havok 2014.1.0 SDK (Common/Base/System/Error/hkError.h, hkErrStream; Common/Base/System/Io/OStream/hkOStream.h, hkOstream)
@@ -154,13 +124,6 @@ struct hkErrStream {
 extern char hkErrStream_vftable;
 
 hkErrStream* hkOstream_ctor_hkStreamWriter(hkErrStream* stream, int flag);
-// A boolean wrapped in a class so that its size is fixed.  src: Havok 2014.1.0 SDK
-class hkBool {
-public:
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-
-    char m_bool;
-};
 
 hkStreamWriter* hkBufferedStreamWriter_ctor(void* memory, void* buf, int bufSize, hkBool isString);
 
@@ -291,71 +254,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
 void hkErrStream_operator_delete(void* p, hk_size_t nbytes)
@@ -395,36 +300,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x1416de3c0
 namespace ns_hkRefPtr_hkStreamWriter_setAndDontIncrementRefCount {
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void calcContentStatistics();
-    virtual void getClassType();
-    virtual void deleteObj();
-
-    union {
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        long m_memSizeAndRefCount;
-    };
-
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(newVal) == 0) {
-                const_cast<hkReferencedObject*>(this)->deleteObj();
-            }
-        }
-    }
-};
 
 struct Obj : public hkReferencedObject {};
 

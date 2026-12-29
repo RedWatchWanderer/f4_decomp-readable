@@ -202,65 +202,11 @@ hkBool hkPlaneEquationUtil::isNextIntersectionPoint(
 
 // @f4 0x141892cd0
 namespace ns_hkPlaneEquationUtil_calculateIntersectionLine {
-class hkVector4fComparison {
-public:
-    __m128 m_mask;
-};
 
-class hkSimdFloat32 {
-public:
-    hkVector4fComparison greaterZero() const
-    {
-        hkVector4fComparison c;
-        c.m_mask = _mm_cmpgt_ps(m_real, _mm_setzero_ps());
-        return c;
-    }
 
-    __m128 m_real;
-};
 
-class hkVector4f {
-public:
-    void setCross(const hkVector4f& v1, const hkVector4f& v2)
-    {
-        const __m128 cross0 = _mm_mul_ps(v1.m_quad, _mm_shuffle_ps(v2.m_quad, v2.m_quad, _MM_SHUFFLE(3, 0, 2, 1)));
-        const __m128 cross1 = _mm_mul_ps(v2.m_quad, _mm_shuffle_ps(v1.m_quad, v1.m_quad, _MM_SHUFFLE(3, 0, 2, 1)));
-        const __m128 diff = _mm_sub_ps(cross0, cross1);
-        m_quad = _mm_shuffle_ps(diff, diff, _MM_SHUFFLE(3, 0, 2, 1));
-    }
 
-    hkSimdFloat32 dot3(const hkVector4f& a) const
-    {
-        const __m128 x2 = _mm_mul_ps(m_quad, a.m_quad);
-        hkSimdFloat32 r;
-        r.m_real = _mm_add_ps(_mm_add_ps(_mm_shuffle_ps(x2, x2, _MM_SHUFFLE(0, 0, 0, 0)), _mm_shuffle_ps(x2, x2, _MM_SHUFFLE(1, 1, 1, 1))), _mm_shuffle_ps(x2, x2, _MM_SHUFFLE(2, 2, 2, 2)));
-        return r;
-    }
 
-    void setFlipSign(const hkVector4f& v, const hkVector4fComparison& mask)
-    {
-        const __m128i maskS = _mm_slli_epi32(_mm_srli_epi32(_mm_castps_si128(mask.m_mask), 31), 31);
-        m_quad = _mm_xor_ps(v.m_quad, _mm_castsi128_ps(maskS));
-    }
-
-    __m128 m_quad;
-};
-
-struct hkContainerHeapAllocator;
-
-template <typename T>
-class hkArrayBase {
-public:
-    const T& operator[](int i) const { return m_data[i]; }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T> {
-};
 
 class hkPlaneEquationUtil {
 public:
@@ -590,12 +536,8 @@ namespace ns_hkArrayBase_hkPlaneEquationUtil_IntersectionPoint_pushBack {
 // addr: 0x1418a6030
 // src: reasoned from the exported symbol name and instruction flow
 
-class hkMemoryAllocator;
 
 struct hkArrayUtilBase {};
-struct hkArrayUtil : hkArrayUtilBase {
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int elemSize);
-};
 
 struct Entry
 {
@@ -631,12 +573,8 @@ namespace ns_hkArrayBase_hkPlaneEquationUtil_VisitedEdge_pushBack {
 // addr: 0x1418a6030
 // src: reasoned from the exported symbol name and instruction flow
 
-class hkMemoryAllocator;
 
 struct hkArrayUtilBase {};
-struct hkArrayUtil : hkArrayUtilBase {
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int elemSize);
-};
 
 struct Entry
 {

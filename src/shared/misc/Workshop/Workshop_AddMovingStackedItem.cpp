@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <xmmintrin.h>
+#include "TESObjectREFR.h"
 extern __declspec(align(16)) const float DirectX_g_XMIdentityR3[4];
 extern const __m128 DirectX_g_XMOne;
 extern const __m128 DirectX_g_XMMask3;
@@ -149,7 +150,6 @@ static __forceinline void MakeZRotation(NiMatrix3 &rotation, float angle) {
     _mm_store_ps(rotation.m_pEntry[1].m_pt, _mm_mul_ps(_mm_shuffle_ps(pair, pair, 0xe1), DirectX_g_XMNegateX));
     _mm_store_ps(rotation.m_pEntry[2].m_pt, _mm_set_ps(0.0f, 1.0f, 0.0f, 0.0f));
 }
-class TESObjectREFR;
 class NiAVObject {
   public:
     char data[0x108];

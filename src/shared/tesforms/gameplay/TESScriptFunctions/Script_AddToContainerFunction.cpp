@@ -3,6 +3,7 @@
 #include "SCRIPT_PARAMETER.h"
 #include "ScriptLocals.h"
 #include "TESObjectREFR.h"
+#include "shared/HandleManager.h"
 
 // src: PC_PDB_2019 0x14008b660
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ReferenceHandle;
@@ -26,7 +27,6 @@ public:
     T* m_pObject; // src: PDB 1.10.155
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface

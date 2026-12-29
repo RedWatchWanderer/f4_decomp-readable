@@ -4,32 +4,15 @@
 #include "NiRefObject.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
+#include "shared/HandleManager.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140c74a20
 namespace ns_ModelReferenceEffect_dtor {
 
-template <class T>
-class NiPointer
-{
-public:
-    static void DecRef(T*& rpObject)
-    {
-        if (rpObject)
-            rpObject->DecRefCount();
-    }
 
-    ~NiPointer()
-    {
-        T* pObject = m_pObject;
-        DecRef(pObject);
-    }
-
-    T* m_pObject;
-};
-
-class NiAVObject : public NiRefObject
-{
-};
 
 class BGSArtObjectCloneTask
 {
@@ -129,9 +112,7 @@ ModelReferenceEffect::~ModelReferenceEffect()
 
 // @f4 0x140c74af0
 namespace ns_ModelReferenceEffect_Init {
-class NiAVObject;
 class BGSArtObject;
-class HandleManager;
 
 template <class T> class NiPointer {
 public:
@@ -172,20 +153,6 @@ public:
     static bool GetSmartPointer(BSPointerHandle<T>& handle, NiPointer<T>& pointer);
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long m_uiRefCount; // +0x08
-};
 
 class TESForm {
 public:
@@ -926,20 +893,6 @@ class BSUntypedPointerHandle {
 template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
 class BSPointerHandle : private Handle {};
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&refCountAndHandle, -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCountAndHandle;
-};
 
 class TESForm {
 public:

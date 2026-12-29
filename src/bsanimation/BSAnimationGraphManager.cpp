@@ -22,6 +22,12 @@
 #include "shared/IBSTCreator.h"
 #include "shared/ManagedObject.h"
 #include "shared/TableEntry.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "BSTArray_inst.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSTEventSink.h"
+#include "shared/RefObj.h"
+#include "shared/SmartPtr.h"
 
 // @f4 0x141607a50
 namespace ns_BSAnimationGraphManager_ctor {
@@ -703,9 +709,6 @@ bool BSAnimationGraphManager::QueryAnimations(float afDeltaTime, BSTObjectArena<
 namespace ns_BSAnimationGraphManager_UpdateChannels {
  // src: PDB 1.10.155
 
-struct BSIntrusiveRefCounted {
-    long uiRefCount;
-}; // src: PDB 1.10.155
 
 struct BSTSmartPointerIntrusiveRefCount {
     template <class T> static void Acquire(T* ptr)
@@ -780,12 +783,6 @@ struct BSTArray : Allocator, BSTArrayBase {
 
 struct BSAnimationGraphEvent;
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const T* event, void* source);
-}; // src: PDB 1.10.155
 
 class BSAnimationGraphManager : public BSTEventSink<BSAnimationGraphEvent>, public BSIntrusiveRefCounted {
     BSTArray<AnimationChannelPointer, BSTArrayHeapAllocator> spBoundChannelA;
@@ -1174,11 +1171,6 @@ public:
 
 class ScrapHeap;
 
-// src: PDB 1.10.155 (base, the size, 0x8, and pScrapHeap)
-struct BSTObjectArenaScrapAllocBase
-{
-    ScrapHeap* pScrapHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase
 {
@@ -1556,12 +1548,6 @@ void BSTScatterTableBase_KillTable_BSAnimationGraphLoadScrapper(SlotTable* table
 namespace ns_BSAnimationGraphManager_ResetChannelArray_BSScrapArrayAllocator {
 // A BSTArray block taken from a scrap heap.  src: modding community (Buffout 4 PDB)
 class ScrapHeap;
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* heap;
-    void* data;
-    uint32_t capacity;
-};
 
 // The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
 // layout src: shared header
@@ -1643,10 +1629,6 @@ namespace BSStringPool
     struct Entry;
 }
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 template <class T, class P, class Allocator, class Key>
 unsigned int ReverseFind(const BSTArray<T, Allocator>& arArray, const Key& arValue, P& arFunctor)
@@ -2823,14 +2805,7 @@ void TaggedPtrArray::Clear(bool freeMemory)
 // @f4 0x14160cdf0
 namespace ns_BSTArray_ConstructDefaultItems_BSTObjectArena {
 class ScrapHeap;
-class BSScrapArrayAllocator {
-protected:
-    ScrapHeap* allocator;
-    void* data;
-    uint32_t capacity;
-};
 
-class BSFixedString;
 struct BSTObjectArenaScrapAllocBase;
 extern void BSTObjectArenaScrapAllocBase_ctor(BSTObjectArenaScrapAllocBase*) throw();
 
@@ -2988,20 +2963,7 @@ void OptWarpToMessageArrayScrap::BSTArray_DestructItems_BSTObjectArena(uint32_t 
 
 // @f4 0x14160cf60
 namespace ns_BSTArray_DestructItems_BShkbAnimationGraph_8 {
-struct RefObj {
-    virtual ~RefObj();
-    volatile long refCount;
-};
 
-struct SmartPtr {
-    RefObj* ptr;
-    ~SmartPtr() {
-        RefObj* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
-            delete p;
-        }
-    }
-};
 
 struct InlineArr {
     uint32_t flags;
@@ -3201,14 +3163,6 @@ void* ScatterTableFindValue(Owner* table, const uint64_t& key)
 
 // @f4 0x14160d230
 namespace ns_BSTArray_InitialReserve_BSTTuple_BSFixedString {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -3230,14 +3184,6 @@ void Array::BSTArray_InitialReserve_BSTTuple_BSFixedString(uint32_t count)
 
 // @f4 0x14160d270
 namespace ns_BSTArray_InitialReserve_BSTObjectArena {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -3736,14 +3682,6 @@ void __fastcall Arr::RemoveRange(uint32_t idx, uint32_t count) {
 
 // @f4 0x14160db90
 namespace ns_BSTArray_SetAllocSize_BSTTuple_BSFixedString_BSScrapArrayAllocator {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {

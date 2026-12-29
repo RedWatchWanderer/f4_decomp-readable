@@ -4,6 +4,7 @@
 #include <string.h>
 #include <new>
 #include "shared/ObjectSlot.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x1422e1f00
 namespace ns_Scaleform_HashSetBase_FindAlt_Movie {
@@ -667,11 +668,6 @@ namespace Scaleform
 
 // @f4 0x1422e2a60
 namespace ns_Scaleform_Ptr_Scaleform_GFx_TextField_operator_assign_GFx_IMEManager {
-struct RefCounted
-{
-    uint8_t unknown000[8];
-    int32_t refCount;
-};
 
 struct Holder
 {
@@ -697,11 +693,6 @@ Holder* Scaleform_Ptr_Scaleform_GFx_TextField_operator_assign_GFx_IMEManager(Hol
 
 // @f4 0x1422e2aa0
 namespace ns_Scaleform_Ptr_Scaleform_GFx_TextField_operator_assign_GFx_IMEManager_2 {
-struct RefCounted
-{
-    uint8_t unknown000[8];
-    int32_t refCount;
-};
 
 struct Holder
 {

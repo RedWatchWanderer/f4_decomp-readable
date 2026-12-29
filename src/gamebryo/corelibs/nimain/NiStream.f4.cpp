@@ -17,43 +17,13 @@
 #include "shared/NiTLargeObjectArray.h"
 #include "shared/NiTMapItem.h"
 #include "shared/NiTNewInterface.h"
+#include "NiPointer.h"
+#include "shared/NiBinaryStream.h"
+#include "shared/NiTMallocInterface.h"
 
 // @f4 0x141bb92f0
 namespace ns_NiStream_InsertObject {
-class NiObject {
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() {
-        uint32_t newRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (newRefCount == 0) DeleteThis();
-    }
-};
-template<class T> class NiPointer {
-public:
-    T* m_pObject;
-    NiPointer(T* object) : m_pObject(object) { if (object) object->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    operator T*() const { return m_pObject; }
-    bool operator==(const NiPointer& object) const { return m_pObject == object.m_pObject; }
-    bool operator==(const T* object) const { return m_pObject == object; }
-    bool operator!=(const NiPointer& object) const { return m_pObject != object.m_pObject; }
-    bool operator!=(const T* object) const { return m_pObject != object; }
-    NiPointer& operator=(const NiPointer& other) {
-        T* object = other.m_pObject;
-        if (m_pObject != object) {
-            T* oldObject = m_pObject;
-            if (object) object->IncRefCount();
-            m_pObject = object;
-            if (oldObject) oldObject->DecRefCount();
-        }
-        return *this;
-    }
-};
 template<class T> inline bool NiTIsEmpty(const T& object) { return object == T(0); }
-template<class T> class NiTNewInterface;
 template<class T, class Allocator = NiTNewInterface<T> > class NiTLargeArray {
 public:
     virtual ~NiTLargeArray();
@@ -91,12 +61,6 @@ void NiStream::InsertObject(NiObject* pkObject) {
 
 // @f4 0x141bb93c0
 namespace ns_NiStream_RemoveObject {
-// src: PDB 1.10.155 (class, member, method and parameter names, bases, layouts and virtual slots of the stand-in types)
-class NiObject : public NiRefObject
-{
-public:
-    virtual ~NiObject();
-};
 
 // src: PDB 1.10.155 (the class template and its members; template parameter name ours)
 template <class T>
@@ -187,7 +151,6 @@ T0 NiTLargeArray<T0, T1>::RemoveAt(unsigned int uiIndex)
     return kElement;
 }
 
-class NiBinaryStream;
 
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts and virtual slots of the stand-in type)
 class NiStream
@@ -272,7 +235,6 @@ public:
     virtual ~NiFile();
     virtual operator bool() const;
 };
-class NiObject;
 class NiObjectGroup;
 class NiSearchPath;
 
@@ -280,14 +242,6 @@ class NiSearchPath;
 // src: reasoned signature (path, mode, and buffer size)
 NiFile* NiFile_GetFile(const char* pcFileName, NiFile::OpenMode eMode, size_t stBufferSize);
 
-// src: modding community (Bethesda NIF export metadata)
-struct BSStreamHeader {
-    unsigned int version;
-    char author[64];
-    char processScript[64];
-    char exportScript[64];
-    char maxFilePath[260];
-};
 
 // src: modding community (Bethesda small array layout)
 template <class T, unsigned int LocalCount>
@@ -482,20 +436,6 @@ namespace ns_NiStream_LoadCStringAsFixedString {
 void* NiMalloc(unsigned __int64 stSize);
 void NiFree(void* pvMem);
 
-class MemoryManager
-{
-public:
-    class AutoScrapBuffer
-    {
-    public:
-        AutoScrapBuffer(unsigned __int64 uiSize, unsigned __int64 uiAlignment);
-        ~AutoScrapBuffer();
-
-        void* GetPtr() const { return pData; }
-
-        void* pData;
-    };
-};
 
 class BSFixedString
 {
@@ -512,37 +452,6 @@ public:
     const char* pString;
 };
 
-class NiBinaryStream
-{
-public:
-    struct BufferInfo;
-
-    virtual ~NiBinaryStream();
-    virtual operator bool() const = 0;
-    virtual void Seek(int iNumBytes) = 0;
-    virtual unsigned __int64 GetPosition() const;
-    virtual void GetBufferInfo(BufferInfo& kInfo);
-
-    unsigned __int64 Read(void* pvBuffer, unsigned __int64 uiBytes)
-    {
-        unsigned __int64 uiBytesRead = DoRead(pvBuffer, uiBytes);
-        m_uiAbsoluteCurrentPos += uiBytesRead;
-        return uiBytesRead;
-    }
-
-    unsigned __int64 Write(const void* pvBuffer, unsigned __int64 uiBytes)
-    {
-        unsigned __int64 uiBytesWritten = DoWrite(pvBuffer, uiBytes);
-        m_uiAbsoluteCurrentPos += uiBytesWritten;
-        return uiBytesWritten;
-    }
-
-protected:
-    virtual unsigned __int64 DoRead(void* pvBuffer, unsigned __int64 uiBytes) = 0;
-    virtual unsigned __int64 DoWrite(const void* pvBuffer, unsigned __int64 uiBytes) = 0;
-
-    unsigned __int64 m_uiAbsoluteCurrentPos;
-};
 
 template <class T>
 inline void NiStreamLoadBinary(NiBinaryStream& kStream, T& kValue)
@@ -556,10 +465,6 @@ inline void NiStreamSaveBinary(NiBinaryStream& kStream, const T& kValue)
     kStream.Write(&kValue, sizeof(T));
 }
 
-template <class T>
-class NiTMallocInterface
-{
-};
 
 template <class T>
 class NiTLargePrimitiveArray : public NiTLargeArray<T, NiTMallocInterface<T> >
@@ -579,14 +484,7 @@ public:
     unsigned int uiSize;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
-class NiObject;
 class NiObjectGroup;
 class NiSearchPath;
 
@@ -643,35 +541,7 @@ void NiStream::LoadCStringAsFixedString(BSFixedString& kString)
 
 // @f4 0x141bb9d40
 namespace ns_NiStream_RegisterSaveObject {
-class NiObject {
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() {
-        unsigned newRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (newRefCount == 0) DeleteThis();
-    }
-};
 
-template<class T> class NiPointer {
-public:
-    T* m_pObject;
-    NiPointer(T* p) : m_pObject(p) { if (p) p->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    bool operator==(const NiPointer& other) const { return m_pObject == other.m_pObject; }
-    bool operator!=(const NiPointer& other) const { return m_pObject != other.m_pObject; }
-    NiPointer& operator=(const NiPointer& other) {
-        T* old = m_pObject;
-        if (old != other.m_pObject) {
-            if (other.m_pObject) other.m_pObject->IncRefCount();
-            m_pObject = other.m_pObject;
-            if (old) old->DecRefCount();
-        }
-        return *this;
-    }
-};
 
 extern void NiTLargeArray_SetSize(void *self, unsigned int uiMaxSize);
 
@@ -749,37 +619,7 @@ namespace ns_NiStream_ChangeObject {
 // src: PC_PDB_2019 0x141bb9e80
 // src: New Vegas twin NiStream::ChangeObject (fnv_decomp gamebryo2.2/corelibs/nimain/nistream.cpp), CC0
 
-class NiObject : public NiRefObject
-{
-public:
-	void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-	void DecRefCount() { unsigned int uiCount = _InterlockedDecrement((long*)&m_uiRefCount); if (!uiCount) DeleteThis(); }
-};
 
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer(T* apObject = 0) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-	~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-	NiPointer& operator=(const NiPointer& arPtr)
-	{
-		T* pNew = arPtr.m_pObject;
-		T* pOld = m_pObject;
-		if (pOld != pNew)
-		{
-			if (pNew)
-				pNew->IncRefCount();
-			m_pObject = pNew;
-			if (pOld)
-				pOld->DecRefCount();
-		}
-		return *this;
-	}
-	bool operator==(const NiPointer& arPtr) const { return m_pObject == arPtr.m_pObject; }
-	bool operator!=(const NiPointer& arPtr) const { return m_pObject != arPtr.m_pObject; }
-	T* m_pObject;
-};
 
 template <class T, class TAlloc>
 class NiTLargeArray
@@ -872,13 +712,6 @@ template <class T>
 class NiTPointerAllocator {
 };
 
-template <class TKey, class TVAL>
-class NiTMapItem {
-public:
-    NiTMapItem* m_pkNext;
-    TKey m_key;
-    TVAL m_val;
-};
 
 template <class TheAllocator, class TKey, class TVAL>
 class NiTMapBase : public NiMemObject {
@@ -929,9 +762,6 @@ public:
     unsigned short m_usGrowBy;
 };
 
-template <class T>
-class NiTMallocInterface {
-};
 
 template <class T>
 class NiTPrimitiveArray : public NiTArray<T, NiTMallocInterface<T> > {
@@ -955,17 +785,6 @@ void NiStream::_SDMInit() throw()
 
 // @f4 0x141bbb300
 namespace ns_NiStream_LoadTopLevelObjects {
-class NiObject {
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() {
-        unsigned newRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (newRefCount == 0) DeleteThis();
-    }
-};
 
 template<class T> class NiPointer {
 public:
@@ -1045,39 +864,6 @@ void NiStream::LoadTopLevelObjects()
 namespace ns_NiStream_LoadObject {
 class NiStream;
 
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& arPointer)
-    {
-        if (m_pObject != arPointer.m_pObject)
-        {
-            T* pOld = m_pObject;
-            if (arPointer.m_pObject)
-                arPointer.m_pObject->IncRefCount();
-            m_pObject = arPointer.m_pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    bool operator==(const NiPointer& arPointer) const { return m_pObject == arPointer.m_pObject; }
-    bool operator!=(const NiPointer& arPointer) const { return m_pObject != arPointer.m_pObject; }
-
-    T* m_pObject;
-};
 
 // The scene-graph object base: slot 27 is LoadBinary (the game's NiObject vftable 0x142e142c8; 40 slots).
 class NiObject : public NiRefObject
@@ -1164,26 +950,6 @@ class NiTLargeObjectArray : public NiTLargeArray<T, NiTNewInterface<T> >
 {
 };
 
-// src: PC_PDB_2019 (NiBinaryStream: the read position at +8; slot 5 reads raw bytes)
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual void UnresolvedSlot1();
-    virtual void UnresolvedSlot2();
-    virtual void UnresolvedSlot3();
-    virtual void UnresolvedSlot4();
-    virtual unsigned __int64 DoRead(void* pvBuffer, unsigned __int64 uiBytes);   // slot 5
-
-    unsigned __int64 Read(void* pvBuffer, unsigned __int64 uiBytes)
-    {
-        unsigned __int64 uiBytesRead = DoRead(pvBuffer, uiBytes);
-        m_uiAbsoluteCurrentPos += uiBytesRead;
-        return uiBytesRead;
-    }
-
-    unsigned __int64 m_uiAbsoluteCurrentPos;   // 0x08
-};
 
 typedef NiObject* (*CreateFunction)();
 
@@ -1275,48 +1041,7 @@ bool NiStream::LoadObject()
 
 // @f4 0x141bbb9d0
 namespace ns_NiStream_LoadRTTI {
-class NiObject : public NiRefObject
-{
-public:
-    using NiRefObject::DeleteThis;
-};
 
-// src: Gamebryo 2.6 source (NiSmartPointer.h)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* pObject = 0)
-    {
-        m_pObject = pObject;
-        // Q14: the argument is tested and incremented, not m_pObject as Gamebryo 2.6 writes it; through the member the
-        // compiler keeps the temporary pointer as a whole object and gives it rbx ahead of this (rbx/rdi swapped)
-        if (pObject)
-            pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    // Q14: the new pointer is stored before the old one is released (Gamebryo 2.6 releases first); the game stores first
-    NiPointer& operator=(const NiPointer& ptr)
-    {
-        T* pOld = m_pObject;
-        if (pOld != ptr.m_pObject)
-        {
-            if (ptr.m_pObject)
-                ptr.m_pObject->IncRefCount();
-            m_pObject = ptr.m_pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    bool operator==(const NiPointer& ptr) const { return (m_pObject == ptr.m_pObject); }
-    bool operator!=(const NiPointer& ptr) const { return (m_pObject != ptr.m_pObject); }
-    T* m_pObject;
-};
 
 // src: Gamebryo 2.6 source (NiTLargeArray.h, NiTLargeArray.inl)
 template <class T>
@@ -1363,24 +1088,6 @@ public:
     unsigned int m_uiGrowBy;
 };
 
-// src: PC_PDB_2019 (NiBinaryStream: absolute position at 0x8, the read through vtable slot 5)
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual void GetStatus();
-    virtual void SetStatus();
-    virtual void GetMode();
-    virtual void SetMode();
-    virtual uint64_t DoRead(void* pvBuffer, uint64_t uiBytes);
-
-    void Read(void* pvBuffer, uint64_t uiBytes)
-    {
-        m_uiAbsoluteCurrentPos += DoRead(pvBuffer, uiBytes);
-    }
-
-    uint64_t m_uiAbsoluteCurrentPos;
-};
 
 template <class TKEY, class TVAL>
 class NiTMapBase
@@ -1868,37 +1575,6 @@ public:
     const char* pString;
 };
 
-class NiBinaryStream
-{
-public:
-    struct BufferInfo;
-
-    virtual ~NiBinaryStream();
-    virtual operator bool() const = 0;
-    virtual void Seek(int iNumBytes) = 0;
-    virtual unsigned __int64 GetPosition() const;
-    virtual void GetBufferInfo(BufferInfo& kInfo);
-
-    unsigned __int64 Read(void* pvBuffer, unsigned __int64 uiBytes)
-    {
-        unsigned __int64 uiBytesRead = DoRead(pvBuffer, uiBytes);
-        m_uiAbsoluteCurrentPos += uiBytesRead;
-        return uiBytesRead;
-    }
-
-    unsigned __int64 Write(const void* pvBuffer, unsigned __int64 uiBytes)
-    {
-        unsigned __int64 uiBytesWritten = DoWrite(pvBuffer, uiBytes);
-        m_uiAbsoluteCurrentPos += uiBytesWritten;
-        return uiBytesWritten;
-    }
-
-protected:
-    virtual unsigned __int64 DoRead(void* pvBuffer, unsigned __int64 uiBytes) = 0;
-    virtual unsigned __int64 DoWrite(const void* pvBuffer, unsigned __int64 uiBytes) = 0;
-
-    unsigned __int64 m_uiAbsoluteCurrentPos;
-};
 
 template <class T>
 inline void NiStreamLoadBinary(NiBinaryStream& kStream, T& kValue)
@@ -1912,10 +1588,6 @@ inline void NiStreamSaveBinary(NiBinaryStream& kStream, const T& kValue)
     kStream.Write(&kValue, sizeof(T));
 }
 
-template <class T>
-class NiTMallocInterface
-{
-};
 
 template <class T>
 class NiTLargePrimitiveArray : public NiTLargeArray<T, NiTMallocInterface<T> >
@@ -1935,14 +1607,7 @@ public:
     unsigned int uiSize;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
-class NiObject;
 class NiObjectGroup;
 class NiSearchPath;
 
@@ -2078,30 +1743,7 @@ public:
     virtual void SetGroup(NiObjectGroup* pkGroup);
 };
 
-// src: Gamebryo 2.6 source (NiSmartPointer.h)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
-// src: Gamebryo 2.6 source (NiTLargeArray.h)
-template <class T>
-class NiTLargeObjectArray
-{
-public:
-    virtual ~NiTLargeObjectArray();
-    unsigned int GetSize() const { return m_uiSize; }
-    const T& GetAt(unsigned int uiIndex) const { return m_pBase[uiIndex]; }
-
-    T* m_pBase;
-    unsigned int m_uiMaxSize;
-    unsigned int m_uiSize;
-    unsigned int m_uiESize;
-    unsigned int m_uiGrowBy;
-};
 
 // src: PC_PDB_2019 (BSTSmallArrayHeapAllocator layout: 31-bit size with a local-buffer flag, then the buffer)
 template <unsigned int BUFFER_SIZE>
@@ -2276,10 +1918,6 @@ public:
     void* pData;
 };
 
-template <class T>
-class NiTNewInterface
-{
-};
 
 template <class T, class Interface>
 class NiTLargeArray

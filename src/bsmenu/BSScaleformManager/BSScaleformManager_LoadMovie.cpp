@@ -3,6 +3,7 @@
 #include "BSTSingletonSDM.h"
 #include "Setting.h"
 #include "Scaleform_GFx_Value.h"
+#include "shared/FixedLengthMemoryManagementPol.h"
 
 extern bool bFileUncacheOnMenuOpen_uValue_str;
 
@@ -30,7 +31,6 @@ namespace BSSystemFileStreamer
     void UncacheAll(bool abUncache);
 }
 
-class FixedLengthMemoryManagementPol;
 
 template <class T, int N, class Policy>
 class BSStringT

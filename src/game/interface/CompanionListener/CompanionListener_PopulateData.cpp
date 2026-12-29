@@ -1,6 +1,7 @@
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
 #include "BSSpinLock.h"
+#include "shared/DynamicMemoryManagementPol.h"
 
 template <class T> class NiPointer
 {
@@ -94,7 +95,6 @@ template <class CharT, int N, class Pol> class BSStringT
     unsigned short sMaxLen;
     bool Set(const CharT* apString, uint64_t auiMaxLen);
 };
-class DynamicMemoryManagementPol;
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 
 class ExtraDataList

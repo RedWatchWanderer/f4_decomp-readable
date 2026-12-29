@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include "Setting.h"
+#include "NiAVObject.h"
 
 // @f4 0x140113d40
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -19,7 +20,6 @@ extern void NiPoint3_Unitize(NiPoint3*) throw();
 class BGSPrimitive;
 class TESObjectCELL;
 class TESWorldSpace;
-class NiAVObject : public NiRefObject {};
 template<class T> class NiPointer {
 public:
     T* ptr;

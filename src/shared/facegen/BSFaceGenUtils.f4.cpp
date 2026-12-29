@@ -33,6 +33,19 @@
 #include <vector>
 #include "shared/BSTIteratorBase.h"
 #include "shared/NiTObjectArray.h"
+#include "NiPointer.h"
+#include "SEX.h"
+#include "shared/BSTHashMapTraits.h"
+#include "NiExtraData.h"
+#include "shared/NiColorA.h"
+#include "NiMatrix3.h"
+#include "shared/NiColor.h"
+#include "shared/ContainerObject.h"
+#include "shared/FACTION_RANK.h"
+#include "BSTEventSink.h"
+#include "shared/BGSTypedKeywordValue.h"
+#include "shared/BGSPreloadable.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x140687b90
 namespace ns_BSFaceGenUtils_LoadFaceGenGeometry {
@@ -80,16 +93,6 @@ public:
 class BSTriShape : public BSGeometry {};
 class NiNode : public NiAVObject {};
 
-template<class T> class NiPointer {
-    // Q14: pass the pointee by value for the shared release path.
-    static void Release(T* object) { if (object) object->DecRefCount(); }
-public:
-    T* m_pObject;
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { Release(m_pObject); }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-};
 
 namespace BSResource { enum ErrorCode; }
 namespace BSModelDB {
@@ -1578,44 +1581,6 @@ public:
     iterator end() { return iterator(!size ? 0 : (T*)data + size); }
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject = 0) : pObject(apObject)
-    {
-        if (pObject)
-            pObject->IncRefCount();
-    }
-    // Q14: the initializer's store is repeated after the count, as in the game's copies (verified form of 0x14075fae0)
-    NiPointer(const NiPointer& arPointer) : pObject(arPointer.pObject)
-    {
-        T* pCopy = arPointer.pObject;
-        if (pCopy)
-            pCopy->IncRefCount();
-        pObject = pCopy;
-    }
-    ~NiPointer()
-    {
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = pObject;
-        if (pOld != apObject) {
-            if (apObject)
-                apObject->IncRefCount();
-            pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
-
-    T* pObject;
-};
 
 extern BSFixedString HeadNodeNameC;
 
@@ -1675,7 +1640,6 @@ public:
     uint32_t uiFlags;
 };
 
-enum SEX { SEX_MALE, SEX_FEMALE };
 
 namespace BSFaceGenUtils { namespace { struct CopyOutHeadParts; } }
 
@@ -1973,7 +1937,6 @@ struct BSTDefaultScatterTable
         BSTScatterTableDefaultHashPolicy<K>, BSTScatterTableHeapAllocator<entry_type>, 256> > type;
 };
 
-template <class K, class V> struct BSTHashMapTraits {};
 
 template <class K, class V, template <class, class> class Table>
 class BSTHashMap : public BSTHashMapTraits<K, V>, public Table<K, V>::type
@@ -2305,7 +2268,6 @@ struct HeadRelatedData {
     void *pFacialHairColor;
     BGSTextureSet *pFaceDetails;
 };
-enum SEX : int;
 class TESActorBase : public TESForm {
 public:
     SEX GetSex() const;
@@ -2325,7 +2287,6 @@ public:
     virtual const void *GetRTTI() const;
     NiObject *Clone();
 };
-class NiExtraData;
 class NiObjectNET : public NiObject {
 public:
     NiExtraData *GetExtraData(const BSFixedString &) const;
@@ -2334,31 +2295,6 @@ public:
 class NiAVObject : public NiObjectNET {};
 namespace BSClothUtils {
 void CacheCurrentAVObjectName(NiAVObject &);
-};
-template <class T> class NiPointer {
-public:
-    T *m_pObject;
-    NiPointer() : m_pObject(0) {}
-    void Release(T *p) {
-        if (p)
-            p->DecRefCount();
-    }
-    void Acquire(T *p) {
-        if (p)
-            p->IncRefCount();
-    }
-    T *operator->() const { return m_pObject; }
-    operator T *() const { return m_pObject; }
-    ~NiPointer() { Release(m_pObject); }
-    NiPointer &operator=(T *rhs) {
-        if (m_pObject != rhs) {
-            T *old = m_pObject;
-            Acquire(rhs);
-            m_pObject = rhs;
-            Release(old);
-        }
-        return *this;
-    }
 };
 class BSTriShape : public NiAVObject {
 public:
@@ -2598,25 +2534,6 @@ public:
     long uiRefCount;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* apObject) {
-        T* pOld = pObject;
-        if (pOld != apObject) {
-            if (apObject)
-                apObject->IncRefCount();
-            pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
-
-    T* pObject;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -2628,7 +2545,6 @@ public:
     T* pPtr;
 };
 
-class NiExtraData;
 class BSGeometry;
 class BSShaderMaterial;
 
@@ -2897,15 +2813,7 @@ struct NiPoint4 {
     float x, y, z, w;
 };
 
-class NiColorA {
-public:
-    float r, g, b, a;
-};
 
-class NiMatrix3 {
-public:
-    NiPoint4 m_pEntry[3];
-};
 
 class NiTransform {
 public:
@@ -3039,10 +2947,6 @@ public:
     unsigned int uiUniqueCode;
 };
 
-class NiColor {
-public:
-    float r, g, b;
-};
 
 class BSLightingShaderMaterialBase : public BSShaderMaterial {
 public:
@@ -3180,8 +3084,6 @@ public:
     TESConditionItem* pHead;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 class BGSColorForm : public TESForm, public TESFullName {
 public:
@@ -3220,7 +3122,6 @@ class TESPackage;
 class BGSLocationRefType;
 class BGSTerminal;
 class TESClass;
-class ContainerObject;
 class DestructibleObjectData;
 class BGSAttackDataMap;
 class BGSKeyword;
@@ -3286,7 +3187,6 @@ struct ACTOR_BASE_DATA {
     short sBleedoutOverride;
 };
 
-struct FACTION_RANK;
 
 class TESActorBaseData : public BaseFormComponent {
 public:
@@ -3401,14 +3301,7 @@ public:
 
 struct MenuOpenCloseEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
-template <int Type>
-struct BGSTypedKeywordValue;
 
 template <int Type>
 class BGSTypedKeywordValueArray {
@@ -3459,7 +3352,6 @@ public:
     unsigned int iBipedObjectSlots;
 };
 
-class BGSPreloadable : public BaseFormComponent {};
 class BGSTextureModel : public TESModel {};
 class BGSBehaviorGraphModel : public TESModel {};
 
@@ -3631,17 +3523,11 @@ public:
 class BSFaceGenManager;
 extern BSFaceGenManager* BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
 
-template <class T>
-class BSTSingletonSDMOpStaticBuffer {};
 
-template <class T, class Operation>
-class BSTSDMTraits {};
 
 template <class Traits, class Operation>
 class BSTSingletonSDMBase : public Traits, public Operation {};
 
-template <class T, template <class> class Operation>
-class BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T, Operation<T>>, Operation<T>> {};
 
 class BSFaceGenManager : public BSTSingletonSDM<BSFaceGenManager, BSTSingletonSDMOpStaticBuffer> {
 public:
@@ -3779,15 +3665,6 @@ void PrepareHeadPartForShaders(BSFaceGenNiNode* apNode, BGSHeadPart* apHeadPart,
 
 // @f4 0x14068c3d0
 namespace ns_BSFaceGenUtils_AddBoneTint {
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-private:
-    const char* entry;
-};
 
 class NiNode;
 class TESRace;
@@ -3940,25 +3817,6 @@ protected:
 };
 
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject) : m_pObject(pObject) {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-    ~NiPointer() {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiExtraData : public NiRefObject {
 public:
@@ -4088,36 +3946,7 @@ void BSFaceGenUtils::HighlightHair(BSTriShape* phair)
 
 // @f4 0x14068e600
 namespace ns_GetFaceGenModel {
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPointer)
-    {
-        T* pObject = arPointer.m_pObject;
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
 
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-// src: PC_PDB_2019 (NiExtraData)
-class NiExtraData : public NiRefObject
-{
-public:
-    BSFixedString m_kName;
-};
 
 // src: PC_PDB_2019 (NiObjectNET)
 class NiObjectNET : public NiRefObject
@@ -4755,12 +4584,6 @@ FR2MatrixVTC<float> FR2MatrixVTC<float>::operator+(const FR2MatrixVTC<float>& m)
 // @f4 0x1406938a0
 namespace ns_BSFaceGenUtils_UpdateFaceCustomizationTexturesFunctor_operator_call {
 class BSRenderData;
-class BSFixedString {
-public:
-  const char *data;
-  BSFixedString(const char *s);
-  ~BSFixedString();
-};
 class NiRTTI;
 class NiTexture {
 public:

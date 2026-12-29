@@ -84,27 +84,6 @@ public:
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(hkMemoryAllocator* allocator, void* array, int32_t elementSize);
 
-template<class T> struct hkArray {
-    __forceinline hkArray() : data(0), size(0), capacityAndFlags(0x80000000) {}
-    __forceinline ~hkArray() {
-        size = 0;
-        if ((capacityAndFlags & 0x80000000) == 0) {
-            hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-            allocator->bufFree(data, (capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(T)));
-        }
-    }
-    __forceinline void pushBack(const T& element) {
-        if (size == (capacityAndFlags & 0x3fffffff)) {
-            hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, this, sizeof(T));
-        }
-        data[size] = element;
-        size++;
-    }
-
-    T* data;
-    int32_t size;
-    int32_t capacityAndFlags;
-};
 
 struct PhysicsWorld {
     uint8_t unk00[0x68];
@@ -248,42 +227,7 @@ void hkbBehaviorLinkingUtils::linkBehaviors(hkArray<hkbBehaviorGraph *, hkContai
 
 // @f4 0x1418b23c0
 namespace ns_hkbBehaviorLinkingUtils_linkBehaviorAttributes {
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void deleteThisReferencedObject();   // 0x18
 
-    void removeReference()
-    {
-        if (m_memSizeAndFlags)
-        {
-            long expected;
-            long updated;
-            do
-            {
-                expected = m_refAndSize;
-                updated = (expected & ~0xffffL) | ((expected - 1) & 0xffffL);
-            } while (_InterlockedCompareExchange(&m_refAndSize, updated, expected) != expected);
-            if ((updated & 0xffff) == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union
-    {
-        volatile long m_refAndSize;
-        struct
-        {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-    };
-};
-
-class hkStringPtr;
 
 class hkbSymbolIdMap : public hkReferencedObject
 {
@@ -296,12 +240,6 @@ public:
     hkbSymbolIdMap* link(const hkStringPtr* names, int count);
 };
 
-template<class T> struct hkArray {
-    T* data;
-    int size, capacity;
-    T* begin() const { return data; }
-    int getSize() const { return size; }
-};
 class hkbStringData
 {
 public:
@@ -357,133 +295,10 @@ void hkbBehaviorLinkingUtils::linkBehaviorAttributes(hkbBehaviorGraph& behavior,
 namespace ns_hkbBehaviorLinkingUtils_linkSequenceEvents {
 class hkClass;
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject();
-    // src: reasoned name
-    virtual void __first_virtual_table_function__();
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    // src: reasoned name
-    virtual const hkClass* getClassType() const;
-    // src: reasoned name
-    virtual void deleteThisReferencedObject();
 
-    // src: reasoned name
-    int getMemorySizeAndFlags() const { return m_counts.m_memSizeAndFlags; }
 
-    // src: reasoned name
-    void addReference()
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            uint32_t oldValue;
-            uint32_t newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (oldValue & 0xFFFF0000) | ((oldValue + 1) & 0xFFFF);
-            } while ((uint32_t)_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
-        }
-    }
 
-    // src: reasoned name
-    void removeReference()
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            uint32_t oldValue;
-            uint32_t newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (oldValue & 0xFFFF0000) | ((oldValue - 1) & 0xFFFF);
-            } while ((uint32_t)_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((uint16_t)newValue == 0)
-            {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    // The low half is the reference count, the high half the object size and flags (0 = not reference counted).
-    union
-    {
-        long m_memSizeAndRefCount; // src: reasoned name
-        struct
-        {
-            uint16_t m_referenceCount;  // src: reasoned name
-            uint16_t m_memSizeAndFlags; // src: reasoned name
-        } m_counts;                     // src: reasoned name
-    };
-};
-
-// src: reasoned name
-template <class TYPE>
-class hkRefPtr
-{
-public:
-    hkRefPtr() : m_pntr(0) {}
-
-    ~hkRefPtr()
-    {
-        if (m_pntr)
-        {
-            m_pntr->removeReference();
-        }
-    }
-
-    // src: reasoned name
-    void operator=(const hkRefPtr& rp)
-    {
-        if (rp.m_pntr)
-        {
-            rp.m_pntr->addReference();
-        }
-        if (m_pntr)
-        {
-            m_pntr->removeReference();
-        }
-        m_pntr = rp.m_pntr;
-    }
-
-    // src: reasoned name
-    void setAndDontIncrementRefCount(TYPE* e)
-    {
-        if (m_pntr && m_pntr != e)
-        {
-            m_pntr->removeReference();
-        }
-        m_pntr = e;
-    }
-
-    TYPE* operator->() const { return m_pntr; }
-
-    TYPE* m_pntr; // src: reasoned name
-};
-
-class hkStringPtr
-{
-public:
-    const char* m_stringAndFlag; // src: reasoned name
-};
-
-// src: reasoned name
-template <class T>
-class hkArray
-{
-public:
-    T* begin() { return m_data; }
-    int getSize() const { return m_size; }
-
-    T* m_data;              // src: reasoned name
-    int m_size;             // src: reasoned name
-    int m_capacityAndFlags; // src: reasoned name
-};
 
 class hkbSymbolIdMap : public hkReferencedObject
 {
@@ -652,39 +467,9 @@ public:
 
 extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 
-// src: Havok (class name)
-struct hkContainerTempAllocator {
-    static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; }
-};
 
 // src: Havok (class name)
-struct hkContainerHeapAllocator;
 
-// src: Havok (class name)
-template <class T, class Allocator>
-class hkArray {
-public:
-    enum {
-        CAPACITY_MASK = 0x3FFFFFFF,       // src: Havok
-        DONT_DEALLOCATE_FLAG = 0x80000000  // src: Havok
-    };
-
-    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
-    ~hkArray()
-    {
-        m_size = 0;
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0) {
-            Allocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T));
-        }
-    }
-
-    int getSize() const { return m_size; }
-    T& operator[](int index) { return m_data[index]; }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 // src: Havok (class name)
 template <class V, class Allocator>
@@ -995,7 +780,6 @@ void hkbBehaviorLinkingUtils::convertAnnotationsToTriggers(hkbAnimationBindingWi
 // @f4 0x1418b35a0
 namespace ns_hkbBehaviorLinkingUtils_linkClipBindings {
 class Dummy;
-struct hkStringMapOperations {};
 
 template <class Ops, class A> class hkCachedHashMap {
 public:
@@ -1541,7 +1325,6 @@ void hkbBehaviorLinkingUtils::copyIdMappersAndAnimationBindingsInternal(
 
 // @f4 0x1418b5e20
 namespace ns_hkLocalArray_hkbBehaviorLinkingUtils_BundleBindingInfo_dtor {
-struct hkStringMapOperations {};
 
 template <class Operations, class Allocator>
 class hkCachedHashMap {
@@ -1612,11 +1395,6 @@ template struct Owner<hkbBehaviorGraphStringData>;
 namespace ns_hkArrayBase_hkbBehaviorLinkingUtils_BundleBindingInfo_expandOne {
 typedef unsigned short hkUint16;
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -1659,7 +1437,6 @@ public:
     int m_capacityAndFlags;
 };
 
-struct hkContainerHeapAllocator;
 
 template<typename OPS, typename Allocator>
 class hkCachedHashMap

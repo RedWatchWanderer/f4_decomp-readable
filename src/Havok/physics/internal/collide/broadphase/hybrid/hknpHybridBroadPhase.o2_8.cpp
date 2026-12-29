@@ -13,6 +13,7 @@
 #include "shared/Filter.h"
 #include "shared/Shape.h"
 #include "shared/Walker.h"
+#include "shared/hknpQueryFilterData.h"
 
 // @f4 0x14178f300
 namespace ns_hknpClosestPointFuncs_externMeshVsShape_hknpHybridBroadPhase {
@@ -219,11 +220,6 @@ struct hknpShapeQueryInfo {
     hkVector4f m_shapeScaleOffset;       // 50
 };
 
-// stand-in: the target of the query and its filter data
-struct hknpQueryFilterData {
-    uint64_t q0;
-    uint64_t q1;
-};
 
 struct QueryTarget {
     uint64_t q00;                       // 00

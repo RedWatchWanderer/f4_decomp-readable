@@ -16,19 +16,7 @@ public:
 	__m128 m_quad;
 };
 
-class hkQuaternionf
-{
-public:
-	hkVector4f m_vec;
-};
 
-class hkQsTransformf
-{
-public:
-	hkVector4f m_translation;
-	hkQuaternionf m_rotation;
-	hkVector4f m_scale;
-};
 
 struct BSLookAtModifierBoneData
 {

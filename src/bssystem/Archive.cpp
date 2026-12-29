@@ -21,6 +21,8 @@
 #include "BSSpinLock.h"
 #include "NiPointer.h"
 #include "shared/SourceStruct.h"
+#include "shared/NiBinaryStream.h"
+#include "shared/BSStringT.h"
 
 // @f4 0x141b59f10
 namespace ns_FindTexturePathOffset {
@@ -97,10 +99,6 @@ void StandardizeModelPath(const char* apFileName, char* apStandardizedFileName, 
 
 // @f4 0x141b5a110
 namespace ns_ArchiveManager_Init {
-struct MemoryManager
-{
-    void* Allocate(size_t count, unsigned int flags, bool zero);
-};
 
 void MemoryManager_UpdateInitState(void* allocator, int* state);
 extern "C" void* MemoryManager_Allocate(void* allocator, size_t count, unsigned int flags, bool zero);
@@ -1553,22 +1551,6 @@ static inline void free_(void* mem) {
 extern int NiFile_ms_iSeekSet;
 extern int NiFile_ms_iSeekCur;
 
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    virtual operator bool() const = 0;
-    virtual void Seek(__int64 aiNumBytes) = 0;
-    virtual size_t GetPosition() const;
-    virtual void GetBufferInfo(void* arInfo);
-    virtual size_t DoRead(void* apBuffer, size_t auiBytes) = 0;
-    virtual size_t DoWrite(const void* apBuffer, size_t auiBytes) = 0;
-    size_t Read(void* apBuffer, size_t auiBytes) {
-        size_t uiRead = DoRead(apBuffer, auiBytes);
-        absoluteCurrentPos += uiRead;
-        return uiRead;
-    }
-    size_t absoluteCurrentPos;
-};
 
 class NiFile : public NiBinaryStream {
 public:
@@ -2224,29 +2206,6 @@ public:
     char pad6[0x90];
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer& operator=(T* apObject)
-    {
-        T* previous = m_pObject;
-        T* object = apObject;
-        if (previous != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            m_pObject = object;
-            if (previous) {
-                previous->DecRefCount();
-            }
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 extern unsigned __int64 ArchiveManager_uiArchiveFileBufferSizeS;
 extern unsigned char ArchiveFile_vftable[];
@@ -2466,8 +2425,6 @@ struct NiPointer {
 struct Archive;
 
 // BSStringT forward declaration (src: reasoned)
-template <typename T, int N, typename AllocPolicy>
-struct BSStringT;
 
 // ArchiveFile class (src: PDB 1.10.155)
 // Offsets from disassembly: iAuxTrueFilePos=0x60, uiTrueFilePos=0x180,
@@ -2808,15 +2765,6 @@ enum ZlibFlush
     Z_SYNC_FLUSH = 2
 };
 
-// src: PDB 1.10.155 (class and size)
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-
-protected:
-    unsigned __int64 streamState; // src: reasoned name for the remaining base storage
-};
 
 // src: PDB 1.10.155 (class, size and buffer members)
 class NiFile : public NiBinaryStream
@@ -3311,13 +3259,6 @@ public:
 	BSReferredObject referred;
 };
 
-// The intrusive reference-counted handle: one object pointer; the count lives in the object.
-template <class T>
-class NiPointer
-{
-public:
-	T* pointer;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -3734,19 +3675,6 @@ public:
 	uint32_t m_uiRefCount;
 };
 
-// A smart pointer that drops its reference when it goes away (layout inferred from how this function uses it).
-template <class T>
-class NiPointer {
-public:
-	~NiPointer()
-	{
-		if (m_pObject) {
-			m_pObject->DecRefCount();
-		}
-	}
-
-	T* m_pObject;
-};
 
 // The unknown first base of Archive: polymorphic, 0x1B0 bytes in all including the vtable pointer. Only the size is
 // inferred (this function shows that the reference-counted base of Archive starts 0x1B0 bytes in); the type's real
@@ -3801,18 +3729,6 @@ protected:
     unsigned char fileState[0x1a8];
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-private:
-    long refCount;
-};
 
 class Archive : public BSFile, public NiRefObject {};
 

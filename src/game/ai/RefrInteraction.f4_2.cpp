@@ -4,20 +4,12 @@
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140f1d0d0
 namespace ns_RefrInteraction_BeginInteractionFinalize {
 // src: PC_PDB_2019 0x140f1d0d0
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    volatile long iWriterThread;  // 0x00
-    volatile long iLockCount;     // 0x04
-};
 
 class BSAutoReadLock
 {

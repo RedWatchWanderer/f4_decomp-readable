@@ -1,11 +1,11 @@
 // Functions of shared/extradata/TeleportData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1400e0660
 namespace ns_DoorTeleportData_Compare {
 class TESObjectCELL;
-class TESObjectREFR;
 
 template <unsigned int A, unsigned int B>
 class BSUntypedPointerHandle {

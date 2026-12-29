@@ -17,6 +17,17 @@
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
 #include "shared/VtableObject.h"
+#include "Actor.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "NiPointer.h"
+#include "shared/TESObjectWEAP.h"
+#include "shared/CombatBehaviorContextBase.h"
+#include "shared/CombatBehaviorStaticBlackboardBase.h"
+#include "shared/FixedString.h"
+#include "shared/CombatBehaviorStackFrame.h"
+#include "shared/CombatBehaviorStack.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/HandleTarget.h"
 
 // @f4 0x1408996f0
 namespace ns_CombatBehaviorRangedThrow_lambda_3763db3e_ctor {
@@ -161,7 +172,6 @@ namespace ns_CombatBehaviorContextThrow_CheckShouldThrow {
 // addr: 0x140899cc0
 // src: reasoned from PC_PDB_2019 0x140899cc0 (CombatBehaviorContextThrow::CheckShouldThrow)
 
-class Actor;
 
 class CombatState {
 public:
@@ -265,7 +275,6 @@ namespace ns_CombatBehaviorContextThrow_LoadGame {
 // src: PC_PDB_2019 0x140899f80 (CombatBehaviorContextThrow::LoadGame, Game/AI/Combat/CombatBehaviorRangedThrow.cpp)
 
 class BGSLoadGameBuffer;
-class BGSSaveGameBuffer;
 
 class BGSLoadFormBuffer
 {
@@ -276,25 +285,6 @@ public:
 void LoadFourByteField(unsigned int& field, BGSLoadGameBuffer* buffer);
 
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* object)
-    {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object)
-                object->IncRefCount();
-            m_pObject = object;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 class CombatObject : public NiRefObject
 {
@@ -327,7 +317,6 @@ class BGSObjectInstanceT : public BGSObjectInstance
 {
 };
 
-class TESObjectWEAP;
 
 class BGSEquipIndex
 {
@@ -345,14 +334,7 @@ public:
     float fTime;
 };
 
-class CombatBehaviorContextBase
-{
-};
 
-template <class Context, class Base>
-class CombatBehaviorStaticBlackboardBase : public Base
-{
-};
 
 template <class T>
 class CombatStaticBlackboard
@@ -392,7 +374,6 @@ void CombatBehaviorContextThrow::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 // @f4 0x14089a310
 namespace ns_CombatBehaviorTreeThrow_Initialize {
 struct BehaviorTree;
-struct FixedString { const char* text; };
 struct TreeNode {
     const void* dispatch;
     FixedString name;
@@ -438,7 +419,6 @@ inline T* AllocateNode() {
 }
 
 
-class Actor;
 class EquipContext;
 struct InventoryItem;
 struct Attacker {};
@@ -1993,7 +1973,6 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextThrow>::EnterConte
 
 // @f4 0x14089bba0
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextThrow_Exit {
-class CombatBehaviorContextBase;
 class CombatBehaviorThread;
 class CombatBehaviorTreeNode;
 
@@ -2009,25 +1988,11 @@ public:
     };
 };
 
-// One entry of the thread's node frame stack.
-struct CombatBehaviorStackFrame
-{
-    const CombatBehaviorTreeNode* pNode;   // 0x00
-    uint32_t uiIndex;                      // 0x08
-};
 
 struct CombatBehaviorStackFrameArray : BSTSmallArrayHeapAllocator<16 * sizeof(CombatBehaviorStackFrame)>, BSTArrayBase
 {
 };
 
-// Byte stack the behaviour thread pushes its frames and contexts onto.
-class CombatBehaviorStack
-{
-public:
-    uint8_t* pBuffer;        // 0x00
-    uint32_t uiBufferSize;   // 0x08
-    uint32_t uiSize;         // 0x0C
-};
 
 class CombatBehaviorThread
 {
@@ -2051,10 +2016,6 @@ public:
     ~CombatBehaviorContextThrow();
 };
 
-template <class Context, class Base>
-class CombatBehaviorStaticBlackboardBase
-{
-};
 
 template <class Blackboard>
 class CombatStaticBlackboardMemberArray
@@ -2067,12 +2028,6 @@ public:
     uint32_t uiMemberSize;       // 0x18
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 typedef CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextThrow, CombatBehaviorContextBase> > ThrowBlackboardMembers;
 
@@ -2157,13 +2112,6 @@ extern __declspec(thread) unsigned int CombatBehaviorController_pCurrentThread;
 struct CombatProjectileAimController;
 extern void __fastcall CombatProjectileAimController_StopFiring(CombatProjectileAimController* controller);
 
-// src: PDB 1.10.155
-struct CombatBehaviorStack
-{
-    unsigned char* pBuffer;
-    unsigned uiBufferSize;
-    unsigned uiSize;
-};
 
 // src: PDB 1.10.155
 struct CombatBehaviorThread
@@ -2704,7 +2652,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorThrow_Validate(void*, void* 
 
 // @f4 0x142a71a70
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedThrow {
-struct HandleTarget;
 
 struct HandleEntry
 {

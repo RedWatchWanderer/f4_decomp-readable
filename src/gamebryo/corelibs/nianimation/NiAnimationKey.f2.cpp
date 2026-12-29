@@ -3,6 +3,7 @@
 #include <float.h>
 #include <cmath>
 #include <math.h>
+#include "shared/NiQuaternion.h"
 
 // @f4 0x141c2c040
 namespace ns_NiAnimationKey_Equal {
@@ -57,13 +58,6 @@ public:
     float m_fValue;  // +0x4
 };
 
-struct NiQuaternion
-{
-    float m_fW;
-    float m_fX;
-    float m_fY;
-    float m_fZ;
-};
 
 class NiRotKey : public NiAnimationKey
 {

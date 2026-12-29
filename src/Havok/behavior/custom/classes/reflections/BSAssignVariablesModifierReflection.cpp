@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141df0620
 namespace ns_finishLoadedObjectBSAssignVariablesModifier {
@@ -37,13 +38,6 @@ void cleanupLoadedObjectBSAssignVariablesModifier(Object* apArg1)
 namespace ns_getVtableBSAssignVariablesModifier {
 // src: PC_PDB_2019 0x141df0650
 
-class hkFinishLoadedObjectFlag
-{
-public:
-    hkFinishLoadedObjectFlag() : m_flag(0) {}
-
-    int m_flag;
-};
 
 class BSAssignVariablesModifier
 {

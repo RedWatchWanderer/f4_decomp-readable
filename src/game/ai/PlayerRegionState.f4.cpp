@@ -6,6 +6,11 @@
 #include <intrin.h>
 #include <cstdint>
 #include "TESForm.h"
+#include "BSTEventSink.h"
+#include "BSTSingletonSDM.h"
+#include "BSReadWriteLock.h"
+#include "BSTEventSource.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140f01910
 namespace ns_PlayerRegionState_ctor {
@@ -19,13 +24,6 @@ extern PlayerRegionState* BSTSingletonSDMBase_pinstanceS_PlayerRegionState;    /
 
 template <class T> class BSTEventSource;
 
-template <class T>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink() {}
-    virtual int ProcessEvent(const T& arEvent, BSTEventSource<T>* apSource) = 0;
-};
 
 template <class T>
 class BSTEventSource
@@ -38,12 +36,6 @@ class TESDataHandler : public BSTEventSource<BGSHotloadCompletedEvent>
 {
 };
 
-// BSTSingletonSDM<T, Buffer> : BSTSingletonSDMBase<BSTSDMTraits<T, Buffer<T>>>, whose two empty bases give it one byte
-// (src: modding community layout of BSTSingletonSDM).
-template <class T, class Buffer>
-struct BSTSDMTraits
-{
-};
 
 template <class T>
 struct BSTSingletonSDMOpStaticBufferData
@@ -147,14 +139,6 @@ struct Unknown_ContextScope {
     uint32_t saved;
 };
 
-// The engine's reader/writer lock.  src: PC_PDB_2019 BSReadWriteLock, f4decomp_symbols.json
-struct BSReadWriteLock {
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 // Locks a BSReadWriteLock for writing through the engine's scoped guard.
 template <class T>
@@ -169,16 +153,7 @@ enum BSEventNotifyControl {
     BSEventNotify_Stop = 1
 };
 
-template <class T>
-class BSTEventSource;
 
-// Event sink interface.  src: RTTI
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const T& arEvent, BSTEventSource<T>* source) = 0;
-};
 
 // A NiPoint3 aligned to 16 bytes.  src: PC_PDB_2019 NiPoint3A (16 bytes, no fields of its own)
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
@@ -301,10 +276,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -455,8 +426,6 @@ enum BSEventNotifyControl
     BSEventNotifyControl_Stop = 1,
 };
 
-template <class Event>
-class BSTEventSource;
 
 // src: PC_PDB_2019 (BSTEventSink<Event>)
 template <class Event>
@@ -470,24 +439,7 @@ public:
 struct BGSActorCellEvent;
 struct BGSHotloadCompletedEvent;
 
-// src: PC_PDB_2019 (BSTSingletonSDM: the singleton's state byte)
-template <class T, class Buffer>
-struct BSTSingletonSDM
-{
-    bool bInitialized;
-};
-struct BSTSingletonSDMOpStaticBuffer;
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // Scoped write lock.  src: PC_PDB_2019 (BSAutoWriteLock)
 class BSAutoWriteLock

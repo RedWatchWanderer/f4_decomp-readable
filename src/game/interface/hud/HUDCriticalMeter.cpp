@@ -13,6 +13,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "shared/BSGFxDisplayObject.h"
 
 // @f4 0x140a231f0
 namespace ns_HUDCriticalMeter_lambda_3917b636_operator_call {
@@ -241,19 +242,6 @@ namespace ns_HUDCriticalMeter_vector_deleting_dtor {
 // src: RTTI for HUDCriticalMeter and its display object and event sink vtables.
 struct ApplyColorUpdateEvent;
 
-class BSGFxDisplayObject
-{
-public:
-    virtual ~BSGFxDisplayObject();
-
-private:
-    // src: reasoned display state from child management and bounds queries.
-    Scaleform::GFx::Value displayObject;
-    BSGFxDisplayObject* parent;
-    BSTArray<BSGFxDisplayObject*, BSTArrayHeapAllocator> children;
-    float width;
-    float height;
-};
 
 static_assert(sizeof(BSGFxDisplayObject) == 0x50, "Event sink offset");
 

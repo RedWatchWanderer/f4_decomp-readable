@@ -12,6 +12,13 @@
 #include "Setting.h"
 #include <algorithm>
 #include "BSFixedString.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
+#include "shared/NiColor.h"
+#include "shared/NiColorA.h"
+#include "shared/BSISoundDescriptor.h"
+#include "shared/HandleManager.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14064bf20
 namespace ns_SkySound_Play {
@@ -357,85 +364,13 @@ class Moon;
 class SkySound;
 struct NiRTTI;
 
-// src: reasoned name from the intrusive scene object pointer layout
-template <class T>
-class NiPointer {
-public:
-    T* operator->() const { return object; }
-    operator bool() const { return object != nullptr; }
 
-private:
-    T* object;
-};
-
-// src: RTTI and scene object virtual methods
-class NiAVObject {
-public:
-    virtual ~NiAVObject();
-    virtual void DeleteThis();
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual NiAVObject* IsSwitchNode();
-    virtual NiAVObject* IsFadeNode();
-    virtual NiAVObject* IsMultiBoundNode();
-    virtual NiAVObject* IsGeometry();
-    virtual NiAVObject* IsTriStrips();
-    virtual NiAVObject* IsTriShape();
-    virtual NiAVObject* IsSegmentedTriShape();
-    virtual NiAVObject* IsSubIndexTriShape();
-    virtual NiAVObject* IsDynamicTriShape();
-    virtual NiAVObject* IsNiGeometry();
-    virtual NiAVObject* IsNiTriBasedGeom();
-    virtual NiAVObject* IsNiTriStrips();
-    virtual NiAVObject* IsNiTriShape();
-    virtual NiAVObject* IsParticlesGeom();
-    virtual NiAVObject* IsLinesGeom();
-    virtual NiAVObject* IsLight();
-    virtual NiAVObject* IsCamera();
-    virtual NiAVObject* IsBhkNiCollisionObject();
-    virtual NiAVObject* IsBhkBlendCollisionObject();
-    virtual NiAVObject* IsBhkAttachmentCollisionObject();
-    virtual NiAVObject* IsBhkRigidBody();
-    virtual NiAVObject* IsBhkLimitedHingeConstraint();
-    virtual NiAVObject* CreateClone(NiCloningProcess& cloning);
-    virtual void LoadBinary(NiStream& stream);
-    virtual void LinkObject(NiStream& stream);
-    virtual bool RegisterStreamables(NiStream& stream);
-    virtual void SaveBinary(NiStream& stream);
-    virtual bool IsEqual(NiAVObject* other);
-    virtual void ProcessClone(NiCloningProcess& cloning);
-    virtual void PostLinkObject(NiStream& stream);
-    virtual bool StreamCanSkip() const;
-    virtual const NiRTTI* GetStreamableRTTI() const;
-    virtual unsigned int GetBlockAllocationSize() const;
-    virtual NiAVObject* GetGroup() const;
-    virtual void SetGroup(NiAVObject* group);
-    virtual void UpdateControllers(NiUpdateData& update);
-    virtual void PerformOp(void* operation);
-    virtual void AttachProperty(void* property);
-    virtual void SetMaterialNeedsUpdate(bool needsUpdate);
-    virtual void SetDefaultMaterialNeedsUpdate(bool needsUpdate);
-    virtual NiAVObject* GetObjectByName(const void* name);
-    virtual void SetAppCulled(bool culled);
-};
 
 // src: RTTI
 class NiNode : public NiAVObject {};
 class BSMultiBoundNode : public NiNode {};
 
-// src: reasoned names for color components
-class NiColor {
-    float red;
-    float green;
-    float blue;
-};
 
-class NiColorA {
-    float red;
-    float green;
-    float blue;
-    float alpha;
-};
 
 // src: RTTI and the shared scene roots of sky objects
 class SkyObject {
@@ -1407,7 +1342,6 @@ void Sky::UpdateWind() {
 namespace ns_Sky_UpdateSound {
 class MagicItem;
 class TESBoundObject;
-class BSISoundDescriptor;
 
 void TESObjectREFR_QuickRelease_MagicItem(TESObjectREFR*, MagicItem*, TESObjectREFR*, TESBoundObject*);
 
@@ -2500,7 +2434,6 @@ class __declspec(align(16)) NiPoint3A : public NiPoint3 {
 
 class TESBoundObject;
 class TESObjectSTAT;
-class HandleManager;
 
 namespace BSContainer {
 enum ForEachResult {
@@ -2517,15 +2450,6 @@ public:
     long m_uiRefCount;
 };
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 template <class T>
 class NiPointer {

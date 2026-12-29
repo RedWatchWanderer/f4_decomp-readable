@@ -20,6 +20,12 @@
 #include "shared/RefBase.h"
 #include "shared/SortedRange.h"
 #include "shared/VtableObject.h"
+#include "NiPoint2.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
+#include "shared/ArrayEqualFunctor.h"
+#include "BSTArray_inst.h"
+#include "Setting.h"
 
 // @f4 0x140694e90
 namespace ns_BSTreeManager_ctor {
@@ -57,11 +63,6 @@ struct LocalBSTArray
     LocalBSTArray() throw() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
 };
 
-struct NiPoint2
-{
-    float x;
-    float y;
-};
 
 template <class T>
 struct BSTSingletonExplicit
@@ -128,15 +129,6 @@ namespace ns_BSTreeManager_RemoveAllTrees {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  ~NiPointer() throw() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  operator T *() const { return m_pObject; }
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -572,7 +564,6 @@ unsigned int BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_Add_BSTreeNode(
 
 // @f4 0x140697470
 namespace ns_ArrayPartitionRecursive_NiAVObject_int {
-class NiAVObject;
 
 template <class T, class A>
 class BSTArray : public A, public BSTArrayBase {
@@ -679,13 +670,7 @@ public:
     }
 };
 
-template <class T, class V>
-struct ArrayEqualFunctor {
-    bool operator()(const T& item, const V& value) const { return item == value; }
-};
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 template <class T, class F, class A, class V>
 unsigned int Find(const BSTArray<T, A>&, const V&, unsigned int, const F&);
@@ -1815,19 +1800,6 @@ namespace ns_BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_Remove {
 class BSLeafAnimNode : public NiRefObject {
 };
 
-// A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 // BSTArray<NiPointer<BSLeafAnimNode>, BSTArrayHeapAllocator>
 struct NiPointerBSLeafAnimNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -1865,19 +1837,6 @@ namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_Remove {
 class BSTreeNode : public NiRefObject {
 };
 
-// A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 // BSTArray<NiPointer<BSTreeNode>, BSTArrayHeapAllocator>
 struct NiPointerBSTreeNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -2000,15 +1959,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTreeManager
 
 // @f4 0x142a54720
 namespace ns_init_BSTreeManager_bEnableTreeAnimations {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -2032,15 +1983,7 @@ void InitINISetting_bEnableTreeAnimations_Trees()
 
 // @f4 0x142a54780
 namespace ns_init_BSTreeManager_bEnableTrees {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -2064,15 +2007,7 @@ void InitINISetting_bEnableTrees_Trees()
 
 // @f4 0x142a547e0
 namespace ns_init_BSTreeManager_bForceFullDetail {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -2096,15 +2031,7 @@ void InitINISetting_bForceFullDetail_Trees()
 
 // @f4 0x142a54840
 namespace ns_init_BSTreeManager_bPickSkinnedTrees {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton

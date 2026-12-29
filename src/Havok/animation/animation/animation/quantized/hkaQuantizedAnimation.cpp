@@ -10,7 +10,6 @@
 
 // @f4 0x141fab890
 namespace ns_hkaQuantizedAnimation_sampleFullPose {
-class hkQsTransformf;
 
 template <class T>
 struct hkArray
@@ -56,7 +55,6 @@ void hkaQuantizedAnimation::sampleFullPose(hkQsTransformf* bonesOut, float* floa
 
 // @f4 0x141fab920
 namespace ns_hkaQuantizedAnimation_sampleFullPose_int {
-class hkQsTransformf;
 
 template <typename T>
 struct hkArray {
@@ -104,7 +102,6 @@ namespace ns_hkaQuantizedAnimation_sampleFullPose_int_2 {
 typedef unsigned char hkUint8;
 typedef float hkReal;
 
-class hkQsTransformf;
 class hkaAnnotationTrack;
 class hkaAnimatedReferenceFrame;
 
@@ -118,14 +115,6 @@ public:
     int m_capacityAndFlags;
 };
 
-// src: Havok SDK (hkReferencedObject)
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    unsigned short m_memSizeAndFlags;
-    short m_referenceCount;
-};
 
 // src: Havok SDK (hkaSkeleton, fields up to the reference floats)
 class hkaSkeleton : public hkReferencedObject
@@ -923,10 +912,6 @@ void hkaQuantizedAnimation::sampleRotations(hkQuaternionf* poseOut, int numPoseO
 
 // @f4 0x141fadaf0
 namespace ns_hkArray_hkQsTransformf_hkContainerTempAllocator_ctor {
-// hkQsTransformf: 48 bytes (3 × hkVector4f) // src: reasoned
-struct hkQsTransformf {
-    char pad[48];
-};
 
 // hkContainerTempAllocator singleton // src: PDB 1.10.155
 struct hkContainerTempAllocator {
@@ -975,13 +960,6 @@ hkArray<hkQsTransformf, hkContainerTempAllocator>* hkArray_hkQsTransformf_hkCont
 
 // @f4 0x141fadb80
 namespace ns_hkArray_hkQsTransformf_hkContainerTempAllocator_dtor {
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 extern "C" extern const void* hkContainerTempAllocator_s_alloc[];
 
 struct hkArray48 {
@@ -1003,13 +981,6 @@ void hkArray_hkQsTransformf_hkContainerTempAllocator_dtor(hkArray48* self) {
 
 // @f4 0x141fadbe0
 namespace ns_hkArray_hkQsTransformf_hkContainerTempAllocator_clearAndDeallocate {
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 extern "C" extern const void* hkContainerTempAllocator_s_alloc[];
 
 struct hkArray48 {

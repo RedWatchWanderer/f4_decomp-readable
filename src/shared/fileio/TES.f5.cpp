@@ -11,6 +11,11 @@
 #include "BSSpinLock.h"
 #include <xmmintrin.h>
 #include <float.h>
+#include "BSHandleRefObject.h"
+#include "BSTEventSink.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "BSTArray_inst.h"
+#include "BSTEventSource.h"
 
 // @f4 0x140107b20
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -36,25 +41,10 @@ public:
 static inline float SqrXYLength(const NiPoint3& point) {
     return point.y * point.y + point.x * point.x;
 }
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
-template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
-class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
-template<class Event> class BSTEventSource {
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*, BSTArrayHeapAllocator> pSinksA, pPendingRegistersA, pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 struct OBJ_REFR {
     NiPoint3A Angle, Location;
     TESBoundObject* pObjectReference;

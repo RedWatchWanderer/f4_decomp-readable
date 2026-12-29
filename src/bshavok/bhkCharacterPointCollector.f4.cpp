@@ -9,6 +9,9 @@
 #include "NiRefObject.h"
 #include <xmmintrin.h>
 #include "Setting.h"
+#include "NiPointer.h"
+#include "shared/CFilter.h"
+#include "BSTAlignedHeapArrayAllocatorBase.h"
 
 // @f4 0x141e1af90
 namespace ns_bhkCharacterPointCollector_dtor {
@@ -47,10 +50,6 @@ public:
         m_earlyOutThreshold = g_vectorfConstants_34_m128_f32_0;
         m_hits.clear();
     }
-};
-template<class T> struct NiPointer {
-    T* ptr;
-    ~NiPointer() { if (ptr) ptr->DecRefCount(); }
 };
 class BSTAlignedHeapArrayAllocatorBase {
 public:
@@ -124,11 +123,6 @@ private:
     int eOldContext;
 };
 
-class CFilter {
-public:
-    CFilter() : uiFilter(0) {}
-    uint32_t uiFilter;
-};
 
 template <class T>
 class BSTArrayIterator {
@@ -456,11 +450,6 @@ public:
 typedef bhkCharacterPointCollector::CollisionData CollisionData;
 static_assert(sizeof(CollisionData) == 128, "collision record size");
 
-class BSTAlignedHeapArrayAllocatorBase {
-public:
-    void* pBuffer;
-    unsigned int iAllocSize;
-};
 
 template<int Alignment> class BSTAlignedHeapArrayAllocator {
 public:

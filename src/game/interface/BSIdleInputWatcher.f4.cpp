@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
+#include "BSTEventSink.h"
 
 // @f4 0x1409e5f40
 namespace ns_BSIdleInputWatcher_ctor {
@@ -26,7 +27,6 @@ public:
 };
 class MenuOpenCloseEvent;
 class IdleInputEvent;
-template<class T> class BSTEventSink {public: virtual ~BSTEventSink();};
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 extern void BSTArrayBase_ctor(BSTArrayBase*);
 struct ConstructedHeapAllocator : BSTArrayHeapAllocator {ConstructedHeapAllocator() {BSTArrayHeapAllocator_ctor(this);}};

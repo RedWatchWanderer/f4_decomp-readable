@@ -35,6 +35,9 @@
 #include "shared/RemovedEntry.h"
 #include "shared/ScatterEntry.h"
 #include "shared/TableEntry.h"
+#include "ENUM_FORM_ID.h"
+#include "BSTArray_inst.h"
+#include "shared/HashEntry.h"
 
 // @f4 0x1412e1cc0
 namespace ns_BGSGameScriptHandlePolicy_lambda_3917b636_operator_call {
@@ -240,7 +243,6 @@ bool GameScript::HandlePolicy::HandleIsType(unsigned auiType, unsigned __int64 a
 namespace ns_GameScript_HandlePolicy_GetHandleType {
 // src: PC_PDB_2019 0x1412e2030
 
-enum ENUM_FORM_ID {};
 
 class BGSBaseAlias;
 
@@ -1462,14 +1464,6 @@ char* GameScript_DataFileHandleReaderWriter_ctor(char* p0, char* p1, char* p2)
 // @f4 0x1412e4850
 namespace ns_GameScript_DataFileHandleReaderWriter_WriteFormID {
 
-class MemoryManager
-{
-public:
-    class AutoScrapBuffer
-    {
-        void* data;
-    };
-};
 
 namespace BSStorageDefs
 {
@@ -2980,22 +2974,8 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A form.  src: RTTI
-class TESForm;
 
 // A base object that can be placed in the world.  src: RTTI
 class TESBoundObject;
@@ -3080,7 +3060,6 @@ namespace ns_BGSInventoryItem_ForEachExtraList_GameScript_FindRefrObjVisitor {
 
 namespace BSContainer { enum ForEachResult { kContinue = 1, kBreak = 0 }; }
 
-class TESObjectREFR;
 template <unsigned B, unsigned S> class BSUntypedPointerHandle { public: unsigned int bits; };
 template <class T, class H = BSUntypedPointerHandle<21,5> > class BSPointerHandle { public: H h; };
 
@@ -3194,12 +3173,6 @@ bool BSTScatterTableKernel_GetAt_BGSGameScriptHandlePolicy(Table* t, Entry* entr
 
 // @f4 0x1412e6390
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_bool_BGSGameScriptHandlePolicy {
-struct HashEntry
-{
-    uint64_t key;
-    uint8_t value;
-    HashEntry* next;
-};
 
 struct HashTable
 {
@@ -3285,7 +3258,6 @@ void BSTScatterTableBase_KillTable_uint64_uint(PoolOwner* owner, void (*release)
 
 // @f4 0x1412e64c0
 namespace ns_BSTScatterTableBase_KillTable_BGSGameScriptHandlePolicy {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -3350,7 +3322,6 @@ void BSTScatterTableBase_KillTable_BGSGameScriptHandlePolicy(HashMap* map, Entry
 
 // @f4 0x1412e6580
 namespace ns_BSTScatterTableBase_KillTable_MergeHandlePromoteFunctor {
-struct MemoryManager;
 struct EntryOwner;
 struct EntryKey;
 
@@ -4961,7 +4932,6 @@ void BSTScatterTableBase_Rehash_uint64_bool(ScatterTable* table)
 
 // @f4 0x1412e8060
 namespace ns_BSTArray_Remove_BSInputEnableLayer {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence);

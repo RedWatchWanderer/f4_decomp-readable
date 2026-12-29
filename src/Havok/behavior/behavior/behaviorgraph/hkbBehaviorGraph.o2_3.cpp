@@ -6,6 +6,9 @@
 #include <intrin.h>
 #include "shared/ValueBuffer.h"
 #include "shared/hkFixedArray.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include "hkbGeneratorOutput.h"
 
 // @f4 0x141744340
 namespace ns_hkLocalArray_hkbStateListener_ctor {
@@ -58,19 +61,7 @@ TYPE* hkAllocateStack(int n, const char* what)
 
 class hkbStateListener;
 
-template <typename T>
-class hkArrayBase {
-public:
-    enum { DONT_DEALLOCATE_FLAG = (int)0x80000000 };
 
-    hkArrayBase() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-struct hkContainerHeapAllocator {};
 
 template <typename T, typename Allocator = hkContainerHeapAllocator>
 class hkArray : public hkArrayBase<T> {
@@ -136,7 +127,6 @@ public:
     hkLocalBuffer(int capacity, const char* what);
 };
 
-class hkbGeneratorOutput;
 
 // src: PC_PDB_2019 0x1417443d0
 template <>
@@ -154,14 +144,8 @@ namespace ns_hkLocalPointerMap_ctor_short {
 extern unsigned hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
-template <typename T> struct hkMapOperations
-{
-};
 
 class hkbNodeInternalStateInfo;
-struct hkContainerHeapAllocator
-{
-};
 
 class hkLifoAllocator
 {
@@ -617,22 +601,6 @@ struct Elem {
     uint64_t f[2];
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerTempAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkbUtils_NodeBehaviorPair_hkContainerTempAllocator_dtor
@@ -687,24 +655,7 @@ public:
     mutable long m_memSizeAndRefCount;
 };
 
-template <class T>
-class hkRefPtr
-{
-public:
-    ~hkRefPtr()
-    {
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = 0;
-    }
 
-    T* m_pntr;
-};
-
-// A reference to any referenced object (it also keeps its class, not used here).
-class hkRefVariant : public hkRefPtr<hkReferencedObject>
-{
-};
 
 namespace hkArrayUtil
 {

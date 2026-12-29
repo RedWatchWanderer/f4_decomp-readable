@@ -5,6 +5,8 @@
 #include "MemoryManager.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // src: PC_PDB_2019 0x140003110
 inline void operator delete(void* apPtr)
@@ -97,10 +99,6 @@ public:
 	TMapType* pPtr;
 };
 
-// src: PDB 1.10.155 (struct BSTScatterTableDefaultKVStorage)
-struct BSTScatterTableDefaultKVStorage
-{
-};
 
 // src: PDB 1.10.155 (BSTScatterTableDefaultHashPolicy<TKey>: Hash)
 template <class TMapKey>
@@ -123,11 +121,6 @@ struct BSTScatterTableEntry
 	BSTScatterTableEntry* next;
 };
 
-// src: PDB 1.10.155 (BSTScatterTableHeapAllocator<TEntry>)
-template <class TMapEntry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 // src: PDB 1.10.155 (BSTScatterTableTraits<TKey, TValue, TStorage, THashPolicy, TAllocator, 8>)
 template <class TMapKey, class TMapValue, class TMapStorage, class TMapHashPolicy, class TMapAllocator, unsigned int uiMinSize>

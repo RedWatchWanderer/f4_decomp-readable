@@ -13,6 +13,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSScript_ICachedErrorMessage.h"
 #include "MemoryManager.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 inline void* operator new(size_t, void* apMemory) { return apMemory; }
 inline void operator delete(void*, void*) {}
@@ -204,11 +205,6 @@ public:
     virtual bool Pop(T& arMessage) = 0;
 };
 
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();
-    void* pArena;
-};
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase
 {

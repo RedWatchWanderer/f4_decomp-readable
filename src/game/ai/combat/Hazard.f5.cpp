@@ -19,6 +19,10 @@
 #include "Setting.h"
 #include "MemoryManager.h"
 #include "BSTEventSource.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BGSObjectInstance.h"
+#include "BSFixedString.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x140fbcf20
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -40,14 +44,11 @@ inline void operator delete(void* apPtr)
 class ActorCause;
 class BGSAnimationSequencer;
 class BGSDialogueBranch;
-class BGSEquipIndex;
 class BGSEquipSlot;
 class BGSLocation;
-class BGSObjectInstance;
 class BGSOutfit;
 class BGSScene;
 class BSFaceGenNiNode;
-class BSFixedString;
 class DialogueResponse;
 class ExtraDataList;
 class HandleManager;
@@ -249,20 +250,6 @@ public:
     const T& operator[](unsigned int aiIndex) const { return static_cast<const T*>(this->QBuffer())[aiIndex]; }
 };
 
-// src: PDB 1.10.155 (class template BSTEventSource, members mLock, pSinksA, pPendingRegistersA,
-// pPendingUnregistersA and cNotifying; the size, 0x58): a private stand-in for the flag-only
-// BSTEventSource header, which pulls in the kit BSTArray definition this text replaces
-template <class TEvent>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<TEvent>*, BSTArrayHeapAllocator> pSinksA;
-    BSTArray<BSTEventSink<TEvent>*, BSTArrayHeapAllocator> pPendingRegistersA;
-    BSTArray<BSTEventSink<TEvent>*, BSTArrayHeapAllocator> pPendingUnregistersA;
-    unsigned char cNotifying;
-    unsigned char unknown051[0x7];
-};
 
 // src: PDB 1.10.155 (class and members at their offsets, the size, 0x18)
 class MagicTarget
@@ -626,17 +613,13 @@ inline void operator delete(void* apPtr)
 class ActorCause;
 class BGSAnimationSequencer;
 class BGSDialogueBranch;
-class BGSEquipIndex;
 class BGSEquipSlot;
 class BGSLocation;
-class BGSObjectInstance;
 class BGSOutfit;
 class BGSScene;
 class BSFaceGenNiNode;
-class BSFixedString;
 class DialogueResponse;
 class ExtraDataList;
-class HandleManager;
 class TESActorBase;
 class TESObjectCELL;
 class TESTopicInfo;

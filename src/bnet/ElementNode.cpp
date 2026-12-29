@@ -15,6 +15,7 @@
 #include <stdarg.h>
 #include <stddef.h>
 #include <ctype.h>
+#include "shared/StringView.h"
 
 // @f4 0x142624d90
 namespace ns_bnet_ElementNode_GetElementNodeArray_64 {
@@ -194,10 +195,6 @@ void* bnet_ElementNode_GetChildren(UnkObject* self) {
 
 // @f4 0x14262ee50
 namespace ns_bnet_ElementNode_GetSubStringArray_40 {
-struct StringView {
-  const char *text;
-  size_t length;
-};
 struct ResponseValue {
   unsigned type;
   char metadata[20];
@@ -311,10 +308,6 @@ void* bnet_ElementNode_GetValue(UnkObject* self) {
 
 // @f4 0x1426310c0
 namespace ns_bnet_ElementNode_GetSubStringArray_16 {
-struct StringView {
-  const char *text;
-  size_t length;
-};
 struct ResponseValue {
   unsigned type;
   char metadata[20];
@@ -403,10 +396,6 @@ int bnet_ElementNode_GetSubStringArray_16(const ResponseNode *root, const char *
 
 // @f4 0x1426333f0
 namespace ns_bnet_ElementNode_GetSubStringArray_8 {
-struct StringView {
-  const char *text;
-  size_t length;
-};
 struct ResponseValue {
   unsigned type;
   char metadata[20];
@@ -1974,10 +1963,6 @@ namespace bnet {
 
 // @f4 0x1426a1a70
 namespace ns_bnet_ElementNode_GetSubStringArray_10 {
-struct StringView {
-  const char *text;
-  size_t length;
-};
 struct ResponseValue {
   unsigned type;
   char metadata[20];

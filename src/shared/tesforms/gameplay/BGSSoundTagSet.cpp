@@ -16,6 +16,10 @@
 #include "shared/ScatterTable.h"
 #include "shared/ScrapBuffer.h"
 #include "shared/TableEntry.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/FixedStr.h"
+#include "shared/FixedString.h"
+#include "MemoryManager.h"
 
 // @f4 0x1402deb70
 namespace ns_BGSSoundTagSet_ctor {
@@ -886,9 +890,6 @@ struct BSFixedString {
     uint64_t data;
 };
 
-struct NoOpPreviousValueFunctor {
-    uint8_t dummy;
-};
 
 struct SoundTagTable {
     uint8_t pad00[0x20];
@@ -1108,7 +1109,6 @@ void BSTScatterTableBase_KillTable_BSFixedString_BGSSoundDescriptorForm(Containe
 // @f4 0x1402df6f0
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BGSSoundDescriptorForm_NoOpPreviousValueFunctor {
 typedef void* PtrT;
-struct FixedStr { const void* pData; };
 extern "C" void BSFixedString_ctor_2(FixedStr* dst, const FixedStr* src);
 struct ScatterEntry;
 struct ScatterTable;
@@ -1662,10 +1662,6 @@ void* BSFixedStringBGSSoundDescriptorFormEntryAllocator::BSTScatterTableHeapAllo
 
 // @f4 0x1402e0110
 namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedString_BGSSoundDescriptorForm {
-struct FixedString
-{
-    const char* entry;
-};
 
 struct Callback;
 struct EventSource;
@@ -1692,7 +1688,6 @@ void BSTScatterTableKernel_ConstructEntry_BSFixedString_BGSSoundDescriptorForm(E
 
 // @f4 0x1402e0160
 namespace ns_ConcreteFormFactory_BGSSoundTagSet_153_Create {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
@@ -1712,7 +1707,6 @@ public:
     unsigned char formType;
 };
 
-class BSFixedString;
 class BGSSoundDescriptorForm;
 extern char BSTScatterTableKernel_deadbeef_BSFixedString_BGSSoundDescriptorForm;
 

@@ -8,15 +8,6 @@
 
 // @f4 0x141f5f610
 namespace ns_hkMultipleVertexBuffer_ctor {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int) = 0;
-    virtual void blockFree(void*, int) = 0;
-    virtual void* bufAlloc(int&) = 0;
-    virtual void bufFree(void*, int) = 0;
-};
 struct hkContainerHeapAllocator
 {
     struct Allocator;
@@ -28,26 +19,8 @@ __forceinline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
     return *reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
 }
 
-class hkBool
-{
-public:
-    unsigned char m_bool;
-    __forceinline hkBool() {}
-    __forceinline hkBool(bool value) : m_bool(value) {}
-    __forceinline hkBool(const hkBool& other) : m_bool(other.m_bool) {}
-    __forceinline void operator=(bool value) { m_bool = value; }
-    __forceinline void operator=(const hkBool& other) { m_bool = other.m_bool; }
-    __forceinline operator bool() const { return m_bool != 0; }
-};
 
-enum hkResultEnum { HK_SUCCESS, HK_FAILURE };
 
-struct hkResult
-{
-    __forceinline hkResult() {}
-    __forceinline hkResult(hkResultEnum result) : m_enum(result) {}
-    int m_enum;
-};
 
 namespace hkTrait
 {
@@ -62,40 +35,12 @@ template<> struct hkIsPodType<short>
 {
     typedef hkTrait::TraitBool<true> type;
 };
-class hkMatrix4f;
 template<> struct hkIsPodType<hkMatrix4f>
 {
     typedef hkTrait::TraitBool<true> type;
 };
 
-struct hkArrayUtil
-{
-    static hkResult _reserve(hkMemoryAllocator&, void*, int, int);
-    template<class T> static __forceinline void destruct(T*, int, hkTrait::TraitBool<true>) {}
-    template<class T> static __forceinline void construct(T*, int, hkTrait::TraitBool<true>) {}
-    template<class T> static __forceinline void destruct(T* data, int count, hkTrait::TraitBool<false>)
-    {
-        for (int index = count - 1; index >= 0; --index)
-            data[index].~T();
-    }
-    template<class T> static __forceinline void construct(T* data, int count, hkTrait::TraitBool<false>)
-    {
-        for (int index = 0; index < count; ++index)
-            new (data + index) T;
-    }
-    template<class T> static __forceinline void constructWithArray(T* destination, int count, const T* source, hkTrait::TraitBool<false>)
-    {
-        for (int index = 0; index < count; ++index)
-            new (destination + index) T(source[index]);
-    }
-};
 
-class __declspec(novtable) hkBaseObject
-{
-public:
-    virtual ~hkBaseObject();
-    virtual void __first_virtual_table_function__();
-};
 class hkClass;
 
 class __declspec(novtable) hkReferencedObject : public hkBaseObject
@@ -151,154 +96,9 @@ public:
 
 };
 
-template<class T>
-class hkRefPtr
-{
-public:
-    T* m_ptr;
-    __forceinline hkRefPtr() : m_ptr(0) {}
-    __forceinline hkRefPtr(const hkRefPtr& other)
-    {
-        if (other.m_ptr) other.m_ptr->addReference();
-        m_ptr = other.m_ptr;
-    }
-    __forceinline ~hkRefPtr()
-    {
-        if (m_ptr) m_ptr->removeReference();
-        m_ptr = 0;
-    }
-    __forceinline T* operator->() const { return m_ptr; }
-    __forceinline T* val() const { return m_ptr; }
-
-    __forceinline void operator=(T* pointer)
-    {
-        if (pointer) pointer->addReference();
-        if (m_ptr) m_ptr->removeReference();
-        m_ptr = pointer;
-    }
-};
-
-template<class T>
-class hkArrayBase
-{
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    __forceinline hkArrayBase(T* data, int size, int capacity) : m_data(data), m_size(size), m_capacityAndFlags(capacity) {}
-
-    __forceinline hkResult _reserve(hkMemoryAllocator& allocator, int capacity)
-    {
-        int currentCapacity = m_capacityAndFlags & 0x3fffffff;
-        if (currentCapacity < capacity)
-        {
-            int newCapacity = capacity < currentCapacity * 2 ? currentCapacity * 2 : capacity;
-            return hkArrayUtil::_reserve(allocator, this, newCapacity, sizeof(T));
-        }
-        return HK_SUCCESS;
-    }
-
-    __forceinline hkResult _reserveExactly(hkMemoryAllocator& allocator, int capacity)
-    {
-        if ((m_capacityAndFlags & 0x3fffffff) < capacity)
-            return hkArrayUtil::_reserve(allocator, this, capacity, sizeof(T));
-        return HK_SUCCESS;
-    }
-
-    __forceinline void setSizeUnchecked(int size)
-    {
-        typedef typename hkIsPodType<T>::type Trait;
-        hkArrayUtil::destruct(m_data + size, m_size - size, Trait());
-        hkArrayUtil::construct(m_data + m_size, size - m_size, Trait());
-        m_size = size;
-    }
-
-    __forceinline void _setSize(hkMemoryAllocator& allocator, int size)
-    {
-        _reserve(allocator, size);
-        setSizeUnchecked(size);
-    }
-
-    __forceinline void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size, typename hkIsPodType<T>::type());
-        m_size = 0;
-    }
-
-    void _append(hkMemoryAllocator&, const T*, int);
-
-    __forceinline T* begin() { return m_data; }
-    __forceinline const T* begin() const { return m_data; }
-    __forceinline int getSize() const { return m_size; }
-    __forceinline T& operator[](int index) { return m_data[index]; }
-    __forceinline const T& operator[](int index) const { return m_data[index]; }
-
-    static __forceinline void copy(T* destination, const T* source, int count)
-    {
-        for (int index = 0; index < count; ++index)
-            destination[index] = source[index];
-    }
-
-protected:
-    __forceinline hkArrayBase& copyFromArray(hkMemoryAllocator& allocator,
-        const hkArrayBase& other, hkTrait::TraitBool<true>)
-    {
-        clear();
-        _append(allocator, other.m_data, other.m_size);
-        return *this;
-    }
-
-    __forceinline hkArrayBase& copyFromArray(hkMemoryAllocator& allocator, const hkArrayBase& other, hkTrait::TraitBool<false> trait)
-    {
-        int newSize = other.m_size;
-        int oldSize = m_size;
-        int commonSize = newSize;
-        if (commonSize > oldSize) commonSize = oldSize;
-        if ((m_capacityAndFlags & 0x3fffffff) < newSize)
-            _reserve(allocator, newSize);
-        hkArrayUtil::destruct(m_data + newSize, oldSize - newSize, trait);
-        copy(m_data, other.m_data, commonSize);
-        hkArrayUtil::constructWithArray(m_data + commonSize, newSize - commonSize, other.m_data + commonSize, trait);
-        m_size = newSize;
-        return *this;
-    }
-};
 
 
-template<class T, class Allocator = hkContainerHeapAllocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    __forceinline hkArray() : hkArrayBase<T>(0, 0, 0x80000000) {}
-    __forceinline hkResult reserve(int size)
-    {
-        return hkArrayBase<T>::_reserve(Allocator::get(this), size);
-    }
-    __forceinline hkResult reserveExactly(int size)
-    {
-        return hkArrayBase<T>::_reserveExactly(Allocator::get(this), size);
-    }
-    __forceinline void setSize(int size)
-    {
-        hkArrayBase<T>::_setSize(Allocator::get(this), size);
-    }
-    __forceinline hkArray& operator=(const hkArray& other)
-    {
-        this->copyFromArray(Allocator::get(this), other, typename hkIsPodType<T>::type());
-        return *this;
-    }
-    __forceinline ~hkArray()
-    {
-        this->clear();
-        if (this->m_capacityAndFlags >= 0)
-            Allocator::get(this).bufFree(this->m_data,
-                (this->m_capacityAndFlags & 0x3fffffff) * sizeof(T));
-        this->m_data = 0;
-        this->m_capacityAndFlags = 0x80000000;
-    }
 
-};
 
 class __declspec(novtable) hkMeshVertexBuffer : public hkReferencedObject
 {
@@ -400,52 +200,8 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter::s_memoryRouter (TLS index)
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-};
 
-class hkMemoryRouter
-{
-public:
-    static hkMemoryRouter& getInstance() { return *(hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter); }
-    hkMemoryAllocator& heap() { return *m_heap; }
 
-    char pad00[0x58];
-    hkMemoryAllocator* m_heap;          // 0x58
-};
-
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-
-    void addReference()
-    {
-        if (m_memSizeAndFlags)
-        {
-            long expected;
-            long updated;
-            do
-            {
-                expected = m_refAndSize;
-                updated = (((expected + 1) ^ expected) & 0xffff) ^ expected;
-            } while (_InterlockedCompareExchange(&m_refAndSize, updated, expected) != expected);
-        }
-    }
-
-    union
-    {
-        volatile long m_refAndSize;
-        struct
-        {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-    };
-};
 
 class hkMeshVertexBuffer : public hkReferencedObject
 {

@@ -7,13 +7,16 @@
 #include <emmintrin.h>
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "TESForm.h"
+#include "shared/TESObjectWEAP.h"
+#include "shared/FixedString.h"
+#include "SEX.h"
 
 // @f4 0x1405fe110
 namespace ns_TESRace_dtor {
 class BSFixedString { public: const char* data; ~BSFixedString(); };
 class BSFixedStringCS { public: const char* data; ~BSFixedStringCS(); };
 class BaseFormComponent { public: virtual ~BaseFormComponent() {} };
-class TESForm { public: virtual ~TESForm(); char formData[24]; };
 class TESFullName : public BaseFormComponent { public: BSFixedStringCS cFullName; };
 class TESDescription : public BaseFormComponent { public: char descriptionData[16]; };
 class TESSpellList { public: virtual ~TESSpellList(); void* spellData; };
@@ -133,14 +136,12 @@ class BGSSoundDescriptorForm : public TESForm {};
 class BGSArtObject : public TESForm {};
 class BGSTextureSet : public TESForm {};
 class BGSMovementType : public TESForm {};
-class TESObjectWEAP : public TESForm {};
 class ActorValueInfo : public TESForm {};
 class BGSExplosion : public TESForm {};
 class BGSDebris : public TESForm {};
 class BGSImpactDataSet : public TESForm {};
 class TESQuest : public TESForm {};
 struct RecordFile;
-struct FixedString { const char* text; };
 class FixedStringBuffer260 {
 public:
     char inlineBuffer[260];
@@ -195,7 +196,6 @@ class TESRace;
 struct Component;
 struct ComponentMethods { void* reserved[4]; void (*Link)(Component*, TESRace*); };
 struct Component { ComponentMethods* methods; char fields[24]; };
-struct FixedString;
 void BSFixedString_ctor(FixedString*);
 extern float NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z;
 struct FaceData {
@@ -272,7 +272,6 @@ MorphPair* TESRace_CreateMorphSlider(TESRace*, unsigned);
 MorphGroup* TESRace_GetMorphGroup(TESRace*, unsigned, FixedString*, bool);
 void BSCRC32_GenerateCRC_2(unsigned*, unsigned, unsigned);
 void BSTScatterTableBase_Rehash_Slider(MorphMap*);
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int*);
@@ -688,11 +687,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019
-enum SEX {
-    SEX_MALE = 0,
-    SEX_FEMALE = 1
-};
 
 namespace BGSCharacterTint {
 namespace Template {

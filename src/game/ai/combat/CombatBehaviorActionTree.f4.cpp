@@ -10,6 +10,11 @@
 #include "shared/CombatBehaviorTree.h"
 #include "shared/CombatStaticBlackboardMemberArray.h"
 #include "shared/NodeData.h"
+#include "NiPointer.h"
+#include "shared/OpNot.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/CombatStaticBlackboard.h"
+#include "shared/BGSSaveGameBuffer.h"
 
 // @f4 0x1410d9b30
 namespace ns_CombatBehaviorTreeActionEquipmentSelector_Initialize {
@@ -48,7 +53,6 @@ enum COMBAT_WEAPON_TYPE {
     kWeaponGrenade = 3,
     kWeaponThrown = 4
 };
-template <class T> class NiPointer;
 
 class CombatBehaviorEquipContext {
 public:
@@ -96,7 +100,6 @@ class CombatBehaviorRepeat;
 class CombatBehaviorDynamicConditionalNode;
 class ValueChildSelector;
 template <class S> class CombatBehaviorChildSelector;
-struct OpNot;
 
 template <class C, class F>
 class CombatBehaviorMemberFunc {
@@ -728,22 +731,13 @@ public:
 };
 
 // src: modding community (Buffout 4 PDB)
-class CombatBehaviorContextBase;
 // src: RTTI (class key)
 class CombatBehaviorEquipContext;
 
 // src: modding community (Buffout 4 PDB)
-template <class Context, class Base>
-class CombatBehaviorStaticBlackboardBase;
 
 typedef CombatBehaviorStaticBlackboardBase<CombatBehaviorEquipContext, CombatBehaviorContextBase> ContextBlackboard;
 
-// A singleton made on first use.  src: modding community (Buffout 4 PDB)
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T* QInstance();
-};
 
 // The singleton holding the context's blackboard layout.  src: modding community (Buffout 4 PDB)
 template <>
@@ -755,15 +749,6 @@ public:
     static CombatStaticBlackboardMemberArray<ContextBlackboard>* QInstance() { return BSTSingletonImplicit_QInstance_CombatBehaviorEquipContext(); }
 };
 
-// The blackboard part of a context.  src: modding community (Buffout 4 PDB)
-template <class Blackboard>
-class CombatStaticBlackboard {
-public:
-    CombatStaticBlackboard() { CombatStaticBlackboard_ctor_CombatBehaviorEquipContext(); }
-
-    // CombatStaticBlackboard<...EquipContext...>::CombatStaticBlackboard(void)  // src: modding community (Buffout 4 PDB)
-    CombatStaticBlackboard* CombatStaticBlackboard_ctor_CombatBehaviorEquipContext();
-};
 
 // The context CombatBehaviorEquipContext behaviors run in.  src: RTTI (name); layout src: reasoned (24 bytes)
 class CombatBehaviorEquipContext : public CombatStaticBlackboard<ContextBlackboard> {
@@ -833,20 +818,8 @@ public:
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class CombatBehaviorTreeNode;
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
-template <class T>
-class CombatStaticBlackboard {
-public:
-    CombatStaticBlackboard();
-    void LoadGame(BGSLoadGameBuffer* apBuffer);
-};
 
-class BGSSaveGameBuffer;
 class CombatObjectSaveLoadManager;
 class CombatObjectSharedSaveLoadManager;
 

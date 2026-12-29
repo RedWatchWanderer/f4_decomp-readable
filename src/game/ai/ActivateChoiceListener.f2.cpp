@@ -1,6 +1,11 @@
 // Functions of game/ai/ActivateChoiceListener in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "TESForm.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "Actor.h"
 
 // @f4 0x1408329a0
 namespace ns_ActivateChoiceListener_PopulateData {
@@ -21,12 +26,6 @@ public:
   unsigned value;
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() throw() { this->value = 0; }
-  BSPointerHandle(const BSPointerHandle &h) throw() { this->value = h.value; }
-};
 
 template <class T> class NiPointer {
 public:
@@ -59,7 +58,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -113,11 +111,6 @@ public:
   }
 };
 
-class TESForm {
-public:
-  virtual ~TESForm() throw();
-  char formData[0x18];
-};
 
 template <class CharT, int N, class Pol> class BSStringT {
 public:
@@ -127,7 +120,6 @@ public:
   const CharT *c_str() const throw() { return pString ? pString : ""; }
   bool Set(const CharT *apString, unsigned __int64 auiMaxLen) throw();
 };
-class DynamicMemoryManagementPol;
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 
 template <class CharT, int N, class Pol>
@@ -156,7 +148,6 @@ public:
   BGSObjectInstance(TESForm *apObject, TBO_InstanceData *apInstanceData) throw();
 };
 
-class Actor;
 class BGSEntryPoint {
 public:
   enum ENTRY_POINT { ACTIVATE = 0x51 };
@@ -262,12 +253,6 @@ public:
   unsigned value;
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() throw() { this->value = 0; }
-  BSPointerHandle(const BSPointerHandle &h) throw() { this->value = h.value; }
-};
 
 template <class T> class NiPointer {
 public:
@@ -311,11 +296,6 @@ public:
   unsigned int formID;
 };
 
-class TESForm {
-public:
-  virtual ~TESForm() throw();
-  char formData[0x18];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -342,7 +322,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   typedef BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > H;

@@ -1,4 +1,6 @@
 #include "f4_common.h"
+#include "shared/IPackageData.h"
+#include "BSTSingletonImplicit.h"
 
 class BSFixedString
 {
@@ -12,7 +14,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& arCRC, unsigned __int64 auiData, unsigned int auiSeed);
 }
 
-class IPackageData;
 
 template <class T>
 struct IBSTCreator
@@ -70,10 +71,6 @@ public:
     Entry* pEntries;
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-};
 
 template <class K, class Creator, unsigned int N, template <class> class Singleton>
 class BSTFactoryManager

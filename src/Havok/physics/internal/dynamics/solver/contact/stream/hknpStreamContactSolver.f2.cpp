@@ -3,6 +3,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hknpSolverInfo.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1416b3aa0
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
@@ -19,18 +20,8 @@ namespace ns_hknpStreamContactSolver_buildJacobianInplace {
 
 struct hknpBodyIdBaseDiscriminant;
 struct hknpSolverIdDiscriminant;
-// src: PC_PDB_2019 body identifier
-struct hknpBodyId : hkHandle<hkUint32, 2147483647, hknpBodyIdBaseDiscriminant> {};
 typedef hkHandle<hkUint32, 2147483647, hknpSolverIdDiscriminant> hknpSolverId;
 
-// src: PC_PDB_2019 rigid body
-class hknpBody
-{
-public:
-    hkUint8 prefix[0x60];
-    hknpBodyId m_id;
-    hkUint8 remaining[0x2c];
-};
 
 // src: PC_PDB_2019 motion state
 class hknpMotion
@@ -50,7 +41,6 @@ public:
     __forceinline bool isStatic() const { return m_solverId == hknpSolverId(0); }
 };
 
-struct hknpBodyQuality;
 struct hknpShape;
 class hknpMaterial;
 struct hknpManifoldCollisionCache;
@@ -109,7 +99,6 @@ struct hknpStreamContactJacobian
 };
 
 class hknpSimulationThreadContext;
-class hknpCdBody;
 struct hknpModifierSharedData;
 // src: PC_PDB_2019 collision cache destruction reason
 struct hknpCollisionCacheDestructReason { enum Enum {}; };

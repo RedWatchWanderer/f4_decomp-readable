@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "Setting.h"
+#include "shared/BSShader.h"
 
 // Files this thread's allocations under one memory context for the scope and restores it on exit.
 struct MemoryContextScope
@@ -18,7 +19,6 @@ void operator delete[](void* pMemory);
 extern void* BSShaderManager_St_spClipVolumeGeom_m_pObject; // shadow-pass gate global
 
 class BSLight;
-class BSShader;
 class BSGeometry;
 class BSRenderPass;
 class BSShaderAccumulator;
@@ -189,9 +189,6 @@ namespace BSGraphics
 }
 extern BSGraphics::Renderer BSGraphics_gRenderer; // ?gRenderer@BSGraphics@@3VRenderer@1@A
 
-class BSShader
-{
-};
 
 class BSUtilityShader : public BSShader
 {

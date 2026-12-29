@@ -22,6 +22,20 @@
 #include "BSExtraData.h"
 #include "shared/IMenu.h"
 #include "shared/MemberValue.h"
+#include "Actor.h"
+#include "shared/HandleManager.h"
+#include "shared/BSPointerHandleManagerInterface.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTArrayIterator.h"
+#include "NiAVObject.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "ActorValueOwner.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/TESObjectWEAP.h"
+#include "BSTSingletonImplicit.h"
+#include "NiPointer.h"
 
 // @f4 0x140baad50
 namespace ns_RobotModMenu_FillModSlotList {
@@ -153,32 +167,7 @@ namespace BSContainer {
 enum ForEachResult { STOP, CONTINUE };
 }
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long refCount;
-};
-
-class TESObjectREFR {
-public:
-    void IncRefCount() { handleRefObject.IncRefCount(); }
-    void DecRefCount() { handleRefObject.DecRefCount(); }
-
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    BSHandleRefObject handleRefObject;
-};
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle {
@@ -442,7 +431,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-class TESForm;
 
 // The engine's containers.  src: PC_PDB_2019 (namespace name)
 namespace BSContainer {
@@ -624,17 +612,8 @@ void RobotModMenu::SwitchMod(int aiIndex, Scaleform::GFx::Value& aEntryList)
 
 // @f4 0x140babbd0
 namespace ns_RobotModMenu_BuildPossibleModList {
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *sourceFiles;
-  unsigned formFlags, formID;
-  unsigned short inGameFormFlags;
-  unsigned char formType;
-};
 
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle;
-template <class T, class Handle> class BSPointerHandle;
 template <class T> class NiPointer;
 extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &aHandle, NiPointer<TESObjectREFR> &spSmartPointerOut) throw();
 template <class T> class NiPointer {
@@ -652,38 +631,12 @@ template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned value;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle(const BSPointerHandle &h) { this->value = h.value; }
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 extern ObjectRefHandle BuildABot_QBuildRobot() throw();
-class HandleManager;
-template <class T, class Manager> class BSPointerHandleManagerInterface {
-public:
-  static NiPointer<T> GetSmartPointer(const ObjectRefHandle &aHandle) throw() {
-    NiPointer<T> sp;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(aHandle, sp);
-    return sp;
-  }
-};
 
 extern void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator *self) throw();
 
-struct BSTArrayIteratorBase {
-  ~BSTArrayIteratorBase() throw() {}
-};
-template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
-  T *current;
-  explicit BSTArrayIterator(T *p) throw() : current(p) {}
-  T &operator*() const throw() { return *current; }
-  BSTArrayIterator &operator++() throw() {
-    ++current;
-    return *this;
-  }
-  bool operator!=(const BSTArrayIterator &other) const throw() { return current != other.current; }
-};
 template <class T> class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
   T *pbegin() {
@@ -1177,7 +1130,6 @@ public:
     }
 };
 
-class NiAVObject;
 class BGSKeyword;
 class BGSComponent;
 
@@ -1470,14 +1422,7 @@ namespace BSContainer {
     };
 }
 
-// A record of the game's data.  src: PC_PDB_2019 (class name); size src: modding community (CommonLibF4)
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint8_t pad08[0x18];
-};
 class TESBoundObject;
-class NiAVObject;
 
 // The robot workbench.  src: PC_PDB_2019 (namespace name)
 namespace BuildABot {
@@ -1641,26 +1586,11 @@ public:
 };
 
 
-// Event sink interface.  src: RTTI
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 // A BSTArray of event sinks on the heap allocator.
 struct Unknown_SinkArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
-// An event source.  src: PC_PDB_2019 (BSTEventSource layout)
-template <class T>
-struct BSTEventSource {
-    BSSpinLock lock;
-    Unknown_SinkArray sinks;
-    Unknown_SinkArray pendingRegisters;
-    Unknown_SinkArray pendingUnregisters;
-    int8_t notifying;
-};
 
 // A NiPoint3 aligned to 16 bytes.  src: PC_PDB_2019 NiPoint3A
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
@@ -1702,11 +1632,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 ActorValueOwner
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
 
 // src: PC_PDB_2019 ActorValueEvents
 namespace ActorValueEvents {
@@ -1779,10 +1704,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -1872,12 +1793,6 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QBuildRobot();
 }
 
 
-// Locks a BSReadWriteLock for reading.  src: PC_PDB_2019 (BSAutoLockReadLockPolicy)
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
 
 // src: PC_PDB_2019 BGSObjectInstanceExtra
@@ -1942,7 +1857,6 @@ public:
 
     uint32_t uiRefCount;
 };
-class NiAVObject;
 
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
 class TESForm {
@@ -2144,10 +2058,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -2160,9 +2070,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -2516,10 +2423,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -2532,9 +2435,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -2626,7 +2526,6 @@ const char* RobotModMenu::GetCurrentName()
 
 // @f4 0x140baca10
 namespace ns_RobotModMenu_RenameCurrent {
-class HandleManager;
 class ActorValueInfo;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -2648,24 +2547,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: RTTI (ActorValueOwner)
 // src: PC_PDB_2019 0x14042e840 (ActorValueOwner::SetActorValue, slot 9 of the Actor table for this base)
@@ -3020,25 +2901,6 @@ public:
     TBO_InstanceData* GetInstanceData() const;
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&m_uiRefCount, -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(&m_uiRefCount);
-    }
-
-    volatile long m_uiRefCount;
-};
 
 class TESObjectREFR
 {
@@ -3085,7 +2947,6 @@ public:
     uint32_t m_iBits;
 };
 
-class HandleManager;
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle
@@ -3244,25 +3105,7 @@ public:
 }
 }
 
-template <class T>
-struct BSTArrayConstIterator {
-    explicit BSTArrayConstIterator(const T* current) : pCurrent(current) {}
-    ~BSTArrayConstIterator() {}
-    bool operator!=(const BSTArrayConstIterator& other) const { return pCurrent != other.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++() {
-        ++pCurrent;
-        return *this;
-    }
 
-    const T* pCurrent;
-};
-
-template <class T>
-struct BSTArrayIterator : BSTArrayConstIterator<T> {
-    explicit BSTArrayIterator(T* current) : BSTArrayConstIterator<T>(current) {}
-    T& operator*() const { return *const_cast<T*>(this->pCurrent); }
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -3381,14 +3224,6 @@ public:
     virtual float GetActorValue(const ActorValueInfo*);
 };
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        const long remaining = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if ((remaining & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class ExtraDataList {
 public:
@@ -3452,7 +3287,6 @@ struct RobotInstanceData {
     BSTArray<TESBoundObject*>* pForcedInventory;
 };
 
-class TESObjectWEAP;
 struct WeaponCount {
     TESObjectWEAP* First;
     unsigned Second;
@@ -3487,10 +3321,6 @@ public:
     ActorValueInfo* pCARRY_WEIGHT;
 };
 
-template <class T> class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 extern unsigned S3_RobotModMenu;
 extern bool BuildABot_ItemCardUpdateQueued;
@@ -3822,16 +3652,6 @@ public:
     long refCount;
 };
 
-class TESObjectREFR {
-public:
-    void DecRefCount() { handleRefObject.DecRefCount(); }
-
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    BSIntrusiveRefCounted handleRefObject;
-};
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle {
@@ -4565,10 +4385,8 @@ namespace ns_RobotModMenu_ShowBaseBotConfirm {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class TESForm;
 class TESBoundObject;
 class BGSInventoryList;
-class HandleManager;
 
 class BGSTypedFormValuePair {
 public:
@@ -5022,7 +4840,6 @@ public:
 };
 
 class TESContainer;
-class TESForm;
 
 // src: PC_PDB_2019 (TESObjectREFR::pInventoryList at 0xf8)
 class TESObjectREFR
@@ -5032,16 +4849,6 @@ public:
     BGSInventoryList* pInventoryList;
 };
 
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
-
-    T* pObject;
-};
 
 TESContainer* TESObjectREFR_HasContainer(TESObjectREFR* apRef);   // TESObjectREFR::HasContainer
 
@@ -5570,7 +5377,6 @@ int PerkVisitor::RobotModMenu_lambda_3e9a314c_operator_call(Perk* perk, uint8_t 
 
 // @f4 0x140bb05d0
 namespace ns_RobotModMenu_lambda_69949924_operator_call {
-class Actor;
 class TESAmmo;
 class EnchantmentItem;
 class ActorValueInfo;
@@ -5776,7 +5582,6 @@ int lambda_699499244ecfb084a60abfa49fb3b0d2::operator()(TESForm *apObj) const {
 
 // @f4 0x140bb0bc0
 namespace ns_RobotModMenu_lambda_8dff298f_operator_call {
-class TESForm;
 class EffectItem;
 
 class TBO_InstanceData {

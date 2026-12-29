@@ -14,6 +14,8 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "shared/Form.h"
+#include "MemoryManager.h"
 
 // @f4 0x1412b0aa0
 namespace ns_SleepWaitMenu_lambda_3917b636_operator_call {
@@ -495,14 +497,6 @@ __int64 SleepWaitMenu_lambda_5dc8ed87_operator_call(const EquippedWeaponCollecto
 
 // @f4 0x1412b1cf0
 namespace ns_SleepWaitMenu_lambda_351f9c8f_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -840,7 +834,6 @@ template void InstantiateVtable<SleepWaitMenu>();
 // @f4 0x1412b21e0
 namespace ns_BSTEventSink_BGSAppPausedEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);

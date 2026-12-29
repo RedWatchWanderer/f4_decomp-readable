@@ -1,11 +1,11 @@
 #include "Actor.h"
 #include "NiTransform.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
 
 class BGSKeyword;
-class NiAVObject {};
 class NiNode : public NiAVObject {};
 
-template<class T> class NiPointer;
 template<> class NiPointer<Actor> {
 public:
     Actor* m_pObject;

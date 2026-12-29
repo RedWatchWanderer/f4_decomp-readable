@@ -19,6 +19,16 @@
 #include "shared/PathPoint.h"
 #include "shared/SearchLimits.h"
 #include "shared/SearchSettings.h"
+#include "shared/HandleManager.h"
+#include "BSFixedString.h"
+#include "shared/CombatBehaviorTree.h"
+#include "shared/CombatBehaviorStack.h"
+#include "shared/CombatPathingGoalPolicyRetreat.h"
+#include "shared/CombatPathingSearchPolicyStandard.h"
+#include "shared/CombatPathingSearchPolicyCovered.h"
+#include "shared/CombatPathingSearchPolicyTunnel.h"
+#include "shared/CombatPathingGoalPolicy.h"
+#include "BSScrapArray.h"
 
 // @f4 0x1410f7a60
 namespace ns_CombatBehaviorContextCloseMovement_CheckShouldFallbackToRanged {
@@ -77,7 +87,6 @@ namespace ns_CombatBehaviorFallbackToRanged_Enter {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class HandleManager;
 
 namespace Private
 {
@@ -305,9 +314,7 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 };
 }
 
-class BSFixedString;
 class CombatDelegateBase;
-class CombatBehaviorTree;
 class CombatEventSource
 {
     Private::BSTHashMap<unsigned, Private::BSTSmallArray<CombatDelegateBase, 2>*> Map;  // +00
@@ -374,13 +381,6 @@ public:
     CombatController* pCombatController;
 };
 
-class CombatBehaviorStack
-{
-public:
-    char* pBuffer;  // name inferred
-    unsigned uiCapacity;  // name inferred from buffer growth
-    unsigned uiUsed;  // name inferred from stack allocation
-};
 
 class CombatBehaviorThread
 {
@@ -812,14 +812,6 @@ struct SearchSettings {
     return Coverage(false);
   }
 };
-struct CombatPathingGoalPolicyRetreat {
-  char state[0x18];
-};
-struct CombatPathingSearchPolicyStandard {
-  const struct CombatSearchRequest *request;
-  const struct CombatPathingState *state;
-  bool reverse;
-};
 struct CombatNavmeshSearch {
   char header[0x10];
   char pool[0x58];
@@ -968,12 +960,6 @@ public:
                         const BSFastNavmeshEdgeHandle& arEdge, float afDist) const;
 };
 
-class CombatPathingSearchPolicyCovered {
-public:
-    uint8_t unk00[0x18];
-    float CalculateCost(const CombatNavmeshSearchNode& arFrom, const CombatNavmeshSearchNode& arTo,
-                        const BSFastNavmeshEdgeHandle& arEdge, float afDist) const;
-};
 
 template <class BasePolicy>
 class CombatPathingSearchPolicyTunnel : public BasePolicy {
@@ -1124,25 +1110,7 @@ public:
                         const BSFastNavmeshEdgeHandle& arEdge, float afDist) const;
 };
 
-class CombatPathingSearchPolicyCovered {
-public:
-    uint8_t unk00[0x18];
-    float CalculateCost(const CombatNavmeshSearchNode& arFrom, const CombatNavmeshSearchNode& arTo,
-                        const BSFastNavmeshEdgeHandle& arEdge, float afDist) const;
-};
 
-template <class BasePolicy>
-class CombatPathingSearchPolicyTunnel : public BasePolicy {
-public:
-    float fTunnelCost;
-    __forceinline float CalculateCost(const CombatNavmeshSearchNode& arFrom, const CombatNavmeshSearchNode& arTo,
-                                      const BSFastNavmeshEdgeHandle& arEdge, float afDist) const {
-        if (arEdge.usEdge == 0xFFFF) {
-            return fTunnelCost;
-        }
-        return BasePolicy::CalculateCost(arFrom, arTo, arEdge, afDist);
-    }
-};
 
 template <class GoalPolicy, class SearchPolicy>
 class CombatNavmeshSearchT : public AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3> {
@@ -1743,14 +1711,6 @@ public:
                                            float, unsigned short, unsigned char,
                                            CombatFlagsT<char>) throw();
 };
-class CombatPathingGoalPolicy {
-protected:
-  CombatNavmeshSearch *pSearch;
-};
-class CombatPathingGoalPolicyRetreat : public CombatPathingGoalPolicy {
-  NiPoint3 Location;
-  float fMinDistance;
-};
 class CombatPathingSearchPolicyStandard {
 public:
   CombatNavmeshSearch *search;
@@ -1767,10 +1727,6 @@ extern const float real_38d1b717;
 template <class V, class K> struct BSTTuple {
   V first;
   K second;
-};
-struct BSScrapArrayAllocator {
-  void *heap, *data;
-  unsigned capacity;
 };
 extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
@@ -2089,14 +2045,6 @@ public:
                                            float, unsigned short, unsigned char,
                                            CombatFlagsT<char>) throw();
 };
-class CombatPathingGoalPolicy {
-protected:
-  CombatNavmeshSearch *pSearch;
-};
-class CombatPathingGoalPolicyRetreat : public CombatPathingGoalPolicy {
-  NiPoint3 Location;
-  float fMinDistance;
-};
 class CombatPathingSearchPolicyStandard {
 public:
   CombatNavmeshSearch *search;
@@ -2113,10 +2061,6 @@ extern const float real_38d1b717;
 template <class V, class K> struct BSTTuple {
   V first;
   K second;
-};
-struct BSScrapArrayAllocator {
-  void *heap, *data;
-  unsigned capacity;
 };
 extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
@@ -2306,8 +2250,6 @@ void BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Insert(Array<Item24>
 void BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(void* arr1a8, Item40* item);
 }
 
-struct CombatPathingGoalPolicyRetreat {};
-struct CombatPathingSearchPolicyStandard {};
 template <class T0, class T1>
 struct CombatNavmeshSearchTunnel {
     uint8_t pad000[0x178];

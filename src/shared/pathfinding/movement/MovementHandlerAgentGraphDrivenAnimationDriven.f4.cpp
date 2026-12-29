@@ -4,20 +4,14 @@
 #include <intrin.h>
 #include "shared/BSTFactoryManager.h"
 #include "shared/BSTScatterTable.h"
+#include "NiRefObject.h"
+#include "TESObjectREFR.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x140282d90
 namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_UpdateSmallDelta {
-class NiRefObject {
-public:
-	virtual void Destructor();
-	virtual void DeleteThis();
-	volatile long m_uiRefCount;
-
-	void DecRefCount() {
-		if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-			DeleteThis();
-	}
-};
 
 class TESObjectREFRBase {
 public:
@@ -25,7 +19,6 @@ public:
 	unsigned char raw[0x18];
 };
 
-class TESObjectREFR : public TESObjectREFRBase, public NiRefObject {};
 
 template <class T>
 class NiPointer {
@@ -41,13 +34,7 @@ public:
 	unsigned int bits;
 };
 
-template <class T, class Handle>
-class BSPointerHandle {
-public:
-	Handle handle;
-};
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -185,9 +172,6 @@ public:
     static void RegisterSaveType(uint8_t saveType, const BSFixedString& name);
 };
 
-struct NoOpPreviousValueFunctor {
-    uint8_t dummy;
-};
 
 extern "C" {
 extern uint32_t S2_MovementHandlerAgentGraphDrivenAnimation;

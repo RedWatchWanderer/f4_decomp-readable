@@ -6,28 +6,14 @@
 #include <cfloat>
 #include "NiPoint3.h"
 #include "Setting.h"
+#include "MemoryManager.h"
+#include "shared/NiQuaternion.h"
 
 // @f4 0x141c37cb0
 namespace ns_NiBSplineCompTransformInterpolator_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-class MemoryManager
-{
-public:
-    static MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    __declspec(nothrow) void* Allocate(size_t size, unsigned int alignment, bool aligned);
-    void Deallocate(void* memory, bool aligned);
-
-protected:
-    static __declspec(nothrow) void UpdateInitState(char* buffer, unsigned int* fence);
-};
 
 enum MEM_CONTEXT : int
 {
@@ -152,7 +138,6 @@ public:
     NiPointer<NiBSplineData> m_spData;
     NiPointer<NiBSplineBasisData> m_spBasisData;
 };
-struct NiQuaternion {float w,x,y,z;};
 struct NiQuatTransform {NiPoint3 m_kTranslate;NiQuaternion m_kRotate;float m_fScale;};
 class NiBSplineTransformInterpolator:public NiBSplineInterpolator {
 public:

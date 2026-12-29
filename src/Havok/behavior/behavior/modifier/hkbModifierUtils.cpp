@@ -3,16 +3,10 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hkbEvent.h"
 
 // @f4 0x1418e0c40
 namespace ns_hkbModifierUtils_handleEvent {
-class hkStringPtr
-{
-public:
-    hkStringPtr();
-    ~hkStringPtr();
-    const char* m_stringAndFlag;
-};
 
 class hkbNode;
 class hkbBehaviorGraph
@@ -160,7 +154,6 @@ public:
   }
 };
 class hkbBindableCollector;
-class hkbEvent;
 class hkbNodeInfo;
 class hkbModifier : public hkReferencedObject {
 public:

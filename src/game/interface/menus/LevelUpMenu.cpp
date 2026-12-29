@@ -22,6 +22,8 @@
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/Task.h"
+#include "BSTArray_inst.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140b37fc0
 namespace ns_LevelUpMenu_lambda_3917b636_operator_call {
@@ -657,10 +659,7 @@ Object* PerkAccumulatorFunc_ctor(Object* object, void* source)
 
 // @f4 0x140b39b20
 namespace ns_PerkAccumulatorFunc_operator_call {
-template <class T, class Alloc = BSTArrayHeapAllocator>
-class BSTArray : public Alloc, public BSTArrayBase {};
 
-class TESObjectREFR;
 
 class BGSPerk {
 public:
@@ -1587,8 +1586,6 @@ namespace ns_FindFirstGreaterEqualSorted_BGSPerk {
 // src: modding community (Buffout 4 PDB)
 class BGSPerk;
 
-template <class T, class Allocator>
-class BSTArray;
 
 // BSTArray<BGSPerk*, BSTArrayHeapAllocator>
 template <>

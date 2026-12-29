@@ -15,6 +15,8 @@
 #include "NiPoint3.h"
 #include "Setting.h"
 #include "shared/IMenu.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
 
 // @f4 0x1412989e0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -252,7 +254,6 @@ namespace ns_LoadingMenu_ToggleHoloMode {
 
 class BGSLocation;
 class TESLoadScreen;
-class NiAVObject;
 class BGSModelMaterialSwap;
 
 extern "C" bool VatsEffectControl_bAlwaysRenderMask;
@@ -304,20 +305,7 @@ public:
     T* pPtr;
 };
 
-template <class T>
-class NiPointer {
-public:
-    operator T*() const {
-        return m_pObject;
-    }
 
-    T* m_pObject;
-};
-
-class NiAVObject {
-public:
-    uint64_t unk00[2];
-};
 
 class NiNode : public NiAVObject {
 };

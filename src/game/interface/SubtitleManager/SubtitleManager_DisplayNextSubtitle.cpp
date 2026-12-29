@@ -2,6 +2,10 @@
 #include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSExtraData.h"
+#include "BSHandleRefObject.h"
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
 
 template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
 class BSUntypedPointerHandle
@@ -23,7 +27,6 @@ public:
 };
 
 class ExtraDataList;
-class BSExtraData;
 BSExtraData* GetTextDisplayDataExtraData(const ExtraDataList* list);
 
 class TESForm
@@ -39,20 +42,6 @@ public:
     uint8_t unk1b[5];
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&uiRefCount, -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long uiRefCount;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -103,23 +92,7 @@ public:
     TESNPC* GetSpeaker() const;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface

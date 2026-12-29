@@ -112,7 +112,6 @@ void hkaSkeletonMapperUtils_ExtractedMotionParams_getPoseMinMax(const LocalHkQsT
 
 // @f4 0x1419a8930
 namespace ns_hkaSkeletonMapperUtils_computeMappingTransform_short {
-class hkQsTransformf { public: uint64_t data[6]; };
 class hkaSkeletonMapperData { public: enum MappingType { HK_RAGDOLL_MAPPING, HK_RETARGETING_MAPPING }; };
 class hkaSkeletonMapperUtils {
 private:
@@ -802,28 +801,8 @@ template void hkArrayUtil::construct<Match>(Match* t, int n, hkTrait::TraitBool<
 
 // @f4 0x1419a9b90
 namespace ns_hkArrayUtil_constructWithArray_hkaSkeletonMapperData_ChainMapping {
-class hkVector4f
-{
-public:
-    hkVector4f() {}
-    void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
 
-    __m128 m_quad;
-};
 
-class hkQuaternionf
-{
-public:
-    hkVector4f m_vec;
-};
-
-class hkQsTransformf
-{
-public:
-    hkVector4f m_translation;
-    hkQuaternionf m_rotation;
-    hkVector4f m_scale;
-};
 
 struct hkaSkeletonMapperData
 {
@@ -1131,23 +1110,7 @@ public:
 };
 extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-struct hkResult { hkResult() {} hkResult(int e) : m_enum(e) {} int m_enum; };
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
 struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };   // hkContainerTempAllocator::s_alloc
-struct hkContainerTempAllocator { static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; } };
-template <typename T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    void clear() { m_size = 0; }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 template <typename T, typename Allocator>
 class hkArray : public hkArrayBase<T> {
 public:
@@ -1326,11 +1289,6 @@ struct hkContainerHeapAllocator
     }
 };
 
-struct hkResult
-{
-    int m_enum;
-    hkResult& operator=(const hkResult&);
-};
 
 class hkArrayUtil
 {
@@ -1347,15 +1305,6 @@ struct UserChain
 };
 }
 
-template <class T>
-class hkArrayBase
-{
-protected:
-    enum { CAPACITY_MASK = 0x3fffffff };
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class T, class Allocator>
 class hkArray : public hkArrayBase<T>
@@ -1607,7 +1556,6 @@ template class hkArrayBase<Match>;
 
 // @f4 0x1419aaa40
 namespace ns_hkArrayBase_hkaSkeletonMapperData_ChainMapping_insertAt_hkaSkeletonMapperUtils {
-class hkMemoryAllocator;
 
 class hkaSkeletonMapperData
 {
@@ -1636,7 +1584,6 @@ namespace ns_hkArrayBase_hkaSkeletonMapperData_ChainMapping_insertAt_hkaSkeleton
 // No name is bound to this address in the shared symbol map, so the entry keeps
 // its placeholder name.
 
-class hkMemoryAllocator;
 
 class hkaSkeletonMapperData
 {
@@ -1670,7 +1617,6 @@ void hkArrayBase_hkaSkeletonMapperData_ChainMapping_insertAt_hkaSkeletonMapperUt
 
 // @f4 0x1419aaa80
 namespace ns_hkArrayBase_hkaSkeletonMapperData_SimpleMapping_insertAt_hkaSkeletonMapperUtils {
-class hkMemoryAllocator;
 
 class hkaSkeletonMapperData
 {
@@ -1847,7 +1793,6 @@ LocalHashSlot* hkArrayBase_hkaSkeletonMapperData_PartitionMappingRange_reserve(L
 
 // @f4 0x1419aac00
 namespace ns_hkArrayBase_hkaSkeletonMapperData_SimpleMapping_reserve {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -1990,18 +1935,6 @@ struct TraitBool
 };
 }
 
-struct hkResult
-{
-    enum hkResultEnum
-    {
-        HK_SUCCESS,
-        HK_FAILURE
-    };
-
-    hkResult(hkResultEnum e) : m_enum(e) {}
-
-    hkResultEnum m_enum;
-};
 
 struct hkArrayUtil
 {
@@ -2102,10 +2035,6 @@ __forceinline void hkArrayBase<T>::_setSize(hkMemoryAllocator& alloc, int n, con
 // The container heap allocator's shared instance.
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator
-{
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
 template <class T, class Allocator>
 class hkArray : public hkArrayBase<T>
@@ -2174,19 +2103,7 @@ void hkArrayBase<hkaSkeletonMapperData::PartitionMappingRange>::_setSize(hkMemor
 namespace ns_hkArrayBase_hkaSkeletonMapperData_ChainMapping_spliceInto {
 typedef int16_t hkInt16;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult() {}
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 namespace hkMemUtil
 {
@@ -2221,29 +2138,8 @@ namespace hkTrait
     };
 }
 
-class hkVector4f
-{
-public:
-    void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
 
-    __m128 m_quad;
-};
 
-class hkQuaternionf
-{
-public:
-    void operator=(const hkQuaternionf& q) { m_vec = q.m_vec; }
-
-    hkVector4f m_vec;
-};
-
-class hkQsTransformf
-{
-public:
-    hkVector4f m_translation;
-    hkQuaternionf m_rotation;
-    hkVector4f m_scale;
-};
 
 class hkaSkeletonMapperData
 {
@@ -2323,29 +2219,13 @@ template void hkArrayBase<hkaSkeletonMapperData::ChainMapping>::_spliceInto(hkMe
 
 // @f4 0x1419aaed0
 namespace ns_hkArrayBase_hkaSkeletonMapperData_SimpleMapping_spliceInto {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 namespace hkMemUtil
 {
     void memMove(void* dst, const void* src, int nbytes);
 }
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -2412,27 +2292,8 @@ public:
 };
 
 
-class hkVector4f
-{
-public:
-    void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
 
-    __m128 m_quad;
-};
 
-class hkQuaternionf
-{
-public:
-    hkVector4f m_vec;
-};
-
-class hkQsTransformf
-{
-public:
-    hkVector4f    m_translation;
-    hkQuaternionf m_rotation;
-    hkVector4f    m_scale;
-};
 
 class hkaSkeletonMapperData
 {
@@ -2452,13 +2313,6 @@ template void hkArrayBase<hkaSkeletonMapperData::SimpleMapping>::_spliceInto(hkM
 namespace ns_hkArray_Match_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419ab020)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -2466,22 +2320,6 @@ struct Elem {
     uint64_t f;
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_Match_hkContainerHeapAllocator_clearAndDeallocate
@@ -2696,17 +2534,6 @@ struct hkArrayUtil {
     static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
 };
 struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };   // hkContainerTempAllocator::s_alloc
-struct hkContainerTempAllocator { static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; } };
-template <typename T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    void clear() { m_size = 0; }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 template <typename T, typename Allocator>
 class hkArray : public hkArrayBase<T> {
 public:

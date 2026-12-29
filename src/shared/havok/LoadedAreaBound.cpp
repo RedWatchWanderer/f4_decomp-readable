@@ -26,6 +26,12 @@
 #include "shared/SetEntry.h"
 #include "shared/SetTable.h"
 #include "shared/SharedObject.h"
+#include "havok_base.h"
+#include "shared/hknpThreadSafetyCheck.h"
+#include "NiAVObject.h"
+#include "shared/BSTSetKeyValuePolicy.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x1406364b0
 namespace ns_LoadedAreaBound_lambda_3917b636_operator_call {
@@ -230,43 +236,7 @@ struct MemContextScope
     ~MemContextScope() throw() { etMemContextS = saved; }
 };
 
-struct hkVector4f
-{
-    float v[4];
-};
 
-struct hkReferencedObject
-{
-    virtual void unk00() throw();
-    virtual void unk08() throw();
-    virtual void unk10() throw();
-    virtual void deleteThis() throw();
-
-    union
-    {
-        struct
-        {
-            uint16_t m_refCount;
-            uint16_t m_memSize;
-        };
-        volatile long m_raw;
-    };
-
-    void removeReference() throw()
-    {
-        if (m_memSize == 0)
-            return;
-        long count;
-        long next;
-        do
-        {
-            count = m_raw;
-            next = (((count - 1) ^ count) & 0xFFFF) ^ count;
-        } while (_InterlockedCompareExchange(&m_raw, next, count) != count);
-        if ((uint16_t)next == 0)
-            deleteThis();
-    }
-};
 
 struct LocalHknpConvexShape : hkReferencedObject
 {
@@ -353,8 +323,6 @@ void LoadedAreaBound_CheckForDynamicBodiesOutsideBound(DeferredTargetLink* link)
 namespace ns_LoadedAreaBound_WarpBodiesNotOverlappingBound {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hknpBodyId
-    : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {};
 
 struct hknpBody {
   hkTransformf m_transform;
@@ -362,11 +330,6 @@ struct hknpBody {
   char collisionAndShape[0x28];
   unsigned m_broadPhaseId;
   char properties[0x20];
-};
-class hknpThreadSafetyCheck {
-public:
-  void acquireReadAccess();
-  void releaseReadAccess();
 };
 class bhkWorld;
 class hknpWorld {
@@ -462,7 +425,6 @@ public:
   int m_initialCapacity;
 };
 
-class NiAVObject;
 class TESObjectCELL;
 namespace bhkUtilFunctions {
 NiAVObject *GetAVObjectFromBodyID(const hknpBSWorld &, hknpBodyId);
@@ -521,21 +483,10 @@ void LoadedAreaBound_WarpActor(void* self, Target* target, void* value)
 
 // @f4 0x140639000
 namespace ns_LoadedAreaBound_ClearBound {
-struct hknpBodyId
-{
-    hknpBodyId() throw() {}
-    unsigned int m_serialAndIndex;
-};
 
 struct hknpEventHandlerInput;
 struct hknpEvent;
 
-class hkBool
-{
-public:
-    hkBool() throw() {}
-    char m_bool;
-};
 
 struct hkSignal
 {
@@ -671,13 +622,9 @@ public:
     }
 };
 
-class hknpShape;
 
 struct hknpBodyIdBaseDiscriminant;
 
-struct hknpBodyId : public hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant>
-{
-};
 
 class hknpBody
 {
@@ -720,12 +667,6 @@ public:
     uint64_t uiUnknownB0, uiUnknownB8, uiUnknownC0;
 };
 
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess() throw();
-    void releaseReadAccess() throw();
-};
 
 struct hknpReadAccessScope
 {
@@ -783,7 +724,6 @@ public:
 };
 
 struct hknpSolverData;
-struct hknpSimulationThreadContext;
 struct hkCommand;
 
 struct hknpEventHandlerInput
@@ -858,11 +798,8 @@ struct hknpUnaryBodyEvent : public hknpEvent
     hknpBodyId bodyId;   // 0x08
 };
 
-struct BSTSetKeyValuePolicy;
 template <class Key> struct BSTScatterTableDefaultHashPolicy;
 template <class Key, class Value, class KeyValuePolicy, class HashPolicy, class Allocator, unsigned int MinimumSize> struct BSTScatterTableTraits;
-template <class Key, class Value, class KeyValuePolicy> struct BSTScatterTableEntry;
-template <class Entry> struct BSTScatterTableHeapAllocator;
 
 template <class Traits>
 class BSTScatterTableBase
@@ -901,18 +838,7 @@ namespace ns_LoadedAreaBound_ComputeSpeedReflector {
 // src: PC_PDB_2019 0x140639250
 // LoadedAreaBound::ComputeSpeedReflector: speed scale to apply to a body hitting one of the bound walls.
 
-struct hknpBodyId
-{
-	unsigned int m_serialAndIndex;
-	bool operator==(const hknpBodyId& arOther) const { return m_serialAndIndex == arOther.m_serialAndIndex; }
-};
 
-class hknpBody
-{
-public:
-	char m_transform[0x60];
-	hknpBodyId m_id;
-};
 
 class bhkNPCollisionObject
 {
@@ -964,9 +890,6 @@ namespace ns_LoadedAreaBound_lambda_74d2640f_operator_call {
 struct hknpBodyIdBaseDiscriminant;
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant> hknpBodyIdBase;
 
-// The handle of a physics body.
-struct hknpBodyId : public hknpBodyIdBase {
-};
 
 // A physics body.
 class hknpBody {
@@ -1006,12 +929,6 @@ public:
     hknpBodyManager m_bodyManager;
 };
 
-// Guards a world against access from two threads at once.
-class hknpThreadSafetyCheck {
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 // The game's physics world.
 class hknpBSWorld : public hknpWorld {
@@ -1820,71 +1737,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
 void* hknpScaledConvexShape_operator_new(hk_size_t nbytes)
@@ -2432,20 +2291,9 @@ void BSTScatterTableBase_SetAtImpl_hknpBodyId_BSTSetKeyValuePolicy_BSTScatterTab
 namespace ns_hkArrayBase_hknpBodyId_append {
 // src: PDB 1.10.155
 
-struct hkResult {
-    int m_enum;
-    hkResult(int e) : m_enum(e) {}
-};
 
-class hkMemoryAllocator;
 
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
 
-struct hknpBodyId {
-    uint32_t m_serialAndIndex;
-};
 
 template <class T>
 class hkArrayBase {
@@ -2524,17 +2372,11 @@ namespace ns_hknpWorld_accessBody {
 // src: public symbol name, PC_PDB_2019 0x14005b500
 // hknpWorld::getBodyUnchecked(bodyId): read-locked body lookup by body id
 
-struct hknpBody {
-    char pad[0x90];
-};
 
 struct hknpBodyId {
     int32_t value;
 };
 
-struct hknpThreadSafetyCheck {
-    char pad[1];
-};
 
 extern "C" {
 // acquireReadAccess

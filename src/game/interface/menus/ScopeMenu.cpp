@@ -15,6 +15,10 @@
 #include "shared/NiRefObj.h"
 #include "shared/RefObject.h"
 #include "BSFixedString.h"
+#include "shared/BGSEquipIndex.h"
+#include "NiAVObject.h"
+#include "shared/SWFToCodeFunctionHandler.h"
+#include "shared/BSInputEventUser.h"
 
 // @f4 0x140bb6d50
 namespace ns_ScopeMenu_lambda_3917b636_operator_call {
@@ -196,7 +200,6 @@ public:
 } // namespace Scaleform
 using Scaleform::GFx::Value;
 
-class BGSEquipIndex;
 class BSInputDeviceManager;
 class BSKeyboardDevice;
 class HUDModeType;
@@ -204,7 +207,6 @@ class IFadeDoneCallback;
 class IMenu;
 class ImageSpaceModifierInstance;
 class ImageSpaceModifierInstanceForm;
-class NiAVObject;
 class ScopeMenu;
 namespace ScopeMenuUtil {
 class FadeCallback;
@@ -261,10 +263,6 @@ public:
   virtual ScopeMessageData *GetData() throw();
   BSFixedString menu;
   UI_MESSAGE_TYPE type;
-};
-class BGSEquipIndex {
-public:
-  unsigned index;
 };
 struct ZoomData {
   char cameraData[0x24];
@@ -1007,19 +1005,7 @@ ReferenceHolder* Scaleform_Ptr_ScopeMenu_operator_assign(ReferenceHolder* object
 namespace ns_ScopeMenu_vector_deleting_dtor {
 class UIMessage;
 
-// src: RTTI ScopeMenu, primary and secondary interfaces
-class SWFToCodeFunctionHandler
-{
-public:
-    virtual ~SWFToCodeFunctionHandler();
-    long refCount;
-};
 
-class BSInputEventUser
-{
-public:
-    virtual ~BSInputEventUser();
-};
 
 // src: RTTI ScopeMenu
 // The two virtual destructors require an adjustment through BSInputEventUser.

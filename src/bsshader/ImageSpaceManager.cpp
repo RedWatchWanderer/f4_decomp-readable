@@ -16,6 +16,11 @@
 #include "shared/BSTAtomicValue.h"
 #include "shared/HandleOwner.h"
 #include "shared/ShaderMacro.h"
+#include "shared/ImageSpaceEffectParam.h"
+#include "shared/ImageSpaceEffect.h"
+#include "NiPoint2.h"
+#include "shared/NiColorA.h"
+#include "NiPointer.h"
 
 // @f4 0x1427d9950
 namespace ns_ImageSpaceManager_ctor {
@@ -186,7 +191,6 @@ public:
     T* pointer;
 };
 
-class ImageSpaceEffect;
 
 template <class T> class NiTMallocInterface {
 public:
@@ -463,7 +467,6 @@ namespace ns_ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum_2 {
 
 struct BSTriShape { void* vtable; };
 
-class ImageSpaceEffectParam { public: void* vtable; };
 
 namespace BSGraphics { enum TextureFilterMode : int { FILTER_POINT = 0 }; }
 
@@ -1683,20 +1686,7 @@ void ImageSpaceManager_InitEffects(ImageSpaceManager *manager) {
 
 // @f4 0x1427e0e70
 namespace ns_ImageSpaceManager_InitGeometry {
-// Geometry helper types of the renderer front end.
-struct NiPoint2
-{
-    float x;
-    float y;
-};
 
-struct NiColorA
-{
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 // The white colour of the renderer (NiColorA::WHITE).  // src: PDB 1.10.155
 extern const NiColorA NiColorA_WHITE;
@@ -1752,34 +1742,6 @@ public:
     void UnlockDynamicData();
 };
 
-// NiPointer  // src: CommonLibF4
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-
-    T* operator->() const
-    {
-        return m_pObject;
-    }
-
-    NiPointer& operator=(T* pObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != pObject)
-        {
-            if (pObject)
-                pObject->IncRefCount();
-
-            m_pObject = pObject;
-
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-};
 
 struct NiRectInt
 {
@@ -2186,28 +2148,6 @@ public:
     BSGraphics::Texture* pRendererTexture;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 struct ImageSpaceLUTData
 {
@@ -2421,10 +2361,6 @@ bool ImageSpaceManager_lambda_c3d2559e_helper_func_cdecl(void* apArg)
 // @f4 0x1427e1920
 namespace ns_BSResource_REntryCache_Acquire_lambda_04bfb649 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-class MemoryManager {
-public:
-  void *Allocate(size_t, unsigned, bool);
-};
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager *, int *);
@@ -2858,14 +2794,6 @@ BSImagespaceShaderAlphaBlend* BSImagespaceShaderAlphaBlend_ctor(BSImagespaceShad
 
 // @f4 0x1427e2740
 namespace ns_BSImagespaceShaderAmbientOcclusion_ctor {
-// The shader class and secondary interfaces are named by RTTI.
-class __declspec(novtable) NiRefObject {
-public:
-    virtual void ApplyShader();
-
-private:
-    void* identity;
-};
 
 class __declspec(novtable) BSReloadShaderI {
 public:
@@ -2966,14 +2894,6 @@ BSImagespaceShaderAmbientOcclusion::BSImagespaceShaderAmbientOcclusion() throw()
 
 // @f4 0x1427e29b0
 namespace ns_BSImagespaceShaderAmbientOcclusionBlur_ctor {
-// The shader class and secondary interfaces are named by RTTI.
-class __declspec(novtable) NiRefObject {
-public:
-    virtual void ApplyShader();
-
-private:
-    void* identity;
-};
 
 class __declspec(novtable) BSReloadShaderI {
 public:
@@ -7767,14 +7687,6 @@ BSImagespaceShaderBrightPassHDRBlurY15_270CS* BSImagespaceShaderBrightPassHDRBlu
 
 // @f4 0x1427ecb10
 namespace ns_BSImagespaceShaderCopy_ctor {
-// The shader class and secondary interfaces are named by RTTI.
-class __declspec(novtable) NiRefObject {
-public:
-    virtual void ApplyShader();
-
-private:
-    void* identity;
-};
 
 class __declspec(novtable) BSReloadShaderI {
 public:
@@ -8515,14 +8427,6 @@ BSImagespaceShaderDistantBlurFogged* BSImagespaceShaderDistantBlurFogged_ctor(BS
 
 // @f4 0x1427ee210
 namespace ns_BSImagespaceShaderDownsampleDepth_ctor {
-// The shader class and secondary interfaces are named by RTTI.
-class __declspec(novtable) NiRefObject {
-public:
-    virtual void ApplyShader();
-
-private:
-    void* identity;
-};
 
 class __declspec(novtable) BSReloadShaderI {
 public:
@@ -11822,14 +11726,6 @@ __int64 BSImagespaceShaderRadialBlurMedium_ctor(__int64 obj)
 namespace ns_BSImagespaceShaderRainSplashDraw_ctor {
 extern const char str_RainSplashDraw[], str_BSImagespaceShaderRainSplashDraw[], str_SideVecView[], str_SplashSize[], str_Splash[], str_Illuminance[], str_Image[];
 
-// The shader class and secondary interfaces are named by RTTI.
-class __declspec(novtable) NiRefObject {
-public:
-    virtual void ApplyShader();
-
-private:
-    void* identity;
-};
 
 class __declspec(novtable) BSReloadShaderI {
 public:
@@ -12020,14 +11916,6 @@ ShaderObject* BSImagespaceShaderSAOBlurH_ctor(ShaderObject* object)
 
 // @f4 0x1427f7cc0
 namespace ns_BSImagespaceShaderSAORawAOEditor_ctor {
-// The shader class and secondary interfaces are named by RTTI.
-class __declspec(novtable) NiRefObject {
-public:
-    virtual void ApplyShader();
-
-private:
-    void* identity;
-};
 
 class __declspec(novtable) BSReloadShaderI {
 public:
@@ -12138,14 +12026,6 @@ BSImagespaceShaderSAORawAOEditor::BSImagespaceShaderSAORawAOEditor() throw()
 
 // @f4 0x1427f8210
 namespace ns_BSImagespaceShaderSSLRPrepass_ctor {
-// The shader class and secondary interfaces are named by RTTI.
-class __declspec(novtable) NiRefObject {
-public:
-    virtual void ApplyShader();
-
-private:
-    void* identity;
-};
 
 class __declspec(novtable) BSReloadShaderI {
 public:
@@ -12249,14 +12129,6 @@ BSImagespaceShaderSSLRPrepass::BSImagespaceShaderSSLRPrepass() throw()
 
 // @f4 0x1427f8480
 namespace ns_BSImagespaceShaderSSLRRaytracing_ctor {
-// The shader class and secondary interfaces are named by RTTI.
-class __declspec(novtable) NiRefObject {
-public:
-    virtual void ApplyShader();
-
-private:
-    void* identity;
-};
 
 class __declspec(novtable) BSReloadShaderI {
 public:
@@ -12365,14 +12237,6 @@ BSImagespaceShaderSSLRRaytracing::BSImagespaceShaderSSLRRaytracing() throw()
 
 // @f4 0x1427f8720
 namespace ns_BSImagespaceShaderSunbeams_ctor {
-// The shader class and secondary interfaces are named by RTTI.
-class __declspec(novtable) NiRefObject {
-public:
-    virtual void ApplyShader();
-
-private:
-    void* identity;
-};
 
 class __declspec(novtable) BSReloadShaderI {
 public:
@@ -12477,14 +12341,6 @@ BSImagespaceShaderSunbeams::BSImagespaceShaderSunbeams() throw()
 
 // @f4 0x1427f8990
 namespace ns_BSImagespaceShaderTemporalAA_ctor {
-// The shader class and secondary interfaces are named by RTTI.
-class __declspec(novtable) NiRefObject {
-public:
-    virtual void ApplyShader();
-
-private:
-    void* identity;
-};
 
 class __declspec(novtable) BSReloadShaderI {
 public:
@@ -12750,14 +12606,6 @@ BSImagespaceShaderTemporalAAPowerArmorPipboy* BSImagespaceShaderTemporalAAPowerA
 namespace ns_BSImagespaceShaderVLSApplication_ctor {
 extern const char str_ISVLSApplication[], str_BSImagespaceShaderVLSApplication[], str_ISVLS[], str_lightcenter[], str_lightcolor0[], str_lightcolor[], str_Image[], str_NoiseLUT[], str_Depth[];
 
-// The shader class and secondary interfaces are named by RTTI.
-class __declspec(novtable) NiRefObject {
-public:
-    virtual void ApplyShader();
-
-private:
-    void* identity;
-};
 
 class __declspec(novtable) BSReloadShaderI {
 public:
@@ -13540,7 +13388,6 @@ protected:
     uint16_t growBy;
 };
 
-class ImageSpaceEffectParam;
 class ImageSpaceTexture;
 class BSTriShape;
 
@@ -13780,7 +13627,6 @@ protected:
     uint16_t growBy;
 };
 
-class ImageSpaceEffectParam;
 class ImageSpaceTexture;
 class BSTriShape;
 
@@ -13974,7 +13820,6 @@ protected:
     uint16_t growBy;
 };
 
-class ImageSpaceEffectParam;
 class ImageSpaceTexture;
 class BSTriShape;
 
@@ -14168,7 +14013,6 @@ protected:
     uint16_t growBy;
 };
 
-class ImageSpaceEffectParam;
 class ImageSpaceTexture;
 class BSTriShape;
 
@@ -14362,7 +14206,6 @@ protected:
     uint16_t growBy;
 };
 
-class ImageSpaceEffectParam;
 class ImageSpaceTexture;
 class BSTriShape;
 
@@ -20286,12 +20129,6 @@ Descriptor* BSImagespaceShaderHDRDownSample16_GetImagespaceFXMacros(Describer* d
 
 // @f4 0x142802e40
 namespace ns_BSImagespaceShaderHDRDownSample16LightAdapt_GetImagespaceFXMacros {
-struct ShaderMacro {
-    const char* name;
-    const char* value;
-    ShaderMacro() {}
-    ShaderMacro(const char* key, const char* text) : name(key), value(text) {}
-};
 struct ShaderDefines {
     ShaderMacro macros[4];
 };
@@ -20356,12 +20193,6 @@ const char** BuildStringDescriptor(const void*, const char** fields) {
 
 // @f4 0x142802f10
 namespace ns_BSImagespaceShaderHDRDownSample16LumClamp_GetImagespaceFXMacros {
-struct ShaderMacro {
-    const char* name;
-    const char* value;
-    ShaderMacro() {}
-    ShaderMacro(const char* key, const char* text) : name(key), value(text) {}
-};
 struct ShaderDefines {
     ShaderMacro macros[4];
 };
@@ -20388,12 +20219,6 @@ ShaderDefines ImageSpaceShader::BSImagespaceShaderHDRDownSample16LumClamp_GetIma
 
 // @f4 0x142802f60
 namespace ns_BSImagespaceShaderHDRDownSample2LightAdaptCS_GetImagespaceFXMacros {
-struct ShaderMacro {
-    const char* name;
-    const char* value;
-    ShaderMacro() {}
-    ShaderMacro(const char* key, const char* text) : name(key), value(text) {}
-};
 struct ShaderDefines {
     ShaderMacro macros[4];
 };

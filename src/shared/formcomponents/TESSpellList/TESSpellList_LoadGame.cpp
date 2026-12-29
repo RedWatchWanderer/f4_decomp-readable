@@ -1,10 +1,8 @@
 #include "BaseFormComponent.h"
 #include <stddef.h>
+#include "TESForm.h"
+#include "MemoryManager.h"
 
-class TESForm {
-public:
-  virtual ~TESForm();
-};
 class SpellItem : public TESForm {};
 class TESLevSpell : public TESForm {};
 class TESShout : public TESForm {};
@@ -26,7 +24,6 @@ public:
   unsigned changeFlags;
   bool HasChange(unsigned bit) const { return ((changeFlags >> bit) & 1) != 0; }
 };
-class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);

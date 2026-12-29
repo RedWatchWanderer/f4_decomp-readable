@@ -10,6 +10,7 @@
 #include "shared/HandleOwner.h"
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
+#include "TESForm.h"
 
 // @f4 0x140d54060
 namespace ns_MemoryLevelManager_lambda_3917b636_operator_call {
@@ -564,7 +565,6 @@ bool MemoryLevelManager_lambda_f92b361d_helper_func_cdecl(StatefulObject** a_obj
 
 // @f4 0x140d54a10
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_4f90e8c4 {
-class TESForm;
 
 void TESWaterForm_TryReleaseWaterMaterial(TESForm* form);
 

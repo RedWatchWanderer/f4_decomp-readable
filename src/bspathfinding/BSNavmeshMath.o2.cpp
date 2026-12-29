@@ -13,6 +13,7 @@
 #include "NiPoint3A.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "NiPoint2.h"
 
 // @f4 0x1424c4370
 namespace ns_BSNavmeshMath_OrientedBoundingBox_Contains {
@@ -410,10 +411,6 @@ void BSNavmeshMath::ProjectPointOntoLine(const NiPoint3& aPoint, const NiPoint3&
 
 // @f4 0x1424c6ea0
 namespace ns_BSNavmeshMath_Find2DIntersection_NiPoint2_2 {
-class NiPoint2 {
-public:
-    float x, y;
-};
 
 class BSNavmeshMath {
 public:
@@ -613,19 +610,6 @@ bool BSNavmeshMath::CheckSegmentsOverlap(NiPoint3 const& arSegment1Start, NiPoin
 
 // @f4 0x1424c82c0
 namespace ns_BSNavmeshMath_SegmentCircleIntersection {
-// src: PC_PDB_2019 0x1424c82c0
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float ix, float iy, float iz) : x(ix), y(iy), z(iz) {}
-    NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
-    NiPoint3& operator=(const NiPoint3& o) { x = o.x; y = o.y; z = o.z; return *this; }
-    NiPoint3 operator-(const NiPoint3& o) const { return NiPoint3(x - o.x, y - o.y, z - o.z); }
-    NiPoint3 operator+(const NiPoint3& o) const { return NiPoint3(x + o.x, y + o.y, z + o.z); }
-    float Dot(const NiPoint3& o) const { return x * o.x + y * o.y + z * o.z; }
-    NiPoint3 operator*(float k) const { return NiPoint3(x * k, y * k, z * k); }
-};
 
 class BSNavmeshMath {
 public:
@@ -814,32 +798,6 @@ namespace BSRandom {
 float Float0To1();
 }
 
-class NiPoint3 {
-public:
-    float x, y, z;
-
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-
-    NiPoint3& operator=(const NiPoint3& point)
-    {
-        x = point.x;
-        y = point.y;
-        z = point.z;
-        return *this;
-    }
-
-    NiPoint3 operator-(const NiPoint3& point) const { return NiPoint3(x - point.x, y - point.y, z - point.z); }
-    NiPoint3 operator+(const NiPoint3& point) const { return NiPoint3(x + point.x, y + point.y, z + point.z); }
-    NiPoint3 operator*(float scale) const { return NiPoint3(x * scale, y * scale, z * scale); }
-
-    NiPoint3& operator+=(const NiPoint3& point)
-    {
-        x += point.x;
-        y += point.y;
-        z += point.z;
-        return *this;
-    }
-};
 
 class BSNavmeshMath {
 public:

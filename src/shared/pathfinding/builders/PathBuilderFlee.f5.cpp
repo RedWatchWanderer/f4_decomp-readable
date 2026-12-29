@@ -14,6 +14,8 @@
 #include <intrin.h>
 #include <new>
 #include <stdint.h>
+#include "shared/AStarNode.h"
+#include "shared/BSPathingActorAttributes.h"
 
 // @f4 0x14079a350
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -57,7 +59,6 @@ class MovementMessage;
 class BSPathingRequest;
 struct BSFastNavmeshTriLocation;
 struct BSFastNavmeshEdgeHandle;
-template <class TNode, class TLink> class AStarNode;
 
 // src: PDB 1.10.155 (struct, member, IncRef and DecRef)
 struct BSIntrusiveRefCounted
@@ -422,19 +423,6 @@ public:
     uint8_t unknown00c[4];
 };
 
-// src: PDB 1.10.155 (class, members; the size, 0x20)
-class BSPathingActorAttributes
-{
-public:
-    float fRadius;       // 00
-    float fHeight;       // 04
-    float fFloatHeight;  // 08
-    uint8_t unknown00c[4];
-    BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount> spLockData;  // 10
-    unsigned int uiData;              // 18
-    unsigned char ucTraversalFlags;   // 1c
-    uint8_t unknown01d[3];
-};
 
 // src: PDB 1.10.155 (class over its base with its virtual destructor, its members at their offsets and
 // GetSmoothingParameters with its parameter; the size, 0x140)

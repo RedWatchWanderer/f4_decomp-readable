@@ -10,6 +10,8 @@
 #include "NiTransform.h"
 #include "BSFixedString.h"
 #include "Setting.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/NiTObjectArray.h"
 
 // @f4 0x1406851f0
 namespace ns_BSFaceGenNiNode_CreateClone {
@@ -21,7 +23,6 @@ NiObject* BSFaceGenNiNode::CreateClone(NiCloningProcess&arCloneData){Tag tag(0x4
 
 // @f4 0x140685720
 namespace ns_BSFaceGenNiNode_FixSkinInstances {
-class BSFixedString;
 class BSTriShape;
 class NiAVObject;
 
@@ -51,7 +52,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return MemoryManager_Instance_cbuffer;
 }
 
-struct BSTScatterTableDefaultKVStorage;
 template <class Key> struct BSTScatterTableDefaultHashPolicy;
 
 template <class Key, class Value, class Storage> struct BSTScatterTableEntry
@@ -282,16 +282,6 @@ public:
     unsigned char cMeshLODFadingLevel;
     unsigned char ucCurrentMeshLODLevel;
     unsigned char ucPreviousMeshLODLevel;
-};
-template <class T>
-class NiTObjectArray
-{
-public:
-    unsigned char unknown000[0x8];
-    T* m_pBase;
-    unsigned char unknown010[0x2];
-    unsigned short m_usSize;
-    unsigned char unknown014[0x4];
 };
 class NiNode : public NiAVObject
 {

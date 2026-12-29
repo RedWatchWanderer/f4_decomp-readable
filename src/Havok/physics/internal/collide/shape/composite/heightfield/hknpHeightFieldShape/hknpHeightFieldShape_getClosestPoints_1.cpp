@@ -7,6 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "hknpCollisionTypes.h"
+#include "shared/hknpSparseCompactMap.h"
 
 // Local and helper names are ours where the debug symbols and Havok SDK give no name.
 // Q14: Force the walker, triangle, projection and query helpers inline to keep the original call sites.
@@ -151,12 +152,6 @@ template <class T>
 class hkBlockStream {
   public:
     class Writer;
-};
-template <typename T>
-class hknpSparseCompactMap {
-    unsigned m_secondaryKeyMask, m_sencondaryKeyBits;
-    hkArray<hkUint16> m_primaryKeyToIndex;
-    hkArray<T> m_valueAndSecondaryKeys;
 };
 struct hknpMinMaxQuadTree {
     struct MinMaxLevel;

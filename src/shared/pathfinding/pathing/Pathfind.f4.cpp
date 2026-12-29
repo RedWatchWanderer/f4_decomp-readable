@@ -27,57 +27,31 @@
 #include <string.h>
 #include "BSPathingLocation.h"
 #include "shared/TESChildCell.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
+#include "TESObjectREFR.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "shared/BSPathingActorAttributes.h"
+#include "shared/BSPathingLockData.h"
+#include "BaseFormComponent.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "NiAVObject.h"
+#include "shared/IMovementPlayIdleResult.h"
+#include "shared/BSPathingSolution.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x140768510
 namespace ns_Pathing_GetSelectedDebugRef {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    volatile long m_uiRefCount;     // 0x08
-};
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    uint32_t GetFormID() const { return formID; }
 
-    char pad08[0x0C];
-    uint32_t formID;                // 0x14
-    char pad18[0x08];
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
-
-template <class T> class NiPointer
-{
-public:
-    NiPointer(T* p = 0) : m_pObject(p) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <uint32_t A, uint32_t B> class BSUntypedPointerHandle
 {
@@ -85,11 +59,7 @@ public:
     uint32_t uiHandle;
 };
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public H
-{
-};
 
-class HandleManager;
 
 template <class T, class M> class BSPointerHandleManagerInterface
 {
@@ -275,14 +245,6 @@ struct BSPathingGoal {
   }
 };
 
-struct BSPathingActorAttributes {
-  float fRadius;
-  float fHeight;
-  float fFloatHeight;
-  void *spLockData;
-  unsigned uiData;
-  unsigned char ucTraversalFlags;
-};
 
 class __declspec(novtable) BSPathingRequest {
 public:
@@ -525,7 +487,6 @@ namespace BSPathing {
 enum TELEPORT_DOOR_PATH_RESTRICTION : int;
 enum DOOR_LOCK_DISPOSITION : int;
 }
-class BSPathingLockData;
 
 enum MEM_CONTEXT { kPathingContext = 0x4a };
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
@@ -553,7 +514,6 @@ private:
     BSTArrayBase array;
 };
 
-class TESObjectREFR;
 struct TeleportLink {
     TESObjectREFR* door;
     NiPoint3 position;
@@ -1093,10 +1053,6 @@ bool Pathing::GetPathingCell(const PathingCellInfo& arCellInfo, BSTSmartPointer<
 
 // @f4 0x14076c9e0
 namespace ns_Pathing_GetPathingDoorRefrAngle {
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESFileArray;
 class TESForm : public BaseFormComponent {
@@ -1108,46 +1064,15 @@ public:
     uint8_t formType;
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-protected:
-    long refCount;
-};
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
-template <class Event> class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class Event> class BSTEventSource {
-    BSSpinLock lock;
-    BSTArray<BSTEventSink<Event>*> sinks;
-    BSTArray<BSTEventSink<Event>*> pendingRegisters;
-    BSTArray<BSTEventSink<Event>*> pendingUnregisters;
-    uint8_t notifying;
-};
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
-class IAnimationGraphManagerHolder { protected: virtual ~IAnimationGraphManagerHolder(); };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 
 class NiPoint3A {
     __m128 value;
@@ -1160,7 +1085,6 @@ public:
 
 class TESBoundObject : public TESForm {};
 class TESObjectCELL;
-class NiAVObject;
 struct OBJ_REFR {
     NiPoint3A angle;
     NiPoint3A location;
@@ -1214,7 +1138,6 @@ public:
     NiPointer<T> get() const;
 };
 
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(const BSPointerHandle<T>& handle, NiPointer<T>& result);
@@ -1228,7 +1151,6 @@ NiPointer<T> BSPointerHandle<T, Handle>::get() const
     return result;
 }
 
-struct BSIntrusiveRefCounted { long refCount; };
 class BSPathingDoor : public BSIntrusiveRefCounted {
 public:
     virtual ~BSPathingDoor();
@@ -1512,7 +1434,6 @@ public:
 class ExtraDataList;
 class TESObjectLAND;
 class NavMeshArray;
-class TESObjectREFR;
 class BGSWaterAutoWater;
 
 class TESObjectCELL : public TESForm, public TESFullName {
@@ -1553,8 +1474,6 @@ class MovementArbitrationAverageFloat;
 class MovementArbitrationMaxWeightPoint;
 class MovementArbitrationMaxWeightParameters;
 class MovementMessageBlocked;
-class IMovementPlayIdleResult;
-class BSPathingSolution;
 
 struct FindTriangleForLocationFilterCheckDeltaZ {
     virtual ~FindTriangleForLocationFilterCheckDeltaZ();
@@ -1609,7 +1528,6 @@ unsigned int Find(const BSTArray<T, Allocator>& arArray, const Key& arKey, unsig
     return uiIndex;
 }
 
-template <class T> class BSTEventSource;
 
 // Q14: the shared sink declares only its destructor; the event slot is declared here.
 struct CellEventSink : BSTEventSink<CellAttachDetachEvent> {
@@ -1807,12 +1725,6 @@ public:
 };
 
 class ScrapHeap;
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* pScrapHeap;
-    void* data;
-    unsigned capacity;
-};
 
 template <class T, class A>
 class BSTArray : public A, public BSTArrayBase {
@@ -3110,32 +3022,7 @@ inline uint32_t AddItem(BSTArray<T, BSTArrayHeapAllocator>& arArray, const T& ar
     return uiIndex;
 }
 
-// src: PC_PDB_2019 (BSTArrayConstIterator<T>)
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
-    ~BSTArrayConstIterator() {}
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
 
-    const T* pCurrent;
-};
-
-// src: PC_PDB_2019 (BSTArrayIterator<T>)
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-public:
-    BSTArrayIterator(T* apItem) : BSTArrayConstIterator<T>(apItem) {}
-    ~BSTArrayIterator() {}
-    T& operator*() const { return *const_cast<T*>(this->pCurrent); }
-    BSTArrayIterator& operator++()
-    {
-        ++this->pCurrent;
-        return *this;
-    }
-};
 
 template <class T>
 inline BSTArrayIterator<T> BeginOf(BSTArray<T, BSTArrayHeapAllocator>& arArray)
@@ -3212,7 +3099,6 @@ void NavMeshArray::ForEachNonDeleted(FetchNavmeshPtr<BSNavmeshPtrArray>& arFunct
 // @f4 0x140773350
 namespace ns_FetchConnectedNavmeshPtrFunctor_operator_call_BSScrapArray {
 class ScrapHeap;
-class BSIntrusiveRefCounted {public:unsigned int uiRefCount;};
 class BSNavmesh:public BSIntrusiveRefCounted {public:virtual ~BSNavmesh();};
 struct BSTSmartPointerIntrusiveRefCount {};
 template<class T,class Policy>class BSTSmartPointer {
@@ -3270,7 +3156,6 @@ namespace {
 
 // @f4 0x140773450
 namespace ns_FetchConnectedNavmeshPtrFunctor_operator_call_BSTArray {
-class BSIntrusiveRefCounted {public:unsigned int uiRefCount;};
 class BSNavmesh:public BSIntrusiveRefCounted {public:virtual ~BSNavmesh();};
 struct BSTSmartPointerIntrusiveRefCount {};
 template<class T,class Policy>class BSTSmartPointer {
@@ -3378,9 +3263,6 @@ class BSPathingDoor;
 class BSPathingCell;
 class BSCompressedNavmeshBounds;
 
-template <class T, class Allocator>
-class BSTArray;
-class BSTArrayHeapAllocator;
 
 class BSNavmeshInfo {
 public:

@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <intrin.h>
+#include "shared/hkbVariableBindingSet.h"
 
 // src: PC_PDB_2019 0x1418a13a0
 // hkbStateMachine::StateInfo::StateInfo(int stateId, hkbGenerator* generator, char const* name)
@@ -51,7 +52,6 @@ public:
     hkStringPtr(char const* text) throw();
 };
 
-class hkbVariableBindingSet;
 
 template <typename T>
 class hkRefPtr

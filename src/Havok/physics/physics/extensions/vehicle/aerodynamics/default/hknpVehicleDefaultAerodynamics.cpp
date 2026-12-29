@@ -5,27 +5,15 @@
 #include "havok_base.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "shared/hknpThreadSafetyCheck.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141f957f0
 namespace ns_hknpVehicleDefaultAerodynamics_calcAerodynamics {
-// src: PC_PDB_2019 (hknpThreadSafetyCheck: read access is taken around every body and motion lookup)
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 struct hknpBodyIdBaseDiscriminant;
 struct hknpMotionIdBaseDiscriminant;
 
-// The handles of a physics body and of a motion (0x7FFFFFFF is the invalid id).
-struct hknpBodyId : public hkHandle<hkUint32, 0x7FFFFFFF, hknpBodyIdBaseDiscriminant>
-{
-};
-struct hknpMotionId : public hkHandle<hkUint32, 0x7FFFFFFF, hknpMotionIdBaseDiscriminant>
-{
-};
 
 // One physics body (0x90 bytes); only the members used here.
 struct hknpBody

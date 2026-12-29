@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include "BSHandleRefObject.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 namespace BGSMod { namespace Template {
     class Items;
@@ -17,7 +18,6 @@ class BGSLoadFormBuffer;
 class BGSPreviewTransform;
 class BGSSaveFormBuffer;
 class BGSSoundTagComponent;
-class BSFixedString;
 struct FORM;
 struct FORM_GROUP;
 class TBO_InstanceData;

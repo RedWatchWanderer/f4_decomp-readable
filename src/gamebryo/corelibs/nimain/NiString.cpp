@@ -14,6 +14,7 @@
 #include <wchar.h>
 #include <math.h>
 #include "shared/NiColorA.h"
+#include "BSFixedString.h"
 
 // @f4 0x142972320
 namespace ns_NiString_ctor_uint64 {
@@ -3043,7 +3044,6 @@ bool CompareFixedNi(const LocalBSFixedString& a, const LocalNiString& b) {
 // @f4 0x142975df0
 namespace ns_operator_gt_NiString {
 struct NiString { const char* m_pcString; };
-struct BSFixedString { const char* QString() const; };
 
 bool operator_gt(const NiString& s1, const BSFixedString& s2)
 {

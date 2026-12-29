@@ -1,6 +1,7 @@
 // Functions of shared/animation/AnimationSystemUtils in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "shared/SubgraphHandle.h"
 
 // @f4 0x140803b40
 namespace ns_AnimationSystemUtils_IsAnimationSubGraphLoaded {
@@ -65,11 +66,6 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * 
 {
 };
 
-// src: PC_PDB_2019 (SubgraphHandle)
-struct SubgraphHandle
-{
-    uint64_t uiHandle;
-};
 
 // src: PC_PDB_2019 (IO_TASK_PRIORITY)
 enum IO_TASK_PRIORITY

@@ -14,10 +14,18 @@
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
+#include "shared/HandleManager.h"
+#include "BSHandleRefObject.h"
+#include "AIProcess.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/ConditionCheckParams.h"
+#include "NiPointer.h"
+#include "BSPointerHandle.h"
+#include "BSTEventSink.h"
+#include "IAnimationGraphManagerHolder.h"
 
 // @f4 0x1404c94e0
 namespace ns_Script_CurrentFurnitureHasKeywordConditionFunction {
-class HandleManager;
 class TESObjectCELL;
 class Actor;
 class TESObjectREFR;
@@ -40,24 +48,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: RTTI (IKeywordFormBase)
 // src: modding-community layout (HasKeyword in virtual slot 1)
@@ -112,10 +102,6 @@ public:
     bool bPredestroyed;                     // 10b
 };
 
-// src: PC_PDB_2019 (AIProcess)
-class AIProcess
-{
-};
 
 // src: PC_PDB_2019 (Actor: its TESObjectREFR base is at 0, the members start at 2d0)
 class Actor : public TESObjectREFR
@@ -390,12 +376,7 @@ private:
     int8_t weaponType;
 };
 
-class BGSEquipIndex
-{
-    uint32_t index;
-};
 
-class AIProcess;
 class Actor : public TESObjectREFR
 {
 public:
@@ -458,7 +439,6 @@ bool Script::GetWeaponAnimTypeConditionFunction(ConditionCheckParams& params, vo
 
 // @f4 0x1404cddf0
 namespace ns_Script_GetVATSTargetHeightConditionFunction {
-class HandleManager;
 class TESObjectCELL;
 class Actor;
 
@@ -478,23 +458,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members)
@@ -797,11 +760,6 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 // src: reasoned name (the thread's switch for printing the results of condition functions to the console)
 extern __declspec(thread) bool Script_m_bSystemOutput;
 
-// src: PC_PDB_2019 (ConditionCheckParams; 0x68 bytes, only the first member is declared, none is used here)
-struct ConditionCheckParams
-{
-    TESObjectREFR* pActionRef;  // 00
-};
 
 // src: PC_PDB_2019 (Script)
 class Script
@@ -954,31 +912,7 @@ public:
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount()
-    {
-        long lCount = _InterlockedDecrement(&lRefCount);
-        if ((lCount & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long lRefCount;
-};
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    char pad08[0x1a - 0x08];
-    unsigned char cFormType;
-    char pad1b[0x20 - 0x1b];
-};
 
 class TESFurniture;
 class Actor;
@@ -1120,31 +1054,7 @@ public:
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount()
-    {
-        long lCount = _InterlockedDecrement(&lRefCount);
-        if ((lCount & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long lRefCount;
-};
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    char pad08[0x1a - 0x08];
-    unsigned char cFormType;
-    char pad1b[0x20 - 0x1b];
-};
 
 class TESFurniture;
 class Actor;
@@ -1313,20 +1223,6 @@ class EquippedItemData : public NiRefObject
 {
 };
 
-// src: PC_PDB_2019
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        T* pObject = pObject_;
-        if (pObject)
-            pObject->DecRefCount();
-    }
-
-    T* pObject_;
-};
 
 // One entry of an actor's equipped-item array.  src: PC_PDB_2019
 struct EquippedItem
@@ -1383,7 +1279,6 @@ struct ConditionCheckParams
     bool bOutDispFailure;             // 0x64
 };
 
-class AIProcess;  // src: PC_PDB_2019
 
 // The functor AIProcess::ForEachEquippedItem calls for every equipped item.
 // src: reasoned (the closure holds the array the items are collected into)
@@ -1511,7 +1406,6 @@ public:
   BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
   unsigned iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 struct HandleEntry {
@@ -1520,7 +1414,6 @@ struct HandleEntry {
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   typedef BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > HandleType;
@@ -1617,14 +1510,6 @@ public:
   unsigned char formType;
 };
 
-template <class T> class BSTEventSink {
-public:
-  virtual ~BSTEventSink();
-};
-class IAnimationGraphManagerHolder {
-public:
-  virtual ~IAnimationGraphManagerHolder();
-};
 class IKeywordFormBase {
 public:
   virtual ~IKeywordFormBase();
@@ -1719,29 +1604,7 @@ public:
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount()
-    {
-        long lCount = _InterlockedDecrement(&lRefCount);
-        if ((lCount & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long lRefCount;
-};
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    char pad08[0x18];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -1805,10 +1668,6 @@ public:
 
 extern PlayerCharacter* pPlayer_2;
 
-struct ConditionCheckParams
-{
-    TESObjectREFR* pSubject;
-};
 
 namespace Script
 {

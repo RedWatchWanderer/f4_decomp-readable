@@ -1,6 +1,8 @@
 // Functions of game/interface/menus/StartMenu_Settings in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "Setting.h"
+#include "shared/BSAudio.h"
+#include "shared/BSISoundCategory.h"
 
 // @f4 0x140bc1170
 namespace ns_StartMenuBase_SendGameplayOptions {
@@ -378,12 +380,10 @@ public:
     bool bGamepadFlagA;
     bool bGamepadFlagB;
 };
-class BSAudio;
 class BSAudioManager {
 public:
     void SetMasterVolume(float afNewVol);
 };
-class BSISoundCategory;
 class BSSoundCategoryHandle {
 public:
     void SetVolume(float afVolume);

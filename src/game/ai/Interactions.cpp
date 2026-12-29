@@ -20,6 +20,10 @@
 #include "shared/PointerEntry.h"
 #include "shared/PoolState.h"
 #include "shared/RefCounted.h"
+#include "shared/HandleManager.h"
+#include "shared/BSTDerivedCreator.h"
+#include "BSIntrusiveRefCounted.h"
+#include "shared/SyncQueueObj.h"
 
 // @f4 0x140e93870
 namespace ns_Interactions_lambda_3917b636_operator_call {
@@ -651,7 +655,6 @@ public:
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;
-class HandleManager;
 struct HandleEntry {
   unsigned state;
   BSHandleRefObject *object;
@@ -986,14 +989,6 @@ int Interactions_lambda_aa9c08e9_operator_call(void* apArg1)
 
 // @f4 0x140e94e90
 namespace ns_Interactions_lambda_6a542c0e_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -1344,7 +1339,6 @@ void Object::MountInteraction_dtor()
 // @f4 0x140e95380
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MountInteraction {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -1378,7 +1372,6 @@ void* IBSTCreator<RefrInteraction>::AutoRegisterCreator_scalar_deleting_dtor_Mou
 // @f4 0x140e953d0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MountInteraction {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -1652,19 +1645,8 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 
 class MountInteraction;
 
-template <class TDerived, class TBase> struct BSTDerivedCreator;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
-// src: RTTI (.?AVSyncQueueObj@@)
-class SyncQueueObj : public BSIntrusiveRefCounted {
-public:
-    virtual ~SyncQueueObj() {}
-};
 
 // src: RTTI (.?AVRefrInteraction@@)
 class RefrInteraction : public SyncQueueObj {

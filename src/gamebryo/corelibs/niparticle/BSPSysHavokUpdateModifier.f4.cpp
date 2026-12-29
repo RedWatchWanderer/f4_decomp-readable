@@ -5,28 +5,17 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include <new>
+#include "MemoryManager.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "shared/NiTObjectArray.h"
+#include "shared/NiTNewInterface.h"
 
 // @f4 0x141c604b0
 namespace ns_BSPSysHavokUpdateModifier_CreateClone {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-class MemoryManager
-{
-public:
-    static MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    __declspec(nothrow) void* Allocate(size_t size, unsigned int alignment, bool aligned);
-    void Deallocate(void* memory, bool aligned);
-
-protected:
-    static __declspec(nothrow) void UpdateInitState(char* buffer, unsigned int* fence);
-};
 
 enum MEM_CONTEXT : int
 {
@@ -105,12 +94,7 @@ private:
     char modifierState[32];
 };
 
-class NiAVObject;
 
-template <class T>
-class NiPointer
-{
-};
 
 class NiTArrayBase
 {
@@ -126,13 +110,6 @@ protected:
     unsigned int m_field3;
 };
 
-template <class T>
-class NiTObjectArray : public NiTArrayBase
-{
-public:
-    __forceinline NiTObjectArray() {}
-    virtual ~NiTObjectArray();
-};
 
 class NiPSysMeshUpdateModifier : public NiPSysModifier
 {
@@ -213,22 +190,6 @@ namespace ns_BSPSysHavokUpdateModifier_CreateObject {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-class MemoryManager
-{
-public:
-    static MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    __declspec(nothrow) void* Allocate(size_t size, unsigned int alignment, bool aligned);
-    void Deallocate(void* memory, bool aligned);
-
-protected:
-    static __declspec(nothrow) void UpdateInitState(char* buffer, unsigned int* fence);
-};
 
 enum MEM_CONTEXT : int
 {
@@ -307,12 +268,7 @@ private:
     char modifierState[32];
 };
 
-class NiAVObject;
 
-template <class T>
-class NiPointer
-{
-};
 
 class NiTArrayBase
 {
@@ -328,13 +284,6 @@ protected:
     unsigned int m_field3;
 };
 
-template <class T>
-class NiTObjectArray : public NiTArrayBase
-{
-public:
-    __forceinline NiTObjectArray() {}
-    virtual ~NiTObjectArray();
-};
 
 class NiPSysMeshUpdateModifier : public NiPSysModifier
 {
@@ -410,7 +359,6 @@ NiObject* BSPSysHavokUpdateModifier::CreateObject()
 
 // @f4 0x141c61100
 namespace ns_NiPSysMeshUpdateModifier_SetMeshAt {
-class NiAVObject : public NiObject {};
 template <class T> class NiPointer {
 public:
   NiPointer(T *object = 0) : m_pObject(object) {
@@ -451,7 +399,6 @@ public:
   T *m_pObject;
 };
 
-template <class T> class NiTNewInterface;
 template <class T, class Alloc> class NiTArray {
 public:
   virtual ~NiTArray();

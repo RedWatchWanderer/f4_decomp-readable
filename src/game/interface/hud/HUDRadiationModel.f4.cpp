@@ -11,6 +11,13 @@
 #include <new>
 #include "TESForm.h"
 #include "shared/BSTIteratorBase.h"
+#include "BSTEventSource.h"
+#include "shared/ArrayEqualFunctor.h"
+#include "BSTSingletonImplicit.h"
+#include "Actor.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSTValueRequestEvent.h"
 
 // @f4 0x140aaa6c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -23,7 +30,6 @@ namespace ns_HUDRadiationModel_ProcessEvent_PlayerActiveEffectChanged {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 
-template <class T0> class BSTEventSource;
 
 enum BSEventNotifyControl : int
 {
@@ -147,11 +153,6 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * 
 {
 };
 
-template <class T, class TSought>
-struct ArrayEqualFunctor
-{
-    bool operator()(const T& arElement, const TSought& arKey) const { return arElement == arKey; }
-};
 
 template <class T, class TEqual, class TAllocator, class TSought>
 unsigned int Find(const BSTArray<T, TAllocator>& arArray, const TSought& arValue, unsigned int aiStartIndex, const TEqual& arFunctor)
@@ -177,12 +178,6 @@ public:
     bool operator==(const ActorValueInfo* apInfo) const { return this == apInfo; }
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 class ActorValue : public BSTSingletonImplicit<ActorValue>
 {
@@ -627,11 +622,6 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * 
 {
 };
 
-template <class T, class TSought>
-struct ArrayEqualFunctor
-{
-    bool operator()(const T& arElement, const TSought& arKey) const { return arElement == arKey; }
-};
 
 template <class T, class TEqual, class TAllocator, class TSought>
 unsigned int Find(const BSTArray<T, TAllocator>& arArray, const TSought& arValue, unsigned int aiStartIndex, const TEqual& arFunctor)
@@ -960,11 +950,6 @@ public:
     ActorValueInfo* ingestionResistance;
 };
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class EffectSetting {
 public:
@@ -1155,7 +1140,6 @@ float HUDRadiationModel::CalculateIngestionDamage()
 
 // @f4 0x140aab080
 namespace ns_HUDRadiationModel_CalculateEnvironmentalDamage {
-class Actor;
 class PlayerCharacter;
 
 namespace PowerArmor
@@ -1191,11 +1175,6 @@ public:
     void* GetBuffer() throw() { return (uiCapacityAndLocal & 0x80000000) ? &pBuffer : pBuffer; }
 };
 
-class BSTArrayIteratorBase
-{
-public:
-    ~BSTArrayIteratorBase() throw() {}
-};
 
 template <class T>
 class BSTArrayIterator : public BSTArrayIteratorBase
@@ -1399,22 +1378,6 @@ private:
     T* pPtr;
 };
 
-template <class T>
-class BSTArrayConstIterator
-{
-    // the PDB's protected pointer constructor, which BSTArray::begin and end build, implies this friend
-    template <class, class> friend class BSTArray;
-
-public:
-    ~BSTArrayConstIterator() {}
-
-    bool operator!=(const BSTArrayConstIterator& aCIt) const { return pCurrent != aCIt.pCurrent; }
-
-protected:
-    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-
-    const T* pCurrent;
-};
 
 template <class T>
 class BSTArrayIterator : public BSTArrayConstIterator<T>
@@ -1521,11 +1484,6 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * 
 {
 };
 
-template <class T, class TSought>
-struct ArrayEqualFunctor
-{
-    bool operator()(const T& arOne, const TSought& arTwo) const { return arOne == arTwo; }
-};
 
 template <class T, class TEqual, class TAllocator, class TSought>
 unsigned int Find(const BSTArray<T, TAllocator>& arArray, const TSought& arValue, unsigned int aiStartIndex, const TEqual& arFunctor)
@@ -1661,11 +1619,6 @@ private:
     uint8_t unknown020[0xf0];
 };
 
-class Actor : public TESObjectREFR, public MagicTarget
-{
-public:
-    virtual ~Actor();
-};
 
 class PlayerCharacter : public Actor
 {
@@ -2000,15 +1953,7 @@ struct BSTOptional {
     bool hasValue;
 };
 
-template <class E>
-class BSTValueRequestEvent;
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual int ProcessEvent(const T& a_event, void* a_source) = 0;
-};
 
 template <class T>
 class BSTEventSource {
@@ -2304,8 +2249,6 @@ enum BSEventNotifyControl {
     kStop = 1
 };
 
-template <class Event>
-class BSTEventSource;
 
 // Receives events of one type.  src: RTTI
 template <class Event>
@@ -2389,8 +2332,6 @@ struct BSTOptional {
 
 // src: modding community (Buffout 4 PDB)
 class CurrentRadiationSourceCount;
-template <class Event>
-struct BSTValueRequestEvent;
 
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
@@ -2400,12 +2341,6 @@ struct BSTValueEventValue<CurrentRadiationSourceCount> {
     typedef uint32_t Type;
 };
 
-// Receives events of one type.  src: RTTI
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-};
 
 // Keeps the latest value of an event and sends it to whoever asks.  src: RTTI
 template <class Event>

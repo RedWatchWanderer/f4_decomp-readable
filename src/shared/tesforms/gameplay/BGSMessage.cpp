@@ -15,6 +15,7 @@
 #include "shared/IFormFactory.h"
 #include "shared/ListNode.h"
 #include "shared/ValueChainNode.h"
+#include "shared/TargetStruct.h"
 
 // @f4 0x1404b4d30
 namespace ns_BGSMessage_lambda_b4f61d57_ctor {
@@ -975,26 +976,8 @@ void BSSimpleList_MESSAGEBOX_BUTTON_dtor(ListNode* list)
 
 // @f4 0x1404b60c0
 namespace ns_ConcreteFormFactory_BGSMessage_108_dtor {
-class TESForm;
 class BGSMessage;
 
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -1403,11 +1386,6 @@ unsigned ConcreteObjectFormFactory<BGSMessage, 108, 62, 4>::GetObjectType() cons
 
 // @f4 0x1404b65e0
 namespace ns_BSSimpleList_MESSAGEBOX_BUTTON_IsEmpty {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
 
 extern "C" bool BSSimpleList_MESSAGEBOX_BUTTON_IsEmpty(TargetStruct* self)
 {

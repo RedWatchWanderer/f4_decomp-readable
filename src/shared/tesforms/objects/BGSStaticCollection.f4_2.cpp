@@ -8,6 +8,8 @@
 #include <new>
 #include <intrin.h>
 #include <emmintrin.h>
+#include "NiRefObject.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x1402ff190
 namespace ns_BGSStaticCollection_lambda_e6d70c67_operator_call {
@@ -328,21 +330,6 @@ extern hknpCompressedMeshShape* bhkUtilFunctions_GenerateCombinedShape_hkLocalAr
 // Scene graph
 
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    inline void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    inline void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-    uint32_t m_uiRefCount;
-};
 
 class NiObjectNET : public NiObject {
 public:
@@ -401,19 +388,6 @@ extern void BSTArrayBase_ctor(BSTArrayBase*);
 extern void BSTArrayBase_dtor(BSTArrayBase*);
 extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
 
-template <class T>
-struct BSTArrayIterator {
-    BSTArrayIterator(T* p) : m_ptr(p) {}
-    BSTArrayIterator& operator++()
-    {
-        ++m_ptr;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return m_ptr != other.m_ptr; }
-    T& operator*() const { return *m_ptr; }
-
-    T* m_ptr;
-};
 
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {

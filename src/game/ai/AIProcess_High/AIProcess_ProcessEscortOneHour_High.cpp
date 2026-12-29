@@ -16,6 +16,8 @@
 #include "BSSpinLock.h"
 #include "AITimer.h"
 #include "MemoryManager.h"
+#include "shared/HandleManager.h"
+#include "shared/TESPackageData.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager
 inline void operator delete(void* apPtr)
@@ -23,7 +25,6 @@ inline void operator delete(void* apPtr)
     MemoryManager::Instance().Deallocate(apPtr, false);
 }
 
-class HandleManager;
 class Actor;
 class PlayerCharacter;
 class TESBoundObject;
@@ -392,7 +393,6 @@ struct PACKAGE_DATA
     unsigned short iPackageSpecificFlags;
 };
 
-class TESPackageData;
 
 // src: PDB 1.10.155 (base, IsActorAtLocation in slot 74, the methods with their parameters, the members at their offsets)
 class TESPackage : public TESForm

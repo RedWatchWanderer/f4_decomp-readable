@@ -7,10 +7,13 @@
 #include "shared/IAIWorldLocation.h"
 #include "shared/IAIWorldLocationHandle.h"
 #include "shared/IPackageData.h"
+#include "shared/HandleManager.h"
+#include "BSHandleRefObject.h"
+#include "NiRefObject.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1406ae590
 namespace ns_ObjectListItem_AllocateLocation {
-class HandleManager;
 class TESBoundObject;
 
 // src: reasoned name (switches the thread's memory context for its scope and restores the previous one)
@@ -42,27 +45,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (adds one reference)
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -137,13 +119,6 @@ public:
     static BGSAIWorldLocationRefRadius* Allocate(const NiPointer<TESObjectREFR>& aspRef, float afRadius);
 };
 
-// src: RTTI (IAIWorldLocationHandle)
-class IAIWorldLocationHandle
-{
-public:
-    virtual ~IAIWorldLocationHandle();
-    virtual const IAIWorldLocation* AllocateLocation(AIWorldLocationContext& arContext) const = 0;
-};
 
 // src: RTTI (IAITarget: IAIWorldLocationHandle at 0, IPackageData at 08)
 class IAITarget : public IAIWorldLocationHandle, public IPackageData
@@ -201,36 +176,10 @@ const IAIWorldLocation* ObjectListItem::AllocateLocation(AIWorldLocationContext&
 namespace ns_ObjectListItem_operator_eq {
 
 class TESFileArray;
-class TESForm : public BaseFormComponent {
-    const TESFileArray* sourceFiles;
-    unsigned int formFlags;
-    unsigned int formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
-};
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-protected:
-    volatile long refCount;
-};
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class TESBoundObject;
-class HandleManager;
 
 template <class T>
 class NiPointer {

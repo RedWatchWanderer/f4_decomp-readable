@@ -661,7 +661,6 @@ namespace ns_BSPackedCombinedGeomDataExtra_BuildMergeInstancedTriShapeData {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class NiColorA;
 class BSFadeNode;
 class BSMergeInstancedTriShape;
 class BSPackedCombinedGeomDataExtra;

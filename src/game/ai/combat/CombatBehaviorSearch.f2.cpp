@@ -26,6 +26,21 @@
 #include "shared/PathPoint.h"
 #include "shared/SearchLimits.h"
 #include "shared/SearchSettings.h"
+#include "shared/CombatPathingGoalPolicy.h"
+#include "Actor.h"
+#include "BSScrapArray.h"
+#include "NiPointer.h"
+#include "shared/ActorStance.h"
+#include "shared/CombatRange.h"
+#include "shared/BSFastNavmeshTriHandle.h"
+#include "shared/CombatPathingSearchPolicyStandard.h"
+#include "shared/CombatPathingGoalPolicySearch.h"
+#include "shared/CombatPathingGoalPolicySearchWander.h"
+#include "BSHandleRefObject.h"
+#include "TESObjectREFR.h"
+#include "shared/HandleManager.h"
+#include "shared/CombatPathingSearchPolicyCovered.h"
+#include "shared/CombatPathingSearchPolicyTunnel.h"
 
 // @f4 0x141196970
 namespace ns_CombatBehaviorSearch_Update {
@@ -40,24 +55,6 @@ public:
   BSPointerHandle(const BSPointerHandle &h) { value = h.value; }
 };
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
-class BSHandleRefObject : public NiRefObject {
-public:
-  virtual void DeleteThis() throw();
-
-  void IncRefCount() {
-    _InterlockedIncrement(reinterpret_cast<long *>(&m_uiRefCount));
-  }
-  void DecRefCount() {
-    if (!((_InterlockedExchangeAdd(reinterpret_cast<long *>(&m_uiRefCount),
-                                   -1) -
-           1) &
-          0x3ff))
-      DeleteThis();
-  }
-};
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-public:
-};
 class Actor : public TESObjectREFR {
 public:
   char actorData[0x134 - sizeof(TESObjectREFR)];
@@ -92,7 +89,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(
@@ -955,9 +951,6 @@ public:
 
 };
 
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.
 
@@ -2260,12 +2253,6 @@ public:
                         const BSFastNavmeshEdgeHandle& arEdge, float afDist) const;
 };
 
-class CombatPathingSearchPolicyCovered {
-public:
-    uint8_t unk00[0x18];
-    float CalculateCost(const CombatNavmeshSearchNode& arFrom, const CombatNavmeshSearchNode& arTo,
-                        const BSFastNavmeshEdgeHandle& arEdge, float afDist) const;
-};
 
 template <class BasePolicy>
 class CombatPathingSearchPolicyTunnel : public BasePolicy {
@@ -2416,25 +2403,7 @@ public:
                         const BSFastNavmeshEdgeHandle& arEdge, float afDist) const;
 };
 
-class CombatPathingSearchPolicyCovered {
-public:
-    uint8_t unk00[0x18];
-    float CalculateCost(const CombatNavmeshSearchNode& arFrom, const CombatNavmeshSearchNode& arTo,
-                        const BSFastNavmeshEdgeHandle& arEdge, float afDist) const;
-};
 
-template <class BasePolicy>
-class CombatPathingSearchPolicyTunnel : public BasePolicy {
-public:
-    float fTunnelCost;
-    __forceinline float CalculateCost(const CombatNavmeshSearchNode& arFrom, const CombatNavmeshSearchNode& arTo,
-                                      const BSFastNavmeshEdgeHandle& arEdge, float afDist) const {
-        if (arEdge.usEdge == 0xFFFF) {
-            return fTunnelCost;
-        }
-        return BasePolicy::CalculateCost(arFrom, arTo, arEdge, afDist);
-    }
-};
 
 template <class GoalPolicy, class SearchPolicy>
 class CombatNavmeshSearchT : public AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3> {
@@ -2569,12 +2538,6 @@ public:
                         const BSFastNavmeshEdgeHandle& arEdge, float afDist) const;
 };
 
-class CombatPathingSearchPolicyCovered {
-public:
-    uint8_t unk00[0x18];
-    float CalculateCost(const CombatNavmeshSearchNode& arFrom, const CombatNavmeshSearchNode& arTo,
-                        const BSFastNavmeshEdgeHandle& arEdge, float afDist) const;
-};
 
 template <class BasePolicy>
 class CombatPathingSearchPolicyTunnel : public BasePolicy {
@@ -2727,25 +2690,7 @@ public:
                         const BSFastNavmeshEdgeHandle& arEdge, float afDist) const;
 };
 
-class CombatPathingSearchPolicyCovered {
-public:
-    uint8_t unk00[0x18];
-    float CalculateCost(const CombatNavmeshSearchNode& arFrom, const CombatNavmeshSearchNode& arTo,
-                        const BSFastNavmeshEdgeHandle& arEdge, float afDist) const;
-};
 
-template <class BasePolicy>
-class CombatPathingSearchPolicyTunnel : public BasePolicy {
-public:
-    float fTunnelCost;
-    __forceinline float CalculateCost(const CombatNavmeshSearchNode& arFrom, const CombatNavmeshSearchNode& arTo,
-                                      const BSFastNavmeshEdgeHandle& arEdge, float afDist) const {
-        if (arEdge.usEdge == 0xFFFF) {
-            return fTunnelCost;
-        }
-        return BasePolicy::CalculateCost(arFrom, arTo, arEdge, afDist);
-    }
-};
 
 template <class GoalPolicy, class SearchPolicy>
 class CombatNavmeshSearchT : public AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3> {
@@ -2999,25 +2944,7 @@ public:
                         const BSFastNavmeshEdgeHandle& arEdge, float afDist) const;
 };
 
-class CombatPathingSearchPolicyCovered {
-public:
-    uint8_t unk00[0x18];
-    float CalculateCost(const CombatNavmeshSearchNode& arFrom, const CombatNavmeshSearchNode& arTo,
-                        const BSFastNavmeshEdgeHandle& arEdge, float afDist) const;
-};
 
-template <class BasePolicy>
-class CombatPathingSearchPolicyTunnel : public BasePolicy {
-public:
-    float fTunnelCost;
-    __forceinline float CalculateCost(const CombatNavmeshSearchNode& arFrom, const CombatNavmeshSearchNode& arTo,
-                                      const BSFastNavmeshEdgeHandle& arEdge, float afDist) const {
-        if (arEdge.usEdge == 0xFFFF) {
-            return fTunnelCost;
-        }
-        return BasePolicy::CalculateCost(arFrom, arTo, arEdge, afDist);
-    }
-};
 
 template <class GoalPolicy, class SearchPolicy>
 class CombatNavmeshSearchT : public AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3> {
@@ -4851,10 +4778,6 @@ public:
                                            float, unsigned short, unsigned char,
                                            CombatFlagsT<char>) throw();
 };
-class CombatPathingGoalPolicy {
-protected:
-  CombatNavmeshSearch *pSearch;
-};
 class CombatCoverSearch;
 template <class T> struct BSTSmartPointer {
   T *pPtr;
@@ -4883,10 +4806,6 @@ extern const float real_38d1b717;
 template <class V, class K> struct BSTTuple {
   V first;
   K second;
-};
-struct BSScrapArrayAllocator {
-  void *heap, *data;
-  unsigned capacity;
 };
 extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
@@ -5205,10 +5124,6 @@ public:
                                            float, unsigned short, unsigned char,
                                            CombatFlagsT<char>) throw();
 };
-class CombatPathingGoalPolicy {
-protected:
-  CombatNavmeshSearch *pSearch;
-};
 class CombatCoverSearch;
 template <class T> struct BSTSmartPointer {
   T *pPtr;
@@ -5237,10 +5152,6 @@ extern const float real_38d1b717;
 template <class V, class K> struct BSTTuple {
   V first;
   K second;
-};
-struct BSScrapArrayAllocator {
-  void *heap, *data;
-  unsigned capacity;
 };
 extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
@@ -5550,11 +5461,6 @@ public:
                                            float, unsigned short, unsigned char,
                                            CombatFlagsT<char>) throw();
 };
-class CombatPathingGoalPolicy {
-protected:
-  CombatNavmeshSearch *pSearch;
-};
-class Actor;
 class BSPathingLOSGridMap;
 class BSPathingLOSMap;
 template <class T> class BSPointerHandle {
@@ -5590,10 +5496,6 @@ extern const float real_38d1b717;
 template <class V, class K> struct BSTTuple {
   V first;
   K second;
-};
-struct BSScrapArrayAllocator {
-  void *heap, *data;
-  unsigned capacity;
 };
 extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
@@ -5950,10 +5852,6 @@ template <class V, class K> struct BSTTuple {
   V first;
   K second;
 };
-struct BSScrapArrayAllocator {
-  void *heap, *data;
-  unsigned capacity;
-};
 extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
 extern void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator *) throw();
@@ -6262,11 +6160,6 @@ public:
                                            float, unsigned short, unsigned char,
                                            CombatFlagsT<char>) throw();
 };
-class CombatPathingGoalPolicy {
-protected:
-  CombatNavmeshSearch *pSearch;
-};
-class Actor;
 class BSPathingLOSGridMap;
 class BSPathingLOSMap;
 template <class T> class BSPointerHandle {
@@ -6299,10 +6192,6 @@ extern const float real_38d1b717;
 template <class V, class K> struct BSTTuple {
   V first;
   K second;
-};
-struct BSScrapArrayAllocator {
-  void *heap, *data;
-  unsigned capacity;
 };
 extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
@@ -6621,10 +6510,6 @@ public:
                                            float, unsigned short, unsigned char,
                                            CombatFlagsT<char>) throw();
 };
-class CombatPathingGoalPolicy {
-protected:
-  CombatNavmeshSearch *pSearch;
-};
 class CombatPathingGoalPolicySearchWander : public CombatPathingGoalPolicy {
   unsigned hActor;
   void *spLOSGridMap;
@@ -6647,10 +6532,6 @@ extern const float real_38d1b717;
 template <class V, class K> struct BSTTuple {
   V first;
   K second;
-};
-struct BSScrapArrayAllocator {
-  void *heap, *data;
-  unsigned capacity;
 };
 extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
@@ -6783,7 +6664,6 @@ namespace ns_CombatPathingGoalPolicyInvestigateLocation_IsGoal {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-class Actor;
 class BSNavmesh;
 
 // Q14: user-declared copy constructor on derived BSPointerHandle preserves x64 pass-by-pointer ABI for CheckPosition's by-value handle parameter
@@ -6795,22 +6675,7 @@ public:
     BSPointerHandle(const BSPointerHandle& arOther) : Handle(arOther) {}
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-};
 
-class ActorStance
-{
-public:
-    uint8_t ucStance;
-    uint8_t ucStanceModifier;
-    uint8_t bMirrored;
-};
 
 template <class T>
 class CombatFlagsT
@@ -6819,12 +6684,6 @@ public:
     T Flags;
 };
 
-class CombatRange
-{
-public:
-    float fMinRange;
-    float fMaxRange;
-};
 
 class CombatCoverSearchData
 {
@@ -6872,17 +6731,6 @@ public:
     static CombatPositionMap* QInstance() { return QInstancePtr(); }
 };
 
-class BSFastNavmeshTriHandle
-{
-public:
-    BSNavmesh* pNavMesh;                    // +0x00
-    uint16_t usTriangle;                    // +0x08
-
-    bool operator==(const BSFastNavmeshTriHandle& arOther) const
-    {
-        return pNavMesh == arOther.pNavMesh && usTriangle == arOther.usTriangle;
-    }
-};
 
 class BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle
 {
@@ -7759,7 +7607,6 @@ void BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(void* arr1a8, It
 }
 
 struct CombatPathingGoalPolicyInvestigateLocation {};
-struct CombatPathingSearchPolicyStandard {};
 template <class T0, class T1>
 struct CombatNavmeshSearchTunnel {
     uint8_t pad000[0x178];
@@ -7902,8 +7749,6 @@ void BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Insert(Array<Item24>
 void BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(void* arr1a8, Item40* item);
 }
 
-struct CombatPathingGoalPolicySearch {};
-struct CombatPathingSearchPolicyStandard {};
 template <class T0, class T1>
 struct CombatNavmeshSearchTunnel {
     uint8_t pad000[0x178];
@@ -8046,8 +7891,6 @@ void BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Insert(Array<Item24>
 void BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(void* arr1a8, Item40* item);
 }
 
-struct CombatPathingGoalPolicySearchWander {};
-struct CombatPathingSearchPolicyStandard {};
 template <class T0, class T1>
 struct CombatNavmeshSearchTunnel {
     uint8_t pad000[0x178];

@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include <math.h>
 #include <new>
+#include "BSScrapArray.h"
 
 // @f4 0x140832510
 namespace ns_BGSMusicUtil_QualifyTracks {
@@ -16,13 +17,6 @@ extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 class ScrapHeap;
 
-// The allocator of a BSScrapArray.  src: RTTI (BSScrapArrayAllocator)
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* pScrapHeap;
-    void* data;
-    uint32_t capacity;
-};
 
 // A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
 struct Unknown_Functor {

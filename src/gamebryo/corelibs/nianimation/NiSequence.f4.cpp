@@ -6,6 +6,12 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "NiObject.h"
+#include "NiPointer.h"
+#include "shared/NiTNewInterface.h"
+#include "shared/NiTMallocInterface.h"
+#include "shared/NiTLargeArray.h"
+#include "shared/NiTLargeObjectArray.h"
+#include "shared/BSStreamHeader.h"
 
 // @f4 0x141c44fb0
 namespace ns_NiSequence_dtor {
@@ -42,59 +48,6 @@ public:
     virtual ~NiObject() {}
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* pObject = 0) : m_pObject(pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-
-    static void IncRef(T*& rpObject)
-    {
-        if (rpObject)
-            rpObject->IncRefCount();
-    }
-
-    NiPointer(const NiPointer& kPtr)
-    {
-        T* pObject = kPtr.m_pObject;
-        IncRef(pObject);
-        m_pObject = pObject;
-    }
-
-    static void DecRef(T*& rpObject)
-    {
-        if (rpObject)
-            rpObject->DecRefCount();
-    }
-
-    ~NiPointer()
-    {
-        T* pObject = m_pObject;
-        DecRef(pObject);
-    }
-
-    operator T*() const { return m_pObject; }
-
-    NiPointer& operator=(const NiPointer& kPtr)
-    {
-        if (m_pObject != kPtr.m_pObject)
-        {
-            T* pOld = m_pObject;
-            m_pObject = kPtr.m_pObject;
-            if (m_pObject)
-                m_pObject->IncRefCount();
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 template <class T>
 class NiTMallocInterface
@@ -217,59 +170,9 @@ public:
     }
 };
 
-// src: PC_PDB_2019 NiPointer<NiSequence>
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = 0) : m_pObject(pObject)   // src: reasoned
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()   // src: reasoned
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* pObject)   // src: reasoned (add the new reference, store, drop the old one)
-    {
-        if (m_pObject != pObject) {
-            T* pOld = m_pObject;   // src: reasoned
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(const NiPointer& spObject) { return *this = spObject.m_pObject; }   // src: reasoned
-    operator T*() const { return m_pObject; }   // src: reasoned
-    T* operator->() const { return m_pObject; }   // src: reasoned
-    T* m_pObject;   // 0x0
-};
 
-template <class T> class NiTNewInterface;   // src: PC_PDB_2019 (template argument of NiTLargeArray)
-template <class T> class NiTMallocInterface;   // src: PC_PDB_2019 (template argument of NiTLargeArray)
 
-// src: PC_PDB_2019 NiTLargeArray<NiPointer<NiObject>,NiTNewInterface<NiPointer<NiObject> > >
-template <class T, class TAlloc>
-class NiTLargeArray {
-public:
-    virtual ~NiTLargeArray();   // src: reasoned (the PDB class layout has a vftable pointer at 0x0)
-    unsigned int GetSize() const { return m_uiSize; }   // src: reasoned
-    const T& GetAt(unsigned int uiIndex) const { return m_pBase[uiIndex]; }   // src: reasoned
-    T* m_pBase;   // 0x8
-    unsigned int m_uiMaxSize;   // 0x10
-    unsigned int m_uiSize;   // 0x14
-    unsigned int m_uiESize;   // 0x18
-    unsigned int m_uiGrowBy;   // 0x1c
-};
 
-// src: PC_PDB_2019 NiTLargeObjectArray<NiPointer<NiObject> >
-template <class T>
-class NiTLargeObjectArray : public NiTLargeArray<T, NiTNewInterface<T> > {
-};
 
 // src: PC_PDB_2019 NiTLargePrimitiveArray<unsigned int>
 template <class T>
@@ -290,14 +193,6 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * 
 class NiObjectGroup;   // src: PC_PDB_2019 (NiStream::m_kGroups element)
 class NiSearchPath;   // src: PC_PDB_2019 (NiStream::m_pkSearchPath)
 
-// src: PC_PDB_2019 BSStreamHeader
-struct BSStreamHeader {
-    unsigned int uiVersion;   // 0x0
-    char pAuthor[64];   // 0x4
-    char pProcessScript[64];   // 0x44
-    char pExportScript[64];   // 0x84
-    char pMaxFilePath[260];   // 0xc4
-};
 
 // src: PC_PDB_2019 NiStream (fields up to m_kTopObjects)
 class NiStream {
@@ -357,56 +252,6 @@ namespace ns_NiTArray_SetSize_NiTransformController {
 class NiTransformController : public NiRefObject {
 };
 
-// A counted reference to a NiRefObject.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* p = 0) : object(p)
-    {
-        if (object) {
-            object->IncRefCount();
-        }
-    }
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-    bool operator!=(const NiPointer& other) const { return object != other.object; }
-
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* old = object;
-        T* newObject = other.object;
-        if (old != newObject) {
-            if (newObject) {
-                newObject->IncRefCount();
-            }
-            object = newObject;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-    NiPointer& operator=(T* other)
-    {
-        T* old = object;
-        if (old != other) {
-            if (other) {
-                other->IncRefCount();
-            }
-            object = other;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* object;
-};
 
 // Gamebryo's array allocator that uses new and delete.  src: PC_PDB_2019 (class name)
 template <class T>

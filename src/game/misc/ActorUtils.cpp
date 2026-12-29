@@ -35,6 +35,9 @@
 #include "shared/ScatterTable.h"
 #include "shared/SourceStruct.h"
 #include "shared/TableEntry.h"
+#include "shared/HashEntry.h"
+#include "shared/HashTable.h"
+#include "NiPointer.h"
 
 // @f4 0x140ca5280
 namespace ns_ActorUtils_lambda_3917b636_operator_call {
@@ -327,7 +330,6 @@ class AIProcess;
 class Actor;
 enum COMMAND_TYPE {};
 class PlayerCharacter;
-class TESObjectREFR;
 namespace ActorUtils { bool PlayerHasHealObjectForTargetActor(Actor const &); }
 namespace ActorUtils { bool PlayerCanCommandHealTarget(Actor const & arActor); }
 class AIProcess {
@@ -880,7 +882,6 @@ int ActorUtils_GetAttackAction_Actor(void* self)
 
 // @f4 0x140ca5c10
 namespace ns_ActorUtils_GetAttackAction_BGSObjectInstanceT {
-class TESForm;
 class TBO_InstanceData;
 
 class BGSObjectInstance
@@ -1892,8 +1893,6 @@ bool MovableCharacter::ActorUtils_FixupCollisionForLandedFlyingActor()
 
 // @f4 0x140ca7130
 namespace ns_ActorUtils_ArmorRatingVisitorBase_operator_call {
-class TESForm;
-class Actor;
 class ExtraDataList;
 
 class TBO_InstanceData {
@@ -2603,14 +2602,6 @@ int ActorUtils_lambda_ba723688_operator_call(void** self, void* arg2) {
 
 // @f4 0x140ca7ea0
 namespace ns_ActorUtils_lambda_cc3b6c6f_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -2683,7 +2674,6 @@ uint32_t BSCRC32_CRC_BGSDamageType_BSIntToType(uint64_t* source, uint32_t seed, 
 
 // @f4 0x140ca7fb0
 namespace ns_BSTArray_CopyTo_EquippedItem {
-class TESForm;
 class TBO_InstanceData;
 class BGSEquipSlot;
 
@@ -2702,28 +2692,6 @@ class EquippedItemData : public NiRefObject
 {
 };
 
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(const NiPointer& arPointer)
-    {
-        if (m_pObject != arPointer.m_pObject)
-        {
-            T* pOld = m_pObject;
-            T* pNew = arPointer.m_pObject;
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (EquippedItem)
 class EquippedItem
@@ -3821,12 +3789,6 @@ namespace ns_BSTScatterTableBase_KillTable_BGSDamageType {
 // with a_release, also returns the entry block to the allocator and forgets it. The free
 // counts are reset to the capacity.
 
-struct TableEntry
-{
-    void* key;
-    void* value;
-    TableEntry* next;
-};
 
 typedef void (*EntryDestroy)(void* a_key, void* a_value);
 
@@ -4437,7 +4399,6 @@ namespace BSContainer
 enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 
-class Actor;
 class BGSDamageType;
 class ScrapHeap;
 
@@ -4922,20 +4883,7 @@ void AIProcess_GetEquippedItems_ActorUtils(AIProcess_GetEquippedItems_ActorUtils
 
 // @f4 0x140caa330
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSDamageType {
-struct HashEntry
-{
-    uint32_t key;
-    void* value;
-    HashEntry* next;
-};
 
-struct HashTable
-{
-    uint32_t flags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-};
 
 HashEntry* BSTScatterTableKernel_GetNewEntry_BGSDamageType(HashTable* table, HashEntry* entries)
 {
@@ -5280,14 +5228,6 @@ void* BSTObjectArena_Reserve_ActorValueInfo(Queue* q) {
 
 // @f4 0x140caa770
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_SetAllocSize {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -5562,10 +5502,6 @@ void* BSTArray_BGSKeyword_BSTArrayHeapAllocator_begin(Owner* self, void** dst)
 
 // @f4 0x140caab20
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_begin {
-struct SourceStruct
-{
-    uint8_t unk00[24];
-};
 
 extern "C" uint64_t* BSTArray_EquippedItem_BSScrapArrayAllocator_begin(SourceStruct* self, uint64_t* dest)
 {

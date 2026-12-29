@@ -3,6 +3,8 @@
 #include <xmmintrin.h>
 #include <new>
 #include <intrin.h>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141ab84f0
 namespace ns_hkxEnum_getNameOfValue {
@@ -80,60 +82,16 @@ hkResult hkxEnum::getNameOfValue(int val, const char** name) const
 
 // @f4 0x141ab8560
 namespace ns_hkxEnum_getValueOfName {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 namespace hkString
 {
     int strCasecmp(const char* string1, const char* string2);
 }
 
-class hkStringPtr
-{
-public:
-    enum { OWNED_FLAG = 0x1 };
 
-    const char* cString() const
-    {
-        return reinterpret_cast<const char*>(reinterpret_cast<uintptr_t>(m_stringAndFlag) & ~uintptr_t(OWNED_FLAG));
-    }
 
-    operator const char*() const { return cString(); }
 
-    const char* m_stringAndFlag;
-};
-
-struct hkContainerHeapAllocator;
-
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    const T& operator[](int i) const { return m_data[i]; }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-
-    uint32_t m_memSizeAndRefCount;
-};
 
 class hkxEnum : public hkReferencedObject
 {

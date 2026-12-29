@@ -4,16 +4,12 @@
 #include <intrin.h>
 #include <memory>
 #include <new>
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
+#include "BSFixedString.h"
 
 typedef unsigned __int64 VMHandle;
 enum BSEventNotifyControl { kContinue, kStop };
-template <class E> class BSTEventSource;
-template <class E> class BSTEventSink {
-public:
-  virtual ~BSTEventSink();
-  virtual BSEventNotifyControl ProcessEvent(const E &, BSTEventSource<E> *);
-};
-class BSFixedString;
 class GameVM;
 class ScrapHeap {
 public:

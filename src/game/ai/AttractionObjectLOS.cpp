@@ -26,6 +26,7 @@
 #include "shared/ScatterEntry.h"
 #include "shared/ScatterTable.h"
 #include "shared/TableEntry.h"
+#include "hkcdRay.h"
 
 // @f4 0x140834e20
 namespace ns_AttractionObjectLOS_lambda_3917b636_operator_call {
@@ -629,11 +630,6 @@ void HashMap::BSTScatterTableBase_KillTable_AttractionObjectLOSUtils(void (*a_vi
 
 // @f4 0x140836030
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_AttractionObjectLOS {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    volatile long refCount;
-};
 
 struct NiPtr {
     NiRefObj* ptr;
@@ -1696,12 +1692,6 @@ namespace ns_bhkPickData_SetStartEnd_hkVector4f {
 
 class hknpCollisionFilter;
 
-struct hkcdRay
-{
-	hkVector4f m_origin;
-	hkVector4f m_direction;
-	hkVector4f m_invDirection;
-}; // src: PDB 1.10.155
 
 class hknpRayCastQuery
 {

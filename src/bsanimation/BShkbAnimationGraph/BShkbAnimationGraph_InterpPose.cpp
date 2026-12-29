@@ -9,6 +9,7 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include <float.h>
+#include "NiAVObject.h"
 
 class ScrapHeap
 {
@@ -206,7 +207,6 @@ class hkbGeneratorOutputUtils
 };
 
 class hkaSkeleton;
-class NiAVObject;
 class BSFlattenedBoneRef;
 
 class hkbCharacterData : public hkReferencedObject

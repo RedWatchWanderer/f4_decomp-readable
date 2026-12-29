@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <math.h>
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x142818b80
 namespace ns_BSImagespaceShaderLensFlare_SetupVisLightData {
@@ -78,14 +79,6 @@ public:
     BSLensFlareRenderData* pLensFlare;
 };
 
-template <class T>
-struct BSTArrayIterator {
-    T* p;
-    BSTArrayIterator(T* q) : p(q) {}
-    T operator*() const { return *p; }
-    void operator++() { ++p; }
-    bool operator!=(const BSTArrayIterator& o) const { return p != o.p; }
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {

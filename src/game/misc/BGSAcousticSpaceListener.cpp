@@ -13,6 +13,9 @@
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
+#include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "shared/ArrayEqualFunctor.h"
 
 // @f4 0x140d11f70
 namespace ns_BGSAcousticSpaceListener_lambda_3917b636_operator_call {
@@ -49,21 +52,6 @@ bool BGSAcousticSpaceListener_lambda_4b841932_operator_call(void* context, Manag
 
 // @f4 0x140d12010
 namespace ns_BGSAcousticSpaceListener_Update {
-struct BSHandleRefObject
-{
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    long uiRefCount;
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3FF) == 0)
-        {
-            DeleteThis();
-        }
-    }
-};
 
 class TESObjectREFR
 {
@@ -912,9 +900,6 @@ class BSUntypedPointerHandle {
 public:
     unsigned value;
 };
-class TESObjectREFR;
-template<class Object, class Handle>
-class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
 namespace {
@@ -944,10 +929,6 @@ public:
         const void* items = this->capacityAndFlags & 0x80000000u ? this->local : this->heap;
         return static_cast<const T*>(items)[i];
     }
-};
-template<class T, class V>
-struct ArrayEqualFunctor {
-    bool operator()(const T& item, const V& value) const { return item == value; }
 };
 
 template<class T, class F, class A, class V>
@@ -1333,9 +1314,6 @@ class BSUntypedPointerHandle {
 public:
     unsigned value;
 };
-class TESObjectREFR;
-template<class Object, class Handle>
-class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
 namespace {
@@ -1413,7 +1391,6 @@ void EraseInlineRangeByMovingTailOfItemSize8(uint8_t* fields, uint32_t first, ui
 
 // @f4 0x140d13840
 namespace ns_BSTArray_SetSize_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator {
-class TESObjectREFR;
 
 template <uint32_t N, uint32_t M>
 struct BSUntypedPointerHandle

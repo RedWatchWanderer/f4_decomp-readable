@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "shared/hclConstraintSet.h"
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long slot);
 
@@ -24,13 +25,6 @@ struct hkMonitorStream
     char* m_capacityMinus16;            // 0x18
 };
 
-class hclConstraintSet
-{
-public:
-    char m_pad[0x18];
-    virtual void apply(void* simClothInstance, const void* clothInstance, int index,
-                       float constraintStiffness, bool preserveVelocity) const;
-};
 
 // src: PDB 1.10.155
 class hclBendLinkConstraintSetMx : public hclConstraintSet

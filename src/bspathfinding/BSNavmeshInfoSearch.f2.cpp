@@ -4,10 +4,13 @@
 #include "BSTArray.h"
 #include <math.h>
 #include "shared/BSTObjectArenaHeapAlloc.h"
+#include "shared/BSPathingLockData.h"
+#include "BSTArray_inst.h"
+#include "shared/BSPrecisionTimer.h"
+#include "shared/AStarSearchBase.h"
 
 // @f4 0x1424fc480
 namespace ns_BSNavmeshInfoSearch_Pathfind {
-class BSPathingLockData;
 class BSPathingDoor;
 class BSPathingSpace;
 struct PathingCellHandle;
@@ -47,7 +50,6 @@ public:
     }
 };
 
-template<class T, class A> class BSTArray : public A, public BSTArrayBase {};
 
 class BSNavmesh;
 class BSCompressedNavmeshBounds;
@@ -117,8 +119,6 @@ template<unsigned Bytes> class BSTSmallArrayHeapAllocator {
 template<class T, unsigned Capacity> class BSTSmallArray :
     public BSTArray<T,BSTSmallArrayHeapAllocator<sizeof(T) * Capacity> > {};
 
-class BSPrecisionTimer { __int64 start, limit; };  // field names guessed
-class AStarSearchBase { unsigned uiUnknown08; /* meaning unknown */ };
 enum CREATE_ASTARNODE_RESULT { NodeCreated, CostImproved, CostUnchanged };  // value names guessed
 template<class N,class E> struct CopyConstructNodeHelper {
     AStarNodeHeap<N,E,512>& heap;

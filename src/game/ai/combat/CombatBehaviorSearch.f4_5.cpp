@@ -4,6 +4,12 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "Actor.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "BSPointerHandle.h"
+#include "BSTArray_inst.h"
+#include "shared/CombatPathDestination.h"
+#include "shared/CombatPathDestinationNone.h"
 
 // @f4 0x1411a3180
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -12,14 +18,12 @@ namespace ns_CombatPathT_ctor_CombatBehaviorSearch_22 {
 // CombatPathingSearchPolicyStandard>,CombatPathDestinationNone> and its bases and members; shared BSTArray.h / NiPoint3.h; RTTI vtables.
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class Actor;
 class CombatPathController;
 class CombatPathingRequest;
 class CombatNavmeshSearch;
 class BSPathingLOSGridMap;
 class BSPathingLOSMap;
 class CombatObjectSaveLoadManager;
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 
 // src: PC_PDB_2019 NiRefObject (flag-only copy of NiRefObject.h, with the game's inlined constructor)
@@ -43,10 +47,6 @@ public:
     unsigned int iBits;   // 0x0
 };
 
-// src: PC_PDB_2019 BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > (flag-only copy of BSPointerHandle.h)
-template<class T0, class T1> class BSPointerHandle : public T1
-{
-};
 
 template<class T0> struct BSTSmartPointerIntrusiveRefCount;
 
@@ -83,10 +83,6 @@ public:
     T Flags;   // 0x0
 };
 
-// src: PC_PDB_2019 bscore/bstarray.h:255 (flag-only copy of BSTArray_inst.h)
-template<class T0, class T1> class BSTArray : public T1, public BSTArrayBase
-{
-};
 
 // src: PC_PDB_2019 CombatObjectT<CombatObject,CombatObjectSaveLoadManager,BGSSaveGameBuffer,BGSLoadGameBuffer>
 template<class T0, class T1, class T2, class T3> class CombatObjectT : public NiRefObject
@@ -176,15 +172,7 @@ public:
     S SearchData;   // 0x58
 };
 
-// src: PC_PDB_2019 CombatPathDestination (game/ai/combat/combatpath.h:500)
-class CombatPathDestination
-{
-};
 
-// src: PC_PDB_2019 CombatPathDestinationNone (game/ai/combat/combatpath.h:516)
-class CombatPathDestinationNone : public CombatPathDestination
-{
-};
 
 // src: PC_PDB_2019 CombatPathT<P,R,D> (game/ai/combat/combatpath.h:247)
 template<class P, class R, class D> class CombatPathT : public P, public R, public D

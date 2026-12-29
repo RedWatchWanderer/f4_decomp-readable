@@ -30,6 +30,23 @@
 #include "shared/BSTArrayIteratorBase.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/NiTMallocInterface.h"
+#include "shared/TESRegionList.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "BSTSingletonSDM.h"
+#include "shared/HandleManager.h"
+#include "shared/BGSChangeFlags.h"
+#include "TESObjectREFR.h"
+#include "shared/FixedLengthMemoryManagementPol.h"
+#include "ActorValue.h"
+#include "ENUM_FORM_ID.h"
+#include "NiPointer.h"
+#include "shared/BSEventFlag.h"
+#include "shared/BSStaticStringT.h"
+#include "shared/BSStringT.h"
+#include "shared/NiTPrimitiveArray.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x14010e140
 namespace ns_TESDataHandler_ctor {
@@ -279,9 +296,6 @@ private:
 template <class T, class Alloc, class Key>
 bool RemoveFirstEqual(BSTArray<T, Alloc>& aArray, const Key& aKey);
 
-// src: PC_PDB_2019 (class names); reasoned layout
-template <class T>
-class NiTMallocInterface {};
 
 template <class T, class Alloc>
 class NiTArray {
@@ -435,7 +449,6 @@ class BSTArray : public Allocator, public BSTArrayBase
 {
 };
 
-template <class T> class NiTMallocInterface;
 
 template <class T, class Allocator> class NiTArray
 {
@@ -503,28 +516,12 @@ public:
     unsigned int iIndex;
 };
 
-class TESForm;
 class TESObjectList;
-class TESRegionList;
 class TESObjectCELL;
 struct BGSHotloadCompletedEvent;
-template <class Event> class BSTEventSink;
 
-template <class Event>
-class BSTEventSource
-{
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*> pSinksA;
-    BSTArray<BSTEventSink<Event>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 
-template <class T> struct BSTSingletonSDMOpStaticBuffer {};
-template <class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
-template <class T, template <class> class Storage>
-struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Storage<T> > > {};
 
 class TESDataHandler : public BSTEventSource<BGSHotloadCompletedEvent>,
                        public BSTSingletonSDM<TESDataHandler, BSTSingletonSDMOpStaticBuffer>
@@ -561,9 +558,7 @@ namespace ns_TESDataHandler_NewCell {
 // src: PC_PDB_2019 0x140112bb0
 // Shared/FileIO/TESDataHandler.cpp
 
-class TESForm;
 class TESObjectList;
-class TESRegionList;
 
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -596,10 +591,6 @@ private:
     uint32_t m_uiPrevious;
 };
 
-template <class T>
-class NiTMallocInterface
-{
-};
 
 template <class T, class ALLOC>
 class NiTArray
@@ -1630,7 +1621,6 @@ class TESObjectREFR;
 class TESWorldSpace;
 class TBO_InstanceData;
 class TESContainer;
-class HandleManager;
 
 
 class __declspec(align(16)) NiMatrix3 {
@@ -2045,9 +2035,6 @@ public:
     bool IsCellLoaded(TESObjectCELL* cell, bool ignoreBuffered);
 };
 
-struct BGSChangeFlags {
-    uint32_t value;
-};
 
 class BGSSaveLoadGame {
 public:
@@ -2330,7 +2317,6 @@ public:
     unsigned char formType;
 };
 class BGSProjectile : public TESBoundObject {};
-class TESObjectREFR;
 class TESObjectCELL;
 class TESWorldSpace;
 class InstanceData {
@@ -2431,7 +2417,6 @@ public:
   static void operator delete(void *p);
 };
 typedef BSSimpleList<TESFile *> FileList;
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
@@ -2542,7 +2527,6 @@ struct MemoryContext {
   ~MemoryContext() { etMemContextS = previous; }
 };
 
-class FixedLengthMemoryManagementPol;
 template <class T, int N, class Pol> class BSStringT {
 public:
   T storage[N];
@@ -3136,7 +3120,6 @@ namespace ns_TESDataHandler_ClearData {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class ActorValue;
 class BGSAddonNode;
 class BGSCameraPathManager;
 class BGSCreatedObjectManager;
@@ -3151,7 +3134,6 @@ class TESFile;
 class TESIdleManager;
 class TESObjectList;
 class TESRegionDataManager;
-class TESRegionList;
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int &aiCRC, unsigned int auiData,
@@ -3510,7 +3492,6 @@ extern void BGSTextureSet_ClearNullTextureSet(); // texture set: clear the null 
 extern BGSDefaultObjectManager &BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 extern void Projectile_Manager_ForceCleanup(ProjectileManager *self);
 extern void NiObjectGarbage_ClearAll(bool abTryLock); // object garbage: clear all
-class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >
     ObjectRefHandle;
 extern void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESDataHandler(const ObjectRefHandle &aHandle); // destroys it
@@ -3990,7 +3971,6 @@ struct ScopedMemoryContext
     ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 };
 
-class TESForm;
 
 class IFormFactory
 {
@@ -4000,10 +3980,6 @@ public:
     static IFormFactory* GetFormFactory(unsigned char aType) throw();
 };
 
-enum ENUM_FORM_ID
-{
-    ENUM_FORM_ID_NONE = 0
-};
 
 class TESDataHandler
 {
@@ -4035,19 +4011,6 @@ public:
     uint32_t uiPrevious;
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&uiRefCount, -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    long uiRefCount;
-};
 
 template <int A, int B>
 class BSUntypedPointerHandle
@@ -4308,27 +4271,6 @@ public:
     TESFaction* pVendorFaction;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 extern NiPointer<TESObjectREFR> TESDataHandler_spBarterContainer;
 extern TESBoundObject* pDefLootBag;
@@ -4425,7 +4367,6 @@ public:
     H handle;
 };
 
-class HandleManager;
 
 template <class T, class M>
 class BSPointerHandleManagerInterface
@@ -4434,18 +4375,6 @@ public:
     static void Destroy(const BSPointerHandle<T>& h);
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    volatile long refCount;
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&refCount, -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class TESObjectREFR
 {
@@ -4528,8 +4457,6 @@ public:
     uint32_t uiHandle;
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {};
 
 class BSIntrusiveRefCounted {
 public:
@@ -5133,7 +5060,6 @@ namespace BSCRC32
     }
 }
 
-class BSEventFlag;
 
 namespace BSResource
 {
@@ -5776,13 +5702,6 @@ void TESDataHandler::CollectFiles(Unknown_Names& arFileA, bool abMasterOnly, boo
 // @f4 0x14011d180
 namespace ns_TESDataHandler_RegisterBaseArchivesForFile {
 extern const char str_empty[];
-template <int N> struct BSStaticStringT {
-    char storage[N];
-    char *text;
-    unsigned length;
-    BSStaticStringT() : text(0), length(0) {}
-    const char *c_str() const { return text ? text : str_empty; }
-};
 class BSFixedString {
 public:
     const char *data;
@@ -5818,7 +5737,6 @@ static inline bool IsArchiveRegistered(const BSFixedString &name) {
     return false;
 }
 namespace BSResource { namespace Archive2 { class RegisteredEvent; } }
-template <class Event> class BSTEventSource;
 enum BSEventNotifyControl { kContinue, kStop };
 class TESDataHandler {
 public:
@@ -6095,8 +6013,6 @@ public:
     static void RemoveDotDots(char* apPath);
 };
 
-template <class T, int N, class Alloc>
-class BSStringT;
 
 class FixedLengthMemoryManagementPol
 {
@@ -6326,37 +6242,11 @@ class BSTArray : public Allocator, public BSTArrayBase
 {
 };
 
-template <class Event> class BSTEventSink;
 class BGSHotloadCompletedEvent;
 
-template <class Event>
-class BSTEventSource
-{
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*> pSinksA;
-    BSTArray<BSTEventSink<Event>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 
-template <class T> struct BSTSingletonSDMOpStaticBuffer {};
-template <class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
-template <class T, template <class> class Storage>
-struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Storage<T> > > {};
 
-// Gamebryo array (24 bytes); member names are reasoned.
-template <class T>
-class NiTPrimitiveArray
-{
-public:
-    virtual ~NiTPrimitiveArray();
-    T* pItems;
-    unsigned short usCapacity;
-    unsigned short usCount;
-    unsigned short usUsedCount;
-    unsigned short usGrowBy;
-};
 
 // Gamebryo list (24 bytes); member names are reasoned.
 template <class T>
@@ -6369,8 +6259,6 @@ public:
 };
 
 class TESObjectList;
-class TESForm;
-class TESRegionList;
 class TESObjectCELL;
 class BGSAddonNode;
 
@@ -6430,7 +6318,6 @@ namespace
 
 // @f4 0x1401205e0
 namespace ns_BSTArray_ForEach_lambda_f1eb1234 {
-class HandleManager;
 
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle
@@ -6451,65 +6338,9 @@ class BSPointerHandle : public Handle
 {
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    long m_uiRefCount;   // +0x08
-};
 
-// The low 10 bits of the count are references, the rest are handle data.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* const& apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t uiUnknown8;    // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-};
 
 class Actor : public TESForm, public BSHandleRefObject
 {
@@ -6791,13 +6622,6 @@ public:
     T* pPtr;
 };
 
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* pString;
-};
 
 typedef BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> StreamPointer;
 
@@ -6966,14 +6790,7 @@ public:
     }
 };
 
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString(const char* s);
-    ~BSFixedString();
-};
 
-class BSEventFlag;
 
 namespace BSJobs {
 class JobList {
@@ -7017,20 +6834,6 @@ void InitJL_Init(void* owner) {
 
 // @f4 0x140129a20
 namespace ns_BSLensFlareRenderData_LoadTextures {
-template <class T>
-class BSTArrayIterator : public BSTArrayIteratorBase {
-public:
-    explicit BSTArrayIterator(T* a_ptr) : ptr(a_ptr) {}
-    T& operator*() const { return *ptr; }
-    BSTArrayIterator& operator++()
-    {
-        ++ptr;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& a_other) const { return ptr != a_other.ptr; }
-
-    T* ptr;
-};
 
 template <class T>
 struct PtrArray {

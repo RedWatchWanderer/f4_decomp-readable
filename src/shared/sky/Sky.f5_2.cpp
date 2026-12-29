@@ -5,6 +5,7 @@
 #include <new>
 #include <stdlib.h>
 #include <string.h>
+#include "NiPointer.h"
 
 // @f4 0x140651d00
 namespace ns_Sky_UpdateHDRValues {
@@ -27,13 +28,6 @@ namespace BSGraphics
     class Texture;
 }
 
-// src: PDB 1.10.155 (the class template and its member, from NiPointer<NiTexture>)
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 0x140152c90 (GetFormByNumericID and its parameter); src: PDB 1.10.155 (base; the size, 0x20). A
 // private stand-in: the shared TESForm header declares no such static member yet.

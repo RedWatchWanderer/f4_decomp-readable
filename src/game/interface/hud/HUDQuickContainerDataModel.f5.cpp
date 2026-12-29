@@ -4,6 +4,8 @@
 #include <new>
 #include <stdlib.h>
 #include <type_traits>
+#include "BSTSingletonSDM.h"
+#include "shared/BSInputEventUser.h"
 
 // @f4 0x140a911d0
 namespace ns_HUDQuickContainerDataModel_HandleEvent {
@@ -189,11 +191,6 @@ public:
     QuickContainerStateRequiresUpdate() : BSTValueEvent<bool>(true) {}
 };
 
-// src: PDB 1.10.155 (struct BSTSingletonSDMOpStaticBuffer: the static-buffer operation the singleton is parameterised on)
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer
-{
-};
 
 // src: PDB 1.10.155 (struct BSTSDMTraits: the singleton's type and its operation)
 template <class T, class TOperation>
@@ -313,22 +310,6 @@ public:
 
 extern MultiActivateManager* BSTSingletonSDMBase_pinstanceS_MultiActivateManager;
 
-// src: PDB 1.10.155 (class BSInputEventUser: vtable slots and member)
-class BSInputEventUser
-{
-public:
-    virtual ~BSInputEventUser();
-    virtual bool ShouldHandleEvent(const InputEvent*);
-    virtual void HandleEvent(const ButtonEvent*);
-    virtual void HandleEvent(const CharacterEvent*);
-    virtual void HandleEvent(const MouseMoveEvent*);
-    virtual void HandleEvent(const CursorMoveEvent*);
-    virtual void HandleEvent(const ThumbstickEvent*);
-    virtual void HandleEvent(const DeviceConnectEvent*);
-    virtual void HandleEvent(const KinectEvent*);
-
-    bool InputEventHandlingEnabled;             // 08
-};
 
 // src: PDB 1.10.155 (class, members, the methods the code calls; the size, 0x288)
 class HUDQuickContainerDataModel : public BSInputEventUser

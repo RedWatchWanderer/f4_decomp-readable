@@ -5,13 +5,15 @@
 #include "NiObject.h"
 #include <intrin.h>
 #include <math.h>
+#include "NiAVObject.h"
+#include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x141cf5700
 namespace ns_BSProceduralLightningController_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
-class NiAVObject;
 class NiInterpolator;
 class NiShadeProperty;
 class BSDynamicTriShape;
@@ -155,29 +157,7 @@ namespace ns_BSProceduralLightningController_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    volatile long m_uiRefCount;
-};
-
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        T* object = m_pObject;
-        if (object) {
-            long count = _InterlockedDecrement(&object->m_uiRefCount);
-            if (count == 0)
-                object->DeleteThis();
-        }
-    }
-
-    T* m_pObject;
-};
 
 class BSDynamicTriShape : public NiRefObject {};
 class NiShadeProperty : public NiRefObject {};
@@ -398,30 +378,11 @@ namespace BSProceduralGeometry
     }
 }
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-};
 
 class BSDynamicTriShape : public NiRefObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        T* pObject = m_pObject;
-        if (pObject && AtomicDecrement(&pObject->m_uiRefCount) == 0)
-            pObject->DeleteThis();
-    }
-    T* m_pObject;
-};
 
 class BSTaskJobber
 {

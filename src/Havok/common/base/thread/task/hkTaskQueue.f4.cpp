@@ -118,29 +118,8 @@ typedef uint8_t hkUint8;
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) : m_bool(char(b)) {}
 
-    void operator=(bool b) { m_bool = b ? 1 : 0; }
 
-    char m_bool;
-};
-
-template<typename TYPE, TYPE INVALID_VALUE, typename DISCRIMINANT>
-struct hkHandle
-{
-    hkHandle() {}
-    explicit hkHandle(TYPE i) : m_value(i) {}
-
-    TYPE value() const { return m_value; }
-
-    TYPE m_value;
-};
-
-struct hkContainerHeapAllocator;
 
 template<typename T, typename Allocator>
 class hkArray
@@ -156,17 +135,7 @@ public:
     int m_capacityAndFlags;
 };
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    mutable hkUint32 m_memSizeAndRefCount;
-};
 
 class hkCriticalSection
 {
@@ -190,29 +159,9 @@ class hkTask : public hkReferencedObject
 {
 };
 
-class hkStreamWriter;
 
-class hkOstream : public hkReferencedObject
-{
-public:
-    hkOstream& operator<<(const char* str);
-    hkOstream& operator<<(int i);
 
-    hkStreamWriter* m_writer;
-};
 
-class hkErrStream : public hkOstream
-{
-public:
-    hkErrStream(void* buf, int bufSize);
-    virtual ~hkErrStream();
-};
-
-class hkError
-{
-public:
-    static int messageError(int id, const char* description, const char* file, int line);
-};
 
 struct hkTaskGraph
 {

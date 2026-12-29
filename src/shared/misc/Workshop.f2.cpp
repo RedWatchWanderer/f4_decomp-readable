@@ -21,6 +21,18 @@
 #include "Setting.h"
 #include <float.h>
 #include <cmath>
+#include "BSTSingletonImplicit.h"
+#include "shared/TESObjectWEAP.h"
+#include "shared/NiQuaternion.h"
+#include "ActorValue.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/BSTArrayIterator.h"
+#include "NiPointer.h"
+#include "shared/BSTSetKeyValuePolicy.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "shared/Point3.h"
 
 // @f4 0x1401ee770
 namespace ns_Workshop_GetBudgetFraction {
@@ -429,7 +441,6 @@ bool Workshop_ShouldHideHappinessBar(Object* object)
 namespace ns_Workshop_CanProduce {
 class ActorValueInfo;
 class BGSKeyword;
-class BSExtraData;
 class TBO_InstanceData;
 class TESBoundObject;
 class TESObjectREFR;
@@ -506,11 +517,6 @@ public:
     bool CanSleepOn();
 };
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class ActorValue : public BSTSingletonImplicit<ActorValue> {
 private:
@@ -773,8 +779,6 @@ namespace ns_RewardWorkshopExperience {
 // src: reasoned name unknown; kept as the placeholder.
 
 class TBO_InstanceData;
-class TESObjectREFR;
-class TESObjectWEAP;
 class BGSConstructibleObject : public TESForm {};
 
 class TESValueForm {
@@ -864,15 +868,6 @@ public:
     float m_fScale;        // 3c
 };
 
-// src: PDB 1.10.155 (members)
-class NiQuaternion
-{
-public:
-    float m_fW;
-    float m_fX;
-    float m_fY;
-    float m_fZ;
-};
 
 namespace BSConnectPoint
 {
@@ -1554,20 +1549,7 @@ enum ForEachResult
 };
 }
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
-class ActorValue : public BSTSingletonImplicit<ActorValue>
-{
-public:
-    uint8_t pad000[0x408];
-    ActorValueInfo* pLOGIC_OPERATION;
-    ActorValueInfo* pLOGIC_OUTPUT;
-};
 
 class TESObjectACTI
 {
@@ -1575,10 +1557,6 @@ public:
     static bool IsSwitch(const TESForm* apForm);
 };
 
-struct BSTObjectArenaScrapAllocBase
-{
-    void* pScrapHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase
 {
@@ -1649,25 +1627,6 @@ struct GateInputEntry
     uint64_t uiConnectionData;
 };
 
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator() : pCurrent(0) {}
-    explicit BSTArrayIterator(T* apItem) : pCurrent(apItem) {}
-
-    bool operator==(const BSTArrayIterator& arOther) const { return pCurrent == arOther.pCurrent; }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-private:
-    T* pCurrent;
-};
 
 template <class T, class TAllocator>
 BSTArrayIterator<T> begin(BSTArray<T, TAllocator>& arArray)
@@ -2549,14 +2508,6 @@ inline bool CanClampActor(const TESObjectREFR* apRef) {
     return Workshop::IsMannequin(apRef);
 }
 
-template <class T>
-struct NiPointer {
-    T* m_pObject;
-
-    T* operator->() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-    operator T*() const { return m_pObject; }
-};
 
 struct WorkshopValueVisitor {
     NiPointer<TESObjectREFR>& rpSource;
@@ -2708,12 +2659,6 @@ public:
     void* unk400;
 };
 
-template <class T>
-class BSTSingletonImplicit : public Base
-{
-public:
-    static T& QInstance();
-};
 
 class SubObj
 {
@@ -2851,7 +2796,6 @@ PlacementRestrictions GetPlacementRestrictions(TESObjectREFR const& arRef)
 
 // @f4 0x140217400
 namespace ns_Workshop_CheckPlayerPosition {
-class TESObjectREFR;
 
 namespace Workshop {
 struct BuildableAreaEvent {
@@ -2970,13 +2914,10 @@ namespace PowerUtils
 	};
 }
 
-class BSTSetKeyValuePolicy;
 
 template <class T>
 class BSTScatterTableDefaultHashPolicy;
 
-template <class T>
-class BSTScatterTableHeapAllocator;
 
 template <class Key, class Value, class KeyValuePolicy>
 struct BSTScatterTableEntry
@@ -3121,10 +3062,6 @@ class ActorValue {
 public:
   char avData[0x3f8];
   ActorValueInfo *pPowerRadiation;
-};
-template <class T> class BSTSingletonImplicit {
-public:
-  static T &QInstance();
 };
 
 class ActorValueOwner {
@@ -3488,10 +3425,6 @@ public:
     char avData[0x400];
     ActorValueInfo *workshopPowerConnection;
 };
-template <class T> class BSTSingletonImplicit {
-public:
-    static T &QInstance() throw();
-};
 
 namespace Workshop {
 class ExtraData : public BSExtraData {
@@ -3548,10 +3481,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
@@ -3565,9 +3494,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -3679,10 +3605,6 @@ struct ParentPointer
 
 extern "C" const ParentPointer* BSTSmartPointer_operator_assign_Workshop(ParentPointer* self, const ParentPointer* other) throw();
 
-struct Point3
-{
-    float x, y, z;
-};
 
 struct Point4
 {

@@ -12,6 +12,12 @@
 #include <stdlib.h>
 #include <string.h>
 #include <new>
+#include "shared/NiQuaternion.h"
+#include "shared/SubgraphIdentifier.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // Q14: the engine's global deallocation over its memory manager
 inline void operator delete(void* apMemory)
@@ -29,15 +35,6 @@ namespace BSStringUtilities
     char* Rstrip(char* apString);
 }
 
-// src: PC_PDB_2019 (class, four floats)
-class NiQuaternion
-{
-public:
-    float w;
-    float x;
-    float y;
-    float z;
-};
 
 // src: PC_PDB_2019 (the absolute position after the vtable)
 class NiBinaryStream
@@ -76,10 +73,6 @@ public:
 // SaveLoadBinaryHelpers::LoadString
 void SaveLoadBinaryHelpers_LoadFixedString(BSResourceNiBinaryStream& arStream, BSFixedString& arString);
 
-struct SubgraphIdentifier
-{
-    unsigned __int64 ulIdentifier;
-};
 
 struct _FILETIME
 {
@@ -87,41 +80,7 @@ struct _FILETIME
     unsigned long dwHighDateTime;
 };
 
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-    BSTArrayConstIterator(const BSTArrayConstIterator& aIt) : pCurrent(aIt.pCurrent) {}
-    ~BSTArrayConstIterator() {}
 
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-protected:
-    const T* pCurrent;
-};
-
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-public:
-    BSTArrayIterator(T* apCurrent) : BSTArrayConstIterator<T>(apCurrent) {}
-    BSTArrayIterator(const BSTArrayIterator& aIt) : BSTArrayConstIterator<T>(aIt) {}
-    ~BSTArrayIterator() {}
-
-    T& operator*() const { return const_cast<T&>(*this->pCurrent); }
-    BSTArrayIterator& operator++()
-    {
-        ++this->pCurrent;
-        return *this;
-    }
-};
 
 template <class T, class TAllocator>
 class BSTArray : public TAllocator, public BSTArrayBase
@@ -255,9 +214,6 @@ public:
     T* pPtr;
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
 
 template <class K>
 struct BSTScatterTableDefaultHashPolicy
@@ -274,10 +230,6 @@ struct BSTScatterTableEntry
     BSTScatterTableEntry* pNext;
 };
 
-template <class E>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 template <class K, class V, class S, class H, class A, int N>
 struct BSTScatterTableTraits

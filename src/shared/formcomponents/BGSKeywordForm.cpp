@@ -9,6 +9,8 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "shared/ManagedObject.h"
+#include "BSScrapArray.h"
+#include "TESForm.h"
 
 // @f4 0x140140ee0
 namespace ns_IKeywordFormBase_dtor {
@@ -151,13 +153,6 @@ class ScrapHeap;
 class BGSKeyword;
 class BGSKeywordForm;
 
-// The allocator of a BSScrapArray.  src: RTTI (BSScrapArrayAllocator)
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* pScrapHeap;
-    void* data;
-    uint32_t capacity;
-};
 
 // A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
 struct Unknown1401413c0Functor {
@@ -189,17 +184,6 @@ public:
     virtual BGSKeywordForm* Unknown08() const;
 };
 
-// src: PC_PDB_2019 BaseFormComponent
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
-    virtual void Unknown20();
-    virtual void Unknown28();
-    virtual void Unknown30();
-};
 
 // src: PC_PDB_2019 IKeywordFormBase
 class IKeywordFormBase {
@@ -396,24 +380,8 @@ namespace ns_BGSKeywordForm_ModKeywords {
 struct BGSKeyword; // src: PDB 1.10.155
 struct TESBoundObject; // src: PDB 1.10.155
 
-struct BaseFormComponent // src: PDB 1.10.155
-{
-  void *vtable;
-};
 
-struct IKeywordFormBase // src: PDB 1.10.155
-{
-  void *vtable;
-};
 
-struct TESForm : BaseFormComponent // src: PDB 1.10.155
-{
-  void *sourceFiles; // 0x08
-  unsigned int iFormFlags; // 0x10
-  unsigned int iFormID; // 0x14
-  unsigned short sInGameFormFlags; // 0x18
-  unsigned char cFormType; // 0x1a
-};
 
 struct BGSKeywordForm : BaseFormComponent, IKeywordFormBase // src: PDB 1.10.155
 {
@@ -746,10 +714,6 @@ namespace ns_BGSKeywordForm_ForEachKeyword_FindKeywordFTor {
 // Forward declarations
 struct BGSKeyword; // src: PDB 1.10.155
 
-struct IKeywordFormBase // src: PDB 1.10.155
-{
-  void *vtable; // offset 0x8 in BGSKeywordForm (second base)
-};
 
 struct BGSKeywordForm // src: PDB 1.10.155
 {

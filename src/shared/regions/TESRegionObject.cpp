@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include "TESForm.h"
 #include "BSFixedString.h"
+#include "shared/DynamicMemoryManagementPol.h"
 
 // @f4 0x1402945a0
 namespace ns_TESRegionObject_AddToSaveArray {
@@ -554,7 +555,6 @@ TESRegionObject::REGION_OBJECT_VALID TESRegionObject::ValidObject(TESForm* apFor
 
 // @f4 0x140295690
 namespace ns_TESRegionObject_GetTextForWaterState {
-class DynamicMemoryManagementPol;
 
 template <class CharT, int MaxSize, class Alloc>
 class BSStringT {

@@ -4,6 +4,8 @@
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
+#include "NiExtraData.h"
 
 // @f4 0x141255de0
 namespace ns_TweenMenuCameraState_Update {
@@ -12,22 +14,6 @@ struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefCountPolicy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer;
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* operator->() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 class NiMatrix3 {
 public:
@@ -84,7 +70,6 @@ void NiQuaternion_ToRotation(const NiQuaternion* apQuat, NiMatrix3& arMatrix)
 
 
 class NiTimeController;
-class NiExtraData;
 class NiNode;
 class NiAVObject;
 

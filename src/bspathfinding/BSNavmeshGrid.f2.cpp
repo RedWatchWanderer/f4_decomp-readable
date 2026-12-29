@@ -3,20 +3,13 @@
 #include "NiPoint3.h"
 #include <BSTArray.h>
 #include <math.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14250c420
 namespace ns_BSNavmeshGrid_GetTriangleData {
 // src: PC_PDB_2019 0x14250c420
 // BSPathfinding/BSNavmeshGrid.cpp
 
-template <class T, class Alloc>
-class BSTArray
-{
-public:
-    Alloc    m_allocator;   // +0x00
-    uint32_t m_size;        // +0x10
-    char     m_pad0[4];
-};
 
 struct BSNavmeshGrid
 {

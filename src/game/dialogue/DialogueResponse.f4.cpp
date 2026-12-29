@@ -6,6 +6,8 @@
 #include "BSSimpleList.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x140ca1bf0
 namespace ns_DialogueResponse_ctor_TESTopic {
@@ -105,17 +107,6 @@ public:
   }
 };
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-  void DecRefCount() {
-    if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-      DeleteThis();
-  }
-  volatile long m_uiRefCount;
-};
 
 template <int A, int B> class BSUntypedPointerHandle {
 public:
@@ -132,7 +123,6 @@ struct BSHandleEntry {
   BSHandleRefObject *pObject;
 };
 extern BSHandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(

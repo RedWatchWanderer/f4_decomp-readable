@@ -6,6 +6,8 @@
 #include <string.h>
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "shared/ConsoleLog.h"
+#include "TESForm.h"
 
 // @f4 0x14125bfc0
 namespace ns_Console_CalculateConsolePickRefs {
@@ -79,7 +81,6 @@ public:
   NiAVObject *root;
 };
 class UI;
-class ConsoleLog;
 class BSPortalGraph;
 class TESObjectREFR;
 template <unsigned I, unsigned A> class BSUntypedPointerHandle {
@@ -93,11 +94,6 @@ public:
   operator unsigned() const { return value; }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
-class TESForm {
-public:
-  virtual ~TESForm();
-  char form[0x18];
-};
 class BSHandleRefObject {
 public:
   virtual ~BSHandleRefObject();

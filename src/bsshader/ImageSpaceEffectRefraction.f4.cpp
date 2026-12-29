@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include "shared/NiTPrimitiveArray.h"
+#include "shared/ImageSpaceEffectParam.h"
 
 // @f4 0x1428d0420
 namespace ns_ImageSpaceEffectRefraction_Setup {
@@ -42,7 +43,6 @@ public:
     uint8_t unk00[0x90];
 };
 
-class ImageSpaceEffectParam;
 
 // src: PC_PDB_2019 (class name)
 class ImageSpaceEffect {

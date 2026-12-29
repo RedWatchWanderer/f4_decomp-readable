@@ -8,6 +8,8 @@
 #include <stdint.h>
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "TESForm.h"
+#include "Setting.h"
 
 // @f4 0x1414449c0
 namespace ns_BSScript_TypeTraits_BSScript_ArrayWrapper_BGSLocationRefType_QTypeInfo {
@@ -147,7 +149,6 @@ void BSTArray_GameScript_FadeStatus_BSTArrayHeapAllocator_Remove(ArrayStorage* a
 
 // @f4 0x141444ba0
 namespace ns_BSTArray_TESForm_BSScrapArrayAllocator_RemoveAt {
-class TESForm;
 
 // Points at one element of a BSTArray.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -3379,16 +3380,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bfa7b0
 namespace ns_atexit_fMinPlayerMoveToDistForLoadScreen {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fMinPlayerMoveToDistForLoadScreen;

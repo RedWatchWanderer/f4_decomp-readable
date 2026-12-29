@@ -20,10 +20,17 @@
 #include "shared/PolymorphicObject.h"
 #include "shared/RefCountedBlock.h"
 #include "shared/SearchValue.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "shared/Geometry.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/FixedString.h"
 
 // @f4 0x1401e7d70
 namespace ns_VatsEffectTarget_ctor {
-class NiAVObject;
 class BSFixedString {
 public:
     BSFixedString(const BSFixedString&);
@@ -1383,14 +1390,6 @@ class NiCamera : public NiAVObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return pObject; }
-
-    T* pObject;
-};
 
 // src: PC_PDB_2019 (BSTSmallArrayHeapAllocator<N>)
 template <unsigned int N>
@@ -2302,11 +2301,6 @@ uint32_t GeometryUpdater::VatsEffectControl_lambda_ea9a6ab5_operator_call(Geomet
 
 // @f4 0x1401ead40
 namespace ns_VatsEffectControl_lambda_e2eb1bd2_operator_call {
-// The geometry object whose shader properties are updated.
-struct Geometry
-{
-    void* vtable;             // 0x00
-};
 
 // The container of geometry pointers.
 struct Container
@@ -2642,23 +2636,6 @@ struct lambda_0194d087f5da2f5649dfee8077d6979d
 {
 };
 
-// src: PC_PDB_2019 (BSTArrayIterator)
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-
-    T* pCurrent;
-};
 
 // src: PC_PDB_2019 (BSTArray<T, Allocator>)
 template <class T, class Allocator>
@@ -2886,10 +2863,6 @@ int BSTArray_ForEach_lambda_eeee9c5c(ElementList* list, void* context)
 
 // @f4 0x1401eb7d0
 namespace ns_BSTScatterTableBase_KillTable_uint_BSFixedString {
-struct FixedString
-{
-    const char* text;
-};
 
 struct TableValue
 {
@@ -3789,40 +3762,11 @@ class ScrapHeap;
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
 
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class BSGeometrySegmentData : public NiRefObject {
 };
 
-// A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 
 // BSTArray<NiPointer<BSGeometrySegmentData>, BSScrapArrayAllocator>
@@ -3855,40 +3799,8 @@ namespace ns_BSTArray_NiPointer_NiAVObject_BSTSmallArrayHeapAllocator_32_dtor {
 // BSTArrayBase destructor (not declared by the shared header yet).
 void BSTArrayBase_dtor(BSTArrayBase* base);
 
-// src: modding community (NiRefObject)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0)
-            DeleteThis();
-    }
 
-    volatile long m_uiRefCount;   // 08
-};
-
-class NiAVObject : public NiRefObject
-{
-};
-
-// src: modding community (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore)
 class BSTSmallArrayHeapAllocatorCore
@@ -4384,20 +4296,7 @@ namespace ns_BSTArray_NiPointer_NiAVObject_BSTSmallArrayHeapAllocator_32_Add {
 // BSTArray<NiPointer<NiAVObject>, BSTSmallArrayHeapAllocator<32> >::Add: appends one reference to the array and
 // returns its index, or 0xFFFFFFFF when the array could not grow.
 
-// A reference-counted engine object: the count follows the vtable pointer.
-class NiRefObject
-{
-public:
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-
-    uint32_t m_uiRefCount;   // 0x08
-};
-
-class NiAVObject : public NiRefObject
-{
-};
 
 // The engine's reference-counting pointer.
 template <class T>
@@ -4832,11 +4731,6 @@ void SmallArray::Clear(bool abFreeMemory)
 
 // @f4 0x1401ecf90
 namespace ns_BSTArray_ConstructDefaultItems_VatsEffectTarget {
-class NiAVObject;
-template<class T> struct NiPointer {
-    T* ptr;
-    NiPointer() : ptr(0) {}
-};
 
 class BSFixedString;
 extern void BSFixedString_ctor_2(BSFixedString*, const BSFixedString&) throw();
@@ -4928,30 +4822,7 @@ void BSTScatterTableHeapAllocator_Deallocate_uint_BSFixedString(void*, void* blo
 
 // @f4 0x1401ed100
 namespace ns_BSTArray_DestructItems_GeometrySegmentState {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis() throw();
-    long refCount;
 
-    long DecRefCount()
-    {
-        long remaining = _InterlockedDecrement(&refCount);
-        if (remaining == 0)
-            DeleteThis();
-        return remaining;
-    }
-};
-
-template <class T>
-struct NiPointer {
-    T* ptr;
-    ~NiPointer() throw()
-    {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-};
 
 class BSFixedString;
 extern void BSFixedString_dtor(BSFixedString*) throw();
@@ -5581,10 +5452,7 @@ public:
     const char* pData;
 };
 
-struct BSTScatterTableDefaultKVStorage;
 template <class K> struct BSTScatterTableDefaultHashPolicy;
-template <class K, class V, class S> struct BSTScatterTableEntry;
-template <class E> struct BSTScatterTableHeapAllocator;
 template <class K, class V, class S, class H, class A, int N> struct BSTScatterTableTraits;
 
 typedef BSTScatterTableEntry<uint32_t, BSFixedString, BSTScatterTableDefaultKVStorage> SegmentEntryT;

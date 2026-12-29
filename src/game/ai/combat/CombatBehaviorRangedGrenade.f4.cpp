@@ -20,6 +20,13 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/CombatBehaviorContext.h"
 #include "shared/CombatStaticBlackboard.h"
+#include "shared/CombatBehaviorContextBase.h"
+#include "shared/BGSObjectInstanceT.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "shared/BGSObjectInstance.h"
+#include "BSFixedString.h"
+#include "Actor.h"
 
 // @f4 0x140886f80
 namespace ns_CombatBehaviorContextGrenade_ctor_CombatInventoryItem {
@@ -226,7 +233,6 @@ public:
   BGSProjectile *GetProjectile(const TESAmmo *, const InstanceData *) const;
 };
 class CombatBehaviorContextGrenade;
-class CombatBehaviorContextBase;
 template <class Context, class Base> class CombatBehaviorStaticBlackboardBase {};
 template <class Context>
 class CombatBehaviorContext
@@ -722,13 +728,6 @@ public:
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
 class TESObjectWEAP;
-template <class T>
-class BGSObjectInstanceT
-{
-public:
-    T* pObject;
-    void* spInstanceData;  // BSTSmartPointer<TBO_InstanceData>, not used here
-};
 
 namespace ActionInput
 {
@@ -808,16 +807,7 @@ bool CombatBehaviorContextGrenade::StartThrow()
 // @f4 0x140887850
 namespace ns_CombatBehaviorContextGrenade_ProcessEvent {
 class Actor;
-class TESObjectREFR;
 
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() {
-    if (!(_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) &
-          0x3ff))
-      DeleteThis();
-  }
-};
 
 template <class T> class NiPointer {
 public:
@@ -857,10 +847,6 @@ public:
   unsigned iBits;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() {}
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;
@@ -871,7 +857,6 @@ struct HandleEntry {
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   typedef T ObjectType;
@@ -881,11 +866,6 @@ public:
 };
 
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
-class TESObjectREFR : public TESForm, public BSHandleRefObject {};
-class BGSEquipIndex {
-public:
-  unsigned uiIndex;
-};
 class Actor : public TESObjectREFR {
 public:
   bool CanThrow(BGSEquipIndex) const;
@@ -1014,10 +994,6 @@ public:
   char projectileAimState[0x80 - sizeof(void *)];
   NiPoint3 TargetLocation;
 };
-struct BGSObjectInstance {
-  TESBoundObject *pObject;
-  TBO_InstanceData *pInstanceData;
-};
 class CombatBehaviorContextGrenade {
 public:
   char contextBase[8];
@@ -1079,12 +1055,7 @@ void CombatBehaviorContextGrenade::ProcessEvent(
 // @f4 0x140887ca0
 namespace ns_CombatBehaviorGrenadeThrow_Enter {
 class TESObjectCELL;
-class BGSEquipIndex {
-public:
-  unsigned uiIndex;
-};
 
-class BSFixedString;
 
 class HandleManager;
 class BSHandleRefObject {
@@ -1330,10 +1301,6 @@ public:
   NiPoint3A(const NiPoint3 &p) { x = p.x; y = p.y; z = p.z; }
 };
 
-class BGSEquipIndex {
-public:
-  unsigned uiIndex;
-};
 
 class HandleManager;
 class BSHandleRefObject {
@@ -1838,9 +1805,6 @@ TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorContextGrenade(con
 
 // @f4 0x14088bb10
 namespace ns_CombatHandlePtrProxy_Actor_operator_cast_Actor_CombatBehaviorRangedGrenade {
-// src: RTTI (Actor)
-class Actor : public TESObjectREFR {
-};
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<Actor>)
 template <class T>
@@ -1881,10 +1845,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -1897,9 +1857,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];

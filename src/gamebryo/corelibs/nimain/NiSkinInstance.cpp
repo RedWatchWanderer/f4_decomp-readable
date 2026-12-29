@@ -16,6 +16,11 @@
 #include <xmmintrin.h>
 #include "BSFixedString.h"
 #include "shared/OwnedRef.h"
+#include "NiPointer.h"
+#include "shared/NiBinaryStream.h"
+#include "NiAVObject.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "NiObject.h"
 
 // @f4 0x141bcdab0
 namespace ns_NiSkinInstance_CreateClone {
@@ -61,65 +66,6 @@ class NiCloningProcess;
 class NiObject;
 
 
-// The engine's counted pointer: a private stand-in. It releases its object through its own Release member.
-// src: PDB 1.10.155 (class name, member names, Acquire, Release and their parameter name)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(NULL) {}
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject)
-    {
-        if (m_pObject)
-        {
-            m_pObject->IncRefCount();
-        }
-    }
-    ~NiPointer() { Release(m_pObject); }
-
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-        {
-            apObject->IncRefCount();
-        }
-        return apObject;
-    }
-    void Release(T* apObject)
-    {
-        if (apObject)
-        {
-            apObject->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(const NiPointer& rhs)
-    {
-        if (m_pObject != rhs.m_pObject)
-        {
-            T* pOld = m_pObject;
-            m_pObject = Acquire(rhs.m_pObject);
-            Release(pOld);
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOld);
-        }
-        return *this;
-    }
-
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiSkinInstance;
 struct NiSkinData;
@@ -482,25 +428,7 @@ public:
     unsigned char unknown008[0x8];
 };
 
-// Gamebryo's binary stream (layout after CommonLibF4 NiBinaryStream.h).
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual size_t DoWrite(const void* buffer, size_t bytes);   // src: CommonLibF4 NiBinaryStream.h, slot 06
 
-    // Writes the bytes and advances the stream's position by what was written.
-    void Write(const void* buffer, size_t bytes) { absoluteCurrentPos += DoWrite(buffer, bytes); }
-
-    size_t absoluteCurrentPos;   // src: CommonLibF4 NiBinaryStream.h
-};
-
-class BSFixedString;
 
 // Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
@@ -844,11 +772,6 @@ public:
   unsigned int m_uiBones;
 };
 
-class NiAVObject {
-public:
-  char sceneState[0x70];
-  NiTransform m_kWorld;
-};
 
 class NiSkinPartition;
 
@@ -953,7 +876,6 @@ void NiSkinInstance::UpdateModelBound(NiBound &kBound) {
 
 // @f4 0x141bce5f0
 namespace ns_NiSkinInstance_GetBoneToRootParentTransform {
-class NiTransform;
 
 class NiAVObject
 {
@@ -1287,11 +1209,6 @@ struct BSTScatterTableEntry : protected TStorage<TLookup, TStored>
     BSTScatterTableEntry* pNext;
 };
 
-// src: PDB 1.10.155 (struct template BSTScatterTableHeapAllocator)
-template <class TEntry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 // src: PDB 1.10.155 (struct template BSTScatterTableTraits; the typedef names are ours)
 template <class TLookup, class TStored, template <class, class> class TStorage, class THashPolicy, class TAllocator, unsigned int CHUNK>
@@ -1453,20 +1370,9 @@ namespace BSCRC32
 
 void* NiMalloc(unsigned __int64 uiSize);
 
-class NiAVObject;
 class NiCloningProcess;
 
-class NiTransform
-{
-public:
-    float m_fRotate[12];
-    float m_fTranslate[3];
-    float m_fScale;
-};
 
-class NiObject : public NiRefObject
-{
-};
 
 template <class T>
 class NiPointer
@@ -1475,23 +1381,6 @@ public:
     T* m_pObject;
 };
 
-class NiAVObject : public NiObject
-{
-public:
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    NiTransform m_kWorld;  // +0x70
-};
 
 class NiSkinData : public NiObject
 {
@@ -1835,8 +1724,6 @@ public:
 
 class NiSkinData;
 class NiSkinPartition;
-class NiAVObject;
-class NiTransform;
 
 // src: PC_PDB_2019 (BSTScatterTable header: the slot counts, the sentinel and the entry block)
 struct SegmentFlagTable

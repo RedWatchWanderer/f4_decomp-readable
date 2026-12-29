@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hknpCollisionTypes.h"
 extern "C" {
 extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hknpHeightFieldShape[64];
 }
@@ -24,7 +25,6 @@ namespace hknpShapeType {
 enum Enum : int;
 }
 class hknpShapeSignals;
-class hkcdVertex;
 struct hkcdGsk {
   struct Cache;
 };

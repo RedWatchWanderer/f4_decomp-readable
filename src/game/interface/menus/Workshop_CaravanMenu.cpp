@@ -23,6 +23,12 @@
 #include "shared/ManagedObject.h"
 #include "shared/RefCounted.h"
 #include "shared/RefObject.h"
+#include "shared/HandleManager.h"
+#include "BSHandleRefObject.h"
+#include "BSTEventSink.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "IKeywordFormBase.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x140c00a10
 namespace ns_Workshop_CaravanMenu_lambda_3917b636_operator_call {
@@ -137,7 +143,6 @@ int Workshop_CaravanMenu_lambda_2f8dd3ac_helper_func_cdecl(Closable221* self)
 namespace ns_Workshop_CaravanMenu_lambda_68481d89_operator_call {
 
 class BGSLocation;
-class HandleManager;
 
 template <class TRefObject>
 class NiPointer
@@ -338,30 +343,12 @@ public:
     virtual float GetActorValue(const ActorValueInfo& value) const;
 };
 
-// src: RTTI base classes for world references.
-class BSHandleRefObject : public NiRefObject {};
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 
-template <class T>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,
@@ -406,12 +393,6 @@ public:
     ActorValueInfo* charisma;
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 // src: RTTI. Member names describe their roles when building the destination list.
 class Workshop_CaravanMenu

@@ -4,6 +4,10 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "shared/hkStringMapOperations.h"
+#include "shared/hkBitFieldStorage.h"
+#include "shared/hkBitFieldBase.h"
+#include "shared/hkCachedHashMap.h"
+#include "shared/hkFixedArray.h"
 
 // @f4 0x141872490
 namespace ns_hkbGeneratorPartitionInfo_ctor {
@@ -119,25 +123,9 @@ typedef int16_t hkInt16;
 typedef int32_t hkInt32;
 typedef uint32_t hkUint32;
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    mutable hkUint32 m_memSizeAndRefCount;
-};
 
-class hkStringPtr
-{
-public:
-    const char* m_stringAndFlag;
-};
 
-struct hkContainerHeapAllocator;
 
 template<typename T, typename Allocator>
 class hkArray
@@ -148,24 +136,11 @@ public:
     int m_capacityAndFlags;
 };
 
-template<typename ARRAY>
-struct hkBitFieldStorage
-{
-    ARRAY m_words;
-    int m_numBits;
-};
 
-template<typename STORAGE>
-class hkBitFieldBase
-{
-public:
-    static int countOnes(const hkUint32* words, int numBits);
-};
 
 typedef hkBitFieldBase<hkBitFieldStorage<hkArray<hkUint32, hkContainerHeapAllocator> > > hkBitField;
 
 class hkaBone;
-class hkQsTransformf;
 
 class hkaSkeleton : public hkReferencedObject
 {
@@ -255,7 +230,6 @@ namespace ns_hkbGeneratorPartitionInfo_mirror {
 // unit:   -Zi -W4 -WX- -Ox -Ob1 -Oi -Ot -GF -Gm- -MD -GS- -fp:fast -Zc:wchar_t -Zc:forScope -GR -YuBehavior/Behavior/hkbBehavior.h -Gd -TP
 // source: Havok/Behavior/Behavior/Generator/hkbGeneratorPartitionInfo.cpp (submit form: comments, line map and layout checks left out; full header: hklayout.h)
 template<class T0, class T1> class hkStringMap;
-template<class T0, class T1> class hkCachedHashMap;
 class hkLocalFrame;
 class hkaBone;
 class hkaMirroredSkeleton;
@@ -431,53 +405,16 @@ typedef int16_t hkInt16;
 typedef int32_t hkInt32;
 typedef uint32_t hkUint32;
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    mutable hkUint32 m_memSizeAndRefCount;
-};
 
-class hkStringPtr
-{
-public:
-    const char* m_stringAndFlag;
-};
 
-struct hkContainerHeapAllocator;
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
-template<typename ARRAY>
-struct hkBitFieldStorage
-{
-    ARRAY m_words;
-    int m_numBits;
-};
 
-template<typename STORAGE>
-class hkBitFieldBase
-{
-public:
-    static int countOnes(const hkUint32* words, int numBits);
-};
 
 typedef hkBitFieldBase<hkBitFieldStorage<hkArray<hkUint32, hkContainerHeapAllocator> > > hkBitField;
 
 class hkaBone;
-class hkQsTransformf;
 
 class hkaSkeleton : public hkReferencedObject
 {
@@ -630,13 +567,6 @@ inline hkLifoAllocator& getLifoAllocator()
     return *(hkLifoAllocator*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
 }
 
-template <class T>
-class hkFixedArray
-{
-public:
-    T* m_data;
-    int m_size;
-};
 
 template <class T>
 class hkLocalBuffer : public hkFixedArray<T>
@@ -665,25 +595,6 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;  // hkMemoryRouter::s_memory
 
 void hkLifoAllocator_slowBlockFree(void* allocator, void* p, int numBytes);  // hkLifoAllocator::slowBlockFree
 
-struct hkLifoAllocator {
-    void* vtable;              // 00
-    void* m_impl;              // 08
-    int m_slabSize;            // 10
-    char unk14[4];
-    void* m_cur;               // 18
-    void* m_end;               // 20
-    void* m_firstNonLifoEnd;   // 28
-
-    void fastBlockFree(void* p, int numBytesIn)
-    {
-        int numBytes = (numBytesIn + 15) & ~15;
-        if (numBytesIn <= m_slabSize && (char*)p + numBytes == m_cur && m_firstNonLifoEnd != p) {
-            m_cur = p;
-        } else {
-            hkLifoAllocator_slowBlockFree(this, p, numBytes);
-        }
-    }
-};
 
 struct Element {
     char bytes[0x2];
@@ -708,7 +619,6 @@ void hkLocalBuffer_short_dtor(Buffer* buffer)
 namespace ns_hkBitFieldBase_hkBitFieldStorage_hkLocalArray_unsigned_int_assignRange {
 typedef uint32_t hkUint32;
 
-struct hkContainerHeapAllocator;
 
 template<typename T, typename Allocator>
 class hkArray
@@ -721,12 +631,6 @@ public:
     int m_capacityAndFlags;
 };
 
-template<typename T, unsigned N, typename Allocator = hkContainerHeapAllocator>
-class hkInplaceArray : public hkArray<T, Allocator>
-{
-public:
-    T m_storage[N];
-};
 
 namespace hkString
 {
@@ -739,12 +643,6 @@ namespace hkString
     }
 }
 
-template<typename ARRAY>
-struct hkBitFieldStorage
-{
-    ARRAY m_words;
-    int m_numBits;
-};
 
 template<typename T>
 class hkLocalArray : public hkArray<T, hkContainerHeapAllocator>

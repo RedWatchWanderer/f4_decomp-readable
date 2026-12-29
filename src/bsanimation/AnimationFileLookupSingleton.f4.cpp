@@ -13,6 +13,10 @@
 #include <utility>
 #include <stdint.h>
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/SubgraphIdentifier.h"
+#include "shared/BSTHashMapTraits.h"
+#include "BSTSingletonSDM.h"
+#include "shared/BSStaticStringT.h"
 
 // @f4 0x1416e8920
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -23,12 +27,6 @@ namespace ns_AnimationFileLookupSingletonHelper_dtor {
 struct AnimationDataSetupEvent {};
 struct AnimationDataCleanupEvent {};
 
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    const char* pData;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -48,10 +46,6 @@ public:
     static void operator delete(void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
 };
 
-struct SubgraphIdentifier
-{
-    uint64_t ulIdentifier;
-};
 
 template <class T>
 class BSTEventSink
@@ -160,8 +154,6 @@ struct DefaultScatterTableTraits
         BSTScatterTableHeapAllocator<BSTScatterTableEntry<Key, Value, BSTScatterTableDefaultKVStorage> >, 8> Type;
 };
 
-// The map's own traits come first; the hierarchy above the scatter table is a guess that gives the real offsets.
-template <class Key, class Value> struct BSTHashMapTraits : DefaultScatterTableTraits<Key, Value>::Type {};
 
 template <class Key, class Value>
 class BSTHashMap : public BSTHashMapTraits<Key, Value>,
@@ -169,7 +161,6 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>,
 {
 };
 
-template <class T> struct BSTSingletonSDMOpStaticBuffer {};
 template <class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
 
@@ -273,14 +264,6 @@ public:
     unsigned int lastError;
 };
 
-template<int N> class BSStaticStringT {
-public:
-    BSStaticStringT() : pString(0), sLen(0), sMaxLen(0) {}
-    const char* c_str() const { return pString ? pString : ""; }
-    char buffer[N];
-    char* pString;
-    unsigned short sLen, sMaxLen;
-};
 
 typedef BSTArray<BSFixedString, BSTArrayHeapAllocator> FileList;
 struct SubgraphIdentifier {
@@ -407,13 +390,6 @@ unsigned int AnimationFileVisitor::operator()(const BSResource::FileID& arFileID
 
 // @f4 0x1416e9600
 namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_ConstructItems_char_AnimationFileLookupSingleton {
-class BSFixedString
-{
-public:
-    const char* data;
-
-    BSFixedString(const char* text);
-};
 
 struct FixedStringArray
 {

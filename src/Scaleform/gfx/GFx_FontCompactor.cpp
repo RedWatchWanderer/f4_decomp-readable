@@ -8,6 +8,7 @@
 #include <string.h>
 #include "shared/AllocInfo.h"
 #include "shared/TwoPointers.h"
+#include "shared/MemoryHeap.h"
 
 // @f4 0x142423e50
 namespace ns_Scaleform_HashSetBase_Get_ushort {
@@ -2856,22 +2857,6 @@ struct ArrayPagedBase {
     void** Pages;              // +0x20 page pointer table
 };
 
-// Scaleform memory heap; slot 12 of the vtable releases a block.
-struct MemoryHeap {
-    virtual void slot00();
-    virtual void slot01();
-    virtual void slot02();
-    virtual void slot03();
-    virtual void slot04();
-    virtual void slot05();
-    virtual void slot06();
-    virtual void slot07();
-    virtual void slot08();
-    virtual void slot09();
-    virtual void slot10();
-    virtual void slot11();
-    virtual void Free(void* block);
-};
 
 extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
 

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x141ac5000
 namespace ns_hkTrackerStringMapLayoutHandler_getReferences {
@@ -77,7 +78,6 @@ public:
   hkTrackerTypeTreeCache *m_typeCache;
 };
 class Dummy;
-struct hkStringMapOperations;
 template <class O, class A> class hkCachedHashMap {
 public:
   struct Elem {

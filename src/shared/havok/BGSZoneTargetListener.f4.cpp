@@ -3,6 +3,8 @@
 #include "hkPlanarPrelude.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "NiPointer.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x14062fc60
 namespace ns_BGSZoneTargetListener_AddZoneTargetPair {
@@ -41,42 +43,6 @@ public:
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-// src: PDB 1.10.155 (class and members)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject) { if (apObject) apObject->IncRefCount(); }
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    ~NiPointer() { Release(m_pObject); }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-    NiPointer& operator=(const NiPointer& arOther)
-    {
-        if (m_pObject != arOther.m_pObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(arOther.m_pObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-protected:
-    T* Acquire(T* apObject) { if (apObject) apObject->IncRefCount(); return apObject; }
-    void Release(T* apObject) { if (apObject) apObject->DecRefCount(); }
-    T* m_pObject;
-};
 
 extern const BSUntypedPointerHandle<21, 5> BSUntypedPointerHandle_21_5_hNull;  // BSUntypedPointerHandle<21, 5>::hNull, the empty handle
 
@@ -100,21 +66,7 @@ struct hknpBodyId : public hknpBodyIdBase
 struct hknpMotionIdBaseDiscriminant;
 typedef hkHandle<hkUint32, 0x7fffffff, hknpMotionIdBaseDiscriminant> hknpMotionIdBase;
 
-// src: PDB 1.10.155 (class and members)
-struct hknpMotionId : public hknpMotionIdBase
-{
-    enum Preset
-    {
-        INVALID = 0x7fffffff,
-        PRESET_WORLD = 0
-    };
 
-    hknpMotionId() {}
-    hknpMotionId(Preset aePreset) : hknpMotionIdBase(aePreset) {}
-    explicit hknpMotionId(int i) : hknpMotionIdBase(i) {}
-};
-
-class hknpShape;
 
 struct hknpMaterialIdBaseDiscriminant;
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdBaseDiscriminant> hknpMaterialIdBase;
@@ -177,33 +129,7 @@ public:
     hkUint64 m_userData;
 };
 
-// src: PDB 1.10.155 (class and members)
-class hknpMotion
-{
-public:
-    hkVector4f m_centerOfMassAndMassFactor;
-    hkVector4f m_orientation;
-    hkVector4f m_inverseInertia;
-    hkVector4f uiUnknown30;
-    hkVector4f m_linearVelocity;
-    hkVector4f m_angularVelocity;
-    hkVector4f m_previousStepLinearVelocity;
-    hkVector4f m_previousStepAngularVelocity;
-};
 
-// src: PDB 1.10.155 (class and members)
-class hknpMaterial
-{
-public:
-    const char* m_name;
-    hkUint32 m_isExclusive;
-    hkInt32 m_flags;
-    hkUint8 m_triggerType;
-    hkUint8 ucUnknown11;
-    hkUint16 usUnknown12;
-    hkUint32 uiUnknown14;
-    hkUint64 uiUnknown18, uiUnknown20, uiUnknown28, uiUnknown30, uiUnknown38, uiUnknown40, uiUnknown48;
-};
 
 // src: PDB 1.10.155 (class and members)
 class hknpMaterialLibrary

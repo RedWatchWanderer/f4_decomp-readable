@@ -1,37 +1,14 @@
 // Functions of Havok/geometry/internal/datastructures/simdtree/hkcdSimdTreeOutOfLine in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x14186ec10
 namespace ns_hkcdSimdTreeUtils_BufferedQuery_dtor {
 // src: PC_PDB_2019 0x14186ec10 (hkcdSimdTreeUtils::BufferedQuery::~BufferedQuery, Havok/Geometry/Internal/DataStructures/SimdTree/hkcdSimdTreeOutOfLine.cpp)
 // Checks both lane stacks' overflow guards, then hands the pairs still buffered to the collector.
 
-// src: Havok (hkOstream)
-class hkOstream
-{
-public:
-    virtual ~hkOstream();
 
-    hkOstream& operator<<(const char* str);
 
-    int m_memSizeAndRefCount;   // 08 hkReferencedObject
-    void* m_writer;             // 10 hkRefPtr<hkStreamWriter>
-};
-
-// src: Havok (hkErrStream)
-class hkErrStream : public hkOstream
-{
-public:
-    hkErrStream(void* buf, int bufSize);
-    virtual ~hkErrStream();
-};
-
-// src: Havok (hkError)
-class hkError
-{
-public:
-    static int messageError(int id, const char* description, const char* file, int line);
-};
 
 namespace hkcdSimdTree
 {

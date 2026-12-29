@@ -13,6 +13,7 @@
 #include "shared/DispatchSink.h"
 #include "shared/Dispatcher.h"
 #include "shared/OwnerStandIn.h"
+#include "BSFixedString.h"
 
 // @f4 0x1406832e0
 namespace ns_BSFaceGenMorphData_lambda_3917b636_operator_call {
@@ -636,8 +637,6 @@ struct MemoryContextScope
     uint32_t saved;
 };
 
-class BSFixedString;
-class NiPoint3;
 
 extern const BSFixedString BSFaceGenBaseMorphExtraData_sTag;   // the extra data's name
 

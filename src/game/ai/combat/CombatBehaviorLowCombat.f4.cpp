@@ -11,10 +11,15 @@
 #include "shared/NodeData.h"
 #include "shared/OpLessThan.h"
 #include "shared/OpNot.h"
+#include "shared/HandleManager.h"
+#include "BSPointerHandle.h"
+#include "BSHandleRefObject.h"
+#include "Actor.h"
+#include "TESObjectREFR.h"
+#include "shared/CombatState.h"
 
 // @f4 0x14115bcc0
 namespace ns_CombatBehaviorAttackLow_Update {
-class HandleManager;
 class Actor;
 
 template <unsigned int BitCount, unsigned int ExtraBits>
@@ -27,28 +32,9 @@ public:
     unsigned int uiHandle;
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > BSUntypedPointerHandle_21_5_hNull;
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&m_uiRefCount, -1) - 1) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer
@@ -316,7 +302,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(
@@ -458,8 +443,6 @@ public:
 };
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...) throw();
 
-class Actor;
-class TESObjectREFR;
 class CombatGroup {
 public:
     bool IsSearching() const;
@@ -697,12 +680,7 @@ int FormatTextBuffer(char* a_buffer, size_t a_size, const char* a_format, ...);
 // CombatBehaviorTreeValueNodeT_vftable_TESObjectREFR, the vtable installed here).
 extern const void* const CombatBehaviorTreeValueNodeT_vftable_TESObjectREFR;
 
-// The combat state (its members are not used here).
-class CombatState
-{
-};
 
-class TESObjectREFR;
 
 struct CombatBehaviorTarget
 {

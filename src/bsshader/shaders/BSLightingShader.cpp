@@ -13,6 +13,8 @@
 #include "shared/HandleOwner.h"
 #include "shared/NiColor.h"
 #include "shared/NiColorA.h"
+#include "NiExtraData.h"
+#include "NiPointer.h"
 
 // @f4 0x14289ccf0
 namespace ns_BSLightingShader_ctor {
@@ -1590,7 +1592,6 @@ namespace BSGraphics
 
 // src: modding community, scene object and shader property layouts
 class NiTimeController;
-class NiExtraData;
 class BSRenderPass;
 class BSFadeNode;
 class BSEffectShaderData;
@@ -1940,20 +1941,6 @@ void BSLightingShader::MaterialSetupVertexConstant(BSGraphics::ConstantGroup* ap
 
 // @f4 0x1428a0490
 namespace ns_BSLightingShader_MaterialSetupVertexConstant_NiColorA {
-struct NiColorA {
-    __forceinline NiColorA& operator=(const NiColorA& other) {
-        r = other.r;
-        g = other.g;
-        b = other.b;
-        a = other.a;
-        return *this;
-    }
-
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 struct SlotMap {
     uint8_t unk00[0x68];
@@ -2086,14 +2073,6 @@ namespace ns_BSLightingShader_MaterialSetupMultiTextureLandscapeTextures {
 
 struct ID3D11ShaderResourceView;
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 namespace BSGraphics
 {

@@ -5,6 +5,11 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
+#include "NiPointer.h"
+#include "TESFileContainer.h"
+#include "OBJ_REFR.h"
 
 
 class ScrapHeap
@@ -32,54 +37,8 @@ public:
     MEM_CONTEXT eOldContext;
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
-    long uiRefCount;
-};
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteSelf();
-    }
-};
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    // The game's node copy stores the pointer twice, around the increment (same form as our verified 0x14285f730).
-    NiPointer(const NiPointer& arPointer)
-    {
-        T* p = arPointer.m_pObject;
-        m_pObject = p;
-        if (p)
-            p->IncRefCount();
-        m_pObject = p;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -145,7 +104,6 @@ class BSScrapList : public BSTList<T, BSTListScrapAllocator>
 };
 
 class TESFile;
-struct TESFileContainer { TESFile** pFiles; };
 class TESForm
 {
 public:
@@ -171,15 +129,6 @@ public:
     bool IsRandomDoor();
 };
 
-// The reference's placement data.  src: PC_PDB_2019 (OBJ_REFR at TESObjectREFR+0xc0); field names are guesses.
-struct OBJ_REFR
-{
-    uint64_t uiUnknown00;   // meaning unknown
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-    TESBoundObject* pObjectReference;
-};
 
 class DoorTeleportData;
 class TESObjectCELL;

@@ -15,6 +15,10 @@
 #include "shared/RegisteredObject.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "shared/ArrayEqualFunctor.h"
+#include "Setting.h"
 
 // @f4 0x140a09c70
 namespace ns_HUDActiveEffectsModel_lambda_3917b636_operator_call {
@@ -312,11 +316,6 @@ namespace ns_HUDActiveEffectsModel_ctor {
 struct EndLoadGameEvent;
 namespace PlayerActiveEffectChanged { struct Event; }
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual void ProcessEvent();
-};
 
 template <class Event>
 class BSTEventSource {
@@ -483,12 +482,6 @@ struct PlayerActiveEffectChanged {
 };
 
 enum BSEventNotifyControl { BSEventNotifyControl_Continue = 0 };
-template<class T> class BSTEventSource;
-template<class T> class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const T& arEvent, BSTEventSource<T>* apSource) = 0;
-};
 struct EndLoadGameEvent;
 
 static inline float GetTotalDuration(const BSTSmartPointer<ActiveEffect>& arspEffect) {
@@ -1077,10 +1070,6 @@ public:
         const void* items = this->capacityAndFlags & 0x80000000u ? this->local : this->heap;
         return static_cast<const T*>(items)[i];
     }
-};
-template<class T, class V>
-struct ArrayEqualFunctor {
-    bool operator()(const T& item, const V& value) const { return item == value; }
 };
 
 template<class T, class F, class A, class V>
@@ -1824,7 +1813,6 @@ void BSTGlobalEvent_EventSource_EndLoadGameEvent_dtor(RegisteredObject* self)
 // @f4 0x140a0bf90
 namespace ns_BSTEventSink_EndLoadGameEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -2788,16 +2776,7 @@ enum BSEventNotifyControl {
     BSEventNotifyControl_Stop = 1
 };
 
-template <class Event>
-class BSTEventSource;
 
-// Receives events of one type.  src: RTTI
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 struct EndLoadGameEvent;
 
@@ -3750,15 +3729,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_HUDActiveEffectsModel()
 
 // @f4 0x142a781f0
 namespace ns_init_nsHUDActiveEffects_uHUDActiveEffectWidget {
-class Setting;
 
-// src: RTTI (INIPrefSettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INIPrefSettingCollection
-{
-public:
-    virtual ~INIPrefSettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;   // the INIPrefSettingCollection singleton

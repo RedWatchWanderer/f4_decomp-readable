@@ -92,15 +92,7 @@ namespace ns_hkStaticClassNameRegistry_getClasses {
 // src: PC_PDB_2019 0x1417fb4d0
 
 class hkClass;
-struct hkContainerHeapAllocator;
 class hkMemoryAllocator;
-struct hkResult {
-    enum Result { HK_SUCCESS = 0, HK_FAILURE = 1 };
-    Result m_enum;
-    hkResult() : m_enum(HK_SUCCESS) {}
-    hkResult(const hkResult& o) : m_enum(o.m_enum) {}
-    ~hkResult() {}
-};
 
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int n, int elemSize);
@@ -297,7 +289,6 @@ namespace ns_hkArray_hkClass_hkContainerHeapAllocator_expandBy {
 // src: placeholder name hkArray_hkClass_hkContainerHeapAllocator_expandBy (the real member is an hkArray method; shape and callee from local disassembly)
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct hkResult { int res; hkResult(int r) : res(r) {} };
 struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator &allocator, void *array, int numElem, int sizeElem); };
 struct hkElemStub { char bytes[8]; };
 struct hkArrayStub {

@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/NiBezPosKey in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <math.h>
+#include "shared/NiAnimationKey.h"
 
 // @f4 0x141c4bf10
 namespace ns_NiBezPosKey_ComputeMaxCurvature {
@@ -74,10 +75,6 @@ struct NiPoint3
     }
 };
 
-struct NiAnimationKey
-{
-    float m_fTime;
-};
 
 struct NiPosKey : NiAnimationKey
 {

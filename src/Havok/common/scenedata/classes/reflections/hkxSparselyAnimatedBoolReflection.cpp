@@ -7,6 +7,7 @@
 #include "shared/GameObject.h"
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141ab8620
 namespace ns_finishLoadedObjecthkxSparselyAnimatedBool {
@@ -194,13 +195,6 @@ public:
     uint16_t m_memSize;
 };
 
-template <class T>
-struct hkArray
-{
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkxSparselyAnimatedBool : public hkReferencedObject
 {

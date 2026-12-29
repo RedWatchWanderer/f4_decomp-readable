@@ -6,6 +6,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include <float.h>
+#include "shared/hkpSolverResults.h"
 
 // @f4 0x1419d2900
 namespace ns_hkMath_quadAtan_hknpBuildJacobiansFromAtoms {
@@ -1548,11 +1549,6 @@ public:
     __forceinline void setRHS(hkSimdFloat32Parameter v) { m_linear0.setW(v); }
 };
 
-struct hkpSolverResults
-{
-    hkReal m_impulseApplied;
-    hkReal m_internalSolverData;
-};
 
 class hkpConstraintQueryIn
 {
@@ -1718,10 +1714,6 @@ public:
   hkPadSpu<const hkpVelocityAccumulator *> m_bodyA, m_bodyB;
 };
 
-class hkpSolverResults {
-public:
-  float m_impulseApplied, m_internalSolverData;
-};
 
 struct AngularFrictionInfo {
   hkPadSpu<const hkVector4f *> axes;
@@ -1848,11 +1840,6 @@ public:
     __forceinline void setRHS(hkSimdFloat32Parameter v) { m_linear0.setW(v); }
 };
 
-struct hkpSolverResults
-{
-    hkReal m_impulseApplied;
-    hkReal m_internalSolverData;
-};
 
 class hkpConstraintQueryIn
 {

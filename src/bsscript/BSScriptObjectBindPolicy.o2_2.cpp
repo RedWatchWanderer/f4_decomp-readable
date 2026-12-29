@@ -18,6 +18,8 @@
 #include "shared/RefObj.h"
 #include "shared/ScatterEntry.h"
 #include "shared/TableEntry.h"
+#include "shared/HashTable.h"
+#include "shared/FixedString.h"
 
 // @f4 0x1426ea270
 namespace ns_BSTScatterTableKernel_ConstructEntry_MergedBoundScript {
@@ -341,13 +343,6 @@ struct HashEntry
     HashEntry* next;
 };
 
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-};
 
 // Finds an unused entry by scanning the table backwards from its free cursor; returns it, or null when none are free.
 HashEntry* BSTScatterTableKernel_GetNewEntry_MergedBoundScript(HashTable* table, HashEntry* entries)
@@ -414,13 +409,6 @@ struct HashEntry
     HashEntry* next;
 };
 
-struct HashTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-};
 
 // Finds an unused entry by scanning the table backwards from its free cursor; returns it, or null when none are free.
 HashEntry* BSTScatterTableKernel_GetNewEntry_BSTSmallSharedArray_BoundScript(HashTable* table, HashEntry* entries)
@@ -1406,7 +1394,6 @@ namespace ns_BSTHashMapBase_RemoveAt_BoundScript {
 // CRC-32 of a 64-bit key, written through the first argument.
 void BSCRC32_GenerateCRC_uint64(uint32_t& crc, uint64_t key, uint32_t seed);
 
-struct ScatterEntry;
 
 // Hash table keyed by a 64-bit value: capacity at +0x04, sentinel at +0x10, entries at +0x20.
 struct ScatterTable {
@@ -1562,14 +1549,6 @@ void** BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_Reserve(BlockPo
 
 // @f4 0x1426eb300
 namespace ns_BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_SetAllocSize {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -1841,10 +1820,6 @@ struct ScriptObject;
 struct ScriptReference
 {
     ScriptObject* object;
-};
-struct FixedString
-{
-    const char* text;
 };
 struct Entry
 {

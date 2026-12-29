@@ -15,6 +15,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/PapyrusVariable.h"
 #include "shared/ScriptObjectRef.h"
+#include "MemoryManager.h"
 
 // @f4 0x1413cfd80
 namespace ns_BGSInputEnableLayerBindings_lambda_3917b636_operator_call {
@@ -595,7 +596,6 @@ void GameScript_BindBSInputEnableLayerTypeToScript(void** owner)
 
 // @f4 0x1413d06a0
 namespace ns_GameScript_BindBSInputEnableLayerToScript {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
@@ -876,11 +876,6 @@ void GameScript_BindBSInputEnableLayerToScript_mem_InputEnableLayer_Reset_InputE
 
 // @f4 0x1413d1c60
 namespace ns_BSScript_Internal_CreateVarFromValue {
-// A pooled string handle.
-struct BSFixedString
-{
-    const char* data;                // 0x00
-};
 
 // Returns the handle's text.
 const char* BSFixedString_QString(const BSFixedString* string);

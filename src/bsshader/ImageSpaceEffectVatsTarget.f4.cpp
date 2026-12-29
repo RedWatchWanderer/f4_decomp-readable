@@ -5,13 +5,10 @@
 #include "Setting.h"
 #include "BSTArray.h"
 #include "shared/ImageSpaceEffectParam.h"
+#include "MemoryManager.h"
 
 // @f4 0x142833b20
 namespace ns_ImageSpaceEffectVatsTarget_Setup {
-class MemoryManager {
-public:
-  void *Allocate(size_t, unsigned, bool);
-};
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);

@@ -8,23 +8,14 @@
 #include <new>
 #include <intrin.h>
 #include <string.h>
+#include "BSScrapArray.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
 
 // @f4 0x141af5810
 namespace ns_BSXAudio2DataSrc_ReleaseStreamPacket {
 // src: PC_PDB_2019 0x141af5810 (the function name and its parameter)
 
-// src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
-// and template arguments of the stand-in types in this file)
-// src: PDB 1.10.155 (constructors, destructor, copy assignment, member uiRefCount, the size, 0x4)
-struct BSIntrusiveRefCounted
-{
-    BSIntrusiveRefCounted(const BSIntrusiveRefCounted&);
-    BSIntrusiveRefCounted();
-    ~BSIntrusiveRefCounted();
-    BSIntrusiveRefCounted& operator=(const BSIntrusiveRefCounted&);
-
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155 (the intrusive ref-count policy struct)
 struct BSTSmartPointerIntrusiveRefCount
@@ -1217,12 +1208,6 @@ namespace ns_BSXAudio2StreamState_GetActivePackets {
 
 class ScrapHeap;
 
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* pScrapHeap;      // name guessed
-    void* data;
-    uint32_t capacity;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -1269,18 +1254,7 @@ public:
 
 class BSXAudio2StreamEvent;
 
-template <class T>
-class BSTEventSink;
 
-template <class T>
-class BSTEventSource {
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<T>*, BSTArrayHeapAllocator> pSinksA;
-    BSTArray<BSTEventSink<T>*, BSTArrayHeapAllocator> pPendingRegistersA;
-    BSTArray<BSTEventSink<T>*, BSTArrayHeapAllocator> pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 
 class BSXAudio2StreamState : public BSIntrusiveRefCounted, public BSTEventSource<BSXAudio2StreamEvent> {
 public:

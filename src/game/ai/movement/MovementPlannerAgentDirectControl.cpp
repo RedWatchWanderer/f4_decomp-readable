@@ -11,6 +11,10 @@
 #include "BSTArray.h"
 #include "shared/CreatorObject.h"
 #include "shared/FactoryBase.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
+#include "shared/IMovementControllerRegisterInterface.h"
+#include "BSFixedString.h"
+#include "shared/MovementAgent.h"
 
 // @f4 0x140f3be10
 namespace ns_MovementPlannerAgentDirectControl_dtor {
@@ -316,12 +320,6 @@ namespace ns_MovementPlannerAgentDirectControl_SetTargetAngle {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
 
-template <class T>
-struct BSAutoLockWriteLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForWrite(); }
-    static void Unlock(T& arLock) { arLock.UnlockWrite(); }
-};
 
 // A point with all three components at the largest float: "no point".
 extern const NiPoint3 NiPoint3_INFINITY_POINT3;
@@ -356,7 +354,6 @@ struct BSPathingFaceTarget
     float    fTolerance18;   // 0x18
 };
 
-struct IMovementControllerRegisterInterface;
 
 struct MovementVector
 {
@@ -402,15 +399,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-    NiPoint3(const NiPoint3& pt) : x(pt.x), y(pt.y), z(pt.z) {}
-    NiPoint3& operator=(const NiPoint3& pt) { x = pt.x; y = pt.y; z = pt.z; return *this; }
-    float x, y, z;
-};
 
 extern NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 extern NiPoint3 NiPoint3_INFINITY_POINT3;
@@ -502,10 +490,8 @@ uint8_t* MovementPlannerAgentDirectControl_QFaceTarget(Object* self)
 
 // @f4 0x140f3c4c0
 namespace ns_AutoRegisterCreator_ctor_MovementPlannerAgentDirectControl {
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class MovementAgent;
 class MovementPlannerAgentDirectControl;
 
 // The interface of a factory that creates objects of type T.  src: RTTI

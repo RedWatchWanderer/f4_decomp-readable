@@ -4,6 +4,7 @@
 #include <atomic>
 #include "shared/NameString.h"
 #include "shared/hclOperator.h"
+#include "havok_base.h"
 
 // @f4 0x141dfb840
 namespace ns_finishLoadedObjecthclGatherAllVerticesOperator {
@@ -31,15 +32,6 @@ extern const unsigned char hclGatherAllVerticesOperator_vftable[];
 extern unsigned __int64 hkContainerHeapAllocator_s_alloc;
 extern "C" void hkStringPtr_dtor(void* name);
 
-// Havok memory allocator: bufFree is the fifth virtual, at offset 0x20.  // src: PDB 1.10.155
-struct hkMemoryAllocator
-{
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 // hkArray<short, hkContainerHeapAllocator>  // src: PDB 1.10.155
 struct hkArrayShort

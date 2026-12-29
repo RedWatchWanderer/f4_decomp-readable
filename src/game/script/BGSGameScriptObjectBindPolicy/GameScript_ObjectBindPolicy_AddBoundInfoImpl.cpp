@@ -3,14 +3,13 @@
 #include "Setting.h"
 #include "BSScript_IVirtualMachine.h"
 #include <new>
+#include "shared/BSIntToType.h"
 
 namespace BSCRC32
 {
     void GenerateCRC(unsigned int& aruiCRC, unsigned __int64 aulData, unsigned int auiCRC);
 }
 
-// src: PC_PDB_2019 (BSIntToType and BSCRC32::CRC)
-template <int N> struct BSIntToType {};
 
 namespace BSCRC32
 {

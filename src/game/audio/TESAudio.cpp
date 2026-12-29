@@ -45,6 +45,17 @@
 #include "shared/ScatterTableEntry.h"
 #include "shared/TableEntry.h"
 #include "shared/Visitor.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
+#include "shared/BSIMusicType.h"
+#include "BSFixedString.h"
+#include "shared/HashTable.h"
+#include "Actor.h"
+#include "TESObjectREFR.h"
+#include "shared/HandleManager.h"
+#include "BSHandleRefObject.h"
+#include "shared/BSTSetKeyValuePolicy.h"
+#include "BSScrapArray.h"
 
 // @f4 0x140c8bdf0
 namespace ns_TESAudio_lambda_3917b636_operator_call {
@@ -586,7 +597,6 @@ void LocalFn(Obj* self) {
 // @f4 0x140c8d3f0
 namespace ns_TESAudio_ClearAcousticSpace {
 class BSIReverbType {};
-class BSISoundCategory {};
 struct BGSReverbParameters { uint8_t pad00[0x20]; BSIReverbType reverbType; };
 struct UIPanel { uint8_t unk00[0x1e0]; uint32_t itemCount; };
 
@@ -857,13 +867,6 @@ extern "C" void TESAudio_SetReverbOverride(void* self)
 
 // @f4 0x140c8d800
 namespace ns_TESAudio_ClearReverbOverride {
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint64_t formData08;
-    uint64_t formData10;
-    uint64_t formData18;
-};
 
 class BSIReverbType {
 public:
@@ -1400,7 +1403,6 @@ public:
     unsigned value;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
@@ -1963,15 +1965,7 @@ enum BSEventNotifyControl { kContinue = 0, kStop = 1 };
 
 struct TESLoadGameEvent { };
 
-template <class T> class BSTEventSource;
 
-template <class T>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const T& arEvent, BSTEventSource<T>* apEventSource);
-};
 
 class BGSMusicType
 {
@@ -2057,19 +2051,7 @@ public:
     void* GetData() { return (capacity & 0x80000000) ? (void*)local : heap; }
 };
 
-class TESForm
-{
-public:
-    virtual void FormVfunc();
-    char pad[0x18];
-};
 
-class BSIMusicType
-{
-public:
-    virtual void MusicVfunc();
-    char pad[0x18];
-};
 
 class BGSMusicType : public TESForm, public BSIMusicType
 {
@@ -2148,13 +2130,6 @@ struct Container {
     InlineArray array;
 };
 
-struct RefCounted {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    BSSpinLock lock;
-};
 
 struct Holder {
     RefCounted* ptr;
@@ -2352,7 +2327,6 @@ void TESAudio::ScriptedMusicState::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 namespace ns_TESAudio_ScriptedMusicState_Revert {
 // src: PC_PDB_2019 0x140c8f330 (TESAudio::ScriptedMusicState::Revert, Game/Audio/TESAudio.cpp)
 
-class BSIMusicType;
 
 class BGSMusicType
 {
@@ -2717,7 +2691,6 @@ uint32_t CollectForm(void* pSelf, Form* pForm) {
 
 // @f4 0x140c8ff40
 namespace ns_TESAudio_lambda_ea1aad2f_operator_call {
-class BSFixedString;
 
 void BSFixedString_ctor_2(void* string, const BSFixedString& other); // copy constructor
 void BSFixedString_dtor(void* string);                             // destructor
@@ -3743,7 +3716,6 @@ extern "C" int TESAudio_lambda_5856d309_helper_func_cdecl(Cls* self)
 namespace ns_TESAudio_TransitionActiveSnapshot {
 // TESAudio TransitionActiveSnapshot (0x140c91460): starts a timed transition to a new sound category snapshot
 // (or to the default one): clears the instanced ducking INIs and applies the snapshot to each sound category.
-class TESForm;
 
 namespace BSCRC32
 {
@@ -3964,7 +3936,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 {
 };
 
-class Setting;
 namespace TESAudio
 {
     namespace DuckingMgmt
@@ -4605,7 +4576,6 @@ float SceneDistanceCache::TESAudio_lambda_804b1305_operator_call(const BGSScene*
 namespace ns_TESAudio_lambda_26f296d4_operator_call {
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
 
-class BSISoundCategory {};
 class BGSSoundCategory {
 public:
   char formHeader[0x30];
@@ -4947,7 +4917,6 @@ namespace TESAudio {
 enum CategoryDuckingType : int;
 }
 using TESAudio::CategoryDuckingType;
-class BSReadWriteLock;
 extern "C" BSReadWriteLock TESAudio_DuckingMgmt_DuckingLock;
 extern void BSReadWriteLock_LockForWrite(BSReadWriteLock *);
 extern void BSReadWriteLock_UnlockWrite(BSReadWriteLock *);
@@ -4986,7 +4955,6 @@ inline void DuckingSet::insert(CategoryDuckingType &key,
   while (!BSTScatterTableKernel_SetAt_TESAudio_3(this, entries, hash, key, key, &previous))
     BSTScatterTableBase_Rehash_CategoryDuckingType(this);
 }
-class BSISoundCategory {};
 class BGSSoundCategory {
 public:
   char formHeader[0x30];
@@ -5601,13 +5569,6 @@ bool TESAudio_lambda_9ded3bbf_helper_func_cdecl(ManagedObject* const& object)
 
 // @f4 0x140c92ec0
 namespace ns_BSTArray_BSISoundOutputModel_BSTArrayHeapAllocator_Add_BGSSoundOutput {
-// The base of every game form: a vtable and 24 bytes of form data.  src: PC_PDB_2019 0x140c92ec0
-class TESForm {
-public:
-	virtual ~TESForm();
-
-	char formData[24];
-};
 
 // A sound output model form: TESForm at 0, BSISoundOutputModel at 32.  src: PC_PDB_2019 0x140c92ec0
 class BGSAudioEffectChain;
@@ -6031,7 +5992,6 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
 
 // @f4 0x140c93710
 namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_TESAudio {
-class TESObjectREFR;
 template <class T, template <class> class RefCountPolicy> class BSTSmartPointer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
@@ -6075,7 +6035,6 @@ public:
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RepeaterHandle;
 typedef BSTSmartPointer<TESAudio::RepeaterData, BSTSmartPointerIntrusiveRefCount> RepeaterPtr;
 
-struct BSTScatterTableDefaultKVStorage;
 
 // src: PC_PDB_2019 0x140c98790
 template <class Key, class Value, class Storage>
@@ -7422,8 +7381,6 @@ void BSTScatterTableBase_ForEachImpl_CategoryDuckingType(const DuckingTypeScatte
 
 // @f4 0x140c94340
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_34daa4db {
-struct TESObjectREFR;
-struct HandleManager;
 
 struct BSHandleRefObject {
     void** m_vtable;
@@ -7529,19 +7486,6 @@ namespace ns_BSTScatterTableBase_ForEachImpl_lambda_5856d309 {
 // src: PC_PDB_2019 0x140c94430
 // Iterates occupied TESObjectREFR pointer handles in a set and disables parented audio markers.
 
-struct BSHandleRefObject
-{
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    volatile long uiRefCount;
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 struct TESObjectREFR
 {
@@ -11083,9 +11027,7 @@ namespace TESAudio
     enum CategoryDuckingType : int;
 }
 
-struct BSTSetKeyValuePolicy;
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-template <class Key, class Value, class Policy> struct BSTScatterTableEntry;
 
 template <class Entry>
 struct BSTScatterTableHeapAllocator
@@ -11849,13 +11791,6 @@ public:
     T& operator[](uint32_t i) const { return ((T*)data)[i]; }
 };
 
-class BSScrapArrayAllocator
-{
-public:
-    void* pHeap;                // 0x00
-    void* data;                 // 0x08
-    uint32_t capacity;          // 0x10
-};
 
 struct LocalNotInRegionFinder
 {
@@ -12470,7 +12405,6 @@ void* ChildMarkerSet_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x140c99dd0
 namespace ns_PlayerOPMMgr_HotloadRefresher_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -12504,7 +12438,6 @@ void* BSTEventSink<BGSHotloadCompletedEvent>::PlayerOPMMgr_HotloadRefresher_scal
 // @f4 0x140c99e20
 namespace ns_MenuModeHandler_MenuModeCounterListener_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -13564,7 +13497,6 @@ void BSTArray_TESAudio_SnapshotEntry_BSTArrayHeapAllocator_DestructItems()
 
 // @f4 0x140c9af70
 namespace ns_BSTArray_DestructItems_TESAudio {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int*);
@@ -14528,20 +14460,7 @@ BGSSceneFloatEntry* BGSSceneFloatEntryKernel::GetNewEntry(BGSSceneFloatEntry* en
 
 // @f4 0x140c9bc60
 namespace ns_BSTScatterTableKernel_GetNewEntry_DuckingMgmt {
-struct HashEntry
-{
-    uint32_t key;
-    void* value;
-    HashEntry* next;
-};
 
-struct HashTable
-{
-    uint32_t flags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-};
 
 HashEntry* BSTScatterTableKernel_GetNewEntry_DuckingMgmt(HashTable* table, HashEntry* entries)
 {
@@ -15579,8 +15498,6 @@ namespace ns_BSTSingletonImplicit_BGSPlayerMusicChanger_QInstance {
 enum BSEventNotifyControl : int;
 
 // A sink for one kind of game event; an event source hands the events to its sinks.
-template <class Event>
-class BSTEventSource;
 
 template <class Event>
 class BSTEventSink
@@ -15592,7 +15509,6 @@ public:
 struct BGSActorCellEvent;
 struct BGSActorDeathEvent;
 
-class Actor;
 class BGSMusicType;
 
 // Something only one of exists: the first caller constructs it, other threads wait for it.
@@ -15862,12 +15778,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint32_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 // src: modding community
 struct BSTScatterTable;
@@ -16285,12 +16195,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint32_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 // src: modding community
 struct BSTScatterTable;
@@ -16384,12 +16288,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint32_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 // src: modding community
 struct BSTScatterTable;

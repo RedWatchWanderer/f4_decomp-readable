@@ -2,14 +2,10 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <float.h>
+#include "shared/CombatRange.h"
 
 // @f4 0x141241570
 namespace ns_CombatAIFormulas_CalcOptimalRanges {
-struct CombatRange
-{
-    float fMinRange;
-    float fMaxRange;
-};
 
 struct CombatInventory
 {

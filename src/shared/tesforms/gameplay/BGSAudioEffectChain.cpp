@@ -12,6 +12,8 @@
 #include "shared/FactoryMapEntry.h"
 #include "shared/IBSTCreator.h"
 #include "shared/IFormFactory.h"
+#include "shared/BSIAudioEffectParameters.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x1402c9b20
 namespace ns_BGSAudioEffectChain_ctor {
@@ -28,12 +30,6 @@ extern "C" void BSTArrayBase_ctor(void* base);
 // Finishes the form setup.  src: traced callee
 extern "C" void TESForm_InitializeData(void* object);
 
-// The audio-effect-chain base installed at +0x20.  src: RTTI
-class BSIAudioEffectChain
-{
-public:
-    virtual void Slot00();
-};
 
 // The form base.  Its constructor is the out-of-line initialiser at 0x140151e30;
 // novtable keeps that initialiser as the only writer of the base vtable (the
@@ -1103,7 +1099,6 @@ void* CreateByName(const BSFixedString& name)
 // @f4 0x1402cae30
 namespace ns_BSTCreateFactoryManager_unsigned_int_BSIAudioEffectParameters_3_Destroy {
 // src: RTTI (class key)
-class BSIAudioEffectParameters;
 
 // Makes and destroys objects of type T.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -1117,8 +1112,6 @@ public:
 };
 
 // src: modding community (Buffout 4 PDB)
-template <class T>
-class BSTSingletonImplicit;
 
 // The creators registered for each key.  src: modding community (Buffout 4 PDB)
 template <class Key, class Factory, uint32_t Size, template <class> class Singleton>
@@ -1443,7 +1436,6 @@ namespace ns_BSTSingletonImplicit_QInstance_BSIAudioEffectParameters {
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-class BSIAudioEffectParameters;
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_BSIAudioEffectParameters;

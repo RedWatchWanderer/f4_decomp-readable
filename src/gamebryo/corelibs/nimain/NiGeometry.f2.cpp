@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <cmath>
 #include <math.h>
+#include "NiTransform.h"
 
 // @f4 0x141bc87e0
 namespace ns_NiGeometry_UpdateWorldBound {
@@ -18,7 +19,6 @@ public:
 };
 extern "C" const NiPoint3 NiPoint3_ZERO;
 
-class NiTransform { float data[16]; };
 class NiBound
 {
 public:

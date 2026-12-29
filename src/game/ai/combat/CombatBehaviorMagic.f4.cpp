@@ -18,6 +18,17 @@
 #include "shared/CombatBehaviorContextBase.h"
 #include "shared/CombatBehaviorStaticBlackboardBase.h"
 #include "shared/CombatStaticBlackboardMemberArray.h"
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
+#include "BSTEventSink.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "BSFixedString.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "BSPointerHandle.h"
+#include "shared/CombatBehaviorTree.h"
+#include "shared/CombatBehaviorIdle.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/CombatStaticBlackboard.h"
 
 // @f4 0x14115e800
 namespace ns_CombatBehaviorContextMagic_ctor_CombatInventoryItem {
@@ -50,21 +61,6 @@ public:
     T* m_pObject;
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;
-};
 
 class TESForm
 {
@@ -618,11 +614,6 @@ extern float fCombatMagicConcentrationAimVariance_uValue_str;
 extern float fCombatMagicImmediateAimVariance_uValue_str;
 extern float AITimer_fTimer;
 
-class CombatBehaviorContextBase;
-template <class T, class B>
-class CombatBehaviorStaticBlackboardBase
-{
-};
 template <class T>
 class CombatStaticBlackboard
 {
@@ -689,27 +680,7 @@ CombatBehaviorContextMagic::CombatBehaviorContextMagic(CombatInventoryItem* apEq
 
 // @f4 0x14115ec60
 namespace ns_CombatBehaviorContextMagic_CastSpell {
-class TESForm {
-public:
-    virtual ~TESForm();
 
-    char pad08[0x20 - 0x08];
-};
-
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;  // 08
-};
 
 class MagicItem;
 class TESBoundObject;
@@ -724,20 +695,6 @@ public:
     bool DualCastSpell(TESObjectREFR* target);
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : ptr(0) {}
-    ~NiPointer()
-    {
-        if (ptr) {
-            ptr->DecRefCount();
-        }
-    }
-    operator T*() const { return ptr; }
-
-    T* ptr;
-};
 
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle {
@@ -755,7 +712,6 @@ public:
     BSPointerHandle(const BSPointerHandle& rhs) : Handle(rhs) {}
 };
 
-class HandleManager;
 
 template <class T, class Manager = HandleManager>
 class BSPointerHandleManagerInterface {
@@ -1047,51 +1003,10 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    long m_uiRefCount;
-};
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        long lCount = _InterlockedDecrement(&m_uiRefCount);
-        if ((lCount & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = nullptr) : m_pObject(pObject) {}
-    ~NiPointer() {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
 
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    void* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-};
 
 namespace MagicSystem {
     enum CastingSource {
@@ -1106,7 +1021,6 @@ public:
     bool GetIsDualCasting() const;
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -1360,7 +1274,6 @@ bool CombatBehaviorContextMagic::CheckStartCast() const
 
 // @f4 0x14115f680
 namespace ns_CombatBehaviorContextMagic_CheckDualCastSpells {
-class HandleManager;
 class MagicItem;
 class ActorMagicCaster;
 class CombatMagicCaster;
@@ -1488,22 +1401,6 @@ public:
     MagicItem* pSecondHandSpell;        // 3f0
 };
 
-// src: PC_PDB_2019 (NiPointer<Actor>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor,HandleManager>)
 template <class T, class Manager>
@@ -1734,31 +1631,7 @@ public:
     long m_uiRefCount;
 };
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        long lCount = _InterlockedDecrement(&m_uiRefCount);
-        if ((lCount & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = nullptr) : m_pObject(pObject) {}
-    ~NiPointer() {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class TESForm {
 public:
@@ -1775,16 +1648,7 @@ namespace BGSInventoryListEvent {
 struct Event;
 }
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 class ActorValueInfo;
@@ -1817,7 +1681,6 @@ public:
 
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -2063,7 +1926,6 @@ class NiPoint3;
 class DialogueResponse;
 class ActorCause;
 struct FORM;
-class BSFixedString;
 template <class Key, class Value> class BSTHashMap;
 
 namespace MagicSystem
@@ -2435,7 +2297,6 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 {
 };
 
-class BSFixedString;
 class CombatDelegateBase;
 class CombatBehaviorTree;
 class CombatEventSource
@@ -2554,7 +2415,6 @@ public:
     void LoadDataEndian(void* data, unsigned size, unsigned elementSize);
 };
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
-class BGSSaveGameBuffer;
 class CombatObjectSaveLoadManager;
 
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
@@ -2622,7 +2482,6 @@ class NiPoint3;
 class DialogueResponse;
 class ActorCause;
 struct FORM;
-class BSFixedString;
 template <class Key, class Value> class BSTHashMap;
 
 namespace MagicSystem
@@ -2990,7 +2849,6 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 {
 };
 
-class BSFixedString;
 class CombatDelegateBase;
 class CombatBehaviorTree;
 class CombatEventSource
@@ -3280,11 +3138,6 @@ public:
   unsigned iBits;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() {}
-  template <class U> BSPointerHandle(const BSPointerHandle<U, Handle> &aRhs) { this->iBits = aRhs.iBits; }
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 struct HandleEntry {
@@ -3293,7 +3146,6 @@ struct HandleEntry {
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   typedef BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > HandleType;
@@ -3489,7 +3341,6 @@ namespace MagicSystem {
     };
 }
 
-template <class T> class NiPointer;
 class CombatInventoryItem;
 
 class CombatBehaviorContextMagic {
@@ -3529,9 +3380,7 @@ public:
 };
 typedef CombatBehaviorTreeNode_ctor_ TreeNode;
 
-class CombatBehaviorTree;
 
-class CombatBehaviorIdle;
 class CombatBehaviorCastConcentrationSpell;
 class CombatBehaviorCastImmediateSpell;
 class CombatBehaviorPrepareDualCast;
@@ -3915,22 +3764,13 @@ public:
 };
 
 // src: modding community (Buffout 4 PDB)
-class CombatBehaviorContextBase;
 // src: RTTI (class key)
 class CombatBehaviorContextMagic;
 
 // src: modding community (Buffout 4 PDB)
-template <class Context, class Base>
-class CombatBehaviorStaticBlackboardBase;
 
 typedef CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMagic, CombatBehaviorContextBase> ContextBlackboard;
 
-// A singleton made on first use.  src: modding community (Buffout 4 PDB)
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T* QInstance();
-};
 
 // The singleton holding the context's blackboard layout.  src: modding community (Buffout 4 PDB)
 template <>
@@ -3942,15 +3782,6 @@ public:
     static CombatStaticBlackboardMemberArray<ContextBlackboard>* QInstance() { return BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic(); }
 };
 
-// The blackboard part of a context.  src: modding community (Buffout 4 PDB)
-template <class Blackboard>
-class CombatStaticBlackboard {
-public:
-    CombatStaticBlackboard() { CombatStaticBlackboard_ctor_CombatBehaviorContextMagic(); }
-
-    // CombatStaticBlackboard<...Magic...>::CombatStaticBlackboard(void)  // src: modding community (Buffout 4 PDB)
-    CombatStaticBlackboard* CombatStaticBlackboard_ctor_CombatBehaviorContextMagic();
-};
 
 // The context CombatBehaviorContextMagic behaviors run in.  src: RTTI (name); layout src: reasoned (32 bytes)
 class CombatBehaviorContextMagic : public CombatStaticBlackboard<ContextBlackboard> {
@@ -4020,20 +3851,8 @@ public:
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class CombatBehaviorTreeNode;
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
-template <class T>
-class CombatStaticBlackboard {
-public:
-    CombatStaticBlackboard();
-    void LoadGame(BGSLoadGameBuffer* apBuffer);
-};
 
-class BGSSaveGameBuffer;
 class CombatObjectSaveLoadManager;
 class CombatObjectSharedSaveLoadManager;
 

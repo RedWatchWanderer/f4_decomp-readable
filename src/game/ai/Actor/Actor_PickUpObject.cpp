@@ -5,6 +5,8 @@
 #include "BSScrapArray.h"
 #include "BSTArray_inst.h"
 #include "BSIntrusiveRefCounted.h"
+#include "shared/TESObjectWEAP.h"
+#include "shared/ProcessLists.h"
 
 class TESBoundObject : public TESForm {};
 class CombatController {
@@ -31,7 +33,6 @@ public:
     TESForm* pObject;
     TBO_InstanceData* spInstanceData;
 };
-class TESObjectWEAP;
 template<class T> class BGSObjectInstanceT : public BGSObjectInstance {};
 typedef BGSObjectInstanceT<TESObjectWEAP> WeaponInstance;
 
@@ -47,7 +48,6 @@ public:
     }
 };
 
-class ProcessLists;
 class BGSDynamicPersistenceManager;
 class ActorEquipManager;
 class BGSEquipSlot;

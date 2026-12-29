@@ -5,6 +5,7 @@
 #include <new>
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "shared/hkBlockStreamBase.h"
 
 // @f4 0x141764db0
 namespace ns_hkThreadLocalBlockStreamAllocator_blockAlloc {
@@ -74,10 +75,6 @@ void hkThreadLocalBlockStreamAllocator_blockFree(ItemBatch* batch, void* value)
 
 // @f4 0x141764e60
 namespace ns_hkThreadLocalBlockStreamAllocator_blockFreeBatch {
-struct hkBlockStreamBase
-{
-    struct Block;
-};
 
 class hkBlockStreamAllocator
 {

@@ -2,6 +2,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
+#include "shared/TESChildCell.h"
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -50,10 +51,6 @@ public:
     bool IsDeleted() const { return (uiFormFlags >> 5) & 1; }
 };
 
-class TESChildCell {
-public:
-    virtual ~TESChildCell();
-};
 
 class NavMesh : public TESForm, public TESChildCell, public BSNavmesh {
 };

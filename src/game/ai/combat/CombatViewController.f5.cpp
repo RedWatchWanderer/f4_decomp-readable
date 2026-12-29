@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "BSTEventSink.h"
 
 // @f4 0x1409bc0a0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -50,12 +51,6 @@ public:
     unsigned char cFormType;          // +1A
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 class IAnimationGraphManagerHolder
 {

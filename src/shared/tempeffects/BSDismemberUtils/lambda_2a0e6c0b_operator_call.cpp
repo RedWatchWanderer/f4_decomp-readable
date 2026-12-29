@@ -20,6 +20,7 @@
 #include "hknpCollisionTypes.h"
 #include <new>
 #include <DirectXMath.h>
+#include "NiObject.h"
 using namespace DirectX;
 extern const __m128 vHk2BSScaleSC_BSDismemberUtils;
 extern const XMVECTORF32 DirectX_g_XMInfinity;
@@ -100,7 +101,6 @@ static inline float SafeLength(const XMVECTOR vValue)
     return XMVectorGetX(vLen);
 }
 class NiNode;
-class NiObject;
 class NiSwitchNode;
 class BSFadeNode;
 class BSMultiBoundNode;

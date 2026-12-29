@@ -14,6 +14,10 @@
 #include "shared/ManagedObject.h"
 #include "shared/Member10_Object.h"
 #include "shared/OwnerStandIn.h"
+#include "NiAVObject.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
+#include "shared/HandleEntry.h"
 
 // @f4 0x140630aa0
 namespace ns_FOCollisionListener_lambda_3763db3e_ctor {
@@ -193,18 +197,8 @@ void FOCollisionListener_dtor(Object* apThis)
 
 // @f4 0x1406311d0
 namespace ns_FOCollisionListener_DealObjectDamage {
-class NiAVObject;
 class ActorValueInfo;
 
-struct NiRefObject {
-    virtual ~NiRefObject();
-    virtual void DeleteThis() throw();
-    volatile long m_uiRefCount;
-    void DecRefCount() throw() {
-        uint32_t newRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (newRefCount == 0) DeleteThis();
-    }
-};
 struct NiAVObjectBase : NiRefObject { NiAVObjectBase* m_pkParent; };
 
 struct ActorCause {
@@ -212,16 +206,6 @@ struct ActorCause {
     void DecRefCount() throw();
 };
 
-struct BSHandleRefObject {
-    virtual ~BSHandleRefObject() throw();
-    virtual void DeleteThis() throw();
-    volatile long m_uiRefCount;
-    void IncRefCount() throw() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() throw() {
-        uint32_t newRefCount = _InterlockedExchangeAdd(&m_uiRefCount, -1) - 1;
-        if ((newRefCount & 0x3ff) == 0) DeleteThis();
-    }
-};
 
 struct TESForm {
     virtual ~TESForm();
@@ -413,23 +397,6 @@ namespace ns_FOCollisionListener_ClearDamageImpacts {
 // addr: 0x140631350
 // src: reasoned; PC_PDB_2019 0x140631350 (FOCollisionListener::ClearDamageImpacts)
 
-// Reference-counted base; the second virtual slot frees the object.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long DecRefCount() throw()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0)
-            DeleteThis();
-        return count;
-    }
-
-    long m_uiRefCount; // +0x08
-};
 
 class bhkRigidBody : public NiRefObject
 {
@@ -1453,11 +1420,6 @@ void init_bhkConvert_vHk2BSScaleSC_FOCollisionListener()
 
 // @f4 0x142b700c0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOCollisionListener {
-// A handle-table slot: the object it points at; slots are 16 bytes apart.
-struct HandleEntry {
-    void* object;
-    uint64_t pad08;
-};
 
 // A reference-counted object with a virtual "delete this" at vtable slot 1.
 struct RefObject {

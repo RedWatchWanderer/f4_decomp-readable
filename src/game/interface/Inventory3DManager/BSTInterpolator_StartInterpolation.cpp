@@ -1,6 +1,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "shared/NiQuaternion.h"
 
 // src: PC_PDB_2019 0x141296290 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, member, method and parameter names, bases and layouts of the stand-in types)
@@ -23,23 +24,6 @@ public:
     GetCurrentRotationPositionFunctor();
 };
 
-// src: PDB 1.10.155 (class, the constructors, static members and members, the size, 0x10)
-class NiQuaternion
-{
-public:
-    NiQuaternion(float fAngle, const NiPoint3& axis);
-    NiQuaternion(float w, float x, float y, float z);
-    NiQuaternion();
-
-    static const NiQuaternion IDENTITY;
-    static const NiQuaternion ZERO;
-    static const float ms_fEpsilon;
-
-    float m_fW;
-    float m_fX;
-    float m_fY;
-    float m_fZ;
-};
 
 // src: PDB 1.10.155 (struct, members, the size, 0x1c)
 struct RotationPositionInfo

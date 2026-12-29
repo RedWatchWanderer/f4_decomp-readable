@@ -13,6 +13,9 @@
 #include "shared/IBSTCreator.h"
 #include "shared/Member8_Object.h"
 #include "shared/PolymorphicObject.h"
+#include "BSPathingLocation.h"
+#include "shared/BSPathingLockData.h"
+#include "shared/BSPathingRequest.h"
 
 // @f4 0x140288920
 namespace ns_QuestPathingRequest_ctor {
@@ -147,7 +150,6 @@ void QuestPathingRequest_Read(void)
 
 // @f4 0x140288ae0
 namespace ns_QuestPathingRequestBuilder_BuildPath {
-struct BSPathingLocation { uint64_t unk00; uint64_t unk08; uint64_t unk10; uint64_t unk18; uint64_t unk20; uint64_t unk28; };
 struct BSPathingNodeEntry : BSPathingLocation { uint64_t unk30; };
 
 struct QuestPathingRequest {
@@ -229,7 +231,6 @@ namespace ns_QuestPathingRequestBuilder_BuildPathInternal {
 class BSPathingLocation;
 class BSPathingCell;
 class TeleportPath;
-class BSPathingLockData;
 namespace BSPathing { enum DOOR_LOCK_DISPOSITION; }
 
 struct BSTSmartPointerIntrusiveRefCount {};
@@ -874,7 +875,6 @@ void BSTScatterTableBase_dtor_IPathBuilderFactoryBase(char* map)
 
 // @f4 0x140289be0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_QuestPathingRequest {
-class BSPathingRequest;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -908,7 +908,6 @@ IBSTCreator<BSPathingRequest>* AutoRegisterCreator_QuestPathingRequest_ScalarDel
 
 // @f4 0x140289c30
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_QuestPathingRequest {
-class BSPathingRequest;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -1000,7 +999,6 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_QuestPathingRe
 
 // @f4 0x140289d20
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_QuestPathingRequest {
-class BSPathingRequest;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1119,7 +1117,6 @@ UintIPathBuilderFactoryBaseEntry* UintIPathBuilderFactoryBaseEntry::BSTScatterTa
 
 // @f4 0x140289e10
 namespace ns_IBSTCreator_BSPathingRequest_scalar_deleting_dtor {
-class BSPathingRequest;
 
 // Interface for factory creators producing objects of type T.
 template <class T>

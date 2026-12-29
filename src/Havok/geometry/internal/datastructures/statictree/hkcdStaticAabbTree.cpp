@@ -17,6 +17,7 @@
 #include "shared/Handler.h"
 #include "shared/SlotPair.h"
 #include "shared/ThreadData.h"
+#include "hkbGeneratorOutput.h"
 
 // @f4 0x141f3c8a0
 namespace ns_hkcdStaticAabbTree_ctor {
@@ -274,10 +275,6 @@ __forceinline DynamicStack::~DynamicStack() {
     }
 }
 
-struct hkAabb {
-    __m128 min;
-    __m128 max;
-};
 
 struct AabbWrap {
     void* query;
@@ -1018,7 +1015,6 @@ namespace hkcdStaticTree {
 }
 template<class T0> struct WrappedRaycastQuery;
 class hkcdAabbTreeQueries;
-struct hkcdRay;
 namespace hkcdStaticTree {
     struct Codec3Axis;
 }
@@ -1049,13 +1045,6 @@ template<> struct WrappedRaycastQuery<hkcdStaticTree::DefaultTreeStorage6>
 {
     hkcdAabbTreeQueries::RaycastCollector* m_collector;   // 0x0
     unsigned int m_hasHit;   // 0x8
-};
-// havok/source/geometry/internal/types/hkcdray.h:26  (size 0x30)
-struct hkcdRay
-{
-    hkVector4f m_origin;   // 0x0
-    hkVector4f m_direction;   // 0x10
-    hkVector4f m_invDirection;   // 0x20
 };
 namespace hkcdStaticTree {
     // Havok/geometry/internal/datastructures/statictree/hkcdstatictreecodecs.h:32  (size 0x3)
@@ -1287,7 +1276,6 @@ namespace hkcdStaticTree {
 }
 template<class T0> struct WrappedRaycastQuery;
 class hkcdAabbTreeQueries;
-struct hkcdRay;
 namespace hkcdStaticTree {
     struct Codec3Axis;
 }
@@ -1318,13 +1306,6 @@ template<> struct WrappedRaycastQuery<hkcdStaticTree::DefaultTreeStorage6>
 {
     hkcdAabbTreeQueries::RaycastCollector* m_collector;   // 0x0
     unsigned int m_hasHit;   // 0x8
-};
-// havok/source/geometry/internal/types/hkcdray.h:26  (size 0x30)
-struct hkcdRay
-{
-    hkVector4f m_origin;   // 0x0
-    hkVector4f m_direction;   // 0x10
-    hkVector4f m_invDirection;   // 0x20
 };
 namespace hkcdStaticTree {
     // Havok/geometry/internal/datastructures/statictree/hkcdstatictreecodecs.h:32  (size 0x3)
@@ -1712,34 +1693,13 @@ void* hkAllocateStack_hkcdStaticTree(int count)
 
 // @f4 0x141f3f290
 namespace ns_hkDeallocateStack_DefaultTreeStorage6 {
-struct hkLifoAllocator;
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* p, int numBytes);
 
-struct hkLifoAllocator {
-    void* vtable;
-    void* m_impl;
-    int m_slabSize;
-    char* m_cur;
-    char* m_end;
-    char* m_firstNonLifoEnd;
 
-
-    void fastBlockFree(char* p, int numBytes) {
-        int rounded = (numBytes + 15) & ~15;
-        if (numBytes <= m_slabSize && p + rounded == m_cur && m_firstNonLifoEnd != p) {
-            m_cur = p;
-            return;
-        }
-        hkLifoAllocator_slowBlockFree(this, p, rounded);
-    }
-};
-
-struct hkLifoAllocator;
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* p, int numBytes);  // src: reasoned
 
 extern DWORD hkMemoryRouter_s_memoryRouter;  // src: reasoned
 
-struct hkbGeneratorOutput { char d[96]; };
 
 // src: PC_PDB_2019 0x141f3f290
 void hkDeallocateStack_DefaultTreeStorage6(hkbGeneratorOutput* ptr, int n) {
@@ -1755,12 +1715,6 @@ namespace hkcdStaticTree { class DefaultTreeStorage6; }
 namespace hkcdAabbTreeQueries { class RaycastCollector; }
 namespace hkcdTreeQueriesStacks { struct Dynamic; }
 
-struct hkcdRay
-{
-    hkVector4f m_origin;
-    hkVector4f m_direction;
-    hkVector4f m_invDirection;
-};
 
 template <class Tree>
 struct WrappedRaycastQuery
@@ -1969,36 +1923,7 @@ template void hkcdAabbTree_getAllPairs<hkcdStaticTree::DefaultTreeStorage6>(void
 
 // @f4 0x141f3f4f0
 namespace ns_hkcdAabbTree_getClosestPoint_hkcdStaticTree_DefaultTreeStorage6 {
-class hkSimdFloat32
-{
-public:
-    __m128 m_real;
 
-    __forceinline hkSimdFloat32() {}
-    __forceinline hkSimdFloat32(__m128 r) : m_real(r) {}
-
-    __forceinline hkSimdFloat32 operator*(const hkSimdFloat32& other) const {
-        return hkSimdFloat32(_mm_mul_ps(m_real, other.m_real));
-    }
-};
-
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-
-    __forceinline hkVector4f() {}
-    __forceinline hkVector4f(__m128 q) : m_quad(q) {}
-
-    __forceinline void operator=(const hkVector4f& other) {
-        m_quad = other.m_quad;
-    }
-
-    __forceinline void setW(const hkSimdFloat32& w) {
-        __m128 unpck = _mm_unpackhi_ps(m_quad, w.m_real);
-        m_quad = _mm_shuffle_ps(m_quad, unpck, 0xc4);
-    }
-};
 
 namespace hkcdAabbTreeQueries {
     class ClosestPointCollector {
@@ -2338,7 +2263,6 @@ namespace hkcdStaticTree {
 }
 template<class T0> struct WrappedRaycastQuery;
 class hkcdAabbTreeQueries;
-struct hkcdRay;
 namespace hkcdStaticTree {
     struct Codec3Axis;
 }
@@ -2369,13 +2293,6 @@ template<> struct WrappedRaycastQuery<hkcdStaticTree::DefaultTreeStorage6>
 {
     hkcdAabbTreeQueries::RaycastCollector* m_collector;   // 0x0
     unsigned int m_hasHit;   // 0x8
-};
-// havok/source/geometry/internal/types/hkcdray.h:26  (size 0x30)
-struct hkcdRay
-{
-    hkVector4f m_origin;   // 0x0
-    hkVector4f m_direction;   // 0x10
-    hkVector4f m_invDirection;   // 0x20
 };
 namespace hkcdStaticTree {
     // Havok/geometry/internal/datastructures/statictree/hkcdstatictreecodecs.h:32  (size 0x3)
@@ -3007,27 +2924,8 @@ void hkcdTreeQueries_RayCastWrapper_processLeaf_hkcdStaticTree(Outer* outer, Arg
 
 // @f4 0x141f3fd70
 namespace ns_hkcdTreeQueries_SphereCastWrapper_processLeaf_hkcdStaticTree {
-// src: PC_PDB_2019 0x141f3fd70
-// Passes the leaf to the raycast collector with the ray's current fraction (direction.w), then writes the
-// (possibly shortened) fraction back into direction.w.
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
-class hkSimdFloat32
-{
-public:
-    __m128 m_real;
-};
 
-class hkAabb
-{
-public:
-    hkVector4f m_min;
-    hkVector4f m_max;
-};
 
 namespace hkcdStaticTree {
 struct Codec3Axis6
@@ -3066,12 +2964,6 @@ template <class S> struct Tree
 };
 }
 
-struct hkcdRay
-{
-    hkVector4f m_origin;
-    hkVector4f m_direction;
-    hkVector4f m_invDirection;
-};
 
 namespace hkcdAabbTreeQueries {
 class RaycastCollector
@@ -3119,7 +3011,6 @@ template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::SphereCast
 
 // @f4 0x141f3fdf0
 namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_AabbOverlapsWithEarlyExitWrapper_WrappedAabbQuery {
-struct hkAabb { float m_min[4]; float m_max[4]; };
 namespace hkcdStaticTree {
 struct Codec3Axis6 {
     int getIndex() const { return (m_hiData << 16) | m_loData; }
@@ -3330,15 +3221,7 @@ struct WrappedRaycastQuery {
     int m_hasHit;
 };
 
-struct hkVector4f {
-    __m128 m_quad;
-};
 
-struct hkcdRay {
-    hkVector4f m_origin;
-    hkVector4f m_direction;
-    char pad[16];
-};
 
 template <template <int, typename> class StackPolicy, int N, int M>
 struct hkcdTreeQueries {
@@ -3605,12 +3488,6 @@ namespace hkcdStaticTree { class DefaultTreeStorage6; }
 namespace hkcdAabbTreeQueries { class RaycastCollector; }
 namespace hkcdTreeQueriesStacks { struct Dynamic; }
 
-struct hkcdRay
-{
-    hkVector4f m_origin;
-    hkVector4f m_direction;
-    hkVector4f m_invDirection;
-};
 
 template <class Tree>
 struct WrappedRaycastQuery
@@ -3748,9 +3625,6 @@ struct Ray {
     __m128 v2;
 };
 
-struct hkSimdFloat32 {
-    __m128 m_real;
-};
 
 struct Wrapper {
     void* collector;
@@ -7555,13 +7429,6 @@ hkLocalArrayStub::~hkLocalArrayStub()
 namespace ns_hkArray_dtor_DefaultTreeStorage6 {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141f423b0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -7595,11 +7462,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-};
 
 struct hkMemoryRouter {
     uint8_t pad[0x58];
@@ -7651,71 +7513,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 extern void hkcdStaticAabbTree_dtor(hkReferencedObject* self);
 
@@ -7799,13 +7603,6 @@ Entry* hkArrayBase_expandOne_DefaultTreeStorage6(EntryArray* array, void* lock)
 namespace ns_hkArray_clearAndDeallocate_DefaultTreeStorage6 {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141f426b0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -7852,7 +7649,6 @@ namespace hkcdStaticTree { class DefaultTreeStorage6; }
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator {};
 
 class hkArrayUtil
 {
@@ -7860,14 +7656,6 @@ public:
     static void _reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
 };
 
-template <class Element>
-class hkArrayBase
-{
-protected:
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class Element, class Allocator>
 class hkArray : public hkArrayBase<Element>
@@ -7975,33 +7763,8 @@ namespace ns_WrappedClosestPointQuery_hkcdStaticTree_DefaultTreeStorage6_process
 // node box, take the squared distance to the clamped point, and keep the
 // better candidate in the query object.
 
-class hkVector4f;
 
-class hkSimdFloat32
-{
-public:
-	hkSimdFloat32() {}
-	hkSimdFloat32(const hkSimdFloat32& r) : m_real(r.m_real) {}
-	hkSimdFloat32& operator=(const hkSimdFloat32& r)
-	{
-		m_real = r.m_real;
-		return *this;
-	}
 
-	__m128 m_real;
-};
-
-class hkVector4f
-{
-public:
-	hkVector4f& operator=(const hkVector4f& p)
-	{
-		m_quad = p.m_quad;
-		return *this;
-	}
-
-	__m128 m_quad;
-};
 
 static inline void setMax(hkVector4f& v, const hkVector4f& p)
 {
@@ -8143,10 +7906,6 @@ namespace hkcdStaticTree
     class DefaultTreeStorage6;
 }
 
-struct hkVector4f
-{
-    __m128 m_quad;
-};
 
 class hkcdRay
 {
@@ -8196,27 +7955,8 @@ template class WrappedRaycastQuery<hkcdStaticTree::DefaultTreeStorage6>;
 
 // @f4 0x141f42a90
 namespace ns_WrappedRaycastQuery_hkcdStaticTree_DefaultTreeStorage6_processLeaf_hkSimdFloat32 {
-// src: PC_PDB_2019 0x141f42a90
-// Passes the leaf to the raycast collector with the ray's current fraction (direction.w), then writes the
-// (possibly shortened) fraction back into direction.w.
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
-class hkSimdFloat32
-{
-public:
-    __m128 m_real;
-};
 
-class hkAabb
-{
-public:
-    hkVector4f m_min;
-    hkVector4f m_max;
-};
 
 namespace hkcdStaticTree {
 struct Codec3Axis6
@@ -8255,12 +7995,6 @@ template <class S> struct Tree
 };
 }
 
-struct hkcdRay
-{
-    hkVector4f m_origin;
-    hkVector4f m_direction;
-    hkVector4f m_invDirection;
-};
 
 namespace hkcdAabbTreeQueries {
 class RaycastCollector

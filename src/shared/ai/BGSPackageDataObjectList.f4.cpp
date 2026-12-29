@@ -19,6 +19,16 @@
 #include "shared/IAIWorldLocationHandle.h"
 #include "shared/IPackageData.h"
 #include "BSFixedString.h"
+#include "shared/HandleManager.h"
+#include "shared/BGSNamedPackageData.h"
+#include "NiPointer.h"
+#include "TESFileContainer.h"
+#include "TESForm.h"
+#include "NiPoint3A.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "OBJ_REFR.h"
 
 // @f4 0x1406aef50
 namespace ns_BGSPackageDataObjectList_GetDescription {
@@ -44,7 +54,6 @@ public:
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 
 // src: PDB 1.10.155, handle resolution and the smart pointer's ownership of the reference.
-class HandleManager;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 template <>
@@ -81,20 +90,10 @@ class AIWorldLocationContext;
 class BGSPackageDataValidationContext;
 class BGSSaveFormBuffer;
 class BGSLoadFormBuffer;
-class IAIWorldLocation;
 class PackageLocation;
-class BSFixedString;
 enum PACK_INTERRUPT_TARGET : int;
 enum PACK_INTERRUPT_LOCATION : int;
 
-class IAIWorldLocationHandle
-{
-public:
-    virtual ~IAIWorldLocationHandle();
-    virtual const IAIWorldLocation* AllocateLocation(AIWorldLocationContext&) const = 0;
-    virtual const PackageLocation* GetAsPackageLocation() const;
-    virtual bool IsRefAtLocation(AIWorldLocationContext&, TESObjectREFR*) const = 0;
-};
 
 class IPackageData
 {
@@ -120,12 +119,6 @@ class IAITarget : public IPackageDataAIWorldLocationHandle
 {
 };
 
-template <class Target>
-class BGSNamedPackageData : public Target
-{
-    // src: reasoned name, the stored name and flags share one word.
-    uint64_t nameAndFlags;
-};
 
 class ObjectListItem : public IAITarget
 {
@@ -263,91 +256,19 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
-    long uiRefCount;
-};
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteSelf();
-    }
-};
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* p) : m_pObject(p)
-    {
-        if (p)
-            p->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-private:
-    T* m_pObject;
-};
 
 class TESFile;
-struct TESFileContainer { TESFile** pFiles; };
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
-class __declspec(align(16)) NiPoint3A : public NiPoint3
-{
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*> pSinksA;
-    BSTArray<BSTEventSink<Event>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 
@@ -357,12 +278,6 @@ namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class TESObjectCELL;
 class TESBoundObject;
-struct OBJ_REFR
-{
-    NiPoint3A Angle;                    // +00 guess
-    NiPoint3A Location;                 // +10 guess
-    TESBoundObject* pObjectReference;
-};
 
 class BGSPrimitive;
 class ExtraDataList {
@@ -400,7 +315,6 @@ public:
 };
 
 class Actor : public TESObjectREFR {};
-class HandleManager;
 template<class T, class Manager>
 class BSPointerHandleManagerInterface {
 public:
@@ -411,17 +325,8 @@ class AIWorldLocationContext {
 public:
     TESObjectREFR& rUser;
 };
-class IAIWorldLocationHandle {
-public:
-    virtual ~IAIWorldLocationHandle();
-    virtual const IAIWorldLocation* AllocateLocation(AIWorldLocationContext&) const = 0;
-};
 class IAITarget : public IAIWorldLocationHandle, public IPackageData {};
 struct BSStringPool { struct Entry; };
-template<class T>
-class BGSNamedPackageData : public T {
-    BSFixedString name; // name inferred
-};
 class ObjectListItem : public IAITarget {
 public:
     BSPointerHandle<TESObjectREFR> hRef;
@@ -511,7 +416,6 @@ struct MemoryContextGuard {
 };
 
 class AIWorldLocationContext;
-class TESObjectREFR;
 
 class ObjectListItem {
 public:
@@ -558,12 +462,6 @@ bool BGSPackageDataObjectList::IsRefAtLocation(
 namespace ns_BGSPackageDataObjectList_GetObjectA {
 class AITargetContext;
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    uint8_t unk08[0x18];
-};
 
 template <class T>
 class NiPointer {

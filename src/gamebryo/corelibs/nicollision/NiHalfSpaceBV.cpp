@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "shared/NiBoundingVolume.h"
 #include "shared/Point3.h"
+#include "NiPoint3.h"
 
 // @f4 0x141bee4c0
 namespace ns_NiHalfSpaceBV_CreateFromStream {
@@ -153,18 +154,6 @@ bool NiHalfSpaceBV_operator_ne(Object* object)
 
 // @f4 0x141beec50
 namespace ns_NiHalfSpaceBV_HalfSpaceHalfSpaceTestIntersect {
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-
-    float operator*(const NiPoint3& kPt) const { return x * kPt.x + y * kPt.y + z * kPt.z; }
-};
 
 class NiPlane
 {
@@ -461,12 +450,6 @@ public:
     float m_fConstant;
 };
 
-// src: RTTI
-class __declspec(novtable) NiBoundingVolume
-{
-public:
-    virtual ~NiBoundingVolume();
-};
 
 // src: PC_PDB_2019 0x141bf0550
 class NiHalfSpaceBV : public NiBoundingVolume
@@ -515,7 +498,6 @@ NiHalfSpaceBV::NiHalfSpaceBV(const NiPoint3& kPoint, const NiPoint3& kNormal)
 // @f4 0x141bf0680
 namespace ns_NiHalfSpaceBV_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);

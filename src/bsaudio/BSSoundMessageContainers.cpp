@@ -4,6 +4,8 @@
 #include "MemoryManager.h"
 #include <new>
 #include <intrin.h>
+#include "NiAVObject.h"
+#include "NiPointer.h"
 
 // @f4 0x141aee560
 namespace ns_SoundMessageList_dtor {
@@ -89,15 +91,7 @@ void SoundMessageList_AddHead(List* list, Node* node)
 
 // @f4 0x141aee600
 namespace ns_SoundMessageList_RemoveTail {
-class NiAVObject;
 
-template <class T> class NiPointer {
-public:
-    ~NiPointer();
-
-private:
-    T* ptr;
-};
 
 class BSSoundMessage {
 public:
@@ -281,15 +275,6 @@ protected:
     static void UpdateInitState(char* storage, unsigned int* state);
 };
 
-class NiAVObject;
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : object(nullptr) {}
-
-private:
-    T* object;
-};
 
 class BSSoundMessage {
 public:

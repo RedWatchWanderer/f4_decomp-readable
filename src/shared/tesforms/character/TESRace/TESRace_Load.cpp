@@ -8,6 +8,8 @@
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
 #include "TESForm.h"
+#include "shared/TESObjectWEAP.h"
+#include "SEX.h"
 
 // src: PC_PDB_2019 0x1405febe0, Shared/TESForms/Character/TESRace.cpp (names, layouts, local names).
 
@@ -21,10 +23,8 @@ class BGSMaterialType;
 class BGSSoundDescriptorForm;
 class BGSTextureSet;
 class TESNPC;
-class TESObjectWEAP;
 class TESQuest;
 class TESRace;
-enum SEX { SEX_MALE, SEX_FEMALE };
 struct RACE_DATA
 {
     unsigned char storage[0x20];

@@ -3,11 +3,13 @@
 #include "BSTArray.h"
 #include <new>
 #include "shared/BSISoundOutputModel.h"
+#include "TESObjectREFR.h"
+#include "shared/BSISoundCategory.h"
+#include "TESForm.h"
 
 // @f4 0x1404c2080
 namespace ns_BGSStandardSoundDef_DoResolve {
 class TESCondition;
-class TESObjectREFR;
 
 extern TESObjectREFR* pPlayer_2;
 
@@ -104,7 +106,6 @@ struct MonitorArray : BSTSmallArrayHeapAllocator<24>
     }
 };
 
-class BSISoundCategory;
 
 class BSISoundDescriptor
 {
@@ -137,11 +138,6 @@ public:
     bool IsTrue(TESObjectREFR* apActionRef, TESObjectREFR* apTargetRef) const;
 };
 
-struct TESForm
-{
-    virtual ~TESForm();
-    uint8_t unknown008[0x18];
-};
 
 struct BGSSoundOutput : TESForm, BSISoundOutputModel
 {

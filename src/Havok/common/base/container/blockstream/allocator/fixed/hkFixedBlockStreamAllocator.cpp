@@ -9,15 +9,11 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "shared/hkBlockStreamBase.h"
+#include "havok_base.h"
 
 // @f4 0x1419bf150
 namespace ns_hkFixedBlockStreamAllocator_blockFreeBatch {
-// src: PC_PDB_2019 (block type in the allocator declaration)
-class hkBlockStreamBase
-{
-public:
-    struct Block;
-};
 
 // src: reasoned from the native lock and the fixed allocator's member layout
 class __declspec(align(16)) hkCriticalSection
@@ -638,14 +634,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x1419bf7d0
 namespace ns_hkArrayBase_hkBlockStreamBase_Block_setSize {
-class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
 struct Elem {
     uint8_t unk00[8];
 };
@@ -674,10 +662,6 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 // @f4 0x1419bf860
 namespace ns_hkArray_hkBlockStreamBase_Block_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -687,13 +671,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[8];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {

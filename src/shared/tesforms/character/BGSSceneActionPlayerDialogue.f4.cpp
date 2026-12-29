@@ -10,6 +10,13 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include "shared/TESCondition.h"
+#include "BSHandleRefObject.h"
+#include "TESObjectREFR.h"
+#include "shared/HandleManager.h"
+#include "AIProcess.h"
+#include "BSFixedString.h"
+#include "NiAVObject.h"
+#include "shared/BGSSceneAction.h"
 
 // @f4 0x1402c4550
 namespace ns_BGSSceneActionPlayerDialogue_SendHasSpeechChallenge {
@@ -32,53 +39,10 @@ public:
     Handle kHandle;
 };
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class BGSScene;
 
-// src: PC_PDB_2019 (TESObjectREFR: its BSHandleRefObject at 0x20)
-class TESObjectREFR
-{
-public:
-    void IncRefCount() { kHandleRefObject.IncRefCount(); }
-    void DecRefCount() { kHandleRefObject.DecRefCount(); }
-
-    char cFormData[0x20];
-    BSHandleRefObject kHandleRefObject;   // 0x20
-};
 
 // src: PC_PDB_2019 (CHARISMA_CHALLENGE_DIFFICULTY)
 enum CHARISMA_CHALLENGE_DIFFICULTY
@@ -201,8 +165,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -250,7 +212,6 @@ public:
   unsigned char formType;
 };
 class ExtraDataList;
-class AIProcess;
 class Actor;
 class TESTopic;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -397,10 +358,8 @@ void BGSSceneActionPlayerDialogue::EndAction(BGSScene *apParentScene) {
 namespace ns_BGSSceneActionPlayerDialogue_UpdateAction {
 class BGSScene;
 class BGSSoundOutput;
-class BSFixedString;
 class ExtraSayToTopicInfo;
 class ModelLoader;
-class NiAVObject;
 class PlayerCamera;
 class TESTopic;
 class UI;
@@ -999,10 +958,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -1015,9 +970,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -1075,7 +1027,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 
 class BGSLoadFormBuffer;
 class BGSScenePhase;
-class BGSSceneAction;
 
 // A NiPointer that takes its object from a handle.  src: PC_PDB_2019 BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR,HandleManager> >
 template <class Interface>
@@ -1124,20 +1075,6 @@ public:
     bool bShouldNotRotateToTrack;
 };
 
-// One action of a scene.  src: PC_PDB_2019 BGSSceneAction
-class BGSSceneAction {
-public:
-    virtual ~BGSSceneAction();
-    virtual void InitLoadGame(BGSScene* apParentScene, BGSLoadFormBuffer* apBuffer);
-
-    uint32_t iActorID;
-    uint16_t iStartPhase;
-    uint16_t iEndPhase;
-    uint32_t iFlags;
-    bool bActive : 1;
-    bool bActionComplete : 1;
-    uint32_t iUniqueID : 30;
-};
 
 class TESTopic;
 class BGSKeyword;
@@ -1193,7 +1130,6 @@ namespace ns_BGSSceneActionPlayerDialogue_GetCurrentTopicInfo {
 class Actor;
 class BGSDialogueBranch;
 class BGSKeyword;
-class BGSSceneAction;
 class BGSSoundOutput;
 class HandleManager;
 class PlayerCharacter;
@@ -1492,18 +1428,6 @@ public:
 // which the game reads where the code calls QInstance().
 extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;   // BGSStoryTeller's pinstanceS (src: PDB 1.10.155)
 
-// src: PDB 1.10.155 (class, the destructor, members; the size, 0x20)
-class BGSSceneAction
-{
-public:
-    virtual ~BGSSceneAction();
-
-    unsigned int iActorID;          // 08
-    unsigned short iStartPhase;     // 0c
-    unsigned short iEndPhase;       // 0e
-    unsigned int iFlags;            // 10
-    uint8_t unknown014[0xc];
-};
 
 // BGSSceneActionConversationBase::pResponseUsesSubtypeFlagA (src: PDB 1.10.155), the subtype flag table: a static member
 // the shared map does not name, so it is read through its address inside the two accessors that read it.

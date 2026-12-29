@@ -4,21 +4,11 @@
 #include <intrin.h>
 #include "shared/HkReferencedObject.h"
 #include "shared/hkStringMapOperations.h"
+#include "havok_base.h"
 
 // @f4 0x14175b610
 namespace ns_hkSingletonInitNode_populate {
-struct hkSingletonInitNode
-{
-    const char* m_name;
-    void* m_createFunc;
-    hkSingletonInitNode* m_next;
-    void** m_value;
-};
 
-struct hkStringMapOperations
-{
-    uint8_t dummy;
-};
 
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(void*, hkStringMapOperations);
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(void*);
@@ -92,9 +82,6 @@ void hkSingletonInitNode_populate(hkSingletonInitNode* dstBase, const hkSingleto
 namespace ns_hkSingletonInitNode_depopulate {
 typedef uint64_t hkUlong;
 
-struct hkContainerHeapAllocator
-{
-};
 
 template <typename OPS, typename Allocator>
 class hkCachedHashMap
@@ -131,44 +118,7 @@ private:
     hkCachedHashMap<hkStringMapOperations, Allocator> m_map;
 };
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    // src: PC_PDB_2019 0x140026ed0
-    virtual void __first_virtual_table_function__();
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual const void* getClassType() const; // src: reasoned name
-
-    // src: PC_PDB_2019 0x1400273b0
-    void removeReference() const
-    {
-        if (uint16_t(m_memSizeAndRefCount >> 16) != 0)
-        {
-            uint32_t oldValue;
-            uint32_t newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (oldValue & 0xffff0000) | ((oldValue - 1) & 0xffff);
-            } while (static_cast<uint32_t>(_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount), long(newValue), long(oldValue))) != oldValue);
-            if ((newValue & 0xffff) == 0)
-            {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-protected:
-    // src: PC_PDB_2019 0x1414ba340
-    virtual void deleteThisReferencedObject() const;
-
-    mutable uint32_t m_memSizeAndRefCount;
-};
 
 struct hkSingletonInitNode
 {

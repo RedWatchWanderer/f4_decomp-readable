@@ -1,6 +1,7 @@
 // Functions of Havok/common/base/container/pointermap/hkMap in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x1416dc500
 namespace ns_hkMath_max2_int_int_hkMap {
@@ -54,56 +55,12 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {
@@ -136,56 +93,12 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {
@@ -212,48 +125,11 @@ void* hkMapBase_operator_new_hkMapOperations()
 namespace ns_hkMap_operator_delete_hkMapOperations {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(uintptr_t)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    uint32_t m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {
@@ -279,48 +155,11 @@ void hkMap_operator_delete_hkMapOperations(void* p, uint64_t __formal)
 namespace ns_hkMapBase_operator_delete_hkMapOperations {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(uintptr_t)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    uint32_t m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {
@@ -370,16 +209,7 @@ namespace ns_hkMapBase_clearAndDeallocate_uint64 {
 // src: Havok 2014.1.0 SDK, Common/Base/Container/PointerMap/hkMap.h and hkMap.cxx,
 // Common/Base/Memory/Allocator/hkMemoryAllocator.h
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template <typename KEY>
-struct hkMapOperations;
 
 template <typename KEY, typename VAL, typename OPS>
 class hkMapBase
@@ -463,14 +293,8 @@ void hkMap_findOrInsertKey_uint64(void* apArg1, void* apArg2, void* apArg3)
 // @f4 0x1416dc7f0
 namespace ns_hkMapBase_findOrInsertKey_uint64 {
 class Dummy;
-class hkMemoryAllocator;
 
-struct hkResult
-{
-    int m_enum;
-};
 
-template <typename K> struct hkMapOperations {};
 
 template <typename K, typename V, typename Ops>
 class hkMapBase
@@ -523,26 +347,8 @@ typedef int hkBool32;
 
 class Dummy;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
 
-    hkResultEnum m_enum;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
 namespace hkMath
 {
@@ -553,29 +359,6 @@ namespace hkMath
     }
 }
 
-template<typename KEY>
-struct hkMapOperations
-{
-    static hkUint32 hash(KEY key, hkUint32 mod)
-    {
-        return hkUint32(hkUlong(key) >> 4) * 2654435761U & mod;
-    }
-
-    static void invalidate(KEY& key)
-    {
-        key = KEY(-1);
-    }
-
-    static hkBool32 isValid(KEY key)
-    {
-        return key != KEY(-1);
-    }
-
-    static hkBool32 equal(KEY key0, KEY key1)
-    {
-        return key0 == key1;
-    }
-};
 
 template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
 class hkMapBase
@@ -633,7 +416,6 @@ template hkResult hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<
 
 // @f4 0x1416dc940
 namespace ns_hkMapBase_getMemSize {
-template <typename K> struct hkMapOperations {};
 
 // Open-addressed hash map storage: m_hashMod + 1 slots of key/value pairs.
 template <typename K, typename V, typename Ops>
@@ -709,24 +491,6 @@ typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
 typedef int hkBool32;
 
-template<typename KEY>
-struct hkMapOperations
-{
-    static hkUint32 hash(KEY key, hkUint32 mod)
-    {
-        return hkUint32(hkUlong(key) >> 4) * 2654435761U & mod;
-    }
-
-    static hkBool32 isValid(KEY key)
-    {
-        return key != KEY(-1);
-    }
-
-    static hkBool32 equal(KEY key0, KEY key1)
-    {
-        return key0 == key1;
-    }
-};
 
 template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
 class hkMapBase
@@ -807,26 +571,8 @@ typedef int hkBool32;
 
 class Dummy;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
 
-    hkResultEnum m_enum;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
 namespace hkMath
 {
@@ -837,29 +583,6 @@ namespace hkMath
     }
 }
 
-template<typename KEY>
-struct hkMapOperations
-{
-    static hkUint32 hash(KEY key, hkUint32 mod)
-    {
-        return hkUint32(hkUlong(key) >> 4) * 2654435761U & mod;
-    }
-
-    static void invalidate(KEY& key)
-    {
-        key = KEY(-1);
-    }
-
-    static hkBool32 isValid(KEY key)
-    {
-        return key != KEY(-1);
-    }
-
-    static hkBool32 equal(KEY key0, KEY key1)
-    {
-        return key0 == key1;
-    }
-};
 
 template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
 class hkMapBase
@@ -934,34 +657,9 @@ typedef int hkBool32;
 
 class Dummy;
 
-class hkBool
-{
-public:
-    hkBool(bool b) : m_bool(static_cast<char>(b)) {}
 
-    char m_bool;
-};
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
 namespace hkMath
 {
@@ -972,29 +670,6 @@ namespace hkMath
     }
 }
 
-template<typename KEY>
-struct hkMapOperations
-{
-    static hkUint32 hash(KEY key, hkUint32 mod)
-    {
-        return hkUint32(hkUlong(key) >> 4) * 2654435761U & mod;
-    }
-
-    static void invalidate(KEY& key)
-    {
-        key = KEY(-1);
-    }
-
-    static hkBool32 isValid(KEY key)
-    {
-        return key != KEY(-1);
-    }
-
-    static hkBool32 equal(KEY key0, KEY key1)
-    {
-        return key0 == key1;
-    }
-};
 
 template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
 class hkMapBase
@@ -1081,11 +756,6 @@ int* hkMapBase_remove_uint64_hkMapOperations(LookupTable* table, int* result, co
 
 // @f4 0x1416dcc10
 namespace ns_hkMapBase_remove_uint64_Dummy {
-template <class K> struct hkMapOperations {
-    static unsigned hash(K key, unsigned mod) { return unsigned((key >> 4) * 2654435761U) & mod; }
-    static void invalidate(K& key) { key = K(-1); }
-    static bool isValid(K key) { return key != K(-1); }
-};
 class Dummy;
 template <class KEY, class VAL, class OPS = hkMapOperations<KEY> >
 class hkMapBase {
@@ -1129,15 +799,8 @@ void hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __in
 namespace ns_hkMapBase_reserve_uint64 {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-struct hkResult
-{
-    int unknown000;
-};
 
-class hkMemoryAllocator;
 
-template <typename T>
-struct hkMapOperations;
 
 template <typename K, typename V, typename Ops>
 struct hkMapBase;
@@ -1175,26 +838,8 @@ typedef int hkBool32;
 
 class Dummy;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
 
-    hkResultEnum m_enum;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
 namespace hkMath
 {
@@ -1205,29 +850,6 @@ namespace hkMath
     }
 }
 
-template<typename KEY>
-struct hkMapOperations
-{
-    static hkUint32 hash(KEY key, hkUint32 mod)
-    {
-        return hkUint32(hkUlong(key) >> 4) * 2654435761U & mod;
-    }
-
-    static void invalidate(KEY& key)
-    {
-        key = KEY(-1);
-    }
-
-    static hkBool32 isValid(KEY key)
-    {
-        return key != KEY(-1);
-    }
-
-    static hkBool32 equal(KEY key0, KEY key1)
-    {
-        return key0 == key1;
-    }
-};
 
 template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
 class hkMapBase

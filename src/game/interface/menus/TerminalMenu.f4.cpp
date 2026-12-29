@@ -18,6 +18,11 @@
 #include "ActorValueOwner.h"
 #include "BSFixedString.h"
 #include "shared/BSIntToType.h"
+#include "shared/SWFToCodeFunctionHandler.h"
+#include "shared/BSInputEventUser.h"
+#include "BSScaleformExternalTexture.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x140bc6dd0
 namespace ns_TerminalMenu_ctor {
@@ -173,23 +178,7 @@ extern Scaleform::Ptr<Scaleform::GFx::Movie> TerminalMenuUtils_pHolotapeMovie;
 extern __declspec(thread) uint32_t etMemContextS;
 extern const char BSTScatterTableKernel_deadbeef_4[];
 
-class SWFToCodeFunctionHandler
-{
-public:
-    virtual ~SWFToCodeFunctionHandler();
-    virtual void RegisterFunctions();
 
-    char pad08[0x10 - 0x08];
-};
-
-class BSInputEventUser
-{
-public:
-    virtual ~BSInputEventUser();
-    virtual bool ShouldHandleEvent(const void* event);
-
-    bool inputEventHandlingEnabled;  // 08
-};
 
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser
 {
@@ -223,14 +212,6 @@ public:
     static BSScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 };
 
-class BSScaleformExternalTexture
-{
-public:
-    BSScaleformExternalTexture();
-    ~BSScaleformExternalTexture();
-
-    char pad00[0x18];
-};
 
 class BSIntrusiveRefCounted
 {
@@ -629,13 +610,6 @@ protected:
 };
 
 
-// src: PDB 1.10.155 (struct template BSAutoLockReadLockPolicy: Lock and Unlock)
-template <class TLock>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(TLock& arLock) { arLock.LockForRead(); }
-    static void Unlock(TLock& arLock) { arLock.UnlockRead(); }
-};
 
 // src: PDB 1.10.155 (class template BSTSmartPointer: the member, operator-> and operator!=)
 template <class T, template <class> class TRefCountPolicy>
@@ -1074,17 +1048,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored, TTab
 {
 };
 
-// src: PC_PDB_2019 0x142114620 (GetTextureName); src: PDB 1.10.155 (members)
-class BSScaleformExternalTexture
-{
-public:
-    const char* GetTextureName() const;
-
-private:
-    NiPointer<NiTexture> spGamebryoTexture;
-    unsigned int uiRenderTarget;
-    BSFixedString TexturePath;
-};
 
 // src: PC_PDB_2019 0x141ac8040 (Play); src: PDB 1.10.155 (members; Stop under its placeholder: the shared map has no name for it)
 class BSSoundHandle
@@ -1110,14 +1073,6 @@ public:
     unsigned char unknown008[0x8];
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x10)
-class BSInputEventUser
-{
-public:
-    virtual ~BSInputEventUser();
-
-    unsigned char unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (bases; the size, 0x70)
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser
@@ -1409,20 +1364,6 @@ template <> inline ExtraTextDisplayData* ExtraDataList::GetByType<ExtraTextDispl
     return static_cast<ExtraTextDisplayData*>(GetTextDisplayDataExtraData(this));
 }
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (!(_InterlockedDecrement(&refCount) & 0x3ff))
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 class TESObjectREFR {
 public:
@@ -1462,7 +1403,6 @@ public:
 };
 
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
-class HandleManager;
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
@@ -1547,9 +1487,6 @@ public:
     bool PauseHolotape(BGSNote* tape);
 };
 
-class BSFixedString {
-    const char* data;
-};
 
 class TerminalImage {
 public:

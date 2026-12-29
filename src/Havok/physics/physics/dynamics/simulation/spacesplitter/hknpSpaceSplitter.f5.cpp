@@ -2,28 +2,11 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141777e60
 namespace ns_hknpDynamicSpaceSplitter_calcInitialCellPositionsImpl {
-struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {};
-struct hknpMotionId : hkHandle<unsigned int, 0x7fffffff, struct hknpMotionIdDiscriminant> {};
-struct hknpMotionPropertiesId
-    : hkHandle<unsigned short, 65535, struct hknpMotionPropertiesIdBaseDiscriminant> {};
 typedef hkHandle<unsigned, 0x7fffffff, struct hknpSolverIdDiscriminant> hknpSolverId;
-class hknpMotion {
-public:
-  hkVector4f m_centerOfMassAndMassFactor;
-  hkQuaternionf m_orientation;
-  hkHalf m_inverseInertia[4];
-  hknpBodyId m_firstAttachedBodyId;
-  hknpSolverId m_solverId;
-  hkHalf m_linearVelocityCage[3], m_integrationFactor;
-  hknpMotionPropertiesId m_motionPropertiesId;
-  hkHalf m_maxLinearAccelerationDistancePerStep, m_maxRotationToPreventTunneling;
-  unsigned char m_cellIndex, m_spaceSplitterWeight;
-  hkVector4f m_linearVelocity, m_angularVelocity, m_previousStepLinearVelocity,
-      m_previousStepAngularVelocity;
-};
 class hknpSpaceSplitter : public hkBaseObject {
 public:
   struct Link {

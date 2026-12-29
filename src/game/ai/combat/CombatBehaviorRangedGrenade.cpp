@@ -40,6 +40,26 @@
 #include "shared/TableEntry.h"
 #include "shared/ThreadStateOwner.h"
 #include "shared/VtableObject.h"
+#include "shared/CombatBehaviorContextBase.h"
+#include "shared/CombatBehaviorStaticBlackboardBase.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/CombatBehaviorStack.h"
+#include "shared/SourceStruct.h"
+#include "shared/TESObjectWEAP.h"
+#include "shared/CombatBlackboardKey.h"
+#include "NiPointer.h"
+#include "shared/BGSObjectInstanceT.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/CombatBehaviorContext.h"
+#include "shared/CombatBehaviorEventSink.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "MemoryManager.h"
+#include "shared/FixedString.h"
+#include "TESObjectREFR.h"
+#include "BSPointerHandle.h"
+#include "AITimeStamp.h"
+#include "BSHandleRefObject.h"
+#include "shared/CombatPtr.h"
 
 // @f4 0x140886e20
 namespace ns_CombatBehaviorRangedGrenade_lambda_3763db3e_ctor {
@@ -184,9 +204,7 @@ Object* CombatBehaviorContextGrenade_ctor_CombatBehaviorRangedGrenade(Object* ap
 
 // @f4 0x1408874f0
 namespace ns_CombatBehaviorContextGrenade_CheckShouldThrow {
-class Actor;
 class CombatProjectileAimController;
-class TESObjectWEAP;
 extern float AITimer_fTimer;
 
 // src: reasoned layouts for the members accessed by the grenade behavior.
@@ -198,8 +216,6 @@ private:
     float fTime;
 };
 
-template <class T>
-class CombatBlackboardKey;
 
 class CombatBlackboard {
 public:
@@ -320,28 +336,12 @@ extern SettingT<GameSettingCollection> fCombatRangedGrenadeThrowDelay;
 extern SettingT<GameSettingCollection> fCombatRangedGrenadeThrowGroupDelay;
 extern SettingT<GameSettingCollection> fCombatRangedGrenadeThrowUnreachableDelay;
 
-template <class T>
-class NiPointer {
-    T* ptr;
-};
 
-template <class T>
-class BGSObjectInstanceT {
-    T* object;
-    void* instanceData;
-};
 
-struct BGSEquipIndex {
-    uint32_t index;
-};
 
-template <class T>
-class CombatBehaviorContext {};
 
 class CombatSuppressiveFireRequest;
 
-template <class Context, class Event>
-class CombatBehaviorEventSink {};
 
 // src: PC_PDB_2019 0x1408874f0
 class CombatBehaviorContextGrenade
@@ -468,12 +468,6 @@ class CombatTacticalUtilities {
 public:
   static bool IsSuppressing(Actor *apActor);
 };
-class TESObjectWEAP;
-template <class T> class BGSObjectInstanceT {
-public:
-  void *pObject;
-  void *spInstanceData;
-};
 extern bool Actor_ShouldUseAmmo(Actor *self, const BGSObjectInstanceT<TESObjectWEAP> &arWeapon);
 extern float CombatAIFormulas_Interpolate_2(float afValue, float afInputRangeMin, float afInputRangeMax,
                            float afOutputRangeMin, float afOutputRangeMax);
@@ -576,7 +570,6 @@ public:
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 };
 
-class BGSSaveGameBuffer;
 
 
 // A counted reference.  src: PC_PDB_2019 NiPointer
@@ -643,11 +636,6 @@ template <class T>
 class BGSObjectInstanceT : public BGSObjectInstance {
 };
 
-// An equip slot index.  src: PC_PDB_2019 BGSEquipIndex
-class BGSEquipIndex {
-public:
-    uint32_t uiIndex;
-};
 
 // A time on the combat AI clock.  src: PC_PDB_2019 AITimeStamp
 class AITimeStamp {
@@ -660,14 +648,7 @@ public:
 // Reads a four-byte value from a save game.  src: f4decomp_symbols.json (LoadFourByteField)
 void LoadFourByteField(uint32_t& arValue, BGSLoadGameBuffer* apLoadGameBuffer);
 
-// src: PC_PDB_2019 (CombatBehaviorContextBase)
-class CombatBehaviorContextBase {
-};
 
-// The static blackboard data of a behavior context.  src: PC_PDB_2019 CombatBehaviorStaticBlackboardBase
-template <class Context, class Base>
-class CombatBehaviorStaticBlackboardBase : public Base {
-};
 
 // A blackboard of static members.  src: PC_PDB_2019 CombatStaticBlackboard
 template <class Base>
@@ -689,10 +670,6 @@ class CombatBehaviorContext : public CombatBehaviorStaticBlackboard<Context, Com
 // src: PC_PDB_2019 (CombatSuppressiveFireRequest)
 class CombatSuppressiveFireRequest;
 
-// The event-sink base of a behavior.  src: PC_PDB_2019 CombatBehaviorEventSink
-template <class Behavior, class Event>
-class CombatBehaviorEventSink {
-};
 
 // The context of the grenade behaviors.  src: PC_PDB_2019 CombatBehaviorContextGrenade
 class CombatBehaviorContextGrenade : public CombatBehaviorContext<CombatBehaviorContextGrenade>, public CombatBehaviorEventSink<CombatBehaviorContextGrenade, CombatSuppressiveFireRequest> {
@@ -720,11 +697,6 @@ void CombatBehaviorContextGrenade::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
 // @f4 0x140887e30
 namespace ns_CombatBehaviorGrenadeThrow_Update {
-// The weapon slot an attack state belongs to.  // src: PDB 1.10.155
-struct BGSEquipIndex
-{
-    unsigned int uiIndex;
-};
 
 // src: PDB 1.10.155
 enum ATTACK_STATE_ENUM
@@ -766,13 +738,6 @@ struct CombatHandlePtr
     unsigned int handleBits;
 };
 
-// src: PDB 1.10.155
-struct CombatBehaviorStack
-{
-    unsigned char* pBuffer;     // 0x00
-    unsigned int uiBufferSize;  // 0x08
-    unsigned int uiSize;        // 0x0c
-};
 
 // The small-array allocator of the stack frame array.  // src: PDB 1.10.155
 struct BSTSmallArrayHeapAllocatorCore
@@ -938,8 +903,6 @@ void CombatBehaviorGrenadeThrow::Update()
 // @f4 0x140888760
 namespace ns_CombatBehaviorTreeGrenade_Initialize {
 struct BehaviorTree;
-struct MemoryManager;
-struct FixedString { const char* text; };
 struct TreeNode {
     const void* dispatch;
     FixedString name;
@@ -995,7 +958,6 @@ extern const char CombatBehaviorTreeNodeObject_vftable_CombatBehaviorFallbackSel
 extern const char CombatBehaviorTreeNodeObject_CombatBehaviorRepeat_vftable;
 extern const char CombatBehaviorTreeCreateContextNode1_vftable_CombatBehaviorContextGrenade;
 
-class Actor;
 struct BehaviorContext { virtual ~BehaviorContext(); };
 struct GrenadeState { virtual ~GrenadeState(); };
 struct GrenadeContext : BehaviorContext, GrenadeState { float CombatBehaviorContextGrenade_CalcThrowChance() const; };
@@ -1164,7 +1126,6 @@ struct NiPoint3A {
     float z;
 };
 
-class TESObjectREFR;
 
 template <class T>
 struct BSUntypedPointerHandle {
@@ -1174,10 +1135,6 @@ struct BSUntypedPointerHandle {
     uint32_t handle;
 };
 
-template <class T, class H>
-struct BSPointerHandle {
-    H handle;
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<TESObjectREFR> > REFRHandle;
 
@@ -1747,7 +1704,6 @@ unsigned int BSTArray_Add_CombatController(Object* apThis, float afArg1, unsigne
 
 // @f4 0x140889560
 namespace ns_BSTArray_Add_NiPointer_NiPoint3 {
-class Actor;
 
 class NiPoint3 {
 public:
@@ -1758,11 +1714,6 @@ public:
     NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* object;
-};
 
 template <class A, class B>
 struct BSTTuple {
@@ -3300,12 +3251,6 @@ class CombatBlackboardKey : public CombatBlackboardMemberBase
 {
 };
 
-// src: PC_PDB_2019
-class AITimeStamp
-{
-public:
-    float fTimeStamp;           // 00
-};
 
 typedef BSTScatterTableTraits<const CombatBlackboardMemberBase*, uint32_t, BSTScatterTableDefaultKVStorage,
                               BSTScatterTableDefaultHashPolicy<const CombatBlackboardMemberBase*>,
@@ -3957,40 +3902,8 @@ CombatBehaviorTreeGrenade* ConstructCombatBehaviorTreeGrenade(CombatBehaviorTree
 
 // @f4 0x14088b390
 namespace ns_BSTArray_BSTTuple_NiPointer_Actor_NiPoint3_BSScrapArrayAllocator_dtor {
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
 
-    long uiRefCount;  // 08
-};
-
-class Actor : public TESForm, public BSHandleRefObject
-{
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : pObject(0) {}
-    ~NiPointer()
-    {
-        if (pObject) {
-            pObject->DecRefCount();
-        }
-    }
-
-    T* pObject;  // 00
-};
 
 // A two-member value type, as the array stores it.
 // src: PC_PDB_2019 0x14088b390
@@ -4001,16 +3914,6 @@ struct BSTTuple
     Second second;  // sizeof(First)
 };
 
-// The scrap heap block a BSTArray's elements come from.  src: RTTI
-class BSScrapArrayAllocator
-{
-public:
-    void Deallocate();
-
-    void* pScrapHeap;   // 00
-    void* data;         // 08
-    uint32_t capacity;  // 10
-};
 
 // The base's out-of-line destructor (not declared in BSTArray.h yet).
 void BSTArrayBase_dtor(BSTArrayBase* apArray);
@@ -4329,11 +4232,6 @@ struct WeaponInstanceData
     long BSIntrusiveRefCounted; // +8  // src: PDB 1.10.155
 };
 
-struct CombatPtr
-{
-    void* ptr;
-    void* extension;
-};
 
 struct CombatBehaviorThread
 {
@@ -5083,40 +4981,8 @@ void* BSTScatterTableHeapAllocator_Allocate_CombatBlackboardMemberBase_BSTScatte
 
 // @f4 0x14088c460
 namespace ns_BSTArray_BSTTuple_NiPointer_Actor_NiPoint3_BSScrapArrayAllocator_Clear {
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
 
-    long uiRefCount;  // 08
-};
-
-class Actor : public TESForm, public BSHandleRefObject
-{
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : pObject(0) {}
-    ~NiPointer()
-    {
-        if (pObject) {
-            pObject->DecRefCount();
-        }
-    }
-
-    T* pObject;  // 00
-};
 
 // A two-member value type, as the array stores it.
 // src: RTTI
@@ -5127,16 +4993,6 @@ struct BSTTuple
     Second second;  // sizeof(First)
 };
 
-// The scrap heap block a BSTArray's elements come from.  src: RTTI
-class BSScrapArrayAllocator
-{
-public:
-    void Deallocate();
-
-    void* pScrapHeap;   // 00
-    void* data;         // 08
-    uint32_t capacity;  // 10
-};
 
 // The engine's dynamic array.  src: RTTI
 template <class T, class Allocator>
@@ -5488,8 +5344,6 @@ class CombatInventoryItem;
 class CombatBehaviorThread;
 class CombatBehaviorTreeNode;
 
-template <class T>
-class NiPointer;
 
 template <class T, class Func>
 class CombatBehaviorMemberFunc;
@@ -5976,8 +5830,6 @@ void DataReference::CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorC
 
 // @f4 0x14088cab0
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextGrenade_Exit {
-class CombatBehaviorContextBase;
-template <class T, class Base> class CombatBehaviorStaticBlackboardBase;
 template <class T> class CombatStaticBlackboardMemberArray;
 
 class CombatBehaviorContextGrenade
@@ -5994,12 +5846,6 @@ public:
     uint32_t uiSize;            // 0x18
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 class CombatBehaviorStack
 {
@@ -6073,11 +5919,6 @@ class CombatBehaviorGrenadeFlushTarget;
 class CombatInventoryItem;
 extern void CombatProjectileAimController_StopFiring(CombatInventoryItem*);
 
-struct CombatBehaviorStack {
-    unsigned char* pBuffer;
-    unsigned uiBufferSize;
-    unsigned uiSize;
-};
 
 struct BehaviorFrame {
     const void* node;
@@ -6151,11 +5992,6 @@ class CombatBehaviorGrenadeThrow;
 class CombatInventoryItem;
 extern void CombatProjectileAimController_StopFiring(CombatInventoryItem*);
 
-struct CombatBehaviorStack {
-    unsigned char* pBuffer;
-    unsigned uiBufferSize;
-    unsigned uiSize;
-};
 
 struct BehaviorFrame {
     const void* node;
@@ -6229,11 +6065,6 @@ class CombatBehaviorGrenadeThrowAtGroup;
 class CombatInventoryItem;
 extern void CombatProjectileAimController_StopFiring(CombatInventoryItem*);
 
-struct CombatBehaviorStack {
-    unsigned char* pBuffer;
-    unsigned uiBufferSize;
-    unsigned uiSize;
-};
 
 struct BehaviorFrame {
     const void* node;
@@ -6774,14 +6605,6 @@ uint32_t BSTScatterTableDefaultHashPolicy_CombatBlackboardMemberBase_Hash(void* 
 
 // @f4 0x14088d4c0
 namespace ns_BSTArray_InitialReserve_Actor_NiPoint3 {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -7360,7 +7183,6 @@ SingletonArray* GetSingletonArray()
 
 // @f4 0x14088d9d0
 namespace ns_BSTSingletonImplicit_CombatBlackboardManager_QInstance {
-class CombatBlackboardMemberBase;
 class CombatBlackboardFlag;
 
 // The game's hash map: its allocator block, then the indexed table (counts, the end of the entry chain, the entries).
@@ -7962,10 +7784,6 @@ void CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorGrenadeThrowAtGroup
 
 // @f4 0x14088e290
 namespace ns_BSTArray_BSTTuple_NiPointer_Actor_NiPoint3_BSScrapArrayAllocator_begin {
-struct SourceStruct
-{
-    uint8_t unk00[24];
-};
 
 extern "C" uint64_t* BSTArray_BSTTuple_NiPointer_Actor_NiPoint3_BSScrapArrayAllocator_begin(SourceStruct* self, uint64_t* dest)
 {

@@ -5,6 +5,8 @@
 #include "BSTArray.h"
 #include <memory>
 #include <new>
+#include "BSFixedString.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x14204cb90
 namespace ns_UIMessageQueue_AddMessage {
@@ -31,7 +33,6 @@ public:
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-class BSFixedString;
 enum UI_MESSAGE_TYPE {};
 
 class UIMessage {
@@ -260,12 +261,6 @@ public:
     virtual ~UIMessage();
 };
 
-// The empty singleton base of UIMessageQueue.  src: PC_PDB_2019 UIMessageQueue (base)
-template <class T, class Storage>
-struct BSTSingletonSDM {
-    uint8_t unk00;
-};
-struct BSTSingletonSDMOpStaticBuffer;
 
 // The queue of messages waiting for the menus.  src: PC_PDB_2019 UIMessageQueue
 class UIMessageQueue : public BSTSingletonSDM<UIMessageQueue, BSTSingletonSDMOpStaticBuffer> {

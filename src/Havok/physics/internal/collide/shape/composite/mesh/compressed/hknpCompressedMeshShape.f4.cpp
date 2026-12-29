@@ -12,6 +12,16 @@
 #include "shared/hkTypeIsClass.h"
 #include "shared/hkTypeIsPod.h"
 #include "shared/hknpCompressedMeshShapeTreeDataRunData.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpBodyIdDiscriminant.h"
+#include "shared/hknpMaterialIdDiscriminant.h"
+#include "shared/hknpQueryFilterData.h"
+#include "shared/hknpShapeKeyPath.h"
+#include "shared/hknpShapeQueryInfo.h"
+#include "shared/hknpCollisionQueryContext.h"
+#include "shared/hknpSparseCompactMap.h"
+#include "shared/hkBitFieldStorage.h"
+#include "shared/hknpConstraintIdDiscriminant.h"
 
 // @f4 0x14157ca90
 namespace ns_hknpCompressedMeshShape_queryAabbImpl_hknpCollisionQueryCollector {
@@ -45,7 +55,6 @@ struct hknpAabbQuery {
   char m_filter[32];
   hkAabb m_aabb;
 };
-struct hknpQueryFilterData;
 class hknpCollisionQueryCollector;
 struct hknpShapeQueryInfo {
   char m_shapeInfo[40];
@@ -190,19 +199,9 @@ namespace ns_hknpCompressedMeshShape_castShapeImpl {
 
 struct hknpShapeTagCodec;
 struct hknpShapeKeyMask;
-struct hknpQueryFilterData;
 struct hknpCollisionQueryContext {
   void *m_dispatcher;
   hknpShapeTagCodec *m_shapeTagCodec;
-};
-class hknpShape : public hkReferencedObject {
-public:
-  unsigned short m_flags;
-  unsigned char m_numShapeKeyBits, m_dispatchType;
-  float m_convexRadius;
-  virtual int getType() const;
-  virtual int calcSize() const;
-  virtual void calcAabb(const hkTransformf &, hkAabb &) const;
 };
 struct hknpShapeCastQuery {
   char m_collisionQuery[32];
@@ -487,25 +486,7 @@ namespace ns_hknpCompressedMeshShape_buildInternalData {
 
 extern float real_7f7fffee;
 
-class hknpShape : public hkReferencedObject
-{
-public:
-    __declspec(align(16)) hkUint16 m_flags;
-    hkUint8 m_numShapeKeyBits;
-    hkUint8 m_dispatchType;
-    hkReal m_convexRadius;
-    hkUint64 m_userData;
-    class hkRefCountedProperties* m_properties;
-};
 
-template <class T>
-struct hknpSparseCompactMap
-{
-    hkUint32 m_secondaryKeyMask;
-    hkUint32 m_sencondaryKeyBits;
-    hkArray<hkUint16> m_primaryKeyToIndex;
-    hkArray<T> m_valueAndSecondaryKeys;
-};
 
 class hknpCompositeShape : public hknpShape
 {
@@ -750,12 +731,6 @@ struct hkcdStaticMeshTreeCommonConfig
 {
 };
 
-template <typename Storage>
-struct hkBitFieldStorage
-{
-    Storage m_words;
-    int m_numBits;
-};
 
 template <typename Storage>
 class hkBitFieldBase
@@ -1326,19 +1301,9 @@ namespace ns_hknpCompressedMeshShapeUtil_getClosestPointsToCompressedMesh {
 
 struct hknpShapeTagCodec;
 struct hknpShapeKeyMask;
-struct hknpQueryFilterData;
 struct hknpCollisionQueryContext {
   void *m_dispatcher;
   hknpShapeTagCodec *m_shapeTagCodec;
-};
-class hknpShape : public hkReferencedObject {
-public:
-  unsigned short m_flags;
-  unsigned char m_numShapeKeyBits, m_dispatchType;
-  float m_convexRadius;
-  virtual int getType() const;
-  virtual int calcSize() const;
-  virtual void calcAabb(const hkTransformf &, hkAabb &) const;
 };
 struct hknpClosestPointsQuery {
   char m_collisionQuery[32];
@@ -2143,8 +2108,6 @@ struct hknpCompressedMeshShapeTree : hkcdStaticMeshTree<hkcdStaticMeshTreeCommon
 {
 };
 
-struct hknpBody;
-struct hknpShape;
 struct hknpShapeKeyMask;
 
 // src: PDB 1.10.155
@@ -2163,11 +2126,9 @@ struct hknpShapeQueryInfo
 	hkVector4f m_shapeScaleOffset;
 };
 
-struct hknpCollisionQueryContext;
 struct hknpClosestPointsQuery;
 struct hknpCompressedMeshShape;
 struct hknpShapeTagCodec;
-struct hknpQueryFilterData;
 
 namespace hknpCompressedMeshShapeInternals
 {
@@ -3798,43 +3759,6 @@ public:
     virtual void bufFree(void* p, int elemSize);
 };
 
-class hkLifoAllocator : public hkMemoryAllocator {
-public:
-    void* m_impl;
-    int m_slabSize;
-    void* m_cur;
-    void* m_end;
-    void* m_firstNonLifoEnd;
-
-protected:
-    void* allocateFromNewSlab(int numBytes);
-    void slowBlockFree(void* p, int numBytesAligned);
-
-public:
-    __forceinline void* fastBlockAlloc(int numBytesIn)
-    {
-        int numBytes = (numBytesIn + 15) & ~15;
-        void* cur = m_cur;
-        void* next = static_cast<char*>(cur) + numBytes;
-        if (numBytes <= m_slabSize && next <= m_end) {
-            m_cur = next;
-            return cur;
-        }
-        return allocateFromNewSlab(numBytes);
-    }
-
-    __forceinline void fastBlockFree(void* p, int numBytesIn)
-    {
-        int numBytes = (numBytesIn + 15) & ~15;
-        if (numBytesIn <= m_slabSize &&
-            static_cast<char*>(p) + numBytes == static_cast<char*>(m_cur) &&
-            m_firstNonLifoEnd != p) {
-            m_cur = p;
-        } else {
-            slowBlockFree(p, numBytes);
-        }
-    }
-};
 
 struct hkContainerHeapAllocator {
     struct Allocator : public hkMemoryAllocator {};
@@ -3848,18 +3772,6 @@ __forceinline hkMemoryAllocator& hkContainerHeapAllocator::get() const
     return hkContainerHeapAllocator_s_alloc;
 }
 
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    __forceinline hkArrayBase()
-        : m_data(nullptr), m_size(0), m_capacityAndFlags(static_cast<int>(0x80000000u))
-    {
-    }
-};
 
 template <typename T, typename Allocator = hkContainerHeapAllocator>
 class hkArray : public hkArrayBase<T> {
@@ -3904,39 +3816,8 @@ public:
     }
 };
 
-class hkVector4f {
-public:
-    __m128 m_quad;
 
-    __forceinline void operator=(const hkVector4f& o) { m_quad = o.m_quad; }
-};
 
-class hkSimdFloat32 {
-public:
-    __m128 m_real;
-
-    __forceinline void operator=(const hkSimdFloat32& o) { m_real = o.m_real; }
-};
-
-class hkAabb {
-public:
-    hkVector4f m_min;
-    hkVector4f m_max;
-
-    __forceinline void operator=(const hkAabb& other)
-    {
-        m_min.m_quad = other.m_min.m_quad;
-        m_max.m_quad = other.m_max.m_quad;
-    }
-    __forceinline void getCenter(hkVector4f& c) const
-    {
-        c.m_quad = _mm_mul_ps(_mm_add_ps(m_min.m_quad, m_max.m_quad), g_vectorfConstants_18_m128_f32_0);
-    }
-    __forceinline void getHalfExtents(hkVector4f& he) const
-    {
-        he.m_quad = _mm_mul_ps(_mm_sub_ps(m_max.m_quad, m_min.m_quad), g_vectorfConstants_18_m128_f32_0);
-    }
-};
 
 namespace hkcdTreeQueriesStacks {
     template <int N, typename T>
@@ -4623,21 +4504,12 @@ struct hknpCollisionQueryType
 	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
-struct hknpCollisionDispatchType
-{
-	enum Enum { NONE, CONVEX, COMPOSITE, DISTANCE_FIELD, USER };
-};
 
-struct hknpShapeType
-{
-	enum Enum { CONVEX };
-};
 
 struct hknpMaterialIdBaseDiscriminant;
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdBaseDiscriminant> hknpMaterialId;
 typedef hkUint32 hknpShapeKey;
 
-class hknpBody;
 class hknpShape;
 class hknpCollisionQueryDispatcherBase;
 class hknpTriangleShape;
@@ -6065,21 +5937,12 @@ struct hknpCollisionQueryType
 	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
-struct hknpCollisionDispatchType
-{
-	enum Enum { NONE, CONVEX, COMPOSITE, DISTANCE_FIELD, USER };
-};
 
-struct hknpShapeType
-{
-	enum Enum { CONVEX };
-};
 
 struct hknpMaterialIdBaseDiscriminant;
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdBaseDiscriminant> hknpMaterialId;
 typedef hkUint32 hknpShapeKey;
 
-class hknpBody;
 class hknpShape;
 class hknpCollisionQueryDispatcherBase;
 class hknpTriangleShape;
@@ -6470,13 +6333,6 @@ public:
 	}
 };
 
-template <typename ArrayType>
-class hkBitFieldStorage
-{
-public:
-	ArrayType m_words;
-	int m_numBits;
-};
 
 template <typename Storage>
 class hkBitFieldBase
@@ -7060,74 +6916,8 @@ public:
 };
 // hkContainerHeapAllocator::s_alloc  // src: reasoned (the allocator hkArray grows through)
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-// The allocator Havok containers use.  src: modding community (Buffout 4 PDB)
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-// The result of a Havok operation.  src: modding community (Buffout 4 PDB)
-enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
-struct hkResult {
-    hkResult(hkResultEnum b) : m_enum(b) {}
-    hkResultEnum m_enum;
-};
-// Havok's untyped array helpers.  src: modding community (Buffout 4 PDB)
-struct hkArrayUtil {
-    // src: PC_PDB_2019 (bound name)
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-    // src: PC_PDB_2019 (bound name)
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
-// Havok's stack-like allocator for short-lived blocks.  src: modding community (Buffout 4 PDB)
-class hkLifoAllocator : public hkMemoryAllocator {
-protected:
-    // src: PC_PDB_2019 (bound name)
-    void* allocateFromNewSlab(int nbytes);
-    // src: PC_PDB_2019 (bound name)
-    void slowBlockFree(void* p, int nbytes);
-public:
-
-    // Takes the next block of the current slab when it fits.  src: modding community (Havok headers)
-    HK_FORCE_INLINE void* fastBlockAlloc(int numBytesIn)
-    {
-        const int numBytes = (numBytesIn + 15) & ~15;
-        void* ret = m_cur;
-        void* nextPtr = static_cast<char*>(ret) + numBytes;
-        if (numBytes <= m_slabSize && nextPtr <= m_end) {
-            m_cur = nextPtr;
-            return ret;
-        }
-        return allocateFromNewSlab(numBytes);
-    }
-    // Gives back the top block of the current slab by moving the top back.  src: modding community (Havok headers)
-    HK_FORCE_INLINE void fastBlockFree(void* p, int numBytesIn)
-    {
-        const int numBytes = (numBytesIn + 15) & ~15;
-        if (numBytesIn <= m_slabSize && static_cast<char*>(p) + numBytes == m_cur && m_firstNonLifoEnd != p) {
-            m_cur = p;
-        } else {
-            slowBlockFree(p, numBytes);
-        }
-    }
-
-    void* m_impl;               // +08
-    int m_slabSize;             // +10
-    void* m_cur;                // +18
-    void* m_end;                // +20
-    void* m_firstNonLifoEnd;    // +28
-};
 // The thread-local slot of the thread's memory router.  src: reasoned
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-// The allocators of one thread.  src: modding community (Buffout 4 PDB)
-class hkMemoryRouter {
-public:
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-    hkLifoAllocator& stack() { return m_stack; }
-    hkMemoryAllocator& heap() { return *m_heap; }
-    hkLifoAllocator m_stack;    // +00
-    // The temp and solver allocators before the heap.  src: reasoned
-    unsigned char pad30[0x28];
-    hkMemoryAllocator* m_heap;  // +58
-};
 // Stack blocks for n elements, in 128-byte steps.  src: modding community (Havok headers)
 template <class T>
 HK_FORCE_INLINE T* hkAllocateStack(int n)
@@ -7140,116 +6930,8 @@ HK_FORCE_INLINE void hkDeallocateStack(T* p, int n)
     hkMemoryRouter::getInstance().stack().fastBlockFree(p, (n * (int)sizeof(T) + 127) & ~127);
 }
 
-// The root of Havok's classes with virtual functions.  src: modding community (Buffout 4 PDB)
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
 
-// The base of Havok's reference-counted objects.  src: modding community (Buffout 4 PDB)
-class hkReferencedObject : public hkBaseObject {
-public:
-    // Slot order: src: reasoned (deleteThisReferencedObject is slot 3)
-    virtual ~hkReferencedObject() {}
-    virtual void* getClassType();
-    virtual void* __first_virtual_table_function__();
-    virtual void deleteThisReferencedObject() const;
 
-    // A new object holds one reference and has no size of its own until the heap gives one.  src: reasoned
-    HK_FORCE_INLINE hkReferencedObject() : m_memSizeAndRefCount(0xffff0001) {}
-
-    // Adds one reference (the count is the low 16 bits; objects with no size are static and never counted).
-    // src: reasoned
-    HK_FORCE_INLINE void addReference() const
-    {
-        if (m_memSize != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(const_cast<long*>(&m_memSizeAndRefCount), newValue, oldValue) != oldValue);
-        }
-    }
-
-    // Drops one reference (the count is the low 16 bits; objects with no size are static and never counted).
-    // src: reasoned
-    HK_FORCE_INLINE void removeReference() const
-    {
-        if (m_memSize != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(const_cast<long*>(&m_memSizeAndRefCount), newValue, oldValue) != oldValue);
-            if ((newValue & 0xFFFF) == 0) {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    union {
-        long m_memSizeAndRefCount;
-        struct {
-            unsigned short m_referenceCount;
-            unsigned short m_memSize;
-        };
-    };
-};
-
-// A counted reference to a Havok object.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkRefPtr {
-public:
-    hkRefPtr() : m_pntr(0) {}
-    HK_FORCE_INLINE hkRefPtr(T* e)
-    {
-        if (e)
-            e->addReference();
-        m_pntr = e;
-    }
-    HK_FORCE_INLINE hkRefPtr(const hkRefPtr& rp)
-    {
-        if (rp.m_pntr)
-            rp.m_pntr->addReference();
-        m_pntr = rp.m_pntr;
-    }
-    HK_FORCE_INLINE hkRefPtr& operator=(T* e)
-    {
-        if (e)
-            e->addReference();
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = e;
-        return *this;
-    }
-    HK_FORCE_INLINE hkRefPtr& operator=(const hkRefPtr& rp)
-    {
-        if (rp.m_pntr)
-            rp.m_pntr->addReference();
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = rp.m_pntr;
-        return *this;
-    }
-    HK_FORCE_INLINE void setAndDontIncrementRefCount(T* e)
-    {
-        if (m_pntr && m_pntr != e)
-            m_pntr->removeReference();
-        m_pntr = e;
-    }
-    HK_FORCE_INLINE ~hkRefPtr()
-    {
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = 0;
-    }
-    T* val() const { return m_pntr; }
-    T* operator->() const { return m_pntr; }
-    operator T*() const { return m_pntr; }
-    T* m_pntr;
-};
 
 template <class T> struct hkIsPodType { typedef hkTypeIsClass type; };
 template <> struct hkIsPodType<char> { typedef hkTypeIsPod type; };
@@ -7262,227 +6944,19 @@ template <> struct hkIsPodType<float> { typedef hkTypeIsPod type; };
 template <> struct hkIsPodType<double> { typedef hkTypeIsPod type; };
 template <class T> struct hkIsPodType<T*> { typedef hkTypeIsPod type; };
 
-// A typed integer id with a reserved invalid value.  src: modding community (Havok headers)
-template <typename TYPE, TYPE INVALID_VALUE, typename DISCRIMINANT>
-struct hkHandle {
-    HK_FORCE_INLINE bool isValid() const { return m_value != INVALID_VALUE; }
-    TYPE m_value;
-};
 template <typename TYPE, TYPE INVALID_VALUE, typename DISCRIMINANT>
 struct hkIsPodType<hkHandle<TYPE, INVALID_VALUE, DISCRIMINANT> > { typedef hkTypeIsPod type; };
 
-struct hknpConstraintIdDiscriminant;
-struct hknpBodyIdDiscriminant;
 // src: modding community (Havok headers)
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
-// src: modding community (Havok headers)
-struct hknpBodyId : public hkHandle<unsigned int, 0x7fffffff, hknpBodyIdDiscriminant> {
-};
 
-// Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-// The storage of Havok's dynamic array.  src: modding community (Havok headers)
-template <class T>
-class hkArrayBase {
-public:
-    HK_FORCE_INLINE hkArrayBase() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
-    HK_FORCE_INLINE hkArrayBase(T* buffer, int size, int capacityAndFlags) : m_data(buffer), m_size(size), m_capacityAndFlags(capacityAndFlags) {}
-    // Adds n copies of the given elements, growing through the allocator.  src: PC_PDB_2019 (bound name)
-    void _append(hkMemoryAllocator& alloc, const T* a, int numElems);
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-template <class T, class Allocator = hkContainerHeapAllocator>
-class hkArray : public hkArrayBase<T> {
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    HK_FORCE_INLINE hkArray() {}
-    // An array over a buffer it does not own.  src: modding community (Havok headers)
-    HK_FORCE_INLINE hkArray(T* buffer, int size, int capacity)
-        : hkArrayBase<T>(buffer, size, capacity | DONT_DEALLOCATE_FLAG) {}
-    // An array of n elements.  src: modding community (Havok headers)
-    HK_FORCE_INLINE explicit hkArray(int n)
-    {
-        int cap = n;
-        this->m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-        this->m_data = n ? Allocator::get().template _bufAlloc<T>(cap) : 0;
-        this->m_size = n;
-        this->m_capacityAndFlags = cap ? cap : DONT_DEALLOCATE_FLAG;
-        construct(this->m_data, n, typename hkIsPodType<T>::type());
-    }
-    // An array of n copies of fill.  src: modding community (Havok headers)
-    HK_FORCE_INLINE hkArray(int n, const T& fill)
-    {
-        int cap = n;
-        this->m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-        this->m_data = n ? Allocator::get().template _bufAlloc<T>(cap) : 0;
-        this->m_size = n;
-        this->m_capacityAndFlags = cap ? cap : DONT_DEALLOCATE_FLAG;
-        constructWithCopy(this->m_data, n, fill, typename hkIsPodType<T>::type());
-    }
-    // Default-constructs n elements.  src: modding community (Havok headers)
-    static HK_FORCE_INLINE void construct(T* p, int n, hkTypeIsPod) {}
-    static HK_FORCE_INLINE void construct(T* p, int n, hkTypeIsClass)
-    {
-        for (int i = 0; i < n; ++i)
-            new (p + i) T;
-    }
-    // Grows the storage when needed, at least doubling it.  src: modding community (Havok headers)
-    HK_FORCE_INLINE void setSize(int n)
-    {
-        const int cap = getCapacity();
-        if (cap < n) {
-            const int cap2 = 2 * cap;
-            const int newSize = n < cap2 ? cap2 : n;
-            hkArrayUtil::_reserve(Allocator::get(), this, newSize, sizeof(T));
-        }
-        this->m_size = n;
-    }
-    // Grows to n elements, filling the new ones with fill.  src: modding community (Havok headers)
-    HK_FORCE_INLINE void setSize(int n, const T& fill)
-    {
-        const int oldSize = this->m_size;
-        const int cap = getCapacity();
-        if (cap < n) {
-            const int cap2 = 2 * cap;
-            const int newSize = n < cap2 ? cap2 : n;
-            hkArrayUtil::_reserve(Allocator::get(), this, newSize, sizeof(T));
-        }
-        this->m_size = n;
-        for (int i = oldSize; i < n; i++)
-            this->m_data[i] = fill;
-    }
-    // Adds n elements at the end.  src: modding community (Havok headers)
-    HK_FORCE_INLINE void append(const T* a, int numElems) { this->_append(Allocator::get(), a, numElems); }
-    // A copy of another array.  src: modding community (Havok headers)
-    HK_FORCE_INLINE hkArray(const hkArray& a) { this->_append(Allocator::get(), a.m_data, a.m_size); }
-    // Makes room for n elements, at least doubling the storage.  src: modding community (Havok headers)
-    HK_FORCE_INLINE void reserve(int n)
-    {
-        const int cap = getCapacity();
-        if (cap < n) {
-            const int cap2 = 2 * cap;
-            const int newSize = n < cap2 ? cap2 : n;
-            hkArrayUtil::_reserve(Allocator::get(), this, newSize, sizeof(T));
-        }
-    }
-    // Adds one element at the end and returns it, without constructing it.  src: modding community (Havok headers)
-    HK_FORCE_INLINE T& expandOne()
-    {
-        if (this->m_size == getCapacity())
-            hkArrayUtil::_reserveMore(Allocator::get(), this, sizeof(T));
-        return this->m_data[this->m_size++];
-    }
-    // Adds an element at the end.  src: modding community (Havok headers)
-    HK_FORCE_INLINE void pushBack(const T& t)
-    {
-        if (this->m_size == getCapacity())
-            hkArrayUtil::_reserveMore(Allocator::get(), this, sizeof(T));
-        this->m_data[this->m_size] = t;
-        this->m_size++;
-    }
-    HK_FORCE_INLINE ~hkArray() { clearAndDeallocate(); }
-    HK_FORCE_INLINE int getCapacity() const { return this->m_capacityAndFlags & CAPACITY_MASK; }
-    // Destroys the elements, last first.  src: modding community (Havok headers)
-    HK_FORCE_INLINE void clear()
-    {
-        destruct(this->m_data, this->m_size);
-        this->m_size = 0;
-    }
-    // Destroys n elements, last first.  src: modding community (Havok headers)
-    static HK_FORCE_INLINE void destruct(T* p, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-            p[i].~T();
-    }
-    HK_FORCE_INLINE void clearAndDeallocate()
-    {
-        clear();
-        if ((this->m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get().bufFree(this->m_data, getCapacity() * (int)sizeof(T));
-        this->m_data = 0;
-        this->m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-    HK_FORCE_INLINE int getSize() const { return this->m_size; }
-    HK_FORCE_INLINE T* begin() { return this->m_data; }
-    HK_FORCE_INLINE const T& operator[](int i) const { return this->m_data[i]; }
-    HK_FORCE_INLINE T& operator[](int i) { return this->m_data[i]; }
-    // Adds an element without growing.  src: modding community (Havok headers)
-    HK_FORCE_INLINE void pushBackUnchecked(const T& t)
-    {
-        constructWithCopy(this->m_data + this->m_size, 1, t, typename hkIsPodType<T>::type());
-        this->m_size++;
-    }
-    // Copies t into n places.  src: modding community (Havok headers)
-    static HK_FORCE_INLINE void constructWithCopy(T* p, int n, const T& t, hkTypeIsPod)
-    {
-        for (int i = 0; i < n; ++i)
-            p[i] = t;
-    }
-    static HK_FORCE_INLINE void constructWithCopy(T* p, int n, const T& t, hkTypeIsClass)
-    {
-        for (int i = 0; i < n; ++i)
-            new (p + i) T(t);
-    }
 
-};
 
-// Havok's string pointer (the low bit marks an owned copy).  src: modding community (Buffout 4 PDB)
-class hkStringPtr {
-public:
-    // src: PC_PDB_2019 (bound name)
-    ~hkStringPtr();
-    // src: PC_PDB_2019 (bound name)
-    hkStringPtr();
-    // src: PC_PDB_2019 (bound name)
-    hkStringPtr& operator=(const char* s);
-    const char* m_stringAndFlag;
-};
 
-// Havok's four-float vector.  src: modding community (Buffout 4 PDB)
-class hkVector4f {
-public:
-    __m128 m_quad;
-};
 
-// A counted reference to any Havok object.  src: modding community (Buffout 4 PDB)
-class hkRefVariant : public hkRefPtr<hkReferencedObject> {
-};
 
-// An enum kept in a smaller integer.  src: modding community (Havok headers)
-template <typename ENUM, typename STORAGE>
-class hkEnum {
-public:
-    HK_FORCE_INLINE hkEnum() {}
-    HK_FORCE_INLINE hkEnum(ENUM e) : m_storage(static_cast<STORAGE>(e)) {}
-    STORAGE m_storage;
-};
-
-// Havok's one-byte bool.  src: modding community (Buffout 4 PDB)
-class hkBool {
-public:
-    HK_FORCE_INLINE hkBool() {}
-    HK_FORCE_INLINE hkBool(bool b) { m_bool = static_cast<char>(b); }
-    HK_FORCE_INLINE hkBool& operator=(bool e) { m_bool = static_cast<char>(e); return *this; }
-    HK_FORCE_INLINE operator bool() const { return m_bool != 0; }
-    char m_bool;
-};
 // The vector of HK_REAL_MAX in all four lanes, from Havok's constant table.  src: reasoned
 extern const __m128 g_vectorfConstants_33_m128_f32_0;
-// An axis-aligned box.  src: modding community (Buffout 4 PDB)
-class hkAabb {
-public:
-    // A box that contains nothing: the lower corner at the largest value, the upper at its negative.  src: modding
-    // community (Havok headers)
-    HK_FORCE_INLINE void setEmpty()
-    {
-        m_min.m_quad = g_vectorfConstants_33_m128_f32_0;
-        const __m128i mask = _mm_shuffle_epi32(_mm_insert_epi16(_mm_setzero_si128(), 0x8000, 1), 0);
-        m_max.m_quad = _mm_xor_ps(_mm_castsi128_ps(mask), m_min.m_quad);
-    }
-    hkVector4f m_min;
-    hkVector4f m_max;
-};
 // The settings of a static mesh tree: key and index types and bit counts.  src: PC_PDB_2019 (type name)
 template <typename KEY, typename SHARED, int BITS_A, int BITS_B>
 struct hkcdStaticMeshTreeCommonConfig {
@@ -7569,15 +7043,6 @@ extern "C" void* (__stdcall* __imp_TlsGetValue)(unsigned long dwTlsIndex);
 // src: PC_PDB_2019 0x1415d7f80
 extern unsigned int hkMemoryRouter_s_memoryRouter;
 
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Free(void* p, int numBytes);
-};
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
@@ -7615,26 +7080,6 @@ struct Elem
 	char m_pad[8];
 };
 
-template <typename T, typename A>
-class hkArray
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	~hkArray()
-	{
-		m_size = 0;
-		if (m_capacityAndFlags >= 0)
-		{
-			A& alloc = hkContainerHeapAllocator_s_alloc;
-			alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-		}
-		m_data = 0;
-		m_capacityAndFlags = 0x80000000;
-	}
-};
 
 template <typename T>
 class hkLocalArray : public hkArray<T, hkContainerHeapAllocator>
@@ -7667,50 +7112,6 @@ public:
 };
 extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-struct hkResult { hkResult() {} hkResult(int e) : m_enum(e) {} int m_enum; };
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
-struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };   // hkContainerTempAllocator::s_alloc
-struct hkContainerTempAllocator { static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; } };
-template <typename T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    void clear() { m_size = 0; }
-    static __forceinline void destruct(T* p, int n) {
-        for (int64_t i = n - 1; i >= 0; --i)
-            p[i].~T();
-    }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T> {
-public:
-    hkResult reserve(int n) {
-        const int cap = this->getCapacity();
-        if (cap < n) {
-            int cc = (n < 2 * cap) ? 2 * cap : n;
-            return hkArrayUtil::_reserve(Allocator::get(), this, cc, sizeof(T));
-        }
-        return hkResult(0);
-    }
-    void clearAndDeallocate();
-    __forceinline ~hkArray() {
-        this->m_size = 0;
-        releaseMemory();
-    }
-    void releaseMemory() {
-        if ((this->m_capacityAndFlags & hkArrayBase<T>::DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get().bufFree(this->m_data, this->getCapacity() * sizeof(T));
-        this->m_data = 0;
-        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-    }
-};
 class hkcdStaticMeshTreeBase {
 public:
     struct BuildMapping {
@@ -7730,14 +7131,6 @@ hkcdStaticMeshTreeBase::BuildMapping::~BuildMapping() {
 namespace ns_hkcdStaticMeshTreeBase_dtor {
 // src: PC_PDB_2019 0x1415d8850
 
-class hkMemoryAllocator {
-public:
-    virtual void f00();
-    virtual void f08();
-    virtual void f10();
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 extern "C" char hkContainerHeapAllocator_s_alloc[];
 
@@ -7813,11 +7206,6 @@ namespace ns_hkArrayBase_clearAndDeallocate_hkPointerMap_int {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {
@@ -7935,10 +7323,6 @@ public:
     __m128 m_quad;
 };
 
-struct hkBool
-{
-    char m_bool;
-};
 
 class hkbEventPayload : public hkReferencedObject
 {
@@ -7974,10 +7358,6 @@ inline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
 
 typedef unsigned __int64 hkUlong;
 
-template<typename KEY>
-struct hkMapOperations
-{
-};
 
 template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
 class hkMapBase
@@ -8141,29 +7521,9 @@ inline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
     return hkContainerHeapAllocator_s_alloc;
 }
 
-template<typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    hkArray()
-    {
-        this->m_data = 0;
-        this->m_size = 0;
-        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-    }
-
-    ~hkArray()
-    {
-        this->_clearAndDeallocate(Allocator::get(this));
-    }
-};
 
 typedef unsigned __int64 hkUlong;
 
-template<typename KEY>
-struct hkMapOperations
-{
-};
 
 template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
 class hkMapBase
@@ -8286,7 +7646,6 @@ struct hkcdStaticMeshTreeBase : hkcdStaticTree::Tree<hkcdStaticTree::DynamicStor
 
 template<class Packed, class Shared, int PackedBits, int SharedBits>
 struct hkcdStaticMeshTreeCommonConfig {};
-struct hknpCompressedMeshShapeTreeDataRunData { hkUint16 m_data; };
 struct hknpCompressedMeshShapeTreeDataRun {
     hknpCompressedMeshShapeTreeDataRunData m_value;
     hkUint8 m_index, m_count;
@@ -8678,11 +8037,6 @@ namespace ns_hkArrayBase_hkPointerMap_int_int_hkContainerHeapAllocator_clear {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {
@@ -8800,10 +8154,6 @@ public:
     __m128 m_quad;
 };
 
-struct hkBool
-{
-    char m_bool;
-};
 
 class hkbEventPayload : public hkReferencedObject
 {
@@ -8839,10 +8189,6 @@ inline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
 
 typedef unsigned __int64 hkUlong;
 
-template<typename KEY>
-struct hkMapOperations
-{
-};
 
 template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
 class hkMapBase
@@ -8896,9 +8242,6 @@ namespace ns_hknpCompressedMeshShapeInternals_decodeCustomPrimitive {
 // decoded into the context's target triangle (triangles and quads) or into a convex shape built on the stack
 // (custom primitives), then cast against with the collision query dispatcher.
 
-class hkcdVertex : public hkVector4f
-{
-};
 
 template <typename T>
 class hkRelArray
@@ -9108,26 +8451,14 @@ struct hknpCollisionQueryType
 	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT, GET_CLOSEST_POINTS, QUERY_AABB };
 };
 
-struct hknpCollisionDispatchType
-{
-	enum Enum { NONE, CONVEX, COMPOSITE, DISTANCE_FIELD, USER };
-};
 
-struct hknpShapeType
-{
-	enum Enum { CONVEX };
-};
 
-struct hknpBodyIdDiscriminant;
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
-struct hknpMaterialIdDiscriminant;
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
 typedef hkUint32 hknpShapeKey;
 
-class hknpBody;
 class hknpShape;
 class hknpCollisionQueryDispatcherBase;
-class hknpTriangleShape;
 class hknpCollisionQueryCollector;
 
 class hknpShapeKeyMask : public hkBaseObject
@@ -9139,68 +8470,8 @@ class hknpShapeKeyMask : public hkBaseObject
 		virtual bool isShapeKeyEnabled(hknpShapeKey key) const = 0;
 };
 
-struct hknpQueryFilterData
-{
-	__forceinline hknpQueryFilterData() : m_materialId(hknpMaterialId::invalid()), m_collisionFilterInfo(0), m_userData(0) {}
 
-	hknpMaterialId m_materialId;
-	hkPadSpu<hkUint32> m_collisionFilterInfo;
-	hkPadSpu<hkUint64> m_userData;
-};
 
-class hknpShapeKeyPath
-{
-	public:
-
-		__forceinline hknpShapeKeyPath() : m_key(0xffffffff), m_size(0) {}
-
-		__forceinline hknpShapeKey getKey() const { return m_key; }
-
-		__forceinline hknpShapeKey makeKey(hknpShapeKey subKey, int subKeySize) const
-		{
-			return (((subKey + 1) << (sizeof(hknpShapeKey) * 8 - (m_size + subKeySize))) - 1) | (hknpShapeKeyPath_usedBitsMaskTable[m_size] & m_key);
-		}
-
-		__forceinline void appendSubKey(hknpShapeKey subKey, int subKeySize)
-		{
-			m_key = makeKey(subKey, subKeySize);
-			m_size += subKeySize;
-		}
-
-		hknpShapeKey m_key;
-		int m_size;
-};
-
-struct hknpShapeQueryInfo
-{
-	__forceinline hknpShapeQueryInfo() {}
-	__forceinline hknpShapeQueryInfo(const hknpShapeQueryInfo& other)
-	{
-		m_body = other.m_body;
-		m_rootShape = other.m_rootShape;
-		m_parentShape = other.m_parentShape;
-		m_shapeKeyPath = other.m_shapeKeyPath;
-		m_shapeToWorld = other.m_shapeToWorld;
-		m_shapeKeyMask = 0;
-		m_shapeIsScaled = other.m_shapeIsScaled;
-		m_shapeScaleMode = other.m_shapeScaleMode;
-		m_shapeScale = other.m_shapeScale;
-		m_shapeScaleOffset = other.m_shapeScaleOffset;
-		m_shapeConvexRadius = other.m_shapeConvexRadius;
-	}
-
-	hkPadSpu<const hknpBody*> m_body;
-	hkPadSpu<const hknpShape*> m_rootShape;
-	hkPadSpu<const hknpShape*> m_parentShape;
-	hknpShapeKeyPath m_shapeKeyPath;
-	hkPadSpu<const hkTransformf*> m_shapeToWorld;
-	hkPadSpu<const hknpShapeKeyMask*> m_shapeKeyMask;
-	hkPadSpu<float> m_shapeConvexRadius;
-	hkPadSpu<hkUint32> m_shapeIsScaled;
-	hkPadSpu<hkUint32> m_shapeScaleMode;
-	hkVector4f m_shapeScale;
-	hkVector4f m_shapeScaleOffset;
-};
 
 class hknpCollisionFilter : public hkReferencedObject
 {
@@ -9231,14 +8502,6 @@ class hknpShapeTagCodec : public hkReferencedObject
 			hknpQueryFilterData* filterDataInOut) const;
 };
 
-struct hknpCollisionQueryContext
-{
-	const hknpCollisionQueryDispatcherBase* m_dispatcher;
-	const hknpShapeTagCodec* m_shapeTagCodec;
-	hknpTriangleShape* m_queryTriangle;
-	hknpTriangleShape* m_targetTriangle;
-	unsigned int m_externallyAllocatedTriangles;
-};
 
 struct hknpCollisionQuery
 {
@@ -9402,57 +8665,6 @@ namespace hkcdTriangleUtil
 	}
 }
 
-class hknpTriangleShape : public hknpConvexPolytopeShape
-{
-	public:
-
-		// Sets the four vertices (d == a for a triangle) and the two face planes.
-		__forceinline void setVertices(hkVector4fParameter a, hkVector4fParameter b, hkVector4fParameter c, hkVector4fParameter d)
-		{
-			hkcdVertex* vertices = getVertices();
-			hkVector4f* planes = getPlanes();
-			hkVector4f plane;
-			hkcdTriangleUtil::calcNonUnitNormal(a, b, c, plane);
-			const hkSimdFloat32 invLength = plane.lengthInverse<3>();
-			plane.setPlaneConstant(a);
-			plane.mul(invLength);
-			vertices[0] = static_cast<const hkcdVertex&>(a);
-			vertices[1] = static_cast<const hkcdVertex&>(b);
-			vertices[2] = static_cast<const hkcdVertex&>(c);
-			vertices[3] = static_cast<const hkcdVertex&>(d);
-			vertices[0].setInt24W(0);
-			vertices[1].setInt24W(1);
-			vertices[2].setInt24W(2);
-			vertices[3].setInt24W(3);
-			planes[0] = plane;
-			planes[1].setNeg<4>(plane);
-			planes[2] = plane;
-			planes[3] = plane;
-		}
-
-		__forceinline void setVertices(hkVector4fParameter a, hkVector4fParameter b, hkVector4fParameter c)
-		{
-			hkcdVertex* vertices = getVertices();
-			hkVector4f* planes = getPlanes();
-			hkVector4f plane;
-			hkcdTriangleUtil::calcNonUnitNormal(a, b, c, plane);
-			const hkSimdFloat32 invLength = plane.lengthInverse<3>();
-			plane.setPlaneConstant(a);
-			plane.mul(invLength);
-			vertices[0] = static_cast<const hkcdVertex&>(a);
-			vertices[1] = static_cast<const hkcdVertex&>(b);
-			vertices[2] = static_cast<const hkcdVertex&>(c);
-			vertices[3] = static_cast<const hkcdVertex&>(a);
-			vertices[0].setInt24W(0);
-			vertices[1].setInt24W(1);
-			vertices[2].setInt24W(2);
-			vertices[3].setInt24W(0);
-			planes[0] = plane;
-			planes[1].setNeg<4>(plane);
-			planes[2] = plane;
-			planes[3] = plane;
-		}
-};
 
 class hknpCollisionQueryDispatcherBase
 {

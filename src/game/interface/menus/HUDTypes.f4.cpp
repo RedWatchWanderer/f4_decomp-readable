@@ -4,6 +4,8 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include <new>
+#include "shared/XPChangeData.h"
+#include "shared/QUEST_DATA.h"
 
 // @f4 0x140b37bc0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -55,13 +57,6 @@ struct BSTOptional {
     bool bHasValue;
 };
 
-// Experience change shown with a notification; the four values are copied as a whole.
-struct XPChangeData {
-    uint32_t uiUnknown00;   // meaning unknown
-    uint32_t uiUnknown04;   // meaning unknown
-    uint32_t uiUnknown08;   // meaning unknown
-    uint32_t uiUnknown0C;   // meaning unknown
-};
 
 // The interface clock in milliseconds (name unknown; meaning reasoned from its use as a start time).
 extern uint64_t appTimer_uiLastTime;
@@ -80,12 +75,6 @@ public:
     bool bRunning;
 };
 
-struct QUEST_DATA {
-    float fQuestDelayTime;   // name is a guess
-    uint16_t usFlags;        // name is a guess
-    uint8_t ucPriority;      // name is a guess
-    uint8_t ucQuestType;     // name reasoned: picks the faction's completion music
-};
 
 // Partial declaration: only the fields up to the quest data, at their real offsets.
 class TESQuest {

@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "shared/DispatchObject.h"
+#include "shared/BSPathingRequest.h"
 
 // @f4 0x14078d3c0
 namespace ns_NavMeshSearchSLPoint_ctor {
@@ -53,7 +54,6 @@ void INavmeshSearchFilterSet_dtor(void* p);                       // filter-set 
 
 struct BSFastNavmeshTriLocation { char opaque[32]; };
 struct BSFastNavmeshEdgeHandle { char opaque[8]; };
-struct BSPathingRequest { char opaque[8]; };
 struct BSNavmeshInfo { char opaque[8]; };
 
 template <class T> class BSScrapArray { public: char opaque[32]; };

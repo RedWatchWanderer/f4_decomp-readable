@@ -9,6 +9,8 @@
 #include "Setting.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "shared/HandleManager.h"
+#include "BSTSingletonImplicit.h"
 
 // src: PC_PDB_2019 0x140d828f0
 
@@ -29,8 +31,6 @@ class Crime;
 class ProcessLists;
 class TESDataHandler;
 class Calendar;
-class HandleManager;
-class GameSettingCollection;
 
 namespace PackageNS {
     enum CRIME_TYPE { kCrimeSteal = 0 };
@@ -121,10 +121,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
 public:
 };
 
-template<class T> class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class IKeywordFormBase {
 public:

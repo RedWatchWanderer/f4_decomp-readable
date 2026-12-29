@@ -1,5 +1,7 @@
 // Functions of gamebryo/corelibs/nimain/NiGeometryData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiPoint2.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x141bafc20
 namespace ns_NiGeometryData_ctor_ushort {
@@ -9,8 +11,6 @@ public:
     NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
 };
 
-class NiPoint2;
-class NiColorA;
 class NiRTTI;
 class NiCloningProcess;
 class NiStream;

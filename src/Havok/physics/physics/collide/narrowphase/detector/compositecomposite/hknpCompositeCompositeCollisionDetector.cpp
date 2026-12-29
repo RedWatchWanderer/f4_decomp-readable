@@ -4,6 +4,9 @@
 #include <windows.h>
 #include <cstdint>
 #include <new>
+#include "hknpCollisionTypes.h"
+#include "hkPlanarPrelude.h"
+#include "shared/hknpQueryFilterData.h"
 
 // @f4 0x14176c2b0
 namespace ns_hknpSetShapeKeyACdDetector_destructCollisionCache {
@@ -19,7 +22,6 @@ namespace ns_hkAllocateStack_hknpManifold {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 
-struct hknpManifold;
 
 struct hkLifoAllocator
 {
@@ -110,31 +112,12 @@ struct Elem {
     uint32_t f;
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkInplaceArray_unsigned_int_1024_hkContainerHeapAllocator_dtor
 
 // @f4 0x14176dec0
 namespace ns_hknpGskCollisionCache_destructCollisionCacheImpl {
-struct hknpSimulationThreadContext;
-struct hknpModifierSharedData;
-struct hknpCdBodyBase;
 
 namespace hknpCollisionCacheDestructReason {
 enum Enum { A, B, C };
@@ -217,9 +200,6 @@ void hkBlockStreamBase_RandomAccessConsumer_consume(int64_t argument1,int64_t ar
 
 // @f4 0x14176dfd0
 namespace ns_hknpShapeTagCodec_decode {
-class hknpBody;
-class hknpShape;
-struct hknpQueryFilterData;
 struct hknpShapeTagPathEntry {
     uint16_t m_shapeTag;
     const hknpShape* m_parentShape;
@@ -255,9 +235,6 @@ void hknpShapeTagCodec::decode(const hknpShapeTagPathEntry* shapeTagPath, int nu
 
 // @f4 0x14176e0e0
 namespace ns_hknpShapeTagCodec_decodeImpl {
-class hknpBody;
-class hknpShape;
-struct hknpQueryFilterData;
 struct hknpShapeTagPathEntry {
     uint16_t m_shapeTag;
     const hknpShape* m_parentShape;

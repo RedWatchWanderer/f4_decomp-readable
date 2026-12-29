@@ -4,6 +4,9 @@
 #include <new>
 #include "shared/BGSSaveLoadBuffer.h"
 #include "shared/IBSTCreator.h"
+#include "BSFixedString.h"
+#include "TESObjectREFR.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x14002ab20
 namespace ns_IAIWorldLocationSaveLoadUtils_SaveGame {
@@ -54,15 +57,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
 };
 
-// src: PDB 1.10.155 (QString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-private:
-    void* pData;
-};
 
 // src: PDB 1.10.155 (the virtual destructor, slots 1 to 22, QType and SaveGame in slots 23 and 24)
 class IAIWorldLocation
@@ -153,7 +147,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer
 };
 
 class BGSSaveFormBuffer;
-class TESObjectREFR;
 class TESWorldSpace;
 class BGSWorldLocation;
 
@@ -198,12 +191,6 @@ struct CreatorMapEntry
     CreatorMapEntry* next;              // 10
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 // src: PC_PDB_2019 (BSTFactoryManager: a BSTStaticHashMap<BSFixedString, const IBSTCreator<T>*, N>, reduced)
 template <class Key, class Creator, int N, template <class> class Singleton>

@@ -13,6 +13,9 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "shared/BSTIteratorBase.h"
+#include "NiAVObject.h"
+#include "TESForm.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x140e83a60
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -27,9 +30,7 @@ namespace ns_AIProcess_DoKnockExplosion {
 class Actor;
 class BGSAction;
 class HitData;
-class NiAVObject;
 class NiCamera;
-class TESForm;
 class bhkCharacterController;
 class bhkRagdollPenetrationUtil;
 class bhkWorld;
@@ -640,21 +641,6 @@ struct CommandedActorData
     CommandedActorState* pState;       // 0x08
 };
 
-template <class T>
-class BSTArrayIterator : public BSTIteratorBase
-{
-public:
-    explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    T& operator*() const { return *pEntry; }
-    BSTArrayIterator& operator++()
-    {
-        ++pEntry;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pEntry != arOther.pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase

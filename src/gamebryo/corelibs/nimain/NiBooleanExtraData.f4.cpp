@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/nimain/NiBooleanExtraData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
+#include "NiObject.h"
 
 // @f4 0x141bd0250
 namespace ns_NiBooleanExtraData_CreateClone {
@@ -44,13 +45,6 @@ struct MemoryContextScope {
     uint32_t saved;
 };
 
-// The base of Gamebryo's streamable objects: a vtable and a reference count.  src: RTTI
-class NiObject {
-public:
-    virtual ~NiObject();
-protected:
-    uint32_t refCount;
-};
 
 // src: RTTI
 class NiExtraData : public NiObject {

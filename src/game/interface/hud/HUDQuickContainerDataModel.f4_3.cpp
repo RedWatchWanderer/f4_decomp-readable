@@ -7,13 +7,13 @@
 #include "BSPointerHandle.h"
 #include <new>
 #include <type_traits>
+#include "TESObjectREFR.h"
 
 // @f4 0x140a903a0
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 namespace ns_HUDQuickContainerDataModel_UpdateHUDModel {
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 
-class TESObjectREFR;
 class HUDModeType;
 class ControlMap;
 class UI;

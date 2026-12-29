@@ -3,12 +3,13 @@
 #include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSExtraData.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1409e8be0
 namespace ns_BuildABot_VATSHighlightUtils_UpdateGeometry {
 class NiAVObject;
 class TESObjectREFR;
-class BSExtraData;
 class BGSObjectInstanceExtra;
 namespace BGSMod {
 namespace Attachment {
@@ -30,7 +31,6 @@ public:
   BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 class BSHandleRefObject {

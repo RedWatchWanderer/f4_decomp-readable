@@ -6,6 +6,7 @@
 #include <string.h>
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
+#include "TESForm.h"
 
 // @f4 0x14032d5d0
 namespace ns_TESObjectANIO_Load {
@@ -230,13 +231,6 @@ public:
     };
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t unk08[0x20 - 0x8];
-};
 
 class BGSModelMaterialSwap
 {

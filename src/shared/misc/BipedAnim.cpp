@@ -27,6 +27,18 @@
 #include "shared/SourceStruct.h"
 #include "shared/TraversalChildren.h"
 #include "shared/TraversalNode.h"
+#include "TESForm.h"
+#include "TESObjectREFR.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
+#include "shared/NiTNewInterface.h"
+#include "NiObjectNET.h"
+#include "shared/FixedString.h"
+#include "shared/RefCounted.h"
+#include "NiMatrix3.h"
+#include "shared/NiTFlags.h"
+#include "Setting.h"
 
 // @f4 0x1401bd4e0
 namespace ns_BipedAnim_lambda_3763db3e_ctor {
@@ -381,7 +393,6 @@ bool UpdateAnimationBIPObjectVisitor_operator_call(void* const* value, void* unu
 #pragma push_macro("V1")
 #pragma push_macro("V10")
 namespace ns_BipedAnim_ctor {
-class TESForm;
 class TBO_InstanceData;
 class NiNode;
 class BGSObjectInstance {
@@ -446,7 +457,6 @@ public:
 };
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
-class HandleManager;
 template <class T, class M> class BSPointerHandleManagerInterface {
 public:
   static BSPointerHandle<T> CreateHandle(T *apPtr);
@@ -980,10 +990,6 @@ struct LocalNiPointer {
     }
 };
 
-struct TESForm {
-    char pad00[0x1a];
-    uint8_t cFormType;
-};
 
 struct BIPOBJECT {
     TESForm* parent;
@@ -1049,10 +1055,6 @@ struct LocalNiPointer {
     }
 };
 
-struct TESForm {
-    char pad00[0x1a];
-    uint8_t cFormType;
-};
 
 struct BIPOBJECT {
     TESForm* parent;
@@ -1198,7 +1200,6 @@ struct ModelPath {
     char* text;
     unsigned short length, capacity;
 };
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21,5> > &aHandle, NiPointer<T> &spSmartPointerOut);
@@ -1399,35 +1400,6 @@ public:
   virtual void ObjectSlot038();
   virtual void ObjectSlot039();
 };
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  NiPointer(T *apObject) : m_pObject(apObject) {
-    if (m_pObject)
-      m_pObject->IncRefCount();
-  }
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) {
-    if (m_pObject != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      T *pOld = m_pObject;
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  bool operator!=(const NiPointer &aRhs) const {
-    return m_pObject != aRhs.m_pObject;
-  }
-  operator T *() const { return m_pObject; }
-  T *operator->() const { return m_pObject; }
-  T *m_pObject;
-};
 
 class NiObjectNET : public NiObject {
 public:
@@ -1459,7 +1431,6 @@ public:
   float fLocalScale;
   char avData[0x120 - 0x70];
 };
-template <class T> class NiTNewInterface {};
 template <class T, class TAlloc> class NiTArray {
 public:
   virtual ~NiTArray();
@@ -1618,7 +1589,6 @@ class NiNode;
 class BSGeometry;
 class NiRTTI;
 class NiTimeController;
-class NiExtraData;
 class NiCollisionObject;
 class NiProperty;
 class NiAVObject;
@@ -1788,11 +1758,8 @@ void BipedAnim::AddMissingBones(NiNode* apSkeleton, NiAVObject* apSkin, NiNode* 
 // @f4 0x1401c2420
 namespace ns_BipedAnim_AddAddonNodes {
 class NiNode;
-class NiObjectNET;
-class NiAVObject;
 class BSLight;
 class NiLight;
-template <class T> class NiPointer;
 class TESObjectREFR;
 class BipedAnim;
 
@@ -2540,10 +2507,6 @@ int BipedAnim_lambda_b43830f0_operator_call(Target** slot)
 
 // @f4 0x1401c4740
 namespace ns_StripFaceBonesName {
-struct FixedString
-{
-    const char* entry;
-};
 
 struct ScratchBuffer
 {
@@ -3596,9 +3559,6 @@ extern "C" void* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Reserve
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 extern "C" void BSFixedString_dtor(void* self);
 
-struct BSFixedString {
-    void* data;
-};
 
 extern "C" bool BipedAnim_CollectBipedAnimationProjects_6(void* self, void* arg)
 {
@@ -3785,57 +3745,6 @@ void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_48165cac(void* obje
 namespace ns_BipedAnim_ForEachBipedObject_BuildObjectArrayFunctor {
 class TBO_InstanceData;
 
-class TESForm
-{
-public:
-	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
-	virtual void Unk04();
-	virtual void Unk05();
-	virtual void Unk06();
-	virtual void Unk07();
-	virtual void Unk08();
-	virtual void Unk09();
-	virtual void Unk0A();
-	virtual void Unk0B();
-	virtual void Unk0C();
-	virtual void Unk0D();
-	virtual void Unk0E();
-	virtual void Unk0F();
-	virtual void Unk10();
-	virtual void Unk11();
-	virtual void Unk12();
-	virtual void Unk13();
-	virtual void Unk14();
-	virtual void Unk15();
-	virtual void Unk16();
-	virtual void Unk17();
-	virtual void Unk18();
-	virtual void Unk19();
-	virtual void Unk1A();
-	virtual void Unk1B();
-	virtual void Unk1C();
-	virtual void Unk1D();
-	virtual void Unk1E();
-	virtual void Unk1F();
-	virtual void Unk20();
-	virtual void Unk21();
-	virtual void Unk22();
-	virtual void Unk23();
-	virtual void Unk24();
-	virtual void Unk25();
-	virtual void Unk26();
-	virtual void Unk27();
-	virtual void Unk28();
-	virtual void Unk29();
-	virtual void Unk2A();
-	virtual void Unk2B();
-	virtual void Unk2C();
-	virtual void Unk2D();
-	virtual bool IsBoundObject() const;  // 170
-};
 
 class BGSObjectInstance
 {
@@ -3943,19 +3852,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 
 // The collision object of a scene-graph object.  src: RTTI
@@ -4092,7 +3988,6 @@ int NiNode_ForEachChild_lambda_8a2b0c07(Owner* owner, Closure* closure)
 // @f4 0x1401c64b0
 namespace ns_NiNode_ForEachChild_lambda_ef41a04c {
 // src: PC_PDB_2019 class and member names, with scene object layouts from the modding community.
-class BSFixedString;
 class NiTimeController;
 class NiCollisionObject;
 class NiNode;
@@ -5218,10 +5113,7 @@ ArrayStorage<BSScrapArrayAllocator>* BSTArray_NiPointer_NiAVObject_BSScrapArrayA
 
 // @f4 0x1401c7580
 namespace ns_OwnedController_ctor_BGSArtObject {
-class TESForm;
-class TESObjectREFR;
 class BGSArtObject;
-class NiAVObject;
 class TESEffectShader;
 class OwnedController;
 
@@ -5290,40 +5182,8 @@ class ScrapHeap;
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
 
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
 
-    long refCount;
-};
-
-// src: RTTI (class key)
-class NiAVObject : public NiRefObject {
-};
-
-// A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 
 // BSTArray<NiPointer<NiAVObject>, BSScrapArrayAllocator>
@@ -5364,10 +5224,6 @@ void BSCloningProcess_dtor(void* param) {
 namespace ns_BSModelDB_HandleListHead_HandleList_dtor {
 class NiNode;
 
-template <class T> class NiPointer {
-public:
-    T* m_pObject;
-};
 
 namespace BSModelDB {
     struct DBTraits {};
@@ -6027,9 +5883,6 @@ extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor* functor, uint32_t allocSize, uint32_t required, uint32_t itemSize);
 
-struct RefCounted {
-    long refCount;
-};
 
 struct ParentArray {
     BSTArrayHeapAllocator allocator;
@@ -6344,53 +6197,7 @@ void BSModelDB::HandleListHead::Clear()
 namespace ns_NiTArray_Compact_NiTNewInterface {
 // Source: disassembly of 0x1401c8680 + PDB layouts (NiTArray<NiPointer<NiAVObject>,...>, NiPointer<NiAVObject>) + NiRefObject.h
 
-// src: PC_PDB_2019 NiAVObject (class name; only used through pointers here)
-class NiAVObject : public NiRefObject
-{
-};
 
-// src: PC_PDB_2019 NiPointer<NiAVObject> (one field, m_pObject at +0)
-template <class T>
-class NiPointer
-{
-public:
-    // Holding a pointer means holding a reference: the same add / drop steps the assignment shows at +0x75 and +0x82..+0x91.
-    NiPointer(T* object = 0) : m_pObject(object)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    // The game tests element i with a separate true/false value (setne / test at +0x52..+0x55) and an unused
-    // element address before it (+0x4b): the compare is a bool member against a short-lived pointer object for 0,
-    // whose end of life (nothing to release for 0) sits between the compare and the branch.
-    bool operator!=(const NiPointer& other) const { return m_pObject != other.m_pObject; }
-
-    // Assignment as the game's code does it (+0x65..+0x91 and +0xd7..+0x10a): the held object is read first
-    // (+0x65, +0xd7) and compared with the source's; only then is the source's pointer taken as the new object
-    // (the separate copy at +0x68). Add a reference to the new one, store it, then drop the reference on the old one.
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* oldObject = m_pObject;   // src: reasoned (the object held before the store)
-        if (oldObject != other.m_pObject)
-        {
-            T* newObject = other.m_pObject;   // src: reasoned (the object being stored)
-            if (newObject)
-                newObject->IncRefCount();
-            m_pObject = newObject;
-            if (oldObject)
-                oldObject->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;   // +0x00
-};
 
 // src: PC_PDB_2019 NiTNewInterface<NiPointer<NiAVObject> > (static Allocate / Deallocate, bound in the shared map)
 template <class T>
@@ -6463,57 +6270,14 @@ class NiExtraDataContainer;
 class NiNode;
 class NiTimeController;
 
-template <class T> class NiPointer {
-public:
-    ~NiPointer();
-    operator bool() const { return m_pObject != nullptr; }
-
-private:
-    T* m_pObject;
-};
-
-struct NiPoint4 {
-    float x, y, z, w;
-};
-
-struct NiMatrix3 {
-    NiPoint4 entry[3];
-};
-
-struct NiTransform {
-    NiMatrix3 rotate;
-    NiPoint3 translate;
-    float scale;
-};
 
 
-template <class T, class Owner> struct NiTFlags {
-    T flags;
-};
 
-class NiObjectNET : public NiObject {
-    BSFixedString name;
-    NiPointer<NiTimeController> controllers;
-    NiExtraDataContainer* extra;
-};
 
-class NiAVObject : public NiObjectNET {
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiPointer<NiCollisionObject> m_spCollisionObject;
-    NiTFlags<uint64_t, NiAVObject> m_uFlags;
-    uint64_t uiUserData;
-    float fFadeAmount;
-    uint8_t eMultType;
-    uint8_t cMeshLODFadingLevel;
-    uint8_t ucCurrentMeshLODLevel;
-    uint8_t ucPreviousMeshLODLevel;
-};
 
-template <class T> class NiTNewInterface;
+
+
+
 
 template <class T, class Allocator> class NiTArray {
 public:
@@ -6787,16 +6551,6 @@ public:
     float m_fScale;
 };
 
-class NiObjectNET
-{
-public:
-    virtual ~NiObjectNET();
-
-    unsigned int m_uiRefCount;
-    const char* m_kName;
-    void* m_spControllers;
-    void* m_spExtraDataList;
-};
 
 class NiAVObject : public NiObjectNET
 {
@@ -7044,15 +6798,7 @@ void init_SkipSegmentChecksKeyword()
 
 // @f4 0x1429af6a0
 namespace ns_init_bLoadHelmetsInBackground {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton

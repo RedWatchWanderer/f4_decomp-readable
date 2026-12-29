@@ -8,6 +8,9 @@
 #include <windows.h>
 #include <ole2.h>
 #include <wincodec.h>
+#include "shared/TexMetadata.h"
+#include "shared/ScopedObject.h"
+#include "shared/VirtualObject.h"
 
 // @f4 0x141d37f80
 namespace ns_DirectX_BitsPerPixel {
@@ -235,17 +238,6 @@ enum TEX_DIMENSION
     TEX_DIMENSION_TEXTURE3D = 4
 };
 
-struct TexMetadata
-{
-    size_t        width;
-    size_t        height;
-    size_t        depth;
-    size_t        arraySize;
-    size_t        mipLevels;
-    uint32_t      miscFlags;
-    DXGI_FORMAT   format;
-    TEX_DIMENSION dimension;
-};
 
 size_t DirectX_TexMetadata_ComputeIndex(const TexMetadata* self, size_t mip, size_t item, size_t slice)
 {
@@ -561,33 +553,6 @@ namespace ns_DirectX_WICBitsPerPixel {
 #define NDEBUG 1
 #define NOMINMAX
 
-template<class T> class ScopedObject
-{
-public:
-    explicit ScopedObject( T *p = 0 ) : _pointer(p) {}
-    ~ScopedObject()
-    {
-        if ( _pointer )
-        {
-            _pointer->Release();
-            _pointer = nullptr;
-        }
-    }
-
-    bool IsNull() const { return (!_pointer); }
-
-    T& operator*() { return *_pointer; }
-    T* operator->() { return _pointer; }
-    T** operator&() { return &_pointer; }
-
-    T* Get() const { return _pointer; }
-
-private:
-    ScopedObject(const ScopedObject&);
-    ScopedObject& operator=(const ScopedObject&);
-
-    T* _pointer;
-};
 
 extern "C" IWICImagingFactory* s_Factory;
 extern "C" const GUID CLSID_WICImagingFactory_2;
@@ -686,12 +651,6 @@ IWICImagingFactory* DirectX_GetWIC()
 
 // @f4 0x141d387d0
 namespace ns_ScopedObject_IWICComponentInfo_dtor {
-struct VirtualObject
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-};
 
 struct ObjectHolder
 {

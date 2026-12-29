@@ -30,6 +30,20 @@
 #include "NiMatrix3.h"
 #include "shared/BGSEquipIndex.h"
 #include "shared/NiTFlags.h"
+#include "AIProcess.h"
+#include "shared/HandleManager.h"
+#include "shared/TESCamera.h"
+#include "shared/BGSObjectInstance.h"
+#include "BSFixedString.h"
+#include "ActorState.h"
+#include "shared/BGSObjectInstanceT.h"
+#include "NiPoint3A.h"
+#include "NiPoint4.h"
+#include "NiBound.h"
+#include "NiAVObject.h"
+#include "BSTEventSource.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "TESFileContainer.h"
 
 // @f4 0x140fcada0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -72,7 +86,6 @@ class BGSEquipIndex {
 public:
   unsigned index;
 };
-class AIProcess;
 class CombatController;
 class TESObjectREFR;
 struct ActorMethods {
@@ -100,7 +113,6 @@ public:
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >
     ObjectRefHandle;
-class HandleManager;
 struct HandleEntry {
   unsigned int iHandleEntryBits;
   NiPointer<BSHandleRefObject> spPointer;
@@ -185,7 +197,6 @@ public:
   char selectionData[0x40];
   unsigned mode;
 };
-class TESCamera;
 class PlayerCamera;
 extern Actor *TESObjectREFR_pPlayerRefr;
 extern NiPointer<PlayerCharacter> pPlayer;
@@ -476,11 +487,9 @@ class BGSAnimationSequencer;
 class BGSDialogueBranch;
 class BGSEquipSlot;
 class BGSLocation;
-class BGSObjectInstance;
 class BGSScene;
 class BSAnimationGraphManager;
 class BSFaceGenNiNode;
-class BSFixedString;
 class BGSOutfit;
 class DialogueResponse;
 class ExtraDataList;
@@ -505,7 +514,6 @@ namespace MagicSystem
 {
     enum CastingSource {};
 }
-enum BGSEquipIndex {};
 enum BIPED_OBJECT {};
 enum IO_TASK_PRIORITY {};
 enum RESET_3D_FLAGS {};
@@ -1073,14 +1081,6 @@ public:
 };
 
 
-class ActorState
-{
-public:
-    virtual ~ActorState();
-
-    unsigned int uiUnknown08;  // meaning unknown
-    unsigned int uiUnknown0C;  // meaning unknown
-};
 
 class IPostAnimationChannelUpdateFunctor
 {
@@ -1162,17 +1162,7 @@ public:
 };
 
 
-class BGSObjectInstance
-{
-public:
-    TESForm* pObject;                                // +00
-    BSTSmartPointer<TBO_InstanceData> spInstanceData; // +08
-};
 
-template <class T>
-class BGSObjectInstanceT : public BGSObjectInstance
-{
-};
 
 class Projectile;
 
@@ -1309,8 +1299,6 @@ public:
   unsigned int iBits;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H {};
 
 template <class H>
 class BSPointerHandleManager {
@@ -1380,12 +1368,6 @@ class Actor : public TESObjectREFR {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 class TESObjectWEAP;
-template <class T>
-class BGSObjectInstanceT {
-public:
-  T *pObject;
-  void *spInstanceData;
-};
 
 class BGSEntryPoint {
 public:
@@ -1468,7 +1450,6 @@ float Projectile::GetDistanceDamageMult(TESObjectREFR *apTarget) const {
 
 // @f4 0x140fce690
 namespace ns_Projectile_GetDesiredTargetWorldLoc {
-class HandleManager;
 class TESFileArray;
 class TESObjectCELL;
 class NiNode;
@@ -1476,17 +1457,6 @@ class bhkNPCollisionObject;
 class NiLight;
 class ActorCause;
 
-// The low 10 bits of the count are references, the rest are handle data.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 template <class T>
 class NiPointer
@@ -1518,49 +1488,12 @@ public:
     operator T*() const { return m_pObject; }
 };
 
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-
-    bool operator==(const NiPoint3& arPt) const { return x == arPt.x && y == arPt.y && z == arPt.z; }
-};
-
-class __declspec(align(16)) NiPoint3A : public NiPoint3
-{
-};
-
-class __declspec(align(16)) NiPoint4
-{
-public:
-    float x;
-    float y;
-    float z;
-    float w;
-};
 
 
 
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;      // +00
-    float m_fRadius;         // +0C
-};
 
-class NiAVObject : public NiRefObject
-{
-public:
-    uint64_t uiUnknown10;            // meaning unknown (NiObjectNET part)
-    uint64_t uiUnknown18;            // meaning unknown (NiObjectNET part)
-    uint64_t uiUnknown20;            // meaning unknown (NiObjectNET part)
-    NiNode* m_pkParent;              // +28
-    NiTransform m_kLocal;            // +30
-    NiTransform m_kWorld;            // +70
-    NiBound m_kWorldBound;           // +B0
-};
+
+
 
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
@@ -1586,29 +1519,8 @@ class BSTArray : public Allocator, public BSTArrayBase
 {
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*> pSinksA;
-    BSTArray<BSTEventSink<Event>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 
@@ -1617,45 +1529,13 @@ class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 
-struct TESFileContainer { const TESFileArray* pSourceFiles; };  // member name inferred
 
 enum ENUM_FORM_ID
 {
     ACHR_ID = 0x41
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    // Placeholders for TESForm virtual slots this function does not use (keep the slot offsets).
-    virtual void UnknownVirtual008(), UnknownVirtual010(), UnknownVirtual018(), UnknownVirtual020(), UnknownVirtual028(), UnknownVirtual030();
-    virtual void UnknownVirtual038(), UnknownVirtual040(), UnknownVirtual048(), UnknownVirtual050(), UnknownVirtual058(), UnknownVirtual060();
-    virtual void UnknownVirtual068(), UnknownVirtual070(), UnknownVirtual078(), UnknownVirtual080(), UnknownVirtual088(), UnknownVirtual090();
-    virtual void UnknownVirtual098(), UnknownVirtual0A0(), UnknownVirtual0A8(), UnknownVirtual0B0(), UnknownVirtual0B8(), UnknownVirtual0C0();
-    virtual void UnknownVirtual0C8(), UnknownVirtual0D0(), UnknownVirtual0D8(), UnknownVirtual0E0(), UnknownVirtual0E8(), UnknownVirtual0F0();
-    virtual void UnknownVirtual0F8(), UnknownVirtual100(), UnknownVirtual108(), UnknownVirtual110(), UnknownVirtual118(), UnknownVirtual120();
-    virtual void UnknownVirtual128(), UnknownVirtual130(), UnknownVirtual138(), UnknownVirtual140(), UnknownVirtual148(), UnknownVirtual150();
-    virtual void UnknownVirtual158(), UnknownVirtual160(), UnknownVirtual168(), UnknownVirtual170(), UnknownVirtual178(), UnknownVirtual180();
-    virtual void UnknownVirtual188(), UnknownVirtual190(), UnknownVirtual198(), UnknownVirtual1A0(), UnknownVirtual1A8(), UnknownVirtual1B0();
-    virtual void UnknownVirtual1B8(), UnknownVirtual1C0(), UnknownVirtual1C8(), UnknownVirtual1D0(), UnknownVirtual1D8(), UnknownVirtual1E0();
-    virtual void UnknownVirtual1E8(), UnknownVirtual1F0(), UnknownVirtual1F8(), UnknownVirtual200(), UnknownVirtual208(), UnknownVirtual210();
-    virtual void UnknownVirtual218(), UnknownVirtual220(), UnknownVirtual228(), UnknownVirtual230(), UnknownVirtual238(), UnknownVirtual240();
-    virtual void UnknownVirtual248();
 
-    TESFileContainer SourceFiles;     // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags;  // +18
-    unsigned char cFormType;          // +1A
-};
-
-struct OBJ_REFR
-{
-    NiPoint3A Angle;                  // +00 guess
-    NiPoint3A Location;               // +10 guess
-    uint64_t uiUnknown20;             // meaning unknown
-};
 
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,
@@ -1824,7 +1704,6 @@ namespace ns_Projectile_CheckExplosion {
 #define NIPOINT3A_SPECIAL_MEMBERS
 
 class BGSExplosion;
-class BSFixedString;
 class EffectItem;
 class EffectSetting;
 class MagicItem;
@@ -1906,10 +1785,6 @@ struct SpawnExplosionData {
     char padTail[12];
 };
 
-struct BGSObjectInstance {
-    void *pObject;
-    void *pInstanceData;
-};
 
 class Explosion {
 public:

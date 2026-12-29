@@ -41,6 +41,11 @@
 #include "shared/RefObj.h"
 #include "shared/ScatterTable.h"
 #include "shared/TargetStruct.h"
+#include "shared/NonscalarPtrIteratorTag.h"
+#include "shared/PointerPair.h"
+#include "shared/BSStorage.h"
+#include "BSTArray_inst.h"
+#include "shared/ScatterEntry.h"
 
 // @f4 0x1426ab6d0
 namespace ns_std_vector_operator_assign_MediaLink {
@@ -2182,9 +2187,6 @@ Iter Vec::std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_eras
 namespace ns_std_vector_erase_UgcReleaseNote {
 extern "C" void std_vector_clear_UgcReleaseNote(void* vec);
 
-struct NonscalarPtrIteratorTag
-{
-};
 
 extern "C" void* std_Move_bnet_UgcReleaseNote_bnet_UgcReleaseNote(void* first, void* last, void* dest, NonscalarPtrIteratorTag tag);
 extern "C" void bnet_UgcReleaseNote_dtor(void* note);
@@ -7461,11 +7463,6 @@ void* std_Ref_count_obj_alloc_Getptr(UnkObject* self) {
 
 // @f4 0x1426dd440
 namespace ns_std_Ptr_base_bnet_InternalUser_Swap {
-// src: reasoned name. Swaps two 16-byte values made of two pointers, second word first.
-struct PointerPair {
-    void* first;
-    void* second;
-};
 
 template <class T> inline void Swap(T& x, T& y)
 {
@@ -10145,7 +10142,6 @@ bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, con
 namespace ns_BSTSmallSharedArray_CopyFrom {
 struct BSTSmartPointerIntrusiveRefCount {};
 class BSFixedString { public: ~BSFixedString() throw(); void* data; };
-class BSScrapArrayAllocator { public: void* allocator; void* data; uint64_t capacity; };
 namespace BSScript { class BoundScript; }
 
 class MemoryManager {
@@ -10558,8 +10554,6 @@ void BSTSmallSharedArray_ForEach_BSTSmartPointer(const EntryArray* entries, Stre
 
 // @f4 0x1426e7070
 namespace ns_BSTArray_ForEach_WriteAttachmentFunctor {
-class BSStorage;
-class BSScrapArrayAllocator;
 struct BSTSmartPointerIntrusiveRefCount;
 
 namespace BSContainer {
@@ -10600,12 +10594,6 @@ private:
     T* pointer;
 };
 
-class BSScrapArrayAllocator {
-protected:
-    void* heap;
-    void* data;
-    uint32_t capacity;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -10697,19 +10685,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->pData); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->pData) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 namespace BSScript {
 // A script bound to an object.  src: modding community (Buffout 4 PDB, name)
@@ -10833,22 +10808,8 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->pData); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->pData) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A store that script data is written to.  src: modding community (Buffout 4 PDB, name)
-class BSStorage;
 
 namespace BSScript {
 // Reads and writes object handles.  src: RTTI
@@ -11133,14 +11094,9 @@ bool BSTScatterTableKernel_GetAt_BSScriptObjectBindPolicy(ChainTable* table, Cha
 
 // @f4 0x1426e76e0
 namespace ns_BSTScatterTableBase_KillTable_BSScript_BoundScript_BSTScatterTableScrapAllocator {
-struct MemoryManager;
 struct TableAllocator;
 struct EntryValue;
 
-struct FixedString
-{
-    const char* text;
-};
 
 struct EntryValue
 {
@@ -11470,20 +11426,8 @@ void BSFixedString_ctor_2(FixedStr* dst, const FixedStr* src);
 void BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem(SmartPtr* dst, const SmartPtr* src);
 }
 
-struct ScatterEntry;
 extern "C" void BSTScatterTableKernel_ConstructEntry_BSTSmartPointer_BoundScript(ScatterEntry* dst, ScatterEntry* next, const FixedStr* key, const SmartPtr* value);
 
-struct ScatterEntry {
-    FixedStr key;
-    SmartPtr value;
-    ScatterEntry* next;
-
-    __forceinline ScatterEntry(ScatterEntry* nextEntry, const FixedStr& newKey, const SmartPtr& newValue)
-        : value(newValue) {
-        BSFixedString_ctor_2(&key, &newKey);
-        next = nextEntry;
-    }
-};
 
 struct FixedStrWrap {
     void* pData;
@@ -12487,9 +12431,6 @@ uint64_t BSTScatterTableDefaultKVStorage_ctor_SimpleValue(uint64_t arg1, uint64_
 namespace ns_BSTScatterTableEntry_ctor_BoundScript_BSTSmartPointerIntrusiveRefCount {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-struct BSFixedString {
-    void* data;
-};
 
 struct RefCounted {
     volatile long refCount;
@@ -13532,17 +13473,6 @@ uint32_t BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_Add(PointerBl
 
 // @f4 0x1426e9d70
 namespace ns_BSTArray_AddUninitialized_BSScript_BoundScript {
-// The allocator a scratch array takes its blocks from: block, count and capacity, then two more words.
-// src: RTTI (the symbol map names the vtable of BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
-class BSScrapArrayAllocator
-{
-public:
-    void* data;         // 0x00
-    uint32_t count;     // 0x08
-    uint32_t unk0C;     // 0x0C
-    uint32_t capacity;  // 0x10
-    uint32_t unk14;     // 0x14
-};
 
 // An array of 8-byte items grown on demand; the element count lives in its base.
 class ItemArray : public BSScrapArrayAllocator

@@ -9,6 +9,9 @@
 #include "NiMatrix3.h"
 #include "NiTransform.h"
 #include "BSFixedString.h"
+#include "NiBound.h"
+#include "shared/NiTObjectArray.h"
+#include "SEX.h"
 
 // @f4 0x140685a60
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -26,7 +29,6 @@ class BSFaceGenMorphDataHead;
 class BSGeometry;
 class BSTriShape;
 class NiAlphaProperty;
-class NiBound;
 class NiCamera;
 class NiCloningProcess;
 class NiControllerManager;
@@ -137,17 +139,6 @@ public:
     class NiExtraDataContainer* pExtra;
 };
 
-// src: PDB 1.10.155 (members, the size, 0x10)
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    union
-    {
-        float m_fRadius;
-        int m_iRadiusAsInt;
-    };
-};
 
 // src: PDB 1.10.155 (members, the size, 0x120, the flag masks and their values, GetAppCulled and GetSelectiveUpdate)
 class NiAVObject : public NiObjectNET
@@ -181,17 +172,6 @@ public:
     unsigned char ucPreviousMeshLODLevel;
 };
 
-// src: PDB 1.10.155 (base, the size, 0x18)
-template <class T>
-class NiTObjectArray
-{
-public:
-    unsigned char unknown000[0x8];
-    T* m_pBase;
-    unsigned char unknown010[0x2];
-    unsigned short m_usSize;
-    unsigned char unknown014[0x4];
-};
 
 // src: PDB 1.10.155 (base, the constructor, GetChildCount and GetAt with their parameters, the size, 0x140)
 class NiNode : public NiAVObject
@@ -232,14 +212,6 @@ public:
     unsigned char unknown166[0xa];
 };
 
-// src: PDB 1.10.155 (enumerators)
-enum SEX
-{
-    SEX_NONE = -1,
-    SEX_MALE = 0,
-    SEX_FEMALE = 1,
-    SEX_COUNT = 2
-};
 
 // src: PDB 1.10.155 (base, members used, at their offsets, the size, 0x2e8, and the methods used)
 // src: PDB 1.10.155 (members, the size, 0x190, the flag enumeration, the flag accessors and the method declarations)

@@ -24,6 +24,20 @@
 #include "shared/SavedContext.h"
 #include "shared/SyncQueueObj.h"
 #include "shared/TESRegionList.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "shared/SubgraphIdentifier.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "Actor.h"
+#include "NiMatrix3.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x140080160
 namespace ns_BaseExtraList_RemoveAll {
@@ -180,24 +194,7 @@ private:
 };
 
 
-// src: PDB 1.10.155 (Lock and Unlock with their parameter): the write-lock policy of the shared header's BSAutoLock
-template <class T>
-struct BSAutoLockWriteLockPolicy
-{
-    static void Lock(T& aLock) { aLock.LockForWrite(); }
-    static void Unlock(T& aLock) { aLock.UnlockWrite(); }
-};
 
-// src: PDB 1.10.155 (members, the virtual destructor; the size, 0x18)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 
 // src: PDB 1.10.155 (members, ClearHasExtra and its parameter; the size, 0x18). ClearHasExtra as the game's own copy
 // shows it (0x14007fea0): the type's bit in the flag bytes is cleared.
@@ -282,13 +279,6 @@ public:
     if (pLock)
       pLock->UnlockWrite();
   }
-};
-class BSExtraData {
-public:
-  virtual ~BSExtraData();
-  BSExtraData *pNext;
-  unsigned short usFlags;
-  unsigned char cEtype;
 };
 class BaseExtraList {
 public:
@@ -1610,32 +1600,8 @@ private:
 };
 
 
-// src: PDB 1.10.155 (Lock and Unlock with their parameter): the read-lock and write-lock policies of the shared header's
-// BSAutoLock
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& aLock) { aLock.LockForRead(); }
-    static void Unlock(T& aLock) { aLock.UnlockRead(); }
-};
 
-template <class T>
-struct BSAutoLockWriteLockPolicy
-{
-    static void Lock(T& aLock) { aLock.LockForWrite(); }
-    static void Unlock(T& aLock) { aLock.UnlockWrite(); }
-};
 
-// src: PDB 1.10.155 (members, the destructor; the size, 0x18)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 
 // src: PDB 1.10.155 (members; the size, 0x18)
 class BaseExtraList
@@ -1856,24 +1822,7 @@ enum EXTRA_FLAGS_ENUM
 };
 
 
-// src: PDB 1.10.155 (Lock and Unlock with their parameter): the write-lock policy of the shared header's BSAutoLock
-template <class T>
-struct BSAutoLockWriteLockPolicy
-{
-    static void Lock(T& aLock) { aLock.LockForWrite(); }
-    static void Unlock(T& aLock) { aLock.UnlockWrite(); }
-};
 
-// src: PDB 1.10.155 (members, the virtual destructor; the size, 0x18)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 
 // src: PDB 1.10.155 (member, QFlag and SetFlag with their parameters; the size, 0x20). QFlag and SetFlag as the game's
 // own copies show them (0x1400b3ab0, 0x1400b5e30).
@@ -2114,7 +2063,6 @@ public:
     uint8_t ucType;      // 12
 };
 
-class TESObjectREFR;
 
 // src: PC_PDB_2019 (class name)
 class ExtraStartingPosition : public BSExtraData {
@@ -2719,7 +2667,6 @@ void ExtraDataList::SetCount(short aiCount)
 
 // @f4 0x140087090
 namespace ns_ExtraDataList_SetTimeLeft {
-class BSExtraData;
 class ExtraDataList;
 class MemoryManager;
 class ExtraDataList {
@@ -2774,7 +2721,6 @@ void ExtraDataList::SetTimeLeft(float afTimeLeft)
 
 // @f4 0x140087230
 namespace ns_ExtraDataList_SetSoul {
-class BSExtraData;
 class ExtraDataList;
 class MemoryManager;
 enum SOUL_LEVEL {};
@@ -2936,7 +2882,6 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 
 
 
-class TESForm;
 class TESWorldSpace;
 class TESObjectCELL;
 
@@ -2996,14 +2941,6 @@ namespace ns_ExtraDataList_AddToPlayerCrimeList {
 // the per-thread memory context id
 extern __declspec(thread) int etMemContextS;
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    unsigned char ucType;
-};
 
 class Crime;
 
@@ -3153,13 +3090,6 @@ public:
     uint32_t count;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    BSSpinLock lock;
-};
 
 template <>
 struct BSAutoLockDefaultPolicy<BSReadWriteLock> {
@@ -3167,10 +3097,6 @@ struct BSAutoLockDefaultPolicy<BSReadWriteLock> {
     static void Unlock(BSReadWriteLock& lock) { lock.UnlockWrite(); }
 };
 
-class BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;
-};
 
 class ExtraDataList : public BSIntrusiveRefCounted {
 public:
@@ -3218,10 +3144,6 @@ namespace ns_ExtraDataList_RemoveLargeRefOwnerCell {
 
 extern __declspec(thread) uint32_t etMemContextS;
 
-class TESForm {
-public:
-    char pad[0x20];
-};
 
 class TESObjectCELL : public TESForm {
 public:
@@ -3245,24 +3167,8 @@ public:
     BSTArrayBase base;           // +0x28
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-    uint32_t threadID;
-    uint32_t lockCount;
-};
 
-template <class T>
-struct BSAutoLockWriteLockPolicy {
-    static void Lock(T& lock) { lock.LockForWrite(); }
-    static void Unlock(T& lock) { lock.UnlockWrite(); }
-};
 
-class BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;
-};
 
 class BaseExtraList {
 public:
@@ -3335,17 +3241,6 @@ protected:
     static void UpdateInitState(char* buffer, unsigned int* initFence);
 };
 
-// src: PC_PDB_2019 (class and member names)
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 template <class T>
 struct BSAutoWriteLockPolicy {
@@ -3441,29 +3336,8 @@ void ExtraDataList::AddKeywordOverride(const BGSKeyword& arKeyword, bool aKeywor
 namespace ns_ExtraDataList_RemoveKeywordOverride {
 class BGSKeyword; // src: PC_PDB_2019 0x140089b00
 
-// src: PC_PDB_2019 0x140089b00
-class BSIntrusiveRefCounted {
-protected:
-    uint32_t refCount; // src: reasoned name
-};
 
-// src: PC_PDB_2019 0x140089b00
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
 
-private:
-    uint32_t writerThread; // src: reasoned name
-    uint32_t lockCount; // src: reasoned name
-};
-
-// src: PC_PDB_2019 (write-lock policy symbols)
-template <class T>
-struct BSAutoLockWriteLockPolicy {
-    static void Lock(T& lock) { lock.LockForWrite(); }
-    static void Unlock(T& lock) { lock.UnlockWrite(); }
-};
 
 // src: RTTI
 class BSExtraData {
@@ -3551,24 +3425,8 @@ void ExtraDataList::RemoveKeywordOverride(const BGSKeyword& arKeyword) {
 
 // @f4 0x140089bc0
 namespace ns_ExtraDataList_GetKeywordOverride {
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
-};
 
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
-
-class TESForm;
 class BGSKeyword;
 
 class BSExtraData
@@ -3622,11 +3480,6 @@ public:
     PresenceBitfield* pPresence;  // +0x10
 };
 
-class BSIntrusiveRefCounted
-{
-public:
-    volatile uint32_t uiRefCount;
-};
 
 class ExtraDataList : public BSIntrusiveRefCounted
 {
@@ -3651,31 +3504,8 @@ bool ExtraDataList::GetKeywordOverride(const BGSKeyword& arKeyword, bool& arKeyw
 namespace ns_ExtraDataList_ApplyKeywordOverrides_bool {
 class BGSKeyword;
 
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the writing thread's id, then the lock count).
-class BSReadWriteLock
-{
-public:
-	void LockForRead();
-	void UnlockRead();
 
-	uint32_t uiWriterThread;
-	volatile uint32_t uiLockCount;
-};
 
-// src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSAutoLockReadLockPolicy>: the read-lock policy of the scoped guard).
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-	static void Lock(T& arLock) { arLock.LockForRead(); }
-	static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
-
-// src: PC_PDB_2019 (class BSIntrusiveRefCounted, 4 bytes: the reference count).
-class BSIntrusiveRefCounted
-{
-public:
-	volatile uint32_t uiRefCount;
-};
 
 // One entry of an extra data list: a singly linked list node with a type byte.
 class BSExtraData
@@ -3928,12 +3758,6 @@ inline MemoryManager& MemoryManager::Instance()
 }
 
 
-// Write-lock policy of BSAutoLock.  src: PC_PDB_2019 (BSAutoLockWriteLockPolicy<BSReadWriteLock>)
-template <class T>
-struct BSAutoLockWriteLockPolicy {
-    static void Lock(T& lock) { lock.LockForWrite(); }
-    static void Unlock(T& lock) { lock.UnlockWrite(); }
-};
 
 // Reference-count policy of BSTSmartPointer.  src: PC_PDB_2019
 struct BSTSmartPointerIntrusiveRefCount {
@@ -4124,7 +3948,6 @@ class BSPointerHandle : public Handle
 {
 };
 
-class TESObjectREFR;
 
 // src: PC_PDB_2019 (EXTRA_DATA_TYPE)
 enum EXTRA_DATA_TYPE
@@ -4204,23 +4027,10 @@ public:
     uint32_t uiHandle;
 };
 
-class TESObjectREFR;
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) : Handle(arOther) {}
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-class BSExtraData {
-public:
-    void* pVtable;
-    BSExtraData* pNext;
-    uint8_t ucType;
-};
 
 class ExtraEnableStateChildren : public BSExtraData {
 public:
@@ -4361,7 +4171,6 @@ struct ScopedContextGuard {
     ~ScopedContextGuard() { etMemContextS = saved; }
 };
 
-class TESObjectREFR;
 
 template <uint32_t BITS, uint32_t GEN_BITS>
 class BSUntypedPointerHandle {
@@ -4376,12 +4185,6 @@ public:
     uint32_t handle;
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
-};
 
 class MemoryManager {
 protected:
@@ -4578,9 +4381,6 @@ namespace ns_ExtraDataList_RemoveDroppedItem {
 extern __declspec(thread) uint32_t etMemContextS;
 
 
-struct BSIntrusiveRefCounted {
-    uint64_t refCount;
-};
 
 struct BSHandleRefObject {
     void** vtable;
@@ -4660,11 +4460,6 @@ public:
     char pad[0x10];
 };
 
-template <class T>
-struct BSAutoLockWriteLockPolicy {
-    static void Lock(T& lock) { lock.LockForWrite(); }
-    static void Unlock(T& lock) { lock.UnlockWrite(); }
-};
 
 class ExtraDataList : public BSIntrusiveRefCounted {
 public:
@@ -4715,7 +4510,6 @@ private:
     unsigned int uiPrevious;
 };
 
-class HandleManager;
 class BGSKeyword;
 
 template<unsigned int uiBits, unsigned int uiTagBits>
@@ -4733,28 +4527,7 @@ public:
     Handle kHandle;
 };
 
-class TESObjectREFR
-{
-public:
-    unsigned char pad00[0x20];
-    BSHandleRefObject kHandleRef;
-};
 
-template<class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObj = 0) : m_pObject(apObj) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-        {
-            m_pObject->kHandleRef.DecRefCount();
-        }
-    }
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 template<class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -4967,13 +4740,6 @@ public:
     uint32_t uiFormID;
 };
 
-struct BSExtraData
-{
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint8_t ucType;
-};
 
 class ExtraPowerLinks : public BSExtraData
 {
@@ -5025,7 +4791,6 @@ void ExtraDataList::ExtraDataList_RemovePowerLink(TESObjectREFR& arChild)
 
 // @f4 0x14008ec40
 namespace ns_ExtraDataList_RemoveActivateParent {
-class TESObjectREFR;
 struct REF_ACTIVATE_DATA;
 
 // The thread's memory context (declared the same way in Setting.h): allocations are filed under its current value.
@@ -5061,15 +4826,6 @@ typedef BSSimpleList<REF_ACTIVATE_DATA*> ActivateParentList;
 void BSSimpleList_REF_ACTIVATE_DATA_Remove(ActivateParentList* apList, REF_ACTIVATE_DATA* const& arItem,
                    void (*apfnCallback)(ActivateParentList*, void*), void* apUserData);
 
-// One piece of extra data on a reference.
-struct BSExtraData
-{
-    virtual ~BSExtraData();
-
-    BSExtraData*   pNext;     // 0x08
-    unsigned short usFlags;   // 0x10
-    unsigned char  eType;     // 0x12
-};
 
 // The references that activate this one when it is activated (member names reasoned).
 struct ExtraActivateRef : public BSExtraData
@@ -5160,7 +4916,6 @@ public:
     uint32_t uiHandle;
 };
 
-class TESObjectREFR;
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
@@ -5168,14 +4923,6 @@ public:
     BSPointerHandle(const BSPointerHandle& aRhs) : Handle(aRhs) {}
 };
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint16_t unk10;
-    uint8_t type;
-};
 
 enum { kAcousticParent = 0xbc };
 
@@ -5469,44 +5216,7 @@ class BSMultiBound : public NiObject
 {
 };
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the conversion, Acquire, Release and their parameters)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(Acquire(arPtr.m_pObject)) {}
-    ~NiPointer() { Release(m_pObject); }
 
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-// src: PDB 1.10.155 (members)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;      // 08
-    uint16_t usFlags;        // 10
-    uint8_t cEtype;          // 12
-    uint8_t unknown013[0x5];
-};
 
 // src: PDB 1.10.155 (member)
 class ExtraMultiBound : public BSExtraData
@@ -5548,44 +5258,7 @@ class BSPortal : public BSOcclusionPlane
 {
 };
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the conversion, Acquire, Release and their parameters)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(Acquire(arPtr.m_pObject)) {}
-    ~NiPointer() { Release(m_pObject); }
 
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-// src: PDB 1.10.155 (members)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;      // 08
-    uint16_t usFlags;        // 10
-    uint8_t cEtype;          // 12
-    uint8_t unknown013[0x5];
-};
 
 // src: PDB 1.10.155 (member)
 class ExtraPortal : public BSExtraData
@@ -5692,36 +5365,8 @@ public:
     Handle kHandle;
 };
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-class HandleManager;
 class TESObjectREFR;
 class BSMultiBoundRoom;
 
@@ -5824,7 +5469,6 @@ void ExtraDataList::SetPortalLinkedRoomRef(int aiWhich, BSPointerHandle<TESObjec
 // @f4 0x140091550
 namespace ns_ExtraDataList_AddRoomLinkedRoomRef {
 // src: PC_PDB_2019 (reference handle types and base class).
-class TESObjectREFR;
 
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle {
@@ -5853,14 +5497,6 @@ public:
     BSSimpleList<ObjectRefHandle> linkedRooms;
 };
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* next; // src: reasoned from the extra data list structure.
-    unsigned short flags;
-    unsigned char type;
-};
 
 class ExtraRoomRefData : public BSExtraData {
 public:
@@ -5874,27 +5510,10 @@ public:
     void AddRoomLinkedRoomRef(ObjectRefHandle ahRef);
 };
 
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer; // src: PC_PDB_2019 (cbuffer).
 extern unsigned int MemoryManager_Instance_uiinitFence; // src: PC_PDB_2019 (uiinitFence).
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 
-// src: PC_PDB_2019 (allocator and initialization routines).
-class MemoryManager {
-public:
-    static __forceinline MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-
-protected:
-    static void UpdateInitState(char* storage, unsigned int* initFence);
-};
 
 extern "C" RoomRefData* GetOrCreateRoomRefData(ExtraDataList* extraData);
 
@@ -6156,7 +5775,6 @@ void ExtraDataList::SetPortalLinkedRefData(PortalLinkedRefData* apData)
 
 // @f4 0x140093560
 namespace ns_ExtraDataList_SetLitWaterRef {
-class TESObjectREFR;
 
 extern __declspec(thread) unsigned etMemContextS;
 class MemoryContext {
@@ -6275,14 +5893,6 @@ namespace ns_ExtraDataList_SetExtraSayTopicInfoOnceADayExtra {
 // the per-thread memory context id
 extern __declspec(thread) int etMemContextS;
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    unsigned char ucType;
-};
 
 class SayOnceTopicInfos;
 
@@ -6566,27 +6176,9 @@ enum EXTRA_DATA_TYPE
     EXTRA_PATROL_REF_IN_USE_DATA = 0x84
 };
 
-class TESObjectREFR;
 
 
-// src: PDB 1.10.155 (Lock and Unlock with their parameter): the read-lock policy of the shared header's BSAutoLock
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& aLock) { aLock.LockForRead(); }
-    static void Unlock(T& aLock) { aLock.UnlockRead(); }
-};
 
-// src: PDB 1.10.155 (members, the virtual destructor; the size, 0x18)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 
 // src: PDB 1.10.155 (member, GetCanBeUsedBy; the size, 0x20)
 class ExtraPatrolRefInUseData : public BSExtraData
@@ -6673,11 +6265,6 @@ public:
     volatile long refCount;   // 0x08
 };
 
-struct BSExtraData {
-    void* vtable;
-    BSExtraData* next;   // 0x08
-    uint32_t type;       // 0x10
-};
 
 class ExtraCell3D : public BSExtraData {
 public:
@@ -6731,60 +6318,14 @@ void ExtraDataList::ExtraDataList_SetCell3D(NiRefObject* object)
 
 // @f4 0x140094dc0
 namespace ns_ExtraDataList_GetCell3D {
-// src: PDB 1.10.155 (base)
-// src: PDB 1.10.155 (base)
-class NiObjectNET : public NiObject
-{
-};
 
-// src: PDB 1.10.155 (base)
-class NiAVObject : public NiObjectNET
-{
-};
 
 // src: PDB 1.10.155 (base)
 class NiNode : public NiAVObject
 {
 };
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the conversion, Acquire, Release and their parameters)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(Acquire(arPtr.m_pObject)) {}
-    ~NiPointer() { Release(m_pObject); }
 
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-// src: PDB 1.10.155 (members)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;      // 08
-    uint16_t usFlags;        // 10
-    uint8_t cEtype;          // 12
-    uint8_t unknown013[0x5];
-};
 
 // src: PDB 1.10.155 (member)
 class ExtraCell3D : public BSExtraData
@@ -6906,44 +6447,7 @@ class CellHfCollision : public NiRefObject
 {
 };
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the conversion, Acquire, Release and their parameters)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(Acquire(arPtr.m_pObject)) {}
-    ~NiPointer() { Release(m_pObject); }
 
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-// src: PDB 1.10.155 (members)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;      // 08
-    uint16_t usFlags;        // 10
-    uint8_t cEtype;          // 12
-    uint8_t unknown013[0x5];
-};
 
 // src: PDB 1.10.155 (members)
 class ExtraHavok : public BSExtraData
@@ -6981,44 +6485,7 @@ class CellHfCollision : public NiRefObject
 {
 };
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the conversion, Acquire, Release and their parameters)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(Acquire(arPtr.m_pObject)) {}
-    ~NiPointer() { Release(m_pObject); }
 
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-// src: PDB 1.10.155 (members)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;      // 08
-    uint16_t usFlags;        // 10
-    uint8_t cEtype;          // 12
-    uint8_t unknown013[0x5];
-};
 
 // src: PDB 1.10.155 (members)
 class ExtraHavok : public BSExtraData
@@ -7059,11 +6526,6 @@ struct ScopedMemoryContext_1400951e0
 
 void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
-class BSExtraData
-{
-public:
-    char pad00[0x18];
-};
 
 class ExtraRegionList : public BSExtraData
 {
@@ -7131,11 +6593,6 @@ void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
 void SaveGameWarning(const char* fmt, ...);
 
-class BSExtraData
-{
-public:
-    char pad00[0x18];
-};
 
 class ExtraSavedAnimation : public BSExtraData
 {
@@ -7201,17 +6658,9 @@ public:
         return *this;
     }
 };
-class TESObjectREFR;
 class BGSLocation;
 class ExtraStartingPosition;
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-    BSExtraData* next;
-    unsigned short flags;
-    unsigned char type;
-};
 
 class ExtraStartingPosition : public BSExtraData {
 public:
@@ -7384,14 +6833,6 @@ inline MemoryManager& MemoryManager::GetSingleton() {
     return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
 }
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 class BSAutoWriteLock {
 public:
@@ -7463,16 +6904,6 @@ protected:
     static void UpdateInitState(char* apBuffer, unsigned int* apFence) throw();
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-
-    uint32_t uiWriterThread;   // 00
-    uint32_t uiLockCount;      // 04
-};
 
 // src: PC_PDB_2019 (BSAutoWriteLock)
 class BSAutoWriteLock
@@ -7488,7 +6919,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class TESObjectREFR;
 
 // src: PC_PDB_2019 (BSExtraData, reduced)
 class BSExtraData
@@ -7776,29 +7206,6 @@ public:
     volatile long iRefCount;  // 14
 };
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(nullptr) {}
-
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
-                apObject->IncRefCount();
-            }
-            m_pObject = apObject;
-            if (pOld) {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (class name)
 class ExtraActorCause : public BSExtraData {
@@ -8023,7 +7430,6 @@ public:
     uint8_t ucType;      // 12
 };
 
-class Actor;
 
 // src: PC_PDB_2019 (class and member names)
 class ExtraGuardedRefData : public BSExtraData {
@@ -8135,27 +7541,9 @@ enum EXTRA_DATA_TYPE
     EXTRA_GUARDED_REF_DATA = 0x78
 };
 
-class Actor;
 
 
-// src: PDB 1.10.155 (Lock and Unlock with their parameter): the write-lock policy of the shared header's BSAutoLock
-template <class T>
-struct BSAutoLockWriteLockPolicy
-{
-    static void Lock(T& aLock) { aLock.LockForWrite(); }
-    static void Unlock(T& aLock) { aLock.UnlockWrite(); }
-};
 
-// src: PDB 1.10.155 (members, the virtual destructor; the size, 0x18)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 
 // src: PDB 1.10.155 (methods; the guard array's bytes stand unread here; the size, 0x30)
 class ExtraGuardedRefData : public BSExtraData
@@ -8392,23 +7780,6 @@ public:
     Handle kHandle;
 };
 
-// NiRefObject's reference count with the handle index above its low ten bits: the object is deleted when they reach zero.
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer
@@ -8543,14 +7914,6 @@ inline NiPointer<TESObjectREFR> GetReference(const BSPointerHandle<TESObjectREFR
     return spReference;
 }
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    unsigned int uiType;
-};
 
 // The reference an inventory item's extra data came from (type 0x1c).
 struct ExtraReferenceHandle : public BSExtraData
@@ -8599,23 +7962,7 @@ void ExtraDataList::ForEachAliasInExtraInstanceArray(TESObjectREFRDef::IAliasFun
 
 // @f4 0x1400989a0
 namespace ns_ExtraDataList_HasQuestObjectAlias {
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	volatile long m_uiRefCount;
-};
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-	void DecRefCount()
-	{
-		if (((_InterlockedExchangeAdd(&m_uiRefCount, -1) - 1) & 0x3ff) == 0)
-			DeleteThis();
-	}
-};
 
 class ExtraDataList;
 
@@ -8640,16 +7987,6 @@ public:
 	void DecRefCount() { handleRefObject.DecRefCount(); }
 };
 
-template<class T>
-class NiPointer
-{
-public:
-	T* m_pObject;
-	NiPointer() : m_pObject(0) {}
-	~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-	operator T*() const { return m_pObject; }
-	T* operator->() const { return m_pObject; }
-};
 
 template<int A, int B>
 class BSUntypedPointerHandle
@@ -8665,7 +8002,6 @@ public:
 	H handle;
 };
 
-class HandleManager;
 
 template<class T, class M>
 class BSPointerHandleManagerInterface
@@ -8676,13 +8012,6 @@ public:
 
 extern BSPointerHandle<TESObjectREFR> BSUntypedPointerHandle_21_5_hNull;
 
-struct BSExtraData
-{
-	virtual ~BSExtraData();
-	BSExtraData* pNext;
-	uint16_t flags;
-	uint8_t type;
-};
 
 struct ExtraReferenceHandle : BSExtraData
 {
@@ -8739,23 +8068,6 @@ public:
     Handle kHandle;
 };
 
-// NiRefObject's reference count with the handle index above its low ten bits: the object is deleted when they reach zero.
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer
@@ -8890,14 +8202,6 @@ inline NiPointer<TESObjectREFR> GetReference(const BSPointerHandle<TESObjectREFR
     return spReference;
 }
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    unsigned int uiType;
-};
 
 // The reference an inventory item's extra data came from (type 0x1c).
 struct ExtraReferenceHandle : public BSExtraData
@@ -8955,14 +8259,6 @@ static inline void* HeapAllocate(uint64_t size)
     return ((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
 }
 
-struct BSExtraData
-{
-    virtual ~BSExtraData();
-
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-};
 
 struct GrassInfo {
     uint8_t unk00[0x20];
@@ -9008,7 +8304,6 @@ GrassInfo* ExtraDataList_GetGrassHandleArray(ExtraDataList* list, bool create)
 namespace ns_ExtraDataList_SetAddGrassTask {
 typedef uint64_t vfunc_t(...);
 
-class BSExtraData;
 class ExtraDataList;
 class MemoryManager;
 void ExtraDataList_SetAddGrassTask(uint8_t *self,uint8_t *a1);
@@ -9220,7 +8515,6 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
 class BSPointerHandle : public Handle {
 };
 
-class Actor;
 
 class RefrInteraction {
 public:
@@ -9625,7 +8919,6 @@ public:
 };
 
 struct NiPoint4 { float x, y, z, w; };   // field names are guesses
-struct NiMatrix3 { NiPoint4 m_pEntry[3]; };
 struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
 
 template <class T>
@@ -9905,29 +9198,8 @@ class BSTArray : public Allocator, public BSTArrayBase
 {
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*> pSinksA;
-    BSTArray<BSTEventSink<Event>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 
@@ -9971,7 +9243,6 @@ public:
     BGSInventoryList* pInventoryList;
     BSTSmartPointer<ExtraDataList> spExtraList;
 };
-class HandleManager;
 struct HandleEntry
 {
     uint32_t uiBits;             // +0x00 age bits and the in-use bit, as in a handle
@@ -10451,7 +9722,6 @@ namespace BSContainer
     };
 }
 
-class Actor;
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle
 {
@@ -10666,7 +9936,6 @@ void Array::ForEachRemovable(Ctx& ctx, bool fastRemove) {
 
 // @f4 0x1400a5650
 namespace ns_BSTArray_ForEach_ForEachLinkedRefChildFunctor {
-class HandleManager;
 class BGSKeyword;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -10685,28 +9954,7 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
-
-// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 // src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 // Holds the pointer only: the reference it stands for is dropped by BSScopedHandleRef below.
@@ -10823,23 +10071,6 @@ public:
     };                          // 08
 };
 
-// src: PC_PDB_2019 (BSTArrayIterator<T>: the element pointer)
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-
-    T* pCurrent;
-};
 
 // src: PC_PDB_2019 (BSTArray<T,Allocator>: the allocator at 0, BSTArrayBase with the count at 18)
 template <class T, class Allocator>
@@ -11582,10 +10813,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -11598,9 +10825,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -11734,7 +10958,6 @@ class BGSAnimationSubGraphDataSingleton {
 public:
     enum Role : int;
 };
-struct SubgraphIdentifier { unsigned __int64 identifier; };
 struct SubGraphData {
     SubgraphIdentifier Identifier;
     BSTSmallArray<const BGSKeyword*, 1> ActorKeywordA, TargetKeywordA;

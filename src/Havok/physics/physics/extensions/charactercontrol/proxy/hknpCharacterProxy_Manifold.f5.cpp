@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141a8a750
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -10,8 +11,6 @@ namespace ns_hknpCharacterProxyInternals_updateManifold {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 
-struct hknpBodyId
-    : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdDiscriminant> {};
 
 struct hknpCollisionResult {
   struct BodyInfo {

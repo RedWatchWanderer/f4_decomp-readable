@@ -23,6 +23,13 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "ActorState.h"
+#include "AIProcess.h"
+#include "TESObjectREFR.h"
+#include "BSIntrusiveRefCounted.h"
+#include "Actor.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/Form.h"
 
 // @f4 0x14123f4d0
 namespace ns_CombatAIFormulas_Ranged_lambda_3917b636_operator_call {
@@ -528,12 +535,6 @@ public:
     uint32_t uiUnknown10C;              // meaning unknown
 };
 
-class ActorState
-{
-public:
-    virtual ~ActorState();
-    uint64_t uiUnknown08;   // meaning unknown
-};
 class IPostAnimationChannelUpdateFunctor { public: virtual ~IPostAnimationChannelUpdateFunctor(); };
 class BSMovementDataChangedEvent;
 class BSTransformDeltaEvent;
@@ -544,7 +545,7 @@ class bhkCharacterStateChangeEvent;
 struct MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { struct PerkValueChangedEvent; struct PerkEntryUpdatedEvent; }
 struct ActorCPMEvent;
-class BGSLocation; class AIProcess; class ActorMover; class BGSKeyword; class TESPackage; class CombatController;
+class BGSLocation; class ActorMover; class BGSKeyword; class TESPackage; class CombatController;
 class TESFaction; class BGSDialogueBranch; class ActorMagicCaster; class MagicItem; class CastPowerItem; class TESRace;
 template <class T, class Owner> struct NiTFlags
 {
@@ -1197,7 +1198,6 @@ float CombatAIFormulas::CalcRangedGunSuppressionBurstFireTime(
 
 // @f4 0x141240070
 namespace ns_CombatAIFormulas_CalcRangedGunCooldownTime {
-class AIProcess;
 class ActorMover;
 class BGSKeyword;
 class BGSLocation;
@@ -1206,17 +1206,6 @@ class MovementControllerNPC;
 class TESFaction;
 class TESPackage;
 
-// src: PC_PDB_2019 (base class extents and Actor fields)
-class TESObjectREFR : public TESForm {
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
-    uint64_t : 64; uint64_t : 64;
-};
 
 
 // src: PC_PDB_2019 (ActorState base extent)
@@ -1300,10 +1289,6 @@ public:
     TESRace* pRace;
 };
 
-// src: RTTI (intrusive reference count and instance data types)
-struct BSIntrusiveRefCounted {
-    unsigned int refCount;
-};
 
 class TBO_InstanceData : public BSIntrusiveRefCounted {
 public:
@@ -1664,11 +1649,6 @@ float CombatAIFormulas_CalcTimeUntilReload_CombatAIFormulas_Ranged(Actor* actor)
 
 // @f4 0x1412406a0
 namespace ns_CombatAIFormulas_CalcTimeUntilReload_BGSObjectInstanceT {
-class Actor;
-class BGSEquipIndex {
-public:
-  unsigned iIndex;
-};
 extern const float TESObjectWEAP_fDefaultFireSeconds;
 class TESObjectWEAP {
 public:
@@ -2049,14 +2029,6 @@ uint32_t CombatAIFormulas_Ranged_lambda_89926b15_operator_call(void*** handle)
 
 // @f4 0x141240ed0
 namespace ns_CombatAIFormulas_Ranged_lambda_92c3e4f2_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 

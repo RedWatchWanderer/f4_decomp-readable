@@ -26,6 +26,18 @@
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
+#include "SEX.h"
+#include "BSTEventSink.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "BSTArray_inst.h"
+#include "BSTEventSource.h"
+#include "OBJ_REFR.h"
+#include "IMovementState.h"
+#include "ActorState.h"
+#include "IPostAnimationChannelUpdateFunctor.h"
+#include "ActorValueStorage.h"
+#include "BSNonReentrantSpinLock.h"
+#include "shared/Form.h"
 
 // @f4 0x1405a24c0
 namespace ns_TESActorBase_lambda_3917b636_operator_call {
@@ -71,12 +83,6 @@ bool TESActorBase_lambda_4b841932_operator_call(void* unused, Record** recordSlo
 
 // @f4 0x1405a2560
 namespace ns_TESActorBase_GetSex {
-// An actor's sex.  src: Fallout 3 twin (SEX)
-enum SEX {
-    SEX_NONE = -1,
-    SEX_MALE = 0,
-    SEX_FEMALE = 1
-};
 
 // A non-player character form: form type at 0x1a, base data flags at 0x70.  src: modding community (F4SE TESNPC)
 class TESNPC {
@@ -293,17 +299,7 @@ public:
 
 extern BGSSaveLoadGame* pSaveLoadGame;
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    uint32_t uiRefCount;
-};
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
@@ -311,25 +307,10 @@ namespace BGSInventoryListEvent {
     struct Event;
 }
 
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
-template <class T>
-class BSTEventSource {
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<T>*> pSinksA;
-    BSTArray<BSTEventSink<T>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<T>*> pPendingUnregistersA;
-    uint8_t cNotifying;
-};
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
@@ -344,9 +325,6 @@ public:
     T* pObject;
 };
 
-struct OBJ_REFR {
-    uint8_t aObjRefData[0x30];
-};
 
 class TESObjectREFR
     : public TESForm
@@ -490,16 +468,7 @@ public:
 };
 
 
-class IMovementState {
-public:
-    virtual ~IMovementState();
-};
 
-class ActorState : public IMovementState {
-public:
-    uint32_t uiMoveFlags;
-    uint32_t uiActionFlags;
-};
 
 struct BSMovementDataChangedEvent;
 class BSTransformDeltaEvent;
@@ -508,10 +477,6 @@ class bhkCharacterMoveFinishEvent;
 class bhkNonSupportContactEvent;
 class bhkCharacterStateChangeEvent;
 
-class IPostAnimationChannelUpdateFunctor {
-public:
-    virtual ~IPostAnimationChannelUpdateFunctor();
-};
 
 struct MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents {
@@ -525,10 +490,6 @@ struct NiTFlags {
     T m_uFlags;
 };
 
-class ActorValueStorage {
-public:
-    uint8_t aStorageData[0x38];
-};
 
 struct BSPointerHandleBase {
     uint32_t uiHandle;
@@ -552,10 +513,6 @@ public:
     BSTArrayBase base;
 };
 
-class BSNonReentrantSpinLock {
-public:
-    uint32_t uiLock;
-};
 
 
 class Actor
@@ -986,14 +943,6 @@ int TESActorBase_lambda_0ca6ef30_operator_call(void* apArg1)
 
 // @f4 0x1405a2f90
 namespace ns_TESActorBase_lambda_f086e72f_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 

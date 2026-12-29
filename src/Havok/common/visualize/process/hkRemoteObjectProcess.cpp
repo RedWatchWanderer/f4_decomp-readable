@@ -166,7 +166,6 @@ void hkRemoteObjectProcess_addListener(Owner* self, void* listener)
 namespace ns_hkRemoteObjectProcess_sendObject {
 // src: PC_PDB_2019 0x141a8f190
 class hkDisplaySerializeOStream;
-class hkReferencedObject;
 class hkStructureLayout {
 public:
   struct LayoutRules { int a; };
@@ -175,7 +174,6 @@ public:
 };
 class hkPlatformObjectWriter { public: class Cache; };
 class hkObjectCopier { public: enum ObjectCopierFlagBits { FLAG_NONE = 0 }; };
-template<typename T, typename S> class hkFlags { public: S m_storage; hkFlags(S s) : m_storage(s) {} };
 class hkObjectSerialize {
 public:
   static void writeObject(hkDisplaySerializeOStream* s, hkReferencedObject* o, bool a, bool b,
@@ -273,13 +271,6 @@ void hkRemoteObjectProcess_registerProcess()
 namespace ns_hkArray_hkRemoteObjectServerSideListener_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141a8f500)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -412,15 +403,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x141a8f680
 namespace ns_hkArrayBase_hkRemoteObjectServerSideListener_clearAndDeallocate {
-class hkMemoryAllocator
-{
-public:
-	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
-	virtual void bufFree(void* p, int numBytes);  // 20
-};
 
 class hkRemoteObjectServerSideListener;
 
@@ -450,11 +432,6 @@ void hkArrayBase<hkRemoteObjectServerSideListener*>::_clearAndDeallocate(hkMemor
 
 // @f4 0x141a8f6e0
 namespace ns_hkArrayBase_hkRemoteObjectServerSideListener_pushBack {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -504,13 +481,6 @@ template void hkArrayBase<hkRemoteObjectServerSideListener*>::_pushBack(hkMemory
 namespace ns_hkArray_clearAndDeallocate_hkRemoteObjectServerSideListener {
 // src: PC_PDB_2019 0x140060630 (twin 0x141a8f740)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 

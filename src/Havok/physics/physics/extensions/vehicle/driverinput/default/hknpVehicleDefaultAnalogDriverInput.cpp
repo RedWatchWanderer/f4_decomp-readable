@@ -6,6 +6,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "shared/Vector4.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141f95a70
 namespace ns_hkMath_quadReciprocalSquareRoot_hknpVehicleDefaultAnalogDriverInput {
@@ -90,13 +91,6 @@ uint8_t* hknpVehicleDriverInputAnalogStatus_clone(uint8_t* self)
 
 // @f4 0x141f95b70
 namespace ns_hknpVehicleDefaultAnalogDriverInput_calcDriverInput {
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) : m_bool(b ? 1 : 0) {}
-    char m_bool;
-};
 
 class hknpVehicleInstance;
 class hknpVehicleDriverInputStatus
@@ -219,36 +213,6 @@ namespace ns_hknpVehicleDefaultAnalogDriverInput_calcTryingToReverse {
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 #define g_vectorfConstants g_vectorfConstants_2
 
-struct hknpBodyId
-    : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdDiscriminant> {};
-struct hknpMotionId
-    : hkHandle<unsigned, 0x7fffffff, struct hknpMotionIdDiscriminant> {};
-struct hknpBody {
-  hkTransformf m_transform;
-  unsigned m_flags, m_collisionFilterInfo;
-  const void *m_shape;
-  hkUint16 m_aabb[8];
-  hknpBodyId m_id, m_nextAttachedBodyId;
-  hknpMotionId m_motionId;
-  unsigned m_broadPhaseId;
-  hkUint16 m_materialId;
-  unsigned char m_qualityAndMotionProperties[22];
-  hkUlong m_userData;
-};
-struct hknpMotion {
-  void getPointVelocity(const hkVector4f &, hkVector4f &) const;
-  hkVector4f m_centerOfMassAndMassFactor;
-  hkQuaternionf m_orientation;
-  hkHalf m_inverseInertia[4];
-  hknpBodyId m_firstAttachedBodyId;
-  unsigned m_solverId;
-  hkUint16 m_linearVelocityCage[3], m_integrationFactor, m_motionPropertiesId;
-  hkUint16 m_maxLinearAccelerationDistancePerStep,
-      m_maxRotationToPreventTunneling;
-  unsigned char m_cellIndex, m_spaceSplitterWeight;
-  hkVector4f m_linearVelocity, m_angularVelocity, m_previousStepLinearVelocity,
-      m_previousStepAngularVelocity;
-};
 struct hknpMaterialLibrary;
 class hknpThreadSafetyCheck {
 public:

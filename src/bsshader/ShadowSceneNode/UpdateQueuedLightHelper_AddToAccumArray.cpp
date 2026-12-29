@@ -11,6 +11,10 @@
 #include <new>
 #define NDEBUG
 #include <DirectXMath.h>
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/ArrayEqualFunctor.h"
+#include "shared/NiColor.h"
+#include "shared/NiFrustum.h"
 
 // Names and layouts: src: PC_PDB_2019 unless noted.
 
@@ -116,18 +120,6 @@ public:
     float m_fScale;          // 0x3c
 };
 
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator() : pCurrent(0) {}
-    explicit BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-    const T& operator*() const { return *pCurrent; }
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    BSTArrayConstIterator& operator++() { ++pCurrent; return *this; }
-
-    const T* pCurrent;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -200,11 +192,6 @@ public:
     }
 };
 
-template <class T, class U>
-struct ArrayEqualFunctor
-{
-    bool operator()(const T& arA, const U& arB) const { return arA == arB; }
-};
 
 template <class Array, class T, class Equal>
 unsigned int Find(const Array& arArray, const T& arItem, const Equal& arEqual)
@@ -303,25 +290,7 @@ public:
     };
 };
 
-class NiColor
-{
-public:
-    float r;   // 0x0
-    float g;   // 0x4
-    float b;   // 0x8
-};
 
-class NiFrustum
-{
-public:
-    float m_fLeft;
-    float m_fRight;
-    float m_fTop;
-    float m_fBottom;
-    float m_fNear;
-    float m_fFar;
-    bool m_bOrtho;
-};
 
 class NiFrustumPlanes
 {

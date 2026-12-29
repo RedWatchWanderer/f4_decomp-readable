@@ -4,6 +4,9 @@
 #include "BSHandleRefObject.h"
 #include "NiPoint3.h"
 #include "BSTSmartPointer_MovementControllerNPC_BSTSmartPointerIntrusiv_ceab66.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "BSPathingLocation.h"
+#include "shared/HandleManager.h"
 
 // src: PC_PDB_2019 0x1411f9c80 (function name, parameter names, local names)
 // src: PC_PDB_2019 (class, base, member, method and parameter names, layouts and slots)
@@ -157,7 +160,6 @@ public:
     float fTargetTime;
 };
 
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 
 // src: PC_PDB_2019 (members, the virtual destructor and its slots); a private stand-in until include/ has it
@@ -193,7 +195,6 @@ private:
     uint8_t unknown010[0x8];
 };
 
-class BSPathingLocation;
 
 // src: PDB 1.10.155 (members, the SPEED enumerators used here, the virtual slots to SetAccelerationDecelerationMult)
 class CombatPath : public CombatObject
@@ -282,7 +283,6 @@ public:
     T* pObject;
 };
 
-class HandleManager;
 
 // src: PC_PDB_2019 (GetSmartPointer and its parameters)
 template <class T, class Manager>

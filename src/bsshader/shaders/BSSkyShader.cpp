@@ -3,16 +3,10 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "BSTArray.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x14287abf0
 namespace ns_BSSkyShader_ctor {
-struct NiColorA
-{
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 class BSSkyShader;
 

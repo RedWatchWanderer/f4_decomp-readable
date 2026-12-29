@@ -16,6 +16,10 @@
 #include "shared/ListNode.h"
 #include "shared/ScrapBuffer.h"
 #include "shared/TESCondition.h"
+#include "shared/TESModel.h"
+#include "BSFixedString.h"
+#include "shared/NiTMallocInterface.h"
+#include "shared/TargetStruct.h"
 
 // @f4 0x14049f320
 namespace ns_BGSCameraPath_ctor {
@@ -428,23 +432,7 @@ public:
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);                           // looks a form up by its form ID
 
-class TESModel
-{
-public:
-    virtual ~TESModel();
-    void TESModel_LoadModelChunk(TESFile* file);                            // loads MODL/MODT
 
-    uint8_t pad08[0x30 - 0x08];
-};
-
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string);
-    const char* BSFixedString_QString() const;                            // the string (c_str)
-
-    const char* m_data;
-};
 
 class TESTexture
 {
@@ -520,10 +508,6 @@ public:
     void* m_head;       // 00
 };
 
-template <class T>
-class NiTMallocInterface
-{
-};
 
 // src: symbol map (NiTLargeArray<TESForm*, NiTMallocInterface<TESForm*> >::Compact)
 template <class T, class Allocator>
@@ -676,7 +660,6 @@ bool BGSCameraPath::Load(TESFile* file)
 // @f4 0x14049fb80
 namespace ns_BGSCameraPath_InitItemImpl {
 class TESFile;
-class MemoryManager;
 
 class TESForm {
 public:
@@ -1559,7 +1542,6 @@ void BGSCameraPath_DetachFromParent(TESForm* form)
 
 // @f4 0x1404a0ba0
 namespace ns_BGSCameraPath_InsertShotAfter {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *, int *) throw();
@@ -1776,8 +1758,6 @@ ConcreteFormFactory<BGSCameraPath, 100>::ConcreteFormFactory(const char* name)
 
 // @f4 0x1404a10f0
 namespace ns_NiTLargeArray_TESForm_NiTMallocInterface_TESForm_ctor {
-class TESForm;
-template<class T> class NiTMallocInterface;
 
 extern void* NiMalloc_uint64(size_t bytes);
 
@@ -2067,7 +2047,6 @@ void* NiFormArray_scalar_deleting_dtor(void** self, uint32_t flags) {
 
 // @f4 0x1404a1580
 namespace ns_BSSimpleList_BGSCameraShot_AddHead {
-struct MemoryManager;
 struct ListItem;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2443,11 +2422,6 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSCameraPath(void* rcx, u
 
 // @f4 0x1404a1950
 namespace ns_BSSimpleList_BGSCameraShot_IsEmpty {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
 
 extern "C" bool BSSimpleList_BGSCameraShot_IsEmpty(TargetStruct* self)
 {
@@ -2607,7 +2581,6 @@ struct ListNode
     ListNode* next;
 };
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 

@@ -4,6 +4,8 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <float.h>
+#include "NiObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x141c5c6a0
 namespace ns_BSPSysInheritVelocityModifier_CreateClone {
@@ -34,17 +36,11 @@ private:
     unsigned int previous;
 };
 
-class NiObject {
-public:
-    virtual ~NiObject();
-    unsigned int refCount;
-};
 class NiPSysModifier : public NiObject {
 public:
     void CopyMembers(NiPSysModifier* clone, NiCloningProcess& process);
     unsigned char modifierState[32];
 };
-class NiAVObject;
 class BSPSysInheritVelocityModifier : public NiPSysModifier {
 public:
     BSPSysInheritVelocityModifier();
@@ -106,9 +102,6 @@ struct MemoryContextScope {
     uint32_t saved;
 };
 
-// The base of Gamebryo's streamable objects.  src: RTTI
-class NiObject {
-};
 
 // src: RTTI
 class BSPSysInheritVelocityModifier : public NiObject {

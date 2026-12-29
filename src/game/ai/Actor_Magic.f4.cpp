@@ -18,6 +18,16 @@
 #include "IKeywordFormBase.h"
 #include "NiPoint3.h"
 #include <new>
+#include "BSNonReentrantSpinLock.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
+#include "TESObjectREFR.h"
+#include "Actor.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "ENUM_FORM_ID.h"
 
 // @f4 0x140e10e50
 #pragma push_macro("ENGINE_LOCKS_H")
@@ -53,47 +63,8 @@ namespace ns_Actor_IsRefractive {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);   // __imp_Sleep 0x142c175b8
 
 
-// 4 bytes, one word: 0 free, 1 taken. Both halves are inline in the game; Lock below is byte for byte the
-// out-of-line copy at 0x140004c90.
-class BSNonReentrantSpinLock {
-public:
-    void Lock() {
-        uint32_t tries = 0;
-        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&word), 1, 0) != 0) {
-            if (tries < 10000) {
-                ++tries;
-                Sleep(0);
-            } else {
-                Sleep(1);
-            }
-        }
-        _mm_mfence();
-    }
-    void Unlock() {
-        _mm_mfence();
-        _InterlockedExchange(reinterpret_cast<long*>(&word), 0);
-    }
 
-    uint32_t word;
-};
 
-// The scoped guard BSAutoLock<T, Policy> and its BSAutoLockDefaultPolicy come from the shared BSSpinLock.h (kit
-// 2026-11-23.3; Q5 refuses private copies). Its reference constructor locks without a test, its pointer constructor
-// locks only a non-null lock, and its destructor unlocks only a non-null lock: the `test reg,reg; je` before every
-// unlock. Construct from the lock object (reference) where the game shows no test before the lock call.
-//
-// The read and write policies over BSReadWriteLock (BSAutoLock*Policy<M>::Lock in the symbols) are ours.
-template <class M>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(M& m) { m.LockForRead(); }
-    static void Unlock(M& m) { m.UnlockRead(); }
-};
-
-template <class M>
-struct BSAutoLockWriteLockPolicy {
-    static void Lock(M& m) { m.LockForWrite(); }
-    static void Unlock(M& m) { m.UnlockWrite(); }
-};
 
 typedef BSAutoLock<BSSpinLock> BSSpinLockGuard;
 typedef BSAutoLock<BSNonReentrantSpinLock> BSNonReentrantSpinLockGuard;
@@ -590,7 +561,6 @@ struct ActorHandle {
 };
 class BGSDefaultObjectManager;
 class BGSInventoryItem;
-class BSReadWriteLock;
 class EnchantmentItem;
 class ExtraDataList;
 class MagicItem;
@@ -807,9 +777,6 @@ public:
   TESForm *object;
   Stack *stackData;
 };
-class BSReadWriteLock {
-  unsigned writerThread, lockCount;
-};
 struct BSReadLockGuard {
   BSReadWriteLock *lock;
   BSReadLockGuard(BSReadWriteLock &value) : lock(&value) {
@@ -968,7 +935,6 @@ namespace ns_Actor_PreloadPermanentMagic {
 class Actor;
 class BGSDefaultObjectManager;
 class BGSInventoryItem;
-class BSReadWriteLock;
 class EnchantmentItem;
 class ExtraDataList;
 class MagicItem;
@@ -1164,9 +1130,6 @@ public:
   TESForm *object;
   Stack *stackData;
 };
-class BSReadWriteLock {
-  unsigned writerThread, lockCount;
-};
 struct BSReadLockGuard {
   BSReadWriteLock *lock;
   BSReadLockGuard(BSReadWriteLock &value) : lock(&value) {
@@ -1298,44 +1261,8 @@ public:
     void Unload(bool force);
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-protected:
-    long refCount;
-};
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
-
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : object(nullptr) {}
-    NiPointer(const NiPointer& other) : object(other.object)
-    {
-        if (object)
-            object->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (object)
-            object->DecRefCount();
-    }
-
-private:
-    NiPointer& operator=(const NiPointer&);
-    T* object;
-};
 
 class TESObjectREFR;
 struct SmartPtr;
@@ -1426,7 +1353,6 @@ class AIProcess;
 class EffectItem;
 class MagicItem;
 class TESPackage;
-class HandleManager;
 
 template <int IndexBits, int CountBits>
 class BSUntypedPointerHandle
@@ -1496,26 +1422,7 @@ inline NiPointer<T> BSPointerHandle<T, HandleT>::Get() const
     return spRef;
 }
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    enum
-    {
-        kMask_RefCount = 0x3FF
-    };
 
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & kMask_RefCount) == 0)
-            DeleteThis();
-    }
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    uint8_t pad_0030[0xE0];
-};
 
 class MagicItem : public TESForm
 {
@@ -1861,30 +1768,9 @@ void Actor::UpdateCommandedActor(Actor* apCommander, ActiveEffect* apActiveEffec
 
 // @f4 0x140e15250
 namespace ns_Actor_TransferCommandedActor {
-class HandleManager;
 class ActiveEffect;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
 class BSUntypedPointerHandle
@@ -2169,7 +2055,6 @@ namespace ns_DrinkPotionSuccessCallback {
 // src: PC_PDB_2019 0x140e16230 (function name, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, method and layout of the stand-in types; untouched ranges are gaps named by their offset)
 
-class Actor;
 class ActorCause;
 class ActorValueInfo;
 class BGSAnimationSequencer;
@@ -2194,7 +2079,6 @@ struct TrapData;
 struct TrapEntry;
 struct TargetEntry;
 enum BIPED_OBJECT {};
-enum BGSEquipIndex {};
 enum EQUIP_TYPE {};
 enum IO_TASK_PRIORITY {};
 enum ITEM_REMOVE_REASON
@@ -2412,12 +2296,6 @@ class AlchemyItem : public MagicItem
 {
 };
 
-// src: PDB 1.10.155 (class; the size, 0x490)
-class Actor : public TESObjectREFR
-{
-public:
-    uint8_t unknown110[0x380];
-};
 
 // src: PC_PDB_2019 0x140ec2130, 0x140ec2180; src: PDB 1.10.155 (class, the first base, the nested struct
 // ScopedInventoryChangeMessageContext with its members, the constructor and the destructor)
@@ -2502,12 +2380,6 @@ public:
     BSTArrayIterator<T> end() const { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->data) + size); }
 };
 
-// src: PC_PDB_2019 (class name)
-class TESForm {
-public:
-    char Unknown00[0x1a];
-    unsigned char cFormType;   // +0x1a
-};
 
 // An equipped item: the object, its instance data, the slot and the equip index.  src: PC_PDB_2019 (struct name).
 // Reasoned layout.
@@ -2826,28 +2698,6 @@ enum ForEachResult
 };
 }
 
-// The heap allocator's const buffer accessor, which BSTArray.h declares, with the body of the game's own copy
-// (0x1400248f0); the game's code inlines it.// src: PDB 1.10.155 (member, the constructors, the destructor, dereference, increment and the comparison with their
-// parameters); the copy constructor member-wise and the destructor empty
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-    BSTArrayConstIterator(const BSTArrayConstIterator& aIt) : pCurrent(aIt.pCurrent) {}
-    ~BSTArrayConstIterator() {}
-
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-    bool operator!=(const BSTArrayConstIterator& aCIt) const { return pCurrent != aCIt.pCurrent; }
-
-protected:
-    const T* pCurrent;
-};
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: QEmpty, the const begin and end and the member
 // template ForEach with its parameter); the inline members with their bodies as the template defines them; an empty
@@ -2894,12 +2744,6 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (the virtual destructor, the base); private stand-ins until include/ has them
-class TESForm
-{
-public:
-    virtual ~TESForm();
-};
 
 class TESBoundObject : public TESForm
 {
@@ -2933,13 +2777,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (Lock and Unlock): the read-lock policy of the shared BSAutoLock; the parameter name is ours
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
 // src: PDB 1.10.155 (members, the member template ForEach (its overload for a const functor) with its parameter); a
 // private stand-in until include/ has it
@@ -3039,9 +2876,6 @@ namespace BSContainer
     };
 }
 
-enum ENUM_FORM_ID
-{
-};
 
 
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
@@ -3087,7 +2921,6 @@ class TESBoundObject;
 
 class ExtraDataList;
 class TBO_InstanceData;
-class TESForm;
 
 // src: PC_PDB_2019 (ExtraDataList::GetInstanceData)
 class ExtraDataList

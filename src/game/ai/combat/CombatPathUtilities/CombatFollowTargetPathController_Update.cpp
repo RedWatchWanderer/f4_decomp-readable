@@ -11,6 +11,8 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <math.h>
+#include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 extern float AITimer_fTimer;
 extern const float fCombatFollowTargetUpdateTime_uValue_str;
@@ -26,8 +28,6 @@ extern const float fCombatFollowTargetStationarySpeedThreshold_uValue_str;
 extern const float fCombatFollowTargetStationaryDistanceOffset_uValue_str;
 
 class BSNavmeshInfo;
-class BSTArrayHeapAllocator;
-template <class T0, class T1> class BSTArray;
 
 class BSPathingLocation
 {

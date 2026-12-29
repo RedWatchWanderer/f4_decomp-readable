@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "Setting.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1413b4b70
 namespace ns_GameScript_mem_VisualEffect_Stop {
@@ -117,7 +118,6 @@ public:
 }
 
 
-class TESObjectREFR;
 struct VisualEffectManager;
 extern VisualEffectManager* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 void ProcessLists_FinishModelEffect(VisualEffectManager* manager, TESObjectREFR* target, void* art);

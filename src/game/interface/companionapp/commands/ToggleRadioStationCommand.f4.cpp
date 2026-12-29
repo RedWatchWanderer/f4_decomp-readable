@@ -1,6 +1,8 @@
 // Functions of game/interface/companionapp/commands/ToggleRadioStationCommand in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stddef.h>
+#include "shared/PipboyValue.h"
+#include "MemoryManager.h"
 
 // @f4 0x1409fbb40
 namespace ns_ToggleRadioStationCommand_DoExecute {
@@ -54,17 +56,6 @@ template <class Value> struct PropertyIndex {
 
 struct JsonValue;
 struct BinarySerializer;
-struct PipboyValue {
-  virtual ~PipboyValue();
-  virtual void CleanDirtyToGame() = 0;
-  virtual void Serialize(JsonValue *) = 0;
-  virtual void SerializeChanges(BinarySerializer *, bool) = 0;
-  virtual unsigned char GetType() = 0;
-  virtual void changed() = 0;
-  unsigned id;
-  bool dirtyGame, dirtyCompanion;
-  PipboyValue *parent;
-};
 
 template <class T> struct PipboyScalar : PipboyValue {
   T value;
@@ -111,7 +102,6 @@ namespace RadioManager {
 void EnablePlayerRadio(bool abEnable, bool abPlayOnOffSound);
 }
 
-class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);

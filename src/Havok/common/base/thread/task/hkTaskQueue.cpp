@@ -590,11 +590,6 @@ public:
     void leave() { LeaveCriticalSection(&m_section); }
     _RTL_CRITICAL_SECTION m_section;
 };
-template <class TYPE, TYPE INVALID_VALUE, class DISCRIMINANT>
-struct hkHandle {
-    TYPE value() const { return m_value; }
-    TYPE m_value;
-};
 class hkTask;
 class hkTaskGraph { public: struct TaskIdDiscriminant {}; typedef hkHandle<unsigned short, 0xffff, TaskIdDiscriminant> TaskId; };
 class hkTaskScheduler {
@@ -666,12 +661,6 @@ int hkTaskQueue_finishTaskAndGetNext(void* pThis, void* nextTask, int waitingMod
 namespace ns_hkTaskQueue_finishTaskAndGetNextInGraph {
 // src: PC_PDB_2019 0x141762430
 
-// A handle to one graph node: the value and the discriminant tag type.
-template <class T, unsigned char N, class D>
-struct hkHandle
-{
-    T m_value;
-};
 
 class hkTaskQueue
 {
@@ -1155,13 +1144,6 @@ public:
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 struct Elem
 {
@@ -1208,15 +1190,6 @@ public:
 	virtual void Free(void* p, int numBytes);
 };
 
-class hkContainerTempAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Free(void* p, int numBytes);
-};
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
@@ -1285,21 +1258,6 @@ struct hkContainerHeapAllocator {
     void bufFree(void* p, int numBytes) { get().bufFree(p, numBytes); }
 };
 
-template <class T>
-class hkArrayBase {
-public:
-    enum {
-        CAPACITY_MASK = 0x3fffffff,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    void clear() { m_size = 0; }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class T, class Allocator>
 class hkArray : public hkArrayBase<T> {
@@ -1576,15 +1534,6 @@ void Object::hkTaskQueue_dtor()
 namespace ns_hkTaskScheduler_dtor {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-class hkMemoryAllocator
-{
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void bufFree(void* p, int numBytes);
-};
 
 struct hkTaskSchedulerTaskInfo
 {
@@ -2028,45 +1977,13 @@ namespace ns_hkMinHeap_addEntry {
 typedef uint8_t hkUint8;
 typedef uint32_t hkUint32;
 
-class hkMemoryAllocator;
 
-struct hkContainerHeapAllocator
-{
-    // hkContainerHeapAllocator::s_alloc
-    static hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-};
 
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int elementSize);
-};
 
 class hkPlacementNewArg;
 inline void* operator new(size_t, hkPlacementNewArg* p) throw() { return p; }
 inline void operator delete(void*, hkPlacementNewArg*) throw() {}
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
-    T& operator[](int i) { return m_data[i]; }
-    const T& operator[](int i) const { return m_data[i]; }
-
-    void pushBack(const T& e)
-    {
-        if (m_size == getCapacity())
-            hkArrayUtil::_reserveMore(Allocator::hkContainerHeapAllocator_s_alloc, this, sizeof(T));
-        ::new (reinterpret_cast<hkPlacementNewArg*>(&m_data[m_size])) T(e);
-        m_size++;
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 namespace hkAlgorithm
 {
@@ -2080,11 +1997,6 @@ namespace hkAlgorithm
     }
 }
 
-template<typename TYPE, TYPE INVALID_VALUE, typename DISCRIMINANT>
-struct hkHandle
-{
-    TYPE m_value;
-};
 
 class hkTaskQueue
 {
@@ -2142,29 +2054,8 @@ typedef uint8_t hkUint8;
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) : m_bool(char(b)) {}
 
-    void operator=(bool b) { m_bool = b ? 1 : 0; }
 
-    char m_bool;
-};
-
-template<typename TYPE, TYPE INVALID_VALUE, typename DISCRIMINANT>
-struct hkHandle
-{
-    hkHandle() {}
-    explicit hkHandle(TYPE i) : m_value(i) {}
-
-    TYPE value() const { return m_value; }
-
-    TYPE m_value;
-};
-
-struct hkContainerHeapAllocator;
 
 template<typename T, typename Allocator>
 class hkArray
@@ -2180,17 +2071,7 @@ public:
     int m_capacityAndFlags;
 };
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    mutable hkUint32 m_memSizeAndRefCount;
-};
 
 class hkCriticalSection
 {
@@ -2214,29 +2095,9 @@ class hkTask : public hkReferencedObject
 {
 };
 
-class hkStreamWriter;
 
-class hkOstream : public hkReferencedObject
-{
-public:
-    hkOstream& operator<<(const char* str);
-    hkOstream& operator<<(int i);
 
-    hkStreamWriter* m_writer;
-};
 
-class hkErrStream : public hkOstream
-{
-public:
-    hkErrStream(void* buf, int bufSize);
-    virtual ~hkErrStream();
-};
-
-class hkError
-{
-public:
-    static int messageError(int id, const char* description, const char* file, int line);
-};
 
 struct hkTaskGraph
 {
@@ -2486,15 +2347,6 @@ public:
 	virtual void Free(void* p, int numBytes);
 };
 
-class hkContainerTempAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Free(void* p, int numBytes);
-};
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
@@ -2689,13 +2541,6 @@ int hkMinHeap<hkTaskQueue::PrioritizedTask>::downHeap( int i )
 namespace ns_hkFreeListArray_grow_hkTaskQueue {
 // Havok: free-list array of task-queue graph records; grow() enlarges the storage and threads the new slots onto the free list.
 
-// src: Havok (class name)
-struct hkResult {
-    hkResult() {}
-    hkResult(int value) : m_enum(value) {}
-
-    int m_enum;  // src: Havok
-};
 
 // src: Havok (class name)
 class hkMemoryAllocator {
@@ -2705,53 +2550,9 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-// src: Havok (class name)
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
-// src: Havok (class name)
-class hkArrayUtil {
-public:
-    // src: PC_PDB_2019 0x1414d7140
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int elementSize);
-};
 
-// src: Havok (class name)
-template <class T, class Allocator = hkContainerHeapAllocator>
-class hkArray {
-public:
-    enum {
-        CAPACITY_MASK = 0x3FFFFFFF  // src: Havok
-    };
 
-    int getSize() const { return m_size; }
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void reserveExactly(int n)
-    {
-        if (getCapacity() < n) {
-            hkArrayUtil::_reserve(Allocator::get(), this, n, int(sizeof(T)));
-        }
-    }
-
-    void expandByUnchecked(int n) { m_size += n; }
-
-    T& operator[](int i) { return m_data[i]; }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// src: Havok (class name)
-template <typename TYPE, TYPE INVALID_VALUE, typename DISCRIMINANT>
-struct hkHandle {
-    explicit hkHandle(int value) : m_value(static_cast<TYPE>(value)) {}
-    TYPE value() const { return m_value; }
-
-    TYPE m_value;  // src: Havok
-};
 
 // src: Havok (class name)
 class hkTaskQueue {
@@ -2982,45 +2783,13 @@ namespace ns_hkMinHeap_upHeap {
 typedef uint8_t hkUint8;
 typedef uint32_t hkUint32;
 
-class hkMemoryAllocator;
 
-struct hkContainerHeapAllocator
-{
-    // hkContainerHeapAllocator::s_alloc
-    static hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-};
 
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int elementSize);
-};
 
 class hkPlacementNewArg;
 inline void* operator new(size_t, hkPlacementNewArg* p) throw() { return p; }
 inline void operator delete(void*, hkPlacementNewArg*) throw() {}
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
-    T& operator[](int i) { return m_data[i]; }
-    const T& operator[](int i) const { return m_data[i]; }
-
-    void pushBack(const T& e)
-    {
-        if (m_size == getCapacity())
-            hkArrayUtil::_reserveMore(Allocator::hkContainerHeapAllocator_s_alloc, this, sizeof(T));
-        ::new (reinterpret_cast<hkPlacementNewArg*>(&m_data[m_size])) T(e);
-        m_size++;
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 namespace hkAlgorithm
 {
@@ -3034,13 +2803,6 @@ namespace hkAlgorithm
     }
 }
 
-template<typename TYPE, TYPE INVALID_VALUE, typename DISCRIMINANT>
-struct hkHandle
-{
-    void operator=(const hkHandle& other) { m_value = other.m_value; }
-
-    TYPE m_value;
-};
 
 class hkTaskQueue
 {

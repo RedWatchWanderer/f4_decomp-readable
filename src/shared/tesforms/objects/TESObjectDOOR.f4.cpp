@@ -28,6 +28,11 @@
 #include <xmmintrin.h>
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
+#include "shared/HandleManager.h"
+#include "shared/BSTValueEvent.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTArrayIterator.h"
+#include "BSTEventSink.h"
 
 // @f4 0x14033b140
 namespace ns_TESObjectDOOR_ClearData {
@@ -342,7 +347,6 @@ class DoorTeleportData;
 class ExtraLock;
 class BSSoundHandle;
 
-class HandleManager;
 extern unsigned int BSUntypedPointerHandle_21_5_hNull; // BSUntypedPointerHandle<21, 5>::hNull, which the shared header does not declare
 
 // A handle to nothing: the null handle is a static member of the handle class, which the shared header does not declare, so it is read by its address.
@@ -665,13 +669,6 @@ public:
 
     char AlignedBuffer;
     bool hasValue;
-};
-template <class T> class BSTValueEvent
-{
-public:
-    BSTValueEvent(T&& arValue) : OptionalValue(static_cast<T&&>(arValue)) {}
-
-    BSTOptional<T> OptionalValue;
 };
 struct PickRefStateChangedEvent : public BSTValueEvent<bool>
 {
@@ -1683,21 +1680,6 @@ struct ScopedMemoryContext {
   ~ScopedMemoryContext() throw() { etMemContextS = previous; }
 };
 
-struct BSTArrayIteratorBase {
-  ~BSTArrayIteratorBase() throw() {}
-};
-template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
-  T *current;
-  explicit BSTArrayIterator(T *p) : current(p) {}
-  T &operator*() const { return *current; }
-  BSTArrayIterator &operator++() {
-    ++current;
-    return *this;
-  }
-  bool operator!=(const BSTArrayIterator &other) const {
-    return current != other.current;
-  }
-};
 template <class T> struct HeapArray : BSTArrayHeapAllocator, BSTArrayBase {
   typedef BSTArrayIterator<T> Iterator;
   HeapArray() throw() {
@@ -2853,11 +2835,6 @@ public:
     T& operator[](uint32_t auiIndex) { return ((T*)this->data)[auiIndex]; }
 };
 
-class TESForm
-{
-public:
-    char pad00[0x20];
-};
 
 class TESWorldSpace;
 class TESObjectREFR;
@@ -3256,12 +3233,6 @@ namespace BSTGlobalEvent {
 }
 struct AutoLoadDoorRolloverEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();

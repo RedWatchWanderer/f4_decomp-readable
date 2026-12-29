@@ -3,6 +3,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <new>
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141b93840
 namespace ns_BSResourceNiBinaryStream_ctor_BSTSmartPointer {
@@ -219,12 +220,6 @@ private:
     T* pointer;
 };
 
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-private:
-    size_t absoluteCurrentPos;
-};
 class BSResourceNiBinaryStream : public NiBinaryStream {
 public:
     virtual ~BSResourceNiBinaryStream();

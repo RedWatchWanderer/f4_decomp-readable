@@ -12,6 +12,8 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include <stddef.h>
+#include "NiBound.h"
+#include "NiObject.h"
 
 // @f4 0x141cab970
 namespace ns_BSMultiBoundAABB_CreateClone {
@@ -353,12 +355,6 @@ namespace ns_BSMultiBoundAABB_CheckBound_NiBound {
 using namespace DirectX;
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    union { float m_fRadius; int m_iRadiusAsInt; };
-};
 
 class BSMultiBoundShape
 {
@@ -423,9 +419,6 @@ public:
 };
 
 
-class NiObject : public NiRefObject
-{
-};
 
 class BSMultiBoundShape : public NiObject
 {
@@ -513,7 +506,6 @@ struct __declspec(align(16)) XMFLOAT4A {
 };
 }
 
-class NiObject : public NiRefObject {};
 
 class BSMultiBoundShape : public NiObject {
 public:

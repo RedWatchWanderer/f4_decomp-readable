@@ -9,6 +9,14 @@
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "NiPoint4.h"
+#include "NiMatrix3.h"
+#include "NiTransform.h"
+#include "NiPointer.h"
+#include "shared/BSShader.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "Setting.h"
 
 // @f4 0x1428316e0
 namespace ns_BSWaterShaderProperty_CreateClone {
@@ -686,13 +694,6 @@ Material** BSWaterShaderProperty_GetRenderPasses_LocalMap(Property* self, Geomet
 namespace ns_BSWaterShaderProperty_GetDebugRenderPasses {
 // src: PC_PDB_2019 0x1428321d0
 
-struct NiPoint4 { float x, y, z, w; };
-struct NiMatrix3 { NiPoint4 m_pEntry[3]; };
-struct NiTransform {
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
 
 struct TextureHeader {
@@ -724,41 +725,11 @@ public:
     BSGraphicsTexture* pRendererTexture;
 };
 
-template <class T> class NiPointer {
-public:
-    T* m_pObject;
-    NiPointer(T* p) : m_pObject(p) { if (m_pObject) m_pObject->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    T* operator->() const { return m_pObject; }
-};
 
-class BSShader;
 class BSLight;
 class BSShaderProperty;
 
-class NiObjectNET : public NiObject {
-public:
-    void* m_kName;
-    void* m_spControllers;
-    void* pExtra;
-};
 
-class NiAVObject : public NiObjectNET {
-public:
-    void* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    void* m_spCollisionObject;
-    unsigned __int64 m_uFlags;
-    unsigned __int64 uiUserData;
-    float fFadeAmount;
-    unsigned char eMultType;
-    unsigned char cMeshLODFadingLevel;
-    unsigned char ucCurrentMeshLODLevel;
-    unsigned char ucPreviousMeshLODLevel;
-};
 
 class BSGeometry : public NiAVObject {
 public:
@@ -1202,15 +1173,7 @@ int init_BSWaterShaderProperty_WaterColorMult()
 
 // @f4 0x142b4bc20
 namespace ns_init_BSWaterShaderProperty_bForceLowDetailWater {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -1249,16 +1212,7 @@ void init_BSWaterShaderProperty_ms_RTTI()
 
 // @f4 0x142c093b0
 namespace ns_atexit_BSWaterShaderProperty_bForceLowDetailWater {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* BSWaterShaderProperty_bForceLowDetailWater;

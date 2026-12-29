@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <cstdint>
 #include <stdint.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141de71a0
 namespace ns_hkbStateMachine_staticClass {
@@ -273,12 +274,6 @@ void cleanupLoadedObjecthkbStateMachineStateInfo(Object* apArg1)
 
 // @f4 0x141de73b0
 namespace ns_getVtablehkbStateMachineStateInfo {
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_finishing;
-    hkFinishLoadedObjectFlag() : m_finishing(0) {}
-};
 
 class hkStringPtr
 {

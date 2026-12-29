@@ -7,6 +7,9 @@
 #include "NiRefObject.h"
 #include "NiObject.h"
 #include <xmmintrin.h>
+#include "NiPointer.h"
+#include "shared/BSStreamHeader.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141bb6a10
 namespace ns_NiParticles_CopyMembers {
@@ -247,41 +250,12 @@ void NiParticles_LoadBinary(Object_141bb6ac0* object, SaveData_141bb6ac0* data)
 namespace ns_NiParticles_LinkObject {
 // src: PC_PDB_2019 0x141bb6c50
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount() {
-        long lCount = _InterlockedDecrement((long*)&m_uiRefCount);
-        if (lCount == 0) {
-            DeleteThis();
-        }
-    }
-    unsigned int m_uiRefCount;
-};
 
-template <class T> class NiPointer {
-public:
-    NiPointer& operator=(T* pObject) {
-        T* pOld = m_pObject;
-        if (pOld != pObject) {
-            if (pObject) pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld) pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* m_pObject;
-};
 
 class NiObject : public NiRefObject {};
 class NiParticlesData : public NiObject {};
 class NiShadeProperty;
 
-struct BSStreamHeader {
-    unsigned int uiVersion;
-};
 
 class NiStream {
 public:
@@ -459,25 +433,7 @@ public:
     unsigned char unknown008[0x8];
 };
 
-// Gamebryo's binary stream (layout after CommonLibF4 NiBinaryStream.h).
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual size_t DoWrite(const void* buffer, size_t bytes);   // src: CommonLibF4 NiBinaryStream.h, slot 06
 
-    // Writes the bytes and advances the stream's position by what was written.
-    void Write(const void* buffer, size_t bytes) { absoluteCurrentPos += DoWrite(buffer, bytes); }
-
-    size_t absoluteCurrentPos;   // src: CommonLibF4 NiBinaryStream.h
-};
-
-class BSFixedString;
 
 // Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).

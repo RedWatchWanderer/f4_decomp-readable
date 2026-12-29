@@ -2,6 +2,10 @@
 #include "f4_common.h"
 #include <string.h>
 #include "NiPoint3.h"
+#include "shared/NiColorA.h"
+#include "MemoryManager.h"
+#include "shared/NiQuaternion.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c638b0
 namespace ns_NiPSysData_CopyMembers {
@@ -60,11 +64,6 @@ public:
     float w, x, y, z;
 };
 
-class NiColorA
-{
-public:
-    float r, g, b, a;
-};
 
 struct NiBound
 {
@@ -240,7 +239,6 @@ void NiPSysData::CopyMembers(NiPSysData* pkDest, NiCloningProcess& kCloning)
 
 // @f4 0x141c63d40
 namespace ns_NiPSysData_LoadBinary {
-class MemoryManager;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);
@@ -266,19 +264,7 @@ public:
     unsigned char flags[6];
     NiParticleInfo();
 };
-class NiQuaternion { float w, x, y, z; };
 extern void NiQuaternion_ToAngleAxis(const NiQuaternion *self, float &angle, NiPoint3 &axis);
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    virtual bool IsGood() const;
-    virtual void Seek(int);
-    virtual size_t GetPosition() const;
-    virtual void CopyFrom(NiBinaryStream*);
-    virtual size_t DoRead(void *, size_t);
-    size_t m_uiAbsoluteCurrentPos;
-    void Read(void *dest, size_t size) { m_uiAbsoluteCurrentPos += DoRead(dest, size); }
-};
 class NiStream {
 public:
     char streamHeader[0x200];

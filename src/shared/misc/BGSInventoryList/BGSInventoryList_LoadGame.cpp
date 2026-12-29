@@ -9,8 +9,10 @@
 #include "BSTEventSource.h"
 #include "BSPointerHandle.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
+#include "TESForm.h"
+#include "TESObjectREFR.h"
+#include "shared/BGSSaveLoadScrapBuffer.h"
 
-class TESForm;
 class TESBoundObject;
 
 class ExtraDataList {
@@ -21,7 +23,6 @@ public:
 };
 
 class BGSLoadFormBuffer;
-class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 // Each event takes a separate by-value copy of the owner handle.
@@ -190,12 +191,6 @@ public:
     unsigned char cVersion;
 };
 
-class BGSSaveLoadScrapBuffer {
-public:
-    char* pBuffer;
-    ScrapHeap* pScrapHeap;
-    unsigned int uiSize;
-};
 
 class BGSLoadGameBuffer {
 public:

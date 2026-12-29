@@ -1,13 +1,8 @@
 #include "MemoryManager.h"
 #include "havok_base.h"
+#include "shared/CriticalSection.h"
+#include "shared/IMemoryStore.h"
 
-struct CriticalSection {
-  void *debugInfo;
-  long lockCount, recursionCount;
-  void *owner;
-  void *semaphore;
-  size_t spinCount;
-};
 extern "C" __declspec(dllimport) void EnterCriticalSection(CriticalSection *);
 extern "C" __declspec(dllimport) void LeaveCriticalSection(CriticalSection *);
 class BSCriticalSection {
@@ -27,9 +22,6 @@ public:
   CriticalSection *pLock;
 };
 
-struct IMemoryStore {
-  virtual ~IMemoryStore();
-};
 struct __declspec(novtable) IMemoryHeap : public IMemoryStore {};
 
 class HeapBlock;

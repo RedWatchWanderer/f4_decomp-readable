@@ -38,6 +38,15 @@
 #include "shared/ScatterTableCounts.h"
 #include "shared/SourceStruct.h"
 #include "shared/TableEntry.h"
+#include "shared/Form.h"
+#include "shared/ReadWriteLock.h"
+#include "shared/HashEntry.h"
+#include "shared/ScatterEntry.h"
+#include "shared/Vector3.h"
+#include "havok_base.h"
+#include "TESObjectREFR.h"
+#include "BSExtraData.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140426410
 namespace ns_BSTArray_dtor_ActorValueEvents {
@@ -416,11 +425,6 @@ struct ActorValueEvents_ActorValueChangedEventSinkPtrArray : BSTArrayHeapAllocat
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<ActorValueEvents::ActorValueChangedEvent>
 struct ActorValueEvents_ActorValueChangedEventSource {
@@ -476,11 +480,6 @@ struct Activation_EventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<Activation::Event>
 struct Activation_EventSource {
@@ -645,10 +644,6 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-// Reference-counted block whose count is the first word.
-struct RefCountedBlock {
-    long refCount;
-};
 
 // Holder of one reference: the counted block at offset 8 and a second pointer at offset 0x10.
 struct ReferenceHolder {
@@ -1146,71 +1141,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void hkSignal2_GlobalSlot_operator_delete_hknpEventHandlerInput(void* p)
@@ -2596,7 +2533,6 @@ enum ENUM_FORM_ID {
     kFormType_AMMO = 0x2C
 };
 
-class TESObjectREFR;
 class TESAmmo;
 
 class TESBoundObject {
@@ -2918,7 +2854,6 @@ enum ForEachResult {
 
 class TESBoundObject;
 class TESObjectREFR;
-class NiPoint3;
 
 // A handle that refers to a reference; it is returned by value through a caller buffer.
 template <class T>
@@ -3406,7 +3341,6 @@ void* DeleteNiTMapBase(void* object, uint32_t flags) {
 
 // @f4 0x140428fb0
 namespace ns_ActorValueOwner_scalar_deleting_dtor {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -3458,7 +3392,6 @@ void* BGSInventoryList_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x140429060
 namespace ns_BSHandleRefObject_scalar_deleting_dtor {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
 extern long NiRefObject_ms_uiObjects;    // count of live reference-counted objects
@@ -4165,7 +4098,6 @@ class TESObjectCELL;
 class BGSKeyword;
 class BGSPreviewTransformData;
 class ScrapHeap;
-class BSExtraData;
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 
@@ -4226,12 +4158,6 @@ public:
     BGSSoundTagComponent SoundTagComponent;
 };
 
-// src: modding community
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    long refCount;
-};
 
 template <class Event>
 class BSTEventSink {
@@ -5314,11 +5240,6 @@ void NiCamera::BSTArray_Clear_BSPointerHandle_Actor(bool enable)
 
 // @f4 0x14042a310
 namespace ns_BSTArray_Clear_BipedAnim {
-class MemoryManager
-{
-public:
-    void Deallocate(void* memory, bool aligned);
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -5341,13 +5262,6 @@ struct SharedData
     }
 };
 
-class BSScrapArrayAllocator
-{
-public:
-    void* heap;
-    void* data;
-    uint32_t capacity;
-};
 
 struct SharedDataArray : BSScrapArrayAllocator, BSTArrayBase
 {
@@ -5927,7 +5841,6 @@ void BSTArray_DestructItems_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_BS
 
 // @f4 0x14042aa40
 namespace ns_BSTArray_DestructItems_BipedAnim {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int*);
@@ -5946,12 +5859,6 @@ public:
 };
 
 class ScrapHeap;
-class BSScrapArrayAllocator {
-protected:
-    ScrapHeap* allocator;
-    void* data;
-    unsigned capacity;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class Policy> class BSTSmartPointer {
@@ -7786,12 +7693,6 @@ namespace ns_TESTopic_GetSceneforTopic {
 // Anonymous-namespace hash map lookup: opens with a bucket scan.
 // src: string in the executable (staging neighbours) + verified twin 0x1400dabf0
 
-struct HashEntry
-{
-    unsigned long long key;
-    unsigned long long value;
-    HashEntry* next;
-};
 
 struct HashMap
 {
@@ -8200,14 +8101,6 @@ void BSTArray_InitialReserve_BSTTuple_bhkNPCollisionObject(void* self, uint32_t 
 
 // @f4 0x14042b900
 namespace ns_BSTArray_ColObjSaveLoad_BSScrapArrayAllocator_InitialReserve {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -9631,7 +9524,6 @@ bool TESTopicInfo::QHasCustomOutputModel() const
 
 // @f4 0x14042d1e0
 namespace ns_TESObjectREFR_QHasExtra {
-struct Form;
 struct ExtraData;
 struct InventoryList;
 struct LoadedReference;
@@ -9656,11 +9548,6 @@ struct EventSource
     uint8_t notifying;
 };
 
-struct ReadWriteLock
-{
-    uint32_t ownerThread;
-    uint32_t state;
-};
 
 struct ExtraDataRecords
 {
@@ -10334,11 +10221,6 @@ extern "C" void BSReadWriteLock_LockForWrite(void* lock);
 // The locked update.  src: traced callee
 extern "C" void BaseExtraList_RemoveAllDefault(void* p, bool a2);
 
-// The read/write lock.  src: reasoned name
-class BSReadWriteLock {
-public:
-    void UnlockWrite();
-};
 
 // Holds the write lock for a scope.  src: reasoned name
 struct LockGuard {
@@ -10373,12 +10255,6 @@ void ExtraDataList_RemoveAllDefault(Self* self, bool a2)
 
 // @f4 0x14042e040
 namespace ns_BSTScatterTableBase_RemoveAtImpl_RefrAudioUtils {
-struct HashEntry
-{
-    uint32_t key;
-    uintptr_t value;
-    HashEntry* next;
-};
 
 struct HashTable
 {
@@ -11121,12 +10997,6 @@ bool BSTScatterTableKernel_SetAt_ushort_bool_BSTScatterTableHeapAllocator(SetTab
 
 // @f4 0x14042eaf0
 namespace ns_BSTScatterTableKernel_SetAt_TESObjectREFR_2 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -12498,13 +12368,6 @@ hkVector4Comparison_14042fc30 hkVector4_14042fc30::hkVector4f_equal(const hkVect
 
 // @f4 0x14042fc40
 namespace ns_hkVector4f_equals3 {
-struct Vector3
-{
-    float x;
-    float y;
-    float z;
-    float unknown00c;
-};
 
 int hkVector4f_equals3(const Vector3& object, const Vector3& other, float tolerance)
 {

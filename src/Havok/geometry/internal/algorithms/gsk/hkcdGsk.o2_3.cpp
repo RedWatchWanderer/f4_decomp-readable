@@ -6,6 +6,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141517420
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -169,12 +170,6 @@ extern const hkInt8 hkcdGskBase_vertexToEdgeLut[];
 extern const hkUint8 hkVector4Comparison_maskToFirstIndex_2[];
 extern const hkFloat32 real_358637be;
 
-class hkcdVertex : public hkVector4
-{
-	public:
-		__forceinline const hkcdVertex& operator=( const hkcdVertex& p ) { assign(p); return *this; }
-		__forceinline void assign( hkVector4Parameter p ) { m_quad = p.m_quad; }
-};
 
 // src: Havok 2014.1 Geometry/Internal/Algorithms/ClosestPoint/hkcdClosestPointSegmentSegment.inl
 // @f4-second-body 0x14151b7d0

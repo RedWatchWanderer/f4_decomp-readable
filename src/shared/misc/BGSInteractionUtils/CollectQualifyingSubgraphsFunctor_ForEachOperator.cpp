@@ -3,6 +3,7 @@
 #include "BSScrapArray.h"
 #include "IKeywordFormBase.h"
 #include "BSFixedString.h"
+#include "shared/SubgraphIdentifier.h"
 
 class BGSKeyword;
 
@@ -35,11 +36,6 @@ public:
     };
 };
 
-// The identifier of one animation subgraph (8 bytes; its fields are not used here).
-struct SubgraphIdentifier
-{
-    uint64_t uiValue;
-};
 
 namespace BSContainer
 {

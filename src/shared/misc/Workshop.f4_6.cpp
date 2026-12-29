@@ -9,6 +9,7 @@
 #include "NiPoint4.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "NiExtraData.h"
 
 // @f4 0x1401fe530
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -85,7 +86,6 @@ public:
 };
 
 
-class NiExtraData;
 
 class NiObjectNET
 {

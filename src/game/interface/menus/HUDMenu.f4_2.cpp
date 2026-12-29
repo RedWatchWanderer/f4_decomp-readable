@@ -2,13 +2,16 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
+#include "BSTSingletonImplicit.h"
+#include "BSTEventSink.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141279ea0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_PowerArmorGeometry_ctor {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSFixedString;
 class NiAVObject;
 class NiNode;
 class TESImageSpaceModifier;
@@ -40,10 +43,6 @@ public:
   char data[0x6d0];
   TESImageSpaceModifier* pPipboyImageSpace;
 };
-template <class T> class BSTSingletonImplicit {
-public:
-  static T& QInstance();
-};
 
 class IAnimationGraphManagerHolder {
 public:
@@ -57,10 +56,6 @@ public:
   char data[0x10];
 };
 
-template <class E> class BSTEventSink {
-public:
-  virtual ~BSTEventSink();
-};
 template <class E> class BSTEventSource {
 public:
   void RegisterSink(BSTEventSink<E>* apSink);
@@ -96,7 +91,6 @@ const HUDModeInitParams& QPowerArmorGeometryModesA();
 extern BSTEventSource<PreloadPowerArmor::Event>& PreloadPowerArmor_QEventSource();
 extern BSTEventSource<ExitPowerArmor::Event>& ExitPowerArmor_QEventSource();
 
-template <class T, class A> class BSTArray : public A, public BSTArrayBase {};
 
 class PowerArmorGeometry : public SimpleAnimationGraphManagerHolder,
                            public BSIntrusiveRefCounted,

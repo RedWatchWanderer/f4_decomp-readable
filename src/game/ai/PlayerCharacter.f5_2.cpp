@@ -46,6 +46,16 @@
 #include "NiTransform.h"
 #include <xmmintrin.h>
 #include "shared/hknpThreadSafetyCheck.h"
+#include "shared/HandleManager.h"
+#include "BSPointerHandle.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/ProcessLists.h"
+#include "IPostAnimationChannelUpdateFunctor.h"
+#include "IMovementInterface.h"
+#include "IMovementState.h"
+#include "ActorState.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/TESCamera.h"
 
 // @f4 0x140e9ac60
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -72,7 +82,6 @@ class BSNavmeshInfo;
 class BSPathingCell;
 class DoorTeleportData;
 class ExtraDataList;
-class HandleManager;
 class IOManager;
 class Pathing;
 class PathingLockData;
@@ -1349,43 +1358,7 @@ bool PlayerCharacter::HandlePositionPlayerRequest()
 
 // @f4 0x140e9c730
 namespace ns_PlayerCharacter_CanFastTravel {
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  void IncRefCount() {
-    _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount));
-  }
-  void DecRefCount() {
-    if ((_InterlockedDecrement(reinterpret_cast<long *>(&uiRefCount)) &
-         0x3ff) == 0)
-      DeleteThis();
-  }
-  uint32_t uiRefCount;
-};
 
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  operator T *() const { return m_pObject; }
-  T *operator->() const { return m_pObject; }
-  T *m_pObject;
-};
 
 template <int I, int J> class BSUntypedPointerHandle {
 public:
@@ -1395,7 +1368,6 @@ public:
   unsigned int iBits;
 };
 
-template <class T, class H> class BSPointerHandle : public H {};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectHandle;
@@ -1450,13 +1422,11 @@ struct InteractionPtr {
       delete p;
   }
 };
-class DynamicMemoryManagementPol;
 template <class Char, int N, class Policy> class BSStringT {
 public:
   bool Set(const Char *, unsigned __int64 = 0);
 };
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
-class ProcessLists;
 class BSInputEnableManager;
 class BGSSynchronizedAnimationManager {
 public:
@@ -1930,7 +1900,6 @@ namespace ns_PlayerCharacter_UpdateAnimation {
 class Actor;
 class BipedAnim;
 class NiPoint3;
-class IPostAnimationChannelUpdateFunctor;
 struct BSTSmartPointerIntrusiveRefCount;
 
 // The engine's reference-counting pointer.
@@ -2217,40 +2186,8 @@ public:
     uint64_t unk108;
 };
 
-// What an actor is doing right now.
-struct IMovementInterface {
-    virtual void unkvf000() = 0;
-};
 
-struct IMovementState : public IMovementInterface {
-};
 
-class ActorState : public IMovementState {
-public:
-    unsigned int nMoveMode : 14;
-    unsigned int nFlyState : 3;
-    unsigned int nLifeState : 4;
-    unsigned int nKnockState : 4;
-    unsigned int nMeleeAttackState : 3;
-    unsigned int bTalkingToPlayer : 1;
-    unsigned int bForceRun : 1;
-    unsigned int bForceSneak : 1;
-    unsigned int bHeadTracking : 1;
-
-    unsigned int bReanimating : 1;
-    unsigned int nWeaponState : 3;
-    unsigned int bWantBlocking : 1;
-    unsigned int bFlightBlocked : 1;
-    unsigned int nRecoil : 2;
-    unsigned int bAllowFlying : 1;
-    unsigned int bStaggered : 1;
-    unsigned int bInWrongProcessLevel : 1;
-    unsigned int nStance : 3;
-    unsigned int nGunState : 4;
-    unsigned int nInteractingState : 2;
-    unsigned int bHeadTrackRotation : 1;
-    unsigned int bInSyncAnim : 1;
-};
 
 class MagicTarget {
 public:
@@ -3036,16 +2973,6 @@ public:
 };
 class NiNode : public NiAVObject {};
 
-struct BSHandleRefObject {
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() {
-        if (!(_InterlockedDecrement(&m_uiRefCount) & 0x3ff))
-            DeleteThis();
-    }
-};
 
 template <class T> class NiPointer {
 public:
@@ -3134,11 +3061,6 @@ template <int Bits, int Age> class BSUntypedPointerHandle {
 public:
     unsigned uiHandle;
 };
-template <class T, class Handle> class BSPointerHandle {
-public:
-    Handle hHandle;
-};
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle, NiPointer<T> &spSmartPointerOut);
@@ -4347,10 +4269,6 @@ namespace ns_PerkUtilities_CalculateGrenadeTrajectory {
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern const __m128 DirectX_g_XMNegateX, DirectX_g_XMIdentityR2;
 
-class BGSEquipIndex {
-public:
-    unsigned index;
-};
 class NiNode : public NiRefObject {
 public:
     char pad[0x70 - 0x10];
@@ -4364,7 +4282,6 @@ public:
             ptr->DecRefCount();
     }
 };
-class TESCamera;
 class BSBezierCurve;
 class BGSProjectile {
 public:

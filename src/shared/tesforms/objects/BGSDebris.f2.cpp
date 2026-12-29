@@ -4,12 +4,13 @@
 #include "BSSimpleList.h"
 #include <xmmintrin.h>
 #include <math.h>
+#include "TESObjectREFR.h"
+#include "NiAVObject.h"
+#include "MemoryManager.h"
 
 // @f4 0x1402eadf0
 namespace ns_BGSDebris_SpawnDebris {
 class TESObjectCELL;
-class TESObjectREFR;
-class NiAVObject;
 class BSTempEffectParticle;
 class BSTempEffectDebris;
 class NiPoint3 {
@@ -39,10 +40,6 @@ public:
     char formAndPreloadable[40];
     BSSimpleList<BGSDebrisData *> DataList;
     void SpawnDebris(TESObjectCELL *, const NiPoint3 &, unsigned, float, TESObjectREFR *) const;
-};
-class MemoryManager {
-public:
-    void *Allocate(size_t, unsigned, bool);
 };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;

@@ -7,6 +7,9 @@
 #include "hkAabb16.h"
 #include <windows.h>
 #include <cstdint>
+#include "hknpCollisionTypes.h"
+#include "shared/hknpThreadSafetyCheck.h"
+#include "shared/Less.h"
 
 // @f4 0x1418ed640
 namespace ns_hknpCollisionCacheSorter_mergeCacheRanges {
@@ -164,8 +167,6 @@ void hknpCollisionCacheSorter::mergeCacheRanges(const hknpSimulationThreadContex
 
 // @f4 0x1418edc40
 namespace ns_hknpCacheSorter_sortCachesByLinkAndBodyId {
-struct hknpBodyId
-    : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {};
 struct hknpBodyIdPair {
   hknpBodyId m_bodyA, m_bodyB;
 };
@@ -236,8 +237,6 @@ void hknpCacheSorter_sortCachesByLinkAndBodyId(CacheInfo *__restrict data,
 // @f4 0x1418eded0
 namespace ns_hknpCacheSorter_sortAndCopyDeactivatedCaches {
 class hkThreadLocalBlockStreamAllocator;
-class hknpModifierSharedData;
-struct hknpCollisionCache;
 
 // src: PC_PDB_2019 callee symbols
 class hkBlockStreamBase
@@ -695,61 +694,13 @@ struct hknpMotionIdBaseDiscriminant {};
 struct hknpMaterialIdBaseDiscriminant {};
 struct hknpBodyQualityIdBaseDiscriminant {};
 
-struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
-{
-    hknpBodyId() {}
-    explicit hknpBodyId(int value) : hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>(value) {}
-    hknpBodyId(const hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>& handle) : hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>(handle) {}
-};
 
-struct hknpMotionId : public hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant>
-{
-    hknpMotionId() {}
-    explicit hknpMotionId(int value) : hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant>(value) {}
-    hknpMotionId(const hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant>& handle) : hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant>(handle) {}
-};
 
-struct hknpMaterialId : public hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>
-{
-    hknpMaterialId() {}
-    explicit hknpMaterialId(int value) : hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>(value) {}
-    hknpMaterialId(const hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>& handle) : hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>(handle) {}
-};
 
-struct hknpBodyQualityId : public hkHandle<unsigned char, 255, hknpBodyQualityIdBaseDiscriminant>
-{
-    hknpBodyQualityId() {}
-    explicit hknpBodyQualityId(int value) : hkHandle<unsigned char, 255, hknpBodyQualityIdBaseDiscriminant>(value) {}
-    hknpBodyQualityId(const hkHandle<unsigned char, 255, hknpBodyQualityIdBaseDiscriminant>& handle) : hkHandle<unsigned char, 255, hknpBodyQualityIdBaseDiscriminant>(handle) {}
-};
 
-struct hknpShape;
 class hknpMotionManager;
 
-struct hknpCollisionFlags : public hkFlags<void, int>
-{
-};
 
-class hknpBody
-{
-public:
-    hkTransformf m_transform; // 0x0
-    hknpCollisionFlags m_flags; // 0x40
-    unsigned int m_collisionFilterInfo; // 0x44
-    const hknpShape* m_shape; // 0x48
-    hkAabb16 m_aabb; // 0x50
-    hknpBodyId m_id; // 0x60
-    hknpBodyId m_nextAttachedBodyId; // 0x64
-    hknpMotionId m_motionId; // 0x68
-    unsigned int m_broadPhaseId; // 0x6c
-    hknpMaterialId m_materialId; // 0x70
-    hknpBodyQualityId m_qualityId; // 0x72
-    unsigned char m_timAngle; // 0x73
-    unsigned short m_maxTimDistance; // 0x74
-    unsigned short m_maxContactDistance; // 0x76
-    unsigned int m_indexIntoActiveListOrDeactivatedIslandId; // 0x78
-    unsigned char pad_007c[20]; // to 144 bytes
-};
 
 struct hknpBodyIdPair
 {
@@ -764,10 +715,6 @@ struct CacheInfo
     const void* m_data; // 0x10
 };
 
-struct hknpCollisionCacheType
-{
-    enum Enum {};
-};
 
 struct hknpCollisionCache
 {
@@ -825,12 +772,6 @@ public:
     };
 };
 
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 class hknpWorld;
 
@@ -975,11 +916,6 @@ namespace ns_hkAlgorithm_quickSort_CacheInfo_A0x00f55e97_CacheInfo_CompareBodyId
 // The element the sort orders.
 struct CacheInfo;
 
-// The comparison functor the sort carries along.
-struct Less
-{
-    unsigned char m_pad; // 0x00
-};
 
 // The engine's recursive sorter, called by its original address.
 extern void hkAlgorithm_quickSortRecursive_CacheInfo(CacheInfo* pArr, int lo, int hi, Less cmpLess);
@@ -1018,12 +954,6 @@ void hkAlgorithm_quickSort_CacheInfo_hkAlgorithm_less_CacheInfo(CacheInfo *pArr,
 
 // @f4 0x1418ee3e0
 namespace ns_hkAlgorithm_quickSortRecursive_CacheInfo {
-struct hknpBodyId
-{
-	unsigned int m_value;
-
-	hknpBodyId& operator=(hknpBodyId other) { m_value = other.m_value; return *this; }
-};
 
 struct hknpBodyIdPair
 {
@@ -1233,9 +1163,6 @@ inline T* AllocateStack(int count)
     return static_cast<T*>(hkMemoryRouter::GetThreadRouter().stack().BlockAlloc(count * static_cast<int>(sizeof(T))));
 }
 
-struct hkContainerHeapAllocator
-{
-};
 
 template <class T, class Allocator>
 class hkArray
@@ -1350,13 +1277,6 @@ template hkLocalBuffer<CacheInfo>::hkLocalBuffer(int, const char*);
 namespace ns_hkArray_CacheInfo_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1418ee890)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1578,13 +1498,6 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 namespace ns_hkArray_CacheInfo_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1418eeb70)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 

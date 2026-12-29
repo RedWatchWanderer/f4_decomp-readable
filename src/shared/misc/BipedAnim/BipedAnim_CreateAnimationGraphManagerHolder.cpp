@@ -5,6 +5,8 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "OBJ_REFR.h"
+#include "BSHandleRefObject.h"
+#include "shared/BGSObjectInstance.h"
 
 // src: PC_PDB_2019 0x1401c4150 (function name and parameters)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumerator names, enumerator values, bases, layouts
@@ -169,18 +171,6 @@ public:
 // its placeholder
 extern const BSUntypedPointerHandle<21, 5> BSUntypedPointerHandle_21_5_hNull;
 
-// src: PDB 1.10.155 (base over the shared NiRefObject, IncRefCount, DecRefCount and QHandleEntryIndex)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-};
 
 // src: PDB 1.10.155 (member, the default constructor and the one from a pointer, the copy constructor, the
 // destructor, the assignment from a pointer, the conversion, operator->, getPtr, Acquire and Release, with
@@ -364,22 +354,6 @@ public:
     virtual ~TBO_InstanceData();
 };
 
-// src: PDB 1.10.155 (members, the constructor from a form, IsValid, operator==, operator->)
-class BGSObjectInstance
-{
-public:
-    BGSObjectInstance(TESForm* apObject, TBO_InstanceData* apInstanceData);
-
-    bool IsValid() const { return pObject != 0; }
-    bool operator==(const BGSObjectInstance& arObjectInstance) const
-    {
-        return arObjectInstance.pObject == pObject && arObjectInstance.spInstanceData.pPtr == spInstanceData.pPtr;
-    }
-    TESForm* operator->() const { return pObject; }
-
-    TESForm* pObject;
-    BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> spInstanceData;
-};
 
 namespace BSModelDB
 {

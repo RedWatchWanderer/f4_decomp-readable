@@ -12,24 +12,10 @@
 #include "Actor.h"
 #include "NiPointer.h"
 #include <string.h>
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/NiColorA.h"
 
-// BSTArray's iterator and its range-for begin and end (the shared template has no members)
-class BSTArrayIteratorBase {
-public:
-    ~BSTArrayIteratorBase() {}
-};
-template <class T> class BSTArrayIterator : public BSTArrayIteratorBase {
-public:
-    BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arRhs) const { return pCurrent != arRhs.pCurrent; }
-    T* pCurrent;
-};
 template <class T> __forceinline BSTArrayIterator<T> begin(BSTArray<T, BSTArrayHeapAllocator>& arArray)
 {
     T* first = 0;
@@ -50,7 +36,6 @@ template <class T> __forceinline BSTArrayIterator<T> end(BSTArray<T, BSTArrayHea
 #define VPAD(n) virtual void VirtualPad##n();
 #define VPAD10(t) VPAD(t##0) VPAD(t##1) VPAD(t##2) VPAD(t##3) VPAD(t##4) VPAD(t##5) VPAD(t##6) VPAD(t##7) VPAD(t##8) VPAD(t##9)
 
-class NiColorA;
 
 class NiBound {
 public:

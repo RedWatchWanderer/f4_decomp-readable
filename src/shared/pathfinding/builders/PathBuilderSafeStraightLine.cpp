@@ -6,6 +6,8 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include "shared/PolymorphicObject.h"
+#include "shared/Filter.h"
+#include "BSScrapArray.h"
 
 // @f4 0x1407a6630
 namespace ns_PathBuilderSafeStraightLine_BuildPathToSafeStraightLine {
@@ -40,7 +42,6 @@ struct MeshPointer {
         if (held && (_InterlockedExchangeAdd(&held->refCount, -1) - 1 == 0)) delete held;
     }
 };
-struct Filter { void* vtable; float minimum, maximum; unsigned char flags; };
 Filter* FindTriangleForLocationTraversableFilter_ctor(Filter*, unsigned char, float, float);
 struct Location {
     NiPoint3 position;
@@ -76,7 +77,6 @@ struct TriLocation {
     NiPoint3 position;
     void* context;
 };
-class BSScrapArrayAllocator { public: void* heap; void* data; unsigned capacity; };
 
 typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ReserveFunctor;
 void BSTArrayBase_ctor(unsigned*);

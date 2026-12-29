@@ -27,6 +27,18 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/PolymorphicObject.h"
+#include "shared/SourceStruct.h"
+#include "NiAVObject.h"
+#include "BSTEventSource.h"
+#include "BSHandleRefObject.h"
+#include "shared/BSStaticStringT.h"
+#include "TESObjectREFR.h"
+#include "BSTEventSink.h"
+#include "BSTArray_inst.h"
+#include "NiPoint3A.h"
+#include "OBJ_REFR.h"
+#include "NiObjectNET.h"
+#include "shared/FixedString.h"
 
 // @f4 0x140430510
 namespace ns_TESObjectREFR_PopulateGraphProjectsToLoad {
@@ -305,8 +317,6 @@ int TESObjectREFR_ProcessEvent_BSActiveGraphIfInactiveEvent(SubHolder* self)
 
 // @f4 0x1404305e0
 namespace ns_TESObjectREFR_ProcessEvent_BSAnimationGraphEvent {
-class NiAVObject;
-class TESForm;
 
 class BSFixedString;
 extern BSFixedString *BSFixedString_ctor(BSFixedString *) throw();
@@ -333,7 +343,6 @@ public:
 };
 
 enum BSEventNotifyControl { BSEventNotifyControl_Continue };
-template <class E> class BSTEventSource;
 template <class E> class BSTEventSink {
 public:
   virtual ~BSTEventSink();
@@ -386,19 +395,6 @@ public:
 
 extern BSFixedString FixedStrings_strGraphDeleting, FixedStrings_strObjectActivated, FixedStrings_strHavokDynamicEvent, FixedStrings_strCullBoneEvent;
 
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *pSourceFiles;
-  unsigned int flags, formID;
-  unsigned short inGameFormFlags;
-  unsigned char cFormType;
-};
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  long refs;
-};
 
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,
@@ -483,7 +479,6 @@ namespace ns_TESObjectREFR_GetBehaviorRootData {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class NiAVObject;
 
 extern "C" void BSFixedString_ctor_char(BSFixedString*, const char*);
 extern "C" void BSFixedString_ctor_2(BSFixedString*, const BSFixedString&);
@@ -511,36 +506,6 @@ public:
     BSFixedString value;
 };
 
-// src: PC_PDB_2019 string type in the path utility declarations
-template <uint32_t uiMaxLen>
-class BSStaticStringT
-{
-public:
-    BSStaticStringT() throw()
-        : pString(0)
-        , sLen(0)
-        , sMaxLen(0)
-    {
-    }
-
-    ~BSStaticStringT() throw()
-    {
-        if (pString)
-        {
-            pString = 0;
-        }
-    }
-
-    const char* c_str() const
-    {
-        return pString ? pString : "";
-    }
-
-    char cBuffer[uiMaxLen];
-    char* pString;
-    uint16_t sLen;
-    uint16_t sMaxLen;
-};
 
 // src: PC_PDB_2019 array template and allocator base layout
 template <class T, class AllocatorT = BSTArrayHeapAllocator>
@@ -952,9 +917,7 @@ namespace ns_TESObjectREFR_PopulateGraphNodesToTarget {
 // Vtable of BSTArrayAllocatorFunctor<BSScrapArrayAllocator>.  // src: PDB 1.10.155
 extern const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
-struct NiAVObject;      // src: PDB 1.10.155
 struct ScrapHeap;       // src: PDB 1.10.155
-struct TESObjectREFR;   // src: PDB 1.10.155
 
 // BSScrapArrayAllocator  // src: PDB 1.10.155
 struct BSScrapArrayAllocator
@@ -1623,7 +1586,6 @@ void TESObjectREFR::UpdateAnimation(float deltaTime) {
 // @f4 0x140431890
 namespace ns_TESObjectREFR_UpdateAnimation_TESObjectREFR_Animation {
 struct Actor;
-struct ActorValueOwner;
 extern ActorValueOwner* BSTSingletonSDMBase_pinstanceS_VATS;
 extern float appTimer_fDelta;
 float VATS_GetUpdateMult(ActorValueOwner* owner, Actor* actor);
@@ -1858,46 +1820,13 @@ public:
     bool HasAnimationGraphManager() const;  // src: PC_PDB_2019 0x14081cdb0
 };
 
-// src: PC_PDB_2019, reference base classes
-class BSHandleRefObject : public NiRefObject
-{
-};
-
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
-
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
-
-template <class Event>
-class BSTEventSource
-{
-    BSTArray<BSTEventSink<Event>*> sinks;
-    BSTArray<BSTEventSink<Event>*> pendingRegisters;
-    BSTArray<BSTEventSink<Event>*> pendingUnregisters;
-    BSSpinLock lock;
-    bool notifying;
-};
 
 
 
-// src: PC_PDB_2019, reference placement and base object
-class __declspec(align(16)) NiPoint3A : public NiPoint3
-{
-};
 
-struct OBJ_REFR
-{
-    NiPoint3A angle;
-    NiPoint3A location;
-    TESBoundObject* objectReference;
-};
+
+
+
 
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -1908,13 +1837,7 @@ public:
     T* object;
 };
 
-class NiObjectNET : public NiObject
-{
-};
 
-class NiAVObject : public NiObjectNET
-{
-};
 
 // src: reasoned name, form layout and virtual dispatch for the reference's 3D root
 class TESForm
@@ -2718,10 +2641,6 @@ Cls* Cls::BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_ctor_TESObjectREFR_
 
 // @f4 0x140432fa0
 namespace ns_BGSAnimSoundEvent_ctor {
-struct FixedString
-{
-    const char* text;
-};
 
 struct NamedEntry
 {
@@ -3291,10 +3210,6 @@ BSAnimGraphVisit::BSVisitControl InactiveGraphCheckVisitor_Visit(InactiveGraphCh
 
 // @f4 0x140433f20
 namespace ns_BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_begin {
-struct SourceStruct
-{
-    uint8_t unk00[24];
-};
 
 extern "C" uint64_t* BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_begin(SourceStruct* self, uint64_t* dest)
 {

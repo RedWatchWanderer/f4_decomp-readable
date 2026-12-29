@@ -3,6 +3,7 @@
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "TESObjectREFR.h"
 
 // @f4 0x140a3be70
 namespace ns_CompassLocationComparator_operator_call {
@@ -28,7 +29,6 @@ struct __declspec(align(16)) NiPoint3A : NiPoint3 {
         return _mm_cvtss_f32(square);
     }
 };
-struct TESObjectREFR;
 struct SmartPtr;
 bool ResolveHandle(const unsigned int*, SmartPtr&);
 struct SmartPtr {

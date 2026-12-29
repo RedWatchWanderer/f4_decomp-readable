@@ -3,12 +3,12 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <math.h>
+#include "shared/BSPathingRequest.h"
 
 // @f4 0x1407a5bf0
 namespace ns_PathBuilderOptimalLocation_BuildOptimalLocationPath {
 class BSNavmeshInfo;
 class BSPathingCell;
-class BSPathingRequest;
 
 struct NiPoint3 {
     float x, y, z;

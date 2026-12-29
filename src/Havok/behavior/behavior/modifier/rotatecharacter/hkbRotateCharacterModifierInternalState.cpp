@@ -11,11 +11,6 @@ namespace ns_hkbRotateCharacterModifier_createInternalState {
 // src: PC_PDB_2019 0x141fd35a0 hkbRotateCharacterModifierInternalState allocation helper (heap blockAlloc + placement construct)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-class hkMemoryAllocator {
-public:
-  virtual void v0();
-  virtual void* blockAlloc(int numBytes);
-};
 class hkbRotateCharacterModifierInternalState {
 public:
   virtual ~hkbRotateCharacterModifierInternalState();
@@ -54,13 +49,6 @@ void hkbRotateCharacterModifier_getInternalState(const hkbRotateCharacterModifie
 namespace ns_hkbRotateCharacterModifier_setInternalState {
 // src: PC_PDB_2019 0x141fd3600
 
-class hkReferencedObject
-{
-public:
-    void* vfptr;
-    unsigned int m_memSizeAndRefCount;
-    unsigned int unk0C;
-};
 
 class hkbRotateCharacterModifierInternalState : public hkReferencedObject
 {

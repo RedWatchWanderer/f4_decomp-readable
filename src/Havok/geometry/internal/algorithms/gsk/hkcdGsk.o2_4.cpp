@@ -2,6 +2,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1415165b0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -9,10 +10,6 @@ namespace ns_hkcdGskBase_processEdgeTriangle {
 // src: PC_PDB_2019 0x1415165b0
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-// src: PC_PDB_2019 (hkcdGskBase layout; hkcdVertex is a 16-byte vertex derived from hkVector4f)
-class hkcdVertex : public hkVector4f
-{
-};
 
 // src: PC_PDB_2019 (class, members, offsets and size 0xc0)
 class hkcdGskBase

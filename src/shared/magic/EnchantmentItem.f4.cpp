@@ -3,22 +3,15 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
+#include "BaseFormComponent.h"
+#include "TESForm.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140073440
 namespace ns_EnchantmentItem_ctor {
-class BaseFormComponent {public: virtual ~BaseFormComponent();};
-class TESForm : public BaseFormComponent
-{
-public:
-    void* SourceFiles;
-    unsigned int iFormFlags, iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 class TESObject : public TESForm {};
 class TESBoundObject : public TESObject {unsigned char boundLayout[72];};
 class TESFullName {public: virtual ~TESFullName(); void* name;};
-class IKeywordFormBase {public: virtual ~IKeywordFormBase();};
 class BGSKeyword;
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {BGSKeyword** pKeywordsA;unsigned int uiNumKeywords;};
 struct EffectArray : BSTArrayHeapAllocator, BSTArrayBase {};

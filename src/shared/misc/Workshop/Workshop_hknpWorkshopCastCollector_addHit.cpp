@@ -7,6 +7,7 @@
 #include "ActorValue.h"
 #include "TESObjectREFR.h"
 #include "stddef.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {
 };
@@ -38,11 +39,6 @@ class ActorValueInfo;
 
 class TESBoundObject : public TESForm {};
 
-class hknpThreadSafetyCheck {
-public:
-  void acquireReadAccess();
-  void releaseReadAccess();
-};
 
 struct hknpBody {
   hkTransformf m_transform;

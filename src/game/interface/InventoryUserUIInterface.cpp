@@ -26,6 +26,14 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/PointerList.h"
 #include "shared/TESEnchantableForm.h"
+#include "BSReadWriteLock.h"
+#include "shared/Sink.h"
+#include "shared/Output.h"
+#include "shared/Handler.h"
+#include "TESObjectREFR.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/TESCondition.h"
+#include "shared/Caller.h"
 
 // @f4 0x140aec790
 namespace ns_InventoryUserUIInterface_lambda_3917b636_operator_call {
@@ -555,9 +563,7 @@ public:
 template <class T, class Untyped = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Untyped {
 };
-class TESObjectREFR;
 
-class TESForm;
 class TESObject;
 class TESBoundObject;
 class BGSKeyword;
@@ -1126,10 +1132,6 @@ public:
 	void* pObject;
 };
 
-template <class T> class BSTSingletonImplicit {
-public:
-	static T& QInstance();
-};
 
 class BGSKeywordHolder {
 public:
@@ -2496,7 +2498,6 @@ public:
     uint8_t formType;
 };
 
-class TESObjectREFR;
 
 struct ActivateContext {
     TESForm** form;
@@ -3405,10 +3406,6 @@ struct Context
     Source* source20;
 };
 
-struct TESCondition
-{
-    uint8_t unk00;
-};
 
 struct EffectSetting
 {
@@ -4961,7 +4958,6 @@ uint32_t ScrapPairArray::BSTArray_Add_BGSInventoryItem_uint(void* a_first, uint3
 
 // @f4 0x140af4ff0
 namespace ns_BSTArray_ConstructItems_float_TESForm {
-class TESForm;
 template<class T, class U>
 struct BSTTuple {
     T first;
@@ -5279,15 +5275,6 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_3e9f394c(Pair
 
 // @f4 0x140af5480
 namespace ns_BGSInventoryList_ForEach_lambda_3e9f394c {
-// src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
-class BSReadWriteLock {
-public:
-    void LockForRead();  // LockForRead
-    void UnlockRead();  // UnlockRead
-
-    uint32_t writerThread;  // 0
-    uint32_t lockCount;     // 4
-};
 
 // Holds a read lock for its lifetime.
 class BSAutoReadLock {
@@ -5361,15 +5348,6 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_446b67ed
 
 // @f4 0x140af5540
 namespace ns_BGSInventoryList_ForEach_lambda_446b67ed {
-// src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
-class BSReadWriteLock {
-public:
-    void LockForRead();  // LockForRead
-    void UnlockRead();  // UnlockRead
-
-    uint32_t writerThread;  // 0
-    uint32_t lockCount;     // 4
-};
 
 // Holds a read lock for its lifetime.
 class BSAutoReadLock {
@@ -5411,15 +5389,6 @@ void BGSInventoryList_ForEach_lambda_446b67ed(LockedContainerOwner* owner, Locke
 
 // @f4 0x140af5680
 namespace ns_BGSInventoryList_ForEach_lambda_0c8daead {
-// src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
-class BSReadWriteLock {
-public:
-    void LockForRead();  // LockForRead
-    void UnlockRead();  // UnlockRead
-
-    uint32_t writerThread;  // 0
-    uint32_t lockCount;     // 4
-};
 
 // Holds a read lock for its lifetime.
 class BSAutoReadLock {
@@ -5541,15 +5510,6 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_aca54ab5
 
 // @f4 0x140af5830
 namespace ns_BGSInventoryList_ForEach_lambda_aca54ab5 {
-// src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
-class BSReadWriteLock {
-public:
-    void LockForRead();  // LockForRead
-    void UnlockRead();  // UnlockRead
-
-    uint32_t writerThread;  // 0
-    uint32_t lockCount;     // 4
-};
 
 // Holds a read lock for its lifetime.
 class BSAutoReadLock {
@@ -5800,7 +5760,6 @@ struct Cursor
     Limit* limit;         // 0x08
 };
 
-struct Sink;
 
 struct Context
 {
@@ -5976,7 +5935,6 @@ struct Node {
 };
 
 struct Owner {};
-struct Output {};
 
 Node* ExtraDataList_GetInstanceData(Owner* owner);
 void* ExtraDataList_GetEnchantment(Owner* owner);
@@ -6059,15 +6017,7 @@ void InventoryUserUIInterface_ForEachEntry_lambda_6a92c181(ListOwner* self, void
 
 // @f4 0x140af5e10
 namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_1a0c8668 {
-// src: reasoned name
-struct Form {
-    char unknown000[1];
-};
 
-// src: reasoned name
-struct Handler {
-    char unknown000[1];
-};
 
 // Captures handed to the visitor by reference.  src: reasoned name
 struct VisitPack {
@@ -6097,15 +6047,7 @@ void InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_1a0c8668(Form* form_
 
 // @f4 0x140af5e80
 namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_900fde0c {
-// src: reasoned name
-struct Form {
-    char unknown000[1];
-};
 
-// src: reasoned name
-struct Handler {
-    char unknown000[1];
-};
 
 // Captures handed to the visitor by reference.  src: reasoned name
 struct VisitPack {
@@ -6223,15 +6165,7 @@ void InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_c799cdb4(Entry_x* se
 
 // @f4 0x140af5ff0
 namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_e5254c7a {
-// src: reasoned name
-struct Form {
-    char unknown000[1];
-};
 
-// src: reasoned name
-struct Handler {
-    char unknown000[1];
-};
 
 // Captures handed to the visitor by reference.  src: reasoned name
 struct VisitPack {
@@ -6690,7 +6624,6 @@ ForEachResult BGSInventoryItem_ForEachStack_lambda_fcae2324(const LocalBGSInvent
 
 // @f4 0x140af6d50
 namespace ns_InventoryUserUIInterface_RemoveEntries_lambda_8db1d321 {
-struct TESObjectREFR;
 
 // src: PDB 1.10.155
 struct InvInterfaceStateChangeEvent {
@@ -6855,7 +6788,6 @@ public:
 
 namespace InventoryUserUIUtils { class ItemSorter { public: char data[0xa0]; }; }
 
-struct Caller { char data[8]; };
 
 struct RemoveLambda { };
 
@@ -7909,7 +7841,6 @@ void BSTOptional_BGSObjectInstanceT_TESObjectWEAP_Create(OptionalPlacedF10* opti
 
 // @f4 0x140af7d80
 namespace ns_BSTArray_DestructItems_BSStringT_char_1_DynamicMemoryManagementPol_BSScrapArrayAllocator {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();
@@ -7935,12 +7866,6 @@ public:
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> String;
 
 class ScrapHeap;
-class BSScrapArrayAllocator {
-protected:
-    ScrapHeap* allocator;
-    void* data;
-    unsigned capacity;
-};
 
 template<class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {

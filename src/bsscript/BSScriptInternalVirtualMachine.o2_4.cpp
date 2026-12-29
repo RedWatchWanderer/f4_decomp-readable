@@ -8,6 +8,8 @@
 #include "MemoryManager.h"
 #include <functional>
 #include <intrin.h>
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
 
 // @f4 0x142736470
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -307,17 +309,7 @@ struct StatsEvent;
 
 } // namespace BSScript
 
-template <class Event>
-class BSTEventSink;
 
-template <class Event>
-class BSTEventSource {
-    BSSpinLock lock;
-    BSTArray<BSTEventSink<Event>*> sinks;
-    BSTArray<BSTEventSink<Event>*> pendingRegisters;
-    BSTArray<BSTEventSink<Event>*> pendingUnregisters;
-    bool notifying;
-};
 
 namespace BSScript {
 namespace Internal {

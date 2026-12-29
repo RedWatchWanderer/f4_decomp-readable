@@ -11,10 +11,12 @@
 #include "BSTSingletonSDM.h"
 #include "BSFixedString.h"
 #include "shared/TESCondition.h"
+#include "shared/NiTMallocInterface.h"
+#include "TESObjectREFR.h"
+#include "TESFileContainer.h"
 
 // @f4 0x1405aa020
 namespace ns_IDLE_ANIM_ROOT_ctor {
-class TESForm;
 
 class BSFixedString
 {
@@ -174,7 +176,6 @@ void TESIdleManager::InitLoadedIdles() {
 // @f4 0x1405aa690
 namespace ns_TESIdleManager_DestroyRootIdleArrays {
 extern void NiFree_NiMemoryDefines(void*);
-template<class T>class NiTMallocInterface {};
 template<class T,class A>class NiTLargeArray {public:virtual ~NiTLargeArray(){NiFree_NiMemoryDefines(data);}T* data;unsigned int capacity,size,filled,growth;T NiFormArray_GetFormAt(unsigned int);};
 struct String {void* field0;void BSFixedString_dtor();~String(){BSFixedString_dtor();}};
 extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
@@ -194,23 +195,11 @@ namespace ns_TESIdleManager_CollectIdles_TESObjectREFR {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class TESObjectREFR;
-class TESForm;
 class TESIdleForm;
 class BGSAction;
 struct ConditionCheckParams;
 struct TESConditionItem;
 
-class TESForm
-{
-public:
-    uint8_t unknown000[0x10];
-    uint32_t iFormFlags;		// 0x10
-    uint32_t iFormID;			// 0x14
-    uint16_t sInGameFormFlags;	// 0x18
-    uint8_t cFormType;			// 0x1a
-    uint8_t unknown01b[5];
-};
 
 struct ConditionCheckParams
 {
@@ -454,23 +443,7 @@ public:
     const char* data;
 };
 
-// The files that define a form.  src: PC_PDB_2019 TESForm (field type)
-class TESFileContainer {
-public:
-    TESFile** pArray;
-};
 
-// src: PC_PDB_2019 TESForm (layout)
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    TESFileContainer SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 // src: PC_PDB_2019 IDLE_DATA
 struct IDLE_DATA {

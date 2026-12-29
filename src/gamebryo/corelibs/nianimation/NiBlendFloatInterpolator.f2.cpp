@@ -6,6 +6,9 @@
 #include <stddef.h>
 #include <intrin.h>
 #include <float.h>
+#include "NiObject.h"
+#include "NiPointer.h"
+#include "NiObjectNET.h"
 
 // @f4 0x141c252a0
 namespace ns_NiBlendFloatInterpolator_IsEqual {
@@ -40,45 +43,6 @@ class bhkNPCollisionObject;
 class NiCloningProcess;
 class NiStream;
 
-// Gamebryo's base object: its virtual slots 00-1F after CommonLibF4 NiObject.h and NiRefObject.h.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-    virtual NiTriStrips* IsTriStrips();
-    virtual BSTriShape* IsTriShape();
-    virtual BSDynamicTriShape* IsDynamicTriShape();
-    virtual BSSegmentedTriShape* IsSegmentedTriShape();
-    virtual BSSubIndexTriShape* IsSubIndexTriShape();
-    virtual NiGeometry* IsNiGeometry();
-    virtual NiTriBasedGeom* IsNiTriBasedGeom();
-    virtual NiTriShape* IsNiTriShape();
-    virtual NiParticles* IsParticlesGeom();
-    virtual NiParticleSystem* IsParticleSystem();
-    virtual BSLines* IsLinesGeom();
-    virtual NiLight* IsLight();
-    virtual bhkNiCollisionObject* IsBhkNiCollisionObject();
-    virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();
-    virtual bhkRigidBody* IsBhkRigidBody() const;
-    virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();
-    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
-    virtual NiObject* CreateClone(NiCloningProcess& cloneData);
-    virtual void LoadBinary(NiStream& stream);
-    virtual void LinkObject(NiStream& stream);
-    virtual bool RegisterStreamables(NiStream& stream);
-    virtual void SaveBinary(NiStream& stream);
-    virtual bool IsEqual(NiObject* object);
-
-    unsigned char unknown008[0x8];
-};
 
 // src: RTTI (NiBlendInterpolator)
 class NiBlendInterpolator : public NiObject
@@ -201,32 +165,6 @@ extern const float NiBlendInterpolator_INVALID_TIME;
 extern const float NiInterpolator_INVALID_FLOAT;
 
 
-// Intrusive reference-counted pointer.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* pkObject)
-    {
-        T* pkOld = m_pObject;
-        if (pkOld != pkObject) {
-            if (pkObject) {
-                pkObject->IncRefCount();
-            }
-            m_pObject = pkObject;
-            if (pkOld) {
-                pkOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    bool operator==(T* pkObject) const { return m_pObject == pkObject; }
-    bool operator!=(T* pkObject) const { return m_pObject != pkObject; }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (class name)
 class NiObject : public NiRefObject {
@@ -275,7 +213,6 @@ public:
     virtual void VirtualFunction43();
 };
 
-class NiObjectNET;
 
 // src: PC_PDB_2019 (class and member names)
 class NiInterpolator : public NiObject {

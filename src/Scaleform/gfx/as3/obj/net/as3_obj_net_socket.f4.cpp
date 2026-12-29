@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <cstring>
 #include "shared/CheckResult.h"
+#include "shared/ThunkInfo.h"
 
 // @f4 0x1421ba750
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_URLStream_MakeClassTraits {
@@ -1751,7 +1752,6 @@ struct UnboxArgV5 : UnboxArgV4 {
     }
 };
 
-struct ThunkInfo {};
 
 struct ThunkFunc5 {
     static void Scaleform_GFx_AS3_ThunkFunc5_Func_fl_net(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
@@ -2008,7 +2008,6 @@ struct Value
     Payload payload;
 };
 
-struct ThunkInfo;
 
 struct ObjectBase
 {
@@ -3946,7 +3945,6 @@ struct Value
     Payload payload;
 };
 
-struct ThunkInfo;
 
 struct ObjectBase
 {
@@ -5303,7 +5301,6 @@ struct Value
     Payload payload;
 };
 
-struct ThunkInfo;
 
 struct ObjectBase
 {
@@ -6948,7 +6945,6 @@ struct UnboxArgV2 : UnboxArgV1 {
     }
 };
 
-struct ThunkInfo {};
 
 struct ThunkFunc2 {
     static void Scaleform_GFx_AS3_ThunkFunc2_Func_Socket_long(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
@@ -7007,7 +7003,6 @@ struct Value
     Payload payload;
 };
 
-struct ThunkInfo;
 
 struct ObjectBase
 {
@@ -7099,7 +7094,6 @@ struct Value
     Payload payload;
 };
 
-struct ThunkInfo;
 
 struct ObjectBase
 {
@@ -7191,7 +7185,6 @@ struct Value
     Payload payload;
 };
 
-struct ThunkInfo;
 
 struct ObjectBase
 {
@@ -7442,7 +7435,6 @@ struct Value
     Payload payload;
 };
 
-struct ThunkInfo;
 
 struct ObjectBase
 {
@@ -9463,7 +9455,6 @@ struct UnboxArgV2 : UnboxArgV1 {
     }
 };
 
-struct ThunkInfo {};
 struct ThunkFunc2 {
     static void Scaleform_GFx_AS3_ThunkFunc2_Func_Socket_22(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
@@ -10139,7 +10130,6 @@ struct Value
     Payload payload;
 };
 
-struct ThunkInfo;
 
 struct ObjectBase
 {
@@ -10457,7 +10447,6 @@ struct Value
     Payload payload;
 };
 
-struct ThunkInfo;
 
 struct ObjectBase
 {

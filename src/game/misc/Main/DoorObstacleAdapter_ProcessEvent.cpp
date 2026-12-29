@@ -3,8 +3,9 @@
 #include "TESObjectREFR.h"
 #include "BSTEventSink.h"
 #include "Setting.h"
+#include "BSTEventSource.h"
+#include "NiPointer.h"
 
-template <class T0> class BSTEventSource;
 
 class DoorTeleportData;
 
@@ -27,16 +28,6 @@ class TESBoundObject : public TESObject
 {
 };
 
-// Reference-counted pointer to a NiRefObject.
-template <class T0>
-class NiPointer
-{
-public:
-    operator T0*() const { return m_pObject; }
-    T0* operator->() const { return m_pObject; }
-
-    T0* m_pObject;   // 0x0
-};
 
 struct TESOpenCloseEvent
 {

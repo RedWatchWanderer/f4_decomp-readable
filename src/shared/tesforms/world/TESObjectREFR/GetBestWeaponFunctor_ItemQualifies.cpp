@@ -3,9 +3,10 @@
 #include "BSFixedString.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSSimpleList.h"
+#include "shared/BGSAimModel.h"
+#include "shared/BGSPreloadable.h"
 
 class BGSAttackDataMap;
-class BGSAimModel;
 class BGSEquipSlot;
 class BGSImpactDataSet;
 class BGSInstanceNamingRules;
@@ -145,9 +146,6 @@ class BGSEquipType : public BaseFormComponent
     BGSEquipSlot* equipSlot;
 };
 
-class BGSPreloadable : public BaseFormComponent
-{
-};
 
 class BGSMessageIcon : public BaseFormComponent
 {

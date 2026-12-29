@@ -9,6 +9,10 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
+#include "BSTArray_inst.h"
+#include "NiPointer.h"
+#include "NiRefObject.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x140766510
 namespace ns_NavMeshObstacleTask_lambda_3763db3e_ctor {
@@ -220,9 +224,6 @@ void ObstacleTaskData_dtor(Object2* obj)
 namespace ns_ObstacleTaskData_SortOperations {
 class ObstacleTaskNavMeshOperation { char pad[0x20]; };
 
-template <class T, class A>
-class BSTArray : public A, public BSTArrayBase {
-};
 
 template <class T, class F, class A>
 unsigned ArrayPartitionRecursive(BSTArray<T, A>& arArray, F& arCompare, unsigned aiLeft, unsigned aiRight);
@@ -487,7 +488,6 @@ bool NavMeshObstacleTask_lambda_fb4f5246_helper_func_cdecl(void* const& item)
 namespace ns_ArrayPartitionRecursive_ObstacleTaskNavMeshOperation {
 class BSNavmeshObstacleData;
 class BSNavmesh;
-template<class T> class NiPointer { T* ptr; };
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class Policy> class BSTSmartPointer { T* pPtr; };
 enum OBSTACLE_TASK_TYPE : int;
@@ -777,24 +777,6 @@ BSTArray<ObstacleTaskNavMeshOperation, BSTArrayHeapAllocator>::~BSTArray()
 
 // @f4 0x140767980
 namespace ns_ObstacleTaskNavMeshOperation_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -972,10 +954,6 @@ void* ObstacleTaskNavMeshOperation_scalar_deleting_dtor(Object* apArg1, int apAr
 
 // @f4 0x140767b30
 namespace ns_BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_Add {
-struct RefCounted {
-    uint64_t vtable;
-    uint32_t refCount;
-};
 
 struct Entry {
     RefCounted* first;

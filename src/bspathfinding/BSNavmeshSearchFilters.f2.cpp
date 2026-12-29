@@ -7,6 +7,7 @@
 #include <cfloat>
 #include <intrin.h>
 #include <math.h>
+#include "shared/NavmeshSearchLedgeFilter.h"
 
 // @f4 0x142519dd0
 namespace ns_BSNavmeshSearchFilters_ctor {
@@ -129,9 +130,6 @@ struct NavmeshSearchHighLevelSolutionFilter {
         : pSolution(&arSolution), ArrayLock(arSolution) {}
 };
 
-struct NavmeshSearchLedgeFilter {
-    uint64_t unk00;
-};
 
 struct NavmeshSearchDistFromCenterFilter {
     NiPoint3 const* pCenter;

@@ -8,38 +8,14 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "havok_base.h"
 
 // @f4 0x141ab6db0
 namespace ns_hkIndexedTransformSet_setMatrices {
-class hkVector4f {
-public:
-    __m128 m_quad;
-};
 
-class hkMatrix4f {
-public:
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-    hkVector4f m_col3;
-};
 
-template <class T>
-class hkArrayBase {
-public:
-    T& operator[](int i) { return m_data[i]; }
-    const T& operator[](int i) const { return m_data[i]; }
 
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
-struct hkContainerHeapAllocator {};
-
-template <class T, class Allocator>
-class hkArray : public hkArrayBase<T> {
-};
 
 class hkString {
 public:
@@ -52,12 +28,6 @@ public:
     }
 };
 
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-
-    unsigned int m_memSizeAndRefCount;
-};
 
 class hkIndexedTransformSet : public hkReferencedObject {
 public:
@@ -82,21 +52,7 @@ struct hkVector4f
     __m128 v;
 };
 
-struct hkMatrix4f
-{
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-    hkVector4f m_col3;
-};
 
-class hkReferencedObject
-{
-public:
-    virtual void v0();
-    virtual void v1();
-    char pad[8];
-};
 
 class hkIndexedTransformSet : public hkReferencedObject
 {
@@ -138,35 +94,10 @@ void hkIndexedTransformSet::setInverseMatrices(int startIndex, const hkMatrix4f*
 
 // @f4 0x141ab6e40
 namespace ns_hkIndexedTransformSet_getMatrices {
-class hkVector4f {
-public:
-    __m128 m_quad;
-};
 
-class hkMatrix4f {
-public:
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-    hkVector4f m_col3;
-};
 
-template <class T>
-class hkArrayBase {
-public:
-    T& operator[](int i) { return m_data[i]; }
-    const T& operator[](int i) const { return m_data[i]; }
 
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
-struct hkContainerHeapAllocator {};
-
-template <class T, class Allocator>
-class hkArray : public hkArrayBase<T> {
-};
 
 class hkString {
 public:
@@ -179,12 +110,6 @@ public:
     }
 };
 
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-
-    unsigned int m_memSizeAndRefCount;
-};
 
 class hkIndexedTransformSet : public hkReferencedObject {
 public:
@@ -204,17 +129,6 @@ void hkIndexedTransformSet::getMatrices(int startIndex, hkMatrix4f* matrices, in
 
 // @f4 0x141ab6e80
 namespace ns_hkIndexedTransformSet_getInverseMatrices {
-class hkVector4f
-{
-public:
-	hkVector4f& operator=(const hkVector4f& v)
-	{
-		m_quad = v.m_quad;
-		return *this;
-	}
-
-	__m128 m_quad;
-};
 
 // g_vectorfConstants[HK_QUADREAL_1000 .. HK_QUADREAL_0001]
 extern const hkVector4f g_vectorfConstants_29_m128_f32_0;
@@ -222,22 +136,6 @@ extern const hkVector4f g_vectorfConstants_30_m128_f32_0;
 extern const hkVector4f g_vectorfConstants_31_m128_f32_0;
 extern const hkVector4f g_vectorfConstants_32_m128_f32_0;
 
-class hkMatrix4f
-{
-public:
-	void setIdentity()
-	{
-		m_col0 = g_vectorfConstants_29_m128_f32_0;
-		m_col1 = g_vectorfConstants_30_m128_f32_0;
-		m_col2 = g_vectorfConstants_31_m128_f32_0;
-		m_col3 = g_vectorfConstants_32_m128_f32_0;
-	}
-
-	hkVector4f m_col0;
-	hkVector4f m_col1;
-	hkVector4f m_col2;
-	hkVector4f m_col3;
-};
 
 template <class T>
 class hkArrayMatrices
@@ -429,7 +327,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x141ab7fc0
 namespace ns_hkArrayBase_hkMatrix4f_reserve {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -495,7 +392,6 @@ LocalHashSlot* hkArrayBase_hkMeshBoneIndexMapping_reserveExactly(LocalHashTable*
 // @f4 0x141ab8060
 namespace ns_hkArrayBase_hkMatrix4f_reserveExactly {
 // src: placeholder name hkArrayBase_hkMatrix4f_reserveExactly (the real member is an hkArray method; shape and callee from local disassembly)
-class hkMemoryAllocator;
 struct hkResult { int res; hkResult(int r) : res(r) {} };
 struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator &allocator, void *array, int numElem, int sizeElem); };
 struct hkArrayStub {
@@ -513,7 +409,6 @@ hkResult hkArrayStub::hkArrayBase_hkMatrix4f_reserveExactly(hkMemoryAllocator &a
 // @f4 0x141ab80b0
 namespace ns_hkArrayBase_hkStringPtr_reserveExactly {
 // src: placeholder name hkArrayBase_hkStringPtr_reserveExactly (the real member is an hkArray method; shape and callee from local disassembly)
-class hkMemoryAllocator;
 struct hkResult { int res; hkResult(int r) : res(r) {} };
 struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator &allocator, void *array, int numElem, int sizeElem); };
 struct hkArrayStub {
@@ -530,13 +425,9 @@ hkResult hkArrayStub::hkArrayBase_hkStringPtr_reserveExactly(hkMemoryAllocator &
 
 // @f4 0x141ab8100
 namespace ns_hkArrayBase_hkMatrix4f_setSize_hkIndexedTransformSet {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
 struct Elem {
     uint8_t unk00[64];
@@ -568,18 +459,8 @@ namespace ns_hkArray_hkMeshBoneIndexMapping_hkContainerHeapAllocator_reserveExac
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkContainerHeapAllocator;
 
-enum hkResultEnum
-{
-    HK_SUCCESS
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum result) : m_enum(result) {}
-    hkResultEnum m_enum;
-};
 
 class hkArrayUtil
 {
@@ -623,14 +504,7 @@ hkResult hkArray<hkMeshBoneIndexMapping, hkContainerHeapAllocator>::reserveExact
 namespace ns_hkArray_hkMatrix4f_hkContainerHeapAllocator_reserveExactly {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct hkContainerHeapAllocator {};
 
-enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
-struct hkResult
-{
-    hkResult(hkResultEnum value) : m_enum(value) {}
-    hkResultEnum m_enum;
-};
 
 class hkArrayUtil
 {
@@ -638,14 +512,6 @@ public:
     static hkResult _reserve(hkMemoryAllocator& allocator, void* array, int capacity, int elementSize);
 };
 
-template <class Element>
-class hkArrayBase
-{
-protected:
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class Element, class Allocator>
 class hkArray : public hkArrayBase<Element>
@@ -654,8 +520,6 @@ public:
     hkResult reserveExactly(int size);
 };
 
-class hkVector4f { public: __m128 m_quad; };
-class hkMatrix4f { public: hkVector4f m_col0; hkVector4f m_col1; hkVector4f m_col2; hkVector4f m_col3; };
 // src: PC_PDB_2019 0x141ab8200
 template <>
 hkResult hkArray<hkMatrix4f, hkContainerHeapAllocator>::reserveExactly(int size)
@@ -670,14 +534,7 @@ hkResult hkArray<hkMatrix4f, hkContainerHeapAllocator>::reserveExactly(int size)
 namespace ns_hkArray_hkStringPtr_hkContainerHeapAllocator_reserveExactly {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct hkContainerHeapAllocator {};
 
-enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
-struct hkResult
-{
-    hkResult(hkResultEnum value) : m_enum(value) {}
-    hkResultEnum m_enum;
-};
 
 class hkArrayUtil
 {
@@ -685,14 +542,6 @@ public:
     static hkResult _reserve(hkMemoryAllocator& allocator, void* array, int capacity, int elementSize);
 };
 
-template <class Element>
-class hkArrayBase
-{
-protected:
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class Element, class Allocator>
 class hkArray : public hkArrayBase<Element>
@@ -701,7 +550,6 @@ public:
     hkResult reserveExactly(int size);
 };
 
-class hkStringPtr { const char* m_string; };
 // src: PC_PDB_2019 0x141ab8250
 template <>
 hkResult hkArray<hkStringPtr, hkContainerHeapAllocator>::reserveExactly(int size)
@@ -715,10 +563,6 @@ hkResult hkArray<hkStringPtr, hkContainerHeapAllocator>::reserveExactly(int size
 // @f4 0x141ab82a0
 namespace ns_hkArray_hkMatrix4f_hkContainerHeapAllocator_setSize_hkIndexedTransformSet {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -728,13 +572,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[64];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {

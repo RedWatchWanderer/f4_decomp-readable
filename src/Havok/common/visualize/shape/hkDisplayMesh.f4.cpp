@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "havok_base.h"
 
 // @f4 0x141aaad10
 namespace ns_hkDisplayMesh_serializeMeshData {
@@ -19,76 +20,13 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-// src: Havok (class name)
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
-// src: Havok (class name)
-template <class T, class Allocator>
-class hkArray {
-public:
-    enum {
-        CAPACITY_MASK = 0x3FFFFFFF,          // src: Havok
-        DONT_DEALLOCATE_FLAG = 0x80000000    // src: Havok
-    };
 
-    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
-    ~hkArray() { clearAndDeallocate(); }
 
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void clear() { m_size = 0; }
-
-    void clearAndDeallocate()
-    {
-        m_size = 0;
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0) {
-            Allocator::get().bufFree(m_data, getCapacity() * int(sizeof(T)));
-        }
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// src: Havok (class name)
-class hkBool {
-public:
-    hkBool(bool b) : m_bool(static_cast<char>(b)) {}
-
-    char m_bool;  // src: Havok
-};
-
-// src: Havok (class name)
-struct hkResult {
-    int m_enum;  // src: Havok
-};
 
 class hkClass;
-class hkStreamWriter;
 
-// src: Havok (class name)
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-    // src: reasoned name
-    virtual void __first_virtual_table_function__();
-};
 
-// src: Havok (class name)
-class hkReferencedObject : public hkBaseObject {
-public:
-    hkReferencedObject() : m_memSizeAndRefCount(0xFFFF0001) {}
-
-    // src: reasoned name
-    virtual const hkClass* getClassType() const;
-    // src: PC_PDB_2019 0x1414ba340
-    virtual void deleteThisReferencedObject() const;
-
-    uint32_t m_memSizeAndRefCount;  // src: Havok SDK
-};
 
 // src: PC_PDB_2019 (class name)
 class hkVtableClassRegistry : public hkReferencedObject {
@@ -304,23 +242,6 @@ struct Allocator
 };
 extern Allocator hkContainerHeapAllocator_s_alloc; // hkContainerHeapAllocator::s_alloc
 
-template <class T> class hkArray
-{
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    ~hkArray()
-    {
-        for (int i = m_size - 1; i >= 0; i--)
-            m_data[i].~T();
-        m_size = 0;
-        if (m_capacityAndFlags >= 0)
-            hkContainerHeapAllocator_s_alloc.vtbl->bufFree(&hkContainerHeapAllocator_s_alloc, m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-        m_data = 0;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 class HKBASE hkBaseObject
 {
@@ -362,17 +283,6 @@ public:
     };
 };
 
-template <class T> class hkRefPtr
-{
-public:
-    ~hkRefPtr()
-    {
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = 0;
-    }
-    T* m_pntr;
-};
 
 class __declspec(novtable) hkDisplayGeometry : public hkReferencedObject
 {

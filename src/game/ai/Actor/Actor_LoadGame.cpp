@@ -17,11 +17,11 @@
 #include "Modifiers.h"
 #include <intrin.h>
 #include <new>
+#include "AIProcess.h"
+#include "shared/ProcessLists.h"
 
 class TESNPC;
 class TESObjectCELL;
-class AIProcess;
-class ProcessLists;
 class MovementControllerNPC;
 class CombatGroup;
 class BGSEncounterZone;

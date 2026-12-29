@@ -44,6 +44,19 @@
 #include "NiPoint3A.h"
 #include "shared/BGSDefaultObjectManager.h"
 #include "shared/DetectionFormulaData.h"
+#include "BSSoundHandle.h"
+#include "shared/TESObjectWEAP.h"
+#include "BSHandleRefObject.h"
+#include "BSTEventSink.h"
+#include "ActorState.h"
+#include "IMovementInterface.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/HandleManager.h"
+#include "shared/IMovementControllerRegisterInterface.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/FACTION_RANK.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140d6e4c0
 namespace ns_ActorSounds_FadeAwakeSound {
@@ -477,11 +490,6 @@ private:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (the virtual destructor)
-struct IMovementInterface
-{
-    virtual ~IMovementInterface();
-};
 
 // src: PDB 1.10.155 (base, virtual slots 1-4, QClassType)
 class IMovementQueryDeltas : public IMovementInterface
@@ -504,16 +512,6 @@ inline const BSFixedString& IMovementQueryDeltas::QClassType()
     return IMovementQueryDeltas_TypeString;
 }
 
-// src: PDB 1.10.155 (virtual slots 0-4)
-class IMovementControllerRegisterInterface
-{
-public:
-    virtual ~IMovementControllerRegisterInterface();
-    virtual bool RegisterInterface(const BSFixedString&, IMovementInterface&) = 0;
-    virtual IMovementInterface* GetInterface(const BSFixedString&) = 0;
-    virtual const IMovementInterface* GetInterface(const BSFixedString&) const = 0;
-    virtual void UnregisterInterface(const BSFixedString&) = 0;
-};
 
 // src: PDB 1.10.155 (base, the overrides of slots 1-4, the GetInterface member template): an interface is looked up
 // by the name its class registers it under
@@ -600,10 +598,6 @@ private:
     uint8_t unknown008[0x18];
 };
 
-// src: PDB 1.10.155 (base)
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -613,13 +607,6 @@ namespace BGSInventoryListEvent
     class Event;
 }
 
-// src: PDB 1.10.155 (the virtual destructor)
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 // src: PDB 1.10.155 (members)
 struct OBJ_REFR
@@ -726,7 +713,6 @@ typedef uint64_t vfunc_t(...);
 
 class AIProcess;
 class Actor;
-class NiPoint3;
 class TES;
 class TESObjectCELL;
 class TESObjectREFR;
@@ -900,11 +886,6 @@ public:
     const ActorValueInfo* Stamina;
 };
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance() throw();
-};
 
 struct BSHandleRefObject {
     void** m_vtable;
@@ -980,12 +961,6 @@ public:
     ActorValueInfo* health;     // 0xd8
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 class ActorValueOwner
 {
@@ -1162,8 +1137,6 @@ class Actor;
 class ActorMover;
 class ActorValueInfo;
 class BGSScene;
-class HandleManager;
-class NiAVObject;
 class TESObjectCELL;
 class TESTopic;
 class TESTopicInfo;
@@ -1183,10 +1156,6 @@ private:
     const ActorValueInfo* health;
 };
 
-template <class T> class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
@@ -1713,7 +1682,6 @@ namespace ns_Actor_UpdateMovement {
 class AIProcess;
 class Actor;
 class MovementControllerNPC;
-class TESObjectREFR;
 class bhkCharacterController;
 
 class VATS {
@@ -1989,9 +1957,6 @@ void Actor::UpdateAnimation(float afDelta)
 // @f4 0x140d7ef90
 namespace ns_Actor_CalculateCurrentVendorFaction {
 class TESFaction;
-struct FACTION_RANK;
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 typedef BSTArray<FACTION_RANK, BSTArrayHeapAllocator> FactionRanks;
 class ExtraDataList;
 class ExtraFactionChanges : public BSExtraData {
@@ -2598,7 +2563,6 @@ struct Unknown_ActorState {
     uint32_t uiFlags2;
 };
 
-class AIProcess;
 
 // A character.  src: PC_PDB_2019 (Actor layout)
 class Actor {
@@ -2845,11 +2809,6 @@ public:
     uint32_t uiRefCount;
 };
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 namespace AnimationSystemUtils
 {
@@ -3788,10 +3747,7 @@ class Actor;
 class PlayerCharacter;
 class AIProcess;
 class ExtraDataList;
-class BSSoundHandle;
 class TESIdleForm;
-class TESObjectREFR;
-class TESObjectWEAP;
 class BSFixedStringCS;
 enum ACTOR_SOUND_HANDLE { Voice };
 enum TOPIC_INFO_RESULT_SCRIPT { EndResult = 1 };
@@ -3812,7 +3768,6 @@ public:
     void RunStartSceneOnEndResult();
     void RunResult(TOPIC_INFO_RESULT_SCRIPT, bool);
 };
-class BSSoundHandle {public: bool IsPlaying() const;};
 class AIProcess {
 public:
     bool GetPickNewIdle() const;
@@ -4092,13 +4047,6 @@ float Actor_CalculateViewDelta(PositionedObject* object, const DirectionVector* 
 
 // @f4 0x140dab560
 namespace ns_Actor_CalculateViewDelta_float {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() throw() {}
-    NiPoint3(float afX, float afY, float afZ) throw() : x(afX), y(afY), z(afZ) {}
-    NiPoint3 operator-(const NiPoint3 &arPt) const throw() { return NiPoint3(x - arPt.x, y - arPt.y, z - arPt.z); }
-};
 extern const NiPoint3 NiPoint3_ZERO;
 
 class CombatUtilities {
@@ -4410,17 +4358,6 @@ void Actor::CalculateViewDelta(const NiPoint3 &arPoint, float afHeight, float &a
 
 // @f4 0x140dab730
 namespace ns_Actor_IsPointInCurrentAimCone {
-class NiPoint3 {
-public:
-    float x, y, z;
-
-    NiPoint3 operator-(const NiPoint3& rhs) const
-    {
-        NiPoint3 difference = {x - rhs.x, y - rhs.y, z - rhs.z};
-        return difference;
-    }
-    float GetZAngleFromVector() const;
-};
 
 float GetAngleDelta(float first, float second);
 
@@ -4494,15 +4431,6 @@ bool Actor::IsPointInCurrentAimCone(const NiPoint3& point) const
 
 // @f4 0x140dab8b0
 namespace ns_Actor_CalculateAimDelta {
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3 operator-(const NiPoint3& kPt) const { return NiPoint3(x - kPt.x, y - kPt.y, z - kPt.z); }
-    float GetZAngleFromVector() const;
-
-    float x, y, z;
-};
 
 float GetAngleDelta(float afAngle1, float afAngle2);
 
@@ -5035,18 +4963,6 @@ namespace ns_Actor_GetLookAtHeading {
 
 extern uint8_t IMovementQueryState_TypeString[];
 
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-
-    float GetZAngleFromVector() const;
-};
 
 struct FaceTargetSourceData
 {
@@ -5781,16 +5697,6 @@ struct InteractionPtr {
             delete interaction;
     }
 };
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject() throw();
-    virtual void DeleteThis() throw();
-    long refCount;
-    void DecRefCount() throw() {
-        long count = _InterlockedDecrement(&refCount);
-        if (!(count & 0x3ff)) DeleteThis();
-    }
-};
 class NiPoint3 {
 public:
     float x, y, z;
@@ -5904,14 +5810,6 @@ bool Actor::CanHeadTrack(const TESObjectREFR& arRef, bool abCheckLineOfSight) th
 
 // @f4 0x140db6ec0
 namespace ns_Actor_GetAimHeading {
-class NiPoint3 {
-public:
-    float GetZAngleFromVector() const;
-
-    float x;
-    float y;
-    float z;
-};
 
 class CombatUtilities {
 public:
@@ -6078,18 +5976,6 @@ float Actor::GetAimLooking() const {
 namespace ns_Actor_GetDesiredAimHeading {
 // src: PC_PDB_2019 0x140db7380
 
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-
-    NiPoint3 operator-(const NiPoint3& pt) const { return NiPoint3(x - pt.x, y - pt.y, z - pt.z); }
-    float GetZAngleFromVector() const;
-
-    float x;
-    float y;
-    float z;
-};
 
 // What the movement interface's slot 1 returns: a kind code and a world point.
 struct MovementTarget {
@@ -6164,7 +6050,6 @@ float Actor::GetDesiredAimHeading() const {
 
 // @f4 0x140db7440
 namespace ns_Actor_GetDesiredAimLooking {
-class BSFixedString;
 
 extern "C" BSFixedString IMovementQueryState_TypeString;
 extern "C" const float NI_HALF_PI_Actor;
@@ -6351,20 +6236,11 @@ public:
 protected:
   virtual bool InitializeAnimationGraphVariables(const GraphPtr &) const;
 };
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  long refCount;
-};
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
 class Event;
 }
-template <class T> class BSTEventSink {
-public:
-  virtual ~BSTEventSink();
-};
 class TESNPC;
 struct OBJ_REFR {
   char orientationAndLocation[0x20];
@@ -6382,7 +6258,6 @@ public:
   char loadedState[0x110 - 0xe8];
   float GetScale() const;
 };
-struct BSPathingLocation;
 class IMovementState {
 public:
   virtual ~IMovementState();
@@ -6691,11 +6566,6 @@ public:
   };
   NiAVObject* Get3D() { return (*reinterpret_cast<Methods**>(this))->Get3D(this); }
 };
-class ActorState {
-  public:
-  virtual ~ActorState();
-  char movementState[0x10 - 8];
-};
 class BSMovementDataChangedEvent;
 class BSTransformDeltaEvent;
 class BSSubGraphActivationUpdate;
@@ -6848,10 +6718,6 @@ public:
   T *operator->() const { return pObject; }
   operator T *() const { return pObject; }
 };
-class IMovementInterface {
-public:
-  virtual ~IMovementInterface();
-};
 class IMovementPathManager : public IMovementInterface {
 public:
   struct Methods {
@@ -6899,10 +6765,6 @@ public:
   float GetMovementSpeed() const { return methods->DoGetMovementSpeed(this); }
   float DenormalizeSpeed(float) const;
 };
-class IAnimationGraphManagerHolder {
-public:
-  virtual ~IAnimationGraphManagerHolder();
-};
 class TESObjectREFR : public TESForm {
 public:
   char referenceState[0x48 - 0x20];
@@ -6921,11 +6783,6 @@ public:
   float GetFurnitureEntryFootstepDeltaTarget() const;
   BSPointerHandle<TESObjectREFR> GetCurrentFurniture() const;
   bool GetFurnitureEntryLeftFootFirst() const;
-};
-class BSTObjectArenaScrapAllocBase {
-public:
-  void *pScrapHeap;
-  BSTObjectArenaScrapAllocBase();
 };
 struct SyncPointArena;
 extern void BSTObjectArena_dtor_BSFixedString_float(SyncPointArena *);
@@ -7300,13 +7157,6 @@ uint32_t Actor_DoGetEulerAngles(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x140dc31d0
 namespace ns_Actor_DoGetCurrentSpeed {
-struct NiPoint3 {
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 extern NiPoint3 NiPoint3_ZERO;
 
@@ -7943,9 +7793,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -8420,7 +8267,6 @@ namespace ns_Actor_lambda_efdc1428_operator_call {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class NiAVObject;
 
 class BGSProjectile {
 public:

@@ -6,6 +6,8 @@
 #include <new>
 #include "BSTArray.h"
 #include "BSScrapArray.h"
+#include "BSFixedString.h"
+#include "NiObject.h"
 
 // @f4 0x14288ae20
 namespace ns_BSCubeMapCamera_dtor {
@@ -88,7 +90,6 @@ namespace ns_BSCubeMapCamera_SetupTransformation {
 // Private stand-ins until include/ has these types.
 class BSDynamicTriShape;
 class BSFadeNode;
-class BSFixedString;
 class BSGeometry;
 class BSLines;
 class BSMultiBoundNode;
@@ -100,7 +101,6 @@ class NiCloningProcess;
 class NiControllerManager;
 class NiGeometry;
 class NiLight;
-class NiObject;
 class NiObjectGroup;
 class NiParticleSystem;
 class NiParticles;
@@ -579,12 +579,6 @@ void BSTArray_BSCullingGroup_BSScrapArrayAllocator_ConstructDefaultItems(Arr* ar
 // @f4 0x14288bad0
 namespace ns_BSTArray_BSCullingGroup_BSScrapArrayAllocator_DestructItems {
 class ScrapHeap;
-class BSScrapArrayAllocator {
-protected:
-    ScrapHeap* allocator;
-    void* data;
-    unsigned capacity;
-};
 
 struct CullingQueueState {
     void* firstBlock;
@@ -656,14 +650,6 @@ const NiRTTI* BSCubeMapCamera_GetRTTI(const BSCubeMapCamera*)
 
 // @f4 0x14288bb60
 namespace ns_BSTArray_BSCullingGroup_BSScrapArrayAllocator_InitialReserve {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {

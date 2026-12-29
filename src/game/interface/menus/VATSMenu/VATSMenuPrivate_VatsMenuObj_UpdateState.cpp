@@ -30,6 +30,7 @@
 #include <new>
 #include <xmmintrin.h>
 #include <DirectXMath.h>
+#include "shared/HandleManager.h"
 
 
 class __declspec(align(16)) NiPoint3AAlign : public NiPoint3
@@ -293,9 +294,6 @@ public:
     T* pPtr;
 };
 
-class HandleManager
-{
-};
 
 template<class Handle> class BSPointerHandleManager;
 template<>

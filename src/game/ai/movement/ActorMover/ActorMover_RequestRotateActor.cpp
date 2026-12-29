@@ -8,6 +8,7 @@
 #include <math.h>
 #include <new>
 #include <intrin.h>
+#include "shared/BSPathingLockData.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(size_t aSize)
@@ -444,7 +445,6 @@ public:
     float fNormalizedSpeedAtGoal;
 };
 
-class BSPathingLockData;
 
 // src: PDB 1.10.155 (class BSPathingActorAttributes: ucTraversalFlags at 0x1c; the size, 0x20)
 class BSPathingActorAttributes

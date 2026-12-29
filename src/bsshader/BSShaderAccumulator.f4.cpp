@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <new>
 #include <string.h>
+#include "NiPointer.h"
 
 // @f4 0x14282cc00
 namespace ns_BSShaderAccumulator_ctor {
@@ -20,24 +21,6 @@ struct MemoryContextScope {
     uint32_t uiPrevious;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            if (apObject) apObject->IncRefCount();
-            T* pOld = m_pObject;
-            m_pObject = apObject;
-            if (pOld) pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 class NiColorA {
 public:

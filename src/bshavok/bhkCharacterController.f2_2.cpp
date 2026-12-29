@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "NiPoint3A.h"
 #include "NiRefObject.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141d9c080
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -15,7 +16,6 @@ namespace ns_bhkCharacterController_HandleBumpedCharacter {
 
 extern float fHk2BSScaleSC_bhkCharacterController;
 
-struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {};
 class hknpBSWorld;
 class bhkWorld {
 public:

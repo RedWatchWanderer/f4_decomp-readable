@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
+#include "TESForm.h"
 
 // @f4 0x14056c830
 namespace ns_BGSMovementType_dtor {
@@ -24,15 +25,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& result, unsigned __int64 data, unsigned int seed);
 }
 
-// src: PC_PDB_2019 (TESForm, reduced)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void ClearData();
-
-    char unk08[0x20 - 0x08];
-};
 
 class BGSMovementType;
 

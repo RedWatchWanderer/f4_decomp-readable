@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "shared/FormFactoryBase.h"
+#include "TESForm.h"
 
 // @f4 0x14038d3c0
 namespace ns_ConcreteObjectFormFactory_BGSLocationRefType_5_72_7_ctor {
@@ -100,14 +101,6 @@ public:
     void* data;
 };
 
-// src: RTTI (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned char unknown008[0x18];
-};
 
 // src: RTTI (BGSKeyword); formEditorID after CommonLibF4 TESForms.h
 class BGSKeyword : public TESForm

@@ -2,6 +2,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hclOperator.h"
 
 // @f4 0x141e20360
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -52,7 +53,6 @@ struct hkJob
 
 class hclWorld;
 class hclClothInstance;
-class hclOperator;
 
 // src: PDB 1.10.155 (member layout)
 class hclOperatorExecutionData

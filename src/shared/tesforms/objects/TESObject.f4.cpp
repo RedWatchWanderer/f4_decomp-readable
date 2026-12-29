@@ -6,10 +6,15 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "BaseFormComponent.h"
+#include "NiPointer.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140324310
 namespace ns_TESBoundObject_ctor {
-class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 class TESForm : public BaseFormComponent {
 public:
     void* SourceFiles;
@@ -98,33 +103,8 @@ public:
     void* pData;
 };
 
-template<class T> class NiPointer
-{
-public:
-    NiPointer(T* apObject) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    ~NiPointer() { T* p = m_pObject; if (p) p->DecRefCount(); }
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
-struct BSTScatterTableDefaultKVStorage;
 template<class K> struct BSTScatterTableDefaultHashPolicy;
-template<class K, class V, class S> struct BSTScatterTableEntry;
-template<class E> struct BSTScatterTableHeapAllocator;
 template<class K, class V, class S, class H, class A, int N> struct BSTScatterTableTraits;
 
 extern char BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256;
@@ -314,7 +294,6 @@ namespace BSModelDB
 
 extern const char str_Meshes[8];
 
-class TESObjectREFR;
 
 class TESBoundObject
 {

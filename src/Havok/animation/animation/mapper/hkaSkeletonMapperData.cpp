@@ -6,6 +6,7 @@
 #include <xmmintrin.h>
 #include <cstdint>
 #include "shared/ValueBuffer.h"
+#include "havok_base.h"
 
 // @f4 0x141988850
 namespace ns_hkaSkeletonMapperData_ctor {
@@ -13,10 +14,6 @@ namespace ns_hkaSkeletonMapperData_ctor {
 extern const __m128 g_vectorfConstants_32_m128_f32_0, g_vectorfConstants_3_m128_f32_0;
 template<class T> struct hkRefPtr { T* ptr; hkRefPtr() : ptr(0) {} };
 template<class T> struct hkArray { T* data; int size,capacity; hkArray() : data(0),size(0),capacity(0x80000000) {} };
-struct hkQsTransformf {
-    __m128 translation,rotation,scale;
-    void setIdentity() { translation=_mm_setzero_ps(); rotation=g_vectorfConstants_32_m128_f32_0; scale=g_vectorfConstants_3_m128_f32_0; }
-};
 class hkaSkeleton;
 class hkaSkeletonMapperData {
 public:
@@ -171,18 +168,6 @@ namespace ns_hkArrayBase_hkaSkeletonMapperData_ChainMapping_clearAndDeallocate {
 // Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
 // to every operation that allocates or frees.
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-
-    template <class T>
-    void _bufFree(T* p, int numElements) { bufFree(p, numElements * int(sizeof(T))); }
-};
 
 namespace hkArrayUtil
 {

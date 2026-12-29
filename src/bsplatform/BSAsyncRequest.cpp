@@ -18,6 +18,7 @@
 #include <winsock2.h>
 #include "Setting.h"
 #include "shared/NonscalarPtrIteratorTag.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x1425e5d10
 namespace ns_std_vector_char_bnet_impl_StdAllocator_char_reserve {
@@ -1829,11 +1830,6 @@ void JobVector::std_vector_resize_UniquePtr(size_t _Newsize)
 
 // @f4 0x1425edae0
 namespace ns_std_shared_ptr_SECURITY_FUNCTION_TABLE_A_ctor_HINSTANCE {
-struct RefCounted
-{
-    void*         vtable;
-    volatile long refCount; // 0x08
-};
 
 // A reference passed by value (the caller adds the reference).
 struct Ref

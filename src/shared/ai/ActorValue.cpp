@@ -20,6 +20,8 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
 #include "shared/RefStub.h"
+#include "BSTSingletonImplicit.h"
+#include "TESForm.h"
 
 // @f4 0x14069af40
 namespace ns_ActorValue_lambda_3763db3e_ctor {
@@ -572,13 +574,6 @@ public:
 
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;    // TESDataHandler::pinstanceS
 
-// src: PC_PDB_2019 (BSTSingletonImplicit<T>::QInstance)
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 // src: PC_PDB_2019 (class ActorValue, 1144 bytes: the named actor value pointers, then the list at 0x438)
 class ActorValue : public BSTSingletonImplicit<ActorValue>
@@ -2623,13 +2618,6 @@ public:
 
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;    // TESDataHandler::pinstanceS
 
-// src: PC_PDB_2019 (BSTSingletonImplicit<T>::QInstance)
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 // src: PC_PDB_2019 (class ActorValue, 1144 bytes: the named actor value pointers, then the list at 0x438)
 class ActorValue : public BSTSingletonImplicit<ActorValue>
@@ -2792,13 +2780,6 @@ public:
 
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;    // TESDataHandler::pinstanceS
 
-// src: PC_PDB_2019 (BSTSingletonImplicit<T>::QInstance)
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 // src: PC_PDB_2019 (class ActorValue, 1144 bytes: the named actor value pointers, then the list at 0x438)
 class ActorValue : public BSTSingletonImplicit<ActorValue>
@@ -3034,26 +3015,8 @@ void ActorValueInfoPtrArray::BSTArray_ActorValueInfo_BSTArrayHeapAllocator_dtor(
 
 // @f4 0x1406a1110
 namespace ns_ConcreteFormFactory_ActorValueInfo_98_dtor {
-class TESForm;
 class ActorValueInfo;
 
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -4358,7 +4321,6 @@ void std_Func_class_Tidy_Actor(OwnerBlock239D* self)
 
 // @f4 0x1406a1e00
 namespace ns_std_allocator_allocate_ActorValueOwner {
-struct MemoryManager;
 struct ListNode
 {
     ListNode* next;

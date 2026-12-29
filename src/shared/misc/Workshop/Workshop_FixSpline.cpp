@@ -12,6 +12,7 @@
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "BSPointerHandle.h"
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
 
 class NiAVObject;
 class TESObjectCELL;
@@ -158,7 +159,6 @@ public:
 };
 
 
-struct hknpBodyId { unsigned int id; };
 namespace TESHavokUtilities
 {
     TESObjectREFR* FindBodyIdRef(const hknpBSWorld& arWorld, hknpBodyId aId);

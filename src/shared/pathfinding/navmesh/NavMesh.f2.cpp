@@ -8,18 +8,10 @@
 #include <float.h>
 #include <math.h>
 #include "BSTArray_inst.h"
+#include "shared/Point3.h"
 
 // @f4 0x14073e4e0
 namespace ns_NavMesh_HavokPick {
-struct Point3
-{
-    float x;
-    float y;
-    float z;
-    Point3() {}
-    Point3(const Point3& o) : x(o.x), y(o.y), z(o.z) {}
-    Point3& operator=(const Point3& o) { x = o.x; y = o.y; z = o.z; return *this; }
-};
 
 struct HitObject
 {

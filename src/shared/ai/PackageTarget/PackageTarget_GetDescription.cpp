@@ -6,6 +6,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdarg.h>
+#include "shared/HandleManager.h"
 
 // The shared empty string handed out instead of a null pointer.
 extern const char str_empty[];
@@ -145,7 +146,6 @@ public:
 	T* m_pObject;
 };
 
-class HandleManager;
 
 // src: PC_PDB_2019 0x14000ac90; src: PDB 1.10.155 (BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>::GetSmartPointer, the const-reference overload)
 template <class T, class Manager> class BSPointerHandleManagerInterface

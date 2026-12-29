@@ -3,10 +3,10 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1402e8810
 namespace ns_ListHasItem {
-class BSReadWriteLock;
 class TESBoundObject;
 class BGSInventoryList;
 

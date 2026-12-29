@@ -2,13 +2,13 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141f9ab40
 namespace ns_hknpVehicleInstance_calcGroundBodyVelocities {
 struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {
   hknpBodyId() { m_value = InvalidValue; }
 };
-struct hknpMotionId : hkHandle<unsigned, 0x7fffffff, struct hknpMotionIdDiscriminant> {};
 struct hknpThreadSafetyCheck {
   void acquireReadAccess();
   void releaseReadAccess();

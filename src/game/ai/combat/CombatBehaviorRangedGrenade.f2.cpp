@@ -7,6 +7,17 @@
 #include "BSSpinLock.h"
 #include "shared/CombatBehaviorAction.h"
 #include "shared/CombatBehaviorContext.h"
+#include "BSHandleRefObject.h"
+#include "TESObjectREFR.h"
+#include "shared/BGSEquipIndex.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "shared/CombatBlackboardKey.h"
+#include "shared/CombatInventory.h"
+#include "shared/CombatBehaviorStack.h"
+#include "shared/TESObjectWEAP.h"
+#include "shared/BGSObjectInstanceT.h"
+#include "shared/CombatBehaviorEventSink.h"
 
 // @f4 0x140887fb0
 namespace ns_CombatBehaviorGrenadeFlushTarget_Enter {
@@ -21,22 +32,6 @@ namespace ns_CombatBehaviorGrenadeFlushTarget_Enter {
 // controller agrees about the range and the explosion radius.  A behaviour that does not get its
 // throw started fails and the thread ascends.
 
-// The reference counted object behind a pointer handle: the low bits of the count are the count,
-// the rest belongs to the handle manager.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    __forceinline unsigned int DecRefCount()
-    {
-        const unsigned int uiCount = static_cast<unsigned int>(
-            _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-
-        if ((uiCount & 0x3ff) == 0)
-            DeleteThis();
-
-        return uiCount;
-    }
-};
 
 // src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
 template <class T>
@@ -48,18 +43,7 @@ public:
     T* m_pObject;
 };
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    uint64_t unk030;
-};
 
-// src: PC_PDB_2019 BGSEquipIndex  (game/extra/bgsobjectinstance.h)
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;
-};
 
 // src: PC_PDB_2019 0x140d89f00
 class Actor : public TESObjectREFR
@@ -106,20 +90,7 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle() { }
-    BSPointerHandle(const BSPointerHandle& arHandle) : H(arHandle) { }
-    BSPointerHandle& operator=(const BSPointerHandle& arHandle)
-    {
-        H::operator=(arHandle);
-        return *this;
-    }
-};
 
-class HandleManager;
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
@@ -161,12 +132,6 @@ public:
     AITimeStamp fTargetLastDetectedTimeStamp;       // +0x04c
 };
 
-template <class T>
-class CombatBlackboardKey
-{
-public:
-    uint64_t unk000;
-};
 
 // src: PC_PDB_2019 CombatBlackboard  (game/ai/combat/combatblackboard.h)
 class CombatBlackboard
@@ -192,7 +157,6 @@ public:
     CombatBlackboard* pCombatBlackboard;            // +0x078
 };
 
-class CombatInventory;
 class CombatBehaviorController;
 
 // src: PC_PDB_2019 CombatController  (game/ai/combat/combatcontroller.h)
@@ -217,14 +181,6 @@ public:
     bool bFirstUpdate;                              // +0x188
 };
 
-// src: PC_PDB_2019 CombatBehaviorStack  (game/ai/combat/combatbehaviorstack.h)
-class CombatBehaviorStack
-{
-public:
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize;
-    unsigned int uiSize;
-};
 
 // src: PC_PDB_2019 BSTTuple<T1,T2>  (bscore/bsttuple.h)
 template <class T1, class T2>
@@ -395,20 +351,8 @@ public:
     bool CheckRange();
 };
 
-class TESObjectWEAP;
 
-template <class T>
-class BGSObjectInstanceT
-{
-public:
-    T* pObject;
-    uint64_t spInstanceData;
-};
 
-template <class T, class TEvent>
-class CombatBehaviorEventSink
-{
-};
 
 class CombatSuppressiveFireRequest;
 

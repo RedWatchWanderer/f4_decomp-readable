@@ -16,6 +16,7 @@
 #include <math.h>
 #include <stdint.h>
 #include <utility>
+#include "shared/BSBitReader.h"
 
 // @f4 0x14276e380
 namespace ns_BSScript_Internal_CodeTasklet_GetFunctionCallInfo {
@@ -629,7 +630,6 @@ public:
     const char* data;
 };
 
-class BSBitReader;
 
 template <class Sig>
 class BSTThreadScrapFunction {
@@ -853,7 +853,6 @@ public:
     const char* data;
 };
 
-class BSBitReader;
 
 template <class Sig>
 class BSTThreadScrapFunction {
@@ -1359,7 +1358,6 @@ public:
     const char* data;
 };
 
-class BSBitReader;
 
 template <class Sig>
 class BSTThreadScrapFunction {
@@ -1591,7 +1589,6 @@ public:
     const char* data;
 };
 
-class BSBitReader;
 
 template <class Sig>
 class BSTThreadScrapFunction {
@@ -1823,7 +1820,6 @@ public:
     const char* data;
 };
 
-class BSBitReader;
 
 template <class Sig>
 class BSTThreadScrapFunction {
@@ -2083,7 +2079,6 @@ public:
 } // namespace Internal
 } // namespace BSScript
 
-class BSBitReader;
 namespace BSScript {
 class Stack;
 class StackFrame;
@@ -2248,7 +2243,6 @@ public:
     const char* data;
 };
 
-class BSBitReader;
 
 template <class Sig>
 class BSTThreadScrapFunction {
@@ -2518,7 +2512,6 @@ public:
 } // namespace Internal
 } // namespace BSScript
 
-class BSBitReader;
 namespace BSScript {
 class Stack;
 class StackFrame;
@@ -2683,7 +2676,6 @@ public:
     const char* data;
 };
 
-class BSBitReader;
 
 template <class Sig>
 class BSTThreadScrapFunction {
@@ -2906,7 +2898,6 @@ public:
     const char* data;
 };
 
-class BSBitReader;
 
 template <class Sig>
 class BSTThreadScrapFunction {
@@ -3137,7 +3128,6 @@ public:
     const char* data;
 };
 
-class BSBitReader;
 
 template <class Sig>
 class BSTThreadScrapFunction {
@@ -3359,11 +3349,6 @@ inline void ErrorLogger::PostError(char* msg, Severity severity) {
 
 // @f4 0x142771b80
 namespace ns_BSScript_Internal_CodeTasklet_HandleCast {
-class BSBitReader {
-public:
-    unsigned __int64* pPtr;
-    unsigned __int64 uiBitOffset;
-};
 
 class BSFixedString {
 public:
@@ -3558,7 +3543,6 @@ public:
     const char* data;
 };
 
-class BSBitReader;
 
 template <class Sig>
 class BSTThreadScrapFunction {
@@ -3794,11 +3778,6 @@ public:
     const char* m_pData;
 };
 
-class BSBitReader {
-public:
-    unsigned __int64* pPtr;
-    unsigned __int64 uiBitOffset;
-};
 
 namespace BSScript {
 
@@ -4121,11 +4100,6 @@ public:
     const char* m_pData;
 };
 
-class BSBitReader {
-public:
-    unsigned __int64* pPtr;
-    unsigned __int64 uiBitOffset;
-};
 
 namespace BSScript {
 
@@ -4373,11 +4347,6 @@ public:
     const char* m_pData;
 };
 
-class BSBitReader {
-public:
-    unsigned __int64* pPtr;
-    unsigned __int64 uiBitOffset;
-};
 
 namespace BSScript {
 
@@ -4625,11 +4594,6 @@ public:
     const char* m_pData;
 };
 
-class BSBitReader {
-public:
-    unsigned __int64* pPtr;
-    unsigned __int64 uiBitOffset;
-};
 
 namespace BSScript {
 
@@ -4877,11 +4841,6 @@ public:
     const char* m_pData;
 };
 
-class BSBitReader {
-public:
-    unsigned __int64* pPtr;
-    unsigned __int64 uiBitOffset;
-};
 
 namespace BSScript {
 
@@ -5745,11 +5704,6 @@ namespace BSScript
 
 // @f4 0x1427739a0
 namespace ns_BSScript_Internal_CodeTasklet_HandleReturn {
-class BSBitReader {
-public:
-    unsigned __int64* pPtr;
-    unsigned __int64 uiBitOffset;
-};
 
 class BSFixedString {
 public:
@@ -5909,7 +5863,6 @@ public:
     };
 };
 
-class BSBitReader;
 
 template <class Sig>
 class BSTThreadScrapFunction {
@@ -6197,7 +6150,6 @@ public:
 } // namespace Internal
 } // namespace BSScript
 
-class BSBitReader;
 namespace BSScript {
 class Stack;
 class StackFrame;
@@ -7911,13 +7863,6 @@ public:
     bool operator!=(const BSFixedString& rhs) const { return data != rhs.data; }
 };
 
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* ptr, bool aligned);
-protected:
-    static void UpdateInitState(char* state, uint32_t* flag);
-};
 
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;

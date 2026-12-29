@@ -1,6 +1,11 @@
 #define NIPOINT4_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "hkPlanarPrelude.h"
+#include "AIProcess.h"
+#include "shared/BGSLocalizedString.h"
+#include "shared/BGSNavmeshableObject.h"
+#include "shared/BSTSmallArrayHeapAllocatorCore.h"
+#include "shared/HandleManager.h"
 extern const float real_3e5ce076;
 extern const float real_3eac8b44;
 extern const float real_3f6e147b;
@@ -37,7 +42,6 @@ inline bool workshopBoundsValid() {
 #include "hknpSolverInfo.h"
 #include <intrin.h>
 
-class AIProcess;
 class ActorMagicCaster;
 class ActorMover;
 struct BGSDecalManager;
@@ -46,12 +50,10 @@ struct BGSEncounterZone;
 class BGSInventoryList;
 class BGSKeyword;
 struct BGSLightingTemplate;
-struct BGSLocalizedString;
 class BGSLocation;
 struct BGSLocationRefType;
 struct BGSMod__Template__Items;
 struct BGSMusicType;
-struct BGSNavmeshableObject;
 class BGSPreviewTransform;
 class BGSSoundTagComponent;
 struct BGSTransform;
@@ -127,7 +129,6 @@ struct BSTSet_BSTSmartPointer_BGSWaterCollisionManager__BGSWaterUpdateI_BSTSmart
 struct BSTSet_bhkNPCollisionObject_const___BSTScatterTableDefaultHashPolicy_;
 struct BSTSet_hknpBodyId_BSTScatterTableDefaultHashPolicy_;
 struct BSTSet_unsigned_int_BSTScatterTableDefaultHashPolicy_;
-struct BSTSmallArrayHeapAllocatorCore;
 union BSTSmallArrayHeapAllocatorCore___unnamed_type_Buffer_;
 union BSTSmallArrayHeapAllocator_8____unnamed_type_ExtendedBuffer_;
 struct BSTSmallArray_SpellItem___1_;
@@ -384,9 +385,6 @@ class BSFixedStringCS {
 public:
     BSStringPool__Entry *pData;
 };
-struct BGSLocalizedString {
-    BSFixedStringCS StringData;
-};
 struct BSTArray_SpecialRefData_BSTArrayHeapAllocator_ {
     BSTArrayHeapAllocator base_BSTArrayHeapAllocator;
     BSTArrayBase base_BSTArrayBase;
@@ -486,9 +484,6 @@ struct BGSMod__Template__Items {
 };
 struct BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_ {
     NavMesh *pPtr;
-};
-struct BGSNavmeshableObject {
-    BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_ spEmbeddedNavmesh;
 };
 static_assert(sizeof(BGSNavmeshableObject) == 8, "size of BGSNavmeshableObject");
 class BGSPreviewTransform {
@@ -1614,7 +1609,6 @@ extern float NiPoint3_ZERO_z;
 extern float ImageSpaceEffectVatsTarget_fBurstAmount;
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 
-class HandleManager;
 extern void* g_HandleEntries;
 extern BSReadWriteLock g_HandleLock;
 template <class T, class M>

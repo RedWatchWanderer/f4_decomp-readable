@@ -9,6 +9,8 @@
 #include "NiRefObject.h"
 #include "BSTArray_inst.h"
 #include <intrin.h>
+#include "shared/hknpThreadSafetyCheck.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141dcc1f0
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -28,7 +30,6 @@ class hknpCharacterStateManager;
 class hknpCharacterState;
 class hknpCharacterContext;
 class hknpBSWorld;
-class hknpThreadSafetyCheck {};
 struct hknpCollisionResult;
 class CFilter {
 public:
@@ -95,11 +96,6 @@ public:
 };
 typedef BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator> CollisionObjects;
 
-struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdDiscriminant> {
-    hknpBodyId() {}
-    explicit hknpBodyId(int id) : hkHandle(id) {}
-};
-struct hknpMotionId : hkHandle<unsigned, 0x7fffffff, struct hknpMotionIdDiscriminant> {};
 class hkContactPoint {
 public:
     hkVector4f m_position;

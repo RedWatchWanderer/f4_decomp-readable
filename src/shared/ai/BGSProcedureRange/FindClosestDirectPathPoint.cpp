@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSPathingLocation.h"
+#include "shared/FindMatchingEdgeFunctorUseHandles.h"
 
 class BSNavmesh;
 
@@ -39,10 +40,6 @@ struct BSNavmeshRaycast
     const NiPoint3* rGoalLocation;                   // 0x08
 };
 
-// src: PDB 1.10.155
-struct FindMatchingEdgeFunctorUseHandles
-{
-};
 
 // src: PDB 1.10.155
 // Q14: both functor arguments are addressed at the same home space slot in the original, so one object is passed for

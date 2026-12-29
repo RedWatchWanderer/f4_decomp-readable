@@ -12,6 +12,8 @@
 #include "IAnimationGraphManagerHolder.h"
 #include "IKeywordFormBase.h"
 #include "shared/BSGFxShaderFXTarget.h"
+#include "shared/SWFToCodeFunctionHandler.h"
+#include "shared/BSInputEventUser.h"
 
 // @f4 0x140bb6df0
 namespace ns_ScopeMenu_ctor {
@@ -28,18 +30,6 @@ class Value {
 } // namespace GFx
 } // namespace Scaleform
 using Scaleform::GFx::Value;
-class SWFToCodeFunctionHandler {
-  unsigned refCount;
-
-public:
-  virtual ~SWFToCodeFunctionHandler();
-};
-class BSInputEventUser {
-  bool enabled;
-
-public:
-  virtual ~BSInputEventUser();
-};
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 protected:
   Value menuObj;
@@ -258,7 +248,6 @@ namespace ns_ScopeMenu_AdvanceMovie {
 // src: PDB 1.10.155 (namespace, class, struct, enumeration, member, method, virtual function and template argument names, the
 // layouts of the stand-in types; untouched ranges are gaps named by their offset)
 
-class BSFixedString;
 class ButtonEvent;
 class UIMessage;
 struct BSActiveGraphIfInactiveEvent;
@@ -367,14 +356,6 @@ namespace Scaleform
     }
 }
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x10)
-class BSInputEventUser
-{
-public:
-    virtual ~BSInputEventUser();
-
-    uint8_t unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (virtual slots 0 to 2; the size, 0x10)
 class SWFToCodeFunctionHandler

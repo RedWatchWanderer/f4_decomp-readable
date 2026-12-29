@@ -6,6 +6,8 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "shared/Vector4.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hkFixedInplaceArray.h"
 
 // @f4 0x141dd7130
 namespace ns_hkMath_quadReciprocalSquareRoot_hknpBackfaceCollisionModifier {
@@ -145,9 +147,6 @@ class hknpTriangleShape : public hknpConvexPolytopeShape {
 struct hknpInplaceTriangleShape {
     __declspec(align(16)) hkUint8 m_buffer[240];
 };
-struct hknpBody {
-    hkTransformf m_transform;
-};
 struct hknpCdBodyBase {
     const hknpBody *m_body;
     const struct hknpBodyQuality *m_quality;
@@ -173,10 +172,6 @@ struct hknpShapeTagPathEntry {
     const hknpShape *m_parentShape;
     unsigned m_shapeKey;
     const hknpShape *m_shape;
-};
-template <class T, int N> struct hkFixedInplaceArray {
-    T m_data[N];
-    int m_size;
 };
 
 // The in-place constructor receives the triangle buffer and convex radius.
@@ -283,11 +278,6 @@ unsigned hknpBackfaceCollisionModifier::CheckBackface(const hknpCdBody *apCdBody
 namespace ns_hknpBackfaceCollisionModifier_getEnabledFunctions {
 // src: PC_PDB_2019 0x141dd75f0
 
-class hknpModifier
-{
-public:
-    virtual ~hknpModifier() {}
-};
 
 class hknpBackfaceCollisionModifier : public hknpModifier
 {

@@ -6,10 +6,12 @@
 #include <new>
 #include <stdlib.h>
 #include "Setting.h"
+#include "MemoryManager.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x1428da760
 namespace ns_BSShadowParabolicLight_ctor {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
@@ -235,37 +237,7 @@ public:
     }
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* object = nullptr) {
-        if (object) {
-            object->IncRefCount();
-        }
-        m_pObject = object;
-    }
-    NiPointer(const NiPointer& other) {
-        T* object = other.m_pObject;
-        if (object) {
-            object->IncRefCount();
-        }
-        m_pObject = object;
-    }
-    ~NiPointer() {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-class NiAVObject : public NiRefObject {
-public:
-    unsigned char pad_0010[0x100];
-};
 
 class NiCamera : public NiAVObject {
 public:

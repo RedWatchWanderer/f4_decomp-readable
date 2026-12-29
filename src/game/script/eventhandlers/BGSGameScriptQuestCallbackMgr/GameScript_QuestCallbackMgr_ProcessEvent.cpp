@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
 #include <functional>
+#include "shared/BSTArrayIteratorBase.h"
 class TESQuest;
 namespace BSCRC32 {
 void GenerateCRC(unsigned &, unsigned, unsigned) throw();
@@ -185,9 +186,6 @@ class Variable;
 }
 
 class BGSBaseAlias;
-struct BSTArrayIteratorBase {
-  ~BSTArrayIteratorBase() {}
-};
 template <class T> struct AliasIterator : BSTArrayIteratorBase {
   T *current;
   AliasIterator(T *value) : current(value) {}

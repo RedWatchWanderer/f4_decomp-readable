@@ -7,15 +7,19 @@
 #include "BSSpinLock.h"
 #include <math.h>
 #include "Setting.h"
+#include "shared/BGSPackageDataList.h"
+#include "shared/IPackageData.h"
+#include "shared/TESPackageData.h"
+#include "shared/IProcedure.h"
+#include "shared/IProcedureTreeExecState.h"
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
 extern SettingT<GameSettingCollection> fAIPatrolHysteresisWidth;
 
 // src: PC_PDB_2019 0x1406edb40 (the function name, its parameters and the local)
 // src: PDB 1.10.155 (class, member and parameter names, bases and layouts of every type below)
 
-class BGSPackageDataList;
 class BGSPackageFlagOverrides;
-class IPackageData;
-class TESPackageData;
 class PackageLocation;
 class PackageTarget;
 class TESIdleForm;
@@ -36,12 +40,6 @@ enum FLY_STATE : int
     FLY_STATE_ACTION = 0x6,
 };
 
-// src: PDB 1.10.155 (size 0x8)
-class IPackageData
-{
-public:
-    virtual ~IPackageData();
-};
 
 // src: PDB 1.10.155 (size 0x10, the name and flags word at 0x8; its low byte holds the flags)
 class BGSNamedPackageData : public IPackageData
@@ -51,12 +49,6 @@ public:
     unsigned __int64 NameAndFlags;   // 0x8
 };
 
-// src: PDB 1.10.155 (size 0x8)
-class IProcedure
-{
-public:
-    virtual ~IProcedure();
-};
 
 // src: PDB 1.10.155 (size 0x38)
 class BGSProcedureBase : public IProcedure
@@ -139,12 +131,6 @@ public:
     BGSIdleCollection* pIdleCollection;   // 0x48
 };
 
-// src: PDB 1.10.155 (size 0x8)
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
-};
 
 // src: PDB 1.10.155 (size 0x18; the patrol data at 0x10)
 class BGSProcedurePatrolExecState : public IProcedureTreeExecState
@@ -202,23 +188,7 @@ public:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetFutureReference(unsigned int auiIndex, bool abLoop);
 };
 
-// src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-class HandleManager;
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>; GetSmartPointer kept copy 0x14000ac90)
 template <class T, class Manager>

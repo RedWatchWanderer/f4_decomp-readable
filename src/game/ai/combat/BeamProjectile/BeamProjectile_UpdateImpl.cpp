@@ -10,13 +10,10 @@
 #include "BSTArray_inst.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "shared/hknpQueryFilterData.h"
+#include "shared/HandleManager.h"
 
 class hknpCollisionFilter;
-struct hknpQueryFilterData {
-    hkHandle<unsigned short, 0xffff, struct MaterialTag> m_materialId;
-    hkPadSpu<unsigned> m_collisionFilterInfo;
-    hkPadSpu<hkUlong> m_userData;
-};
 struct hknpCollisionQuery {
     hkPadSpu<hknpCollisionFilter*> m_filter;
     hknpQueryFilterData m_filterData;
@@ -294,7 +291,6 @@ public:
     T* m_pObject;
 };
 
-class HandleManager;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 struct HandleEntry {
     unsigned int iHandleEntryBits;

@@ -3,6 +3,8 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <new>
+#include "shared/BSTSmallArrayHeapAllocatorCore.h"
+#include "shared/BGSLocalizedString.h"
 
 // @f4 0x1402a5c40
 namespace ns_BGSCharacterTint_Template_Groups_AddGroup {
@@ -81,15 +83,6 @@ namespace ns_BGSCharacterTint_Template_Group_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
-// src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore)
-class BSTSmallArrayHeapAllocatorCore
-{
-public:
-    void Deallocate();
-
-    unsigned int uiCapacity : 31;    // 00
-    unsigned int bLocal : 1;
-};
 
 // src: PC_PDB_2019 (BSTSmallArrayHeapAllocator<N>)
 template <unsigned int N>
@@ -164,12 +157,6 @@ public:
     const char* data;
 };
 
-// src: PC_PDB_2019 (BGSLocalizedString)
-class BGSLocalizedString
-{
-public:
-    BSFixedStringCS kString;
-};
 
 // src: PC_PDB_2019 (BGSCharacterTint)
 class BGSCharacterTint
@@ -217,9 +204,6 @@ public:
     const char* pData;
 };
 
-class BGSLocalizedString : public BSFixedStringCS
-{
-};
 
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase

@@ -6,6 +6,7 @@
 #include "BSTArray_inst.h"
 #include <intrin.h>
 #include <type_traits>
+#include "shared/MovementMessage.h"
 
 typedef BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> PathingCellPtr;
 
@@ -49,7 +50,6 @@ extern const PathingCellPtr* BSPathingLocation_GetCell(const BSPathingLocation* 
 extern void BSPathingLocation_SetLocationAndCell(BSPathingLocation* location, const NiPoint3& point, const PathingCellPtr& cell);
 
 class BSPathingNode;
-class MovementMessage;
 
 // src: PDB 1.10.155 and PC_PDB_2019 node symbols.
 class BSVirtualPathingNode {

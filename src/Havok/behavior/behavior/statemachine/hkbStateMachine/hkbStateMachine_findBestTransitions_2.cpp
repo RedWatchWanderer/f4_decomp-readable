@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hkbContext.h"
+#include "shared/hkbEvent.h"
 
 // src: PC_PDB_2019 layouts of hkbStateMachine, hkbBehaviorGraph and hkbContext; other members by offset
 
@@ -86,12 +87,6 @@ public:
     hkbBehaviorGraph* m_behaviorGraph;
 };
 
-struct hkbEvent
-{
-    int m_id;
-    hkbEventPayload* m_payload;
-    hkbNode* m_sender;
-};
 
 template <typename T>
 class hkLocalBuffer // Q14: the SDK's stack buffer (Common/Base/Container/LocalArray/hkLocalBuffer.h)

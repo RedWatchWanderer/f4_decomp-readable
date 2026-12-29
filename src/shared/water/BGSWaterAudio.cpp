@@ -20,6 +20,10 @@
 #include "shared/RemovedEntry.h"
 #include "shared/ScatterEntry.h"
 #include "shared/ScatterTableEntry.h"
+#include "ENUM_FORM_ID.h"
+#include "TESFileContainer.h"
+#include "shared/BSTArrayIterator.h"
+#include "Setting.h"
 
 // @f4 0x1407d3150
 namespace ns_BGSWaterAudio_ctor {
@@ -321,14 +325,6 @@ void BSTArray_ConditionalRemove_lambda_65388e11(SampleArray& points, SampleStats
 
 // @f4 0x1407d4850
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_NiNode_BSSoundHandle {
-struct HashTable
-{
-    uint32_t flags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
-};
 
 bool BSTScatterTableKernel_ConditionalRemoveAt_NiNode_BSSoundHandle(HashTable* table, HashEntry* entries, uint32_t hash, const uint64_t& key)
 {
@@ -465,13 +461,8 @@ BSContainer::ForEachResult BSTArray::ForEach(SoundIDReleaseFunc& functor)
 
 // @f4 0x1407d4ab0
 namespace ns_TESDataHandler_ForEachFormOfType_UnderwaterCategoryManipulator {
-enum ENUM_FORM_ID : int;
 
 class TESFile;
-struct TESFileContainer
-{
-    TESFile** files;
-};
 
 
 class TESForm : public BaseFormComponent
@@ -500,17 +491,6 @@ public:
     uint8_t ucCategoryFlags;
 };
 
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    bool operator!=(const BSTArrayIterator& aRhs) const { return pEntry != aRhs.pEntry; }
-    BSTArrayIterator& operator++() { ++pEntry; return *this; }
-    T& operator*() const { return *pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -716,7 +696,6 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void SoundIDReleaseFunc_operator_call_NiNode(EntryOwner* owner, void* key, uint64_t value);
 void MemoryManager_UpdateInitState(uint64_t* global, int* flag);
-struct OwnedObject;
 void MemoryManager_Deallocate(uint64_t* global, OwnedObject* block, int mode);
 
 // Hands every chained entry to the owner, then frees the bucket block when asked to.
@@ -2461,7 +2440,6 @@ int init_WaterPointsA()
 
 // @f4 0x142a67fd0
 namespace ns_init_fWaterAudioFadeInSeconds {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -2499,15 +2477,7 @@ void InitINISetting_fWaterAudioFadeInSeconds_Audio()
 
 // @f4 0x142a680b0
 namespace ns_init_uiWaterAudioAmbientAttenuation {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -2531,15 +2501,7 @@ void InitINISetting_uWaterAudioAmbientAttenuation_Audio()
 
 // @f4 0x142a68110
 namespace ns_init_uiWaterAudioAxisSamplePoints {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -2563,15 +2525,7 @@ void InitINISetting_uWaterAudioAxisSamplePoints_Audio()
 
 // @f4 0x142a68170
 namespace ns_init_uiWaterAudioSamplePointsToUse {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton

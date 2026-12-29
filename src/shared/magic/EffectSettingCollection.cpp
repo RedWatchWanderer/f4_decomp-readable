@@ -11,10 +11,10 @@
 #include "Setting.h"
 #include <new>
 #include "shared/ManagedObject.h"
+#include "shared/EffectSetting.h"
 
 // @f4 0x140072120
 namespace ns_EffectSettingCollection_GetEffectSettings_uint {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *, int *) throw();
@@ -392,7 +392,6 @@ protected:
     static void UpdateInitState(char* apInstance, unsigned* apState);
 };
 
-class EffectSetting;
 class EffectSettingCollection : public BSSimpleList<EffectSetting*> {
 public:
     static void AddEffect(EffectSetting* apSetting);
@@ -515,10 +514,6 @@ void ProcessRegisteredObjects()
 
 // @f4 0x140072bc0
 namespace ns_EffectSettingCollection_CreateDefaultEffects {
-// src: STRING (mangled symbol "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z")
-struct MemoryManager {
-    void *Allocate(uint64_t size, unsigned int alignment, bool inPlace);
-};
 
 // src: reasoned name (the form the effect strings describe)
 struct Effect;

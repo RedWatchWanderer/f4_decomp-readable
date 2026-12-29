@@ -4,6 +4,9 @@
 #include <stdint.h>
 #include "Setting.h"
 #include <string.h>
+#include "NiRefObject.h"
+#include "NiPointer.h"
+#include "BSExtraData.h"
 
 // @f4 0x14007f070
 namespace ns_ExtraCell3D_ctor {
@@ -14,20 +17,6 @@ public:
     BSExtraData* next;
     uint16_t flags;
     uint8_t type;
-};
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    volatile long referenceCount;
-};
-template<class T> class NiPointer {
-public:
-    NiPointer(T* object) : object(object)
-    {
-        if (object)
-            _InterlockedIncrement(&object->referenceCount);
-    }
-    T* object;
 };
 
 class ExtraCell3D : public BSExtraData {
@@ -79,29 +68,12 @@ public:
     uint8_t type;        // 12
 };
 
-// src: modding community (NiRefObject: vtable, then the reference count at +08)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    volatile long refCount;   // 08
-};
 
 // src: RTTI
 class bhkWorld : public NiRefObject
 {
 };
 
-template<class T> class NiPointer
-{
-public:
-    NiPointer(T* object) : object(object) { if (object) object->IncRefCount(); }
-    ~NiPointer();
-
-    T* object;
-};
 
 // src: RTTI
 class ExtraHavok : public BSExtraData
@@ -128,20 +100,6 @@ public:
     BSExtraData* next;
     uint16_t flags;
     uint8_t type;
-};
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    volatile long referenceCount;
-};
-template<class T> class NiPointer {
-public:
-    NiPointer(T* object) : object(object)
-    {
-        if (object)
-            _InterlockedIncrement(&object->referenceCount);
-    }
-    T* object;
 };
 
 class ExtraHavok : public BSExtraData {
@@ -213,15 +171,6 @@ ExtraCellMusicType* ExtraCellMusicType_ctor(ExtraCellMusicType* self, void* p)
 
 // @f4 0x14007f290
 namespace ns_ExtraCellMusicType_CompareImpl {
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-private:
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-};
 
 class BGSGodRays;
 
@@ -264,15 +213,6 @@ ExtraCellAcousticSpace* ExtraCellAcousticSpace_ctor(ExtraCellAcousticSpace* self
 
 // @f4 0x14007f2e0
 namespace ns_ExtraCellAcousticSpace_CompareImpl {
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-private:
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-};
 
 class BGSGodRays;
 
@@ -315,15 +255,6 @@ ExtraCellSkyRegion* ExtraCellSkyRegion_ctor(ExtraCellSkyRegion* self, void* p)
 
 // @f4 0x14007f330
 namespace ns_ExtraCellSkyRegion_CompareImpl {
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-private:
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-};
 
 class BGSGodRays;
 
@@ -366,15 +297,6 @@ ExtraCellImageSpace* ExtraCellImageSpace_ctor(ExtraCellImageSpace* self, void* p
 
 // @f4 0x14007f380
 namespace ns_ExtraCellImageSpace_CompareImpl {
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-private:
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-};
 
 class BGSGodRays;
 
@@ -417,15 +339,6 @@ ExtraCellWaterType* ExtraCellWaterType_ctor(ExtraCellWaterType* self) {
 
 // @f4 0x14007f3d0
 namespace ns_ExtraCellWaterType_CompareImpl {
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-private:
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-};
 
 class BGSGodRays;
 
@@ -566,15 +479,6 @@ ExtraCellGodRays* ExtraCellGodRays_ctor(ExtraCellGodRays* self, uint64_t p)
 
 // @f4 0x14007f4f0
 namespace ns_ExtraCellGodRays_CompareImpl {
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-private:
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-};
 
 class BGSGodRays;
 

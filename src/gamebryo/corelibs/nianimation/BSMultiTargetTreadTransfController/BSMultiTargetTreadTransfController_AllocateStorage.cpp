@@ -1,10 +1,9 @@
 #include <intrin.h>
 #include <string.h>
+#include "MemoryManager.h"
+#include "NiRefObject.h"
+#include "NiAVObject.h"
 
-class MemoryManager {
-public:
-    void* Allocate(unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired);
-};
 extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence);  // MemoryManager::UpdateInitState
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -23,12 +22,6 @@ public:
 inline void* operator new[](unsigned __int64 stSize) { return GetMemoryManager().Allocate(stSize, 0, false); }
 
 
-class NiRefObject : public NiMemObject {
-public:
-    virtual ~NiRefObject();
-    volatile long m_uiRefCount;
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-};
 
 class BSBlendTreadTransfInterpolator : public NiRefObject {
 public:
@@ -36,7 +29,6 @@ public:
     char pad10[0x50 - 0x10];
 };
 
-class NiAVObject;
 struct NiQuatTransform;
 
 class NiInterpController {

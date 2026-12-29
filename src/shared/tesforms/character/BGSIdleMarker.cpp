@@ -162,13 +162,8 @@ void BGSIdleMarker::InitItemImpl()
 
 // @f4 0x140567ff0
 namespace ns_BGSIdleMarker_Clone3D {
-class BSFixedString;
 class MemoryManager;
 void BGSIdleMarker_Clone3D(uint8_t *self,uint8_t *a1,uint8_t *a2);
-class BSFixedString {
-public:
-    unsigned int QLength() const;
-};
 class MemoryManager {
     friend void BGSIdleMarker_Clone3D(uint8_t *self,uint8_t *a1,uint8_t *a2);
 public:

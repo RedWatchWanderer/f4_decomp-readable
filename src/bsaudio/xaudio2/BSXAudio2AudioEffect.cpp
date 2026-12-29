@@ -18,6 +18,7 @@
 #include "shared/OwnedObject.h"
 #include "shared/PoolEntry.h"
 #include "shared/PoolOwner.h"
+#include "shared/ScatterEntry.h"
 
 // @f4 0x141b037f0
 namespace ns_BSXAudio2AudioEffects_GetEffect {
@@ -1879,12 +1880,6 @@ void BSTHashMapBase_SetAt_BSCXAPOWrapper(Object* apArg1)
 
 // @f4 0x141b05680
 namespace ns_BSTScatterTableKernel_SetAt_BSXAudio2AudioEffect_2 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

@@ -13,6 +13,8 @@
 #include <math.h>
 #include "BSPointerHandle.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "shared/BGSObjectInstance.h"
+#include "shared/BGSEquipIndex.h"
 
 // src: PC_PDB_2019 0x140ec0380 (function name, parameter)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -21,7 +23,6 @@ class ActorCause;
 class BGSAnimationSequencer;
 class BGSDialogueBranch;
 class BGSLocation;
-class BGSObjectInstance;
 class BGSOutfit;
 class BGSScene;
 class BGSSoundDescriptorForm;
@@ -79,7 +80,6 @@ class TESActorBase;
 class TESPackage;
 class DialogueResponse;
 class ExtraDataList;
-class BGSEquipIndex;
 class BGSEquipSlot;
 struct MenuOpenCloseEvent;
 struct MenuModeChangeEvent;

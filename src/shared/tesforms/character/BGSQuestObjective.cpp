@@ -28,6 +28,9 @@
 #include "shared/Page.h"
 #include "shared/Position.h"
 #include "shared/QueueNode.h"
+#include "shared/ConditionCheckParams.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/TESCondition.h"
 
 // @f4 0x140577150
 namespace ns_BGSQuestObjective_lambda_3917b636_operator_call {
@@ -581,10 +584,6 @@ struct BSScrapArray
     unsigned int capacity;
 };
 
-struct ConditionCheckParams
-{
-    unsigned char data[0x70];
-};
 
 struct TargetListUpdater
 {
@@ -633,12 +632,6 @@ void BGSQuestObjective::UpdateCurrentTargetList(BSScrapArray<TESQuestTarget*>& a
 
 // @f4 0x140577a40
 namespace ns_BGSQuestObjective_SetORedObjectiveStates {
-class BSTObjectArenaScrapAllocBase {
-  void *scrapHeap;
-
-public:
-  BSTObjectArenaScrapAllocBase() throw();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 
 template <class T, class Alloc, unsigned N>
@@ -1269,7 +1262,6 @@ struct Unknown_Functor {
 
 class TESQuest;
 class TESQuestTarget;
-struct ConditionCheckParams;
 
 // A BSTArray of quest targets.  src: PC_PDB_2019 (BSTArray<TESQuestTarget*, BSScrapArrayAllocator>)
 class Unknown_Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -1712,9 +1704,7 @@ void BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_dtor(ObjectAre
 // @f4 0x140578b40
 namespace ns_TargetListUpdater_TESQuestTarget_BSScrapArrayAllocator_operator_call {
 class TESQuest {};
-struct ConditionCheckParams {};
 struct BGSKeyword {};
-struct TESCondition {};
 struct REF_DATA {};
 
 namespace BSContainer {

@@ -10,6 +10,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "shared/UsesBSGFXFunctionHandler.h"
 
 // @f4 0x140a013e0
 namespace ns_ButtonHintBar_ctor {
@@ -245,11 +246,6 @@ public:
     uint64_t extra;
 };
 
-class UsesBSGFXFunctionHandler
-{
-public:
-    void* handlers[5];
-};
 
 class ButtonHintBar : public BSGFxShaderFXTarget, public UsesBSGFXFunctionHandler
 {

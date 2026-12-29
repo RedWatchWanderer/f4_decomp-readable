@@ -4,6 +4,12 @@
 #include <new>
 #include <math.h>
 #include <string.h>
+#include "shared/Handler.h"
+#include "shared/RefCounted.h"
+#include "shared/RefPtr.h"
+#include "shared/ASStringNode.h"
+#include "shared/MemoryHeap.h"
+#include "shared/RefObj.h"
 
 // @f4 0x14216ab20
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_EvalError_dtor {
@@ -1415,21 +1421,6 @@ Scaleform::GFx::AS3::ClassTraits::fl::ReferenceError::~ReferenceError()
 
 // @f4 0x14216b560
 namespace ns_Scaleform_GFx_AS3_Instances_fl_RegExp_dtor {
-struct Handler {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-};
 
 struct Owner {
     void* vtable;
@@ -1439,10 +1430,6 @@ struct Owner {
     uint64_t refObject;
 };
 
-struct RefCounted {
-    uint64_t unk00;
-    long refCount;
-};
 
 struct Manager {
     virtual void unk00();
@@ -3572,11 +3559,6 @@ void Scaleform_HashDH_operator_assign(int64_t argument1,int64_t argument2)
 
 // @f4 0x14216c3f0
 namespace ns_Scaleform_HashNode_operator_assign_uint64 {
-// Reference-counted pointer member: its assignment operator keeps the count in
-// the header ahead of the pointee.
-struct RefPtr {
-    void* pointee;
-};
 
 // Assigns the reference-counted pointer member at offset 8 from another object.
 void Scaleform_GFx_AS3_Value_Assign_AS3_All(RefPtr* self, const RefPtr* rhs);
@@ -6168,11 +6150,6 @@ namespace ns_Scaleform_GFx_AS3_Impl_Triple_scalar_deleting_dtor {
 void operator_delete_BGSAIWorldLocation(void*);
 void Scaleform_GFx_ASStringNode_ReleaseNode(void*, int);
 
-struct ASStringNode
-{
-    uint8_t pad0[0x18];
-    int RefCount;
-};
 
 struct ASString
 {
@@ -6986,23 +6963,6 @@ private:
 }
 }
 
-class MemoryHeap
-{
-public:
-    virtual ~MemoryHeap();
-    virtual void GetName();
-    virtual void GetType();
-    virtual void GetFlags();
-    virtual void GetLimit();
-    virtual void SetLimit();
-    virtual void GetUsedSpace();
-    virtual void GetTotalSpace();
-    virtual void GetPeakUsedSpace();
-    virtual void GetAllocCount();
-    virtual void GetPeakAllocCount();
-    virtual void GetHeapInfo();
-    virtual void Free(void* memory);
-};
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
@@ -8571,23 +8531,6 @@ void* Scaleform_GFx_AS3_Instances_fl_ListGet_scalar_deleting_dtor(Object* apArg1
 
 // @f4 0x14216e800
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_Math_scalar_deleting_dtor {
-class MemoryHeap
-{
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void* ptr);       // 0x60
-};
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 namespace Scaleform {
@@ -11354,15 +11297,6 @@ struct RefCountBaseGC {
     unsigned char pad1[0x1C]; // 0x24
 };
 
-// src: PDB 1.10.155 Scaleform::GFx::ASStringNode
-struct ASStringNode {
-    const char* pData;      // 0x00
-    void* pManager;         // 0x08
-    ASStringNode* pLower;   // 0x10
-    unsigned int RefCount;  // 0x18
-    unsigned int HashFlags; // 0x1C
-    unsigned int Size;      // 0x20
-};
 
 // src: PDB 1.10.155 Scaleform::GFx::ASString
 struct ASString {
@@ -11386,23 +11320,6 @@ struct XML : RefCountBaseGC {
 // src: PDB 1.10.155 Scaleform::GFx::AS3::Instances::fl::XMLText
 struct XMLText : XML {};
 
-// src: PDB 1.10.155 Scaleform::MemoryHeap; Free() is vtable slot 12 (offset 0x60)
-class MemoryHeap {
-public:
-    virtual void Destructor();
-    virtual void CreateArena(unsigned __int64 arena, void* sysAlloc);
-    virtual void DestroyArena(unsigned __int64 arena);
-    virtual bool ArenaIsEmpty(unsigned __int64 arena);
-    virtual MemoryHeap* CreateHeap(const char* name, const void* desc);
-    virtual void SetLimitHandler(void* handler);
-    virtual void SetLimit(unsigned __int64 limit);
-    virtual void AddRef();
-    virtual void Release();
-    virtual void* Alloc(unsigned __int64 size, unsigned __int64 align, const void* info);
-    virtual void* Alloc_2(unsigned __int64 size, const void* info);
-    virtual void* Realloc(void* ptr, unsigned __int64 size);
-    virtual void Free(void* ptr);
-};
 
 extern const unsigned char Scaleform_GFx_AS3_Instances_fl_XML_vftable[]; // Scaleform::GFx::AS3::Instances::fl::XML vftable
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;           // src: PDB 1.10.155 Scaleform::Memory::pGlobalHeap
@@ -13796,15 +13713,6 @@ void Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object_SetPtr(__int64
 void Scaleform_GFx_ASStringNode_ReleaseNode(__int64);            // ASStringNode::ReleaseNode
 }
 
-// src: PDB 1.10.155 Scaleform::GFx::ASStringNode
-struct ASStringNode {
-    const char* pData;          // 0x00
-    void* pManager;             // 0x08
-    ASStringNode* pLower;       // 0x10
-    unsigned int RefCount;      // 0x18
-    unsigned int HashFlags;     // 0x1C
-    unsigned int Size;          // 0x20
-};
 
 struct ASString {
     ASStringNode* pNode;        // 0x00
@@ -19102,7 +19010,6 @@ void* Scaleform_GFx_AS3_Instances_fl_XMLList_AS3setChildren_AS3_Obj_All(void* ap
 
 // @f4 0x1421796f0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLList_AS3setChildren_SPtr {
-struct RefCounted;
 
 struct LocalRefCounted {
     uint8_t unk00[0x18];
@@ -19304,7 +19211,6 @@ void Date::AS3setHours(Value& result, unsigned int argc, const Value* const argv
 
 // @f4 0x1421798d0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_AS3setLocalName {
-struct RefCounted;
 
 struct Counted {
     uint64_t unk00;
@@ -20906,7 +20812,6 @@ void Scaleform_GFx_AS3_Instances_fl_QName_AS3toString(Source* source, Value** ou
 
 // @f4 0x14217e740
 namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_AS3toString {
-struct RefCounted;
 
 struct LocalData {
     char* first;
@@ -21246,7 +21151,6 @@ void Scaleform_GFx_AS3_Instances_fl_QName_AS3valueOf(void* apArg1, void* apArg2)
 
 // @f4 0x14217f490
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_String_AS3valueOf {
-struct RefCounted;
 
 struct ScrapItem
 {
@@ -21314,7 +21218,6 @@ void Scaleform_GFx_AS3_Instances_fl_XMLList_AS3valueOf(void* apArg1, void* apArg
 
 // @f4 0x14217f510
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_int_AS3valueOf {
-struct RefCounted;
 
 struct Counted
 {
@@ -21387,7 +21290,6 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_int_AS3valueOf(void* owner, void* targe
 
 // @f4 0x14217f5c0
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_uint_AS3valueOf {
-struct RefCounted;
 
 struct LocalRefCounted
 {
@@ -25973,7 +25875,6 @@ void Scaleform_GFx_AS3_Classes_fl_QName_Call(void* pThis, const Value& thisVal, 
 
 // @f4 0x142181730
 namespace ns_Scaleform_GFx_AS3_Classes_fl_RegExp_Call {
-struct RefObj;
 
 struct Interface {
     virtual void unk00();

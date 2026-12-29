@@ -1,7 +1,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
-class BSFixedString;
 bool operator==(const BSFixedString& akLeft, const char* apRight);
 
 // A form; only the entry used here is named.

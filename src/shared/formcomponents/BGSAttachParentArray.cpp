@@ -25,6 +25,7 @@
 #include "shared/ScatterTableCounts.h"
 #include "shared/ScatterTableEntry.h"
 #include "shared/Task.h"
+#include "MemoryManager.h"
 
 // @f4 0x140046dd0
 namespace ns_BGSAttachParentArray_ctor {
@@ -452,7 +453,6 @@ namespace ns_BGSAttachParentArray_CopyComponent_TESForm {
 // src: PC_PDB_2019 0x1400478b0
 // Shared/FormComponents/BGSAttachParentArray.cpp
 
-class TESForm;
 
 class BGSKeyword
 {
@@ -828,11 +828,6 @@ int Find_BGSKeyword_BSScrapArrayAllocator_BGSKeyword_BGSAttachParentArray(const 
 namespace ns_BSTArray_ForEach_lambda_a08bec8d {
 class BGSKeyword;
 
-class BSScrapArrayAllocator {
-public:
-    void* data;
-    uint32_t capacity;
-};
 
 template <class T1, class T2>
 struct BSTTuple {
@@ -1120,12 +1115,6 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSAttachParentArray(
 
 // @f4 0x1400482b0
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSAttachParentArray {
-struct HashEntry
-{
-    uint64_t key;
-    void* value;
-    HashEntry* next;
-};
 
 struct HashTable
 {
@@ -1860,7 +1849,6 @@ void BGSTypedKeywordValue_2_Load_uint(uint16_t* keywordIndex, uint32_t formId, S
 // @f4 0x140049000
 namespace ns_BGSTypedKeywordValueArray_2_LoadData_BSStreamer {
 class TESFile;
-class MemoryManager;
 class TESForm {
 public:
   virtual ~TESForm();

@@ -8,6 +8,9 @@
 #include <algorithm>
 #include <array>
 #include <string.h>
+#include "NiTransform.h"
+#include "shared/NiBoundingVolume.h"
+#include "shared/NiTMallocInterface.h"
 
 // @f4 0x141bf1f50
 namespace ns_NiUnionBV_LoadBinary {
@@ -52,18 +55,7 @@ inline void PairSaveBinary(PairStream& stream, const T& value)
     output->bytesDone += output->Write(&value, sizeof(T));
 }
 
-struct NiTransform;
 
-// src: modding community (Gamebryo NiBoundingVolume: UpdateWorldData is slot 5)
-class NiBoundingVolume {
-public:
-    virtual ~NiBoundingVolume();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void UpdateWorldData(const NiBoundingVolume& model, const NiTransform& world);
-};
 
 // src: RTTI (.?AVNiUnionBV@@); fields from this function, names from the modding community (Gamebryo)
 class NiUnionBV {
@@ -171,7 +163,6 @@ extern "C" void NiUnionBV_RemoveAllBoundingVolumes(Cls* self)
 
 // @f4 0x141bf22f0
 namespace ns_NiUnionBV_UpdateWorldData {
-struct NiTransform;
 
 // src: modding community (Gamebryo NiBoundingVolume: UpdateWorldData is slot 5)
 class NiBoundingVolume {
@@ -691,8 +682,6 @@ void* NiTArray_scalar_deleting_dtor_NiBoundingVolume(void** self, uint32_t flags
 
 // @f4 0x141bf2e40
 namespace ns_NiTPrimitiveArray_NiBoundingVolume_scalar_deleting_dtor {
-class NiBoundingVolume;
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -700,8 +689,6 @@ void NiFree_NiMemoryDefines(void* allocation) throw();
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
-template <class T>
-class NiTMallocInterface;
 
 template <class T, class Allocator>
 class NiTArray

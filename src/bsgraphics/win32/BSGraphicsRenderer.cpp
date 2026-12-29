@@ -36,6 +36,16 @@
 #include "shared/Shader.h"
 #include "shared/TableEntry.h"
 #include "shared/XMMATRIX.h"
+#include "NiPoint3A.h"
+#include "shared/NiBinaryStream.h"
+#include "BSNonReentrantSpinLock.h"
+#include "shared/BSEventFlag.h"
+#include "shared/BSTAtomicValue.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
+#include "shared/VirtualObject.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/Texture.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x141d097b0
 namespace ns_BSGraphics_WaitBufferUntilReady_bool {
@@ -1341,7 +1351,6 @@ void BSGraphics_Renderer_KillWindow(Renderer *renderer, unsigned index) {
 
 // @f4 0x141d0ac00
 namespace ns_BSGraphics_Renderer_WindowSizeChanged {
-struct __declspec(align(16)) NiPoint3A { float x, y, z; };
 
 class BSD3DResourceCreator;
 
@@ -1639,7 +1648,6 @@ void BSGraphics::Renderer::WindowSizeChanged(unsigned int auiIndex)
 
 // @f4 0x141d0b020
 namespace ns_BSGraphics_Renderer_UpdateViewPort {
-struct __declspec(align(16)) NiPoint3A { float x, y, z; };
 
 namespace BSGraphics
 {
@@ -2039,7 +2047,6 @@ void BSGraphics_Renderer_LockForDebugGeometry()
 
 // @f4 0x141d0b420
 namespace ns_BSGraphics_Renderer_Begin {
-struct __declspec(align(16)) NiPoint3A { float x, y, z; };
 
 class BSD3DResourceCreator;
 
@@ -2734,7 +2741,6 @@ void BSGraphics_Renderer_SetClearStencil(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x141d0b8b0
 namespace ns_BSGraphics_Renderer_ClearColor {
-struct __declspec(align(16)) NiPoint3A { float x, y, z; };
 
 class BSD3DResourceCreator;
 
@@ -2954,7 +2960,6 @@ void BSGraphics::Renderer::ClearColor()
 
 // @f4 0x141d0b970
 namespace ns_BSGraphics_Renderer_ClearDepthStencil {
-struct __declspec(align(16)) NiPoint3A { float x, y, z; };
 
 class BSD3DResourceCreator;
 
@@ -3176,19 +3181,6 @@ void BSGraphics::Renderer::ClearDepthStencil(ClearDepthStencilTarget aeClearFlag
 
 // @f4 0x141d0ba30
 namespace ns_BSGraphics_Renderer_CreateTriShape_NiStream {
-class NiBinaryStream
-{
-public:
-    class BufferInfo;
-    virtual ~NiBinaryStream();
-    virtual operator bool() const = 0;
-    virtual void Seek(ptrdiff_t) = 0;
-    virtual size_t GetPosition() const = 0;
-    virtual void GetBufferInfo(BufferInfo&) = 0;
-    virtual size_t DoRead(void*, size_t) = 0;
-    size_t absoluteCurrentPos;
-    void Read(void* dest, size_t bytes) { absoluteCurrentPos += DoRead(dest, bytes); }
-};
 
 class NiStream
 {
@@ -3237,7 +3229,6 @@ public:
         return reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer);
     }
 };
-class BSNonReentrantSpinLock;
 
 namespace BSSmallBlockAllocatorUtil
 {
@@ -3683,8 +3674,6 @@ void BSGraphics_Renderer_SetTriShapeStreamDynamicFlags(void*, int value)
 
 // @f4 0x141d0bfb0
 namespace ns_BSGraphics_Renderer_DrawTriShape_BSGraphicsRenderer {
-struct __declspec(align(16)) NiPoint3A { float x, y, z; };
-class BSEventFlag;
 
 namespace BSGraphics
 {
@@ -6569,12 +6558,6 @@ namespace ns_BSGraphics_Renderer_VSSetStructuredBufferSR {
 
 // Private stand-ins until include/ has the types.
 
-// src: PDB 1.10.155 (the first member)
-class BSEventFlag
-{
-public:
-    HANDLE hEvent;
-};
 
 namespace BSGraphics
 {
@@ -6764,12 +6747,6 @@ public:
     HANDLE event;
 };
 
-template <class T>
-class BSTAtomicValue
-{
-public:
-    T value;
-};
 
 namespace BSTLocklessQueue
 {
@@ -6781,7 +6758,6 @@ namespace BSTLocklessQueue
     };
 }
 
-struct BSTObjectArenaHeapAlloc;
 template <class T, class Allocator, int Count>
 class BSTObjectArena
 {
@@ -6894,10 +6870,6 @@ struct ResourceOwner {
 
 extern ResourceOwner* BSGraphics_pData;
 
-// An event handle the loader signals when a request finishes.
-struct BSEventFlag {
-    void* hEvent;
-};
 
 namespace BSGraphics {
 
@@ -11166,12 +11138,6 @@ Shader* Renderer::CreateShaderFromStream(LocalBSIStream* stream) {
 
 // @f4 0x141d10a10
 namespace ns_BSGraphics_Renderer_DestroyShader_HullShader {
-struct VirtualObject
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-};
 
 struct Container
 {
@@ -11458,12 +11424,6 @@ PixelShader* Renderer::CreatePixelShaderFromStream(BSIStream* stream) {
 
 // @f4 0x141d10f10
 namespace ns_BSGraphics_Renderer_DestroyShader_PixelShader {
-struct VirtualObject
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-};
 
 struct Container
 {
@@ -11652,12 +11612,6 @@ Shader* Renderer::CreateShaderFromStream(LocalBSIStream* stream) {
 
 // @f4 0x141d11140
 namespace ns_BSGraphics_Renderer_DestroyShader_ComputeShader {
-struct VirtualObject
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-};
 
 struct Container
 {
@@ -12999,12 +12953,6 @@ namespace ns_BSGraphics_Renderer_ProcessCommandBuffer {
 // Private stand-ins until include/ has the renderer types. Member names are descriptive; bytes whose
 // meaning is unknown are named by their offset.
 
-// a waitable event: the handle comes first
-class BSEventFlag
-{
-public:
-    HANDLE hEvent;
-};
 
 class BSD3DResourceCreator
 {
@@ -13914,10 +13862,6 @@ struct BSTScatterTableDefaultHashPolicy
     }
 };
 
-template <typename TScatterEntryType>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 template <typename TScatterKeyType, typename TScatterValueType, typename TScatterStorageType, typename TScatterHashPolicyType, typename TScatterHeapAllocatorType, int TScatterTableParam>
 struct BSTScatterTableTraits
@@ -17989,8 +17933,6 @@ void ClearFlag(uint32_t bit, void* object)
 
 // @f4 0x141d18ce0
 namespace ns_BSGraphics_CSSetBufferSR {
-class BSEventFlag;
-template<class T> struct BSTAtomicValue { volatile T value; };
 
 namespace BSGraphics
 {
@@ -18256,7 +18198,6 @@ extern "C" void* BSGraphics_CreateTexture(const void* header, bool flag);
 
 struct D3D11_TEXTURE2D_DESC { char data[0x40]; };
 struct TextureHeader { char data[0x40]; };
-struct Texture { char data[0x40]; };
 
 struct Desc20 {
     uint32_t a;
@@ -20430,9 +20371,6 @@ struct NiAlphaProperty {
     unsigned short m_uFlags;
     unsigned char m_ucAlphaTestRef;
 };
-struct NiColorA {
-    float r, g, b, a;
-};
 
 struct MatrixRows {
     __m128 row[4];
@@ -21741,7 +21679,6 @@ void LocalBlockQueue::BSTObjectArena_dtor_BSGraphics() {
 
 // @f4 0x141d1db00
 namespace ns_BSTScatterTableBase_dtor_ID3D11InputLayout {
-struct MemoryManager;
 struct EntryValue;
 
 struct HashEntry

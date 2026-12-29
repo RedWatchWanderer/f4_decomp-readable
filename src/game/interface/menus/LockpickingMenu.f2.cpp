@@ -17,6 +17,10 @@
 #include "NiTransform.h"
 #include <xmmintrin.h>
 #include "BSFixedString.h"
+#include "shared/BSGFxShaderFXTarget.h"
+#include "shared/BSInputEventUser.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/SWFToCodeFunctionHandler.h"
 
 // @f4 0x14129c770
 namespace ns_LockpickingMenu_AdvanceMovie {
@@ -163,11 +167,6 @@ struct NiUpdateData {
 
 void ProcessForwardableRequest(void* apObject, void* apData);
 
-template <class T> class NiPointer {
-public:
-    T* pObject;
-    operator T*() const { return pObject; }
-};
 
 namespace BSResource {
     template <class T, class A> class Entry {
@@ -345,8 +344,6 @@ void LockpickingMenu::CalculateDamagePickAngle()
 namespace ns_LockpickingMenu_DamageLockpick {
 class Actor;
 class ActorValueInfo;
-class BSGFxShaderFXTarget;
-class BSFixedString;
 class ExtraDataList;
 class NiControllerManager;
 class NiNode;
@@ -410,11 +407,6 @@ protected:
     uint32_t refCount;
 };
 
-class BSInputEventUser {
-protected:
-    virtual ~BSInputEventUser();
-    bool inputEventHandlingEnabled;
-};
 
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 protected:
@@ -575,11 +567,6 @@ private:
     ActorValueInfo* values[kLockpicking + 1];
 };
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class Actor : public TESObjectREFR {};
 class PlayerCharacter : public Actor {
@@ -732,7 +719,6 @@ void LockpickingMenu::DamageLockpick() {
 
 // @f4 0x14129e2c0
 namespace ns_LockpickingMenu_RotateLockpick {
-class BSGFxShaderFXTarget;
 class NiControllerManager;
 
 extern bool Scaleform_GFx_Value_ObjectInterface_Invoke(void *self, void *pdata, void *presult,
@@ -777,21 +763,6 @@ public:
     return Scaleform_GFx_Value_ObjectInterface_Invoke(pObjectInterface, object, 0, name,
                          const_cast<Value *>(args), n, (Type & 0x8f) == 10);
   }
-};
-class SWFToCodeFunctionHandler {
-  unsigned refCount;
-
-public:
-  virtual ~SWFToCodeFunctionHandler();
-};
-class BSInputEventUser {
-  bool enabled;
-
-public:
-  virtual ~BSInputEventUser();
-};
-class BSFixedString {
-  const char *value;
 };
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 protected:

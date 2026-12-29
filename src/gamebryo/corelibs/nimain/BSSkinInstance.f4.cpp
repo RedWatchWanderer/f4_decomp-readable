@@ -11,6 +11,11 @@
 #include "NiRefObject.h"
 #include "NiPoint3A.h"
 #include <intrin.h>
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "NiObjectNET.h"
+#include "NiMatrix3.h"
+#include "NiBound.h"
 
 // @f4 0x141bb2e20
 namespace ns_BSSkin_Instance_CreateObject {
@@ -39,11 +44,6 @@ struct MemAccess {
     static void Update() { MemoryManager::UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); }
 };
 class BSSkin;
-class NiObject {
-public:
-    virtual void Slot0();
-    char pad[8];
-};
 
 class BSSkin {
 public:
@@ -95,8 +95,6 @@ public:
     T* pObject;
 };
 
-class NiAVObject;
-class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
 
 extern const __m128 NiTransform_IDENTITY;
 extern const __m128 NiTransform_IDENTITY_m_Rotate_m_pEntry_1_v_x;
@@ -164,48 +162,9 @@ namespace ns_BSSkin_Instance_GetFlattenedBoneReference {
 // src: RTTI
 class NiTimeController;
 class NiExtraDataContainer;
-class NiTransform;
 class NiNode;
 
-// src: modding community, intrusive reference ownership (operator= reads the old pointer before the IncRef)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* pObject = 0) : m_pObject(pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* pObject)
-    {
-        if (m_pObject != pObject) {
-            T* pOld = m_pObject;
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(const NiPointer& rkPtr) { return operator=(rkPtr.m_pObject); }
-    T* m_pObject;
-};
 
-// src: modding community, scene object fields
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* m_pkExtraData;
-};
 
 // src: RTTI, scene graph parent at +0x28
 class NiAVObject : public NiObjectNET
@@ -302,15 +261,6 @@ public:
     float m_pt[4];
 };
 
-// src: PDB 1.10.155 (class NiMatrix3: its member, the static members, the size, 0x30)
-class NiMatrix3
-{
-public:
-    static const NiMatrix3 ZERO;
-    static const NiMatrix3 IDENTITY;
-
-    NiPoint4 m_pEntry[3];
-};
 
 // src: PDB 1.10.155 (class NiTransform: its constructors, the static members, its members at their offsets, the size, 0x40)
 class NiTransform
@@ -342,7 +292,6 @@ class BSSubIndexTriShape;
 class BSTriShape;
 class NiAVObject;
 class NiAlphaProperty;
-class NiBound;
 class NiCloningProcess;
 class NiControllerManager;
 class NiCullingProcess;

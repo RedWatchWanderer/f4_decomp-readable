@@ -9,6 +9,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/ValueBuffer.h"
 #include "shared/hkObj.h"
+#include "havok_base.h"
 
 // @f4 0x141893950
 namespace ns_hkBaseSystem_init {
@@ -46,7 +47,6 @@ struct Object4
     virtual void* vf4();
 };
 
-class hkMemoryRouter;
 struct hkResult
 {
 public:
@@ -308,13 +308,6 @@ void* hkDummySingletoncreate()
 namespace ns_hkArray_hkSingletonInitNode_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141894050)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -346,13 +339,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_hkSingletonInitNode_hkContainerTempAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418940b0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerTempAllocator_s_alloc;
 
@@ -384,13 +370,6 @@ template struct hkArray<Elem>;
 namespace ns_hkInplaceArray_hkSingletonInitNode_128_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141894120)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -507,11 +486,6 @@ void hkArrayBase_hkSingletonInitNode_clearAndDeallocate(ValueBuffer* buffer, All
 
 // @f4 0x141894290
 namespace ns_hkArrayBase_hkSingletonInitNode_pushBack {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -528,7 +502,6 @@ public:
     }
 };
 
-struct hkSingletonInitNode;
 
 template<typename T>
 class hkArrayBase
@@ -561,13 +534,6 @@ template void hkArrayBase<hkSingletonInitNode*>::_pushBack(hkMemoryAllocator& al
 namespace ns_hkArray_hkSingletonInitNode_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418942f0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -599,13 +565,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_hkSingletonInitNode_hkContainerTempAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x141894350)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerTempAllocator_s_alloc;
 

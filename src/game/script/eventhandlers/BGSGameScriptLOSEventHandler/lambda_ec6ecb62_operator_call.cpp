@@ -16,6 +16,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "shared/ObjectPtr.h"
 
 // src: PC_PDB_2019 (class ScrapHeap; Allocate 0x141b13f70)
 class ScrapHeap
@@ -81,11 +82,6 @@ public:
 	T* pPtr;
 };
 
-class ObjectPtr
-{
-public:
-	void* pPtr;
-};
 
 // BSTThreadScrapSTLAllocator<T>: STL allocator over the thread scrap heap. Its user-declared destructor matters:
 // VS2012 std::function's _Do_alloc default-constructs one as a conditional temporary (the placement-new argument

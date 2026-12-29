@@ -7,7 +7,6 @@
 namespace ns_hclObjectSpaceSkinOperator_dtor {
 // Reference: FNV array cleanup template and local task-0826 matched helper. Target RTTI and member teardown sequence independently verified.
 struct Allocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void slot3();virtual void ReturnMemory(void*,int);};extern Allocator hkContainerHeapAllocator_s_alloc;
-struct hkBaseObject {virtual ~hkBaseObject(){};};
 template<class T>struct Array {T* data;int count,capacity;void Clear(Allocator& allocator){count=0;if((capacity&0x80000000)==0)allocator.ReturnMemory(data,(capacity&0x3fffffff)*sizeof(T));data=0;capacity=0x80000000;}};
 // src: target vtable sequence hclObjectSpaceSkinOperator -> hclOperator -> hkBaseObject.
 struct BaseMember {void* field0;void hkStringPtr_dtor();};

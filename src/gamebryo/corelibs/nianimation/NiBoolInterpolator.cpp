@@ -6,71 +6,15 @@
 #include <atomic>
 #include <stddef.h>
 #include <new>
+#include "NiPointer.h"
+#include "NiObject.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x141c33e70
 namespace ns_NiBoolInterpolator_CopyMembers {
 class NiCloningProcess;
 
 
-// The engine's counted pointer: a private stand-in. It releases its object through its own Release member.
-// src: PDB 1.10.155 (class name, member names, Acquire, Release and their parameter name)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(NULL) {}
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject)
-    {
-        if (m_pObject)
-        {
-            m_pObject->IncRefCount();
-        }
-    }
-    ~NiPointer() { Release(m_pObject); }
-
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-        {
-            apObject->IncRefCount();
-        }
-        return apObject;
-    }
-    void Release(T* apObject)
-    {
-        if (apObject)
-        {
-            apObject->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(const NiPointer& rhs)
-    {
-        if (m_pObject != rhs.m_pObject)
-        {
-            T* pOld = m_pObject;
-            m_pObject = Acquire(rhs.m_pObject);
-            Release(pOld);
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOld);
-        }
-        return *this;
-    }
-
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiBoolInterpolator;
 struct NiBoolData;
@@ -648,14 +592,6 @@ namespace ns_NiBoolInterpolator_GetChannelPosed {
 
 extern bool NiInterpolator_INVALID_BOOL;   // the value that marks an interpolator's bool as invalid
 
-// Private stand-ins until include/ has the types; fields named in our own words.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
 
 // src: RTTI (NiBoolData)
 class NiBoolData : public NiObject
@@ -689,60 +625,7 @@ namespace ns_NiBoolInterpolator_Collapse {
 // src: PC_PDB_2019 0x141c34400 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, enumerators)
 
-// src: PDB 1.10.155 (members, virtual slots 0 and 1, IncRefCount, DecRefCount); the decremented count in a named local
-// as CommonLibF4 NiRefObject.h spells it
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-    unsigned int m_uiRefCount;
-};
-
-// src: PDB 1.10.155 (member, the assignment, Acquire, Release and their parameters); the assignment takes the new
-// object, stores it, then releases the old one, as the game does
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* previous = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(previous);
-        }
-        return *this;
-    }
-
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (the key types with their literal values, member)
 class NiAnimationKey
@@ -878,19 +761,6 @@ void NiBoolInterpolator_GuaranteeTimeRange(const Object* object)
 
 // @f4 0x141c34510
 namespace ns_NiBoolInterpolator_GetSequenceInterpolator {
-class NiObject {
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis() throw();
-    volatile long m_uiRefCount;
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        long count0 = _InterlockedDecrement(&m_uiRefCount);
-        if (count0 == 0)
-            DeleteThis();
-    }
-};
 
 template <class T> class NiPointer {
 public:
@@ -969,11 +839,6 @@ extern "C" {
     void NiKeyBasedInterpolator_dtor(void* param);
 }
 
-struct RefCounted {
-    void* vtable;
-    int32_t refCount;
-    uint32_t pad;
-};
 
 struct RefCountedVTable {
     void* unk_0;

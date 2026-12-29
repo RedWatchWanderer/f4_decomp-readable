@@ -12,6 +12,10 @@
 #include <new>
 #include <stdint.h>
 #include "shared/ManagedObject.h"
+#include "TESFileContainer.h"
+#include "shared/BGSLocalizedString.h"
+#include "shared/BSDataBufferHeapAllocator.h"
+#include "shared/BSTDataBuffer.h"
 
 // @f4 0x140050470
 namespace ns_BGSMod_Template_Item_Data_ClearName {
@@ -854,11 +858,6 @@ namespace ns_BGSMod_Template_Item_Init {
 class TESFile;
 
 
-class TESFileContainer
-{
-public:
-    void* pFileA;  // meaning guessed: list of source files
-};
 
 class TESForm : public BaseFormComponent
 {
@@ -878,11 +877,6 @@ class BGSKeyword : public TESForm
 {
 };
 
-class BGSLocalizedString
-{
-public:
-    const char* pData;  // meaning guessed
-};
 
 class TESFullName : public BaseFormComponent
 {
@@ -890,15 +884,7 @@ public:
     BGSLocalizedString cFullName;
 };
 
-class BSDataBufferHeapAllocator;
 
-template<int N, class Allocator>
-class BSTDataBuffer
-{
-public:
-    void* pBuffer;
-    unsigned int uiSize;
-};
 
 namespace BGSMod
 {
@@ -1020,10 +1006,6 @@ void BGSMod_Template_Items_ClearDataComponent(ItemOwner* self)
 
 // @f4 0x140051370
 namespace ns_BGSMod_Template_Items_InitComponent {
-struct TESForm
-{
-    uint8_t pad00[0x20];
-};
 
 struct BGSMod_Template_Item
 {

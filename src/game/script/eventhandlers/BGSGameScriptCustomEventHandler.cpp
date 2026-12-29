@@ -26,6 +26,11 @@
 #include "shared/ScatterTable.h"
 #include "shared/StringHandle.h"
 #include "shared/TableEntry.h"
+#include "BSTArray_inst.h"
+#include "shared/FixedString.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSStringT.h"
 
 // @f4 0x1413129c0
 namespace ns_GameScript_CustomEventHandler_ctor {
@@ -322,9 +327,7 @@ public:
 typedef Internal::CustomEventRelay Relay;
 typedef BSTSmartPointer<Relay> RelayPtr;
 } // namespace GameScript
-struct BSTScatterTableDefaultKVStorage {};
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
-template <class E> struct BSTScatterTableHeapAllocator {};
 template <class K, class V, class S> struct BSTScatterTableEntry {
   K key;
   V value;
@@ -762,21 +765,7 @@ public:
 };
 
 // src: PC_PDB_2019 (FixedLengthMemoryManagementPol: the characters live inside the string object)
-class FixedLengthMemoryManagementPol;
 
-// src: PC_PDB_2019 (BSStringT<char,64,FixedLengthMemoryManagementPol>; only the parts used here)
-template <class T, unsigned int N, class Policy>
-class BSStringT
-{
-public:
-    BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
-    int SPrintF(const char* apFormat, ...) throw();
-
-    T cBuffer[N];        // 00
-    T* pString;          // 40
-    uint16_t sLen;       // 48
-    uint16_t sMaxLen;    // 4a
-};
 
 namespace BSContainer
 {
@@ -1162,7 +1151,6 @@ template <class Key, class Value> struct BSTScatterTableEntry {
   BSTScatterTableEntry *pNext;
 };
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-struct BSTScatterTableDefaultKVStorage {};
 template <class Key, class Value> class BSTScatterTable {
 public:
   typedef BSTScatterTableEntry<Key, Value> entry_type;
@@ -1542,7 +1530,6 @@ uint32_t BGSGameScriptCustomEventHandler_lambda_529dcc57_operator_call(char* arg
 
 // @f4 0x141315260
 namespace ns_BGSGameScriptCustomEventHandler_lambda_1605deb1_operator_call {
-class BSFixedString;
 
 namespace BSContainer
 {
@@ -3170,19 +3157,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // The reference count policy of a smart pointer.  src: modding community (Buffout 4 PDB, name)
 struct BSTSmartPointerIntrusiveRefCount;
@@ -4093,9 +4067,6 @@ void BSScript_ErrorLogger_PostError_lambda_e2db3016(void* logger, void* lambda, 
 
 // @f4 0x1413177a0
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_49_BGSGameScriptCustomEventHandler {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -4190,9 +4161,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_49_BGSGameScriptCustomEvent
 
 // @f4 0x141317820
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_a57a479d {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -4287,9 +4255,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_lambda_a57a479d(Target* target, 
 
 // @f4 0x1413178a0
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_ba104fb8 {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -4493,20 +4458,8 @@ void BSFixedString_ctor_2(FixedStr* dst, const FixedStr* src);
 void BSTSmartPointer_operator_assign_CustomEventTargets(SmartPtr* dst, const SmartPtr* src);
 }
 
-struct ScatterEntry;
 extern "C" void BSTScatterTableKernel_ConstructEntry_CustomEventTargets(ScatterEntry* dst, ScatterEntry* next, const FixedStr* key, const SmartPtr* value);
 
-struct ScatterEntry {
-    FixedStr key;
-    SmartPtr value;
-    ScatterEntry* next;
-
-    __forceinline ScatterEntry(ScatterEntry* nextEntry, const FixedStr& newKey, const SmartPtr& newValue)
-        : value(newValue) {
-        BSFixedString_ctor_2(&key, &newKey);
-        next = nextEntry;
-    }
-};
 
 struct FixedStrWrap {
     void* pData;
@@ -4907,9 +4860,6 @@ Handle* BSTScatterTableEntry_ctor_CustomEventRelay(Handle* self, void* owner, vo
 namespace ns_BSTScatterTableEntry_ctor_CustomEventTargets {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-struct BSFixedString {
-    void* data;
-};
 
 struct RefCounted {
     volatile long refCount;
@@ -5032,10 +4982,6 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ba104fb8_ctor {
 struct ScriptErrorContext;
 struct CachedErrorMessage;
 
-struct FixedString
-{
-    const char* text;
-};
 
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_ba104fb8_vftable[];
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessage* error);
@@ -5287,7 +5233,6 @@ void BSTSmartPointer_BSScript_Array_BSTSmartPointerIntrusiveRefCount_dtor(RefCou
 
 // @f4 0x141318f10
 namespace ns_BSTSmartPointer_dtor_CustomEventRelay {
-struct MemoryManager;
 
 struct RefCounted
 {
@@ -5327,7 +5272,6 @@ void BSTSmartPointer_dtor_CustomEventRelay(Reference* reference)
 
 // @f4 0x141318f70
 namespace ns_BSTSmartPointer_CustomEventTargets_BSTSmartPointerIntrusiveRefCount_dtor {
-struct MemoryManager;
 
 struct RefCounted
 {
@@ -7021,10 +6965,6 @@ Entry* BSScript_ArrayWrapper_BSScript_Variable_QVariable(void* self, Entry* entr
 
 // @f4 0x14131a980
 namespace ns_BSTScatterTableBase_Rehash_CustomEventRelay {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
 
 struct ScatterEntry
 {
@@ -7099,10 +7039,6 @@ void BSTScatterTableBase_Rehash_CustomEventRelay(ScatterTable* table)
 
 // @f4 0x14131aa90
 namespace ns_BSTScatterTableBase_Rehash_CustomEventTargets {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
 
 struct ScatterEntry
 {

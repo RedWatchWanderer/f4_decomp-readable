@@ -30,6 +30,29 @@
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
 #include "shared/SourceStruct.h"
+#include "shared/BSTArrayIterator.h"
+#include "BSExtraData.h"
+#include "MemoryManager.h"
+#include "SEX.h"
+#include "shared/TESModel.h"
+#include "shared/BGSLocalizedString.h"
+#include "shared/Handler.h"
+#include "BSTSingletonImplicit.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
+#include "shared/Provider.h"
+#include "ActorValue.h"
+#include "shared/HandleManager.h"
+#include "NiPoint3A.h"
+#include "shared/BSTSmallArrayHeapAllocatorCore.h"
+#include "BSPointerHandle.h"
+#include "shared/Visitor.h"
+#include "NiExtraData.h"
+#include "NiPointer.h"
+#include "BSTArray_inst.h"
+#include "TESFileContainer.h"
+#include "ENUM_FORM_ID.h"
+#include "Setting.h"
 
 // @f4 0x1409cb090
 namespace ns_PowerArmor_lambda_3917b636_operator_call {
@@ -330,7 +353,6 @@ struct ActorValueOwner
 struct PlayerCharacter;
 
 // src: PDB 1.10.155
-struct ActorValue;
 
 struct PowerArmor
 {
@@ -588,7 +610,6 @@ void Actor::PowerArmor_HandleUnequipArmor(EffectSource* a_source)
 
 // @f4 0x1409cc7d0
 namespace ns_PowerArmor_HandleLeaveHigh {
-class HandleManager;
 class BSHandleRefObject {
 public:
   virtual ~BSHandleRefObject() throw();
@@ -662,12 +683,6 @@ public:
   bool SetMarkerReserved(unsigned int aiMarkerIndex, Actor *apActor, bool abVal, bool abAllowOverwriting) throw();
 };
 
-class BSReadWriteLock {
-public:
-  unsigned state[2];
-  void LockForWrite() throw();
-  void UnlockWrite() throw();
-};
 struct BSAutoWriteLock {
   BSReadWriteLock *lock;
   explicit BSAutoWriteLock(BSReadWriteLock &arLock) throw() : lock(&arLock) { lock->LockForWrite(); }
@@ -770,10 +785,6 @@ public:
     T* pObject;
 };
 
-class __declspec(align(16)) NiPoint3A : public NiPoint3
-{
-public:
-};
 
 class TESObjectCELL
 {
@@ -932,14 +943,6 @@ public:
     bool bInBorderRegion;
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 struct ExitBlockedFunctor
 {
@@ -1440,7 +1443,6 @@ class TESBoundObject;
 class TESObjectARMO;
 class ExtraDataList;
 class TESObjectREFR;
-class BSTSmallArrayHeapAllocatorCore;
 
 template <class T> class NiPointer {
 public:
@@ -1469,10 +1471,6 @@ extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntr
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned value;
-};
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle(const BSPointerHandle &h) { this->value = h.value; }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 class HandleManager;
@@ -1539,10 +1537,6 @@ struct RemoveItemData {
       : object(apObject), count(aiCount), reason(aeReason), otherContainer(apOther), dropLoc(0), rotate(0) {}
 };
 
-class BSReadWriteLock {
-public:
-  unsigned state[2];
-};
 class BaseExtraList {
 public:
   void *entries[3];
@@ -1923,7 +1917,6 @@ bool CompareObjects(const void* left, const void* right)
 
 // @f4 0x1409d0500
 namespace ns_GetArmorDamageResistance {
-class TESForm;
 
 namespace BGSTypedFormValuePair
 {
@@ -2235,18 +2228,6 @@ void* PowerArmor_InitializePowerArmorRaceExtra(LinkOwner* owner)
 namespace ns_PowerArmor_GetFirstRequiredItem {
 // src: PC_PDB_2019 0x1409d1400
 
-class TESForm
-{
-public:
-    void* vtable;
-    void* sourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-    uint8_t pad1B;
-    uint32_t pad1C;
-};
 
 class BGSPickupPutdownSounds
 {
@@ -2697,7 +2678,6 @@ void* Owner::PowerArmor_GetBatteryObject()
 
 // @f4 0x1409d19a0
 namespace ns_PowerArmor_RestoreBattery {
-struct Actor;
 struct ActorValueInfo;
 
 // Field names and order from the game's type information. // src: PDB 1.10.155
@@ -3122,11 +3102,6 @@ class TESBoundObject;
 class ExtraDataList;
 class ActorValue;
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class ActorValue {
 public:
@@ -3268,16 +3243,7 @@ enum BSEventNotifyControl {
     BSEventNotify_Stop = 1
 };
 
-template <class T>
-class BSTEventSource;
 
-// Event sink interface.  src: RTTI
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const T& arEvent, BSTEventSource<T>* source) = 0;
-};
 
 class TBO_InstanceData;
 
@@ -4756,7 +4722,6 @@ bool PowerArmor_lambda_c7ee205f_operator_call(AttachPointMatchFunctor* apFunctor
 // @f4 0x1409d3e50
 namespace ns_PowerArmor_lambda_16dcd331_operator_call {
 class TESBoundObject;
-class TESObjectREFR;
 
 namespace BSContainer {
     enum ForEachResult {
@@ -4900,7 +4865,6 @@ uint32_t StackCountFunctor::operator()(const BGSInventoryItem::Stack& arStack) c
 // @f4 0x1409d3ff0
 namespace ns_PowerArmor_lambda_f1c3714a_operator_call {
 // src: PDB 1.10.155 - types and names from PowerArmor.obj
-struct Actor;
 struct TBO_InstanceData;
 
 struct TBO_InstanceData
@@ -5731,7 +5695,6 @@ void RemoveArmorFromBiped(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x1409d54e0
 namespace ns_PowerArmor_lambda_9b45627d_operator_call {
-struct Actor;
 struct Form
 {
     void* dispatch;
@@ -5869,7 +5832,6 @@ struct EquipSlot;
 struct RefCounted;
 struct ObjB;
 struct VTableBig;
-struct TESForm;
 
 struct Actor
 {
@@ -6182,7 +6144,6 @@ struct SmartPtr
 
 bool ResolveHandle(const uint32_t* handle, SmartPtr& out);
 
-struct Provider;
 void ExtraDataList_GetPowerArmorHandle(Provider* provider, uint32_t* handle);
 
 struct Callback
@@ -7512,14 +7473,7 @@ namespace ns_BSTArray_ForEach_SetAddonTextureDegradeFunctor {
 // BSTArray<TESObjectARMO::ArmorAddon>::ForEach with SetAddonTextureDegradeFunctor
 
 
-enum SEX
-{
-    SEX_NONE = -1,
-    SEX_MALE = 0,
-    SEX_FEMALE = 1
-};
 
-class TESModel;
 
 bool DemandAndSetTextureDegrade(TESModel* apModel, void* apData);
 
@@ -7800,15 +7754,6 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_053df561
 
 // @f4 0x1409d79b0
 namespace ns_BGSInventoryList_ForEach_lambda_053df561 {
-// src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
-class BSReadWriteLock {
-public:
-    void LockForRead();  // LockForRead
-    void UnlockRead();  // UnlockRead
-
-    uint32_t writerThread;  // 0
-    uint32_t lockCount;     // 4
-};
 
 // Holds a read lock for its lifetime.
 class BSAutoReadLock {
@@ -7929,10 +7874,6 @@ public:
     BGSSoundTagComponent SoundTagComponent;
 };
 
-struct BGSLocalizedString
-{
-    BSFixedString cString;
-};
 
 class TESFullName : public BaseFormComponent
 {
@@ -8412,10 +8353,6 @@ void BGSInventoryList_ForEach_lambda_d6afe4bd(LockedContainerOwner* owner, Locke
 
 // @f4 0x1409d7d70
 namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_ForEach_lambda_37cea51c {
-struct Handler
-{
-    char pad00[0x208];
-};
 
 struct Item
 {
@@ -8576,15 +8513,6 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6471e187
 
 // @f4 0x1409d7f80
 namespace ns_BGSInventoryList_ForEach_lambda_6471e187 {
-// src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
-class BSReadWriteLock {
-public:
-    void LockForRead();  // LockForRead
-    void UnlockRead();  // UnlockRead
-
-    uint32_t writerThread;  // 0
-    uint32_t lockCount;     // 4
-};
 
 // Holds a read lock for its lifetime.
 class BSAutoReadLock {
@@ -8627,7 +8555,6 @@ void BGSInventoryList_ForEach_lambda_6471e187(LockedContainerOwner* owner, Locke
 // @f4 0x1409d7fd0
 namespace ns_BSTArray_TESBoundObject_BSScrapArrayAllocator_ForEach_lambda_f1c3714a {
 struct ItemForm;
-struct Actor;
 struct InventoryManager;
 
 struct ItemInstanceData
@@ -9451,19 +9378,7 @@ void BGSInventoryList_ForEach_lambda_58ed5df1(LockedContainerOwner* owner, Locke
 
 // @f4 0x1409d8740
 namespace ns_BSTArray_ForEach_lambda_a24e71df {
-class TESForm;
 
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    bool operator!=(const BSTArrayIterator& aRhs) const { return pEntry != aRhs.pEntry; }
-    BSTArrayIterator& operator++() { ++pEntry; return *this; }
-    T& operator*() const { return *pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class LocalBSTArray : public Allocator, public BSTArrayBase
@@ -10165,12 +10080,6 @@ public:
 
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -10226,7 +10135,6 @@ namespace ns_ActorValue_ForEachActorValue_lambda_2fc8e0af {
 // type for 10), leaving out those with flag bit 1. Names after CommonLibF4 (ActorValueInfo.h, TESDataHandler.h,
 // TESForms.h); the classes are private stand-ins (untouched ranges by offset), BSTArray from include/.
 
-class Visitor;
 
 class TESForm
 {
@@ -10595,7 +10503,6 @@ ForEachResult LocalNiNode::NiNode_ForEachChild_lambda_0c6a0be4(const CollectModG
 // @f4 0x1409d92c0
 namespace ns_NiNode_ForEachChild_lambda_e35733d4 {
 class BSGeometry;
-class NiExtraData;
 
 namespace BSContainer
 {
@@ -10668,13 +10575,6 @@ class NiAVObject : public NiObjectNET
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-    operator T*() const { return m_pObject; }
-};
 
 template <class T>
 class NiTObjectArray
@@ -10854,24 +10754,9 @@ public:
     T* pPtr;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
 
-class TESFileContainer {
-public:
-    void* pFiles;  // meaning unknown
-};
 
-class TESForm : public BaseFormComponent {
-public:
-    TESFileContainer SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 class TESObject : public TESForm {
 };
@@ -11536,24 +11421,9 @@ public:
     T* pPtr;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
 
-class TESFileContainer {
-public:
-    void* pFiles;  // meaning unknown
-};
 
-class TESForm : public BaseFormComponent {
-public:
-    TESFileContainer SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 class TESObject : public TESForm {
 };
@@ -11873,7 +11743,6 @@ uint32_t TESContainer_ForEachContainerObject_lambda_c3f739a5(RecordList* list, H
 // @f4 0x1409d9a50
 namespace ns_TESContainer_ForEachContainerObject_lambda_c8ab5a56 {
 namespace BSContainer {enum ForEachResult {kStop,kContinue};}
-class TESForm:public BaseFormComponent {public:void* SourceFiles;unsigned int iFormFlags,iFormID;unsigned short sInGameFormFlags;unsigned char cFormType;};
 class TESBoundObject:public TESForm {};
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Policy=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;T* get()const{return pPtr;}T* operator->()const{return pPtr;}};
@@ -12645,7 +12514,6 @@ template void TESDataHandler::ForEachFormOfType<lambda_9b9aee67d2484279ab02a0f5c
 
 // @f4 0x1409da460
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_af355c13 {
-enum ENUM_FORM_ID {};
 namespace BSContainer {enum ForEachResult {Stop,Continue};}
 class TESForm {public:
  unsigned char FormType()const{return *reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this)+26);}
@@ -13547,7 +13415,6 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_e8c66abf(Owner* self, Con
 
 // @f4 0x1409db430
 namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_f1e13723 {
-struct TESForm;
 
 namespace BSContainer
 {
@@ -13788,11 +13655,6 @@ public:
     virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const = 0;
 };
 
-// src: PDB 1.10.155 (bases); private stand-ins until include/ has them
-class TESForm : public BaseFormComponent
-{
-    uint8_t unknown008[0x18];
-};
 
 class TESObject : public TESForm
 {
@@ -14084,11 +13946,6 @@ public:
     virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const = 0;
 };
 
-// src: PDB 1.10.155 (bases); private stand-ins until include/ has them
-class TESForm : public BaseFormComponent
-{
-    uint8_t unknown008[0x18];
-};
 
 class TESObject : public TESForm
 {
@@ -14276,7 +14133,6 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack<ReequipAddonDegradeSet
 
 // @f4 0x1409dbbd0
 namespace ns_BGSInventoryItem_ForEachStack_lambda_9e61a92d {
-class BSExtraData;
 class TBO_InstanceData;
 class BGSMod;
 
@@ -14722,12 +14578,6 @@ void TESObjectARMOPtrArrayScrap::BSScrapArray_TESObjectARMO_dtor()
 
 // @f4 0x1409dc290
 namespace ns_BSScrapArray_BSTTuple_TESObjectARMO_unsigned_int_dtor {
-// The block of a BSTArray on the scrap heap: the heap, then the data.
-struct BSScrapArrayAllocator {
-    void* scrapHeap;
-    void* data;
-    uint32_t capacity;
-};
 
 // A BSTArray on the scrap heap allocator.
 struct BSScrapArray {
@@ -14803,13 +14653,6 @@ void AllocatorArray::BSTArray_BSTTuple_TESObjectARMO_unsigned_int_BSScrapArrayAl
 
 // @f4 0x1409dc3d0
 namespace ns_FindPowerArmorUnwearablesConditionFunctor_dtor {
-// src: RTTI (BSTArrayAllocatorFunctor<BSScrapArrayAllocator>): the allocator of scrap-heap arrays.
-class BSScrapArrayAllocator {
-public:
-    void* heap;         // 00
-    void* data;         // 08
-    uint32_t capacity;  // 10
-};
 
 // src: reasoned name. A scrap-heap array, seen as its allocator and base parts.
 struct ScrapArrayParts {
@@ -14891,7 +14734,6 @@ bool PowerArmor_CheckOutfitKeywordFunctor_operator_call(FormMatchVisitor* visito
 
 // @f4 0x1409dc5a0
 namespace ns_FindPowerArmorUnwearablesConditionFunctor_operator_call {
-class Actor;
 class ActorValueInfo;
 
 // src: reasoned names (the form type values of armor and weapon forms)
@@ -15184,7 +15026,6 @@ void* BSTEventSink_TESTriggerEnterEvent_scalar_deleting_dtor(TriggerEnterEventSi
 // @f4 0x1409dc870
 namespace ns_BSTEventSink_TESTriggerLeaveEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -15217,7 +15058,6 @@ void* BSTEventSink<TESTriggerLeaveEvent>::BSTEventSink_TESTriggerLeaveEvent_scal
 
 // @f4 0x1409dc8c0
 namespace ns_BSTEventSink_TESHitEvent_scalar_deleting_dtor {
-struct MemoryManager;
 class TESHitEvent;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -15588,14 +15428,6 @@ bool ScrapPointerArray::BSTArray_TESObjectARMO_BSScrapArrayAllocator_InitialRese
 
 // @f4 0x1409dcd00
 namespace ns_BSTArray_InitialReserve_TESObjectARMO {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -15797,13 +15629,6 @@ void Owner::FindPowerArmorUnwearablesConditionFunctor_QueueAllFound(Arg* arg)
 namespace ns_BSTArray_float_BSScrapArrayAllocator_SetSize {
 class ScrapHeap;
 
-// BSScrapArrayAllocator: a BSTArray block taken from a scrap heap.
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* heap;
-    void* data;
-    uint32_t capacity;
-};
 // BSScrapArrayAllocator::Allocate  // src: modding community (Buffout 4 PDB)
 bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* allocator, uint32_t count, uint32_t itemSize);
 // BSScrapArrayAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
@@ -15875,10 +15700,6 @@ bool RemoveLeveledExtraFunctor_WriteDataImpl(void* a, void* b, Unk18* c) {
 
 // @f4 0x1409dd070
 namespace ns_BSTArray_TESObjectARMO_BSScrapArrayAllocator_begin {
-struct SourceStruct
-{
-    uint8_t unk00[24];
-};
 
 extern "C" uint64_t* BSTArray_TESObjectARMO_BSScrapArrayAllocator_begin(SourceStruct* self, uint64_t* dest)
 {
@@ -15901,10 +15722,6 @@ extern "C" uint64_t* BSTArray_TESObjectARMO_BSScrapArrayAllocator_begin(SourceSt
 
 // @f4 0x1409dd090
 namespace ns_BSTArray_BSTTuple_TESObjectARMO_unsigned_int_BSScrapArrayAllocator_begin {
-struct SourceStruct
-{
-    uint8_t unk00[24];
-};
 
 extern "C" uint64_t* BSTArray_BSTTuple_TESObjectARMO_unsigned_int_BSScrapArrayAllocator_begin(SourceStruct* self, uint64_t* dest)
 {
@@ -16243,15 +16060,7 @@ __int64 init_PowerArmor_bPreloadPAEnter()
 
 // @f4 0x142a74430
 namespace ns_init_PowerArmor_bPreloadPAExit {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton

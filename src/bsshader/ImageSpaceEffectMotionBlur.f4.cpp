@@ -1,6 +1,8 @@
 // Functions of bsshader/ImageSpaceEffectMotionBlur in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "Setting.h"
+#include "shared/NiTMallocInterface.h"
+#include "shared/BSShader.h"
 
 // @f4 0x142871640
 namespace ns_ImageSpaceEffectMotionBlur_Setup {
@@ -36,9 +38,6 @@ namespace BSGraphics {
     };
 }
 
-template <class T> class NiTMallocInterface
-{
-};
 
 template <class T, class TAlloc> class NiTArray
 {
@@ -189,47 +188,6 @@ public:
     int32_t unk0F0;
 };
 
-// src: RTTI (BSShader)
-class BSShader
-{
-public:
-    virtual ~BSShader();
-
-    uint64_t shaderUnk008;
-    uint64_t shaderUnk010;
-    uint64_t shaderUnk018;
-    uint64_t shaderUnk020;
-    uint64_t shaderUnk028;
-    uint64_t shaderUnk030;
-    uint64_t shaderUnk038;
-    uint64_t shaderUnk040;
-    uint64_t shaderUnk048;
-    uint64_t shaderUnk050;
-    uint64_t shaderUnk058;
-    uint64_t shaderUnk060;
-    uint64_t shaderUnk068;
-    uint64_t shaderUnk070;
-    uint64_t shaderUnk078;
-    uint64_t shaderUnk080;
-    uint64_t shaderUnk088;
-    uint64_t shaderUnk090;
-    uint64_t shaderUnk098;
-    uint64_t shaderUnk0A0;
-    uint64_t shaderUnk0A8;
-    uint64_t shaderUnk0B0;
-    uint64_t shaderUnk0B8;
-    uint64_t shaderUnk0C0;
-    uint64_t shaderUnk0C8;
-    uint64_t shaderUnk0D0;
-    uint64_t shaderUnk0D8;
-    uint64_t shaderUnk0E0;
-    uint64_t shaderUnk0E8;
-    uint64_t shaderUnk0F0;
-    uint64_t shaderUnk0F8;
-    uint64_t shaderUnk100;
-    uint64_t shaderUnk108;
-    uint64_t shaderUnk110;
-};
 
 // src: RTTI (BSImagespaceShader)
 class BSImagespaceShader : public BSShader, public ImageSpaceEffect

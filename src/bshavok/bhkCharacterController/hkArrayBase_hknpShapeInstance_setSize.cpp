@@ -1,13 +1,10 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
 
 // hkString::memSet (the shared map names its neighbour)
 void hkString_memSet(void* dst, const int c, int n);
 
-// hknpShape.h / hknpShapeInstance.h / hknpShapeInstance.inl (Havok 2014.1 Physics)
-class hknpShape : public hkReferencedObject
-{
-};
 
 struct hknpShapeInstance
 {

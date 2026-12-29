@@ -1,16 +1,12 @@
 // Functions of Havok/physics/constraint/classes/reflections/hkpLinearClearanceConstraintDataReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141df24f0
 namespace ns_getVtablehkpLinearClearanceConstraintData {
 // src: PC_PDB_2019 0x141df24f0
 
-class hkFinishLoadedObjectFlag {
-public:
-    int m_finishing;
-    hkFinishLoadedObjectFlag() : m_finishing(0) {}
-};
 
 class hkpConstraintData {
 public:

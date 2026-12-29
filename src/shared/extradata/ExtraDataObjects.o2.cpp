@@ -25,6 +25,14 @@
 #include "shared/ScatterEntry.h"
 #include "shared/ScatterGrowSlot.h"
 #include "shared/ScatterTableCounts.h"
+#include "shared/BSTScatterTableTraits.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/ListNode.h"
+#include "TESObjectREFR.h"
+#include "shared/SubgraphHandle.h"
+#include "shared/StringHandle.h"
+#include "hknpCollisionTypes.h"
+#include "Setting.h"
 
 // @f4 0x1400d8a70
 namespace ns_BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_Begin {
@@ -368,11 +376,6 @@ struct Element {
     }
 };
 
-struct BSScrapArrayAllocator {
-    void* heap;
-    void* data;
-    uint32_t capacity;
-};
 
 struct ScrapArray : BSScrapArrayAllocator {
     BSTArrayBase base;
@@ -1925,9 +1928,7 @@ template <class K, class V> struct BSTScatterTableEntry {
     V value;
     BSTScatterTableEntry* next;
 };
-template <class K, class V> struct BSTScatterTableTraits {};
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 template <class K, class V> class BSTScatterTableKernel : BSTScatterTableTraits<K,V>, BSTScatterTableDefaultHashPolicy<K> {
 protected:
     typedef BSTScatterTableEntry<K,V> Entry;
@@ -2239,18 +2240,6 @@ public:
     uint32_t count;
 };
 
-template <class Allocator>
-class BSTArrayAllocatorFunctor
-{
-public:
-    virtual bool Allocate(uint32_t capacity, uint32_t elementSize);
-    Allocator* allocator;
-
-    explicit BSTArrayAllocatorFunctor(Allocator* backingAllocator)
-        : allocator(backingAllocator)
-    {
-    }
-};
 
 typedef BSTSmallArrayHeapAllocator<40> PointerArray;
 typedef BSTArrayAllocatorFunctor<PointerArray> PointerArrayAllocator;
@@ -2764,12 +2753,6 @@ void BSResource_EntryBucketQueue_Push_LipSynchAnim(Object* obj, void* apEntry, u
 namespace ns_BGSRefAlias_QAliasOverridePackageData {
 // Looks up a pointer key in a global hash map and returns its value, or 0 when absent.
 
-struct HashEntry
-{
-    unsigned long long key;
-    unsigned long long value;
-    HashEntry* next;
-};
 
 struct HashMap
 {
@@ -2825,12 +2808,6 @@ unsigned long long BGSRefAlias_QAliasOverridePackageData(unsigned long long key)
 
 // @f4 0x1400dac50
 namespace ns_BGSRefAlias_QAliasPackageArray {
-struct HashEntry
-{
-    unsigned long long key;
-    unsigned long long value;
-    HashEntry* next;
-};
 
 struct HashMap
 {
@@ -3052,12 +3029,6 @@ namespace ns_BSTScatterTableBase_QContainsKeyImpl_BGSMaterialType {
 // CRC32 of a 64-bit value.
 void BSCRC32_GenerateCRC_uint64(uint32_t& crc, uint64_t data, uint32_t seed);
 
-struct ScatterEntry
-{
-    uint64_t key;
-    void* value;
-    ScatterEntry* next;
-};
 
 // Scatter table keyed by a 64-bit value: capacity at +4, end-of-chain sentinel at +0x10, entries at +0x20.
 struct ScatterTable
@@ -3430,11 +3401,6 @@ void RemoveInlineArrayRange(void* array, uint32_t index, uint32_t count)
 
 // @f4 0x1400db980
 namespace ns_BSSimpleList_SayOnceTopicInfos_RemoveAll {
-struct ListNode
-{
-    void* value;
-    ListNode* next;
-};
 
 struct OwnedList
 {
@@ -3954,7 +3920,6 @@ void ExtraGuardedRefData_GuardInfoArray::BSTArray_ExtraGuardedRefData_GuardInfo_
 
 // @f4 0x1400dc1e0
 namespace ns_BSTArray_RemoveFast_ExtraLinkedRef_LinkedRef_BSTSmallArrayHeapAllocator_16_BSTArrayIterator {
-class TESObjectREFR;
 class BGSKeyword;
 class ExtraLinkedRef {
 public:
@@ -4815,13 +4780,6 @@ namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_SetSize {
 struct BGSKeyword;  // BGSKeyword
 class ScrapHeap;
 
-// BSScrapArrayAllocator: a BSTArray block taken from a scrap heap.
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* heap;
-    void* data;
-    uint32_t capacity;
-};
 // BSScrapArrayAllocator::Allocate  // src: modding community (Buffout 4 PDB)
 bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* allocator, uint32_t count, uint32_t itemSize);
 // BSScrapArrayAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
@@ -5262,9 +5220,6 @@ extern "C" bool BSTArray_SubGraphData_BSTSmallArrayHeapAllocator_112_SetSize(bst
 namespace ns_BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_8_SetSize {
 // src: PC_PDB_2019 0x1400dd860
 
-struct SubgraphHandle {
-    uint64_t uiHandle;
-};
 
 class BSTSmallArrayHeapAllocatorCore {
 public:
@@ -5326,7 +5281,6 @@ done:
 
 // @f4 0x1400dd920
 namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_SetSize {
-struct StringHandle;
 struct StringArray
 {
     StringHandle* entries;
@@ -5342,10 +5296,6 @@ bool BSTArrayHeapAllocator_Reallocate(StringArray* array, uint32_t capacity, uin
 void BSTArray_BSFixedString_BSTArrayHeapAllocator_DestructItems(StringArray* array, uint32_t start, uint32_t count);
 void BSTArray_BSFixedString_BSTArrayHeapAllocator_ConstructDefaultItems(StringArray* array, uint32_t start, uint32_t count);
 
-struct StringHandle
-{
-    void* entry;
-};
 
 bool BSTArray_BSFixedString_BSTArrayHeapAllocator_SetSize(StringArray* array, uint32_t requestedSize)
 {
@@ -5408,13 +5358,6 @@ finish:
 namespace ns_BSTArray_bool_BSScrapArrayAllocator_SetSize {
 class ScrapHeap;
 
-// BSScrapArrayAllocator: a BSTArray block taken from a scrap heap.
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* heap;
-    void* data;
-    uint32_t capacity;
-};
 // BSScrapArrayAllocator::Allocate  // src: modding community (Buffout 4 PDB)
 bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* allocator, uint32_t count, uint32_t itemSize);
 // BSScrapArrayAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
@@ -5542,10 +5485,6 @@ public:
     virtual void bufFree(void* buffer, int numBytes);
 };
 
-// class key unknown (no RTTI)
-struct hknpBodyId {
-    uint8_t data[0x4];  // src: reasoned (the size the code uses)
-};
 
 // The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -6069,7 +6008,6 @@ void init_BreakableFXManager_LoadedBreakableFXMap()
 
 // @f4 0x1429a63a0
 namespace ns_init_fAttachedArrowAgeMax {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -6119,7 +6057,6 @@ void init_bhkConvert_fBS2HkScaleSC_ExtraDataObjects()
 
 // @f4 0x1429a6430
 namespace ns_init_BreakableFXManager_fBreakableFXExpireTimeSec {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -6157,7 +6094,6 @@ void InitINISetting_fBreakableFXExpireTimeSec_Breakables()
 
 // @f4 0x1429a64a0
 namespace ns_init_BreakableFXManager_fBreakableFXStopTimeSec {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();

@@ -11,6 +11,10 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include <stdlib.h>
+#include "shared/HandleManager.h"
+#include "BSHandleRefObject.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
 
 // @f4 0x1413fbbe0
 namespace ns_GameScript_AddNonRefItem {
@@ -469,7 +473,6 @@ public:
 
 class TESBoundObject;
 class ExtraDataList;
-class NiPoint3;
 class TESContainer;
 
 // src: PC_PDB_2019 (class name)
@@ -697,9 +700,7 @@ void GameScript_AddInventoryRefItem(TESObjectREFR* container, TESObjectREFR* sou
 namespace ns_GameScript_RemoveRefItem {
 class TESBoundObject;
 class TESFile;
-class NiPoint3;
 class TESObjectREFR;
-class HandleManager;
 
 // src: PC_PDB_2019 0x140411410
 template <unsigned int IndexBits, unsigned int AgeShift>
@@ -752,22 +753,6 @@ public:
     }
 };
 
-// src: reasoned from the reference-count release and handle mask.
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-private:
-    volatile long refCount;
-};
 
 // src: PC_PDB_2019 0x140153690
 class TESForm {
@@ -1027,7 +1012,6 @@ public:
     uint32_t m_uiRefCount;
 };
 
-class BSHandleRefObject : public NiRefObject {};
 
 template <class T>
 class NiPointer {
@@ -1186,8 +1170,6 @@ class Event;
 namespace ActorValueEvents {
 class ActorValueChangedEvent;
 }
-template <class Event>
-class BSTEventSource;
 
 // The 0x10-byte vector of the engine, padded for SSE loads.
 struct __declspec(align(16)) NiPoint3A {
@@ -1196,26 +1178,11 @@ struct __declspec(align(16)) NiPoint3A {
     float z;
 };
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& aEvent, BSTEventSource<Event>* apSource);
-};
 
 // The engine's dynamic array of pointers: heap allocator first, then the element count.
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {};
 
-template <class Event>
-class BSTEventSource {
-public:
-    BSTArray<BSTEventSink<Event>*> Sinks;
-    BSTArray<BSTEventSink<Event>*> PendingRegisters;
-    BSTArray<BSTEventSink<Event>*> PendingUnregisters;
-    BSSpinLock Lock;
-    bool bNotifying;
-};
 
 class IAnimationGraphManagerHolder {
 public:
@@ -1637,13 +1604,6 @@ public:
     }
 };
 
-// src: modding community
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-
-    unsigned int refCount;
-};
 
 // src: PC_PDB_2019 0x141407dd0
 struct BSActiveGraphIfInactiveEvent;
@@ -1654,11 +1614,6 @@ struct Event;
 namespace ActorValueEvents {
 struct ActorValueChangedEvent;
 }
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 class IAnimationGraphManagerHolder {
 public:

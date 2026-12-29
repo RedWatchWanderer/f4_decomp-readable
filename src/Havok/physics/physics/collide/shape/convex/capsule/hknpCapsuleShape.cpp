@@ -5,16 +5,11 @@
 #include <xmmintrin.h>
 #include "havok_base.h"
 #include <emmintrin.h>
+#include "hknpCollisionTypes.h"
+#include "shared/hkDiagonalizedMassProperties.h"
 
 // @f4 0x1416583f0
 namespace ns_hknpCapsuleShape_createCapsuleShape {
-template<typename T>
-class hkRelArray
-{
-public:
-    hkUint16 m_size;
-    hkUint16 m_offset;
-};
 
 enum DispatchTypeEnum
 {
@@ -191,60 +186,8 @@ namespace ns_hknpCapsuleShape_getSupportVertices {
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
-template<class T0> class hkRelArray;
 class hkRefCountedProperties;
-class hkcdVertex;
 class hknpCapsuleShape;
-struct hknpCollisionDispatchType;
-class hknpConvexPolytopeShape;
-class hknpConvexShape;
-class hknpShape;
-template<class T0> class hkRelArray
-{
-public:
-	unsigned short m_size;
-	unsigned short m_offset;
-};
-class hkcdVertex : public hkVector4f
-{
-public:
-};
-struct hknpCollisionDispatchType
-{
-	enum Enum {};
-};
-class hknpShape : public hkReferencedObject
-{
-public:
-	enum FlagsEnum {};
-	hkFlags<hknpShape::FlagsEnum,unsigned short> m_flags;
-	unsigned char m_numShapeKeyBits;
-	hkEnum<hknpCollisionDispatchType::Enum,unsigned char> m_dispatchType;
-	float m_convexRadius;
-	unsigned __int64 m_userData;
-	hkRefCountedProperties* m_properties;
-	unsigned char pad_0028[0x8];
-};
-class hknpConvexShape : public hknpShape
-{
-public:
-	hkRelArray<hkcdVertex> m_vertices;
-	unsigned char pad_0034[0xc];
-};
-class hknpConvexPolytopeShape : public hknpConvexShape
-{
-public:
-	struct Face;
-	struct Face
-	{
-		unsigned short m_firstIndex;
-		unsigned char m_numIndices;
-		unsigned char m_minHalfAngle;
-	};
-	hkRelArray<hkVector4f> m_planes;
-	hkRelArray<hknpConvexPolytopeShape::Face> m_faces;
-	hkRelArray<unsigned char> m_indices;
-};
 class hknpCapsuleShape : public hknpConvexPolytopeShape
 {
 public:
@@ -571,11 +514,6 @@ namespace ns_hknpCapsuleShape_buildMassProperties {
 typedef unsigned int hkUint32;
 typedef __m128 hkQuadFloat32;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
 struct hkResult
 {
@@ -587,25 +525,9 @@ struct hkResult
     hkResultEnum m_enum;
 };
 
-class hkVector4f
-{
-public:
-    hkQuadFloat32 m_quad;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-private:
-    hkUint32 m_memSizeAndRefCount;
-};
 
-struct hkDiagonalizedMassProperties;
 
 // Private stand-ins, cut to what this function uses, until include/ has them.
 // src: PC_PDB_2019 0x141658a90, 0x1414d9650, 0x1417ba120 (hknpCapsuleShape, hknpShape, hknpShape::MassConfig and

@@ -28,13 +28,15 @@
 #include <math.h>
 #include <new>
 #include <DirectXMath.h>
+#include "BSTArray_inst.h"
+#include "shared/HandleManager.h"
+#include "AIProcess.h"
+#include "shared/BSPathingActorAttributes.h"
 using namespace DirectX;
 
-template<class T0, class T1> class BSTArray;
 class BSNavmeshInfo;
 class BSPathingDoor;
 class BGSAction;
-class HandleManager;
 class NiNode;
 class TESIdleForm;
 
@@ -142,7 +144,6 @@ struct IMovementState
     void GetDirectionAngles(NiPoint3& arAngles, bool abHeadingOnly) const;
 };
 
-class AIProcess;
 enum PROCESS_TYPE;
 
 // src: PC_PDB_2019 TESObjectREFR (size 0x110; the bases this file does not use are left out)
@@ -476,17 +477,6 @@ public:
     float fNormalizedSpeedAtGoal;
 };
 
-// src: PC_PDB_2019 BSPathingActorAttributes
-class BSPathingActorAttributes
-{
-public:
-    float fRadius;
-    float fHeight;
-    float fFloatHeight;
-    void* spLockData;
-    unsigned int uiData;
-    unsigned char ucTraversalFlags;
-};
 
 class IMovementParameters
 {

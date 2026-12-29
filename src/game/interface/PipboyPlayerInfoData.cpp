@@ -17,6 +17,8 @@
 #include "shared/PipboyDataGroup.h"
 #include "shared/ReadWriteLock.h"
 #include "shared/RegisteredObject.h"
+#include "BSTEventSink.h"
+#include "TESForm.h"
 
 // @f4 0x140c3ada0
 namespace ns_PipboyPlayerInfoData_lambda_3917b636_operator_call {
@@ -60,12 +62,6 @@ bool PipboyPlayerInfoData_lambda_4b841932_operator_call(void* context, Entry** i
 
 // @f4 0x140c3ae40
 namespace ns_PipboyPlayerInfoData_ctor {
-template <class Event> struct BSTEventSource;
-template <class Event> class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual int ProcessEvent(const Event& event, BSTEventSource<Event>* source);
-};
 
 struct ActorValueEvents { struct ActorValueChangedEvent; };
 struct BGSInventoryListEvent { struct Event; };
@@ -177,14 +173,6 @@ enum BSEventNotifyControl
 template <class Event>
 class BSTEventSource;
 
-// src: RTTI (class key and template parameter)
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 // src: PC_PDB_2019 (BSTEventSource<T>::UnregisterSink)
 template <class Event>
@@ -725,33 +713,6 @@ void BGSInventoryItemEvent_UnregisterSink(BSTEventSink<BGSInventoryItemEvent::Ev
 void PlayerActiveEffectChanged_UnregisterSink(BSTEventSink<PlayerActiveEffectChanged::Event>* sink);
 void PlayerDifficultySettingChanged_UnregisterSink(BSTEventSink<PlayerDifficultySettingChanged::Event>* sink);
 
-// src: PC_PDB_2019 (class name)
-class PipboyDataGroup
-{
-public:
-    virtual ~PipboyDataGroup();
-    virtual void Populate(bool force);
-    virtual void DoClearSink();
-
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-};
 
 // src: PC_PDB_2019 (class name)
 class PipboyPlayerInfoData : public PipboyDataGroup,
@@ -827,8 +788,6 @@ enum BSEventNotifyControl {
     BSEventNotify_Stop = 1
 };
 
-template <class T>
-class BSTEventSource;
 
 // Event sink interface.  src: RTTI
 template <class T>
@@ -1067,8 +1026,6 @@ enum BSEventNotifyControl {
     BSEventNotify_Stop = 1
 };
 
-template <class T>
-class BSTEventSource;
 
 // Event sink interface.  src: RTTI
 template <class T>
@@ -1356,7 +1313,6 @@ struct Event {
 
 enum BSEventNotifyControl { kContinue, kStop };
 
-template <class Event> class BSTEventSource;
 
 template <class Event>
 class BSTEventSink {
@@ -1367,13 +1323,6 @@ public:
 
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 
-class PipboyDataGroup {
-public:
-    virtual ~PipboyDataGroup();
-
-private:
-    unsigned char groupState[0x90];
-};
 
 class PipboyPlayerInfoData : public PipboyDataGroup,
     public BSTEventSink<ActorValueEvents::ActorValueChangedEvent>, public BSTEventSink<BGSInventoryListEvent::Event> {
@@ -1805,13 +1754,6 @@ public:
     char cData[0x20];
 };
 
-// src: PC_PDB_2019 (TESForm: the form type at 0x1a)
-class TESForm
-{
-public:
-    char cData00[0x1a];
-    unsigned char cFormType;   // 0x1a
-};
 
 class TESObjectARMO : public TESForm
 {
@@ -3589,8 +3531,6 @@ enum BSEventNotifyControl {
     BSEventNotifyControl_Stop = 1
 };
 
-template <class Event>
-class BSTEventSource;
 
 // Receives events of one type.  src: RTTI
 template <class Event>

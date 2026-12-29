@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include "BSPointerHandle.h"
 #include <float.h>
+#include "NiPoint3A.h"
 
 // @f4 0x1400fa0a0
 namespace ns_TES_GetLandNormal {
@@ -667,9 +668,6 @@ public:
     uint8_t GetFormType() const { return cFormType; }
 };
 
-struct NiPoint3A : NiPoint3 {
-    float w;
-};
 
 struct OBJ_REFR {
     NiPoint3A Angle;

@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "hkbContext.h"
+#include "shared/hkFixedArray.h"
 
 
 class hkbCharacter;
@@ -48,34 +49,6 @@ public:
     int m_initialCapacity;
 };
 
-// src: Havok 2014.1.0 SDK, hkLocalBuffer.h
-template <typename T>
-class hkFixedArray
-{
-public:
-    __forceinline T& operator[](int i)
-    {
-        return m_data[i];
-    }
-
-    __forceinline const T& operator[](int i) const
-    {
-        return m_data[i];
-    }
-
-    __forceinline hkFixedArray(T* t, int n)
-        : m_data(t), m_size(n)
-    {
-    }
-
-protected:
-    __forceinline hkFixedArray()
-    {
-    }
-
-    T* m_data;
-    int m_size;
-};
 
 // src: Havok 2014.1.0 SDK, hkLocalBuffer.h
 template <typename T>

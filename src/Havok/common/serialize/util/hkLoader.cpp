@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "shared/HashSlot.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x1417487e0
 namespace ns_hkLoader_load_char {
@@ -288,10 +289,6 @@ HashSlot* hkArrayBase_hkResource_reserve(HashTable* table, HashSlot* slot, void*
 // @f4 0x141748b70
 namespace ns_hkArrayBase_hkResource_setSize {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -323,10 +320,6 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 // @f4 0x141748be0
 namespace ns_hkArray_hkResource_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -336,13 +329,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[8];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {

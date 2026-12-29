@@ -15,6 +15,16 @@
 #include "shared/ManagedObject.h"
 #include "shared/Member18_Object.h"
 #include "shared/RefCounted.h"
+#include "NiPointer.h"
+#include "BSPointerHandle.h"
+#include "TESForm.h"
+#include "TESObjectREFR.h"
+#include "shared/BGSTypedItem.h"
+#include "BSHandleRefObject.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "shared/IBSTCreator.h"
 
 // @f4 0x14000b220
 namespace ns_BGSAIWorldLocationRefRadius_lambda_3763db3e_ctor {
@@ -84,15 +94,6 @@ BGSAIWorldLocationRefRadius::BGSAIWorldLocationRefRadius()
 namespace ns_BGSAIWorldLocationRefRadius_ctor_NiPointer_TESObjectREFR_float {
 // src: PC_PDB_2019 0x14000b2b0
 
-// The reference-counted pointer the constructor takes.
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;  // 0x00
-};
 
 // A handle into the game's reference table.
 template <unsigned int Bits, unsigned int Shift>
@@ -102,14 +103,6 @@ public:
     unsigned int handle;  // 0x00
 };
 
-template <class T, class Handle>
-class BSPointerHandle
-{
-public:
-    BSPointerHandle() : handle(0) {}
-
-    unsigned int handle;  // 0x00
-};
 
 // The base form of a reference. Only the vtable slot used by the constructor is
 // declared; the slots before it are named by their vtable offsets.
@@ -246,40 +239,10 @@ BGSAIWorldLocationRefRadius::BGSAIWorldLocationRefRadius(const NiPointer<TESObje
 // @f4 0x14000b400
 namespace ns_BGSAIWorldLocationRefRadius_ctor_NiPointer_TESObjectREFR_float_2 {
 class TESFile;
-class TESForm;
 class BGSSaveFormBuffer;
 class BGSLoadFormBuffer;
 class TBO_InstanceData;
 
-// A game object loaded from the data files.  src: PC_PDB_2019 (class name); virtual functions src: modding community
-// (CommonLibF4; slots 0x0C, 0x10 and 0x1A agree with the bound names)
-class TESForm : public BaseFormComponent {
-public:
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual bool Load(TESFile* apFile);
-    virtual bool LoadPartial(TESFile* apFile);
-    virtual bool LoadEdit(TESFile* apFile);
-    virtual TESForm* CreateDuplicateForm(bool abCreateEditorID, void* apCopyMap);
-    virtual bool AddChange(uint32_t auiChangeFlags);
-    virtual void RemoveChange(uint32_t auiChangeFlags);
-    virtual bool FindInFileFast(TESFile* apFile);
-    virtual bool CheckSaveGame(BGSSaveFormBuffer* apBuffer) const;
-    virtual void SaveGame(BGSSaveFormBuffer* apBuffer);
-    virtual void LoadGame(BGSLoadFormBuffer* apBuffer);
-    virtual void InitLoadGame(BGSLoadFormBuffer* apBuffer);
-    virtual void FinishLoadGame(BGSLoadFormBuffer* apBuffer);
-    virtual void Revert(BGSLoadFormBuffer* apBuffer);
-    virtual void InitItemImpl();
-    virtual TESFile* GetRevertFile() const;
-    virtual TESFile* GetDescriptionOwnerFile() const;
-    virtual uint8_t GetSavedFormType() const;
-    virtual void GetFormDetailedString(char* apDest, uint32_t auiSize) const;
-    virtual bool GetKnown() const;
-    virtual bool GetRandomAnim() const;
-    virtual bool GetPlayable(const TBO_InstanceData* apData) const;
-    virtual bool IsHeadingMarker() const;
-};
 // A form with a size in the world.  src: PC_PDB_2019 (class name)
 class TESBoundObject : public TESForm {
 };
@@ -305,13 +268,6 @@ public:
     bool IsFurniture() const;
     char unk00[0xe0];
     TESBoundObject* pObjectReference;
-};
-// A counted pointer to a scene object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
 };
 
 // src: PC_PDB_2019 (data names)
@@ -380,23 +336,7 @@ struct BSHandleRefObject
     volatile long m_uiRefCount;
 };
 
-struct TESObjectREFR
-{
-    char pad00[0x20];
-    BSHandleRefObject handleRefObject;
 
-    void DecRefCount() throw()
-    {
-        BSHandleRefObject* o = &handleRefObject;
-        if ((_InterlockedDecrement(&o->m_uiRefCount) & 0x3ff) == 0)
-            o->DeleteThis();
-    }
-};
-
-struct IAIWorldLocation
-{
-    void* vftable;
-};
 
 struct BGSAIWorldLocationRefRadius;
 
@@ -892,7 +832,6 @@ public:
 };
 
 class BGSAIWorldLocation : public IAIWorldLocation {};
-template <class T, class Base> class BGSTypedItem : public Base {};
 
 class BGSAIWorldLocationRefRadius : public BGSTypedItem<BGSAIWorldLocationRefRadius, BGSAIWorldLocation> {
 public:
@@ -1219,7 +1158,6 @@ public:
     unsigned char cFormType;          // +1A
 };
 
-class BSHandleRefObject : public NiRefObject {};
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
@@ -1230,29 +1168,8 @@ class BSTArray : public Allocator, public BSTArrayBase
 {
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*> pSinksA;
-    BSTArray<BSTEventSink<Event>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 
@@ -1303,7 +1220,6 @@ public:
 };
 
 class BGSAIWorldLocation : public IAIWorldLocation {};
-template <class T, class Base> class BGSTypedItem : public Base {};
 
 class BGSAIWorldLocationRefRadius : public BGSTypedItem<BGSAIWorldLocationRefRadius, BGSAIWorldLocation>
 {
@@ -1317,12 +1233,6 @@ public:
     bool bPreferSoftPathing;
 };
 
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() = 0;
-};
 
 extern IBSTCreator<IAIWorldLocation>* BGSAIWorldLocationRefRadius_LocFactory;
 extern TESBoundObject* pXMarker;

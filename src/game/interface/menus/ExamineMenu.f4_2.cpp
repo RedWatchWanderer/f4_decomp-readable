@@ -12,6 +12,16 @@
 #include "shared/BSInputEventUser.h"
 #include "shared/NiRect.h"
 #include "shared/SWFToCodeFunctionHandler.h"
+#include "BSFixedString.h"
+#include "shared/NiColor.h"
+#include "shared/BSGFxShaderFXTarget.h"
+#include "BSTEventSink.h"
+#include "TESObjectREFR.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140b178e0
 namespace ns_ExamineMenu_ctor_WorkbenchMenuBase {
@@ -46,14 +56,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// The engine's shared string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound names)
-    const char* QString() const;
-    BSFixedString& operator=(const BSFixedString& other);
-    const char* data;
-};
 
 // The colours of the HUD.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum HUDColorTypes {
@@ -67,23 +69,7 @@ enum BackgroundColorTypes {
     kBackgroundColor_Normal = 0,
     kBackgroundColor_HUD = 1,
 };
-// A colour.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class NiColor {
-public:
-    NiColor(float r, float g, float b) : r(r), g(g), b(b) {}
-    float r;
-    float g;
-    float b;
-};
 
-// A display object drawn with the game's shader effects.  src: PC_PDB_2019 (class name)
-class BSGFxShaderFXTarget {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void CreateAndSetFiltersToHUD(HUDColorTypes type, float alpha);
-    void EnableShadedBackground(BackgroundColorTypes type, float alpha);
-    void EnableShadedBackground(const NiColor& color, float alpha);
-};
 
 // A movie object the game holds.  src: PC_PDB_2019 (class name)
 class BSGFxObject {
@@ -188,12 +174,6 @@ public:
     uint8_t pad90[0x50];
 };
 
-// A receiver of one kind of event.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -228,17 +208,9 @@ public:
 template <class T, class Untyped = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Untyped {
 };
-class TESObjectREFR;
 // The empty handle.  src: reasoned
 extern const BSPointerHandle<TESObjectREFR> BSUntypedPointerHandle_21_5_hNull;
 
-// A counted pointer of the engine's scene objects.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* object = 0) : object(object) {}
-    T* object;
-};
 class NiNode;
 
 // The counting policy of a counted pointer.  src: PC_PDB_2019 (class name)
@@ -292,7 +264,6 @@ public:
     BGSInventoryList(const TESContainer* container, BSPointerHandle<TESObjectREFR> owner);
     uint8_t pad00[0x80];
 };
-class TESForm;
 
 // The controller rumble.  src: PC_PDB_2019 (namespace name)
 namespace Rumble {
@@ -389,7 +360,6 @@ public:
 };
 
 class TESBoundObject;
-class NiAVObject;
 class BGSKeyword;
 class BGSComponent;
 
@@ -556,12 +526,10 @@ ExamineMenu::ExamineMenu(WorkbenchMenuBase::HighlightMode aeHighlightMode)
 
 // @f4 0x140b17b00
 namespace ns_ExamineMenu_dtor {
-class BSFixedString;
 class UI {
 public:
   bool GetMenuOpen(const BSFixedString &);
 };
-class BSFixedString;
 class MenuCursor;
 class BGSInventoryInterface;
 class ControlMap;
@@ -750,11 +718,6 @@ struct ModelHandle {
     }
   }
 };
-class SWFToCodeFunctionHandler {
-public:
-  virtual ~SWFToCodeFunctionHandler();
-  void *movie;
-};
 class BSInputEventUser {
 public:
   virtual ~BSInputEventUser();
@@ -822,7 +785,6 @@ ExamineMenu::~ExamineMenu() {
 // @f4 0x140b19860
 namespace ns_ExamineMenu_CreateAutoBuildArray {
 class BGSConstructibleObject;
-class TESForm;
 class TESBoundObject;
 class ScrapHeap;
 class ExamineMenu;
@@ -862,21 +824,6 @@ protected:
     unsigned int capacity;
 };
 
-template <class T>
-class BSTArrayConstIterator {
-public:
-    explicit BSTArrayConstIterator(const T* element) : element(element) {}
-    const T& operator*() const { return *element; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++element;
-        return *this;
-    }
-    bool operator!=(const BSTArrayConstIterator& other) const { return element != other.element; }
-
-private:
-    const T* element;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -1071,9 +1018,7 @@ public:
 };
 
 
-class TESForm;
 class TESBoundObject;
-class TESObjectREFR;
 class BGSSoundDescriptorForm;
 
 // A pair of values.  src: PC_PDB_2019 (class name)
@@ -1509,57 +1454,9 @@ void ExamineMenu::UpdateItemCard(bool abCompare)
 
 // @f4 0x140b213c0
 namespace ns_ExamineMenu_ShouldShowModSlot {
-// A reference-counted object; the low 10 bits of the count are references from handles.  src: PC_PDB_2019 (class
-// name)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long refCount;
-};
-class BSHandleRefObject : public NiRefObject {
-public:
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
-// A record of the game's data.  src: PC_PDB_2019 (class name)
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint8_t pad08[0x18];
-};
 
-// A placed object.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4: BSHandleRefObject at
-// +20)
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-};
 
-// A counted pointer to a scene object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& other) : ptr(other.ptr)
-    {
-        T* object = other.ptr;
-        if (object) {
-            object->IncRefCount();
-        }
-        ptr = object;
-    }
-    ~NiPointer()
-    {
-        if (ptr) {
-            ptr->DecRefCount();
-        }
-    }
-    T* ptr;
-};
 
 class ScrapHeap;
 

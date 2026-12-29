@@ -10,6 +10,8 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "BSTEventSink.h"
+#include "BSSoundHandle.h"
 
 // @f4 0x140c82f70
 namespace ns_SlowTimeEffect_lambda_3763db3e_ctor {
@@ -341,17 +343,7 @@ private:
 
 struct MenuOpenCloseEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
-class BSSoundHandle {
-    uint32_t soundID;
-    bool assumeSuccess;
-    uint8_t state;
-};
 
 class SlowTimeEffect : public ScriptEffect, public BSTEventSink<MenuOpenCloseEvent> {
 public:

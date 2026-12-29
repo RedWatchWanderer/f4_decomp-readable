@@ -1,9 +1,9 @@
 #include "f4_common.h"
+#include "Actor.h"
+#include "TESObjectREFR.h"
 
 class AIProcess;
-class Actor;
 class ModelLoader;
-class TESObjectREFR;
 class TaskQueueInterface;
 class AIProcess {
 public:

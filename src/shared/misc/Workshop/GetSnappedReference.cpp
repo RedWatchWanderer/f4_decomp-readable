@@ -19,6 +19,7 @@
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
 #include "ActorValue.h"
+#include "shared/CFilter.h"
 
 // Set while this thread already holds the physics world's lock.
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
@@ -99,11 +100,6 @@ public:
     unsigned char m_type;
 };
 
-// src: PC_PDB_2019 (CFilter)
-struct CFilter
-{
-    unsigned int uiFilter;
-};
 
 // src: PC_PDB_2019 (hknpBSCustomCollisionFilter)
 class hknpBSCustomCollisionFilter : public hknpCollisionFilter

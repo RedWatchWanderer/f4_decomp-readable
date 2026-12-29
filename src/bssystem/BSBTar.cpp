@@ -11,6 +11,7 @@
 #include <memory>
 #include "BSScrapArray.h"
 #include <cstdint>
+#include "shared/FixedLengthMemoryManagementPol.h"
 
 // @f4 0x141b616d0
 namespace ns_BTar_SourceFile_ctor_BSBTar {
@@ -354,9 +355,6 @@ namespace ns_PassesBlacklist {
 // src: PC_PDB_2019 0x141b62120
 // BSSystem/BSBTar.cpp
 
-class FixedLengthMemoryManagementPol
-{
-};
 
 template <int N>
 class BSStaticStringT

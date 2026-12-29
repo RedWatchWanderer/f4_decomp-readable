@@ -29,6 +29,17 @@
 #include "shared/IMovementPlayerControlsFilter.h"
 #include "shared/TESCondition.h"
 #include "shared/TESMagicTargetForm.h"
+#include "shared/HandleManager.h"
+#include "shared/BGSSceneAction.h"
+#include "shared/BSStorage.h"
+#include "AIProcess.h"
+#include "BSTEventSink.h"
+#include "NiPointer.h"
+#include "BSTSingletonSDM.h"
+#include "shared/BSTArrayIterator.h"
+#include "ActorState.h"
+#include "BSExtraData.h"
+#include "shared/NiTFlags.h"
 
 // @f4 0x14058a560
 namespace ns_BGSScene_ctor {
@@ -210,11 +221,9 @@ namespace ns_BGSScene_StartOrEndScene {
 // src: PC_PDB_2019 0x14058ce60
 
 class BGSScene;
-class BGSSceneAction;
 class BGSScenePhase;
 class BGSStoryManagerBranchNode;
 class BGSStoryManagerQuestNode;
-class BSStorage;
 class ExtraDataList;
 class TESConditionItem;
 class TESGlobal;
@@ -224,7 +233,6 @@ class TESQuestTarget;
 class BGSQuestObjective;
 class BGSBaseAlias;
 class BGSInventoryList;
-class AIProcess;
 struct LOADED_REF_DATA;
 
 struct BSActiveGraphIfInactiveEvent;
@@ -249,8 +257,6 @@ namespace PerkValueEvents {
     struct PerkEntryUpdatedEvent;
 }
 
-template <class T, class TAllocator = BSTArrayHeapAllocator>
-class BSTArray : public TAllocator, public BSTArrayBase {};
 
 template <class TStorage, class TParent>
 struct NiTFlags {
@@ -263,11 +269,6 @@ public:
     unsigned int uiHandle;
 };
 
-template <class T, class THandle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle {
-public:
-    THandle kHandle;
-};
 
 struct TESCondition {
     TESConditionItem* pHead;
@@ -345,13 +346,7 @@ public:
     void* pStopWait;
 };
 
-class BSHandleRefObject : public NiRefObject {};
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 template <class T>
 class BSTEventSource {
@@ -687,7 +682,6 @@ void BGSScene::StartOrEndScene() {
 
 // @f4 0x14058d630
 namespace ns_BGSScene_AllowFaceTarget {
-class HandleManager;
 class BGSScene;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -709,29 +703,7 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
-
-// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 // src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 // Holds the pointer only: the reference it stands for is dropped by BSScopedHandleRef below.
@@ -970,34 +942,6 @@ public:
     }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-private:
-    T* m_pObject;
-};
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
@@ -1014,7 +958,6 @@ public:
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
-class HandleManager;
 struct HandleEntry
 {
     uint32_t uiBits;             // +0x00 age bits and the in-use bit, as in a handle
@@ -1061,7 +1004,6 @@ template<class T, class Owner> struct NiTFlags
 template<class T, class A = BSTArrayHeapAllocator>
 class BSTArray : public A, public BSTArrayBase {};
 class BGSScenePhase;
-class BGSSceneAction;
 class TESQuest;
 enum SCENE_PROGRESSION_TYPE { Progression1 = 1, Progression2 = 2 };
 enum ACTOR_ACTION_TYPE { Action1 = 1, Action2, Action3 };
@@ -1092,12 +1034,7 @@ private:
 
 class MenuOpenCloseEvent;
 struct PositionPlayerEvent;
-template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
-template <class T> struct BSTSingletonSDMOpStaticBuffer {};
-template <class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
-template <class T, template <class> class Storage>
-struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Storage<T> > > {};
 class BSInputEnableLayer;
 class MenuTopicManager : public BSTEventSink<MenuOpenCloseEvent>,
     public BSTEventSink<PositionPlayerEvent>, public BSTSingletonSDM<MenuTopicManager, BSTSingletonSDMOpStaticBuffer>
@@ -1223,7 +1160,6 @@ struct BSIntrusiveRefCounted {
   unsigned int uiRefCount;
   BSIntrusiveRefCounted() : uiRefCount(0) {}
 };
-class BSStorage;
 namespace REFREventCallbacks {
 class IEventCallback : public BSIntrusiveRefCounted {
 public:
@@ -1312,7 +1248,6 @@ class BGSScenePhase {
 public:
   void Revert(BGSLoadFormBuffer *);
 };
-class BGSSceneAction;
 class BGSScene : public TESForm {
 public:
   void *keywordInterface;
@@ -1517,11 +1452,6 @@ public:
   unsigned value;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  explicit BSPointerHandle(unsigned bits = 0) throw() { this->value = bits; }
-  BSPointerHandle(const BSPointerHandle &h) throw() { this->value = h.value; }
-};
 
 struct HandleEntry {
   unsigned state;
@@ -1745,7 +1675,6 @@ void BGSScene::ForceSceneStart() {
 
 // @f4 0x14058e330
 namespace ns_BGSScene_RestartActiveActionForAlias {
-class HandleManager;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -1766,29 +1695,7 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
-
-// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 // src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 // Holds the pointer only: the reference it stands for is dropped by BSScopedHandleRef below.
@@ -1872,23 +1779,6 @@ public:
     unsigned int iUniqueID : 30;    // 18
 };
 
-// src: PC_PDB_2019 (BSTArrayIterator<T>: the element pointer)
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-
-    T* pCurrent;
-};
 
 // src: PC_PDB_2019 (BSTArray<T,BSTArrayHeapAllocator>: the heap block at 00, then the count at 10)
 template <class T, class Allocator>
@@ -2274,12 +2164,6 @@ public:
 };
 extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager; // MenuTopicManager::pinstanceS
 
-class ActorState
-{
-public:
-    virtual ~ActorState();
-    uint64_t uiUnknown08;   // meaning unknown
-};
 class IPostAnimationChannelUpdateFunctor { public: virtual ~IPostAnimationChannelUpdateFunctor(); };
 class BSMovementDataChangedEvent;
 class BSTransformDeltaEvent;
@@ -2290,85 +2174,11 @@ class bhkCharacterStateChangeEvent;
 struct MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { struct PerkValueChangedEvent; struct PerkEntryUpdatedEvent; }
 struct ActorCPMEvent;
-class BGSLocation; class AIProcess; class ActorMover; class BGSKeyword; class TESPackage; class CombatController;
+class BGSLocation; class ActorMover; class BGSKeyword; class TESPackage; class CombatController;
 class TESFaction; class BGSDialogueBranch; class ActorMagicCaster; class MagicItem; class CastPowerItem; class TESRace;
 class Perks;
 struct Modifiers { float fModifiers[3]; };
 
-// Bases and members from the 2019 symbols; members of types this file does not model are unknowns.
-class Actor : public TESObjectREFR, public MagicTarget, public ActorState,
-    public BSTEventSink<BSMovementDataChangedEvent>, public BSTEventSink<BSTransformDeltaEvent>,
-    public BSTEventSink<BSSubGraphActivationUpdate>, public BSTEventSink<bhkCharacterMoveFinishEvent>,
-    public BSTEventSink<bhkNonSupportContactEvent>, public BSTEventSink<bhkCharacterStateChangeEvent>,
-    public IPostAnimationChannelUpdateFunctor, public BSTEventSource<MovementMessageUpdateRequestImmediate>,
-    public BSTEventSource<PerkValueEvents::PerkValueChangedEvent>,
-    public BSTEventSource<PerkValueEvents::PerkEntryUpdatedEvent>, public BSTEventSource<ActorCPMEvent>
-{
-public:
-    NiTFlags<unsigned int, Actor> m_uFlags;   // +0x2D0
-    float fUpdateTargetTimer;   // +0x2D4
-    NiPoint3 EditorLocCoord;   // +0x2D8
-    NiPoint3 EditorLocRot;   // +0x2E4
-    TESForm* pEditorLocForm;   // +0x2F0
-    BGSLocation* pEditorLocation;   // +0x2F8
-    AIProcess* pCurrentProcess;   // +0x300
-    ActorMover* pActorMover;   // +0x308
-    BGSKeyword* pSpeakingAnimArchType;   // +0x310
-    uint64_t uiUnknown318;
-    TESPackage* pInitialPackage;   // +0x320
-    CombatController* pCombatController;   // +0x328
-    TESFaction* pVendorFaction;   // +0x330
-    uint64_t uiUnknown338;
-    uint64_t uiUnknown340;
-    uint64_t uiUnknown348;
-    uint64_t uiUnknown350;
-    uint64_t uiUnknown358;
-    uint64_t uiUnknown360;
-    uint64_t uiUnknown368;
-    BGSDialogueBranch* pExclusiveBranch;   // +0x370
-    uint32_t uiUnknown378;
-    BSPointerHandle<TESObjectREFR> hDialogueItemTarget;   // +0x37C
-    BSPointerHandle<Actor> hCurrentCombatTarget;   // +0x380
-    BSPointerHandle<Actor> hMyKiller;   // +0x384
-    float fCheckMyDeadBodyTimer;   // +0x388
-    float fVoiceTimer;   // +0x38C
-    float fVoiceLengthTotal;   // +0x390
-    float fUnderWaterTimer;   // +0x394
-    int iThiefCrimeStamp;   // +0x398
-    int iActionValue;   // +0x39C
-    float fTimeronAction;   // +0x3A0
-    AITimeStamp fCalculateVendorFactionTimer;   // +0x3A4
-    unsigned int iIntimidateBribeDayStamp;   // +0x3A8
-    float fEquippedWeight;   // +0x3AC
-    uint64_t uiUnknown3B0;
-    uint64_t uiUnknown3B8;
-    uint64_t uiUnknown3C0;
-    ActorMagicCaster* pMagicCastersA[4];   // +0x3C8
-    MagicItem* pSelectedSpell[4];   // +0x3E8
-    CastPowerItem* pCastPowerItems;   // +0x408
-    TESForm* pSelectedPower;   // +0x410
-    TESRace* pRace;   // +0x418
-    Perks* pPerks;   // +0x420
-    uint64_t uiUnknown428;
-    uint64_t uiUnknown430;
-    uint32_t uiUnknown438;
-    unsigned int uiFlags;   // +0x43C
-    unsigned int uiMoreFlags;   // +0x440
-    Modifiers HealthModifiers;   // +0x444
-    Modifiers ActionPointsModifiers;   // +0x450
-    Modifiers StaminaModifiers;   // +0x45C
-    Modifiers RadsModifiers;   // +0x468
-    float fLastUpdate;   // +0x474
-    unsigned int iLastSeenTime;   // +0x478
-    float fArmorRating;   // +0x47C
-    float fArmorBaseFactorSum;   // +0x480
-    unsigned int nVisFlags : 4;   // +0x484
-    bool bRaceSwitchPending : 1;   // +0x488
-    char cSoundCallBackSet;   // +0x489
-    bool bTrespassing;   // +0x48A
-    uint8_t ucUnknown48B;
-    uint32_t uiUnknown48C;
-};
 
 template <class Key, class Value> class BSTDefaultScatterTable;
 // Layout not modelled (48 bytes).
@@ -2691,7 +2501,6 @@ void BGSScene::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
 // @f4 0x14058ed90
 namespace ns_BGSScene_SetPlayerWalkAway {
-class HandleManager;
 class BGSScene;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -2713,24 +2522,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members)
@@ -2943,23 +2734,7 @@ class BGSScenePhase;
 class TESFile;
 class TESFileArray;
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-protected:
-    volatile long refCount;
-};
-
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class TESForm {
 public:
@@ -3207,7 +2982,6 @@ public:
     T* m_pObject;
 };
 
-class HandleManager;
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer)
 template <class T, class Manager>
@@ -3234,7 +3008,6 @@ public:
 
 class BGSScene;
 class TESTopic;
-class BSExtraData;
 
 // src: PC_PDB_2019 (ExtraSayToTopicInfo: the topic at 0x18)
 class ExtraSayToTopicInfo
@@ -3404,7 +3177,6 @@ class TESQuest;
 class BGSBaseAlias;
 class PlayerCamera;
 class ExtraDataList;
-class AIProcess;
 class TESIdleForm;
 class BGSSoundOutput;
 
@@ -3480,18 +3252,12 @@ template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned value;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  explicit BSPointerHandle(unsigned bits = 0) { value = bits; }
-  BSPointerHandle(const BSPointerHandle &h) { value = h.value; }
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 struct HandleEntry {
   unsigned state;
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(
@@ -3623,7 +3389,6 @@ namespace BSContainer {
     };
 }
 
-class HandleManager;
 class TESQuest;
 class BGSScene;
 class BGSScenePhase;
@@ -4190,22 +3955,6 @@ public:
     uint8_t formType;
 };
 
-// An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 
 class Actor;
@@ -4227,44 +3976,6 @@ inline Actor* TESObjectREFR::AsActor()
 }
 
 
-// A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(nullptr) {}
-    NiPointer(const NiPointer& aRhs) : m_pObject(aRhs.m_pObject)
-    {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
-                apObject->IncRefCount();
-            }
-            m_pObject = apObject;
-            if (pOld) {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // A handle: 21 bits of entry index, then 5 bits of age.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int I, int J>
@@ -4276,10 +3987,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -4292,9 +3999,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // Turns handles into objects.  src: PC_PDB_2019 BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>
 template <class T, class Manager>
@@ -4334,15 +4038,8 @@ public:
 };
 
 
-// src: PC_PDB_2019 NiTFlags<unsigned int,BGSScene>
-template <class T, class Owner>
-class NiTFlags {
-public:
-    T m_uFlags;
-};
 
 class BGSScenePhase;
-class BGSSceneAction;
 
 // A BSTArray on the heap allocator.  src: PC_PDB_2019 (BSTArray layout)
 template <class T>
@@ -4398,7 +4095,6 @@ BSContainer::ForEachResult BGSScene::IsDialogueWaitFunctor::operator()(unsigned 
 
 // @f4 0x1405915f0
 namespace ns_CalculateDialogueActionPlayerFOVFunctor_operator_call {
-class HandleManager;
 class BGSScene;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -4583,7 +4279,6 @@ BSContainer::ForEachResult CalculateDialogueActionPlayerFOVFunctor::operator()(B
 
 // @f4 0x1405916f0
 namespace ns_CompleteReferenceCurrentActionFunctor_operator_call {
-class HandleManager;
 class BGSScene;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -4752,7 +4447,6 @@ BSContainer::ForEachResult CompleteReferenceCurrentActionFunctor::operator()(BGS
 
 // @f4 0x140591900
 namespace ns_GetSceneActorsInCombat {
-class HandleManager;
 class BGSScene;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -4774,24 +4468,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members)
@@ -4935,7 +4611,6 @@ class Actor : public TESObjectREFR
 };
 
 class BGSScenePhase;
-class BGSSceneAction;
 
 
 // src: PC_PDB_2019 (BGSScene: TESForm at 0, IKeywordFormBase at 20; members up to the template scene)
@@ -4990,7 +4665,6 @@ bool GetSceneActorsInCombat(BGSScene* apScene)
 
 // @f4 0x140591a40
 namespace ns_GetSceneActorsInObserveCombat {
-class HandleManager;
 class BGSScene;
 class TESObjectCELL;
 class BGSLocation;
@@ -5015,63 +4689,7 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
-
-// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-
-    // src: RTTI (further base sub-objects, each one virtual table pointer)
-    void* activeGraphIfInactiveEventSink;   // 30  BSTEventSink<BSActiveGraphIfInactiveEvent>
-    void* animationGraphEventSink;          // 38  BSTEventSink<BSAnimationGraphEvent>
-    void* inventoryListEventSink;           // 40  BSTEventSink<BGSInventoryListEvent::Event>
-    void* animationGraphManagerHolder;      // 48  IAnimationGraphManagerHolder
-    void* keywordFormBase;                  // 50  IKeywordFormBase
-    void* actorValueOwner;                  // 58  ActorValueOwner
-    // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
-    uint64_t unk60;                         // 60
-    uint64_t unk68;                         // 68
-    uint64_t unk70;                         // 70
-    uint64_t unk78;                         // 78
-    uint64_t unk80;                         // 80
-    uint64_t unk88;                         // 88
-    uint64_t unk90;                         // 90
-    uint64_t unk98;                         // 98
-    uint64_t unka0;                         // a0
-    uint64_t unka8;                         // a8
-    uint64_t unkb0;                         // b0
-    // src: modding-community layout (the parent cell, then a 16-byte rotation and a 16-byte position)
-    TESObjectCELL* parentCell;              // b8
-    NiPoint3 angle;                         // c0
-    float unkcc;                            // cc
-    NiPoint3 location;                      // d0
-    float unkdc;                            // dc
-    // src: PC_PDB_2019 (TESObjectREFR is 0x110 bytes: the first base sub-object of Actor after it starts at 110)
-    uint64_t unke0;                         // e0
-    uint64_t unke8;                         // e8
-    uint64_t unkf0;                         // f0
-    uint64_t unkf8;                         // f8
-    uint64_t unk100;                        // 100
-    uint64_t unk108;                        // 108
-};
 
 // src: PC_PDB_2019 (AIProcess)
 class AIProcess
@@ -5230,7 +4848,6 @@ public:
 };
 
 class BGSScenePhase;
-class BGSSceneAction;
 
 
 // src: PC_PDB_2019 (BGSScene: TESForm at 0, IKeywordFormBase at 20; members up to the template scene)

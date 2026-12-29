@@ -12,6 +12,9 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include "shared/NiBinaryStream.h"
+#include "NiRefObject.h"
+#include "NiPointer.h"
+#include "shared/NiTFlags.h"
 
 // @f4 0x141bd1ca0
 namespace ns_NiFogProperty_CreateClone {
@@ -246,31 +249,7 @@ inline MemoryManager* GetMemoryManager() {
     return &MemoryManager_Instance_cbuffer;
 }
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    volatile long refCount;
-};
-
-template<class T> struct NiPointer {
-    __forceinline NiPointer& operator=(T* rhs) {
-        T* old = object;
-        if (old != rhs) {
-            if (rhs) {
-                _InterlockedIncrement(&rhs->refCount);
-            }
-            object = rhs;
-            if (old && _InterlockedDecrement(&old->refCount) == 0) {
-                old->DeleteThis();
-            }
-        }
-        return *this;
-    }
-
-    T* object;
-};
 
 NiRefObject* NiFogProperty_ctor(void* memory);
 extern NiPointer<NiRefObject> NiFogProperty_ms_spDefault;
@@ -349,12 +328,6 @@ public:
 // src: RTTI (class key)
 class NiFogProperty;
 
-// Bit flags stored in a T, owned by class Owner.  src: modding community (Buffout 4 PDB)
-template <class T, class Owner>
-class NiTFlags {
-public:
-    T flags;
-};
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
 template <class T>

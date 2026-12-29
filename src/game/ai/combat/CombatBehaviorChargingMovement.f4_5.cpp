@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x14084aec0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -67,7 +68,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static BSPointerHandle<T, BSUntypedPointerHandle<21, 5>>

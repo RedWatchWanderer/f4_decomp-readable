@@ -5,6 +5,8 @@
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include <math.h>
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x1400e1260
 namespace ns_QueuedReference_AttachDistant3D {
@@ -83,9 +85,7 @@ public:
     BSUntypedPointerHandle() {}
     BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : value(other.value) {}
 };
-template<class T, class H> class BSPointerHandle : public H {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
-class HandleManager;
 struct HandleEntry {
   unsigned state;
   BSHandleRefObject *object;

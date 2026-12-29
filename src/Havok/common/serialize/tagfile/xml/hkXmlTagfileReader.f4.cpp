@@ -5,11 +5,12 @@
 #include "shared/hkDataObject_Handle.h"
 #include "shared/hkStringMapOperations.h"
 #include "shared/hkSubString.h"
+#include "shared/hkCachedHashMap.h"
+#include "shared/hkDataClass.h"
 
 // @f4 0x1417ed050
 namespace ns_Reader_dtor_hkXmlTagfileReader {
 class Dummy;
-struct hkStringMapOperations {};
 
 template <typename Ops, typename Alloc>
 struct hkCachedHashMap {
@@ -943,7 +944,6 @@ namespace ns_Reader_parseArrayItems {
 #endif
 
 template<class T0, class T1> class hkStringMap;
-template<class T0, class T1> class hkCachedHashMap;
 class hkParserBuffer;
 class hkStreamReader;
 class hkXmlLexAnalyzer;
@@ -1077,7 +1077,6 @@ __forceinline int hkTypeManager::Type::getTupleSize() const { return hkTypeManag
 // src: Havok 2013.2 Common/Serialize/Data/hkDataObjectDeclarations.h
 class hkDataObject;
 class hkDataArray;
-class hkDataClass;
 class hkDataWorld;
 class hkDataObjectImpl;
 class hkDataArrayImpl;
@@ -1205,20 +1204,6 @@ public:
     virtual Value accessByName(const char* name) = 0;
 };
 
-class hkDataClass
-{
-public:
-    typedef hkDataClass_MemberInfo MemberInfo;
-
-    inline hkDataClass(hkDataClassImpl* impl) : m_impl(impl) {}
-    inline ~hkDataClass() {}
-
-    inline void getMemberInfo(int i, MemberInfo& info) const { m_impl->getMemberInfo(i, info); }
-    inline int getMemberIndexByName(const char* name) const { return m_impl->getMemberIndexByName(name); }
-
-private:
-    hkDataClassImpl* m_impl;
-};
 
 class hkDataObject
 {
@@ -1447,10 +1432,6 @@ struct hkSubString
     __forceinline int length() const { return static_cast<int>(m_end - m_start); }
 };
 
-struct hkStringMapOperations
-{
-    int m_dummy;
-};
 
 template <typename OPS, typename ALLOC = hkContainerHeapAllocator>
 class hkCachedHashMap
@@ -1642,7 +1623,6 @@ namespace
 
 // @f4 0x1417ef4c0
 namespace ns_Reader_fixUpReferences {
-struct hkStringMapOperations;
 
 // src: PC_PDB_2019 (hkCachedHashMap<OPS, Allocator>: string-keyed map with cached hashes)
 template <typename OPS, typename Allocator>

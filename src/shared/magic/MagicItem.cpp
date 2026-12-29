@@ -14,6 +14,12 @@
 #include "shared/Group.h"
 #include "shared/ManagedObject.h"
 #include "shared/QueuedFile.h"
+#include "shared/MagicItemTraversalFunctor.h"
+#include "shared/EffectSetting.h"
+#include "shared/ScrapBuffer.h"
+#include "shared/TESModel.h"
+#include "Actor.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1400775e0
 namespace ns_MagicItem_lambda_3917b636_operator_call {
@@ -138,8 +144,6 @@ float MagicItem_GetRange()
 // @f4 0x140077870
 namespace ns_MagicItem_CanBeTrap {
 class EffectItem;
-class EffectSetting;
-class QueuedFile;
 
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
 namespace MagicSystem { enum Delivery { kSelf = 0, kTouch = 1, kAimed = 2, kTargetActor = 3, kTargetLocation = 4 }; }
@@ -464,13 +468,6 @@ public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
 
-struct ScrapBuffer
-{
-    void MemoryManager_AutoScrapBuffer_ctor_uint64(uint32_t size, uint32_t alignment);       // constructor: allocates the buffer
-    void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
-
-    char* m_data;
-};
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
@@ -565,14 +562,6 @@ public:
     uint8_t pad18[0x20 - 0x18];
 };
 
-class TESModel
-{
-public:
-    virtual ~TESModel();
-    void TESModel_LoadModelChunk(TESFile* file);                            // loads MODL/MODT
-
-    uint8_t pad08[0x30 - 0x08];
-};
 
 class TESTexture
 {
@@ -2109,7 +2098,6 @@ void MagicItem::RemoveAllEffects()
 namespace ns_MagicItem_GetCost {
 // src: PC_PDB_2019 0x140078da0
 
-class Actor;
 class TESForm;
 
 // The per-effect mist flags that live in the setting's flag dword.
@@ -2169,12 +2157,6 @@ public:
     EffectSettingFlags flags;  // 0x70
 };
 
-struct EffectItemData
-{
-    float fMagnitude;
-    int iArea;
-    int iDuration;
-};
 
 class EffectItem
 {
@@ -2369,11 +2351,6 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 (BSTArray<T, Allocator>)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 // src: RTTI (vtable)
 class MagicItemTraversalFunctor
@@ -3862,10 +3839,6 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef MagicItemTraversalFunctor_DESTRUCTOR_DECLARED
 #define MagicItemTraversalFunctor_DESTRUCTOR_DECLARED
-class MagicItemTraversalFunctor {
-public:
-    virtual ~MagicItemTraversalFunctor() {}
-};
 #endif
 
 MagicItemTraversalFunctor* FindEqualsFunctor_scalar_deleting_dtor(MagicItemTraversalFunctor* object, unsigned int flags)
@@ -3892,10 +3865,6 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef MagicItemTraversalFunctor_DESTRUCTOR_DECLARED
 #define MagicItemTraversalFunctor_DESTRUCTOR_DECLARED
-class MagicItemTraversalFunctor {
-public:
-    virtual ~MagicItemTraversalFunctor() {}
-};
 #endif
 
 MagicItemTraversalFunctor* FindNonExcludedDeliveryFunctor_scalar_deleting_dtor(MagicItemTraversalFunctor* object, unsigned int flags)
@@ -3922,10 +3891,6 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef MagicItemTraversalFunctor_DESTRUCTOR_DECLARED
 #define MagicItemTraversalFunctor_DESTRUCTOR_DECLARED
-class MagicItemTraversalFunctor {
-public:
-    virtual ~MagicItemTraversalFunctor() {}
-};
 #endif
 
 MagicItemTraversalFunctor* GetCostliestEffectFunctor_scalar_deleting_dtor(MagicItemTraversalFunctor* object, unsigned int flags)
@@ -3973,10 +3938,6 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef MagicItemTraversalFunctor_DESTRUCTOR_DECLARED
 #define MagicItemTraversalFunctor_DESTRUCTOR_DECLARED
-class MagicItemTraversalFunctor {
-public:
-    virtual ~MagicItemTraversalFunctor() {}
-};
 #endif
 
 MagicItemTraversalFunctor* LargestAreaFunctor_scalar_deleting_dtor(MagicItemTraversalFunctor* object, unsigned int flags)
@@ -4003,10 +3964,6 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef MagicItemTraversalFunctor_DESTRUCTOR_DECLARED
 #define MagicItemTraversalFunctor_DESTRUCTOR_DECLARED
-class MagicItemTraversalFunctor {
-public:
-    virtual ~MagicItemTraversalFunctor() {}
-};
 #endif
 
 MagicItemTraversalFunctor* LongestDurationFunctor_scalar_deleting_dtor(MagicItemTraversalFunctor* object, unsigned int flags)
@@ -4059,10 +4016,6 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef MagicItemTraversalFunctor_DESTRUCTOR_DECLARED
 #define MagicItemTraversalFunctor_DESTRUCTOR_DECLARED
-class MagicItemTraversalFunctor {
-public:
-    virtual ~MagicItemTraversalFunctor() {}
-};
 #endif
 
 MagicItemTraversalFunctor* MagicItemFindFunctor_scalar_deleting_dtor(MagicItemTraversalFunctor* object, unsigned int flags)
@@ -4089,10 +4042,6 @@ extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef MagicItemTraversalFunctor_DESTRUCTOR_DECLARED
 #define MagicItemTraversalFunctor_DESTRUCTOR_DECLARED
-class MagicItemTraversalFunctor {
-public:
-    virtual ~MagicItemTraversalFunctor() {}
-};
 #endif
 
 MagicItemTraversalFunctor* MagicItemFindKeywordFunctor_scalar_deleting_dtor(MagicItemTraversalFunctor* object, unsigned int flags)
@@ -4111,19 +4060,12 @@ MagicItemTraversalFunctor* MagicItemFindKeywordFunctor_scalar_deleting_dtor(Magi
 
 // @f4 0x14007ac70
 namespace ns_MagicItemTraversalFunctor_scalar_deleting_dtor {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-class MagicItemTraversalFunctor
-{
-public:
-    virtual ~MagicItemTraversalFunctor() {}
-    virtual bool Visit(void* effect);
-};
 
 MagicItemTraversalFunctor* MagicItemTraversalFunctor_scalar_deleting_dtor(MagicItemTraversalFunctor* functor, uint32_t flags)
 {

@@ -5,6 +5,7 @@
 #include <xmmintrin.h>
 #include "shared/hkTypeIsClass.h"
 #include "shared/hkTypeIsPod.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141f547d0
 #pragma push_macro("HK_FORCE_INLINE")
@@ -35,13 +36,6 @@ enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
 struct hkResult {
     hkResult(hkResultEnum b) : m_enum(b) {}
     hkResultEnum m_enum;
-};
-// Havok's untyped array helpers.  src: modding community (Buffout 4 PDB)
-struct hkArrayUtil {
-    // src: PC_PDB_2019 (bound name)
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-    // src: PC_PDB_2019 (bound name)
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
 };
 // The thread-local slot of the thread's memory router.  src: reasoned
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -189,14 +183,6 @@ public:
     HK_FORCE_INLINE void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
     __m128 m_quad;
 };
-// Havok's one-byte boolean.  src: modding community (Buffout 4 PDB)
-class hkBool {
-public:
-    HK_FORCE_INLINE hkBool() {}
-    HK_FORCE_INLINE hkBool(bool b) { m_bool = static_cast<char>(b); }
-    HK_FORCE_INLINE operator bool() const { return m_bool != 0; }
-    char m_bool;
-};
 // A rotation.  src: modding community (Buffout 4 PDB)
 class hkQuaternionf {
 public:
@@ -325,23 +311,6 @@ struct Allocator
 };
 extern Allocator hkContainerHeapAllocator_s_alloc; // hkContainerHeapAllocator::s_alloc
 
-template <class T> class hkArray
-{
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    ~hkArray()
-    {
-        for (int i = m_size - 1; i >= 0; i--)
-            m_data[i].~T();
-        m_size = 0;
-        if (m_capacityAndFlags >= 0)
-            hkContainerHeapAllocator_s_alloc.vtbl->bufFree(&hkContainerHeapAllocator_s_alloc, m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-        m_data = 0;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 class HKBASE hkBaseObject
 {
@@ -383,17 +352,6 @@ public:
     };
 };
 
-template <class T> class hkRefPtr
-{
-public:
-    ~hkRefPtr()
-    {
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = 0;
-    }
-    T* m_pntr;
-};
 
 class __declspec(novtable) hkbNode : public hkReferencedObject
 {

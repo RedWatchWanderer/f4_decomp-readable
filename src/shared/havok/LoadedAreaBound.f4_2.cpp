@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1406366a0
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -34,10 +35,6 @@ struct MemoryContextScope {
   ~MemoryContextScope() { etMemContextS = previous; }
 };
 
-struct hknpBodyId {
-  hkUint32 m_value;
-  bool operator==(const hknpBodyId &o) const { return m_value == o.m_value; }
-};
 
 class hknpBody {
 public:

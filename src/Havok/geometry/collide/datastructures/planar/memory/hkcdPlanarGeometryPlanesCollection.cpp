@@ -12,6 +12,9 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "havok_base.h"
+#include "shared/HeapAlloc.h"
+#include "shared/hkArr.h"
 
 // @f4 0x141f23cc0
 namespace ns_hkcdPlanarGeometryPlanesCollection_computeMaxNumUsedBits {
@@ -357,17 +360,7 @@ namespace hkMath
     }
 }
 
-struct hkQuadUlong
-{
-    __m128i xy;
-    __m128i zw;
-};
 
-class hkIntVector
-{
-public:
-    __m128i m_quad;
-};
 
 class hkInt64Vector4
 {
@@ -446,23 +439,7 @@ namespace hkMath
     }
 }
 
-struct hkQuadUlong
-{
-    __m128i xy;
-    __m128i zw;
-};
 
-class hkIntVector
-{
-public:
-    template<int I>
-    void setComponent(int x)
-    {
-        m_quad = _mm_insert_epi16(_mm_insert_epi16(m_quad, x, 2 * I), x >> 16, 2 * I + 1);
-    }
-
-    __m128i m_quad;
-};
 
 class hkInt64Vector4
 {
@@ -547,23 +524,7 @@ namespace hkMath
     }
 }
 
-struct hkQuadUlong
-{
-    __m128i xy;
-    __m128i zw;
-};
 
-class hkIntVector
-{
-public:
-    template<int I>
-    void setComponent(int x)
-    {
-        m_quad = _mm_insert_epi16(_mm_insert_epi16(m_quad, x, 2 * I), x >> 16, 2 * I + 1);
-    }
-
-    __m128i m_quad;
-};
 
 class hkInt64Vector4
 {
@@ -679,11 +640,6 @@ void hkIntVector::setComponent<1>(int value) {
 
 // @f4 0x141f28180
 namespace ns_hkInt64Vector4_setComponent_3 {
-struct hkQuadUlong
-{
-    __m128i xy;
-    __m128i zw;
-};
 
 class hkInt64Vector4
 {
@@ -785,11 +741,6 @@ void hkInt64Vector4::setShiftLeft(const hkInt64Vector4& v)
 
 // @f4 0x141f28270
 namespace ns_hkInt64Vector4_setShiftRight_1 {
-struct hkQuadUlong
-{
-    __m128i xy;
-    __m128i zw;
-};
 
 class hkInt64Vector4
 {
@@ -815,18 +766,6 @@ void hkInt64Vector4::setShiftRight<1>(const hkInt64Vector4& v, int shift)
 
 // @f4 0x141f282a0
 namespace ns_hkInt64Vector4_setShiftRight_0 {
-class hkInt64Vector4
-{
-public:
-    __m128i m_quad[2];  // 0x00, 0x10
-
-    template <int SHIFT>
-    void setShiftRight(const hkInt64Vector4& v)
-    {
-        m_quad[0] = _mm_srli_epi64(v.m_quad[0], SHIFT);
-        m_quad[1] = _mm_srli_epi64(v.m_quad[1], SHIFT);
-    }
-};
 
 void hkInt64Vector4_setShiftRight_0(hkInt64Vector4* pThis, const hkInt64Vector4* pValue)
 {
@@ -930,13 +869,6 @@ Object* hkArrayBase_hkcdPlanarGeometryPrimitives_Plane_ctor_hkcdPlanarGeometryPl
 namespace ns_hkcdPlanarGeometryPredicates_OrientationCacheBase_12_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141f28380)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -944,22 +876,6 @@ struct Elem {
     uint64_t f[2];
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkcdPlanarGeometryPredicates_OrientationCacheBase_12_dtor
@@ -1057,13 +973,6 @@ namespace ns_hkcdPlanarGeometryPredicates_OrientationCacheBase_scalar_deleting_d
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct HeapAlloc {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Free(void* p, uint32_t size);
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc[];
 
@@ -1078,11 +987,6 @@ struct TlsBlock {
     TlsAlloc* alloc58;
 };
 
-struct hkArr {
-    void* data;
-    uint32_t size;
-    uint32_t capAndFlags;
-};
 
 hkArr* target(hkArr* self, uint32_t flags) {
     uint32_t cap = self->capAndFlags;
@@ -1217,20 +1121,8 @@ template struct hkArrayBase<Elem>;
 
 // @f4 0x141f286f0
 namespace ns_hkArrayBase_int_expandAt {
-class hkMemoryAllocator;
 
-enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
-struct hkResult
-{
-    hkResult(hkResultEnum value) : m_enum(value) {}
-    hkResultEnum m_enum;
-};
 
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& allocator, void* array, int capacity, int elementSize);
-};
 
 namespace hkMemUtil
 {
@@ -1279,13 +1171,6 @@ public:
     virtual void bufFree(void* p, int numBytes);
 };
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-struct hkResult {
-    hkResult() {}
-    int m_enum;
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& a, void* array, int reqCapacity, int sizeElem);
 };
@@ -1306,17 +1191,6 @@ public:
     T* m_data;
     int m_size;
     int m_capacityAndFlags;
-};
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T> {
-public:
-    ~hkArray();
-    void releaseMemory() {
-        if ((this->m_capacityAndFlags & hkArrayBase<T>::DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get().bufFree(this->m_data, this->getCapacity() * sizeof(T));
-        this->m_data = 0;
-        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-    }
 };
 
 namespace hkcdPlanarGeometryPrimitives { struct Plane { int64_t m_iEqn[4]; double m_dEqn[4]; }; }
@@ -1555,18 +1429,7 @@ namespace ns_hkArray_int_hkContainerHeapAllocator_expandAt {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator
-{
-};
 
-enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
-struct hkResult
-{
-    __forceinline hkResult() {}
-    __forceinline hkResult(hkResultEnum b) { m_enum = b; }
-    __forceinline hkResult& operator=(hkResultEnum e) { m_enum = e; return *this; }
-    hkResultEnum m_enum;
-};
 
 class hkArrayUtil
 {
@@ -1646,10 +1509,6 @@ public:
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
 struct hkContainerHeapAllocator {
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-struct hkResult {
-    hkResult() {}
-    int m_enum;
 };
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& a, void* array, int reqCapacity, int sizeElem);
@@ -1753,13 +1612,6 @@ struct LocalAlloc {
 struct Elem {
     uint8_t unk00[64];
 };
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {
 public:
@@ -1809,10 +1661,6 @@ void hkInt64Vector4_set(DataBlock* dst, uint64_t rdx, uint64_t r8, uint64_t r9, 
 // @f4 0x141f29e70
 namespace ns_hkArray_setSize_Plane {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -1822,13 +1670,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[64];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {
@@ -1851,11 +1692,6 @@ void hkArray<Elem, LocalAlloc>::setSize(int n) {
 
 // @f4 0x141f2a2a0
 namespace ns_hkInt64Vector4_setUnsignedDiv {
-struct hkQuadUlong
-{
-    __m128i xy;
-    __m128i zw;
-};
 
 class hkInt64Vector4
 {

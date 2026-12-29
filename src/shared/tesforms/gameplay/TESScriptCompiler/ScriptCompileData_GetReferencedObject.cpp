@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "BaseFormComponent.h"
 #include "TESFileContainer.h"
+#include "shared/DynamicMemoryManagementPol.h"
 
 // src: PC_PDB_2019 (the game's global operator delete, 0x140003110)
 inline void operator delete(void* apMemory)
@@ -31,7 +32,6 @@ public:
     unsigned char cFormType;
 };
 
-class DynamicMemoryManagementPol;
 class ScriptVariable;
 
 enum COMPILER_NAME : unsigned int;

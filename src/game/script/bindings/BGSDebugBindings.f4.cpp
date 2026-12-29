@@ -14,6 +14,12 @@
 #include "BSFixedString.h"
 #include "Setting.h"
 #include "shared/BSTIteratorBase.h"
+#include "shared/HandleManager.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "NiPointer.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/BSSemaphore.h"
 
 // @f4 0x1413b9130
 namespace ns_GameScript_st_Debug_CenterOnCell {
@@ -668,22 +674,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-template <class T>
-class BSTArrayIterator : public BSTIteratorBase
-{
-public:
-    explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    T& operator*() const { return *pEntry; }
-    T* operator->() const { return pEntry; }
-    BSTArrayIterator& operator++()
-    {
-        ++pEntry;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pEntry != arOther.pEntry; }
-
-    T* pEntry;
-};
 
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -748,7 +738,6 @@ public:
 
 extern PlayerCharacter* pPlayer_2;
 
-class Actor;
 
 // The lambda in st_Debug_EnableDetection: clears what each high-process actor knows, with the caller's clearer
 // (captured by reference).
@@ -1319,40 +1308,7 @@ enum ForEachResult
 };
 }
 
-// The heap allocator's buffer accessor, which BSTArray.h declares, with the body of the game's own copy (0x140011fe0);
-// the game's code inlines it.// src: PDB 1.10.155 (member, the constructors, the destructor and the comparison with their parameters); the copy
-// constructor member-wise and the destructor empty
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-    BSTArrayConstIterator(const BSTArrayConstIterator& aIt) : pCurrent(aIt.pCurrent) {}
-    ~BSTArrayConstIterator() {}
 
-    bool operator!=(const BSTArrayConstIterator& aCIt) const { return pCurrent != aCIt.pCurrent; }
-
-protected:
-    const T* pCurrent;
-};
-
-// src: PDB 1.10.155 (base, the constructors, the destructor, dereference and increment with their parameters); the copy
-// constructor member-wise and the destructor empty
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-public:
-    BSTArrayIterator(T* apCurrent) : BSTArrayConstIterator<T>(apCurrent) {}
-    BSTArrayIterator(const BSTArrayIterator& aIt) : BSTArrayConstIterator<T>(aIt) {}
-    ~BSTArrayIterator() {}
-
-    T& operator*() const { return const_cast<T&>(*this->pCurrent); }
-    BSTArrayIterator& operator++()
-    {
-        ++this->pCurrent;
-        return *this;
-    }
-};
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: QEmpty, begin, end and the member template
 // ForEach with its parameter); the inline members with their bodies as the template defines them; an empty array
@@ -1390,15 +1346,6 @@ struct BSTTuple
     SecondType Second;
 };
 
-// src: PDB 1.10.155 (member, operator->)
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (ClearDetectionState); a private stand-in until include/ has it
 class ActorKnowledge
@@ -1408,13 +1355,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (Lock and Unlock): the read-lock policy of the shared BSAutoLock; the parameter name is ours
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
 class HighProcessData;
 
@@ -1513,7 +1453,6 @@ struct HandleEntry
 
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[]; // the handle manager's entry table
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -1560,10 +1499,6 @@ struct BSTSingletonSDM
     Op Storage;
 };
 
-struct BSSemaphore
-{
-    void* pHandle;
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
@@ -3148,10 +3083,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -3164,9 +3095,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -3555,7 +3483,6 @@ enum BSEventNotifyControl
     BSEVENT_STOP = 1
 };
 
-template <class Event> class BSTEventSink;
 
 template <class Event> class BSTEventSource
 {
@@ -3563,12 +3490,6 @@ public:
     void RegisterSink(BSTEventSink<Event>* apSink);
 };
 
-template <class Event> class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const Event& arEvt, BSTEventSource<Event>* apSrc) = 0;
-};
 
 class TESWorldSpace;
 class TESObjectREFR;
@@ -3694,10 +3615,6 @@ public:
     unsigned int iBits;
 };
 
-// src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle> class BSPointerHandle : public Handle
-{
-};
 
 // The null reference handle.  src: PC_PDB_2019 (static member)
 extern BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > BSUntypedPointerHandle_21_5_hNull;
@@ -3985,7 +3902,6 @@ enum BSEventNotifyControl
     BSEVENT_STOP = 1
 };
 
-template <class Event> class BSTEventSink;
 
 template <class Event> class BSTEventSource
 {
@@ -3993,12 +3909,6 @@ public:
     void UnregisterSink(BSTEventSink<Event>* apSink);
 };
 
-template <class Event> class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const Event& arEvt, BSTEventSource<Event>* apSrc) = 0;
-};
 
 namespace GameScript
 {

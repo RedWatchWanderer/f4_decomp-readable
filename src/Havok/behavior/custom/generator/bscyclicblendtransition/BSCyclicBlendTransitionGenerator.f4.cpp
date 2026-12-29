@@ -2,6 +2,9 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "shared/hkbGeneratorPartitionInfo.h"
+#include "hkbGeneratorOutput.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141f63c80
 namespace ns_BSCyclicBlendTransitionGenerator_ctor_hkFinishLoadedObjectFlag {
@@ -9,7 +12,6 @@ namespace ns_BSCyclicBlendTransitionGenerator_ctor_hkFinishLoadedObjectFlag {
 // field types, their members after offsets)
 
 class hkFinishLoadedObjectFlag { public: int unk00; };
-class hkbGeneratorOutput;
 
 class hkbNode
 {
@@ -168,40 +170,6 @@ public:
     };
 };
 
-// A counted reference to a Havok object.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkRefPtr {
-public:
-    hkRefPtr() : m_pntr(0) {}
-    HK_FORCE_INLINE hkRefPtr& operator=(T* e)
-    {
-        if (e)
-            e->addReference();
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = e;
-        return *this;
-    }
-    HK_FORCE_INLINE hkRefPtr& operator=(const hkRefPtr& rp)
-    {
-        if (rp.m_pntr)
-            rp.m_pntr->addReference();
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = rp.m_pntr;
-        return *this;
-    }
-    HK_FORCE_INLINE void setAndDontIncrementRefCount(T* e)
-    {
-        if (m_pntr && m_pntr != e)
-            m_pntr->removeReference();
-        m_pntr = e;
-    }
-    T* val() const { return m_pntr; }
-    T* operator->() const { return m_pntr; }
-    operator T*() const { return m_pntr; }
-    T* m_pntr;
-};
 
 class hkbVariableBindingSet : public hkReferencedObject {
 };
@@ -252,32 +220,12 @@ public:
     void* m_syncInfo;                           // +78
     uint64_t pad80[2];
 };
-// Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-template <class T, class Allocator>
-class hkArray {
-public:
-    enum { DONT_DEALLOCATE_FLAG = 0x80000000 };
-    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 // The allocator Havok containers use.  src: modding community (Buffout 4 PDB)
-struct hkContainerHeapAllocator;
-// An enum stored in a fixed-size integer.  src: modding community (Buffout 4 PDB)
-template <class ENUM, class STORAGE>
-class hkEnum {
-public:
-    HK_FORCE_INLINE hkEnum() {}
-    HK_FORCE_INLINE hkEnum(ENUM e) { m_storage = static_cast<STORAGE>(e); }
-    STORAGE m_storage;
-};
 // Havok's blend curves.  src: PC_PDB_2019 (namespace and enum names); values src: reasoned
 namespace hkbBlendCurveUtils {
     enum BlendCurve { BLEND_CURVE_SMOOTH = 0 };
 }
 class hkbBlenderGenerator;
-class hkbGeneratorOutput;
 
 // Blends a cyclic animation into the next one at the right phase.  src: PC_PDB_2019 (class name, field names and types)
 class BSCyclicBlendTransitionGenerator : public hkbGenerator {

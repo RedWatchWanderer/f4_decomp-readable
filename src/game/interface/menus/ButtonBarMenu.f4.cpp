@@ -10,6 +10,14 @@
 #include "BSFixedString.h"
 #include "shared/BSTOptional.h"
 #include "shared/IMenu.h"
+#include "shared/BSGFxDisplayObject.h"
+#include "shared/BSGFxShaderFXTarget.h"
+#include "shared/BSInputEventUser.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "shared/BSTValueRequestEvent.h"
+#include "BSTSingletonSDM.h"
+#include "shared/BSTValueEvent.h"
 
 // @f4 0x140b05150
 namespace ns_ButtonHintData_SetButtonIcons {
@@ -444,23 +452,12 @@ public:
     ~ButtonHintDataVector();
     static void operator delete(void* address) { MemoryManager::GetSingleton()->Deallocate(address, false); }
 };
-class BSGFxDisplayObject {
-public:
-    virtual ~BSGFxDisplayObject();
-};
-class BSGFxShaderFXTarget : public BSGFxDisplayObject {};
 
 class SWFToCodeFunctionHandler {
 public:
     virtual ~SWFToCodeFunctionHandler();
 private:
     unsigned refCount;
-};
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser();
-private:
-    bool inputEnabled;
 };
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {};
 class GameMenuBase : public IMenu {
@@ -724,12 +721,6 @@ class BSGFxShaderFXTarget : public BSGFxDisplayObject {
 struct ButtonBarMenuUpdateEvent;
 class ButtonHintDataVector;
 
-// A receiver of one event type.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 // The button bar at the bottom of the screen.  src: PC_PDB_2019 (class name and layout)
 class ButtonBarMenu : public GameMenuBase, public BSTEventSink<ButtonBarMenuUpdateEvent> {
@@ -945,18 +936,10 @@ public:
 };
 
 struct ApplyColorUpdateEvent;
-template <class Event> class BSTEventSource;
 enum BSEventNotifyControl {
     kContinue = 0,
 };
 
-// A receiver of one event type.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 // The HUD colours.  src: modding community (CommonLibF4)
 enum HUDColorTypes {
@@ -1191,18 +1174,10 @@ public:
 };
 
 struct ApplyColorUpdateEvent;
-template <class Event> class BSTEventSource;
 enum BSEventNotifyControl {
     kContinue = 0,
 };
 
-// A receiver of one event type.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 // The HUD colours.  src: modding community (CommonLibF4)
 enum HUDColorTypes {
@@ -1419,36 +1394,12 @@ public:
     uint8_t displayData[0x18];
 };
 
-// A display object of a movie.  src: PC_PDB_2019 (class name); layout src: reasoned (the vtable store at +0, the
-// movie object at +8)
-class BSGFxDisplayObject : public BSGFxObject {
-public:
-    // How a display object is created inside its parent.  src: PC_PDB_2019 (struct name); size src: reasoned
-    struct DisplayObjectInit {
-        uint8_t pad00[0x110];
-    };
-
-    // BSGFxDisplayObject::BSGFxDisplayObject  src: PC_PDB_2019 (bound name)
-    BSGFxDisplayObject(const Scaleform::GFx::Value& value);
-    virtual ~BSGFxDisplayObject();
-    // BSGFxDisplayObject::SetText  src: PC_PDB_2019 (bound name)
-    bool SetText(const char* text);
-    uint8_t pad40[0x10];
-};
 
 struct ApplyColorUpdateEvent;
-template <class Event> class BSTEventSource;
 enum BSEventNotifyControl {
     kContinue = 0,
 };
 
-// A receiver of one event type.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 // The HUD colours.  src: modding community (CommonLibF4)
 enum HUDColorTypes {
@@ -1491,26 +1442,6 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// A display object drawn with the game's shader effects.  src: PC_PDB_2019 (class name); layout src: modding
-// community (CommonLibF4: shaderFXObjects at +0x90)
-class BSGFxShaderFXTarget : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
-public:
-    // BSGFxShaderFXTarget::BSGFxShaderFXTarget  // src: PC_PDB_2019 0x1420f1770
-    BSGFxShaderFXTarget(const Scaleform::GFx::Value& value);
-    // src: PC_PDB_2019 (bound name)
-    BSGFxShaderFXTarget(BSGFxDisplayObject& parent, const BSGFxDisplayObject::DisplayObjectInit& init);
-    virtual ~BSGFxShaderFXTarget();
-    BSEventNotifyControl ProcessEvent(const ApplyColorUpdateEvent& event, BSTEventSource<ApplyColorUpdateEvent>* source);
-
-    // BSGFxShaderFXTarget::EnableShadedBackground  // src: PC_PDB_2019 0x1420f1c20
-    void EnableShadedBackground(BackgroundColorTypes type, float alpha);
-    // BSGFxShaderFXTarget::CreateAndSetFiltersToHUD  src: PC_PDB_2019 (bound name)
-    void CreateAndSetFiltersToHUD(HUDColorTypes type, float alpha);
-
-    uint8_t pad58[0x38];
-    PointerArray<BSGFxShaderFXTarget*> shaderFXObjects;  // +90
-    uint8_t padA8[0x8];
-};
 
 // The button hints of a menu.  src: PC_PDB_2019 (class name); size src: reasoned (the allocation)
 class ButtonHintDataVector {
@@ -1546,12 +1477,6 @@ namespace BSTGlobalEvent {
 }
 class ButtonBarMenuUpdateEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -1615,63 +1540,10 @@ namespace ns_BSTValueEventSink_SaveLoadMessageStringEvent_dtor {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
-// Holds a spin lock for its lifetime.  src: modding community (CommonLibF4)
-struct BSAutoLock {
-    explicit BSAutoLock(BSSpinLock& spinLock) : lock(&spinLock) { BSSpinLock_Lock(lock, 0); }
-    ~BSAutoLock()
-    {
-        if (lock) {
-            lock->Unlock();
-        }
-    }
 
-    BSSpinLock* lock;
-};
-
-// A value that may be absent.  src: modding community (Buffout 4 PDB)
-template <class T>
-struct BSTOptional {
-    BSTOptional() : hasValue(false) {}
-    ~BSTOptional() { Reset(); }
-
-    bool operator==(const T& other) const { return HasValue() && GetValue() == other; }
-    bool HasValue() const { return hasValue; }
-
-    BSTOptional& operator=(T& other)
-    {
-        if (HasValue()) {
-            GetValue() = other;
-        } else {
-            new (storage) T(other);
-            hasValue = true;
-        }
-        return *this;
-    }
-
-    // Destroys the value, if any.  src: modding community (CommonLibF4)
-    void Reset()
-    {
-        if (hasValue) {
-            GetValue().~T();
-            hasValue = false;
-        }
-    }
-
-    T& GetValue() { return *reinterpret_cast<T*>(storage); }
-    const T& GetValue() const { return *reinterpret_cast<const T*>(storage); }
-
-    // The value's storage (a T only while hasValue is set).  src: reasoned
-    union {
-        uint8_t storage[sizeof(T)];
-        void* alignment;
-    };
-    bool hasValue;
-};
 
 // src: modding community (Buffout 4 PDB)
 class SaveLoadMessageStringEvent;
-template <class Event>
-struct BSTValueRequestEvent;
 
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
@@ -1847,10 +1719,6 @@ struct BSTSingletonSDMOpStaticBuffer
 {
 };
 
-template <class T, class Policy>
-struct BSTSDMTraits
-{
-};
 
 template <class Traits>
 struct BSTSingletonSDMBase : public Traits
@@ -1997,19 +1865,9 @@ public:
     bool hasValue;       // +0x10
 };
 
-template <class T>
-class BSTValueEvent {
-public:
-    BSTOptional<T> OptionalValue;
-};
 
 class SaveLoadMessageStringEvent : public BSTValueEvent<SaveLoadMessageStringData> {};
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 template <class T>
 class BSTValueEventSink : public BSTEventSink<T> {

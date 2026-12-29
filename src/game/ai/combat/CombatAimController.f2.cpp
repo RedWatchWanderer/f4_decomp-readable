@@ -13,6 +13,11 @@
 #include "Setting.h"
 #include "shared/ActorStance.h"
 #include "shared/BGSEquipIndex.h"
+#include "TESForm.h"
+#include "shared/HandleManager.h"
+#include "shared/CombatTargetPtrProxy.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140fef740
 namespace ns_CombatAimController_HasTargetLOS_float {
@@ -25,15 +30,6 @@ public:
     if (!(_InterlockedDecrement(&refCount) & 0x3ff))
       DeleteThis();
   }
-};
-class TESForm {
-public:
-  virtual ~TESForm() throw();
-  void *sourceFiles;
-  unsigned flags;
-  unsigned formID;
-  char formState[8];
-  bool HasFlag(unsigned bit) const { return (flags >> bit) & 1; }
 };
 class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -83,7 +79,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(
@@ -123,12 +118,6 @@ struct ActorRef {
       actor = source.direct;
     }
   }
-};
-class CombatTargetPtrProxy {
-public:
-  ActorSource attacker;
-  TESObjectREFR *reference;
-  unsigned referenceHandle;
 };
 class CombatTargetPtr {
 public:
@@ -219,15 +208,6 @@ public:
       DeleteThis();
   }
 };
-class TESForm {
-public:
-  virtual ~TESForm() throw();
-  void *sourceFiles;
-  unsigned flags;
-  unsigned formID;
-  char formState[8];
-  bool HasFlag(unsigned bit) const { return (flags >> bit) & 1; }
-};
 class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -276,7 +256,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(
@@ -316,12 +295,6 @@ struct ActorRef {
       actor = source.direct;
     }
   }
-};
-class CombatTargetPtrProxy {
-public:
-  ActorSource attacker;
-  TESObjectREFR *reference;
-  unsigned referenceHandle;
 };
 class CombatTargetPtr {
 public:
@@ -450,12 +423,6 @@ struct ActorRef {
   }
 };
 
-class CombatTargetPtrProxy {
-public:
-  ActorSource attacker;
-  TESObjectREFR *reference;
-  unsigned referenceHandle;
-};
 class CombatTargetPtr {
 public:
   TESObjectREFR *held, *ref;
@@ -596,12 +563,6 @@ struct ActorRef {
   }
 };
 
-class CombatTargetPtrProxy {
-public:
-  ActorSource attacker;
-  TESObjectREFR *reference;
-  unsigned referenceHandle;
-};
 class CombatTargetPtr {
 public:
   TESObjectREFR *held, *ref;
@@ -717,25 +678,7 @@ void CombatMeleeAimController::Update() {
 
 // @f4 0x140ff29f0
 namespace ns_CombatProjectileAimController_CheckExactAim_Actor {
-class BGSSaveGameBuffer;
-class TESObjectREFR;
-class Actor;
 
-class NiPoint3
-{
-public:
-    NiPoint3& operator=(const NiPoint3& arPoint)
-    {
-        x = arPoint.x;
-        y = arPoint.y;
-        z = arPoint.z;
-        return *this;
-    }
-
-    float x;  // 0x00
-    float y;  // 0x04
-    float z;  // 0x08
-};
 
 class BGSEquipIndex
 {
@@ -990,22 +933,6 @@ namespace ns_CombatProjectileAimController_CalculateFireLocation_BGSEquipIndex {
 extern const NiPoint2 NiPoint2_ZERO;   // NiPoint2::ZERO
 extern const float real_7f7fffff;
 
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-    NiPoint3 operator-(const NiPoint3& pt) const { return NiPoint3(x - pt.x, y - pt.y, z - pt.z); }
-    NiPoint3& operator+=(const NiPoint3& pt)
-    {
-        x += pt.x;
-        y += pt.y;
-        z += pt.z;
-        return *this;
-    }
-    float x;
-    float y;
-    float z;
-};
 
 class Actor {
 public:

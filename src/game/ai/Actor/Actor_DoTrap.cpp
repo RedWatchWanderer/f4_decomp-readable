@@ -4,6 +4,7 @@
 #include "ActorValue.h"
 #include "AIProcess.h"
 #include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
 
 // Actor::DoTrap, Actor vtable slot 113.
 // src: PC_PDB_2019 0x140d8d9b0
@@ -147,7 +148,6 @@ extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern hkVector4f vHk2BSScaleSC_Actor;
 extern const float real_3c23d70a;
 
-class HandleManager;
 
 // One slot of the handle table: in-use, age and index bits, and the object.
 struct HandleEntry

@@ -18,6 +18,9 @@
 #include "shared/Member10_Object.h"
 #include "shared/MessageObject.h"
 #include "shared/StringHandle.h"
+#include "shared/ScatterEntry.h"
+#include "shared/FixedString.h"
+#include "shared/HashEntry.h"
 
 // @f4 0x14270a120
 namespace ns_BSScript_ICachedErrorMessage_ctor {
@@ -1939,13 +1942,6 @@ void BSTEventSource_BSScript_LogEvent_dtor(Object* object) {
 
 // @f4 0x14270c220
 namespace ns_BSTScatterTableBase_dtor_PerThreadErrorCounts {
-// One chained hash-table slot.  src: reasoned name
-struct HashEntry
-{
-    void* key;                  // 00
-    void* value;                // 08
-    HashEntry* next;  // 10
-};
 
 // src: reasoned name
 struct HashTable
@@ -2756,12 +2752,6 @@ void BSTArray_BSTEventSink_BSScript_LogEvent_BSTArrayHeapAllocator_RemoveFast(vo
 
 // @f4 0x14270d0b0
 namespace ns_BSTScatterTableKernel_SetAt_BSScript_ErrorLogger_PerThreadErrorCounts_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -2853,10 +2843,6 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptErrorLogger()
 
 // @f4 0x142b47d50
 namespace ns_init_BSScript_sEmptyStackTraceC_BSScriptErrorLogger {
-struct FixedString
-{
-    const char* entry;
-};
 
 extern FixedString sEmptyStackTraceC_BSScriptErrorLogger;
 void atexit_BSScript_sEmptyStackTraceC_BSScriptErrorLogger();

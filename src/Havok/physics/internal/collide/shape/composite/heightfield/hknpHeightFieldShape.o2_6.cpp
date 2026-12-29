@@ -3,6 +3,7 @@
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hknpHeightFieldShape
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1414f1c60
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -21,7 +22,6 @@ namespace hkAabbUtil
     void __cdecl calcAabb(const hkTransformf& BvToWorld, const hkAabb& aabb, hkAabb& aabbOut);
 }
 
-class hknpBody;
 
 class hknpShape
 {

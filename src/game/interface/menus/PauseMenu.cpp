@@ -15,6 +15,9 @@
 #include "shared/HandleOwner.h"
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
+#include "BSFixedString.h"
+#include "TESForm.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x140b7e5c0
 namespace ns_PauseMenu_lambda_3763db3e_ctor {
@@ -352,7 +355,6 @@ void PauseMenu_MapCodeObjectFunctions(void* apArg1)
 
 // @f4 0x140b7f6c0
 namespace ns_PauseMenu_Call {
-class BSFixedString;
 
 namespace Scaleform {
 namespace GFx {
@@ -833,7 +835,6 @@ void PerformCleanShutdown(ShutdownTarget* self)
 
 // @f4 0x140b80290
 namespace ns_PauseMenu_PopulateHelpTopics {
-class TESForm;
 
 namespace BSContainer {
     enum ForEachResult {
@@ -879,11 +880,6 @@ public:
     FormList* objects[1];
 };
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 extern "C" bool BSInputDeviceManager_IsGamepadConnected(void*);
@@ -965,7 +961,6 @@ public:
     static BGSDefaultObjectManager& QInstance();
 };
 
-template <class T> class BSTSingletonImplicit { public: static T& QInstance(); };
 
 class StartMenuBase { public: char pad[552]; };
 

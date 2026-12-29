@@ -4,6 +4,8 @@
 #include <new>
 #include <utility>
 #include <intrin.h>
+#include "NiPoint3.h"
+#include "shared/NiQuaternion.h"
 
 // @f4 0x141613660
 namespace ns_BSTArray_ConstructItems_AnimBoundDataTemp {
@@ -46,8 +48,6 @@ public:
 };
 
 template<class K, class V> struct BSTTuple;
-class NiPoint3;
-class NiQuaternion;
 
 namespace {
 typedef BSScrapArray<BSTTuple<float, NiPoint3> > Translations;

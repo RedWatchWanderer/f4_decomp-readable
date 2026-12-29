@@ -1,5 +1,8 @@
 #include "f4_common.h"
 #include <new>
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/BSTScatterTable.h"
+#include "shared/BSTFactoryManager.h"
 
 class BSFixedString {
 public:
@@ -16,19 +19,8 @@ public:
     static void RegisterSaveType(uint8_t saveType, const BSFixedString& name);
 };
 
-struct NoOpPreviousValueFunctor {
-    uint8_t dummy;
-};
 
-struct BSTScatterTable {
-    uint8_t pad[0x618];
-    void* entries;
-};
 
-struct BSTFactoryManager {
-    uint64_t pad;
-    BSTScatterTable table;
-};
 
 extern "C" {
 extern uint32_t S4_MovementPathManagerAgentLoadedAreaMonito;

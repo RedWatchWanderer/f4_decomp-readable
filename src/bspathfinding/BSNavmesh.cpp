@@ -36,6 +36,8 @@
 #include "shared/SearchValue.h"
 #include "shared/SlotBlock.h"
 #include "shared/Visitor.h"
+#include "NiPointer.h"
+#include "shared/ScatterTable.h"
 
 // @f4 0x1424ac700
 namespace ns_BSNavmeshWaypoint_Write {
@@ -644,7 +646,6 @@ public:
 };
 
 struct BSNavmeshVertex;
-struct BSNavmeshEdgeExtraInfo;
 struct BSNavmeshTriangleDoorPortal;
 struct BSNavmeshClosedDoorInfo;
 class BSNavmeshCoverEdge;
@@ -2665,8 +2666,6 @@ struct BSNavmeshTriangle {
 
 struct BSNavmeshVertex : NiPoint3 {};
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 
 class BSNavmesh : public BSIntrusiveRefCounted {
@@ -2699,12 +2698,6 @@ NiPoint3 BSNavmesh::GetNormal(uint16_t triangleIndex) const
 
 // @f4 0x1424b1e70
 namespace ns_BSNavmesh_GetCircumCenter {
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    float x, y, z;
-};
 
 struct BSNavmeshTriangle {
     uint16_t vertices[3];
@@ -3020,15 +3013,6 @@ void BSNavmesh_ComputeNavMeshZForLocation(void *object, void *location, float x,
 
 // @f4 0x1424b3510
 namespace ns_BSNavmesh_ComputeNavMeshZForLocation_FindTriangleForLocationFilter {
-// A point or direction in world space.
-struct NiPoint3 {
-    NiPoint3() {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 // One triangle of the mesh: the indices of its three corners.
 struct MeshTriangle {
@@ -4006,8 +3990,6 @@ unsigned __int64 BSNavmesh_GetTrianglesForGridCell(Object* apThis, unsigned int 
 
 // @f4 0x1424b6fe0
 namespace ns_BSNavmesh_GetTrianglesForGridCell_2 {
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 struct NavmeshGrid {
     unsigned int width;
@@ -4191,7 +4173,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
-struct BSTScatterTableDefaultKVStorage;
 template <class Key> struct BSTScatterTableDefaultHashPolicy {
     static unsigned int Hash(Key key) {
         unsigned int hash;
@@ -4199,7 +4180,6 @@ template <class Key> struct BSTScatterTableDefaultHashPolicy {
         return hash;
     }
 };
-template <class Entry> struct BSTScatterTableHeapAllocator;
 template <class Key, class Value, class Storage> struct BSTScatterTableEntry {
     Key key;
     Value value;
@@ -4428,10 +4408,6 @@ private:
     Entry* entries;
 };
 
-// src: PC_PDB_2019 0x1424b7a90
-class BSIntrusiveRefCounted {
-    uint32_t refCount;
-};
 
 // src: reasoned from the grid's bounding extents and triangle data
 struct BSNavmeshGrid {
@@ -7090,7 +7066,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
-struct BSTScatterTableDefaultKVStorage {};
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy {
@@ -7101,8 +7076,6 @@ struct BSTScatterTableDefaultHashPolicy {
     }
 };
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator {};
 
 template <class Key, class Value, class Storage>
 struct BSTScatterTableEntry {
@@ -7386,19 +7359,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // src: RTTI
 class BSNavmesh {
@@ -9972,7 +9932,6 @@ void HashTable::BSTScatterTableBase_dtor_ushort_BSNavmeshObstacleData()
 
 // @f4 0x1424be530
 namespace ns_BSTScatterTableBase_dtor_BSTArray_ushort {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -10820,13 +10779,6 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_ushort_NiPointer_
 
 class BSNavmeshObstacleData;
 
-// src: PC_PDB_2019 (NiPointer, reduced)
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSTScatterTableEntry<unsigned short, NiPointer<BSNavmeshObstacleData>>)
 struct NavmeshObstacleTableEntry
@@ -12811,10 +12763,6 @@ struct ScatterTableEntry {
     uint16_t id;
 };
 
-struct ScatterTable {
-    uint8_t unk_00[0x20];
-    void* entries;
-};
 
 struct ScatterTableKey {
     unsigned int hash;
@@ -12842,10 +12790,6 @@ struct ScatterTableEntry {
     uint16_t id;
 };
 
-struct ScatterTable {
-    uint8_t unk_00[0x20];
-    void* entries;
-};
 
 struct ScatterTableKey {
     unsigned int hash;
@@ -12931,14 +12875,6 @@ void** BSTObjectArena_Reserve_BSNavmeshObstacleData(SlotQueue* queue)
 
 // @f4 0x1424c1230
 namespace ns_BSTArray_int_BSScrapArrayAllocator_SetAllocSize {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -13281,13 +13217,6 @@ void IndexTable::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_ushort(cons
 namespace ns_BSTArray_int_BSScrapArrayAllocator_SetSize {
 class ScrapHeap;
 
-// BSScrapArrayAllocator: a BSTArray block taken from a scrap heap.
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* heap;
-    void* data;
-    uint32_t capacity;
-};
 // BSScrapArrayAllocator::Allocate  // src: modding community (Buffout 4 PDB)
 bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* allocator, uint32_t count, uint32_t itemSize);
 // BSScrapArrayAllocator::Reallocate  // src: modding community (Buffout 4 PDB)

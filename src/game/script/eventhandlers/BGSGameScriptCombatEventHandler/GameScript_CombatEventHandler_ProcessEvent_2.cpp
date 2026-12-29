@@ -4,6 +4,8 @@
 #include <new>
 #include <utility>
 #include <type_traits>
+#include "NiPointer.h"
+#include "shared/EffectSetting.h"
 
 // the per-thread memory context id
 extern __declspec(thread) uint32_t etMemContextS;
@@ -57,15 +59,6 @@ public:
     uint8_t cFormType;        // +0x1a
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 struct BGSRadiationDamageEvent;
 
@@ -89,9 +82,6 @@ public:
     uint8_t cFormType;        // +0x1a
 };
 
-class EffectSetting : public TESForm
-{
-};
 
 template <class T>
 class BSTEventSource;

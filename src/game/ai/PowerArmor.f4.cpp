@@ -29,6 +29,22 @@
 #include "shared/BSAutoLockWriteLockPolicy.h"
 #include "shared/BSTIteratorBase.h"
 #include "shared/NiTFlags.h"
+#include "shared/HandleManager.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/BSTArrayIterator.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BGSEquipIndex.h"
+#include "BSHandleRefObject.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "ActorState.h"
+#include "IPostAnimationChannelUpdateFunctor.h"
+#include "AIProcess.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1409cb1f0
 namespace ns_PowerArmor_OccupiedFurnitureIsPowerArmor {
@@ -83,7 +99,6 @@ class TBO_InstanceData;
 class TESObjectARMO;
 class TESNPC;
 class BGSOutfit;
-class NiAVObject;
 
 BGSKeyword* PowerArmor_GetFrameKeyword();
 
@@ -363,11 +378,9 @@ namespace ns_PowerArmor_ReEquipArmor {
 class Actor;
 class BGSEquipSlot;
 class BGSInventoryList;
-class BSExtraData;
 class TBO_InstanceData;
 class TESBoundObject;
 class TESContainer;
-class TESForm;
 class TESObjectARMO;
 class TESObjectREFR;
 struct INSTANCE_FILTER;
@@ -961,11 +974,6 @@ public:
     {}
 };
 
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;
-};
 
 class ActorValueOwner
 {
@@ -1025,12 +1033,6 @@ public:
     ActorValueInfo* pPowerArmorBattery;
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 
@@ -1076,7 +1078,6 @@ namespace PowerArmor
 namespace ns_PowerArmor_HandleItemTransfer {
 class BGSBipedObjectForm;
 class BGSKeyword;
-struct BSExtraData;
 class TBO_InstanceData;
 class TESContainer;
 class TESObjectREFR;
@@ -1173,17 +1174,6 @@ public:
     virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const;
 };
 
-// Only the members this function reads are placed.
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned char unk008[0xc];
-    unsigned int iFormID;        // 0x14
-    unsigned short usFlags;      // 0x18
-    unsigned char cFormType;     // 0x1a
-};
 
 class TESBoundObject : public TESForm
 {
@@ -1205,21 +1195,6 @@ public:
 BGSBipedObjectForm* BGSBipedObjectForm_GetFormAsBipedObject(TESForm* apForm);   // BGSBipedObjectForm::GetFormAsBipedObject
 BGSKeyword* PowerArmor_GetArmorKeyword();                           // PowerArmor::GetFrameKeyword
 
-template <class T>
-class BSTArrayIterator : public BSTIteratorBase
-{
-public:
-    explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    T& operator*() const { return *pEntry; }
-    BSTArrayIterator& operator++()
-    {
-        ++pEntry;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pEntry != arOther.pEntry; }
-
-    T* pEntry;
-};
 
 // Only the layout and the walk ends of the engine's array.
 template <class T>
@@ -1673,38 +1648,8 @@ class BSPointerHandle : public Handle {
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount() {
-        long lCount = _InterlockedDecrement(&m_uiRefCount);
-        if ((lCount & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
 
-    long m_uiRefCount;
-};
-
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = nullptr) : m_pObject(pObject) {}
-    ~NiPointer() {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -1715,9 +1660,6 @@ public:
     __declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& arsmartPointerOut);
 };
 
-enum ENUM_FORM_ID {
-    FORM_TYPE_ACHR = 0x41
-};
 
 class TESForm {
 public:
@@ -2229,7 +2171,6 @@ bool Actor::PowerArmor_QActorInPowerArmor()
 
 // @f4 0x1409cca10
 namespace ns_PowerArmor_GetExitLocation {
-class HandleManager;
 
 // src: PC_PDB_2019 (NiRefObject: the virtual functions and the reference count)
 class NiRefObject
@@ -2240,16 +2181,6 @@ public:
     long uiRefCount;
 };
 
-// src: RTTI (BSHandleRefObject; the low 10 bits of the count hold the references)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 // src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T>
@@ -2309,38 +2240,10 @@ class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*> pSinksA;
-    BSTArray<BSTEventSink<Event>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 
 class BSActiveGraphIfInactiveEvent;
@@ -2412,20 +2315,7 @@ inline NiPointer<TESObjectREFR> LookupRefByHandle(const BSPointerHandle<TESObjec
 }
 
 
-class ActorState
-{
-public:
-    virtual ~ActorState();
 
-    unsigned int uiFlags01;  // +08 guess
-    unsigned int uiFlags02;  // +0C guess
-};
-
-class IPostAnimationChannelUpdateFunctor
-{
-public:
-    virtual ~IPostAnimationChannelUpdateFunctor();
-};
 
 class BSMovementDataChangedEvent;
 class BSTransformDeltaEvent;
@@ -2437,7 +2327,6 @@ class MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedEvent; }
 class ActorCPMEvent;
 class BGSLocation;
-class AIProcess;
 class ActorMover;
 class BGSKeyword;
 class MovementControllerNPC;
@@ -2725,23 +2614,6 @@ public:
     Handle kHandle;
 };
 
-// NiRefObject's reference count with the handle index above its low ten bits: the object is deleted when they reach zero.
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer
@@ -2912,7 +2784,6 @@ void PowerArmor::FinalizePowerArmorExit(Actor& arWearer)
 namespace ns_PowerArmor_AddRemoveBatteryMod {
 class Actor;
 class TESAmmo;
-class TESForm;
 class TESBoundObject;
 class TESObjectARMO;
 class TBO_InstanceData;
@@ -3234,11 +3105,6 @@ public:
     ActorValueInfo* pPowerArmorBattery;
 };
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class ActorEquipManager {
 public:
@@ -3354,38 +3220,7 @@ inline unsigned int BSMAX(unsigned int iA, unsigned int iB)
 
 
 
-// src: PDB 1.10.155 (the read-lock policy: its two static members)
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
-// src: PDB 1.10.155 (class template BSTArrayConstIterator: the member, the constructor the array uses, the destructor,
-// the comparison, the dereference and the increment)
-template <class T>
-class BSTArrayConstIterator
-{
-    template <class TElement, class TArrayAllocator>
-    friend class BSTArray;
-
-public:
-    ~BSTArrayConstIterator() {}
-
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-protected:
-    BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
-
-    const T* pCurrent;
-};
 
 // src: PDB 1.10.155 (class template BSTArray over the kit's allocator and base: the const begin and end, the member
 // template ForEach)
@@ -3758,14 +3593,6 @@ public:
       DeleteThis();
   }
 };
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *sourceFiles;
-  unsigned flags;
-  unsigned formID;
-  char formState[8];
-};
 class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -3774,7 +3601,6 @@ public:
   char pad58[0x100 - 0x58];
   ExtraDataList *spExtraList; // 0x100
 };
-class AIProcess;
 class Actor : public TESObjectREFR {
 public:
   char pad108[0x300 - 0x108];
@@ -3815,12 +3641,7 @@ template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned value;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle(const BSPointerHandle &h) { this->value = h.value; }
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &handle,
@@ -3842,10 +3663,6 @@ public:
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefManager;
 extern const RefHandle BSUntypedPointerHandle_21_5_hNull;
 
-class BSReadWriteLock {
-public:
-  unsigned state[2];
-};
 class BaseExtraList {
 public:
   void *entries[3];
@@ -4365,12 +4182,6 @@ public:
     unsigned char cFormType;          // +1A
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 template <class Event>
 class BSTEventSource
@@ -4964,8 +4775,6 @@ namespace ns_PowerArmor_lambda_6da538b7_operator_call {
 class TESBoundObject : public TESForm {};      // first base of TESObjectARMO
 class TESObjectARMO : public TESBoundObject {};
 class BGSEquipSlot;
-class NiPoint3;
-class TESObjectREFR;
 class Actor;
 
 class TBO_InstanceData {
@@ -5135,7 +4944,6 @@ class TESObjectARMO : public TESBoundObject {};
 class TESObjectREFR;
 class Actor;
 class TESContainer;
-class AIProcess;
 class PlayerCharacter {
 public:
   struct ScopedInventoryChangeMessageContext {
@@ -5775,7 +5583,6 @@ public:
 };
 
 
-class HandleManager;
 
 // One slot of the handle manager's table: the handle's age and in-use bits, and the object it stands for.
 struct HandleEntry
@@ -5814,12 +5621,6 @@ public:
         }
         return arSmartPointer != 0;
     }
-};
-// src: PC_PDB_2019 (BSTSingletonImplicit)
-template <class T> class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
 };
 const void* PowerArmor_GetPreventArmorDamageKeyword();                // the keyword that keeps power armor from taking damage
 void* ExtraDataList_GetPowerArmorRace(const void* apExtra);   // ExtraDataList::GetPowerArmorRace
@@ -5982,21 +5783,6 @@ enum ForEachResult
 };
 }
 
-template <class T>
-class BSTArrayIterator : public BSTIteratorBase
-{
-public:
-    explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    T& operator*() const { return *pEntry; }
-    BSTArrayIterator& operator++()
-    {
-        ++pEntry;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pEntry != arOther.pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -6038,74 +5824,7 @@ public:
     explicit BSScrapArray(uint32_t auiReserve) : BSTArray<T, BSScrapArrayAllocator>(auiReserve) {}
 };
 
-// Only the virtual this function calls is named: slots 2-44 are placeholders.
-class NiAVObject : public NiRefObject
-{
-public:
-    virtual void unresolved_vfunc_2();
-    virtual void unresolved_vfunc_3();
-    virtual void unresolved_vfunc_4();
-    virtual void unresolved_vfunc_5();
-    virtual void unresolved_vfunc_6();
-    virtual void unresolved_vfunc_7();
-    virtual void unresolved_vfunc_8();
-    virtual void unresolved_vfunc_9();
-    virtual void unresolved_vfunc_10();
-    virtual void unresolved_vfunc_11();
-    virtual void unresolved_vfunc_12();
-    virtual void unresolved_vfunc_13();
-    virtual void unresolved_vfunc_14();
-    virtual void unresolved_vfunc_15();
-    virtual void unresolved_vfunc_16();
-    virtual void unresolved_vfunc_17();
-    virtual void unresolved_vfunc_18();
-    virtual void unresolved_vfunc_19();
-    virtual void unresolved_vfunc_20();
-    virtual void unresolved_vfunc_21();
-    virtual void unresolved_vfunc_22();
-    virtual void unresolved_vfunc_23();
-    virtual void unresolved_vfunc_24();
-    virtual void unresolved_vfunc_25();
-    virtual void unresolved_vfunc_26();
-    virtual void unresolved_vfunc_27();
-    virtual void unresolved_vfunc_28();
-    virtual void unresolved_vfunc_29();
-    virtual void unresolved_vfunc_30();
-    virtual void unresolved_vfunc_31();
-    virtual void unresolved_vfunc_32();
-    virtual void unresolved_vfunc_33();
-    virtual void unresolved_vfunc_34();
-    virtual void unresolved_vfunc_35();
-    virtual void unresolved_vfunc_36();
-    virtual void unresolved_vfunc_37();
-    virtual void unresolved_vfunc_38();
-    virtual void unresolved_vfunc_39();
-    virtual void unresolved_vfunc_40();
-    virtual void unresolved_vfunc_41();
-    virtual void unresolved_vfunc_42();
-    virtual void unresolved_vfunc_43();
-    virtual void unresolved_vfunc_44();
-    virtual void SetAppCulled(bool abAppCulled);   // slot 45 (+0x168), src: modding community
-};
 
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 namespace BGSMod
 {
@@ -6190,7 +5909,6 @@ BSContainer::ForEachResult RemoveModGeometryFunctor::operator()(const BGSMod::At
 
 // @f4 0x1409d5000
 namespace ns_PowerArmor_lambda_9e61a92d_operator_call {
-class BSExtraData;
 class TBO_InstanceData;
 class BGSMod;
 
@@ -6329,11 +6047,6 @@ class Mod;
 }
 
 
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
 class BSExtraData {
 public:
@@ -6478,19 +6191,6 @@ namespace BSContainer
 	}
 }
 
-template <class T>
-class BSTArrayIterator
-{
-public:
-	BSTArrayIterator(T* apItem) : pItem(apItem) {}
-	BSTArrayIterator(const BSTArrayIterator& arOther) : pItem(arOther.pItem) {}
-	~BSTArrayIterator() {}
-	bool operator!=(const BSTArrayIterator& arOther) const { return pItem != arOther.pItem; }
-	T& operator*() const { return *pItem; }
-	BSTArrayIterator& operator++() { ++pItem; return *this; }
-
-	T* pItem;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -6501,14 +6201,6 @@ public:
 	iterator end() { return iterator(!size ? 0 : (T*)this->data + size); }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer(T* pObject = 0) : m_pObject(pObject) { if (m_pObject) m_pObject->IncRefCount(); }
-	~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-	T* m_pObject;
-};
 
 class NiAVObject : public NiRefObject
 {
@@ -7355,54 +7047,8 @@ class EnchantmentItem;
 class BGSMaterialSwap;
 class BGSKeywordForm;
 class BGSBlockBashData;
-class TESForm;
 
-// src: PDB 1.10.155 (class template BSTArrayConstIterator: the member, the constructor the array uses, the destructor,
-// the comparison, the dereference and the increment)
-template <class T>
-class BSTArrayConstIterator
-{
-    template <class TElement, class TArrayAllocator>
-    friend class BSTArray;
 
-public:
-    ~BSTArrayConstIterator() {}
-
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-protected:
-    BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
-
-    const T* pCurrent;
-};
-
-// src: PDB 1.10.155 (class template BSTArrayIterator: the base, the constructor the array uses, the destructor, the
-// dereference and the increment)
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-    template <class TElement, class TArrayAllocator>
-    friend class BSTArray;
-
-public:
-    ~BSTArrayIterator() {}
-
-    T& operator*() const { return *const_cast<T*>(this->pCurrent); }
-    BSTArrayIterator& operator++()
-    {
-        ++this->pCurrent;
-        return *this;
-    }
-
-protected:
-    BSTArrayIterator(T* apItem) : BSTArrayConstIterator<T>(apItem) {}
-};
 
 // src: PDB 1.10.155 (class template BSTArray over the kit's allocator and base: begin and end, const and not)
 template <class T, class TAllocator>

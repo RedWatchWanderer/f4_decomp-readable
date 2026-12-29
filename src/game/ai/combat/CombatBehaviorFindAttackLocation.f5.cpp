@@ -20,6 +20,8 @@
 #include <math.h>
 #include "BSPointerHandle.h"
 #include "BSPathingLocation.h"
+#include "BSHandleRefObject.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x141108670
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -52,13 +54,6 @@ public:
   T *operator->() const { return m_pObject; }
 };
 
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() {
-    if (!(_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   TESForm *GetSpace() const;
@@ -900,8 +895,6 @@ struct BSTScatterTableDefaultHashPolicy {
     }
 };
 
-template<class Entry>
-struct BSTScatterTableHeapAllocator;
 
 template<class Key, class Value, template<class, class> class Storage, class Hash, class Allocator, unsigned MinimumSize>
 struct BSTScatterTableTraits {

@@ -9,6 +9,11 @@
 #include <type_traits>
 #include <xmmintrin.h>
 #include "shared/Part.h"
+#include "BSTArray_inst.h"
+#include "BSTEventSource.h"
+#include "shared/BSInputEventUser.h"
+#include "NiPointer.h"
+#include "ENUM_FORM_ID.h"
 
 // @f4 0x140a91080
 namespace ns_HUDQuickContainerDataModel_ShouldHandleEvent {
@@ -62,8 +67,6 @@ class BSTSmallArrayHeapAllocator {
     };
 };
 
-template <class T, class Allocator>
-class BSTArray : private Allocator, public BSTArrayBase {};
 
 class InventoryItemDisplayData;
 
@@ -126,8 +129,6 @@ enum BSEventNotifyControl {
     BSEventNotify_Stop = 1
 };
 
-template <class T>
-class BSTEventSource;
 
 // Event sink interface.  src: RTTI
 template <class T>
@@ -158,13 +159,6 @@ class TESContainerChangedEvent;
 class ClearQuickContainerEvent;
 class MenuModeChangeEvent;
 
-// The input event user base.  src: PC_PDB_2019 (BSInputEventUser)
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser();
-
-    bool bInputEventHandlingEnabled;
-};
 
 // A BSTArray<BSFixedString,BSTArrayHeapAllocator>.
 class Unknown_MenuArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -375,18 +369,6 @@ public:
     BSPointerHandle(const BSPointerHandle&);
 };
 
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer() {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-private:
-    T* object;
-};
 
 // src: reasoned from the deferred values passed to the visibility predicate
 template <class Value>
@@ -436,7 +418,6 @@ struct DataModelQuery {
 typedef DeferredValue<bool, PickedRefQuery> RefTest;
 typedef DeferredValue<bool, DataModelQuery> ModelTest;
 
-enum ENUM_FORM_ID : int;
 typedef DeferredValue<ENUM_FORM_ID, PickedRefQuery> PickedFormType;
 
 struct PowerArmorWorkbenchTest {
@@ -593,17 +574,6 @@ public:
     bool GetOwnedNoCrime() const;
 };
 
-class TESForm {
-public:
-    enum FormType : uint8_t { kActorReference = 0x41 };
-    virtual ~TESForm();
-
-    void* formData;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    FormType formType;
-};
 class TESBoundObject : public TESForm {};
 
 struct OBJ_REFR {

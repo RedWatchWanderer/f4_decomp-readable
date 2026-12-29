@@ -8,6 +8,9 @@
 #include "shared/CheckResult.h"
 #include "shared/MemberFnPtr.h"
 #include "shared/ThunkInfo.h"
+#include "shared/RefObj.h"
+#include "shared/RefObject.h"
+#include "shared/Resource.h"
 
 // @f4 0x14229b970
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_utils_ByteArray_1_ASString {
@@ -1394,7 +1397,6 @@ struct UnboxArgV2 : UnboxArgV1 {
     }
 };
 
-struct ThunkInfo {};
 struct ThunkFunc2 {
     static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
@@ -3041,10 +3043,6 @@ struct ASString {
     }
 };
 
-struct RefObj {
-    uint8_t unk00[0x20];
-    uint32_t refCount;
-};
 
 struct SPtr {
     RefObj* pObject;
@@ -3148,7 +3146,6 @@ struct UnboxArgV1 : UnboxBase {
     }
 };
 
-struct ThunkInfo {};
 
 struct ThunkFunc1 {
     static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
@@ -3636,10 +3633,6 @@ struct LocalVM {
     uint64_t f18[18];
     bool ExceptionThrown;
 };
-struct ThunkInfo {
-    uint64_t f0[2];
-    void* obj;
-};
 struct MemberFnPtr {
     void (*fn)(void*, Scaleform::GFx::AS3::Value&, const Scaleform::GFx::ASString&);
     int32_t adj;
@@ -3920,10 +3913,6 @@ struct LocalVM {
     VMInner* Inner;
     uint64_t f18[18];
     bool ExceptionThrown;
-};
-struct ThunkInfo {
-    uint64_t f0[2];
-    void* obj;
 };
 struct MemberFnPtr {
     void (*fn)(void*, Scaleform::GFx::AS3::Value&, const Scaleform::GFx::ASString&);
@@ -15688,9 +15677,7 @@ void ByteArray::writeBytes(Value const& result, ByteArray* bytes,
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_writeFile {
 struct Child;
 struct FindResult;
-struct RefObject;
 
-struct Resource;
 struct RefObj;
 struct TaggedObject;
 struct Provider;

@@ -19,6 +19,16 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "BSFixedString.h"
+#include "NiAVObject.h"
+#include "BSExtraData.h"
+#include "BSHandleRefObject.h"
+#include "BSTEventSink.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "BSTEventSource.h"
+#include "OBJ_REFR.h"
+#include "NiPointer.h"
+#include "BSTSingletonImplicit.h"
+#include "AIProcess.h"
 
 // @f4 0x1409e6e20
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -607,7 +617,6 @@ protected:
 	static void UpdateInitState(char* apMemory, unsigned int* apState);
 };
 
-class NiAVObject;
 
 class VatsEffectTarget
 {
@@ -679,8 +688,6 @@ namespace ns_BuildABot_BuildModTree {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class NiAVObject;
-class BSExtraData;
 class TESActorBase;
 
 class BSHandleRefObject
@@ -1102,23 +1109,11 @@ void BuildABot_UpdateActorModEffects(Actor& arRobot) {
 namespace ns_BuildABot_UpdateRobotAndModTreeSelection {
 class BGSInventoryList;
 class BGSObjectInstanceExtra;
-class BSExtraData;
 class TESBoundObject;
 class TESFile;
 class TESObjectCELL;
 struct LOADED_REF_DATA;
 
-// src: PC_PDB_2019, with layout inferred from the extra-data lookup.
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // src: PC_PDB_2019, with layout inferred from the extra-data lookup.
 class BaseExtraList
@@ -1155,61 +1150,15 @@ public:
     }
 };
 
-class BSHandleRefObject
-{
-protected:
-    virtual ~BSHandleRefObject();
-
-    uint32_t refCount;
-};
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 
-template <class Event>
-class BSTEventSink
-{
-protected:
-    virtual ~BSTEventSink();
-};
 
-class IAnimationGraphManagerHolder
-{
-protected:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
-// src: reasoned from the event source size and its listener lists.
-template <class Event>
-class BSTEventSource
-{
-    struct ListenerList : BSTArrayHeapAllocator, BSTArrayBase {};
 
-    ListenerList sinks;
-    ListenerList pendingRegisters;
-    ListenerList pendingUnregisters;
-    BSSpinLock lock;
-    bool notifying;
-};
-
-// src: modding community for the reference's base object, rotation, and position.
-struct OBJ_REFR
-{
-    struct Coordinates
-    {
-        float x;
-        float y;
-        float z;
-    };
-
-    TESBoundObject* objectReference;
-    Coordinates angle;
-    Coordinates location;
-    void* unresolvedReferenceData;
-    void* unresolvedReferenceState;
-};
 
 class TESObjectREFR :
     public TESForm,
@@ -1399,8 +1348,6 @@ void DetachMod3d(NiAVObject *ap3d,
 namespace ns_BuildABot_SwapMods {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class NiAVObject;
-class BSExtraData;
 class TESObjectCELL;
 struct LOADED_REF_DATA;
 class BGSInventoryList;
@@ -1462,7 +1409,6 @@ public:
     void AddMod(const BGSMod::Attachment::Mod& arMod, unsigned char aucAttachIndex, unsigned char aucRank, bool abRemoveRankZero);
 };
 
-class BSHandleRefObject : public NiRefObject {};
 
 struct OBJ_REFR {
     NiPoint3 Angle;
@@ -1739,7 +1685,6 @@ namespace ns_BuildABot_lambda_7de3b4a7_operator_call {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class NiAVObject;
 class BGSObjectInstanceExtra;
 namespace BGSMod { namespace Attachment { class Mod; } }
 
@@ -1774,12 +1719,6 @@ public:
     virtual NiAVObject* Get3D() const;   // slot 140 (+0x460)  src: PC_PDB_2019 0x140405e50
 };
 
-template <class T> class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class BGSObjectInstanceExtra
 {
@@ -1952,7 +1891,6 @@ int lambda_7de3b4a761200dacb87051375312a49a::operator()(const ModAndIndex& arMod
 
 // @f4 0x1409ecf00
 namespace ns_BuildABot_QueuePreviewMod {
-class BSExtraData;
 class BaseExtraList;
 class TBO_InstanceData;
 class ActorValueInfo;
@@ -2029,10 +1967,6 @@ class ActorValue {
 public:
   char pad[0xd8];
   ActorValueInfo *pCarryWeight;
-};
-template <class T> class BSTSingletonImplicit {
-public:
-  static T &QInstance();
 };
 
 extern float Actor_GetMaxCarryWeight(Actor *self);
@@ -2381,15 +2315,11 @@ void BuildABot::AttemptRemovedModsAttach(BGSObjectInstanceExtra* apObjectInstanc
 
 // @f4 0x1409ed760
 namespace ns_BuildABot_DoesEquipWeaponHaveOrderHint {
-struct AIProcess;
 struct EquippedItemArray;
 
 // Private stand-in until Actor lands in include/.
 struct ActorBase {
     uint64_t reserved[96];
-};
-struct Actor : ActorBase {
-    AIProcess* pCurrentProcess;
 };
 
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(AIProcess* process);
@@ -2423,8 +2353,6 @@ bool BuildABot::DoesEquipWeaponHaveOrderHint(const Actor& arRobot)
 
 // @f4 0x1409edb70
 namespace ns_BuildABot_lambda_5340594c_operator_call {
-class TESForm;
-class Actor;
 class TBO_InstanceData;
 struct InstanceDispatch {
     void* (*destroy)(TBO_InstanceData*, unsigned int flags);

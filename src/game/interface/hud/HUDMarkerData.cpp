@@ -1030,10 +1030,6 @@ void* nsHUDMarkerData_QCSTownRuinsMarker()
 
 // @f4 0x140a39ce0
 namespace ns_nsHUDMarkerData_QCSUrbanRuinsMarker {
-struct FixedString
-{
-    const char* text;
-};
 
 extern FixedString UrbanRuinsMarkerStr;
 extern uint32_t S29_HUDMarkerData;

@@ -11,6 +11,8 @@
 #include "hkPlanarPrelude.h"
 #include <stdlib.h>
 #include "MemoryManager.h"
+#include "Setting.h"
+#include "shared/HandleEntry.h"
 
 // @f4 0x14042fcd0
 namespace ns_hkVector4fComparison_setAnd {
@@ -218,15 +220,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TESObjectREF
 
 // @f4 0x1429ccee0
 namespace ns_init_TESObjectREFR_bPrimitivesOn {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -692,7 +686,6 @@ float init_bhkConvert_fBS2HkScaleSC_TESObjectREFR()
 
 // @f4 0x1429cd720
 namespace ns_init_fDefaultWaterfallCurrentVelocity {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -792,15 +785,7 @@ void RegisterReferenceFormFactory()
 
 // @f4 0x1429cdf40
 namespace ns_init_uiDefaultReferenceSoundFadeTimeMS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -824,15 +809,7 @@ void InitINISetting_uiDefaultReferenceSoundFadeTimeMS_Audio()
 
 // @f4 0x1429cdfa0
 namespace ns_init_uiParentedMarkerSoundFadeTimeMS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -890,11 +867,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESObjectREFR()
 
 // @f4 0x142b698d0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR {
-// A handle-table slot: the object it points at; slots are 16 bytes apart.
-struct HandleEntry {
-    void* object;
-    uint64_t pad08;
-};
 
 // A reference-counted object with a virtual "delete this" at vtable slot 1.
 struct RefObject {

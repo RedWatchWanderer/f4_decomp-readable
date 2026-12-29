@@ -899,7 +899,6 @@ struct hknpShapeType
     };
 };
 struct hknpShapeSignals;
-class hkAabb;
 
 // src: dl hknpCollisionTypes.h (PC_PDB_2019 hknpShape, havok/source/physics/physics/collide/shape/hknpshape.h:45); virtual table prefix up to convertVertexIdsToVertices
 class hknpShape : public hkReferencedObject

@@ -11,6 +11,7 @@
 #include <stdlib.h>
 #include "NiPoint3.h"
 #include "shared/HandleOwner.h"
+#include "NiBound.h"
 
 // @f4 0x14287daf0
 namespace ns_BSBatchRenderer_ctor {
@@ -742,13 +743,6 @@ void BSBatchRenderer::RenderBatches(int aiShader, bool abAlphaPass, unsigned int
 
 // @f4 0x14287f770
 namespace ns_BSBatchRenderer_RenderPassImmediately {
-class BSReadWriteLock
-{
-public:
-    unsigned char pad00[0x08];
-    void LockForRead();
-    void UnlockRead();
-};
 
 class BSAutoReadLock
 {
@@ -2179,12 +2173,6 @@ void BSBatchRenderer_SortAlphaPasses(Obj* self) { PersistentPassList_AlphaSort(&
 namespace ns_BSBatchRenderer_GetNextAlphaDepth {
 // src: PC_PDB_2019 0x1428813f0
 
-// The world bound of a geometry: its center and its radius.  src: PC_PDB_2019 layout (BSGeometry + 0xb0)
-class NiBound {
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 class BSGeometry {
 public:

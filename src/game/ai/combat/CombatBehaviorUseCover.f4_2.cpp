@@ -10,6 +10,17 @@
 #include "AITimeStamp.h"
 #include "shared/CombatBehaviorContext.h"
 #include "shared/CombatEventT.h"
+#include "shared/HandleManager.h"
+#include "BSHandleRefObject.h"
+#include "TESFileContainer.h"
+#include "TESForm.h"
+#include "TESObjectREFR.h"
+#include "Actor.h"
+#include "NiPointer.h"
+#include "shared/CombatBehaviorStack.h"
+#include "shared/CombatMember.h"
+#include "shared/CombatTarget.h"
+#include "shared/CombatState.h"
 
 // @f4 0x1411bb010
 namespace ns_CombatBehaviorContextCover_CalcCoverFlankChance {
@@ -121,7 +132,6 @@ struct BSHandleEntry
 
 extern BSHandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -231,10 +241,6 @@ struct CachedActorPointer
 };
 
 
-struct AITimeStamp
-{
-    float fTimeStamp;
-};
 
 class CombatBehaviorContextCover : public CombatBehaviorContext<CombatBehaviorContextCover>
 {
@@ -285,72 +291,14 @@ float CombatBehaviorContextCover::CalcCoverFlankChance() const
 
 // @f4 0x1411bb1b0
 namespace ns_CombatBehaviorContextCover_CalcCoverPairedRushChance {
-class HandleManager;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 // Only the members this function needs.
 class TESFile;
-struct TESFileContainer { TESFile** pFiles; };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
 
-    TESFileContainer SourceFiles;               // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short usInGameFormFlags; // +18
-    unsigned char cFormType;          // +1A
-};
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
-class Actor : public TESObjectREFR
-{
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        T* pObject = m_pObject;
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* const& apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-};
 
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle
@@ -485,13 +433,6 @@ class CombatBehaviorTreeNode;
 class CombatController;
 class CombatBehaviorThread;
 
-// Only the members this function needs.
-class CombatBehaviorStack
-{
-public:
-    char* pBuffer;          // guess
-    uint64_t uiUnknown08;   // meaning unknown
-};
 
 class CombatBehaviorThread
 {
@@ -535,8 +476,6 @@ public:
     CombatController* pCombatController;
 };
 
-class CombatMember;
-class CombatTarget;
 
 class CombatGroup
 {
@@ -668,31 +607,11 @@ float CombatBehaviorContextCover::CalcCoverPairedRushChance() const
 
 // @f4 0x1411bb320
 namespace ns_CombatBehaviorContextCover_CalcBlindFireChance {
-class HandleManager;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    unsigned int m_uiRefCount;  // +08
-};
-
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 // Only the members this function needs.
 class TESFile;
-struct TESFileContainer { TESFile** pFiles; };
 
 class TESForm
 {
@@ -717,35 +636,6 @@ class Actor : public TESObjectREFR
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        T* pObject = m_pObject;
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* const& apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-};
 
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle
@@ -880,13 +770,6 @@ class CombatBehaviorTreeNode;
 class CombatController;
 class CombatBehaviorThread;
 
-// Only the members this function needs.
-class CombatBehaviorStack
-{
-public:
-    char* pBuffer;          // guess
-    uint64_t uiUnknown08;   // meaning unknown
-};
 
 class CombatBehaviorThread
 {
@@ -930,8 +813,6 @@ public:
     CombatController* pCombatController;
 };
 
-class CombatMember;
-class CombatTarget;
 
 class CombatGroup
 {
@@ -1099,55 +980,12 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    long m_uiRefCount;
-};
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = nullptr) : m_pObject(pObject) {}
-    ~NiPointer() {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
 
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    void* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-};
-
-class Actor : public TESObjectREFR {
-};
-
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -1188,7 +1026,6 @@ public:
     BSPointerHandle<T> hHandle;
 };
 
-class CombatState;
 
 class CombatController {
 public:
@@ -1374,7 +1211,6 @@ float CombatBehaviorContextCover::CalcCoverWaitTime() const
 
 // @f4 0x1411bb680
 namespace ns_CombatBehaviorContextCover_CanBlindFire {
-class HandleManager;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -1417,19 +1253,6 @@ public:
     long m_uiRefCount;                  // 08
 };
 
-// src: PC_PDB_2019 (TESForm; 0x20 bytes)
-// src: modding-community layout (the members)
-class TESForm
-{
-public:
-    virtual ~TESForm();                 // 00
-
-    void* sourceFiles;                  // 08  container of the files that define or change the form
-    uint32_t formFlags;                 // 10
-    uint32_t formID;                    // 14
-    uint16_t inGameFormFlags;           // 18
-    uint8_t formType;                   // 1a
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20; 0x110 bytes)
 // src: reasoned layout (the members from 30 are not used here)
@@ -1542,36 +1365,6 @@ public:
     AIProcess* pCurrentProcess;         // 300
 };
 
-// src: PC_PDB_2019 (NiPointer<T>)
-// Q14: this stand-in has no destructor; the looked-up reference is dropped by BSScopedHandleRef below.
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: reasoned name (owns one reference to an object looked up by handle and drops it when it goes out of scope)
 template <class T>
@@ -1843,12 +1636,6 @@ public:
 class CombatSuppressiveFireBehavior;
 
 
-// src: PC_PDB_2019 (AITimeStamp; 4 bytes)
-class AITimeStamp
-{
-public:
-    float fTime;                // 00
-};
 
 // src: reasoned name (what the equipped-weapon visitor in CanBlindFire captures: its result)
 struct CanBlindFireCaptures
@@ -1923,63 +1710,12 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount() {
-        long lCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lCount == 0) {
-            DeleteThis();
-        }
-    }
 
-    long m_uiRefCount;
-};
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        long lCount = _InterlockedDecrement(&m_uiRefCount);
-        if ((lCount & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = nullptr) : m_pObject(pObject) {}
-    ~NiPointer() {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
 
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    void* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-};
-
-class Actor : public TESObjectREFR {
-};
-
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -2227,10 +1963,6 @@ extern NiPoint3 NiPoint3_ZERO;
 class CombatCoverLocation;
 
 
-class AITimeStamp {
-public:
-    float fTime;
-};
 
 class CombatBehaviorContextCover : public CombatBehaviorContext<CombatBehaviorContextCover> {
 public:

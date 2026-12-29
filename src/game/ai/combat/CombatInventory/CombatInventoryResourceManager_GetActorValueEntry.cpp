@@ -4,6 +4,7 @@
 #include "BSScrapArray.h"
 #include <intrin.h>
 #include <cstddef>
+#include "BSTSingletonImplicit.h"
 
 class BGSEquipSlot;
 class CombatController;
@@ -28,12 +29,6 @@ public:
     const ActorValueInfo* pActionPoints;   // 0x200
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 class Actor : public TESForm
 {

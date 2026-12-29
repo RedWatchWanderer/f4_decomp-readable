@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSScrapArray.h"
 
 // TESObjectREFR::InitFromLeveledItemBase: resolves a reference placed from a leveled item into one concrete item.
 
@@ -241,15 +242,6 @@ public:
 
 class ScrapHeap;
 
-class BSScrapArrayAllocator
-{
-public:
-    void Deallocate();
-
-    ScrapHeap* heap;
-    void* data;
-    uint32_t capacity;
-};
 
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_dtor(BSTArrayBase* base);

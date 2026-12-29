@@ -36,6 +36,28 @@
 #include "shared/SortedRange.h"
 #include "shared/TESEnchantableForm.h"
 #include "shared/TableEntry.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "TESObjectREFR.h"
+#include "BSPointerHandle.h"
+#include "shared/Output.h"
+#include "BSTArray_inst.h"
+#include "ENUM_FORM_ID.h"
+#include "BSReadWriteLock.h"
+#include "TESFileContainer.h"
+#include "ActorValue.h"
+#include "shared/EffectSetting.h"
+#include "shared/EffectItemData.h"
+#include "shared/TESCondition.h"
+#include "BSTEventSource.h"
+#include "shared/PipboyPrimitiveValue.h"
+#include "shared/BGSLocalizedString.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/NoOpFunctor.h"
+#include "shared/PipboyDataGroup.h"
+#include "BSTEventSink.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/DynamicMemoryManagementPol.h"
 
 // @f4 0x140c0a670
 namespace ns_PipboyInventoryData_lambda_3917b636_operator_call {
@@ -427,14 +449,6 @@ void PipboyInventoryUtils_IsVaultSuit()
 
 // @f4 0x140c0abb0
 namespace ns_PipboyInventoryUtils_GetPlayerUnderwearType {
-// A lock that many readers or one writer can hold.  src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    void LockForRead() throw();
-    void UnlockRead() throw();
-
-    uint32_t unk00;
-    uint32_t unk04;
-};
 
 // Holds a lock for reading for as long as it lives.
 struct BSAutoReadLock {
@@ -571,7 +585,6 @@ enum ENUM_FORM_ID : uint8_t {
 
 
 class TESFileArray;
-struct TESFileContainer { const TESFileArray* files; };
 class TESObjectMISC;
 
 class TESForm : public BaseFormComponent {
@@ -1132,18 +1145,8 @@ void Data::PipboyInventoryData_RepopulateItemCards(bool flag)
 // @f4 0x140c0ce10
 namespace ns_PipboyInventoryData_GetAbbrev {
 struct ActorValueInfo;
-struct ActorValue;
-struct EffectSetting;
 
-struct EffectItemData
-{
-    uint8_t data[0x10];
-};
 
-struct TESCondition
-{
-    uint8_t data[8];
-};
 
 struct EffectItem
 {
@@ -1585,11 +1588,6 @@ namespace BGSInventoryItemEvent {
     };
 }
 
-template <class T>
-class BSTEventSource {
-public:
-    uint64_t unk00;
-};
 
 template <class T>
 class BSTEventSink {
@@ -1750,11 +1748,6 @@ public:
     uint8_t unk00[0x10];
 };
 
-template <class T>
-class PipboyPrimitiveValue {
-public:
-    T value;
-};
 
 class PipboyArray {
 public:
@@ -2865,7 +2858,6 @@ struct TESBoundObject {
   char formHeader[0x1a];
   unsigned char formType;
 };
-struct BGSLocalizedString { const char* data; };
 struct TESAmmo : TESBoundObject {
   char formData[0x178 - sizeof(TESBoundObject)];
   BGSLocalizedString shortDesc;
@@ -2984,7 +2976,6 @@ void PipboyInventoryData::RepopulateItem(const BGSInventoryItem* apInventoryItem
 
 // @f4 0x140c10fa0
 namespace ns_PipboyInventoryData_QueueItemCardRepopulate {
-enum ENUM_FORM_ID : int;
 
 struct QueuedRepopulateCategorySet {
     uint8_t data[0x20];
@@ -2998,8 +2989,6 @@ public:
     QueuedRepopulateCategorySet queuedRepopulateCategories;
 };
 
-struct NoOpPreviousValueFunctor {
-};
 
 class PipboyInventoryData : public PipboyDataGroup {
 public:
@@ -3135,7 +3124,6 @@ enum ForEachResult { kContinue, kStop };  // src: reasoned names for traversal r
 }
 
 class PipboyObject;
-class PipboyValue;
 class BGSComponent;
 
 // src: PC_PDB_2019 array specialization
@@ -3190,16 +3178,6 @@ private:
     Entry* entries;
 };
 
-// src: RTTI class and base names
-class PipboyValue {
-public:
-    virtual ~PipboyValue();
-
-private:
-    PipboyValue* parent;
-    uint32_t id;
-    uint8_t dirtyFlags;
-};
 
 class PipboyArray : public PipboyValue {
 public:
@@ -3237,20 +3215,7 @@ private:
     PipboyArray*& sortedItems;
 };
 
-// src: PC_PDB_2019 base class names and offsets
-class PipboyDataGroup {
-public:
-    virtual ~PipboyDataGroup();
 
-private:
-    std::aligned_storage<0x90, 8>::type groupState;
-};
-
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorEquipManagerEvent { struct Event; }
@@ -3411,14 +3376,6 @@ public:
     Entry* entries;
 };
 
-class PipboyValue
-{
-public:
-    virtual ~PipboyValue();
-
-    uint64_t unk08;
-    uint64_t unk10;
-};
 
 class PipboyArray : public PipboyValue
 {
@@ -3548,7 +3505,6 @@ inline void FreeInventoryStorage(void* storage)
     MemoryManager::GetSingleton().Deallocate(storage, false);
 }
 
-struct BSTScatterTableDefaultKVStorage;
 
 template <class Key, class Value, class Storage>
 struct BSTScatterTableEntry {
@@ -3560,8 +3516,6 @@ struct BSTScatterTableEntry {
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy;
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator;
 
 template <class Key, class Value, class Storage, class Hash, class Allocator, unsigned int>
 struct BSTScatterTableTraits;
@@ -3938,7 +3892,6 @@ void PipboyInventoryData::ClearAllItems()
 // @f4 0x140c11f00
 namespace ns_PipboyInventoryData_lambda_e99e71c7_operator_call {
 // src: PDB 1.10.155
-struct TESForm;
 
 // src: PDB 1.10.155 (TESForm_vtbl, slot 71)
 struct TESFormVtbl
@@ -3947,21 +3900,6 @@ struct TESFormVtbl
     unsigned int (*GetFilledSlots)(TESForm* form);
 };
 
-// src: PDB 1.10.155 (from the PDB class layout)
-struct TESForm
-{
-    TESFormVtbl* pVtbl;                 // 0x00
-    unsigned __int64 unk08;             // 0x08
-    unsigned int iFormFlags;            // 0x10
-    unsigned int iFormID;               // 0x14
-    unsigned __int16 sInGameFormFlags;  // 0x18
-    unsigned __int8 cFormType;          // 0x1a
-
-    unsigned int GetFilledSlots()
-    {
-        return pVtbl->GetFilledSlots(this);
-    }
-};
 
 // src: PDB 1.10.155
 struct BGSInventoryItem
@@ -4615,12 +4553,6 @@ uint64_t Context::PipboyInventoryData_lambda_4ce1469b_operator_call(uint8_t *a2,
 
 // @f4 0x140c13b70
 namespace ns_PipboyInventoryData_lambda_5333a19a_operator_call {
-// ---------------------------------------------------------------------------
-// Types (PDB 1.10.155)
-// ---------------------------------------------------------------------------
-struct DynamicMemoryManagementPol
-{
-};
 
 struct __declspec(align(8)) BSFixedStringCS  // src: PDB 1.10.155
 {
@@ -4645,25 +4577,13 @@ struct __declspec(align(8)) BSStringT : DynamicMemoryManagementPol  // src: PDB 
 
 struct TESConditionItem;  // src: PDB 1.10.155
 
-struct TESCondition  // src: PDB 1.10.155
-{
-	TESConditionItem* pHead;
-};
 
-struct EffectItemData  // src: PDB 1.10.155
-{
-	float fMagnitude;
-	int iArea;
-	int iDuration;
-};
 
 struct ActorValueInfo;       // src: PDB 1.10.155
 struct MagicItem;            // src: PDB 1.10.155
-struct PipboyValue;          // src: PDB 1.10.155
 struct PipboyObject;         // src: PDB 1.10.155
 struct PipboyArray;          // src: PDB 1.10.155
 struct PipboyInventoryData;  // src: PDB 1.10.155
-struct TESObjectREFR;        // src: PDB 1.10.155
 
 struct EffectSettingData  // src: PDB 1.10.155
 {
@@ -5939,8 +5859,6 @@ namespace ns_PipboyObject_CreateMember_float_PipboyInventoryData {
 // vtable, an id taken from a process-wide counter, a type word and the object the value belongs
 // to; this function writes the number itself and the finished object's own vtable, so the object
 // only answers as its complete class once both have run.
-class PipboyDataGroup;      // holds the values; this function only ever passes the pointer on
-class BSFixedString;        // an interned name; the registering call reads its text pointer
 
 struct PipboyValue
 {
@@ -6571,16 +6489,6 @@ struct InventoryItemClosure
     PipboyInventoryData* pThis;
 };
 
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    BSTArrayConstIterator& operator++() { ++pCurrent; return *this; }
-    const T& operator*() const { return *pCurrent; }
-    const T* pCurrent;
-};
 
 template <class T, class A>
 class BSTArray : public A, public BSTArrayBase
@@ -7101,12 +7009,7 @@ uint32_t TESContainer_ForEachContainerObject_lambda_02fc1470(RecordList* list, H
 // @f4 0x140c164b0
 namespace ns_TESContainer_ForEachContainerObject_lambda_3689ff35 {
 namespace BSContainer { enum ForEachResult {kStop,kContinue}; }
-class TESObjectREFR;
 template<unsigned int Bits,unsigned int Flags>class BSUntypedPointerHandle {public:unsigned int value;};
-template<class T,class Handle>class BSPointerHandle:public Handle {
-public:BSPointerHandle(){}BSPointerHandle(const BSPointerHandle& other){value=other.value;}
- BSPointerHandle& operator=(const BSPointerHandle& other){value=other.value;return *this;}
-};
 class ExtraDataList {
 public:
  void GetUniqueID(unsigned short&,unsigned int&)const;
@@ -7114,9 +7017,6 @@ public:
 };
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Manager=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;T* operator->()const{return pPtr;} T* get()const{return pPtr;}};
-class TESForm:public BaseFormComponent {
-public:void* SourceFiles;unsigned int iFormFlags,iFormID;unsigned short sInGameFormFlags;unsigned char cFormType;
-};
 class TESBoundObject:public TESForm {};
 class BGSTerminal:public TESBoundObject {};
 class BGSInventoryItem {
@@ -7199,7 +7099,6 @@ struct Node {
 };
 
 struct Owner {};
-struct Output {};
 
 Node* ExtraDataList_GetInstanceData(Owner* owner);
 void* ExtraDataList_GetEnchantment(Owner* owner);
@@ -7243,7 +7142,6 @@ struct Node {
 };
 
 struct Owner {};
-struct Output {};
 
 Node* ExtraDataList_GetInstanceData(Owner* owner);
 void* ExtraDataList_GetEnchantment(Owner* owner);
@@ -7383,24 +7281,7 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
 
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
-
-// Form types.  src: modding community (CommonLibF4, name)
-enum ENUM_FORM_ID {
-    kNONE = 0
-};
 
 // src: RTTI
 class PipboyInventoryData {
@@ -7708,22 +7589,8 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A form.  src: RTTI
-class TESForm;
 
 // A base object that can be placed in the world.  src: RTTI
 class TESBoundObject;
@@ -7931,22 +7798,8 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A form.  src: RTTI
-class TESForm;
 
 // A base object that can be placed in the world.  src: RTTI
 class TESBoundObject;
@@ -9571,7 +9424,6 @@ void* DeletePipboyPrimitiveValueUnsignedInt(void* object, uint32_t flags) {
 
 // @f4 0x140c19320
 namespace ns_PipboyPrimitiveValue_float_scalar_deleting_dtor {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -12256,10 +12108,6 @@ void PipboyPrimitiveValue_BSFixedStringCS_SerialiseString_BSBinarySerializer(Obj
 
 // @f4 0x140c1c0a0
 namespace ns_PipboyPrimitiveValue_BSFixedStringCS_SerialiseString_Json {
-struct FixedString
-{
-    const char* entry;
-};
 
 struct NamedResource
 {
@@ -12560,12 +12408,6 @@ void PipboyPrimitiveValue_bool_SerializeChanges(char* arg0, char* arg1)
 
 // @f4 0x140c1c420
 namespace ns_BSTScatterTableKernel_SetAt_int_PipboyInventoryData_ItemEntry_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -12808,7 +12650,6 @@ extern "C" void BSCRC32_GenerateCRC_2(uint32_t& crc, uint32_t key, uint32_t seed
 extern "C" int BSTScatterTableKernel_SetAtIfNotPresent_ENUM_FORM_ID(void* self, void* table, uint32_t crc, const uint32_t& key, const uint32_t& value, void* functor);
 extern "C" void BSTScatterTableBase_Rehash_ENUM_FORM_ID_BSTSetKeyValuePolicy(void* self);
 
-struct NoOpFunctor { };
 struct Table { uint8_t pad[0x20]; void* entries; };
 
 bool BSTScatterTableBase_SetAtIfNotPresentImpl_ENUM_FORM_ID(Table* self, const uint32_t& key, const uint32_t& value)

@@ -5,6 +5,10 @@
 #include "BSFixedString.h"
 #include <new>
 #include <windows.h>
+#include "MemoryManager.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x141b4a560
 namespace ns_BSSystemFileStreamer_Streamer_dtor {
@@ -109,11 +113,6 @@ __declspec(dllimport) void *__stdcall VirtualAlloc(void *, size_t, unsigned long
 __declspec(dllimport) int __stdcall VirtualFree(void *, size_t, unsigned long);
 }
 
-class MemoryManager {
-public:
-  void *Allocate(size_t size, unsigned alignment, bool alignmentRequired);
-  void Deallocate(void *memory, bool alignmentRequired);
-};
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *, int *);
@@ -429,16 +428,11 @@ private:
     BSCriticalSection* pSection;
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy {};
 
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry {};
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator {};
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, int MIN_SIZE>
 struct BSTScatterTableTraits {};

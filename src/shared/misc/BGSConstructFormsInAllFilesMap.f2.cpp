@@ -1,11 +1,12 @@
 // Functions of shared/misc/BGSConstructFormsInAllFilesMap in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MemoryManager.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140179590
 namespace ns_BGSConstructFormsInAllFilesMap_InitConstructedForm {
 class TESObjectREFR;
 class Actor;
-class MemoryManager;
 
 enum PROCESS_TYPE {};
 
@@ -209,7 +210,6 @@ public:
   BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
   unsigned iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 class AIProcess {

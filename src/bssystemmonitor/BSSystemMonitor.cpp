@@ -17,6 +17,7 @@
 #include "shared/ConstructedObject.h"
 #include "shared/HandleOwner.h"
 #include "shared/ManagedObject.h"
+#include "NiPointer.h"
 
 // @f4 0x142924b50
 namespace ns_IntersectScreenBounds {
@@ -919,11 +920,6 @@ public:
 
 class NiNode;
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 namespace BSModelDB {
 struct DBTraits {};

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <new>
 #include "Setting.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x142b3a100
 namespace ns_init_autoRegisterMovementTweenerArbiter {
@@ -20,9 +21,6 @@ public:
     static void RegisterSaveType(uint8_t saveType, const BSFixedString& name);
 };
 
-struct NoOpPreviousValueFunctor {
-    uint8_t dummy;
-};
 
 struct BSTScatterTable {
     uint8_t pad[0x318];

@@ -4,24 +4,11 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <algorithm>
+#include "havok_base.h"
 
 // @f4 0x1417c5260
 namespace ns_hkClassEnum_getNameOfValue {
-// Havok's yes/no answer: a class so that it is returned through a buffer.
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-class hkResult
-{
-public:
-    hkResult(hkResultEnum eResult) : m_enum(eResult) {}
-    hkResult(const hkResult& arOther) : m_enum(arOther.m_enum) {}
-
-    hkResultEnum m_enum;             // 0x00
-};
 
 // One named value of an enum class.
 struct Item
@@ -115,7 +102,6 @@ struct hkResult
     operator hkResultEnum() const { return m_enum; }
 };
 
-struct hkContainerHeapAllocator {};
 class hkMemoryAllocator {};
 
 class hkArrayUtil

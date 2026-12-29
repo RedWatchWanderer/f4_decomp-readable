@@ -8,6 +8,8 @@
 #include "hkPlanarPrelude.h"
 #include "hkbContext.h"
 #include "hkbGeneratorOutput.h"
+#include "shared/hkbVariableBindingSet.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
 
 class hkMonitorStream;
 extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
@@ -83,7 +85,6 @@ class hkbEventQueue;
 class hkaPose;
 // src: PC_PDB_2019 0x1418bdd50 (hkaPose::calculateBoneModelSpace)
 extern const hkQsTransformf& hkaPose_calculateBoneModelSpace(const hkaPose*, int);
-class hkbGeneratorOutput;
 
 // src: PDB 1.10.155 (class and members)
 template <typename ElementType>
@@ -110,7 +111,6 @@ public:
     hkPointerMap<int, int, hkContainerHeapAllocator> m_externalToInternalMap;
 };
 
-class hkbVariableBindingSet;
 struct hkbNodeInfo;
 
 // src: PDB 1.10.155 (class and members)
@@ -326,15 +326,6 @@ public:
     int m_effectiveCapabilities;
 };
 
-// src: PDB 1.10.155 (class and members)
-class hkbGeneratorPartitionInfo
-{
-public:
-    unsigned int m_boneMask[8];
-    unsigned int m_partitionMask[1];
-    short m_numBones;
-    short m_numMaxPartitions;
-};
 
 // src: PDB 1.10.155 (class and members)
 class hkbGenerator : public hkbNode

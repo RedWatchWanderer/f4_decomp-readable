@@ -5,6 +5,8 @@
 #include <xmmintrin.h>
 #include "BSTArray.h"
 #include <memory>
+#include "shared/StringHandle.h"
+#include "shared/FixedString.h"
 
 // @f4 0x1413580b0
 namespace ns_GameScript_Store_dtor {
@@ -435,9 +437,6 @@ void GameScript_LoadScriptFromFullFilename(void* self, void* other)
 
 // @f4 0x141358a20
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_65_BGSGameScriptStore {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -712,10 +711,6 @@ void init_BSScript_Constants_sSelfVarNameC_BGSGameScriptStore()
 
 // @f4 0x142ad4890
 namespace ns_init_BSScript_Constants_sStateVarNameC_BGSGameScriptStore {
-struct FixedString
-{
-    const char* entry;
-};
 
 extern FixedString sStateVarNameC_BGSGameScriptStore;
 void BSFixedString_ctor_char(FixedString* string, const char* text);

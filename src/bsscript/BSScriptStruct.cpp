@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include "shared/ScriptArrayCallbackFunction.h"
 #include "shared/ThreadScrapAllocatorCopy.h"
+#include "shared/StreamBuffer.h"
 
 // @f4 0x14271b7e0
 namespace ns_BSScript_Struct_dtor {
@@ -144,11 +145,6 @@ void TypedObject::BSScript_Struct_PreSave(Serializer* serializer)
 
 // @f4 0x14271be00
 namespace ns_BSScript_Struct_SaveEmptyStruct {
-struct StreamBuffer
-{
-    char pad00[0x10];
-    char* cursor;               // 0x10
-};
 
 // Output stream: writes go straight into the buffer when direct access is on, else through Write.
 class OutputStream

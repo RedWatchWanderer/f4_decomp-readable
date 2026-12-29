@@ -6,10 +6,15 @@
 #include "NiObject.h"
 #include <new>
 #include "shared/NiTNewInterface.h"
+#include "MemoryManager.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
+#include "shared/NiTObjectArray.h"
+#include "shared/NiTMallocInterface.h"
+#include "shared/NiTPrimitiveArray.h"
 
 // @f4 0x141c66800
 namespace ns_NiMeshPSysData_ctor_ushort {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned int *);
@@ -29,38 +34,10 @@ public:
     return MemoryManager_Allocate(getMemoryManager(), size, 0, false);
   }
 };
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  long m_uiRefCount;
-  void DecRefCount() {
-    unsigned count = _InterlockedDecrement(&m_uiRefCount);
-    if (!count)
-      DeleteThis();
-  }
-  void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-};
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  NiPointer() : m_pObject(0) {}
-  void operator=(T *next) {
-    T *old = m_pObject;
-    if (old != next) {
-      if (next)
-        next->IncRefCount();
-      m_pObject = next;
-      if (old)
-        old->DecRefCount();
-    }
-  }
-};
 class NiPoint3 : public NiMemObject {
 public:
   float x, y, z;
 };
-class NiAVObject : public NiRefObject {};
 class NiNode : public NiRefObject {
 public:
   NiNode(unsigned int uiNumChildren);
@@ -168,12 +145,7 @@ NiMeshPSysData::NiMeshPSysData(unsigned short usMaxNumParticles,
 // @f4 0x141c66a60
 namespace ns_NiMeshPSysData_dtor {
 void NiFree(void*);
-class NiRefObject {public:virtual ~NiRefObject();virtual void DeleteThis();long m_uiRefCount;void DecRefCount(){unsigned int newRefCount=_InterlockedDecrement(&m_uiRefCount);if(newRefCount==0)DeleteThis();}};
-class NiAVObject:public NiRefObject {};
 class NiNode:public NiAVObject {};
-template<class T> class NiPointer {T* pObject;public:~NiPointer(){if(pObject)pObject->DecRefCount();}};
-template<class T> class NiTObjectArray {public:virtual ~NiTObjectArray();};
-template<class T> class NiTMallocInterface {};
 template<class T,class Alloc> class NiTArray {
 public:
  virtual ~NiTArray(){NiFree(m_pBase);}
@@ -336,7 +308,6 @@ public:
     static bool Add(const NiPointer<NiRefObject>& spObject);
 };
 
-template<class T> class NiTNewInterface;
 
 template<class T, class A> class NiTArray
 {
@@ -388,14 +359,6 @@ unsigned int NiTArray<T, A>::Add(const T& element)
     return uiIndex;
 }
 
-template<class T> class NiTPrimitiveArray
-{
-public:
-    virtual ~NiTPrimitiveArray();
-    T* m_pBase;                 // 0x8
-    unsigned short m_usMaxSize; // 0x10
-    unsigned short m_usSize;    // 0x12
-};
 
 struct NiParticleInfo
 {
@@ -591,14 +554,6 @@ class NiAVObject : public NiRefObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject) { if (m_pObject) _InterlockedIncrement(&m_pObject->m_uiRefCount); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    T* m_pObject;
-};
 
 template <class T, class Allocator>
 class NiTArray
@@ -618,17 +573,6 @@ class NiAVObjectArray : public NiTArray<NiPointer<NiAVObject>, NiTNewInterface<N
 {
 };
 
-template <class T>
-class NiTPrimitiveArray
-{
-public:
-    virtual ~NiTPrimitiveArray();
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
 
 class NiMeshPSysData
 {

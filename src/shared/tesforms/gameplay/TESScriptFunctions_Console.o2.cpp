@@ -50,6 +50,22 @@
 #include "shared/TraversalNode.h"
 #include "shared/VirtualObject.h"
 #include "shared/VtableObject.h"
+#include "BSReadWriteLock.h"
+#include "shared/RefCounted.h"
+#include "shared/RefObject.h"
+#include "shared/NiColor.h"
+#include "Actor.h"
+#include "BSTEventSink.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/FixedLengthMemoryManagementPol.h"
+#include "shared/NiColorA.h"
+#include "ENUM_FORM_ID.h"
+#include "BaseFormComponent.h"
+#include "BSTEventSource.h"
+#include "BSTSingletonSDM.h"
+#include "NiPointer.h"
+#include "BSTArray_inst.h"
+#include "shared/RefCountedObject.h"
 
 // @f4 0x14052d6b0
 namespace ns_Script_DumpNiUpdatesFunction {
@@ -62,16 +78,8 @@ bool Script_DumpNiUpdatesFunction()
 
 // @f4 0x14052d6c0
 namespace ns_Script_PrecomputedLOSGenerationFunction {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
@@ -118,16 +126,8 @@ bool Cmd_PrecomputedLOSGeneration_Execute(const SCRIPT_PARAMETER* parameters, co
 
 // @f4 0x14052d870
 namespace ns_Script_PrecomputedLOSDebugFunction {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
@@ -170,16 +170,8 @@ bool Cmd_PrecomputedLOSDebug_Execute(const SCRIPT_PARAMETER* parameters, const c
 
 // @f4 0x14052da00
 namespace ns_Script_GenerateCoverEdgesFunction {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
@@ -226,16 +218,8 @@ bool Cmd_GenerateCoverEdges_Execute(const SCRIPT_PARAMETER* parameters, const ch
 
 // @f4 0x14052dbb0
 namespace ns_Script_GenerateCoverDebugFunction {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
@@ -342,15 +326,8 @@ bool Script_SetPathSprinting(void* aFirst, unsigned int aStackId, FormHead* aRes
 namespace ns_Script_ToggleMotionDriven {
 // src: PC_PDB_2019 0x14052de00
 
-struct SCRIPT_PARAMETER {
-    const char* pParamName;
-    int eParamType;
-    bool bOptional;
-};
 
 class Script;
-class ScriptLocals;
-class ConsoleLog;
 
 class MotionSystem {
 public:
@@ -618,9 +595,6 @@ bool Script_ExportInventoryItemInfoFunction()
 namespace ns_Script_StopPapyrusScriptProfile {
 void* memset_2(void* dest, int value, unsigned __int64 count) throw();
 
-struct SCRIPT_PARAMETER;
-class TESObjectREFR;
-class ScriptLocals;
 
 class BSFixedString
 {
@@ -692,16 +666,8 @@ bool Script::StopPapyrusScriptProfile(const SCRIPT_PARAMETER* apParameters, cons
 
 // @f4 0x14052e350
 namespace ns_Script_StartPapyrusFormProfile {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
@@ -711,7 +677,6 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
                    TESObjectREFR* refObject, TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals,
                    ...);
 
-class TESForm;
 class PapyrusProfiler;
 
 extern void* BSTSingletonSDMBase_pinstanceS_GameVM;
@@ -828,16 +793,8 @@ bool Cmd_StartPapyrusFormProfile_Execute(const SCRIPT_PARAMETER* parameters, con
 
 // @f4 0x14052e460
 namespace ns_Script_StopPapyrusFormProfile {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
@@ -847,7 +804,6 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
                    TESObjectREFR* refObject, TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals,
                    ...);
 
-class TESForm;
 class PapyrusProfiler;
 
 extern void* BSTSingletonSDMBase_pinstanceS_GameVM;
@@ -1220,15 +1176,8 @@ extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
 class BSTextureSet;
-class TESObjectREFR;
 class Script;
 
-struct NiColor
-{
-    float r;
-    float g;
-    float b;
-};
 
 class NiNode : public NiRefObject
 {
@@ -1371,10 +1320,7 @@ bool Script_DumpConditionFunctions()
 
 // @f4 0x14052f590
 namespace ns_Script_ForceDetectFunction {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
 // The in-game console's message log.
 class ConsoleLog {
@@ -1390,7 +1336,6 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
                    TESObjectREFR* refObject, TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals,
                    ...);
 
-class Actor;
 
 // The base form class's virtual functions up to GetFormEditorID (slot 58, vtable offset 0x1D0); the earlier slots are
 // not used here.
@@ -1505,10 +1450,7 @@ bool Cmd_ForceDetect_Execute(const SCRIPT_PARAMETER* parameters, const char* com
 
 // @f4 0x14052f710
 namespace ns_Script_RefreshGlobalTextureFunction {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
 // The in-game console's message log.
 class ConsoleLog {
@@ -1594,10 +1536,7 @@ bool Script_CaptureMessage()
 
 // @f4 0x14052f880
 namespace ns_Script_ToggleTrijuice {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
 // The in-game console's message log.
 class ConsoleLog {
@@ -1623,10 +1562,7 @@ bool Script_ToggleTrijuice(const SCRIPT_PARAMETER* parameters, const char* compi
 
 // @f4 0x14052f8d0
 namespace ns_Script_SetPresentThreshold {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
 // The in-game console's message log.
 class ConsoleLog {
@@ -2289,16 +2225,8 @@ bool Script_EnterWorkshopMode(void* a1, void* a2, void* a3, void* a4)
 
 // @f4 0x140532660
 namespace ns_Script_ToggleVBlankOptim {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -2400,16 +2328,8 @@ bool Script_ToggleSegmentVisibility(const ScriptParameter* parameters, const uin
 
 // @f4 0x1405327b0
 namespace ns_Script_SetAmbientParticlesEnabled {
-class TESObjectREFR;
 class Script;
-class ScriptLocals;
-struct SCRIPT_PARAMETER;
 
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -2651,10 +2571,6 @@ int CaseInsensitiveCompare(void* object, void* object2)
 
 // @f4 0x140532c00
 namespace ns_SplitString {
-struct FixedString
-{
-    const void* entry;
-};
 
 struct ScratchBuffer
 {
@@ -2731,9 +2647,6 @@ private:
     void* pData;                            // 0x00
 };
 
-class FixedLengthMemoryManagementPol
-{
-};
 
 template <class T, unsigned int Size, class Policy>
 class BSStringT : public Policy
@@ -3837,10 +3750,6 @@ public:
 
 const char* TESFullName_GetFullName_TESForm(TESForm* a_form);  // editor name
 
-struct ConsoleLog
-{
-	void ConsoleLog_PrintLine(const char* a_format, ...);
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
@@ -4090,7 +3999,6 @@ struct BSShaderProperty;
 struct NiAVObject;
 struct NiObjectNET;
 struct LocalBSFixedString;
-struct ConsoleLog;
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern BSShaderMaterial BSEffectShaderProperty_ms_RTTI;
@@ -4419,13 +4327,6 @@ struct PointLightData
 	float intensity;
 };
 
-struct NiColorA
-{
-	float r;
-	float g;
-	float b;
-	float a;
-};
 
 struct NiUpdateData
 {
@@ -4565,11 +4466,6 @@ void TESScriptFunctions_Console_lambda_541a261e_operator_call(void* context, con
 
 // @f4 0x140534c80
 namespace ns_TESScriptFunctions_Console_lambda_541a261e_helper_func_cdecl {
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -5578,11 +5474,6 @@ int TESScriptFunctions_Console_lambda_20265e55_operator_call(LayerPrinter* apPri
 
 // @f4 0x1405362b0
 namespace ns_TESScriptFunctions_Console_lambda_f6ff6b13_operator_call {
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -5672,11 +5563,6 @@ uint32_t PrintFormVisitor::TESScriptFunctions_Console_lambda_f6ff6b13_operator_c
 
 // @f4 0x140536300
 namespace ns_TESScriptFunctions_Console_lambda_f6ff6b13_helper_func_cdecl {
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
@@ -8554,11 +8440,6 @@ namespace ns_TESScriptFunctions_Console_lambda_21844c15_operator_call {
 struct TextLog;
 struct PropertyDumper;
 
-// Interned string handle.
-struct FixedString
-{
-    const void* entry;
-};
 
 // Property group whose name heads the listing.
 struct PropertyGroup
@@ -8661,10 +8542,6 @@ namespace ns_TESScriptFunctions_Console_lambda_92e73cb2_operator_call {
 struct ScriptLogHeader;
 struct DebugLogger;
 
-struct FixedString
-{
-    const void* entry;
-};
 
 struct PropertyGroup
 {
@@ -8912,14 +8789,7 @@ void* BSTThreadScrapFunction_ctor_SetPapyrusVarFunctor(void* apThis)
 namespace ns_std_Callable_base_SetPapyrusVarFunctor_0_ctor_TESScriptFunctions_Console {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-struct RefCounted {
-    void** vtable;
-    volatile long refCount;
-};
 
-struct BSFixedString {
-    RefCounted* data;
-};
 
 struct Target {
     RefCounted* ptr;
@@ -8944,14 +8814,7 @@ extern "C" Target* std_Callable_base_SetPapyrusVarFunctor_0_ctor_TESScriptFuncti
 namespace ns_std_Callable_obj_SetPapyrusVarFunctor_0_ctor_TESScriptFunctions_Console {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-struct RefCounted {
-    void** vtable;
-    volatile long refCount;
-};
 
-struct BSFixedString {
-    RefCounted* data;
-};
 
 struct Target {
     RefCounted* ptr;
@@ -9002,11 +8865,6 @@ extern const void *std_Func_impl_vftable_SetPapyrusVarFunctor[];
 // BSFixedString's copy constructor (one pointer field).  // src: PDB 1.10.155
 void BSFixedString_ctor_2(void *destination, const void *source);
 
-struct RefCountedObject
-{
-    void *pad_0;
-    long refCount;
-};
 
 struct SetPapyrusVarFunctor
 {
@@ -9253,14 +9111,7 @@ Object* Object::std_function_BSContainer_ForEachResult_cdecl_BSScript_Object_cto
 namespace ns_std_Callable_base_SetPapyrusVarFunctor_0_ctor_TESScriptFunctions_Console_2 {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-struct RefCounted {
-    void** vtable;
-    volatile long refCount;
-};
 
-struct BSFixedString {
-    RefCounted* data;
-};
 
 struct Target {
     RefCounted* ptr;
@@ -9292,10 +9143,6 @@ struct ScriptObject
     volatile long references;
 };
 
-struct FixedString
-{
-    const char* text;
-};
 
 struct SetPapyrusVarFunctor
 {
@@ -9410,8 +9257,6 @@ template basic_istream<char, char_traits<char> >&
 // @f4 0x14053c630
 namespace ns_BSTArray_Add_BSTTuple_float_BSPointerHandle_TESObjectREFR {
 // src: PC_PDB_2019 0x14053c630
-class Actor;
-class TESObjectREFR;
 
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
 class BSUntypedPointerHandle {
@@ -10745,15 +10590,6 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_309542c3
 
 // @f4 0x14053e170
 namespace ns_BGSInventoryList_ForEach_lambda_309542c3 {
-// src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
-class BSReadWriteLock {
-public:
-    void LockForRead();  // LockForRead: re-entrant for the thread that holds the write lock
-    void UnlockRead();  // UnlockRead
-
-    uint32_t writerThread;  // 0
-    uint32_t lockCount;     // 4
-};
 
 // Holds a read lock for its lifetime.
 class BSAutoReadLock {
@@ -11440,15 +11276,6 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bef55f28(Arra
 
 // @f4 0x14053edf0
 namespace ns_BGSInventoryList_ForEach_lambda_bef55f28 {
-// src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
-class BSReadWriteLock {
-public:
-    void LockForRead();  // LockForRead: re-entrant for the thread that holds the write lock
-    void UnlockRead();  // UnlockRead
-
-    uint32_t writerThread;  // 0
-    uint32_t lockCount;     // 4
-};
 
 // Holds a read lock for its lifetime.
 class BSAutoReadLock {
@@ -12467,87 +12294,11 @@ void Table::TESDataHandler_ForEachFormOfType_AddSpellFunctor(int index, uint32_t
 // @f4 0x14053f800
 namespace ns_TESDataHandler_ForEachFormOfType_ShowGlobalHelp {
 // src: PC_PDB_2019 declaration of ForEachFormOfType.
-enum ENUM_FORM_ID : int;
 
 class TESFile;
 class TESObjectList;
-class BaseFormComponent;
 struct BGSHotloadCompletedEvent;
 
-// src: modding community (form layout and editor ID accessor).
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void CopyComponent(BaseFormComponent* source);
-
-    // Unidentified virtual methods preceding the editor ID accessor.
-    virtual void UnknownVirtual04();
-    virtual void UnknownVirtual05();
-    virtual void UnknownVirtual06();
-    virtual void UnknownVirtual07();
-    virtual void UnknownVirtual08();
-    virtual void UnknownVirtual09();
-    virtual void UnknownVirtual0A();
-    virtual void UnknownVirtual0B();
-    virtual void UnknownVirtual0C();
-    virtual void UnknownVirtual0D();
-    virtual void UnknownVirtual0E();
-    virtual void UnknownVirtual0F();
-    virtual void UnknownVirtual10();
-    virtual void UnknownVirtual11();
-    virtual void UnknownVirtual12();
-    virtual void UnknownVirtual13();
-    virtual void UnknownVirtual14();
-    virtual void UnknownVirtual15();
-    virtual void UnknownVirtual16();
-    virtual void UnknownVirtual17();
-    virtual void UnknownVirtual18();
-    virtual void UnknownVirtual19();
-    virtual void UnknownVirtual1A();
-    virtual void UnknownVirtual1B();
-    virtual void UnknownVirtual1C();
-    virtual void UnknownVirtual1D();
-    virtual void UnknownVirtual1E();
-    virtual void UnknownVirtual1F();
-    virtual void UnknownVirtual20();
-    virtual void UnknownVirtual21();
-    virtual void UnknownVirtual22();
-    virtual void UnknownVirtual23();
-    virtual void UnknownVirtual24();
-    virtual void UnknownVirtual25();
-    virtual void UnknownVirtual26();
-    virtual void UnknownVirtual27();
-    virtual void UnknownVirtual28();
-    virtual void UnknownVirtual29();
-    virtual void UnknownVirtual2A();
-    virtual void UnknownVirtual2B();
-    virtual void UnknownVirtual2C();
-    virtual void UnknownVirtual2D();
-    virtual void UnknownVirtual2E();
-    virtual void UnknownVirtual2F();
-    virtual void UnknownVirtual30();
-    virtual void UnknownVirtual31();
-    virtual void UnknownVirtual32();
-    virtual void UnknownVirtual33();
-    virtual void UnknownVirtual34();
-    virtual void UnknownVirtual35();
-    virtual void UnknownVirtual36();
-    virtual void UnknownVirtual37();
-    virtual void UnknownVirtual38();
-    virtual void UnknownVirtual39();
-
-    virtual const char* GetFormEditorID() const;
-
-private:
-    TESFile** sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 // src: reasoned names for the global's editor ID storage and numeric value.
 class TESGlobal : public TESForm
@@ -12616,39 +12367,15 @@ public:
 };
 
 // src: modding community (event source layout).
-template <class Event>
-class BSTEventSink;
 
-template <class Event>
-class BSTEventSource
-{
-    BSSpinLock lock;
-    BSTArray<BSTEventSink<Event>*> sinks;
-    BSTArray<BSTEventSink<Event>*> pendingRegisters;
-    BSTArray<BSTEventSink<Event>*> pendingUnregisters;
-    bool notifying;
-};
 
-// src: RTTI (static-buffer singleton base hierarchy).
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer
-{
-};
 
-template <class T, class Operations>
-struct BSTSDMTraits : Operations
-{
-};
 
 template <class Traits>
 struct BSTSingletonSDMBase : Traits
 {
 };
 
-template <class T, template <class> class Operations>
-struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Operations<T>>>
-{
-};
 
 // src: PC_PDB_2019 class layout.
 class TESDataHandler : public BSTEventSource<BGSHotloadCompletedEvent>
@@ -12790,15 +12517,6 @@ public:
 
 int FormatTextBuffer(char* apBuffer, unsigned __int64 auiSize, const char* apFormat, ...);   // 0x1400431d0
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // The face model an entry holds (only the index the dump prints is named).
 struct FaceGenModelData
@@ -12995,28 +12713,7 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
 
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
-
-// A string from the global string pool.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class BSFixedString {
-public:
-    // BSFixedString::QString  // src: modding community (Buffout 4 PDB)
-    const char* QString();
-
-    const char* data;
-};
 
 // The console's log.  src: modding community (Buffout 4 PDB, name)
 class ConsoleLog {
@@ -13387,7 +13084,6 @@ public:
 
 namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
 class PositionPlayerEvent;
-template<class Event> class BSTEventSink { public: virtual ~BSTEventSink(); };
 
 class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
 public:
@@ -13468,7 +13164,6 @@ public:
 
 namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
 class PositionPlayerEvent;
-template<class Event> class BSTEventSink { public: virtual ~BSTEventSink(); };
 
 class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
 public:
@@ -13549,7 +13244,6 @@ public:
 
 namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
 class PositionPlayerEvent;
-template<class Event> class BSTEventSink { public: virtual ~BSTEventSink(); };
 
 class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
 public:
@@ -13770,10 +13464,7 @@ namespace BSContainer {
 }
 
 struct TESBoundObject;
-struct TESObjectREFR;
-struct TESForm;
 struct TBO_InstanceData;
-struct Actor;
 struct BGSEquipSlot;
 struct INSTANCE_FILTER;
 
@@ -13924,7 +13615,6 @@ void ListedObjectOwner::TESQuest_ForEachStage_lambda_d9673309(ObjectTarget* cons
 // @f4 0x1405408c0
 namespace ns_BSScript_ObjectTypeInfo_ForEachVariable_lambda_388d309d {
 // src: PC_PDB_2019 0x1405408c0 (script variable name collector and array types)
-class BSScrapArrayAllocator;
 
 template <class T, class Allocator>
 class BSTArray {
@@ -14051,7 +13741,6 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector
 // @f4 0x1405409e0
 namespace ns_BSScript_ObjectTypeInfo_ForEachVariable_lambda_cf608e62 {
 // src: PC_PDB_2019 0x1405408c0 (script variable name collector and array types)
-class BSScrapArrayAllocator;
 
 template <class T, class Allocator>
 class BSTArray {
@@ -14178,7 +13867,6 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector
 // @f4 0x140540b00
 namespace ns_BSScript_ObjectTypeInfo_ForEachVariable_lambda_e89ee0c7 {
 // src: PC_PDB_2019 0x1405408c0 (script variable name collector and array types)
-class BSScrapArrayAllocator;
 
 template <class T, class Allocator>
 class BSTArray {
@@ -14305,7 +13993,6 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector
 // @f4 0x140540c20
 namespace ns_BSScript_ObjectTypeInfo_ForEachVariable_lambda_a65754cf {
 // src: PC_PDB_2019 0x1405408c0 (script variable name collector and array types)
-class BSScrapArrayAllocator;
 
 template <class T, class Allocator>
 class BSTArray {
@@ -14432,7 +14119,6 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector
 // @f4 0x140540d40
 namespace ns_BSScript_ObjectTypeInfo_ForEachVariable_lambda_2fa34c86 {
 // src: PC_PDB_2019 0x1405408c0 (script variable name collector and array types)
-class BSScrapArrayAllocator;
 
 template <class T, class Allocator>
 class BSTArray {
@@ -14775,16 +14461,8 @@ void NiStreamSaveBinary_unsigned_int(Object* object, void* context)
 // @f4 0x1405411a0
 namespace ns_PapyrusAliasStringToVar_lambda_cd91c756 {
 class Script;
-class ScriptLocals;
 class BGSBaseAlias;
 
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* pData;
-};
 
 namespace BSScript
 {
@@ -15944,8 +15622,6 @@ public:
     void* pData;
 };
 
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry;
 
 // A set's entry holds the key only (16 bytes: key, next).
 template <class Key, class Value>
@@ -16307,15 +15983,6 @@ uint32_t Traverse(NiAVObject* obj, Functor& fn) {
 
 // @f4 0x1405463e0
 namespace ns_BSFaceGenManager_VisitCache_OutputFaceGenModelsToFile {
-// src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
-class BSReadWriteLock {
-public:
-    void LockForRead();  // LockForRead: re-entrant for the thread that holds the write lock
-    void UnlockRead();  // UnlockRead
-
-    uint32_t writerThread;  // 0
-    uint32_t lockCount;     // 4
-};
 
 // Holds a read lock for its lifetime.
 class BSAutoReadLock {
@@ -16370,15 +16037,6 @@ void LockedMapOwner::BSFaceGenManager_VisitCache_OutputFaceGenModelsToFile(MapVi
 
 // @f4 0x140546430
 namespace ns_BSFaceGenModelMap_VisitMap_OutputFaceGenModelsToFile {
-// src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
-class BSReadWriteLock {
-public:
-    void LockForRead();  // LockForRead: re-entrant for the thread that holds the write lock
-    void UnlockRead();  // UnlockRead
-
-    uint32_t writerThread;  // 0
-    uint32_t lockCount;     // 4
-};
 
 // Holds a read lock for its lifetime.
 class BSAutoReadLock {
@@ -16727,21 +16385,9 @@ uint32_t PrintGameTimeTimer(const void* context, const uint32_t& timerID, const 
 
 // @f4 0x1405468b0
 namespace ns_std_Callable_obj_lambda_541a261e_0_ApplyX_void_Interface3D_Renderer {
-// The in-game console's message log.
-class ConsoleLog {
-public:
-    void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
-};
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
-// src: modding community (BSFixedString: a pointer to a pooled string entry)
-class BSFixedString {
-public:
-    const char* QString() const;  // c_str: the entry's text, or null when empty
-
-    void* data;
-};
 
 // src: reasoned name. An entry with an enabled flag at +0x4c and a name at +0x208, listed on the console.
 class NamedToggleEntry {
@@ -17858,14 +17504,7 @@ LockedRefObjectPtr::LockedRefObjectPtr(LockedRefObject* object)
 namespace ns_std_Callable_obj_SetPapyrusVarFunctor_0_ctor_Callable_obj_TESScriptFunctions_Console {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-struct RefCounted {
-    void** vtable;
-    volatile long refCount;
-};
 
-struct BSFixedString {
-    RefCounted* data;
-};
 
 struct Target {
     RefCounted* ptr;
@@ -17890,11 +17529,6 @@ extern "C" Target* std_Callable_obj_SetPapyrusVarFunctor_0_ctor_Callable_obj_TES
 namespace ns_std_Callable_obj_SetPapyrusVarFunctor_0_ctor_Callable_obj_TESScriptFunctions_Console_2 {
 void* BSFixedString_ctor_2( void* dst, const void* src );
 
-struct RefObject // src: reasoned
-{
-    void* vftable;
-    long refCount;
-};
 
 struct RefStringPair // src: reasoned
 {
@@ -18126,14 +17760,7 @@ void* BSScript_PropertyTypeInfo_ctor_TESScriptFunctions_Console(Object* apArg1)
 namespace ns_SetPapyrusVarFunctor_ctor_TESScriptFunctions_Console {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-struct RefCounted {
-    void** vtable;
-    volatile long refCount;
-};
 
-struct BSFixedString {
-    RefCounted* data;
-};
 
 struct Target {
     RefCounted* ptr;

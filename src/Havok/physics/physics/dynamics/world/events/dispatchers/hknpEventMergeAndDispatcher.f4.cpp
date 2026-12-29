@@ -1,5 +1,6 @@
 // Functions of Havok/physics/physics/dynamics/world/events/dispatchers/hknpEventMergeAndDispatcher in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141774ca0
 namespace ns_hknpEventMergeAndDispatcher_scalar_deleting_dtor {
@@ -43,20 +44,6 @@ public:
 };
 class hkMemoryAllocatorH;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-template <class T>
-class hkArray {
-public:
-    ~hkArray() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0)
-            reinterpret_cast<hkMemoryAllocatorBuf&>(hkContainerHeapAllocator_s_alloc).bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(T));
-        m_data = 0;
-        m_capacityAndFlags = 0x80000000;
-    }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 class hknpEventDispatcher : public hkReferencedObject {
 public:
     virtual ~hknpEventDispatcher();

@@ -2669,12 +2669,6 @@ BSStaticTriShapeDB::CsgStream::CsgStream(const BSTSmartPointer<BSResource::Strea
 
 // @f4 0x141c87b40
 namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BSStaticTriShapeDB {
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    void* data;
-};
 
 namespace BSStaticTriShapeDB {
     struct CpuBuffer;
@@ -2756,14 +2750,6 @@ BSQueuedResourceCollection<TriShapeDB, 2>::HandleEntry::~HandleEntry() {
 
 // @f4 0x141c88940
 namespace ns_BSQueuedResourceCollection_Add_BSStaticTriShapeDB {
-class BSFixedString
-{
-public:
-    BSFixedString(BSFixedString&& amOther);
-    ~BSFixedString();
-
-    struct BSStringPoolEntry* pData;
-};
 
 namespace BSStaticTriShapeDB
 {
@@ -3193,11 +3179,6 @@ bool PGFSEDL<BSStaticTriShapeDB::Index::Entry, BSResource::ID, 4096>::BalancedIn
 
 // @f4 0x141c89220
 namespace ns_BSTArray_Clear_BSStaticTriShapeDB_48 {
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BSStaticTriShapeDB { struct DBTraits {}; struct CpuBuffer; }
 
@@ -3304,11 +3285,6 @@ void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<48> >::Clear(bool abDeallocat
 // @f4 0x141c8a150
 namespace ns_BSTArray_DestructItems_BSStaticTriShapeDB {
 namespace BSStaticTriShapeDB { struct DBTraits; }
-class BSFixedString {
-    const char* data;
-public:
-    ~BSFixedString();
-};
 
 namespace BSResource {
     struct EntryBase;
@@ -3392,12 +3368,6 @@ void BSTArray<StaticTriShapeHandleEntry, BSTSmallArrayHeapAllocator<48> >::Destr
 namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BSStaticTriShapeDB {
 // src: PDB 1.10.155
 
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString();
-    ~BSFixedString();
-};
 
 struct BSStaticTriShapeDB { struct CpuBuffer; struct DBTraits {}; };
 
@@ -3874,11 +3844,6 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
 
 // @f4 0x141c8c400
 namespace ns_BSResource_Streamer_Request_BSStaticTriShapeDB {
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString(const BSFixedString& arOther);
-};
 
 struct RingQueue;
 void* RingQueuePop(RingQueue* apQueue);

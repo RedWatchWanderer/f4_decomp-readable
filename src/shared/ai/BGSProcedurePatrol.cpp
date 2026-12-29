@@ -23,6 +23,15 @@
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "shared/BGSPackageDataList.h"
+#include "shared/HandleManager.h"
+#include "shared/IProcedureTreeExecState.h"
+#include "BSHandleRefObject.h"
+#include "Actor.h"
+#include "AIProcess.h"
+#include "ActorPackage.h"
 
 // @f4 0x1406ebe90
 namespace ns_BGSProcedurePatrol_lambda_3763db3e_ctor {
@@ -101,47 +110,7 @@ struct Record {
     volatile uint32_t flags;
 };
 
-// Receiver at 0x100 inside the dispatcher.
-struct DispatchSink {
-    uint32_t unk00;
-};
 
-// Global dispatcher; only the sink at 0x100 is used here.
-struct Dispatcher {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
-    uint64_t unkC8;
-    uint64_t unkD0;
-    uint64_t unkD8;
-    uint64_t unkE0;
-    uint64_t unkE8;
-    uint64_t unkF0;
-    uint64_t unkF8;
-    DispatchSink sink;
-};
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -323,7 +292,6 @@ void BGSProcedurePatrol::InitActorLocation(ProcedureData* data, ProcedureResult*
 // @f4 0x1406ec2e0
 namespace ns_BGSProcedurePatrol_InitActorAnimPose {
 class Actor;
-class BGSPackageDataList;
 class BGSProcessContext;
 class TESObjectCELL : public TESForm {
 public:
@@ -390,7 +358,6 @@ public:
     return *this;
   }
 };
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(const BSPointerHandle<T> &aHandle,
@@ -465,7 +432,6 @@ public:
 };
 extern void PackageTarget_SetTargType(PackageTarget *, int);
 extern void PackageTarget_SetTargReference(PackageTarget *, TESObjectREFR *);
-class IProcedureTreeExecState {};
 class BGSProcedureSitSleepExecState : public IProcedureTreeExecState {
 public:
   void InitSleep(IAITarget *);
@@ -712,7 +678,6 @@ void BGSProcedurePatrol_Process(Source* source, Context* context)
 // @f4 0x1406ec650
 namespace ns_BGSProcedurePatrol_InitSDM {
 class BGSProcedurePatrol; // src: RTTI
-class IProcedure;         // src: RTTI
 
 class BSFixedString // src: RTTI
 {
@@ -1097,23 +1062,7 @@ class TESObjectREFR;
 class BGSProcessContext;
 class TESFile;
 class BGSVisitProceduresInitActorLocation;
-class BGSPackageDataList;
 
-// src: RTTI for the engine types. Opaque members cover data outside this routine.
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 class TESObjectREFR {
 public:
@@ -1150,7 +1099,6 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
 class BSPointerHandle : public Handle {
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -1920,22 +1868,7 @@ void BGSProcedurePatrolExecState_InitLoadGame(Task* task, void* arg)
 namespace ns_SetDesiredMoveModeAndPathingSpeed_AIProcess {
 extern "C" const float real_45800000;
 
-struct Actor;
-struct AIProcess;
 
-// src: PDB 1.10.155
-struct ActorPackage {
-    BSSpinLock packageLock;
-    void* pPackage;
-    void* pData;
-    uint32_t hTarget;
-    int iCurrentProcedureIndex;
-    float fPackageStartTime;
-    unsigned int iModifiedPackageFlag;
-    unsigned __int16 iModifiedInterruptFlag;
-    unsigned char ucActorPackageFlags;
-    unsigned char ucPreferredSpeed;
-};
 
 // src: PDB 1.10.155
 struct PathingRequest {
@@ -2370,11 +2303,6 @@ ScrapRecordArray* BSTArray_BSPathingLocation_BSScrapArrayAllocator_ctor(ScrapRec
 namespace ns_BGSProcedurePatrol_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedurePatrol)
 
-struct BGSProcedureParamInfo
-{
-    const char* name;
-    uint32_t type;
-};
 
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -2582,7 +2510,6 @@ int BuildPathingLocationArrayFromRefs_operator_call(BuildPathingLocationArrayFro
 
 // @f4 0x1406f19e0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedurePatrol {
-class IProcedure;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -2697,7 +2624,6 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedurePatrolExecState(PolymorphicO
 
 // @f4 0x1406f1b30
 namespace ns_BSTDerivedCreator_BGSProcedurePatrol_IProcedure_scalar_deleting_dtor {
-class IProcedure;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -2979,14 +2905,6 @@ float PatrolRefData_GetTimeAtRef(UnkObject* self) {
 
 // @f4 0x1406f1ff0
 namespace ns_BSTArray_BSPathingLocation_BSScrapArrayAllocator_InitialReserve {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -3018,12 +2936,6 @@ const char* BGSProcedureTyped_QExpectedParamName_kProcedurePatrolParamTypes(cons
 
 // @f4 0x1406f2050
 namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedurePatrolParamTypes {
-struct BGSProcedureParamInfo
-{
-    const char* name;    // 0x00
-    uint64_t unk08;
-    uint64_t unk10;
-};
 
 extern const BGSProcedureParamInfo kProcedurePatrolParamTypes_0_pTypeCheck[];
 

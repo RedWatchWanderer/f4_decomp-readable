@@ -10,6 +10,8 @@
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "Actor.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x140d3a9c0
 namespace ns_Main_OnIdle_UpdateHighActorsArraySorted {
@@ -22,12 +24,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class Base>
-class BSPointerHandle : public Base {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& aRhs) { this->iBits = aRhs.iBits; }
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
@@ -416,7 +412,6 @@ enum ForEachResult
 };
 }
 
-class HandleManager;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 template <class T, class Manager>
@@ -1024,7 +1019,6 @@ void Main::DrawWorld_PreRender(int auiDestination)
 
 // @f4 0x140d41ab0
 namespace ns_Main_lambda_774c3124_operator_call {
-class HandleManager;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -1045,23 +1039,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members)

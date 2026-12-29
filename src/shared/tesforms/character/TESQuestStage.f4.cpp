@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include "CHUNK_ID.h"
+#include "shared/DynamicMemoryManagementPol.h"
 
 // @f4 0x1405f93b0
 namespace ns_TESQuestStageItem_GetLogEntry {
@@ -39,7 +40,6 @@ public:
     unsigned int id;
 };
 
-class DynamicMemoryManagementPol;
 
 template <class Char, int Limit, class Policy>
 class BSStringT {

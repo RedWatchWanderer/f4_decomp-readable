@@ -1,6 +1,7 @@
 // Functions of game/magic/NonActorMagicTarget in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140c782e0
 namespace ns_NonActorMagicTarget_ctor {
@@ -38,7 +39,6 @@ public:
     bool dirty;
 };
 
-class TESObjectREFR;
 
 // Magic effects on an object that is not an actor.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 class NonActorMagicTarget : public BSExtraData, public MagicTarget {
@@ -94,7 +94,6 @@ public:
     bool dirty;
 };
 
-class TESObjectREFR;
 
 // Magic effects on an object that is not an actor.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 class NonActorMagicTarget : public BSExtraData, public MagicTarget {

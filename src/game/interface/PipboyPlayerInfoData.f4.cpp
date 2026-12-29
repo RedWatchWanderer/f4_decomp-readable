@@ -15,6 +15,8 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "TESForm.h"
+#include "shared/TESObjectWEAP.h"
 
 // @f4 0x140c3af30
 namespace ns_PipboyPlayerInfoData_Populate {
@@ -868,14 +870,7 @@ public:
     }
 };
 
-class TESForm
-{
-public:
-    char cPad00[0x1a];
-    unsigned char cFormType;    // 1a
-};
 
-class TESObjectWEAP;
 class TESAmmo;
 
 class TBO_InstanceData
@@ -1435,12 +1430,6 @@ public:
     const_iterator end() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(data) + size); }
 };
 
-class TESForm
-{
-public:
-    char cPad00[0x1a];
-    unsigned char cFormType;    // 1a
-};
 
 class BGSInventoryItem
 {

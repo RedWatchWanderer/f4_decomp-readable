@@ -11,6 +11,9 @@
 #include "shared/Member28_Object.h"
 #include "shared/MemoryHeap.h"
 #include "shared/ObjectSlot.h"
+#include "shared/TableEntry.h"
+#include "shared/RefCounted.h"
+#include "shared/Resource.h"
 
 // @f4 0x142303650
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ShapeDataBase_operator_assign {
@@ -5027,12 +5030,6 @@ public:
 
 extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
 
-struct TableEntry
-{
-    unsigned long long key;
-    void* value;
-    void* next;
-};
 
 struct TableData
 {
@@ -5198,12 +5195,6 @@ public:
 
 extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
 
-struct TableEntry
-{
-    unsigned long long key;
-    void* value;
-    void* next;
-};
 
 struct TableData
 {
@@ -5313,12 +5304,6 @@ public:
 
 extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
 
-struct TableEntry
-{
-    unsigned long long key;
-    void* value;
-    void* next;
-};
 
 struct TableData
 {
@@ -5428,12 +5413,6 @@ public:
 
 extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
 
-struct TableEntry
-{
-    unsigned long long key;
-    void* value;
-    void* next;
-};
 
 struct TableData
 {
@@ -5881,22 +5860,6 @@ uint64_t Scaleform_GFx_FontResource_dtor(uint64_t arg1)
 
 // @f4 0x142307ae0
 namespace ns_Scaleform_GFx_GFxSystemFontResourceKey_dtor {
-class MemoryHeap {
-public:
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v0a();
-    virtual void v0b();
-    virtual void Free(void* memory);
-};
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
@@ -6052,11 +6015,6 @@ void Scaleform_HashNode_operator_assign_GFx_ResourceId_ResourcePtr_ImageResource
 
 // @f4 0x142307ce0
 namespace ns_Scaleform_Ptr_Scaleform_GFx_TextureGlyphData_operator_assign_GFx_FontResource {
-struct RefCounted
-{
-    uint8_t unknown000[8];
-    int32_t refCount;
-};
 
 struct Holder
 {
@@ -14251,7 +14209,6 @@ void Scaleform_GFx_TextureGlyphData_VisitTextureGlyphs(int64_t argument1,int64_t
 
 // @f4 0x142311330
 namespace ns_Scaleform_GFx_TextureGlyphData_VisitTextures {
-struct Resource;
 struct ResourceBinding;
 struct TexturesVisitor {
     virtual ~TexturesVisitor() {}

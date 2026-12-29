@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BSTArray.h"
 
 extern NiPoint3 DefaultRotationSpeedMultS_ActorMover;
 class BSNavmeshInfo;
@@ -31,7 +32,6 @@ public:
 };
 
 class BSPathingAvoidNode;
-class BSTArrayHeapAllocator;
 template<class T, class Allocator>
 class BSTArrayRefCounted
 {

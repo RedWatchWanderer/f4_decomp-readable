@@ -3,6 +3,8 @@
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "MemoryManager.h"
+#include "BSTEventSource.h"
 
 // @f4 0x14129ff30
 namespace ns_MainMenu_ctor {
@@ -13,7 +15,6 @@ struct NiTexture;
 struct UI;
 struct BackgroundScreenModel;
 struct MoviePlayer;
-struct MemoryManager;
 
 namespace Scaleform {
 namespace GFx {
@@ -140,10 +141,6 @@ struct BSTEventSink {
     const void* eventTable;
 };
 
-template <class Event>
-struct BSTEventSource {
-    const void* eventQueue;
-};
 
 struct UI {
     unsigned char inputReceiver[0x18];

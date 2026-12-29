@@ -10,6 +10,8 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "shared/hknpThreadSafetyCheck.h"
+#include "shared/hknpConstraintIdDiscriminant.h"
 
 // @f4 0x1419c0a90
 namespace ns_hkbnpRagdollPoweredConstraintController_ctor {
@@ -410,14 +412,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x1419c1140
 namespace ns_hknpWorld_isConstraintValid {
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-    void acquireWriteAccess();
-    void releaseWriteAccess();
-};
 
 struct ReadAccessGuard
 {
@@ -426,13 +420,7 @@ struct ReadAccessGuard
     hknpThreadSafetyCheck& m_check;
 };
 
-template <class T, int INVALID, class D>
-struct hkHandle
-{
-    T m_value;
-};
 
-struct hknpConstraintIdDiscriminant;
 typedef hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> hknpConstraintId;
 
 class hknpConstraint

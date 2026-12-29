@@ -2,28 +2,13 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
+#include "hknpCollisionTypes.h"
+#include "shared/hknpSparseCompactMap.h"
 
 // @f4 0x1415223a0
 namespace ns_hknpDynamicCompoundShape_updateAabb {
 class hkRefCountedProperties;
-class __declspec(align(16)) hknpShape : public hkReferencedObject
-{
-    hkUint16 m_flags;
-    hkUint8 m_numShapeKeyBits;
-    hkUint8 m_dispatchType;
-    hkReal m_convexRadius;
-    hkUint64 m_userData;
-    hkRefCountedProperties* m_properties;
-};
 
-template<class T>
-class hknpSparseCompactMap
-{
-    hkUint32 m_secondaryKeyMask;
-    hkUint32 m_sencondaryKeyBits;
-    hkArray<hkUint16> m_primaryKeyToIndex;
-    hkArray<T> m_valueAndSecondaryKeys;
-};
 
 class hknpCompositeShape : public hknpShape
 {

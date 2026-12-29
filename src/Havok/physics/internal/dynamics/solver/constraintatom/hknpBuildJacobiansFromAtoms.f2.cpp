@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <float.h>
+#include "shared/hkpSolverResults.h"
 
 // @f4 0x1419da4b0
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
@@ -716,10 +717,6 @@ struct hkpAngFrictionConstraintAtom {
   __forceinline int numSolverResults() const { return 2 * m_numFrictionAxes; }
 };
 
-class hkpSolverResults {
-public:
-  float m_impulseApplied, m_internalSolverData;
-};
 
 union SchemaHeader {
   float value;

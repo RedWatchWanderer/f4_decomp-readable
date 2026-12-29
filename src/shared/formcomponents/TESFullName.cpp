@@ -17,14 +17,13 @@
 #include "shared/ScatterGrowSlot.h"
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableCounts.h"
+#include "shared/FixedString.h"
+#include "shared/RefPtr.h"
 
 // @f4 0x1401596e0
 namespace ns_TESFullName_InitializeDataComponent {
 struct StringEntry;
 
-struct FixedString {
-    StringEntry* entry;
-};
 
 struct TaggedEntry {
     const void* dispatch;
@@ -77,10 +76,6 @@ void TESFullName_ClearDataComponent()
 // @f4 0x140159780
 namespace ns_TESFullName_CopyComponent {
 
-struct FixedString
-{
-    const char* text;
-};
 
 class TESFullName : public BaseFormComponent
 {
@@ -700,9 +695,6 @@ void BSTScatterTableBase_SetAtImpl_TESForm_BGSLocalizedString_BSTScatterTableKer
 
 // @f4 0x14015a1c0
 namespace ns_BSTScatterTableDefaultKVStorage_TESForm_BGSLocalizedString_ctor {
-struct RefPtr {
-    void* pointee;
-};
 
 void BSFixedStringCS_ctor_2(RefPtr* self, const RefPtr* rhs);
 
@@ -751,7 +743,6 @@ void* BGSLocalizedString_ctor_TESFullName(void* apThis)
 
 // @f4 0x14015a2c0
 namespace ns_BSTScatterTableBase_dtor_TESForm_BGSLocalizedString {
-struct MemoryManager;
 struct StringEntry;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -827,11 +818,6 @@ void WideStringTable::BSTScatterTableBase_dtor_TESForm_BGSLocalizedString()
 
 // @f4 0x14015a420
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESForm_BGSLocalizedString {
-struct MemoryManager;
-struct FixedString
-{
-    const char* text;
-};
 
 struct NamedBinding
 {

@@ -23,6 +23,10 @@
 #include "shared/Member38_Object.h"
 #include "shared/NiBinaryStream.h"
 #include "shared/ScatterEntry.h"
+#include "shared/BSTPointDefaultOps.h"
+#include "BSTArray_inst.h"
+#include "shared/NiQuaternion.h"
+#include "NiAVObject.h"
 
 // @f4 0x1416adcf0
 namespace ns_AnimationStanceDataUtils_InitSDM {
@@ -298,11 +302,6 @@ uint32_t BSTArray_Add_AnimationStanceFireLocationData_NiPoint3(BSTPointerArray* 
 namespace ns_BSTArray_Add_AnimationStanceNodeLocationData_AnimationBoneTransform {
 // src: PC_PDB_2019 0x1416ae5c0
 
-// Rotation quaternion (16 bytes, implicit copy).  src: PC_PDB_2019 (NiQuaternion: w, x, y, z)
-class NiQuaternion {
-public:
-    float w, x, y, z;
-};
 
 // Translation with the engine's user-written member-wise copy constructor (12 bytes).
 // Stand-in for NiPoint3, whose kit header does not declare its copy constructor yet.  src: PC_PDB_2019 (NiPoint3)
@@ -448,15 +447,6 @@ public:
     }
 };
 
-struct NiQuaternion {
-    NiQuaternion(const NiQuaternion& aOther)
-        : m_fW(aOther.m_fW), m_fX(aOther.m_fX), m_fY(aOther.m_fY), m_fZ(aOther.m_fZ) {}
-
-    float m_fW;
-    float m_fX;
-    float m_fY;
-    float m_fZ;
-};
 
 struct NiPoint3 {
     NiPoint3(const NiPoint3& aOther)
@@ -472,9 +462,6 @@ struct AnimationBoneTransform {
     NiPoint3 Translation;
 };
 
-template <class T>
-struct BSTPointDefaultOps {
-};
 
 template <class T, class Ops = BSTPointDefaultOps<T> >
 struct BSTPoint2 {
@@ -1143,7 +1130,6 @@ const void** ConstructAnimationBoneTransformStanceCreator(const void** creator, 
 namespace ns_AutoRegisterCreator_ctor_NiPoint3 {
 template <class T0>
 class AnimationStanceData;
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class IAnimationStanceData;
@@ -1742,7 +1728,6 @@ IBSTCreator<IAnimationStanceData>* AutoRegisterCreator_AnimationStanceData_NiPoi
 // @f4 0x1416b02d0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationBoneTransform {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -2016,15 +2001,7 @@ namespace ns_AnimationStanceData_AnimationBoneTransform_AddFireLocationData_floa
 struct AnimationBoneTransform;
 struct AnimationBoneTransformData;
 
-template <class T>
-class BSTPointDefaultOps
-{
-};
 
-template <class T, class Ops>
-class BSTPoint2 : public BSTPoint2Base<T>, public Ops
-{
-};
 
 template <class A, class B>
 struct BSTTuple
@@ -2162,13 +2139,7 @@ struct BSTTuple {
     Second second;
 };
 
-template <class T>
-class BSTPointDefaultOps {
-};
 
-template <class T, class Ops>
-class BSTPoint2 : public BSTPoint2Base<T> {
-};
 
 struct AnimationBoneTransformData;
 
@@ -2189,7 +2160,6 @@ public:
     uint64_t uiUnknown20;
 };
 
-class NiPoint3;
 
 template <class T> class AnimationStanceNodeLocationData;
 
@@ -2336,11 +2306,6 @@ struct BSTTuple {
     Value value;
 };
 
-template <class T, class Allocator>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    uint32_t Add(uint32_t key, const T& value);
-};
 
 uint32_t BSTArray_Add_AnimationStanceNodeLocationData_AnimationBoneTransform(void* array, uint32_t key, void* location);
 void AnimationStanceNodeLocationData_AnimationBoneTransform_Init(void* location, const AnimationBoneTransformData* data);
@@ -2550,7 +2515,6 @@ void BSTArrayBase_ctor(BSTArrayBase* base);
 
 extern const void* AnimationStanceData_NiPoint3_vftable[];
 
-class NiPoint3;
 class IAnimationStanceData;
 
 struct StanceArray
@@ -2653,7 +2617,6 @@ template <class T> struct BSTPoint2 {
     T x, y;
 };
 
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();
@@ -2698,8 +2661,6 @@ void BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<AnimationBo
 
 // @f4 0x1416b0d10
 namespace ns_AnimationStanceFireLocationData_AnimationBoneTransform_GenerateData {
-class MemoryManager;
-class NiAVObject;
 class NiPoint3;
 struct AnimationBoneTransform;
 extern void AnimationStanceDataUtils_TransformData(const AnimationBoneTransform& arInput, const NiAVObject* apSkeleton,
@@ -2723,7 +2684,6 @@ struct AnimationBoneTransform {
     NiPoint3 translation;
 };
 
-template<class T> struct BSTPointDefaultOps {};
 template<class T, class Ops = BSTPointDefaultOps<T> > struct BSTPoint2 {
     T x, y;
     BSTPoint2& operator=(const BSTPoint2& point) {
@@ -2861,7 +2821,6 @@ inline void Free(void* apMemory)
 // src: PC_PDB_2019 AnimationBoneTransform
 struct AnimationBoneTransform;
 // src: RTTI NiAVObject
-class NiAVObject;
 
 // src: PC_PDB_2019 AnimationStanceFireLocationData
 template <class T>
@@ -3076,7 +3035,6 @@ struct BSTTuple
 
 extern const NiPoint3 NiPoint3_ZERO;   // NiPoint3::ZERO
 
-class NiAVObject;
 
 struct AnimationBoneTransform
 {
@@ -3283,7 +3241,6 @@ namespace AnimationStanceDataUtils {
     void ConvertTransformData(const AnimationBoneTransformData& source, AnimationBoneTransform& dest);
 }
 
-template <class T> class BSTPointDefaultOps {};
 template <class T, class Ops> class BSTPoint2 {
 public:
     T x, y;
@@ -3373,23 +3330,11 @@ void Triangle::SetPoints(const Source* sources)
 
 // @f4 0x1416b1c20
 namespace ns_AnimationStanceData_AnimationBoneTransform_LoadBinary {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned* apuiInitFence);
 extern void MemoryManager_Deallocate(MemoryManager* self, void* apMem, bool abAlignmentRequired);
 
-class NiBinaryStream {
-public:
-    struct Methods {
-        void* operations[5];
-        size_t (*read)(NiBinaryStream*, void*, size_t);
-    } *methods;
-    size_t absolutePosition;
-    void Read(void* destination, size_t bytes) {
-        absolutePosition += methods->read(this, destination, bytes);
-    }
-};
 
 struct AnimationBoneTransform {
     float rotation[4];
@@ -3503,23 +3448,11 @@ bool AnimationStanceData<AnimationBoneTransform>::LoadBinary(NiBinaryStream& arS
 
 // @f4 0x1416b1e30
 namespace ns_AnimationStanceData_NiPoint3_LoadBinary {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned* apuiInitFence);
 extern void MemoryManager_Deallocate(MemoryManager* self, void* apMem, bool abAlignmentRequired);
 
-class NiBinaryStream {
-public:
-    struct Methods {
-        void* operations[5];
-        size_t (*read)(NiBinaryStream*, void*, size_t);
-    } *methods;
-    size_t absolutePosition;
-    void Read(void* destination, size_t bytes) {
-        absolutePosition += methods->read(this, destination, bytes);
-    }
-};
 
 
 template <class T> class AnimationStanceNodeLocationData {
@@ -3642,21 +3575,6 @@ void* MemoryManager_Allocate(void* memoryManager, uint64_t byteCount, unsigned i
 
 struct BSTPointDefaultOps {};   // src: PDB 1.10.155
 
-// src: F4SE (vtable order), PDB 1.10.155 (DoRead, m_uiAbsoluteCurrentPos)
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    virtual bool IsValid();
-    virtual void Seek(int64_t offset);
-    virtual uint64_t GetOffset();
-    virtual int64_t Unk_04(void* argument);
-    virtual uint64_t DoRead(void* buffer, unsigned int bytes);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-
-    // Reads through the stream's virtual reader and advances the absolute position.
-    void Read(void* buffer, unsigned int bytes) { m_uiAbsoluteCurrentPos += DoRead(buffer, bytes); }
-};
 
 struct AnimationBoneTransform {   // src: PDB 1.10.155 (name and size; fields reasoned)
     float translate[3];
@@ -3727,21 +3645,6 @@ void* MemoryManager_Allocate(void* memoryManager, uint64_t byteCount, unsigned i
 
 struct BSTPointDefaultOps {};   // src: PDB 1.10.155
 
-// src: F4SE (vtable order), PDB 1.10.155 (DoRead, m_uiAbsoluteCurrentPos)
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    virtual bool IsValid();
-    virtual void Seek(int64_t offset);
-    virtual uint64_t GetOffset();
-    virtual int64_t Unk_04(void* argument);
-    virtual uint64_t DoRead(void* buffer, unsigned int bytes);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-
-    // Reads through the stream's virtual reader and advances the absolute position.
-    void Read(void* buffer, unsigned int bytes) { m_uiAbsoluteCurrentPos += DoRead(buffer, bytes); }
-};
 
 struct NiPoint3 {   // src: PDB 1.10.155
     float x;
@@ -4003,14 +3906,6 @@ namespace ns_BSTArray_SetSize_AnimationStanceNodeLocationData {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
 
-// A point in space.  src: PC_PDB_2019 (class name)
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
 
 // The positions of the stance nodes.  src: PC_PDB_2019 (class layout)
 template <class T>

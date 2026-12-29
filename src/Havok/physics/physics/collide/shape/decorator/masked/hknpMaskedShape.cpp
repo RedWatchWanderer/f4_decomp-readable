@@ -8,6 +8,10 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "shared/hknpShapeKeyPath.h"
+#include "shared/HkReferencedObject.h"
+#include "havok_base.h"
+#include "shared/hknpCollisionQueryContext.h"
+#include "shared/hknpQueryFilterData.h"
 
 // @f4 0x141e14310
 namespace ns_hknpMaskedShape_ctor_hknpShape {
@@ -18,14 +22,6 @@ extern uint64_t PTR_hknpMaskedShape_vftable;
 uint32_t * hknpDecoratorShape_ctor_hknpShape(void);
 uint64_t * hknpMaskedShape_MaskWrapper_ctor(uint64_t *a1);
 
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf3();
-    virtual void vf2();
-    uint32_t m8; // +0x8
-};
 static inline void HkAddReference(void* p)
 {
     HkReferencedObject* __restrict o;
@@ -273,7 +269,6 @@ int hknpMaskedShape::calcSize() const { return 112; }
 // @f4 0x141e14570
 namespace ns_hknpMaskedShape_getShapeKeys {
 class hknpShapeKeyMask;
-struct hknpShapeKeyPath { unsigned int m_key; unsigned int m_pad; };
 
 class hknpShape
 {
@@ -572,24 +567,8 @@ public:
     __forceinline void operator=(const hkVector4f& o) { m_quad = o.m_quad; }
 };
 
-class hkAabb {
-public:
-    hkVector4f m_min;
-    hkVector4f m_max;
-};
 
-struct hkContainerHeapAllocator {};
-template <typename T, typename Alloc = hkContainerHeapAllocator>
-class hkArray;
 
-template <typename T>
-class hkPadSpu {
-public:
-    T m_storage;
-    __forceinline operator T() const { return m_storage; }
-    __forceinline T operator->() const { return m_storage; }
-    __forceinline void operator=(T v) { m_storage = v; }
-};
 
 class hkBaseObject {
 public:
@@ -743,12 +722,8 @@ void hknpMaskedShape::queryAabbImpl(
 
 // @f4 0x141e14770
 namespace ns_hknpMaskedShape_castRayImpl {
-// src: PC_PDB_2019 0x141e14770
-class hkVector4f { public: __m128 m_quad; hkVector4f(const hkVector4f& v) : m_quad(v.m_quad) {} };
 
-struct hknpCollisionQueryContext;
 struct hknpRayCastQuery;
-struct hknpQueryFilterData;
 class hknpCollisionQueryCollector;
 
 struct hknpShapeQueryInfo
@@ -1121,48 +1096,11 @@ void* hknpMaskedShape_MaskWrapper_dtor(Object* apArg1)
 namespace ns_hknpMaskedShape_MaskWrapper_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(uintptr_t)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    uint32_t m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {

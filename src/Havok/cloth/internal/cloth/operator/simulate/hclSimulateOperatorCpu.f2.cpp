@@ -6,6 +6,7 @@
 #include <math.h>
 #include <intrin.h>
 #include <windows.h>
+#include "shared/hclOperator.h"
 
 // @f4 0x141ebce50
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -125,10 +126,6 @@ public:
     float m_timestep;
     hclWorld* m_world;
     hclClothInstance* m_clothInstance;
-};
-class hclOperator : public hkReferencedObject {
-    hkStringPtr m_name;
-    unsigned m_operatorID;
 };
 class hclSimulateOperator : public hclOperator {
 public:

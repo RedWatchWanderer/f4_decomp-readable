@@ -12,6 +12,8 @@
 #include "shared/HashSlot.h"
 #include "shared/hkSignal.h"
 #include "shared/hkStringMapOperations.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hkCachedHashMap.h"
 
 // @f4 0x1418f42f0
 namespace ns_hknpSolverData_clear {
@@ -192,9 +194,6 @@ struct hknpBodyId
     hkUint32 m_value;
 };
 
-struct hknpManifold;
-class hknpMaterial;
-class hknpModifierManager;
 class hknpSimulationThreadContext;
 struct hknpStreamContactJacobian;
 template <int N> struct hknpMxContactJacobianBase;
@@ -348,17 +347,7 @@ public:
     hkUint8 m_bodyData3[0x90 - 0x72];
 };
 
-class hknpMotion
-{
-public:
-    hkUint8 m_motionData[0x80];
-};
 
-class hknpMaterial
-{
-public:
-    hkUint8 m_materialData[0x50];
-};
 
 class hknpMaterialLibrary
 {
@@ -786,16 +775,12 @@ struct hknpBodyId
     hkUint32 m_value;
 };
 
-struct hknpManifold;
-class hknpMaterial;
-class hknpModifierManager;
 class hknpSimulationThreadContext;
 struct hknpStreamContactJacobian;
 template <int N> struct hknpMxContactJacobianBase;
 class hknpCsContactJac;
 class hknpWorld;
 class hknpCsUint8Reader;
-struct hknpManifoldCollisionCache;
 
 namespace hknpContactSolverType
 {
@@ -808,12 +793,6 @@ namespace hknpContactSolverType
 
 struct hknpContactJacobian;
 
-struct hknpCollisionFlags
-{
-    __forceinline hknpCollisionFlags(hkUint32 bits) : m_bits(bits) {}
-
-    hkUint32 m_bits;
-};
 
 class hknpCsContactJacWriter : public hkBlockStream<hknpCsContactJac>::Writer
 {
@@ -1385,45 +1364,11 @@ void hknpMxContactJacobianBase<1>::copyFrom<1>(const hknpMxContactJacobianBase<1
 
 // @f4 0x1418f54e0
 namespace ns_hkArrayUtil_destruct_hknpSolverData_ThreadData {
-// src: PC_PDB_2019 0x0x
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Free(void* p, int numBytes);
-};
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkStringPtr
-{
-public:
-	void* m_ptr;
 
-	~hkStringPtr();
-};
 
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Free(void* p, int numBytes);
-};
-
-template <typename OPS, typename ALLOC>
-class hkCachedHashMap
-{
-public:
-	~hkCachedHashMap();
-
-	char m_pad[24];
-};
 
 namespace hkTrait
 {
@@ -1526,13 +1471,6 @@ template hkArrayOut<hknpSolverData::ThreadData, hkContainerHeapAllocator>::~hkAr
 namespace ns_hkArray_hknpCsAtomJacRange_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418f58b0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1614,14 +1552,6 @@ public:
     uint64_t unk48;
 };
 
-template <typename T>
-class hkArrayBase
-{
-public:
-    T* m_data;               // 0x00
-    int m_size;              // 0x08
-    int m_capacityAndFlags;  // 0x0c
-};
 
 template <typename T, typename Allocator>
 class hkArray : public hkArrayBase<T>
@@ -1652,13 +1582,6 @@ template hkArray<hknpCsContactJacRange, hkContainerHeapAllocator>::~hkArray();
 namespace ns_hknpGrid_hknpCsAtomJacRange_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418f5a10)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1690,13 +1613,6 @@ template struct hkArray<Elem>;
 namespace ns_hknpGrid_hknpCsContactJacRange_dtor {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1418f5a70)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1765,13 +1681,6 @@ void hknpCdPairStream_dtor(Object* apArg1)
 namespace ns_hknpCsAtomJacGrid_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418f5cb0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1803,13 +1712,6 @@ template struct hkArray<Elem>;
 namespace ns_hknpCsContactJacGrid_dtor {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1418f5d10)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1891,26 +1793,7 @@ namespace ns_hknpSolverData_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsSlot);
 extern unsigned int hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter's thread-local slot index
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(unsigned int numBytes);              // +0x08
-    virtual void blockFree(void* memory, unsigned int numBytes);   // +0x10
-};
 
-struct hkMemoryRouter
-{
-    static hkMemoryRouter& getInstance()
-    {
-        return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    }
-
-    hkMemoryAllocator& heap() { return *m_heap; }
-
-    char m_stack[0x58];
-    hkMemoryAllocator* m_heap;   // +0x58
-};
 
 class hknpSolverData
 {
@@ -2276,18 +2159,7 @@ LocalHashSlot* hkArrayBase_hknpCsContactJacRange_reserve(LocalHashTable* table, 
 
 // @f4 0x1418f65f0
 namespace ns_hkArrayBase_hknpCsAtomJacRange_setSize {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 class hkMemoryAllocator
 {
@@ -2397,22 +2269,6 @@ inline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
     return hkContainerHeapAllocator_s_alloc;
 }
 
-template<typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    hkArray()
-    {
-        this->m_data = 0;
-        this->m_size = 0;
-        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-    }
-
-    ~hkArray()
-    {
-        this->_clearAndDeallocate(Allocator::get(this));
-    }
-};
 
 class hkBlockStreamBase
 {
@@ -2530,13 +2386,6 @@ void hkArrayBase_hknpCsContactJacRange_setSize(hkArrayBase<hknpCsContactJacRange
 
 // @f4 0x1418f6720
 namespace ns_hkArrayBase_hknpSolverData_ThreadData_clear {
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-
-    const char* m_stringAndFlag;
-};
 
 namespace hkArrayUtil
 {
@@ -2796,13 +2645,6 @@ template hkArrayOut<hknpSolverData::ThreadData, hkContainerHeapAllocator>::~hkAr
 namespace ns_hkArray_hknpCsAtomJacRange_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418f6830)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -2810,22 +2652,6 @@ struct Elem {
     uint64_t f[8];
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hknpCsAtomJacRange_hkContainerHeapAllocator_clearAndDeallocate
@@ -2834,13 +2660,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_clearAndDeallocate_hknpCsContactJacRange_hknpSolverData {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1418f6890)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -2848,22 +2667,6 @@ struct Elem {
     uint64_t f[10];
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    ~hkArray() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hknpCsContactJacRange_hknpSolverData
@@ -2917,16 +2720,7 @@ namespace ns_hkArray_hknpCsAtomJacRange_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator
-{
-};
 
-enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
-struct hkResult
-{
-    hkResult(hkResultEnum value) : m_enum(value) {}
-    hkResultEnum m_enum;
-};
 
 class hkArrayUtil
 {
@@ -2952,14 +2746,6 @@ struct hknpCsAtomJacRange
     }
 };
 
-template <class Element>
-class hkArrayBase
-{
-protected:
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class Element, class Allocator>
 class hkArray : public hkArrayBase<Element>
@@ -2994,14 +2780,7 @@ namespace ns_hkArray_hknpCsContactJacRange_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator {};
 
-enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
-struct hkResult
-{
-    hkResult(hkResultEnum value) : m_enum(value) {}
-    hkResultEnum m_enum;
-};
 
 class hkArrayUtil
 {
@@ -3041,14 +2820,6 @@ struct hknpCsContactJacRange
     }
 };
 
-template <class Element>
-class hkArrayBase
-{
-protected:
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class Element, class Allocator>
 class hkArray : public hkArrayBase<Element>
@@ -3083,10 +2854,6 @@ namespace ns_hknpGrid_hknpCsAtomJacRange_setSize {
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkResult {
-    int32_t iEnum;
-    hkResult(int32_t aiEnum) : iEnum(aiEnum) {}
-};
 
 hkResult hkArrayUtil_reserve(hkMemoryAllocator& arAlloc, void* apArray, int32_t aiCapacity, int32_t aiElemSize);
 

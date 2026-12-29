@@ -10,6 +10,7 @@
 #include <cstdint>
 #include <xmmintrin.h>
 #include "shared/NiColor.h"
+#include "NiExtraData.h"
 
 // @f4 0x141bd0e80
 namespace ns_NiColorExtraData_CopyMembers {
@@ -54,12 +55,6 @@ extern "C" {
     void NiColorA_LoadBinary(void* param1, void* param2);
 }
 
-struct NiExtraData {
-    uint64_t unk_field_1;
-    uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    void* data_field;
-};
 
 void NiColorExtraData_LoadBinary(NiExtraData* self, void* stream) {
     NiExtraData_LoadBinary(self, stream);

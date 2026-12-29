@@ -23,12 +23,6 @@ struct hkArray {
     hkArray() : m_data(nullptr), m_size(0), m_capacity(static_cast<int>(0x80000000u)) {}
 };
 
-class hkReferencedObject {
-public:
-    unsigned int m_flags;
-    hkReferencedObject() : m_flags(0xffff0001u) {}
-    virtual ~hkReferencedObject() {}
-};
 
 class hclOperator : public hkReferencedObject {
 public:

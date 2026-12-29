@@ -4,13 +4,14 @@
 #include "TESForm.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include <intrin.h>
+#include "Actor.h"
+#include "shared/TESLeveledList.h"
 
 // The two vtables a scrap array's allocator functor switches between.  // src: RTTI
 extern "C" const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];   // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>::`vftable'
 extern "C" const unsigned char BSTArrayBase_IAllocatorFunctor_vftable[];   // BSTArrayBase::IAllocatorFunctor::`vftable'
 extern "C" unsigned __int64 BSTSingletonSDMBase_pinstanceS_ActorEquipManager;        // ActorEquipManager singleton instance
 
-class Actor;
 class TESGlobal;
 class ExtraDataList;
 
@@ -128,12 +129,6 @@ struct CalcedObjectArray   // BSTArray<CALCED_OBJECT, BSScrapArrayAllocator>
     BSTArrayBase base;                 // 0x18
 };
 
-// The leveled-list component of a leveled item.
-class TESLeveledList
-{
-public:
-    char unknown00[0x38];
-};
 
 // A leveled item: its leveled list follows the bound object at 0x68.
 struct TESLevItem : TESForm

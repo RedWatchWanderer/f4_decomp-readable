@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "shared/Handler.h"
 
 // @f4 0x1407a4810
 namespace ns_PathBuilderHide_BuildHidePath {
@@ -326,9 +327,6 @@ struct CountedRef {
     CountedObject* object;
 };
 
-struct Handler {
-    uint32_t field_00;
-};
 
 uint32_t PathingRequestHide_GetClassType();
 bool PathBuilderHide_BuildHidePath(CountedRef* target, SharedBlockRef* source);

@@ -10,6 +10,9 @@
 #include <new>
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
+#include "shared/BGSLocalizedString.h"
+#include "shared/BSTArrayIterator.h"
+#include "NiAVObject.h"
 
 // @f4 0x14030c6b0
 namespace ns_TESAmmo_ctor {
@@ -19,7 +22,6 @@ class BSFixedStringCS {
 public:
   ~BSFixedStringCS();
 };
-class BGSLocalizedString : public BSFixedStringCS { public: BGSLocalizedString(); };
 extern void BGSLocalizedString_SetString(BGSLocalizedString *self, const char *apData);
 class TESBoundObject {
 protected:
@@ -151,21 +153,6 @@ enum ForEachResult
 };
 }
 
-template <class T>
-class BSTArrayIterator
-{
-public:
-    explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    T& operator*() const { return *pEntry; }
-    BSTArrayIterator& operator++()
-    {
-        ++pEntry;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pEntry != arOther.pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -225,7 +212,6 @@ public:
     explicit BSScrapArray(uint32_t auiReserve = 0) : BSTArray<T, BSScrapArrayAllocator>(auiReserve) {}
 };
 
-class NiAVObject;
 class bhkPhysicsSystem;
 
 // src: reasoned layout (a physics system and the indices of its bodies to recalculate, 0x28 bytes)

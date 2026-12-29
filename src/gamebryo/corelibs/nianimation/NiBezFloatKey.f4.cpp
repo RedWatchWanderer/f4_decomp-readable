@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include <string.h>
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c4ad00
 namespace ns_NiBezFloatKey_CreateFromStream {
@@ -22,25 +23,6 @@ protected:
     static void UpdateInitState(char* pInstance, unsigned int* puiState);
 };
 
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual size_t DoRead(void* pvBuffer, size_t uiBytes);
-    virtual size_t DoWrite(const void* pvBuffer, size_t uiBytes);
-
-    size_t Read(void* pvBuffer, size_t uiBytes)
-    {
-        size_t uiRead = DoRead(pvBuffer, uiBytes);
-        m_uiAbsoluteCurrentPos += uiRead;
-        return uiRead;
-    }
-
-    size_t m_uiAbsoluteCurrentPos;
-};
 
 class NiStream {
 public:

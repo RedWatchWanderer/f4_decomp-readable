@@ -43,56 +43,8 @@ hkbModifierWrapper::hkbModifierWrapper(hkbNodeType nodeType)
 
 // @f4 0x141ef0fc0
 namespace ns_hkbModifierWrapper_ctor {
-class hkBaseObject {
-public:
-    virtual void* DeleteThis(uint32_t flags);
-};
 
-class hkReferencedObject : public hkBaseObject {
-public:
-    // Low 16 bits: reference count; high 16 bits: memory size (0 = not reference counted).
-    union RefWord {
-        uint32_t raw;
-        struct {
-            uint32_t count : 16;
-            uint32_t memSize : 16;
-        } bits;
-    };
-    union {
-        uint32_t m_memSizeAndRefCount;
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        } m_parts;
-    };
 
-    void addReference() const {
-        if (m_parts.m_memSizeAndFlags != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                RefWord word;
-                word.raw = m_memSizeAndRefCount;
-                oldValue = static_cast<long>(word.raw);
-                word.bits.count = word.bits.count + 1;
-                newValue = static_cast<long>(word.raw);
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(const_cast<uint32_t*>(&m_memSizeAndRefCount)), newValue,
-                                                 oldValue) != oldValue);
-        }
-    }
-};
-
-template <class T> class hkRefPtr {
-public:
-    hkRefPtr(const hkRefPtr& other) {
-        if (other.m_pntr) {
-            other.m_pntr->addReference();
-        }
-        m_pntr = other.m_pntr;
-    }
-
-    T* m_pntr;
-};
 
 struct hkArrayHeader {
     void* m_data;
@@ -220,74 +172,7 @@ namespace ns_hkbModifierWrapper_setModifier {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void __first_virtual_table_function__();
-    virtual const void* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
 
-    hkUint16 getMemorySizeAndFlags() const { return static_cast<hkUint16>(m_memSizeAndRefCount >> 16); }
-
-    // The low 16 bits are the reference count; objects without a memory size are not counted.
-    // (Havok declares these HK_FORCE_INLINE.)
-    __forceinline void addReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            hkUint32 oldValue;
-            hkUint32 newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue + 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
-                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
-        }
-    }
-
-    __forceinline void removeReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            hkUint32 oldValue;
-            hkUint32 newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
-                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
-            if ((newValue & 0xffff) == 0)
-            {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    mutable hkUint32 m_memSizeAndRefCount;
-};
-
-template<typename T>
-class hkRefPtr
-{
-public:
-    __forceinline void operator=(T* e)
-    {
-        if (e)
-        {
-            e->addReference();
-        }
-        if (m_pntr)
-        {
-            m_pntr->removeReference();
-        }
-        m_pntr = e;
-    }
-
-    T* m_pntr;
-};
 
 class hkbModifier : public hkReferencedObject
 {

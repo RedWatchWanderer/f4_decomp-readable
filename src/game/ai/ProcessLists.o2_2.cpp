@@ -5,25 +5,14 @@
 #include "BSSimpleList.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "NiRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x140f0d1d0
 namespace ns_ProcessLists_UpdateActorAnimScenegraph {
 // src: PC_PDB_2019 0x140f0d1d0
 
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-	long DecRefCount() { long c = _InterlockedDecrement(&m_uiRefCount); if (c == 0) DeleteThis(); return c; }
-	volatile long m_uiRefCount;  // 08
-};
 
-class NiAVObject : public NiRefObject
-{
-public:
-};
 
 extern float appTimer_fDelta;
 class AIProcess

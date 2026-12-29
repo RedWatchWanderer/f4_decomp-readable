@@ -11,35 +11,12 @@
 #include <math.h>
 #include "BSTArray.h"
 #include <new>
+#include "NiPointer.h"
+#include "shared/Part.h"
 
 // @f4 0x14083dc80
 namespace ns_VATSCamera_BaseCamera_InitCameraRoot {
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(const NiPointer& ptr)
-    {
-        return operator=(ptr.m_pObject);
-    }
-
-    NiPointer& operator=(T* pObject)
-    {
-        if (m_pObject != pObject)
-        {
-            T* pOld = m_pObject;
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 // A matrix row. Assignment goes through the by-value setter: the game copies the first component through a general
 // register and the other three through SSE registers, which is how this forwarding compiles.
 class __declspec(align(16)) NiPoint4
@@ -411,11 +388,6 @@ void* VATSCamera_Camera_GetState_VATSCamera_LookAtCameraState(const FieldHolder_
 
 // @f4 0x14083e150
 namespace ns_VATSCamera_Camera_GetState_VATSCamera_StationaryCameraState {
-// VATSCamera_Camera_GetState_VATSCamera_StationaryCameraState: returns the address of the part at +0x140 of the object held at +0xB0.
-// src: reasoned (name unknown)
-struct Part {
-    uint64_t unk00;  // 00
-};
 
 struct Inner {
     uint64_t unk00;  // 00
@@ -497,11 +469,6 @@ Part* Object::VATSCamera_Camera_GetState_VATSCamera_StationaryCameraState()
 
 // @f4 0x14083e170
 namespace ns_VATSCamera_Camera_GetState_VATSCamera_ActorLookCameraState {
-// VATSCamera_Camera_GetState_VATSCamera_ActorLookCameraState: returns the address of the part at +0x1B0 of the object held at +0xB0.
-// src: reasoned (name unknown)
-struct Part {
-    uint64_t unk00;  // 00
-};
 
 struct Inner {
     uint64_t unk00;  // 00

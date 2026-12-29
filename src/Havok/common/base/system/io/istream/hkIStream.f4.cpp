@@ -55,12 +55,6 @@ namespace ns_hkIstream_operator_shr_hkStringPtr {
 // through a temporary 128-character string buffer whose storage lives inline on the
 // stack, so the block given back on the way out is that buffer.
 
-// The reference-counted string pointer that streamed strings are assigned to.
-class hkStringPtr
-{
-public:
-	hkStringPtr& operator=(const char* str);
-};
 
 // The memory allocator interface; a block is returned through its fifth virtual.
 class hkMemoryAllocator
@@ -102,20 +96,6 @@ public:
 	int m_capacityAndFlags;
 };
 
-// A string with 128 characters of storage of its own, which is what a stream read fills.
-class hkStringBuf : public hkStringBase
-{
-public:
-	hkStringBuf()
-	{
-		m_capacityAndFlags = (int)0x80000080;
-		m_size = 1;
-		m_data = m_buffer;
-		m_buffer[0] = 0;
-	}
-
-	char m_buffer[128];
-};
 
 class hkIstream
 {

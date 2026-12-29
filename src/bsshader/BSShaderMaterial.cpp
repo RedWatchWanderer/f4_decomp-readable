@@ -8,6 +8,7 @@
 #include <new>
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14283ab50
 namespace ns_BSShaderMaterial_ctor {
@@ -16,13 +17,6 @@ void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
 void BSTArrayHeapAllocator_ctor(void* allocator);
 
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
 
 
 // A count of the owners of an object.  src: modding community (Buffout 4 PDB, name); layout src: reasoned

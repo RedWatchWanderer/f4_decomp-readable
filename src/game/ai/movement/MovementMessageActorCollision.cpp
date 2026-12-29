@@ -7,6 +7,8 @@
 #include "BSTArray.h"
 #include "shared/DispatchObject.h"
 #include "shared/Factory.h"
+#include "shared/MovementMessage.h"
+#include "shared/BSTDerivedCreator.h"
 
 // @f4 0x140f3b140
 namespace ns_MovementMessageActorCollision_ctor {
@@ -228,7 +230,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_Moveme
 namespace ns_AutoRegisterCreator_ctor_MovementMessageActorCollision {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
-class MovementMessage;
 class MovementMessageActorCollision;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
@@ -768,14 +769,8 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 
 class MovementMessageActorCollision;
 
-template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 
-// src: RTTI (.?AVMovementMessage@@)
-class MovementMessage : public BSIntrusiveRefCounted {
-public:
-    virtual ~MovementMessage() {}
-};
 
 // src: RTTI (slot 2 of BSTDerivedCreator<MovementMessageActorCollision, MovementMessage>'s vtable, shared by the factory classes built on it). Destroys an object
 // this creator made: deletes it through its virtual destructor.

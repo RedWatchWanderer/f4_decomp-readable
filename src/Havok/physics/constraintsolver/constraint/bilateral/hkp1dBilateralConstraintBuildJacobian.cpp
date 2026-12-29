@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <xmmintrin.h>
+#include "shared/hkpSolverResults.h"
 
 // @f4 0x1419e7d70
 namespace ns_hkMath_quadReciprocal_hkp1dBilateralConstraintBuildJacobian {
@@ -762,11 +763,6 @@ public:
     __forceinline void setRHS(hkSimdFloat32Parameter v) { m_linear0.setW(v); }
 };
 
-struct hkpSolverResults
-{
-    hkReal m_impulseApplied;
-    hkReal m_internalSolverData;
-};
 
 class hkpConstraintQueryIn
 {

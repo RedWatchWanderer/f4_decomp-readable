@@ -10,6 +10,7 @@
 #include <xmmintrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "shared/CriticalSection.h"
 
 // @f4 0x141e21cd0
 namespace ns_bhkThreadMemorySource_dtor {
@@ -409,10 +410,6 @@ namespace ns_bhkThreadMemorySource_Deallocate {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* section) throw();
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* section) throw();
 
-struct CriticalSection
-{
-    char data[0x28];
-};
 
 struct BSCriticalSection
 {
@@ -426,11 +423,6 @@ struct BSCriticalSection
     CriticalSection* section;
 };
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class bhkThreadMemorySource;
 
@@ -1427,9 +1419,6 @@ struct BSCriticalSection {
 
 struct HeapBlock;
 
-struct hkMemoryAllocator {
-    void* vtable;
-};
 struct IMemoryHeap {
     void* vtable;
 };

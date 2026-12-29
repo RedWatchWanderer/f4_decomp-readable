@@ -7,6 +7,13 @@
 #include <math.h>
 #include <xmmintrin.h>
 #include "shared/XMMATRIX.h"
+#include "AIProcess.h"
+#include "Actor.h"
+#include "shared/BSAudioManager.h"
+#include "MagicTarget.h"
+#include "shared/ProcessLists.h"
+#include "TESObjectREFR.h"
+#include "shared/BGSEquipIndex.h"
 
 // @f4 0x140ebc6c0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -17,28 +24,22 @@ namespace ns_PlayerCharacter_PositionPlayer {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-class AIProcess;
-class Actor;
 class BGSEncounterZone;
 class BGSTerrainManager;
-class BSAudioManager;
 class BSCullingProcess;
 class DynamicNavmesh;
 class IOManager;
 class ImageSpaceManager;
-class MagicTarget;
 class MoviePlayer;
 class NiCamera;
 class NiDirectionalLight;
 class PlayerCamera;
 class PlayerCharacter;
 class PlayerControls;
-class ProcessLists;
 class ShadowSceneNode;
 class Sky;
 class TES;
 class TESObjectCELL;
-class TESObjectREFR;
 class TESWorldSpace;
 class bhkWorld;
 class hknpBSWorld;
@@ -178,9 +179,6 @@ struct NiUpdateData {
     unsigned int uiRenderObjects; // 0x18
 };
 
-struct BGSEquipIndex {
-    unsigned int uiIndex;
-};
 
 struct CameraOwner {
     char pad00[0x140];

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <string.h>
+#include "MemoryManager.h"
 
 // @f4 0x142272120
 namespace ns_Scaleform_GFx_LoadBinaryTask_ctor {
@@ -509,7 +510,6 @@ void* Scaleform_GFx_LoadQueueEntryMT_scalar_deleting_dtor(Object* apArg1, int ap
 
 // @f4 0x142272b70
 namespace ns_Scaleform_GFx_LoadQueueEntryMT_LoadBinary_scalar_deleting_dtor {
-struct MemoryManager;
 
 extern void* Scaleform_GFx_LoadQueueEntryMT_LoadBinary_vftable;
 extern void* Scaleform_GFx_LoadQueueEntryMT_vftable;
@@ -562,7 +562,6 @@ Object* Scaleform_GFx_LoadQueueEntryMT_LoadBinary_scalar_deleting_dtor(Object* s
 
 // @f4 0x142272bf0
 namespace ns_Scaleform_GFx_LoadQueueEntryMT_LoadVars_scalar_deleting_dtor {
-struct MemoryManager;
 
 extern void* Scaleform_GFx_LoadQueueEntryMT_LoadVars_vftable;
 extern void* Scaleform_GFx_LoadQueueEntryMT_vftable;

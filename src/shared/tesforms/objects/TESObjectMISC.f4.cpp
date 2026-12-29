@@ -3,6 +3,7 @@
 #include "IKeywordFormBase.h"
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
+#include "shared/BGSLocalizedString.h"
 
 // @f4 0x1403444d0
 namespace ns_TESObjectMISC_dtor {
@@ -16,7 +17,6 @@ class BSFixedStringCS {
 public:
   ~BSFixedStringCS();
 };
-class BGSLocalizedString : public BSFixedStringCS {};
 class TESBoundObject {
   char boundState[0x60];
 

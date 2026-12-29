@@ -12,6 +12,14 @@
 #include "BSSpinLock.h"
 #include <memory>
 #include <new>
+#include "shared/SWFToCodeFunctionHandler.h"
+#include "ENUM_FORM_ID.h"
+#include "NiAVObject.h"
+#include "TESObjectREFR.h"
+#include "shared/BSGFxShaderFXTarget.h"
+#include "shared/BSInputEventUser.h"
+#include "shared/NiQuaternion.h"
+#include "shared/OwnedObject.h"
 
 // @f4 0x140b10ce0
 namespace ns_CookingMenu_dtor {
@@ -35,11 +43,6 @@ public:
     }
 };
 
-class SWFToCodeFunctionHandler {
-public:
-    virtual ~SWFToCodeFunctionHandler();
-    uint64_t pad08;
-};
 
 class BSInputEventUser {
 public:
@@ -1070,20 +1073,7 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// The kinds of forms.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
-enum ENUM_FORM_ID {
-    kARMO = 0x1d,
-    kMISC = 0x23,
-    kWEAP = 0x2b,
-};
 
-// A record of the game's data.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint8_t pad08[0x12];
-    uint8_t formType;         // +1A
-};
 
 // An object that can be placed in the world.  src: PC_PDB_2019 (class name)
 class TESBoundObject : public TESForm {
@@ -1105,7 +1095,6 @@ public:
     T* end() const { return size == 0 ? 0 : static_cast<T*>(data) + size; }
 };
 
-class NiAVObject;
 class BGSKeyword;
 class BGSComponent;
 
@@ -1213,12 +1202,9 @@ struct Unknown_Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-class TESForm;
 class TESBoundObject;
-class TESObjectREFR;
 class BGSConstructibleObject;
 class BGSPerk;
-class BSGFxShaderFXTarget;
 class ButtonHintBar;
 class ExtraDataList;
 
@@ -1262,19 +1248,7 @@ struct Unknown_HeapArray {
 };
 
 
-// The input handler part of a menu.  src: PC_PDB_2019 BSInputEventUser (layout)
-class BSInputEventUser {
-public:
-    const void* const* vtable;
-    bool InputEventHandlingEnabled;
-};
 
-// The Flash callback part of a menu.  src: PC_PDB_2019 SWFToCodeFunctionHandler
-class SWFToCodeFunctionHandler {
-public:
-    const void* const* vtable;
-    void* pRefCountImpl;
-};
 
 // The base of every menu.  src: PC_PDB_2019 IMenu (layout)
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
@@ -1313,13 +1287,6 @@ public:
 
 
 
-// A rotation quaternion.  src: PC_PDB_2019 NiQuaternion
-struct NiQuaternion {
-    float w;
-    float x;
-    float y;
-    float z;
-};
 
 // One item of an inventory.  src: PC_PDB_2019 BGSInventoryItem (layout)
 struct BGSInventoryItem {
@@ -1488,7 +1455,6 @@ namespace ns_CookingMenu_lambda_df302c8a_operator_call {
 // src: symbol map
 class BSString;
 // src: RTTI
-class TESForm;
 struct MenuValue;
 
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objectInterface, MenuValue* value, uint64_t data);
@@ -1547,7 +1513,6 @@ struct MenuValue
 };
 
 
-struct OwnedObject;
 extern uint64_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(uint64_t* manager, int* state);
@@ -1812,12 +1777,9 @@ struct Unknown_Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-class TESForm;
 class TESBoundObject;
-class TESObjectREFR;
 class BGSConstructibleObject;
 class BGSPerk;
-class BSGFxShaderFXTarget;
 class ButtonHintBar;
 class ExtraDataList;
 
@@ -1861,19 +1823,7 @@ struct Unknown_HeapArray {
 };
 
 
-// The input handler part of a menu.  src: PC_PDB_2019 BSInputEventUser (layout)
-class BSInputEventUser {
-public:
-    const void* const* vtable;
-    bool InputEventHandlingEnabled;
-};
 
-// The Flash callback part of a menu.  src: PC_PDB_2019 SWFToCodeFunctionHandler
-class SWFToCodeFunctionHandler {
-public:
-    const void* const* vtable;
-    void* pRefCountImpl;
-};
 
 // The base of every menu.  src: PC_PDB_2019 IMenu (layout)
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
@@ -1912,13 +1862,6 @@ public:
 
 
 
-// A rotation quaternion.  src: PC_PDB_2019 NiQuaternion
-struct NiQuaternion {
-    float w;
-    float x;
-    float y;
-    float z;
-};
 
 // One item of an inventory.  src: PC_PDB_2019 BGSInventoryItem (layout)
 struct BGSInventoryItem {
@@ -2121,19 +2064,7 @@ public:
 };
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
-class __declspec(novtable) SWFToCodeFunctionHandler
-{
-public:
-    virtual void Dummy0();
-    uint64_t field08;
-};
 
-class __declspec(novtable) BSInputEventUser
-{
-public:
-    virtual void Dummy1();
-    uint64_t field18;
-};
 
 class GameMenuBase_ExamineMenu_ctor_WorkbenchMenuBase : public SWFToCodeFunctionHandler, public BSInputEventUser
 {

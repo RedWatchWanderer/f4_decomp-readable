@@ -51,6 +51,24 @@
 #include "shared/TraversalNode.h"
 #include "shared/TreeBlock.h"
 #include "shared/Vector3.h"
+#include "shared/NiQuaternion.h"
+#include "shared/Visitor.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
+#include "shared/FixedString.h"
+#include "shared/HandleManager.h"
+#include "shared/NoOpFunctor.h"
+#include "NiPoint4.h"
+#include "shared/ScatterEntry.h"
+#include "Setting.h"
+#include "shared/BSTArrayIterator.h"
+#include "BSNonReentrantSpinLock.h"
+#include "BSTSingletonSDM.h"
+#include "NiObjectNET.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/HandleRefObject.h"
+#include "BSTArray_inst.h"
+#include "shared/OwnedObject.h"
 
 // @f4 0x1402acc00
 namespace ns_BSDismember_lambda_3917b636_operator_call {
@@ -261,59 +279,10 @@ namespace ns_BSDismembermentExtraData_ClearAndDetachAllObjectsForBodyPart {
 // addr: 0x1402ad560
 // src: public symbol name, PC_PDB_2019 0x1402ad560
 
-class NiAVObject;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void Delete();
 
-    long DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0)
-            Delete();
-        return count;
-    }
 
-    long refCount;
-};
 
-class NiAVObject : public NiRefObject
-{
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-template <class T>
-class BSTArrayIterator : public BSTArrayIteratorBase
-{
-public:
-    explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    BSTArrayIterator(const BSTArrayIterator& arOther) : pEntry(arOther.pEntry) {}
-
-    bool operator!=(const BSTArrayIterator& arOther) const { return pEntry != arOther.pEntry; }
-    BSTArrayIterator& operator++() { ++pEntry; return *this; }
-    T& operator*() const { return *pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator>
 class LocalBSTArray : public Allocator, public BSTArrayBase
@@ -354,14 +323,6 @@ public:
     }
 };
 
-class NiExtraData
-{
-public:
-    virtual ~NiExtraData();
-
-    uint64_t unk08;
-    uint64_t unk10;
-};
 
 enum LIMB_ENUM
 {
@@ -581,16 +542,6 @@ template<class T> struct NiPointer {
         }
     }
 };
-struct NiPoint4 {
-    float x, y, z, w;
-    void Set(float a, float b, float c, float d) {
-        x = a;
-        y = b;
-        z = c;
-        w = d;
-    }
-    void operator=(const NiPoint4& p) { Set(p.x, p.y, p.z, p.w); }
-};
 struct LimbAttachment {
     void* owner;
     void* attachment;
@@ -678,10 +629,6 @@ struct FinalizeDismembermentMap {
     void Reset();
 };
 
-// Spin lock guarding the finalize map. // src: PDB 1.10.155 BSNonReentrantSpinLock
-struct BSNonReentrantSpinLock {
-    unsigned int uiLock;
-};
 
 // Dismemberment manager singleton; the stateless singleton base leaves the 128-byte
 // aligned state ring to start at offset 0x80.
@@ -928,13 +875,6 @@ namespace BSTLocklessQueue
     };
 }
 
-template <class T>
-class BSTSingletonSDMOpStaticBuffer;
-template <class T, template <class> class Policy>
-class BSTSingletonSDM
-{
-    uint8_t unknown00;
-};
 
 // src: PC_PDB_2019
 class BGSDismembermentManager
@@ -1266,8 +1206,7 @@ bool BGSDismembermentManager_FindValidOffset(void* unused, void* ref, uint64_t v
 
 // @f4 0x1402b0030
 namespace ns_BGSDismembermentManager_FindDismemberBone {
-class BSSubIndexTriShape;class NiTransform;struct DISMEMBERMENT_CREATION_DATA;
-template<class T>class NiPointer {public:T* pointer;};
+class BSSubIndexTriShape;struct DISMEMBERMENT_CREATION_DATA;
 struct BoneVisitor {DISMEMBERMENT_CREATION_DATA const* input;NiTransform* transform;bool* found;};
 extern int BSDismember_lambda_566f5ad3_operator_call(BoneVisitor*,NiPointer<BSSubIndexTriShape> const*);
 template<class T,class A>class BSTArray:public A,public BSTArrayBase {public:
@@ -1561,7 +1500,6 @@ void BGSDismembermentManager_ApplyDismemberment(Manager* self, Data* data)
 
 // @f4 0x1402b0b30
 namespace ns_BGSDismembermentManager_MergePreviousSeveredLimbs {
-class NiObject;
 extern void BSTScatterTableBase_dtor_NiObject_bool_256(void *table);
 extern void BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(void *table);
 
@@ -1624,7 +1562,6 @@ class NiCullingProcess;
 class NiGeometry;
 class NiLight;
 class NiNode;
-class NiObject;
 class NiObjectGroup;
 class NiParticleSystem;
 class NiParticles;
@@ -1641,52 +1578,6 @@ class bhkLimitedHingeConstraint;
 class bhkNPCollisionObject;
 class bhkNiCollisionObject;
 class bhkRigidBody;
-class NiObject : public NiRefObject {
-public:
-  NiObject *Clone(NiCloningProcess &);
-  virtual NiRTTI const *GetRTTI() const;
-  virtual NiNode *IsNode();
-  virtual NiNode const *IsNode() const;
-  virtual NiSwitchNode *IsSwitchNode();
-  virtual BSFadeNode *IsFadeNode();
-  virtual BSMultiBoundNode *IsMultiBoundNode();
-  virtual BSGeometry *IsGeometry();
-  virtual NiTriStrips *IsTriStrips();
-  virtual BSTriShape *IsTriShape();
-  virtual BSDynamicTriShape *IsDynamicTriShape();
-  virtual BSSegmentedTriShape *IsSegmentedTriShape();
-  virtual BSSubIndexTriShape *IsSubIndexTriShape();
-  virtual NiGeometry *IsNiGeometry();
-  virtual NiTriBasedGeom *IsNiTriBasedGeom();
-  virtual NiTriShape *IsNiTriShape();
-  virtual NiParticles *IsParticlesGeom();
-  virtual NiParticleSystem *IsParticleSystem();
-  virtual BSLines *IsLinesGeom();
-  virtual NiLight *IsLight();
-  virtual bhkNiCollisionObject *IsBhkNiCollisionObject();
-  virtual bhkBlendCollisionObject *IsBhkBlendCollisionObject();
-  virtual bhkRigidBody *IsBhkRigidBody() const;
-  virtual bhkLimitedHingeConstraint *IsBhkLimitedHingeConstraint();
-  virtual bhkNPCollisionObject *IsbhkNPCollisionObject();
-  virtual NiObject *CreateClone(NiCloningProcess &);
-  virtual void LinkObject(NiStream &);
-  virtual void unresolved_vfunc_28();
-  virtual bool RegisterStreamables(NiStream &stream);
-  virtual void SaveBinary(NiStream &);
-  virtual bool IsEqual(NiObject *pObject);
-  virtual void ProcessClone(NiCloningProcess &kCloning);
-  virtual unsigned int GetBlockAllocationSize() const;
-  virtual void PostLinkObject(NiStream &);
-  virtual NiRTTI const *GetStreamableRTTI() const;
-  virtual void SetGroup(NiObjectGroup *);
-  virtual NiObjectGroup *GetGroup() const;
-  virtual NiControllerManager *IsNiControllerManager();
-  virtual void unresolved_vfunc_39();
-};
-class NiObjectNET : public NiObject {
-public:
-  char namedObjectState[0x18];
-};
 class NiAVObject : public NiObjectNET {
 public:
   virtual void UpdateControllers(NiUpdateData &arData);
@@ -1721,11 +1612,6 @@ public:
   virtual void DetachChild(NiAVObject *pkChild);
   virtual void DetachChild(NiAVObject *pkChild,
                            NiPointer<NiAVObject> &aspAVObject);
-};
-class BSTObjectArenaScrapAllocBase {
-public:
-  BSTObjectArenaScrapAllocBase() throw();
-  void *pArena;
 };
 class BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
 public:
@@ -2040,11 +1926,6 @@ public:
   virtual void DetachChild(NiAVObject *pkChild,
                            NiPointer<NiAVObject> &aspAVObject);
 };
-class BSTObjectArenaScrapAllocBase {
-public:
-  BSTObjectArenaScrapAllocBase() throw();
-  void *pArena;
-};
 class BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
 public:
   BSTObjectArenaScrapAlloc() : uiUsed(0), uiShift(6) {}
@@ -2136,7 +2017,6 @@ struct BodyPartVisitor {
 struct CollisionVisitor {
   CollisionSet &collisionObjects;
 };
-class HandleManager;
 struct HandleEntry {
   unsigned iHandleEntryBits;
   BSHandleRefObject *pObject;
@@ -2533,7 +2413,6 @@ uint32_t CollectGeometryVisitor::BSDismember_lambda_95892aa1_operator_call(Geome
 namespace ns_BSDismember_AttachSkinPart {
 // src: PC_PDB_2019 0x1402b1ef0
 // Private layouts: the shared headers do not define these game types yet.
-struct NiObject;
 class NiNode;
 
 void BSTScatterTableBase_dtor_NiObject_bool_256(void* table) throw();
@@ -2973,9 +2852,7 @@ namespace ns_RemoveCollisionFromChildren_BSDismember {
 
 class NiNode;
 class NiCollisionObject;
-class NiExtraData;
 class NiTimeController;
-class TESObjectREFR;
 class hkTaskQueue;
 class hkbnpPhysicsInterface;
 class bhkIWorldStepListener;
@@ -2989,47 +2866,8 @@ public:
     void unmarkForRead();
 };
 
-// src: RTTI and modding community
-// src: modding community
-class NiObjectNET : public NiObject
-{
-public:
-    const char* m_kName;
-    NiTimeController* m_spControllers;
-    NiExtraData** m_ppkExtra;
-};
 
-// src: RTTI and modding community
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(const NiPointer&);
-    ~NiPointer();
 
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-
-private:
-    T* m_pObject;
-};
-
-// src: modding community
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiTransform m_kPreviousWorld;
-    NiBound m_kWorldBound;
-    NiPointer<NiCollisionObject> m_spCollisionObject;
-    uint64_t m_uiFlags;
-    TESObjectREFR* m_pUserData;
-    float m_fFadeAmount;
-    uint32_t m_uiLastUpdatedFrameCounter;
-};
 
 // src: RTTI and modding community
 template <class T>
@@ -3398,14 +3236,6 @@ BSVisit::BSVisitControl lambda_452de65a62ce5b93e78b4dd5f0b60022::BSDismember_lam
 
 // @f4 0x1402b2e40
 namespace ns_FinalizeDismembermentForActor {
-// src: reasoned from the reference bookkeeping at 0x20/0x28 shared with the other reference helpers.
-struct HandleRefObject
-{
-    virtual void unk000();
-    virtual void DeleteThis();
-
-    long refCount;             // 0x08
-};
 
 // src: reasoned; the reference object the handle lookup returns.
 struct Reference
@@ -3547,7 +3377,6 @@ void FinalizeDismembermentForActor(uint32_t* handle, VisitOwner* owner)
 
 // @f4 0x1402b2f60
 namespace ns_BSDismember_lambda_e8687ea8_operator_call {
-class TESObjectREFR;
 
 template <int A, int B>
 class BSUntypedPointerHandle
@@ -4024,10 +3853,6 @@ struct AttachmentList
     uint32_t count;
 };
 
-struct FixedString
-{
-    const char* text;
-};
 
 extern FixedString BSDismember_BSShaderDismembermentExtraData_sTag;
 
@@ -4849,9 +4674,6 @@ public:
     };
 };
 
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >
-{
-};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
@@ -5902,10 +5724,6 @@ struct Cls {
     uint32_t count;
 };
 
-struct RefCounted {
-    void* unk00;
-    volatile long refCount;
-};
 
 extern "C" uint32_t BSTObjectArena_Add_NiAVObject_16(Cls* self, RefCounted* item)
 {
@@ -5966,7 +5784,6 @@ namespace ns_BSTBTreePolicy_ClearNode_NiPointer {
 // src: PC_PDB_2019 0x1402b7ee0
 
 struct Node;
-struct NoOpFunctor {};
 
 struct Pool {
     uint8_t pad0[0x0C];
@@ -7039,15 +6856,7 @@ enum ForEachResult {
 };
 }  // namespace BSContainer
 
-struct NiMatrix3 {  // src: PDB 1.10.155
-    float m_pEntry[3][4];
-};
 
-struct NiTransform {  // src: PDB 1.10.155
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
 // One severed limb the manager spawned for a cut.  src: PDB 1.10.155
 struct SeveredLimbData {
@@ -7117,14 +6926,6 @@ public:
     virtual const NiRTTI* GetRTTI() const;   // slot 2 (+0x10)
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (NiTObjectArray<NiPointer<NiAVObject> > at NiNode +0x120)
 template <class T>
@@ -7268,19 +7069,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 
 // The collision object of a scene-graph object.  src: RTTI
@@ -7498,12 +7286,6 @@ public:
     virtual NiNode* IsNode() const;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-    operator T*() const { return m_pObject; }
-};
 
 template <class T>
 class NiTObjectArray {
@@ -7612,7 +7394,6 @@ BSContainer::ForEachResult NiNode::ForEachChild(const BSDismember::CloneChildren
 
 // @f4 0x1402b90b0
 namespace ns_NiNode_ForEachChild_lambda_ec2ceb63 {
-class BSFixedString;
 class NiNode;
 
 namespace BSContainer
@@ -8289,7 +8070,6 @@ void BSTScatterTableBase_KillTable_BSPointerHandle_FinalizeDismembermentData(Tab
 
 // @f4 0x1402ba3e0
 namespace ns_BSTScatterTableBase_KillTable_lambda_2c9595df {
-struct OwnedObject;
 struct PoolEntryObject;
 struct VisitOwner;
 
@@ -9069,14 +8849,6 @@ class BSMultiBoundNode;
 class BSGeometry;
 class NiRTTI;
 
-template <class T>
-class NiPointer {
-public:
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiObject : public NiRefObject {
 public:
@@ -9655,7 +9427,6 @@ public:
     NiTObjectArray children;
 };
 
-class Visitor;
 
 uint32_t BSDismember_lambda_9a7bc4a3_operator_call(Visitor* visitor, NiNode* node);
 
@@ -9727,7 +9498,6 @@ public:
     NiTObjectArray children;
 };
 
-class Visitor;
 
 uint32_t BSDismember_lambda_9eb2dc37_operator_call(Visitor* visitor, NiNode* node);
 
@@ -10602,22 +10372,7 @@ struct BSTObjectArenaHeapAlloc {
 };
 
 
-// A pointer that holds a reference to a Gamebryo object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-    T* object;
-};
 
-// src: PC_PDB_2019 (class name)
-class NiAVObject : public NiRefObject {
-};
 // A pair of values.  src: PC_PDB_2019 (class name)
 template <class T1, class T2>
 struct BSTTuple {
@@ -10900,7 +10655,6 @@ void DestroyPagedQueue(PagedQueue* q) {
 
 // @f4 0x1402bcad0
 namespace ns_BSTScatterTableBase_dtor_FinalizeDismembermentData {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -12029,7 +11783,6 @@ void* VATSCommand_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1402bdb00
 namespace ns_BSTArray_BSDismember_DismemberCSData_BSTArrayHeapAllocator_Add {
-struct Form;
 
 class BSTArrayHeapAllocator
 {
@@ -12181,28 +11934,7 @@ namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Add {
 // Reserves a slot in the arena, copy-constructs the element into it and
 // returns the index of the new element.
 
-struct NiPoint3
-{
-    float x;    // +0x00
-    float y;    // +0x04
-    float z;    // +0x08
 
-    NiPoint3(const NiPoint3& arOther)
-        : x(arOther.x), y(arOther.y), z(arOther.z) // member-wise copy
-    { }
-};
-
-struct NiQuaternion
-{
-    float w;    // +0x00
-    float x;    // +0x04
-    float y;    // +0x08
-    float z;    // +0x0C
-
-    NiQuaternion(const NiQuaternion& arOther)
-        : w(arOther.w), x(arOther.x), y(arOther.y), z(arOther.z) // member-wise copy
-    { }
-};
 
 #define LocalHavokBodySaveLoad HavokBodySaveLoad
 struct LocalHavokBodySaveLoad
@@ -13432,12 +13164,6 @@ public:
 };
 
 
-struct NiTransform
-{
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 class NiAVObject : public NiObjectNET
 {
 public:
@@ -13453,14 +13179,6 @@ public:
     unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel, ucPreviousMeshLODLevel;
 };
 
-template<class T> class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-    T* m_pBase;
-    uint16_t m_usMaxSize;
-    uint16_t m_usSize;
-};
 
 namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 
@@ -13979,10 +13697,6 @@ inline XMMATRIX_ XMMatrixRotationY_(float Angle)
     return M;
 }
 
-class NiPoint4 {
-public:
-    __m128 m_kVector;
-};
 
 class NiMatrix3 {
 public:
@@ -14244,14 +13958,6 @@ void BSTHashMapBase_QContainsKey_FinalizeDismembermentData(Object* apArg1)
 
 // @f4 0x1402bf820
 namespace ns_BSTHashMapBase_QContainsKey_BSDismember {
-class BSFixedString {
-public:
-    const char* QString() const;
-    bool operator==(const BSFixedString& other) const { return entry == other.entry; }
-
-private:
-    const void* entry;
-};
 struct BSTObjectArenaScrapAlloc;
 
 namespace BSDismember {
@@ -15039,12 +14745,6 @@ have_node:
 
 // @f4 0x1402c0270
 namespace ns_BSTScatterTableKernel_SetAt_BSDismember_2 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -15448,15 +15148,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismember(void) {
 
 // @f4 0x1429bfb70
 namespace ns_init_BGSDismembermentManager_bDisplayCutPlanes {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -15480,15 +15172,7 @@ void InitINISetting_bDisplayCutPlanes_Dismemberment()
 
 // @f4 0x1429bfbd0
 namespace ns_init_BGSDismembermentManager_iNumSteps {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -15615,15 +15299,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSDismember()
 
 // @f4 0x1429bfd40
 namespace ns_init_BSDismember_bDebugDismemberments {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton

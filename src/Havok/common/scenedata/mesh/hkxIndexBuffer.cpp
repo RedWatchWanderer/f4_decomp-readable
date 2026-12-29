@@ -3,6 +3,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141ab9a50
 namespace ns_hkxIndexBuffer_getNumTriangles {
@@ -49,40 +50,9 @@ namespace ns_hkxIndexBuffer_getTriangleIndices {
 // (Havok/Common/SceneData/Mesh/hkxIndexBuffer.cpp): the three vertex indices of a triangle of a list or strip buffer,
 // from the 16-bit indices when there are any, else from the 32-bit ones; -1 (and false) for anything else.
 
-// src: Havok (hkReferencedObject: vtable, memory size and reference count)
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
 
-    unsigned short m_memSizeAndFlags;   // 08
-    short m_referenceCount;             // 0a
-};
-
-// src: Havok (hkEnum<ENUM, STORAGE>)
-template <class ENUM, class STORAGE>
-class hkEnum
-{
-public:
-    operator ENUM() const { return (ENUM)m_storage; }
-
-    STORAGE m_storage;
-};
 
 // src: Havok (hkArray<T, hkContainerHeapAllocator>, reduced)
-class hkContainerHeapAllocator;
-template <class T, class Allocator = hkContainerHeapAllocator>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    T& operator[](int i) { return m_data[i]; }
-    const T& operator[](int i) const { return m_data[i]; }
-
-    T* m_data;                 // 00
-    int m_size;                // 08
-    int m_capacityAndFlags;    // 0c
-};
 
 // src: PC_PDB_2019 (hkxIndexBuffer)
 class hkxIndexBuffer : public hkReferencedObject

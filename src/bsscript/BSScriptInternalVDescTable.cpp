@@ -114,10 +114,6 @@ void VDescTable::RemoveTable()
 
 // @f4 0x142794390
 namespace ns_BSScript_Internal_StackIndexMap_dtor {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 

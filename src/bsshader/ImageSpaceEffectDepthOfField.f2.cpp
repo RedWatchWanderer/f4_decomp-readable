@@ -1,19 +1,14 @@
 // Functions of bsshader/ImageSpaceEffectDepthOfField in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "shared/NiTPrimitiveArray.h"
+#include "NiPointer.h"
+#include "shared/ImageSpaceEffect.h"
 
 // @f4 0x1428d0e10
 namespace ns_ImageSpaceEffectDepthOfField_IsActive {
-template<class T> class NiTPrimitiveArray {
-public:
-    virtual ~NiTPrimitiveArray();
-    T* pData;
-    unsigned short usMaxSize, usSize, usESize, usGrowBy;
-};
-template<class T> class NiPointer { public: T* pObject; };
 class BSTriShape;
 class NiTexture;
-class ImageSpaceEffect;
 namespace BSGraphics { class Texture; }
 struct ImageSpaceBaseData {
     float fHDRDataA[9];

@@ -8,12 +8,16 @@
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "Actor.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "shared/SyncQueueObj.h"
+#include "NiPoint3A.h"
+#include "MagicTarget.h"
+#include "ActorState.h"
 
 // @f4 0x140f1c740
 namespace ns_RefrInteraction_IsInteractionTarget {
-// An actor.  src: RTTI (Actor)
-class Actor : public TESObjectREFR {
-};
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer)
 template <class T>
@@ -58,10 +62,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -74,9 +74,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -147,11 +144,6 @@ public:
 };
 
 
-// An object on the synchronized queue.  src: PC_PDB_2019 SyncQueueObj
-class SyncQueueObj : public BSIntrusiveRefCounted {
-public:
-    virtual ~SyncQueueObj();
-};
 
 // An actor's interaction with a reference.  src: PC_PDB_2019 RefrInteraction
 class RefrInteraction : public SyncQueueObj {
@@ -173,20 +165,6 @@ bool RefrInteraction::IsInteractionTarget(const TESObjectREFR* apTargetRefr) con
 
 // @f4 0x140f1c960
 namespace ns_RefrInteraction_GetTargetAsActor {
-// src: PC_PDB_2019 0x140f1c960
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis() throw();
-    volatile long m_uiRefCount;
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 class Actor;
 class TESObjectREFR
@@ -227,19 +205,12 @@ public:
 template <int A, int B> class BSUntypedPointerHandle { public: unsigned int uiHandle; };
 template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public H {};
 
-class HandleManager;
 template <class T, class M> class BSPointerHandleManagerInterface
 {
 public:
     static bool GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& aspPointer) throw();
 };
 
-class SyncQueueObj
-{
-public:
-    virtual ~SyncQueueObj();
-    char pad08[0x8];
-};
 
 class RefrInteraction : public SyncQueueObj
 {
@@ -526,9 +497,6 @@ class ExtraDataList;
 class BGSInventoryList;
 struct LOADED_REF_DATA;
 
-// A NiPoint3 aligned to 16 bytes.  src: PC_PDB_2019 NiPoint3A
-class __declspec(align(16)) NiPoint3A : public NiPoint3 {
-};
 
 // The placement of a reference.  src: PC_PDB_2019 OBJ_REFR
 struct OBJ_REFR {
@@ -619,10 +587,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -635,9 +599,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -693,7 +654,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     return spSmartPointerOut.m_pObject != nullptr;
 }
 
-class Actor;
 
 // Something queued to be synced with the game thread.  src: PC_PDB_2019 SyncQueueObj (BSIntrusiveRefCounted at 8)
 class SyncQueueObj {
@@ -726,7 +686,6 @@ bool RefrInteraction::GetTargetHas3D() const
 
 // @f4 0x140f1d7b0
 namespace ns_RefrInteraction_ClearHelper {
-class HandleManager;
 class ExtraDataList;
 class RefrInteraction;
 
@@ -765,24 +724,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members; none of its virtual functions is used here)
@@ -837,25 +778,7 @@ public:
     uint64_t unk108;                        // 108
 };
 
-// src: RTTI (MagicTarget, the base sub-object of Actor at 110)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
 
-    uint64_t unk08;             // 08
-    uint64_t unk10;             // 10
-};
-
-// src: RTTI (ActorState, the base sub-object of Actor at 128; its IMovementState base is folded in)
-class ActorState
-{
-public:
-    virtual ~ActorState();      // 00
-
-    uint32_t uiFlags08;         // 08
-    uint32_t uiFlags0C;         // 0c
-};
 
 // src: RTTI (Actor: TESObjectREFR at 0, MagicTarget at 110, ActorState at 128)
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
@@ -995,7 +918,6 @@ void RefrInteraction::ClearHelper(bool abEventSent)
 
 // @f4 0x140f1dc80
 namespace ns_RefrInteraction_lambda_e333792d_operator_call {
-class HandleManager;
 class TESWorldSpace;
 struct lambda_e333792d86dc21fcea4eec1ed8ab9cd5;
 
@@ -1109,15 +1031,6 @@ public:
     uint64_t unk108;                        // 108
 };
 
-// src: RTTI (MagicTarget, the base sub-object of Actor at 110)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t unk08;             // 08
-    uint64_t unk10;             // 10
-};
 
 // src: RTTI (ActorState, the base sub-object of Actor at 128; its IMovementState base is folded in)
 class ActorState

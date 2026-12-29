@@ -34,6 +34,17 @@
 #include "shared/NiRefObj.h"
 #include "shared/PoolState.h"
 #include "shared/Registrant.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/CombatTargetPtrProxy.h"
+#include "NiPointer.h"
+#include "shared/CombatAimControllerBase.h"
+#include "shared/HandleRefObject.h"
+#include "shared/CombatObjectBase.h"
+#include "BSPointerHandle.h"
+#include "shared/ActorStance.h"
+#include "NiAVObject.h"
+#include "BSTArray_inst.h"
+#include "shared/BSTDerivedCreator.h"
 
 // @f4 0x140fef050
 namespace ns_CombatAimController_lambda_3917b636_operator_call {
@@ -279,11 +290,6 @@ void FlagWordHolder::CombatAimController_ClearAim()
 
 // @f4 0x140fef520
 namespace ns_CombatAimController_CalculatePriority {
-class CombatAimControllerBase
-{
-public:
-    uint8_t base[0x10];
-};
 
 class CombatAimController : public CombatAimControllerBase
 {
@@ -360,15 +366,6 @@ public:
       DeleteThis();
   }
 };
-class TESForm {
-public:
-  virtual ~TESForm() throw();
-  void *sourceFiles;
-  unsigned flags;
-  unsigned formID;
-  char formState[8];
-  bool HasFlag(unsigned bit) const { return (flags >> bit) & 1; }
-};
 class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -415,7 +412,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(
@@ -455,12 +451,6 @@ struct ActorRef {
       actor = source.direct;
     }
   }
-};
-class CombatTargetPtrProxy {
-public:
-  ActorSource attacker;
-  TESObjectREFR *reference;
-  unsigned referenceHandle;
 };
 class CombatTargetPtr {
 public:
@@ -519,9 +509,7 @@ bool CombatAimController::HasTargetLOS() const {
 
 // @f4 0x140fefc90
 namespace ns_CombatAimController_IsTargetObstructed {
-struct Actor;
 struct ActorHandle;
-struct TESObjectREFR;
 
 extern "C" {
 extern unsigned char BSUntypedPointerHandle_21_5_hNull[];  // null handle bits  // src: PDB 1.10.155
@@ -544,11 +532,6 @@ struct RefCountedObject
     volatile long m_uiRefCount;
 };
 
-struct Actor
-{
-    char pad0[0x20];
-    RefCountedObject handleRefObject;  // src: PDB 1.10.155
-};
 
 // Handle plus its resolved object.  // src: PDB 1.10.155
 struct AttackerProxy
@@ -563,12 +546,6 @@ struct TargetProxyPart
     ActorHandle hObject;
 };
 
-class CombatTargetPtrProxy
-{
-public:
-    AttackerProxy actorPart;
-    TargetProxyPart refrPart;
-};
 
 // Smart pointer to a combat target.  // src: PDB 1.10.155
 class CombatTargetPtr
@@ -711,17 +688,6 @@ struct HandleBase {
       destroy();
   }
 };
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-};
 struct AITimeStamp {
   float time;
 };
@@ -771,12 +737,6 @@ struct ActorRef {
     } else
       actor = source.direct;
   }
-};
-class CombatTargetPtrProxy {
-public:
-  ActorSource attacker;
-  TESObjectREFR *reference;
-  unsigned referenceHandle;
 };
 class CombatTargetPtr {
 public:
@@ -1022,13 +982,6 @@ public:
     uint32_t m_handle;
 };
 
-// src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
 
 // src: PC_PDB_2019
 class TESForm
@@ -1061,10 +1014,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 };
 
-// src: PC_PDB_2019
-class Actor : public TESObjectREFR
-{
-};
 
 class HandleManager;
 
@@ -1347,7 +1296,6 @@ CombatTrackTargetAimController* CombatTrackTargetAimController_ctor(CombatTrackT
 
 // @f4 0x140ff11c0
 namespace ns_CombatTrackTargetAimController_Clone {
-class MemoryManager;
 class AimControllerOwner;
 class CombatTrackTargetAimController;
 
@@ -1628,22 +1576,6 @@ bool CombatMeleeAimController_CheckAim(CombatMeleeAimControllerView* controller,
 // @f4 0x140ff16d0
 #pragma push_macro("hNull")
 namespace ns_CombatMeleeAimController_CheckAim_CombatAimController_2 {
-// src: PDB 1.10.155
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3 &operator=(const NiPoint3 &arOther)
-	{
-		x = arOther.x;
-		y = arOther.y;
-		z = arOther.z;
-		return *this;
-	}
-};
 
 // src: PDB 1.10.155
 class BSHandleRefObject : public NiRefObject
@@ -2296,16 +2228,6 @@ void Object::CombatProjectileAimController_CheckAim(void* a, void* b)
 
 // @f4 0x140ff2670
 namespace ns_CombatProjectileAimController_CheckAim_ActorStance_NiPoint3_CombatAimController_2 {
-// src: modding community (NiPoint3)
-struct NiPoint3 {
-    NiPoint3() {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3 operator+(const NiPoint3& other) const { return NiPoint3(x + other.x, y + other.y, z + other.z); }
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: RTTI (.?AVCombatProjectileAimController@@); fields from this function
 class CombatProjectileAimController {
@@ -2421,13 +2343,7 @@ namespace ns_CombatProjectileAimController_CalculateFireLocationOffset {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class Actor;
-class ActorStance;
 
-struct BGSEquipIndex
-{
-    unsigned int uiIndex;
-};
 
 bool Actor_GetFireLocationOffset(const Actor *apActor, BGSEquipIndex aEquipIndex, const ActorStance &arStance,
                    const NiPoint2 &arAimAngles, NiPoint3 &arFireLocationOffset); // Actor::GetFireLocationOffset
@@ -2568,7 +2484,6 @@ class AITimeStamp {
 public:
     void SaveGame(BGSSaveGameBuffer *) const;
 };
-class NiAVObject;
 class CombatAimController {
 public:
     virtual void SaveGame(BGSSaveGameBuffer *) const;
@@ -2618,7 +2533,7 @@ void CombatProjectileAimController::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer
 // @f4 0x140ff3540
 namespace ns_CombatProjectileAimController_LoadGame {
 // src: checked FO4 field-buffer reference; target RTTI identifies BGSProjectile and TESForm. Full field order and widths independently mapped.
-struct Buffer{void BGSLoadGameBuffer_LoadFormID(unsigned*);void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadStringA_BSFixedString(void*);};class TESForm{public:virtual ~TESForm();};class BGSProjectile:public TESForm{};TESForm* TESForm_GetFormByNumericID(unsigned);
+struct Buffer{void BGSLoadGameBuffer_LoadFormID(unsigned*);void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadStringA_BSFixedString(void*);};class BGSProjectile:public TESForm{};TESForm* TESForm_GetFormByNumericID(unsigned);
 struct Point{float x,y,z;};struct Range{float first,last;void CombatRange_LoadGame(Buffer*);};struct Scalar{unsigned value;unsigned field4;void AITimeStamp_LoadGame(Buffer*);};
 struct Owner{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;BGSProjectile* projectile;unsigned field48,field4c,field50;Point field54,field60;float field6c,field70;Point field74,field80,field8c,field98;unsigned fielda4,fielda8;Range fieldac;unsigned fieldb4;void* fieldb8;Scalar fieldc0;void* fieldc8;void CombatAimController_LoadGame(Buffer*);void CombatProjectileAimController_LoadGame(Buffer*);};
 void Owner::CombatProjectileAimController_LoadGame(Buffer* b){CombatAimController_LoadGame(b);{unsigned id=0;b->BGSLoadGameBuffer_LoadFormID(&id);projectile=dynamic_cast<BGSProjectile*>(TESForm_GetFormByNumericID(id));}
@@ -2974,7 +2889,6 @@ void CombatDisableAimController_dtor(CombatAimController* controller)
 
 // @f4 0x140ff4c70
 namespace ns_CombatDisableAimController_Update {
-class HandleManager;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -2997,12 +2911,6 @@ public:
     Handle m_handle;
 };
 
-// src: PC_PDB_2019 (BGSEquipIndex, a 4-byte index of an equipped item)
-class BGSEquipIndex
-{
-public:
-    uint32_t iIndex;
-};
 
 // src: PC_PDB_2019 (Actor: its TESObjectREFR base is at 0)
 class Actor : public TESObjectREFR
@@ -3296,16 +3204,7 @@ public:
   explicit CombatHandlePtrProxy(T *object) : pObject(object), hObject() {}
 };
 
-class CombatTargetPtrProxy : public CombatHandlePtrProxy<Actor>, public CombatHandlePtrProxy<TESObjectREFR> {};
 
-template<class T> class NiPointer {
-public:
-  T *m_pObject;
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->BSHandleRefObject::DecRefCount();
-  }
-};
 
 template<class T> class CombatHandlePtr {
 public:
@@ -3342,7 +3241,6 @@ static inline void StartTimer(AITimer &timer, float time) {
   timer.fTargetTime = time;
 }
 
-class CombatAimControllerBase : public NiRefObject {};
 
 class CombatAimController : public CombatAimControllerBase {
 public:
@@ -3471,12 +3369,6 @@ public:
     }
 };
 
-struct HandleRefObject
-{
-    virtual void Unknown00();
-    virtual void DeleteThis();          // 0x08
-    volatile long refCount;             // 0x08
-};
 
 struct Projectile
 {
@@ -3517,7 +3409,6 @@ ProjectileData::~ProjectileData() throw()
 // @f4 0x140ff5a60
 namespace ns_CombatProjectileDebugData_LoadGame {
 struct Reader;
-struct MemoryManager;
 class Projectile { };
 struct CountedReference { virtual ~CountedReference(); virtual void Delete() = 0; long count; };
 static CountedReference* GetReference(Projectile* projectile)
@@ -3919,14 +3810,6 @@ int CombatAimController_lambda_b6c60809_operator_call(void* apArg1)
 
 // @f4 0x140ff63c0
 namespace ns_CombatAimController_lambda_82c0bc82_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -4877,7 +4760,6 @@ namespace ns_AutoRegisterFactory_ctor_CombatAimController {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatAimController;
-class CombatObjectBase;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
 template <class T>
@@ -7336,7 +7218,6 @@ extern "C" CombatAimController* CombatAimController_scalar_deleting_dtor(CombatA
 // @f4 0x140ff86f0
 namespace ns_CombatAimControllerBase_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -7850,13 +7731,6 @@ public:
     virtual ~CombatObjectBase();
 };
 
-// A counted pointer to a NiRefObject.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-template <class T>
-struct NiPointer {
-    NiPointer() : object(0) {}
-
-    T* object;
-};
 
 // A number that starts at zero.  src: reasoned
 struct Counter {
@@ -7940,13 +7814,6 @@ void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
 void BSTArrayHeapAllocator_ctor(void* allocator);
 
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
 
 // Makes objects of a class derived from Base.  src: modding community (Buffout 4 PDB)
 template <class T, class Base>
@@ -7972,13 +7839,6 @@ public:
     virtual ~CombatObjectBase();
 };
 
-// A counted pointer to a NiRefObject.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-template <class T>
-struct NiPointer {
-    NiPointer() : object(0) {}
-
-    T* object;
-};
 
 // A number that starts at zero.  src: reasoned
 struct Counter {
@@ -8163,21 +8023,15 @@ CombatAimObject* BSTDerivedCreator_CombatMeleeAimController_CombatObjectBase_Cre
 
 // @f4 0x140ff8db0
 namespace ns_BSTDerivedCreator_CombatProjectileAimController_CombatObjectBase_Create {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-class CombatObjectBase;
 
 class CombatProjectileAimController;
 
-template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatProjectileAimController_ctor_CombatAimController_2(void* memory);  // CombatProjectileAimController's constructor; returns the new object
@@ -8199,21 +8053,15 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatProjectileAimController, Combat
 
 // @f4 0x140ff8e00
 namespace ns_BSTDerivedCreator_CombatProjectileDebugData_CombatObjectBase_Create {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-class CombatObjectBase;
 
 class CombatProjectileDebugData;
 
-template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatProjectileDebugData_ctor(void* memory);  // CombatProjectileDebugData's constructor; returns the new object
@@ -8262,13 +8110,6 @@ void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
 void BSTArrayHeapAllocator_ctor(void* allocator);
 
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
 
 // Makes objects of a class derived from Base.  src: modding community (Buffout 4 PDB)
 template <class T, class Base>
@@ -8294,13 +8135,6 @@ public:
     virtual ~CombatObjectBase();
 };
 
-// A counted pointer to a NiRefObject.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-template <class T>
-struct NiPointer {
-    NiPointer() : object(0) {}
-
-    T* object;
-};
 
 // A number that starts at zero.  src: reasoned
 struct Counter {
@@ -8373,13 +8207,7 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 
 class CombatAimController;
 
-template <class TDerived, class TBase> struct BSTDerivedCreator;
 
-// src: RTTI (.?AVCombatObjectBase@@)
-class CombatObjectBase : public NiRefObject {
-public:
-    virtual ~CombatObjectBase() {}
-};
 
 // src: RTTI (slot 2 of BSTDerivedCreator<CombatAimController, CombatObjectBase>'s vtable, shared by the factory classes built on it). Destroys an object
 // this creator made: deletes it through its virtual destructor.

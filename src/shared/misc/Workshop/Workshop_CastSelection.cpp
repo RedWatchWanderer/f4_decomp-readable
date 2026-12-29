@@ -13,8 +13,10 @@
 #include "Workshop_PlacementItemData.h"
 #include "NiPoint3.h"
 #include <stddef.h>
+#include "NiAVObject.h"
+#include "shared/hknpMaterialIdDiscriminant.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
-class NiAVObject;
 class hknpBSWorld;
 struct hknpBodyId;
 
@@ -71,7 +73,6 @@ extern unsigned int hknpBSCustomCollisionFilter_QueryFilterValueSC;
 
 #include "hkcdRay.h"
 
-struct hknpMaterialIdDiscriminant;
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
 
 struct hknpQueryFilterData
@@ -783,14 +784,8 @@ static_assert(offsetof(ForwardRayCollectorState, world) == 0x90, "collector worl
 #include "f4_common.h"
 #include <stddef.h>
 
-class TESObjectREFR;
 
 
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();
-    void* heap;
-};
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase
 {

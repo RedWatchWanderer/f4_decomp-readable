@@ -8,6 +8,9 @@
 #include "shared/FactoryBase.h"
 #include "shared/MovementAgent.h"
 #include "shared/ReadWriteLock.h"
+#include "BSReadWriteLock.h"
+#include "BSFixedString.h"
+#include "shared/BSTDerivedCreator.h"
 
 // @f4 0x14253fca0
 namespace ns_MovementAgentPathFollowerFlight_dtor {
@@ -419,11 +422,6 @@ void MovementAgentPathFollowerFlight_SetFaceTarget_float(Owner* self, const Sour
 namespace ns_MovementAgentPathFollowerFlight_QFaceTarget {
 class MovementAgentPathFollowerFlight;
 
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
@@ -561,11 +559,6 @@ void MovementAgentPathFollowerFlight_UpdateLargeDelta_MovementHandlerAgentUpdate
 namespace ns_MovementAgentPathFollowerFlight_QLastGoalReached {
 class MovementAgentPathFollowerFlight;
 
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
@@ -617,11 +610,6 @@ float MovementAgentPathFollowerFlight_QCurrentPathParameter()
 namespace ns_MovementAgentPathFollowerFlight_IsPathing {
 class MovementAgentPathFollowerFlight;
 
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
@@ -681,11 +669,6 @@ bool PathFollowerFlight::MovementAgentPathFollowerFlight_IsMoving()
 
 // @f4 0x142540900
 namespace ns_MovementAgentPathFollowerFlight_GetCurrentRequest {
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
@@ -1014,10 +997,8 @@ void* BSPathingStreamRead_ReadEnum_MovementAgentPathFollowerFlight(Source* sourc
 
 // @f4 0x142542170
 namespace ns_AutoRegisterCreator_ctor_MovementAgentPathFollowerFlight {
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class MovementAgent;
 class MovementAgentPathFollowerFlight;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
@@ -1352,13 +1333,11 @@ template void InstantiateVtable<MovementAgentPathFollowerFlight>();
 // @f4 0x1425423e0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementAgentPathFollowerFlight {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementAgent;
 
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1419,13 +1398,11 @@ MovementAgentCreator* MovementAgentCreator::AutoRegisterFactory_scalar_deleting_
 // @f4 0x142542480
 namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementAgentPathFollowerFlight {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementAgent;
 
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1452,8 +1429,6 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 
 // @f4 0x1425424d0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementAgentPathFollowerFlight {
-class MovementAgent;
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
@@ -1494,7 +1469,6 @@ template class IBSTCreator<MovementAgent>;
 // @f4 0x142542520
 namespace ns_IMovementQueryFlight_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -1549,21 +1523,15 @@ void* MovementAgentPathFollowerFlight_scalar_deleting_dtor(void* apArg1, int apA
 
 // @f4 0x1425425f0
 namespace ns_BSTDerivedCreator_MovementAgentPathFollowerFlight_MovementAgent_Create {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-class MovementAgent;
 
 class MovementAgentPathFollowerFlight;
 
-template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 MovementAgent* MovementAgentPathFollowerFlight_ctor(void* memory);  // MovementAgentPathFollowerFlight's constructor; returns the new object

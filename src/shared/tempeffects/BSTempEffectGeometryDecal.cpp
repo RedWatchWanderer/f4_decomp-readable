@@ -13,6 +13,8 @@
 #include "shared/EntryManager.h"
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x1407305a0
 namespace ns_BSTempEffectGeometryDecal_lambda_3917b636_operator_call {
@@ -225,36 +227,6 @@ public:
     }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* p) : m_pObject(p)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* p)
-    {
-        if (m_pObject != p)
-        {
-            T* old = m_pObject;
-            m_pObject = p;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiNode;
 
@@ -388,7 +360,6 @@ public:
   unsigned iBufferPosition;
 };
 
-class NiAVObject {};
 class BSTriShape : public NiAVObject {};
 class NiNode : public NiAVObject {};
 class NiTexture {
@@ -1023,11 +994,6 @@ bool BSTempEffectGeometryDecal_lambda_b932c568_helper_func_cdecl(void* const& it
 
 // @f4 0x1407338c0
 namespace ns_BSLoadGameAVObject_BSTriShape_BSTempEffectGeometryDecal {
-class NiAVObject
-{
-public:
-    virtual ~NiAVObject();
-};
 
 class BSGeometry : public NiAVObject
 {
@@ -1087,27 +1053,6 @@ class NiAVObject : public NiObjectNET {};    // src: RTTI
 class BSGeometry : public NiAVObject {};     // src: RTTI
 class BSTriShape : public BSGeometry {};     // src: RTTI
 
-// src: PDB 1.10.155 (member name)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* object)
-    {
-        T* old = m_pObject;
-        if (old != object)
-        {
-            if (object)
-                object->IncRefCount();
-            m_pObject = object;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // BSLoadGameAVObject, the untyped loader (src: PDB 1.10.155)
 bool BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(BGSLoadGameBuffer* buffer, NiAVObject*& object, bool ignoreDecal, bool ignoreSkinnedDecal);
@@ -1176,27 +1121,6 @@ class NiNode : public NiAVObject
 {
 };
 
-// Counted pointer.
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* other)
-    {
-        T* old = object;
-        if (old != other)
-        {
-            if (other)
-                other->IncRefCount();
-            object = other;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* object;
-};
 
 struct ModelSource;
 

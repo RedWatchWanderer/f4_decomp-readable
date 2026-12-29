@@ -19,6 +19,11 @@
 #include "shared/BSIntToType.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/FixedStr.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/BSStorage.h"
+#include "shared/BSTScatterTableScrapAllocator.h"
 
 // @f4 0x1426e2200
 namespace ns_BSScript_ObjectBindPolicy_GetBoundInfoDiff {
@@ -57,11 +62,6 @@ inline MemoryManager& MemoryManager::Instance()
     return MemoryManager_Instance_cbuffer;
 }
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-    const void* data;
-};
 
 struct BSTSmartPointerIntrusiveRefCount {
     template <class T>
@@ -142,7 +142,6 @@ public:
     } kData;
 };
 
-struct BSTScatterTableDefaultKVStorage;
 
 template <class Key, class Value, class Storage>
 struct BSTScatterTableEntry {
@@ -711,13 +710,6 @@ namespace BSStringPool
     class Entry;
 }
 
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -1686,13 +1678,6 @@ struct BSTScatterTableDefaultHashPolicy {
     }
 };
 
-// src: PC_PDB_2019 (class name)
-template <class K, class V, class Storage>
-struct BSTScatterTableEntry {
-    K key;
-    V value;
-    BSTScatterTableEntry* pNext;
-};
 
 // src: PC_PDB_2019 (class name)
 template <class K, class V, class Storage, class Hash, class Alloc, unsigned int N>
@@ -1805,11 +1790,6 @@ void ObjectBindPolicy::ClearBoundInfo(unsigned __int64 auiCObjHandle)
 
 // @f4 0x1426e37c0
 namespace ns_BSScript_ObjectBindPolicy_ClearAllDiskLoadedBoundInfo {
-struct BSTObjectArenaScrapAllocBase {
-    void* scrap;
-    BSTObjectArenaScrapAllocBase();
-    void DeallocateAll();
-};
 
 struct BSTObjectArenaScrapAlloc {};
 
@@ -2416,14 +2396,6 @@ struct MemoryContextScope
     uint32_t uiPrevious;
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    void* pData;
-};
 
 namespace BSStorageDefs
 {
@@ -3156,26 +3128,6 @@ enum ErrorCode {
 };
 }
 
-// src: PC_PDB_2019 (class name)
-class BSStorage {
-public:
-    virtual ~BSStorage();
-    virtual void unk01();
-    virtual void unk02();
-    virtual void unk03();
-    virtual BSStorageDefs::ErrorCode Read(unsigned __int64 auiBytes, unsigned char* apBuffer) const;
-
-    template <class T>
-    BSStorageDefs::ErrorCode Read(T& aValue) const
-    {
-        T tmp;
-        BSStorageDefs::ErrorCode eResult = Read(sizeof(T), (unsigned char*)&tmp);
-        if (eResult == BSStorageDefs::kNoError) {
-            aValue = tmp;
-        }
-        return eResult;
-    }
-};
 
 // The scatter table's empty-chain sentinel.
 extern char BSTScatterTableKernel_deadbeef_SimpleValue;
@@ -3195,10 +3147,6 @@ struct BSTScatterTableDefaultHashPolicy {
     }
 };
 
-// src: PC_PDB_2019 (class name)
-template <class K, class V, class Storage>
-struct BSTScatterTableEntry {
-};
 
 // src: PC_PDB_2019 (class name)
 template <class Entry>
@@ -3612,14 +3560,7 @@ public:
     bool UseStreamBuffer;
 };
 
-template <class Key, class Value, class KVStorage>
-struct BSTScatterTableEntry {
-    Key key;
-    Value value;
-    BSTScatterTableEntry* pNext;
-};
 
-struct BSTScatterTableDefaultKVStorage {};
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy {
@@ -3635,11 +3576,6 @@ struct BSTScatterTableDefaultHashPolicy<BSFixedString> {
     }
 };
 
-template <class Entry>
-class BSTScatterTableScrapAllocator {
-public:
-    ScrapHeap* pScrapHeap;
-};
 
 template <class Key, class Value, class KVStorage, class HashPolicy, class Allocator, unsigned int MinSize>
 struct BSTScatterTableTraits {
@@ -3894,10 +3830,6 @@ template <class K>
 struct BSTScatterTableDefaultHashPolicy {
 };
 
-// src: PC_PDB_2019 (class name)
-template <class K, class V, class Storage>
-struct BSTScatterTableEntry {
-};
 
 // src: PC_PDB_2019 (class name)
 template <class Entry>
@@ -4068,16 +4000,6 @@ class ScrapHeap;
 
 namespace BSStringPool { struct Entry; }
 
-// The scrap-heap block of a BSScrapArray.  src: RTTI (BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
-class BSScrapArrayAllocator {
-public:
-    BSScrapArrayAllocator() : pScrapHeap(0), data(0), capacity(0) {}
-    void Deallocate();
-
-    ScrapHeap* pScrapHeap;   // guessed name
-    void* data;
-    uint32_t capacity;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -4190,11 +4112,6 @@ struct Unknown_ContextScope {
     uint32_t saved;
 };
 
-// The engine's pooled string handle.  src: PC_PDB_2019 BSFixedString
-class BSFixedString {
-public:
-    const char* data;
-};
 
 namespace BSScript {
 
@@ -4475,7 +4392,6 @@ public:
     uint64_t data[2];
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 
 template <class K>
 struct BSTScatterTableDefaultHashPolicy {};
@@ -4487,8 +4403,6 @@ struct BSTScatterTableEntry {
     BSTScatterTableEntry* next;
 };
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator {};
 
 template <class K, class V, class Storage, class HashPolicy, class Allocator, uint32_t InitialSize>
 struct BSTScatterTableTraits {
@@ -4663,7 +4577,6 @@ void BSTScatterTableBase_KillTable_ClearBoundInfoFunctor(uint8_t *self,uint8_t *
 
 // @f4 0x1426e7db0
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptObjectBindPolicy {
-struct FixedStr { const void* pData; };
 struct MergedScript { void* a; void* b; };
 extern "C" void BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem(void** dst, void* const* src);
 struct ScatterEntry;
@@ -4757,7 +4670,6 @@ public:
 };
 }
 
-class BSScrapArrayAllocator {};
 
 template <class T, class A>
 class BSTArray {

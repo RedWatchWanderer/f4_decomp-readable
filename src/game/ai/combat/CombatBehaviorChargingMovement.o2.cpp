@@ -28,6 +28,19 @@
 #include "shared/PolymorphicObject.h"
 #include "shared/RefCountedBlock.h"
 #include "shared/ThreadStateOwner.h"
+#include "shared/CombatObjectBase.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/BSTObjectArenaHeapAlloc.h"
+#include "shared/AStarSearchBase.h"
+#include "shared/Point3.h"
+#include "shared/CombatPathRequestGeneric.h"
+#include "shared/CombatPathingGoalPolicyWithdraw.h"
+#include "shared/CombatPathingSearchPolicyWithdraw.h"
+#include "shared/CombatPathDestinationLocation.h"
+#include "shared/AStarNode.h"
+#include "TESObjectREFR.h"
+#include "shared/CombatPathBuilder.h"
+#include "NiPointer.h"
 
 // @f4 0x140860af0
 namespace ns_CombatDelegateBase_ctor_CombatBehaviorThread {
@@ -1544,13 +1557,6 @@ namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequ
 void CombatPath_Fail(void* path) throw();
 void CombatSharedPathT_CombatCoveredPath_dtor(void* path) throw();
 
-// Intrusively counted object released through its virtual destructor.
-class CombatPathRefObject {
-public:
-    virtual ~CombatPathRefObject() throw();
-
-    volatile long refCount;
-};
 
 class CombatCoveredPath {
 public:
@@ -1580,18 +1586,9 @@ template <class Path>
 class CombatSharedPathT : public Path {
 };
 
-template <class GoalPolicy, class SearchPolicy>
-class CombatPathRequestGeneric {
-};
 
-class CombatPathingGoalPolicyWithdraw {
-};
 
-class CombatPathingSearchPolicyWithdraw {
-};
 
-class CombatPathDestinationLocation {
-};
 
 template <class Path, class Request, class Destination>
 class CombatPathT : public Path {
@@ -2129,21 +2126,6 @@ inline void UnlockSpinLock(BSSpinLock* lock) {
     }
 }
 
-// Holds a spin lock for a scope.  src: modding community (BSAutoLock)
-struct BSAutoLock {
-    explicit BSAutoLock(BSSpinLock* lock) : lock(lock) {
-        if (lock) {
-            BSSpinLock_Lock(lock, 0);
-        }
-    }
-    ~BSAutoLock() {
-        if (lock) {
-            UnlockSpinLock(lock);
-        }
-    }
-
-    BSSpinLock* lock;
-};
 
 class BSHandleRefObject {
 public:
@@ -2224,24 +2206,6 @@ CombatAutoSwapSpinlocks::~CombatAutoSwapSpinlocks()
 
 // @f4 0x140863380
 namespace ns_CombatBehaviorAOEAttack_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -2275,24 +2239,6 @@ void PointerPair::CombatBehaviorAOEAttack_dtor()
 
 // @f4 0x1408633d0
 namespace ns_CombatBehaviorAdvance_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -2330,24 +2276,6 @@ void PointerQuad::CombatBehaviorAdvance_dtor()
 
 // @f4 0x140863440
 namespace ns_CombatBehaviorAnimate_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -2381,24 +2309,6 @@ void SecondPointerPair::CombatBehaviorAnimate_dtor()
 
 // @f4 0x1408634b0
 namespace ns_CombatBehaviorChargePast_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -2535,24 +2445,6 @@ void* ReleasingEventSource::CombatBehaviorChargePast_dtor()
 
 // @f4 0x140863590
 namespace ns_CombatBehaviorFlipDynamicObject_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -2686,24 +2578,6 @@ void* ReleasingEventSourceAt08::CombatBehaviorFlipDynamicObject_dtor()
 
 // @f4 0x140863640
 namespace ns_CombatBehaviorSideswipe_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -2843,24 +2717,6 @@ void* FiveReleasingEventSource::CombatBehaviorSideswipe_dtor()
 
 // @f4 0x140863720
 namespace ns_CombatBehaviorSprintAway_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -2994,24 +2850,6 @@ void* ReleasingEventSourceAt08B::CombatBehaviorSprintAway_dtor()
 
 // @f4 0x140863820
 namespace ns_CombatBehaviorWithdraw_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -3230,24 +3068,6 @@ void CombatPathBuilderStandard_dtor(void* self)
 
 // @f4 0x140863a70
 namespace ns_CombatPathingGoalPolicyCharge_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -3285,24 +3105,6 @@ void PointersAt28::CombatPathingGoalPolicyCharge_dtor()
 
 // @f4 0x140863ae0
 namespace ns_CombatPathingSearchPolicyCharge_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -3974,87 +3776,7 @@ NiPointer* NiPointer_CombatTargetSelectorPreferred_operator_assign(NiPointer* se
 
 // @f4 0x140864180
 namespace ns_CombatPathingGoalPolicyCharge_operator_assign {
-// The engine's reference-counted base: a private stand-in.
-// src: PDB 1.10.155 (class name, member names)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    uint32_t IncRefCount() { return _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    uint32_t DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0)
-        {
-            DeleteThis();
-        }
-        return newRefCount;
-    }
-
-    uint32_t m_uiRefCount;
-};
-
-// The engine's counted pointer: a private stand-in. It releases its object through its own Release member.
-// src: PDB 1.10.155 (class name, member names, Acquire, Release and their parameter name)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(NULL) {}
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject)
-    {
-        if (m_pObject)
-        {
-            m_pObject->IncRefCount();
-        }
-    }
-    ~NiPointer() { Release(m_pObject); }
-
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-        {
-            apObject->IncRefCount();
-        }
-        return apObject;
-    }
-    void Release(T* apObject)
-    {
-        if (apObject)
-        {
-            apObject->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(const NiPointer& rhs)
-    {
-        if (m_pObject != rhs.m_pObject)
-        {
-            T* pOld = m_pObject;
-            m_pObject = Acquire(rhs.m_pObject);
-            Release(pOld);
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOld);
-        }
-        return *this;
-    }
-
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class CombatPathingGoalPolicyCharge;
 struct CombatTargetLocationSearch;
@@ -4353,8 +4075,6 @@ void* AutoRegisterCombatObject_scalar_deleting_dtor_CombatBehaviorChargingMoveme
 
 // @f4 0x140864d20
 namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatBehaviorChargingMovement_2 {
-class CombatObjectBase;
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
@@ -4638,8 +4358,6 @@ void* AutoRegisterCombatPathingRequestGenericPath_scalar_deleting_dtor_CombatPat
 
 // @f4 0x140865020
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorChargin {
-class CombatObjectBase;
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -4673,7 +4391,6 @@ template class IBSTCreator<CombatObjectBase>;
 
 // @f4 0x140865070
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorChargin_2 {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -4707,7 +4424,6 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatPathT_CombatSharedPathT
 
 // @f4 0x1408650c0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorChargingMoveme {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -4738,7 +4454,6 @@ IBSTCreator<CombatObjectBase>* ChargePathCreator_ScalarDeletingDestructor(IBSTCr
 
 // @f4 0x140865110
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorChargingMoveme_2 {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -4772,7 +4487,6 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatPathT_CombatSharedPathT
 
 // @f4 0x140865160
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatBehaviorChargingMovement {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -4864,7 +4578,6 @@ void* AutoRegisterCreator_scalar_deleting_dtor_CombatPathT_CombatPath_CombatPath
 
 // @f4 0x140865250
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -4898,7 +4611,6 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatPathT_CombatPath_Combat
 
 // @f4 0x1408652a0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatPathingRequestGeneric_CombatPathingGoalPolicyCharge {
-class BSPathingRequest;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -4961,7 +4673,6 @@ void* AutoRegisterCreator_scalar_deleting_dtor_CombatPathingRequestGeneric(Polym
 
 // @f4 0x140865340
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatChargingSearchData {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5429,7 +5140,6 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_CombatPathingG
 
 // @f4 0x140865840
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorChargingM {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5463,7 +5173,6 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatPathT_CombatSharedPathT_C
 
 // @f4 0x140865890
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorChargingM_2 {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5497,7 +5206,6 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatPathT_CombatSharedPathT_C
 
 // @f4 0x1408658e0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorChargingMovement {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5531,7 +5239,6 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatPathT_CombatSharedPathT_C
 
 // @f4 0x140865930
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorChargingMovement_2 {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5565,7 +5272,6 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatPathT_CombatSharedPathT_C
 
 // @f4 0x140865980
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatBehaviorChargingMovement {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5599,7 +5305,6 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatPathT_CombatCoveredPath_C
 
 // @f4 0x1408659d0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatBehaviorChargingMovement_2 {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5633,7 +5338,6 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatPathT_CombatCoveredPath_C
 
 // @f4 0x140865a20
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyCharge {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5667,7 +5371,6 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatPathT_CombatPath_CombatPa
 
 // @f4 0x140865a70
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5701,7 +5404,6 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatPathT_CombatPath_CombatPa
 
 // @f4 0x140865ac0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatPathingRequestGeneric_CombatPathingGoalPolicyCharge {
-class BSPathingRequest;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5735,7 +5437,6 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_CombatPathingRequestGeneric_Com
 
 // @f4 0x140865b10
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatPathingRequestGeneric_CombatPathingGoalPolicyWithdraw {
-class BSPathingRequest;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5769,7 +5470,6 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_CombatPathingRequestGeneric_Com
 
 // @f4 0x140865b60
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatChargingSearchData {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -8024,7 +7724,6 @@ void* CombatSharedPathT_CombatPath_scalar_deleting_dtor(void* apArg1, int apArg2
 
 // @f4 0x140867da0
 namespace ns_IBSTCreator_CombatObjectBase_scalar_deleting_dtor {
-class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -8585,7 +8284,6 @@ void* CombatObject_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1408685b0
 namespace ns_CombatObjectBase_scalar_deleting_dtor {
-struct MemoryManager;
 struct CombatObjectBase;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -9603,8 +9301,6 @@ public:
     }
 };
 
-struct BSTObjectArenaHeapAlloc {
-};
 
 template <class T, class Alloc, unsigned int N>
 class BSTObjectArena {
@@ -9672,10 +9368,6 @@ public:
     char queueData[0xa8];
 };
 
-class AStarSearchBase {
-public:
-    void *pSearchBase;
-};
 
 template <class Location, class Edge, int N>
 class AStarSearch : public AStarSearchBase {
@@ -10819,10 +10511,6 @@ bool CombatPathingRequest_CheckLocation(RangeOwner* owner, float value)
 
 // @f4 0x14086c1f0
 namespace ns_CombatPathingSearchArea_CheckLocation_float {
-struct Point3
-{
-    float x, y, z;
-};
 
 struct Query
 {
@@ -11692,8 +11380,6 @@ struct BSTObjectArenaHeapAlloc
     void Deallocate(void* apBlock) const;
 };
 
-template <class T, class E>
-class AStarNode;
 
 // The open list of an A* search.  src: PC_PDB_2019 (name, 0xa8 bytes)
 template <class T, class E>
@@ -11782,10 +11468,6 @@ template <class K, class V, class E, class A, unsigned int SIZE, unsigned int FL
 class BSTBTree : public BSTBTreeArena, public BSTBTreePolicy<K, V, E, A, SIZE, FLAGS> {
 };
 
-class AStarSearchBase {
-public:
-    void* pUnknown00;
-};
 
 // src: PC_PDB_2019 (layout)
 template <class T, class E, unsigned int N>
@@ -12139,7 +11821,6 @@ void BSPathingSolution_ComputeApproxLocationForDistance_CombatBehaviorChargingMo
 
 // @f4 0x14086ce20
 namespace ns_BSTArray_ConstructDefaultItems_CombatProblematicTargets {
-class TESObjectREFR;
 template<unsigned IndexBits, unsigned AgeBits>
 class BSUntypedPointerHandle {
 public:
@@ -12557,9 +12238,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void CombatPathingRequest_ctor(void* request);
 extern const void* CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyWithdraw[];
 
-class BSPathingRequest;
-class CombatPathingGoalPolicyWithdraw;
-class CombatPathingSearchPolicyWithdraw;
 
 class CombatPathingRequest
 {
@@ -13145,7 +12823,6 @@ namespace ns_CombatNavmeshSearch_CreateSearchNode_BSFastNavmeshTriLocation {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
 class BSNavmesh;
-class CombatPathBuilder;
 
 class CombatPathingSearchArea // src: PC_PDB_2019
 {

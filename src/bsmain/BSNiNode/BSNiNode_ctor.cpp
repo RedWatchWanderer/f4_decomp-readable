@@ -6,7 +6,6 @@ class NiTimeController;
 class NiAVObject;
 class BSDynamicTriShape;
 class BSFadeNode;
-class BSFixedString;
 class BSGeometry;
 class BSLines;
 class BSMultiBoundNode;

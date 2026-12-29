@@ -5,6 +5,8 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "NiPointer.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 inline void operator delete(void* apPtr)
 {
@@ -20,47 +22,6 @@ public:
 
 #include "BSFixedString.h"
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(Acquire(apObject)) {}
-    NiPointer(const NiPointer& arOther) : m_pObject(Acquire(arOther.m_pObject)) {}
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            Release(m_pObject);
-            m_pObject = apObject;
-            if (m_pObject) m_pObject->IncRefCount();
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(const NiPointer& arOther) { return operator=(arOther.m_pObject); }
-
-    operator T*() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* getPtr() const { return m_pObject; }
-
-protected:
-    static T* Acquire(T* apObject)
-    {
-        if (apObject) apObject->IncRefCount();
-        return apObject;
-    }
-
-    static void Release(T* apObject)
-    {
-        if (apObject) apObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 #include "BSTArray_inst.h"
 
@@ -118,10 +79,6 @@ struct BSTScatterTableEntry : protected TStorage<TLookup, TStored>
     BSTScatterTableEntry* pNext;
 };
 
-template <class TEntry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 namespace BSCRC32
 {

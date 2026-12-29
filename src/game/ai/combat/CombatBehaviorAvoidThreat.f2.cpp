@@ -17,6 +17,21 @@
 #include "shared/PathPoint.h"
 #include "shared/SearchLimits.h"
 #include "shared/SearchSettings.h"
+#include "BSHandleRefObject.h"
+#include "shared/HandleManager.h"
+#include "BSPointerHandle.h"
+#include "IMovementInterface.h"
+#include "shared/CombatState.h"
+#include "shared/CombatInventory.h"
+#include "shared/CombatBehaviorStack.h"
+#include "shared/CombatBehaviorContext.h"
+#include "BSPathingLocation.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/CombatBehaviorContextChild.h"
+#include "shared/CombatPathingGoalPolicyAvoidThreat.h"
+#include "shared/CombatPathingSearchPolicyStandard.h"
+#include "shared/CombatPathingGoalPolicy.h"
+#include "BSScrapArray.h"
 
 // @f4 0x1410e0360
 namespace ns_CombatBehaviorContextAvoidThreat_CheckShouldDodge {
@@ -31,22 +46,6 @@ namespace ns_CombatBehaviorContextAvoidThreat_CheckShouldDodge {
 // dodge animation will do).  An actor that is flying, mid melee attack, incapacitated or the
 // target of the player's VATS attack does not dodge.
 
-// The reference counted object behind a pointer handle: the low bits of the count are the count,
-// the rest belongs to the handle manager.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    __forceinline unsigned int DecRefCount()
-    {
-        const unsigned int uiCount = static_cast<unsigned int>(
-            _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-
-        if ((uiCount & 0x3ff) == 0)
-            DeleteThis();
-
-        return uiCount;
-    }
-};
 
 // src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
 template <class T>
@@ -61,7 +60,6 @@ public:
 };
 
 class Actor;
-class HandleManager;
 
 // src: PC_PDB_2019 BSUntypedPointerHandle<21,5>  (bscore/bspointerhandlemanager.h)
 template <unsigned int FREE_LIST_BITS, unsigned int AGE_SHIFT>
@@ -79,18 +77,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle() { }
-    BSPointerHandle(const BSPointerHandle& arHandle) : H(arHandle) { }
-    BSPointerHandle& operator=(const BSPointerHandle& arHandle)
-    {
-        H::operator=(arHandle);
-        return *this;
-    }
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
@@ -109,12 +95,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 };
 
-// src: PC_PDB_2019 IMovementState  (bspathfinding/imovementstate.h)
-class IMovementInterface
-{
-public:
-    virtual ~IMovementInterface();
-};
 
 class IMovementState : public IMovementInterface
 {
@@ -280,8 +260,6 @@ public:
 // CombatAIFormulas::CalcDodgeChance: the shared symbol map has no name for this address.
 float CombatAIFormulas_CalcDodgeChance(const Actor* apActor);
 
-class CombatState;
-class CombatInventory;
 class CombatBehaviorController;
 class TESCombatStyle;
 
@@ -324,14 +302,6 @@ public:
     bool bFirstUpdate;                               // +0x188
 };
 
-// src: PC_PDB_2019 CombatBehaviorStack  (game/ai/combat/combatbehaviorstack.h)
-class CombatBehaviorStack
-{
-public:
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize;
-    unsigned int uiSize;
-};
 
 // src: PC_PDB_2019 BSTTuple<T1,T2>  (bscore/bsttuple.h)
 template <class T1, class T2>
@@ -459,11 +429,6 @@ public:
 
 class CombatThreat;
 
-// src: PC_PDB_2019 CombatBehaviorContext<T>  (game/ai/combat/combatbehaviorcontext.h)
-template <class TContext>
-class CombatBehaviorContext
-{
-};
 
 // src: PC_PDB_2019 CombatBehaviorContextAvoidThreat  (game/ai/combat/combatbehavioravoidthreat.h)
 class CombatBehaviorContextAvoidThreat :
@@ -556,22 +521,6 @@ namespace ns_CombatBehaviorDodgeThreat_Update {
 // moving towards the actor.
 
 
-// The reference counted object behind a pointer handle: the low bits of the count are the count,
-// the rest belongs to the handle manager.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    __forceinline unsigned int DecRefCount()
-    {
-        const unsigned int uiCount = static_cast<unsigned int>(
-            _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-
-        if ((uiCount & 0x3ff) == 0)
-            DeleteThis();
-
-        return uiCount;
-    }
-};
 
 // src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
 template <class T>
@@ -677,18 +626,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle() { }
-    BSPointerHandle(const BSPointerHandle& arHandle) : H(arHandle) { }
-    BSPointerHandle& operator=(const BSPointerHandle& arHandle)
-    {
-        H::operator=(arHandle);
-        return *this;
-    }
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
@@ -776,8 +713,6 @@ public:
     AITimer CachedLinearVelocityTimer;                          // +0x068
 };
 
-class BSPathingLocation;
-class BSPathingRequest;
 class CombatPathController;
 
 // src: PC_PDB_2019 CombatPath  (game/ai/combat/combatpath.h)
@@ -854,14 +789,6 @@ public:
     bool bFirstUpdate;                               // +0x188
 };
 
-// src: PC_PDB_2019 CombatBehaviorStack  (game/ai/combat/combatbehaviorstack.h)
-class CombatBehaviorStack
-{
-public:
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize;
-    unsigned int uiSize;
-};
 
 // src: PC_PDB_2019 BSTTuple<T1,T2>  (bscore/bsttuple.h)
 template <class T1, class T2>
@@ -1024,11 +951,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 CombatBehaviorContext<T>  (game/ai/combat/combatbehaviorcontext.h)
-template <class TContext>
-class CombatBehaviorContext
-{
-};
 
 // src: PC_PDB_2019 CombatBehaviorContextAvoidThreat  (game/ai/combat/combatbehavioravoidthreat.h)
 class CombatBehaviorContextAvoidThreat :
@@ -1038,16 +960,6 @@ public:
     NiPointer<CombatThreat> spThreat;                                               // +0x000
 };
 
-template <class TContext, class TParent>
-class CombatBehaviorContextChild : public TParent
-{
-public:
-    TContext& GetContext() const
-    {
-        return *reinterpret_cast<TContext*>(
-            CombatBehaviorThread::GetCurrentThread()->ContextPtr.GetObject());
-    }
-};
 
 template <class TContext>
 class CombatBehaviorContextAction
@@ -1418,14 +1330,6 @@ struct SearchSettings {
     return Coverage(false);
   }
 };
-struct CombatPathingGoalPolicyAvoidThreat {
-  char state[0x10];
-};
-struct CombatPathingSearchPolicyStandard {
-  const struct CombatSearchRequest *request;
-  const struct CombatPathingState *state;
-  bool reverse;
-};
 struct CombatNavmeshSearch {
   char header[0x10];
   char pool[0x58];
@@ -1558,10 +1462,6 @@ public:
     char pad[0x1d0 - 8];
 };
 
-class CombatPathingGoalPolicyAvoidThreat {
-public:
-    char pad[0x10];
-};
 
 class CombatPathingSearchPolicyStandard {
 public:
@@ -2292,14 +2192,6 @@ public:
                                            float, unsigned short, unsigned char,
                                            CombatFlagsT<char>) throw();
 };
-class CombatPathingGoalPolicy {
-protected:
-  CombatNavmeshSearch *pSearch;
-};
-class CombatPathingGoalPolicyAvoidThreat : public CombatPathingGoalPolicy {
-  float fMaxThreatScore;
-  float fThreatRadius;
-};
 class CombatPathingSearchPolicyStandard {
 public:
   CombatNavmeshSearch *search;
@@ -2316,10 +2208,6 @@ extern const float real_38d1b717;
 template <class V, class K> struct BSTTuple {
   V first;
   K second;
-};
-struct BSScrapArrayAllocator {
-  void *heap, *data;
-  unsigned capacity;
 };
 extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
@@ -2638,14 +2526,6 @@ public:
                                            float, unsigned short, unsigned char,
                                            CombatFlagsT<char>) throw();
 };
-class CombatPathingGoalPolicy {
-protected:
-  CombatNavmeshSearch *pSearch;
-};
-class CombatPathingGoalPolicyAvoidThreat : public CombatPathingGoalPolicy {
-  float fMaxThreatScore;
-  float fThreatRadius;
-};
 class CombatPathingSearchPolicyStandard {
 public:
   CombatNavmeshSearch *search;
@@ -2662,10 +2542,6 @@ extern const float real_38d1b717;
 template <class V, class K> struct BSTTuple {
   V first;
   K second;
-};
-struct BSScrapArrayAllocator {
-  void *heap, *data;
-  unsigned capacity;
 };
 extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
@@ -2855,8 +2731,6 @@ void BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Insert(Array<Item24>
 void BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(void* arr1a8, Item40* item);
 }
 
-struct CombatPathingGoalPolicyAvoidThreat {};
-struct CombatPathingSearchPolicyStandard {};
 template <class T0, class T1>
 struct CombatNavmeshSearchTunnel {
     uint8_t pad000[0x178];

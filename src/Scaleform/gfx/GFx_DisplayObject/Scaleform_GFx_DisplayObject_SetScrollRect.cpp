@@ -1,6 +1,7 @@
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_DisplayObject.cpp, DisplayObject::SetScrollRect
 // src: PC_PDB_2019 0x1421ea0b0
 #include "f4_common.h"
+#include "shared/AllocInfo.h"
 
 inline void* operator new(size_t, void* p) { return p; }
 inline void operator delete(void*, void*) {}
@@ -15,7 +16,6 @@ public:
     virtual void* AllocAutoHeap(void* owner, size_t size, void* info);
 };
 extern IMemoryHeap* Scaleform_Memory_pGlobalHeap;
-struct AllocInfo { unsigned StatId; };
 
 namespace Scaleform {
 

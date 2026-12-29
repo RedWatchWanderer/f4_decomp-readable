@@ -11,11 +11,11 @@
 #include "ActorValueOwner.h"
 #include "OBJ_REFR.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
+#include "NiAVObject.h"
 
 class BGSInventoryList;
 class BGSLoadGameSubBuffer;
 class ExtraDataList;
-class NiAVObject;
 class TESObjectCELL;
 struct LOADED_REF_DATA;
 struct BSActiveGraphIfInactiveEvent;

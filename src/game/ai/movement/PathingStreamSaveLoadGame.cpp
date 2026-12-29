@@ -15,6 +15,9 @@
 #include "shared/IBSTCreator.h"
 #include "shared/OwnedObject.h"
 #include "shared/RefCounted.h"
+#include "shared/BSPathingSolution.h"
+#include "shared/BSPathingStreamRead.h"
+#include "shared/IMovementPlayIdleResult.h"
 
 // @f4 0x140f3fa20
 namespace ns_PathingStreamLoadGame_ctor {
@@ -337,13 +340,9 @@ bool __fastcall PathingStreamLoadGame::DoReadPathingRequest(void* aspRetRequest)
 
 // @f4 0x140f3fd90
 namespace ns_PathingStreamLoadGame_DoReadPathingSolution {
-// Target types (private stand-ins; the shared headers do not define these).
-class BSPathingSolution {};
 struct BSTSmartPointerIntrusiveRefCount {};
 template<class T, class R> class BSTSmartPointer {};
-class BSPathingStreamRead {};
 template<class T, int N> class BSTSmartPointerPathingFactoryManager {};
-class BSScrapArrayAllocator {};
 
 template<class T, class F, class A>
 class BSTPathingSmartPointerMap {
@@ -374,14 +373,8 @@ bool PathingStreamLoadGame_DoReadPathingSolution(BSPathingStreamRead* self,
 
 // @f4 0x140f3fdd0
 namespace ns_PathingStreamLoadGame_DoReadPlayIdleResult {
-// Engine types not yet present in the shared headers.  Private stand-ins are
-// accepted while the headers are being built.
-class BSPathingStreamRead {
-};
 
-class IMovementPlayIdleResult;
 struct IMovementPlayIdleResultDummyFactory;
-class BSScrapArrayAllocator;
 struct BSTSmartPointerIntrusiveRefCount;
 
 template <class T, class Policy>
@@ -823,7 +816,6 @@ namespace ns_PathingStreamSaveGame_DoWritePathingSolution {
 // Variant: the thread-local object pointer is taken into a local first.
 
 
-class BSPathingSolution;
 class BSPathingStreamWrite;
 
 struct BSTSmartPointerIntrusiveRefCount
@@ -840,9 +832,6 @@ class BSTSmartPointerPathingFactoryManager
 {
 };
 
-class BSScrapArrayAllocator
-{
-};
 
 template <class T, class TFactory, class TAllocator>
 class BSTPathingSmartPointerMap
@@ -952,7 +941,6 @@ namespace ns_BSTArray_Add_IMovementPlayIdleResult {
 // addr: 0x140f40550
 // src: reasoned name, PC_PDB_2019 0x140f40550
 
-class BSScrapArrayAllocator;
 
 class IMovementPlayIdleResult
 {
@@ -1311,7 +1299,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSPathingSolution(OwnedObject* o
 // @f4 0x140f40de0
 namespace ns_PathingStreamLoadGame_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -1772,7 +1759,6 @@ namespace ns_BSTSingletonImplicit_QInstance_BSPathingSolution {
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-class BSPathingSolution;
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_BSPathingSolution;

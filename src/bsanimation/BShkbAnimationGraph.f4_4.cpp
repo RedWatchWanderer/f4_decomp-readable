@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "BSTArray.h"
+#include "BSScrapArray.h"
 
 // @f4 0x141634e60
 namespace ns_BSTArray_BShkbUtils_SavedActiveTransitionInfo_BSScrapArrayAllocator_dtor {
@@ -28,12 +29,6 @@ struct StringRecord {
     uint64_t unk40;
 };
 
-// The block of a BSScrapArray, taken from a scrap heap.  src: modding community
-struct BSScrapArrayAllocator {
-    void* heap;
-    void* data;
-    uint32_t capacity;
-};
 
 void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* allocator);
 void BSTArrayBase_dtor(BSTArrayBase* base);

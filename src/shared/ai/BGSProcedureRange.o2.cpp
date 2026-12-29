@@ -6,6 +6,9 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "shared/Point3.h"
+#include "havok_base.h"
+#include "hkcdRay.h"
+#include "Setting.h"
 
 // @f4 0x140027200
 namespace ns_hknpClosestHitCollector_getHits {
@@ -38,10 +41,6 @@ hkMemoryRouter& hkMemoryRouter::getInstance()
 
 // @f4 0x140027220
 namespace ns_hkReferencedObject_getMemorySizeAndFlags {
-class hkBaseObject {
-    unsigned int unk00;
-    unsigned int unk04;
-};
 
 class hkReferencedObject : public hkBaseObject {
 public:
@@ -99,24 +98,7 @@ bool hknpClosestHitCollector_hasHit(Object* apArg1)
 
 // @f4 0x140027270
 namespace ns_hkMemoryRouter_heap {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator() {}
-};
 
-class hkLifoAllocator {
-public:
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned __int64 unk40;
-    unsigned __int64 unk48;
-};
 
 class hkMemoryRouter {
 public:
@@ -141,11 +123,6 @@ hkMemoryAllocator& hkMemoryRouter::heap() {
 namespace ns_hkcdRay_setDirection {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hkcdRay {
-    hkVector4f m_origin;
-    hkVector4f m_direction;
-    hkVector4f m_invDirection;
-};
 
 // src: PC_PDB_2019 0x140027280
 void hkcdRay_setDirection(const hkVector4f& direction, const hkSimdFloat32& fraction, hkcdRay* __restrict ray)
@@ -679,15 +656,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureRange()
 
 // @f4 0x1429a0d30
 namespace ns_init_bRangingDebugDraw {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -745,7 +714,6 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 
 // @f4 0x1429a0ec0
 namespace ns_init_fMinDistToRunC {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -783,7 +751,6 @@ void InitINISetting_fMinDistToRun_Pathing()
 
 // @f4 0x1429a0f30
 namespace ns_init_fMinDistToWalkFastC {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -821,7 +788,6 @@ void InitINISetting_fMinDistToWalkFast_Pathing()
 
 // @f4 0x1429a0fa0
 namespace ns_init_fRangingComfortZoneEndSC {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -859,7 +825,6 @@ void InitGameSetting_fRangingComfortZoneEndSC()
 
 // @f4 0x1429a1010
 namespace ns_init_fRangingComfortZoneFalloffDistanceSC {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -897,7 +862,6 @@ void InitGameSetting_fRangingComfortZoneFalloffDistanceSC()
 
 // @f4 0x1429a1080
 namespace ns_init_fRangingComfortZoneFarHScaleSC {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -935,7 +899,6 @@ void InitGameSetting_fRangingComfortZoneFarHScaleSC()
 
 // @f4 0x1429a10f0
 namespace ns_init_fRangingComfortZoneNearHScaleSC {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -973,7 +936,6 @@ void InitGameSetting_fRangingComfortZoneNearHScaleSC()
 
 // @f4 0x1429a1160
 namespace ns_init_fRangingComfortZoneStartSC {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -1011,7 +973,6 @@ void InitGameSetting_fRangingComfortZoneStartSC()
 
 // @f4 0x1429a11d0
 namespace ns_init_fRangingCompanionFailsAtDistanceRatio {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -1049,7 +1010,6 @@ void InitGameSetting_fRangingCompanionFailsAtDistanceRatio()
 
 // @f4 0x1429a1240
 namespace ns_init_fRangingGoalRadiusSC {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -1087,7 +1047,6 @@ void InitGameSetting_fRangingGoalRadiusSC()
 
 // @f4 0x1429a12b0
 namespace ns_init_fRangingLeaderLOSHScaleSC {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -1125,7 +1084,6 @@ void InitGameSetting_fRangingLeaderLOSHScaleSC()
 
 // @f4 0x1429a1390
 namespace ns_init_fRangingSearchDistanceSC {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -1163,7 +1121,6 @@ void InitGameSetting_fRangingSearchDistanceSC()
 
 // @f4 0x1429a1400
 namespace ns_init_fRangingStickyHScaleSC {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -1201,7 +1158,6 @@ void InitGameSetting_fRangingStickyHScaleSC()
 
 // @f4 0x1429a1470
 namespace ns_init_fRangingTargetDirDoesNotCrossLeaderHScaleSC {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -1239,7 +1195,6 @@ void InitGameSetting_fRangingTargetDirDoesNotCrossLeaderHScaleSC()
 
 // @f4 0x1429a14e0
 namespace ns_init_fRangingTargetInCameraFrustumHScaleSC {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -1277,7 +1232,6 @@ void InitGameSetting_fRangingTargetInCameraFrustumHScaleSC()
 
 // @f4 0x1429a1550
 namespace ns_init_fRangingearchHeightSC {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();

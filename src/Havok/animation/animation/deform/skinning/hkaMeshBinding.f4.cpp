@@ -3,21 +3,13 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
+#include "havok_base.h"
 
 // @f4 0x141a69aa0
 namespace ns_hkaMeshBinding_ctor {
 // src: PC_PDB_2019 0x141a69aa0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-class hkReferencedObject
-{
-public:
-    hkReferencedObject() : unk08((uint32_t)0xffff0001) {}
-    virtual ~hkReferencedObject();
-
-    uint32_t unk08;   // 08
-    uint8_t pad0C[0x4];
-};
 
 struct hkRefPtr_hkxMesh
 {
@@ -26,14 +18,6 @@ struct hkRefPtr_hkxMesh
     uint64_t unk00;   // 00
 };
 
-class hkStringPtr
-{
-public:
-    hkStringPtr();
-    ~hkStringPtr();
-
-    uint8_t data[0x8];
-};
 
 struct hkRefPtr_hkaSkeleton
 {
@@ -83,14 +67,6 @@ hkaMeshBinding::hkaMeshBinding()
 namespace ns_hkaMeshBinding_dtor {
 // src: PC_PDB_2019 0x141a69b10
 
-class hkMemoryAllocator {
-public:
-    virtual void f00();
-    virtual void f08();
-    virtual void f10();
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 extern "C" char hkContainerHeapAllocator_s_alloc[];
 
@@ -100,51 +76,8 @@ struct hkContainerHeapAllocator {
     }
 };
 
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject {
-public:
-    virtual void vfn08();
-    virtual void vfn10();
-    virtual void deleteThis() const;
 
-    union {
-        long m_refCountAndSize;
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-    };
-
-    __forceinline void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long oldVal;
-            long nextVal;
-            do {
-                oldVal = m_refCountAndSize;
-                nextVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xFFFF);
-            } while (_InterlockedCompareExchange(const_cast<long*>(&m_refCountAndSize), nextVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(nextVal) == 0) {
-                deleteThis();
-            }
-        }
-    }
-};
-
-template <class T>
-struct hkRefPtr {
-    T* m_pntr;
-
-    __forceinline ~hkRefPtr() {
-        if (m_pntr) {
-            m_pntr->removeReference();
-        }
-        m_pntr = 0;
-    }
-};
 
 template <class T>
 struct hkPodArray {
@@ -184,11 +117,6 @@ struct hkObjArray {
     }
 };
 
-class hkStringPtr {
-public:
-    const char* m_stringAndFlag;
-    ~hkStringPtr();
-};
 
 struct Elem64 {
     uint8_t b[64];
@@ -211,21 +139,7 @@ hkaMeshBinding::~hkaMeshBinding() {
 
 // @f4 0x141a69cc0
 namespace ns_hkaMeshBinding_ctor_hkFinishLoadedObjectFlag {
-// Passed to constructors that fix up objects loaded from packfiles.
-class hkFinishLoadedObjectFlag {
-public:
-    int m_finishing;
-};
 
-// The base of Havok's reference-counted objects.
-class hkReferencedObject {
-public:
-    hkReferencedObject(hkFinishLoadedObjectFlag) {}
-    virtual ~hkReferencedObject();
-
-    uint16_t m_memSizeAndFlags;
-    uint16_t m_referenceCount;
-};
 
 template <class T>
 class hkRefPtr {
@@ -233,13 +147,6 @@ public:
     T* m_pntr;
 };
 
-// A string owned when the low bit of the pointer is set.
-class hkStringPtr {
-public:
-    hkStringPtr(hkFinishLoadedObjectFlag f);
-
-    const char* m_stringAndFlag;
-};
 
 template <class T>
 class hkArray {

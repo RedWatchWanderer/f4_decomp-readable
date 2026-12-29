@@ -17,6 +17,8 @@
 #include "BaseFormComponent.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
+#include "shared/BSTAtomicValue.h"
+#include "shared/BGSLocalizedString.h"
 
 class NiNode;
 class NiTimeController;
@@ -139,12 +141,6 @@ template<class T> class NiTObjectArray : public NiTArray<T, NiTNewInterface<T> >
 {
 };
 
-// src: PC_PDB_2019 BSTAtomicValue<unsigned int>
-template<class T> class BSTAtomicValue
-{
-public:
-    T Value;
-};
 
 // src: PC_PDB_2019 NiNode
 class NiNode : public NiAVObject
@@ -320,12 +316,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-// src: PC_PDB_2019 BGSLocalizedString
-class BGSLocalizedString
-{
-public:
-    BSFixedStringCS StringData;
-};
 
 // src: PC_PDB_2019 TESFullName
 class TESFullName : public BaseFormComponent

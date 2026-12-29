@@ -5,6 +5,7 @@
 #include "TESObjectREFR.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 extern "C" char MemoryManager_Instance_cbuffer[];            // the memory manager singleton
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;      // its initialisation state
@@ -16,17 +17,6 @@ public:
     void Deallocate(void* apMemory);
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* m_pObject;
-};
 
 class BSTListScrapAllocator
 {

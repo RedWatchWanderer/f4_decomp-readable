@@ -1,5 +1,6 @@
 // Functions of shared/ai/BGSPackageData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/IPackageData.h"
 
 // @f4 0x1406ad060
 namespace ns_BGSPackageDataBasicTemplate_Compare_float {
@@ -12,13 +13,6 @@ public:
     void* pData;
 };
 
-// src: PC_PDB_2019 (IPackageData)
-class IPackageData
-{
-public:
-    virtual ~IPackageData();
-    virtual bool Compare(const IPackageData* apCompare) const;
-};
 
 // src: PC_PDB_2019 (BGSNamedPackageData<T>: the name at 0x8)
 template <class T>

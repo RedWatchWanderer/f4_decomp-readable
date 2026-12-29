@@ -2,6 +2,7 @@
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "shared/IGCQueue.h"
 
 // src: PDB 1.10.155 0x140d2ce40 (function name; the shared map does not name this address)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and local names, layouts and template arguments of the stand-in types)
@@ -138,18 +139,6 @@ public:
     BSTObjectArena<T, BSTObjectArenaHeapAlloc, 256> OverflowA;
 };
 
-// src: PDB 1.10.155 (the queue interface's virtual functions)
-class IGCQueue
-{
-public:
-    virtual ~IGCQueue() {}
-    virtual bool PumpQueue() = 0;
-    virtual const char* GetName() const = 0;
-    virtual bool HasItems() const = 0;
-    virtual unsigned int ItemCount() const = 0;
-    virtual unsigned int QueueSize() const = 0;
-    virtual void PostCleanup() = 0;
-};
 
 // src: PDB 1.10.155 (the traits, the static-buffer policy, the singleton base with its policy as its private base and
 // QInstancePtr, the singleton and its destructor, which clears the instance pointer)

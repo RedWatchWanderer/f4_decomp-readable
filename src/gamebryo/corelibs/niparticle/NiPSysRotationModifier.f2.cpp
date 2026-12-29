@@ -6,6 +6,8 @@
 #include "NiRefObject.h"
 #include <math.h>
 #include <cmath>
+#include "shared/NiQuaternion.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x141c78380
 namespace ns_NiPSysRotationModifier_IsEqual {
@@ -146,7 +148,6 @@ class NiTimeController;
 class NiExtraDataContainer;
 class NiCollisionObject;
 class NiProperty;
-class NiQuaternion;
 class NiParticleInfo;
 namespace BSSkin
 {
@@ -165,7 +166,6 @@ struct NiRTTI
 };
 
 // src: PC_PDB_2019 NiObject
-class NiColorA;
 class IRendererResourceManager;
 namespace BSRandom
 {

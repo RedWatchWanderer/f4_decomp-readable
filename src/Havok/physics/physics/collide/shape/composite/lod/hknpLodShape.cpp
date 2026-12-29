@@ -11,6 +11,10 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hkFixedInplaceArray.h"
+#include "shared/hknpCollisionQueryContext.h"
+#include "shared/hknpQueryFilterData.h"
 
 // @f4 0x141f92910
 namespace ns_hkMath_countBitsSet_hknpLodShape {
@@ -55,11 +59,6 @@ int hkMath_min2_int_int_hknpLodShape(int apArg1, int apArg2)
 
 // @f4 0x141f92b10
 namespace ns_hknpLodShape_ctor_hkFinishLoadedObjectFlag {
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_finishing;
-};
 
 class hknpShape
 {
@@ -253,17 +252,9 @@ extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[33];
 class hknpShapeKeyMask;
 class hkRefCountedProperties;
 class hknpShapeSignals;
-class hknpCdBody;
-class hkcdVertex;
 struct hkcdGsk;
 template <typename T> class hkBlockStream;
 
-// The next-physics shape types the shared headers do not carry yet. Virtuals are listed in vftable order, after
-// hkReferencedObject's four slots (00 destructor, 08, 10 getClassType, 18).
-struct hknpShapeType
-{
-    enum Enum : int;
-};
 
 struct hkcdGsk
 {
@@ -437,17 +428,6 @@ public:
     const hknpShape* m_shapes[8];
 };
 
-template <class T, int N>
-struct hkFixedInplaceArray {
-    hkFixedInplaceArray() : m_size(0) {}
-
-    T& expandOne() {
-        return m_data[m_size++];
-    }
-
-    T m_data[N];
-    int m_size;
-};
 
 // src: PC_PDB_2019 0x141f92d20
 int hknpLodShape::getLeafShapes(const unsigned int* keys, int numKeys, hknpShapeCollector* collector) const {
@@ -467,11 +447,8 @@ namespace ns_hknpLodShape_queryAabbImpl_hkArray {
 // Used-bits mask of a shape key for each key size in bits.
 extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
 
-struct hknpCollisionQueryContext;
 struct hknpCollisionFilter;
-struct hknpBody;
 struct hknpShapeKeyMask;
-class hkTransformf;
 class hknpShape;
 
 // src: PDB 1.10.155
@@ -488,14 +465,6 @@ struct hknpShapeKeyPath
     }
 };
 
-// src: PDB 1.10.155
-struct hknpQueryFilterData
-{
-    unsigned short m_materialId;                     // 0x0
-    unsigned short m_materialIdPadding;              // 0x2
-    hkPadSpu<unsigned int> m_collisionFilterInfo;    // 0x4
-    hkPadSpu<unsigned __int64> m_userData;           // 0x8
-};
 
 // src: PDB 1.10.155
 struct hknpCollisionQuery
@@ -644,7 +613,6 @@ struct hknpShapeQueryInfo {
     hkVector4f m_shapeScaleOffset;
 };
 
-struct hknpCollisionQueryContext;
 class hknpCollisionQueryCollector;
 
 struct hknpCollisionQuery {
@@ -654,12 +622,10 @@ struct hknpCollisionQuery {
 };
 
 
-struct hknpQueryFilterData;
 
 struct hknpAabbQuery : public hknpCollisionQuery {
 };
 
-class hkAabb;
 
 struct hknpShape {
     virtual void v0();
@@ -751,7 +717,6 @@ struct hknpShapeQueryInfo {
     hkVector4f m_shapeScaleOffset;
 };
 
-struct hknpCollisionQueryContext;
 struct hknpCollisionQueryCollector;
 
 struct hknpCollisionQuery {
@@ -767,7 +732,6 @@ struct hknpRayCastQuery {
     uint8_t pad[0x0c];
 };
 
-struct hknpQueryFilterData;
 
 struct hknpShape {
     virtual void v0();

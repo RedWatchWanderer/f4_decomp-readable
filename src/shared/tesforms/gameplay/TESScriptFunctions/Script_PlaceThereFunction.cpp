@@ -13,10 +13,12 @@
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_TESScriptFunctions
 #include "hkPlanarPrelude.h"
 #include "hkcdRay.h"
+#include "NiAVObject.h"
+#include "shared/hknpQueryFilterData.h"
+#include "shared/HandleManager.h"
 
 // Stand-ins for types the shared headers do not carry yet (layouts from PC_PDB_2019, Havok 2014.1 and the code).
 
-class NiAVObject;
 class NiCamera;
 
 // Havok's collision filter as the game passes it around by value (4 bytes): two 16-bit halves that are also read
@@ -70,12 +72,6 @@ class hknpMaterialIdBaseDiscriminant;
 typedef hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant> hknpBodyId;
 typedef hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant> hknpMaterialId;
 
-struct hknpQueryFilterData
-{
-    hknpMaterialId m_materialId;                  // 0x0
-    hkPadSpu<unsigned int> m_collisionFilterInfo; // 0x4
-    hkPadSpu<unsigned __int64> m_userData;        // 0x8
-};
 
 struct hknpCollisionQuery
 {
@@ -143,7 +139,6 @@ namespace ScriptUtil
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > PlaceAtMeFunctionBase(TESObjectREFR* apRefObject, TESObject* apItem, unsigned int auiCount, const NiPoint3& akPosition, const NiPoint3& akRotation, float afDistance, bool abForcePersist, bool abInitiallyDisabled);
 }
 
-class HandleManager;
 template <class T, class M> class BSPointerHandleManagerInterface
 {
 public:

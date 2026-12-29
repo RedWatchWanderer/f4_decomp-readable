@@ -6,6 +6,8 @@
 #include "IKeywordFormBase.h"
 #include "MemoryManager.h"
 #include "TESForm.h"
+#include "shared/TESCondition.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 static inline void *HeapAllocate(size_t size) {
   return MemoryManager::Instance().Allocate(size, 0, false);
@@ -40,10 +42,6 @@ class BGSSceneAction {
 public:
   virtual ~BGSSceneAction();
   virtual bool Load(TESFile *apFile);
-};
-class TESCondition {
-public:
-  void *pHead;
 };
 class TESQuest;
 
@@ -106,7 +104,6 @@ struct KeywordEntry {
   BGSKeywordForm *value;
   KeywordEntry *next;
 };
-struct NoOpPreviousValueFunctor {};
 struct KeywordTable;
 // Rehash takes the same table object as the insertion it retries.
 extern void BSTScatterTableBase_Rehash_BGSScene_BGSKeywordForm(KeywordTable *self);

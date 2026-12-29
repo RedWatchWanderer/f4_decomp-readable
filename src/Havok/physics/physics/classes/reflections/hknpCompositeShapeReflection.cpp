@@ -49,12 +49,6 @@ void cleanupLoadedObjecthknpCompositeShape(Object* apArg1)
 
 // @f4 0x1417c2680
 namespace ns_getVtablehknpCompositeShape {
-// The finish-loaded flag is passed by value in the constructor call.
-class hkFinishLoadedObjectFlag {
-public:
-    hkFinishLoadedObjectFlag() : m_finished(false) {}
-    bool m_finished;
-};
 
 struct hknpShape {
     virtual void getType();

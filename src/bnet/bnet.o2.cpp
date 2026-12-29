@@ -2088,11 +2088,6 @@ struct HttpRequestBase {
     char pad08[0x215d0];
 };
 
-struct JsonBuilder {
-    ~JsonBuilder();
-
-    char data[0x1070];
-};
 
 struct VoidHttpRequest : HttpRequestBase {
     virtual ~VoidHttpRequest()
@@ -3382,11 +3377,6 @@ struct HttpRequestBase {
     char pad08[0x215d0];
 };
 
-struct JsonBuilder {
-    ~JsonBuilder();
-
-    char data[0x1070];
-};
 
 struct HttpRequestLayout : HttpRequestBase {
     virtual ~HttpRequestLayout()
@@ -11711,11 +11701,6 @@ struct HttpRequestBase {
     char pad08[0x215d0];
 };
 
-struct JsonBuilder {
-    ~JsonBuilder();
-
-    char data[0x1070];
-};
 
 struct Target : HttpRequestBase {
     virtual ~Target()

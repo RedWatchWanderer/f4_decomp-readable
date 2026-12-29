@@ -7,12 +7,14 @@
 #include "BSTArray_inst.h"
 #include "NiPointer_NiTexture.h"
 #include <new>
+#include "BSTEventSource.h"
+#include "shared/PipboyDataGroup.h"
+#include "BSTEventSink.h"
 
 // @f4 0x140c3beb0
 namespace ns_PipboyPlayerInfoData_ProcessEvent_ActorValueEvents {
 enum BSEventNotifyControl { kContinue, kStop };
 
-template <class T> class BSTEventSource;
 template <class T> class BSTEventSink {
 public:
   virtual ~BSTEventSink();
@@ -46,11 +48,6 @@ public:
   void SetFloat(const BSFixedString &name, float value) {
     GetMember<PipboyPrimitiveValue<float>>(name)->Set(value);
   }
-};
-class PipboyDataGroup {
-public:
-  virtual ~PipboyDataGroup();
-  char groupState[0x90];
 };
 extern void PipboyDataGroup_LockDataGroup(PipboyDataGroup *);
 extern void PipboyDataGroup_UnlockDataGroup(PipboyDataGroup *);
@@ -172,7 +169,6 @@ BSEventNotifyControl PipboyPlayerInfoData::ProcessEvent(
 namespace ns_PipboyPlayerInfoData_ProcessEvent_HourPassed {
 enum BSEventNotifyControl { kContinue, kStop };
 namespace HourPassed { struct Event; }
-template<class T> class BSTEventSource;
 template<class T> class BSTEventSink {
 public:
     virtual ~BSTEventSink();
@@ -254,11 +250,6 @@ extern float Calendar_GetHour(const Calendar*);
 extern char Calendar_GetDay(const Calendar*);
 extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern BSFixedString PipboyPlayerInfoData_DateMonthKeySC, PipboyPlayerInfoData_DateDayKeySC, PipboyPlayerInfoData_DateYearKeySC, PipboyPlayerInfoData_TimeHourKeySC;
-class PipboyDataGroup {
-public:
-    virtual ~PipboyDataGroup();
-    char groupState[0x90];
-};
 extern void PipboyDataGroup_LockDataGroup(PipboyDataGroup*);
 extern void PipboyDataGroup_UnlockDataGroup(PipboyDataGroup*);
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
@@ -380,32 +371,6 @@ public:
     PipboyMemberEntry* memberEntries;
 };
 
-// src: PC_PDB_2019 constructor signature and derived-class base offsets.
-class PipboyDataGroup
-{
-protected:
-    virtual ~PipboyDataGroup();
-    PipboyThrottleManager& throttleManager;
-    PipboyValue& root;
-
-    // The remaining base-class members are opaque here.
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-};
 
 // src: PC_PDB_2019 event-sink base types and vtable symbols.
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
@@ -423,14 +388,6 @@ namespace PlayerCharacterQuestEvent { struct Event; }
 namespace PlayerDifficultySettingChanged { struct Event; }
 
 enum class BSEventNotifyControl;
-template <class Event> class BSTEventSource;
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source);
-};
 
 // src: PC_PDB_2019 0x140c3d520
 class PipboyPlayerInfoData :

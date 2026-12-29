@@ -17,6 +17,8 @@
 #include "shared/IFormFactory.h"
 #include "shared/ScatterTable.h"
 #include "shared/ScrapBuffer.h"
+#include "TESForm.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x14056c7c0
 namespace ns_BGSMovementType_ctor {
@@ -802,7 +804,6 @@ LocalBGSMovementType* LocalBGSMovementType::BGSMovementType_GetMovementTypeFromI
 
 // @f4 0x14056cfe0
 namespace ns_BGSMovementType_GetDefaultMovementType {
-class TESForm;
 class BGSMovementType;
 
 class BGSDefaultObjectManager {
@@ -810,11 +811,6 @@ public:
     TESForm* defaultObjects[225];
 };
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class BGSMovementType {
 public:

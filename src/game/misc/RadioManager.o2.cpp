@@ -13,6 +13,9 @@
 #include "shared/HashMap.h"
 #include "shared/SetEntry.h"
 #include "shared/SetTable.h"
+#include "shared/ScatterEntry.h"
+#include "shared/NoOpFunctor.h"
+#include "Setting.h"
 
 // @f4 0x140cd52e0
 namespace ns_BSTScatterTableKernel_SetAt_float_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
@@ -70,12 +73,6 @@ bool BSTScatterTableKernel_SetAt_float_BSTSetKeyValuePolicy_BSTScatterTableHeapA
 
 // @f4 0x140cd5470
 namespace ns_BSTScatterTableKernel_SetAt_RadioManager_6 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -127,12 +124,6 @@ bool BSTScatterTableKernel_SetAt_RadioManager_6(ScatterTable* table, ScatterEntr
 
 // @f4 0x140cd55c0
 namespace ns_BSTScatterTableKernel_SetAt_RadioManager_7 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -184,12 +175,6 @@ bool BSTScatterTableKernel_SetAt_RadioManager_7(ScatterTable* table, ScatterEntr
 
 // @f4 0x140cd5710
 namespace ns_BSTScatterTableKernel_SetAt_RadioManager_8 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -241,12 +226,6 @@ bool BSTScatterTableKernel_SetAt_RadioManager_8(ScatterTable* table, ScatterEntr
 
 // @f4 0x140cd5860
 namespace ns_BSTScatterTableKernel_SetAt_RadioManager_9 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -374,7 +353,6 @@ extern "C" void BSCRC32_GenerateCRC_2(uint32_t& crc, uint32_t key, uint32_t seed
 extern "C" int BSTScatterTableKernel_SetAtIfNotPresent_float(void* self, void* table, uint32_t crc, const float& key, const float& value, void* functor);
 extern "C" void BSTScatterTableBase_Rehash_float_BSTSetKeyValuePolicy(void* self);
 
-struct NoOpFunctor { };
 struct Table { uint8_t pad[0x20]; void* entries; };
 
 bool SetAtIfNotPresent(Table* self, const float& key, const float& value)
@@ -501,8 +479,6 @@ struct ScatterTableBase {
     void* pTable;
 };
 
-// Empty functor for SetAt
-struct NoOpFunctor {};
 
 bool __fastcall BSTScatterTableBase_SetAtImpl_RadioManager_7(ScatterTableBase* thisPtr, const void* aKey, void* aValue)
 {
@@ -1655,15 +1631,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_RadioManager()
 
 // @f4 0x142a9c060
 namespace ns_init_uMaxRadioPathSearchesPerFrame {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hkbGeneratorOutput.h"
 
 // @f4 0x141f71770
 namespace ns_BSPassByTargetTriggerModifier_modify {
@@ -66,7 +67,6 @@ public:
 };
 
 extern void hkQueue_hkbEvent_enqueue(void *self, const hkbEvent &element) throw();
-class hkbGeneratorOutput;
 class hkbNode { char m_nodeState[0x50]; };
 class hkbModifier : public hkbNode { char m_modifierState[0x10]; };
 struct hkbEventProperty {

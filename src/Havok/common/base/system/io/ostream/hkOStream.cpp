@@ -13,6 +13,11 @@
 #include "shared/HkReferencedObject.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include "shared/hkRefObj.h"
+#include "shared/HashSlot.h"
+#include "shared/HashTable.h"
 
 // @f4 0x14174cb40
 namespace ns_hkOstream_ctor_hkStreamWriter {
@@ -99,13 +104,6 @@ public:
     };
 };
 
-template <class T> class hkRefNew
-{
-public:
-    explicit hkRefNew(T* t) : m_pntr(t) {}
-    T* stealOwnership() { T* p = m_pntr; m_pntr = 0; return p; }
-    T* m_pntr;
-};
 
 template <class T> class hkRefPtr
 {
@@ -120,7 +118,6 @@ public:
     T* m_pntr;
 };
 
-class hkStreamWriter : public hkReferencedObject {};
 
 class hkFileSystem
 {
@@ -349,42 +346,10 @@ namespace ns_hkOstream_operator_shl_hkBool {
 
 typedef unsigned int hkUint32;
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
 
-    operator bool() const { return m_bool != 0; }
 
-private:
-    char m_bool;
-};
 
-template <class TYPE>
-class hkRefPtr
-{
-public:
-    TYPE* val() const { return m_pntr; }
-    operator TYPE*() const { return val(); }
 
-private:
-    TYPE* m_pntr;
-};
-
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
-
-class hkReferencedObject : public hkBaseObject
-{
-private:
-    hkUint32 m_memSizeAndRefCount;
-};
-
-class hkStreamWriter;
 
 // writeString(hkStreamWriter*, const char*), file-static in hkOStream (src: PDB 1.10.155)
 void writeString_hkOStream(hkStreamWriter* sb, const char* s);
@@ -553,10 +518,6 @@ public:
     float value;
 };
 
-class hkReferencedObject {
-public:
-    uint64_t pad00[2];
-};
 
 class hkOstream : public hkReferencedObject {
 public:
@@ -580,11 +541,6 @@ namespace ns_hkOstream_operator_shl_hkVector4f {
 
 extern char str_g_g_g_g[];
 
-class hkOstream
-{
-public:
-    void printf(char const *, ...);
-};
 
 struct hkVector4f
 {
@@ -607,11 +563,6 @@ namespace ns_hkOstream_operator_shl_hkQuaternionf {
 
 extern char str_f_f_f_f[];
 
-class hkOstream
-{
-public:
-    void printf(char const *, ...);
-};
 
 struct hkVector4f
 {
@@ -640,11 +591,6 @@ public:
     float m[3][3];
 };
 
-class hkOstream
-{
-public:
-    void printf(char const *,...);
-};
 
 hkOstream& hkOstream_operator_shl_hkMatrix3f(hkOstream* object, const hkMatrix3f& matrix)
 {
@@ -667,20 +613,7 @@ namespace ns_hkOstream_operator_shl_hkTransformf {
 // hkOstream::operator<<(hkTransformf const&)
 // Writes the rotation and then the translation of the transform.
 
-class hkVector4f
-{
-public:
-	float m_x;
-	float m_y;
-	float m_z;
-	float m_w;
-};
 
-class hkMatrix3f
-{
-public:
-	hkVector4f m_rows[3];   // 0x0
-};
 
 struct hkTransformf
 {
@@ -752,11 +685,6 @@ public:
     double w;
 };
 
-class hkOstream
-{
-public:
-    void printf(char const *, ...);
-};
 
 hkOstream& hkOstream_operator_shl_hkVector4d(hkOstream* object, hkVector4d const& vector)
 {
@@ -795,20 +723,7 @@ namespace ns_hkOstream_operator_shl_hkTransformd {
 // hkOstream::operator<<(hkTransformd const&)
 // Writes the rotation and then the translation of the transform.
 
-class hkVector4d
-{
-public:
-	double m_x;
-	double m_y;
-	double m_z;
-	double m_w;
-};
 
-class hkMatrix3d
-{
-public:
-	hkVector4d m_rows[3];   // 0x0
-};
 
 struct hkTransformd
 {
@@ -970,15 +885,8 @@ namespace hkString
     int vsnprintf(char* buf, int len, const char* fmt, void* args);
 }
 
-class hkStreamWriter;
 void writeString_hkOStream(hkStreamWriter* writer, const char* str);
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    uint32_t m_memSizeAndRefCount;      // 0x08
-};
 
 class hkOstream : public hkReferencedObject
 {
@@ -1054,29 +962,7 @@ public:
     mutable hkUint32 m_memSizeAndRefCount;
 };
 
-template<typename T>
-class hkRefPtr
-{
-public:
-    __forceinline void operator=(T* e)
-    {
-        if (e)
-        {
-            e->addReference();
-        }
-        if (m_pntr)
-        {
-            m_pntr->removeReference();
-        }
-        m_pntr = e;
-    }
 
-    T* m_pntr;
-};
-
-class hkStreamWriter : public hkReferencedObject
-{
-};
 
 class hkOstream : public hkReferencedObject
 {
@@ -1143,11 +1029,6 @@ public:
     virtual ~hkMemoryAllocator();
 };
 
-enum hkResult
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
 struct hkArrayBaseChar
 {
@@ -1156,9 +1037,6 @@ struct hkArrayBaseChar
     int m_capacityAndFlags;
 };
 
-struct hkContainerHeapAllocator
-{
-};
 
 template <class T, class A>
 class hkArray : public hkArrayBaseChar
@@ -1429,48 +1307,11 @@ void hkMemoryTrackStreamWriter_operator_new(unsigned long long value)
 namespace ns_hkArrayBase_char_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(uintptr_t)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    uint32_t m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {
@@ -1563,48 +1404,6 @@ void hkOstream_operator_delete(GameObject* object, uint64_t index)
 
 // @f4 0x14174dce0
 namespace ns_hkRefPtr_hkStreamWriter_operator_assign_hkOStream {
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void calcContentStatistics();
-    virtual void getClassType();
-    virtual void deleteObj();
-
-    union {
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        long m_memSizeAndRefCount;
-    };
-
-    void addReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal + 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-        }
-    }
-
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(newVal) == 0) {
-                const_cast<hkReferencedObject*>(this)->deleteObj();
-            }
-        }
-    }
-};
 
 class Obj : public hkReferencedObject {};
 
@@ -1630,24 +1429,6 @@ void hkRefPtr<Obj>::operator=(Obj* e) {
 
 // @f4 0x14174dd70
 namespace ns_hkRefPtr_hkStreamWriter_operator_assign_hkRefNew {
-// src: reasoned 0x14174dd70
-class hkRefObj {
-public:
-    virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void deleteThisInternal();
-    long m_refDword;
-    void removeReference()
-    {
-        if ((short)(m_refDword >> 16)) {
-            long cur, nxt;
-            do {
-                cur = m_refDword;
-                nxt = cur ^ (((cur - 1) ^ cur) & 0xffff);
-            } while (_InterlockedCompareExchange(&m_refDword, nxt, cur) != cur);
-            if ((short)nxt == 0)
-                deleteThisInternal();
-        }
-    }
-};
 struct hkRefNew_x { hkRefObj* m_pntr; };
 struct hkRefPtr_x { hkRefObj* m_pntr; };
 void hkRefPtr_hkStreamWriter_operator_assign(hkRefPtr_x* self, hkRefNew_x e)
@@ -1778,71 +1559,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 extern void hkMemoryTrackStreamWriter_dtor(hkReferencedObject* self);
 
@@ -1985,7 +1708,6 @@ int hkMemoryTrack_getSize(const hkMemoryTrack* object)
 // @f4 0x14174e060
 namespace ns_hkTransformd_getTranslation {
 // src: PC_PDB_2019 0x14174e060
-class hkVector4d;
 class hkTransformd {
 public:
     class hkVector4d const & getTranslation() const;
@@ -2017,8 +1739,6 @@ unsigned char* hkMemoryTrackStreamWriter_isOk(const void* context, unsigned char
 
 // @f4 0x14174e090
 namespace ns_hkArrayStreamWriter_nullTerminate {
-struct HashSlot;
-struct HashTable;
 
 struct LocalHashSlot
 {

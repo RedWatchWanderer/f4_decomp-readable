@@ -11,6 +11,7 @@
 #include "BSExtraData.h"
 #include "NiTransform.h"
 #include "OBJ_REFR.h"
+#include "shared/NiQuaternion.h"
 class TESBoundObject;
 extern __declspec(thread) uint32_t etMemContextS;
 class MemoryContextScope
@@ -238,10 +239,6 @@ class __declspec(align(16)) NiBound
         int m_iRadiusAsInt;
     };
     NiBound(const NiPoint3& arCenter) : m_kCenter(arCenter), m_iRadiusAsInt(0) {}
-};
-struct NiQuaternion
-{
-    float m_fW, m_fX, m_fY, m_fZ;
 };
 struct RotationPositionInfo
 {

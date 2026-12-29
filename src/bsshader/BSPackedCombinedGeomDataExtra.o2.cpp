@@ -7,6 +7,8 @@
 #include <xmmintrin.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "BSTAlignedHeapArrayAllocatorBase.h"
+#include "BSScrapArray.h"
 
 // @f4 0x1428490d0
 namespace ns_BSTArray_Add_GeomData {
@@ -56,11 +58,6 @@ public:
     };
 };
 
-class BSTAlignedHeapArrayAllocatorBase {
-public:
-    void* pBuffer;
-    unsigned int iAllocSize;
-};
 
 template<unsigned int Alignment>
 class BSTAlignedHeapArrayAllocator {
@@ -121,13 +118,6 @@ uint32_t Array::BSTArray_Add_BSPackedCombinedGeomDataExtra()
 
 // @f4 0x142849250
 namespace ns_BSTArray_bool_BSScrapArrayAllocator_AddN {
-class BSScrapArrayAllocator
-{
-public:
-    void* heap;         // 0x00
-    void* data;         // 0x08
-    uint32_t capacity;  // 0x10
-};
 
 bool BSTArrayBase_SetAllocSize(BSTArrayBase* self, const BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
 
@@ -198,14 +188,6 @@ void Array::BSTArray_SetAllocSize_BSPackedCombinedGeomDataExtra(uint32_t count)
 
 // @f4 0x142849db0
 namespace ns_BSTArray_bool_BSScrapArrayAllocator_SetAllocSize {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {

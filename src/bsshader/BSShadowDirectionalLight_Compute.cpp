@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "Setting.h"
 
 // @f4 0x14286db50
 namespace ns_BSShadowDirectionalLight_Compute_ReloadShaders {
@@ -39,15 +40,7 @@ int BSShadowDirectionalLight_Compute_Free()
 
 // @f4 0x142b4d1f0
 namespace ns_init_BSShadowDirectionalLight_Compute_iDirShadowSplits {
-class Setting;
 
-// src: RTTI (INIPrefSettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INIPrefSettingCollection
-{
-public:
-    virtual ~INIPrefSettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;   // the INIPrefSettingCollection singleton
@@ -71,16 +64,7 @@ void InitINIPrefSetting_iDirShadowSplits_Display()
 
 // @f4 0x142c0a420
 namespace ns_atexit_BSShadowDirectionalLight_Compute_iDirShadowSplits {
-class Setting;
 
-// src: RTTI (INIPrefSettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INIPrefSettingCollection
-{
-public:
-	virtual ~INIPrefSettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;
 extern void* BSShadowDirectionalLight_Compute_iDirShadowSplits;

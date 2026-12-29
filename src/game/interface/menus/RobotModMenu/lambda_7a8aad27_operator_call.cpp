@@ -1,11 +1,11 @@
 #include "f4_common.h"
+#include "shared/ConditionCheckParams.h"
+#include "TESForm.h"
 typedef uint64_t vfunc_t(...);
 
 class BGSConstructibleObject;
-struct ConditionCheckParams;
 class ExtraDataList;
 class TESCondition;
-class TESForm;
 namespace BGSMod {
 namespace Attachment {
 class Mod;

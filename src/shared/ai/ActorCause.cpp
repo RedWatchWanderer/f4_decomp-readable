@@ -11,6 +11,10 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
+#include "Actor.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x140699820
 namespace ns_ActorCause_lambda_3917b636_operator_call {
@@ -309,8 +313,6 @@ public:
 
 typedef BSUntypedPointerHandle<21, 5> UntypedHandle;
 
-class Actor;
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 
 struct HandleEntry
 {
@@ -321,7 +323,6 @@ struct HandleEntry
 
 extern "C" HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface
 {
 public:
@@ -415,10 +416,6 @@ public:
     uint32_t iBits;
 };
 
-// src: PC_PDB_2019
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 class Actor;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -453,22 +450,6 @@ public:
     int iRefCount;
 };
 
-// src: PC_PDB_2019 (BSTArrayIterator<T>, the array's iterator, returned by value)
-template <class T>
-class BSTArrayIterator {
-public:
-    BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    bool operator!=(const BSTArrayIterator& aRhs) const { return pEntry != aRhs.pEntry; }
-    BSTArrayIterator& operator=(const BSTArrayIterator& aRhs) { if (this != &aRhs) pEntry = aRhs.pEntry; return *this; }
-    T& operator*() const { return *pEntry; }
-    BSTArrayIterator& operator++()
-    {
-        ++pEntry;
-        return *this;
-    }
-
-    T* pEntry;
-};
 
 // The engine's array template (only what this function uses).
 template <class T, class Allocator>
@@ -545,13 +526,6 @@ public:
     uint32_t m_handle;
 };
 
-// src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
 
 // src: PC_PDB_2019
 class TESForm
@@ -589,7 +563,6 @@ class Actor : public TESObjectREFR
 {
 };
 
-class HandleManager;
 
 // src: PC_PDB_2019 (NiPointer<T>; released explicitly here)
 template <class T>

@@ -4,6 +4,9 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BSTArray.h"
+#include "TESObjectREFR.h"
+#include "MemoryManager.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140f53e90
 namespace ns_FleePackage_dtor {
@@ -40,7 +43,6 @@ public:
     }
 };
 
-class TESObjectREFR;
 
 template <class T>
 class BSPointerHandle
@@ -85,7 +87,6 @@ FleePackage::~FleePackage()
 
 // @f4 0x140f55350
 namespace ns_FleePackage_CreateAvoidNodeArray {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* apInstanceBuffer, unsigned* apuiInitFence) throw();
@@ -115,8 +116,6 @@ struct BSPathingAvoidNodeArray {
     unsigned uiRefCount;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 typedef BSTArray<unsigned, BSTArrayHeapAllocator> AvoidRefs;
 
 struct AvoidIterator {

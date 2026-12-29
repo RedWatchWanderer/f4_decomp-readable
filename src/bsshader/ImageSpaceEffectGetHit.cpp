@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <math.h>
+#include "shared/ImageSpaceEffectParam.h"
 
 // @f4 0x1428996a0
 namespace ns_ImageSpaceEffectGetHit_dtor {
@@ -418,7 +419,6 @@ namespace ns_ImageSpaceEffectGetHit_UpdateParams {
 // ImageSpaceEffectGetHit::UpdateParams: sets the blur strength constant, then the hit direction (an angle that
 // turns once an hour of game time, scaled by the hit strength), and resets the blend factor to 2.
 
-class ImageSpaceEffectParam;
 
 // src: PC_PDB_2019 (ImageSpaceShaderParam, reduced)
 class ImageSpaceShaderParam

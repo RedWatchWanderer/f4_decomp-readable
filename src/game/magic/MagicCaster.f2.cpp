@@ -7,6 +7,12 @@
 #include <stdint.h>
 #include <float.h>
 #include <intrin.h>
+#include "BSTSingletonImplicit.h"
+#include "NiAVObject.h"
+#include "NiPoint3.h"
+#include "Actor.h"
+#include "TESObjectREFR.h"
+#include "NiPointer.h"
 
 // @f4 0x140c62ef0
 namespace ns_MagicCaster_Update {
@@ -339,10 +345,6 @@ public:
     char actorValues[0xd8];
     ActorValueInfo *pHEALTH;
 };
-template <class T> class BSTSingletonImplicit {
-public:
-    static T &QInstance();
-};
 class EffectSetting : public TESForm {
 public:
     struct EffectSettingData {
@@ -403,7 +405,6 @@ public:
     VTable *vtable;
 };
 class Actor;
-class NiAVObject;
 class TESObjectREFR : public TESForm {
 public:
     struct VTable {
@@ -606,12 +607,7 @@ namespace ns_MagicCaster_FindExplosionTargets {
 // addr: 0x140c68620
 // src: RTTI, PC_PDB_2019 0x140c68620
 
-class NiPoint3;
-class Actor;
-class TESObjectREFR;
 
-template <class T>
-class NiPointer;
 
 template <class T>
 class BSScrapArray;
@@ -840,10 +836,6 @@ public:
     ActorValueInfo* unkD8;
 };
 
-template<class T> class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class ActiveEffect {
 public:

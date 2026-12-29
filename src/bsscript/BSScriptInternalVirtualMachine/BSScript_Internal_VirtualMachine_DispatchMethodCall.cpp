@@ -7,6 +7,11 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
+#include "shared/BSTArrayConstIterator.h"
+#include "BSTArray_inst.h"
+#include "shared/BSStorage.h"
+#include "BSTEventSink.h"
+#include "BSScrapArray.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -125,75 +130,7 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (class template, member, the destructor, the comparison, the dereference and the increment)
-template <class T>
-class BSTArrayConstIterator
-{
-    template <class TElement, class TArrayAllocator>
-    friend class BSTArray;
 
-public:
-    ~BSTArrayConstIterator() {}
-
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-protected:
-    BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
-
-    const T* pCurrent;
-};
-
-// src: PDB 1.10.155 (class BSTArray over the kit's allocator and base: the constructor, the destructor, begin, end, operator[],
-// AddUninitialized, Add, Clear with its parameter and the member template ForEach)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-    ~BSTArray() { Clear(true); }
-
-    BSTArrayConstIterator<T> begin() const { return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer())); }
-    BSTArrayConstIterator<T> end() const
-    {
-        return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer()) + size);
-    }
-
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-
-    unsigned int AddUninitialized()
-    {
-        return BSTArrayBase::AddUninitialized(BSTArrayAllocatorFunctor<TAllocator>(this), this->QAllocSize(), sizeof(T));
-    }
-
-    unsigned int Add(const T& arItem)
-    {
-        const unsigned int uiIndex = AddUninitialized();
-        if (uiIndex != 0xffffffff) new (&(*this)[uiIndex]) T(arItem);
-        return uiIndex;
-    }
-
-    void Clear(bool abFreeMemory)
-    {
-        T* pElement = static_cast<T*>(this->QBuffer());
-        if (pElement)
-        {
-            const unsigned int uiCount = size;
-            for (unsigned int uiElement = 0; uiElement < uiCount; ++uiElement)
-            {
-                pElement->~T();
-                ++pElement;
-            }
-            if (abFreeMemory) this->Deallocate();
-            size = 0;
-        }
-    }
-};
 
 
 namespace BSContainer
@@ -205,15 +142,12 @@ namespace BSJobs
     class JobList;
 }
 struct BSTObjectArenaScrapAlloc;
-class BSStorage;
 template <class TScrapItem> class BSScrapArray;
-template <class TSinkEvent> class BSTEventSink;
 template <class TArenaItem, class TArenaAllocator, int ArenaPageSize> class BSTObjectArena;
 template <class THashedKey> struct BSTScatterTableDefaultHashPolicy;
 template <class TScrapMapKey, class TScrapMapValue> class BSTScrapHashMap;
 template <class TSetItem, template <class> class TSetHashPolicy> class BSTSet;
 template <class TThreadFunction> class BSTThreadScrapFunction;
-class BSScrapArrayAllocator;
 
 namespace BSScript
 {

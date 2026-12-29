@@ -34,6 +34,14 @@
 #include "shared/PathSource.h"
 #include "shared/PopStackObject.h"
 #include "shared/RefCounted.h"
+#include "NiPointer.h"
+#include "Actor.h"
+#include "AITimer.h"
+#include "shared/CombatBehaviorStack.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "shared/CombatBehaviorExpression.h"
+#include "shared/CombatState.h"
 
 // @f4 0x14118b020
 namespace ns_CombatBehaviorRangedMovement_lambda_3763db3e_ctor {
@@ -226,27 +234,6 @@ void CombatBehaviorContextRangedMovement_SaveGame(Object* apThis, unsigned __int
 // @f4 0x14118b540
 namespace ns_CombatBehaviorContextRangedMovement_LoadGame {
 
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer& operator=(T* a_object)
-	{
-		T* old = m_object;
-		if (old != a_object) {
-			if (a_object) {
-				a_object->IncRefCount();
-			}
-			m_object = a_object;
-			if (old) {
-				old->DecRefCount();
-			}
-		}
-		return *this;
-	}
-
-	T* m_object;
-};
 
 struct LoadSource;
 
@@ -690,7 +677,6 @@ class CombatBehaviorContextAction : public CombatBehaviorContextChild<Context, C
 };
 
 class CombatPath;
-template <class T> class NiPointer { public: T* m_pObject; };
 
 class CombatBehaviorMaintainOptimalRange : public CombatBehaviorContextAction<CombatBehaviorContextRangedMovement>
 {
@@ -750,27 +736,6 @@ uint64_t CombatBehaviorMaintainOptimalRange_SaveGame(uint64_t arg1, uint64_t arg
 // @f4 0x14118cce0
 namespace ns_CombatBehaviorMaintainOptimalRange_LoadGame {
 
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer& operator=(T* a_object)
-	{
-		T* old = m_object;
-		if (old != a_object) {
-			if (a_object) {
-				a_object->IncRefCount();
-			}
-			m_object = a_object;
-			if (old) {
-				old->DecRefCount();
-			}
-		}
-		return *this;
-	}
-
-	T* m_object;
-};
 
 
 struct Member08
@@ -1561,15 +1526,6 @@ uint32_t PointerArray::BSTArray_Add_CombatBehaviorContextRangedMovement(void* it
 namespace ns_BSTArray_Add_NiPoint3_80 {
 // src: PC_PDB_2019 0x141190770
 
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& aSrc) : x(aSrc.x), y(aSrc.y), z(aSrc.z) {}
-
-    float x;    // 0x00
-    float y;    // 0x04
-    float z;    // 0x08
-};
 
 template <class T, class U>
 struct BSTTuple
@@ -2212,12 +2168,6 @@ Iter Arr::CombatBehaviorStack_Allocate_CombatBehaviorStrafe() {
 namespace ns_ArrayPartitionRecursive_NiPoint3_80 {
 // src: PC_PDB_2019 0x141190fa0
 
-class NiPoint3 {
-public:
-	float x;
-	float y;
-	float z;
-};
 
 template <class T1, class T2>
 struct BSTTuple {
@@ -2354,12 +2304,7 @@ public:
 	unsigned int handle;
 };
 
-template <class T, class U> class BSPointerHandle {
-public:
-	unsigned int handle;
-};
 
-class HandleManager;
 
 template <class T, class M> class BSPointerHandleManagerInterface {
 public:
@@ -2951,14 +2896,12 @@ public:
 };
 
 
-class Actor;
 class CombatBehaviorMovementIdle;
 class CombatBehaviorCheckRangedTarget;
 namespace CombatBehaviorTree { class CombatBehaviorAttacker; }
 
 template <class A, class B> class CombatBehaviorComposite;
 template <class F, class C> class CombatBehaviorFunc1 { public: F function; uint64_t extra; };
-template <class E> class CombatBehaviorExpression { public: E expression; };
 
 template <class Composite, class Expression>
 class CombatBehaviorTreeNodeObject1 : public CombatBehaviorTreeCreateContextNodeBase_CombatBehaviorTreeNode_ctor
@@ -6580,12 +6523,6 @@ public:
     };
 };
 
-class CombatState
-{
-public:
-    uint8_t pad00[0x6d];
-    bool bFleeing;
-};
 
 class CombatController
 {
@@ -6750,19 +6687,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireOptimalRange_Exit(voi
 // @f4 0x141194780
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdjustRange_Exit {
 
-// A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 // A combat behavior's working memory: a byte stack of per-node data.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
@@ -6819,19 +6743,6 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorAdjustRange>::Exit(CombatBeh
 // @f4 0x1411947c0
 namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorChangeResourcePriority {
 
-// A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 // A combat behavior's working memory: a byte stack of per-node data.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
@@ -6930,19 +6841,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorMaintainOptimalRange_Exit(vo
 // @f4 0x141194840
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_Exit {
 
-// A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 // A combat behavior's working memory: a byte stack of per-node data.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
@@ -7521,13 +7419,7 @@ public:
     uint64_t unk120;
 };
 
-// The state part of the actor.  src: RTTI (the member-function type in the owning node's name)
-class ActorState {
-public:
-    virtual ~ActorState();
-};
 
-class Actor : public ActorFirstPart, public ActorState {};
 
 // The actor the behavior tree is running for.
 Actor* CombatBehaviorController_GetCurrentAttacker();
@@ -8022,12 +7914,6 @@ void* BSTSmallArrayHeapAllocator_80_Reallocate(void* a_arg1, void* a_arg2, void*
 namespace ns_CombatBehaviorComposite_SaveGame_CombatBehaviorCrouch {
 struct BGSSaveFormBuffer;
 
-// src: PDB 1.10.155
-struct AITimer
-{
-    float fStartTime;
-    float fTargetTime;
-};
 
 // The two timers a combat behavior composite saves.  // src: PDB 1.10.155
 struct CombatBehaviorTimers
@@ -8772,12 +8658,6 @@ public:
     CombatMovementRequest* pRequest;   // 00
 };
 
-class CombatBehaviorStack
-{
-public:
-    char* pBuffer;   // 00
-    char unk08[0x10 - 0x08];
-};
 
 class CombatBehaviorThread
 {

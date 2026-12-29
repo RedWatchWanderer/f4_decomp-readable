@@ -17,6 +17,7 @@
 #include "shared/FactoryMapEntry.h"
 #include "shared/IBSTCreator.h"
 #include "shared/IPackageData.h"
+#include "MemoryManager.h"
 
 // @f4 0x1406a6b70
 namespace ns_BGSPackageDataList_ctor {
@@ -231,10 +232,6 @@ uint8_t Table::BGSPackageDataList_GetUIDForData(uint64_t key) {
 
 // @f4 0x1406a7530
 namespace ns_BGSPackageDataList_MoveTowardFront {
-struct IPackageData
-{
-    virtual ~IPackageData();
-};
 
 class BGSPackageDataList
 {
@@ -1082,12 +1079,6 @@ void BGSPackageDataNameMap::Copy(BGSPackageDataNameMap& arOtherMap)
 
 // @f4 0x1406a7fc0
 namespace ns_BGSPackageDataNameMap_GetName {
-class BSFixedString {
-public:
-    const char* QString() const;
-
-    const char* pData;
-};
 
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1672,7 +1663,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_IPackageData(void* apArg1, int a
 
 // @f4 0x1406a8a30
 namespace ns_BGSPackageDataNameMap_NameMapData_scalar_deleting_dtor {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -1929,7 +1919,6 @@ void BSTArray_BGSPackageDataNameMap_NameMapData_BSTArrayHeapAllocator_Clear(Arr*
 
 // @f4 0x1406a8d50
 namespace ns_BSTArray_ConstructDefaultItems_BGSPackageDataNameMap {
-class BSFixedString { const void* entry; };
 extern void BSFixedString_ctor(BSFixedString* string) throw();
 
 class BGSPackageDataNameMap {
@@ -2211,8 +2200,6 @@ namespace ns_BSTSingletonImplicit_QInstance_IPackageData {
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-class IPackageData;
-class BSFixedString { const char* m_data; };
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_IPackageData;

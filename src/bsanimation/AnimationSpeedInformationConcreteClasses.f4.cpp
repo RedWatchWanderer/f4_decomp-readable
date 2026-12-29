@@ -5,6 +5,8 @@
 #include <stdlib.h>
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "shared/AnimationSpeedContour.h"
+#include "shared/BSTArrayConstIterator.h"
 
 // @f4 0x1416eecb0
 namespace ns_AnimationSpeedInformationConcreteClasses_InitSDM {
@@ -24,7 +26,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int&, unsigned __int64, unsigned int);
 }
 
-class AnimationSpeedContour;
 class IndividualClipAnimationSpeedContour;
 class SpeedSampledAnimationSpeedContour;
 class CollectionAnimationSpeedContour;
@@ -293,16 +294,6 @@ struct BSTTuple {
     BSTTuple(const BSTTuple& other) : first(other.first), second(other.second) {}
 };
 
-template <class T>
-class BSTArrayConstIterator {
-public:
-    BSTArrayConstIterator(const T* ptr) : current(ptr) {}
-    const T& operator*() const { return *current; }
-    BSTArrayConstIterator& operator++() { ++current; return *this; }
-    bool operator!=(BSTArrayConstIterator rhs) const { return current != rhs.current; }
-private:
-    const T* current;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {

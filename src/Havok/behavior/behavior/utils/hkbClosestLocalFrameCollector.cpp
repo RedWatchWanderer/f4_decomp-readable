@@ -8,6 +8,7 @@
 #include "shared/HkReferencedObject.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "havok_base.h"
 
 // @f4 0x1419f7220
 namespace ns_hkbClosestLocalFrameCollector_ctor {
@@ -219,14 +220,6 @@ struct Object
     int16_t m70; // +0x70
 };
 
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    uint32_t m8; // +0x8
-};
 
 static inline void HkAddReference(void* p)
 {
@@ -298,14 +291,6 @@ struct Object
     uint16_t m70; // +0x70
 };
 
-struct HkReferencedObject
-{
-    virtual void vf1();
-    virtual void vf0();
-    virtual void vf2() throw();
-    virtual void vf3();
-    int m8; // +0x8
-};
 
 static inline void HkRemoveReference(void* __restrict p)
 {
@@ -401,29 +386,6 @@ namespace ns_hkLocalFrameCollector_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-class hkMemoryRouter {
-public:
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    hkMemoryAllocator* m_heap;   // 58
-};
 class hkReferencedObject {
 public:
     virtual ~hkReferencedObject();

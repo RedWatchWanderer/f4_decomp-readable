@@ -12,6 +12,10 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray_inst.h"
 #include "NiPoint2.h"
+#include "shared/AngleSinCos.h"
+#include "shared/BSFastNavmeshTriHandle.h"
+#include "shared/AStarSearchBase.h"
+#include "shared/BSPathingRequest.h"
 
 // @f4 0x1424cca70
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -66,9 +70,6 @@ struct BSPathSmootherPOV;
 struct BSPathSmootherPOVNode {
   const BSPathSmootherPOV *pPOV;
   int eSide;
-};
-struct AngleSinCos {
-  float fCos, fSin;
 };
 struct BSPathSmootherPOVLink {
   AngleSinCos ExitAngle, EntryAngle;
@@ -290,11 +291,6 @@ struct Segment
     Segment(const NiPoint3& a, const NiPoint3& b) : Start(a), End(b) {}
 };
 
-struct BSFastNavmeshTriHandle
-{
-    class BSNavmesh* pNavMesh;
-    unsigned short usTriangle;
-};
 
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle
 {
@@ -404,9 +400,6 @@ struct AngleSinCosArc
     }
 };
 
-// PC_PDB_2019 layout of the POV search's AStarSearch base.
-// Local type names describe the relevant template instances.
-class AStarSearchBase : public BSIntrusiveRefCounted {};
 
 struct POVSearchState : AStarSearchBase
 {
@@ -474,7 +467,6 @@ struct POVSearchState : AStarSearchBase
     bool bIsRunningInTasklet;
 };
 
-class BSPathingRequest;
 class IPathSmootherRayCast;
 class ISmoothingRayValidator;
 class IPathingNodeGenerator;

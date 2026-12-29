@@ -1,10 +1,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "hknpSolverInfo.h"
+#include "shared/hkBlockStreamBase.h"
 
-struct hkBlockStreamBase
-{
-    struct Block;
-};
 
 struct hknpBodyIdBaseDiscriminant;
 struct hknpSolverIdDiscriminant;

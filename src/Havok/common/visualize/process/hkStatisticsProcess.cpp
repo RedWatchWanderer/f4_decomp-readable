@@ -11,6 +11,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "shared/hkSignal.h"
+#include "havok_base.h"
 
 // @f4 0x141a8f8a0
 namespace ns_hkStatisticsProcess_create {
@@ -118,13 +119,6 @@ void hkArrayUtil_destruct_hkMonitorStreamStringMap_StringMap(Table* table, int c
 namespace ns_hkArray_hkObjectSerialize_GlobalFixup_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141a904d0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -167,13 +161,6 @@ public:
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 namespace hkMonitorStreamStringMap
 {
@@ -233,13 +220,6 @@ public:
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 struct Elem
 {
@@ -315,48 +295,11 @@ void hkStatisticsProcess_operator_new(unsigned long long value)
 namespace ns_hkMonitorStreamStringMap_StringMap_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(uintptr_t)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    uint32_t m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {
@@ -397,13 +340,6 @@ void hkStatisticsProcess_operator_delete(GameObject* object, uint64_t index)
 
 // @f4 0x141a90750
 namespace ns_hkArray_char_hkContainerHeapAllocator_operator_assign {
-struct hkMemoryAllocator {
-    virtual void f00();
-    virtual void f08();
-    virtual void f10();
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 extern "C" {
     extern char hkContainerHeapAllocator_s_alloc[];
@@ -552,19 +488,7 @@ public:
 	virtual void Free(void* p, int numBytes);
 };
 
-class hkStringPtr
-{
-public:
-	void* m_ptr;
 
-	~hkStringPtr();
-};
-
-class hkSignal
-{
-public:
-	void destroy();
-};
 
 namespace hkMonitorStreamStringMap
 {
@@ -640,14 +564,6 @@ Object* hkArrayBase_hkMonitorStreamStringMap_StringMap_expandOne(EntryArray* arr
 
 // @f4 0x141a90a10
 namespace ns_hkArrayBase_hkMonitorStreamStringMap_StringMap_clear {
-// Reference-counted string used by the Havok visualization code.
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-
-    const char* m_string;
-};
 
 // One entry of the monitor stream string map: a key and its display string.
 struct hkMonitorStreamStringMap
@@ -691,13 +607,6 @@ template void hkArrayBase<hkMonitorStreamStringMap::StringMap>::clear();
 namespace ns_hkArray_clearAndDeallocate_GlobalFixup {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141a90a70)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -740,13 +649,6 @@ public:
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-class hkStringPtr
-{
-public:
-	void* m_ptr;
-
-	~hkStringPtr();
-};
 
 class Elem
 {

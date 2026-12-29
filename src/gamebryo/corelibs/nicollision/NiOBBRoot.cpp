@@ -11,14 +11,6 @@
 
 // @f4 0x141bf3980
 namespace ns_NiOBBRoot_ctor {
-class MemoryManager {
-public:
-    void* Allocate(uint64_t aSize, uint32_t aAlignment, bool abAligned) throw();
-
-protected:
-    static void UpdateInitState(char* apManager, unsigned int* apInitState) throw();
-    friend struct MemoryAccess;
-};
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];

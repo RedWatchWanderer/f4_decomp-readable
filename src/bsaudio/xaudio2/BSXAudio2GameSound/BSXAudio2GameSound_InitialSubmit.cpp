@@ -5,10 +5,11 @@
 #include "BSTEventSink.h"
 #include "NiPoint3.h"
 #include "stddef.h"
+#include "shared/BSIAudioEffectChain.h"
+#include "shared/BSISoundCategory.h"
+#include "shared/BSISoundOutputModel.h"
 
-class BSIAudioEffectChain;
 class BSAudioDataSrcBase;
-class BSISoundCategory;
 class BSSoundMessage;
 
 namespace BSResource
@@ -21,24 +22,6 @@ namespace BSResource
     };
 }
 
-class BSISoundOutputModel
-{
-public:
-    virtual ~BSISoundOutputModel();                                 // 0x00
-    virtual bool DoGetUsesHRTF() const = 0;                         // 0x08
-    virtual bool DoGetHasSpeakerBias() const = 0;                   // 0x10
-    virtual void unresolved_vfunc_03() const = 0;                   // 0x18
-    virtual bool DoGetAttenuatesWithDistance() const = 0;           // 0x20
-    virtual void unresolved_vfunc_05() const = 0;                   // 0x28
-    virtual void unresolved_vfunc_06() const = 0;                   // 0x30
-    virtual bool DoGetAudibility(float afDistance) const = 0;       // 0x38
-    virtual void unresolved_vfunc_08() const = 0;                   // 0x40
-    virtual void unresolved_vfunc_09() const = 0;                   // 0x48
-    virtual float DoGetReverbSendLevel() const = 0;                 // 0x50
-    virtual void unresolved_vfunc_11() const = 0;                   // 0x58
-    virtual void unresolved_vfunc_12() const = 0;                   // 0x60
-    virtual const BSIAudioEffectChain* DoGetEffectChain() const = 0;// 0x68
-};
 
 class BSGameSound
 {

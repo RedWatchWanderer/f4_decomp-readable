@@ -18,10 +18,14 @@
 #include "shared/BSTHashMapTraits.h"
 #include "shared/BSTScatterTableTraits.h"
 #include "shared/CombatBlackboardKey.h"
+#include "shared/HandleManager.h"
+#include "BSTArray_inst.h"
+#include "BSFixedString.h"
+#include "shared/BGSObjectInstance.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x141054cc0
 namespace ns_CombatMagicCaster_CheckCost {
-class HandleManager;
 
 // The engine's intrusive smart pointer.
 template <class T>
@@ -419,8 +423,6 @@ public:
     T* pPointer;             // +08
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 template <class Key, class Value>
 struct BSTScatterTableDefaultKVStorage
 {
@@ -461,7 +463,6 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 {
 };
 
-class BSFixedString;
 class CombatDelegateBase;
 template <class T, int N> class BSTSmallArray;
 class CombatBehaviorTree;
@@ -840,7 +841,6 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 {
 };
 
-class BSFixedString;
 class CombatDelegateBase;
 template <class T, int N> class BSTSmallArray;
 class CombatBehaviorTree;
@@ -927,12 +927,6 @@ public:
     T* pPtr;
 };
 
-class BGSObjectInstance
-{
-public:
-    TESForm* pObject;
-    BSTSmartPointer<class TBO_InstanceData> spInstanceData;
-};
 
 class CombatInventoryItemSlot
 {
@@ -1213,7 +1207,6 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 {
 };
 
-class BSFixedString;
 class CombatDelegateBase;
 template <class T, int N> class BSTSmallArray;
 class CombatBehaviorTree;
@@ -1318,7 +1311,6 @@ public:
     float fCost;           // +0x48
 };
 
-class BGSObjectInstance;
 class EquipSlotData;
 class CombatEquippedItem;
 
@@ -1507,7 +1499,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {
 };
 
-class HandleManager;
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -1794,7 +1785,6 @@ ActorHandle CombatMagicCasterReanimate::FindTarget(const CombatController* apCom
 
 // @f4 0x14105c670
 namespace ns_CombatMagicCaster_FindAreaEffectTarget_lambda_f3c0c492 {
-class HandleManager;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -1815,28 +1805,7 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;                  // 08
-};
-
-// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 // src: PC_PDB_2019 (Actor: its TESObjectREFR base is at 0)
 class Actor : public TESObjectREFR

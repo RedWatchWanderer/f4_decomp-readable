@@ -42,14 +42,6 @@ void cleanupLoadedObjecthkbModifier(Object* apArg1)
 namespace ns_getVtablehkbModifier {
 // src: PC_PDB_2019 0x1419cefc0
 
-// The flag a Havok object is built with when it is created from loaded data.
-class hkFinishLoadedObjectFlag
-{
-public:
-    hkFinishLoadedObjectFlag() : m_flag(0) {}
-
-    int m_flag;
-};
 
 // A behaviour-graph node; its constructor is external.
 class hkbNode

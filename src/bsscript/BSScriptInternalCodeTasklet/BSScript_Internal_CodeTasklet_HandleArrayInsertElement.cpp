@@ -3,6 +3,8 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
+#include "shared/BSBitReader.h"
+#include "BSTArray_inst.h"
 
 class BSFixedString {
 public:
@@ -12,11 +14,6 @@ public:
     const char* m_pData;
 };
 
-class BSBitReader {
-public:
-    unsigned __int64* pPtr;
-    unsigned __int64 uiBitOffset;
-};
 
 struct BSTSmartPointerIntrusiveRefCount {};
 
@@ -61,9 +58,6 @@ public:
     T* m_ptr;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
 namespace BSScript {
 

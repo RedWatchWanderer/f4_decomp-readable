@@ -16,6 +16,12 @@
 #include "shared/PathPoint.h"
 #include "shared/SearchLimits.h"
 #include "shared/SearchSettings.h"
+#include "shared/CombatTargetLocationAngle.h"
+#include "Actor.h"
+#include "MemoryManager.h"
+#include "shared/CombatPathingGoalPolicy.h"
+#include "BSScrapArray.h"
+#include "shared/CombatPathingSearchPolicyStandard.h"
 
 // @f4 0x141092190
 namespace ns_CombatTargetLocation_CheckPoint {
@@ -39,10 +45,6 @@ public:
     float SqrLength() const { return x * x + y * y + z * z; }
 };
 
-struct CombatTargetLocationAngle
-{
-    float unk00[4];
-};
 
 class LocalCombatTargetLocation
 {
@@ -74,14 +76,6 @@ namespace ns_CombatTargetLocation_CheckAngle {
 // src: PC_PDB_2019 0x141092220
 // CombatTargetLocation::CheckAngle
 
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    float GetZAngleFromVector() const;
-};
 
 float GetAngleDelta(float afAngle1, float afAngle2);
 
@@ -147,7 +141,6 @@ float CombatTargetLocationSearch_CalculateActorWidth(float a, float b)
 
 // @f4 0x141093f40
 namespace ns_CombatTargetReservation_FindTargetReservations {
-class Actor;
 template <unsigned int Bits, unsigned int AgeBits>
 class BSUntypedPointerHandle {
 public:
@@ -320,7 +313,6 @@ bool CombatTargetReservation::FindTargetReservations(
 
 // @f4 0x1410943b0
 namespace ns_CombatTargetReservation_CanReserveTarget {
-class Actor;
 template <unsigned int Bits, unsigned int AgeBits>
 class BSUntypedPointerHandle {
 public:
@@ -450,7 +442,6 @@ bool CombatTargetReservation::CanReserveTarget(
 
 // @f4 0x1410945c0
 namespace ns_CombatTargetReservation_ReserveTarget_BSPointerHandle {
-class Actor;
 template <unsigned, unsigned> class BSUntypedPointerHandle {};
 template <class T, class H> class BSPointerHandle {
 public:
@@ -528,7 +519,6 @@ public:
   unsigned uiAllocSize;
   BSScrapArrayAllocator() : pScrapHeap(0), pBuffer(0), uiAllocSize(0) {}
 };
-class MemoryManager;
 class CombatTargetReservation {
 public:
   unsigned uiTargetID;
@@ -705,7 +695,6 @@ bool CombatTargetReservation::ReserveTarget(CombatTargetLocation* apTargetLocati
 
 // @f4 0x141094c50
 namespace ns_CombatTargetReservation_GetUnreservedAngle {
-class Actor;
 template <unsigned int Bits, unsigned int AgeBits>
 class BSUntypedPointerHandle {
 public:
@@ -2695,10 +2684,6 @@ public:
                                            float, unsigned short, unsigned char,
                                            CombatFlagsT<char>) throw();
 };
-class CombatPathingGoalPolicy {
-protected:
-  CombatNavmeshSearch *pSearch;
-};
 class CombatObject;
 class CombatPathingGoalPolicyFindTargetLocation : public CombatPathingGoalPolicy {
   BSFastNavmeshTriLocation GoalLocation;
@@ -2720,10 +2705,6 @@ extern const float real_38d1b717;
 template <class V, class K> struct BSTTuple {
   V first;
   K second;
-};
-struct BSScrapArrayAllocator {
-  void *heap, *data;
-  unsigned capacity;
 };
 extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
@@ -3080,10 +3061,6 @@ template <class V, class K> struct BSTTuple {
   V first;
   K second;
 };
-struct BSScrapArrayAllocator {
-  void *heap, *data;
-  unsigned capacity;
-};
 extern void BSTArrayBase_ctor(BSTArrayBase *);
 extern void BSTArrayBase_dtor(BSTArrayBase *);
 extern void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator *);
@@ -3273,7 +3250,6 @@ void BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(void* arr1a8, It
 }
 
 struct CombatPathingGoalPolicyFindTargetLocation {};
-struct CombatPathingSearchPolicyStandard {};
 template <class T0, class T1>
 struct CombatNavmeshSearchTunnel {
     uint8_t pad000[0x178];

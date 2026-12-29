@@ -19,6 +19,10 @@
 #include "shared/ManagedObject.h"
 #include "shared/ReadWriteLock.h"
 #include "shared/SourceStruct.h"
+#include "BSTArray_inst.h"
+#include "NiRefObject.h"
+#include "shared/BSTValueRequestEvent.h"
+#include "BSTEventSink.h"
 
 // @f4 0x140b7a790
 namespace ns_MultiActivateMenu_lambda_3763db3e_ctor {
@@ -214,13 +218,6 @@ void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
 void BSTArrayHeapAllocator_ctor(void* allocator);
 
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
 
 // The empty string.  src: reasoned (.rdata)
 extern const char str_empty[];
@@ -924,12 +921,6 @@ bool UIUtils_ArraysEqual_MultiActivateManager(const ButtonArray* lhs, const Butt
 namespace ns_BSTArray_CopyTo_MultiActivateManager {
 // src: PC_PDB_2019 0x140b7c270
 
-// A reference-counted object; the last release deletes it.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    unsigned int m_uiRefCount;
-};
 
 template <class CharT, int N, class Policy>
 class BSStringT : public Policy {
@@ -1186,19 +1177,7 @@ class MultiActivateUseRolloverEvent
 {
 };
 
-// src: PC_PDB_2019 (BSTValueRequestEvent<T>)
-template <class T>
-class BSTValueRequestEvent
-{
-};
 
-// src: PC_PDB_2019 (BSTEventSink<T>, reduced)
-template <class T>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink() {}
-};
 
 // src: PC_PDB_2019 (BSTEventSource<T>, reduced)
 template <class T>

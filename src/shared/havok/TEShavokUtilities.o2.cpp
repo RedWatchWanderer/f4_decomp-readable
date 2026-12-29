@@ -5,10 +5,12 @@
 #include <stdint.h>
 #include <emmintrin.h>
 #include "BSSpinLock.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpQueryFilterData.h"
+#include "shared/hknpShapeKeyPath.h"
 
 // @f4 0x140640080
 namespace ns_hknpShapeQueryInterface_getClosestPoints_hknpShapeQueryInfo {
-class hknpBody;
 class hknpCollisionFilter;
 class hknpCollisionQueryDispatcherBase;
 class hknpShapeKeyMask;
@@ -25,12 +27,6 @@ private:
     hkReal m_convexRadius;
 };
 
-struct hknpQueryFilterData
-{
-    hkUint16 m_materialId;
-    hkUint32 m_collisionFilterInfo;
-    hkUlong m_userData;
-};
 
 struct hknpClosestPointsQuery
 {
@@ -43,11 +39,6 @@ struct hknpClosestPointsQuery
     hkReal getMaxDistance() const { return m_maxDistance; }
 };
 
-struct hknpShapeKeyPath
-{
-    hkUint32 m_key;
-    int m_numBits;
-};
 
 struct hknpShapeScaling
 {
@@ -230,9 +221,7 @@ void hknpShapeQueryInterface::getClosestPoints(hknpCollisionQueryContext* contex
 namespace ns_hknpShapeQueryInterface_getClosestPoints_hkTransformf {
 extern unsigned long hkMonitorStream_m_instance;     // monitor stream thread-local slot
 
-class hknpShape;
 class hknpCollisionQueryCollector;
-struct hknpBody;
 struct hknpShapeKeyMask;
 class hknpCollisionFilter;
 struct hknpCollisionQueryContext;
@@ -331,15 +320,6 @@ struct hknpClosestPointsQuery : hknpCollisionQuery
 	hkPadSpu<float> m_maxDistance;          // 0x28
 };
 
-// src: PC_PDB_2019 0x140640320
-class hknpShape : public hkReferencedObject
-{
-public:
-	unsigned short m_flags;             // 0x10
-	unsigned char m_numShapeKeyBits;    // 0x12
-	unsigned char m_dispatchType;       // 0x13
-	float m_convexRadius;               // 0x14
-};
 
 // src: PC_PDB_2019 0x140640320
 class hknpCollisionQueryCollector : public hkBaseObject

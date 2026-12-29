@@ -16,10 +16,6 @@ namespace ns_NiPSysEmitter_IsEqual {
 // NiPSysEmitter::IsEqual (vtable slot 31): equal when the base class data matches and
 // the speed, declination, planar angle, color, radius and life span values are the same.
 
-struct NiColorA
-{
-	float r, g, b, a;
-};
 
 bool NiColorA_operator_ne(const NiColorA* left, const NiColorA* right);
 struct NiPSysEmitter

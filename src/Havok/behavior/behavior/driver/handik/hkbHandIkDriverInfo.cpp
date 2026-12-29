@@ -36,20 +36,7 @@ extern const __m128 g_vectorfConstants_2_m128_f32_0;
 extern const __m128 g_vectorfConstants_32_m128_f32_0;
 }
 
-class hkStringPtr
-{
-public:
-    const char* m_string;
-    hkStringPtr();
-};
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-    hkVector4f() {}
-    hkVector4f(const __m128& a_quad) : m_quad(a_quad) {}
-};
 
 class hkQuaternionf
 {

@@ -10,6 +10,7 @@
 #include "BSTArray_inst.h"
 #include "BSTSingletonSDM.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/IGCQueue.h"
 
 // @f4 0x141717890
 namespace ns_UniqueBehaviorServer_KillSDM {
@@ -281,18 +282,6 @@ public:
     BSTObjectArena<T, BSTObjectArenaHeapAlloc, 256> OverflowA;
 };
 
-// src: PDB 1.10.155 (the queue interface's virtual functions)
-class IGCQueue
-{
-public:
-    virtual ~IGCQueue() {}
-    virtual bool PumpQueue() = 0;
-    virtual const char* GetName() const = 0;
-    virtual bool HasItems() const = 0;
-    virtual unsigned int ItemCount() const = 0;
-    virtual unsigned int QueueSize() const = 0;
-    virtual void PostCleanup() = 0;
-};
 
 class IDDQueueCollection;
 
@@ -318,17 +307,7 @@ public:
     void UnregisterQueue(IGCQueue& arQueue);
 };
 
-// src: PDB 1.10.155 (the traits, the static-buffer policy, the singleton base with its policy as its private base and
-// QInstancePtr, the singleton and its destructor, which clears the instance pointer)
-template <class T, class Op>
-struct BSTSDMTraits
-{
-};
 
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer
-{
-};
 
 template <class Traits>
 struct BSTSingletonSDMBase;
@@ -473,47 +452,6 @@ BehaviorGraphCleanupQueue::~CleanupQueue()
 
 // @f4 0x1417193c0
 namespace ns_BSTLocklessQueue_ObjQueueBase_dtor_BSTSmartPointerHavokRefCount {
-// src: reasoned (Havok hkReferencedObject: the low 16 bits of the word count references, the high 16 bits hold the
-// memory size, 0 for objects that are not reference counted)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void deleteThisReferencedObject();
-
-    void addReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-        }
-    }
-
-    void removeReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((uint16_t)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union {
-        volatile long memSizeAndRefCount;
-        struct {
-            uint16_t refCount;
-            uint16_t memSize;
-        };
-    };
-};
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
 struct LocalHkRefPtr {

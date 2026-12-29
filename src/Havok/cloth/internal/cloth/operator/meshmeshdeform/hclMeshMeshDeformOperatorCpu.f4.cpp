@@ -2,6 +2,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hclOperator.h"
 
 // @f4 0x141eb2270
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -109,12 +110,6 @@ public:
     hkUint32 m_currentShadowIndex;
 };
 
-class hclOperator : public hkReferencedObject
-{
-public:
-    hkUint64 m_unk10;
-    hkUint64 m_unk18;
-};
 
 struct hclMeshMeshDeformParameters
 {

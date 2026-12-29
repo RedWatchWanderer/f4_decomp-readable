@@ -9,6 +9,9 @@
 #include <float.h>
 #include <math.h>
 #include "Setting.h"
+#include "shared/ActorStance.h"
+#include "shared/BGSEquipIndex.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x141008880
 namespace ns_CombatCoverEdge_GetCoverHeight_CombatCoverUtilities {
@@ -564,13 +567,6 @@ const CoverEdgeLocation& CoverSearch::CombatCoverSearch_AddCoverEdgeLocation(con
 
 // @f4 0x14100bba0
 namespace ns_CombatCoverLocation_Initialize {
-class NiPoint3 {
-public:
-  float x, y, z;
-  bool operator==(const NiPoint3 &pt) const {
-    return x == pt.x && y == pt.y && z == pt.z;
-  }
-};
 
 enum ACTOR_STANCE { ACTOR_STANCE_COUNT = 5 };
 
@@ -1063,23 +1059,6 @@ bool CombatCoverUtilities::FindConnectedCoverLocations(
 
 // @f4 0x14100d3d0
 namespace ns_CombatCoverUtilities_CalculateCoverAttackOffset {
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-
-    NiPoint3 operator+(const NiPoint3& arPt) const { return NiPoint3(x + arPt.x, y + arPt.y, z + arPt.z); }
-    NiPoint3 operator-(const NiPoint3& arPt) const { return NiPoint3(x - arPt.x, y - arPt.y, z - arPt.z); }
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    NiPoint3 operator*(float afScalar) const { return NiPoint3(x * afScalar, y * afScalar, z * afScalar); }
-
-    float GetZAngleFromVector() const;
-};
 
 class CombatCoverEdge
 {
@@ -1284,18 +1263,6 @@ extern SettingT<GameSettingCollection> fCombatCoverCheckExtendEdgeDistance;
 extern SettingT<GameSettingCollection> fCombatCoverCheckCoverHeightMin;
 extern SettingT<GameSettingCollection> fCombatCoverCheckCoverHeightOffset;
 
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3 operator-(const NiPoint3& arPoint) const { return NiPoint3(x - arPoint.x, y - arPoint.y, z - arPoint.z); }
-    float Dot(const NiPoint3& arPoint) const { return x * arPoint.x + y * arPoint.y + z * arPoint.z; }
-
-    float x;
-    float y;
-    float z;
-};
 
 class BSNavmeshEdgeHandle
 {
@@ -1491,31 +1458,8 @@ float CombatCoverUtilities::CalculateLedgeCoverDistance(const CombatCoverEdge& e
 
 // @f4 0x14100e1d0
 namespace ns_CombatCoverUtilities_CalculateCoverLocations_Actor {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-  NiPoint3 &operator=(const NiPoint3 &pt) { x = pt.x; y = pt.y; z = pt.z; return *this; }
-  NiPoint3 operator+(const NiPoint3 &pt) const {
-    return NiPoint3(x + pt.x, y + pt.y, z + pt.z);
-  }
-  NiPoint3 operator*(float fScalar) const {
-    return NiPoint3(x * fScalar, y * fScalar, z * fScalar);
-  }
-};
 
-class ActorStance {
-public:
-  unsigned char ucStance, ucStanceModifier;
-  bool bMirrored;
-};
 
-class BGSEquipIndex {
-public:
-  unsigned int uiIndex;
-  BGSEquipIndex() : uiIndex(0) {}
-};
 
 class Actor {
 public:
@@ -1634,23 +1578,8 @@ namespace ns_CombatCoverUtilities_AdjustCoverLocations {
 // src: reasoned from the cover search layout and callee signatures
 // CombatCoverUtilities::AdjustCoverLocations
 
-class TESObjectREFR;
 class CombatAimController;
 
-struct NiPoint3
-{
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-
-    bool operator==(NiPoint3 const& arOther) const
-    {
-        return x == arOther.x && y == arOther.y && z == arOther.z;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // CombatUtilities::CalculateObstacleLOS
 bool CombatUtilities_CalculateObstacleLOS(NiPoint3 const& arStart, NiPoint3 const& arEnd,

@@ -1,6 +1,7 @@
 // Functions of Havok/cloth/cloth/classes/reflections/hclStaticShadowBufferDefinitionReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141e02b30
 namespace ns_finishLoadedObjecthclStaticShadowBufferDefinition {
@@ -108,14 +109,6 @@ struct Heap;struct HeapVtable{void* v0;void* v1;void* v2;void* v3;void (*Free)(H
 
 // @f4 0x141e02d50
 namespace ns_hclStaticShadowBufferDefinition_operator_delete {
-// Header Havok puts in front of every reference-counted allocation; the allocator remembers the
-// block size there.
-// src: PDB 1.10.155 hkReferencedObject
-struct hkReferencedObject
-{
-    unsigned char padding[0xa];
-    unsigned short m_memSizeAndFlags;
-};
 
 // src: PDB 1.10.155 hkMemoryAllocator
 struct Alloc

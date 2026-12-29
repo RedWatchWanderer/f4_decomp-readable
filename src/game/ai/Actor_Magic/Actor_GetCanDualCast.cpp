@@ -15,8 +15,14 @@
 #include "NiPoint3.h"
 #include "TESObjectREFR.h"
 #include <intrin.h>
+#include "AIProcess.h"
+#include "BSFixedString.h"
+#include "BSSoundHandle.h"
+#include "NiAVObject.h"
+#include "shared/BSStringT.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "NiPointer.h"
 
-class AIProcess;
 class Actor;
 class ActorMagicCaster;
 class ActorMover;
@@ -25,13 +31,10 @@ class BGSKeyword;
 class BGSLocation;
 class BGSSoundDescriptorForm;
 class BGSVoiceType;
-class BSFixedString;
-struct BSSoundHandle;
 class CombatController;
 class MagicItem;
 class MovementControllerNPC;
 class MovementMessageUpdateRequestImmediate;
-class NiAVObject;
 class NiNode;
 class SpellItem;
 class TBO_InstanceData;
@@ -46,8 +49,6 @@ class bhkCharacterMoveFinishEvent;
 class bhkCharacterStateChangeEvent;
 class bhkNonSupportContactEvent;
 enum COMMAND_REFUSAL_TYPE {};
-template <class T0, int I1, template <class, class> class T2> class BSStringT;
-template <class T0, class T1> class DynamicMemoryManagementPol;
 namespace PerkValueEvents {
     struct PerkEntryUpdatedEvent;
     struct PerkValueChangedEvent;
@@ -88,14 +89,6 @@ namespace MagicSystem
     enum CannotCastReason {};
 }
 
-// src: PC_PDB_2019 0x145aa4388
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 0x1402f7b50
 class TBO_InstanceData : public BSIntrusiveRefCounted

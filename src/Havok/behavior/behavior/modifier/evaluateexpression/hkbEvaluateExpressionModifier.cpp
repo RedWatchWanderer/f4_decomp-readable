@@ -11,6 +11,7 @@
 #include "shared/HashSlot.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x141ed09a0
 #pragma push_macro("HK_FORCE_INLINE")
@@ -26,62 +27,8 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIn
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;  // hkMemoryRouter::s_memoryRouter (TLS slot of the thread's router)
 
-// src: Havok (hkMemoryAllocator)
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) throw();
-};
 
-// src: Havok (hkMemoryRouter, one per thread, found through a TLS slot)
-class hkMemoryRouter
-{
-public:
-    static hkMemoryRouter& getInstance() { return *(hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter); }
-    hkMemoryAllocator& heap() { return *m_heap; }
 
-    void* m_stack[11];          // 00 hkMemoryRouter::Stack, not used here
-    hkMemoryAllocator* m_heap;  // 58
-};
-
-// src: Havok (hkReferencedObject: 16-bit reference count in the low half of the word at +8, memory size
-// and flags in the high half; a size of 0 marks an object that is never freed)
-class __declspec(novtable) hkReferencedObject
-{
-public:
-    static void* operator new(size_t numBytes) { return hkMemoryRouter::getInstance().heap().blockAlloc((int)numBytes); }
-
-    hkReferencedObject() : m_countAndSize(0xffff0001) {}
-    virtual ~hkReferencedObject();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void deleteThisReferencedObject() const;   // slot 3
-
-    HK_FORCE_INLINE void removeReference() const
-    {
-        if (m_memSizeAndFlags != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_countAndSize;
-                newValue = ((oldValue - 1) ^ oldValue) & 0xffff ^ oldValue;
-            } while (_InterlockedCompareExchange(&m_countAndSize, newValue, oldValue) != oldValue);
-            if ((short)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union
-    {
-        mutable long m_countAndSize;   // 08
-        struct
-        {
-            short m_referenceCount;             // 08
-            unsigned short m_memSizeAndFlags;   // 0a
-        };
-    };
-};
 
 // src: Havok (hkArray: data, size, capacity and flags)
 template <class T>
@@ -423,7 +370,6 @@ public:
   char m_inplace[128];
 };
 
-struct hkStringMapOperations {};
 template <class Ops, class A> class hkCachedHashMap {
 public:
   hkCachedHashMap(Ops ops) throw();
@@ -556,15 +502,6 @@ namespace ns_hkbEvaluateExpressionModifier_getActiveVariablesSpecial {
 extern "C" unsigned char hkContainerHeapAllocator_s_alloc[];
 unsigned hkMapBase_insert_uint64(void* map, void* allocator, unsigned __int64 key, unsigned __int64 value);   // hkMapBase<uint64,uint64>::insert
 
-struct hkContainerHeapAllocator;
-template <typename K, typename V, typename A>
-class hkPointerMap
-{
-public:
-    void* m_elem;
-    unsigned m_numElems;
-    unsigned m_hashMod;
-};
 
 class hkbCompiledExpressionSet { public: void getVariables(hkPointerMap<int, bool, hkContainerHeapAllocator>& vars) const; };
 
@@ -797,8 +734,6 @@ void hkbEvaluateExpressionModifier::removeWhiteSpacesFromBeginAndEnd(hkStringBuf
 
 // @f4 0x141ed1d50
 namespace ns_hkbEvaluateExpressionModifier_ctor_hkFinishLoadedObjectFlag {
-// src: PC_PDB_2019 0x141ed1d50 hkbEvaluateExpressionModifier::hkbEvaluateExpressionModifier
-class hkFinishLoadedObjectFlag { public: int m_finishing; };
 class hkbNode {
 public:
   virtual ~hkbNode();
@@ -1232,13 +1167,10 @@ public:
 };
 extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-struct hkResult { hkResult() {} hkResult(int e) : m_enum(e) {} int m_enum; };
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
     static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
 };
-struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };   // hkContainerTempAllocator::s_alloc
-struct hkContainerTempAllocator { static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; } };
 template <typename T>
 class hkArrayBase {
 public:
@@ -1248,20 +1180,6 @@ public:
     T* m_data;
     int m_size;
     int m_capacityAndFlags;
-};
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T> {
-public:
-    ~hkArray() {
-        this->m_size = 0;
-        releaseMemory();
-    }
-    void releaseMemory() {
-        if ((this->m_capacityAndFlags & hkArrayBase<T>::DONT_DEALLOCATE_FLAG) == 0)
-            Allocator::get().bufFree(this->m_data, this->getCapacity() * sizeof(T));
-        this->m_data = 0;
-        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-    }
 };
 class hkbEvaluateExpressionModifier { public: struct InternalExpressionData { uint8_t a, b; }; };
 typedef hkbEvaluateExpressionModifier::InternalExpressionData IED;
@@ -1282,14 +1200,6 @@ void hkArrayBase<IED>::_setSize(hkMemoryAllocator& alloc, int n) {
 namespace ns_hkArrayBase_hkbExpressionData_copy {
 // Copies n expression entries from one Havok array buffer to another, element by element.
 
-// src: PC_PDB_2019 (class name)
-class hkStringPtr {
-public:
-    // src: PC_PDB_2019 0x1414b0210
-    hkStringPtr& operator=(const hkStringPtr& other);
-
-    const char* m_stringAndFlag;
-};
 
 // src: PC_PDB_2019 (class name); field names: Havok SDK
 struct hkbExpressionData {
@@ -1322,36 +1232,6 @@ template class hkArrayBase<hkbExpressionData>;
 
 // @f4 0x141ed2960
 namespace ns_hkRefPtr_hkbExpressionDataArray_setAndDontIncrementRefCount {
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void calcContentStatistics();
-    virtual void getClassType();
-    virtual void deleteObj();
-
-    union {
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        long m_memSizeAndRefCount;
-    };
-
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(newVal) == 0) {
-                const_cast<hkReferencedObject*>(this)->deleteObj();
-            }
-        }
-    }
-};
 
 struct Obj : public hkReferencedObject {};
 
@@ -1375,10 +1255,6 @@ void hkRefPtr<Obj>::setAndDontIncrementRefCount(Obj* e) {
 // @f4 0x141ed29d0
 namespace ns_hkArray_setSize_hkbEvaluateExpressionModifier {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -1388,13 +1264,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[2];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {

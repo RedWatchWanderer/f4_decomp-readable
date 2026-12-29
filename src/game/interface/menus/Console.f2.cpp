@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "BSTArray_inst.h"
 #include "BSFixedString.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/BSInputEventUser.h"
 
 // @f4 0x141262770
 namespace ns_ConsoleHotkeyManager_PerformInputProcessing {
@@ -32,7 +34,6 @@ public:
     float heldDownSecs; // 0x3c
 };
 
-class DynamicMemoryManagementPol;
 template <class Char, int Size, class Policy> class BSStringT {
 public:
     Char *text;
@@ -68,14 +69,6 @@ extern MenuModeState *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticB
 extern ConsoleBlockState *BSTSingletonSDMBase_pinstanceS_ControlMap;
 extern BSTArray<ConsoleHotkey, BSTArrayHeapAllocator> ConsoleHotkeyArray_2;
 
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser();
-    virtual bool ShouldHandleEvent(const InputEvent *);
-
-protected:
-    virtual void PerformInputProcessing(const InputEvent *apQueueHead) = 0;
-};
 
 namespace {
 class ConsoleHotkeyManager : public BSInputEventUser {

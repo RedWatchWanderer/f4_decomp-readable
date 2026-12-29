@@ -91,9 +91,6 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkQsTransformf {
-    float m_elems[12];
-};
 
 struct hkArrayQsTransform {
     hkQsTransformf* m_data;

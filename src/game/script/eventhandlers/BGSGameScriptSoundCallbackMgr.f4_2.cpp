@@ -6,6 +6,9 @@
 #include "BSSpinLock.h"
 #include <cstdint>
 #include "shared/AlwaysMatchFunctor.h"
+#include "BSTArray_inst.h"
+#include "shared/BSStorage.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x141356070
 namespace ns_GameScript_SoundCallbackMgr_LoadGame {
@@ -127,7 +130,6 @@ struct SuspendedScript {
 };
 }
 
-template <class T, class Allocator> class BSTArray;
 template <>
 class BSTArray<GameScript::SuspendedScript, BSTArrayHeapAllocator>
     : public BSTArrayHeapAllocator,
@@ -152,14 +154,6 @@ public:
   }
 };
 
-class BSStorage {
-public:
-  virtual ~BSStorage();
-  virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual int Read(unsigned __int64 auiBytes, unsigned char *apBuffer) const;
-};
 
 namespace GameScript {
 bool LoadSuspendedScriptArray(
@@ -436,12 +430,7 @@ template <class Key, class Value>
 class BSTHashMap : public BSTHashMapHeader, public BSTScatterTable<Key, Value> {
 };
 
-template <class T, class Buffer>
-struct BSTSingletonSDM {
-    uint32_t unk00;
-};
 
-struct BSTSingletonSDMOpStaticBuffer;
 
 namespace GameScript {
 

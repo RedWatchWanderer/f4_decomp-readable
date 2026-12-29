@@ -427,13 +427,6 @@ hkBitFieldStorage<hkLocalArray<unsigned int> >::hkBitFieldStorage(int startBit, 
 namespace ns_hkFreeListArray_grow_hknpMotionProperties {
 // Havok: free-list array of body motion properties; grow() enlarges the storage and threads the new slots onto the free list.
 
-// src: Havok (class name)
-struct hkResult {
-    hkResult() {}
-    hkResult(int value) : m_enum(value) {}
-
-    int m_enum;  // src: Havok
-};
 
 // src: Havok (class name)
 class hkMemoryAllocator {

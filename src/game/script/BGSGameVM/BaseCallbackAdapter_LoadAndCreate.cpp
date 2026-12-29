@@ -3,6 +3,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
+#include "shared/BSStorage.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 // Q14: throw() keeps this TU in the game's no-exception frame (callees known not to throw).
@@ -41,7 +42,6 @@ struct BSIntrusiveRefCounted
     unsigned int uiRefCount;
 };
 
-class BSStorage;
 
 namespace BSScript
 {
@@ -78,16 +78,6 @@ namespace BSStorageDefs
     enum SeekMode;
 }
 
-class BSStorage : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~BSStorage() throw();
-    virtual unsigned __int64 GetSize() const = 0;
-    virtual unsigned __int64 GetPosition() const = 0;
-    virtual BSStorageDefs::ErrorCode Seek(__int64, BSStorageDefs::SeekMode) const = 0;
-    virtual BSStorageDefs::ErrorCode Read(unsigned __int64, unsigned char*) const = 0;
-    virtual BSStorageDefs::ErrorCode Write(unsigned __int64, const unsigned char*) = 0;
-};
 
 template <class T0>
 struct BSTSmartPointerIntrusiveRefCount

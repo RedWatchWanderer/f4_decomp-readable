@@ -1,6 +1,8 @@
 // Functions of bsmenu/components/BSGFxShaderFXTarget in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "shared/NiColor.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x1420f2990
 namespace ns_BSGFxShaderFXTarget_EnableColorMultipliers {
@@ -15,13 +17,6 @@ extern bool Scaleform_GFx_Value_ObjectInterface_GetCxform(void *self, void *pdat
 extern bool Scaleform_Render_Cxform_operator_ne(void *self, void *x);
 extern bool Scaleform_GFx_Value_ObjectInterface_SetCxform(void *self, void *pdata, void *cx);
 
-class NiColor {
-public:
-  float r, g, b;
-};
-struct NiColorA {
-  float r, g, b, a;
-};
 
 namespace Scaleform {
 namespace Render {

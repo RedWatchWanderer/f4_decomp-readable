@@ -8,13 +8,23 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "BSTArray_inst.h"
+#include "BaseFormComponent.h"
+#include "BSHandleRefObject.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "TESForm.h"
+#include "NiPointer.h"
+#include "shared/SmartPtr.h"
+#include "shared/HandleManager.h"
+#include "shared/NiTMapItem.h"
+#include "shared/DFALL.h"
 
 // @f4 0x140139bd0
 namespace ns_BGSDestructibleObjectForm_InitComponent {
 // src: PC_PDB_2019 0x140139bd0
 // Shared/FormComponents/BGSDestructibleObjectForm.cpp
 
-template <class T, class Alloc> class BSTArray;
 template <class A, class B> struct BSTTuple;
 
 class TESForm;
@@ -23,14 +33,6 @@ class BGSExplosion;
 class BGSDebris;
 class BGSModelMaterialSwap;
 
-class BaseFormComponent
-{
-public:
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-};
 
 class TESForm
 {
@@ -264,30 +266,13 @@ class BGSModelMaterialSwap : public TESModel {};
 class BGSExplosion;
 class BGSDebris;
 
-class BSHandleRefObject : public NiRefObject {};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*> pSinksA;
-    BSTArray<BSTEventSink<Event>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 
 class IAnimationGraphManagerHolder
 {
@@ -476,8 +461,6 @@ void BGSDestructibleObjectForm::ApplyTerminalDamage(TESObjectREFR* apRef)
 
 // @f4 0x14013c5b0
 namespace ns_BGSDestructibleObjectForm_CalcDestructionStage {
-class TESForm {
-};
 
 class TESBoundObject : public TESForm {
 };
@@ -531,10 +514,6 @@ public:
     DestructibleObjectStage** ppStages;   // +0x8
 };
 
-class BaseFormComponent {
-public:
-    void* vtbl;  // +0x0
-};
 
 class BGSDestructibleObjectForm : public BaseFormComponent {
 public:
@@ -734,10 +713,6 @@ public:
     BGSExplosionData Data;  // +0xd8
 };
 
-class BaseFormComponent {
-public:
-    void* vtbl;
-};
 
 class BGSDestructibleObjectForm : public BaseFormComponent {
 public:
@@ -785,7 +760,6 @@ float BGSDestructibleObjectForm::CalculateDangerousExplosionTerminalTime(unsigne
 
 // @f4 0x14013d090
 namespace ns_BGSDestructibleObjectForm_GetSelfDamage {
-class TESForm;
 
 class TESObjectREFR
 {
@@ -925,22 +899,7 @@ public:
     long uiRefCount;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-struct SmartPtr;
 template <class T>
 inline const unsigned int* HandleBits(const BSPointerHandle<T>& arHandle) { return &arHandle.iHandle; }
 __declspec(nothrow) bool ResolveHandle(const unsigned int* apHandle, SmartPtr& arSmartPointer);
@@ -977,7 +936,6 @@ struct LoadedRefData
     bool Flag0() const { return bFlag0; }
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -1180,11 +1138,7 @@ public:
     void AttachModel(TESObjectREFR* apRef, TESObjectCELL* apCell, QueuedReference* apQueued, bool abFlag, NiAVObject* apObject);
 };
 
-template <class K, class V>
-class NiTMapItem;
 
-template <class T>
-class DFALL;
 
 template <class Alloc, class K, class V>
 class NiTMapBase

@@ -10,13 +10,15 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "ENUM_FORM_ID.h"
+#include "shared/BGSAimModel.h"
+#include "shared/BGSLocalizedString.h"
+#include "shared/BGSLocalizedStringDL.h"
 
 class TESAmmo : public TESForm {
 public:
     static bool GetReloadsWithAmmoRef(const TESAmmo* apAmmo);
 };
 
-class BGSAimModel;
 class BGSZoomData;
 class RangedData;
 class ActorValueInfo;
@@ -88,13 +90,7 @@ public:
     BGSSoundTagComponent SoundTagComponent;
 };
 
-struct BGSLocalizedString {
-    BSFixedString cString;
-};
 
-struct BGSLocalizedStringDL {
-    uint32_t uiID;
-};
 
 class TESFullName : public BaseFormComponent {
 public:

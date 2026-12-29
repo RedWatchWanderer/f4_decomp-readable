@@ -28,6 +28,12 @@
 #include "shared/RefStub.h"
 #include "shared/SortList.h"
 #include "shared/Sorter.h"
+#include "Actor.h"
+#include "NiTransform.h"
+#include "NiAVObject.h"
+#include "SEX.h"
+#include "NiPointer.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x1402991b0
 namespace ns_BSDismemberUtils_lambda_3917b636_operator_call {
@@ -118,7 +124,6 @@ struct NiNodePtr {
     }
 };
 
-struct Actor;
 const char* TESObjectREFR_GetModel(void* actor);
 
 void BSModelDB_Demand(const char* path, NiNode*& out, ArgsType& args);
@@ -296,11 +301,6 @@ public:
     virtual NiAVObject* Get3D(bool firstPerson);
 };
 
-struct NiTransform {
-    float rotation[3][4];
-    NiPoint3 translation;
-    float scale;
-};
 
 
 class NiAVObject {
@@ -428,8 +428,6 @@ public:
   float m_fScale;
 };
 
-class NiAVObject;
-class Actor;
 
 class BSSkinInstance {
 public:
@@ -931,9 +929,7 @@ public:
   float m_fScale;
 };
 
-class NiAVObject;
 class TESRace;
-enum SEX {};
 
 class BSSkinInstance {
 public:
@@ -1305,20 +1301,6 @@ class NiNode : public NiAVObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() throw() : m_pObject(0) {}
-    ~NiPointer() throw()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const throw() { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class TESModel
 {
@@ -2792,7 +2774,6 @@ struct Block
 };
 
 struct Ref;
-struct Actor;
 void BSDismember_CalculateBoneOriginOffset_BSDismemberUtils(Ref* a) throw();
 void BSDismember_CalculateValidDismembermentLocations_BSGeometry(Actor* a, Geom* g) throw();
 
@@ -3893,11 +3874,6 @@ void* BSTObjectArenaScrapAlignAlloc_16_ctor(void* apThis)
 
 // @f4 0x14029f920
 namespace ns_NiPointer_BSSubIndexTriShape_ctor {
-// An object with an intrusive reference count at +8.
-struct RefCounted {
-    void* unk00;
-    long refCount;
-};
 
 // A counted reference to a RefCounted.
 struct RefPointer {
@@ -5371,14 +5347,6 @@ uint32_t BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator_Add(ScrapPoin
 
 // @f4 0x1402a0b80
 namespace ns_BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_AddUninitialized {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -5979,12 +5947,6 @@ void Object::FixedLengthMemoryManagementPol_char_4096_Deallocate(void** out)
 // @f4 0x1402a13e0
 namespace ns_BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_DestructItems {
 class ScrapHeap;
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* heap;
-    void* data;
-    unsigned capacity;
-};
 
 extern void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator*);
 extern void BSTArrayBase_dtor(BSTArrayBase*);

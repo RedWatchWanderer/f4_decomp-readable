@@ -118,7 +118,6 @@ Entry* NiLinRotKey_CreateArray(uint32_t count) throw()
 
 // @f4 0x141c4fb80
 namespace ns_NiLinRotKey_Insert {
-class MemoryManager;
 class NiAnimationKey;
 
 extern unsigned MemoryManager_Instance_uiinitFence;

@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "shared/HashSlot.h"
+#include "havok_base.h"
 
 // @f4 0x1418e4400
 namespace ns_hkStackTracer_CallTree_ctor {
@@ -174,18 +175,7 @@ int hkStackTracer_CallTree_insertCallStack(void* destination, void* source)
 namespace ns_hkStackTracer_CallTree_insertCallStack_uint64 {
 typedef uint64_t hkUlong;
 
-class hkMemoryAllocator;
 
-template<typename T>
-class hkArrayBase
-{
-public:
-    T& operator[](int i) { return m_data[i]; }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkStackTracer
 {
@@ -316,7 +306,6 @@ namespace ns_hkStackTracer_CallTree_getTraces {
 class hkMemoryAllocator { public: virtual void v0(); };
 struct hkContainerHeapAllocator : hkMemoryAllocator {};
 
-struct hkResult { int m_enum; hkResult() : m_enum(0) {} ~hkResult() throw() {} };
 struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator& a, void* arr, int n, int sz); };
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
@@ -449,39 +438,8 @@ Object2* hkStackTracer_CallTree_isEmpty(Object* apArg1, Object2* apArg2)
 namespace ns_hkStackTracer_CallTree_getFreeNode {
 typedef uint64_t hkUlong;
 
-class hkMemoryAllocator;
 
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
 
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF
-    };
-
-    int getSize() const { return m_size; }
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    T& operator[](int i) { return m_data[i]; }
-
-    // (Havok declares this HK_FORCE_INLINE.)
-    __forceinline T& _expandOne(hkMemoryAllocator& alloc)
-    {
-        if (m_size == getCapacity())
-            hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-        return m_data[m_size++];
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkStackTracer
 {
@@ -540,18 +498,7 @@ int hkStackTracer::CallTree::getFreeNode()
 
 // @f4 0x1418e4a80
 namespace ns_hkStackTracer_CallTree_removeNodeIfUnused {
-class hkMemoryAllocator;
 
-template <class T>
-class hkArray
-{
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    T& operator[](int i) { return m_data[i]; }
-};
 
 class hkStackTracer
 {
@@ -1104,7 +1051,6 @@ namespace ns_hkArrayBase_hkStackTracer_CallTree_Node_insertAt {
 // No name is bound to this address in the shared symbol map, so the entry keeps
 // its placeholder name.
 
-class hkMemoryAllocator;
 
 namespace hkStackTracer
 {
@@ -1170,29 +1116,13 @@ HashSlot* hkArrayBase_hkStackTracer_CallTree_Node_reserve(HashTable* table, Hash
 
 // @f4 0x1418e5180
 namespace ns_hkArrayBase_hkStackTracer_CallTree_Node_spliceInto {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 namespace hkMemUtil
 {
     void memMove(void* dst, const void* src, int nbytes);
 }
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {

@@ -20,6 +20,11 @@
 #include "BSFixedString.h"
 #include "BSScrapArray.h"
 #include "shared/CombatBehaviorContext.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BGSAimModel.h"
+#include "shared/TESObjectWEAP.h"
+#include "shared/BGSObjectInstanceT.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x14088f050
 namespace ns_CombatBehaviorContextGun_GetDesiredGunState {
@@ -37,24 +42,10 @@ enum GUN_STATE
     GUN_STATE_8 = 8
 };
 
-// The weapon slot a weapon is equipped in.  // src: PC_PDB_2019 BGSEquipIndex
-struct BGSEquipIndex
-{
-    unsigned int uiIndex;
-};
 
-class BGSAimModel;
 class CombatProjectileAimController;
-class TESObjectWEAP;
 class TBO_InstanceData;
 
-// A form together with its instance data.  // src: PC_PDB_2019 BGSObjectInstanceT<TESObjectWEAP>
-template <class T>
-struct BGSObjectInstanceT
-{
-    T* pObject;                       // 0x0
-    TBO_InstanceData* pInstanceData;  // 0x8
-};
 
 // The table of objects that handles point at.  // src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -68,10 +59,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >
-{
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];

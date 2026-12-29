@@ -3,6 +3,8 @@
 #include <intrin.h>
 #include <new>
 #include <xmmintrin.h>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141ed7690
 #pragma push_macro("HK_FORCE_INLINE")
@@ -265,14 +267,6 @@ public:
 // An event with its payload.  src: modding community (Buffout 4 PDB)
 class hkbEventProperty : public hkbEventBase {
 };
-// Havok's one-byte boolean.  src: modding community (Buffout 4 PDB)
-class hkBool {
-public:
-    HK_FORCE_INLINE hkBool() {}
-    HK_FORCE_INLINE hkBool(bool b) { m_bool = static_cast<char>(b); }
-    HK_FORCE_INLINE operator bool() const { return m_bool != 0; }
-    char m_bool;
-};
 // A vector constant of Havok's (an entry of its constant table).  src: reasoned
 extern const hkVector4f g_vectorfConstants_2_m128_f32_0;
 extern const hkVector4f g_vectorfConstants_32_m128_f32_0;
@@ -370,26 +364,7 @@ hkbFootIkControlsModifier::hkbFootIkControlsModifier(const hkbFootIkControlsModi
 namespace ns_hkbFootIkControlsModifier_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
-// Havok's allocator interface: slot 0 is the destructor, slot 1 allocates a block.
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-};
 
-// Each thread's allocators; heap() serves the class allocators of Havok objects.
-class hkMemoryRouter {
-public:
-    hkMemoryAllocator& heap() { return *m_heap; }
-
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-
-    char m_stackAndTemp[0x58];
-    hkMemoryAllocator* m_heap;
-
-    // s_memoryRouter: the thread-local slot that holds each thread's router
-    static unsigned long hkMemoryRouter_s_memoryRouter;
-};
 
 class hkbBehaviorGraph;
 
@@ -494,20 +469,6 @@ public:
     };
 };
 
-// src: Havok (hkRefPtr<T>)
-template <class T>
-class hkRefPtr
-{
-public:
-    __forceinline ~hkRefPtr()
-    {
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = 0;
-    }
-
-    T* m_pntr;
-};
 
 // src: Havok (hkArrayUtil::destruct)
 namespace hkArrayUtil
@@ -565,11 +526,6 @@ public:
     __m128 m_quad;
 };
 
-class hkQuaternionf
-{
-public:
-    hkVector4f m_vec;
-};
 
 class hkbEventPayload : public hkReferencedObject
 {

@@ -1,6 +1,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hkbContext.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
+#include "shared/hkbEvent.h"
 
 class hkaPose;
 
@@ -143,15 +145,6 @@ __forceinline const hkQsTransformf& hkaPose::getBoneLocalSpace(int boneIdx) cons
     }
 }
 
-// src: PDB 1.10.155 (class, members, the size, 0x28)
-class hkbGeneratorPartitionInfo
-{
-public:
-    unsigned int m_boneMask[8];                                                // 0x00
-    unsigned int m_partitionMask[1];                                           // 0x20
-    short m_numBones;                                                          // 0x24
-    short m_numMaxPartitions;                                                  // 0x26
-};
 
 // src: PDB 1.10.155 (class, nested types, members, the pose-track accessors, the size, 0x10)
 class hkbGeneratorOutput
@@ -252,11 +245,8 @@ public:
 class hkbBindableCollector;
 struct hkbSyncVariableSetup;
 class hkbBehaviorGraph;
-class hkbEvent;
 class hkbGeneratorSyncInfo;
 
-template <class TMapKey, class TMapValue, class TMapAllocator>
-class hkPointerMap;
 
 // src: PDB 1.10.155 (class, base, the first virtual functions, the size, 0x30, the untouched range after them is a gap named by its offset)
 class hkbBindable : public hkReferencedObject

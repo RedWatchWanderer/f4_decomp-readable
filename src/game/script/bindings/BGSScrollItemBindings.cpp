@@ -13,6 +13,7 @@
 #include "shared/RefObject.h"
 #include "shared/ScriptObjectRef.h"
 #include "shared/Sink.h"
+#include "MemoryManager.h"
 
 // @f4 0x1413e58b0
 namespace ns_BGSScrollItemBindings_lambda_3917b636_operator_call {
@@ -620,7 +621,6 @@ ScrollCastFunctorFactory* ScrollCastFunctorFactory_ScalarDeletingDestructor(Scro
 
 // @f4 0x1413e66a0
 namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_ScrollItem {
-struct MemoryManager;
 struct ManagedObject;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;

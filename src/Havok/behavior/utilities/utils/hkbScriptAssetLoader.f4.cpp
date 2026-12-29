@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x141a5db40
 namespace ns_hkbScriptAssetLoader_ScriptEntry_ctor {
@@ -33,7 +34,6 @@ ScriptEntry::ScriptEntry(const hkStringPtr& filePath, int contentBufferSize)
 // @f4 0x141a5dbe0
 namespace ns_hkbScriptAssetLoader_loadScript {
 class Dummy;
-struct hkStringMapOperations {};
 
 extern hkContainerTempAllocator::Allocator hkContainerTempAllocator_s_alloc;
 extern int hkError_messageWarning(int id, const char* description, const char* file, int line) throw();

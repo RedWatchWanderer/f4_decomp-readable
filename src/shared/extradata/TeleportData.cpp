@@ -14,6 +14,13 @@
 #include "shared/Point3.h"
 #include "shared/RefCounted.h"
 #include "shared/ReferenceHandle.h"
+#include "shared/HandleManager.h"
+#include "BSPointerHandle.h"
+#include "BSHandleRefObject.h"
+#include "TESObjectREFR.h"
+#include "BSTEventSink.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "Actor.h"
 
 // @f4 0x1400dfe30
 namespace ns_TeleportData_lambda_3763db3e_ctor {
@@ -251,7 +258,6 @@ extern "C" void* DoorTeleportData_GetTeleportCell(Cls* self)
 namespace ns_DoorTeleportData_GetTeleportWorldSpace {
 // src: PC_PDB_2019 0x1400e00d0
 
-class HandleManager;
 class TESWorldSpace;
 class TESObjectCELL;
 class TESObjectREFR;
@@ -275,13 +281,6 @@ public:
 	unsigned int m_bits;
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle
-{
-public:
-	BSPointerHandle() {}
-	BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
-};
 
 template <class T>
 class NiPointer
@@ -578,21 +577,6 @@ uint64_t DoorTeleportData_GetTeleportWorldLocation(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x1400e01a0
 namespace ns_DoorTeleportData_GetTeleportSpace {
-// src: RTTI (BSHandleRefObject: NiRefObject whose low 10 count bits are the reference count)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis() throw();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long refCount;  // 08
-};
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>: 21 index bits, 5 age bits)
 template <int INDEX_BITS, int AGE_SHIFT>
@@ -616,7 +600,6 @@ public:
 
 typedef BSPointerHandle<class TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-class TESForm;
 
 // src: PC_PDB_2019 (TESObjectREFR; only the parts used here)
 class TESObjectREFR
@@ -746,7 +729,6 @@ void DoorTeleportData_SetConnectedCellsPublic(uint64_t arg1, uint64_t arg2, uint
 // @f4 0x1400e0300
 namespace ns_DoorTeleportData_Load {
 class TESObjectCELL;
-class TESObjectREFR;
 
 struct NiPoint3
 {
@@ -850,25 +832,12 @@ public:
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-// src: PC_PDB_2019 vtables
-class BSHandleRefObject : public NiRefObject {};
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 
@@ -1076,13 +1045,6 @@ public:
     uint32_t m_handle;
 };
 
-// src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
 
 // src: PC_PDB_2019
 class TESForm
@@ -1115,10 +1077,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 };
 
-// src: PC_PDB_2019
-class Actor : public TESObjectREFR
-{
-};
 
 class HandleManager;
 

@@ -1,13 +1,14 @@
 // Functions of gamebryo/corelibs/nicollision/NiSphereBV in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <math.h>
+#include "NiTransform.h"
+#include "shared/NiBoundingVolume.h"
 
 // @f4 0x141bf0e20
 namespace ns_NiSphereBV_SphereTriTestIntersect {
 // src: PC_PDB_2019 0x141bf0e20 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and local names, layouts)
 class NiStream;
-class NiTransform;
 
 // src: PDB 1.10.155 (members, constructors, assignment and the operators used here, with their parameters)
 class NiPoint3
@@ -77,21 +78,6 @@ public:
     static float Compute(const NiPoint3& kPnt, const NiTrigon& kTri, float& fTriParam0, float& fTriParam1);
 };
 
-// src: PDB 1.10.155 (virtual slots 0 to 9 and their names)
-class NiBoundingVolume
-{
-public:
-    virtual void LoadBinary(NiStream&);
-    virtual void SaveBinary(NiStream&);
-    virtual ~NiBoundingVolume();
-    virtual int Type() const;
-    virtual unsigned WhichObjectIntersect() const;
-    virtual void UpdateWorldData(const NiBoundingVolume&, const NiTransform&) = 0;
-    virtual NiBoundingVolume* Create() const = 0;
-    virtual NiBoundingVolume* Clone() const = 0;
-    virtual void Copy(const NiBoundingVolume&) = 0;
-    virtual bool operator==(const NiBoundingVolume&) const = 0;
-};
 
 // src: PDB 1.10.155 (base, member, GetSphere, GetCenter, SphereTriTestIntersect and its parameters)
 class NiSphereBV : public NiBoundingVolume
@@ -174,9 +160,6 @@ struct NiPoint3 {
     float Unitize();
 };
 
-struct NiBoundingVolume {
-    virtual ~NiBoundingVolume() {}
-};
 
 struct NiSphere {
     NiPoint3 center;

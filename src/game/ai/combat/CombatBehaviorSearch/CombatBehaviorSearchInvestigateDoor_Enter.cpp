@@ -2,6 +2,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include <intrin.h>
 #include <float.h>
+#include "BSFixedString.h"
 extern "C" float __cdecl fmodf(float, float) throw();
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -383,7 +384,6 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 {
 };
 
-class BSFixedString;
 class CombatDelegateBase;
 class CombatBehaviorTree;
 class CombatEventSource

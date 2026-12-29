@@ -3,6 +3,8 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "shared/HandleManager.h"
+#include "NiPointer.h"
 
 // @f4 0x140e80ba0
 namespace ns_AIProcess_ProcessActivate_MiddleHigh {
@@ -10,7 +12,6 @@ class AIProcess;
 class Actor;
 class Calendar;
 class DoorTeleportData;
-class HandleManager;
 class ObjectstoAcquire;
 class TESObjectCELL;
 class TESPackage;
@@ -47,28 +48,6 @@ public:
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public Handle {};
 
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  operator T *() const { return m_pObject; }
-  T *operator->() const { return m_pObject; }
-  T *m_pObject;
-};
 
 // One slot of the handle manager's table.
 struct HandleEntry {

@@ -7,6 +7,9 @@
 #include <intrin.h>
 #include "Setting.h"
 #include "shared/BSTOptional.h"
+#include "BSTEventSink.h"
+#include "shared/BSTValueRequestEvent.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x140a2b780
 namespace ns_HUDEnemyHealthMeter_ctor {
@@ -46,13 +49,6 @@ extern const char str_empty_11[];
 
 struct ApplyColorUpdateEvent;
 
-// src: RTTI
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 // A heap-allocated array of pointers.
 template <class T>
@@ -418,14 +414,7 @@ namespace BSTGlobalEvent {
     template <class T> class EventSource;
 }
 class HUDEnemyHealthDisplayEvent;
-template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -489,18 +478,6 @@ namespace ns_BSTValueEventSink_BSTEventValueData_ctor_HUDEnemyHealthDisplayEvent
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
-// Holds a spin lock for its lifetime.  src: modding community (CommonLibF4)
-struct BSAutoLock {
-    explicit BSAutoLock(BSSpinLock& spinLock) : lock(&spinLock) { BSSpinLock_Lock(lock, 0); }
-    ~BSAutoLock()
-    {
-        if (lock) {
-            lock->Unlock();
-        }
-    }
-
-    BSSpinLock* lock;
-};
 
 // A value that may be absent.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -652,10 +629,6 @@ struct BSTSingletonSDMOpStaticBuffer
 {
 };
 
-template <class T, class Policy>
-struct BSTSDMTraits
-{
-};
 
 template <class Traits>
 struct BSTSingletonSDMBase : public Traits

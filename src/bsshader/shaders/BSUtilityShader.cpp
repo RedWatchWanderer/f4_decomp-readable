@@ -8,6 +8,7 @@
 #include <string.h>
 #include <intrin.h>
 #include <DirectXMath.h>
+#include "shared/BSShader.h"
 
 // @f4 0x1428ba060
 namespace ns_BSUtilityShader_ctor {
@@ -738,11 +739,6 @@ inline RendererShadowState* GetShadowState()
 }
 }
 
-class BSShader
-{
-public:
-    unsigned char unk000[280];
-};
 
 class BSUtilityShader : public BSShader
 {

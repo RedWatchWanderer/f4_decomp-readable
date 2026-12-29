@@ -6,9 +6,9 @@
 #include "Actor.h"
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 class NiLight : public NiRefObject {};
-class NiAVObject;
 class BSLight : public NiRefObject {};
 struct REFR_LIGHT {
   NiPointer<NiLight> spLight;

@@ -18,6 +18,12 @@
 #include "shared/FixedString.h"
 #include "shared/Member10_Object.h"
 #include "shared/OwnedRef.h"
+#include "shared/NiBinaryStream.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "shared/RefCounted.h"
+#include "NiObjectNET.h"
+#include "shared/NiTMallocInterface.h"
 
 // @f4 0x141c125c0
 namespace ns_NiControllerSequence_LinkObject {
@@ -88,7 +94,6 @@ void NiControllerSequence_LinkObject(SeqTarget* self, SeqSource* src)
 namespace ns_NiControllerSequence_RegisterStreamables {
 class NiRTTI;
 class NiCloningProcess;
-class NiBinaryStream;
 class NiObject;
 
 class NiStream
@@ -261,7 +266,6 @@ struct BinaryOutput {
     }
 };
 
-class NiObject;
 struct NiStream {
     struct Methods {
         void* preceding[11];
@@ -277,10 +281,6 @@ struct NiStream {
 void NiStream_SaveFixedString(NiStream&, const BSFixedString&);
 void NiObject_SaveBinary(NiObject*, NiStream&);
 
-class NiObject {
-public:
-    uint8_t objectData[0x10];
-};
 
 class NiControllerSequence : public NiObject {
 public:
@@ -513,18 +513,9 @@ public:
 
 class NiTextKeyExtraData;
 class NiControllerManager;
-class NiAVObject;
 class NiStringPalette;
 class BSAnimNote;
 
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (class name)
 // src: PC_PDB_2019 (class layout)
@@ -616,10 +607,6 @@ inline long AtomicDecrement(volatile long* value)
 }
 
 
-struct RefCounted {
-    void** vtbl;
-    long refCount;      // 0x08
-};
 
 struct Slot {
     RefCounted* ptr;
@@ -759,15 +746,6 @@ public:
     NiTextKey* m_pKeys;
 };
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (class and member names)
 class NiControllerSequence {
@@ -1321,39 +1299,6 @@ public:
     void* pData;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(const NiPointer& kPtr)
-    {
-        if (m_pObject != kPtr.m_pObject) {
-            T* pOld = m_pObject;
-            T* pObject = kPtr.m_pObject;
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(T* pObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != pObject) {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiRTTI {
 public:
@@ -1866,26 +1811,10 @@ protected:
     friend class NiControllerSequence;
     void NotifySequenceActivate(NiControllerSequence* pkSequence);
 };
-class NiAVObject;
 class NiStringPalette;
 class BSAnimNote;
 
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-// src: PC_PDB_2019 (class name)
-class NiObject {
-public:
-    virtual ~NiObject();
-
-    uint32_t m_uiRefCount;
-};
 
 // src: PC_PDB_2019 (class layout)
 class NiControllerSequence : public NiObject {
@@ -2196,30 +2125,6 @@ class NiControllerManager : public NiTimeController {};
 class NiInterpolator : public NiObject {};
 class NiBlendInterpolator : public NiInterpolator {};
 
-template<class T> class NiPointer {
-public:
-    T* m_pObject;
-    operator T*() const { return m_pObject; }
-    NiPointer& operator=(T* pObject) {
-        T* pOld = m_pObject;
-        if (pOld != pObject) {
-            if (pObject) pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld) pOld->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(const NiPointer& r) {
-        T* pOld = m_pObject;
-        if (pOld != r.m_pObject) {
-            T* pNew = r.m_pObject;
-            if (pNew) pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld) pOld->DecRefCount();
-        }
-        return *this;
-    }
-};
 
 template<class K, class V> struct BSTScatterTableEntry {
     K key;
@@ -2434,18 +2339,11 @@ void Sequence::NiControllerSequence_PostLinkObject(BinaryStream* stream)
 namespace ns_NiControllerSequence_ChangeBlendInterpolator {
 class NiRTTI {};
 class NiTimeController;
-class NiAVObject;
 class NiInterpolator;
 struct IDTag;
 struct InterpArrayItem;
 
-struct NiObjectNET
-{
-    void** vtable;
-    volatile long refCount;
-};
 
-class NiAVObject : public NiObjectNET {};
 
 struct BlendItem
 {
@@ -2923,56 +2821,7 @@ namespace ns_NiControllerSequence_InterpArrayItem_IsEqual {
 // src: PC_PDB_2019 0x141c175f0 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
 
-// src: PDB 1.10.155 (member)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-private:
-    T* m_pObject;
-};
-
-// src: PDB 1.10.155 (the destructor and slot 31, IsEqual, with its parameter); the slots this function does not call
-// are named by their vtable offsets
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual bool IsEqual(NiObject* pObject);
-};
 
 // src: PDB 1.10.155 (base)
 class NiInterpolator : public NiObject
@@ -3720,24 +3569,6 @@ uint64_t NiControllerSequence_IDTag_dtor(uint64_t arg1)
 
 // @f4 0x141c19030
 namespace ns_NiControllerSequence_InterpArrayItem_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -4535,13 +4366,6 @@ void NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_Add(Gro
 namespace ns_NiTSet_AddUnique {
 class NiControllerSequence;
 
-template <class T>
-class NiTMallocInterface
-{
-public:
-    static void * Allocate(unsigned int uiSize);
-    static void Deallocate(void * pvMem);
-};
 
 template <class T, class ALLOC>
 class NiTSet
@@ -4611,9 +4435,6 @@ bool NameSet::NiControllerSequence_IDTag_AreValuesClear()
 
 // @f4 0x141c19eb0
 namespace ns_NiControllerSequence_IDTag_ClearValues {
-struct BSFixedString {
-    const char* data;
-};
 
 struct Target {
     BSFixedString field0;

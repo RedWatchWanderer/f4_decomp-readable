@@ -12,6 +12,12 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "BSPointerHandle.h"
+#include "Actor.h"
+#include "shared/TESObjectWEAP.h"
+#include "BSTEventSink.h"
+#include "shared/BGSObjectInstanceT.h"
+#include "MemoryManager.h"
 
 // @f4 0x140d20090
 namespace ns_ChainExplosion_lambda_3917b636_operator_call {
@@ -76,19 +82,10 @@ public:
     uint32_t m_handle;
 };
 
-// src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
 
-class Actor;
 class Projectile;
 class BGSProjectile;
 class MagicItem;
-class TESObjectWEAP;
 
 // src: PC_PDB_2019
 class BGSLoadGameBuffer
@@ -139,21 +136,7 @@ public:
 
 struct BeamProjectileImpactEvent;
 
-// src: PC_PDB_2019
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-// src: PC_PDB_2019 (BGSObjectInstanceT<T>)
-template <class T>
-struct BGSObjectInstanceT
-{
-    T* pObject;                 // 00
-    void* spInstanceData;       // 08
-};
 
 // src: PC_PDB_2019
 namespace MagicSystem
@@ -571,7 +554,6 @@ bool BGSLoadGameBuffer_LoadFormID_Projectile(Reader* reader, Projectile** out)
 
 // @f4 0x140d21660
 namespace ns_BGSLoadGameBuffer_LoadFormID_Projectile_BSUntypedPointerHandle_21_5 {
-struct TESForm;
 
 // The reference the cast produces; only the flag word at +0x28 is looked at.
 struct TESObjectREFR
@@ -679,7 +661,6 @@ uint64_t ConcreteExplosionFactory_ChainExplosion_1_dtor(uint64_t arg1)
 // @f4 0x140d21900
 namespace ns_BSTEventSink_BeamProjectileImpactEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);

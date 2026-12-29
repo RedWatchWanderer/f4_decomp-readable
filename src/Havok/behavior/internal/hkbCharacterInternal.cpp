@@ -4,6 +4,7 @@
 #include "havok_base.h"
 #include <intrin.h>
 #include <cstdint>
+#include "shared/Scratch.h"
 
 // @f4 0x14198c900
 namespace ns_hkbCharacter_clearLuaState {
@@ -308,10 +309,6 @@ struct EventData
     uint8_t unk48[0x8];
 };
 
-struct Scratch
-{
-    uint64_t result;
-};
 
 void hkbCharacter_initializeLua(Object* source, void* argument);
 void hkbLuaBase_LuaOptions_ctor(EventData* data, void* argument);

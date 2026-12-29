@@ -17,6 +17,11 @@
 #include "BSSpinLock.h"
 #include "shared/NiColor.h"
 #include "shared/NiColorA.h"
+#include "TESObjectREFR.h"
+#include "NiPointer.h"
+#include "shared/BGSSaveLoadScrapBuffer.h"
+#include "shared/HandleManager.h"
+#include "OBJ_REFR.h"
 
 // @f4 0x14064c030
 namespace ns_Sky_PerformWeatherStateOp {
@@ -33,15 +38,8 @@ class Stars;
 class Sun;
 class TESClimate;
 class TESImageSpace;
-class TESObjectREFR;
 class TESRegion;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* pObject;
-};
 
 // Sets the thread's memory context (declared in Setting.h) for its scope and puts the earlier one back.
 class MemoryContextScope
@@ -78,13 +76,6 @@ struct BGSSaveLoadBuffer
     char* pBuffer;
 };
 
-// The same for the scrap heap; only its layout matters here (BGSLoadGameBuffer::CopyBuffer fills it).
-struct BGSSaveLoadScrapBuffer
-{
-    char* pBuffer;
-    ScrapHeap* pHeap;
-    uint32_t uiSize;
-};
 
 class BGSSaveGameBuffer
 {
@@ -781,36 +772,6 @@ void Sky::UpdateWindowReflections(float afSecondsPassed)
 
 // @f4 0x140651570
 namespace ns_Sky_HandleClimateChange {
-// src: Gamebryo NiPointer (the engine's intrusive smart pointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 extern const char str_empty[];   // the engine's shared empty string (a literal "" does not bind to it here)
 
@@ -1207,36 +1168,6 @@ struct MemoryContextScope
     uint32_t uiPreviousContext;
 };
 
-// src: Gamebryo NiPointer (the engine's intrusive smart pointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 extern const char str_empty[];   // the engine's shared empty string (a literal "" does not bind to it here)
 
@@ -1638,7 +1569,6 @@ void Sky::ReloadAllTextures()
 // @f4 0x140654680
 namespace ns_Sky_Preload {
 class TESObjectCELL;
-class NiPoint3;
 class TESWeather;
 class TESClimate;
 
@@ -1837,10 +1767,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -1853,9 +1779,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -1982,12 +1905,6 @@ struct LOADED_REF_DATA;
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
 };
 
-// The placement of a reference.  src: PC_PDB_2019 OBJ_REFR
-struct OBJ_REFR {
-    NiPoint3A Angle;
-    NiPoint3A Location;
-    TESBoundObject* pObjectReference;
-};
 
 // A BSTArray on the heap allocator.  src: PC_PDB_2019 (BSTArray<T,BSTArrayHeapAllocator> layout)
 template <class T>
@@ -2071,10 +1988,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -2087,9 +2000,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];

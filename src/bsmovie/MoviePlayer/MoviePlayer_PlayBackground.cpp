@@ -2,6 +2,8 @@
 #include "BSTEventSink.h"
 #include "MemoryManager.h"
 #include "Setting.h"
+#include "BSTEventSource.h"
+#include "shared/BSSemaphore.h"
 
 
 inline void* operator new(size_t aSize)
@@ -29,7 +31,6 @@ namespace BSAudioUtil
     struct MasterVolumeChangedEvent;
 }
 
-template <class T> class BSTEventSource;
 
 
 enum MEM_CONTEXT
@@ -112,12 +113,6 @@ public:
 };
 
 
-class BSSemaphore : protected BSSemaphoreBase
-{
-public:
-    BSSemaphore(int aiCount, int aiMaxCount);
-    BSSemaphore();
-};
 
 
 class MoviePlayer

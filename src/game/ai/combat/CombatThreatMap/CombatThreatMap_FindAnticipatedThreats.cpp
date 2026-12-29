@@ -6,6 +6,9 @@
 #include "NiRefObject.h"
 #include "BSReadWriteLock.h"
 #include "ActorValueOwner.h"
+#include "BSTSingletonImplicit.h"
+#include "NiPointer.h"
+#include "BSScrapArray.h"
 
 namespace BSContainer
 {
@@ -35,12 +38,6 @@ public:
 
 class ActorValueInfo;
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 // src: PC_PDB_2019 (ActorValue: the singleton of the actor value forms; health at 0xd8)
 class ActorValue : public BSTSingletonImplicit<ActorValue>
@@ -350,21 +347,7 @@ public:
     float fPriority;   // 0x34
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-class BSScrapArrayAllocator;
 
 // src: PC_PDB_2019 (BSTArray over the scrap allocator: data at 8, size at 0x18)
 template <class T, class Allocator>

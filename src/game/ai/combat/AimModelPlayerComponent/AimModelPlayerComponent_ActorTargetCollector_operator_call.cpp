@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include <float.h>
 #include <math.h>
+#include "shared/HandleManager.h"
 
 class Actor : public TESObjectREFR
 {
@@ -22,7 +23,6 @@ public:
     T* m_pObject;
 };
 
-class HandleManager;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 template<class T, class Manager>

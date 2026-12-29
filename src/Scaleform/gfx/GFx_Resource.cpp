@@ -5,6 +5,8 @@
 #include <new>
 #include <windows.h>
 #include "shared/AllocInfo.h"
+#include "shared/Resource.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x142126560
 namespace ns_Scaleform_HashSet_Add_ResourceWeakLib {
@@ -45,7 +47,6 @@ void HashSetBase::Add(void* pmemAddr, void* key)
 
 // @f4 0x1421265f0
 namespace ns_Scaleform_HashSetBase_Get_Resource {
-class Resource;
 
 struct Entry
 {
@@ -2833,11 +2834,6 @@ void* Scaleform_GFx_ResourceWeakLib_scalar_deleting_dtor(void* apArg1, int apArg
 
 // @f4 0x1421281b0
 namespace ns_Scaleform_GFx_Resource_AddRef {
-struct RefCounted {
-    uint32_t unk00;
-    uint32_t unk04;
-    long refCount;
-};
 
 int Scaleform_GFx_Resource_AddRef(RefCounted* object)
 {

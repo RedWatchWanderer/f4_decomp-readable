@@ -11,6 +11,11 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpThreadSafetyCheck.h"
+#include "shared/hknpBroadPhase.h"
+#include "shared/hknpSimulation.h"
+#include "shared/hknpQueryFilterData.h"
 
 // @f4 0x1418ebb10
 namespace ns_hkMath_max2_int_int_hknpPairCollisionFilter {
@@ -24,45 +29,7 @@ int hkMath_max2_int_int_hknpPairCollisionFilter(int apArg1, int apArg2)
 namespace ns_hknpPairCollisionFilter_ctor_hknpCollisionFilter {
 // src: PC_PDB_2019 0x1418ebb20
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    union
-    {
-        struct
-        {
-            unsigned short m_memSizeAndFlags;
-            short m_referenceCount;
-        };
-        unsigned int m_sizeAndCount;
-    };
-
-    inline hkReferencedObject() throw()
-        : m_sizeAndCount(0xffff0001)
-    {
-    }
-
-    virtual ~hkReferencedObject() {}
-
-    inline void addReference() const
-    {
-        if (m_referenceCount != 0)
-        {
-            long oldVal, newVal;
-            do
-            {
-                oldVal = m_sizeAndCount;
-                newVal = oldVal ^ ((oldVal ^ (oldVal + 1)) & 0xffff);
-            } while (_InterlockedCompareExchange((long*)&m_sizeAndCount, newVal, oldVal) != oldVal);
-        }
-    }
-};
 
 class hknpCollisionFilter : public hkReferencedObject
 {
@@ -97,21 +64,6 @@ public:
     }
 };
 
-template <typename T>
-class hkRefPtr
-{
-public:
-    T* m_pntr;
-
-    inline hkRefPtr(T* p) throw()
-    {
-        if (p)
-        {
-            p->addReference();
-        }
-        m_pntr = p;
-    }
-};
 
 class hknpPairCollisionFilter : public hknpCollisionFilter
 {
@@ -140,7 +92,6 @@ namespace ns_hknpPairCollisionFilter_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x1418ebb90 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-class hkFinishLoadedObjectFlag { public: int unk00; };
 
 class hknpCollisionFilter
 {
@@ -178,11 +129,6 @@ hknpPairCollisionFilter::hknpPairCollisionFilter(hkFinishLoadedObjectFlag flag)
 namespace ns_hknpPairCollisionFilter_disableCollisionsBetween {
 // src: PC_PDB_2019 0x1418ebbc0
 
-// Body ids are handles around a 32-bit value.
-struct hknpBodyId
-{
-    unsigned int m_value;               // +0x00
-};
 
 // The heap allocator interface; only the address of the global instance is used here.
 class hkMemoryAllocator
@@ -193,17 +139,6 @@ public:
 
 extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-// A growable array whose subscript takes a signed index (Havok's hkArray).
-template <typename T>
-class hkArray
-{
-public:
-    T& operator[](int index) { return m_data[index]; }
-
-    T* m_data;                          // +0x00
-    int m_size;                         // +0x08
-    int m_capacityAndFlags;             // +0x0c
-};
 
 // The pair filter's base: a reference-counted object.
 class hknpCollisionFilter
@@ -237,12 +172,6 @@ public:
     hkArray<hknpBody> m_bodies;         // +0x10
 };
 
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 class hknpWorld
 {
@@ -437,7 +366,6 @@ class hkPrimaryCommandDispatcher;
 class hkSecondaryCommandDispatcher;
 class hknpActionManager;
 class hknpBodyQualityLibrary;
-class hknpBroadPhase;
 class hknpCollisionCacheManager;
 class hknpCollisionDispatcher;
 class hknpCollisionQueryDispatcherBase;
@@ -447,13 +375,11 @@ class hknpDeactivationManager;
 class hknpEventDispatcher;
 class hknpInternalCommandProcessor;
 class hknpMaterialLibrary;
-class hknpModifierManager;
 class hknpMotionPropertiesLibrary;
 class hknpNullShapeTagCodec;
 class hknpPostCollideTask;
 class hknpPostSolveTask;
 class hknpShapeTagCodec;
-class hknpSimulation;
 class hknpSimulationContext;
 class hknpSpaceSplitter;
 
@@ -679,16 +605,6 @@ public:
 
 class Dummy;
 
-template <class K, class V, class Ops>
-struct hkMapBase
-{
-    Dummy* findKey(K key) const;
-    int getIndex(Dummy* it) const { return (int)(long long)it; }
-    bool isValid(Dummy* it) const { return getIndex(it) <= m_hashMod; }
-    void* m_elem;
-    int m_numElems;
-    int m_hashMod;
-};
 
 class hknpPairCollisionFilter : public hknpCollisionFilter
 {
@@ -723,13 +639,7 @@ struct hknpCollisionQueryType
     };
 };
 
-struct hknpQueryFilterData
-{
-};
 
-struct hknpBody
-{
-};
 
 struct hknpPairCollisionFilter
 {
@@ -864,56 +774,12 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {
@@ -940,48 +806,11 @@ void* hkMapBase_operator_new_hknpPairCollisionFilter()
 namespace ns_hkMapBase_operator_delete_hknpPairCollisionFilter {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(uintptr_t)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    uint32_t m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {
@@ -1169,30 +998,8 @@ namespace ns_hkMapBase_get_hknpPairCollisionFilter {
 
 typedef unsigned __int64 hkUlong;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult() {}
-    hkResult(hkResultEnum b) { m_enum = b; }
 
-    hkResultEnum m_enum;
-};
-
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    operator bool() const { return m_bool != 0; }
-
-private:
-    char m_bool;
-};
 
 // A private stand-in, cut to what this function uses.
 // src: PC_PDB_2019 0x1418ec510 (the class and its nested types, named in the target's map name)
@@ -1342,11 +1149,6 @@ template void hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPairColl
 namespace ns_hkMap_insert_hknpPairCollisionFilter {
 // src: PC_PDB_2019 0x1418ec7d0
 
-class hknpBodyId
-{
-public:
-    unsigned int m_value;
-};
 
 class hkMemoryAllocator
 {
@@ -1354,9 +1156,6 @@ class hkMemoryAllocator
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator
-{
-};
 
 class hknpPairCollisionFilter
 {
@@ -1372,22 +1171,7 @@ public:
     };
 };
 
-template <typename K, typename V, typename Ops>
-class hkMapBase
-{
-public:
-    unsigned int insert(hkMemoryAllocator& alloc, K key, V val);
-};
 
-template <typename K, typename V, typename Ops, typename Alloc>
-class hkMap : public hkMapBase<K, V, Ops>
-{
-public:
-    unsigned int insert(K key, V val)
-    {
-        return hkMapBase<K, V, Ops>::insert(hkContainerHeapAllocator_s_alloc, key, val);
-    }
-};
 
 template class hkMap<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations,
                      hkContainerHeapAllocator>;
@@ -1395,14 +1179,6 @@ template class hkMap<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisi
 
 // @f4 0x1418ec8d0
 namespace ns_hkMapBase_isOk_hknpPairCollisionFilter {
-class hkBool
-{
-public:
-	hkBool() {}
-	hkBool(bool b) : m_bool(static_cast<char>(b)) {}
-
-	char m_bool;
-};
 
 class hknpPairCollisionFilter
 {
@@ -1538,8 +1314,6 @@ public:
     };
 };
 
-template<typename KEY>
-struct hkMapOperations;
 
 template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
 class hkMapBase
@@ -1606,9 +1380,6 @@ template void hkMapBase<hknpPairCollisionFilter::Key, hkUint32, hknpPairCollisio
 
 // @f4 0x1418ecb30
 namespace ns_hkMapBase_reserve_hknpPairCollisionFilter {
-// src: PC_PDB_2019 0x1418ecb30
-struct hkResult { int m_a; };
-struct hkMemoryAllocator { int m_x; };
 struct hkMapBase { hkResult resizeTable(hkMemoryAllocator&, int); };
 
 void hkMapBase_reserve_hknpPairCollisionFilter(hkMapBase* self, hkMemoryAllocator& alloc, int n)
@@ -1628,26 +1399,8 @@ typedef int hkBool32;
 
 class Dummy;
 
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
 
-    hkResultEnum m_enum;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
 namespace hkMath
 {
@@ -1699,8 +1452,6 @@ public:
     };
 };
 
-template<typename KEY>
-struct hkMapOperations;
 
 template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
 class hkMapBase

@@ -6,12 +6,12 @@
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "ScriptLocals.h"
 
 inline void* operator new(size_t, void* p) { return p; }
 inline void operator delete(void*, void*) {}
 
 class Script;
-class ScriptLocals;
 struct BSTSmartPointerIntrusiveRefCount;
 
 struct ConsoleLog {

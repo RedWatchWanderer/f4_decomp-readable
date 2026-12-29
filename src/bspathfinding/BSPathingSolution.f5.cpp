@@ -22,6 +22,7 @@
 #include <new>
 #include <atomic>
 #include <emmintrin.h>
+#include "shared/MovementMessage.h"
 
 // @f4 0x14249f730
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -456,7 +457,6 @@ public:
 
 struct BSTSmartPointerIntrusiveRefCount;
 class BSPathingCell;
-class MovementMessage;
 class BSNavmeshInfo;
 
 // The intrusive smart pointer, as the path finding code uses it (src: PC_PDB_2019 layout: the pointer, 0x8)
@@ -678,15 +678,6 @@ void BSPathingSolution::SpliceStart(const float afSplicePoint, const BSTSmartPoi
 
 // @f4 0x1424a0550
 namespace ns_BSPathingSolution_TrimPath_float {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3 operator*(float s) const { return NiPoint3(x * s, y * s, z * s); }
-  NiPoint3 operator+(const NiPoint3 &o) const { return NiPoint3(x + o.x, y + o.y, z + o.z); }
-};
 extern const NiPoint3 NiPoint3_ZERO;
 
 class BSPathingLocation {

@@ -9,6 +9,7 @@
 #include "f4_common.h"
 #include <new>
 #include <utility>
+#include "shared/TESDataHandler.h"
 class BGSLocation;
 class BGSSaveLoadGame;
 
@@ -142,11 +143,6 @@ struct ReferenceArena : BSTObjectArenaScrapAlloc {
 };
 
 extern bool bUseCombinedObjects_uValue_str;
-class TESDataHandler {
-public:
-  char state[0x100d];
-  bool bClearingData;
-};
 class BGSSaveLoadGame {
 public:
   char state[0x360];

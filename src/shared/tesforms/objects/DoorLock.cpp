@@ -140,7 +140,6 @@ Object* DoorLock_ctor(Object* apThis)
 namespace ns_DoorLock_ctor_TESObjectREFR {
 class TESKey;
 class TESObjectCELL;
-class TESForm;
 class TESGlobal;
 
 struct REFR_LOCK

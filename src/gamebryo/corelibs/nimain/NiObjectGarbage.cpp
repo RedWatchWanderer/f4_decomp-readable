@@ -12,6 +12,7 @@
 #include <new>
 #include "BSTArray.h"
 #include "Setting.h"
+#include "NiObject.h"
 
 // @f4 0x141ba5830
 namespace ns_NiObjectGarbage_Add {
@@ -294,17 +295,6 @@ inline void unlock(BSSpinLock &lock) {
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-struct NiObject {
-  virtual ~NiObject();
-  virtual void DeleteThis();
-  long references;
-  unsigned DecRefCount() {
-    unsigned n = _InterlockedDecrement(&references);
-    if (!n)
-      DeleteThis();
-    return n;
-  }
-};
 struct DeferredReference {
   NiObject *object;
   ~DeferredReference() {

@@ -22,11 +22,14 @@
 #include "shared/IBehaviorGraphSymbolSwapSingleton.h"
 #include "shared/SubgraphHandle.h"
 #include "shared/SubgraphIdentifier.h"
+#include "shared/BSIRagdollDriver.h"
+#include "shared/BShkNonTransformController.h"
+#include "BSTSingletonSDM.h"
+#include "shared/IGCQueue.h"
 
 // @f4 0x1416f3890
 namespace ns_BSBehaviorGraphSwapSingleton_InitializeSubGraph {
 enum IO_TASK_PRIORITY;
-class BSFixedString;
 struct SubgraphHandle { void* ulHandle; };
 struct BSTObjectArenaScrapAlloc;
 
@@ -617,10 +620,6 @@ struct BShkbAnimationGraphSwapData {
     BSSpinLock* pLock;
 };
 
-class BSIRagdollDriver {
-public:
-    void* vftable;
-};
 
 
 struct BSActiveGraphIfInactiveEvent;
@@ -629,7 +628,6 @@ struct BSMovementDataChangedEvent;
 struct BSSubGraphActivationUpdate;
 struct BSTransformDeltaEvent;
 struct BSFlattenedBoneRef;
-class BShkNonTransformController;
 struct BSBoneLODSetting;
 class hkbEventPayload;
 
@@ -667,24 +665,9 @@ public:
     BShkbAnimationGraphSwapData* pSwapData;
 };
 
-class IBehaviorGraphSwapSingleton {
-public:
-    void* vftable;
-};
 
-class IBehaviorGraphSymbolSwapSingleton {
-public:
-    void* vftable;
-};
 
-template <class T>
-class BSTSingletonSDMOpStaticBuffer {};
 
-template <class T, template <class> class Alloc>
-class BSTSingletonSDM : public Alloc<T> {
-public:
-    uint64_t sdmPad;
-};
 
 class BSBehaviorGraphSwapSingleton :
     public IBehaviorGraphSwapSingleton,
@@ -844,12 +827,6 @@ namespace BShkbAnimationGraphHelpers
 unsigned int TryRemoveBehaviorGraphSwap(BShkbAnimationGraph const& arGraph, BShkbAnimationGraphSwapData& arSwapData,
                            unsigned int uiIndex);   // 0x1416f5450
 
-class IBehaviorGraphSwapSingleton
-{
-public:
-    virtual ~IBehaviorGraphSwapSingleton();
-    virtual void OnActivateImpl(hkbContext const& arContext, BSBehaviorGraphSwapGenerator& arSwapGenerator) = 0;
-};
 
 class BSBehaviorGraphSwapSingleton : public IBehaviorGraphSwapSingleton, public IBehaviorGraphSymbolSwapSingleton
 {
@@ -1073,8 +1050,6 @@ struct BehaviorGraphSwapData {
   char flags[6];
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 struct BShkbAnimationGraphSwapData {
   BSTArray<BehaviorGraphSwapData, BSTArrayHeapAllocator> SubBehaviorA;
@@ -1181,11 +1156,6 @@ public:
     unsigned int size;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](unsigned i) { return static_cast<T*>(this->data)[i]; }
-};
 
 extern void SubgraphIdentifier_ctor_BSSubGraphDataTypes(SubgraphIdentifier* self);
 
@@ -3214,18 +3184,6 @@ public:
     BSTObjectArena<T, BSTObjectArenaHeapAlloc, 256> OverflowA;
 };
 
-// src: PDB 1.10.155 (the queue interface's virtual functions)
-class IGCQueue
-{
-public:
-    virtual ~IGCQueue() {}
-    virtual bool PumpQueue() = 0;
-    virtual const char* GetName() const = 0;
-    virtual bool HasItems() const = 0;
-    virtual unsigned int ItemCount() const = 0;
-    virtual unsigned int QueueSize() const = 0;
-    virtual void PostCleanup() = 0;
-};
 
 class IDDQueueCollection;
 
@@ -3251,17 +3209,7 @@ public:
     void UnregisterQueue(IGCQueue& arQueue);
 };
 
-// src: PDB 1.10.155 (the traits, the static-buffer policy, the singleton base with its policy as its private base and
-// QInstancePtr, the singleton and its destructor, which clears the instance pointer)
-template <class T, class Op>
-struct BSTSDMTraits
-{
-};
 
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer
-{
-};
 
 template <class Traits>
 struct BSTSingletonSDMBase;
@@ -3406,47 +3354,6 @@ GlobalTransitionDataCleanupQueue::~CleanupQueue()
 
 // @f4 0x1416f8a60
 namespace ns_BSTLocklessQueue_ObjQueueBase_dtor_hkRefPtr {
-// src: reasoned (Havok hkReferencedObject: the low 16 bits of the word count references, the high 16 bits hold the
-// memory size, 0 for objects that are not reference counted)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void deleteThisReferencedObject();
-
-    void addReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-        }
-    }
-
-    void removeReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((uint16_t)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union {
-        volatile long memSizeAndRefCount;
-        struct {
-            uint16_t refCount;
-            uint16_t memSize;
-        };
-    };
-};
 
 // An hkRefPtr<T>; its destructor releases and clears the pointer.  src: reasoned (Havok hkRefPtr)
 struct LocalHkRefPtr {
@@ -3479,55 +3386,7 @@ namespace ns_SymbolMapCollection_dtor {
 // `anonymous namespace'::SymbolMapCollection::~SymbolMapCollection() (BSAnimation/BSBehaviorGraphSwapSingleton.cpp):
 // the implicit destructor; it releases the collection's three Havok references in reverse member order.
 
-// src: Havok (hkReferencedObject, reduced: 16-bit reference count in the low half of the word at +8, memory size
-// and flags in the high half; a size of 0 marks an object that is never freed)
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void deleteThisReferencedObject() const;   // slot 3
 
-    void removeReference() const
-    {
-        if (m_memSizeAndFlags != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_countAndSize;
-                newValue = ((oldValue - 1) ^ oldValue) & 0xffff ^ oldValue;
-            } while (_InterlockedCompareExchange(&m_countAndSize, newValue, oldValue) != oldValue);
-            if ((short)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union
-    {
-        mutable volatile long m_countAndSize;   // 08
-        struct
-        {
-            short m_referenceCount;             // 08
-            unsigned short m_memSizeAndFlags;   // 0a
-        };
-    };
-};
-
-// src: Havok (hkRefPtr<T>)
-template <class T>
-class hkRefPtr
-{
-public:
-    __forceinline ~hkRefPtr()
-    {
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = 0;
-    }
-
-    T* m_pntr;
-};
 
 namespace
 {

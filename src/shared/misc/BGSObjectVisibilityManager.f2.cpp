@@ -10,6 +10,8 @@
 #include "BSTSingletonImplicit.h"
 #include "BSPointerHandle.h"
 #include "TESForm.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x1401b8c10
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -165,9 +167,7 @@ struct BSTTuple
     T2 Second;
 };
 
-struct BSTScatterTableDefaultKVStorage;
 template<class K> struct BSTScatterTableDefaultHashPolicy;
-template<class Entry> struct BSTScatterTableHeapAllocator;
 
 template<class K, class V, class Storage>
 struct BSTScatterTableEntry

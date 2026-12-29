@@ -18,6 +18,8 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/PointerList.h"
 #include "shared/ScrapBuffer.h"
+#include "BSFixedString.h"
+#include "shared/TESDataHandler.h"
 
 // @f4 0x14055ef40
 namespace ns_BGSBodyPartData_lambda_3917b636_operator_call {
@@ -282,14 +284,6 @@ public:
     uint8_t pad08[0x30 - 0x08];
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string);
-    const char* BSFixedString_QString() const;                            // the string (c_str)
-
-    const char* m_data;
-};
 
 class TESTexture
 {
@@ -786,7 +780,6 @@ class BGSBodyPartData : public TESForm
 {
 };
 
-struct TESDataHandler;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;

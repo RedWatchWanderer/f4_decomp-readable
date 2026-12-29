@@ -18,6 +18,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "shared/BSGFxDisplayObject.h"
 
 // @f4 0x140a229d0
 namespace ns_HUDComponentBase_lambda_3917b636_operator_call {
@@ -509,17 +510,6 @@ namespace ns_HUDComponentBase_vector_deleting_dtor {
 // src: RTTI, primary display object and color update sink
 struct ApplyColorUpdateEvent;
 
-class BSGFxDisplayObject
-{
-public:
-    virtual ~BSGFxDisplayObject();
-
-private:
-    // src: reasoned from display object creation and child removal
-    Scaleform::GFx::Value displayObject;
-    Scaleform::GFx::Value parentObject;
-    BSGFxDisplayObject* parent;
-};
 
 class BSGFxShaderFXTarget : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent>
 {

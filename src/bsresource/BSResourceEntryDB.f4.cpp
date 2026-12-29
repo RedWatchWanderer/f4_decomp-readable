@@ -1,6 +1,7 @@
 // Functions of bsresource/BSResourceEntryDB in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "shared/BSEventFlag.h"
 
 // @f4 0x141b6d200
 namespace ns_BSResource_IEntryDB_GetOrCreateStream {
@@ -130,7 +131,6 @@ struct BSSafeSleep {
 
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <class T, template <class> class Policy> class BSTSmartPointer;
-class BSEventFlag;
 namespace BSResource {
 struct Info;
 enum SeekMode { Set, Current, End };

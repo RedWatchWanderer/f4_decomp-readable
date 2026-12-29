@@ -21,6 +21,7 @@
 #include <math.h>
 #include <intrin.h>
 #include <DirectXMath.h>
+#include "shared/MovementMessage.h"
 
 // @f4 0x140838330
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -106,7 +107,6 @@ public:
     ~ScopedPathingLocation() { BSPathingLocation_dtor(&value); }
     const BSPathingLocation& Get() const { return value; }
 };
-class MovementMessage;
 class BSPathingNode
 {
 public:

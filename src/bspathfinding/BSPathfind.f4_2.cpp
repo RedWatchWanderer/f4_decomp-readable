@@ -5,6 +5,8 @@
 #include <emmintrin.h>
 #include <float.h>
 #include <new>
+#include "shared/BSPathingSolution.h"
+#include "NiPoint3.h"
 
 // @f4 0x14248c440
 namespace ns_BSPathingLockDataUtils_CanActorOpenClosedDoorsOnNavmeshTriangle {
@@ -311,8 +313,6 @@ bool BSPathingSystem::BSPathing_CheckLineOfSight_NiPoint3(BSPathingLocation& aSt
 // @f4 0x1424929c0
 namespace ns_BSPathing_PiecewiseSmoothPath_IPathSmootherRayCast_BSPathfind_2 {
 class BSPathingNode;
-class BSPathingSolution;
-class NiPoint3;
 class ScrapHeap;
 struct BSFastNavmeshEdgeHandle;
 struct BSFastNavmeshTriLocation;

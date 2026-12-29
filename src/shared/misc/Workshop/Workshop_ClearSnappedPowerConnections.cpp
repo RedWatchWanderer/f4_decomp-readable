@@ -12,6 +12,7 @@
 #include "PowerUtils_GridConnection.h"
 #include "NiPointer.h"
 #include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
 extern void* WorkshopStackedItemParentObject_pForm;
 extern BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > Workshop_hCurrentWorkshop;
 class BaseExtraList
@@ -39,7 +40,6 @@ struct ExtraDataReadLock
     }
     BSReadWriteLock* pLock;
 };
-class HandleManager;
 // One slot of the handle table: in-use, age and index bits, and the object.
 struct HandleEntry
 {

@@ -39,6 +39,14 @@
 #include "shared/ScatterTableEntry.h"
 #include "shared/SearchValue.h"
 #include "shared/VtableObject.h"
+#include "SEX.h"
+#include "shared/QueuedFile.h"
+#include "IKeywordFormBase.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/Output.h"
+#include "shared/BGSPreloadable.h"
+#include "shared/ObjectData.h"
+#include "shared/BGSLocalizedString.h"
 
 // @f4 0x1405fd050
 namespace ns_TESRace_lambda_3917b636_operator_call {
@@ -391,10 +399,6 @@ private:
     void* properties;
 };
 
-class __declspec(novtable) BGSPreloadable {
-public:
-    virtual void Preload() = 0;
-};
 
 class __declspec(novtable) Model_TESModel_ctor {
 public:
@@ -528,12 +532,6 @@ TESRace::TESRace() throw()
 
 // @f4 0x1405fe3f0
 namespace ns_TESRace_GetModelLength {
-class BSFixedString
-{
-public:
-    unsigned int QLength() const throw();
-    const char* pData;
-};
 
 class TESModel
 {
@@ -543,7 +541,6 @@ public:
     char pad10[0x30 - 0x10];
 };
 
-enum SEX { SEX_MALE = 0, SEX_FEMALE = 1 };
 
 class TESRace
 {
@@ -656,7 +653,6 @@ public:
 extern char MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
-class MemoryManager;
 extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
 class RaceHeapObject {
 public:
@@ -779,11 +775,6 @@ void TESRace::ClearData() {
 
 // @f4 0x140602910
 namespace ns_TESRace_GetBoneBaseScales {
-enum SEX
-{
-    SEX_MALE = 0,
-    SEX_FEMALE = 1
-};
 
 namespace BGSCharacterMorph
 {
@@ -1853,13 +1844,6 @@ void TESRace_AddPresetNPC(void* apThis, int aeSex, void* apNPC)
 namespace ns_TESRace_SetDefaultHairColor {
 // TESRace::SetDefaultHairColor  // src: PDB 1.10.155
 
-enum SEX : int  // src: PDB 1.10.155
-{
-    SEX_NONE = -1,
-    SEX_MALE = 0,
-    SEX_FEMALE = 1,
-    SEX_COUNT = 2,
-};
 
 struct BGSColorForm;  // src: PDB 1.10.155
 
@@ -3020,13 +3004,6 @@ BGSCharacterTint::Template::Entry* TESRace::GetTintingTemplateEntryByID(unsigned
 
 // @f4 0x1406041e0
 namespace ns_TESRace_GetApplicableMorphSliders {
-struct ObjectData
-{
-    uint32_t* values;
-    uint32_t capacity;
-    uint32_t allocationFlags;
-    uint32_t count;
-};
 struct Object
 {
     void* dispatch;
@@ -3368,13 +3345,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 (SEX)
-enum SEX
-{
-    SEX_MALE = 0,
-    SEX_FEMALE = 1,
-    SEX_COUNT = 2,
-};
 
 // src: PC_PDB_2019 (BGSCharacterMorph::FacialBoneRegion; its ID at 0x88, from the offsets this function reads)
 class BGSCharacterMorph
@@ -3488,13 +3458,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 (SEX)
-enum SEX
-{
-    SEX_MALE = 0,
-    SEX_FEMALE = 1,
-    SEX_COUNT = 2,
-};
 
 // A facial bone region of a race (its ID at 0x88).  src: layout from the offsets this function reads
 class BGSFacialBoneRegion
@@ -3589,7 +3552,6 @@ namespace detail
 
 const char* GetTextAfterLocalizationId(const detail::BSFixedString<char, true>& arString);
 
-enum SEX { SEX_MALE = 0, SEX_FEMALE = 1 };
 
 namespace BGSCharacterMorph
 {
@@ -3865,13 +3827,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 (SEX)
-enum SEX
-{
-    SEX_MALE = 0,
-    SEX_FEMALE = 1,
-    SEX_COUNT = 2,
-};
 
 // src: PC_PDB_2019 (BGSCharacterMorph::Group, 64 bytes: its slider IDs at 0x20)
 class BGSCharacterMorph
@@ -3923,70 +3878,6 @@ const BGSCharacterMorph::Group* TESRace::GetOwnerMorphGroupForSlider(SEX aeSex, 
 
 // @f4 0x140605480
 namespace ns_TESRace_GetBodyMorphBoneModifierFilename {
-// Stand-in for the form base class; only the editor ID accessor (vtable slot 0x3A) is used here.
-struct TESForm
-{
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk1A();
-    virtual void Unk1B();
-    virtual void Unk1C();
-    virtual void Unk1D();
-    virtual void Unk1E();
-    virtual void Unk1F();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk2A();
-    virtual void Unk2B();
-    virtual void Unk2C();
-    virtual void Unk2D();
-    virtual void Unk2E();
-    virtual void Unk2F();
-    virtual void Unk30();
-    virtual void Unk31();
-    virtual void Unk32();
-    virtual void Unk33();
-    virtual void Unk34();
-    virtual void Unk35();
-    virtual void Unk36();
-    virtual void Unk37();
-    virtual void Unk38();
-    virtual void Unk39();
-    // src: modding community
-    virtual const char* GetFormEditorID();
-};
 
 int FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
 
@@ -4004,7 +3895,6 @@ void BuildBoneModifiersPath(TESForm* form, int sex, char* buffer, size_t bufferS
 
 // @f4 0x140605a40
 namespace ns_TESRace_GetBodyMorphBoneBaseScalesFilename {
-enum SEX {};
 class TESRace;
 namespace BGSCharacterMorph {
 enum WeightComponent {};
@@ -4036,7 +3926,6 @@ void TESRace::GetBodyMorphBoneBaseScalesFilename(SEX aeSex, BGSCharacterMorph::W
 namespace ns_TESRace_GetFacialBoneRegionsFilename {
 int FormatTextBuffer(char* buf, size_t size, const char* fmt, ...);
 
-enum SEX { SEX_MALE, SEX_FEMALE };
 
 extern const char* sexName[];
 extern const char str_Meshes_Actors_Character_CharacterAssets_2[];
@@ -4122,7 +4011,6 @@ namespace BGSCharacterMorph {
     struct BONE_MODIFIER_MIN_MAX { float fMinY; float fMinZ; float fMaxY; float fMaxZ; };
 }
 
-enum SEX { SEX_MALE = 0, SEX_FEMALE = 1 };
 
 struct Entry { uint64_t key; void* value; Entry* next; };
 
@@ -4242,13 +4130,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 (SEX)
-enum SEX
-{
-    SEX_MALE = 0,
-    SEX_FEMALE = 1,
-    SEX_COUNT = 2,
-};
 
 class BGSTextureSet;
 
@@ -4359,10 +4240,6 @@ struct TESRaceFaceData {
     TESRaceFaceRelatedData* entries[1];
 };
 
-enum SEX {
-    SEX_MALE = 0,
-    SEX_FEMALE = 1
-};
 
 class TESRace {
 public:
@@ -4842,11 +4719,6 @@ void TESRace::SetMovementTypeSpeedOverrides(BGSMovementType* apMoveType, const M
 
 // @f4 0x1406072b0
 namespace ns_TESRace_FaceRelatedData_InitItem {
-enum SEX
-{
-    SEX_MALE = 0,
-    SEX_FEMALE = 1
-};
 
 // Q14: stand-in for the engine's BSTArray template (its inline members are not in the shared headers)
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -5193,14 +5065,7 @@ void TESRace::FaceRelatedData::InitItem(TESForm* apOwnerForm, SEX aeSex)
 
 // @f4 0x140607920
 namespace ns_TESRace_FaceRelatedData_ValidateData {
-enum SEX {};
 
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *sourceFiles;
-  unsigned formFlags, formID;
-};
 class BGSHeadPart : public TESForm {
 public:
   char partData[0x70 - sizeof(TESForm)];
@@ -5355,7 +5220,6 @@ void TESRace_BodyMorphData_dtor(M7B20Owner* owner)
 
 // @f4 0x140607c60
 namespace ns_TESRace_QueueModelsImpl {
-struct QueuedFile;
 struct InstanceData;
 struct BGSTextureSet;
 enum TaskPriority { normalPriority };
@@ -5775,12 +5639,7 @@ void TESRace_lambda_f9b0a358_operator_call(int64_t *a1)
 
 // @f4 0x140608540
 namespace ns_TESRace_lambda_310336ca_operator_call {
-class MemoryManager;
 void TESRace_lambda_310336ca_operator_call(int64_t *a1);
-class MemoryManager {
-public:
-    void Deallocate(void *, bool);
-};
 
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -6292,7 +6151,6 @@ namespace ns_BSTArray_IKeywordFormBase_BSScrapArrayAllocator_Add_TESObjectWEAP_T
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);
 
-struct IKeywordFormBase { void* vtbl; };
 struct TESObjectWEAP {
     char pad[0x158];
     IKeywordFormBase keywordBase;
@@ -7532,11 +7390,6 @@ class BGSPropertySheet
 		void SetPropertyValue( const ActorValueInfo& arInfo, float afValue );
 };
 
-template <class T> class BSTSingletonImplicit
-{
-	public:
-		static T& QInstance();
-};
 
 class ActorValue : public BSTSingletonImplicit<ActorValue>
 {
@@ -7982,7 +7835,6 @@ struct Object {
     uint32_t bufferSize;
 };
 
-struct Output;
 
 void BSStreamer_ScrapAllocator_Allocate(ScrapBuffer* buffer);
 void BSStreamer_ScrapAllocator_Free(ScrapBuffer* buffer);
@@ -9483,16 +9335,6 @@ public:
     void* pData;              // 0x0
 };
 
-// A localized string: an interned string handle, set up by the engine's own constructor.
-class BGSLocalizedString {
-public:
-    BGSLocalizedString()
-    {
-        BGSLocalizedString_ctor(this);
-    }
-
-    void* pData;              // 0x0
-};
 
 namespace BGSCharacterMorph {
 
@@ -9599,10 +9441,6 @@ public:
     LocalBSTArray() throw() {}
 };
 
-struct BSFixedString
-{
-    const char* data;
-};
 void BSFixedString_ctor(BSFixedString* self) throw();
 
 struct FixedStringDefault : BSFixedString
@@ -10519,26 +10357,8 @@ void BSTScatterTableBase_dtor_TransformMinMax(EntryTable* table)
 
 // @f4 0x14060d360
 namespace ns_ConcreteFormFactory_TESRace_17_dtor {
-class TESForm;
 class TESRace;
 
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -12218,10 +12038,6 @@ void ElementArray::ClearElements(bool dealloc) {
 
 // @f4 0x14060eb20
 namespace ns_BSTArray_Clear_InteractionUtils {
-struct FixedString
-{
-    const char* text;
-};
 
 struct Entry
 {
@@ -12429,9 +12245,6 @@ void BSTScatterTableKernel_ConstructEntry_BONE_MODIFIER_MIN_MAX(ChainTarget* tar
 namespace ns_BSTScatterTableKernel_ConstructEntry_BoneBaseScales {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-struct BSFixedString {
-    void* data;
-};
 
 struct Target {
     BSFixedString str;
@@ -12473,7 +12286,6 @@ inline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer_global;
 }
 
-class TESForm;
 
 // TESRace: a form class (0x6D8 bytes).
 class TESRace {
@@ -12615,7 +12427,6 @@ void KeyedStringArray::DestroyRange(uint32_t index, uint32_t count) { KeyedStrin
 
 // @f4 0x14060f110
 namespace ns_BSTArray_DestructItems_InteractionCombatData {
-class BSFixedString { const void* entry; };
 namespace InteractionUtils {
     struct InteractionCombatData {
         unsigned char interactionData[24];
@@ -12646,15 +12457,9 @@ void BSTArray<InteractionUtils::InteractionCombatData, BSScrapArrayAllocator>::D
 // @f4 0x14060f170
 namespace ns_BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_DestructItems {
 class BSFixedString;
-class BGSLocalizedString;
 extern void BSFixedString_dtor(BSFixedString* morph) throw();
 extern void BSFixedStringCS_dtor(BGSLocalizedString* name) throw();
 
-class BGSLocalizedString {
-    const void* entry;
-public:
-    ~BGSLocalizedString() { BSFixedStringCS_dtor(this); }
-};
 class BSFixedString {
     const void* entry;
 public:
@@ -13035,12 +12840,6 @@ BSTArray_EquipSlotData_BSTArrayHeapAllocator_GetLast_Entry* BSTArray_EquipSlotDa
 
 // @f4 0x14060f630
 namespace ns_BSTScatterTableKernel_GetNewEntry_Slider {
-struct ScatterEntry
-{
-    uintptr_t key;
-    uintptr_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -14043,12 +13842,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint32_t, 8-byte value> (24-byte entry)  // src: modding community
-struct ScatterTableEntry {
-    uint32_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-};
 
 struct BSTScatterTable;
 extern "C" void BSTScatterTableKernel_SetAt_BGSCharacterMorph_Slider_BSTScatterTableHeapAllocator(
@@ -14843,12 +14636,6 @@ void Array::BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_SetAllocSize
 
 // @f4 0x140610b60
 namespace ns_BSTScatterTableKernel_SetAt_BGSCharacterMorph_Slider_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

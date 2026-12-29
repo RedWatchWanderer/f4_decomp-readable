@@ -21,6 +21,17 @@
 #include "shared/CombatBehaviorFunc.h"
 #include "shared/CombatStaticBlackboardMemberArray.h"
 #include "shared/NodeData.h"
+#include "NiPointer.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "Actor.h"
+#include "shared/CombatBehaviorIdle.h"
+#include "shared/OpNot.h"
+#include "shared/CombatBehaviorStaticBlackboardBase.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/CombatStaticBlackboard.h"
+#include "shared/BehaviorFrame.h"
 
 // @f4 0x14118b1d0
 namespace ns_CombatBehaviorContextRangedMovement_Enter {
@@ -44,28 +55,6 @@ protected:
 };
 
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* pObject) {
-        T* pOld = m_pObject;
-        if (pOld != pObject) {
-            if (pObject) {
-                pObject->IncRefCount();
-            }
-            m_pObject = pObject;
-            if (pOld) {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class CombatController;
 
@@ -546,7 +535,6 @@ public:
     float fTargetTime;
 };
 
-class BGSSaveGameBuffer;
 
 // src: reasoned names (the flags this behavior reads); the rest of the layout is unknown
 class CombatState
@@ -824,37 +812,6 @@ public:
     unsigned int m_uiRefCount;
 };
 
-// The reference counted object behind a pointer handle: the low bits of the count are the count,
-// the rest belongs to the handle manager.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    __forceinline void DecRefCount()
-    {
-        if ((static_cast<unsigned int>(
-                 _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount))) &
-             0x3ff) == 0)
-            DeleteThis();
-    }
-
-    // Release this object and take the actor another holder still has: the holder is read again
-    // because the object may have been deleted while it was held.
-    template <class T, class S>
-    __forceinline void DecRefCountThen(T*& arpOut, S& arSource)
-    {
-        if ((static_cast<unsigned int>(
-                 _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount))) &
-             0x3ff) == 0)
-        {
-            DeleteThis();
-            arpOut = arSource.spActor.m_pObject;
-        }
-        else
-        {
-            arpOut = arSource.spActor.m_pObject;
-        }
-    }
-};
 
 // src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
 template <class T>
@@ -963,41 +920,6 @@ public:
     virtual ~IMovementState();
 };
 
-// src: PC_PDB_2019 ActorState  (game/ai/actorstate.h)
-class ActorState : public IMovementState
-{
-public:
-    enum GUN_STATE
-    {
-        GUN_STATE_FIRING = 4
-    };
-
-    bool IsHidingBehindCover() const;        // 0x1408986d0
-
-    unsigned int nMoveMode : 14;
-    unsigned int nFlyState : 3;
-    unsigned int nLifeState : 4;
-    unsigned int nKnockState : 4;
-    unsigned int nMeleeAttackState : 3;
-    unsigned int bTalkingToPlayer : 1;
-    unsigned int bForceRun : 1;
-    unsigned int bForceSneak : 1;
-    unsigned int bHeadTracking : 1;
-
-    unsigned int bReanimating : 1;
-    unsigned int nWeaponState : 3;
-    unsigned int bWantBlocking : 1;
-    unsigned int bFlightBlocked : 1;
-    unsigned int nRecoil : 2;
-    unsigned int bAllowFlying : 1;
-    unsigned int bStaggered : 1;
-    unsigned int bInWrongProcessLevel : 1;
-    unsigned int nStance : 3;
-    unsigned int nGunState : 4;
-    unsigned int nInteractingState : 2;
-    unsigned int bHeadTrackRotation : 1;
-    unsigned int bInSyncAnim : 1;
-};
 
 // The equip index an attack from cover is started with.  Its address is not in the shared symbol
 // map, so it keeps its placeholder name.
@@ -1026,18 +948,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle() { }
-    BSPointerHandle(const BSPointerHandle& arHandle) : H(arHandle) { }
-    BSPointerHandle& operator=(const BSPointerHandle& arHandle)
-    {
-        H::operator=(arHandle);
-        return *this;
-    }
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
@@ -1060,7 +970,6 @@ __declspec(noalias) bool BSPointerHandleManagerInterface_Actor_HandleManager_Get
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
 class CombatBehaviorController;
 class CombatState;
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 
 // src: PC_PDB_2019 CombatObject  (game/ai/combat/combatobject.h)
@@ -1542,7 +1451,6 @@ public:
 };
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...) throw();
 
-class Actor;
 
 class ActorState {
 public:
@@ -1608,14 +1516,12 @@ class CombatBehaviorAcquireOptimalRange;
 class CombatBehaviorMaintainOptimalRange;
 class CombatBehaviorSequence;
 class CombatBehaviorRepeat;
-class CombatBehaviorIdle;
 class CombatBehaviorWaitForCondition;
 class NextChildSelector;
 class RandomChanceChildSelector;
 template <class S> class CombatBehaviorFallbackSelector;
 template <class S> class CombatBehaviorChildSelector;
 template <class A, class B> class CombatBehaviorComposite;
-struct OpNot;
 
 template <class C, class F>
 class CombatBehaviorMemberFunc {
@@ -1995,22 +1901,13 @@ public:
 };
 
 // src: modding community (Buffout 4 PDB)
-class CombatBehaviorContextBase;
 // src: RTTI (class key)
 class CombatBehaviorContextRangedMovement;
 
 // src: modding community (Buffout 4 PDB)
-template <class Context, class Base>
-class CombatBehaviorStaticBlackboardBase;
 
 typedef CombatBehaviorStaticBlackboardBase<CombatBehaviorContextRangedMovement, CombatBehaviorContextBase> ContextBlackboard;
 
-// A singleton made on first use.  src: modding community (Buffout 4 PDB)
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T* QInstance();
-};
 
 // The singleton holding the context's blackboard layout.  src: modding community (Buffout 4 PDB)
 template <>
@@ -2022,15 +1919,6 @@ public:
     static CombatStaticBlackboardMemberArray<ContextBlackboard>* QInstance() { return BSTSingletonImplicit_QInstance_CombatBehaviorContextRangedMovement(); }
 };
 
-// The blackboard part of a context.  src: modding community (Buffout 4 PDB)
-template <class Blackboard>
-class CombatStaticBlackboard {
-public:
-    CombatStaticBlackboard() { CombatStaticBlackboard_ctor_CombatBehaviorContextRangedMovement(); }
-
-    // CombatStaticBlackboard<...RangedMovement...>::CombatStaticBlackboard(void)  // src: modding community (Buffout 4 PDB)
-    CombatStaticBlackboard* CombatStaticBlackboard_ctor_CombatBehaviorContextRangedMovement();
-};
 
 // The context CombatBehaviorContextRangedMovement behaviors run in.  src: RTTI (name); layout src: reasoned (8 bytes)
 class CombatBehaviorContextRangedMovement : public CombatStaticBlackboard<ContextBlackboard> {
@@ -2099,14 +1987,7 @@ public:
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class CombatBehaviorTreeNode;
 
-template <class DerivedT, class BaseT>
-class CombatBehaviorStaticBlackboardBase {};
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 template <class T>
 class CombatStaticBlackboard {
@@ -2115,7 +1996,6 @@ public:
     void LoadGame(BGSLoadGameBuffer* apBuffer);
 };
 
-class BGSSaveGameBuffer;
 class CombatObjectSaveLoadManager;
 class CombatObjectSharedSaveLoadManager;
 
@@ -2258,7 +2138,6 @@ inline uint32_t& FrameOffset(CombatBehaviorStack* stack) {
     return *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(stack) + 0x120);
 }
 
-struct BehaviorFrame;
 void CombatBehaviorIdle_LoadGame(BehaviorFrame* frame, void* context);
 void AITimer_LoadGame(void* state, void* context);
 

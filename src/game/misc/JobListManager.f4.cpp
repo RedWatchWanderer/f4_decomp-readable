@@ -3,6 +3,8 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "shared/BSEventFlag.h"
+#include "shared/BSTIteratorBase.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x140cbc250
 namespace ns_JobListManager_Init {
@@ -225,11 +227,6 @@ void JobListManager_Init()
 namespace ns_JobListManager_ServingThread_RunJobLists {
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(void* hHandle, unsigned long dwMilliseconds, int bAlertable);
 
-// src: PC_PDB_2019 (BSTIteratorBase)
-struct BSTIteratorBase
-{
-    ~BSTIteratorBase() {}
-};
 
 // src: PC_PDB_2019 (BSTArray<T, Allocator>)
 template <class T, class Allocator>
@@ -288,15 +285,7 @@ public:
     uint8_t uiThreadData[0x50];
 };
 
-// src: PC_PDB_2019 (BSTSingletonSDMOpStaticBuffer)
-struct BSTSingletonSDMOpStaticBuffer {};
 
-// src: PC_PDB_2019 (BSTSingletonSDM)
-template <class T, class Op>
-struct BSTSingletonSDM
-{
-    Op Storage;
-};
 
 // src: PC_PDB_2019 0x140cbd190
 namespace JobListManager

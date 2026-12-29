@@ -4,6 +4,7 @@
 #include "BSReadWriteLock.h"
 #include "BSScrapArray.h"
 #include <new>
+#include "shared/HandleManager.h"
 extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[], BSTArrayBase_IAllocatorFunctor_vftable[];
 class PlayerCharacter : public Actor {
 public:
@@ -92,7 +93,6 @@ struct HandleEntry {
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   typedef BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> HandleType;

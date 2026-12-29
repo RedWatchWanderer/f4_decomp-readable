@@ -39,6 +39,13 @@
 #include "shared/ScatterTableEntry.h"
 #include "shared/TESEnchantableForm.h"
 #include "shared/TableEntry.h"
+#include "BSFixedString.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/HashEntry.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "Actor.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/Output.h"
 
 // @f4 0x140ba9f90
 namespace ns_RobotModMenu_lambda_3917b636_operator_call {
@@ -1380,15 +1387,6 @@ enum ForEachResult {
 };
 }
 
-class TESForm {
-public:
-	void* vtbl;
-	void* unk08;
-	unsigned int iFormFlags;
-	unsigned int iFormID;
-	unsigned short sInGameFormFlags;
-	unsigned char cFormType;
-};
 
 namespace BGSMod {
 namespace Attachment {
@@ -2122,11 +2120,6 @@ namespace BuildABot { class ModTreeNode; }
 struct FilterClosure;
 struct ModArena;
 
-// The arena's storage allocator base has a non-trivial constructor.
-struct BSTObjectArenaScrapAllocBase {
-    BSTObjectArenaScrapAllocBase();
-    void* arenaStorage;
-};
 struct BSTObjectArenaScrapAlloc {};
 
 template <class T, class A, unsigned N>
@@ -2693,9 +2686,7 @@ int RobotModMenu_lambda_ffce3b7b_operator_call(__int64 a0, __int64 a1)
 
 // @f4 0x140bb0a60
 namespace ns_RobotModMenu_lambda_8f600430_operator_call {
-class TESForm;
 class TBO_InstanceData;
-class Actor;
 class BGSDamageType;
 
 class BGSObjectInstance {
@@ -2715,10 +2706,6 @@ public:
     void* damageType;
 };
 
-template <class T> class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 namespace InventoryUserUIUtils {
     unsigned int GetDamageTypePosition(BGSDamageType const*);
@@ -5109,7 +5096,6 @@ struct Node {
 };
 
 struct Owner {};
-struct Output {};
 
 Node* ExtraDataList_GetInstanceData(Owner* owner);
 void* ExtraDataList_GetEnchantment(Owner* owner);
@@ -5863,10 +5849,6 @@ class Mod;
 }
 }
 
-// src: modding community
-class BSFixedString {
-    const char* data;
-};
 
 // src: PC_PDB_2019, dynamic array iterator
 template <class T>
@@ -6001,21 +5983,9 @@ namespace BSContainer {
     enum ForEachResult { Stop, Continue };
 }
 
-class BSFixedString {
-    const char* data;
-};
 
 namespace BGSMod { namespace Attachment { class Mod; } }
 
-template <class T>
-class BSTArrayIterator {
-public:
-    BSTArrayIterator(T* p) : current(p) {}
-    bool operator!=(const BSTArrayIterator& other) const { return current != other.current; }
-    BSTArrayIterator& operator++() { ++current; return *this; }
-    T& operator*() const { return *current; }
-    T* current;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -7917,11 +7887,6 @@ struct HashTableHeader {
     uint32_t capacity;   // power of two
 };
 
-struct HashEntry {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
 
 HashEntry* BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_BuildABot_RobotModMenu(HashTableHeader* table, HashEntry* entries, uint32_t hash)
 {
@@ -8054,7 +8019,6 @@ namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSScrapArrayAllocator_Insert {
 // src: PC_PDB_2019 0x1409b90d0
 // src: public symbol name BSTArray<BSTTuple<BSPointerHandle<Actor>,float>, BSScrapArrayAllocator>::Insert
 
-class BSScrapArrayAllocator;
 
 // BSTArrayBase::InsertUninitialized
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* self, const BSTArrayBase::IAllocatorFunctor& allocator, void* items, uint32_t capacity, uint32_t index, uint32_t itemSize);

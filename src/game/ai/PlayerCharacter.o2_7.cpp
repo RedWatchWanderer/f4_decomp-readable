@@ -5,6 +5,9 @@
 #include "TESForm.h"
 #include <xmmintrin.h>
 #include <atomic>
+#include "shared/HandleRefObject.h"
+#include "hkPlanarPrelude.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x140ec6040
 namespace ns_SetMapMarkerHelper {
@@ -364,12 +367,6 @@ int PlayerCharacter_lambda_4ea82291_operator_call(Saver** self, const uint32_t* 
 
 // @f4 0x140ec6690
 namespace ns_PlayerCharacter_lambda_9c36b870_operator_call {
-struct HandleRefObject
-{
-    virtual void Unknown00();
-    virtual void DeleteThis();          // 0x08
-    volatile long refCount;             // 0x08
-};
 
 struct Reference
 {
@@ -461,20 +458,7 @@ uint32_t PlayerCharacter_lambda_f7a89a05_helper_func_cdecl(NegatedResultSource* 
 
 // @f4 0x140ec67e0
 namespace ns_PlayerCharacter_lambda_4d534566_operator_call {
-class hkVector4f
-{
-public:
-    void setAdd(const hkVector4f& a, const hkVector4f& b) { m_quad = _mm_add_ps(a.m_quad, b.m_quad); }
 
-    __m128 m_quad;
-};
-
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 struct hknpBodyId
 {

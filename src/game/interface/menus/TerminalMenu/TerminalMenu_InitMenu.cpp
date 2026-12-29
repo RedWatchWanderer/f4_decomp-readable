@@ -5,13 +5,14 @@
 #include "BSFixedString.h"
 #include "BSPointerHandle.h"
 #include "Scaleform_GFx_Value.h"
+#include "shared/BGSLocalizedString.h"
+#include "shared/BSAudioManager.h"
+#include "shared/BSAudio.h"
+#include "NiPointer.h"
+#include "NiAVObject.h"
 using Scaleform::GFx::Movie;
 using Scaleform::GFx::Value;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
-class BGSLocalizedString {
-public:
-  BSFixedString text;
-};
 class BGSKeyword;
 class TESBoundObject : public TESForm {};
 class TESFurniture : public TESBoundObject {};
@@ -21,14 +22,11 @@ public:
     BGSLocalizedString displayText;
   };
 };
-class BSAudioManager {};
-class BSAudio : public BSAudioManager {};
 namespace Interface3D {
 class Renderer;
 }
 using Interface3D::Renderer;
 template <class T> struct NiRect;
-template <class T> class NiPointer;
 template <> class NiPointer<TESObjectREFR> {
 public:
   TESObjectREFR *m_pObject;
@@ -42,7 +40,6 @@ public:
   virtual ~BSISoundDescriptor();
 };
 class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor {};
-class NiAVObject;
 class PipboyManager;
 class TESContainer;
 class TerminalMenu;

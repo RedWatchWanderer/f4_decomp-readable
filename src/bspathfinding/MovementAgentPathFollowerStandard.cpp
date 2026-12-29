@@ -22,6 +22,18 @@
 #include "shared/LookupKey.h"
 #include "shared/MovementAgent.h"
 #include "BSFixedString.h"
+#include "Setting.h"
+#include "shared/IMovementQueryPathFollowing.h"
+#include "shared/IMovementSetPathFollowing.h"
+#include "shared/IMovementPlayIdleResult.h"
+#include "shared/IMovementHandlerAgent.h"
+#include "shared/IMovementTweenerAgent.h"
+#include "shared/IMovementControllerRegisterInterface.h"
+#include "shared/Point3.h"
+#include "NiPoint3A.h"
+#include "shared/MovementMessage.h"
+#include "IMovementInterface.h"
+#include "NiAVObject.h"
 
 // @f4 0x142503a80
 namespace ns_IMovementSelectIdle_dtor {
@@ -528,40 +540,12 @@ private:
     unsigned char state[0x10];
 };
 
-class __declspec(novtable) IMovementPlannerAgent {
-public:
-    virtual void Plan() = 0;
-};
 
-class __declspec(novtable) IMovementPathManagerAgent {
-public:
-    virtual void UpdatePath() = 0;
-};
 
-class __declspec(novtable) IMovementQueryPathFollowing {
-public:
-    virtual void QueryFollowing() = 0;
-};
 
-class __declspec(novtable) IMovementSetPathFollowing {
-public:
-    virtual void SetFollowing() = 0;
-};
 
-class __declspec(novtable) IMovementPlayIdleResult {
-public:
-    virtual void FinishIdle() = 0;
-};
 
-class __declspec(novtable) IMovementHandlerAgent {
-public:
-    virtual void Handle() = 0;
-};
 
-class __declspec(novtable) IMovementTweenerAgent {
-public:
-    virtual void Tween() = 0;
-};
 
 class __declspec(novtable) PathFollowerBase_MovementAgent_ctor
     : public MovementAgent, public IMovementPlannerAgent, public IMovementPathManagerAgent,
@@ -1044,7 +1028,6 @@ struct IMovementState {
     virtual void unresolved_vfunc_2();
     virtual void GetPosition(NiPoint3A&) const;
 };
-class IMovementControllerRegisterInterface;
 struct PathFollowerStateUpdateData {
     NiPoint3A CurrentLocation;
     NiPoint3A CurrentRotation;
@@ -1950,10 +1933,6 @@ struct BSAutoWriteLock
     BSReadWriteLock* lock;
 };
 
-struct Point3
-{
-    float x, y, z;
-};
 
 struct PathCurve
 {
@@ -2140,11 +2119,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class NiPoint3A
-{
-public:
-    float x, y, z, w;
-};
 
 class BSPathingRequest
 {
@@ -2267,7 +2241,6 @@ bool MovementAgentPathFollowerStandard_GetDistanceToParameter(PathFollowerStanda
 
 // @f4 0x142506a20
 namespace ns_MovementAgentPathFollowerStandard_GetNextAction {
-class MovementMessage;
 struct BSTSmartPointerIntrusiveRefCount {};
 
 template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount>
@@ -2317,13 +2290,6 @@ public:
     }
 };
 
-class MovementAgent
-{
-public:
-    virtual ~MovementAgent();
-    uint64_t unk08;
-    uint64_t unk10;
-};
 
 class IMovementQueryPathFollowing
 {
@@ -2932,13 +2898,6 @@ struct MovementAgentUpdateContext
     MovementPathUpdater Updater;            // +0x18
 };
 
-class MovementAgent
-{
-public:
-    virtual ~MovementAgent();
-    virtual void fn08();
-    virtual void UpdateSmallDelta(MovementHandlerAgentUpdateDataSmallDelta& arUpdateData);
-};
 
 class MovementAgentPathFollowerStandard : public MovementAgent
 {
@@ -3684,12 +3643,6 @@ struct PathFollowerActionExecuteData
     float fNextParameter;           // 0x00
 };
 
-// src: PDB 1.10.155
-class IMovementInterface
-{
-public:
-    virtual ~IMovementInterface() = 0;                                          // 00
-};
 
 // src: PDB 1.10.155
 class IMovementState : public IMovementInterface
@@ -3878,7 +3831,6 @@ bool MovementAgentPathFollowerStandard_IsUsingDetailedPath(const MovementAgentPa
 
 // @f4 0x14250ab50
 namespace ns_MovementAgentPathFollowerStandard_GetCurrentGoalFaceTarget {
-class NiAVObject;
 
 // Face target of a pathing goal.
 struct BSPathingFaceTarget {
@@ -4385,10 +4337,8 @@ extern "C" bool BSPathingStreamWrite_Write_NiPoint3A(BSPathingStreamWrite_Write_
 
 // @f4 0x14250b190
 namespace ns_AutoRegisterCreator_ctor_MovementAgentPathFollowerStandard {
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class MovementAgent;
 class MovementAgentPathFollowerStandard;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
@@ -4911,13 +4861,11 @@ RefPtr* BSTSmartPointer_operator_assign_MovementAgentPathFollowerStandard(RefPtr
 // @f4 0x14250b950
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementAgentPathFollowerStandard {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementAgent;
 
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -4944,13 +4892,11 @@ void* IBSTCreator<MovementAgent>::AutoRegisterCreator_scalar_deleting_dtor_Movem
 
 // @f4 0x14250b9a0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementAgentPathFollowerStandard {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-class MovementAgent;
 
 template<class Object>
 class IBSTCreator
@@ -4977,13 +4923,11 @@ IBSTCreator<MovementAgent>* IBSTCreator<MovementAgent>::AutoRegisterFactory_scal
 // @f4 0x14250b9f0
 namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementAgentPathFollowerStandard {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementAgent;
 
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -5010,7 +4954,6 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 
 // @f4 0x14250ba40
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementAgentPathFollowerStandard {
-class MovementAgent;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -5237,7 +5180,6 @@ void* IMovementPlannerAgent_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x14250bd00
 namespace ns_IMovementQueryPathFollowing_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -5270,7 +5212,6 @@ void* IMovementQueryPathFollowing::IMovementQueryPathFollowing_scalar_deleting_d
 // @f4 0x14250bd60
 namespace ns_IMovementSetPathFollowing_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -5328,7 +5269,6 @@ void* IMovementQueryPathFollowing_INodeVisitor_scalar_deleting_dtor(void** self,
 
 // @f4 0x14250be10
 namespace ns_IPathFollowerAction_scalar_deleting_dtor {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -5462,14 +5402,6 @@ uint32_t BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_Add(ScrapPointer
 
 // @f4 0x14250bfa0
 namespace ns_BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_AddUninitialized {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -5849,15 +5781,7 @@ void init_MaxAngleToConsiderFacingPathWhileMovingSC()
 
 // @f4 0x142b3af60
 namespace ns_init_bShouldTryPathEndIdlesS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -5881,15 +5805,7 @@ void InitINISetting_bShouldTryPathEndIdles_Pathfinding()
 
 // @f4 0x142b3afc0
 namespace ns_init_bShouldTurnBackToPathDuringFollowS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -5979,16 +5895,7 @@ void atexit_autoRegisterMovementAgentPathFollowerStandard()
 
 // @f4 0x142c02850
 namespace ns_atexit_bShouldTryPathEndIdlesS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bShouldTryPathEndIdlesS;
@@ -6008,16 +5915,7 @@ void DestroyINISetting_bShouldTryPathEndIdles_Pathfinding()
 
 // @f4 0x142c02890
 namespace ns_atexit_bShouldTurnBackToPathDuringFollowS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* bShouldTurnBackToPathDuringFollowS;
@@ -6037,16 +5935,7 @@ void DestroyINISetting_bShouldTurnBackToPathDuringFollow_Pathfinding()
 
 // @f4 0x142c028d0
 namespace ns_atexit_fAvoidanceDistanceRadiusMultS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fAvoidanceDistanceRadiusMultS;
@@ -6066,16 +5955,7 @@ void DestroyINISetting_fAvoidanceDistanceRadiusMult_Pathfinding()
 
 // @f4 0x142c02950
 namespace ns_atexit_fPathEndIdlePickLocationDistanceMultS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fPathEndIdlePickLocationDistanceMultS;

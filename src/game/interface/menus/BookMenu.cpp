@@ -18,6 +18,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x141257680
 namespace ns_BookMenu_lambda_3917b636_operator_call {
@@ -153,14 +154,6 @@ struct NiPointer {
     }
 };
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        if (((_InterlockedExchangeAdd(&refCount, -1) - 1) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
@@ -902,17 +895,6 @@ namespace ns_BookMenu_GetIMGTagFilename {
 // src: PC_PDB_2019 0x141259120 (function name)
 // src: PDB 1.10.155 (class, class template, member, method and parameter names and the layout of the stand-in types)
 
-// src: PDB 1.10.155 (class template and members)
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-
-protected:
-    BSTSingletonImplicit();
-    ~BSTSingletonImplicit();
-};
 
 namespace BSResource
 {

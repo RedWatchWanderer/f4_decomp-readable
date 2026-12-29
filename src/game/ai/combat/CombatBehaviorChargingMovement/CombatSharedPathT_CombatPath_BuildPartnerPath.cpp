@@ -13,6 +13,11 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include <new>
+#include "shared/CombatPathController.h"
+#include "shared/MovementMessage.h"
+#include "shared/HandleManager.h"
+#include "shared/BSPathingSearchParameters.h"
+#include "shared/BSPathingActorAttributes.h"
 
 // A handle to an Actor: the untyped pointer handle the engine stores.
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -22,15 +27,12 @@ template <class T> struct CombatFlagsT
     T Flags;
 };
 
-class CombatPathController;
-class MovementMessage;
 class BSVirtualPathingNode;
 class AcquirePartnerLock;
 
 template <class T> class CombatSharedPathT;
 
 // BSPointerHandleManagerInterface<Actor,HandleManager>::GetSmartPointer
-class HandleManager;
 
 // One slot of the handle table: the handle bits (age, in-use flag) and the object.
 struct BSHandleEntry
@@ -113,23 +115,7 @@ struct BSPathingRestrictions
     BSPathingSearchAreaRestrictions AreaRestrictions;
 };
 
-struct BSPathingSearchParameters
-{
-    float fPreferredCostFactor;
-    float fTangentSmoothingFactor;
-    unsigned short uiRetryCount;
-    unsigned short uiFlags;
-};
 
-struct BSPathingActorAttributes
-{
-    float fRadius;
-    float fHeight;
-    float fFloatHeight;
-    void* spLockData;
-    unsigned int uiData;
-    unsigned char ucTraversalFlags;
-};
 
 struct BSPathingRequest
 {

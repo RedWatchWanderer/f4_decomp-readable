@@ -18,6 +18,18 @@
 #include "Setting.h"
 #include "shared/BSTSmallArrayHeapAllocatorCore.h"
 #include "shared/HUDModes.h"
+#include "shared/RolloverSuppressedEvent.h"
+#include "shared/BlockPipboyOpeningEvent.h"
+#include "TESObjectREFR.h"
+#include "BSTEventSource.h"
+#include "shared/BSInputEventUser.h"
+#include "shared/InputEvent.h"
+#include "BSHandleRefObject.h"
+#include "shared/BGSObjectInstance.h"
+#include "BSTEventSink.h"
+#include "shared/HandleManager.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/DynamicMemoryManagementPol.h"
 
 // @f4 0x140a90fb0
 namespace ns_HUDQuickContainerDataModel_ProcessInputEventQueue {
@@ -73,8 +85,6 @@ public:
 };
 
 class QuickContainerStateEvent;
-class RolloverSuppressedEvent;
-class BlockPipboyOpeningEvent;
 
 class HUDQuickContainerDataModel : public BSInputEventUser {
 public:
@@ -111,7 +121,6 @@ void HUDQuickContainerDataModel::ProcessInputEventQueue(const InputEvent* apQueu
 
 // @f4 0x140a91630
 namespace ns_HUDQuickContainerDataModel_ProcessEvent_OpenContainerMenuEventData {
-class TESObjectREFR;
 
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle {
@@ -137,7 +146,6 @@ struct OpenContainerMenuEventData {
 };
 
 enum BSEventNotifyControl { kContinue };
-template <class Event> class BSTEventSource;
 
 template <class Event>
 class BSTEventSink {
@@ -146,13 +154,6 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const Event&, BSTEventSource<Event>*) = 0;
 };
 
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser();
-
-private:
-    bool inputEventHandlingEnabled;
-};
 
 struct MenuOpenCloseEvent;
 struct HUDModeEvent;
@@ -469,7 +470,6 @@ public:
     }
 };
 
-class BSInputEventUser { public: virtual ~BSInputEventUser(); bool uiUnknown08; /* meaning unknown */ };
 class MenuOpenCloseEvent;
 struct HUDModeEvent;
 struct OpenContainerMenuEventData;
@@ -605,22 +605,9 @@ public:
     BSSpinLock DataLock;                    // +0x0c
 };
 
-class InputEvent {
-public:
-    uint8_t unk00[0x18];
-    InputEvent* next;   // +0x18
-};
 
-class BSInputEventUser {
-public:
-    void HandleInputEvent(const InputEvent* a_event);
-
-    uint8_t unk00[0x10];
-};
 
 class QuickContainerStateEvent;
-class RolloverSuppressedEvent;
-class BlockPipboyOpeningEvent;
 
 class HUDQuickContainerDataModel : public BSInputEventUser {
 public:
@@ -693,22 +680,9 @@ public:
     BSSpinLock DataLock;                    // +0x0c
 };
 
-class InputEvent {
-public:
-    uint8_t unk00[0x18];
-    InputEvent* next;   // +0x18
-};
 
-class BSInputEventUser {
-public:
-    void HandleInputEvent(const InputEvent* a_event);
-
-    uint8_t unk00[0x10];
-};
 
 class QuickContainerStateEvent;
-class RolloverSuppressedEvent;
-class BlockPipboyOpeningEvent;
 
 class HUDQuickContainerDataModel : public BSInputEventUser {
 public:
@@ -744,21 +718,6 @@ void HUDQuickContainerDataModel::BeforeOpeningAnotherMenu()
 
 // @f4 0x140a926b0
 namespace ns_HUDQuickContainerDataModel_ResetQuickContainerModelData {
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        if (((_InterlockedExchangeAdd(&handleAndRefCount, -1) - 1) & kRefCountMask) == 0) {
-            DeleteThis();
-        }
-    }
-
-private:
-    enum { kRefCountMask = 0x3ff };
-    volatile long handleAndRefCount;
-};
 
 class TESObjectREFR {
 public:
@@ -905,8 +864,6 @@ public:
 };
 class PlayerCharacter;
 class Actor;
-class BGSObjectInstance;
-struct NiPoint3;
 template <unsigned I, unsigned A>
 class BSUntypedPointerHandle {
 public:
@@ -938,15 +895,6 @@ public:
 };
 class TESObject : public TESForm {};
 class TESBoundObject : public TESObject {};
-struct BSHandleRefObject {
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis() throw();
-  long refCount;
-  void DecRefCount() throw() {
-    if (!(_InterlockedDecrement(&refCount) & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESObjectREFR : public TESForm {
 public:
   BSHandleRefObject handleRefObject;
@@ -1294,7 +1242,6 @@ public:
 template <class T, class Untyped = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Untyped {
 };
-class TESObjectREFR;
 
 // The state of the HUD's quick container view.  src: PC_PDB_2019 (struct name); layout src: reasoned (the container
 // at +38, 0x68 bytes)
@@ -1378,23 +1325,6 @@ public:
     Handle kHandle;
 };
 
-// NiRefObject's reference count with the handle index above its low ten bits: the object is deleted when they reach zero.
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer
@@ -1858,23 +1788,7 @@ public:
     T* pPtr;
 };
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*> pSinksA;
-    BSTArray<BSTEventSink<Event>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 
 class NiRefObject
 {
@@ -1885,17 +1799,6 @@ public:
     long m_uiRefCount;   // +0x08
 };
 
-// The low 10 bits of the count are references, the rest are handle data.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 template <class T>
 class NiPointer
@@ -1989,7 +1892,6 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle
 {
 };
-class HandleManager;
 struct HandleEntry
 {
     uint32_t uiBits;             // +0x00 age bits and the in-use bit, as in a handle
@@ -2038,12 +1940,6 @@ public:
 };
 
 
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
 class BGSInventoryList : public BSTEventSource<BGSInventoryListEvent::Event>
 {
@@ -2406,12 +2302,6 @@ namespace BSTGlobalEvent {
 }
 struct OpenContainerMenuEventData;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -2560,12 +2450,6 @@ namespace BSTGlobalEvent {
 class IsPipboyActiveEvent;
 template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -2789,12 +2673,6 @@ namespace BSTGlobalEvent {
 }
 class IsPipboyActiveEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -2865,12 +2743,6 @@ namespace BSTGlobalEvent {
 }
 class QuickContainerStateRequiresUpdate;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -3067,7 +2939,6 @@ public:
     T* pPtr;
 };
 
-class DynamicMemoryManagementPol;
 
 // src: PDB 1.10.155 (class template, members, constructors, destructor, QString and assignment;
 // Set is bound in the shared symbol map at 0x140044040)
@@ -3628,11 +3499,6 @@ enum CopyEventDataAction {
     kCopyEventData_ClearEvent = 2
 };
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 template <class Event>
 class BSTValueEventSink : public BSTEventSink<Event> {
@@ -3809,7 +3675,6 @@ uint32_t QuickContainerSource::ProcessEvent(Sink** ppSink) {
 
 // @f4 0x140aa5f10
 namespace ns_BSTValueEventSource_QuickContainerStateEvent_SetValue {
-class BSFixedString { public: ~BSFixedString(); const char* data; };
 class BSFixedStringCS { public: ~BSFixedStringCS(); const char* data; };
 
 struct SmallArr {

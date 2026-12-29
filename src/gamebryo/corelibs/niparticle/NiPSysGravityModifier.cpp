@@ -12,6 +12,8 @@
 #include <atomic>
 #include <new>
 #include "shared/VirtualObject.h"
+#include "shared/NiBinaryStream.h"
+#include "shared/FixedString.h"
 
 // @f4 0x141c5eeb0
 namespace ns_NiPSysGravityModifier_CreateClone {
@@ -230,25 +232,7 @@ class bhkNPCollisionObject;
 class NiCloningProcess;
 class NiStream;
 
-// Gamebryo's binary stream (layout after CommonLibF4 NiBinaryStream.h).
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual size_t DoWrite(const void* buffer, size_t bytes);   // src: CommonLibF4 NiBinaryStream.h, slot 06
 
-    // Writes the bytes and advances the stream's position by what was written.
-    void Write(const void* buffer, size_t bytes) { absoluteCurrentPos += DoWrite(buffer, bytes); }
-
-    size_t absoluteCurrentPos;   // src: CommonLibF4 NiBinaryStream.h
-};
-
-class BSFixedString;
 
 // Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
@@ -378,9 +362,6 @@ void NiPSysGravityModifier_SaveBinary(int64_t argument1,int64_t *argument2)
 
 // @f4 0x141c5f3e0
 namespace ns_NiPSysGravityModifier_ctor_char {
-struct FixedString {
-    const char* text;
-};
 struct SceneObject;
 struct Point3 {
     float x;
@@ -519,7 +500,6 @@ namespace ns_NiPSysGravityModifier_ctor {
 // src: PC_PDB_2019 0x141c602e0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-class NiAVObject;
 
 class NiPSysModifier
 {

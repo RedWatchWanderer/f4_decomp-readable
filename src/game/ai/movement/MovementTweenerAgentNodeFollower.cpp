@@ -8,6 +8,12 @@
 #include <stdint.h>
 #include "shared/ManagedObject.h"
 #include "shared/TwoPointers.h"
+#include "BSFixedString.h"
+#include "shared/MovementAgent.h"
+#include "shared/BSTDerivedCreator.h"
+#include "Actor.h"
+#include "BSPointerHandle.h"
+#include "shared/IBSTCreator.h"
 
 // @f4 0x140f3edd0
 namespace ns_MovementTweenerAgentNodeFollower_lambda_3763db3e_ctor {
@@ -465,10 +471,8 @@ bool MovementTweenerAgentNodeFollower_lambda_72dab89c_helper_func_cdecl(ManagedO
 
 // @f4 0x140f3f5c0
 namespace ns_AutoRegisterCreator_ctor_MovementTweenerAgentNodeFollower {
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class MovementAgent;
 class MovementTweenerAgentNodeFollower;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
@@ -589,13 +593,9 @@ AutoRegisterFactory<BSTDerivedCreator<MovementTweenerAgentNodeFollower, Movement
 
 // @f4 0x140f3f660
 namespace ns_AutoRegisterMovementAgentCreator_MovementTweenerAgentNodeFollower_ctor {
-class MovementAgent;
 class MovementTweenerAgentNodeFollower;
-class BSFixedString;
 
 // src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator;
 
 // The key-to-creator map; its layout is not known yet.
 struct CreatorMap
@@ -991,13 +991,11 @@ BSReadWriteLock BSReadWriteLock_ctor() throw();
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 class IMovementControllerRegisterInterface;
 class NiAVObject;
-class Actor;
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
     unsigned value;
 public:
     BSUntypedPointerHandle() : value(BSUntypedPointerHandle_21_5_hNull) {}
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 template <class T> class NiPointer {
     T* ptr;
 public:
@@ -1014,11 +1012,6 @@ public:
     MovementTweenerAgentNodeFollower() : pRegisterInterface(0), MyID(0), Lock(BSReadWriteLock_ctor()) {}
 };
 
-template <class Base> class IBSTCreator {
-public:
-    virtual ~IBSTCreator();
-    virtual Base* Create() const = 0;
-};
 template <class Derived, class Base> class BSTDerivedCreator : public IBSTCreator<Base> {
 public:
     virtual Base* Create() const;
@@ -1044,14 +1037,8 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 
 class MovementTweenerAgentNodeFollower;
 
-template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 
-// src: RTTI (.?AVMovementAgent@@)
-class MovementAgent : public BSIntrusiveRefCounted {
-public:
-    virtual ~MovementAgent() {}
-};
 
 // src: RTTI (slot 2 of BSTDerivedCreator<MovementTweenerAgentNodeFollower, MovementAgent>'s vtable, shared by the factory classes built on it). Destroys an object
 // this creator made: deletes it through its virtual destructor.

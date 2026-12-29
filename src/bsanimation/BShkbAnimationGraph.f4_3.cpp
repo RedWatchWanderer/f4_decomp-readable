@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include <new>
 #include "shared/hkStringMapOperations.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x14161ede0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -377,13 +378,6 @@ class BSTSmallArray : public BSTArray<ElementType, BSTSmallArrayHeapAllocator<si
 {
 };
 
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    void* unknown000;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {

@@ -9,6 +9,11 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "havok_base.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpQueryFilterData.h"
+#include "shared/hknpCollisionQueryContext.h"
+#include "shared/hknpShapeKeyPath.h"
+#include "shared/hkDiagonalizedMassProperties.h"
 
 // @f4 0x14164caf0
 namespace ns_hkMath_quadSin_hknpConvexShape {
@@ -308,10 +313,8 @@ namespace ns_hknpConvexShape_BuildConfig_ctor {
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
-template<class T0> class hkRelArray;
 class hkRefCountedProperties;
 class hkcdVertex;
-struct hknpCollisionDispatchType;
 class hknpConvexShape;
 class hknpShape;
 template<> class hkRelArray<hkcdVertex>
@@ -323,10 +326,6 @@ public:
 class hkcdVertex : public hkVector4f
 {
 public:
-};
-struct hknpCollisionDispatchType
-{
-	enum Enum {};
 };
 class hknpShape : public hkReferencedObject
 {
@@ -424,11 +423,6 @@ hknpConvexShape* hknpConvexShape_createFromHalfExtents(const hkVector4f& halfExt
 
 // @f4 0x14164e760
 namespace ns_hknpConvexShape_ctor {
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_finishing;
-};
 
 class hknpShape
 {
@@ -527,11 +521,6 @@ namespace ns_hknpConvexShape_calcSize {
 // Havok convex-shape types. The shared headers do not declare them.
 // src: PC_PDB_2019 0x14164eb10
 
-class hkcdVertex
-{
-public:
-    float m_position[4]; // 0x00
-};
 
 template <typename T>
 class hkRelArray
@@ -545,14 +534,6 @@ public:
     T* m_data;              // 0x08
 };
 
-class hknpShape
-{
-public:
-    virtual ~hknpShape();
-
-private:
-    void* m_shapeData[5]; // 0x08
-};
 
 class hknpConvexShape : public hknpShape
 {
@@ -587,9 +568,6 @@ int hknpConvexShape::getNumberOfSupportVertices() const
 
 // @f4 0x14164eb40
 namespace ns_hknpConvexShape_getSupportVertices {
-class hkcdVertex
-{
-};
 
 class hkRelArray
 {
@@ -627,23 +605,7 @@ hkcdVertex const* hknpConvexShape::getSupportVertices(hkcdVertex* vertexBuffer, 
 
 // @f4 0x14164eb60
 namespace ns_hknpConvexShape_getFaceVertices {
-// src: PC_PDB_2019 0x14164eb60
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-    void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
-};
-class hkcdVertex : public hkVector4f {};
 
-template <class T> class hkRelArray
-{
-public:
-    unsigned short m_size;
-    unsigned short m_offset;
-    const T* begin() const { return (const T*)((const char*)this + m_offset); }
-    const T& operator[](int i) const { return begin()[i]; }
-};
 
 class hknpShape
 {
@@ -690,10 +652,6 @@ uint64_t hknpConvexShape_getShapeKeys(uint64_t argument1,uint32_t *argument2,uin
 
 // @f4 0x14164f980
 namespace ns_hknpConvexShape_getLeafShapes {
-class hknpShape {
-public:
-    virtual ~hknpShape();
-};
 
 struct hknpShapeCollector {
     uint8_t pad00[0x50];
@@ -721,13 +679,6 @@ namespace ns_hknpConvexShape_queryAabbImpl_hkArray {
 struct hknpCollisionQuery { unsigned char pad[0x20]; };
 struct hknpAabbQuery : hknpCollisionQuery { hkAabb m_aabb; };
 struct hknpShapeQueryInfo { unsigned char pad[0x18]; unsigned int m_key; };
-struct hknpQueryFilterData {
-    hkUint16 m_materialId;
-    unsigned char pad02[2];
-    hkUint32 m_collisionFilterInfo;
-    hkUint64 m_userData;
-};
-struct hknpCollisionQueryContext { void* m_dispatcher; };
 
 struct FilterInput {
     hkUint16 m_materialId;
@@ -830,33 +781,9 @@ namespace ns_hknpConvexShape_queryAabbImpl_hknpCollisionQueryCollector {
 // Havok Physics (hknp) types used by hknpConvexShape::queryAabbImpl. Only the members this function touches are named;
 // the rest are per-offset placeholders.
 
-struct hknpBodyId
-{
-    __forceinline hknpBodyId() {}
-    __forceinline explicit hknpBodyId(hkUint32 v) : m_serialAndIndex(v) {}
-    static __forceinline hknpBodyId invalid() { return hknpBodyId(0x7fffffff); }
-    hkUint32 m_serialAndIndex;
-};
 
-class hknpBody
-{
-public:
-    hkTransformf m_transform;   // 00
-    hkVector4f m_unknown40;     // 40
-    hkVector4f m_unknown50;     // 50
-    hknpBodyId m_id;            // 60
-};
 
-struct hknpMaterialId
-{
-    unsigned short m_value;
-};
 
-struct hknpShapeKeyPath
-{
-    hkUint32 m_key;
-    int m_size;
-};
 
 struct hknpQueryFilterData
 {
@@ -865,7 +792,6 @@ struct hknpQueryFilterData
     hkPadSpu<hkUint64> m_userData;           // 08
 };
 
-class hknpShape;
 class hknpShapeKeyMask;
 
 struct hknpShapeQueryInfo
@@ -949,24 +875,7 @@ public:
     virtual void addHit(const hknpCollisionResult& hit);
 };
 
-struct hknpCollisionQueryContext;
 
-class hknpShape
-{
-public:
-    virtual ~hknpShape();
-    virtual void unknown08();
-    virtual void unknown10();
-    virtual void unknown18();
-    virtual void unknown20();
-    virtual void unknown28();
-    virtual void calcAabb(const hkTransformf& transform, hkAabb& aabbOut) const;
-    void* m_unknown08;
-    void* m_unknown10;
-    void* m_unknown18;
-    void* m_unknown20;
-    void* m_unknown28;
-};
 
 struct hknpQueryAabbNmpUtil
 {
@@ -1063,17 +972,7 @@ void hknpConvexShape::queryAabbImpl(hknpCollisionQueryContext* queryContext, con
 
 // @f4 0x1416511d0
 namespace ns_hknpConvexShape_buildMassProperties {
-struct hkResult { hkResult() {} int m_enum; };
-class hkVector4f { public: float v[4]; };
-struct hkDiagonalizedMassProperties;
 
-template <class T>
-struct hkRelArray
-{
-	const T* begin() const { return reinterpret_cast<const T*>(reinterpret_cast<const char*>(this) + m_offset); }
-	uint16_t m_size;    // 00
-	uint16_t m_offset;  // 02
-};
 
 class hknpShape
 {
@@ -1262,14 +1161,6 @@ namespace
 namespace ns_getSupportingFaceId {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-// src: havokstuff\2014SDK\hk2014_1_0_r1\Source\Geometry\Internal\Types\hkcdVertex.h (hkcdVertex)
-class hkcdVertex : public hkVector4f
-{
-	public:
-		__forceinline const hkcdVertex& operator=( const hkcdVertex& p ) { assign(p); return *this; }
-		__forceinline void assign( hkVector4fParameter p ) { m_quad = p.m_quad; }
-		__forceinline int getId() const { return getInt16W(); }
-};
 
 namespace {
 // src: PC_PDB_2019 0x1416515b0

@@ -31,6 +31,16 @@
 #include "shared/ManagedObject.h"
 #include "shared/Member10_Object.h"
 #include "shared/Registrant.h"
+#include "Actor.h"
+#include "BSTArray_inst.h"
+#include "NiPointer.h"
+#include "shared/ScatterEntry.h"
+#include "shared/NiRefObj.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/HandleManager.h"
+#include "shared/BGSSaveLoadBuffer.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "shared/Point3.h"
 
 // @f4 0x1410a6260
 namespace ns_CombatThreatMap_lambda_3917b636_operator_call {
@@ -203,7 +213,6 @@ public:
     T* m_pObject;
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -220,10 +229,6 @@ public:
     T iFlags;
 };
 
-class BGSSaveLoadBuffer {
-public:
-    unsigned char* pBuffer;
-};
 
 class BGSSaveGameBuffer {
 public:
@@ -1078,7 +1083,6 @@ public:
     unsigned int uiFlags;
 };
 
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 
 class CombatThreat {
@@ -1285,7 +1289,6 @@ void CombatThreatMap::AddThreat(TESObjectREFR *apRef, BGSExplosion *apExplosion,
 
 // @f4 0x1410a83e0
 namespace ns_CombatThreatMap_AddThreat_TESObjectREFR_float {
-class TESObjectREFR;
 
 // src: PDB 1.10.155
 class CombatThreatData
@@ -1612,32 +1615,6 @@ inline bool BSTScatterTableBase<Traits>::GetValueImpl(const key_type& kKey, V& r
     return false;
 }
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& ptr)
-    {
-        if (m_pObject != ptr.m_pObject)
-        {
-            if (m_pObject)
-                m_pObject->DecRefCount();
-            m_pObject = ptr.m_pObject;
-            if (m_pObject)
-                m_pObject->IncRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class CombatObjectBase : public NiRefObject
 {
@@ -1690,10 +1667,6 @@ public:
     uint32_t uiHandle;   // name is a guess
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 class TESObjectREFR
 {
@@ -1732,18 +1705,6 @@ class CombatThreat : public CombatObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 class ScrapHeap;
 class BSScrapArrayAllocator
@@ -1870,20 +1831,6 @@ class CombatThreat : public NiRefObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-        {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    T* m_pObject;
-};
 
 template <class T>
 class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase
@@ -2004,7 +1951,6 @@ float CombatThreatMap::FindThreats(
 
 // @f4 0x1410a8c00
 namespace ns_CombatThreatMap_FindThreats_BSPointerHandle {
-class Actor;
 
 template <uint32_t IDBits, uint32_t AgeBits>
 class BSUntypedPointerHandle {
@@ -2015,12 +1961,6 @@ public:
     uint32_t uiHandle;
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
-};
 
 namespace CombatMathUtilities {
     class Shape {
@@ -2426,7 +2366,6 @@ public:
     BSPointerHandle(const BSPointerHandle& other) { uiHandle = other.uiHandle; }
 };
 
-class Actor;
 
 class CombatThreat {
 public:
@@ -2527,10 +2466,6 @@ float CombatThreatMap::CalculateThreatScore(BSPointerHandle<Actor, BSUntypedPoin
 
 // @f4 0x1410a90d0
 namespace ns_CombatThreatMap_CheckLocationForThreats {
-struct Point3 {
-  float x, y, z;
-  Point3(const Point3 &p) : x(p.x), y(p.y), z(p.z) {}
-};
 extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
 struct ShapeHeader {
   unsigned short flags;
@@ -2752,7 +2687,6 @@ class CombatThreat : public CombatObject
 };
 
 class CombatObjectSaveLoadManager;
-class BGSSaveGameBuffer;
 
 // src: symbol map (CombatObjectT<T, Manager, BGSSaveGameBuffer, BGSLoadGameBuffer>)
 template <class T, class Manager, class SaveBuffer, class LoadBuffer>
@@ -3120,19 +3054,10 @@ public:
     unsigned int iBits;   // 0x0
 };
 
-// src: PC_PDB_2019 (BSPointerHandle: a typed handle)
-template <class T, class Untyped>
-class BSPointerHandle : public Untyped
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) : Untyped(arOther) {}
-};
 
 class Actor;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
-class NiPoint3;
 
 // src: PC_PDB_2019 (Actor: its position at 0xd0)
 class Actor
@@ -3202,7 +3127,6 @@ public:
     T* pObject;
 };
 
-class BSScrapArrayAllocator;
 
 // src: PC_PDB_2019 (BSTArray over the scrap allocator: data at 8, size at 0x18)
 template <class T, class Allocator>
@@ -3324,16 +3248,7 @@ public:
     unsigned int iBits;   // 0x0
 };
 
-// src: PC_PDB_2019 (BSPointerHandle: a typed handle)
-template <class T, class Untyped>
-class BSPointerHandle : public Untyped
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) : Untyped(arOther) {}
-};
 
-class Actor;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 template <class T, class U>
@@ -3382,7 +3297,6 @@ public:
     T* pObject;
 };
 
-class BSScrapArrayAllocator;
 
 // src: PC_PDB_2019 (BSTArray over the scrap allocator: data at 8, size at 0x18)
 template <class T, class Allocator>
@@ -3524,7 +3438,6 @@ public:
 template<class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {};
 
-class Actor;
 
 class AITimeStamp
 {
@@ -3624,16 +3537,7 @@ public:
     unsigned int iBits;   // 0x0
 };
 
-// src: PC_PDB_2019 (BSPointerHandle: a typed handle)
-template <class T, class Untyped>
-class BSPointerHandle : public Untyped
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) : Untyped(arOther) {}
-};
 
-class Actor;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 template <class T, class U>
@@ -4623,28 +4527,7 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
 
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
-
-// A pointer that holds a reference on its object.  src: RTTI (NiPointer); layout src: reasoned
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return ptr; }
-
-    T* ptr;
-};
 
 // The buffer a save game is written to.  src: modding community (Buffout 4 PDB, name)
 class BGSSaveGameBuffer {
@@ -5312,11 +5195,6 @@ void CombatObjectT_Load_CombatThreat(void* apThis, RefCounted** apOut)
 
 // @f4 0x1410ab570
 namespace ns_BSTScatterTableKernel_SetAt_NiPointer_CombatThreat_NoOpPreviousValueFunctor {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    volatile long refCount;
-};
 
 struct NiPtr {
     NiRefObj* ptr;
@@ -5639,10 +5517,6 @@ struct FactoryManager
     FactoryScatterTable factories;
 };
 
-// Insert policy that keeps the value an overwritten bucket held.  src: PDB 1.10.155
-struct NoOpPreviousValueFunctor
-{
-};
 
 bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryScatterTable* table, FactoryScatterEntry* entries, unsigned int crc,
                    const unsigned int* key, const void* const* value,
@@ -8520,12 +8394,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint32_t, uint64_t> entry; value type unverified  // src: modding community
-struct ScatterEntry {
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 // src: modding community
 struct BSTScatterTable;
@@ -8762,12 +8630,6 @@ void BSTScatterTableBase_RemoveAtImpl_uint_NiPointer_CombatThreat(Table* table, 
 
 // @f4 0x1410adde0
 namespace ns_BSTScatterTableKernel_SetAt_NiPointer_CombatThreat_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

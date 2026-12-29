@@ -7,6 +7,9 @@
 #include "BSTArray.h"
 #include "shared/ManagedObject.h"
 #include "shared/OwnedRef.h"
+#include "NiRefObject.h"
+#include "NiPointer.h"
+#include "BaseFormComponent.h"
 
 // @f4 0x140138050
 namespace ns_BGSAttackDataForm_lambda_3917b636_operator_call {
@@ -104,45 +107,7 @@ namespace ns_BGSAttackDataForm_ClearDataComponent {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-// Private stand-ins until include/ has the types.
-// Gamebryo's reference-counted base (after CommonLibF4 NiRefObject.h).
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&refCount)); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&refCount)) == 0)
-            DeleteThis();
-    }
-
-    uint32_t refCount;
-};
-
-// Gamebryo's reference-counting pointer (after CommonLibF4 NiSmartPointer.h).
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* object)
-    {
-        T* previous = _ptr;
-        if (previous != object)
-        {
-            if (object)
-                object->IncRefCount();
-            _ptr = object;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* _ptr;
-};
 
 // src: RTTI (BGSAttackDataMap)
 class BGSAttackDataMap : public NiRefObject
@@ -175,10 +140,6 @@ public:
     int32_t refCount;
 };
 
-class BaseFormComponent {
-public:
-    virtual void V00();
-};
 
 class BGSAttackDataForm : public BaseFormComponent {
 public:
@@ -489,7 +450,6 @@ RefCell42a* NiPointer_BGSAttackDataMap_operator_assign_BGSAttackDataForm_2(RefCe
 
 // @f4 0x1401387a0
 namespace ns_BGSAttackDataForm_scalar_deleting_dtor {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;

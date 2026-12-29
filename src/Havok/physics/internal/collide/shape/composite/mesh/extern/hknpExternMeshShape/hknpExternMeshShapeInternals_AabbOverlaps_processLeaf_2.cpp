@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hknpCollisionQueryContext.h"
 
 // Leaf pass of the AABB overlap query over an extern mesh shape: it turns the leaf shape key of the
 // dynamic tree into a full shape key and records that key when the collision filter lets the pair through.
@@ -15,7 +16,6 @@ class hknpExternMeshShapeGeometry;
 class hknpShapeTagCodec;
 class hknpCollisionFilter;
 struct hknpAabbQuery;
-struct hknpCollisionQueryContext;
 
 namespace hknpCollisionQueryType
 {
@@ -66,12 +66,6 @@ struct hknpShapeQueryInfo
     hknpShapeKeyPath m_shapeKeyPath;
 };
 
-// What a query runs with: the dispatcher and the codec that decodes mesh shape tags.  // src: reasoned layout and names
-struct hknpCollisionQueryContext
-{
-    const void* m_dispatcher;
-    const hknpShapeTagCodec* m_shapeTagCodec;
-};
 
 // A collision query: its filter and the filter data of the querying shape.  // src: reasoned layout and names
 struct hknpCollisionQuery

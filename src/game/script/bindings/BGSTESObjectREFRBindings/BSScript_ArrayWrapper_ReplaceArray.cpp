@@ -3,18 +3,13 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSScrapArray.h"
 
 class ScrapHeap;
 class BGSLocation;
 class BGSLocationRefType;
 class TESObjectREFR;
 
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* pScrapHeap;
-    void* data;
-    uint32_t uiAllocSize;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {

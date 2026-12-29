@@ -28,6 +28,16 @@
 #include "shared/PointerList.h"
 #include "shared/RefCounted.h"
 #include "shared/Scratch.h"
+#include "BSTSingletonImplicit.h"
+#include "BSTEventSink.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "AIProcess.h"
+#include "ACTOR_VALUE_MODIFIER.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "ActorValueStorage.h"
+#include "ActorState.h"
+#include "BSTEventSource.h"
+#include "IPostAnimationChannelUpdateFunctor.h"
 
 // @f4 0x140df6010
 namespace ns_Actor_ActorValueOwner_lambda_3917b636_operator_call {
@@ -285,11 +295,6 @@ public:
     ActorValueInfo* stamina;  // 240
 };
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class Data {
 public:
@@ -393,11 +398,6 @@ public:
     ActorValueInfo* actionPoints;  // 08
 };
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class Data {
 public:
@@ -469,11 +469,6 @@ public:
     ActorValueInfo* rads;  // 1D0
 };
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class Data {
 public:
@@ -788,13 +783,6 @@ public:
     virtual float GetBaseActorValue(const ActorValueInfo& info) const;
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-private:
-    char formData[0x18];
-};
 
 class TESObjectREFRPrimary : public TESForm {
     char referenceInterfaces[0x38];
@@ -895,13 +883,6 @@ public:
     virtual float GetBaseActorValue(const ActorValueInfo& info) const;
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-private:
-    char formData[0x18];
-};
 
 class TESObjectREFRPrimary : public TESForm {
     char referenceInterfaces[0x38];
@@ -1106,34 +1087,12 @@ public:
     virtual float GetActorValue(const ActorValueInfo& value) const;
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
 
-private:
-    unsigned char formData[0x18];
-};
-
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-
-private:
-    uint32_t refCount;
-};
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
-template <class Event> class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 class TESObjectREFR :
@@ -1169,10 +1128,6 @@ public:
     ActorValueInfo* attackConditionAlt2;
 };
 
-template <class T> class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 extern "C" {
 extern BGSKeyword* AttackInjuredRight_pForm;
@@ -1241,10 +1196,6 @@ void* Actor_GetActionCostActorValue() { return *(void**)((char*)BSTSingletonImpl
 namespace ns_Actor_IsCrippled_Actor_ActorValueOwner {
 class ActorValueInfo;
 
-template <class T> class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class ActorValue : public BSTSingletonImplicit<ActorValue> {
 public:
@@ -1358,7 +1309,6 @@ void Actor_SpeedMultModifiedCallback(Actor* actor)
 // @f4 0x140df7ac0
 namespace ns_Actor_HealthModifiedCallback {
 class ActorValueInfo;
-class AIProcess;
 
 class ActorValueOwner {
 public:
@@ -1386,10 +1336,6 @@ public:
     float injuredHealthThreshold;
 };
 
-template <class T> class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class ActorValue : public BSTSingletonImplicit<ActorValue> {
 public:
@@ -1505,12 +1451,6 @@ public:
     ActorValueInfo* pLeftItemCharge;        // 200
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 class MagicItem
 {
@@ -1803,7 +1743,6 @@ public:
     uint32_t numDependentActorValues;
 };
 
-enum class ACTOR_VALUE_MODIFIER : int32_t;
 
 class ActorValueOwner
 {
@@ -1819,8 +1758,6 @@ public:
     virtual void RestoreActorValue(const ActorValueInfo&, float);
 };
 
-class BSHandleRefObject : public NiRefObject
-{};
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
@@ -1829,18 +1766,7 @@ namespace BGSInventoryListEvent
 struct Event;
 }
 
-template <class T>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 class TESObjectREFR : public TESForm,
@@ -1865,12 +1791,6 @@ class PlayerCharacter : public Actor
 
 extern "C" PlayerCharacter* TESObjectREFR_pPlayerRefr;
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 class ActorValue : public BSTSingletonImplicit<ActorValue>
 {
@@ -1879,7 +1799,6 @@ public:
     ActorValueInfo* health;
 };
 
-class BSFixedString;
 
 enum UI_MESSAGE_TYPE
 {
@@ -2061,21 +1980,6 @@ public:
     MiddleHighProcessData* middleHigh;
 };
 
-template <class T>
-class BSTArrayConstIterator {
-public:
-    explicit BSTArrayConstIterator(const T* element = nullptr) : element(element) {}
-    const T& operator*() const { return *element; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++element;
-        return *this;
-    }
-    bool operator!=(const BSTArrayConstIterator& other) const { return element != other.element; }
-
-private:
-    const T* element;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -2106,11 +2010,6 @@ public:
 
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class ActorValue : public BSTSingletonImplicit<ActorValue> {
 public:
@@ -2202,7 +2101,6 @@ struct AIProcess {
     char processState[0x58];
     CachedValues* pCachedValues;
 };
-class ActorValueStorage;
 class ActorValueOwner {
 public:
     virtual ~ActorValueOwner();
@@ -2217,7 +2115,6 @@ extern void CachedValues_SetActorValueDirty(CachedValues*, const ActorValueInfo&
 extern void CachedValues_SetPermanentActorValueDirty(CachedValues*, const ActorValueInfo&);
 extern void Actor_CheckActorValueDamaged_float(Actor*, const ActorValueInfo&, float, float);
 
-class ActorValueStorage {};
 class Actor {
     char referenceData[0x58];
     ActorValueOwner valueOwner;
@@ -2505,42 +2402,9 @@ public:
 };
 
 
-// ActorState: the shared state an actor and its reference share.
-class ActorState {
-public:
-    void* vtbl;
-    void* unk08;
-};
 
-// BSTEventSink: one link in a source's sink list.
-template <class TEvent>
-class BSTEventSink {
-public:
-    void* vtbl;
-};
 
-// BSTEventSource: the sink list an object fires events into.
-template <class TEvent>
-class BSTEventSource {
-public:
-    void* vtbl;
-    void* pHead;
-    void* pTail;
-    void* pLock_a;
-    void* pLock_b;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-};
 
-// IPostAnimationChannelUpdateFunctor: callback into animation channel updates.
-class IPostAnimationChannelUpdateFunctor {
-public:
-    void* vtbl;
-};
 
 // The events Actor subscribes to and fires.
 struct BSMovementDataChangedEvent {
@@ -3532,12 +3396,6 @@ enum ACTOR_VALUE_MODIFIER
     ACTOR_VALUE_MODIFIER_DAMAGE = 2
 };
 
-// src: PC_PDB_2019 (BSTSingletonImplicit<T>)
-template <class T>
-struct BSTSingletonImplicit
-{
-    static T& QInstance();
-};
 
 // src: PC_PDB_2019 (ActorValue, reduced: the actor value used here)
 class ActorValue : public BSTSingletonImplicit<ActorValue>
@@ -4159,14 +4017,6 @@ uint32_t Handler::Actor_ActorValueOwner_lambda_2a9eff19_operator_call(Actor* act
 
 // @f4 0x140dfa980
 namespace ns_Actor_ActorValueOwner_lambda_98bcd23a_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -4229,19 +4079,6 @@ int32_t Find_BSTEventSink_DragonSoulGained_Event(PointerArray* array, void* cons
 
 // @f4 0x140dfaf30
 namespace ns_BSTArray_ForEach_lambda_9e2b9b08 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void* sourceFiles;
-    uint32_t flags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-    uint8_t unk1B;
-    uint32_t unk1C;
-};
 
 template <class T>
 class NiPointer
@@ -4326,23 +4163,6 @@ namespace BSContainer {
     };
 }
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-private:
-    T* pCurrent;
-};
 
 // src: PC_PDB_2019 (class and member names)
 template <class T, class Allocator>
@@ -4390,12 +4210,6 @@ public:
     ActorValueInfo* pWardPower;
 };
 
-// src: PC_PDB_2019 (class and member names)
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 // src: PC_PDB_2019 (class names)
 struct BSTSmartPointerIntrusiveRefCount;
@@ -4670,13 +4484,6 @@ void ActorValue_ForEachActorValue_lambda_2af2606a(const Lambda& arFunctor, int a
 namespace ns_ActorValue_ForEachActorValue_lambda_8e475e2e {
 class ActorValueInfo;
 
-// src: PC_PDB_2019 (singleton accessor)
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 // src: reasoned from the actor-value and form array layouts
 template <class T>
@@ -4911,25 +4718,12 @@ public:
     virtual void RestoreActorValue(const ActorValueInfo&, float);
 };
 
-// src: RTTI (base subobjects)
-class BSHandleRefObject : public NiRefObject {};
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 class TESObjectREFR : public TESForm,

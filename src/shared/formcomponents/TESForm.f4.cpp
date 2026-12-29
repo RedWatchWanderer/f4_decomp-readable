@@ -12,6 +12,9 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/TESDataHandler.h"
+#include "TESForm.h"
 
 // @f4 0x140151e30
 namespace ns_TESForm_ctor {
@@ -31,12 +34,6 @@ struct BSTScatterTableDefaultHashPolicy {
         BSCRC32::GenerateCRC(uiCRC, arKey, 0);
         return uiCRC;
     }
-};
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry {
-    Key key;
-    Value value;
-    BSTScatterTableEntry* pNext;
 };
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, int MaxProbe>
 struct BSTScatterTableTraits {
@@ -200,12 +197,6 @@ TESForm::TESForm() : SourceFiles(0)
 namespace ns_TESForm_InitializeDataAllComponents {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
-class BaseFormComponent
-{
-public:
-    virtual void unknown000();
-    virtual unsigned int unknown008() const;
-};
 
 class TESForm : public BaseFormComponent
 {
@@ -547,7 +538,6 @@ void TESForm::CopyComponent(BaseFormComponent* apCopyFC)
 
 // @f4 0x140154800
 namespace ns_TESForm_SetFormID {
-class TESDataHandler;
 class TESForm;
 
 extern void BSReadWriteLock_LockForWrite(BSReadWriteLock *self);
@@ -663,7 +653,6 @@ void TESForm::SetFormID(unsigned aiID, bool abUpdateFile) {
 namespace ns_BGSTypedFormValuePair_SetFormValue {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class TESForm;
 
 template <class T1, class T2>
 struct BSTTuple {
@@ -759,7 +748,6 @@ void SetFormValue(PairArray*& arpPairs, const TESForm* apForm, unsigned int auiV
 namespace ns_BGSTypedFormValuePair_SetFormValueFloat {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class TESForm;
 
 // src: PC_PDB_2019 (BSTTuple<A,B>: two members)
 template <class A, class B>

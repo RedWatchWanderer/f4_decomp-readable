@@ -3,6 +3,8 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/ScatterEntry.h"
+#include "shared/AlwaysMatchFunctor.h"
 
 // @f4 0x141045770
 namespace ns_CombatInventory_lambda_26edd084_operator_call {
@@ -86,8 +88,6 @@ public:
     Stack* spStackData;   // 0x8: BSTSmartPointer<Stack>
 };
 
-struct ScatterEntry;
-struct AlwaysMatchFunctor {};
 
 bool BSTScatterTableKernel_ConditionalRemoveAt_BGSObjectInstance(void* apKernel, ScatterEntry* apEntries, unsigned int auiHash,
                    const BGSObjectInstance& arKey, AlwaysMatchFunctor& arFunctor);
@@ -537,8 +537,6 @@ public:
     Stack* spStackData;   // 0x8: BSTSmartPointer<Stack>
 };
 
-struct ScatterEntry;
-struct AlwaysMatchFunctor {};
 
 bool BSTScatterTableKernel_ConditionalRemoveAt_BGSObjectInstance(void* apKernel, ScatterEntry* apEntries, unsigned int auiHash,
                    const BGSObjectInstance& arKey, AlwaysMatchFunctor& arFunctor);
@@ -763,8 +761,6 @@ public:
     Stack* spStackData;   // 0x8: BSTSmartPointer<Stack>
 };
 
-struct ScatterEntry;
-struct AlwaysMatchFunctor {};
 
 bool BSTScatterTableKernel_ConditionalRemoveAt_BGSObjectInstance(void* apKernel, ScatterEntry* apEntries, unsigned int auiHash,
                    const BGSObjectInstance& arKey, AlwaysMatchFunctor& arFunctor);

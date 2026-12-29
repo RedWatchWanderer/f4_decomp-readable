@@ -11,6 +11,8 @@
 #include <math.h>
 #include <xmmintrin.h>
 #include "shared/NiColor.h"
+#include "shared/NiFrustum.h"
+#include "NiPointer.h"
 
 // @f4 0x1428dadd0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -231,18 +233,6 @@ public:
     };
 };
 
-// src: PDB 1.10.155 (members)
-class NiFrustum
-{
-public:
-    float m_fLeft;
-    float m_fRight;
-    float m_fTop;
-    float m_fBottom;
-    float m_fNear;
-    float m_fFar;
-    bool m_bOrtho;
-};
 
 // src: PDB 1.10.155 (size)
 class NiFrustumPlanes
@@ -510,16 +500,6 @@ public:
 // BSGraphics::gRenderTargetManager (src: PDB 1.10.155), a global the shared map does not name
 extern BSGraphics::RenderTargetManager BSGraphics_gRenderTargetManager;
 
-// src: PDB 1.10.155 (member, the conversion and the member access)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: element access and its parameter)
 template <class T, class AllocatorPolicy>

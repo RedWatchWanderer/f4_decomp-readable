@@ -6,6 +6,7 @@
 #include <new>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141dedf30
 namespace ns_finishLoadedObjecthkbCustomTestGenerator {
@@ -83,12 +84,6 @@ void cleanupLoadedObjecthkbCustomTestGeneratorAnnotatedTypes(Object* apArg1)
 namespace ns_getVtablehkbCustomTestGeneratorAnnotatedTypes {
 // src: PC_PDB_2019 0x141dedfc0
 
-class hkFinishLoadedObjectFlag
-{
-public:
-    hkFinishLoadedObjectFlag() : m_finishing(0) {}
-    int m_finishing; // 0x00
-};
 
 class hkbCustomTestGeneratorAnnotatedTypes
 {

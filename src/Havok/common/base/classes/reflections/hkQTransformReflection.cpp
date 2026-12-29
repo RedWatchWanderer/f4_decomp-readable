@@ -1,6 +1,7 @@
 // Functions of Havok/common/base/classes/reflections/hkQTransformReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <cstdint>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141de8b90
 namespace ns_hkQTransform_staticClass {
@@ -28,8 +29,6 @@ void cleanupLoadedObjecthkQTransform() {
 
 // @f4 0x141de8bc0
 namespace ns_hkQTransform_ctor {
-// src: PC_PDB_2019 0x141de8bc0
-class hkFinishLoadedObjectFlag { public: int m_finishing; };
 class hkQTransform {
 public:
     hkQTransform(class hkFinishLoadedObjectFlag);

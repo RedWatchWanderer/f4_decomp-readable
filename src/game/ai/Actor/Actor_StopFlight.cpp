@@ -4,10 +4,11 @@
 #include "Actor.h"
 #include "BSFixedString.h"
 #include "BSPathingLocation.h"
+#include "TESObjectREFR.h"
+#include "shared/BGSDefaultObjectManager.h"
 
 class TESIdleForm;
 class BGSAction;
-class TESObjectREFR;
 
 class ActionInput {
 public:
@@ -67,11 +68,6 @@ public:
       : BGSActionData(priority, source, action, target, data) {}
 };
 
-class BGSDefaultObjectManager {
-public:
-  char formData[32];
-  BGSAction *objects[394];
-};
 extern BGSDefaultObjectManager &BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 
 class ActorMediator {

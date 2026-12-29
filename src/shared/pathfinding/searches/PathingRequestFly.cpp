@@ -8,6 +8,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
+#include "shared/BSPathingRequest.h"
 
 // @f4 0x1407924b0
 namespace ns_PathingRequestFly_lambda_3763db3e_ctor {
@@ -391,7 +392,6 @@ bool PathingRequestFly_lambda_5d3de27a_helper_func_cdecl(void* const& item)
 
 // @f4 0x140792b80
 namespace ns_AutoRegisterCreator_ctor_PathingRequestFly {
-class BSPathingRequest;
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
 class PathingRequestFly;
@@ -625,7 +625,6 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 
 // @f4 0x140792e30
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_PathingRequestFly {
-class BSPathingRequest;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -734,10 +733,6 @@ namespace ns_BSTDerivedCreator_PathingRequestFly_BSPathingRequest_Destroy {
 
 #ifndef BSPathingRequest_DESTRUCTOR_DECLARED
 #define BSPathingRequest_DESTRUCTOR_DECLARED
-class BSPathingRequest {
-public:
-    virtual ~BSPathingRequest();
-};
 #endif
 
 void BSTDerivedCreator_PathingRequestFly_BSPathingRequest_Destroy(void*, BSPathingRequest* product)

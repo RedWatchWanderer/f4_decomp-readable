@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "shared/FindMatchingEdgeFunctorUseHandles.h"
+#include "NiPoint3.h"
 
 // @f4 0x14252a4f0
 namespace ns_PathSmootherActorWidthCast_DoubleCheckArcAgainstNavMesh {
@@ -105,7 +106,6 @@ struct BSPathSmootherRayCastParams {
 
 class IPathSmootherRayCast;
 
-struct FindMatchingEdgeFunctorUseHandles {};
 
 struct EdgeFilterFunctor {
     BSTSmartPointerFilter spFilter;
@@ -208,7 +208,6 @@ bool PathSmootherActorWidthCast::DoubleCheckArcAgainstNavMesh(
 
 // @f4 0x14252afb0
 namespace ns_PathSmootherActorWidthCast_ArcCastFunctor_operator_call {
-class NiPoint3;
 struct BSFastNavmeshEdgeLocation;
 
 struct BSIntrusiveRefCounted {

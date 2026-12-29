@@ -9,6 +9,9 @@
 #include <new>
 #include "NiRefObject.h"
 #include "BSSpinLock.h"
+#include "shared/CombatTarget.h"
+#include "Actor.h"
+#include "NiPointer.h"
 
 // @f4 0x14102a210
 namespace ns_CombatGroup_FindRandomMember {
@@ -217,7 +220,6 @@ struct CombatMember
     uint64_t uiUnknown10;           // meaning unknown
 };
 
-class CombatTarget;
 
 class CombatGroup
 {
@@ -477,55 +479,9 @@ namespace ns_BSTArray_Actor_BSScrapArrayAllocator_Add_CombatHandlePtr_Actor {
 // BSTArray<Actor*,BSScrapArrayAllocator>::Add<CombatHandlePtr<Actor> > (Game/AI/Combat/CombatGroup.cpp): appends the
 // actor a combat handle points to.
 
-// src: RTTI (BSHandleRefObject: NiRefObject with the handle count in the upper bits of the refcount)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() throw() { _InterlockedIncrement(&refCount); }
-    void DecRefCount() throw()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
 
-    volatile long refCount;   // 08
-};
 
-// src: PC_PDB_2019 (reduced)
-class TESObjectREFR
-{
-public:
-    char unk00[0x20];
-    BSHandleRefObject handleRefObject;   // 20
-};
-
-class Actor : public TESObjectREFR
-{
-};
-
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(const NiPointer& aRHS)
-    {
-        T* pNew = aRHS.pObject;
-        if (pNew)
-            pNew->handleRefObject.IncRefCount();
-        pObject = pNew;
-    }
-    ~NiPointer()
-    {
-        if (pObject)
-            pObject->handleRefObject.DecRefCount();
-    }
-
-    T* pObject;
-};
 
 // src: PC_PDB_2019
 template <class T>

@@ -13,6 +13,14 @@
 #include "Setting.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/CombatBehaviorContext.h"
+#include "shared/CombatBlackboardKey.h"
+#include "BSFixedString.h"
+#include "shared/CombatInventory.h"
+#include "shared/CombatState.h"
+#include "shared/CombatRange.h"
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
+#include "AITimer.h"
 
 // @f4 0x1411b9cb0
 namespace ns_CombatBehaviorContextCover_Enter {
@@ -163,12 +171,6 @@ public:
     }
 };
 
-template <class T>
-class CombatBlackboardKey
-{
-public:
-    uint32_t uiKey;
-};
 
 extern const CombatBlackboardKey<AITimer> CoverSearchFailedTimerKey;
 
@@ -611,7 +613,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<Key, Value, Table<Key,
 {
 };
 
-class BSFixedString;
 class CombatDelegateBase;
 class CombatBehaviorTree;
 class CombatEventSource
@@ -934,16 +935,6 @@ struct ActorRef {
     }
   }
 };
-class CombatInventory {
-public:
-  char inventoryState[0x1b0];
-  float reach;
-};
-class CombatState {
-public:
-  char trackingState[0x22];
-  bool melee;
-};
 class CombatGroup;
 class CombatBehaviorController;
 class TaskQueueInterface;
@@ -962,10 +953,6 @@ public:
   char cacheState[0x178 - 0x94];
   Actor *spCachedAttacker, *spCachedTarget;
   void ChangeProcessLevel(PROCESS_TYPE, PROCESS_TYPE);
-};
-class CombatRange {
-public:
-  float min, max;
 };
 class CombatTargetLocation;
 class CombatBehaviorController {
@@ -1024,57 +1011,16 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    long m_uiRefCount;
-};
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = nullptr) : m_pObject(pObject) {}
-    ~NiPointer() {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
 
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    void* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-};
 
 class Actor : public TESObjectREFR {
 public:
     bool IsMirrored() const;
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -1320,11 +1266,6 @@ public:
 
 class CombatSuppressiveFireBehavior;
 
-class AITimer {
-public:
-    float fStartTime;
-    float fDuration;
-};
 
 
 class CombatAIFormulas {

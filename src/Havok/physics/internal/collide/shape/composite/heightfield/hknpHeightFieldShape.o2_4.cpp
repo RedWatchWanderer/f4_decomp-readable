@@ -3,29 +3,18 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <xmmintrin.h>
+#include "hknpCollisionTypes.h"
+#include "shared/hknpCollisionQueryContext.h"
+#include "shared/hknpQueryFilterData.h"
+#include "shared/hknpShapeKeyPath.h"
 
 // @f4 0x1414e7230
 namespace ns_hknpHeightFieldShape_getClosestPointsToHeightfieldImpl {
-struct hknpBody;
-struct hknpCollisionQueryContext;
 class hknpCollisionFilter;
 class hknpCollisionQueryCollector;
 class hknpShapeKeyMask;
 
-class hknpShape : public hkReferencedObject
-{
-public:
-    virtual int getType() const;
-    virtual int calcSize() const;
-    virtual void calcAabb(const hkTransformf& transform, hkAabb& bounds) const;
-};
 
-struct hknpQueryFilterData
-{
-    hkUint16 m_materialId;
-    hkPadSpu<hkUint32> m_collisionFilterInfo;
-    hkPadSpu<hkUint64> m_userData;
-};
 
 struct hknpCollisionQuery
 {
@@ -41,11 +30,6 @@ struct hknpClosestPointsQuery : hknpCollisionQuery
     hkPadSpu<const hknpBody*> m_body;
 };
 
-struct hknpShapeKeyPath
-{
-    hkUint32 m_key;
-    int m_numBits;
-};
 
 struct hknpShapeQueryInfo
 {

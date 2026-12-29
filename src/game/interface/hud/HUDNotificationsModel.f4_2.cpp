@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "shared/BSTObjectArenaHeapAlloc.h"
 
 // @f4 0x140a64ff0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -226,7 +227,6 @@ namespace nsHUDTypes
 }
 
 struct ExperienceModelData;
-struct BSTObjectArenaHeapAlloc;
 
 template <class T, class Alloc, unsigned int N>
 class BSTObjectArena

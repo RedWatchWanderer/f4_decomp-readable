@@ -10,6 +10,8 @@
 #include "shared/Factory.h"
 #include "shared/IPathFollowerAction.h"
 #include "shared/MovementMessage.h"
+#include "shared/IBSTCreator.h"
+#include "Setting.h"
 
 // @f4 0x1425389f0
 namespace ns_MovementMessageJump_ctor {
@@ -28,12 +30,6 @@ public:
     virtual ~MovementMessage();
 };
 
-// src: RTTI
-class IPathFollowerAction
-{
-public:
-    virtual ~IPathFollowerAction();
-};
 
 // src: RTTI
 class MovementMessageJump : public MovementMessage, public IPathFollowerAction
@@ -67,12 +63,6 @@ public:
     virtual ~MovementMessage();
 };
 
-// src: RTTI
-class IPathFollowerAction
-{
-public:
-    virtual ~IPathFollowerAction();
-};
 
 // src: RTTI
 class MovementMessageJump : public MovementMessage, public IPathFollowerAction
@@ -120,11 +110,6 @@ MovementMessage::MovementMessage() : Base()
 {
 }
 
-class IPathFollowerAction
-{
-public:
-    virtual void Placeholder();
-};
 
 class MovementMessageJump : public MovementMessage, public IPathFollowerAction
 {
@@ -367,7 +352,6 @@ Creator* AutoRegisterCreator_ctor_MovementMessageJump(Creator* thisObj, unsigned
 namespace ns_AutoRegisterFactory_ctor_MovementMessageJump {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
-class MovementMessage;
 class MovementMessageJump;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
@@ -460,13 +444,11 @@ Factory* AutoRegisterPathing_ctor_MovementMessageJump(Factory* factory, uint32_t
 // @f4 0x142538f80
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementMessageJump {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementMessage;
 
 // src: RTTI (IBSTCreator<MovementMessage>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -494,13 +476,11 @@ void* IBSTCreator<MovementMessage>::AutoRegisterCreator_scalar_deleting_dtor_Mov
 // @f4 0x142538fd0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementMessageJump {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementMessage;
 
 // src: RTTI (IBSTCreator<MovementMessage>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -528,13 +508,11 @@ void* IBSTCreator<MovementMessage>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 // @f4 0x142539020
 namespace ns_AutoRegisterPathing_scalar_deleting_dtor_MovementMessageJump {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementMessage;
 
 // src: RTTI (IBSTCreator<MovementMessage>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -561,7 +539,6 @@ void* IBSTCreator<MovementMessage>::AutoRegisterPathing_scalar_deleting_dtor_Mov
 
 // @f4 0x142539070
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementMessageJump {
-class MovementMessage;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -632,7 +609,6 @@ MovementMessageJump* MovementMessageJump_ScalarDeletingDestructor(MovementMessag
 
 // @f4 0x142539140
 namespace ns_BSTDerivedCreator_MovementMessageJump_MovementMessage_Create {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
@@ -661,11 +637,6 @@ public:
     unsigned jumpState;
 };
 
-template<class Base>
-class IBSTCreator {
-public:
-    virtual Base* Create() const = 0;
-};
 
 template <class Derived, class Base>
 class BSTDerivedCreator : public IBSTCreator<Base> {
@@ -790,16 +761,7 @@ void atexit_autoRegisterMovementMessageJump()
 
 // @f4 0x142c03210
 namespace ns_atexit_fDropDownLedgeMaxXYJumpDistance {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fDropDownLedgeMaxXYJumpDistance;

@@ -5,10 +5,12 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
+#include "TESObjectREFR.h"
+#include "shared/BSFixedString_dtor_.h"
+#include "SEX.h"
 
 // @f4 0x140352780
 namespace ns_WeaponUtils_CalculateWeaponAnimationTime {
-class TESObjectREFR;
 class TESRace;
 
 void BSTArrayBase_ctor(BSTArrayBase* apArray);
@@ -42,11 +44,6 @@ public:
     T& operator[](uint32_t auiIndex) { return ((T*)data)[auiIndex]; }
 };
 
-class BSFixedString_dtor_ : public BSFixedString
-{
-public:
-    ~BSFixedString_dtor_();
-};
 
 namespace AnimationSystemUtils
 {
@@ -87,7 +84,6 @@ public:
     uint8_t pad10[0x8];
 };
 
-enum SEX { SEX_MALE, SEX_FEMALE };
 
 namespace BGSAnimationSubGraphDataSingleton
 {

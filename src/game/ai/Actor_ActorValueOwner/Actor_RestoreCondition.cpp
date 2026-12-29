@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "ActorValueOwner.h"
+#include "BSTSingletonImplicit.h"
 
 // The dynamic array, with the iteration members this function inlines.
 template <class T, class Allocator>
@@ -55,12 +56,6 @@ public:
     BSTArray<ActorValueInfo*, BSTArrayHeapAllocator> ConditionActorValuesA;   // 438
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 class Actor
 {

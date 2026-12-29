@@ -35,6 +35,21 @@
 #include "shared/Scratch.h"
 #include "shared/SetEntry.h"
 #include "shared/SetTable.h"
+#include "shared/ScatterEntry.h"
+#include "shared/NoOpFunctor.h"
+#include "shared/HashEntry.h"
+#include "shared/HashTable.h"
+#include "shared/Form.h"
+#include "shared/BGSLocalizedString.h"
+#include "TESObjectREFR.h"
+#include "shared/TESRegionList.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "shared/ScatterTable.h"
+#include "BSPointerHandle.h"
+#include "shared/Visitor.h"
+#include "ENUM_FORM_ID.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14037d400
 namespace ns_BGSLocation_lambda_3917b636_operator_call {
@@ -151,11 +166,6 @@ public:
     char formTail[5];
 };
 
-class BGSLocalizedString {
-    const char *data;
-public:
-    BGSLocalizedString() throw();
-};
 
 class TESFullName : public BaseFormComponent {
 public:
@@ -198,7 +208,6 @@ public:
         return *this;
     }
 };
-class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 extern const ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;
 
@@ -289,7 +298,6 @@ class BGSMusicType;
 class BGSEncounterZone;
 
 // Private stand-ins until include/ has the types; fields after CommonLibF4 TESForms.h and BSPointerHandle.h.
-class TESObjectREFR;
 
 class BSUntypedPointerHandle
 {
@@ -545,10 +553,7 @@ namespace ns_BGSLocation_Reset {
 class BGSLocation;
 struct TESDataHandlerPostBuildFileListEvent;
 class TESObjectList;
-class TESRegionList;
 
-template <class Event>
-class BSTEventSink;
 
 // src: reasoned names for the typed interface over the shared array bases.
 template <class T>
@@ -571,16 +576,6 @@ public:
     }
 };
 
-// src: modding community (event source layout).
-template <class Event>
-class BSTEventSource
-{
-    BSTArray<BSTEventSink<Event>*> sinks;
-    BSTArray<BSTEventSink<Event>*> pendingRegisters;
-    BSTArray<BSTEventSink<Event>*> pendingUnregisters;
-    BSSpinLock lock;
-    bool notifying;
-};
 
 // src: modding community (NetImmerse primitive array layout).
 template <class T>
@@ -2051,7 +2046,6 @@ namespace ns_BGSLocation_SetPluginLocData {
 // The memory context of the current thread; the table work below runs in context 0x68.
 extern __declspec(thread) unsigned int etMemContextS;
 
-class TESObjectREFR;
 
 // A raw pointer handle: the index into the engine's reference table plus a tag.
 template <int A, int B>
@@ -2074,19 +2068,10 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& auiCRC, unsigned int auiValue, unsigned int auiSeed) throw();
 }
 
-// The lookup table that keeps one value per reference.
-struct ScatterTable
-{
-    uint8_t unk00[0x40];
-};
 
 extern ScatterTable BGSLocation_PluginLocData_at_8;   // the table itself
 extern void* BGSLocation_PluginLocData_pTable;                     // the free-entry sentinel of the table
 
-struct NoOpPreviousValueFunctor
-{
-    uint8_t unk00;
-};
 
 typedef LocalBSPointerHandle<TESObjectREFR, LocalBSUntypedPointerHandle<21, 5> > Handle;
 
@@ -2301,12 +2286,7 @@ public:
     unsigned int uiHandle;
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle
-{
-};
 
-class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 template <>
@@ -2476,13 +2456,6 @@ void BGSLocation::RemoveLocationLink(const BGSLocation &arLoc1,
 
 // @f4 0x140381530
 namespace ns_BGSLocation_AreLocationsLinked {
-// TESForm  // src: PDB 1.10.155
-struct TESForm {
-    void* vftable;                  // +0x00
-    void* pSourceFiles;             // +0x08
-    uint32_t iFormFlags;            // +0x10
-    uint32_t iFormID;               // +0x14
-};
 
 // BGSLocation  // src: PDB 1.10.155
 struct BGSLocation : TESForm {
@@ -2814,24 +2787,9 @@ public:
 };
 
 
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-class MemoryManager {
-public:
-    static MemoryManager& Instance() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    static void UpdateInitState(char* storage, uint32_t* initState);
-};
 
 struct SpecialRefMetaData {
     uint32_t flags;
@@ -3640,13 +3598,6 @@ int MatchVisitor::BGSLocation_lambda_5dbb4ee0_operator_call(const KeyedEntry& en
 
 // @f4 0x140382ad0
 namespace ns_BGSLocation_lambda_e4c28a65_operator_call {
-struct Form {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 struct Container {
     bool TESObjectREFR_HasLocationRefType(Form* form);
@@ -4324,10 +4275,6 @@ struct BSTArrayBase {
                        uint32_t requested, uint32_t elementSize);
 };
 
-struct BSTArrayHeapAllocator {
-    void* data;
-    uint32_t capacity;
-};
 
 struct HeapArrayStorage {
     BSTArrayHeapAllocator allocator;
@@ -5119,7 +5066,6 @@ struct Cursor {
     uint32_t count;
 };
 
-struct Visitor;
 
 int BGSLocation_lambda_b6e3d904_operator_call(Visitor* visitor, Cursor* cursor);
 
@@ -5739,7 +5685,6 @@ void BSTSetBase_ForEach_lambda_af5c56db(void* self, void* value)
 
 // @f4 0x140384ee0
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_765fab1f {
-enum ENUM_FORM_ID {};
 namespace BSContainer {enum ForEachResult {Stop,Continue};}
  class BGSLocation;
 class TESQuest:public TESForm {public:BGSLocation* NonDormantLocation()const{return *reinterpret_cast<BGSLocation*const*>(reinterpret_cast<const char*>(this)+216);}void SetWantDormant(bool);};
@@ -5817,19 +5762,7 @@ public:
     BSContainer::ForEachResult ForEach(F& functor);
 };
 
-// A form.  src: RTTI; layout src: modding community (TESForm, form type at +0x1a)
-class TESForm {
-public:
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-    uint8_t pad1B[0x5];
-};
 
-// Form types.  src: modding community (CommonLibF4 ENUM_FORM_ID values)
-enum ENUM_FORM_ID {
-    kRACE = 0x11,
-    kLCTN = 0x6b
-};
 
 // A location.  src: RTTI
 class BGSLocation;
@@ -5980,13 +5913,6 @@ public:
     BSContainer::ForEachResult ForEach(F& functor);
 };
 
-// A form.  src: RTTI; layout src: modding community (TESForm, form type at +0x1a)
-class TESForm {
-public:
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-    uint8_t pad1B[0x5];
-};
 
 // Form types.  src: modding community (CommonLibF4 ENUM_FORM_ID values)
 enum ENUM_FORM_ID {
@@ -6070,19 +5996,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // The buffer a save game is written to.  src: modding community (Buffout 4 PDB, name)
 class BGSSaveGameBuffer {
@@ -7387,7 +7300,6 @@ void BSTScatterTableBase_KillTable_SpecialRefMetaData(unsigned char* table, void
 
 // @f4 0x140386400
 namespace ns_BSTScatterTableBase_KillTable_BSTScatterTableTraits_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint {
-struct OwnedObject;
 
 // One chained hash-table slot.
 struct HashEntry
@@ -8577,11 +8489,6 @@ struct LocationCleared_EventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<LocationCleared::Event>
 struct LocationCleared_EventSource {
@@ -8637,11 +8544,6 @@ struct LocationLinked_EventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<LocationLinked::Event>
 struct LocationLinked_EventSource {
@@ -8814,7 +8716,6 @@ struct HashTable
     HashEntry* buckets;   // 0x20
 };
 
-struct OwnedObject;
 
 extern uint64_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -8861,26 +8762,8 @@ void BSTScatterTableBase_dtor_BSTScatterTableTraits_BSPointerHandle_TESObjectREF
 
 // @f4 0x140388430
 namespace ns_ConcreteFormFactory_BGSLocation_107_dtor {
-class TESForm;
 class BGSLocation;
 
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -10814,20 +10697,7 @@ UintBSTArrayBSTTupleUintUintBSTArrayHeapAllocatorEntry* UintBSTArrayBSTTupleUint
 
 // @f4 0x14038a240
 namespace ns_BSTScatterTableKernel_GetNewEntry_EnableParentData {
-struct HashEntry
-{
-    uint32_t key;
-    void* value;
-    HashEntry* next;
-};
 
-struct HashTable
-{
-    uint32_t flags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-};
 
 HashEntry* BSTScatterTableKernel_GetNewEntry_EnableParentData(HashTable* table, HashEntry* entries)
 {
@@ -12636,7 +12506,6 @@ void* BSTScatterTableBase_RemoveImpl_BSTArray_BSTTuple(UnkMap* map, const uint32
 
 // @f4 0x14038bf30
 namespace ns_BSTScatterTableBase_RemoveImpl_SpecialRefMetaData {
-struct ScatterEntry;
 struct ScatterTable
 {
     uint32_t state;
@@ -12816,12 +12685,6 @@ void Array::BSTArray_UnloadedRefData_BSTArrayHeapAllocator_SetAllocSize(uint32_t
 
 // @f4 0x14038c1a0
 namespace ns_BSTScatterTableKernel_SetAt_BSTArray_BSTTuple_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -12873,12 +12736,6 @@ bool BSTScatterTableKernel_SetAt_BSTArray_BSTTuple_BSTScatterTableHeapAllocator(
 
 // @f4 0x14038c2f0
 namespace ns_BSTScatterTableKernel_SetAt_BGSLocation_EnableParentData_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -12930,12 +12787,6 @@ bool BSTScatterTableKernel_SetAt_BGSLocation_EnableParentData_BSTScatterTableHea
 
 // @f4 0x14038c440
 namespace ns_BSTScatterTableKernel_SetAt_SpecialRefMetaData_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -13047,7 +12898,6 @@ extern "C" void BSCRC32_GenerateCRC_2(uint32_t& crc, uint32_t key, uint32_t seed
 extern "C" int BSTScatterTableKernel_SetAtIfNotPresent_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(void* self, void* table, uint32_t crc, const uint32_t& key, const uint32_t& value, void* functor);
 extern "C" void BSTScatterTableBase_Rehash_uint_BSTSetKeyValuePolicy(void* self);
 
-struct NoOpFunctor { };
 struct Table { uint8_t pad[0x20]; void* entries; };
 
 bool SetAtIfNotPresent(Table* self, const uint32_t& key, const uint32_t& value)

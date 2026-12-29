@@ -26,6 +26,8 @@
 #include "IPostAnimationChannelUpdateFunctor.h"
 #include "MagicTarget.h"
 #include "Modifiers.h"
+#include "AIProcess.h"
+#include "shared/IMovementPlayerControlsFilter.h"
 
 // Private copies of NiPoint3A, OBJ_REFR, TESObjectREFR and Actor (include/NiPoint3A.h has no 16-byte alignment; the
 // PDB layouts align it: OBJ_REFR is 16-aligned and PlayerCharacter pads before each NiPoint3A member).
@@ -59,8 +61,6 @@ class TESObjectCELL;
 namespace BGSInventoryListEvent {
     struct Event;
 }
-template<class T0> class BSTEventSink;
-template<class T0> class BSTEventSource;
 template<class T0, template<class> class T1> class BSTSmartPointer;
 template<class T0> struct BSTSmartPointerIntrusiveRefCount;
 
@@ -79,7 +79,6 @@ public:
     unsigned char pad_010c[0x4];
 };
 
-class AIProcess;
 struct ActorCPMEvent;
 class ActorMagicCaster;
 class ActorMover;
@@ -108,9 +107,6 @@ namespace PerkValueEvents {
     struct PerkEntryUpdatedEvent;
     struct PerkValueChangedEvent;
 }
-template<class T0, class T1> class BSPointerHandle;
-template<class T0> class BSTEventSink;
-template<class T0> class BSTEventSource;
 template<class T0, int V1> class BSTSmallArray;
 template<class T0, template<class> class T1> class BSTSmartPointer;
 template<class T0> struct BSTSmartPointerIntrusiveRefCount;
@@ -685,11 +681,6 @@ public:
     }
 };
 
-class IMovementPlayerControlsFilter
-{
-public:
-    virtual ~IMovementPlayerControlsFilter();
-};
 
 class TaskQueueInterface
 {

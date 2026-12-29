@@ -8,6 +8,8 @@
 #include "shared/InstancePool.h"
 #include "shared/ManagedObject.h"
 #include "shared/PoolState.h"
+#include "TESForm.h"
+#include "shared/IFormFactory.h"
 
 // @f4 0x1402ee370
 namespace ns_BGSHazard_lambda_3763db3e_ctor {
@@ -904,7 +906,6 @@ bool BGSHazard_lambda_c4b19af5_helper_func_cdecl(ManagedObject* const& object)
 
 // @f4 0x1402ef420
 namespace ns_ConcreteFormFactory_BGSHazard_52_ctor {
-class TESForm;
 class BGSHazard;
 
 // Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
@@ -948,26 +949,8 @@ ConcreteFormFactory<BGSHazard, 52>::ConcreteFormFactory(const char* name)
 
 // @f4 0x1402ef4c0
 namespace ns_ConcreteFormFactory_BGSHazard_52_dtor {
-class TESForm;
 class BGSHazard;
 
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);

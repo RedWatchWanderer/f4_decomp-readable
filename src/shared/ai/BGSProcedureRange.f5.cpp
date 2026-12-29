@@ -18,6 +18,11 @@
 #include "MemoryManager.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSPathingSolution.h"
+#include "NiPointer.h"
+#include "shared/HandleManager.h"
+#include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140015280
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -131,7 +136,6 @@ inline void *PathingRequest::operator new(size_t size) {
   return operator_new(size);
 }
 
-class BSPathingSolution;
 class IProcedureTreeExecState {};
 class BGSProcedureRangeExecState : public IProcedureTreeExecState {
 public:
@@ -344,36 +348,7 @@ public:
     const NiPoint3& GetLocationOnActor() const;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer& operator=(T* object)
-    {
-        T* previous = m_pObject;
-        if (previous != object) {
-            T* incoming = object;
-            if (incoming)
-                incoming->IncRefCount();
-            m_pObject = incoming;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-    ~NiPointer()
-    {
-        T* object = m_pObject;
-        if (object)
-            object->DecRefCount();
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -631,8 +606,6 @@ class BSNavmesh;
 class BSNavmeshInfo;
 class BSPathingCell;
 
-template <class T, class Allocator>
-class BSTArray;
 
 class BSPathingLocation {
 public:
@@ -723,7 +696,6 @@ bool IsStraightPathToPointClearForActor(const Actor* const apActor, const NiPoin
 
 // @f4 0x14001bab0
 namespace ns_BGSProcedureRange_lambda_53988c36_operator_call {
-class HandleManager;
 class RangeFollowerInfo;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -746,23 +718,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members)

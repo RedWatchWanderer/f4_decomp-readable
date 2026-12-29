@@ -15,6 +15,7 @@
 #include "shared/NodeQueue.h"
 #include "shared/QueueNode.h"
 #include "shared/ScatterEntry.h"
+#include "shared/BSTMessageQueue.h"
 
 // @f4 0x1413838c0
 namespace ns_BSTObjectArena_RemoveHeadPage_Object {
@@ -339,15 +340,6 @@ public:
     T* pPtr;
 };
 
-template <class T>
-class BSTMessageQueue {
-public:
-    virtual ~BSTMessageQueue();
-    virtual bool Push(const T& aMessage) = 0;
-    virtual bool TryPush(const T& aMessage) = 0;
-    virtual bool Pop(T& aMessage) = 0;
-    virtual bool TryPop(T& aMessage) = 0;
-};
 
 template <class T>
 class BSTCommonMessageQueue : public BSTMessageQueue<T> {
@@ -394,15 +386,6 @@ namespace GameScript {
 class DelayFunctor;
 }
 
-template <class T>
-class BSTMessageQueue {
-public:
-    virtual ~BSTMessageQueue();
-    virtual bool Push(const T& aMessage) = 0;
-    virtual bool TryPush(const T& aMessage) = 0;
-    virtual bool Pop(T& aMessage) = 0;
-    virtual bool TryPop(T& aMessage) = 0;
-};
 
 template <class T>
 class BSTCommonMessageQueue : public BSTMessageQueue<T> {

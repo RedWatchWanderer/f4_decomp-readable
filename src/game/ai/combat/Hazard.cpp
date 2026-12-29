@@ -18,6 +18,11 @@
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
+#include "shared/HandleManager.h"
+#include "BSPointerHandle.h"
+#include "Actor.h"
+#include "NiAVObject.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140fba9c0
 namespace ns_Hazard_lambda_3917b636_operator_call {
@@ -1478,7 +1483,6 @@ namespace ns_Hazard_SetActorCause {
 // Private stand-ins until include/ has the types.
 
 // Handles after CommonLibF4 BSPointerHandle.h.
-class Actor;
 
 class BSUntypedPointerHandle
 {
@@ -2306,7 +2310,6 @@ void Object::Hazard_KillNow()
 namespace ns_Hazard_CheckInit3D {
 // src: PC_PDB_2019 0x140fbc700 (Hazard::CheckInit3D, Game/AI/Combat/Hazard.cpp)
 
-class NiAVObject;
 class TESObjectCELL;
 class Hazard;
 
@@ -2841,14 +2844,6 @@ bool Hazard_lambda_f83d6735_helper_func_cdecl(ManagedObject* const& object)
 
 // @f4 0x140fbcce0
 namespace ns_Find_BSPointerHandle_Hazard_BSUntypedPointerHandle_Hazard {
-class TESForm {
-public:
-    virtual ~TESForm();
-    void* sourceFiles;
-    unsigned formFlags, formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
-};
 class Hazard : public TESObjectREFR {};
 template<unsigned IndexBits, unsigned AgeBits>
 struct BSUntypedPointerHandle {
@@ -2863,7 +2858,6 @@ typedef BSPointerHandle<Hazard, BSUntypedPointerHandle<21,5> > HazardHandle;
 extern HazardHandle BSUntypedPointerHandle_21_5_hNull;
 extern HazardHandle BSPointerHandleManagerInterface_Hazard_HandleManager_CreateHandle(Hazard* apPtr);
 
-template<class T, class A> struct BSTArray : A, BSTArrayBase {};
 static inline HazardHandle GetHandle(Hazard* ptr) {
     if (!(ptr->m_uiRefCount & 0x3ff))
         return BSUntypedPointerHandle_21_5_hNull;
@@ -3093,16 +3087,10 @@ namespace ns_CheckHazardLimitVisitor_operator_call {
 // src: PC_PDB_2019 0x140fbd460
 
 class Hazard;
-class HandleManager;
 
 template <int N, int M>
 class BSUntypedPointerHandle {};
 
-template <class T, class U>
-class BSPointerHandle {
-public:
-    unsigned int m_bits;
-};
 
 struct RefObj {
     void** m_vtable;             // +0x00

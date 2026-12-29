@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hclOperator.h"
 
 // src: reasoned from the bit field member layout and resize routine.
 template <typename Words>
@@ -54,7 +55,6 @@ struct hclTransformSetUsage
 
 class hclSimClothData;
 class hclBufferDefinition;
-class hclOperator;
 class hclClothState;
 class hclAction;
 

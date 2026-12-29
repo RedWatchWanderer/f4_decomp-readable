@@ -14,6 +14,7 @@
 #include <utility>
 #include "Setting.h"
 #include "shared/VarType.h"
+#include "BSTEventSource.h"
 
 // @f4 0x141307f50
 namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESPerkEntryRunEvent {
@@ -29,7 +30,6 @@ struct TESPerkEntryRunEvent {
   unsigned uiPerkFormID;
   unsigned short usEntryID;
 };
-template <class T> class BSTEventSource;
 enum BSEventNotifyControl { kContinue };
 class TESQuest;
 extern unsigned short TESQuestStage_usInvalidStageIndexC;
@@ -261,7 +261,6 @@ struct TESQuestStageEvent {
   unsigned short usStageID;
   unsigned char ucItemID;
 };
-template <class T> class BSTEventSource;
 enum BSEventNotifyControl { kContinue };
 class TESQuest;
 extern unsigned short TESQuestStage_usInvalidStageIndexC;
@@ -472,7 +471,6 @@ struct TESSceneActionEvent {
   unsigned short usQuestStageID;
   void *pCallback;
 };
-template <class T> class BSTEventSource;
 enum BSEventNotifyControl { kContinue };
 class TESQuest;
 class TESForm {
@@ -712,7 +710,6 @@ struct TESSceneEvent {
   unsigned short usQuestStageID;
   void *spCallback;
 };
-template <class T> class BSTEventSource;
 enum BSEventNotifyControl { kContinue };
 class TESQuest;
 class TESForm {
@@ -1021,7 +1018,6 @@ struct TESScenePhaseEvent {
   void *callback;
 };
 enum BSEventNotifyControl { Continue };
-template <class T> class BSTEventSource;
 template <class T> class BSTEventSink {
 public:
   virtual ~BSTEventSink();
@@ -1359,13 +1355,6 @@ public:
     T* pObject;
 };
 
-// The scrap-heap block of a BSScrapArray.  src: RTTI (BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
-class BSScrapArrayAllocator {
-public:
-    void* pScrapHeap;   // guessed name
-    void* data;
-    uint32_t capacity;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {

@@ -847,7 +847,6 @@ __int64 BGSBodyPart_lambda_85893f47_operator_call(__int64 a0, __int64 a1)
 
 // @f4 0x14055d6a0
 namespace ns_BGSBodyPart_lambda_7b2d1e90_operator_call {
-class TESForm;
 
 // Reference with a virtual type query in slot 47 and a parent pointer at +0xb8.
 class TESObjectREFR {

@@ -23,6 +23,15 @@
 #include "shared/KeyObject.h"
 #include "shared/ManagedObject.h"
 #include "shared/PoolState.h"
+#include "shared/Form.h"
+#include "MagicTarget.h"
+#include "shared/CombatBehaviorIdle.h"
+#include "NiPointer.h"
+#include "shared/FixedString.h"
+#include "ActorState.h"
+#include "Actor.h"
+#include "BSTArray_inst.h"
+#include "shared/CombatState.h"
 
 // @f4 0x141184510
 namespace ns_CombatBehaviorMovementTree_lambda_3763db3e_ctor {
@@ -310,14 +319,6 @@ int CombatBehaviorMovementTree_lambda_aa75edd0_operator_call(void* apArg1)
 
 // @f4 0x141185f90
 namespace ns_CombatBehaviorMovementTree_lambda_f086e321_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -400,7 +401,6 @@ public:
     virtual ~ActorState();
 };
 
-class MagicTarget { public: virtual ~MagicTarget(); };
 class __multiple_inheritance Actor : public TESObjectREFR, public MagicTarget, public ActorState {};
 
 enum FLY_STATE
@@ -1341,10 +1341,6 @@ template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorWait
 
 // @f4 0x141186f40
 namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorComposite {
-class CombatBehaviorIdle {
-    float duration;
-    float elapsed;
-};
 
 class CombatBehaviorMovementIdle : public CombatBehaviorIdle {};
 class CombatTrackTargetAimController;
@@ -2555,19 +2551,6 @@ void CombatBehaviorTreeNodeObject_CombatBehaviorWaitForCondition_Enter(void* apA
 // @f4 0x141187df0
 namespace ns_CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorTrackTarget {
 
-// A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 // The stack of objects a combat behavior thread works on.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
@@ -2654,10 +2637,6 @@ template class CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitForCondition>;
 
 // @f4 0x141187e30
 namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorTrackTarget {
-struct FixedString
-{
-    const char* text;
-};
 
 extern uint32_t CombatBehaviorTreeNodeObjectBase_local_static_guard;
 extern FixedString CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorComposite_CombatBehaviorTrackTarget;
@@ -2768,36 +2747,9 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitForCondition_GetType()
 
 // @f4 0x141188010
 namespace ns_CombatBehaviorTreeValueNodeT_GetValue_OpNotEquals {
-// src: RTTI. Partial layout through the reference data preceding the Actor bases.
-class TESObjectREFR : public TESForm
-{
-    uint64_t unknown20, unknown28, unknown30, unknown38;
-    uint64_t unknown40, unknown48, unknown50, unknown58;
-    uint64_t unknown60, unknown68, unknown70, unknown78;
-    uint64_t unknown80, unknown88, unknown90, unknown98;
-    uint64_t unknownA0, unknownA8, unknownB0, unknownB8;
-    uint64_t unknownC0, unknownC8, unknownD0, unknownD8;
-    uint64_t unknownE0, unknownE8, unknownF0, unknownF8;
-    uint64_t unknown100, unknown108;
-};
 
-// src: RTTI. Partial base declarations for the Actor adjustment.
-class MagicTarget
-{
-protected:
-    virtual ~MagicTarget();
-    uint64_t unknown08, unknown10;
-};
 
-class ActorState
-{
-protected:
-    virtual ~ActorState();
-};
 
-class Actor : public TESObjectREFR, public MagicTarget, public ActorState
-{
-};
 
 // src: PC_PDB_2019 0x1410c0ca0
 class CombatBehaviorController
@@ -2838,11 +2790,6 @@ public:
     Right right;
 };
 
-// src: RTTI and the node's child and name lookup declarations.
-template <class Item, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 class CombatBehaviorTreeNode
 {
@@ -2912,7 +2859,6 @@ int CombatBehaviorTreeValueNodeT_GetValue_CombatInventory(CombatBehaviorTreeValu
 
 // @f4 0x1411880a0
 namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatState_OpOr {
-class CombatState {};
 class __multiple_inheritance Actor;
 
 extern "C" CombatState* CombatBehaviorController_GetCurrentCombatState();

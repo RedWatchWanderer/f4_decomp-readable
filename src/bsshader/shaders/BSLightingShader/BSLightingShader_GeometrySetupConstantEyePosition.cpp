@@ -9,18 +9,11 @@
 #endif
 
 #include <DirectXMath.h>
+#include "NiPoint3.h"
 
 // Private stand-ins until include/ has the types.
 
 
-// src: PDB 1.10.155 (members)
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
 
 // src: PDB 1.10.155 (base, the conversion to __m128, the constructor from __m128, operator-): the point as an SSE
 // vector (the fourth lane is not used)

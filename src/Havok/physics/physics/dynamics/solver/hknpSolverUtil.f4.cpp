@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hknpSolverInfo.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpDeactivationState.h"
 
 // @f4 0x141894c10
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -80,12 +82,9 @@ template <typename T>
 class hkBlockStream;
 
 class hknpSimulationContext;
-class hknpMotion;
-class hknpMotionProperties;
 class hknpSpaceSplitter;
 class hknpSolverData;
 class hknpSolverSumVelocity;
-struct hknpDeactivationState;
 struct hknpSpaceSplitterData;
 
 class hknpSolverVelocity

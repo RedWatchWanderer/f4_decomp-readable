@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "shared/hkObj.h"
+#include "havok_base.h"
 
 // @f4 0x1418a5090
 namespace ns_hkbReferencePoseGenerator_ctor {
@@ -215,13 +216,6 @@ void hkbReferencePoseGenerator_operator_new(unsigned long long value)
 
 // @f4 0x1418a52b0
 namespace ns_hkbReferencePoseGenerator_operator_delete {
-class hkMemoryAllocator
-{
-public:
-	virtual void Unk00();
-	virtual void Unk01();
-	virtual void blockFree(void* p, int numBytes);  // 10
-};
 
 struct hkMemoryRouter
 {

@@ -7,6 +7,8 @@
 #include "Workshop_ContextData.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
+#include "shared/CFilter.h"
+#include "OBJ_REFR.h"
 
 // src: PDB 1.10.155 (BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > constructors)
 template <class ObjectType, class HandleBaseType> class BSPointerHandle : public HandleBaseType
@@ -239,11 +241,6 @@ public:
     hkEnum<Type, hkUint8> m_type;
 };
 
-// src: PC_PDB_2019 (CFilter)
-struct CFilter
-{
-    unsigned int uiFilter;
-};
 
 // src: PDB 1.10.155 (hknpBSCustomCollisionFilter)
 class hknpBSCustomCollisionFilter : public hknpCollisionFilter
@@ -576,13 +573,6 @@ public:
     unsigned char cFormType;
 };
 
-// src: PDB 1.10.155 (OBJ_REFR)
-struct OBJ_REFR
-{
-    unsigned char unknown000[0x20];
-    TESBoundObject* pObjectReference;
-    unsigned char unknown028[0x8];
-};
 
 // src: PDB 1.10.155 (ExtraDataList)
 class ExtraDataList

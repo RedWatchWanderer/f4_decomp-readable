@@ -13,6 +13,7 @@
 #include "shared/ScaleformHeap.h"
 #include "shared/StaticDispatchReceiver_State.h"
 #include "shared/StaticDispatchReceiver_Target.h"
+#include "shared/RefObject.h"
 
 // @f4 0x1422a7250
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_system_IME_2 {
@@ -4585,7 +4586,6 @@ void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_pixelAspectRatioGet(const 
 
 // @f4 0x1422ab610
 namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_playerTypeGet {
-struct RefObject;
 
 struct RefCounted {
     uint8_t unk00[0x18];

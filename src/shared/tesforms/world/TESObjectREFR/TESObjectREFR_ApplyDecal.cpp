@@ -14,6 +14,7 @@
 #include "TESForm.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "Setting.h"
+#include "shared/CFilter.h"
 
 class bhkWorld;
 class BGSDecalGroup;
@@ -126,11 +127,6 @@ public:
     BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraList;
 };
 
-class CFilter
-{
-public:
-    uint32_t value;
-};
 
 class bhkPickData
 {

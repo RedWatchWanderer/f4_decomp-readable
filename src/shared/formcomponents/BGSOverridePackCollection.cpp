@@ -7,6 +7,8 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "TESForm.h"
+#include "BaseFormComponent.h"
 
 // @f4 0x140145a20
 namespace ns_BGSOverridePackCollection_ctor {
@@ -104,21 +106,8 @@ namespace ns_BGSOverridePackCollection_CopyComponent {
 
 // Private stand-ins until include/ has the types.
 
-class TESForm;
 class BGSListForm;
 
-// src: CommonLibF4 FormComponents.h (BaseFormComponent slots 00-06)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();                                                  // 00
-    virtual uint32_t GetFormComponentType() const;                                 // 01
-    virtual void InitializeDataComponent() = 0;                                    // 02
-    virtual void ClearDataComponent() = 0;                                         // 03
-    virtual void InitComponent();                                                  // 04
-    virtual void CopyComponent(BaseFormComponent* copy);                           // 06
-    virtual void CopyComponent(BaseFormComponent* copy, TESForm* owner);           // 05
-};
 
 // src: RTTI (BGSOverridePackCollection), members after CommonLibF4 FormComponents.h
 class BGSOverridePackCollection : public BaseFormComponent

@@ -5,10 +5,11 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "shared/BGSPackageDataList.h"
+#include "shared/BSTArrayIterator.h"
 
 class Actor;
 class TESPackage;
-class BGSPackageDataList;
 class IAIWorldLocation;
 class BSHandleRefObject {
 public:
@@ -346,13 +347,6 @@ public:
     ~BSTArrayIteratorBase() {}
 };
 
-template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
-    T* current;
-    explicit BSTArrayIterator(T* p) : current(p) {}
-    T& operator*() const { return *current; }
-    BSTArrayIterator& operator++() { ++current; return *this; }
-    bool operator!=(const BSTArrayIterator& other) const { return current != other.current; }
-};
 
 template<class T>
 class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {

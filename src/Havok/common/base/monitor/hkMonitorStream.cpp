@@ -7,27 +7,13 @@
 #include <emmintrin.h>
 #include <locale.h>
 #include "BSTArray.h"
+#include "havok_base.h"
 
 // @f4 0x141699120
 namespace ns_hkMonitorStream_resize {
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-class hkMemoryAllocator {
-public:
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-
-    template <typename T>
-    T* _bufAlloc(int& reqNumInOut) {
-        int n = reqNumInOut * static_cast<int>(sizeof(T));
-        void* p = bufAlloc(n);
-        reqNumInOut = n / static_cast<int>(sizeof(T));
-        return static_cast<T*>(p);
-    }
-};
 
 class hkMemoryRouter {
 public:
@@ -300,16 +286,6 @@ uint64_t hkMemDebugBufAlloc_char(uint64_t arg1)
 namespace ns_hkMemDebugBufFree_char {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
-// Allocator interface; only the buffer free (slot 4) is used here.
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 // Per-thread memory router; the allocator used here sits at 0x60.
 struct hkMemoryRouter

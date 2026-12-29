@@ -1,10 +1,10 @@
 // Functions of shared/tesforms/gameplay/TESScript in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSSimpleList.h"
+#include "TESForm.h"
 
 // @f4 0x1404e10e0
 namespace ns_ScriptLocals_SaveGame {
-class TESForm;
 
 // src: PC_PDB_2019 (BGSSaveGameBuffer)
 class BGSSaveGameBuffer

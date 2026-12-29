@@ -27,10 +27,24 @@
 #include "NiTransform.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/TESModel.h"
+#include "shared/HandleManager.h"
+#include "BSHandleRefObject.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/TESObjectWEAP.h"
+#include "shared/BGSObjectInstanceT.h"
+#include "NiAVObject.h"
+#include "TESObjectREFR.h"
+#include "NiPointer.h"
+#include "shared/EffectSetting.h"
+#include "BSTSingletonSDM.h"
+#include "BSTEventSink.h"
+#include "shared/BGSDefaultObjectManager.h"
+#include "TESFileContainer.h"
+#include "shared/CombatTarget.h"
+#include "shared/hknpQueryFilterData.h"
 
 // @f4 0x140fdffa0
 namespace ns_VATS_PredictCommandDamage {
-class HandleManager;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -53,23 +67,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -384,13 +381,6 @@ public:
   T *operator->() const { return m_pObject; }
 };
 
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() {
-    if (!(_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -401,22 +391,10 @@ public:
   char orientation[16];
   NiPoint3 Location;
 };
-class BGSEquipIndex;
-class TESObjectWEAP;
 class TBO_InstanceData {
 public:
   virtual ~TBO_InstanceData();
   long uiRefCount;
-};
-template <class T> class BGSObjectInstanceT {
-public:
-  T *pObject;
-  TBO_InstanceData *spInstanceData;
-  ~BGSObjectInstanceT() {
-    TBO_InstanceData *old = spInstanceData;
-    if (old && !_InterlockedDecrement(&old->uiRefCount))
-      delete old;
-  }
 };
 class Actor : public TESObjectREFR {
 public:
@@ -431,18 +409,12 @@ public:
   };
   Methods &GetMethods() { return **reinterpret_cast<Methods **>(this); }
 };
-class BGSEquipIndex {
-public:
-  unsigned index;
-};
-class NiAVObject : public NiRefObject {};
 template <int I, int J> class BSUntypedPointerHandle {
 public:
   unsigned iBits;
   BSUntypedPointerHandle() : iBits(0) {}
   BSUntypedPointerHandle(const BSUntypedPointerHandle &other) : iBits(other.iBits) {}
 };
-template <class T, class H> class BSPointerHandle : public H {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy> class BSTSmartPointer {
@@ -678,7 +650,6 @@ void VATS::SetMode(VATS_MODE_ENUM aeMode) {
 
 // @f4 0x140fe0e30
 namespace ns_VATS_GetQueuedTargetCountUnique {
-class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
@@ -812,18 +783,6 @@ public:
 
 class VATSCommand;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-    long m_uiRefCount;
-};
 
 class HitData
 {
@@ -835,17 +794,6 @@ public:
     VATSCommand* spVATSCommand;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* m_pObject;
-};
 
 class VATSCommand
 {
@@ -944,7 +892,6 @@ unsigned int VATS::GetQueuedTargetCountUnique() const
 namespace ns_VATS_ProcessAttack {
 #define VPAD8(n) virtual void n##0() throw(); virtual void n##1() throw(); virtual void n##2() throw(); virtual void n##3() throw(); virtual void n##4() throw(); virtual void n##5() throw(); virtual void n##6() throw(); virtual void n##7() throw();
 
-class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char*, unsigned*) throw();
@@ -1073,9 +1020,6 @@ public:
     }
 };
 
-struct BGSEquipIndex {
-    unsigned index;
-};
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 
 class MagicItem;
@@ -1374,7 +1318,6 @@ static inline Actor* AsActor(TESObjectREFR* ref)
     return ref->cFormType == 0x41 ? static_cast<Actor*>(ref) : 0;
 }
 
-class TESObjectWEAP;
 class TBO_InstanceData : public BSIntrusiveRefCounted {
 public:
     virtual ~TBO_InstanceData();
@@ -1393,10 +1336,6 @@ public:
     }
 };
 
-class BGSEquipIndex {
-public:
-    unsigned uiIndex;
-};
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 
 class MagicItem;
@@ -1444,7 +1383,6 @@ public:
     char pad[0xc0];
     BGSProjectileData Data;
 };
-class EffectSetting;
 extern EffectSetting* MagicItem_GetAVEffect(MagicItem*);
 extern BGSProjectile* EffectSetting_GetProjectile(EffectSetting*, bool);
 
@@ -1702,13 +1640,11 @@ void VATS::ProcessSpell(ActorMagicCaster& arCaster)
 
 // @f4 0x140fe1d30
 namespace ns_VATS_DoVATSPlayback {
-class HandleManager;
 class BGSCameraPath;
 class WeaponFiredEvent;
 class ProjectileBeginUpdateEvent;
 class TESHitEvent;
 class TESDeathEvent;
-class BSTSingletonSDMOpStaticBuffer;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -1726,28 +1662,7 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
-
-// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 // src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 // Holds the pointer only: the reference it stands for is dropped by BSScopedHandleRef below.
@@ -1861,21 +1776,7 @@ extern BGSCameraPathManager* pCameraPathManager;
 // src: reasoned name (the player's reference, the source of the camera path)
 extern TESObjectREFR* pPlayer_2;
 
-// src: PC_PDB_2019 (BSTEventSink<WeaponFiredEvent> and the other event sinks of VATS)
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-// src: PC_PDB_2019 (BSTSingletonSDM<VATS,BSTSingletonSDMOpStaticBuffer>, at 20)
-template <class T, class Buffer>
-class BSTSingletonSDM
-{
-public:
-    bool bInitialized;   // 00  src: reasoned name (the one byte of the singleton base)
-};
 
 // src: PC_PDB_2019 (VATS: four event sinks at 00 to 18, the singleton base at 20, CommandsA at 28)
 class VATS : public BSTEventSink<WeaponFiredEvent>, public BSTEventSink<ProjectileBeginUpdateEvent>,
@@ -2298,16 +2199,6 @@ extern float VATS_GetPlayerUpdateMult(VATS const *self);
 extern void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(class VATSCommand * apPtr);
 extern bool BGSCameraShot_IsInitialized(BGSCameraShot const *self);
 
-struct BSHandleRefObject {
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    long refCount;
-    void DecRefCount() {
-        unsigned count = _InterlockedDecrement(&refCount);
-        if (!(count & 0x3ff))
-            DeleteThis();
-    }
-};
 struct TESObjectREFR {
     char form[0x20];
     BSHandleRefObject handleRef;
@@ -2575,9 +2466,6 @@ public:
     long uiRefCount;   // +0x08
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 template <class T>
 class NiPointer
@@ -2654,11 +2542,6 @@ class BGSObjectInstanceT : public BGSObjectInstance
 {
 };
 
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;   // name is a guess
-};
 
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
@@ -3061,17 +2944,12 @@ namespace ns_VATS_PrepareCommandQueue {
 #define SetupSightedCommand VATS_SetupSightedCommand
 #define ReleaseCommand BSTSmartPointerIntrusiveRefCount_VATSCommand_Release
 
-class TESObjectREFR {};
 class TESAmmo {
 public:
   char formData[0x16c];
   unsigned char cFlags;
   bool IsPlayable() const { return ((cFlags >> 1) & 1) == 0; }
 };
-struct BGSEquipIndex {
-  unsigned int uiIndex;
-};
-class Actor : public TESObjectREFR {};
 extern Actor *pPlayer_2;
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 
@@ -3079,11 +2957,6 @@ class ObjectRefHandle {
 public:
   unsigned int handle;
   ObjectRefHandle(const ObjectRefHandle &other) : handle(other.handle) {}
-};
-class NiAVObject;
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
 };
 class VATSCommand {
 public:
@@ -3255,23 +3128,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: PC_PDB_2019 (TESBoundObject; 0x68 bytes)
 class TESBoundObject : public TESForm
@@ -3435,12 +3291,6 @@ public:
     BGSObjectInstanceT(T* apObject, TBO_InstanceData* apInstanceData) : BGSObjectInstance(apObject, apInstanceData) {}
 };
 
-// src: PC_PDB_2019 (BGSEquipIndex)
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;           // 00
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -3617,13 +3467,6 @@ extern SettingT<GameSettingCollection> fVATSH2HWarpDistanceMult;
 // src: PC_PDB_2019 0x143726cb8
 extern SettingT<GameSettingCollection> fVATSMeleeWarpDistanceMult;
 
-// src: PC_PDB_2019 (BSTEventSink<WeaponFiredEvent> and the other event sinks of VATS)
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 // src: PC_PDB_2019 (BSTSingletonSDM<VATS,BSTSingletonSDMOpStaticBuffer>, at 20)
 template <class T, class Buffer>
@@ -3720,46 +3563,7 @@ void VATS::SetupAttackerWarp(VATSCommand& arCommand)
 
 // @f4 0x140fe6510
 namespace ns_VATS_PredictRangedAttackCollision {
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& arPointer)
-    {
-        T* pOld = m_pObject;
-        if (pOld != arPointer.m_pObject)
-        {
-            if (arPointer.m_pObject)
-                arPointer.m_pObject->IncRefCount();
-            m_pObject = arPointer.m_pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-
-    T* m_pObject;
-};
 
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle
@@ -3996,9 +3800,6 @@ TESObjectREFR* VATS::PredictRangedAttackCollision(TESObjectREFR& arTarget, Magic
 
 // @f4 0x140fe6b30
 namespace ns_VATS_SetNextAttackAsCritical {
-class TESForm;
-class TESObjectWEAP;
-class TESObjectREFR;
 
 class TBO_InstanceData {
 public:
@@ -4021,10 +3822,6 @@ public:
 
 template <class T> class BGSObjectInstanceT : public BGSObjectInstance {};
 
-class BGSEquipIndex {
-public:
-    unsigned int index;
-};
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 
 class Actor {
@@ -4039,12 +3836,6 @@ public:
     static bool HandleEntryPoint(ENTRY_POINT aeEntryPoint, Actor* apPerkOwner, ...) throw();
 };
 
-template <class T> class NiPointer {
-public:
-    T* m_pObject;
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-};
 
 class SpellItem;
 
@@ -4128,12 +3919,6 @@ void VATS::SetNextAttackAsCritical()
 namespace ns_VATS_QueryCommandAction {
 class TESObjectREFR;
 template <unsigned Bits, unsigned Shift> class BSUntypedPointerHandle {};
-template <class T, class Base> class BSPointerHandle {
-public:
-  unsigned value;
-  BSPointerHandle() : value(0) {}
-  BSPointerHandle(const BSPointerHandle &other) : value(other.value) {}
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ReferenceHandle;
 class TESObjectREFR {
@@ -4149,7 +3934,6 @@ extern float fVATSMeleeChanceToSyncKill_uValue_str;
 
 template <class T> class BGSObjectInstanceT;
 class TESObjectWEAP;
-class BGSEquipIndex;
 class Actor {
 public:
   BGSObjectInstanceT<TESObjectWEAP> GetCurrentWeapon(BGSEquipIndex) const;
@@ -4184,19 +3968,10 @@ public:
                         : object->WeaponData.TestFlag(bit);
   }
 };
-class BGSEquipIndex {
-public:
-  unsigned uiIndex;
-};
 extern const BGSEquipIndex BGSEquipIndex_DEFAULT;
 
 extern int ActorUtils_GetAttackAction_Actor(const Actor &);
 extern bool ActionPoints_IsAttackAction(int), ActionPoints_IsMeleeAttackAction(int);
-class BGSDefaultObjectManager {
-public:
-  char form[32];
-  void *objects[394];
-};
 extern BGSDefaultObjectManager &BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 class TESActionData {
 public:
@@ -4444,7 +4219,6 @@ void UnregisterForCommandEvent(BSTEventSink<VATSCommand>& sink)
 
 // @f4 0x140fe85b0
 namespace ns_VATSUtils_StopCommandAction {
-class TESForm;
 
 class TBO_InstanceData
 {
@@ -4576,19 +4350,8 @@ public:
     T* GetObject() const { return reinterpret_cast<T*>(pObject); }
 };
 
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;
-};
 
-class NiAVObject;
 
-class BSIntrusiveRefCounted
-{
-public:
-    volatile unsigned int uiRefCount;  // +00
-};
 
 // Only the size matters here.
 struct HitData
@@ -4688,7 +4451,6 @@ void VATSUtils::StopCommandAction(const VATSCommand& arCommand, Actor& arActor)
 
 // @f4 0x140fe8750
 namespace ns_VATS_lambda_bea43af5_operator_call {
-class HandleManager;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -4709,28 +4471,7 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
-
-// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 // src: RTTI (Actor, a TESObjectREFR; form type 0x41)
 class Actor : public TESObjectREFR
@@ -4876,7 +4617,6 @@ namespace BGSBodyPartDefs
     };
 }
 
-class NiAVObject;
 class SpellItem;
 
 // src: PC_PDB_2019 (VATSCommand: BSIntrusiveRefCounted at 00; 0x130 bytes)
@@ -5033,26 +4773,7 @@ namespace ns_VATS_lambda_e0e0cb45_operator_call {
 // A melee command is dropped when its target is gone or dead, or, for commands flagged that way, when the target
 // still has more health than the threshold at iVATSStrangerMaxHP_uValue_str. Other commands are kept.
 
-// src: PC_PDB_2019 (NiRefObject, reduced: the vtable slot 1 deleter and the count)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    volatile long m_uiRefCount;   // 08
-};
-
-// src: RTTI (BSHandleRefObject: the low 10 bits of the count are references, the rest handle bits)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 // src: PC_PDB_2019 (TESForm, reduced: virtual slots 0-191 only keep the slot numbers)
 class TESForm
@@ -5372,17 +5093,6 @@ public:
     long refCount;  // 08
 };
 
-// The low 10 bits of the count are the reference count; the rest are handle bits.  src: PC_PDB_2019 (class key)
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if ((newRefCount & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 // src: PC_PDB_2019 (class key)
 template <class T>
@@ -5619,11 +5329,6 @@ template <class T>
 class BGSObjectInstanceT : public BGSObjectInstance {
 };
 
-// src: PC_PDB_2019 (class key)
-class BGSEquipIndex {
-public:
-    uint32_t index;
-};
 
 // src: PC_PDB_2019 (class key)
 class ProjectileLaunchData {
@@ -5714,18 +5419,6 @@ void CreateAttackPredictionProjectile(NiPointer<Projectile>& projectile)
 
 // @f4 0x140fe9340
 namespace ns_VATSUtils_SimulatePredictionProjectile {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-};
 extern const NiPoint3 NiPoint3_ZERO;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 template <int Bits, int Age> class BSUntypedPointerHandle {
@@ -5779,8 +5472,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -5984,78 +5675,13 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle
 {
 };
-class HandleManager;
 class MagicItem;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    long m_uiRefCount;   // +0x08
-};
 
-// The low 10 bits of the count are references, the rest are handle data.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* const& apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class TESFile;
-struct TESFileContainer { TESFile** pFiles; };
-class TESForm
-{
-public:
-    virtual ~TESForm();
 
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR
 {
 public:
@@ -6069,7 +5695,6 @@ public:
     T* Data() const { return static_cast<T*>(data); }
 };
 
-class CombatTarget;
 
 struct CombatMember
 {
@@ -6172,11 +5797,6 @@ namespace ns_VATSCameraContext_InitializeCamera {
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 typedef BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> BipedPtr;
-class BGSEquipIndex {
-  public:
-    unsigned uiIndex;
-};
-class NiAVObject {};
 class NiNode : public NiAVObject {};
 class BGSBodyPart {
   public:
@@ -6213,7 +5833,6 @@ extern NiAVObject* AIProcess_GetTorsoNode(AIProcess* self); // AIProcess::GetTor
 extern NiAVObject* BGSCameraShot_GetLocationNode(const BGSCameraShot* self);
 extern NiAVObject* BGSCameraShot_GetTargetNode(const BGSCameraShot* self);
 template <class T> class BGSObjectInstanceT;
-class TESObjectWEAP;
 // Both member calls take their return slot after the object. The scene lookup takes a handle copy by address.
 extern RefHandle* BGSSynchronizedAnimationManager_GetLeadForSceneContaining(const BGSSynchronizedAnimationManager* self, RefHandle* out, RefHandle* ahCompare);
 // GetWeaponEquipIndex returns the address of the index read by GetWeaponBone.
@@ -6556,13 +6175,6 @@ public:
 struct hknpRayCastQueryResult : public hknpCollisionResult {};
 class hknpBSWorld : public hkReferencedObject {};
 class hknpCollisionFilter;
-struct hknpQueryFilterData {
-  hknpMaterialId m_materialId;
-  hkPadSpu<unsigned> m_collisionFilterInfo;
-  hkPadSpu<hkUlong> m_userData;
-  hknpQueryFilterData() : m_materialId(hknpMaterialId::invalid()),
-      m_collisionFilterInfo(0), m_userData(0) {}
-};
 struct hknpCollisionQuery {
   hkPadSpu<hknpCollisionFilter *> m_filter;
   hknpQueryFilterData m_filterData;

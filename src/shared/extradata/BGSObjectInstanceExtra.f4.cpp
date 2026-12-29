@@ -15,6 +15,12 @@
 #include "BSScrapArray.h"
 #include "BaseFormComponent.h"
 #include "BSSpinLock.h"
+#include "shared/BSDataBufferHeapAllocator.h"
+#include "NiPoint3.h"
+#include "shared/BSTArrayIterator.h"
+#include "BSNonReentrantSpinLock.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
 
 // @f4 0x14003bae0
 namespace ns_BGSObjectInstanceExtra_Attach3D {
@@ -175,7 +181,6 @@ struct ObjectIndexData {
 typedef BGSMod::Attachment::Mod Mod;
 typedef BGSMod::ObjectIndexData ObjectIndexData;
 
-class BSDataBufferHeapAllocator;
 template <unsigned N, class Allocator> class BSTDataBuffer {
   void _AllocateBuffer(unsigned);
   char *_AllocateBlock(unsigned char, unsigned);
@@ -307,7 +312,6 @@ namespace ns_BGSObjectInstanceExtra_RemoveMod {
 // src: PC_PDB_2019 0x14003c3f0 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, struct, member and layout names of the stand-in types; untouched ranges are gaps named by their offset)
 
-class BSDataBufferHeapAllocator;
 
 template <int TBufferKind, class TBufferAllocator>
 class BSTDataBuffer
@@ -331,7 +335,6 @@ protected:
     void FreeBuffer();
 };
 
-class TESForm;
 
 namespace BGSMod
 {
@@ -653,9 +656,7 @@ unsigned int BGSObjectInstanceExtra::RemoveInvalidMods(const BGSAttachParentArra
 namespace ns_BGSObjectInstanceExtra_AttachModToReference {
 class TESBoundObject;
 class TBO_InstanceData;
-class NiPoint3;
 class BGSAttachParentArray;
-class BaseFormComponent;
 class TESObjectREFR;
 struct AttachModFunctor;
 
@@ -910,29 +911,6 @@ namespace BGSMod
     }
 }
 
-// src: PDB 1.10.155 (class BSTArrayIterator: the pointer member, the dereference, the increment and the comparison)
-template <class T>
-class BSTArrayIterator
-{
-    template <class TElement, class TArrayAllocator>
-    friend class BSTArray;
-
-public:
-    ~BSTArrayIterator() {}
-
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-protected:
-    BSTArrayIterator(T* apItem) : pCurrent(apItem) {}
-
-    T* pCurrent;
-};
 
 // src: PDB 1.10.155 (class BSTArray over the kit's allocator and base: begin, end, operator[] and AddUninitialized)
 template <class T, class TAllocator>
@@ -1072,47 +1050,8 @@ namespace ns_ExtraDataList_RemoveExtra_uchar {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);   // __imp_Sleep 0x142c175b8
 
 
-// 4 bytes, one word: 0 free, 1 taken. Both halves are inline in the game; Lock below is byte for byte the
-// out-of-line copy at 0x140004c90.
-class BSNonReentrantSpinLock {
-public:
-    void Lock() {
-        uint32_t tries = 0;
-        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&word), 1, 0) != 0) {
-            if (tries < 10000) {
-                ++tries;
-                Sleep(0);
-            } else {
-                Sleep(1);
-            }
-        }
-        _mm_mfence();
-    }
-    void Unlock() {
-        _mm_mfence();
-        _InterlockedExchange(reinterpret_cast<long*>(&word), 0);
-    }
 
-    uint32_t word;
-};
 
-// The scoped guard BSAutoLock<T, Policy> and its BSAutoLockDefaultPolicy come from the shared BSSpinLock.h (kit
-// 2026-11-23.3; Q5 refuses private copies). Its reference constructor locks without a test, its pointer constructor
-// locks only a non-null lock, and its destructor unlocks only a non-null lock: the `test reg,reg; je` before every
-// unlock. Construct from the lock object (reference) where the game shows no test before the lock call.
-//
-// The read and write policies over BSReadWriteLock (BSAutoLock*Policy<M>::Lock in the symbols) are ours.
-template <class M>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(M& m) { m.LockForRead(); }
-    static void Unlock(M& m) { m.UnlockRead(); }
-};
-
-template <class M>
-struct BSAutoLockWriteLockPolicy {
-    static void Lock(M& m) { m.LockForWrite(); }
-    static void Unlock(M& m) { m.UnlockWrite(); }
-};
 
 typedef BSAutoLock<BSSpinLock> BSSpinLockGuard;
 typedef BSAutoLock<BSNonReentrantSpinLock> BSNonReentrantSpinLockGuard;

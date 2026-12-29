@@ -12,6 +12,8 @@
 #include <new>
 #include <stdlib.h>
 #include <string.h>
+#include "BSIntrusiveRefCounted.h"
+#include "NiExtraData.h"
 
 // @f4 0x141d66e10
 namespace ns_BSConnectPoint_Parent_FindOrCreateNode {
@@ -222,11 +224,6 @@ public:
     static NiAVObject* GetObjectByName(NiAVObject* apRoot, const BSFixedString& arName, bool abTestScenegraph, bool abNoAllocate);
 };
 
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;
-};
 
 namespace BSConnectPoint
 {
@@ -379,11 +376,6 @@ struct Unknown_Functor {
 // BSTArrayBase::InitialReserve.  src: f4decomp_symbols.json
 bool BSTArrayBase_InitialReserve(BSTArrayBase* base, Unknown_Functor& functor, uint32_t count, uint32_t itemSize);
 
-// The engine's pooled string handle.  src: PC_PDB_2019 BSFixedString
-class BSFixedString {
-public:
-    const char* data;
-};
 
 // The name the connect point parents are stored under.
 extern BSFixedString BSConnectPoint_Parents_TagS;
@@ -485,8 +477,6 @@ Parents::Parents(uint32_t auiParents, const Parent* apArray) : NiExtraData(BSCon
 namespace ns_BSConnectPoint_SkinAttach_KillOldBones {
 class NiNode;
 class NiAVObject;
-class NiExtraData;
-class BSFixedString;
 class NiObjectNET {
 public:
   virtual void ObjectMethod0();

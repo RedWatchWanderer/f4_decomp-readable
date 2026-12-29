@@ -13,6 +13,20 @@
 #include <windows.h>
 #include "BSTArray_inst.h"
 #include "BSSpinLock.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
+#include "shared/NiFrustum.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "BSTSingletonImplicit.h"
+#include "ActorValue.h"
+#include "NiAVObject.h"
+#include "BSFixedString.h"
+#include "shared/FixedLengthMemoryManagementPol.h"
+#include "BSHandleRefObject.h"
+#include "shared/HandleManager.h"
+#include "shared/BSTValueRequestEvent.h"
+#include "shared/BSTOptional.h"
+#include "shared/BSTValueEvent.h"
 
 // @f4 0x140d36e50
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1006,10 +1020,6 @@ void Main_InitSceneGraph(void* owner, void* arg)
 
 // @f4 0x140d39a60
 namespace ns_Main_OnIdle_MultiBoundCulling {
-class NiFrustum {
-public:
-    float left;
-};
 
 class NiCamera {
 public:
@@ -1192,10 +1202,6 @@ public:
 };
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
 
-struct BSTObjectArenaScrapAllocBase {
-    void *allocator;
-    BSTObjectArenaScrapAllocBase();
-};
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
     void *Allocate(unsigned auiSize) const;
@@ -1845,18 +1851,7 @@ public:
 	static BSGameDataSystemUtility& QInstance();
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-	static T& QInstance();
-};
 
-class ActorValue : public BSTSingletonImplicit<ActorValue>
-{
-public:
-	void RegisterActorValues();
-};
 
 class PlayerCamera
 {
@@ -2151,7 +2146,6 @@ public:
 
 class BSFogProperty;
 class ShadowSceneNode;
-class NiAVObject;
 struct NiUpdateData {
   float fTime;
   void *pCamera;
@@ -2237,7 +2231,6 @@ public:
     MEM_CONTEXT ePrevious;
 };
 
-class BSFixedString;
 
 class UI
 {
@@ -3086,7 +3079,6 @@ public:
 	void* pData;   // 00
 };
 
-class FixedLengthMemoryManagementPol;
 
 // A string in a fixed buffer of N characters.
 template <class T, unsigned int N, class Policy>
@@ -3445,17 +3437,6 @@ template <class T, class U = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public U {
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    volatile long uiRefCount;
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&uiRefCount, -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class TESNPC {
 public:
@@ -3623,7 +3604,6 @@ public:
     T* m_pObject;
 };
 
-class HandleManager;
 
 template <class T, class M>
 class BSPointerHandleManagerInterface {
@@ -3748,21 +3728,6 @@ public:
     void* pData;
 };
 
-class TESForm
-{
-public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04(); virtual void V05();
-    virtual void V06(); virtual void V07(); virtual void V08(); virtual void V09(); virtual void V10(); virtual void V11();
-    virtual void V12(); virtual void V13(); virtual void V14(); virtual void V15(); virtual void V16(); virtual void V17();
-    virtual void V18(); virtual void V19(); virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23();
-    virtual void V24(); virtual void V25(); virtual void V26(); virtual void V27(); virtual void V28(); virtual void V29();
-    virtual void V30(); virtual void V31(); virtual void V32(); virtual void V33(); virtual void V34(); virtual void V35();
-    virtual void V36(); virtual void V37(); virtual void V38(); virtual void V39(); virtual void V40(); virtual void V41();
-    virtual void V42(); virtual void V43(); virtual void V44(); virtual void V45(); virtual void V46(); virtual void V47();
-    virtual void V48(); virtual void V49(); virtual void V50(); virtual void V51(); virtual void V52(); virtual void V53();
-    virtual void V54(); virtual void V55(); virtual void V56(); virtual void V57();
-    virtual const char* GetFormEditorID() const throw(); // slot 58 (+0x1d0)
-};
 
 template <class T> class Array : public BSTArrayHeapAllocator, public BSTArrayBase
 {
@@ -3922,10 +3887,6 @@ public:
 	PooledStringB m_second;
 };
 
-template <class T>
-class BSTValueRequestEvent
-{
-};
 
 template <class Event>
 class BSTEventSink
@@ -3935,25 +3896,6 @@ public:
 	virtual int ProcessEvent(const Event* a_event, void* a_source);
 };
 
-// An optional value: storage for one T and a flag saying whether it holds one.
-template <class T>
-class BSTOptional
-{
-public:
-	~BSTOptional() { Reset(); }
-
-	void Reset()
-	{
-		if (m_hasValue)
-		{
-			reinterpret_cast<T*>(m_storage)->~T();
-			m_hasValue = false;
-		}
-	}
-
-	__declspec(align(8)) char m_storage[sizeof(T)];
-	bool m_hasValue;
-};
 
 // The global source of value requests; value event sources register with its sink list at +0x10.
 struct ValueRequestEventSourceLayout
@@ -4117,25 +4059,10 @@ struct BSTOptional {
 
 // src: modding community (Buffout 4 PDB)
 class HUDSubtitleDisplayEvent;
-template <class Event>
-struct BSTValueRequestEvent;
 
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
 struct BSTValueEventValue;
-// A shared, reference-counted string.  src: modding community (Buffout 4 PDB)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign(other); }
-
-    // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
-
-    void* data;
-};
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
 class BSFixedStringCS {
 public:
@@ -4165,16 +4092,6 @@ struct BSTValueEventValue<HUDSubtitleDisplayEvent> {
     typedef HUDSubtitleDisplayData Type;
 };
 
-// The event a value source sends: the value, or none.  src: modding community (Buffout 4 PDB)
-template <class Event>
-struct BSTValueEvent {
-    typedef typename BSTValueEventValue<Event>::Type ValueType;
-
-    BSTValueEvent() {}
-    explicit BSTValueEvent(ValueType& value) { optionalValue = value; }
-
-    BSTOptional<ValueType> optionalValue;
-};
 
 // What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
@@ -4182,22 +4099,8 @@ enum BSEventNotifyControl {
     kStop = 1
 };
 
-template <class Event>
-class BSTEventSource;
 
-// Receives events of one type.  src: RTTI
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
-// Asks a value source for its value: the sink to send it to.  src: modding community (Buffout 4 PDB)
-template <class Event>
-struct BSTValueRequestEvent {
-    BSTEventSink<BSTValueEvent<Event> >* requester;
-};
 
 // Keeps the latest value of an event and sends it to whoever asks.  src: RTTI
 template <class Event>
@@ -4341,8 +4244,6 @@ enum BSEventNotifyControl {
     kStop = 1
 };
 
-template <class Event>
-class BSTEventSource;
 
 // Receives events of one type.  src: RTTI
 template <class Event>
@@ -4395,16 +4296,8 @@ struct PositionPlayerEvent
     EVENT_TYPE eType;
 };
 
-template <class T> class BSTEventSource;
 enum BSEventNotifyControl { kContinue };
 
-template <class T>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const T& arEvent, BSTEventSource<T>* apSource) = 0;
-};
 
 // Only the first of its five sink bases is needed here.
 class PathManagerPositionPlayerAdapter : public BSTEventSink<PositionPlayerEvent>

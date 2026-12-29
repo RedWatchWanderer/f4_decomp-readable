@@ -100,12 +100,7 @@ void hkbNullPhysicsInterface_step() {
 
 // @f4 0x141f51970
 namespace ns_hkbNullPhysicsInterface_getRigidBodyCenterOfMassImpl {
-struct hkVector4f
-{
-    __m128 m_quad;
-};
 
-class hkReferencedObject;
 
 class hkbPhysicsInterface
 {

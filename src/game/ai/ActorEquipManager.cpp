@@ -23,6 +23,9 @@
 #include "shared/PointerList.h"
 #include "shared/ReadWriteLock.h"
 #include "shared/Writer.h"
+#include "Actor.h"
+#include "BSFixedString.h"
+#include "shared/BGSObjectInstance.h"
 
 // @f4 0x140e1b9b0
 namespace ns_ActorEquipManager_lambda_3917b636_operator_call {
@@ -125,8 +128,6 @@ void Object::ObjectEquipParams_LoadGame(Buffer*b){b->BGSLoadGameBuffer_LoadDataE
 
 // @f4 0x140e1bf80
 namespace ns_ActorEquipManager_EquipSpell_BGSEquipSlot {
-class TESForm;
-class Actor;
 class SpellItem;
 class BGSEquipSlot;
 
@@ -392,7 +393,6 @@ bool ActorEquipManager::IsSlotCurrentlyBeingReplaced(TESForm* apForm, TBO_Instan
 
 // @f4 0x140e1cd00
 namespace ns_ActorEquipManager_CanEquip {
-class Actor;
 class ActorValueInfo;
 class BGSKeyword;
 class ExtraDataList;
@@ -940,7 +940,6 @@ namespace ns_ActorEquipManager_UseObject {
 class TESForm;
 class BGSKeyword;
 class TBO_InstanceData;
-class BSFixedString;
 
 class IKeywordFormBase
 {
@@ -2144,14 +2143,6 @@ int ActorEquipManager_lambda_66e60d31_operator_call(void** self, void* arg2) {
 
 // @f4 0x140e1e350
 namespace ns_ActorEquipManager_lambda_9d242117_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -2232,7 +2223,6 @@ namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_3891cba9
 // addr: 0x140e1f260
 // src: reasoned from PC_PDB_2019 0x140e1f260
 
-class TESForm;
 class TBO_InstanceData;
 class BGSEquipSlot;
 
@@ -2297,10 +2287,6 @@ ForEachResult LocalBSTArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach
 
 // @f4 0x140e1f2d0
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_3a54c598 {
-struct BGSObjectInstance
-{
-    int unused;
-};
 
 struct Entry
 {

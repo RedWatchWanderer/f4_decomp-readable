@@ -33,6 +33,31 @@
 #include "shared/PathPoint.h"
 #include "shared/SearchLimits.h"
 #include "shared/SearchSettings.h"
+#include "shared/CombatPathingGoalPolicy.h"
+#include "shared/CombatPathingGoalPolicyFindFlankCover.h"
+#include "BSScrapArray.h"
+#include "shared/BSFastNavmeshTriHandle.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/CombatPathBuilder.h"
+#include "shared/CombatPathingSearchPolicy.h"
+#include "shared/CombatPathingSearchPolicyCovered.h"
+#include "shared/CombatPathingSearchPolicyCharge.h"
+#include "shared/CombatPathingSearchPolicyFlank.h"
+#include "shared/CombatPathingSearchPolicyTunnel.h"
+#include "shared/CombatPathingGoalPolicyRetreat.h"
+#include "shared/CombatPathingGoalPolicyFlee.h"
+#include "shared/CombatPathingGoalPolicyFindValidLocation.h"
+#include "shared/CombatPathingGoalPolicyFindAttackLocation.h"
+#include "shared/CombatPathingGoalPolicyCharge.h"
+#include "shared/CombatPathingSearchPolicyStandard.h"
+#include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "TESObjectREFR.h"
+#include "Actor.h"
+#include "shared/HandleManager.h"
+#include "ActorState.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "shared/BSPointerHandleManagerInterface.h"
 
 // @f4 0x1411b9eb0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -197,23 +222,6 @@ public:
     T* m_pObject;
 };
 
-// The reference counted object a pointer handle resolves to: the low ten bits of the count are the
-// handle references, the rest belong to the manager.
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    unsigned int m_uiRefCount;
-};
 
 class Actor;
 class TESBoundObject;
@@ -270,11 +278,6 @@ public:
 
 class HandleManager;
 
-// src: PC_PDB_2019 BSPointerHandle<T>
-template <class T, class H>
-class BSPointerHandle : public H
-{
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
@@ -462,10 +465,6 @@ public:
     bool GetTargetLastSuspectedLocation(NiPoint3& arLocation) const throw();   // 0x14108d640
 };
 
-template <class T>
-class CombatEventT : public CombatEvent
-{
-};
 
 class CombatMovementEvent : public CombatEventT<CombatMovementEvent>
 {
@@ -735,22 +734,6 @@ namespace ns_CombatBehaviorContextCover_CalcCoverAdvanceChance {
 // the distance is mapped through the optimal range settings.  A threatened or invalid attack
 // location (or an attack from cover that has already failed) moves the chance towards certainty.
 
-// The reference counted object behind a pointer handle: the low bits of the count are the count,
-// the rest belongs to the handle manager.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    __forceinline unsigned int DecRefCount()
-    {
-        const unsigned int uiCount = static_cast<unsigned int>(
-            _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-
-        if ((uiCount & 0x3ff) == 0)
-            DeleteThis();
-
-        return uiCount;
-    }
-};
 
 // src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
 template <class T>
@@ -767,15 +750,7 @@ public:
 
 
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    uint64_t unk030;
-};
 
-class Actor : public TESObjectREFR
-{
-};
 
 // src: PC_PDB_2019 BSUntypedPointerHandle<21,5>  (bscore/bspointerhandlemanager.h)
 template <unsigned int FREE_LIST_BITS, unsigned int AGE_SHIFT>
@@ -793,22 +768,9 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle() { }
-    BSPointerHandle(const BSPointerHandle& arHandle) : H(arHandle) { }
-    BSPointerHandle& operator=(const BSPointerHandle& arHandle)
-    {
-        H::operator=(arHandle);
-        return *this;
-    }
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
-class HandleManager;
 
 template <class T, class M>
 class BSPointerHandleManagerInterface
@@ -906,14 +868,6 @@ public:
     bool bFirstUpdate;                               // +0x188
 };
 
-// src: PC_PDB_2019 CombatBehaviorStack  (game/ai/combat/combatbehaviorstack.h)
-class CombatBehaviorStack
-{
-public:
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize;
-    unsigned int uiSize;
-};
 
 // src: PC_PDB_2019 BSTTuple<T1,T2>  (bscore/bsttuple.h)
 template <class T1, class T2>
@@ -1214,19 +1168,6 @@ public:
     unsigned int m_uiRefCount;
 };
 
-// The handled objects keep the free-list bits of their handle in the low bits of the count.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    __forceinline unsigned int DecRefCount()
-    {
-        const unsigned int uiCount = static_cast<unsigned int>(
-            _InterlockedExchangeAdd(reinterpret_cast<long*>(&m_uiRefCount), -1) - 1);
-        if ((uiCount & 0x3ff) == 0)
-            DeleteThis();
-        return uiCount;
-    }
-};
 
 // src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
 template <class T>
@@ -1389,21 +1330,6 @@ public:
     virtual ~IMovementState();
 };
 
-// src: PC_PDB_2019 ActorState  (game/ai/actorstate.h)
-class ActorState : public IMovementState
-{
-public:
-    unsigned int nMoveMode : 14;
-    unsigned int nFlyState : 3;
-    unsigned int nLifeState : 4;
-    unsigned int nKnockState : 4;
-    unsigned int nMeleeAttackState : 3;
-    unsigned int bTalkingToPlayer : 1;
-    unsigned int bForceRun : 1;
-    unsigned int bForceSneak : 1;
-    unsigned int bHeadTracking : 1;
-    unsigned int uiStateFlags;
-};
 
 // src: PC_PDB_2019 Actor  (game/ai/actor.h)
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
@@ -1420,7 +1346,6 @@ public:
     T Flags;
 };
 
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 
 // src: PC_PDB_2019 CombatObject  (game/ai/combat/combatobject.h)
@@ -2218,18 +2143,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle() { }
-    BSPointerHandle(const BSPointerHandle& arHandle) : H(arHandle) { }
-    BSPointerHandle& operator=(const BSPointerHandle& arHandle)
-    {
-        H::operator=(arHandle);
-        return *this;
-    }
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
@@ -2261,7 +2174,6 @@ public:
     T Flags;
 };
 
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 
 // src: PC_PDB_2019 CombatObject  (game/ai/combat/combatobject.h)
@@ -2907,22 +2819,6 @@ public:
     unsigned int m_uiRefCount;
 };
 
-// The reference counted object behind a pointer handle: the low bits of the count are the count,
-// the rest belongs to the handle manager.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    __forceinline unsigned int DecRefCount()
-    {
-        const unsigned int uiCount = static_cast<unsigned int>(
-            _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-
-        if ((uiCount & 0x3ff) == 0)
-            DeleteThis();
-
-        return uiCount;
-    }
-};
 
 // src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
 template <class T>
@@ -2989,38 +2885,7 @@ public:
     virtual ~IMovementState();
 };
 
-// src: PC_PDB_2019 ActorState  (game/ai/actorstate.h)
-class ActorState : public IMovementState
-{
-public:
-    unsigned int nMoveMode : 14;
-    unsigned int nFlyState : 3;
-    unsigned int nLifeState : 4;
-    unsigned int nKnockState : 4;
-    unsigned int nMeleeAttackState : 3;
-    unsigned int bTalkingToPlayer : 1;
-    unsigned int bForceRun : 1;
-    unsigned int bForceSneak : 1;
-    unsigned int bHeadTracking : 1;
 
-    unsigned int bReanimating : 1;
-    unsigned int nWeaponState : 3;
-    unsigned int bWantBlocking : 1;
-    unsigned int bFlightBlocked : 1;
-    unsigned int nRecoil : 2;
-    unsigned int bAllowFlying : 1;
-    unsigned int bStaggered : 1;
-    unsigned int bInWrongProcessLevel : 1;
-    unsigned int nStance : 3;
-    unsigned int nGunState : 4;
-    unsigned int nInteractingState : 2;
-    unsigned int bHeadTrackRotation : 1;
-    unsigned int bInSyncAnim : 1;
-};
-
-class Actor : public TESObjectREFR, public MagicTarget, public ActorState
-{
-};
 
 // src: PC_PDB_2019 BSUntypedPointerHandle<21,5>  (bscore/bspointerhandlemanager.h)
 template <unsigned int FREE_LIST_BITS, unsigned int AGE_SHIFT>
@@ -3038,30 +2903,11 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle() { }
-    BSPointerHandle(const BSPointerHandle& arHandle) : H(arHandle) { }
-    BSPointerHandle& operator=(const BSPointerHandle& arHandle)
-    {
-        H::operator=(arHandle);
-        return *this;
-    }
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 class HandleManager;
 
-template <class T, class M>
-class BSPointerHandleManagerInterface
-{
-public:
-    static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle,
-                                NiPointer<T>& arspOut);
-};
 
 // BSPointerHandleManagerInterface<Actor,HandleManager>::GetSmartPointer under the placeholder name
 // the pack resolves by address: the resolve only reads the handle it is given and writes the smart
@@ -3123,14 +2969,6 @@ public:
     bool bFirstUpdate;                               // +0x188
 };
 
-// src: PC_PDB_2019 CombatBehaviorStack  (game/ai/combat/combatbehaviorstack.h)
-class CombatBehaviorStack
-{
-public:
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize;
-    unsigned int uiSize;
-};
 
 // src: PC_PDB_2019 BSTTuple<T1,T2>  (bscore/bsttuple.h)
 template <class T1, class T2>
@@ -3553,7 +3391,6 @@ struct AITimer {
 struct CombatBehaviorContextCover;
 template <class Context> struct CombatBehaviorContextAction {};
 class CombatSuppressiveFireRequest;
-template <class Receiver, class Event> struct CombatBehaviorEventSink {};
 class CombatBehaviorWaitBehindCover
     : public CombatBehaviorContextAction<CombatBehaviorContextCover>,
       public CombatBehaviorEventSink<CombatBehaviorWaitBehindCover,
@@ -4173,12 +4010,6 @@ public:
                         const BSFastNavmeshEdgeHandle& arEdge, float afDist) const;
 };
 
-class CombatPathingSearchPolicyCovered {
-public:
-    uint8_t unk00[0x18];
-    float CalculateCost(const CombatNavmeshSearchNode& arFrom, const CombatNavmeshSearchNode& arTo,
-                        const BSFastNavmeshEdgeHandle& arEdge, float afDist) const;
-};
 
 template <class BasePolicy>
 class CombatPathingSearchPolicyTunnel : public BasePolicy {
@@ -4330,25 +4161,7 @@ public:
                         const BSFastNavmeshEdgeHandle& arEdge, float afDist) const;
 };
 
-class CombatPathingSearchPolicyCovered {
-public:
-    uint8_t unk00[0x18];
-    float CalculateCost(const CombatNavmeshSearchNode& arFrom, const CombatNavmeshSearchNode& arTo,
-                        const BSFastNavmeshEdgeHandle& arEdge, float afDist) const;
-};
 
-template <class BasePolicy>
-class CombatPathingSearchPolicyTunnel : public BasePolicy {
-public:
-    float fTunnelCost;
-    __forceinline float CalculateCost(const CombatNavmeshSearchNode& arFrom, const CombatNavmeshSearchNode& arTo,
-                                      const BSFastNavmeshEdgeHandle& arEdge, float afDist) const {
-        if (arEdge.usEdge == 0xFFFF) {
-            return fTunnelCost;
-        }
-        return BasePolicy::CalculateCost(arFrom, arTo, arEdge, afDist);
-    }
-};
 
 template <class GoalPolicy, class SearchPolicy>
 class CombatNavmeshSearchT : public AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3> {
@@ -4773,18 +4586,6 @@ SearchNode *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyFindFlankCove
 // @f4 0x1411d02f0
 namespace ns_CombatBehaviorTreeConditionalNode_Enter_OpLessThan {
 struct CombatBehaviorTreeNode;
-struct BehaviorFrame {
-    const CombatBehaviorTreeNode* node;
-    unsigned int offset;
-};
-struct BehaviorFrames {
-    unsigned int capacity;
-    union { BehaviorFrame* heap; BehaviorFrame local[16]; } storage;
-    unsigned int size;
-    const BehaviorFrame* data() const {
-        return (capacity & 0x80000000) ? storage.local : storage.heap;
-    }
-};
 class CombatBehaviorThread {
 public:
     struct ObjectPtr {
@@ -4880,13 +4681,6 @@ struct ThreadCombatState
     __int64 timerIndex;
 };
 
-// src: PDB 1.10.155 (CombatBehaviorThread stack)
-struct CombatBehaviorStack
-{
-    unsigned char* pBuffer;
-    char pad4[4];
-    unsigned uiSize;
-};
 
 struct CombatBehaviorThread
 {
@@ -4926,11 +4720,6 @@ void __fastcall CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_E
 
 // @f4 0x1411d0fd0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlindFireFromCover_Exit {
-struct CombatBehaviorStack {
-    unsigned char* pBuffer;
-    unsigned uiBufferSize;
-    unsigned uiSize;
-};
 
 struct BehaviorFrame {
     const void* node;
@@ -5196,15 +4985,7 @@ public:
                                            float, unsigned short, unsigned char,
                                            CombatFlagsT<char>) throw();
 };
-class CombatPathingGoalPolicy {
-protected:
-  CombatNavmeshSearch *pSearch;
-};
 class CombatCoverSearch;
-class CombatPathingGoalPolicyFindFlankCover : public CombatPathingGoalPolicy {
-  CombatCoverSearch *pCoverSearch;
-  float fFlankAngle;
-};
 class CombatPathingSearchPolicyStandard {
 public:
   CombatNavmeshSearch *search;
@@ -5221,10 +5002,6 @@ extern const float real_38d1b717;
 template <class V, class K> struct BSTTuple {
   V first;
   K second;
-};
-struct BSScrapArrayAllocator {
-  void *heap, *data;
-  unsigned capacity;
 };
 extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
@@ -5543,15 +5320,7 @@ public:
                                            float, unsigned short, unsigned char,
                                            CombatFlagsT<char>) throw();
 };
-class CombatPathingGoalPolicy {
-protected:
-  CombatNavmeshSearch *pSearch;
-};
 class CombatCoverSearch;
-class CombatPathingGoalPolicyFindFlankCover : public CombatPathingGoalPolicy {
-  CombatCoverSearch *pCoverSearch;
-  float fFlankAngle;
-};
 class CombatPathingSearchPolicyStandard {
 public:
   CombatNavmeshSearch *search;
@@ -5568,10 +5337,6 @@ extern const float real_38d1b717;
 template <class V, class K> struct BSTTuple {
   V first;
   K second;
-};
-struct BSScrapArrayAllocator {
-  void *heap, *data;
-  unsigned capacity;
 };
 extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
@@ -5737,18 +5502,6 @@ public:
     virtual uint32_t GetID() const;
 };
 
-struct BSFastNavmeshTriHandle {
-    const BSFastNavmesh* pNavmesh;
-    uint16_t usTriangle;
-
-    BSFastNavmeshTriHandle() {}
-    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& arRhs)
-        : pNavmesh(arRhs.pNavmesh), usTriangle(arRhs.usTriangle) {}
-
-    __forceinline uint32_t GetKey() const {
-        return (pNavmesh->GetID() << 16) | usTriangle;
-    }
-};
 
 struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {
     NiPoint3 Location;
@@ -5818,13 +5571,6 @@ public:
     bool CheckPreferredLocation(const NiPoint3& arLocation, float afRadius) const;
 };
 
-class BSPathingRequest {
-public:
-    virtual ~BSPathingRequest();
-    uint64_t aReqPrefix[23];
-    BSPathingActorAttributes ActorAttributes;
-    uint64_t aReqSuffix[12];
-};
 
 class CombatPathingRequest : public BSPathingRequest {
 public:
@@ -5837,7 +5583,6 @@ public:
     void* pUpdatingPath;
 };
 
-class CombatPathBuilder;
 
 class CombatNavmeshSearch : public AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3> {
 public:
@@ -5851,11 +5596,6 @@ protected:
     StarNode* AddWaypoint(const StarNode* apNode);
 };
 
-class CombatPathingSearchPolicy {
-public:
-    CombatNavmeshSearch* pSearch;
-    CombatPathingRequest* pRequest;
-};
 
 class CombatPathingSearchPolicyStandard : public CombatPathingSearchPolicy {
 public:
@@ -5866,27 +5606,9 @@ public:
     bool bCanFloat;
 };
 
-class CombatPathingSearchPolicyCovered : public CombatPathingSearchPolicyStandard {
-public:
-    uint64_t aCovFields[2];
-};
 
-class CombatPathingSearchPolicyCharge : public CombatPathingSearchPolicyStandard {
-public:
-    uint64_t aChgFields[2];
-};
 
-class CombatPathingSearchPolicyFlank : public CombatPathingSearchPolicyStandard {
-public:
-    uint64_t uiFlankField;
-};
 
-template <class BasePolicy>
-class CombatPathingSearchPolicyTunnel : public BasePolicy {
-public:
-    float fTunnelCost;
-    bool bTunneled;
-};
 
 class CombatPathingGoalPolicy {
 public:
@@ -5967,37 +5689,9 @@ public:
     }
 };
 
-class CombatPathingGoalPolicyRetreat : public CombatPathingGoalPolicy {
-public:
-    uint64_t aRetreatFields[9];
-    float GetHeuristic(const CombatNavmeshSearchNode& arNode);
-};
 
-class CombatPathingGoalPolicyFlee : public CombatPathingGoalPolicyRetreat {};
 
-class CombatPathingGoalPolicyFindValidLocation : public CombatPathingGoalPolicy {
-public:
-    NiPoint3 Location;
-    bool bValid;
-};
 
-class CombatPathingGoalPolicyFindAttackLocation : public CombatPathingGoalPolicy {
-public:
-    uint64_t aAttackFields[18];
-
-    RESULT IsGoal(const CombatNavmeshSearchNode& arNode);
-
-    __forceinline bool RetryGoal(CombatNavmeshSearchNode& arNode, float& arHeuristic) const {
-        float d = pSearch->pLastSearchedNode->fHeuristic;
-        float h = (d > 0.0f) ? (d * 2.0f + 1024.0f) : 0.0f;
-        if (h < 3.402823466e+38f) {
-            arHeuristic = h;
-            ++arNode.ucGoalIndex;
-            return true;
-        }
-        return false;
-    }
-};
 
 struct CombatDirectionalSearchData {
     uint64_t aPrefix[11];
@@ -6015,25 +5709,6 @@ public:
 class CombatChargingSearchData : public CombatDirectionalSearchData {};
 class CombatFlankingSearchData : public CombatDirectionalSearchData {};
 
-class CombatPathingGoalPolicyCharge : public CombatPathingGoalPolicyFindTargetLocation {
-public:
-    NiPointer<CombatChargingSearchData> spSearchData;
-    __forceinline RESULT IsGoal(const CombatNavmeshSearchNode& arNode) {
-        RESULT res = RESULT_NONE;
-        if (spTargetLocationSearch.m_pObject) {
-            if (spTargetLocationSearch.m_pObject->eState != 3) {
-                return RESULT_NONE;
-            }
-            res = RESULT_GOAL;
-        } else {
-            res = CombatPathingGoalPolicyFindTargetLocation::IsGoal(arNode) ? RESULT_GOAL : RESULT_NONE;
-        }
-        if (res == RESULT_GOAL) {
-            spSearchData.m_pObject->uiGoalIndex = static_cast<uint32_t>(pSearch->pLastSearchedNode->iKey) & 0xFU;
-        }
-        return res;
-    }
-};
 
 class CombatPathingGoalPolicyFlank : public CombatPathingGoalPolicyFindTargetLocation {
 public:
@@ -6121,18 +5796,6 @@ public:
     virtual uint32_t GetID() const;
 };
 
-struct BSFastNavmeshTriHandle {
-    const BSFastNavmesh* pNavmesh;
-    uint16_t usTriangle;
-
-    BSFastNavmeshTriHandle() {}
-    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& arRhs)
-        : pNavmesh(arRhs.pNavmesh), usTriangle(arRhs.usTriangle) {}
-
-    __forceinline uint32_t GetKey() const {
-        return (pNavmesh->GetID() << 16) | usTriangle;
-    }
-};
 
 struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {
     NiPoint3 Location;
@@ -6202,13 +5865,6 @@ public:
     bool CheckPreferredLocation(const NiPoint3& arLocation, float afRadius) const;
 };
 
-class BSPathingRequest {
-public:
-    virtual ~BSPathingRequest();
-    uint64_t aReqPrefix[23];
-    BSPathingActorAttributes ActorAttributes;
-    uint64_t aReqSuffix[12];
-};
 
 class CombatPathingRequest : public BSPathingRequest {
 public:
@@ -6221,7 +5877,6 @@ public:
     void* pUpdatingPath;
 };
 
-class CombatPathBuilder;
 
 class CombatNavmeshSearch : public AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3> {
 public:
@@ -6235,11 +5890,6 @@ protected:
     StarNode* AddWaypoint(const StarNode* apNode);
 };
 
-class CombatPathingSearchPolicy {
-public:
-    CombatNavmeshSearch* pSearch;
-    CombatPathingRequest* pRequest;
-};
 
 class CombatPathingSearchPolicyStandard : public CombatPathingSearchPolicy {
 public:
@@ -6250,27 +5900,9 @@ public:
     bool bCanFloat;
 };
 
-class CombatPathingSearchPolicyCovered : public CombatPathingSearchPolicyStandard {
-public:
-    uint64_t aCovFields[2];
-};
 
-class CombatPathingSearchPolicyCharge : public CombatPathingSearchPolicyStandard {
-public:
-    uint64_t aChgFields[2];
-};
 
-class CombatPathingSearchPolicyFlank : public CombatPathingSearchPolicyStandard {
-public:
-    uint64_t uiFlankField;
-};
 
-template <class BasePolicy>
-class CombatPathingSearchPolicyTunnel : public BasePolicy {
-public:
-    float fTunnelCost;
-    bool bTunneled;
-};
 
 class CombatPathingGoalPolicy {
 public:
@@ -6351,37 +5983,9 @@ public:
     }
 };
 
-class CombatPathingGoalPolicyRetreat : public CombatPathingGoalPolicy {
-public:
-    uint64_t aRetreatFields[9];
-    float GetHeuristic(const CombatNavmeshSearchNode& arNode);
-};
 
-class CombatPathingGoalPolicyFlee : public CombatPathingGoalPolicyRetreat {};
 
-class CombatPathingGoalPolicyFindValidLocation : public CombatPathingGoalPolicy {
-public:
-    NiPoint3 Location;
-    bool bValid;
-};
 
-class CombatPathingGoalPolicyFindAttackLocation : public CombatPathingGoalPolicy {
-public:
-    uint64_t aAttackFields[18];
-
-    RESULT IsGoal(const CombatNavmeshSearchNode& arNode);
-
-    __forceinline bool RetryGoal(CombatNavmeshSearchNode& arNode, float& arHeuristic) const {
-        float d = pSearch->pLastSearchedNode->fHeuristic;
-        float h = (d > 0.0f) ? (d * 2.0f + 1024.0f) : 0.0f;
-        if (h < 3.402823466e+38f) {
-            arHeuristic = h;
-            ++arNode.ucGoalIndex;
-            return true;
-        }
-        return false;
-    }
-};
 
 struct CombatDirectionalSearchData {
     uint64_t aPrefix[11];
@@ -6399,25 +6003,6 @@ public:
 class CombatChargingSearchData : public CombatDirectionalSearchData {};
 class CombatFlankingSearchData : public CombatDirectionalSearchData {};
 
-class CombatPathingGoalPolicyCharge : public CombatPathingGoalPolicyFindTargetLocation {
-public:
-    NiPointer<CombatChargingSearchData> spSearchData;
-    __forceinline RESULT IsGoal(const CombatNavmeshSearchNode& arNode) {
-        RESULT res = RESULT_NONE;
-        if (spTargetLocationSearch.m_pObject) {
-            if (spTargetLocationSearch.m_pObject->eState != 3) {
-                return RESULT_NONE;
-            }
-            res = RESULT_GOAL;
-        } else {
-            res = CombatPathingGoalPolicyFindTargetLocation::IsGoal(arNode) ? RESULT_GOAL : RESULT_NONE;
-        }
-        if (res == RESULT_GOAL) {
-            spSearchData.m_pObject->uiGoalIndex = static_cast<uint32_t>(pSearch->pLastSearchedNode->iKey) & 0xFU;
-        }
-        return res;
-    }
-};
 
 class CombatPathingGoalPolicyFlank : public CombatPathingGoalPolicyFindTargetLocation {
 public:
@@ -6529,8 +6114,6 @@ void BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Insert(Array<Item24>
 void BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(void* arr1a8, Item40* item);
 }
 
-struct CombatPathingGoalPolicyFindFlankCover {};
-struct CombatPathingSearchPolicyStandard {};
 template <class T0, class T1>
 struct CombatNavmeshSearchTunnel {
     uint8_t pad000[0x178];

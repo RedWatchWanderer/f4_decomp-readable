@@ -26,6 +26,10 @@
 #include "shared/ScatterTableCounts.h"
 #include "shared/TraversalChildren.h"
 #include "shared/TraversalNode.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "BSTArray_inst.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x140171220
 namespace ns_BGSAttachTechniques_lambda_3917b636_operator_call {
@@ -122,10 +126,6 @@ int BGSAttachTechniques_lambda_8070c6ed_operator_call(CheckAll* state, Unused* u
 namespace ns_RefAttachTechniqueInput_Clear {
 struct SceneObject;
 
-struct FixedString
-{
-    const char* text;
-};
 
 struct RefAttachTechniqueInput
 {
@@ -677,19 +677,6 @@ bool BGSMultiTechniqueAttach::Attach(AttachArgs* a_args)
 
 // @f4 0x140172270
 namespace ns_BGSMultiTechniqueAttach_Detach {
-class NiAVObject {
-public:
-  void **methods;
-  long m_uiRefCount;
-  void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-  void DecRefCount() {
-    long count = _InterlockedDecrement(&m_uiRefCount);
-    if (count == 0) {
-      typedef void (*DeleteFn)(NiAVObject *);
-      reinterpret_cast<DeleteFn>(methods[1])(this);
-    }
-  }
-};
 template <class T> class NiPointer {
 public:
   T *m_pObject;
@@ -922,7 +909,6 @@ public:
 	T* m_object;
 };
 
-class NiAVObject;
 
 // A BSTArray of NiPointer<NiAVObject>: data, capacity, then the array base holding the size.
 class NiAVObjectNiPtrArray
@@ -1244,23 +1230,7 @@ protected:
     static void UpdateInitState(char* apBuffer, unsigned int* apInitFence) throw();
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    long DecRefCount() throw() {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0)
-            DeleteThis();
-        return count;
-    }
-
-    volatile long m_uiRefCount;
-};
-
-class NiAVObject : public NiRefObject {
-};
 
 template <class T>
 class NiPointer {
@@ -2829,36 +2799,8 @@ uint32_t BSTArray_BSPSysArrayEmitter_BSTArrayHeapAllocator_Add(PointerArray* arr
 
 // @f4 0x140174a10
 namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_Add {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
 
-    long refCount;
-};
-
-// src: RTTI (class key)
-class NiAVObject : public NiRefObject {
-};
-
-// A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& other) : object(other.object)
-    {
-        T* pointer = other.object;
-        if (pointer) {
-            pointer->IncRefCount();
-        }
-        object = pointer;
-    }
-
-    T* object;
-};
 
 // BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>
 struct NiAVObjectNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -3228,12 +3170,6 @@ void BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_DestructItems(RefCounte
 
 // @f4 0x140174e80
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_NiAVObject_BGSAttachTechniques_2 {
-struct HashEntry
-{
-    uint64_t key;
-    uint32_t value;
-    HashEntry* next;
-};
 
 struct HashTable
 {
@@ -3512,7 +3448,6 @@ namespace ns_BGSMultiTechniqueAttach_IsValidMultiAttach {
 // carries the attach tag with value 1 and every child under that parent also
 // carries the tag.
 
-class BSFixedString;
 class NiNode;
 
 class NiObjectNET {
@@ -4350,7 +4285,6 @@ void BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_SetName(NameBuffer* bu
 
 // @f4 0x140176230
 namespace ns_BGSMultiTechniqueAttach_Shutdown {
-class BSFixedString;
 extern BSFixedString kBGSMultiTechniqueAttachTag; // kBGSMultiTechniqueAttachTag
 
 namespace BSAttachTechniques
@@ -4383,22 +4317,8 @@ protected:
     static void UpdateInitState(char* pBuffer, unsigned int* pFence);
 };
 
-class NiAVObject : public NiRefObject {};
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        T* pOld = m_pObject;
-        if (pOld)
-            pOld->DecRefCount();
-    }
-    T* m_pObject;
-};
 
-template <class T, class Allocator> class BSTArray;
 
 template <class Key, class Value>
 struct BSTScatterTableDefaultKVStorage
@@ -4414,7 +4334,6 @@ struct BSTScatterTableEntry : BSTScatterTableDefaultKVStorage<Key, Value>
 };
 
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 // Scatter table field names are guesses from their use here; offsets are the real ones.
 template <class Key, class Value>

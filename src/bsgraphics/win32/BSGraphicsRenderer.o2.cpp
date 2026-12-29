@@ -10,11 +10,6 @@
 
 // @f4 0x142af5c70
 namespace ns_init_NVHBAO_bBackgroundAOEnable {
-// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
-struct SettingLifetime
-{
-    ~SettingLifetime();
-};
 
 // Dynamic initializer of NVHBAO::bBackgroundAOEnable: files the allocation under context 99 and adds the
 // setting to its INI preference collection.
@@ -60,11 +55,6 @@ void init_NVHBAO_bBackgroundAOEnable()
 
 // @f4 0x142af5ce0
 namespace ns_init_NVHBAO_bBlurEnable {
-// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
-struct SettingLifetime
-{
-    ~SettingLifetime();
-};
 
 // src: placeholder name init_NVHBAO_bBlurEnable (dynamic initializer for 'bBlurEnable', PC_PDB_2019 0x142af5ce0)
 
@@ -102,11 +92,6 @@ int init_NVHBAO_bBlurEnable()
 
 // @f4 0x142af5d50
 namespace ns_init_NVHBAO_bBlurSharpnessProfileEnable {
-// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
-struct SettingLifetime
-{
-    ~SettingLifetime();
-};
 
 // src: placeholder name init_NVHBAO_bBlurSharpnessProfileEnable (dynamic initializer for 'bBlurSharpnessProfileEnable', PC_PDB_2019 0x142af5d50)
 
@@ -144,11 +129,6 @@ int init_NVHBAO_bBlurSharpnessProfileEnable()
 
 // @f4 0x142af5dc0
 namespace ns_init_NVHBAO_bDepthThresholdEnable {
-// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
-struct SettingLifetime
-{
-    ~SettingLifetime();
-};
 
 // src: placeholder name init_NVHBAO_bDepthThresholdEnable (dynamic initializer for 'bDepthThresholdEnable', PC_PDB_2019 0x142af5dc0)
 
@@ -186,11 +166,6 @@ int init_NVHBAO_bDepthThresholdEnable()
 
 // @f4 0x142af5e30
 namespace ns_init_NVHBAO_bEnable {
-// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
-struct SettingLifetime
-{
-    ~SettingLifetime();
-};
 
 // src: placeholder name init_NVHBAO_bEnable (dynamic initializer for 'bEnable', PC_PDB_2019 0x142af5e30)
 
@@ -247,9 +222,6 @@ struct ContextScope {
     ~ContextScope() { etMemContextS = previous; }
 };
 
-struct SettingLifetime {
-    ~SettingLifetime();   // Setting::~Setting
-};
 
 struct SettingInit : SettingLifetime {
     __forceinline SettingInit()
@@ -268,11 +240,6 @@ int init_BSGraphics_bShaderCache()
 
 // @f4 0x142af5f10
 namespace ns_init_NVHBAO_eBlurRadius {
-// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
-struct SettingLifetime
-{
-    ~SettingLifetime();
-};
 
 // src: placeholder name init_NVHBAO_eBlurRadius (dynamic initializer for 'eBlurRadius', PC_PDB_2019 0x142af5f10)
 
@@ -310,11 +277,6 @@ int init_NVHBAO_eBlurRadius()
 
 // @f4 0x142af5f80
 namespace ns_init_NVHBAO_eDepthClampMode {
-// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
-struct SettingLifetime
-{
-    ~SettingLifetime();
-};
 
 // src: placeholder name init_NVHBAO_eDepthClampMode (dynamic initializer for 'eDepthClampMode', PC_PDB_2019 0x142af5f80)
 
@@ -474,9 +436,6 @@ struct ContextScope {
     ~ContextScope() { etMemContextS = previous; }
 };
 
-struct SettingLifetime {
-    ~SettingLifetime();   // Setting::~Setting
-};
 
 struct SettingInit : SettingLifetime {
     __forceinline SettingInit()

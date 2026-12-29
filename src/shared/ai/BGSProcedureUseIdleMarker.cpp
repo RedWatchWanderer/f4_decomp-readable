@@ -21,6 +21,21 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
 #include "BSFixedString.h"
+#include "shared/DispatchSink.h"
+#include "shared/Dispatcher.h"
+#include "Actor.h"
+#include "BSPointerHandle.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/IAIWorldLocation.h"
+#include "TESObjectREFR.h"
+#include "BSTArray_inst.h"
+#include "shared/BGSPackageDataList.h"
+#include "shared/IBSTCreator.h"
+#include "BSTSingletonImplicit.h"
+#include "BSHandleRefObject.h"
+#include "AITimeStamp.h"
+#include "shared/BGSProcedureParamInfo.h"
+#include "MemoryManager.h"
 
 // @f4 0x140709450
 namespace ns_BGSProcedureUseIdleMarker_lambda_3917b636_operator_call {
@@ -46,47 +61,7 @@ struct Record {
     volatile uint32_t flags;
 };
 
-// Receiver at 0x100 inside the dispatcher.
-struct DispatchSink {
-    uint32_t unk00;
-};
 
-// Global dispatcher; only the sink at 0x100 is used here.
-struct Dispatcher {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
-    uint64_t unkC8;
-    uint64_t unkD0;
-    uint64_t unkD8;
-    uint64_t unkE0;
-    uint64_t unkE8;
-    uint64_t unkF0;
-    uint64_t unkF8;
-    DispatchSink sink;
-};
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
@@ -171,7 +146,6 @@ struct ObjectRefHandle
     uint32_t uiHandle;
 };
 
-class Actor;
 class TESPackage;
 
 // src: PC_PDB_2019 (BGSProcessParams, reduced)
@@ -385,7 +359,6 @@ void BGSProcedureUseIdleMarker::Process(ProcedureContext* context)
 // @f4 0x140709700
 namespace ns_BGSProcedureUseIdleMarker_InitSDM {
 class BGSProcedureUseIdleMarker; // src: RTTI
-class IProcedure;                // src: RTTI
 
 class BSFixedString // src: RTTI
 {
@@ -592,10 +565,6 @@ public:
     uint32_t handle;
 };
 
-template <class T, class U>
-class BSPointerHandle : public U
-{
-};
 
 class TESObjectREFR
 {
@@ -799,13 +768,6 @@ int BGSProcedureUseIdleMarkerExecState::ProcessEvent(Event* ev, void* __formal)
 
 // @f4 0x140709b90
 namespace ns_BGSProcedureUseIdleMarkerExecState_SaveGame {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject
@@ -899,14 +861,6 @@ public:
 
 class CustomActorPackageData;
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    volatile long m_refCount;   // 08
-};
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
@@ -953,57 +907,8 @@ struct PathingStreamSaveGame
     BGSSaveGameBuffer* m_buffer;    // 08
 };
 
-// src: RTTI (IAIWorldLocation)
-class IAIWorldLocation
-{
-public:
-    virtual ~IAIWorldLocation();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void vf0a();
-    virtual void vf0b();
-    virtual void vf0c();
-    virtual void vf0d();
-    virtual void vf0e();
-    virtual void vf0f();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    // src: reasoned name (slot 23, the type name saved before the location)
-    virtual const BSFixedString& GetSaveTypeName() const;
-    virtual void SaveGame(BGSSaveFormBuffer* buffer) const;       // slot 24
-};
 
-// src: RTTI (IPackageData)
-class IPackageData
-{
-public:
-    virtual ~IPackageData();
-};
 
-// src: PC_PDB_2019 (IProcedureTreeExecState)
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, CustomActorPackageData* apCustomData);   // slot 6
-};
 
 // src: PC_PDB_2019 (AITimeStamp)
 struct AITimeStamp
@@ -1089,17 +994,7 @@ public:
     Handle m_handle;
 };
 
-class TESObjectREFR;
 
-// src: symbol map (BSTArray<T, BSTArrayHeapAllocator>::SetSize)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    bool SetSize(uint32_t size);
-
-    T& operator[](uint32_t index) const { return static_cast<T*>(data)[index]; }
-};
 
 // src: symbol map (BGSLoadGameBuffer)
 class BGSLoadGameBuffer
@@ -1134,14 +1029,6 @@ class IPackageDataAIWorldLocationHandle : public IPackageDataAIWorldLocationHand
 {
 };
 
-// src: PC_PDB_2019 (BGSPackageDataList)
-class BGSPackageDataList
-{
-public:
-    IPackageData* GetByUID(uint8_t uid) const;
-
-    uint8_t pad00[0x18];
-};
 
 // src: PC_PDB_2019 (CustomActorPackageData)
 class CustomActorPackageData
@@ -1152,46 +1039,7 @@ public:
     void* pProcedureExecState;          // 20
 };
 
-// src: RTTI (IAIWorldLocation)
-class IAIWorldLocation
-{
-public:
-    virtual ~IAIWorldLocation();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void vf0a();
-    virtual void vf0b();
-    virtual void vf0c();
-    virtual void vf0d();
-    virtual void vf0e();
-    virtual void vf0f();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    // src: reasoned name (slot 25, reads the location back)
-    virtual void LoadGame(BGSLoadFormBuffer* buffer);
-};
 
-// src: symbol map (IBSTCreator<IAIWorldLocation>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const;          // slot 1
-};
 
 // src: symbol map (BSTFactoryManager<BSFixedString, IBSTCreator<T>, 16, BSTSingletonImplicit>)
 template <class Key, class Creator, int N, template <class> class Singleton>
@@ -1242,24 +1090,9 @@ public:
     Entry* m_entries;           // 1a0
 };
 
-// src: symbol map (BSTSingletonImplicit<T>::QInstance)
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IAIWorldLocation>, 16, BSTSingletonImplicit> AIWorldLocationFactory;
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    volatile long m_refCount;   // 08
-};
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
@@ -1325,19 +1158,6 @@ struct AITimeStamp
     float m_time;
 };
 
-// src: PC_PDB_2019 (IProcedureTreeExecState)
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, CustomActorPackageData* apCustomData);   // slot 7
-};
 
 // src: RTTI (TESForm)
 class TESForm
@@ -1424,16 +1244,6 @@ namespace ns_BGSProcedureUseIdleMarkerExecState_ProcessHigh {
 class Actor;
 class TESObjectREFR;
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject() throw();
-    virtual void DeleteThis() throw();
-    long refCount;
-    void DecRefCount() throw() {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 template<unsigned Bits, unsigned Age> class BSUntypedPointerHandle {
 public:
     unsigned value;
@@ -1527,7 +1337,6 @@ public:
     void SetNodeFailed() throw();
 };
 
-class AITimeStamp { public: float fTime; };
 class TESIdleForm;
 
 class BGSProcedureUseIdleMarkerExecState {
@@ -1876,10 +1685,8 @@ bool BGSLoadGameBuffer_LoadFormID_TESIdleForm_BGSProcedureUseIdleMarker(void* a_
 // @f4 0x14070af30
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureUseIdleMarker {
 class BGSProcedureUseIdleMarker;
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class IProcedure;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
 template <class T>
@@ -2080,11 +1887,6 @@ ScrapArray::ScrapArray(uint32_t a, uint32_t count)
 namespace ns_BGSProcedureUseIdleMarker_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedureUseIdleMarker)
 
-struct BGSProcedureParamInfo
-{
-    const char* name;
-    uint32_t type;
-};
 
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -2187,7 +1989,6 @@ void AllocatorArray::BSTArray_TESIdleForm_BSScrapArrayAllocator_dtor_BGSProcedur
 
 // @f4 0x14070b220
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureUseIdleMarker {
-class IProcedure;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -2221,8 +2022,6 @@ IBSTCreator<IProcedure>* AutoRegisterCreator_BGSProcedureUseIdleMarker_BSTCreate
 
 // @f4 0x14070b270
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureUseIdleMarker {
-class IProcedure;
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised

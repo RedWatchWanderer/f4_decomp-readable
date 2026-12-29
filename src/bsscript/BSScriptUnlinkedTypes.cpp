@@ -19,6 +19,8 @@
 #include "shared/SetTable.h"
 #include "shared/StringHandle.h"
 #include "BSFixedString.h"
+#include "shared/BSTArrayIterator.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14278aa00
 namespace ns_BSScript_UnlinkedTypes_InstructionStream_ctor_uint {
@@ -74,10 +76,6 @@ Container* BSScript_UnlinkedTypes_InstructionStream_ctor_uint(Container* contain
 namespace ns_BSScript_UnlinkedTypes_InstructionStream_ctor_BSTArray {
 class ScrapHeap;
 
-struct MemoryManager
-{
-    ScrapHeap* GetThreadScrapHeap();
-};
 
 struct SourceEntry
 {
@@ -1425,10 +1423,6 @@ void BSScript::UnlinkedTypes::Function::Clear() {
 
 // @f4 0x14278cc90
 namespace ns_BSScript_UnlinkedTypes_Function_GetArgument {
-struct FixedString
-{
-    const char* text;
-};
 
 struct FixedStringArray
 {
@@ -1589,10 +1583,6 @@ bool Record::BSScript_UnlinkedTypes_Function_SignatureMatches(const Record& othe
 
 // @f4 0x14278dc00
 namespace ns_BSScript_UnlinkedTypes_Function_AddToStringTable {
-struct FixedString
-{
-    void* data;
-};
 
 struct ScrapArray
 {
@@ -2821,23 +2811,6 @@ namespace BSContainer {
     };
 }
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-private:
-    T* pCurrent;
-};
 
 // src: PC_PDB_2019 (class and member names)
 template <class T, class Allocator>
@@ -2879,13 +2852,6 @@ public:
     void Deallocate(void* pBlock);
 };
 
-// The scrap-heap block of a BSTArray: its heap, then the data and capacity.  src: PC_PDB_2019 (class name)
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* pScrapHeap;
-    void* data;
-    uint32_t capacity;
-};
 
 namespace BSContainer {
     // Deletes each element it visits.  src: PC_PDB_2019 (class name)
@@ -3166,31 +3132,6 @@ public:
     uint8_t unknown000[0x90];
 };
 
-// src: PDB 1.10.155 (class template BSTArray over the kit's allocator and base: the constructor, the
-// destructor and Clear; BSScrapArray<T> is BSTArray<T, BSScrapArrayAllocator>)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-    ~BSTArray() { Clear(true); }
-
-    void Clear(bool abFreeMemory)
-    {
-        T* pElement = static_cast<T*>(this->QBuffer());
-        if (pElement)
-        {
-            const unsigned int uiCount = size;
-            for (unsigned int uiElement = 0; uiElement < uiCount; ++uiElement)
-            {
-                pElement->~T();
-                ++pElement;
-            }
-            if (abFreeMemory) this->Deallocate();
-            size = 0;
-        }
-    }
-};
 
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult: the enumerators)
 namespace BSContainer
@@ -4682,14 +4623,6 @@ void AllocatorArray::BSScrapArray_BSScript_UnlinkedTypes_PropertyGroupInfo_dtor(
 
 // @f4 0x1427918c0
 namespace ns_BSScrapArray_BSScript_UnlinkedTypes_StructOrderInfo_dtor {
-// Scrap-heap block of a BSScrapArray.
-class BSScrapArrayAllocator
-{
-public:
-    void* allocator;
-    void* data;         // 0x08
-    uint32_t capacity;  // 0x10
-};
 
 void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* allocator);
 void BSTArrayBase_dtor(BSTArrayBase* base);
@@ -4899,10 +4832,6 @@ void BSTScatterTableBase_dtor_uint_BSTScatterTableScrapAllocator(HashTable* tabl
 namespace ns_BSTScatterTableBase_dtor_uchar_BSTScatterTableScrapAllocator {
 struct ScrapHeap;
 
-struct FixedString
-{
-    const char* text;
-};
 
 struct TableEntry
 {
@@ -5457,7 +5386,6 @@ void std_Func_class_operator_call_TypeInfo(char* apThis)
 
 // @f4 0x1427922c0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_uchar {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -6142,7 +6070,6 @@ EventSink* EventSink::BSScript_UnlinkedTypes_CountInstructionInfo_scalar_deletin
 
 // @f4 0x1427928d0
 namespace ns_BSScript_UnlinkedTypes_FunctionDebugInfo_scalar_deleting_dtor {
-struct MemoryManager;
 struct FixedString;
 struct BufferStorage;
 

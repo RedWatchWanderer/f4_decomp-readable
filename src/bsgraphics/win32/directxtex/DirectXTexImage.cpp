@@ -5,6 +5,7 @@
 #include <new>
 #include <dxgiformat.h>
 #include "MemoryManager.h"
+#include "shared/TexMetadata.h"
 
 // @f4 0x141d3ed90
 namespace ns_DirectX_ScratchImage_Initialize {
@@ -181,17 +182,6 @@ struct Image
     static void* operator new[](size_t size) { return operator_new_array(size); }
 };
 
-struct TexMetadata
-{
-    size_t      width;
-    size_t      height;
-    size_t      depth;
-    size_t      arraySize;
-    size_t      mipLevels;
-    uint32_t    miscFlags;
-    DXGI_FORMAT format;
-    uint32_t    dimension;
-};
 
 struct ScratchImage
 {
@@ -255,17 +245,6 @@ struct Image
     static void* operator new[](size_t size) { return operator_new_array(size); }
 };
 
-struct TexMetadata
-{
-    size_t      width;
-    size_t      height;
-    size_t      depth;
-    size_t      arraySize;
-    size_t      mipLevels;
-    uint32_t    miscFlags;
-    DXGI_FORMAT format;
-    uint32_t    dimension;
-};
 
 struct ScratchImage
 {
@@ -365,17 +344,6 @@ struct Image
     static void* operator new[](size_t size) { return operator_new_array(size); }
 };
 
-struct TexMetadata
-{
-    size_t      width;
-    size_t      height;
-    size_t      depth;
-    size_t      arraySize;
-    size_t      mipLevels;
-    uint32_t    miscFlags;
-    DXGI_FORMAT format;
-    uint32_t    dimension;
-};
 
 struct ScratchImage
 {
@@ -478,17 +446,6 @@ struct Image
     static void* operator new[](size_t size) { return operator_new_array(size); }
 };
 
-struct TexMetadata
-{
-    size_t      width;
-    size_t      height;
-    size_t      depth;
-    size_t      arraySize;
-    size_t      mipLevels;
-    uint32_t    miscFlags;
-    DXGI_FORMAT format;
-    uint32_t    dimension;
-};
 
 struct ScratchImage
 {
@@ -552,17 +509,6 @@ struct Image
     static void* operator new[](size_t size) { return operator_new_array(size); }
 };
 
-struct TexMetadata
-{
-    size_t      width;
-    size_t      height;
-    size_t      depth;
-    size_t      arraySize;
-    size_t      mipLevels;
-    uint32_t    miscFlags;
-    DXGI_FORMAT format;
-    uint32_t    dimension;
-};
 
 struct ScratchImage
 {
@@ -656,17 +602,6 @@ struct Image
     static void* operator new[](size_t size) { return operator_new_array(size); }
 };
 
-struct TexMetadata
-{
-    size_t      width;
-    size_t      height;
-    size_t      depth;
-    size_t      arraySize;
-    size_t      mipLevels;
-    uint32_t    miscFlags;
-    DXGI_FORMAT format;
-    uint32_t    dimension;
-};
 
 struct ScratchImage
 {
@@ -782,17 +717,6 @@ struct Image
     static void* operator new[](size_t size) { return operator_new_array(size); }
 };
 
-struct TexMetadata
-{
-    size_t      width;
-    size_t      height;
-    size_t      depth;
-    size_t      arraySize;
-    size_t      mipLevels;
-    uint32_t    miscFlags;
-    DXGI_FORMAT format;
-    uint32_t    dimension;
-};
 
 struct ScratchImage
 {
@@ -853,17 +777,6 @@ struct Image
     static void* operator new[](size_t size) { return operator_new_array(size); }
 };
 
-struct TexMetadata
-{
-    size_t      width;
-    size_t      height;
-    size_t      depth;
-    size_t      arraySize;
-    size_t      mipLevels;
-    uint32_t    miscFlags;
-    DXGI_FORMAT format;
-    uint32_t    dimension;
-};
 
 struct ScratchImage
 {
@@ -966,17 +879,6 @@ struct Image
     uint8_t*    pixels;
 };
 
-struct TexMetadata
-{
-    size_t      width;
-    size_t      height;
-    size_t      depth;
-    size_t      arraySize;
-    size_t      mipLevels;
-    uint32_t    miscFlags;
-    DXGI_FORMAT format;
-    uint32_t    dimension;
-};
 
 struct ScratchImage
 {
@@ -1042,17 +944,6 @@ enum TEX_DIMENSION
     TEX_DIMENSION_TEXTURE3D = 4
 };
 
-struct TexMetadata
-{
-    size_t      width;
-    size_t      height;
-    size_t      depth;
-    size_t      arraySize;
-    size_t      mipLevels;
-    uint32_t    miscFlags;
-    DXGI_FORMAT format;
-    TEX_DIMENSION dimension;
-};
 
 struct ScratchImage
 {

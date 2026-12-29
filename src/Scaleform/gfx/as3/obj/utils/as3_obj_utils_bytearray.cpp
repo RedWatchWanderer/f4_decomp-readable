@@ -16,6 +16,9 @@
 #include "shared/ScaleformHeap.h"
 #include "shared/SecondBase.h"
 #include "shared/ThunkInfo.h"
+#include "shared/RefObject.h"
+#include "shared/ASStringNode.h"
+#include "shared/CheckResult.h"
 
 // @f4 0x14229bb50
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_ByteArray_4 {
@@ -4414,8 +4417,6 @@ struct UnboxArgV1_29f0e0 {
     UnboxArgV1_29f0e0(VM& vm_, Value& result_, unsigned int argc_, Value const* argv_, DefArgs1 const& da);
 };
 
-struct CheckResult {
-};
 
 CheckResult Scaleform_GFx_AS3_Value_Convert2Int32(Value const* self, CheckResult* result, long* out);
 
@@ -4435,8 +4436,6 @@ UnboxArgV1_29f0e0::UnboxArgV1_29f0e0(VM& vm_, Value& result_, unsigned int argc_
 
 // @f4 0x14229f1e0
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_long_ctor_AS3_Obj_Utils_All {
-struct CheckResult {
-};
 
 struct Value {
     unsigned long Flags;
@@ -7728,7 +7727,6 @@ namespace Scaleform
 // @f4 0x1422a2880
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_Get_ulong {
 struct FindResult;
-struct RefObject;
 
 struct RefCounted
 {
@@ -10504,7 +10502,6 @@ void Scaleform_GFx_AS3_Classes_fl_utils_ByteArray_defaultObjectEncodingGet(const
 // @f4 0x1422a5110
 namespace ns_Scaleform_GFx_AS3_Classes_fl_utils_ByteArray_defaultObjectEncodingSet {
 struct FindResult;
-struct RefObject;
 
 struct Inner {
     uint8_t unk00[0x80];
@@ -10638,11 +10635,6 @@ void Scaleform_GFx_AS3_Instances_fl_utils_Timer_delaySet(Record* self, void*, do
 
 // @f4 0x1422a51c0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_endianGet {
-struct ASStringNode
-{
-    char reserved[0x18];
-    int RefCount;
-};
 
 struct ASString
 {
@@ -10771,7 +10763,6 @@ void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_endianSet(FlagsObject* objec
 // @f4 0x1422a52e0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Proxy_flash_proxycallProperty {
 struct FindResult;
-struct RefObject;
 
 struct ObjectB;
 
@@ -10834,7 +10825,6 @@ void Scaleform_GFx_AS3_Instances_fl_utils_Proxy_flash_proxycallProperty(ObjectA*
 // @f4 0x1422a5330
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Proxy_flash_proxydeleteProperty {
 struct FindResult;
-struct RefObject;
 
 struct Counted {
     uint32_t unk00;
@@ -10899,7 +10889,6 @@ void Scaleform_GFx_AS3_Instances_fl_utils_Proxy_flash_proxydeleteProperty(Outer*
 // @f4 0x1422a5380
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Proxy_flash_proxygetDescendants {
 struct FindResult;
-struct RefObject;
 
 struct RefCounted {
     uint64_t unk00;
@@ -10960,7 +10949,6 @@ void Scaleform_GFx_AS3_Instances_fl_utils_Proxy_flash_proxygetDescendants(Contex
 // @f4 0x1422a53d0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Proxy_flash_proxygetProperty {
 struct FindResult;
-struct RefObject;
 
 struct RefObj {
     uint64_t unk00;
@@ -11021,7 +11009,6 @@ void Scaleform_GFx_AS3_Instances_fl_utils_Proxy_flash_proxygetProperty(Context* 
 // @f4 0x1422a5420
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Proxy_flash_proxyhasProperty {
 struct FindResult;
-struct RefObject;
 
 struct TargetObject {
     uint64_t unk00;
@@ -11147,7 +11134,6 @@ void Proxy::isAttribute(bool&, const Value&)
 // @f4 0x1422a54a0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Proxy_flash_proxynextName {
 struct FindResult;
-struct RefObject;
 
 struct RefCounted
 {
@@ -11215,7 +11201,6 @@ void Scaleform_GFx_AS3_Instances_fl_utils_Proxy_flash_proxynextName(Source* self
 // @f4 0x1422a54f0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Proxy_flash_proxynextNameIndex {
 struct FindResult;
-struct RefObject;
 
 struct RefCounted {
     uint64_t unk00;
@@ -11277,7 +11262,6 @@ void Scaleform_GFx_AS3_Instances_fl_utils_Proxy_flash_proxynextNameIndex(Outer* 
 // @f4 0x1422a5540
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Proxy_flash_proxynextValue {
 struct FindResult;
-struct RefObject;
 
 struct RefObj {
     uint64_t unk00;
@@ -12050,11 +12034,6 @@ struct AS3VM
     void* m80;
 };
 
-struct ASStringNode
-{
-    uint8_t pad0[0x18];
-    int RefCount;
-};
 
 struct ASString
 {

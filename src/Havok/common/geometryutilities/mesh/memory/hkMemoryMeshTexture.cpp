@@ -5,6 +5,7 @@
 #include "shared/GameObject.h"
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
+#include "havok_base.h"
 
 // @f4 0x141f5d3f0
 namespace ns_hkMemoryMeshTexture_Sampler_sample {
@@ -121,7 +122,6 @@ void hkMemoryMeshTexture_getData(hkMemoryMeshTexture* const object, unsigned cha
 
 // @f4 0x141f5d4d0
 namespace ns_hkMemoryMeshTexture_setData {
-struct hkResult { int res; hkResult() : res(0) {} };
 class hkMemoryAllocator { public: virtual void v0(); };
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
@@ -371,36 +371,8 @@ public:
 // src: Havok (hkString::strCmp; bound as a namespace-level function, so it cannot sit beside the class above)
 int hkString_strCmp(const char* a, const char* b);
 
-// src: Havok (hkBool)
-class hkBool
-{
-public:
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    operator bool() const { return m_bool != 0; }
-    hkBool operator==(bool e) const { return (m_bool != 0) == e; }
-    hkBool operator!=(bool e) const { return (m_bool != 0) != e; }
 
-    char m_bool;
-};
 
-// src: Havok (hkEnum<ENUM, STORAGE>)
-template <class ENUM, class STORAGE>
-class hkEnum
-{
-public:
-    bool operator!=(const hkEnum& e) const { return m_storage != e.m_storage; }
-
-    STORAGE m_storage;
-};
-
-// src: Havok (hkStringPtr: string pointer with an ownership flag in bit 0)
-class hkStringPtr
-{
-public:
-    const char* cString() const { return reinterpret_cast<const char*>(m_stringAndFlag & ~(unsigned __int64)1); }
-
-    unsigned __int64 m_stringAndFlag;
-};
 
 // src: Havok (hkString::strCmp on strings that may be null)
 inline int compareStrings(const char* a, const char* b)
@@ -413,18 +385,6 @@ inline int compareStrings(const char* a, const char* b)
     return b ? -1 : 0;
 }
 
-// src: Havok (hkArray<T>)
-template <class T>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    const T* begin() const { return m_data; }
-
-    T* m_data;                 // 00
-    int m_size;                // 08
-    int m_capacityAndFlags;    // 0c
-};
 
 // src: Havok (hkReferencedObject)
 class hkReferencedObject
@@ -518,11 +478,6 @@ namespace hkMeshTexture {
     };
 }
 
-template <typename E, typename S>
-struct hkEnum {
-    S m_storage;
-    hkEnum(E e) : m_storage(static_cast<S>(e)) {}
-};
 
 template struct hkEnum<hkMeshTexture::TextureUsageType, signed char>;
 }   // namespace ns_hkEnum_hkMeshTexture_FilterMode_signed_char_ctor
@@ -643,13 +598,6 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 // hkBaseObject vtable.
 extern const void* hkBaseObject_vftable[];
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
 // The router's heap allocator pointer sits at +0x58.
 inline hkMemoryAllocator& GetThreadHeap()
@@ -658,13 +606,6 @@ inline hkMemoryAllocator& GetThreadHeap()
     return **reinterpret_cast<hkMemoryAllocator**>(static_cast<uint8_t*>(router) + 0x58);
 }
 
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-
-    const char* m_stringAndFlag;
-};
 
 class hkMemoryMeshTexture
 {
@@ -704,24 +645,8 @@ void* hkMemoryMeshTexture::Sampler::hkMemoryMeshTexture_Sampler_scalar_deleting_
 
 // @f4 0x141f5d9c0
 namespace ns_hkArrayBase_unsigned_char_append {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
 
-    hkResultEnum m_enum;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {

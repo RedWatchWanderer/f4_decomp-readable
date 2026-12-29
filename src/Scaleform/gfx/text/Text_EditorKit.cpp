@@ -12,6 +12,8 @@
 #include "shared/Member18_Object.h"
 #include "shared/Member28_Object.h"
 #include "shared/RefCounted.h"
+#include "shared/ScaleformHeap.h"
+#include "shared/MemoryHeap.h"
 
 // @f4 0x1423ec010
 namespace ns_Scaleform_Ptr_Scaleform_GFx_Text_CompositionString_ctor_Text_EditorKit {
@@ -550,16 +552,6 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_GFx_Text_CompositionString_operato
 
 // @f4 0x1423ecea0
 namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_CompositionStringBase {
-struct ScaleformHeap {
-    const void* const* dispatch;
-
-    void Free(void* memory)
-    {
-        enum { FreeSlot = 12 };
-        typedef void (*FreeFunction)(ScaleformHeap*, void*);
-        reinterpret_cast<FreeFunction>(dispatch[FreeSlot])(this, memory);
-    }
-};
 
 extern ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 
@@ -646,22 +638,6 @@ void* Scaleform_GFx_Text_CompositionString_scalar_deleting_dtor(void* apThis, un
 
 // @f4 0x1423ecf60
 namespace ns_Scaleform_Render_Text_CompositionStringBase_scalar_deleting_dtor {
-// The engine's global memory heap. Only the slot this code calls is known; the others keep placeholder names.
-struct MemoryHeap {
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Free(void* block);
-};
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 

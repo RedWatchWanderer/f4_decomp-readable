@@ -6,6 +6,10 @@
 #include <cstdint>
 #include "hkPlanarPrelude.h"
 #include "shared/hkRefObj.h"
+#include "shared/hkPseudoRandomGenerator.h"
+#include "hkbContext.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
+#include "shared/hkbVariableBindingSet.h"
 
 // @f4 0x141de3b60
 namespace ns_finishLoadedObjecthkbFootIkControlsModifierLeg {
@@ -146,12 +150,10 @@ namespace ns_hkbFootIkControlsModifier_Leg_scalar_deleting_dtor {
 // unit:   -Zi -W4 -WX- -Ox -Ob1 -Oi -Ot -GF -Gm- -MD -GS- -fp:fast -Zc:wchar_t -Zc:forScope -GR -YuBehavior/Behavior/hkbBehavior.h -Gd -TP
 // source: Havok/Behavior/Behavior/Classes/Reflections/hkbFootIkControlsModifierReflection.cpp (submit form: comments, line map and layout checks left out; full header: hklayout.h)
 class hkClass;
-class hkPseudoRandomGenerator;
 class hkbBehaviorGraph;
 class hkbBehaviorGraphData;
 class hkbBindable;
 class hkbBindableCollector;
-class hkbContext;
 class hkbEventBase;
 class hkbEventPayload;
 class hkbEventProperty;
@@ -160,7 +162,6 @@ class hkbFootIkControlsModifier;
 struct hkbFootIkGains;
 class hkbGenerateNodesJob;
 class hkbGenerator;
-class hkbGeneratorPartitionInfo;
 class hkbGeneratorSyncInfo;
 class hkbModifier;
 class hkbNode;
@@ -171,7 +172,6 @@ class hkbStateListener;
 class hkbStateMachine;
 class hkbSymbolIdMap;
 struct hkbSyncVariableSetup;
-class hkbVariableBindingSet;
 class hkbVariableValueSet;
 enum hkbNodeType {};
 class hkbEventBase

@@ -47,6 +47,33 @@
 #include "shared/ScatterTableEntry.h"
 #include "shared/TargetHandle.h"
 #include "shared/TreeBlock.h"
+#include "BSPointerHandle.h"
+#include "TESFileContainer.h"
+#include "BSHandleRefObject.h"
+#include "shared/HandleManager.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "BSReadWriteLock.h"
+#include "shared/BSTArrayIterator.h"
+#include "BSTSingletonImplicit.h"
+#include "hknpCollisionTypes.h"
+#include "hknpSolverInfo.h"
+#include "shared/hkDiagonalizedMassProperties.h"
+#include "shared/hknpShapeKeyPath.h"
+#include "hkcdRay.h"
+#include "shared/BGSLocalizedString.h"
+#include "NiPointer.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "BSTEventSink.h"
+#include "BSExtraData.h"
+#include "shared/Visitor.h"
+#include "IKeywordFormBase.h"
+#include "shared/HandleRefObject.h"
+#include "ENUM_FORM_ID.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "BSTArray_inst.h"
+#include "shared/hknpShapeQueryInfo.h"
+#include "shared/HashEntry.h"
+#include "havok_base.h"
 
 // @f4 0x14021d3b0
 namespace ns_Workshop_lambda_a0bd3c64_operator_call {
@@ -177,7 +204,6 @@ int Workshop_lambda_e4fa9703_operator_call(Object* apArg1, void* apArg2)
 // @f4 0x14021d520
 namespace ns_Workshop_lambda_1e128cbe_operator_call {
 struct ExtraDataList;
-struct ReferenceHandle;
 struct VisitState;
 struct ReferenceFilter;
 struct FormFileList;
@@ -511,7 +537,6 @@ int Workshop_lambda_6cf27b34_operator_call(Owner* self, void* key)
 // @f4 0x14021d8b0
 namespace ns_Workshop_lambda_7ea01dca_operator_call {
 struct ExtraDataList;
-struct ReferenceHandle;
 struct VisitState;
 struct ReferenceSet;
 struct FormFileList;
@@ -1386,14 +1411,6 @@ uint32_t Array::BSTArray_Add_BSTTuple3(RefPtr* item, float value, int flags)
 namespace ns_BSTArray_Add_NiPointer_TESObjectREFR_BSScrapArrayAllocator_PlayerCharacter {
 struct ScrapHeap;
 
-// Array block taken from a scrap heap.  src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    virtual void v00();    // +0x00 vtable
-    void** data;           // +0x08
-    uint32_t capacity;     // +0x10
-};
 
 // Handle-counted part of a tracked object: reference count in the low ten bits of a flags word.
 class HandleRefObject
@@ -1639,7 +1656,6 @@ uint32_t AddUnique_hknpBodyId_BSTObjectArenaScrapAlloc_32(ChunkedQueue* queue, c
 
 // @f4 0x14021f080
 namespace ns_AddUnique_BSPointerHandle_TESObjectREFR {
-class TESObjectREFR;
 
 template <unsigned int BITS, unsigned int MASK>
 class BSUntypedPointerHandle {
@@ -1648,9 +1664,6 @@ public:
     bool operator==(const BSUntypedPointerHandle& rhs) const { return m_handle == rhs.m_handle; }
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -2053,27 +2066,6 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
 // @f4 0x140220020
 namespace ns_BSTArray_ConstructItems_BSTTuple3_int {
 class TESFileArray;
-struct TESFileContainer { const TESFileArray* array; };
-class TESForm {
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;
-    unsigned iFormFlags, iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis() throw();
-    long refCount;
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
-class TESObjectREFR : public TESForm, public BSHandleRefObject {};
-class HandleManager;
 template<class T, class Manager>
 class BSPointerHandleManagerInterface {
 public:
@@ -2420,11 +2412,6 @@ public:
     bhkNPCollisionObject*& operator[](uint32_t auiIndex) { return static_cast<bhkNPCollisionObject**>(data)[auiIndex]; }
 };
 
-// The scrap-heap allocator of an object arena.  src: PC_PDB_2019 BSTObjectArenaScrapAllocBase
-class BSTObjectArenaScrapAllocBase {
-public:
-    ScrapHeap* pScrapHeap;
-};
 
 // src: PC_PDB_2019 BSTObjectArenaScrapAlloc
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
@@ -4893,12 +4880,6 @@ uint32_t ElementArray::BSTArray_ForEach_lambda_74f91fcb(Visitor* visitor)
 namespace ns_BGSInventoryList_ForEach_lambda_77471199 {
 // src: PC_PDB_2019 0x140222660
 
-struct BSReadWriteLock {
-    void LockForRead();
-    void UnlockRead();
-    uint32_t threadId;
-    uint32_t lockCount;
-};
 
 struct BSAutoReadLock {
     BSReadWriteLock* pLock;
@@ -5554,22 +5535,6 @@ class TESBoundObject : public TESForm
 {
 };
 
-// A position in an array.
-template <class T>
-class BSTArrayIterator
-{
-public:
-    explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    T& operator*() const { return *pEntry; }
-    BSTArrayIterator& operator++()
-    {
-        ++pEntry;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pEntry != arOther.pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -6126,13 +6091,7 @@ int ItemArray::BSTArray_ForEach_lambda_f4a1570d(TypeVisitor& visit)
 // @f4 0x1402235a0
 namespace ns_ActorValue_ForEachActorValue_lambda_4ff8b408 {
 class ActorValueInfo;
-class TESForm;
 
-// src: PC_PDB_2019 (BSTSingletonImplicit<T>)
-template <class T>
-struct BSTSingletonImplicit {
-    static T& QInstance();
-};
 
 // src: PC_PDB_2019 (BSTArray<T> as used here: storage, capacity, count)
 template <class T>
@@ -7888,9 +7847,6 @@ void TESDataHandler_ForEachFormOfType_lambda_a75a944e(ListOwner* owner, int inde
 // @f4 0x140224d00
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_cc0c30fc {
 class TESFile;
-struct TESFileContainer {
-    TESFile** files;
-};
 
 
 class TESForm : public BaseFormComponent {
@@ -7912,26 +7868,11 @@ public:
     TESForm* objects[394];
 };
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 namespace Workshop {
 bool WorkshopCanShowRecipe(BGSConstructibleObject* apRecipe, BGSKeyword* apFilter);
 }
 
-template <class T>
-class BSTArrayIterator {
-public:
-    BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    bool operator!=(const BSTArrayIterator& aRhs) const { return pEntry != aRhs.pEntry; }
-    BSTArrayIterator& operator++() { ++pEntry; return *this; }
-    T& operator*() const { return *pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -7964,7 +7905,6 @@ struct WorkshopRecipeFilterFunctor {
     }
 };
 
-enum ENUM_FORM_ID : int;
 
 class TESDataHandler {
 public:
@@ -8059,9 +7999,7 @@ struct GridAdjacencyMapNode {
 };
 }
 
-struct BSTScatterTableDefaultKVStorage {};
 template <class T> struct BSTScatterTableDefaultHashPolicy {};
-template <class T> struct BSTScatterTableHeapAllocator {};
 template <class T, template <class> class H> struct BSTSet {};
 
 template <class K, class V, class S>
@@ -8397,19 +8335,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A form.  src: RTTI
 class TESForm {
@@ -8961,7 +8886,6 @@ extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_77471199(TESObjectREFR
 
 // @f4 0x140225b60
 namespace ns_ExtraDataList_ForEachLinkedRefChild_lambda_1066354e {
-struct Form;
 struct FormVisitor;
 
 struct ReadLock
@@ -9069,7 +8993,6 @@ void ExtraDataList_ForEachLinkedRefChild_lambda_1066354e(ExtraDataOwner* owner, 
 
 // @f4 0x140225c30
 namespace ns_ExtraDataList_ForEachLinkedRefChild_lambda_19e96a0f {
-struct Form;
 struct FormVisitor;
 
 struct ReadLock
@@ -9461,9 +9384,6 @@ namespace BSContainer {
 using BSContainer::ForEachResult;
 
 class TESWorldSpace;
-class BGSLocalizedString {
-    const char* pData;
-};
 
 class TESFullName {
 public:
@@ -9474,13 +9394,10 @@ public:
 template <class T>
 struct BSTSmartPointer { T* pPtr; };
 template <class T>
-struct NiPointer { T* m_pObject; };
-template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {};
 
 template <class T> struct BSTScatterTableTraits {};
 template <class T> struct BSTScatterTableDefaultHashPolicy {};
-template <class T> struct BSTScatterTableHeapAllocator {};
 template <class T> struct BSTHashMapTraits {};
 template <class T> struct BSTScatterTableEntry;
 
@@ -9504,7 +9421,6 @@ struct BSTSet : BSTHashMapTraits<T>, BSTScatterTableBase<T> {};
 class ExtraDataList;
 class TESObjectLAND;
 class NavMeshArray;
-class TESObjectREFR;
 namespace BGSWaterCollisionManager { class AutoWater; class BGSWaterUpdateI; }
 
 class TESObjectCELL : public TESForm, public TESFullName {
@@ -9533,11 +9449,6 @@ public:
     TESWorldSpace* pWorldSpace;
 };
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 namespace BSResource { namespace Archive2 { struct StreamOpenedEvent; } }
 struct PositionPlayerEvent;
 class GridDistantArray;
@@ -9641,7 +9552,6 @@ public:
 
 namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
 class PositionPlayerEvent;
-template<class Event> class BSTEventSink { public: virtual ~BSTEventSink(); };
 
 class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
 public:
@@ -9724,7 +9634,6 @@ public:
 
 namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
 class PositionPlayerEvent;
-template<class Event> class BSTEventSink { public: virtual ~BSTEventSink(); };
 
 class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
 public:
@@ -9806,7 +9715,6 @@ public:
 
 namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
 class PositionPlayerEvent;
-template<class Event> class BSTEventSink { public: virtual ~BSTEventSink(); };
 
 class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
 public:
@@ -9972,7 +9880,6 @@ namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_4f1c626a {
 // src: reasoned from PC_PDB_2019 0x140226f00
 // BGSTypedFormValuePair::ForEachPair with a forwarding closure
 
-class TESForm;
 
 template <class T1, class T2>
 struct BSTTuple;
@@ -9986,11 +9893,6 @@ namespace Workshop
     void AggregateItemAndCount(BSScrapArray<BSTTuple<T*, uint32_t>>& items, T* form, uint32_t count);
 }
 
-struct Form
-{
-    uint8_t unk_00[0x1a];
-    uint8_t formType;
-};
 
 struct Pair
 {
@@ -10378,7 +10280,6 @@ public:
 
 };
 
-class TESObjectREFR;
 
 // src: PC_PDB_2019 (TESForm::GetFormByNumericID)
 class TESForm
@@ -10504,8 +10405,6 @@ namespace ns_ExtraDataList_ForEachPowerLink_SplineUtils_FindOtherEndpointFunc {
 // src: public symbol name, PC_PDB_2019 0x140227430
 // ExtraDataList::ForEachPowerLink<SplineUtils::FindOtherEndpointFunc>(arFunc)
 
-class BSReadWriteLock;
-class BSExtraData;
 class BaseExtraList;
 class TESForm;
 struct Handle;
@@ -10531,12 +10430,6 @@ public:
     RefHandle TESObjectREFR_GetHandle();
 };
 
-class BSReadWriteLock {
-public:
-    uint32_t m_lock;
-    uint32_t m_readerCount;
-    uint32_t m_writerThreadId;
-};
 
 class BSAutoReadLock {
 public:
@@ -10935,7 +10828,6 @@ struct BSAutoLock
     BSSpinLock* lock;
 };
 
-struct Visitor;
 struct Item;
 
 int Workshop_lambda_0d86108d_operator_call(Visitor* visitor, Item* item) throw();
@@ -11061,7 +10953,6 @@ int32_t TESObjectCELL_ForEachReference_lambda_1ffa9604(Object* self, Argument* a
 
 // @f4 0x140227f40
 namespace ns_BGSConstructibleObject_ForEachRequiredItem_lambda_ecc49ca6 {
-class TESForm;
 
 template <class T1, class T2>
 struct BSTTuple
@@ -11218,8 +11109,6 @@ class BSUntypedPointerHandle {
 public:
     unsigned iBits;
 };
-template<class T, class Handle>
-class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
 class TESObjectREFR : public TESForm {
@@ -11252,17 +11141,9 @@ class BSFixedStringCS {
 public:
     BSStringPool::Entry* pData;
 };
-class BGSLocalizedString {
-public:
-    BSFixedStringCS StringData;
-};
 class TESFullName : public BaseFormComponent {
 public:
     BGSLocalizedString strFullName;
-};
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
 };
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
 public:
@@ -11341,10 +11222,6 @@ public:
     TBO_InstanceData* GetInstanceData() const;
 };
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class IKeywordFormBase {
 public:
@@ -11357,10 +11234,6 @@ public:
     virtual bool HasKeyword(const BGSKeyword*, const TBO_InstanceData*) const;
 };
 
-class BSIntrusiveRefCounted {
-public:
-    unsigned int uiRefCount;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
@@ -11445,10 +11318,6 @@ struct FormHeader {
     uint8_t type;
 };
 
-struct HandleRefObject {
-    const void* dispatch;
-    uint32_t refCount;
-};
 
 struct SinkArrayStorage {
     void** data;
@@ -11543,10 +11412,6 @@ struct FormHeader {
     uint8_t type;
 };
 
-struct HandleRefObject {
-    const void* dispatch;
-    uint32_t refCount;
-};
 
 struct SinkArrayStorage {
     void** data;
@@ -14319,7 +14184,6 @@ bool BSTBTreePolicy_RemoveEntry_TESObjectREFR(Pool* self, Node** pp, void* a, vo
 // @f4 0x14022a640
 namespace ns_BSTBTreePolicy_RemoveEntry_TESObjectREFR_uint {
 class ScrapHeap;
-class TESObjectREFR;
 
 template <class T>
 class BSTScrapSet
@@ -14331,10 +14195,6 @@ public:
     };
 };
 
-struct BSTObjectArenaScrapAllocBase
-{
-    ScrapHeap* pScrapHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase
 {
@@ -14752,7 +14612,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESObjectREFR_BSTArray_
 
 // @f4 0x14022ad60
 namespace ns_BSTScatterTableBase_SetAtImpl_PowerUtils_GridConnection_BSTSetKeyValuePolicy_BSTScatterTableKernel {
-struct HashEntry;
 struct InsertPolicy;
 
 struct HashTable
@@ -15014,12 +14873,6 @@ public:
     virtual void Apply(void* apData);         // slot 45
 };
 
-template <class T> class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class NiAVObject
 {
@@ -15541,7 +15394,6 @@ public:
     NiTObjectArray children;
 };
 
-class Visitor;
 
 uint32_t Workshop_lambda_c4c3ab25_operator_call(Visitor* visitor, NiNode* node);
 
@@ -16644,47 +16496,6 @@ void hkArrayUtil_construct_hknpBodyCinfo(int64_t argument1,uint32_t argument2)
 
 // @f4 0x14022e550
 namespace ns_hkArrayUtil_destruct_hknpShapeInstance {
-// src: reasoned (Havok hkReferencedObject: the low 16 bits of the word count references, the high 16 bits hold the
-// memory size, 0 for objects that are not reference counted)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void deleteThisReferencedObject();
-
-    void addReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-        }
-    }
-
-    void removeReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((uint16_t)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union {
-        volatile long memSizeAndRefCount;
-        struct {
-            uint16_t refCount;
-            uint16_t memSize;
-        };
-    };
-};
 
 // An hkRefPtr<T>; its destructor releases and clears the pointer.  src: reasoned (Havok hkRefPtr)
 struct LocalHkRefPtr {
@@ -16817,19 +16628,7 @@ inline void swap(T& a, T& b) {
 }
 }
 
-// Havok math and collision query types (hkTransformf, hknpCollisionQueryCollector,
-// hknpFlippedGetClosestPointsQueryCollector)  // src: RTTI
-struct hkVector4f {
-    __m128 m_quad;
-};
 
-struct hkSimdFloat32 {
-    __m128 m_real;
-
-    void operator=(const hkSimdFloat32& other) {
-        m_real = other.m_real;
-    }
-};
 
 struct hkRotationf {
     hkVector4f m_col0;
@@ -16874,8 +16673,6 @@ struct hkTransformf {
 
 extern "C" hkSimdFloat32 g_vectorfConstants_34_m128_f32_0;
 
-struct hknpShape;
-struct hknpShapeQueryInfo;
 struct hknpCollisionQueryContext;
 
 struct hknpShapeKeyInfo {
@@ -16999,19 +16796,7 @@ inline void swap(T& a, T& b) {
 }
 }
 
-// Havok math and collision query types (hkTransformf, hknpCollisionQueryCollector,
-// hknpFlippedGetClosestPointsQueryCollector)  // src: RTTI
-struct hkVector4f {
-    __m128 m_quad;
-};
 
-struct hkSimdFloat32 {
-    __m128 m_real;
-
-    void operator=(const hkSimdFloat32& other) {
-        m_real = other.m_real;
-    }
-};
 
 struct hkRotationf {
     hkVector4f m_col0;
@@ -17056,8 +16841,6 @@ struct hkTransformf {
 
 extern "C" hkSimdFloat32 g_vectorfConstants_34_m128_f32_0;
 
-struct hknpShape;
-struct hknpShapeQueryInfo;
 struct hknpCollisionQueryContext;
 
 struct hknpShapeKeyInfo {
@@ -17181,19 +16964,7 @@ inline void swap(T& a, T& b) {
 }
 }
 
-// Havok math and collision query types (hkTransformf, hknpCollisionQueryCollector,
-// hknpFlippedGetClosestPointsQueryCollector)  // src: RTTI
-struct hkVector4f {
-    __m128 m_quad;
-};
 
-struct hkSimdFloat32 {
-    __m128 m_real;
-
-    void operator=(const hkSimdFloat32& other) {
-        m_real = other.m_real;
-    }
-};
 
 struct hkRotationf {
     hkVector4f m_col0;
@@ -17238,8 +17009,6 @@ struct hkTransformf {
 
 extern "C" hkSimdFloat32 g_vectorfConstants_34_m128_f32_0;
 
-struct hknpShape;
-struct hknpShapeQueryInfo;
 struct hknpCollisionQueryContext;
 
 struct hknpShapeKeyInfo {
@@ -17365,20 +17134,7 @@ inline void swap( T& a, T& b )
 }
 }
 
-struct hkVector4f // src: RTTI
-{
-    __m128 m_quad;
-};
 
-struct hkSimdFloat32 // src: RTTI
-{
-    __m128 m_real;
-
-    void operator=( const hkSimdFloat32& other )
-    {
-        m_real = other.m_real;
-    }
-};
 
 struct hkRotationf // src: RTTI
 {
@@ -17426,8 +17182,6 @@ struct hkTransformf // src: RTTI
 
 extern "C" hkSimdFloat32 g_vectorfConstants_34_m128_f32_0;
 
-struct hknpShape;
-struct hknpShapeQueryInfo;
 struct hknpCollisionQueryContext;
 
 struct hknpShapeKeyInfo // src: reasoned
@@ -17561,20 +17315,7 @@ inline void swap( T& a, T& b )
 }
 }
 
-struct hkVector4f // src: RTTI
-{
-    __m128 m_quad;
-};
 
-struct hkSimdFloat32 // src: RTTI
-{
-    __m128 m_real;
-
-    void operator=( const hkSimdFloat32& other )
-    {
-        m_real = other.m_real;
-    }
-};
 
 struct hkRotationf // src: RTTI
 {
@@ -17622,8 +17363,6 @@ struct hkTransformf // src: RTTI
 
 extern "C" hkSimdFloat32 g_vectorfConstants_34_m128_f32_0;
 
-struct hknpShape;
-struct hknpShapeQueryInfo;
 struct hknpCollisionQueryContext;
 
 struct hknpShapeKeyInfo // src: reasoned
@@ -17755,19 +17494,7 @@ inline void swap(T& a, T& b) {
 }
 }
 
-// Havok math and collision query types (hkTransformf, hknpCollisionQueryCollector,
-// hknpFlippedGetClosestPointsQueryCollector)  // src: RTTI
-struct hkVector4f {
-    __m128 m_quad;
-};
 
-struct hkSimdFloat32 {
-    __m128 m_real;
-
-    void operator=(const hkSimdFloat32& other) {
-        m_real = other.m_real;
-    }
-};
 
 struct hkRotationf {
     hkVector4f m_col0;
@@ -17812,8 +17539,6 @@ struct hkTransformf {
 
 extern "C" hkSimdFloat32 g_vectorfConstants_34_m128_f32_0;
 
-struct hknpShape;
-struct hknpShapeQueryInfo;
 struct hknpCollisionQueryContext;
 
 struct hknpShapeKeyInfo {
@@ -17939,20 +17664,7 @@ inline void swap( T& a, T& b )
 }
 }
 
-struct hkVector4f // src: RTTI
-{
-    __m128 m_quad;
-};
 
-struct hkSimdFloat32 // src: RTTI
-{
-    __m128 m_real;
-
-    void operator=( const hkSimdFloat32& other )
-    {
-        m_real = other.m_real;
-    }
-};
 
 struct hkRotationf // src: RTTI
 {
@@ -18000,8 +17712,6 @@ struct hkTransformf // src: RTTI
 
 extern "C" hkSimdFloat32 g_vectorfConstants_34_m128_f32_0;
 
-struct hknpShape;
-struct hknpShapeQueryInfo;
 struct hknpCollisionQueryContext;
 
 struct hknpShapeKeyInfo // src: reasoned
@@ -18251,10 +17961,6 @@ public:
 // The thread-local slot of the thread's memory router (its stack allocator comes first).  src: reasoned
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-// class key unknown (no RTTI)
-class hkAabb {
-    uint8_t data[32];  // src: reasoned (the size the code uses)
-};
 
 // Frees numElements Ts taken from the thread's Havok stack allocator (blocks are 128-byte multiples).
 // src: modding community (Buffout 4 PDB)
@@ -18272,7 +17978,6 @@ void hkDeallocateStack<hkAabb>(hkAabb* elements, int numElements)
 
 // @f4 0x140230790
 namespace ns_unwrapLodShapeClosestPointsFunc_1_Workshop {
-class hknpBody;
 class hknpShapeKeyMask;
 class hknpTriangleShape;
 class hknpShapeTagCodec;
@@ -18290,9 +17995,6 @@ struct hknpCollisionQueryContext
     unsigned int m_externallyAllocatedTriangles;
 };
 
-struct hknpMaterialId : hkHandle<hkUint16, 0x7fff, hknpMaterialId>
-{
-};
 
 struct hknpQueryFilterData
 {
@@ -18476,7 +18178,6 @@ void unwrapLodShapeClosestPointsFunc_1_Workshop(hknpCollisionQueryContext* query
 
 // @f4 0x140230a60
 namespace ns_unwrapLodShapeClosestPointsFunc_2_Workshop {
-class hknpBody;
 class hknpShapeKeyMask;
 class hknpTriangleShape;
 class hknpShapeTagCodec;
@@ -18494,9 +18195,6 @@ struct hknpCollisionQueryContext
     unsigned int m_externallyAllocatedTriangles;
 };
 
-struct hknpMaterialId : hkHandle<hkUint16, 0x7fff, hknpMaterialId>
-{
-};
 
 struct hknpQueryFilterData
 {
@@ -18687,7 +18385,6 @@ void unwrapLodShapeClosestPointsFunc_2_Workshop(hknpCollisionQueryContext* query
 
 // @f4 0x140230d90
 namespace ns_unwrapLodShapeClosestPointsFunc_0_Workshop {
-class hknpBody;
 class hknpShapeKeyMask;
 class hknpTriangleShape;
 class hknpShapeTagCodec;
@@ -18705,9 +18402,6 @@ struct hknpCollisionQueryContext
     unsigned int m_externallyAllocatedTriangles;
 };
 
-struct hknpMaterialId : hkHandle<hkUint16, 0x7fff, hknpMaterialId>
-{
-};
 
 struct hknpQueryFilterData
 {
@@ -18892,7 +18586,6 @@ void unwrapLodShapeClosestPointsFunc_0_Workshop(hknpCollisionQueryContext* query
 
 // @f4 0x140231060
 namespace ns_unwrapLodShapeShapeCastFunc_1_Workshop {
-class hknpBody;
 class hknpShapeKeyMask;
 class hknpTriangleShape;
 class hknpShapeTagCodec;
@@ -19027,12 +18720,6 @@ struct hknpCollisionQuery
     hkPadSpu<hkUint8> m_levelOfDetail;
 };
 
-struct hkcdRay
-{
-    hkVector4f m_origin;
-    hkVector4f m_direction;
-    hkVector4f m_invDirection;
-};
 
 struct hknpShapeCastQuery : hknpCollisionQuery
 {
@@ -19116,7 +18803,6 @@ void unwrapLodShapeShapeCastFunc_1_Workshop(hknpCollisionQueryContext* queryCont
 namespace ns_unwrapLodShapeShapeCastFunc_2_Workshop {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
-class hknpBody;
 class hknpShapeKeyMask;
 class hknpCollisionQueryCollector;
 class hknpCollisionQueryDispatcherBase;
@@ -19233,7 +18919,6 @@ public:
     }
 };
 
-struct hknpMaterialId : hkHandle<unsigned short, 65535, struct hknpMaterialIdBaseDiscriminant> {};
 
 struct hknpQueryFilterData
 {
@@ -19265,13 +18950,6 @@ struct hknpCollisionQuery
     unsigned char m_levelOfDetail;
 };
 
-// src: Havok 2014.1.0 SDK
-struct hkcdRay
-{
-    hkVector4f m_origin;
-    hkVector4f m_direction;
-    hkVector4f m_invDirection;
-};
 
 struct hknpShapeCastQuery : hknpCollisionQuery
 {
@@ -19394,11 +19072,9 @@ template<> void unwrapLodShapeShapeCastFunc<2>(
 namespace ns_unwrapMaskedShapeClosestPointsFunc_1_Workshop {
 namespace hknpShapeType { enum Enum : int; }
 namespace hkcdGsk { struct Cache; }
-class hkcdVertex;
 class hknpShapeSignals;
 class hknpCollisionQueryCollector;
 class hkRefCountedProperties;
-struct hknpCdBody;
 struct hknpShapeKeyMask;
 struct hknpShapeCollector;
 struct hknpCollisionQueryContext;
@@ -19408,7 +19084,6 @@ struct hknpAabbQuery;
 struct hknpQueryFilterData;
 struct hknpShapeQueryInfo;
 struct hknpSolverInfo;
-struct hkDiagonalizedMassProperties;
 struct hkGeometry;
 template <class T> class hkBlockStream { public: class Writer; };
 
@@ -19491,7 +19166,6 @@ public:
     hkRefPtr<hkRefCountedProperties> m_properties;
 };
 
-struct hknpBody;
 class hknpCollisionQueryCollector;
 typedef hkUint32 hknpShapeKey;
 
@@ -19690,11 +19364,9 @@ void unwrapMaskedShapeClosestPointsFunc<1>(hknpCollisionQueryContext* queryConte
 namespace ns_unwrapMaskedShapeClosestPointsFunc_2_Workshop {
 namespace hknpShapeType { enum Enum : int; }
 namespace hkcdGsk { struct Cache; }
-class hkcdVertex;
 class hknpShapeSignals;
 class hknpCollisionQueryCollector;
 class hkRefCountedProperties;
-struct hknpCdBody;
 struct hknpShapeKeyMask;
 struct hknpShapeCollector;
 struct hknpCollisionQueryContext;
@@ -19704,7 +19376,6 @@ struct hknpAabbQuery;
 struct hknpQueryFilterData;
 struct hknpShapeQueryInfo;
 struct hknpSolverInfo;
-struct hkDiagonalizedMassProperties;
 struct hkGeometry;
 template <class T> class hkBlockStream { public: class Writer; };
 
@@ -19787,7 +19458,6 @@ public:
     hkRefPtr<hkRefCountedProperties> m_properties;
 };
 
-struct hknpBody;
 class hknpCollisionQueryCollector;
 typedef hkUint32 hknpShapeKey;
 
@@ -19989,11 +19659,9 @@ void unwrapMaskedShapeClosestPointsFunc<2>(hknpCollisionQueryContext* queryConte
 namespace ns_unwrapMaskedShapeShapeCastFunc_1_Workshop {
 namespace hknpShapeType { enum Enum : int; }
 namespace hkcdGsk { struct Cache; }
-class hkcdVertex;
 class hknpShapeSignals;
 class hknpCollisionQueryCollector;
 class hkRefCountedProperties;
-struct hknpCdBody;
 struct hknpShapeKeyMask;
 struct hknpShapeCollector;
 struct hknpCollisionQueryContext;
@@ -20002,107 +19670,15 @@ struct hknpPointQuery;
 struct hknpAabbQuery;
 struct hknpQueryFilterData;
 struct hknpShapeQueryInfo;
-struct hknpSolverInfo;
-struct hkDiagonalizedMassProperties;
 struct hkGeometry;
 template <class T> class hkBlockStream { public: class Writer; };
 
-class __declspec(align(16)) hknpShape : public hkReferencedObject
-{
-public:
-    struct SdfQuery;
-    struct SdfContactPoint;
-    struct GetShapeKeysConfig;
-    struct MassConfig;
-    struct BuildSurfaceGeometryConfig;
 
-    virtual hknpShapeType::Enum getType() const;
-    virtual int calcSize() const;
-    virtual void calcAabb(hkTransformf const&, hkAabb&) const;
-    virtual hknpShapeSignals* getMutationSignals();
-    virtual int getNumberOfSupportVertices() const;
-    virtual hkcdVertex const* getSupportVertices(hkcdVertex*, int) const;
-    virtual void getSupportingVertex(hkVector4f const&, hkcdVertex*) const;
-    virtual void convertVertexIdsToVertices(unsigned char const*, int, hkcdVertex*) const;
-    virtual int getNumberOfFaces() const;
-    virtual void getFaceInfo(int, hkVector4f&, int&) const;
-    virtual int getFaceVertices(int, hkVector4f&, hkcdVertex* const) const;
-    virtual int getSupportingFace(
-        hkVector4f const&,
-        hkVector4f const&,
-        hkcdGsk::Cache const*,
-        bool,
-        unsigned int,
-        hkVector4f&,
-        int&) const;
-    virtual float calcMinAngleBetweenFaces() const;
-    virtual void getSignedDistances(SdfQuery const&, SdfContactPoint*) const;
-    virtual int getSignedDistanceContacts(
-        hknpCdBody const&,
-        float,
-        int,
-        hkBlockStream<SdfContactPoint>::Writer&) const;
-    virtual hknpShapeKeyMask* createShapeKeyMask() const;
-    virtual int getShapeKeys(unsigned int*, int, unsigned int, GetShapeKeysConfig const&) const;
-    virtual int getLeafShapes(unsigned int const*, int, hknpShapeCollector*) const;
-    virtual void castRayImpl(
-        hknpCollisionQueryContext*,
-        hknpRayCastQuery const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hknpCollisionQueryCollector*) const;
-    virtual void queryPointImpl(
-        hknpCollisionQueryContext*,
-        hknpPointQuery const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hknpCollisionQueryCollector*) const;
-    virtual void queryAabbImpl(
-        hknpCollisionQueryContext*,
-        hknpAabbQuery const&,
-        hknpShapeQueryInfo const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hkArray<unsigned int>*,
-        hkAabb*) const;
-    virtual void queryAabbImpl(
-        hknpCollisionQueryContext*,
-        hknpAabbQuery const&,
-        hknpShapeQueryInfo const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hknpCollisionQueryCollector*,
-        hkAabb*) const;
-    virtual int selectLevelOfDetail(hknpSolverInfo const&, hknpCdBody const&, int) const;
-    virtual void buildMassProperties(MassConfig const&, hkDiagonalizedMassProperties&) const;
-    virtual hkResult buildSurfaceGeometry(BuildSurfaceGeometryConfig const&, hkGeometry*) const;
-    virtual void checkConsistency() const;
-
-    hkUint16 m_flags;
-    hkUint8 m_numShapeKeyBits;
-    hkUint8 m_dispatchType;
-    hkReal m_convexRadius;
-    hkUint64 m_userData;
-    hkRefPtr<hkRefCountedProperties> m_properties;
-};
-
-struct hknpBody;
 class hknpCollisionQueryCollector;
 typedef hkUint32 hknpShapeKey;
 
 namespace hknpCollisionQueryType { enum Enum { QUERY_SHAPE_CAST = 2, QUERY_GET_CLOSEST_POINTS = 4 }; }
 
-struct hknpMaterialId
-{
-    hknpMaterialId() {}
-    hknpMaterialId& operator=(const hknpMaterialId& other)
-    {
-        m_value = other.m_value;
-        return *this;
-    }
-
-    hkUint16 m_value;
-};
 
 struct hknpQueryFilterData
 {
@@ -20111,11 +19687,6 @@ struct hknpQueryFilterData
     hkPadSpu<hkUint64> m_userData;
 };
 
-struct hknpShapeKeyPath
-{
-    hknpShapeKey m_key;
-    int m_size;
-};
 
 struct hknpShapeQueryInfo
 {
@@ -20179,12 +19750,6 @@ struct hknpClosestPointsQuery : public hknpCollisionQuery
     hkPadSpu<const hknpBody*> m_body;
 };
 
-struct hkcdRay
-{
-    hkVector4f m_origin;
-    hkVector4f m_direction;
-    hkVector4f m_invDirection;
-};
 
 struct hknpShapeCastQuery : public hknpCollisionQuery
 {
@@ -20310,11 +19875,9 @@ void unwrapMaskedShapeShapeCastFunc<1>(hknpCollisionQueryContext* queryContext, 
 namespace ns_unwrapMaskedShapeShapeCastFunc_2_Workshop {
 namespace hknpShapeType { enum Enum : int; }
 namespace hkcdGsk { struct Cache; }
-class hkcdVertex;
 class hknpShapeSignals;
 class hknpCollisionQueryCollector;
 class hkRefCountedProperties;
-struct hknpCdBody;
 struct hknpShapeKeyMask;
 struct hknpShapeCollector;
 struct hknpCollisionQueryContext;
@@ -20323,107 +19886,15 @@ struct hknpPointQuery;
 struct hknpAabbQuery;
 struct hknpQueryFilterData;
 struct hknpShapeQueryInfo;
-struct hknpSolverInfo;
-struct hkDiagonalizedMassProperties;
 struct hkGeometry;
 template <class T> class hkBlockStream { public: class Writer; };
 
-class __declspec(align(16)) hknpShape : public hkReferencedObject
-{
-public:
-    struct SdfQuery;
-    struct SdfContactPoint;
-    struct GetShapeKeysConfig;
-    struct MassConfig;
-    struct BuildSurfaceGeometryConfig;
 
-    virtual hknpShapeType::Enum getType() const;
-    virtual int calcSize() const;
-    virtual void calcAabb(hkTransformf const&, hkAabb&) const;
-    virtual hknpShapeSignals* getMutationSignals();
-    virtual int getNumberOfSupportVertices() const;
-    virtual hkcdVertex const* getSupportVertices(hkcdVertex*, int) const;
-    virtual void getSupportingVertex(hkVector4f const&, hkcdVertex*) const;
-    virtual void convertVertexIdsToVertices(unsigned char const*, int, hkcdVertex*) const;
-    virtual int getNumberOfFaces() const;
-    virtual void getFaceInfo(int, hkVector4f&, int&) const;
-    virtual int getFaceVertices(int, hkVector4f&, hkcdVertex* const) const;
-    virtual int getSupportingFace(
-        hkVector4f const&,
-        hkVector4f const&,
-        hkcdGsk::Cache const*,
-        bool,
-        unsigned int,
-        hkVector4f&,
-        int&) const;
-    virtual float calcMinAngleBetweenFaces() const;
-    virtual void getSignedDistances(SdfQuery const&, SdfContactPoint*) const;
-    virtual int getSignedDistanceContacts(
-        hknpCdBody const&,
-        float,
-        int,
-        hkBlockStream<SdfContactPoint>::Writer&) const;
-    virtual hknpShapeKeyMask* createShapeKeyMask() const;
-    virtual int getShapeKeys(unsigned int*, int, unsigned int, GetShapeKeysConfig const&) const;
-    virtual int getLeafShapes(unsigned int const*, int, hknpShapeCollector*) const;
-    virtual void castRayImpl(
-        hknpCollisionQueryContext*,
-        hknpRayCastQuery const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hknpCollisionQueryCollector*) const;
-    virtual void queryPointImpl(
-        hknpCollisionQueryContext*,
-        hknpPointQuery const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hknpCollisionQueryCollector*) const;
-    virtual void queryAabbImpl(
-        hknpCollisionQueryContext*,
-        hknpAabbQuery const&,
-        hknpShapeQueryInfo const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hkArray<unsigned int>*,
-        hkAabb*) const;
-    virtual void queryAabbImpl(
-        hknpCollisionQueryContext*,
-        hknpAabbQuery const&,
-        hknpShapeQueryInfo const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hknpCollisionQueryCollector*,
-        hkAabb*) const;
-    virtual int selectLevelOfDetail(hknpSolverInfo const&, hknpCdBody const&, int) const;
-    virtual void buildMassProperties(MassConfig const&, hkDiagonalizedMassProperties&) const;
-    virtual hkResult buildSurfaceGeometry(BuildSurfaceGeometryConfig const&, hkGeometry*) const;
-    virtual void checkConsistency() const;
-
-    hkUint16 m_flags;
-    hkUint8 m_numShapeKeyBits;
-    hkUint8 m_dispatchType;
-    hkReal m_convexRadius;
-    hkUint64 m_userData;
-    hkRefPtr<hkRefCountedProperties> m_properties;
-};
-
-struct hknpBody;
 class hknpCollisionQueryCollector;
 typedef hkUint32 hknpShapeKey;
 
 namespace hknpCollisionQueryType { enum Enum { QUERY_SHAPE_CAST = 2, QUERY_GET_CLOSEST_POINTS = 4 }; }
 
-struct hknpMaterialId
-{
-    hknpMaterialId() {}
-    hknpMaterialId& operator=(const hknpMaterialId& other)
-    {
-        m_value = other.m_value;
-        return *this;
-    }
-
-    hkUint16 m_value;
-};
 
 struct hknpQueryFilterData
 {
@@ -20432,11 +19903,6 @@ struct hknpQueryFilterData
     hkPadSpu<hkUint64> m_userData;
 };
 
-struct hknpShapeKeyPath
-{
-    hknpShapeKey m_key;
-    int m_size;
-};
 
 struct hknpShapeQueryInfo
 {
@@ -20500,12 +19966,6 @@ struct hknpClosestPointsQuery : public hknpCollisionQuery
     hkPadSpu<const hknpBody*> m_body;
 };
 
-struct hkcdRay
-{
-    hkVector4f m_origin;
-    hkVector4f m_direction;
-    hkVector4f m_invDirection;
-};
 
 struct hknpShapeCastQuery : public hknpCollisionQuery
 {
@@ -20633,11 +20093,9 @@ void unwrapMaskedShapeShapeCastFunc<2>(hknpCollisionQueryContext* queryContext, 
 namespace ns_unwrapScaledConvexShapeClosestPointsFunc_1_Workshop {
 namespace hknpShapeType { enum Enum : int; }
 namespace hkcdGsk { struct Cache; }
-class hkcdVertex;
 class hknpShapeSignals;
 class hknpCollisionQueryCollector;
 class hkRefCountedProperties;
-struct hknpCdBody;
 struct hknpShapeKeyMask;
 struct hknpShapeCollector;
 struct hknpCollisionQueryContext;
@@ -20646,107 +20104,15 @@ struct hknpPointQuery;
 struct hknpAabbQuery;
 struct hknpQueryFilterData;
 struct hknpShapeQueryInfo;
-struct hknpSolverInfo;
-struct hkDiagonalizedMassProperties;
 struct hkGeometry;
 template <class T> class hkBlockStream { public: class Writer; };
 
-class __declspec(align(16)) hknpShape : public hkReferencedObject
-{
-public:
-    struct SdfQuery;
-    struct SdfContactPoint;
-    struct GetShapeKeysConfig;
-    struct MassConfig;
-    struct BuildSurfaceGeometryConfig;
 
-    virtual hknpShapeType::Enum getType() const;
-    virtual int calcSize() const;
-    virtual void calcAabb(hkTransformf const&, hkAabb&) const;
-    virtual hknpShapeSignals* getMutationSignals();
-    virtual int getNumberOfSupportVertices() const;
-    virtual hkcdVertex const* getSupportVertices(hkcdVertex*, int) const;
-    virtual void getSupportingVertex(hkVector4f const&, hkcdVertex*) const;
-    virtual void convertVertexIdsToVertices(unsigned char const*, int, hkcdVertex*) const;
-    virtual int getNumberOfFaces() const;
-    virtual void getFaceInfo(int, hkVector4f&, int&) const;
-    virtual int getFaceVertices(int, hkVector4f&, hkcdVertex* const) const;
-    virtual int getSupportingFace(
-        hkVector4f const&,
-        hkVector4f const&,
-        hkcdGsk::Cache const*,
-        bool,
-        unsigned int,
-        hkVector4f&,
-        int&) const;
-    virtual float calcMinAngleBetweenFaces() const;
-    virtual void getSignedDistances(SdfQuery const&, SdfContactPoint*) const;
-    virtual int getSignedDistanceContacts(
-        hknpCdBody const&,
-        float,
-        int,
-        hkBlockStream<SdfContactPoint>::Writer&) const;
-    virtual hknpShapeKeyMask* createShapeKeyMask() const;
-    virtual int getShapeKeys(unsigned int*, int, unsigned int, GetShapeKeysConfig const&) const;
-    virtual int getLeafShapes(unsigned int const*, int, hknpShapeCollector*) const;
-    virtual void castRayImpl(
-        hknpCollisionQueryContext*,
-        hknpRayCastQuery const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hknpCollisionQueryCollector*) const;
-    virtual void queryPointImpl(
-        hknpCollisionQueryContext*,
-        hknpPointQuery const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hknpCollisionQueryCollector*) const;
-    virtual void queryAabbImpl(
-        hknpCollisionQueryContext*,
-        hknpAabbQuery const&,
-        hknpShapeQueryInfo const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hkArray<unsigned int>*,
-        hkAabb*) const;
-    virtual void queryAabbImpl(
-        hknpCollisionQueryContext*,
-        hknpAabbQuery const&,
-        hknpShapeQueryInfo const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hknpCollisionQueryCollector*,
-        hkAabb*) const;
-    virtual int selectLevelOfDetail(hknpSolverInfo const&, hknpCdBody const&, int) const;
-    virtual void buildMassProperties(MassConfig const&, hkDiagonalizedMassProperties&) const;
-    virtual hkResult buildSurfaceGeometry(BuildSurfaceGeometryConfig const&, hkGeometry*) const;
-    virtual void checkConsistency() const;
-
-    hkUint16 m_flags;
-    hkUint8 m_numShapeKeyBits;
-    hkUint8 m_dispatchType;
-    hkReal m_convexRadius;
-    hkUint64 m_userData;
-    hkRefPtr<hkRefCountedProperties> m_properties;
-};
-
-struct hknpBody;
 class hknpCollisionQueryCollector;
 typedef hkUint32 hknpShapeKey;
 
 namespace hknpCollisionQueryType { enum Enum { QUERY_SHAPE_CAST = 2, QUERY_GET_CLOSEST_POINTS = 4 }; }
 
-struct hknpMaterialId
-{
-    hknpMaterialId() {}
-    hknpMaterialId& operator=(const hknpMaterialId& other)
-    {
-        m_value = other.m_value;
-        return *this;
-    }
-
-    hkUint16 m_value;
-};
 
 struct hknpQueryFilterData
 {
@@ -20755,11 +20121,6 @@ struct hknpQueryFilterData
     hkPadSpu<hkUint64> m_userData;
 };
 
-struct hknpShapeKeyPath
-{
-    hknpShapeKey m_key;
-    int m_size;
-};
 
 struct hknpShapeQueryInfo
 {
@@ -20823,12 +20184,6 @@ struct hknpClosestPointsQuery : public hknpCollisionQuery
     hkPadSpu<const hknpBody*> m_body;
 };
 
-struct hkcdRay
-{
-    hkVector4f m_origin;
-    hkVector4f m_direction;
-    hkVector4f m_invDirection;
-};
 
 struct hknpShapeCastQuery : public hknpCollisionQuery
 {
@@ -21001,11 +20356,9 @@ void unwrapScaledConvexShapeClosestPointsFunc<1>(hknpCollisionQueryContext* quer
 namespace ns_unwrapScaledConvexShapeClosestPointsFunc_2_Workshop {
 namespace hknpShapeType { enum Enum : int; }
 namespace hkcdGsk { struct Cache; }
-class hkcdVertex;
 class hknpShapeSignals;
 class hknpCollisionQueryCollector;
 class hkRefCountedProperties;
-struct hknpCdBody;
 struct hknpShapeKeyMask;
 struct hknpShapeCollector;
 struct hknpCollisionQueryContext;
@@ -21014,107 +20367,15 @@ struct hknpPointQuery;
 struct hknpAabbQuery;
 struct hknpQueryFilterData;
 struct hknpShapeQueryInfo;
-struct hknpSolverInfo;
-struct hkDiagonalizedMassProperties;
 struct hkGeometry;
 template <class T> class hkBlockStream { public: class Writer; };
 
-class __declspec(align(16)) hknpShape : public hkReferencedObject
-{
-public:
-    struct SdfQuery;
-    struct SdfContactPoint;
-    struct GetShapeKeysConfig;
-    struct MassConfig;
-    struct BuildSurfaceGeometryConfig;
 
-    virtual hknpShapeType::Enum getType() const;
-    virtual int calcSize() const;
-    virtual void calcAabb(hkTransformf const&, hkAabb&) const;
-    virtual hknpShapeSignals* getMutationSignals();
-    virtual int getNumberOfSupportVertices() const;
-    virtual hkcdVertex const* getSupportVertices(hkcdVertex*, int) const;
-    virtual void getSupportingVertex(hkVector4f const&, hkcdVertex*) const;
-    virtual void convertVertexIdsToVertices(unsigned char const*, int, hkcdVertex*) const;
-    virtual int getNumberOfFaces() const;
-    virtual void getFaceInfo(int, hkVector4f&, int&) const;
-    virtual int getFaceVertices(int, hkVector4f&, hkcdVertex* const) const;
-    virtual int getSupportingFace(
-        hkVector4f const&,
-        hkVector4f const&,
-        hkcdGsk::Cache const*,
-        bool,
-        unsigned int,
-        hkVector4f&,
-        int&) const;
-    virtual float calcMinAngleBetweenFaces() const;
-    virtual void getSignedDistances(SdfQuery const&, SdfContactPoint*) const;
-    virtual int getSignedDistanceContacts(
-        hknpCdBody const&,
-        float,
-        int,
-        hkBlockStream<SdfContactPoint>::Writer&) const;
-    virtual hknpShapeKeyMask* createShapeKeyMask() const;
-    virtual int getShapeKeys(unsigned int*, int, unsigned int, GetShapeKeysConfig const&) const;
-    virtual int getLeafShapes(unsigned int const*, int, hknpShapeCollector*) const;
-    virtual void castRayImpl(
-        hknpCollisionQueryContext*,
-        hknpRayCastQuery const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hknpCollisionQueryCollector*) const;
-    virtual void queryPointImpl(
-        hknpCollisionQueryContext*,
-        hknpPointQuery const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hknpCollisionQueryCollector*) const;
-    virtual void queryAabbImpl(
-        hknpCollisionQueryContext*,
-        hknpAabbQuery const&,
-        hknpShapeQueryInfo const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hkArray<unsigned int>*,
-        hkAabb*) const;
-    virtual void queryAabbImpl(
-        hknpCollisionQueryContext*,
-        hknpAabbQuery const&,
-        hknpShapeQueryInfo const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hknpCollisionQueryCollector*,
-        hkAabb*) const;
-    virtual int selectLevelOfDetail(hknpSolverInfo const&, hknpCdBody const&, int) const;
-    virtual void buildMassProperties(MassConfig const&, hkDiagonalizedMassProperties&) const;
-    virtual hkResult buildSurfaceGeometry(BuildSurfaceGeometryConfig const&, hkGeometry*) const;
-    virtual void checkConsistency() const;
-
-    hkUint16 m_flags;
-    hkUint8 m_numShapeKeyBits;
-    hkUint8 m_dispatchType;
-    hkReal m_convexRadius;
-    hkUint64 m_userData;
-    hkRefPtr<hkRefCountedProperties> m_properties;
-};
-
-struct hknpBody;
 class hknpCollisionQueryCollector;
 typedef hkUint32 hknpShapeKey;
 
 namespace hknpCollisionQueryType { enum Enum { QUERY_SHAPE_CAST = 2, QUERY_GET_CLOSEST_POINTS = 4 }; }
 
-struct hknpMaterialId
-{
-    hknpMaterialId() {}
-    hknpMaterialId& operator=(const hknpMaterialId& other)
-    {
-        m_value = other.m_value;
-        return *this;
-    }
-
-    hkUint16 m_value;
-};
 
 struct hknpQueryFilterData
 {
@@ -21123,11 +20384,6 @@ struct hknpQueryFilterData
     hkPadSpu<hkUint64> m_userData;
 };
 
-struct hknpShapeKeyPath
-{
-    hknpShapeKey m_key;
-    int m_size;
-};
 
 struct hknpShapeQueryInfo
 {
@@ -21191,12 +20447,6 @@ struct hknpClosestPointsQuery : public hknpCollisionQuery
     hkPadSpu<const hknpBody*> m_body;
 };
 
-struct hkcdRay
-{
-    hkVector4f m_origin;
-    hkVector4f m_direction;
-    hkVector4f m_invDirection;
-};
 
 struct hknpShapeCastQuery : public hknpCollisionQuery
 {
@@ -21378,11 +20628,9 @@ void unwrapScaledConvexShapeClosestPointsFunc<2>(hknpCollisionQueryContext* quer
 namespace ns_unwrapScaledConvexShapeShapeCastFunc_1_Workshop {
 namespace hknpShapeType { enum Enum : int; }
 namespace hkcdGsk { struct Cache; }
-class hkcdVertex;
 class hknpShapeSignals;
 class hknpCollisionQueryCollector;
 class hkRefCountedProperties;
-struct hknpCdBody;
 struct hknpShapeKeyMask;
 struct hknpShapeCollector;
 struct hknpCollisionQueryContext;
@@ -21391,107 +20639,15 @@ struct hknpPointQuery;
 struct hknpAabbQuery;
 struct hknpQueryFilterData;
 struct hknpShapeQueryInfo;
-struct hknpSolverInfo;
-struct hkDiagonalizedMassProperties;
 struct hkGeometry;
 template <class T> class hkBlockStream { public: class Writer; };
 
-class __declspec(align(16)) hknpShape : public hkReferencedObject
-{
-public:
-    struct SdfQuery;
-    struct SdfContactPoint;
-    struct GetShapeKeysConfig;
-    struct MassConfig;
-    struct BuildSurfaceGeometryConfig;
 
-    virtual hknpShapeType::Enum getType() const;
-    virtual int calcSize() const;
-    virtual void calcAabb(hkTransformf const&, hkAabb&) const;
-    virtual hknpShapeSignals* getMutationSignals();
-    virtual int getNumberOfSupportVertices() const;
-    virtual hkcdVertex const* getSupportVertices(hkcdVertex*, int) const;
-    virtual void getSupportingVertex(hkVector4f const&, hkcdVertex*) const;
-    virtual void convertVertexIdsToVertices(unsigned char const*, int, hkcdVertex*) const;
-    virtual int getNumberOfFaces() const;
-    virtual void getFaceInfo(int, hkVector4f&, int&) const;
-    virtual int getFaceVertices(int, hkVector4f&, hkcdVertex* const) const;
-    virtual int getSupportingFace(
-        hkVector4f const&,
-        hkVector4f const&,
-        hkcdGsk::Cache const*,
-        bool,
-        unsigned int,
-        hkVector4f&,
-        int&) const;
-    virtual float calcMinAngleBetweenFaces() const;
-    virtual void getSignedDistances(SdfQuery const&, SdfContactPoint*) const;
-    virtual int getSignedDistanceContacts(
-        hknpCdBody const&,
-        float,
-        int,
-        hkBlockStream<SdfContactPoint>::Writer&) const;
-    virtual hknpShapeKeyMask* createShapeKeyMask() const;
-    virtual int getShapeKeys(unsigned int*, int, unsigned int, GetShapeKeysConfig const&) const;
-    virtual int getLeafShapes(unsigned int const*, int, hknpShapeCollector*) const;
-    virtual void castRayImpl(
-        hknpCollisionQueryContext*,
-        hknpRayCastQuery const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hknpCollisionQueryCollector*) const;
-    virtual void queryPointImpl(
-        hknpCollisionQueryContext*,
-        hknpPointQuery const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hknpCollisionQueryCollector*) const;
-    virtual void queryAabbImpl(
-        hknpCollisionQueryContext*,
-        hknpAabbQuery const&,
-        hknpShapeQueryInfo const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hkArray<unsigned int>*,
-        hkAabb*) const;
-    virtual void queryAabbImpl(
-        hknpCollisionQueryContext*,
-        hknpAabbQuery const&,
-        hknpShapeQueryInfo const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hknpCollisionQueryCollector*,
-        hkAabb*) const;
-    virtual int selectLevelOfDetail(hknpSolverInfo const&, hknpCdBody const&, int) const;
-    virtual void buildMassProperties(MassConfig const&, hkDiagonalizedMassProperties&) const;
-    virtual hkResult buildSurfaceGeometry(BuildSurfaceGeometryConfig const&, hkGeometry*) const;
-    virtual void checkConsistency() const;
-
-    hkUint16 m_flags;
-    hkUint8 m_numShapeKeyBits;
-    hkUint8 m_dispatchType;
-    hkReal m_convexRadius;
-    hkUint64 m_userData;
-    hkRefPtr<hkRefCountedProperties> m_properties;
-};
-
-struct hknpBody;
 class hknpCollisionQueryCollector;
 typedef hkUint32 hknpShapeKey;
 
 namespace hknpCollisionQueryType { enum Enum { QUERY_SHAPE_CAST = 2, QUERY_GET_CLOSEST_POINTS = 4 }; }
 
-struct hknpMaterialId
-{
-    hknpMaterialId() {}
-    hknpMaterialId& operator=(const hknpMaterialId& other)
-    {
-        m_value = other.m_value;
-        return *this;
-    }
-
-    hkUint16 m_value;
-};
 
 struct hknpQueryFilterData
 {
@@ -21500,11 +20656,6 @@ struct hknpQueryFilterData
     hkPadSpu<hkUint64> m_userData;
 };
 
-struct hknpShapeKeyPath
-{
-    hknpShapeKey m_key;
-    int m_size;
-};
 
 struct hknpShapeQueryInfo
 {
@@ -21568,12 +20719,6 @@ struct hknpClosestPointsQuery : public hknpCollisionQuery
     hkPadSpu<const hknpBody*> m_body;
 };
 
-struct hkcdRay
-{
-    hkVector4f m_origin;
-    hkVector4f m_direction;
-    hkVector4f m_invDirection;
-};
 
 struct hknpShapeCastQuery : public hknpCollisionQuery
 {
@@ -21712,11 +20857,9 @@ void unwrapScaledConvexShapeShapeCastFunc<1>(hknpCollisionQueryContext* queryCon
 namespace ns_unwrapScaledConvexShapeShapeCastFunc_2_Workshop {
 namespace hknpShapeType { enum Enum : int; }
 namespace hkcdGsk { struct Cache; }
-class hkcdVertex;
 class hknpShapeSignals;
 class hknpCollisionQueryCollector;
 class hkRefCountedProperties;
-struct hknpCdBody;
 struct hknpShapeKeyMask;
 struct hknpShapeCollector;
 struct hknpCollisionQueryContext;
@@ -21725,107 +20868,15 @@ struct hknpPointQuery;
 struct hknpAabbQuery;
 struct hknpQueryFilterData;
 struct hknpShapeQueryInfo;
-struct hknpSolverInfo;
-struct hkDiagonalizedMassProperties;
 struct hkGeometry;
 template <class T> class hkBlockStream { public: class Writer; };
 
-class __declspec(align(16)) hknpShape : public hkReferencedObject
-{
-public:
-    struct SdfQuery;
-    struct SdfContactPoint;
-    struct GetShapeKeysConfig;
-    struct MassConfig;
-    struct BuildSurfaceGeometryConfig;
 
-    virtual hknpShapeType::Enum getType() const;
-    virtual int calcSize() const;
-    virtual void calcAabb(hkTransformf const&, hkAabb&) const;
-    virtual hknpShapeSignals* getMutationSignals();
-    virtual int getNumberOfSupportVertices() const;
-    virtual hkcdVertex const* getSupportVertices(hkcdVertex*, int) const;
-    virtual void getSupportingVertex(hkVector4f const&, hkcdVertex*) const;
-    virtual void convertVertexIdsToVertices(unsigned char const*, int, hkcdVertex*) const;
-    virtual int getNumberOfFaces() const;
-    virtual void getFaceInfo(int, hkVector4f&, int&) const;
-    virtual int getFaceVertices(int, hkVector4f&, hkcdVertex* const) const;
-    virtual int getSupportingFace(
-        hkVector4f const&,
-        hkVector4f const&,
-        hkcdGsk::Cache const*,
-        bool,
-        unsigned int,
-        hkVector4f&,
-        int&) const;
-    virtual float calcMinAngleBetweenFaces() const;
-    virtual void getSignedDistances(SdfQuery const&, SdfContactPoint*) const;
-    virtual int getSignedDistanceContacts(
-        hknpCdBody const&,
-        float,
-        int,
-        hkBlockStream<SdfContactPoint>::Writer&) const;
-    virtual hknpShapeKeyMask* createShapeKeyMask() const;
-    virtual int getShapeKeys(unsigned int*, int, unsigned int, GetShapeKeysConfig const&) const;
-    virtual int getLeafShapes(unsigned int const*, int, hknpShapeCollector*) const;
-    virtual void castRayImpl(
-        hknpCollisionQueryContext*,
-        hknpRayCastQuery const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hknpCollisionQueryCollector*) const;
-    virtual void queryPointImpl(
-        hknpCollisionQueryContext*,
-        hknpPointQuery const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hknpCollisionQueryCollector*) const;
-    virtual void queryAabbImpl(
-        hknpCollisionQueryContext*,
-        hknpAabbQuery const&,
-        hknpShapeQueryInfo const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hkArray<unsigned int>*,
-        hkAabb*) const;
-    virtual void queryAabbImpl(
-        hknpCollisionQueryContext*,
-        hknpAabbQuery const&,
-        hknpShapeQueryInfo const&,
-        hknpQueryFilterData const&,
-        hknpShapeQueryInfo const&,
-        hknpCollisionQueryCollector*,
-        hkAabb*) const;
-    virtual int selectLevelOfDetail(hknpSolverInfo const&, hknpCdBody const&, int) const;
-    virtual void buildMassProperties(MassConfig const&, hkDiagonalizedMassProperties&) const;
-    virtual hkResult buildSurfaceGeometry(BuildSurfaceGeometryConfig const&, hkGeometry*) const;
-    virtual void checkConsistency() const;
-
-    hkUint16 m_flags;
-    hkUint8 m_numShapeKeyBits;
-    hkUint8 m_dispatchType;
-    hkReal m_convexRadius;
-    hkUint64 m_userData;
-    hkRefPtr<hkRefCountedProperties> m_properties;
-};
-
-struct hknpBody;
 class hknpCollisionQueryCollector;
 typedef hkUint32 hknpShapeKey;
 
 namespace hknpCollisionQueryType { enum Enum { QUERY_SHAPE_CAST = 2, QUERY_GET_CLOSEST_POINTS = 4 }; }
 
-struct hknpMaterialId
-{
-    hknpMaterialId() {}
-    hknpMaterialId& operator=(const hknpMaterialId& other)
-    {
-        m_value = other.m_value;
-        return *this;
-    }
-
-    hkUint16 m_value;
-};
 
 struct hknpQueryFilterData
 {
@@ -21834,11 +20885,6 @@ struct hknpQueryFilterData
     hkPadSpu<hkUint64> m_userData;
 };
 
-struct hknpShapeKeyPath
-{
-    hknpShapeKey m_key;
-    int m_size;
-};
 
 struct hknpShapeQueryInfo
 {
@@ -21902,12 +20948,6 @@ struct hknpClosestPointsQuery : public hknpCollisionQuery
     hkPadSpu<const hknpBody*> m_body;
 };
 
-struct hkcdRay
-{
-    hkVector4f m_origin;
-    hkVector4f m_direction;
-    hkVector4f m_invDirection;
-};
 
 struct hknpShapeCastQuery : public hknpCollisionQuery
 {
@@ -22509,11 +21549,6 @@ Cls* Cls::BSTArray_BGSLocation_BSScrapArrayAllocator_ctor_Workshop()
 namespace ns_BSTArray_TESObjectREFR_BSScrapArrayAllocator_ctor_uint {
 class ScrapHeap;
 
-// src: PDB 1.10.155
-struct BSTArrayBase
-{
-    unsigned int iSize;
-};
 
 // src: PDB 1.10.155
 struct BSTArrayAllocatorFunctor_BSScrapArrayAllocator
@@ -22669,26 +21704,12 @@ struct ArrayEntry
     void* value;
 };
 
-class BSTArrayHeapAllocator
-{
-public:
-    ArrayEntry* storage;
-    uint32_t capacity;
-};
 
 struct BSTArrayCount
 {
     uint32_t count;
 };
 
-template <class Allocator>
-struct BSTArrayAllocatorFunctor
-{
-    virtual bool Reserve(uint32_t count, uint32_t elementSize);
-    Allocator* allocator;
-
-    explicit BSTArrayAllocatorFunctor(Allocator* heap) : allocator(heap) {}
-};
 
 struct EntryArray : BSTArrayHeapAllocator
 {
@@ -23926,11 +22947,6 @@ struct hkLifoAllocator
     char* m_end;       // +0x20
 };
 
-// Array element type (32 bytes).  src: PDB 1.10.155
-struct hkAabb
-{
-    char data[0x20];
-};
 
 // Local array with inline storage from the thread's lifo allocator.  src: PDB 1.10.155
 struct hkLocalArray_hkAabb

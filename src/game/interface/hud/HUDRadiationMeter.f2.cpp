@@ -2,14 +2,12 @@
 #include "f4_common.h"
 #include <string.h>
 #include <math.h>
+#include "shared/FixedLengthMemoryManagementPol.h"
 
 // @f4 0x140aa76e0
 namespace ns_HUDRadiationMeter_OnDamagedByRadiation {
 extern "C" const char str_empty[];
 
-class FixedLengthMemoryManagementPol
-{
-};
 
 template <class T, int N, class Pol>
 class BSStringT

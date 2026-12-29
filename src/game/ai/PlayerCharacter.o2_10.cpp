@@ -6,6 +6,7 @@
 #include "NiPoint3A.h"
 #include "TESForm.h"
 #include "shared/BSISoundOutputModel.h"
+#include "NiPointer.h"
 
 // @f4 0x140ec58c0
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -25,11 +26,6 @@ public:
     char objectData[0x120 - 8];
 };
 
-template <class T> class NiPointer {
-public:
-    T *m_pObject;
-    operator T *() const { return m_pObject; }
-};
 
 template <class T> struct NiTObjectArray {
     void *vtbl;

@@ -4,6 +4,7 @@
 #include <type_traits>
 #include <new>
 #include "NiPoint3.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c52340
 namespace ns_NiTCBFloatKey_CreateFromStream {
@@ -11,23 +12,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern long MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, long* state);
 
-// src: RTTI
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    virtual void Seek(int32_t offset);
-    virtual uint32_t GetPosition() const;
-    virtual bool IsValid() const;
-    virtual void Flush();
-    virtual size_t DoRead(void* buffer, uint32_t size);
-
-    void Read(void* buffer, uint32_t size)
-    {
-        position += DoRead(buffer, size);
-    }
-
-    size_t position;
-};
 
 // src: RTTI
 class NiStream {

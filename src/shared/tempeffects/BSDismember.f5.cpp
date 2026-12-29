@@ -12,6 +12,8 @@
 #include "BSFixedString.h"
 #include <math.h>
 #include <float.h>
+#include "shared/BSTArrayIteratorBase.h"
+#include "Actor.h"
 
 // @f4 0x1402b1020
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -41,7 +43,6 @@ public:
 };
 typedef NiPointer<BSSubIndexTriShape> Shape;
 typedef BSTArray<Shape, BSTArrayHeapAllocator> ShapeArray;
-struct BSTArrayIteratorBase { ~BSTArrayIteratorBase() {} };
 struct ShapeIterator : BSTArrayIteratorBase {
     Shape* current;
     explicit ShapeIterator(Shape* ptr) : current(ptr) {}
@@ -70,7 +71,6 @@ public:
     }
 };
 
-class Actor;
 struct DISMEMBERMENT_CREATION_DATA {
     NiTransform ReferencePose;
     BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> > hActor;

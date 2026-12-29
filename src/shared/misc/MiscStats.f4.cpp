@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x1401e1130
 namespace ns_MiscStatManager_KillSDM {
@@ -27,8 +28,6 @@ public:
     const char* pData;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 namespace MiscStatManager {
     // One tracked statistic: two interned strings followed by its value data.

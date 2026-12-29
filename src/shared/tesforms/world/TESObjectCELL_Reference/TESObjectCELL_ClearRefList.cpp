@@ -21,6 +21,9 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <memory>
+#include "BSNonReentrantSpinLock.h"
+#include "shared/HandleManager.h"
+#include "shared/TESDataHandler.h"
 
 // src: PC_PDB_2019 0x1403df670 (function name); src: PDB 1.10.155 (class, member, method and parameter names, layouts)
 // The kit ships TESObjectCELL's bases but no TESObjectCELL header: a private stand-in is used (flag-only debt;
@@ -29,9 +32,6 @@
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names (T0, I0, ...) are ours; bytes no
 // member names are gaps named by their offset)
-class BSNonReentrantSpinLock;
-class BSTArrayHeapAllocator;
-class GameSettingCollection;
 class TESFullName;
 class TESObjectCELL;
 class TESObjectREFR;
@@ -43,7 +43,6 @@ namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class NiAVObject;
 class LOADED_REF_DATA;
 class BGSInventoryList;
-struct OBJ_REFR;
 template <class T> class BSTArrayIterator;
 template <int I0, int I1> class BSUntypedPointerHandle;
 template <class T0> class NiPointer;
@@ -333,7 +332,6 @@ public:
     uint8_t unknown10c[0x4];
 };
 
-class HandleManager;
 
 // src: PDB 1.10.155 (the handle manager interface: Destroy)
 template <class T, class TManager>
@@ -359,14 +357,6 @@ struct BGSDynamicPersistenceManager
     };
 };
 
-// src: PDB 1.10.155 (the clearing flag at 0x100d and the size, 0x1020)
-class TESDataHandler
-{
-public:
-    uint8_t unknown000[0x100d];
-    bool bClearingData; // 0x100d
-    uint8_t unknown100e[0x1020 - 0x100e];
-};
 
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr; // TESObjectREFR::pPlayerRefr (src: PDB 1.10.155)
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler; // the data handler singleton instance (src: PDB 1.10.155); read through its placeholder

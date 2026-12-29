@@ -6,6 +6,8 @@
 #include "BSTArray_inst.h"
 #include "NiPoint3.h"
 #include <new>
+#include "hknpCollisionTypes.h"
+#include "shared/hkStridedVertices.h"
 
 // @f4 0x140279bd0
 namespace ns_NVFlex_convertConvex {
@@ -168,23 +170,6 @@ union FlexCollisionGeometry {
     FlexCollisionPlane mPlane;
     FlexCollisionTriangleMesh mTriMesh;
     FlexCollisionSDF mSDF;
-};
-template <class T> struct hkRelArray {
-    unsigned short m_size, m_offset;
-    const T *begin() const {
-        return reinterpret_cast<const T *>(reinterpret_cast<const char *>(this) + m_offset);
-    }
-};
-class hknpConvexShape {
-  public:
-    char shapeHeader[0x14];
-    float m_convexRadius;
-    char shapeProperties[0x18];
-    hkRelArray<hkVector4f> m_vertices;
-};
-struct hkStridedVertices {
-    const float *m_vertices;
-    int m_numVertices, m_striding;
 };
 struct hkGeometry : hkReferencedObject {
     struct Triangle {

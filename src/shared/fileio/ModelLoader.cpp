@@ -44,6 +44,19 @@
 #include "shared/StreamRequestKey.h"
 #include "shared/TESModel.h"
 #include "shared/TreeNode.h"
+#include "shared/BSFixedString_dtor_.h"
+#include "NiPointer.h"
+#include "shared/ScatterEntry.h"
+#include "TESObjectREFR.h"
+#include "NiAVObject.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "BSReadWriteLock.h"
+#include "shared/ScatterTable.h"
+#include "shared/ReadWriteLock.h"
+#include "shared/QueuedFile.h"
+#include "SEX.h"
+#include "shared/Form.h"
 
 // @f4 0x1400e0d10
 namespace ns_ModelLoader_lambda_3917b636_operator_call {
@@ -935,7 +948,6 @@ void QueuedReference_DoAttach(void* self) { QueuedReference_DoAttach3D(self); }
 
 // @f4 0x1400e25b0
 namespace ns_QueuedReference_DoOnCollectionFinished {
-class NiAVObject;
 class ExtraDataList;
 class BSHandleRefObject : public NiRefObject {
 public:
@@ -986,9 +998,7 @@ public:
   BSUntypedPointerHandle(const BSUntypedPointerHandle &other)
       : value(other.value) {}
 };
-template <class T, class H> class BSPointerHandle : public H {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
-class HandleManager;
 struct HandleEntry {
   unsigned state;
   BSHandleRefObject *object;
@@ -1720,12 +1730,6 @@ namespace ns_ModelLoader_UpdateQueuedReferencePriorities {
 
 class TESObjectCELL;
 
-class BSReadWriteLock
-{
-public:
-    unsigned int m_owningThread;   // 0x00
-    unsigned int m_count;          // 0x04
-};
 
 extern "C" void BSReadWriteLock_LockForRead(BSReadWriteLock* a1);
 extern "C" void BSReadWriteLock_UnlockRead(BSReadWriteLock* a1);
@@ -1744,10 +1748,6 @@ struct PriorityUpdater
     TESObjectCELL* apCriticalCell;   // 0x00
 };
 
-struct ScatterTable
-{
-    char m_data[0x28];
-};
 
 extern "C" void BSTScatterTableBase_ForEachImpl_QueuedReference(ScatterTable* a1, PriorityUpdater* a2);
 
@@ -2107,15 +2107,9 @@ void ModelLoader_RemoveReferenceFromMap(ModelLoader* apThis, Object2* ahRef)
 
 // @f4 0x1400e4e00
 namespace ns_ModelLoader_IsProcessing {
-struct BSReadWriteLock;
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);   // BSReadWriteLock::LockRead
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);   // BSReadWriteLock::UnlockRead
 
-// src: modding community (BSReadWriteLock: owning thread id, then the lock count)
-struct BSReadWriteLock {
-    volatile uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 // src: reasoned name. Holds a read lock for its scope.
 struct BSAutoReadLock {
@@ -2166,15 +2160,9 @@ bool WorkOwner::HasPendingWork()
 
 // @f4 0x1400e4ea0
 namespace ns_ModelLoader_GetQueuedReferenceCount {
-struct ReadWriteLock;
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock);
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);
 
-struct ReadWriteLock
-{
-    uint32_t owner;
-    uint32_t state;
-};
 
 struct ReadLockScope
 {
@@ -2667,7 +2655,6 @@ public:
 	uint32_t handle;
 };
 
-class TESObjectREFR;  // src: RTTI
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle  // src: symbol registry
@@ -2695,13 +2682,6 @@ namespace BSResource
 	};
 }
 
-class QueuedFile  // src: RTTI
-{
-public:
-	virtual ~QueuedFile();
-
-	uint8_t unk08[0x58];
-};
 
 class QueuedReference :  // src: RTTI
 	public QueuedFile,
@@ -3051,10 +3031,6 @@ struct ResourceScope
 };
 
 struct StringEntry;
-struct FixedString
-{
-    StringEntry* entry;
-};
 
 struct ModelLoadOptions
 {
@@ -3311,7 +3287,6 @@ void SignalWorkerFromOtherThread()
 
 // @f4 0x1400e69c0
 namespace ns_GetModelForBoundObject {
-enum SEX { SEX_MALE = 0, SEX_FEMALE = 1 };
 
 class TESForm
 {
@@ -3772,14 +3747,6 @@ int ModelLoader_lambda_b28c90d6_operator_call(void* apArg1)
 
 // @f4 0x1400e70e0
 namespace ns_ModelLoader_lambda_b665c8dd_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -4167,15 +4134,6 @@ void* GetInOrderSuccessor(void* node)
 
 // @f4 0x1400e7760
 namespace ns_BSTIntrusiveRBTree_Iterate_NiTexture {
-struct TreeNode
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    TreeNode* left;           // 10
-    TreeNode* right;          // 18
-    uint64_t unk20;
-    uintptr_t parentAndColor; // 28 low bit is the color
-};
 
 // In-order successor of a node in a tree whose parent pointer carries a tag bit.
 TreeNode* BSTIntrusiveRBTree_Iterate_NiTexture(TreeNode* node)
@@ -6312,7 +6270,6 @@ public:
 extern unsigned char BSResource_REntryCache_deadbeef_NiNode[4];
 
 class NiNode;
-template <class T> class NiPointer { T* m_pObject; };
 
 namespace BSModelDB
 {
@@ -7370,7 +7327,6 @@ struct IOTask
     bool bPausable;
 };
 
-struct TESObjectREFR;
 
 // src: PDB 1.10.155 (NiRefObject, the base of NiNode)
 struct NiNode
@@ -9121,7 +9077,6 @@ Object* BSResource_Entry_scalar_deleting_dtor_TRI(Object* apArg1, int apArg2)
 
 // @f4 0x1400ec410
 namespace ns_BSResource_Entry_scalar_deleting_dtor_NiNode {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
 
@@ -9197,7 +9152,6 @@ void* Scaleform_SysAllocBase_SingletonSupport_scalar_deleting_dtor(TriggerEnterE
 
 // @f4 0x1400ec4d0
 namespace ns_AttachDistant3DTask_scalar_deleting_dtor {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -10247,7 +10201,6 @@ template void BSTLocklessQueue::PtrMultiProdCons<TriStreamRequest, 1024, 0>::Add
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_NiTexture {
 extern "C" void (__stdcall* imp_Sleep)(unsigned long dwMilliseconds);   // __imp_Sleep
 
-template <class T> class NiPointer { public: T* m_pObject; };
 class NiTexture;
 namespace BSTextureDB { struct DBTraits {}; }
 namespace BSResource {
@@ -10799,12 +10752,6 @@ void ChunkQueue::Clear(bool freePages) {
 
 // @f4 0x1400ed9a0
 namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Clear {
-class BSFixedString_dtor_
-{
-public:
-    ~BSFixedString_dtor_();
-    const char* data;
-};
 
 struct Block
 {
@@ -12293,7 +12240,6 @@ void BSTIntrusiveRBTree<
 // @f4 0x1400ef550
 namespace ns_BSTIntrusiveRBTree_Insert_NiTexture {
 class NiTexture;
-template <class T> class NiPointer {};
 namespace BSTextureDB { struct DBTraits {}; }
 
 namespace BSResource {
@@ -13568,12 +13514,6 @@ void ReleaseReferencedResourceStorage(ReferencedResourceStorage* resource)
 namespace ns_BSResource_EntryDBBase_Release_BSTextureDB {
 class NiTexture;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* pObject;
-};
 
 namespace BSTextureDB
 {
@@ -15965,12 +15905,6 @@ void Streamer::BSResource_Streamer_ScheduleRequest_NiTexture(StreamRequest* apRe
 
 // @f4 0x1400f32f0
 namespace ns_BSTScatterTableKernel_SetAt_ModelLoader_2 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x140182000
 namespace ns_BGSDecalManager_SaveAllDecals {
@@ -49,18 +50,6 @@ public:
   }
 };
 
-template <class T>
-class BSTArrayIterator : public BSTArrayIteratorBase {
-public:
-  BSTArrayIterator(T *apCurrent) : pCurrent(apCurrent) {}
-  T &operator*() const { return *pCurrent; }
-  BSTArrayIterator &operator++() {
-    ++pCurrent;
-    return *this;
-  }
-  bool operator!=(const BSTArrayIterator &other) const { return pCurrent != other.pCurrent; }
-  T *pCurrent;
-};
 
 template <class T>
 class NodeArray : public BSTArrayHeapAllocator, public BSTArrayBase {

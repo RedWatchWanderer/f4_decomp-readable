@@ -14,6 +14,7 @@
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include "Setting.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x141cd8fc0
 namespace ns_BSProceduralGeometry_Geometry_Clear {
@@ -484,10 +485,6 @@ uint64_t BSProceduralGeometry_Lightning_ProcessParams_LoadBinary(uint64_t arg1, 
 
 // @f4 0x141cdae80
 namespace ns_BSProceduralGeometry_Lightning_CreateInstance {
-class NiColorA {
-public:
-  float r, g, b, a;
-};
 template <class T> class TPtrAllocation {
 public:
   T *data;
@@ -636,12 +633,6 @@ struct ScrapFunctor {
     void* allocator;
 };
 
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-};
 
 template <class T>
 class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -1424,16 +1415,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSProceduralGeometry()
 
 // @f4 0x142bfe750
 namespace ns_atexit_fBendableSplineSagPct {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fBendableSplineSagPct;
@@ -1453,16 +1435,7 @@ void DestroyINISetting_fBendableSplineSagPct_General()
 
 // @f4 0x142bfe790
 namespace ns_atexit_BSProceduralGeometry_BendableSpline_fBendableSplineSegmentLengthPct {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* BSProceduralGeometry_BendableSpline_fBendableSplineSegmentLengthPct;

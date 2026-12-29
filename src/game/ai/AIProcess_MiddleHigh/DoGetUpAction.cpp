@@ -1,11 +1,12 @@
 #include "f4_common.h"
+#include "TESObjectREFR.h"
+#include "Actor.h"
+#include "TESForm.h"
+#include "BSTSingletonImplicit.h"
 
 // src: PC_PDB_2019 0x140e86640 (Game/AI/AIProcess_MiddleHigh.cpp)
 
-class TESObjectREFR;
-class Actor;
 class BGSAction;
-class TESForm;
 
 // src: PC_PDB_2019 (BSFixedString)
 class BSFixedString
@@ -97,12 +98,6 @@ public:
     BGSAction* pActionGetUp;    // 360 the default object "ActionGetUp"
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 namespace
 {

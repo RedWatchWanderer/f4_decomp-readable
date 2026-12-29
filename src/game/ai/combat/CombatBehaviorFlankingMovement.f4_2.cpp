@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include <xmmintrin.h>
+#include "shared/HandleManager.h"
 
 // @f4 0x1411175a0
 namespace ns_CombatBehaviorContextFlankingMovement_CheckShouldDistract {
@@ -76,7 +77,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(

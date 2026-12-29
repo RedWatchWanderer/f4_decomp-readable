@@ -2,20 +2,10 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <cstdint>
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1418f8530
 namespace ns_initVelocityAccumulator {
-// src: PDB 1.10.155
-struct hknpMotion
-{
-    hkVector4f m_centerOfMassAndMassFactor;     // 0x00
-    hkQuaternionf m_orientation;                // 0x10
-    unsigned __int64 m_inverseInertia[4];       // 0x20
-    hkVector4f m_linearVelocity;                // 0x40
-    hkVector4f m_angularVelocity;               // 0x50
-    hkVector4f m_previousStepLinearVelocity;    // 0x60
-    hkVector4f m_previousStepAngularVelocity;   // 0x70
-};
 
 // src: PDB 1.10.155
 struct hkpVelocityAccumulator2

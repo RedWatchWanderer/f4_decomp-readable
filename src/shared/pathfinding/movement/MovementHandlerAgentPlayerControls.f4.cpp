@@ -3,6 +3,7 @@
 #include <new>
 #include "shared/BSTFactoryManager.h"
 #include "shared/BSTScatterTable.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x1429bed50
 namespace ns_init_autoRegisterMovementHandlerAgentPlayerControls {
@@ -21,9 +22,6 @@ public:
     static void RegisterSaveType(uint8_t saveType, const BSFixedString& name);
 };
 
-struct NoOpPreviousValueFunctor {
-    uint8_t dummy;
-};
 
 extern "C" {
 extern uint32_t S5_MovementHandlerAgentPlayerControls;

@@ -11,6 +11,9 @@
 #include "IKeywordFormBase.h"
 #include "TESForm.h"
 #include <xmmintrin.h>
+#include "BSTArray.h"
+#include "shared/BGSObjectInstanceT.h"
+#include "shared/BGSEquipIndex.h"
 
 // src: PC_PDB_2019 class NiPoint3A (gamebryo/corelibs/nimain/nipoint3.h:191, 16 bytes). The aligned point: the game
 // subtracts a NiPoint3A temporary through an aligned subps memory operand, so the class is 16-byte aligned. The
@@ -52,8 +55,6 @@ class TESObjectCELL;
 namespace BGSInventoryListEvent {
     struct Event;
 }
-template<class T0> class BSTEventSink;
-template<class T0> class BSTEventSource;
 template<class T0, template<class> class T1> class BSTSmartPointer;
 template<class T0> struct BSTSmartPointerIntrusiveRefCount;
 
@@ -83,7 +84,6 @@ class SpellItem;
 class VATSCommand;
 class TESAmmo;
 class TESObjectWEAP;
-class BSTArrayHeapAllocator;
 namespace BGSTypedFormValuePair { union SharedVal; }
 template<class T0, class T1> struct BSTTuple;
 
@@ -170,8 +170,6 @@ public:
     BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> spInstanceData;
 };
 
-template<class T0>
-class BGSObjectInstanceT : public BGSObjectInstance {};
 
 // src: PC_PDB_2019 0x140560d00
 class BGSEntryPoint
@@ -192,11 +190,6 @@ namespace TESHavokUtilities
     const unsigned int GetNonSelfDamagingThrownObjectSource(bhkNPCollisionObject*);
 }
 
-// src: PC_PDB_2019 0x1401c12c0
-class BGSEquipIndex
-{
-    unsigned int uiIndex;
-};
 
 enum STAGGER_MAGNITUDE : int;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;

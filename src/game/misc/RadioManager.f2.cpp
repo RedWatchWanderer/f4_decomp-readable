@@ -14,6 +14,7 @@
 #include <new>
 #include "shared/BSISoundCategory.h"
 #include "shared/BSISoundOutputModel.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x140cc0ed0
 namespace ns_RadioManager_LoadGame {
@@ -895,7 +896,6 @@ BSContainer::ForEachResult RadioManager_lambda_a8793249_operator_call(const Freq
 
 // @f4 0x140cc7f30
 namespace ns_RadioManager_lambda_d5b93287_operator_call {
-class TESObjectREFR;
 class BGSSoundOutput;
 class BSActorPathingMessageQueue;
 class lambda_b575ef25277f41d5d3191f2b66e7ca30;
@@ -934,10 +934,6 @@ struct BSTScatterTableEntry : protected TStorage<TLookup, TStored>
     BSTScatterTableEntry* pNext;
 };
 
-template <class TEntry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 template <class TLookup>
 struct BSTScatterTableDefaultHashPolicy
@@ -1231,8 +1227,6 @@ struct BSTScatterTableDefaultKVStorage {
 template <class K>
 struct BSTScatterTableDefaultHashPolicy {};
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator {};
 
 template <class K, class V, class StoragePolicy>
 struct BSTScatterTableEntry : public StoragePolicy::template Storage<K, V> {

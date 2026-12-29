@@ -15,6 +15,9 @@
 #include <string.h>
 #include "shared/AlwaysMatch.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/HashEntry.h"
+#include "shared/RefPtr.h"
 
 // @f4 0x14067ff10
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -87,8 +90,6 @@ class BSFaceGenModel : public NiRefObject {
 public:
 };
 
-// src: PC_PDB_2019
-struct BSTScatterTableDefaultKVStorage {};
 
 // src: PC_PDB_2019
 template <class Key>
@@ -100,13 +101,6 @@ struct BSTScatterTableDefaultHashPolicy {
     }
 };
 
-// src: PC_PDB_2019
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry {
-    Key key;
-    Value value;
-    BSTScatterTableEntry* next;
-};
 
 // src: PC_PDB_2019
 template <class EntryType>
@@ -281,38 +275,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& rhs)
-    {
-        T* pOld = m_pObject;
-        if (pOld != rhs.m_pObject)
-        {
-            T* pNew = rhs.m_pObject;
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 struct BSTSmartPointerIntrusiveRefCount
 {
@@ -838,8 +800,6 @@ struct BSAutoWriteLock
     BSReadWriteLock* lock;
 };
 
-struct HashEntry;
-struct RefPtr;
 
 struct HashTable
 {
@@ -1014,46 +974,8 @@ inline MemoryManager& MemoryManager::Instance()
     return MemoryManager_Instance_cbuffer;
 }
 
-// src: PC_PDB_2019
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 0x141b41e60
-    ~BSFixedString();
 
-    const char* data;
-};
 
-// src: PC_PDB_2019
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
-
-// src: PC_PDB_2019
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        T* held = object;
-        if (held) {
-            held->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 namespace BSFaceGenModelMap {
 // src: PC_PDB_2019

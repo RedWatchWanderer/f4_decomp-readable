@@ -21,6 +21,10 @@
 #include "shared/SetEntry.h"
 #include "shared/SetTable.h"
 #include "shared/ValueChainNode.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "NiAVObject.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "MemoryManager.h"
 
 // @f4 0x1405cdfb0
 namespace ns_TESNPC_HeadRelatedData_scalar_deleting_dtor {
@@ -879,13 +883,6 @@ public:
     void Deallocate(void* block);
 };
 
-// The base of the scrap-heap page allocators: holds the heap.  src: PC_PDB_2019 (class name)
-struct BSTObjectArenaScrapAllocBase {
-    // BSTObjectArenaScrapAllocBase::~BSTObjectArenaScrapAllocBase  // src: PC_PDB_2019 0x141b13890
-    ~BSTObjectArenaScrapAllocBase();
-
-    ScrapHeap* heap;  // src: reasoned (the pointer the free call is made on)
-};
 
 // The page allocator of an object arena: pages from the scrap heap.  src: PC_PDB_2019 (class name)
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
@@ -894,7 +891,6 @@ struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
 };
 
 // src: PC_PDB_2019 (class name)
-class NiAVObject;
 
 // An arena of objects in pages of N items, used as a queue: items are added at the back and removed from the front.
 // src: PC_PDB_2019 (class name)
@@ -2550,7 +2546,6 @@ template <class Key, class Value> struct BSTScatterTableDefaultKVStorage {
 };
 
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry> struct BSTScatterTableHeapAllocator;
 
 template <class Key, class Value, template <class, class> class Storage>
 struct BSTScatterTableEntry : Storage<Key, Value> {
@@ -5028,10 +5023,6 @@ bool BSTScatterTableBase_RemoveImpl_TESNPC_float(HashMap* a_map, void** a_key)
 
 // @f4 0x1405d24f0
 namespace ns_BGSTypedKeywordValueArray_2_RemoveKeyword {
-class MemoryManager {
-public:
-    void Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // allocates from the heap
@@ -5956,13 +5947,6 @@ namespace ns_BSTArray_BGSHeadPart_BSScrapArrayAllocator_SetSize {
 struct BGSHeadPart;  // BGSHeadPart
 class ScrapHeap;
 
-// BSScrapArrayAllocator: a BSTArray block taken from a scrap heap.
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* heap;
-    void* data;
-    uint32_t capacity;
-};
 // BSScrapArrayAllocator::Allocate  // src: modding community (Buffout 4 PDB)
 bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* allocator, uint32_t count, uint32_t itemSize);
 // BSScrapArrayAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
@@ -6366,7 +6350,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TESNPC(void
 
 // @f4 0x1429d5f20
 namespace ns_init_TESNPC_fNPCGeneticVariation {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -7958,7 +7941,6 @@ void SettingDestructor_sPronounPosMale()
 
 // @f4 0x142b6ed40
 namespace ns_atexit_sPronounPosObjFemale {
-class GameSettingCollection;
 
 // One game setting (value and name).
 class Setting

@@ -22,30 +22,13 @@
 #include "shared/OwnedRef.h"
 #include "shared/TraversalChildren.h"
 #include "shared/TraversalNode.h"
+#include "shared/NiBinaryStream.h"
+#include "NiAVObject.h"
+#include "NiObjectNET.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x141bb25f0
 namespace ns_BSSkin_BoneData_LoadBinary {
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    virtual bool IsValid();
-    virtual void Seek(int64_t aiOffset);
-    virtual uint64_t GetPosition() const;
-    virtual void GetBufferInfo(void* arInfo);
-
-    size_t Read(void* pvBuffer, size_t stBytes) {
-        const size_t stRead = DoRead(pvBuffer, stBytes);
-        m_uiAbsoluteCurrentPos += stRead;
-        return stRead;
-    }
-
-private:
-    virtual size_t DoRead(void* pvBuffer, size_t stBytes);
-    virtual size_t DoWrite(const void* pvBuffer, size_t stBytes);
-
-public:
-    uint64_t m_uiAbsoluteCurrentPos;
-};
 
 class NiStream {
 public:
@@ -290,26 +273,6 @@ namespace ns_BSSkin_BoneData_SaveBinary {
 
 class NiStream;
 
-// A Gamebryo stream over a file or buffer.  src: PC_PDB_2019 (class name)
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual size_t DoWrite(const void* buffer, size_t bytes);  // src: reasoned name
-
-    size_t Write(const void* buffer, size_t bytes)
-    {
-        size_t written = DoWrite(buffer, bytes);
-        absoluteCurrentPos += written;
-        return written;
-    }
-
-    size_t absoluteCurrentPos;  // src: reasoned name
-};
 
 // src: PC_PDB_2019 (class name)
 class NiStream {
@@ -452,11 +415,6 @@ public:
     float radius;
 };
 
-// A rotation matrix whose rows are padded to four floats.  src: PC_PDB_2019 (class name)
-class NiMatrix3 {
-public:
-    float entry[3][4];
-};
 
 // src: PC_PDB_2019 (class name)
 class NiTransform {
@@ -746,8 +704,6 @@ public:
     bool SetSize(unsigned int auiSize);
 };
 
-class NiAVObject;
-class NiPoint3A;
 class NiCloningProcess;
 
 class NiObject : public NiRefObject
@@ -816,7 +772,6 @@ void BSSkin::Instance::CopyMembers(Instance* apDest, NiCloningProcess& arProcess
 namespace ns_BSSkin_Instance_LoadBinary {
 // Forward declarations
 class NiStream;
-class NiTransform;
 class NiPoint3A;
 
 // Callees
@@ -857,11 +812,6 @@ public:
     NiBinaryStream* m_pkIstr; // offset 0x398 (920)
 };
 
-class NiTransform {
-public:
-    char pad0[0x3c];
-    float m_fScale; // 0x3c
-};
 
 class NiPoint3A {
 public:
@@ -959,34 +909,8 @@ public:
     const_iterator cend() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(data) + size); }
 };
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
 
-    T* m_pObject;
-};
 
-// src: Gamebryo (NiObject)
-class NiObject : public NiRefObject
-{
-};
-
-class NiTransform;
 
 // src: PC_PDB_2019 (NiAVObject: its world transform at 0x70)
 class NiAVObject : public NiObject
@@ -1583,14 +1507,6 @@ template <class T> struct SkinIterator
     bool operator!=(const SkinIterator& other) const { return cursor != other.cursor; }
 };
 
-class NiAVObject : public NiObject
-{
-  public:
-    unsigned char objectNet[24];
-    NiAVObject* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-};
 
 template <class T> struct SkinArray : BSTArray<T, BSTArrayHeapAllocator>
 {
@@ -1675,13 +1591,6 @@ namespace ns_BSSkin_Instance_MakeBonesReal {
 
 class NiNode;
 
-class NiObjectNET : public NiObject
-{
-public:
-    void* name;
-    void* controllers;
-    void* extraData;
-};
 
 class NiAVObject : public NiObjectNET
 {
@@ -1792,29 +1701,12 @@ void BSSkin::Instance::MakeBonesReal()
 
 // @f4 0x141bb36d0
 namespace ns_BSSkin_Instance_GetWorldToSkinTransform {
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 class NiTimeController;
 class NiExtraDataContainer;
 class NiNode;
 
-class NiObjectNET : public NiObject {
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
 
-class NiAVObject : public NiObjectNET {
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-};
 
 namespace BSSkin {
 
@@ -2148,25 +2040,7 @@ public:
     BSTHashMap<NiObject*, NiObject*> m_kCloneMap;
 };
 
-class NiAVObject;
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-private:
-    T* pCurrent;
-};
 
 // src: PC_PDB_2019 (class and member names)
 template <class T>

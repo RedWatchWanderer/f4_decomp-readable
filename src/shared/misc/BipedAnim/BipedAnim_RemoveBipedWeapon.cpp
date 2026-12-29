@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "OBJ_REFR.h"
 #include "BSFixedString.h"
+#include "shared/BGSEquipIndex.h"
 
 // src: PC_PDB_2019 0x1401c03e0 (function name, parameter names, local names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumerator names, enumerator values, bases, layouts
@@ -178,7 +179,6 @@ class ActorCause;
 struct TargetEntry;
 struct TrapData;
 struct TrapEntry;
-class BGSEquipIndex;
 namespace BGSInventoryItem
 {
     struct Stack;
@@ -401,7 +401,6 @@ class NiControllerManager;
 class NiUpdateData;
 class PerformOpFunc;
 class NiAlphaProperty;
-class BSFixedString;
 class NiCullingProcess;
 
 // src: PDB 1.10.155 (base over the shared NiRefObject, the destructor, virtual slots 2 to 39 with their parameters

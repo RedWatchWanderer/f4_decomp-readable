@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiAVObject.h"
 
 // @f4 0x14286e580
 namespace ns_BSDynamicObjectQueryManager_InitSDM {
@@ -137,7 +138,6 @@ public:
     uint32_t GetSize() const { return size; }
 };
 
-class NiAVObject;
 class NiCamera;
 
 namespace Umbra
@@ -270,7 +270,6 @@ public:
     uint32_t GetSize() const { return size; }
 };
 
-class NiAVObject;
 class NiCamera;
 
 namespace Umbra

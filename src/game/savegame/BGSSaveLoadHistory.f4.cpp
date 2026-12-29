@@ -3,11 +3,11 @@
 #include "BSTArray.h"
 #include <string.h>
 #include "Setting.h"
+#include "shared/BGSSaveLoadBuffer.h"
 
 // @f4 0x140ce9d60
 namespace ns_BGSSaveLoadHistory_Save {
 class BGSSaveLoadFile;
-class BGSSaveLoadBuffer {public:char*pBuffer;};
 class BGSSaveGameBuffer {
 public:BGSSaveGameBuffer();virtual ~BGSSaveGameBuffer();
  BGSSaveLoadBuffer Buffer;unsigned iBufferSize,iBufferPosition;

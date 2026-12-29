@@ -1,54 +1,22 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpQueryFilterData.h"
+#include "shared/hknpShapeKeyPath.h"
+#include "shared/hknpDynamicCompoundShapeInternals.h"
 
-class hkVector4f {
-public:
-    __m128 m_quad;
-};
 
-class hkRotationf {
-public:
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-};
 
-class hkTransformf {
-public:
-    hkRotationf m_rotation;
-    hkVector4f m_translation;
 
-    __forceinline void operator=(const hkTransformf& other)
-    {
-        m_rotation.m_col0.m_quad = other.m_rotation.m_col0.m_quad;
-        m_rotation.m_col1.m_quad = other.m_rotation.m_col1.m_quad;
-        m_rotation.m_col2.m_quad = other.m_rotation.m_col2.m_quad;
-        m_translation.m_quad = other.m_translation.m_quad;
-    }
-};
 
-template <typename T>
-class hkPadSpu {
-public:
-    T m_storage;
-    __forceinline operator T() const { return m_storage; }
-};
-
-class hknpBody;
-class hknpShape;
 struct hknpShapeKeyMask;
 class hknpShapeTagCodec;
 class hknpCollisionQueryDispatcherBase;
-class hknpTriangleShape;
 struct hknpClosestPointsQuery;
-struct hknpQueryFilterData;
 class hknpCollisionQueryCollector;
 class hknpDynamicCompoundShape;
 
-struct hknpShapeKeyPath {
-    uint32_t m_key;
-    int32_t m_size;
-};
 
 struct hknpShapeQueryInfo {
     hkPadSpu<const hknpBody*> m_body;
@@ -72,7 +40,6 @@ struct hknpCollisionQueryContext {
     uint32_t m_externallyAllocatedTriangles;
 };
 
-struct hknpDynamicCompoundShapeInternals;
 
 template <class INTERNALS>
 struct hknpCompoundShapeInternals {

@@ -6,6 +6,7 @@
 #include <stddef.h>
 #include "MemoryManager.h"
 #include "shared/OwnerStandIn.h"
+#include "TESForm.h"
 
 // @f4 0x1407f1d80
 namespace ns_BGSStoryManagerNodeBase_InitializeData {
@@ -14,14 +15,6 @@ namespace ns_BGSStoryManagerNodeBase_InitializeData {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-// Private stand-ins until include/ has the types; fields after CommonLibF4 BGSStoryManagerTreeForm.h.
-class TESForm
-{
-public:
-    void InitializeData();                // TESForm::InitializeData
-
-    unsigned char unknown000[0x20];
-};
 
 class BGSStoryManagerBranchNode;
 

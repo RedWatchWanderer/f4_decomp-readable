@@ -25,6 +25,15 @@
 #include "BSSpinLock.h"
 #include <stddef.h>
 #include "BSFixedString.h"
+#include "hknpCollisionTypes.h"
+#include "BSTSingletonImplicit.h"
+#include "BSHandleRefObject.h"
+#include "shared/HandleManager.h"
+#include "shared/NiTFlags.h"
+#include "AIProcess.h"
+#include "NiAVObject.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "shared/BGSLoadFormData.h"
 
 // @f4 0x140d72ae0
 namespace ns_Actor_IsOnMovingObject {
@@ -32,11 +41,6 @@ class bhkCharacterController;
 class bhkNPCollisionObject;
 class TESObjectREFR;
 
-// src: PC_PDB_2019 (hknpBodyId: the body's serial and index)
-struct hknpBodyId
-{
-    unsigned int m_serialAndIndex;
-};
 
 // The engine's physics world, as far as this function calls it (its read/write marks are not in the map).
 class hknpBSWorld
@@ -113,18 +117,6 @@ namespace TESHavokUtilities
 TESObjectREFR* FindBodyIdRef(const hknpBSWorld& arWorld, hknpBodyId aBodyId);
 }
 
-// Only the members this function reads (TESForm.h is flag-only).
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void* SourceFiles;                  // 0x8
-    unsigned int iFormFlags;            // 0x10
-    unsigned int iFormID;               // 0x14
-    unsigned short sInGameFormFlags;    // 0x18
-    unsigned char cFormType;            // 0x1a
-};
 
 class TESBoundObject : public TESForm
 {
@@ -242,26 +234,7 @@ public:
     ActorValueInfo* packageEvaluationBlock;
 };
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-private:
-    volatile long refCount;
-};
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle {
@@ -637,18 +610,11 @@ class MovementMessageUpdateRequestImmediate;
 class bhkCharacterMoveFinishEvent;
 class bhkCharacterStateChangeEvent;
 class bhkNonSupportContactEvent;
-class HandleManager;
 namespace PerkValueEvents {
     struct PerkEntryUpdatedEvent;
     struct PerkValueChangedEvent;
 }
 
-// src: PC_PDB_2019 NiTFlags<unsigned int,Actor>
-template<class T, class O> class NiTFlags
-{
-public:
-    T Flags;   // 0x0
-};
 
 // src: PC_PDB_2019 PACKAGE_DATA
 struct PACKAGE_DATA
@@ -900,9 +866,7 @@ public:
   CFilter GetCollisionFilterInfo() const throw();
 };
 
-class AIProcess;
 class Actor;
-class NiAVObject;
 class TESObjectCELL;
 class TESObjectREFR;
 class bhkWorld;
@@ -1049,7 +1013,6 @@ float Actor::GetVATSAreaFree(TESObjectREFR *apTarget, float afAngle) {
 
 // @f4 0x140da8870
 namespace ns_Actor_DoDeathStuff {
-class AIProcess;
 class Actor;
 class BGSKeyword;
 class TESActorBaseData;
@@ -1450,7 +1413,6 @@ void Actor::DoDeathStuff() {
 
 // @f4 0x140da8ba0
 namespace ns_Actor_SetRotation {
-class AIProcess;
 class hknpBSWorld;
 class bhkNPCollisionObject {};
 class bhkCharacterController : public bhkNPCollisionObject {};
@@ -1549,8 +1511,6 @@ class BGSScene;
 class DialogueItem;
 class DialogueResponse;
 class ExtraDataList;
-class HandleManager;
-class NiAVObject;
 class TESObjectREFR;
 class TESTopic;
 
@@ -2066,12 +2026,6 @@ struct SetPhysicsWorldFunctor
 
 class BSAnimationGraphEvent;
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 class BSAnimationGraphManager : public BSTEventSink<BSAnimationGraphEvent>, public BSIntrusiveRefCounted
 {
@@ -2081,7 +2035,6 @@ public:
     void ForEachAnimationGraph(F& arFunctor);
 };
 
-class BSFixedString;
 
 class IAnimationGraphManagerHolder
 {
@@ -2184,12 +2137,6 @@ public:
 };
 
 
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
 
 class ExtraDataList : public BSIntrusiveRefCounted
 {
@@ -2204,7 +2151,6 @@ public:
     BSReadWriteLock ExtraRWLock;
 };
 
-class BGSLoadFormData;
 class BGSSaveLoadChangesMap;
 
 class BGSSaveLoadGame
@@ -2359,12 +2305,6 @@ public:
     unsigned char cNotifying;
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    long uiRefCount;
-};
 
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* pSourceFiles; };  // member name inferred
@@ -2421,13 +2361,6 @@ public:
 };
 
 
-class ActorState
-{
-public:
-    virtual ~ActorState();
-    uint32_t uiUnknown08;   // meaning unknown
-    uint32_t uiUnknown0C;   // meaning unknown
-};
 
 class IPostAnimationChannelUpdateFunctor
 {
@@ -2822,7 +2755,6 @@ struct ActionEventName : BSFixedString {
   ~ActionEventName() throw() { BSFixedString_dtor(this); }
 };
 class BGSAction;
-class ActorState;
 class ActionQueue;
 class BGSAnimationSequencer;
 class ActionInput {

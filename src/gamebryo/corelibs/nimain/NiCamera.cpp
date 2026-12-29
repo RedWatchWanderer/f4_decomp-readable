@@ -14,6 +14,10 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include "shared/DispatchObject.h"
+#include "shared/NiFrustum.h"
+#include "shared/NiRect.h"
+#include "NiPoint4.h"
+#include "NiMatrix3.h"
 
 // @f4 0x141babc40
 namespace ns_NiCamera_CopyMembers {
@@ -31,16 +35,6 @@ struct NiRectF  // src: PDB 1.10.155
     float m_bottom;
 };
 
-struct NiFrustum  // src: PDB 1.10.155
-{
-    float m_fLeft;
-    float m_fRight;
-    float m_fTop;
-    float m_fBottom;
-    float m_fNear;
-    float m_fFar;
-    bool m_bOrtho;
-};
 
 struct NiCamera  // src: PDB 1.10.155
 {
@@ -529,19 +523,6 @@ void NiCamera_AdjustAspectRatio(Object* apThis, float afArg1, unsigned char auiA
 
 // @f4 0x141bac650
 namespace ns_NiCamera_FitNearAndFarToBound {
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-
-    NiPoint3 operator-(const NiPoint3& pt) const { return NiPoint3(x - pt.x, y - pt.y, z - pt.z); }
-    NiPoint3& operator-=(const NiPoint3& pt) { x -= pt.x; y -= pt.y; z -= pt.z; return *this; }
-    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
-
-    float x;
-    float y;
-    float z;
-};
 
 class NiMatrix3 {
 public:
@@ -652,25 +633,7 @@ public:
     unsigned char ucPreviousMeshLODLevel;
 };
 
-class NiFrustum {
-public:
-    float m_fLeft;
-    float m_fRight;
-    float m_fTop;
-    float m_fBottom;
-    float m_fNear;
-    float m_fFar;
-    bool m_bOrtho;
-};
 
-template <class T>
-class NiRect {
-public:
-    T m_left;
-    T m_right;
-    T m_top;
-    T m_bottom;
-};
 
 template <class T>
 inline T NiMax(T a, T b) { return a >= b ? a : b; }
@@ -798,22 +761,7 @@ public:
 	float m_fScale;
 };
 
-class NiFrustum {
-public:
-	float m_fLeft;
-	float m_fRight;
-	float m_fTop;
-	float m_fBottom;
-	float m_fNear;
-	float m_fFar;
-	bool m_bOrtho;
-};
 
-class NiBound {
-public:
-	NiPoint3 m_kCenter;
-	float m_fRadius;
-};
 
 class NiAVObject {
 public:
@@ -1026,17 +974,6 @@ public:
 };
 
 
-class NiFrustum
-{
-public:
-    float m_fLeft;
-    float m_fRight;
-    float m_fTop;
-    float m_fBottom;
-    float m_fNear;
-    float m_fFar;
-    bool m_bOrtho;
-};
 
 class NiAVObject
 {
@@ -1237,12 +1174,6 @@ public:
     float z;
 };
 
-// src: PDB 1.10.155 (member)
-class NiPoint4
-{
-public:
-    float m_pt[4];
-};
 
 // src: PDB 1.10.155 (member, GetCol): three entries of four floats; column i is entry i (as the game's kept copy
 // of GetCol reads it)
@@ -1277,18 +1208,6 @@ public:
     uint8_t unknown0b0[0x70];
 };
 
-// src: PDB 1.10.155 (members)
-class NiFrustum
-{
-public:
-    float m_fLeft;
-    float m_fRight;
-    float m_fTop;
-    float m_fBottom;
-    float m_fNear;
-    float m_fFar;
-    bool m_bOrtho;
-};
 
 // src: PDB 1.10.155 (base, members, methods)
 class NiCamera : public NiAVObject
@@ -1422,10 +1341,6 @@ namespace ns_NiCamera_UpdateWorldBound {
 
 // Private stand-ins until include/ has the types.
 
-struct NiMatrix3
-{
-    float entry[3][4];
-};
 
 struct NiTransform
 {

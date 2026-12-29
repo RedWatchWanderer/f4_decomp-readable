@@ -3,12 +3,15 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BSTArray.h"
+#include "TESForm.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x140dfcc00
 namespace ns_Actor_GetAttackReach {
 // Actor::GetAttackReach: the actor's melee reach with a weapon (the race's unarmed weapon when none), scaled.
 
-class TESForm;
 class TESRace;
 class TESObjectWEAP;
 
@@ -290,26 +293,11 @@ private:
     unsigned char formData[0x18];
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-protected:
-    volatile long refCount;
-};
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
 class Actor;
-class HandleManager;
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
     uint32_t value;
 };

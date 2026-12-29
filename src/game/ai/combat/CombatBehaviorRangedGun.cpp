@@ -34,6 +34,23 @@
 #include "shared/RegistryKey.h"
 #include "shared/ThreadStateOwner.h"
 #include "shared/VtableObject.h"
+#include "shared/CombatPtr.h"
+#include "shared/CombatBehaviorContextBase.h"
+#include "shared/CombatBehaviorStaticBlackboardBase.h"
+#include "BSTSingletonImplicit.h"
+#include "Actor.h"
+#include "TESObjectREFR.h"
+#include "shared/CombatAimControllerBase.h"
+#include "shared/BehaviorFrame.h"
+#include "shared/BehaviorFrames.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "NiPointer.h"
+#include "MemoryManager.h"
+#include "ActorState.h"
+#include "BSHandleRefObject.h"
+#include "shared/HandleManager.h"
+#include "shared/ActorStance.h"
+#include "NiAVObject.h"
 
 // @f4 0x14088e2e0
 namespace ns_CombatBehaviorRangedGun_lambda_3763db3e_ctor {
@@ -392,7 +409,6 @@ public:
   BGSEquipIndex(const BGSEquipIndex &r) throw() : uiIndex(r.uiIndex) {}
 };
 
-class BSFixedString;
 
 class HandleManager;
 class BSHandleRefObject {
@@ -450,13 +466,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char referenceState[0xb8 - 0x30];
   TESObjectCELL *parentCell;
-};
-class ActorState {
-public:
-  virtual ~ActorState() throw();
-  unsigned stateFlags1, stateFlags2;
-  unsigned GetStance() const { return (stateFlags2 >> 11) & 7; }
-  unsigned GetGunState() const { return (stateFlags2 >> 14) & 0xf; }
 };
 class Actor : public TESObjectREFR {
 public:
@@ -632,37 +641,8 @@ public:
     Handle kHandle;
 };
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-class HandleManager;
-class Actor;
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
 template <class T, class Manager>
@@ -680,16 +660,6 @@ enum ATTACK_STATE_ENUM
     ATTACK_STATE_BOW_RELEASING = 10
 };
 
-// src: PC_PDB_2019 (Actor: its BSHandleRefObject at 0x20)
-class Actor
-{
-public:
-    __declspec(noalias) ATTACK_STATE_ENUM GetAttackState(BGSEquipIndex aEquipIndex) const throw();
-    void DecRefCount() { kHandleRefObject.DecRefCount(); }
-
-    char cFormData[0x20];
-    BSHandleRefObject kHandleRefObject;   // 0x20
-};
 
 extern const BSPointerHandle<Actor> BSUntypedPointerHandle_21_5_hNull;   // the invalid actor handle
 
@@ -819,21 +789,6 @@ namespace ns_CombatBehaviorContextGun_StartCharge {
 // CombatBehaviorContextGun::StartCharge: plays the combat charge animation (CombatAnimation 0x12) for the weapon in
 // this context's equip slot on the thread's current combat attacker.
 
-// src: RTTI (BSHandleRefObject: NiRefObject whose low 10 count bits are the reference count)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject() throw();
-    virtual void DeleteThis() throw();
-
-    void DecRefCount() throw()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long refCount;  // 08
-};
 
 // src: RTTI (Actor; its BSHandleRefObject base sits at +0x20)
 class Actor
@@ -937,11 +892,6 @@ struct CombatBehaviorThread
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;   // the thread's current behavior-tree run
 
-// src: PC_PDB_2019 (BGSEquipIndex)
-struct BGSEquipIndex
-{
-    unsigned int uiIndex;
-};
 
 // src: PC_PDB_2019 (ActionInput::Data)
 class ActionInput
@@ -1042,12 +992,7 @@ public:
 
 extern "C" __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
-class ActorStance;
-class NiPoint3;
-class TESObjectREFR;
-class NiAVObject;
 
 class CombatProjectileAimController {
 public:
@@ -1239,7 +1184,6 @@ class BGSLoadGameBuffer {
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 };
 
-class BGSSaveGameBuffer;
 
 
 // A counted reference.  src: PC_PDB_2019 NiPointer
@@ -1302,11 +1246,6 @@ template <class T>
 class BGSObjectInstanceT : public BGSObjectInstance {
 };
 
-// An equip slot index.  src: PC_PDB_2019 BGSEquipIndex
-class BGSEquipIndex {
-public:
-    uint32_t uiIndex;
-};
 
 // A timer on the combat AI clock.  src: PC_PDB_2019 AITimer
 class AITimer {
@@ -1320,14 +1259,7 @@ public:
 // Reads a four-byte value from a save game.  src: f4decomp_symbols.json (LoadFourByteField)
 void LoadFourByteField(uint32_t& arValue, BGSLoadGameBuffer* apLoadGameBuffer);
 
-// src: PC_PDB_2019 (CombatBehaviorContextBase)
-class CombatBehaviorContextBase {
-};
 
-// The static blackboard data of a behavior context.  src: PC_PDB_2019 CombatBehaviorStaticBlackboardBase
-template <class Context, class Base>
-class CombatBehaviorStaticBlackboardBase : public Base {
-};
 
 // A blackboard of static members.  src: PC_PDB_2019 CombatStaticBlackboard
 template <class Base>
@@ -1377,10 +1309,6 @@ void CombatBehaviorContextGun::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 // @f4 0x1408905c0
 namespace ns_CombatBehaviorGunBurstFire_Enter {
 class TESObjectCELL;
-class BGSEquipIndex {
-public:
-  unsigned uiIndex;
-};
 
 class HandleManager;
 class BSHandleRefObject {
@@ -1829,15 +1757,9 @@ inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecreme
 
 class Actor;
 class CombatBehaviorTreeNode;
-class HandleManager;
 template <int A, int B> class BSUntypedPointerHandle;
 template <class T> class NiPointer;
 
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;
-};
 
 template <class T, class H>
 class BSPointerHandle
@@ -1955,13 +1877,6 @@ struct BSTTuple
     B second;
 };
 
-class CombatBehaviorStack
-{
-public:
-    unsigned char* pBuffer;     // 0x00
-    uint32_t uiBufferSize;      // 0x08
-    uint32_t uiSize;            // 0x0c
-};
 
 // BSTSmallArray<BSTTuple<const CombatBehaviorTreeNode*, unsigned int>, 16>
 struct LocalStackFrameArray
@@ -2218,10 +2133,6 @@ void CombatBehaviorGunSuppressiveFire::Exit()
 // @f4 0x1408911b0
 namespace ns_CombatBehaviorGunFireCharge_Enter {
 class TESObjectCELL;
-class BGSEquipIndex {
-public:
-  unsigned uiIndex;
-};
 
 class HandleManager;
 class BSHandleRefObject {
@@ -2773,9 +2684,6 @@ void CombatBehaviorGunSuppressiveFireCharge::Exit()
 // @f4 0x140891880
 namespace ns_CombatBehaviorGunReload_ProcessEvent {
 class Actor;
-struct BGSEquipIndex {
-  unsigned int uiIndex;
-};
 
 class Actor {
 public:
@@ -2976,69 +2884,9 @@ extern "C" void CombatBehaviorGunReloadBehindCover_SaveGame(Target* self, Buffer
 namespace ns_CombatBehaviorGunReloadBehindCover_LoadGame {
 class BGSLoadFormBuffer;
 class BGSLoadGameBuffer;
-class BGSSaveGameBuffer;
 class CombatObjectSaveLoadManager;
 
 
-// The engine's counted pointer: a private stand-in. It releases its object through its own Release member.
-// src: PDB 1.10.155 (class name, member names, Acquire, Release and their parameter name)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(NULL) {}
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject)
-    {
-        if (m_pObject)
-        {
-            m_pObject->IncRefCount();
-        }
-    }
-    ~NiPointer() { Release(m_pObject); }
-
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-        {
-            apObject->IncRefCount();
-        }
-        return apObject;
-    }
-    void Release(T* apObject)
-    {
-        if (apObject)
-        {
-            apObject->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(const NiPointer& rhs)
-    {
-        if (m_pObject != rhs.m_pObject)
-        {
-            T* pOld = m_pObject;
-            m_pObject = Acquire(rhs.m_pObject);
-            Release(pOld);
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOld);
-        }
-        return *this;
-    }
-
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class CombatBehaviorGunReloadBehindCover;
 class CombatPath;
@@ -3200,8 +3048,6 @@ uint32_t CombatBehaviorRangedGun_lambda_7324678f_operator_call(CollisionPairQuer
 // @f4 0x140892930
 namespace ns_CombatBehaviorTreeGun_Initialize {
 struct BehaviorTree;
-struct MemoryManager;
-struct FixedString { const char* text; };
 struct TreeNode {
     const void* dispatch;
     FixedString name;
@@ -3265,7 +3111,6 @@ extern const char CombatBehaviorTreeValueNodeT_vftable_CombatBehaviorContextGun;
 extern const char CombatBehaviorTreeNodeObject_CombatBehaviorRepeat_vftable;
 extern const char CombatBehaviorTreeCreateContextNode1_vftable_CombatBehaviorContextGun;
 
-struct Actor;
 struct EquipContext;
 struct InventoryItem;
 struct GunContext;
@@ -5875,22 +5720,6 @@ void CombatStaticBlackboardMemberArray_dtor_CombatBehaviorContextGun(Arr* self)
 
 // @f4 0x140895e80
 namespace ns_CombatBehaviorContextGun_dtor {
-// addr: 0x140895e80
-// src: PC_PDB_2019 0x140895e80
-// src: public symbol name, PC_PDB_2019 0x140895e80
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-    void DecRefCount()
-    {
-        long n = _InterlockedDecrement(&m_uiRefCount);
-        if (n == 0)
-            DeleteThis();
-    }
-};
 
 class CombatObject
 {
@@ -6716,12 +6545,6 @@ protected:
 class CombatBehaviorThread;
 struct GunReloadListener;
 
-class CombatPtr
-{
-public:
-    void* thread;
-    void* behavior;
-};
 
 class CombatEventSource
 {
@@ -7287,13 +7110,6 @@ void CombatBehaviorTreeCreateContextNode1_Enter_CombatBehaviorContextGun(Context
 
 // @f4 0x1408971f0
 namespace ns_CombatBehaviorTreeNodeObject_Enter_IndexChildSelector {
-// src: PDB 1.10.155
-struct CombatBehaviorStack
-{
-    unsigned char* pBuffer;     // 0x00
-    unsigned int uiBufferSize;  // 0x08
-    unsigned int uiSize;        // 0x0c
-};
 
 // src: PDB 1.10.155
 struct CombatBehaviorThread
@@ -7798,9 +7614,7 @@ void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorGunReload(Guarde
 
 // @f4 0x1408976d0
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextGun_Exit {
-class CombatBehaviorContextBase;
 class CombatBehaviorTreeNode;
-template <class T, class Base> class CombatBehaviorStaticBlackboardBase;
 
 class CombatBehaviorContextGun
 {
@@ -7817,12 +7631,6 @@ public:
     uint32_t uiSize;            // 0x18
 };
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 template <class A, class B>
 struct BSTTuple
@@ -7967,11 +7775,6 @@ namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGunFire_Exit {
 class CombatBehaviorGunFire;
 extern void CombatBehaviorContextGun_StopFiring(CombatBehaviorGunFire*);
 
-struct CombatBehaviorStack {
-    unsigned char* pBuffer;
-    unsigned uiBufferSize;
-    unsigned uiSize;
-};
 
 struct BehaviorFrame {
     const void* node;
@@ -8785,8 +8588,6 @@ uint32_t CombatBehaviorContext_CombatBehaviorContextGun_GetObjectExtraSize(Sized
 
 // @f4 0x140898120
 namespace ns_CombatAimController_GetTarget {
-class Actor;
-class TESObjectREFR;
 
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 
@@ -8921,12 +8722,6 @@ public:
     }
 };
 
-class CombatAimControllerBase
-{
-public:
-    void* pVtbl;
-    unsigned __int64 uiRefCount;
-};
 
 class CombatAimController : public CombatAimControllerBase
 {
@@ -9201,18 +8996,6 @@ void* CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorGunSuppressiveFireC
 // @f4 0x140898660
 namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorContextGun {
 struct CombatBehaviorTreeNode;
-struct BehaviorFrame {
-    const CombatBehaviorTreeNode* node;
-    unsigned int offset;
-};
-struct BehaviorFrames {
-    unsigned int capacity;
-    union { BehaviorFrame* heap; BehaviorFrame local[16]; } storage;
-    unsigned int size;
-    const BehaviorFrame* data() const {
-        return (capacity & 0x80000000) ? storage.local : storage.heap;
-    }
-};
 class CombatBehaviorThread {
 public:
     struct ObjectPtr {
@@ -9591,13 +9374,6 @@ extern "C" void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorGunSuppr
 // @f4 0x140898c60
 namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorGunSuppressiveFireCharge {
 
-// src: PDB 1.10.155
-struct CombatBehaviorStack
-{
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize;
-    unsigned int uiSize;
-};
 
 // src: PDB 1.10.155
 struct CombatBehaviorThread

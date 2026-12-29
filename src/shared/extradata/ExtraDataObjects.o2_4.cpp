@@ -3,6 +3,8 @@
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "BSFixedString.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1400c74d0
 namespace ns_ExtraObjectBreakable_AttachBodiesBasedOnHealth {
@@ -27,7 +29,6 @@ public:
 
 
 class NiNode;
-class BSFixedString;
 class NiAVObject {
 public:
   virtual void ObjectMethod0();
@@ -96,8 +97,6 @@ public:
 };
 extern BSFixedString DestructionNodeNameSC;
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
-struct hknpBodyId
-    : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {};
 class hknpBSWorld;
 class bhkNPCollisionObject {
 public:

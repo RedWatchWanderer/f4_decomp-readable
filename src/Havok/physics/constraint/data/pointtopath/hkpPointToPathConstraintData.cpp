@@ -10,6 +10,7 @@
 #include "shared/HkReferencedObject.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "shared/hkpSolverResults.h"
 
 // @f4 0x1419310e0
 namespace ns_hkpPointToPathConstraintData_setInWorldSpace {
@@ -466,7 +467,6 @@ class hkpConstraintQueryOut;
 class hkpConstraintQueryStepInfo;
 struct hkpConstraintRuntime;
 class hkpJacobianSchema;
-struct hkpSolverResults;
 class hkpParametricCurve;
 class hkpPointToPathConstraintData;
 class hkpVelocityAccumulator;
@@ -606,7 +606,6 @@ void hk1dAngularBilateralConstraintBuildJacobian(const hkp1dAngularBilateralCons
 void hk1dLinearLimitBuildJacobian(const hkp1dLinearLimitInfo& bp, const hkpConstraintQueryIn& in, hkpConstraintQueryOut& out);
 void hk1dLinearFrictionBuildJacobian(const hkp1dLinearFrictionInfo& lfi, const hkpConstraintQueryIn& in, hkpConstraintQueryOut& out);
 
-struct hkpSolverResults { float m_impulseApplied; float m_internalSolverData; };
 struct hkpPTPRuntime { hkpSolverResults m_solverResults[8]; float m_parametricPosition; };
 
 void hkpPointToPathConstraintData::buildJacobian(const hkpConstraintQueryIn& in, hkpConstraintQueryOut& out)

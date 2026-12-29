@@ -15,13 +15,30 @@
 #include <new>
 #include "BSScrapArray.h"
 #include <string.h>
+#include "shared/BGSChangeFlags.h"
+#include "shared/ReferenceHandle.h"
+#include "shared/TESDataHandler.h"
+#include "MemoryManager.h"
+#include "AIProcess.h"
+#include "BSFixedString.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
+#include "TESForm.h"
+#include "TESObjectREFR.h"
+#include "Actor.h"
+#include "shared/BGSLoadFormData.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "BSTSingletonSDM.h"
+#include "shared/NiTPrimitiveArray.h"
+#include "shared/TESRegionList.h"
+#include "shared/HandleManager.h"
+#include "BSHandleRefObject.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x140cdc280
 namespace ns_BGSSaveLoadGame_InitForms {
-class BGSChangeFlags {
-public:
-  unsigned flags;
-};
 class BGSLoadFormBuffer;
 class TESForm;
 class TESObjectREFR;
@@ -40,10 +57,6 @@ public:
   bool HasFlag(unsigned bit) const { return ((flags >> bit) & 1) != 0; }
 };
 class TESObjectCELL;
-struct ReferenceHandle {
-  unsigned bits;
-  ReferenceHandle(const ReferenceHandle &rhs) : bits(rhs.bits) {}
-};
 class TESObjectREFR : public TESForm {
 public:
   char referenceData[0xa0];
@@ -80,8 +93,6 @@ class BGSSaveLoadQueuedSubBufferMap {
   char mapStorage[144];
 };
 class TES;
-class TESDataHandler;
-class MemoryManager;
 class IOManager {
 public:
   char queueData[0x1424];
@@ -269,8 +280,6 @@ class TESObjectREFR;
 class TESObjectCELL;
 class TESWorldSpace;
 class Actor;
-class AIProcess;
-class BSFixedString;
 struct FORM;
 struct FORM_GROUP;
 class TBO_InstanceData;
@@ -524,12 +533,6 @@ public:
     uint8_t GetMinorVersion();
 };
 
-class TESDataHandler
-{
-public:
-    uint8_t aHandlerHeader[0x100d];
-    bool bClearingData;
-};
 
 class Main
 {
@@ -694,11 +697,6 @@ void BGSSaveLoadGame::UnloadForm(TESForm* apForm, bool abUnloadWhileLoadingSaveG
 // @f4 0x140cdd070
 namespace ns_BGSSaveLoadGame_RemoveChanges {
 
-template <class T>
-struct BSAutoLockWriteLockPolicy {
-    static void Lock(T& lock) { lock.LockForWrite(); }
-    static void Unlock(T& lock) { lock.UnlockWrite(); }
-};
 
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& result, unsigned int key, unsigned int seed);
@@ -706,15 +704,6 @@ namespace BSCRC32 {
 
 class TESFile;
 class TESFileArray;
-struct TESFileContainer {
-    TESFileArray* files;
-};
-class TESForm : public BaseFormComponent {
-public:
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-};
 
 // Member names below are inferred from the lookup and removal operations.
 class BGSFormChanges {
@@ -847,8 +836,6 @@ struct BGSSaveLoadFormIDMap {
     unsigned uiUnknown60; // meaning unknown
 };
 
-class TESObjectREFR;
-class Actor;
 template <unsigned int IndexBits, unsigned int AgeBits> class BSUntypedPointerHandle;
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle { public: unsigned uiHandle; };
 
@@ -884,7 +871,6 @@ struct BGSSaveLoadHistory {
     BSTArray<char*> notes;
 };
 
-class BGSLoadFormData;
 
 class BGSSaveLoadChangesMap {
 public:
@@ -1011,37 +997,11 @@ struct TESFileCollection
     BSTArray<TESFile*> smallFiles;
 };
 
-template <class Event> class BSTEventSink;
 class BGSHotloadCompletedEvent;
 
-template <class Event>
-class BSTEventSource
-{
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<Event>*> pSinksA;
-    BSTArray<BSTEventSink<Event>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;
-    unsigned char cNotifying;
-};
 
-template <class T> struct BSTSingletonSDMOpStaticBuffer {};
-template <class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
-template <class T, template <class> class Storage>
-struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Storage<T> > > {};
 
-// Gamebryo array (24 bytes); member names follow Gamebryo.
-template <class T>
-class NiTPrimitiveArray
-{
-public:
-    virtual ~NiTPrimitiveArray();
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
 
 // Gamebryo list (24 bytes); member names are guesses.
 template <class T>
@@ -1054,8 +1014,6 @@ public:
 };
 
 class TESObjectList;
-class TESForm;
-class TESRegionList;
 class TESObjectCELL;
 class BGSAddonNode;
 
@@ -1214,7 +1172,6 @@ bool BGSSaveLoadGame::LoadPluginList(BGSSaveLoadFile *apFile,BSScrapArray<BSFixe
 
 // @f4 0x140ce0480
 namespace ns_BGSSaveLoadGame_PerformQueuedMoveToEditorLocations {
-class HandleManager;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -1232,23 +1189,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members)
@@ -1319,23 +1259,6 @@ inline NiPointer<TESObjectREFR> LookupRefByHandle(BSPointerHandle<TESObjectREFR>
     return spref;
 }
 
-// src: PC_PDB_2019 (BSTArrayIterator<T>: the element pointer)
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-
-    T* pCurrent;
-};
 
 // src: PC_PDB_2019 (BSTArray<T,Allocator>: the allocator at 0, BSTArrayBase with the count at 10)
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -1367,7 +1290,6 @@ public:
 };
 
 class TESFile;
-class Actor;
 
 // src: PC_PDB_2019 (TESFileCollection; 0x30 bytes)
 struct TESFileCollection
@@ -1451,7 +1373,6 @@ void BGSSaveLoadGame::PerformQueuedMoveToEditorLocations()
 // @f4 0x140ce0ed0
 namespace ns_BSTArray_ConstructItems_SaveForm {
 class TESForm;
-class TESObjectREFR;
 struct TESFormVTable {
     void (*formMethods[0x33])();
     TESObjectREFR* (*IsReference)(TESForm*);
@@ -1560,13 +1481,10 @@ public:
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
 
-struct BSTScatterTableDefaultKVStorage {};
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy {};
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator {};
 
 template <class Key, class Value, class Storage>
 struct BSTScatterTableEntry {

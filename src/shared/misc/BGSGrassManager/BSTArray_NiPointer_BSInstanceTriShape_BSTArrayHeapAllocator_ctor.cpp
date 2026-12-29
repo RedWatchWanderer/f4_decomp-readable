@@ -1,13 +1,8 @@
 #include "f4_common.h"
 #include "BSTArray.h"
-struct BSTArrayBase;
+#include "shared/PointerEntry.h"
 struct IAllocatorFunctor;
 
-// One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry
-{
-    void* value;
-};
 
 // BSTArray<PointerEntry, BSTArrayHeapAllocator>
 struct PointerEntryArray : BSTArrayHeapAllocator

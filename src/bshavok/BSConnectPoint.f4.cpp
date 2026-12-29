@@ -19,17 +19,17 @@
 #include "NiRefObject.h"
 #include "BSScrapArray.h"
 #include "shared/NiQuaternion.h"
+#include "shared/NiBinaryStream.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTArrayIterator.h"
+#include "NiAVObject.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/NiTObjectArray.h"
 
 // @f4 0x141d66b40
 namespace ns_BSConnectPoint_Parent_ctor {
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    const char* pString;
-};
 
 class BSIntrusiveRefCounted
 {
@@ -49,11 +49,6 @@ public:
 
 extern const NiPoint3 NiPoint3_ZERO;      // NiPoint3::ZERO
 
-class NiQuaternion
-{
-public:
-    float m_fW, m_fX, m_fY, m_fZ;
-};
 
 extern const NiQuaternion NiQuaternion_IDENTITY;  // NiQuaternion::IDENTITY
 
@@ -80,17 +75,6 @@ BSConnectPoint::Parent::Parent() : Rot(NiQuaternion_IDENTITY), Pos(NiPoint3_ZERO
 
 // @f4 0x141d67440
 namespace ns_BSConnectPoint_Parents_LoadBinary {
-class NiBinaryStream {
-public:
-    struct Methods {
-        void* operations[5];
-        size_t (*read)(NiBinaryStream*, void*, size_t);
-    } *methods;
-    size_t absolutePosition;
-    void Read(void* destination, size_t bytes) {
-        absolutePosition += methods->read(this, destination, bytes);
-    }
-};
 class NiStream {
 public:
     char streamState[0x398];
@@ -98,12 +82,6 @@ public:
     template<class T> void Read(T& value) { m_pkIstr->Read(&value, sizeof(T)); }
 };
 
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString() throw();
-    ~BSFixedString() throw();
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence) throw();  // MemoryManager::UpdateInitState (protected)
@@ -123,19 +101,6 @@ public:
     void LoadBinary(NiStream& kStream) throw();
 };
 
-struct BSTArrayIteratorBase {
-    ~BSTArrayIteratorBase() throw() {}
-};
-template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
-    T* current;
-    explicit BSTArrayIterator(T* p) : current(p) {}
-    T& operator*() const { return *current; }
-    BSTArrayIterator& operator++() {
-        ++current;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return current != other.current; }
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -218,10 +183,6 @@ void Parents::LoadBinary(NiStream& arStream) {
 
 // @f4 0x141d67a30
 namespace ns_BSConnectPoint_Parents_FindMatch_BSFixedString {
-class BSFixedString {
-public:
-    const char* QString() const;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefCount> class BSTSmartPointer {
@@ -300,16 +261,6 @@ ParentPtr Parents::FindMatch(const BSFixedString& name, const char* parentName) 
 
 // @f4 0x141d67b50
 namespace ns_BSConnectPoint_Parents_FindMatch_ConnectPointName {
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString() throw();
-    const char* QString() const throw();
-};
-class NiExtraData {
-public:
-    char pad[0x18];
-};
 
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -407,7 +358,6 @@ ParentPtr Parents::FindMatch(const ConnectPointName& arName) const {
 namespace ns_BSConnectPoint_FindOrCreateNode {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 
-class NiAVObject;
 
 // src: PC_PDB_2019 BSTSmartPointerIntrusiveRefCount
 template <class T>
@@ -635,18 +585,6 @@ NiNode* BSConnectPoint::FindOrCreateNode(NiNode* apRoot, const BSFixedString& ar
 namespace ns_BSConnectPoint_GetNewName {
 // BSConnectPoint::GetNewName  src: PDB 1.10.155
 
-class BSFixedString {
-public:
-    BSFixedString(const char* str);
-    BSFixedString& operator=(const BSFixedString& other);
-    BSFixedString& operator=(BSFixedString&& other);
-    ~BSFixedString();
-
-    const char* QString() const;
-
-private:
-    void* m_data;
-};
 
 bool BSConnectPoint_GetNewName(const BSFixedString& base, const char* name, BSFixedString& result)
 {
@@ -732,16 +670,11 @@ public:
     }
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 
 template <class K>
 struct BSTScatterTableDefaultHashPolicy {};
 
-template <class K, class V, class Storage>
-struct BSTScatterTableEntry {};
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator {};
 
 template <class K, class V, class Storage, class HashPolicy, class Allocator, uint32_t InitialSize>
 struct BSTScatterTableTraits {};
@@ -858,17 +791,6 @@ public:
     NiPointer<BSSkin::Instance> spSkinInstance;
 };
 
-template <class T>
-class NiTObjectArray {
-public:
-    virtual ~NiTObjectArray();
-
-    T* m_pBase;
-    uint16_t m_usMaxSize;
-    uint16_t m_usSize;
-    uint16_t m_usESize;
-    uint16_t m_usGrowBy;
-};
 
 class NiNode : public NiAVObject {
 public:
@@ -1118,17 +1040,6 @@ public:
 
 class ScrapHeap;
 
-// src: PDB 1.10.155 (members, QAllocSize and QBuffer); a private stand-in until include/ has it
-class BSScrapArrayAllocator
-{
-public:
-    unsigned int QAllocSize() const { return uiAllocSize; }
-    void* QBuffer() { return pBuffer; }
-
-    ScrapHeap* pScrapHeap;
-    void* pBuffer;
-    unsigned int uiAllocSize;
-};
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: QAllocSize, Add and its parameter); Add with the
 // body of the game's own copy of this instance (0x1404294d0)

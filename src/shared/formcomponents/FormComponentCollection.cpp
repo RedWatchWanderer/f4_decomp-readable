@@ -3,6 +3,9 @@
 #include <stdint.h>
 #include <string.h>
 #include <stddef.h>
+#include "shared/TESEnchantableForm.h"
+#include "shared/TESLeveledList.h"
+#include "shared/TESModel.h"
 
 // @f4 0x140147480
 namespace ns_FormComponentCollection_ctor {
@@ -44,12 +47,9 @@ class TESAttackDamageForm {};
 class TESBipedModelForm {};
 class BGSBipedObjectForm {};
 class TESDescription {};
-class TESEnchantableForm {};
 class TESFullName {};
 class TESHealthForm {};
 class TESTexture {};
-class TESLeveledList {};
-class TESModel {};
 class TESProduceForm {};
 class TESRaceForm {};
 class TESSpellList {};

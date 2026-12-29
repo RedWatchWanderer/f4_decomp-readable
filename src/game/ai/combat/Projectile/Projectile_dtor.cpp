@@ -14,6 +14,8 @@
 #include <new>
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "shared/BGSEquipIndex.h"
+#include "ActorState.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -112,12 +114,6 @@ namespace BGSBodyPartDefs
     {
     };
 }
-// src: PDB 1.10.155 (class, member)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 struct LOADED_REF_DATA;
 class BGSInventoryList;
 
@@ -636,35 +632,6 @@ public:
     uint8_t unknown008[0x10];
 };
 
-// src: PDB 1.10.155 (class, base, virtual destructor, members)
-class ActorState
-{
-public:
-    virtual ~ActorState();
-
-    unsigned int nMoveMode : 14;
-    unsigned int nFlyState : 3;
-    unsigned int nLifeState : 4;
-    unsigned int nKnockState : 4;
-    unsigned int nMeleeAttackState : 3;
-    unsigned int bTalkingToPlayer : 1;
-    unsigned int bForceRun : 1;
-    unsigned int bForceSneak : 1;
-    unsigned int bHeadTracking : 1;
-    unsigned int bReanimating : 1;
-    unsigned int nWeaponState : 3;
-    unsigned int bWantBlocking : 1;
-    unsigned int bFlightBlocked : 1;
-    unsigned int nRecoil : 2;
-    unsigned int bAllowFlying : 1;
-    unsigned int bStaggered : 1;
-    unsigned int bInWrongProcessLevel : 1;
-    unsigned int nStance : 3;
-    unsigned int nGunState : 4;
-    unsigned int nInteractingState : 2;
-    unsigned int bHeadTrackRotation : 1;
-    unsigned int bInSyncAnim : 1;
-};
 
 // src: PDB 1.10.155 (class, bases, the nested enumeration BOOL_FLAGS, GetFlag and GetGhost, the flag member at its
 // offset; the size, 0x490)

@@ -13,6 +13,8 @@
 #include <math.h>
 #include "shared/Matrix.h"
 #include "shared/Matrix3x4.h"
+#include "shared/ListNode.h"
+#include "shared/Part.h"
 
 // @f4 0x14235ee10
 namespace ns_j_free {
@@ -1160,11 +1162,6 @@ uint64_t* CopyQword0To0And8To8(const uint64_t* src, uint64_t* dest) {
 
 // @f4 0x142360e10
 namespace ns_Scaleform_Render_BundleEntryRange_GetLast {
-// Node of the singly linked list this getter walks.
-struct ListNode {
-    uint64_t unk00;  // 0x00
-    void*    next;   // 0x08
-};
 
 void* Scaleform_Render_BundleEntryRange_GetLast(ListNode* node)
 {
@@ -1596,11 +1593,6 @@ void Scaleform_Render_TreeCacheNode_GetPatternChain(void* a_unused, PairAndCount
 
 // @f4 0x142361250
 namespace ns_Scaleform_Render_TreeCacheNode_GetPrimitiveFillManager {
-// Scaleform_Render_TreeCacheNode_GetPrimitiveFillManager: returns the address of the part at +0xD20 of the object held at +0x28.
-// src: reasoned (name unknown)
-struct Part {
-    uint64_t unk00;  // 00
-};
 
 struct Inner {
     uint64_t unk00;  // 00

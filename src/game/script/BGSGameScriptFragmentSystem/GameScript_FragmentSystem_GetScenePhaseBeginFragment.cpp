@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <new>
 #include <stdlib.h>
+#include "MemoryManager.h"
 
 // src: PC_PDB_2019 0x1412d6ab0 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, member, method and parameter names, layouts; the hash map's and scatter table's
@@ -11,22 +12,6 @@
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-// src: PDB 1.10.155 (Instance, Deallocate, UpdateInitState and their parameters); the main heap's instance buffer and
-// init fence are the placeholders of Instance's statics
-class MemoryManager
-{
-public:
-    static MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void Deallocate(void* apMemory, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence);
-};
 
 // src: PDB 1.10.155 (the game's global delete over the memory manager, its parameter)
 inline void operator delete(void* apPtr)

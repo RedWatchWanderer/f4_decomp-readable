@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include "TESObjectREFR.h"
 #include <new>
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 template <class T> class NiPointer {
 public:
   NiPointer(T *apObject = 0) : m_pObject(apObject) {
@@ -233,12 +234,6 @@ inline void GetSkeletonRoots(IAnimationGraphManagerHolder &holder,
   (*reinterpret_cast<const SkeletonMethods *const *>(&holder))
       ->GetSkeletonRoots(&holder, roots);
 }
-class BSTObjectArenaScrapAllocBase {
-  void *scrapHeap;
-
-public:
-  BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 
 template <class T, class Alloc, unsigned N>

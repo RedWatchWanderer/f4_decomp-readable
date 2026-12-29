@@ -7,6 +7,7 @@
 #include "shared/ArrayData.h"
 #include "shared/Member38_Object.h"
 #include "shared/ObjectSlot.h"
+#include "shared/MemoryHeap.h"
 
 // @f4 0x142314030
 namespace ns_Scaleform_Ptr_Scaleform_Render_FilterSet_ctor_GFx_SpriteDef {
@@ -932,24 +933,6 @@ UnkObject *Scaleform_GFx_PlaceObjectTag_scalar_deleting_dtor(UnkObject *object, 
 
 // @f4 0x1423149a0
 namespace ns_Scaleform_GFx_SpriteDef_scalar_deleting_dtor {
-// The global memory heap interface.
-class MemoryHeap
-{
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Free(void* memory);
-};
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 

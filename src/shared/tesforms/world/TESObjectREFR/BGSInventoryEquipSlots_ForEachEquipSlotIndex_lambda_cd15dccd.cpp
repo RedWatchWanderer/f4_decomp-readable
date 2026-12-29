@@ -2,6 +2,7 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount.h"
+#include "shared/TESObjectWEAP.h"
 
 extern const unsigned BGSEquipIndex_DEFAULT;
 class BGSEquipIndex {
@@ -32,7 +33,6 @@ public:
 static inline bool operator!=(const BGSObjectInstance &arLhs, const BGSObjectInstance &arRhs) {
   return !(arRhs.pObject == arLhs.pObject && arRhs.spInstanceData.pPtr == arLhs.spInstanceData.pPtr);
 }
-class TESObjectWEAP;
 template <class T> class BGSObjectInstanceT : public BGSObjectInstance {};
 class BGSEquipSlot {
 public:

@@ -9,6 +9,7 @@
 #include "shared/HandleOwner.h"
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
+#include "shared/ActorHandle.h"
 
 // @f4 0x14123b650
 namespace ns_CombatAIFormulas_lambda_3917b636_operator_call {
@@ -194,7 +195,6 @@ public:
 };
 class CombatTargetLocation;
 bool CombatTargetLocation_CheckAngle(const CombatTargetLocation* pLoc, const NiPoint3& akOrigin, const NiPoint3& akTarget, float afAngle);
-struct ActorHandle { uint32_t iBits; };
 class Actor {
 public:
     uint8_t unk000[0x14];

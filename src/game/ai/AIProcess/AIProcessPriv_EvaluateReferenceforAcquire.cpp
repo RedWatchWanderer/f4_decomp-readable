@@ -9,12 +9,14 @@
 #include "BSPointerHandle.h"
 #include "ENUM_FORM_ID.h"
 #include <intrin.h>
+#include "shared/HandleManager.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "BSTArray_inst.h"
 
 class TESFaction;
 class TESActorBase;
 class BGSInventoryItem;
 class TESContainer;
-class HandleManager;
 class TESObjectREFR;
 
 namespace BSContainer
@@ -99,11 +101,6 @@ public:
 };
 
 
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
 class TESBoundObject : public TESForm
 {
@@ -249,7 +246,6 @@ struct ObjectstoAcquire
 
 };
 
-template <class T, class Allocator> class BSTArray;
 
 template <>
 class BSTArray<ObjectstoAcquire, BSScrapArrayAllocator> : public BSScrapArrayAllocator, public BSTArrayBase

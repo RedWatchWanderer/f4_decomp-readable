@@ -33,6 +33,13 @@
 #include "shared/SetTable.h"
 #include "shared/SortList.h"
 #include "shared/Sorter.h"
+#include "shared/NoOpFunctor.h"
+#include "TESForm.h"
+#include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/CombatTarget.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140cdb8f0
 namespace ns_BGSSaveLoadGame_lambda_3917b636_operator_call {
@@ -282,7 +289,6 @@ class BGSSaveLoadGame;
 class BGSSaveLoadFormInfo;
 class BGSSaveLoadChangesMap;
 class BGSLoadFormData { unsigned char data[16]; };
-class BGSChangeFlags { public: unsigned flags; };
 class BGSLoadFormBuffer {
 public:
     unsigned char buffer[40];
@@ -890,8 +896,6 @@ bool Owner::BGSSaveLoadGame_ShouldAddChanges(Target* obj, bool force)
 
 // @f4 0x140cdcee0
 namespace ns_BGSSaveLoadGame_AddChange {
-class TESForm { public: char pad[0x14]; uint32_t iFormID; };
-class BGSChangeFlags { public: int iFlags; };
 class BGSSaveLoadChangesMap { public: void AddChangeFlags(uint32_t aiFormID, BGSChangeFlags aChanges); };
 class BGSSaveLoadGame {
 public:
@@ -1139,10 +1143,6 @@ struct SaveLoadControlFlags
 
 extern __declspec(thread) SaveLoadControlFlags BGSSaveLoadGame_iThreadSpecificFlags;
 
-class BGSChangeFlags
-{
-    unsigned int flags;
-};
 
 class TESForm
 {
@@ -2220,21 +2220,6 @@ public:
     uint8_t aucUnk18[0x08];     // 0x18
 };
 
-// The engine's reference-counted base object: the count follows the vtable pointer.
-class BSHandleRefObject
-{
-public:
-    virtual void Unused00();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    uint32_t uiRefCount;        // 0x08
-};
 
 class Actor : public TESForm, public BSHandleRefObject
 {
@@ -2256,12 +2241,6 @@ public:
     uint32_t uiHandle;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle(const BSPointerHandle& arOther) : H(arOther) {}
-};
 
 template <class T>
 class NiPointer
@@ -2288,14 +2267,6 @@ public:
 
 typedef BSPointerHandle<Actor, HandleManager::HandleType> ActorHandle;
 
-// The change flags a form carries in the current save's change map.
-class BGSChangeFlags
-{
-public:
-    ~BGSChangeFlags() {}
-
-    uint32_t uiFlags;
-};
 
 class BGSSaveLoadChangesMap
 {
@@ -2564,12 +2535,6 @@ bool BGSSaveLoadGame_lambda_cc728662_helper_func_cdecl(ManagedObject* const& obj
 
 // @f4 0x140ce0820
 namespace ns_BSTArray_SaveForm_BSScrapArrayAllocator_Add_unsigned_int_BGSFormChanges {
-class BSScrapArrayAllocator {
-public:
-    void* pScrapHeap;   // +0x00
-    void* data;         // +0x08
-    uint32_t capacity;  // +0x10
-};
 
 struct BGSUnloadedFormBuffer {
     void* pBuffer;   // name guessed
@@ -2580,7 +2545,6 @@ struct BGSFormChanges {
     BGSUnloadedFormBuffer UnloadedFormBuffer;
 };
 
-class BaseFormComponent;
 class TESFile;
 class BGSSaveFormBuffer;
 class BGSLoadFormBuffer;
@@ -2992,8 +2956,6 @@ public:
 template <class Key>
 class BSTScatterTableDefaultHashPolicy {};
 
-template <class Entry>
-class BSTScatterTableHeapAllocator {};
 
 template <class Key, class Value, template <class, class> class Storage, class HashPolicy, class Allocator,
           uint32_t MIN_SIZE>
@@ -3243,7 +3205,6 @@ struct ActorEntryArray {
     uint32_t unk14;
 };
 
-struct CombatTarget;
 struct CombatManager;
 extern CombatManager* pSaveLoadGame;
 void TESObjectCELL_AddReference_TESObjectCELL_Reference(CombatTarget* target, Actor* actor, void* unused);
@@ -3315,19 +3276,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // What changed on a form since the game began.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 struct BGSFormChanges {
@@ -6140,9 +6088,6 @@ struct TreePolicy
     TreeNode* pAvailNodes;
 };
 
-struct NoOpFunctor
-{
-};
 
 struct EntryAccum
 {

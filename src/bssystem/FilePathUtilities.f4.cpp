@@ -1,10 +1,11 @@
 // Functions of bssystem/FilePathUtilities in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <string.h>
+#include "shared/FixedLengthMemoryManagementPol.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x141b45af0
 namespace ns_FilePathUtilities_RelPath {
-class FixedLengthMemoryManagementPol;
 class ScrapHeap;
 
 // src: PDB 1.10.155 (class template BSStringT<char,260,FixedLengthMemoryManagementPol>: the members pString, sLen and sMaxLen; the inline buffer stands in for the policy base, whose member the PDB names pMemberString; the size, 0x118)
@@ -35,14 +36,6 @@ struct BSTTuple
     TSecond Second;
 };
 
-// src: PDB 1.10.155 (class BSTObjectArenaScrapAllocBase, the member pScrapHeap, the size, 0x8)
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    ScrapHeap* pScrapHeap;
-};
 
 // src: PDB 1.10.155 (struct BSTObjectArenaScrapAlloc, base BSTObjectArenaScrapAllocBase)
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase

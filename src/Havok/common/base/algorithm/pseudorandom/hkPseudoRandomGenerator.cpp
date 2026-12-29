@@ -256,10 +256,6 @@ void hkPseudoRandomGenerator::getRandomVectorRange(const hkVector4f &minimum, co
 namespace ns_hkPseudoRandomGenerator_getRandomPointInTriangle {
 extern const __m128 g_vectorfConstants_3_m128_f32_0;
 
-struct hkVector4f
-{
-    __m128 m_quad;
-};
 
 class hkPseudoRandomGenerator
 {

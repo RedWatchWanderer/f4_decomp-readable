@@ -1,24 +1,18 @@
 // Functions of shared/ai/BGSProcedureUseWeapon in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "NiPoint3A.h"
+#include "OBJ_REFR.h"
+#include "AIProcess.h"
 
 // @f4 0x1407124b0
 namespace ns_BGSProcedureUseWeapon_lambda_36a9ba64_operator_call {
 // <lambda_36a9ba64d93d9b07b73d77ce660cc4c0>::operator()  // src: PC_PDB_2019 0x1407124b0
 // Aim-target predicate of BGSProcedureUseWeapon::ProcessHigh.
 
-struct __declspec(align(16)) NiPoint3A : NiPoint3
-{
-};
 
-struct OBJ_REFR
-{
-    NiPoint3A Angle;     // 0x00
-    NiPoint3A Location;  // 0x10
-};
 
 class TESObjectREFR;
-struct AIProcess;
 struct BGSProcedureUseWeaponExecState;
 
 // A reference held by a smart pointer handle (NiPointer<TESObjectREFR>).  // src: PDB 1.10.155

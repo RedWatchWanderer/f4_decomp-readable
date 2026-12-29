@@ -16,6 +16,14 @@
 #include "BSFixedString.h"
 #include <utility>
 #include "shared/BSAutoLockWriteLockPolicy.h"
+#include "shared/NiQuaternion.h"
+#include "shared/NiBinaryStream.h"
+#include "BSTSingletonSDM.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
+#include "BSTEventSink.h"
+#include "BSTArray_inst.h"
+#include "shared/ScatterTable.h"
+#include "shared/ScatterTableEntry.h"
 
 // @f4 0x14160e050
 namespace ns_AnimationClipDataSingleton_ctor {
@@ -115,12 +123,6 @@ namespace BSResource
     ErrorCode GetStream(const ID& arID, BSTSmartPointer<Stream, BSTSmartPointerIntrusiveRefCount>& arStream);
 }
 
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    unsigned __int64 m_uiAbsoluteCurrentPos;
-};
 
 class BSResourceNiBinaryStream : public NiBinaryStream
 {
@@ -265,7 +267,6 @@ public:
     unsigned char cNotifying;
 };
 
-template <class T> struct BSTSingletonSDMOpStaticBuffer {};
 template <class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
 template <class T, template <class> class Storage = BSTSingletonSDMOpStaticBuffer>
@@ -633,11 +634,6 @@ struct SubgraphIdentifier
 namespace BSCRC32 { void GenerateCRC(unsigned int& auiCRC, unsigned __int64 aulKey, unsigned int auiStart); }
 
 
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
 template <class Key, class Value>
 struct BSTScatterTableDefaultKVStorage
@@ -801,20 +797,8 @@ struct SubgraphClipData
 struct AnimationDataSetupEvent;
 struct AnimationDataCleanupEvent;
 
-template <class T>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class T> struct BSTSingletonSDMOpStaticBuffer {};
-template <class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
-template <class T, template <class> class Storage = BSTSingletonSDMOpStaticBuffer>
-struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Storage<T> > >
-{
-};
 
 class AnimationClipDataSingleton : public BSTEventSink<AnimationDataSetupEvent>,
                                    public BSTEventSink<AnimationDataCleanupEvent>,
@@ -897,16 +881,6 @@ bool AnimationClipDataSingleton::GetClipInformation(const SubgraphIdentifier& ar
 
 // @f4 0x14160ed40
 namespace ns_AnimationClipDataSingleton_ContainsSubgraphAndOffsetData {
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    long iLock;
-};
 
 // Holds a read lock for its scope.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -1054,13 +1028,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class NiQuaternion {
-public:
-    float w;
-    float x;
-    float y;
-    float z;
-};
 
 template <class T1, class T2>
 struct BSTTuple {
@@ -1068,9 +1035,6 @@ struct BSTTuple {
     T2 second;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
@@ -1248,8 +1212,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-struct ScatterTable;
-struct ScatterTableEntry;
 
 // The conditional remove of this map's table (PC_PDB_2019: BSTScatterTableKernel<...>::ConditionalRemoveAt with the
 // AlwaysMatchExtractValueFunctor), under the name the symbol map binds; the functor's first member points at the
@@ -1540,10 +1502,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-class NiQuaternion {
-public:
-    float x, y, z, w;
-};
 
 template <class T, class U>
 struct BSTTuple {

@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "shared/BSPathingLockData.h"
 
 // @f4 0x1411e3c20
 namespace ns_CombatPathBuilder_FindCloseLocation {
@@ -68,7 +69,6 @@ namespace ns_CombatPathBuilderStandard_BuildHighLevelPath {
 // then trims the virtual path at the first node outside a loaded cell.
 
 class BSNavmeshInfo;
-class BSPathingLockData;
 class BSPathingDoor;
 
 struct BSTSmartPointerIntrusiveRefCount

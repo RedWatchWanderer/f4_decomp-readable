@@ -7,6 +7,20 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hknpConstraintIdDiscriminant.h"
 #include "shared/hknpStepInput.h"
+#include "havok_base.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hkBitFieldStorage.h"
+#include "shared/hkBitFieldBase.h"
+#include "shared/hkSignal2.h"
+#include "hkAabb16.h"
+#include "shared/hkDiagonalizedMassProperties.h"
+#include "shared/hkSignal.h"
+#include "shared/hknpBroadPhase.h"
+#include "shared/hknpCollisionQueryContext.h"
+#include "shared/hknpDeactivationState.h"
+#include "shared/hknpQueryFilterData.h"
+#include "shared/hknpShapeQueryInfo.h"
+#include "shared/hknpSimulation.h"
 
 // @f4 0x141a71380
 namespace ns_hknpCharacterRigidBody_ctor {
@@ -30,26 +44,9 @@ __forceinline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
     return *reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
 }
 
-class hkBool
-{
-public:
-    unsigned char m_bool;
-    __forceinline hkBool() {}
-    __forceinline hkBool(bool value) : m_bool(value) {}
-    __forceinline hkBool(const hkBool& other) : m_bool(other.m_bool) {}
-    __forceinline void operator=(bool value) { m_bool = value; }
-    __forceinline void operator=(const hkBool& other) { m_bool = other.m_bool; }
-    __forceinline operator bool() const { return m_bool != 0; }
-};
 
 enum hkResultEnum { HK_SUCCESS, HK_FAILURE };
 
-struct hkResult
-{
-    __forceinline hkResult() {}
-    __forceinline hkResult(hkResultEnum result) : m_enum(result) {}
-    int m_enum;
-};
 
 namespace hkTrait
 {
@@ -64,7 +61,6 @@ template<> struct hkIsPodType<short>
 {
     typedef hkTrait::TraitBool<true> type;
 };
-class hkMatrix4f;
 template<> struct hkIsPodType<hkMatrix4f>
 {
     typedef hkTrait::TraitBool<true> type;
@@ -93,99 +89,9 @@ struct hkArrayUtil
     }
 };
 
-class hkBaseObject
-{
-public:
-    __forceinline virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__();
-};
 class hkClass;
 
-class __declspec(novtable) hkReferencedObject : public hkBaseObject
-{
-public:
-    __forceinline virtual ~hkReferencedObject() {}
-    virtual const hkClass* getClassType() const;
-protected:
-    virtual void deleteThisReferencedObject() const;
-public:
-    union
-    {
-        mutable long m_memSizeAndRefCount;
-        struct
-        {
-            unsigned short m_referenceCount;
-            unsigned short m_memSizeAndFlags;
-        };
-    };
 
-    __forceinline hkReferencedObject() : m_memSizeAndRefCount(0xffff0001) {}
-
-    __forceinline void addReference() const
-    {
-        if (m_memSizeAndFlags != 0)
-        {
-            for (;;)
-            {
-                unsigned int previous = static_cast<unsigned int>(m_memSizeAndRefCount);
-                unsigned int updated = (previous & 0xffff0000u) | ((previous + 1) & 0xffffu);
-                if (_InterlockedCompareExchange(&m_memSizeAndRefCount, updated, previous) == static_cast<long>(previous))
-                    break;
-            }
-        }
-    }
-
-    __forceinline void removeReference() const
-    {
-        if (m_memSizeAndFlags != 0)
-        {
-            unsigned int updated;
-            for (;;)
-            {
-                unsigned int previous = static_cast<unsigned int>(m_memSizeAndRefCount);
-                updated = (previous & 0xffff0000u) | ((previous - 1) & 0xffffu);
-                if (_InterlockedCompareExchange(&m_memSizeAndRefCount, updated, previous) == static_cast<long>(previous))
-                    break;
-            }
-            if ((updated & 0xffffu) == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-};
-
-template<class T>
-class hkRefPtr
-{
-public:
-    T* m_ptr;
-    __forceinline hkRefPtr() : m_ptr(0) {}
-    __forceinline hkRefPtr(const hkRefPtr& other)
-    {
-        if (other.m_ptr) other.m_ptr->addReference();
-        m_ptr = other.m_ptr;
-    }
-    __forceinline ~hkRefPtr()
-    {
-        if (m_ptr) m_ptr->removeReference();
-        m_ptr = 0;
-    }
-    __forceinline T* operator->() const { return m_ptr; }
-    __forceinline T* val() const { return m_ptr; }
-
-    __forceinline void operator=(const hkRefPtr& other)
-    {
-        if (other.m_ptr) other.m_ptr->addReference();
-        if (m_ptr) m_ptr->removeReference();
-        m_ptr = other.m_ptr;
-    }
-    __forceinline void operator=(T* pointer)
-    {
-        if (pointer) pointer->addReference();
-        if (m_ptr) m_ptr->removeReference();
-        m_ptr = pointer;
-    }
-};
 
 
 template<class T, class Allocator = hkContainerHeapAllocator> class hkArray
@@ -197,9 +103,7 @@ public:
 };
 class hkStringPtr { public: const char* m_stringAndFlag; hkStringPtr(); hkStringPtr(const hkStringPtr&); ~hkStringPtr(); };
 template<class E,class S> class hkEnum { public: S m_storage; __forceinline operator E() const { return static_cast<E>(m_storage); } };
-template<class E,class S> class hkFlags { public: S m_storage; };
 class hkVector4f { public: __m128 m_quad; __forceinline hkVector4f() {} __forceinline void operator=(const hkVector4f& other) { m_quad=other.m_quad; } };
-class hkQuaternionf { public: hkVector4f m_vec; };
 class hkHalf {
 public:
  short m_value;
@@ -383,12 +287,10 @@ namespace ns_hknpCharacterRigidBody_dtor {
 union PackedReferenceCount{long bits;struct{unsigned short references,size;}words;struct{unsigned references:16;unsigned size:16;}fields;};
 struct HavokReference{virtual void Delete(unsigned);virtual void slot1();virtual void slot2();virtual void DeleteThis();PackedReferenceCount count;void Drop(){if(count.words.size){long before,after;do{before=count.bits;PackedReferenceCount next;next.bits=before;--next.fields.references;after=next.bits;}while(_InterlockedCompareExchange(&count.bits,after,before)!=before);if((unsigned short)after==0)DeleteThis();}}};
 struct World{void*f0;void*f8;void*f10;void*f18;void*f20;void*f28;void*f30;void*f38;void*f40;void*f48;void*f50;void*f58;void*f60;void*f68;void*f70;void*f78;void*f80;void*f88;void*f90;void*f98;void*fa0;void*fa8;void*fb0;void*fb8;void*fc0;void*fc8;void*fd0;void*fd8;void*fe0;void*fe8;void*ff0;void*ff8;void*f100;void*f108;void*f110;void*f118;void*f120;void*f128;void*f130;void*f138;void*f140;void*f148;void*f150;void*f158;void*f160;void*f168;void*f170;void*f178;void*f180;void*f188;void*f190;void*f198;void*f1a0;void*f1a8;void*f1b0;void*f1b8;void*f1c0;void*f1c8;void*f1d0;void*f1d8;void*f1e0;void*f1e8;void*f1f0;void*f1f8;void*f200;void*f208;void*f210;void*f218;void*f220;void*f228;void*f230;void*f238;void*f240;void*f248;void*f250;void*f258;void*f260;void*f268;void*f270;void*f278;void*f280;void*f288;void*f290;void*f298;void*f2a0;void*f2a8;void*f2b0;void*f2b8;void*f2c0;void*f2c8;void*f2d0;void*f2d8;void*f2e0;void*f2e8;void*f2f0;void*f2f8;void*f300;void*f308;void*f310;void*f318;void*f320;void*f328;void*f330;void*f338;void*f340;void*f348;void*f350;void*f358;void*f360;void*f368;void*f370;void*f378;void*f380;void*f388;void*f390;void*f398;void*f3a0;void*f3a8;void*f3b0;void*f3b8;void*f3c0;void*f3c8;void*f3d0;void*f3d8;void*f3e0;void*f3e8;void*f3f0;void*f3f8;void*f400;void*f408;void*f410;void*f418;void*f420;void*f428;void*f430;void*f438;void*f440;void*f448;void*f450;void*f458;void*f460;void*f468;void*f470;void*f478;void*f480;void*f488;void*f490;void*f498;void*f4a0;void*f4a8;void*f4b0;void*f4b8;void*f4c0;void*f4c8;void*f4d0;void*f4d8;void*f4e0;void*f4e8;void*f4f0;void*f4f8;void*f500;void*f508;void*f510;void*f518;void*f520;void*f528;void*f530;void*f538;void*f540;void*f548;void*f550;void*f558;void*f560;void*f568;void*f570; void*signal578;void*signal580;void*field588;void*signal590;};
-struct hknpBodyId{unsigned value;hknpBodyId(unsigned v):value(v){}bool isValid()const{return value!=0x7fffffff;}};
 void hkSignal_unsubscribeAll(void*,void*);void*hknpWorld_getEventSignal_hknpBodyId(World*,unsigned,hknpBodyId);void hknpWorld_destroyBodies(World*,hknpBodyId*,unsigned,unsigned);
 struct Allocator{struct VTable{void*slot0;void*slot1;void*slot2;void*slot3;void(*Free)(Allocator*,void*,int);}*vtable;};extern Allocator hkContainerHeapAllocator_s_alloc;
 extern void*hknpCharacterRigidBody_vftable[];extern void*hkBaseObject_vftable[];
 struct ManifoldArray{void*data;unsigned size;int capacity;void Clear(){size=0;if(capacity>=0)hkContainerHeapAllocator_s_alloc.vtable->Free(&hkContainerHeapAllocator_s_alloc,data,(capacity&0x3fffffff)*64);data=0;capacity=(int)0x80000000;}};
-class hkBaseObject{public:virtual~hkBaseObject(){}};
 template<class T>class hkRefPtr{public:T*p;~hkRefPtr(){if(p)p->Drop();p=0;}};
 class hknpCharacterRigidBody:public hkBaseObject{public:void*field8;hknpBodyId m_bodyId;unsigned field14;HavokReference*m_shape;World*m_world;hkRefPtr<HavokReference>m_listener;void*f30;void*f38;void*f40;void*f48;void*f50;void*f58;void*f60;ManifoldArray manifold;virtual~hknpCharacterRigidBody();};
 hknpCharacterRigidBody::~hknpCharacterRigidBody(){if(m_world){hkSignal_unsubscribeAll(&m_world->signal578,this);hkSignal_unsubscribeAll(&m_world->signal580,this);hkSignal_unsubscribeAll(&m_world->signal590,this);if(m_bodyId.isValid()){hkSignal_unsubscribeAll(hknpWorld_getEventSignal_hknpBodyId(m_world,2,m_bodyId),this);hknpWorld_destroyBodies(m_world,&m_bodyId,1,1);}}m_shape->Drop();manifold.Clear();}
@@ -404,12 +306,9 @@ namespace ns_hknpCharacterRigidBody_checkSupport {
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
-template<class T0> struct hkBitFieldStorage;
-template<class T0> class hkBitFieldBase;
 template<class T0> class hkBlockStream;
 template<class T0> struct hkSignal1;
 template<class T0, class T1, int V2> class hkPtrAndInt;
-template<class T0, class T1> struct hkSignal2;
 template<class T0, class T1, class T2> struct hkSignal3;
 template<class T0> class hknpGrid;
 template<class T0, class T1, int V2, class T3> struct hkFreeListArray;
@@ -417,7 +316,6 @@ template<class T0> struct hkFreeListArrayElement;
 struct _LIST_ENTRY;
 struct _RTL_CRITICAL_SECTION;
 struct _RTL_CRITICAL_SECTION_DEBUG;
-struct hkAabb16;
 class hkBitField;
 namespace hkBlockStreamBase {
 	struct Block;
@@ -438,14 +336,12 @@ class hkBlockStreamCommandWriter;
 class hkCommand;
 class hkContactPoint;
 class hkCriticalSection;
-struct hkDiagonalizedMassProperties;
 struct hkGeometry;
 class hkIntSpaceUtil;
 class hkLocalFrame;
 class hkPrimaryCommandDispatcher;
 class hkRefCountedProperties;
 class hkSecondaryCommandDispatcher;
-struct hkSignal;
 struct hkSignal0;
 struct hkSlot;
 class hkStepInfo;
@@ -455,39 +351,27 @@ class hkThreadLocalBlockStreamAllocator;
 namespace hkcdGsk {
 	struct Cache;
 }
-class hkcdVertex;
 struct hknpAabbQuery;
 class hknpAction;
 class hknpActionManager;
-class hknpBody;
 struct hknpBodyCinfo;
-struct hknpBodyId;
 struct hknpBodyIdBaseDiscriminant;
 struct hknpBodyIdPair;
 class hknpBodyManager;
-class hknpBodyQuality;
-struct hknpBodyQualityId;
 struct hknpBodyQualityIdBaseDiscriminant;
 class hknpBodyQualityLibrary;
-class hknpBroadPhase;
 class hknpBroadPhaseConfig;
-struct hknpCdBody;
 class hknpCharacterRigidBody;
 class hknpCharacterRigidBodyListener;
 struct hknpCharacterSurfaceInfo;
 struct hknpClosestPointsQuery;
-struct hknpCollisionCache;
 class hknpCollisionCacheManager;
 class hknpCollisionCacheRange;
 class hknpCollisionCacheStream;
-struct hknpCollisionCacheType;
 class hknpCollisionDetector;
-struct hknpCollisionDispatchType;
 class hknpCollisionDispatcher;
 class hknpCollisionFilter;
-struct hknpCollisionFlags;
 class hknpCollisionQueryCollector;
-struct hknpCollisionQueryContext;
 class hknpCollisionQueryDispatcherBase;
 class hknpCommandGrid;
 class hknpConstraint;
@@ -496,7 +380,6 @@ class hknpConstraintCinfo;
 class hknpConstraintManager;
 class hknpConstraintSolver;
 class hknpContactConstraintSolver;
-struct hknpContactSolverType;
 class hknpCsAtomJacGrid;
 class hknpCsAtomJacRange;
 class hknpCsContactJacGrid;
@@ -507,7 +390,6 @@ class hknpCsJacAndTempsRange;
 class hknpCsJacRange;
 class hknpDeactivatedIsland;
 class hknpDeactivationManager;
-struct hknpDeactivationState;
 class hknpDeactivationStepInfo;
 struct hknpDeactivationThreadData;
 struct hknpEvent;
@@ -524,42 +406,27 @@ struct hknpCharacterSurfaceInfo
 struct hknpEventHandlerInput;
 struct hknpIdxRange;
 struct hknpImmediateConstraintIdDiscriminant;
-class hknpInplaceTriangleShape;
 class hknpInternalCommandProcessor;
 struct hknpIslandIdDiscriminant;
-class hknpMaterial;
-struct hknpMaterialId;
 struct hknpMaterialIdBaseDiscriminant;
 class hknpMaterialLibrary;
-class hknpModifier;
-class hknpModifierManager;
-class hknpMotion;
 struct hknpMotionCinfo;
-struct hknpMotionId;
 struct hknpMotionIdBaseDiscriminant;
 class hknpMotionManager;
-class hknpMotionProperties;
-struct hknpMotionPropertiesId;
 struct hknpMotionPropertiesIdBaseDiscriminant;
 class hknpMotionPropertiesLibrary;
 class hknpNullShapeTagCodec;
 struct hknpPointQuery;
 class hknpPostCollideTask;
 class hknpPostSolveTask;
-struct hknpQueryFilterData;
 struct hknpRayCastQuery;
-class hknpShape;
 struct hknpShapeCastQuery;
 struct hknpShapeCollector;
 struct hknpShapeKeyMask;
 class hknpShapeManager;
-struct hknpShapeQueryInfo;
 class hknpShapeSignals;
 class hknpShapeTagCodec;
-struct hknpShapeType;
-class hknpSimulation;
 class hknpSimulationContext;
-class hknpSimulationThreadContext;
 class hknpSolverData;
 struct hknpSolverIdDiscriminant;
 class hknpSolverStepInfo;
@@ -577,12 +444,6 @@ struct hknpWorldSignals;
 struct hkpConstraintAtom;
 class hkpConstraintData;
 struct hkpConstraintRuntime;
-struct hknpBodyId : public hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>
-{
-	hknpBodyId() {}
-	explicit hknpBodyId(int value) : hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>(value) {}
-	hknpBodyId(const hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>& handle) : hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>(handle) {}
-};
 struct hknpEventHandlerInput;
 struct hknpEvent;
 class hknpCharacterRigidBody : public hkReferencedObject
@@ -610,27 +471,6 @@ public:
 };
 struct hknpBodyIdBaseDiscriminant
 {
-};
-struct hknpCollisionDispatchType
-{
-	enum Enum {};
-};
-class hknpShape : public hkReferencedObject
-{
-public:
-	struct BuildSurfaceGeometryConfig;
-	struct GetShapeKeysConfig;
-	struct MassConfig;
-	struct SdfContactPoint;
-	struct SdfQuery;
-	enum FlagsEnum {};
-	hkFlags<hknpShape::FlagsEnum,unsigned short> m_flags;
-	unsigned char m_numShapeKeyBits;
-	hkEnum<hknpCollisionDispatchType::Enum,unsigned char> m_dispatchType;
-	float m_convexRadius;
-	unsigned __int64 m_userData;
-	hkRefCountedProperties* m_properties;
-	unsigned char pad_0028[0x8];
 };
 template<> struct hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> >
 {
@@ -709,16 +549,6 @@ public:
 	unsigned int m_numAllocatedConstraints;
 	unsigned int m_numDestroyedConstraints;
 	hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> m_peakConstraintId;
-};
-struct hknpContactSolverType
-{
-	enum Enum {};
-};
-struct hknpMotionId : public hkHandle<unsigned int,2147483647,hknpMotionIdBaseDiscriminant>
-{
-	hknpMotionId() {}
-	explicit hknpMotionId(int value) : hkHandle<unsigned int,2147483647,hknpMotionIdBaseDiscriminant>(value) {}
-	hknpMotionId(const hkHandle<unsigned int,2147483647,hknpMotionIdBaseDiscriminant>& handle) : hkHandle<unsigned int,2147483647,hknpMotionIdBaseDiscriminant>(handle) {}
 };
 class hknpMotionManager
 {
@@ -823,10 +653,6 @@ struct hkSlot
 	virtual ~hkSlot();
 	hkPtrAndInt<hkSlot,unsigned int,3> m_next;
 	void* m_object;
-};
-struct hkSignal
-{
-	hkPtrAndInt<hkSlot,unsigned int,3> m_slots;
 };
 template<> struct hkSignal1<hknpWorld *> : public hkSignal
 {
@@ -1086,59 +912,6 @@ public:
 	hkBool m_mergeEventsBeforeDispatch;
 	hkEnum<hknpWorldCinfo::LeavingBroadPhaseBehavior,unsigned char> m_leavingBroadPhaseBehavior;
 	hknpThreadSafetyCheck m_threadSafetyCheck;
-};
-struct hkAabb16
-{
-	unsigned short m_min[3];
-	unsigned short m_key;
-	unsigned short m_max[3];
-	unsigned short m_key1;
-};
-struct hknpBodyQualityId : public hkHandle<unsigned char,255,hknpBodyQualityIdBaseDiscriminant>
-{
-	hknpBodyQualityId() {}
-	explicit hknpBodyQualityId(int value) : hkHandle<unsigned char,255,hknpBodyQualityIdBaseDiscriminant>(value) {}
-	hknpBodyQualityId(const hkHandle<unsigned char,255,hknpBodyQualityIdBaseDiscriminant>& handle) : hkHandle<unsigned char,255,hknpBodyQualityIdBaseDiscriminant>(handle) {}
-};
-struct hknpCollisionFlags : public hkFlags<void,int>
-{
-};
-struct hknpMaterialId : public hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>
-{
-	hknpMaterialId() {}
-	explicit hknpMaterialId(int value) : hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>(value) {}
-	hknpMaterialId(const hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>& handle) : hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant>(handle) {}
-};
-class hknpBody
-{
-public:
-	enum SpuFlagsEnum {};
-	hkTransformf m_transform;
-	hknpCollisionFlags m_flags;
-	unsigned int m_collisionFilterInfo;
-	const hknpShape* m_shape;
-	hkAabb16 m_aabb;
-	hknpBodyId m_id;
-	hknpBodyId m_nextAttachedBodyId;
-	hknpMotionId m_motionId;
-	unsigned int m_broadPhaseId;
-	hknpMaterialId m_materialId;
-	hknpBodyQualityId m_qualityId;
-	unsigned char m_timAngle;
-	unsigned short m_maxTimDistance;
-	unsigned short m_maxContactDistance;
-	unsigned int m_indexIntoActiveListOrDeactivatedIslandId;
-	hkHalf m_radiusOfComCenteredBoundingSphere;
-	hkFlags<hknpBody::SpuFlagsEnum,unsigned char> m_spuFlags;
-	unsigned char m_shapeSizeDiv16;
-	hkPackedUnitVector<4> m_motionToBodyRotation;
-	unsigned __int64 m_userData;
-};
-struct hknpMotionPropertiesId : public hkHandle<unsigned short,65535,hknpMotionPropertiesIdBaseDiscriminant>
-{
-	hknpMotionPropertiesId() {}
-	explicit hknpMotionPropertiesId(int value) : hkHandle<unsigned short,65535,hknpMotionPropertiesIdBaseDiscriminant>(value) {}
-	hknpMotionPropertiesId(const hkHandle<unsigned short,65535,hknpMotionPropertiesIdBaseDiscriminant>& handle) : hkHandle<unsigned short,65535,hknpMotionPropertiesIdBaseDiscriminant>(handle) {}
 };
 struct hknpMotionIdBaseDiscriminant
 {
@@ -1428,28 +1201,9 @@ namespace ns_hknpCharacterRigidBody_onPostCollideSignal {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 
-struct hknpBodyId
-{
-    hkUint32 m_value;
-};
 
 class hknpWorld;
-class hknpShape;
 
-class hknpMaterial
-{
-public:
-    hknpMaterial();
-
-    hkStringPtr m_name;                     // +0x00
-    hkUint32 m_isExclusive;                 // +0x08
-    hkInt32 m_flags;                        // +0x0c
-    hkUint8 m_triggerType;                  // +0x10
-    hkUint8 m_triggerManifoldTolerance;     // +0x11
-    hkHalf m_dynamicFriction;               // +0x12
-    hkHalf m_staticFriction;                // +0x14
-    char m_pad16[0x50 - 0x16];
-};
 
 template <int N>
 struct hknpPaddedManifold
@@ -1757,7 +1511,6 @@ private:
     uint8_t unknown031[7];
 };
 
-class hknpShape;
 class hknpCharacterRigidBodyListener;
 class hknpWorld
 {

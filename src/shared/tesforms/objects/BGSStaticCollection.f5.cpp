@@ -9,6 +9,8 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include <DirectXMath.h>
+#include "NiPointer.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1402fdd10
 namespace ns_BGSStaticCollection_CreateClone {
@@ -42,30 +44,6 @@ class NiNode : public NiAVObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer(T* apObject = 0) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-	~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-	NiPointer& operator=(T* apObject)
-	{
-		T* pOld = m_pObject;
-		if (pOld != apObject)
-		{
-			if (apObject)
-				apObject->IncRefCount();
-			m_pObject = apObject;
-			if (pOld)
-				pOld->DecRefCount();
-		}
-		return *this;
-	}
-	operator T*() const { return m_pObject; }
-	T* operator->() const { return m_pObject; }
-
-	T* m_pObject;
-};
 
 // Only the scale (+0x68) is used here.
 class NiCloningProcess
@@ -410,45 +388,6 @@ public:
     unsigned int filter;   // the low 7 bits hold the collision layer
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* pObject = 0)
-    {
-        m_pObject = pObject;
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& ptr) : m_pObject(ptr.m_pObject)
-    {
-        T* pObject = ptr.m_pObject;
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* pObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != pObject)
-        {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class __declspec(align(16)) NiPoint4
 {
@@ -708,8 +647,6 @@ namespace ns_BGSStaticCollection_lambda_2e21cd35_operator_call {
 
 extern const DirectX::XMVECTORF32 vBS2HkScaleSC_BGSStaticCollection;
 
-class hknpShape : public hkReferencedObject {
-};
 
 struct hknpBodyCinfo {
     hknpBodyCinfo();
@@ -731,29 +668,6 @@ struct hknpBodyCinfo {
     void* m_localFrame;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    NiPointer(const NiPointer& arOther) : m_pObject(arOther.m_pObject) { if (m_pObject) m_pObject->IncRefCount(); m_pObject = arOther.m_pObject; }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiAVObject;
 

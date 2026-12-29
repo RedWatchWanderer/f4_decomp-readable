@@ -29,24 +29,6 @@ inline void* hkMalloc(int numBytes)
     return threadMemory->m_allocator->allocate(numBytes);
 }
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-
-    hkReferencedObject()
-    {
-        m_memSizeAndRefCount = 0xffff0001;
-    }
-
-    void* operator new(size_t size) throw()
-    {
-        return hkMalloc(static_cast<int>(size));
-    }
-
-    unsigned int m_memSizeAndRefCount;
-    unsigned char m_padding0C_10[0x10 - 0x0c];
-};
 
 struct hkManualSelectorGenerator_InternalState;
 

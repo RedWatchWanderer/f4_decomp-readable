@@ -8,6 +8,11 @@
 #include "BSTArray.h"
 #include "shared/IFormFactory.h"
 #include "shared/ScrapBuffer.h"
+#include "shared/TESModel.h"
+#include "shared/NiTMallocInterface.h"
+#include "TESObjectREFR.h"
+#include "TESForm.h"
+#include "shared/DynamicMemoryManagementPol.h"
 
 // @f4 0x1405a83a0
 namespace ns_TESIdleForm_ctor {
@@ -570,14 +575,6 @@ public:
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);                           // looks a form up by its form ID
 
-class TESModel
-{
-public:
-    virtual ~TESModel();
-    void TESModel_LoadModelChunk(TESFile* file);                            // loads MODL/MODT
-
-    uint8_t pad08[0x30 - 0x08];
-};
 
 class BSFixedString
 {
@@ -855,8 +852,6 @@ namespace ns_TESIdleForm_FixNextIdles {
 
 class TESForm;
 
-template <class T>
-class NiTMallocInterface {};
 
 template <class T, class TAlloc>
 class NiTLargeArray {
@@ -1265,7 +1260,6 @@ extern "C" void* TESIdleForm_GetChildIdleToPlay(Cls* self, void* a, void* b)
 namespace ns_TESIdleForm_CheckConditions {
 // src: PC_PDB_2019 0x1405a9450
 
-class TESObjectREFR;
 class NiFormArray;
 
 class TESCondition
@@ -1284,16 +1278,6 @@ struct IDLE_DATA
     uint32_t m_unk04;
 };
 
-class TESForm
-{
-public:
-    virtual void Unk00();
-
-private:
-    uint64_t m_unk08;
-    uint64_t m_unk10;
-    uint64_t m_unk18;
-};
 
 class TESIdleForm : public TESForm
 {
@@ -1414,14 +1398,6 @@ protected:
     static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    void* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
-};
 
 class NiFormArray {
 public:
@@ -1486,12 +1462,6 @@ void TESIdleForm::InsertChildAtIndex(unsigned int aiIndex, TESIdleForm* apNewChi
 
 // @f4 0x1405a9640
 namespace ns_TESIdleForm_InsertChildAfterIdle {
-class TESForm
-{
-public:
-    virtual void v0();
-    char pad08[0x20 - 8];
-};
 
 class NiFormArray
 {
@@ -1745,7 +1715,6 @@ struct AutoScrapBuffer {
 };
 }
 
-class DynamicMemoryManagementPol;
 
 template <typename T, int N, typename Policy>
 struct BSStringT {
@@ -2009,10 +1978,6 @@ public:
 	}
 };
 
-class TESForm {
-public:
-	char _pad[0x20];
-};
 
 class TESIdleForm : public TESForm {
 public:

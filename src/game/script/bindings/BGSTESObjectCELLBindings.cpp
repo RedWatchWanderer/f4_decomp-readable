@@ -8,6 +8,8 @@
 #include <utility>
 #include <new>
 #include "shared/PapyrusVariable.h"
+#include "shared/Form.h"
+#include "MemoryManager.h"
 
 // @f4 0x1413f7b70
 namespace ns_GameScript_mem_Cell_EnableFastTravel {
@@ -23,14 +25,6 @@ void GameScript_mem_Cell_EnableFastTravel(char* arg0, char* arg1, char* arg2, ui
 
 // @f4 0x1413f7b90
 namespace ns_GameScript_mem_Cell_GetActorOwner {
-struct Form {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint8_t unk18;
-    uint8_t unk19;
-    uint8_t formType;
-};
 
 Form* TESObjectCELL_GetOwner(void* key);
 
@@ -155,7 +149,6 @@ void GameScript_BindTESObjectCELLTypeToScript(void *object) {
 
 // @f4 0x1413f7d90
 namespace ns_GameScript_BindTESObjectCELLToScript {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
@@ -1226,7 +1219,6 @@ void* BSScript_NativeFunction1_TESObjectCELL_void_TESNPC_scalar_deleting_dtor(vo
 
 // @f4 0x1413f9850
 namespace ns_BSScript_NativeFunction1_TESObjectCELL_void_bool_scalar_deleting_dtor {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);

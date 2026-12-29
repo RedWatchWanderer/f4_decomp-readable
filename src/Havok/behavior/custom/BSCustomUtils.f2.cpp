@@ -3,6 +3,7 @@
 #include <xmmintrin.h>
 #include <math.h>
 #include <intrin.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x142008b00
 namespace ns_BSCustomUtils_CalcTimeDeltaAdjustedGain {
@@ -63,13 +64,6 @@ void BSCustomUtils_Wrap(Object* apArg1, float apArg2, float apArg3)
 
 // @f4 0x142008c40
 namespace ns_BSCustomUtils_ComputeYawOffsetBetweenVectors {
-// src: PC_PDB_2019 0x142008c40
-class hkVector4f
-{
-public:
-    float operator()(int i) const { return m_quad.m128_f32[i]; }
-    __m128 m_quad;
-};
 
 namespace BSCustomUtils
 {

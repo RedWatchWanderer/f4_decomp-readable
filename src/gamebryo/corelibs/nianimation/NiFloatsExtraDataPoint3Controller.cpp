@@ -10,6 +10,7 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "shared/Point3.h"
+#include "shared/FixedString.h"
 
 // @f4 0x141c3aac0
 namespace ns_NiFloatsExtraDataPoint3Controller_CopyMembers {
@@ -164,11 +165,6 @@ unsigned char ComparedRecord::NiFloatsExtraDataPoint3Controller_IsEqual(const Co
 
 // @f4 0x141c3abf0
 namespace ns_NiFloatsExtraDataPoint3Controller_CreateObject {
-struct MemoryManager;
-struct FixedString
-{
-    const char* text;
-};
 
 struct FloatsExtraDataController
 {

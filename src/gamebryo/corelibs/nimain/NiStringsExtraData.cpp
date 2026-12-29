@@ -8,6 +8,8 @@
 #include <cstdint>
 #include <cstring>
 #include <intrin.h>
+#include "MemoryManager.h"
+#include "NiExtraData.h"
 
 // @f4 0x141bd4bf0
 namespace ns_NiStringsExtraData_CopyMembers {
@@ -298,10 +300,6 @@ namespace ns_NiStringsExtraData_CreateObject {
 // The per-thread allocation context id.  src: reasoned name
 extern __declspec(thread) uint32_t etMemContextS;
 
-// The engine's heap.  src: reasoned name
-struct MemoryManager {
-    char unknown000[1];
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -388,13 +386,6 @@ namespace ns_NiStringsExtraData_SetArray {
 extern void* NiMalloc(size_t stSizeInBytes);
 extern void NiFree(void* pvMem);
 
-class NiExtraData {
-public:
-    virtual ~NiExtraData();
-    uint32_t m_uiRefCount;
-    uint32_t unk0C;
-    const char* m_kName;
-};
 
 class NiStringsExtraData : public NiExtraData {
 public:
@@ -495,7 +486,6 @@ void __thiscall NiStringsExtraData::NiStringsExtraData_dtor()
 
 // @f4 0x141bd52e0
 namespace ns_NiStringsExtraData_scalar_deleting_dtor {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;

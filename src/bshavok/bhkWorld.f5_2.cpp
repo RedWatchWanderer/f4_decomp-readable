@@ -8,6 +8,8 @@
 #include <new>
 #include <intrin.h>
 #include "shared/BSTArrayIteratorBase.h"
+#include "NiPointer.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x141d6ec00
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -99,29 +101,7 @@ private:
 
 class bhkNPCollisionObject : public NiRefObject {};
 
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* m_pObject;
-};
 
-template <class T>
-struct BSTArrayIterator : BSTArrayIteratorBase {
-    T* current;
-    explicit BSTArrayIterator(T* p) : current(p) {}
-    T& operator*() const { return *current; }
-    BSTArrayIterator& operator++()
-    {
-        ++current;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return current != other.current; }
-};
 
 // BSTArray<BSTArray<NiPointer<bhkNPCollisionObject>>>::DestructItems (kept out of line by the game)
 extern void BSTArray_DestructItems_NiPointer_bhkNPCollisionObject(void* self, unsigned int aiStartIndex, unsigned int aiCount);

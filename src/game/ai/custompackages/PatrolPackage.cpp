@@ -21,6 +21,8 @@
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
 #include "shared/TwoPointers.h"
+#include "shared/ReferenceHandle.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x140f57380
 namespace ns_PatrolPackage_lambda_3763db3e_ctor {
@@ -275,13 +277,6 @@ bool PatrolActorPackageData_QHasPatrolPoints(Self* self)
 
 // @f4 0x140f57870
 namespace ns_PatrolActorPackageData_GetCurrentReference {
-class ReferenceHandle
-{
-public:
-    uint32_t value;
-
-    ReferenceHandle(const ReferenceHandle& source) : value(source.value) {}
-};
 
 extern const ReferenceHandle BSUntypedPointerHandle_21_5_hNull;
 
@@ -311,7 +306,6 @@ ReferenceHandle HandleQueue::PatrolActorPackageData_GetCurrentReference() const
 
 // @f4 0x140f578b0
 namespace ns_PatrolActorPackageData_GetFutureReference {
-struct TESObjectREFR;
 
 template <int IndexBits, int HandleBits>
 struct BSUntypedPointerHandle
@@ -398,13 +392,6 @@ public:
     uint32_t m_handle;
 };
 
-// src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
 
 // src: PC_PDB_2019
 class TESForm
@@ -437,10 +424,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 };
 
-// src: PC_PDB_2019
-class Actor : public TESObjectREFR
-{
-};
 
 class HandleManager;
 
@@ -647,16 +630,8 @@ void PatrolActorPackageData_LoadGame(PatrolActorPackageData* self, void** arg2)
 
 // @f4 0x140f57c50
 namespace ns_PatrolActorPackageData_InitLoadGame {
-class Actor;
 class ExtraDataList;
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() throw() {
-        long count = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if ((count & 0x3ff) == 0) DeleteThis();
-    }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     char referenceState[0xa0];
@@ -674,10 +649,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-public:
-};
 
 template <class T>
 class NiPointer {
@@ -718,8 +689,6 @@ public:
     };
 };
 
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
@@ -770,7 +739,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     return spSmartPointerOut.m_pObject != nullptr;
 }
 
-class Actor : public TESObjectREFR {};
 class BGSLoadFormData { public: Actor* GetActor() throw(); };
 class BGSLoadFormBuffer { public:
     char bufferHeader[0x28];
@@ -909,7 +877,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool
@@ -1018,7 +985,6 @@ bool PatrolActorPackageData::BuildReferenceArray(RefHandle ahCurrentReference,
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 namespace ns_PatrolActorPackageData_StartAtNearestPoint {
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
-class TESForm;
 class ExtraDataList;
 struct HandleBase {
   virtual ~HandleBase();

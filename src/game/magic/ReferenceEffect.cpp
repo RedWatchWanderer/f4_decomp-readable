@@ -11,6 +11,13 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "TESObjectREFR.h"
+#include "BSPointerHandle.h"
+#include "TESForm.h"
+#include "Actor.h"
+#include "shared/HandleManager.h"
+#include "NiPoint3.h"
+#include "shared/ReferenceEffectController.h"
 
 // @f4 0x140c7b960
 namespace ns_ReferenceEffect_lambda_3917b636_operator_call {
@@ -241,7 +248,6 @@ namespace ns_ReferenceEffect_ClearTarget {
 // Private stand-ins until include/ has the types.
 
 // Handles after CommonLibF4 BSPointerHandle.h.
-class TESObjectREFR;
 
 class BSUntypedPointerHandle
 {
@@ -293,22 +299,7 @@ public:
     uint32_t m_handle;
 };
 
-// src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
 
-// src: PC_PDB_2019
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // src: PC_PDB_2019 (BSHandleRefObject; vtable slots from the code)
 class BSHandleRefObject
@@ -332,12 +323,7 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 };
 
-// src: PC_PDB_2019
-class Actor : public TESObjectREFR
-{
-};
 
-class HandleManager;
 
 // src: PC_PDB_2019 (NiPointer<T>; released explicitly here)
 template <class T>
@@ -554,14 +540,6 @@ namespace ns_ReferenceEffect_LoadGame {
 // src: reasoned name (the invalid handle value a default handle copies)
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-// src: PC_PDB_2019
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject
@@ -600,7 +578,6 @@ public:
     Handle m_handle;
 };
 
-class HandleManager;
 
 // src: symbol map (BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>)
 template <class T, class Manager>
@@ -778,13 +755,6 @@ bool ReferenceEffect_GetAttached(const ReferenceEffect*)
 
 // @f4 0x140c7c710
 namespace ns_ReferenceEffect_GetAimVectorEndpoint {
-// src: PC_PDB_2019 0x140c7c710
-class NiPoint3
-{
-public:
-    float x, y, z;
-    NiPoint3& operator=(const NiPoint3& p) { x = p.x; y = p.y; z = p.z; return *this; }
-};
 
 extern const float real_3f000000; // 0.5f
 
@@ -1308,7 +1278,6 @@ void* ScalarDeletingDestructor(ReferenceEffect* object, unsigned int flags)
 
 // @f4 0x140c7cd40
 namespace ns_ConcreteTempEffectFactory_ReferenceEffect_8_Create {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
@@ -1338,14 +1307,12 @@ public:
     BSTempEffect(TESObjectCELL* parent, float duration) { BSTempEffect_ctor_TESObjectCELL(this, parent, duration); }
 };
 
-class TESObjectREFR;
 template <class T>
 class BSPointerHandle {
     unsigned handle;
 public:
     BSPointerHandle() : handle(0) {}
 };
-class ReferenceEffectController;
 class ReferenceEffect : public BSTempEffect {
     ReferenceEffectController* controller;
     BSPointerHandle<TESObjectREFR> target, aimAtTarget;

@@ -4,6 +4,7 @@
 #include <utility>
 #include <new>
 #include <stdlib.h>
+#include "shared/VarType.h"
 
 // @f4 0x141385390
 namespace ns_BSScript_Internal_CreateVarFromValue_Actor_BGSActiveEffectBindings {
@@ -357,10 +358,6 @@ struct LocalVM {
     virtual bool ResolveType(uint32_t kind, TypeInfo** out);
 };
 
-struct VarType {
-    uint32_t raw;
-    uint32_t pad;
-};
 
 extern "C" VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
 

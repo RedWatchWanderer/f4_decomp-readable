@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "Setting.h"
+#include "NiPointer.h"
 
 // @f4 0x140658ef0
 namespace ns_Stars_dtor {
@@ -14,39 +15,6 @@ class NiNode : public NiRefObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            if (m_pObject)
-            {
-                T* pOld = m_pObject;
-                m_pObject = apObject;
-                pOld->DecRefCount();
-            }
-            else
-            {
-                m_pObject = apObject;
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 namespace BSModelDB
 {

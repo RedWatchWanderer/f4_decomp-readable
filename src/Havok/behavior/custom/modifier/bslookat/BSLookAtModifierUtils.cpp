@@ -477,10 +477,6 @@ namespace ns_GetBoneLimits {
 
 class hkaPose;
 
-struct __declspec(align(16)) hkVector4f
-{
-	float m_quad[4];
-};
 
 struct BSLookAtModifierBoneData
 {

@@ -13,16 +13,10 @@ namespace ns_hkMatrix4f_set_hkQsTransformf {
 
 extern const __m128 g_vectorfConstants_3_m128_f32_0;
 
-class hkVector4f { public: __m128 m_quad; };
-class hkQuaternionf { public: __m128 m_quad; };
 class hkRotationf {
 public:
     hkVector4f m_col0; hkVector4f m_col1; hkVector4f m_col2;
     void set(const hkQuaternionf& q);
-};
-class hkQsTransformf {
-public:
-    hkVector4f m_translation; hkQuaternionf m_rotation; hkVector4f m_scale;
 };
 class hkMatrix4f {
 public:
@@ -109,18 +103,8 @@ namespace ns_hkMatrix4f_get4x4RowMajor_float {
 typedef float hkFloat32;
 typedef __m128 hkQuadFloat32;
 
-class hkVector4f;
 typedef const hkVector4f& hkVector4fParameter;
 
-class hkVector4f
-{
-public:
-    hkVector4f() {}
-    hkVector4f(const hkVector4f& v) { m_quad = v.m_quad; }
-    void operator=(hkVector4fParameter v) { m_quad = v.m_quad; }
-
-    hkQuadFloat32 m_quad;
-};
 
 class hkMatrix4f
 {
@@ -242,17 +226,8 @@ namespace ns_hkMatrix4f_add {
 
 typedef __m128 hkQuadFloat32;
 
-class hkVector4f;
 typedef const hkVector4f& hkVector4fParameter;
 
-class hkVector4f
-{
-public:
-    void setAdd(hkVector4fParameter v0, hkVector4fParameter v1) { m_quad = _mm_add_ps(v0.m_quad, v1.m_quad); }
-    void add(hkVector4fParameter a) { setAdd(*this, a); }
-
-    hkQuadFloat32 m_quad;
-};
 
 class hkMatrix4f
 {

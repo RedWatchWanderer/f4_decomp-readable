@@ -7,6 +7,8 @@
 #define HK_SIMDFLOAT32_MEMBER_COMPARISONS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hkBitFieldStorage.h"
+#include "shared/hkBitFieldBase.h"
 
 // src: PDB 1.10.155 (struct and members); the shared header has no getDirection()
 struct hkcdRay
@@ -109,26 +111,7 @@ public:
 	void assign(const hkVector4f& v) { m_quad = v.m_quad; }
 };
 
-// src: PDB 1.10.155 (struct and members)
-template <typename STORAGE>
-struct hkBitFieldStorage
-{
-	int getSize() const { return m_numBits; }
 
-	STORAGE m_words;
-	int m_numBits;
-};
-
-// src: PDB 1.10.155 (class and members)
-template <typename STORAGE>
-class hkBitFieldBase
-{
-public:
-	int getSize() const { return m_storage.getSize(); }
-	int get(int index) const { return (m_storage.m_words[index >> 5] >> (index & 0x1f)) & 1; }
-
-	STORAGE m_storage;
-};
 
 // src: PDB 1.10.155 (class)
 class hkBitField : public hkBitFieldBase<hkBitFieldStorage<hkArray<hkUint32, hkContainerHeapAllocator> > >

@@ -12,6 +12,9 @@
 #include "MemoryManager.h"
 #include "BSScript_ErrorLogger.h"
 #include "BSScript_TypeInfo.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "BSTEventSink.h"
 
 // src: PDB 1.10.155 (enumeration MEM_CONTEXT: the enumerator used here)
 enum MEM_CONTEXT
@@ -194,10 +197,6 @@ public:
     };
 };
 
-// src: PDB 1.10.155 (hash table tags, the hash policy and the allocators)
-struct BSTScatterTableDefaultKVStorage
-{
-};
 
 template <class TKey>
 struct BSTScatterTableDefaultHashPolicy
@@ -221,10 +220,6 @@ struct BSTScatterTableDefaultHashPolicy<BSFixedString>
     }
 };
 
-template <class T>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 template <class T>
 class BSTScatterTableScrapAllocator
@@ -532,7 +527,6 @@ typedef BSTScatterTableTraits<unsigned __int64, BoundScriptArray, BSTScatterTabl
 template<class T0, template<class> class T1> class BSTSmartPointer;
 template<class T0> struct BSTSmartPointerIntrusiveRefCount;
 template<class T0> class BSScrapArray;
-template<class T0> class BSTEventSink;
 template<class T0, class T1> class BSTSet;
 template<class T0, class T1, unsigned int T2> class BSTObjectArena;
 template<class T0, class T1> class BSTScrapHashMap;

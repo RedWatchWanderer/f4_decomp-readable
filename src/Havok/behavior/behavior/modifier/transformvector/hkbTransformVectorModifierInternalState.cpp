@@ -11,11 +11,6 @@ namespace ns_hkbTransformVectorModifier_createInternalState {
 // src: PC_PDB_2019 0x141fd4490 hkbTransformVectorModifierInternalState allocation helper (heap blockAlloc + placement construct)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-class hkMemoryAllocator {
-public:
-  virtual void v0();
-  virtual void* blockAlloc(int numBytes);
-};
 class hkbTransformVectorModifierInternalState {
 public:
   virtual ~hkbTransformVectorModifierInternalState();

@@ -20,6 +20,8 @@
 #include "shared/RegisteredObject.h"
 #include "shared/ShowingPerkVaultBoyState.h"
 #include "BSFixedString.h"
+#include "shared/QueueEntry.h"
+#include "BSTEventSource.h"
 
 // @f4 0x140a7ac80
 namespace ns_HUDPerkVaultBoyModel_ctor {
@@ -1533,11 +1535,6 @@ BSTValueEventSink<ShowingDialogueSpeechChallengeAnim>::BSTValueEventSink()
 
 // @f4 0x140a7c9e0
 namespace ns_BSTValueEventSink_ShowingPerkVaultBoyState_ctor {
-// Value event ShowingPerkVaultBoyState.  src: RTTI
-class ShowingPerkVaultBoyState {
-public:
-    bool value;
-};
 
 // Request sent to the value source asking it to resend its current value.  src: RTTI
 template <class T>
@@ -2434,7 +2431,6 @@ void HUDPerkVaultBoySwfDisplayEvent_dtor(NiAVObject* apArg1)
 // @f4 0x140a7db30
 namespace ns_BSTEventSink_HUDPerkVaultBoyData_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -2494,7 +2490,6 @@ void* BSTEventSink_scalar_deleting_dtor_HUDPerkVaultBoySwfDisplayEvent(void** se
 // @f4 0x140a7dbd0
 namespace ns_BSTEventSink_ShowingDialogueSpeechChallengeAnim_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -2528,13 +2523,11 @@ void* BSTEventSink<ShowingDialogueSpeechChallengeAnim>::BSTEventSink_ShowingDial
 // @f4 0x140a7dc20
 namespace ns_BSTEventSink_ShowingPerkVaultBoyState_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class ShowingPerkVaultBoyState;
 
 // src: RTTI (BSTEventSink<ShowingPerkVaultBoyState>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -2562,7 +2555,6 @@ void* BSTEventSink<ShowingPerkVaultBoyState>::BSTEventSink_ShowingPerkVaultBoySt
 // @f4 0x140a7dc70
 namespace ns_BSTEventSink_ShowingVATSCritAnim_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -2600,7 +2592,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
@@ -2666,7 +2657,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
@@ -2726,7 +2716,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
@@ -3452,12 +3441,6 @@ void ClearPagedQueue(PagedQueue* q, bool freeAll) {
 
 // @f4 0x140a7e8a0
 namespace ns_BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_32_ClearFront {
-// A queued entry (0x18 bytes) whose first member is a BSFixedString.
-struct QueueEntry
-{
-    const char* name;           // 0x00
-    char pad08[0x18 - 0x8];
-};
 
 // BSFixedString destructor.
 void BSFixedString_dtor(QueueEntry* entry) throw();

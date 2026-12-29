@@ -3,6 +3,7 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141901b30
 namespace ns_hknpConvexConvexShapeBaseInterface_unpackCacheImpl {
@@ -80,15 +81,7 @@ namespace hkcdGsk
 	};
 }
 
-class hkVector4f
-{
-public:
-	float m_quad[4];
-};
 
-class hkcdVertex : public hkVector4f
-{
-};
 
 template <typename T>
 class hkPadSpu
@@ -148,28 +141,8 @@ namespace ns_hknpConvexConvexShapeBaseInterface_unpackCacheInlinedImpl {
 
 typedef unsigned char hkUint8;
 
-// src: PC_PDB_2019 (hkVector4f)
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
-// src: PC_PDB_2019 (hkcdVertex)
-class hkcdVertex : public hkVector4f
-{
-};
 
-// src: PC_PDB_2019 (hkPadSpu<T>)
-template <class T>
-class hkPadSpu
-{
-public:
-    hkPadSpu& operator=(const T& t) { m_storage = t; return *this; }
-    operator T() const { return m_storage; }
-
-    T m_storage;
-};
 
 // src: PC_PDB_2019 (hkcdGsk::Cache)
 namespace hkcdGsk {
@@ -183,23 +156,6 @@ struct Cache
 };
 }
 
-// src: PC_PDB_2019 (hknpShape, reduced; slot 11 per the Havok SDK)
-class hknpShape
-{
-public:
-    virtual void VirtualSlot00();
-    virtual void VirtualSlot01();
-    virtual void VirtualSlot02();
-    virtual void VirtualSlot03();
-    virtual void VirtualSlot04();
-    virtual void VirtualSlot05();
-    virtual void VirtualSlot06();
-    virtual void VirtualSlot07();
-    virtual void VirtualSlot08();
-    virtual void VirtualSlot09();
-    virtual void VirtualSlot10();
-    virtual void convertVertexIdsToVertices(const hkUint8* ids, int numIds, hkcdVertex* vertexOut) const;   // slot 11
-};
 
 // src: PC_PDB_2019 (hkcdGskBase::ShapeInterface)
 namespace hkcdGskBase {
@@ -231,7 +187,6 @@ void hknpConvexConvexShapeBaseInterface::_unpackCacheInlinedImpl(const hkcdGsk::
 
 // @f4 0x1419083b0
 namespace ns_hknpConvexConvexShapeBaseInterface_getSupportingVertices {
-class hkcdVertex : public hkVector4f {};
 
 class hkcdShapeWithSupport
 {

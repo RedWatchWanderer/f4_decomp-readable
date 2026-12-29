@@ -11,6 +11,13 @@
 #include "shared/Part.h"
 #include "shared/RegisteredObject.h"
 #include "shared/Vector3.h"
+#include "shared/BSGFxDisplayObject.h"
+#include "shared/NiColor.h"
+#include "shared/NiRect.h"
+#include "shared/UIShaderColors.h"
+#include "MemoryManager.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
 
 // @f4 0x1420f16d0
 namespace ns_BSGFxShaderFXTarget_dtor {
@@ -39,20 +46,6 @@ struct ApplyColorUpdateEventSource {
 
 extern ApplyColorUpdateEventSource* BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent;
 
-class BSGFxDisplayObject {
-public:
-    virtual ~BSGFxDisplayObject() throw();
-
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-};
 
 extern void BSTArrayBase_dtor(BSTArrayBase* apBase);
 extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* apAllocator);
@@ -363,12 +356,6 @@ void SetDwordBitAt8CMask8(uint32_t* fields, bool enabled) {
 
 // @f4 0x1420f1fd0
 namespace ns_BSGFxShaderFXTarget_ProcessEvent {
-class NiColor
-{
-public:
-    NiColor() {}
-    float r, g, b;
-};
 
 class BSTEventSource;
 struct ShaderFXEvent;
@@ -445,12 +432,6 @@ extern "C" void BSGFxShaderFXTarget_GetFlashObjectShadedBackgroundSettings(Cls* 
 
 // @f4 0x1420f20d0
 namespace ns_BSGFxShaderFXTarget_GetColorBoundRects {
-// src: PC_PDB_2019 0x1420f20d0
-template <class T> class NiRect
-{
-public:
-    T m_left, m_right, m_top, m_bottom;
-};
 
 struct BSTObjectArenaScrapAlloc {};
 
@@ -523,16 +504,6 @@ void BSGFxShaderFXTarget::GetColorBoundRects(BSTObjectArena<ShaderFXBounds, BSTO
 
 // @f4 0x1420f2720
 namespace ns_BSGFxShaderFXTarget_GetBackgroundQuads {
-// src: PC_PDB_2019 (NiRect<float>, 16 bytes)
-template <class T>
-class NiRect
-{
-public:
-    T m_left;
-    T m_right;
-    T m_top;
-    T m_bottom;
-};
 
 // src: PC_PDB_2019 (struct UIShaderColors, 0x38 bytes); member names reasoned
 struct UIShaderColors
@@ -580,22 +551,6 @@ struct BSTAlignedHeapArrayAllocator
     };
 };
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArrayIterator
-{
-public:
-    explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    T& operator*() const { return *pEntry; }
-    BSTArrayIterator& operator++()
-    {
-        ++pEntry;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pEntry != arOther.pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -808,27 +763,8 @@ int32_t BSTObjectArena_Add_BSGFxShaderFXTarget(Arena* pArena, const ArenaEntry* 
 
 // @f4 0x1420f2e40
 namespace ns_BSTArray_Add_UIShaderFXInfo {
-template <class T>
-class NiRect {
-public:
-    T m_left;     // 00
-    T m_right;    // 04
-    T m_top;      // 08
-    T m_bottom;   // 0c
-};
 
-class NiColorA {
-public:
-    float r, g, b, a;
-};
 
-struct UIShaderColors {
-    NiRect<float> BackgroundQuad;   // 00
-    NiColorA BackgroundColor;       // 10
-    NiColorA ColorMultipliers;      // 20
-    float ColorBrightness;          // 30
-    int EnabledStates;              // 34
-};
 
 struct UIShaderFXInfo {
     UIShaderFXInfo(const NiRect<float>& aRect, const UIShaderColors& aColors) : RenderedRect(aRect), ShaderColors(aColors) {}
@@ -1274,7 +1210,6 @@ void BSTGlobalEvent_EventSource_ApplyColorUpdateEvent_dtor(RegisteredObject* sel
 // @f4 0x1420f38e0
 namespace ns_BSTEventSink_ApplyColorUpdateEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -1873,16 +1808,7 @@ enum BSEventNotifyControl {
     BSEventNotifyControl_Stop = 1
 };
 
-template <class Event>
-class BSTEventSource;
 
-// Receives events of one type.  src: RTTI
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 struct ApplyColorUpdateEvent;
 

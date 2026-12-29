@@ -6,6 +6,8 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSPointerHandle.h"
 #include "NiPointer.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/ProcessLists.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -52,7 +54,6 @@ class PlayerCharacter : public Actor {
 public:
     ExtraDataList *GetExtraList() { return spExtraList.pPtr; }
 };
-class BGSEquipIndex { public: unsigned uiIndex; };
 class NiLight : public NiRefObject {};
 class BSLight : public NiRefObject {};
 struct REFR_LIGHT {
@@ -116,7 +117,6 @@ static inline ActorMethods *Methods(Actor *actor) {
 }
 class ShadowSceneNode;
 class BSCullingProcess;
-class ProcessLists;
 // Slot and process enums use signed integer results. The invalid slot is -1.
 extern int TESObjectREFR_GetShieldObject(TESObjectREFR *self);
 extern bool PlayerCharacter_Is1stPersonBiped(PlayerCharacter *self, const BipedPtr &aspBiped);

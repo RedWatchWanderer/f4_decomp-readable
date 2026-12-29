@@ -20,6 +20,8 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/Point3.h"
 #include "shared/RefObject.h"
+#include "shared/HandleManager.h"
+#include "shared/TESCondition.h"
 
 // @f4 0x1405fabe0
 namespace ns_TESQuestTarget_lambda_3917b636_operator_call {
@@ -258,7 +260,6 @@ void TESQuestTarget_SetConditions(Self* self, void* a2)
 // @f4 0x1405faf50
 namespace ns_TESQuestTarget_REF_DATA_GetReference {
 class TESObjectREFR;
-class HandleManager;
 
 template <unsigned int ID_BITS, unsigned int AGE_BITS>
 class BSUntypedPointerHandle
@@ -267,20 +268,6 @@ public:
     uint32_t handle;
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-public:
-    BSPointerHandle()
-    {
-        this->handle = 0;
-    }
-
-    BSPointerHandle(const BSPointerHandle& other)
-    {
-        this->handle = other.handle;
-    }
-};
 
 class BSHandleRefObject
 {
@@ -445,9 +432,6 @@ public:
 
 class TESObjectREFR;
 
-template <class T, class Untyped>
-class BSPointerHandle : public Untyped {
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -573,7 +557,6 @@ public:
     BSPointerHandle<TESObjectREFR> GetHandle();
 };
 
-class TESCondition;
 class BGSKeyword;
 
 // src: PC_PDB_2019 (TESQuestTarget, 56 bytes)

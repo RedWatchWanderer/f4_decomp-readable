@@ -1,14 +1,9 @@
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSScrapArray.h"
 
 // A BSTArray block taken from a scrap heap.  src: modding community (Buffout 4 PDB)
 class ScrapHeap;
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* heap;
-    void* data;
-    uint32_t capacity;
-};
 
 // The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
 // layout src: shared header

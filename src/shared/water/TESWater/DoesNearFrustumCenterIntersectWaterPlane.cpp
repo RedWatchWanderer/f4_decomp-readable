@@ -6,10 +6,12 @@
 #include "NiPoint3A.h"
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "shared/NiFrustum.h"
+#include "NiPointer.h"
 
 class TESWaterForm;
 class TESWorldSpace;
-class HandleManager;
 
 // src: reasoned (base objects that carry water report it through this slot)
 class TESBoundObject : public TESForm
@@ -19,17 +21,6 @@ public:
     virtual TESWaterForm* GetWaterType() const;  // slot 75 (+0x258)
 };
 
-// src: reasoned (Gamebryo frustum layout)
-struct NiFrustum
-{
-    float m_fLeft;
-    float m_fRight;
-    float m_fTop;
-    float m_fBottom;
-    float m_fNear;
-    float m_fFar;
-    bool m_bOrtho;
-};
 
 struct NiMatrix3
 {
@@ -78,39 +69,6 @@ public:
     TESObjectCELL* interiorCell;       // 0x58
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& aPointer) : m_pObject(aPointer.m_pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 struct HandleEntry
 {

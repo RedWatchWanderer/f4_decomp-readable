@@ -5,6 +5,7 @@
 #define HK_DISABLE_AABB_CONSTRUCTORS
 #define HK_SIMDFLOAT32_MEMBER_COMPARISONS
 #include "hkPlanarPrelude.h"
+#include "shared/hkFixedInplaceArray.h"
 
 // The function's own table: the corner a quad starts from, by the side its first triangle shares.
 extern const hkUint8 hkcdStaticMeshTree_rotationsMap[];
@@ -112,16 +113,6 @@ public:
 	int m_initialCapacity;
 };
 
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkFixedInplaceArray.h
-template <typename T, int Capacity>
-class hkFixedInplaceArray
-{
-public:
-	hkFixedInplaceArray() : m_size(0) {}
-
-	T m_data[Capacity];
-	int m_size;
-};
 
 // src: Havok 2014.1.0 SDK, Common/Base/Algorithm/Sort/hkSort.h and hkSort.inl
 namespace hkAlgorithm

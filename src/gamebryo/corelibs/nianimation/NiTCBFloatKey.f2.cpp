@@ -1,15 +1,11 @@
 // Functions of gamebryo/corelibs/nianimation/NiTCBFloatKey in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/NiAnimationKey.h"
 
 // @f4 0x141c529b0
 namespace ns_NiTCBFloatKey_Equal {
 // src: PC_PDB_2019 0x141c529b0
 
-class NiAnimationKey
-{
-public:
-    float m_fTime;
-};
 
 class NiFloatKey : public NiAnimationKey
 {

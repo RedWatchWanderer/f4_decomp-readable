@@ -47,11 +47,6 @@ struct TransformInput
     int32_t count;                      // 0x18
 };
 
-struct hkBool
-{
-    char m_bool;
-    hkBool(bool b) { m_bool = (char)b; }
-};
 
 struct hclTransformSetDefinition
 {

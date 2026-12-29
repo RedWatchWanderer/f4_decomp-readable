@@ -20,6 +20,13 @@
 #include "shared/MapEntry.h"
 #include "shared/ScatterEntry.h"
 #include "shared/ScatterTable.h"
+#include "shared/Extra.h"
+#include "shared/Scratch.h"
+#include "MemoryManager.h"
+#include "shared/ScatterTableEntry.h"
+#include "shared/BSPathingLockData.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSFastNavmeshTriHandle.h"
 
 // @f4 0x14252a0e0
 namespace ns_IPathSmootherRayCast_dtor {
@@ -440,7 +447,6 @@ int BSPathSmootherRayCast_SimpleCheckArcAgainstNavMesh(void* first, void* second
 namespace ns_BSPathSmootherRayCast_SimpleStraightLineRayCast {
 struct Object;
 struct Arg;
-struct Extra;
 
 // src: reasoned name
 struct Pack {
@@ -448,9 +454,6 @@ struct Pack {
     Arg* arg;
 };
 
-struct Scratch {
-    void* unknown000;
-};
 
 void BSNavmeshRaycast_Cast_NullEdgeTraversalFunctor(Pack* pack, Scratch* first, Scratch* second, Extra* extra);
 
@@ -492,42 +495,6 @@ uint32_t BSCRC32_CRC_BSNavmeshTriangle_BSIntToType(uint64_t* source, uint32_t sc
 
 // @f4 0x14252bb70
 namespace ns_BSNavmeshRaycast_Cast_FindMatchingEdgeFunctorUseHandles_EdgeFilterFunctor {
-// A point or vector in game space.  src: modding community (Buffout 4 PDB)
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-
-    NiPoint3 operator+(const NiPoint3& other) const { return NiPoint3(x + other.x, y + other.y, z + other.z); }
-    NiPoint3 operator-(const NiPoint3& other) const { return NiPoint3(x - other.x, y - other.y, z - other.z); }
-    NiPoint3 operator*(float scale) const { return NiPoint3(x * scale, y * scale, z * scale); }
-    NiPoint3& operator+=(const NiPoint3& other)
-    {
-        x += other.x;
-        y += other.y;
-        z += other.z;
-        return *this;
-    }
-    NiPoint3& operator*=(float scale)
-    {
-        x *= scale;
-        y *= scale;
-        z *= scale;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // One navmesh triangle: its three vertex indices and the triangles across its three edges.
 struct BSNavmeshTriangle {
@@ -897,7 +864,6 @@ bool BSTScatterTableKernel_GetAt_BSPathSmootherRayCast(Table* table, TableEntry*
 
 // @f4 0x14252cd40
 namespace ns_BSTScatterTableBase_KillTable_BSNavmeshTriangle {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1121,13 +1087,6 @@ void* BSTScatterTable_ctor_BSNavmeshTriangle(void* apArg1)
 
 // @f4 0x14252d080
 namespace ns_BSTScatterTableBase_ctor_BSNavmeshTriangle {
-// A chained scatter-table slot. The chain link makes an empty slot distinguishable
-// from an occupied one; the sentinel below marks the end of a chain.
-struct ScatterTableEntry {
-    uint64_t key;
-    uint64_t value;
-    ScatterTableEntry* next;
-};
 
 // A chained scatter table with a fixed initial bucket count.  src: modding community
 // (CommonLib's BSTScatterTable; the sentinel bytes 0xDEADBEEF at 0x1438a6de0)
@@ -1197,11 +1156,6 @@ BSTScatterTable::BSTScatterTable(uint32_t count)
 
 // @f4 0x14252d270
 namespace ns_PathSmootherCountPreferredPercentFunctor_ctor {
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& pt) : x(pt.x), y(pt.y), z(pt.z) {}
-    float x, y, z;
-};
 
 struct BSNavmeshTriangle { char data[0x18]; };
 
@@ -1313,7 +1267,6 @@ void BSTScatterTableBase_dtor_BSNavmeshTriangle(Collection* object)
 namespace ns_EdgeFilterFunctor_operator_call {
 struct BSNavmeshVertex;
 struct BSFastNavmeshEdgeLocation;
-class BSPathingLockData;
 enum EDGE_EXTRA_INFO_TYPE : int
 {
     kUnknown1 = 1  // meaning unknown
@@ -1725,8 +1678,6 @@ struct BSTScatterTableEntry;
 template <class K>
 struct BSTScatterTableDefaultHashPolicy;
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator;
 
 template <class K, class V, template <class, class> class Storage, class HashPolicy, class Allocator, unsigned int N>
 struct BSTScatterTableTraits
@@ -1752,14 +1703,6 @@ public:
     char cData[0x30];
 };
 
-// src: PC_PDB_2019 (BSFastNavmeshTriHandle, 16 bytes: a navmesh and a triangle in it)
-struct BSFastNavmeshTriHandle
-{
-    bool operator==(const BSFastNavmeshTriHandle& arOther) const { return pNavMesh == arOther.pNavMesh && usTriangle == arOther.usTriangle; }
-
-    BSNavmesh* pNavMesh;   // 0x00
-    unsigned short usTriangle;       // 0x08
-};
 
 // src: PC_PDB_2019 (a path node: its triangle first, 32 bytes)
 struct PathTriangleNode
@@ -1884,10 +1827,6 @@ void **BSTScatterTableEntry_QValue_BSNavmeshTriangle(Object *object)
 
 // @f4 0x14252de00
 namespace ns_BSTScatterTableBase_Rehash_BSNavmeshTriangle {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
 
 struct ScatterEntry
 {

@@ -3,6 +3,11 @@
 #include "f4_common.h"
 #include "BSTArray_inst.h"
 #include "NiRefObject.h"
+#include "shared/BSSystemFile.h"
+#include "shared/BSStringT.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x141b5b550
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -11,9 +16,6 @@ namespace ns_ArchiveManager_GetArchiveForFileEntry {
 
 class Archive;
 class BSFileEntry;
-class BSSystemFile;
-template <class TChar, int ICapacity, template <class, class> class TPolicy> class BSStringT;
-template <class TUnit, class TAllocatorRoot> class DynamicMemoryManagementPol;
 
 class BSHash;
 class BSDirectoryEntry;
@@ -108,45 +110,7 @@ public:
     T* m_pObject;
 };
 
-// src: PDB 1.10.155 (member, the constructors and the destructor with their parameters); the copy
-// constructor member-wise and the destructor empty
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-    BSTArrayConstIterator(const BSTArrayConstIterator& aIt) : pCurrent(aIt.pCurrent) {}
-    ~BSTArrayConstIterator() {}
 
-    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-protected:
-    const T* pCurrent;
-};
-
-// src: PDB 1.10.155 (base, the constructors, the destructor and dereference with their parameters); the copy
-// constructor member-wise and the destructor empty
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-public:
-    BSTArrayIterator(T* apCurrent) : BSTArrayConstIterator<T>(apCurrent) {}
-    BSTArrayIterator(const BSTArrayIterator& aIt) : BSTArrayConstIterator<T>(aIt) {}
-    ~BSTArrayIterator() {}
-
-    T& operator*() const { return const_cast<T&>(*this->pCurrent); }
-    BSTArrayIterator& operator++()
-    {
-        ++this->pCurrent;
-        return *this;
-    }
-};
 
 // src: PDB 1.10.155 (class, virtual slots 0 to 6, the size 0x10, gaps named by their offset)
 class NiBinaryStream

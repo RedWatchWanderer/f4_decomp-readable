@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <xmmintrin.h>
+#include "shared/hclOperator.h"
 
 // @f4 0x141e27de0
 namespace ns_hclUpdateAllVertexFramesOperator_ctor_hclUpdateAllVertexFramesOperatorCpu {
@@ -451,12 +452,6 @@ public:
 	hkUint32 m_currentShadowIndex;
 };
 
-class hclOperator : public hkReferencedObject
-{
-public:
-	const char* m_name;
-	hkUint32 m_type;
-};
 
 class SimdVertexFrameUpdateInput
 {
@@ -812,12 +807,6 @@ public:
 	hkUint32 m_currentShadowIndex;
 };
 
-class hclOperator : public hkReferencedObject
-{
-public:
-	const char* m_name;
-	hkUint32 m_type;
-};
 
 class SimdVertexFrameUpdateInput
 {
@@ -1174,12 +1163,6 @@ public:
 	hkUint32 m_currentShadowIndex;
 };
 
-class hclOperator : public hkReferencedObject
-{
-public:
-	const char* m_name;
-	hkUint32 m_type;
-};
 
 class SimdVertexFrameUpdateInput
 {
@@ -1535,12 +1518,6 @@ public:
 	hkUint32 m_currentShadowIndex;
 };
 
-class hclOperator : public hkReferencedObject
-{
-public:
-	const char* m_name;
-	hkUint32 m_type;
-};
 
 class SimdVertexFrameUpdateInput
 {
@@ -1897,12 +1874,6 @@ public:
 	hkUint32 m_currentShadowIndex;
 };
 
-class hclOperator : public hkReferencedObject
-{
-public:
-	const char* m_name;
-	hkUint32 m_type;
-};
 
 class SimdVertexFrameUpdateInput
 {
@@ -2260,12 +2231,6 @@ public:
 	hkUint32 m_currentShadowIndex;
 };
 
-class hclOperator : public hkReferencedObject
-{
-public:
-	const char* m_name;
-	hkUint32 m_type;
-};
 
 class SimdVertexFrameUpdateInput
 {
@@ -2628,12 +2593,6 @@ public:
 	hkUint32 m_currentShadowIndex;
 };
 
-class hclOperator : public hkReferencedObject
-{
-public:
-	const char* m_name;
-	hkUint32 m_type;
-};
 
 class SimdVertexFrameUpdateInput
 {
@@ -2995,12 +2954,6 @@ public:
 	hkUint32 m_currentShadowIndex;
 };
 
-class hclOperator : public hkReferencedObject
-{
-public:
-	const char* m_name;
-	hkUint32 m_type;
-};
 
 class SimdVertexFrameUpdateInput
 {
@@ -3363,12 +3316,6 @@ public:
 	hkUint32 m_currentShadowIndex;
 };
 
-class hclOperator : public hkReferencedObject
-{
-public:
-	const char* m_name;
-	hkUint32 m_type;
-};
 
 class SimdVertexFrameUpdateInput
 {

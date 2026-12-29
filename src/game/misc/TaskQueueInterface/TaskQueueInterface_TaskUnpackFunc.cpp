@@ -4,6 +4,12 @@
 #include "NiAVObject.h"
 #include "NiPoint3.h"
 #include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "TESForm.h"
+#include "shared/TESObjectWEAP.h"
+#include "shared/NiColor.h"
+#include "shared/NiColorA.h"
+#include "shared/BGSEquipIndex.h"
 // src: PC_PDB_2019 bsmain/bspointerhandle.h: the handle constructors and the handle smart pointer.
 template<class T> class BSPointerHandle<T, BSUntypedPointerHandle<21,5> > : public BSUntypedPointerHandle<21,5>
 {
@@ -15,7 +21,6 @@ public:
 #include "Actor.h"
 #include "NiPointer.h"
 
-class HandleManager;
 template<class T, class Manager> class BSPointerHandleManagerInterface {
 public:
 	typedef T ObjectType;
@@ -143,7 +148,6 @@ extern __declspec(thread) U32 etMemContextS;
 extern __declspec(thread) U8 bhkAutoWorldMark_UseEmptyMarks;
 
 // src: PC_PDB_2019 BGSObjectInstance, constructor 0x1402f7b50. The destructor is the smart pointer's release.
-class TESForm;
 class TBO_InstanceData;
 class BGSObjectInstance {
 public:
@@ -152,7 +156,6 @@ public:
 	TESForm* pObject;
 	TBO_InstanceData* spInstanceData;
 };
-class TESObjectWEAP;
 template<class T> class BGSObjectInstanceT : public BGSObjectInstance {
 public:
 	BGSObjectInstanceT(Obj apObject, Obj apData)
@@ -178,8 +181,6 @@ extern U32 MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 extern const Obj FilterBipedPartOnAdd_vftable[];
 
-class NiColor { public: float r, g, b; };
-class NiColorA { public: float r, g, b, a; };
 void BSShaderManager_SetEmittanceRecurse(Obj, const NiColor&);
 void ShadowSceneNode_RemoveObject(Obj, Obj, bool, bool);  // RemoveObject@ShadowSceneNode
 bool NiObjectGarbage_Add(const NiPointer<NiRefObject>&);  // Add@NiObjectGarbage
@@ -195,7 +196,6 @@ bool Actor_DoDamage(Obj, float, Obj);  // DoDamage@Actor
 void AIProcess_SetDeathForce(Obj, float);  // SetDeathForce@AIProcess
 void AIProcess_SetDeathForceDirection(Obj, const NiPoint3&);  // SetDeathForceDirection@AIProcess
 bool Actor_GetRagdollInstant(Obj);  // GetRagdollInstant@Actor
-class BGSEquipIndex;
 void Actor_DoMeleeAttack(Obj, BGSEquipIndex, bool);  // DoMeleeAttack@Actor
 void AIProcess_DoKnockExplosion(Obj, Obj, const NiPoint3&, float);  // DoKnockExplosion@AIProcess
 bool Actor_CanKnockDown(Obj, bool);  // CanKnockDown@Actor
@@ -220,7 +220,6 @@ void Script_SetAngleBase(Obj, char, float);  // SetAngleBase@Script
 void Script_SetRigidBodyMassBase(Obj, float);  // SetRigidBodyMassBase@Script
 void Script_DamageObjectBase(Obj, float);  // DamageObjectBase@Script
 Obj ExtraDataList_GetInstanceData(Obj);  // GetInstanceData@ExtraDataList
-class BGSEquipIndex { public: U32 value; };
 void TESObjectWEAP_Fire(const WeaponInstance&, Obj, BGSEquipIndex, Obj, Obj);  // Fire@TESObjectWEAP
 void Actor_SetHeading_float(Obj, float);  // SetHeading@Actor
 void Actor_ForceUpdateCCPitchAndRollUsingNavmesh(Obj);  // ForceUpdateCCPitchAndRollUsingNavmesh@Actor

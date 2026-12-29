@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <new>
+#include "shared/TableType.h"
 
 extern void Scaleform_RefCountImpl_AddRef(void* p);
 extern void Scaleform_RefCountImpl_Release(void* p);
@@ -32,10 +33,6 @@ struct LocalEntry {
     __forceinline void SetCachedHash(uintptr_t h) { CachedHash = h; }
 };
 
-struct TableType {
-    uintptr_t EntryCount;
-    uintptr_t SizeMask;
-};
 
 struct HashSetBase {
     TableType* pTable;

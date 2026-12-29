@@ -19,8 +19,10 @@
 #include "IPostAnimationChannelUpdateFunctor.h"
 #include "NiPoint3.h"
 #include <float.h>
+#include "BSFixedString.h"
+#include "shared/HandleManager.h"
+#include "shared/CombatBehaviorTree.h"
 
-class BSFixedString;
 
 // src: PC_PDB_2019 (the BSTScatterTable building blocks; layout as in the matched 0x1411ba4e0)
 template <class Key, class Value>
@@ -164,7 +166,6 @@ public:
     virtual ~BSHandleRefObject();
 };
 
-class HandleManager;
 
 // src: PC_PDB_2019 0x1400229c0 (CreateHandle) and 0x1400234e0 (GetHandle, inlined here: its kept copy tests the pointer
 // and the reference count and returns hNull or CreateHandle; body as in the verified claim of 0x140d79580)
@@ -187,7 +188,6 @@ class TESPackage;
 class TESCombatStyle;
 class BGSKeyword;
 class TBO_InstanceData;
-class CombatBehaviorTree;
 class CombatPathStateChangeEvent;
 class CombatPathStartedEvent;
 class TESObjectCELL;

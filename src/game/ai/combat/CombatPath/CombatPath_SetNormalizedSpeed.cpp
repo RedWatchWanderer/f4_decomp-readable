@@ -6,10 +6,12 @@
 #include "MemoryManager.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "shared/HandleManager.h"
+#include "BSPathingLocation.h"
+#include "NiPointer.h"
+#include "TESForm.h"
+#include "TESObjectREFR.h"
 
-class HandleManager;
-class GameSettingCollection;
-class BSPathingLocation;
 
 namespace BSCRC32
 {
@@ -21,35 +23,6 @@ namespace BSCRC32
     unsigned int GenerateCRC(unsigned int& aruiCRC, const char* __restrict apString, ForceCaseMode aeMode, unsigned int auiSeed);   // 0x141b10470
 }
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>; copied through a temporary, as in the game)
 template <int IndexBits, int AgeBits>
@@ -120,19 +93,7 @@ public:
     T* pObject;                         // 08
 };
 
-// src: PC_PDB_2019 (TESForm; 0x20 bytes)
-class TESForm
-{
-public:
-    virtual ~TESForm();
 
-    unsigned char pad08[0x20 - 0x08];
-};
-
-// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 class Actor : public TESObjectREFR
 {

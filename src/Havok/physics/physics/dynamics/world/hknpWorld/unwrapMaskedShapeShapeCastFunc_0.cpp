@@ -2,11 +2,11 @@
 #include "f4_common.h"
 #include "hkcdRay.h"
 #include "havok_base.h"
+#include "hkPlanarPrelude.h"
 
 class hknpShape;
 class hknpBody;
 class hkRefCountedProperties;
-class hkTransformf;
 class hknpCollisionQueryCollector;
 struct hknpShapeKeyMask;
 struct hknpCollisionQueryContext;

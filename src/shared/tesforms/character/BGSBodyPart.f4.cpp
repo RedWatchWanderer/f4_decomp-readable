@@ -3,22 +3,17 @@
 #include "BaseFormComponent.h"
 #include <string.h>
 #include "shared/SaveSource.h"
+#include "TESForm.h"
+#include "shared/BGSLocalizedString.h"
+#include "shared/Point3.h"
 
 // @f4 0x14055c0d0
 namespace ns_BGSBodyPart_ctor {
-class TESForm;
 // A string kept once in the global string table.  src: PC_PDB_2019 (class name)
 class BSFixedString {
 public:
     // src: PC_PDB_2019 (bound name)
     BSFixedString();
-    void* pData;
-};
-// A string from a localized strings file.  src: PC_PDB_2019 (class name)
-class BGSLocalizedString {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSLocalizedString();
     void* pData;
 };
 // A model file name with its texture data.  src: PC_PDB_2019 (class name); layout src: reasoned
@@ -115,10 +110,6 @@ public:
     void* data;
 };
 
-struct Point3
-{
-    float x, y, z;
-};
 extern Point3 NiPoint3_ZERO;
 
 struct OldPartData

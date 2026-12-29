@@ -14,6 +14,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/TraversalChildren.h"
 #include "shared/TraversalNode.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140f8c6f0
 namespace ns_AnimationObjects_lambda_3917b636_operator_call {
@@ -409,7 +410,6 @@ namespace ns_AnimationObjects_GetUsingAnimationObject {
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-class TESObjectREFR;
 
 // Yields for the first waits, then sleeps.
 struct BSSafeSleep {
@@ -568,7 +568,6 @@ public:
   bool operator==(const BSFixedString &o) const { return data == o.data; }
 };
 
-class TESObjectREFR;
 template <unsigned I, unsigned A> class BSUntypedPointerHandle {
 public:
   unsigned iBits;
@@ -601,7 +600,6 @@ struct AnimationArray : BSTArrayHeapAllocator, BSTArrayBase {
 extern void BSTArray_RemoveFast_AnimationObject(void *self, unsigned int aiIndex, unsigned int aiHowMany) throw();
 
 class BSInputEnableLayer;
-class MemoryManager;
 extern unsigned int BSInputEnableLayer_DecRef(BSInputEnableLayer *self) throw();
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence) throw();
 extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem, bool abAlignmentRequired) throw();
@@ -1207,7 +1205,6 @@ namespace BSContainer
     };
 }
 
-class TESObjectREFR;
 class IAnimationStreamWrite
 {
 public:
@@ -1499,7 +1496,6 @@ namespace BSContainer {
     };
 }
 
-class BSFixedString;
 
 class IAnimationGraphManagerHolder {
 public:

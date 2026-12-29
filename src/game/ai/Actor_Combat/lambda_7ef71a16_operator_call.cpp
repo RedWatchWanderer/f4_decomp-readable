@@ -1,5 +1,6 @@
 #include "BSFixedString.h"
 #include "Actor.h"
+#include "TESObjectREFR.h"
 extern void BSFixedString_ctor(BSFixedString *) throw();
 extern void BSFixedString_dtor(BSFixedString *) throw();
 struct ActionEventName : BSFixedString {
@@ -8,7 +9,6 @@ struct ActionEventName : BSFixedString {
 };
 class TESIdleForm;
 class BGSAction;
-class TESObjectREFR;
 
 class BGSEquipIndex { public: unsigned index; };
 class ActionInput {
@@ -101,7 +101,6 @@ struct WeaponInstance {
     return spInstanceData ? spInstanceData->Releases() : pObject->WeaponData.Releases();
   }
 };
-class Actor;
 struct ActorCombatMethods {
   void *beforeGet3D[161];
   void *(*Get3D)(Actor *, bool);

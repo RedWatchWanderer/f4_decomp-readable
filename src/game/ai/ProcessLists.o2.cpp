@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <xmmintrin.h>
+#include "NiAVObject.h"
 
 // @f4 0x140f125d0
 namespace ns_ProcessListJobs_AddMuzzleFlashJob {
@@ -89,29 +90,7 @@ struct Unknown_Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-// A scene graph object; its reference count sits at 0x08.  src: PC_PDB_2019 NiAVObject (NiRefObject base)
-class NiAVObject {
-public:
-    virtual ~NiAVObject();
 
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-
-    uint32_t m_uiRefCount;
-};
-
-// A counted reference.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-
-    T* m_pObject;
-};
 
 // A BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>.
 struct Unknown_Array {

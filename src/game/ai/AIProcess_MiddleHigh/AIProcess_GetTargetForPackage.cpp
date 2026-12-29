@@ -15,6 +15,8 @@
 #include "NiRefObject.h"
 #include "OBJ_REFR.h"
 #include "TESForm.h"
+#include "shared/HandleManager.h"
+#include "ActorPackage.h"
 
 // Private stand-ins for types without complete shared headers (layouts from the PDB facts; unproven where noted).
 
@@ -56,9 +58,6 @@ public:
     };
 };
 
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >
-{
-};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
@@ -318,21 +317,6 @@ namespace AIProcessPriv
 class ActorPackageData;
 class CachedValues;
 
-// src: PDB 1.10.155 (the actor's current package; fields at their offsets)
-class ActorPackage
-{
-public:
-    BSSpinLock PackageLock;
-    TESPackage* pPackage;
-    ActorPackageData* pData;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;
-    int iCurrentProcedureIndex;
-    float fPackageStartTime;
-    unsigned int iModifiedPackageFlag;
-    unsigned short iModifiedInterruptFlag;
-    unsigned char ucActorPackageFlags;
-    unsigned char ucPreferredSpeed;
-};
 
 // src: PDB 1.10.155 (the process, its fields at their offsets and its package target helpers)
 class MiddleLowProcessData;

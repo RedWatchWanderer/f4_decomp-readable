@@ -1,8 +1,9 @@
 #include "AIProcess.h"
 #include "Actor.h"
+#include "shared/ProcessLists.h"
+#include "shared/SubgraphHandle.h"
 
 class BGSKeyword;
-class ProcessLists;
 class TES;
 class TESFurniture;
 
@@ -12,9 +13,6 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRef
 enum IO_TASK_PRIORITY {};
 enum SIT_SLEEP_STATE { kSleeping = 7 };
 
-struct SubgraphHandle {
-    uint64_t handle;
-};
 
 template <> class BSTSmallArray<SubgraphHandle, 2> {
     uint32_t capacity;

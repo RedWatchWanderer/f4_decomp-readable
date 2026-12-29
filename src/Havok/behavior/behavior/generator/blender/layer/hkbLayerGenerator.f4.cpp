@@ -5,6 +5,10 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
+#include "havok_base.h"
+#include "shared/hkPseudoRandomGenerator.h"
+#include "hkbContext.h"
+#include "shared/hkbVariableBindingSet.h"
 
 // @f4 0x141ee9fa0
 #pragma push_macro("HK_FORCE_INLINE")
@@ -24,34 +28,14 @@ public:
 };
 // hkContainerHeapAllocator::s_alloc  // src: reasoned (the allocator hkArray grows through)
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-// The allocator Havok containers use.  src: modding community (Buffout 4 PDB)
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 // The result of a Havok operation.  src: modding community (Buffout 4 PDB)
 enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
 struct hkResult {
     hkResult(hkResultEnum b) : m_enum(b) {}
     hkResultEnum m_enum;
 };
-// Havok's untyped array helpers.  src: modding community (Buffout 4 PDB)
-struct hkArrayUtil {
-    // src: PC_PDB_2019 (bound name)
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-    // src: PC_PDB_2019 (bound name)
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
 // The thread-local slot of the thread's memory router.  src: reasoned
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-// The allocators of one thread.  src: modding community (Buffout 4 PDB)
-class hkMemoryRouter {
-public:
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-    // The stack, temp and solver allocators before the heap.  src: reasoned
-    uint8_t pad00[0x58];
-    hkMemoryAllocator* m_heap;
-};
 
 // The base of Havok's reference-counted objects.  src: modding community (Buffout 4 PDB)
 class hkReferencedObject {
@@ -262,22 +246,6 @@ public:
     void* m_syncInfo;                           // +78
     uint64_t pad80;
 };
-// Havok's one-byte boolean.  src: modding community (Buffout 4 PDB)
-class hkBool {
-public:
-    HK_FORCE_INLINE hkBool() {}
-    HK_FORCE_INLINE hkBool(bool b) { m_bool = static_cast<char>(b); }
-    HK_FORCE_INLINE operator bool() const { return m_bool != 0; }
-    char m_bool;
-};
-// Havok's enum stored in a smaller integer.  src: modding community (Havok headers)
-template <typename ENUM, typename STORAGE>
-class hkEnum {
-public:
-    HK_FORCE_INLINE hkEnum() {}
-    HK_FORCE_INLINE hkEnum(ENUM e) { m_storage = static_cast<STORAGE>(e); }
-    STORAGE m_storage;
-};
 class hkbEventPayload : public hkReferencedObject {
 };
 class hkbEventSender;
@@ -297,19 +265,6 @@ public:
 };
 class hkbCustomIdSelector : public hkReferencedObject {
 };
-// The storage of Havok's hash map.  src: modding community (Buffout 4 PDB)
-template <typename KEY, typename VAL, typename Allocator = hkContainerHeapAllocator>
-class hkMap {
-public:
-    struct Pair {
-        KEY key;
-        VAL val;
-    };
-    HK_FORCE_INLINE hkMap() : m_elem(0), m_numElems(0), m_hashMod(-1) {}
-    Pair* m_elem;
-    int m_numElems;
-    int m_hashMod;
-};
 // Havok's hash map from pointer-sized keys.  src: modding community (Buffout 4 PDB)
 template <typename K, typename V, typename Allocator = hkContainerHeapAllocator>
 class hkPointerMap {
@@ -319,13 +274,6 @@ public:
     hkMap<K, V, Allocator> m_map;
 };
 
-// Havok's bit flags stored in a smaller integer.  src: modding community (Havok headers)
-template <typename BITS, typename STORAGE>
-class hkFlags {
-public:
-    HK_FORCE_INLINE hkFlags(STORAGE s) : m_storage(s) {}
-    STORAGE m_storage;
-};
 class hkbLayer;
 
 // Plays several layers of generators on top of each other.  src: PC_PDB_2019 (class name, field names and types of 0x141ee9fa0)
@@ -376,12 +324,6 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 struct hkContainerHeapAllocator {
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
-// The result of a Havok operation.  src: modding community (Buffout 4 PDB)
-enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
-struct hkResult {
-    hkResult(hkResultEnum b) : m_enum(b) {}
-    hkResultEnum m_enum;
-};
 // Havok's untyped array helpers.  src: modding community (Buffout 4 PDB)
 struct hkArrayUtil {
     // src: PC_PDB_2019 (bound name)
@@ -391,106 +333,8 @@ struct hkArrayUtil {
 };
 // The thread-local slot of the thread's memory router.  src: reasoned
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-// The allocators of one thread.  src: modding community (Buffout 4 PDB)
-class hkMemoryRouter {
-public:
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-    // The stack, temp and solver allocators before the heap.  src: reasoned
-    uint8_t pad00[0x58];
-    hkMemoryAllocator* m_heap;
-};
 
-// The base of Havok's reference-counted objects.  src: modding community (Buffout 4 PDB)
-class hkReferencedObject {
-public:
-    // Slot order: src: reasoned (deleteThisReferencedObject is slot 3)
-    virtual ~hkReferencedObject();
-    virtual void* getClassType();
-    virtual void* __first_virtual_table_function__();
-    virtual void deleteThisReferencedObject();
 
-    // Havok objects come from the thread's heap.  src: reasoned
-    void* operator new(size_t numBytes) { return hkMemoryRouter::getInstance().heap().blockAlloc((int)numBytes); }
-
-    // Adds one reference (the count is the low 16 bits; objects with no size are static and never counted).
-    // src: reasoned
-    HK_FORCE_INLINE void addReference()
-    {
-        if (m_memSize != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
-        }
-    }
-    // Drops one reference.  src: reasoned
-    HK_FORCE_INLINE void removeReference()
-    {
-        if (m_memSize != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((newValue & 0xFFFF) == 0) {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    union {
-        long m_memSizeAndRefCount;
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSize;
-        };
-    };
-};
-
-// A counted reference to a Havok object.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkRefPtr {
-public:
-    hkRefPtr() : m_pntr(0) {}
-    HK_FORCE_INLINE hkRefPtr(const hkRefPtr& rp)
-    {
-        if (rp.m_pntr)
-            rp.m_pntr->addReference();
-        m_pntr = rp.m_pntr;
-    }
-    HK_FORCE_INLINE hkRefPtr& operator=(T* e)
-    {
-        if (e)
-            e->addReference();
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = e;
-        return *this;
-    }
-    HK_FORCE_INLINE hkRefPtr& operator=(const hkRefPtr& rp)
-    {
-        if (rp.m_pntr)
-            rp.m_pntr->addReference();
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = rp.m_pntr;
-        return *this;
-    }
-    HK_FORCE_INLINE void setAndDontIncrementRefCount(T* e)
-    {
-        if (m_pntr && m_pntr != e)
-            m_pntr->removeReference();
-        m_pntr = e;
-    }
-    T* val() const { return m_pntr; }
-    T* operator->() const { return m_pntr; }
-    operator T*() const { return m_pntr; }
-    T* m_pntr;
-};
 
 class hkbVariableBindingSet : public hkReferencedObject {
 };
@@ -525,14 +369,6 @@ public:
     // src: PC_PDB_2019 (bound name)
     hkbBoneIndexArray(const hkbBoneIndexArray& other);
     uint8_t m_boneIndices[0x10];
-};
-// Havok's four-float vector.  src: modding community (Buffout 4 PDB)
-class hkVector4f {
-public:
-    HK_FORCE_INLINE hkVector4f() {}
-    HK_FORCE_INLINE hkVector4f(const hkVector4f& v) { m_quad = v.m_quad; }
-    HK_FORCE_INLINE void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
-    __m128 m_quad;
 };
 // Havok's dynamic array.  src: modding community (Buffout 4 PDB)
 template <class T, class Allocator = hkContainerHeapAllocator>
@@ -592,14 +428,6 @@ public:
     void* m_syncInfo;                           // +78
     uint64_t pad80;
 };
-// Havok's one-byte boolean.  src: modding community (Buffout 4 PDB)
-class hkBool {
-public:
-    HK_FORCE_INLINE hkBool() {}
-    HK_FORCE_INLINE hkBool(bool b) { m_bool = static_cast<char>(b); }
-    HK_FORCE_INLINE operator bool() const { return m_bool != 0; }
-    char m_bool;
-};
 // One layer of a layer generator.  src: PC_PDB_2019 (class name)
 class hkbLayer : public hkbBindable {
     friend class hkbLayerGenerator;
@@ -610,12 +438,6 @@ public:
     uint8_t pad30[0x30];
 };
 
-// Havok's bit flags stored in a smaller integer.  src: modding community (Havok headers)
-template <typename BITS, typename STORAGE>
-class hkFlags {
-public:
-    STORAGE m_storage;
-};
 
 // Plays layers of generators on top of each other.  src: PC_PDB_2019 (class name, field names and types of 0x141eea030)
 class hkbLayerGenerator : public hkbGenerator {
@@ -654,14 +476,6 @@ hkbLayerGenerator::hkbLayerGenerator(const hkbLayerGenerator& layerGenerator) :
 namespace ns_hkbLayerGenerator_dtor {
 // src: PC_PDB_2019 0x141eea1b0
 
-class hkMemoryAllocator {
-public:
-    virtual void f00();
-    virtual void f08();
-    virtual void f10();
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 extern "C" char hkContainerHeapAllocator_s_alloc[];
 
@@ -765,16 +579,13 @@ namespace ns_hkbLayerGenerator_setGenerator {
 // unit:   -Zi -W4 -WX- -Ox -Ob1 -Oi -Ot -GF -Gm- -MD -GS- -fp:fast -Zc:wchar_t -Zc:forScope -GR -YuBehavior/Behavior/hkbBehavior.h -Gd -TP
 // source: Havok/Behavior/Behavior/Generator/Blender/Layer/hkbLayerGenerator.cpp (submit form: comments, line map and layout checks left out; full header: hklayout.h)
 class hkClass;
-class hkPseudoRandomGenerator;
 class hkbBehaviorGraph;
 class hkbBehaviorGraphData;
 class hkbBindable;
 class hkbBindableCollector;
 class hkbBoneWeightArray;
-class hkbContext;
 class hkbGenerateNodesJob;
 class hkbGenerator;
-class hkbGeneratorPartitionInfo;
 class hkbGeneratorSyncInfo;
 class hkbLayer;
 class hkbLayerGenerator;
@@ -786,17 +597,8 @@ class hkbStateListener;
 class hkbStateMachine;
 class hkbSymbolIdMap;
 struct hkbSyncVariableSetup;
-class hkbVariableBindingSet;
 class hkbVariableValueSet;
 enum hkbNodeType {};
-class hkbGeneratorPartitionInfo
-{
-public:
-	unsigned int m_boneMask[8];
-	unsigned int m_partitionMask[1];
-	short m_numBones;
-	short m_numMaxPartitions;
-};
 class hkbBindable : public hkReferencedObject
 {
 public:
@@ -877,11 +679,6 @@ void hkbLayerGenerator::setGenerator(int index, hkbGenerator* generator)
 
 // @f4 0x141eebe80
 namespace ns_hkbLayerGenerator_ctor_hkFinishLoadedObjectFlag {
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_finishing;
-};
 
 template <class T>
 struct hkArray

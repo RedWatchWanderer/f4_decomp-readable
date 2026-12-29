@@ -31,6 +31,10 @@
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableCounts.h"
 #include "shared/TableEntry.h"
+#include "shared/ScatterEntry.h"
+#include "shared/FixedString.h"
+#include "BSTArray_inst.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x14016c090
 namespace ns_BGSAnimAudioStateManager_lambda_3917b636_operator_call {
@@ -155,12 +159,7 @@ namespace ns_BGSAnimSoundStateManager_StartSavedSound {
 struct Actor;
 struct SceneObject;
 struct ActorActionContext;
-struct Form;
 
-struct FixedString
-{
-    const char* text;
-};
 
 struct ActorDispatch
 {
@@ -1287,19 +1286,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->pData); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->pData) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A handle to a playing sound.  src: modding community (Buffout 4 PDB, name)
 class BSSoundHandle {
@@ -1506,7 +1492,6 @@ template <uint32_t A, uint32_t B> class BSUntypedPointerHandle { public: uint32_
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {
 };
-class TESObjectREFR;
 
 struct BSTSmartPointerIntrusiveRefCount {
 };
@@ -2056,9 +2041,6 @@ TargetObject* BSTScatterTableDefaultKVStorage_ctor_AnimSoundEntry(TargetObject* 
 namespace ns_BSTScatterTableEntry_ctor_AnimSoundEntry {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-struct BSFixedString {
-    void* data;
-};
 
 struct RefCounted {
     volatile long refCount;
@@ -3662,12 +3644,6 @@ void BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_AnimSound
 
 // @f4 0x140170ca0
 namespace ns_BSTScatterTableKernel_SetAt_BGSAnimAudioStateManager_3 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <string.h>
+#include "shared/BGSLoadFormData.h"
+#include "ENUM_FORM_ID.h"
 
 // @f4 0x140cdb990
 namespace ns_BGSSaveLoadGame_ctor {
@@ -126,7 +128,6 @@ struct TESFileCollection {
     SaveArray smallFiles;   // +18
 };
 
-class BGSLoadFormData;
 // A save game being written or read.  src: PC_PDB_2019 (class name and layout)
 class BGSSaveLoadGame {
 public:
@@ -265,7 +266,6 @@ public:
     uint8_t cFormType;
 };
 
-enum ENUM_FORM_ID {};
 
 class BGSSaveGameBuffer {
 public:

@@ -230,9 +230,6 @@ bool BGSScriptObjectBindings_lambda_6b0764d4_operator_call(Holder* holder, void*
 
 // @f4 0x1413d6c30
 namespace ns_BGSScriptObjectBindings_lambda_9581e4b0_operator_call {
-struct BSFixedString {
-    const char* data;
-};
 
 struct Object {
     void* first;
@@ -1277,10 +1274,6 @@ struct BSScript_ICachedErrorMessage {
     const char* stringData;
 };
 
-// src: PDB 1.10.155
-struct BSFixedString {
-    unsigned __int64 data;
-};
 
 // src: PDB 1.10.155
 struct BSTSmartPointer_BSScript_Object {
@@ -2056,7 +2049,6 @@ void GameScript_mem_ScriptObject_UnregisterForTutorialEvent(void* owner, uint32_
 
 // @f4 0x1413db070
 namespace ns_GameScript_BindScriptObjectToScript {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
@@ -2752,9 +2744,6 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_69(ScriptMachine* machine, 
 
 // @f4 0x1413de470
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_87513c01 {
-struct StringHandle {
-    void* field_0;
-};
 struct MessageObject {
     void* vtable;
     char* text;
@@ -7148,9 +7137,6 @@ template bool NativeFunction0<BSScript::Object, bool>::MarshallAndDispatch(
 
 // @f4 0x1413e3870
 namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BSTSmartPointer {
-struct BSFixedString {
-    uint64_t field_00;
-};
 
 struct NativeFunctionOwner {
     uint64_t field_00;
@@ -7208,9 +7194,6 @@ uint64_t BSScript_NativeFunction1_MarshallAndDispatch_BSTSmartPointer(NativeFunc
 
 // @f4 0x1413e3940
 namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_Object_BSFixedString {
-struct BSFixedString {
-    uint64_t field_00;
-};
 
 struct NativeFunctionOwner {
     uint64_t field_00;
@@ -7487,9 +7470,6 @@ template bool NativeFunction1<BSScript::Object, void, TESForm*>::MarshallAndDisp
 
 // @f4 0x1413e3c00
 namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_Object_bool_BSFixedString {
-struct BSFixedString {
-    uint64_t field_00;
-};
 
 struct NativeFunctionOwner {
     uint64_t field_00;
@@ -7985,10 +7965,6 @@ struct Wrapper
     void* unk00;
 };
 
-struct BSFixedString
-{
-    void* unk00;
-};
 
 extern "C" {
 extern BSFixedString BSFixedString_QEmptyString_empty;
@@ -8199,10 +8175,6 @@ struct ProviderState
     uint32_t unk38;
 };
 
-struct BSFixedString
-{
-    void* unk00;
-};
 
 extern "C" uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern "C" BSFixedString BSFixedString_QEmptyString_empty;
@@ -8325,10 +8297,6 @@ bool BSScript::NativeFunction2<BSScript::Object, void, TESObjectREFR*, TESObject
 
 // @f4 0x1413e4690
 namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_Object_bool_BSFixedString_ArrayWrapper {
-struct BSFixedString {
-    const char* text;
-    uint32_t flags;
-};
 
 struct Builder {
     uint64_t unk00;
@@ -8513,7 +8481,6 @@ void BSScript_NativeFunction2_MarshallAndDispatch_Object_bool(Owner* owner, void
 
 // @f4 0x1413e4a80
 namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_Object_bool_TESObjectREFR_BSFixedString {
-struct BSFixedString { const char* data; };
 
 struct Variable {
     uint64_t type;
@@ -8754,7 +8721,6 @@ bool BSScript::NativeFunction4<BSScript::Object, void, BSScript::Object*, BSScri
 
 // @f4 0x1413e4df0
 namespace ns_BSScript_NativeFunction4_MarshallAndDispatch_Object_BSFixedString {
-struct BSFixedString { const char* data; };
 
 struct Variable {
     uint64_t type;

@@ -10,6 +10,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include <windows.h>
+#include "shared/BSShader.h"
 
 // @f4 0x142861d60
 namespace ns_BSDFPrePassShader_KillSDM {
@@ -711,11 +712,6 @@ public:
     unsigned char ucPassType;
 };
 
-class BSShader {
-public:
-    virtual ~BSShader();
-    unsigned char shaderData[0x110];
-};
 
 class BSDFPrePassShader : public BSShader {
 public:

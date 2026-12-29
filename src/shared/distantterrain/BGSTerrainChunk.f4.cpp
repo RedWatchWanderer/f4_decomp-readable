@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include "NiObject.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1407b8e10
 namespace ns_BGSBtrDB_Request {
@@ -15,10 +16,6 @@ class BGSTerrainNode;
 class BGSTerrainChunk;
 class NiTexture;
 
-template <class T> class NiPointer {
-public:
-    T* m_pObject;
-};
 
 namespace BSTextureDB {
     struct DBTraits {};
@@ -290,26 +287,6 @@ void atexit_BGSTerrainChunk_BGSTerrainChunk_chunkname();
 void atexit_BGSTerrainChunk_BGSTerrainChunk_landname();
 void atexit_BGSTerrainChunk_BGSTerrainChunk_watername();
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer& operator=(T* pObject)
-    {
-        if (m_pObject != pObject) {
-            T* pOld = m_pObject;
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiNode;
 class BSGeometry;
@@ -467,32 +444,6 @@ class NiTexture : public NiObject
 {
 };
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the conversion, Acquire, Release and their parameters)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(Acquire(arPtr.m_pObject)) {}
-    ~NiPointer() { Release(m_pObject); }
-
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (member, Get); the member is volatile as the PDB declares it
 template <class T>
@@ -611,32 +562,6 @@ class NiTexture : public NiObject
 {
 };
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the conversion, Acquire, Release and their parameters)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(Acquire(arPtr.m_pObject)) {}
-    ~NiPointer() { Release(m_pObject); }
-
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (member, Get); the member is volatile as the PDB declares it
 template <class T>
@@ -752,10 +677,6 @@ namespace ns_BGSBtrDB_DBTraits_ArgsType_dtor {
 class NiTexture;
 class BGSTerrainNode;
 
-template <class T> class NiPointer {
-public:
-    T* m_pObject;
-};
 
 namespace BSTextureDB {
     struct DBTraits {};
@@ -1183,11 +1104,6 @@ public:
     void* data;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 struct BSTSmartPointerIntrusiveRefCount {
     template <class T>

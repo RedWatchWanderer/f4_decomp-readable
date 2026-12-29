@@ -6,6 +6,9 @@
 #include <new>
 #include "shared/BSTSmallArrayHeapAllocatorCore.h"
 #include "shared/CombatBehaviorAction.h"
+#include "NiPointer.h"
+#include "shared/BGSLoadFormData.h"
+#include "shared/CombatBehaviorStack.h"
 
 // @f4 0x1410c5810
 namespace ns_CombatBehaviorResource_ctor {
@@ -39,12 +42,6 @@ public:
     unsigned int m_uiRefCount;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 0x1410c5810
 // Game/AI/Combat/CombatBehaviorResource.cpp
@@ -99,7 +96,6 @@ namespace ns_CombatBehaviorAcquireResource_LoadGame {
 
 class BGSLoadGameBuffer;
 class BGSLoadFormBuffer;
-class BGSLoadFormData;
 class CombatBehaviorResource;
 class CombatBehaviorThread;
 class CombatBehaviorController;
@@ -120,17 +116,10 @@ public:
     void LoadDataEndian(void* data, unsigned int size, unsigned int count);
 };
 
-class BGSLoadFormData {
-};
 
 class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData {
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* ptr;
-};
 
 template <class T>
 struct CombatFlagsT {
@@ -226,46 +215,7 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 };
 
 
-// A counted reference.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
 
-    NiPointer& operator=(T* object)
-    {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            m_pObject = object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
-
-// The stack of behavior objects of one behavior thread.  src: PC_PDB_2019 CombatBehaviorStack
-class CombatBehaviorStack {
-public:
-    // A position on the stack.  src: PC_PDB_2019 CombatBehaviorStack::ObjectPtr
-    class ObjectPtr {
-    public:
-        const CombatBehaviorStack* pStack;
-        uint32_t uiPosition;
-    };
-
-    void CheckBuffer(uint32_t auiSize);
-
-    unsigned char* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiSize;
-};
 
 class CombatBehaviorTreeNode;
 

@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "shared/RefCounted.h"
+#include "shared/InputEvent.h"
 
 // @f4 0x14082e640
 namespace ns_TESCamera_ctor {
@@ -132,10 +134,6 @@ extern "C" void TESCamera_SetCameraRoot(RefObject* rcx, RefObject* rdx)
 
 // @f4 0x14082e7c0
 namespace ns_TESCamera_GetCameraRoot {
-struct RefCounted {
-    void* vtable;
-    volatile long refCount;
-};
 
 extern "C" bool TESCamera_GetCameraRoot(RefCounted* self, RefCounted** out)
 {
@@ -191,7 +189,6 @@ struct BSIntrusiveRefCounted
     uint32_t refCount;
 };
 
-struct InputEvent;
 struct ButtonEvent;
 struct CharacterEvent;
 struct MouseMoveEvent;

@@ -1,9 +1,9 @@
 #include "Setting.h"
 #include <stdlib.h>
+#include "SCRIPT_PARAMETER.h"
+#include "TESObjectREFR.h"
+#include "ScriptLocals.h"
 
-struct SCRIPT_PARAMETER;
-class TESObjectREFR;
-class ScriptLocals;
 class Script {
 public:
   static bool ParseParameters(const SCRIPT_PARAMETER *, const char *,

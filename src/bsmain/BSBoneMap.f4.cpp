@@ -3,12 +3,12 @@
 #include "NiExtraData.h"
 #include "shared/BSTScatterTableBase.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "NiAVObject.h"
 
 // @f4 0x141cdd7d0
 namespace ns_BSBoneMap_dtor {
 // src: PC_PDB_2019 0x141cdd7d0
 
-class NiAVObject;
 
 class BSFixedString
 {

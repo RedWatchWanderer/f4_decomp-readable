@@ -1,9 +1,9 @@
 #include "f4_common.h"
+#include "ENUM_FORM_ID.h"
 
 class BGSSaveFormBuffer;
 class BGSSaveLoadFormInfo;
 class BGSUnloadedFormBuffer;
-enum ENUM_FORM_ID {};
 class BGSSaveLoadFormInfo {
 public:
     ::ENUM_FORM_ID GetFormType();

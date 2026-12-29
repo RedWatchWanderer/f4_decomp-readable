@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "shared/hkStringMapOperations.h"
+#include "havok_base.h"
 
 // @f4 0x141934950
 namespace ns_hkRelocationInfo_dtor {
@@ -11,13 +12,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern "C" unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct hkMemoryAllocator {
-    virtual void dtor_0() {}
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 struct hkMemoryRouter {
     char f00[0x58];
@@ -26,8 +20,6 @@ struct hkMemoryRouter {
 
 extern "C" void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkStringMapOperations {};
-struct hkContainerHeapAllocator {};
 
 template <class Ops, class Alloc>
 class hkCachedHashMap {
@@ -41,21 +33,6 @@ public:
     void clear();
 };
 
-template <class T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    ~hkArray() {
-        m_size = 0;
-        if (m_capacityAndFlags >= 0) {
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * (int)sizeof(T));
-        }
-        m_data = 0;
-        m_capacityAndFlags = (int)0x80000000;
-    }
-};
 
 struct hkRelocElem16 { char d[16]; };
 struct hkRelocElem32 { char d[32]; };

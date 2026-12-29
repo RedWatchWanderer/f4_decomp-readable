@@ -10,6 +10,8 @@
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
+#include "BSScaleformExternalTexture.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1412bc0e0
 namespace ns_UISaveLoadManager_Shutdown {
@@ -54,13 +56,6 @@ namespace Scaleform
 
 class NiTexture;
 
-class BSScaleformExternalTexture
-{
-public:
-    bool SetTexture(NiTexture* texture);
-
-    uint64_t unk00[3];
-};
 
 namespace BSTextureDB
 {
@@ -1294,19 +1289,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->pData); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->pData) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A hash table: ids to strings.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
 // entries at +0x20; an empty entry has no next)

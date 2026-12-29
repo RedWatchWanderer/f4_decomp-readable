@@ -11,6 +11,7 @@
 #include "BSFixedString.h"
 #include "BSPathingLocation.h"
 #include "NiPoint3A.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x140dacfa0
 namespace ns_Actor_StartHover {
@@ -108,12 +109,6 @@ static_assert(sizeof(TESActionData) == 0x60, "TESActionData layout");
 
 class BGSDefaultObjectManager;
 
-// src: PC_PDB_2019 0x14006b2a0.
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 // src: Actor::StopHover, with the start-hover action index inferred from its slot.
 enum DEFAULT_OBJECT { kActionStartHover = 0x4f, kTotalDefaultObjects = 0x18a };

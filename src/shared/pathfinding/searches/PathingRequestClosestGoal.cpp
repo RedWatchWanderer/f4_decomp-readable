@@ -9,11 +9,12 @@
 #include "shared/Factory.h"
 #include "shared/FixedString.h"
 #include "shared/PolymorphicObject.h"
+#include "BSPathingLocation.h"
+#include "shared/BSPathingStreamRead.h"
+#include "shared/BSPathingRequest.h"
 
 // @f4 0x14078ef20
 namespace ns_PathingRequestClosestGoal_ctor {
-class BSPathingLocation;
-class BSPathingStreamRead;
 class BSPathingStreamWrite;
 class BSPathingDebugInterface;
 
@@ -437,7 +438,6 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Pat
 
 // @f4 0x14078fb30
 namespace ns_AutoRegisterFactory_ctor_PathingRequestClosestGoal {
-class BSPathingRequest;
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
 class PathingRequestClosestGoal;
@@ -1010,7 +1010,6 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 
 // @f4 0x1407903a0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_PathingRequestClosestGoal {
-class BSPathingRequest;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -1339,10 +1338,6 @@ namespace ns_BSTDerivedCreator_PathingRequestClosestGoal_BSPathingRequest_Destro
 
 #ifndef BSPathingRequest_DESTRUCTOR_DECLARED
 #define BSPathingRequest_DESTRUCTOR_DECLARED
-class BSPathingRequest {
-public:
-    virtual ~BSPathingRequest();
-};
 #endif
 
 void BSTDerivedCreator_PathingRequestClosestGoal_BSPathingRequest_Destroy(void*, BSPathingRequest* product)
@@ -1406,14 +1401,6 @@ void BSTArray_BSPathingSolution_BSScrapArrayAllocator_DestructItems(ElementOwner
 
 // @f4 0x1407908f0
 namespace ns_BSTArray_BSPathingSolution_BSScrapArrayAllocator_InitialReserve {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {

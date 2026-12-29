@@ -5,11 +5,6 @@
 
 // @f4 0x142af6070
 namespace ns_init_NVHBAO_fBias {
-// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
-struct SettingLifetime
-{
-    ~SettingLifetime();
-};
 
 void atexit_NVHBAO_fBias();
 extern Setting NVHBAO_fBias; // src: fBias:NVHBAO
@@ -45,11 +40,6 @@ void SettingInitializer::init_NVHBAO_fBias()
 
 // @f4 0x142af60f0
 namespace ns_init_NVHBAO_fBlurSharpness {
-// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
-struct SettingLifetime
-{
-    ~SettingLifetime();
-};
 
 void atexit_NVHBAO_fBlurSharpness();
 extern Setting NVHBAO_fBlurSharpness; // src: fBlurSharpness:NVHBAO
@@ -85,11 +75,6 @@ void SettingInitializer::init_NVHBAO_fBlurSharpness()
 
 // @f4 0x142af6170
 namespace ns_init_NVHBAO_fBlurSharpnessProfileBackgroundViewDepth {
-// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
-struct SettingLifetime
-{
-    ~SettingLifetime();
-};
 
 void atexit_NVHBAO_fBlurSharpnessProfileBackgroundViewDepth();
 extern Setting NVHBAO_fBlurSharpnessProfileBackgroundViewDepth; // src: fBlurSharpnessProfileBackgroundViewDepth:NVHBAO
@@ -125,11 +110,6 @@ void SettingInitializer::init_NVHBAO_fBlurSharpnessProfileBackgroundViewDepth()
 
 // @f4 0x142af61f0
 namespace ns_init_NVHBAO_fBlurSharpnessProfileForegroundSharpnessScale {
-// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
-struct SettingLifetime
-{
-    ~SettingLifetime();
-};
 
 void atexit_NVHBAO_fBlurSharpnessProfileForegroundSharpnessScale();
 extern Setting NVHBAO_fBlurSharpnessProfileForegroundSharpnessScale; // src: fBlurSharpnessProfileForegroundSharpnessScale:NVHBAO
@@ -165,11 +145,6 @@ void SettingInitializer::init_NVHBAO_fBlurSharpnessProfileForegroundSharpnessSca
 
 // @f4 0x142af6270
 namespace ns_init_NVHBAO_fBlurSharpnessProfileForegroundViewDepth {
-// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
-struct SettingLifetime
-{
-    ~SettingLifetime();
-};
 
 void atexit_NVHBAO_fBlurSharpnessProfileForegroundViewDepth();
 extern Setting NVHBAO_fBlurSharpnessProfileForegroundViewDepth; // src: fBlurSharpnessProfileForegroundViewDepth:NVHBAO
@@ -205,11 +180,6 @@ void SettingInitializer::init_NVHBAO_fBlurSharpnessProfileForegroundViewDepth()
 
 // @f4 0x142af62f0
 namespace ns_init_NVHBAO_fCoarseAO {
-// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
-struct SettingLifetime
-{
-    ~SettingLifetime();
-};
 
 void atexit_NVHBAO_fCoarseAO();
 extern Setting NVHBAO_fCoarseAO; // src: fCoarseAO:NVHBAO
@@ -245,11 +215,6 @@ void SettingInitializer::init_NVHBAO_fCoarseAO()
 
 // @f4 0x142af6370
 namespace ns_init_NVHBAO_fDepthThresholdMaxViewDepth {
-// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
-struct SettingLifetime
-{
-    ~SettingLifetime();
-};
 
 void atexit_NVHBAO_fDepthThresholdMaxViewDepth();
 extern Setting NVHBAO_fDepthThresholdMaxViewDepth; // src: fDepthThresholdMaxViewDepth:NVHBAO
@@ -285,11 +250,6 @@ void SettingInitializer::init_NVHBAO_fDepthThresholdMaxViewDepth()
 
 // @f4 0x142af63f0
 namespace ns_init_NVHBAO_fDepthThresholdSharpness {
-// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
-struct SettingLifetime
-{
-    ~SettingLifetime();
-};
 
 void atexit_NVHBAO_fDepthThresholdSharpness();
 extern Setting NVHBAO_fDepthThresholdSharpness; // src: fDepthThresholdSharpness:NVHBAO
@@ -325,11 +285,6 @@ void SettingInitializer::init_NVHBAO_fDepthThresholdSharpness()
 
 // @f4 0x142af6470
 namespace ns_init_NVHBAO_fDetailAO {
-// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
-struct SettingLifetime
-{
-    ~SettingLifetime();
-};
 
 extern Setting NVHBAO_fDetailAO;
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;
@@ -370,11 +325,6 @@ void init_NVHBAO_fDetailAO()
 
 // @f4 0x142af64f0
 namespace ns_init_NVHBAO_fPowerExponent {
-// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
-struct SettingLifetime
-{
-    ~SettingLifetime();
-};
 
 extern Setting NVHBAO_fPowerExponent;
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;
@@ -415,11 +365,6 @@ void init_NVHBAO_fPowerExponent()
 
 // @f4 0x142af6570
 namespace ns_init_NVHBAO_fRadius {
-// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
-struct SettingLifetime
-{
-    ~SettingLifetime();
-};
 
 extern Setting NVHBAO_fRadius;
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;

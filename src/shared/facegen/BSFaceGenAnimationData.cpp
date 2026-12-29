@@ -18,6 +18,8 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
+#include "BSFixedString.h"
+#include "SEX.h"
 
 // @f4 0x140667cf0
 namespace ns_BSFaceGenAnimationData_lambda_3917b636_operator_call {
@@ -252,11 +254,6 @@ private:
 
 extern "C" bool BSSoundHandle_IsValid(const BSSoundHandle*);
 
-class BSFixedString
-{
-private:
-    const char* data;
-};
 
 namespace FaceEmotionalIdles
 {
@@ -757,7 +754,6 @@ BSFaceGenAnimationUtils_UpdateChannelsFromLipFile_ctor_SEX_Result* BSFaceGenAnim
 
 // @f4 0x140669050
 namespace ns_BSFaceGenAnimationUtils_UpdateChannelsFromLip {
-enum SEX { Male, Female };
 class BSSoundHandle {
 public:
   unsigned iSoundID;
@@ -796,7 +792,6 @@ struct LipResourceHandle {
     return state == 0x30000000 || state == 0x40000000;
   }
 };
-class BSFixedString;
 namespace FaceEmotionalIdles {
 struct InstanceData { unsigned uiInstanceHandle; };
 extern const BSFixedString &GetCurrentExpression(const InstanceData &);
@@ -1225,15 +1220,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSFaceGenAnimationData()
 
 // @f4 0x142a51b20
 namespace ns_init_bAllowBlinksDuringSpeech {
-class Setting;
 
-// src: RTTI (GameSettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class GameSettingCollection
-{
-public:
-    virtual ~GameSettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;   // the GameSettingCollection singleton
@@ -1313,15 +1300,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BSFaceGenAnimationData()
 
 // @f4 0x142a530a0
 namespace ns_init_sNeutralEmotionalState {
-class Setting;
 
-// src: RTTI (GameSettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class GameSettingCollection
-{
-public:
-    virtual ~GameSettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;   // the GameSettingCollection singleton
@@ -1345,15 +1324,7 @@ void InitGameSetting_sDefaultEmotionalState()
 
 // @f4 0x142a53100
 namespace ns_init_uFGBlinkLeftEyeMorphIndex {
-class Setting;
 
-// src: RTTI (GameSettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class GameSettingCollection
-{
-public:
-    virtual ~GameSettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;   // the GameSettingCollection singleton
@@ -1377,15 +1348,7 @@ void InitGameSetting_uFGBlinkLeftEyeMorphIndex()
 
 // @f4 0x142a53160
 namespace ns_init_uFGBlinkRightEyeMorphIndex {
-class Setting;
 
-// src: RTTI (GameSettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class GameSettingCollection
-{
-public:
-    virtual ~GameSettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;   // the GameSettingCollection singleton

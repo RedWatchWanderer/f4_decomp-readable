@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include <xmmintrin.h>
 #include <utility>
+#include "shared/IMovementControllerRegisterInterface.h"
 
 // @f4 0x1424ec720
 namespace ns_MovementControllerAI_UpdateLargeDelta {
@@ -86,7 +87,6 @@ struct MovementUpdateDataLargeDelta {
 };
 
 struct MovementUpdateDataSmallDelta;
-struct IMovementControllerRegisterInterface;
 class MovementArbiter {
 public:
     virtual ~MovementArbiter();

@@ -4,19 +4,16 @@
 #include "hkPlanarPrelude.h"
 #include <type_traits>
 #include <stdint.h>
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141788f30
 namespace ns_hknpTriggerCollisionDetector_collide {
 class hknpShape;
 class hknpWorld;
-class hknpModifierManager;
 class hknpShapeTagCodec;
 class hknpTriangleShape;
 class hkThreadLocalBlockStreamAllocator;
 class hkBlockStreamCommandWriter;
-class hknpModifierSharedData;
-struct hknpBodyQuality;
-struct hknpMaterial;
 struct hknpMotionProperties;
 struct hknpDeactivationThreadData;
 struct hknpSolverStepInfo;
@@ -56,31 +53,9 @@ public:
     hkPadSpu<hkBlockStreamCommandWriter*> m_commandWriter;
 };
 
-struct hknpBodyId
-{
-    hkUint32 m_value;
-};
 
-// src: reasoned from the body ID read and the body transform and bounds layout
-struct hknpBody
-{
-    hkTransformf m_transform;
-    const hknpShape* m_shape;
-    hkAabb16 m_aabb;
-    hkUint32 m_flags;
-    hkUint32 m_collisionFilterInfo;
-    hknpBodyId m_id;
-};
 
-// src: reasoned from the collision body's reference to the simulation body
-struct hknpCdBodyBase
-{
-    const hknpBody* m_body;
-};
 
-struct hknpCdBody : hknpCdBodyBase
-{
-};
 
 // src: PC_PDB_2019 0x141788f30
 struct hknpCollisionCache
@@ -205,10 +180,6 @@ namespace ns_hknpTriggerCollisionDetector_destructCollisionCache {
 struct hknpBodyIdBaseDiscriminant;
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant> hknpBodyIdBase;
 
-struct hknpBodyId : public hknpBodyIdBase
-{
-    hknpBodyId() {}
-};
 
 typedef hkUint32 hknpShapeKey;
 
@@ -272,19 +243,9 @@ public:
     LocalHkBlockStreamCommandWriter* m_commandWriter;   // 3a0
 };
 
-class hknpModifierSharedData;
 class hknpCollisionCacheStream;
 
-struct hknpBody
-{
-    uint8_t unk00[0x60];
-    hknpBodyId m_id;   // 60
-};
 
-struct hknpCdBodyBase
-{
-    const hknpBody* m_body;   // 00
-};
 
 struct hknpCollisionCache
 {
@@ -292,13 +253,6 @@ struct hknpCollisionCache
     hkUint8 m_triggerStatus;   // 0a
 };
 
-struct hknpCollisionCacheDestructReason
-{
-    enum Enum
-    {
-        UNKNOWN = 0
-    };
-};
 
 // src: RTTI
 class hknpTriggerCollisionDetector
@@ -362,10 +316,6 @@ struct hknpEvent : hkCommand
 {
 };
 
-struct hknpBodyId
-{
-    uint32_t m_value;
-};
 
 struct hknpBinaryBodyEvent : hknpEvent
 {

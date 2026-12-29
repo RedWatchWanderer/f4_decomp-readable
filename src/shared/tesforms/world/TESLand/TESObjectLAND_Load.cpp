@@ -6,6 +6,9 @@
 #include "TESForm.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "hknpCollisionTypes.h"
+#include "hkPlanarPrelude.h"
+#include "shared/TESChildCell.h"
 
 enum LandChunk {
   CHUNK_ATXT = 0x54585441,
@@ -67,8 +70,6 @@ extern void TESLandTexture_QueueTexture(TESLandTexture *self, IO_TASK_PRIORITY a
                           QueuedFile *apParent);
 extern TESLandTexture *pDefText;
 
-class hknpShape;
-template <class T> class hkRefPtr;
 typedef BSTArray<hkRefPtr<const hknpShape>, BSTArrayHeapAllocator> HfCollisionArray;
 extern void CellHfCollision_LoadChunkData(TESFile &arFile, HfCollisionArray &arLoadHfDataA);
 
@@ -82,10 +83,6 @@ struct HeightExtents {
   float fMin, fMax;
 };
 class TESObjectCELL;
-class TESChildCell {
-public:
-  void *cellVTable;
-};
 
 struct OBJ_LAND {
   unsigned iFlags;

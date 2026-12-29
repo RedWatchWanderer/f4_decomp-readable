@@ -1,11 +1,11 @@
 // Functions of shared/regions/TESRegionDataSound in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <math.h>
+#include "TESForm.h"
 
 // @f4 0x14028fc50
 namespace ns_TESRegionDataSound_BlendInto {
 class BGSMusicType;
-class TESForm;
 enum REGION_DATA_ID { kSound = 7 };
 
 class TESRegionData

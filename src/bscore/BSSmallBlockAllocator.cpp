@@ -992,10 +992,6 @@ struct BSCriticalSection {
     CRITICAL_SECTION cs;
 };
 
-class IMemoryStore {
-public:
-    virtual ~IMemoryStore() throw();
-};
 
 class BSSmallBlockAllocator;
 

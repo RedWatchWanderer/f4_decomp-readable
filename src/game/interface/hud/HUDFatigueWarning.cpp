@@ -16,6 +16,7 @@
 #include "shared/OptionalEventValue.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/RegisteredObject.h"
+#include "BSTEventSource.h"
 
 // @f4 0x140a34b80
 namespace ns_HUDFatigueWarning_UpdateDisplayObject {
@@ -880,7 +881,6 @@ void BSTGlobalEvent_EventSource_DisplayFatigueWarningEvent_dtor(RegisteredObject
 // @f4 0x140a35ca0
 namespace ns_BSTEventSink_DisplayFatigueWarningEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -918,7 +918,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>

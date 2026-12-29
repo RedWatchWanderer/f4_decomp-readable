@@ -11,6 +11,13 @@
 #include <stdlib.h>
 #include "shared/CombatPathingGoalPolicyStandard.h"
 #include "shared/IPathBuilderFactoryBase.h"
+#include "BSHandleRefObject.h"
+#include "BSFixedString.h"
+#include "NiPointer.h"
+#include "shared/BSPathingStreamRead.h"
+#include "shared/CombatPathingSearchPolicyStandard.h"
+#include "shared/IBSTCreator.h"
+#include "shared/BGSSaveGameBuffer.h"
 
 // @f4 0x1411ed7e0
 namespace ns_CombatPathingRequest_UpdateRequest {
@@ -28,20 +35,6 @@ public:
     BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&refCountAndHandle, -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCountAndHandle;
-};
 
 class TESForm {
 protected:
@@ -161,7 +154,6 @@ public:
     virtual bool IsPathing() const;
 };
 
-struct BSFixedString;
 extern "C" const BSFixedString IMovementQueryPathingState_TypeString;
 
 class MovementControllerNPC {
@@ -379,27 +371,6 @@ public:
 
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class BSPathingRequest
 {
@@ -573,11 +544,6 @@ namespace ns_CombatPathingRequestMultiGoal_LoadGame {
 // Shared declarations of the combat pathing unit.  src: PC_PDB_2019 0x1411eef20 (callee signatures)
 class BGSLoadGameBuffer;
 
-class BSPathingStreamRead
-{
-public:
-    virtual ~BSPathingStreamRead();
-};
 
 class PathingStreamLoadGame : public BSPathingStreamRead
 {
@@ -736,8 +702,6 @@ public:
 // src: RTTI
 class CombatPathingGoalPolicyMultiGoal {};
 // src: RTTI
-class CombatPathingSearchPolicyStandard {};
-// src: RTTI
 template<class B, class G, class S> class CombatPathBuilderT : public B {
 public:
     CombatPathBuilderT(const NiPointer<NiRefObject>& actor, void* data) : B(actor, data) {}
@@ -775,8 +739,6 @@ public:
     char pad[0x1c8];
 };
 // src: RTTI
-class CombatPathingSearchPolicyStandard {};
-// src: RTTI
 template<class B, class G, class S> class CombatPathBuilderT : public B {
 public:
     CombatPathBuilderT(const NiPointer<NiRefObject>& actor, void* data) : B(actor, data) {}
@@ -813,8 +775,6 @@ public:
     static void operator delete(void* p);
     char pad[0x1c8];
 };
-// src: RTTI
-class CombatPathingSearchPolicyStandard {};
 // src: RTTI
 template<class B, class G, class S> class CombatPathBuilderT : public B {
 public:
@@ -1410,7 +1370,6 @@ public:
     BSFixedString Name;
     __forceinline CombatPathingDebugData(const BSFixedString& name) : Name(name) {}
 };
-template<class T> struct IBSTCreator { virtual ~IBSTCreator(); virtual T* Create() const = 0; };
 template<class Derived, class Base> struct BSTDerivedCreator : IBSTCreator<Base> {
     virtual Base* Create() const;
 };
@@ -1423,7 +1382,6 @@ template<> CombatObjectBase* BSTDerivedCreator<CombatPathingDebugData, CombatObj
 
 // @f4 0x1411f4a70
 namespace ns_BSTDerivedCreator_CombatPathingSearchArea_CombatObjectBase_Create {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -1445,7 +1403,6 @@ public:
 };
 
 class CombatObjectSaveLoadManager;
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 template<class T, class Manager, class Save, class Load>
 class CombatObjectT : public CombatObjectBase {};
@@ -1481,12 +1438,6 @@ public:
     virtual ~CombatPathingSearchArea();
 };
 
-template<class Base>
-class IBSTCreator {
-public:
-    virtual ~IBSTCreator();
-    virtual Base* Create() const = 0;
-};
 
 template<class Derived, class Base>
 class BSTDerivedCreator : public IBSTCreator<Base> {

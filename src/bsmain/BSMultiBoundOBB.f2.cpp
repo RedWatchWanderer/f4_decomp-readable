@@ -288,15 +288,6 @@ bool CompletelyWithinFrustum(BSMultiBoundOBB* box, const NiFrustumPlanes& frustu
 
 // @f4 0x141cad880
 namespace ns_BSMultiBoundOBB_GetPointWithin {
-class NiPoint3
-{
-public:
-    float x, y, z;
-
-    NiPoint3(float fX, float fY, float fZ) { x = fX; y = fY; z = fZ; }
-    NiPoint3& operator=(const NiPoint3& pt) { x = pt.x; y = pt.y; z = pt.z; return *this; }
-    float operator*(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
-};
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {

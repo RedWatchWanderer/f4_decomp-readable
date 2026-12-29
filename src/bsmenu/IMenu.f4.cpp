@@ -1,6 +1,8 @@
 // Functions of bsmenu/IMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "shared/SWFToCodeFunctionHandler.h"
+#include "shared/BSInputEventUser.h"
 
 // @f4 0x14210ecf0
 namespace ns_IMenu_ctor {
@@ -163,13 +165,6 @@ private:
 }
 }
 
-class SWFToCodeFunctionHandler : public Scaleform::RefCountVImpl {};
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser();
-private:
-    bool bUnknown08;   // meaning unknown
-};
 namespace InterfaceStrings { const BSFixedString& QCursorMenu(); }
 class UI { public: bool GetMenuOpen(const BSFixedString&); };
 enum UI_MESSAGE_TYPE { kUpdate, kShow, kHide = 3 };

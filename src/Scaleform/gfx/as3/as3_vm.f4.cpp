@@ -14,6 +14,7 @@
 #include <memory>
 #include "MemoryManager.h"
 #include "shared/TableType.h"
+#include "shared/MemoryHeap.h"
 
 // @f4 0x142050400
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Class_1360 {
@@ -100164,23 +100165,6 @@ void Bitmap::SetBitmapData(BitmapData* data)
 
 // @f4 0x1420ce890
 namespace ns_Scaleform_GFx_Value_ObjectInterface_SetByteArraySize {
-class MemoryHeap
-{
-public:
-    virtual void Slot00() {}
-    virtual void Slot01() {}
-    virtual void Slot02() {}
-    virtual void Slot03() {}
-    virtual void Slot04() {}
-    virtual void Slot05() {}
-    virtual void Slot06() {}
-    virtual void Slot07() {}
-    virtual void Slot08() {}
-    virtual void Slot09() {}
-    virtual void Slot10() {}
-    virtual void Slot11() {}
-    virtual void Free(void* ptr) {}
-};
 
 extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
 

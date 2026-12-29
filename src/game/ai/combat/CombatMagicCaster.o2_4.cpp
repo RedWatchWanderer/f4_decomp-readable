@@ -10,6 +10,7 @@
 #include "shared/RefOwner.h"
 #include "shared/RefPtr.h"
 #include "shared/TableEntry.h"
+#include "shared/EffectItemData.h"
 
 // @f4 0x14107c750
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterArmor {
@@ -4056,11 +4057,6 @@ public:
     enum CATEGORY : int;
 };
 
-struct EffectItemData {
-    float magnitude;
-    int area;
-    int duration;
-};
 
 class EffectItem {
 public:
@@ -4373,11 +4369,6 @@ public:
     enum CATEGORY : int;
 };
 
-struct EffectItemData {
-    float magnitude;
-    int area;
-    int duration;
-};
 
 class EffectItem {
 public:
@@ -4695,11 +4686,6 @@ public:
     enum CATEGORY : int;
 };
 
-struct EffectItemData {
-    float magnitude;
-    int area;
-    int duration;
-};
 
 class EffectItem {
 public:
@@ -4997,11 +4983,6 @@ public:
     enum CATEGORY : int;
 };
 
-struct EffectItemData {
-    float magnitude;
-    int area;
-    int duration;
-};
 
 class EffectItem {
 public:

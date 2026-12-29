@@ -6,6 +6,12 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "shared/VMRefHandle.h"
+#include "TESObjectREFR.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/TESObjectWEAP.h"
+#include "Actor.h"
+#include "BSIntrusiveRefCounted.h"
+#include "TESForm.h"
 
 // @f4 0x1413a83f0
 namespace ns_GameScript_latentMem_Keyword_SendStoryEventAndWait {
@@ -21,7 +27,6 @@ public:
 
 class BGSKeyword;
 class BGSLocation;
-class TESObjectREFR;
 
 // src: PC_PDB_2019 (BGSScriptEvent)
 class BGSScriptEvent
@@ -42,11 +47,6 @@ extern unsigned int BGSScriptEvent_uiIndex;
 // src: PC_PDB_2019 (BGSStoryEventManager)
 class BGSStoryEventManager;
 
-template <class T> class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 class BGSStoryEventManager : public BSTSingletonImplicit<BGSStoryEventManager>
 {
@@ -402,12 +402,10 @@ class TESAmmo { public: enum { kTypeID = 0x2C }; };
 class TESNPC { public: enum { kTypeID = 0x2D }; };
 class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
 class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESObjectWEAP { public: enum { kTypeID = 0x2B }; };
 class TESLevItem { public: enum { kTypeID = 0x38 }; };
 class TESWeather { public: enum { kTypeID = 0x39 }; };
 class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
-class Actor { public: enum { kTypeID = 0x41 }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
 class TESEffectShader { public: enum { kTypeID = 0x57 }; };
@@ -689,12 +687,10 @@ class TESAmmo { public: enum { kTypeID = 0x2C }; };
 class TESNPC { public: enum { kTypeID = 0x2D }; };
 class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
 class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESObjectWEAP { public: enum { kTypeID = 0x2B }; };
 class TESLevItem { public: enum { kTypeID = 0x38 }; };
 class TESWeather { public: enum { kTypeID = 0x39 }; };
 class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
-class Actor { public: enum { kTypeID = 0x41 }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
 class TESEffectShader { public: enum { kTypeID = 0x57 }; };
@@ -916,15 +912,7 @@ template NativeFunction5<BGSKeyword, bool, BGSLocation*, TESObjectREFR*, TESObje
 namespace ns_BSScript_NativeFunction5_StubHandler_CallStub_BGSKeyword_bool_BGSLocation {
 // src: PC_PDB_2019 0x1413a8fc0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -940,7 +928,6 @@ public:
     T* p;
 };
 
-class Actor;
 class ActorValueInfo;
 class BGSComponent;
 class BGSEncounterZone;
@@ -954,7 +941,6 @@ class BGSSoundDescriptorForm;
 class IngredientItem;
 class SpellItem;
 class TESFaction;
-class TESForm;
 class TESGlobal;
 class TESNPC;
 class TESObjectMISC;

@@ -7,6 +7,9 @@
 #include <atomic>
 #include <stdint.h>
 #include <string.h>
+#include "shared/BSTPointDefaultOps.h"
+#include "shared/BSTPoint2Base.h"
+#include "shared/BSTPoint2.h"
 
 // @f4 0x1407fde70
 namespace ns_BGSLOSUtilities_SetBit {
@@ -72,38 +75,8 @@ namespace ns_BGSLOSUtilities_GetFullLOSData {
 
 class BSGeometryConstructor;
 
-// src: PDB 1.10.155 (the class template, from its instance BSTPointDefaultOps<int>: its methods are static only, so the class is empty)
-template <class TPointCoord>
-class BSTPointDefaultOps
-{
-};
 
-// src: PDB 1.10.155 (the class template, from its instance BSTPoint2Base<int> (the parameter names are ours), the constructors, the copy assignment, members at their offsets, the size, 0x8)
-template <class TPointCoord>
-class BSTPoint2Base
-{
-public:
-    BSTPoint2Base(const BSTPoint2Base<TPointCoord>&);
-    BSTPoint2Base(TPointCoord ax, TPointCoord ay);
-    BSTPoint2Base();
-    BSTPoint2Base<TPointCoord>& operator=(const BSTPoint2Base<TPointCoord>&);
 
-    TPointCoord x;
-    TPointCoord y;
-};
-
-// src: PDB 1.10.155 (the class template, from its instance BSTPoint2<int, BSTPointDefaultOps<int> > (the parameter names are ours), bases, the constructors, static members, the size, 0x8)
-template <class TPointCoord, class TPointCoordOps>
-class BSTPoint2 : public BSTPoint2Base<TPointCoord>, private TPointCoordOps
-{
-public:
-    BSTPoint2(TPointCoord ax, TPointCoord ay);
-    BSTPoint2();
-
-    static const BSTPoint2<TPointCoord, TPointCoordOps> ZERO;
-    static const BSTPoint2<TPointCoord, TPointCoordOps> UNIT_X;
-    static const BSTPoint2<TPointCoord, TPointCoordOps> UNIT_Y;
-};
 
 // src: PDB 1.10.155 (the class template, from its instance BSTPoint3Base<int> (the parameter names are ours), the constructors, the copy assignment, members at their offsets, the size, 0xc)
 template <class TPointCoord>

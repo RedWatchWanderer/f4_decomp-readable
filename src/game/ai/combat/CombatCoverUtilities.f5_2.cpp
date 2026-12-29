@@ -7,6 +7,8 @@
 #include "BSTArray_inst.h"
 #include "Setting.h"
 #include "shared/CombatRange.h"
+#include "shared/CombatCoverEdgeLocation.h"
+#include "shared/BSTSmallArrayHeapAllocatorCore.h"
 
 // @f4 0x14100e430
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -75,7 +77,6 @@ public:
   virtual ~CombatObject();
   unsigned int uiRefCount;
 };
-class CombatCoverEdgeLocation;
 class CombatCoverSearch : public CombatObject {
 public:
   CombatCoverSearchData SearchData;
@@ -283,7 +284,6 @@ public:
   virtual ~CombatObject();
   unsigned int uiRefCount;
 };
-class CombatCoverEdgeLocation;
 class CombatCoverSearch : public CombatObject {
 public:
   CombatCoverSearchData SearchData;
@@ -304,11 +304,6 @@ extern SettingT<GameSettingCollection> fCombatCoverMidPointMaxRangeBuffer;
 class CombatCoverMap;
 class BSNavmeshCoverEdge;
 template <class T, int N> class BSTSmallArray;
-class BSTSmallArrayHeapAllocatorCore;
-class CombatCoverEdgeLocation {
-public:
-  unsigned long long key;
-};
 class CombatCoverLocation;
 class CombatCoverSegment {
 public:

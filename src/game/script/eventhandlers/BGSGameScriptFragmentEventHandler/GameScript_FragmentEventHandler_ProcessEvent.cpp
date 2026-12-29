@@ -3,9 +3,11 @@
 #include <functional>
 #include <memory>
 #include <new>
+#include "TESObjectREFR.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
 extern void BSFixedString_ctor(BSFixedString *) throw();
 extern void BSFixedString_dtor(BSFixedString *) throw();
-class TESObjectREFR;
 namespace REFREventCallbacks {
 class IEventCallback;
 }
@@ -17,7 +19,6 @@ struct TerminalMenuItemRunEvent {
   unsigned uiTerminalFormID;
   unsigned short usMenuItemID;
 };
-template <class T> class BSTEventSource;
 enum BSEventNotifyControl { kContinue };
 class TESQuest;
 extern unsigned short TESQuestStage_usInvalidStageIndexC;
@@ -156,11 +157,6 @@ extern void GameVM_DispatchFragment(GameVM *, unsigned, const BSFixedString &,
                           const TESQuest *, unsigned short,
                           const TerminalMenuItemRunEvent::Callback &,
                           const SetterFunction &);
-template <class T> class BSTEventSink {
-public:
-  virtual ~BSTEventSink();
-  virtual BSEventNotifyControl ProcessEvent(const T &, BSTEventSource<T> *) = 0;
-};
 struct TESPerkEntryRunEvent;
 struct TESPackageEvent;
 struct TESSceneActionEvent;

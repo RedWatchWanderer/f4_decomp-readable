@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "BSTArray_inst.h"
 #include <new>
+#include "shared/BSPathingRequest.h"
 
 class ScrapHeap {
 public:
@@ -70,7 +71,6 @@ struct GenerateNodeForArcParameters {
   float fMinThresholdAngle, fMinThresholdRadius, fMaxThresholdAngle, fStepAngle;
 };
 
-class BSPathingRequest;
 class BSPathingNode;
 typedef BSScrapArray<BSPathingNode> NodeArray;
 struct ISmoothingRayValidator {

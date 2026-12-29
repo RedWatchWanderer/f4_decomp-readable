@@ -1,3 +1,7 @@
+#include "shared/AStarNode.h"
+#include "BSIntrusiveRefCounted.h"
+#include "shared/AStarSearchBase.h"
+#include "shared/BSFastNavmeshTriHandle.h"
 namespace BSCRC32 {void GenerateCRC(unsigned int&,unsigned int,unsigned int);}
 extern unsigned char BSTScatterTableKernel_deadbeef_CombatNavmeshSearchNode;
 template<class K,class V> struct BSTScatterTableDefaultKVStorage {K Key;V Value;};
@@ -79,9 +83,6 @@ struct BSTSmartPointerIntrusiveRefCount {};
 template<class T,class P> class BSTSmartPointer { public: T* pObject; T& operator*() const { return *pObject; } T* operator->() const { return pObject; } };
 class NiPoint3 { public: float x,y,z; NiPoint3() {} NiPoint3(const NiPoint3& p):x(p.x),y(p.y),z(p.z) {} };
 extern NiPoint3 NiPoint3_ZERO;
-template<class T,class E> class AStarNode;
-struct BSIntrusiveRefCounted { unsigned int refCount; };
-class AStarSearchBase : public BSIntrusiveRefCounted {};
 struct BSTObjectArenaHeapAlloc {};
 template<class T,class Alloc,unsigned int N> class BSTObjectArena : public Alloc {
 public: struct Page; Page* pHead; Page** ppTail; Page* pCurr; Page* pAvail; char* pCurrAddPos;char* pCurrHeadPos;unsigned int Size;
@@ -132,7 +133,6 @@ public:
  void Setup(CombatNavmeshSearch*);
 };
 class BSNavmesh;
-struct BSFastNavmeshTriHandle { BSNavmesh* pNavMesh;unsigned short usTriangle; };
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle { NiPoint3 Location; };
 class CombatPathingGoalPolicyLocation : public CombatPathingGoalPolicy { public: BSFastNavmeshTriLocation Goal; };
 class CombatPathingGoalPolicyStandard : public CombatPathingGoalPolicyLocation {};

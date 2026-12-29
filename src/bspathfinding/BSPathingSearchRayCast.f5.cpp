@@ -16,6 +16,10 @@
 #include "MemoryManager.h"
 #include <new>
 #include "shared/IPathFollowerAction.h"
+#include "shared/BSPathingActorAttributes.h"
+#include "shared/FindTriangleForLocationFilter.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/BSPrecisionTimer.h"
 
 // @f4 0x142555720
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -35,12 +39,6 @@ extern float fFloatMaxStepMultC, fFloatMaxDropMultC;
 enum RAYCAST_REQUEST_TYPE { FromGoal, ToGoal, Direct };
 enum RAYCASTPATH_RESULT { Pending, Success, Failure };
 
-struct BSPathingActorAttributes {
-    float fRadius, fHeight, fFloatHeight;
-    void* spLockData;
-    unsigned uiData;
-    unsigned char ucTraversalFlags;
-};
 class BSPathingRequest : public BSIntrusiveRefCounted {
 public:
     virtual ~BSPathingRequest();
@@ -114,9 +112,6 @@ struct BSNavmeshEdgeLocation : BSNavmeshEdgeHandle {
     NiPoint3 Location;
 };
 typedef BSTArray<BSNavmeshEdgeLocation,BSTArrayHeapAllocator> EdgeArray;
-struct FindTriangleForLocationFilter {
-    virtual bool Accept() const;
-};
 struct FindTriangleForLocationFilterCheckDeltaZ : FindTriangleForLocationFilter {
     float fMaxDistAbove, fMaxDistBelow;
 };
@@ -382,13 +377,9 @@ public:
     }
 };
 typedef BSTSmartPointer<MovementMessage,BSTSmartPointerIntrusiveRefCount> ActionPtr;
-class BSPathingRequest;
 template<> class BSTSmartPointer<BSPathingRequest,BSTSmartPointerIntrusiveRefCount> {
 public:
     BSPathingRequest* pPtr;
-};
-class BSPrecisionTimer {
-    __int64 iStartTime,iTargetTime;
 };
 
 // The layout-only location header lacks the two constructors.

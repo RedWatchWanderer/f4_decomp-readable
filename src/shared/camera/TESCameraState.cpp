@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "NiMatrix3.h"
 
 // @f4 0x14082eba0
 namespace ns_TransitionState_SetTarget {
@@ -70,7 +71,6 @@ void TransformFollower::TransitionState_SetTarget(const TransformSourcePtr& repl
 
 // @f4 0x14082ef50
 namespace ns_TransitionState_Begin {
-class NiMatrix3;
 class NiQuaternion;
 class TransitionState;
 class NiQuaternion {

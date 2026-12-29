@@ -3,46 +3,17 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include <new>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141a99730
 namespace ns_hkxAttributeGroup_getFloatValue {
-class hkOstream
-{
-public:
-    virtual ~hkOstream();
-    hkOstream& operator<<(const char* text);
-    hkOstream& operator<<(const class hkStringPtr& s);
 
-    char reserved[0x18];
-};
-
-class hkErrStream : public hkOstream
-{
-public:
-    hkErrStream(void* buf, int bufSize);
-    virtual ~hkErrStream();
-};
 
 int hkError_messageWarning(int id, const char* description, const char* file, int line);     // hkError::messageAssert
 
-class hkStringPtr
-{
-public:
-    const char* m_stringAndFlag;
-};
 
-enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
 
-struct hkResult
-{
-    hkResult(hkResultEnum e) : m_enum(e) {}
-    hkResultEnum m_enum;
-};
 
-struct hkVector4f
-{
-    __m128 m_quad;
-};
 
 struct hkxVectorValue
 {
@@ -85,43 +56,13 @@ hkResult hkxAttributeGroup::getFloatValue(const char* name, bool warnIfNotFound,
 
 // @f4 0x141a99830
 namespace ns_hkxAttributeGroup_getVectorValue {
-class hkOstream
-{
-public:
-    virtual ~hkOstream();
-    hkOstream& operator<<(const char* text);
-    hkOstream& operator<<(const class hkStringPtr& s);
 
-    char reserved[0x18];
-};
-
-class hkErrStream : public hkOstream
-{
-public:
-    hkErrStream(void* buf, int bufSize);
-    virtual ~hkErrStream();
-};
 
 int hkError_messageWarning(int id, const char* description, const char* file, int line);     // hkError::messageAssert
 
-class hkStringPtr
-{
-public:
-    const char* m_stringAndFlag;
-};
 
-enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
 
-struct hkResult
-{
-    hkResult(hkResultEnum e) : m_enum(e) {}
-    hkResultEnum m_enum;
-};
 
-struct hkVector4f
-{
-    __m128 m_quad;
-};
 
 struct hkxVectorValue
 {

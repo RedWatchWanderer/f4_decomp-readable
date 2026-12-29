@@ -79,7 +79,6 @@ class NiObjectGroup;
 class NiControllerManager;
 class PerformOpFunc;
 class NiAlphaProperty;
-class BSFixedString;
 class NiCullingProcess;
 template <class T> class NiPointer;
 

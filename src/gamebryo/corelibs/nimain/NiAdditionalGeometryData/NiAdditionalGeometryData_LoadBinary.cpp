@@ -4,6 +4,7 @@
 // so the order of the reads below is the layout of the file.
 
 #include "f4_common.h"
+#include "NiObject.h"
 
 // The stream's underlying byte source. Read fills the buffer and returns how many
 // bytes it took; written counts the bytes consumed so far.
@@ -24,12 +25,6 @@ public:
     Reader* reader;     // +0x398: the byte source the loader reads through
 };
 
-class NiObject {
-public:
-    virtual void slot0();
-    void LoadBinary(NiStream&);   // base-class part of the load
-    void* f8;
-};
 
 // Reads n bytes into data and accounts for them on the stream.
 inline void ReadBytes(NiStream& stream, void* data, unsigned n) {

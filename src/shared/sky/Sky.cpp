@@ -24,6 +24,10 @@
 #include "shared/ReferenceEffectController.h"
 #include "shared/ValueChainNode.h"
 #include "shared/VtableObject.h"
+#include "NiPointer.h"
+#include "NiRefObject.h"
+#include "TESObjectREFR.h"
+#include "shared/BGSSaveLoadBuffer.h"
 
 // @f4 0x14064c340
 namespace ns_Sky_ctor {
@@ -1398,16 +1402,6 @@ int32_t Sky_FindWeatherOfType(Owner* self, uint32_t value)
 
 // @f4 0x1406537e0
 namespace ns_Sky_GetColorsFromTemplate {
-struct NiColor {
-    float red, green, blue;
-    NiColor& operator=(const NiColor& color)
-    {
-        red = color.red;
-        green = color.green;
-        blue = color.blue;
-        return *this;
-    }
-};
 
 class BGSLightingTemplate;
 class TESObjectCELL;
@@ -2077,13 +2071,6 @@ void Sky_StopPlayingAllWeatherSounds(Self* self)
 
 // @f4 0x140654a90
 namespace ns_Sky_SaveGame {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 class TESClimate : public TESForm
 {
@@ -2141,11 +2128,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (NiColor)
-struct NiColor
-{
-    float r, g, b;
-};
 
 // src: RTTI (ReferenceEffect)
 class ReferenceEffect
@@ -2202,16 +2184,6 @@ public:
     virtual void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer);    // slot 48
 };
 
-// src: symbol map (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (Sky)
 class Sky
@@ -2855,44 +2827,7 @@ namespace ns_Sky_ClearReferenceEffects {
 // void Sky::ClearReferenceEffects() (Shared/Sky/Sky.cpp): detaches the current and the last reference effect from
 // their controllers and lets go of them.
 
-// src: modding community (NiRefObject)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;   // 08
-};
-
-// src: modding community (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            T* old = m_pObject;
-            m_pObject = apObject;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (ReferenceEffect, reduced)
 class ReferenceEffect : public NiRefObject
@@ -3842,47 +3777,7 @@ namespace ns_Sky_ClearWorldMapSkyTextures {
 // src: PC_PDB_2019 0x140655b20
 // src: public symbol name Sky::ClearWorldMapSkyTextures
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() {
-        long lNewCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lNewCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long m_uiRefCount;
-};
-
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer() {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(T* pObject) {
-        if (m_pObject != pObject) {
-            if (pObject) {
-                pObject->IncRefCount();
-            }
-            T* pOld = m_pObject;
-            m_pObject = pObject;
-            if (pOld) {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 class NiTexture : public NiRefObject {};
 
@@ -4244,7 +4139,6 @@ unsigned int BSTArray_NiPointer_NiTexture_BSTArrayHeapAllocator_Add_NiTexture(Re
 namespace ns_BSTArray_Add_Sky {
 // src: PC_PDB_2019 0x140656830
 
-class TESObjectREFR;
 
 // A handle's packed index/age bits.  src: PC_PDB_2019 (name)
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
@@ -5310,10 +5204,6 @@ void Buffer::BGSLoadGameBuffer_CopyBuffer(const void* source, uint32_t size)
 
 // @f4 0x140657df0
 namespace ns_BGSSaveLoadBuffer_CopyBuffer {
-struct BGSSaveLoadBuffer // src: PDB 1.10.155
-{
-    char *pBuffer;
-};
 
 void __fastcall BGSSaveLoadBuffer_AllocateBuffer(BGSSaveLoadBuffer *buf, unsigned int size); // src: PDB 1.10.155 AllocateBuffer
 
@@ -5885,11 +5775,6 @@ void BSSimpleList_ReferenceEffect_RemoveAll(void** self, void (*fn)(void*, void*
 
 // @f4 0x140658860
 namespace ns_BSSimpleList_SkySound_RemoveAll {
-struct ListNode
-{
-    void* item;
-    ListNode* next;
-};
 
 struct ItemList
 {
@@ -6059,7 +5944,6 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Sky(void) {
 
 // @f4 0x1429da650
 namespace ns_init_Sky_fDaytimeColorExtension {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -6155,15 +6039,7 @@ void init_VertibirdWeather_DO()
 
 // @f4 0x1429da820
 namespace ns_init_bPrecipitationOcclusion {
-class Setting;
 
-// src: RTTI (INIPrefSettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INIPrefSettingCollection
-{
-public:
-    virtual ~INIPrefSettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;   // the INIPrefSettingCollection singleton
@@ -6222,7 +6098,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_Sky()
 
 // @f4 0x1429daf70
 namespace ns_init_fSecundaZOffset {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
@@ -6260,7 +6135,6 @@ void InitGameSetting_fSecundaZOffset()
 
 // @f4 0x1429db050
 namespace ns_init_fSkyStaticFadeStart {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();

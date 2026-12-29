@@ -18,6 +18,8 @@
 #include "shared/OptionalSourceValue.h"
 #include "shared/RefCounted.h"
 #include "shared/RolloverSuppressedEvent.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
 
 // @f4 0x140aa08d0
 namespace ns_InventoryUserUIInterfaceEntry_AddStackID {
@@ -1134,11 +1136,6 @@ namespace ns_BSTOptional_MultiActivateManager_ButtonInfo_Create {
 extern "C" char str_empty[];
 extern "C" bool BSStringT_char_1_DynamicMemoryManagementPol_Set(void* apString, const char* apText, unsigned __int64 auiLength);
 
-struct RefCounted
-{
-    void* vtbl;
-    long refCount;
-};
 
 struct ButtonInfo
 {
@@ -1467,12 +1464,6 @@ void BSTArray_BSTTuple_float_TESForm_BSTArrayHeapAllocator_DestructItems()
 // @f4 0x140aa1b60
 namespace ns_BSTArray_DestructItems_BGSInventoryItem {
 class ScrapHeap;
-class BSScrapArrayAllocator {
-protected:
-    ScrapHeap* allocator;
-    void* data;
-    unsigned capacity;
-};
 
 template<unsigned N>
 class BSTSmallArrayHeapAllocator {
@@ -3559,15 +3550,7 @@ public:
     BSSpinLock* lock;
 };
 
-template <class Event> class BSTEventSource;
 
-// src: RTTI (BSTEventSink<Event>): receives events of one type.
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 // src: RTTI (BSTValueEventSource<Event>, a BSTEventSink<BSTValueRequestEvent<Event>>): holds the current value of
 // an event under a lock and answers requests for it (the destructor is specialized per event below).
@@ -3639,15 +3622,7 @@ public:
     BSSpinLock* lock;
 };
 
-template <class Event> class BSTEventSource;
 
-// src: RTTI (BSTEventSink<Event>): receives events of one type.
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 // src: RTTI (BSTValueEventSource<Event>, a BSTEventSink<BSTValueRequestEvent<Event>>): holds the current value of
 // an event under a lock and answers requests for it (the destructor is specialized per event below).
@@ -3701,16 +3676,7 @@ enum BSEventNotifyControl {
     BSEventNotifyControl_Stop = 1
 };
 
-template <class Event>
-class BSTEventSource;
 
-// Receives events of one type.  src: RTTI
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 struct OpenContainerMenuEventData;
 

@@ -23,6 +23,10 @@
 #include "shared/NiRefObj.h"
 #include "shared/RefStub.h"
 #include "shared/Thunk.h"
+#include "TESForm.h"
+#include "BSTEventSink.h"
+#include "BSScaleformExternalTexture.h"
+#include "BSSoundHandle.h"
 
 // @f4 0x14129fe90
 namespace ns_MainMenu_lambda_3917b636_operator_call {
@@ -213,12 +217,6 @@ public:
     bool unknownE4;                 // +E4
 };
 
-// A form.  src: PC_PDB_2019 (class name); layout src: reasoned (0x20 bytes)
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint8_t pad08[0x18];
-};
 // A form's name.  src: PC_PDB_2019 (class name); layout src: reasoned (0x10 bytes)
 class TESFullName {
 public:
@@ -320,12 +318,6 @@ public:
 
 struct MenuOpenCloseEvent;
 
-// A receiver of one event type.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 // The main menu.  src: PC_PDB_2019 (class name and layout)
 class MainMenu : public StartMenuBase, public BSTEventSink<MenuOpenCloseEvent> {
@@ -449,7 +441,6 @@ void MainMenu_OpenMainMenuAfterInstallScreen()
 
 // @f4 0x1412a1d60
 namespace ns_MainMenu_ProcessEvent {
-class BSFixedString;
 class BSSoundHandle;
 class BSSystemUtility;
 class MainMenu;
@@ -790,10 +781,6 @@ public:
     unsigned __int64 DataAux;
 };
 
-struct BSScaleformExternalTexture
-{
-    unsigned char reserved[0x18];
-};
 
 class MainMenu
 {
@@ -815,11 +802,6 @@ struct AutoScrapBuffer
     void* pPtr;
 };
 
-class BSFixedString
-{
-public:
-    const char* pString;
-};
 
 struct NiTexture
 {
@@ -956,10 +938,6 @@ void MainMenu_SaveSettings_Derived(char* arg0)
 
 // @f4 0x1412a27c0
 namespace ns_MainMenu_EnableModManagerMusic {
-struct BSSoundHandle
-{
-    uint8_t data[0x10];
-};
 
 struct BSString
 {

@@ -1,30 +1,20 @@
 // Functions of Havok/common/geometryutilities/mesh/skin/hkSkinBinding in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141f62510
 namespace ns_hkSkinBinding_ctor_hkMeshShape {
 struct hkContainerHeapAllocator;
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
-template <class T>
-struct hkArray {
-    __forceinline hkArray() : data(0), size(0), capacityAndFlags(0x80000000) {}
-
-    T* data;
-    int32_t size;
-    int32_t capacityAndFlags;
-};
 
 class hkSkinBinding;
 struct hkaSkeleton;
 void hkArrayBase_hkMatrix4f_append(hkArray<int16_t>* array, hkContainerHeapAllocator* allocator, const int16_t* data, int32_t count);
 void hkArrayBase_hkStringPtr_append(hkArray<void*>* array, hkContainerHeapAllocator* allocator, const void* data, int32_t count);
 
-class __declspec(novtable) hkBaseObject {
-public:
-    virtual ~hkBaseObject();
-};
 
 class __declspec(novtable) hkRefObject : public hkBaseObject {
 public:

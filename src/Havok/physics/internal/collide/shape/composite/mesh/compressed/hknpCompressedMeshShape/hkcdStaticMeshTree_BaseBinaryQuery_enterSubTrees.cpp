@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "hkPlanarPrelude.h"
+#include "shared/hknpCompressedMeshShapeTreeDataRunData.h"
 
 // src: PDB 1.10.155 (classes, members and layouts)
 namespace hkcdStaticTree
@@ -140,11 +141,6 @@ struct hkcdStaticMeshTreeBase : public hkcdStaticTree::Tree<hkcdStaticTree::Dyna
     hkArray<unsigned short, hkContainerHeapAllocator> m_sharedVerticesIndex;
 };
 
-// src: PDB 1.10.155 (classes, bases, members and layouts)
-struct hknpCompressedMeshShapeTreeDataRunData
-{
-    unsigned short m_data;
-};
 
 // src: PDB 1.10.155 (class, base and layout)
 struct hknpCompressedMeshShapeTreeDataRun : public hkcdStaticMeshTreeBase::PrimitiveDataRunBase<hknpCompressedMeshShapeTreeDataRunData>

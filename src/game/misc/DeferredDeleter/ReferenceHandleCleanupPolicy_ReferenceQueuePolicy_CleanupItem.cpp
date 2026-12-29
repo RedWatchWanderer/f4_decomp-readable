@@ -1,5 +1,8 @@
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "BSPointerHandle.h"
 
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
 class TESForm {
@@ -73,23 +76,7 @@ public:
 
 class BGSHotloadCompletedEvent;
 
-// Event sink interface.  src: RTTI
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
-// An event source.  src: PC_PDB_2019 (BSTEventSource layout)
-template <class T>
-class BSTEventSource {
-public:
-    BSSpinLock lock;
-    Unknown_Array<BSTEventSink<T>*> sinks;
-    Unknown_Array<BSTEventSink<T>*> pendingRegisters;
-    Unknown_Array<BSTEventSink<T>*> pendingUnregisters;
-    int8_t notifying;
-};
 
 // src: PC_PDB_2019 BSTSingletonSDMBase, BSTSDMTraits, BSTSingletonSDMOpStaticBuffer
 template <class T>
@@ -194,10 +181,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>

@@ -1,17 +1,14 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
 
 // Havok 2014.1 contact solver types, as far as this function needs them.
 // src: PC_PDB_2019 (type names, member names and template parameters), reasoned layouts (offsets from the game's code)
 
 struct hknpBodyIdBaseDiscriminant;
-struct hknpManifoldCollisionCache;
 struct hknpSolverVelocity;
 
-struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
-{
-};
 
 struct hknpStreamContactJacobian
 {

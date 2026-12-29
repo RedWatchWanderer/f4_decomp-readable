@@ -900,10 +900,6 @@ void CleanupQueue_PostCleanup_TempEffectQueuePolicy()
 namespace ns_TempEffectProcessPolicy_TempEffectQueuePolicy_ProcessItemImpl {
 extern "C" void BSTempEffect_HandleDeferredDelete(void* self);
 
-struct RefCounted {
-    void* vtable;
-    volatile long refCount;
-};
 
 extern "C" bool TempEffectProcessPolicy_TempEffectQueuePolicy_ProcessItemImpl(void* self, RefCounted** src, RefCounted** dst)
 {

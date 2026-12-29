@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSSimpleList.h"
 #include <intrin.h>
+#include "shared/BGSSaveLoadBuffer.h"
 
 // src: PC_PDB_2019 0x14009bfa0 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumerator names, layouts, virtual slots; the save
@@ -155,12 +156,6 @@ struct BGSSaveLoadFormHeader
 };
 #include <poppack.h>
 
-// src: PDB 1.10.155 (member)
-class BGSSaveLoadBuffer
-{
-public:
-    char* pBuffer;
-};
 
 // src: PDB 1.10.155 (member, constructor from a value, IsBitwiseNull, SetBitwiseNull, QIndex, QAge): the index in
 // the low bits, the age above it

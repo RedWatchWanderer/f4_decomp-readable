@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "NiPoint3.h"
+#include "shared/HandleRefObject.h"
 
 // @f4 0x1401e33b0
 namespace ns_RagDollData_Compare {
@@ -89,10 +90,6 @@ public:
 };
 class bhkNPCollisionObject;
 class hknpBSWorld;
-struct HandleRefObject {
-  virtual ~HandleRefObject();
-  long refCount;
-};
 class BSAnimationGraphManager {
 public:
   virtual ~BSAnimationGraphManager();
@@ -256,10 +253,6 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-// FromEulerAnglesXYZ stores three full SIMD columns.
-struct __declspec(align(16)) NiMatrix3 {
-    float data[3][4];
-};
 
 struct RagDollBone;
 

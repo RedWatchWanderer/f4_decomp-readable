@@ -8,6 +8,12 @@
 #include "shared/hkPtrAndInt.h"
 #include "shared/hkSlot.h"
 #include "shared/hknpConstraintIdDiscriminant.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hkFixedArray.h"
+#include "hkAabb16.h"
+#include "shared/hkSignal.h"
+#include "shared/hknpBroadPhase.h"
+#include "havok_base.h"
 
 // @f4 0x1418f3df0
 namespace ns_hknpSolverData_ctor {
@@ -151,8 +157,6 @@ class hknpConstraintSolver : public hkReferencedObject
                                                  hknpSolverVelocity *, const hknpIdxRange &, const hknpIdxRange &);
     virtual int getJacobianType() const = 0;
 };
-class hknpModifier;
-class hknpWeldingModifier;
 // src: PC_PDB_2019 hknpModifierManager and its nested entry types
 // Only the prefix through the constraint solver table is needed here.
 class hknpModifierManager
@@ -176,9 +180,6 @@ class hknpModifierManager
     hknpConstraintSolver *m_constraintSolvers[8];
 };
 class hknpWorld;
-class hknpBodyQuality;
-class hknpMaterial;
-class hknpMotionProperties;
 // src: PC_PDB_2019 hknpSimulationThreadContext (prefix)
 class hknpSimulationThreadContext
 {
@@ -261,13 +262,10 @@ template<class T0> class hknpGrid;
 template<class T0> struct hkSignal1;
 template<class T0, class T1> struct hkSignal2;
 template<class T0, class T1, class T2> struct hkSignal3;
-template<class T0> class hkRelArray;
-template<class T0> class hkFixedArray;
 template<int V0> struct hknpMxContactJacobianBase;
 struct _LIST_ENTRY;
 struct _RTL_CRITICAL_SECTION;
 struct _RTL_CRITICAL_SECTION_DEBUG;
-struct hkAabb16;
 class hkBitField;
 class hkBlockStreamAllocator;
 namespace hkBlockStreamBase {
@@ -292,28 +290,20 @@ class hkIntSpaceUtil;
 class hkPrimaryCommandDispatcher;
 class hkRefCountedProperties;
 class hkSecondaryCommandDispatcher;
-struct hkSignal;
 struct hkTaskGraph;
 class hkThreadLocalBlockStreamAllocator;
 class hkUnionFind;
-class hkcdVertex;
 class hknpActionManager;
-class hknpBody;
 struct hknpBodyCinfo;
-struct hknpBodyId;
 struct hknpBodyIdBaseDiscriminant;
 class hknpBodyManager;
-class hknpBodyQuality;
 class hknpBodyQualityLibrary;
-class hknpBroadPhase;
 class hknpBroadPhaseConfig;
 class hknpCdPairStream;
 class hknpCollisionCacheManager;
 class hknpCollisionDetector;
-struct hknpCollisionDispatchType;
 class hknpCollisionDispatcher;
 class hknpCollisionFilter;
-struct hknpCollisionFlags;
 struct hknpCollisionPair;
 class hknpCollisionQueryDispatcherBase;
 class hknpCommandGrid;
@@ -324,9 +314,6 @@ class hknpConstraintManager;
 class hknpConstraintSolver;
 class hknpContactConstraintSolver;
 struct hknpContactJacobian;
-struct hknpContactSolverType;
-class hknpConvexPolytopeShape;
-class hknpConvexShape;
 class hknpCsAbstractJacGrid;
 class hknpCsAtomJacGrid;
 class hknpCsAtomJacRange;
@@ -571,10 +558,6 @@ class hknpCommandGrid : public hknpGrid<hkBlockStreamBase::LinkedRange>
 {
 public:
 };
-struct hknpContactSolverType
-{
-    enum Enum {};
-};
 class hknpInplaceTriangleShape
 {
 public:
@@ -649,12 +632,6 @@ public:
     hkVector4f m_bitScale;   // 0x20
     hkVector4f m_bitScaleInv;   // 0x30
     hkAabb m_aabb;   // 0x40
-};
-struct hknpBodyId : public hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>
-{
-    hknpBodyId() {}
-    explicit hknpBodyId(int value) : hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>(value) {}
-    hknpBodyId(const hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>& handle) : hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>(handle) {}
 };
 class hknpBodyManager
 {
@@ -792,10 +769,6 @@ struct hknpWorldCinfo
     hknpContactSolverType::Enum m_contactSolverType;   // 0xe8
     float m_unitScale;   // 0xec
     hkBool m_applyUnitScaleToStaticConstants;   // 0xf0
-};
-struct hkSignal
-{
-    hkPtrAndInt<hkSlot,unsigned int,3> m_slots;   // 0x0
 };
 template<class T0> struct hkSignal1 : public hkSignal
 {
@@ -1012,18 +985,6 @@ public:
     hkEnum<hknpWorldCinfo::LeavingBroadPhaseBehavior,unsigned char> m_leavingBroadPhaseBehavior;   // 0x68a
     hknpThreadSafetyCheck m_threadSafetyCheck;   // 0x690
 };
-class hknpBodyQuality
-{
-public:
-    enum FlagsEnum {};
-    int m_priority;   // 0x0
-    hkFlags<hknpBodyQuality::FlagsEnum,unsigned int> m_supportedFlags;   // 0x4
-    hkFlags<hknpBodyQuality::FlagsEnum,unsigned int> m_requestedFlags;   // 0x8
-    float m_contactCachingRelativeMovementThreshold;   // 0xc
-};
-struct hknpCollisionFlags : public hkFlags<void,int>
-{
-};
 class hknpMaterial
 {
 public:
@@ -1110,20 +1071,6 @@ public:
     enum Type {};
     hkEnum<hknpShapeTagCodec::Type,unsigned char> m_type;   // 0x10
 };
-template<class T0> class hkRelArray
-{
-public:
-    unsigned short m_size;   // 0x0
-    unsigned short m_offset;   // 0x2
-};
-class hkcdVertex : public hkVector4f
-{
-public:
-};
-struct hknpCollisionDispatchType
-{
-    enum Enum {};
-};
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -1135,26 +1082,6 @@ public:
     unsigned __int64 m_userData;   // 0x18
     hkRefCountedProperties* m_properties;   // 0x20
     unsigned char pad_0028[0x8];
-};
-class hknpConvexShape : public hknpShape
-{
-public:
-    hkRelArray<hkcdVertex> m_vertices;   // 0x30
-    unsigned char pad_0034[0xc];
-};
-class hknpConvexPolytopeShape : public hknpConvexShape
-{
-public:
-    struct Face;
-    struct Face
-    {
-        unsigned short m_firstIndex;   // 0x0
-        unsigned char m_numIndices;   // 0x2
-        unsigned char m_minHalfAngle;   // 0x3
-    };
-    hkRelArray<hkVector4f> m_planes;   // 0x40
-    hkRelArray<hknpConvexPolytopeShape::Face> m_faces;   // 0x44
-    hkRelArray<unsigned char> m_indices;   // 0x48
 };
 class hknpTriangleShape : public hknpConvexPolytopeShape
 {
@@ -1404,46 +1331,8 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-// src: Havok (class name)
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
-// src: Havok (class name)
-template <class T, class Allocator = hkContainerHeapAllocator>
-class hkArray {
-public:
-    enum {
-        CAPACITY_MASK = 0x3FFFFFFF,          // src: Havok
-        DONT_DEALLOCATE_FLAG = 0x80000000    // src: Havok
-    };
 
-    ~hkArray() { clearAndDeallocate(); }
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    void clear() { m_size = 0; }
-
-    void clearAndDeallocate()
-    {
-        clear();
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0) {
-            Allocator::get().bufFree(m_data, getCapacity() * int(sizeof(T)));
-        }
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// An array whose first N elements live inside the object.  src: Havok (class name)
-template <class T, unsigned N, class Allocator = hkContainerHeapAllocator>
-class hkInplaceArray : public hkArray<T, Allocator> {
-public:
-    T m_storage[N];
-};
 
 // src: Havok (class name)
 class hknpSolverData {
@@ -1474,14 +1363,6 @@ hknpSolverData::ThreadData::~ThreadData()
 namespace ns_hknpSolverData_dtor {
 // src: PC_PDB_2019 0x1418f5d90
 
-class hkMemoryAllocator {
-public:
-    virtual void f00();
-    virtual void f08();
-    virtual void f10();
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 extern "C" char hkContainerHeapAllocator_s_alloc[];
 
@@ -1491,19 +1372,7 @@ struct hkContainerHeapAllocator {
     }
 };
 
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject {
-public:
-    virtual void vfn08();
-    virtual void vfn10();
-    virtual void deleteThis() const;
-    uint32_t m_memAndRef;
-    uint32_t m_pad0C;
-};
 
 template <class T>
 struct hkPodArray {

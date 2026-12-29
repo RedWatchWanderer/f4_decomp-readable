@@ -7,6 +7,8 @@
 #include "Setting.h"
 #include <functional>
 #include <utility>
+#include "shared/Handler.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x141376bd0
 namespace ns_GameVM_LoadGameImpl {
@@ -164,7 +166,6 @@ public:
     iterator end() const { return iterator(!size ? 0 : (T*)pBuffer + size); }
 };
 
-struct Handler;
 extern Handler* BSTSingletonSDMBase_pinstanceS_TimerEventHandler;
 extern Handler* BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
 extern Handler* BSTSingletonSDMBase_pinstanceS_SleepEventHandler;
@@ -301,7 +302,6 @@ bool GameVM::LoadGameImpl(const BSStorage& aStorage, bool& arbFatalLoad)
 
 // @f4 0x141378650
 namespace ns_BGSGameVM_lambda_6d02d13e_operator_call {
-class TESObjectREFR;
 
 // BSTArrayBase constructor and destructor (not declared in BSTArray.h yet; called as free functions on the base).
 void BSTArrayBase_ctor(BSTArrayBase* apBase);

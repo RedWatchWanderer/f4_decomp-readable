@@ -9,6 +9,10 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "shared/BSTArrayConstIterator.h"
+#include "BSFixedString.h"
+#include "NiExtraData.h"
+#include "NiPointer.h"
+#include "NiObject.h"
 
 // @f4 0x141b96520
 namespace ns_NiExtraData_CreateObject {
@@ -65,13 +69,6 @@ NiObject* NiExtraData::CreateObject() {
 namespace ns_NiExtraDataContainer_FindIndex {
 // src: PC_PDB_2019 0x141b969f0
 
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_pcString;
-};
 
 
 // Keeps the read lock for as long as the guard lives.
@@ -94,12 +91,6 @@ public:
     BSReadWriteLock* m_pkLock;
 };
 
-class NiExtraData
-{
-public:
-    uint8_t m_auUnknown00[0x10];
-    BSFixedString m_kName;  // +0x10
-};
 
 class NiExtraDataContainer
 {
@@ -141,24 +132,10 @@ int NiExtraDataContainer::FindIndex(const BSFixedString& arKey) const
 namespace ns_NiExtraDataContainer_MoveExtras {
 // src: PC_PDB_2019 0x141b96b10
 
-class NiExtraData : public NiRefObject
-{
-};
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* apLock);
 void BSReadWriteLock_UnlockWrite(BSReadWriteLock* apLock);
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* m_pObject;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -235,19 +212,7 @@ struct Unknown_WritePolicy {
     static void Unlock(T& lock) { lock.UnlockWrite(); }
 };
 
-// A reference-counted engine object.  src: PC_PDB_2019 NiRefObject (layout)
-class NiObject {
-public:
-    virtual ~NiObject();
 
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-
-    uint32_t m_uiRefCount;
-};
-
-// Extra data attached to a scene graph object.  src: PC_PDB_2019 NiExtraData
-class NiExtraData : public NiObject {
-};
 
 // Reads and writes scene graph files.  src: f4decomp_symbols.json (NiStream::GetObjectFromLinkID)
 class NiStream {
@@ -352,59 +317,7 @@ public:
     iterator end() { return iterator(size == 0 ? 0 : static_cast<T*>(data) + size); }
 };
 
-// src: Gamebryo (NiObject: slot 42 tells whether the object is saved)
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void Unknown008();
-    virtual void Unknown010();
-    virtual void Unknown018();
-    virtual void Unknown020();
-    virtual void Unknown028();
-    virtual void Unknown030();
-    virtual void Unknown038();
-    virtual void Unknown040();
-    virtual void Unknown048();
-    virtual void Unknown050();
-    virtual void Unknown058();
-    virtual void Unknown060();
-    virtual void Unknown068();
-    virtual void Unknown070();
-    virtual void Unknown078();
-    virtual void Unknown080();
-    virtual void Unknown088();
-    virtual void Unknown090();
-    virtual void Unknown098();
-    virtual void Unknown0a0();
-    virtual void Unknown0a8();
-    virtual void Unknown0b0();
-    virtual void Unknown0b8();
-    virtual void Unknown0c0();
-    virtual void Unknown0c8();
-    virtual void Unknown0d0();
-    virtual void Unknown0d8();
-    virtual void Unknown0e0();
-    virtual void Unknown0e8();
-    virtual void Unknown0f0();
-    virtual void Unknown0f8();
-    virtual void Unknown100();
-    virtual void Unknown108();
-    virtual void Unknown110();
-    virtual void Unknown118();
-    virtual void Unknown120();
-    virtual void Unknown128();
-    virtual void Unknown130();
-    virtual void Unknown138();
-    virtual void Unknown140();
-    virtual void Unknown148();
-    virtual bool IsStreamable() const throw();   // slot 42 (+0x150)
-};
 
-// src: Gamebryo (NiExtraData)
-class NiExtraData : public NiObject
-{
-};
 
 // src: Gamebryo (NiBinaryStream: the absolute position at 0x8; slot 6 writes)
 class NiBinaryStream
@@ -493,19 +406,6 @@ namespace ns_BSTArray_AppendTo_NiExtraData {
 class BSTempEffect : public NiRefObject {
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& arSource) : m_pObject(arSource.m_pObject)
-    {
-        T* pObject = arSource.m_pObject;
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-
-    T* m_pObject;
-};
 
 typedef NiPointer<BSTempEffect> TempEffectPointer;
 

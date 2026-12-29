@@ -12,6 +12,7 @@
 #include "shared/BSDataBufferHeapAllocator.h"
 #include "shared/BSTDataBuffer.h"
 #include "shared/ManagedObject.h"
+#include "shared/ArrayCount.h"
 
 // @f4 0x14004a130
 namespace ns_BGSMod_Attachment_Instance_Init {
@@ -271,7 +272,6 @@ S* BGSMod_Container_ctor(S* self, void* p) {
 
 // @f4 0x14004a5d0
 namespace ns_BGSMod_Container_ctor_Data {
-class BSDataBufferHeapAllocator;
 
 // Template parameter and field names are guesses.
 template <unsigned int ALIGNMENT, class Allocator>
@@ -495,7 +495,6 @@ struct INSTANCE_FILTER;
 template <class T> class BSScrapArray;
 template <class First, class Second> struct BSTTuple;
 
-class BSDataBufferHeapAllocator;
 
 // src: reasoned name for the packed buffer's block table entry
 struct BlockHeader {
@@ -972,7 +971,6 @@ void Container::SortPropertyMods(Property::BridgeI const* apBridge)
 
 // @f4 0x14004b390
 namespace ns_BGSMod_Container_Init {
-class TESForm;
 
 namespace BSContainer {
     enum ForEachResult {
@@ -981,7 +979,6 @@ namespace BSContainer {
     };
 }
 
-class BSDataBufferHeapAllocator {};
 
 template <int N, class Allocator>
 class BSTDataBuffer {
@@ -1487,15 +1484,6 @@ bool operator==(BSTTuple<T, U> const& lhs, BSTTuple<T, U> const& rhs)
     return lhs.first == rhs.first && lhs.second == rhs.second;
 }
 
-class BSScrapArrayAllocator
-{
-public:
-    virtual void* Allocate(uint32_t count, uint32_t itemSize);
-    virtual void Deallocate();
-
-    void* data;             // 0x08
-    uint32_t capacity;      // 0x10
-};
 
 template <class T, class Allocator>
 class BSTArray
@@ -2330,7 +2318,6 @@ namespace BSContainer
 enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 
-class BSDataBufferHeapAllocator;
 
 template<int N, class Allocator>
 class BSTDataBuffer
@@ -3130,10 +3117,6 @@ struct ScrapArrayAllocator
     uint32_t capacity;
 };
 
-struct ArrayCount
-{
-    uint32_t count;
-};
 
 ArrayCount* BSTArrayBase_ctor(ArrayCount* size);
 
@@ -4130,7 +4113,6 @@ bool BSTDataBuffer_2_BSDataBufferHeapAllocator_SetSize(uint32_t* self)
 
 // @f4 0x14004eaa0
 namespace ns_BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBlock {
-class BSDataBufferHeapAllocator;
 
 template <unsigned int BlockCount, class Allocator>
 class BSTDataBuffer {

@@ -41,6 +41,25 @@
 #include "shared/NiRefObj.h"
 #include "shared/Point3.h"
 #include "shared/PointerList.h"
+#include "hknpCollisionTypes.h"
+#include "NiPointer.h"
+#include "shared/Position.h"
+#include "shared/ReferenceHandle.h"
+#include "BaseFormComponent.h"
+#include "BSFixedString.h"
+#include "shared/BGSObjectInstance.h"
+#include "shared/BGSEquipIndex.h"
+#include "MagicTarget.h"
+#include "NiAVObject.h"
+#include "shared/BGSObjectInstanceT.h"
+#include "BSPointerHandle.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSFastNavmeshTriHandle.h"
+#include "shared/NavMeshInfo.h"
+#include "shared/Form.h"
 
 // @f4 0x1410ae0e0
 namespace ns_CombatUtilities_lambda_3917b636_operator_call {
@@ -722,18 +741,6 @@ extern "C" float CombatUtilities_GetAttackerTargetCollisionExtents(void* a, void
 
 // @f4 0x1410aed20
 namespace ns_CombatUtilities_GetTargetAttackOffset {
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-    float x;
-    float y;
-    float z;
-
-    __forceinline NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-};
 
 class TESObjectREFR {
 public:
@@ -756,15 +763,6 @@ extern "C" NiPoint3* CombatUtilities_GetTargetAttackOffset(NiPoint3* out, TESObj
 
 // @f4 0x1410aed90
 namespace ns_CombatUtilities_GetTargetAttackLocation {
-struct NiPoint3 {
-    float x, y, z;
-
-    NiPoint3() {}
-    NiPoint3(float px, float py, float pz) : x(px), y(py), z(pz) {}
-
-    NiPoint3 operator+(const NiPoint3& other) const { return NiPoint3(x + other.x, y + other.y, z + other.z); }
-    NiPoint3 operator*(float scale) const { return NiPoint3(x * scale, y * scale, z * scale); }
-};
 
 // Four-lane point kept in an SSE register.
 struct NiPoint3A {
@@ -1359,9 +1357,6 @@ void MovingActor::CombatUtilities_ComputeProjectileTime_Projectile(const NiPoint
 
 // @f4 0x1410afe60
 namespace ns_CombatUtilities_CalculateProjectileTrajectory_Projectile {
-struct NiPoint3 {
-	float x, y, z;
-};
 
 class Projectile {
 public:
@@ -2208,15 +2203,6 @@ public:
     void DecRefCount() { if (_InterlockedDecrement(&m_uiRefCount) == 0) DeleteThis(); }
 };
 
-template <class T> class NiPointer
-{
-public:
-    NiPointer(T* p) : m_pObject(p) { if (m_pObject) m_pObject->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class Actor : public TESObjectREFR
 {
@@ -2308,19 +2294,7 @@ struct DetectionProcess;
 struct Reference;
 struct PlayerTargeting;
 
-struct Position
-{
-    float x;
-    float y;
-    float z;
-};
 
-struct ReferenceHandle
-{
-    uint32_t value;
-
-    explicit ReferenceHandle(uint32_t id) : value(id) {}
-};
 
 struct Reference
 {
@@ -3356,20 +3330,6 @@ void CombatUtilities_CalculateMeleeDistanceSquared(Object* apThis, Arg1* apArg1)
 
 // @f4 0x1410b6e20
 namespace ns_CombatUtilities_CalculateBoundDistanceSquared {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3 operator+(const NiPoint3 &rhs) const {
-    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &rhs) const {
-    return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-  }
-  NiPoint3 operator*(float scale) const {
-    return NiPoint3(x * scale, y * scale, z * scale);
-  }
-};
 struct ReferenceMethods;
 struct Reference {
   const ReferenceMethods *methods;
@@ -3686,36 +3646,28 @@ struct FORM;
 struct BSTDefaultScatterTable;
 struct BSTSmartPointerIntrusiveRefCount;
 struct BGSBehaviorRootData;
-class BaseFormComponent;
 class TESFile;
 class BGSSaveFormBuffer;
 class BGSLoadFormBuffer;
-class BSFixedString;
 class BGSLocation;
 class NiPoint3A;
 class NiTransform;
 class NiNode;
 class DialogueResponse;
 class ActorCause;
-class BGSObjectInstance;
 class BGSEquipSlot;
-class BGSEquipIndex;
 class TESBoundObject;
 class ExtraDataList;
 class MagicCaster;
-class MagicTarget;
 class TESModel;
 class BipedAnim;
 class TESObjectWEAP;
 class TESContainer;
 class TESObjectCELL;
-class NiAVObject;
 template <class Key, class Value, class Table> class BSTHashMap;
 template <class T, class RefManager> class BSTSmartPointer;
 template <class T> class BSScrapArray;
-template <class T> class BGSObjectInstanceT;
 template <int IndexBits, int AgeBits> class BSUntypedPointerHandle;
-template <class T, class Handle> class BSPointerHandle;
 enum ITEM_REMOVE_REASON;
 namespace MagicSystem { enum CastingSource; }
 
@@ -3813,38 +3765,10 @@ public:
 
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;                                                                // +00
-    BSTArray<BSTEventSink<Event>*, BSTArrayHeapAllocator> pSinksA;                   // +08
-    BSTArray<BSTEventSink<Event>*, BSTArrayHeapAllocator> pPendingRegistersA;        // +20
-    BSTArray<BSTEventSink<Event>*, BSTArrayHeapAllocator> pPendingUnregistersA;      // +38
-    unsigned char cNotifying;                                                        // +50
-};
 
-class BSHandleRefObject : public NiRefObject
-{
-};
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 
@@ -4300,36 +4224,28 @@ struct FORM;
 struct BSTDefaultScatterTable;
 struct BSTSmartPointerIntrusiveRefCount;
 struct BGSBehaviorRootData;
-class BaseFormComponent;
 class TESFile;
 class BGSSaveFormBuffer;
 class BGSLoadFormBuffer;
-class BSFixedString;
 class BGSLocation;
 class NiPoint3A;
 class NiTransform;
 class NiNode;
 class DialogueResponse;
 class ActorCause;
-class BGSObjectInstance;
 class BGSEquipSlot;
-class BGSEquipIndex;
 class TESBoundObject;
 class ExtraDataList;
 class MagicCaster;
-class MagicTarget;
 class TESModel;
 class BipedAnim;
 class TESObjectWEAP;
 class TESContainer;
 class TESObjectCELL;
-class NiAVObject;
 template <class Key, class Value, class Table> class BSTHashMap;
 template <class T, class RefManager> class BSTSmartPointer;
 template <class T> class BSScrapArray;
-template <class T> class BGSObjectInstanceT;
 template <int IndexBits, int AgeBits> class BSUntypedPointerHandle;
-template <class T, class Handle> class BSPointerHandle;
 enum ITEM_REMOVE_REASON;
 namespace MagicSystem { enum CastingSource; }
 
@@ -4427,38 +4343,10 @@ public:
 
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;                                                                // +00
-    BSTArray<BSTEventSink<Event>*, BSTArrayHeapAllocator> pSinksA;                   // +08
-    BSTArray<BSTEventSink<Event>*, BSTArrayHeapAllocator> pPendingRegistersA;        // +20
-    BSTArray<BSTEventSink<Event>*, BSTArrayHeapAllocator> pPendingUnregistersA;      // +38
-    unsigned char cNotifying;                                                        // +50
-};
 
-class BSHandleRefObject : public NiRefObject
-{
-};
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 
@@ -5732,21 +5620,6 @@ namespace ns_GetControllingActor {
 // GetControllingActor (Game/AI/Combat/CombatUtilities.cpp): the mount an actor rides controls it,
 // otherwise the actor controls itself.
 
-// src: modding community (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class Actor : public TESObjectREFR
 {
@@ -6700,7 +6573,6 @@ extern "C" int CombatUtilities_lambda_a25b16e5_operator_call(Cls* self, void** p
 
 // @f4 0x1410bb250
 namespace ns_CombatUtilities_lambda_3a5c52fb_operator_call {
-class Actor;
 
 class TBO_InstanceData
 {
@@ -6815,14 +6687,6 @@ int ItemRangeClosure::CombatUtilities_lambda_3a5c52fb_operator_call( const BGSEq
 
 // @f4 0x1410bb3d0
 namespace ns_CombatUtilities_lambda_b2c66f69_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -7044,27 +6908,12 @@ unsigned int AddUnique_BSFastNavmeshEdgeHandle_lambda_8437e6a0_BSScrapArrayAlloc
 
 // @f4 0x1410bb790
 namespace ns_AddUnique_BSFastNavmeshEdgeHandle_lambda_a324ea0d_BSScrapArrayAllocator {
-struct BSFastNavmeshTriHandle {
-    uint64_t handle;
-    uint16_t index;
-
-    bool operator==(const BSFastNavmeshTriHandle& rhs) const {
-        return handle == rhs.handle && index == rhs.index;
-    }
-};
 
 struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriHandle {
     int iEdgeIndex;
     int pad14;
 };
 
-class BSScrapArrayAllocator {
-public:
-    void* scrapHeap;
-    void* data;
-    uint32_t capacity;
-    uint32_t pad14;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -8215,7 +8064,6 @@ namespace CombatNavmeshUtilities {
 // @f4 0x1410bcac0
 namespace ns_BSTArray_ConstructItems_BSFastNavmeshEdgeHandle_float {
 class ScrapHeap;
-struct NavMeshInfo;
 struct BSFastNavmeshTriangleHandle {
     const NavMeshInfo* mesh;
     unsigned short triangle;
@@ -8470,8 +8318,6 @@ unsigned int Find_lambda_a324ea0d(const BSTArray<BSFastNavmeshEdgeHandle, BSScra
 
 // @f4 0x1410bcef0
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_287b762c {
-class Actor;
-class TESForm;
 
 class BGSObjectInstance {
 public:
@@ -8723,8 +8569,6 @@ uint32_t ElementArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambd
 
 // @f4 0x1410bd150
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_584bb344 {
-class Actor;
-class TESObjectREFR;
 class TESFile;
 class TBO_InstanceData;
 class BGSEquipSlot;
@@ -8917,8 +8761,6 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_9985ecde(PointerL
 
 // @f4 0x1410bd2e0
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_a25b16e5 {
-class Actor;
-class TESForm;
 
 class BGSObjectInstance {
 public:
@@ -9025,7 +8867,6 @@ uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_a25b16e5(Ent
 
 // @f4 0x1410bd380
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_a33a0595 {
-class BGSObjectInstance;
 
 class CombatRange {
 public:
@@ -9139,9 +8980,6 @@ uint32_t ElementArray::BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_ForEach_la
 
 // @f4 0x1410bd4a0
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_dc037346 {
-class Actor;
-class TESForm;
-class BGSObjectInstance;
 
 class CombatRange {
 public:
@@ -9190,8 +9028,6 @@ struct RangeScanLambda {
     }
 };
 
-template <class T, class Allocator>
-class BSTArray;
 
 template <>
 class BSTArray<EquippedItem, BSTArrayHeapAllocator> : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -9234,15 +9070,7 @@ namespace BSContainer
     };
 }
 
-class Actor;
-class TESForm;
 
-class BGSObjectInstance
-{
-public:
-    void* pObject;
-    void* pInstanceData;
-};
 
 class CombatRange
 {
@@ -9548,18 +9376,6 @@ struct StaticAvoidNode
     uint32_t unk10;
 };
 
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator(const T* a_cur) : m_cur(a_cur) {}
-    const T& operator*() const { return *m_cur; }
-    const T* operator->() const { return m_cur; }
-    BSTArrayConstIterator& operator++() { ++m_cur; return *this; }
-    bool operator!=(const BSTArrayConstIterator& a_rhs) const { return m_cur != a_rhs.m_cur; }
-private:
-    const T* m_cur;
-};
 
 struct StaticAvoidNodeArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
@@ -10475,14 +10291,6 @@ extern "C" void* TESShout_GetHighestVariationSpell(TESShout_GetHighestVariationS
 
 // @f4 0x1410beb00
 namespace ns_BSTArray_InitialReserve_BSFastNavmeshEdgeHandle_float {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -10504,14 +10312,6 @@ void Array::BSTArray_InitialReserve_BSFastNavmeshEdgeHandle_float(uint32_t count
 
 // @f4 0x1410beb40
 namespace ns_BSTArray_InitialReserve_CombatMathUtilities {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -10561,16 +10361,7 @@ void BSTArray_RemoveFast_CombatMathUtilities(void* self, uint32_t index, uint32_
 
 // @f4 0x1410bed00
 namespace ns_ProjectileLOSCollector_addHit {
-// src: PC_PDB_2019, world getter signatures and 32-bit body and motion indices
-struct hknpBodyId
-{
-    uint32_t m_value;
-};
 
-struct hknpMotionId
-{
-    uint32_t m_value;
-};
 
 // src: PC_PDB_2019, collision result layout and collector symbols
 struct hknpCollisionQueryType
@@ -10623,7 +10414,6 @@ protected:
     hkSimdFloat32 m_earlyOutHitFraction;
 };
 
-class hknpShape;
 
 // src: reasoned from the body stride, motion index and Havok body symbols
 class hknpBody

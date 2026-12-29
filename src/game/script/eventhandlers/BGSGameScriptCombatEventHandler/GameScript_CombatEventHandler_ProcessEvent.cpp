@@ -7,6 +7,8 @@
 #include "BSTSingletonSDM.h"
 #include "BSScript_IVirtualMachine.h"
 #include "MemoryManager.h"
+#include "shared/AlwaysMatchFunctor.h"
+#include "shared/ObjectPtr.h"
 
 extern __declspec(thread) unsigned etMemContextS;
 
@@ -75,7 +77,6 @@ struct HitEntry {
 };
 extern void BSCRC32_GenerateCRC_uint64(unsigned &aiCRC, uint64_t auiData, unsigned aInitialValue);
 struct HitTable;
-struct AlwaysMatchFunctor {};
 extern bool BSTScatterTableKernel_ConditionalRemoveAt_HitRegistrationList(HitTable *self, HitEntry *apTable, unsigned auiHashValue,
                           const uint64_t &arKey, AlwaysMatchFunctor &arFunctor);
 struct HitTable {
@@ -180,7 +181,6 @@ struct FilterTable {
   unsigned size() const { return capacity - freeCount; }
   bool empty() const { return size() == 0; }
 };
-struct ObjectPtr;
 struct FilterSetPtr;
 extern void BSTScatterTableKernel_NoOpFunctor_HitFilterSet(const ObjectPtr &, const FilterSetPtr &);
 extern void BSTScatterTableBase_KillTable_HitFilterSet(FilterTable *self,

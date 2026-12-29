@@ -12,6 +12,8 @@
 #include "BSTArray.h"
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x140059c20
 namespace ns_BGSMotorAction_GetVelForce {
@@ -165,12 +167,6 @@ public:
     uint8_t data[0x8];
 };
 
-struct hkVector4f
-{
-    hkVector4f(__m128 aunk00) : unk00(aunk00) {}
-
-    __m128 unk00;   // 00
-};
 
 namespace BGSMotorAction {
 class FanMotor : public InitActionI
@@ -221,13 +217,6 @@ void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
 void BSTArrayHeapAllocator_ctor(void* allocator);
 
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
 
 // Makes objects of a class derived from Base.  src: modding community (Buffout 4 PDB)
 template <class T, class Base>
@@ -291,17 +280,7 @@ inline long AtomicDecrement(volatile long* v)
 }
 
 
-class NiAVObject : public NiRefObject {
-};
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class BSFlattenedBoneRef {
 public:
@@ -416,11 +395,7 @@ unsigned int FanMotor::OnDetach(TESObjectREFR& arReference)
 
 // @f4 0x14005ae00
 namespace ns_BGSMotorAction_FanMotor_OnInit {
-class NiAVObject : public NiRefObject {};
 class hknpBSWorld;
-struct hknpBodyId {
-    unsigned int value;
-};
 class BSFlattenedBoneRef {
 public:
     NiPointer<NiAVObject> spBone;
@@ -515,9 +490,6 @@ unsigned int FanMotor::OnInit(TESObjectREFR& arReference)
 
 // @f4 0x14005b030
 namespace ns_BGSMotorAction_FanMotor_Remove {
-struct NiAVObject : public NiRefObject
-{
-};
 
 template <typename T>
 struct NiPointer

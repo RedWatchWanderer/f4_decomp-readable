@@ -4,6 +4,7 @@
 #include "AIProcess.h"
 #include "Actor.h"
 #include "BSTArray.h"
+#include "shared/ProcessLists.h"
 
 class DoorTeleportData;
 class TESWorldSpace;
@@ -123,7 +124,6 @@ extern bool Actor_IsPathingComplete(Actor const *self);
 extern bool Actor_DidPathingFail(Actor const *self);
 extern const NiPoint3 &TESObjectREFR_GetLinkedDoorTeleportPosition(TESObjectREFR *self);
 
-class ProcessLists;
 // GetActorRefInHigh passes a result address and returns the same pointer.
 extern ActorHandle *ProcessLists_GetActorRefInHigh_TESNPC(ProcessLists *, ActorHandle *, TESNPC *, bool);
 extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;

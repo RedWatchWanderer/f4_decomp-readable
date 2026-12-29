@@ -9,6 +9,7 @@
 #include <cstdint>
 #include "shared/HashSlot.h"
 #include "shared/hkStringMapOperations.h"
+#include "shared/hkCachedHashMap.h"
 
 // @f4 0x141a7f5f0
 namespace ns_hkbBehaviorQueryUtils_getLoadedAnimations {
@@ -238,7 +239,6 @@ struct Object3;
 struct NodeBehaviorPair;
 struct Object4;
 struct StackObj20;
-struct hkStringMapOperations {};
 
 struct Object
 {
@@ -690,17 +690,7 @@ namespace ns_hkStringMap_bool_hkContainerHeapAllocator_ctor {
 
 class hkClass;
 
-struct hkContainerHeapAllocator
-{
-};
 
-// The hash table a string map is built on.
-template <typename OPS, typename ALLOC>
-struct hkCachedHashMap
-{
-public:
-	hkCachedHashMap(OPS a_ops);
-};
 
 template <typename KEY, typename ALLOC>
 class hkStringMap : public hkCachedHashMap<hkStringMapOperations, ALLOC>
@@ -773,17 +763,10 @@ namespace ns_hkArrayBase_hkbUtils_NodeBehaviorPair_expandOne {
 // addr: 0x1414f8f70
 // src: reasoned name -- Havok array expand-by-one for a 16-byte element type
 
-class hkMemoryAllocator;
 
 // Grows the array storage when it is full.
 void hkArrayUtil_reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
 
-struct hkVector4f {
-    float x;
-    float y;
-    float z;
-    float w;
-};
 
 struct hkArrayBase {
     hkVector4f* m_data;
@@ -802,11 +785,6 @@ hkVector4f& hkArrayBase_hkbUtils_NodeBehaviorPair_expandOne(hkArrayBase* array, 
 
 // @f4 0x141a816d0
 namespace ns_hkArrayBase_hkbFootIkTransforms_expandOne {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -1024,7 +1002,6 @@ HashSlot* hkArrayBase_hkbAssetBundleStringData_reserve(HashTable* table, HashSlo
 
 // @f4 0x141a81860
 namespace ns_hkArrayBase_hkbFootIkTransforms_reserve {
-class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -1096,7 +1073,6 @@ LocalHashSlot* hkArrayBase_hkbHandIkTransforms_reserve(LocalHashTable* table, Lo
 
 // @f4 0x141a81900
 namespace ns_hkArrayBase_hkbAnimationBindingWithTriggers_reserveExactly {
-class hkMemoryAllocator { public: virtual ~hkMemoryAllocator(); };
 class hkbAnimationBindingWithTriggers;
 
 struct hkResult
@@ -1133,7 +1109,6 @@ hkResult hkArrayBase<const hkbAnimationBindingWithTriggers*>::_reserveExactly(hk
 // @f4 0x141a81950
 namespace ns_hkArrayBase_hkbAssetBundle_reserveExactly {
 // src: placeholder name hkArrayBase_hkbAssetBundle_reserveExactly (the real member is an hkArray method; shape and callee from local disassembly)
-class hkMemoryAllocator;
 struct hkResult { int res; hkResult(int r) : res(r) {} };
 struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator &allocator, void *array, int numElem, int sizeElem); };
 struct hkArrayStub {
@@ -1166,7 +1141,6 @@ public:
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkContainerHeapAllocator {};
 
 class hkArrayUtil
 {
@@ -1174,14 +1148,6 @@ public:
     static void _reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
 };
 
-template <class Element>
-class hkArrayBase
-{
-protected:
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template <class Element, class Allocator>
 class hkArray : public hkArrayBase<Element>
@@ -1441,13 +1407,6 @@ struct LocalAlloc {
 struct Elem {
     uint8_t unk00[2];
 };
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {
 public:
@@ -1483,13 +1442,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[144];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {
@@ -1527,13 +1479,6 @@ struct LocalAlloc {
 struct Elem {
     uint8_t unk00[240];
 };
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {
 public:
@@ -1560,10 +1505,6 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 class hkContainerHeapAllocator;
 
-enum hkResultEnum
-{
-    HK_SUCCESS
-};
 
 struct hkResult
 {
@@ -1613,10 +1554,6 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 class hkContainerHeapAllocator;
 
-enum hkResultEnum
-{
-    HK_SUCCESS
-};
 
 struct hkResult
 {

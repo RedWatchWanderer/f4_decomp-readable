@@ -6,6 +6,8 @@
 #include <cfloat>
 #include "NiPoint3.h"
 #include "Setting.h"
+#include "MemoryManager.h"
+#include "NiObject.h"
 
 // @f4 0x141c370d0
 namespace ns_NiBSplineCompFloatInterpolator_CreateClone {
@@ -29,30 +31,11 @@ struct AllocContext
     }
 };
 
-class MemoryManager
-{
-protected:
-    static void __cdecl UpdateInitState(char* aBuffer, unsigned int* aInitFence);
-public:
-    void* Allocate(size_t aSize, unsigned int aAlignment, bool aAligned);
-
-    static MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-};
 
 class NiCloningProcess;
 class NiBSplineData;
 class NiBSplineBasisData;
 
-class NiObject : public NiRefObject
-{
-public:
-    virtual NiObject* CreateClone(NiCloningProcess& kCloning);
-};
 
 class NiBSplineFloatInterpolator : public NiObject
 {
@@ -127,7 +110,6 @@ public:
     ~ScopedMemoryContext() { etMemContextS=saved; }
     unsigned int saved;
 };
-class NiObject { public: virtual ~NiObject(); uint64_t refCount; };
 class NiInterpolator : public NiObject { public: float lastTime; };
 class NiBSplineData;
 class NiBSplineBasisData;

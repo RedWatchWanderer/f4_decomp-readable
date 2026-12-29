@@ -11,6 +11,8 @@
 #include "TESObjectREFR.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "NiAVObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140ca32e0
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -166,7 +168,6 @@ public:
   }
 };
 
-class NiAVObject;
 struct ViewCasterData {
   RefHandle hActivatePickRef, hMagnetismRef, hTelekinesisPickRef, hDialoguePickRef;
   NiAVObject *pAVObject, *pShapeCastAVObject;
@@ -409,17 +410,9 @@ public:
   BSUntypedPointerHandle& operator=(const BSUntypedPointerHandle& rhs) { iBits = rhs.iBits; return *this; }
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectHandle;
 
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        long count = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (!(count & 0x3ff)) DeleteThis();
-    }
-};
 struct ReferenceMethods {
     void* formAndReferenceMethods[92];
     BGSScene* (*GetCurrentScene)(const TESObjectREFR*);

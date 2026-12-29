@@ -9,6 +9,7 @@
 #include "MemoryManager.h"
 #include "shared/NiBinaryStream.h"
 #include "shared/NiTNewInterface.h"
+#include "NiPointer.h"
 
 // @f4 0x1427bcd50
 namespace ns_BSTextureSet_LoadBinary {
@@ -72,52 +73,12 @@ namespace ns_BSTextureSet_GetTexture {
 // already resolved this stores its texture; otherwise it falls back to the
 // texture set's own accessor for the requested texture type.
 
-// Private stand-ins until include/ has these types (Q5).
-// Gamebryo's reference-counted base.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&refCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&refCount));
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-    uint32_t refCount;
-};
 
 // src: PC_PDB_2019 (NiTexture)
 class NiTexture : public NiRefObject
 {
 };
 
-// Gamebryo's reference-counting pointer.
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* previous = _ptr;
-        T* object = other._ptr;
-        if (previous != object)
-        {
-            if (object)
-                object->IncRefCount();
-            _ptr = object;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* _ptr;
-};
 
 // src: PC_PDB_2019 (NiObject)
 class NiObject : public NiRefObject
@@ -433,10 +394,6 @@ extern "C" bool BSTextureSet_CompareTextureNames(Cls* self, Cls* other, uint32_t
 
 // @f4 0x1427bd080
 namespace ns_BSShaderTextureSet_LoadBinary {
-struct BSFixedString
-{
-    const char* data;
-};
 
 // The binary input of a stream.
 struct StreamInput
@@ -609,31 +566,6 @@ void BSShaderTextureSet_GetTextureFilename(Object* object, int32_t index)
 
 // @f4 0x1427bd2f0
 namespace ns_BSShaderTextureSet_GetTexture {
-// src: PDB 1.10.155 (NiPointer: the member m_pObject and the member Acquire; the constructors, assignment and destructor are the library's usual bodies)
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject) { if (apObject) apObject->IncRefCount(); }
-    NiPointer(const NiPointer& arPtr) : m_pObject(Acquire(arPtr.m_pObject)) {}
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    NiPointer& operator=(const NiPointer& arPtr)
-    {
-        if (m_pObject != arPtr.m_pObject) {
-            T* pkPrevious = m_pObject;
-            m_pObject = Acquire(arPtr.m_pObject);
-            if (pkPrevious)
-                pkPrevious->DecRefCount();
-        }
-        return *this;
-    }
-    bool operator==(const NiPointer& arPtr) const { return m_pObject == arPtr.m_pObject; }
-    bool operator!=(const NiPointer& arPtr) const { return m_pObject != arPtr.m_pObject; }
-
-    T* Acquire(T* apObject) { if (apObject) apObject->IncRefCount(); return apObject; }
-
-    T* m_pObject;
-};
 
 // src: RTTI (NiObject)
 class NiObject : public NiRefObject {

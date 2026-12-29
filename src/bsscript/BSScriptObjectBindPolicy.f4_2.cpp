@@ -7,6 +7,8 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include <string.h>
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x1426e3d10
 namespace ns_BSScript_ObjectBindPolicy_GetBoundInfoSize {
@@ -47,22 +49,6 @@ public:ScrapHeap* pScrapHeap;void* pBuffer;unsigned uiAllocSize;
 };
 void BSTArrayBase_ctor(BSTArrayBase*);
 void BSTArrayBase_dtor(BSTArrayBase*);
-template<class T>class BSTArrayConstIterator {
-protected:const T* pCurrent;
-public:
- BSTArrayConstIterator(const T* current):pCurrent(current){}
- BSTArrayConstIterator(const BSTArrayConstIterator& other):pCurrent(other.pCurrent){}
- ~BSTArrayConstIterator(){}
-};
-template<class T>class BSTArrayIterator:public BSTArrayConstIterator<T> {
-public:
- BSTArrayIterator(T* current):BSTArrayConstIterator<T>(current){}
- BSTArrayIterator(const BSTArrayIterator& other):BSTArrayConstIterator<T>(other){}
- T& operator*()const{return *const_cast<T*>(this->pCurrent);}
- BSTArrayIterator& operator++(){++this->pCurrent;return *this;}
- bool operator!=(const BSTArrayIterator& other)const{return this->pCurrent!=other.pCurrent;}
- ~BSTArrayIterator(){}
-};
 template<class T,class A=BSTArrayHeapAllocator>class BSTArray:public A,public BSTArrayBase {
 public:
  BSTArray(){BSTArrayBase_ctor(this);}

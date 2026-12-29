@@ -10,6 +10,12 @@
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/EffectSetting.h"
+#include "TESObjectREFR.h"
+#include "Actor.h"
+#include "MagicTarget.h"
+#include "BSSoundHandle.h"
 
 // @f4 0x140c79800
 namespace ns_PeakValueModifierEffect_ctor {
@@ -100,16 +106,6 @@ public:
     T* pPtr;
 };
 
-template <class T>
-struct BSTArrayIterator
-{
-    BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++() { ++pCurrent; return *this; }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-
-    T* pCurrent;
-};
 
 class ActiveEffect;
 
@@ -251,9 +247,7 @@ void PeakValueModifierEffect_OnAdd(void* apArg1, void* apArg2)
 // @f4 0x140c79ab0
 namespace ns_PeakValueModifierEffect_OnRemove {
 class ActiveEffect;
-class EffectSetting;
 class PeakValueModifierEffect;
-class TESObjectREFR;
 
 // Intrusive reference-counted smart pointer; the count lives in the pointee.
 template <class T, class RefManager>
@@ -901,11 +895,9 @@ enum ForEachResult {
 };
 }
 
-class Actor;
 class ActorValueInfo;
 class EffectItem;
 class MagicItem;
-class MagicTarget;
 class NiNode;
 class ReferenceEffect;
 class TESBoundObject;
@@ -982,11 +974,6 @@ public:
     ReferenceEffect* hitEffect;
 };
 
-struct BSSoundHandle {
-    uint32_t soundID;
-    bool assumeSuccess;
-    uint32_t state;
-};
 
 // src: PC_PDB_2019 0x140c4eb80 for QEffectSetting, modding-community layout.
 class ActiveEffect {

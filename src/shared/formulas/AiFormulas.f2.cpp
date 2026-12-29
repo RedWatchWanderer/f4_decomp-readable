@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <math.h>
 #include "shared/DetectionFormulaData.h"
+#include "Actor.h"
 
 // @f4 0x14065c080
 namespace ns_AiFormulas_RandomHour {
@@ -135,7 +136,6 @@ extern SettingT<GameSettingCollection> fSneakDetectionSizeNormal;
 extern SettingT<GameSettingCollection> fSneakDetectionSizeLarge;
 extern SettingT<GameSettingCollection> fSneakDetectionSizeVeryLarge;
 extern SettingT<GameSettingCollection> fSneakCombatMod;
-class Actor : public TESForm {};
 class TBO_InstanceData {
 public:
   virtual ~TBO_InstanceData();

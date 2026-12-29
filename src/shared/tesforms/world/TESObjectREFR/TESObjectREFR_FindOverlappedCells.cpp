@@ -14,6 +14,14 @@
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "BaseFormComponent.h"
 #include <new>
+#include "BSNonReentrantSpinLock.h"
+#include "BSPointerHandle.h"
+#include "BSSimpleList.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BGSObjectInstance.h"
+#include "BSFixedString.h"
+#include "shared/BGSObjectInstanceT.h"
+#include "shared/BSStaticStringT.h"
 
 // src: PC_PDB_2019 0x140410d00 (function name and parameter name)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -142,14 +150,11 @@ public:
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names (T0, I0, ...) are ours; bytes no
 // member names are gaps named by their offset)
-class BSNonReentrantSpinLock;
 class GameSettingCollection;
 class TESFullName;
 class TESObjectCELL;
 class TESObjectREFR;
 class TESWorldSpace;
-template <class T0, class TArg1> class BSPointerHandle;
-template <class T0> class BSSimpleList;
 template <int I0, int I1> class BSUntypedPointerHandle;
 template <class T0> class SettingT;
 
@@ -204,7 +209,6 @@ public:
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names (T0, I0, ...) are ours; bytes no
 // member names are gaps named by their offset)
-struct BSSpinLock;
 class TESFullName;
 class TESObjectCELL;
 class TESTexture;
@@ -264,13 +268,11 @@ class BGSAnimationSequencer;
 struct BGSBehaviorRootData;
 class BGSDecalGroup;
 class BGSDialogueBranch;
-class BGSEquipIndex;
 class BGSEquipSlot;
 class BGSInventoryList;
 class BGSKeyword;
 class BGSLoadFormBuffer;
 class BGSLocation;
-class BGSObjectInstance;
 class BGSOutfit;
 class BGSSaveFormBuffer;
 class BGSScene;
@@ -281,7 +283,6 @@ class BSAnimationGraphManager;
 struct BSAnimationUpdateData;
 enum BSEventNotifyControl;
 class BSFaceGenNiNode;
-class BSFixedString;
 class BSTArrayHeapAllocator;
 class BShkbAnimationGraph;
 class BipedAnim;
@@ -338,10 +339,7 @@ namespace MagicSystem
 {
     enum CastingSource;
 }
-template <class T0> class BGSObjectInstanceT;
-template <class T0, class TArg1> class BSPointerHandle;
 template <class T0> class BSScrapArray;
-template <int I0> class BSStaticStringT;
 template <class T0, class TArg1> class BSTArray;
 template <class T0, class TArg1> struct BSTDefaultScatterTable;
 template <class T0> class BSTEventSource;

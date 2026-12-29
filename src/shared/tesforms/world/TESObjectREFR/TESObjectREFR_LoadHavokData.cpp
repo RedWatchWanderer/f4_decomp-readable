@@ -12,6 +12,8 @@
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
 #include "BSExtraData.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/HandleManager.h"
 class TESObjectREFR;
 #include "BSPointerHandle.h"
 template <>
@@ -322,11 +324,6 @@ public:
     ExtraDismemberedLimbs* GetDismembermentExtra();
 };
 
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();
-    void* pScrapHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {
@@ -502,7 +499,6 @@ namespace ActorUtils
     bool IsImmobile(const TESObjectREFR& arRef);
 }
 
-class HandleManager;
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
 {

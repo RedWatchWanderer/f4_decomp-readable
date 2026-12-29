@@ -22,7 +22,6 @@ namespace ns_hkTrackerLayoutCalculator_addHandler {
 // hkTrackerLayoutCalculator::addHandler
 // src: PC_PDB_2019 0x141abcd00
 
-struct hkStringMapOperations;
 
 template <typename Operations, typename Allocator>
 class hkCachedHashMap {
@@ -161,15 +160,6 @@ struct hkTrackerLayoutBlock
     int m_arraySize;                        // 0x18
 };
 
-struct hkContainerTempAllocator;
-template <class T, class A>
-class hkArray
-{
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class hkTrackerLayoutCalculator
 {
@@ -561,44 +551,9 @@ public:
 
 extern "C" hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 
-struct hkContainerTempAllocator {
-    static inline hkMemoryAllocator& get() {
-        return hkContainerTempAllocator_s_alloc;
-    }
-};
 
-struct hkContainerHeapAllocator {};
 
-template <typename T, typename Allocator = hkContainerHeapAllocator>
-class hkArray {};
 
-class hkStringBuf {
-public:
-    char* m_string;
-    int m_length;
-    int m_capacityAndFlags;
-    char m_realBuf[128];
-
-    enum {
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    inline hkStringBuf() {
-        m_string = m_realBuf;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG | 128;
-        m_length = 1;
-        m_realBuf[0] = 0;
-    }
-
-    inline ~hkStringBuf() {
-        m_length = 0;
-        if (m_capacityAndFlags >= 0) {
-            hkContainerTempAllocator::get().bufFree(m_string, m_capacityAndFlags & 0x3fffffff);
-        }
-        m_string = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-};
 
 class hkTrackerTypeTreeNode;
 
@@ -1030,10 +985,7 @@ namespace ns_hkTrackerLayoutCalculator_calcMemberNames_hkStringBuf {
 // src: PC_PDB_2019 0x141abebc0
 // hkTrackerLayoutCalculator::_calcMemberNames
 
-struct hkContainerHeapAllocator { char m_reserved; };
 
-template <typename T, typename A>
-class hkArray { char m_data[16]; };
 
 class hkTrackerTypeTreeNode
 {
@@ -1237,9 +1189,6 @@ void addName(const hkArray<char, hkContainerHeapAllocator>& arName, hkArray<char
 namespace ns_hkStorageStringMap_hkTrackerLayoutHandler_hkContainerHeapAllocator_ctor {
 // src: PC_PDB_2019 0x141abf1d0
 
-struct hkContainerHeapAllocator
-{
-};
 
 class hkTrackerLayoutHandler
 {
@@ -1263,9 +1212,6 @@ template class hkStringMap<hkTrackerLayoutHandler*, hkContainerHeapAllocator>;
 
 // @f4 0x141abf1f0
 namespace ns_hkStringMap_hkTrackerLayoutHandler_hkContainerHeapAllocator_ctor {
-class hkStringMapOperations
-{
-};
 
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(void* pThis, hkStringMapOperations operations);
 
@@ -1280,13 +1226,6 @@ void* hkStringMap_hkTrackerLayoutHandler_hkContainerHeapAllocator_ctor(void* pTh
 namespace ns_hkArray_hkMemoryTracker_TypeDefinition_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141abf400)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1318,13 +1257,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_hkTrackerLayoutBlock_hkContainerTempAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141abf460)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerTempAllocator_s_alloc;
 
@@ -1620,37 +1552,7 @@ void hkTrackerJobQueueLayoutHandler_operator_new(unsigned long long value)
 namespace ns_hkTrackerPadSpuLayoutHandler_operator_new {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-class hkMemoryRouter {
-public:
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    hkMemoryAllocator* m_heap;   // 58
-};
 
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    uint16_t m_referenceCount;    // 08
-    uint16_t m_memSizeAndFlags;   // 0a
-    uint32_t m_pad;
-};
 class hkTrackerPadSpuLayoutHandler : public hkReferencedObject {
 public:
     static void* operator new(size_t nbytes);
@@ -1728,26 +1630,7 @@ void hkTrackerQueueLayoutHandler_operator_new(unsigned long long value)
 namespace ns_hkTrackerRefPtrLayoutHandler_operator_new {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
-// Havok's allocator interface: slot 0 is the destructor, slot 1 allocates a block.
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-};
 
-// Each thread's allocators; heap() serves the class allocators of Havok objects.
-class hkMemoryRouter {
-public:
-    hkMemoryAllocator& heap() { return *m_heap; }
-
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-
-    char m_stackAndTemp[0x58];
-    hkMemoryAllocator* m_heap;
-
-    // s_memoryRouter: the thread-local slot that holds each thread's router
-    static unsigned long hkMemoryRouter_s_memoryRouter;
-};
 
 class hkTrackerLayoutHandler {
 public:
@@ -2581,24 +2464,8 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x141ac04c0
 namespace ns_hkArrayBase_hkTrackerLayoutBlock_append {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
 
-    hkResultEnum m_enum;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -2778,7 +2645,6 @@ Object* hkArrayBase_hkTrackerTypeLayout_Member_expandOne(EntryArray* array, void
 
 // @f4 0x141ac06e0
 namespace ns_hkArrayBase_void_pushBack_hkTrackerLayoutCalculator {
-class hkMemoryAllocator;
 
 // src: PC_PDB_2019 (hkArrayUtil::_reserveMore)
 struct hkArrayUtil
@@ -2927,22 +2793,11 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 namespace ns_hkStorageStringMap_hkTrackerLayoutHandler_hkContainerHeapAllocator_clear {
 typedef unsigned __int64 hkUlong;
 
-class hkBool {
-public:
-    hkBool() {}
-    hkBool(bool b) : m_bool(static_cast<char>(b)) {}
-
-    operator bool() const { return m_bool != 0; }
-
-    char m_bool;
-};
 
 class hkMemoryAllocator;
 class hkTrackerLayoutHandler;
 class Dummy;
 
-struct hkContainerHeapAllocator {};
-struct hkStringMapOperations {};
 
 namespace hkString {
 void strFree(char* s, hkMemoryAllocator& a);
@@ -3001,13 +2856,6 @@ void hkStorageStringMap<hkTrackerLayoutHandler*, hkContainerHeapAllocator>::clea
 namespace ns_hkArray_clearAndDeallocate_hkMemoryTracker {
 // src: PC_PDB_2019 0x140060630 (twin 0x141ac0950)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -3015,22 +2863,6 @@ struct Elem {
     uint64_t f;
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkMemoryTracker
@@ -3039,13 +2871,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_hkTrackerLayoutBlock_hkContainerTempAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x141ac09b0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerTempAllocator_s_alloc;
 
@@ -3174,19 +2999,9 @@ extern uint32_t hkContainerHeapAllocator_s_alloc;
 class Dummy;
 
 // src: PC_PDB_2019 0x141654ea0
-class hkMemoryAllocator;
 
-// src: PC_PDB_2019 hkBool
-class hkBool {
-public:
-    operator bool() const { return m_bool != 0; }
-
-private:
-    char m_bool;
-};
 
 // src: PC_PDB_2019 hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator>
-struct hkContainerHeapAllocator;
 
 // src: PC_PDB_2019 hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator>
 template <class Operations, class Allocator>
@@ -3331,10 +3146,6 @@ template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 // @f4 0x141ac0df0
 namespace ns_hkArray_hkMemoryTracker_TypeDefinition_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -3344,13 +3155,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[8];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {

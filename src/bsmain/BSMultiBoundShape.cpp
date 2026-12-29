@@ -6,6 +6,7 @@
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
+#include "MemoryManager.h"
 
 // @f4 0x141cc2bb0
 namespace ns_BSMultiBoundShape_LoadBinary {
@@ -351,7 +352,6 @@ inline NiRefObject::~NiRefObject() {
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
 }
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);

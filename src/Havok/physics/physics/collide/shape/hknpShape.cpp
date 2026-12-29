@@ -8,6 +8,11 @@
 #include "shared/GameObject.h"
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
+#include "hknpCollisionTypes.h"
+#include "hkPlanarPrelude.h"
+#include "shared/StringBuffer.h"
+#include "hknpSolverInfo.h"
+#include "havok_base.h"
 
 // @f4 0x1414d8550
 namespace ns_hknpShape_ctor {
@@ -91,30 +96,9 @@ namespace ns_hknpShape_getType {
 
 extern "C" void __debugbreak(void);
 
-struct hknpShapeType {
-    enum Enum {
-        HKNP_SHAPE_TYPE_NONE = 0,
-        HKNP_SHAPE_TYPE_INVALID = 0x15
-    };
-};
 
-class hkOstream {
-public:
-    virtual ~hkOstream() throw();
-    hkOstream& operator<<(char const* str) throw();
-    char pad[0x18];
-};
 
-class hkErrStream : public hkOstream {
-public:
-    hkErrStream(void* buf, int bufSize) throw();
-    virtual ~hkErrStream() throw();
-};
 
-class hkError {
-public:
-    static int messageError(int id, char const* desc, char const* file, int line) throw();
-};
 
 class hknpShape {
 public:
@@ -363,9 +347,6 @@ int hknpShape_getNumberOfFaces()
 
 // @f4 0x1414d8980
 namespace ns_hknpShape_getFaceInfo {
-struct StringBuffer {
-    uint8_t data[0x20];
-};
 
 extern const char str_Not_implemented[];
 extern const char str_Collide_Shape_hknpShape_cpp[];
@@ -632,8 +613,6 @@ void hknpShape_queryAabbImpl_hknpCollisionQueryCollector()
 
 // @f4 0x1414d9640
 namespace ns_hknpShape_selectLevelOfDetail {
-struct hknpSolverInfo;
-struct hknpCdBody;
 
 class hknpShape
 {
@@ -1067,29 +1046,7 @@ inline hkMemoryRouter& hkMemoryRouter::getInstance()
     return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
 }
 
-template <typename T, typename Allocator>
-class hkArray
-{
-public:
-    ~hkArray()
-    {
-        m_size = 0;
-        if (m_capacityAndFlags >= 0)
-            Allocator::get().bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * (int)sizeof(T));
-        m_data = 0;
-        m_capacityAndFlags = (int)0x80000000;
-    }
 
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {

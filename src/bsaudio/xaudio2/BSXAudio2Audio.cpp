@@ -22,6 +22,8 @@
 #include "shared/ChainTarget.h"
 #include "shared/InitializedOwner.h"
 #include "shared/ScatterEntry.h"
+#include "shared/BSAudio.h"
+#include "BSFixedString.h"
 
 // @f4 0x141af1270
 namespace ns_BSXAudio2Audio_GetSystemName {
@@ -715,8 +717,6 @@ unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** item, void* arg3, v
 
 // @f4 0x141af23f0
 namespace ns_AutoRegisterCreator_ctor_BSXAudio2Audio {
-class BSAudio;
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class BSXAudio2Audio;

@@ -20,6 +20,9 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/Part.h"
 #include "shared/RegisteredObject.h"
+#include "BSTEventSink.h"
+#include "shared/BSTValueRequestEvent.h"
+#include "BSTEventSource.h"
 
 // @f4 0x140a486e0
 namespace ns_HUDMessagesModel_lambda_3917b636_operator_call {
@@ -68,18 +71,11 @@ struct HUDInventoryChangeMessageEvent;
 struct ShowHUDMessageEvent;
 struct ClearHUDMessagesEvent;
 struct HUDModeEvent;
-class CanDisplayNextHUDMessage;
-class HasHUDMessagesEvent;
 class ShowingFeaturedItemVaultBoyEvent;
 struct ThrottleMessageData;
 struct HUDModeInitParams;
 
 template <class E> class BSTEventSource;
-template <class E> class BSTEventSink {
-public:
-    virtual ~BSTEventSink() throw() {}
-    virtual int ProcessEvent(const E&, BSTEventSource<E>*) = 0;
-};
 template <class E> class BSTEventSource {
 public:
     void RegisterSink(BSTEventSink<E>* pSink) throw();
@@ -1158,9 +1154,6 @@ LockedLists140A4A230::LockedLists140A4A230() : flag(false)
 namespace ns_BSTOptional_ShowHUDMessageEvent_ctor_HUDMessagesModel {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-struct BSFixedString {
-    void* data;
-};
 
 struct BSTOptional_ShowHUDMessageEvent_ctor_HUDMessagesModel_Struct {
     BSFixedString str0;
@@ -1193,9 +1186,6 @@ extern "C" BSTOptional_ShowHUDMessageEvent_ctor_HUDMessagesModel_Struct* BSTOpti
 namespace ns_BSTValueEvent_ShowHUDMessageEvent_ctor {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-struct BSFixedString {
-    void* data;
-};
 
 struct BSTOptional_ShowHUDMessageEvent_ctor_HUDMessagesModel_Struct {
     BSFixedString str0;
@@ -1417,9 +1407,6 @@ EventSource::EventSource()
 namespace ns_HUDMessageDisplayDataEvent_ctor {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-struct BSFixedString {
-    void* data;
-};
 
 struct BSTOptional_ShowHUDMessageEvent_ctor_HUDMessagesModel_Struct {
     BSFixedString str0;
@@ -1822,7 +1809,6 @@ void HUDMessageDisplayDataEvent_dtor(OptionalStringPairF18* optional)
 // @f4 0x140a4b090
 namespace ns_BSTEventSink_HUDInventoryChangeMessageEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -1856,7 +1842,6 @@ void* BSTEventSink<HUDInventoryChangeMessageEvent>::BSTEventSink_HUDInventoryCha
 // @f4 0x140a4b0e0
 namespace ns_BSTEventSink_ShowHUDMessageEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -1897,7 +1882,6 @@ void MemoryManager_Deallocate(void* a, void* sink, uint32_t c);
 }
 
 class HUDMessageDisplayDataEvent {};
-template <class T> class BSTValueRequestEvent {};
 
 template <class T>
 class BSTEventSink {
@@ -1923,13 +1907,11 @@ template class BSTEventSink<BSTValueRequestEvent<HUDMessageDisplayDataEvent>>;
 // @f4 0x140a4b180
 namespace ns_BSTEventSink_CanDisplayNextHUDMessage_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class CanDisplayNextHUDMessage;
 
 // src: RTTI (BSTEventSink<CanDisplayNextHUDMessage>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1957,13 +1939,11 @@ void* BSTEventSink<CanDisplayNextHUDMessage>::BSTEventSink_CanDisplayNextHUDMess
 // @f4 0x140a4b1d0
 namespace ns_BSTEventSink_HasHUDMessagesEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class HasHUDMessagesEvent;
 
 // src: RTTI (BSTEventSink<HasHUDMessagesEvent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1995,7 +1975,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
@@ -2055,7 +2034,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>

@@ -15,6 +15,9 @@
 #include "shared/MovementArbiter.h"
 #include "shared/Position.h"
 #include "shared/StaticObject.h"
+#include "shared/RefObject.h"
+#include "BSFixedString.h"
+#include "shared/IMovementPlannerAgent.h"
 
 // @f4 0x14253afe0
 namespace ns_MovementPlannerArbiter_ctor {
@@ -462,8 +465,6 @@ void MovementPlannerArbiter::MovementPlannerArbiter_UpdateLargeDelta(Input* inpu
 
 // @f4 0x14253b450
 namespace ns_MovementPlannerArbiter_AddAgent {
-class BSFixedString;
-struct IMovementPlannerAgent;
 
 // The engine's dynamic array: the allocator holds the buffer, BSTArrayBase the element count.  src: PC_PDB_2019 (layout)
 template <class T, class Allocator>
@@ -1381,10 +1382,8 @@ uint32_t ObjectArray::Find_IMovementPlannerAgent_BSTArrayHeapAllocator_IMovement
 
 // @f4 0x14253d640
 namespace ns_AutoRegisterCreator_ctor_MovementPlannerArbiter {
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class MovementArbiter;
 class MovementPlannerArbiter;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
@@ -1990,7 +1989,6 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementArbiter;
 
 // src: RTTI (IBSTCreator<MovementArbiter>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -2023,7 +2021,6 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementArbiter;
 
 // src: RTTI (IBSTCreator<MovementArbiter>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -2056,7 +2053,6 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementArbiter;
 
 // src: RTTI (IBSTCreator<MovementArbiter>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -2083,7 +2079,6 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterMovementArbiterCreator_scalar_de
 
 // @f4 0x14253e1a0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementPlannerArbiter {
-class MovementArbiter;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -2895,13 +2890,6 @@ void BSTArray<Delta, BSTAlignedScrapArrayAllocator<16>::Allocator>::DestructItem
 
 // @f4 0x14253eaa0
 namespace ns_VisitReturnData_GetFirst_BSTSmartPointer {
-// Refcounted object stored by the visited array: vptr at +0, refcount at +8.
-// src: reasoned (same pointee shape as the other intrusive-refcount BSTSmartPointer claims)
-class RefObject {
-public:
-    virtual ~RefObject();
-    volatile long refCount;   // +0x08
-};
 
 // The visited container: byte data block at +8, element count at +0x18.
 // src: reasoned

@@ -13,6 +13,9 @@
 #include <math.h>
 #include <string.h>
 #include <new>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTSetKeyValuePolicy.h"
+#include "shared/SetForEachConstShimFunctor.h"
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -144,11 +147,7 @@ public:
     bool bPredestroyed;
 };
 
-struct BSTScatterTableDefaultKVStorage {
-};
 
-struct BSTSetKeyValuePolicy {
-};
 
 template <class K, class V, class Storage>
 struct BSTScatterTableEntry {
@@ -559,12 +558,6 @@ public:
 template <class K, class V>
 struct BSTDefaultScatterTable;
 
-template <class F>
-struct SetForEachConstShimFunctor {
-    SetForEachConstShimFunctor(const F& functor) : pFunctor(&functor) {}
-
-    const F* pFunctor;
-};
 
 // the walk over the repeater's transmitters: re-registers each of them
 struct RegisterRepeatedLambda {

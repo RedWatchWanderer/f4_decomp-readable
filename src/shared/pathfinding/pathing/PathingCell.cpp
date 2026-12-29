@@ -14,6 +14,8 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/PathingCellInfo.h"
 #include "shared/PolymorphicObject.h"
+#include "shared/Form.h"
+#include "TESForm.h"
 
 // @f4 0x140776160
 namespace ns_PathingCell_ctor {
@@ -311,11 +313,6 @@ extern "C" void* PathingCell_GetInteriorCell(PathingCell_GetInteriorCell_Struct*
 
 // @f4 0x1407764d0
 namespace ns_PathingCell_GetExteriorCell {
-struct Form
-{
-    uint8_t unk00[0x1a];
-    uint8_t formType; // 0x1a
-};
 
 extern void* BSTSingletonSDMBase_pinstanceS_Pathing;
 
@@ -351,12 +348,6 @@ void* Object::PathingCell_GetExteriorCell() const
 
 // @f4 0x140776520
 namespace ns_PathingCell_GetCell {
-class TESForm
-{
-public:
-    uint8_t pad00[0x1a];
-    uint8_t cFormType;
-};
 
 class TESObjectCELL : public TESForm
 {

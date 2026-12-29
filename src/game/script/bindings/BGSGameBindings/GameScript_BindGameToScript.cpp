@@ -1,9 +1,9 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "Actor.h"
+#include "BSFixedString.h"
 
-class Actor;
-class BSFixedString;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised

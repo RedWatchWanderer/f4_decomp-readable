@@ -13,6 +13,7 @@
 #include "shared/Collector.h"
 #include "shared/Form.h"
 #include "shared/ManagedObject.h"
+#include "shared/HandleEntry.h"
 
 // @f4 0x140f9ab30
 namespace ns_BSDirectAtModifierInterface_lambda_3917b636_operator_call {
@@ -257,14 +258,6 @@ int BSDirectAtModifierInterface_lambda_98b78308_operator_call(void* apArg1)
 
 // @f4 0x140f9b3e0
 namespace ns_BSDirectAtModifierInterface_lambda_ed34933f_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -436,11 +429,6 @@ void init_bhkConvert_vHk2BSScaleSC_BSDirectAtModifierInterface()
 
 // @f4 0x142be7f70
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDirectAtModifierInterface {
-// A handle-table slot: the object it points at; slots are 16 bytes apart.
-struct HandleEntry {
-    void* object;
-    uint64_t pad08;
-};
 
 // A reference-counted object with a virtual "delete this" at vtable slot 1.
 struct RefObject {

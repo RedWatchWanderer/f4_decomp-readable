@@ -78,10 +78,6 @@ namespace ns_hkLocalFrame_getLocalPosition {
 // src: PC_PDB_2019 0x14198b690
 // hkLocalFrame::getLocalPosition
 
-struct __declspec(align(16)) hkVector4f
-{
-    __m128 m_quad;
-};
 
 struct __declspec(align(16)) hkTransformf
 {
@@ -112,59 +108,11 @@ void hkLocalFrame::getLocalPosition(hkVector4f& position) const
 namespace ns_hkLocalFrame_getDescendants {
 typedef float hkReal;
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
 
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
 
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
 
-    void _pushBack(hkMemoryAllocator& alloc, const T& t)
-    {
-        if (m_size == getCapacity())
-        {
-            hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-        }
-        m_data[m_size] = t;
-        m_size++;
-    }
 
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject();
-};
-
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    virtual void __first_virtual_table_function__();
-    virtual const void* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
-
-    unsigned int m_memSizeAndRefCount;
-};
-
-class hkTransformf;
-class hkVector4f;
 class hkLocalFrameCollector;
 class hkLocalFrameGroup;
 
@@ -228,10 +176,6 @@ void hkSimpleLocalFrame_getLocalTransform(SourceData* source, __m128* destinatio
 namespace ns_hkSimpleLocalFrame_setLocalTransform {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
-struct hkTransformf
-{
-    __m128 data[4];
-};
 
 class hkSimpleLocalFrame
 {
@@ -249,11 +193,6 @@ void hkSimpleLocalFrame_setLocalTransform(hkSimpleLocalFrame* object, const hkTr
 
 // @f4 0x14198b900
 namespace ns_hkSimpleLocalFrame_getLocalPosition {
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
 class hkTransformf
 {

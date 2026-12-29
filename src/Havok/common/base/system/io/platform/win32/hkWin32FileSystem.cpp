@@ -7,6 +7,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "havok_base.h"
 
 // @f4 0x1416dcfe0
 namespace ns_hkWin32FileSystem_openReader {
@@ -290,16 +291,6 @@ uint64_t * Win32Impl_ctor(uint64_t *argument1,uint64_t argument2,uint64_t argume
 
 // @f4 0x1416dd860
 namespace ns_hkArray_wchar_t_hkContainerTempAllocator_dtor {
-// src: PC_PDB_2019 0x1416dd860
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void Free(void* p, int numBytes);
-};
 
 class hkContainerTempAllocator
 {
@@ -577,13 +568,6 @@ void Array::hkArrayBase_wchar_t_clearAndDeallocate(Allocator* allocator)
 
 // @f4 0x1416ddef0
 namespace ns_hkArray_wchar_t_hkContainerTempAllocator_clearAndDeallocate {
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 extern "C" extern const void* hkContainerTempAllocator_s_alloc[];
 
 struct hkArray48 {

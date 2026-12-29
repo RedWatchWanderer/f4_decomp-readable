@@ -9,6 +9,8 @@
 #include <stddef.h>
 #include "MemoryManager.h"
 #include "shared/OwnedRef.h"
+#include "NiPointer.h"
+#include "shared/NiTMapItem.h"
 
 // @f4 0x141c3b3b0
 namespace ns_NiKeyframeManager_LinkObject {
@@ -336,12 +338,6 @@ void* NiMalloc_uint64(uint32_t bytes) throw();
 
 class NiSequence;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* object;
-};
 
 template <class T>
 class NiTPointerAllocator
@@ -710,24 +706,6 @@ extern "C" void NiTStringTemplateMap_ClearValue_NiPointer(NiTStringTemplateMap_C
 
 // @f4 0x141c3bcb0
 namespace ns_NiTPointerMap_char_NiPointer_NiSequence_DeleteItem {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -1013,14 +991,6 @@ public:
 };
 
 template <class T> class NiTPointerAllocator;
-template <class K, class V>
-class NiTMapItem
-{
-public:
-    NiTMapItem* m_pkNext;
-    K m_key;
-    V m_val;
-};
 
 template <class Allocator, class K, class V>
 class NiTMapBase

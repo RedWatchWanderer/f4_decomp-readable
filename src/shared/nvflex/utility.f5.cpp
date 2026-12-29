@@ -18,6 +18,7 @@
 #include "havok_base.h"
 #include <intrin.h>
 #include <string.h>
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1402751e0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -29,39 +30,9 @@ namespace ns_NVFlex_convertCompressedMeshShape {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
 class hknpShapeCollectorWithInplaceTriangle;
-class hknpConvexShape;
 class hknpCapsuleShape;
 struct FlexTriangleMesh;
 
-// src: Havok 2014.1.0 SDK, hknpShapeType (hk_classes.txt)
-struct hknpShapeType
-{
-    enum Enum
-    {
-        CONVEX = 0,
-        CONVEX_POLYTOPE = 1,
-        SPHERE = 2,
-        CAPSULE = 3,
-        TRIANGLE = 4,
-        COMPRESSED_MESH = 5,
-        EXTERN_MESH = 6,
-        STATIC_COMPOUND = 7,
-        DYNAMIC_COMPOUND = 8,
-        HEIGHT_FIELD = 9,
-        COMPRESSED_HEIGHT_FIELD = 10,
-        SCALED_CONVEX = 11,
-        MASKED = 12,
-        MASKED_COMPOUND = 13,
-        LOD = 14,
-        DUMMY = 15,
-        USER_0 = 16,
-        USER_1 = 17,
-        USER_2 = 18,
-        USER_3 = 19,
-        NUM_SHAPE_TYPES = 20,
-        INVALID = 21
-    };
-};
 
 // src: Havok 2014.1.0 SDK, hknpShape (layout and virtual slots from the PDB
 // record for this row); a private stand-in until include/ has the type.
@@ -278,9 +249,6 @@ template <typename TMapKey, typename TMapValue, typename TMapTable> class BSTHas
 
 // src: PC_PDB_2019 0x141736ea0
 struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
-{
-};
 struct FlexCollisionPlane
 {
     float mPlane[4];
@@ -757,9 +725,6 @@ namespace ns_NVFlex_getConvexShape {
 
 // src: PC_PDB_2019 0x141736ea0
 struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
-{
-};
 
 namespace NVFlex
 {

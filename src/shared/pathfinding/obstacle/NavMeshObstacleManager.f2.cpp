@@ -18,6 +18,7 @@
 #include <math.h>
 #include <float.h>
 #include <DirectXMath.h>
+#include "hknpCollisionTypes.h"
 
 // @f4 0x14075bf80
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
@@ -41,24 +42,8 @@ namespace ns_NavMeshObstacleManager_UpdateObstacleData {
 
 using namespace DirectX;
 
-struct hknpBodyId : hkHandle<hkUint32, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {
-    explicit inline hknpBodyId(int id = 0x7fffffff) : hkHandle(id) {}
-};
 
-class hknpShape : public hkReferencedObject {
-public:
-    virtual int getType() const;
-    virtual int calcSize() const;
-    virtual void calcAabb(const hkTransformf& transform, hkAabb& aabbOut) const;
-};
 
-class hknpBody {
-public:
-    hkTransformf m_transform;          // 0x0
-    unsigned m_flags;                  // 0x40
-    unsigned m_collisionFilterInfo;    // 0x44
-    const hknpShape* m_shape;          // 0x48
-};
 
 class bhkNPCollisionObject : public NiRefObject {
 public:

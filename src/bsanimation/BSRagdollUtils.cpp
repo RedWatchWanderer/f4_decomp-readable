@@ -15,6 +15,9 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "havok_base.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/BSTScatterTableEntry.h"
 
 // @f4 0x141734a60
 namespace ns_hkbnpSerializedRagdollInterfaceClass_ctor {
@@ -206,11 +209,6 @@ void hkBaseObject::__vtable_slot_15__()
 
 // @f4 0x141734cc0
 namespace ns_hkbnpSerializedRagdollInterface_setRigidBodyDisabled {
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    unsigned int m_memSizeAndRefCount;
-};
 
 class hkbRagdollInterface {
 public:
@@ -364,15 +362,6 @@ namespace ns_hkbnpRagdollScaledSkeleton_ctor {
 // src: PC_PDB_2019 0x141734f50 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-class hkReferencedObject
-{
-public:
-    hkReferencedObject() : unk08((uint32_t)0xffff0001) {}
-    virtual ~hkReferencedObject();
-
-    uint32_t unk08;   // 08
-    uint8_t pad0C[0x4];
-};
 
 class hkbnpRagdollScaledSkeleton : public hkReferencedObject
 {
@@ -445,9 +434,6 @@ struct RagdollSkeletonRemapData  // src: PDB 1.10.155
     ScatterTable table;
 };
 
-struct NoOpPreviousValueFunctor  // src: PDB 1.10.155
-{
-};
 
 // <lambda_8ecb477d8725a578874f83be5429c01e>::operator()  // src: PC_PDB_2019 0x141734fd0
 int BSRagdollUtils_lambda_8ecb477d_operator_call(RagdollSkeletonRemapData** aOwner, unsigned short aNewBoneIdx, short a3)
@@ -861,34 +847,8 @@ namespace ns_hkbRagdollInterface_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsSlot);
 extern unsigned int hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter's thread-local slot index
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(unsigned int numBytes);                // +0x08
-    virtual void blockFree(void* memory, unsigned int numBytes);     // +0x10
-};
 
-struct hkMemoryRouter
-{
-    static hkMemoryRouter& getInstance()
-    {
-        return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    }
 
-    hkMemoryAllocator& heap() { return *m_heap; }
-
-    char m_stack[0x58];
-    hkMemoryAllocator* m_heap;   // +0x58
-};
-
-// The Havok object root; its destructor is the last one to run and so the vtable the
-// object is left with.
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
 // The size the object was allocated with rides in the header word right under the
 // reference count; 0xFFFF means "not recorded".
@@ -1189,10 +1149,6 @@ template <class T>
 struct BSTScatterTableDefaultHashPolicy {
 };
 
-// src: PC_PDB_2019 (BSTScatterTableEntry<K,V,Storage>)
-template <class K, class V, class Storage>
-struct BSTScatterTableEntry {
-};
 
 // src: PC_PDB_2019 (BSTScatterTableTraits<Key,Value,Storage,HashPolicy,Allocator,MaxLoad>)
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, int MaxLoad>

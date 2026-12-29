@@ -12,6 +12,10 @@
 #include "hkAabb16.h"
 #include <float.h>
 #include "shared/HashSlot.h"
+#include "shared/hknpConstraintIdDiscriminant.h"
+#include "shared/hknpBodyIdDiscriminant.h"
+#include "shared/hkpSolverResults.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1418f6eb0
 namespace ns_hknpConstraintAtomSolverSetup_ConstraintStates_ctor {
@@ -412,8 +416,6 @@ namespace ns_hknpConstraintAtomSolverSetup_buildJacobiansSt {
 
 struct hknpSolverIdDiscriminant;
 typedef hkHandle<unsigned, 0x7fffffff, hknpSolverIdDiscriminant> hknpSolverId;
-struct hknpConstraintIdDiscriminant;
-struct hknpBodyIdDiscriminant;
 typedef hkHandle<unsigned, 0x7fffffff, hknpConstraintIdDiscriminant> ConstraintId;
 typedef hkHandle<unsigned, 0x7fffffff, hknpBodyIdDiscriminant> BodyId;
 struct hknpBody {
@@ -431,7 +433,6 @@ struct hknpBody {
 
 struct hkpConstraintAtom;
 struct hkpConstraintRuntime;
-struct hkpSolverResults;
 struct hknpImmediateConstraintIdDiscriminant;
 typedef hkHandle<unsigned short, 0xffff, hknpImmediateConstraintIdDiscriminant> ImmediateConstraintId;
 struct hkpConstraintData;
@@ -701,7 +702,6 @@ class hknpMotionManager;
 
 struct hknpBodyIdBaseDiscriminant;
 struct hknpMotionIdBaseDiscriminant;
-struct hknpConstraintIdDiscriminant;
 struct hknpImmediateConstraintIdDiscriminant;
 struct hknpSolverIdDiscriminant;
 
@@ -709,19 +709,7 @@ typedef hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> hknpCon
 typedef hkHandle<unsigned short, 65535, hknpImmediateConstraintIdDiscriminant> hknpImmediateConstraintId;
 typedef hkHandle<unsigned int, 2147483647, hknpSolverIdDiscriminant> hknpSolverId;
 
-// src: PC_PDB_2019
-struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
-{
-    __forceinline hknpBodyId() {}
-    __forceinline hknpBodyId(int v) : hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>(v) {}
-};
 
-// src: PC_PDB_2019
-struct hknpMotionId : public hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant>
-{
-    __forceinline hknpMotionId() {}
-    __forceinline hknpMotionId(int v) : hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant>(v) {}
-};
 
 // src: Havok 2014.1.0 (hkpSolverResults.h)
 class hkpSolverResults
@@ -1856,13 +1844,6 @@ void hkAlgorithm::explicitStackQuickSort<hknpConstraintAtomSolverSetup::Constrai
 namespace ns_hkArray_dtor_hknpConstraintAtomSolverSetup_ConstraintState_hkContainerTempAllocator {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418f8e90)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerTempAllocator_s_alloc;
 
@@ -1963,14 +1944,6 @@ HashSlot* hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintState_reserve(Hash
 
 // @f4 0x1418f9090
 namespace ns_hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintState_setSize {
-class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
 struct Elem {
     uint8_t unk00[8];
 };
@@ -1998,24 +1971,8 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 
 // @f4 0x1418f90f0
 namespace ns_hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintState_setSize_2 {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
 
-    hkResultEnum m_enum;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
 
 class hkArrayUtil
 {
@@ -2067,15 +2024,7 @@ public:
     int m_capacityAndFlags;
 };
 
-template<typename TYPE, TYPE INVALID_VALUE, typename DISCRIMINANT>
-struct hkHandle
-{
-    void operator=(const hkHandle& other) { m_value = other.m_value; }
 
-    TYPE m_value;
-};
-
-struct hknpConstraintIdDiscriminant;
 
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
 
@@ -2097,13 +2046,6 @@ template void hkArrayBase<hknpConstraintAtomSolverSetup::ConstraintState>::_setS
 namespace ns_hkArray_clearAndDeallocate_hknpConstraintAtomSolverSetup_ConstraintState_hkContainerTempAllocator {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418f91d0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerTempAllocator_s_alloc;
 
@@ -2202,10 +2144,6 @@ HashSlot* hkArray_reserve_ConstraintState(HashTable* table, HashSlot* slot, int 
 // @f4 0x1418f9490
 namespace ns_hkArray_setSize_hknpConstraintAtomSolverSetup_ConstraintState_hkContainerHeapAllocator {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -2215,13 +2153,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[8];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {
@@ -2288,9 +2219,6 @@ class hkArray : public hkArrayBase<T> {
 public:
     void setSize(int size, const T& fill);
 };
-template <typename T, T INVALID, typename D>
-struct hkHandle { hkHandle& operator=(const hkHandle& o) { m_value = o.m_value; return *this; } T m_value; };
-struct hknpConstraintIdDiscriminant;
 class hknpConstraintAtomSolverSetup { public: struct ConstraintState { unsigned short m_islandIndex; unsigned short m_linkIndex; hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> m_constraintId; }; };
 typedef hknpConstraintAtomSolverSetup::ConstraintState CState;
 

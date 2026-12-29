@@ -22,6 +22,10 @@
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableCounts.h"
 #include "shared/TableEntry.h"
+#include "shared/ScatterEntry.h"
+#include "Setting.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // @f4 0x1401b2cf0
 namespace ns_BGSLocalizedString_ctor {
@@ -496,7 +500,6 @@ void BGSLocalizedStrings_InitSDM()
 
 // @f4 0x1401b3bb0
 namespace ns_BGSLocalizedStrings_KillSDM {
-class MemoryManager;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence) throw();
@@ -519,9 +522,7 @@ public:
     ~BSFixedStringCS() throw();
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 template<class K> struct BSTScatterTableDefaultHashPolicy {};
-template<class E> struct BSTScatterTableHeapAllocator {};
 template<class K, class V, class S> struct BSTScatterTableEntry {
     K key;
     V value;
@@ -625,7 +626,6 @@ public:
 private:
     unsigned previous;
 };
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char*, unsigned*) throw();
@@ -3336,12 +3336,6 @@ void PersistentStringInfo_ResolveID(__int64 a0, int a1, __int64 a2)
 
 // @f4 0x1401b81a0
 namespace ns_BSTScatterTableKernel_SetAt_BGSLocalizedString_2 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -3573,15 +3567,7 @@ void* init_PLInfoMap(void) {
 
 // @f4 0x1429af300
 namespace ns_init_bKeepDLStringBlocksLoaded {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -3605,15 +3591,7 @@ void InitINISetting_bKeepDLStringBlocksLoaded_General()
 
 // @f4 0x1429af360
 namespace ns_init_bKeepILStringBlocksLoaded {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -3637,15 +3615,7 @@ void InitINISetting_bKeepILStringBlocksLoaded_General()
 
 // @f4 0x1429af3c0
 namespace ns_init_bReconstructIDTags {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton

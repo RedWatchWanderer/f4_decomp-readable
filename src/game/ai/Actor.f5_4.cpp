@@ -12,6 +12,7 @@
 #include <intrin.h>
 #include <float.h>
 #include <DirectXMath.h>
+#include "BSPointerHandle.h"
 
 // @f4 0x140dc85a0
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -79,7 +80,6 @@ class Actor;
 class hknpBSWorld;
 class bhkCharacterController;
 
-template<class T0, class T1> class BSPointerHandle;
 template<int V0, int V1> class BSUntypedPointerHandle;
 template<class T0, template<class> class T1> class BSTSmartPointer;
 template<class T0> struct BSTSmartPointerIntrusiveRefCount;

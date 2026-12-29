@@ -31,6 +31,14 @@
 #include "shared/RefObject.h"
 #include "shared/TraversalChildren.h"
 #include "shared/TraversalNode.h"
+#include "Setting.h"
+#include "NiExtraData.h"
+#include "NiTransform.h"
+#include "shared/NiTObjectArray.h"
+#include "NiObject.h"
+#include "shared/SubgraphIdentifier.h"
+#include "shared/QueuedFile.h"
+#include "Actor.h"
 
 // @f4 0x140e8af70
 namespace ns_IsInObjectArena_SubgraphIdentifier {
@@ -149,7 +157,6 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_6edc2712(TraversalNode* node, Tra
 // @f4 0x140e8b180
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_c0f2f1cc {
 class NiNode;
-class NiExtraData;
 class NiTimeController;
 class NiCollisionObject;
 class BSClothExtraData;
@@ -175,13 +182,6 @@ public:
     NiExtraData** m_ppkExtraData;
 };
 
-// src: Gamebryo transform and bound layouts
-struct NiTransform
-{
-    float m_kRotate[3][4];
-    NiPoint3 m_kTranslate;
-    float m_fScale;
-};
 
 
 // src: PC_PDB_2019 NiAVObject layout
@@ -203,19 +203,6 @@ public:
     uint8_t ucPreviousMeshLODLevel;
 };
 
-// src: Gamebryo NiTArray layout and NiNode child storage
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-
-    T* m_pBase;
-    uint16_t m_usMaxSize;
-    uint16_t m_usSize;
-    uint16_t m_usEffectiveSize;
-    uint16_t m_usGrowBy;
-};
 
 class NiNode : public NiAVObject
 {
@@ -689,9 +676,7 @@ HandleBinding::HandleBinding(TESObjectREFR* ref, void* data) : data(data) {
 // @f4 0x140e8b800
 namespace ns_EditorDeadClothCacheExtraData_ctor {
 namespace BSStringPool { struct Entry; }
-class BSFixedString { const BSStringPool::Entry* entry; };
 
-class NiObject : public NiRefObject {};
 
 class NiExtraData : public NiObject {
 public:
@@ -942,9 +927,6 @@ public:
     const char* data;
 };
 
-struct SubgraphIdentifier {
-    uint64_t identifier;
-};
 
 struct SubGraphIdleRootData {
     SubgraphIdentifier subgraph;
@@ -1612,7 +1594,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
 }
 
 enum IO_TASK_PRIORITY {};
-class QueuedFile;
 
 namespace AnimationSystemUtils {
 class TESModelAndAnimationHandles
@@ -2149,17 +2130,6 @@ unsigned int BSTArray_CommandedActorData_BSTArrayHeapAllocator_Add(Object* apThi
 
 // @f4 0x140e8ceb0
 namespace ns_BSTArray_NiPointer_Actor_BSScrapArrayAllocator_Add {
-class Actor
-{
-public:
-    void IncRefCount()
-    {
-        _InterlockedIncrement(&m_refCount);
-    }
-
-    unsigned char m_pad_0000[0x28];         // +0x00
-    long m_refCount;                        // +0x28
-};
 
 template <class T>
 class NiPointer
@@ -2168,14 +2138,6 @@ public:
     T* m_pObject;                           // +0x00
 };
 
-class BSScrapArrayAllocator
-{
-public:
-    unsigned __int64 m_owner;               // +0x00
-    void* data;                             // +0x08
-    unsigned int capacity;                  // +0x10
-    unsigned int m_pad_0014;                // +0x14
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -3138,7 +3100,6 @@ public:
     ~BSFixedString();
 };
 
-struct SubgraphIdentifier { size_t identifier; };
 struct SubGraphIdleRootData {
     SubgraphIdentifier subGraphID;
     BSFixedString idleRootName;
@@ -3293,7 +3254,6 @@ public:
     ~BSFixedString() { BSFixedString_dtor(this); }
 };
 
-struct SubgraphIdentifier { size_t identifier; };
 struct SubGraphIdleRootData {
     SubgraphIdentifier subGraphID;
     BSFixedString idleRootName;
@@ -3528,14 +3488,6 @@ void Array::BSTArray_BSClothExtraData_BSTArrayHeapAllocator_SetAllocSize(uint32_
 
 // @f4 0x140e8e950
 namespace ns_BSTArray_IKeywordFormBase_BSScrapArrayAllocator_SetAllocSize {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -4127,15 +4079,7 @@ void init_WeaponCullBooleanNumBits()
 
 // @f4 0x142aa8c30
 namespace ns_init_bAllowShadowcasterNPCLights {
-class Setting;
 
-// src: RTTI (INIPrefSettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INIPrefSettingCollection
-{
-public:
-    virtual ~INIPrefSettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;   // the INIPrefSettingCollection singleton
@@ -4257,7 +4201,6 @@ void init_bhkConvert_vHk2BSScaleSC_AIProcess_MiddleHigh()
 
 // @f4 0x142bdf960
 namespace ns_atexit_MiddleHighProcessData_DoorRefListCrime {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
@@ -4461,16 +4404,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_AIProcess_Mid
 
 // @f4 0x142bdfb90
 namespace ns_atexit_bAllowShadowcasterNPCLights {
-class Setting;
 
-// src: RTTI (INIPrefSettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INIPrefSettingCollection
-{
-public:
-	virtual ~INIPrefSettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;
 extern void* bAllowShadowcasterNPCLights;

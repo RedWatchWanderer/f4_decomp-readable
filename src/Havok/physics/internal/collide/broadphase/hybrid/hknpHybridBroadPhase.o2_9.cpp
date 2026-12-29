@@ -1,12 +1,9 @@
 // Functions of Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhase in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x14178afd0
 namespace ns_hknpHybridBroadPhase_markBodiesDirty {
-struct hknpBodyId
-{
-    uint32_t m_value;
-};
 
 struct DirtyBodyBits
 {

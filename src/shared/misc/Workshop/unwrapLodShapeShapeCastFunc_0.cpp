@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <limits.h>
+#include "hkcdRay.h"
 
 struct hknpBody;
 struct hknpBodyIdPair;
@@ -80,8 +81,6 @@ struct hknpCollisionQuery
     unsigned char m_levelOfDetail;
 };
 
-// src: Havok 2014.1.0 SDK
-struct hkcdRay { hkVector4f m_origin, m_direction, m_invDirection; };
 
 struct hknpShapeCastQuery : hknpCollisionQuery
 {

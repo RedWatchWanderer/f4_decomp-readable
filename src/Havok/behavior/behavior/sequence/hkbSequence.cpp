@@ -10,6 +10,8 @@
 #include "shared/ThreadData.h"
 #include "shared/ValueBuffer.h"
 #include "shared/hkObj.h"
+#include "hkbContext.h"
+#include "shared/hkbEventBase.h"
 
 // @f4 0x1419cd0c0
 namespace ns_hkbSequence_ctor {
@@ -234,7 +236,6 @@ void hkbSequence::activate(const hkbContext& context)
 namespace ns_hkbSequence_handleEvent {
 // src: PC_PDB_2019 0x1419cdcd0
 
-class hkbContext;
 class hkbSymbolIdMap
 {
 public:
@@ -246,12 +247,6 @@ public:
     virtual int getInternal(int) const;
 };
 
-class hkbEventBase
-{
-public:
-    int m_id;
-    char m_pad04[12];
-};
 
 class hkbEvent : public hkbEventBase
 {
@@ -384,13 +379,7 @@ void hkbSequence_cloneNode(uint64_t argument1)
 
 // @f4 0x1419cdfc0
 namespace ns_hkbSequence_ctor_hkFinishLoadedObjectFlag {
-class hkFinishLoadedObjectFlag
-{
-public:
-    int m_finishing;
-};
 
-struct hkContainerHeapAllocator;
 
 template <typename T, typename ALLOCATOR>
 struct hkArray
@@ -1261,13 +1250,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_clearAndDeallocate_hkbIntVariableSequencedData_hkContainerHeapAllocator {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419cebe0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1299,13 +1281,6 @@ template struct hkArray<Elem>;
 namespace ns_hkArray_clearAndDeallocate_hkbRealVariableSequencedData_hkContainerHeapAllocator {
 // src: PC_PDB_2019 0x140060630 (twin 0x1419cec40)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 

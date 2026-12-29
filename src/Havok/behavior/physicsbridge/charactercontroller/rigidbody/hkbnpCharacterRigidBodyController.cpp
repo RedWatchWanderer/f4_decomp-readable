@@ -8,6 +8,11 @@
 #include "shared/Handler.h"
 #include "shared/HkReferencedObject.h"
 #include "shared/ThreadData.h"
+#include "hkbContext.h"
+#include "hkbGeneratorOutput.h"
+#include "shared/hknpThreadSafetyCheck.h"
+#include "havok_base.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1419c0410
 namespace ns_hkbnpCharacterRigidBodyController_ctor {
@@ -91,10 +96,6 @@ void* hkbnpCharacterRigidBodyController_ctor(Object* apArg1, void* apArg2, Objec
 
 // @f4 0x1419c04d0
 namespace ns_hkbnpCharacterRigidBodyController_applyVelocityModifiers {
-// src: PC_PDB_2019 0x1419c04d0
-struct hkbContext { int m_x; };
-struct hkbGeneratorOutput { int m_x; };
-struct hkVector4f { float m_x; };
 struct hkBinaryReal { unsigned int m_value; };
 void hkbnpCharacterController_applyVelocityModifiers(void*, hkbContext const&, hkbGeneratorOutput const&,
     hkVector4f const&, hkBinaryReal, float, hkVector4f&);
@@ -111,7 +112,6 @@ void hkbnpCharacterRigidBodyController_applyVelocityModifiers(void* self, hkbCon
 namespace ns_hkbnpCharacterRigidBodyController_integrate {
 // src: PC_PDB_2019 0x1419c0510
 
-class hkVector4f;
 
 // Havok's scalar float broadcast over four lanes.
 class hkSimdFloat32
@@ -123,12 +123,6 @@ public:
     explicit hkSimdFloat32(float const& x) : m_real(_mm_shuffle_ps(_mm_load_ss(&x), _mm_load_ss(&x), 0)) {}
 };
 
-class hkBool
-{
-public:
-    bool m_bool;
-    hkBool(bool b) : m_bool(b) {}
-};
 
 class hknpCharacterRigidBody
 {
@@ -136,13 +130,6 @@ public:
     void setLinearVelocity(hkVector4f const& newVelocity, hkSimdFloat32 const& timestep, hkBool active);
 };
 
-template <typename T>
-class hkRefPtr
-{
-public:
-    T* m_pntr;
-    T* operator->() const { return m_pntr; }
-};
 
 class hkbnpCharacterRigidBodyController
 {
@@ -179,19 +166,7 @@ bool hkbnpCharacterRigidBodyController::isIntegratedWithPhysics() const
 
 // @f4 0x1419c0560
 namespace ns_hkbnpCharacterRigidBodyController_getPosition {
-class hkVector4f
-{
-public:
-    void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
-    __m128 m_quad;
-};
 
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 struct hknpBodyId { int m_serialAndIndex; };
 
@@ -633,26 +608,7 @@ namespace ns_hkbnpCharacterRigidBodyController_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsSlot);
 extern unsigned int hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter's thread-local slot index
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(unsigned int numBytes);              // +0x08
-    virtual void blockFree(void* memory, unsigned int numBytes);   // +0x10
-};
 
-struct hkMemoryRouter
-{
-    static hkMemoryRouter& getInstance()
-    {
-        return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    }
-
-    hkMemoryAllocator& heap() { return *m_heap; }
-
-    char m_stack[0x58];
-    hkMemoryAllocator* m_heap;   // +0x58
-};
 
 // A Havok object that carries a 16-bit reference count under its memory size.
 // The dword at +8 packs both halves: the count is the low half.
@@ -753,12 +709,6 @@ void* hkbnpCharacterRigidBodyController_scalar_deleting_dtor(hkbnpCharacterRigid
 
 // @f4 0x1419c0940
 namespace ns_hknpCharacterRigidBody_getLinearVelocity {
-class hknpThreadSafetyCheck
-{
-	public:
-		void acquireReadAccess();
-		void releaseReadAccess();
-};
 
 struct hknpBodyId
 {
@@ -789,13 +739,6 @@ class hknpBody
 		uint8_t unk6c[0x24];         // 6c
 };
 
-class hknpMotion
-{
-	public:
-		uint8_t unk00[0x40];         // 00
-		hkVector4f m_linearVelocity; // 40
-		uint8_t unk50[0x30];         // 50
-};
 
 class hknpWorld
 {
@@ -884,36 +827,6 @@ void* hknpCharacterRigidBody_getPosition(Object* apArg1)
 
 // @f4 0x1419c0a20
 namespace ns_hkRefPtr_hknpCharacterRigidBody_setAndDontIncrementRefCount {
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void calcContentStatistics();
-    virtual void getClassType();
-    virtual void deleteObj();
-
-    union {
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        long m_memSizeAndRefCount;
-    };
-
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(newVal) == 0) {
-                const_cast<hkReferencedObject*>(this)->deleteObj();
-            }
-        }
-    }
-};
 
 struct Obj : public hkReferencedObject {};
 

@@ -7,6 +7,10 @@
 #include "shared/AlwaysMatch.h"
 #include "shared/NiBinaryStream.h"
 #include "shared/ScatterTable.h"
+#include "shared/hknpThreadSafetyCheck.h"
+#include "hknpCollisionTypes.h"
+#include "shared/NiTFlags.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x141d82040
 namespace ns_bhkNPCollisionObject_lambda_d0384080_helper_func_cdecl {
@@ -161,11 +165,6 @@ namespace ns_bhkPhysicsSystem_ForEachBody_lambda_d0384080 {
 
 class bhkNPCollisionObject;
 
-class hknpThreadSafetyCheck {
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 class hknpBody {
 public:
@@ -189,10 +188,6 @@ public:
     ~ReadScope() { m_check.releaseReadAccess(); }
 };
 
-class hknpBodyId {
-public:
-    int m_value;
-};
 
 class hknpBodyIdArray {
 public:
@@ -382,12 +377,6 @@ public:
 // src: RTTI (class key)
 class bhkNPCollisionObjectBase;
 
-// Bit flags stored in a T, owned by class Owner.  src: modding community (Buffout 4 PDB)
-template <class T, class Owner>
-class NiTFlags {
-public:
-    T flags;
-};
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -848,11 +837,6 @@ extern "C" {
     void NiCollisionObject_dtor(void* param);
 }
 
-struct RefCounted {
-    void* vtable;
-    int32_t refCount;
-    uint32_t pad;
-};
 
 struct RefCountedVTable {
     void* unk_0;

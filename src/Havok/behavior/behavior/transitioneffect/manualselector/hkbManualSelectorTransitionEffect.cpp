@@ -9,18 +9,18 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/ValueBuffer.h"
+#include "shared/hkPseudoRandomGenerator.h"
+#include "shared/hkbEvent.h"
+#include "shared/hkbEventBase.h"
+#include "hkbGeneratorOutput.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
+#include "shared/hkbVariableBindingSet.h"
+#include "shared/hkbVariableBounds.h"
+#include "shared/hkbVariableValue.h"
 
 // @f4 0x141eee420
 namespace ns_hkbManualSelectorTransitionEffect_ctor {
 enum hkbNodeType { HKB_NODE_TYPE_MANUAL_SELECTOR_TRANSITION_EFFECT = 0x32 };
-template <class T>
-class hkArray {
-public:
-    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 class hkbTransitionEffect {
 public:
     hkbTransitionEffect(hkbNodeType nodeType);
@@ -282,22 +282,17 @@ namespace ns_hkbManualSelectorTransitionEffect_getChildren {
 // source: Havok/Behavior/Behavior/TransitionEffect/ManualSelector/hkbManualSelectorTransitionEffect.cpp (submit form: comments, line map and layout checks left out; full header: hklayout.h)
 class hkClass;
 struct hkJob;
-class hkPseudoRandomGenerator;
 class hkbBehaviorGraph;
 class hkbBehaviorGraphData;
 class hkbBehaviorGraphStringData;
 class hkbBehaviorJob;
 class hkbBindable;
 class hkbCustomIdSelector;
-class hkbEvent;
-class hkbEventBase;
 class hkbEventInfo;
 class hkbEventPayload;
 class hkbGenerateNodesJob;
 struct hkbGenerateNodesJobNodeSetup;
 class hkbGenerator;
-class hkbGeneratorOutput;
-class hkbGeneratorPartitionInfo;
 class hkbGeneratorSyncInfo;
 class hkbManualSelectorTransitionEffect;
 class hkbNode;
@@ -309,10 +304,7 @@ class hkbStateListener;
 class hkbStateMachine;
 class hkbSymbolIdMap;
 class hkbTransitionEffect;
-class hkbVariableBindingSet;
-struct hkbVariableBounds;
 class hkbVariableInfo;
-class hkbVariableValue;
 class hkbVariableValueSet;
 enum hkJobSpuType {};
 enum hkJobType {};
@@ -340,14 +332,6 @@ public:
 	hkEnum<hkbNode::CloneState,signed char> m_cloneState;
 	hkEnum<hkbNodeType,unsigned char> m_type;
 	hkbNodeInfo* m_nodeInfo;
-};
-class hkbGeneratorPartitionInfo
-{
-public:
-	unsigned int m_boneMask[8];
-	unsigned int m_partitionMask[1];
-	short m_numBones;
-	short m_numMaxPartitions;
 };
 class hkbGenerator : public hkbNode
 {
@@ -734,13 +718,6 @@ uint8_t hkbCustomIdSelector_computeId_unsigned_char(hkbCustomIdSelector* object,
 namespace ns_hkArray_hkbTransitionEffect_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141eeef70)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -817,13 +794,6 @@ void hkbManualSelectorTransitionEffect_operator_delete(GameObject* object, uint6
 
 // @f4 0x141eef060
 namespace ns_hkArray_hkbTransitionEffect_hkContainerHeapAllocator_operator_assign {
-struct hkMemoryAllocator {
-    virtual void f00();
-    virtual void f08();
-    virtual void f10();
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 extern "C" {
     extern char hkContainerHeapAllocator_s_alloc[];
@@ -973,13 +943,6 @@ void hkArrayBase_hkbTransitionEffect_clear(Object* apArg1)
 namespace ns_hkArray_hkbTransitionEffect_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x141eef210)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 

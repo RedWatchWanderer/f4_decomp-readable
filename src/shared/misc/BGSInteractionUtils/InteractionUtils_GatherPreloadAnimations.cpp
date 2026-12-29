@@ -13,6 +13,10 @@
 #include "NiPoint3.h"
 #include "BSPointerHandle.h"
 #include <new>
+#include "shared/BGSEquipIndex.h"
+#include "shared/BGSObjectInstance.h"
+#include "BSReadWriteLock.h"
+#include "shared/BGSObjectInstanceT.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(size_t auiSize)
@@ -25,12 +29,10 @@ class BGSAnimationSequencer;
 struct BGSBehaviorRootData;
 class BGSDecalGroup;
 class BGSDialogueBranch;
-class BGSEquipIndex;
 class BGSEquipSlot;
 class BGSKeyword;
 class BGSLocation;
 class BGSModelMaterialSwap;
-class BGSObjectInstance;
 class BGSOutfit;
 class BGSScene;
 class BSAnimationGraphManager;
@@ -75,7 +77,6 @@ class BGSPreviewTransform;
 class TESObjectREFR;
 template <class T0, class T1> struct BSTDefaultScatterTable;
 class BGSSaveFormBuffer;
-class BSReadWriteLock;
 enum CHUNK_ID;
 enum ENUM_FORM_ID;
 struct FORM;
@@ -99,7 +100,6 @@ namespace BGSInventoryListEvent
 {
     struct Event;
 }
-template <class T0> class BGSObjectInstanceT;
 template <class T0> class BSTEventSource;
 template <class T0> class BSScrapArray;
 template <int I0> class BSStaticStringT;

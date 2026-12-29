@@ -6,6 +6,10 @@
 #include "BSSpinLock.h"
 #include <type_traits>
 #include "shared/BSGFxDisplayObject.h"
+#include "BSTEventSink.h"
+#include "shared/HUDRolloverIsCrime.h"
+#include "shared/BSTValueRequestEvent.h"
+#include "BSTEventSource.h"
 
 // @f4 0x140a23d00
 namespace ns_HUDCrosshair_UpdateCrosshairColor {
@@ -39,11 +43,6 @@ public:
     bool bHasValue;
 };
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 // Keeps the last event value received and whether it changed since it was last read.
 template <class T>
@@ -121,12 +120,6 @@ namespace BSTGlobalEvent {
 }
 struct HUDRolloverIsCrime;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -195,15 +188,7 @@ namespace BSTGlobalEvent {
     struct KillSDMEvent;
     template <class T> class EventSource;
 }
-struct HUDRolloverIsCrime;
-template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -387,18 +372,10 @@ public:
 };
 
 struct ApplyColorUpdateEvent;
-template <class Event> class BSTEventSource;
 enum BSEventNotifyControl {
     kContinue = 0,
 };
 
-// A receiver of one event type.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 // The HUD colours.  src: modding community (CommonLibF4)
 enum HUDColorTypes {
@@ -544,11 +521,6 @@ protected:
 
 struct ApplyColorUpdateEvent;
 
-template <class Event>
-class __declspec(novtable) BSTEventSink {
-public:
-    virtual void ProcessEvent() = 0;
-};
 
 class BSGFxShaderFXTarget_ctor_Scaleform_Value_;
 

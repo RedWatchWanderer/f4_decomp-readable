@@ -1,7 +1,11 @@
 #include "f4_common.h"
 #include "BSSimpleList.h"
 #include "BSTArray.h"
-struct BSReadWriteLock { uint32_t writerThread; uint32_t lockState; };
+#include "BSReadWriteLock.h"
+#include "BSFixedString.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/QUEST_DATA.h"
+#include "shared/TESCondition.h"
 
 class BGSBaseAlias;
 class BGSDialogueBranch;
@@ -27,10 +31,6 @@ public:
     uint8_t formType;
 };
 
-// src: modding community
-struct BSFixedString {
-    const char* data;
-};
 
 // src: RTTI
 class TESFullName {
@@ -105,7 +105,6 @@ public:
 // src: PC_PDB_2019, policies and wrapped scatter table
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy {};
-struct BSTScatterTableDefaultKVStorage {};
 
 template <class Key, class Value>
 class BSTHashMap {
@@ -130,16 +129,7 @@ struct BSTPointerHandle {
     uint32_t handle;
 };
 
-struct QUEST_DATA {
-    float questDelayTime;
-    uint16_t flags;
-    uint8_t priority;
-    uint8_t type;
-};
 
-struct TESCondition {
-    class TESConditionItem* head;
-};
 
 // src: RTTI
 class BGSStoryManagerTreeForm : public TESForm {

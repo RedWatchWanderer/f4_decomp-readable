@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "shared/hclConstraintSet.h"
 
 // @f4 0x142010e50
 namespace ns_hclStretchLinkConstraintSetMx_solveSingles {
@@ -38,13 +39,6 @@ public:
     char* m_capacityMinus16;
 };
 
-class hclConstraintSet : public hkReferencedObject
-{
-public:
-    const char* m_name;
-    hkUint32 m_constraintId;
-    hkUint32 m_type;
-};
 
 class hclStretchLinkConstraintSetMx : public hclConstraintSet
 {

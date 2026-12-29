@@ -4,6 +4,7 @@
 #include <string.h>
 #include "BSScrapArray.h"
 #include <memory>
+#include "shared/FixedLengthMemoryManagementPol.h"
 
 namespace BSStringPool { class Entry; }
 
@@ -95,7 +96,6 @@ protected:
 
 template <class ElementType> class BSScrapArray;
 
-class FixedLengthMemoryManagementPol;
 
 template <class CharType, int Capacity, class MemoryPolicy>
 class BSStringT {

@@ -14,6 +14,11 @@
 #include "shared/BSTArrayIterator.h"
 #include "shared/HkReferencedObject.h"
 #include "shared/SearchValue.h"
+#include "NiPointer.h"
+#include "hkAabb16.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpThreadSafetyCheck.h"
+#include "shared/hkSlot.h"
 
 // @f4 0x141dc27e0
 namespace ns_bhkCharProxyControllerCinfo_ctor {
@@ -186,7 +191,6 @@ public:
     uint8_t unk08[8];
 };
 
-class hkReferencedObject;
 
 class bhkCharacterProxy : public NiObject {
 public:
@@ -756,10 +760,6 @@ void bhkCharProxyController_objectInteractionCallback(unsigned __int64 auiArg0, 
 namespace ns_bhkCharProxyController_characterInteractionCallback {
 // src: RTTI
 class hknpBSWorld;
-// src: symbol map
-struct hknpBodyId {
-    uint32_t serialAndIndex;
-};
 
 // src: PC_PDB_2019 0x141dc4060
 class hkContactPoint {
@@ -873,16 +873,9 @@ class hknpCharacterProxy;
 class hknpEventSignal;
 class hknpEventHandlerInput;
 class hknpEvent;
-class hknpThreadSafetyCheck;
 
 struct hknpBodyIdBaseDiscriminant;
 
-// hknpBodyId: hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant> (PDB 1.10.155)
-struct hknpBodyId : hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
-{
-    hknpBodyId() {}
-    hknpBodyId(int v) : hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>(v) {}
-};
 
 hknpWorld* bhkNPCollisionObject_AccessWorld(void* collisionObject);                                         // bhkNPCollisionObject::AccessWorld
 void hknpThreadSafetyCheck_acquireReadAccess(hknpThreadSafetyCheck* check);                                        // hknpThreadSafetyCheck::acquireReadAccess
@@ -899,22 +892,9 @@ public:
     hknpBodyId m_bodyId;   // 0x30
 };
 
-class hknpThreadSafetyCheck
-{
-public:
-    char pad0[0x18];
-};
 
 typedef hkFlags<unsigned char, unsigned char> hknpBodyFlags;
 
-// hknpBody: the element stride (0x90) and the flags byte (0x40) are what the code reads.
-class hknpBody
-{
-public:
-    char pad0[0x40];
-    hknpBodyFlags m_flags;   // 0x40
-    char pad1[0x90 - 0x41];
-};
 
 class hknpBodyManager
 {
@@ -1108,13 +1088,6 @@ struct hknpCharacterProxy;
 struct hknpObjectInteraction;
 struct hknpWorld;
 
-struct hknpBodyId
-{
-    __forceinline hknpBodyId() {}
-    __forceinline hknpBodyId(const hknpBodyId& other) : m_value(other.m_value) {}
-    __forceinline explicit hknpBodyId(unsigned int i) : m_value(i) {}
-    unsigned int m_value;
-};
 
 struct hkContactPoint
 {
@@ -1214,7 +1187,6 @@ struct hknpEventHandlerInput
     unsigned int m_bodiesAreReversed;
 };
 
-struct hkSlot;
 struct hkPtrAndInt
 {
     unsigned __int64 m_ptrAndInt;
@@ -1368,13 +1340,6 @@ void bhkCharProxyController::ClearOverlappingTriggers()
 
 // @f4 0x141dc4d70
 namespace ns_bhkCharProxyController_GetProxies {
-// NiPointer<T>: a single pointer to a reference-counted object.
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 // The engine's array of pointers on the scrap heap: the allocator, then the count.
 template <class T>
@@ -1450,16 +1415,6 @@ void bhkCharProxyController::GetProxies(BSScrapArray<NiPointer<bhkCharProxyContr
 
 // @f4 0x141dc4eb0
 namespace ns_bhkCharProxyController_Init {
-class __declspec(align(16)) hknpShape : public hkReferencedObject {
-public:
-  unsigned short m_flags;
-  unsigned char m_numShapeKeyBits;
-  unsigned char m_dispatchType;
-  float m_convexRadius;
-  hkUint64 m_userData;
-  void *m_properties;
-  virtual int getType() const;
-};
 struct hknpShapeInstance {
   hkTransformf m_transform;
   hkVector4f m_scale;
@@ -1505,7 +1460,6 @@ public:
 
 class bhkWorld;
 class hknpBSWorld;
-struct hknpBodyId { unsigned m_value; };
 class hknpCharacterProxy { public:
     char contactsAndListeners[0x30];
     hknpBodyId m_bodyId;
@@ -1625,10 +1579,6 @@ class hknpBSWorld;
 struct hknpBodyIdBaseDiscriminant;
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant> hknpBodyIdBase;
 
-struct hknpBodyId : public hknpBodyIdBase
-{
-    hknpBodyId() {}
-};
 
 class hknpBSCharacterProxy
 {
@@ -1928,11 +1878,6 @@ namespace ns_bhkCharProxyController_SetPositionImpl {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-class hkMatrix3f
-{
-public:
-    uint8_t unknown000[0x40];
-};
 
 class hkVector4f
 {
@@ -2663,9 +2608,6 @@ struct hkContactPoint {
     hkVector4f m_separatingNormal;
 };
 
-struct hknpBodyId {
-    unsigned int m_serialAndIndex;
-};
 
 class bhkCharRigidBodyController;
 
@@ -3202,71 +3144,13 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];         // hkLifoAllocator
-    Allocator* m_temp;          // +0x50
-    Allocator* m_heap;          // +0x58
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    hkUint32 m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
 void hknpCharacterProxyListener_operator_delete(void* p, hk_size_t nbytes)
@@ -3423,40 +3307,9 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // memory router TLS slot
 
-class hkMemoryAllocator
-{
-public:
-    virtual void Unknown00();
-    virtual void Unknown08();
-    virtual void BlockFree(void* memory, int bytes);   // 0x10
-};
 
-struct hkMemoryRouter
-{
-    char pad00[0x58];
-    hkMemoryAllocator* heap;   // 0x58
-};
 
-// src: RTTI (vtable ??_7hkBaseObject@@6B@)
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    static void operator delete(void* memory, size_t bytes)
-    {
-        hkReferencedObject* object = static_cast<hkReferencedObject*>(memory);
-        int size = object->memSizeAndFlags == 0xffff ? (int)bytes : object->memSizeAndFlags;
-        static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter))->heap->BlockFree(memory, size);
-    }
-
-    uint16_t referenceCount;    // 0x08
-    uint16_t memSizeAndFlags;   // 0x0A
-};
 
 class hknpCharacterProxyListener : public hkReferencedObject
 {
@@ -4754,23 +4607,6 @@ namespace ns_BSTArray_NiPointer_bhkCharProxyController_BSScrapArrayAllocator_Set
 // src: PC_PDB_2019 0x141dc8860 (function name, parameter name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
 
-// src: PDB 1.10.155 (members, QAllocSize, QBuffer, Allocate, Reallocate, Deallocate and their parameters); the scrap
-// heap pointer at 0 is not used here; a private stand-in until include/ has it
-class BSScrapArrayAllocator
-{
-public:
-    unsigned int QAllocSize() const { return uiAllocSize; }
-    void* QBuffer() { return pBuffer; }
-    bool Allocate(unsigned int auiMinNewSize, unsigned int auiElemSize);
-    bool Reallocate(unsigned int aMinNewSizeInItems, unsigned int aFrontCopyCount, unsigned int aShiftCount,
-                    unsigned int aBackCopyCount, unsigned int aElemSize);
-    void Deallocate();
-
-protected:
-    uint8_t unknown000[0x8];
-    void* pBuffer;
-    unsigned int uiAllocSize;
-};
 
 
 // src: PDB 1.10.155 (the first base's size, 0x10; its members are not used here)
@@ -4792,20 +4628,6 @@ class bhkCharProxyController : public hknpCharacterProxyListener, public bhkChar
 {
 };
 
-// src: PDB 1.10.155 (member, the default constructor and the destructor)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: SetSize, Clear, ConstructDefaultItems,
 // DestructItems and their parameters); Clear and ConstructDefaultItems with their bodies as the template defines them
@@ -5053,42 +4875,7 @@ public:
 // src: Havok (hkContainerHeapAllocator::s_alloc)
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-// src: Havok (hkContainerHeapAllocator)
-struct hkContainerHeapAllocator
-{
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
-// src: Havok (hkArray<T, Allocator>)
-template <class T, class Allocator = hkContainerHeapAllocator>
-class hkArray
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3fffffff,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
-    __forceinline ~hkArray() { _clearAndDeallocate(Allocator::get()); }
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    void clear() { m_size = 0; }
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc)
-    {
-        clear();
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-            alloc.bufFree(m_data, getCapacity() * (int)sizeof(T));
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T* m_data;                 // 00
-    int m_size;                // 08
-    int m_capacityAndFlags;    // 0c
-};
 
 // src: Havok (hkLocalArray<T>)
 template <class T>
@@ -5360,24 +5147,8 @@ void hknpBSCharacterProxy_setMaxCastIterations(Record* record, int value)
 
 // @f4 0x141dc90b0
 namespace ns_hknpBSCharacterProxy_setTransform {
-struct hkVector4f
-{
-    void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
-    __m128 m_quad;
-};
 
-struct hkRotationf
-{
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-};
 
-struct hkTransformf
-{
-    hkRotationf m_rotation;
-    hkVector4f m_translation;
-};
 
 class hknpCharacterProxyInternals
 {
@@ -5489,11 +5260,6 @@ void hknpCharacterProxyListener_shapeChangedCallback() {
 
 // @f4 0x141dc91b0
 namespace ns_hknpBSCharacterProxy_syncBody {
-struct hkAabb16
-{
-    unsigned __int64 m_min;
-    unsigned __int64 m_max;
-};
 
 // The handle of a rigid body of the physics world.
 class hknpBodyId
@@ -5504,66 +5270,10 @@ public:
     int m_storage;
 };
 
-// The handle of a motion of the physics world.
-class hknpMotionId
-{
-public:
-    int m_storage;
-};
 
-// The handle of a material of the physics world.
-class hknpMaterialId
-{
-public:
-    short m_storage;
-};
 
-// The handle of a body quality.
-class hknpBodyQualityId
-{
-public:
-    char m_storage;
-};
 
-// A rigid body of the physics world.
-class hknpBody
-{
-public:
-    enum SpuFlagsEnum
-    {
-    };
 
-    hkTransformf m_transform;           // 0x00
-    unsigned int m_flags;               // 0x40 (hknpCollisionFlags)
-    unsigned int m_collisionFilterInfo; // 0x44
-    const void* m_shape;                // 0x48 (const hknpShape*)
-    hkAabb16 m_aabb;                    // 0x50
-    hknpBodyId m_id;                    // 0x60
-    hknpBodyId m_nextAttachedBodyId;    // 0x64
-    hknpMotionId m_motionId;            // 0x68
-    unsigned int m_broadPhaseId;        // 0x6C
-    hknpMaterialId m_materialId;        // 0x70
-    hknpBodyQualityId m_qualityId;      // 0x72
-    unsigned char m_timAngle;           // 0x73
-    unsigned short m_maxTimDistance;    // 0x74
-    unsigned short m_maxContactDistance;// 0x76
-    unsigned int m_indexIntoActiveListOrDeactivatedIslandId;   // 0x78
-    hkHalf m_radiusOfComCenteredBoundingSphere;                // 0x7C
-    hkFlags<SpuFlagsEnum, unsigned char> m_spuFlags;           // 0x7E
-    unsigned char m_shapeSizeDiv16;     // 0x7F
-    hkPackedUnitVector<4> m_motionToBodyRotation;              // 0x80
-    unsigned __int64 m_userData;        // 0x88
-};
-
-// Guards the world's data against concurrent access.
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();           // src: PC_PDB_2019 0x1414b2500
-    void releaseReadAccess();           // src: PC_PDB_2019 0x1414b2640
-
-    unsigned __int64 unk00;             // 0x00
-};
 
 // Holds the read access of a thread safety check for a scope.
 class hknpReadLock

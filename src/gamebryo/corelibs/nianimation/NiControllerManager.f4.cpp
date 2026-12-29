@@ -9,6 +9,12 @@
 #include <string.h>
 #include "NiObject.h"
 #include "shared/NiTNewInterface.h"
+#include "NiPointer.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/BSTScatterTableEntry.h"
 
 // @f4 0x141c0c660
 namespace ns_NiControllerManager_IsEqual {
@@ -32,47 +38,6 @@ public:
     const char* m_pData;    // +0x00
 };
 
-// Root of the object hierarchy. The slots declared ahead of IsEqual reproduce the vtable
-// layout of the base interfaces: IsEqual sits at byte offset 0xF8.
-class NiObject
-{
-public:
-    virtual ~NiObject();                            // slot 0
-    virtual void Reserved01();
-    virtual void Reserved02();
-    virtual void Reserved03();
-    virtual void Reserved04();
-    virtual void Reserved05();
-    virtual void Reserved06();
-    virtual void Reserved07();
-    virtual void Reserved08();
-    virtual void Reserved09();
-    virtual void Reserved10();
-    virtual void Reserved11();
-    virtual void Reserved12();
-    virtual void Reserved13();
-    virtual void Reserved14();
-    virtual void Reserved15();
-    virtual void Reserved16();
-    virtual void Reserved17();
-    virtual void Reserved18();
-    virtual void Reserved19();
-    virtual void Reserved20();
-    virtual void Reserved21();
-    virtual void Reserved22();
-    virtual void Reserved23();
-    virtual void Reserved24();
-    virtual void Reserved25();
-    virtual void Reserved26();
-    virtual void Reserved27();
-    virtual void Reserved28();
-    virtual void Reserved29();
-    virtual void Reserved30();
-    virtual bool IsEqual(NiObject* pkObject);       // slot 31, +0xF8
-
-    int m_iRefCount;    // +0x08
-    int m_unused0C;     // +0x0C
-};
 
 class NiControllerSequence;
 
@@ -283,34 +248,6 @@ bool NiControllerManager::IsEqual(NiObject* pkObject)
 
 // @f4 0x141c0c8f0
 namespace ns_NiControllerManager_ctor_NiAVObject {
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = 0) : m_pObject(pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* pObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != pObject) {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 class NiObject : public NiRefObject {
 public:
@@ -322,10 +259,6 @@ protected:
     virtual ~NiObject();
 };
 
-class NiObjectNET : public NiObject {
-public:
-    BSFixedString m_kName;
-};
 
 class NiAVObject : public NiObjectNET {
 };
@@ -706,43 +639,7 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& aruiCRC, unsigned __int64 auiData, uint32_t auiSeed);
 }
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* pObject) : m_pObject(pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& kPtr)
-    {
-        T* pObject = kPtr.m_pObject;
-        T* pOld = m_pObject;
-        if (pOld != pObject) {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    bool operator==(const NiPointer& kPtr) const { return m_pObject == kPtr.m_pObject; }
-    bool operator!=(const NiPointer& kPtr) const { return m_pObject != kPtr.m_pObject; }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-class NiObject : public NiRefObject {
-};
 
 class NiObjectNET : public NiObject {
 public:
@@ -751,7 +648,6 @@ public:
     BSFixedString m_kName;
 };
 
-class NiAVObject;
 class NiControllerManager;
 
 class NiControllerSequence : public NiObject {
@@ -880,7 +776,6 @@ template <class T>
 class NiTObjectArray : public NiTArray<T, NiTNewInterface<T> > {
 };
 
-struct BSTScatterTableDefaultKVStorage;
 template <class K>
 struct BSTScatterTableDefaultHashPolicy;
 template <class K, class V, class Storage>
@@ -891,8 +786,6 @@ struct BSTScatterTableEntry {
     V kValue;
     BSTScatterTableEntry* pNext;
 };
-template <class Entry>
-struct BSTScatterTableHeapAllocator;
 template <class K, class V, class Storage, class Hash, class Allocator, int N>
 struct BSTScatterTableTraits {
     typedef K key_type;
@@ -1095,43 +988,7 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& aruiCRC, unsigned __int64 auiData, uint32_t auiSeed);
 }
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* pObject) : m_pObject(pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& kPtr)
-    {
-        T* pObject = kPtr.m_pObject;
-        T* pOld = m_pObject;
-        if (pOld != pObject) {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    bool operator==(const NiPointer& kPtr) const { return m_pObject == kPtr.m_pObject; }
-    bool operator!=(const NiPointer& kPtr) const { return m_pObject != kPtr.m_pObject; }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
-
-class NiObject : public NiRefObject {
-};
 
 class NiObjectNET : public NiObject {
 public:
@@ -1140,7 +997,6 @@ public:
     BSFixedString m_kName;
 };
 
-class NiAVObject;
 class NiControllerManager;
 class NiStream;
 
@@ -1270,7 +1126,6 @@ template <class T>
 class NiTObjectArray : public NiTArray<T, NiTNewInterface<T> > {
 };
 
-struct BSTScatterTableDefaultKVStorage;
 template <class K>
 struct BSTScatterTableDefaultHashPolicy;
 template <class K, class V, class Storage>
@@ -1281,8 +1136,6 @@ struct BSTScatterTableEntry {
     V kValue;
     BSTScatterTableEntry* pNext;
 };
-template <class Entry>
-struct BSTScatterTableHeapAllocator;
 template <class K, class V, class Storage, class Hash, class Allocator, int N>
 struct BSTScatterTableTraits {
     typedef K key_type;
@@ -1485,40 +1338,6 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& aruiCRC, unsigned __int64 auiData, uint32_t auiSeed);
 }
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* pObject) : m_pObject(pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& kPtr)
-    {
-        T* pObject = kPtr.m_pObject;
-        T* pOld = m_pObject;
-        if (pOld != pObject) {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    bool operator==(const NiPointer& kPtr) const { return m_pObject == kPtr.m_pObject; }
-    bool operator!=(const NiPointer& kPtr) const { return m_pObject != kPtr.m_pObject; }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiObjectNET : public NiObject {
 public:
@@ -1527,7 +1346,6 @@ public:
     BSFixedString m_kName;
 };
 
-class NiAVObject;
 class NiControllerManager;
 template <class T>
 class NiTObjectArray;
@@ -1688,7 +1506,6 @@ public:
     NiTObjectArray(unsigned int uiMaxSize = 0, unsigned int uiGrowBy = 1) : NiTArray<T, NiTNewInterface<T> >(uiMaxSize, uiGrowBy) {}
 };
 
-struct BSTScatterTableDefaultKVStorage;
 template <class K>
 struct BSTScatterTableDefaultHashPolicy;
 template <class K, class V, class Storage>
@@ -1699,8 +1516,6 @@ struct BSTScatterTableEntry {
     V kValue;
     BSTScatterTableEntry* pNext;
 };
-template <class Entry>
-struct BSTScatterTableHeapAllocator;
 template <class K, class V, class Storage, class Hash, class Allocator, int N>
 struct BSTScatterTableTraits {
     typedef K key_type;
@@ -1915,40 +1730,6 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& aruiCRC, unsigned __int64 auiData, uint32_t auiSeed);
 }
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* pObject) : m_pObject(pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& kPtr)
-    {
-        T* pObject = kPtr.m_pObject;
-        T* pOld = m_pObject;
-        if (pOld != pObject) {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    bool operator==(const NiPointer& kPtr) const { return m_pObject == kPtr.m_pObject; }
-    bool operator!=(const NiPointer& kPtr) const { return m_pObject != kPtr.m_pObject; }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiObjectNET : public NiObject {
 public:
@@ -1957,7 +1738,6 @@ public:
     BSFixedString m_kName;
 };
 
-class NiAVObject;
 class NiControllerManager;
 
 class NiControllerSequence : public NiObject {
@@ -2085,7 +1865,6 @@ template <class T>
 class NiTObjectArray : public NiTArray<T, NiTNewInterface<T> > {
 };
 
-struct BSTScatterTableDefaultKVStorage;
 template <class K>
 struct BSTScatterTableDefaultHashPolicy;
 template <class K, class V, class Storage>
@@ -2096,8 +1875,6 @@ struct BSTScatterTableEntry {
     V kValue;
     BSTScatterTableEntry* pNext;
 };
-template <class Entry>
-struct BSTScatterTableHeapAllocator;
 template <class K, class V, class Storage, class Hash, class Allocator, int N>
 struct BSTScatterTableTraits {
     typedef K key_type;
@@ -2408,7 +2185,6 @@ public:
     unsigned int m_uiUsed;
 };
 
-class NiObjectNET;
 
 class NiTimeController : public NiObject {
 public:
@@ -2425,17 +2201,8 @@ public:
     void* m_spNext;
 };
 
-struct BSTScatterTableDefaultKVStorage;
 template <class K>
 struct BSTScatterTableDefaultHashPolicy;
-template <class K, class V, class Storage>
-struct BSTScatterTableEntry {
-    K kKey;
-    V kValue;
-    BSTScatterTableEntry* pNext;
-};
-template <class Entry>
-struct BSTScatterTableHeapAllocator;
 template <class K, class V, class Storage, class Hash, class Allocator, int N>
 struct BSTScatterTableTraits {
     typedef K key_type;
@@ -2625,7 +2392,6 @@ void NiControllerManager::RemoveSequence(NiControllerSequence* pkSequence, NiPoi
 namespace ns_NiControllerManager_ProcessClone {
 class NiCloningProcess;
 class NiObject;
-class NiAVObject;
 class bhkBlendCollisionObject;
 class bhkLimitedHingeConstraint;
 class bhkNiCollisionObject;
@@ -2838,56 +2604,6 @@ namespace ns_NiTArray_SetSize_NiControllerSequence {
 class NiControllerSequence : public NiRefObject {
 };
 
-// A counted reference to a NiRefObject.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* p = 0) : object(p)
-    {
-        if (object) {
-            object->IncRefCount();
-        }
-    }
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-    bool operator!=(const NiPointer& other) const { return object != other.object; }
-
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* old = object;
-        T* newObject = other.object;
-        if (old != newObject) {
-            if (newObject) {
-                newObject->IncRefCount();
-            }
-            object = newObject;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-    NiPointer& operator=(T* other)
-    {
-        T* old = object;
-        if (old != other) {
-            if (other) {
-                other->IncRefCount();
-            }
-            object = other;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* object;
-};
 
 // Gamebryo's array allocator that uses new and delete.  src: PC_PDB_2019 (class name)
 template <class T>

@@ -2,9 +2,11 @@
 #include <windows.h>
 #include <intrin.h>
 #include <memory>
+#include "NiPointer.h"
+#include "BSTEventSink.h"
+#include "BSTSingletonSDM.h"
 
 class NiTexture;
-template <class T> class NiPointer;
 
 class BSFixedString
 {
@@ -92,11 +94,6 @@ public:
     uint64_t uiUnknown48;   // meaning unknown
 };
 
-template <class Event> class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 namespace BSResource
 {
@@ -109,11 +106,7 @@ namespace BSResource
     }
 }
 
-struct BSTSingletonSDMOpStaticBuffer;
 
-template <class T, class Op> class BSTSingletonSDM
-{
-};
 
 class BSEventFlag
 {

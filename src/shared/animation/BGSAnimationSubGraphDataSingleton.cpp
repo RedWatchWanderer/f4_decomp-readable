@@ -24,6 +24,8 @@
 #include "shared/SetTable.h"
 #include "shared/SortedRange.h"
 #include "shared/SubgraphIdentifier.h"
+#include "IKeywordFormBase.h"
+#include "shared/ArrayEqualFunctor.h"
 
 // @f4 0x1400301a0
 namespace ns_BGSAnimationSubGraphDataSingleton_dtor {
@@ -219,7 +221,6 @@ namespace ns_BGSAnimationSubGraphDataSingleton_HasSubgraphData_IKeywordFormBase 
 // src: public symbol PC_PDB_2019 0x1400308d0
 // BGSAnimationSubGraphDataSingleton::HasSubgraphData(auiRaceFormID, areRole, arRefr, arTargetA, abFirst)
 
-class IKeywordFormBase;
 class LocalBSReadWriteLock;
 class LocalRaceSubGraphData;
 
@@ -994,15 +995,6 @@ bool FUN_0(const MatchCollection* self, const MatchInput* input)
 
 // @f4 0x140031750
 namespace ns_RaceSubGraphData_ctor {
-// src: RTTI
-struct BSTArrayBase {
-    // src: RTTI
-    struct IAllocatorFunctor {
-        virtual bool Allocate(uint32_t count, uint32_t elemSize) = 0;
-    };
-
-    uint32_t size;
-};
 
 // src: RTTI
 template <uint32_t N>
@@ -1022,19 +1014,6 @@ public:
     }
 };
 
-// src: RTTI
-template <typename Allocator>
-struct BSTArrayAllocatorFunctor : BSTArrayBase::IAllocatorFunctor {
-    Allocator* allocator;
-
-    // src: reasoned
-    explicit BSTArrayAllocatorFunctor(Allocator* alloc) : allocator(alloc) {}
-
-    // src: reasoned
-    virtual bool Allocate(uint32_t count, uint32_t elemSize) {
-        return false;
-    }
-};
 
 // src: reasoned
 struct ArrayAlloc16 {
@@ -1279,16 +1258,11 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * 
 
 class BGSKeyword;
 
-template <class T, class U>
-struct ArrayEqualFunctor {};
 
 template <class T, class F, class Allocator1, class Allocator2>
 bool CompareArraysIgnoreOrder(const BSTArray<T, Allocator1>& arFirst,
                               const BSTArray<T, Allocator2>& arSecond, const F& arEqual);
 
-struct SubgraphIdentifier {
-    uint64_t ulIdentifier;
-};
 
 class BGSAnimationSubGraphDataSingleton {
 public:
@@ -2050,10 +2024,6 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<8> >
 {
 };
 
-struct SubgraphIdentifier
-{
-    uint64_t uiIdentifier;
-};
 
 struct SubGraphData
 {
@@ -4723,7 +4693,6 @@ void UpdateSmallArray8(BSTSmallArrayHeapAllocator<8>* allocator, uint32_t count)
 
 // @f4 0x1400361f0
 namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_InitialReserve_BGSAnimationSubGraphDataSingleton {
-class BSScrapArrayAllocator {};
 uint32_t BSTArrayBase_InitialReserve(void*, void*, uint32_t, uint32_t);
 struct S { uint64_t f0; uint32_t f8; uint32_t f12; uint32_t count; uint32_t pad; BSTArrayBase array; };
 uint32_t BSTArray_BGSKeyword_BSScrapArrayAllocator_InitialReserve_BGSAnimationSubGraphDataSingleton(S* self, uint32_t count)

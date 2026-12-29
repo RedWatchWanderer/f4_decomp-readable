@@ -15,6 +15,8 @@
 #include "shared/NiRefObj.h"
 #include "shared/SetEntry.h"
 #include "shared/SetTable.h"
+#include "NiPointer.h"
+#include "shared/CombatBlackboardMemberBase.h"
 
 // @f4 0x14103b530
 namespace ns_CombatBlackboardMember_DestroyObject_Actor {
@@ -351,14 +353,6 @@ unsigned int BSTScatterTableKernel_HashToIndex_CombatGroup(unsigned int* ring, u
 
 // @f4 0x14103bac0
 namespace ns_BSTArray_ClusterMember_BSScrapArrayAllocator_InitialReserve {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -380,14 +374,6 @@ void Array::BSTArray_ClusterMember_BSScrapArrayAllocator_InitialReserve(uint32_t
 
 // @f4 0x14103bb00
 namespace ns_BSTArray_CombatStrengthActorData_BSScrapArrayAllocator_InitialReserve {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -683,16 +669,6 @@ namespace ns_BSTArray_CombatMember_BSTArrayHeapAllocator_RemoveFast {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
 
-template <class T> class NiPointer {
-public:
-    ~NiPointer() {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-
-private:
-    T* ptr;
-};
 
 class CombatObject : public NiRefObject {};
 class CombatCluster : public CombatObject {};
@@ -952,8 +928,6 @@ public:
 // Saves each element of the set.  src: traced callee
 extern "C" void BSTScatterTableBase_ForEachImpl_lambda_39929875(void* set, void* context);
 
-class CombatBlackboardMemberBase {
-};
 
 // A blackboard member that serialises a set.  src: PC_PDB_2019 0x14103c580
 class CombatBlackboardMember : public CombatBlackboardMemberBase {
@@ -978,14 +952,6 @@ void CombatBlackboardMember::SaveObject(BGSSaveGameBuffer* apSaveGameBuffer, voi
 
 // @f4 0x14103c5e0
 namespace ns_BSTArray_float_BSScrapArrayAllocator_SetAllocSize {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -1247,22 +1213,6 @@ bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t c
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
 
 
-// A counted reference to an object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : object(0) {}
-
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 // src: PC_PDB_2019 (class name)
 class CombatCluster : public NiRefObject

@@ -4,6 +4,8 @@
 #include <stdlib.h>
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "shared/NiColor.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x142973890
 namespace ns_NiString_ToFloat {
@@ -147,9 +149,6 @@ extern char *NiString_AllocateAndCopyHandle(const char *);
 extern void NiFree_NiMemoryDefines(void *) throw();
 
 extern const char str_empty_79[6]; // Space, tab, parentheses and comma.
-struct NiColor {
-  float r, g, b;
-};
 
 class NiString {
   char *handle;
@@ -264,9 +263,6 @@ extern char *NiString_AllocateAndCopyHandle(const char *);
 extern void NiFree_NiMemoryDefines(void *) throw();
 
 extern const char str_empty_79[6]; // Space, tab, parentheses and comma.
-struct NiColorA {
-  float r, g, b, a;
-};
 
 class NiString {
   char *handle;

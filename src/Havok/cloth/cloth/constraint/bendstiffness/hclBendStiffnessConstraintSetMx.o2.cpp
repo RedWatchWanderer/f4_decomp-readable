@@ -2,6 +2,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "shared/hclConstraintSet.h"
 
 // @f4 0x14200fb40
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -27,14 +28,6 @@ public:
 
 extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
 
-// src: reasoned from the common cloth constraint set layout
-class hclConstraintSet : public hkReferencedObject
-{
-public:
-    hkStringPtr m_name;
-    hkUint32 m_type;
-    hkUint32 m_constraintId;
-};
 
 // src: PC_PDB_2019 0x14200fb40
 class hclBendStiffnessConstraintSetMx : public hclConstraintSet

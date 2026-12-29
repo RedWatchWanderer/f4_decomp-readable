@@ -7,6 +7,7 @@
 #include "BSSimpleList.h"
 #include <intrin.h>
 #include <string.h>
+#include "shared/HandleManager.h"
 
 extern __declspec(thread) unsigned int etMemContextS;
 
@@ -61,9 +62,6 @@ public:
     };
 };
 
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >
-{
-};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 

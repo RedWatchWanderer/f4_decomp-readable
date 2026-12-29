@@ -3,6 +3,8 @@
 #include <new>
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "hknpCollisionTypes.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x1418fc970
 #pragma push_macro("HK_TIMER_CMD")
@@ -188,7 +190,6 @@ struct hknpBodyIdPair
     hkUint32 m_bodyB;
 };
 
-class hknpCollisionCache;
 class hknpConstraint;
 struct hknpIslandIdDiscriminant;
 
@@ -251,14 +252,6 @@ public:
     int m_numActivatedCaches;
 };
 
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-
-    hkUint64 m_data;
-};
 
 class hknpConstraintManager
 {

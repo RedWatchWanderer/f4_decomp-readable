@@ -1,4 +1,5 @@
 #include "TESForm.h"
+#include "OBJ_REFR.h"
 
 class TESCondition {
 public:
@@ -15,11 +16,6 @@ public:
     static bool GetCanInteract(TESObjectREFR& arActorRef, TESObjectREFR& arActivatorRef);
 };
 
-struct OBJ_REFR {
-    uint64_t objRefHead[4];
-    TESBoundObject* pObjectReference;
-    uint64_t objRefTail;
-};
 
 class TESObjectREFR : public TESForm {
 public:

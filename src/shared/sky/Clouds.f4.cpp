@@ -11,35 +11,18 @@
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include "Setting.h"
+#include "NiPointer.h"
+#include "shared/NiColor.h"
+#include "shared/FixedLengthMemoryManagementPol.h"
+#include "shared/NiColorA.h"
+#include "NiObject.h"
+#include "NiObjectNET.h"
+#include "BSNonReentrantSpinLock.h"
+#include "NiAVObject.h"
 
 // @f4 0x1406459c0
 namespace ns_Clouds_ctor {
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* pObject = 0) : m_pObject(pObject) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* pObject)
-    {
-        if (m_pObject != pObject)
-        {
-            T* pOld = m_pObject;
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 class BSGeometry : public NiRefObject
 {
@@ -174,7 +157,6 @@ public:
     virtual ~SkyObject();
     void* spRoot;
 };
-struct NiColor { float r, g, b; };
 class Clouds : public SkyObject {
     NiPointer<BSGeometry> spClouds[32];
     TextureHandle hTransTexture[32];
@@ -208,21 +190,6 @@ public:
     BSFixedString& operator=(const BSFixedString&);
 };
 class NiTexture : public NiRefObject {};
-template<class T>
-class NiPointer {
-    T* object;
-public:
-    operator T*() const { return object; }
-    NiPointer& operator=(T* next) {
-        if (next != object) {
-            if (next) next->IncRefCount();
-            T* old = object;
-            object = next;
-            if (old) old->DecRefCount();
-        }
-        return *this;
-    }
-};
 class BSSkyShaderProperty {
 public:
     NiPointer<NiTexture>& CloudTexture() { return *reinterpret_cast<NiPointer<NiTexture>*>(reinterpret_cast<char*>(this) + 0x80); }
@@ -237,7 +204,6 @@ protected:
     virtual ~SkyObject();
     class NiNode* root;
 };
-struct NiColor { float r, g, b; };
 class Clouds : public SkyObject {
     NiPointer<BSGeometry> spClouds[32];
     class TextureEntry* hTransTexture[32];
@@ -329,7 +295,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-class FixedLengthMemoryManagementPol;
 
 template <class T, unsigned int N, class Pol>
 class BSStringT {
@@ -351,39 +316,17 @@ public:
                            bool abCubeMap, bool abErrorIfMissing);
 };
 
-struct NiColor {
-    float r;
-    float g;
-    float b;
-};
-
-struct NiColorA {
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 
 
 
-class NiObject : public NiRefObject {};
 
-class NiObjectNET : public NiObject {
-public:
-    BSFixedString m_kName;
-    void* m_spControllers;
-    void* m_pExtra;
-};
+
 
 class NiProperty : public NiObjectNET {};
 
 class NiShadeProperty : public NiProperty {};
 
-class BSNonReentrantSpinLock {
-public:
-    uint32_t uiLock;
-};
 
 class BSShaderProperty : public NiShadeProperty {
 public:
@@ -412,67 +355,6 @@ public:
     int SkyObjectType;
 };
 
-class NiAVObject : public NiObjectNET {
-public:
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07();
-    virtual void vfunc_08();
-    virtual void vfunc_09();
-    virtual void vfunc_10();
-    virtual void vfunc_11();
-    virtual void vfunc_12();
-    virtual void vfunc_13();
-    virtual void vfunc_14();
-    virtual void vfunc_15();
-    virtual void vfunc_16();
-    virtual void vfunc_17();
-    virtual void vfunc_18();
-    virtual void vfunc_19();
-    virtual void vfunc_20();
-    virtual void vfunc_21();
-    virtual void vfunc_22();
-    virtual void vfunc_23();
-    virtual void vfunc_24();
-    virtual void vfunc_25();
-    virtual void vfunc_26();
-    virtual void vfunc_27();
-    virtual void vfunc_28();
-    virtual void vfunc_29();
-    virtual void vfunc_30();
-    virtual void vfunc_31();
-    virtual void vfunc_32();
-    virtual void vfunc_33();
-    virtual void vfunc_34();
-    virtual void vfunc_35();
-    virtual void vfunc_36();
-    virtual void vfunc_37();
-    virtual void vfunc_38();
-    virtual void vfunc_39();
-    virtual void vfunc_40();
-    virtual void vfunc_41();
-    virtual void vfunc_42();
-    virtual void vfunc_43();
-    virtual void vfunc_44();
-    virtual void SetAppCulled(bool abAppCulled);
-
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiPointer<NiCollisionObject> m_spCollisionObject;
-    uint64_t m_uFlags;
-    uint64_t uiUserData;
-    float fFadeAmount;
-    uint8_t eMultType;
-    uint8_t cMeshLODFadingLevel;
-    uint8_t ucCurrentMeshLODLevel;
-    uint8_t ucPreviousMeshLODLevel;
-};
 
 class BSGeometry : public NiAVObject {
 public:

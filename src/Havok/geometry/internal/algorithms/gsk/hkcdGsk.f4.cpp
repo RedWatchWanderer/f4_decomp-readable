@@ -2,11 +2,10 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x14150e680
 namespace ns_hkcdGsk_rayCast_hkFourTransposedPointsf {
-class hkcdVertex : public hkVector4f
-{};
 
 class hkFourTransposedPointsf
 {

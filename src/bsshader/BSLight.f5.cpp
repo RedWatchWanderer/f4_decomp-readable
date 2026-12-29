@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "NiTransform.h"
+#include "shared/NiFrustum.h"
 
 // @f4 0x14285da50
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -55,17 +56,6 @@ public:
     unsigned int m_Pad[2];                   // 0x68
 };
 
-class NiFrustum
-{
-public:
-    float m_fLeft;     // 0x0
-    float m_fRight;    // 0x4
-    float m_fTop;      // 0x8
-    float m_fBottom;   // 0xc
-    float m_fNear;     // 0x10
-    float m_fFar;      // 0x14
-    bool m_bOrtho;     // 0x18
-};
 
 class NiCamera : public NiRefObject
 {

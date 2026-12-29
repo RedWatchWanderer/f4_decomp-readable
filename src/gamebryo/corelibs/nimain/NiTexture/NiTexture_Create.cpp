@@ -7,6 +7,10 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include <string.h>
+#include "shared/NiBinaryStream.h"
+#include "NiPoint3.h"
+#include "NiPoint2.h"
+#include "shared/NiColorA.h"
 
 namespace BSResource {
     // src: PC_PDB_2019 BSResource::StreamBase (size 0x10, vtable pointer at 0x0)
@@ -91,12 +95,6 @@ public:
     BSResource::Stream* pPtr;   // 0x0
 };
 
-// src: PC_PDB_2019 NiBinaryStream (size 0x10, vtable pointer at 0x0)
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();   // src: reasoned (the PDB class layout has a vtable pointer)
-    unsigned __int64 m_uiAbsoluteCurrentPos;   // 0x8
-};
 
 // src: PC_PDB_2019 BSResourceNiBinaryStream (base NiBinaryStream; fields up to spStream)
 class BSResourceNiBinaryStream : public NiBinaryStream {
@@ -149,9 +147,6 @@ class BSSubIndexTriShape;
 class BSDynamicTriShape;
 class BSLines;
 class BSDynamicLines;
-class NiPoint3;
-class NiPoint2;
-class NiColorA;
 class NiStream;
 class NiNode;
 class NiDefaultAVObjectPalette;

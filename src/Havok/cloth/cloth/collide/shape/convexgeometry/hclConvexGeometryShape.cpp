@@ -273,20 +273,7 @@ public:
     char m_bool;
 };
 
-// src: Havok SDK (hkResult)
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult() {}
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 struct hkGeometry;
 

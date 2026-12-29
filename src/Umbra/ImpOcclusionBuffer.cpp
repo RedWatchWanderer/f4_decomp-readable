@@ -14,6 +14,7 @@
 #include "NiPoint3.h"
 #include <stddef.h>
 #include <intrin.h>
+#include "shared/Point3.h"
 
 // @f4 0x1428a78d0
 namespace ns_Umbra_ImpOcclusionBuffer_ctor {
@@ -459,9 +460,6 @@ namespace ns_Umbra_ImpOcclusionBuffer_isAABBFullyVisible {
 struct __declspec(align(16)) ClipDepth {
   float z, w, otherZ, otherW;
   ClipDepth() : z(0.f), w(0.f) {}
-};
-struct Point3 {
-  float x, y, z;
 };
 struct __declspec(align(16)) HPoint {
   float x, y, z, w;

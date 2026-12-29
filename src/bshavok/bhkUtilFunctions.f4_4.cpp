@@ -1,10 +1,10 @@
 // Functions of bshavok/bhkUtilFunctions in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "NiAVObject.h"
 
 // @f4 0x141d8bbd0
 namespace ns_bhkUtilFunctions_CreateUniquePhysicsSystem {
-class NiAVObject;
 
 class BSScrapArrayAllocator {
 public:

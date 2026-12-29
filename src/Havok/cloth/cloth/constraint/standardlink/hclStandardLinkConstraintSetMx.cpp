@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "shared/hclConstraintSet.h"
 extern "C" __declspec(align(16)) const int HK_MASKTOCMP_F[16 * 4];
 
 // @f4 0x142010c40
@@ -38,12 +39,6 @@ public:
 };
 
 enum hclConstraintSetType;
-class hclConstraintSet : public hkReferencedObject
-{
-    // Field names inferred from the constructor.
-    hkStringPtr name;
-    hclConstraintSetType type;
-};
 
 class hclStandardLinkConstraintSetMx : public hclConstraintSet
 {

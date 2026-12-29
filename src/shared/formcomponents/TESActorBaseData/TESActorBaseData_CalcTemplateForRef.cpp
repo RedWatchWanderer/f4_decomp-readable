@@ -15,17 +15,34 @@
 #include "ActorValueOwner.h"
 #include "OBJ_REFR.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BGSObjectInstance.h"
+#include "BSFixedString.h"
+#include "MagicTarget.h"
+#include "NiAVObject.h"
+#include "NiPoint3.h"
+#include "NiPoint3A.h"
+#include "NiTransform.h"
+#include "shared/TESModel.h"
+#include "shared/TESObjectWEAP.h"
+#include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
+#include "shared/BGSObjectInstanceT.h"
+#include "BSPointerHandle.h"
+#include "shared/BSStaticStringT.h"
+#include "AIProcess.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableScrapAllocator.h"
+#include "shared/FACTION_RANK.h"
 
 class ActorCause;
 class BGSAnimationSequencer;
 struct BGSBehaviorRootData;
 class BGSDecalGroup;
 class BGSDialogueBranch;
-class BGSEquipIndex;
 class BGSEquipSlot;
 class BGSInventoryList;
 class BGSLocation;
-class BGSObjectInstance;
 class BGSOutfit;
 class BGSScene;
 enum BIPED_OBJECT;
@@ -33,7 +50,6 @@ struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 struct BSAnimationUpdateData;
 class BSFaceGenNiNode;
-class BSFixedString;
 class BShkbAnimationGraph;
 class BipedAnim;
 class DialogueResponse;
@@ -42,29 +58,20 @@ class ExtraDataList;
 enum IO_TASK_PRIORITY;
 enum ITEM_REMOVE_REASON;
 class MagicCaster;
-class MagicTarget;
-class NiAVObject;
 class NiNode;
-class NiPoint3;
-class NiPoint3A;
-class NiTransform;
 class Projectile;
 enum RESET_3D_FLAGS;
 class TESActorBase;
 class TESBoundObject;
 class TESContainer;
-class TESModel;
 class TESNPC;
 class TESObjectCELL;
-class TESObjectWEAP;
 class TESPackage;
 class TESRace;
 class TESTopicInfo;
 class TargetEntry;
 class TrapData;
 class TrapEntry;
-class hkVector4f;
-struct hknpBodyId;
 struct LOADED_REF_DATA;
 namespace ActorValueEvents
 {
@@ -82,10 +89,7 @@ namespace MagicSystem
 {
     enum CastingSource;
 }
-template <class T0> class BGSObjectInstanceT;
-template <class T0, class T1> class BSPointerHandle;
 template <class T0> class BSScrapArray;
-template <int I0> class BSStaticStringT;
 template <class T0, template <class> class T1> class BSTSmartPointer;
 template <class T0> struct BSTSmartPointerIntrusiveRefCount;
 template <int I0, int I1> class BSUntypedPointerHandle;
@@ -408,7 +412,6 @@ public:
     bool bPredestroyed;
 };
 
-class AIProcess;
 
 // Stand-in: Actor up to its process.
 class Actor : public TESObjectREFR
@@ -444,7 +447,6 @@ namespace BGSMod
     }
 }
 
-struct BSTScatterTableDefaultKVStorage;
 template <class Key> struct BSTScatterTableDefaultHashPolicy
 {
     unsigned int operator()(const Key& arKey) const
@@ -460,7 +462,6 @@ template <class Key, class Value, class Storage> struct BSTScatterTableEntry
     Value value;
     BSTScatterTableEntry* pNext;
 };
-template <class Entry> class BSTScatterTableScrapAllocator;
 template <class Key, class Value, class Storage, class Hash, class Allocator, unsigned int N> struct BSTScatterTableTraits
 {
     typedef Key key_type;
@@ -686,7 +687,6 @@ public:
 class BGSVoiceType;
 class TESGlobal;
 class TESLevItem;
-struct FACTION_RANK;
 
 struct ACTOR_BASE_DATA
 {

@@ -11,6 +11,9 @@
 #include "Setting.h"
 #include "shared/BSTIteratorBase.h"
 #include "shared/FormFactoryBase.h"
+#include "ENUM_FORM_ID.h"
+#include "shared/BGSLocalizedString.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x1402d2810
 namespace ns_BGSInstanceNamingRules_Load {
@@ -42,9 +45,6 @@ enum CHUNK_ID {
     CHUNK_KSIZ = 0x5a49534b
 };
 
-// A form type.  src: PC_PDB_2019 (ENUM_FORM_ID)
-enum ENUM_FORM_ID {
-};
 
 // A record header of a plugin file.  src: PC_PDB_2019 (FORM, 24 bytes)
 struct Unknown_Form {
@@ -97,18 +97,6 @@ public:
     uint32_t m_actualChunkSize;
 };
 
-// The engine heap.  src: f4decomp_symbols.json (MemoryManager::AutoScrapBuffer)
-class MemoryManager {
-public:
-    // A scrap-heap block freed when it goes out of scope.
-    class AutoScrapBuffer {
-    public:
-        AutoScrapBuffer(size_t auiSize, size_t auiAlignment);
-        ~AutoScrapBuffer();
-
-        void* pPtr;
-    };
-};
 
 namespace BGSMod {
 namespace Template {
@@ -512,24 +500,7 @@ public:
     BSStringPool::Entry* pData;
 };
 
-// src: PDB 1.10.155 (class BGSLocalizedString: member, QString)
-class BGSLocalizedString
-{
-public:
-    const char* QString() const;
 
-    BSFixedStringCS StringData;
-};
-
-// src: PDB 1.10.155 (the keyword-form interface: the destructor, HasKeyword and CollectAllKeywords with their parameters;
-// the size, 0x8. The kit's IKeywordFormBase header leaves these slots unresolved, so this stand-in carries them.)
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const;
-    virtual void CollectAllKeywords(BSScrapArray<BGSKeyword const*>& arOutKeywordA, const TBO_InstanceData* apData) const;
-};
 
 // src: PDB 1.10.155 (class BGSKeywordForm: bases, the destructor, the overrides and GetDefaultKeyword with their
 // parameters, members; the size, 0x20)
@@ -794,7 +765,6 @@ struct BGSLocalizedString {
     const char* StringData;
 };
 
-class TESForm;
 class __declspec(novtable) BaseFormComponent {
 public:
     virtual ~BaseFormComponent();
@@ -923,17 +893,6 @@ void BSTArray<T, Allocator>::ConditionalRemove(const Functor& aFunctor)
     }
 }
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    void* pSourceFiles;               // +08
-    uint32_t iFormFlags;              // +10
-    uint32_t iFormID;                 // +14
-    uint16_t sInGameFormFlags;        // +18
-    uint8_t cFormType;                // +1A
-    uint32_t uiUnknown1C;             // meaning unknown
-};
 
 class BGSInstanceNamingRules : public TESForm
 {

@@ -21,6 +21,15 @@
 #include "shared/IFormFactory.h"
 #include "shared/ManagedObject.h"
 #include "shared/ScatterTableCounts.h"
+#include "TESFileContainer.h"
+#include "BSHandleRefObject.h"
+#include "BSTEventSink.h"
+#include "BSTArray_inst.h"
+#include "BSTEventSource.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "NiPoint3A.h"
+#include "shared/ScatterTableEntry.h"
+#include "shared/ScatterEntry.h"
 
 // @f4 0x140344340
 namespace ns_TESObjectMISC_ctor {
@@ -510,14 +519,6 @@ void TESKey::TESObjectMISC_InitItemImpl()
 // @f4 0x140344c60
 namespace ns_TESObjectMISC_IsLockpick {
 class TESFileArray;
-struct TESFileContainer { const TESFileArray* files; };
-class TESForm : public BaseFormComponent {
-    TESFileContainer SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 class TESObject : public TESForm {};
 class TESBoundObject : public TESObject {};
 class TESObjectMISC : public TESBoundObject {
@@ -525,24 +526,11 @@ public:
     static bool IsLockpick(TESForm* form);
 };
 
-class BSHandleRefObject : public NiRefObject {};
-template <class Event> class BSTEventSink { public: virtual ~BSTEventSink(); };
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
-template <class Event> class BSTEventSource {
-    BSSpinLock lock;
-    BSTArray<BSTEventSink<Event>*> sinks;
-    BSTArray<BSTEventSink<Event>*> pendingRegisters;
-    BSTArray<BSTEventSink<Event>*> pendingUnregisters;
-    bool notifying;
-};
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
-class IAnimationGraphManagerHolder { protected: virtual ~IAnimationGraphManagerHolder(); };
 class TESObjectCELL;
-struct NiPoint3A { __m128 value; };
 struct OBJ_REFR {
     NiPoint3A angle;
     NiPoint3A location;
@@ -2395,12 +2383,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint32_t, 8-byte value> (24-byte entry)  // src: modding community
-struct ScatterTableEntry {
-    uint32_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-};
 
 struct BSTScatterTable;
 extern "C" void BSTScatterTableKernel_SetAt_BGSMod_Attachment_Mod_BSTScatterTableHeapAllocator(
@@ -2464,12 +2446,6 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_uint_BGSMod_Attachment_Mod() {
 
 // @f4 0x140345fc0
 namespace ns_BSTScatterTableKernel_SetAt_BGSMod_Attachment_Mod_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {

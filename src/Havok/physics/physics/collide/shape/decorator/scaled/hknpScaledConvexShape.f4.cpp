@@ -3,6 +3,14 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "hknpCollisionTypes.h"
+#include "shared/hkDiagonalizedMassProperties.h"
+#include "shared/hknpCollisionQueryContext.h"
+#include "shared/hknpQueryFilterData.h"
+#include "shared/hknpShapeQueryInfo.h"
+#include "hknpSolverInfo.h"
+#include "shared/hkSignal.h"
+#include "havok_base.h"
 
 // @f4 0x1416df360
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -17,39 +25,20 @@ template<class T0> class hkBlockStream
 public:
 	class Writer;
 };
-template<class T0> class hkRelArray;
 class hkcdVertex;
-struct hkDiagonalizedMassProperties;
 struct hkGeometry;
 class hkRefCountedProperties;
 namespace hkcdGsk {
 	struct Cache;
 }
 struct hknpAabbQuery;
-struct hknpCdBody;
 class hknpCollisionQueryCollector;
-struct hknpCollisionQueryContext;
 struct hknpPointQuery;
-struct hknpQueryFilterData;
 struct hknpRayCastQuery;
 class hknpShape;
 struct hknpShapeCollector;
 struct hknpShapeKeyMask;
-struct hknpShapeQueryInfo;
 class hknpShapeSignals;
-struct hknpSolverInfo;
-struct hknpShapeType
-{
-	enum Enum {};
-};
-struct hknpCollisionDispatchType
-{
-	enum Enum {};
-};
-struct hkSignal
-{
-	unsigned __int64 m_slots;
-};
 struct hkSignal0 : public hkSignal
 {
 };
@@ -182,33 +171,6 @@ hknpScaledConvexShapeBase::hknpScaledConvexShapeBase(const hknpConvexShape* chil
 
 // @f4 0x1416e2b20
 namespace ns_hknpScaledConvexShape_dtor {
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void deleteThisReferencedObject();   // 0x18
-
-    void removeReference()
-    {
-        if (m_memSizeAndFlags)
-        {
-            long* refAndSize = (long*)&m_referenceCount;
-            long expected;
-            long updated;
-            do
-            {
-                expected = *refAndSize;
-                updated = (((expected - 1) ^ expected) & 0xffff) ^ expected;
-            } while (_InterlockedCompareExchange(refAndSize, updated, expected) != expected);
-            if ((updated & 0xffff) == 0)
-                deleteThisReferencedObject();
-        }
-    }
-    short m_referenceCount;
-    unsigned short m_memSizeAndFlags;
-};
 
 class hkSignal
 {

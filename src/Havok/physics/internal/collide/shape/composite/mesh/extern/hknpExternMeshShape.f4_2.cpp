@@ -3,6 +3,8 @@
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hknpExternMeshShape
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpCollisionQueryContext.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hknpExternMeshShape[64]; }
 
 // @f4 0x141663e40
@@ -210,19 +212,7 @@ namespace hkcdSimdTreeUtils
 	}
 }
 
-class hknpBody;
 
-class hknpShape : public hkReferencedObject
-{
-public:
-	hkUint16 m_flags;
-	hkUint8 m_numShapeKeyBits;
-	hkUint8 m_dispatchType;
-	hkReal m_convexRadius;
-	hkUint64 m_userData;
-	void* m_properties;
-	void* m_mutationSignals;
-};
 
 class hknpShapeKeyMask : public hkReferencedObject
 {
@@ -247,12 +237,6 @@ struct hknpShapeKeyPath
 };
 
 struct hknpMaterialIdBaseDiscriminant;
-struct hknpMaterialId : public hkHandle<hkUint16, 0xffff, hknpMaterialIdBaseDiscriminant>
-{
-	__forceinline hknpMaterialId() {}
-	explicit __forceinline hknpMaterialId(int value) : hkHandle<hkUint16, 0xffff, hknpMaterialIdBaseDiscriminant>(value) {}
-	__forceinline hknpMaterialId(const hkHandle<hkUint16, 0xffff, hknpMaterialIdBaseDiscriminant>& handle) : hkHandle<hkUint16, 0xffff, hknpMaterialIdBaseDiscriminant>(handle) {}
-};
 
 struct hknpQueryFilterData
 {
@@ -292,19 +276,7 @@ struct hknpCollisionQueryType
 };
 
 struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyId : public hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant>
-{
-	__forceinline hknpBodyId() {}
-	explicit __forceinline hknpBodyId(int value) : hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant>(value) {}
-	__forceinline hknpBodyId(const hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant>& handle) : hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant>(handle) {}
-};
 
-class hknpBody
-{
-public:
-	hkUint8 m_pad0[0x60];
-	hknpBodyId m_id;
-};
 
 __forceinline hknpBodyId getBodyIdOrInvalid(const hknpBody* body)
 {
@@ -342,11 +314,6 @@ public:
 
 class hknpCollisionQueryDispatcherBase;
 
-struct hknpCollisionQueryContext
-{
-	const hknpCollisionQueryDispatcherBase* m_dispatcher;
-	const hknpShapeTagCodec* m_shapeTagCodec;
-};
 
 struct hknpCollisionQuery
 {

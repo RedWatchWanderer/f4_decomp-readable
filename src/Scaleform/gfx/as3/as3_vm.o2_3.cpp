@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <type_traits>
 #include <math.h>
+#include "shared/HandleManager.h"
 
 // @f4 0x14208a9f0
 namespace ns_Scaleform_GFx_AS3_VM_CreateObject {
@@ -1034,7 +1035,6 @@ void Scaleform_ConstructorMov_Scaleform_GFx_AS3_Slots_Pair_Destruct(Object* obje
 
 // @f4 0x14208ec10
 namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_Destruct {
-class HandleManager;
 struct SharedHandle;
 
 struct RefCounted

@@ -10,6 +10,7 @@
 #include "shared/FormFactoryBase.h"
 #include "shared/SaveSource.h"
 #include "BSFixedString.h"
+#include "NiPointer.h"
 
 // @f4 0x14048c2f0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -857,18 +858,6 @@ class NiTexture : public NiRefObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 class ImageSpaceLUTData
 {

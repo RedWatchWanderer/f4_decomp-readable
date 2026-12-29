@@ -2,6 +2,9 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 // The game heap: a static buffer that is set up on first use.
 extern char MemoryManager_Instance_cbuffer[];          // cbuffer
@@ -181,24 +184,13 @@ private:
     }
 };
 
-struct BSTScatterTableDefaultKVStorage
-{
-};
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
 };
 
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-};
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator
-{
-};
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int Size>
 struct BSTScatterTableTraits

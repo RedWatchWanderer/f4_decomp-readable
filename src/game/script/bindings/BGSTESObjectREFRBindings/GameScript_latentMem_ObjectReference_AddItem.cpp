@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include <new>
 #include <stdlib.h>
+#include "shared/BSStorage.h"
+#include "BSTEventSink.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(size_t aSize)
@@ -12,7 +14,6 @@ inline void* operator new(size_t aSize)
     return MemoryManager::Instance().Allocate(aSize, 0, false);
 }
 
-class BSStorage;
 
 struct BSIntrusiveRefCounted
 {
@@ -131,7 +132,6 @@ public:
 };
 
 template<class T0> class BSScrapArray;
-template<class T0> class BSTEventSink;
 template<class T0, class T1> class BSTSet;
 template<class T0, class T1, unsigned int T2> class BSTObjectArena;
 template<class T0, class T1> class BSTScrapHashMap;

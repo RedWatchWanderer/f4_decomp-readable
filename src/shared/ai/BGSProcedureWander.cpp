@@ -19,6 +19,12 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
 #include "BSFixedString.h"
+#include "shared/IAIWorldLocation.h"
+#include "TESForm.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/IBSTCreator.h"
+#include "Actor.h"
+#include "shared/Form.h"
 
 // @f4 0x140714c10
 namespace ns_BGSProcedureWander_lambda_3763db3e_ctor {
@@ -415,7 +421,6 @@ void Procedure::BGSProcedureWander_InitExecState(Context* arContext)
 // @f4 0x140714f60
 namespace ns_BGSProcedureWander_InitSDM {
 class BGSProcedureWander; // src: RTTI
-class IProcedure;         // src: RTTI
 
 class BSFixedString // src: RTTI
 {
@@ -515,7 +520,6 @@ void RegisterProcedureWanderFactory() // src: RTTI
 // @f4 0x140715090
 namespace ns_BGSProcedureWanderExecState_ctor {
 // src: PC_PDB_2019 0x140715090 (class layouts from the same build)
-class IAIWorldLocation;
 class PathingRequest;
 struct BSTSmartPointerIntrusiveRefCount {};
 
@@ -739,13 +743,6 @@ void Entry::BGSProcedureWanderExecState_Init(Source* source, bool flag, float va
 
 // @f4 0x140715310
 namespace ns_BGSProcedureWanderExecState_SaveGame {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // src: symbol map (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
@@ -793,14 +790,6 @@ public:
 
 class CustomActorPackageData;
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    volatile long m_refCount;   // 08
-};
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
@@ -879,18 +868,6 @@ public:
     virtual void SaveGame(BGSSaveFormBuffer* buffer) const;       // slot 24
 };
 
-// src: PC_PDB_2019 (IProcedureTreeExecState)
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, CustomActorPackageData* apCustomData);   // slot 6
-};
 
 // src: PC_PDB_2019 (AITimeStamp)
 struct AITimeStamp
@@ -1003,13 +980,6 @@ public:
     virtual void LoadGame(BGSLoadFormBuffer* buffer);
 };
 
-// src: symbol map (IBSTCreator<IAIWorldLocation>)
-template <class T>
-struct IBSTCreator
-{
-    virtual ~IBSTCreator();
-    virtual T* Create() const;          // slot 1
-};
 
 // src: symbol map (BSTFactoryManager<BSFixedString, IBSTCreator<T>, 16, BSTSingletonImplicit>)
 template <class Key, class Creator, int N, template <class> class Singleton>
@@ -1070,14 +1040,6 @@ public:
 
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IAIWorldLocation>, 16, BSTSingletonImplicit> AIWorldLocationFactory;
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    volatile long m_refCount;   // 08
-};
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
@@ -1143,19 +1105,6 @@ struct AITimeStamp
     float m_time;
 };
 
-// src: PC_PDB_2019 (IProcedureTreeExecState)
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, CustomActorPackageData* apCustomData);   // slot 7
-};
 
 // src: PC_PDB_2019 (BGSProcedureWanderExecState)
 class BGSProcedureWanderExecState : public IProcedureTreeExecState
@@ -1251,7 +1200,6 @@ void BGSProcedureWanderExecState_InitLoadGame(uint64_t arg1)
 namespace ns_BGSProcedureWanderExecState_ProcessLow {
 class TESObjectCELL;
 class TESWorldSpace;
-class Actor;
 
 class BGSProcessContext
 {
@@ -1616,14 +1564,6 @@ int BGSProcedureWander_lambda_0e936e3b_operator_call(void* apArg1)
 
 // @f4 0x140716540
 namespace ns_BGSProcedureWander_lambda_55b30771_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -1670,10 +1610,8 @@ RefCounted** BSTSmartPointer_operator_assign_PathingRequest_PathingRequestCloseP
 // @f4 0x1407165d0
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureWander {
 class BGSProcedureWander;
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class IProcedure;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
 template <class T>
@@ -2028,7 +1966,6 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureWanderExecState(PolymorphicO
 
 // @f4 0x140716930
 namespace ns_BSTDerivedCreator_BGSProcedureWander_IProcedure_scalar_deleting_dtor {
-class IProcedure;
 
 // Interface for factory creators producing objects of type T.
 template <class T>

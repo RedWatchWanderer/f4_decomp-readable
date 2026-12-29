@@ -22,6 +22,12 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
 #include "BSFixedString.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "AIProcess.h"
+#include "shared/BGSPackageDataList.h"
+#include "shared/BSPathingRequest.h"
+#include "MemoryManager.h"
 
 // @f4 0x1406c9460
 namespace ns_BGSProcedureDialogueActivate_lambda_3763db3e_ctor {
@@ -146,15 +152,6 @@ struct MemoryContext {
   ~MemoryContext() throw() { etMemContextS = previous; }
 };
 
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() throw() {
-    unsigned refs =
-        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(refs & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 extern const unsigned BSUntypedPointerHandle_21_5_hNull;
 template <class T> class NiPointer {
@@ -190,7 +187,6 @@ public:
       : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectHandle;
 
@@ -201,8 +197,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
@@ -250,7 +244,6 @@ typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>
 
 class Actor;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
-class AIProcess;
 class Actor : public TESObjectREFR {
 public:
   char refAndActorState[0x300 - 0x30];
@@ -258,7 +251,6 @@ public:
   ActorHandle GetActorHandle() throw();
 };
 class TESPackage;
-class BGSPackageDataList;
 struct TargetContext {
   Actor *actor;
   TESPackage *package;
@@ -425,7 +417,6 @@ extern "C" void BGSProcedureDialogueActivate_InitActorLocation(Obj* self, Arg* a
 // @f4 0x1406c99d0
 namespace ns_BGSProcedureDialogueActivate_InitSDM {
 class BGSProcedureDialogueActivate; // src: RTTI
-class IProcedure;                   // src: RTTI
 
 class BSFixedString // src: RTTI
 {
@@ -621,13 +612,6 @@ extern "C" void BGSProcedureDialogueActivateExecState_Process(void* self, void* 
 
 // @f4 0x1406c9e80
 namespace ns_BGSProcedureDialogueActivateExecState_SaveGame {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject
@@ -715,14 +699,6 @@ public:
 
 class CustomActorPackageData;
 
-// src: RTTI (BSPathingRequest)
-class BSPathingRequest
-{
-public:
-    virtual ~BSPathingRequest();
-
-    volatile long m_refCount;   // 08
-};
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
@@ -1173,10 +1149,8 @@ int BGSProcedureDialogueActivate_lambda_f2c7aff5_operator_call(TypeMatcher* matc
 // @f4 0x1406cb360
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureDialogueActivate {
 class BGSProcedureDialogueActivate;
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class IProcedure;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
 template <class T>
@@ -1390,7 +1364,6 @@ BGSProcedureDialogueActivate* BGSProcedureDialogueActivate::BGSProcedureDialogue
 
 // @f4 0x1406cb560
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureDialogueActivate {
-class IProcedure;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -1534,8 +1507,6 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureDialogueActivateExecState(Po
 
 // @f4 0x1406cb700
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureDialogueActivate {
-class IProcedure;
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;

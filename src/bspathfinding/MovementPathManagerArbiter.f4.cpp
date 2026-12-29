@@ -11,6 +11,14 @@
 #include "NiPoint3.h"
 #include "Setting.h"
 #include "shared/IMovementQueryPathingState.h"
+#include "shared/IMovementPathManagerAgent.h"
+#include "shared/IMovementControllerRegisterInterface.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
+#include "shared/BSPathingSolution.h"
+#include "shared/BSPathingRequest.h"
+#include "BSFixedString.h"
+#include "IMovementInterface.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x1424ff5d0
 namespace ns_MovementPathManagerArbiter_SetGoal {
@@ -96,8 +104,6 @@ public:
     virtual void ProcessAgentUpdate();
     virtual void SetGoal(const RequestPtr&);
 };
-class IMovementPathManagerAgent;
-class IMovementControllerRegisterInterface;
 class MovementPathManagerArbiter : public MovementArbiter, public IMovementSetGoal, public IMovementQueryPathingState {
 public:
     virtual bool SetGoal(const RequestPtr&);
@@ -178,12 +184,6 @@ static inline void* AllocateMemory(size_t size)
 }
 
 
-template <class T>
-struct BSAutoLockWriteLockPolicy
-{
-    static void Lock(T& lock) { lock.LockForWrite(); }
-    static void Unlock(T& lock) { lock.UnlockWrite(); }
-};
 
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
@@ -210,9 +210,7 @@ struct BSPathingRequest
     long uiRefCount;
 };
 
-struct BSPathingSolution;
 struct IMovementPathManagerAgent;
-struct IMovementControllerRegisterInterface;
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount
@@ -657,7 +655,6 @@ public:
     BSSpinLock_Zeroed QueueLock;                    // 0x30
 };
 
-class BSPathingSolution;
 
 class BSPathingRequest
 {
@@ -921,7 +918,6 @@ public:
     T* pObject;
 };
 
-class BSPathingRequest;
 
 class BSPathingSolution {
 public:
@@ -1101,8 +1097,6 @@ private:
     uint32_t pathingFlags;
 };
 
-class BSPathingSolution;
-class BSFixedString;
 struct MovementPathManagerUpdateData;
 struct MovementPathManagerAgentReturnData;
 
@@ -1141,9 +1135,6 @@ private:
     BSTSmartPointer<BSPathingSolution> solution;
 };
 
-struct IMovementInterface {
-    virtual ~IMovementInterface();
-};
 
 class IMovementMessageInterface : public IMovementInterface {
 public:
@@ -1489,9 +1480,6 @@ public:
     static void RegisterSaveType(uint8_t saveType, const BSFixedString& name);
 };
 
-struct NoOpPreviousValueFunctor {
-    uint8_t dummy;
-};
 
 struct BSTScatterTable {
     uint8_t pad[0x318];

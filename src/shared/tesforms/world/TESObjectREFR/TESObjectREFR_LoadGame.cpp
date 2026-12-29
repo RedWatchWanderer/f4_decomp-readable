@@ -1,10 +1,10 @@
 #include "BSExtraData.h"
 #include "BSReadWriteLock.h"
 #include "TESForm.h"
+#include "NiAVObject.h"
 
 class TESBoundObject : public TESForm {};
 class TESObjectREFR;
-class NiAVObject;
 class BGSLoadGameBuffer {
 public:
   virtual ~BGSLoadGameBuffer();

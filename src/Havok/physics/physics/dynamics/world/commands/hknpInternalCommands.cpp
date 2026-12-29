@@ -4,16 +4,12 @@
 #include <windows.h>
 #include <stdint.h>
 #include "shared/hknpConstraintIdDiscriminant.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141772910
 namespace ns_hknpMotionWeldTOICommand_printCommand {
-class hkOstream;
 class hknpWorld;
 
-struct hkVector4f
-{
-    float m[4];
-};
 
 struct hkcdManifold4
 {
@@ -120,23 +116,6 @@ struct hknpBodyIdBaseDiscriminant
 {
 };
 
-// src: PDB 1.10.155 (struct, base, the constructors and its parameter names, the nested enumeration and its enumerators,
-// the size, 0x4)
-struct hknpBodyId : hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
-{
-    enum Preset
-    {
-        INVALID = 0x7fffffff,
-        PRESET_WORLD = 0,
-        NUM_PRESETS = 1
-    };
-
-    hknpBodyId(const hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>& b);
-    hknpBodyId(Preset p);
-    hknpBodyId(int i);
-    hknpBodyId(hkFinishLoadedObjectFlag flag);
-    hknpBodyId();
-};
 
 // src: PDB 1.10.155 (class, base, the constructor and its parameter names, the member, the nested enumeration and its
 // enumerators, the size, 0xc)
@@ -160,7 +139,6 @@ public:
 
 class hknpWorld;
 class hknpSolverData;
-class hknpSimulationThreadContext;
 
 // src: PDB 1.10.155 (struct, base, the constructor and its parameter names, the members, the size, 0x10)
 struct hknpCellIndexModifiedCommand : hknpInternalCommand

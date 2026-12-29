@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141dedab0
 namespace ns_finishLoadedObjecthkpWheelConstraintDataAtoms {
@@ -55,14 +56,6 @@ void cleanupLoadedObjecthkpWheelConstraintData(Object* apArg1)
 namespace ns_getVtablehkpWheelConstraintData {
 // src: PC_PDB_2019 0x141dedb10
 
-// The flag a Havok object is built with when it is created from loaded data.
-class hkFinishLoadedObjectFlag
-{
-public:
-    hkFinishLoadedObjectFlag() : m_flag(0) {}
-
-    int m_flag;
-};
 
 // The constraint data base; its constructor is external.
 class hkpConstraintData

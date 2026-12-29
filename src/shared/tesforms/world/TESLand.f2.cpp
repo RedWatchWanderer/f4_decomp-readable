@@ -20,6 +20,8 @@
 #include <stddef.h>
 #include "shared/NiColorA.h"
 #include "shared/TESChildCell.h"
+#include "shared/QueuedFile.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x14039ddc0
 namespace ns_TESObjectLAND_AdjustTextureArrays {
@@ -218,20 +220,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t tlsIndex);
 
 extern __declspec(thread) int32_t etMemContextS;
 
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-    NiPoint3& operator=(const NiPoint3& o) {
-        x = o.x;
-        y = o.y;
-        z = o.z;
-        return *this;
-    }
-};
 
 extern void* tes_2;
 extern void* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
@@ -796,14 +784,7 @@ public:
 class NiNode;
 class BSTriShape;
 class TESLandTexture;
-class QueuedFile;
-class hknpShape;
 
-template<class T> class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 
 struct tagPOINT
@@ -1234,17 +1215,10 @@ extern const float real_c5000000;
 extern float pXOffsetBLOCK[4];
 extern float pYOffsetBLOCK[4];
 
-class QueuedFile;
 class NiNode;
 class BSTriShape;
 class TESLandTexture;
-class hknpShape;
 
-class TESChildCell
-{
-public:
-    virtual TESObjectCELL* GetSaveParentCell() const;
-};
 
 struct tagPOINT
 {
@@ -1494,13 +1468,7 @@ public:
     int GetDataY() const;
 };
 
-class QueuedFile;
 
-class TESChildCell
-{
-public:
-    virtual TESObjectCELL* GetSaveParentCell() const;
-};
 
 struct tagPOINT
 {

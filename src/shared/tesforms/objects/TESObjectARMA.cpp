@@ -17,6 +17,12 @@
 #include "shared/ScatterGrowSlot.h"
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableCounts.h"
+#include "BSPointerHandle.h"
+#include "shared/BGSObjectInstanceT.h"
+#include "SEX.h"
+#include "shared/BSStaticStringT.h"
+#include "MemoryManager.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14032dd10
 namespace ns_TESObjectARMA_lambda_3763db3e_ctor {
@@ -620,10 +626,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
@@ -674,7 +676,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
 }
 
 // Points the smart pointer at the handle's object, or at nothing when the handle is null or stale.
-template <class T> class BGSObjectInstanceT;
 class TESObjectARMO;
 class TESObjectARMA;
 
@@ -1048,11 +1049,6 @@ ModelSlot* ModelOwner::TESObjectARMA_GetBipedTESModel1stPerson(int32_t index)
 
 // @f4 0x14032f130
 namespace ns_TESObjectARMA_GetBipedModel {
-enum SEX
-{
-    SEX_MALE = 0,
-    SEX_FEMALE = 1
-};
 
 extern "C" uint32_t BSFixedString_QLength(const void* str);
 extern const char str_empty[];
@@ -1311,14 +1307,6 @@ public:
 };
 extern NiPoint3 NiPoint3_ZERO;
 extern const char str_empty[];
-template <int N> class BSStaticStringT {
-public:
-  char storage[N];
-  char *pString;
-  unsigned short sLen, sMaxLen;
-  BSStaticStringT() : pString(0), sLen(0), sMaxLen(0) {}
-  const char *c_str() const { return pString ? pString : str_empty; }
-};
 namespace BSResource {
 class NameContext {
 public:
@@ -1354,7 +1342,6 @@ bool ReadJSONFile(const char *, Json::Value &) throw();
 int FormatTextBuffer(char *, size_t, const char *, ...) throw();
 extern bool FilePathUtilities_SplitExt(const char *, BSStaticStringT<260> &,
                           BSStaticStringT<260> &) throw();
-class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *) throw();
@@ -1409,7 +1396,6 @@ public:
   } *methods;
   char modelData[56];
 };
-enum SEX { male, female };
 class TESObjectARMA {
 public:
   char formData[80];
@@ -1753,9 +1739,6 @@ Obj* BSTArray_TESRace_BSTArrayHeapAllocator_ctor(Obj* self)
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_NiPoint3_ctor {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-struct BSFixedString {
-    void* data;
-};
 
 struct Result {
     BSFixedString str;
@@ -2541,20 +2524,6 @@ void init_bhkConvert_vHk2BSScaleSC_TESObjectARMA()
 
 // @f4 0x142b64930
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectARMA {
-// src: RTTI (BSHandleRefObject); the low 10 bits of the reference count are the strong references
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    volatile long refCount;
-};
 
 // one slot of a table of 0x200000 handle entries (16 bytes each)
 struct HandleTableEntry {

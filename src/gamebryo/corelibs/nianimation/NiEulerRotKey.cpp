@@ -6,6 +6,9 @@
 #include <intrin.h>
 #include <cstdint>
 #include <new>
+#include "shared/NiBinaryStream.h"
+#include "shared/NiQuaternion.h"
+#include "shared/NiAnimationKey.h"
 
 // @f4 0x141c4d4d0
 namespace ns_NiEulerRotKey_RegisterLoader {
@@ -157,25 +160,6 @@ class NiAnimationKey;
 typedef void (*SaveFunction)(NiStream&, NiAnimationKey*, unsigned int);
 extern "C" SaveFunction NiAnimationKey_ms_saves[];
 
-class NiBinaryStream {
-public:
-    virtual ~NiBinaryStream();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual size_t DoRead(void* pvBuffer, size_t uiBytes);
-    virtual size_t DoWrite(const void* pvBuffer, size_t uiBytes);
-
-    size_t Write(const void* pvBuffer, size_t uiBytes)
-    {
-        size_t uiWritten = DoWrite(pvBuffer, uiBytes);
-        m_uiAbsoluteCurrentPos += uiWritten;
-        return uiWritten;
-    }
-
-    size_t m_uiAbsoluteCurrentPos;
-};
 
 class NiStream {
 public:
@@ -203,10 +187,6 @@ public:
     float m_fValue;
 };
 
-class NiQuaternion {
-public:
-    float m_fW, m_fX, m_fY, m_fZ;
-};
 
 class NiRotKey : public NiAnimationKey {
 public:
@@ -265,10 +245,6 @@ public:
     BinaryOutput* output;
 };
 
-class NiAnimationKey {
-public:
-    float m_fTime;
-};
 
 class NiFloatKey;
 typedef void (*SaveFunc)(NiStream&, NiFloatKey*, unsigned int);
@@ -306,9 +282,6 @@ void NiEulerRotKey::SaveBinary(NiStream& stream, NiAnimationKey* pkKey)
 
 // @f4 0x141c4da20
 namespace ns_NiEulerRotKey_Copy {
-struct NiAnimationKey {
-    float m_fTime;
-};
 
 struct NiFloatKey;
 
@@ -363,11 +336,6 @@ void NiEulerRotKey::Copy(NiAnimationKey* pkNewKey, NiAnimationKey const* pkOrigK
 
 // @f4 0x141c4dc20
 namespace ns_NiEulerRotKey_DeleteArray {
-// The animation key base (time only for the array element).  src: PC_PDB_2019
-class NiAnimationKey {
-public:
-    float m_fTime;   // +0x00
-};
 
 // src: PC_PDB_2019 0x141c4dc20 (NiEulerRotKey)
 class NiEulerRotKey {
@@ -413,13 +381,6 @@ void NiEulerRotKey::DeleteArray(NiAnimationKey* pkKeyArray)
 namespace ns_NiEulerRotKey_Insert {
 struct NiFloatKey; // src: PDB 1.10.155
 
-struct NiQuaternion // src: PDB 1.10.155
-{
-    float m_fW;
-    float m_fX;
-    float m_fY;
-    float m_fZ;
-};
 
 struct NiRotKey // src: PDB 1.10.155
 {
@@ -618,14 +579,6 @@ void NiEulerRotKey::Interpolate(float fTime, const NiAnimationKey* pkKey0, const
 
 // @f4 0x141c4dfd0
 namespace ns_NiEulerRotKey_Equal {
-class NiQuaternion
-{
-public:
-    float m_fW;
-    float m_fX;
-    float m_fY;
-    float m_fZ;
-};
 
 class NiAnimationKey
 {

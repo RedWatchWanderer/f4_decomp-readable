@@ -26,6 +26,13 @@
 #include "shared/NiRefObj.h"
 #include "shared/ReadWriteLock.h"
 #include "shared/ScatterTable.h"
+#include "Actor.h"
+#include "TESObjectREFR.h"
+#include "shared/Form.h"
+#include "BSPointerHandle.h"
+#include "BaseFormComponent.h"
+#include "BSIntrusiveRefCounted.h"
+#include "shared/BGSTypedKeywordValue.h"
 
 // @f4 0x1412be2b0
 namespace ns_UIUtils_PlayPipboySound {
@@ -381,7 +388,6 @@ struct IconKeyPolicy {};
 struct InputDeviceManager;
 struct ControlMap;
 struct LabelOutput;
-struct MemoryManager;
 
 extern ControllerIconMap UIUtils_ButtonCodeToCharMap_at_8;
 extern InputDeviceManager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
@@ -1238,10 +1244,8 @@ namespace ns_UIUtils_GetPlayerHPGain {
 // UIUtils::GetPlayerHPGain: the health the player's active effects will still restore, summed over the effects whose
 // conditions hold.
 
-class Actor;
 class MagicItem;
 
-class TESObjectREFR;
 
 class TESCondition
 {
@@ -2639,7 +2643,6 @@ uint32_t BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_Add_TESObjectREF
 
 // @f4 0x1412c32b0
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d5ef2ffd {
-struct Form { char pad[0x1a]; unsigned char formType; };
 struct Data { char pad[0x10]; int count; };
 struct Entry { Form* form; void* extra; };
 extern void* pPlayer_2;
@@ -2993,12 +2996,7 @@ uint32_t TESContainer_ForEachContainerObject_lambda_30b8e011(RecordList* list, H
 // @f4 0x1412c3730
 namespace ns_TESContainer_ForEachContainerObject_lambda_b99633af {
 namespace BSContainer { enum ForEachResult {kStop,kContinue}; }
-class TESObjectREFR;
 template<unsigned int Bits,unsigned int Flags>class BSUntypedPointerHandle {public:unsigned int value;};
-template<class T,class Handle>class BSPointerHandle:public Handle {
-public:BSPointerHandle(){}BSPointerHandle(const BSPointerHandle& other){value=other.value;}
- BSPointerHandle& operator=(const BSPointerHandle& other){value=other.value;return *this;}
-};
 class ExtraDataList {
 public:
  void GetUniqueID(unsigned short&,unsigned int&)const;
@@ -3006,13 +3004,8 @@ public:
 };
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Manager=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;T* operator->()const{return pPtr;} T* get()const{return pPtr;}};
-class BaseFormComponent {public:virtual ~BaseFormComponent();};
-class TESForm:public BaseFormComponent {
-public:void* SourceFiles;unsigned int iFormFlags,iFormID;unsigned short sInGameFormFlags;unsigned char cFormType;
-};
 class TESBoundObject:public TESForm {};
 class BGSNote:public TESBoundObject {};
-class BSIntrusiveRefCounted {public:unsigned int uiRefCount;};
 class BGSInventoryItem {
 public:
  class Stack:public BSIntrusiveRefCounted {
@@ -3026,7 +3019,6 @@ public:ContainerObject** pContainerObjectsA;unsigned int uiNumContainerObjects;
  template<class F>BSContainer::ForEachResult ForEachContainerObject(const F&);
 };
 
-template<unsigned int Kind>class BGSTypedKeywordValue;
 template<unsigned int Kind>class BGSTypedKeywordValueArray {
 public:BGSTypedKeywordValue<Kind>* pArray;unsigned int uiSize;
 };
@@ -4332,10 +4324,6 @@ int MainStatusHandler_ProcessEvent_UIUtils(void* self, const int* status)
 
 // @f4 0x1412c51b0
 namespace ns_BSTScatterTableBase_Rehash_BSFixedStringCS_char {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
 
 struct ScatterEntry
 {

@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <new>
 #include <stdlib.h>
+#include "BaseFormComponent.h"
 
 // @f4 0x1402fbc50
 namespace ns_BGSMod_Property_Mod_StepValue_float {
@@ -181,12 +182,6 @@ unsigned int BGSMod_Property_Mod_GetPairForm(const unsigned int* value)
 
 // @f4 0x1402fbf80
 namespace ns_BGSMod_Property_Mod_Save {
-// src: reasoned name for the form component base and form identifier
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent
 {

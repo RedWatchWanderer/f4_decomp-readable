@@ -14,6 +14,8 @@
 #include "shared/ThreadData.h"
 #include "shared/ValueBuffer.h"
 #include "shared/hkObj.h"
+#include "shared/HeapAlloc.h"
+#include "shared/hkArr.h"
 
 // @f4 0x141fd4f10
 namespace ns_hkInt64Vector4Impl_vec2x64_max_hkcdConvexCellsTree3D {
@@ -351,64 +353,10 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-// src: Havok (class name)
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
-// src: Havok (class name)
-class hkArrayUtil {
-public:
-    // src: PC_PDB_2019 0x1414d7200
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int elementSize);
-};
 
-// src: Havok (class name)
-template <class T, class Allocator = hkContainerHeapAllocator>
-class hkArray {
-public:
-    enum {
-        CAPACITY_MASK = 0x3FFFFFFF  // src: Havok
-    };
 
-    int getSize() const { return m_size; }
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    const T& operator[](int i) const { return m_data[i]; }
 
-    void pushBack(const T& t)
-    {
-        if (m_size == getCapacity()) {
-            hkArrayUtil::_reserveMore(Allocator::get(), this, sizeof(T));
-        }
-        m_data[m_size] = t;
-        m_size++;
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// src: Havok (class name)
-template <typename T, T INVALID, typename Discriminant>
-struct hkHandle {
-    hkHandle() {}
-    explicit hkHandle(T value) : m_value(value) {}
-
-    T value() const { return m_value; }
-    bool isValid() const { return m_value != INVALID; }
-
-    T m_value;  // src: reasoned name
-};
-
-// src: Havok (class name)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-
-    uint16_t m_memSizeAndFlags;  // src: Havok
-    int16_t m_referenceCount;    // src: Havok
-};
 
 // src: Havok (class name)
 class hkcdConvexCellsCollection : public hkReferencedObject {
@@ -535,10 +483,6 @@ struct hkcdConvexCellsCollection {
     struct CellIdDiscriminant {};
 };
 
-template <typename TYPE, TYPE INVALID_VALUE, typename DISCRIMINANT>
-struct hkHandle {
-    TYPE m_value;
-};
 
 template <typename T, typename Allocator = hkContainerHeapAllocator>
 class hkArray {
@@ -630,11 +574,6 @@ namespace ns_hkAlgorithm_quickSortRecursive_hkIntVector {
 typedef unsigned int hkUint32;
 typedef __m128i hkQuadUint;
 
-class hkIntVector
-{
-public:
-    hkQuadUint m_quad;
-};
 
 namespace hkAlgorithm
 {
@@ -700,11 +639,6 @@ template void hkAlgorithm::quickSortRecursive<hkIntVector, hkUint32 (*)(const hk
 
 // @f4 0x141fdb0a0
 namespace ns_hkAlgorithm_removeDuplicatesFromSortedList_hkIntVector {
-class hkIntVector
-{
-public:
-    __m128i m_quad;
-};
 
 namespace hkAlgorithm
 {
@@ -794,42 +728,7 @@ namespace ns_hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscr
 typedef uint32_t hkUint32;
 typedef uint16_t hkUint16;
 
-class __declspec(novtable) hkBaseObject
-{
-public:
-	virtual ~hkBaseObject() {}
-};
 
-class __declspec(novtable) hkReferencedObject : public hkBaseObject
-{
-public:
-	hkReferencedObject() : m_memSizeAndRefCount(0xffff0001) {}
-
-	hkUint16 getMemorySizeAndFlags() const { return m_memSizeAndFlags; }
-
-	void addReference() const
-	{
-		if (getMemorySizeAndFlags() != 0)
-		{
-			long oldVal, newVal;
-			do
-			{
-				oldVal = m_memSizeAndRefCount;
-				newVal = oldVal ^ ((oldVal ^ (oldVal + 1)) & 0xffff);
-			} while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newVal, oldVal) != oldVal);
-		}
-	}
-
-	union
-	{
-		mutable long m_memSizeAndRefCount;
-		struct
-		{
-			hkUint16 m_referenceCount;
-			hkUint16 m_memSizeAndFlags;
-		};
-	};
-};
 
 template <class T> class hkRefPtr
 {
@@ -879,10 +778,6 @@ public:
 	struct CellIdDiscriminant;
 };
 
-template <class T, int Invalid, class Discriminant> struct hkHandle
-{
-	T m_value;
-};
 
 template <class Cell, class CellId, class CellCollection> class hkcdConvexCellsTree : public hkcdPlanarEntity
 {
@@ -1066,13 +961,6 @@ void hkInplaceArray_dtor_hkHandle(ValueBuffer* buffer)
 namespace ns_hkInplaceArray_dtor_268435455_512 {
 // src: PC_PDB_2019 0x140060630 (twin 0x141fdb760)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1104,13 +992,6 @@ template struct hkArray<Elem>;
 namespace ns_hkInplaceArray_dtor_268435455_1024 {
 // src: PC_PDB_2019 0x140060630 (twin 0x141fdb7c0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1142,13 +1023,6 @@ template struct hkArray<Elem>;
 namespace ns_hkInplaceArray_hkIntVector_128_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141fdb820)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1156,22 +1030,6 @@ struct Elem {
     uint64_t f[2];
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
 
 template struct hkArray<Elem>;
 }   // namespace ns_hkInplaceArray_hkIntVector_128_hkContainerHeapAllocator_dtor
@@ -1236,48 +1094,11 @@ void* hkcdConvexCellsTree_dtor_hkcdConvexCellsCollection(Object* apArg1)
 namespace ns_hkArrayBase_operator_delete_hkcdConvexCellsCollection {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(uintptr_t)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    uint32_t m_refObjLocalStore;
-};
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
 
 class hkReferencedObject : public hkBaseObject
 {
@@ -1319,24 +1140,6 @@ public:
     virtual void BlockFree(void* p, int numBytesIn) = 0;
 };
 
-// The per-thread stack allocator, 0x50 bytes.
-class hkLifoAllocator : public hkMemoryAllocator
-{
-public:
-    virtual void* BlockAlloc(int numBytesIn);
-    virtual void BlockFree(void* p, int numBytesIn);
-
-private:
-    void* impl;                             // 0x08
-    int slabSize;                           // 0x10
-    void* cur;                              // 0x18
-    void* end;                              // 0x20
-    void* firstNonLifoEnd;                  // 0x28
-    void* cachedEmptySlab;                  // 0x30
-    hkMemoryAllocator* slabAllocator;       // 0x38
-    hkMemoryAllocator* largeAllocator;      // 0x40
-    hkMemoryAllocator* internalAllocator;   // 0x48
-};
 
 // Per-thread entry of the Havok memory system.
 class hkMemoryRouter
@@ -1363,11 +1166,6 @@ public:
     struct CellIdDiscriminant;
 };
 
-template <class T, unsigned int OFFSET, class DISCRIMINANT>
-struct hkHandle
-{
-    T value;
-};
 
 template <class CELL, class HANDLE, class COLLECTION>
 class hkcdConvexCellsTree
@@ -1421,13 +1219,6 @@ namespace ns_hkArray_scalar_deleting_dtor_hkcdConvexCellsCollection {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct HeapAlloc {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void Free(void* p, uint32_t size);
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc[];
 
@@ -1442,11 +1233,6 @@ struct TlsBlock {
     TlsAlloc* alloc58;
 };
 
-struct hkArr {
-    void* data;
-    uint32_t size;
-    uint32_t capAndFlags;
-};
 
 hkArr* target(hkArr* self, uint32_t flags) {
     uint32_t cap = self->capAndFlags;
@@ -2020,13 +1806,6 @@ namespace ns_hkArrayBase_setSize_hkcdConvexCellsCollection {
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void V1() = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 struct CellData {
     void* m_data;
@@ -2045,9 +1824,6 @@ struct CellData {
     }
 };
 
-struct hkResult {
-    int m_enum;
-};
 
 extern "C" void hkArrayUtil_reserve(hkResult* out, hkMemoryAllocator& alloc, void* arr, int reqCap, int elemSize);
 
@@ -2119,14 +1895,6 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 
 // @f4 0x141fdc4e0
 namespace ns_hkcdConvexCellsCollection_allocCell {
-template <typename TYPE, TYPE INVALID_VALUE, typename DISCRIMINANT>
-struct hkHandle
-{
-    TYPE m_value;
-
-    inline hkHandle() {}
-    explicit inline hkHandle(TYPE val) : m_value(val) {}
-};
 
 namespace hkcdPlanarGeometryPrimitives
 {
@@ -2167,18 +1935,7 @@ hkcdConvexCellsCollection::CellId hkcdConvexCellsCollection::allocCell(int numBo
 
 // @f4 0x141fdc980
 namespace ns_hkArray_expandBy_hkcdPlanarGeometryPolygonCollection {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 class hkMemoryAllocator
 {
@@ -2264,11 +2021,6 @@ public:
     }
 };
 
-template<typename TYPE, TYPE INVALID_VALUE, typename DISCRIMINANT>
-struct hkHandle
-{
-    TYPE m_value;
-};
 
 class hkcdPlanarGeometryPolygonCollection
 {
@@ -2477,11 +2229,6 @@ public:
     }
 };
 
-template<typename TYPE, TYPE INVALID_VALUE, typename DISCRIMINANT>
-struct hkHandle
-{
-    TYPE m_value;
-};
 
 class hkcdConvexCellsCollection
 {
@@ -2546,19 +2293,7 @@ struct hkHandle
     Value m_value;
 };
 struct hkContainerHeapAllocator;
-struct hkContainerTempAllocator;
 
-template<class T>
-class hkArrayBase
-{
-protected:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-public:
-    void _pushBack(hkMemoryAllocator& allocator, const T& item);
-};
 
 template<class T, class Allocator>
 class hkArray : public hkArrayBase<T>
@@ -2596,19 +2331,7 @@ struct hkHandle
     Value m_value;
 };
 struct hkContainerHeapAllocator;
-struct hkContainerTempAllocator;
 
-template<class T>
-class hkArrayBase
-{
-protected:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-public:
-    void _pushBack(hkMemoryAllocator& allocator, const T& item);
-};
 
 template<class T, class Allocator>
 class hkArray : public hkArrayBase<T>
@@ -2646,13 +2369,6 @@ struct LocalAlloc {
 struct Elem {
     uint8_t unk00[16];
 };
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {
 public:
@@ -2675,10 +2391,6 @@ hkResult hkArray<Elem, LocalAlloc>::reserve(int n) {
 // @f4 0x141fdd0e0
 namespace ns_hkArray_hkIntVector_hkContainerHeapAllocator_setSize_hkcdConvexCellsTree3D {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -2688,13 +2400,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[16];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {

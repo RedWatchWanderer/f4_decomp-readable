@@ -2,6 +2,9 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
+#include "BSSoundHandle.h"
+#include "shared/BSISoundOutputModel.h"
+#include "shared/BSAudioManager.h"
 
 // @f4 0x141ac8040
 namespace ns_BSSoundHandle_Play {
@@ -291,16 +294,7 @@ extern "C" void BSSoundHandle_SetSoundCategory(void* self, void* arg2, uint16_t 
 
 // @f4 0x141ac8360
 namespace ns_BSSoundHandle_SetOutputModel {
-// src: PDB 1.10.155
-struct BSSoundHandle
-{
-    unsigned int iSoundID;
-    bool bAssumeSuccess;
-    unsigned __int8 eState;
-};
 
-struct BSISoundOutputModel;
-struct BSAudioManager;
 
 // src: PDB 1.10.155  BSAudioManager::QInstance
 extern BSAudioManager* BSAudioManager_QInstance(void);

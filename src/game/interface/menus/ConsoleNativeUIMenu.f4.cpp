@@ -4,6 +4,8 @@
 #include "BSTArray.h"
 #include <memory>
 #include <intrin.h>
+#include "shared/SWFToCodeFunctionHandler.h"
+#include "shared/BSInputEventUser.h"
 
 // @f4 0x141263490
 namespace ns_TMenuFactory_ConsoleNativeUIMenu_g_pConsoleNativeUIMenuNameA_CreateMenu {
@@ -25,19 +27,7 @@ public:
 };
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
-class __declspec(novtable) SWFToCodeFunctionHandler
-{
-public:
-    virtual void Dummy0();
-    uint64_t field08;
-};
 
-class __declspec(novtable) BSInputEventUser
-{
-public:
-    virtual void Dummy1();
-    uint64_t field18;
-};
 
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser
 {

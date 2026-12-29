@@ -17,6 +17,10 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "shared/HandleManager.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
 
 class NiExtraData;
 class NiNode;
@@ -243,7 +247,6 @@ template<class Handle> class BSPointerHandleManager {
 public:
     struct Entry { unsigned int iHandleEntryBits; NiPointer<BSHandleRefObject> spPointer; };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 template<class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -307,10 +310,7 @@ public:
 };
 static_assert(offsetof(BGSSaveLoadGame, iGlobalFlags) == 0x360, "BGSSaveLoadGame iGlobalFlags");
 
-struct BSTScatterTableDefaultKVStorage {};
 template<class K> struct BSTScatterTableDefaultHashPolicy {};
-template<class K, class V, class S> struct BSTScatterTableEntry {};
-template<class E> struct BSTScatterTableHeapAllocator {};
 template<class K, class V, class S, class H, class A, unsigned int N> struct BSTScatterTableTraits {};
 
 template<class Traits>

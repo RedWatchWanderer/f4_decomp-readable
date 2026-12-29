@@ -3,6 +3,7 @@
 #define HK_DISABLE_ALL_MATH_CONSTRUCTORS
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #include "hkPlanarPrelude.h"
+#include "shared/hknpBroadPhase.h"
 
 class hkMonitorStream;
 extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
@@ -246,7 +247,6 @@ private:
 };
 
 class hknpWorld;
-class hknpBroadPhase;
 
 class hknpWorldSignals
 {

@@ -3,13 +3,13 @@
 #include "AIProcess.h"
 #include "MemoryManager.h"
 #include <math.h>
+#include "BSFaceGenAnimationData.h"
+#include "shared/TESPackageData.h"
 
-class BSFaceGenAnimationData;
 class BSPathingAvoidNodeArray;
 class Calendar;
 class PackageLocation;
 class PlayerCharacter;
-class TESPackageData;
 class TESWorldSpace;
 
 // Stand-ins for types the kit does not carry: PDB names and offsets, only the fields the listing touches.

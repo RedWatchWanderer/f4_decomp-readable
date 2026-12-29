@@ -3,6 +3,8 @@
 #include "MemoryManager.h"
 #include "BSScrapArray.h"
 #include <intrin.h>
+#include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // Files the thread's allocations under a memory context for its scope.
 class ScopedMemoryContext
@@ -14,15 +16,7 @@ public:
     uint32_t uiPreviousContext;
 };
 
-class BSFixedString;
 
-// src: modding community (BSTArray over the shared allocator and base)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T* data() { return size ? static_cast<T*>(Allocator::data) : 0; }
-};
 
 struct BSTSmartPointerIntrusiveRefCount
 {

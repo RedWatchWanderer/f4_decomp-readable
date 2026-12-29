@@ -4,6 +4,7 @@
 #include <new>
 #include <stdint.h>
 #include "shared/hkTypeInfo.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141e06590
 namespace ns_finishLoadedObjecthknpMaskedShapeMaskWrapper {
@@ -42,13 +43,6 @@ namespace ns_getVtablehknpMaskedShapeMaskWrapper {
 // Returns the vtable pointer a freshly constructed masked shape wrapper carries in
 // its first word.
 
-class hkFinishLoadedObjectFlag
-{
-public:
-    hkFinishLoadedObjectFlag() : m_finishLoadedObject(0) {}
-
-    int m_finishLoadedObject;
-};
 
 class hknpMaskedShape
 {

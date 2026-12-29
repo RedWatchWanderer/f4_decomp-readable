@@ -4,6 +4,10 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSPointerHandle.h"
+#include "shared/BGSSaveGameBuffer.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BGSObjectInstance.h"
+#include "shared/BGSObjectInstanceT.h"
 
 class TESObjectREFR;
 
@@ -211,7 +215,6 @@ class BGSInventoryList;
 // and template arguments of the stand-in types; template parameter names (T0, T1, T2, T3) are ours; bytes no
 // member names are gaps named by their offset)
 class BGSLoadGameBuffer;
-class BGSSaveGameBuffer;
 class BSNavmeshInfo;
 class BSPathingLocation;
 class CombatAimController;
@@ -314,11 +317,9 @@ class BGSAnimationSequencer;
 struct BGSBehaviorRootData;
 class BGSDecalGroup;
 class BGSDialogueBranch;
-class BGSEquipIndex;
 class BGSEquipSlot;
 class BGSKeyword;
 class BGSLocation;
-class BGSObjectInstance;
 class BGSOutfit;
 class BGSScene;
 enum BIPED_OBJECT;
@@ -416,7 +417,6 @@ namespace PerkValueEvents
     struct PerkEntryUpdatedEvent;
     struct PerkValueChangedEvent;
 }
-template <class T0> class BGSObjectInstanceT;
 template <class T0, class T1> class BSPointerHandle;
 template <class T0, class T1> class BSPointerHandleManagerInterface;
 template <class T0> class BSPointerHandleSmartPointer;

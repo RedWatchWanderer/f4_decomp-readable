@@ -5,6 +5,9 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include "havok_base.h"
+#include "shared/hknpConstraintIdDiscriminant.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x141735f50
 namespace ns_hkbnpRagdollInterface_ctor_hknpRagdollData {
@@ -98,14 +101,6 @@ hkbnpRagdollInterface::hkbnpRagdollInterface(hkbnpPhysicsInterface* physicsInter
 
 // @f4 0x1417361c0
 namespace ns_hkbnpRagdollInterface_dtor {
-class hkMemoryAllocator {
-public:
-    virtual void f00();
-    virtual void f08();
-    virtual void f10();
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 extern "C" char hkContainerHeapAllocator_s_alloc[];
 
@@ -115,41 +110,7 @@ struct hkContainerHeapAllocator {
     }
 };
 
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject {
-public:
-    virtual void vfn08();
-    virtual void vfn10();
-    virtual void deleteThis() const;
-
-    static void removeReferences(const hkReferencedObject* const* objects, int numObjects, int pointerStriding);
-
-    union {
-        long m_refCountAndSize;
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-    };
-
-    __forceinline void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long oldVal;
-            long nextVal;
-            do {
-                oldVal = m_refCountAndSize;
-                nextVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xFFFF);
-            } while (_InterlockedCompareExchange(const_cast<long*>(&m_refCountAndSize), nextVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(nextVal) == 0) {
-                deleteThis();
-            }
-        }
-    }
-};
 
 template <class T>
 struct hkRefPtr {
@@ -288,13 +249,7 @@ typedef unsigned char hkUint8;
 typedef unsigned short hkUint16;
 typedef unsigned int hkUint32;
 
-struct hkBool
-{
-    operator bool() const { return m_bool != 0; }
-    char m_bool;
-};
 
-struct hkContainerHeapAllocator;
 
 template <typename T, typename Allocator>
 class hkArray
@@ -320,15 +275,7 @@ public:
     hkArray<T, hkContainerHeapAllocator> m_elements;
 };
 
-template <typename TYPE, TYPE INVALID_VALUE, typename DISCRIMINANT>
-struct hkHandle
-{
-    TYPE value() const { return m_value; }
-    bool isValid() const { return m_value != INVALID_VALUE; }
-    TYPE m_value;
-};
 
-struct hknpConstraintIdDiscriminant;
 typedef hkHandle<hkUint32, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
 
 struct hknpBodyId
@@ -337,24 +284,12 @@ struct hknpBodyId
     int value() const { return (int)m_serialAndIndex; }
 };
 
-struct hknpMotionId
-{
-    hkUint32 m_value;
-};
 
 struct hknpActivationMode
 {
     enum Enum { KEEP_DEACTIVATED, ACTIVATE };
 };
 
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-
-    char m_data[8];
-};
 
 struct hknpReadScope
 {
@@ -416,21 +351,7 @@ public:
     mutable hknpThreadSafetyCheck m_threadSafetyCheck;
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    hkUint32 m_memSizeAndRefCount;
-};
 
-template <class T>
-class hkRefPtr
-{
-public:
-    T* operator->() const { return m_pntr; }
-    T* val() const { return m_pntr; }
-    T* m_pntr;
-};
 
 class hknpRagdoll : public hkReferencedObject
 {

@@ -11,6 +11,9 @@
 #include "shared/ManagedObject.h"
 #include "shared/Part.h"
 #include "shared/PolymorphicObject.h"
+#include "NiPointer.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
 
 // @f4 0x140161dc0
 namespace ns_TESProduceForm_lambda_3917b636_operator_call {
@@ -1472,12 +1475,6 @@ public:
     T& GetAt(unsigned int i) const { return m_pBase[i]; }
 };
 
-template <class T> class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class NiNode : public NiAVObject
 {
@@ -1785,11 +1782,6 @@ struct TESHarvestEvent_ItemHarvestedSinkPtrArray : BSTArrayHeapAllocator, BSTArr
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<TESHarvestEvent::ItemHarvested>
 struct TESHarvestEvent_ItemHarvestedSource {
@@ -1845,11 +1837,6 @@ struct PickRefStateChangedEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBas
     }
 };
 
-// BSSpinLock
-struct BSSpinLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // BSTEventSource<PickRefStateChangedEvent>
 struct PickRefStateChangedEventSource {
@@ -2493,16 +2480,7 @@ enum BSEventNotifyControl {
     BSEventNotifyControl_Stop = 1
 };
 
-template <class Event>
-class BSTEventSource;
 
-// Receives events of one type.  src: RTTI
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 struct PickRefStateChangedEvent;
 

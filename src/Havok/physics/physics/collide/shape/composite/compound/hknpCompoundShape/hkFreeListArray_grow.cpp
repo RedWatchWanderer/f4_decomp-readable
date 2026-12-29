@@ -2,8 +2,8 @@
 #define HK_DISABLE_ALL_MATH_CONSTRUCTORS
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
 
-class hknpShape : public hkReferencedObject {};
 struct hknpShapeInstance {
     hkTransformf m_transform;
     hkVector4f m_scale;

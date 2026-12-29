@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include "hkPlanarPrelude.h"
 #include "shared/hkaNpRagdollRaycastInterface.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141db66b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -25,9 +26,7 @@ namespace BSContainer
 class hkaSkeleton;
 class hknpBody;
 class hknpMotion;
-struct hknpBodyId;
 struct hknpCollisionFlags;
-struct hknpMotionId;
 
 class hkaNpRagdollPenetrationDetector : public hkReferencedObject
 {
@@ -92,23 +91,7 @@ public:
     BSTArray<ConstrainedSystem*, BSTArrayHeapAllocator> ActiveSystems;
 };
 
-// src: PDB 1.10.155 (struct hknpBodyId: the 32-bit handle value and its integer constructor; the PDB derives it from hkHandle)
-struct hknpBodyId
-{
-    hknpBodyId(int i) : m_value((unsigned int)i) {}
-    hknpBodyId() : m_value(0) {}
 
-    unsigned int m_value;
-};
-
-// src: PDB 1.10.155 (struct hknpMotionId: the 32-bit handle value and its integer constructor; the PDB derives it from hkHandle)
-struct hknpMotionId
-{
-    hknpMotionId(int i) : m_value((unsigned int)i) {}
-    hknpMotionId() : m_value(0) {}
-
-    unsigned int m_value;
-};
 
 // src: PDB 1.10.155 (struct hknpCollisionFlags: the stored flags, the constructor from an integer and the conversion)
 struct hknpCollisionFlags

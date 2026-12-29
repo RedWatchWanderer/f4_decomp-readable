@@ -9,15 +9,16 @@
 #include "shared/HashMap.h"
 #include "shared/HashTable.h"
 #include "shared/RefCounted.h"
+#include "shared/ScatterEntry.h"
+#include "NiPointer.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "BSTSingletonImplicit.h"
+#include "Setting.h"
 
 // @f4 0x140370730
 namespace ns_BSTScatterTableKernel_SetAt_NiPointer_NiNode_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -350,15 +351,7 @@ namespace BSCRC32
 class BSGeometry;
 class BSFadeNode;
 
-// src: PC_PDB_2019 (NiPointer<T>, reduced)
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
-struct BSTScatterTableDefaultKVStorage;
 
 // src: PC_PDB_2019 (BSTScatterTableDefaultHashPolicy<Key>)
 template <class Key>
@@ -372,11 +365,7 @@ struct BSTScatterTableDefaultHashPolicy
     }
 };
 
-template <class Key, class T, class Storage>
-struct BSTScatterTableEntry;
 
-template <class Entry>
-struct BSTScatterTableHeapAllocator;
 
 // src: PC_PDB_2019 (BSTScatterTableTraits)
 template <class Key, class T, class Storage, class HashPolicy, class Allocator, unsigned int Shift>
@@ -1217,12 +1206,6 @@ namespace BSTextureDB {
 struct TextureIDs { unsigned int ids[8]; };
 }
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 extern unsigned int BSStaticTriShapeDB_ExtC_uiExt;
 extern unsigned int BSMaterialDB_MaterialIDBGSM_uiExt;
@@ -1567,15 +1550,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSCombinedCellGeometryDB()
 
 // @f4 0x1429ca840
 namespace ns_init_BGSCombinedCellGeometryDB_bWarnFinishedCombinationNoCell {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton

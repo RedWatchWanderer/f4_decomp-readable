@@ -8,6 +8,9 @@
 #include "BSTArray.h"
 #include <new>
 #include <float.h>
+#include "shared/BSPathingSearchParameters.h"
+#include "shared/BSPathingLockData.h"
+#include "shared/BSPathingActorAttributes.h"
 
 // @f4 0x140793ca0
 namespace ns_PathingRequestFlyHover_ctor {
@@ -36,9 +39,6 @@ struct BSPathingGoal {
 class BSPathingAvoidNodeArray;
 struct BSPathingSearchAreaRestrictions { NiPoint3 Center; float fRadius; };
 struct BSPathingRestrictions { RequestPointer<BSPathingAvoidNodeArray> spAvoidNodeArray; BSPathingSearchAreaRestrictions AreaRestrictions; };
-struct BSPathingSearchParameters { float fPreferredCostFactor, fTangentSmoothingFactor; unsigned short uiRetryCount, uiFlags; };
-class BSPathingLockData;
-struct BSPathingActorAttributes { float fRadius, fHeight, fFloatHeight; RequestPointer<BSPathingLockData> spLockData; unsigned int uiData; unsigned char ucTraversalFlags; };
 struct RequestSmallArrayAllocator {
     union { void* pHeap; unsigned int inlineActor; } data;
     unsigned int capacity;
@@ -165,18 +165,7 @@ struct NiPoint3 {
 };
 extern const NiPoint3 NiPoint3_ZERO;
 
-class BSPathingLocation;
 extern void BSPathingLocation_ctor(BSPathingLocation*);
-class BSPathingLocation {
-    NiPoint3 Location;
-    const void* pNavMesh;
-    const void* pNavMeshes;
-    void* spCell;
-    unsigned short usTriangle;
-    unsigned char uiFlags;
-public:
-    unsigned char uiClientData;
-};
 class BSPathingGoal {
     NiPoint3 TargetPoint;
     float fTargetAngleTolerance;

@@ -2,10 +2,9 @@
 #include "BSFixedString.h"
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
+#include "shared/BSIntToType.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
 
-// src: PC_PDB_2019 (BSIntToType and BSCRC32::CRC)
-template <int N>
-struct BSIntToType {};
 
 namespace BSCRC32
 {
@@ -85,7 +84,6 @@ struct BSTScatterTableDefaultHashPolicy
     }
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 
 template <class Key, class Value, class Storage>
 struct BSTScatterTableEntry

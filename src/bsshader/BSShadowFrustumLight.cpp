@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "NiPoint3.h"
+#include "shared/NiFrustum.h"
 
 // @f4 0x1428d9510
 namespace ns_BSShadowFrustumLight_dtor {
@@ -347,18 +348,6 @@ public:
     NiPoint4 entry[3];
 };
 
-// src: symbol map
-class NiFrustum
-{
-public:
-    float m_fLeft;
-    float m_fRight;
-    float m_fTop;
-    float m_fBottom;
-    float m_fNear;
-    float m_fFar;
-    float m_fOrtho;
-};
 
 // src: PC_PDB_2019 0x141ba3be0
 class NiUpdateData

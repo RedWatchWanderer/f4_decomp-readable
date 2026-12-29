@@ -1,6 +1,7 @@
 // Functions of Havok/physics/physics/dynamics/world/hknpWorldBodyCommands in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1414b40e0
 namespace ns_hknpWorld_applyBodyImpulseAt {
@@ -8,17 +9,7 @@ namespace ns_hknpWorld_applyBodyImpulseAt {
 
 class hknpWorld;
 
-// src: PC_PDB_2019 0x1414b40e0
-struct hknpBodyId
-{
-	int m_value;
-};
 
-// src: PC_PDB_2019 0x1414b40e0
-struct hknpMotionId
-{
-	int m_value;
-};
 
 // src: PC_PDB_2019 0x1414b40e0
 enum hknpBodyFlag
@@ -38,18 +29,6 @@ struct hknpBody
 	char m_unknown06c[0x24];
 };
 
-// src: reasoned: fields at the offsets the body commands read
-class hknpMotion
-{
-	public:
-		hkVector4f m_centerOfMassAndMassFactor;   // 0x00
-		hkQuaternionf m_orientation;              // 0x10
-		hkHalf m_inverseInertia[4];               // 0x20
-		char m_unknown028[0x18];
-		hkVector4f m_linearVelocity;              // 0x40
-		hkVector4f m_angularVelocity;             // 0x50
-		char m_unknown060[0x20];
-};
 
 // src: PC_PDB_2019 0x1414b40e0
 class hknpThreadSafetyCheck

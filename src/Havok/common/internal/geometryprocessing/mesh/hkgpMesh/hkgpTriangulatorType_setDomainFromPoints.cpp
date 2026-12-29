@@ -1,8 +1,8 @@
 #define g_vectorfConstants g_vectorfConstants_2
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 #include "hkPlanarPrelude.h"
+#include "shared/hkStridedVertices.h"
 
-struct hkStridedVertices { const float* m_vertices; int m_numVertices, m_striding; };
 namespace __hkMatrix4UtilAlgo { hkResult setInverse(const hkMatrix4f&, hkMatrix4f&, const hkSimdFloat32&); }
 struct hkgpTriangulatorBase {
     struct VertexBase;

@@ -9,6 +9,7 @@
 #include "shared/BGSOpenCloseForm.h"
 #include "shared/FormFactoryBase.h"
 #include "shared/TESMagicTargetForm.h"
+#include "MemoryManager.h"
 
 // @f4 0x14056e330
 namespace ns_BGSNote_ctor {
@@ -573,11 +574,6 @@ ConcreteFormFactory<T, FORM_TYPE>::~ConcreteFormFactory()
     IFormFactory_UnregisterFormFactory(FORM_TYPE);
 }
 
-// The engine heap.  src: modding community
-class MemoryManager {
-public:
-    void Deallocate(void* a_block, bool a_aligned);
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
 extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready

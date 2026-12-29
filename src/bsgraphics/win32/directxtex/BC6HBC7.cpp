@@ -9,6 +9,7 @@
 #include <stdlib.h>
 #include <new>
 #include <stdint.h>
+#include "shared/Vector4.h"
 
 // @f4 0x141d5b5a0
 namespace ns_DirectX_D3DX_BC6H_Decode {
@@ -2636,13 +2637,6 @@ Vector4 Vector4::DirectX_HDRColorA_operator_mul_float(float factor) const
 
 // @f4 0x141d65aa0
 namespace ns_DirectX_HDRColorA_operator_mul_BC6HBC7 {
-struct Vector4
-{
-    float x;
-    float y;
-    float z;
-    float w;
-};
 
 struct LocalV4 { float x, y, z, w; float DirectX_HDRColorA_operator_mul_BC6HBC7(const LocalV4& o) const; };
 float LocalV4::DirectX_HDRColorA_operator_mul_BC6HBC7(const LocalV4& o) const

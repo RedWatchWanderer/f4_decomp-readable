@@ -5,6 +5,8 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <windows.h>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 
 // @f4 0x141eb42e0
 namespace ns_hclBoneSpaceMeshMeshDeformPOperator_ctor_hclBoneSpaceMeshMeshDeformPOperatorCpu {
@@ -193,18 +195,7 @@ public:
     char* m_capacityMinus16;
 };
 
-template <class T, class Allocator>
-class hkArray {
-public:
-    int getSize() const { return m_size; }
-    const T* begin() const { return m_data; }
 
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-struct hkContainerHeapAllocator {};
 
 class hclVectorBuffer {
 public:
@@ -218,12 +209,6 @@ public:
     unsigned char m_flags;
 };
 
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-
-    unsigned int m_memSizeAndRefCount;
-};
 
 class hclBuffer : public hkReferencedObject {
 public:

@@ -5,6 +5,7 @@
 #include "BSScrapArray.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 extern __declspec(thread) bool Script_m_bSystemOutput;
 
@@ -14,17 +15,6 @@ public:
 };
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 class BSIntrusiveRefCounted {
 public:

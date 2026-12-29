@@ -16,6 +16,7 @@
 #include "BSTArray.h"
 #include <math.h>
 #include <DirectXMath.h>
+#include "shared/hkBitFieldStorage.h"
 
 // @f4 0x141dae330
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -458,12 +459,6 @@ protected:
     Storage m_storage;
 };
 
-template <class Array>
-struct hkBitFieldStorage
-{
-    Array m_words;
-    int m_numBits;
-};
 
 // Q14: hkBitField through its base and storage layers (accessor split chosen from the bytes)
 class hkBitField : public hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator> > >

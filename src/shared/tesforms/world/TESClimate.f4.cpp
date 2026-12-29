@@ -11,6 +11,7 @@
 #include "shared/BGSOpenCloseForm.h"
 #include "shared/FormFactoryBase.h"
 #include "shared/TESMagicTargetForm.h"
+#include "MemoryManager.h"
 
 // @f4 0x140398880
 namespace ns_TESClimate_ctor {
@@ -145,11 +146,6 @@ TESClimate::TESClimate()
 
 // @f4 0x140398c40
 namespace ns_TESClimate_MakeDefault {
-class MemoryManager {
-  public:
-    void *Allocate(size_t size, unsigned alignment, bool aligned);
-    void Deallocate(void *memory, bool aligned);
-};
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *, int *);

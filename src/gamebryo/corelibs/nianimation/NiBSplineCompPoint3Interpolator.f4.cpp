@@ -6,6 +6,7 @@
 #include <cfloat>
 #include "NiPoint3.h"
 #include "Setting.h"
+#include "NiObject.h"
 
 // @f4 0x141c376a0
 namespace ns_NiBSplineCompPoint3Interpolator_CreateClone {
@@ -36,11 +37,6 @@ private:
     unsigned int previous;
 };
 
-class NiObject {
-public:
-    virtual ~NiObject();
-    unsigned int refCount;
-};
 class NiBSplineData;
 class NiBSplineBasisData;
 class NiBSplinePoint3Interpolator : public NiObject {

@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "shared/ManagedObject.h"
+#include "TESForm.h"
+#include "BaseFormComponent.h"
 
 // @f4 0x140142540
 namespace ns_BGSMessageIcon_ctor {
@@ -64,21 +66,7 @@ namespace ns_BGSMessageIcon_InitializeDataComponent {
 
 
 // Private stand-ins until include/ has the types; members after CommonLibF4 FormComponents.h.
-class TESForm;
 
-// Slots 00-06 after CommonLibF4 FormComponents.h (the CopyComponent overloads declared in reverse, the order
-// Visual C++ gives their slots).
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual uint32_t GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void CopyComponent(BaseFormComponent* copy, TESForm* owner);
-    virtual void CopyComponent(BaseFormComponent* copy);
-};
 
 class TESIcon : public BaseFormComponent
 {
@@ -108,21 +96,7 @@ namespace ns_BGSMessageIcon_ClearDataComponent {
 
 
 // Private stand-ins until include/ has the types; members after CommonLibF4 FormComponents.h.
-class TESForm;
 
-// Slots 00-06 after CommonLibF4 FormComponents.h (the CopyComponent overloads declared in reverse, the order
-// Visual C++ gives their slots).
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual uint32_t GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void CopyComponent(BaseFormComponent* copy, TESForm* owner);
-    virtual void CopyComponent(BaseFormComponent* copy);
-};
 
 class TESIcon : public BaseFormComponent
 {

@@ -20,6 +20,10 @@
 #include <DirectXMath.h>
 #include <math.h>
 #include <new>
+#include "shared/BSPathingSearchParameters.h"
+#include "shared/BSPathingActorAttributes.h"
+#include "shared/BSPrecisionTimer.h"
+#include "shared/AStarSearchBase.h"
 
 // src: PC_PDB_2019 0x14111afa0 (function name, parameter and local names, the policy's layout)
 // Reduced type views use the fields through the last member read here.
@@ -214,19 +218,7 @@ struct BSPathingRestrictions
     BSPathingSearchAreaRestrictions AreaRestrictions;
 };
 
-struct BSPathingSearchParameters
-{
-    float fPreferredCostFactor, fTangentSmoothingFactor;
-    unsigned short uiRetryCount, uiFlags;
-};
 
-struct BSPathingActorAttributes
-{
-    float fRadius, fHeight, fFloatHeight;
-    class BSPathingLockData* spLockData;
-    unsigned int uiData;
-    unsigned char ucTraversalFlags;
-};
 
 struct MovementActorAvoidanceParameters
 {
@@ -282,13 +274,7 @@ public:
     BSFastNavmeshTriLocation Goal;   // 0x08
 };
 
-// src: PC_PDB_2019 AStarSearch, AStarNodeHeap, AStarQueue, BSPrecisionTimer
-// Local views of the arena and map retain only the owning fields.
-struct BSPrecisionTimer {
-    __int64 iStartTime, iTargetTime;
-};
 
-class AStarSearchBase : public BSIntrusiveRefCounted {};
 
 template <class Node, class Link, int QueueCount>
 class AStarSearch : public AStarSearchBase {

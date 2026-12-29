@@ -1,13 +1,13 @@
 // Functions of shared/tesforms/gameplay/BGSTransform in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <math.h>
+#include "NiPoint3.h"
 
 // @f4 0x1402e0c80
 namespace ns_BGSTransform_ApplyTo3D {
 // addr: 0x1402e0c80
 // src: public symbol name, PC_PDB_2019 0x1402e0c80
 
-class NiPoint3 { public: float x, y, z; };
 
 struct NiPoint4
 {

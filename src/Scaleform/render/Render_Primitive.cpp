@@ -11,6 +11,12 @@
 #include <string.h>
 #include "shared/GMemoryHeap.h"
 #include "shared/Pointer.h"
+#include "shared/ObjectSlot.h"
+#include "shared/RefObj.h"
+#include "shared/StringData.h"
+#include "shared/ScaleformHeap.h"
+#include "shared/RefCounted.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x142329510
 namespace ns_Scaleform_HashSet_Add_Render {
@@ -863,10 +869,6 @@ struct Object
     virtual void unknown008();
 };
 
-struct ObjectSlot
-{
-    Object* object;
-};
 
 ObjectSlot* Scaleform_Ptr_Scaleform_Render_MeshProvider_ctor(ObjectSlot* slot, Object* object)
 {
@@ -1564,7 +1566,6 @@ uint32_t * Scaleform_Render_PrimitiveFillData_ctor_PrimitiveFillType_VertexForma
 
 // @f4 0x14232a910
 namespace ns_Scaleform_Render_PrimitiveFillData_ctor_Texture {
-struct RefObj;
 void Scaleform_RefCountImpl_AddRef(RefObj* p);   // add ref
 void Scaleform_RefCountImpl_Release(RefObj* p);   // release
 
@@ -1920,7 +1921,6 @@ void Scaleform_ArrayLH_dtor_Image(GArray* self) {
 
 // @f4 0x14232ae90
 namespace ns_Scaleform_Render_CacheablePrimitive_dtor {
-struct StringData;
 void Scaleform_Render_MatrixPoolImpl_DataHeader_Release(StringData* data) throw();
 
 struct StringHandle
@@ -1930,16 +1930,6 @@ struct StringHandle
 
 extern StringHandle Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle;
 
-struct ScaleformHeap
-{
-    const void* const* dispatch;
-
-    void Free(void* memory) throw()
-    {
-        typedef void (*FreeFunction)(ScaleformHeap*, void*);
-        reinterpret_cast<FreeFunction>(dispatch[12])(this, memory);
-    }
-};
 
 extern ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 
@@ -2534,11 +2524,6 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_PrimitiveFill_operator_assi
 namespace ns_Scaleform_Ptr_Scaleform_Render_PrimitiveFill_operator_assign_2 {
 extern "C" void Scaleform_RefCountNTSImpl_Release(void* self);
 
-struct RefCounted {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t refCount;
-};
 
 extern "C" RefCounted* Scaleform_Ptr_Scaleform_Render_PrimitiveFill_operator_assign_2(RefCounted** self, RefCounted** other)
 {
@@ -3677,12 +3662,6 @@ public:
 
 extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
 
-struct TableEntry
-{
-    unsigned long long key;
-    void* value;
-    void* next;
-};
 
 struct TableData
 {
@@ -3736,12 +3715,6 @@ public:
 
 extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
 
-struct TableEntry
-{
-    unsigned long long key;
-    void* value;
-    void* next;
-};
 
 struct TableData
 {

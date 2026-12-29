@@ -6,12 +6,13 @@
 #include "IPostAnimationChannelUpdateFunctor.h"
 #include "BSPointerHandle.h"
 #include "NiPointer.h"
+#include "shared/HandleManager.h"
+#include "BSTEventSink.h"
 
 class ActorValueInfo;
 class TESAmmo;
 class TESObjectARMO;
 class TESObjectWEAP;
-class HandleManager;
 class SpellItem;
 class VATSCommand;
 struct ActorCPMEvent;
@@ -26,7 +27,6 @@ namespace PerkValueEvents {
 struct PerkValueChangedEvent;
 struct PerkEntryUpdatedEvent;
 }
-template<class T> class BSTEventSink;
 template<class T> struct BSTSmartPointerIntrusiveRefCount;
 
 template<class T, template<class> class TTraits>

@@ -23,6 +23,11 @@
 #include "shared/HashEntry.h"
 #include "shared/HashTable.h"
 #include "shared/RefCountedObject.h"
+#include "shared/NiBinaryStream.h"
+#include "shared/ArrayEqualFunctor.h"
+#include "Setting.h"
+#include "shared/BSFixedString_dtor_.h"
+#include "shared/FactoryRegistry.h"
 
 // @f4 0x1416eef60
 namespace ns_IndividualClipAnimationSpeedContour_ctor {
@@ -111,20 +116,6 @@ const void* BGSProcedureRangeExecState::IndividualClipAnimationSpeedContour_GetC
 
 // @f4 0x1416ef400
 namespace ns_IndividualClipAnimationSpeedContour_LoadBinaryImpl {
-// A stream of bytes the engine loads from.  src: modding community (NiBinaryStream)
-class NiBinaryStream {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual size_t DoRead(void* buffer, size_t bytes);
-
-    void Read(void* buffer, size_t bytes) { position += DoRead(buffer, bytes); }
-
-    uint64_t position;
-};
 
 void SaveLoadBinaryHelpers_LoadFixedString(NiBinaryStream* stream, void* value);
 
@@ -304,12 +295,6 @@ const void* BGSProcedureRangeExecState::SpeedSampledAnimationSpeedContour_GetCon
 
 // @f4 0x1416efc30
 namespace ns_SpeedSampledAnimationSpeedContour_LoadBinaryImpl {
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    uint64_t m_uiAbsoluteCurrentPos;
-};
 
 class Stream
 {
@@ -689,14 +674,6 @@ uint32_t BSTArray_Add_AnimationSpeedInformationConcreteClasses(ArrayObject* obje
 namespace ns_AddUnique_AnimationSpeedInformationTypes {
 // src: PC_PDB_2019 0x1416f0d60
 
-class BSScrapArrayAllocator
-{
-public:
-	BSSpinLock lock;	// 0x00
-	void* data;			// 0x08
-	uint32_t capacity;	// 0x10
-	uint32_t pad;		// 0x14
-};
 
 namespace AnimationSpeedInformationTypes
 {
@@ -706,16 +683,7 @@ namespace AnimationSpeedInformationTypes
 	};
 }
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-};
 
-template <class T1, class T2>
-struct ArrayEqualFunctor
-{
-};
 
 template <class T, class Allocator>
 unsigned int AddUnique(BSTArray<T, Allocator>& arArray, const T& arValue);
@@ -1668,8 +1636,6 @@ AutoRegisterFactory<BSTDerivedCreator<IndividualClipAnimationSpeedContour, Anima
 
 // @f4 0x1416f1a40
 namespace ns_AutoRegisterFactory_ctor_SpeedSampledAnimationSpeedContour {
-struct FixedString;
-struct FactoryRegistry;
 struct AnimationContourRegistration;
 
 extern const void* const AutoRegisterFactory_vftable_SpeedSampledAnimationSpeedContour[];
@@ -2019,7 +1985,6 @@ void BGSProcedureBase_ParameterArray_ParameterArray::BSSpeedSampleStateData_Dire
 // @f4 0x1416f2020
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CollectionAnimationSpeedContour {
 // Declarations for the creator base and the heap used by the sized release path.
-class AnimationSpeedContour;
 
 template <class T>
 class IBSTCreator {
@@ -2048,7 +2013,6 @@ void* AutoRegisterCreator_scalar_deleting_dtor_CollectionAnimationSpeedContour(I
 
 // @f4 0x1416f2070
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_IndividualClipAnimationSpeedContour {
-class AnimationSpeedContour;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -2082,7 +2046,6 @@ IBSTCreator<AnimationSpeedContour>* AutoRegisterCreator_IndividualClipAnimationS
 
 // @f4 0x1416f20c0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_SpeedSampledAnimationSpeedContour {
-class AnimationSpeedContour;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -2117,13 +2080,11 @@ IBSTCreator<AnimationSpeedContour>* AutoRegisterCreator_SpeedSampledAnimationSpe
 // @f4 0x1416f2110
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CollectionAnimationSpeedContour {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class AnimationSpeedContour;
 
 // src: RTTI (IBSTCreator<AnimationSpeedContour>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -2151,13 +2112,11 @@ void* IBSTCreator<AnimationSpeedContour>::AutoRegisterFactory_scalar_deleting_dt
 // @f4 0x1416f2160
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_IndividualClipAnimationSpeedContour {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class AnimationSpeedContour;
 
 // src: RTTI (IBSTCreator<AnimationSpeedContour>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -2185,13 +2144,11 @@ void* IBSTCreator<AnimationSpeedContour>::AutoRegisterFactory_scalar_deleting_dt
 // @f4 0x1416f21b0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_SpeedSampledAnimationSpeedContour {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class AnimationSpeedContour;
 
 // src: RTTI (IBSTCreator<AnimationSpeedContour>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -2251,7 +2208,6 @@ void* BSTDerivedCreator_scalar_deleting_dtor_CollectionAnimationSpeedContour(IBS
 
 // @f4 0x1416f2250
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_IndividualClipAnimationSpeedContour {
-class AnimationSpeedContour;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -2285,7 +2241,6 @@ IBSTCreator<AnimationSpeedContour>* BSTDerivedCreator_IndividualClipAnimationSpe
 
 // @f4 0x1416f22a0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_SpeedSampledAnimationSpeedContour {
-class AnimationSpeedContour;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -2319,7 +2274,6 @@ IBSTCreator<AnimationSpeedContour>* BSTDerivedCreator_SpeedSampledAnimationSpeed
 
 // @f4 0x1416f22f0
 namespace ns_IBSTCreator_AnimationSpeedContour_scalar_deleting_dtor {
-class AnimationSpeedContour;
 
 // Interface for factory creators producing objects of type T.
 template <class T>
@@ -2435,13 +2389,6 @@ private:
     char reserved[0x60];
 };
 
-class BSFixedString_dtor_ {
-public:
-    ~BSFixedString_dtor_() throw();
-
-private:
-    const char* value;
-};
 
 // src: RTTI
 class IndividualClipAnimationSpeedContour : public AnimationContourBase_AnimationSpeedContour_dtor {
@@ -2733,7 +2680,6 @@ public:
     LocalBSTArray() throw() {}
 };
 
-class AnimationSpeedContour;
 
 class AnimationSpeedContour_ctor_
 {
@@ -2857,9 +2803,6 @@ public:
     char pad08[0x58 - 0x8];
 };
 
-class AnimationSpeedContour
-{
-};
 
 // src: RTTI (class name)
 class Array : public BSTArrayHeapAllocator_ctor_, public BSTArrayBase_ctor_ {};
@@ -3490,16 +3433,7 @@ void atexit_SpeedSampledAnimationSpeedContourNameSC() { BSFixedString_dtor(&Spee
 
 // @f4 0x142bfc800
 namespace ns_atexit_fMaxSpeedAdjustmentPercentS {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fMaxSpeedAdjustmentPercentS;

@@ -6,6 +6,7 @@
 #include "BSHandleRefObject.h"
 #include <intrin.h>
 #include <math.h>
+#include "shared/DetectionFormulaData.h"
 
 // @f4 0x140dabb50
 namespace ns_Actor_CalculateDetectionFormula {
@@ -18,47 +19,6 @@ struct DetectionLevels {
     int16_t visual; int16_t sound;
 };
 
-struct DetectionFormulaData {
-    ACTOR_LOS_LOCATION eLOSLocation;
-    int fTimeStamp;
-    int iAmbush;
-    int iTargetRaceSize;
-    int iTargetActionSound;
-    float fLightLevel;
-    float fModifiedLightLevel;
-    float fVisualDetectionDistance;
-    float fSoundDetectionDistance;
-    float fPerception;
-    float fBasePerception;
-    float fBlindness;
-    float fDeafness;
-    float fTargetDistance;
-    float fTargetAngle;
-    float fTargetVerticalAngle;
-    float fTargetAgility;
-    float fTargetSneakSkill;
-    float fTargetBaseStealth;
-    float fTargetEquippedWeight;
-    float fTargetMovementNoiseMult;
-    float fTargetStealth;
-    float fTargetVisibility;
-    float fVisualDetectionLevel;
-    float fSoundDetectionLevel;
-    bool bLOS;
-    bool b360LOS;
-    bool bExterior;
-    bool bAlert;
-    bool bSleeping;
-    bool bNightEye;
-    bool bTargetMoving;
-    bool bTargetRunning;
-    bool bTargetSneaking;
-    bool bTargetInvisible;
-    bool bTargetInCover;
-    bool bTargetObserved;
-    bool bCombatTarget;
-    bool bFlying;
-};
 
 struct DetectionData : DetectionFormulaData {
     DetectionData(const DetectionData& other);

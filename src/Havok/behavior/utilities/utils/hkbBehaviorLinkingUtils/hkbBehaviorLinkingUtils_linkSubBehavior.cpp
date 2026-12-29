@@ -1,5 +1,6 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hkbVariableBounds.h"
 
 class hkbSymbolLinker;
 
@@ -23,10 +24,6 @@ private:
     int m_value;
 };
 
-struct hkbVariableBounds {
-    hkbVariableValue m_min;
-    hkbVariableValue m_max;
-};
 
 namespace hkTrait {
 template <> struct IsPodType<hkbVariableValue> : public TypeIsPod {};

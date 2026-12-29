@@ -21,6 +21,8 @@
 #include "shared/IPackageData.h"
 #include "shared/IProcedure.h"
 #include "shared/IProcedureTreeExecState.h"
+#include "shared/BGSPackageDataList.h"
+#include "ActorPackage.h"
 
 // @f4 0x1406ec010
 namespace ns_BGSProcedurePatrol_InitExecState {
@@ -28,11 +30,9 @@ namespace ns_BGSProcedurePatrol_InitExecState {
 // src: PC_PDB_2019 0x1406ec010
 
 class Actor;
-class BGSPackageDataList;
 class BGSPackageFlagOverrides;
 class BGSProcedureSitSleepExecState;
 class BGSProcedureUseIdleMarkerExecState;
-class ActorPackage;
 class HandleManager;
 class IAIWorldLocation;
 class IVisitProcedures;

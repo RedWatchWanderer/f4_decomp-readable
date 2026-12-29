@@ -8,6 +8,9 @@
 #include <intrin.h>
 #include <new>
 #include <string.h>
+#include "shared/SubgraphIdentifier.h"
+#include "shared/SubgraphHandle.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 template <class T> inline T PassValue(T value) { return value; }
 
@@ -26,17 +29,7 @@ enum IO_TASK_PRIORITY
     IO_TASK_PRIORITY_VERY_LOW
 };
 
-// src: PC_PDB_2019 SubgraphIdentifier
-struct SubgraphIdentifier
-{
-    unsigned __int64 ulIdentifier;
-};
 
-// src: PC_PDB_2019 SubgraphHandle
-struct SubgraphHandle
-{
-    unsigned __int64 ulHandle;
-};
 
 // src: PC_PDB_2019 BSTObjectArenaScrapAlloc
 struct BSTObjectArenaScrapAlloc
@@ -153,9 +146,6 @@ struct SubgraphMapHashPolicy
 {
 };
 
-struct NoOpPreviousValueFunctor
-{
-};
 
 struct SubgraphMapKernel : public SubgraphMapTraits, public SubgraphMapHashPolicy
 {

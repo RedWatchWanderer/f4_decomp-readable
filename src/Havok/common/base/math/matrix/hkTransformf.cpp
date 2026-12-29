@@ -18,15 +18,6 @@ __m128i hkMath_quadFabs_hkTransformf(const __m128i& value)
 
 // @f4 0x1415078a0
 namespace ns_hkTransformf_isApproximatelyEqual {
-class hkSimdFloat32 { public: __m128 m_real; };
-class hkVector4f { public: __m128 m_quad; };
-class hkMatrix3f
-{
-public:
-    bool isApproximatelyEqualSimd(const hkMatrix3f& m, const hkSimdFloat32& zero) const;
-    hkVector4f m_col0, m_col1, m_col2;
-};
-class hkRotationf : public hkMatrix3f {};
 
 class hkTransformf
 {
@@ -97,13 +88,6 @@ int hkTransformf_isApproximatelyEqualSimd(const Bounds* a, const Bounds* b, cons
 namespace ns_hkTransformf_setMul {
 typedef __int64 hkLong;
 
-class hkVector4f
-{
-public:
-    void add(const hkVector4f& a) { m_quad = _mm_add_ps(m_quad, a.m_quad); }
-
-    __m128 m_quad;
-};
 
 class hkMatrix3f
 {

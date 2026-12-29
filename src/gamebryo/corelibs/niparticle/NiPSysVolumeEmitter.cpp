@@ -8,6 +8,8 @@
 #include "MemoryManager.h"
 #include <xmmintrin.h>
 #include "NiTransform.h"
+#include "shared/NiColorA.h"
+#include "NiAVObject.h"
 
 // @f4 0x141c7f600
 namespace ns_NiPSysVolumeEmitter_CopyMembers {
@@ -207,13 +209,7 @@ void NiPSysVolumeEmitter_ProcessClone(Owner* self, NiCloningProcess* cloning)
 
 // @f4 0x141c7f840
 namespace ns_NiPSysVolumeEmitter_ctor_char {
-class NiColorA
-{
-public:
-    float r, g, b, a;
-};
 
-class NiAVObject;
 
 // src: RTTI
 class NiPSysEmitter

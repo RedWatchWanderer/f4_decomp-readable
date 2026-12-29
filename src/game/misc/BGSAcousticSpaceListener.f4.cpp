@@ -4,6 +4,14 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
+#include "BSHandleRefObject.h"
+#include "TESForm.h"
+#include "shared/HandleManager.h"
+#include "BSPointerHandle.h"
+#include "shared/BGSSaveLoadScrapBuffer.h"
+#include "BSFixedString.h"
+#include "TESObjectREFR.h"
+#include "NiPointer.h"
 
 // @f4 0x140d12410
 namespace ns_BGSAcousticSpaceListener_SaveGame {
@@ -112,24 +120,7 @@ class BSPointerHandle : public Handle {
 public:
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&uiRefCount, -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long uiRefCount;
-};
-
-class TESForm {
-public:
-    char pad00[0x20];
-};
 
 class TESObjectREFR : public TESForm {
 public:
@@ -150,7 +141,6 @@ public:
     T* m_pObject;
 };
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -214,7 +204,6 @@ void BGSAcousticSpaceListener::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 namespace ns_BGSAcousticSpaceListener_LoadGame {
 // src: PC_PDB_2019 0x140d12630
 
-class HandleManager;
 
 template <unsigned int IndexBits, unsigned int GenerationBits>
 class BSUntypedPointerHandle {
@@ -222,9 +211,6 @@ public:
     uint32_t m_handle;
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-};
 
 template <class T>
 class NiPointer {
@@ -257,10 +243,7 @@ extern "C" void HandleBoundEnter_TESObjectREFR(TESObjectREFR* aRef);
 extern "C" void BSTArrayBase_ctor(void* self);
 extern "C" void BSTArrayBase_dtor(void* self);
 
-class BGSSaveLoadScrapBuffer { uint8_t m_data[24]; };
 
-class TESForm;
-template <class T> class BSFixedString;
 template <class T> class BSTSmartPointer;
 class TESObjectREFR;
 
@@ -377,59 +360,8 @@ void BGSAcousticSpaceListener::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 namespace ns_BGSAcousticSpaceListener_ClearStack {
 // src: PC_PDB_2019 0x140d127a0
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() {
-        _InterlockedIncrement(&m_uiRefCount);
-    }
 
-    void DecRefCount() {
-        long count = _InterlockedExchangeAdd(&m_uiRefCount, -1) - 1;
-        if ((count & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long m_uiRefCount;
-};
-
-class TESObjectREFR {
-public:
-    uint8_t pad00[0x20];
-    BSHandleRefObject kRefCount;
-};
-
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() {
-        if (m_pObject) {
-            m_pObject->kRefCount.DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(T* apObj) {
-        if (m_pObject != apObj) {
-            if (apObj) {
-                apObj->kRefCount.IncRefCount();
-            }
-            if (m_pObject) {
-                m_pObject->kRefCount.DecRefCount();
-            }
-            m_pObject = apObj;
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-};
 
 template <int N1, int N2>
 class BSUntypedPointerHandle {
@@ -448,7 +380,6 @@ struct HandleEntry {
 
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {

@@ -7,6 +7,8 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <string.h>
+#include "shared/BSBitReader.h"
+#include "BSTArray_inst.h"
 
 // src: PC_PDB_2019 0x142774cb0 (function name, parameter and local names)
 
@@ -14,12 +16,6 @@ extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_b32fc1e
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_71627b81_vftable[];   // CachedErrorMessageImpl<not an array lambda> table
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_c27e0645_vftable[];   // CachedErrorMessageImpl<element type lambda> table
 
-class BSBitReader
-{
-public:
-    unsigned __int64* pPtr;        // +0x00
-    unsigned __int64 uiBitOffset;  // +0x08
-};
 
 struct BSTSmartPointerIntrusiveRefCount
 {
@@ -75,19 +71,6 @@ public:
     Impl* pImpl;
 };
 
-template <class T, class TAllocator>
-class BSTArray : public TAllocator, public BSTArrayBase
-{
-public:
-    void Remove(unsigned int auiIndex, unsigned int auiCount);
-
-    T* QData() const { return static_cast<T*>(this->data); }
-    void RemoveLast()
-    {
-        static_cast<T*>(this->data)[this->size - 1].~T();
-        --this->size;
-    }
-};
 
 namespace BSScript
 {

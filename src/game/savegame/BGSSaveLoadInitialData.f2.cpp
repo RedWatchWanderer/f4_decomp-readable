@@ -1,18 +1,19 @@
 // Functions of game/savegame/BGSSaveLoadInitialData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiAVObject.h"
+#include "ENUM_FORM_ID.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140ceb4a0
 namespace ns_BGSSaveLoadInitialData_LoadInitialData {
 class Actor;
 class BGSLoadFormBuffer;
-class NiAVObject;
 class TESObjectCELL;
 class TESObjectREFR;
 class TESWorldSpace;
 
 enum INITIAL_DATA_TYPE {};
-enum ENUM_FORM_ID {};
 enum QUEUED_SUB_BUFFER_TYPE {};
 
 class BGSChangeFlags {
@@ -373,7 +374,6 @@ public:
       : iBits(aRhs.iBits) {}
   unsigned iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >
     ObjectRefHandle;
 

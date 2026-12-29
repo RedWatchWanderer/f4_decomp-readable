@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "havok_base.h"
 #include <intrin.h>
+#include "shared/hkStringMapOperations.h"
 
 // @f4 0x141505530
 namespace ns_hkCreateBuiltInTypeRegistry {
@@ -30,68 +31,9 @@ hkDefaultBuiltinTypeRegistry* hkCreateBuiltInTypeRegistry()
 namespace ns_hkDefaultBuiltinTypeRegistry_reinitialize {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
-// Havok's allocator interface: slot 1 allocates a block.
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
 
-// Each thread's allocators; heap() serves the class allocators of Havok objects.
-class hkMemoryRouter {
-public:
-    hkMemoryAllocator& heap() { return *m_heap; }
 
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
 
-    char m_stackAndTemp[0x58];
-    hkMemoryAllocator* m_heap;
-
-    // s_memoryRouter: the thread-local slot that holds each thread's router
-    static unsigned long hkMemoryRouter_s_memoryRouter;
-};
-
-// The base of Havok's reference-counted objects; the allocated size lives in the top half of the count word.
-class hkReferencedObject {
-public:
-    static void* operator new(size_t nbytes)
-    {
-        return hkMemoryRouter::getInstance().heap().blockAlloc(static_cast<int>(nbytes));
-    }
-    static void operator delete(void* p, size_t nbytes);
-
-    hkReferencedObject() { m_memSizeAndRefCount = 0xffff0001; }
-    virtual ~hkReferencedObject();
-    virtual void __first_virtual_table_function__();
-    virtual const void* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
-
-    void removeReference() const
-    {
-        if (m_memSizeAndFlags != 0) {
-            uint32_t oldValue;
-            uint32_t newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while ((uint32_t)_InterlockedCompareExchange((long*)&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((uint16_t)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union {
-        mutable uint32_t m_memSizeAndRefCount;
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-    };
-};
-
-struct hkStringMapOperations {};
-struct hkContainerHeapAllocator {};
 
 // The string-keyed hash map that caches each key's hash.
 template <typename Operations, typename Allocator>

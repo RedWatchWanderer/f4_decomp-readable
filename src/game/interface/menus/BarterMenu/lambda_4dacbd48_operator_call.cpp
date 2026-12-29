@@ -5,11 +5,11 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include <string.h>
+#include "BSExtraData.h"
 
 class TESBoundObject;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 
-class BSExtraData;
 class ExtraDataList {
 public:
     ObjectRefHandle GetOriginalReference() const;

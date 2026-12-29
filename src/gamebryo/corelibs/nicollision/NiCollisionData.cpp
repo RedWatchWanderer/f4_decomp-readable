@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include <stddef.h>
 #include "NiObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x141bdffb0
 namespace ns_NiCollisionData_CopyMembers {
@@ -262,7 +263,6 @@ bool CollisionData::NiCollisionData_IsEqual(CollisionData* other) {
 
 // @f4 0x141be0310
 namespace ns_NiCollisionData_ctor_NiAVObject {
-class NiAVObject;
 
 struct NiPoint3
 {

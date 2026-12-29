@@ -8,6 +8,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141ab87f0
 namespace ns_finishLoadedObjecthkxSparselyAnimatedInt {
@@ -95,26 +96,6 @@ public:
     uint16_t m_referenceCount;
 };
 
-template <typename T>
-class hkArray
-{
-public:
-    ~hkArray() throw()
-    {
-        m_size = 0;
-        if (m_capacityAndFlags >= 0)
-        {
-            hkMemoryAllocator& allocator = hkContainerHeapAllocator_s_alloc;
-            allocator.Free(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(T));
-        }
-        m_data = 0;
-        m_capacityAndFlags = 0x80000000;
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 class __declspec(novtable) hkxSparselyAnimatedInt : public hkReferencedObject
 {

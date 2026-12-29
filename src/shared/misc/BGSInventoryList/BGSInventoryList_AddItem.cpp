@@ -2,15 +2,10 @@
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include <intrin.h>
+#include "MemoryManager.h"
 
 class TESBoundObject;
 
-// The process heap.
-class MemoryManager {
-public:
-  void *Allocate(unsigned __int64 aSize, unsigned int auiAlignment,
-                 bool abAlignmentRequired) throw();
-};
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer,
                           unsigned int *apuiInitFence) throw();
 extern char MemoryManager_Instance_cbuffer[];

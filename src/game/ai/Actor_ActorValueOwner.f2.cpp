@@ -9,6 +9,15 @@
 #include "Actor.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
+#include "BSTSingletonImplicit.h"
+#include "AIProcess.h"
+#include "BSHandleRefObject.h"
+#include "BSTEventSink.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "ACTOR_VALUE_MODIFIER.h"
+#include "ActorPackage.h"
+#include "BSTEventSource.h"
+#include "ActorState.h"
 
 // @f4 0x140df6270
 namespace ns_Actor_RestoreHealth {
@@ -226,11 +235,6 @@ public:
     float value;
 };
 
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class ActorValue : public BSTSingletonImplicit<ActorValue> {
 public:
@@ -309,7 +313,6 @@ checkEpsilon:
 namespace ns_Actor_HandleActorValueModified {
 struct ActorValueInfo;
 struct Actor;
-struct AIProcess;
 
 struct ActorValueChangedEvent
 {
@@ -406,12 +409,6 @@ public:
     ActorValueInfo* pRightMobilityCondition;  // 208
 };
 
-// src: PC_PDB_2019 (class and member names)
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 // src: PC_PDB_2019 (namespace and function names)
 namespace PowerArmor {
@@ -458,11 +455,6 @@ public:
 	ActorValueInfo* pIGNORE_CRIPPLED_LIMBS;
 };
 
-template <typename T>
-class BSTSingletonImplicit {
-public:
-	static T& QInstance();
-};
 
 struct ActorValueOwner_vtbl {
 	void* slot0;
@@ -554,12 +546,6 @@ void Actor::CarryWeightModifiedCallback(Actor* apActor, const ActorValueInfo& ar
 namespace ns_Actor_FatigueModifiedCallback {
 class ActorValueInfo;
 
-template <class T>
-class BSTSingletonImplicit
-{
-public:
-    static T& QInstance();
-};
 
 // The ActorValue singleton holds one ActorValueInfo pointer per actor value.
 class ActorValue : public BSTSingletonImplicit<ActorValue>
@@ -645,22 +631,8 @@ public:
     unsigned char cFormType;
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-};
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 class ActorValueOwner
@@ -738,10 +710,6 @@ public:
     virtual float GetActorValue(const ActorValueInfo& value) const;
 };
 
-template <class T> class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class ActorValue : public BSTSingletonImplicit<ActorValue> {
 public:
@@ -924,7 +892,6 @@ public:
     unsigned int eType;   // +0x170
 };
 
-template <class T> struct BSTSingletonImplicit { static T& QInstance(); };
 
 class ActorValue
 {
@@ -1010,7 +977,6 @@ public:
 };
 class Actor;
 extern bool Actor_GetEssential(const Actor *, bool);
-class AIProcess;
 extern bool Actor_IsImmobile(const Actor *);
 extern float AIProcess_GetEssentialDownTimer(AIProcess *);
 extern void Actor_SetEssentialDown(Actor *, bool);
@@ -1088,7 +1054,6 @@ float Actor::CheckClampDamageModifier(const ActorValueInfo &arInfo,
 
 // @f4 0x140df9500
 namespace ns_Actor_CheckActorValueDamaged_float {
-class AIProcess;
 
 class ActorValueInfo {
 public:
@@ -1259,7 +1224,6 @@ public:
     void RemoveBaseActorValue(const ActorValueInfo&);
 };
 
-enum ACTOR_VALUE_MODIFIER { kPermanentModifier, kTemporaryModifier, kDamageModifier };
 
 class ModActorValueFunctor {
 public:
@@ -1410,20 +1374,6 @@ class CachedValues;
 void CachedValues_SetActorValueDirty(CachedValues* pCachedValues, const ActorValueInfo& arInfo);
 void CachedValues_SetPermanentActorValueDirty(CachedValues* pCachedValues, const ActorValueInfo& arInfo);
 
-class ActorPackage
-{
-public:
-    BSSpinLock PackageLock;                 // +00
-    TESPackage* pPackage;                   // +08
-    ActorPackageData* pData;                // +10
-    unsigned int hTarget;                   // +18 BSPointerHandle<TESObjectREFR>
-    int iCurrentProcedureIndex;             // +1C
-    float fPackageStartTime;                // +20
-    unsigned int iModifiedPackageFlag;      // +24
-    unsigned short iModifiedInterruptFlag;  // +28
-    unsigned char ucActorPackageFlags;      // +2A
-    unsigned char ucPreferredSpeed;         // +2B
-};
 
 class AIProcess
 {
@@ -1444,39 +1394,9 @@ public:
     void RemoveBaseActorValue(const ActorValueInfo& arInfo);
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-};
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSSpinLock mLock;                  // +00
-    void* pSinksA;                     // +08 BSTArray, not used here
-    uint64_t uiUnknown10;              // meaning unknown
-    uint64_t uiUnknown18;              // meaning unknown
-    void* pPendingRegistersA;          // +20 BSTArray, not used here
-    uint64_t uiUnknown28;              // meaning unknown
-    uint64_t uiUnknown30;              // meaning unknown
-    void* pPendingUnregistersA;        // +38 BSTArray, not used here
-    uint64_t uiUnknown40;              // meaning unknown
-    uint64_t uiUnknown48;              // meaning unknown
-    unsigned char cNotifying;          // +50
-};
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 class ActorValueOwner
@@ -1516,14 +1436,6 @@ public:
 };
 
 
-class ActorState
-{
-public:
-    virtual ~ActorState();
-
-    unsigned int uiUnknown08;  // meaning unknown
-    unsigned int uiUnknown0C;  // meaning unknown
-};
 
 class IPostAnimationChannelUpdateFunctor
 {

@@ -11,6 +11,7 @@
 #include "NiTransform.h"
 #include "NiPoint2.h"
 #include "BSIntrusiveRefCounted.h"
+#include "shared/BSEventFlag.h"
 
 // @f4 0x14288d100
 #pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
@@ -107,7 +108,6 @@ struct ID3D11VertexShader;
 struct ID3D11PixelShader;
 struct ID3D11InputLayout;
 struct ID3D11Query;
-class BSEventFlag;
 class NiNode;
 class NiProperty;
 class NiCamera;

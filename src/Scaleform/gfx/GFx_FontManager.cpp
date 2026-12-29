@@ -4,6 +4,8 @@
 #include <string.h>
 #include <intrin.h>
 #include "shared/MemoryHeap.h"
+#include "shared/TableType.h"
+#include "shared/ScaleformHeap.h"
 
 // @f4 0x1422dd480
 namespace ns_Scaleform_HashSetBase_Add_FontHandle {
@@ -1713,16 +1715,6 @@ void Scaleform_ArrayDataBase_dtor_MovieDataDef_AllocatorGH(PointerArray* array)
 
 // @f4 0x1422de720
 namespace ns_Scaleform_HashSet_dtor_FontManager {
-// src: PC_PDB_2019 0x1422de720
-// Scaleform HashSet destructor: frees every used entry (NextInChain -2 = empty), then the table through the global heap.
-class MemoryHeap
-{
-public:
-    virtual void V0(); virtual void V1(); virtual void V2(); virtual void V3();
-    virtual void V4(); virtual void V5(); virtual void V6(); virtual void V7();
-    virtual void V8(); virtual void V9(); virtual void V10(); virtual void V11();
-    virtual void Free(void* p); // slot 12
-};
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap; // Scaleform::Memory::pGlobalHeap
 
 struct Entry
@@ -1733,11 +1725,6 @@ struct Entry
     void Free() { NextInChain = -2; }
 };
 
-struct TableType
-{
-    unsigned __int64 EntryCount;
-    unsigned __int64 SizeMask;
-};
 
 struct LocalHashSet
 {
@@ -1923,21 +1910,6 @@ HashSetLH<GFx::FontManager::NodePtr, GFx::FontManager::NodePtrHashOp, GFx::FontM
 namespace ns_Scaleform_GFx_FontManager_dtor {
 // src: PC_PDB_2019 0x1422de870
 
-struct ScaleformHeap {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void Free(void* ptr);
-};
 
 extern ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern void* Scaleform_GFx_FontManager_vftable[];

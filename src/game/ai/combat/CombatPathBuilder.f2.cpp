@@ -7,6 +7,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSPathingLocation.h"
 #include "BSTArray_inst.h"
+#include "shared/MovementMessage.h"
 
 // @f4 0x1411e4540
 namespace ns_CombatPathBuilder_FinishPath {
@@ -104,7 +105,6 @@ public:
     T* pPtr;
 };
 
-class MovementMessage;
 
 class BSPathingNode
 {

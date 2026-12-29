@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include <utility>
 #include "Setting.h"
+#include "NiAVObject.h"
 
 // @f4 0x1427d4f90
 namespace ns_BSShaderManager_Initialize {
@@ -468,7 +469,6 @@ void BSShaderManager::GetTexture(const char* apFilename, bool abCheckHardDrive, 
 
 // @f4 0x1427d7170
 namespace ns_BSShaderManager_StartMapForInstancing {
-class NiAVObject : public NiRefObject {};
 
 class BSInstanceGroup : public NiAVObject {
 public:

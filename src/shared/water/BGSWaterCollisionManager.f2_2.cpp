@@ -5,6 +5,8 @@
 #include "hkPlanarPrelude.h"
 #include "NiPoint3.h"
 #include <math.h>
+#include "hknpCollisionTypes.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x1407d69d0
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -17,20 +19,7 @@ namespace ns_BGSWaterCollisionManager_PlaySplashEffects_hknpBodyId {
 // src: PC_PDB_2019 0x1407d69d0
 struct hknpBodyIdBaseDiscriminant {};
 
-// src: PC_PDB_2019 0x1407d69d0
-struct hknpBodyId : hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
-{
-    __forceinline hknpBodyId() {}
-    explicit __forceinline hknpBodyId(unsigned int v) : hkHandle(static_cast<int>(v)) {}
-};
 
-// src: PC_PDB_2019 0x1414b2500
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 // src: PC_PDB_2019 0x1407d69d0
 struct hknpBody

@@ -15,6 +15,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/ScriptObjectRef.h"
 #include "shared/Sink.h"
+#include "MemoryManager.h"
 
 // @f4 0x14144f930
 namespace ns_GameScript_mem_Weather_ForceActive {
@@ -96,7 +97,6 @@ void GameScript_BindTESWeatherTypeToScript(Holder* holder)
 
 // @f4 0x14144f9f0
 namespace ns_GameScript_BindTESWeatherToScript {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
@@ -573,11 +573,6 @@ bool BGSTESWeatherBindings_lambda_b2c7a77a_helper_func_cdecl(void* item)
 
 // @f4 0x141450360
 namespace ns_BSScript_Internal_CreateVarFromValue_TESWeather {
-// A pooled string handle.
-struct BSFixedString
-{
-    const char* data;                // 0x00
-};
 
 // Returns the handle's text.
 const char* BSFixedString_QString(const BSFixedString* string);

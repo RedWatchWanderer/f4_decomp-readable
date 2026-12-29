@@ -17,6 +17,9 @@
 #include "shared/RemovedEntry.h"
 #include "shared/SetEntry.h"
 #include "shared/SetTable.h"
+#include "shared/Descriptor.h"
+#include "shared/ScatterEntry.h"
+#include "BSTSingletonImplicit.h"
 
 // @f4 0x140c9e080
 namespace ns_BSTSmartPointerIntrusiveRefCount_TESAudio_RepeaterData_Release {
@@ -96,7 +99,6 @@ void EraseOrderedInlineRangeOfItemSize8(uint8_t* fields, uint32_t first, uint32_
 
 // @f4 0x140c9e1c0
 namespace ns_BSTArray_Remove_TESAudio {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence);
@@ -885,12 +887,6 @@ bool StaticString::Set(const char* src, size_t maxLen) {
 
 // @f4 0x140c9ec00
 namespace ns_BSTScatterTableKernel_SetAt_BSSoundHandle_BSTScatterTableHeapAllocator {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -1197,12 +1193,6 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_Setting_
 
 // @f4 0x140c9f2e0
 namespace ns_BSTScatterTableKernel_SetAt_TESAudio_4 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -1254,12 +1244,6 @@ bool BSTScatterTableKernel_SetAt_TESAudio_4(ScatterTable* table, ScatterEntry* e
 
 // @f4 0x140c9f430
 namespace ns_BSTScatterTableKernel_SetAt_TESAudio_5 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -2139,12 +2123,6 @@ class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor {};
 
 class BGSDefaultObjectManager;
 
-// src: PC_PDB_2019 singleton accessor
-template <class T>
-class BSTSingletonImplicit {
-public:
-    static T& QInstance();
-};
 
 class BGSDefaultObjectManager : public TESForm,
                                public BSTSingletonImplicit<BGSDefaultObjectManager> {
@@ -2837,15 +2815,7 @@ int RegisterExitDestructor_PlayerOPMMgr_HotloadRefresher()
 
 // @f4 0x142a99b20
 namespace ns_init_bRegionSoundsEnabled {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -2869,7 +2839,6 @@ void InitINISetting_bRegionSoundsEnabled_Audio()
 
 // @f4 0x142a99b80
 namespace ns_init_fASFadeInTime {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -2930,7 +2899,6 @@ void init_Movement_Constants_fMaxAngleToConsiderForwardC_TESAudio()
 
 // @f4 0x142a9a1e0
 namespace ns_init_fRegionLoopFadeInTime {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -2968,7 +2936,6 @@ void InitINISetting_fRegionLoopFadeInTime_Audio()
 
 // @f4 0x142a9a250
 namespace ns_init_fRegionLoopFadeOutTime {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -3040,7 +3007,6 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESAudio()
 
 // @f4 0x142a9a550
 namespace ns_init_TESAudio_fSnapshotTransitionSecsQuick {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -3078,7 +3044,6 @@ void InitINISetting_fSnapshotTransitionSecsQuick_Audio()
 
 // @f4 0x142a9a5c0
 namespace ns_init_TESAudio_VoiceCategoryMgmt_fVoiceCategoryChangeFadeSecs {
-class Setting;
 
 extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
@@ -3127,15 +3092,7 @@ void init_hCurrentSpaceRef()
 
 // @f4 0x142a9a640
 namespace ns_init_uAudioThreadSleepTimeGameMode {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -3159,15 +3116,7 @@ void InitINISetting_uAudioThreadSleepTimeGameMode_Audio()
 
 // @f4 0x142a9a6a0
 namespace ns_init_uAudioThreadSleepTimeMenuMode {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
@@ -3204,10 +3153,6 @@ struct Registry
 
 extern Registry* SettingT_INISettingCollection_pCollection;
 
-struct Descriptor
-{
-	uint64_t unk00;  // 00
-};
 
 extern Descriptor uRegionSoundsAllowedPerUpdate;
 

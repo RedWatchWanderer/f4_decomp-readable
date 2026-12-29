@@ -6,6 +6,7 @@
 #include "shared/HashMap.h"
 #include "shared/HashTable.h"
 #include "shared/KeyObject.h"
+#include "shared/CombatObjectBase.h"
 
 // @f4 0x141083500
 namespace ns_CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagicCasterOffensive {
@@ -2713,7 +2714,6 @@ void atexit_MagicSummonRestrictionTimerKey() { CombatBlackboardMemberBase_dtor(&
 
 // @f4 0x142bea7f0
 namespace ns_atexit_registerCombatMagicCasterArmor {
-class CombatObjectBase;
 
 // Creates objects of one kind for a factory.
 template <class T>

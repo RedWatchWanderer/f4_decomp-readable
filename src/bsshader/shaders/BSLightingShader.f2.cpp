@@ -3,6 +3,7 @@
 #include <xmmintrin.h>
 #include "NiTransform.h"
 #include "NiPoint3.h"
+#include "shared/BSShader.h"
 
 // @f4 0x14289dd10
 namespace ns_BSLightingShader_SetupGeometry {
@@ -203,11 +204,6 @@ static __forceinline Float4x3 &VertexMatrixParam(ConstantGroup *group, unsigned 
     return slot != 255 ? *reinterpret_cast<Float4x3 *>(group->data + slot) : BSGraphics_Renderer_GetShaderConstantPointer_tmp;
 }
 
-class BSShader {
-public:
-    virtual void SetupGeometry(BSRenderPass *apCurrentPass);
-    char shaderData[0x110];
-};
 class BSLightingShader : public BSShader {
 public:
     unsigned int uiCurrentDecl;

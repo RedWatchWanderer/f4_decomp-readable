@@ -2,6 +2,9 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hkStringMapOperations.h"
+#include "shared/hkbEvent.h"
+#include "hkbGeneratorOutput.h"
 
 // @f4 0x14198c940
 namespace ns_hkbCharacter_initializeLua {
@@ -105,9 +108,6 @@ void hkbCharacter::initializeLua() {
 // @f4 0x14198ce50
 namespace ns_hkbCharacter_initScriptFiles {
 class Dummy;
-struct hkStringMapOperations {};
-class hkbEvent;
-class hkbGeneratorOutput;
 class hkbPhysicsInterface;
 class hkbAttachmentManager;
 class hkbCharacter;

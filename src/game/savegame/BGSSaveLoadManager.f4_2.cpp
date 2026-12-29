@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "shared/TESDataHandler.h"
+#include "BSFixedString.h"
 
 // @f4 0x140ced6f0
 namespace ns_BGSSaveLoadManager_DoLoadGame {
@@ -11,7 +13,6 @@ extern "C" __declspec(dllimport) int __stdcall CreateDirectoryA(const char *, vo
 extern __declspec(thread) uint32_t etMemContextS;
 
 class MemoryManager;
-class TESDataHandler;
 class MessageMenuManager;
 class BGSSaveLoadGame;
 class BGSSaveLoadFile;
@@ -20,7 +21,6 @@ class PlayerCharacter;
 class IMessageBoxCallback;
 struct SavefileMetadata;
 struct BSString;
-class BSFixedString;
 class BSScrapArrayAllocator;
 
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -106,10 +106,6 @@ struct ScopedInventoryChangeMessageContext {
   bool value;
 };
 
-class BSFixedString {
-public:
-  const char *data;
-};
 
 struct BSString {
   char *pString;

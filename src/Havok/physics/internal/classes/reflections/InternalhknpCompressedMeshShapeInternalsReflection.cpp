@@ -22,6 +22,7 @@
 #include "shared/hknpQueryFilterData.h"
 #include "shared/hknpShapeKeyPath.h"
 #include "shared/hknpShapeQueryInfo.h"
+#include "havok_base.h"
 
 // @f4 0x141e0a600
 namespace ns_hknpClosestPointFuncs_convexVsConvex_InternalhknpCompressedMeshShapeInternals {
@@ -1616,24 +1617,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
-struct hkMemoryRouter {
-    char m_pad[0x58];
-    hkMemoryAllocator* m_heap;
-
-    static hkMemoryRouter& getInstance() {
-        return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    }
-
-    hkMemoryAllocator& heap() {
-        return *m_heap;
-    }
-};
 
 struct hknpCompressedMeshShapeTree {
     char m_pad[160];

@@ -4,6 +4,7 @@
 #include "BSPointerHandle.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "shared/BGSPackageDataList.h"
 
 typedef int COMMAND_TYPE;
 
@@ -18,7 +19,6 @@ public:
     unsigned int flags20;
 };
 
-class BGSPackageDataList {};
 
 class ActorPackageData {
 public:

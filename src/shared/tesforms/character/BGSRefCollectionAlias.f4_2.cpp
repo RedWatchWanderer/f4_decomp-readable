@@ -4,6 +4,7 @@
 #include "BSScrapArray.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include <new>
+#include "TESObjectREFR.h"
 
 // @f4 0x1402ac170
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -14,7 +15,6 @@ namespace ns_BGSRefCollectionAlias_lambda_1a7bc838_operator_call {
 // src: PDB 1.10.155 (class, struct, enumeration, member, method, template and parameter names, the captured
 // variables' names, the layouts of the stand-in types; untouched ranges are gaps named by their offset)
 
-class TESObjectREFR;
 
 // src: PDB 1.10.155 (class template, base, the constructors; the copy constructor copies the base handle's bits): a private stand-in for the flag-only kit header, which declares no constructors,
 // so that the handle is a by-value parameter passed by invisible reference, as the PDB's signature shows

@@ -2,6 +2,9 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "shared/HandleManager.h"
+#include "BSHandleRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x1406a23e0
 namespace ns_GuardUtils_FindActorToWarn_operator_call {
@@ -12,7 +15,6 @@ namespace BSContainer
     enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 
-class HandleManager;
 class TESQuest;
 class PackageTarget;
 
@@ -28,33 +30,7 @@ class BSPointerHandle : public H
 {
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-    long uiRefCount;
-};
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 template <class T, class M>
 class BSPointerHandleManagerInterface

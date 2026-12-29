@@ -13,23 +13,8 @@
 
 // @f4 0x142788cb0
 namespace ns_BSScript_ByteCode_Argument_operator_assign_BSScriptByteCode {
-class BSFixedString;
 void BSFixedString_operator_assign(BSFixedString* string, const BSFixedString* source) throw();
 
-// A pooled, shared string.  src: modding community
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other) throw();
-    ~BSFixedString() throw();
-
-    BSFixedString& operator=(const BSFixedString& other) throw()
-    {
-        BSFixedString_operator_assign(this, &other);
-        return *this;
-    }
-
-    void* data;
-};
 
 #pragma pack(push, 4)
 // A value that is either a string (types 1, 2 and 8) or a plain 32-bit value (types 0 and 3 to 7).

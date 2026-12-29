@@ -6,32 +6,16 @@
 #include "hkPlanarPrelude.h"
 #include <math.h>
 #include <intrin.h>
+#include "NiAVObject.h"
+#include "hknpCollisionTypes.h"
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x140630c70
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_FOCollisionListener_OnContactImpulseEvent {
 #define HK_DISABLE_MATH_CONSTRUCTORS
-class NiAVObject;
-class hknpShape;
-class hknpThreadSafetyCheck
-{
-};
 extern void hknpThreadSafetyCheck_acquireReadAccess(hknpThreadSafetyCheck*);
 extern void hknpThreadSafetyCheck_releaseReadAccess(hknpThreadSafetyCheck*);
-struct hkcdManifold4
-{
-    int m_numPoints;
-    float m_minimumDistance;
-    hkVector4f m_normal, m_weldNormal;
-    float m_distances[4];
-    hkVector4f m_positions[4];
-};
-struct hknpBodyId : hkHandle<hkUint32, 0x7fffffff, struct hknpBodyIdBaseDiscriminant>
-{
-};
-struct hknpMotionId : hkHandle<hkUint32, 0x7fffffff, struct hknpMotionIdBaseDiscriminant>
-{
-};
 struct CollisionFilterInfo
 {
     unsigned bits;

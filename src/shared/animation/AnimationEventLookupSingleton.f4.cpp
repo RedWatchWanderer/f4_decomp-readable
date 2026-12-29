@@ -10,6 +10,9 @@
 #include "shared/BSTHashMapTraits.h"
 #include "shared/BSTScatterTableTraits.h"
 #include "shared/BSTSmallArrayHeapAllocatorCore.h"
+#include "BSTSingletonSDM.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x14002b110
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -72,7 +75,6 @@ public:
     unsigned char cNotifying;
 };
 
-template <class T> struct BSTSingletonSDMOpStaticBuffer {};
 template <class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
 template <class T, template <class> class Storage = BSTSingletonSDMOpStaticBuffer>
@@ -118,7 +120,6 @@ struct BSTScatterTableEntry : BSTScatterTableDefaultKVStorage<Key, Value>
 void BSTScatterTableBase_dtor_BehaviorGraphSpecificData(void* pTable);   // BSTScatterTableBase<...BehaviorGraphSpecificData*...>::~BSTScatterTableBase (PC_PDB_2019)
 
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 // Scatter table field names are guesses from their use here; offsets are the real ones.
 template <class Key, class Value>
@@ -219,11 +220,6 @@ namespace ns_ReadInformationForBehaviorHelper {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-class NiBinaryStream
-{
-public:
-	virtual ~NiBinaryStream();
-};
 
 class BSResourceNiBinaryStream : public NiBinaryStream
 {

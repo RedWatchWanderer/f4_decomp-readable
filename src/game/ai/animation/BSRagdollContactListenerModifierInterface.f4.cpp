@@ -8,6 +8,8 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/BSTSetKeyValuePolicy.h"
+#include "NiAVObject.h"
+#include "hkbContext.h"
 
 // @f4 0x140f9d3a0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -90,8 +92,6 @@ public:
     void ConditionalRemove(const F& aFunctor, bool abRemoveFast);
 };
 
-class NiAVObject;
-class hkbContext;
 
 // src: PC_PDB_2019 (BShkbAnimationGraph)
 class BShkbAnimationGraph
@@ -202,7 +202,6 @@ namespace ns_BSTArray_ConditionalRemove_lambda_fc862017 {
 // src: PDB 1.10.155 (function name, parameter names; class, member and method names, iterator and array layouts)
 
 class bhkPhysicsSystem;
-class NiAVObject;
 
 // Private stand-ins until include/ has the types.
 

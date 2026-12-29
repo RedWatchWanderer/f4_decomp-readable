@@ -2306,7 +2306,6 @@ void BSTScatterTableBase_dtor_BSPointerHandle_PipboyObject(EntryTable* table)
 
 // @f4 0x140c07f50
 namespace ns_BSTScatterTableBase_dtor_ActiveEffect {
-struct OwnedObject;
 
 struct RefCounted
 {

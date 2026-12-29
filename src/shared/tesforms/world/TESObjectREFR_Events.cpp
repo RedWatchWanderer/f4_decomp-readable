@@ -15,6 +15,9 @@
 #include "shared/RefCount.h"
 #include "shared/RefCounted.h"
 #include "shared/Scratch.h"
+#include "TESObjectREFR.h"
+#include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140433f90
 namespace ns_TESObjectREFR_Events_lambda_3763db3e_ctor {
@@ -399,7 +402,6 @@ void* Obj::TESHitEvent_GetTarget()
 
 // @f4 0x140434560
 namespace ns_TESHitEvent_GetCause {
-struct TESObjectREFR;
 
 // Opaque handle used by the pointer-handle manager. // src: PDB 1.10.155
 struct BSPointerHandle
@@ -1900,24 +1902,6 @@ void TESObjectREFR_Events::SendDeath(const NiPointer<TESObjectREFR>& ahActorDyin
 namespace ns_TESObjectREFR_Events_SendDying {
 struct TESObjectREFR;
 
-// BSHandleRefObject, the reference-counted handle base of TESObjectREFR.  // src: CommonLibF4
-struct BSHandleRefObject
-{
-    virtual ~BSHandleRefObject() {}   // 00
-    virtual void DeleteThis() {}      // 08
-    uint32_t m_uiRefCount;            // 08
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 // TESObjectREFR  // src: PDB 1.10.155
 struct TESObjectREFR
@@ -4387,32 +4371,7 @@ void TESObjectREFR_Events_UnregisterForSleepStartEvent(Object* object)
 
 // @f4 0x1404375c0
 namespace ns_TESObjectREFR_Events_SendSleepStartEvent {
-class TESObjectREFR {
-public:
-    char pad[0x20];
-    RefCount handle;
-};
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() throw() : m_pObject(0) {}
-    NiPointer(const NiPointer& o) throw() : m_pObject(o.m_pObject)
-    {
-        T* p = o.m_pObject;
-        if (p) _InterlockedIncrement(&p->handle.count);
-        m_pObject = p;
-    }
-    ~NiPointer() throw()
-    {
-        if (m_pObject) {
-            RefCount* c = &m_pObject->handle;
-            if (((_InterlockedExchangeAdd(&c->count, -1) - 1) & 0x3ff) == 0)
-                c->DeleteThis();
-        }
-    }
-    T* m_pObject;
-};
 
 struct TESSleepStartEvent {
     TESSleepStartEvent(float start, float end, NiPointer<TESObjectREFR> bed) throw()
@@ -6109,49 +6068,8 @@ namespace ns_TESObjectREFR_Events_SendOnPlayerModRobot {
 // Queues a {reference, value} message with the manager from QSource_BGSOnPlayerModRobotEvent (BSTEventSource_BGSOnPlayerModRobotEvent_Notify), keeping a handle
 // reference on the object for the message's lifetime. Real name unknown.
 
-// src: RTTI (BSHandleRefObject: NiRefObject with the handle count in the upper bits of the refcount)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() throw() { _InterlockedIncrement(&refCount); }
-    void DecRefCount() throw()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
 
-    volatile long refCount;   // 08
-};
-
-class TESObjectREFR
-{
-public:
-    char unk00[0x20];
-    BSHandleRefObject handleRefObject;   // 20
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(const NiPointer& rhs) : object(rhs.object) { Attach(object); }
-    void Attach(T* p) throw()
-    {
-        if (p)
-            p->handleRefObject.IncRefCount();
-        object = p;
-    }
-    ~NiPointer() throw()
-    {
-        if (object)
-            object->handleRefObject.DecRefCount();
-    }
-
-    T* object;
-};
 
 struct RefMessage
 {

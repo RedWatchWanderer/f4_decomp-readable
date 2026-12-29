@@ -7,6 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include "TESForm.h"
 #include "shared/BSISoundDescriptor.h"
+#include "NiAVObject.h"
 extern "C" const __declspec(align(16)) int hkVector4fComparison_maskToComparison_JetpackEffect[64];
 
 // @f4 0x140c60aa0
@@ -125,7 +126,6 @@ public:
     unsigned iFlags;
     int eWantState;
 };
-class NiAVObject;
 struct ReferenceVTable {
     void* precedingMethods[139];
     NiAVObject* (*Get3D)(Actor*, bool);

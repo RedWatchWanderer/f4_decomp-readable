@@ -24,6 +24,12 @@
 #include "shared/HandleRefObject.h"
 #include "shared/IPathBuilderFactoryBase.h"
 #include "shared/OpNot.h"
+#include "shared/BSPathingRequest.h"
+#include "shared/CombatObjectBase.h"
+#include "shared/CombatPathingSearchPolicyStandard.h"
+#include "shared/BehaviorFrame.h"
+#include "shared/BehaviorFrames.h"
+#include "shared/NoOpPreviousValueFunctor.h"
 
 // @f4 0x1411b6760
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchCenter_SaveGame {
@@ -1295,11 +1301,6 @@ public:
     uint8_t unk00[0x20];
 };
 
-template <class BasePolicy>
-class CombatPathingSearchPolicyTunnel {
-public:
-    uint8_t unk00[0x20];
-};
 
 template <class GoalPolicy, class SearchPolicy>
 class CombatNavmeshSearchT : public CombatNavmeshSearch, public GoalPolicy, public SearchPolicy {
@@ -1817,11 +1818,6 @@ public:
     uint8_t unk00[0x20];
 };
 
-template <class BasePolicy>
-class CombatPathingSearchPolicyTunnel {
-public:
-    uint8_t unk00[0x20];
-};
 
 template <class GoalPolicy, class SearchPolicy>
 class CombatNavmeshSearchT : public CombatNavmeshSearch, public GoalPolicy, public SearchPolicy {
@@ -2293,16 +2289,7 @@ public:
     bool GetGoalLocation(NiPoint3&) { return false; }
 };
 
-class CombatPathingSearchPolicyStandard {
-public:
-    uint8_t unk00[0x20];
-};
 
-template <class BasePolicy>
-class CombatPathingSearchPolicyTunnel {
-public:
-    uint8_t unk00[0x20];
-};
 
 template <class GoalPolicy, class SearchPolicy>
 class CombatNavmeshSearchT : public CombatNavmeshSearch, public GoalPolicy, public SearchPolicy {
@@ -3694,18 +3681,6 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchWand
 // @f4 0x1411b97a0
 namespace ns_CombatBehaviorTreeNodeUpdateFunction_Update {
 struct CombatBehaviorTreeNode;
-struct BehaviorFrame {
-    const CombatBehaviorTreeNode* node;
-    unsigned int offset;
-};
-struct BehaviorFrames {
-    unsigned int capacity;
-    union { BehaviorFrame* heap; BehaviorFrame local[16]; } storage;
-    unsigned int size;
-    const BehaviorFrame* data() const {
-        return (capacity & 0x80000000) ? storage.local : storage.heap;
-    }
-};
 class CombatBehaviorThread {
 public:
     struct ObjectPtr {
@@ -4755,9 +4730,6 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& outCrc, uint32_t value, uint32_t seed);
 }
 
-struct NoOpPreviousValueFunctor {
-    uint8_t dummy;
-};
 
 extern "C" {
 extern uint32_t CombatSearchLockData_GetClassType_local_static_guard;
@@ -4911,8 +4883,6 @@ void atexit_SearchTree() { CombatBehaviorTree_dtor(&SearchTree); }
 
 // @f4 0x142bed1f0
 namespace ns_atexit_autoRegisterCombatPathingRequestInvestigateLocation {
-class BSPathingRequest;
-class CombatObjectBase;
 
 // Creates objects of one kind for a factory.
 template <class T>
@@ -4943,8 +4913,6 @@ void atexit_autoRegisterCombatPathingRequestInvestigateLocation()
 
 // @f4 0x142bed230
 namespace ns_atexit_autoRegisterCombatPathingRequestSearch {
-class BSPathingRequest;
-class CombatObjectBase;
 
 // Creates objects of one kind for a factory.
 template <class T>
@@ -4975,8 +4943,6 @@ void atexit_autoRegisterCombatPathingRequestSearch()
 
 // @f4 0x142bed270
 namespace ns_atexit_autoRegisterCombatPathingRequestSearchWander {
-class BSPathingRequest;
-class CombatObjectBase;
 
 // Creates objects of one kind for a factory.
 template <class T>

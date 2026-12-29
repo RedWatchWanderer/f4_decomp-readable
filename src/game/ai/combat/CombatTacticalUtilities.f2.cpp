@@ -9,6 +9,12 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
+#include "shared/CombatState.h"
+#include "TESObjectREFR.h"
+#include "NiPointer.h"
+#include "BSTArray_inst.h"
+#include "OBJ_REFR.h"
+#include "MagicTarget.h"
 
 // @f4 0x1409b5550
 namespace ns_CombatSuppressiveFireRequest_ctor {
@@ -96,7 +102,6 @@ typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 typedef BSPointerHandleManagerInterface<Actor, HandleManager>
     ActorHandleManager;
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
-class CombatState;
 struct CombatController {
   char controllerData[0x40];
   void *pCombatGroup;
@@ -239,50 +244,7 @@ class CombatController;
 class CombatBehaviorController;
 class CombatBlackboard;
 class Actor;
-class TESObjectREFR;
 
-// src: PDB 1.10.155 (the class template: the member, the constructors, the destructor, the assignment, the conversion, the dereference, Acquire and Release; the bodies as the game's own copies of the reference instance have them)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* getPtr() const { return m_pObject; }
-    bool operator!=(T* pObject) const { return m_pObject != pObject; }
-    bool operator==(T* pObject) const { return m_pObject == pObject; }
-
-protected:
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (the struct template, its members)
 template <class TFirstType, class TSecondType>
@@ -292,14 +254,6 @@ struct BSTTuple
     TSecondType Second;
 };
 
-// src: PDB 1.10.155 (class over the kit's allocator and base, operator[])
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
-};
 
 class CombatSuppressiveFireBehavior
 {
@@ -352,30 +306,8 @@ public:
 
 class TESBoundObject;
 
-// src: PDB 1.10.155 (struct, members; the size, 0x30)
-// align(16): measured need; the function differs on both unit flag sets without it
-struct __declspec(align(16)) OBJ_REFR
-{
-    NiPoint3A Angle;              // 0x00
-    NiPoint3A Location;           // 0x10
-    TESBoundObject* pObjectReference;    // 0x20
-};
 
-// src: PDB 1.10.155 (base TESForm, the data member at 0xc0; the size, 0x110)
-class TESObjectREFR : public TESForm
-{
-public:
-    uint8_t unknown020[0xa0];
-    OBJ_REFR data;    // 0xc0
-    uint8_t unknown0f0[0x20];
-};
 
-// src: PDB 1.10.155 (base; the size, 0x18, up to ActorState at 0x128)
-class MagicTarget
-{
-public:
-    uint8_t unknown000[0x18];
-};
 
 // src: PDB 1.10.155 (bases TESObjectREFR, MagicTarget and ActorState; the size, 0x490)
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState

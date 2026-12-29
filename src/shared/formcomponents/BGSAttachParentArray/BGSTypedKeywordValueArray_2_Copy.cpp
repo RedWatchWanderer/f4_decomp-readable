@@ -1,9 +1,9 @@
 #include "f4_common.h"
+#include "TESForm.h"
 
 // src: PC_PDB_2019 0x140048b90
 // Shared/FormComponents/BGSAttachParentArray.cpp
 
-class TESForm;
 
 extern "C"
 {

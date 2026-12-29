@@ -4,6 +4,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "shared/TESCondition.h"
+#include "TESForm.h"
 
 // @f4 0x14059f060
 namespace ns_BGSScenePhase_RunEndScript {
@@ -117,14 +118,6 @@ extern unsigned int AllQuestStageDataMap_uiSize;        // bucket count
 extern PhaseTableEntry* AllQuestStageDataMap_pTerminator;    // end-of-chain sentinel
 extern PhaseTableEntry* AllQuestStageDataMap_pTable;    // entries
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    void* pSourceFiles;      // 0x8
-    unsigned int iFormFlags; // 0x10
-    unsigned int iFormID;    // 0x14
-};
 
 class BGSScene : public TESForm
 {

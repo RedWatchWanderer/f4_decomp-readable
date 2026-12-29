@@ -3,6 +3,9 @@
 #include "NiRefObject.h"
 #include "MemoryManager.h"
 #include "TESForm.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/BGSObjectInstance.h"
+#include "shared/BSStaticStringT.h"
 
 class BGSPrimitiveBox;
 class ExtraDataList;
@@ -50,9 +53,7 @@ class DialogueResponse;
 class BGSDialogueBranch;
 class ActorCause;
 class BGSOutfit;
-class BGSEquipIndex;
 class BGSEquipSlot;
-class BGSObjectInstance;
 class MagicCaster;
 class MagicTarget;
 class TESActorBase;
@@ -76,7 +77,6 @@ template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <class T,
           template <class> class Ref = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer;
-template<unsigned Size> class BSStaticStringT;
 template <class T> class BSScrapArray;
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {

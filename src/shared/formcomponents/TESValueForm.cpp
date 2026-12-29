@@ -11,6 +11,9 @@
 #include <intrin.h>
 #include <atomic>
 #include "shared/ManagedObject.h"
+#include "BaseFormComponent.h"
+#include "Actor.h"
+#include "MemoryManager.h"
 
 // @f4 0x140169a30
 namespace ns_TESValueForm_ctor {
@@ -65,20 +68,7 @@ namespace ns_TESValueForm_CopyComponent {
 
 // Private stand-ins until include/ has the types.
 
-class TESForm;
 
-// src: CommonLibF4 FormComponents.h (BaseFormComponent slots 00-06)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();                                                  // 00
-    virtual uint32_t GetFormComponentType() const;                                 // 01
-    virtual void InitializeDataComponent() = 0;                                    // 02
-    virtual void ClearDataComponent() = 0;                                         // 03
-    virtual void InitComponent();                                                  // 04
-    virtual void CopyComponent(BaseFormComponent* copy);                           // 06
-    virtual void CopyComponent(BaseFormComponent* copy, TESForm* owner);           // 05
-};
 
 // src: CommonLibF4 TESForms.h (CHANGE_TYPE)
 enum CHANGE_TYPE
@@ -89,18 +79,6 @@ enum CHANGE_TYPE
 class TESFile;
 template <class Key, class Value> class BSTHashMap;
 
-// src: RTTI (TESForm); slots 07-0D after CommonLibF4 TESForms.h
-class TESForm : public BaseFormComponent
-{
-public:
-    virtual void InitializeData();                                                         // 07
-    virtual void ClearData();                                                              // 08
-    virtual bool Load(TESFile* file);                                                      // 09
-    virtual bool LoadPartial(TESFile* file);                                               // 0A
-    virtual bool LoadEdit(TESFile* file);                                                  // 0B
-    virtual TESForm* CreateDuplicateForm(bool createEditorID, BSTHashMap<TESForm*, TESForm*>* copyMap);   // 0C
-    virtual bool AddChange(uint32_t changeFlags);                                          // 0D
-};
 
 // src: RTTI (TESValueForm), value after CommonLibF4 FormComponents.h
 class TESValueForm : public BaseFormComponent
@@ -128,7 +106,6 @@ void TESValueForm::CopyComponent(BaseFormComponent* copy)
 
 // @f4 0x140169b10
 namespace ns_TESValueForm_GetFormValue {
-class Actor;
 
 // src: PC_PDB_2019 (TBO_InstanceData: the per-instance data of an object, a weapon's or armor's)
 class TBO_InstanceData
@@ -527,7 +504,6 @@ struct BaseFormComponent
     const void* vtable;
 };
 
-struct MemoryManager;
 
 extern const void* BaseFormComponent_vftable[];
 extern MemoryManager MemoryManager_Instance_cbuffer;

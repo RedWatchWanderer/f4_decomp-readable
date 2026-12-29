@@ -18,6 +18,11 @@
 #include "NiRefObject.h"
 #include <cstddef>
 #include <new>
+#include "shared/hknpSparseCompactMap.h"
+#include "shared/hkSlot.h"
+#include "shared/hkPtrAndInt.h"
+#include "shared/hkSignal.h"
+#include "shared/hkBitFieldStorage.h"
 
 // @f4 0x141dc2eb0
 #pragma push_macro("BSTALIGNEDHEAPARRAYALLOCATOR_SPECIAL_MEMBERS")
@@ -108,14 +113,6 @@ struct hknpShapeInstance {
     hkUint8 m_padding[30];
 };
 
-template <typename T>
-class hknpSparseCompactMap {
-public:
-    hkUint32 m_secondaryKeyMask;
-    hkUint32 m_sencondaryKeyBits;   // spelled this way in the symbols
-    hkArray<T, hkContainerHeapAllocator> m_primaryKeyToIndex;
-    hkArray<T, hkContainerHeapAllocator> m_valueAndSecondaryKeys;
-};
 
 class hknpCompositeShape : public hknpShape {
 public:
@@ -187,22 +184,7 @@ public:
 
 template <> class hkBlockStream<char> : public hkBlockStreamBase::Stream {};
 
-class hkSlot;
-template <typename T, typename INT, int MASK>
-class hkPtrAndInt {
-public:
-    hkUint64 m_ptrAndInt;
-};
-class hkSignal {
-public:
-    hkPtrAndInt<hkSlot, unsigned int, 3> m_slots;
-};
 
-template <class Storage>
-struct hkBitFieldStorage {
-    Storage m_words;
-    int m_numBits;
-};
 class hkBitField {
 public:
     hkBitFieldStorage<hkArray<hkUint32, hkContainerHeapAllocator> > m_storage;

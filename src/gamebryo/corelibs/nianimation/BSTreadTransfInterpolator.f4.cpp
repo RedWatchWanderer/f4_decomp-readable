@@ -6,28 +6,17 @@
 #include <intrin.h>
 #include <stddef.h>
 #include <new>
+#include "shared/NiBinaryStream.h"
+#include "NiObject.h"
 
 // @f4 0x141c49aa0
 namespace ns_BSTreadTransfInterpolator_LoadBinary {
-class NiBinaryStream {
-public:
-    struct Methods {
-        void* operations[5];
-        size_t (*read)(NiBinaryStream*, void*, size_t);
-    } *methods;
-    size_t absolutePosition;
-    void Read(void* destination, size_t bytes) {
-        absolutePosition += methods->read(this, destination, bytes);
-    }
-};
 class NiStream {
 public:
     char streamState[0x398];
     NiBinaryStream* m_pkIstr;
     template<class T> void Read(T& value) { m_pkIstr->Read(&value, sizeof(T)); }
 };
-class BSFixedString;
-class MemoryManager;
 class NiKeyBasedInterpolator;
 class NiObject;
 class NiQuatTransform;
@@ -58,7 +47,6 @@ class NiKeyBasedInterpolator {
 class NiQuatTransform {
     float translate[3], rotation[4], scale;
 };
-class BSFixedString { const char* entry; };
 class BSTreadTransfInterpolator : public NiKeyBasedInterpolator {
     struct LinkInfo {
         LinkInfo();
@@ -134,13 +122,6 @@ struct MemoryContextScope {
     uint32_t saved;
 };
 
-// The base of Gamebryo's streamable objects: a vtable and a reference count.  src: RTTI
-class NiObject {
-public:
-    virtual ~NiObject();
-protected:
-    uint32_t refCount;
-};
 
 // src: RTTI
 class NiKeyBasedInterpolator : public NiObject {
@@ -182,19 +163,6 @@ extern __declspec(thread) uint32_t etMemContextS;
 extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-class MemoryManager {
-public:
-    static MemoryManager& Instance() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t size, uint32_t alignment, bool alignmentRequired);
-
-protected:
-    static void UpdateInitState(char* buffer, uint32_t* initFence);
-};
 
 // Sets the thread's memory context for the lifetime of the scope.
 struct MemoryContextScope {

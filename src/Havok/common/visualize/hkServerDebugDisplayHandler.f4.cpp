@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "havok_base.h"
 
 // @f4 0x141a92060
 namespace ns_hkServerDebugDisplayHandler_ctor {
@@ -74,14 +75,6 @@ extern "C" {
     extern char hkContainerHeapAllocator_s_alloc[];
 }
 
-class hkMemoryAllocator {
-public:
-    virtual void f00();
-    virtual void f08();
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 class hkMemoryRouter {
 public:
@@ -117,34 +110,6 @@ public:
     virtual ~hkBaseObject() {}
 };
 
-class hkReferencedObject : public hkBaseObject {
-public:
-    virtual void vfn08();
-    virtual void vfn10();
-    virtual void deleteThis() const;
-
-    union {
-        long m_refCountAndSize;
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-    };
-
-    __forceinline void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long oldVal;
-            long nextVal;
-            do {
-                oldVal = m_refCountAndSize;
-                nextVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xFFFF);
-            } while (_InterlockedCompareExchange(const_cast<long*>(&m_refCountAndSize), nextVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(nextVal) == 0) {
-                deleteThis();
-            }
-        }
-    }
-};
 
 class hkProcess {
 public:
@@ -174,8 +139,6 @@ struct hkPodArray {
     }
 };
 
-template <class KEY>
-struct hkMapOperations {};
 
 template <class KEY, class VAL, class OPS>
 class hkMapBase {
@@ -232,48 +195,14 @@ hkServerDebugDisplayHandler::~hkServerDebugDisplayHandler() {
 
 // @f4 0x141a939a0
 namespace ns_hkServerDebugDisplayHandler_consumeCommand {
-class hkContainerHeapAllocator;
 class hkCriticalSection;
 class hkDisplayGeometry;
 class hkIArchive;
 class hkProcessHandler;
 
-class hkBool
-{
-public:
-    hkBool() : m_bool(false) {}
-    hkBool(bool value) : m_bool(value) {}
-    hkBool& operator=(bool value) { m_bool = value; return *this; }
-    operator bool() const { return m_bool; }
-private:
-    bool m_bool;
-};
 
-template <typename T, typename A>
-class hkArray
-{
-public:
-    T* m_data;
-    int m_size;
-    int m_capacity;
-};
 
-template <typename K, typename V, typename A>
-class hkPointerMap
-{
-public:
-    void* m_keys;
-    int m_size;
-    int m_capacity;
-};
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-protected:
-    int m_referenceCount;
-};
 
 class hkDebugDisplayHandler
 {
@@ -293,14 +222,6 @@ protected:
     int m_processId;
 };
 
-class hkStringPtr
-{
-public:
-    hkStringPtr();
-    ~hkStringPtr();
-private:
-    void* m_string;
-};
 
 class hkIArchive
 {

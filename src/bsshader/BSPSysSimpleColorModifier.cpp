@@ -2,6 +2,10 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "shared/NiColorA.h"
+#include "shared/NiBinaryStream.h"
+#include "NiObject.h"
+#include "NiPointer.h"
 
 // @f4 0x1428c6c10
 namespace ns_BSPSysSimpleColorModifier_CopyMembers {
@@ -103,10 +107,6 @@ struct NiStream
     NiBinaryStream* istr;
 };
 
-struct NiColorA
-{
-    float r, g, b, a;
-};
 
 struct BSPSysSimpleColorModifier
 {
@@ -168,20 +168,6 @@ void BSPSysSimpleColorModifier_RegisterStreamables(void)
 
 // @f4 0x1428c6de0
 namespace ns_BSPSysSimpleColorModifier_SaveBinary {
-struct NiBinaryStream
-{
-    virtual void v00();
-    virtual void v08();
-    virtual void v10();
-    virtual void v18();
-    virtual void v20();
-    virtual uint64_t DoRead(void* buffer, uint64_t bytes);
-    virtual uint64_t DoWrite(const void* buffer, uint64_t bytes);
-
-    uint64_t position; // 08
-
-    void Write(const void* buffer, uint64_t bytes) { position += DoWrite(buffer, bytes); }
-};
 
 struct NiStream
 {
@@ -190,10 +176,6 @@ struct NiStream
     NiBinaryStream* output; // 3A0
 };
 
-struct NiColorA
-{
-    float r, g, b, a;
-};
 
 void NiPSysModifier_SaveBinary(void* modifier, NiStream* stream);
 void NiColorA_SaveBinary(NiColorA* color, NiStream* stream);
@@ -250,7 +232,6 @@ protected:
 
 struct Saved { unsigned int value; };
 
-class NiObject;
 class NiPSysModifier;
 
 extern const void* const BSPSysSimpleColorModifier_vftable[];
@@ -321,14 +302,6 @@ public:
     const char* data;
 };
 
-// An RGBA colour.  src: modding community (NiColorA)
-struct NiColorA
-{
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 // The particle-system modifier base class (src: RTTI); its constructor is NiPSysModifier_ctor_BSFixedString.
 class BSPSysModifier_NiPSysModifier_ctor_BSFixedString
@@ -747,12 +720,6 @@ public:
     T& GetAt(unsigned int i) const { return m_pBase[i]; }
 };
 
-template <class T> class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class NiNode : public NiAVObject
 {

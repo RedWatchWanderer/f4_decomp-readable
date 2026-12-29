@@ -608,10 +608,6 @@ __m128 hkMath_cos_hkQuaternionf(float angle)
 
 // @f4 0x14169a0a0
 namespace ns_hkQuaternionf_setAxisAngle_float {
-struct hkVector4f
-{
-    __m128 quad;
-};
 
 struct hkSimdFloat32
 {
@@ -678,24 +674,7 @@ void hkQuaternionf::setFromEulerAngles(float roll, float pitch, float yaw)
 
 // @f4 0x14169aa80
 namespace ns_hkQuaternionf_set {
-struct hkVector4f {
-    float x;
-    float y;
-    float z;
-    float w;
-};
 
-// src: Havok 2014.1.0 SDK
-struct hkRotationf {
-    hkVector4f column0;
-    hkVector4f column1;
-    hkVector4f column2;
-
-    float operator()(int row, int col) const
-    {
-        return (&column0.x)[col * 4 + row];
-    }
-};
 
 __declspec(align(16)) struct hkQuaternionf {
     float x;
@@ -759,11 +738,6 @@ typedef hkUint32 hkBool32;
 // (1, 1, 1, 1).
 extern const __m128 g_vectorfConstants_3_m128_f32_0;
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
 class hkQuaternionf
 {

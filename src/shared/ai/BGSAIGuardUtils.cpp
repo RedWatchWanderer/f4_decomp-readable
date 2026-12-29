@@ -15,6 +15,17 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
+#include "BSHandleRefObject.h"
+#include "BSTEventSink.h"
+#include "NiPoint3A.h"
+#include "OBJ_REFR.h"
+#include "TESObjectREFR.h"
+#include "TESForm.h"
+#include "Actor.h"
+#include "shared/IAIWorldLocation.h"
+#include "shared/HandleManager.h"
+#include "BSPointerHandle.h"
+#include "shared/SmartPtr.h"
 
 // @f4 0x1406a2100
 namespace ns_BGSAIGuardUtils_lambda_3917b636_operator_call {
@@ -159,14 +170,7 @@ public:
 
 class TBO_InstanceData;
 
-class BSHandleRefObject : public NiRefObject {};
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
@@ -288,18 +292,9 @@ int GuardUtils_CheckSuspicionsVsFormList_operator_call(NodeMatcher* self, void* 
 
 // @f4 0x1406a2310
 namespace ns_GuardUtils_FindActorToWarn_ctor {
-struct __declspec(align(16)) NiPoint3A : NiPoint3
-{
-};
 
 class TESBoundObject;
 
-struct OBJ_REFR
-{
-    NiPoint3A Angle;
-    NiPoint3A Location;
-    TESBoundObject* pObjectReference;
-};
 
 class TESObjectREFR
 {
@@ -423,13 +418,8 @@ namespace ns_GuardUtils_FindActorToWarn_CheckSuspicions {
 // src: PC_PDB_2019 0x1406a2610
 // GuardUtils::FindActorToWarn::CheckSuspicions(Actor* apSuspect)
 
-class TESObjectREFR;
-class TESForm;
-class Actor;
 class TESQuest;
 class PackageTarget;
-class IAIWorldLocation;
-class HandleManager;
 
 enum PACK_TARG_TYPE {
     PACK_TARG_TYPE_NONE = 0,
@@ -445,11 +435,6 @@ enum PACK_TARG_TYPE {
 
 template <int N, int M> class BSUntypedPointerHandle {};
 
-template <class T, class U>
-class BSPointerHandle {
-public:
-    unsigned int m_bits;
-};
 
 class AITargetContext {
 public:
@@ -483,7 +468,6 @@ public:
     }
 };
 
-struct SmartPtr { void* m_pObject; };
 
 bool ResolveHandle(unsigned int const* pHandle, SmartPtr& aOut) throw();
 

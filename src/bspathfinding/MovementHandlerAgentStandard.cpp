@@ -13,28 +13,17 @@
 #include "shared/CreatorObject.h"
 #include "shared/FactoryBase.h"
 #include "shared/MovementAgent.h"
+#include "shared/IMovementHandlerAgent.h"
+#include "shared/IMovementTweenerAgent.h"
+#include "shared/IMovementControllerRegisterInterface.h"
+#include "BSPathingLocation.h"
 
 // @f4 0x1425512a0
 namespace ns_MovementHandlerAgentStandard_ctor {
 // src: PC_PDB_2019 0x1425512a0
 
-// The same point aligned to sixteen bytes, which is how StateData holds them.
-struct __declspec(align(16)) NiPoint3A
-{
-    float x, y, z;
-};
 
-class IMovementHandlerAgent
-{
-public:
-    virtual void Unused0();
-};
 
-class IMovementTweenerAgent
-{
-public:
-    virtual void Unused0();
-};
 
 class MovementAgent
 {
@@ -47,7 +36,6 @@ public:
     uint64_t m_uiPad10;   // 0x10
 };
 
-class IMovementControllerRegisterInterface;
 
 class MovementHandlerAgentStandard : public MovementAgent,
                                      public IMovementHandlerAgent,
@@ -522,7 +510,6 @@ public:
     virtual unsigned int GetVersion() const;
 };
 
-class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
 
 namespace MovementLargeDelta {
 struct IdleSelectionData {
@@ -687,7 +674,6 @@ struct MovementHandlerUpdateDataSmallDelta // src: PDB 1.10.155
     float fAngleAcceleration;
 };
 
-class BSPathingLocation;
 
 // src: PDB 1.10.155 (IMovementState: the interface's first pure virtuals in slot order; the public non-virtual
 // accessors call the Do* virtuals)

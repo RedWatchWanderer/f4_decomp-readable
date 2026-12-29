@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <xmmintrin.h>
+#include "Actor.h"
 
 // @f4 0x1402001f0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -30,7 +31,6 @@ enum ForEachResult
 };
 }
 
-class Actor;
 
 // src: PDB 1.10.155 (base; the size, 0x110)
 class TESObjectREFR : public TESForm

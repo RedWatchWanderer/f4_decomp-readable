@@ -35,6 +35,16 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/FormFactoryBase.h"
 #include "shared/QUEST_DATA.h"
+#include "shared/HandleManager.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/ConsoleLog.h"
+#include "Actor.h"
+#include "shared/TESCondition.h"
+#include "BSTEventSink.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/BSAutoLockWriteLockPolicy.h"
+#include "shared/BSAutoLockReadLockPolicy.h"
 
 // @f4 0x1405d4b60
 namespace ns_TESQuest_Load {
@@ -42,9 +52,7 @@ class BGSLocAlias;
 class BGSQuestObjective;
 class BGSRefAlias;
 class BGSRefCollectionAlias;
-class BSFixedString;
 class MemoryManager;
-class TESCondition;
 class TESFile;
 class TESForm;
 class TESFullName;
@@ -194,14 +202,6 @@ public:
 };
 class BGSStoryManagerTreeForm : public TESForm {
   char treeState[8];
-};
-class TESCondition {
-public:
-  void *head;
-};
-class BSFixedString {
-public:
-  const char *data;
 };
 class TESQuestTarget {
 public:
@@ -840,8 +840,6 @@ struct Event {
 };
 }
 
-template <class Event>
-class BSTEventSink;
 
 struct BSSpinLockInit : BSSpinLock {
     BSSpinLockInit() { owningThread = 0; lockCount = 0; }
@@ -861,12 +859,6 @@ public:
     bool bNotifying;                                        // 50
 };
 
-struct QUEST_DATA {
-    float fQuestDelayTime;          // 00
-    unsigned short usFlags;         // 04
-    char cPriority;                 // 06
-    char cQuestType;                // 07
-};
 
 class TESQuest : public TESForm {
 public:
@@ -1076,7 +1068,6 @@ struct HandleList : BSTSmallArrayHeapAllocatorCore {
   }
 };
 
-class TESForm;
 class TESQuest;
 extern void TESForm_Revert(TESForm *self, BGSLoadFormBuffer *);
 
@@ -1172,11 +1163,7 @@ namespace ns_TESQuest_FillAliases {
 class TESQuest;
 class BGSLocation;
 class TESFile;
-class HandleManager;
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 extern __declspec(thread) unsigned int etMemContextS;
 
@@ -1482,12 +1469,6 @@ public:
 	virtual ~BSTHashMap();
 };
 
-class BSTObjectArenaScrapAllocBase
-{
-public:
-	BSTObjectArenaScrapAllocBase();
-	void* unknown000;
-};
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase
 {
@@ -1941,13 +1922,6 @@ bool TESQuest::FillAliases(const BGSStoryEvent* apTriggerEvent, PeriodicUpdateTi
 
 // @f4 0x1405daa60
 namespace ns_TESQuest_ClearAliases {
-template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
-    T* current;
-    explicit BSTArrayIterator(T* p) : current(p) {}
-    T& operator*() const { return *current; }
-    BSTArrayIterator& operator++() { ++current; return *this; }
-    bool operator!=(const BSTArrayIterator& other) const { return current != other.current; }
-};
 
 template<class T> class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
@@ -2143,7 +2117,6 @@ void TESQuest::ClearAliases() {
 namespace ns_TESQuest_ClearPartialAliasFill {
 class BGSLocation;
 class BGSStoryEvent;
-class TESObjectREFR;
 
 
 // Holds a lock for writing for its scope.  src: PC_PDB_2019 (BSAutoWriteLock)
@@ -2321,21 +2294,6 @@ public:
     }
 };
 
-template <class T>
-class BSTArrayIterator : public BSTIteratorBase
-{
-public:
-    explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    T& operator*() const { return *pEntry; }
-    BSTArrayIterator& operator++()
-    {
-        ++pEntry;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pEntry != arOther.pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -2473,51 +2431,8 @@ void ObjectRegistry::TESQuest_ClearRefAlias(RegisteredObject* object) {
 namespace ns_TESQuest_ClearRefCollectionAlias {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-// src: PDB 1.10.155 (class, bases TESForm and BSHandleRefObject, the size 0x110)
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-public:
-    uint8_t unknown030[0xe0];
-};
 
-// src: PDB 1.10.155 (class template NiPointer: the constructors, the destructor, the assignment, the conversion, the dereference and getPtr)
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-    ~NiPointer() { Release(m_pObject); }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-    T* getPtr() const { return m_pObject; }
 
-protected:
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
-
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -2532,12 +2447,6 @@ public:
     BSPointerHandleSmartPointer(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& arHandle) { Manager::GetSmartPointer(arHandle, *this); }
 };
 
-template <class T>
-struct BSAutoLockWriteLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForWrite(); }
-    static void Unlock(T& arLock) { arLock.UnlockWrite(); }
-};
 
 // The handle manager's entry table: 16-byte entries holding the entry bits and the referenced object.
 struct HandleEntry {
@@ -2612,36 +2521,7 @@ public:
     } ExtendedBuffer;
 };
 
-// src: PDB 1.10.155 (an empty base class with a user-declared destructor)
-template <class T>
-class BSTArrayIteratorBase
-{
-public:
-    ~BSTArrayIteratorBase() {}
-};
 
-// src: PDB 1.10.155 (class template BSTArrayIterator: operator!=, operator==, operator* and operator++)
-template <class T>
-class BSTArrayIterator : private BSTArrayIteratorBase<T>
-{
-    template <class TElement, class TAllocator>
-    friend class BSTArray;
-
-public:
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    bool operator==(const BSTArrayIterator& arOther) const { return pCurrent == arOther.pCurrent; }
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-protected:
-    BSTArrayIterator(T* apItem) : pCurrent(apItem) {}
-
-    T* pCurrent;
-};
 
 // src: PDB 1.10.155 (class template BSTArray over the shared allocator and base: begin, end, operator[] and Clear)
 template <class T, class TAllocator>
@@ -2911,48 +2791,9 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-};
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            T* pOld = m_pObject;
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* m_pObject;
-};
 
 template <int A, int B>
 class BSUntypedPointerHandle
@@ -2968,7 +2809,6 @@ public:
     H kHandle;
 };
 
-class HandleManager;
 
 template <class T, class M>
 class BSPointerHandleManagerInterface
@@ -3398,18 +3238,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
-struct BSTScatterTableDefaultKVStorage {
-    template <class E>
-    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
-    template <class E>
-    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
-    template <class E, class K, class V>
-    static void Construct(E& entry, const K& key, const V& value)
-    {
-        entry.first = key;
-        entry.second = value;
-    }
-};
 
 template <class K, class V, class Storage>
 struct BSTScatterTableEntry {
@@ -3873,14 +3701,12 @@ namespace ns_TESQuest_FindLocForAlias {
 // src: PC_PDB_2019 0x1405dc1e0 (function name)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases and layouts of the stand-in types)
 
-class HandleManager;
 class TESFile;
 class TESObjectREFR;
 class TESQuest;
 class BGSLocation;
 class BGSKeyword;
 class TESBoundObject;
-class BSFixedString;
 
 namespace BSContainer
 {
@@ -3911,45 +3737,6 @@ public:
     MEM_CONTEXT iOldMemContext;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer& operator=(const NiPointer& arPtr)
-    {
-        if (m_pObject != arPtr.m_pObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(arPtr.m_pObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-protected:
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-public:
-    T* m_pObject;
-};
 
 template <int iIndexBits, int iAgeBits>
 class BSUntypedPointerHandle
@@ -3958,11 +3745,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle
-{
-public:
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -3987,12 +3769,6 @@ extern const ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;   // the invalid
 extern const ObjectRefHandle hPlayer_2;   // the player's handle
 
 
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
 template <class T, class TAllocator = BSTArrayHeapAllocator>
 class BSTArray : public TAllocator, public BSTArrayBase
@@ -4630,8 +4406,6 @@ namespace ns_TESQuest_OutputAliases {
 // src: PC_PDB_2019 0x1405dca50 (function name)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases and layouts of the stand-in types)
 
-class HandleManager;
-class TESObjectREFR;
 class BGSLocation;
 class TESQuest;
 
@@ -4669,36 +4443,7 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& aCRC, unsigned int aValue, unsigned int aSeed);
 }
 
-// src: PDB 1.10.155 (the class template, member, the default constructor, the destructor, the conversion and the
-// dereference)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
 
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-// src: PDB 1.10.155 (base over the shared NiRefObject, IncRefCount, DecRefCount)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 // src: PDB 1.10.155 (the class template, its member)
 template <int iIndexBits, int iAgeBits>
@@ -4723,22 +4468,6 @@ __declspec(noalias) bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWo
 
 extern const ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;   // the invalid handle
 
-// src: PDB 1.10.155 (class template, member, the constructors, the destructor and the comparison)
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-    bool operator!=(const BSTArrayIterator& aIt) const { return pCurrent != aIt.pCurrent; }
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-    T* pCurrent;
-};
 
 // src: PDB 1.10.155 (class over the kit's allocator and base: begin, end, operator[])
 template <class T, class TAllocator>
@@ -4788,13 +4517,6 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * 
 };
 
 
-// src: PDB 1.10.155 (Lock and Unlock): the read-lock policy of the shared BSAutoLock
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
 
 // src: PDB 1.10.155 (class, virtual slots, AliasName, QName, QType)
 class BGSBaseAlias
@@ -4832,10 +4554,6 @@ inline BGSRefAlias* AsRefAlias(BGSBaseAlias* apAlias)
     return pResult;
 }
 
-// src: PDB 1.10.155 (class, bases)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 // src: PDB 1.10.155 (the scatter table: members, GetAt)
 template <class Key, class Value>
@@ -5014,7 +4732,6 @@ public:
     H handle;
 };
 
-class TESObjectREFR;
 
 class TESQuest
 {
@@ -5067,35 +4784,7 @@ enum ForEachResult
 class TESQuest;
 class BGSScene;
 
-// src: PDB 1.10.155 (member, the constructors, the destructor and the comparison with their parameters); the copy
-// constructor member-wise and the destructor empty
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-	BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
 
-	bool operator!=(const BSTArrayConstIterator& aCIt) const { return pCurrent != aCIt.pCurrent; }
-
-protected:
-	const T* pCurrent;
-};
-
-// src: PDB 1.10.155 (base, the constructors, the destructor, dereference and increment with their parameters); the copy
-// constructor member-wise and the destructor empty
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-public:
-	BSTArrayIterator(T* apCurrent) : BSTArrayConstIterator<T>(apCurrent) {}
-
-	T& operator*() const { return const_cast<T&>(*this->pCurrent); }
-	BSTArrayIterator& operator++()
-	{
-		++this->pCurrent;
-		return *this;
-	}
-};
 
 template <class T, class BlockAllocator>
 class BSTArray;
@@ -5972,7 +5661,6 @@ class BGSScene;
 class DialogueItem;
 class TESTopicInfo;
 class TESQuest;
-class HandleManager;
 
 namespace BSContainer
 {
@@ -5995,28 +5683,7 @@ public:
     unsigned int iBits;
 };
 
-template <class T0, class T1>
-class BSPointerHandle : public T1
-{
-public:
-};
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(nullptr) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -6267,10 +5934,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -6283,9 +5946,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -6507,7 +6167,6 @@ struct ReferenceCollection {
     BSFixedString name;
 };
 
-struct ConsoleLog;
 void ConsoleLog_PrintLine(ConsoleLog* log, const char* format, ...);
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
@@ -6539,7 +6198,6 @@ uint32_t PrintCollectionFunctor::TESQuest_lambda_7f5663dd_operator_call(const Ob
 
 // @f4 0x1405e3f70
 namespace ns_TESQuest_lambda_aef0cb91_operator_call {
-class HandleManager;
 class ExtraDataList;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -6558,23 +6216,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: RTTI (BGSLocation: a TESForm; its members are not needed here)
 class BGSLocation : public TESForm
@@ -6773,7 +6414,6 @@ BSContainer::ForEachResult lambda_aef0cb9124e0518d5e0daec59236e7f7::operator()(u
 
 // @f4 0x1405e7150
 namespace ns_ProcessLists_ForAllActors_CheckRefAgainstConditionsFunc {
-class HandleManager;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -6796,34 +6436,8 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
 
-    long m_uiRefCount;          // 08
-};
-
-// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20; its own members are not used here)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
-
-// src: RTTI (Actor: its TESObjectREFR base is at 0; its own members are not used here)
-class Actor : public TESObjectREFR
-{
-};
 
 // src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T>
@@ -6910,23 +6524,6 @@ namespace
     };
 }
 
-// src: PC_PDB_2019 (BSTArrayIterator<T>: the element pointer)
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-
-    T* pCurrent;
-};
 
 
 // src: PC_PDB_2019 (BSTArray<T,Allocator>: the allocator at 0, BSTArrayBase with the count at 10)
@@ -7041,39 +6638,7 @@ enum ForEachResult
 };
 }
 
-// src: PDB 1.10.155 (member, the constructors, the destructor and the comparison with their parameters); the copy
-// constructor member-wise and the destructor empty
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-    BSTArrayConstIterator(const BSTArrayConstIterator& aIt) : pCurrent(aIt.pCurrent) {}
-    ~BSTArrayConstIterator() {}
 
-    bool operator!=(const BSTArrayConstIterator& aCIt) const { return pCurrent != aCIt.pCurrent; }
-
-protected:
-    const T* pCurrent;
-};
-
-// src: PDB 1.10.155 (base, the constructors, the destructor, dereference and increment with their parameters); the copy
-// constructor member-wise and the destructor empty
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-public:
-    BSTArrayIterator(T* apCurrent) : BSTArrayConstIterator<T>(apCurrent) {}
-    BSTArrayIterator(const BSTArrayIterator& aIt) : BSTArrayConstIterator<T>(aIt) {}
-    ~BSTArrayIterator() {}
-
-    T& operator*() const { return const_cast<T&>(*this->pCurrent); }
-    BSTArrayIterator& operator++()
-    {
-        ++this->pCurrent;
-        return *this;
-    }
-};
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: QEmpty, begin, end and the member template
 // ForEach with its parameter); the inline members with their bodies as the template defines them; an empty array
@@ -7092,14 +6657,6 @@ public:
     BSContainer::ForEachResult ForEach(const ItemFunctor& functor);
 };
 
-// src: PDB 1.10.155 (member); a private stand-in until include/ has it
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t unknown008[0x18];
-};
 
 // src: PDB 1.10.155 (base); a private stand-in until include/ has it
 class TESTopicInfo : public TESForm
@@ -7212,27 +6769,6 @@ enum ForEachResult
 };
 }
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the comparison, dereference and increment with their
-// parameters); the copy constructor member-wise and the destructor empty
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-    BSTArrayConstIterator(const BSTArrayConstIterator& aIt) : pCurrent(aIt.pCurrent) {}
-    ~BSTArrayConstIterator() {}
-
-    bool operator!=(const BSTArrayConstIterator& aCIt) const { return pCurrent != aCIt.pCurrent; }
-    const T& operator*() const { return *pCurrent; }
-    BSTArrayConstIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-protected:
-    const T* pCurrent;
-};
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: QEmpty, the const begin and end and the const
 // member template ForEach with its parameter); the inline members with their bodies as the template defines them; an empty array
@@ -7257,14 +6793,6 @@ public:
     BSContainer::ForEachResult ForEach(const ItemFunctor& functor) const;
 };
 
-// src: PDB 1.10.155 (member); a private stand-in until include/ has it
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t unknown008[0x18];
-};
 
 // src: PDB 1.10.155 (base); a private stand-in until include/ has it
 class TESTopicInfo : public TESForm
@@ -7356,7 +6884,6 @@ BSContainer::ForEachResult BSTArray<TESTopic*, BSTArrayHeapAllocator>::ForEach<T
 
 // @f4 0x1405e8590
 namespace ns_BSTArray_ForEach_Actor_CheckRefAgainstConditionsFunc {
-class HandleManager;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -7379,47 +6906,9 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
 
-    long m_uiRefCount;          // 08
-};
 
-// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20; its own members are not used here)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
-
-// src: RTTI (Actor: its TESObjectREFR base is at 0; its own members are not used here)
-class Actor : public TESObjectREFR
-{
-};
-
-// src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>)
 template <class T, class Manager>
@@ -7493,23 +6982,6 @@ namespace
     };
 }
 
-// src: PC_PDB_2019 (BSTArrayIterator<T>: the element pointer)
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-
-    T* pCurrent;
-};
 
 // src: PC_PDB_2019 (BSTArray<T,Allocator>: the allocator at 0, BSTArrayBase with the count at 10)
 template <class T, class Allocator>
@@ -7560,7 +7032,6 @@ BSTArray<BSPointerHandle<Actor>, BSTArrayHeapAllocator>::ForEach<CheckRefAgainst
 
 // @f4 0x1405e8d10
 namespace ns_TESQuest_ForEachAliasedRef_lambda_70f841fb {
-class HandleManager;
 class BGSKeyword;
 class BGSBaseAlias;
 class BGSQuestInstanceText;
@@ -7586,23 +7057,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members)
@@ -7854,39 +7308,7 @@ enum ForEachResult
 };
 }
 
-// src: PDB 1.10.155 (member, the constructors, the destructor and the comparison with their parameters); the copy
-// constructor member-wise and the destructor empty
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-    BSTArrayConstIterator(const BSTArrayConstIterator& aIt) : pCurrent(aIt.pCurrent) {}
-    ~BSTArrayConstIterator() {}
 
-    bool operator!=(const BSTArrayConstIterator& aCIt) const { return pCurrent != aCIt.pCurrent; }
-
-protected:
-    const T* pCurrent;
-};
-
-// src: PDB 1.10.155 (base, the constructors, the destructor, dereference and increment with their parameters); the copy
-// constructor member-wise and the destructor empty
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-public:
-    BSTArrayIterator(T* apCurrent) : BSTArrayConstIterator<T>(apCurrent) {}
-    BSTArrayIterator(const BSTArrayIterator& aIt) : BSTArrayConstIterator<T>(aIt) {}
-    ~BSTArrayIterator() {}
-
-    T& operator*() const { return const_cast<T&>(*this->pCurrent); }
-    BSTArrayIterator& operator++()
-    {
-        ++this->pCurrent;
-        return *this;
-    }
-};
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: QEmpty, begin, end and the member template
 // ForEach with its parameter); the inline members with their bodies as the template defines them; an empty array
@@ -7916,16 +7338,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (member); a private stand-in until include/ has it
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t unknown008[0x8];
-    unsigned int iFormFlags;  // 10
-    uint8_t unknown014[0xC];
-};
 
 // src: PDB 1.10.155 (base); a private stand-in until include/ has it
 class TESTopicInfo : public TESForm
@@ -8171,39 +7583,7 @@ enum ForEachResult
 };
 }
 
-// src: PDB 1.10.155 (member, the constructors, the destructor and the comparison with their parameters); the copy
-// constructor member-wise and the destructor empty
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-    BSTArrayConstIterator(const BSTArrayConstIterator& aIt) : pCurrent(aIt.pCurrent) {}
-    ~BSTArrayConstIterator() {}
 
-    bool operator!=(const BSTArrayConstIterator& aCIt) const { return pCurrent != aCIt.pCurrent; }
-
-protected:
-    const T* pCurrent;
-};
-
-// src: PDB 1.10.155 (base, the constructors, the destructor, dereference and increment with their parameters); the copy
-// constructor member-wise and the destructor empty
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-public:
-    BSTArrayIterator(T* apCurrent) : BSTArrayConstIterator<T>(apCurrent) {}
-    BSTArrayIterator(const BSTArrayIterator& aIt) : BSTArrayConstIterator<T>(aIt) {}
-    ~BSTArrayIterator() {}
-
-    T& operator*() const { return const_cast<T&>(*this->pCurrent); }
-    BSTArrayIterator& operator++()
-    {
-        ++this->pCurrent;
-        return *this;
-    }
-};
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: QEmpty, begin, end and the member template
 // ForEach with its parameter); the inline members with their bodies as the template defines them; an empty array
@@ -8233,16 +7613,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (member); a private stand-in until include/ has it
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t unknown008[0x8];
-    unsigned int iFormFlags;  // 10
-    uint8_t unknown014[0xC];
-};
 
 // src: PDB 1.10.155 (base); a private stand-in until include/ has it
 class TESTopicInfo : public TESForm
@@ -8533,39 +7903,7 @@ enum ForEachResult
 };
 }
 
-// src: PDB 1.10.155 (member, the constructors, the destructor and the comparison with their parameters); the copy
-// constructor member-wise and the destructor empty
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-    BSTArrayConstIterator(const BSTArrayConstIterator& aIt) : pCurrent(aIt.pCurrent) {}
-    ~BSTArrayConstIterator() {}
 
-    bool operator!=(const BSTArrayConstIterator& aCIt) const { return pCurrent != aCIt.pCurrent; }
-
-protected:
-    const T* pCurrent;
-};
-
-// src: PDB 1.10.155 (base, the constructors, the destructor, dereference and increment with their parameters); the copy
-// constructor member-wise and the destructor empty
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-public:
-    BSTArrayIterator(T* apCurrent) : BSTArrayConstIterator<T>(apCurrent) {}
-    BSTArrayIterator(const BSTArrayIterator& aIt) : BSTArrayConstIterator<T>(aIt) {}
-    ~BSTArrayIterator() {}
-
-    T& operator*() const { return const_cast<T&>(*this->pCurrent); }
-    BSTArrayIterator& operator++()
-    {
-        ++this->pCurrent;
-        return *this;
-    }
-};
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: QEmpty, begin, end and the member template
 // ForEach with its parameter); the inline members with their bodies as the template defines them; an empty array
@@ -8595,16 +7933,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (member); a private stand-in until include/ has it
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t unknown008[0x8];
-    unsigned int iFormFlags;  // 10
-    uint8_t unknown014[0xC];
-};
 
 // src: PDB 1.10.155 (base); a private stand-in until include/ has it
 class BGSScene : public TESForm
@@ -8679,39 +8007,7 @@ enum ForEachResult
 };
 }
 
-// src: PDB 1.10.155 (member, the constructors, the destructor and the comparison with their parameters); the copy
-// constructor member-wise and the destructor empty
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-    BSTArrayConstIterator(const BSTArrayConstIterator& aIt) : pCurrent(aIt.pCurrent) {}
-    ~BSTArrayConstIterator() {}
 
-    bool operator!=(const BSTArrayConstIterator& aCIt) const { return pCurrent != aCIt.pCurrent; }
-
-protected:
-    const T* pCurrent;
-};
-
-// src: PDB 1.10.155 (base, the constructors, the destructor, dereference and increment with their parameters); the copy
-// constructor member-wise and the destructor empty
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-public:
-    BSTArrayIterator(T* apCurrent) : BSTArrayConstIterator<T>(apCurrent) {}
-    BSTArrayIterator(const BSTArrayIterator& aIt) : BSTArrayConstIterator<T>(aIt) {}
-    ~BSTArrayIterator() {}
-
-    T& operator*() const { return const_cast<T&>(*this->pCurrent); }
-    BSTArrayIterator& operator++()
-    {
-        ++this->pCurrent;
-        return *this;
-    }
-};
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: QEmpty, begin, end and the member template
 // ForEach with its parameter); the inline members with their bodies as the template defines them; an empty array
@@ -8741,16 +8037,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (member); a private stand-in until include/ has it
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t unknown008[0x8];
-    unsigned int iFormFlags;  // 10
-    uint8_t unknown014[0xC];
-};
 
 // src: PDB 1.10.155 (base); a private stand-in until include/ has it
 class BGSScene : public TESForm
@@ -8855,41 +8141,6 @@ class BGSKeyword;
 template <class T>
 class BSScrapArray;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-
-    NiPointer() : m_pObject(0) {}
-
-    ~NiPointer()
-    {
-        if (m_pObject)
-        {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(const NiPointer& arOther)
-    {
-        if (m_pObject != arOther.m_pObject)
-        {
-            T* pOld = m_pObject;
-            T* pNew = arOther.m_pObject;
-            if (pNew)
-            {
-                pNew->IncRefCount();
-            }
-            m_pObject = pNew;
-            if (pOld)
-            {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-};
 
 class TESQuest
 {
@@ -8987,22 +8238,7 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    long m_uiRefCount;
-};
-
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 template <class T>
 class NiPointer {
@@ -9020,18 +8256,8 @@ public:
     T* m_pObject;
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    void* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
-};
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-};
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -9501,9 +8727,7 @@ void QueuedPromoteQuestTask::Run()
 namespace ns_BSTArray_SetSize_BSTSmallArray {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class TESObjectREFR;
 template<unsigned int, unsigned int> class BSUntypedPointerHandle;
-template<class, class> class BSPointerHandle;
 class BSTSmallArrayHeapAllocatorCore {
 public:
     uint32_t allocSize : 31;

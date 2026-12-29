@@ -3,10 +3,11 @@
 #include "BSPointerHandle.h"
 #include "ACTOR_VALUE_MODIFIER.h"
 #include <intrin.h>
+#include "shared/TESObjectWEAP.h"
+#include "shared/HandleManager.h"
 
 class TESRace;
 class BGSBodyPart;
-class TESObjectWEAP;
 class ActorValueInfo;
 class BGSBodyPartData;
 
@@ -149,10 +150,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >
-{
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];

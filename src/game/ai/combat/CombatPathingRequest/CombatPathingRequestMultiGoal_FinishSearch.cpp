@@ -4,18 +4,19 @@
 #include "NiPoint3.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSTSmartPointer_BSPathingCell_BSTSmartPointerIntrusiveRefCount.h"
+#include "shared/IDebugText.h"
+#include "shared/BSPathingStreamRead.h"
+#include "shared/CombatPathBuilder.h"
+#include "shared/BSPathingSolution.h"
+#include "shared/ArrayEqualFunctor.h"
 
 // src: PC_PDB_2019 0x1411eeac0 (function name, parameter and the matchingEdge local)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumerator names, bases and layouts of the stand-in types)
 
 class BSNavmeshInfo;
 class BSNavmesh;
-class IDebugText;
-class BSPathingStreamRead;
 class BSPathingStreamWrite;
 class CombatNavmeshSearch;
-class CombatPathBuilder;
-class BSPathingSolution;
 class BSPathingCell;
 template <class T, class TAllocator>
 class BSTArray;
@@ -161,17 +162,6 @@ public:
     CombatFlagsT<char> Flags;           // 27
 };
 
-// src: PDB 1.10.155 (struct template, the call operator and its parameters)
-template <class T, class TSearchValue>
-struct ArrayEqualFunctor
-{
-    ArrayEqualFunctor() {}
-
-    bool operator()(const T& arT, const TSearchValue& arValue) const
-    {
-        return arT == arValue;
-    }
-};
 
 // src: PC_PDB_2019 0x14085adb0, 0x14078ba70 (Reverse)
 template <class T, class TAllocator>

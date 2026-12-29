@@ -1,13 +1,16 @@
 // Functions of game/ai/combat/CombatBehaviorRangedBow in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "TESObjectREFR.h"
+#include "Actor.h"
+#include "BSFixedString.h"
+#include "TESForm.h"
+#include "BSHandleRefObject.h"
+#include "shared/CombatBehaviorContext.h"
 
 // @f4 0x141188850
 namespace ns_CombatBehaviorContextBow_BowDrawn {
-class TESObjectREFR;
-class Actor;
 class HandleManager;
-class BSFixedString;
 
 template <int Bits, int GenBits>
 class BSUntypedPointerHandle { public: uint32_t handle; };
@@ -15,24 +18,8 @@ class BSUntypedPointerHandle { public: uint32_t handle; };
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle { public: Handle handle; };
 
-class TESForm { public: virtual ~TESForm(); uint64_t unk08, unk10, unk18; };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    volatile long uiRefCount;
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject {};
-class Actor : public TESObjectREFR {};
 
 template <class T>
 class NiPointer
@@ -167,7 +154,6 @@ public:
     void SetReleaseTime(float f) { fReleaseTime = f; }
 };
 
-template <class T> class CombatBehaviorContext {};
 
 class CombatBehaviorContextBow : public CombatBehaviorContext<CombatBehaviorContextBow>
 {

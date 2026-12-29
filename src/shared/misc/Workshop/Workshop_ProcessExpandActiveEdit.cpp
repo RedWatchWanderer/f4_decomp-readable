@@ -14,6 +14,11 @@
 #include <intrin.h>
 #include <math.h>
 #include <windows.h>
+#include "hknpCollisionTypes.h"
+#include "shared/hknpThreadSafetyCheck.h"
+#include "shared/HandleManager.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTArrayIterator.h"
 
 extern uint8_t Workshop_ExpandActiveEditRequested;
 extern uint8_t Workshop_MultiSelect;
@@ -111,8 +116,6 @@ struct hknpAabbQuery {
     hkAabb bounds;
 };
 
-// src: PC_PDB_2019 hknpCollisionResult::m_hitBodyInfo
-struct hknpBodyId { uint32_t value; };
 
 struct QueryResult {
     uint8_t unk00[0x40];
@@ -142,11 +145,6 @@ static_assert(offsetof(hknpUniqueBodyIdHitCollector, inlineHits) == 0x30, "colle
 static_assert(offsetof(hknpUniqueBodyIdHitCollector, spLatentWorld) == 0x3f0, "collector world member");
 static_assert(sizeof(hknpUniqueBodyIdHitCollector) == 0x400, "collector object extent");
 
-class hknpThreadSafetyCheck {
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 // src: PC_PDB_2019 hknpModifierManager, hknpWorld, bhkWorld
 struct WorkshopModifiers {
@@ -206,7 +204,6 @@ public:
 };
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 template <class T, class TManager>
 class BSPointerHandleManagerInterface
 {
@@ -299,29 +296,7 @@ struct ExpansionRefSet : ScrapArena {
     }
 };
 
-// src: PC_PDB_2019, the BSTArray iterator shape used by the min-distance sibling.
-class BSTArrayIteratorBase {
-public:
-    ~BSTArrayIteratorBase() {}
-};
 
-template<class T>
-class BSTArrayIterator : public BSTArrayIteratorBase {
-public:
-    explicit BSTArrayIterator(T* current) : current(current) {}
-
-    bool operator!=(const BSTArrayIterator& other) const { return current != other.current; }
-    T& operator*() const { return *current; }
-
-    BSTArrayIterator& operator++()
-    {
-        ++current;
-        return *this;
-    }
-
-private:
-    T* current;
-};
 
 struct ExpansionRefs : RefArray {
     BSTArrayIterator<TESObjectREFR*> begin()

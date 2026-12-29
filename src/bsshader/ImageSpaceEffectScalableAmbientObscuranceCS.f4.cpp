@@ -1,11 +1,11 @@
 // Functions of bsshader/ImageSpaceEffectScalableAmbientObscuranceCS in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "Setting.h"
+#include "shared/ImageSpaceEffectParam.h"
 
 // @f4 0x14286c600
 namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_Render {
 class BSTriShape;
-class ImageSpaceEffectParam;
 class ImageSpaceTexture;
 class ImageSpaceManager;
 

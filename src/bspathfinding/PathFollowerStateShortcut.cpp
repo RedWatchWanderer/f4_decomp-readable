@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include <atomic>
 #include <float.h>
+#include "shared/Point3.h"
 
 // @f4 0x1425693a0
 namespace ns_PathFollowerStateShortcut_ctor {
@@ -91,9 +92,6 @@ extern "C" void PathFollowerStateShortcut_LoadGame(Target* self, void* reader)
 
 // @f4 0x1425698e0
 namespace ns_PathFollowerStateShortcut_UpdateCanShortcut {
-struct Point3 {
-  float x, y, z;
-};
 struct __declspec(align(16)) AlignedPoint {
   float x, y, z;
   __m128 load() const { return _mm_load_ps(&x); }

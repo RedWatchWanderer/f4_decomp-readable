@@ -11,8 +11,9 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 #include <intrin.h>
+#include "NiAVObject.h"
+#include "shared/hknpQueryFilterData.h"
 
-class NiAVObject;
 class BGSKeyword;
 class TBO_InstanceData;
 class TESObjectCELL;
@@ -205,12 +206,6 @@ public:
     bool m_enabled;
 };
 
-struct hknpQueryFilterData
-{
-    hkUint16 m_materialId;
-    hkUint32 m_collisionFilterInfo;
-    hkUint64 m_userData;
-};
 
 struct hknpBodyPair
 {

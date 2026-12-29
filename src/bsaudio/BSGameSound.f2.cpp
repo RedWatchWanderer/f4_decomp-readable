@@ -1,6 +1,7 @@
 // Functions of bsaudio/BSGameSound in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <math.h>
+#include "shared/BSAudioManager.h"
 
 // @f4 0x141aeecc0
 namespace ns_BSGameSound_CalcEffectiveDistance {
@@ -19,7 +20,6 @@ public:
     float x, y, z;
 };
 
-class BSAudioManager;
 
 BSAudioManager* BSAudioManager_QInstance();                          // BSAudioManager::QPlatformInstance
 const NiPoint3* BSAudioManager_GetListenerPosition(BSAudioManager* apManager);   // BSAudioManager::GetListenerFront (listener position)

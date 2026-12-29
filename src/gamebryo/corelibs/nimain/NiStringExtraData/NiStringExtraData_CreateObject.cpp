@@ -1,7 +1,7 @@
 #include "f4_common.h"
+#include "NiObject.h"
 
 class MemoryManager;
-class NiObject;
 class NiStringExtraData;
 class MemoryManager {
     friend class ::NiStringExtraData;

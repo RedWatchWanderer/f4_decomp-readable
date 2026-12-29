@@ -9,6 +9,9 @@
 #include "TESObjectREFR.h"
 #include "BSFixedString.h"
 #include <xmmintrin.h>
+#include "NiPointer.h"
+#include "NiAVObject.h"
+#include "BSSimpleList.h"
 
 // @f4 0x14083a850
 namespace ns_DialogueCameraState_HandleEvent_ButtonEvent {
@@ -400,19 +403,11 @@ public:
     const NiPoint3& GetLocationOnActor() const;
 };
 
-template <class T> class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 extern const NiPoint3 NiPoint3_ZERO;
-class NiAVObject;
 class NiNode;
 class BGSCameraPath;
 class ImageSpaceModifierInstanceForm;
-template <class T> class BSSimpleList;
 
 
 class TESCameraState {

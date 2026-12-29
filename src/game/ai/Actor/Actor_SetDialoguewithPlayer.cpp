@@ -1,6 +1,8 @@
 #include "Actor.h"
 #include "AIProcess.h"
 #include <intrin.h>
+#include "TESForm.h"
+#include "TESObjectREFR.h"
 
 class NiAVObject;
 class TESBoundObject : public TESForm {};
@@ -78,8 +80,6 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
   return spSmartPointerOut.m_pObject != 0;
 }
 
-class AIProcess;
-class Actor;
 class BGSDialogueBranch;
 class BGSKeyword;
 class BGSScene;
@@ -87,9 +87,7 @@ class BGSStoryTeller;
 class CombatController;
 class MenuTopicManager;
 class MovementControllerNPC;
-class TESForm;
 class TESFurniture;
-class TESObjectREFR;
 class TESTopic;
 class TESTopicInfo;
 extern void AIProcess_ClearQueueofGreetings(AIProcess *self);

@@ -33,6 +33,24 @@
 #include "shared/PointerPair.h"
 #include "shared/ReadWriteLock.h"
 #include "shared/RefCounted.h"
+#include "shared/BSTArrayIterator.h"
+#include "shared/Sink.h"
+#include "AIProcess.h"
+#include "shared/NoOpPreviousValueFunctor.h"
+#include "shared/RefObject.h"
+#include "BSTEventSink.h"
+#include "BSHandleRefObject.h"
+#include "IMovementInterface.h"
+#include "IMovementState.h"
+#include "ActorState.h"
+#include "shared/BGSEquipIndex.h"
+#include "NiPoint3A.h"
+#include "shared/BSPathingSolution.h"
+#include "shared/RefCountedObject.h"
+#include "BSTEventSource.h"
+#include "shared/EffectSetting.h"
+#include "shared/BGSObjectInstance.h"
+#include "shared/HandleRefObject.h"
 
 // @f4 0x140ebf760
 namespace ns_PlayerCharacter_ConstructAnimationGraph {
@@ -96,12 +114,6 @@ class BSTransformDeltaEvent;
 template <class Event> class BSTEventSource;
 enum BSEventNotifyControl : int;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const Event&, BSTEventSource<Event>*) = 0;
-};
 
 template <class Event>
 class BSTEventSource {
@@ -176,7 +188,6 @@ class TESForm : public BaseFormComponent {
     uint16_t inGameFormFlags;
     uint8_t formType;
 };
-class BSHandleRefObject : public NiRefObject {};
 struct BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent {
 struct Event;
@@ -190,11 +201,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventS
                       public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>,
                       public IAnimationGraphManagerHolder {
     unsigned char referenceData[0x110 - 0x50];
-};
-struct IMovementInterface { virtual ~IMovementInterface(); };
-struct IMovementState : IMovementInterface {};
-class ActorState : public IMovementState {
-    uint32_t stateFlags[2];
 };
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState, public BSTEventSink<BSMovementDataChangedEvent>,
               public BSTEventSink<BSTransformDeltaEvent> {
@@ -253,10 +259,6 @@ void PlayerCharacter::PostCreateAnimationGraphManager(ManagerPtr& manager)
 
 // @f4 0x140ebffa0
 namespace ns_PlayerCharacter_PopulateGraphNodesToTarget {
-struct RefCounted {
-    void* unk00;
-    long refCount;
-};
 
 struct Owner {
     uint8_t unk00[0xb30];
@@ -1339,10 +1341,6 @@ public:
       delete p;
   }
 };
-class BGSEquipIndex {
-public:
-  unsigned uiIndex;
-};
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 class HUDModeType;
 namespace InterfaceStrings {
@@ -1766,7 +1764,6 @@ bool PlayerCharacter_IsInCombatStance(const IMovementPlayerControlsFilter* contr
 namespace ns_PlayerCharacter_DampenRotationInput {
 // src: PC_PDB_2019 0x140ec1af0
 
-class Actor;
 
 struct ActorVTable
 {
@@ -1776,11 +1773,6 @@ struct ActorVTable
     bool (__fastcall *const fnSecond)(const Actor* self);
 };
 
-class Actor
-{
-public:
-    bool UseScreenSpaceMovement() const;
-};
 
 class PlayerCharacter
 {
@@ -1962,10 +1954,6 @@ void PlayerCharacter_IsInThirdPerson_Inner::PlayerCharacter_IsInThirdPerson()
 
 // @f4 0x140ec1d50
 namespace ns_PlayerCharacter_FilterDampenedOutput {
-// src: PC_PDB_2019 0x140ec1d50
-class __declspec(align(16)) NiPoint3A : public NiPoint3
-{
-};
 
 // src: PC_PDB_2019 0x140ec1d50
 struct MovementData
@@ -2102,20 +2090,8 @@ namespace ns_PlayerCharacter_ValidateNewPath {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern float fMaxDistanceToPathToFurnitureS_uValue_str;
 
-struct BSPathingSolution;
 struct TESObjectREFR;
 
-struct BSHandleRefObject {
-    virtual void VFunc00();
-    virtual void DeleteThis();
-    volatile long refCount;
-
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 struct TESObjectREFR {
     uint8_t baseData[0x20];
@@ -5525,8 +5501,6 @@ namespace ns_PerkUtilities_GatherHighlightObjects {
 // src: public symbol PC_PDB_2019 0x140ec76a0
 // PerkUtilities::GatherHighlightObjects(arHighlightObjectArena)
 
-struct Actor;
-struct TESObjectREFR;
 struct BSTObjectArenaScrapAlloc;
 
 template <class T, class Alloc, uint32_t N>
@@ -5968,7 +5942,6 @@ BSContainer::ForEachResult PlayerCharacter_lambda_2dc2248e_helper_func_cdecl(con
 
 // @f4 0x140ec7d10
 namespace ns_PerkUtilities_CanShowTrajectory {
-class BSFixedString;
 
 namespace InterfaceStrings
 {
@@ -6232,7 +6205,6 @@ void SpellExpiredFeedback_Process()
 namespace ns_PlayerCharacter_lambda_ea09930a_operator_call {
 // src: PC_PDB_2019 0x140ec8770
 
-class MemoryManager;
 class PlayerCharacter;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -6260,14 +6232,6 @@ public:
     bool IsSpellTarget(MagicItem* apItem);
 };
 
-class MemoryManager
-{
-public:
-    void Deallocate(void* apData, bool abFree);
-
-protected:
-    static void UpdateInitState(char* apState, unsigned int* apValue);
-};
 
 struct StringBufferReleaser : public MemoryManager
 {
@@ -6722,12 +6686,6 @@ uint32_t PlayerCharacter_lambda_1a84d0e7_operator_call(uint64_t arg1, uint64_t a
 
 // @f4 0x140ec9310
 namespace ns_PlayerCharacter_lambda_e15454ee_operator_call {
-struct HandleRefObject
-{
-    virtual void Unknown00();
-    virtual void DeleteThis();
-    volatile long refCount;
-};
 
 struct Reference
 {
@@ -6868,14 +6826,6 @@ int PlayerCharacter_lambda_1027b657_operator_call(Object* apArg1, Object2* apArg
 
 // @f4 0x140ec9500
 namespace ns_PlayerCharacter_lambda_3f8bb3c3_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -7147,11 +7097,6 @@ public:
     }
 };
 
-// A reference-counted object: the count follows the vtable.
-struct RefCountedObject {
-    void* vtable;
-    volatile long refCount;
-};
 
 // Holds a reference on a reference-counted object.
 struct RefPointer {
@@ -7188,11 +7133,6 @@ public:
     }
 };
 
-// A reference-counted object: the count follows the vtable.
-struct RefCountedObject {
-    void* vtable;
-    volatile long refCount;
-};
 
 // Holds a reference on a reference-counted object.
 struct RefPointer {
@@ -7229,11 +7169,6 @@ public:
     }
 };
 
-// A reference-counted object: the count follows the vtable.
-struct RefCountedObject {
-    void* vtable;
-    volatile long refCount;
-};
 
 // Holds a reference on a reference-counted object.
 struct RefPointer {
@@ -7270,11 +7205,6 @@ public:
     }
 };
 
-// A reference-counted object: the count follows the vtable.
-struct RefCountedObject {
-    void* vtable;
-    volatile long refCount;
-};
 
 // Holds a reference on a reference-counted object.
 struct RefPointer {
@@ -7311,11 +7241,6 @@ public:
     }
 };
 
-// A reference-counted object: the count follows the vtable.
-struct RefCountedObject {
-    void* vtable;
-    volatile long refCount;
-};
 
 // Holds a reference on a reference-counted object.
 struct RefPointer {
@@ -7352,11 +7277,6 @@ public:
     }
 };
 
-// A reference-counted object: the count follows the vtable.
-struct RefCountedObject {
-    void* vtable;
-    volatile long refCount;
-};
 
 // Holds a reference on a reference-counted object.
 struct RefPointer {
@@ -7393,11 +7313,6 @@ public:
     }
 };
 
-// A reference-counted object: the count follows the vtable.
-struct RefCountedObject {
-    void* vtable;
-    volatile long refCount;
-};
 
 // Holds a reference on a reference-counted object.
 struct RefPointer {
@@ -7434,11 +7349,6 @@ public:
     }
 };
 
-// A reference-counted object: the count follows the vtable.
-struct RefCountedObject {
-    void* vtable;
-    volatile long refCount;
-};
 
 // Holds a reference on a reference-counted object.
 struct RefPointer {
@@ -7475,11 +7385,6 @@ public:
     }
 };
 
-// A reference-counted object: the count follows the vtable.
-struct RefCountedObject {
-    void* vtable;
-    volatile long refCount;
-};
 
 // Holds a reference on a reference-counted object.
 struct RefPointer {
@@ -7512,17 +7417,6 @@ class EventSinkArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 };
 
-// src: PC_PDB_2019 (BSTEventSource<Event>)
-template <class Event>
-class BSTEventSource
-{
-public:
-    EventSinkArray Sinks;                 // 00
-    EventSinkArray PendingRegisters;      // 18
-    EventSinkArray PendingUnregisters;    // 30
-    BSSpinLock SinksLock;                 // 48
-    bool bNotifying;                      // 50
-};
 
 class BSActiveGraphIfInactiveEvent;
 
@@ -7568,12 +7462,6 @@ public:
 
 class BSTransformDeltaEvent {};
 
-template <class T>
-class BSTEventSource {
-public:
-    void* vftable;
-    unsigned char rest[0x50];
-};
 
 class BShkbAnimationGraph {};
 
@@ -10266,8 +10154,7 @@ unsigned int FindFirstGreaterEqualSorted_TESObjectREFR_BSScrapArrayAllocator_lam
 // @f4 0x140ecdba0
 namespace ns_BSTArray_ForEach_lambda_247a5d98 {
 namespace BSContainer {enum ForEachResult {Stop,Continue};}
-class BGSKeyword;class TBO_InstanceData;class EffectSetting;class Actor;
-class IKeywordFormBase {public:virtual ~IKeywordFormBase();virtual bool HasKeyword(const BGSKeyword*,const TBO_InstanceData*)const=0;};
+class BGSKeyword;class TBO_InstanceData;class IKeywordFormBase {public:virtual ~IKeywordFormBase();virtual bool HasKeyword(const BGSKeyword*,const TBO_InstanceData*)const=0;};
 class MagicItem {public:const IKeywordFormBase& Keywords()const{return *reinterpret_cast<const IKeywordFormBase*>(reinterpret_cast<const char*>(this)+128);}};
 class ActiveEffect {public:
  MagicItem* Spell()const{return *reinterpret_cast<MagicItem*const*>(reinterpret_cast<const char*>(this)+72);}
@@ -10571,13 +10458,6 @@ public:
 
 class BGSEquipSlot;
 
-// Object and instance data of one equipped item.
-class BGSObjectInstance
-{
-public:
-    void* pObject;
-    void* pInstanceData;
-};
 
 // One entry of the equipped item list (40 bytes).
 struct EquippedItem
@@ -11099,23 +10979,6 @@ namespace BSContainer {
     };
 }
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
-
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-
-private:
-    T* pCurrent;
-};
 
 // src: PC_PDB_2019 (class and member names)
 template <class T, class Allocator>
@@ -11165,7 +11028,6 @@ public:
     uint32_t uiHandle;
 };
 
-class TESObjectREFR;
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
@@ -11589,7 +11451,6 @@ uint32_t TargetOwner::CombatManager_ForEachCombatGroupTargetingActor_lambda_22a6
 // @f4 0x140ecf480
 namespace ns_TESContainer_ForEachContainerObject_lambda_1027b657 {
 struct Rec24 { uint32_t count; uint32_t flagsB; void* value; };
-struct Sink { void* slot; void* target; };
 struct Dest { void* first; Sink* sink; };
 struct Pair { Dest* dest; Dest* extra; };
 struct RecArray { void* vtbl; Rec24** data; uint32_t size; };
@@ -11702,7 +11563,6 @@ uint32_t TESContainer_ForEachContainerObject_lambda_1a84d0e7(LocalTESContainer* 
 // @f4 0x140ecf600
 namespace ns_TESContainer_ForEachContainerObject_lambda_b3337e21 {
 class TESBoundObject;
-class TESObjectREFR;
 
 template <int iFreeListBits, int iRefCountBits>
 class BSUntypedPointerHandle
@@ -11851,7 +11711,6 @@ namespace ns_AIProcess_ForEachEquippedItem_lambda_65b6c220 {
 // advances the muzzle flash of every equipped weapon. Defined under its placeholder name: the lambda's type cannot be
 // named in source.
 
-class TESObjectREFR;
 
 // src: PC_PDB_2019
 namespace BSContainer
@@ -11932,7 +11791,6 @@ struct MuzzleFlashUpdateFunctor
     const MuzzleFlashUpdateOuter& rOuter;
 };
 
-class AIProcess;
 
 // AIProcess::GetEquippedItemArray (the lock overload and the array overload; bound under the same name, so called by address).
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(const AIProcess* apProcess);
@@ -12003,7 +11861,6 @@ namespace ns_AIProcess_ForEachEquippedItem_lambda_bb364c99 {
 // advances the muzzle flash of every equipped weapon. Defined under its placeholder name: the lambda's type cannot be
 // named in source.
 
-class TESObjectREFR;
 
 // src: PC_PDB_2019
 namespace BSContainer
@@ -12076,7 +11933,6 @@ struct MuzzleFlashUpdateFunctor
     const MuzzleFlashUpdateOuter& rOuter;
 };
 
-class AIProcess;
 
 // AIProcess::GetEquippedItemArray (the lock overload and the array overload; bound under the same name, so called by address).
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(const AIProcess* apProcess);
@@ -12388,9 +12244,6 @@ struct VatsTargetCopyFunctor {
 	VatsTargetScatterMap* pTarget;  // 00
 };
 
-// src: PDB 1.10.155 (BSTScatterTableKernel<...>::NoOpPreviousValueFunctor)
-struct NoOpPreviousValueFunctor {
-};
 
 void BSCRC32_GenerateCRC_2(unsigned int* pResult, unsigned int uiData, unsigned int uiSeed);  // BSCRC32::GenerateCRC
 bool BSTScatterTableKernel_SetAt_PlayerCharacter_2(VatsTargetScatterTable* table, VatsTargetEntry* pEntries, unsigned int uiHash,
@@ -12507,19 +12360,6 @@ struct ArrayElementDeleter {
 };
 }
 
-// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
-// layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // When a say-once topic was last said.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (12 bytes)
 struct SayOnceTimeStampStruct {
@@ -12803,13 +12643,6 @@ bool AnimationSystemUtils_GetEventSourcePointerFromGraph_BSAnimationGraphEvent_B
 
 // @f4 0x140ed13a0
 namespace ns_AnimationSystemUtils_GetEventSourcePointerFromGraph_BSMovementDataChangedEvent_BSTSmartPointer {
-// The scrap-heap block of a BSTArray.  src: RTTI (class key)
-class BSScrapArrayAllocator {
-public:
-    void* heap;
-    void* data;
-    uint32_t capacity;
-};
 
 // A BSTArray of 8-byte items on the scrap heap.
 struct ScrapPointerArray {
@@ -12867,13 +12700,6 @@ bool AnimationSystemUtils_GetEventSourcePointerFromGraph_BSMovementDataChangedEv
 // @f4 0x140ed1510
 namespace ns_AnimationSystemUtils_GetEventSourcePointerFromGraph_BSTransformDeltaEvent_BSTSmartPointer {
 
-// The scrap-heap block of a BSTArray.  src: RTTI (class key)
-class BSScrapArrayAllocator {
-public:
-    void* heap;
-    void* data;
-    uint32_t capacity;
-};
 
 // A BSTArray of 8-byte items on the scrap heap.
 struct ScrapPointerArray {
@@ -12930,13 +12756,6 @@ bool AnimationSystemUtils_GetEventSourcePointerFromGraph_BSTransformDeltaEvent_B
 
 // @f4 0x140ed15f0
 namespace ns_AnimationSystemUtils_GetEventSourcePointerFromGraph_BSTransformDeltaEvent_TESObjectREFR {
-class RefObject
-{
-public:
-    virtual void Destroy(uint32_t flags) throw();
-    char pad08[0x08];
-    int32_t pad10;
-};
 
 struct Target
 {

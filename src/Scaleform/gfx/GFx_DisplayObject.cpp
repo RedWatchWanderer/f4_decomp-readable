@@ -8,6 +8,9 @@
 #include <wctype.h>
 #include <string.h>
 #include <new>
+#include "shared/ASStringNode.h"
+#include "shared/RefCounted.h"
+#include "shared/AllocInfo.h"
 
 // @f4 0x1421e3860
 namespace ns_Scaleform_Ptr_Scaleform_Render_TreeNode_operator_assign_TreeContainer {
@@ -1368,13 +1371,6 @@ void Scaleform_GFx_DisplayObjectBase_ClearViewMatrix3D(void)
 
 // @f4 0x1421e5320
 namespace ns_Scaleform_GFx_DisplayObject_CreateNewInstanceName {
-// Scaleform string node, reference counted at 0x18. // src: PDB 1.10.155
-struct ASStringNode {
-    void* pData;        // 0x00
-    void* pManager;     // 0x08
-    void* pLink;        // 0x10
-    int RefCount;       // 0x18
-};
 
 void __fastcall Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* pNode);  // ASStringNode::ReleaseNode // src: PDB 1.10.155
 
@@ -6746,7 +6742,6 @@ void Scaleform_GFx_DisplayObject_ResetClipDepth(Child* child)
 
 // @f4 0x1421e7de0
 namespace ns_Scaleform_GFx_CharacterHandle_ResetName {
-struct RefCounted;
 
 struct RefObject
 {
@@ -7552,10 +7547,6 @@ void Scaleform_GFx_DisplayObjectBase_SetDirtyFlag() {
 namespace ns_Scaleform_GFx_DisplayObjectBase_SetFOV {
 // src: PC_PDB_2019 0x1421e84b0
 
-struct AllocInfo
-{
-    unsigned int StatId;
-};
 
 struct MemoryHeap
 {

@@ -4,6 +4,7 @@
 #include "NiTransform.h"
 #include <math.h>
 #include <xmmintrin.h>
+#include "shared/RecordTable.h"
 
 // @f4 0x141d7e3e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -181,10 +182,6 @@ struct Record {
     uint8_t remainder[0x68];
 };
 
-// Opaque table owner; only the table pointer and the cursor are read here.
-struct RecordTable {
-    uint8_t opaque[0x100];
-};
 
 struct RecordOwner {
     uint8_t padding[0x20];

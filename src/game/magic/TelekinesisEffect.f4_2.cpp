@@ -20,6 +20,9 @@
 #include "BSTArray_inst.h"
 #include <intrin.h>
 #include <new>
+#include "shared/BSTArrayIterator.h"
+#include "shared/HandleManager.h"
+#include "shared/BSPointerHandleManagerInterface.h"
 
 // @f4 0x140c89ba0
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -590,15 +593,6 @@ public:
 
 extern NiPointer<PlayerCharacter> pPlayer;
 
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* apCur) : pCur(apCur) {}
-    T& operator*() const { return *pCur; }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCur != arOther.pCur; }
-    T* pCur;
-};
 
 // Q14: begin set as zero-then-assign, end as a conditional with the empty case first (block order)
 template <class T>
@@ -613,7 +607,6 @@ BSTArrayIterator<T> end(BSTArray<T, BSTArrayHeapAllocator>& arArray)
     return BSTArrayIterator<T>(!arArray.size ? 0 : static_cast<T*>(arArray.data) + arArray.size);
 }
 
-class HandleManager;
 
 template <class HandleType> class BSPointerHandleManager;
 template <> class BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >
@@ -631,8 +624,6 @@ public:
 };
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-template <class T, class Manager>
-class BSPointerHandleManagerInterface;
 
 // Q14: the handle manager's lookups, defined in this unit as in the game's header
 template <>

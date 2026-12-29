@@ -23,6 +23,8 @@
 #include <intrin.h>
 #include <math.h>
 #include <type_traits>
+#include "shared/BGSSaveGameBuffer.h"
+#include "BSPathingLocation.h"
 
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
@@ -330,7 +332,6 @@ public:
     float fDetectionRange;                              // +0x1dc
 };
 
-class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 
 // src: PC_PDB_2019 CombatObject  (game/ai/combat/combatobject.h)
@@ -353,7 +354,6 @@ public:
 };
 
 class CombatPathingRequest;
-class BSPathingLocation;
 
 // src: PC_PDB_2019 CombatPath  (game/ai/combat/combatpath.h)
 class CombatPath : public CombatObject

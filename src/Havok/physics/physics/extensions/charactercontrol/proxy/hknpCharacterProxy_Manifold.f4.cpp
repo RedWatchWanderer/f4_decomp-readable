@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141a8a490
 namespace ns_hknpCharacterProxy_refreshManifold {
@@ -10,8 +11,6 @@ namespace ns_hknpCharacterProxy_refreshManifold {
 
 extern "C" const hkVector4f g_vectorfConstants_2_m128_f32_0;  // the constant vector passed as the cast path
 
-class hknpShape;
-struct hknpBody;
 class hknpMaterialLibrary;
 
 // src: PDB 1.10.155
@@ -185,12 +184,6 @@ public:
 	hkInplaceArray<hknpCollisionResult, 10, hkContainerHeapAllocator> m_hits;
 };
 
-// src: PDB 1.10.155: a body record of the world's body manager.
-struct hknpBody
-{
-	hkTransformf m_transform;               // 0x00
-	hkUint8 unknown040[0x50];               // 0x40
-};
 
 // src: PDB 1.10.155
 struct hknpBodyManager
@@ -360,19 +353,6 @@ void hknpCharacterProxy::refreshManifold(hknpAllHitsCollector& startCollector)
 namespace ns_hknpCharacterProxyInternals_compareContacts {
 #define g_vectorfConstants g_vectorfConstants_2
 
-struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdDiscriminant> {};
-struct hknpMotionId : hkHandle<unsigned, 0x7fffffff, struct hknpMotionIdDiscriminant> {};
-struct hknpBody {
-    hkTransformf m_transform;
-    unsigned m_flags, m_collisionFilterInfo;
-    const void* m_shape;
-    hkUint16 m_aabb[8];
-    hknpBodyId m_id, m_nextAttachedBodyId;
-    hknpMotionId m_motionId;
-    unsigned m_broadPhaseId;
-    unsigned char m_collisionProperties[24];
-    hkUlong m_userData;
-};
 struct hknpMotion {
     hkVector4f m_centerOfMassAndMassFactor;
     hkQuaternionf m_orientation;

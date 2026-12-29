@@ -37,6 +37,17 @@
 #include "shared/ScatterGrowSlot.h"
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableCounts.h"
+#include "shared/ScatterTableEntry.h"
+#include "shared/ScatterEntry.h"
+#include "shared/TableEntry.h"
+#include "NiPointer.h"
+#include "BSTArray_inst.h"
+#include "BSTEventSink.h"
+#include "shared/NoOpFunctor.h"
+#include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/HandleManager.h"
+#include "shared/RefCounted.h"
 
 // @f4 0x1403df4a0
 namespace ns_TESObjectCELL_Reference_lambda_3917b636_operator_call {
@@ -351,14 +362,12 @@ template <class A, class B> struct BSTTuple {
   bool operator==(const BSTTuple &r) const throw() { return first == r.first && second == r.second; }
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 template <class T> struct BSTScatterTableDefaultHashPolicy {};
 template <class K, class V, class S> struct BSTScatterTableEntry {
   K key;
   V value;
   BSTScatterTableEntry *next;
 };
-template <class E> struct BSTScatterTableHeapAllocator {};
 template <class K, class V, class S, class H, class A, int N> struct BSTScatterTableTraits {
   typedef K key_type;
   typedef V mapped_type;
@@ -643,14 +652,12 @@ template <class A, class B> struct BSTTuple {
   bool operator==(const BSTTuple &r) const throw() { return first == r.first && second == r.second; }
 };
 
-struct BSTScatterTableDefaultKVStorage {};
 template <class T> struct BSTScatterTableDefaultHashPolicy {};
 template <class K, class V, class S> struct BSTScatterTableEntry {
   K key;
   V value;
   BSTScatterTableEntry *next;
 };
-template <class E> struct BSTScatterTableHeapAllocator {};
 template <class K, class V, class S, class H, class A, int N> struct BSTScatterTableTraits {
   typedef K key_type;
   typedef V mapped_type;
@@ -1447,7 +1454,6 @@ struct PrefHolder {
     operator TESObjectREFR*() const { return p; }
     TESObjectREFR* operator->() const { return p; }
 };
-class HandleManager;
 
 template <unsigned int IndexBits, unsigned int GenerationBits>
 class BSUntypedPointerHandle {
@@ -1492,9 +1498,6 @@ public:
     bool AddDecalRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef) throw();
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
 struct LoadedCellData {
     char pad0[0x138];
@@ -1563,7 +1566,6 @@ public:
     uint32_t m_handle;
 };
 
-class TESObjectREFR;
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle
@@ -2005,7 +2007,6 @@ static __forceinline unsigned KeyHash(BSMultiBoundNode *const &key) throw() {
   BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<size_t>(key), 0);
   return hash;
 }
-struct BSTScatterTableDefaultKVStorage {};
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
 template <class E> struct BSTScatterTableHeapAllocator {};
 template <class K, class V, class S> struct BSTScatterTableEntry {
@@ -3282,28 +3283,6 @@ void QueuedCellAttachManager::QueueAttachImpl(
 
 // @f4 0x1403e4940
 namespace ns_QueuedCellAttachManager_UnqueueAttachImpl {
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(const NiPointer& arPointer) { return *this = arPointer.m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (class NiNode)
 class NiNode : public NiRefObject
@@ -3463,10 +3442,6 @@ void QueuedCellAttachManager::UnqueueAttachImpl(TESObjectREFR& aChildRef, NiPoin
 
 // @f4 0x1403e4af0
 namespace ns_QueuedCellAttachManager_FindAttachList {
-struct RefCounted {
-    void* vtable;
-    long refCount;
-};
 
 extern "C" bool QueuedCellAttachManager_FindAttachList(void** self, void** other)
 {
@@ -4298,13 +4273,7 @@ class QueuedNodeAttaches;
 }
 
 class NiNode;
-template <class T>
-class NiPointer {
-    T* ptr;
-};
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 template <class T, class Predicate, class Allocator, class Value>
 unsigned Find(const BSTArray<T, Allocator>&, const Value&, unsigned, Predicate&);
@@ -4460,11 +4429,6 @@ public:
 class BSAnimationGraphChannel;
 struct BSAnimationGraphEvent;
 
-template <class T>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
 
 
 struct BSAnimationGraphVariableCache {
@@ -5011,7 +4975,6 @@ struct HandleEntry {
     HandleEntry* next;
 };
 
-struct NoOpFunctor {};
 
 class HandleKernel {
 public:
@@ -5168,7 +5131,6 @@ struct HandleEntry {
     unsigned int value;
     HandleEntry* next;
 };
-struct NoOpFunctor {};
 
 class HandleKernel {
 public:
@@ -5384,11 +5346,6 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_TESObjectCELL_Reference_3(Scatter
 
 // @f4 0x1403e67c0
 namespace ns_BSTScatterTableKernel_SetAt_TESObjectCELL_Reference_4 {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    volatile long refCount;
-};
 
 struct NiPtr {
     NiRefObj* ptr;
@@ -6393,7 +6350,6 @@ void* QueuedCellAttachManager_scalar_deleting_dtor(Object* apArg1, int apArg2)
 
 // @f4 0x1403e7da0
 namespace ns_QueuedNodeAttaches_scalar_deleting_dtor {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -6664,7 +6620,6 @@ extern unsigned MemoryManager_Instance_uiinitFence;
 extern "C" void MemoryManager_UpdateInitState(void* cbuffer, unsigned* fence);
 extern "C" void* MemoryManager_Allocate(void* cbuffer, size_t size, unsigned alignment, bool aligned);
 
-struct TESObjectREFR;
 
 template <unsigned N, unsigned M>
 struct BSUntypedPointerHandle
@@ -7350,7 +7305,6 @@ void BSTScatterTableHeapAllocator_Deallocate_BSTTuple_BSPointerHandle(void*, voi
 
 // @f4 0x1403e89d0
 namespace ns_BSTArray_DestructItems_QueuedNodeAttaches {
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
@@ -8258,7 +8212,6 @@ void BSTScatterTableBase_Rehash_BSTTuple_BSPointerHandle(unsigned char* table)
 
 // @f4 0x1403e9950
 namespace ns_BSTScatterTableBase_Rehash_BSPointerHandle_NiNode {
-struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
@@ -8287,12 +8240,6 @@ inline void Free(void* memory)
 
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
-struct TableEntry
-{
-    uint32_t key;
-    void* value;
-    TableEntry* next;
-};
 
 struct IdScatterTable
 {
@@ -8430,12 +8377,6 @@ struct MemoryManager {
     }
 };
 
-// BSTScatterTable<uint32_t, 8-byte value> (24-byte entry)  // src: modding community
-struct ScatterTableEntry {
-    uint32_t           key;
-    uint64_t           value;
-    ScatterTableEntry* next;
-};
 
 struct BSTScatterTable;
 extern "C" void BSTScatterTableKernel_SetAt_TESObjectCELL_Reference_8(
@@ -8852,12 +8793,6 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_BSPointerHandle_
 
 // @f4 0x1403ea3b0
 namespace ns_BSTScatterTableKernel_SetAt_TESObjectCELL_Reference_6 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -8909,12 +8844,6 @@ bool BSTScatterTableKernel_SetAt_TESObjectCELL_Reference_6(ScatterTable* table, 
 
 // @f4 0x1403ea500
 namespace ns_BSTScatterTableKernel_SetAt_TESObjectCELL_Reference_7 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -8966,12 +8895,6 @@ bool BSTScatterTableKernel_SetAt_TESObjectCELL_Reference_7(ScatterTable* table, 
 
 // @f4 0x1403ea650
 namespace ns_BSTScatterTableKernel_SetAt_TESObjectCELL_Reference_8 {
-struct ScatterEntry
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
 
 struct ScatterTable
 {
@@ -9025,12 +8948,6 @@ bool BSTScatterTableKernel_SetAt_TESObjectCELL_Reference_8(ScatterTable* table, 
 namespace ns_BSTScatterTableBase_SetAtImpl_TESObjectCELL_Reference_5 {
 struct TableKey;
 
-struct TableEntry
-{
-    TableKey* key;
-    uint32_t value;
-    TableEntry* next;
-};
 
 struct PointerTable
 {
@@ -9066,7 +8983,6 @@ namespace ns_BSTScatterTableBase_SetAtImpl_TESObjectREFR_BSTSetKeyValuePolicy_BS
 // Scatter hash table mapping a reference pointer to a reference pointer, as used by
 // the cell's reference table.  // src: PDB 1.10.155
 
-struct ScatterTableEntry;
 
 bool BSCRC32_GenerateCRC_uint64(uint32_t* crc, uint64_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_TESObjectREFR_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(void* table, ScatterTableEntry* entries, uint32_t hash,

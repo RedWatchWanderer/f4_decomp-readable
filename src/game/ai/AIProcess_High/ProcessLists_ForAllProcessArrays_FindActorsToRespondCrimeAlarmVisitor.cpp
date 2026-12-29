@@ -2,6 +2,8 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include <intrin.h>
+#include "shared/HandleManager.h"
+#include "BSHandleRefObject.h"
 
 class Actor;
 class TESObjectCELL;
@@ -11,7 +13,6 @@ class TESPackage;
 class AIProcess;
 class CombatGroup;
 class DoorTeleportData;
-class HandleManager;
 class Calendar;
 
 extern int iCrimeAlarmRecDistance_uValue_str;   // the radius around the criminal, in units
@@ -26,21 +27,6 @@ struct GlobalState
 };
 extern GlobalState* pPlayer_2;
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer

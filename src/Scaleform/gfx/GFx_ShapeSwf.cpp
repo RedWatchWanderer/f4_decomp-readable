@@ -6,6 +6,11 @@
 #include <string.h>
 #include "shared/Member28_Object.h"
 #include "shared/ObjectSlot.h"
+#include "shared/SharedObject.h"
+#include "shared/MemoryHeap.h"
+#include "shared/HandleOwner.h"
+#include "shared/VirtualObject.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x142318690
 namespace ns_Scaleform_HashSet_Add_FixedSizeHash {
@@ -723,26 +728,7 @@ void Scaleform_ArrayData_dtor_StrokeStyleType_259(void)
 
 // @f4 0x1423197a0
 namespace ns_Scaleform_ArrayDataBase_dtor_FillStyleType_259 {
-struct SharedObject;
 
-// Heap interface; only Free (slot 12) is used here.
-class MemoryHeap
-{
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Free(void* memory);
-};
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
@@ -995,7 +981,6 @@ void Scaleform_GFx_ShapeSwfReader_dtor(Object* apThis)
 
 // @f4 0x142319a90
 namespace ns_Scaleform_Ptr_Scaleform_Render_ShapeMeshProvider_operator_assign_GFx_ShapeSwf {
-struct HandleOwner;
 
 struct HandleInner {
     virtual void unk00();
@@ -1181,21 +1166,6 @@ struct ShapeBaseCharacterDef {
     ShapeTarget* target; // +0x20
 };
 
-struct MemoryHeap {
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
-    virtual void Unk40();
-    virtual void Unk48();
-    virtual void Unk50();
-    virtual void Unk58();
-    virtual void Free(void* memory); // +0x60
-};
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
@@ -1242,11 +1212,6 @@ uint64_t Scaleform_AllocatorBaseGH_259_Alloc(uint64_t arg1, uint64_t arg2, uint6
 
 // @f4 0x142319f80
 namespace ns_Scaleform_GFx_ShapeBaseCharacterDef_BindResourcesInStyles {
-struct VirtualObject
-{
-    virtual void unknown000();
-    virtual void unknown008();
-};
 
 struct Holder
 {
@@ -1327,12 +1292,6 @@ public:
 
 extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
 
-struct TableEntry
-{
-    unsigned long long key;
-    void* value;
-    void* next;
-};
 
 struct TableData
 {

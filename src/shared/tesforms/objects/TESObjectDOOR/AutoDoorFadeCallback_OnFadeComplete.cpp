@@ -2,8 +2,8 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "shared/HandleManager.h"
 
-class HandleManager;
 class TESObjectREFR;
 class Actor;
 

@@ -12,6 +12,7 @@
 #include <windows.h>
 #include "shared/ManagedObject.h"
 #include "shared/SubgraphIdentifier.h"
+#include "shared/SubgraphHandle.h"
 
 // @f4 0x1416fcb70
 namespace ns_BSBehaviorGraphSwapUtils_InitSDM {
@@ -335,15 +336,7 @@ bool GetIDForContext(const hkbContext& arContext, SubgraphIdentifier& arIdentifi
 
 // @f4 0x1416fcde0
 namespace ns_BSBehaviorGraphSwapUtils_ConvertFromSubGraphIDToHandle {
-struct SubgraphIdentifier
-{
-    uint64_t ulIdentifier;
-};
 
-struct SubgraphHandle
-{
-    uint64_t ulHandle;
-};
 
 extern SubgraphHandle* SubgraphHandle_ctor_uint64(SubgraphHandle* result, uint64_t value);
 

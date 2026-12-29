@@ -8,6 +8,14 @@
 #include "shared/CreatorObject.h"
 #include "shared/FactoryBase.h"
 #include "shared/MovementAgent.h"
+#include "shared/IMovementPlannerAgent.h"
+#include "shared/IMovementPathManagerAgent.h"
+#include "shared/IMovementQueryPathFollowing.h"
+#include "shared/IMovementSetPathFollowing.h"
+#include "shared/BSPathingSolution.h"
+#include "BSReadWriteLock.h"
+#include "IMovementInterface.h"
+#include "BSFixedString.h"
 
 // @f4 0x1425426b0
 namespace ns_MovementAgentPathFollowerVirtual_ctor {
@@ -19,25 +27,9 @@ private:
     unsigned char state[0x10];
 };
 
-class __declspec(novtable) IMovementPlannerAgent {
-public:
-    virtual void Plan() = 0;
-};
 
-class __declspec(novtable) IMovementPathManagerAgent {
-public:
-    virtual void UpdatePath() = 0;
-};
 
-class __declspec(novtable) IMovementQueryPathFollowing {
-public:
-    virtual void QueryFollowing() = 0;
-};
 
-class __declspec(novtable) IMovementSetPathFollowing {
-public:
-    virtual void SetFollowing() = 0;
-};
 
 // BSSpinLock constructed out of line (BSReadWriteLock_ctor).
 struct BSSpinLock_BSReadWriteLock_ctor : BSSpinLock
@@ -380,20 +372,8 @@ public:
     virtual void UpdateLargeDelta(const MovementPlannerUpdateDataLargeDelta& arUpdateData) = 0;
 };
 
-class __declspec(novtable) IMovementPathManagerAgent {
-public:
-    virtual void UpdatePath() = 0;
-};
 
-class __declspec(novtable) IMovementQueryPathFollowing {
-public:
-    virtual void QueryFollowing() = 0;
-};
 
-class __declspec(novtable) IMovementSetPathFollowing {
-public:
-    virtual void SetFollowing() = 0;
-};
 
 class MovementAgentPathFollowerVirtual : public MovementAgent, public IMovementPlannerAgent,
     public IMovementPathManagerAgent, public IMovementQueryPathFollowing, public IMovementSetPathFollowing {
@@ -440,7 +420,6 @@ void MovementAgentPathFollowerVirtual::UpdateLargeDelta(const MovementPlannerUpd
 // @f4 0x142542ae0
 namespace ns_MovementAgentPathFollowerVirtual_SetNewPath {
 struct BSPathingRequest;
-struct BSPathingSolution;
 struct IMovementParameters;
 
 template <class T>
@@ -449,11 +428,6 @@ struct BSTSmartPointer
     T* pPtr;
 };
 
-struct BSReadWriteLock
-{
-    uint32_t writerThread;
-    uint32_t lock;
-};
 
 struct LockHolder { BSReadWriteLock* p; };
 
@@ -492,12 +466,6 @@ struct IPipelineStageInterface
     virtual ~IPipelineStageInterface();
 };
 
-struct IMovementPlannerAgent : IPipelineStageInterface
-{
-    virtual void GetPlannerAgentType();
-    virtual void UpdateSmallDelta();
-    virtual void UpdateLargeDelta();
-};
 
 struct IMovementPathManagerAgent : IPipelineStageInterface
 {
@@ -509,27 +477,8 @@ struct IMovementPathManagerAgent : IPipelineStageInterface
     virtual void UpdateRestrictions();
 };
 
-struct IMovementInterface
-{
-    virtual ~IMovementInterface();
-};
 
-struct IMovementQueryPathFollowing : IMovementInterface
-{
-    virtual void QLastGoalReached();
-    virtual void QLastPathInterrupted();
-    virtual void QCurrentPathParameter();
-    virtual void IsPathing();
-    virtual void IsMoving();
-    virtual void GetCurrentRequest();
-    virtual void GetCurrentPath();
-    virtual void GetCurrentGoalAndRadius();
-};
 
-struct IMovementSetPathFollowing : IMovementInterface
-{
-    virtual void StopMoving();
-};
 
 struct MovementAgentPathFollowerVirtual : MovementAgent, IMovementPlannerAgent, IMovementPathManagerAgent, IMovementQueryPathFollowing, IMovementSetPathFollowing
 {
@@ -648,14 +597,6 @@ void MovementAgentPathFollowerVirtual_AddRestrictionsForRepath(MovementAgentPath
 
 // @f4 0x142542c70
 namespace ns_MovementAgentPathFollowerVirtual_ClearPath {
-struct BSReadWriteLock
-{
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct BSAutoWriteLock
 {
@@ -768,11 +709,6 @@ void MovementAgentPathFollowerVirtual::ClearPath()
 namespace ns_MovementAgentPathFollowerVirtual_QLastGoalReached {
 class MovementAgentPathFollowerVirtual;
 
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
@@ -805,11 +741,6 @@ bool MovementAgentPathFollowerVirtual_QLastGoalReached(MovementAgentPathFollower
 namespace ns_MovementAgentPathFollowerVirtual_QLastPathInterrupted {
 class MovementAgentPathFollowerVirtual;
 
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
@@ -849,11 +780,6 @@ float MovementAgentPathFollowerVirtual_QCurrentPathParameter()
 namespace ns_MovementAgentPathFollowerVirtual_IsPathing {
 class MovementAgentPathFollowerVirtual;
 
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
@@ -1183,10 +1109,8 @@ AutoRegisterCreator* AutoRegisterCreator_ctor_MovementAgentPathFollowerVirtual(A
 
 // @f4 0x1425437e0
 namespace ns_AutoRegisterFactory_ctor_MovementAgentPathFollowerVirtual {
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class MovementAgent;
 class MovementAgentPathFollowerVirtual;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
@@ -1260,7 +1184,6 @@ CreatorObject* AutoRegisterMovementAgentCreator_MovementAgentPathFollowerVirtual
 
 // @f4 0x142543920
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementAgentPathFollowerVirtual {
-class MovementAgent;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>
@@ -1300,7 +1223,6 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementAgent;
 
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1333,7 +1255,6 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-class MovementAgent;
 
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
@@ -1360,7 +1281,6 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 
 // @f4 0x142543a10
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementAgentPathFollowerVirtual {
-class MovementAgent;
 
 // Interface for factory creators producing objects of type T0.
 template <class T0>

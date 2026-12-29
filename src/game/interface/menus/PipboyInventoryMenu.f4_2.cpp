@@ -4,6 +4,8 @@
 #include "BSFixedString.h"
 #include <new>
 #include <intrin.h>
+#include "shared/PipboyValue.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140b8e5e0
 namespace ns_PipboyInventoryMenu_DropCurrentItem {
@@ -70,16 +72,6 @@ struct Unknown_IDArray {
     BSTArrayBase base;
 };
 
-// A value of the Pipboy data model.  src: PC_PDB_2019 PipboyValue
-class PipboyValue {
-public:
-    virtual ~PipboyValue();
-
-    uint32_t uiId;
-    bool IsDirtyToGame;
-    bool IsDirtyToCompanion;
-    PipboyValue* pParentValue;
-};
 
 // src: PC_PDB_2019 PipboyPrimitiveValue<unsigned int>
 class Unknown_UIntValue : public PipboyValue {
@@ -474,7 +466,6 @@ public:
     TBO_InstanceData* instance;
     ~BGSObjectInstance() { TBO_InstanceData* data = instance; if (data && !_InterlockedDecrement(&data->refCount)) delete data; }
 };
-template<class T,class Alloc> class BSTArray : public Alloc, public BSTArrayBase {};
 void BSTArrayBase_ctor(BSTArrayBase*);
 void BSTArrayBase_dtor(BSTArrayBase*);
 class BSTSmallArrayHeapAllocatorCore {

@@ -8,6 +8,8 @@
 #include "hknpSolverInfo.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "hknpCollisionTypes.h"
+#include "shared/hkpSolverResults.h"
 
 // @f4 0x1417a0db0
 namespace ns_hknpConstraintAtomSolver_setupConstraints {
@@ -1038,7 +1040,6 @@ namespace ns_hknpAtomSolverFunctions_solve1dAngularMotor {
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #define HK_SIMDFLOAT32_MEMBER_COMPARISONS
 
-class hknpSimulationThreadContext;
 
 struct hkpSolverInfo
 {
@@ -1089,11 +1090,6 @@ struct hkpSolverElemTemp
 	hkFloat32 m_usedImpulseFactor;
 };
 
-struct hkpSolverResults
-{
-	hkFloat32 m_impulseApplied;
-	hkFloat32 m_internalSolverData;
-};
 
 struct hkp1dMotorSolverInfo
 {
@@ -1908,7 +1904,6 @@ namespace ns_hknpAtomSolverFunctions_solve1dLinearMotor {
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #define HK_SIMDFLOAT32_MEMBER_COMPARISONS
 
-class hknpSimulationThreadContext;
 
 struct hkpSolverInfo
 {
@@ -1959,11 +1954,6 @@ struct hkpSolverElemTemp
 	hkFloat32 m_usedImpulseFactor;
 };
 
-struct hkpSolverResults
-{
-	hkFloat32 m_impulseApplied;
-	hkFloat32 m_internalSolverData;
-};
 
 struct hkp1dMotorSolverInfo
 {
@@ -3095,17 +3085,7 @@ inline TYPE* hkAddByteOffset(TYPE* base, hkLong offset)
     return reinterpret_cast<TYPE*>(reinterpret_cast<hkUlong>(base) + offset);
 }
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-};
 
-class hkReferencedObject : public hkBaseObject
-{
-private:
-    hkUint32 m_memSizeAndRefCount;
-};
 
 class hkBlockStreamAllocator;
 struct hkCommand;

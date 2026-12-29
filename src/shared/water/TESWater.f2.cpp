@@ -3,6 +3,7 @@
 #include <math.h>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1407ddf30
 namespace ns_TESWaterSystem_UpdateWaterDisplacementGeometry {
@@ -178,13 +179,6 @@ public:
     float fHeight;                   // +0x20
 };
 
-template <class T> class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T> struct HeapPointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     T& operator[](uint32_t index) { return static_cast<T*>(data)[index]; }

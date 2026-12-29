@@ -35,6 +35,10 @@
 #include "shared/ScatterTableEntry.h"
 #include "shared/TraversalChildren.h"
 #include "shared/TraversalNode.h"
+#include "ENUM_FORM_ID.h"
+#include "MemoryManager.h"
+#include "shared/BGSLocalizedString.h"
+#include "BSExtraData.h"
 
 // @f4 0x1402f1550
 namespace ns_BGSMod_Object_lambda_3763db3e_ctor {
@@ -249,7 +253,6 @@ public:
 };
 }
 
-enum ENUM_FORM_ID { FORM_ID_NONE = 0 };
 
 struct TESForm
 {
@@ -324,11 +327,6 @@ void* BGSMod_Attachment_Mod_Data_GetSaveSize() { return (char*)BGSMod_Container_
 
 // @f4 0x1402f1850
 namespace ns_BGSMod_Attachment_Mod_ctor_BGSMod_Object {
-class BGSLocalizedString {
-public:
-    BGSLocalizedString() throw();
-    const char* data;
-};
 
 class TESForm {
 public:
@@ -626,7 +624,6 @@ void BGSMod_Attachment_Mod_Set(Obj* obj, Arg* arg) {
 
 // @f4 0x1402f1b70
 namespace ns_BGSMod_Attachment_Mod_CanBeUsedOnForm {
-class BSExtraData;
 class BGSKeyword;
 class ExtraDataList;
 class TBO_InstanceData;
@@ -650,13 +647,6 @@ public:
     BSReadWriteLock ExtraRWLock;
 };
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cType;
-};
 
 class BGSObjectInstanceExtra : public BSExtraData {
 public:
@@ -1312,21 +1302,7 @@ char BGSMod_Attachment_Mod_GetHighResOrFirstPersonModelName(uint64_t argument1,c
 namespace ns_BGSMod_Attachment_Mod_GetHighResLODModel {
 // Layouts and names follow the build's type information for BGSMod_Object.obj (src: PDB 1.10.155).
 
-struct BaseFormComponent
-{
-    virtual ~BaseFormComponent();                                          // 00
-    virtual unsigned int GetFormComponentType() const;                     // 01
-    virtual void InitializeDataComponent();                                // 02
-    virtual void ClearDataComponent();                                     // 03
-    virtual void InitComponent(void* a_form);                              // 04
-    virtual void CopyComponent(BaseFormComponent* a_copy, void* a_owner);  // 05
-    virtual void CopyComponent(BaseFormComponent* a_copy);                 // 06
-};
 
-struct TESForm : BaseFormComponent
-{
-    char pad08[0x18];
-};
 
 struct TESFullName : BaseFormComponent
 {
@@ -1437,21 +1413,7 @@ char BGSMod::Attachment::Mod::BGSMod_Attachment_Mod_GetHighResLODModel(char* asB
 namespace ns_BGSMod_Attachment_Mod_GetFirstPersonModel {
 // Layouts and names follow the build's type information for BGSMod_Object.obj (src: PDB 1.10.155).
 
-struct BaseFormComponent
-{
-    virtual ~BaseFormComponent();                                          // 00
-    virtual unsigned int GetFormComponentType() const;                     // 01
-    virtual void InitializeDataComponent();                                // 02
-    virtual void ClearDataComponent();                                     // 03
-    virtual void InitComponent(void* a_form);                              // 04
-    virtual void CopyComponent(BaseFormComponent* a_copy, void* a_owner);  // 05
-    virtual void CopyComponent(BaseFormComponent* a_copy);                 // 06
-};
 
-struct TESForm : BaseFormComponent
-{
-    char pad08[0x18];
-};
 
 struct TESFullName : BaseFormComponent
 {
@@ -1600,13 +1562,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
 
 namespace BSCRC32 { void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiData, unsigned int auiSeed); }
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void ClearData();
-    char pad08[0x18];
-};
 
 template <int N> struct BGSTypedKeywordValue { unsigned short usIndex; };
 template <int N> struct BGSTypedKeywordValueArray
@@ -2424,11 +2379,6 @@ class BGSAttachParentArray : public BaseFormComponent
     unsigned int uiKeywordCount;
 };
 
-template <int Kind>
-class BGSTypedKeywordValue
-{
-    unsigned short sKeywordIndex;
-};
 
 template <int Kind>
 class BGSTypedKeywordValueArray
@@ -4083,7 +4033,6 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& arCRC, uint64_t aValue, uint32_t aSeed);
 }
 
-class TESForm;
 class TESObjectList;
 
 // What the map holds for a form; the class is not identified yet.
@@ -4216,8 +4165,6 @@ public:
     }
 };
 
-enum ENUM_FORM_ID {
-};
 
 // The game's form tables.  src: PC_PDB_2019 (TESDataHandler layout)
 class TESDataHandler {
@@ -5250,7 +5197,6 @@ struct ScatterTable
     Entry* entries;
 };
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -5711,16 +5657,6 @@ uint32_t BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_Add_BGSMod_Object(
 
 // @f4 0x1402f6010
 namespace ns_BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_AddUninitialized_BGSMod_Object {
-// The allocator a scratch array takes its blocks from: block, count and capacity, then two more words.
-class BSScrapArrayAllocator
-{
-public:
-    void* data;         // 0x00
-    uint32_t count;     // 0x08
-    uint32_t unk0C;     // 0x0C
-    uint32_t capacity;  // 0x10
-    uint32_t unk14;     // 0x14
-};
 
 // An array of 8-byte items grown on demand; the element count lives in its base.
 class ItemArray : public BSScrapArrayAllocator
@@ -6533,10 +6469,6 @@ uint64_t BGSTypedKeywordValue_2_Load_TESFile(uint64_t arg1, uint64_t arg2, uint6
 
 // @f4 0x1402f6ac0
 namespace ns_BGSTypedKeywordValue_4_Load {
-class TESForm {
-public:
-    virtual void Unknown();
-};
 
 class BGSKeyword : public TESForm {
 public:

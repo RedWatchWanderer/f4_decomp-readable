@@ -1,12 +1,12 @@
 // Functions of Havok/physics/internal/classes/reflections/InternalhknpCompressedMeshShapeInternalsReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141e0c580
 namespace ns_hknpCompressedMeshShapeData_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141e0c580 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-class hkFinishLoadedObjectFlag { public: int unk00; };
 
 class hkReferencedObject
 {

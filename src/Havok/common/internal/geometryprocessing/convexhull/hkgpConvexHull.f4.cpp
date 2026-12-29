@@ -279,12 +279,6 @@ int hkgpConvexHull::buildFromDiscs(const hkVector4f *planes, hkSphere *boundingS
 
 // @f4 0x141812af0
 namespace ns_hkgpConvexHull_buildFromPlanes_2 {
-struct hkStridedVertices
-{
-    const hkReal* m_vertices;
-    int m_numVertices;
-    int m_striding;
-};
 
 class hkgpConvexHull
 {
@@ -399,52 +393,14 @@ void Obj::hkgpConvexHull_getSupportingVertex(const hkVector4f& dir, hkVector4f& 
 
 // @f4 0x14181a170
 namespace ns_hkgpConvexHull_getLocalInertia {
-class hkOstream
-{
-public:
-    virtual ~hkOstream();
-    hkOstream& operator<<(const char* text);
-    hkOstream& operator<<(unsigned int u);
 
-    char reserved[0x18];
-};
 
-class hkErrStream : public hkOstream
-{
-public:
-    hkErrStream(void* buf, int bufSize);
-    virtual ~hkErrStream();
-};
-
-class hkError
-{
-public:
-    static int messageError(int id, const char* description, const char* file, int line);
-};
 
 extern const char str_hkgpConvexHull_buildMassProperties_need[];
 extern const char str_Y_NightlyJobs_06_23_Mon_05_Source_Common[];
 
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
 
-class hkRotationf
-{
-public:
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-};
 
-class hkTransformf
-{
-public:
-    hkRotationf m_rotation;
-    hkVector4f m_translation;
-};
 
 class hkgpConvexHullImpl
 {
@@ -457,13 +413,6 @@ public:
     bool m_hasMassProperties;           // 0x1ec
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    int m_a;
-    int m_b;
-};
 
 class hkgpConvexHull : public hkReferencedObject
 {
@@ -1153,29 +1102,8 @@ namespace ns_hkgpConvexHullImpl_ctor {
 // Havok's global counter of convex hull ids.
 extern volatile long hkgpConvexHullImpl_g_uidGenerator;
 
-// src: Havok (hkReferencedObject, reduced)
-class hkReferencedObject
-{
-public:
-    hkReferencedObject() : m_memSizeAndRefCount(0xffff0001) {}
-    virtual ~hkReferencedObject() {}
 
-    unsigned int m_memSizeAndRefCount;   // 08
-};
 
-// src: Havok (hkArray)
-template <class T>
-class hkArray
-{
-public:
-    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
-
-    T* m_data;                 // 00
-    int m_size;                // 08
-    int m_capacityAndFlags;    // 0c
-};
-
-struct hkContainerHeapAllocator;
 
 // src: Havok (hkgpAbstractMesh item list: used and free chains plus the used count)
 template <class T>

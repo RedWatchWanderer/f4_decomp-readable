@@ -6,6 +6,7 @@
 #include <xmmintrin.h>
 #include <new>
 #include <emmintrin.h>
+#include "shared/hknpThreadSafetyCheck.h"
 
 // @f4 0x141776bf0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -306,14 +307,6 @@ void hkBlockStream_hknpCollisionCache_clearAndSteal(void* apArg1, void* apArg2, 
 
 // @f4 0x141777020
 namespace ns_hknpWorld_getNumConstraints {
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-
-    unsigned char m_pad_0000[8];
-};
 
 class hknpConstraintManager
 {

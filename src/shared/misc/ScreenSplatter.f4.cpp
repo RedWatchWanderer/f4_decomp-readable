@@ -21,6 +21,9 @@
 #include <xmmintrin.h>
 #include <cstdlib>
 #include <new>
+#include "NiExtraData.h"
+#include "NiAVObject.h"
+#include "shared/NiColorA.h"
 
 // @f4 0x1401e4af0
 namespace ns_BSSplatterExtraData_KillSDM {
@@ -61,10 +64,6 @@ public:
   }
   NiPointer(T *p) : m_pObject(p) { Acquire(p); }
   ~NiPointer() { Release(m_pObject); }
-};
-class NiExtraData : public NiRefObject {
-public:
-  BSFixedString name;
 };
 struct SplatterData {
   float elapsed, duration, alpha;
@@ -168,7 +167,6 @@ void ScreenSplatter::Update() {
 
 // @f4 0x1401e4d30
 namespace ns_ScreenSplatter_Activate {
-class MemoryManager;
 class BSFixedString {
     const char* value;
 public:
@@ -261,7 +259,6 @@ void ScreenSplatter::Activate(unsigned auiCount, float afDuration, ScreenSplatte
 
 // @f4 0x1401e4f10
 namespace ns_ScreenSplatter_Init {
-class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char*, unsigned*);
@@ -426,18 +423,6 @@ public:
     uint64_t unk088, unk090;
 };
 
-class NiAVObject : public NiObject
-{
-public:
-    virtual void unknown150(); virtual void unknown158(); virtual void unknown160(); virtual void unknown168();
-    virtual void unknown170(); virtual void unknown178(); virtual void unknown180(); virtual void unknown188();
-    virtual void unknown190(); virtual void unknown198(); virtual void unknown1a0(); virtual void unknown1a8();
-    virtual void unknown1b0(); virtual void unknown1b8(); virtual void unknown1c0(); virtual void unknown1c8();
-
-    uint64_t unk010, unk018, unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058, unk060, unk068;
-    uint64_t unk070, unk078, unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0, unk0b8, unk0c0, unk0c8;
-    uint64_t unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8, unk100, unk108, unk110, unk118;
-};
 
 class BSGeometry : public NiAVObject
 {
@@ -460,7 +445,6 @@ public:
     float fMeshLODFadeAmount;     // 0x13c
 };
 
-class NiColorA;
 
 class NiGeometryData
 {
@@ -690,7 +674,6 @@ NiNode* ScreenSplatter::CreateGeometry(unsigned short auiCount)
 // @f4 0x1401e63e0
 namespace ns_ScreenSplatterTextureManager_dtor {
 class NiTexture;
-template <class T> class NiPointer { public: T* m_pObject; };
 
 namespace BSTextureDB { struct DBTraits {}; }
 
@@ -778,7 +761,6 @@ SettingT<INISettingCollection> bBloodSplatterEnabled("bBloodSplatterEnabled:Scre
 // @f4 0x142b5b380
 namespace ns_atexit_BSTSingletonImplicit_instance_ScreenSplatterTextureManager {
 class NiTexture;
-template <class T> class NiPointer { public: T* m_pObject; };
 
 namespace BSTextureDB { struct DBTraits {}; }
 

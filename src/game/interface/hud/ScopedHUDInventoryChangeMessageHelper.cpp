@@ -7,6 +7,7 @@
 #include "shared/BSTArrayIterator.h"
 #include "shared/Member8_Object.h"
 #include "shared/Part.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140ae1160
 namespace ns_HUDInventoryChangeMessageEvent_HandlePlayerItemAdded {
@@ -126,13 +127,6 @@ void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
 void BSTArrayHeapAllocator_ctor(void* allocator);
 
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
 
 // An array that keeps its first items in the object itself.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 template <int Size>

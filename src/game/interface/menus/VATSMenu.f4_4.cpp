@@ -21,6 +21,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <new>
+#include "shared/BSInputEventUser.h"
 
 // @f4 0x140bd78c0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -438,11 +439,6 @@ public:
   }
 };
 
-class BSInputEventUser {
-public:
-  virtual ~BSInputEventUser();
-  bool bInputEventHandlingEnabled;
-};
 class WeaponFiredEvent;
 struct TESContainerChangedEvent;
 extern void TESObjectREFR_Events_UnregisterForContainerChanged(BSTEventSink<TESContainerChangedEvent>* apSink);

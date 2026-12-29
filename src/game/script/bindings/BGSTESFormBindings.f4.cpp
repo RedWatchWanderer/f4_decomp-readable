@@ -11,6 +11,11 @@
 #include "shared/ScriptTypeInfo.h"
 #include "shared/ScriptVirtualMachine.h"
 #include "shared/VMRefHandle.h"
+#include "TESObjectREFR.h"
+#include "TESForm.h"
+#include "shared/TESObjectWEAP.h"
+#include "Actor.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x1413edf80
 namespace ns_GameScript_mem_Form_HasKeyword {
@@ -22,7 +27,6 @@ public:
     void* pData;
 };
 
-class TESObjectREFR;
 class BGSKeyword;
 
 namespace GameScript
@@ -232,7 +236,6 @@ public:
     void* pData;
 };
 
-class TESForm;
 class BGSKeyword;
 class BGSListForm;
 
@@ -565,12 +568,9 @@ class TESAmmo { public: enum { kTypeID = 0x2C }; };
 class TESNPC { public: enum { kTypeID = 0x2D }; };
 class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
 class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESObjectWEAP { public: enum { kTypeID = 0x2B }; };
 class TESLevItem { public: enum { kTypeID = 0x38 }; };
 class TESWeather { public: enum { kTypeID = 0x39 }; };
 class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
-class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
-class Actor { public: enum { kTypeID = 0x41 }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
 class TESEffectShader { public: enum { kTypeID = 0x57 }; };
@@ -843,15 +843,7 @@ ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_TESForm_b
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESForm_int {
 // src: PC_PDB_2019 0x1413ef600
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -867,7 +859,6 @@ public:
     T* p;
 };
 
-class Actor;
 class ActorValueInfo;
 class BGSComponent;
 class BGSEncounterZone;
@@ -1301,15 +1292,7 @@ template bool NativeFunction0<TESForm, int>::StubHandler<int, false, NativeFunct
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESForm_0_BGSTESFormBindings {
 // src: PC_PDB_2019 0x1413ef6c0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -1325,7 +1308,6 @@ public:
     T* p;
 };
 
-class Actor;
 class ActorValueInfo;
 class BGSComponent;
 class BGSEncounterZone;

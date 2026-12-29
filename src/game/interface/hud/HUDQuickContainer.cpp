@@ -20,6 +20,10 @@
 #include "shared/Part.h"
 #include "shared/RegisteredObject.h"
 #include "BSFixedString.h"
+#include "shared/BSGFxDisplayObject.h"
+#include "shared/NameString.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
 
 // @f4 0x140a89ff0
 namespace ns_HUDQuickContainer_lambda_3917b636_operator_call {
@@ -178,11 +182,6 @@ public:
     BSTArray<std::unique_ptr<BSGFxFunctionBase>, BSTArrayHeapAllocator> functions;
 };
 
-class BSGFxDisplayObject {
-public:
-    virtual ~BSGFxDisplayObject() throw();
-    uint8_t pad08[0x48];
-};
 
 struct ApplyColorUpdateEvent {};
 class QuickContainerStateEvent {};
@@ -2475,10 +2474,6 @@ namespace ns_BSTValueEventSink_BSTEventValueData_dtor_QuickContainerStateEvent {
 // BSTValueEventSink_BSTEventValueData_dtor_QuickContainerStateEvent: when the record is set up, releases its three name strings and the rest of its
 // state, then marks it as not set up.
 
-struct NameString
-{
-    void* data;
-};
 
 void BSFixedStringCS_dtor(NameString* a_name);
 void BSFixedString_dtor(NameString* a_name);
@@ -2664,7 +2659,6 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_2
 // @f4 0x140a8d170
 namespace ns_BSTEventSink_ControlsRemappedEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -2698,7 +2692,6 @@ void* BSTEventSink<ControlsRemappedEvent>::BSTEventSink_ControlsRemappedEvent_sc
 // @f4 0x140a8d1c0
 namespace ns_BSTEventSink_QuickContainerStateEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -2736,7 +2729,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
@@ -3520,12 +3512,6 @@ public:
 
 struct QuickContainerStateEvent;
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
 template <class Event>
 class BSTValueEventSink : public BSTEventSink<Event>

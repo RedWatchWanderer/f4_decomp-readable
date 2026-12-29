@@ -6,6 +6,8 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "shared/ReferenceHandle.h"
+#include "BSTSingletonImplicit.h"
 
 // src: PC_PDB_2019 0x14057b9d0, Shared/TESForms/Character/BGSRefAlias.cpp (names, layouts, local names).
 
@@ -314,8 +316,6 @@ inline bool InsertEntry(FactionMap& map, FactionMap::Entry* entries, unsigned ha
 inline bool InsertEntry(PackageMap& map, PackageMap::Entry* entries, unsigned hash, const BGSRefAlias* const& key, PackageArray* const& value, NoOpPreviousValue& previous) { return BSTScatterTableKernel_SetAt_BGSRefAlias_BSTArray_TESPackage_NoOpPreviousValueFunctor(&map, entries, hash, key, value, previous); }
 inline bool InsertEntry(ForceIntoMap& map, ForceIntoMap::Entry* entries, unsigned hash, const BGSBaseAlias* const& key, const unsigned& value, NoOpPreviousValue& previous) { return BSTScatterTableKernel_SetAt_BGSBaseAlias_NoOpPreviousValueFunctor(&map, entries, hash, key, value, previous); }
 
-// ---- the alias
-struct ReferenceHandle { unsigned uiBits; };
 extern "C" const ReferenceHandle BSUntypedPointerHandle_21_5_hNull;               // the null handle
 extern "C" const ReferenceHandle& TESObjectREFR_GetHandle(TESObjectREFR*, ReferenceHandle*);     // TESObjectREFR::GetHandle
 // The reference count of a reference is in its second base class.
@@ -337,7 +337,6 @@ public:
     unsigned GetEventIndex(unsigned event) const;
     unsigned GetEventMemberIndex(unsigned event, unsigned member) const;
 };
-template <class T> class BSTSingletonImplicit { public: static T& QInstance(); };
 
 class BGSBaseAlias
 {

@@ -20,6 +20,12 @@
 #include "shared/BSTSetKeyValuePolicy.h"
 #include "shared/FormFactoryBase.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "NiPointer.h"
+#include "shared/BSTArrayIterator.h"
+#include "TESObjectREFR.h"
+#include "BSTSingletonImplicit.h"
+#include "BSHandleRefObject.h"
+#include "TESFileContainer.h"
 
 // @f4 0x14037eb30
 namespace ns_BGSLocation_InitItemImpl {
@@ -453,40 +459,9 @@ public:
     }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* p)
-    {
-        if (m_pObject != p) {
-            T* pOld = m_pObject;
-            if (p)
-                p->IncRefCount();
-            m_pObject = p;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 void QueuedPromoteReferencesTask_QueueMe(QueuedPromoteReferencesTask* apTask);   // queues the task on BGSDynamicPersistenceManager
 
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    bool operator!=(const BSTArrayIterator& aRhs) const { return pEntry != aRhs.pEntry; }
-    BSTArrayIterator& operator++() { ++pEntry; return *this; }
-    T& operator*() const { return *pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -642,7 +617,6 @@ public:
 
 extern IOManager* pIOManager_2;
 
-class TESObjectREFR;
 
 template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
 class BSUntypedPointerHandle
@@ -902,11 +876,6 @@ void TESObjectREFR_Events_SendLocationLoaded(const BGSLocationLoadedEvent& arEve
 
 extern uint32_t BGSLocationLoadedStoryEvent_uiIndex;   // the story manager's index for BGSLocationLoadedStoryEvent
 
-template <class T>
-struct BSTSingletonImplicit
-{
-    static T& QInstance();
-};
 
 class BGSStoryEventManager : public BSTSingletonImplicit<BGSStoryEventManager>
 {
@@ -1152,7 +1121,6 @@ void BGSLocation::AddSpecialRef(TESObjectREFR* apRef)
 
 // @f4 0x140380600
 namespace ns_BGSLocation_IsRefDisabled {
-class BSReadWriteLock;
 extern BSReadWriteLock MetaMapLock;
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock *);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock *);
@@ -1276,14 +1244,6 @@ memcpy_s(void *dst, size_t dstSize, const void *src, size_t count) throw();
 extern void BSCRC32_GenerateCRC_2(unsigned int &aiCRC, unsigned int auiData,
                           unsigned int aInitialValue) throw();
 
-class BSReadWriteLock {
-public:
-  void LockForWrite() throw();
-  void UnlockWrite() throw();
-
-  unsigned int uiWriterThread;
-  volatile unsigned int uiLock;
-};
 
 class BSAutoWriteLock {
 public:
@@ -2059,15 +2019,6 @@ public:
     typename Traits::Entry* entries;
 };
 
-class TESForm {
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    unsigned int unk10;
-    unsigned int iFormID;
-
-    unsigned int GetFormID() const { return iFormID; }
-};
 
 class BGSKeyword : public TESForm {
 };
@@ -2207,22 +2158,6 @@ void BGSLocation::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 
 // @f4 0x140382bb0
 namespace ns_IsRefMetaDataDead {
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    unsigned int DecRefCount()
-    {
-        unsigned int count = _InterlockedDecrement(&refCount);
-        if (!(count & 0x3ff))
-            DeleteThis();
-        return count;
-    }
-
-    long refCount;
-};
 
 template <class T>
 class NiPointer {
@@ -2432,23 +2367,7 @@ public:
 };
 
 class TESFile;
-struct TESFileContainer { TESFile** pFiles; };
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
 
-    uint32_t GetFormID() const { return iFormID; }
-};
-
-class TESObjectREFR : public TESForm
-{
-};
 
 // A reference the location keeps while it is unloaded (16 bytes; only the form ID is used here, names inferred).
 struct UnloadedRefData
@@ -2728,10 +2647,6 @@ void Array::ForEachRemovable(Ctx& ctx, bool fastRemove) {
 namespace ns_TESObjectREFR_ForEachLocRefType_lambda_05377137 {
 // src: PC_PDB_2019 0x140385570
 
-struct BSReadWriteLock {
-    void LockForRead();
-    void UnlockRead();
-};
 
 template <class T>
 struct BSAutoReadLockPolicy {
@@ -2991,18 +2906,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
-struct BSTScatterTableDefaultKVStorage {
-    template <class E>
-    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
-    template <class E>
-    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
-    template <class E, class K, class V>
-    static void Construct(E& entry, const K& key, const V& value)
-    {
-        entry.first = key;
-        entry.second = value;
-    }
-};
 
 template <class K, class V, class Storage>
 struct BSTScatterTableEntry {
@@ -3136,22 +3039,6 @@ public:
         BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    unsigned int DecRefCount()
-    {
-        unsigned int count = _InterlockedDecrement(&refCount);
-        if (!(count & 0x3ff))
-            DeleteThis();
-        return count;
-    }
-
-    long refCount;
-};
 
 template <class T>
 class NiPointer {

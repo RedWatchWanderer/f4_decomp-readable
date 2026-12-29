@@ -1,45 +1,19 @@
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "BSTArray.h"
+#include "ENUM_FORM_ID.h"
+#include "TESForm.h"
+#include "IKeywordFormBase.h"
+#include "BSScrapArray.h"
+#include "shared/BSTArrayIterator.h"
 
-enum ENUM_FORM_ID : int;
 
 
-class TESForm : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown08; // meaning unknown
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 class TESRace : public TESForm {};
-class IKeywordFormBase;
 class IRaceSubGraphDataFunctor;
 
-class BSScrapArrayAllocator
-{
-public:
-    void Deallocate();
 
-    void* pScrapHeap; // name guessed
-    void* data;
-    uint32_t capacity;
-};
-
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    bool operator!=(const BSTArrayIterator& aRhs) const { return pEntry != aRhs.pEntry; }
-    BSTArrayIterator& operator++() { ++pEntry; return *this; }
-    T& operator*() const { return *pEntry; }
-
-    T* pEntry;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase

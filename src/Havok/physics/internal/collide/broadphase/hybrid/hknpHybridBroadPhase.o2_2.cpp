@@ -7,26 +7,17 @@
 #include "shared/StackAlloc.h"
 #include "shared/hknpCollisionQueryContext.h"
 #include "shared/hknpShapeQueryInfo.h"
+#include "hkPlanarPrelude.h"
+#include "shared/hknpQueryFilterData.h"
+#include "hknpCollisionTypes.h"
+#include "havok_base.h"
+#include "hkAabb16.h"
 
 // @f4 0x1417973e0
 namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_hknpHybridBroadPhase {
 // src: PC_PDB_2019 0x1417973e0
 
-class hkVector4f {
-public:
-    __m128 m_quad;
-    hkVector4f() {}
-    hkVector4f(const hkVector4f& o) : m_quad(o.m_quad) {}
-    hkVector4f& operator=(const hkVector4f& o) { m_quad = o.m_quad; return *this; }
-};
 
-class hkSimdFloat32 {
-public:
-    __m128 m_real;
-    hkSimdFloat32() {}
-    hkSimdFloat32(const hkSimdFloat32& o) : m_real(o.m_real) {}
-    hkSimdFloat32& operator=(const hkSimdFloat32& o) { m_real = o.m_real; return *this; }
-};
 
 class hkMatrix3f {
 public:
@@ -62,12 +53,6 @@ public:
     }
 };
 
-struct hknpQueryFilterData {
-    uint16_t m_materialId;
-    uint16_t unk02;
-    uint32_t m_collisionFilterInfo;
-    uint64_t m_userData;
-};
 
 struct hknpCollisionQuery {
     void* m_filter;
@@ -76,8 +61,6 @@ struct hknpCollisionQuery {
     uint8_t unk19[7];
 };
 
-class hknpShape;
-class hknpBody;
 
 struct hknpClosestPointsQuery : public hknpCollisionQuery {
     const hknpShape* m_shape;
@@ -388,25 +371,6 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;  // hkMemoryRouter::s_memory
 
 void hkLifoAllocator_slowBlockFree(void* allocator, void* p, int numBytes);  // hkLifoAllocator::slowBlockFree
 
-struct hkLifoAllocator {
-    void* vtable;              // 00
-    void* m_impl;              // 08
-    int m_slabSize;            // 10
-    char unk14[4];
-    void* m_cur;               // 18
-    void* m_end;               // 20
-    void* m_firstNonLifoEnd;   // 28
-
-    void fastBlockFree(void* p, int numBytesIn)
-    {
-        int numBytes = (numBytesIn + 15) & ~15;
-        if (numBytesIn <= m_slabSize && (char*)p + numBytes == m_cur && m_firstNonLifoEnd != p) {
-            m_cur = p;
-        } else {
-            hkLifoAllocator_slowBlockFree(this, p, numBytes);
-        }
-    }
-};
 
 struct Element {
     char bytes[0x10];
@@ -509,25 +473,6 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;  // hkMemoryRouter::s_memory
 
 void hkLifoAllocator_slowBlockFree(void* allocator, void* p, int numBytes);  // hkLifoAllocator::slowBlockFree
 
-struct hkLifoAllocator {
-    void* vtable;              // 00
-    void* m_impl;              // 08
-    int m_slabSize;            // 10
-    char unk14[4];
-    void* m_cur;               // 18
-    void* m_end;               // 20
-    void* m_firstNonLifoEnd;   // 28
-
-    void fastBlockFree(void* p, int numBytesIn)
-    {
-        int numBytes = (numBytesIn + 15) & ~15;
-        if (numBytesIn <= m_slabSize && (char*)p + numBytes == m_cur && m_firstNonLifoEnd != p) {
-            m_cur = p;
-        } else {
-            hkLifoAllocator_slowBlockFree(this, p, numBytes);
-        }
-    }
-};
 
 struct Element {
     char bytes[0x10];
@@ -705,9 +650,6 @@ void quickSort(T* pArr, int iSize, LESS cmpLess)
 
 }   // namespace hkAlgorithm
 
-struct hkAabb16
-{
-};
 
 template void hkAlgorithm::quickSort<hkAabb16, hkAlgorithm::less<hkAabb16>>(hkAabb16* pArr, int iSize, hkAlgorithm::less<hkAabb16> cmpLess);
 }   // namespace ns_hkAlgorithm_quickSort_hkAabb16_hkAlgorithm_less_hkAabb16
@@ -956,10 +898,8 @@ namespace ns_TraverseHelper_unsigned_int_unsigned_int_hkAabb16_ctor {
 class hkMemoryAllocator { public: virtual void v0(); };
 extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;   // hkContainerTempAllocator::s_alloc
 
-struct hkResult { int r; hkResult() : r(0) {} ~hkResult() throw() {} };
 struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator& a, void* arr, int n, int sz); };
 
-struct hkAabb16 { uint16_t m[12]; };
 
 template <class A, class B, class Aabb>
 class hknpHybridAabbTree

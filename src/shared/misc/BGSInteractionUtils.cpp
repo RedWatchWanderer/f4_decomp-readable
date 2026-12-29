@@ -27,6 +27,10 @@
 #include "shared/Member20_Object.h"
 #include "shared/SubgraphIdentifier.h"
 #include "shared/hkObj.h"
+#include "hknpCollisionTypes.h"
+#include "SEX.h"
+#include "NiPoint3A.h"
+#include "shared/FixedString.h"
 
 // @f4 0x140198cb0
 namespace ns_BGSInteractionUtils_lambda_3917b636_operator_call {
@@ -518,8 +522,6 @@ struct EVENT_COLLECT_FILTER {
 };
 class TESRace;
 class TESBoundObject;
-enum SEX : int {};
-class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
 struct __declspec(align(16)) OBJ_REFR {
     NiPoint3A Angle;
     NiPoint3A Location;
@@ -922,10 +924,6 @@ struct AnimationGraphManager;
 struct SubgraphFilter;
 struct SubgraphProperties;
 struct ScrapHeap;
-struct FixedString
-{
-    const char* text;
-};
 
 template <class Entry>
 struct ScrapAllocator
@@ -1778,14 +1776,6 @@ uint32_t BSTArray_Add_CollectQualifyingIdlesHelperData(Array* pThis, uint64_t a2
 
 // @f4 0x14019e560
 namespace ns_BSTArray_Add_IDLE_ANIM_ROOT {
-// Scrap-array allocator state: a spin lock, the current block and its capacity.
-// src: RTTI vtable name
-class BSScrapArrayAllocator {
-public:
-    BSSpinLock lock;
-    void* data;
-    uint32_t capacity;
-};
 
 // A BSTArray whose storage comes from the process-wide scrap allocator.
 // src: RTTI vtable name
@@ -2056,17 +2046,9 @@ namespace ns_BSTArray_ConstructItems_EntryPoint {
 // BSTArray<InteractionUtils::EntryPoint,BSScrapArrayAllocator>::ConstructItems<InteractionUtils::EntryPoint const&>
 // (Shared/misc/BGSInteractionUtils.cpp)
 
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
-};
 
 class TESIdleForm;
 
-struct SubgraphIdentifier {
-    unsigned __int64 uiId;
-};
 
 namespace InteractionUtils {
 struct EntryPoint {
@@ -2202,8 +2184,6 @@ void BSTArray_ConstructItems_BGSInteractionUtils_2(Owner* owner, uint32_t index,
 // @f4 0x14019ecf0
 namespace ns_BSTArray_ConstructItems_BGSInteractionUtils_3 {
 class ScrapHeap;
-class BSFixedString { const void* entry; };
-struct SubgraphIdentifier { size_t identifier; };
 struct BGSBehaviorRootData;
 extern void BGSBehaviorRootData_ctor_BSFixedString(BGSBehaviorRootData*, const BSFixedString&, const BSFixedString&,
                           const SubgraphIdentifier&, bool) throw();
@@ -3210,16 +3190,6 @@ struct BSTArrayBase {  // src: RTTI
     }
 };
 
-template <typename Allocator>
-struct BSTArrayAllocatorFunctor : BSTArrayBase::IAllocatorFunctor {  // src: RTTI
-    Allocator* allocator;
-
-    BSTArrayAllocatorFunctor(Allocator* alloc) : allocator(alloc) {}
-
-    virtual bool Allocate(uint32_t, uint32_t) {
-        return false;
-    }
-};
 
 struct Entry56 {  // src: reasoned
     uint64_t unk00;
@@ -3368,7 +3338,6 @@ extern "C" SlotObject* CollectQualifyingIdlesHelperData_ctor(SlotObject* self, v
 
 // @f4 0x1401a00d0
 namespace ns_CollectQualifyingSubgraphsFunctor_ctor {
-class BSScrapArrayAllocator;  // src: RTTI (class key)
 void* BSTArrayBase_ctor(uint32_t* size);
 bool BSTArrayBase_InitialReserve(uint32_t* size, BSTArrayBase::IAllocatorFunctor* functor,
                    uint32_t capacity, uint32_t itemSize);
@@ -4687,14 +4656,6 @@ uint32_t BSTArray_SubgraphIdentifier_BSScrapArrayAllocator_Add(ScrapArray* array
 
 // @f4 0x1401a1540
 namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_AddUninitialized_BGSInteractionUtils {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -4888,10 +4849,6 @@ namespace BSContainer {
 enum ForEachResult { kContinue = 1, kStop = 0 };
 }
 
-struct SubgraphIdentifier
-{
-    uint64_t id;
-};
 
 class AnimationClipDataSingleton
 {
@@ -4919,7 +4876,6 @@ struct InteractionCombatData
 };
 }
 
-class BSScrapArrayAllocator {};
 
 template <class T, class A>
 class BSTArray
@@ -5604,14 +5560,6 @@ void ScrapArray::BSTArray_InitialReserve_IDLE_ANIM_ROOT(uint32_t count)
 
 // @f4 0x1401a21b0
 namespace ns_BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_InitialReserve {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -5633,14 +5581,6 @@ void Array::BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_InitialReserve(ui
 
 // @f4 0x1401a21f0
 namespace ns_BSTArray_InitialReserve_CollectQualifyingIdlesHelperData {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -5662,14 +5602,6 @@ void Array::BSTArray_InitialReserve_CollectQualifyingIdlesHelperData(uint32_t co
 
 // @f4 0x1401a2230
 namespace ns_BSTArray_InitialReserve_InteractionData {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 struct Array {
@@ -5785,21 +5717,10 @@ void EntryArray::BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator
 // @f4 0x1401a24e0
 namespace ns_BSTArray_RemoveFast_CollectQualifyingSubgraphsHelperData {
 class ScrapHeap;
-class BSScrapArrayAllocator {
-public:
-    void Deallocate();
-protected:
-    ScrapHeap* allocator;
-    void* data;
-    unsigned capacity;
-};
 
 class BGSKeyword;
 extern void BSTArrayBase_dtor(BSTArrayBase*);
 
-struct SubgraphIdentifier {
-    size_t identifier;
-};
 
 template<class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -5838,14 +5759,6 @@ void BSTArray<CollectQualifyingSubgraphsHelperData, BSScrapArrayAllocator>::Remo
 
 // @f4 0x1401a25a0
 namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_SetAllocSize {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -5888,14 +5801,6 @@ void BGSBehaviorRootDataArrayScrap::SetAllocSize(uint32_t newSize)
 
 // @f4 0x1401a2620
 namespace ns_BSTArray_SetAllocSize_CollectQualifyingIdlesHelperData {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -5916,14 +5821,6 @@ void Array::BSTArray_SetAllocSize_CollectQualifyingIdlesHelperData(uint32_t coun
 
 // @f4 0x1401a2660
 namespace ns_BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator_SetAllocSize {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -5944,14 +5841,6 @@ void Array::BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator_SetAllocS
 
 // @f4 0x1401a26a0
 namespace ns_BSTArray_SetAllocSize_InteractionCombatData {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -5972,14 +5861,6 @@ void Array::BSTArray_SetAllocSize_InteractionCombatData(uint32_t count)
 
 // @f4 0x1401a26e0
 namespace ns_BSTArray_SetAllocSize_InteractionData {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
 
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -6003,13 +5884,6 @@ namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_SetSize {
 struct TESIdleForm;  // TESIdleForm
 class ScrapHeap;
 
-// BSScrapArrayAllocator: a BSTArray block taken from a scrap heap.
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* heap;
-    void* data;
-    uint32_t capacity;
-};
 // BSScrapArrayAllocator::Allocate  // src: modding community (Buffout 4 PDB)
 bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* allocator, uint32_t count, uint32_t itemSize);
 // BSScrapArrayAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
@@ -6117,9 +5991,6 @@ void hknpConvexShape_convertVertexIdsToVertices(Source* src, uint8_t* indices, i
 namespace ns_hknpSphereShape_createInPlace {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-class hkcdVertex : public hkVector4f
-{
-};
 
 template <typename T>
 struct hkRelArray
@@ -6131,17 +6002,6 @@ struct hkRelArray
     hkUint16 m_offset;
 };
 
-struct hknpShapeType
-{
-    enum Enum
-    {
-        CONVEX,
-        CONVEX_POLYTOPE,
-        SPHERE,
-        CAPSULE,
-        TRIANGLE
-    };
-};
 
 class hknpShape : public hkReferencedObject
 {
@@ -6352,20 +6212,7 @@ protected:
     hkUint16 m_offset;
 };
 
-class hkcdVertex : public hkVector4f
-{
-};
 
-class __declspec(align(16)) hknpShape : public hkReferencedObject
-{
-public:
-    unsigned short m_flags;
-    unsigned char m_numShapeKeyBits;
-    unsigned char m_dispatchType;
-    float m_convexRadius;
-    unsigned long long m_userData;
-    hkRefCountedProperties* m_properties;
-};
 
 class __declspec(align(16)) hknpConvexShape : public hknpShape
 {

@@ -3,6 +3,8 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include <xmmintrin.h>
+#include "shared/BSTPointDefaultOps.h"
+#include "shared/BSTPoint2.h"
 
 // @f4 0x1412456d0
 namespace ns_FreeCameraState_HandleEvent_ButtonEvent {
@@ -37,11 +39,6 @@ struct InputManagerState {
 };
 extern InputManagerState *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
-template <class T> struct BSTPointDefaultOps {};
-template <class T, class Ops> class BSTPoint2 {
-public:
-  T x, y;
-};
 class TESCameraState {
 public:
   virtual ~TESCameraState();

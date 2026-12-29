@@ -11,6 +11,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140f01870
 namespace ns_PlayerRegionState_lambda_3917b636_operator_call {
@@ -90,15 +91,6 @@ uint64_t PlayerRegionState_dtor(uint64_t arg1)
 
 // @f4 0x140f01c20
 namespace ns_PlayerRegionState_GetRegionSoundsCopy {
-// src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
-class BSReadWriteLock {
-public:
-    void LockForRead();  // LockForRead: re-entrant for the thread that holds the write lock
-    void UnlockRead();  // UnlockRead
-
-    uint32_t writerThread;  // 0
-    uint32_t lockCount;     // 4
-};
 
 // Holds a read lock for its lifetime.
 class BSAutoReadLock {

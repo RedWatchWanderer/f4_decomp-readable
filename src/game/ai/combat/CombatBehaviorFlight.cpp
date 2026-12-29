@@ -39,6 +39,22 @@
 #include "shared/PopStackObject.h"
 #include "shared/RefCounted.h"
 #include "shared/Registrant.h"
+#include "IMovementInterface.h"
+#include "IMovementState.h"
+#include "ActorState.h"
+#include "Actor.h"
+#include "shared/CombatBehaviorStack.h"
+#include "BSHandleRefObject.h"
+#include "shared/Tail.h"
+#include "NiPointer.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
+#include "shared/CombatInventory.h"
+#include "shared/CombatState.h"
+#include "shared/CombatViewController.h"
+#include "BSFixedString.h"
+#include "shared/Form.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14114e930
 namespace ns_CombatBehaviorFlight_lambda_3763db3e_ctor {
@@ -227,16 +243,6 @@ struct ActorHandle
     uint32_t uiHandle;
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        long remaining = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if ((remaining & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class Actor
 {
@@ -609,10 +615,6 @@ struct SharedHandle {
 
 struct Source;
 
-// The rest of the holder, copied from the source by AITimer_LoadGame.
-struct Tail {
-    void* data;
-};
 
 SharedObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(Source* source) throw();
 void AITimer_LoadGame(Tail* tail, Source* source) throw();
@@ -678,32 +680,8 @@ public:
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 };
 
-class BGSSaveGameBuffer;
 
 
-// A counted reference.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-
-    NiPointer& operator=(T* object)
-    {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            m_pObject = object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public NiRefObject {
@@ -784,22 +762,6 @@ extern "C" bool CombatBehaviorLand_CheckDistance(Cls* self, Cls* other, float* p
 namespace ns_CombatBehaviorPerchAttack_Enter {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-// src: RTTI BSHandleRefObject
-// The low ten bits hold the reference count.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    unsigned int DecRefCount()
-    {
-        const unsigned int uiCount = static_cast<unsigned int>(
-            _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-
-        if ((uiCount & 0x3ff) == 0)
-            DeleteThis();
-
-        return uiCount;
-    }
-};
 
 // src: PC_PDB_2019 NiPointer<T>
 template <class T>
@@ -821,15 +783,7 @@ private:
 };
 
 
-// src: RTTI TESObjectREFR
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
-// src: RTTI Actor
-class Actor : public TESObjectREFR
-{
-};
 
 // src: PC_PDB_2019 BSUntypedPointerHandle<21,5>
 template <unsigned int FREE_LIST_BITS, unsigned int AGE_SHIFT>
@@ -847,23 +801,10 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle() { }
-    BSPointerHandle(const BSPointerHandle& arHandle) : H(arHandle) { }
-    BSPointerHandle& operator=(const BSPointerHandle& arHandle)
-    {
-        H::operator=(arHandle);
-        return *this;
-    }
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-class HandleManager;
 
 template <class T, class M>
 class BSPointerHandleManagerInterface
@@ -989,13 +930,10 @@ public:
 class CombatObject;
 class CombatPath;
 class CombatDisableActionController;
-class CombatInventory;
 class CombatGroup;
-class CombatState;
 class CombatBlackboard;
 class TESCombatStyle;
 class CombatAimController;
-class CombatViewController;
 class CombatArea;
 class CombatTargetSelector;
 class CombatBehaviorController;
@@ -1052,14 +990,6 @@ public:
     bool bInactive;                                  // +0x18c
 };
 
-// src: PC_PDB_2019 CombatBehaviorStack
-class CombatBehaviorStack
-{
-public:
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize;
-    unsigned int uiSize;
-};
 
 // src: PC_PDB_2019 BSTTuple<T1,T2>
 template <class T1, class T2>
@@ -1413,32 +1343,8 @@ public:
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 };
 
-class BGSSaveGameBuffer;
 
 
-// A counted reference.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-
-    NiPointer& operator=(T* object)
-    {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            m_pObject = object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public NiRefObject {
@@ -1945,7 +1851,6 @@ void DiveBombPathController_LoadGame(void* param_rcx, void* param_rdx) {
 // @f4 0x1411544f0
 namespace ns_CombatBehaviorFlight_lambda_f9eeca40_operator_call {
 class Actor;
-class BSFixedString;
 class CombatDisableActionController;
 class CombatPath;
 class NiAVObject;
@@ -2270,14 +2175,6 @@ int CombatBehaviorFlight_lambda_878ac925_operator_call(void* apArg1)
 
 // @f4 0x1411549c0
 namespace ns_CombatBehaviorFlight_lambda_c7f2d1e8_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -3554,17 +3451,9 @@ Cursor* CombatBehaviorStack_Allocate_CombatBehaviorTakeoff(Buffer* buffer, Curso
 // @f4 0x141155ab0
 namespace ns_OpEquals_Apply_uint_Actor {
 
-struct IMovementInterface {
-    virtual ~IMovementInterface();
-};
 
-struct IMovementState : IMovementInterface {};
 
-class ActorState : public IMovementState {
-    uint32_t stateFlags[2];
-};
 
-class Actor : public TESObjectREFR, public MagicTarget, public ActorState {};
 enum FLY_STATE : int;
 
 template <class Object, class Member>
@@ -3660,12 +3549,6 @@ FloatResult CombatUtilities_CheckXYDistance_CombatHandlePtr_Actor_NiPoint3(Float
 // @f4 0x141155b80
 namespace ns_BSTArray_ConstructItems_BSPathingGoal_BSScrapArrayAllocator {
 class ScrapHeap;
-class BSScrapArrayAllocator {
-protected:
-    ScrapHeap* allocator;
-    void* data;
-    uint32_t capacity;
-};
 
 class BSPathingLocation;
 extern void BSPathingLocation_ctor_2(BSPathingLocation* destination, const BSPathingLocation& source) throw();
@@ -3682,10 +3565,6 @@ private:
     unsigned char locationType, flags;
 };
 
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-};
 
 class BSPathingGoal {
     NiPoint3 position;
@@ -3714,10 +3593,6 @@ template void BSTArray<BSPathingGoal, BSScrapArrayAllocator>::ConstructItems<con
 
 // @f4 0x141155cc0
 namespace ns_CombatBehaviorTree_CreateConditionalNode_FLY_STATE {
-// The engine's heap.  src: reasoned name
-struct MemoryManager {
-    char unknown000[1];
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -5139,7 +5014,6 @@ Registrant* AutoRegisterCombatObject_DiveBombPathController_ctor(Registrant* obj
 namespace ns_AutoRegisterCreator_ctor_DiveBombPathController {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class CombatObjectBase;
 class DiveBombPathController;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
@@ -6218,24 +6092,6 @@ void PointerSet57d10::CombatBehaviorFlyingAttack_dtor()
 
 // @f4 0x141157d70
 namespace ns_CombatBehaviorGroundAttack_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -6272,24 +6128,6 @@ void PointerPair57d70::CombatBehaviorGroundAttack_dtor()
 
 // @f4 0x141157dc0
 namespace ns_CombatBehaviorHover_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -6372,24 +6210,6 @@ void CombatBehaviorLand::CombatBehaviorLand_dtor()
 
 // @f4 0x141157e60
 namespace ns_CombatBehaviorLandNearby_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -6426,24 +6246,6 @@ void PointerPair57e60::CombatBehaviorLandNearby_dtor()
 
 // @f4 0x141157ef0
 namespace ns_CombatBehaviorPerchAttack_dtor {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 template <class T>
 class NiPointer
@@ -8731,13 +8533,6 @@ void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
 void BSTArrayHeapAllocator_ctor(void* allocator);
 
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
 
 // Makes objects of a class derived from Base.  src: modding community (Buffout 4 PDB)
 template <class T, class Base>
@@ -8841,12 +8636,6 @@ void BSTArray_Actor_BSTSmallArrayHeapAllocator_1024_DestructItems()
 // @f4 0x141159830
 namespace ns_BSTArray_BSPathingGoal_BSScrapArrayAllocator_DestructItems {
 class ScrapHeap;
-class BSScrapArrayAllocator {
-protected:
-    ScrapHeap* allocator;
-    void* data;
-    uint32_t capacity;
-};
 
 struct PathLocation;
 extern void BSPathingLocation_dtor(PathLocation* location);
@@ -8881,13 +8670,6 @@ void BSTArray<BSPathingGoal, BSScrapArrayAllocator>::DestructItems(
 
 // @f4 0x141159880
 namespace ns_CombatBehaviorFallbackSelector_WeightedRandomChildSelector_Enter {
-// src: PDB 1.10.155
-struct CombatBehaviorStack
-{
-    unsigned char* pBuffer;     // 0x00
-    unsigned int uiBufferSize;  // 0x08
-    unsigned int uiSize;        // 0x0c
-};
 
 // src: PDB 1.10.155
 struct CombatBehaviorThread
@@ -10090,20 +9872,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorOrbitDistant_Exit(void* self
 
 // @f4 0x14115a1d0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorPerchAttack_Exit {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis() throw();
-    long refCount;
-
-    long DecRefCount()
-    {
-        long remaining = _InterlockedDecrement(&refCount);
-        if (remaining == 0)
-            DeleteThis();
-        return remaining;
-    }
-};
 
 template <class T>
 struct NiPointer {
@@ -10642,10 +10410,6 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlyingAttack_GetType()
 
 // @f4 0x14115aa60
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGroundAttack_GetType {
-struct FixedString
-{
-    const char* text;
-};
 
 extern FixedString CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorGroundAttack;
 extern uint32_t CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorGroundAttack;
@@ -10920,11 +10684,6 @@ extern "C" {
     void* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* apLoadGameBuffer);
 }
 
-struct CombatBehaviorStack {
-    unsigned char* pBuffer;   // 0x00
-    unsigned int uiCapacity;  // 0x08
-    unsigned int uiSize;      // 0x0C
-};
 
 class CombatBehaviorThread {
 public:

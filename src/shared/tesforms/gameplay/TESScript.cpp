@@ -29,6 +29,9 @@
 #include "shared/NiRefObj.h"
 #include "shared/PoolState.h"
 #include "shared/ValueChainNode.h"
+#include "BaseFormComponent.h"
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/CriticalSection.h"
 
 // @f4 0x1404e05e0
 namespace ns_TESScript_lambda_3763db3e_ctor {
@@ -221,7 +224,7 @@ void ScriptLocals_ClearActionFlags(Owner* owner)
 
 // @f4 0x1404e07a0
 namespace ns_ScriptLocals_SetActionFlag {
-class TESForm;class Script;struct SCRIPT_LOCAL;struct SCRIPT_EFFECT_DATA;
+class Script;struct SCRIPT_LOCAL;struct SCRIPT_EFFECT_DATA;
 struct ACTION_OBJECT {TESForm* pForm;unsigned int iFlags;};
 class ScriptLocals {
 public:
@@ -378,13 +381,6 @@ namespace ns_ScriptLocals_ClearVariableList {
 
 struct SCRIPT_LOCAL;
 
-// Singly linked list node owning one item.
-template <typename T>
-struct BSSimpleList
-{
-    T m_item;
-    BSSimpleList<T>* m_pkNext;
-};
 
 // Per-instance script variable and action storage.  // src: PDB 1.10.155
 struct ScriptLocals
@@ -450,10 +446,6 @@ void ScriptLocals::ClearVariableList()
 
 // @f4 0x1404e0ce0
 namespace ns_ScriptLocals_CopyActionList {
-class MemoryManager {
-public:
-  void *Allocate(unsigned __int64, unsigned, bool);
-};
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
@@ -463,7 +455,6 @@ static inline void *AllocateSmall() {
   return MemoryManager_Instance_cbuffer.Allocate(16, 0, false);
 }
 
-class TESForm;
 struct ACTION_OBJECT {
   TESForm *pForm;
   unsigned int uiFlags;
@@ -748,8 +739,6 @@ bool ScriptLocals_IsReferenceVariable(Object* object, uint32_t value)
 
 // @f4 0x1404e1320
 namespace ns_ScriptLocals_LoadGame {
-class TESForm;
-class TESObjectREFR;
 class Script;
 
 // src: symbol map (MemoryManager::UpdateInitState)
@@ -934,8 +923,6 @@ class Script;
 struct SCRIPT_LOCAL;
 struct SCRIPT_EFFECT_DATA;
 
-template <class T>
-class BSSimpleList;
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -1109,10 +1096,6 @@ void Script_dtor(Object* apThis)
 
 // @f4 0x1404e1730
 namespace ns_Script_InitializeData {
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESFileArray;
 class TESForm : public BaseFormComponent {
@@ -1868,7 +1851,6 @@ public:
     static uint32_t MemoryManager_Instance_uiinitFence;     // uiinitFence
 };
 
-template <class T> class BSSimpleList;
 struct ACTION_OBJECT;
 struct SCRIPT_LOCAL;
 struct SCRIPT_EFFECT_DATA;
@@ -1930,11 +1912,6 @@ struct ScriptVariable {
     void* cName[2];         // BSStringT<char> name  // src: PDB 1.10.155
 };
 
-template <class T>
-struct BSSimpleList {
-    T m_item;
-    BSSimpleList<T>* m_pkNext;
-};
 
 struct Script {
     char _pad[0x70];
@@ -3274,7 +3251,6 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
 // @f4 0x1404e4170
 namespace ns_Script_GetValue {
 // src: PC_PDB_2019
-class DynamicMemoryManagementPol;
 
 // src: PC_PDB_2019
 template <class CharT, int InlineCapacity, class AllocatorPolicy>
@@ -3831,7 +3807,6 @@ void Script_RemoveDelayedScriptActionReference(void *object) {
 
 // @f4 0x1404e4d40
 namespace ns_Script_RunDelayedScriptActionsOnReferences {
-struct CriticalSection;
 extern "C" __declspec(dllimport) void __stdcall
 EnterCriticalSection(CriticalSection *);
 extern "C" __declspec(dllimport) void __stdcall
@@ -3992,7 +3967,6 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // A form.  src: RTTI
-class TESForm;
 
 // Clears the profiler timers of one script (a function of an unnamed namespace); 0 stops the walk.  src: modding
 // community (Buffout 4 PDB)
@@ -4492,19 +4466,7 @@ public:
     BSContainer::ForEachResult ForEach(F& functor);
 };
 
-// A form.  src: RTTI; layout src: modding community (TESForm, form type at +0x1a)
-class TESForm {
-public:
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-    uint8_t pad1B[0x5];
-};
 
-// Form types.  src: modding community (CommonLibF4 ENUM_FORM_ID values)
-enum ENUM_FORM_ID {
-    kRACE = 0x11,
-    kLCTN = 0x6b
-};
 
 // The game's form tables.  src: RTTI; layout src: reasoned (one array of forms per form type at +0x68)
 class TESDataHandler {
@@ -4531,7 +4493,6 @@ void TESDataHandler::TESDataHandler_ForEachFormOfType_BSContainer_ForEachResult_
 
 // @f4 0x1404e5ab0
 namespace ns_ConcreteFormFactory_Script_22_ctor {
-class TESForm;
 class Script;
 
 // Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
@@ -4726,7 +4687,6 @@ void BSSimpleList_ScriptVariable_dtor(ListNode* list)
 
 // @f4 0x1404e5e30
 namespace ns_ConcreteFormFactory_Script_22_dtor {
-class TESForm;
 class Script;
 
 // Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
@@ -5980,11 +5940,6 @@ void BSSimpleList_SCRIPT_REFERENCED_OBJECT_Remove(ListNode* list, void* const* i
 
 // @f4 0x1404e6b90
 namespace ns_BSSimpleList_ACTION_OBJECT_RemoveAll {
-struct ListNode
-{
-    void* item;
-    ListNode* next;
-};
 
 struct ItemList
 {
@@ -6015,11 +5970,6 @@ void BSSimpleList_ACTION_OBJECT_RemoveAll(ItemList* list, NodeCallback callback,
 
 // @f4 0x1404e6c20
 namespace ns_BSSimpleList_SCRIPT_LOCAL_RemoveAll {
-struct ListNode
-{
-    void* item;
-    ListNode* next;
-};
 
 struct ItemList
 {
@@ -6186,7 +6136,6 @@ struct ListNode
     ListNode* next;
 };
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void BSSimpleList_SCRIPT_LOCAL_dtor(ListNode* node);

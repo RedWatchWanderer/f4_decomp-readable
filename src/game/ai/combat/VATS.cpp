@@ -30,6 +30,18 @@
 #include "shared/HandleOwner.h"
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
+#include "shared/RefObj.h"
+#include "NiPointer.h"
+#include "shared/RefCounted.h"
+#include "NiAVObject.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "shared/FindTriangleForLocationFilter.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "shared/ArrayEqualFunctor.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSTEventSource.h"
+#include "shared/BGSEquipIndex.h"
+#include "shared/TESObjectWEAP.h"
 
 // @f4 0x140fdf760
 namespace ns_VATS_lambda_3917b636_operator_call {
@@ -72,12 +84,8 @@ namespace ns_VATSCommand_ctor {
 
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 
-class Actor;
 class bhkNPCollisionObject;
-class NiAVObject;
 class SpellItem;
-class TESForm;
-class TESObjectREFR;
 class TESAmmo;
 template <class T> class NiPointer;
 
@@ -399,10 +407,6 @@ VATSCommand::VATSCommand(const VATSCommand& rhs)
 namespace ns_VATSCommand_dtor {
 extern "C" void HitData_dtor(void* self);
 
-struct RefCounted {
-    void* vtable;
-    long refCount;
-};
 
 struct Object {
     uint64_t unk00;
@@ -439,12 +443,6 @@ template <class T, class Buffer>
 struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Buffer> > {
   BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_VATS = static_cast<T *>(this); }
 };
-template <class T> struct BSTEventSource;
-template <class T> class BSTEventSink {
-public:
-  virtual ~BSTEventSink() {}
-  virtual unsigned ProcessEvent(const T &aEvent, BSTEventSource<T> *apSource) = 0;
-};
 class WeaponFiredEvent;
 class ProjectileBeginUpdateEvent;
 class TESHitEvent;
@@ -453,7 +451,6 @@ class Projectile;
 class TESIdleForm;
 class BSLight;
 class TESObjectREFR;
-class Actor;
 class VATSCameraContext;
 extern VATSCameraContext VATSUtils_CameraContext;
 
@@ -1196,13 +1193,7 @@ struct SmartPointerCommand
 	VATSCommand* object;
 };
 
-class BGSEquipIndex
-{
-public:
-	unsigned int index;
-};
 
-class TESObjectWEAP;
 
 template <class T>
 class BGSObjectInstanceT
@@ -1261,7 +1252,6 @@ public:
 	uint32_t iHandle;
 };
 
-class TESObjectREFR;
 
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H
@@ -1271,38 +1261,7 @@ public:
 	BSPointerHandle& operator=(const BSPointerHandle& arOther) { H::operator=(arOther); return *this; }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer& operator=(T* pObject)
-	{
-		T* pOld = m_pObject;
-		if (pOld != pObject)
-		{
-			if (pObject)
-				pObject->IncRefCount();
-			m_pObject = pObject;
-			if (pOld)
-				pOld->DecRefCount();
-		}
-		return *this;
-	}
-	NiPointer& operator=(const NiPointer& ptr) { return operator=(ptr.m_pObject); }
 
-	T* m_pObject;
-};
-
-class NiAVObject : public NiRefObject
-{
-public:
-	void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-	void DecRefCount()
-	{
-		if (_InterlockedDecrement((long*)&m_uiRefCount) == 0)
-			DeleteThis();
-	}
-};
 
 class TBO_InstanceData
 {
@@ -1311,8 +1270,6 @@ public:
 	uint32_t uiRefCount;
 };
 
-class TESForm;
-class TESObjectWEAP;
 
 class BGSObjectInstance
 {
@@ -1344,11 +1301,6 @@ public:
 
 struct BSTSmartPointerIntrusiveRefCount;
 
-class BGSEquipIndex
-{
-public:
-	uint32_t uiIndex;
-};
 
 class Actor
 {
@@ -1443,41 +1395,7 @@ void RefTracker::VATS_InitVATSActor(TESObjectREFR* candidate)
 
 // @f4 0x140fe06c0
 namespace ns_VATS_ClearVATSActors {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-
-    inline NiPointer() : m_pObject(0) {}
-
-    inline NiPointer<T>& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            if (apObject)
-            {
-                apObject->IncRefCount();
-            }
-            T* pOld = m_pObject;
-            m_pObject = apObject;
-            if (pOld)
-            {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-};
 
 class VATS
 {
@@ -1705,7 +1623,6 @@ bool VATS_GetCurrentAction(Obj* self, Ref** out) {
 
 // @f4 0x140fe3760
 namespace ns_VATS_SetFirstProjectile {
-class NiAVObject;
 class VATSCommand;
 
 class NiRefObject {
@@ -2043,13 +1960,6 @@ public:
     float z;
 };
 
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class BGSCameraShot {
 public:
@@ -2152,12 +2062,6 @@ void VATS_SetForceCameraPath(void* self, long long v) {
 
 // @f4 0x140fe3da0
 namespace ns_VATS_GetUpdateMult {
-// A form with its type byte at 0x1a (0x41 = actor).
-struct Form
-{
-    uint8_t unk00[0x1a];
-    uint8_t formType; // 0x1a
-};
 
 extern Form* TESObjectREFR_pPlayerRefr; // the player
 
@@ -2947,11 +2851,9 @@ void VATS_LoadGame(Component* component, LoadStream* stream)
 namespace ns_VATS_FreeHeadAction {
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 
-class Actor;
 class BSLight;
 class Projectile;
 class TESIdleForm;
-class TESObjectREFR;
 class VATSCameraContext;
 class VATSCommand;
 class WeaponFiredEvent;
@@ -3489,19 +3391,6 @@ public:
     static float PredictVATSCommandHealthDamage(const BSTSmartPointer<VATSCommand>& aspCommand);
 };
 
-template <class T>
-class BSTArrayIterator {
-public:
-    BSTArrayIterator(T* apPtr) : pPtr(apPtr) {}
-    T& operator*() const { return *pPtr; }
-    BSTArrayIterator& operator++()
-    {
-        ++pPtr;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& rhs) const { return pPtr != rhs.pPtr; }
-    T* pPtr;
-};
 
 struct VATSCommandArray : BSTArrayHeapAllocator, BSTArrayBase {
     typedef BSTSmartPointer<VATSCommand> T;
@@ -3569,48 +3458,12 @@ bool VATS::CalculateProbableKillShot(Actor* apTarget)
 
 // @f4 0x140fe6aa0
 namespace ns_VATS_ClearCurrentCamera {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    volatile long m_uiRefCount;
-};
-
-// Reference count in the low ten bits, handle state above them.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&m_uiRefCount, -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class Projectile : public TESForm, public BSHandleRefObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -3901,10 +3754,6 @@ struct Cls {
     void* unk00;
 };
 
-struct RefCounted {
-    void* vtable;
-    volatile long refCount;
-};
 
 struct Out {
     uint64_t unk00;
@@ -3943,7 +3792,6 @@ class BSNavmeshInfo;
 class BSPathingAvoidNodeArray;
 class BGSInventoryList;
 class ExtraDataList;
-class NiAVObject;
 
 // src: PC_PDB_2019 pointer layout for the two references.
 template <class T>
@@ -3975,24 +3823,11 @@ public:
     FormType formType;
 };
 
-// src: RTTI reference interfaces.
-class BSHandleRefObject : public NiRefObject {};
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 
 
@@ -4073,12 +3908,6 @@ private:
     T* ptr;
 };
 
-// src: RTTI and pathing location and filter members.
-struct FindTriangleForLocationFilter
-{
-    virtual ~FindTriangleForLocationFilter() throw() {}
-    virtual bool IsValidTri(const NiPoint3&, const BSNavmesh&, uint16_t, const NiPoint3&) = 0;
-};
 
 struct FindTriangleForLocationTraversableFilter : FindTriangleForLocationFilter
 {
@@ -5283,7 +5112,6 @@ uint32_t BSTArray_Add_VATSCommand(ObjectPointerArray* array, ReferencedObject* o
 
 // @f4 0x140fe9cf0
 namespace ns_AddUnique_BSTObjectArenaScrapAlloc_32 {
-class TESObjectREFR;
 class ScrapHeap;
 
 template <unsigned IndexBits, unsigned AgeBits>
@@ -5296,9 +5124,6 @@ class BSPointerHandle {
     Handle handle;
 };
 
-struct BSTObjectArenaScrapAllocBase {
-    ScrapHeap* heap;
-};
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 
@@ -5328,10 +5153,6 @@ public:
     }
 };
 
-template <class T, class U>
-struct ArrayEqualFunctor {
-    bool operator()(const T& lhs, const U& rhs) const;
-};
 
 template <class T, class Equal, class Allocator, class U, unsigned PageSize>
 unsigned Find(const BSTObjectArena<T, Allocator, PageSize>& arena, const U& value, const Equal& equal);
@@ -6783,11 +6604,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AVIValidateGoalFunctor@@)
 class IValidateGoalFunctor : public BSIntrusiveRefCounted {
@@ -6843,11 +6659,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AVIValidateGoalFunctor@@)
 class IValidateGoalFunctor : public BSIntrusiveRefCounted {
@@ -7142,7 +6953,6 @@ class BGSCameraPath;
 class ImageSpaceModifierInstanceForm;
 class ImageSpaceModifierInstanceRB;
 class VATSCommand;
-template <class T> class BSSimpleList;
 
 class BGSCameraShot
 {
@@ -7568,9 +7378,6 @@ float BGSCameraShot_GetTargetTimeMult(C* self)
 
 // @f4 0x140fec8a0
 namespace ns_BSTArray_Insert_VATSCommand {
-struct RefObj {
-    uint32_t refCount;
-};
 
 struct RefArray {
     BSTArrayHeapAllocator alloc;

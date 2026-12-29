@@ -1,15 +1,15 @@
 #include "f4_common.h"
 #include "fields/Actor.h"
+#include "BSFixedString.h"
+#include "TESObjectREFR.h"
 typedef uint64_t vfunc_t(...);
 
 class AIProcess;
 class Actor;
 class BGSDialogueBranch;
-class BSFixedString;
 enum DIALOGUE_SUBTYPE {};
 enum DIALOGUE_TYPE {};
 class PlayerCharacter;
-class TESObjectREFR;
 class UI;
 bool HasOptionalByteAt10Offset576(unsigned char const *const *);
 namespace InterfaceStrings { ::BSFixedString const & QTerminalMenu(); }

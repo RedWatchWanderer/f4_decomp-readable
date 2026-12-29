@@ -52,7 +52,6 @@ namespace ns_hkImage_Descriptor_ctor_2 {
 // the container heap allocator instance
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-struct hkContainerHeapAllocator;
 
 template <class T, class Allocator>
 struct hkArray
@@ -92,18 +91,6 @@ hkImage::Descriptor::Descriptor(const Descriptor& other)
 
 // @f4 0x1420386d0
 namespace ns_hkImage_Descriptor_isInterleaved {
-template <typename T>
-class hkArray
-{
-public:
-    int getSize() const { return m_size; }
-    T& operator[](int i) { return m_data[i]; }
-    const T& operator[](int i) const { return m_data[i]; }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 struct hkImage
 {
@@ -355,11 +342,6 @@ int hkMath_max2_int_int_hkImage(int apArg1, int apArg2)
 
 // @f4 0x142038970
 namespace ns_hkArrayUtil_constructWithArray_hkImage_ChannelInfo {
-template <class ENUM, class STORAGE>
-class hkEnum {
-public:
-    STORAGE m_storage;
-};
 
 class hkImage {
 public:
@@ -729,17 +711,7 @@ HashSlot* hkArrayBase_hkImage_ChannelInfo_reserve(HashTable* table, HashSlot* sl
 namespace ns_hkArrayBase_hkImage_ChannelInfo_copyFromArray {
 // src: PC_PDB_2019 0x142038fc0
 
-class hkMemoryAllocator;
 
-// src: Havok (hkResult)
-struct hkResult
-{
-public:
-    hkResult() {}
-    hkResult(int value) : m_enum(value) {}
-
-    int m_enum;
-};
 
 namespace hkTrait
 {

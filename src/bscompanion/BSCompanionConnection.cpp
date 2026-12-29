@@ -18,13 +18,14 @@
 #include <vector>
 #include <memory>
 #include "shared/CopyableBlock.h"
+#include "shared/BSSemaphore.h"
+#include "shared/BSPrecisionTimer.h"
 
 // @f4 0x141b0ab70
 namespace ns_BSCompanionConnection_ctor {
 extern "C" __declspec(dllimport) void* __stdcall CreateSemaphoreA(void* apAttributes, long aiInitialCount,
                                                                   long aiMaximumCount, const char* apName);
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int32_t* apState);
@@ -212,16 +213,7 @@ extern "C" void Json_Value_dtor(void* value);
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* hSemaphore, int count, void* previous);
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject);
 
-struct BSSemaphore  // src: PDB 1.10.155
-{
-    void* hSemaphore;
-};
 
-struct BSPrecisionTimer  // src: PDB 1.10.155
-{
-    __int64 iStartTime;
-    __int64 iTargetTime;
-};
 
 struct BSByteBuffer  // src: PDB 1.10.155
 {

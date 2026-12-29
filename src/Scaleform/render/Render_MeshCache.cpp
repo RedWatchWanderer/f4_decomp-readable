@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "shared/AllocInfo.h"
 #include "shared/Matrix3x4.h"
+#include "shared/TableEntry.h"
 
 // @f4 0x14243bc70
 namespace ns_Scaleform_HashSetBase_RemoveAlt_MeshCacheItem {
@@ -457,12 +458,6 @@ public:
 
 extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
 
-struct TableEntry
-{
-    unsigned long long key;
-    void* value;
-    void* next;
-};
 
 struct TableData
 {
@@ -516,12 +511,6 @@ public:
 
 extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
 
-struct TableEntry
-{
-    unsigned long long key;
-    void* value;
-    void* next;
-};
 
 struct TableData
 {
@@ -575,12 +564,6 @@ public:
 
 extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
 
-struct TableEntry
-{
-    unsigned long long key;
-    void* value;
-    void* next;
-};
 
 struct TableData
 {
@@ -1620,12 +1603,6 @@ public:
 
 extern HeapAllocator* Scaleform_Memory_pGlobalHeap;
 
-struct TableEntry
-{
-    unsigned long long key;
-    void* value;
-    void* next;
-};
 
 struct TableData
 {

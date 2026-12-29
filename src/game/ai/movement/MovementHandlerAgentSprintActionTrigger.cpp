@@ -13,6 +13,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/TwoPointers.h"
+#include "shared/MovementAgent.h"
 
 // @f4 0x140f39500
 namespace ns_MovementHandlerAgentSprintActionTrigger_lambda_3763db3e_ctor {
@@ -219,7 +220,6 @@ uint8_t MovementHandlerAgentSprintActionTrigger_QClassAgentSaveType()
 // @f4 0x140f39790
 namespace ns_MovementHandlerAgentSprintActionTrigger_RegisterWithController {
 class IMovementControllerRegisterInterface;
-class BSFixedString;
 
 class IMovementControllerRegisterInterface
 {
@@ -621,10 +621,6 @@ struct ResultObject
     ResultShared shared;
 };
 
-struct FixedString
-{
-    void* data;
-};
 
 struct ActionData
 {
@@ -848,10 +844,8 @@ LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_Mov
 
 // @f4 0x140f3a2d0
 namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentSprintActionTrigger {
-class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
-class MovementAgent;
 class MovementHandlerAgentSprintActionTrigger;
 
 // The interface of a factory that creates objects of type T.  src: RTTI

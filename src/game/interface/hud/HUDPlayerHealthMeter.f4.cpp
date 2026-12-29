@@ -3,6 +3,8 @@
 #include "BSSpinLock.h"
 #include <new>
 #include "BSTArray.h"
+#include "BSTEventSink.h"
+#include "shared/BSTValueRequestEvent.h"
 
 // @f4 0x140a81ac0
 namespace ns_HUDPlayerHealthMeter_UpdateRadsBar {
@@ -141,12 +143,6 @@ namespace BSTGlobalEvent {
 }
 struct CurrentRadsPercentOfLethal;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();
@@ -216,14 +212,7 @@ namespace BSTGlobalEvent {
     template <class T> class EventSource;
 }
 struct CurrentRadsPercentOfLethal;
-template <class T> class BSTValueRequestEvent;
 
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
 
 struct EventSourceSingleton {
     EventSourceSingleton();

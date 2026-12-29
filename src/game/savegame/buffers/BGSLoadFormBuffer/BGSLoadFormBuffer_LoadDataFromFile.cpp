@@ -1,6 +1,8 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "Setting.h"
+#include "TESForm.h"
+#include "shared/BGSChangeFlags.h"
 
 enum MEM_CONTEXT
 {
@@ -59,7 +61,6 @@ public:
     unsigned int uiSize;
 };
 
-class TESForm;
 class BSFile;
 
 class BGSSaveLoadFile
@@ -105,7 +106,6 @@ namespace BGSSaveLoadUtilities
     };
 }
 
-class BGSChangeFlags { public: int iFlags; };
 struct BGSSaveLoadFormInfo { unsigned char cData; };
 
 class BGSLoadGameBuffer

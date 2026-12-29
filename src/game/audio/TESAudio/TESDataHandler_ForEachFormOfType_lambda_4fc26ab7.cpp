@@ -9,6 +9,8 @@
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "ENUM_FORM_ID.h"
+#include "shared/BSTArrayConstIterator.h"
+#include "shared/BSISoundCategory.h"
 
 namespace BSContainer
 {
@@ -20,16 +22,6 @@ namespace BSContainer
     };
 }
 
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    explicit BSTArrayConstIterator(const T* apItem) : pItem(apItem) {}
-    bool operator!=(const BSTArrayConstIterator& arRhs) const { return pItem != arRhs.pItem; }
-    BSTArrayConstIterator& operator++() { ++pItem; return *this; }
-    const T& operator*() const { return *pItem; }
-    const T* pItem;
-};
 
 template <class T>
 inline BSTArrayConstIterator<T> begin(const BSTArray<T, BSTArrayHeapAllocator>& arArray)
@@ -62,12 +54,6 @@ public:
     BSTArray<TESForm*, BSTArrayHeapAllocator> pFormArrayA[159]; // 0x68
 };
 
-// src: PC_PDB_2019 (BSISoundCategory: virtual interface base of BGSSoundCategory at +0x30)
-class BSISoundCategory
-{
-public:
-    virtual ~BSISoundCategory();
-};
 
 // src: PC_PDB_2019 (TESFullName: BaseFormComponent + BSFixedString, size 0x10)
 class TESFullName : public BaseFormComponent

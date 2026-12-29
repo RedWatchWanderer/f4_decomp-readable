@@ -3,16 +3,10 @@
 #include <cmath>
 #include <math.h>
 #include "shared/NiAnimationKey.h"
+#include "shared/NiQuaternion.h"
 
 // @f4 0x141c520a0
 namespace ns_NiStepRotKey_Interpolate {
-class NiQuaternion
-{
-public:
-    NiQuaternion& operator=(const NiQuaternion& quat) { w = quat.w; x = quat.x; y = quat.y; z = quat.z; return *this; }
-
-    float w, x, y, z;
-};
 
 class NiRotKey : public NiAnimationKey
 {

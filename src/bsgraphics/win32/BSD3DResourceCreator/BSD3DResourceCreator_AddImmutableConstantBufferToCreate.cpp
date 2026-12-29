@@ -2,6 +2,8 @@
 #include <windows.h>
 #include <string.h>
 #include <new>
+#include "shared/BSTAtomicValue.h"
+#include "BSNonReentrantSpinLock.h"
 
 extern char MemoryManager_Instance_cbuffer[];          // cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
@@ -61,7 +63,6 @@ public:
     HANDLE hEvent;
 };
 
-template <class T> struct BSTAtomicValue;
 
 template <> struct BSTAtomicValue<unsigned int>
 {
@@ -79,11 +80,6 @@ template <> struct BSTAtomicValue<unsigned __int64>
     unsigned __int64 value;   // name is a guess
 };
 
-class BSNonReentrantSpinLock
-{
-public:
-    unsigned int uiLockCount;   // name is a guess
-};
 
 namespace BSGraphics
 {

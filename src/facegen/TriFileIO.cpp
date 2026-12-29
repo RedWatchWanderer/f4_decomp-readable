@@ -251,7 +251,6 @@ float FffTriFileDataS_GetDMScale(ScaledHolder* holder, uint32_t index)
 
 // @f4 0x1429349d0
 namespace ns_FffTriFileDataS_GetDMName {
-class BSFixedString;
 
 void BSFixedString_ctor_char(BSFixedString* str, const char* text);
 void atexit_atonexit(void* arg);
@@ -259,14 +258,6 @@ void atexit_atonexit(void* arg);
 extern uint8_t atexit_BSFixedString_QEmptyString_empty;
 extern BSFixedString BSFixedString_QEmptyString_empty;
 
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apText);
-    ~BSFixedString();
-
-    void* pData;
-};
 
 inline BSFixedString const& BSShaderDataEmptyPath()
 {
@@ -922,20 +913,6 @@ namespace ns_BSTArray_char_BSScrapArrayAllocator_ctor_TriFileIO {
 
 class ScrapHeap;
 
-// src: PDB 1.10.155 (members, the constructor, the destructor and QBuffer, with the bodies of the game's own copies
-// 0x140013d30, 0x140013f20 and 0x140011fd0); a private stand-in until include/ has it
-class BSScrapArrayAllocator
-{
-public:
-    BSScrapArrayAllocator() : pScrapHeap(0), pBuffer(0), uiAllocSize(0) {}
-    ~BSScrapArrayAllocator() {}
-
-    void* QBuffer() { return pBuffer; }
-
-    ScrapHeap* pScrapHeap;
-    void* pBuffer;
-    unsigned int uiAllocSize;
-};
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: the constructor, InitialReserve, InitialSetup
 // and ConstructDefaultItems and their parameters); the private members with their bodies as the template defines them
@@ -1005,20 +982,6 @@ struct ShortVert
     short unknown000[0x3];
 };
 
-// src: PDB 1.10.155 (members, the constructor, the destructor and QBuffer, with the bodies of the game's own copies
-// 0x140013d30, 0x140013f20 and 0x140011fd0); a private stand-in until include/ has it
-class BSScrapArrayAllocator
-{
-public:
-    BSScrapArrayAllocator() : pScrapHeap(0), pBuffer(0), uiAllocSize(0) {}
-    ~BSScrapArrayAllocator() {}
-
-    void* QBuffer() { return pBuffer; }
-
-    ScrapHeap* pScrapHeap;
-    void* pBuffer;
-    unsigned int uiAllocSize;
-};
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: the constructor, InitialReserve, InitialSetup
 // and ConstructDefaultItems and their parameters); the private members with their bodies as the template defines them
@@ -1426,13 +1389,6 @@ void NiCamera::BSTArray_FR2Vect3TC_float_BSScrapArrayAllocator_Clear(bool enable
 namespace ns_BSTArray_FffTriStatMorphS_BSTArrayHeapAllocator_ConstructDefaultItems {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* pString;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase

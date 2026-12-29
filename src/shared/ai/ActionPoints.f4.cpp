@@ -5,6 +5,7 @@
 #include "BSTSingletonSDM.h"
 #include "Setting.h"
 #include "BSSpinLock.h"
+#include "NiPointer.h"
 
 // @f4 0x140699380
 namespace ns_ActionPoints_AdjustActionPoints {
@@ -14,36 +15,6 @@ public:
     static bool IsGodMode();
 };
 
-template<class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-
-    NiPointer(const NiPointer& arOther)
-    {
-        // Q14: copy through a local; the member-initializer form does not match
-        T* pObject = arOther.m_pObject;
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 class VATSCommand;
 class VATSCameraContext;

@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include <float.h>
 #include <stdlib.h>
+#include "shared/CombatBlackboardKey.h"
 
 // src: PC_PDB_2019 0x140768570
 class Pathing
@@ -40,7 +41,6 @@ struct BSAutoReadLockPolicy
     static void Unlock(LockType& lock) { lock.UnlockRead(); }
 };
 
-template<class T> class CombatBlackboardKey;
 extern CombatBlackboardKey<AITimeStamp> CombatOffNavmeshTimeStampKey; // src: reasoned, time of leaving the navmesh
 
 // src: PC_PDB_2019 class name, fields inferred from the key lookup

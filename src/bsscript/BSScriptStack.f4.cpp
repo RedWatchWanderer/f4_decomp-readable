@@ -16,9 +16,6 @@
 
 // @f4 0x142701ff0
 namespace ns_BSScript_StackFrame_PreSave {
-class BSFixedString {
-  const char *data;
-};
 
 namespace BSScript {
 class Variable {
@@ -196,14 +193,6 @@ void StackFrame::PreSave(IVMSaveLoadInterface &akSaveLoadInterface,
 
 // @f4 0x142704120
 namespace ns_BSScript_Stack_ConvertToStackTrace {
-class BSFixedString {
-  const char *data;
-
-public:
-  BSFixedString();
-  BSFixedString(const BSFixedString &);
-  ~BSFixedString();
-};
 struct BSTObjectArenaScrapAlloc {
   void *heap;
   void *Allocate(unsigned) const;
@@ -526,17 +515,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PDB 1.10.155 (class BSFixedString, member pData, the constructors, the destructor and QString; the
-// size, 0x8; the shared header does not declare its members yet)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;   // 0x00
-};
 
 // src: PDB 1.10.155 (struct BSIntrusiveRefCounted, member uiRefCount, IncRef and DecRef; the size, 0x4)
 struct BSIntrusiveRefCounted
@@ -1008,14 +986,6 @@ namespace ns_BSScript_Stack_PushBlankFrame {
 // src: PDB 1.10.155 (namespace, class, struct, enumeration, member, method, virtual function and template argument names, the
 // layouts of the stand-in types; untouched ranges are gaps named by their offset)
 
-// src: PDB 1.10.155 (class, member, IncRef and DecRef)
-struct BSIntrusiveRefCounted
-{
-    unsigned int IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
-
-    unsigned int uiRefCount;  // 00
-};
 
 // src: PDB 1.10.155 (policy, Acquire and Release with their parameters)
 template <class T>
@@ -1573,14 +1543,6 @@ namespace ns_BSScript_Stack_DumpFrameDebugInfo {
 // with its value) to a script error log.
 // src: reasoned from the error log calls and the frame/page walks
 
-class BSFixedString
-{
-public:
-	~BSFixedString();
-	const char* QString() const;
-
-	void* data;
-};
 
 // Empty string, built by its own constructor.
 class CachedString_BSFixedString_ctor : public BSFixedString
@@ -2049,18 +2011,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PC_PDB_2019 0x141b41ca0, 0x141b41e60, 0x141b41e70, 0x141b41fe0; src: PDB 1.10.155 (its member)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSFixedString& operator<<(const char* apString);
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 
 // src: PDB 1.10.155 (class, the reference count, IncRef and DecRef)

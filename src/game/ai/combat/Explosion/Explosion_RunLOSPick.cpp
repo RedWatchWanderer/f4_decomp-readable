@@ -6,6 +6,8 @@
 #include "NiPoint3A.h"
 #include "BSPointerHandle.h"
 #include <math.h>
+#include "NiTransform.h"
+#include "NiObjectNET.h"
 
 class NiAVObject;
 class Explosion;
@@ -19,16 +21,8 @@ struct hknpRayCastQueryResult;
 // The world bound of a 3D object: its centre and radius.
 class NiNode;
 
-struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
 struct NiBound { NiPoint3 m_kCenter; int m_iRadiusAsInt; };
 
-class NiObjectNET : public NiRefObject
-{
-public:
-    const char* m_kName;
-    void* m_spControllers;
-    void* m_pExtraData;
-};
 
 class NiAVObject : public NiObjectNET
 {

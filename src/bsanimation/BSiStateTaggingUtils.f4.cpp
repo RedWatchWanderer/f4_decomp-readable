@@ -2,10 +2,12 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "shared/hkbVariableBindingSet.h"
+#include "shared/hkbGeneratorPartitionInfo.h"
+#include "shared/hkbEvent.h"
 
 // @f4 0x1418b1300
 namespace ns_iStateTaggingFunctor_CheckStateInfo {
-class hkbVariableBindingSet;
 class hkbEventPayload;
 class hkbEventPropertyArray;
 class hkbGeneratorSyncInfo;
@@ -37,15 +39,6 @@ public:
     hkbNodeInfo* m_nodeInfo;
 };
 
-// src: Reasoned layout from the partition and bone mask operations.
-class hkbGeneratorPartitionInfo
-{
-public:
-    hkUint32 m_boneMask[8];
-    hkUint32 m_partitionMask;
-    hkInt16 m_numBones;
-    hkInt16 m_numMaxPartitions;
-};
 
 class hkbGenerator : public hkbNode
 {
@@ -56,14 +49,6 @@ public:
     hkBool m_isSyncInfoValid;
 };
 
-// src: Reasoned name for the event's ID, payload, and sender fields.
-class hkbEvent
-{
-public:
-    int m_id;
-    hkbEventPayload* m_payload;
-    const hkbNode* m_sender;
-};
 
 // src: PC_PDB_2019 0x1418b1300
 class hkbStateMachine : public hkbGenerator

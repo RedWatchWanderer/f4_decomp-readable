@@ -2,13 +2,15 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "NiAVObject.h"
+#include "BSPointerHandle.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x1405911d0
 namespace ns_BGSScene_FindCenterPointFunctor_operator_call {
 class TESObjectREFR;
 class TESQuest;
 class BGSBaseAlias;
-class NiAVObject;
 
 namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 class BSHandleRefObject {
@@ -25,13 +27,6 @@ public:
 template <unsigned Bits, unsigned Age> class BSUntypedPointerHandle {
 public:
   unsigned value;
-};
-template <class T, class Base> class BSPointerHandle : public Base {
-public:
-  typedef Base HandleBase;
-public:
-  BSPointerHandle() { value = 0; }
-  BSPointerHandle(const BSPointerHandle &other) { value = other.value; }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectHandle;
@@ -89,7 +84,6 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(

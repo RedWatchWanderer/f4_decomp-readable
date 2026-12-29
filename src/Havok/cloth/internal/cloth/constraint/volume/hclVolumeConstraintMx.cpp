@@ -3,6 +3,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include <math.h>
+#include "shared/hclConstraintSet.h"
 
 // @f4 0x142011350
 namespace ns_hclVolumeConstraintMx_calculateSinglesFramePosition {
@@ -52,14 +53,6 @@ void hclVolumeConstraint::hclVolumeConstraintMx_calculateSinglesFramePosition(Lo
 
 // @f4 0x142011510
 namespace ns_hclVolumeConstraintMx_applySinglesForces {
-class hclConstraintSet {
-public:
-    void* m_vtable;
-    uint32_t m_memSizeAndRefCount;
-    uint32_t m_pad0C;
-    const char* m_name;
-    uint64_t m_constraintId;
-};
 
 class hclVolumeConstraintMx : public hclConstraintSet {
 public:

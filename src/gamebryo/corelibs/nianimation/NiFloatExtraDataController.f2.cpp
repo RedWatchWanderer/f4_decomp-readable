@@ -5,10 +5,10 @@
 #include <stddef.h>
 #include <intrin.h>
 #include <float.h>
+#include "NiObjectNET.h"
 
 // @f4 0x141c25c70
 namespace ns_NiTimeController_DontDoUpdate {
-class NiObjectNET;
 
 class NiObject {
 public:

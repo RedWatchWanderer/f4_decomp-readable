@@ -18,6 +18,7 @@
 #include "Setting.h"
 #include "TESForm.h"
 #include "stddef.h"
+#include "shared/BGSEquipIndex.h"
 
 class Actor;
 class ActorValueInfo;
@@ -367,10 +368,6 @@ public:
     T* GetObject() const { return static_cast<T*>(object); }
 };
 
-class BGSEquipIndex {
-public:
-    unsigned index;
-};
 
 namespace BGSBodyPartDefs {
     enum LIMB_ENUM { NoLimb = -1, Torso, Head, LimbCount = 26 };

@@ -14,6 +14,8 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "shared/IFormFactory.h"
+#include "shared/TESCondition.h"
 
 // @f4 0x140306cf0
 namespace ns_BGSTerminal_lambda_3763db3e_ctor {
@@ -1567,26 +1569,8 @@ Obj* BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_ctor(Obj* self)
 
 // @f4 0x140308dd0
 namespace ns_ConcreteFormFactory_BGSTerminal_55_ctor {
-class TESForm;
 class BGSTerminal;
 
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
 
 // IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
 void IFormFactory_dtor(IFormFactory* factory);
@@ -1732,7 +1716,6 @@ Outer_BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_dtor::~Outer_BSTArray_
 
 // @f4 0x140308f90
 namespace ns_ConcreteFormFactory_BGSTerminal_55_dtor {
-class TESForm;
 class BGSTerminal;
 
 // Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
@@ -2221,9 +2204,6 @@ class BGSLocalizedString {
     const char* data;
 };
 struct TESConditionItem;
-class TESCondition {
-    TESConditionItem* head;
-};
 extern void BGSLocalizedString_ctor(BGSLocalizedString* text) throw();
 extern void TESCondition_ctor(TESCondition* conditions) throw();
 

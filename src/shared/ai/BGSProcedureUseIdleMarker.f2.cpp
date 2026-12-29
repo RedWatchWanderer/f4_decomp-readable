@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <float.h>
 #include <math.h>
+#include "shared/HandleManager.h"
 
 // @f4 0x14070a020
 namespace ns_BGSProcedureUseIdleMarkerExecState_ProcessLow {
@@ -95,7 +96,6 @@ struct BSHandleEntry {
 
 extern BSHandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {

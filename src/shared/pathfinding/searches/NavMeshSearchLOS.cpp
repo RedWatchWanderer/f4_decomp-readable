@@ -9,6 +9,7 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14078a8d0
 namespace ns_NavMeshSearchLOS_ctor {
@@ -837,10 +838,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 {
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 template <class T, class RefManager>
 class BSTSmartPointer

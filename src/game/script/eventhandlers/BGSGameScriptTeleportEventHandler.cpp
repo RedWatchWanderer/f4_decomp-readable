@@ -8,15 +8,10 @@
 #include "BSSpinLock.h"
 #include "hkPlanarPrelude.h"
 #include "shared/Member18_Object.h"
+#include "shared/RefCountedObject.h"
 
 // @f4 0x14146c010
 namespace ns_GameScript_TeleportEventHandler_ctor {
-// Intrusively reference-counted object (count at +8, deleting destructor in slot 0).
-class RefCountedObject {
-public:
-    virtual ~RefCountedObject();
-    long refCount;
-};
 
 // Smart pointer that adds a reference to the new object before releasing the old one.
 template <class T>

@@ -29,6 +29,11 @@
 #include "shared/NiRefObj.h"
 #include "shared/Part.h"
 #include "shared/PointerPair.h"
+#include "shared/InputEvent.h"
+#include "TESObjectREFR.h"
+#include "BSTSingletonImplicit.h"
+#include "shared/BGSEquipIndex.h"
+#include "AIProcess.h"
 
 // @f4 0x140f421e0
 namespace ns_PlayerControls_lambda_3917b636_operator_call {
@@ -640,7 +645,6 @@ float PlayerControls_GetLerpGraphValue(const SampleTable& table, int channel, fl
 // @f4 0x140f42ef0
 namespace ns_PlayerControls_CanPerformAction {
 // Private types until the shared headers define them.
-class TESObjectREFR;
 class BGSAction;
 enum DEFAULT_OBJECT { DEFAULT_OBJECT_NONE = 0 };
 
@@ -657,10 +661,6 @@ public:
     BGSAction* objects[1];
 };
 
-template <class T>
-struct BSTSingletonImplicit {
-    static T& QInstance() throw();
-};
 
 class ActionInput {
 public:
@@ -1286,7 +1286,6 @@ struct SettingNode {
         return setting;
     }
 };
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, unsigned*);
@@ -2007,9 +2006,6 @@ __int64 PlayerControls_lambda_47f80438_operator_call(EquippedItem* arEquippedIte
 namespace ns_PlayerControls_lambda_e75f3b23_operator_call {
 extern "C" unsigned __int64 pPlayer_2;
 
-struct BGSEquipIndex {
-    unsigned int uiIndex;
-};
 
 extern "C" bool Actor_IsAttacking(void* apActor, BGSEquipIndex aEquipIndex);  // Actor::IsAttacking  // src: PDB 1.10.155
 
@@ -2038,14 +2034,6 @@ int PlayerControls_lambda_e75f3b23_operator_call(const void* pLambda, const Equi
 
 // @f4 0x140f46ac0
 namespace ns_PlayerControls_lambda_bb56411c_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -3714,7 +3702,6 @@ void* GrabRotationHandler::ScalarDeletingDestructor(unsigned int flags)
 // @f4 0x140f481f0
 namespace ns_HeldStateHandler_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -4880,7 +4867,6 @@ namespace ns_AttackBlockHandler_IsPlayerThrowingWeapon {
 
 extern unsigned __int64 pPlayer_2;
 
-struct AIProcess;
 struct EquippedItems;
 
 extern "C" void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
@@ -6795,10 +6781,6 @@ struct BSFixedString
   BSStringPool *pData;
 };
 
-struct InputEvent
-{
-  void *__vftable;
-};
 
 struct TogglePOVHandler
 {
@@ -7249,15 +7231,7 @@ void init_nsPlayerControls_HeldStateHandlerArrayLock()
 
 // @f4 0x142ab0410
 namespace ns_init_bAlwaysRunByDefault_G {
-class Setting;
 
-// src: RTTI (INIPrefSettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INIPrefSettingCollection
-{
-public:
-    virtual ~INIPrefSettingCollection();
-    virtual void Add(Setting* apSetting);
-};
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;   // the INIPrefSettingCollection singleton
@@ -7582,16 +7556,7 @@ void atexit_UserEvents_QToggleAlwaysRun_ToggleAlwaysRunStr() { BSFixedString_dto
 
 // @f4 0x142be59e0
 namespace ns_atexit_bAlwaysRunByDefault_G {
-class Setting;
 
-// src: RTTI (INIPrefSettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INIPrefSettingCollection
-{
-public:
-	virtual ~INIPrefSettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;
 extern void* bAlwaysRunByDefault_G;
@@ -7645,16 +7610,7 @@ void atexit_SpellAttack_anonymous_namespace_QEventSource_evtSource() {
 
 // @f4 0x142be5cd0
 namespace ns_atexit_fGamepadHeadingSensitivityDefault {
-class Setting;
 
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fGamepadHeadingSensitivityDefault;
@@ -7674,16 +7630,7 @@ void DestroyINISetting_fGamepadHeadingSensitivityDefault_Controls()
 
 // @f4 0x142be5d10
 namespace ns_atexit_fGamepadHeadingSensitivity_G {
-class Setting;
 
-// src: RTTI (INIPrefSettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INIPrefSettingCollection
-{
-public:
-	virtual ~INIPrefSettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;
 extern void* fGamepadHeadingSensitivity_G;
@@ -7703,16 +7650,7 @@ void DestroyINIPrefSetting_fGamepadHeadingSensitivity_Controls()
 
 // @f4 0x142be6150
 namespace ns_atexit_fMouseHeadingSensitivity_G {
-class Setting;
 
-// src: RTTI (INIPrefSettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INIPrefSettingCollection
-{
-public:
-	virtual ~INIPrefSettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
 
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;
 extern void* fMouseHeadingSensitivity_G;

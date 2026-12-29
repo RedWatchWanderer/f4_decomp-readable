@@ -21,6 +21,12 @@
 #include "shared/NiRefObj.h"
 #include "shared/Point3.h"
 #include "BSFixedString.h"
+#include "shared/TESCamera.h"
+#include "shared/BGSEquipIndex.h"
+#include "NiMatrix3.h"
+#include "TESForm.h"
+#include "NiAVObject.h"
+#include "shared/Form.h"
 
 // @f4 0x1412509a0
 namespace ns_ThirdPersonState_lambda_3763db3e_ctor {
@@ -116,14 +122,7 @@ bool ThirdPersonState_lambda_4b841932_operator_call(void* context, ManagedObject
 
 // @f4 0x141250ab0
 namespace ns_ThirdPersonState_ctor {
-struct TESCamera;
 
-struct NiQuaternion {
-    float w;
-    float x;
-    float y;
-    float z;
-};
 
 struct NiPoint3 {
     float x;
@@ -357,7 +356,6 @@ void ThirdPersonState_InitTransition(char* arg0, uint8_t arg1)
 
 // @f4 0x141251de0
 namespace ns_ThirdPersonState_ProcessWeaponDrawnChange {
-class BGSEquipIndex { public: uint32_t index; };
 struct TBO_InstanceData { virtual ~TBO_InstanceData(); volatile long refCount; };
 class TESObjectWEAP { public: uint8_t pad00[0x2cf]; uint8_t animType; };
 
@@ -386,12 +384,7 @@ extern Setting fOverShoulderCombatPosZ_G;
 extern Setting fOverShoulderCombatAddY_G;
 extern Setting fOverShoulderMeleeCombatPosX_G;
 extern Setting fOverShoulderMeleeCombatPosZ_G;
-extern Setting fOverShoulderMeleeCombatAddY_G;struct NiPoint3 {
-    float x; float y; float z;
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    NiPoint3& operator=(const NiPoint3& o) { x = o.x; y = o.y; z = o.z; return *this; }
-};
-class ThirdPersonState {
+extern Setting fOverShoulderMeleeCombatAddY_G;class ThirdPersonState {
 public:
     virtual void ProcessWeaponDrawnChange(bool abDrawn);
     uint8_t pad08[0x58];
@@ -424,10 +417,6 @@ struct NiQuaternion
     void ToRotation(struct NiMatrix3& rotation) const;
 };
 
-struct NiMatrix3
-{
-    float entry[3][4];
-};
 
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
@@ -482,18 +471,6 @@ namespace ns_ThirdPersonState_GetShoulderOffset {
 // src: PC_PDB_2019 0x141251f20 (ThirdPersonState::GetShoulderOffset, Game/AI/Camera/ThirdPersonState.cpp)
 // Rotates the current shoulder offset by the camera rotation; abIgnoreY drops the forward component first.
 
-// src: modding community (NiPoint3)
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-    NiPoint3& operator=(const NiPoint3& rkPt) { x = rkPt.x; y = rkPt.y; z = rkPt.z; return *this; }
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: modding community (NiMatrix3, rows padded to four floats in Fallout 4)
 class NiMatrix3
@@ -1161,18 +1138,8 @@ void ThirdPersonState_SetAnimatedBone(Host* self, RefObject* incoming, bool flag
 
 // @f4 0x141252820
 namespace ns_ThirdPersonState_SaveGame {
-class TESForm;
-class NiAVObject;
 class NiNode;
 
-// src: PC_PDB_2019 (NiPoint3)
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3& operator=(const NiPoint3& other) { x = other.x; y = other.y; z = other.z; return *this; }
-
-    float x, y, z;
-};
 
 // src: PC_PDB_2019 (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
@@ -1228,11 +1195,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (NiQuaternion)
-struct NiQuaternion
-{
-    float w, x, y, z;
-};
 
 // src: RTTI (TESCameraState)
 class TESCameraState
@@ -1907,14 +1869,6 @@ int ThirdPersonState_lambda_b0d80f7f_operator_call(void* apArg1)
 
 // @f4 0x141255cc0
 namespace ns_ThirdPersonState_lambda_885f0b06_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 

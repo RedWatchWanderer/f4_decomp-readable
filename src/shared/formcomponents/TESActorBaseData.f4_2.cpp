@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "TESForm.h"
+#include "shared/FACTION_RANK.h"
 
 // @f4 0x140148170
 namespace ns_TESActorBaseData_dtor {
@@ -29,9 +31,7 @@ public:
 
 class TESLevItem;
 class BGSVoiceType;
-class TESForm;
 class TESGlobal;
-struct FACTION_RANK;
 
 class BaseFormComponent
 {
@@ -139,7 +139,6 @@ struct BSTTuple
 };
 
 class TESBoundObject;
-class TESForm;
 class TESGlobal;
 class BGSKeyword;
 

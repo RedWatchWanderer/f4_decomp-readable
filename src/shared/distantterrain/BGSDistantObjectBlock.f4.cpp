@@ -16,6 +16,10 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
+#include "MemoryManager.h"
+#include "NiPointer.h"
+#include "BSNonReentrantSpinLock.h"
+#include "shared/NiTNewInterface.h"
 
 // @f4 0x1407a7010
 namespace ns_BGSBtoDB_DBTraits_Create {
@@ -28,7 +32,6 @@ struct MemoryContext {
   ~MemoryContext() { etMemContextS = uiPrevious; }
 };
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
@@ -70,15 +73,6 @@ public:
   char pad08[0x30 - 0x08];
 };
 
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-};
 
 void BSTScatterTableBase_dtor_NiObjectNET(void *apTable);
 struct BSStreamObjectRefMap : public HeapObject {
@@ -174,10 +168,6 @@ struct Unknown_ContextScope {
     uint32_t previousContext;
 };
 
-// A spin lock that one thread may hold only once.  src: PC_PDB_2019 BSNonReentrantSpinLock
-struct BSNonReentrantSpinLock {
-    uint32_t lockCount;
-};
 
 namespace BSResource {
     class Location;
@@ -361,29 +351,6 @@ class NiNode : public NiObject {};
 class BSTriShape : public NiObject {};
 class BSDistantObjectInstanceDataBlock : public NiObject {};
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject) { if (apObject) apObject->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T>
 class NiTLargeArray {
@@ -649,13 +616,6 @@ class NiNode : public NiAVObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return pObject; }
-    T* pObject;
-};
 
 namespace BSPreCulledObjects
 {
@@ -859,7 +819,6 @@ private:
 
 class BSSubIndexTriShape : public NiAVObject {};
 
-template <class T> class NiTNewInterface;
 
 template <class T, class Allocator>
 class NiTArray
@@ -1059,12 +1018,6 @@ public:
   unsigned uiLODLevel;
 };
 
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  operator T *() const { return m_pObject; }
-  T *operator->() const { return m_pObject; }
-};
 
 class BGSDistantObjectBlock {
 public:
@@ -1123,12 +1076,6 @@ namespace ns_BGSBtoDB_DBTraits_ArgsType_dtor {
 class BGSTerrainNode;
 class NiTexture;
 
-template <typename T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 namespace BSTextureDB
 {
@@ -1609,11 +1556,6 @@ public:
     void* data;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 struct BSTSmartPointerIntrusiveRefCount {
     template <class T>
@@ -1979,8 +1921,6 @@ class BGSTerrainNode;
 class BGSDistantObjectBlock;
 class NiTexture;
 
-template <class T>
-class NiPointer;
 
 namespace BSResource
 {
@@ -2292,40 +2232,6 @@ class NiTexture : public NiObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer()
-        : m_pObject(0)
-    {
-    }
-
-    NiPointer(T* pObject)
-    {
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-
-    NiPointer(const NiPointer& aRhs)
-    {
-        T* pObject = aRhs.m_pObject;
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 namespace BSResource
 {
@@ -2395,40 +2301,6 @@ class NiTexture : public NiObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer()
-        : m_pObject(0)
-    {
-    }
-
-    NiPointer(T* pObject)
-    {
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-
-    NiPointer(const NiPointer& aRhs)
-    {
-        T* pObject = aRhs.m_pObject;
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 namespace BSResource
 {
@@ -2500,40 +2372,6 @@ class NiTexture : public NiObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer()
-        : m_pObject(0)
-    {
-    }
-
-    NiPointer(T* pObject)
-    {
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-
-    NiPointer(const NiPointer& aRhs)
-    {
-        T* pObject = aRhs.m_pObject;
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 namespace BSResource
 {

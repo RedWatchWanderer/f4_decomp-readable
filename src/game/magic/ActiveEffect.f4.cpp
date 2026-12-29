@@ -13,11 +13,14 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include <limits.h>
+#include "MagicTarget.h"
+#include "shared/HandleManager.h"
+#include "shared/ReferenceEffectController.h"
+#include "ActorState.h"
 
 // @f4 0x140c4ec30
 namespace ns_ActiveEffect_Restart {
 class MagicItem;
-class MagicTarget;
 class TESBoundObject;
 class NiNode;
 
@@ -127,7 +130,6 @@ struct HandleEntry
 
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class HandleManager;
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -270,10 +272,6 @@ struct MemoryContextScope {
 // BSSimpleList<ReferenceEffect*>'s scalar deleting destructor.
 void* BSSimpleList_ReferenceEffect_scalar_deleting_dtor(BSSimpleList<ReferenceEffect*>* apNode, unsigned int auiFlags);
 
-class ReferenceEffectController {
-public:
-    void* pVtbl;
-};
 
 class ReferenceEffect {
 public:
@@ -340,9 +338,6 @@ struct MemoryContext {
 };
 
 class BGSLoadGameBuffer;
-class MagicTarget;
-class MemoryManager;
-class TESForm;
 extern void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer *self, void *apData,
                           unsigned int auiSize, unsigned int auiElementSize);
 extern bool BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(BGSLoadGameBuffer *self, void *arhHandle);
@@ -363,10 +358,6 @@ struct HeapAllocated {
     return MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer),
                          bytes, 0, false);
   }
-};
-class TESForm {
-public:
-  virtual ~TESForm();
 };
 class TESBoundObject : public TESForm {};
 class MagicItem : public TESBoundObject {};
@@ -571,7 +562,6 @@ void ActiveEffect_GetDescription(ActiveEffect* apThis, void* arBuffer, char* apB
 // @f4 0x140c50a00
 namespace ns_ActiveEffect_DoStandardCustomSkillUsage {
 class EffectItem;
-class HandleManager;
 class MagicItem;
 class TESObjectCELL;
 
@@ -591,24 +581,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members)
@@ -666,25 +638,7 @@ public:
     bool bPredestroyed;                     // 10b
 };
 
-// src: RTTI (MagicTarget, the base sub-object of Actor at 110)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
 
-    uint64_t unk08;             // 08
-    uint64_t unk10;             // 10
-};
-
-// src: RTTI (ActorState, the base sub-object of Actor at 128; its IMovementState base is folded in)
-class ActorState
-{
-public:
-    virtual ~ActorState();      // 00
-
-    uint32_t uiFlags08;         // 08
-    uint32_t uiFlags0C;         // 0c
-};
 
 // src: PC_PDB_2019 (Actor: its base sub-objects; none of its own members is used here)
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
@@ -1237,7 +1191,6 @@ void ActiveEffect::DoStandardCustomSkillUsage(float afSecondsElapsed)
 
 // @f4 0x140c50b30
 namespace ns_ActiveEffect_CheckSkillUseConditions {
-class HandleManager;
 class MagicItem;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -1256,25 +1209,7 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (MagicTarget, the base sub-object of Actor at 110)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
 
-    uint64_t unk08;             // 08
-    uint64_t unk10;             // 10
-};
-
-// src: RTTI (ActorState, the base sub-object of Actor at 128; its IMovementState base is folded in)
-class ActorState
-{
-public:
-    virtual ~ActorState();      // 00
-
-    uint32_t uiFlags08;         // 08
-    uint32_t uiFlags0C;         // 0c
-};
 
 // src: PC_PDB_2019 (Actor: its base sub-objects; none of its own members is used here)
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState

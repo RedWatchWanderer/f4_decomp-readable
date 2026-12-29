@@ -16,6 +16,8 @@
 #include "shared/ValueBuffer.h"
 #include "shared/hkObj.h"
 #include "shared/hkStringMapOperations.h"
+#include "shared/hkDataObject_Handle.h"
+#include "shared/hkDataObject.h"
 
 // @f4 0x1417f4f70
 namespace ns_hkVersionPatchManager_dtor {
@@ -139,51 +141,9 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 // src: Havok (hkArrayUtil::_reserveMore)
 void hkArrayUtil_reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
 
-// src: Havok (hkArrayBase<T>)
-template <class T>
-class hkArrayBase
-{
-public:
-    int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
 
-    void _pushBack(hkMemoryAllocator& alloc, const T& t)
-    {
-        if (m_size == getCapacity())
-            hkArrayUtil_reserveMore(alloc, this, sizeof(T));
-        m_data[m_size] = t;
-        m_size++;
-    }
 
-    T* m_data;                 // 00
-    int m_size;                // 08
-    int m_capacityAndFlags;    // 0c
-};
 
-// src: Havok (hkArray<T, hkContainerHeapAllocator>)
-template <class T>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    void pushBack(const T& t) { this->_pushBack(hkContainerHeapAllocator_s_alloc, t); }
-};
-
-// src: Havok (hkMapOperations<K>)
-template <class K>
-struct hkMapOperations
-{
-};
-
-// src: Havok (hkMapBase<K, V, Ops>; only clear() is used here)
-template <class K, class V, class Ops>
-class hkMapBase
-{
-public:
-    void clear();
-
-    void* m_elem;              // 00
-    int m_numElems;            // 08
-    int m_hashMod;             // 0c
-};
 
 // src: PC_PDB_2019 (hkVersionPatchManager, reduced to the members used here)
 class hkVersionPatchManager
@@ -291,8 +251,6 @@ void hkVersionPatchManager_getClassVersion(Object* apArg1)
 namespace ns_hkVersionPatchManager_clearProductPatches {
 // src: PC_PDB_2019 0x1417f6150
 
-// Only the declarations needed in this unit; the game's implementations are linked elsewhere.
-struct hkStringMapOperations {};
 
 template <class Operations, class Allocator>
 class hkCachedHashMap
@@ -386,44 +344,9 @@ public:
 // hkContainerHeapAllocator::s_alloc
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-// src: Havok (hkContainerHeapAllocator)
-struct hkContainerHeapAllocator
-{
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
-// src: Havok (hkArrayUtil)
-struct hkArrayUtil
-{
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
 
-// src: Havok (hkArray layout and flags)
-template <class T, class Allocator>
-class hkArray
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3fffffff,
-    };
 
-    int getSize() const { return m_size; }
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void pushBack(const T& t)
-    {
-        if (m_size == getCapacity())
-            hkArrayUtil::_reserveMore(Allocator::get(), this, sizeof(T));
-        m_data[m_size++] = t;
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-struct hkStringMapOperations;
 
 // src: Havok (hkCachedHashMap<Operations, Allocator>)
 template <class Operations, class Allocator>
@@ -541,7 +464,6 @@ class hkDataArrayImpl;
 class hkDataClassImpl;
 class hkTypeManager;
 struct hkDataClass_MemberInfo;
-struct hkDataObject_Handle;
 
 // Havok 2014.1 hkDataObjectDeclarations.h
 struct _hkDataObject_MemberHandle;
@@ -775,7 +697,6 @@ extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
 class Dummy;
 
-template <class T> struct hkMapOperations {};
 
 template <class K, class V, class Ops>
 class hkMapBase
@@ -789,14 +710,6 @@ public:
     int m_hashMod;
 };
 
-template <class K, class V, class A>
-class hkPointerMap
-{
-public:
-    void* m_elem;
-    int m_numElems;
-    int m_hashMod;
-};
 
 template <class K, class V, class M>
 class hkSerializeMultiMap
@@ -838,7 +751,6 @@ extern "C" unsigned __int64 hkVersionPatchManager_getUid(const void* manager, co
 
 class hkDataWorld;
 class hkDataClass { public: struct Cinfo; };
-class hkDataObject;
 class hkDataObjectImpl;
 class hkDataArrayImpl;
 struct _hkDataObject_MemberHandle;
@@ -994,8 +906,6 @@ template class hkStringMap<hkDataClassImpl*, hkContainerHeapAllocator>;
 
 // @f4 0x1417f80e0
 namespace ns_hkVersionPatchManager_UidFromClassVersion_ctor {
-struct hkStringMapOperations {};
-struct hkContainerHeapAllocator {};
 
 template <typename Ops, typename Alloc>
 class hkCachedHashMap
@@ -2072,9 +1982,6 @@ namespace ns_hkArrayBase_UidItem_insertAt_hkVersionPatchManager {
 // hkArrayBase<UidItem>::_insertAt
 // Inserts one element at the given index by forwarding to the counted overload.
 
-class hkMemoryAllocator
-{
-};
 
 struct UidItem
 {
@@ -3120,9 +3027,6 @@ struct UidItem
 	int patchIndex;			// 0x08
 };
 
-struct hkContainerHeapAllocator
-{
-};
 
 template <class T>
 class hkArrayBase
@@ -3207,10 +3111,6 @@ public:
     virtual ~hkMemoryAllocator();
 };
 
-template<typename KEY>
-struct hkMapOperations
-{
-};
 
 template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
 class hkMapBase
@@ -3266,16 +3166,6 @@ public:
     hkMap<hkUlong, hkUlong, hkMapOperations<hkUlong>, Allocator> m_map;
 };
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    T& operator[](int i) { return m_data[i]; }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template<typename K, typename V, typename M>
 class hkSerializeMultiMap
@@ -3323,10 +3213,6 @@ public:
     virtual ~hkMemoryAllocator();
 };
 
-template<typename KEY>
-struct hkMapOperations
-{
-};
 
 template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
 class hkMapBase
@@ -3382,16 +3268,6 @@ public:
     hkMap<hkUlong, hkUlong, hkMapOperations<hkUlong>, Allocator> m_map;
 };
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    T& operator[](int i) { return m_data[i]; }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template<typename K, typename V, typename M>
 class hkSerializeMultiMap
@@ -3441,10 +3317,6 @@ public:
     virtual ~hkMemoryAllocator();
 };
 
-template<typename KEY>
-struct hkMapOperations
-{
-};
 
 template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
 class hkMapBase
@@ -3500,16 +3372,6 @@ public:
     hkMap<hkUlong, hkUlong, hkMapOperations<hkUlong>, Allocator> m_map;
 };
 
-template<typename T, typename Allocator>
-class hkArray
-{
-public:
-    T& operator[](int i) { return m_data[i]; }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 template<typename K, typename V, typename M>
 class hkSerializeMultiMap
@@ -3692,18 +3554,7 @@ uint32_t* hkArray_ClassVersion_hkContainerHeapAllocator_reserveExactly(Source* s
 
 // @f4 0x1417f9c60
 namespace ns_hkArray_int_hkContainerHeapAllocator_setSize_hkVersionPatchManager {
-enum hkResultEnum
-{
-    HK_SUCCESS = 0,
-    HK_FAILURE = 1
-};
 
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
 
 class hkMemoryAllocator
 {
@@ -3796,10 +3647,6 @@ template void hkArray<int, hkContainerHeapAllocator>::setSize(int n, int const& 
 // @f4 0x1417f9d00
 namespace ns_hkArray_hkVersionPatchManager_PatchInfo_hkContainerHeapAllocator_setSize {
 class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -3809,13 +3656,6 @@ struct LocalAlloc {
 };
 struct Elem {
     uint8_t unk00[8];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
 };
 template <typename T, typename Alloc>
 class hkArray : public hkArrayBase<T> {

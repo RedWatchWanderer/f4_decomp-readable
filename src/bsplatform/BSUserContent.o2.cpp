@@ -10,10 +10,10 @@
 #include <type_traits>
 #include <vector>
 #include <intrin.h>
+#include "shared/DynamicMemoryManagementPol.h"
 
 // @f4 0x14256e890
 namespace ns_BSPlatform_BSCreation_ctor_BSUserContent {
-class DynamicMemoryManagementPol;
 template<class C,int Limit,class Policy> class BSStringT {
     C* data;
     unsigned short size,capacity;
@@ -75,7 +75,6 @@ BSCreation::BSCreation() : bIsBrief(false),bIsOwned(false),bIsBundle(false),
 
 // @f4 0x14256ea40
 namespace ns_BSPlatform_BSCreation_ctor_bnet {
-class DynamicMemoryManagementPol {};
 
 template <class T, int N, class MemoryPolicy>
 class BSStringT : public MemoryPolicy {

@@ -9,6 +9,12 @@
 #include "shared/AlwaysMatch.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "shared/NoOpFunctor.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSTEventSource.h"
+#include "BSTEventSink.h"
+#include "BSTSingletonSDM.h"
+#include "shared/SmartPtr.h"
 
 // @f4 0x14133fb80
 namespace ns_GameScript_Internal_LatentPathingCallback_ResumeLatent {
@@ -295,7 +301,6 @@ struct ScatterTable {
     char pad[0x20];
     void* storage;
 };
-struct NoOpFunctor {};
 
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) { target->Lock(); }
@@ -395,13 +400,6 @@ public:
     T* pPtr;
 };
 
-class BSIntrusiveRefCounted {
-public:
-    void IncRef() { _InterlockedIncrement(&iRefCount); }
-    unsigned int DecRef() { return _InterlockedDecrement(&iRefCount); }
-
-    long iRefCount;
-};
 
 class BSStorage : public BSIntrusiveRefCounted {
 public:
@@ -996,15 +994,7 @@ enum BSEventNotifyControl
     BSEVENT_STOP
 };
 
-template <class Event> class BSTEventSource;
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(const Event& arEvent, BSTEventSource<Event>* apSource) = 0;
-};
 
 struct BSPathEvent
 {
@@ -1012,11 +1002,7 @@ struct BSPathEvent
     bool bResult;
 };
 
-template <class T> struct BSTSingletonSDMOpStaticBuffer {};
-template <class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
-template <class T, template <class> class Storage>
-struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Storage<T> > > {};
 
 namespace GameScript
 {
@@ -1058,15 +1044,6 @@ struct RefObj {
     volatile long refCount;
 };
 
-struct SmartPtr {
-    RefObj* ptr;
-    __forceinline ~SmartPtr() {
-        RefObj* p = ptr;
-        if (p && (_InterlockedExchangeAdd(&p->refCount, -1) - 1) == 0) {
-            delete p;
-        }
-    }
-};
 
 struct CallbackVal {
     uint64_t unk00;

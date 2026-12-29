@@ -22,6 +22,10 @@
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableEntry.h"
 #include "shared/TableEntry.h"
+#include "shared/PipboyValue.h"
+#include "BSTEventSource.h"
+#include "shared/SmartPtr.h"
+#include "shared/BSTArrayIterator.h"
 
 // @f4 0x140c40510
 namespace ns_PipboyStatsData_lambda_3917b636_operator_call {
@@ -63,7 +67,6 @@ namespace ns_PipboyStatsData_ctor {
 
 class PipboyArray;
 class PipboyThrottleManager;
-class PipboyValue;
 
 extern char PipboyStatsData_vftable_PipboyDataGroup[];   // PipboyStatsData vtable, PipboyDataGroup part
 extern char PipboyStatsData_vftable_ActorValueEvents[];   // BSTEventSink<ActorValueEvents::ActorValueChangedEvent> part
@@ -399,11 +402,6 @@ struct EffectEvent {
     int eStatus;
 };
 
-struct HashEntry {
-    uint64_t key;
-    void* value;
-    HashEntry* next;
-};
 
 struct Sink {
     char pad0[0x3c];
@@ -792,8 +790,6 @@ namespace BGSInventoryItemEvent {
     };
 }
 
-template <typename T>
-class BSTEventSource;
 
 template <typename T>
 class BSTEventSink {
@@ -2063,12 +2059,6 @@ uint32_t BSCRC32_CRC_BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCou
 
 // @f4 0x140c42720
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_MagicItem_PipboyObject {
-struct ScatterTableEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterTableEntry* next;
-};
 
 struct ScatterTable
 {
@@ -2120,16 +2110,6 @@ struct RefObj {
     volatile long refCount;
 };
 
-struct SmartPtr {
-    RefObj* ptr;
-
-    __forceinline ~SmartPtr() {
-        RefObj* p = ptr;
-        if (p && (_InterlockedExchangeAdd(&p->refCount, -1) - 1) == 0) {
-            delete p;
-        }
-    }
-};
 
 struct ScatterEntry {
     SmartPtr key;
@@ -2191,16 +2171,6 @@ bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, con
 
 // @f4 0x140c42930
 namespace ns_BSTArray_ForEach_PipboyStatsData {
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : current(item) {}
-    T& operator*() const { return *current; }
-    bool operator!=(const BSTArrayIterator& other) const { return current != other.current; }
-    BSTArrayIterator& operator++() { ++current; return *this; }
-private:
-    T* current;
-};
 
 namespace BSContainer {
     enum ForEachResult { Stop, Continue };
@@ -2571,12 +2541,6 @@ bool Map::BSTScatterTableKernel_GetAt_PipboyStatsData(Node* buckets, uint32_t ha
 
 // @f4 0x140c42b30
 namespace ns_BSTScatterTableKernel_GetAt_MagicItem_PipboyObject_NoOpPreviousValueFunctor {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
 
 struct HashTableHeader
 {
@@ -3321,12 +3285,6 @@ uint32_t BSTScatterTableDefaultHashPolicy_Hash_ActiveEffect(void* unused, void**
 
 // @f4 0x140c438d0
 namespace ns_BSTScatterTableKernel_QContainsKey_MagicItem {
-struct HashEntry
-{
-    unsigned long long key;     // 00
-    unsigned long long value;   // 08
-    HashEntry* next;            // 10
-};
 
 struct HashTableHeader
 {
@@ -3360,12 +3318,6 @@ bool BSTScatterTableKernel_QContainsKey_MagicItem(HashTableHeader* table, HashEn
 
 // @f4 0x140c43940
 namespace ns_BSTScatterTableBase_QContainsKeyImpl_MagicItem {
-struct HashEntry
-{
-    uint64_t key;                     // 0x00
-    void* value;                      // 0x08
-    HashEntry* next;        // 0x10: null when the slot is empty
-};
 
 struct HashTable
 {

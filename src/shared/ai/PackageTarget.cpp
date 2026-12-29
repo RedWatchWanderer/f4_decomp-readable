@@ -9,6 +9,9 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
+#include "TESForm.h"
+#include "TESObjectREFR.h"
+#include "shared/HandleManager.h"
 
 // @f4 0x140729090
 namespace ns_PackageTarget_lambda_3763db3e_ctor {
@@ -838,8 +841,6 @@ void PackageTarget_SetTargKeyword_Value::PackageTarget_SetTargKeyword(void* v)
 
 // @f4 0x1407297d0
 namespace ns_PackageTarget_Copy {
-class TESForm;
-class TESObjectREFR;
 
 // src: reasoned name (the invalid handle value a default handle copies)
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -991,8 +992,6 @@ void PackageTarget::Copy(PackageTarget* apCopy)
 
 // @f4 0x1407298c0
 namespace ns_PackageTarget_Compare {
-class TESForm;
-class TESObjectREFR;
 
 // src: reasoned name (the invalid handle value a default handle copies)
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -1206,7 +1205,6 @@ public:
     Handle m_handle;
 };
 
-class HandleManager;
 
 // src: symbol map (BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>)
 template <class T, class Manager>
@@ -1312,8 +1310,6 @@ void PackageTarget::InitItem(TESForm* apOwner)
 
 // @f4 0x140729fe0
 namespace ns_PackageTarget_SaveGame {
-class TESForm;
-class TESObjectREFR;
 
 // src: symbol map (BSUntypedPointerHandle<21, 5>)
 template <int IndexBits, int AgeBits>
@@ -1448,7 +1444,6 @@ void PackageTarget::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 
 // @f4 0x14072a110
 namespace ns_PackageTarget_LoadGame {
-class TESObjectREFR;
 
 // src: symbol map (TESForm)
 class TESForm

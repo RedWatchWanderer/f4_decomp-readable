@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include <new>
+#include "havok_base.h"
 
 // @f4 0x141ac3320
 namespace ns_hkMemoryTracker_findTypeDefinition {
@@ -11,53 +12,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIn
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot of the thread's router)
 
-// src: Havok (hkLifoAllocator)
-class hkLifoAllocator
-{
-public:
-    void* fastBlockAlloc(int numBytes)
-    {
-        void* p = m_cur;
-        void* next = (char*)p + numBytes;
-        if (numBytes <= m_slabSize && next <= m_end)
-        {
-            m_cur = next;
-            return p;
-        }
-        return allocateFromNewSlab(numBytes);
-    }
 
-    void fastBlockFree(void* p, int numBytesIn)
-    {
-        int numBytes = (numBytesIn + 15) & ~15;
-        if (numBytesIn <= m_slabSize && (char*)p + numBytes == m_cur && m_firstNonLifoEnd != p)
-            m_cur = p;
-        else
-            slowBlockFree(p, numBytes);
-    }
-
-protected:
-    void* allocateFromNewSlab(int numBytes);
-    void slowBlockFree(void* p, int numBytes);
-
-public:
-    void* m_vtable;              // 00
-    void* m_impl;                // 08
-    int m_slabSize;              // 10
-    void* m_cur;                 // 18
-    void* m_end;                 // 20
-    void* m_firstNonLifoEnd;     // 28
-};
-
-// src: Havok (hkMemoryRouter, one per thread, found through a TLS slot; its LIFO stack comes first)
-class hkMemoryRouter
-{
-public:
-    static hkMemoryRouter& getInstance() { return *(hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter); }
-    hkLifoAllocator& stack() { return m_stack; }
-
-    hkLifoAllocator m_stack;   // 00
-};
 
 // src: Havok (hkAllocateStack / hkDeallocateStack)
 template <class T>

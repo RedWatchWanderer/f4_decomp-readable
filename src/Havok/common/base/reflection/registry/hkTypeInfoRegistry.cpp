@@ -1,5 +1,7 @@
 // Functions of Havok/common/base/reflection/registry/hkTypeInfoRegistry in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/hkStringMapOperations.h"
+#include "havok_base.h"
 
 // @f4 0x1417fb820
 namespace ns_hkTypeInfoRegistrycreate {
@@ -7,26 +9,8 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter::s_memoryRouter (TLS index)
 
-struct hkStringMapOperations {};
-struct hkContainerHeapAllocator {};
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
 
-class hkMemoryRouter
-{
-public:
-    static hkMemoryRouter& getInstance() { return *(hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-
-    char pad00[0x58];
-    hkMemoryAllocator* m_heap;          // 0x58
-};
 
 template <typename Ops, typename Alloc>
 class hkCachedHashMap
@@ -36,13 +20,6 @@ public:
     char m_storage[0x18];
 };
 
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    hkReferencedObject() : m_memSizeAndRefCount(0xffff0001) {}
-    uint32_t m_memSizeAndRefCount;
-};
 
 // src: RTTI
 class hkTypeInfoRegistry : public hkReferencedObject

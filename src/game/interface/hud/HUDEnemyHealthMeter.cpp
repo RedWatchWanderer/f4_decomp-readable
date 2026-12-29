@@ -17,6 +17,10 @@
 #include "shared/RegistryKey.h"
 #include "shared/SinkFlag.h"
 #include "shared/SinkLock.h"
+#include "BSTEventSource.h"
+#include "shared/BSTOptional.h"
+#include "MemoryManager.h"
+#include "BSTEventSink.h"
 
 // @f4 0x140a2bbc0
 namespace ns_HUDEnemyHealthMeter_lambda_a4ba6ccc_operator_call {
@@ -817,7 +821,6 @@ void BSTOptional_HUDEnemyHealthDisplayData_dtor(NiAVObject* apArg1)
 
 // @f4 0x140a2caa0
 namespace ns_BSTValueEventSink_HUDEnemyHealthDisplayEvent_dtor {
-template <class Event> class BSTEventSource;
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
@@ -997,25 +1000,6 @@ public:
     virtual int ProcessEvent(const T& event, void* source) = 0;
 };
 
-// src: modding community (BSTOptional<T>)
-template <class T>
-struct BSTOptional
-{
-    ~BSTOptional()
-    {
-        if (hasValue) {
-            ((T*)storage)->~T();
-            hasValue = false;
-        }
-    }
-
-    union
-    {
-        char storage[sizeof(T)];
-        void* alignment;
-    };
-    bool hasValue;
-};
 
 // src: RTTI (BSTValueEventSink<T>)
 template <class T>
@@ -1125,7 +1109,6 @@ NamedRecord44_3B* HUDEnemyHealthDisplayData_operator_assign(NamedRecord44_3B* re
 // @f4 0x140a2cd30
 namespace ns_BSTEventSink_HUDEnemyHealthDisplayEvent_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -1858,16 +1841,7 @@ enum BSEventNotifyControl {
     BSEventNotifyControl_Stop = 1
 };
 
-template <class Event>
-class BSTEventSource;
 
-// Receives events of one type.  src: RTTI
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(Event& event, BSTEventSource<Event>* source) = 0;
-};
 
 class HUDEnemyHealthDisplayEvent;
 

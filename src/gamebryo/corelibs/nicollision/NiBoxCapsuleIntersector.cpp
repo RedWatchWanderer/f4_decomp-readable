@@ -3,6 +3,8 @@
 #include "NiPoint3.h"
 #include <float.h>
 #include "MemoryManager.h"
+#include "NiTransform.h"
+#include "shared/NiBoundingVolume.h"
 
 // @f4 0x141bfde70
 namespace ns_NiBoxCapsuleIntersector_ctor {
@@ -58,7 +60,6 @@ namespace ns_NiBoxCapsuleIntersector_Pseudodistance {
 // src: PC_PDB_2019 0x141bfdf00 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and local names, layouts)
 class NiStream;
-class NiTransform;
 
 // src: PDB 1.10.155 (members, constructors, assignment and the operators used here, with their parameters)
 class NiPoint3
@@ -125,21 +126,6 @@ class NiSqrDistance
 public:
     static float Compute(const NiSegment& kSeg, const NiBox& kBox, float& fSegParam, float& fBoxParam0,
                          float& fBoxParam1, float& fBoxParam2);
-};
-// src: PDB 1.10.155 (virtual slots 0 to 9 and their names)
-class NiBoundingVolume
-{
-public:
-    virtual void LoadBinary(NiStream&);
-    virtual void SaveBinary(NiStream&);
-    virtual ~NiBoundingVolume();
-    virtual int Type() const;
-    virtual unsigned WhichObjectIntersect() const;
-    virtual void UpdateWorldData(const NiBoundingVolume&, const NiTransform&) = 0;
-    virtual NiBoundingVolume* Create() const = 0;
-    virtual NiBoundingVolume* Clone() const = 0;
-    virtual void Copy(const NiBoundingVolume&) = 0;
-    virtual bool operator==(const NiBoundingVolume&) const = 0;
 };
 
 // src: PDB 1.10.155 (base, members, GetSegment)

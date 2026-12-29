@@ -10,8 +10,10 @@
 #include "BSTSmallArrayHeapAllocator_16.h"
 #include <intrin.h>
 #include <new>
+#include "AIProcess.h"
+#include "shared/BSTArrayIteratorBase.h"
+#include "shared/BSTArrayIterator.h"
 
-class AIProcess;
 class BGSInventoryItem;
 class BGSNote;
 class BSInputDeviceManager;
@@ -276,20 +278,7 @@ struct RemoveItemData {
     const NiPoint3* pRotate;         // 0x40
 };
 
-struct BSTArrayIteratorBase { ~BSTArrayIteratorBase() {} };
 
-template <class T>
-struct BSTArrayIterator : BSTArrayIteratorBase {
-    T* pCurrent;
-    explicit BSTArrayIterator(T* p) : pCurrent(p) {}
-    T& operator*() const { return *pCurrent; }
-    BSTArrayIterator& operator++()
-    {
-        ++pCurrent;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
-};
 
 template <class T>
 struct PtrArray : BSTArray<T, BSTArrayHeapAllocator> {

@@ -23,6 +23,12 @@
 #include "shared/OwnedRef.h"
 #include "shared/PointerEntry.h"
 #include "shared/RefBase.h"
+#include "TESObjectREFR.h"
+#include "NiAVObject.h"
+#include "havok_base.h"
+#include "shared/Form.h"
+#include "Actor.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140f5f9b0
 namespace ns_DetectionManager_lambda_3917b636_operator_call {
@@ -127,15 +133,6 @@ void DetectionManager_Destroy(void)
 
 // @f4 0x140f5ff40
 namespace ns_DetectionManager_Clear {
-// Reference-counted pointer to a NiRefObject.
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-
-    T* m_pObject;   // 0x0
-};
 
 namespace Detection
 {
@@ -233,8 +230,6 @@ struct BSLight {
     NiLight* niLight;
 };
 
-struct TESObjectREFR;
-struct NiAVObject;
 struct TES;
 
 struct CFilter {
@@ -242,9 +237,6 @@ struct CFilter {
     uint16_t systemGroup;
 };
 
-struct hkBaseObject {
-    virtual ~hkBaseObject() {}
-};
 
 struct hkReferencedObject {
     virtual ~hkReferencedObject();
@@ -707,14 +699,6 @@ int DetectionManager_lambda_5a83f995_operator_call(void* apArg1)
 
 // @f4 0x140f60d90
 namespace ns_DetectionManager_lambda_f114b8ba_operator_call {
-struct Form
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
 
@@ -1415,7 +1399,6 @@ namespace ns_BSTBinaryHeap_MoveDown_NiPointer {
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names are ours; bytes no
 // member names are gaps named by their offset)
-class Actor;
 class ActorKnowledge;
 class DetectionListener;
 class DetectionState;
@@ -1431,22 +1414,6 @@ public:
     const TElement& operator[](unsigned int aiIndex) const { return static_cast<const TElement*>(QBuffer())[aiIndex]; }
 };
 
-// src: PDB 1.10.155 (the class template, from its instance NiPointer<ActorKnowledge> (the parameter names are ours),
-// members at their offsets, the size, 0x8)
-template <class TElement>
-class NiPointer
-{
-public:
-    NiPointer(const NiPointer<TElement>& arPtr);
-    NiPointer(TElement* apObject);
-    NiPointer();
-    ~NiPointer();
-    NiPointer<TElement>& operator=(const NiPointer<TElement>& arPtr);
-
-    TElement* operator->() const { return m_pObject; }
-
-    TElement* m_pObject;
-};
 
 // src: PDB 1.10.155 (the class, operator float(), members at their offsets, the size, 0x4)
 class AITimeStamp
@@ -1932,11 +1899,6 @@ class ActorKnowledgeCompare
 {
 };
 
-// BSTArray<T,TAllocator>: the heap block, then the element count.  src: PDB 1.10.155
-template <class T, class TAllocator>
-class BSTArray : public TAllocator, public BSTArrayBase
-{
-};
 
 // BSTBinaryHeap<T,TCompare,TAllocator>: a comparer and the heap's array.  src: PDB 1.10.155
 template <class T, class TCompare, class TAllocator>
@@ -1991,16 +1953,6 @@ namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_RemoveFast 
 extern "C" long _InterlockedDecrement(long volatile* value);
 
 
-template <class T> class NiPointer {
-public:
-    ~NiPointer() {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-
-private:
-    T* ptr;
-};
 
 class ActorKnowledge : public NiRefObject {};
 template <class T, class Allocator> class BSTArray;

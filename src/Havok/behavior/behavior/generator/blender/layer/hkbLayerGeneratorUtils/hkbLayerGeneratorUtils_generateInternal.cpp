@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hkbGeneratorOutput.h"
+#include "shared/hkbVariableBindingSet.h"
 
 
 static __forceinline void blendAddMulExtracted(hkQsTransformf& dst, const hkQsTransformf& other, hkSimdFloat32Parameter weight)
@@ -17,7 +18,6 @@ static __forceinline void blendAddMulExtracted(hkQsTransformf& dst, const hkQsTr
 }
 
 class hkLocalFrame;
-class hkbVariableBindingSet;
 class hkbNodeInfo;
 class hkbGeneratorSyncInfo;
 class hkbGenerator;

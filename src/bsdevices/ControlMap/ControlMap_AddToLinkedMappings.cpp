@@ -1,10 +1,10 @@
 #include "BSTArray.h"
 #include <new>
 #include <string>
+#include "MemoryManager.h"
 
 extern void std_basic_string_char_std_char_traits_char_std_allocator_char_Assign_rv(std::string *self, std::string &&right);
 
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);

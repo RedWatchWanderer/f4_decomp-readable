@@ -8,14 +8,6 @@
 namespace ns_hkLoader_dtor {
 // src: PC_PDB_2019 0x1417486a0
 
-class hkMemoryAllocator {
-public:
-    virtual void f00();
-    virtual void f08();
-    virtual void f10();
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
 
 extern "C" char hkContainerHeapAllocator_s_alloc[];
 
@@ -25,15 +17,7 @@ struct hkContainerHeapAllocator {
     }
 };
 
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
 
-class hkArrayUtil {
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
 
 class hkBaseObject {
 public:

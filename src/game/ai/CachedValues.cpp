@@ -9,6 +9,8 @@
 #include <intrin.h>
 #include "shared/BGSSaveLoadBuffer.h"
 #include "shared/Member40_Object.h"
+#include "TESForm.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140e91cb0
 namespace ns_CachedValueData_SaveGame {
@@ -264,7 +266,6 @@ struct BGSSaveGameBuffer {
     }
 };
 
-struct TESForm;
 typedef TESForm* (*FormLookup)(uint32_t index);
 TESForm* ActorValue_FromFullCacheIndex(uint32_t index);
 TESForm* ActorValue_FromPermanentCacheIndex(uint32_t index);
@@ -628,9 +629,6 @@ public:
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
 struct CachedValueData {
     float value;
@@ -710,7 +708,6 @@ namespace ns_SaveCachedActorValues_ActorValueInfo_cdecl_unsigned_int {
 // local names)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, the save helpers' layering)
 
-class TESForm;
 
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, SaveFormID, the SaveData overloads
 // used here and SaveSimpleData, with their parameters); SaveData writes a value of its own size directly and hands any
@@ -771,12 +768,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
 };
 
-// src: PDB 1.10.155 (the virtual destructor)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-};
 
 // src: PDB 1.10.155 (base)
 class ActorValueInfo : public TESForm

@@ -2,6 +2,7 @@
 #define HKVOLATILE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141d85e50
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
@@ -37,53 +38,10 @@ class hkLocalFrame : public hkReferencedObject
 {
 };
 
-class hknpShape : public hkReferencedObject
-{
-public:
-    hkUint16 m_flags;                                                      // 0x10
-    hkUint8 m_numShapeKeyBits;                                             // 0x12
-    hkUint8 m_dispatchType;                                                // 0x13
-    float m_convexRadius;                                                  // 0x14
-    hkUint64 m_userData;                                                   // 0x18
-};
 
-struct hknpCollisionFlags : hkFlags<void, int> {};
 
 class hknpSurfaceVelocity;
 
-class hknpMaterial
-{
-public:
-    enum TriggerType : int;
-    enum CombinePolicy : int;
-    enum MassChangerCategory : int;
-
-    hknpMaterial(const hknpMaterial&);
-    hknpMaterial& operator=(const hknpMaterial&);
-
-    hkStringPtr m_name;                                                    // 0x00
-    hkUint32 m_isExclusive;                                                // 0x08
-    hknpCollisionFlags m_flags;                                            // 0x0c
-    hkEnum<TriggerType, hkUint8> m_triggerType;                            // 0x10
-    hkUFloat8 m_triggerManifoldTolerance;                                  // 0x11
-    hkHalf m_dynamicFriction;                                              // 0x12
-    hkHalf m_staticFriction;                                               // 0x14
-    hkHalf m_restitution;                                                  // 0x16
-    hkEnum<CombinePolicy, hkUint8> m_frictionCombinePolicy;                // 0x18
-    hkEnum<CombinePolicy, hkUint8> m_restitutionCombinePolicy;             // 0x19
-    hkHalf m_weldingTolerance;                                             // 0x1a
-    float m_maxContactImpulse;                                             // 0x1c
-    float m_fractionOfClippedImpulseToApply;                               // 0x20
-    hkEnum<MassChangerCategory, hkUint8> m_massChangerCategory;            // 0x24
-    hkHalf m_massChangerHeavyObjectFactor;                                 // 0x26
-    hkHalf m_softContactForceFactor;                                       // 0x28
-    hkHalf m_softContactDampFactor;                                        // 0x2a
-    hkUFloat8 m_softContactSeperationVelocity;                             // 0x2c
-    hknpSurfaceVelocity* m_surfaceVelocity;                                // 0x30
-    hkHalf m_disablingCollisionsBetweenCvxCvxDynamicObjectsDistance;       // 0x38
-    hkUint64 m_userData;                                                   // 0x40
-    hkBool m_isShared;                                                     // 0x48
-};
 
 // The library declares this class 16-byte aligned (its arrays are copied with aligned vector moves).
 class __declspec(align(16)) hknpMotionProperties
@@ -132,13 +90,8 @@ public:
 };
 
 struct hknpMotionIdBaseDiscriminant {};
-struct hknpMotionId : hkHandle<hkUint32, 0x7fffffff, hknpMotionIdBaseDiscriminant> {};
 
-struct hknpBodyId : hkHandle<hkUint32, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {};
-struct hknpBodyQualityId : hkHandle<hkUint8, 0xff, struct hknpBodyQualityIdBaseDiscriminant> {};
-struct hknpMaterialId : hkHandle<hkUint16, 0xffff, struct hknpMaterialIdBaseDiscriminant> {};
 
-struct hknpBody { enum SpuFlagsEnum : int; };
 
 struct hknpBodyCinfo
 {

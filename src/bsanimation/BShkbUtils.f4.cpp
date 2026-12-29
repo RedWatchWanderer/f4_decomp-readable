@@ -19,13 +19,21 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/FixedLengthMemoryManagementPol.h"
 #include "shared/hkbEventBase.h"
+#include "shared/hkStringMapOperations.h"
+#include "shared/BSAnimationDBData.h"
+#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "NiAVObject.h"
+#include "NiPointer.h"
+#include "shared/ArrayQuickSortFunctor.h"
+#include "shared/BSTScatterTableEntry.h"
+#include "shared/BSStaticStringT.h"
+#include "hkbContext.h"
 
 // @f4 0x141703050
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_BShkbUtils_PerformOncePerLoadBehaviorOperations {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 
-struct hkStringMapOperations {};
 template <class Operations, class Allocator>
 class hkCachedHashMap {
   void *m_elem;
@@ -177,7 +185,6 @@ public:
 };
 } // namespace BSResource
 
-class BSAnimationDBData;
 namespace BShkbHkxDB {
 typedef BSResource::EntryDB<DBTraits> Database;
 typedef BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<DBTraits, Database>::CArgs> AnimationEntry;
@@ -263,7 +270,6 @@ hkbSymbolIdMap *PerformOncePerLoadBehaviorOperations(BSTSmallArray<LoadedBehavio
 
 // @f4 0x1417036f0
 namespace ns_BShkbUtils_LinkSubBehaviorSymbols {
-struct hkStringMapOperations {};
 template <class Operations, class Allocator> class hkCachedHashMap {
   void *m_elem;
   int m_numElems, m_hashMod;
@@ -643,11 +649,6 @@ public:
     }
 };
 
-class BSTObjectArenaScrapAllocBase {
-    void* pScrapHeap;
-public:
-    BSTObjectArenaScrapAllocBase();
-};
 
 struct StateEntry {
     BSFixedString name;
@@ -757,43 +758,9 @@ public:
 };
 
 namespace BSStringPool { class Entry; }
-class BSFixedString
-{
-public:
-    BSFixedString(const char*);
-    ~BSFixedString();
-    BSStringPool::Entry* pData;
-};
 
 
-class NiAVObject : public NiRefObject {};
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* previous = m_pObject;
-        T* incoming = other.m_pObject;
-        if (previous != incoming)
-        {
-            if (incoming)
-                incoming->IncRefCount();
-            m_pObject = incoming;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-    T* m_pObject;
-};
 
 class BSFlattenedBoneRef;
 
@@ -876,10 +843,6 @@ public:
     T& operator[](uint32_t auiIndex) { return QData()[auiIndex]; }
 };
 
-template <class T>
-struct ArrayQuickSortFunctor {
-    bool operator()(const T& arLhs, const T& arRhs) const { return arLhs < arRhs; }
-};
 
 template <class T, class Functor, class Allocator>
 uint32_t ArrayPartitionRecursive(BSTArray<T, Allocator>& arArray, const Functor& arFunctor, uint32_t auiLow, uint32_t auiHigh);
@@ -1745,13 +1708,6 @@ struct BSTScatterTableDefaultHashPolicy
 	}
 };
 
-template <class Key, class Value, class Storage>
-struct BSTScatterTableEntry
-{
-	Key key;
-	Value value;
-	BSTScatterTableEntry* pNext;
-};
 
 template <class Entry>
 struct BSTScatterTableHeapAllocator
@@ -1974,7 +1930,6 @@ namespace FilePathUtilities
 	bool NormPath(const char* apPath, BSStaticStringT<260>& arOutPath, bool abResolve);
 }
 
-class BSAnimationDBData;
 
 namespace BSResource
 {
@@ -2126,14 +2081,6 @@ namespace BShkbHkxDBUtils
 	const BSFixedString& QProjecthkxDBDataName();
 }
 
-// src: PDB 1.10.155 (class BSAnimationDBData: virtual functions; the size, 0x8)
-class BSAnimationDBData
-{
-public:
-	virtual ~BSAnimationDBData();
-	virtual const BSFixedString& GetDBDataTypeImpl() const = 0;
-	virtual bool LoadImpl(const char* apPath, BSResource::BSTSmartPointer<BSResource::Stream, BSResource::BSTSmartPointerIntrusiveRefCount>& arStream) = 0;
-};
 
 // src: PDB 1.10.155 (class hkLoader: virtual functions; the size, 0x20)
 class hkLoader
@@ -2192,10 +2139,7 @@ public:
 	int unknown038;     // 38
 };
 
-struct BSTArrayHeapAllocator;
 
-template <class TMapValue, class TMapAllocator>
-class BSTArray;
 
 class hkbAssetLoader
 {
@@ -2324,11 +2268,6 @@ void* BSResourceAssetLoader::loadAsset(const char* apRootPath, const char* apFil
 
 // @f4 0x1417069f0
 namespace ns_LoadBehaviorHelper {
-class BSTObjectArenaScrapAllocBase {
-public:
-  void *pScrapHeap;
-  BSTObjectArenaScrapAllocBase() throw();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 template <class T, class Allocator, int PageSize>
 class BSTObjectArena : private Allocator {
@@ -2511,17 +2450,6 @@ struct MemoryContextScope {
     uint32_t uiPrevious;
 };
 
-template <uint32_t SIZE>
-class BSStaticStringT {
-public:
-    BSStaticStringT() : pString(0), sLen(0), sMaxLen(0) {}
-    const char* c_str() const { return pString ? pString : ""; }
-
-    char cBuffer[SIZE];
-    char* pString;
-    uint16_t sLen;
-    uint16_t sMaxLen;
-};
 
 namespace FilePathUtilities {
     bool Join(const char* apPath, const char* apFile, BSStaticStringT<260>& arResult);
@@ -2854,14 +2782,6 @@ namespace BSStringPool {
     class Entry;
 }
 
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;   // 0x0
-};
 
 struct BSTScatterTableEntry
 {
@@ -2958,24 +2878,7 @@ void ConvertAnnotationsToTriggers(hkbClipGenerator& arClipGenerator,
 
 // @f4 0x141708a50
 namespace ns_ClipAddingFunctor_operator_call {
-class BSFixedString {
-public:
-	BSFixedString(const char* apString);
-	BSFixedString(const BSFixedString& aRhs);
-	~BSFixedString();
-	void* pData;
-};
 
-template <unsigned int N>
-class BSStaticStringT {
-public:
-	BSStaticStringT() : pString(0), uiLength(0) {}
-	const char* c_str() const { return pString ? pString : ""; }
-
-	char acBuffer[N];
-	char* pString;
-	unsigned int uiLength;
-};
 
 namespace FilePathUtilities {
 bool SplitExt(const char* apPath, BSStaticStringT<260>& arBase, BSStaticStringT<260>& arExt);
@@ -3005,7 +2908,6 @@ public:
 	hkaDefaultAnimationControl* m_animationControl;
 };
 
-class hkbContext;
 
 struct SubgraphIdentifier {
 	uint64_t uiID;
@@ -3083,48 +2985,6 @@ bool ClipAddingFunctor::ClipAddingFunctor_operator_call(const hkbContext& arCont
 
 // @f4 0x141709d20
 namespace ns_LinkBehavior_BSTSmallArray_LoadedBehavior_1 {
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void virtual01();
-    virtual void virtual02();
-    virtual void deleteThisReferencedObject() const;
-
-    void addReference() const
-    {
-        if (m_memSize != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (oldValue & 0xffff0000) | ((oldValue + 1) & 0xffff);
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
-        }
-    }
-
-    void removeReference() const
-    {
-        if (m_memSize != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (oldValue & 0xffff0000) | ((oldValue - 1) & 0xffff);
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if (static_cast<uint16_t>(newValue) == 0) {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    union {
-        mutable long m_memSizeAndRefCount;
-        struct {
-            uint16_t m_refCount;
-            uint16_t m_memSize;
-        };
-    };
-};
 
 class hkbSymbolLinker;
 class hkbBehaviorGraphStringData;
@@ -3135,15 +2995,6 @@ public:
     hkbBehaviorGraphStringData* m_stringData;  // 68
 };
 
-class hkBool {
-public:
-    hkBool& operator=(bool b)
-    {
-        m_bool = static_cast<char>(b);
-        return *this;
-    }
-    char m_bool;
-};
 
 class hkbBehaviorGraph : public hkReferencedObject {
 public:
@@ -3463,14 +3314,6 @@ namespace ns_BSTScatterTableBase_dtor_BSFixedString_BSTScatterTableDefaultKVStor
 // Destroys a scatter table of BSFixedString pairs that lives in a scrap heap: releases every used entry,
 // returns the entry block to the scrap heap and empties the table.
 
-// src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (symbol name)
-    ~BSFixedString();
-
-    void* data;
-};
 
 // src: PC_PDB_2019 (class name)
 class ScrapHeap {
@@ -3672,31 +3515,7 @@ public:
 // hkContainerHeapAllocator::s_alloc  // src: reasoned (the allocator ~hkArray frees through)
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-// The allocator Havok containers use.  src: modding community (Buffout 4 PDB)
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
 
-// Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkArray {
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
-
-    ~hkArray()
-    {
-        m_size = 0;
-        if (m_capacityAndFlags >= 0) {
-            hkContainerHeapAllocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(T)));
-        }
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 // An hkArray whose first block comes from the thread's stack allocator.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -3721,19 +3540,6 @@ hkLocalArray<hkbStateMachine::ProspectiveTransitionInfo>::~hkLocalArray()
 
 // @f4 0x14170cdb0
 namespace ns_BShkbUtils_CreateStateArrayFunctor_operator_call {
-class BSFixedString {
-public:
-    BSFixedString();
-    explicit BSFixedString(const char* value);
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    BSFixedString& operator=(BSFixedString&& other);
-    uint32_t QLength() const;
-    const char* QString() const;
-
-private:
-    const char* entry;
-};
 
 extern BSFixedString StateNamePrefixSC;
 extern "C" int (__cdecl* const __imp__strnicmp)(const char*, const char*, size_t);
